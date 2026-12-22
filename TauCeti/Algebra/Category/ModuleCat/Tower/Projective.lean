@@ -11,13 +11,16 @@ import TauCeti.Algebra.Module.Projective.Lift
 import TauCeti.LinearAlgebra.Quotient.Map
 import TauCeti.RingTheory.AdicCompletion.Finite
 
+set_option doc.verso true
+
 /-!
 # Projectivity of limits of adic systems
 
-An adic system of projective modules over the successive quotient rings, whose bottom module
-is finite, has a finite projective limit over an adically complete ring. The finite generation
-and reduction properties of that limit are supplied by `ModuleTower.IsAdicSystem.finite_lim`
-and `ModuleTower.IsAdicSystem.ker_limπ`.
+An adic system of projective modules over the successive quotient rings, whose bottom module is
+finite, has a finite projective limit over an adically complete ring. The finite generation and
+reduction properties of that limit are supplied by
+{name (full := TauCeti.ModuleTower.IsAdicSystem.finite_lim)}`ModuleTower.IsAdicSystem.finite_lim`
+and {name (full := TauCeti.ModuleTower.IsAdicSystem.ker_limπ)}`ModuleTower.IsAdicSystem.ker_limπ`.
 
 ## References
 

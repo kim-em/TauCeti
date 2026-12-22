@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import TauCeti.Algebra.Homology.ModuleCat.Minimal.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of minimal projective resolutions
 
@@ -17,15 +19,17 @@ augmented complexes. The isomorphism is the forward map of Mathlib's comparison 
 equivalence; it need not be unique. Invariants of the terms and differentials are therefore
 independent of the chosen minimal resolution.
 
-Minimality means that each differential lands in the Jacobson radical times its target,
-which over a local ring is the usual maximal-ideal criterion. Projectivity is supplied by
-`ProjectiveResolution`, and finite generation is required for every term, not just the
-resolved module. There is no finite projective-dimension assumption.
+Minimality means that each differential lands in the Jacobson radical times its target, which over a
+local ring is the usual maximal-ideal criterion. Projectivity is supplied by
+{name}`CategoryTheory.ProjectiveResolution`, and finite generation is required for every term, not
+just the resolved module. There is no finite projective-dimension assumption.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20.
-* Mathlib's `ProjectiveResolution.homotopyEquiv` supplies the comparison maps and homotopies.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20.
+* Mathlib's
+  {name (full := CategoryTheory.ProjectiveResolution.homotopyEquiv)}`ProjectiveResolution.homotopyEquiv`
+  supplies the comparison maps and homotopies.
 -/
 
 public section

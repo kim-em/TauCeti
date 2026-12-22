@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Cluster.BasedChart.Subalgebra
 public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Algebra.Algebra.Subalgebra.MulOpposite
 
+set_option doc.verso true
+
 /-!
 # Based charts in the opposite algebra
 

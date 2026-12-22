@@ -10,18 +10,20 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Pullback of tensor products with globally presented sheaves
 
-Let `F` be a continuous functor between small sites and `φ : S ⟶ F_* R` a morphism of
-sheaves of rings, with `S` and `R` commutative. Suppose the unit comparison `φ^*S ⟶ R`
-is invertible. This holds in particular when `F` is final.
+Let $`F` be a continuous functor between small sites and $`\varphi : S \to F_* R` a morphism of
+sheaves of rings, with $`S` and $`R` commutative. Suppose the unit comparison $`\varphi^* S \to R`
+is invertible. This holds in particular when $`F` is final.
 
-The canonical oplax tensor comparison `φ^*(M ⊗ N) ⟶ φ^*M ⊗ φ^*N` is invertible if either
-factor is free or has a global presentation by free sheaves. The other factor is arbitrary,
-and the generators and relations need not be finite. A presentation `P` gives the isomorphism
-`P.pullbackTensorIso φ N` for a presented left factor or `P.pullbackTensorIsoRight φ M` for
-a presented right factor.
+The canonical oplax tensor comparison $`\varphi^*(M \otimes N) \to \varphi^* M \otimes \varphi^* N`
+is invertible if either factor is free or has a global presentation by free sheaves. The other
+factor is arbitrary, and the generators and relations need not be finite. A presentation $`P` gives
+the isomorphism $`\operatorname{pullbackTensorIso}(P, \varphi, N)` for a presented left factor or
+$`\operatorname{pullbackTensorIsoRight}(P, \varphi, M)` for a presented right factor.
 
 ## References
 

@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.DerivedLimit
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Homotopy-coherent maps of countable towers
 
 A family of cochain maps between the levels of two strict towers need not commute with
 transitions. Specified homotopies of the adjacent transition squares assemble to a homotopy
 of the square of product difference maps, and hence give a map of the native homotopy limits.
-In relative coordinates the correction at level `n` uses the homotopy evaluated on the
-`n + 1` component. The construction retains this homotopy data when composing maps.
+In relative coordinates the correction at level $`n` uses the homotopy evaluated on the
+$`n + 1` component. The construction retains this homotopy data when composing maps.
 
-The towers are complexes in the category of module towers, so the resulting map has exactly
-the carriers of `ModuleTower.homotopyLimitFunctor`. No replacement fibre complex is introduced.
-We use the native mapping-cocone map and its characteristic equations, following Joël Riou's
-`CochainComplex.mappingCone.mapOfHomotopy` construction.
+The towers are complexes in the category of module towers, so the resulting map has exactly the
+carriers of
+{name (full := TauCeti.ModuleTower.homotopyLimitFunctor)}`ModuleTower.homotopyLimitFunctor`. No
+replacement fibre complex is introduced. We use the native mapping-cocone map and its characteristic
+equations, following Joël Riou's {name}`CochainComplex.mappingCone.mapOfHomotopy` construction.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 * The Stacks Project, More on Algebra, Tags 091D and 07KX.
 -/
 
@@ -115,7 +118,7 @@ lemma productComplexMapOfFamily_map (f : K ⟶ L) :
   exact (productMap_apply (f.f i) x n).symm
 
 /-- Adjacent-square homotopies assemble to a homotopy between the two product-difference
-composites. Its `n`th component uses the input at `n + 1`. -/
+composites. Its $`n`th component uses the input at $`n + 1`. -/
 def productComplexSquareHomotopy
     (f : ∀ n, (ev n).obj K ⟶ (ev n).obj L)
     (h : ∀ n, Homotopy ((tr n).app K ≫ f n) (f (n + 1) ≫ (tr n).app L)) :

@@ -10,51 +10,66 @@ public import Mathlib.CategoryTheory.Localization.Monoidal.Braided
 public import TauCeti.CategoryTheory.Monoidal.Braided.Adjunction
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.IsMonoidalW
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal category of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site `(C, J)`. This file equips the category of
-sheaves of `R`-modules with a symmetric monoidal category structure whose tensor product is the
+Let $`R` be a sheaf of commutative rings on a small site $`(C, J)`. This file equips the category of
+sheaves of $`R`-modules with a symmetric monoidal category structure whose tensor product is the
 sheafification of the sectionwise tensor product of the underlying presheaves of modules, and
-whose unit is `R` itself.
+whose unit is $`R` itself.
 
-The structure is obtained by localization. Sheafification `PresheafOfModules ⥤ SheafOfModules`
-is a localization functor with respect to the local isomorphisms of presheaves of modules
-(Mathlib's `PresheafOfModules.sheafification` instance of `Functor.IsLocalization`), and local
+The structure is obtained by localization. Sheafification the functor from {name}`PresheafOfModules`
+to {name}`SheafOfModules` is a localization functor with respect to the local isomorphisms of
+presheaves of modules (Mathlib's {name}`PresheafOfModules.sheafification` instance of
+{name (full := CategoryTheory.Functor.IsLocalization)}`Functor.IsLocalization`), and local
 isomorphisms are stable under the sectionwise tensor product
-(`PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf`). Mathlib's localized monoidal
-structure `CategoryTheory.LocalizedMonoidal` (with its braided and symmetric refinements) then
-provides the monoidal category structure, the coherence laws, and the braiding on the target of
-the localization functor, for which sheafification is a braided monoidal functor.
+({name}`PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf`). Mathlib's localized monoidal
+structure {name}`CategoryTheory.LocalizedMonoidal` (with its braided and symmetric refinements) then
+provides the monoidal category structure, the coherence laws, and the braiding on the target of the
+localization functor, for which sheafification is a braided monoidal functor.
 
 ## Main declarations
 
-* `SheafOfModules.monoidalCategory` and `SheafOfModules.symmetricCategory`: the symmetric
-  monoidal category structure on sheaves of `R`-modules;
-* `SheafOfModules.tensorUnit_eq`: its unit is the sheaf of modules `R` itself;
-* `SheafOfModules.sheafificationMonoidal` and `SheafOfModules.sheafificationBraided`:
+* {forward (full := TauCeti.SheafOfModules.monoidalCategory)}`SheafOfModules.monoidalCategory` and
+  {forward (full := TauCeti.SheafOfModules.symmetricCategory)}`SheafOfModules.symmetricCategory`:
+  the symmetric monoidal category structure on sheaves of $`R`-modules;
+* {forward (full := TauCeti.SheafOfModules.tensorUnit_eq)}`SheafOfModules.tensorUnit_eq`: its unit
+  is the sheaf of modules $`R` itself;
+* {forward (full := TauCeti.SheafOfModules.sheafificationMonoidal)}`SheafOfModules.sheafificationMonoidal`
+  and
+  {forward (full := TauCeti.SheafOfModules.sheafificationBraided)}`SheafOfModules.sheafificationBraided`:
   sheafification of presheaves of modules is a braided monoidal functor, whose unit comparison is
-  `SheafOfModules.sheafificationUnitIso` (`SheafOfModules.sheafification_ε`);
-* `SheafOfModules.tensorUnderlyingIso`: the identification of `M ⊗ N` with the sheafification of
-  the sectionwise tensor product of the underlying presheaves of modules, natural in `M` and `N`
-  (`SheafOfModules.tensorUnderlyingIso_naturality`) and compatible with the braiding and
-  the unitors; through it, transport of an isomorphism through one argument of
-  `SheafOfModules.tensorProduct` is whiskering
-  (`tensorProductCongrLeft_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv` and
-  `tensorProductCongrRight_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv`).
-* `SheafOfModules.sheafificationForgetAdjunction`, `SheafOfModules.forgetLaxMonoidal`, and
-  `SheafOfModules.forgetLaxBraided`:
-  sheafification is left adjoint to the inclusion of sheaves of modules into presheaves of
-  modules, which is therefore lax monoidal, with unit map the identity
-  (`SheafOfModules.forget_ε`) and tensor map the unit of sheafification
-  (`SheafOfModules.forget_μ`);
-* `SheafOfModules.tensor_hom_ext`: morphisms out of `M ⊗ N` are determined by their restriction
-  along that tensor map to the sectionwise tensor product.
+  {forward (full := TauCeti.SheafOfModules.sheafificationUnitIso)}`SheafOfModules.sheafificationUnitIso`
+  ({forward (full := TauCeti.SheafOfModules.sheafification_ε)}`SheafOfModules.sheafification_ε`);
+* {forward}`SheafOfModules.tensorUnderlyingIso`: the identification of $`M \otimes N` with the
+  sheafification of the sectionwise tensor product of the underlying presheaves of modules, natural
+  in $`M` and $`N` ({forward}`SheafOfModules.tensorUnderlyingIso_naturality`) and compatible with
+  the braiding and the unitors; through it, transport of an isomorphism through one argument of
+  {name (full := TauCeti.SheafOfModules.tensorProduct)}`SheafOfModules.tensorProduct` is whiskering
+  ({forward (full := TauCeti.SheafOfModules.tensorProductCongrLeft_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv)}`tensorProductCongrLeft_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv`
+  and
+  {forward (full := TauCeti.SheafOfModules.tensorProductCongrRight_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv)}`tensorProductCongrRight_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv`).
+* {forward (full := TauCeti.SheafOfModules.sheafificationForgetAdjunction)}`SheafOfModules.sheafificationForgetAdjunction`,
+  {forward (full := TauCeti.SheafOfModules.forgetLaxMonoidal)}`SheafOfModules.forgetLaxMonoidal`,
+  and {forward (full := TauCeti.SheafOfModules.forgetLaxBraided)}`SheafOfModules.forgetLaxBraided`:
+  sheafification is left adjoint to the inclusion of sheaves of modules into presheaves of modules,
+  which is therefore lax monoidal, with unit map the identity
+  ({forward (full := TauCeti.SheafOfModules.forget_ε)}`SheafOfModules.forget_ε`) and tensor map the
+  unit of sheafification
+  ({forward (full := TauCeti.SheafOfModules.forget_μ)}`SheafOfModules.forget_μ`);
+* {forward (full := TauCeti.SheafOfModules.tensor_hom_ext)}`SheafOfModules.tensor_hom_ext`:
+  morphisms out of $`M \otimes N` are determined by their restriction along that tensor map to the
+  sectionwise tensor product.
 
-The tensor object `M ⊗ N` and the sheaf `SheafOfModules.tensorProduct R M N` are both
-sheafifications of `M.val ⊗ N.val`, through `tensorUnderlyingIso` and `tensorProductIso`
-respectively.
+The tensor object $`M \otimes N` and the sheaf
+{forward_lean (ns := TauCeti)}`SheafOfModules.tensorProduct R M N` are both sheafifications of the
+tensor product of the underlying presheaves of modules ({name}`SheafOfModules.val`), through
+{forward (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso` and
+{forward (full := TauCeti.SheafOfModules.tensorProductIso)}`tensorProductIso` respectively.
 
 The site is assumed small, with modules in the universe of its objects and morphisms, because the
 stability of local isomorphisms under tensor products is established in that generality.
@@ -85,7 +100,7 @@ instance isMonoidal_inverseImage_W_toPresheaf :
       (PresheafOfModules.toPresheaf.{u} (ringCatSheaf R).obj)).IsMonoidal :=
   PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf J (R := R.obj)
 
-/-- Sheafifying the unit presheaf of modules recovers the sheaf of modules `R` itself. This is
+/-- Sheafifying the unit presheaf of modules recovers the sheaf of modules {lean}`R` itself. This is
 the unit datum from which the localized monoidal structure is built. -/
 def sheafificationUnitIso :
     (PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf R).obj)).obj
@@ -93,16 +108,16 @@ def sheafificationUnitIso :
         _root_.SheafOfModules.unit (ringCatSheaf R) :=
   sheafificationIso (ringCatSheaf R) (_root_.SheafOfModules.unit _)
 
-/-- The forward map of `sheafificationUnitIso` is the counit of the sheafification adjunction at
-the sheaf of modules `R`. -/
+/-- The forward map of {name}`sheafificationUnitIso` is the counit of the sheafification adjunction
+at the sheaf of modules {lean}`R`. -/
 theorem sheafificationUnitIso_hom :
     (sheafificationUnitIso R).hom =
       (PresheafOfModules.sheafificationAdjunction (𝟙 (ringCatSheaf R).obj)).counit.app
         (_root_.SheafOfModules.unit (ringCatSheaf R)) :=
   sheafificationIso_hom _ _
 
-/-- The monoidal category structure on sheaves of `R`-modules: the tensor product is the
-sheafification of the sectionwise tensor product, and the unit is `R`. It is the localized
+/-- The monoidal category structure on sheaves of {lean}`R`-modules: the tensor product is the
+sheafification of the sectionwise tensor product, and the unit is {lean}`R`. It is the localized
 monoidal structure along sheafification. -/
 instance monoidalCategory : MonoidalCategory (SheafOfModules.{u} (ringCatSheaf R)) :=
   inferInstanceAs (MonoidalCategory (LocalizedMonoidal
@@ -110,7 +125,7 @@ instance monoidalCategory : MonoidalCategory (SheafOfModules.{u} (ringCatSheaf R
     ((J.W (A := AddCommGrpCat.{u})).inverseImage
       (PresheafOfModules.toPresheaf.{u} (ringCatSheaf R).obj)) (sheafificationUnitIso R)))
 
-/-- The symmetric monoidal category structure on sheaves of `R`-modules, whose braiding is
+/-- The symmetric monoidal category structure on sheaves of {lean}`R`-modules, whose braiding is
 induced by the symmetry of the sectionwise tensor product. -/
 instance symmetricCategory : SymmetricCategory (SheafOfModules.{u} (ringCatSheaf R)) :=
   inferInstanceAs (SymmetricCategory (LocalizedMonoidal
@@ -118,7 +133,7 @@ instance symmetricCategory : SymmetricCategory (SheafOfModules.{u} (ringCatSheaf
     ((J.W (A := AddCommGrpCat.{u})).inverseImage
       (PresheafOfModules.toPresheaf.{u} (ringCatSheaf R).obj)) (sheafificationUnitIso R)))
 
-/-- The unit of the monoidal structure on sheaves of `R`-modules is `R` itself. -/
+/-- The unit of the monoidal structure on sheaves of {lean}`R`-modules is {lean}`R` itself. -/
 @[simp]
 theorem tensorUnit_eq :
     𝟙_ (SheafOfModules.{u} (ringCatSheaf R)) = _root_.SheafOfModules.unit (ringCatSheaf R) :=
@@ -141,7 +156,7 @@ instance sheafificationBraided :
       (PresheafOfModules.toPresheaf.{u} (ringCatSheaf R).obj)) (sheafificationUnitIso R)).Braided
 
 /-- The unit comparison of the monoidal functor sheafification is the inverse of
-`sheafificationUnitIso`. -/
+{name}`sheafificationUnitIso`. -/
 @[simp]
 theorem sheafification_ε :
     dsimp% only [sheafCompose_obj_obj]
@@ -158,7 +173,7 @@ theorem sheafificationIso_unit_inv :
     (sheafificationUnitIso_hom R).symm)
 
 /-- The inverse unit comparison of the monoidal functor sheafification is
-`sheafificationUnitIso`. -/
+{name}`sheafificationUnitIso`. -/
 @[simp]
 theorem sheafification_η :
     dsimp% only [sheafCompose_obj_obj]
@@ -168,7 +183,7 @@ theorem sheafification_η :
 
 variable {R}
 
-/-- The tensor product of two sheaves of `R`-modules is the sheafification of the sectionwise
+/-- The tensor product of two sheaves of {lean}`R`-modules is the sheafification of the sectionwise
 tensor product of their underlying presheaves of modules. -/
 def _root_.SheafOfModules.tensorUnderlyingIso (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     M ⊗ N ≅ (PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf R).obj)).obj
@@ -176,8 +191,9 @@ def _root_.SheafOfModules.tensorUnderlyingIso (M N : SheafOfModules.{u} (ringCat
   ((sheafificationIso _ M).symm ⊗ᵢ (sheafificationIso _ N).symm) ≪≫
     Functor.Monoidal.μIso _ M.val N.val
 
-/-- The forward map of `tensorUnderlyingIso`: the inverses of `sheafificationIso` on both
-factors, followed by the tensor map of sheafification. -/
+/-- The forward map of {name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`: the
+inverses of {name}`sheafificationIso` on both factors, followed by the tensor map of sheafification.
+-/
 theorem _root_.SheafOfModules.tensorUnderlyingIso_hom (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     (M.tensorUnderlyingIso N).hom =
       ((sheafificationIso _ M).inv ⊗ₘ (sheafificationIso _ N).inv) ≫
@@ -185,8 +201,8 @@ theorem _root_.SheafOfModules.tensorUnderlyingIso_hom (M N : SheafOfModules.{u} 
           M.val N.val := by
   simp [SheafOfModules.tensorUnderlyingIso]
 
-/-- The inverse map of `tensorUnderlyingIso`: the inverse tensor map of sheafification, followed
-by `sheafificationIso` on both factors. -/
+/-- The inverse map of {name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`: the
+inverse tensor map of sheafification, followed by {name}`sheafificationIso` on both factors. -/
 theorem _root_.SheafOfModules.tensorUnderlyingIso_inv (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     (M.tensorUnderlyingIso N).inv =
       Functor.OplaxMonoidal.δ (PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf R).obj))
@@ -194,8 +210,9 @@ theorem _root_.SheafOfModules.tensorUnderlyingIso_inv (M N : SheafOfModules.{u} 
         ((sheafificationIso _ M).hom ⊗ₘ (sheafificationIso _ N).hom) := by
   simp [SheafOfModules.tensorUnderlyingIso]
 
-/-- `tensorUnderlyingIso` is natural: under it, the tensor product of two morphisms of sheaves of
-modules is the sheafification of the sectionwise tensor product of their underlying morphisms. -/
+/-- {name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso` is natural: under it,
+the tensor product of two morphisms of sheaves of modules is the sheafification of the sectionwise
+tensor product of their underlying morphisms. -/
 @[reassoc]
 theorem _root_.SheafOfModules.tensorUnderlyingIso_naturality
     {M M' N N' : SheafOfModules.{u} (ringCatSheaf R)} (f : M ⟶ M') (g : N ⟶ N') :
@@ -208,8 +225,8 @@ theorem _root_.SheafOfModules.tensorUnderlyingIso_naturality
     sheafificationIso_inv_naturality, ← tensorHom_comp_tensorHom_assoc,
     Functor.LaxMonoidal.μ_natural]
 
-/-- Under `tensorUnderlyingIso`, the braiding of sheaves of modules is the sheafification of the
-braiding of the sectionwise tensor product. -/
+/-- Under {name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`, the braiding of
+sheaves of modules is the sheafification of the braiding of the sectionwise tensor product. -/
 @[reassoc]
 theorem _root_.SheafOfModules.braiding_hom_tensorUnderlyingIso_hom
     (M N : SheafOfModules.{u} (ringCatSheaf R)) :
@@ -221,8 +238,9 @@ theorem _root_.SheafOfModules.braiding_hom_tensorUnderlyingIso_hom
     Functor.Monoidal.μIso_hom, BraidedCategory.braiding_naturality_assoc,
     Functor.Braided.braided, assoc]
 
-/-- Read through `tensorProductIso` and `tensorUnderlyingIso`, transport through the first
-argument of `SheafOfModules.tensorProduct` is whiskering in the monoidal structure. -/
+/-- Read through {name}`tensorProductIso` and
+{name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`, transport through the
+first argument of {name}`SheafOfModules.tensorProduct` is whiskering in the monoidal structure. -/
 @[reassoc]
 theorem tensorProductCongrLeft_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv
     {M M' N : SheafOfModules.{u} (ringCatSheaf R)} (e : M ≅ M') :
@@ -235,8 +253,9 @@ theorem tensorProductCongrLeft_hom_comp_tensorProductIso_hom_comp_tensorUnderlyi
     _root_.SheafOfModules.tensorUnderlyingIso_naturality, Iso.inv_hom_id_assoc,
     _root_.SheafOfModules.id_val, tensorHom_id]
 
-/-- Read through `tensorProductIso` and `tensorUnderlyingIso`, transport through the second
-argument of `SheafOfModules.tensorProduct` is whiskering in the monoidal structure. -/
+/-- Read through {name}`tensorProductIso` and
+{name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`, transport through the
+second argument of {name}`SheafOfModules.tensorProduct` is whiskering in the monoidal structure. -/
 @[reassoc]
 theorem tensorProductCongrRight_hom_comp_tensorProductIso_hom_comp_tensorUnderlyingIso_inv
     {M N N' : SheafOfModules.{u} (ringCatSheaf R)} (e : N ≅ N') :
@@ -250,7 +269,7 @@ theorem tensorProductCongrRight_hom_comp_tensorProductIso_hom_comp_tensorUnderly
     _root_.SheafOfModules.id_val, id_tensorHom]
 
 /-- The left unitor of sheaves of modules is the sheafification of the left unitor of the
-sectionwise tensor product, read through the unit comparison `sheafificationUnitIso`. -/
+sectionwise tensor product, read through the unit comparison {name}`sheafificationUnitIso`. -/
 theorem _root_.SheafOfModules.leftUnitor_hom_eq (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (λ_ M).hom = ((sheafificationUnitIso R).inv ⊗ₘ (sheafificationIso _ M).inv) ≫
       Functor.LaxMonoidal.μ (PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf R).obj))
@@ -265,7 +284,7 @@ theorem _root_.SheafOfModules.leftUnitor_hom_eq (M : SheafOfModules.{u} (ringCat
   exact ((leftUnitor_naturality_assoc _ _).trans (by rw [Iso.inv_hom_id, comp_id])).symm
 
 /-- The right unitor of sheaves of modules is the sheafification of the right unitor of the
-sectionwise tensor product, read through the unit comparison `sheafificationUnitIso`. -/
+sectionwise tensor product, read through the unit comparison {name}`sheafificationUnitIso`. -/
 theorem _root_.SheafOfModules.rightUnitor_hom_eq (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (ρ_ M).hom = ((sheafificationIso _ M).inv ⊗ₘ (sheafificationUnitIso R).inv) ≫
       Functor.LaxMonoidal.μ (PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf R).obj))
@@ -284,31 +303,33 @@ section Forget
 variable (R)
 
 /-- Sheafification of presheaves of modules is left adjoint to the inclusion
-`SheafOfModules.forget` of sheaves of modules. This is Mathlib's
-`PresheafOfModules.sheafificationAdjunction` along the identity of the sheaf of rings, whose
-right adjoint `forget ⋙ restrictScalars (𝟙 _)` is definitionally `forget`. -/
+{name}`SheafOfModules.forget` of sheaves of modules. This is Mathlib's
+{name}`PresheafOfModules.sheafificationAdjunction` along the identity of the sheaf of rings, whose
+right adjoint the composite of {name}`SheafOfModules.forget` with
+{name}`PresheafOfModules.restrictScalars` along the identity is definitionally {name}`forget`. -/
 def sheafificationForgetAdjunction :
     PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf R).obj) ⊣
       _root_.SheafOfModules.forget (ringCatSheaf R) :=
   PresheafOfModules.sheafificationAdjunction (𝟙 (ringCatSheaf R).obj)
 
-/-- The unit of `sheafificationForgetAdjunction` is the original sheafification unit. -/
+/-- The unit of {name}`sheafificationForgetAdjunction` is the original sheafification unit. -/
 lemma sheafificationForgetAdjunction_unit_app
     (P : PresheafOfModules.{u} (ringCatSheaf R).obj) :
     (sheafificationForgetAdjunction R).unit.app P =
       (PresheafOfModules.sheafificationAdjunction (𝟙 (ringCatSheaf R).obj)).unit.app P :=
   (rfl)
 
-/-- The counit of `sheafificationForgetAdjunction` at a sheaf of modules `M` is the
-identification `sheafificationIso` of the sheafification of `M.val` with `M`. -/
+/-- The counit of {name}`sheafificationForgetAdjunction` at a sheaf of modules {lean}`M` is the
+identification {name}`sheafificationIso` of the sheafification of {lean}`M.val` with {lean}`M`. -/
 lemma sheafificationForgetAdjunction_counit_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (sheafificationForgetAdjunction R).counit.app M = (sheafificationIso _ M).hom :=
   (sheafificationIso_hom _ M).symm
 
 /-- The inclusion of sheaves of modules into presheaves of modules is lax monoidal, as the right
-adjoint of the monoidal functor sheafification. Its tensor map `M.val ⊗ N.val ⟶ (M ⊗ N).val` is
-the unit of sheafification (`SheafOfModules.forget_μ`), and its unit map is the identity
-(`SheafOfModules.forget_ε`). -/
+adjoint of the monoidal functor sheafification. Its tensor map
+{lean}`fun (M N : _root_.SheafOfModules (ringCatSheaf R)) => (M.val ⊗ N.val ⟶ (M ⊗ N).val)` is the
+unit of sheafification ({forward}`SheafOfModules.forget_μ`), and its unit map is the identity
+({forward}`SheafOfModules.forget_ε`). -/
 instance forgetLaxMonoidal : (_root_.SheafOfModules.forget (ringCatSheaf R)).LaxMonoidal :=
   (sheafificationForgetAdjunction R).rightAdjointLaxMonoidal
 
@@ -332,9 +353,10 @@ lemma forget_ε : Functor.LaxMonoidal.ε (_root_.SheafOfModules.forget (ringCatS
   exact ((sheafificationForgetAdjunction R).homEquiv_unit _ _ _).trans
     ((sheafificationForgetAdjunction R).right_triangle_components (𝟙_ _))
 
-/-- The tensor map `M.val ⊗ N.val ⟶ (M ⊗ N).val` of the inclusion of sheaves of modules into
+/-- The tensor map {lean}`M.val ⊗ N.val ⟶ (M ⊗ N).val` of the inclusion of sheaves of modules into
 presheaves of modules is the unit of sheafification, followed by the identification
-`tensorUnderlyingIso` of `M ⊗ N` with the sheafification of `M.val ⊗ N.val`. -/
+{name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso` of $`M \otimes N` with the
+sheafification of {lean}`M.val ⊗ N.val`. -/
 lemma forget_μ (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     Functor.LaxMonoidal.μ (_root_.SheafOfModules.forget (ringCatSheaf R)) M N =
       (sheafificationForgetAdjunction R).unit.app (M.val ⊗ N.val) ≫
@@ -365,9 +387,9 @@ theorem _root_.SheafOfModules.sheafificationAdjunction_μ_eq_forget_μ
 
 variable {R}
 
-/-- A morphism out of `M ⊗ N`, precomposed on underlying presheaves with the tensor map
-`M.val ⊗ N.val ⟶ (M ⊗ N).val` of `forget`, is the transpose along sheafification of the morphism
-read through `tensorUnderlyingIso`. -/
+/-- A morphism out of $`M \otimes N`, precomposed on underlying presheaves with the tensor map
+{lean}`M.val ⊗ N.val ⟶ (M ⊗ N).val` of {name}`forget`, is the transpose along sheafification of the
+morphism read through {name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`. -/
 lemma forget_μ_comp_map {M N P : _root_.SheafOfModules.{u} (ringCatSheaf R)} (p : M ⊗ N ⟶ P) :
     Functor.LaxMonoidal.μ (_root_.SheafOfModules.forget (ringCatSheaf R)) M N ≫
         (_root_.SheafOfModules.forget (ringCatSheaf R)).map p =
@@ -377,8 +399,8 @@ lemma forget_μ_comp_map {M N P : _root_.SheafOfModules.{u} (ringCatSheaf R)} (p
   -- as the tensor product of the images of `M` and `N` under `forget`.
   rfl
 
-/-- Under `tensorUnderlyingIso`, the tensor map of the forgetful functor is the
-sheafification unit on the sectionwise tensor product. -/
+/-- Under {name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`, the tensor map
+of the forgetful functor is the sheafification unit on the sectionwise tensor product. -/
 lemma forget_μ_comp_tensorUnderlyingIso_hom (R : Sheaf J CommRingCat.{u})
     (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     Functor.LaxMonoidal.μ (_root_.SheafOfModules.forget (ringCatSheaf R)) M N ≫
@@ -386,9 +408,9 @@ lemma forget_μ_comp_tensorUnderlyingIso_hom (R : Sheaf J CommRingCat.{u})
       (sheafificationForgetAdjunction R).unit.app (M.val ⊗ N.val) := by
   rw [forget_μ_comp_map, Iso.inv_hom_id, Adjunction.homEquiv_id]
 
-/-- Two morphisms out of a tensor product `M ⊗ N` of sheaves of modules agree as soon as they
-agree on the sectionwise tensor product `M.val ⊗ N.val` of the underlying presheaves of modules,
-that is, after precomposition with the tensor map of `forget`. -/
+/-- Two morphisms out of a tensor product $`M \otimes N` of sheaves of modules agree as soon as they
+agree on the sectionwise tensor product {lean}`M.val ⊗ N.val` of the underlying presheaves of
+modules, that is, after precomposition with the tensor map of {name}`forget`. -/
 lemma tensor_hom_ext {M N P : _root_.SheafOfModules.{u} (ringCatSheaf R)} {p q : M ⊗ N ⟶ P}
     (h : Functor.LaxMonoidal.μ (_root_.SheafOfModules.forget (ringCatSheaf R)) M N ≫
         (_root_.SheafOfModules.forget (ringCatSheaf R)).map p =

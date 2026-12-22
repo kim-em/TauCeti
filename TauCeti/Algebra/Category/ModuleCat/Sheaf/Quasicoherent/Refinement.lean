@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining quasi-coherent data
 
-Quasi-coherent data for a sheaf of modules `M` consists of a covering family `X i` together with
-a presentation of each restriction `M.over (X i)`. Given a second covering family `Y j` refining
-the first one, meaning that each `Y j` comes with an arrow to some `X i`, restricting the
-presentations along these arrows gives quasi-coherent data for `M` on the family `Y j`.
+Quasi-coherent data for a sheaf of modules $`M` consists of a covering family $`X(i)` together with
+a presentation of each restriction {name}`SheafOfModules.over` of $`M` at $`X(i)`. Given a second
+covering family $`Y(j)` refining the first one, meaning that each $`Y(j)` comes with an arrow to
+some $`X(i)`, restricting the presentations along these arrows gives quasi-coherent data for $`M` on
+the family $`Y(j)`.
 
-Restriction along an arrow `f : Y ⟶ X` is Mathlib's `SheafOfModules.overMap`. On a site with
-pullbacks it is a left adjoint, so it maps presentations to presentations
-(`SheafOfModules.Presentation.map`); `SheafOfModules.overFunctorMap` identifies the restriction of
-`M.over X` with `M.over Y`.
+Restriction along an arrow $`f : Y \longrightarrow X` is Mathlib's {name}`SheafOfModules.overMap`.
+On a site with pullbacks it is a left adjoint, so it maps presentations to presentations
+({name}`SheafOfModules.Presentation.map`); {name}`SheafOfModules.overFunctorMap` identifies the
+restriction of $`\operatorname{over}(M, X)` with {name}`SheafOfModules.over` of $`M` at $`Y`.
 
-The same restriction applies to local generators (`SheafOfModules.LocalGeneratorsData`), and it
-preserves local freeness and finiteness of the generating families. Both restriction along an
+The same restriction applies to local generators ({name}`SheafOfModules.LocalGeneratorsData`), and
+it preserves local freeness and finiteness of the generating families. Both restriction along an
 arrow and the transport of the next paragraph are instances of one construction,
-`SheafOfModules.GeneratingSections.mapIso`, from the lower-level generating-sections transport
+{name}`SheafOfModules.GeneratingSections.mapIso`, from the lower-level generating-sections transport
 module: generating sections are carried along a colimit-preserving functor by Mathlib's
-`SheafOfModules.GeneratingSections.map` and then read through an isomorphism by
-`SheafOfModules.GeneratingSections.equivOfIso`.
+{name}`SheafOfModules.GeneratingSections.map` and then read through an isomorphism by
+{name}`SheafOfModules.GeneratingSections.equivOfIso`.
 
 This lets two quasi-coherent sheaves be presented on a common refinement of their covers, which is
 how the tensor product and the biproduct of quasi-coherent sheaves are shown to be quasi-coherent.
@@ -38,10 +42,10 @@ global presentation gives a finitely presented sheaf via the trivial covering.
 
 ## Main declarations
 
-* `SheafOfModules.QuasicoherentData.ofRefinement`;
-* `SheafOfModules.QuasicoherentData.isIso_ofRefinement_presentation_generators_π`: refinement
-  preserves presentations with an invertible generating morphism;
-* `SheafOfModules.LocalGeneratorsData.ofRefinement`.
+* {forward}`SheafOfModules.QuasicoherentData.ofRefinement`;
+* {forward}`SheafOfModules.QuasicoherentData.isIso_ofRefinement_presentation_generators_π`:
+  refinement preserves presentations with an invertible generating morphism;
+* {forward}`SheafOfModules.LocalGeneratorsData.ofRefinement`.
 -/
 
 public section
@@ -132,10 +136,11 @@ variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C] {J : GrothendieckT
   [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- Quasi-coherent data for `M` transported to a refining covering family `Y`: each `Y i` maps to
-the member `q.X (index i)` of the original cover by `map i`, and the presentation of
-`M.over (Y i)` is the restriction of the presentation of `M.over (q.X (index i))` along
-`map i`. -/
+/-- Quasi-coherent data for {lean}`M` transported to a refining covering family {lean}`Y`: each
+$`Y(i)` maps to the member $`q.X(\operatorname{index}(i))` of the original cover by
+$`\operatorname{map}(i)`, and the presentation of $`\operatorname{over}(M, Y(i))` is the restriction
+of the presentation of $`\operatorname{over}(M, q.X(\operatorname{index}(i)))` along
+$`\operatorname{map}(i)`. -/
 @[expose, simps I X presentation]
 def _root_.SheafOfModules.QuasicoherentData.ofRefinement {M : SheafOfModules.{u} R}
     (q : M.QuasicoherentData) {I : Type w} (Y : I → C) (coversTop : J.CoversTop Y)
@@ -147,9 +152,11 @@ def _root_.SheafOfModules.QuasicoherentData.ofRefinement {M : SheafOfModules.{u}
     ((q.presentation (index i)).map (overMap R (map i)) (overMapUnitIso (map i)).symm).ofIsIso
       ((overFunctorMap R (map i)).hom.app M)
 
-/-- Local generators for `M` transported to a refining covering family `Y`: each `Y i` maps to the
-member `q.X (index i)` of the original cover by `map i`, and the generators of `M.over (Y i)` are
-the restrictions of the generators of `M.over (q.X (index i))` along `map i`. -/
+/-- Local generators for {lean}`M` transported to a refining covering family {lean}`Y`: each $`Y(i)`
+maps to the member $`q.X(\operatorname{index}(i))` of the original cover by
+$`\operatorname{map}(i)`, and the generators of $`\operatorname{over}(M, Y(i))` are the
+restrictions of the generators of $`\operatorname{over}(M, q.X(\operatorname{index}(i)))` along
+$`\operatorname{map}(i)`. -/
 @[expose, simps I X generators]
 def _root_.SheafOfModules.LocalGeneratorsData.ofRefinement {M : SheafOfModules.{u} R}
     (q : M.LocalGeneratorsData) {I : Type w} (Y : I → C) (coversTop : J.CoversTop Y)

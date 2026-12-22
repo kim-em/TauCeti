@@ -42,104 +42,116 @@ import Mathlib.RingTheory.SimpleRing.Field
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.RingTheory.Semisimple.EndAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of a central simple subalgebra
 
-Let `K` be a field, let `A` be a finite-dimensional **simple** `K`-algebra and let `B ⊆ A` be a
-**central simple** `K`-subalgebra. The centralizer theorem says that
+Let $`K` be a field, let $`A` be a finite-dimensional *simple* $`K`-algebra and let $`B \subseteq A`
+be a *central simple* $`K`-subalgebra. The centralizer theorem says that
 
-  `C = C_A(B) = {c : A | c commutes with every element of B}`
+  $`C = C_A(B) = \{c \in A \mid c \text{ commutes with every element of } B\}`
 
-is again a simple `K`-algebra, and that its dimension is the complementary one:
+is again a simple $`K`-algebra, and that its dimension is the complementary one:
 
-  `finrank K B * finrank K C = finrank K A`.
+  $`\operatorname{finrank}(K, B) \cdot \operatorname{finrank}(K, C) = \operatorname{finrank}(K, A)`.
 
-The dimension formula is sharpened here to a decomposition: multiplication `B ⊗[K] C → A` is an
-algebra isomorphism, because its source is simple, so that the map is injective, and the two sides
-have the same dimension. When `A` is moreover **central** simple, the decomposition forces `C` to be
-central as well, since a tensor product of algebras over a field is central only if both factors
-are; so `C` is central simple in turn, the centralizer theorem applies to it, and comparing the two
-dimension formulas gives the **double centralizer** `C_A(C) = B`.
+The dimension formula is sharpened here to a decomposition: multiplication $`B \otimes_{K} C \to A`
+is an algebra isomorphism, because its source is simple, so that the map is injective, and the two
+sides have the same dimension. When $`A` is moreover *central* simple, the decomposition forces $`C`
+to be central as well, since a tensor product of algebras over a field is central only if both
+factors are; so $`C` is central simple in turn, the centralizer theorem applies to it, and comparing
+the two dimension formulas gives the *double centralizer* $`C_A(C) = B`.
 
 The proof is the module-theoretic one, and it reuses the bimodule of the Skolem-Noether theorem. The
-inclusion `B.val : B →ₐ[K] A` makes `A` a module over `R = B ⊗[K] Aᵐᵒᵖ`
-(`TauCeti.Bimodule`), with `b ⊗ₜ op a` acting by `x ↦ b * x * a`. Because `B` is central simple and
-`Aᵐᵒᵖ` is simple, `R` is a simple ring (`IsSimpleRing.tensorProduct`), finite-dimensional
-over `K`. Now an `R`-linear endomorphism of `A` is in particular linear for the right action of `A`,
-hence is multiplication on the left by some `c : A`, and its linearity for the left action of `B` is
-exactly the statement that `c` commutes with `B`. So
+inclusion {name}`Subalgebra.val`, a $`K`-algebra homomorphism $`B \to A`, makes $`A` a module over
+$`R = B \otimes_{K} A^{mop}` ({name}`TauCeti.Bimodule`), with $`b \otimes \operatorname{op}(a)`
+acting by $`x \mapsto b \cdot x \cdot a`. Because $`B` is central simple and $`A^{mop}` is simple,
+$`R` is a simple ring ({name}`IsSimpleRing.tensorProduct`), finite-dimensional over $`K`. Now an
+$`R`-linear endomorphism of $`A` is in particular linear for the right action of $`A`, hence is
+multiplication on the left by some $`c : A`, and its linearity for the left action of $`B` is
+exactly the statement that $`c` commutes with $`B`. So
 
-  `C ≃ₐ[K] End_R A`,
+  $`C \simeq \operatorname{End}_R(A)` as $`K`-algebras,
 
 and both conclusions are read off the general facts about the endomorphism algebra of a module over
-a simple Artinian algebra proved in `TauCeti/RingTheory/Semisimple/EndAlgebra.lean`: such an algebra
-is simple, and `finrank K (End_R A) * finrank K R = (finrank K A)²`. Since
-`finrank K R = finrank K B * finrank K A`, dividing by `finrank K A` leaves the dimension formula.
+a simple Artinian algebra proved in {module}`TauCeti.RingTheory.Semisimple.EndAlgebra`: such an
+algebra is simple, and
+$`\operatorname{finrank}(K, \operatorname{End}_R(A)) \cdot \operatorname{finrank}(K, R) = \operatorname{finrank}(K, A)^2`.
+Since
+$`\operatorname{finrank}(K, R) = \operatorname{finrank}(K, B) \cdot \operatorname{finrank}(K, A)`,
+dividing by $`\operatorname{finrank}(K, A)` leaves the dimension formula.
 
 ## Main results
 
-* `TauCeti.centralizerAlgEquivEnd`: the identification `C_A(B) ≃ₐ[K] End_{B ⊗[K] Aᵐᵒᵖ} A`, by left
-  multiplication. It needs no hypothesis beyond `B` being a subalgebra.
-* `Subalgebra.isSimpleRing_centralizer_of_isSimpleRing_tensorProduct`: the centralizer is simple
-  when the bimodule algebra is simple.
-* `TauCeti.finrank_mul_finrank_centralizer`: **the centralizer theorem**,
-  `finrank K B * finrank K C_A(B) = finrank K A`.
-* `TauCeti.finrank_mul_finrank_centralizer_of_isField`: the same dimension formula for a
-  **subfield** of a central simple algebra, where centrality is asked of the ambient algebra
+* {forward}`TauCeti.centralizerAlgEquivEnd`: the identification
+  $`C_A(B) \simeq \operatorname{End}_{B \otimes_{K} A^{mop}}(A)` as $`K`-algebras, by left
+  multiplication. It needs no hypothesis beyond $`B` being a subalgebra.
+* {forward}`Subalgebra.isSimpleRing_centralizer_of_isSimpleRing_tensorProduct`: the centralizer is
+  simple when the bimodule algebra is simple.
+* {forward}`TauCeti.finrank_mul_finrank_centralizer`: *the centralizer theorem*,
+  $`\operatorname{finrank}(K, B) \cdot \operatorname{finrank}(K, C_A(B)) = \operatorname{finrank}(K, A)`.
+* {forward}`TauCeti.finrank_mul_finrank_centralizer_of_isField`: the same dimension formula for a
+  *subfield* of a central simple algebra, where centrality is asked of the ambient algebra
   instead of the subalgebra.
-* `AlgHom.range_eq_centralizer_iff_finrank_mul_finrank_eq`: a `K`-algebra homomorphism `g : B → A`
-  out of a simple `L`-algebra maps `B` onto the centralizer of the image of the field `L` exactly
-  when `[L : K] · dim_K B = dim_K A`.
-* `TauCeti.tensorCentralizerAlgEquiv`: **the tensor decomposition** `B ⊗[K] C_A(B) ≃ₐ[K] A`, by
-  multiplication.
-* `TauCeti.centralizer_isCentral`: **the centralizer of a central simple subalgebra of a central
-  simple algebra is central**, so that `C_A(B)` is central simple again.
-* `TauCeti.deg_mul_deg_centralizer`: the degree form of the dimension formula,
-  `deg K B * deg K C_A(B) = deg K A`.
+* {forward}`AlgHom.range_eq_centralizer_iff_finrank_mul_finrank_eq`: a $`K`-algebra homomorphism
+  $`g : B \to A` out of a simple $`L`-algebra maps $`B` onto the centralizer of the image of the
+  field $`L` exactly when $`[L : K] \cdot \dim_K B = \dim_K A`.
+* {forward}`TauCeti.tensorCentralizerAlgEquiv`: *the tensor decomposition*
+  $`B \otimes_{K} C_A(B) \simeq A` as $`K`-algebras, by multiplication.
+* {forward}`TauCeti.centralizer_isCentral`: *the centralizer of a central simple subalgebra of a
+  central simple algebra is central*, so that $`C_A(B)` is central simple again.
+* {forward}`TauCeti.deg_mul_deg_centralizer`: the degree form of the dimension formula,
+  $`\operatorname{deg}(K, B) \cdot \operatorname{deg}(K, C_A(B)) = \operatorname{deg}(K, A)`.
 
 ## Implementation notes
 
-`TauCeti.centralizerAlgEquivEnd` is stated for an arbitrary subalgebra `B` of an arbitrary
-`K`-algebra `A` over a commutative semiring `K`: neither simplicity nor finite-dimensionality nor
+{forward}`TauCeti.centralizerAlgEquivEnd` is stated for an arbitrary subalgebra $`B` of an arbitrary
+$`K`-algebra $`A` over a commutative semiring $`K`: neither simplicity nor finite-dimensionality nor
 the field structure plays any part in identifying the endomorphism algebra, they enter only when
 that algebra is analysed. Keeping the two apart is what makes the identification reusable, for
 instance for the double centralizer. The equivalence is characterised on both sides, by
-`TauCeti.centralizerAlgEquivEnd_apply` and `TauCeti.centralizerAlgEquivEnd_symm_apply`, and the
-algebra homomorphism and bijectivity proof it is assembled from are private to this file.
+{forward}`TauCeti.centralizerAlgEquivEnd_apply` and
+{forward}`TauCeti.centralizerAlgEquivEnd_symm_apply`, and the algebra homomorphism and bijectivity
+proof it is assembled from are private to this file.
 
-Centrality is asked of `B` and not of `A`, exactly as in
-`TauCeti/Algebra/CentralSimple/SkolemNoether.lean`, and for the same reason: what the proof needs is
-that `B ⊗[K] Aᵐᵒᵖ` is simple, which `IsSimpleRing.tensorProduct` gets from `B` central simple and
-`A` simple. The form with `A` central simple as well is the case `Algebra.IsCentral K A`, which
-these statements cover. Centrality of `B` cannot be dropped: for `K = ℝ`, `A = ℂ` and `B = A`, the
-centralizer is all of `ℂ`, so `finrank ℝ B * finrank ℝ C = 4 ≠ 2 = finrank ℝ A`; the worked example
-at the end of the file records this.
+Centrality is asked of $`B` and not of $`A`, exactly as in
+{module -checked}`TauCeti.Algebra.CentralSimple.SkolemNoether`, and for the same reason: what the
+proof needs is that $`B \otimes_{K} A^{mop}` is simple, which {name}`IsSimpleRing.tensorProduct`
+gets from $`B` central simple and $`A` simple. The form with $`A` central simple as well is the case
+{name}`Algebra.IsCentral` of $`K` and $`A`, which these statements cover. Centrality of $`B` cannot
+be dropped: for $`K = \mathbb{R}`, $`A = \mathbb{C}` and $`B = A`, the centralizer is all of
+$`\mathbb{C}`, so
+$`\operatorname{finrank}(\mathbb{R}, B) \cdot \operatorname{finrank}(\mathbb{R}, C) = 4 \ne 2 = \operatorname{finrank}(\mathbb{R}, A)`;
+the worked example at the end of the file records this.
 
-Because simplicity of `B ⊗[K] Aᵐᵒᵖ` is all the dimension formula uses, the count itself is proved
-once and separately, in
-`TauCeti.finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite`;
-`TauCeti.finrank_mul_finrank_centralizer` is the case of it where that simplicity comes from `B`
-central simple and `A` simple, and `TauCeti.finrank_mul_finrank_centralizer_of_isField` the case
-where it comes instead from `B` a subfield of a central simple `A`.
+Because simplicity of $`B \otimes_{K} A^{mop}` is all the dimension formula uses, the count itself
+is proved once and separately, in
+{forward}`TauCeti.finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite`;
+{forward}`TauCeti.finrank_mul_finrank_centralizer` is the case of it where that simplicity comes
+from $`B` central simple and $`A` simple, and
+{forward}`TauCeti.finrank_mul_finrank_centralizer_of_isField` the case where it comes instead from
+$`B` a subfield of a central simple $`A`.
 
 The double-centralizer theorem and the description of the centralizer's center for an arbitrary
 simple subalgebra of a central simple ambient algebra are in
-`TauCeti/Algebra/CentralSimple/Centralizer/Simple.lean`.
+{module -checked}`TauCeti.Algebra.CentralSimple.Centralizer.Simple`.
 
-Centrality of `A`, on the other hand, is asked of the centrality and degree statements, and there it
-cannot be dropped either: for `K = ℝ`, `A = ℂ` and `B = ⊥`, which is central simple, the centralizer
-of `B` is all of `ℂ` and so is its centralizer in turn, which is not `⊥`. The second worked example
-records this.
+Centrality of $`A`, on the other hand, is asked of the centrality and degree statements, and there
+it cannot be dropped either: for $`K = \mathbb{R}`, $`A = \mathbb{C}` and $`B = \bot`, which is
+central simple, the centralizer of $`B` is all of $`\mathbb{C}` and so is its centralizer in turn,
+which is not $`\bot`. The second worked example records this.
 
-`TauCeti.deg_mul_deg_centralizer` is stated here rather than beside the other degree lemmas in
-`TauCeti/Algebra/CentralSimple/Degree.lean`, so that the degree file stays free of the centralizer
-machinery: it is a statement about a centralizer, whose only degree input is
-`TauCeti.Algebra.deg_tensorProduct`.
+{forward}`TauCeti.deg_mul_deg_centralizer` is stated here rather than beside the other degree lemmas
+in {module}`TauCeti.Algebra.CentralSimple.Degree`, so that the degree file stays free of the
+centralizer machinery: it is a statement about a centralizer, whose only degree input is
+{name}`TauCeti.Algebra.deg_tensorProduct`.
 
 ## References
 
-See R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12, and P. Gille, T. Szamuely, *Central
+See R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12, and P. Gille, T. Szamuely, *Central
 Simple Algebras and Galois Cohomology*, Chapter 2.
 -/
 
@@ -154,12 +166,12 @@ section Identification
 
 variable {K A : Type*} [CommSemiring K] [Semiring A] [Algebra K A] (B : Subalgebra K A)
 
-/-- Left multiplication by an element `c` of the centralizer of `B` in `A`, as an endomorphism of
-the `B ⊗[K] Aᵐᵒᵖ`-module `A`.
+/-- Left multiplication by an element {lean}`c` of the centralizer of {lean}`B` in {lean}`A`, as an
+endomorphism of the $`B \otimes_{K} A^{mop}`-module {lean}`A`.
 
-It is `B ⊗[K] Aᵐᵒᵖ`-linear precisely because `c` commutes with `B`: multiplying by `c` on the left
-is unaffected by the right action of `A` for free, and by the left action of `B` exactly when `c`
-centralizes `B`. -/
+It is $`B \otimes_{K} A^{mop}`-linear precisely because {lean}`c` commutes with {lean}`B`:
+multiplying by {lean}`c` on the left is unaffected by the right action of {lean}`A` for free, and by
+the left action of {lean}`B` exactly when {lean}`c` centralizes {lean}`B`. -/
 private def centralizerMulLeftEnd (c : Subalgebra.centralizer K (B : Set A)) :
     Module.End (↥B ⊗[K] Aᵐᵒᵖ) (Bimodule B.val) where
   toFun y := Bimodule.of B.val ((c : A) * (Bimodule.of B.val).symm y)
@@ -185,8 +197,8 @@ private theorem centralizerMulLeftEnd_apply (c : Subalgebra.centralizer K (B : S
     centralizerMulLeftEnd B c (Bimodule.of B.val x) = Bimodule.of B.val ((c : A) * x) := by
   simp [centralizerMulLeftEnd]
 
-/-- Left multiplication, as a `K`-algebra homomorphism from the centralizer of `B` to the
-endomorphism algebra of the `B ⊗[K] Aᵐᵒᵖ`-module `A`. -/
+/-- Left multiplication, as a {lean}`K`-algebra homomorphism from the centralizer of {lean}`B` to
+the endomorphism algebra of the $`B \otimes_{K} A^{mop}`-module {lean}`A`. -/
 private def centralizerAlgHom :
     Subalgebra.centralizer K (B : Set A) →ₐ[K]
       Module.End (↥B ⊗[K] Aᵐᵒᵖ) (Bimodule B.val) where
@@ -217,10 +229,10 @@ private def centralizerAlgHom :
 private theorem centralizerAlgHom_apply (c : Subalgebra.centralizer K (B : Set A)) :
     centralizerAlgHom B c = centralizerMulLeftEnd B c := rfl
 
-/-- **Left multiplication by the centralizer exhausts the `B ⊗[K] Aᵐᵒᵖ`-linear endomorphisms of
-`A`, and nothing is lost.** Injectivity is the value at `1`; surjectivity says an endomorphism `φ`
-is left multiplication by `c = φ 1`, which centralizes `B` because `φ` is linear for the left
-action of `B`. -/
+/-- *Left multiplication by the centralizer exhausts the $`B \otimes_{K} A^{mop}`-linear
+endomorphisms of {lean}`A`, and nothing is lost.* Injectivity is the value at $`1`; surjectivity
+says an endomorphism $`\varphi` is left multiplication by $`c = \varphi 1`, which centralizes
+{lean}`B` because $`\varphi` is linear for the left action of {lean}`B`. -/
 private theorem centralizerAlgHom_bijective : Function.Bijective (centralizerAlgHom B) := by
   refine ⟨fun c d hcd ↦ ?_, fun φ ↦ ?_⟩
   · -- Injectivity: an endomorphism determines its multiplier through its value at `1`.
@@ -242,26 +254,27 @@ private theorem centralizerAlgHom_bijective : Function.Bijective (centralizerAlg
     obtain ⟨x, rfl⟩ := (Bimodule.of B.val).surjective y
     simpa using (key x).symm
 
-/-- **The centralizer of a subalgebra `B ⊆ A` is the endomorphism algebra of `A` as a
-`B ⊗[K] Aᵐᵒᵖ`-module**, by left multiplication.
+/-- *The centralizer of a subalgebra $`B \subseteq A` is the endomorphism algebra of {lean}`A` as a
+$`B \otimes_{K} A^{mop}`-module*, by left multiplication.
 
-No hypothesis on `A` or `B` is needed here; the centralizer theorem below is what happens when the
-right-hand side is analysed under the hypotheses that make `B ⊗[K] Aᵐᵒᵖ` simple Artinian. -/
+No hypothesis on {lean}`A` or {lean}`B` is needed here; the centralizer theorem below is what
+happens when the right-hand side is analysed under the hypotheses that make $`B \otimes_{K} A^{mop}`
+simple Artinian. -/
 noncomputable def centralizerAlgEquivEnd :
     Subalgebra.centralizer K (B : Set A) ≃ₐ[K]
       Module.End (↥B ⊗[K] Aᵐᵒᵖ) (Bimodule B.val) :=
   AlgEquiv.ofBijective (centralizerAlgHom B) (centralizerAlgHom_bijective B)
 
-/-- The forward direction of `TauCeti.centralizerAlgEquivEnd`: `c` goes to left multiplication
-by `c`. -/
+/-- The forward direction of {name}`TauCeti.centralizerAlgEquivEnd`: {lean}`c` goes to left
+multiplication by {lean}`c`. -/
 @[simp]
 theorem centralizerAlgEquivEnd_apply (c : Subalgebra.centralizer K (B : Set A)) (x : A) :
     centralizerAlgEquivEnd B c (Bimodule.of B.val x) = Bimodule.of B.val ((c : A) * x) := by
   simp only [centralizerAlgEquivEnd, AlgEquiv.ofBijective_apply, centralizerAlgHom_apply,
     centralizerMulLeftEnd_apply]
 
-/-- The inverse direction of `TauCeti.centralizerAlgEquivEnd`: an endomorphism is recovered by
-evaluating it at `1`. -/
+/-- The inverse direction of {name}`TauCeti.centralizerAlgEquivEnd`: an endomorphism is recovered by
+evaluating it at $`1`. -/
 @[simp]
 theorem centralizerAlgEquivEnd_symm_apply (φ : Module.End (↥B ⊗[K] Aᵐᵒᵖ) (Bimodule B.val)) :
     ((centralizerAlgEquivEnd B).symm φ : A)
@@ -270,18 +283,19 @@ theorem centralizerAlgEquivEnd_symm_apply (φ : Module.End (↥B ⊗[K] Aᵐᵒ�
   rw [centralizerAlgEquivEnd_apply, LinearEquiv.symm_apply_apply, mul_one]
 
 /-- An element of a subalgebra commutes with an element of its centralizer; this is the hypothesis
-under which `Algebra.TensorProduct.lift` builds `TauCeti.tensorCentralizerAlgHom`. -/
+under which {name}`Algebra.TensorProduct.lift` builds {forward}`TauCeti.tensorCentralizerAlgHom`. -/
 private theorem commute_val_centralizer (b : B) (c : Subalgebra.centralizer K (B : Set A)) :
     Commute (B.val b) ((Subalgebra.centralizer K (B : Set A)).val c) :=
   (Subalgebra.mem_centralizer_iff K).1 c.property (b : A) b.property
 
-/-- **Multiplication `B ⊗[K] C_A(B) → A`**, as a `K`-algebra homomorphism.
+/-- *Multiplication $`B \otimes_{K} C_A(B) \to A`*, as a {lean}`K`-algebra homomorphism.
 
-An element of the centralizer commutes with every element of `B` by definition, which is exactly the
-hypothesis under which the universal property of the tensor product of algebras turns the two
-inclusions into a single homomorphism out of the tensor product. Like
-`TauCeti.centralizerAlgEquivEnd` it asks nothing of `A` or `B`; it becomes an isomorphism under the
-hypotheses of the centralizer theorem (`TauCeti.tensorCentralizerAlgEquiv`). -/
+An element of the centralizer commutes with every element of {lean}`B` by definition, which is
+exactly the hypothesis under which the universal property of the tensor product of algebras turns
+the two inclusions into a single homomorphism out of the tensor product. Like
+{name}`TauCeti.centralizerAlgEquivEnd` it asks nothing of {lean}`A` or {lean}`B`; it becomes an
+isomorphism under the hypotheses of the centralizer theorem
+({forward}`TauCeti.tensorCentralizerAlgEquiv`). -/
 noncomputable def tensorCentralizerAlgHom :
     ↥B ⊗[K] ↥(Subalgebra.centralizer K (B : Set A)) →ₐ[K] A :=
   Algebra.TensorProduct.lift B.val (Subalgebra.centralizer K (B : Set A)).val
@@ -301,17 +315,18 @@ section DimensionCount
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
   (B : Subalgebra K A) [IsSimpleRing (↥B ⊗[K] Aᵐᵒᵖ)]
 
-/-- **The dimension count behind the centralizer theorem**, asking only for what it uses: that `A`
-is finite-dimensional over the field `K` and that the ring `R = B ⊗[K] Aᵐᵒᵖ` acting on `A` is
-simple, which makes `A` nonzero, so that the factor of `finrank K A` cancelled at the end is
-nonzero. Then
+/-- *The dimension count behind the centralizer theorem*, asking only for what it uses: that
+{lean}`A` is finite-dimensional over the field {lean}`K` and that the ring
+$`R = B \otimes_{K} A^{mop}` acting on {lean}`A` is simple, which makes {lean}`A` nonzero, so that
+the factor of {lean}`finrank K A` cancelled at the end is nonzero. Then
 
-  `finrank K B * finrank K C_A(B) = finrank K A`.
+  $`\operatorname{finrank}(K, B) \cdot \operatorname{finrank}(K, C_A(B)) = \operatorname{finrank}(K, A)`.
 
-Simplicity of `R` is the only algebraic hypothesis on `B` and on `A`, and there is more than one way
-to supply it: `TauCeti.finrank_mul_finrank_centralizer` has it from `B` central simple and `A`
-simple, while `TauCeti.finrank_mul_finrank_centralizer_of_isField` has it from `B` a subfield and
-`A` central simple. -/
+Simplicity of $`R` is the only algebraic hypothesis on {lean}`B` and on {lean}`A`, and there is more
+than one way to supply it: {forward}`TauCeti.finrank_mul_finrank_centralizer` has it from {lean}`B`
+central simple and {lean}`A` simple, while
+{forward}`TauCeti.finrank_mul_finrank_centralizer_of_isField` has it from {lean}`B` a subfield and
+{lean}`A` central simple. -/
 theorem finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite :
     finrank K B * finrank K (Subalgebra.centralizer K (B : Set A)) = finrank K A := by
   have : FiniteDimensional K ↥B :=
@@ -355,28 +370,29 @@ open scoped IsMulCommutative
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [Algebra.IsCentral K A] [IsSimpleRing A]
   [FiniteDimensional K A]
 
-/-- **The dimension of the centralizer of a subfield of a central simple algebra is the
-complementary one**:
+/-- *The dimension of the centralizer of a subfield of a central simple algebra is the
+complementary one*:
 
-  `finrank K L * finrank K C_A(L) = finrank K A`.
+  $`\operatorname{finrank}(K, L) \cdot \operatorname{finrank}(K, C_A(L)) = \operatorname{finrank}(K, A)`.
 
-This is `TauCeti.finrank_mul_finrank_centralizer` with the centrality hypothesis moved from the
-subalgebra to the ambient algebra. The shared dimension count is
-`TauCeti.finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite`, whose one
-algebraic hypothesis — that `L ⊗[K] Aᵐᵒᵖ` be simple —
-`IsSimpleRing.tensorProduct_of_isCentral_right` supplies here from the simplicity of the
-field `L` and the central simplicity of `Aᵐᵒᵖ`; `L` itself is not central over `K` unless it is `K`,
-so the orientation used by `TauCeti.finrank_mul_finrank_centralizer` does not apply. -/
+This is {forward}`TauCeti.finrank_mul_finrank_centralizer` with the centrality hypothesis moved from
+the subalgebra to the ambient algebra. The shared dimension count is
+{name}`TauCeti.finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite`, whose one
+algebraic hypothesis — that $`L \otimes_{K} A^{mop}` be simple —
+{name}`IsSimpleRing.tensorProduct_of_isCentral_right` supplies here from the simplicity of the field
+{lean}`L` and the central simplicity of $`A^{mop}`; {lean}`L` itself is not central over {lean}`K`
+unless it is {lean}`K`, so the orientation used by
+{forward}`TauCeti.finrank_mul_finrank_centralizer` does not apply. -/
 theorem finrank_mul_finrank_centralizer_of_isField (L : Subalgebra K A) (hL : IsField ↥L) :
     finrank K ↥L * finrank K ↥(Subalgebra.centralizer K (L : Set A)) = finrank K A := by
   have : IsMulCommutative ↥L := ⟨⟨hL.mul_comm⟩⟩
   have : IsSimpleRing ↥L := (isSimpleRing_iff_isField ↥L).2 hL
   exact finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite L
 
-/-- **The centralizer of a subfield, through a model.** A `K`-algebra homomorphism `g : B →ₐ[K] A`
-out of a simple `L`-algebra maps `B` onto the centralizer of the image of `L` exactly when
-`[L : K] · dim_K B = dim_K A`, which is the dimension of that centralizer given by
-`TauCeti.finrank_mul_finrank_centralizer_of_isField`. -/
+/-- *The centralizer of a subfield, through a model.* A {lean}`K`-algebra homomorphism
+{lean}`g : B →ₐ[K] A` out of a simple {lean}`L`-algebra maps {lean}`B` onto the centralizer of the
+image of {lean}`L` exactly when $`[L : K] \cdot \dim_K B = \dim_K A`, which is the dimension of that
+centralizer given by {name}`TauCeti.finrank_mul_finrank_centralizer_of_isField`. -/
 theorem _root_.AlgHom.range_eq_centralizer_iff_finrank_mul_finrank_eq (L : Type*) [Field L]
     [Algebra K L] {B : Type*} [Ring B] [IsSimpleRing B] [Algebra L B] [Algebra K B]
     [IsScalarTower K L B] (g : B →ₐ[K] A) :
@@ -416,27 +432,29 @@ section Centralizer
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [IsSimpleRing A] [FiniteDimensional K A]
   (B : Subalgebra K A) [Algebra.IsCentral K B] [IsSimpleRing B]
 
-/-- **The centralizer theorem.** For a central simple `K`-subalgebra `B` of a finite-dimensional
-simple `K`-algebra `A`, the dimensions of `B` and of its centralizer are complementary:
+/-- *The centralizer theorem.* For a central simple {lean}`K`-subalgebra {lean}`B` of a
+finite-dimensional simple {lean}`K`-algebra {lean}`A`, the dimensions of {lean}`B` and of its
+centralizer are complementary:
 
-  `finrank K B * finrank K C_A(B) = finrank K A`.
+  $`\operatorname{finrank}(K, B) \cdot \operatorname{finrank}(K, C_A(B)) = \operatorname{finrank}(K, A)`.
 
 This is the dimension count of
-`TauCeti.finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite`, whose one
-algebraic hypothesis — simplicity of `B ⊗[K] Aᵐᵒᵖ` — `IsSimpleRing.tensorProduct` supplies
-from `B` central simple and `Aᵐᵒᵖ` simple. -/
+{name}`TauCeti.finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite`, whose one
+algebraic hypothesis — simplicity of $`B \otimes_{K} A^{mop}` — {name}`IsSimpleRing.tensorProduct`
+supplies from {lean}`B` central simple and $`A^{mop}` simple. -/
 theorem finrank_mul_finrank_centralizer :
     finrank K B * finrank K (Subalgebra.centralizer K (B : Set A)) = finrank K A :=
   finrank_mul_finrank_centralizer_of_isSimpleRing_tensorProduct_mulOpposite B
 
-/-- **`B` and its centralizer generate `A`, freely**: multiplication
-`B ⊗[K] C_A(B) → A` is bijective.
+/-- *{lean}`B` and its centralizer generate {lean}`A`, freely*: multiplication
+$`B \otimes_{K} C_A(B) \to A` is bijective.
 
-The source is a simple ring, being the tensor product of the central simple algebra `B` with the
-simple algebra `C_A(B)`, so the homomorphism is injective; the centralizer theorem says the two
-sides have the same dimension over `K`, so it is surjective as well.
+The source is a simple ring, being the tensor product of the central simple algebra {lean}`B` with
+the simple algebra $`C_A(B)`, so the homomorphism is injective; the centralizer theorem says the two
+sides have the same dimension over {lean}`K`, so it is surjective as well.
 
-Only the isomorphism `TauCeti.tensorCentralizerAlgEquiv` assembled from this is exported. -/
+Only the isomorphism {forward}`TauCeti.tensorCentralizerAlgEquiv` assembled from this is exported.
+-/
 private theorem tensorCentralizerAlgHom_bijective :
     Function.Bijective (tensorCentralizerAlgHom B) := by
   have := B.isSimpleRing_centralizer_of_isSimpleRing_tensorProduct
@@ -449,12 +467,12 @@ private theorem tensorCentralizerAlgHom_bijective :
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank
     (f := (tensorCentralizerAlgHom B).toLinearMap)).1 hinj
 
-/-- **The tensor decomposition along a central simple subalgebra**: for a central simple
-`K`-subalgebra `B` of a finite-dimensional simple `K`-algebra `A`,
+/-- *The tensor decomposition along a central simple subalgebra*: for a central simple
+{lean}`K`-subalgebra {lean}`B` of a finite-dimensional simple {lean}`K`-algebra {lean}`A`,
 
-  `B ⊗[K] C_A(B) ≃ₐ[K] A`,
+  $`B \otimes_{K} C_A(B) \simeq A` as $`K`-algebras,
 
-by multiplication. It is `TauCeti.tensorCentralizerAlgHom`, which a private lemma of this file
+by multiplication. It is {name}`TauCeti.tensorCentralizerAlgHom`, which a private lemma of this file
 shows to be bijective: the source is simple, so the map is injective, and the centralizer theorem
 makes the two sides equidimensional, so it is surjective too. -/
 noncomputable def tensorCentralizerAlgEquiv :
@@ -471,10 +489,10 @@ end Centralizer
 /-!
 ### Centrality of the centralizer, and the double centralizer
 
-The three statements below need `A` itself to be **central** simple, and not merely simple. This is
+The three statements below need $`A` itself to be *central* simple, and not merely simple. This is
 the first point in the file where that is so: the dimension formula and the tensor decomposition
-hold over `K` without assuming that `A` is central, but `C_A(C_A(B)) = B` genuinely fails when `A`
-has a larger center, as the second worked example at the end of the file records.
+hold over $`K` without assuming that $`A` is central, but $`C_A(C_A(B)) = B` genuinely fails when
+$`A` has a larger center, as the second worked example at the end of the file records.
 -/
 
 section DoubleCentralizer
@@ -482,29 +500,30 @@ section DoubleCentralizer
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [Algebra.IsCentral K A] [IsSimpleRing A]
   [FiniteDimensional K A] (B : Subalgebra K A) [Algebra.IsCentral K B] [IsSimpleRing B]
 
-/-- **The centralizer of a central simple subalgebra of a central simple algebra is central.**
-Together with simplicity of the centralizer, this says that `C_A(B)` is again central simple, so
+/-- *The centralizer of a central simple subalgebra of a central simple algebra is central.*
+Together with simplicity of the centralizer, this says that $`C_A(B)` is again central simple, so
 that the centralizer theorem may be applied to it in turn.
 
-The proof is the tensor decomposition `B ⊗[K] C_A(B) ≃ₐ[K] A` transported: the tensor product is
-central because `A` is, and a tensor product of algebras over a field is central only if each factor
-is, provided the other one is nontrivial (`Algebra.IsCentral.right_of_tensor_of_field`); here `B` is
-nontrivial because it is simple. -/
+The proof is the tensor decomposition $`B \otimes_{K} C_A(B) \simeq A` as $`K`-algebras transported:
+the tensor product is central because {lean}`A` is, and a tensor product of algebras over a field is
+central only if each factor is, provided the other one is nontrivial
+({name}`Algebra.IsCentral.right_of_tensor_of_field`); here {lean}`B` is nontrivial because it is
+simple. -/
 theorem centralizer_isCentral :
     Algebra.IsCentral K ↥(Subalgebra.centralizer K (B : Set A)) :=
   have : Algebra.IsCentral K (↥B ⊗[K] ↥(Subalgebra.centralizer K (B : Set A))) :=
     Algebra.IsCentral.of_algEquiv K A _ (tensorCentralizerAlgEquiv B).symm
   Algebra.IsCentral.right_of_tensor_of_field K ↥B _
 
-/-- **The degree is multiplicative along a central simple subalgebra**:
-`deg K B * deg K C_A(B) = deg K A`.
+/-- *The degree is multiplicative along a central simple subalgebra*:
+$`\operatorname{deg}(K, B) \cdot \operatorname{deg}(K, C_A(B)) = \operatorname{deg}(K, A)`.
 
 This is the dimension formula with square roots taken, the degree being the square root of the
-dimension (`TauCeti.Algebra.deg_sq`), and it is the shape in which the centralizer theorem is
-usually quoted. It is a statement about the degree of `C_A(B)`, so it needs `C_A(B)` to be
-central simple, which is `TauCeti.centralizer_isCentral` together with
+dimension ({name}`TauCeti.Algebra.deg_sq`), and it is the shape in which the centralizer theorem is
+usually quoted. It is a statement about the degree of $`C_A(B)`, so it needs $`C_A(B)` to be
+central simple, which is {name}`TauCeti.centralizer_isCentral` together with
 the simplicity theorem for centralizers; given that, it is the tensor decomposition read through
-`TauCeti.Algebra.deg_tensorProduct`. -/
+{name}`TauCeti.Algebra.deg_tensorProduct`. -/
 theorem deg_mul_deg_centralizer :
     Algebra.deg K B * Algebra.deg K ↥(Subalgebra.centralizer K (B : Set A)) = Algebra.deg K A := by
   have := B.isSimpleRing_centralizer_of_isSimpleRing_tensorProduct
@@ -519,14 +538,15 @@ end DoubleCentralizer
 
 section Example
 
-/-- The centralizer of the whole of `ℂ` in `ℂ` is `ℂ`, since `ℂ` is commutative. -/
+/-- The centralizer of the whole of $`\mathbb{C}` in $`\mathbb{C}` is $`\mathbb{C}`, since
+$`\mathbb{C}` is commutative. -/
 private theorem centralizer_top_complex :
     Subalgebra.centralizer ℝ ((⊤ : Subalgebra ℝ ℂ) : Set ℂ) = ⊤ :=
   eq_top_iff.2 fun z _ ↦ (Subalgebra.mem_centralizer_iff ℝ).2 fun w _ ↦ mul_comm w z
 
 /-- The negative control for `TauCeti.finrank_mul_finrank_centralizer`: centrality of the subalgebra
 cannot be dropped. Take `K = ℝ` and `A = B = ℂ`, a simple finite-dimensional `ℝ`-algebra which is
-**not** central over `ℝ`. Its centralizer is all of `ℂ`, so the two sides of the dimension formula
+*not* central over `ℝ`. Its centralizer is all of `ℂ`, so the two sides of the dimension formula
 are `2 * 2` and `2`. -/
 example :
     finrank ℝ (⊤ : Subalgebra ℝ ℂ) *
@@ -537,7 +557,7 @@ example :
   rw [centralizer_top_complex, htop, Complex.finrank_real_complex]
   norm_num
 
-/-- The negative control for the double-centralizer theorem: centrality of the **ambient**
+/-- The negative control for the double-centralizer theorem: centrality of the *ambient*
 algebra cannot be dropped. Take `K = ℝ` and `A = ℂ` again, and `B = ⊥`, which is central simple,
 being `ℝ` itself. Its centralizer is all of `ℂ`, and so is the centralizer of that, not `⊥`. -/
 example :

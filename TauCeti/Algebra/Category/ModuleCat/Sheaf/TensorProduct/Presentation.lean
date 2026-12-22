@@ -11,38 +11,46 @@ public import Mathlib.Basic.Finite.Sum
 public import Mathlib.CategoryTheory.Monoidal.Limits.Cokernels
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
 public import TauCeti.CategoryTheory.Monoidal.Epi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of presentations of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site. If `M` is the cokernel of
-`f : free ι ⟶ free σ` and `N` is the cokernel of `g : free κ ⟶ free τ`, then `M ⊗ N` is the
-cokernel of the morphism
+Let $`R` be a sheaf of commutative rings on a small site. If $`M` is the cokernel of
+$`f : \operatorname{free}(\iota) \longrightarrow \operatorname{free}(\sigma)` and $`N` is the
+cokernel of $`g : \operatorname{free}(\kappa) \longrightarrow \operatorname{free}(\tau)`, then
+$`M \otimes N` is the cokernel of the morphism
 
-`(free ι ⊗ free τ) ⨿ (free σ ⊗ free κ) ⟶ free σ ⊗ free τ`
+$`(\operatorname{free}(\iota) \otimes \operatorname{free}(\tau)) \amalg (\operatorname{free}(\sigma) \otimes \operatorname{free}(\kappa)) \longrightarrow \operatorname{free}(\sigma) \otimes \operatorname{free}(\tau)`
 
-given by `f ▷ free τ` and `free σ ◁ g`, and the tensor product of two free sheaves of modules is
-free on the product of the index types. Hence a presentation of `M` and a presentation of `N`
-give a presentation of `M ⊗ N`, with generators indexed by `σ × τ` and relations indexed by
-`ι × τ ⊕ σ × κ`. This is the local input for the tensor product of quasi-coherent sheaves.
+given by $`f \triangleright \operatorname{free}(\tau)` and
+$`\operatorname{free}(\sigma) \triangleleft g`, and the tensor product of two free sheaves of
+modules is free on the product of the index types. Hence a presentation of $`M` and a presentation
+of $`N` give a presentation of $`M \otimes N`, with generators indexed by $`\sigma \times \tau` and
+relations indexed by $`\iota \times \tau \oplus \sigma \times \kappa`. This is the local input for
+the tensor product of quasi-coherent sheaves.
 
 The right exactness of the tensor product comes from its closed structure, and the cokernel
-computation is Mathlib's `CategoryTheory.Limits.CokernelCofork.isColimitTensor`.
-The generator-and-relation construction is the sheaf-level analogue of
-Mathlib's `Module.Presentation.tensor` in `Mathlib.Algebra.Module.Presentation.Tensor`, by
-Joël Riou.
+computation is Mathlib's {name}`CategoryTheory.Limits.CokernelCofork.isColimitTensor`. The
+generator-and-relation construction is the sheaf-level analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Module.Presentation.Tensor")}`Module.Presentation.tensor` in
+{module -checked}`Mathlib.Algebra.Module.Presentation.Tensor`, by Joël Riou.
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.freeTensorFreeIso`: `free I ⊗ free I' ≅ free (I × I')`;
-* `SheafOfModules.GeneratingSections.tensor`: generating sections of a tensor product, indexed
-  by pairs of generating sections; they are finite when both factors are, and their generating
-  morphism is an isomorphism when both generating morphisms are
-  (`SheafOfModules.GeneratingSections.isIso_tensor_π`);
-* `SheafOfModules.Presentation.tensor`: the presentation of `M ⊗ N` built from presentations of
-  `M` and `N`, with generating sections `P.generators.tensor Q.generators`
-  (`SheafOfModules.Presentation.tensor_generators`); it is finite when both presentations are
-  finite.
+* {forward}`TauCeti.SheafOfModules.freeTensorFreeIso`:
+  $`\operatorname{free}(I) \otimes \operatorname{free}(I') \cong \operatorname{free}(I \times I')`;
+* {forward}`SheafOfModules.GeneratingSections.tensor`: generating sections of a tensor product,
+  indexed by pairs of generating sections; they are finite when both factors are, and their
+  generating morphism is an isomorphism when both generating morphisms are
+  ({forward}`SheafOfModules.GeneratingSections.isIso_tensor_π`);
+* {forward}`SheafOfModules.Presentation.tensor`: the presentation of $`M \otimes N` built from
+  presentations of $`M` and $`N`, with generating sections
+  {forward}`SheafOfModules.GeneratingSections.tensor` of the generators of $`P` and the generators
+  of $`Q` ({forward}`SheafOfModules.Presentation.tensor_generators`); it is finite when both
+  presentations are finite.
 -/
 
 public section
@@ -62,9 +70,9 @@ open _root_.SheafOfModules
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}}
 
-/-- The tensor product of the free sheaves of modules on `I` and on `I'` is the free sheaf of
-modules on `I × I'`. The generator indexed by `(i, i')` corresponds to the tensor product of the
-generators indexed by `i` and `i'` (`ιFree_freeTensorFreeIso_inv`). -/
+/-- The tensor product of the free sheaves of modules on {lean}`I` and on {lean}`I'` is the free
+sheaf of modules on $`I \times I'`. The generator indexed by $`(i, i')` corresponds to the tensor
+product of the generators indexed by $`i` and $`i'` ({forward}`ιFree_freeTensorFreeIso_inv`). -/
 def freeTensorFreeIso (I I' : Type u) :
     free (R := ringCatSheaf R) I ⊗ free I' ≅ free (I × I') :=
   (isColimitFreeCofan (R := ringCatSheaf R) (I × I')).coconePointsIsoOfNatIso
@@ -78,8 +86,8 @@ def freeTensorFreeIso (I I' : Type u) :
     (Discrete.natIso fun _ ↦ (λ_ (unit (ringCatSheaf R))).symm)
   |>.symm
 
-/-- Under `freeTensorFreeIso`, the generator indexed by `(i, i')` is the tensor product of the
-generators indexed by `i` and `i'`. -/
+/-- Under {name}`freeTensorFreeIso`, the generator indexed by $`(i, i')` is the tensor product of
+the generators indexed by {lean}`i` and {lean}`i'`. -/
 @[reassoc (attr := simp)]
 theorem ιFree_freeTensorFreeIso_inv {I I' : Type u} (i : I) (i' : I') :
     ιFree (i, i') ≫ (freeTensorFreeIso (R := R) I I').inv =
@@ -102,7 +110,7 @@ def _root_.SheafOfModules.GeneratingSections.tensor (G : M.GeneratingSections)
     infer_instance
 
 /-- The generating morphism of the tensor product is the tensor product of the generating
-morphisms, read through `freeTensorFreeIso`. -/
+morphisms, read through {name}`freeTensorFreeIso`. -/
 @[simp]
 theorem _root_.SheafOfModules.GeneratingSections.tensor_π (G : M.GeneratingSections)
     (H : N.GeneratingSections) :
@@ -114,16 +122,18 @@ instance _root_.SheafOfModules.GeneratingSections.isFiniteType_tensor (G : M.Gen
     (H : N.GeneratingSections) [G.IsFiniteType] [H.IsFiniteType] : (G.tensor H).IsFiniteType where
   finite := inferInstanceAs (Finite (G.I × H.I))
 
-/-- If the generating morphisms of `G` and `H` are isomorphisms, that is, `G` and `H` exhibit
-`M` and `N` as free, then so is the generating morphism of `G.tensor H`. -/
+/-- If the generating morphisms of {lean}`G` and {lean}`H` are isomorphisms, that is, {lean}`G` and
+{lean}`H` exhibit {lean}`M` and {lean}`N` as free, then so is the generating morphism of
+{lean}`G.tensor H`. -/
 instance _root_.SheafOfModules.GeneratingSections.isIso_tensor_π (G : M.GeneratingSections)
     (H : N.GeneratingSections) [IsIso G.π] [IsIso H.π] : IsIso (G.tensor H).π := by
   rw [GeneratingSections.tensor_π]
   exact IsIso.comp_isIso' (Iso.isIso_inv _) inferInstance
 
-/-- The tensor product of presentations of `M` and `N` is a presentation of `M ⊗ N`. Its
-generators are indexed by pairs of generators, and its relations by a relation of `M` paired
-with a generator of `N`, or a generator of `M` paired with a relation of `N`. -/
+/-- The tensor product of presentations of {lean}`M` and {lean}`N` is a presentation of
+$`M \otimes N`. Its generators are indexed by pairs of generators, and its relations by a relation
+of {lean}`M` paired with a generator of {lean}`N`, or a generator of {lean}`M` paired with a
+relation of {lean}`N`. -/
 @[expose, simps! relations_I relations_s]
 def _root_.SheafOfModules.Presentation.tensor (P : M.Presentation) (Q : N.Presentation) :
     (M ⊗ N).Presentation :=

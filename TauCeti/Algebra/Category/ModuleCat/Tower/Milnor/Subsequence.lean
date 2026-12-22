@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Naturality
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Subsequence
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Cofinal restriction of limit complexes
 
@@ -21,24 +23,27 @@ The statements apply to every complex shape, including integer-graded chains and
 The limit and projection comparisons require no surjectivity of the transitions.
 For the Milnor injection we assume surjectivity of the degreewise shifts.
 
-The left square of the Milnor sequence compares the connecting maps from `lim¹`
-before and after passage to a cofinal subsequence. In the short exact sequence
-of complexes defining the connecting map, the middle product restricts to the
-selected indices, while the right product sums over the intervening blocks.
-The latter operation induces `ModuleTower.limOneSubsequenceEquiv` on homology
-modulo the image of the shift, including when the indices repeat.
+The left square of the Milnor sequence compares the connecting maps from $`\lim^1` before and after
+passage to a cofinal subsequence. In the short exact sequence of complexes defining the connecting
+map, the middle product restricts to the selected indices, while the right product sums over the
+intervening blocks. The latter operation induces
+{name (full := TauCeti.ModuleTower.limOneSubsequenceEquiv)}`ModuleTower.limOneSubsequenceEquiv` on
+homology modulo the image of the shift, including when the indices repeat.
 
 We use the connecting-map naturality argument of
-`TauCeti.ComplexTower.limOneToHomology_naturality` with these two distinct maps.
+{name}`TauCeti.ComplexTower.limOneToHomology_naturality` with these two distinct maps.
 
-The construction uses `ComplexTower.isLimitLimComplexCone` and Mathlib's
-`Functor.Initial.isLimitWhiskerEquiv`; the module-valued comparison is
-`ModuleTower.limSubsequenceEquiv`.
+The construction uses
+{name (full := TauCeti.ComplexTower.isLimitLimComplexCone)}`ComplexTower.isLimitLimComplexCone` and
+Mathlib's
+{name (full := CategoryTheory.Functor.Initial.isLimitWhiskerEquiv)}`Functor.Initial.isLimitWhiskerEquiv`;
+the module-valued comparison is
+{name (full := TauCeti.ModuleTower.limSubsequenceEquiv)}`ModuleTower.limSubsequenceEquiv`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341.
 -/
 
 public section

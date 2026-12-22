@@ -10,53 +10,66 @@ public import TauCeti.Algebra.Category.ModuleCat.Smooth.Coreflection
 public import TauCeti.RingTheory.Pure.Basic
 public import TauCeti.Topology.LocallyConstant.CharFn
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and complete modules over locally constant functions
 
-Let `T` be a Hausdorff space (typically a locally profinite set) and `Λ` a commutative ring, and
-write `C(T, Λ) = LocallyConstant T Λ`. Every compact open `U ⊆ T` gives an idempotent
-`1_U = U.charFn Λ` of `C(T, Λ)`, and these idempotents multiply like the sets intersect. For a
-`C(T, Λ)`-module `M`, multiplication by `1_U` projects `M` onto `1_U·M`, the part of `M` supported
-on `U`.
+Let $`T` be a Hausdorff space (typically a locally profinite set) and $`\Lambda` a commutative ring,
+and write $`C(T, \Lambda)` for the ring {name}`LocallyConstant` of locally constant functions
+$`T \to \Lambda`. Every compact open $`U \subseteq T` gives an idempotent
+$`1_U = \operatorname{charFn}(U, \Lambda)` of $`C(T, \Lambda)`, and these idempotents multiply like
+the sets intersect. For a $`C(T, \Lambda)`-module $`M`, multiplication by $`1_U` projects $`M` onto
+$`1_U\cdot M`, the part of $`M` supported on $`U`.
 
-* `M` is *smooth* when every vector is fixed by some `1_U`. These are the smooth modules
-  (`TauCeti.smoothModules`) for the family of ideals `TauCeti.compactOpenIdeal T Λ U` of functions
-  vanishing on `U` (`TauCeti.smoothModules_compactOpenIdeal_iff`), so the general theory of smooth
-  modules applies; in particular the smooth part `M^s = ⋃_U 1_U·M` is `TauCeti.smoothPart`.
-  Equivalently, `M^s = C_c(T, Λ) • M` for the ideal `C_c(T, Λ)` of compactly supported functions
-  (`TauCeti.smoothPart_compactOpenIdeal_eq_smul_top`), and the multiplication map
-  `C_c(T, Λ) ⊗ M → M` is injective (`TauCeti.compactlySupportedIdeal_lid_comp_rTensor_injective`)
-  with image `M^s` (`TauCeti.compactlySupportedTensorEquivSmoothPart`). So `M` is smooth exactly
-  when `C_c(T, Λ) ⊗ M → M` is bijective (`TauCeti.smoothModules_compactOpenIdeal_iff_bijective`).
-* `M` is *complete* (`TauCeti.completeModules`) when the canonical map `M → M^c` is bijective,
-  where `M^c = lim_U 1_U·M` (`TauCeti.completePart`) is the limit over the compact opens, with
-  transition maps multiplication by `1_V` for `V ⊆ U`.
+* $`M` is _smooth_ when every vector is fixed by some $`1_U`. These are the smooth modules
+  ({name}`TauCeti.smoothModules`) for the family of ideals
+  $`\operatorname{compactOpenIdeal}(T, \Lambda, U)` of functions vanishing on $`U`
+  ({forward}`TauCeti.smoothModules_compactOpenIdeal_iff`), so the general theory of smooth modules
+  applies; in particular the smooth part $`M^s = \bigcup_U 1_U\cdot M` is
+  {name}`TauCeti.smoothPart`. Equivalently, $`M^s = C_c(T, \Lambda) \cdot M` for the ideal
+  $`C_c(T, \Lambda)` of compactly supported functions
+  ({forward}`TauCeti.smoothPart_compactOpenIdeal_eq_smul_top`), and the multiplication map
+  $`C_c(T, \Lambda) \otimes M \to M` is injective
+  ({forward}`TauCeti.compactlySupportedIdeal_lid_comp_rTensor_injective`) with image $`M^s`
+  ({forward}`TauCeti.compactlySupportedTensorEquivSmoothPart`). So $`M` is smooth exactly when
+  $`C_c(T, \Lambda) \otimes M \to M` is bijective
+  ({forward}`TauCeti.smoothModules_compactOpenIdeal_iff_bijective`).
+* $`M` is _complete_ ({forward}`TauCeti.completeModules`) when the canonical map $`M \to M^c` is
+  bijective, where $`M^c = \lim_U 1_U\cdot M` ({forward}`TauCeti.completePart`) is the limit over
+  the compact opens, with transition maps multiplication by $`1_V` for $`V \subseteq U`.
 
-The two constructions are projectors: `M^s` is smooth and `M^c` is complete
-(`TauCeti.completeModules_completePart`). They exchange the two notions without loss:
-`(M^c)^s` is the image of `M^s` in `M^c` (`TauCeti.smoothPart_completePart`), so `M ≅ (M^c)^s` for
-smooth `M`, and `(M^s)^c ≅ M^c` for every `M` (`TauCeti.completePartSmoothPartEquiv`). Hence
-`M ↦ M^c` and `N ↦ N^s` are mutually inverse equivalences between the categories of smooth and of
-complete `C(T, Λ)`-modules (`TauCeti.smoothCompleteEquivalence`). If `T` is compact, every
-module is both smooth and complete, while for nontrivial `Λ` the regular module `C(T, Λ)` is
-smooth only when `T` is compact.
+The two constructions are projectors: $`M^s` is smooth and $`M^c` is complete
+({forward}`TauCeti.completeModules_completePart`). They exchange the two notions without loss:
+$`(M^c)^s` is the image of $`M^s` in $`M^c` ({forward}`TauCeti.smoothPart_completePart`), so
+$`M \cong (M^c)^s` for smooth $`M`, and $`(M^s)^c \cong M^c` for every $`M`
+({forward}`TauCeti.completePartSmoothPartEquiv`). Hence $`M \mapsto M^c` and $`N \mapsto N^s` are
+mutually inverse equivalences between the categories of smooth and of complete
+$`C(T, \Lambda)`-modules ({forward}`TauCeti.smoothCompleteEquivalence`). If $`T` is compact, every
+module is both smooth and complete, while for nontrivial $`\Lambda` the regular module
+$`C(T, \Lambda)` is smooth only when $`T` is compact.
 
-These categories matter because, for a locally profinite set `T`, both are equivalent to the
-category of sheaves of `Λ`-modules on `T`, through compactly supported and through global sections
-respectively (Hansen–Kaletha–Weinstein, Lemma B.2.5, not proved here). In this way smooth
-`C(T, Λ)`-modules describe étale sheaves on the constant diamond attached to `T` over a geometric
-point.
+These categories matter because, for a locally profinite set $`T`, both are equivalent to the
+category of sheaves of $`\Lambda`-modules on $`T`, through compactly supported and through global
+sections respectively (Hansen–Kaletha–Weinstein, Lemma B.2.5, not proved here). In this way smooth
+$`C(T, \Lambda)`-modules describe étale sheaves on the constant diamond attached to $`T` over a
+geometric point.
 
 ## Main definitions
 
-* `TauCeti.compactOpenIdeal T Λ U`: the ideal of `C(T, Λ)` of functions vanishing on `U`.
-* `TauCeti.completePart T Λ M`: the module `M^c = lim_U 1_U·M`.
-* `TauCeti.compactlySupportedTensorEquivSmoothPart T Λ M`: the isomorphism
-  `C_c(T, Λ) ⊗ M ≅ M^s`, `f ⊗ m ↦ f • m`.
-* `TauCeti.toCompletePart T Λ M`: the canonical map `M → M^c`, `m ↦ (1_U • m)_U`.
-* `TauCeti.completeModules T Λ`: the modules `M` for which `M → M^c` is bijective.
-* `TauCeti.smoothCompleteEquivalence T Λ`: the equivalence between smooth and complete modules.
+* $`\operatorname{compactOpenIdeal}(T, \Lambda, U)`: the ideal of $`C(T, \Lambda)` of functions
+  vanishing on $`U`.
+* $`\operatorname{completePart}(T, \Lambda, M)`: the module $`M^c = \lim_U 1_U\cdot M`.
+* $`\operatorname{compactlySupportedTensorEquivSmoothPart}(T, \Lambda, M)`: the isomorphism
+  $`C_c(T, \Lambda) \otimes M \cong M^s`, $`f \otimes m \mapsto f \cdot m`.
+* $`\operatorname{toCompletePart}(T, \Lambda, M)`: the canonical map $`M \to M^c`,
+  $`m \mapsto (1_U \cdot m)_U`.
+* $`\operatorname{completeModules}(T, \Lambda)`: the modules $`M` for which $`M \to M^c` is
+  bijective.
+* $`\operatorname{smoothCompleteEquivalence}(T, \Lambda)`: the equivalence between smooth and
+  complete modules.
 
 ## References
 
@@ -77,10 +90,11 @@ variable (T : Type u) [TopologicalSpace T] (Λ : Type w) [CommRing Λ]
 
 /-! ### The ideals of functions vanishing on a compact open set -/
 
-/-- For a compact open subset `U` of `T`, the ideal of `C(T, Λ)` of the locally constant functions
-vanishing on `U`. It is generated by `1 - 1_U` (`TauCeti.compactOpenIdeal_eq_span`), and a
-`C(T, Λ)`-module is smooth for this family of ideals when each vector is fixed by `1_U` for some
-compact open `U` (`TauCeti.smoothModules_compactOpenIdeal_iff`). -/
+/-- For a compact open subset {lean}`U` of {lean}`T`, the ideal of $`C(T, \Lambda)` of the locally
+constant functions vanishing on {lean}`U`. It is generated by $`1 - 1_U`
+({forward}`TauCeti.compactOpenIdeal_eq_span`), and a $`C(T, \Lambda)`-module is smooth for this
+family of ideals when each vector is fixed by $`1_U` for some compact open {lean}`U`
+({forward}`TauCeti.smoothModules_compactOpenIdeal_iff`). -/
 def compactOpenIdeal (U : CompactOpens T) : Ideal (LocallyConstant T Λ) where
   carrier := {f | ∀ x ∈ U, f x = 0}
   add_mem' hf hg x hx := by simp [hf x hx, hg x hx]
@@ -106,7 +120,7 @@ theorem one_sub_charFn_mem_compactOpenIdeal (U : CompactOpens T) :
     1 - U.charFn Λ ∈ compactOpenIdeal T Λ U := fun x hx => by
   simp [sub_apply, CompactOpens.charFn_apply_of_mem hx]
 
-/-- A function vanishing on `U` is unchanged by multiplication with `1 - 1_U`. -/
+/-- A function vanishing on {lean}`U` is unchanged by multiplication with $`1 - 1_U`. -/
 theorem mul_one_sub_charFn_of_mem_compactOpenIdeal {U : CompactOpens T}
     {f : LocallyConstant T Λ} (hf : f ∈ compactOpenIdeal T Λ U) : f * (1 - U.charFn Λ) = f :=
   LocallyConstant.ext fun x => by
@@ -114,7 +128,7 @@ theorem mul_one_sub_charFn_of_mem_compactOpenIdeal {U : CompactOpens T}
     · simp [hf x hx]
     · simp [mul_apply, sub_apply, CompactOpens.charFn_apply_of_notMem hx]
 
-/-- The ideal of functions vanishing on `U` is generated by `1 - 1_U`. -/
+/-- The ideal of functions vanishing on {lean}`U` is generated by $`1 - 1_U`. -/
 theorem compactOpenIdeal_eq_span (U : CompactOpens T) :
     compactOpenIdeal T Λ U = Ideal.span {1 - U.charFn Λ} := by
   refine le_antisymm (fun f hf => Ideal.mem_span_singleton'.2
@@ -122,7 +136,7 @@ theorem compactOpenIdeal_eq_span (U : CompactOpens T) :
   rw [Ideal.span_le, Set.singleton_subset_iff]
   exact one_sub_charFn_mem_compactOpenIdeal U
 
-/-- A vector is killed by the functions vanishing on `U` exactly when `1_U` fixes it. -/
+/-- A vector is killed by the functions vanishing on {lean}`U` exactly when $`1_U` fixes it. -/
 theorem forall_mem_compactOpenIdeal_smul_eq_zero_iff {M : Type*} [AddCommGroup M]
     [Module (LocallyConstant T Λ) M] {U : CompactOpens T} {m : M} :
     (∀ a ∈ compactOpenIdeal T Λ U, a • m = 0) ↔ U.charFn Λ • m = m := by
@@ -136,34 +150,34 @@ theorem forall_mem_compactOpenIdeal_smul_eq_zero_iff {M : Type*} [AddCommGroup M
 
 section Smooth
 
-/-- A `C(T, Λ)`-module is smooth exactly when every vector is fixed by `1_U` for some compact
-open `U`. -/
+/-- A $`C(T, \Lambda)`-module is smooth exactly when every vector is fixed by $`1_U` for some
+compact open $`U`. -/
 theorem smoothModules_compactOpenIdeal_iff {M : ModuleCat.{v} (LocallyConstant T Λ)} :
     smoothModules (compactOpenIdeal T Λ) M ↔ ∀ m : M, ∃ U : CompactOpens T, U.charFn Λ • m = m := by
   simp only [smoothModules_iff, forall_mem_compactOpenIdeal_smul_eq_zero_iff]
 
 variable {M : Type v} [AddCommGroup M] [Module (LocallyConstant T Λ) M]
 
-/-- A vector lies in the smooth part `M^s` exactly when it is fixed by `1_U` for some compact
-open `U`. -/
+/-- A vector lies in the smooth part $`M^s` exactly when it is fixed by $`1_U` for some compact
+open $`U`. -/
 theorem mem_smoothPart_compactOpenIdeal_iff {m : M} :
     m ∈ smoothPart (compactOpenIdeal T Λ) M ↔ ∃ U : CompactOpens T, U.charFn Λ • m = m := by
   rw [mem_smoothPart_iff_of_mul_mem directed_compactOpenIdeal
     fun b U => ⟨U, fun a ha => Ideal.mul_mem_right b _ ha⟩]
   simp only [forall_mem_compactOpenIdeal_smul_eq_zero_iff]
 
-/-- Every `1_U • m` lies in the smooth part: `1_U·M ⊆ M^s`. -/
+/-- Every $`1_U \cdot m` lies in the smooth part: $`1_U\cdot M \subseteq M^s`. -/
 theorem charFn_smul_mem_smoothPart (U : CompactOpens T) (m : M) :
     U.charFn Λ • m ∈ smoothPart (compactOpenIdeal T Λ) M :=
   mem_smoothPart_compactOpenIdeal_iff.2 ⟨U, by rw [← mul_smul, (U.isIdempotentElem_charFn Λ).eq]⟩
 
-/-- If `T` is compact, every `C(T, Λ)`-module is smooth. -/
+/-- If {lean}`T` is compact, every $`C(T, \Lambda)`-module is smooth. -/
 theorem smoothModules_compactOpenIdeal_of_compactSpace [CompactSpace T]
     (M : ModuleCat.{v} (LocallyConstant T Λ)) : smoothModules (compactOpenIdeal T Λ) M :=
   smoothModules_compactOpenIdeal_iff.2 fun _ => ⟨⊤, by simp⟩
 
-/-- For a nontrivial ring `Λ`, the regular module `C(T, Λ)` is smooth exactly when `T` is
-compact: `1` is fixed by `1_U` only for `U = T`. -/
+/-- For a nontrivial ring {lean}`Λ`, the regular module $`C(T, \Lambda)` is smooth exactly when
+{lean}`T` is compact: $`1` is fixed by $`1_U` only for $`U = T`. -/
 theorem smoothModules_compactOpenIdeal_self_iff [Nontrivial Λ] :
     smoothModules (compactOpenIdeal T Λ)
         (ModuleCat.of (LocallyConstant T Λ) (LocallyConstant T Λ)) ↔ CompactSpace T := by
@@ -182,8 +196,8 @@ open LocallyConstant TensorProduct
 
 variable {M : Type v} [AddCommGroup M] [Module (LocallyConstant T Λ) M]
 
-/-- The smooth part of a module `M` is `C_c(T, Λ) • M`, the submodule spanned by the `f • m` with
-`f` a compactly supported locally constant function. -/
+/-- The smooth part of a module {lean}`M` is $`C_c(T, \Lambda) \cdot M`, the submodule spanned by
+the $`f \cdot m` with $`f` a compactly supported locally constant function. -/
 theorem smoothPart_compactOpenIdeal_eq_smul_top :
     smoothPart (compactOpenIdeal T Λ) M = compactlySupportedIdeal T Λ • ⊤ := by
   refine le_antisymm (fun m hm => ?_) (Submodule.smul_le.2 fun f hf m _ => ?_)
@@ -195,17 +209,19 @@ theorem smoothPart_compactOpenIdeal_eq_smul_top :
 
 omit [T2Space T] in
 variable (T Λ M) in
-/-- The multiplication map `C_c(T, Λ) ⊗ M → M`, `f ⊗ m ↦ f • m`, is injective for every
-`C(T, Λ)`-module `M`, since the ideal `C_c(T, Λ)` is pure. -/
+/-- The multiplication map $`C_c(T, \Lambda) \otimes M \to M`, $`f \otimes m \mapsto f \cdot m`, is
+injective for every $`C(T, \Lambda)`-module {lean}`M`, since the ideal $`C_c(T, \Lambda)` is pure.
+-/
 theorem compactlySupportedIdeal_lid_comp_rTensor_injective : Function.Injective
     ((TensorProduct.lid _ M).toLinearMap ∘ₗ (compactlySupportedIdeal T Λ).subtype.rTensor M) :=
   (TensorProduct.lid _ M).injective.comp (Ideal.subtype_rTensor_injective_of_pure _ M)
 
 variable (T Λ M) in
-/-- The isomorphism `C_c(T, Λ) ⊗ M ≅ M^s`, `f ⊗ m ↦ f • m`, between the tensor product of a
-`C(T, Λ)`-module `M` with the ideal `C_c(T, Λ)` of compactly supported functions and the smooth
-part of `M`. The multiplication map `C_c(T, Λ) ⊗ M → M` is injective for every `M`, since the
-ideal `C_c(T, Λ)` is pure, and its image is `M^s`. -/
+/-- The isomorphism $`C_c(T, \Lambda) \otimes M \cong M^s`, $`f \otimes m \mapsto f \cdot m`,
+between the tensor product of a $`C(T, \Lambda)`-module {lean}`M` with the ideal $`C_c(T, \Lambda)`
+of compactly supported functions and the smooth part of {lean}`M`. The multiplication map
+$`C_c(T, \Lambda) \otimes M \to M` is injective for every {lean}`M`, since the ideal
+$`C_c(T, \Lambda)` is pure, and its image is $`M^s`. -/
 noncomputable def compactlySupportedTensorEquivSmoothPart :
     compactlySupportedIdeal T Λ ⊗[LocallyConstant T Λ] M ≃ₗ[LocallyConstant T Λ]
       smoothPart (compactOpenIdeal T Λ) M :=
@@ -222,8 +238,8 @@ theorem compactlySupportedTensorEquivSmoothPart_tmul_coe (f : compactlySupported
       (f : LocallyConstant T Λ) • m := by
   simp [compactlySupportedTensorEquivSmoothPart]
 
-/-- A `C(T, Λ)`-module `M` is smooth exactly when the multiplication map
-`C_c(T, Λ) ⊗ M → M`, `f ⊗ m ↦ f • m`, is bijective. -/
+/-- A $`C(T, \Lambda)`-module {lean}`M` is smooth exactly when the multiplication map
+$`C_c(T, \Lambda) \otimes M \to M`, $`f \otimes m \mapsto f \cdot m`, is bijective. -/
 theorem smoothModules_compactOpenIdeal_iff_bijective {M : ModuleCat.{v} (LocallyConstant T Λ)} :
     smoothModules (compactOpenIdeal T Λ) M ↔ Function.Bijective
       ((TensorProduct.lid _ M).toLinearMap ∘ₗ (compactlySupportedIdeal T Λ).subtype.rTensor M) := by
@@ -240,10 +256,11 @@ section CompletePart
 variable (T Λ) (M : Type v) [AddCommGroup M] [Module (LocallyConstant T Λ) M]
   {N : Type*} [AddCommGroup N] [Module (LocallyConstant T Λ) N]
 
-/-- The *complete part* `M^c = lim_U 1_U·M` of a `C(T, Λ)`-module `M`: the limit, over the compact
-opens `U` of `T`, of the modules `1_U·M`, with transition maps multiplication by `1_V` for
-`V ⊆ U`. It is the submodule of families `x : CompactOpens T → M` with `1_V • x U = x (U ⊓ V)` for
-all `U` and `V`: for `V = U` this says that `x U` lies in `1_U·M`, and for `V ⊆ U` it is the
+/-- The _complete part_ $`M^c = \lim_U 1_U\cdot M` of a $`C(T, \Lambda)`-module {lean}`M`: the
+limit, over the compact opens $`U` of {lean}`T`, of the modules $`1_U\cdot M`, with transition maps
+multiplication by $`1_V` for $`V \subseteq U`. It is the submodule of families $`x` of type
+{lean}`CompactOpens T → M` with $`1_V \cdot x U = x (U \sqcap V)` for all $`U` and $`V`: for
+$`V = U` this says that $`x(U)` lies in $`1_U\cdot M`, and for $`V \subseteq U` it is the
 compatibility of the family with the transition maps. -/
 def completePart : Submodule (LocallyConstant T Λ) (CompactOpens T → M) where
   carrier := {x | ∀ U V, V.charFn Λ • x U = x (U ⊓ V)}
@@ -260,24 +277,24 @@ theorem mem_completePart_iff {x : CompactOpens T → M} :
     x ∈ completePart T Λ M ↔ ∀ U V, V.charFn Λ • x U = x (U ⊓ V) :=
   Iff.rfl
 
-/-- Two points of `M^c` are equal when all their coordinates are. -/
+/-- Two points of $`M^c` are equal when all their coordinates are. -/
 @[ext]
 theorem completePart.ext {x y : completePart T Λ M}
     (h : ∀ U, (x : CompactOpens T → M) U = (y : CompactOpens T → M) U) : x = y :=
   Subtype.ext (funext h)
 
-/-- The `U`-th coordinate of a point of `M^c` lies in `1_U·M`. -/
+/-- The {lean}`U`-th coordinate of a point of $`M^c` lies in $`1_U\cdot M`. -/
 theorem charFn_smul_apply_self_of_mem_completePart {x : CompactOpens T → M}
     (hx : x ∈ completePart T Λ M) (U : CompactOpens T) : U.charFn Λ • x U = x U := by
   rw [hx U U, inf_idem]
 
-/-- The coordinates of a point of `M^c` are compatible with the transition maps. -/
+/-- The coordinates of a point of $`M^c` are compatible with the transition maps. -/
 theorem charFn_smul_apply_of_le_of_mem_completePart {x : CompactOpens T → M}
     (hx : x ∈ completePart T Λ M) {U V : CompactOpens T} (h : V ≤ U) :
     V.charFn Λ • x U = x V := by
   rw [hx U V, inf_eq_right.2 h]
 
-/-- The coordinates of a point of `M^c` lie in the smooth part `M^s`. -/
+/-- The coordinates of a point of $`M^c` lie in the smooth part $`M^s`. -/
 theorem apply_mem_smoothPart_of_mem_completePart {x : CompactOpens T → M}
     (hx : x ∈ completePart T Λ M) (U : CompactOpens T) :
     x U ∈ smoothPart (compactOpenIdeal T Λ) M := by
@@ -286,7 +303,7 @@ theorem apply_mem_smoothPart_of_mem_completePart {x : CompactOpens T → M}
 
 variable (T Λ M)
 
-/-- The canonical map `M → M^c = lim_U 1_U·M`, `m ↦ (1_U • m)_U`. -/
+/-- The canonical map $`M \to M^c = \lim_U 1_U\cdot M`, $`m \mapsto (1_U \cdot m)_U`. -/
 noncomputable def toCompletePart : M →ₗ[LocallyConstant T Λ] completePart T Λ M :=
   LinearMap.codRestrict (completePart T Λ M)
     (LinearMap.pi fun U => LinearMap.lsmul (LocallyConstant T Λ) M (U.charFn Λ)) fun m U V => by
@@ -300,27 +317,28 @@ theorem toCompletePart_apply_coe (m : M) (U : CompactOpens T) :
     (toCompletePart T Λ M m : CompactOpens T → M) U = U.charFn Λ • m :=
   (rfl)
 
-/-- In `M^c`, the `1_U`-part of a point `x` is the image of its `U`-th coordinate:
-`1_U • x = (1_V • x U)_V`. -/
+/-- In $`M^c`, the $`1_U`-part of a point {lean}`x` is the image of its {lean}`U`-th coordinate:
+$`1_U \cdot x = (1_V \cdot x U)_V`. -/
 theorem charFn_smul_eq_toCompletePart (x : completePart T Λ M) (U : CompactOpens T) :
     U.charFn Λ • x = toCompletePart T Λ M ((x : CompactOpens T → M) U) := by
   ext V
   rw [toCompletePart_apply_coe, x.property U V, inf_comm]
   exact x.property V U
 
-/-- A point of `M^c` fixed by `1_U` is the image of its `U`-th coordinate. -/
+/-- A point of $`M^c` fixed by $`1_U` is the image of its {lean}`U`-th coordinate. -/
 theorem eq_toCompletePart_of_charFn_smul_eq {x : completePart T Λ M} {U : CompactOpens T}
     (hx : U.charFn Λ • x = x) : x = toCompletePart T Λ M ((x : CompactOpens T → M) U) := by
   rw [← charFn_smul_eq_toCompletePart, hx]
 
-/-- A point of `M^c` fixed by `1_W` has the same coordinates at `W` and at every `U ⊇ W`. -/
+/-- A point of $`M^c` fixed by $`1_W` has the same coordinates at {lean}`W` and at every
+$`U \supseteq W`. -/
 theorem apply_eq_apply_of_charFn_smul_eq {x : completePart T Λ M} {U W : CompactOpens T}
     (hx : W.charFn Λ • x = x) (h : W ≤ U) :
     (x : CompactOpens T → M) U = (x : CompactOpens T → M) W := by
   have := congr_fun (congrArg Subtype.val hx) U
   rw [← this, Submodule.coe_smul, Pi.smul_apply, x.property U W, inf_eq_right.2 h]
 
-/-- The map `M → M^c` is injective on the smooth part `M^s`. -/
+/-- The map $`M \to M^c` is injective on the smooth part $`M^s`. -/
 theorem injective_toCompletePart_comp_subtype :
     Function.Injective
       (toCompletePart T Λ M ∘ₗ (smoothPart (compactOpenIdeal T Λ) M).subtype) := by
@@ -331,7 +349,7 @@ theorem injective_toCompletePart_comp_subtype :
   simp only [LinearMap.comp_apply, Submodule.subtype_apply, toCompletePart_apply_coe, hU] at this
   exact Subtype.ext this
 
-/-- For a smooth module `M`, the map `M → M^c` is injective. -/
+/-- For a smooth module {lean}`M`, the map $`M \to M^c` is injective. -/
 theorem injective_toCompletePart_of_smoothModules
     (hM : smoothModules (compactOpenIdeal T Λ) (ModuleCat.of (LocallyConstant T Λ) M)) :
     Function.Injective (toCompletePart T Λ M) := fun m n h =>
@@ -339,7 +357,7 @@ theorem injective_toCompletePart_of_smoothModules
       smoothPart (compactOpenIdeal T Λ) M) = ⟨n, mem_smoothPart_of_smoothModules hM n⟩ from
     injective_toCompletePart_comp_subtype h
 
-/-- The smooth part of `M^c` is the image of the smooth part of `M`: `(M^c)^s = M^s`. -/
+/-- The smooth part of $`M^c` is the image of the smooth part of {lean}`M`: $`(M^c)^s = M^s`. -/
 theorem smoothPart_completePart :
     smoothPart (compactOpenIdeal T Λ) (completePart T Λ M) =
       (smoothPart (compactOpenIdeal T Λ) M).map (toCompletePart T Λ M) := by
@@ -348,7 +366,8 @@ theorem smoothPart_completePart :
   exact ⟨(x : CompactOpens T → M) U, apply_mem_smoothPart_of_mem_completePart x.property U,
     (eq_toCompletePart_of_charFn_smul_eq hU).symm⟩
 
-/-- For a smooth module `M`, the map `M → M^c` identifies `M` with the smooth part of `M^c`. -/
+/-- For a smooth module {lean}`M`, the map $`M \to M^c` identifies {lean}`M` with the smooth part of
+$`M^c`. -/
 noncomputable def smoothPartCompletePartEquiv
     (hM : smoothModules (compactOpenIdeal T Λ) (ModuleCat.of (LocallyConstant T Λ) M)) :
     M ≃ₗ[LocallyConstant T Λ] smoothPart (compactOpenIdeal T Λ) (completePart T Λ M) :=
@@ -368,7 +387,7 @@ theorem smoothPartCompletePartEquiv_apply_coe
   (rfl)
 
 variable (T Λ) in
-/-- A linear map `f : M → N` induces `M^c → N^c`, applying `f` coordinatewise. -/
+/-- A linear map $`f : M \to N` induces $`M^c \to N^c`, applying {lean}`f` coordinatewise. -/
 def completePartMap (f : M →ₗ[LocallyConstant T Λ] N) :
     completePart T Λ M →ₗ[LocallyConstant T Λ] completePart T Λ N :=
   LinearMap.restrict (LinearMap.compLeft f (CompactOpens T)) fun x hx U V => by
@@ -390,14 +409,14 @@ theorem completePartMap_comp {P : Type*} [AddCommGroup P] [Module (LocallyConsta
     completePartMap T Λ (g ∘ₗ f) = completePartMap T Λ g ∘ₗ completePartMap T Λ f :=
   (rfl)
 
-/-- The map `M → M^c` is natural in `M`. -/
+/-- The map $`M \to M^c` is natural in {lean}`M`. -/
 theorem completePartMap_comp_toCompletePart (f : M →ₗ[LocallyConstant T Λ] N) :
     completePartMap T Λ f ∘ₗ toCompletePart T Λ M = toCompletePart T Λ N ∘ₗ f := by
   ext m U
   simp
 
-/-- The inclusion of the smooth part induces a bijection `(M^s)^c → M^c`: every coordinate of a
-point of `M^c` already lies in `M^s`. -/
+/-- The inclusion of the smooth part induces a bijection $`(M^s)^c \to M^c`: every coordinate of a
+point of $`M^c` already lies in $`M^s`. -/
 theorem bijective_completePartMap_subtype_smoothPart :
     Function.Bijective
       (completePartMap T Λ (smoothPart (compactOpenIdeal T Λ) M).subtype) := by
@@ -407,7 +426,7 @@ theorem bijective_completePartMap_subtype_smoothPart :
   exact apply_mem_smoothPart_of_mem_completePart x.property U
 
 variable (T Λ M) in
-/-- The complete part of the smooth part is the complete part: `(M^s)^c ≅ M^c`. -/
+/-- The complete part of the smooth part is the complete part: $`(M^s)^c \cong M^c`. -/
 noncomputable def completePartSmoothPartEquiv :
     completePart T Λ (smoothPart (compactOpenIdeal T Λ) M) ≃ₗ[LocallyConstant T Λ]
       completePart T Λ M :=
@@ -428,8 +447,8 @@ section Complete
 
 variable (T Λ)
 
-/-- The *complete* `C(T, Λ)`-modules: those `M` for which the canonical map `M → M^c` to the limit
-`M^c = lim_U 1_U·M` is bijective. -/
+/-- The _complete_ $`C(T, \Lambda)`-modules: those $`M` for which the canonical map $`M \to M^c` to
+the limit $`M^c = \lim_U 1_U\cdot M` is bijective. -/
 @[expose]
 def completeModules : ObjectProperty (ModuleCat.{v} (LocallyConstant T Λ)) :=
   fun M => Function.Bijective (toCompletePart T Λ M)
@@ -442,7 +461,7 @@ theorem completeModules_iff {M : ModuleCat.{v} (LocallyConstant T Λ)} :
 
 variable {M : Type v} [AddCommGroup M] [Module (LocallyConstant T Λ) M]
 
-/-- The map `M^c → (M^c)^c` is bijective. -/
+/-- The map $`M^c \to (M^c)^c` is bijective. -/
 theorem bijective_toCompletePart_completePart :
     Function.Bijective (toCompletePart T Λ (completePart T Λ M)) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun x h => completePart.ext fun U => ?_, fun y => ?_⟩
@@ -474,13 +493,13 @@ theorem bijective_toCompletePart_completePart :
   refine ⟨⟨x, hx⟩, completePart.ext fun U => ?_⟩
   rw [toCompletePart_apply_coe, charFn_smul_eq_toCompletePart, hy U]
 
-/-- The complete part `M^c` is complete: `(M^c)^c ≅ M^c`. -/
+/-- The complete part $`M^c` is complete: $`(M^c)^c \cong M^c`. -/
 theorem completeModules_completePart :
     completeModules T Λ (ModuleCat.of (LocallyConstant T Λ) (completePart T Λ M)) :=
   bijective_toCompletePart_completePart
 
-/-- If `T` is compact, every `C(T, Λ)`-module is complete: `M^c ≅ M` through the coordinate at
-`T` itself. -/
+/-- If {lean}`T` is compact, every $`C(T, \Lambda)`-module is complete: $`M^c \cong M` through the
+coordinate at {lean}`T` itself. -/
 theorem completeModules_of_compactSpace [CompactSpace T]
     (M : ModuleCat.{v} (LocallyConstant T Λ)) : completeModules T Λ M := by
   refine ⟨fun m n h => ?_, fun x => ⟨(x : CompactOpens T → M) ⊤, ?_⟩⟩
@@ -495,7 +514,7 @@ section Equivalence
 
 variable (T Λ)
 
-/-- The complete part `M ↦ M^c` as an endofunctor of `C(T, Λ)`-modules. -/
+/-- The complete part $`M \mapsto M^c` as an endofunctor of $`C(T, \Lambda)`-modules. -/
 @[expose]
 noncomputable def completePartFunctor :
     ModuleCat.{max u v} (LocallyConstant T Λ) ⥤ ModuleCat.{max u v} (LocallyConstant T Λ) where
@@ -512,7 +531,7 @@ theorem completePartFunctor_map_hom {M N : ModuleCat.{max u v} (LocallyConstant 
     (f : M ⟶ N) : ((completePartFunctor T Λ).map f).hom = completePartMap T Λ f.hom :=
   rfl
 
-/-- The complete part as a functor from smooth to complete `C(T, Λ)`-modules. -/
+/-- The complete part as a functor from smooth to complete $`C(T, \Lambda)`-modules. -/
 @[expose]
 noncomputable def smoothToComplete :
     (smoothModules (compactOpenIdeal T Λ) :
@@ -536,7 +555,7 @@ theorem smoothToComplete_map_hom_hom
     ((smoothToComplete T Λ).map f).hom.hom = completePartMap T Λ f.hom.hom :=
   (rfl)
 
-/-- The smooth part as a functor from complete to smooth `C(T, Λ)`-modules. -/
+/-- The smooth part as a functor from complete to smooth $`C(T, \Lambda)`-modules. -/
 @[expose]
 noncomputable def completeToSmooth :
     (completeModules T Λ :
@@ -561,9 +580,9 @@ theorem completeToSmooth_map_hom_hom
       map_smoothPart_le f.hom.hom (Submodule.mem_map_of_mem hm) :=
   (rfl)
 
-/-- The complete part `M ↦ M^c` and the smooth part `N ↦ N^s` are mutually inverse equivalences
-between the categories of smooth and of complete `C(T, Λ)`-modules. The unit is the map
-`M → (M^c)^s` induced by `M → M^c`, and the counit is `(N^s)^c ≅ N^c ≅ N`. -/
+/-- The complete part $`M \mapsto M^c` and the smooth part $`N \mapsto N^s` are mutually inverse
+equivalences between the categories of smooth and of complete $`C(T, \Lambda)`-modules. The unit is
+the map $`M \to (M^c)^s` induced by $`M \to M^c`, and the counit is $`(N^s)^c \cong N^c \cong N`. -/
 @[expose]
 noncomputable def smoothCompleteEquivalence :
     (smoothModules (compactOpenIdeal T Λ) :
@@ -607,7 +626,7 @@ theorem smoothCompleteEquivalence_inverse :
     (smoothCompleteEquivalence.{u, v} T Λ).inverse = completeToSmooth T Λ :=
   (rfl)
 
-/-- The unit `M → (M^c)^s` of the equivalence is induced by `M → M^c`. -/
+/-- The unit $`M \to (M^c)^s` of the equivalence is induced by $`M \to M^c`. -/
 @[simp]
 theorem smoothCompleteEquivalence_unitIso_hom_app_hom_hom
     (M : (smoothModules (compactOpenIdeal T Λ) :
@@ -624,8 +643,8 @@ theorem smoothCompleteEquivalence_unitIso_inv_app_hom_hom
       (smoothPartCompletePartEquiv M.property).symm.toLinearMap :=
   (rfl)
 
-/-- The counit `(N^s)^c → N` sends `x` to the vector whose image in `N^c` has the same coordinates
-as `x`. -/
+/-- The counit $`(N^s)^c \to N` sends {lean}`x` to the vector whose image in $`N^c` has the same
+coordinates as {lean}`x`. -/
 theorem toCompletePart_smoothCompleteEquivalence_counitIso_hom_app
     (N : (completeModules T Λ :
       ObjectProperty (ModuleCat.{max u v} (LocallyConstant T Λ))).FullSubcategory)
@@ -635,7 +654,8 @@ theorem toCompletePart_smoothCompleteEquivalence_counitIso_hom_app
       completePartSmoothPartEquiv T Λ N.obj x :=
   (LinearEquiv.ofBijective _ N.property).apply_symm_apply _
 
-/-- The inverse of the counit sends `y : N` to the point of `(N^s)^c` with coordinates `1_U • y`. -/
+/-- The inverse of the counit sends $`y : N` to the point of $`(N^s)^c` with coordinates
+$`1_U \cdot y`. -/
 theorem completePartSmoothPartEquiv_smoothCompleteEquivalence_counitIso_inv_app
     (N : (completeModules T Λ :
       ObjectProperty (ModuleCat.{max u v} (LocallyConstant T Λ))).FullSubcategory) (y : N.obj) :

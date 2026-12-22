@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.Restriction
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.TensorProduct.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Basic
 public import TauCeti.CategoryTheory.Sites.CoversTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of invertible sheaves
@@ -18,10 +21,10 @@ result gives closure of invertible sheaves under tensor product.
 
 ## Main declarations
 
-* `SheafOfModules.LocalTrivializations.tensorProduct` constructs a local trivialization atlas for
-  the tensor product of two locally trivialized sheaves;
-* `SheafOfModules.IsInvertible.tensorProduct` proves closure of invertible sheaves under tensor
-  product.
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.tensorProduct)}`SheafOfModules.LocalTrivializations.tensorProduct`
+  constructs a local trivialization atlas for the tensor product of two locally trivialized sheaves;
+* {forward (full := TauCeti.SheafOfModules.IsInvertible.tensorProduct)}`SheafOfModules.IsInvertible.tensorProduct`
+  proves closure of invertible sheaves under tensor product.
 
 These declarations provide the site-level closure result used to define tensor products of line
 bundles and, subsequently, the tensor operation in the Picard group.

@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Dualizable
 
+set_option doc.verso true
+
 /-!
 # Quasicoherence of internal Hom from a finite locally free sheaf
 
-For a locally free sheaf of finite type `M` and a quasicoherent sheaf `N`, the sheaf
-`𝓗om(M, N)` is quasicoherent. The target need not be of finite type. This allows the ordinary
-sheaf internal Hom from a finite locally free source to restrict to quasicoherent sheaves.
+For a locally free sheaf of finite type $`M` and a quasicoherent sheaf $`N`, the sheaf
+$`\mathcal{H}om(M, N)` is quasicoherent. The target need not be of finite type. This allows the
+ordinary sheaf internal Hom from a finite locally free source to restrict to quasicoherent sheaves.
 
-The proof uses the canonical dual-tensor comparison from `TauCeti.dualTensorIhom`, the finite
-local freeness of `𝓗om(M, 𝒪)` from `SheafOfModules.isFiniteLocallyFree_ihom_unit`, and closure
-of quasicoherence under tensor products.
+The proof uses the canonical dual-tensor comparison from {name}`TauCeti.dualTensorIhom`, the finite
+local freeness of $`\mathcal{H}om(M, \mathcal{O})` from
+{name}`SheafOfModules.isFiniteLocallyFree_ihom_unit`, and closure of quasicoherence under tensor
+products.
 -/
 
 public section

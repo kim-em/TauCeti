@@ -10,30 +10,35 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Abelian.Exact
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product functor on towers of modules
 
-The product `∏ₙ Aₙ` of the terms of a tower `A` of `R`-modules is functorial in `A`. This file
-packages it as an additive functor `ModuleTower R ⥤ ModuleCat R`, shows that it is exact (products
-of modules are exact), hence preserves homology, and records the shift maps
-`δ(x)ₙ = xₙ - φₙ(xₙ₊₁)` and the projections `∏ₖ Aₖ → Aₙ` as natural transformations. The limit
-`lim A` is likewise functorial, and its inclusion into `∏ₙ Aₙ` is a natural transformation whose
-composite with the shift vanishes; for a tower with vanishing `lim¹`, for instance one with
-surjective transitions, the resulting sequence `0 → lim A → ∏ₙ Aₙ → ∏ₙ Aₙ → 0` is short exact.
+The product $`\prod_n A_n` of the terms of a tower $`A` of $`R`-modules is functorial in $`A`. This
+file packages it as an additive functor from towers of $`R`-modules to $`R`-modules, shows that it
+is exact (products of modules are exact), hence preserves homology, and records the shift maps
+$`\delta(x)_n = x_n - \varphi_n(x_{n+1})` and the projections $`\prod_k A_k \to A_n` as natural
+transformations. The limit $`\lim A` is likewise functorial, and its inclusion into $`\prod_n A_n`
+is a natural transformation whose composite with the shift vanishes; for a tower with vanishing
+$`\lim^1`, for instance one with surjective transitions, the resulting sequence
+$`0 \to \lim A \to \prod_n A_n \to \prod_n A_n \to 0` is short exact.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.productFunctor`: the product functor `A ↦ ∏ₙ Aₙ` on towers, which is exact
-  (`TauCeti.ModuleTower.exact_map_productFunctor`) and preserves homology.
-* `TauCeti.ModuleTower.shiftNatTrans`: the shift maps `δ`, as a natural endomorphism of the
-  product functor.
-* `TauCeti.ModuleTower.productπ`: the projections `∏ₖ Aₖ → Aₙ`, related to the shift by
-  `TauCeti.ModuleTower.shiftNatTrans_comp_productπ`.
-* `TauCeti.ModuleTower.limFunctor`: the limit functor `A ↦ lim A` on towers, with the inclusion
-  `TauCeti.ModuleTower.limι : lim A → ∏ₙ Aₙ`.
-* `TauCeti.ModuleTower.shortExact_limι_shiftNatTrans`: for a tower with vanishing `lim¹`,
-  `0 → lim A → ∏ₙ Aₙ → ∏ₙ Aₙ → 0` is short exact.
+* {forward}`TauCeti.ModuleTower.productFunctor`: the product functor $`A \mapsto \prod_n A_n` on
+  towers, which is exact ({forward}`TauCeti.ModuleTower.exact_map_productFunctor`) and preserves
+  homology.
+* {forward}`TauCeti.ModuleTower.shiftNatTrans`: the shift maps $`\delta`, as a natural endomorphism
+  of the product functor.
+* {forward}`TauCeti.ModuleTower.productπ`: the projections $`\prod_k A_k \to A_n`, related to the
+  shift by {forward}`TauCeti.ModuleTower.shiftNatTrans_comp_productπ`.
+* {forward}`TauCeti.ModuleTower.limFunctor`: the limit functor $`A \mapsto \lim A` on towers, with
+  the inclusion {forward}`TauCeti.ModuleTower.limι`$`\colon \lim A \to \prod_n A_n`.
+* {forward}`TauCeti.ModuleTower.shortExact_limι_shiftNatTrans`: for a tower with vanishing
+  $`\lim^1`, $`0 \to \lim A \to \prod_n A_n \to \prod_n A_n \to 0` is short exact.
 -/
 
 public section
@@ -50,7 +55,7 @@ namespace ModuleTower
 
 variable (R : Type u) [Ring R]
 
-/-- The product functor `A ↦ ∏ₙ Aₙ` on towers of `R`-modules. -/
+/-- The product functor $`A \mapsto \prod_n A_n` on towers of {lean}`R`-modules. -/
 @[expose, simps]
 def productFunctor : ModuleTower.{v} R ⥤ ModuleCat.{v} R where
   obj F := ModuleCat.of R F.Product
@@ -80,7 +85,8 @@ theorem exact_map_productFunctor {S : ShortComplex (ModuleTower.{v} R)} (hS : S.
 instance : (productFunctor.{v} R).PreservesHomology :=
   Functor.preservesHomology_of_map_exact _ fun _ hS ↦ exact_map_productFunctor hS
 
-/-- The shift maps `δ(x)ₙ = xₙ - φₙ(xₙ₊₁)`, as a natural endomorphism of the product functor. -/
+/-- The shift maps $`\delta(x)_n = x_n - \varphi_n(x_{n+1})`, as a natural endomorphism of the
+product functor. -/
 @[expose, simps]
 def shiftNatTrans : productFunctor.{v} R ⟶ productFunctor.{v} R where
   app F := ModuleCat.ofHom F.shift
@@ -88,8 +94,8 @@ def shiftNatTrans : productFunctor.{v} R ⟶ productFunctor.{v} R where
     ext1
     exact shift_natural f
 
-/-- The projection `∏ₖ Aₖ → Aₙ`, as a natural transformation from the product functor to the
-evaluation at `n`. -/
+/-- The projection $`\prod_k A_k \to A_n`, as a natural transformation from the product functor to
+the evaluation at {lean}`n`. -/
 @[expose, simps]
 def productπ (n : ℕ) :
     productFunctor.{v} R ⟶ (evaluation ℕᵒᵖ (ModuleCat.{v} R)).obj (op n) where
@@ -98,8 +104,8 @@ def productπ (n : ℕ) :
     ext x : 2
     exact productMap_apply f x n
 
-/-- The shift followed by the projection onto `Aₙ` is the projection onto `Aₙ` minus the
-projection onto `Aₙ₊₁` followed by the transition `Aₙ₊₁ → Aₙ`. -/
+/-- The shift followed by the projection onto $`A_n` is the projection onto $`A_n` minus the
+projection onto $`A_{n+1}` followed by the transition $`A_{n+1} \to A_n`. -/
 theorem shiftNatTrans_comp_productπ (n : ℕ) :
     shiftNatTrans.{v} R ≫ productπ R n =
       productπ R n - productπ R (n + 1) ≫
@@ -109,7 +115,7 @@ theorem shiftNatTrans_comp_productπ (n : ℕ) :
   -- Both sides are `xₙ - φₙ(xₙ₊₁)`, by `shift_apply` and `transition_def`.
   exact (F.shift_apply x n).trans (by rw [transition_def]; rfl)
 
-/-- The limit functor `A ↦ lim A` on towers of `R`-modules. -/
+/-- The limit functor $`A \mapsto \lim A` on towers of {lean}`R`-modules. -/
 @[expose, simps]
 def limFunctor : ModuleTower.{v} R ⥤ ModuleCat.{v} R where
   obj F := ModuleCat.of R F.lim
@@ -126,8 +132,8 @@ instance : (limFunctor.{v} R).Additive where
     ext1
     exact limMap_add f g
 
-/-- The inclusion `lim A → ∏ₙ Aₙ`, as a natural transformation from the limit functor to the
-product functor. -/
+/-- The inclusion $`\lim A \to \prod_n A_n`, as a natural transformation from the limit functor to
+the product functor. -/
 def limι : limFunctor.{v} R ⟶ productFunctor.{v} R where
   app F := ModuleCat.ofHom F.lim.subtype
   naturality _ _ f := by
@@ -139,7 +145,8 @@ theorem limι_app (F : ModuleTower.{v} R) :
     (limι R).app F = ModuleCat.ofHom F.lim.subtype :=
   (rfl)
 
-/-- The inclusion of the limit followed by the shift vanishes: `lim A` is the kernel of `δ`. -/
+/-- The inclusion of the limit followed by the shift vanishes: $`\lim A` is the kernel of $`\delta`.
+-/
 @[reassoc]
 theorem limι_app_comp_shiftNatTrans_app (F : ModuleTower.{v} R) :
     (limι R).app F ≫ (shiftNatTrans R).app F = 0 := by
@@ -147,9 +154,9 @@ theorem limι_app_comp_shiftNatTrans_app (F : ModuleTower.{v} R) :
   exact (exact_lim_subtype_shift F).apply_apply_eq_zero x
 
 variable {R} in
-/-- For a tower with vanishing `lim¹`, `0 → lim A → ∏ₙ Aₙ → ∏ₙ Aₙ → 0` is short exact, the second
-map being the shift `δ`. This applies to towers with surjective transitions
-(`TauCeti.ModuleTower.subsingleton_limOne_of_surjective`). -/
+/-- For a tower with vanishing $`\lim^1`, $`0 \to \lim A \to \prod_n A_n \to \prod_n A_n \to 0` is
+short exact, the second map being the shift $`\delta`. This applies to towers with surjective
+transitions ({name}`TauCeti.ModuleTower.subsingleton_limOne_of_surjective`). -/
 theorem shortExact_limι_shiftNatTrans {F : ModuleTower.{v} R} (hF : Subsingleton F.limOne) :
     (ShortComplex.mk _ _ (limι_app_comp_shiftNatTrans_app R F)).ShortExact where
   exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2

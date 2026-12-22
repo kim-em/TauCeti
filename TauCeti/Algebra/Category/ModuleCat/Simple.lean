@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Simple
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Simple quotients of modules
 

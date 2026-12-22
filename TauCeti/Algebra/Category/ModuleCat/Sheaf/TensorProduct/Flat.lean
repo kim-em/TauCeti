@@ -13,39 +13,44 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.SheafOfModules
 import TauCeti.CategoryTheory.Monoidal.Limits
 import TauCeti.CategoryTheory.Abelian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of free module sheaves on representables
 
-Let `R` be a sheaf of commutative rings on a small site. A sheaf of `R`-modules `M` is flat when
-`M ⊗ -` is an exact functor, that is, when `tensorLeft M` preserves finite limits; this is the
-condition Mathlib's `Module.Flat.iff_preservesFiniteLimits_tensorLeft` gives for modules.
+Let $`R` be a sheaf of commutative rings on a small site. A sheaf of $`R`-modules $`M` is flat when
+$`M \otimes -` is an exact functor, that is, when $`\operatorname{tensorLeft}(M)` preserves finite
+limits; this is the condition Mathlib's {name}`Module.Flat.iff_preservesFiniteLimits_tensorLeft`
+gives for modules.
 
 The tensor product of sheaves of modules is the sheafification of the sectionwise tensor product,
-and sheafification is exact. Hence if tensoring with a presheaf of modules `P` preserves
+and sheafification is exact. Hence if tensoring with a presheaf of modules $`P` preserves
 monomorphisms, so does tensoring with its sheafification
-(`PresheafOfModules.preservesMonomorphisms_tensorLeft_sheafification_obj`). Tensoring with a sheaf
-of modules is right exact, since it has a right adjoint, so preserving monomorphisms already makes
-it exact (`CategoryTheory.Functor.preservesFiniteLimits_of_preservesMonomorphisms`, for any right
-exact functor between abelian categories).
-Hence the sheafification of a sectionwise flat presheaf of modules is flat
-(`PresheafOfModulesOfCommRing.preservesFiniteLimits_tensorLeft_sheafification_obj_of_flat`),
+({forward}`PresheafOfModules.preservesMonomorphisms_tensorLeft_sheafification_obj`). Tensoring with
+a sheaf of modules is right exact, since it has a right adjoint, so preserving monomorphisms already
+makes it exact ({name}`CategoryTheory.Functor.preservesFiniteLimits_of_preservesMonomorphisms`, for
+any right exact functor between abelian categories). Hence the sheafification of a sectionwise flat
+presheaf of modules is flat
+({forward}`PresheafOfModulesOfCommRing.preservesFiniteLimits_tensorLeft_sheafification_obj_of_flat`),
 in particular that of a projective presheaf of modules
-(`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_obj_of_projective`).
+({forward}`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_obj_of_projective`).
 
-Applied to the free presheaf of modules on a presheaf of sets, which is sectionwise free, this
-shows that its sheafification is flat
-(`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_free_obj`). In particular the
-free module sheaf `SheafOfModules.freeYonedaFunctor R U` on an object `U` of
-the site, the extension by zero `j_{U!} R|_U` of the structure sheaf, is flat
-(`SheafOfModules.preservesFiniteLimits_tensorLeft_freeYonedaFunctor_obj`). Together with the
-fact that these sheaves form a separating family (`SheafOfModules.isSeparating_freeYonedaFunctor`),
-they provide flat generators of the category of sheaves of modules, from which flat resolutions
-of complexes of sheaves of modules are built.
+Applied to the free presheaf of modules on a presheaf of sets, which is sectionwise free, this shows
+that its sheafification is flat
+({forward}`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_free_obj`). In
+particular the free module sheaf {name}`SheafOfModules.freeYonedaFunctor` applied to $`R` and $`U`
+on an object $`U` of the site, the extension by zero $`j_{U!} R|_U` of the structure sheaf, is flat
+({forward}`SheafOfModules.preservesFiniteLimits_tensorLeft_freeYonedaFunctor_obj`). Together with
+the fact that these sheaves form a separating family
+({name}`SheafOfModules.isSeparating_freeYonedaFunctor`), they provide flat generators of the
+category of sheaves of modules, from which flat resolutions of complexes of sheaves of modules are
+built.
 
 Free module sheaves on arbitrary bases are also flat
-(`TauCeti.SheafOfModules.preservesFiniteLimits_tensorLeft_free`): they are coproducts of the
-tensor unit, and coproducts of sheaves of modules are exact.
+({forward}`TauCeti.SheafOfModules.preservesFiniteLimits_tensorLeft_free`): they are coproducts of
+the tensor unit, and coproducts of sheaves of modules are exact.
 
 ## References
 
@@ -68,8 +73,8 @@ open TauCeti.SheafOfModules
 
 namespace PresheafOfModules
 
-/-- If tensoring with a presheaf of modules `P` preserves monomorphisms, then so does tensoring
-with its sheafification. -/
+/-- If tensoring with a presheaf of modules {lean}`P` preserves monomorphisms, then so does
+tensoring with its sheafification. -/
 lemma preservesMonomorphisms_tensorLeft_sheafification_obj
     (P : PresheafOfModules.{u} (ringCatSheaf R).obj) [(tensorLeft P).PreservesMonomorphisms] :
     (tensorLeft ((sheafification.{u} (𝟙 (ringCatSheaf R).obj)).obj P)).PreservesMonomorphisms
@@ -156,7 +161,7 @@ instance _root_.TauCeti.SheafOfModules.preservesFiniteLimits_tensorLeft_free (I 
   exact (isColimitFreeCofan I).preservesFiniteLimits_tensorLeft fun _ ↦
     (inferInstance : PreservesFiniteLimits (tensorLeft (𝟙_ _)))
 
-/-- The free module sheaf on an object `U` of the site is flat: tensoring with it is exact. -/
+/-- The free module sheaf on an object {lean}`U` of the site is flat: tensoring with it is exact. -/
 instance preservesFiniteLimits_tensorLeft_freeYonedaFunctor_obj (U : C) :
     PreservesFiniteLimits (tensorLeft ((freeYonedaFunctor (ringCatSheaf R)).obj U)) := by
   rw [freeYonedaFunctor_obj]

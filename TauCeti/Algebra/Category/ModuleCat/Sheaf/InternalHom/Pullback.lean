@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Stalk
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 
+set_option doc.verso true
+
 /-!
 # Stalks of the pullback comparison for internal Hom
 
 For a morphism of ringed spaces, the canonical pullback comparison
-`CategoryTheory.Functor.ihomComparison` for internal Hom
+{name}`CategoryTheory.Functor.ihomComparison` for internal Hom
 commutes, on stalks, with the linear-map base change map. The vertical maps are
-`SheafOfModules.ihomStalkComparison` and its scalar extension, using
-`TauCeti.SheafOfModules.pullbackStalkEquiv` to identify stalks of pullbacks.
+{name}`SheafOfModules.ihomStalkComparison` and its scalar extension, using
+{name}`TauCeti.SheafOfModules.pullbackStalkEquiv` to identify stalks of pullbacks.
 This is the comparison square used in the stalk proof of flat base change
 (Stacks Project, Tag 0C6I). The square itself applies to arbitrary module sheaves
 and arbitrary morphisms of ringed spaces.

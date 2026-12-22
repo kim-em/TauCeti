@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.CategoryTheory.Sites.LocalProperties
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of sheaves of modules are local
 

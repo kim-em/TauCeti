@@ -8,56 +8,71 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import TauCeti.Algebra.Cellular.CellModule
 import TauCeti.RingTheory.Semisimple.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of simple modules of a cellular algebra
 
-Over a field `K`, Graham and Lehrer classify the simple left modules of a cellular `K`-algebra `B`
-in terms of its cell modules `d.CellModule μ` and the radicals `d.cellRadical μ` of their canonical
-bilinear forms `d.cellForm μ`:
+Over a field $`K`, Graham and Lehrer classify the simple left modules of a cellular $`K`-algebra
+$`B` in terms of its cell modules $`\operatorname{CellModule}(d, \mu)` and the radicals
+$`\operatorname{cellRadical}(d, \mu)` of their canonical bilinear forms
+$`\operatorname{cellForm}(d, \mu)`:
 
-* **Scalar endomorphisms (Proposition 2.6):** whenever `d.cellForm μ ≠ 0`, every `B`-linear
-  endomorphism of the simple quotient `L(μ) = d.CellModule μ ⧸ d.cellRadical μ` is given by scalar
-  multiplication from `K` (`TauCeti.CellularBasis.endCellModuleQuotientAlgEquiv`), without assuming
-  that `K` is algebraically closed.
-* **Triangularity of homomorphisms (Proposition 3.2):** a nonzero `B`-linear map from
-  `d.CellModule ν` into `d.CellModule μ ⧸ d.cellRadical μ` forces `ν = μ ∨ ν < μ`
-  (`TauCeti.CellularBasis.eq_or_lt_of_linearMap_cellModule_quotient_ne_zero`), and hence `ν ≤ μ`
-  (`TauCeti.CellularBasis.le_of_linearMap_cellModule_quotient_ne_zero`).
-* **Pairwise non-isomorphism (Theorem 3.4(i)):** for cells with nonzero form, `L(μ)` and `L(ν)` are
-  `B`-linearly equivalent if and only if `μ = ν`
-  (`TauCeti.CellularBasis.nonempty_cellModule_quotient_linearEquiv_iff`), and for any `ν ≠ μ` the
-  hom space between `d.CellModule ν ⧸ d.cellRadical ν` and `d.CellModule μ ⧸ d.cellRadical μ` is a
-  subsingleton (`TauCeti.CellularBasis.subsingleton_linearMap_cellModule_quotient_of_ne`).
-* **Exhaustiveness (Theorem 3.4(ii)):** when `<` on `Λ` is well-founded (in particular for any
-  finite cell preorder), every simple `B`-module is `B`-linearly equivalent to `L(μ)` for a unique
-  cell `μ` with `d.cellForm μ ≠ 0`
-  (`TauCeti.CellularBasis.existsUnique_cellForm_ne_zero_and_nonempty_linearEquiv`), and its
-  `B`-endomorphism algebra is isomorphic to `K`
-  (`TauCeti.CellularBasis.endAlgEquivOfIsSimpleModule`).
+* *Scalar endomorphisms (Proposition 2.6):* whenever $`\operatorname{cellForm}(d, \mu) \ne 0`, every
+  $`B`-linear endomorphism of the simple quotient
+  $`L(\mu) = \operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)` is given by
+  scalar multiplication from $`K` ({forward}`TauCeti.CellularBasis.endCellModuleQuotientAlgEquiv`),
+  without assuming that $`K` is algebraically closed.
+* *Triangularity of homomorphisms (Proposition 3.2):* a nonzero $`B`-linear map from
+  $`\operatorname{CellModule}(d, \nu)` into
+  $`\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)` forces
+  $`\nu = \mu \lor \nu < \mu`
+  ({forward}`TauCeti.CellularBasis.eq_or_lt_of_linearMap_cellModule_quotient_ne_zero`), and hence
+  $`\nu \le \mu` ({forward}`TauCeti.CellularBasis.le_of_linearMap_cellModule_quotient_ne_zero`).
+* *Pairwise non-isomorphism (Theorem 3.4(i)):* for cells with nonzero form, $`L(\mu)` and $`L(\nu)`
+  are $`B`-linearly equivalent if and only if $`\mu = \nu`
+  ({forward}`TauCeti.CellularBasis.nonempty_cellModule_quotient_linearEquiv_iff`), and for any
+  $`\nu \ne \mu` the hom space between
+  $`\operatorname{CellModule}(d, \nu) / \operatorname{cellRadical}(d, \nu)` and
+  $`\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)` is a subsingleton
+  ({forward}`TauCeti.CellularBasis.subsingleton_linearMap_cellModule_quotient_of_ne`).
+* *Exhaustiveness (Theorem 3.4(ii)):* when $`<` on $`\Lambda` is well-founded (in particular for any
+  finite cell preorder), every simple $`B`-module is $`B`-linearly equivalent to $`L(\mu)` for a
+  unique cell $`\mu` with $`\operatorname{cellForm}(d, \mu) \ne 0`
+  ({forward}`TauCeti.CellularBasis.existsUnique_cellForm_ne_zero_and_nonempty_linearEquiv`), and its
+  $`B`-endomorphism algebra is isomorphic to $`K`
+  ({forward}`TauCeti.CellularBasis.endAlgEquivOfIsSimpleModule`).
 
 ## Main definitions
 
-* `TauCeti.CellularBasis.endCellModuleQuotientAlgEquiv`: the `K`-algebra isomorphism
-  `Module.End B (d.CellModule μ ⧸ d.cellRadical μ) ≃ₐ[K] K` for a cell with `d.cellForm μ ≠ 0`.
-* `TauCeti.CellularBasis.endAlgEquivOfIsSimpleModule`: the `K`-algebra isomorphism
-  `Module.End B S ≃ₐ[K] K` for any simple `B`-module `S` when `[WellFoundedLT Λ]`.
+* {forward}`TauCeti.CellularBasis.endCellModuleQuotientAlgEquiv`: the $`K`-algebra isomorphism
+  $`\operatorname{End}_B(\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)) \simeq_{K\text{-alg}} K`
+  for a cell with $`\operatorname{cellForm}(d, \mu) \ne 0`.
+* {forward}`TauCeti.CellularBasis.endAlgEquivOfIsSimpleModule`: the $`K`-algebra isomorphism
+  $`\operatorname{End}_B(S) \simeq_{K\text{-alg}} K` for any simple $`B`-module $`S` when $`<` on
+  $`\Lambda` is well-founded.
 
 ## Main results
 
-* `TauCeti.CellularBasis.eq_or_lt_of_linearMap_cellModule_quotient_ne_zero`,
-  `TauCeti.CellularBasis.le_of_linearMap_cellModule_quotient_ne_zero`: a nonzero map
-  `d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ` implies `ν = μ ∨ ν < μ` (and `ν ≤ μ`).
-* `TauCeti.CellularBasis.nonempty_cellModule_quotient_linearEquiv_iff`: simple cell quotients at
-  `μ` and `ν` are isomorphic if and only if `μ = ν`.
-* `TauCeti.CellularBasis.existsUnique_cellForm_ne_zero_and_nonempty_linearEquiv`: every simple
-  `B`-module is isomorphic to a unique `d.CellModule μ ⧸ d.cellRadical μ` with `d.cellForm μ ≠ 0`.
-* `TauCeti.CellularBasis.finrank_end_eq_one_of_isSimpleModule`: every simple `B`-module has
-  one-dimensional endomorphism algebra over `K`.
+* {forward}`TauCeti.CellularBasis.eq_or_lt_of_linearMap_cellModule_quotient_ne_zero`,
+  {forward}`TauCeti.CellularBasis.le_of_linearMap_cellModule_quotient_ne_zero`: a nonzero map from
+  $`\operatorname{CellModule}(d, \nu)` to
+  $`\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)`, linear over $`B`,
+  implies $`\nu = \mu \lor \nu < \mu` (and $`\nu \le \mu`).
+* {forward}`TauCeti.CellularBasis.nonempty_cellModule_quotient_linearEquiv_iff`: simple cell
+  quotients at $`\mu` and $`\nu` are isomorphic if and only if $`\mu = \nu`.
+* {forward}`TauCeti.CellularBasis.existsUnique_cellForm_ne_zero_and_nonempty_linearEquiv`: every
+  simple $`B`-module is isomorphic to a unique
+  $`\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)` with
+  $`\operatorname{cellForm}(d, \mu) \ne 0`.
+* {forward}`TauCeti.CellularBasis.finrank_end_eq_one_of_isSimpleModule`: every simple $`B`-module
+  has one-dimensional endomorphism algebra over $`K`.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Proposition 2.6, Proposition 3.2, and Theorem 3.4.
 -/
 
@@ -74,8 +89,9 @@ variable {K B Λ : Type*} [Field K] [Ring B] [Algebra K B] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)] [∀ μ, DecidableEq (M μ)]
   (d : CellularBasis K B M)
 
-/-- A cell with nonzero form admits indices `s t : M μ` such that `d.gramMatrix μ s t ≠ 0` and the
-image of `d.cellBasis μ t` in `d.CellModule μ ⧸ d.cellRadical μ` is nonzero. -/
+/-- A cell with nonzero form admits indices $`s t : M \mu` such that
+$`\operatorname{gramMatrix}(d, \mu, s, t) \ne 0` and the image of
+$`\operatorname{cellBasis}(d, \mu, t)` in {lean}`d.CellModule μ ⧸ d.cellRadical μ` is nonzero. -/
 private theorem exists_gramMatrix_ne_zero_and_mk_ne_zero {μ : Λ} (h : d.cellForm μ ≠ 0) :
     ∃ s t : M μ, d.gramMatrix μ s t ≠ 0 ∧
       (Submodule.Quotient.mk (d.cellBasis μ t) : d.CellModule μ ⧸ d.cellRadical μ) ≠ 0 := by
@@ -84,9 +100,10 @@ private theorem exists_gramMatrix_ne_zero_and_mk_ne_zero {μ : Λ} (h : d.cellFo
     hst (by rw [← d.cellForm_cellBasis, (d.isSymm_cellForm μ).eq, (d.mem_cellRadical μ _).mp hrad])
   exact ⟨s, t, hst, mt (Submodule.Quotient.mk_eq_zero (d.cellRadical μ)).mp ht⟩
 
-/-- **Graham–Lehrer Proposition 2.6 (scalar endomorphisms).** Over any field `K`, if
-`d.cellForm μ ≠ 0`, the structure map `K → Module.End B (d.CellModule μ ⧸ d.cellRadical μ)` is
-bijective: every `B`-linear endomorphism of the simple cell quotient is scalar multiplication. -/
+/-- *Graham–Lehrer Proposition 2.6 (scalar endomorphisms).* Over any field {lean}`K`, if
+{lean}`d.cellForm μ ≠ 0`, the structure map
+{lean}`K → Module.End B (d.CellModule μ ⧸ d.cellRadical μ)` is bijective: every {lean}`B`-linear
+endomorphism of the simple cell quotient is scalar multiplication. -/
 theorem algebraMap_end_cellModule_quotient_bijective {μ : Λ} (h : d.cellForm μ ≠ 0) :
     Function.Bijective (algebraMap K (Module.End B (d.CellModule μ ⧸ d.cellRadical μ))) := by
   let Q := d.CellModule μ ⧸ d.cellRadical μ
@@ -111,22 +128,23 @@ theorem algebraMap_end_cellModule_quotient_bijective {μ : Λ} (h : d.cellForm �
   · exact (hker hinj).elim
   · exact (sub_eq_zero.mp hzero).symm
 
-/-- The `K`-algebra equivalence `Module.End B (d.CellModule μ ⧸ d.cellRadical μ) ≃ₐ[K] K` given by
-`algebraMap_end_cellModule_quotient_bijective` when `d.cellForm μ ≠ 0`. -/
+/-- The {lean}`K`-algebra equivalence
+{lean}`Module.End B (d.CellModule μ ⧸ d.cellRadical μ) ≃ₐ[K] K` given by
+{name}`algebraMap_end_cellModule_quotient_bijective` when {lean}`d.cellForm μ ≠ 0`. -/
 noncomputable def endCellModuleQuotientAlgEquiv {μ : Λ} (h : d.cellForm μ ≠ 0) :
     Module.End B (d.CellModule μ ⧸ d.cellRadical μ) ≃ₐ[K] K :=
   (AlgEquiv.ofBijective (Algebra.ofId K (Module.End B (d.CellModule μ ⧸ d.cellRadical μ)))
     (d.algebraMap_end_cellModule_quotient_bijective h)).symm
 
-/-- The inverse of `endCellModuleQuotientAlgEquiv` is `algebraMap`. -/
+/-- The inverse of {name}`endCellModuleQuotientAlgEquiv` is {name}`algebraMap`. -/
 @[simp]
 theorem endCellModuleQuotientAlgEquiv_symm_apply {μ : Λ} (h : d.cellForm μ ≠ 0) (k : K) :
     (d.endCellModuleQuotientAlgEquiv h).symm k =
       algebraMap K (Module.End B (d.CellModule μ ⧸ d.cellRadical μ)) k :=
   (rfl)
 
-/-- Every `B`-linear endomorphism of `d.CellModule μ ⧸ d.cellRadical μ` acts by its image under
-`endCellModuleQuotientAlgEquiv`. -/
+/-- Every {lean}`B`-linear endomorphism of {lean}`d.CellModule μ ⧸ d.cellRadical μ` acts by its
+image under {name}`endCellModuleQuotientAlgEquiv`. -/
 @[simp]
 theorem endCellModuleQuotientAlgEquiv_smul {μ : Λ} (h : d.cellForm μ ≠ 0)
     (f : Module.End B (d.CellModule μ ⧸ d.cellRadical μ))
@@ -135,14 +153,15 @@ theorem endCellModuleQuotientAlgEquiv_smul {μ : Λ} (h : d.cellForm μ ≠ 0)
   conv_rhs => rw [← (d.endCellModuleQuotientAlgEquiv h).symm_apply_apply f]
   rw [endCellModuleQuotientAlgEquiv_symm_apply, Module.algebraMap_end_apply]
 
-/-- Over a field `K`, the `B`-endomorphism algebra of `d.CellModule μ ⧸ d.cellRadical μ` has
-dimension `1` whenever `d.cellForm μ ≠ 0`. -/
+/-- Over a field {lean}`K`, the {lean}`B`-endomorphism algebra of
+{lean}`d.CellModule μ ⧸ d.cellRadical μ` has dimension $`1` whenever {lean}`d.cellForm μ ≠ 0`. -/
 theorem finrank_end_cellModule_quotient {μ : Λ} (h : d.cellForm μ ≠ 0) :
     Module.finrank K (Module.End B (d.CellModule μ ⧸ d.cellRadical μ)) = 1 := by
   rw [(d.endCellModuleQuotientAlgEquiv h).toLinearEquiv.finrank_eq, Module.finrank_self]
 
-/-- **Graham–Lehrer Proposition 3.2 (ordering of homomorphisms).** If
-`f : d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ` is nonzero, then `ν = μ ∨ ν < μ`. -/
+/-- *Graham–Lehrer Proposition 3.2 (ordering of homomorphisms).* If
+{lean}`f : d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ` is nonzero, then
+$`\nu = \mu \lor \nu < \mu`. -/
 theorem eq_or_lt_of_linearMap_cellModule_quotient_ne_zero {μ ν : Λ}
     {f : d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ} (hf : f ≠ 0) :
     ν = μ ∨ ν < μ := by
@@ -162,15 +181,16 @@ theorem eq_or_lt_of_linearMap_cellModule_quotient_ne_zero {μ ν : Λ}
   rw [d.basis_smul_eq_zero_of_ne_of_not_lt h.1 h.2, map_zero] at hact
   exact (smul_ne_zero hst hq) hact.symm
 
-/-- Order form of `eq_or_lt_of_linearMap_cellModule_quotient_ne_zero`: a nonzero `B`-linear map
-`d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ` implies `ν ≤ μ`. -/
+/-- Order form of {name}`eq_or_lt_of_linearMap_cellModule_quotient_ne_zero`: a nonzero
+{lean}`B`-linear map {lean}`d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ` implies
+$`\nu \le \mu`. -/
 theorem le_of_linearMap_cellModule_quotient_ne_zero {μ ν : Λ}
     {f : d.CellModule ν →ₗ[B] d.CellModule μ ⧸ d.cellRadical μ} (hf : f ≠ 0) :
     ν ≤ μ :=
   le_of_eq_or_lt (d.eq_or_lt_of_linearMap_cellModule_quotient_ne_zero hf)
 
-/-- There is no `B`-linear equivalence between `d.CellModule μ ⧸ d.cellRadical μ` and
-`d.CellModule ν ⧸ d.cellRadical ν` when `d.cellForm μ ≠ 0` and `μ ≠ ν`. -/
+/-- There is no {lean}`B`-linear equivalence between {lean}`d.CellModule μ ⧸ d.cellRadical μ` and
+{lean}`d.CellModule ν ⧸ d.cellRadical ν` when {lean}`d.cellForm μ ≠ 0` and $`\mu \ne \nu`. -/
 theorem isEmpty_cellModule_quotient_linearEquiv_of_ne {μ ν : Λ} (hμ : d.cellForm μ ≠ 0)
     (hne : μ ≠ ν) :
     IsEmpty ((d.CellModule μ ⧸ d.cellRadical μ) ≃ₗ[B] (d.CellModule ν ⧸ d.cellRadical ν)) := by
@@ -189,9 +209,9 @@ theorem isEmpty_cellModule_quotient_linearEquiv_of_ne {μ ν : Λ} (hμ : d.cell
   have h₂ := (d.eq_or_lt_of_linearMap_cellModule_quotient_ne_zero hf₂).resolve_left hne.symm
   exact lt_asymm h₁ h₂
 
-/-- **Graham–Lehrer Theorem 3.4(i) (pairwise non-isomorphism).** For `d.cellForm μ ≠ 0`, the simple
-quotient `d.CellModule μ ⧸ d.cellRadical μ` is `B`-linearly equivalent to
-`d.CellModule ν ⧸ d.cellRadical ν` if and only if `μ = ν`. -/
+/-- *Graham–Lehrer Theorem 3.4(i) (pairwise non-isomorphism).* For {lean}`d.cellForm μ ≠ 0`, the
+simple quotient {lean}`d.CellModule μ ⧸ d.cellRadical μ` is {lean}`B`-linearly equivalent to
+{lean}`d.CellModule ν ⧸ d.cellRadical ν` if and only if $`\mu = \nu`. -/
 theorem nonempty_cellModule_quotient_linearEquiv_iff {μ ν : Λ} (hμ : d.cellForm μ ≠ 0) :
     Nonempty ((d.CellModule μ ⧸ d.cellRadical μ) ≃ₗ[B] (d.CellModule ν ⧸ d.cellRadical ν)) ↔
       μ = ν := by
@@ -200,8 +220,9 @@ theorem nonempty_cellModule_quotient_linearEquiv_iff {μ ν : Λ} (hμ : d.cellF
   rintro rfl
   exact ⟨LinearEquiv.refl B _⟩
 
-/-- For distinct cells `ν ≠ μ`, the space of `B`-linear maps from `d.CellModule ν ⧸ d.cellRadical ν`
-to `d.CellModule μ ⧸ d.cellRadical μ` is a subsingleton. -/
+/-- For distinct cells $`\nu \ne \mu`, the space of {lean}`B`-linear maps from
+{lean}`d.CellModule ν ⧸ d.cellRadical ν` to {lean}`d.CellModule μ ⧸ d.cellRadical μ` is a
+subsingleton. -/
 theorem subsingleton_linearMap_cellModule_quotient_of_ne {μ ν : Λ} (hne : ν ≠ μ) :
     Subsingleton ((d.CellModule ν ⧸ d.cellRadical ν) →ₗ[B] (d.CellModule μ ⧸ d.cellRadical μ)) := by
   by_cases hν : d.cellForm ν = 0
@@ -224,8 +245,9 @@ section WellFounded
 variable [WellFoundedLT Λ]
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- In a cellular algebra with well-founded cell order, any nontrivial `B`-module `S` admits a
-minimal cell acting nontrivially on `S`, whose lower span `d.lowerSpan μ` annihilates `S`. -/
+/-- In a cellular algebra with well-founded cell order, any nontrivial {lean}`B`-module {lean}`S`
+admits a minimal cell acting nontrivially on {lean}`S`, whose lower span
+$`\operatorname{lowerSpan}(d, \mu)` annihilates {lean}`S`. -/
 private theorem exists_minimal_basis_smul_ne_zero (S : Type*) [AddCommGroup S] [Module B S]
     [Nontrivial S] :
     ∃ (μ : Λ) (s t : M μ) (x : S), d.basis ⟨μ, s, t⟩ • x ≠ 0 ∧
@@ -255,9 +277,11 @@ private theorem exists_minimal_basis_smul_ne_zero (S : Type*) [AddCommGroup S] [
   | add b₁ b₂ _ _ ih₁ ih₂ => rw [add_smul, ih₁, ih₂, add_zero]
   | smul r b _ ih => rw [Algebra.smul_def, mul_smul, ih, smul_zero]
 
-/-- **Graham–Lehrer Theorem 3.4(ii) (exhaustiveness).** Over a field `K`, when `<` on `Λ` is
-well-founded (in particular when `Λ` is finite), every simple `B`-module is `B`-linearly equivalent
-to `d.CellModule μ ⧸ d.cellRadical μ` for some cell `μ` with `d.cellForm μ ≠ 0`. -/
+/-- *Graham–Lehrer Theorem 3.4(ii) (exhaustiveness).* Over a field {lean}`K`, when $`<` on {lean}`Λ`
+is well-founded (in particular when {lean}`Λ` is finite), every simple {lean}`B`-module is
+{lean}`B`-linearly equivalent to
+$`\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)` for some cell $`\mu` with
+$`\operatorname{cellForm}(d, \mu) \ne 0`. -/
 theorem exists_cellForm_ne_zero_and_nonempty_linearEquiv (S : Type*) [AddCommGroup S]
     [Module B S] [IsSimpleModule B S] :
     ∃ μ : Λ, d.cellForm μ ≠ 0 ∧ Nonempty ((d.CellModule μ ⧸ d.cellRadical μ) ≃ₗ[B] S) := by
@@ -280,9 +304,10 @@ theorem exists_cellForm_ne_zero_and_nonempty_linearEquiv (S : Type*) [AddCommGro
   exact ⟨μ, hform, ⟨((d.cellRadical μ).quotEquivOfEq (LinearMap.ker f) hker_eq.symm).trans
     (f.quotKerEquivOfSurjective hsurj)⟩⟩
 
-/-- **Graham–Lehrer Theorem 3.4 (classification of simple modules).** Over a field `K`, when `<` on
-`Λ` is well-founded, every simple `B`-module is `B`-linearly equivalent to
-`d.CellModule μ ⧸ d.cellRadical μ` for a unique cell `μ` with `d.cellForm μ ≠ 0`. -/
+/-- *Graham–Lehrer Theorem 3.4 (classification of simple modules).* Over a field {lean}`K`, when
+$`<` on {lean}`Λ` is well-founded, every simple {lean}`B`-module is {lean}`B`-linearly equivalent to
+$`\operatorname{CellModule}(d, \mu) / \operatorname{cellRadical}(d, \mu)` for a unique cell $`\mu`
+with $`\operatorname{cellForm}(d, \mu) \ne 0`. -/
 theorem existsUnique_cellForm_ne_zero_and_nonempty_linearEquiv (S : Type*) [AddCommGroup S]
     [Module B S] [IsSimpleModule B S] :
     ∃! μ : Λ, d.cellForm μ ≠ 0 ∧ Nonempty ((d.CellModule μ ⧸ d.cellRadical μ) ≃ₗ[B] S) := by
@@ -291,9 +316,9 @@ theorem existsUnique_cellForm_ne_zero_and_nonempty_linearEquiv (S : Type*) [AddC
   exact (d.nonempty_cellModule_quotient_linearEquiv_iff hν).1 ⟨e'.trans e.symm⟩
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- Every simple module over a cellular `K`-algebra (with well-founded cell order) is absolutely
-simple: the structure map `K → Module.End B S` is bijective, without any algebraic-closure
-assumption on `K`. -/
+/-- Every simple module over a cellular {lean}`K`-algebra (with well-founded cell order) is
+absolutely simple: the structure map {lean}`K → Module.End B S` is bijective, without any
+algebraic-closure assumption on {lean}`K`. -/
 theorem algebraMap_end_bijective_of_isSimpleModule (d : CellularBasis K B M) (S : Type*)
     [AddCommGroup S] [Module K S] [Module B S] [IsScalarTower K B S] [IsSimpleModule B S] :
     Function.Bijective (algebraMap K (Module.End B S)) := by
@@ -306,8 +331,8 @@ theorem algebraMap_end_bijective_of_isSimpleModule (d : CellularBasis K B M) (S 
   exact (e.conjAlgEquiv K).bijective.comp (d.algebraMap_end_cellModule_quotient_bijective hμ)
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- The canonical `K`-algebra equivalence `Module.End B S ≃ₐ[K] K` for any simple module `S` over a
-cellular `K`-algebra with well-founded cell order. -/
+/-- The canonical {lean}`K`-algebra equivalence {lean}`Module.End B S ≃ₐ[K] K` for any simple module
+{lean}`S` over a cellular {lean}`K`-algebra with well-founded cell order. -/
 noncomputable def endAlgEquivOfIsSimpleModule (d : CellularBasis K B M) (S : Type*)
     [AddCommGroup S] [Module K S] [Module B S] [IsScalarTower K B S] [IsSimpleModule B S] :
     Module.End B S ≃ₐ[K] K :=
@@ -315,7 +340,7 @@ noncomputable def endAlgEquivOfIsSimpleModule (d : CellularBasis K B M) (S : Typ
     (d.algebraMap_end_bijective_of_isSimpleModule S)).symm
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- The inverse of `endAlgEquivOfIsSimpleModule` is `algebraMap`. -/
+/-- The inverse of {name}`endAlgEquivOfIsSimpleModule` is {name}`algebraMap`. -/
 @[simp]
 theorem endAlgEquivOfIsSimpleModule_symm_apply (d : CellularBasis K B M) {S : Type*}
     [AddCommGroup S] [Module K S] [Module B S] [IsScalarTower K B S] [IsSimpleModule B S] (k : K) :
@@ -323,8 +348,8 @@ theorem endAlgEquivOfIsSimpleModule_symm_apply (d : CellularBasis K B M) {S : Ty
   (rfl)
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- Every `B`-linear endomorphism of `S` acts as scalar multiplication by its image under
-`endAlgEquivOfIsSimpleModule`. -/
+/-- Every {lean}`B`-linear endomorphism of {lean}`S` acts as scalar multiplication by its image
+under {name}`endAlgEquivOfIsSimpleModule`. -/
 @[simp]
 theorem endAlgEquivOfIsSimpleModule_smul (d : CellularBasis K B M) {S : Type*} [AddCommGroup S]
     [Module K S] [Module B S] [IsScalarTower K B S] [IsSimpleModule B S]
@@ -334,8 +359,8 @@ theorem endAlgEquivOfIsSimpleModule_smul (d : CellularBasis K B M) {S : Type*} [
   rw [endAlgEquivOfIsSimpleModule_symm_apply, Module.algebraMap_end_apply]
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- Every simple module `S` over a cellular `K`-algebra (with well-founded cell order) satisfies
-`Module.finrank K (Module.End B S) = 1`. -/
+/-- Every simple module {lean}`S` over a cellular {lean}`K`-algebra (with well-founded cell order)
+satisfies {lean}`Module.finrank K (Module.End B S) = 1`. -/
 theorem finrank_end_eq_one_of_isSimpleModule (d : CellularBasis K B M) (S : Type*) [AddCommGroup S]
     [Module K S] [Module B S] [IsScalarTower K B S] [IsSimpleModule B S] :
     Module.finrank K (Module.End B S) = 1 := by

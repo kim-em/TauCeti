@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong symmetric monoidal pullback
@@ -18,11 +21,12 @@ Tag 03EL for ringed topoi). On stalks the comparison is the standard equivalence
 extension of scalars over tensor products.
 
 The inverse tensor and unit comparisons make pullback strong symmetric monoidal. Composition
-coherence for these structures is developed in `Pullback/Composition.lean`.
+coherence for these structures is developed in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Composition`.
 
-* `SheafOfModules.pullback_δ_stalk` computes the linear stalk map of the tensor comparison.
-* `SheafOfModules.isIso_pullback_δ` and `SheafOfModules.pullbackBraided` give invertibility
-  of the comparison and the strong symmetric monoidal structure.
+* {forward}`SheafOfModules.pullback_δ_stalk` computes the linear stalk map of the tensor comparison.
+* {forward}`SheafOfModules.isIso_pullback_δ` and {forward}`SheafOfModules.pullbackBraided` give
+  invertibility of the comparison and the strong symmetric monoidal structure.
 -/
 
 public section

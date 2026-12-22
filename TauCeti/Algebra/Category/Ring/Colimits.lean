@@ -13,29 +13,33 @@ public import TauCeti.Algebra.Category.Ring.Coequalizer
 import Mathlib.CategoryTheory.Limits.Constructions.Filtered
 import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of commutative semirings
 
-This file shows that `CommSemiRingCat` has all small colimits, following the computation of
+This file shows that {name}`CommSemiRingCat` has all small colimits, following the computation of
 colimits of commutative semirings by tensor products, quotients by congruences and filtered
-colimits on underlying sets (Borger–Jun, *Facets of module theory over semirings*, §2).
+colimits on underlying sets (Borger–Jun, _Facets of module theory over semirings_, §2).
 
-* `CommSemiRingCat.pushoutCocone`, `CommSemiRingCat.pushoutCoconeIsColimit`: for algebras `A`
-  and `B` over a commutative semiring `R`, the tensor product `A ⊗[R] B` with its two inclusions
-  is a pushout. These generalise `CommRingCat.pushoutCocone` and
-  `CommRingCat.pushoutCoconeIsColimit` to semirings and follow their construction.
-* `CommSemiRingCat.coproductCocone`, `CommSemiRingCat.coproductCoconeIsColimit`: the binary
-  coproduct is the tensor product over `ℕ`, as `CommRingCat.coproductCocone` is over `ℤ`.
-* `CommSemiRingCat.isInitial`: `ULift ℕ` is initial; `CommSemiRingCat.natIsInitial` is the
-  unlifted form in the lowest universe.
-* `CommSemiRingCat.hasColimits`: combining the above with the coequalizers of
-  `CommSemiRingCat.hasCoequalizers`, finite coproducts become arbitrary coproducts as filtered
+* {forward}`CommSemiRingCat.pushoutCocone`, {forward}`CommSemiRingCat.pushoutCoconeIsColimit`: for
+  algebras $`A` and $`B` over a commutative semiring $`R`, the tensor product $`A \otimes_{R} B`
+  with its two inclusions is a pushout. These generalise {name}`CommRingCat.pushoutCocone` and
+  {name}`CommRingCat.pushoutCoconeIsColimit` to semirings and follow their construction.
+* {forward}`CommSemiRingCat.coproductCocone`, {forward}`CommSemiRingCat.coproductCoconeIsColimit`:
+  the binary coproduct is the tensor product over $`\mathbb{N}`, as
+  {name}`CommRingCat.coproductCocone` is over $`\mathbb{Z}`.
+* {forward}`CommSemiRingCat.isInitial`: {lean}`ULift ℕ` is initial;
+  {forward}`CommSemiRingCat.natIsInitial` is the unlifted form in the lowest universe.
+* {forward}`CommSemiRingCat.hasColimits`: combining the above with the coequalizers of
+  {name}`CommSemiRingCat.hasCoequalizers`, finite coproducts become arbitrary coproducts as filtered
   colimits of finite ones, and every small diagram has a colimit.
-* `CommRingCat.forget₂CommSemiRing_preservesPushouts` and
-  `CommRingCat.forget₂CommSemiRing_preservesFilteredColimits`: the forgetful functor from
+* {forward}`CommRingCat.forget₂CommSemiRing_preservesPushouts` and
+  {forward}`CommRingCat.forget₂CommSemiRing_preservesFilteredColimits`: the forgetful functor from
   commutative rings preserves pushouts and filtered colimits. It does not preserve the initial
-  object, since `ℤ` is initial among rings and `ℕ` among semirings.
+  object, since $`\mathbb{Z}` is initial among rings and $`\mathbb{N}` among semirings.
 -/
 
 public section
@@ -51,8 +55,8 @@ section Pushout
 variable (R A B : Type u) [CommSemiring R] [CommSemiring A] [CommSemiring B]
   [Algebra R A] [Algebra R B]
 
-/-- The tensor product `A ⊗[R] B` with its two inclusions, as a cocone over the span
-`A ← R → B` of algebra maps in `CommSemiRingCat`. -/
+/-- The tensor product $`A \otimes_{R} B` with its two inclusions, as a cocone over the span
+$`A \leftarrow R \to B` of algebra maps in {name}`CommSemiRingCat`. -/
 @[expose] def pushoutCocone : PushoutCocone (ofHom (algebraMap R A)) (ofHom (algebraMap R B)) :=
   PushoutCocone.mk (W := of (A ⊗[R] B))
     (ofHom Algebra.TensorProduct.includeLeftRingHom)
@@ -76,9 +80,10 @@ theorem pushoutCocone_inr :
 
 variable {R A B}
 
-/-- The universal map `a ⊗ b ↦ s.inl a * s.inr b` out of `A ⊗[R] B` towards a pushout cocone `s`,
-computed by `Algebra.TensorProduct.productMap` for the `R`-algebra structure on `s.pt` given by
-`s.inl` after `algebraMap R A`. -/
+/-- The universal map {lean}`fun (a : A) (b : B) => s.inl a * s.inr b` (sending $`a \otimes b` to
+the product) out of $`A \otimes_{R} B` towards a pushout cocone {lean}`s`, computed by
+{name}`Algebra.TensorProduct.productMap` for the {lean}`R`-algebra structure on {lean}`s.pt` given
+by {lean}`s.inl` after {lean}`algebraMap R A`. -/
 private def pushoutCoconeDesc
     (s : PushoutCocone (ofHom (algebraMap R A)) (ofHom (algebraMap R B))) :
     of (A ⊗[R] B) ⟶ s.pt :=
@@ -97,7 +102,8 @@ private theorem pushoutCoconeDesc_tmul
 
 variable (R A B)
 
-/-- The tensor product `A ⊗[R] B` is the pushout of `A ← R → B` in `CommSemiRingCat`. -/
+/-- The tensor product $`A \otimes_{R} B` is the pushout of $`A \leftarrow R \to B` in
+{name}`CommSemiRingCat`. -/
 def pushoutCoconeIsColimit : IsColimit (pushoutCocone R A B) :=
   have inl_desc (s : PushoutCocone (ofHom (algebraMap R A)) (ofHom (algebraMap R B))) :
       (pushoutCocone R A B).inl ≫ pushoutCoconeDesc s = s.inl := by
@@ -113,7 +119,8 @@ def pushoutCoconeIsColimit : IsColimit (pushoutCocone R A B) :=
     · exact congr(Hom.hom $(h₁.trans (inl_desc s).symm))
     · exact congr(Hom.hom $(h₂.trans (inr_desc s).symm))
 
-/-- The universal map out of the tensor product pushout sends `a ⊗ b` to `s.inl a * s.inr b`. -/
+/-- The universal map out of the tensor product pushout sends $`a \otimes b` to
+{lean}`s.inl a * s.inr b`. -/
 @[simp]
 theorem pushoutCoconeIsColimit_desc_tmul
     (s : PushoutCocone (ofHom (algebraMap R A)) (ofHom (algebraMap R B))) (a : A) (b : B) :
@@ -121,7 +128,8 @@ theorem pushoutCoconeIsColimit_desc_tmul
       s.inl.hom a * s.inr.hom b :=
   pushoutCoconeDesc_tmul s a b
 
-/-- The square of algebra maps through `A ⊗[R] B` is a pushout square in `CommSemiRingCat`. -/
+/-- The square of algebra maps through $`A \otimes_{R} B` is a pushout square in
+{name}`CommSemiRingCat`. -/
 theorem isPushout_tensorProduct :
     IsPushout (ofHom (algebraMap R A)) (ofHom (algebraMap R B))
       (ofHom (S := A ⊗[R] B) Algebra.TensorProduct.includeLeftRingHom)
@@ -134,7 +142,7 @@ section BinaryCoproduct
 
 variable (A B : CommSemiRingCat.{u})
 
-/-- The tensor product `A ⊗[ℕ] B` with its two inclusions, as a binary cofan. -/
+/-- The tensor product $`A \otimes_{\mathbb{N}} B` with its two inclusions, as a binary cofan. -/
 @[expose] def coproductCocone : BinaryCofan A B :=
   BinaryCofan.mk (P := of (A ⊗[ℕ] B))
     (ofHom (Algebra.TensorProduct.includeLeft (S := ℕ)).toRingHom)
@@ -153,7 +161,8 @@ theorem coproductCocone_inr :
     (coproductCocone A B).inr = ofHom (Algebra.TensorProduct.includeRight (R := ℕ)).toRingHom :=
   rfl
 
-/-- The tensor product `A ⊗[ℕ] B` is the binary coproduct of `A` and `B` in `CommSemiRingCat`. -/
+/-- The tensor product $`A \otimes_{\mathbb{N}} B` is the binary coproduct of {lean}`A` and
+{lean}`B` in {name}`CommSemiRingCat`. -/
 def coproductCoconeIsColimit : IsColimit (coproductCocone A B) :=
   let desc {T : CommSemiRingCat.{u}} (f : A ⟶ T) (g : B ⟶ T) : (coproductCocone A B).pt ⟶ T :=
     ofHom (Algebra.TensorProduct.lift f.hom.toNatAlgHom g.hom.toNatAlgHom
@@ -172,7 +181,8 @@ def coproductCoconeIsColimit : IsColimit (coproductCocone A B) :=
     · exact congr(Hom.hom $(h₁.trans (inl_desc f g).symm))
     · exact congr(Hom.hom $(h₂.trans (inr_desc f g).symm))
 
-/-- The universal map out of the tensor product coproduct sends `a ⊗ b` to `s.inl a * s.inr b`. -/
+/-- The universal map out of the tensor product coproduct sends $`a \otimes b` to
+{lean}`s.inl a * s.inr b`. -/
 @[simp]
 theorem coproductCoconeIsColimit_desc_tmul (s : BinaryCofan A B) (a : A) (b : B) :
     Hom.hom (R := of (A ⊗[ℕ] B)) ((coproductCoconeIsColimit A B).desc s) (a ⊗ₜ b) =
@@ -183,12 +193,12 @@ end BinaryCoproduct
 
 section Initial
 
-/-- `ℕ` is the initial object of `CommSemiRingCat.{0}`. -/
+/-- $`\mathbb{N}` is the initial object of {lean}`CommSemiRingCat.{0}`. -/
 def natIsInitial : IsInitial (of ℕ) :=
   IsInitial.ofUnique (h := fun R ↦ ⟨⟨ofHom (Nat.castRingHom R)⟩,
     fun _ ↦ hom_ext (ext_nat _ _)⟩)
 
-/-- `ULift.{u} ℕ` is the initial object of `CommSemiRingCat.{u}`. -/
+/-- {lean}`ULift.{u} ℕ` is the initial object of {lean}`CommSemiRingCat.{u}`. -/
 def isInitial : IsInitial (of (ULift.{u} ℕ)) :=
   IsInitial.ofUnique (h := fun R ↦ ⟨⟨ofHom ((Nat.castRingHom R).comp ULift.ringEquiv.toRingHom)⟩,
     fun _ ↦ hom_ext <| (RingHom.cancel_right (f := (ULift.ringEquiv (R := ℕ)).symm.toRingHom)
@@ -198,10 +208,11 @@ end Initial
 
 section Colimits
 
-/-- `CommSemiRingCat.{u}` has all small colimits. Binary coproducts are tensor products over `ℕ`
-and the initial object is `ULift ℕ`, so with coequalizers there are finite colimits; filtered
-colimits are computed on underlying sets (`CommSemiRingCat.FilteredColimits.colimitCocone`), and
-arbitrary coproducts are filtered colimits of finite ones. -/
+/-- {lean}`CommSemiRingCat.{u}` has all small colimits. Binary coproducts are tensor products over
+$`\mathbb{N}` and the initial object is {lean}`ULift ℕ`, so with coequalizers there are finite
+colimits; filtered colimits are computed on underlying sets
+({name}`CommSemiRingCat.FilteredColimits.colimitCocone`), and arbitrary coproducts are filtered
+colimits of finite ones. -/
 instance hasColimits : HasColimits CommSemiRingCat.{u} :=
   have : HasBinaryCoproducts CommSemiRingCat.{u} :=
     let _ : ∀ {A B : CommSemiRingCat.{u}}, HasColimit (pair A B) :=
@@ -239,7 +250,8 @@ instance forget₂CommSemiRing_preservesPushouts :
     exact preservesColimit_of_iso_diagram _ (diagramIsoSpan K).symm
 
 /-- The forgetful functor from commutative rings to commutative semirings preserves filtered
-colimits: after forgetting commutativity, this is `RingCat.FilteredColimits`. -/
+colimits: after forgetting commutativity, this is
+{name}`RingCat.FilteredColimits.forget₂SemiRing_preservesFilteredColimits`. -/
 instance forget₂CommSemiRing_preservesFilteredColimits :
     PreservesFilteredColimits (forget₂ CommRingCat CommSemiRingCat.{u}) where
   preserves_filtered_colimits J _ _ :=

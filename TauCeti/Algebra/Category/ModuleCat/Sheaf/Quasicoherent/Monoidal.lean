@@ -12,17 +12,20 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Refinement
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Presentation
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Monoidal
 public import TauCeti.CategoryTheory.Sites.CoversTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of quasi-coherent sheaves is quasi-coherent
 
-Let `R` be a sheaf of commutative rings on a small site with pullbacks. If `M` and `N` are
-quasi-coherent sheaves of `R`-modules, then so is `M ⊗ N`: on a common refinement of covers on
-which `M` and `N` have presentations, the restriction of `M ⊗ N` is the tensor product of the
-restrictions of `M` and `N` (`SheafOfModules.overTensorIso`), which is presented by the tensor
-product of their presentations (`SheafOfModules.Presentation.tensor`). As the unit `R` is free on
-one generator, quasi-coherence is a monoidal property of sheaves of modules when the site also
-has binary products, and quasi-coherent sheaves of modules then form a monoidal full
+Let $`R` be a sheaf of commutative rings on a small site with pullbacks. If $`M` and $`N` are
+quasi-coherent sheaves of $`R`-modules, then so is $`M \otimes N`: on a common refinement of covers
+on which $`M` and $`N` have presentations, the restriction of $`M \otimes N` is the tensor product
+of the restrictions of $`M` and $`N` ({name}`SheafOfModules.overTensorIso`), which is presented by
+the tensor product of their presentations ({name}`SheafOfModules.Presentation.tensor`). As the unit
+$`R` is free on one generator, quasi-coherence is a monoidal property of sheaves of modules when the
+site also has binary products, and quasi-coherent sheaves of modules then form a monoidal full
 subcategory.
 
 The same construction applied to finite presentations gives finite presentations, so finite
@@ -32,17 +35,17 @@ kind; this is the local input for the tensor product of locally free sheaves.
 
 ## Main declarations
 
-* `SheafOfModules.QuasicoherentData.tensor`: quasi-coherent data for `M ⊗ N` built from
-  quasi-coherent data for `M` and for `N`;
-* `TauCeti.SheafOfModules.isQuasicoherent_tensorObj`: `M ⊗ N` is quasi-coherent when `M` and
-  `N` are;
-* `TauCeti.SheafOfModules.isMonoidal_isQuasicoherent`: quasi-coherence is an
-  `ObjectProperty.IsMonoidal`;
-* `SheafOfModules.QuasicoherentData.isIso_tensor_presentation_generators_π`: the tensor data
-  presents `M ⊗ N` by free sheaves where the data for `M` and `N` do;
-* `TauCeti.SheafOfModules.isFinitePresentation_tensorObj` and
-  `TauCeti.SheafOfModules.isMonoidal_isFinitePresentation`: finite presentation is an
-  `ObjectProperty.IsMonoidal`.
+* {forward}`SheafOfModules.QuasicoherentData.tensor`: quasi-coherent data for $`M \otimes N` built
+  from quasi-coherent data for $`M` and for $`N`;
+* {forward}`TauCeti.SheafOfModules.isQuasicoherent_tensorObj`: $`M \otimes N` is quasi-coherent when
+  $`M` and $`N` are;
+* {forward}`TauCeti.SheafOfModules.isMonoidal_isQuasicoherent`: quasi-coherence is an
+  {name (full := CategoryTheory.ObjectProperty.IsMonoidal)}`ObjectProperty.IsMonoidal`;
+* {forward}`SheafOfModules.QuasicoherentData.isIso_tensor_presentation_generators_π`: the tensor
+  data presents $`M \otimes N` by free sheaves where the data for $`M` and $`N` do;
+* {forward}`TauCeti.SheafOfModules.isFinitePresentation_tensorObj` and
+  {forward}`TauCeti.SheafOfModules.isMonoidal_isFinitePresentation`: finite presentation is an
+  {name (full := CategoryTheory.ObjectProperty.IsMonoidal)}`ObjectProperty.IsMonoidal`.
 
 ## References
 
@@ -66,9 +69,9 @@ open _root_.SheafOfModules
 variable {C : Type u} [SmallCategory C] [HasPullbacks C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}} {M N : SheafOfModules.{u} (ringCatSheaf R)}
 
-/-- Quasi-coherent data for `M ⊗ N` from quasi-coherent data for `M` and for `N`. Its cover is
-the common refinement of the two covers, and over each of its members the presentation is the
-tensor product of the restricted presentations of `M` and `N`. -/
+/-- Quasi-coherent data for $`M \otimes N` from quasi-coherent data for {lean}`M` and for {lean}`N`.
+Its cover is the common refinement of the two covers, and over each of its members the presentation
+is the tensor product of the restricted presentations of {lean}`M` and {lean}`N`. -/
 @[expose, simps I X presentation]
 def _root_.SheafOfModules.QuasicoherentData.tensor (qM : M.QuasicoherentData)
     (qN : N.QuasicoherentData) : (M ⊗ N).QuasicoherentData :=
@@ -93,7 +96,7 @@ instance isQuasicoherent_tensorObj [M.IsQuasicoherent] [N.IsQuasicoherent] :
 
 /-- Quasi-coherence of sheaves of modules is a monoidal property: the unit is quasi-coherent and
 quasi-coherent sheaves are closed under tensor products. Hence quasi-coherent sheaves of modules
-form a monoidal full subcategory (`ObjectProperty.fullMonoidalSubcategory`). -/
+form a monoidal full subcategory ({name}`ObjectProperty.fullMonoidalSubcategory`). -/
 instance isMonoidal_isQuasicoherent [HasBinaryProducts C] :
     ObjectProperty.IsMonoidal (isQuasicoherent (ringCatSheaf R)) where
   prop_unit := (isQuasicoherent (ringCatSheaf R)).prop_of_iso
@@ -101,9 +104,9 @@ instance isMonoidal_isQuasicoherent [HasBinaryProducts C] :
   prop_tensor M N _ _ := inferInstanceAs (M ⊗ N).IsQuasicoherent
 
 omit [HasPullbacks C] in
-/-- The presentation of `M ⊗ N` over `X` assembled in `QuasicoherentData.tensor` from
-presentations `P` of `M.over X` and `Q` of `N.over X` has an invertible generating morphism when
-`P` and `Q` do. -/
+/-- The presentation of $`M \otimes N` over {lean}`X` assembled in {name}`QuasicoherentData.tensor`
+from presentations {lean}`P` of {lean}`M.over X` and {lean}`Q` of {lean}`N.over X` has an invertible
+generating morphism when {lean}`P` and {lean}`Q` do. -/
 private theorem isIso_ofIsIso_overTensorIso_tensor_generators_π (X : C)
     (P : (M.over X).Presentation) (Q : (N.over X).Presentation) (hP : IsIso P.generators.π)
     (hQ : IsIso Q.generators.π) :
@@ -116,9 +119,9 @@ private theorem isIso_ofIsIso_overTensorIso_tensor_generators_π (X : C)
     -- The restricted sheaf of rings is given explicitly; elaborating it by unification times out.
     (@GeneratingSections.isIso_tensor_π _ _ _ (R.over X) _ _ P.generators Q.generators hP hQ)
 
-/-- If quasi-coherent data for `M` and for `N` present them locally by free sheaves, that is, all
-their generating morphisms are isomorphisms, then so does their tensor product data for
-`M ⊗ N`. -/
+/-- If quasi-coherent data for {lean}`M` and for {lean}`N` present them locally by free sheaves,
+that is, all their generating morphisms are isomorphisms, then so does their tensor product data for
+$`M \otimes N`. -/
 theorem _root_.SheafOfModules.QuasicoherentData.isIso_tensor_presentation_generators_π
     (qM : M.QuasicoherentData) (qN : N.QuasicoherentData)
     (hM : ∀ i, IsIso (qM.presentation i).generators.π)
@@ -129,8 +132,8 @@ theorem _root_.SheafOfModules.QuasicoherentData.isIso_tensor_presentation_genera
   · exact qN.isIso_ofRefinement_presentation_generators_π _ _ _ _ i (hN _)
 
 omit [HasPullbacks C] in
-/-- The presentation of `M ⊗ N` over `X` assembled in `QuasicoherentData.tensor` from finite
-presentations of `M.over X` and `N.over X` is finite. -/
+/-- The presentation of $`M \otimes N` over {lean}`X` assembled in {name}`QuasicoherentData.tensor`
+from finite presentations of {lean}`M.over X` and {lean}`N.over X` is finite. -/
 private theorem isFinite_ofIsIso_overTensorIso_tensor (X : C) (P : (M.over X).Presentation)
     (Q : (N.over X).Presentation) (hP : P.IsFinite) (hQ : Q.IsFinite) :
     -- As in `isIso_ofIsIso_overTensorIso_tensor_generators_π`, the presentation is spelled out

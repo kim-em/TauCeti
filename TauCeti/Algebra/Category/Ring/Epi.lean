@@ -14,34 +14,41 @@ public import TauCeti.Algebra.Category.Ring.Coequalizer
 public import TauCeti.RingTheory.Congruence.Subsemiring
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms and regular epimorphisms of commutative semirings
 
-This file identifies the epimorphisms and the regular epimorphisms of `CommSemiRingCat`.
+This file identifies the epimorphisms and the regular epimorphisms of {name}`CommSemiRingCat`.
 
-* `CommSemiRingCat.epi_iff_isEpi`: an algebra map `R → S` is an epimorphism of commutative
-  semirings exactly when `S` is epi over `R` (`Algebra.IsEpi R S`), that is, when the codiagonal
-  `S ⊗[R] S → S` is bijective. This generalises Mathlib's `CommRingCat.epi_iff_epi` from rings to
-  semirings. Equivalently (`CommSemiRingCat.mono_op_iff_isEpi`), the opposite morphism is a
-  monomorphism of affine semiring schemes `CommSemiRingCatᵒᵖ`.
-* `CommSemiRingCat.epi_of_isLocalization`: localizations are epimorphisms.
-* `CommSemiRingCat.kernelPairCone`, `CommSemiRingCat.kernelPairConeIsLimit`: the kernel pair of
-  a morphism `f : A ⟶ B` is the subsemiring `(RingCon.ker f).subsemiring` of `A × A` with its two
+* {forward}`CommSemiRingCat.epi_iff_isEpi`: an algebra map $`R \to S` is an epimorphism of
+  commutative semirings exactly when $`S` is epi over $`R` ({name}`Algebra.IsEpi` $`R` $`S`), that
+  is, when the codiagonal $`S \otimes_{R} S \to S` is bijective. This generalises Mathlib's
+  {name (scope := "Mathlib.Algebra.Category.Ring.Epi")}`CommRingCat.epi_iff_epi` from rings to
+  semirings. Equivalently ({forward}`CommSemiRingCat.mono_op_iff_isEpi`), the opposite morphism is a
+  monomorphism of affine semiring schemes {lean}`CommSemiRingCatᵒᵖ`.
+* {forward}`CommSemiRingCat.epi_of_isLocalization`: localizations are epimorphisms.
+* {forward}`CommSemiRingCat.kernelPairCone`, {forward}`CommSemiRingCat.kernelPairConeIsLimit`: the
+  kernel pair of a morphism $`f : A \longrightarrow B` is the subsemiring of $`A \times A` given by
+  the kernel congruence of $`f` ({name}`RingCon.subsemiring` of {name}`RingCon.ker`), with its two
   projections.
-* `CommSemiRingCat.kernelPairCoforkIsColimit`: a surjective morphism is the coequalizer of its
-  kernel pair.
-* `CommSemiRingCat.isRegularEpi_iff_surjective`: the regular epimorphisms are exactly the
+* {forward}`CommSemiRingCat.kernelPairCoforkIsColimit`: a surjective morphism is the coequalizer of
+  its kernel pair.
+* {forward}`CommSemiRingCat.isRegularEpi_iff_surjective`: the regular epimorphisms are exactly the
   surjective morphisms.
 
-Surjective morphisms are epimorphisms by `ConcreteCategory.epi_of_surjective`, and epimorphisms
-are stable under composition and pushout in any category; for algebra maps these are
-`Algebra.IsEpi.trans` and `Algebra.IsEpi.baseChange`. Without additive inverses there are many
-epimorphisms which are not surjective, such as `ℕ → ℤ`, `ℕ → ℚ≥0` and `ℕ → ℤ[1/2]`
-(`Int.isEpi_nat`, `NNRat.isEpi_nat`, `Localization.Away.isEpi_nat_two`), and the map
-`ℕ[x] → ℕ[x, y] ⧸ (x + y ~ 0)` (`CommSemiRingCat.epi_ofHom_polynomial_to_quotient_X_add_X`): the
-image of `y` under any semiring map is the additive inverse of the image of `x`, and additive
-inverses are unique.
+Surjective morphisms are epimorphisms by
+{name (full := CategoryTheory.ConcreteCategory.epi_of_surjective)}`ConcreteCategory.epi_of_surjective`,
+and epimorphisms are stable under composition and pushout in any category; for algebra maps these
+are {name}`Algebra.IsEpi.trans` and {name}`Algebra.IsEpi.baseChange`. Without additive inverses
+there are many epimorphisms which are not surjective, such as $`\mathbb{N} \to \mathbb{Z}`,
+$`\mathbb{N} \to \mathbb{Q}\ge0` and $`\mathbb{N} \to \mathbb{Z}[1/2]` ({name}`Int.isEpi_nat`,
+{name}`NNRat.isEpi_nat`, {name}`Localization.Away.isEpi_nat_two`), and the map
+$`\mathbb{N}[x] \to \mathbb{N}[x, y] / (x + y \sim 0)`
+({forward}`CommSemiRingCat.epi_ofHom_polynomial_to_quotient_X_add_X`): the image of $`y` under any
+semiring map is the additive inverse of the image of $`x`, and additive inverses are unique.
 -/
 
 public section
@@ -56,8 +63,9 @@ section Epi
 
 variable {R S : Type u} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
-/-- An algebra map of commutative semirings is an epimorphism of `CommSemiRingCat` exactly when
-the algebra is epi. This generalises `CommRingCat.epi_iff_epi`. -/
+/-- An algebra map of commutative semirings is an epimorphism of {name}`CommSemiRingCat` exactly
+when the algebra is epi. This generalises
+{name (scope := "Mathlib.Algebra.Category.Ring.Epi")}`CommRingCat.epi_iff_epi`. -/
 theorem epi_iff_isEpi : Epi (ofHom (algebraMap R S)) ↔ Algebra.IsEpi R S := by
   rw [Algebra.isEpi_iff_ringHom_ext]
   refine ⟨fun _ T _ f g h ↦ ?_, fun H ↦ ⟨fun f g e ↦ hom_ext (H _ _ _ congr(Hom.hom $e))⟩⟩
@@ -87,9 +95,9 @@ section KernelPair
 
 variable {A B : CommSemiRingCat.{u}} (f : A ⟶ B)
 
-/-- The kernel pair of `f : A ⟶ B` as a pullback cone: the subsemiring
-`(RingCon.ker f).subsemiring` of `A × A`, of pairs with the same image under `f`, with its two
-projections. -/
+/-- The kernel pair of $`f : A \longrightarrow B` as a pullback cone: the subsemiring
+{lean}`(RingCon.ker f.hom).subsemiring` of $`A \times A`, of pairs with the same image under
+{lean}`f`, with its two projections. -/
 @[expose] def kernelPairCone : PullbackCone f f :=
   PullbackCone.mk (W := of (RingCon.ker f.hom).subsemiring)
     (ofHom ((RingHom.fst A A).comp (RingCon.ker f.hom).subsemiring.subtype))
@@ -112,7 +120,9 @@ theorem kernelPairCone_snd : (kernelPairCone f).snd =
     ofHom ((RingHom.snd A A).comp (RingCon.ker f.hom).subsemiring.subtype) :=
   rfl
 
-/-- The subsemiring `(RingCon.ker f).subsemiring` of `A × A` is the kernel pair of `f`. -/
+/-- The subsemiring {lean}`(RingCon.ker f.hom).subsemiring` of $`A \times A` is the kernel pair of
+{lean}`f`.
+-/
 def kernelPairConeIsLimit : IsLimit (kernelPairCone f) :=
   PullbackCone.IsLimit.mk _
     (fun s ↦ ofHom ((s.fst.hom.prod s.snd.hom).codRestrict _ fun x ↦ RingCon.mem_subsemiring.mpr
@@ -122,29 +132,31 @@ def kernelPairConeIsLimit : IsLimit (kernelPairCone f) :=
       · exact ConcreteCategory.congr_hom h₁ x
       · exact ConcreteCategory.congr_hom h₂ x
 
-/-- The universal map into the kernel pair sends `x` to the pair `(s.fst x, s.snd x)`. -/
+/-- The universal map into the kernel pair sends {lean}`x` to the pair {lean}`(s.fst x, s.snd x)`.
+-/
 theorem kernelPairConeIsLimit_lift_apply (s : PullbackCone f f) (x : s.pt) :
     Subtype.val ((kernelPairConeIsLimit f).lift s x : (RingCon.ker f.hom).subsemiring) =
       (s.fst x, s.snd x) :=
   (rfl)
 
-/-- The two projections from `(RingCon.ker f).subsemiring` form a kernel pair of `f`. -/
+/-- The two projections from {lean}`(RingCon.ker f.hom).subsemiring` form a kernel pair of
+{lean}`f`. -/
 theorem isKernelPair_kernelPairCone :
     IsKernelPair f (kernelPairCone f).fst (kernelPairCone f).snd :=
   IsPullback.of_isLimit (kernelPairConeIsLimit f)
 
 variable {f}
 
-/-- Morphisms out of `A` that coequalize the kernel pair of `f` identify the pairs related by
-the kernel congruence of `f`. -/
+/-- Morphisms out of {lean}`A` that coequalize the kernel pair of {lean}`f` identify the pairs
+related by the kernel congruence of {lean}`f`. -/
 theorem ker_le_ker_of_cofork (s : Cofork (kernelPairCone f).fst (kernelPairCone f).snd) :
     RingCon.ker f.hom ≤ RingCon.ker s.π.hom := fun a b h ↦
   (RingCon.ker_apply _).mpr
     (ConcreteCategory.congr_hom s.condition ⟨(a, b), RingCon.mem_subsemiring.mpr h⟩)
 
 /-- A surjective morphism of commutative semirings is the coequalizer of its kernel pair. The
-universal map is induced by `RingCon.lift` through the first isomorphism theorem
-`RingCon.quotientKerEquivOfSurjective`. -/
+universal map is induced by {name}`RingCon.lift` through the first isomorphism theorem
+{name}`RingCon.quotientKerEquivOfSurjective`. -/
 noncomputable def kernelPairCoforkIsColimit (hf : Function.Surjective f) :
     IsColimit (Cofork.ofπ f (kernelPairCone f).condition) :=
   Cofork.IsColimit.mk' _ fun s ↦
@@ -159,7 +171,8 @@ noncomputable def kernelPairCoforkIsColimit (hf : Function.Surjective f) :
     let _ : Epi f := ConcreteCategory.epi_of_surjective f hf
     ⟨l, fac, fun hm ↦ (cancel_epi f).mp (hm.trans fac.symm)⟩
 
-/-- The map out of a surjective `f` given by `kernelPairCoforkIsColimit` sends `f a` to `s.π a`. -/
+/-- The map out of a surjective {lean}`f` given by {name}`kernelPairCoforkIsColimit` sends
+{lean}`f a` to {lean}`s.π a`. -/
 @[simp]
 theorem kernelPairCoforkIsColimit_desc_apply (hf : Function.Surjective f)
     (s : Cofork (kernelPairCone f).fst (kernelPairCone f).snd) (a : A) :
@@ -185,9 +198,9 @@ end KernelPair
 
 section Examples
 
-/-- The map `ℕ[x] → ℕ[x, y] ⧸ (x + y ~ 0)` sending `x` to the class of `x` is an epimorphism of
-commutative semirings: a semiring map out of the quotient sends `y` to the additive inverse of the
-image of `x`, and additive inverses are unique. -/
+/-- The map $`\mathbb{N}[x] \to \mathbb{N}[x, y] / (x + y \sim 0)` sending $`x` to the class of $`x`
+is an epimorphism of commutative semirings: a semiring map out of the quotient sends $`y` to the
+additive inverse of the image of $`x`, and additive inverses are unique. -/
 theorem epi_ofHom_polynomial_to_quotient_X_add_X :
     Epi (ofHom ((ringConGen fun a b : MvPolynomial (Fin 2) ℕ ↦
         a = .X 0 + .X 1 ∧ b = 0).mk'.comp

@@ -11,22 +11,26 @@ import Mathlib.Algebra.CharP.Reduced
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.Algebra.CharP.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat Frobenius is injective and forces reducedness
 
-Let `R` be a commutative ring of exponential characteristic `p > 1`. Frobenius induces the
-identity on the prime spectrum of `R`, so if it is flat it is faithfully flat, hence injective,
-and `R` is reduced. This is the obstruction to flatness of Frobenius on nonreduced rings, such as
-`𝔽_p[ε] ⧸ (ε²)`, where Frobenius kills `ε`. Kunz's theorem
-`TauCeti.IsRegularRing.flat_frobenius` gives flatness for regular rings.
+Let $`R` be a commutative ring of exponential characteristic $`p > 1`. Frobenius induces the
+identity on the prime spectrum of $`R`, so if it is flat it is faithfully flat, hence injective, and
+$`R` is reduced. This is the obstruction to flatness of Frobenius on nonreduced rings, such as
+$`\mathbb{F}_p[\varepsilon] / (\varepsilon^2)`, where Frobenius kills $`\varepsilon`. Kunz's theorem
+{name (scope := "TauCeti.RingTheory.RegularLocalRing.Frobenius")}`TauCeti.IsRegularRing.flat_frobenius`
+gives flatness for regular rings.
 
 ## Main results
 
-* `TauCeti.isReduced_of_flat_frobenius`: a ring of exponential characteristic `p > 1` with flat
-  Frobenius is reduced.
-* `TauCeti.injective_frobenius_of_flat`: flat Frobenius is injective.
-* `TauCeti.flat_iterateFrobenius`: if Frobenius is flat, so is each of its iterates.
+* {forward}`TauCeti.isReduced_of_flat_frobenius`: a ring of exponential characteristic $`p > 1` with
+  flat Frobenius is reduced.
+* {forward}`TauCeti.injective_frobenius_of_flat`: flat Frobenius is injective.
+* {forward}`TauCeti.flat_iterateFrobenius`: if Frobenius is flat, so is each of its iterates.
 -/
 
 public section
@@ -35,11 +39,12 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] (p : ℕ) [ExpChar R p]
 
-/-- **Flat Frobenius forces reducedness.** If the Frobenius endomorphism of a ring of exponential
-characteristic `p > 1` is flat, then the ring is reduced. Frobenius induces the identity on the
+/-- *Flat Frobenius forces reducedness.* If the Frobenius endomorphism of a ring of exponential
+characteristic $`p > 1` is flat, then the ring is reduced. Frobenius induces the identity on the
 prime spectrum, so flatness makes it faithfully flat, hence injective. In particular, regularity
-cannot be dropped from `TauCeti.IsRegularRing.flat_frobenius`: Frobenius of `𝔽_p[ε] ⧸ (ε²)` kills
-`ε` and is not flat. -/
+cannot be dropped from
+{name (scope := "TauCeti.RingTheory.RegularLocalRing.Frobenius")}`TauCeti.IsRegularRing.flat_frobenius`:
+Frobenius of $`\mathbb{F}_p[\varepsilon] / (\varepsilon^2)` kills $`\varepsilon` and is not flat. -/
 theorem isReduced_of_flat_frobenius (hp : 1 < p) (h : (frobenius R p).Flat) : IsReduced R := by
   have hcomap : Function.Surjective (PrimeSpectrum.comap (frobenius R p)) := fun P ↦
     ⟨P, PrimeSpectrum.ext (P.isPrime.comap_frobenius p)⟩

@@ -10,25 +10,32 @@ public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
 public import Mathlib.RingTheory.FilteredAlgebra.Basic
 
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced filtration on a module completion
 
 The limit of a tower of modules has the decreasing filtration with zeroth term the whole
 module and positive terms the kernels of its projections. This filtration is complete and
-separated, and carries Mathlib's `IsFiltration` on order-dual natural numbers. For a tower
+separated, and carries Mathlib's {name}`IsFiltration` on order-dual natural numbers. For a tower
 with surjective transitions, its finite quotients recover the terms of the tower.
 
-For completions along arbitrary decreasing submodules, the canonical map preserves and
-reflects the positive filtration terms, and semilinear completion maps retain their cutoff
-bounds. Completeness in the sense of `IsCompleteFiltration` is equivalent to bijectivity
-of the canonical map into the quotient-tower limit. In particular, completing an induced
-filtration again gives the same module.
+For completions along arbitrary decreasing submodules, the canonical map preserves and reflects the
+positive filtration terms, and semilinear completion maps retain their cutoff bounds. Completeness
+in the sense of {name}`TauCeti.IsCompleteFiltration` is equivalent to bijectivity of the canonical
+map into the quotient-tower limit. In particular, completing an induced filtration again gives the
+same module.
 
-Adapted from `Mei/LinearAlgebra/ModuleFiltration/Completion.lean` and `Map.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`61509bfe75ce943898bc99cfa509fb40bb78c614` (Apache 2.0). The constructions here use
-Tau Ceti's existing `ModuleTower` limits and completion maps.
+Adapted from [Mei/LinearAlgebra/ModuleFiltration/Completion.lean][Completion] and
+[Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/LinearAlgebra/ModuleFiltration/Map.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[61509bfe75ce943898bc99cfa509fb40bb78c614][Mei-61509bf] (Apache 2.0). The constructions here use Tau
+Ceti's existing {forward_lean (ns := TauCeti.ModuleTower)}`ModuleTower` limits and completion maps.
+
+[Completion]: https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/LinearAlgebra/ModuleFiltration/Completion.lean
+[Mei-61509bf]: https://github.com/yuma-mizuno-lean/Mei/tree/61509bfe75ce943898bc99cfa509fb40bb78c614
 -/
 
 public section
@@ -42,8 +49,8 @@ open CategoryTheory Opposite
 universe v u
 variable {R : Type u} [Ring R] (F : ModuleTower.{v} R)
 
-/-- The induced filtration on a tower limit: order `k + 1` is the kernel of projection to
-order `k`, and order zero is the whole limit. -/
+/-- The induced filtration on a tower limit: order $`k + 1` is the kernel of projection to
+order $`k`, and order zero is the whole limit. -/
 def limFiltration : ℕ → Submodule R F.lim
   | 0 => ⊤
   | k + 1 => LinearMap.ker (F.limπ k)
@@ -108,8 +115,8 @@ theorem isCompleteFiltration_lim : IsCompleteFiltration F.limFiltration where
     | succ k =>
       rw [limFiltration_succ, LinearMap.mem_ker, map_sub, hL, sub_self]
 
-/-- If the tower transitions are surjective, quotienting its limit by the order-`k + 1`
-filtration term recovers its order-`k` module. -/
+/-- If the tower transitions are surjective, quotienting its limit by the order-$`k + 1`
+filtration term recovers its order-{lean}`k` module. -/
 def limFiltrationQuotientEquiv (hF : ∀ n, Function.Surjective (F.transition n)) (k : ℕ) :
     (F.lim ⧸ F.limFiltration (k + 1)) ≃ₗ[R] F.obj (op k) :=
   (Submodule.quotEquivOfEq _ _ (F.limFiltration_succ k)).trans

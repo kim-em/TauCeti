@@ -8,32 +8,43 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.TensorProduct.Stalk.Equiv
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and stalks of sheaves of modules
 
 This file constructs, over an arbitrary topological space and for arbitrary sheaves of modules
-`M`, `N`, the canonical linear map from the stalk of their tensor product to the tensor product
+$`M`, $`N`, the canonical linear map from the stalk of their tensor product to the tensor product
 of their stalks over the ring stalk, and computes its values on germs of sheafified pure tensors.
 The comparison is a linear equivalence, with no finiteness or quasi-coherence hypotheses.
 
-It is the sectionwise comparison `PresheafOfModules.tensorStalkComparison`, precomposed with
-the inverse of the identification `PresheafOfModules.sheafificationStalkEquiv` of a stalk with
-the stalk of the sheafification, and with the stalk map (`PresheafOfModules.stalkMapCommRing`)
-of the defining isomorphism `tensorProductIso`.
+It is the sectionwise comparison {name}`PresheafOfModules.tensorStalkComparison`, precomposed with
+the inverse of the identification {name}`PresheafOfModules.sheafificationStalkEquiv` of a stalk with
+the stalk of the sheafification, and with the stalk map ({name}`PresheafOfModules.stalkMapCommRing`)
+of the defining isomorphism {forward}`TauCeti.SheafOfModules.tensorProductIso`.
 
 ## Main declarations
 
-* `SheafOfModules.tensorStalkComparison`: the comparison as a linear map over the ring stalk;
-* `SheafOfModules.tensorStalkEquiv`: the same comparison as a linear equivalence;
-* `SheafOfModules.tensorStalkEquivMonoidal`: the equivalence for the monoidal tensor `M ⊗ N`;
-* `SheafOfModules.tensorStalkEquivMonoidal_germ`: its value on germs of pure tensors;
-* `SheafOfModules.tensorStalkEquivMonoidal_symm_tmul_germ`: its inverse on tensors of germs;
-* `SheafOfModules.tensorStalkEquiv_naturality`: compatibility with morphisms in both factors;
-* `SheafOfModules.tensorStalkEquiv_symm_tmul_germ`: its inverse on tensors of germs;
-* `SheafOfModules.tensorStalkComparison_apply`: its description as the composite above;
-* `SheafOfModules.tensorStalkComparison_germ_unit_tmul`: its value on the germ of a sheafified
-  pure tensor.
+* {forward (full := TauCeti.SheafOfModules.tensorStalkComparison)}`SheafOfModules.tensorStalkComparison`:
+  the comparison as a linear map over the ring stalk;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkEquiv)}`SheafOfModules.tensorStalkEquiv`: the
+  same comparison as a linear equivalence;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkEquivMonoidal)}`SheafOfModules.tensorStalkEquivMonoidal`:
+  the equivalence for the monoidal tensor $`M \otimes N`;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkEquivMonoidal_germ)}`SheafOfModules.tensorStalkEquivMonoidal_germ`:
+  its value on germs of pure tensors;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkEquivMonoidal_symm_tmul_germ)}`SheafOfModules.tensorStalkEquivMonoidal_symm_tmul_germ`:
+  its inverse on tensors of germs;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkEquiv_naturality)}`SheafOfModules.tensorStalkEquiv_naturality`:
+  compatibility with morphisms in both factors;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkEquiv_symm_tmul_germ)}`SheafOfModules.tensorStalkEquiv_symm_tmul_germ`:
+  its inverse on tensors of germs;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkComparison_apply)}`SheafOfModules.tensorStalkComparison_apply`:
+  its description as the composite above;
+* {forward (full := TauCeti.SheafOfModules.tensorStalkComparison_germ_unit_tmul)}`SheafOfModules.tensorStalkComparison_germ_unit_tmul`:
+  its value on the germ of a sheafified pure tensor.
 -/
 
 public section
@@ -65,7 +76,7 @@ def tensorStalkComparison :
         (PresheafOfModules.stalkMapCommRing (S := R.obj) x (tensorProductIso R M N).hom.val))
 
 /-- The tensor stalk comparison is the sectionwise comparison, applied after transporting along
-`tensorProductIso` and identifying the stalk of the sheafification with the original stalk. -/
+{name}`tensorProductIso` and identifying the stalk of the sheafification with the original stalk. -/
 theorem tensorStalkComparison_apply
     (s : ↑(TopCat.Presheaf.stalk (tensorProduct R M N).val.presheaf x)) :
     tensorStalkComparison R M N x s =
@@ -78,9 +89,9 @@ theorem tensorStalkComparison_apply
   unfold tensorStalkComparison
   rfl
 
-/-- The tensor stalk comparison sends the germ of the pure tensor `m ⊗ₜ n`, pushed through the
-sheafification unit and transported along `tensorProductIso`, to the tensor product of the
-germs of `m` and `n`. -/
+/-- The tensor stalk comparison sends the germ of the pure tensor $`m \otimes n`, pushed through the
+sheafification unit and transported along {name}`tensorProductIso`, to the tensor product of the
+germs of {lean}`m` and {lean}`n`. -/
 @[simp]
 theorem tensorStalkComparison_germ_unit_tmul (U : Opens X) (hx : x ∈ U)
     (m : M.val.obj (op U)) (n : N.val.obj (op U)) :
@@ -154,7 +165,7 @@ theorem tensorStalkEquiv_symm_tmul_germ (U : Opens X) (hx : x ∈ U)
 
 /-- The tensor stalk equivalence commutes with morphisms in both factors. The map on the sheaf
 tensor product is the sheafification of the sectionwise tensor map, read through
-`tensorProductIso`. -/
+{name}`tensorProductIso`. -/
 -- The type ascriptions identify the presheaf stalk maps with the sheaf stalk module instances.
 theorem tensorStalkEquiv_naturality
     {M' N' : SheafOfModules.{u} (ringCatSheaf R)} (f : M ⟶ M') (g : N ⟶ N') :

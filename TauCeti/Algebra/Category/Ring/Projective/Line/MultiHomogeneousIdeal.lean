@@ -7,35 +7,48 @@ module
 
 public import TauCeti.Algebra.Category.Ring.Projective.Line
 public import TauCeti.RingTheory.MvPolynomial.MultiHomogeneous.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multihomogeneous ideals on products of the projective line
 
-This file evaluates `MvPolynomial.multiHomogeneousIdeal` on the swapped unimodular rows
-`fun i ↦ (unimodularRow (q i)).swap` of a point `q : ι → projLine.obj B` of `(ℙ¹)^ι` (swapping
-because `projLine.unimodularRow` places the homogenizing coordinate in `.fst`, whereas
-`MvPolynomial.multiHomogeneousIdeal` places it in `.snd`). Because unit rescaling of coordinate
-pairs preserves the ideal, the resulting ideal is compatible with ring morphisms
-(`TauCeti.projLine.map_multiHomogeneousIdeal_unimodularRow`). On affine points it reduces to
-`Ideal.span {MvPolynomial.eval₂ φ x Φ} ⊔ Ideal.map φ J`
-(`TauCeti.projLine.multiHomogeneousIdeal_unimodularRow_affinePt`), and for `J = ⊥` it equals `⊤`
-precisely when every `q i` is an affine point `affinePt (x i)` and `MvPolynomial.eval₂ φ x Φ` is a
-unit (`TauCeti.projLine.multiHomogeneousIdeal_bot_unimodularRow_eq_top_iff`).
+This file evaluates {name}`MvPolynomial.multiHomogeneousIdeal` on the swapped unimodular rows
+$`i \mapsto \operatorname{swap}(\operatorname{unimodularRow}(q(i)))` of a point
+{forward_lean (ns := TauCeti.projLine)}`(q : ι → projLine.obj (B : CommRingCat))` of
+$`(\mathbb{P}^1)^{\iota}` (swapping because
+{name (full := TauCeti.projLine.unimodularRow)}`projLine.unimodularRow` places the homogenizing
+coordinate in {name}`Prod.fst`, whereas {name}`MvPolynomial.multiHomogeneousIdeal` places it in
+{name}`Prod.snd`). Because unit rescaling of coordinate pairs preserves the ideal, the resulting
+ideal is compatible with ring morphisms
+({forward}`TauCeti.projLine.map_multiHomogeneousIdeal_unimodularRow`). On affine points it reduces
+to
+$`\operatorname{span}\{\operatorname{eval}_2(\varphi, x, \Phi)\} \sqcup \operatorname{map}(\varphi, J)`
+({forward}`TauCeti.projLine.multiHomogeneousIdeal_unimodularRow_affinePt`), and for $`J = \bot` it
+equals $`\top` precisely when every $`q(i)` is an affine point $`\operatorname{affinePt}(x(i))` and
+$`\operatorname{eval}_2(\varphi, x, \Phi)` is a unit
+({forward}`TauCeti.projLine.multiHomogeneousIdeal_bot_unimodularRow_eq_top_iff`).
 
 ## Main results
 
-* `TauCeti.projLine.map_multiHomogeneousIdeal_unimodularRow`: base-change compatibility on
-  `(ℙ¹)^ι`.
-* `TauCeti.projLine.multiHomogeneousIdeal_unimodularRow_affinePt`: evaluation on affine points.
-* `TauCeti.projLine.multiHomogeneousIdeal_bot_unimodularRow_eq_top_iff`: unit-ideal criterion
-  for `J = ⊥`.
+* {forward}`TauCeti.projLine.map_multiHomogeneousIdeal_unimodularRow`: base-change compatibility on
+  $`(\mathbb{P}^1)^{\iota}`.
+* {forward}`TauCeti.projLine.multiHomogeneousIdeal_unimodularRow_affinePt`: evaluation on affine
+  points.
+* {forward}`TauCeti.projLine.multiHomogeneousIdeal_bot_unimodularRow_eq_top_iff`: unit-ideal
+  criterion for $`J = \bot`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Duality/GoodPairs.lean` (`New.Variety.map_multihomogeneousIdeal` and
-`New.Variety.multihomogeneousIdeal_eq_top_iff`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs] (the source's lemma on
+mapping multihomogeneous ideals along ring morphisms and the source's lemma characterizing when a
+multihomogeneous ideal is the whole ring).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
 -/
 
 public section
@@ -50,9 +63,9 @@ section MultiHomogeneousIdeal
 
 variable {B B' : CommRingCat.{u}} {ι A : Type*} [Fintype ι] [CommSemiring A]
 
-/-- Mapping `Φ.multiHomogeneousIdeal J φ` evaluated on `fun i ↦ (unimodularRow (q i)).swap` along
-`f : B ⟶ B'` gives the corresponding ideal at
-`fun i ↦ (unimodularRow (projLine.map f (q i))).swap`. -/
+/-- Mapping {lean}`Φ.multiHomogeneousIdeal J φ` evaluated on
+{lean}`fun i ↦ (unimodularRow (q i)).swap` along $`f : B \longrightarrow B'` gives the corresponding
+ideal at {lean}`fun i ↦ (unimodularRow (projLine.map f (q i))).swap`. -/
 theorem map_multiHomogeneousIdeal_unimodularRow (Φ : MvPolynomial ι A) (J : Ideal A)
     (φ : A →+* B) (f : B ⟶ B') (q : ι → projLine.obj B) :
     (Φ.multiHomogeneousIdeal J φ (fun i ↦ (unimodularRow (q i)).swap)).map f.hom =
@@ -61,8 +74,9 @@ theorem map_multiHomogeneousIdeal_unimodularRow (Φ : MvPolynomial ι A) (J : Id
   Φ.map_multiHomogeneousIdeal f.hom fun i ↦ by
     simpa [Prod.map_def] using congrArg Prod.swap (unimodularRow_map f (q i))
 
-/-- Evaluating `Φ.multiHomogeneousIdeal J φ` on the swapped unimodular rows of
-`fun i ↦ affinePt (x i)` gives `Ideal.span {MvPolynomial.eval₂ φ x Φ} ⊔ Ideal.map φ J`. -/
+/-- Evaluating {lean}`Φ.multiHomogeneousIdeal J φ` on the swapped unimodular rows of
+{lean}`fun i ↦ affinePt (x i)` gives {lean}`Ideal.span {MvPolynomial.eval₂ φ x Φ} ⊔ Ideal.map φ J`.
+-/
 @[simp]
 theorem multiHomogeneousIdeal_unimodularRow_affinePt (Φ : MvPolynomial ι A) (J : Ideal A)
     (φ : A →+* B) (x : ι → B) :
@@ -77,8 +91,9 @@ theorem multiHomogeneousIdeal_unimodularRow_affinePt (Φ : MvPolynomial ι A) (J
   have h_map := Φ.map_multiHomogeneousIdeal (J := J) (φ := φ) (RingHom.id B) hε
   simpa [MvPolynomial.multiHomogeneousIdeal_def] using h_map.symm
 
-/-- For `J = ⊥`, `Φ.multiHomogeneousIdeal ⊥ φ (fun i ↦ (unimodularRow (q i)).swap) = ⊤` if and only
-if every `q i` is an affine point `affinePt (x i)` and `MvPolynomial.eval₂ φ x Φ` is a unit. -/
+/-- For $`J = \bot`, {lean}`Φ.multiHomogeneousIdeal ⊥ φ (fun i ↦ (unimodularRow (q i)).swap) = ⊤` if
+and only if every $`q(i)` is an affine point $`\operatorname{affinePt}(x(i))` and
+$`\operatorname{eval}_2(\varphi, x, \Phi)` is a unit. -/
 theorem multiHomogeneousIdeal_bot_unimodularRow_eq_top_iff (Φ : MvPolynomial ι A)
     (φ : A →+* B) (q : ι → projLine.obj B) :
     Φ.multiHomogeneousIdeal ⊥ φ (fun i ↦ (unimodularRow (q i)).swap) = ⊤ ↔

@@ -7,39 +7,56 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of sheaves of modules
 
-Given a site `(C, J)` carrying a sheaf of commutative rings `R`, and two sheaves of
-`R`-modules `M`, `N`, we construct their tensor product `M ⊗ N` as a sheaf of modules:
-sectionwise one tensors the modules of sections over the rings of sections, and the
-resulting presheaf of modules is sheafified. Mathlib already provides the sectionwise
-symmetric monoidal structure on presheaves of modules over a presheaf of commutative
-rings (`PresheafOfModules.Monoidal`, contributed at the AIM workshop "Formalising algebraic
-geometry" of June 24–28, 2024, https://aimath.org/pastworkshops/alggeominlean.html); here
-that structure is transported to presheaves of modules over the sheaf of rings underlying
-`R` and combined with Mathlib's sheafification adjunction for presheaves of modules
-(`PresheafOfModules.sheafification`). Nothing here is specific to schemes.
+Given a site $`(C, J)` carrying a sheaf of commutative rings $`R`, and two sheaves of $`R`-modules
+$`M`, $`N`, we construct their tensor product $`M \otimes N` as a sheaf of modules: sectionwise one
+tensors the modules of sections over the rings of sections, and the resulting presheaf of modules is
+sheafified. Mathlib already provides the sectionwise symmetric monoidal structure on presheaves of
+modules over a presheaf of commutative rings (Mathlib's monoidal structure on presheaves of modules,
+contributed at the AIM workshop "Formalising algebraic geometry" of June 24–28, 2024,
+https://aimath.org/pastworkshops/alggeominlean.html); here that structure is transported to
+presheaves of modules over the sheaf of rings underlying $`R` and combined with Mathlib's
+sheafification adjunction for presheaves of modules ({name}`PresheafOfModules.sheafification`).
+Nothing here is specific to schemes.
 
 ## Main declarations
 
-* `SheafOfModules.tensorProduct R M N` is the sheafified tensor product of two sheaves of
-  `R`-modules;
-* `SheafOfModules.tensorProductIso R M N` is its defining identification with the
-  sheafification of the sectionwise tensor product of the underlying presheaves of modules;
-* `SheafOfModules.tensorProductCongrLeft/right` transport an isomorphism of one argument
-  through the tensor product, as the sheafification of the sectionwise map
-  (`SheafOfModules.tensorProductCongrLeft_hom` and `SheafOfModules.tensorProductCongrRight_hom`),
+* {forward (full := TauCeti.SheafOfModules.tensorProduct)}`SheafOfModules.tensorProduct` applied to
+  $`R`, $`M` and $`N` is the sheafified tensor product of two sheaves of $`R`-modules;
+* {forward (full := TauCeti.SheafOfModules.tensorProductIso)}`SheafOfModules.tensorProductIso`
+  applied to $`R`, $`M` and $`N` is its defining identification with the sheafification of the
+  sectionwise tensor product of the underlying presheaves of modules;
+* {forward (full := TauCeti.SheafOfModules.tensorProductCongrLeft)}`SheafOfModules.tensorProductCongrLeft`
+  and
+  {forward (full := TauCeti.SheafOfModules.tensorProductCongrRight)}`SheafOfModules.tensorProductCongrRight`
+  transport an isomorphism of one argument through the tensor product, as the sheafification of
+  the sectionwise map
+  ({forward (full := TauCeti.SheafOfModules.tensorProductCongrLeft_hom)}`SheafOfModules.tensorProductCongrLeft_hom`
+  and
+  {forward (full := TauCeti.SheafOfModules.tensorProductCongrRight_hom)}`SheafOfModules.tensorProductCongrRight_hom`),
   functorially, and transports through the two arguments commute
-  (`SheafOfModules.tensorProductCongrLeft_trans_tensorProductCongrRight`);
-* `SheafOfModules.tensorProductUnitIsoLeft/right` identify `R ⊗ M` and `M ⊗ R` with `M`;
-* `SheafOfModules.tensorProductComm` provides symmetry.
+  ({forward (full := TauCeti.SheafOfModules.tensorProductCongrLeft_trans_tensorProductCongrRight)}`SheafOfModules.tensorProductCongrLeft_trans_tensorProductCongrRight`);
+* {forward (full := TauCeti.SheafOfModules.tensorProductUnitIsoLeft)}`SheafOfModules.tensorProductUnitIsoLeft`
+  and
+  {forward (full := TauCeti.SheafOfModules.tensorProductUnitIsoRight)}`SheafOfModules.tensorProductUnitIsoRight`
+  identify $`R \otimes M` and $`M \otimes R` with $`M`;
+* {forward (full := TauCeti.SheafOfModules.tensorProductComm)}`SheafOfModules.tensorProductComm`
+  provides symmetry.
 
-The site-level construction remains available on a scheme as
-`SheafOfModules.tensorProduct X.sheaf`; the canonical tensor notation `M ⊗ N` and symmetric
-monoidal structure on `X.Modules` are in
-`TauCeti/AlgebraicGeometry/Modules/Tensor/Product.lean`.
+The site-level construction remains available on a scheme $`X` as
+{forward (full := TauCeti.SheafOfModules.tensorProduct)}`SheafOfModules.tensorProduct` applied to
+the structure sheaf
+{name (scope := "Mathlib.AlgebraicGeometry.Modules.Sheaf")}`AlgebraicGeometry.Scheme.sheaf`
+of $`X`;
+the canonical tensor notation $`M \otimes N` and symmetric monoidal structure on
+{name (scope := "Mathlib.AlgebraicGeometry.Modules.Sheaf")}`AlgebraicGeometry.Scheme.Modules` of
+$`X` are in {module -checked}`TauCeti.AlgebraicGeometry.Modules.Tensor.Product`.
 -/
 
 public section
@@ -76,7 +93,7 @@ instance instSymmetricPresheafOfModulesRingCatSheaf :
     (R.obj ⋙ forget₂ CommRingCat RingCat.{u})))
 
 /-- The functor of sheafified tensor products with a fixed second argument:
-it sends `M` to `M ⊗ N`. -/
+it sends $`M` to $`M \otimes N`. -/
 def tensorProductRightFunctor (N : SheafOfModules.{u} (ringCatSheaf R)) :
     SheafOfModules.{u} (ringCatSheaf R) ⥤ SheafOfModules.{u} (ringCatSheaf R) :=
   (SheafOfModules.forget (ringCatSheaf R)).comp
@@ -84,14 +101,14 @@ def tensorProductRightFunctor (N : SheafOfModules.{u} (ringCatSheaf R)) :
       N.val).comp (PresheafOfModules.sheafification (𝟙 (ringCatSheaf R).obj)))
 
 /-- The functor of sheafified tensor products with a fixed first argument:
-it sends `N` to `M ⊗ N`. -/
+it sends $`N` to $`M \otimes N`. -/
 def tensorProductLeftFunctor (M : SheafOfModules.{u} (ringCatSheaf R)) :
     SheafOfModules.{u} (ringCatSheaf R) ⥤ SheafOfModules.{u} (ringCatSheaf R) :=
   (SheafOfModules.forget (ringCatSheaf R)).comp
     ((MonoidalCategory.tensorLeft (C := PresheafOfModules.{u} (ringCatSheaf R).obj)
       M.val).comp (PresheafOfModules.sheafification (𝟙 (ringCatSheaf R).obj)))
 
-/-- The tensor product of two sheaves of `R`-modules: the sectionwise tensor product of
+/-- The tensor product of two sheaves of {lean}`R`-modules: the sectionwise tensor product of
 the underlying presheaves of modules, sheafified. -/
 def tensorProduct (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     SheafOfModules.{u} (ringCatSheaf R) :=
@@ -158,7 +175,7 @@ def tensorProductUnitIsoRight (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (PresheafOfModules.sheafification (𝟙 (ringCatSheaf R).obj)).mapIso (ρ_ M.val) ≪≫
       sheafificationIso (ringCatSheaf R) M
 
-/-- Symmetry of the tensor product of sheaves of `R`-modules. -/
+/-- Symmetry of the tensor product of sheaves of {lean}`R`-modules. -/
 def tensorProductComm (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     tensorProduct R M N ≅ tensorProduct R N M :=
   (tensorProductIso R M N).symm ≪≫

@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic
 public import TauCeti.CategoryTheory.Pro.Const.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pro-constant towers of modules have vanishing `lim¹`
+# Pro-constant towers of modules have vanishing $`\lim^1`
 
-A tower of modules `A₀ ← A₁ ← ⋯` that is isomorphic, as a pro-object, to the constant pro-object
-on the vertex of a cone over it is Mittag-Leffler
-(`TauCeti.Pro.isMittagLeffler_comp_of_isIso_lift_mapCone`), so its `lim¹` vanishes. With
-`TauCeti.Pro.isLimitOfIsIsoLiftMapCone`, which identifies the limit with the vertex, this computes
-both terms of the Milnor sequence of such a tower.
+A tower of modules $`A_0 \leftarrow A_1 \leftarrow \cdots` that is isomorphic, as a pro-object, to
+the constant pro-object on the vertex of a cone over it is Mittag-Leffler
+({name}`TauCeti.Pro.isMittagLeffler_comp_of_isIso_lift_mapCone`), so its $`\lim^1` vanishes. With
+{name}`TauCeti.Pro.isLimitOfIsIsoLiftMapCone`, which identifies the limit with the vertex, this
+computes both terms of the Milnor sequence of such a tower.
 
-Pro-objects of `ModuleCat.{v} R` are indexed by categories in `Type v`, so the towers here are
-towers of modules in `Type`.
+Pro-objects of {name}`ModuleCat` (in universe $`v`, over the ring $`R`) are indexed by categories in
+{forward_lean}`Type v`, so the towers here are towers of modules in {lean}`Type`.
 
 ## References
 
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018), no. 2,
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018), no. 2,
   203–409, proof of Theorem III.1.7.
 -/
 
@@ -36,9 +39,9 @@ universe u
 
 variable {R : Type u} [Ring R] {F : ModuleTower.{0} R}
 
-/-- **A pro-constant tower of modules has vanishing `lim¹`.** If the comparison from the constant
-pro-object on the vertex of a cone `c` over a tower of modules `F` is an isomorphism, then
-`lim¹ F = 0`. -/
+/-- *A pro-constant tower of modules has vanishing $`\lim^1`.* If the comparison from the constant
+pro-object on the vertex of a cone {lean}`c` over a tower of modules {lean}`F` is an isomorphism,
+then $`\lim^1 F = 0`. -/
 theorem subsingleton_limOne_of_isIso_lift_mapCone (c : Cone F)
     [IsIso (Pro.lift (Pro.const.mapCone c))] : Subsingleton F.limOne :=
   F.subsingleton_limOne_of_isMittagLeffler (Pro.isMittagLeffler_comp_of_isIso_lift_mapCone _ c)

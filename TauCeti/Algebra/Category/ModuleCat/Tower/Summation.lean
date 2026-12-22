@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.Ring
 public import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
+set_option doc.verso true
+
 /-!
 # Summation in inverse limits of discrete modules
 
 A family in the limit of a tower of discrete modules is summable exactly when each coordinate
 vanishes outside a finite set. A coordinate of the sum is then a finite sum. For completions
-`lim A / Jₙ`, a series with its `n`-th term in `Jₙ` therefore converges, and its action on a
+$`\lim A / J_n`, a series with its $`n`-th term in $`J_n` therefore converges, and its action on a
 smooth vector is the finite sum at any annihilating cutoff.
 
 The convergence criterion uses Mathlib's nonarchimedean summability theorem; the action is
-`TauCeti.ModuleTower.limSmul`, not an action on quotient rings.
+{name}`TauCeti.ModuleTower.limSmul`, not an action on quotient rings.
 -/
 
 public section
@@ -62,7 +64,7 @@ section Quotient
 variable {V : Type*} [AddCommGroup V] [Module R V]
   {J : ℕ → Submodule R V} {hJ : Antitone J}
 
-/-- A series whose `n`-th term belongs to `Jₙ` converges in `lim V / Jₙ`. -/
+/-- A series whose $`n`-th term belongs to $`J_n` converges in $`\lim V / J_n`. -/
 theorem summable_toLimQuotients_of_mem {f : ℕ → V} (hf : ∀ n, f n ∈ J n) :
     Summable fun n ↦ toLimQuotients J hJ (f n) := by
   apply (summable_iff_forall_eventually_limπ_eq_zero _ _).2
@@ -72,7 +74,8 @@ theorem summable_toLimQuotients_of_mem {f : ℕ → V} (hf : ∀ n, f n ∈ J n)
   rw [← LinearMap.comp_apply, limπ_comp_toLimQuotients, quotientsπ_eq_zero_iff]
   exact hJ hi (hf i)
 
-/-- Modulo `Jₙ`, the sum of a series with terms in `Jᵢ` is represented by its first `n` terms. -/
+/-- Modulo $`J_n`, the sum of a series with terms in $`J_i` is represented by its first {lean}`n`
+terms. -/
 theorem limπ_tsum_toLimQuotients {f : ℕ → V} (hf : ∀ n, f n ∈ J n) (n : ℕ) :
     (quotients J hJ).limπ n (∑' i, toLimQuotients J hJ (f i)) =
       quotientsπ J hJ n (∑ i ∈ Finset.range n, f i) := by
@@ -86,8 +89,8 @@ end Quotient
 
 variable {A : Type*} [Ring A] {J : ℕ → Submodule A A} {hJ : Antitone J}
 
-/-- On a smooth vector annihilated by `Jₙ`, a convergent series with its `i`-th term in `Jᵢ`
-acts by its first `n` terms. -/
+/-- On a smooth vector annihilated by $`J_n`, a convergent series with its $`i`-th term in $`J_i`
+acts by its first {lean}`n` terms. -/
 theorem limSmul_tsum_toLimQuotients {M : ModuleCat A} (hM : smoothModules J M)
     {f : ℕ → A} (hf : ∀ n, f n ∈ J n) {m : M} {n : ℕ}
     (hm : ∀ c ∈ J n, c • m = 0) :

@@ -10,38 +10,46 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Submodule
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring through and generating submodules of a sheaf of modules
 
-Mathlib's `SheafOfModules.Submodule` packages a submodule of a sheaf of modules together with the
-inclusion `N.ι` of the associated sheaf of modules. This file supplies the universal property of
-that inclusion, lifting `PresheafOfModules.Submodule.lift` from the underlying presheaves: a
-morphism whose sections all land in `N` factors through `N`, uniquely because `N.ι` is a
-monomorphism.
+Mathlib's {name}`SheafOfModules.Submodule` packages a submodule of a sheaf of modules together with
+the inclusion {name (full := SheafOfModules.Submodule.ι)}`Submodule.ι` of the associated sheaf of
+modules. This file supplies the universal property of that inclusion, lifting
+{name}`PresheafOfModules.Submodule.lift` from the underlying presheaves: a morphism whose sections
+all land in $`N` factors through $`N`, uniquely because
+{name}`SheafOfModules.Submodule.ι` of $`N` is a monomorphism.
 
-It also constructs the smallest submodule of a sheaf of modules `M` containing a given submodule
-`N` of the underlying presheaf of modules: its sections are those that lie locally in `N`, as for
-Mathlib's `CategoryTheory.Subfunctor.sheafify`. This is how sums and products of local sections,
-such as products of ideal sheaves, are turned into submodules of `M`. On a topological space the
-sheafification is determined by its sections over the members of a basis.
+It also constructs the smallest submodule of a sheaf of modules $`M` containing a given submodule
+$`N` of the underlying presheaf of modules: its sections are those that lie locally in $`N`, as for
+Mathlib's {name}`CategoryTheory.Subfunctor.sheafify`. This is how sums and products of local
+sections, such as products of ideal sheaves, are turned into submodules of $`M`. On a topological
+space the sheafification is determined by its sections over the members of a basis.
 
 ## Main declarations
 
-* `SheafOfModules.Submodule.lift`, the factorization itself, with `lift_ι` recording that it does
-  factor the given morphism;
-* `SheafOfModules.Submodule.isIso_lift`: the factorization is an isomorphism when the morphism is
-  injective on sections with image exactly `N`;
-* `SheafOfModules.Submodule.homOfLE`, the inclusion of one submodule of a sheaf of modules into a
-  larger one;
-* `SheafOfModules.Submodule.overIsoOfEq`, the identification over `V` of two submodules with the
-  same sections over every object above `V`;
-* `PresheafOfModules.Submodule.sheafify`, the submodule of sections lying locally in a submodule
-  of the underlying presheaf, with `mem_sheafify_iff` and the Galois connection
-  `SheafOfModules.Submodule.gc_sheafify`;
-* `SheafOfModules.Submodule.sheafify_eq_of_isBasis` and `ext_of_isBasis`: on a topological space,
-  agreement on the members of a basis of open sets determines a submodule, and `le_of_isBasis`:
-  inclusion over the members of a basis gives inclusion.
+* {forward}`SheafOfModules.Submodule.lift`, the factorization itself, with
+  {forward (full := SheafOfModules.Submodule.lift_ι)}`lift_ι` recording that it does factor the
+  given morphism;
+* {forward}`SheafOfModules.Submodule.isIso_lift`: the factorization is an isomorphism when the
+  morphism is injective on sections with image exactly $`N`;
+* {forward}`SheafOfModules.Submodule.homOfLE`, the inclusion of one submodule of a sheaf of modules
+  into a larger one;
+* {forward}`SheafOfModules.Submodule.overIsoOfEq`, the identification over $`V` of two submodules
+  with the same sections over every object above $`V`;
+* {forward}`PresheafOfModules.Submodule.sheafify`, the submodule of sections lying locally in a
+  submodule of the underlying presheaf, with
+  {forward (full := PresheafOfModules.Submodule.mem_sheafify_iff)}`mem_sheafify_iff` and the Galois
+  connection {forward}`SheafOfModules.Submodule.gc_sheafify`;
+* {forward}`SheafOfModules.Submodule.sheafify_eq_of_isBasis` and
+  {forward (full := SheafOfModules.Submodule.ext_of_isBasis)}`ext_of_isBasis`: on a topological
+  space, agreement on the members of a basis of open sets determines a submodule, and
+  {forward (full := SheafOfModules.Submodule.le_of_isBasis)}`le_of_isBasis`: inclusion over the
+  members of a basis gives inclusion.
 -/
 
 public section
@@ -57,14 +65,14 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 
 noncomputable section
 
-/-- A morphism of sheaves of modules all of whose sections lie in a submodule `N` of the target
-factors through the sheaf of modules attached to `N`. -/
+/-- A morphism of sheaves of modules all of whose sections lie in a submodule {lean}`N` of the
+target factors through the sheaf of modules attached to {lean}`N`. -/
 def lift (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.val.obj U), φ.val.app U s ∈ N.toSubmodule.obj U) :
     P ⟶ N.toSheafOfModules :=
   ⟨N.toSubmodule.lift φ.val hφ⟩
 
-/-- On sections, `N.lift φ hφ` followed by the inclusion of `N` is `φ`. -/
+/-- On sections, {lean}`N.lift φ hφ` followed by the inclusion of {lean}`N` is {lean}`φ`. -/
 @[simp]
 lemma lift_val_app_coe (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.val.obj U), φ.val.app U s ∈ N.toSubmodule.obj U)
@@ -72,15 +80,15 @@ lemma lift_val_app_coe (N : M.Submodule) (φ : P ⟶ M)
     ((N.lift φ hφ).val.app U s).val = φ.val.app U s :=
   N.toSubmodule.lift_app_coe φ.val hφ U s
 
-/-- `N.lift φ hφ` factors `φ` through the inclusion `N.ι`. -/
+/-- {lean}`N.lift φ hφ` factors {lean}`φ` through the inclusion {lean}`N.ι`. -/
 @[reassoc (attr := simp)]
 lemma lift_ι (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.val.obj U), φ.val.app U s ∈ N.toSubmodule.obj U) :
     N.lift φ hφ ≫ N.ι = φ :=
   Hom.ext (N.toSubmodule.lift_ι φ.val hφ)
 
-/-- The factorization `N.lift φ hφ` is an isomorphism when `φ` is injective on sections and every
-section of `N` is in the image of `φ`. -/
+/-- The factorization {lean}`N.lift φ hφ` is an isomorphism when {lean}`φ` is injective on sections
+and every section of {lean}`N` is in the image of {lean}`φ`. -/
 lemma isIso_lift (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.val.obj U), φ.val.app U s ∈ N.toSubmodule.obj U)
     (hinj : ∀ U : Cᵒᵖ, Function.Injective (φ.val.app U))
@@ -94,15 +102,15 @@ def homOfLE {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) :
     N₁.toSheafOfModules ⟶ N₂.toSheafOfModules :=
   ⟨PresheafOfModules.Submodule.homOfLE (le_iff.mp h)⟩
 
-/-- The inclusion `homOfLE h` is compatible with the inclusions into `M`. -/
+/-- The inclusion {lean}`homOfLE h` is compatible with the inclusions into {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma homOfLE_ι {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) :
     homOfLE h ≫ N₂.ι = N₁.ι :=
   (rfl)
 
-/-- Two submodules of a sheaf of modules which have the same sections over every object above `V`
-give isomorphic sheaves of modules over `V`, compatibly with their inclusions (`overIsoOfEq_hom_ι`,
-`overIsoOfEq_inv_ι`). -/
+/-- Two submodules of a sheaf of modules which have the same sections over every object above
+{lean}`V` give isomorphic sheaves of modules over {lean}`V`, compatibly with their inclusions
+({forward}`overIsoOfEq_hom_ι`, {forward}`overIsoOfEq_inv_ι`). -/
 def overIsoOfEq (N₁ N₂ : M.Submodule) (V : C)
     (h : ∀ (W : C) (_ : W ⟶ V), N₁.toSubmodule.obj (op W) = N₂.toSubmodule.obj (op W)) :
     N₁.toSheafOfModules.over V ≅ N₂.toSheafOfModules.over V :=
@@ -125,7 +133,7 @@ instance instMonoιOver (N : M.Submodule) (V : C) : Mono (N.ι.over V) :=
     rw [hW, hW] at h
     exact PresheafOfModules.injective_of_mono N.toSubmodule.ι (op W.unop.left) h
 
-/-- The isomorphism `overIsoOfEq` is compatible with the inclusions into `M`. -/
+/-- The isomorphism {name}`overIsoOfEq` is compatible with the inclusions into {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma overIsoOfEq_hom_ι (N₁ N₂ : M.Submodule) (V : C)
     (h : ∀ (W : C) (_ : W ⟶ V), N₁.toSubmodule.obj (op W) = N₂.toSubmodule.obj (op W)) :
@@ -133,7 +141,7 @@ lemma overIsoOfEq_hom_ι (N₁ N₂ : M.Submodule) (V : C)
   ext W s
   rfl
 
-/-- The inverse of `overIsoOfEq` is compatible with the inclusions into `M`. -/
+/-- The inverse of {name}`overIsoOfEq` is compatible with the inclusions into {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma overIsoOfEq_inv_ι (N₁ N₂ : M.Submodule) (V : C)
     (h : ∀ (W : C) (_ : W ⟶ V), N₁.toSubmodule.obj (op W) = N₂.toSubmodule.obj (op W)) :
@@ -175,10 +183,10 @@ namespace PresheafOfModules.Submodule
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M : SheafOfModules.{v} R}
 
-/-- The sheafification of a submodule `N` of the underlying presheaf of modules of a sheaf of
-modules `M`: the submodule of `M` whose sections over `U` are those lying locally in `N`, that is,
-whose restrictions lie in `N` along a covering sieve of `U`. It is the smallest submodule of `M`
-containing `N` (`sheafify_le_iff`). -/
+/-- The sheafification of a submodule {lean}`N` of the underlying presheaf of modules of a sheaf of
+modules {lean}`M`: the submodule of {lean}`M` whose sections over $`U` are those lying locally in
+{lean}`N`, that is, whose restrictions lie in {lean}`N` along a covering sieve of $`U`. It is the
+smallest submodule of {lean}`M` containing {lean}`N` ({forward}`sheafify_le_iff`). -/
 noncomputable def sheafify (N : M.val.Submodule) : M.Submodule where
   obj U :=
     { carrier := (N.toSubfunctor.sheafify J).obj U
@@ -208,19 +216,20 @@ noncomputable def sheafify (N : M.val.Submodule) : M.Submodule where
 
 variable (N : M.val.Submodule)
 
-/-- A section lies in the sheafification of `N` exactly when it restricts into `N` along every
-arrow of some covering sieve. -/
+/-- A section lies in the sheafification of {lean}`N` exactly when it restricts into {lean}`N` along
+every arrow of some covering sieve. -/
 lemma mem_sheafify_iff {U : Cᵒᵖ} {s : M.val.obj U} :
     s ∈ (sheafify N).toSubmodule.obj U ↔
       ∃ S ∈ J U.unop, ∀ ⦃V : C⦄ (f : V ⟶ U.unop), S f → M.val.map f.op s ∈ N.obj (op V) :=
   ⟨fun h ↦ ⟨_, h, fun _ _ hf ↦ hf⟩,
     fun ⟨_, hS, hSN⟩ ↦ J.superset_covering (fun _ f hf ↦ hSN f hf) hS⟩
 
-/-- Every section of `N` lies in its sheafification. -/
+/-- Every section of {lean}`N` lies in its sheafification. -/
 lemma le_sheafify : N ≤ (sheafify N).toSubmodule :=
   fun _ ↦ N.toSubfunctor.le_sheafify J _
 
-/-- The sheafification of `N` is the smallest submodule of the sheaf of modules containing `N`. -/
+/-- The sheafification of {lean}`N` is the smallest submodule of the sheaf of modules containing
+{lean}`N`. -/
 lemma sheafify_le_iff {P : M.Submodule} : sheafify N ≤ P ↔ N ≤ P.toSubmodule :=
   ⟨fun h ↦ (le_sheafify N).trans (SheafOfModules.Submodule.le_iff.mp h),
     fun h ↦ SheafOfModules.Submodule.le_iff.mpr fun _ _ hs ↦
@@ -256,8 +265,8 @@ namespace SheafOfModules.Submodule
 variable {T : Type u₁} [TopologicalSpace T] {R : Sheaf (Opens.grothendieckTopology T) RingCat.{u}}
   {M : SheafOfModules.{v} R} {B : Set (Opens T)}
 
-/-- On a topological space, a submodule `N` of the underlying presheaf of modules lies in a
-submodule `P` of the sheaf of modules as soon as it does over the members of a basis. -/
+/-- On a topological space, a submodule {lean}`N` of the underlying presheaf of modules lies in a
+submodule {lean}`P` of the sheaf of modules as soon as it does over the members of a basis. -/
 lemma le_toSubmodule_of_isBasis (hB : Opens.IsBasis B) {N : M.val.Submodule} {P : M.Submodule}
     (h : ∀ V ∈ B, N.obj (op V) ≤ P.toSubmodule.obj (op V)) : N ≤ P.toSubmodule := by
   intro U s hs
@@ -265,15 +274,15 @@ lemma le_toSubmodule_of_isBasis (hB : Opens.IsBasis B) {N : M.val.Submodule} {P 
   obtain ⟨V, hVB, hxV, hVU⟩ := Opens.isBasis_iff_nbhd.mp hB hx
   exact ⟨V, CategoryTheory.homOfLE hVU, h V hVB (N.map _ hs), hxV⟩
 
-/-- On a topological space, the sheafification of `N` is a submodule `P` of the sheaf of modules
-as soon as `N` and `P` have the same sections over the members of a basis. -/
+/-- On a topological space, the sheafification of {lean}`N` is a submodule {lean}`P` of the sheaf of
+modules as soon as {lean}`N` and {lean}`P` have the same sections over the members of a basis. -/
 lemma sheafify_eq_of_isBasis (hB : Opens.IsBasis B) {N : M.val.Submodule} {P : M.Submodule}
     (h : ∀ V ∈ B, N.obj (op V) = P.toSubmodule.obj (op V)) : N.sheafify = P :=
   le_antisymm (N.sheafify_le_iff.mpr (le_toSubmodule_of_isBasis hB fun V hV ↦ (h V hV).le))
     (le_iff.mpr (le_toSubmodule_of_isBasis hB fun V hV ↦ (h V hV).ge.trans (N.le_sheafify _)))
 
-/-- On a topological space, a submodule `P₁` of a sheaf of modules lies in `P₂` as soon as it does
-over the members of a basis. -/
+/-- On a topological space, a submodule {lean}`P₁` of a sheaf of modules lies in {lean}`P₂` as soon
+as it does over the members of a basis. -/
 lemma le_of_isBasis (hB : Opens.IsBasis B) {P₁ P₂ : M.Submodule}
     (h : ∀ V ∈ B, P₁.toSubmodule.obj (op V) ≤ P₂.toSubmodule.obj (op V)) : P₁ ≤ P₂ :=
   le_iff.mpr (le_toSubmodule_of_isBasis hB h)

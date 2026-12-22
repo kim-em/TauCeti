@@ -12,81 +12,102 @@ public import Mathlib.Algebra.Azumaya.Defs
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.TensorProduct.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An algebra as a module over `B ⊗[K] Aᵐᵒᵖ`
+# An algebra as a module over $`B \otimes_{K} A^{mop}`
 
-A `K`-algebra homomorphism `f : B →ₐ[K] A` turns `A` into a `B`-`A`-bimodule: `B` acts on the left
-through `f` and `A` on the right by multiplication. Packaged as a left module over
-`R = B ⊗[K] Aᵐᵒᵖ`, with `b ⊗ₜ op a` acting by `x ↦ f b * x * a`, this is `TauCeti.Bimodule f`.
+A $`K`-algebra homomorphism $`f` from $`B` to $`A` over $`K` turns $`A` into a $`B`-$`A`-bimodule:
+$`B` acts on the left through $`f` and $`A` on the right by multiplication. Packaged as a left
+module over $`R = B \otimes_{K} A^{mop}`, with $`b \otimes \operatorname{op}(a)` acting by
+$`x \mapsto f(b) \cdot x \cdot a`, this is {forward}`TauCeti.Bimodule` $`f`.
 
-Two theorems rest on this one construction, and neither can use `A` itself as the carrier:
+Two theorems rest on this one construction, and neither can use $`A` itself as the carrier:
 
-* the **Skolem-Noether theorem** (`TauCeti/Algebra/CentralSimple/SkolemNoether.lean`) compares the
-  structures coming from *two* homomorphisms `f` and `g` on the same underlying `K`-vector space, so
-  the two module structures must coexist;
-* the **centralizer theorem** (`TauCeti/Algebra/CentralSimple/Centralizer/Basic.lean`) identifies
-  the endomorphism ring of `Bimodule f` with the centralizer of the image of `f`, and needs
-  `A` to carry no competing `R`-module structure while it does so.
+* the *Skolem-Noether theorem* ({module -checked}`TauCeti.Algebra.CentralSimple.SkolemNoether`)
+  compares the structures coming from _two_ homomorphisms $`f` and $`g` on the same underlying
+  $`K`-vector space, so the two module structures must coexist;
+* the *centralizer theorem* ({module -checked}`TauCeti.Algebra.CentralSimple.Centralizer.Basic`)
+  identifies the endomorphism ring of {forward}`TauCeti.Bimodule` $`f` with the centralizer of the
+  image of $`f`, and needs $`A` to carry no competing $`R`-module structure while it does so.
 
-Indexing a type synonym by the homomorphism answers both: the structures are separated by `f`, and
-none of them is an instance on `A`. Mathlib takes the same route for `A ⊗[R] Aᵐᵒᵖ` acting on `A`
-in `Mathlib/Algebra/Azumaya/Defs.lean`, where `instModuleTensorProductMop` is deliberately not an
-instance.
+Indexing a type synonym by the homomorphism answers both: the structures are separated by $`f`, and
+none of them is an instance on $`A`. Mathlib takes the same route for $`A \otimes_{R} A^{mop}`
+acting on $`A` in {module}`Mathlib.Algebra.Azumaya.Defs`, where {name}`instModuleTensorProductMop`
+is deliberately not an instance.
 
 ## Main definitions
 
-* `TauCeti.Bimodule f`: the type synonym, with its `B ⊗[K] Aᵐᵒᵖ`-module structure.
-* `TauCeti.Bimodule.of f : A ≃ₗ[K] Bimodule f`: the identification with `A` as a `K`-module, the
-  canonical identification of the two carriers over the coefficient semiring.
-* `TauCeti.Bimodule.toEnd f`: the action, as a `K`-algebra homomorphism into `Module.End K A`. It
-  is Mathlib's `AlgHom.mulLeftRight` restricted along `f` on the left factor, so for
-  `f = AlgHom.id K A` it is `AlgHom.mulLeftRight K A` itself.
-* `TauCeti.Bimodule.rightLinearEquiv f`: the identification with the regular right `A`-module,
-  expressed as a linear equivalence over `Aᵐᵒᵖ`. In particular, this right module is free.
+* {forward}`TauCeti.Bimodule` $`f`: the type synonym, with its $`B \otimes_{K} A^{mop}`-module
+  structure.
+* {forward}`TauCeti.Bimodule.of` $`f`, a $`K`-linear equivalence from $`A` to
+  {forward}`TauCeti.Bimodule` $`f`: the identification with $`A` as a $`K`-module, the canonical
+  identification of the two carriers over the coefficient semiring.
+* {forward}`TauCeti.Bimodule.toEnd` $`f`: the action, as a $`K`-algebra homomorphism into
+  {name}`Module.End` of $`A` over $`K`. It is Mathlib's {name}`AlgHom.mulLeftRight` restricted along
+  $`f` on the left factor, so for $`f` the identity {name}`AlgHom.id` of $`A` over $`K` it is
+  {name}`AlgHom.mulLeftRight` for $`K` and $`A` itself.
+* {forward}`TauCeti.Bimodule.rightLinearEquiv` $`f`: the identification with the regular right
+  $`A`-module, expressed as a linear equivalence over $`A^{mop}`. In particular, this right module
+  is free.
 
-A `B ⊗[K] Aᵐᵒᵖ`-linear map `Bimodule f →ₗ Bimodule g`, transported along `of`, is determined by its
-value `u` at `1`, and that value intertwines `f` and `g`:
+A $`B \otimes_{K} A^{mop}`-linear map from {forward}`TauCeti.Bimodule` $`f` to
+{forward}`TauCeti.Bimodule` $`g`, transported along {forward (full := TauCeti.Bimodule.of)}`of`, is
+determined by its value $`u` at $`1`, and that value intertwines $`f` and $`g`:
 
-* `TauCeti.Bimodule.symm_apply_eq_symm_apply_one_mul`: the transported map is `a ↦ u * a`.
-* `TauCeti.Bimodule.apply_of`: the untransported form, `φ (of f a) = of g (u * a)`.
-* `TauCeti.Bimodule.symm_apply_one_mul_eq_mul_symm_apply_one`: `u * f b = g b * u`.
-* `TauCeti.Bimodule.exists_symm_apply_one_mul_eq_one`: when `of g 1` is hit, `u` has a right
-  inverse.
+* {forward}`TauCeti.Bimodule.symm_apply_eq_symm_apply_one_mul`: the transported map is
+  $`a \mapsto u \cdot a`.
+* {forward}`TauCeti.Bimodule.apply_of`: the untransported form,
+  $`\varphi(of(f, a)) = of(g, u \cdot a)`.
+* {forward}`TauCeti.Bimodule.symm_apply_one_mul_eq_mul_symm_apply_one`:
+  $`u \cdot f(b) = g(b) \cdot u`.
+* {forward}`TauCeti.Bimodule.exists_symm_apply_one_mul_eq_one`: when $`\operatorname{of}(g, 1)` is
+  hit, $`u` has a right inverse.
 
 The two consumers take different halves. The Skolem-Noether argument in
-`TauCeti/Algebra/CentralSimple/SkolemNoether.lean` uses the right-inverse lemma
-`exists_symm_apply_one_mul_eq_one` and the intertwining lemma
-`symm_apply_one_mul_eq_mul_symm_apply_one`; the centralizer theorem in
-`TauCeti/Algebra/CentralSimple/Centralizer/Basic.lean` uses `apply_of` and the same intertwining
-lemma at `f = g = B.val`.
+{module -checked}`TauCeti.Algebra.CentralSimple.SkolemNoether` uses the right-inverse lemma
+{forward (full := TauCeti.Bimodule.exists_symm_apply_one_mul_eq_one)}`exists_symm_apply_one_mul_eq_one`
+and the intertwining lemma
+{forward (full := TauCeti.Bimodule.symm_apply_one_mul_eq_mul_symm_apply_one)}`symm_apply_one_mul_eq_mul_symm_apply_one`;
+the centralizer theorem in {module -checked}`TauCeti.Algebra.CentralSimple.Centralizer.Basic` uses
+{forward (full := TauCeti.Bimodule.apply_of)}`apply_of` and the same intertwining lemma at $`f` and
+$`g` both equal to the inclusion {name}`Subalgebra.val` of a subalgebra $`B`.
 
-More generally, `Bimodule f` is generated by `1` subject only to `b • 1 = 1 • f b`, and this is
-its universal property among all `B ⊗[K] Aᵐᵒᵖ`-modules `M`:
+More generally, {forward}`TauCeti.Bimodule` $`f` is generated by $`1` subject only to
+$`b \cdot 1 = 1 \cdot f b`, and this is its universal property among all
+$`B \otimes_{K} A^{mop}`-modules $`M`:
 
-* `TauCeti.Bimodule.eq_of_apply_one_eq`: a `B ⊗[K] Aᵐᵒᵖ`-linear map `Bimodule f → M` is
-  determined by its value at `1`.
-* `TauCeti.Bimodule.lift`: every `c : M` on which `b ⊗ₜ 1` and `1 ⊗ₜ op (f b)` act alike is the
-  value at `1` of such a map, `a ↦ (1 ⊗ₜ op a) • c`. For `f = AlgHom.id K A` these are the maps of
-  `A`-bimodules out of `A`, such as the coevaluation of a symmetric Frobenius algebra.
+* {forward}`TauCeti.Bimodule.eq_of_apply_one_eq`: a $`B \otimes_{K} A^{mop}`-linear map
+  from {forward}`TauCeti.Bimodule` $`f` to $`M` is determined by its value at $`1`.
+* {forward}`TauCeti.Bimodule.lift`: every $`c : M` on which $`b \otimes 1` and
+  $`1 \otimes \operatorname{op}(f(b))` act alike is the value at $`1` of such a map,
+  $`a \mapsto (1 \otimes \operatorname{op}(a)) \cdot c`. For $`f` the identity {name}`AlgHom.id` of
+  $`A` over $`K` these are the maps of $`A`-bimodules out of $`A`, such as the coevaluation of a
+  symmetric Frobenius algebra.
 
 ## Implementation notes
 
-`TauCeti.Bimodule.smul_of` and `TauCeti.Bimodule.symm_smul` are the working interface: they compute
-the action of a pure tensor on either side of `of`, and every consumer is expected to reach the
-module structure through them and through `TauCeti.Bimodule.smul_def` rather than by unfolding the
-synonym. Only `Bimodule` is `@[expose]`d, and it has to be: a type synonym cannot carry transported
-instances unless its body is visible. Everything else, `of` and `toEnd` included, stays opaque, so
-that no consumer can depend on their bodies; `smul_def` is proved by `(rfl)` rather than by `rfl`,
-which is what keeps it from being tagged `@[defeq]` — an exported `@[defeq]` theorem would demand
-that the body of `of` be exposed too.
+{forward}`TauCeti.Bimodule.smul_of` and {forward}`TauCeti.Bimodule.symm_smul` are the working
+interface: they compute the action of a pure tensor on either side of
+{forward (full := TauCeti.Bimodule.of)}`of`, and every consumer is expected to reach the module
+structure through them and through {forward}`TauCeti.Bimodule.smul_def` rather than by unfolding the
+synonym. Only {forward (full := TauCeti.Bimodule)}`Bimodule` is {attr}`@[expose]`d, and it has to
+be: a type synonym cannot carry transported instances unless its body is visible. Everything else,
+{forward (full := TauCeti.Bimodule.of)}`of` and {forward (full := TauCeti.Bimodule.toEnd)}`toEnd`
+included, stays opaque, so that no consumer can depend on their bodies;
+{forward (full := TauCeti.Bimodule.smul_def)}`smul_def` is proved by {lean}`(rfl)` rather than by
+{name}`rfl`, which is what keeps it from being tagged {attr}`@[defeq]` — an exported
+{attr}`@[defeq]` theorem would demand that the body of {forward (full := TauCeti.Bimodule.of)}`of`
+be exposed too.
 
-Nothing in the construction uses negation, so `A` and `B` are asked only to be semirings; the
-additive group structure is inherited conditionally, when `A` happens to be a ring.
+Nothing in the construction uses negation, so $`A` and $`B` are asked only to be semirings; the
+additive group structure is inherited conditionally, when $`A` happens to be a ring.
 
 ## References
 
-See R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12.
+See R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12.
 -/
 
 public section
@@ -97,13 +118,14 @@ open scoped TensorProduct
 
 variable {K A B : Type*} [CommSemiring K] [Semiring A] [Algebra K A] [Semiring B] [Algebra K B]
 
-/-- `A` regarded as a left module over `B ⊗[K] Aᵐᵒᵖ` through an algebra homomorphism
-`f : B →ₐ[K] A`: the element `b ⊗ₜ op a` acts by `x ↦ f b * x * a`.
+/-- {lean}`A` regarded as a left module over $`B \otimes_{K} A^{mop}` through an algebra
+homomorphism $`f` from $`B` to $`A` over $`K`: the element $`b \otimes \operatorname{op}(a)` acts by
+$`x \mapsto f(b) \cdot x \cdot a`.
 
-Equivalently this is the `B`-`A`-bimodule `A` obtained by restricting the left action along `f`,
-packaged as a left module over `B ⊗[K] Aᵐᵒᵖ` in the usual way. It is a type synonym for `A`
-precisely so that the structures coming from two different homomorphisms can be compared, and so
-that `A` itself is left without a `B ⊗[K] Aᵐᵒᵖ`-action. -/
+Equivalently this is the {lean}`B`-{lean}`A`-bimodule {lean}`A` obtained by restricting the left
+action along $`f`, packaged as a left module over $`B \otimes_{K} A^{mop}` in the usual way. It is a
+type synonym for {lean}`A` precisely so that the structures coming from two different homomorphisms
+can be compared, and so that {lean}`A` itself is left without a $`B \otimes_{K} A^{mop}`-action. -/
 @[expose] def Bimodule (_f : B →ₐ[K] A) : Type _ := A
 
 namespace Bimodule
@@ -121,16 +143,19 @@ instance : Module K (Bimodule f) := inferInstanceAs (Module K A)
 
 instance [Nontrivial A] : Nontrivial (Bimodule f) := inferInstanceAs (Nontrivial A)
 
-/-- `Bimodule f` is `A` again as a `K`-module: only the `B ⊗[K] Aᵐᵒᵖ`-action is new. -/
+/-- {lean}`Bimodule f` is {lean}`A` again as a {lean}`K`-module: only the
+$`B \otimes_{K} A^{mop}`-action is new. -/
 def of : A ≃ₗ[K] Bimodule f := LinearEquiv.refl K A
 
-/-- The action of `B ⊗[K] Aᵐᵒᵖ` on `A` defining `Bimodule f`, as an algebra homomorphism into
-`Module.End K A`. It is Mathlib's `AlgHom.mulLeftRight` restricted along `f` on the left factor, so
-for `f = AlgHom.id K A` it is `AlgHom.mulLeftRight K A` itself. -/
+/-- The action of $`B \otimes_{K} A^{mop}` on {lean}`A` defining {lean}`Bimodule f`, as an algebra
+homomorphism into {lean}`Module.End K A`. It is Mathlib's {name}`AlgHom.mulLeftRight` restricted
+along {lean}`f` on the left factor, so for $`f` the identity {name}`AlgHom.id` of $`A` over $`K` it
+is {lean}`AlgHom.mulLeftRight K A` itself. -/
 noncomputable def toEnd : B ⊗[K] Aᵐᵒᵖ →ₐ[K] Module.End K A :=
   (AlgHom.mulLeftRight K A).comp (Algebra.TensorProduct.map f (AlgHom.id K Aᵐᵒᵖ))
 
-/-- A pure tensor `b ⊗ₜ op a` acts on `x : A` through `toEnd f` by `x ↦ f b * x * a`. -/
+/-- A pure tensor $`b \otimes \operatorname{op}(a)` acts on $`x : A` through {lean}`toEnd f` by
+$`x \mapsto f(b) \cdot x \cdot a`. -/
 @[simp]
 theorem toEnd_tmul_apply (b : B) (a : Aᵐᵒᵖ) (x : A) :
     toEnd f (b ⊗ₜ a) x = f b * x * a.unop := by
@@ -139,9 +164,9 @@ theorem toEnd_tmul_apply (b : B) (a : Aᵐᵒᵖ) (x : A) :
 noncomputable instance : Module (B ⊗[K] Aᵐᵒᵖ) (Bimodule f) :=
   Module.compHom (M := A) (toEnd f).toRingHom
 
-/-- A scalar `r : B ⊗[K] Aᵐᵒᵖ` acts on `Bimodule f` through `toEnd f`. This is the defining equation
-of the module structure, and the single place it is unfolded: everything else below rewrites with it
-instead of reasoning up to definitional equality. -/
+/-- A scalar $`r : B \otimes_{K} A^{mop}` acts on {lean}`Bimodule f` through {lean}`toEnd f`. This
+is the defining equation of the module structure, and the single place it is unfolded: everything
+else below rewrites with it instead of reasoning up to definitional equality. -/
 theorem smul_def (r : B ⊗[K] Aᵐᵒᵖ) (x : A) : r • of f x = of f (toEnd f r x) := (rfl)
 
 instance : IsScalarTower K (B ⊗[K] Aᵐᵒᵖ) (Bimodule f) where
@@ -149,25 +174,27 @@ instance : IsScalarTower K (B ⊗[K] Aᵐᵒᵖ) (Bimodule f) where
     rw [← (of f).apply_symm_apply x, smul_def, smul_def, map_smul (toEnd f),
       LinearMap.smul_apply, map_smul (of f)]
 
-/-- The left `B`-action on `Bimodule f`, obtained by restricting the enveloping-algebra action. -/
+/-- The left {lean}`B`-action on {lean}`Bimodule f`, obtained by restricting the enveloping-algebra
+action. -/
 noncomputable instance moduleLeft : Module B (Bimodule f) :=
   Algebra.TensorProduct.moduleLeft (k := K) (A := B) (B := Aᵐᵒᵖ) (Bimodule f)
 
-/-- The right `A`-action on `Bimodule f`, obtained by restricting the enveloping-algebra action. -/
+/-- The right {lean}`A`-action on {lean}`Bimodule f`, obtained by restricting the enveloping-algebra
+action. -/
 noncomputable instance moduleRight : Module Aᵐᵒᵖ (Bimodule f) :=
   Algebra.TensorProduct.moduleRight (k := K) (A := B) (B := Aᵐᵒᵖ) (Bimodule f)
 
-/-- The restricted left `B`-action on `Bimodule f` respects the ground-ring action. -/
+/-- The restricted left {lean}`B`-action on {lean}`Bimodule f` respects the ground-ring action. -/
 noncomputable instance moduleScalarTowerLeft : IsScalarTower K B (Bimodule f) :=
   Algebra.TensorProduct.moduleLeftIsScalarTower
     (k := K) (A := B) (B := Aᵐᵒᵖ) (Bimodule f)
 
-/-- The restricted right `A`-action on `Bimodule f` respects the ground-ring action. -/
+/-- The restricted right {lean}`A`-action on {lean}`Bimodule f` respects the ground-ring action. -/
 noncomputable instance moduleScalarTowerRight : IsScalarTower K Aᵐᵒᵖ (Bimodule f) :=
   Algebra.TensorProduct.moduleRightIsScalarTower
     (k := K) (A := B) (B := Aᵐᵒᵖ) (Bimodule f)
 
-/-- The restricted left and right actions on `Bimodule f` commute. -/
+/-- The restricted left and right actions on {lean}`Bimodule f` commute. -/
 noncomputable instance moduleSMulCommClass : SMulCommClass B Aᵐᵒᵖ (Bimodule f) :=
   Algebra.TensorProduct.moduleSMulCommClass
     (k := K) (A := B) (B := Aᵐᵒᵖ) (Bimodule f)
@@ -175,21 +202,23 @@ noncomputable instance moduleSMulCommClass : SMulCommClass B Aᵐᵒᵖ (Bimodul
 instance [Module.Finite K A] : Module.Finite K (Bimodule f) :=
   inferInstanceAs (Module.Finite K A)
 
-/-- A pure tensor `b ⊗ₜ op a` acts on `Bimodule f` by `x ↦ f b * x * a`: the left factor acts on the
-left through `f`, the right factor on the right by multiplication. -/
+/-- A pure tensor $`b \otimes \operatorname{op}(a)` acts on {lean}`Bimodule f` by
+$`x \mapsto f(b) \cdot x \cdot a`: the left factor acts on the left through {lean}`f`, the right
+factor on the right by multiplication. -/
 @[simp]
 theorem smul_of (b : B) (a : Aᵐᵒᵖ) (x : A) :
     (b ⊗ₜ a : B ⊗[K] Aᵐᵒᵖ) • of f x = of f (f b * x * a.unop) :=
   toEnd_tmul_apply f b a x
 
-/-- `smul_of` read back through `of`: the action of a pure tensor `b ⊗ₜ op a`, transported to `A`,
-is `x ↦ f b * x * a`. -/
+/-- {name}`smul_of` read back through {name}`of`: the action of a pure tensor
+$`b \otimes \operatorname{op}(a)`, transported to {lean}`A`, is $`x \mapsto f(b) \cdot x \cdot a`.
+-/
 @[simp]
 theorem symm_smul (b : B) (a : Aᵐᵒᵖ) (y : Bimodule f) :
     (of f).symm ((b ⊗ₜ a : B ⊗[K] Aᵐᵒᵖ) • y) = f b * (of f).symm y * a.unop :=
   toEnd_tmul_apply f b a ((of f).symm y)
 
-/-- The canonical right action on `Bimodule f` is the regular right `A`-module. -/
+/-- The canonical right action on {lean}`Bimodule f` is the regular right {lean}`A`-module. -/
 noncomputable def rightLinearEquiv : Bimodule f ≃ₗ[Aᵐᵒᵖ] Aᵐᵒᵖ where
   toFun m := MulOpposite.op ((of f).symm m)
   invFun a := of f (MulOpposite.unop a)
@@ -218,8 +247,9 @@ section Map
 
 variable {f g : B →ₐ[K] A}
 
-/-- Transported along `Bimodule.of`, a `B ⊗[K] Aᵐᵒᵖ`-linear map `Bimodule f →ₗ Bimodule g` sends
-`a` to its value at `1`, multiplied by `a`. -/
+/-- Transported along {name}`Bimodule.of`, a $`B \otimes_{K} A^{mop}`-linear map
+{lean}`Bimodule f →ₗ[B ⊗[K] Aᵐᵒᵖ] Bimodule g` sends {lean}`a` to its value at $`1`, multiplied by
+{lean}`a`. -/
 @[grind =]
 theorem symm_apply_eq_symm_apply_one_mul (φ : Bimodule f →ₗ[B ⊗[K] Aᵐᵒᵖ] Bimodule g) (a : A) :
     (of g).symm (φ (of f a))
@@ -230,16 +260,17 @@ theorem symm_apply_eq_symm_apply_one_mul (φ : Bimodule f →ₗ[B ⊗[K] Aᵐ�
   rw [ha, map_smul, symm_smul]
   simp
 
-/-- The untransported form of `symm_apply_eq_symm_apply_one_mul`: `φ` sends `of f a` to
-`of g (u * a)`, where `u` is its transported value at `1`. This is the `of`-side companion, in the
-same way that `smul_of` is the companion of `symm_smul`. -/
+/-- The untransported form of {name}`symm_apply_eq_symm_apply_one_mul`: {lean}`φ` sends
+{lean}`of f a` to $`\operatorname{of}(g, u \cdot a)`, where $`u` is its transported value at $`1`.
+This is the {name}`of`-side companion, in the same way that {name}`smul_of` is the companion of
+{name}`symm_smul`. -/
 @[grind =]
 theorem apply_of (φ : Bimodule f →ₗ[B ⊗[K] Aᵐᵒᵖ] Bimodule g) (a : A) :
     φ (of f a) = of g ((of g).symm (φ (of f 1)) * a) :=
   (of g).symm.injective (by simpa using symm_apply_eq_symm_apply_one_mul φ a)
 
-/-- The transported value at `1` intertwines `f` and `g`: writing `u` for it, `u * f b = g b * u`
-for every `b : B`. -/
+/-- The transported value at $`1` intertwines {lean}`f` and {lean}`g`: writing $`u` for it,
+$`u \cdot f(b) = g(b) \cdot u` for every $`b : B`. -/
 @[grind =]
 theorem symm_apply_one_mul_eq_mul_symm_apply_one
     (φ : Bimodule f →ₗ[B ⊗[K] Aᵐᵒᵖ] Bimodule g) (b : B) :
@@ -259,8 +290,9 @@ theorem symm_apply_one_mul_eq_mul_symm_apply_one
     _ = (of g).symm ((b ⊗ₜ (1 : Aᵐᵒᵖ) : B ⊗[K] Aᵐᵒᵖ) • of g u) := by rw [hu']
     _ = g b * u := by rw [smul_of]; simp
 
-/-- Whenever `of g 1` is in the range of `φ`, the transported value at `1` has a right inverse
-in `A`. Surjectivity of `φ` is more than is needed: only this one value must be hit. -/
+/-- Whenever {lean}`of g 1` is in the range of {lean}`φ`, the transported value at $`1` has a right
+inverse in {lean}`A`. Surjectivity of {lean}`φ` is more than is needed: only this one value must be
+hit. -/
 theorem exists_symm_apply_one_mul_eq_one (φ : Bimodule f →ₗ[B ⊗[K] Aᵐᵒᵖ] Bimodule g)
     (h1 : of g 1 ∈ LinearMap.range φ) :
     ∃ v : A, (of g).symm (φ (of f 1)) * v = 1 := by
@@ -270,7 +302,8 @@ theorem exists_symm_apply_one_mul_eq_one (φ : Bimodule f →ₗ[B ⊗[K] Aᵐ�
   rw [LinearEquiv.apply_symm_apply, hy] at h
   simpa using h.symm
 
-/-- **A `B ⊗[K] Aᵐᵒᵖ`-linear map out of `Bimodule f` is determined by its value at `1`.** -/
+/-- *A $`B \otimes_{K} A^{mop}`-linear map out of {lean}`Bimodule f` is determined by its value at
+$`1`.* -/
 theorem eq_of_apply_one_eq {M : Type*} [AddCommMonoid M] [Module (B ⊗[K] Aᵐᵒᵖ) M]
     {φ ψ : Bimodule f →ₗ[B ⊗[K] Aᵐᵒᵖ] M} (h : φ (of f 1) = ψ (of f 1)) : φ = ψ := by
   ext x
@@ -286,11 +319,12 @@ section Lift
 
 variable {M : Type*} [AddCommMonoid M] [Module (B ⊗[K] Aᵐᵒᵖ) M]
 
-/-- **The universal property of `Bimodule f`.** An element `c` of a `B ⊗[K] Aᵐᵒᵖ`-module on which
-`b ⊗ₜ 1` and `1 ⊗ₜ op (f b)` act alike for every `b : B` is the value at `1` of the
-`B ⊗[K] Aᵐᵒᵖ`-linear map `Bimodule f → M` sending `a` to `(1 ⊗ₜ op a) • c`. Conversely the value at
-`1` of any such map satisfies the hypothesis, and determines the map by
-`Bimodule.eq_of_apply_one_eq`. -/
+/-- *The universal property of {lean}`Bimodule f`.* An element {lean}`c` of a
+$`B \otimes_{K} A^{mop}`-module on which $`b \otimes 1` and $`1 \otimes \operatorname{op}(f(b))` act
+alike for every $`b : B` is the value at $`1` of the $`B \otimes_{K} A^{mop}`-linear map
+{lean}`Bimodule f → M` sending $`a` to $`(1 \otimes \operatorname{op}(a)) \cdot c`. Conversely the
+value at $`1` of any such map satisfies the hypothesis, and determines the map by
+{name}`Bimodule.eq_of_apply_one_eq`. -/
 noncomputable def lift (c : M)
     (hc : ∀ b : B, (b ⊗ₜ (1 : Aᵐᵒᵖ) : B ⊗[K] Aᵐᵒᵖ) • c
       = ((1 : B) ⊗ₜ MulOpposite.op (f b) : B ⊗[K] Aᵐᵒᵖ) • c) :
@@ -312,7 +346,8 @@ noncomputable def lift (c : M)
       rw [hsplit, mul_smul, ← hc, ← mul_smul, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
         mul_one]
 
-/-- `Bimodule.lift f c hc` sends `a` to `(1 ⊗ₜ op a) • c`. -/
+/-- {lean}`Bimodule.lift f c hc` sends {lean}`a` to
+{lean}`((1 : B) ⊗ₜ MulOpposite.op a : B ⊗[K] Aᵐᵒᵖ) • c`. -/
 @[simp]
 theorem lift_of (c : M)
     (hc : ∀ b : B, (b ⊗ₜ (1 : Aᵐᵒᵖ) : B ⊗[K] Aᵐᵒᵖ) • c
@@ -320,7 +355,7 @@ theorem lift_of (c : M)
     lift f c hc (of f a) = ((1 : B) ⊗ₜ MulOpposite.op a : B ⊗[K] Aᵐᵒᵖ) • c := by
   simp [lift]
 
-/-- `Bimodule.lift f c hc` sends `1` to `c`. -/
+/-- {lean}`Bimodule.lift f c hc` sends $`1` to {lean}`c`. -/
 @[simp high]
 theorem lift_of_one (c : M)
     (hc : ∀ b : B, (b ⊗ₜ (1 : Aᵐᵒᵖ) : B ⊗[K] Aᵐᵒᵖ) • c

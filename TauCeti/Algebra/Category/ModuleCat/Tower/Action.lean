@@ -8,23 +8,31 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible group actions on module tower limits
 
 A tower of groups acting compatibly on a tower of modules acts on its module limit.
 The acting group is Mathlib's group of sections of the group tower, and the module
-limit is the existing `TauCeti.ModuleTower.lim`. Thus this construction applies to
+limit is the existing {name}`TauCeti.ModuleTower.lim`. Thus this construction applies to
 completed coefficient modules without choosing representatives of quotient classes.
 
-`limAction` is characterized by its projections. Equivariant tower maps remain equivariant
-on limits. Faithfulness follows from faithful finite actions when the module-limit
-projections are surjective; this last hypothesis is needed to test the finite actions.
+{forward (full := TauCeti.ModuleTower.limAction)}`limAction` is characterized by its projections.
+Equivariant tower maps remain equivariant on limits. Faithfulness follows from faithful finite
+actions when the module-limit projections are surjective; this last hypothesis is needed to test the
+finite actions.
 
-Adapted from `Mei/LinearAlgebra/ModuleFiltration/GroupAction.lean` in
+Adapted from [Mei/LinearAlgebra/ModuleFiltration/GroupAction.lean][GroupAction] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0). The construction uses
-`ModuleTower.limLift` and Mathlib's passage from endomorphisms to automorphisms.
+[97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0). The construction uses
+{name (full := TauCeti.ModuleTower.limLift)}`ModuleTower.limLift` and Mathlib's passage from
+endomorphisms to automorphisms.
+
+[GroupAction]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/LinearAlgebra/ModuleFiltration/GroupAction.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public noncomputable section

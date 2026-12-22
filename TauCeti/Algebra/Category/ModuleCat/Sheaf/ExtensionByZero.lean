@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 
 import TauCeti.Algebra.Category.ModuleCat.Presheaf.ExtensionByZero
 
+set_option doc.verso true
+
 /-!
 # Extension by zero and injective module sheaves
 

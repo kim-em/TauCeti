@@ -8,81 +8,97 @@ module
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.Basic.Real.Basic
 public import TauCeti.Algebra.CayleyDickson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The octonions as the Cayley–Dickson double of the quaternions
 
-The Cayley–Dickson double `CayleyDickson ℍ[R]` of Hamilton's quaternions over a commutative ring
-`R` is a free `R`-module of rank eight with a bilinear, in general nonassociative, product
-`⟨a, b⟩ * ⟨c, d⟩ = ⟨a * c - star d * b, d * a + b * star c⟩` and the involution
-`star ⟨a, b⟩ = ⟨star a, -b⟩`. For `R = ℝ` it is the algebra of **octonions**, the eight-dimensional
-real division algebra, `TauCeti.DivisionOctonionReal`; this is its compact real form, unlike the
-split octonions `TauCeti.Octonion ℝ`.
+The Cayley–Dickson double $`\operatorname{CayleyDickson}(\mathbb{H}[R])` of Hamilton's quaternions
+over a commutative ring $`R` is a free $`R`-module of rank eight with a bilinear, in general
+nonassociative, product
+$`\langle a, b\rangle \cdot \langle c, d\rangle = \langle a \cdot c - \operatorname{star}(d) \cdot b, d \cdot a + b \cdot \operatorname{star}(c)\rangle`
+and the involution
+$`\operatorname{star}(\langle a, b\rangle) = \langle \operatorname{star}(a), -b\rangle`. For
+$`R = \mathbb{R}` it is the algebra of *octonions*, the eight-dimensional real division algebra,
+{forward}`TauCeti.DivisionOctonionReal`; this is its compact real form, unlike the split octonions
+$`\operatorname{Octonion}(\mathbb{R})`.
 
 This file proves the composition-algebra identities of the double over an arbitrary commutative
 ring; over a field of characteristic other than two, where the norm is nondegenerate, they make the
-double a composition algebra. Its **norm** `N ⟨a, b⟩ = N a + N b`, the sum of the quaternion norms,
-and its **trace** `T ⟨a, b⟩ = 2 re a` satisfy
+double a composition algebra. Its *norm* $`N \langle a, b\rangle = N a + N b`, the sum of the
+quaternion norms, and its *trace* $`T \langle a, b\rangle = 2 re a` satisfy
 
-* `x * star x = star x * x = N x • 1` and `x + star x = T x • 1`, so every element satisfies its
-  rank-two equation `x * x = T x • x - N x • 1`;
-* `N (x * y) = N x * N y`, Degen's eight-square identity;
-* the **inverse properties** `star x * (x * y) = N x • y` and `x * y * star y = N y • x`, with
-  their conjugate forms;
-* the **alternative laws** `x * x * y = x * (x * y)` and `x * y * y = x * (y * y)` and the
-  **flexible law** `x * y * x = x * (y * x)`.
+* $`x \cdot \operatorname{star}(x) = \operatorname{star}(x) \cdot x = N(x) \cdot 1` and
+  $`x + \operatorname{star}(x) = T(x) \cdot 1`, so every element satisfies its rank-two equation
+  $`x \cdot x = T(x) \cdot x - N(x) \cdot 1`;
+* $`N(x \cdot y) = N(x) \cdot N(y)`, Degen's eight-square identity;
+* the *inverse properties* $`\operatorname{star}(x) \cdot (x \cdot y) = N(x) \cdot y` and
+  $`x \cdot y \cdot \operatorname{star}(y) = N(y) \cdot x`, with their conjugate forms;
+* the *alternative laws* $`x \cdot x \cdot y = x \cdot (x \cdot y)` and
+  $`x \cdot y \cdot y = x \cdot (y \cdot y)` and the *flexible law*
+  $`x \cdot y \cdot x = x \cdot (y \cdot x)`.
 
 Over a linearly ordered ring the norm is positive definite, so the double has no zero divisors, and
-over a linearly ordered field every nonzero `x` has the two-sided inverse `x⁻¹ = (N x)⁻¹ • star x`,
-for which both cancellation laws hold on either side.
+over a linearly ordered field every nonzero $`x` has the two-sided inverse
+$`x^{-1} = N(x)^{-1} \cdot \operatorname{star}(x)`, for which both cancellation laws hold on either
+side.
 
 ## Main definitions
 
-* `TauCeti.CayleyDickson.normSq`: the norm `N ⟨a, b⟩ = N a + N b`, a multiplicative map.
-* `TauCeti.CayleyDickson.trace`: the trace `T ⟨a, b⟩ = 2 re a`, an `R`-linear map.
-* `TauCeti.DivisionOctonionReal`: the real octonions, the double of `ℍ[ℝ]`.
+* {forward}`TauCeti.CayleyDickson.normSq`: the norm $`N \langle a, b\rangle = N a + N b`, a
+  multiplicative map.
+* {forward}`TauCeti.CayleyDickson.trace`: the trace $`T \langle a, b\rangle = 2 re a`, an
+  $`R`-linear map.
+* {forward}`TauCeti.DivisionOctonionReal`: the real octonions, the double of
+  $`\mathbb{H}[\mathbb{R}]`.
 
 ## Main results
 
-* `TauCeti.CayleyDickson.trace_surjective`: when `2` is invertible, the trace is onto.
-* `TauCeti.CayleyDickson.self_mul_star` and `TauCeti.CayleyDickson.self_add_star`: the norm and the
-  trace are the scalars `x * star x` and `x + star x`.
-* `TauCeti.CayleyDickson.mul_self` and `TauCeti.CayleyDickson.mul_add_mul_comm`: the rank-two
-  equation and its polarization.
-* `TauCeti.CayleyDickson.star_mem_of_one_mem`: a submodule containing `1` is closed under
+* {forward}`TauCeti.CayleyDickson.trace_surjective`: when $`2` is invertible, the trace is onto.
+* {forward}`TauCeti.CayleyDickson.self_mul_star` and {forward}`TauCeti.CayleyDickson.self_add_star`:
+  the norm and the trace are the scalars $`x \cdot \operatorname{star}(x)` and
+  $`x + \operatorname{star}(x)`.
+* {forward}`TauCeti.CayleyDickson.mul_self` and {forward}`TauCeti.CayleyDickson.mul_add_mul_comm`:
+  the rank-two equation and its polarization.
+* {forward}`TauCeti.CayleyDickson.star_mem_of_one_mem`: a submodule containing $`1` is closed under
   conjugation.
-* `TauCeti.CayleyDickson.normSq_mul`: the norm is **multiplicative**.
-* `TauCeti.CayleyDickson.trace_mul_comm`, `TauCeti.CayleyDickson.trace_mul_assoc` and
-  `TauCeti.CayleyDickson.trace_mul_cycle`: the trace of a product does not depend on the order of
-  two factors, nor on the bracketing or a cyclic rotation of three.
-* `TauCeti.CayleyDickson.star_mul_mul_left` and `TauCeti.CayleyDickson.mul_mul_star_right`: the
-  inverse properties.
-* `TauCeti.CayleyDickson.left_alternative`, `TauCeti.CayleyDickson.right_alternative`,
-  `TauCeti.CayleyDickson.flexible`: the double of the quaternions is **alternative**.
-* `TauCeti.CayleyDickson.re_mul_comm` and `TauCeti.CayleyDickson.re_mul_mul`: the real part of a
-  product is invariant under exchanging two factors and under reassociating three.
-* `TauCeti.CayleyDickson.normSq_eq_zero`: over a linearly ordered ring the norm is definite, and
-  the double has no zero divisors.
-* `TauCeti.CayleyDickson.mul_inv_cancel₀`, `TauCeti.CayleyDickson.inv_mul_cancel₀` and the four
-  cancellation laws `TauCeti.CayleyDickson.inv_mul_cancel_left₀`, …: over a linearly ordered field
-  every nonzero element is invertible, and multiplying by it can be undone on either side.
-* `TauCeti.DivisionOctonionReal.finrank_eq_eight`: the real octonions are eight-dimensional.
-* `TauCeti.DivisionOctonionReal.exists_mul_mul_ne`: the real octonions are not associative.
+* {forward}`TauCeti.CayleyDickson.normSq_mul`: the norm is *multiplicative*.
+* {forward}`TauCeti.CayleyDickson.trace_mul_comm`, {forward}`TauCeti.CayleyDickson.trace_mul_assoc`
+  and {forward}`TauCeti.CayleyDickson.trace_mul_cycle`: the trace of a product does not depend on
+  the order of two factors, nor on the bracketing or a cyclic rotation of three.
+* {forward}`TauCeti.CayleyDickson.star_mul_mul_left` and
+  {forward}`TauCeti.CayleyDickson.mul_mul_star_right`: the inverse properties.
+* {forward}`TauCeti.CayleyDickson.left_alternative`,
+  {forward}`TauCeti.CayleyDickson.right_alternative`, {forward}`TauCeti.CayleyDickson.flexible`: the
+  double of the quaternions is *alternative*.
+* {forward}`TauCeti.CayleyDickson.re_mul_comm` and {forward}`TauCeti.CayleyDickson.re_mul_mul`: the
+  real part of a product is invariant under exchanging two factors and under reassociating three.
+* {forward}`TauCeti.CayleyDickson.normSq_eq_zero`: over a linearly ordered ring the norm is
+  definite, and the double has no zero divisors.
+* {forward}`TauCeti.CayleyDickson.mul_inv_cancel₀`, {forward}`TauCeti.CayleyDickson.inv_mul_cancel₀`
+  and the four cancellation laws {forward}`TauCeti.CayleyDickson.inv_mul_cancel_left₀`, …: over a
+  linearly ordered field every nonzero element is invertible, and multiplying by it can be undone on
+  either side.
+* {forward}`TauCeti.DivisionOctonionReal.finrank_eq_eight`: the real octonions are
+  eight-dimensional.
+* {forward}`TauCeti.DivisionOctonionReal.exists_mul_mul_ne`: the real octonions are not associative.
 
 ## Implementation notes
 
-The polynomial identities of the double are proved in coordinates: `ext` splits
-an equation into the four real and imaginary parts of each of the two quaternion coordinates, the
-quaternion product and conjugation are expanded by their `simp` lemmas, and `ring` closes the
-resulting polynomial identity over `R`. This works over every commutative ring, with no hypothesis
-on `2`, and the inverse properties and the alternative laws are uniform instances of it.
+The polynomial identities of the double are proved in coordinates: {tactic}`ext` splits an equation
+into the four real and imaginary parts of each of the two quaternion coordinates, the quaternion
+product and conjugation are expanded by their {tactic}`simp` lemmas, and {tactic}`ring` closes the
+resulting polynomial identity over $`R`. This works over every commutative ring, with no hypothesis
+on $`2`, and the inverse properties and the alternative laws are uniform instances of it.
 
 ## References
 
-* J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. **39** (2002), 145–205, §2.2.
-* R. D. Schafer, *An Introduction to Nonassociative Algebras*, Academic Press (1966), Chapter III,
+* J. C. Baez, _The octonions_, Bull. Amer. Math. Soc. *39* (2002), 145–205, §2.2.
+* R. D. Schafer, _An Introduction to Nonassociative Algebras_, Academic Press (1966), Chapter III,
   §4: the Cayley–Dickson process and the alternative laws of the octonions.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), §1.5: the doubling of a composition algebra and its norm.
 -/
 
@@ -96,10 +112,11 @@ namespace CayleyDickson
 
 /-! ### Scalars
 
-The instance `SMulCommClass R (CayleyDickson A) (CayleyDickson A)` of
-`TauCeti.Algebra.CayleyDickson.Basic` asks for a `StarModule`, which needs an involution on the
-scalars; a general commutative ring carries none, so the double of a quaternion algebra gets it here
-directly, from `QuaternionAlgebra.star_smul`. -/
+The {name}`SMulCommClass` instance of {module}`TauCeti.Algebra.CayleyDickson.Basic`, saying that
+scalars commute with left multiplication on a {name}`CayleyDickson` double, asks for a
+{name}`StarModule`, which needs an involution on the scalars; a general commutative ring carries
+none, so the double of a quaternion algebra gets it here directly, from
+{name}`QuaternionAlgebra.star_smul`. -/
 
 section Scalars
 
@@ -119,10 +136,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (x y z : CayleyDickson ℍ[R])
 
-/-- The **norm** of the double of the quaternions, `N ⟨a, b⟩ = N a + N b`, the sum of the
-quaternion norms of the two coordinates. It is multiplicative over every commutative ring `R`; over
-a field of characteristic other than two it is also nondegenerate, so the double is a composition
-algebra. -/
+/-- The *norm* of the double of the quaternions, $`N \langle a, b\rangle = N a + N b`, the sum of
+the quaternion norms of the two coordinates. It is multiplicative over every commutative ring
+{lean}`R`; over a field of characteristic other than two it is also nondegenerate, so the double is
+a composition algebra. -/
 def normSq : CayleyDickson ℍ[R] →*₀ R where
   toFun x := Quaternion.normSq x.fst + Quaternion.normSq x.snd
   map_zero' := by simp
@@ -133,7 +150,7 @@ def normSq : CayleyDickson ℍ[R] →*₀ R where
 
 theorem normSq_def : normSq x = Quaternion.normSq x.fst + Quaternion.normSq x.snd := (rfl)
 
-/-- **The norm is multiplicative**: this is Degen's eight-square identity. -/
+/-- *The norm is multiplicative*: this is Degen's eight-square identity. -/
 theorem normSq_mul : normSq (x * y) = normSq x * normSq y := map_mul normSq x y
 
 @[simp]
@@ -145,7 +162,7 @@ theorem normSq_neg : normSq (-x) = normSq x := by simp [normSq_def]
 theorem normSq_smul (r : R) : normSq (r • x) = r ^ 2 * normSq x := by
   simp [normSq_def, Quaternion.normSq_smul, mul_add]
 
-/-- The **trace** of the double of the quaternions, `T ⟨a, b⟩ = 2 re a`. -/
+/-- The *trace* of the double of the quaternions, $`T \langle a, b\rangle = 2 re a`. -/
 def trace : CayleyDickson ℍ[R] →ₗ[R] R where
   toFun x := 2 * x.fst.re
   map_add' x y := by simp [mul_add]
@@ -154,36 +171,37 @@ def trace : CayleyDickson ℍ[R] →ₗ[R] R where
 @[simp]
 theorem trace_apply : trace x = 2 * x.fst.re := (rfl)
 
-/-- The trace of `1` is `2`. Not a `simp` lemma, because `TauCeti.CayleyDickson.trace_apply`
-already takes its left-hand side apart. -/
+/-- The trace of $`1` is $`2`. Not a {tactic}`simp` lemma, because
+{name}`TauCeti.CayleyDickson.trace_apply` already takes its left-hand side apart. -/
 theorem trace_one : trace (1 : CayleyDickson ℍ[R]) = 2 := by simp
 
-/-- Conjugation preserves the trace. Not a `simp` lemma, for the same reason as
-`TauCeti.CayleyDickson.trace_one`. -/
+/-- Conjugation preserves the trace. Not a {tactic}`simp` lemma, for the same reason as
+{name}`TauCeti.CayleyDickson.trace_one`. -/
 theorem trace_star : trace (star x) = trace x := by simp
 
-/-- When `2` is invertible, the trace is onto: `T (r • ⅟2 • 1) = r`. -/
+/-- When $`2` is invertible, the trace is onto: $`T(r \cdot \tfrac{1}{2} \cdot 1) = r`. -/
 theorem trace_surjective [Invertible (2 : R)] :
     Function.Surjective (trace : CayleyDickson ℍ[R] →ₗ[R] R) :=
   fun r => ⟨r • ⅟(2 : R) • (1 : CayleyDickson ℍ[R]), by simp⟩
 
-/-- **The trace is symmetric in a product**: `T (x * y) = T (y * x)`. -/
+/-- *The trace is symmetric in a product*: $`T(x \cdot y) = T(y \cdot x)`. -/
 theorem trace_mul_comm : trace (x * y) = trace (y * x) := by
   simp
   ring
 
-/-- **The trace is associative in a triple product**: `T ((x * y) * z) = T (x * (y * z))`, so the
-trace of a product of three octonions does not depend on how it is bracketed. -/
+/-- *The trace is associative in a triple product*:
+$`T((x \cdot y) \cdot z) = T(x \cdot (y \cdot z))`, so the trace of a product of three octonions
+does not depend on how it is bracketed. -/
 theorem trace_mul_assoc : trace (x * y * z) = trace (x * (y * z)) := by
   simp
   ring
 
-/-- **The trace is invariant under cyclic permutation of a triple product.** -/
+/-- *The trace is invariant under cyclic permutation of a triple product.* -/
 theorem trace_mul_cycle : trace (x * y * z) = trace (z * x * y) := by
   rw [trace_mul_comm, trace_mul_assoc]
 
-/-- Scalars pass through the involution of the double. This is the `StarModule` law, which cannot
-be an instance here because a general commutative ring carries no involution. -/
+/-- Scalars pass through the involution of the double. This is the {name}`StarModule` law, which
+cannot be an instance here because a general commutative ring carries no involution. -/
 theorem star_smul (r : R) : star (r • x) = r • star x := by
   ext <;> simp [QuaternionAlgebra.star_smul]
 
@@ -193,8 +211,8 @@ theorem star_smul (r : R) : star (r • x) = r • star x := by
 theorem self_mul_star : x * star x = normSq x • 1 := by
   ext <;> simp [normSq_def, Quaternion.normSq_def'] <;> ring
 
-/-- **The trace pairing `T (x * star y)` is symmetric**, since conjugation reverses products and
-preserves the trace. -/
+/-- *The trace pairing $`T(x \cdot \operatorname{star}(y))` is symmetric*, since conjugation
+reverses products and preserves the trace. -/
 theorem trace_mul_star_comm : trace (x * star y) = trace (y * star x) := by
   rw [← trace_star, star_mul, star_star]
 
@@ -215,24 +233,25 @@ theorem self_add_star : x + star x = trace x • 1 := by
 theorem star_add_self : star x + x = trace x • 1 := by
   rw [add_comm, self_add_star]
 
-/-- Conjugation is `x ↦ T x • 1 - x`. -/
+/-- Conjugation is $`x \mapsto T x \cdot 1 - x`. -/
 theorem star_eq_trace_smul_one_sub : star x = trace x • 1 - x := by
   rw [← self_add_star, add_sub_cancel_left]
 
-/-- **The rank-two equation** `x * x = T x • x - N x • 1`: every element of the double is a root
-of the quadratic polynomial `X ^ 2 - T x * X + N x`. -/
+/-- *The rank-two equation* $`x \cdot x = T(x) \cdot x - N(x) \cdot 1`: every element of the double
+is a root of the quadratic polynomial $`X^2 - T(x) \cdot X + N(x)`. -/
 theorem mul_self : x * x = trace x • x - normSq x • 1 := by
   ext <;> simp [normSq_def, Quaternion.normSq_def'] <;> ring
 
-/-- The polarization of the rank-two equation `a * a = T a • a - N a • 1` at `x` and `y`: the
-symmetrized product `x * y + y * x` lies in the span of `1`, `x` and `y`. -/
+/-- The polarization of the rank-two equation $`a \cdot a = T(a) \cdot a - N(a) \cdot 1` at
+{lean}`x` and {lean}`y`: the symmetrized product $`x \cdot y + y \cdot x` lies in the span of $`1`,
+{lean}`x` and {lean}`y`. -/
 theorem mul_add_mul_comm :
     x * y + y * x = trace y • x + trace x • y +
       (normSq x + normSq y - normSq (x + y)) • (1 : CayleyDickson ℍ[R]) := by
   ext <;> simp [normSq_def, Quaternion.normSq_def'] <;> ring
 
-/-- A submodule of the double of the quaternions that contains `1` is closed under conjugation, as
-`star a = T a • 1 - a`. -/
+/-- A submodule of the double of the quaternions that contains $`1` is closed under conjugation, as
+$`\operatorname{star}(a) = T(a) \cdot 1 - a`. -/
 theorem star_mem_of_one_mem {S : Type*} [SetLike S (CayleyDickson ℍ[R])]
     [AddSubgroupClass S (CayleyDickson ℍ[R])] [SMulMemClass S R (CayleyDickson ℍ[R])] {s : S}
     {a : CayleyDickson ℍ[R]} (h₁ : 1 ∈ s) (ha : a ∈ s) : star a ∈ s := by
@@ -263,15 +282,15 @@ theorem mul_star_mul_right : x * star y * y = normSq y • x := by
 
 /-! ### The alternative and flexible laws -/
 
-/-- **The left alternative law** of the octonions. -/
+/-- *The left alternative law* of the octonions. -/
 theorem left_alternative : x * x * y = x * (x * y) := by
   ext <;> simp <;> ring
 
-/-- **The right alternative law** of the octonions. -/
+/-- *The right alternative law* of the octonions. -/
 theorem right_alternative : x * y * y = x * (y * y) := by
   ext <;> simp <;> ring
 
-/-- **The flexible law** of the octonions. -/
+/-- *The flexible law* of the octonions. -/
 theorem flexible : x * y * x = x * (y * x) := by
   ext <;> simp <;> ring
 
@@ -287,18 +306,20 @@ theorem re_mul_mul : (x * y * z).fst.re = (x * (y * z)).fst.re := by
   simp
   ring
 
-/-- The norm of a sum is the sum of the norms plus twice the real part of `x * star y`. -/
+/-- The norm of a sum is the sum of the norms plus twice the real part of {lean}`x * star y`. -/
 theorem normSq_add : normSq (x + y) = normSq x + normSq y + 2 * (x * star y).fst.re := by
   simp [normSq_def, Quaternion.normSq_def']
   ring
 
-/-- **The polarization of the norm through the trace**: `N (x + y) = N x + N y + T (x * star y)`,
-the trace pairing `T (x * star y)` being the polar form of the norm. -/
+/-- *The polarization of the norm through the trace*:
+$`N(x + y) = N(x) + N(y) + T(x \cdot \operatorname{star}(y))`, the trace pairing
+$`T(x \cdot \operatorname{star}(y))` being the polar form of the norm. -/
 theorem normSq_add_eq_add_trace_mul_star :
     normSq (x + y) = normSq x + normSq y + trace (x * star y) := by
   rw [normSq_add, trace_apply]
 
-/-- The polarization of the norm at a difference: `N (x - y) = N x + N y - T (x * star y)`. -/
+/-- The polarization of the norm at a difference:
+$`N(x - y) = N(x) + N(y) - T(x \cdot \operatorname{star}(y))`. -/
 theorem normSq_sub_eq_add_sub_trace_mul_star :
     normSq (x - y) = normSq x + normSq y - trace (x * star y) := by
   rw [sub_eq_add_neg, normSq_add_eq_add_trace_mul_star, normSq_neg, star_neg, mul_neg, map_neg,
@@ -315,7 +336,7 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {x : C
 theorem normSq_nonneg : 0 ≤ normSq x :=
   add_nonneg Quaternion.normSq_nonneg Quaternion.normSq_nonneg
 
-/-- **The norm is definite**: only `0` has norm zero. -/
+/-- *The norm is definite*: only $`0` has norm zero. -/
 @[simp]
 theorem normSq_eq_zero : normSq x = 0 ↔ x = 0 := by
   rw [normSq_def, add_eq_zero_iff_of_nonneg Quaternion.normSq_nonneg Quaternion.normSq_nonneg,
@@ -344,8 +365,9 @@ section Field
 
 variable {R : Type*} [Field R]
 
-/-- The inverse `x⁻¹ = (N x)⁻¹ • star x` of an element of the double of the quaternions over a
-field, a two-sided inverse of every nonzero element over a linearly ordered field. -/
+/-- The inverse $`x^{-1} = N(x)^{-1} \cdot \operatorname{star}(x)` of an element of the double of
+the quaternions over a field, a two-sided inverse of every nonzero element over a linearly ordered
+field. -/
 instance : Inv (CayleyDickson ℍ[R]) := ⟨fun x => (normSq x)⁻¹ • star x⟩
 
 theorem inv_def (x : CayleyDickson ℍ[R]) : x⁻¹ = (normSq x)⁻¹ • star x := (rfl)
@@ -393,19 +415,21 @@ end Field
 
 end CayleyDickson
 
-/-- The **real octonions**, the eight-dimensional real division algebra, realized as the
-Cayley–Dickson double of the quaternions `ℍ[ℝ]`. Its involution `star ⟨a, b⟩ = ⟨star a, -b⟩` is
-positive: `x * star x = normSq x • 1`, with `0 < normSq x` for every nonzero `x`. It is the compact
-real form of the octonions, not the split form `TauCeti.Octonion ℝ`. -/
+/-- The *real octonions*, the eight-dimensional real division algebra, realized as the
+Cayley–Dickson double of the quaternions $`\mathbb{H}[\mathbb{R}]`. Its involution
+$`\operatorname{star}(\langle a, b\rangle) = \langle \operatorname{star}(a), -b\rangle` is positive:
+$`x \cdot \operatorname{star}(x) = \operatorname{normSq}(x) \cdot 1`, with
+$`0 < \operatorname{normSq}(x)` for every nonzero $`x`. It is the compact real form of the
+octonions, not the split form $`\operatorname{Octonion}(\mathbb{R})`. -/
 abbrev DivisionOctonionReal : Type := CayleyDickson ℍ[ℝ]
 
-/-- **The real octonions are eight-dimensional.** -/
+/-- *The real octonions are eight-dimensional.* -/
 theorem DivisionOctonionReal.finrank_eq_eight : Module.finrank ℝ DivisionOctonionReal = 8 := by
   rw [CayleyDickson.finrank_eq, Quaternion.finrank_eq_four]
 
-/-- **The real octonions are not associative**: for the quaternion units `i` and `j` and the
-doubling unit `l = ⟨0, 1⟩`, the products `(i * j) * l = ⟨0, k⟩` and `i * (j * l) = ⟨0, -k⟩`
-differ. -/
+/-- *The real octonions are not associative*: for the quaternion units $`i` and $`j` and the
+doubling unit $`l = \langle0, 1\rangle`, the products $`(i \cdot j) \cdot l = \langle0, k\rangle`
+and $`i \cdot (j \cdot l) = \langle0, -k\rangle` differ. -/
 theorem DivisionOctonionReal.exists_mul_mul_ne :
     ∃ x y z : DivisionOctonionReal, x * y * z ≠ x * (y * z) := by
   refine ⟨⟨⟨0, 1, 0, 0⟩, 0⟩, ⟨⟨0, 0, 1, 0⟩, 0⟩, ⟨0, 1⟩, fun h => ?_⟩

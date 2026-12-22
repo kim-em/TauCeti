@@ -9,35 +9,43 @@ public import TauCeti.Algebra.Category.SemimoduleCat.Sections
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Algebra.Module.Submodule.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching families for jointly injective spans
 
-For an incidence diagram, regard the right objects as chamber modules and the left objects
-as face modules. A matching section is determined by its chamber values when each pair of
-face maps is jointly injective. Its possible chamber values are exactly those whose pairs
-at every face lie in the range of the two face maps. `matchingFamilyEquiv` gives this as a
-linear equivalence, with explicit chamber evaluations and equations characterizing the
-reconstructed face values.
+For an incidence diagram, regard the right objects as chamber modules and the left objects as face
+modules. A matching section is determined by its chamber values when each pair of face maps is
+jointly injective. Its possible chamber values are exactly those whose pairs at every face lie in
+the range of the two face maps.
+{forward (full := CategoryTheory.Limits.MultispanIndex.matchingFamilyEquiv)}`matchingFamilyEquiv`
+gives this as a linear equivalence, with explicit chamber evaluations and equations characterizing
+the reconstructed face values.
 
-The incidence category is Mathlib's `WalkingMultispan`: its only nonidentity arrows are the
-two incidences at each face. No finite index set, grading, or surjectivity of either leg is
-required. We use `LinearEquiv.ofBijective` to equip restriction to chamber values with its
-linear inverse; the compatible-family carrier is `SemimoduleCat.sectionsSubmodule`.
+The incidence category is Mathlib's
+{forward_lean (ns := CategoryTheory.Limits.MultispanIndex)}`WalkingMultispan`: its only nonidentity
+arrows are the two incidences at each face. No finite index set, grading, or surjectivity of either
+leg is required. We use {name}`LinearEquiv.ofBijective` to equip restriction to chamber values with
+its linear inverse; the compatible-family carrier is {name}`SemimoduleCat.sectionsSubmodule`.
 
-Linear chamber maps `α j : E →ₗ[R] I.right j` from an arbitrary semimodule whose incident
-pairs lie in each span image assemble to a linear map `piCompatibleFamilies` into compatible
-families. For jointly injective spans, `sectionsLift` glues them to a linear map into matching
-sections whose face values map to the incident chamber values, and
-`existsUnique_sections_lift_iff` shows that such a gluing exists, and is then
-unique, precisely when every incident pair lies in the span image.
+Linear chamber maps $`\alpha_j \colon E \to_R I.\mathrm{right}(j)` from an arbitrary semimodule
+whose incident pairs lie in each span image assemble to a linear map
+{forward (full := CategoryTheory.Limits.MultispanIndex.piCompatibleFamilies)}`piCompatibleFamilies`
+into compatible families. For jointly injective spans,
+{forward (full := CategoryTheory.Limits.MultispanIndex.sectionsLift)}`sectionsLift` glues them to a
+linear map into matching sections whose face values map to the incident chamber values, and
+{forward (full := CategoryTheory.Limits.MultispanIndex.existsUnique_sections_lift_iff)}`existsUnique_sections_lift_iff`
+shows that such a gluing exists, and is then unique, precisely when every incident pair lies in the
+span image.
 
 Natural transformations of the incidence diagrams transport compatible chamber
 families and matching sections. Joint injectivity makes reconstruction of face
 values commute with these coefficient changes, including maps with kernels.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`61509bfe75ce943898bc99cfa509fb40bb78c614`, under the Apache 2.0 license.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[61509bfe75ce943898bc99cfa509fb40bb78c614](https://github.com/yuma-mizuno-lean/Mei/tree/61509bfe75ce943898bc99cfa509fb40bb78c614), under the Apache 2.0 license.
 -/
 
 public section
@@ -254,9 +262,10 @@ theorem snd_sectionsLift_apply_left
     I.snd b ((I.sectionsLift α h hα x).val (.left b)) = α (J.snd b) x :=
   I.snd_matchingFamilyEquiv_symm_apply_left h _ b
 
-/-- When each face span is jointly injective, linear chamber maps `α` extend uniquely to a
-linear map into matching sections iff every incident pair `(α (fst b) x, α (snd b) x)` lies in
-the range of the span. The extension is then `sectionsLift`. -/
+/-- When each face span is jointly injective, linear chamber maps {lean}`α` extend uniquely to a
+linear map into matching sections iff every incident pair
+{lean}`fun x b => (α (J.fst b) x, α (J.snd b) x)` lies in the range of the span. The extension is
+then {name}`sectionsLift`. -/
 theorem existsUnique_sections_lift_iff
     (h : ∀ b, Function.Injective ((I.fst b).hom.prod (I.snd b).hom)) :
     (∃! ℓ : E →ₗ[R] SemimoduleCat.sectionsSubmodule I.multispan,

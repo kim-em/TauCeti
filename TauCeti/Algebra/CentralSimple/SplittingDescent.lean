@@ -12,6 +12,9 @@ public import TauCeti.Algebra.CentralSimple.Splitting
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite descent of splitting fields
@@ -22,8 +25,8 @@ extension uses only finitely many coefficients, and adjoining those coefficients
 produces the desired finite extension.
 
 Concretely, fix a basis of the algebra and pull the standard matrix units back along a splitting
-over the algebraic extension. Their coordinates generate a finite intermediate field `L`. The same
-coordinate formulas give elements of `L ⊗[K] A`; after extending scalars back to the ambient
+over the algebraic extension. Their coordinates generate a finite intermediate field $`L`. The same
+coordinate formulas give elements of $`L \otimes_{K} A`; after extending scalars back to the ambient
 extension they are the original matrix units. They are therefore linearly independent, and the
 dimension count makes them a basis.  The matrix-unit multiplication laws descend along the
 injective coefficient embedding and upgrade the resulting linear equivalence to an algebra
@@ -31,13 +34,13 @@ equivalence.
 
 ## Main result
 
-* `TauCeti.Algebra.exists_intermediateField_isSplittingField_finiteDimensional`: a splitting over
-  an algebraic extension descends to a finite intermediate field.
+* {forward}`TauCeti.Algebra.exists_intermediateField_isSplittingField_finiteDimensional`: a
+  splitting over an algebraic extension descends to a finite intermediate field.
 
 ## References
 
-See P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2,
-and R. S. Pierce, *Associative Algebras*, Chapter 13.
+See P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2,
+and R. S. Pierce, _Associative Algebras_, Chapter 13.
 -/
 
 public section
@@ -56,8 +59,8 @@ variable (K : Type u) [Field K] (A : Type w) [Ring A] [Algebra K A]
 variable {E : Type v} [Field E] [Algebra K E] [Algebra.IsAlgebraic K E]
 
 /-- The finite family of coefficients needed to descend a chosen splitting over an algebraic
-extension. It consists of the coordinates, in a base-changed basis of `A`, of the inverse images of
-the standard matrix units. -/
+extension. It consists of the coordinates, in a base-changed basis of {lean}`A`, of the inverse
+images of the standard matrix units. -/
 private noncomputable def splittingCoefficients
     {n : ℕ} (e : E ⊗[K] A ≃ₐ[E] Matrix (Fin n) (Fin n) E) :
     Fin n × Fin n × Fin (finrank K A) → E :=
@@ -94,7 +97,7 @@ private theorem descendedCoefficient_coe
     (q : Fin n × Fin n × Fin (finrank K A)) :
     (descendedCoefficient e q : E) = splittingCoefficients K A e q := rfl
 
-/-- The pulled-back `(i,j)` matrix unit with all its coefficients regarded as elements of the
+/-- The pulled-back $`(i,j)` matrix unit with all its coefficients regarded as elements of the
 finite intermediate field they generate. -/
 private noncomputable def descendedMatrixUnit
     {n : ℕ} (e : E ⊗[K] A ≃ₐ[E] Matrix (Fin n) (Fin n) E)
@@ -224,7 +227,7 @@ private theorem extendToSplittingField_injective
     (IsScalarTower.toAlgHom K L E).injective Function.injective_id
 
 /-- The algebra equivalence from matrices over the generated intermediate field to the descended
-scalar extension, upgrading `descendedMatrixLinearEquiv`. -/
+scalar extension, upgrading {name}`descendedMatrixLinearEquiv`. -/
 private noncomputable def descendedMatrixAlgEquiv
     {n : ℕ} (e : E ⊗[K] A ≃ₐ[E] Matrix (Fin n) (Fin n) E) :
     Matrix (Fin n) (Fin n) (finiteSplittingField K A e) ≃ₐ[finiteSplittingField K A e]

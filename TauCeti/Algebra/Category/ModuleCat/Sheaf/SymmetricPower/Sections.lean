@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Mul
 import all TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Basic
 import all TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
 
+set_option doc.verso true
+
 /-!
 # Sectionwise symmetric tensors in symmetric powers of sheaves
 
@@ -35,21 +37,21 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}}
 
 /-- The canonical map from sectionwise symmetric tensors to the underlying presheaf of the
-symmetric power sheaf: the sheafification unit followed by `symmetricPowerIso.inv`. -/
+symmetric power sheaf: the sheafification unit followed by {lean}`(symmetricPowerIso n M).inv`. -/
 def symmetricPowerUnit (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (PresheafOfModulesOfCommRing.symmetricPower n).obj M.val ⟶
       ((symmetricPower R n).obj M).val :=
   (TauCeti.SheafOfModules.sheafificationForgetAdjunction R).unit.app _ ≫
     (SheafOfModules.forget (ringCatSheaf R)).map (symmetricPowerIso n M).inv
 
-/-- The defining equation of `symmetricPowerUnit`. -/
+/-- The defining equation of {name}`symmetricPowerUnit`. -/
 lemma symmetricPowerUnit_def (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) :
     symmetricPowerUnit n M =
       (TauCeti.SheafOfModules.sheafificationForgetAdjunction R).unit.app _ ≫
         (SheafOfModules.forget (ringCatSheaf R)).map (symmetricPowerIso n M).inv :=
   (rfl)
 
-/-- On sections, `symmetricPowerUnit` is the defining sheafification map. -/
+/-- On sections, {name}`symmetricPowerUnit` is the defining sheafification map. -/
 @[simp]
 lemma symmetricPowerUnit_app (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) (U : Cᵒᵖ)
     (x : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val U).symmetricPower n) :

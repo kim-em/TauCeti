@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Matrix.Basic
 public import TauCeti.Algebra.Cluster.BFZ.Successor
 
+set_option doc.verso true
+
 /-!
 # The extended exchange matrix of a BFZ double word
 
@@ -15,7 +17,7 @@ The rows are the word vertices and the columns are the exchangeable vertices. Ho
 edges join a vertex to its successor. Inclined edges use the lengths of the prefixes
 ending at each endpoint and its successor. A missing successor is later than every
 actual word prefix. The Cartan entry uses the column colour first, as required for
-`RootPairing.Base.cartanMatrix`.
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.CartanMatrix")}`RootPairing.Base.cartanMatrix`.
 
 ## References
 
@@ -33,7 +35,7 @@ namespace BfzVertex
 
 variable {w : List (I ⊕ I)}
 
-/-- The sign of a vertex's letter as an integer, positive for `Sum.inl`. -/
+/-- The sign of a vertex's letter as an integer, positive for {name}`Sum.inl`. -/
 def sign (v : w.BfzVertex) : ℤ :=
   if v.letter.isLeft then 1 else -1
 
@@ -41,7 +43,7 @@ def sign (v : w.BfzVertex) : ℤ :=
 theorem sign_def (v : w.BfzVertex) : v.sign = if v.letter.isLeft then 1 else -1 := by
   rfl
 
-/-- A positive-level vertex with prefix length `a + 1` has the sign of letter `a`. -/
+/-- A positive-level vertex with prefix length $`a + 1` has the sign of letter {lean}`a`. -/
 theorem sign_of_wordPrefix_length_eq (v : w.BfzVertex) (hv : 0 < v.level)
     {a : Fin w.length} (hlen : v.wordPrefix.length = a.val + 1) :
     v.sign = if w[a].isLeft then 1 else -1 := by
@@ -52,13 +54,13 @@ theorem sign_of_wordPrefix_length_eq (v : w.BfzVertex) (hv : 0 < v.level)
 theorem sign_of_level_eq_zero (v : w.BfzVertex) (h : v.level = 0) : v.sign = -1 := by
   simp [sign, h]
 
-/-- A vertex ending at a positive letter has sign `1`. -/
+/-- A vertex ending at a positive letter has sign $`1`. -/
 @[simp]
 theorem sign_ofPrefix_inl (p : List (I ⊕ I)) (i : I) (h : p ++ [.inl i] <+: w) :
     (ofPrefix p (.inl i) h).sign = 1 := by
   simp [sign]
 
-/-- A vertex ending at a negative letter has sign `-1`. -/
+/-- A vertex ending at a negative letter has sign $`-1`. -/
 @[simp]
 theorem sign_ofPrefix_inr (p : List (I ⊕ I)) (i : I) (h : p ++ [.inr i] <+: w) :
     (ofPrefix p (.inr i) h).sign = -1 := by

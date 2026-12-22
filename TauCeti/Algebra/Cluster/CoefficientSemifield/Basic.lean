@@ -12,35 +12,39 @@ public import Mathlib.Algebra.Ring.PUnit
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 import Mathlib.Algebra.Order.Ring.NNRat
 public import TauCeti.Algebra.Group.UniqueProds.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient semifields
 
-A *coefficient semifield* in the sense of Fomin and Zelevinsky is a commutative group `P`,
-written multiplicatively, with an *auxiliary addition* that is commutative, associative and
-over which the multiplication distributes. Unlike a `Semifield`, it has no zero element.
+A _coefficient semifield_ in the sense of Fomin and Zelevinsky is a commutative group $`P`,
+written multiplicatively, with an _auxiliary addition_ that is commutative, associative and
+over which the multiplication distributes. Unlike a {name}`Semifield`, it has no zero element.
 Coefficient semifields are the groups in which the coefficients of a cluster algebra live: the
 mutation rule for coefficients uses the auxiliary addition, while the cluster variables live in
-a field over the group ring `ℤ[P]`.
+a field over the group ring $`\mathbb{Z}[P]`.
 
-The auxiliary addition, usually written `⊕`, is here the `+` of `P`. This agrees with the
+The auxiliary addition, usually written $`\oplus`, is here the $`+` of $`P`. This agrees with the
 examples in which it is an honest sum, such as the positive rationals or the subtraction-free
-rational functions, and for the tropical examples it means that `+` denotes a minimum.
+rational functions, and for the tropical examples it means that $`+` denotes a minimum.
 
 ## Main declarations
 
-* `TauCeti.CoefficientSemifield`: the class of coefficient semifields.
-* The `HasUniqueRoots` instance: a coefficient semifield is torsion-free as a group (Fomin and
-  Zelevinsky, *Cluster algebras I*, §5). With `TauCeti.IsMulTorsionFree.to_twoUniqueProds` it
-  follows that the group ring `MonoidAlgebra ℤ P` is a domain, so that it has a field of fractions.
-* Instances for the one-element group, for products and indexed products, and for the unit
-  group of a `Semifield` in which nonzero elements have nonzero sums, such as `ℚ≥0`.
+* {forward}`TauCeti.CoefficientSemifield`: the class of coefficient semifields.
+* The {name}`HasUniqueRoots` instance: a coefficient semifield is torsion-free as a group (Fomin and
+  Zelevinsky, _Cluster algebras I_, §5). With {name}`TauCeti.IsMulTorsionFree.to_twoUniqueProds` it
+  follows that the group ring {forward_lean}`MonoidAlgebra ℤ P` is a domain, so that it has a field
+  of fractions.
+* Instances for the one-element group, for products and indexed products, and for the unit group of
+  a {name}`Semifield` in which nonzero elements have nonzero sums, such as $`\mathbb{Q}\ge0`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   §5.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   Definition 2.1.
 -/
 
@@ -50,9 +54,9 @@ universe u
 
 namespace TauCeti
 
-/-- A *coefficient semifield* is a commutative group, written multiplicatively, together with a
-commutative and associative auxiliary addition `+` over which the multiplication distributes.
-There is no zero, in contrast with `Semifield`. -/
+/-- A _coefficient semifield_ is a commutative group, written multiplicatively, together with a
+commutative and associative auxiliary addition $`+` over which the multiplication distributes.
+There is no zero, in contrast with {name}`Semifield`. -/
 class CoefficientSemifield (P : Type*) extends CommGroup P, AddCommSemigroup P, Distrib P
 
 namespace CoefficientSemifield
@@ -67,8 +71,8 @@ protected theorem add_div (a b c : P) : (a + b) / c = a / c + b / c := by
 protected theorem inv_add_inv (a b : P) : a⁻¹ + b⁻¹ = (a + b) / (a * b) := by
   simp [CoefficientSemifield.add_div, add_comm]
 
-/-- Every `p` has a geometric sum `g = 1 + p + ⋯ + p ^ n`, which is described here, without
-finite sums, by the identity `g + p ^ (n + 1) = 1 + p * g`. -/
+/-- Every {lean}`p` has a geometric sum $`g = 1 + p + \cdots + p^n`, which is described here,
+without finite sums, by the identity $`g + p^{n + 1} = 1 + p \cdot g`. -/
 private theorem exists_add_pow_eq_one_add_mul (p : P) (n : ℕ) :
     ∃ g : P, g + p ^ (n + 1) = 1 + p * g := by
   induction n with
@@ -80,8 +84,8 @@ private theorem exists_add_pow_eq_one_add_mul (p : P) (n : ℕ) :
         = 1 + p * g + p * p ^ (n + 1) := by rw [hg, pow_succ' p (n + 1)]
       _ = 1 + p * (g + p ^ (n + 1)) := by rw [add_assoc, mul_add]
 
-/-- A coefficient semifield has no torsion: if `p ^ n = 1` with `n ≠ 0`, then multiplication by
-`p` fixes the geometric sum `1 + p + ⋯ + p ^ (n - 1)`, so `p = 1`. -/
+/-- A coefficient semifield has no torsion: if $`p^n = 1` with $`n \ne 0`, then multiplication by
+{lean}`p` fixes the geometric sum $`1 + p + \cdots + p^{n - 1}`, so $`p = 1`. -/
 private theorem eq_one_of_pow_eq_one {p : P} {n : ℕ} (hn : n ≠ 0) (h : p ^ n = 1) : p = 1 := by
   obtain _ | _ | n := n
   · contradiction
@@ -91,8 +95,8 @@ private theorem eq_one_of_pow_eq_one {p : P} {n : ℕ} (hn : n ≠ 0) (h : p ^ n
       rw [mul_add, ← pow_succ', h, hg, add_comm]
     exact mul_eq_right.mp hfix
 
-/-- A coefficient semifield is torsion-free as a group: taking `n`-th powers is injective for
-`n ≠ 0`. -/
+/-- A coefficient semifield is torsion-free as a group: taking $`n`-th powers is injective for
+$`n \ne 0`. -/
 instance : HasUniqueRoots P where
   pow_left_injective _ hn a b (hab : a ^ _ = b ^ _) :=
     div_eq_one.mp <| eq_one_of_pow_eq_one hn <| by rw [div_pow, hab, div_self']
@@ -120,8 +124,8 @@ section Units
 variable {F : Type*} [Semifield F] [Subsingleton (AddUnits F)]
 
 /-- The units of a semifield in which nonzero elements have nonzero sums form a coefficient
-semifield, the auxiliary addition being the addition of the semifield. The hypothesis is stated
-as the triviality of the additive units; it holds for `ℚ≥0` and fails for every field. -/
+semifield, the auxiliary addition being the addition of the semifield. The hypothesis is stated as
+the triviality of the additive units; it holds for $`\mathbb{Q}\ge0` and fails for every field. -/
 instance instUnits : CoefficientSemifield Fˣ where
   add a b := Units.mk0 (a + b) (by simp)
   add_assoc a b c := Units.ext (add_assoc (a : F) b c)

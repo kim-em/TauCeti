@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Free
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of finite locally free sheaves
 
-Let `R` be a sheaf of commutative rings on a small site. Since exterior powers commute with
-restriction to a slice (`SheafOfModules.overExteriorPowerIso`) and the `n`-th exterior power of
-the free sheaf on a finite linearly ordered type `I` is free on the `n`-element subsets of `I`
-(`SheafOfModules.exteriorPowerFreeIso`), a basis of a sheaf of modules `M` over an object `X`
-indexed by a finite type `I` yields a basis of `⋀ⁿ M` over `X` indexed by the `n`-element subsets
-of `I`. Consequently, exterior powers of finite locally free sheaves are finite locally free, and
-a local basis with `r` elements gives a local basis of the `n`-th exterior power with
-`r.choose n` elements. This is the input for the rank formula and the determinant of a vector
-bundle.
+Let $`R` be a sheaf of commutative rings on a small site. Since exterior powers commute with
+restriction to a slice ({name}`SheafOfModules.overExteriorPowerIso`) and the $`n`-th exterior power
+of the free sheaf on a finite linearly ordered type $`I` is free on the $`n`-element subsets of $`I`
+({name}`SheafOfModules.exteriorPowerFreeIso`), a basis of a sheaf of modules $`M` over an object
+$`X` indexed by a finite type $`I` yields a basis of $`\bigwedge^n M` over $`X` indexed by the
+$`n`-element subsets of $`I`. Consequently, exterior powers of finite locally free sheaves are
+finite locally free, and a local basis with $`r` elements gives a local basis of the $`n`-th
+exterior power with $`\binom{r}{n}` elements. This is the input for the rank formula and the
+determinant of a vector bundle.
 
 ## Main declarations
 
-* `SheafOfModules.GeneratingSections.exteriorPower`: the basis of `⋀ⁿ M` over `X` induced by a
-  finite basis of `M` over `X`;
-* `SheafOfModules.isFiniteLocallyFree_exteriorPower`: exterior powers of finite locally free
-  sheaves are finite locally free.
+* {forward}`SheafOfModules.GeneratingSections.exteriorPower`: the basis of $`\bigwedge^n M` over
+  $`X` induced by a finite basis of $`M` over $`X`;
+* {forward}`SheafOfModules.isFiniteLocallyFree_exteriorPower`: exterior powers of finite locally
+  free sheaves are finite locally free.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16
 -/
 
 public section
@@ -56,8 +59,9 @@ variable [∀ X, (J.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {M : SheafOfModules.{u} (ringCatSheaf R)} {X : C}
 
-/-- A basis of `M` over `X` indexed by a finite linearly ordered type `σ.I` induces a basis of the
-`n`-th exterior power of `M` over `X`, indexed by the `n`-element subsets of `σ.I`. -/
+/-- A basis of {lean}`M` over {lean}`X` indexed by a finite linearly ordered type {lean}`σ.I`
+induces a basis of the {lean}`n`-th exterior power of {lean}`M` over {lean}`X`, indexed by the
+{lean}`n`-element subsets of {lean}`σ.I`. -/
 def GeneratingSections.exteriorPower (σ : (M.over X).GeneratingSections) [IsIso σ.π]
     [Finite σ.I] [LinearOrder σ.I] (n : ℕ) :
     (((SheafOfModules.exteriorPower R n).obj M).over X).GeneratingSections :=
@@ -68,15 +72,17 @@ def GeneratingSections.exteriorPower (σ : (M.over X).GeneratingSections) [IsIso
 
 variable (σ : (M.over X).GeneratingSections) [IsIso σ.π] [Finite σ.I] [LinearOrder σ.I] (n : ℕ)
 
-/-- The basis `σ.exteriorPower n` is indexed by the `n`-element subsets of `σ.I`. -/
+/-- The basis {lean}`σ.exteriorPower n` is indexed by the {lean}`n`-element subsets of {lean}`σ.I`.
+-/
 @[simp]
 theorem GeneratingSections.exteriorPower_I :
     (σ.exteriorPower n).I = Set.powersetCard σ.I n :=
   (rfl)
 
-/-- The characteristic equation of `σ.exteriorPower n`: it is the basis of the free sheaf on the
-`n`-element subsets of `σ.I`, transported along the composite of `overExteriorPowerIso`, the
-exterior power of the inverse of `σ.π`, and `exteriorPowerFreeIso`. -/
+/-- The characteristic equation of {lean}`σ.exteriorPower n`: it is the basis of the free sheaf on
+the {lean}`n`-element subsets of {lean}`σ.I`, transported along the composite of
+{name}`overExteriorPowerIso`, the exterior power of the inverse of {lean}`σ.π`, and
+{name}`exteriorPowerFreeIso`. -/
 theorem GeneratingSections.exteriorPower_def :
     σ.exteriorPower n = GeneratingSections.equivOfIso
       (overExteriorPowerIso n M X ≪≫ (SheafOfModules.exteriorPower (R.over X) n).mapIso

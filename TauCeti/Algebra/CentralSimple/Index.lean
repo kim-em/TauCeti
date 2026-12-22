@@ -12,50 +12,54 @@ public import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.Data.Matrix.Composition
 import TauCeti.Algebra.CentralSimple.Wedderburn
 import TauCeti.RingTheory.Semisimple.MatrixDivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a central simple algebra
 
-Every finite-dimensional central simple algebra `A` over a field `K` has a Wedderburn
+Every finite-dimensional central simple algebra $`A` over a field $`K` has a Wedderburn
 presentation
 
-`A ≃ₐ[K] Matrix (Fin n) (Fin n) D`
+a $`K`-algebra isomorphism
+$`A \simeq_{K\text{-alg}} \operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), D)`
 
-for a finite-dimensional central division algebra `D`. The division algebra is unique up to ring
-isomorphism, and the matrix size `n` is unique. This file defines `TauCeti.Algebra.index K A` to be
-the degree of one such `D`, then proves that every presentation computes the same number. Thus the
-definition exposes no choice to its users.
+for a finite-dimensional central division algebra $`D`. The division algebra is unique up to ring
+isomorphism, and the matrix size $`n` is unique. This file defines {forward}`TauCeti.Algebra.index`
+of $`K` and $`A` to be the degree of one such $`D`, then proves that every presentation computes the
+same number. Thus the definition exposes no choice to its users.
 
 The two numerical invariants of a presentation satisfy
 
-`deg K A = n * index K A`.
+$`\deg(K, A) = n \cdot \operatorname{index}(K, A)`.
 
-The index is `1` exactly when `A` is split. Combining the construction with the maximal-subfield
+The index is $`1` exactly when $`A` is split. Combining the construction with the maximal-subfield
 theorem gives the index its arithmetic meaning: every central simple algebra has a finite separable
-splitting field whose degree over `K` is exactly its index. Conversely, the index divides the degree
-of every splitting field, separable or not, so the index is the least degree of a finite splitting
-field.
+splitting field whose degree over $`K` is exactly its index. Conversely, the index divides the
+degree of every splitting field, separable or not, so the index is the least degree of a finite
+splitting field.
 
 ## Main results
 
-* `TauCeti.Algebra.index_eq_deg_of_algEquiv_matrix`: the index is the degree of the division
-  algebra in any Wedderburn presentation.
-* `TauCeti.Algebra.deg_eq_mul_index_of_algEquiv_matrix`: the degree is the product of the matrix
-  size and the index.
-* `TauCeti.Algebra.isSplittingField_self_iff_index_eq_one`: a central simple algebra is split over
-  its base field exactly when its index is one.
-* `TauCeti.Algebra.exists_isSplittingField_finrank_eq_index`: every central simple algebra has a
-  finite separable splitting field of degree its index.
-* `TauCeti.Algebra.IsSplittingField.index_dvd_finrank`: the index divides the degree of every
-  splitting field.
-* `TauCeti.Algebra.isSplittingField_matrix_iff`: a field splits a positive-size matrix algebra over
-  `A` exactly when it splits `A`.
-* `TauCeti.Algebra.index_baseChange_dvd`: scalar extension replaces the index by a divisor.
+* {forward}`TauCeti.Algebra.index_eq_deg_of_algEquiv_matrix`: the index is the degree of the
+  division algebra in any Wedderburn presentation.
+* {forward}`TauCeti.Algebra.deg_eq_mul_index_of_algEquiv_matrix`: the degree is the product of the
+  matrix size and the index.
+* {forward}`TauCeti.Algebra.isSplittingField_self_iff_index_eq_one`: a central simple algebra is
+  split over its base field exactly when its index is one.
+* {forward}`TauCeti.Algebra.exists_isSplittingField_finrank_eq_index`: every central simple algebra
+  has a finite separable splitting field of degree its index.
+* {forward}`TauCeti.Algebra.IsSplittingField.index_dvd_finrank`: the index divides the degree of
+  every splitting field.
+* {forward}`TauCeti.Algebra.isSplittingField_matrix_iff`: a field splits a positive-size matrix
+  algebra over $`A` exactly when it splits $`A`.
+* {forward}`TauCeti.Algebra.index_baseChange_dvd`: scalar extension replaces the index by a divisor.
 
 ## References
 
-See P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.4, and
-R. S. Pierce, *Associative Algebras*, Chapter 13.
+See P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.4, and
+R. S. Pierce, _Associative Algebras_, Chapter 13.
 -/
 
 public section
@@ -97,11 +101,12 @@ private noncomputable def wedderburnData (K : Type*) [Field K] (A : Type u) [Rin
 variable (K : Type*) [Field K] (A : Type u) [Ring A] [Algebra K A]
   [Algebra.IsCentral K A] [IsSimpleRing A] [FiniteDimensional K A]
 
-/-- The **index** of a finite-dimensional central simple algebra: the degree of the central
+/-- The *index* of a finite-dimensional central simple algebra: the degree of the central
 division algebra in a Wedderburn presentation.
 
-Although the definition chooses a presentation, `TauCeti.Algebra.index_eq_deg_of_algEquiv_matrix`
-shows that every presentation gives the same value. -/
+Although the definition chooses a presentation,
+{forward}`TauCeti.Algebra.index_eq_deg_of_algEquiv_matrix` shows that every presentation gives the
+same value. -/
 noncomputable def index : ℕ :=
   let W := wedderburnData K A
   let _ := W.divisionRing
@@ -110,11 +115,12 @@ noncomputable def index : ℕ :=
 
 variable {K A}
 
-/-- **A Wedderburn presentation computes the index.** If `A` is `n × n` matrices over a
-finite-dimensional central division algebra `D`, then the index of `A` is `deg K D`.
+/-- *A Wedderburn presentation computes the index.* If {lean}`A` is $`n \times n` matrices over a
+finite-dimensional central division algebra {lean}`D`, then the index of {lean}`A` is
+{lean}`deg K D`.
 
-This is the characteristic property of `TauCeti.Algebra.index`; later results use it instead of
-unfolding the choice made in the definition. -/
+This is the characteristic property of {name}`TauCeti.Algebra.index`; later results use it instead
+of unfolding the choice made in the definition. -/
 theorem index_eq_deg_of_algEquiv_matrix {n : ℕ} [NeZero n] {D : Type*} [DivisionRing D]
     [Algebra K D] [Algebra.IsCentral K D]
     (e : A ≃ₐ[K] Matrix (Fin n) (Fin n) D) : index K A = deg K D := by
@@ -134,14 +140,14 @@ theorem index_eq_deg_of_algEquiv_matrix {n : ℕ} [NeZero n] {D : Type*} [Divisi
   change deg K W.divisionAlgebra = deg K D
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero (NeZero.ne n)) (hW.symm.trans hD)
 
-/-- **The degree read from a Wedderburn presentation.** If `A ≃ Mₙ(D)`, then
-`deg K A = n * index K A`. -/
+/-- *The degree read from a Wedderburn presentation.* If $`A \simeq M_n(D)`, then
+{lean}`deg K A = n * index K A`. -/
 theorem deg_eq_mul_index_of_algEquiv_matrix {n : ℕ} [NeZero n] {D : Type*} [DivisionRing D]
     [Algebra K D] [Algebra.IsCentral K D]
     (e : A ≃ₐ[K] Matrix (Fin n) (Fin n) D) : deg K A = n * index K A := by
   rw [deg_eq_mul_deg_of_algEquiv_matrix e, index_eq_deg_of_algEquiv_matrix e]
 
-/-- The index is invariant under isomorphism of central simple `K`-algebras. -/
+/-- The index is invariant under isomorphism of central simple {lean}`K`-algebras. -/
 theorem index_eq_of_algEquiv {B : Type v} [Ring B] [Algebra K B] [Algebra.IsCentral K B]
     [IsSimpleRing B] [FiniteDimensional K B] (e : A ≃ₐ[K] B) : index K A = index K B := by
   let W := wedderburnData K A
@@ -213,7 +219,7 @@ theorem index_dvd_deg : index K A ∣ deg K A := by
 theorem index_le_deg : index K A ≤ deg K A :=
   Nat.le_of_dvd (deg_pos K A) (index_dvd_deg K A)
 
-/-- **A central simple algebra is split over its base field exactly when its index is one.** -/
+/-- *A central simple algebra is split over its base field exactly when its index is one.* -/
 theorem isSplittingField_self_iff_index_eq_one :
     IsSplittingField K A K ↔ index K A = 1 := by
   constructor
@@ -254,10 +260,11 @@ theorem index_eq_one_of_finite [Finite K] : index K A = 1 :=
   (isSplittingField_self_iff_index_eq_one K A).1
     (isSplittingField_self_of_finite K A)
 
-/-- **Every central simple algebra has a finite separable splitting field of degree its index.**
+/-- *Every central simple algebra has a finite separable splitting field of degree its index.*
 
-Choose `A ≃ Mₙ(D)`, take a separable maximal subfield `L` of `D`, and use that `L` splits `D`. It
-then splits `Mₙ(D)`, hence `A`, while `finrank K L = deg K D = index K A`. -/
+Choose $`A \simeq M_n(D)`, take a separable maximal subfield $`L` of $`D`, and use that $`L` splits
+$`D`. It then splits $`M_n(D)`, hence {lean}`A`, while
+$`\operatorname{finrank}(K, L) = \deg(K, D) = \operatorname{index}(K, A)`. -/
 theorem exists_isSplittingField_finrank_eq_index :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L), FiniteDimensional K L ∧
       _root_.Algebra.IsSeparable K L ∧ finrank K L = index K A ∧ IsSplittingField K A L := by
@@ -280,8 +287,8 @@ theorem exists_isSplittingField_finrank_eq_index :
 
 variable {K A}
 
-/-- **A field splitting a full matrix algebra over `A` splits `A`.** The size `n` must be
-positive: every field splits the zero algebra `Matrix (Fin 0) (Fin 0) A`. -/
+/-- *A field splitting a full matrix algebra over {lean}`A` splits {lean}`A`.* The size {lean}`n`
+must be positive: every field splits the zero algebra {lean}`Matrix (Fin 0) (Fin 0) A`. -/
 theorem IsSplittingField.of_matrix {L : Type*} [Field L] [Algebra K L] {n : ℕ} [NeZero n]
     (h : IsSplittingField K (Matrix (Fin n) (Fin n) A) L) : IsSplittingField K A L := by
   -- `L ⊗[K] A` has index one over `L`: `Mₙ(L ⊗[K] A) ≃ L ⊗[K] Mₙ(A)` is split, and passing to a
@@ -293,19 +300,20 @@ theorem IsSplittingField.of_matrix {L : Type*} [Field L] [Algebra K L] {n : ℕ}
     ← index_matrix (K := L) n, ← index_eq_of_algEquiv (matrixCoeffBaseChangeAlgEquiv K L (Fin n) A),
     hsplit]
 
-/-- A field splits a positive-size full matrix algebra over `A` exactly when it splits `A`. -/
+/-- A field splits a positive-size full matrix algebra over {lean}`A` exactly when it splits
+{lean}`A`. -/
 @[simp]
 theorem isSplittingField_matrix_iff {L : Type*} [Field L] [Algebra K L] (n : ℕ) [NeZero n] :
     IsSplittingField K (Matrix (Fin n) (Fin n) A) L ↔ IsSplittingField K A L :=
   ⟨IsSplittingField.of_matrix, fun h ↦ h.matrix K A L n⟩
 
-/-- **The index divides the degree of every splitting field.** If `L` splits the central simple
-algebra `A`, then `index K A ∣ finrank K L`.
+/-- *The index divides the degree of every splitting field.* If {lean}`L` splits the central simple
+algebra {lean}`A`, then $`\operatorname{index}(K, A) \mid \operatorname{finrank}(K, L)`.
 
-No finiteness or separability of `L / K` is assumed; when `L / K` is infinite, `finrank K L = 0`
-and the statement holds trivially. Together with
-`TauCeti.Algebra.exists_isSplittingField_finrank_eq_index`, this makes the index the least degree
-of a finite splitting field. -/
+No finiteness or separability of $`L / K` is assumed; when $`L / K` is infinite,
+$`\operatorname{finrank}(K, L) = 0` and the statement holds trivially. Together with
+{name}`TauCeti.Algebra.exists_isSplittingField_finrank_eq_index`, this makes the index the least
+degree of a finite splitting field. -/
 theorem IsSplittingField.index_dvd_finrank {L : Type*} [Field L] [Algebra K L]
     (h : IsSplittingField K A L) : index K A ∣ finrank K L := by
   -- Write `A ≃ Mₙ(D)`; then `L` splits the division algebra `D`, whose degree is the index.
@@ -319,8 +327,8 @@ theorem IsSplittingField.index_le_finrank {L : Type*} [Field L] [Algebra K L]
     [FiniteDimensional K L] (h : IsSplittingField K A L) : index K A ≤ finrank K L :=
   Nat.le_of_dvd Module.finrank_pos h.index_dvd_finrank
 
-/-- **The index drops to a divisor under scalar extension**: for a field extension `L/K`, the index
-of `L ⊗[K] A` divides the index of `A`. -/
+/-- *The index drops to a divisor under scalar extension*: for a field extension $`L/K`, the index
+of $`L \otimes_{K} A` divides the index of {lean}`A`. -/
 theorem index_baseChange_dvd (L : Type*) [Field L] [Algebra K L] :
     index L (L ⊗[K] A) ∣ index K A := by
   -- Write `A ≃ Mₙ(D)`; then `L ⊗[K] A ≃ Mₙ(L ⊗[K] D)`, whose index divides the degree of `D`.

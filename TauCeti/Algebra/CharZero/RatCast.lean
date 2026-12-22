@@ -8,37 +8,41 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.NormNum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rational combinations of `1` and an irrational element
+# Rational combinations of $`1` and an irrational element
 
-Let `K` be a division ring of characteristic zero and let `β ∈ K` be irrational, that is, not the
-image of a rational number. Then the rational combinations `a + b β` are pairwise distinct
-(`TauCeti.ratCast_add_ratCast_mul_injective`): the map `(a, b) ↦ a + b β` from `ℚ × ℚ` to `K` is
-injective. For example, the integer grid points `u + v β` used in transcendence proofs are
-distinct.
+Let $`K` be a division ring of characteristic zero and let $`\beta \in K` be irrational, that is,
+not the image of a rational number. Then the rational combinations $`a + b \beta` are pairwise
+distinct ({forward}`TauCeti.ratCast_add_ratCast_mul_injective`): the map
+$`(a, b) \mapsto a + b \beta` from $`\mathbb{Q} \times \mathbb{Q}` to $`K` is injective. For
+example, the integer grid points $`u + v \beta` used in transcendence proofs are distinct.
 
 In characteristic zero, a rational number belongs to the integer subring exactly when its
-reduced denominator is one (`Rat.cast_mem_intCast_range_iff`). This also determines
+reduced denominator is one ({forward}`Rat.cast_mem_intCast_range_iff`). This also determines
 when the inverse of a natural number cast lies in that subring.
 
 The file also records three elementary facts about irrational and nonintegral elements of a
-division ring `K`, which need no characteristic assumption:
+division ring $`K`, which need no characteristic assumption:
 
-* `TauCeti.notMem_range_intCast_of_notMem_range_ratCast`: an irrational element is not an integer.
-* `TauCeti.notMem_range_ratCast_of_map_ne`: ring homomorphisms out of `K` agree on rational
-  elements, so an element on which two of them differ is irrational.
-* `RingHom.map_ne_intCast`: a ring homomorphism from `K` to a nontrivial ring sends a nonintegral
-  element to a nonintegral value.
+* {forward}`TauCeti.notMem_range_intCast_of_notMem_range_ratCast`: an irrational element is not an
+  integer.
+* {forward}`TauCeti.notMem_range_ratCast_of_map_ne`: ring homomorphisms out of $`K` agree on
+  rational elements, so an element on which two of them differ is irrational.
+* {forward}`RingHom.map_ne_intCast`: a ring homomorphism from $`K` to a nontrivial ring sends a
+  nonintegral element to a nonintegral value.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Rational combinations of `1` and an irrational element are distinct**: if `β` in a division
-ring of characteristic zero is not the image of a rational number, then `(a, b) ↦ a + b β` is
-injective on `ℚ × ℚ`. -/
+/-- *Rational combinations of $`1` and an irrational element are distinct*: if {lean}`β` in a
+division ring of characteristic zero is not the image of a rational number, then
+$`(a, b) \mapsto a + b \beta` is injective on $`\mathbb{Q} \times \mathbb{Q}`. -/
 theorem ratCast_add_ratCast_mul_injective {K : Type*} [DivisionRing K] [CharZero K] {β : K}
     (hβ : ∀ q : ℚ, (q : K) ≠ β) :
     Function.Injective fun p : ℚ × ℚ ↦ (p.1 : K) + p.2 * β := by
@@ -81,7 +85,7 @@ theorem Rat.cast_mem_intCast_range_iff {K : Type*} [DivisionRing K] [CharZero K]
   · exact fun h ↦ ⟨q.num, (Rat.den_eq_one_iff q).mp h⟩
 
 /-- In a characteristic-zero division ring, the inverse of a natural-number cast belongs
-to the integer subring exactly for zero and one. Lean uses the convention `0⁻¹ = 0`. -/
+to the integer subring exactly for zero and one. Lean uses the convention $`0^{-1} = 0`. -/
 @[simp high]
 theorem Nat.inv_cast_mem_intCast_range_iff {K : Type*} [DivisionRing K] [CharZero K] (n : ℕ) :
     (n : K)⁻¹ ∈ (Int.castRingHom K).range ↔ n ≤ 1 := by

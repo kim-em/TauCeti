@@ -33,62 +33,69 @@ import TauCeti.Algebra.Quaternion.AlgEquiv
 -- centrality.
 import Mathlib.Basic.Real.Basic
 import TauCeti.Algebra.Central.Quaternion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced trace of a central simple algebra
 
-Let `A` be a finite-dimensional central simple algebra over a field `K`. This file defines its
-**reduced trace** `TauCeti.Algebra.reducedTrace K A : A →ₗ[K] K`: after extending scalars to any
-field `L` over which `A` splits, `L ⊗[K] A ≃ₐ[L] Matrix m m L`, the reduced trace of `a` is the
-matrix trace of the image of `1 ⊗ a`. It is the trace form of a central simple algebra: for a
-semisimple algebra over `ℚ` the reduced trace is assembled from those of its simple factors over
-their centres, and it is the form whose positivity on `x * star x` defines a positive involution
-and whose Gram determinants are the discriminants of orders.
+Let $`A` be a finite-dimensional central simple algebra over a field $`K`. This file defines its
+*reduced trace* {forward}`TauCeti.Algebra.reducedTrace`, a $`K`-linear map from $`A` to $`K`:
+after extending scalars to any field $`L` over which $`A` splits, an $`L`-algebra isomorphism
+from $`L \otimes_K A` to $`\operatorname{Matrix}(m, m, L)`, the reduced trace of $`a` is the matrix
+trace of the image of $`1 \otimes a`. It is the trace form of a central simple algebra: for a
+semisimple algebra over $`\mathbb{Q}` the reduced trace is assembled from those of its simple
+factors over their centres, and it is the form whose positivity on $`x \cdot \operatorname{star}(x)`
+defines a positive involution and whose Gram determinants are the discriminants of orders.
 
-The regular trace of left multiplication is `deg K A` times the reduced trace
-(`TauCeti.Algebra.trace_mulLeft_eq_deg_mul_reducedTrace`), so in characteristic zero either
+The regular trace of left multiplication is $`\deg(K, A)` times the reduced trace
+({forward}`TauCeti.Algebra.trace_mulLeft_eq_deg_mul_reducedTrace`), so in characteristic zero either
 determines the other; in characteristic dividing the degree the regular trace vanishes
 identically, while the reduced trace is still nondegenerate.
 
 ## The construction
 
-The definition uses the separable closure `SeparableClosure K`, which splits `A`
-(`TauCeti.Algebra.isSplittingField_of_isSepClosed`), and a chosen splitting over it. The choice
-does not matter: two splittings over the same field differ by an automorphism of a matrix
+The definition uses the separable closure {name}`SeparableClosure` of $`K`, which splits $`A`
+({name}`TauCeti.Algebra.isSplittingField_of_isSepClosed`), and a chosen splitting over it. The
+choice does not matter: two splittings over the same field differ by an automorphism of a matrix
 algebra, which is inner by Skolem-Noether, and the matrix trace is invariant under conjugation.
-Twisting a splitting by a Galois automorphism `σ` gives another splitting, so the trace is
-`σ`-invariant, and infinite Galois theory (`InfiniteGalois.mem_range_algebraMap_iff_fixed`) puts
-it in `K`. An arbitrary splitting field `L` is compared with the separable closure inside an
-algebraic closure of `L`, which receives a copy of the separable closure of `K`; this gives the
-characterization `TauCeti.Algebra.algebraMap_reducedTrace`, from which every other property is
-derived without unfolding the definition.
+Twisting a splitting by a Galois automorphism $`\sigma` gives another splitting, so the trace is
+$`\sigma`-invariant, and infinite Galois theory
+({name}`InfiniteGalois.mem_range_algebraMap_iff_fixed`) puts it in $`K`. An arbitrary splitting
+field $`L` is compared with the separable closure inside an algebraic closure of $`L`, which
+receives a copy of the separable closure of $`K`; this gives the characterization
+{forward}`TauCeti.Algebra.algebraMap_reducedTrace`, from which every other property is derived
+without unfolding the definition.
 
 ## Main results
 
-* `TauCeti.Algebra.reducedTrace`: the reduced trace, a `K`-linear map `A →ₗ[K] K`.
-* `TauCeti.Algebra.algebraMap_reducedTrace`: for every field extension `L / K` and every splitting
-  `e : L ⊗[K] A ≃ₐ[L] Matrix m m L`, the reduced trace of `a` is the trace of `e (1 ⊗ a)`.
-* `TauCeti.Algebra.reducedTrace_eq_trace`, `TauCeti.Algebra.reducedTrace_matrix`: on a matrix
-  algebra over `K` the reduced trace is the matrix trace.
-* `TauCeti.Algebra.reducedTrace_one`, `TauCeti.Algebra.reducedTrace_algebraMap`: the reduced
-  trace of a scalar `c` is `deg K A * c`.
-* `TauCeti.Algebra.reducedTrace_mul_comm`: `Trd (a * b) = Trd (b * a)`.
-* `TauCeti.Algebra.eq_zero_of_forall_reducedTrace_mul_eq_zero`: the pairing
-  `(a, b) ↦ Trd (a * b)` is nondegenerate.
-* `TauCeti.Algebra.reducedTrace_algEquiv`, `TauCeti.Algebra.reducedTrace_op`,
-  `TauCeti.Algebra.reducedTrace_star`: invariance under algebra isomorphisms, passage to the
-  opposite algebra, and invariance under a `K`-linear involution.
-* `TauCeti.Algebra.reducedTrace_tmul`: compatibility with base change to a field extension.
-* `TauCeti.Algebra.trace_mulLeft_eq_deg_mul_reducedTrace`: the regular trace of left
-  multiplication is `deg K A` times the reduced trace.
-* `TauCeti.Algebra.reducedTrace_quaternionAlgebra`: on a central simple quaternion algebra the
-  reduced trace is the quaternion reduced trace `x + star x`.
+* {forward}`TauCeti.Algebra.reducedTrace`: the reduced trace, a $`K`-linear map from $`A` to $`K`.
+* {forward}`TauCeti.Algebra.algebraMap_reducedTrace`: for every field extension $`L / K` and every
+  splitting $`e`, an $`L`-algebra isomorphism from $`L \otimes_K A` to
+  $`\operatorname{Matrix}(m, m, L)`, the reduced trace of $`a` is the trace of $`e (1 \otimes a)`.
+* {forward}`TauCeti.Algebra.reducedTrace_eq_trace`, {forward}`TauCeti.Algebra.reducedTrace_matrix`:
+  on a matrix algebra over $`K` the reduced trace is the matrix trace.
+* {forward}`TauCeti.Algebra.reducedTrace_one`, {forward}`TauCeti.Algebra.reducedTrace_algebraMap`:
+  the reduced trace of a scalar $`c` is $`\deg(K, A) \cdot c`.
+* {forward}`TauCeti.Algebra.reducedTrace_mul_comm`:
+  $`\operatorname{Trd}(a \cdot b) = \operatorname{Trd}(b \cdot a)`.
+* {forward}`TauCeti.Algebra.eq_zero_of_forall_reducedTrace_mul_eq_zero`: the pairing
+  $`(a, b) \mapsto \operatorname{Trd}(a \cdot b)` is nondegenerate.
+* {forward}`TauCeti.Algebra.reducedTrace_algEquiv`, {forward}`TauCeti.Algebra.reducedTrace_op`,
+  {forward}`TauCeti.Algebra.reducedTrace_star`: invariance under algebra isomorphisms, passage to
+  the opposite algebra, and invariance under a $`K`-linear involution.
+* {forward}`TauCeti.Algebra.reducedTrace_tmul`: compatibility with base change to a field extension.
+* {forward}`TauCeti.Algebra.trace_mulLeft_eq_deg_mul_reducedTrace`: the regular trace of left
+  multiplication is $`\deg(K, A)` times the reduced trace.
+* {forward}`TauCeti.Algebra.reducedTrace_quaternionAlgebra`: on a central simple quaternion algebra
+  the reduced trace is the quaternion reduced trace $`x + \operatorname{star}(x)`.
 
 ## References
 
-* P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Cambridge Studies in
+* P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Cambridge Studies in
   Advanced Mathematics 101, Section 2.6 (reduced norms and traces).
-* I. Reiner, *Maximal Orders*, London Mathematical Society Monographs 5, Section 9 (reduced norms
+* I. Reiner, _Maximal Orders_, London Mathematical Society Monographs 5, Section 9 (reduced norms
   and traces).
 -/
 
@@ -104,8 +111,8 @@ section Splitting
 
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 
-/-- Two splittings of `A` over the same field have the same trace: they differ by an automorphism
-of a matrix algebra, which is inner by Skolem-Noether. -/
+/-- Two splittings of {lean}`A` over the same field have the same trace: they differ by an
+automorphism of a matrix algebra, which is inner by Skolem-Noether. -/
 private theorem trace_splitting_eq [IsSimpleRing A] [FiniteDimensional K A]
     {L : Type*} [Field L] [Algebra K L]
     {m m' : Type*} [Fintype m] [Fintype m']
@@ -132,8 +139,8 @@ private theorem trace_splitting_eq [IsSimpleRing A] [FiniteDimensional K A]
   rw [← Matrix.trace_units_conj u (e x), ← h]
   exact Matrix.trace_reindex_self r (e' x)
 
-/-- A splitting over `L` extends to a splitting over any field `Ω` above `L`, and the trace
-moves along `L → Ω`. -/
+/-- A splitting over {lean}`L` extends to a splitting over any field {lean}`Ω` above {lean}`L`, and
+the trace moves along $`L \to \Omega`. -/
 private theorem exists_splitting_trace_eq_algebraMap {L : Type*} [Field L] [Algebra K L]
     {m : Type*} [Fintype m] (e : L ⊗[K] A ≃ₐ[L] Matrix m m L)
     (Ω : Type*) [Field Ω] [Algebra K Ω] [Algebra L Ω] [IsScalarTower K L Ω] :
@@ -152,8 +159,9 @@ section Galois
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
   [IsSimpleRing A] [FiniteDimensional K A]
 
-/-- The trace of a splitting over a Galois extension, evaluated on `1 ⊗ a`, is fixed by the Galois
-group: twisting the splitting by `σ` is another splitting, whose trace is the `σ`-image. -/
+/-- The trace of a splitting over a Galois extension, evaluated on $`1 \otimes a`, is fixed by the
+Galois group: twisting the splitting by {lean}`σ` is another splitting, whose trace is the
+{lean}`σ`-image. -/
 private theorem galois_trace_splitting {L : Type*} [Field L] [Algebra K L]
     {m : Type*} [Fintype m] (e : L ⊗[K] A ≃ₐ[L] Matrix m m L)
     (σ : L ≃ₐ[K] L) (a : A) :
@@ -173,13 +181,14 @@ section Def
 variable (K A : Type*) [Field K] [Ring A] [Algebra K A]
   [Algebra.IsCentral K A] [IsSimpleRing A] [FiniteDimensional K A]
 
-/-- A fixed splitting of `A` over the separable closure of `K`. -/
+/-- A fixed splitting of {lean}`A` over the separable closure of {lean}`K`. -/
 private noncomputable def sepClosureSplitting :
     SeparableClosure K ⊗[K] A ≃ₐ[SeparableClosure K]
       Matrix (Fin (deg K A)) (Fin (deg K A)) (SeparableClosure K) :=
   (isSplittingField_of_isSepClosed K A (SeparableClosure K)).nonempty_algEquiv_matrix_deg.some
 
-/-- The trace through `sepClosureSplitting`, as a `K`-linear map into the separable closure. -/
+/-- The trace through {name}`sepClosureSplitting`, as a {lean}`K`-linear map into the separable
+closure. -/
 private noncomputable def sepClosureTrace : A →ₗ[K] SeparableClosure K :=
   ((Matrix.traceLinearMap _ (SeparableClosure K) (SeparableClosure K)).restrictScalars K).comp
     (((sepClosureSplitting K A).toLinearMap.restrictScalars K).comp
@@ -195,8 +204,8 @@ private theorem sepClosureTrace_mem_range (a : A) :
   exact (InfiniteGalois.mem_range_algebraMap_iff_fixed _).2 fun σ ↦
     galois_trace_splitting _ σ a
 
-/-- **The reduced trace** `Trd : A → K` of a finite-dimensional central simple algebra `A` over a
-field `K`. -/
+/-- *The reduced trace* $`\operatorname{Trd} : A \to K` of a finite-dimensional central simple
+algebra {lean}`A` over a field {lean}`K`. -/
 noncomputable def reducedTrace : A →ₗ[K] K :=
   (LinearEquiv.ofInjective (Algebra.linearMap K (SeparableClosure K))
       (by rw [Algebra.coe_linearMap]; exact (algebraMap K (SeparableClosure K)).injective)).symm
@@ -210,9 +219,9 @@ private theorem algebraMap_reducedTrace_sepClosure (a : A) :
 
 variable {K A}
 
-/-- **The reduced trace is the trace of any splitting.** For every field extension `L / K` and every
-`L`-algebra isomorphism `e : L ⊗[K] A ≃ₐ[L] Matrix m m L`, the trace of `e (1 ⊗ a)` is the reduced
-trace of `a`, viewed in `L`. -/
+/-- *The reduced trace is the trace of any splitting.* For every field extension $`L / K` and every
+{lean}`L`-algebra isomorphism {lean}`e : L ⊗[K] A ≃ₐ[L] Matrix m m L`, the trace of
+$`e (1 \otimes a)` is the reduced trace of {lean}`a`, viewed in {lean}`L`. -/
 theorem algebraMap_reducedTrace {L : Type*} [Field L] [Algebra K L]
     {m : Type*} [Fintype m] (e : L ⊗[K] A ≃ₐ[L] Matrix m m L) (a : A) :
     algebraMap K L (reducedTrace K A a) = (e (1 ⊗ₜ a)).trace := by
@@ -231,8 +240,8 @@ theorem algebraMap_reducedTrace {L : Type*} [Field L] [Algebra K L]
     ← algebraMap_reducedTrace_sepClosure, ← IsScalarTower.algebraMap_apply,
     ← IsScalarTower.algebraMap_apply]
 
-/-- Over the base field itself: if `f : A ≃ₐ[K] Matrix m m K` presents `A` as a matrix algebra, the
-reduced trace is the matrix trace. -/
+/-- Over the base field itself: if {lean}`f : A ≃ₐ[K] Matrix m m K` presents {lean}`A` as a matrix
+algebra, the reduced trace is the matrix trace. -/
 theorem reducedTrace_eq_trace {m : Type*} [Fintype m]
     (f : A ≃ₐ[K] Matrix m m K) (a : A) : reducedTrace K A a = (f a).trace := by
   classical
@@ -245,7 +254,7 @@ theorem reducedTrace_one : reducedTrace K A 1 = deg K A := by
   rw [algebraMap_reducedTrace (sepClosureSplitting K A), ← Algebra.TensorProduct.one_def, map_one,
     Matrix.trace_one, Fintype.card_fin, map_natCast]
 
-/-- The reduced trace of a scalar `c` is `deg K A * c`. -/
+/-- The reduced trace of a scalar {lean}`c` is {lean}`deg K A * c`. -/
 @[simp]
 theorem reducedTrace_algebraMap (c : K) : reducedTrace K A (algebraMap K A c) = deg K A * c := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, reducedTrace_one, smul_eq_mul, mul_comm]
@@ -258,8 +267,8 @@ theorem reducedTrace_mul_comm (a b : A) : reducedTrace K A (a * b) = reducedTrac
   rw [algebraMap_reducedTrace (sepClosureSplitting K A), algebraMap_reducedTrace
     (sepClosureSplitting K A), h, h, map_mul, map_mul, Matrix.trace_mul_comm]
 
-/-- **The reduced trace pairing is nondegenerate**: an element `a` with `Trd (a * b) = 0` for every
-`b` is zero. -/
+/-- *The reduced trace pairing is nondegenerate*: an element {lean}`a` with
+$`\operatorname{Trd}(a \cdot b) = 0` for every $`b` is zero. -/
 theorem eq_zero_of_forall_reducedTrace_mul_eq_zero {a : A}
     (h : ∀ b, reducedTrace K A (a * b) = 0) : a = 0 := by
   let e := sepClosureSplitting K A
@@ -277,7 +286,7 @@ theorem eq_zero_of_forall_reducedTrace_mul_eq_zero {a : A}
     (algebraMap K (SeparableClosure K)).injective
   simpa using hX
 
-/-- The reduced trace is invariant under `K`-algebra isomorphisms. -/
+/-- The reduced trace is invariant under {lean}`K`-algebra isomorphisms. -/
 @[simp]
 theorem reducedTrace_algEquiv {B : Type*} [Ring B] [Algebra K B] [Algebra.IsCentral K B]
     [IsSimpleRing B] [FiniteDimensional K B] (f : A ≃ₐ[K] B) (a : A) :
@@ -289,7 +298,8 @@ theorem reducedTrace_algEquiv {B : Type*} [Ring B] [Algebra K B] [Algebra.IsCent
         (A₁ := SeparableClosure K)) f).trans (sepClosureSplitting K B))]
   simp
 
-/-- The reduced trace of the opposite algebra is the reduced trace: `Trd (op a) = Trd a`. -/
+/-- The reduced trace of the opposite algebra is the reduced trace:
+$`\operatorname{Trd}(\operatorname{op}(a)) = \operatorname{Trd}(a)`. -/
 @[simp]
 theorem reducedTrace_op (a : A) :
     reducedTrace K Aᵐᵒᵖ (MulOpposite.op a) = reducedTrace K A a := by
@@ -303,7 +313,8 @@ theorem reducedTrace_op (a : A) :
   rw [algebraMap_reducedTrace eop, algebraMap_reducedTrace e]
   simp [eop]
 
-/-- **A `K`-linear involution preserves the reduced trace**: `Trd (star a) = Trd a`. -/
+/-- *A {lean}`K`-linear involution preserves the reduced trace*:
+$`\operatorname{Trd}(\operatorname{star}(a)) = \operatorname{Trd}(a)`. -/
 @[simp]
 theorem reducedTrace_star [StarRing K] [TrivialStar K] [StarRing A] [StarModule K A] (a : A) :
     reducedTrace K A (star a) = reducedTrace K A a := by
@@ -315,8 +326,8 @@ theorem reducedTrace_star [StarRing K] [TrivialStar K] [StarRing A] [StarModule 
   have hf : f a = MulOpposite.op (star a) := starRingEquiv_apply a
   rw [← reducedTrace_op, ← hf, reducedTrace_algEquiv]
 
-/-- **The reduced trace is compatible with base change**: on `L ⊗[K] A`, central simple over `L`,
-the reduced trace of `l ⊗ a` is `l` times the reduced trace of `a`. -/
+/-- *The reduced trace is compatible with base change*: on $`L \otimes_{K} A`, central simple over
+{lean}`L`, the reduced trace of $`l \otimes a` is {lean}`l` times the reduced trace of {lean}`a`. -/
 @[simp]
 theorem reducedTrace_tmul (L : Type*) [Field L] [Algebra K L] (l : L) (a : A) :
     reducedTrace L (L ⊗[K] A) (l ⊗ₜ a) = l * algebraMap K L (reducedTrace K A a) := by
@@ -329,8 +340,8 @@ theorem reducedTrace_tmul (L : Type*) [Field L] [Algebra K L] (l : L) (a : A) :
     algebraMap_reducedTrace ((TensorProduct.baseChangeTowerAlgEquiv K L A Ω).symm.trans e)]
   simp
 
-/-- **The regular trace is `deg` times the reduced trace**: the trace of left multiplication by
-`a` on `A` is `deg K A * Trd a`. -/
+/-- *The regular trace is {name}`deg` times the reduced trace*: the trace of left multiplication by
+{lean}`a` on {lean}`A` is $`\deg(K, A) \cdot \operatorname{Trd}(a)`. -/
 theorem trace_mulLeft_eq_deg_mul_reducedTrace (a : A) :
     LinearMap.trace K A (LinearMap.mulLeft K a) = deg K A * reducedTrace K A a := by
   let e := sepClosureSplitting K A
@@ -372,7 +383,8 @@ variable {K : Type*} [Field K] {c₁ c₂ c₃ : K}
   [Algebra.IsCentral K ℍ[K,c₁,c₂,c₃]] [IsSimpleRing ℍ[K,c₁,c₂,c₃]]
 
 /-- On a central simple quaternion algebra over a field of characteristic other than two, the
-reduced trace is the quaternion reduced trace `x + star x = 2 x.re + c₂ x.imI`. -/
+reduced trace is the quaternion reduced trace
+{lean}`x + star x = ((2 * x.re + c₂ * x.imI : K) : ℍ[K,c₁,c₂,c₃])`. -/
 theorem reducedTrace_quaternionAlgebra [NeZero (2 : K)] (x : ℍ[K,c₁,c₂,c₃]) :
     reducedTrace K ℍ[K,c₁,c₂,c₃] x = QuaternionAlgebra.reducedTrace c₁ c₂ c₃ x := by
   have hdeg : deg K ℍ[K,c₁,c₂,c₃] = 2 :=

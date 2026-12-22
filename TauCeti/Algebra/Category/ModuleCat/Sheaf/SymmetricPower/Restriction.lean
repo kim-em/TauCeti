@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers and pushforward along a left adjoint of sites
 
-Let `F : C ⥤ D` be left adjoint to `G : D ⥤ C`, both continuous, and let `φ` and `ψ` be
-compatible morphisms of sheaves of rings along `F` and `G`. Mathlib's
-`SheafOfModules.pushforwardPushforwardAdj` makes the pushforward along `φ` left adjoint to the
-pushforward along `ψ`. For the inclusion of an open subset `U` of a topological space, the
-pushforward along `φ` is restriction to `U`.
+Let $`F : C \to D` be left adjoint to $`G : D \to C`, both continuous, and let $`\varphi` and
+$`\psi` be compatible morphisms of sheaves of rings along $`F` and $`G`. Mathlib's
+{name}`SheafOfModules.pushforwardPushforwardAdj` makes the pushforward along $`\varphi` left adjoint
+to the pushforward along $`\psi`. For the inclusion of an open subset $`U` of a topological space,
+the pushforward along $`\varphi` is restriction to $`U`.
 
-This file shows that the unit `M ⟶ ψ_* φ_* M` of this adjunction is compatible with the canonical
-symmetric-power comparisons `Symⁿ (φ_* M) ⟶ φ_* (Symⁿ M)` and `Symⁿ (ψ_* N) ⟶ ψ_* (Symⁿ N)` of
-the two pushforwards: on sections both sides restrict symmetric tensors along the counit of
-`F ⊣ G`. This is the symmetric-power analogue of
-`CategoryTheory.Adjunction.pushforwardPushforwardAdj_unit_app_tensor`, and it is what identifies the
-canonical symmetric-power comparison of a pullback along an open immersion with the inverse of
-the restriction isomorphism.
+This file shows that the unit $`M \longrightarrow \psi_* \varphi_* M` of this adjunction is
+compatible with the canonical symmetric-power comparisons
+$`\operatorname{Sym}^n(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym}^n M)` and
+$`\operatorname{Sym}^n(\psi_* N) \longrightarrow \psi_*(\operatorname{Sym}^n N)` of the two
+pushforwards: on sections both sides restrict symmetric tensors along the counit of $`F \dashv G`.
+This is the symmetric-power analogue of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Adjunction")}`CategoryTheory.Adjunction.pushforwardPushforwardAdj_unit_app_tensor`,
+and it is what identifies the canonical symmetric-power comparison of a pullback along an open
+immersion with the inverse of the restriction isomorphism.
 
 ## Main declaration
 
-* `TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_symmetricPower`: the unit of the
-  adjunction between pushforwards, evaluated on `Symⁿ M`, factors through the two
-  symmetric-power comparisons.
+* {forward}`TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_symmetricPower`: the unit of
+  the adjunction between pushforwards, evaluated on $`\operatorname{Sym}^n M`, factors through the
+  two symmetric-power comparisons.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -66,9 +71,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
         (Functor.sheafPushforwardContinuousNatTrans adj.unit _ _ _).app (ringCatSheaf S) =
       _root_.SheafOfModules.pushforwardIdHom (ringCatSheaf S))
 
-/-- The unit `Symⁿ M ⟶ ψ_* φ_* (Symⁿ M)` of the adjunction between pushforwards is the symmetric
-power of the unit of `M`, followed by the symmetric-power comparisons of `ψ_*` and of `φ_*`. On
-sections over `V` both sides restrict a symmetric tensor along the counit `F (G V) ⟶ V`. -/
+/-- The unit $`\operatorname{Sym}^n M \longrightarrow \psi_* \varphi_* (\operatorname{Sym}^n M)` of
+the adjunction between pushforwards is the symmetric power of the unit of {lean}`M`, followed by the
+symmetric-power comparisons of $`\psi_*` and of $`\varphi_*`. On sections over $`V` both sides
+restrict a symmetric tensor along the counit $`F(G(V)) \longrightarrow V`. -/
 theorem pushforwardPushforwardAdj_unit_app_symmetricPower (n : ℕ)
     (M : _root_.SheafOfModules.{u} (ringCatSheaf R)) :
     (_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂).unit.app

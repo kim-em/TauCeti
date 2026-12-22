@@ -11,20 +11,22 @@ public import TauCeti.Algebra.Cluster.BFZ.Rank
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The BFZ double-word quiver
 
-Amalgamating the elementary all-frozen quivers `J_∘(w[a])` along a double word `w : List (I ⊕ I)`
-gives `w.bfzFrozenQuiver`, whose rows and columns at exchangeable vertices have integer entries.
-Its exchangeable columns agree with `w.bfzExchangeMatrix A`. Defrosting all exchangeable vertices
-produces `w.bfzQuiver A s hs hAs`, whose exchange matrix equals `w.bfzExchangeMatrix A` and
+Amalgamating the elementary all-frozen quivers $`J_\circ(w[a])` along a double word {forward_lean (ns := List)}`(w : List (I ⊕ I))`
+gives {name}`List.bfzFrozenQuiver` of $`w`, whose rows and columns at exchangeable vertices have integer entries.
+Its exchangeable columns agree with {name}`List.bfzExchangeMatrix` of $`w` and $`A`. Defrosting all exchangeable vertices
+produces {forward}`List.bfzQuiver` of $`w`, $`A`, $`s` with the hypotheses hs and hAs, whose exchange matrix equals `w.bfzExchangeMatrix A` and
 therefore has full column rank over every nontrivial commutative ring.
 
 ## References
 
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Duke Mathematical Journal 126 (2005), §§2.2–2.3.
-* V. Fock and A. Goncharov, *Cluster X-varieties, amalgamation, and Poisson–Lie groups*,
+* V. Fock and A. Goncharov, _Cluster X-varieties, amalgamation, and Poisson–Lie groups_,
   Algebra, Arithmetic, and Geometry (2009), §3.2.
 * A. Goncharov and L. Shen, *Quantum geometry of moduli spaces of local systems and
   representation theory*, §11.2.1 and §11.3.
@@ -646,7 +648,8 @@ private theorem fullMatrix_bfzFrozenQuiver_apply_of_isExchangeable_ne_color
       bfzExchangeMatrix_apply_of_gt w A u v hgt, ite_eq_right hns2]
     split_ifs <;> simp
 
-/-- Every exchangeable column of `bfzFrozenQuiver` agrees with `w.bfzExchangeMatrix A`. -/
+/-- Every exchangeable column of {name}`bfzFrozenQuiver` agrees with {lean}`w.bfzExchangeMatrix A`.
+-/
 theorem fullMatrix_bfzFrozenQuiver_apply_of_isExchangeable (w : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (u : w.BfzVertex) (v : w.BfzExchangeable) :
@@ -655,7 +658,7 @@ theorem fullMatrix_bfzFrozenQuiver_apply_of_isExchangeable (w : List (I ⊕ I)) 
   · exact fullMatrix_bfzFrozenQuiver_apply_of_isExchangeable_same_color w A s hs hAs huv
   · exact fullMatrix_bfzFrozenQuiver_apply_of_isExchangeable_ne_color w A s hs hAs huv
 
-/-- Every exchangeable vertex has integral row and column entries in `bfzFrozenQuiver`. -/
+/-- Every exchangeable vertex has integral row and column entries in {name}`bfzFrozenQuiver`. -/
 theorem isIntegralAt_bfzFrozenQuiver (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) (v : w.BfzExchangeable) :
     (w.bfzFrozenQuiver A s hs hAs).IsIntegralAt v.val := by
@@ -699,8 +702,8 @@ theorem isIntegralAt_bfzFrozenQuiver (w : List (I ⊕ I)) (A : Matrix I I ℤ) (
       _ = (s v.val.color : ℚ) * (w.bfzFrozenQuiver A s hs hAs).fullMatrix v.val u := by
           rw [hskew]; push_cast; ring
 
-/-- The BFZ weighted ice quiver `Q(w)` of a double word `w : List (I ⊕ I)`, obtained by
-amalgamating the elementary quivers `J_∘(w[a])` and defrosting all internal vertices. -/
+/-- The BFZ weighted ice quiver $`Q(w)` of a double word {lean}`w : List (I ⊕ I)`, obtained by
+amalgamating the elementary quivers $`J_\circ(w[a])` and defrosting all internal vertices. -/
 noncomputable def bfzQuiver (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) :
     WeightedIceQuiver w.bfzExchangeableEmb :=
@@ -734,7 +737,7 @@ theorem fullMatrix_bfzQuiver_eq_sum (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s
           (w.bfzLetterVertexEmb a) (w.bfzLetterVertexEmb a) := by
   rw [fullMatrix_bfzQuiver, fullMatrix_bfzFrozenQuiver]
 
-/-- The extended exchange matrix of `Q(w)` equals `w.bfzExchangeMatrix A`. -/
+/-- The extended exchange matrix of $`Q(w)` equals {lean}`w.bfzExchangeMatrix A`. -/
 @[simp]
 theorem bfzQuiver_matrix (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) :
@@ -751,7 +754,7 @@ theorem bfzQuiver_symmetrizer (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s : I �
     (w.bfzQuiver A s hs hAs).symmetrizer v = s v.val.color := by
   rw [← WeightedIceQuiver.weight_row, weight_bfzQuiver, bfzExchangeableEmb_apply]
 
-/-- The exchange matrix of `Q(w)` has full column rank over every nontrivial commutative ring. -/
+/-- The exchange matrix of $`Q(w)` has full column rank over every nontrivial commutative ring. -/
 theorem rank_map_bfzQuiver_matrix (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     {R : Type*} [CommRing R] [Nontrivial R] :

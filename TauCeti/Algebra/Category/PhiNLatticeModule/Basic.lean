@@ -9,70 +9,81 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import TauCeti.Algebra.Category.FiniteIsocrystal.Basic
 public import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `(φ, N)`-modules with a lattice
+# $`(\varphi, N)`-modules with a lattice
 
-Let `L` be a field with an automorphism `σ` fixing a coefficient ring `E`, let `c ∈ L`, and let
-`B` be an `L`-algebra which is also an algebra over a commutative ring `A`. A
-*`(φ, N)`-module with a lattice* is a finite isocrystal `M` over `(L, σ)`, that is a
-finite-dimensional `L`-vector space with a bijective `σ`-semilinear Frobenius `φ`, together with
+Let $`L` be a field with an automorphism $`\sigma` fixing a coefficient ring $`E`, let $`c \in L`,
+and let $`B` be an $`L`-algebra which is also an algebra over a commutative ring $`A`. A
+_$`(\varphi, N)`-module with a lattice_ is a finite isocrystal $`M` over $`(L, \sigma)`, that is a
+finite-dimensional $`L`-vector space with a bijective $`\sigma`-semilinear Frobenius $`\varphi`,
+together with
 
-* an `L`-linear monodromy `N : M → M` satisfying `N φ = c φ N`, and
-* a free full `A`-lattice `Λ` in `B ⊗[L] M`: a finitely generated free `A`-submodule whose
-  `B`-span is `B ⊗[L] M` and in which `A`-linearly independent families stay `B`-linearly
-  independent (Mathlib's `Submodule.IsFullLattice`).
+* an $`L`-linear monodromy $`N : M \to M` satisfying $`N \varphi = c \varphi N`, and
+* a free full $`A`-lattice $`\Lambda` in $`B \otimes_{L} M`: a finitely generated free
+  $`A`-submodule whose $`B`-span is $`B \otimes_{L} M` and in which $`A`-linearly independent
+  families stay $`B`-linearly independent (Mathlib's {name}`Submodule.IsFullLattice`).
 
-A morphism is an `L`-linear map commuting with `φ` and `N` whose scalar extension
-`B ⊗[L] M → B ⊗[L] M'` carries `Λ` into `Λ'`.
+A morphism is an $`L`-linear map commuting with $`\varphi` and $`N` whose scalar extension
+$`B \otimes_{L} M \to B \otimes_{L} M'` carries $`\Lambda` into $`\Lambda'`.
 
-The motivating case is that of Colmez and Nizioł's filtered `(φ, N)`-modules over `C`: `L` is the
-maximal unramified extension `Fⁿʳ` of `F = W(k)[1/p]` with its Frobenius, `c = p`,
-`A = B_dR⁺` and `B = B_dR` its fraction field. Over `C` there is no Galois action and no
-filtration on `M` itself; the de Rham lattice `Λ` replaces the Hodge filtration, which over a
-discretely valued `K` would be recovered as `Λ = Fil⁰ (B_dR ⊗ M_K)`. Gluing `M` with `Λ` produces
-a vector bundle on the Fargues–Fontaine curve, and the nonnegativity of its slopes is the
-acyclicity condition of Colmez–Nizioł. Here `A` and `B` are arbitrary rings, so the
-construction can be specialized to Mathlib's `BDeRhamPlus` and `BDeRham` once `BDeRham` is given
-an `L`-algebra structure.
+The motivating case is that of Colmez and Nizioł's filtered $`(\varphi, N)`-modules over $`C`: $`L`
+is the maximal unramified extension $`F^{nr}` of $`F = W(k)[1/p]` with its Frobenius, $`c = p`,
+$`A = B_{\mathrm{dR}}^{+}` and $`B = B_{\mathrm{dR}}` its fraction field. Over $`C` there is no
+Galois action and no filtration on $`M` itself; the de Rham lattice $`\Lambda` replaces the Hodge
+filtration, which over a discretely valued $`K` would be recovered as
+$`\Lambda = \operatorname{Fil}^0(B_{\mathrm{dR}} \otimes M_K)`. Gluing $`M` with $`\Lambda` produces
+a vector bundle on the Fargues–Fontaine curve, and the nonnegativity of its slopes is the acyclicity
+condition of Colmez–Nizioł. Here $`A` and $`B` are arbitrary rings, so the construction can be
+specialized to Mathlib's {name (scope := "Mathlib.RingTheory.Perfectoid.BDeRham")}`BDeRhamPlus` and
+{name (scope := "Mathlib.RingTheory.Perfectoid.BDeRham")}`BDeRham` once
+{name (scope := "Mathlib.RingTheory.Perfectoid.BDeRham")}`BDeRham` is given an $`L`-algebra
+structure.
 
 The lattice recovers its ambient module after scalar extension: the map
-`B ⊗[A] Λ → B ⊗[L] M` is an isomorphism (`Submodule.rationalizationEquiv`), natural in
-morphisms. Consequently, when `B` is nontrivial, `Λ` has rank `dim_L M`, and `Λ = 0` exactly when
-`M = 0`. When `B` is a field and `A → B` is injective, on the unit isocrystal `L`, with `φ = σ` and
-`N = 0`, the `A`-span of `u ⊗ 1` is a lattice for every unit `u` of `B`, and two such lattices agree
-exactly when the units differ by a unit of `A`; for `A = B_dR⁺` and `u = tᵐ` this separates the
-lattices `tᵐ B_dR⁺` for different `m`.
+$`B \otimes_{A} \Lambda \to B \otimes_{L} M` is an isomorphism
+({name}`Submodule.rationalizationEquiv`), natural in morphisms. Consequently, when $`B` is
+nontrivial, $`\Lambda` has rank $`\dim_L M`, and $`\Lambda = 0` exactly when $`M = 0`. When $`B` is
+a field and $`A \to B` is injective, on the unit isocrystal $`L`, with $`\varphi = \sigma` and
+$`N = 0`, the $`A`-span of $`u \otimes 1` is a lattice for every unit $`u` of $`B`, and two such
+lattices agree exactly when the units differ by a unit of $`A`; for $`A = B_{\mathrm{dR}}^{+}` and
+$`u = t^m` this separates the lattices $`t^m B_{\mathrm{dR}}^{+}` for different $`m`.
 
 ## Main definitions
 
-* `TauCeti.PhiNLatticeModule σ c A B`: the category of `(φ, N)`-modules with a lattice.
-* `TauCeti.PhiNLatticeModule.of`: bundle a vector space with Frobenius, monodromy and a lattice.
-* `TauCeti.PhiNLatticeModule.latticeMap f`: the `A`-linear map `Λ → Λ'` induced by a morphism.
-* `TauCeti.PhiNLatticeModule.latticeFunctor`: the lattice as a functor to `A`-modules.
-* `TauCeti.PhiNLatticeModule.isoMk`: an isomorphism from a linear equivalence matching the
+* {forward}`TauCeti.PhiNLatticeModule` σ c A B: the category of $`(\varphi, N)`-modules with a
+  lattice.
+* {forward}`TauCeti.PhiNLatticeModule.of`: bundle a vector space with Frobenius, monodromy and a
+  lattice.
+* {forward}`TauCeti.PhiNLatticeModule.latticeMap` of a morphism $`f`: the $`A`-linear map
+  $`\Lambda \to \Lambda'` induced by a morphism.
+* {forward}`TauCeti.PhiNLatticeModule.latticeFunctor`: the lattice as a functor to $`A`-modules.
+* {forward}`TauCeti.PhiNLatticeModule.isoMk`: an isomorphism from a linear equivalence matching the
   lattices.
-* `TauCeti.PhiNLatticeModule.trivialLine u`: the unit isocrystal with the lattice spanned by
-  `u ⊗ 1`.
+* {forward}`TauCeti.PhiNLatticeModule.trivialLine` of a unit $`u`: the unit isocrystal with the
+  lattice spanned by $`u \otimes 1`.
 
 ## Main results
 
-* `TauCeti.PhiNLatticeModule.hom_ext`: a morphism is determined by its `L`-linear map; the
-  forgetful functor `TauCeti.PhiNLatticeModule.forgetToFiniteIsocrystal` is faithful.
-* `TauCeti.PhiNLatticeModule.isIso_iff`: a morphism is an isomorphism iff it is bijective and
-  its scalar extension maps the source lattice onto the target lattice.
-* `TauCeti.PhiNLatticeModule.rationalizationEquiv_comp_baseChange_latticeMap`: the isomorphism
-  `B ⊗[A] Λ ≃ B ⊗[L] M` is natural.
-* `TauCeti.PhiNLatticeModule.finrank_lattice`: the lattice has rank `dim_L M`.
-* `TauCeti.PhiNLatticeModule.lattice_eq_bot_iff`: the lattice is zero exactly when `M` is.
-* `TauCeti.PhiNLatticeModule.lattice_trivialLine_eq_iff`: the lattices `A (u ⊗ 1)` and
-  `A (u' ⊗ 1)` agree exactly when `u' = a u` for a unit `a` of `A`.
+* {forward}`TauCeti.PhiNLatticeModule.hom_ext`: a morphism is determined by its $`L`-linear map; the
+  forgetful functor {forward}`TauCeti.PhiNLatticeModule.forgetToFiniteIsocrystal` is faithful.
+* {forward}`TauCeti.PhiNLatticeModule.isIso_iff`: a morphism is an isomorphism iff it is bijective
+  and its scalar extension maps the source lattice onto the target lattice.
+* {forward}`TauCeti.PhiNLatticeModule.rationalizationEquiv_comp_baseChange_latticeMap`: the
+  isomorphism $`B \otimes_{A} \Lambda \simeq B \otimes_{L} M` is natural.
+* {forward}`TauCeti.PhiNLatticeModule.finrank_lattice`: the lattice has rank $`\dim_L M`.
+* {forward}`TauCeti.PhiNLatticeModule.lattice_eq_bot_iff`: the lattice is zero exactly when $`M` is.
+* {forward}`TauCeti.PhiNLatticeModule.lattice_trivialLine_eq_iff`: the lattices $`A (u \otimes 1)`
+  and $`A (u' \otimes 1)` agree exactly when $`u' = a u` for a unit $`a` of $`A`.
 
 ## References
 
 * P. Colmez and W. Nizioł, *On the cohomology of p-adic analytic spaces, II: The
-  `C_st`-conjecture*, Duke Math. J. 174 (2025), §5.3.1.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+  $`C_{\mathrm{st}}`-conjecture*, Duke Math. J. 174 (2025), §5.3.1.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §10.1.
 -/
 
@@ -88,23 +99,24 @@ section
 
 variable {E L : Type*} [CommRing E] [Field L] [Algebra E L]
 
-/-- A **`(φ, N)`-module with a lattice** over `(L, σ)`, for a scalar `c : L` and rings `A`, `B`
-with `B` an algebra over both `A` and `L`: a finite isocrystal `M` (a finite-dimensional
-`L`-vector space with a bijective `σ`-semilinear Frobenius `φ`), a linear monodromy `N` with
-`N φ = c φ N`, and a free full `A`-lattice in `B ⊗[L] M`. For `L = Fⁿʳ`, `c = p`, `A = B_dR⁺` and
-`B = B_dR`, these are Colmez and Nizioł's filtered `(φ, N)`-modules over `C`. -/
+/-- A *$`(\varphi, N)`-module with a lattice* over $`(L, \sigma)`, for a scalar $`c : L` and rings
+{lean}`A`, {lean}`B` with {lean}`B` an algebra over both {lean}`A` and {lean}`L`: a finite
+isocrystal $`M` (a finite-dimensional {lean}`L`-vector space with a bijective {lean}`σ`-semilinear
+Frobenius $`\varphi`), a linear monodromy $`N` with $`N \varphi = c \varphi N`, and a free full
+{lean}`A`-lattice in $`B \otimes_{L} M`. For $`L = F^{nr}`, $`c = p`, $`A = B_{\mathrm{dR}}^{+}` and
+$`B = B_{\mathrm{dR}}`, these are Colmez and Nizioł's filtered $`(\varphi, N)`-modules over $`C`. -/
 structure PhiNLatticeModule (σ : L ≃ₐ[E] L) (c : L) (A : Type v) (B : Type w) [CommRing A]
     [CommRing B] [Algebra A B] [Algebra L B] extends FiniteIsocrystal.{u} σ where
   /-- The monodromy operator. -/
   monodromy : Module.End L toModuleCat
-  /-- The Frobenius–monodromy relation `N φ = c φ N`. -/
+  /-- The Frobenius–monodromy relation $`N \varphi = c \varphi N`. -/
   monodromy_frobenius (x : toModuleCat) : monodromy (frobenius x) = c • frobenius (monodromy x)
-  /-- The lattice in the scalar extension `B ⊗[L] M`. -/
+  /-- The lattice in the scalar extension $`B \otimes_{L} M`. -/
   lattice : Submodule A (B ⊗[L] toModuleCat)
-  /-- The lattice is a full lattice: finitely generated, `A`-linearly independent families in it
-  are `B`-linearly independent, and it spans `B ⊗[L] M` over `B`. -/
+  /-- The lattice is a full lattice: finitely generated, {lean}`A`-linearly independent families in
+  it are {lean}`B`-linearly independent, and it spans $`B \otimes_{L} M` over {lean}`B`. -/
   [isFullLattice : lattice.IsFullLattice B]
-  /-- The lattice is a free `A`-module. -/
+  /-- The lattice is a free {lean}`A`-module. -/
   [free : Module.Free A lattice]
 
 end
@@ -120,12 +132,13 @@ variable {E L : Type*} [CommRing E] [Field L] [Algebra E L] {σ : L ≃ₐ[E] L}
 
 instance : CoeSort (PhiNLatticeModule.{u} σ c A B) (Type u) := ⟨fun M => M.toModuleCat⟩
 
-/-- The lattice of a `(φ, N)`-module with a lattice is a finite `A`-module. -/
+/-- The lattice of a $`(\varphi, N)`-module with a lattice is a finite {lean}`A`-module. -/
 instance (M : PhiNLatticeModule.{u} σ c A B) : Module.Finite A M.lattice :=
   Submodule.IsLattice.finite B M.lattice
 
-/-- Bundle a finite-dimensional vector space with a bijective `σ`-semilinear Frobenius `Φ`, a
-monodromy `N` with `N Φ = c Φ N` and a free full lattice in `B ⊗[L] V`. -/
+/-- Bundle a finite-dimensional vector space with a bijective {lean}`σ`-semilinear Frobenius
+{lean}`Φ`, a monodromy {lean}`N` with $`N \Phi = c \Phi N` and a free full lattice in
+$`B \otimes_{L} V`. -/
 abbrev of (σ : L ≃ₐ[E] L) (c : L) (V : Type u) [AddCommGroup V] [Module L V]
     [Module.Finite L V] (Φ : V →ₛₗ[(σ : L →+* L)] V) (hΦ : Function.Bijective Φ)
     (N : Module.End L V) (hN : ∀ x, N (Φ x) = c • Φ (N x)) (Λ : Submodule A (B ⊗[L] V))
@@ -137,9 +150,9 @@ abbrev of (σ : L ≃ₐ[E] L) (c : L) (V : Type u) [AddCommGroup V] [Module L V
 
 /-! ### Morphisms -/
 
-/-- A morphism of `(φ, N)`-modules with a lattice: a linear map intertwining the Frobenii and the
-monodromies whose scalar extension to `B` carries the lattice of the source into that of the
-target. -/
+/-- A morphism of $`(\varphi, N)`-modules with a lattice: a linear map intertwining the Frobenii and
+the monodromies whose scalar extension to {lean}`B` carries the lattice of the source into that of
+the target. -/
 @[ext]
 structure Hom (M M' : PhiNLatticeModule.{u} σ c A B) where
   /-- The underlying linear map. -/
@@ -162,7 +175,7 @@ instance : Category (PhiNLatticeModule.{u} σ c A B) where
 
 variable {M M' M'' : PhiNLatticeModule.{u} σ c A B}
 
-/-- Morphisms of `(φ, N)`-modules with a lattice are determined by their underlying linear
+/-- Morphisms of $`(\varphi, N)`-modules with a lattice are determined by their underlying linear
 maps. -/
 @[ext]
 theorem hom_ext {f g : M ⟶ M'} (h : f.hom = g.hom) : f = g := Hom.ext h
@@ -222,9 +235,10 @@ theorem isoMk_inv_hom (e : M ≃ₗ[L] M') (hφ : ∀ x, e (M.frobenius x) = M'.
     (hΛ : ∀ x, e.toLinearMap.baseChange B x ∈ M'.lattice ↔ x ∈ M.lattice) :
     (isoMk e hφ hN hΛ).inv.hom = e.symm.toLinearMap := (rfl)
 
-/-- If the scalar extension of a linear equivalence maps the lattice of `M` onto that of `M'`,
-then a vector of `B ⊗[L] M` lies in the lattice of `M` exactly when its image lies in that of
-`M'`: the lattice condition of `TauCeti.PhiNLatticeModule.isoMk`. -/
+/-- If the scalar extension of a linear equivalence maps the lattice of {lean}`M` onto that of
+{lean}`M'`, then a vector of $`B \otimes_{L} M` lies in the lattice of {lean}`M` exactly when its
+image lies in that of {lean}`M'`: the lattice condition of {name}`TauCeti.PhiNLatticeModule.isoMk`.
+-/
 theorem baseChange_mem_lattice_iff_of_map_eq (e : M ≃ₗ[L] M')
     (h : M.lattice.map ((e.toLinearMap.baseChange B).restrictScalars A) = M'.lattice)
     (x : B ⊗[L] M) : e.toLinearMap.baseChange B x ∈ M'.lattice ↔ x ∈ M.lattice := by
@@ -261,8 +275,8 @@ instance : (forgetToFiniteIsocrystal (σ := σ) (c := c) (A := A) (B := B)).Fait
 
 /-! ### The lattice and its scalar extension -/
 
-/-- The `A`-linear map between lattices induced by a morphism: the restriction of its scalar
-extension `B ⊗[L] M → B ⊗[L] M'`. -/
+/-- The {lean}`A`-linear map between lattices induced by a morphism: the restriction of its scalar
+extension $`B \otimes_{L} M \to B \otimes_{L} M'`. -/
 def latticeMap (f : M ⟶ M') : M.lattice →ₗ[A] M'.lattice :=
   ((f.hom.baseChange B).restrictScalars A).restrict fun _ hx => f.baseChange_mem_lattice hx
 
@@ -282,16 +296,17 @@ theorem latticeMap_comp (f : M ⟶ M') (g : M' ⟶ M'') :
   ext x
   exact baseChange_hom_comp_apply f g x
 
-/-- The lattice as a functor to `A`-modules. Its body is exposed so that its objects are the
+/-- The lattice as a functor to {lean}`A`-modules. Its body is exposed so that its objects are the
 lattices by definition. -/
 @[expose, simps]
 def latticeFunctor : PhiNLatticeModule.{u} σ c A B ⥤ ModuleCat.{max w u} A where
   obj M := ModuleCat.of A M.lattice
   map f := ModuleCat.ofHom (latticeMap f)
 
-/-- **The lattice recovers its ambient module, naturally.** The isomorphism
-`B ⊗[A] Λ ≃ B ⊗[L] M` of `Submodule.rationalizationEquiv` intertwines the scalar extension of the
-lattice map of a morphism with the scalar extension of its linear map. -/
+/-- *The lattice recovers its ambient module, naturally.* The isomorphism
+$`B \otimes_{A} \Lambda \simeq B \otimes_{L} M` of {name}`Submodule.rationalizationEquiv`
+intertwines the scalar extension of the lattice map of a morphism with the scalar extension of its
+linear map. -/
 theorem rationalizationEquiv_comp_baseChange_latticeMap (f : M ⟶ M') :
     (Submodule.rationalizationEquiv M'.lattice).toLinearMap ∘ₗ (latticeMap f).baseChange B =
       f.hom.baseChange B ∘ₗ (Submodule.rationalizationEquiv M.lattice).toLinearMap := by
@@ -300,15 +315,15 @@ theorem rationalizationEquiv_comp_baseChange_latticeMap (f : M ⟶ M') :
 
 variable [Nontrivial B]
 
-/-- **The rank of the lattice.** If `B` is nontrivial, the lattice of `M` is free of rank
-`dim_L M`. -/
+/-- *The rank of the lattice.* If {lean}`B` is nontrivial, the lattice of {lean}`M` is free of rank
+$`\dim_L M`. -/
 theorem finrank_lattice (M : PhiNLatticeModule.{u} σ c A B) :
     finrank A M.lattice = finrank L M := by
   have : Nontrivial A := (algebraMap A B).domain_nontrivial
   rw [← Module.finrank_baseChange (R := B), ← Module.finrank_baseChange (R := B) (S := L),
     (Submodule.rationalizationEquiv M.lattice).finrank_eq]
 
-/-- The lattice is zero exactly when the underlying vector space is, provided `B` is
+/-- The lattice is zero exactly when the underlying vector space is, provided {lean}`B` is
 nontrivial. -/
 theorem lattice_eq_bot_iff (M : PhiNLatticeModule.{u} σ c A B) :
     M.lattice = ⊥ ↔ Subsingleton M := by
@@ -325,15 +340,16 @@ section Unit
 variable {E : Type*} [CommRing E] {L : Type u} [Field L] [Algebra E L] {σ : L ≃ₐ[E] L} {c : L}
   {A : Type v} {B : Type w} [CommRing A] [Field B] [Algebra A B] [Algebra L B] [FaithfulSMul A B]
 
-/-- The `A`-span of `u ⊗ 1` is a full lattice in `B ⊗[L] L`, for a unit `u` of `B`: it is the
-span of the basis `1 ⊗ 1` scaled by `u`. -/
+/-- The {lean}`A`-span of $`u \otimes 1` is a full lattice in $`B \otimes_{L} L`, for a unit
+{lean}`u` of {lean}`B`: it is the span of the basis $`1 \otimes 1` scaled by {lean}`u`. -/
 instance isFullLattice_span_unit_tmul_one (u : Bˣ) :
     (Submodule.span A {(u : B) ⊗ₜ[L] (1 : L)}).IsFullLattice B :=
   Submodule.isFullLattice_span_singleton A <| by
     simpa [Set.range_unique, Basis.unitsSMul_apply, Units.smul_def, smul_tmul'] using
       (((Basis.singleton Unit L).baseChange B).unitsSMul fun _ => u).span_eq
 
-/-- The `A`-span of `u ⊗ 1` in `B ⊗[L] L` is a free `A`-module, for a unit `u` of `B`. -/
+/-- The {lean}`A`-span of $`u \otimes 1` in $`B \otimes_{L} L` is a free {lean}`A`-module, for a
+unit {lean}`u` of {lean}`B`. -/
 instance free_span_unit_tmul_one (u : Bˣ) :
     Module.Free A (Submodule.span A {(u : B) ⊗ₜ[L] (1 : L)}) :=
   have : IsDomain A := IsDomain.of_faithfulSMul A B
@@ -341,9 +357,10 @@ instance free_span_unit_tmul_one (u : Bˣ) :
   inferInstance
 
 variable (σ c A) in
-/-- The unit isocrystal `L`, with Frobenius `σ`, zero monodromy and the lattice spanned by
-`u ⊗ 1` in `B ⊗[L] L`, for a unit `u` of `B`. For `A = B_dR⁺`, `B = B_dR` and `u = tᵐ` this is
-the lattice `tᵐ B_dR⁺` on the trivial rank-one module. -/
+/-- The unit isocrystal {lean}`L`, with Frobenius {lean}`σ`, zero monodromy and the lattice spanned
+by $`u \otimes 1` in $`B \otimes_{L} L`, for a unit {lean}`u` of {lean}`B`. For
+$`A = B_{\mathrm{dR}}^{+}`, $`B = B_{\mathrm{dR}}` and $`u = t^m` this is the lattice
+$`t^m B_{\mathrm{dR}}^{+}` on the trivial rank-one module. -/
 noncomputable abbrev trivialLine (u : Bˣ) : PhiNLatticeModule.{u} σ c A B :=
   of σ c L (σ : L →+* L).toSemilinearMap σ.bijective 0 (fun x => by simp)
     (Submodule.span A {(u : B) ⊗ₜ[L] (1 : L)})
@@ -352,8 +369,8 @@ noncomputable abbrev trivialLine (u : Bˣ) : PhiNLatticeModule.{u} σ c A B :=
 theorem lattice_trivialLine (u : Bˣ) :
     (trivialLine σ c A u).lattice = Submodule.span A {(u : B) ⊗ₜ[L] (1 : L)} := (rfl)
 
-/-- The lattices `A (u ⊗ 1)` and `A (u' ⊗ 1)` on the unit isocrystal agree exactly when `u'` is
-`u` times a unit of `A`. -/
+/-- The lattices $`A (u \otimes 1)` and $`A (u' \otimes 1)` on the unit isocrystal agree exactly
+when {lean}`u'` is {lean}`u` times a unit of {lean}`A`. -/
 theorem lattice_trivialLine_eq_iff (u u' : Bˣ) :
     (trivialLine σ c A u).lattice = (trivialLine σ c A u').lattice ↔
       ∃ a : Aˣ, a • (u : B) = u' := by

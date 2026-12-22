@@ -10,55 +10,73 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Padic
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of abelian groups
 
-A tower of abelian groups `A₀ ← A₁ ← A₂ ← ⋯` is often presented by its terms and its transition
-homomorphisms `φₙ : Aₙ₊₁ → Aₙ`, for instance for towers of cochain groups indexed by an exhaustion
-of a space. This file sets up that presentation, `TauCeti.CompactCoefficients.Tower`, and
-identifies it with the tower of `ℤ`-modules `Tower.toModuleFunctor : ℕᵒᵖ ⥤ ModuleCat ℤ`.
-The shift `δ(a)ₙ = aₙ - φₙ(aₙ₊₁)` on `∏ₙ Aₙ` has kernel `lim A` and cokernel `lim¹ A`, and the
-comparisons `Tower.limComparison` and `Tower.limOneComparison` identify these with the limit and
-first derived limit of `TauCeti.ModuleTower`, naturally in morphisms of towers.
+A tower of abelian groups $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots` is often presented
+by its terms and its transition homomorphisms $`\varphi_n : A_{n+1} \to A_n`, for instance for
+towers of cochain groups indexed by an exhaustion of a space. This file sets up that presentation,
+{forward}`TauCeti.CompactCoefficients.Tower`, and identifies it with the tower of
+$`\mathbb{Z}`-modules
+{forward (full := TauCeti.CompactCoefficients.Tower.toModuleFunctor)}`Tower.toModuleFunctor`, a
+functor {lean}`CategoryTheory.Functor ℕᵒᵖ (ModuleCat ℤ)`. The shift
+$`\delta(a)_n = a_n - \varphi_n(a_{n+1})` on $`\prod_n A_n` has kernel $`\lim A` and cokernel
+$`\lim^1 A`, and the comparisons
+{forward (full := TauCeti.CompactCoefficients.Tower.limComparison)}`Tower.limComparison` and
+{forward (full := TauCeti.CompactCoefficients.Tower.limOneComparison)}`Tower.limOneComparison`
+identify these with the limit and first derived limit of {name}`TauCeti.ModuleTower`, naturally in
+morphisms of towers.
 
-All further results are transported from `TauCeti.ModuleTower` along these comparisons: vanishing
-of `lim¹` for surjective transitions and for Mittag-Leffler towers, and the six-term exact sequence
+All further results are transported from {name}`TauCeti.ModuleTower` along these comparisons:
+vanishing of $`\lim^1` for surjective transitions and for Mittag-Leffler towers, and the six-term
+exact sequence
 
-```text
+```
 0 → lim A → lim B → lim C → lim¹ A → lim¹ B → lim¹ C → 0
 ```
 
 of a levelwise short exact sequence of towers, whose connecting map corresponds to
-`TauCeti.ModuleTower.connecting`. For a prime `p`, the tower `ℤ ← ℤ ← ⋯` whose transitions are
-multiplication by `p` has `lim = 0` and `lim¹ ≃ ℤ_[p] ⧸ ℤ`, so it is not Mittag-Leffler.
+{name}`TauCeti.ModuleTower.connecting`. For a prime $`p`, the tower
+$`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` whose transitions are multiplication by $`p`
+has $`\lim = 0` and $`\lim^1 \simeq \mathbb{Z}_p / \mathbb{Z}`, so it is not Mittag-Leffler.
 
 ## Main declarations
 
-* `TauCeti.CompactCoefficients.Tower`: a tower of abelian groups, with its shift map
-  `Tower.shift`, its limit `Tower.lim` and its first derived limit `Tower.limOne`.
-* `TauCeti.CompactCoefficients.Tower.limLift`: the homomorphism into `lim A` induced by a family
-  of homomorphisms compatible with the transitions.
-* `TauCeti.CompactCoefficients.Tower.limPadicModule`: the `ℤ_[p]`-module structure on `lim A` when
-  `pⁿ` kills `Aₙ` for every `n`.
-* `TauCeti.CompactCoefficients.Tower.toModuleFunctor`: the tower as a tower of `ℤ`-modules.
-* `TauCeti.CompactCoefficients.Tower.limComparison`,
-  `TauCeti.CompactCoefficients.Tower.limOneComparison`: the identifications of `lim` and `lim¹`
-  with those of the tower of `ℤ`-modules.
-* `TauCeti.CompactCoefficients.Tower.Hom`: morphisms of towers, with the induced maps
-  `Hom.onProduct`, `Hom.limMap` and `Hom.limOneMap`.
-* `TauCeti.CompactCoefficients.Tower.subsingleton_limOne_of_isMittagLeffler`: Mittag-Leffler towers
-  have vanishing `lim¹`.
-* `TauCeti.CompactCoefficients.Tower.connecting`: the connecting map `lim C → lim¹ A`, with the
-  exactness statements of the six-term sequence.
-* `TauCeti.CompactCoefficients.mulTower`, `TauCeti.CompactCoefficients.limOneMulTowerEquiv`: the
-  multiplication-by-`p` tower and its first derived limit `ℤ_[p] ⧸ ℤ`.
+* {forward}`TauCeti.CompactCoefficients.Tower`: a tower of abelian groups, with its shift map
+  {forward (full := TauCeti.CompactCoefficients.Tower.shift)}`Tower.shift`, its limit
+  {forward (full := TauCeti.CompactCoefficients.Tower.lim)}`Tower.lim` and its first derived limit
+  {forward (full := TauCeti.CompactCoefficients.Tower.limOne)}`Tower.limOne`.
+* {forward}`TauCeti.CompactCoefficients.Tower.limLift`: the homomorphism into $`\lim A` induced by a
+  family of homomorphisms compatible with the transitions.
+* {forward}`TauCeti.CompactCoefficients.Tower.limPadicModule`: the $`\mathbb{Z}_p`-module structure
+  on $`\lim A` when $`p^n` kills $`A_n` for every $`n`.
+* {forward}`TauCeti.CompactCoefficients.Tower.toModuleFunctor`: the tower as a tower of
+  $`\mathbb{Z}`-modules.
+* {forward}`TauCeti.CompactCoefficients.Tower.limComparison`,
+  {forward}`TauCeti.CompactCoefficients.Tower.limOneComparison`: the identifications of
+  {forward (full := TauCeti.CompactCoefficients.Tower.lim)}`lim` and $`\lim^1` with those of the
+  tower of $`\mathbb{Z}`-modules.
+* {forward}`TauCeti.CompactCoefficients.Tower.Hom`: morphisms of towers, with the induced maps
+  {forward (full := TauCeti.CompactCoefficients.Tower.Hom.onProduct)}`Hom.onProduct`,
+  {forward (full := TauCeti.CompactCoefficients.Tower.Hom.limMap)}`Hom.limMap` and
+  {forward (full := TauCeti.CompactCoefficients.Tower.Hom.limOneMap)}`Hom.limOneMap`.
+* {forward}`TauCeti.CompactCoefficients.Tower.subsingleton_limOne_of_isMittagLeffler`:
+  Mittag-Leffler towers have vanishing $`\lim^1`.
+* {forward}`TauCeti.CompactCoefficients.Tower.connecting`: the connecting map
+  $`\lim C \to \lim^1 A`, with the exactness statements of the six-term sequence.
+* {forward}`TauCeti.CompactCoefficients.mulTower`,
+  {forward}`TauCeti.CompactCoefficients.limOneMulTowerEquiv`: the multiplication-by-$`p` tower and
+  its first derived limit $`\mathbb{Z}_p / \mathbb{Z}`.
 
 ## References
 
 * [Stacks: More on Algebra, Lemma 15.88.1, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
 * [Stacks: Algebra, Definition 10.86.1, Tag 0594](https://stacks.math.columbia.edu/tag/0594)
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 -/
 
 public section
@@ -73,14 +91,14 @@ open CategoryTheory Opposite
 
 universe u
 
-/-- A tower of abelian groups `A₀ ← A₁ ← A₂ ← ⋯`, presented by its terms `Aₙ` and its transition
-homomorphisms `Aₙ₊₁ → Aₙ`. It is identified with a tower of `ℤ`-modules by
-`Tower.toModuleFunctor`. -/
+/-- A tower of abelian groups $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots`, presented by
+its terms $`A_n` and its transition homomorphisms $`A_{n+1} \to A_n`. It is identified with a tower
+of $`\mathbb{Z}`-modules by {forward}`Tower.toModuleFunctor`. -/
 structure Tower where
-  /-- The terms `Aₙ` of the tower. -/
+  /-- The terms $`A_n` of the tower. -/
   obj : ℕ → Type u
   [inst : ∀ n, AddCommGroup (obj n)]
-  /-- The transition homomorphisms `Aₙ₊₁ → Aₙ`. -/
+  /-- The transition homomorphisms $`A_{n+1} \to A_n`. -/
   map : ∀ n, obj (n + 1) →+ obj n
 
 attribute [instance] Tower.inst
@@ -91,7 +109,8 @@ section Basic
 
 variable (A : Tower.{u})
 
-/-- The shift map `δ : ∏ₙ Aₙ → ∏ₙ Aₙ`, `δ(a)ₙ = aₙ - φₙ(aₙ₊₁)`. -/
+/-- The shift map $`\delta : \prod_n A_n \to \prod_n A_n`,
+$`\delta(a)_n = a_n - \varphi_n(a_{n+1})`. -/
 def shift : (∀ n, A.obj n) →+ ∀ n, A.obj n :=
   AddMonoidHom.id _ - AddMonoidHom.pi fun n ↦ (A.map n).comp (Pi.evalAddMonoidHom A.obj (n + 1))
 
@@ -99,58 +118,59 @@ def shift : (∀ n, A.obj n) →+ ∀ n, A.obj n :=
 theorem shift_apply (a : ∀ n, A.obj n) (n : ℕ) : A.shift a n = a n - A.map n (a (n + 1)) :=
   (rfl)
 
-/-- The limit `lim A` of a tower, the kernel of the shift map: the families `(aₙ)` with
-`φₙ(aₙ₊₁) = aₙ` for every `n`. -/
+/-- The limit {lean}`lim A` of a tower, the kernel of the shift map: the families $`(a_n)` with
+$`\varphi_n(a_{n+1}) = a_n` for every $`n`. -/
 def lim : AddSubgroup (∀ n, A.obj n) :=
   A.shift.ker
 
-/-- The first derived limit `lim¹ A` of a tower, the cokernel of the shift map. -/
+/-- The first derived limit $`\lim^1 A` of a tower, the cokernel of the shift map. -/
 abbrev limOne : Type u :=
   (∀ n, A.obj n) ⧸ A.shift.range
 
 theorem lim_eq_ker : A.lim = A.shift.ker :=
   (rfl)
 
-/-- `a ∈ lim A` if and only if `φₙ(aₙ₊₁) = aₙ` for every `n`. -/
+/-- {lean}`a ∈ lim A` if and only if $`\varphi_n(a_{n+1}) = a_n` for every $`n`. -/
 @[simp]
 theorem mem_lim {a : ∀ n, A.obj n} : a ∈ A.lim ↔ ∀ n, A.map n (a (n + 1)) = a n := by
   rw [lim_eq_ker, AddMonoidHom.mem_ker, funext_iff]
   simp only [shift_apply, Pi.zero_apply, sub_eq_zero]
   exact forall_congr' fun n ↦ eq_comm
 
-/-- Two elements of `lim A` are equal when all their coordinates agree. -/
+/-- Two elements of {lean}`lim A` are equal when all their coordinates agree. -/
 @[ext]
 theorem lim_ext {a b : A.lim} (h : ∀ n, (a : ∀ n, A.obj n) n = (b : ∀ n, A.obj n) n) : a = b :=
   Subtype.ext (funext h)
 
-/-- **The universal property of `lim A`.** A family of homomorphisms `P → Aₙ` compatible with the
-transitions `φₙ` induces a homomorphism `P → lim A`. -/
+/-- *The universal property of {lean}`lim A`.* A family of homomorphisms $`P \to A_n` compatible
+with the transitions $`\varphi_n` induces a homomorphism {lean}`P → lim A`. -/
 def limLift {P : Type*} [AddZeroClass P] (f : ∀ n, P →+ A.obj n)
     (hf : ∀ n x, A.map n (f (n + 1) x) = f n x) : P →+ A.lim :=
   AddMonoidHom.codRestrict (AddMonoidHom.pi f) _ fun x ↦ A.mem_lim.2 fun n ↦ hf n x
 
-/-- The homomorphism `P → lim A` induced by a compatible family is computed by the given
-homomorphism `P → Aₙ` in the `n`-th coordinate. -/
+/-- The homomorphism {lean}`P → lim A` induced by a compatible family is computed by the given
+homomorphism $`P \to A_n` in the {lean}`n`-th coordinate. -/
 @[simp]
 theorem coe_limLift_apply {P : Type*} [AddZeroClass P] (f : ∀ n, P →+ A.obj n)
     (hf : ∀ n x, A.map n (f (n + 1) x) = f n x) (x : P) (n : ℕ) :
     (A.limLift f hf x : ∀ n, A.obj n) n = f n x :=
   (rfl)
 
-/-- The tower of abelian groups as a tower of `ℤ`-modules. Its terms are the groups `Aₙ` with their
-`ℤ`-module structures, so that the product of its terms is `∏ₙ Aₙ`; the body is exposed for this
-identification of carriers. -/
+/-- The tower of abelian groups as a tower of $`\mathbb{Z}`-modules. Its terms are the groups $`A_n`
+with their $`\mathbb{Z}`-module structures, so that the product of its terms is $`\prod_n A_n`; the
+body is exposed for this identification of carriers. -/
 @[expose]
 def toModuleFunctor : ModuleTower.{u} ℤ :=
   Functor.ofOpSequence (X := fun n ↦ ModuleCat.of ℤ (A.obj n))
     fun n ↦ ModuleCat.ofHom (A.map n).toIntLinearMap
 
-/-- The terms of the tower of `ℤ`-modules are the groups `Aₙ`. -/
+/-- The terms of the tower of $`\mathbb{Z}`-modules are the groups $`A_n`. -/
 theorem toModuleFunctor_obj (n : ℕ) :
     A.toModuleFunctor.obj (op n) = ModuleCat.of ℤ (A.obj n) :=
   (rfl)
 
-/-- The transitions of the tower of `ℤ`-modules are the transitions `φₙ` of the tower. -/
+/-- The transitions of the tower of $`\mathbb{Z}`-modules are the transitions $`\varphi_n` of the
+tower. -/
 @[simp]
 theorem transition_toModuleFunctor_apply (n : ℕ) (x : A.toModuleFunctor.obj (op (n + 1))) :
     A.toModuleFunctor.transition n x = A.map n x := by
@@ -158,8 +178,8 @@ theorem transition_toModuleFunctor_apply (n : ℕ) (x : A.toModuleFunctor.obj (o
   -- `ModuleCat.ofHom` of `(A.map n).toIntLinearMap` has underlying function `A.map n`
   rfl
 
-/-- The transitions of the tower of `ℤ`-modules are surjective exactly when those of the tower
-are. -/
+/-- The transitions of the tower of $`\mathbb{Z}`-modules are surjective exactly when those of the
+tower are. -/
 theorem transition_toModuleFunctor_surjective_iff {n : ℕ} :
     Function.Surjective (A.toModuleFunctor.transition n) ↔ Function.Surjective (A.map n) :=
   forall_congr' fun y ↦ exists_congr fun x ↦ by
@@ -167,7 +187,7 @@ theorem transition_toModuleFunctor_surjective_iff {n : ℕ} :
     -- the terms of the tower of `ℤ`-modules are the groups `Aₙ`
     exact Iff.rfl
 
-/-- The product `∏ₙ Aₙ` is the product of the terms of the tower of `ℤ`-modules. -/
+/-- The product $`\prod_n A_n` is the product of the terms of the tower of $`\mathbb{Z}`-modules. -/
 def productEquiv : (∀ n, A.obj n) ≃+ A.toModuleFunctor.Product :=
   AddEquiv.refl _
 
@@ -180,7 +200,7 @@ theorem productEquiv_symm_apply (a : A.toModuleFunctor.Product) (n : ℕ) :
     A.productEquiv.symm a n = a n :=
   (rfl)
 
-/-- The shift map of the tower of `ℤ`-modules is the shift map of the tower. -/
+/-- The shift map of the tower of $`\mathbb{Z}`-modules is the shift map of the tower. -/
 @[simp]
 theorem shift_productEquiv (a : ∀ n, A.obj n) :
     A.toModuleFunctor.shift (A.productEquiv a) = A.productEquiv (A.shift a) := by
@@ -189,15 +209,16 @@ theorem shift_productEquiv (a : ∀ n, A.obj n) :
   -- the subtraction on the terms of the tower of `ℤ`-modules is that of the groups `Aₙ`
   rfl
 
-/-- A family lies in the limit of the tower of `ℤ`-modules if and only if it lies in `lim A`. -/
+/-- A family lies in the limit of the tower of $`\mathbb{Z}`-modules if and only if it lies in
+{lean}`lim A`. -/
 theorem productEquiv_mem_lim {a : ∀ n, A.obj n} :
     A.productEquiv a ∈ A.toModuleFunctor.lim ↔ a ∈ A.lim := by
   rw [ModuleTower.mem_lim, mem_lim]
   -- the terms of the tower of `ℤ`-modules are the groups `Aₙ`, and `productEquiv` is the identity
   exact forall_congr' fun n ↦ by rw [transition_toModuleFunctor_apply]; rfl
 
-/-- A family lies in the image of the shift map of the tower of `ℤ`-modules if and only if it lies
-in the image of the shift map. -/
+/-- A family lies in the image of the shift map of the tower of $`\mathbb{Z}`-modules if and only if
+it lies in the image of the shift map. -/
 theorem productEquiv_mem_range_shift {a : ∀ n, A.obj n} :
     A.productEquiv a ∈ LinearMap.range A.toModuleFunctor.shift ↔ a ∈ A.shift.range := by
   refine ⟨fun ⟨b, hb⟩ ↦ ⟨A.productEquiv.symm b, A.productEquiv.injective ?_⟩, ?_⟩
@@ -205,7 +226,7 @@ theorem productEquiv_mem_range_shift {a : ∀ n, A.obj n} :
   · rintro ⟨b, rfl⟩
     exact ⟨A.productEquiv b, shift_productEquiv A b⟩
 
-/-- The limit of a tower of abelian groups is the limit of the tower of `ℤ`-modules. -/
+/-- The limit of a tower of abelian groups is the limit of the tower of $`\mathbb{Z}`-modules. -/
 def limComparison : A.lim ≃+ A.toModuleFunctor.lim where
   toFun a := ⟨A.productEquiv a.val, A.productEquiv_mem_lim.2 a.property⟩
   invFun a := ⟨A.productEquiv.symm a.val, A.productEquiv_mem_lim.1 <| by simp⟩
@@ -223,13 +244,13 @@ theorem coe_limComparison_symm_apply (a : A.toModuleFunctor.lim) :
     (A.limComparison.symm a : ∀ n, A.obj n) = A.productEquiv.symm a.val :=
   (rfl)
 
-/-- The comparison of limits is compatible with the projections `lim A → Aₙ`. -/
+/-- The comparison of limits is compatible with the projections $`\lim A \to A_n`. -/
 theorem limπ_limComparison (a : A.lim) (n : ℕ) :
     A.toModuleFunctor.limπ n (A.limComparison a) = (a : ∀ n, A.obj n) n :=
   A.toModuleFunctor.limπ_apply n _
 
 /-- The first derived limit of a tower of abelian groups is that of the tower of
-`ℤ`-modules. -/
+$`\mathbb{Z}`-modules. -/
 def limOneComparison : A.limOne ≃+ A.toModuleFunctor.limOne :=
   QuotientAddGroup.congr _ _ A.productEquiv <| by
     ext x
@@ -250,12 +271,12 @@ theorem limOneComparison_symm_mk (a : A.toModuleFunctor.Product) :
       QuotientAddGroup.mk (A.productEquiv.symm a) :=
   (rfl)
 
-/-- `lim¹ A` vanishes if and only if the shift map is surjective. -/
+/-- $`\lim^1 A` vanishes if and only if the shift map is surjective. -/
 theorem subsingleton_limOne_iff : Subsingleton A.limOne ↔ Function.Surjective A.shift := by
   rw [← not_nontrivial_iff_subsingleton, QuotientAddGroup.nontrivial_iff, not_not,
     AddMonoidHom.range_eq_top]
 
-/-- **Towers with surjective transitions have vanishing `lim¹`** (Stacks, Tag 07KW). -/
+/-- *Towers with surjective transitions have vanishing $`\lim^1`* (Stacks, Tag 07KW). -/
 theorem subsingleton_limOne_of_surjective (h : ∀ n, Function.Surjective (A.map n)) :
     Subsingleton A.limOne :=
   A.limOneComparison.toEquiv.subsingleton_congr.2 <|
@@ -268,10 +289,10 @@ section PadicModule
 
 variable (A : Tower.{u}) (p : ℕ) [Fact p.Prime]
 
-/-- **The `ℤ_[p]`-module structure on `lim A`** of a tower in which `pⁿ` kills `Aₙ` for every `n`:
-a `p`-adic integer acts on the `n`-th coordinate through its residue modulo `pⁿ`
-(`coe_limPadicModule_smul_apply`). It is not an instance because it depends on the torsion
-hypothesis. -/
+/-- *The $`\mathbb{Z}_p`-module structure on {lean}`lim A`* of a tower in which $`p^n` kills $`A_n`
+for every $`n`: a {lean}`p`-adic integer acts on the $`n`-th coordinate through its residue modulo
+$`p^n` ({forward}`coe_limPadicModule_smul_apply`). It is not an instance because it depends on the
+torsion hypothesis. -/
 abbrev limPadicModule (hA : ∀ n (x : A.obj n), p ^ n • x = 0) : Module ℤ_[p] A.lim :=
   letI : SMul ℤ_[p] A.lim := ⟨fun a y ↦ ⟨fun n ↦ a.appr n • (y : ∀ n, A.obj n) n,
     A.mem_lim.2 fun n ↦ by
@@ -297,8 +318,8 @@ abbrev limPadicModule (hA : ∀ n (x : A.obj n), p ^ n • x = 0) : Module ℤ_[
       change (0 : ℤ_[p]).appr n • _ = _
       simpa using nsmul_eq_nsmul_of_modEq (PadicInt.appr_natCast_modEq 0 n) (hA n _) }
 
-/-- Under `limPadicModule`, a `p`-adic integer acts on the `n`-th coordinate of `lim A` by its
-residue modulo `pⁿ`. -/
+/-- Under {name}`limPadicModule`, a {lean}`p`-adic integer acts on the {lean}`n`-th coordinate of
+{lean}`lim A` by its residue modulo $`p^n`. -/
 theorem coe_limPadicModule_smul_apply (hA : ∀ n (x : A.obj n), p ^ n • x = 0) (a : ℤ_[p])
     (y : A.lim) (n : ℕ) :
     letI := A.limPadicModule p hA
@@ -311,7 +332,7 @@ section MittagLeffler
 
 variable (A : Tower.{u})
 
-/-- The composite transition `Aₖ → Aₙ` of a tower, for `n ≤ k`. -/
+/-- The composite transition $`A_k \to A_n` of a tower, for $`n \le k`. -/
 def mapOfLE {n k : ℕ} (h : n ≤ k) : A.obj k →+ A.obj n :=
   (A.toModuleFunctor.transitionOfLE h).toAddMonoidHom
 
@@ -333,15 +354,15 @@ theorem mapOfLE_mapOfLE {m n k : ℕ} (hmn : m ≤ n) (hnk : n ≤ k) (x : A.obj
     A.mapOfLE hmn (A.mapOfLE hnk x) = A.mapOfLE (hmn.trans hnk) x :=
   A.toModuleFunctor.transitionOfLE_transitionOfLE hmn hnk x
 
-/-- A tower of abelian groups is *Mittag-Leffler* if, for every `n`, the images of the composite
-transitions `Aₖ → Aₙ` stabilise as `k` grows: Mathlib's `Functor.IsMittagLeffler` for the
-underlying functor `ℕᵒᵖ ⥤ Type` (see `isMittagLeffler_iff_ranges`). -/
+/-- A tower of abelian groups is _Mittag-Leffler_ if, for every $`n`, the images of the composite
+transitions $`A_k \to A_n` stabilise as $`k` grows: Mathlib's {name}`Functor.IsMittagLeffler` for
+the underlying functor {lean}`ℕᵒᵖ ⥤ Type` (see {forward}`isMittagLeffler_iff_ranges`). -/
 abbrev IsMittagLeffler : Prop :=
   A.toModuleFunctor.IsMittagLeffler
 
-/-- **Eventual-range form of the Mittag-Leffler condition**: a tower is Mittag-Leffler if and
-only if, for every `n`, the images of the composite transitions `Aₖ → Aₙ` are constant for all
-`k` beyond some `m ≥ n`. -/
+/-- *Eventual-range form of the Mittag-Leffler condition*: a tower is Mittag-Leffler if and
+only if, for every $`n`, the images of the composite transitions $`A_k \to A_n` are constant for all
+$`k` beyond some $`m \ge n`. -/
 theorem isMittagLeffler_iff_ranges : A.IsMittagLeffler ↔
     ∀ n, ∃ m, ∃ hnm : n ≤ m, ∀ k (hmk : m ≤ k),
       (A.mapOfLE (hnm.trans hmk)).range = (A.mapOfLE hnm).range := by
@@ -351,19 +372,19 @@ theorem isMittagLeffler_iff_ranges : A.IsMittagLeffler ↔
   -- `mapOfLE` is `transitionOfLE` of the tower of `ℤ`-modules, whose terms are the groups `Aₙ`
   rfl
 
-/-- **Towers with surjective transitions are Mittag-Leffler.** -/
+/-- *Towers with surjective transitions are Mittag-Leffler.* -/
 theorem isMittagLeffler_of_surjective (h : ∀ n, Function.Surjective (A.map n)) :
     A.IsMittagLeffler :=
   A.toModuleFunctor.isMittagLeffler_of_surjective fun n ↦
     A.transition_toModuleFunctor_surjective_iff.2 (h n)
 
-/-- **Towers of finite groups are Mittag-Leffler.** -/
+/-- *Towers of finite groups are Mittag-Leffler.* -/
 theorem isMittagLeffler_of_finite [∀ n, Finite (A.obj n)] : A.IsMittagLeffler :=
   have (n : ℕ) : IsArtinian ℤ (A.toModuleFunctor.obj (op n)) :=
     isArtinian_of_finite (R := ℤ) (M := A.obj n)
   A.toModuleFunctor.isMittagLeffler_of_isArtinian
 
-/-- **Mittag-Leffler towers have vanishing `lim¹`** (Stacks, Tag 07KW). -/
+/-- *Mittag-Leffler towers have vanishing $`\lim^1`* (Stacks, Tag 07KW). -/
 theorem subsingleton_limOne_of_isMittagLeffler (h : A.IsMittagLeffler) :
     Subsingleton A.limOne :=
   A.limOneComparison.toEquiv.subsingleton_congr.2 <|
@@ -373,11 +394,11 @@ end MittagLeffler
 
 section Hom
 
-/-- A morphism of towers of abelian groups: homomorphisms `Aₙ → Bₙ` commuting with the
+/-- A morphism of towers of abelian groups: homomorphisms $`A_n \to B_n` commuting with the
 transitions. -/
 @[ext]
 structure Hom (A B : Tower.{u}) where
-  /-- The homomorphisms `Aₙ → Bₙ`. -/
+  /-- The homomorphisms $`A_n \to B_n`. -/
   app : ∀ n, A.obj n →+ B.obj n
   /-- The homomorphisms commute with the transitions. -/
   comm : ∀ n x, app n (A.map n x) = B.map n (app (n + 1) x)
@@ -391,7 +412,7 @@ def Hom.id (A : Tower.{u}) : Hom A A where
   app _ := AddMonoidHom.id _
   comm _ _ := rfl
 
-/-- The composite `g ∘ f` of morphisms of towers. -/
+/-- The composite $`g \circ f` of morphisms of towers. -/
 def Hom.comp (g : Hom B C) (f : Hom A B) : Hom A C where
   app n := (g.app n).comp (f.app n)
   comm n x := by simp
@@ -414,7 +435,7 @@ theorem Hom.comp_app (g : Hom B C) (f : Hom A B) (n : ℕ) :
 theorem Hom.zero_app (A B : Tower.{u}) (n : ℕ) : (Hom.zero A B).app n = 0 :=
   (rfl)
 
-/-- A morphism of towers of abelian groups as a morphism of towers of `ℤ`-modules. -/
+/-- A morphism of towers of abelian groups as a morphism of towers of $`\mathbb{Z}`-modules. -/
 def Hom.toNatTrans (f : Hom A B) : A.toModuleFunctor ⟶ B.toModuleFunctor :=
   NatTrans.ofOpSequence (fun n ↦ ModuleCat.ofHom (f.app n).toIntLinearMap) fun n ↦ by
     ext x
@@ -426,14 +447,14 @@ theorem Hom.toNatTrans_app_apply (f : Hom A B) (n : ℕ) (x : A.toModuleFunctor.
     (f.toNatTrans.app (op n)).hom x = f.app n x :=
   (rfl)
 
-/-- The identity morphism of a tower is the identity of the tower of `ℤ`-modules. -/
+/-- The identity morphism of a tower is the identity of the tower of $`\mathbb{Z}`-modules. -/
 @[simp]
 theorem Hom.toNatTrans_id (A : Tower.{u}) : (Hom.id A).toNatTrans = 𝟙 A.toModuleFunctor := by
   ext ⟨n⟩ x
   -- both components are the identity of `Aₙ`
   rfl
 
-/-- `Hom.toNatTrans` respects composition of morphisms of towers. -/
+/-- {name}`Hom.toNatTrans` respects composition of morphisms of towers. -/
 @[simp]
 theorem Hom.toNatTrans_comp (g : Hom B C) (f : Hom A B) :
     (g.comp f).toNatTrans = f.toNatTrans ≫ g.toNatTrans := by
@@ -441,41 +462,41 @@ theorem Hom.toNatTrans_comp (g : Hom B C) (f : Hom A B) :
   -- both components are `g.app n ∘ f.app n`
   rfl
 
-/-- The zero morphism of towers is the zero morphism of towers of `ℤ`-modules. -/
+/-- The zero morphism of towers is the zero morphism of towers of $`\mathbb{Z}`-modules. -/
 @[simp]
 theorem Hom.toNatTrans_zero (A B : Tower.{u}) : (Hom.zero A B).toNatTrans = 0 := by
   ext ⟨n⟩ x
   -- both components are the zero map `Aₙ → Bₙ`
   rfl
 
-/-- The underlying function of a component of `Hom.toNatTrans f` is that of `f`. -/
+/-- The underlying function of a component of {lean}`Hom.toNatTrans f` is that of {lean}`f`. -/
 theorem Hom.coe_toNatTrans_app (f : Hom A B) (n : ℕ) :
     ⇑(f.toNatTrans.app (op n)).hom = f.app n :=
   funext (f.toNatTrans_app_apply n)
 
 /-- A levelwise injective morphism of towers gives a levelwise injective morphism of towers of
-`ℤ`-modules. -/
+$`\mathbb{Z}`-modules. -/
 theorem Hom.toNatTrans_app_injective (f : Hom A B) (hf : ∀ n, Function.Injective (f.app n))
     (n : ℕ) : Function.Injective (f.toNatTrans.app (op n)).hom := by
   rw [Hom.coe_toNatTrans_app]
   exact hf n
 
 /-- A levelwise surjective morphism of towers gives a levelwise surjective morphism of towers of
-`ℤ`-modules. -/
+$`\mathbb{Z}`-modules. -/
 theorem Hom.toNatTrans_app_surjective (f : Hom A B) (hf : ∀ n, Function.Surjective (f.app n))
     (n : ℕ) : Function.Surjective (f.toNatTrans.app (op n)).hom := by
   rw [Hom.coe_toNatTrans_app]
   exact hf n
 
 /-- A levelwise exact pair of morphisms of towers gives a levelwise exact pair of morphisms of
-towers of `ℤ`-modules. -/
+towers of $`\mathbb{Z}`-modules. -/
 theorem Hom.exact_toNatTrans_app (f : Hom A B) (g : Hom B C)
     (hfg : ∀ n, Function.Exact (f.app n) (g.app n)) (n : ℕ) :
     Function.Exact (f.toNatTrans.app (op n)).hom (g.toNatTrans.app (op n)).hom := by
   rw [Hom.coe_toNatTrans_app, Hom.coe_toNatTrans_app]
   exact hfg n
 
-/-- The homomorphism `∏ₙ Aₙ → ∏ₙ Bₙ` induced levelwise by a morphism of towers. -/
+/-- The homomorphism $`\prod_n A_n \to \prod_n B_n` induced levelwise by a morphism of towers. -/
 def Hom.onProduct (f : Hom A B) : (∀ n, A.obj n) →+ ∀ n, B.obj n :=
   AddMonoidHom.piMap f.app
 
@@ -502,7 +523,7 @@ theorem Hom.onProduct_zero (A B : Tower.{u}) : (Hom.zero A B).onProduct = 0 :=
   (rfl)
 
 /-- The product map of a morphism of towers is that of the morphism of towers of
-`ℤ`-modules. -/
+$`\mathbb{Z}`-modules. -/
 @[simp]
 theorem productMap_toNatTrans_productEquiv (f : Hom A B) (a : ∀ n, A.obj n) :
     ModuleTower.productMap f.toNatTrans (A.productEquiv a) = B.productEquiv (f.onProduct a) := by
@@ -516,7 +537,7 @@ theorem Hom.shift_onProduct (f : Hom A B) (a : ∀ n, A.obj n) :
   ext n
   simp
 
-/-- The homomorphism `lim A → lim B` induced by a morphism of towers. -/
+/-- The homomorphism {lean}`lim A → lim B` induced by a morphism of towers. -/
 def Hom.limMap (f : Hom A B) : A.lim →+ B.lim :=
   (f.onProduct.comp A.lim.subtype).codRestrict B.lim fun a ↦ by
     have ha : A.shift a = 0 := a.property
@@ -528,18 +549,18 @@ theorem Hom.coe_limMap_apply (f : Hom A B) (a : A.lim) :
     (f.limMap a : ∀ n, B.obj n) = f.onProduct a :=
   (rfl)
 
-/-- The identity morphism of a tower acts identically on `lim`. -/
+/-- The identity morphism of a tower acts identically on {name}`lim`. -/
 @[simp]
 theorem Hom.limMap_id (A : Tower.{u}) : (Hom.id A).limMap = AddMonoidHom.id A.lim :=
   (rfl)
 
-/-- The induced maps on `lim` respect composition. -/
+/-- The induced maps on {name}`lim` respect composition. -/
 @[simp]
 theorem Hom.limMap_comp (g : Hom B C) (f : Hom A B) :
     (g.comp f).limMap = g.limMap.comp f.limMap :=
   (rfl)
 
-/-- The zero morphism of towers induces the zero map on `lim`. -/
+/-- The zero morphism of towers induces the zero map on {name}`lim`. -/
 @[simp]
 theorem Hom.limMap_zero (A B : Tower.{u}) : (Hom.zero A B).limMap = 0 :=
   (rfl)
@@ -552,13 +573,13 @@ theorem limComparison_limMap (f : Hom A B) (a : A.lim) :
     rw [coe_limComparison_apply, ModuleTower.coe_limMap_apply, coe_limComparison_apply,
       productMap_toNatTrans_productEquiv, Hom.coe_limMap_apply]
 
-/-- The naturality square of `limComparison`, as an equality of homomorphisms. -/
+/-- The naturality square of {name}`limComparison`, as an equality of homomorphisms. -/
 theorem limComparison_comp_limMap (f : Hom A B) :
     B.limComparison.toAddMonoidHom.comp f.limMap =
       (ModuleTower.limMap f.toNatTrans).toAddMonoidHom.comp A.limComparison.toAddMonoidHom :=
   AddMonoidHom.ext (limComparison_limMap f)
 
-/-- The homomorphism `lim¹ A → lim¹ B` induced by a morphism of towers. -/
+/-- The homomorphism $`\lim^1 A \to \lim^1 B` induced by a morphism of towers. -/
 def Hom.limOneMap (f : Hom A B) : A.limOne →+ B.limOne :=
   QuotientAddGroup.map _ _ f.onProduct <| by
     rintro _ ⟨a, rfl⟩
@@ -578,26 +599,26 @@ theorem limOneComparison_limOneMap (f : Hom A B) (x : A.limOne) :
   rw [Hom.limOneMap_mk, limOneComparison_mk, limOneComparison_mk, ModuleTower.limOneMap_mk,
     productMap_toNatTrans_productEquiv]
 
-/-- The naturality square of `limOneComparison`, as an equality of homomorphisms. -/
+/-- The naturality square of {name}`limOneComparison`, as an equality of homomorphisms. -/
 theorem limOneComparison_comp_limOneMap (f : Hom A B) :
     B.limOneComparison.toAddMonoidHom.comp f.limOneMap =
       (ModuleTower.limOneMap f.toNatTrans).toAddMonoidHom.comp A.limOneComparison.toAddMonoidHom :=
   AddMonoidHom.ext (limOneComparison_limOneMap f)
 
-/-- The identity morphism of a tower acts identically on `lim¹`. -/
+/-- The identity morphism of a tower acts identically on $`\lim^1`. -/
 @[simp]
 theorem Hom.limOneMap_id (A : Tower.{u}) : (Hom.id A).limOneMap = AddMonoidHom.id A.limOne := by
   ext x
   rfl
 
-/-- The induced maps on `lim¹` respect composition. -/
+/-- The induced maps on $`\lim^1` respect composition. -/
 @[simp]
 theorem Hom.limOneMap_comp (g : Hom B C) (f : Hom A B) :
     (g.comp f).limOneMap = g.limOneMap.comp f.limOneMap := by
   ext x
   rfl
 
-/-- The zero morphism of towers induces the zero map on `lim¹`. -/
+/-- The zero morphism of towers induces the zero map on $`\lim^1`. -/
 @[simp]
 theorem Hom.limOneMap_zero (A B : Tower.{u}) : (Hom.zero A B).limOneMap = 0 := by
   ext x
@@ -611,13 +632,14 @@ section Exact
 
 variable {A B C : Tower.{u}} (f : Hom A B) (g : Hom B C)
 
-/-- `lim A → lim B` is injective when every `Aₙ → Bₙ` is. -/
+/-- {lean}`lim A → lim B` is injective when every $`A_n \to B_n` is. -/
 theorem limMap_injective (hf : ∀ n, Function.Injective (f.app n)) :
     Function.Injective f.limMap := fun a b hab ↦
   A.limComparison.injective <| ModuleTower.limMap_injective (f.toNatTrans_app_injective hf) <| by
     rw [← limComparison_limMap, ← limComparison_limMap, hab]
 
-/-- Exactness of `lim A → lim B → lim C` for a levelwise exact sequence `0 → A → B → C`. -/
+/-- Exactness of {lean}`lim A → lim B → lim C` for a levelwise exact sequence
+$`0 \to A \to B \to C`. -/
 theorem exact_limMap (hf : ∀ n, Function.Injective (f.app n))
     (hfg : ∀ n, Function.Exact (f.app n) (g.app n)) :
     Function.Exact f.limMap g.limMap :=
@@ -626,7 +648,8 @@ theorem exact_limMap (hf : ∀ n, Function.Injective (f.app n))
     (ModuleTower.exact_limMap (f.toNatTrans_app_injective hf)
       (f.exact_toNatTrans_app g hfg))
 
-/-- Exactness of `lim¹ A → lim¹ B → lim¹ C` for a levelwise exact sequence `A → B → C → 0`. -/
+/-- Exactness of $`\lim^1 A \to \lim^1 B \to \lim^1 C` for a levelwise exact sequence
+$`A \to B \to C \to 0`. -/
 theorem exact_limOneMap (hfg : ∀ n, Function.Exact (f.app n) (g.app n))
     (hg : ∀ n, Function.Surjective (g.app n)) :
     Function.Exact f.limOneMap g.limOneMap :=
@@ -636,7 +659,7 @@ theorem exact_limOneMap (hfg : ∀ n, Function.Exact (f.app n) (g.app n))
     (ModuleTower.exact_limOneMap (f.exact_toNatTrans_app g hfg)
       (g.toNatTrans_app_surjective hg))
 
-/-- `lim¹ B → lim¹ C` is surjective when every `Bₙ → Cₙ` is. -/
+/-- $`\lim^1 B \to \lim^1 C` is surjective when every $`B_n \to C_n` is. -/
 theorem limOneMap_surjective (hg : ∀ n, Function.Surjective (g.app n)) :
     Function.Surjective g.limOneMap := by
   refine (EquivLike.comp_surjective _ C.limOneComparison).1 ?_
@@ -648,18 +671,18 @@ theorem limOneMap_surjective (hg : ∀ n, Function.Surjective (g.app n)) :
 variable (hf : ∀ n, Function.Injective (f.app n)) (hfg : ∀ n, Function.Exact (f.app n) (g.app n))
   (hg : ∀ n, Function.Surjective (g.app n))
 
-/-- The connecting map `lim C → lim¹ A` of the six-term sequence of a levelwise short exact
-sequence of towers `0 → A → B → C → 0`, transported from `ModuleTower.connecting`. It sends a
-compatible family `c` to the class of any family `a` of `A` with `f(a) = δ(b)` for some lift `b`
-of `c`; see `connecting_apply`. -/
+/-- The connecting map $`\lim C \to \lim^1 A` of the six-term sequence of a levelwise short exact
+sequence of towers $`0 \to A \to B \to C \to 0`, transported from {name}`ModuleTower.connecting`. It
+sends a compatible family $`c` to the class of any family $`a` of {lean}`A` with $`f(a) = \delta(b)`
+for some lift $`b` of $`c`; see {forward}`connecting_apply`. -/
 def connecting : C.lim →+ A.limOne :=
   A.limOneComparison.symm.toAddMonoidHom.comp <|
     (ModuleTower.connecting f.toNatTrans g.toNatTrans (f.toNatTrans_app_injective hf)
       (f.exact_toNatTrans_app g hfg) (g.toNatTrans_app_surjective hg)).toAddMonoidHom.comp
       C.limComparison.toAddMonoidHom
 
-/-- The comparisons of `lim` and `lim¹` carry the connecting map to the connecting map of the
-towers of `ℤ`-modules. -/
+/-- The comparisons of {name}`lim` and $`\lim^1` carry the connecting map to the connecting map of
+the towers of $`\mathbb{Z}`-modules. -/
 @[simp]
 theorem limOneComparison_connecting (c : C.lim) :
     A.limOneComparison (connecting f g hf hfg hg c) =
@@ -667,8 +690,8 @@ theorem limOneComparison_connecting (c : C.lim) :
         (f.exact_toNatTrans_app g hfg) (g.toNatTrans_app_surjective hg) (C.limComparison c) :=
   A.limOneComparison.apply_symm_apply _
 
-/-- The square relating `connecting` to the connecting map of the towers of `ℤ`-modules, as an
-equality of homomorphisms. -/
+/-- The square relating {name}`connecting` to the connecting map of the towers of
+$`\mathbb{Z}`-modules, as an equality of homomorphisms. -/
 theorem limOneComparison_comp_connecting :
     A.limOneComparison.toAddMonoidHom.comp (connecting f g hf hfg hg) =
       (ModuleTower.connecting f.toNatTrans g.toNatTrans (f.toNatTrans_app_injective hf)
@@ -676,8 +699,9 @@ theorem limOneComparison_comp_connecting :
         C.limComparison.toAddMonoidHom :=
   AddMonoidHom.ext (limOneComparison_connecting f g hf hfg hg)
 
-/-- **The connecting map of the six-term sequence.** If `b` lifts the compatible family `c` of
-`C` and `f(a) = δ(b)`, then `c` is sent to the class of `a` in `lim¹ A`. -/
+/-- *The connecting map of the six-term sequence.* If {lean}`b` lifts the compatible family
+{lean}`c` of {lean}`C` and $`f(a) = \delta(b)`, then {lean}`c` is sent to the class of {lean}`a` in
+$`\lim^1 A`. -/
 theorem connecting_apply (c : C.lim) (b : ∀ n, B.obj n) (hb : g.onProduct b = c)
     (a : ∀ n, A.obj n) (ha : f.onProduct a = B.shift b) :
     connecting f g hf hfg hg c = QuotientAddGroup.mk a :=
@@ -687,13 +711,13 @@ theorem connecting_apply (c : C.lim) (b : ∀ n, B.obj n) (hb : g.onProduct b = 
     · rw [productMap_toNatTrans_productEquiv, hb, coe_limComparison_apply]
     · rw [productMap_toNatTrans_productEquiv, ha, shift_productEquiv]
 
-/-- Exactness of `lim B → lim C → lim¹ A`. -/
+/-- Exactness of $`\lim B \to \lim C \to \lim^1 A`. -/
 theorem exact_limMap_connecting : Function.Exact g.limMap (connecting f g hf hfg hg) :=
   (Function.Exact.iff_of_ladder_addEquiv B.limComparison C.limComparison A.limOneComparison
     (limComparison_comp_limMap g).symm (limOneComparison_comp_connecting f g hf hfg hg).symm).1
     (ModuleTower.exact_limMap_connecting _ _ _ _ _)
 
-/-- Exactness of `lim C → lim¹ A → lim¹ B`. -/
+/-- Exactness of $`\lim C \to \lim^1 A \to \lim^1 B`. -/
 theorem exact_connecting_limOneMap : Function.Exact (connecting f g hf hfg hg) f.limOneMap :=
   (Function.Exact.iff_of_ladder_addEquiv C.limComparison A.limOneComparison B.limOneComparison
     (limOneComparison_comp_connecting f g hf hfg hg).symm
@@ -704,10 +728,11 @@ end Exact
 
 end Tower
 
-/-! ### The multiplication-by-`p` tower -/
+/-! ### The multiplication-by-$`p` tower -/
 
-/-- The tower `ℤ ← ℤ ← ℤ ← ⋯` whose transitions are multiplication by an integer `p`. It is
-reducible, so that its terms are seen to be `ℤ`. -/
+/-- The tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` whose
+transitions are multiplication by an integer {lean}`p`. It is reducible, so that its terms are seen
+to be $`\mathbb{Z}`. -/
 abbrev mulTower (p : ℤ) : Tower.{0} where
   obj _ := ℤ
   map _ := AddMonoidHom.mulRight p
@@ -716,8 +741,8 @@ abbrev mulTower (p : ℤ) : Tower.{0} where
 theorem mulTower_map_apply (p : ℤ) (n : ℕ) (x : ℤ) : (mulTower p).map n x = x * p :=
   (rfl)
 
-/-- The multiplication-by-`p` tower of abelian groups is isomorphic to the tower of `ℤ`-modules
-`ModuleTower.multiplicationTower p`, by the identity in each degree. -/
+/-- The multiplication-by-{lean}`p` tower of abelian groups is isomorphic to the tower of
+$`\mathbb{Z}`-modules {lean}`ModuleTower.multiplicationTower p`, by the identity in each degree. -/
 def mulTowerIso (p : ℤ) : (mulTower p).toModuleFunctor ≅ ModuleTower.multiplicationTower p :=
   -- both towers have the terms `ℤ` and the transitions `x ↦ x * p`, so the identity commutes
   -- with the transitions in either direction
@@ -732,15 +757,15 @@ def mulTowerIso (p : ℤ) : (mulTower p).toModuleFunctor ≅ ModuleTower.multipl
     inv := NatTrans.ofOpSequence (fun _ ↦ 𝟙 _) fun n ↦
       ModuleCat.hom_ext <| LinearMap.ext fun x ↦ (key n x).symm }
 
-/-- The components of `mulTowerIso p` are the identity of `ℤ`. -/
+/-- The components of {lean}`mulTowerIso p` are the identity of $`\mathbb{Z}`. -/
 @[simp]
 theorem mulTowerIso_hom_app_apply (p : ℤ) (n : ℕ) (x : ℤ) :
     ((mulTowerIso p).hom.app (op n)).hom x = x :=
   -- the components of `NatTrans.ofOpSequence` are the given identities
   (rfl)
 
-/-- The multiplication-by-`p` tower has vanishing limit for every integer `p` that is not a
-unit. -/
+/-- The multiplication-by-{lean}`p` tower has vanishing limit for every integer {lean}`p` that is
+not a unit. -/
 theorem lim_mulTower_eq_bot {p : ℤ} (hp : ¬IsUnit p) : (mulTower p).lim = ⊥ := by
   have : Subsingleton (ModuleTower.multiplicationTower p).lim := by
     rw [ModuleTower.lim_multiplicationTower_eq_bot hp]
@@ -752,15 +777,16 @@ theorem lim_mulTower_eq_bot {p : ℤ} (hp : ¬IsUnit p) : (mulTower p).lim = ⊥
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **`lim¹` of the multiplication-by-`p` tower is `ℤ_[p] ⧸ ℤ`**, the isomorphism being induced
-by the `p`-adic summation map `(aₙ) ↦ ∑ₙ pⁿ aₙ` (`limOneMulTowerEquiv_mk`). -/
+/-- *$`\lim^1` of the multiplication-by-{lean}`p` tower is $`\mathbb{Z}_p / \mathbb{Z}`*, the
+isomorphism being induced by the {lean}`p`-adic summation map $`(a_n) \mapsto \sum_n p^n a_n`
+({forward}`limOneMulTowerEquiv_mk`). -/
 def limOneMulTowerEquiv : (mulTower p).limOne ≃+ ℤ_[p] ⧸ (Int.castAddHom ℤ_[p]).range :=
   (mulTower p).limOneComparison.trans <|
     (ModuleTower.limOneEquivOfIso (mulTowerIso p)).toAddEquiv.trans
       (ModuleTower.limOneMultiplicationTowerEquiv p)
 
-/-- `limOneMulTowerEquiv` sends the class in `lim¹` of a family `(aₙ)` to the class in
-`ℤ_[p] ⧸ ℤ` of the convergent sum `∑ₙ pⁿ aₙ`. -/
+/-- {name}`limOneMulTowerEquiv` sends the class in $`\lim^1` of a family $`(a_n)` to the class in
+$`\mathbb{Z}_p / \mathbb{Z}` of the convergent sum $`\sum_n p^n a_n`. -/
 @[simp]
 theorem limOneMulTowerEquiv_mk (a : ℕ → ℤ) :
     limOneMulTowerEquiv p (QuotientAddGroup.mk a) =
@@ -768,12 +794,12 @@ theorem limOneMulTowerEquiv_mk (a : ℕ → ℤ) :
   simp [limOneMulTowerEquiv, ModuleTower.padicSum_apply,
     ModuleTower.multiplicationTowerProductEquiv_apply, ModuleTower.productMap_apply]
 
-/-- `lim¹` of the multiplication-by-`p` tower is nonzero. -/
+/-- $`\lim^1` of the multiplication-by-{lean}`p` tower is nonzero. -/
 instance nontrivial_limOne_mulTower : Nontrivial (mulTower p).limOne :=
   have := (ModuleTower.limOneMultiplicationTowerEquiv p).injective.nontrivial
   (limOneMulTowerEquiv p).symm.injective.nontrivial
 
-/-- **The multiplication-by-`p` tower is not Mittag-Leffler**, since its `lim¹` does not
+/-- *The multiplication-by-{lean}`p` tower is not Mittag-Leffler*, since its $`\lim^1` does not
 vanish. -/
 theorem not_isMittagLeffler_mulTower : ¬(mulTower p).IsMittagLeffler := fun h ↦
   not_subsingleton _ ((mulTower p).subsingleton_limOne_of_isMittagLeffler h)

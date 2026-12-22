@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stalk comparison for internal Hom
@@ -18,14 +21,17 @@ between the two stalks, naturally in both sheaves. No finiteness hypothesis is i
 source, and the comparison is not asserted to be invertible.
 
 The construction uses Mathlib's module structure on stalks and its filtered-colimit universal
-property, together with the sectionwise description of internal Hom in `InternalHom.Basic`.
+property, together with the sectionwise description of internal Hom in
+{module}`TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Basic`.
 
 ## Main declarations
 
-* `SheafOfModules.ihomStalkComparison`: the comparison as a linear map over the ring stalk;
-* `SheafOfModules.ihomStalkComparison_germ_apply`: evaluation on representatives in a neighborhood;
-* `SheafOfModules.ihomStalkComparison_naturality` and `SheafOfModules.ihomStalkComparison_pre`:
-  compatibility with morphisms in the target and source.
+* {forward}`SheafOfModules.ihomStalkComparison`: the comparison as a linear map over the ring stalk;
+* {forward}`SheafOfModules.ihomStalkComparison_germ_apply`: evaluation on representatives in a
+  neighborhood;
+* {forward}`SheafOfModules.ihomStalkComparison_naturality` and
+  {forward}`SheafOfModules.ihomStalkComparison_pre`: compatibility with morphisms in the target and
+  source.
 -/
 
 public section

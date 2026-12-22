@@ -9,54 +9,87 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.RingTheory.Ideal.Basic
 public import TauCeti.CategoryTheory.Subfunctor.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projective line functor and its `𝒪(1)` transition cocycle
+# The projective line functor and its $`\mathcal{O}(1)` transition cocycle
 
-Defines the functor `TauCeti.projLine : CommRingCat.{u} ⥤ Type u` sending a commutative ring `B`
-to pairs `(u, v) ∈ B × B` modulo `(1 + u * v) * v' = v * (1 + u' * v')`. This quotient is the
-subpresheaf of `ℙ¹(B)` consisting of unit classes of unimodular rows `(a, b) ∈ B × B` for which
-`a - u * b` is a unit for some `u : B`; it coincides with `ℙ¹(B)` over every local ring (more
-generally, every ring of stable rank 1), and hence agrees with `ℙ¹` Zariski-locally.
+Defines the functor {forward}`TauCeti.projLine` from {name}`CommRingCat` to types of the same
+universe, sending a commutative ring $`B` to pairs $`(u, v) \in B \times B` modulo
+$`(1 + u \cdot v) \cdot v' = v \cdot (1 + u' \cdot v')`. This
+quotient is the subpresheaf of $`\mathbb{P}^1(B)` consisting of unit classes of unimodular rows
+$`(a, b) \in B \times B` for which $`a - u \cdot b` is a unit for some $`u : B`; it coincides with
+$`\mathbb{P}^1(B)` over every local ring (more generally, every ring of stable rank 1), and hence
+agrees with $`\mathbb{P}^1` Zariski-locally.
 
-Each point carries a chosen representative row `unimodularRow q`, whose change under a ring
-homomorphism `f : B ⟶ B'` is governed by a unique transition unit `rowUnit f q : B'ˣ` satisfying
-the 1-cocycle law
-`rowUnit (f ≫ g) q = Units.map g.hom (rowUnit f q) * rowUnit g (projLine.map f q)`.
-The two standard charts `affineChart` (containing every affine point `affinePt x = (1 : x)`) and
-`inftyChart` (containing `(0 : 1)` and `affinePt x` for `IsUnit x`) cover `projLine`
-Zariski-locally, also after whiskering along any ring-valued functor `g : C ⥤ CommRingCat.{u}`.
+Each point carries a chosen representative row
+{forward_lean (ns := TauCeti.projLine)}`unimodularRow q`, whose change under a ring homomorphism
+$`f : B \longrightarrow B'` is governed by a unique transition unit
+{forward_lean (ns := TauCeti.projLine)}`rowUnit f q` of $`B'` satisfying the 1-cocycle law
+{forward_lean (ns := TauCeti.projLine)}`rowUnit (f ≫ g) q = Units.map g.hom (rowUnit f q) * rowUnit g (projLine.map f q)`.
+The two standard charts {forward (full := TauCeti.projLine.affineChart)}`affineChart` (containing
+every affine point $`\operatorname{affinePt}(x) = (1 : x)`) and
+{forward (full := TauCeti.projLine.inftyChart)}`inftyChart` (containing $`(0 : 1)` and
+{forward_lean (ns := TauCeti.projLine)}`affinePt x` for $`x` is a unit) cover
+{forward (full := TauCeti.projLine)}`projLine` Zariski-locally, also after whiskering along any
+ring-valued functor $`g` from a category $`C` to {name}`CommRingCat`.
 
 ## Main definitions and results
 
-* `TauCeti.projLineSetoid`: the equivalence relation on `B × B`, with `projLineSetoid_r`.
-* `TauCeti.projLine`: the functor `CommRingCat.{u} ⥤ Type u`, with `projLine_map_mk`.
-* `TauCeti.projLinePow`: the product functor `(ℙ¹)^ι : CommRingCat.{u} ⥤ Type (max u v)`, with
-  `projLinePow_map_apply`.
-* `TauCeti.projLine.unimodularRow`: chosen row `(1 + u * v, v)` of a point, with
-  `unimodularRow_def`, `exists_sub_mul_unimodularRow_eq_one`, `exists_unit_smul_unimodularRow`,
-  and `eq_and_eq_of_smul_unimodularRow_eq`.
-* `TauCeti.projLine.rowUnit`: the transition unit of `unimodularRow` along `f : B ⟶ B'`, with
-  `unimodularRow_map`, `fst_unimodularRow_map`, `snd_unimodularRow_map`,
-  `eq_rowUnit_of_map_unimodularRow_eq_smul`, `rowUnit_id`, `rowUnit_comp`,
-  `isUnit_unimodularRow_map_fst_iff`, and `isUnit_unimodularRow_map_snd_iff`.
-* `TauCeti.projLine.affinePt`: the affine point `(1 : x)`, with `affinePt_def`, `map_affinePt`,
-  `affinePt_injective`, `affinePt_inj`, `exists_unit_smul_unimodularRow_affinePt`,
-  `affinePt_mem_affineChart`, `mem_affineChart_iff_exists_affinePt`, and
-  `affinePt_mem_inftyChart_iff`.
-* `TauCeti.projLine.affineChart`, `TauCeti.projLine.inftyChart`: the two standard charts of
-  `projLine`, with `mem_affineChart_iff`, `mem_inftyChart_iff`, and
-  `exists_notMem_mem_whiskerLeft_affineChart_sup_inftyChart`.
+* {forward}`TauCeti.projLineSetoid`: the equivalence relation on $`B \times B`, with
+  {forward (full := TauCeti.projLineSetoid_r)}`projLineSetoid_r`.
+* {forward}`TauCeti.projLine`: the functor from {name}`CommRingCat` to types, with
+  {forward (full := TauCeti.projLine_map_mk)}`projLine_map_mk`.
+* {forward}`TauCeti.projLinePow`: the product functor $`(\mathbb{P}^1)^\iota` from
+  {name}`CommRingCat` to types (of universe $`\max(u, v)` for $`\iota` of universe $`v`),
+  with {forward (full := TauCeti.projLinePow_map_apply)}`projLinePow_map_apply`.
+* {forward}`TauCeti.projLine.unimodularRow`: chosen row $`(1 + u \cdot v, v)` of a point, with
+  {forward (full := TauCeti.projLine.unimodularRow_def)}`unimodularRow_def`,
+  {forward (full := TauCeti.projLine.exists_sub_mul_unimodularRow_eq_one)}`exists_sub_mul_unimodularRow_eq_one`,
+  {forward (full := TauCeti.projLine.exists_unit_smul_unimodularRow)}`exists_unit_smul_unimodularRow`,
+  and
+  {forward (full := TauCeti.projLine.eq_and_eq_of_smul_unimodularRow_eq)}`eq_and_eq_of_smul_unimodularRow_eq`.
+* {forward}`TauCeti.projLine.rowUnit`: the transition unit of
+  {forward (full := TauCeti.projLine.unimodularRow)}`unimodularRow` along
+  $`f : B \longrightarrow B'`, with
+  {forward (full := TauCeti.projLine.unimodularRow_map)}`unimodularRow_map`,
+  {forward (full := TauCeti.projLine.fst_unimodularRow_map)}`fst_unimodularRow_map`,
+  {forward (full := TauCeti.projLine.snd_unimodularRow_map)}`snd_unimodularRow_map`,
+  {forward (full := TauCeti.projLine.eq_rowUnit_of_map_unimodularRow_eq_smul)}`eq_rowUnit_of_map_unimodularRow_eq_smul`,
+  {forward (full := TauCeti.projLine.rowUnit_id)}`rowUnit_id`,
+  {forward (full := TauCeti.projLine.rowUnit_comp)}`rowUnit_comp`,
+  {forward (full := TauCeti.projLine.isUnit_unimodularRow_map_fst_iff)}`isUnit_unimodularRow_map_fst_iff`,
+  and
+  {forward (full := TauCeti.projLine.isUnit_unimodularRow_map_snd_iff)}`isUnit_unimodularRow_map_snd_iff`.
+* {forward}`TauCeti.projLine.affinePt`: the affine point $`(1 : x)`, with
+  {forward (full := TauCeti.projLine.affinePt_def)}`affinePt_def`,
+  {forward (full := TauCeti.projLine.map_affinePt)}`map_affinePt`,
+  {forward (full := TauCeti.projLine.affinePt_injective)}`affinePt_injective`,
+  {forward (full := TauCeti.projLine.affinePt_inj)}`affinePt_inj`,
+  {forward (full := TauCeti.projLine.exists_unit_smul_unimodularRow_affinePt)}`exists_unit_smul_unimodularRow_affinePt`,
+  {forward (full := TauCeti.projLine.affinePt_mem_affineChart)}`affinePt_mem_affineChart`,
+  {forward (full := TauCeti.projLine.mem_affineChart_iff_exists_affinePt)}`mem_affineChart_iff_exists_affinePt`,
+  and {forward (full := TauCeti.projLine.affinePt_mem_inftyChart_iff)}`affinePt_mem_inftyChart_iff`.
+* {forward}`TauCeti.projLine.affineChart`, {forward}`TauCeti.projLine.inftyChart`: the two standard
+  charts of {forward (full := TauCeti.projLine)}`projLine`, with
+  {forward (full := TauCeti.projLine.mem_affineChart_iff)}`mem_affineChart_iff`,
+  {forward (full := TauCeti.projLine.mem_inftyChart_iff)}`mem_inftyChart_iff`, and
+  {forward (full := TauCeti.projLine.exists_notMem_mem_whiskerLeft_affineChart_sup_inftyChart)}`exists_notMem_mem_whiskerLeft_affineChart_sup_inftyChart`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean`
-(`New.Variety.projLineSetoid`, `New.Variety.projLine`, `New.Variety.projLine.unimodularRow`,
-`New.Variety.projLine.exists_unit_smul_unimodularRow`,
-`New.Variety.projLine.eq_and_eq_of_smul_unimodularRow_eq`, `New.Variety.projLine.rowUnit`,
-`New.Variety.projLine.unimodularRow_map`, `New.Variety.projLine.affinePt`, and
-`New.Variety.projLine.affineChart`).
+Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+PBC), file grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean (the source's version of
+{forward}`TauCeti.projLineSetoid`, the source's version of {forward}`TauCeti.projLine`, the source's
+version of {forward}`TauCeti.projLine.unimodularRow`, the source's version of
+{forward}`TauCeti.projLine.exists_unit_smul_unimodularRow`, the source's version of
+{forward}`TauCeti.projLine.eq_and_eq_of_smul_unimodularRow_eq`, the source's version of
+{forward}`TauCeti.projLine.rowUnit`, the source's version of
+{forward}`TauCeti.projLine.unimodularRow_map`, the source's version of
+{forward}`TauCeti.projLine.affinePt`, and the source's version of
+{forward}`TauCeti.projLine.affineChart`).
 -/
 
 public section
@@ -67,10 +100,11 @@ universe u v u'
 
 namespace TauCeti
 
-/-- The equivalence relation on `B × B` whose quotient is the subpresheaf of `ℙ¹(B)` consisting of
-unit classes of unimodular rows `(a, b)` with `a - u * b` a unit for some `u : B` (agreeing with
-`ℙ¹(B)` over local rings and rings of stable rank 1). Each pair `(u, v)` represents the row
-`(1 + u * v, v)`, and two pairs are equivalent when their rows have determinant zero. -/
+/-- The equivalence relation on $`B \times B` whose quotient is the subpresheaf of
+$`\mathbb{P}^1(B)` consisting of unit classes of unimodular rows $`(a, b)` with $`a - u \cdot b` a
+unit for some $`u : B` (agreeing with $`\mathbb{P}^1(B)` over local rings and rings of stable rank
+1). Each pair $`(u, v)` represents the row $`(1 + u \cdot v, v)`, and two pairs are equivalent when
+their rows have determinant zero. -/
 def projLineSetoid (B : Type u) [CommRing B] : Setoid (B × B) where
   r x y := (1 + x.fst * x.snd) * y.snd = x.snd * (1 + y.fst * y.snd)
   iseqv :=
@@ -86,8 +120,9 @@ lemma projLineSetoid_r {B : Type u} [CommRing B] (x y : B × B) :
     (projLineSetoid B).r x y ↔ (1 + x.fst * x.snd) * y.snd = x.snd * (1 + y.fst * y.snd) :=
   Iff.rfl
 
-/-- The functor `CommRingCat.{u} ⥤ Type u` sending `B` to `B × B` modulo `projLineSetoid B`
-(the subpresheaf of `ℙ¹(B)` agreeing with `ℙ¹(B)` over local rings and Zariski-locally). -/
+/-- The functor {lean}`CommRingCat.{u} ⥤ Type u` sending $`B` to $`B \times B` modulo
+{name}`projLineSetoid` applied to $`B` (the subpresheaf of $`\mathbb{P}^1(B)` agreeing with
+$`\mathbb{P}^1(B)` over local rings and Zariski-locally). -/
 @[expose] def projLine : CommRingCat.{u} ⥤ Type u where
   obj B := Quotient (projLineSetoid B)
   map {B B'} f := TypeCat.ofHom <| Quotient.map (Prod.map f.hom f.hom) fun x y h ↦ by
@@ -108,8 +143,8 @@ lemma projLine_map_mk {B B' : CommRingCat.{u}} (f : B ⟶ B') (x : B × B) :
       Quotient.mk (projLineSetoid B') (f.hom x.fst, f.hom x.snd) :=
   rfl
 
-/-- The product functor `(ℙ¹)^ι : CommRingCat.{u} ⥤ Type (max u v)` sending a commutative ring
-`B` to `ι → projLine.obj B`. -/
+/-- The product functor $`(\mathbb{P}^1)^\iota`, of type {lean}`CommRingCat.{u} ⥤ Type (max u v)`,
+sending a commutative ring $`B` to {forward_lean}`ι → projLine.obj B`. -/
 @[expose]
 def projLinePow (ι : Type v) : CommRingCat.{u} ⥤ Type (max u v) where
   obj B := ι → projLine.obj B
@@ -125,21 +160,23 @@ namespace projLine
 
 variable {B B' B'' : CommRingCat.{u}}
 
-/-- The chosen unimodular row `(1 + u * v, v)` of a point `q ∈ projLine.obj B`. -/
+/-- The chosen unimodular row $`(1 + u \cdot v, v)` of a point {lean}`(q : projLine.obj B)`. -/
 noncomputable def unimodularRow (q : projLine.obj B) : B × B :=
   (1 + q.out.fst * q.out.snd, q.out.snd)
 
-/-- Characterizing equation for `unimodularRow` in terms of the chosen quotient representative. -/
+/-- Characterizing equation for {name}`unimodularRow` in terms of the chosen quotient
+representative. -/
 lemma unimodularRow_def (q : projLine.obj B) :
     unimodularRow q = (1 + q.out.fst * q.out.snd, q.out.snd) := (rfl)
 
-/-- The chosen row `unimodularRow q` is unimodular: there exists `u : B` such that
-`(unimodularRow q).fst - u * (unimodularRow q).snd = 1`. -/
+/-- The chosen row {lean}`unimodularRow q` is unimodular: there exists $`u : B` such that
+{forward_lean}`(unimodularRow q).fst - u * (unimodularRow q).snd = 1`. -/
 theorem exists_sub_mul_unimodularRow_eq_one (q : projLine.obj B) :
     ∃ u : B, (unimodularRow q).fst - u * (unimodularRow q).snd = 1 :=
   ⟨q.out.fst, by dsimp [unimodularRow]; ring⟩
 
-/-- The row `(1 + u * v, v)` of a pair `x = (u, v)` is a unit multiple of `unimodularRow ⟦x⟧`. -/
+/-- The row $`(1 + u \cdot v, v)` of a pair $`x = (u, v)` is a unit multiple of
+{lean}`unimodularRow ⟦x⟧`. -/
 theorem exists_unit_smul_unimodularRow (x : B × B) :
     ∃ ε : Bˣ, (1 + x.fst * x.snd, x.snd) =
       ε.val • unimodularRow (Quotient.mk (projLineSetoid B) x) := by
@@ -167,13 +204,14 @@ theorem eq_and_eq_of_smul_unimodularRow_eq {q q' : projLine.obj B} {a b : Bˣ}
   obtain rfl : q = q' := Quotient.out_equiv_out.mp hrel
   exact ⟨Units.ext (by linear_combination hfst - q.out.fst * hsnd), rfl⟩
 
-/-- The unique transition unit `ε ∈ B'ˣ` scaling `unimodularRow (projLine.map f q)` to the image
-of `unimodularRow q` under `f : B ⟶ B'`. -/
+/-- The unique transition unit $`\varepsilon \in B'^x` scaling
+{lean}`unimodularRow (projLine.map f q)` to the image of {lean}`unimodularRow q` under
+$`f : B \longrightarrow B'`. -/
 noncomputable def rowUnit (f : B ⟶ B') (q : projLine.obj B) : B'ˣ :=
   (exists_unit_smul_unimodularRow (Prod.map f.hom f.hom q.out)).choose
 
-/-- Mapping `unimodularRow q` along `f` multiplies `unimodularRow (projLine.map f q)` by
-`rowUnit f q`. -/
+/-- Mapping {lean}`unimodularRow q` along {lean}`f` multiplies
+{lean}`unimodularRow (projLine.map f q)` by {lean}`rowUnit f q`. -/
 theorem unimodularRow_map (f : B ⟶ B') (q : projLine.obj B) :
     Prod.map f.hom f.hom (unimodularRow q) =
       (rowUnit f q).val • unimodularRow (projLine.map f q) := by
@@ -189,29 +227,29 @@ theorem unimodularRow_map (f : B ⟶ B') (q : projLine.obj B) :
   rw [← hspec]
   ext <;> simp [unimodularRow]
 
-/-- First coordinate of `unimodularRow_map`. -/
+/-- First coordinate of {name}`unimodularRow_map`. -/
 theorem fst_unimodularRow_map (f : B ⟶ B') (q : projLine.obj B) :
     f.hom (unimodularRow q).fst = (rowUnit f q).val * (unimodularRow (projLine.map f q)).fst := by
   simpa using congrArg Prod.fst (unimodularRow_map f q)
 
-/-- Second coordinate of `unimodularRow_map`. -/
+/-- Second coordinate of {name}`unimodularRow_map`. -/
 theorem snd_unimodularRow_map (f : B ⟶ B') (q : projLine.obj B) :
     f.hom (unimodularRow q).snd = (rowUnit f q).val * (unimodularRow (projLine.map f q)).snd := by
   simpa using congrArg Prod.snd (unimodularRow_map f q)
 
-/-- Uniqueness of the transition unit `rowUnit f q`. -/
+/-- Uniqueness of the transition unit {lean}`rowUnit f q`. -/
 theorem eq_rowUnit_of_map_unimodularRow_eq_smul {f : B ⟶ B'} {q : projLine.obj B} {ε : B'ˣ}
     (h : Prod.map f.hom f.hom (unimodularRow q) = ε.val • unimodularRow (projLine.map f q)) :
     ε = rowUnit f q :=
   (eq_and_eq_of_smul_unimodularRow_eq (h.symm.trans (unimodularRow_map f q))).left
 
-/-- The transition unit along the identity morphism is `1`. -/
+/-- The transition unit along the identity morphism is $`1`. -/
 @[simp]
 theorem rowUnit_id (q : projLine.obj B) : rowUnit (𝟙 B) q = 1 :=
   (eq_rowUnit_of_map_unimodularRow_eq_smul (ε := 1) (by ext <;> simp)).symm
 
-/-- **1-cocycle identity**: the transition unit of a composite morphism `f ≫ g` is the product of
-`g(rowUnit f q)` and `rowUnit g (projLine.map f q)`. -/
+/-- *1-cocycle identity*: the transition unit of a composite morphism $`f \gg g` is the product of
+$`g(\operatorname{rowUnit}(f, q))` and {lean}`rowUnit g (projLine.map f q)`. -/
 theorem rowUnit_comp (f : B ⟶ B') (g : B' ⟶ B'') (q : projLine.obj B) :
     rowUnit (f ≫ g) q = Units.map g.hom (rowUnit f q) * rowUnit g (projLine.map f q) := by
   symm
@@ -226,25 +264,26 @@ theorem rowUnit_comp (f : B ⟶ B') (g : B' ⟶ B'') (q : projLine.obj B) :
   rw [hsmul, unimodularRow_map g]
   simp [mul_smul]
 
-/-- The first coordinate of `unimodularRow (projLine.map f q)` is a unit iff the image of the
-first coordinate of `unimodularRow q` under `f` is a unit. -/
+/-- The first coordinate of {lean}`unimodularRow (projLine.map f q)` is a unit iff the image of the
+first coordinate of {lean}`unimodularRow q` under {lean}`f` is a unit. -/
 @[simp]
 theorem isUnit_unimodularRow_map_fst_iff (f : B ⟶ B') (q : projLine.obj B) :
     IsUnit (unimodularRow (projLine.map f q)).fst ↔ IsUnit (f.hom (unimodularRow q).fst) := by
   rw [fst_unimodularRow_map, (rowUnit f q).isUnit_units_mul]
 
-/-- The second coordinate of `unimodularRow (projLine.map f q)` is a unit iff the image of the
-second coordinate of `unimodularRow q` under `f` is a unit. -/
+/-- The second coordinate of {lean}`unimodularRow (projLine.map f q)` is a unit iff the image of the
+second coordinate of {lean}`unimodularRow q` under {lean}`f` is a unit. -/
 @[simp]
 theorem isUnit_unimodularRow_map_snd_iff (f : B ⟶ B') (q : projLine.obj B) :
     IsUnit (unimodularRow (projLine.map f q)).snd ↔ IsUnit (f.hom (unimodularRow q).snd) := by
   rw [snd_unimodularRow_map, (rowUnit f q).isUnit_units_mul]
 
-/-- The affine point `(1 : x)` of `projLine.obj B`, represented by `(0, x)`. -/
+/-- The affine point $`(1 : x)` of {lean}`projLine.obj B`, represented by $`(0, x)`. -/
 def affinePt (x : B) : projLine.obj B :=
   Quotient.mk (projLineSetoid B) (0, x)
 
-/-- Characterizing equation for `affinePt` in terms of its quotient representative `(0, x)`. -/
+/-- Characterizing equation for {name}`affinePt` in terms of its quotient representative $`(0, x)`.
+-/
 lemma affinePt_def (x : B) : affinePt x = Quotient.mk (projLineSetoid B) (0, x) := by
   rfl
 
@@ -264,15 +303,16 @@ theorem affinePt_injective : Function.Injective (affinePt (B := B)) := by
 theorem affinePt_inj {x y : B} : affinePt x = affinePt y ↔ x = y :=
   affinePt_injective.eq_iff
 
-/-- The standard affine chart of `projLine`, consisting of points whose chosen unimodular row has
-a unit first coordinate. It contains every affine point `affinePt x = (1 : x)`. -/
+/-- The standard affine chart of {name}`projLine`, consisting of points whose chosen unimodular row
+has a unit first coordinate. It contains every affine point $`\operatorname{affinePt}(x) = (1 : x)`.
+-/
 def affineChart : Subfunctor projLine.{u} where
   obj _ := {q | IsUnit (unimodularRow q).fst}
   map f _ hq := (isUnit_unimodularRow_map_fst_iff f _).mpr (hq.map f.hom)
 
-/-- The chart at infinity of `projLine`, consisting of points whose chosen unimodular row has a
-unit second coordinate. It contains `(0 : 1)` and contains `affinePt x = (1 : x)` exactly when
-`IsUnit x`. -/
+/-- The chart at infinity of {name}`projLine`, consisting of points whose chosen unimodular row has
+a unit second coordinate. It contains $`(0 : 1)` and contains
+$`\operatorname{affinePt}(x) = (1 : x)` exactly when $`x` is a unit. -/
 def inftyChart : Subfunctor projLine.{u} where
   obj _ := {q | IsUnit (unimodularRow q).snd}
   map f _ hq := (isUnit_unimodularRow_map_snd_iff f _).mpr (hq.map f.hom)
@@ -287,12 +327,12 @@ lemma mem_inftyChart_iff (q : projLine.obj B) :
     q ∈ inftyChart.obj B ↔ IsUnit (unimodularRow q).snd :=
   Iff.rfl
 
-/-- The row `(1, x)` is a unit multiple of `unimodularRow (affinePt x)`. -/
+/-- The row $`(1, x)` is a unit multiple of {lean}`unimodularRow (affinePt x)`. -/
 theorem exists_unit_smul_unimodularRow_affinePt (x : B) :
     ∃ ε : Bˣ, (1, x) = ε.val • unimodularRow (affinePt x) := by
   simpa [affinePt] using exists_unit_smul_unimodularRow (B := B) (0, x)
 
-/-- Every affine point `affinePt x = (1 : x)` lies in `affineChart`. -/
+/-- Every affine point {lean}`affinePt x` $`= (1 : x)` lies in {name}`affineChart`. -/
 theorem affinePt_mem_affineChart (x : B) : affinePt x ∈ affineChart.obj B := by
   obtain ⟨ε, hε⟩ := exists_unit_smul_unimodularRow_affinePt x
   have hfst : (1 : B) = ε.val * (unimodularRow (affinePt x)).fst := by
@@ -300,8 +340,8 @@ theorem affinePt_mem_affineChart (x : B) : affinePt x ∈ affineChart.obj B := b
   rw [mem_affineChart_iff, ← ε.isUnit_units_mul, ← hfst]
   exact isUnit_one
 
-/-- A point of `projLine.obj B` lies in `affineChart.obj B` if and only if it is `affinePt x` for
-some `x : B`. -/
+/-- A point of {lean}`projLine.obj B` lies in {lean}`affineChart.obj B` if and only if it is
+{forward_lean}`affinePt x` for some $`x : B`. -/
 theorem mem_affineChart_iff_exists_affinePt (q : projLine.obj B) :
     q ∈ affineChart.obj B ↔ ∃ x : B, affinePt x = q := by
   constructor
@@ -320,17 +360,18 @@ theorem mem_affineChart_iff_exists_affinePt (q : projLine.obj B) :
   · rintro ⟨x, rfl⟩
     exact affinePt_mem_affineChart x
 
-/-- An affine point `affinePt x = (1 : x)` lies in `inftyChart` iff `x` is a unit. -/
+/-- An affine point {lean}`affinePt x` $`= (1 : x)` lies in {name}`inftyChart` iff {lean}`x` is a
+unit. -/
 theorem affinePt_mem_inftyChart_iff (x : B) : affinePt x ∈ inftyChart.obj B ↔ IsUnit x := by
   obtain ⟨ε, hε⟩ := exists_unit_smul_unimodularRow_affinePt x
   have hsnd : x = ε.val * (unimodularRow (affinePt x)).snd := by
     simpa using congrArg Prod.snd hε
   rw [mem_inftyChart_iff, ← ε.isUnit_units_mul, ← hsnd]
 
-/-- For any ring-valued functor `g : C ⥤ CommRingCat.{u}`, any point `q ∈ (g ⋙ projLine).obj A`,
-and any proper ideal `m ≠ ⊤` of `g.obj A`, there is `a ∉ m` such that `q` maps into the whiskered
-two-chart union `(affineChart ⊔ inftyChart).whiskerLeft g` along every morphism making `a` a
-unit. -/
+/-- For any ring-valued functor {lean}`g : C ⥤ CommRingCat.{u}`, any point
+{lean}`(q : (g ⋙ projLine).obj A)`, and any proper ideal $`m \ne \top` of {lean}`g.obj A`, there is
+$`a \notin m` such that {lean}`q` maps into the whiskered two-chart union
+{lean}`(affineChart ⊔ inftyChart).whiskerLeft g` along every morphism making $`a` a unit. -/
 theorem exists_notMem_mem_whiskerLeft_affineChart_sup_inftyChart
     {C : Type u'} [Category.{v} C] (g : C ⥤ CommRingCat.{u})
     (A : C) (q : (g ⋙ projLine.{u}).obj A) (m : Ideal (g.obj A)) (hm : m ≠ ⊤) :

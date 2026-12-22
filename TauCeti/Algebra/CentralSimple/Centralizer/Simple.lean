@@ -9,12 +9,14 @@ public import TauCeti.Algebra.CentralSimple.Centralizer.Basic
 public import TauCeti.Algebra.Subalgebra.Center.Basic
 public import TauCeti.Algebra.Subalgebra.Centralizer
 
+set_option doc.verso true
+
 /-!
 # Centralizers of simple subalgebras
 
-A simple subalgebra `B` of a finite-dimensional central simple algebra `A` is its own
-double centralizer, even when `B` is not central over the base field. Its centralizer is simple,
-and the centers of `B` and its centralizer have the same image in `A`.
+A simple subalgebra $`B` of a finite-dimensional central simple algebra $`A` is its own
+double centralizer, even when $`B` is not central over the base field. Its centralizer is simple,
+and the centers of $`B` and its centralizer have the same image in $`A`.
 
 In particular, the center of the centralizer of a subfield is that subfield itself. This is
 the center identification needed to regard a centralizer as a central algebra over the subfield
@@ -22,13 +24,13 @@ and enlarge separable subfields using the Jacobson–Noether theorem. No separab
 on the subfield is needed for the centralizer statements here.
 
 The simplicity and dimension count reuse the bimodule identification
-`TauCeti.centralizerAlgEquivEnd` and the tensor-product simplicity theorem with the central
+{name}`TauCeti.centralizerAlgEquivEnd` and the tensor-product simplicity theorem with the central
 factor on the right. Applying the dimension count twice proves the double-centralizer equality.
 
 ## References
 
-R. S. Pierce, *Associative Algebras*, Chapter 12; P. Gille and T. Szamuely,
-*Central Simple Algebras and Galois Cohomology*, Section 2.2.
+R. S. Pierce, _Associative Algebras_, Chapter 12; P. Gille and T. Szamuely,
+_Central Simple Algebras and Galois Cohomology_, Section 2.2.
 -/
 
 public section

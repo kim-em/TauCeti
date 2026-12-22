@@ -15,37 +15,44 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Centralizer
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of two central algebras is central
 
-Mathlib's `Mathlib/Algebra/Central/TensorProduct.lean` has the two *converse* statements
-(`Algebra.IsCentral.left_of_tensor` and `Algebra.IsCentral.right_of_tensor`, with their field
-versions), but not the forward one. This file supplies it, together with the elementwise
+Mathlib's {module -checked}`Mathlib.Algebra.Central.TensorProduct` has the two _converse_ statements
+({name (scope := "Mathlib.Algebra.Central.TensorProduct")}`Algebra.IsCentral.left_of_tensor` and
+{name (scope := "Mathlib.Algebra.Central.TensorProduct")}`Algebra.IsCentral.right_of_tensor`, with
+their field versions), but not the forward one. This file supplies it, together with the elementwise
 centralizer computation it rests on.
 
 ## Main results
 
-* `Algebra.TensorProduct.forall_commute_tmul_one_iff`: for `A` central over `K` and `B` free, the
-  centralizer of `A ⊗ 1` in `A ⊗[K] B` is exactly `1 ⊗ B`. This is Mathlib's
-  `Subalgebra.centralizer_coe_range_includeLeft_eq_center_tensorProduct` specialized to
-  `Z(A) = K` and phrased elementwise.
-* `Algebra.IsCentral.tensorProduct`: over a commutative semiring `K`, `A ⊗[K] B` is central when
-  both factors are, `B` is free and `algebraMap K A` is injective.
-* `Algebra.IsCentral.tensorProduct_of_field`: the instance over a field, with no further
+* {forward}`Algebra.TensorProduct.forall_commute_tmul_one_iff`: for $`A` central over $`K` and $`B`
+  free, the centralizer of $`A \otimes 1` in $`A \otimes_{K} B` is exactly $`1 \otimes B`. This is
+  Mathlib's {name}`Subalgebra.centralizer_coe_range_includeLeft_eq_center_tensorProduct` specialized
+  to $`Z(A) = K` and phrased elementwise.
+* {forward}`Algebra.IsCentral.tensorProduct`: over a commutative semiring $`K`, $`A \otimes_{K} B`
+  is central when both factors are, $`B` is free and {name}`algebraMap` from $`K` to $`A` is
+  injective.
+* {forward}`Algebra.IsCentral.tensorProduct_of_field`: the instance over a field, with no further
   hypotheses.
 
-The companion simplicity statement, `IsSimpleRing.tensorProduct`, is in
-`TauCeti/Algebra/CentralSimple/TensorProduct.lean`; together the two say that central simple
-`K`-algebras are closed under `⊗[K]`. That closure is what lets the tensor product descend to a
-multiplication on Brauer classes. Note that the centrality proved here is centrality over the base
-`K`: for a scalar extension `L ⊗[K] A` along a field extension `L / K` the statement wanted is
-centrality over `L`, which is a different statement, proved as
-`Algebra.IsCentral.baseChange` in `TauCeti/Algebra/Central/BaseChange.lean`.
+The companion simplicity statement,
+{name (scope := "TauCeti.Algebra.CentralSimple.TensorProduct")}`IsSimpleRing.tensorProduct`, is in
+{module -checked}`TauCeti.Algebra.CentralSimple.TensorProduct`; together the two say that central
+simple $`K`-algebras are closed under $`\otimes_{K}`. That closure is what lets the tensor product
+descend to a multiplication on Brauer classes. Note that the centrality proved here is centrality
+over the base $`K`: for a scalar extension $`L \otimes_{K} A` along a field extension $`L / K` the
+statement wanted is centrality over $`L`, which is a different statement, proved as
+{name (scope := "TauCeti.Algebra.Central.BaseChange")}`Algebra.IsCentral.baseChange` in
+{module -checked}`TauCeti.Algebra.Central.BaseChange`.
 
 ## References
 
-See R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12, and P. Gille, T. Szamuely, *Central
+See R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12, and P. Gille, T. Szamuely, *Central
 Simple Algebras and Galois Cohomology*, Chapter 2.
 -/
 
@@ -57,14 +64,14 @@ namespace Algebra.TensorProduct
 
 variable {K A B : Type*} [CommSemiring K] [Semiring A] [Semiring B] [Algebra K A] [Algebra K B]
 
-/-- **The centralizer of `A ⊗ 1` in `A ⊗[K] B` is `1 ⊗ B`**, for `A` a central `K`-algebra and `B`
-free: an element of `A ⊗[K] B` commutes with every `a ⊗ₜ 1` exactly when it is of the form
-`1 ⊗ₜ b`.
+/-- *The centralizer of $`A \otimes 1` in $`A \otimes_{K} B` is $`1 \otimes B`*, for {lean}`A` a
+central {lean}`K`-algebra and {lean}`B` free: an element of $`A \otimes_{K} B` commutes with every
+$`a \otimes 1` exactly when it is of the form $`1 \otimes b`.
 
-This is Mathlib's `Subalgebra.centralizer_coe_range_includeLeft_eq_center_tensorProduct`, which
-computes that centralizer as `Z(A) ⊗ B`, specialized to `Z(A) = K` and repackaged as a statement
-about elements. Centrality of `A` is what shrinks the centralizer to `1 ⊗ B`; without it `Z(A) ⊗ B`
-can be strictly larger. -/
+This is Mathlib's {name}`Subalgebra.centralizer_coe_range_includeLeft_eq_center_tensorProduct`,
+which computes that centralizer as $`Z(A) \otimes B`, specialized to $`Z(A) = K` and repackaged as a
+statement about elements. Centrality of {lean}`A` is what shrinks the centralizer to $`1 \otimes B`;
+without it $`Z(A) \otimes B` can be strictly larger. -/
 theorem forall_commute_tmul_one_iff [Module.Free K B] [Algebra.IsCentral K A] {x : A ⊗[K] B} :
     (∀ a : A, Commute (a ⊗ₜ[K] (1 : B)) x) ↔ ∃ b : B, x = 1 ⊗ₜ[K] b := by
   refine ⟨fun h => ?_, ?_⟩
@@ -95,10 +102,12 @@ namespace Algebra.IsCentral
 
 variable (K A B : Type*)
 
-/-- **The tensor product of two central `K`-algebras is central**, over a commutative semiring `K`,
-for `B` free over `K` and `algebraMap K A` injective. Mathlib has the two converses
-(`Algebra.IsCentral.left_of_tensor` and `Algebra.IsCentral.right_of_tensor`); this is the forward
-implication. -/
+/-- *The tensor product of two central {lean}`K`-algebras is central*, over a commutative semiring
+{lean}`K`, for {lean}`B` free over {lean}`K` and {lean}`algebraMap K A` injective. Mathlib has the
+two converses
+({name (scope := "Mathlib.Algebra.Central.TensorProduct")}`Algebra.IsCentral.left_of_tensor` and
+{name (scope := "Mathlib.Algebra.Central.TensorProduct")}`Algebra.IsCentral.right_of_tensor`); this
+is the forward implication. -/
 theorem tensorProduct [CommSemiring K] [Semiring A] [Semiring B] [Algebra K A] [Algebra K B]
     [Module.Free K B] (inj : Function.Injective (algebraMap K A)) [IsCentral K A]
     [IsCentral K B] : IsCentral K (A ⊗[K] B) where
@@ -110,9 +119,12 @@ theorem tensorProduct [CommSemiring K] [Semiring A] [Semiring B] [Algebra K A] [
     exact Algebra.mem_bot.mpr
       ⟨k, by simp [Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def]⟩
 
-/-- **The tensor product of two central algebras over a field `K` is central.** Mathlib has the two
-converses (`Algebra.IsCentral.left_of_tensor_of_field` and
-`Algebra.IsCentral.right_of_tensor_of_field`); this is the forward implication. -/
+/-- *The tensor product of two central algebras over a field {lean}`K` is central.* Mathlib has the
+two converses
+({name (scope := "Mathlib.Algebra.Central.TensorProduct")}`Algebra.IsCentral.left_of_tensor_of_field`
+and
+{name (scope := "Mathlib.Algebra.Central.TensorProduct")}`Algebra.IsCentral.right_of_tensor_of_field`);
+this is the forward implication. -/
 instance tensorProduct_of_field [Field K] [Ring A] [Ring B] [Algebra K A] [Algebra K B]
     [IsCentral K A] [IsCentral K B] : IsCentral K (A ⊗[K] B) := by
   rcases subsingleton_or_nontrivial A with _ | _

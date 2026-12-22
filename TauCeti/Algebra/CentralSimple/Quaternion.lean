@@ -29,55 +29,68 @@ public import Mathlib.LinearAlgebra.Complex.Module
 -- `TauCeti.Quaternion.complexTensorAlgEquivMatrix`.
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Algebra.CentralSimple.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the real quaternions
 
-The real quaternions `ℍ[ℝ]` are a central division algebra of dimension `4` over `ℝ`, hence a
-central simple `ℝ`-algebra of degree `2`. They are not a matrix algebra over `ℝ`, but they become
-one in two ways: after tensoring with their opposite, or with themselves, over `ℝ`, and after
-extending scalars to `ℂ`.
+The real quaternions $`\mathbb{H}[\mathbb{R}]` are a central division algebra of dimension $`4` over
+$`\mathbb{R}`, hence a central simple $`\mathbb{R}`-algebra of degree $`2`. They are not a matrix
+algebra over $`\mathbb{R}`, but they become one in two ways: after tensoring with their opposite, or
+with themselves, over $`\mathbb{R}`, and after extending scalars to $`\mathbb{C}`.
 
 For the first, this file runs the opposite isomorphism of
-`TauCeti/Algebra/CentralSimple/Opposite.lean` on `ℍ[ℝ]`, in the two forms
+{module}`TauCeti.Algebra.CentralSimple.Opposite` on $`\mathbb{H}[\mathbb{R}]`, in the two forms
 
-`ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]ᵐᵒᵖ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`  and
-`ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`.
+$`\mathbb{H}[\mathbb{R}] \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}]^{\mathrm{op}} \simeq_{\mathbb{R}\text{-alg}} M_4(\mathbb{R})`
+and
+$`\mathbb{H}[\mathbb{R}] \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}] \simeq_{\mathbb{R}\text{-alg}} M_4(\mathbb{R})`.
 
 The tensor-square form follows from the opposite form because quaternion conjugation is an
-`ℝ`-algebra isomorphism `ℍ[ℝ] ≃ₐ[ℝ] ℍ[ℝ]ᵐᵒᵖ` (Mathlib's `Quaternion.starAe`): the quaternions are
-their own opposite.
+$`\mathbb{R}`-algebra isomorphism
+$`\mathbb{H}[\mathbb{R}] \simeq_{\mathbb{R}\text{-alg}} \mathbb{H}[\mathbb{R}]^{\mathrm{op}}`
+(Mathlib's {name}`Quaternion.starAe`): the quaternions are their own opposite.
 
-For the second, `ℂ` is algebraically closed, so it splits `ℍ[ℝ]` already at its degree:
-`ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ`. That is, the complexification of the quaternions is
-the full matrix algebra `M₂(ℂ)`.
+For the second, $`\mathbb{C}` is algebraically closed, so it splits $`\mathbb{H}[\mathbb{R}]`
+already at its degree:
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}] \simeq_{\mathbb{C}\text{-alg}} M_2(\mathbb{C})`.
+That is, the complexification of the quaternions is the full matrix algebra $`M_2(\mathbb{C})`.
 
-Nothing below is a statement about `BrauerGroup ℝ`: the main results are algebra isomorphisms, and
-the two examples closing the file are a degree computation and a nonexistence statement.
-Informally, the tensor-square isomorphisms exhibit the Brauer class of `ℍ[ℝ]` as **self-inverse**;
-that the class is moreover not the identity, so that its order is exactly `2`, is
-`TauCeti.Quaternion.orderOf_mk_eq_two` in `TauCeti/Algebra/BrauerGroup/Quaternion.lean`. Saying that
-`BrauerGroup ℝ ≃ ℤ/2` is a further and independent matter, needing the classification of real
-division algebras to know the class generates; that is
-`TauCeti.BrauerGroup.mulEquivZModTwo` in `TauCeti/Algebra/BrauerGroup/RealClosed.lean`.
+Nothing below is a statement about the Brauer group
+{name (scope := "Mathlib.Algebra.BrauerGroup.Defs")}`BrauerGroup` of $`\mathbb{R}`: the main results
+are algebra isomorphisms, and the two examples closing the file are a degree computation and a
+nonexistence statement.
+Informally, the tensor-square isomorphisms exhibit the Brauer class of $`\mathbb{H}[\mathbb{R}]` as
+*self-inverse*; that the class is moreover not the identity, so that its order is exactly $`2`, is
+{name (scope := "TauCeti.Algebra.BrauerGroup.Quaternion")}`TauCeti.Quaternion.orderOf_mk_eq_two` in
+{module -checked}`TauCeti.Algebra.BrauerGroup.Quaternion`. Saying that
+$`\operatorname{BrauerGroup}(\mathbb{R}) \simeq \mathbb{Z}/2` is a further and independent matter,
+needing the classification of real division algebras to know the class generates; that is
+{name (scope := "TauCeti.Algebra.BrauerGroup.RealClosed")}`TauCeti.BrauerGroup.mulEquivZModTwo` in
+{module -checked}`TauCeti.Algebra.BrauerGroup.RealClosed`.
 
-The matrix size is `4` and not `2`: it is the **dimension** `Module.finrank ℝ ℍ[ℝ] = 4` of the
-algebra, not its degree `TauCeti.Algebra.deg ℝ ℍ[ℝ] = 2`. Squaring the degree is exactly what taking
-the tensor product with the opposite algebra does, and the degree example at the end of the file
-checks it.
+The matrix size is $`4` and not $`2`: it is the *dimension*
+{lean}`Module.finrank ℝ (Quaternion ℝ) = 4` of the algebra, not its degree
+{lean}`TauCeti.Algebra.deg ℝ (Quaternion ℝ) = 2`. Squaring the degree is exactly what taking the
+tensor product with the opposite algebra does, and the degree example at the end of the file checks
+it.
 
 ## Main results
 
-* `TauCeti.Quaternion.tensorOpAlgEquivMatrix`:
-  `ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]ᵐᵒᵖ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`.
-* `TauCeti.Quaternion.tensorSelfAlgEquivMatrix`: `ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`,
-  the splitting of the tensor square.
-* `TauCeti.Quaternion.complexTensorAlgEquivMatrix`:
-  `ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ`, the splitting of `ℍ[ℝ]` by `ℂ` at its degree.
+* {forward}`TauCeti.Quaternion.tensorOpAlgEquivMatrix`:
+  {lean}`TensorProduct ℝ (Quaternion ℝ) (Quaternion ℝ)ᵐᵒᵖ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`.
+* {forward}`TauCeti.Quaternion.tensorSelfAlgEquivMatrix`:
+  {lean}`TensorProduct ℝ (Quaternion ℝ) (Quaternion ℝ) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`, the
+  splitting of the tensor square.
+* {forward}`TauCeti.Quaternion.complexTensorAlgEquivMatrix`:
+  {lean}`TensorProduct ℝ ℂ (Quaternion ℝ) ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ`, the splitting of
+  $`\mathbb{H}[\mathbb{R}]` by $`\mathbb{C}` at its degree.
 
 ## References
 
-* P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, CUP (2006), §1.1 and
+* P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, CUP (2006), §1.1 and
   §2.1.
 -/
 
@@ -89,32 +102,34 @@ namespace TauCeti
 
 namespace Quaternion
 
-/-- **`ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]ᵐᵒᵖ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`**: the opposite isomorphism at the real
-quaternions. `TauCeti.Algebra.tensorOpAlgEquivMatrix` asks for `IsAzumaya ℝ ℍ[ℝ]`, which
-`IsSimpleRing.isAzumaya` supplies and which is not an instance, so it is installed by hand;
-its own three hypotheses are found by instance search -- `Algebra.IsCentral ℝ ℍ[ℝ]` from
-`TauCeti.Quaternion.instIsCentral`, `IsSimpleRing ℍ[ℝ]` because a division ring is simple, and
-`FiniteDimensional ℝ ℍ[ℝ]` -- so beyond it only the dimension `Quaternion.finrank_eq_four` has to be
-supplied. -/
+/-- *{lean}`ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]ᵐᵒᵖ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`*: the opposite isomorphism at the real
+quaternions. {name}`TauCeti.Algebra.tensorOpAlgEquivMatrix` asks for {lean}`IsAzumaya ℝ ℍ[ℝ]`, which
+{name}`IsSimpleRing.isAzumaya` supplies and which is not an instance, so it is installed by hand;
+its own three hypotheses are found by instance search -- {lean}`Algebra.IsCentral ℝ ℍ[ℝ]` from
+{name}`TauCeti.Quaternion.instIsCentral`, {lean}`IsSimpleRing ℍ[ℝ]` because a division ring is
+simple, and {lean}`FiniteDimensional ℝ ℍ[ℝ]` -- so beyond it only the dimension
+{name}`Quaternion.finrank_eq_four` has to be supplied. -/
 noncomputable def tensorOpAlgEquivMatrix :
     ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]ᵐᵒᵖ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ :=
   haveI := IsSimpleRing.isAzumaya ℝ ℍ[ℝ]
   Algebra.tensorOpAlgEquivMatrix ℝ ℍ[ℝ] _root_.Quaternion.finrank_eq_four
 
-/-- **`ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`.** Quaternion conjugation is an `ℝ`-algebra
-isomorphism `ℍ[ℝ] ≃ₐ[ℝ] ℍ[ℝ]ᵐᵒᵖ` (`Quaternion.starAe`), so the tensor square of `ℍ[ℝ]` is its tensor
-product with its own opposite, which `TauCeti.Quaternion.tensorOpAlgEquivMatrix` splits.
+/-- *{lean}`ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`.* Quaternion conjugation is an
+$`\mathbb{R}`-algebra isomorphism {lean}`ℍ[ℝ] ≃ₐ[ℝ] ℍ[ℝ]ᵐᵒᵖ` ({name}`Quaternion.starAe`), so the
+tensor square of $`\mathbb{H}[\mathbb{R}]` is its tensor product with its own opposite, which
+{name}`TauCeti.Quaternion.tensorOpAlgEquivMatrix` splits.
 
-In Brauer-group language this exhibits the class of `ℍ[ℝ]` as its own inverse. Whether that class is
-the identity is a separate question, not settled by this isomorphism; see the module docstring. -/
+In Brauer-group language this exhibits the class of $`\mathbb{H}[\mathbb{R}]` as its own inverse.
+Whether that class is the identity is a separate question, not settled by this isomorphism; see the
+module docstring. -/
 noncomputable def tensorSelfAlgEquivMatrix :
     ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl (A₁ := ℍ[ℝ])) _root_.Quaternion.starAe).trans
     tensorOpAlgEquivMatrix
 
-/-- **`ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ`**: the complex numbers split the real quaternions
-at their degree `2`, so after extending scalars to `ℂ` the quaternions become the full matrix
-algebra `M₂(ℂ)`. -/
+/-- *{lean}`ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ`*: the complex numbers split the real
+quaternions at their degree $`2`, so after extending scalars to $`\mathbb{C}` the quaternions become
+the full matrix algebra $`M_2(\mathbb{C})`. -/
 noncomputable def complexTensorAlgEquivMatrix :
     ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ := by
   have hdeg : Algebra.deg ℝ ℍ[ℝ] = 2 :=

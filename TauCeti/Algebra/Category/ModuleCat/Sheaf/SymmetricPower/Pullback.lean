@@ -9,41 +9,47 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Pullbac
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pushforward.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric-power pullback comparison for sheaves of modules
 
-Let `F : C ⥤ D` be a continuous functor between sites, `S` and `R` sheaves of commutative
-rings, and `φ : S ⟶ F_* R`. This file constructs the canonical natural map
-`Symⁿ (φ_* M) ⟶ φ_* (Symⁿ M)`. It is the sheafification of the sectionwise comparison followed
-by the unit of sheafification of `Symⁿ M`.
+Let $`F : C \longrightarrow D` be a continuous functor between sites, $`S` and $`R` sheaves of
+commutative rings, and $`\varphi : S \longrightarrow F_* R`. This file constructs the canonical
+natural map $`\operatorname{Sym}^n(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym}^n M)`.
+It is the sheafification of the sectionwise comparison followed by the unit of sheafification of
+$`\operatorname{Sym}^n M`.
 
-Its mate under an adjunction `G ⊣ φ_*` is the canonical natural map
-`G (Symⁿ M) ⟶ Symⁿ (G M)`. The adjunction is an explicit argument, so the same construction
-applies both to pullback of sheaves of modules and to pullback of modules on schemes. In degree
-one the comparison is an isomorphism for every such adjunction. In degree zero it is the transpose
-`G S ⟶ R` of the unit map `S ⟶ φ_* R`, which for pullback of sheaves of modules is
-`SheafOfModules.pullbackObjUnitToUnit φ`. The pushforward comparison
-is invertible in every degree when the functor of sites is also cocontinuous and the
-coefficient-ring map is an isomorphism.
+Its mate under an adjunction $`G \dashv \varphi_*` is the canonical natural map
+$`G(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(G(M))`. The adjunction is an
+explicit argument, so the same construction applies both to pullback of sheaves of modules and to
+pullback of modules on schemes. In degree one the comparison is an isomorphism for every such
+adjunction. In degree zero it is the transpose $`G S \longrightarrow R` of the unit map
+$`S \longrightarrow \varphi_* R`, which for pullback of sheaves of modules is
+{name}`SheafOfModules.pullbackObjUnitToUnit` applied to φ. The pushforward comparison is invertible
+in every degree when the functor of sites is also cocontinuous and the coefficient-ring map is an
+isomorphism.
 
-As for exterior powers in `TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Pullback`,
-the pushforward comparison and its degree-one computation are instances of
-`TauCeti.SheafOfModules.sheafifyPushforwardComparison`, applied to the symmetric-power comparison
-of underlying presheaves.
+As for exterior powers in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Pullback`, the pushforward
+comparison and its degree-one computation are instances of
+{name}`TauCeti.SheafOfModules.sheafifyPushforwardComparison`, applied to the symmetric-power
+comparison of underlying presheaves.
 
 ## Main declarations
 
-* `SheafOfModules.pushforwardSymmetricPowerComparison`: the canonical map
-  `Symⁿ (φ_* M) ⟶ φ_* (Symⁿ M)`;
-* `SheafOfModules.pullbackSymmetricPowerComparison`: its mate
-  `G (Symⁿ M) ⟶ Symⁿ (G M)`;
-* `SheafOfModules.pullbackSymmetricPowerComparison_app_val_app_unit`: its value on
+* {forward}`SheafOfModules.pushforwardSymmetricPowerComparison`: the canonical map
+  $`\operatorname{Sym}^n(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym}^n M)`;
+* {forward}`SheafOfModules.pullbackSymmetricPowerComparison`: its mate
+  $`G(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(G(M))`;
+* {forward}`SheafOfModules.pullbackSymmetricPowerComparison_app_val_app_unit`: its value on
   sheafified symmetric tensors in the image of the adjunction unit.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -68,8 +74,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {F : C ⥤ D} [F.IsContinuous J K] {S : Sheaf J CommRingCat.{u}} {R : Sheaf K CommRingCat.{u}}
   (φ : ringCatSheaf S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj (ringCatSheaf R))
 
-/-- The canonical natural map `Symⁿ (φ_* M) ⟶ φ_* (Symⁿ M)`: the sheafification
-`sheafifyPushforwardComparison` of the sectionwise symmetric-power comparison. -/
+/-- The canonical natural map
+$`\operatorname{Sym}^n(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym}^n M)`: the
+sheafification {name}`sheafifyPushforwardComparison` of the sectionwise symmetric-power comparison.
+-/
 def pushforwardSymmetricPowerComparison (n : ℕ) :
     pushforward φ ⋙ symmetricPower S n ⟶ symmetricPower R n ⋙ pushforward φ :=
   sheafifyPushforwardComparison φ (symmetricPowerIso n) (symmetricPower_map n)
@@ -96,9 +104,9 @@ theorem unit_comp_forget_map_pushforwardSymmetricPowerComparison_app (n : ℕ)
           (SheafOfModules.forget _).map (symmetricPowerIso n M).inv) :=
   unit_comp_forget_map_sheafifyPushforwardComparison_app φ _ _ _ _ _ M
 
-/-- On sections over `U`, the pushforward comparison sends the sheafification of a sectionwise
-symmetric tensor `x` of `φ_* M` to the sheafification of the same symmetric tensor of `M` over
-`F U`, with its coefficients mapped along `φ`. -/
+/-- On sections over {lean}`U`, the pushforward comparison sends the sheafification of a sectionwise
+symmetric tensor {lean}`x` of $`\varphi_* M` to the sheafification of the same symmetric tensor of
+{lean}`M` over $`F(U)`, with its coefficients mapped along {lean}`φ`. -/
 theorem pushforwardSymmetricPowerComparison_app_val_app_unit (n : ℕ)
     (M : SheafOfModules.{u} (ringCatSheaf R)) (U : Cᵒᵖ)
     (x : (PresheafOfModulesOfCommRing.obj (R := S.obj)
@@ -132,8 +140,8 @@ theorem pushforwardSymmetricPowerComparison_app_val_app_unit (n : ℕ)
       (commRingCatHom φ) n M.val U x).trans
       (TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleMapₛₗ_apply _ n x).symm
 
-/-- In degree one, the symmetric-power comparison of pushforward is the identity of `φ_* M`,
-read through the identifications `Sym¹ M ≅ M`. -/
+/-- In degree one, the symmetric-power comparison of pushforward is the identity of $`\varphi_* M`,
+read through the identifications $`\operatorname{Sym}^1 M \cong M`. -/
 -- Not `@[simp]`: `symmetricPowerOneIso_hom_app` unfolds the left-hand side.
 @[reassoc]
 theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerOneIso
@@ -150,8 +158,9 @@ theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerOneIso
     (TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerOneIso
       (commRingCatHom φ) M.val).trans (Category.comp_id _).symm).trans (Category.comp_id _)
 
-/-- In degree zero, the symmetric-power comparison of pushforward is the unit map `S ⟶ φ_* R`,
-read through the identifications `Sym⁰ M ≅ R`. -/
+/-- In degree zero, the symmetric-power comparison of pushforward is the unit map
+$`S \longrightarrow \varphi_* R`, read through the identifications
+$`\operatorname{Sym}^0 M \cong R`. -/
 -- Not `@[simp]`: `symmetricPowerZeroIso_hom_app` unfolds the left-hand side.
 @[reassoc]
 theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerZeroIso
@@ -189,8 +198,9 @@ instance isIso_pushforwardSymmetricPowerComparison [F.IsCocontinuous J K] [IsIso
 variable {φ} {G : SheafOfModules.{u} (ringCatSheaf S) ⥤ SheafOfModules.{u} (ringCatSheaf R)}
   (adj : G ⊣ pushforward φ)
 
-/-- The canonical map `G (Symⁿ M) ⟶ Symⁿ (G M)` for a left adjoint `G` of pushforward: the
-mate of `pushforwardSymmetricPowerComparison φ n` under `adj`. -/
+/-- The canonical map $`G(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(G(M))` for a
+left adjoint {lean}`G` of pushforward: the mate of {lean}`pushforwardSymmetricPowerComparison φ n`
+under {lean}`adj`. -/
 def pullbackSymmetricPowerComparison (n : ℕ) :
     symmetricPower S n ⋙ G ⟶ G ⋙ symmetricPower R n :=
   (mateEquiv adj adj).symm (pushforwardSymmetricPowerComparison φ n)
@@ -213,8 +223,8 @@ theorem unit_comp_pushforward_pullbackSymmetricPowerComparison (n : ℕ)
   (unit_mateEquiv_symm adj adj
     (TwoSquare.mk _ _ _ _ (pushforwardSymmetricPowerComparison φ n)) M).symm
 
-/-- On the sheafification of a sectionwise symmetric tensor `x` in the image of the adjunction
-unit, the pullback comparison takes the sheafification of the image of `x` under the map of
+/-- On the sheafification of a sectionwise symmetric tensor {lean}`x` in the image of the adjunction
+unit, the pullback comparison takes the sheafification of the image of {lean}`x` under the map of
 symmetric algebras induced by the unit. -/
 theorem pullbackSymmetricPowerComparison_app_val_app_unit (n : ℕ)
     (M : SheafOfModules.{u} (ringCatSheaf S)) (U : Cᵒᵖ)
@@ -260,8 +270,8 @@ theorem pullbackSymmetricPowerComparison_app_val_app_unit (n : ℕ)
   rw [TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleMapₛₗ_apply, ← RingHom.comp_apply,
     SymmetricAlgebra.mapₛₗ_comp_mapₛₗ] <;> intro <;> rfl
 
-/-- In degree one, the pullback comparison is the identity of `G M`, read through the
-identifications `Sym¹ M ≅ M`. -/
+/-- In degree one, the pullback comparison is the identity of {lean}`G.obj M`, read through the
+identifications $`\operatorname{Sym}^1 M \cong M`. -/
 -- Not `@[simp]`: `symmetricPowerOneIso_hom_app` unfolds the left-hand side.
 @[reassoc]
 theorem pullbackSymmetricPowerComparison_app_comp_symmetricPowerOneIso
@@ -284,9 +294,11 @@ instance isIso_pullbackSymmetricPowerComparison_one :
     (pullbackSymmetricPowerComparison_app_comp_symmetricPowerOneIso adj M)]
   infer_instance
 
-/-- In degree zero, the pullback comparison is the transpose `G S ⟶ R` of the unit map
-`S ⟶ φ_* R`, read through the identifications `Sym⁰ M ≅ S` and `Sym⁰ (G M) ≅ R`. For `G` the
-pullback of sheaves of modules this transpose is `SheafOfModules.pullbackObjUnitToUnit φ`. -/
+/-- In degree zero, the pullback comparison is the transpose $`G S \longrightarrow R` of the unit
+map $`S \longrightarrow \varphi_* R`, read through the identifications
+$`\operatorname{Sym}^0 M \cong S` and $`\operatorname{Sym}^0(G(M)) \cong R`. For {lean}`G` the
+pullback of sheaves of modules this transpose is {name}`SheafOfModules.pullbackObjUnitToUnit`
+applied to φ. -/
 -- Not `@[simp]`: `symmetricPowerZeroIso_hom_app` unfolds the left-hand side.
 @[reassoc]
 theorem pullbackSymmetricPowerComparison_app_comp_symmetricPowerZeroIso
@@ -306,8 +318,8 @@ theorem pullbackSymmetricPowerComparison_app_comp_symmetricPowerZeroIso
   exact ((symmetricPowerZeroIso S).hom.naturality_assoc _ _).trans
     (congrArg (_ ≫ ·) (Category.id_comp _))
 
-/-- The pullback comparison is an isomorphism in degree zero whenever the transpose `G S ⟶ R` of
-the unit map `S ⟶ φ_* R` is. -/
+/-- The pullback comparison is an isomorphism in degree zero whenever the transpose
+$`G S \longrightarrow R` of the unit map $`S \longrightarrow \varphi_* R` is. -/
 theorem isIso_pullbackSymmetricPowerComparison_zero
     (h : IsIso ((adj.homEquiv (unit (ringCatSheaf S)) (unit (ringCatSheaf R))).symm
       (unitToPushforwardObjUnit φ))) :
@@ -319,7 +331,8 @@ theorem isIso_pullbackSymmetricPowerComparison_zero
   exact IsIso.comp_isIso' (IsIso.comp_isIso' inferInstance h) inferInstance
 
 /-- The comparison for pullback of sheaves of modules is an isomorphism in degree zero whenever
-`SheafOfModules.pullbackObjUnitToUnit φ` is, for instance when the functor of sites is final. -/
+{lean}`SheafOfModules.pullbackObjUnitToUnit φ` is, for instance when the functor of sites is final.
+-/
 instance isIso_pullbackSymmetricPowerComparison_zero_of_isIso_pullbackObjUnitToUnit
     [(pushforward.{u} φ).IsRightAdjoint] [h : IsIso (pullbackObjUnitToUnit φ)] :
     IsIso (pullbackSymmetricPowerComparison (pullbackPushforwardAdjunction.{u} φ) 0) :=

@@ -9,37 +9,45 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import TauCeti.Algebra.Colimit.Ring.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise iterate colimits of functors to commutative rings
 
-Let `P : C ⥤ CommRingCat` be a functor, for instance a presheaf of commutative rings, and
-`φ : P ⟶ P` an endomorphism. Taking the iterate colimit `P(U) →φ P(U) →φ ⋯`
-(`RingHom.IterateColimit`) at every object `U` gives the functor `P.iterateColimit φ`, the colimit
-of the sequence `P →φ P →φ ⋯` in the functor category, computed pointwise
-(`CategoryTheory.Functor.isColimitIterateColimitCocone`).
+Let $`P : C \to \mathrm{CommRingCat}` be a functor, for instance a presheaf of commutative rings,
+and $`\varphi : P \longrightarrow P` an endomorphism. Taking the iterate colimit
+$`P(U) \to\varphi P(U) \to\varphi \cdots` ({name}`RingHom.IterateColimit`) at every object $`U`
+gives the functor {forward}`CategoryTheory.Functor.iterateColimit` of $`P` and $`\varphi` (written
+P.iterateColimit φ), the colimit of the sequence $`P \to\varphi P \to\varphi \cdots` in the functor
+category, computed pointwise ({forward}`CategoryTheory.Functor.isColimitIterateColimitCocone`).
 
 For a sheaf of rings on a scheme the pointwise colimit is in general not a sheaf; on affine opens it
-is, which is how the sheaf `W(𝒪_X)[1/F]` of Frobenius-inverted Witt vectors is built from the Witt
-vector Frobenius of the sheaf `WO_X`.
+is, which is how the sheaf $`W(\mathcal{O}_X)[1/F]` of Frobenius-inverted Witt vectors is built from
+the Witt vector Frobenius of the sheaf $`WO_X`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.iterateColimit P φ`: the functor `U ↦ colim (P(U) →φ P(U) →φ ⋯)`.
-* `CategoryTheory.Functor.toIterateColimit P φ n`: the map from the `n`-th stage.
-* `CategoryTheory.Functor.iterateColimitDesc`: the map out of `P.iterateColimit φ` induced by a
-  family of maps out of the stages compatible with `φ`.
-* `CategoryTheory.Functor.iterateColimitCocone P φ`: the cocone over `P →φ P →φ ⋯` formed by the
-  stage maps.
+* {forward}`CategoryTheory.Functor.iterateColimit` of $`P` and $`\varphi`: the functor
+  $`U \mapsto \operatorname{colim}(P(U) \to\varphi P(U) \to\varphi \cdots)`.
+* {forward}`CategoryTheory.Functor.toIterateColimit` of $`P`, $`\varphi` and $`n`: the map from
+  the $`n`-th stage.
+* {forward}`CategoryTheory.Functor.iterateColimitDesc`: the map out of
+  {forward}`CategoryTheory.Functor.iterateColimit` of $`P` and $`\varphi` induced by a family
+  of maps out of the stages compatible with $`\varphi`.
+* {forward}`CategoryTheory.Functor.iterateColimitCocone` of $`P` and $`\varphi`: the cocone over
+  $`P \to\varphi P \to\varphi \cdots` formed by the stage maps.
 
 ## Main results
 
-* `CategoryTheory.Functor.isColimitIterateColimitCocone`: `P.iterateColimit φ` is the colimit of
-  `P →φ P →φ ⋯`.
-* `CategoryTheory.Functor.map_iterate_app`: the maps of `P` intertwine the iterates of the
-  components of `φ`.
-* `RingHom.IterateColimit.eqToHom_mk`: equal endomorphisms of a commutative ring have the same
-  iterate colimit, and the identification is the identity on the stages.
+* {forward}`CategoryTheory.Functor.isColimitIterateColimitCocone`:
+  {forward}`CategoryTheory.Functor.iterateColimit` of $`P` and $`\varphi` (written P.iterateColimit
+  φ) is the colimit of $`P \to\varphi P \to\varphi \cdots`.
+* {forward}`CategoryTheory.Functor.map_iterate_app`: the maps of $`P` intertwine the iterates of the
+  components of $`\varphi`.
+* {forward}`RingHom.IterateColimit.eqToHom_mk`: equal endomorphisms of a commutative ring have the
+  same iterate colimit, and the identification is the identity on the stages.
 -/
 
 public noncomputable section
@@ -52,20 +60,21 @@ namespace CategoryTheory.Functor
 
 variable {C : Type v} [Category.{w} C] (P : C ⥤ CommRingCat.{u}) (φ : P ⟶ P)
 
-/-- The maps of `P` intertwine the components of `φ`. -/
+/-- The maps of {lean}`P` intertwine the components of {lean}`φ`. -/
 theorem semiconj_map_app {U V : C} (i : U ⟶ V) :
     Function.Semiconj (P.map i).hom (φ.app U).hom (φ.app V).hom := fun x ↦
   (NatTrans.naturality_apply φ i x).symm
 
-/-- The maps of `P` intertwine the iterates of the components of `φ`. -/
+/-- The maps of {lean}`P` intertwine the iterates of the components of {lean}`φ`. -/
 theorem map_iterate_app {U V : C} (i : U ⟶ V) (k : ℕ) (x : ToType (P.obj U)) :
     P.map i ((φ.app U).hom^[k] x) = (φ.app V).hom^[k] (P.map i x) :=
   (P.semiconj_map_app φ i).iterate_right k x
 
 -- This is reducible so that the values of `P.iterateColimit φ` are seen to be iterate colimits,
 -- also when elaborating maps out of them.
-/-- The pointwise *iterate colimit* of an endomorphism `φ` of a functor to commutative rings: the
-functor `U ↦ colim (P(U) →φ P(U) →φ ⋯)`, whose maps are induced by those of `P`. -/
+/-- The pointwise _iterate colimit_ of an endomorphism {lean}`φ` of a functor to commutative rings:
+the functor $`U \mapsto \operatorname{colim}(P(U) \to\varphi P(U) \to\varphi \cdots)`, whose maps
+are induced by those of {lean}`P`. -/
 abbrev iterateColimit : C ⥤ CommRingCat.{u} where
   obj U := .of (φ.app U).hom.IterateColimit
   map i := CommRingCat.ofHom
@@ -91,7 +100,8 @@ theorem iterateColimit_map_mk {U V : C} (i : U ⟶ V) (n : ℕ) (x : ToType (P.o
       RingHom.IterateColimit.mk _ n (P.map i x) :=
   RingHom.IterateColimit.map_mk _ _ n x
 
-/-- The map from the `n`-th stage of the sequence `P →φ P →φ ⋯` to its iterate colimit. -/
+/-- The map from the {lean}`n`-th stage of the sequence $`P \to\varphi P \to\varphi \cdots` to its
+iterate colimit. -/
 def toIterateColimit (n : ℕ) : P ⟶ P.iterateColimit φ where
   app U := CommRingCat.ofHom (RingHom.IterateColimit.mk _ n)
   naturality _ _ i := by
@@ -103,8 +113,8 @@ theorem toIterateColimit_app (n : ℕ) (U : C) (x : ToType (P.obj U)) :
     (P.toIterateColimit φ n).app U x = RingHom.IterateColimit.mk _ n x :=
   (rfl)
 
-/-- The stage maps are compatible with `φ`: `φ` followed by the `(n + 1)`-st stage map is the
-`n`-th stage map. -/
+/-- The stage maps are compatible with {lean}`φ`: {lean}`φ` followed by the $`(n + 1)`-st stage map
+is the {lean}`n`-th stage map. -/
 @[reassoc (attr := simp)]
 theorem comp_toIterateColimit_succ (n : ℕ) :
     φ ≫ P.toIterateColimit φ (n + 1) = P.toIterateColimit φ n := by
@@ -113,9 +123,9 @@ theorem comp_toIterateColimit_succ (n : ℕ) :
 
 variable {P φ}
 
-/-- **The universal property of the iterate colimit.** A family of maps `g n : P ⟶ Q` with
-`φ ≫ g (n + 1) = g n` induces a map `P.iterateColimit φ ⟶ Q`, given pointwise by
-`RingHom.IterateColimit.lift`. -/
+/-- *The universal property of the iterate colimit.* A family of maps $`g n : P \longrightarrow Q`
+with $`\varphi \gg g (n + 1) = g n` induces a map {lean}`P.iterateColimit φ ⟶ Q`, given pointwise by
+{name}`RingHom.IterateColimit.lift`. -/
 def iterateColimitDesc {Q : C ⥤ CommRingCat.{u}} (g : ℕ → (P ⟶ Q))
     (hg : ∀ n, φ ≫ g (n + 1) = g n) : P.iterateColimit φ ⟶ Q where
   app U := CommRingCat.ofHom (RingHom.IterateColimit.lift _ (fun n ↦ ((g n).app U).hom)
@@ -135,7 +145,7 @@ theorem toIterateColimit_comp_iterateColimitDesc {Q : C ⥤ CommRingCat.{u}} (g 
   ext U x
   exact RingHom.IterateColimit.lift_mk _ _ n x
 
-/-- Maps out of `P.iterateColimit φ` agree once they agree after every stage map. -/
+/-- Maps out of {lean}`P.iterateColimit φ` agree once they agree after every stage map. -/
 theorem iterateColimit_hom_ext {Q : C ⥤ CommRingCat.{u}} {a b : P.iterateColimit φ ⟶ Q}
     (h : ∀ n, P.toIterateColimit φ n ≫ a = P.toIterateColimit φ n ≫ b) : a = b := by
   ext U : 2
@@ -146,13 +156,15 @@ variable (P φ)
 
 -- The body is exposed: even to state that `ι.app n` is the stage map `P.toIterateColimit φ n`,
 -- the vertex must unfold to `P.iterateColimit φ`, and the `@[simps]` lemmas are proved by `rfl`.
-/-- The cocone over `P →φ P →φ ⋯` with vertex `P.iterateColimit φ`, formed by the stage maps. -/
+/-- The cocone over $`P \to\varphi P \to\varphi \cdots` with vertex {lean}`P.iterateColimit φ`,
+formed by the stage maps. -/
 @[expose, simps]
 def iterateColimitCocone : Cocone (Functor.ofSequence fun _ : ℕ ↦ φ) where
   pt := P.iterateColimit φ
   ι := NatTrans.ofSequence (fun n ↦ P.toIterateColimit φ n) fun n ↦ by simp
 
-/-- **`P.iterateColimit φ` is the colimit of `P →φ P →φ ⋯`** in the functor category. -/
+/-- *{lean}`P.iterateColimit φ` is the colimit of $`P \to\varphi P \to\varphi \cdots`* in the
+functor category. -/
 def isColimitIterateColimitCocone : IsColimit (P.iterateColimitCocone φ) where
   desc c := iterateColimitDesc (fun n ↦ c.ι.app n) fun n ↦ by
     simpa using c.w (homOfLE (Nat.le_add_right n 1))

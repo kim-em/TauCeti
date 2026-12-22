@@ -10,71 +10,84 @@ public import TauCeti.Algebra.Category.PhiNLatticeModule.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Lattice
 import TauCeti.Algebra.Module.Submodule.Bilinear
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tensor product of `(φ, N)`-modules with a lattice
+# The tensor product of $`(\varphi, N)`-modules with a lattice
 
-Let `M` and `M'` be `(φ, N)`-modules with a lattice over `(L, σ)`, with lattices `Λ ⊆ B ⊗[L] M` and
-`Λ' ⊆ B ⊗[L] M'`, where `B` is the fraction ring of `A`. Their tensor product is the finite
-isocrystal `M ⊗[L] M'`, with Frobenius `φ ⊗ φ'`, with the diagonal monodromy
-`N ⊗ 1 + 1 ⊗ N'`, which again satisfies `N φ = c φ N`, and with the lattice `Λ Λ'`: the `A`-span
-of the products `x y` in `B ⊗[L] (M ⊗[L] M')` of `x ∈ Λ` and `y ∈ Λ'`, where the product of
-`b ⊗ m` and `b' ⊗ m'` is `b b' ⊗ (m ⊗ m')`. This lattice is free and full, and the abstract
-tensor product `Λ ⊗[A] Λ'` maps isomorphically onto it. The tensor product of morphisms is the
+Let $`M` and $`M'` be $`(\varphi, N)`-modules with a lattice over $`(L, \sigma)`, with lattices
+$`\Lambda \subseteq B \otimes_{L} M` and $`\Lambda' \subseteq B \otimes_{L} M'`, where $`B` is the
+fraction ring of $`A`. Their tensor product is the finite isocrystal $`M \otimes_{L} M'`, with
+Frobenius $`\varphi \otimes \varphi'`, with the diagonal monodromy $`N \otimes 1 + 1 \otimes N'`,
+which again satisfies $`N \varphi = c \varphi N`, and with the lattice $`\Lambda \Lambda'`: the
+$`A`-span of the products $`x y` in $`B \otimes_{L} (M \otimes_{L} M')` of $`x \in \Lambda` and
+$`y \in \Lambda'`, where the product of $`b \otimes m` and $`b' \otimes m'` is
+$`b b' \otimes (m \otimes m')`. This lattice is free and full, and the abstract tensor product
+$`\Lambda \otimes_{A} \Lambda'` maps isomorphically onto it. The tensor product of morphisms is the
 tensor product of their linear maps.
 
-When `B` is a field, the unit object is the unit isocrystal `L` with zero monodromy and the
-lattice `A (1 ⊗ 1)`. The associator, the unitors and the symmetry of `L`-vector spaces respect the
-lattices, so `(φ, N)`-modules with a lattice form a symmetric monoidal category, and the
-forgetful functor to finite isocrystals is a symmetric monoidal functor.
+When $`B` is a field, the unit object is the unit isocrystal $`L` with zero monodromy and the
+lattice $`A (1 \otimes 1)`. The associator, the unitors and the symmetry of $`L`-vector spaces
+respect the lattices, so $`(\varphi, N)`-modules with a lattice form a symmetric monoidal category,
+and the forgetful functor to finite isocrystals is a symmetric monoidal functor.
 
-For Colmez and Nizioł's filtered `(φ, N)`-modules over `C`, with `A = B_dR⁺` and `B = B_dR`, this
-is the tensor product `(M, Λ) ⊗ (M', Λ')` with diagonal operators and the lattice `Λ ⊗ Λ'`. The
-vector bundle on the Fargues–Fontaine curve glued from `(M, Λ) ⊗ (M', Λ')` should be the tensor
+For Colmez and Nizioł's filtered $`(\varphi, N)`-modules over $`C`, with $`A = B_{\mathrm{dR}}^{+}`
+and $`B = B_{\mathrm{dR}}`, this is the tensor product $`(M, \Lambda) \otimes (M', \Lambda')` with
+diagonal operators and the lattice $`\Lambda \otimes \Lambda'`. The vector bundle on the
+Fargues–Fontaine curve glued from $`(M, \Lambda) \otimes (M', \Lambda')` should be the tensor
 product of the two bundles; that statement needs the curve and is not proved here.
 
 ## Main definitions
 
-* `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the monoidal structure, with tensor product
-  `M ⊗[L] M'` carrying `φ ⊗ φ'`, `N ⊗ 1 + 1 ⊗ N'` and the lattice `Λ Λ'`, and unit the unit
-  isocrystal with lattice `A (1 ⊗ 1)`.
-* The `SymmetricCategory` instance; the braiding is the symmetry `x ⊗ y ↦ y ⊗ x`.
-* `TauCeti.PhiNLatticeModule.latticeTensorObjEquiv`: the isomorphism `Λ ⊗[A] Λ' ≃ Λ Λ'`.
+* {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`: the monoidal structure, with tensor
+  product $`M \otimes_{L} M'` carrying $`\varphi \otimes \varphi'`, $`N \otimes 1 + 1 \otimes N'`
+  and the lattice $`\Lambda \Lambda'`, and unit the unit isocrystal with lattice $`A (1 \otimes 1)`.
+* The {name (full := CategoryTheory.SymmetricCategory)}`SymmetricCategory` instance; the braiding is
+  the symmetry $`x \otimes y \mapsto y \otimes x`.
+* {forward}`TauCeti.PhiNLatticeModule.latticeTensorObjEquiv`: the isomorphism
+  $`\Lambda \otimes_{A} \Lambda' \simeq \Lambda \Lambda'`.
 
 ## Main results
 
-* `TauCeti.PhiNLatticeModule.tensorObj_monodromy_tmul`: the monodromy of `M ⊗ M'` sends `x ⊗ y`
-  to `N x ⊗ y + x ⊗ N' y`.
-* `TauCeti.PhiNLatticeModule.lattice_tensorObj_eq_map₂`: the lattice of `M ⊗ M'` is the image of
-  `Λ × Λ'` under the bilinear product `TensorProduct.AlgebraTensorModule.tmulBaseChange`.
-* `TauCeti.PhiNLatticeModule.lattice_tensorObj_eq_span`: the lattice of `M ⊗ M'` is the `A`-span
-  of the products of the vectors of `Λ` and `Λ'`.
-* `TauCeti.PhiNLatticeModule.coe_latticeTensorObjEquiv_tmul`: `Λ ⊗[A] Λ' ≃ Λ Λ'` sends `x ⊗ y`
-  to the product `x y`.
-* `TauCeti.PhiNLatticeModule.latticeMap_tensorHom_comp_latticeTensorObjEquiv`: that isomorphism
-  is natural in morphisms.
-* `TauCeti.PhiNLatticeModule.tensorUnit_eq`: the unit is `trivialLine σ c A 1`.
-* `TauCeti.PhiNLatticeModule.hom_tensorHom`, `TauCeti.PhiNLatticeModule.hom_hom_associator` and
-  their companions: the underlying linear maps of the monoidal structure maps are those of
-  `L`-vector spaces.
-* The `Functor.Monoidal` and `Functor.Braided` instances on
-  `TauCeti.PhiNLatticeModule.forgetToFiniteIsocrystal`.
+* {forward}`TauCeti.PhiNLatticeModule.tensorObj_monodromy_tmul`: the monodromy of $`M \otimes M'`
+  sends $`x \otimes y` to $`N x \otimes y + x \otimes N' y`.
+* {forward}`TauCeti.PhiNLatticeModule.lattice_tensorObj_eq_map₂`: the lattice of $`M \otimes M'` is
+  the image of $`\Lambda \times \Lambda'` under the bilinear product
+  {name}`TensorProduct.AlgebraTensorModule.tmulBaseChange`.
+* {forward}`TauCeti.PhiNLatticeModule.lattice_tensorObj_eq_span`: the lattice of $`M \otimes M'` is
+  the $`A`-span of the products of the vectors of $`\Lambda` and $`\Lambda'`.
+* {forward}`TauCeti.PhiNLatticeModule.coe_latticeTensorObjEquiv_tmul`:
+  $`\Lambda \otimes_{A} \Lambda' \simeq \Lambda \Lambda'` sends $`x \otimes y` to the product
+  $`x y`.
+* {forward}`TauCeti.PhiNLatticeModule.latticeMap_tensorHom_comp_latticeTensorObjEquiv`: that
+  isomorphism is natural in morphisms.
+* {forward}`TauCeti.PhiNLatticeModule.tensorUnit_eq`: the unit is
+  $`\operatorname{trivialLine}(\sigma, c, A, 1)`.
+* {forward}`TauCeti.PhiNLatticeModule.hom_tensorHom`,
+  {forward}`TauCeti.PhiNLatticeModule.hom_hom_associator` and their companions: the underlying
+  linear maps of the monoidal structure maps are those of $`L`-vector spaces.
+* The {name (full := CategoryTheory.Functor.Monoidal)}`Functor.Monoidal` and
+  {name (full := CategoryTheory.Functor.Braided)}`Functor.Braided` instances on
+  {name}`TauCeti.PhiNLatticeModule.forgetToFiniteIsocrystal`.
 
 ## Implementation notes
 
-As for finite isocrystals in `TauCeti.Algebra.Category.FiniteIsocrystal.Monoidal`, the monoidal
-structure is `Monoidal.induced` along the faithful forgetful functor, here to finite isocrystals,
-and the braiding is transported with `BraidedCategory.ofFaithful`. Only the lattice conditions
-are new: they follow from the compatibility of the product `B ⊗[L] M × B ⊗[L] M' → B ⊗[L] (M ⊗ M')`
-with the associator, unitors and symmetry, proved in
-`TauCeti.LinearAlgebra.TensorProduct.Tower`, together with the associativity
-`Submodule.map₂_assoc` of spans of products.
+As for finite isocrystals in {module}`TauCeti.Algebra.Category.FiniteIsocrystal.Monoidal`, the
+monoidal structure is {name (full := CategoryTheory.Monoidal.induced)}`Monoidal.induced` along the
+faithful forgetful functor, here to finite isocrystals, and the braiding is transported with
+{name (full := CategoryTheory.BraidedCategory.ofFaithful)}`BraidedCategory.ofFaithful`. Only the
+lattice conditions are new: they follow from the compatibility of the product
+$`B \otimes_{L} M \times B \otimes_{L} M' \to B \otimes_{L} (M \otimes M')` with the associator,
+unitors and symmetry, proved in {module}`TauCeti.LinearAlgebra.TensorProduct.Tower`, together with
+the associativity {name}`Submodule.map₂_assoc` of spans of products.
 
 ## References
 
 * P. Colmez and W. Nizioł, *On the cohomology of p-adic analytic spaces, II: The
-  `C_st`-conjecture*, Duke Math. J. 174 (2025), §5.3.1.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+  $`C_{\mathrm{st}}`-conjecture*, Duke Math. J. 174 (2025), §5.3.1.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), §10.1.
 -/
 
@@ -100,23 +113,25 @@ variable {E : Type*} [CommRing E] {L : Type u} [Field L] [Algebra E L] {σ : L �
 
 namespace instMonoidalCategory
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the
-tensor lattice of `M` and `M'` in `(B ⊗[L] M) ⊗[B] (B ⊗[L] M')`, spanned by the `x ⊗ y` with
-`x ∈ Λ` and `y ∈ Λ'`. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the tensor lattice of {lean}`M` and {lean}`M'` in
+$`(B \otimes_{L} M) \otimes_{B} (B \otimes_{L} M')`, spanned by the $`x \otimes y` with
+$`x \in \Lambda` and $`y \in \Lambda'`. -/
 noncomputable abbrev tensorLattice (M M' : PhiNLatticeModule.{u} σ c A B) :
     Submodule A ((B ⊗[L] M) ⊗[B] (B ⊗[L] M')) :=
   map₂ ((TensorProduct.mk B (B ⊗[L] M) (B ⊗[L] M')).restrictScalars₁₂ A A) M.lattice M'.lattice
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the
-inverse of `distribBaseChange` identifies `tensorLattice M M'` with its image in
-`B ⊗[L] (M ⊗[L] M')`, the lattice of `M ⊗ M'`. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the inverse of {name}`distribBaseChange` identifies {lean}`tensorLattice M M'` with its image in
+$`B \otimes_{L} (M \otimes_{L} M')`, the lattice of $`M \otimes M'`. -/
 noncomputable abbrev tensorLatticeEquiv (M M' : PhiNLatticeModule.{u} σ c A B) :
     tensorLattice M M' ≃ₗ[A]
       (tensorLattice M M').map ((distribBaseChange L B M M').symm.toLinearMap.restrictScalars A) :=
   Submodule.equivMapOfInjective ((distribBaseChange L B M M').symm.toLinearMap.restrictScalars A)
     (distribBaseChange L B M M').symm.injective _
 
-/-- The image of `tensorLattice M M'` in `B ⊗[L] (M ⊗[L] M')` is a full lattice. -/
+/-- The image of {lean}`tensorLattice M M'` in $`B \otimes_{L} (M \otimes_{L} M')` is a full
+lattice. -/
 theorem isFullLattice_map_tensorLattice (M M' : PhiNLatticeModule.{u} σ c A B) :
     ((tensorLattice M M').map
       ((distribBaseChange L B M M').symm.toLinearMap.restrictScalars A)).IsFullLattice B :=
@@ -125,10 +140,10 @@ theorem isFullLattice_map_tensorLattice (M M' : PhiNLatticeModule.{u} σ c A B) 
   IsFullLattice.map (A := B) (V := (B ⊗[L] M) ⊗[B] (B ⊗[L] M')) (W := B ⊗[L] (M ⊗[L] M'))
     (tensorLattice M M') (distribBaseChange L B M M').symm
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the
-tensor product `M ⊗[L] M'` with Frobenius `φ ⊗ φ'`, monodromy `N ⊗ 1 + 1 ⊗ N'` and the lattice
-spanned by the products of the two lattices, the image of `tensorLattice M M'` under the inverse
-of `distribBaseChange`. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the tensor product $`M \otimes_{L} M'` with Frobenius $`\varphi \otimes \varphi'`, monodromy
+$`N \otimes 1 + 1 \otimes N'` and the lattice spanned by the products of the two lattices, the image
+of {lean}`tensorLattice M M'` under the inverse of {name}`distribBaseChange`. -/
 noncomputable abbrev tensorObj (M M' : PhiNLatticeModule.{u} σ c A B) :
     PhiNLatticeModule.{u} σ c A B :=
   haveI := isFullLattice_map_tensorLattice M M'
@@ -157,8 +172,8 @@ private theorem lattice_tensorObj_eq_map₂_aux (M M' : PhiNLatticeModule.{u} σ
 
 namespace instMonoidalCategory
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the
-tensor product of two morphisms, the tensor product of their linear maps. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the tensor product of two morphisms, the tensor product of their linear maps. -/
 noncomputable abbrev tensorHom {M₁ M₂ M₃ M₄ : PhiNLatticeModule.{u} σ c A B} (f : M₁ ⟶ M₂)
     (g : M₃ ⟶ M₄) : tensorObj M₁ M₃ ⟶ tensorObj M₂ M₄ :=
   ofHom (TensorProduct.map f.hom g.hom)
@@ -231,8 +246,9 @@ private theorem map_lattice_rid (M : PhiNLatticeModule.{u} σ c A B) :
 
 namespace instMonoidalCategory
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the
-associator `(M₁ ⊗ M₂) ⊗ M₃ ≅ M₁ ⊗ (M₂ ⊗ M₃)` of `L`-vector spaces. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the associator $`(M_1 \otimes M_2) \otimes M_3 \cong M_1 \otimes (M_2 \otimes M_3)` of
+{lean}`L`-vector spaces. -/
 noncomputable def associator (M₁ M₂ M₃ : PhiNLatticeModule.{u} σ c A B) :
     tensorObj (tensorObj M₁ M₂) M₃ ≅ tensorObj M₁ (tensorObj M₂ M₃) :=
   isoMk (TensorProduct.assoc L M₁ M₂ M₃)
@@ -249,8 +265,8 @@ noncomputable def associator (M₁ M₂ M₃ : PhiNLatticeModule.{u} σ c A B) :
           (TensorProduct.assoc L M₁ M₂ M₃).toLinearMap))
     (baseChange_mem_lattice_iff_of_map_eq _ (map_lattice_assoc M₁ M₂ M₃))
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the left
-unitor `L ⊗ M ≅ M` of `L`-vector spaces. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the left unitor $`L \otimes M \cong M` of {lean}`L`-vector spaces. -/
 noncomputable def leftUnitor (M : PhiNLatticeModule.{u} σ c A B) :
     tensorObj (trivialLine σ c A 1) M ≅ M :=
   isoMk (TensorProduct.lid L M)
@@ -264,8 +280,8 @@ noncomputable def leftUnitor (M : PhiNLatticeModule.{u} σ c A B) :
       | add x y _hx _hy => simp_all)
     (baseChange_mem_lattice_iff_of_map_eq _ (map_lattice_lid M))
 
-/-- Auxiliary definition used to build `TauCeti.PhiNLatticeModule.instMonoidalCategory`: the
-right unitor `M ⊗ L ≅ M` of `L`-vector spaces. -/
+/-- Auxiliary definition used to build {forward}`TauCeti.PhiNLatticeModule.instMonoidalCategory`:
+the right unitor $`M \otimes L \cong M` of {lean}`L`-vector spaces. -/
 noncomputable def rightUnitor (M : PhiNLatticeModule.{u} σ c A B) :
     tensorObj M (trivialLine σ c A 1) ≅ M :=
   isoMk (TensorProduct.rid L M)
@@ -279,8 +295,8 @@ noncomputable def rightUnitor (M : PhiNLatticeModule.{u} σ c A B) :
       | add x y _hx _hy => simp_all)
     (baseChange_mem_lattice_iff_of_map_eq _ (map_lattice_rid M))
 
-/-- Auxiliary definition used to build the braiding of `TauCeti.PhiNLatticeModule`: the symmetry
-`M ⊗ M' ≅ M' ⊗ M` of `L`-vector spaces. -/
+/-- Auxiliary definition used to build the braiding of {name}`TauCeti.PhiNLatticeModule`: the
+symmetry $`M \otimes M' \cong M' \otimes M` of {lean}`L`-vector spaces. -/
 noncomputable def braiding (M M' : PhiNLatticeModule.{u} σ c A B) :
     tensorObj M M' ≅ tensorObj M' M :=
   isoMk (TensorProduct.comm L M M')
@@ -311,7 +327,7 @@ variable {M₁ M₂ M₃ M₄ : PhiNLatticeModule.{u} σ c A B}
 theorem tensorObj_frobenius (M M' : PhiNLatticeModule.{u} σ c A B) :
     (M ⊗ M').frobenius = TensorProduct.map M.frobenius M'.frobenius := (rfl)
 
-/-- The monodromy of `M ⊗ M'` is the diagonal operator `N ⊗ 1 + 1 ⊗ N'`. -/
+/-- The monodromy of $`M \otimes M'` is the diagonal operator $`N \otimes 1 + 1 \otimes N'`. -/
 theorem tensorObj_monodromy (M M' : PhiNLatticeModule.{u} σ c A B) :
     (M ⊗ M').monodromy = M.monodromy.rTensor M' + M'.monodromy.lTensor M := (rfl)
 
@@ -319,42 +335,44 @@ theorem tensorObj_monodromy (M M' : PhiNLatticeModule.{u} σ c A B) :
 theorem tensorObj_frobenius_tmul (M M' : PhiNLatticeModule.{u} σ c A B) (x : M) (y : M') :
     (M ⊗ M').frobenius (x ⊗ₜ[L] y) = M.frobenius x ⊗ₜ[L] M'.frobenius y := (rfl)
 
-/-- On pure tensors, the monodromy of `M ⊗ M'` is `x ⊗ y ↦ N x ⊗ y + x ⊗ N' y`. -/
+/-- On pure tensors, the monodromy of $`M \otimes M'` is
+$`x \otimes y \mapsto N x \otimes y + x \otimes N' y`. -/
 @[simp]
 theorem tensorObj_monodromy_tmul (M M' : PhiNLatticeModule.{u} σ c A B) (x : M) (y : M') :
     (M ⊗ M').monodromy (x ⊗ₜ[L] y) = M.monodromy x ⊗ₜ[L] y + x ⊗ₜ[L] M'.monodromy y := (rfl)
 
-/-- The lattice of `M ⊗ M'` is the image of the tensor lattice of `Λ` and `Λ'` in
-`(B ⊗[L] M) ⊗[B] (B ⊗[L] M')` under the inverse of `distribBaseChange`, landing in
-`B ⊗[L] (M ⊗[L] M')`. -/
+/-- The lattice of $`M \otimes M'` is the image of the tensor lattice of $`\Lambda` and $`\Lambda'`
+in $`(B \otimes_{L} M) \otimes_{B} (B \otimes_{L} M')` under the inverse of
+{name}`distribBaseChange`, landing in $`B \otimes_{L} (M \otimes_{L} M')`. -/
 theorem lattice_tensorObj (M M' : PhiNLatticeModule.{u} σ c A B) :
     (M ⊗ M').lattice =
       (map₂ ((TensorProduct.mk B (B ⊗[L] M) (B ⊗[L] M')).restrictScalars₁₂ A A)
         M.lattice M'.lattice).map
           ((distribBaseChange L B M M').symm.toLinearMap.restrictScalars A) := (rfl)
 
-/-- The lattice of `M ⊗ M'` is the image of the products of the vectors of the two lattices under
-the `A`-bilinear product `TensorProduct.AlgebraTensorModule.tmulBaseChange`. -/
+/-- The lattice of $`M \otimes M'` is the image of the products of the vectors of the two lattices
+under the {lean}`A`-bilinear product {name}`TensorProduct.AlgebraTensorModule.tmulBaseChange`. -/
 theorem lattice_tensorObj_eq_map₂ (M M' : PhiNLatticeModule.{u} σ c A B) :
     (M ⊗ M').lattice =
       map₂ ((tmulBaseChange L B M M').restrictScalars₁₂ A A) M.lattice M'.lattice :=
   lattice_tensorObj_eq_map₂_aux M M'
 
-/-- The lattice of `M ⊗ M'` is the `A`-span of the products of the vectors of the two lattices,
-where `b ⊗ m` times `b' ⊗ m'` is `b b' ⊗ (m ⊗ m')`. -/
+/-- The lattice of $`M \otimes M'` is the {lean}`A`-span of the products of the vectors of the two
+lattices, where $`b \otimes m` times $`b' \otimes m'` is $`b b' \otimes (m \otimes m')`. -/
 theorem lattice_tensorObj_eq_span (M M' : PhiNLatticeModule.{u} σ c A B) :
     (M ⊗ M').lattice = span A (Set.image2
       (fun x y => (distribBaseChange L B M M').symm (x ⊗ₜ[B] y)) M.lattice M'.lattice) :=
   (lattice_tensorObj_eq_map₂ M M').trans (by simp [map₂_eq_span_image2])
 
-/-- The product of a vector of the lattice of `M` and one of the lattice of `M'` lies in the
-lattice of `M ⊗ M'`. -/
+/-- The product of a vector of the lattice of {lean}`M` and one of the lattice of {lean}`M'` lies in
+the lattice of $`M \otimes M'`. -/
 theorem distribBaseChange_symm_tmul_mem_lattice_tensorObj {M M' : PhiNLatticeModule.{u} σ c A B}
     {x : B ⊗[L] M} {y : B ⊗[L] M'} (hx : x ∈ M.lattice) (hy : y ∈ M'.lattice) :
     (distribBaseChange L B M M').symm (x ⊗ₜ[B] y) ∈ (M ⊗ M').lattice :=
   mem_map_of_mem (apply_mem_map₂ _ hx hy)
 
-/-- The unit object is the unit isocrystal `L` with zero monodromy and the lattice `A (1 ⊗ 1)`. -/
+/-- The unit object is the unit isocrystal {lean}`L` with zero monodromy and the lattice
+$`A (1 \otimes 1)`. -/
 theorem tensorUnit_eq : 𝟙_ (PhiNLatticeModule.{u} σ c A B) = trivialLine σ c A 1 := (rfl)
 
 @[simp]
@@ -415,8 +433,8 @@ end Hom
 
 /-! ### The lattice of a tensor product is the tensor product of the lattices -/
 
-/-- The lattice of `M ⊗ M'` is the tensor product over `A` of the lattices of `M` and `M'`:
-`x ⊗ y ↦ x y`. -/
+/-- The lattice of $`M \otimes M'` is the tensor product over {lean}`A` of the lattices of {lean}`M`
+and {lean}`M'`: $`x \otimes y \mapsto x y`. -/
 noncomputable def latticeTensorObjEquiv (M M' : PhiNLatticeModule.{u} σ c A B) :
     M.lattice ⊗[A] M'.lattice ≃ₗ[A] (M ⊗ M').lattice :=
   (M.lattice.tensorProductEquiv (K := B) M'.lattice).trans (tensorLatticeEquiv M M')
@@ -429,8 +447,9 @@ theorem coe_latticeTensorObjEquiv_tmul (M M' : PhiNLatticeModule.{u} σ c A B) (
   simp only [latticeTensorObjEquiv, LinearEquiv.trans_apply, tensorProductEquiv_tmul]
   exact coe_equivMapOfInjective_apply _ _ _ _
 
-/-- The isomorphism `Λ ⊗[A] Λ' ≃ Λ Λ'` is natural: it intertwines the tensor product of the
-lattice maps of two morphisms with the lattice map of their tensor product. -/
+/-- The isomorphism $`\Lambda \otimes_{A} \Lambda' \simeq \Lambda \Lambda'` is natural: it
+intertwines the tensor product of the lattice maps of two morphisms with the lattice map of their
+tensor product. -/
 theorem latticeMap_tensorHom_comp_latticeTensorObjEquiv
     {M₁ M₂ M₃ M₄ : PhiNLatticeModule.{u} σ c A B} (f : M₁ ⟶ M₂) (g : M₃ ⟶ M₄) :
     latticeMap (f ⊗ₘ g) ∘ₗ (latticeTensorObjEquiv M₁ M₃).toLinearMap =
@@ -468,7 +487,8 @@ noncomputable instance instMonoidalCategory : MonoidalCategory (PhiNLatticeModul
 noncomputable instance : (forgetToFiniteIsocrystal (σ := σ) (c := c) (A := A) (B := B)).Monoidal :=
   Monoidal.fromInducedMonoidal _ _
 
-/-- The braiding of `(φ, N)`-modules with a lattice is the symmetry `x ⊗ y ↦ y ⊗ x`. -/
+/-- The braiding of $`(\varphi, N)`-modules with a lattice is the symmetry
+$`x \otimes y \mapsto y \otimes x`. -/
 noncomputable instance : BraidedCategory (PhiNLatticeModule.{u} σ c A B) :=
   .ofFaithful forgetToFiniteIsocrystal braiding fun M M' => by
     ext1

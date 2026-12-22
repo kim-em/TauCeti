@@ -14,41 +14,47 @@ public import TauCeti.RingTheory.TestRing
 import Mathlib.Algebra.Category.Ring.Colimits
 import Mathlib.Algebra.Polynomial.Lifts
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of test rings
 
-`TauCeti.TestRingCat` is the full subcategory of `CommRingCat` whose objects are the test rings
-(`TauCeti.IsTestRing`): absolutely integrally closed reduced rings in which any two elements become
-comparable for divisibility after splitting along an idempotent. With rings in a universe `u`, it
-has objects in `Type (u + 1)` and morphisms in `Type u`: a large category with small hom-sets.
+{forward}`TauCeti.TestRingCat` is the full subcategory of {name}`CommRingCat` whose objects are the
+test rings ({name}`TauCeti.IsTestRing`): absolutely integrally closed reduced rings in which any two
+elements become comparable for divisibility after splitting along an idempotent. With rings in a
+universe $`u`, it has objects in {forward_lean}`Type (u + 1)` and morphisms in
+{forward_lean}`Type u`: a large category with small hom-sets.
 
-A filtered colimit of test rings, taken in `CommRingCat`, is a test ring
-(`TauCeti.IsTestRing.of_isColimit`), because finitely many elements of a filtered colimit of rings
-come from one member of the diagram, and an element vanishing in the colimit already vanishes in
-some member. So the test rings are closed in `CommRingCat` under filtered colimits, and
-`TestRingCat` has filtered colimits, computed in `CommRingCat`.
+A filtered colimit of test rings, taken in {name}`CommRingCat`, is a test ring
+({forward}`TauCeti.IsTestRing.of_isColimit`), because finitely many elements of a filtered colimit
+of rings come from one member of the diagram, and an element vanishing in the colimit already
+vanishes in some member. So the test rings are closed in {name}`CommRingCat` under filtered
+colimits, and {forward (full := TauCeti.TestRingCat)}`TestRingCat` has filtered colimits, computed
+in {name}`CommRingCat`.
 
 ## Main definitions
 
-* `CommRingCat.isTestRing`: the property of a commutative ring of being a test ring.
-* `TauCeti.TestRingCat`: the category of test rings, the full subcategory of `CommRingCat` on the
-  test rings.
+* {forward}`CommRingCat.isTestRing`: the property of a commutative ring of being a test ring.
+* {forward}`TauCeti.TestRingCat`: the category of test rings, the full subcategory of
+  {name}`CommRingCat` on the test rings.
 
 ## Main results
 
-* `TauCeti.IsTestRing.of_isColimit`: a filtered colimit of test rings in `CommRingCat` is a test
-  ring.
-* `CommRingCat.isTestRing` is closed under isomorphisms and under filtered colimits, so
-  `TauCeti.TestRingCat` has filtered colimits, computed in `CommRingCat`.
+* {forward}`TauCeti.IsTestRing.of_isColimit`: a filtered colimit of test rings in
+  {name}`CommRingCat` is a test ring.
+* {forward}`CommRingCat.isTestRing` is closed under isomorphisms and under filtered colimits, so
+  {forward}`TauCeti.TestRingCat` has filtered colimits, computed in {name}`CommRingCat`.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean, files
-  `src/Lib/Cohomology/Etale/Basic.lean` (declaration `New.Variety.TestRing`) and
-  `src/Lib/Cohomology/Etale/FilteredLimits.lean` (declaration
-  `New.Variety.IsTest.filtered_colimit`); Apache 2.0, Copyright 2026 Anthropic, PBC. The category
-  of test rings and the statement on filtered colimits are adapted from there.
+* grh-lean, https://github.com/lsernau/grh-lean, files
+  [src/Lib/Cohomology/Etale/Basic.lean](https://github.com/lsernau/grh-lean) (declaration
+  New.Variety.TestRing) and
+  [src/Lib/Cohomology/Etale/FilteredLimits.lean](https://github.com/lsernau/grh-lean) (declaration
+  the source's lemma on filtered colimits of test rings); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  The category of test rings and the statement on filtered colimits are adapted from there.
 -/
 
 public section
@@ -107,7 +113,7 @@ namespace CommRingCat
 def isTestRing : ObjectProperty CommRingCat.{u} :=
   fun R ↦ TauCeti.IsTestRing R
 
-/-- A commutative ring satisfies `CommRingCat.isTestRing` exactly when it is a test ring. -/
+/-- A commutative ring satisfies {name}`CommRingCat.isTestRing` exactly when it is a test ring. -/
 @[simp]
 theorem isTestRing_iff (R : CommRingCat.{u}) : isTestRing R ↔ TauCeti.IsTestRing R :=
   Iff.rfl
@@ -120,8 +126,8 @@ instance : isTestRing.{u}.IsClosedUnderIsomorphisms where
       e.commRingCatIsoToRingEquiv.symm.injective
     .of_surjective e.hom.hom e.commRingCatIsoToRingEquiv.surjective
 
-/-- Test rings are closed under filtered colimits in `CommRingCat`, for instance under all small
-filtered colimits. -/
+/-- Test rings are closed under filtered colimits in {name}`CommRingCat`, for instance under all
+small filtered colimits. -/
 instance {J : Type*} [Category J] [IsFiltered J]
     [PreservesColimitsOfShape J (forget CommRingCat.{u})] :
     isTestRing.{u}.IsClosedUnderColimitsOfShape J where
@@ -133,16 +139,16 @@ end CommRingCat
 
 namespace TauCeti
 
-/-- The category of test rings: the full subcategory of `CommRingCat` whose objects are the test
-rings. -/
+/-- The category of test rings: the full subcategory of {name}`CommRingCat` whose objects are the
+test rings. -/
 abbrev TestRingCat : Type (u + 1) :=
   CommRingCat.isTestRing.{u}.FullSubcategory
 
-/-- The underlying ring of an object of `TestRingCat` is a test ring. -/
+/-- The underlying ring of an object of {name}`TestRingCat` is a test ring. -/
 instance (A : TestRingCat.{u}) : IsTestRing A.obj :=
   A.property
 
-/-- The category of test rings has filtered colimits, computed in `CommRingCat`. -/
+/-- The category of test rings has filtered colimits, computed in {name}`CommRingCat`. -/
 instance : HasFilteredColimits TestRingCat.{u} where
   HasColimitsOfShape _ _ _ := inferInstance
 

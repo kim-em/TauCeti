@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Cluster.BasedChart.Basic
 
+set_option doc.verso true
+
 /-!
 # Laurent expansions in a faithful based chart
 
@@ -15,7 +17,7 @@ finite Laurent representatives. An injective ambient algebra map preserves the e
 Reindexing the lattice transports the coefficients along the lattice equivalence.
 
 The normalized monomial convention is that of Berenstein and Zelevinsky,
-*Quantum cluster algebras*, Definitions 4.1 and 4.3.
+_Quantum cluster algebras_, Definitions 4.1 and 4.3.
 -/
 
 public section

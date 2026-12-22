@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tensor products and compatible families
@@ -19,15 +22,18 @@ coefficient extension over a field commutes with compatible families of module q
 This is the inverse-limit step in extending coefficients of a left-ideal completion; it
 makes no assertion that arbitrary tensor products commute with inverse limits.
 
-`ModuleTower.lTensorLimEquiv` is independent of a basis: its forward map is the canonical
-comparison `ModuleTower.lTensorLim`, characterized by its projections. A finite basis is used
-only to prove bijectivity. Both the coefficient module and the tower can vary naturally.
+{forward (full := TauCeti.ModuleTower.lTensorLimEquiv)}`ModuleTower.lTensorLimEquiv` is independent
+of a basis: its forward map is the canonical comparison
+{forward (full := TauCeti.ModuleTower.lTensorLim)}`ModuleTower.lTensorLim`, characterized by its
+projections. A finite basis is used only to prove bijectivity. Both the coefficient module and the
+tower can vary naturally.
 
-The compatible-family carrier and projections are those of `ModuleTower.lim`.
+The compatible-family carrier and projections are those of
+{name (full := TauCeti.ModuleTower.lim)}`ModuleTower.lim`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.1.2, for completed enveloping
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.1.2, for completed enveloping
   algebras presented by inverse limits of module quotients.
 -/
 
@@ -44,7 +50,7 @@ universe u v
 variable {R : Type u} [CommRing R] (F : ModuleTower.{v} R)
   (M : Type v) [AddCommGroup M] [Module R M]
 
-/-- Tensor a tower levelwise with the fixed coefficient module `M` on the left. -/
+/-- Tensor a tower levelwise with the fixed coefficient module {lean}`M` on the left. -/
 -- The levelwise definition allows different ring and module universes, unlike the native
 -- monoidal structure on ModuleCat, whose unit requires those universes to coincide.
 abbrev lTensor : ModuleTower.{v} R where

@@ -11,38 +11,55 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Algebra.Cellular.CellModule
 import Mathlib.LinearAlgebra.TensorProduct.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of cellular bases
 
-Cellular bases commute with extension of scalars. Given a cellular basis `c` of an `R`-algebra `A`
-and any commutative `R`-algebra `S`, `c.baseChange S` is a cellular basis of `S ⊗[R] A` with basis
-vectors `1 ⊗ₜ c.basis i`, anti-involution `s ⊗ₜ a ↦ s ⊗ₜ a*`, cell representations obtained by
-applying `algebraMap R S` to `c.cellRep μ`, Gram matrices `(c.gramMatrix μ).map (algebraMap R S)`,
-and cell modules `S`-linearly equivalent to `S ⊗[R] c.CellModule μ` intertwining the base-changed
-bilinear form `(c.cellForm μ).baseChange S`.
+Cellular bases commute with extension of scalars. Given a cellular basis $`c` of an $`R`-algebra
+$`A` and any commutative $`R`-algebra $`S`, {forward}`TauCeti.CellularBasis.baseChange` applied to
+$`c` and $`S` is a cellular basis of $`S \otimes_{R} A` with basis vectors
+$`1 \otimes \operatorname{basis}_c(i)`, anti-involution $`s \otimes a \mapsto s \otimes a^*`, cell
+representations obtained by applying $`\operatorname{algebraMap}(R, S)` to
+$`\operatorname{cellRep}_c(\mu)`, Gram matrices the image of
+{name}`TauCeti.CellularBasis.gramMatrix` of $`c` at $`\mu` under {name}`Matrix.map` along
+{name}`algebraMap` from $`R` to $`S`, and cell modules $`S`-linearly equivalent to
+$`S \otimes_{R} \operatorname{CellModule}_c(\mu)` intertwining the base-changed bilinear form the
+base change to $`S` of {name}`TauCeti.CellularBasis.cellForm` of $`c` at $`\mu`.
 
-Composing `(c.baseChange S).map e` (`TauCeti.CellularBasis.map`) transports a universal cellular
-basis constructed over a generic coefficient ring `R` across a concrete base-change equivalence
-`e : S ⊗[R] A ≃ₐ[S] B`, carrying Gram determinants along `algebraMap R S`.
+Composing the base change of $`c` to $`S` ({forward}`TauCeti.CellularBasis.baseChange`) mapped along
+$`e` ({name}`TauCeti.CellularBasis.map`) transports a universal cellular basis constructed over a
+generic coefficient ring $`R` across a concrete base-change $`S`-algebra equivalence
+$`e : S \otimes_{R} A \simeq_{S} B`, carrying Gram determinants
+along {name}`algebraMap` from $`R` to $`S`.
 
 ## Main definitions
 
-* `TauCeti.CellularBasis.baseChange`: extend scalars of a cellular basis to `S ⊗[R] A`.
-* `TauCeti.CellularBasis.baseChangeCellModuleEquiv`: the `S`-linear equivalence
-  `S ⊗[R] c.CellModule μ ≃ₗ[S] (c.baseChange S).CellModule μ`.
+* {forward}`TauCeti.CellularBasis.baseChange`: extend scalars of a cellular basis to
+  $`S \otimes_{R} A`.
+* {forward}`TauCeti.CellularBasis.baseChangeCellModuleEquiv`: the $`S`-linear equivalence from
+  $`S \otimes_{R} \operatorname{CellModule}_c(\mu)` to the cell module at $`\mu` of the base change
+  of $`c` to $`S`.
 
 ## Main results
 
-* `TauCeti.CellularBasis.cellRep_baseChange_tmul`, `TauCeti.CellularBasis.gramMatrix_baseChange`,
-  `TauCeti.CellularBasis.det_gramMatrix_baseChange`: `baseChange` maps `cellRep`, `gramMatrix`, and
-  Gram determinants along `algebraMap R S`.
-* `TauCeti.CellularBasis.cellForm_baseChangeCellModuleEquiv`: `baseChangeCellModuleEquiv` identifies
-  the cell form of `c.baseChange S` with `(c.cellForm μ).baseChange S`.
+* {forward}`TauCeti.CellularBasis.cellRep_baseChange_tmul`,
+  {forward}`TauCeti.CellularBasis.gramMatrix_baseChange`,
+  {forward}`TauCeti.CellularBasis.det_gramMatrix_baseChange`:
+  {forward (full := TauCeti.CellularBasis.baseChange)}`baseChange` maps
+  {name (full := TauCeti.CellularBasis.cellRep)}`cellRep`,
+  {name (full := TauCeti.CellularBasis.gramMatrix)}`gramMatrix`, and Gram determinants along
+  {name}`algebraMap` from $`R` to $`S`.
+* {forward}`TauCeti.CellularBasis.cellForm_baseChangeCellModuleEquiv`:
+  {forward (full := TauCeti.CellularBasis.baseChangeCellModuleEquiv)}`baseChangeCellModuleEquiv`
+  identifies the cell form of {forward}`TauCeti.CellularBasis.baseChange` applied to $`c` and $`S`
+  with the base change to $`S` of {name}`TauCeti.CellularBasis.cellForm` of $`c` at $`\mu`.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Definition 1.1 and Section 1.8.
 -/
 
@@ -59,8 +76,8 @@ variable {R A Λ : Type*} [CommRing R] [Ring A] [Algebra R A] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)] (c : CellularBasis R A M)
   (S : Type*) [CommRing S] [Algebra R S]
 
-/-- Extension of scalars of a cellular basis `c` of `A` over `R` to a cellular basis of `S ⊗[R] A`
-over `S`. -/
+/-- Extension of scalars of a cellular basis {lean}`c` of {lean}`A` over {lean}`R` to a cellular
+basis of $`S \otimes_{R} A` over {lean}`S`. -/
 noncomputable def baseChange : CellularBasis S (S ⊗[R] A) M where
   basis := c.basis.baseChange S
   antiInvolution := (Algebra.TensorProduct.congr (AlgEquiv.toOpposite S S) c.antiInvolution).trans
@@ -97,7 +114,7 @@ noncomputable def baseChange : CellularBasis S (S ⊗[R] A) M where
       rw [hadd]
       exact add_mem (hrx t) (hry t)
 
-/-- The base-changed cellular basis vectors are `1 ⊗ₜ c.basis i`. -/
+/-- The base-changed cellular basis vectors are $`1 \otimes \operatorname{basis}_c(i)`. -/
 @[simp]
 theorem baseChange_basis (i : Σ μ, M μ × M μ) :
     (c.baseChange S).basis i = 1 ⊗ₜ[R] c.basis i :=
@@ -109,7 +126,8 @@ theorem baseChange_basis_repr_tmul (s : S) (a : A) (i : Σ μ, M μ × M μ) :
     (c.baseChange S).basis.repr (s ⊗ₜ[R] a) i = c.basis.repr a i • s :=
   c.basis.baseChange_repr_tmul S s a i
 
-/-- The base-changed anti-involution acts on pure tensors by `s ⊗ₜ a ↦ s ⊗ₜ a*`. -/
+/-- The base-changed anti-involution acts on pure tensors by $`s \otimes a \mapsto s \otimes a^*`.
+-/
 @[simp]
 theorem unop_antiInvolution_baseChange_tmul (s : S) (a : A) :
     ((c.baseChange S).antiInvolution (s ⊗ₜ[R] a)).unop = s ⊗ₜ[R] (c.antiInvolution a).unop := by
@@ -122,7 +140,8 @@ theorem lowerSpan_baseChange (μ : Λ) :
   rw [lowerSpan_def, lowerSpan_def, Submodule.baseChange_span, Set.image_image]
   simp
 
-/-- Pure tensors with right factor in `c.lowerSpan μ` lie in `(c.baseChange S).lowerSpan μ`. -/
+/-- Pure tensors with right factor in {lean}`c.lowerSpan μ` lie in
+{lean}`(c.baseChange S).lowerSpan μ`. -/
 theorem tmul_mem_lowerSpan_baseChange {μ : Λ} (s : S) {a : A} (ha : a ∈ c.lowerSpan μ) :
     s ⊗ₜ[R] a ∈ (c.baseChange S).lowerSpan μ := by
   rw [lowerSpan_baseChange]
@@ -135,20 +154,22 @@ theorem leSpan_baseChange (μ : Λ) :
   rw [leSpan_def, leSpan_def, Submodule.baseChange_span, Set.image_image]
   simp
 
-/-- Pure tensors with right factor in `c.leSpan μ` lie in `(c.baseChange S).leSpan μ`. -/
+/-- Pure tensors with right factor in {lean}`c.leSpan μ` lie in {lean}`(c.baseChange S).leSpan μ`.
+-/
 theorem tmul_mem_leSpan_baseChange {μ : Λ} (s : S) {a : A} (ha : a ∈ c.leSpan μ) :
     s ⊗ₜ[R] a ∈ (c.baseChange S).leSpan μ := by
   rw [leSpan_baseChange]
   exact Submodule.tmul_mem_baseChange_of_mem s ha
 
-/-- The canonical `S`-linear equivalence identifying the base-changed cell module
-`S ⊗[R] c.CellModule μ` with `(c.baseChange S).CellModule μ`, matching standard basis vectors. -/
+/-- The canonical {lean}`S`-linear equivalence identifying the base-changed cell module
+{lean}`S ⊗[R] c.CellModule μ` with {lean}`(c.baseChange S).CellModule μ`, matching standard basis
+vectors. -/
 noncomputable def baseChangeCellModuleEquiv (μ : Λ) :
     S ⊗[R] c.CellModule μ ≃ₗ[S] (c.baseChange S).CellModule μ :=
   ((c.cellBasis μ).baseChange S).equiv ((c.baseChange S).cellBasis μ) (Equiv.refl (M μ))
 
-/-- `baseChangeCellModuleEquiv` sends `s ⊗ₜ c.cellBasis μ t` to
-`s • (c.baseChange S).cellBasis μ t`. -/
+/-- {name}`baseChangeCellModuleEquiv` sends {lean}`s ⊗ₜ[R] c.cellBasis μ t` to
+{lean}`s • (c.baseChange S).cellBasis μ t`. -/
 @[simp]
 theorem baseChangeCellModuleEquiv_tmul_cellBasis (μ : Λ) (s : S) (t : M μ) :
     c.baseChangeCellModuleEquiv S μ (s ⊗ₜ[R] c.cellBasis μ t) =
@@ -157,15 +178,15 @@ theorem baseChangeCellModuleEquiv_tmul_cellBasis (μ : Λ) (s : S) (t : M μ) :
     rw [Basis.baseChange_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   rw [hs, map_smul, baseChangeCellModuleEquiv, Basis.equiv_apply, Equiv.refl_apply]
 
-/-- The inverse of `baseChangeCellModuleEquiv` sends `(c.baseChange S).cellBasis μ t` to
-`1 ⊗ₜ c.cellBasis μ t`. -/
+/-- The inverse of {name}`baseChangeCellModuleEquiv` sends {lean}`(c.baseChange S).cellBasis μ t` to
+{lean}`(1 : S) ⊗ₜ[R] c.cellBasis μ t`. -/
 @[simp]
 theorem baseChangeCellModuleEquiv_symm_cellBasis (μ : Λ) (t : M μ) :
     (c.baseChangeCellModuleEquiv S μ).symm ((c.baseChange S).cellBasis μ t) =
       1 ⊗ₜ[R] c.cellBasis μ t := by
   simp [baseChangeCellModuleEquiv]
 
-/-- Coordinates of `baseChangeCellModuleEquiv (s ⊗ₜ x)` in the standard basis. -/
+/-- Coordinates of {lean}`c.baseChangeCellModuleEquiv S μ (s ⊗ₜ[R] x)` in the standard basis. -/
 @[simp]
 theorem cellModuleEquiv_baseChangeCellModuleEquiv_tmul (μ : Λ) (s : S) (x : c.CellModule μ)
     (u : M μ) :
@@ -179,8 +200,8 @@ section Decidable
 
 variable [∀ μ, DecidableEq (M μ)]
 
-/-- The cell representation of `c.baseChange S` on pure tensors maps `c.cellRep` along
-`algebraMap R S`. -/
+/-- The cell representation of {lean}`c.baseChange S` on pure tensors maps {lean}`c.cellRep` along
+{lean}`algebraMap R S`. -/
 @[simp]
 theorem cellRep_baseChange_tmul (μ : Λ) (s : S) (a : A) :
     (c.baseChange S).cellRep μ (s ⊗ₜ[R] a) = s • (c.cellRep μ a).map (algebraMap R S) := by
@@ -189,7 +210,8 @@ theorem cellRep_baseChange_tmul (μ : Λ) (s : S) (a : A) :
     baseChange_basis_repr_tmul, Matrix.smul_apply, Matrix.map_apply, cellRep_apply,
     Algebra.smul_def, smul_eq_mul, mul_comm]
 
-/-- The Gram matrix of `c.baseChange S` at `μ` is `(c.gramMatrix μ).map (algebraMap R S)`. -/
+/-- The Gram matrix of {lean}`c.baseChange S` at {lean}`μ` is
+{lean}`(c.gramMatrix μ).map (algebraMap R S)`. -/
 @[simp]
 theorem gramMatrix_baseChange (μ : Λ) :
     (c.baseChange S).gramMatrix μ = (c.gramMatrix μ).map (algebraMap R S) := by
@@ -200,13 +222,14 @@ theorem gramMatrix_baseChange (μ : Λ) :
     Matrix.map_apply] at h₁ h₂
   exact h₁.symm.trans (congrArg (algebraMap R S) h₂)
 
-/-- Base change carries Gram determinants along `algebraMap R S`. -/
+/-- Base change carries Gram determinants along {lean}`algebraMap R S`. -/
 theorem det_gramMatrix_baseChange (μ : Λ) :
     ((c.baseChange S).gramMatrix μ).det = algebraMap R S (c.gramMatrix μ).det := by
   rw [gramMatrix_baseChange, ← RingHom.mapMatrix_apply, RingHom.map_det]
 
-/-- `baseChangeCellModuleEquiv` intertwines the `(S ⊗[R] A)`-action on pure tensors with the
-base-changed action `(s₁ ⊗ₜ a) • (s₂ ⊗ₜ x) = (s₁ * s₂) ⊗ₜ (a • x)`. -/
+/-- {name}`baseChangeCellModuleEquiv` intertwines the $`(S \otimes_{R} A)`-action on pure tensors
+with the base-changed action
+$`(s_1 \otimes a) \cdot (s_2 \otimes x) = (s_1 s_2) \otimes (a \cdot x)`. -/
 @[simp]
 theorem tmul_smul_baseChangeCellModuleEquiv_tmul (μ : Λ) (s₁ s₂ : S) (a : A) (x : c.CellModule μ) :
     (s₁ ⊗ₜ[R] a) • c.baseChangeCellModuleEquiv S μ (s₂ ⊗ₜ[R] x) =
@@ -222,8 +245,8 @@ theorem tmul_smul_baseChangeCellModuleEquiv_tmul (μ : Λ) (s₁ s₂ : S) (a : 
   refine Finset.sum_congr rfl fun v _ ↦ ?_
   ring
 
-/-- `baseChangeCellModuleEquiv` identifies the cell form of `c.baseChange S` with Mathlib's
-`(c.cellForm μ).baseChange S`. -/
+/-- {name}`baseChangeCellModuleEquiv` identifies the cell form of {lean}`c.baseChange S` with
+Mathlib's {lean}`(c.cellForm μ).baseChange S`. -/
 @[simp]
 theorem cellForm_baseChangeCellModuleEquiv (μ : Λ) (x y : S ⊗[R] c.CellModule μ) :
     (c.baseChange S).cellForm μ (c.baseChangeCellModuleEquiv S μ x)

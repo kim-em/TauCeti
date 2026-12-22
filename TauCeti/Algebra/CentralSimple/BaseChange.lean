@@ -28,59 +28,70 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Congruence.Basic
 import TauCeti.Algebra.Central.Quaternion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change preserves central simplicity
 
-Let `A` be a central simple algebra over a field `K` and let `L / K` be a field extension. This file
-assembles the statement that the scalar extension `L ⊗[K] A` is central simple *over `L`*, and adds
-the degree bookkeeping that goes with it.
+Let $`A` be a central simple algebra over a field $`K` and let $`L / K` be a field extension. This
+file assembles the statement that the scalar extension $`L \otimes_{K} A` is central simple _over
+$`L`_, and adds the degree bookkeeping that goes with it.
 
-Both halves are already available. Simplicity is a statement about `L ⊗[K] A` as a ring, so
-`IsSimpleRing.tensorProduct_of_isCentral_right` applies with `L` the simple factor and `A`
-the central simple one; centrality over `L` is `Algebra.IsCentral.baseChange`, in
-`TauCeti/Algebra/Central/BaseChange.lean`. Both are instances, so instance search sees `L ⊗[K] A` as
-a central simple `L`-algebra with no glue at all.
+Both halves are already available. Simplicity is a statement about $`L \otimes_{K} A` as a ring, so
+{name}`IsSimpleRing.tensorProduct_of_isCentral_right` applies with $`L` the simple factor and $`A`
+the central simple one; centrality over $`L` is {name}`Algebra.IsCentral.baseChange`, in
+{module}`TauCeti.Algebra.Central.BaseChange`. Both are instances, so instance search sees
+$`L \otimes_{K} A` as a central simple $`L`-algebra with no glue at all.
 
 ## Main results
 
-* `TauCeti.Algebra.deg_baseChange`: base change **preserves the degree**,
-  `deg L (L ⊗[K] A) = deg K A`.
-* `IsSimpleRing.of_baseChange`: base change **detects simplicity**: if `L ⊗[K] A` is a
-  simple ring for some faithfully flat `K`-algebra `L` (for instance any nontrivial `L` when `K`
-  is a field), then `A` is a simple ring.
-* `TauCeti.isSimpleRing_baseChange_iff`: for a central `K`-algebra `A` over a field `K` and a
-  simple `K`-algebra `L`, **simplicity passes both ways** along the scalar extension,
-  `IsSimpleRing (L ⊗[K] A) ↔ IsSimpleRing A`. With `Algebra.isCentral_baseChange_iff`
-  this makes central simplicity of `A` over `K` equivalent to central simplicity of `L ⊗[K] A`
-  over a field extension `L`.
+* {forward}`TauCeti.Algebra.deg_baseChange`: base change *preserves the degree*,
+  $`\deg L (L \otimes_{K} A) = \deg K A`.
+* {forward}`IsSimpleRing.of_baseChange`: base change *detects simplicity*: if $`L \otimes_{K} A` is
+  a simple ring for some faithfully flat $`K`-algebra $`L` (for instance any nontrivial $`L` when
+  $`K` is a field), then $`A` is a simple ring.
+* {forward}`TauCeti.isSimpleRing_baseChange_iff`: for a central $`K`-algebra $`A` over a field $`K`
+  and a simple $`K`-algebra $`L`, *simplicity passes both ways* along the scalar extension,
+  $`\operatorname{IsSimpleRing}(L \otimes_{K} A) \iff \operatorname{IsSimpleRing}(A)`. With
+  {name}`Algebra.isCentral_baseChange_iff` this makes central simplicity of $`A` over $`K`
+  equivalent to central simplicity of $`L \otimes_{K} A` over a field extension $`L`.
 
-The centrality and the simplicity are what let `TauCeti/Algebra/BrauerGroup/BaseChange.lean` bundle
-`L ⊗[K] A` as the central simple `L`-algebra `TauCeti.CSA.baseChange`. That file's homomorphism of
-Brauer groups `TauCeti.BrauerGroup.baseChange` is multiplicative by
-`TauCeti.Algebra.TensorProduct.baseChangeTensorAlgEquiv`, and `TauCeti.BrauerGroup.baseChange_comp`
-composes it along a tower by `TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv`, both
-re-exported here from `TauCeti/Algebra/TensorProduct/BaseChange.lean`. Its well-definedness on
-Brauer classes comes instead from `TauCeti.Algebra.matrixCoeffBaseChangeAlgEquiv` in
-`TauCeti/Algebra/Matrix/BaseChange.lean`, and its unitality from `Algebra.TensorProduct.rid`.
+The centrality and the simplicity are what let
+{module -checked}`TauCeti.Algebra.BrauerGroup.BaseChange` bundle $`L \otimes_{K} A` as the central
+simple $`L`-algebra
+{name (scope := "TauCeti.Algebra.BrauerGroup.BaseChange")}`TauCeti.CSA.baseChange`. That file's
+homomorphism of Brauer groups
+{name (scope := "TauCeti.Algebra.BrauerGroup.BaseChange")}`TauCeti.BrauerGroup.baseChange` is
+multiplicative by {name}`TauCeti.Algebra.TensorProduct.baseChangeTensorAlgEquiv`, and
+{name (scope := "TauCeti.Algebra.BrauerGroup.BaseChange")}`TauCeti.BrauerGroup.baseChange_comp`
+composes it along a tower by {name}`TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv`, both
+re-exported here from {module}`TauCeti.Algebra.TensorProduct.BaseChange`. Its well-definedness on
+Brauer classes comes instead from
+{name (scope := "TauCeti.Algebra.Matrix.BaseChange")}`TauCeti.Algebra.matrixCoeffBaseChangeAlgEquiv`
+in {module}`TauCeti.Algebra.Matrix.BaseChange`, and its unitality from
+{name}`Algebra.TensorProduct.rid`.
 
 ## Implementation notes
 
-`TauCeti.Algebra.deg_baseChange` is read off `Module.finrank_baseChange` through the transport
-lemma `TauCeti.Algebra.deg_eq_of_finrank_eq`, so it never unfolds `TauCeti.Algebra.deg`. It asks
-nothing of `A` beyond being a `K`-algebra: both degrees are the integer square root of the same
-dimension, so the equality does not depend on that dimension being a square, and central simplicity
-is what makes it one rather than what makes the two agree.
+{forward}`TauCeti.Algebra.deg_baseChange` is read off {name}`Module.finrank_baseChange` through the
+transport lemma {name}`TauCeti.Algebra.deg_eq_of_finrank_eq`, so it never unfolds
+{name}`TauCeti.Algebra.deg`. It asks nothing of $`A` beyond being a $`K`-algebra: both degrees are
+the integer square root of the same dimension, so the equality does not depend on that dimension
+being a square, and central simplicity is what makes it one rather than what makes the two agree.
 
-The worked examples at the end check both directions on the two standard test cases: `ℂ ⊗[ℝ] ℍ[ℝ]`
-is central simple over `ℂ` of degree `2`, while `ℂ ⊗[ℝ] ℂ` is *not* central over `ℂ`, because `ℂ` is
-not central over `ℝ`. The second is the failure `Algebra.IsCentral.of_baseChange` detects,
-and it is the reason the centrality hypothesis on `A` cannot be dropped from the forward direction.
+The worked examples at the end check both directions on the two standard test cases:
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}]` is central simple over $`\mathbb{C}` of
+degree $`2`, while $`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}` is _not_ central over
+$`\mathbb{C}`, because $`\mathbb{C}` is not central over $`\mathbb{R}`. The second is the failure
+{name}`Algebra.IsCentral.of_baseChange` detects, and it is the reason the centrality hypothesis on
+$`A` cannot be dropped from the forward direction.
 
 ## References
 
-See P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2, and
-R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12.
+See P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2, and
+R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12.
 -/
 
 public section
@@ -98,12 +109,13 @@ section Degree
 variable (K : Type*) [Field K] (L : Type*) [Field L] [Algebra K L]
   (A : Type*) [Ring A] [Algebra K A]
 
-/-- **Base change preserves the degree**: the scalar extension `L ⊗[K] A` has the same dimension
-over `L` that `A` has over `K`, and the degree is the integer square root of the dimension.
+/-- *Base change preserves the degree*: the scalar extension $`L \otimes_{K} A` has the same
+dimension over {lean}`L` that {lean}`A` has over {lean}`K`, and the degree is the integer square
+root of the dimension.
 
-No hypothesis on `A` is needed. For a finite-dimensional central simple `A` the common dimension is
-a square and both sides are the honest degree (`TauCeti.Algebra.deg_sq`); in general the two sides
-are equal because they are `Nat.sqrt` of the same number. -/
+No hypothesis on {lean}`A` is needed. For a finite-dimensional central simple {lean}`A` the common
+dimension is a square and both sides are the honest degree ({name}`TauCeti.Algebra.deg_sq`); in
+general the two sides are equal because they are {name}`Nat.sqrt` of the same number. -/
 @[simp]
 theorem deg_baseChange : deg L (L ⊗[K] A) = deg K A :=
   deg_eq_of_finrank_eq (Module.finrank_baseChange (R := L) (S := K) (M' := A))
@@ -119,14 +131,15 @@ section Descent
 variable {K : Type*} [CommRing K] {L : Type*} [Ring L] [Algebra K L]
   [Module.FaithfullyFlat K L] {A : Type*} [Ring A] [Algebra K A]
 
-/-- **Base change detects simplicity.** If the scalar extension `L ⊗[K] A` of a `K`-algebra `A`
-along a faithfully flat `K`-algebra `L` is a simple ring, then `A` is a simple ring. Neither `L`
-nor `A` needs to be commutative. When `K` is a field every nontrivial `L` is faithfully flat, so
-the hypothesis is automatic there.
+/-- *Base change detects simplicity.* If the scalar extension $`L \otimes_{K} A` of a
+{lean}`K`-algebra {lean}`A` along a faithfully flat {lean}`K`-algebra {lean}`L` is a simple ring,
+then {lean}`A` is a simple ring. Neither {lean}`L` nor {lean}`A` needs to be commutative. When
+{lean}`K` is a field every nontrivial {lean}`L` is faithfully flat, so the hypothesis is automatic
+there.
 
-This is the converse of `IsSimpleRing.tensorProduct_of_isCentral_right`, with no centrality
-hypothesis at all. Together with `Algebra.IsCentral.of_baseChange` it says that central
-simplicity over `K` is detected by central simplicity of `L ⊗[K] A` over `L`. -/
+This is the converse of {name}`IsSimpleRing.tensorProduct_of_isCentral_right`, with no centrality
+hypothesis at all. Together with {name}`Algebra.IsCentral.of_baseChange` it says that central
+simplicity over {lean}`K` is detected by central simplicity of $`L \otimes_{K} A` over {lean}`L`. -/
 theorem _root_.IsSimpleRing.of_baseChange [IsSimpleRing (L ⊗[K] A)] : IsSimpleRing A := by
   -- A proper two-sided ideal `I` of `A` gives a nontrivial quotient `A ⧸ I`, hence a surjection
   -- `L ⊗[K] A → L ⊗[K] (A ⧸ I)` onto a nontrivial ring, which simplicity of `L ⊗[K] A` forces to
@@ -163,12 +176,12 @@ section Iff
 variable (K L A : Type*) [Field K] [Ring L] [IsSimpleRing L] [Algebra K L]
   [Ring A] [Algebra K A] [Algebra.IsCentral K A]
 
-/-- **Simplicity passes both ways along a scalar extension.** Over a field `K`, a central
-`K`-algebra `A` is simple exactly when its scalar extension along a simple `K`-algebra `L` (for
-instance a field extension) is simple. The forward direction is the instance
-`IsSimpleRing.tensorProduct_of_isCentral_right` and the converse is
-`IsSimpleRing.of_baseChange`; this is the companion of
-`Algebra.isCentral_baseChange_iff`. -/
+/-- *Simplicity passes both ways along a scalar extension.* Over a field {lean}`K`, a central
+{lean}`K`-algebra {lean}`A` is simple exactly when its scalar extension along a simple
+{lean}`K`-algebra {lean}`L` (for instance a field extension) is simple. The forward direction is the
+instance {name}`IsSimpleRing.tensorProduct_of_isCentral_right` and the converse is
+{name}`IsSimpleRing.of_baseChange`; this is the companion of
+{name}`Algebra.isCentral_baseChange_iff`. -/
 @[simp]
 theorem isSimpleRing_baseChange_iff : IsSimpleRing (L ⊗[K] A) ↔ IsSimpleRing A :=
   ⟨fun _ => IsSimpleRing.of_baseChange (K := K) (L := L) (A := A), fun _ => inferInstance⟩

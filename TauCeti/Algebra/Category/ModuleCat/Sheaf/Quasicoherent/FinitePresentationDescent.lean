@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Refinement
 
+set_option doc.verso true
+
 /-!
 # Descent of finite presentation along a covering family
 
 If the restrictions of a sheaf of modules to the members of a cover are finitely presented, then
-the original sheaf is finitely presented. Mathlib's `SheafOfModules.QuasicoherentData.bind`
+the original sheaf is finitely presented. Mathlib's {name}`SheafOfModules.QuasicoherentData.bind`
 assembles local presentations; the
 generators and relations of each assembled presentation have the same finite index types as the
 corresponding local presentation. This supplies a descent criterion used for finite locally free

@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Basic
 public import TauCeti.CategoryTheory.Localization.Monoidal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction as a symmetric monoidal functor
 
-For a sheaf of commutative rings `R` on a small site and an object `X` of the site, this file
-equips restriction to the slice over `X` with a strong symmetric monoidal structure.
+For a sheaf of commutative rings $`R` on a small site and an object $`X` of the site, this file
+equips restriction to the slice over $`X` with a strong symmetric monoidal structure.
 
 The coherent tensor and unit comparisons allow tensor units, evaluation, and coevaluation maps to
 be transported through restriction to slice sites. They are the local compatibility needed when
 studying dualizable and finite locally free sheaves on a cover.
 
 The descent construction uses Mathlib's
-[`CategoryTheory.Localization.Monoidal.functorMonoidalOfComp`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Localization/Monoidal/Functor.html#CategoryTheory.Localization.Monoidal.functorMonoidalOfComp)
-and `CategoryTheory.Localization.Monoidal.functorBraidedOfComp`.
+{name}`CategoryTheory.Localization.Monoidal.functorMonoidalOfComp`
+and {name}`CategoryTheory.Localization.Monoidal.functorBraidedOfComp`.
 
 ## Main declarations
 
-* `SheafOfModules.overFunctorMonoidal`: restriction to a slice is strong monoidal;
-* `SheafOfModules.overFunctorBraided`: restriction preserves the symmetric braiding;
-* `SheafOfModules.overTensorIso`: the resulting tensor comparison;
-* `SheafOfModules.overUnitIso`: the resulting unit comparison;
-* `SheafOfModules.overFunctor_comp_forget_μ`: restriction commutes with forgetting the sheaf
-  condition as a lax monoidal functor, where the forgetful functors carry the lax monoidal
+* {forward}`SheafOfModules.overFunctorMonoidal`: restriction to a slice is strong monoidal;
+* {forward}`SheafOfModules.overFunctorBraided`: restriction preserves the symmetric braiding;
+* {forward}`SheafOfModules.overTensorIso`: the resulting tensor comparison;
+* {forward}`SheafOfModules.overUnitIso`: the resulting unit comparison;
+* {forward}`SheafOfModules.overFunctor_comp_forget_μ`: restriction commutes with forgetting the
+  sheaf condition as a lax monoidal functor, where the forgetful functors carry the lax monoidal
   structures of right adjoints of sheafification.
 -/
 
@@ -374,9 +377,9 @@ private theorem overTensorIso_inv_eq_counit (M N : SheafOfModules.{u} (ringCatSh
     overSheafificationLifting_iso_inv_app R X]
   rfl
 
-/-- On the sheafification of the restriction of the underlying presheaf of `M`, the counit at the
-restriction of `M`, the inverse of the restricted counit at `M`, and the sheafification--restriction
-comparison compose to the identity. -/
+/-- On the sheafification of the restriction of the underlying presheaf of {lean}`M`, the counit at
+the restriction of {lean}`M`, the inverse of the restricted counit at {lean}`M`, and the
+sheafification--restriction comparison compose to the identity. -/
 private theorem counit_comp_map_inv_counit_comp_hom
     (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (targetAdjunction).counit.app ((_root_.SheafOfModules.overFunctor (ringCatSheaf R) X).obj M) ≫
@@ -396,8 +399,8 @@ private theorem counit_comp_map_inv_counit_comp_hom
         rw [Category.assoc, ← Functor.map_comp_assoc, IsIso.hom_inv_id,
           CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id]
 
-/-- The counits at the restrictions of `M` and `N`, followed by the first factor of the expanded
-inverse tensor comparison, cancel. -/
+/-- The counits at the restrictions of {lean}`M` and {lean}`N`, followed by the first factor of the
+expanded inverse tensor comparison, cancel. -/
 private theorem counit_tensorHom_comp_map_inv_counit_tensorHom_comp
     (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     ((targetAdjunction).counit.app

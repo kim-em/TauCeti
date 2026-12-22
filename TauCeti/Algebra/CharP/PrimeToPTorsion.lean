@@ -12,16 +12,19 @@ import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.Data.Nat.GCD
 import TauCeti.RingTheory.Jacobson.Basic
 
+set_option doc.verso true
+
 /-!
 # Discrete coefficients away from a prime
 
-`TauCeti.IsPrimeToPTorsion p R` expresses the annihilator condition on discrete coefficients
-for étale cohomology. It can be tested on the characteristic. For a two-sided ideal `I`,
-the condition on `R ⧸ I` is equivalent to the condition modulo any positive power of `I`.
+{forward}`TauCeti.IsPrimeToPTorsion` applied to $`p` and $`R` expresses the annihilator condition on
+discrete coefficients for étale cohomology. It can be tested on the characteristic. For a two-sided
+ideal $`I`, the condition on $`R / I` is equivalent to the condition modulo any positive power of
+$`I`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Introduction, p. 2, for the annihilator
+* P. Scholze, _Étale cohomology of diamonds_, Introduction, p. 2, for the annihilator
   condition, §14, Definition 14.13, for the étale derived category, and §26, p. 161,
   for the corresponding condition on the coefficient ideal.
 -/
@@ -32,7 +35,8 @@ namespace TauCeti
 
 variable {p : ℕ}
 
-/-- Discrete coefficients away from `p`: some positive integer prime to `p` vanishes in `R`. -/
+/-- Discrete coefficients away from {lean}`p`: some positive integer prime to {lean}`p` vanishes in
+{lean}`R`. -/
 def IsPrimeToPTorsion (p : ℕ) (R : Type*) [AddMonoidWithOne R] : Prop :=
   ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ (n : R) = 0
 
@@ -54,20 +58,21 @@ theorem isPrimeToPTorsion_iff_of_charP (q : ℕ) [CharP R q] :
     exact ⟨Nat.pos_of_dvd_of_pos hd hn, hnp.of_dvd_left hd⟩
   · exact fun ⟨hq, hqp⟩ ↦ ⟨q, hq, hqp, CharP.cast_eq_zero R q⟩
 
-/-- Characteristic zero excludes discrete torsion coefficients, in particular `ℤ_[ℓ]`. -/
+/-- Characteristic zero excludes discrete torsion coefficients, in particular $`\mathbb{Z}_{\ell}`.
+-/
 @[simp]
 theorem not_isPrimeToPTorsion_of_charZero [CharZero R] : ¬ IsPrimeToPTorsion p R := by
   simp [isPrimeToPTorsion_iff_of_charP 0]
 
-/-- Every subsingleton satisfies the discrete coefficient condition for every `p`. -/
+/-- Every subsingleton satisfies the discrete coefficient condition for every {lean}`p`. -/
 @[simp]
 theorem isPrimeToPTorsion_of_subsingleton [Subsingleton R] : IsPrimeToPTorsion p R :=
   ⟨1, Nat.one_pos, Nat.coprime_one_left _, Subsingleton.elim _ _⟩
 
 end Discrete
 
-/-- For `p ≠ 1` (in particular for a prime), discrete coefficients can equivalently
-be tested using an integer annihilator coprime to `p`. -/
+/-- For $`p \ne 1` (in particular for a prime), discrete coefficients can equivalently
+be tested using an integer annihilator coprime to {lean}`p`. -/
 theorem isPrimeToPTorsion_iff_exists_int {R : Type*} [AddGroupWithOne R] (hp : p ≠ 1) :
     IsPrimeToPTorsion p R ↔ ∃ z : ℤ, IsCoprime z (p : ℤ) ∧ (z : R) = 0 := by
   constructor
@@ -79,7 +84,7 @@ theorem isPrimeToPTorsion_iff_exists_int {R : Type*} [AddGroupWithOne R] (hp : p
     refine ⟨z.natAbs, hcop.symm.pos_right_of_ne_one hp, hcop, ?_⟩
     rwa [← nsmul_one, natAbs_nsmul_eq_zero, zsmul_one]
 
-/-- The residue characteristic `p` is invertible in a discrete coefficient semiring. -/
+/-- The residue characteristic {lean}`p` is invertible in a discrete coefficient semiring. -/
 theorem IsPrimeToPTorsion.isUnit_natCast {R : Type*} [Semiring R]
     (h : IsPrimeToPTorsion p R) : IsUnit (p : R) :=
   isUnit_natCast_of_coprime (ringChar R) ((isPrimeToPTorsion_iff_of_charP (ringChar R)).mp h).2.symm
@@ -92,13 +97,14 @@ theorem IsPrimeToPTorsion.map {R S : Type*} [NonAssocSemiring R] [NonAssocSemiri
 
 variable {R : Type*} [Ring R] {I : Ideal R} [I.IsTwoSided]
 
-/-- The quotient has discrete coefficients exactly when `I` contains the cast of a positive
-natural number coprime to `p`. -/
+/-- The quotient has discrete coefficients exactly when {lean}`I` contains the cast of a positive
+natural number coprime to {lean}`p`. -/
 theorem isPrimeToPTorsion_quotient_iff :
     IsPrimeToPTorsion p (R ⧸ I) ↔ ∃ n : ℕ, 0 < n ∧ n.Coprime p ∧ (n : R) ∈ I := by
   simp only [isPrimeToPTorsion_iff, ← Ideal.Quotient.eq_zero_iff_mem, map_natCast]
 
-/-- If the discrete coefficient condition holds modulo `I`, it holds modulo every power of `I`. -/
+/-- If the discrete coefficient condition holds modulo {lean}`I`, it holds modulo every power of
+{lean}`I`. -/
 theorem IsPrimeToPTorsion.quotient_pow (h : IsPrimeToPTorsion p (R ⧸ I)) (m : ℕ) :
     IsPrimeToPTorsion p (R ⧸ I ^ m) := by
   obtain ⟨n, hn, hnp, hnI⟩ := isPrimeToPTorsion_quotient_iff.mp h
@@ -112,7 +118,7 @@ theorem isPrimeToPTorsion_quotient_pow_iff {m : ℕ} (hm : m ≠ 0) :
   ⟨fun h ↦ h.map (Ideal.Quotient.factor (Ideal.pow_le_self hm)), fun h ↦ h.quotient_pow m⟩
 
 /-- If the ideal lies in the Jacobson radical, discrete coefficients modulo the ideal
-make `p` invertible in the original ring. -/
+make {lean}`p` invertible in the original ring. -/
 theorem IsPrimeToPTorsion.isUnit_natCast_of_le_jacobson (h : IsPrimeToPTorsion p (R ⧸ I))
     (hI : I ≤ Ring.jacobson R) : IsUnit (p : R) := by
   obtain ⟨_, _, hnp, hnI⟩ := isPrimeToPTorsion_quotient_iff.mp h

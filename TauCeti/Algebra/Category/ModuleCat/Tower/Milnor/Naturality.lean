@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Basic
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Milnor sequence
@@ -16,19 +19,20 @@ commute with the inclusion and the difference map, so the two maps of the Milnor
 exact sequence are natural. The connecting square retains the actual connecting morphism
 of the product-complex short exact sequence.
 
-The complex shape is arbitrary, in particular allowing integer-graded chain and cochain
-complexes. Naturality of the map to the limit of homology requires no surjectivity;
-naturality of the connecting map assumes only that the difference maps on terms are
-surjective, as in `ComplexTower.shortComplex_shortExact`.
+The complex shape is arbitrary, in particular allowing integer-graded chain and cochain complexes.
+Naturality of the map to the limit of homology requires no surjectivity; naturality of the
+connecting map assumes only that the difference maps on terms are surjective, as in
+{name (full := TauCeti.ComplexTower.shortComplex_shortExact)}`ComplexTower.shortComplex_shortExact`.
 
-The construction uses Mathlib's `Limits.IsLimit.map` and
-`HomologicalComplex.HomologySequence.δ_naturality` and the product and limit cones of
-`ComplexTower`.
+The construction uses Mathlib's
+{name (full := CategoryTheory.Limits.IsLimit.map)}`Limits.IsLimit.map` and
+{name}`HomologicalComplex.HomologySequence.δ_naturality` and the product and limit cones of
+{forward_lean (ns := TauCeti.ComplexTower)}`ComplexTower`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Theorem 3.5.8.
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341.
+* C. A. Weibel, _An introduction to homological algebra_, Theorem 3.5.8.
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341.
 -/
 
 public section
@@ -165,7 +169,7 @@ theorem homologyToLim_naturality (f : C ⟶ D) (i : ι) :
   simp only [HomologicalComplex.homologyMap_comp, ModuleCat.comp_apply,
     HomologicalComplex.homologyFunctor_map]
 
-/-- The connecting map from `lim¹` to limit-complex homology is natural for towers
+/-- The connecting map from $`\lim^1` to limit-complex homology is natural for towers
 whose difference maps on terms are surjective. -/
 theorem limOneToHomology_naturality (f : C ⟶ D)
     (hC : ∀ i, Function.Surjective (C.term i).shift)

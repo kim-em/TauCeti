@@ -12,85 +12,110 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Subsequence.LimOne
 public import TauCeti.Algebra.Homology.ShortComplex.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Milnor sequence of a tower of complexes of modules
 
-A *tower of complexes* is a functor `C : ℕᵒᵖ ⥤ HomologicalComplex (ModuleCat R) c`, a sequence of
-complexes `C₀ ← C₁ ← C₂ ← ⋯` of `R`-modules of an arbitrary shape `c`. In each degree `i` its terms
-form a tower of modules `C.term i`, and the differentials form morphisms of towers. Applying
-`ModuleTower.lim` degreewise gives the *limit complex* `C.limComplex`, which with its projections is
-a limit of `C` (`ComplexTower.isLimitLimComplexCone`), and applying `ModuleTower.Product` gives the
-*product complex* `C.productComplex`. The shift maps `δ(x)ₙ = xₙ - φₙ(xₙ₊₁)` form a chain map of the
-product complex whose kernel is the limit complex. When the shift is surjective in every degree,
-equivalently `lim¹` of every tower of terms vanishes (for instance when every transition map
-`Cₙ₊₁ → Cₙ` is surjective, `ModuleTower.shift_surjective`, or every tower of terms is
-Mittag-Leffler, `ModuleTower.shift_surjective_of_isMittagLeffler`),
+A _tower of complexes_ is a functor
+$`C \colon \mathbb{N}^{\mathrm{op}} \to \operatorname{HomologicalComplex}(\operatorname{ModuleCat}(R), c)`,
+a sequence of complexes $`C_0 \leftarrow C_1 \leftarrow C_2 \leftarrow \cdots` of $`R`-modules of an
+arbitrary shape $`c`. In each degree $`i` its terms form a tower of modules
+{forward}`TauCeti.ComplexTower.term` of $`C` at $`i`, and the differentials form morphisms of
+towers. Applying {name (full := TauCeti.ModuleTower.lim)}`ModuleTower.lim` degreewise gives the
+_limit complex_ {forward}`TauCeti.ComplexTower.limComplex` of $`C`, which with its projections is a
+limit of $`C`
+({forward (full := TauCeti.ComplexTower.isLimitLimComplexCone)}`ComplexTower.isLimitLimComplexCone`),
+and applying {name (full := TauCeti.ModuleTower.Product)}`ModuleTower.Product` gives the _product
+complex_ {forward}`TauCeti.ComplexTower.productComplex` of $`C`. The shift maps
+$`\delta(x)_n = x_n - \varphi_n(x_{n+1})` form a chain map of the product complex whose kernel is
+the limit complex. When the shift is surjective in every degree, equivalently $`\lim^1` of every
+tower of terms vanishes (for instance when every transition map $`C_{n+1} \to C_n` is surjective,
+{name (full := TauCeti.ModuleTower.shift_surjective)}`ModuleTower.shift_surjective`, or every tower
+of terms is Mittag-Leffler,
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic")}`TauCeti.ModuleTower.shift_surjective_of_isMittagLeffler`),
 
-`0 → lim C → ∏ₙ Cₙ → ∏ₙ Cₙ → 0`
+$`0 \to \lim C \to \prod_n C_n \to \prod_n C_n \to 0`
 
-is a short exact sequence of complexes (`ComplexTower.shortComplex_shortExact`). Products of
-modules are exact, so the homology of the product complex is the product of the homologies
-(`ComplexTower.productHomologyEquiv`), and the shift acts on it as the shift of the tower of
-homology modules `C.homology i`. For a tower whose shift is surjective in every degree, the long
-exact homology sequence then splits into the **Milnor sequences**: for every pair of degrees
-`i, j` with `c.Rel i j`,
+is a short exact sequence of complexes
+({forward (full := TauCeti.ComplexTower.shortComplex_shortExact)}`ComplexTower.shortComplex_shortExact`).
+Products of modules are exact, so the homology of the product complex is the product of the
+homologies
+({forward (full := TauCeti.ComplexTower.productHomologyEquiv)}`ComplexTower.productHomologyEquiv`),
+and the shift acts on it as the shift of the tower of homology modules
+{forward}`TauCeti.ComplexTower.homology` of $`C` at $`i`. For a tower whose shift is surjective in
+every degree, the long exact homology sequence then splits into the *Milnor sequences*: for every
+pair of degrees $`i, j` with $`i` and $`j` related by the shape $`c` ({name}`ComplexShape.Rel`),
 
-`0 → lim¹ Hᵢ(Cₙ) → Hⱼ(lim C) → lim Hⱼ(Cₙ) → 0`
+$`0 \to \lim^1 H_i(C_n) \to H_j(\lim C) \to \lim H_j(C_n) \to 0`
 
-is exact (`ComplexTower.limOneToHomology_injective`,
-`ComplexTower.exact_limOneToHomology_homologyToLim`, `ComplexTower.homologyToLim_surjective`).
-The map `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is induced by the projections `lim C → Cₙ`, and the map
-`lim¹ Hᵢ(Cₙ) → Hⱼ(lim C)` is induced by the connecting map of the short exact sequence above.
+is exact
+({forward (full := TauCeti.ComplexTower.limOneToHomology_injective)}`ComplexTower.limOneToHomology_injective`,
+{forward (full := TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim)}`ComplexTower.exact_limOneToHomology_homologyToLim`,
+{forward (full := TauCeti.ComplexTower.homologyToLim_surjective)}`ComplexTower.homologyToLim_surjective`).
+The map $`H_j(\lim C) \to \lim H_j(C_n)` is induced by the projections $`\lim C \to C_n`, and the
+map $`\lim^1 H_i(C_n) \to H_j(\lim C)` is induced by the connecting map of the short exact sequence
+above.
 
-For cochain complexes indexed by `ℤ` and `i = k - 1`, `j = k`, this is the cochain sequence
-`0 → lim¹ H^(k-1)(Cₙ) → H^k(lim C) → lim H^k(Cₙ) → 0`; for chain complexes indexed by `ℕ` and
-`i = j + 1`, it is the chain sequence `0 → lim¹ H_(j+1)(Cₙ) → H_j(lim C) → lim H_j(Cₙ) → 0`.
-When, in addition to the degreewise surjectivity of the shift, `lim¹ Hᵢ(Cₙ)` vanishes, for
-instance when the tower of homology modules is Mittag-Leffler
-(`ModuleTower.subsingleton_limOne_of_isMittagLeffler`), the map `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is
-therefore bijective (`ComplexTower.homologyToLim_bijective`). If no differential reaches degree
-`j`, the map `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is injective with no `lim¹` hypothesis
-(`ComplexTower.homologyToLim_injective_of_forall_not_rel`).
+For cochain complexes indexed by $`\mathbb{Z}` and $`i = k - 1`, $`j = k`, this is the cochain
+sequence $`0 \to \lim^1 H^{k-1}(C_n) \to H^k(\lim C) \to \lim H^k(C_n) \to 0`; for chain complexes
+indexed by $`\mathbb{N}` and $`i = j + 1`, it is the chain sequence
+$`0 \to \lim^1 H_{j+1}(C_n) \to H_j(\lim C) \to \lim H_j(C_n) \to 0`. When, in addition to the
+degreewise surjectivity of the shift, $`\lim^1 H_i(C_n)` vanishes, for instance when the tower of
+homology modules is Mittag-Leffler
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic")}`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`),
+the map $`H_j(\lim C) \to \lim H_j(C_n)` is therefore bijective
+({forward (full := TauCeti.ComplexTower.homologyToLim_bijective)}`ComplexTower.homologyToLim_bijective`).
+If no differential reaches degree $`j`, the map $`H_j(\lim C) \to \lim H_j(C_n)` is injective with
+no $`\lim^1` hypothesis
+({forward (full := TauCeti.ComplexTower.homologyToLim_injective_of_forall_not_rel)}`ComplexTower.homologyToLim_injective_of_forall_not_rel`).
 
 Consequently, if a cone over a tower whose shift is surjective in every degree has legs that, in
-each degree, induce isomorphisms on homology for all sufficiently large `n`, then the induced map
-into the limit complex is a quasi-isomorphism (`ComplexTower.quasiIso_isLimitLimComplexCone_lift`):
-the towers of homology modules have eventually surjective transitions, so the `lim¹` terms of the
+each degree, induce isomorphisms on homology for all sufficiently large $`n`, then the induced map
+into the limit complex is a quasi-isomorphism
+({forward (full := TauCeti.ComplexTower.quasiIso_isLimitLimComplexCone_lift)}`ComplexTower.quasiIso_isLimitLimComplexCone_lift`):
+the towers of homology modules have eventually surjective transitions, so the $`\lim^1` terms of the
 Milnor sequences vanish.
 
-The same sequences hold for the point of any limit cone `s` over the tower, with the map
-`Hⱼ(s.pt) → lim Hⱼ(Cₙ)` induced by its legs (`ComplexTower.coneHomologyToLim`,
-`ComplexTower.limOneToConeHomology`, `ComplexTower.exact_limOneToConeHomology_coneHomologyToLim`).
+The same sequences hold for the point of any limit cone $`s` over the tower, with the map
+$`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` induced by its legs
+({forward (full := TauCeti.ComplexTower.coneHomologyToLim)}`ComplexTower.coneHomologyToLim`,
+{forward (full := TauCeti.ComplexTower.limOneToConeHomology)}`ComplexTower.limOneToConeHomology`,
+{forward (full := TauCeti.ComplexTower.exact_limOneToConeHomology_coneHomologyToLim)}`ComplexTower.exact_limOneToConeHomology_coneHomologyToLim`).
 
 ## Main declarations
 
-* `TauCeti.ComplexTower`: towers of complexes of `R`-modules of shape `c`.
-* `TauCeti.ComplexTower.limComplex`, `TauCeti.ComplexTower.isLimitLimComplexCone`: the limit
-  complex, a limit of the tower.
-* `TauCeti.ComplexTower.productComplex`, `TauCeti.ComplexTower.productComplexShift`: the product
-  complex and the shift chain map.
-* `TauCeti.ComplexTower.shortComplex_shortExact`: `0 → lim C → ∏ₙ Cₙ → ∏ₙ Cₙ → 0` is short
-  exact for towers whose shift is surjective in every degree.
-* `TauCeti.ComplexTower.productHomologyEquiv`: the homology of the product complex is the product
-  of the homologies, compatibly with the shifts.
-* `TauCeti.ComplexTower.homologyToLim`, `TauCeti.ComplexTower.limOneToHomology`: the two maps of
-  the Milnor sequence.
-* `TauCeti.ComplexTower.limOneToHomology_injective`,
-  `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
-  `TauCeti.ComplexTower.homologyToLim_surjective`: exactness of the Milnor sequence for towers
-  whose shift is surjective in every degree.
-* `TauCeti.ComplexTower.homologyToLim_bijective`: `Hⱼ(lim C) ≅ lim Hⱼ(Cₙ)` when, in addition,
-  `lim¹ Hᵢ(Cₙ)` vanishes.
-* `TauCeti.ComplexTower.quasiIso_isLimitLimComplexCone_lift`: a cone whose legs are eventually
-  isomorphisms on homology in each degree induces a quasi-isomorphism into the limit complex.
-* `TauCeti.ComplexTower.coneHomologyToLim`, `TauCeti.ComplexTower.limOneToConeHomology`: the maps
-  of the Milnor sequence for the point of a limit cone over the tower.
+* {forward}`TauCeti.ComplexTower`: towers of complexes of $`R`-modules of shape $`c`.
+* {forward}`TauCeti.ComplexTower.limComplex`, {forward}`TauCeti.ComplexTower.isLimitLimComplexCone`:
+  the limit complex, a limit of the tower.
+* {forward}`TauCeti.ComplexTower.productComplex`,
+  {forward}`TauCeti.ComplexTower.productComplexShift`: the product complex and the shift chain map.
+* {forward}`TauCeti.ComplexTower.shortComplex_shortExact`:
+  $`0 \to \lim C \to \prod_n C_n \to \prod_n C_n \to 0` is short exact for towers whose shift is
+  surjective in every degree.
+* {forward}`TauCeti.ComplexTower.productHomologyEquiv`: the homology of the product complex is the
+  product of the homologies, compatibly with the shifts.
+* {forward}`TauCeti.ComplexTower.homologyToLim`, {forward}`TauCeti.ComplexTower.limOneToHomology`:
+  the two maps of the Milnor sequence.
+* {forward}`TauCeti.ComplexTower.limOneToHomology_injective`,
+  {forward}`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+  {forward}`TauCeti.ComplexTower.homologyToLim_surjective`: exactness of the Milnor sequence for
+  towers whose shift is surjective in every degree.
+* {forward}`TauCeti.ComplexTower.homologyToLim_bijective`: $`H_j(\lim C) \cong \lim H_j(C_n)` when,
+  in addition, $`\lim^1 H_i(C_n)` vanishes.
+* {forward}`TauCeti.ComplexTower.quasiIso_isLimitLimComplexCone_lift`: a cone whose legs are
+  eventually isomorphisms on homology in each degree induces a quasi-isomorphism into the limit
+  complex.
+* {forward}`TauCeti.ComplexTower.coneHomologyToLim`,
+  {forward}`TauCeti.ComplexTower.limOneToConeHomology`: the maps of the Milnor sequence for the
+  point of a limit cone over the tower.
 
 ## References
 
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341.
-* C. A. Weibel, *An introduction to homological algebra*, Theorem 3.5.8.
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341.
+* C. A. Weibel, _An introduction to homological algebra_, Theorem 3.5.8.
 * [Stacks: More on Algebra, Lemma 15.88.10, Tag 07KY](https://stacks.math.columbia.edu/tag/07KY)
 -/
 
@@ -104,8 +129,9 @@ open CategoryTheory Limits Opposite
 
 universe v u w
 
-/-- A tower of complexes of `R`-modules of shape `c`: a functor `ℕᵒᵖ ⥤ HomologicalComplex`, given by
-complexes `Cₙ` and chain maps `Cₙ₊₁ → Cₙ`. -/
+/-- A tower of complexes of {lean}`R`-modules of shape {lean}`c`: a functor
+{lean}`ℕᵒᵖ ⥤ HomologicalComplex (ModuleCat.{v} R) c`, given by complexes $`C_n` and chain maps
+$`C_{n+1} \to C_n`. -/
 abbrev ComplexTower (R : Type u) [Ring R] {ι : Type w} (c : ComplexShape ι) :=
   ℕᵒᵖ ⥤ HomologicalComplex (ModuleCat.{v} R) c
 
@@ -115,19 +141,20 @@ variable {R : Type u} [Ring R] {ι : Type w} {c : ComplexShape ι} (C : ComplexT
 
 section Complexes
 
-/-- The tower of degree-`i` terms of a tower of complexes. -/
+/-- The tower of degree-{lean}`i` terms of a tower of complexes. -/
 abbrev term (i : ι) : ModuleTower.{v} R :=
   C ⋙ HomologicalComplex.eval _ c i
 
-/-- The tower of degree-`i` homology modules of a tower of complexes. -/
+/-- The tower of degree-{lean}`i` homology modules of a tower of complexes. -/
 abbrev homology (i : ι) : ModuleTower.{v} R :=
   C ⋙ HomologicalComplex.homologyFunctor _ c i
 
-/-- The differentials `Cₙ^i → Cₙ^j` of a tower of complexes, as a morphism of towers. -/
+/-- The differentials $`C_n^i \to C_n^j` of a tower of complexes, as a morphism of towers. -/
 def dTower (i j : ι) : C.term i ⟶ C.term j :=
   Functor.whiskerLeft C (HomologicalComplex.dNatTrans _ c i j)
 
-/-- The component of `dTower i j` at level `n` is the differential `d i j` of the `n`-th complex. -/
+/-- The component of {lean}`C.dTower i j` at level {lean}`n` is the differential
+{lean}`(C.obj n).d i j` of the {lean}`n`-th complex. -/
 @[simp]
 theorem dTower_app (i j : ι) (n : ℕᵒᵖ) : (C.dTower i j).app n = (C.obj n).d i j :=
   (rfl)
@@ -151,7 +178,7 @@ theorem homology_transition (i : ι) (n : ℕ) :
   -- The homology functor sends `C.map` to `homologyMap`, by definition of the composite functor.
   rfl
 
-/-- The limit complex of a tower of complexes: in degree `i`, the limit of the tower of degree-`i`
+/-- The limit complex of a tower of complexes: in degree $`i`, the limit of the tower of degree-$`i`
 terms, with the differential induced by the differentials of the tower. -/
 @[expose]
 def limComplex : HomologicalComplex (ModuleCat.{v} R) c where
@@ -163,7 +190,7 @@ def limComplex : HomologicalComplex (ModuleCat.{v} R) c where
     rw [← ModuleCat.ofHom_comp, ← ModuleTower.limMap_comp, dTower_comp_dTower,
       ModuleTower.limMap_zero, ModuleCat.ofHom_zero]
 
-/-- The degree-`i` term of the limit complex is the limit of the degree-`i` terms. -/
+/-- The degree-{lean}`i` term of the limit complex is the limit of the degree-{lean}`i` terms. -/
 @[simp]
 theorem limComplex_X (i : ι) : C.limComplex.X i = ModuleCat.of R (C.term i).lim :=
   (rfl)
@@ -177,15 +204,16 @@ theorem limComplex_d_hom (i j : ι) :
     (C.limComplex.d i j).hom = ModuleTower.limMap (C.dTower i j) :=
   (rfl)
 
-/-- The differential of the limit complex acts coordinatewise on the projections to the tower.
-Not tagged `@[simp]`: `simp` rewrites the codomain of `limπ` to `(C.obj (op n)).X j`, so the
-left-hand side is not in simp normal form. -/
+/-- The differential of the limit complex acts coordinatewise on the projections to the tower. Not
+tagged {attr}`@[simp]`: {tactic}`simp` rewrites the codomain of
+{name (full := TauCeti.ModuleTower.limπ)}`limπ` to {lean}`(C.obj (op n)).X j`, so the left-hand side
+is not in simp normal form. -/
 theorem limComplex_d_hom_apply (i j : ι) (x : C.limComplex.X i) (n : ℕ) :
     (C.term j).limπ n ((C.limComplex.d i j).hom x) =
       (C.obj (op n)).d i j ((C.term i).limπ n x) :=
   LinearMap.congr_fun (ModuleTower.limπ_comp_limMap (C.dTower i j) n) x
 
-/-- The product complex of a tower of complexes: in degree `i`, the product of the degree-`i`
+/-- The product complex of a tower of complexes: in degree $`i`, the product of the degree-$`i`
 terms, with the product of the differentials. -/
 @[expose]
 def productComplex : HomologicalComplex (ModuleCat.{v} R) c where
@@ -197,7 +225,8 @@ def productComplex : HomologicalComplex (ModuleCat.{v} R) c where
     rw [← ModuleCat.ofHom_comp, ← ModuleTower.productMap_comp, dTower_comp_dTower,
       ModuleTower.productMap_zero, ModuleCat.ofHom_zero]
 
-/-- The degree-`i` term of the product complex is the product of the degree-`i` terms. -/
+/-- The degree-{lean}`i` term of the product complex is the product of the degree-{lean}`i` terms.
+-/
 @[simp]
 theorem productComplex_X (i : ι) : C.productComplex.X i = ModuleCat.of R (C.term i).Product :=
   (rfl)
@@ -224,62 +253,62 @@ def limComplexι : C.limComplex ⟶ C.productComplex where
     ext x : 2
     exact (ModuleTower.coe_limMap_apply (C.dTower i j) x).symm
 
-/-- The degree-`i` component of the inclusion of the limit complex into the product complex is the
-subtype inclusion of the limit. -/
+/-- The degree-{lean}`i` component of the inclusion of the limit complex into the product complex is
+the subtype inclusion of the limit. -/
 @[simp]
 theorem limComplexι_f_hom (i : ι) : (C.limComplexι.f i).hom = (C.term i).lim.subtype :=
   (rfl)
 
-/-- The shift maps `δ(x)ₙ = xₙ - φₙ(xₙ₊₁)` of the towers of terms, as a chain map of the product
-complex. -/
+/-- The shift maps $`\delta(x)_n = x_n - \varphi_n(x_{n+1})` of the towers of terms, as a chain map
+of the product complex. -/
 def productComplexShift : C.productComplex ⟶ C.productComplex where
   f i := ModuleCat.ofHom (C.term i).shift
   comm' i j _ := by
     ext x : 2
     exact (ModuleTower.shift_natural_apply (C.dTower i j) x).symm
 
-/-- The degree-`i` component of the shift map on the product complex is the shift map on the
-degree-`i` product. -/
+/-- The degree-{lean}`i` component of the shift map on the product complex is the shift map on the
+degree-{lean}`i` product. -/
 @[simp]
 theorem productComplexShift_f_hom (i : ι) : (C.productComplexShift.f i).hom = (C.term i).shift :=
   (rfl)
 
-/-- The projection of the product complex onto the complex `Cₙ`. -/
+/-- The projection of the product complex onto the complex $`C_n`. -/
 def productComplexπ (n : ℕ) : C.productComplex ⟶ C.obj (op n) where
   f i := ModuleCat.ofHom (LinearMap.proj n)
   comm' i j _ := by
     ext x : 2
     exact (ModuleTower.productMap_apply (C.dTower i j) x n).symm
 
-/-- The degree-`i` component of the `n`-th projection of the product complex is the coordinate
-projection `LinearMap.proj n`. -/
+/-- The degree-{lean}`i` component of the {lean}`n`-th projection of the product complex is the
+coordinate projection {name}`LinearMap.proj` $`n`. -/
 @[simp]
 theorem productComplexπ_f_hom (n : ℕ) (i : ι) :
     ((C.productComplexπ n).f i).hom = LinearMap.proj n :=
   (rfl)
 
-/-- The projection of the limit complex onto the complex `Cₙ`. -/
+/-- The projection of the limit complex onto the complex $`C_n`. -/
 def limComplexπ (n : ℕ) : C.limComplex ⟶ C.obj (op n) where
   f i := ModuleCat.ofHom ((C.term i).limπ n)
   comm' i j _ := ModuleCat.hom_ext (ModuleTower.limπ_comp_limMap (C.dTower i j) n).symm
 
-/-- The degree-`i` component of the `n`-th projection of the limit complex is the projection
-`limπ n` of the degree-`i` limit. -/
+/-- The degree-{lean}`i` component of the {lean}`n`-th projection of the limit complex is the
+projection {lean}`(C.term i).limπ n` of the degree-{lean}`i` limit. -/
 @[simp]
 theorem limComplexπ_f_hom (n : ℕ) (i : ι) :
     ((C.limComplexπ n).f i).hom = (C.term i).limπ n :=
   (rfl)
 
-/-- The inclusion of the limit complex into the product complex followed by the `n`-th projection is
-the `n`-th projection of the limit complex. -/
+/-- The inclusion of the limit complex into the product complex followed by the {lean}`n`-th
+projection is the {lean}`n`-th projection of the limit complex. -/
 @[reassoc (attr := simp)]
 theorem limComplexι_comp_productComplexπ (n : ℕ) :
     C.limComplexι ≫ C.productComplexπ n = C.limComplexπ n := by
   ext i : 2
   exact LinearMap.ext fun (x : (C.term i).lim) ↦ ((C.term i).limπ_apply n x).symm
 
-/-- The shift followed by the projection to `Cₙ` is the difference of the projections to `Cₙ`
-and to `Cₙ₊₁`, the latter followed by the transition `Cₙ₊₁ → Cₙ`. -/
+/-- The shift followed by the projection to $`C_n` is the difference of the projections to $`C_n`
+and to $`C_{n+1}`, the latter followed by the transition $`C_{n+1} \to C_n`. -/
 theorem productComplexShift_comp_productComplexπ (n : ℕ) :
     C.productComplexShift ≫ C.productComplexπ n =
       C.productComplexπ n - C.productComplexπ (n + 1) ≫ C.map (homOfLE (Nat.le_succ n)).op := by
@@ -299,7 +328,7 @@ theorem limComplexπ_comp_map {n k : ℕ} (f : op k ⟶ op n) :
   exact (congrArg (· ∘ₗ (C.term i).limπ k) ((C.term i).map_hom_eq_transitionOfLE f)).trans
     ((C.term i).transitionOfLE_comp_limπ _)
 
-/-- The limit complex, with its projections onto the complexes `Cₙ`, as a cone over the tower. -/
+/-- The limit complex, with its projections onto the complexes $`C_n`, as a cone over the tower. -/
 @[expose, implicit_reducible]
 def limComplexCone : Cone C where
   pt := C.limComplex
@@ -311,7 +340,8 @@ def limComplexCone : Cone C where
 theorem limComplexCone_pt : C.limComplexCone.pt = C.limComplex :=
   (rfl)
 
-/-- The component of the limit cone at level `n` is the `n`-th projection of the limit complex. -/
+/-- The component of the limit cone at level {lean}`n` is the {lean}`n`-th projection of the limit
+complex. -/
 @[simp]
 theorem limComplexCone_π_app (n : ℕ) : C.limComplexCone.π.app (op n) = C.limComplexπ n :=
   (rfl)
@@ -326,7 +356,8 @@ end Complexes
 
 section ShortExact
 
-/-- The sequence of complexes `lim C → ∏ₙ Cₙ → ∏ₙ Cₙ` formed by the inclusion and the shift. -/
+/-- The sequence of complexes $`\lim C \to \prod_n C_n \to \prod_n C_n` formed by the inclusion and
+the shift. -/
 @[expose, implicit_reducible, simps]
 def shortComplex : ShortComplex (HomologicalComplex (ModuleCat.{v} R) c) :=
   ShortComplex.mk C.limComplexι C.productComplexShift <| by
@@ -336,10 +367,10 @@ def shortComplex : ShortComplex (HomologicalComplex (ModuleCat.{v} R) c) :=
 variable {C} (hC : ∀ i, Function.Surjective (C.term i).shift)
 
 include hC in
-/-- **The product-complex short exact sequence.** If the shift of a tower of complexes is
-surjective in every degree, for instance if every transition map is surjective in every degree,
-then `0 → lim C → ∏ₙ Cₙ → ∏ₙ Cₙ → 0`, formed by the inclusion and the shift, is a short exact
-sequence of complexes. -/
+/-- *The product-complex short exact sequence.* If the shift of a tower of complexes is surjective
+in every degree, for instance if every transition map is surjective in every degree, then
+$`0 \to \lim C \to \prod_n C_n \to \prod_n C_n \to 0`, formed by the inclusion and the shift, is a
+short exact sequence of complexes. -/
 theorem shortComplex_shortExact : C.shortComplex.ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun i ↦
     { exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2
@@ -351,7 +382,7 @@ end ShortExact
 
 section ProductHomology
 
-/-- The product complex, with its projections, is a product of the complexes `Cₙ`. -/
+/-- The product complex, with its projections, is a product of the complexes $`C_n`. -/
 def isLimitProductComplexFan :
     IsLimit (Fan.mk C.productComplex C.productComplexπ : Fan fun n ↦ C.obj (op n)) :=
   HomologicalComplex.isLimitOfEval _ _ fun i ↦
@@ -361,9 +392,9 @@ def isLimitProductComplexFan :
           -- The two legs are the projection `LinearMap.proj n`, in the same carrier.
           (rfl))
 
-/-- **Homology of the product complex.** The degree-`i` homology of the product complex is the
-product of the degree-`i` homology modules of the complexes `Cₙ`, through the maps induced by the
-projections; see `productHomologyEquiv_apply`. -/
+/-- *Homology of the product complex.* The degree-{lean}`i` homology of the product complex is the
+product of the degree-{lean}`i` homology modules of the complexes $`C_n`, through the maps induced
+by the projections; see {forward}`productHomologyEquiv_apply`. -/
 def productHomologyEquiv (i : ι) :
     C.productComplex.homology i ≃ₗ[R] (C.homology i).Product :=
   (IsLimit.conePointUniqueUpToIso
@@ -371,7 +402,7 @@ def productHomologyEquiv (i : ι) :
       C.isLimitProductComplexFan)
     (ModuleCat.productConeIsLimit fun n ↦ (C.obj (op n)).homology i)).toLinearEquiv
 
-/-- The degree-`i` homology of the product complex maps to the product of the homologies,
+/-- The degree-{lean}`i` homology of the product complex maps to the product of the homologies,
 componentwise by the maps induced by the projections. -/
 @[simp]
 theorem productHomologyEquiv_apply (i : ι) (x : C.productComplex.homology i) (n : ℕ) :
@@ -412,8 +443,8 @@ end ProductHomology
 
 section Milnor
 
-/-- The map `Hⱼ(lim C) → lim Hⱼ(Cₙ)` of the Milnor sequence, induced by the projections of the
-limit complex onto the complexes `Cₙ`. -/
+/-- The map $`H_j(\lim C) \to \lim H_j(C_n)` of the Milnor sequence, induced by the projections of
+the limit complex onto the complexes $`C_n`. -/
 def homologyToLim (j : ι) : C.limComplex.homology j →ₗ[R] (C.homology j).lim :=
   (C.homology j).limLift (fun n ↦ (HomologicalComplex.homologyMap (C.limComplexπ n) j).hom)
     fun n ↦ by
@@ -424,15 +455,15 @@ def homologyToLim (j : ι) : C.limComplex.homology j →ₗ[R] (C.homology j).li
       rw [homology_transition]
       exact congrArg ModuleCat.Hom.hom h
 
-/-- The `n`-th component of the image of a class in the homology of the limit complex is the class
-induced by the `n`-th projection. -/
+/-- The {lean}`n`-th component of the image of a class in the homology of the limit complex is the
+class induced by the {lean}`n`-th projection. -/
 @[simp]
 theorem coe_homologyToLim_apply (j : ι) (x : C.limComplex.homology j) (n : ℕ) :
     (C.homologyToLim j x : (C.homology j).Product) n =
       HomologicalComplex.homologyMap (C.limComplexπ n) j x :=
   ModuleTower.coe_limLift_apply (C.homology j) _ _ x n
 
-/-- The map `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is the map induced by the inclusion into the product
+/-- The map $`H_j(\lim C) \to \lim H_j(C_n)` is the map induced by the inclusion into the product
 complex, read in the product of the homologies. -/
 theorem coe_homologyToLim (j : ι) (x : C.limComplex.homology j) :
     (C.homologyToLim j x : (C.homology j).Product) =
@@ -440,9 +471,9 @@ theorem coe_homologyToLim (j : ι) (x : C.limComplex.homology j) :
   funext fun n ↦ (C.coe_homologyToLim_apply j x n).trans
     (C.productHomologyEquiv_homologyMap_limComplexι j x n).symm
 
-/-- If no differential reaches degree `j`, then `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is injective: homology in
-degree `j` is the module of cycles, and the cycles of the limit complex embed in the limit of the
-cycles. -/
+/-- If no differential reaches degree {lean}`j`, then $`H_j(\lim C) \to \lim H_j(C_n)` is injective:
+homology in degree {lean}`j` is the module of cycles, and the cycles of the limit complex embed in
+the limit of the cycles. -/
 theorem homologyToLim_injective_of_forall_not_rel {j : ι} (hj : ∀ i, ¬c.Rel i j) :
     Function.Injective (C.homologyToLim j) := by
   -- No differential reaches degree `j`, so homology in degree `j` is the module of cycles.
@@ -509,9 +540,9 @@ private theorem range_shift_le_ker {i j : ι} (hij : c.Rel i j) :
     ← productHomologyEquiv_homologyMap_productComplexShift, LinearEquiv.symm_apply_apply]
   exact connecting_homologyMap_productComplexShift hC hij y
 
-/-- The map `lim¹ Hᵢ(Cₙ) → Hⱼ(lim C)` of the Milnor sequence, for `c.Rel i j`: the connecting map
-of the product-complex short exact sequence, read on the product of the homologies, descends to
-the cokernel `lim¹` of the shift. -/
+/-- The map $`\lim^1 H_i(C_n) \to H_j(\lim C)` of the Milnor sequence, for {lean}`c.Rel i j`: the
+connecting map of the product-complex short exact sequence, read on the product of the homologies,
+descends to the cokernel $`\lim^1` of the shift. -/
 def limOneToHomology {i j : ι} (hij : c.Rel i j) :
     (C.homology i).limOne →ₗ[R] C.limComplex.homology j :=
   (LinearMap.range (C.homology i).shift).liftQ
@@ -527,8 +558,8 @@ theorem limOneToHomology_mk {i j : ι} (hij : c.Rel i j) (x : (C.homology i).Pro
   rw [limOneToHomology, Submodule.liftQ_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     connecting]
 
-/-- **Exactness of the Milnor sequence at `lim¹`.** For a tower whose shift is surjective in
-every degree, the map `lim¹ Hᵢ(Cₙ) → Hⱼ(lim C)` is injective. -/
+/-- *Exactness of the Milnor sequence at $`\lim^1`.* For a tower whose shift is surjective in
+every degree, the map $`\lim^1 H_i(C_n) \to H_j(\lim C)` is injective. -/
 theorem limOneToHomology_injective {i j : ι} (hij : c.Rel i j) :
     Function.Injective (C.limOneToHomology hC hij) := by
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -543,9 +574,9 @@ theorem limOneToHomology_injective {i j : ι} (hij : c.Rel i j) :
   rw [← productHomologyEquiv_homologyMap_productComplexShift]
   exact (C.productHomologyEquiv i).eq_symm_apply.1 hy
 
-/-- **Exactness of the Milnor sequence at `Hⱼ(lim C)`.** For a tower whose shift is surjective
-in every degree, the image of `lim¹ Hᵢ(Cₙ) → Hⱼ(lim C)` is the kernel of
-`Hⱼ(lim C) → lim Hⱼ(Cₙ)`. -/
+/-- *Exactness of the Milnor sequence at $`H_j(\lim C)`.* For a tower whose shift is surjective
+in every degree, the image of $`\lim^1 H_i(C_n) \to H_j(\lim C)` is the kernel of
+$`H_j(\lim C) \to \lim H_j(C_n)`. -/
 theorem exact_limOneToHomology_homologyToLim {i j : ι} (hij : c.Rel i j) :
     Function.Exact (C.limOneToHomology hC hij) (C.homologyToLim j) := by
   -- `homologyToLim` is the inclusion into the product complex followed by the isomorphism
@@ -558,8 +589,8 @@ theorem exact_limOneToHomology_homologyToLim {i j : ι} (hij : c.Rel i j) :
     exact_connecting_homologyMap_limComplexι hC hij x
 
 include hC in
-/-- **Exactness of the Milnor sequence at `lim Hⱼ(Cₙ)`.** For a tower whose shift is surjective
-in every degree, the map `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is surjective. -/
+/-- *Exactness of the Milnor sequence at $`\lim H_j(C_n)`.* For a tower whose shift is surjective
+in every degree, the map $`H_j(\lim C) \to \lim H_j(C_n)` is surjective. -/
 theorem homologyToLim_surjective (j : ι) : Function.Surjective (C.homologyToLim j) := by
   intro y
   -- The homology class of the product complex corresponding to `y` is killed by the shift, hence
@@ -576,9 +607,9 @@ theorem homologyToLim_surjective (j : ι) : Function.Surjective (C.homologyToLim
   exact (C.productHomologyEquiv j).eq_symm_apply.1 hx
 
 include hC in
-/-- If the shift of every tower of terms is surjective and `lim¹ Hᵢ(Cₙ)` vanishes, for instance
-when the tower of degree-`i` homology modules is Mittag-Leffler, then `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is
-bijective. -/
+/-- If the shift of every tower of terms is surjective and $`\lim^1 H_i(C_n)` vanishes, for instance
+when the tower of degree-{lean}`i` homology modules is Mittag-Leffler, then
+$`H_j(\lim C) \to \lim H_j(C_n)` is bijective. -/
 theorem homologyToLim_bijective {i j : ι} (hij : c.Rel i j)
     [Subsingleton (C.homology i).limOne] : Function.Bijective (C.homologyToLim j) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, homologyToLim_surjective hC j⟩
@@ -586,8 +617,8 @@ theorem homologyToLim_bijective {i j : ι} (hij : c.Rel i j)
   rw [Subsingleton.elim y 0, map_zero]
 
 include hC in
-/-- If the shift is surjective in every degree and `lim¹ Hᵢ(Cₙ)` vanishes for every `i` followed
-by `j`, then `Hⱼ(lim C) → lim Hⱼ(Cₙ)` is bijective. -/
+/-- If the shift is surjective in every degree and $`\lim^1 H_i(C_n)` vanishes for every $`i`
+followed by {lean}`j`, then $`H_j(\lim C) \to \lim H_j(C_n)` is bijective. -/
 theorem homologyToLim_bijective_of_subsingleton_limOne (j : ι)
     (h : ∀ i, c.Rel i j → Subsingleton (C.homology i).limOne) :
     Function.Bijective (C.homologyToLim j) := by
@@ -613,8 +644,9 @@ theorem transition_comp_homologyMap_π (s : Cone C) (j : ι) (n : ℕ) :
   exact congrArg ModuleCat.Hom.hom ((HomologicalComplex.homologyMap_comp _ _ j).symm.trans
     (congrArg (HomologicalComplex.homologyMap · j) (s.w (homOfLE (Nat.le_succ n)).op)))
 
-/-- The Milnor map composed with the map induced on homology by a comparison `φ : s.pt ⟶ lim C`
-of a cone `s` is the map into `lim Hⱼ(Cₙ)` induced by the legs of `s`. -/
+/-- The Milnor map composed with the map induced on homology by a comparison {lean}`φ` :
+{lean}`s.pt` $`\to \lim C` of a cone {lean}`s` is the map into $`\lim H_j(C_n)` induced by the legs
+of {lean}`s`. -/
 theorem homologyToLim_comp_homologyMap (s : Cone C) (φ : s.pt ⟶ C.limComplex)
     (hφ : ∀ n : ℕ, φ ≫ C.limComplexπ n = s.π.app (op n)) (j : ι) :
     C.homologyToLim j ∘ₗ (HomologicalComplex.homologyMap φ j).hom =
@@ -633,11 +665,12 @@ theorem homologyToLim_comp_homologyMap (s : Cone C) (φ : s.pt ⟶ C.limComplex)
     (fun n ↦ (HomologicalComplex.homologyMap (s.π.app (op n)) j).hom)
     (transition_comp_homologyMap_π s j) n) x).symm
 
-/-- **Quasi-isomorphisms into the limit of a tower of complexes.** Let `C` be a tower of complexes
-whose shift is surjective in every degree, for instance one whose transitions are surjective in
-every degree. If `s` is a cone over `C` whose legs `s.pt → Cₙ` induce isomorphisms on the
-degree-`j` homology for all sufficiently large `n`, for every `j`, then the induced map from `s.pt`
-to the limit complex is a quasi-isomorphism. -/
+/-- *Quasi-isomorphisms into the limit of a tower of complexes.* Let {lean}`C` be a tower of
+complexes whose shift is surjective in every degree, for instance one whose transitions are
+surjective in every degree. If {lean}`s` is a cone over {lean}`C` whose legs
+$`s_{\mathrm{pt}} \to C_n` induce isomorphisms on the degree-$`j` homology for all sufficiently
+large $`n`, for every $`j`, then the induced map from {lean}`s.pt` to the limit complex is a
+quasi-isomorphism. -/
 theorem quasiIso_isLimitLimComplexCone_lift (hC : ∀ i, Function.Surjective (C.term i).shift)
     (s : Cone C) (hs : ∀ j, ∃ N, ∀ n, N ≤ n → QuasiIsoAt (s.π.app (op n)) j) :
     QuasiIso (C.isLimitLimComplexCone.lift s) := by
@@ -669,11 +702,12 @@ theorem quasiIso_isLimitLimComplexCone_lift (hC : ∀ i, Function.Surjective (C.
   rw [← hcomp, LinearMap.coe_comp] at h
   exact (hlim.of_comp_iff' _).1 h
 
-/-- **Projections of a limit with eventually invertible homology.** Let `C` be a tower of complexes
-whose shift is surjective in every degree, and suppose that from the index `N` on, the transitions
-of `C` induce isomorphisms on homology in degree `j` and epimorphisms on homology in the degrees `i`
-with `c.Rel i j`. Then for every `n ≥ N`, the projection `lim C → Cₙ` induces an isomorphism on
-degree-`j` homology. -/
+/-- *Projections of a limit with eventually invertible homology.* Let {lean}`C` be a tower of
+complexes whose shift is surjective in every degree, and suppose that from the index {lean}`N` on,
+the transitions of {lean}`C` induce isomorphisms on homology in degree {lean}`j` and epimorphisms on
+homology in the degrees $`i` with $`i` and $`j` related by the shape $`c`
+({name}`ComplexShape.Rel`). Then for every $`n \ge N`, the projection $`\lim C \to C_n` induces an
+isomorphism on degree-{lean}`j` homology. -/
 theorem quasiIsoAt_limComplexπ (hC : ∀ i, Function.Surjective (C.term i).shift) (j : ι) (N : ℕ)
     (hj : ∀ k, N ≤ k → QuasiIsoAt (C.map (homOfLE (Nat.le_succ k)).op) j)
     (hi : ∀ i, c.Rel i j → ∀ k, N ≤ k →
@@ -704,20 +738,24 @@ section Cone
 
 variable {C} (s : Cone C)
 
-/-- The map `Hⱼ(s.pt) → lim Hⱼ(Cₙ)` induced by the legs of a cone `s` over a tower of complexes.
-For the limit cone it is the map `ComplexTower.homologyToLim` of the Milnor sequence. -/
+/-- The map $`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` induced by the legs of a cone {lean}`s` over a
+tower of complexes. For the limit cone it is the map {name}`ComplexTower.homologyToLim` of the
+Milnor sequence. -/
 def coneHomologyToLim (j : ι) : s.pt.homology j →ₗ[R] (C.homology j).lim :=
   (C.homology j).limLift (fun n ↦ (HomologicalComplex.homologyMap (s.π.app (op n)) j).hom)
     (transition_comp_homologyMap_π s j)
 
-/-- The components of the map `Hⱼ(s.pt) → lim Hⱼ(Cₙ)` are the maps induced by the legs of `s`. -/
+/-- The components of the map $`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` are the maps induced by the
+legs of {lean}`s`.
+-/
 theorem limπ_coneHomologyToLim (j : ι) (n : ℕ) (x : s.pt.homology j) :
     (C.homology j).limπ n (C.coneHomologyToLim s j x) =
       HomologicalComplex.homologyMap (s.π.app (op n)) j x :=
   LinearMap.congr_fun ((C.homology j).limπ_comp_limLift _ (transition_comp_homologyMap_π s j) n) x
 
-/-- The `n`-th component of the image of a class under `Hⱼ(s.pt) → lim Hⱼ(Cₙ)` is the class
-induced by the `n`-th leg of `s`. -/
+/-- The {lean}`n`-th component of the image of a class under
+$`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` is the class induced by the {lean}`n`-th leg of {lean}`s`.
+-/
 @[simp]
 theorem coe_coneHomologyToLim_apply (j : ι) (x : s.pt.homology j) (n : ℕ) :
     (C.coneHomologyToLim s j x : (C.homology j).Product) n =
@@ -726,8 +764,8 @@ theorem coe_coneHomologyToLim_apply (j : ι) (x : s.pt.homology j) (n : ℕ) :
 
 variable {s} (hs : IsLimit s)
 
-/-- For a limit cone `s`, the map `Hⱼ(s.pt) → lim Hⱼ(Cₙ)` is the Milnor map of the limit complex,
-after identifying `s.pt` with the limit complex. -/
+/-- For a limit cone {lean}`s`, the map $`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` is the Milnor map
+of the limit complex, after identifying {lean}`s.pt` with the limit complex. -/
 theorem coneHomologyToLim_eq (j : ι) :
     C.coneHomologyToLim s j = C.homologyToLim j ∘ₗ
       (HomologicalComplex.homologyMap (hs.conePointUniqueUpToIso C.isLimitLimComplexCone).hom
@@ -739,22 +777,24 @@ theorem coneHomologyToLim_eq (j : ι) :
 
 variable (hC : ∀ i, Function.Surjective (C.term i).shift)
 
-/-- The map `lim¹ Hᵢ(Cₙ) → Hⱼ(s.pt)` of the Milnor sequence of a limit cone `s`, for `c.Rel i j`:
-the map `ComplexTower.limOneToHomology`, after identifying the limit complex with `s.pt`. -/
+/-- The map $`\lim^1 H_i(C_n) \to H_j(s_{\mathrm{pt}})` of the Milnor sequence of a limit cone
+{lean}`s`, for {lean}`c.Rel i j`: the map {name}`ComplexTower.limOneToHomology`, after identifying
+the limit complex with {lean}`s.pt`. -/
 def limOneToConeHomology {i j : ι} (hij : c.Rel i j) :
     (C.homology i).limOne →ₗ[R] s.pt.homology j :=
   (HomologicalComplex.homologyMap (hs.conePointUniqueUpToIso C.isLimitLimComplexCone).inv j).hom ∘ₗ
     C.limOneToHomology hC hij
 
-/-- **Exactness of the Milnor sequence of a limit cone at `lim¹`.** For a tower whose shift is
-surjective in every degree, the map `lim¹ Hᵢ(Cₙ) → Hⱼ(s.pt)` is injective. -/
+/-- *Exactness of the Milnor sequence of a limit cone at $`\lim^1`.* For a tower whose shift is
+surjective in every degree, the map $`\lim^1 H_i(C_n) \to H_j(s_{\mathrm{pt}})` is injective. -/
 theorem limOneToConeHomology_injective {i j : ι} (hij : c.Rel i j) :
     Function.Injective (C.limOneToConeHomology hs hC hij) :=
   ((HomologicalComplex.homologyMapIso (hs.conePointUniqueUpToIso C.isLimitLimComplexCone)
     j).toLinearEquiv.symm.injective).comp (limOneToHomology_injective hC hij)
 
-/-- **Exactness of the Milnor sequence of a limit cone at `Hⱼ(s.pt)`.** The image of
-`lim¹ Hᵢ(Cₙ) → Hⱼ(s.pt)` is the kernel of `Hⱼ(s.pt) → lim Hⱼ(Cₙ)`. -/
+/-- *Exactness of the Milnor sequence of a limit cone at $`H_j(s_{\mathrm{pt}})`.* The image of
+$`\lim^1 H_i(C_n) \to H_j(s_{\mathrm{pt}})` is the kernel of
+$`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)`. -/
 theorem exact_limOneToConeHomology_coneHomologyToLim {i j : ι} (hij : c.Rel i j) :
     Function.Exact (C.limOneToConeHomology hs hC hij) (C.coneHomologyToLim s j) := by
   let e := (HomologicalComplex.homologyMapIso
@@ -766,8 +806,8 @@ theorem exact_limOneToConeHomology_coneHomologyToLim {i j : ι} (hij : c.Rel i j
   exact LinearMap.ext fun x ↦ congrArg (C.homologyToLim j) (e.apply_symm_apply x)
 
 include hs hC in
-/-- **Exactness of the Milnor sequence of a limit cone at `lim Hⱼ(Cₙ)`.** For a tower whose shift
-is surjective in every degree, the map `Hⱼ(s.pt) → lim Hⱼ(Cₙ)` is surjective. -/
+/-- *Exactness of the Milnor sequence of a limit cone at $`\lim H_j(C_n)`.* For a tower whose shift
+is surjective in every degree, the map $`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` is surjective. -/
 theorem coneHomologyToLim_surjective (j : ι) : Function.Surjective (C.coneHomologyToLim s j) := by
   rw [coneHomologyToLim_eq hs, LinearMap.coe_comp]
   exact (homologyToLim_surjective hC j).comp
@@ -775,8 +815,8 @@ theorem coneHomologyToLim_surjective (j : ι) : Function.Surjective (C.coneHomol
       j).toLinearEquiv.surjective
 
 include hs hC in
-/-- If `lim¹ Hᵢ(Cₙ)` vanishes for every `i` followed by `j`, the map `Hⱼ(s.pt) → lim Hⱼ(Cₙ)` of a
-limit cone is bijective. -/
+/-- If $`\lim^1 H_i(C_n)` vanishes for every $`i` followed by {lean}`j`, the map
+$`H_j(s_{\mathrm{pt}}) \to \lim H_j(C_n)` of a limit cone is bijective. -/
 theorem coneHomologyToLim_bijective_of_subsingleton_limOne (j : ι)
     (h : ∀ i, c.Rel i j → Subsingleton (C.homology i).limOne) :
     Function.Bijective (C.coneHomologyToLim s j) := by

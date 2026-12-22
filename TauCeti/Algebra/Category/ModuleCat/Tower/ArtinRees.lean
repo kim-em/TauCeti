@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.AdicSystem
 import TauCeti.RingTheory.Ideal.ArtinRees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin–Rees lemma for adic systems
 
-Let `A` be a noetherian ring, `I`-adically precomplete for an ideal `I`, and let `u : (Mₙ) ⟶ (Nₙ)`
-be a morphism of `I`-adic systems of `A`-modules with `N₀` finite. If the limit
-`lim u : lim Mₙ → lim Nₙ` is injective, the levelwise kernels `ker uₙ` need not vanish: for
-multiplication by `t` on the reductions of `k⟦t⟧`, the kernel at level `n` is `tⁿ k⟦t⟧ ⧸ tⁿ⁺¹ k⟦t⟧`.
-They are nevertheless uniformly pro-zero: there is `c` such that every element of `ker u_{n+c}`
-maps to zero in `Mₙ` (`IsAdicSystem.exists_transitionOfLE_eq_zero_of_injective_limMap`).
+Let $`A` be a noetherian ring, $`I`-adically precomplete for an ideal $`I`, and let
+$`u : (M_n) \longrightarrow (N_n)` be a morphism of $`I`-adic systems of $`A`-modules with $`N_0`
+finite. If the limit $`\lim u : \lim M_n \to \lim N_n` is injective, the levelwise kernels
+$`\ker u_n` need not vanish: for multiplication by $`t` on the reductions of $`k[[t]]`, the kernel
+at level $`n` is $`t^n k[[t]] / t^{n+1} k[[t]]`. They are nevertheless uniformly pro-zero: there is
+$`c` such that every element of $`\ker u_{n+c}` maps to zero in $`M_n`
+({forward (full := TauCeti.ModuleTower.IsAdicSystem.exists_transitionOfLE_eq_zero_of_injective_limMap)}`IsAdicSystem.exists_transitionOfLE_eq_zero_of_injective_limMap`).
 
-This is the Artin–Rees lemma for the finite module `lim Nₙ` and its submodule `lim u (lim Mₙ)`,
-transported through the identifications `Mₙ = lim Mₙ ⧸ I^{n+1} lim Mₙ` of an adic system over a
-precomplete ring (`IsAdicSystem.ker_limπ`). It is the algebraic input to the description of
-monomorphisms of coherent modules on the formal completion of a noetherian scheme (Stacks,
-Lemmas 30.23.2 and 30.23.4).
+This is the Artin–Rees lemma for the finite module $`\lim N_n` and its submodule
+$`\lim(u, \lim M_n)`, transported through the identifications $`M_n = \lim M_n / I^{n+1} \lim M_n`
+of an adic system over a precomplete ring
+({name (full := TauCeti.ModuleTower.IsAdicSystem.ker_limπ)}`IsAdicSystem.ker_limπ`). It is the
+algebraic input to the description of monomorphisms of coherent modules on the formal completion of
+a noetherian scheme (Stacks, Lemmas 30.23.2 and 30.23.4).
 
 ## Main results
 
-* `TauCeti.ModuleTower.IsAdicSystem.exists_transitionOfLE_eq_zero_of_injective_limMap`: the
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.exists_transitionOfLE_eq_zero_of_injective_limMap`: the
   levelwise kernels of a morphism of finite adic systems with injective limit are uniformly
   pro-zero.
 
@@ -46,10 +51,10 @@ universe v u
 variable {A : Type u} [CommRing A] {I : Ideal A} [IsNoetherianRing A] [IsPrecomplete I A]
   {F G : ModuleTower.{v} A} [Module.Finite A (G.obj (op 0))]
 
-/-- **Artin–Rees for adic systems.** Over a noetherian `I`-adically precomplete ring, let
-`u : (Mₙ) ⟶ (Nₙ)` be a morphism of `I`-adic systems with `N₀` finite whose limit is injective.
-Then there is `c` such that for every `n`, an element of `M_{n+c}` killed by `u_{n+c}` maps to zero
-in `Mₙ`. -/
+/-- *Artin–Rees for adic systems.* Over a noetherian {lean}`I`-adically precomplete ring, let
+$`u : (M_n) \longrightarrow (N_n)` be a morphism of {lean}`I`-adic systems with $`N_0` finite whose
+limit is injective. Then there is $`c` such that for every $`n`, an element of $`M_{n+c}` killed by
+$`u_{n+c}` maps to zero in $`M_n`. -/
 theorem exists_transitionOfLE_eq_zero_of_injective_limMap (hF : F.IsAdicSystem I)
     (hG : G.IsAdicSystem I) (u : F ⟶ G) (hu : Function.Injective (limMap u)) :
     ∃ c, ∀ n (x : F.obj (op (n + c))), (u.app (op (n + c))).hom x = 0 →

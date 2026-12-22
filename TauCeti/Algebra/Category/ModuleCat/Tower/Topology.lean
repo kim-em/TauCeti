@@ -10,44 +10,49 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse limit topology on the limit of a tower of modules
 
-The limit `lim A` of a tower of modules `A₀ ← A₁ ← A₂ ← ⋯` is the module of compatible families
-(`TauCeti.ModuleTower.lim`). Regarding every term `Aₙ` as a discrete space, it carries the inverse
-limit topology: the kernels of the projections `lim A → Aₙ` form a basis of neighbourhoods of zero,
-so two families are close when they agree in many coordinates. This file puts this topology on
-`lim A`, together with the uniform structure of its additive group.
+The limit $`\lim A` of a tower of modules $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots` is
+the module of compatible families ({name}`TauCeti.ModuleTower.lim`). Regarding every term $`A_n` as
+a discrete space, it carries the inverse limit topology: the kernels of the projections
+$`\lim A \to A_n` form a basis of neighbourhoods of zero, so two families are close when they agree
+in many coordinates. This file puts this topology on $`\lim A`, together with the uniform structure
+of its additive group.
 
 The topology is Hausdorff, since a compatible family with all coordinates zero is zero, and it is
 complete: a Cauchy sequence has eventually constant coordinates, and these constant values form a
 compatible family. It is linear over the ring of scalars, and every projection is locally constant.
-A map into `lim A` has dense range exactly when every point of `lim A` agrees in each coordinate
-with a point of its range. This is the setting for completions `lim M ⧸ Jₙ` of a module along a
+A map into $`\lim A` has dense range exactly when every point of $`\lim A` agrees in each coordinate
+with a point of its range. This is the setting for completions $`\lim M / J_n` of a module along a
 decreasing family of submodules, such as completed enveloping algebras of affine Lie algebras.
 
 ## Main definitions
 
-* `TauCeti.ModuleTower.limFilterBasis`: the kernels of the projections, as a filter basis.
-* The instances `TopologicalSpace`, `UniformSpace`, `IsTopologicalAddGroup`, `IsUniformAddGroup`
-  and `IsLinearTopology` on `lim A`.
+* {forward}`TauCeti.ModuleTower.limFilterBasis`: the kernels of the projections, as a filter basis.
+* The instances {name}`TopologicalSpace`, {name}`UniformSpace`, {name}`IsTopologicalAddGroup`,
+  {name}`IsUniformAddGroup` and {name}`IsLinearTopology` on $`\lim A`.
 
 ## Main results
 
-* `TauCeti.ModuleTower.hasBasis_nhds_zero`: the kernels of the projections form a basis of
+* {forward}`TauCeti.ModuleTower.hasBasis_nhds_zero`: the kernels of the projections form a basis of
   neighbourhoods of zero.
-* `TauCeti.ModuleTower.tendsto_nhds_iff`: convergence is eventual agreement in every coordinate.
-* `TauCeti.ModuleTower.isClosed_ker_limπ`: the kernels of the projections are closed.
-* `TauCeti.ModuleTower.isLocallyConstant_limπ`: the projections are locally constant.
-* `TauCeti.ModuleTower.instT2Space`, `TauCeti.ModuleTower.instCompleteSpace`: the limit is
-  Hausdorff and complete.
-* `TauCeti.ModuleTower.denseRange_iff`: a map has dense range when its range meets every coordinate
-  class of the limit.
+* {forward}`TauCeti.ModuleTower.tendsto_nhds_iff`: convergence is eventual agreement in every
+  coordinate.
+* {forward}`TauCeti.ModuleTower.isClosed_ker_limπ`: the kernels of the projections are closed.
+* {forward}`TauCeti.ModuleTower.isLocallyConstant_limπ`: the projections are locally constant.
+* {forward}`TauCeti.ModuleTower.instT2Space`, {forward}`TauCeti.ModuleTower.instCompleteSpace`: the
+  limit is Hausdorff and complete.
+* {forward}`TauCeti.ModuleTower.denseRange_iff`: a map has dense range when its range meets every
+  coordinate class of the limit.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter III, §7, for inverse limits of topological groups.
+* N. Bourbaki, _General Topology_, Chapter III, §7, for inverse limits of topological groups.
 -/
 
 public section
@@ -60,8 +65,8 @@ universe v u
 
 variable {R : Type u} [Ring R] (F : ModuleTower.{v} R)
 
-/-- The kernels of the projections `lim A → Aₙ`, as a filter basis of the additive group
-`lim A`. -/
+/-- The kernels of the projections $`\lim A \to A_n`, as a filter basis of the additive group
+$`\lim A`. -/
 @[instance_reducible]
 def limFilterBasis : AddGroupFilterBasis F.lim :=
   addGroupFilterBasisOfComm (Set.range fun n : ℕ ↦ (LinearMap.ker (F.limπ n) : Set F.lim))
@@ -88,7 +93,7 @@ instance : TopologicalSpace F.lim :=
 instance : IsTopologicalAddGroup F.lim :=
   F.limFilterBasis.isTopologicalAddGroup
 
-/-- The kernels of the projections `lim A → Aₙ` form a basis of neighbourhoods of zero. -/
+/-- The kernels of the projections $`\lim A \to A_n` form a basis of neighbourhoods of zero. -/
 theorem hasBasis_nhds_zero :
     (𝓝 (0 : F.lim)).HasBasis (fun _ : ℕ ↦ True)
       (fun n ↦ (LinearMap.ker (F.limπ n) : Set F.lim)) := by
@@ -97,8 +102,8 @@ theorem hasBasis_nhds_zero :
     exact ⟨n, trivial, subset_rfl⟩
   · exact fun n _ ↦ ⟨_, ⟨n, rfl⟩, subset_rfl⟩
 
-/-- The families agreeing with `x` in the `n`-th coordinate form a basis of neighbourhoods of
-`x`. -/
+/-- The families agreeing with {lean}`x` in the $`n`-th coordinate form a basis of neighbourhoods of
+{lean}`x`. -/
 theorem hasBasis_nhds (x : F.lim) :
     (𝓝 x).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ {y | F.limπ n y = F.limπ n x}) := by
   rw [← nhds_translation_sub x]
@@ -107,8 +112,8 @@ theorem hasBasis_nhds (x : F.lim) :
   simp [sub_eq_zero]
 
 variable {F} in
-/-- A family of points of the limit converges to `x` exactly when, in every coordinate, it
-eventually agrees with `x`. -/
+/-- A family of points of the limit converges to {lean}`x` exactly when, in every coordinate, it
+eventually agrees with {lean}`x`. -/
 theorem tendsto_nhds_iff {ι : Type*} {l : Filter ι} {f : ι → F.lim} {x : F.lim} :
     Tendsto f l (𝓝 x) ↔ ∀ n : ℕ, ∀ᶠ i in l, F.limπ n (f i) = F.limπ n x := by
   simp [(F.hasBasis_nhds x).tendsto_right_iff]
@@ -125,8 +130,8 @@ theorem isOpen_ker_limπ (n : ℕ) : IsOpen (LinearMap.ker (F.limπ n) : Set F.l
 theorem isClosed_ker_limπ (n : ℕ) : IsClosed (LinearMap.ker (F.limπ n) : Set F.lim) :=
   (LinearMap.ker (F.limπ n)).toAddSubgroup.isClosed_of_isOpen (F.isOpen_ker_limπ n)
 
-/-- The projections `lim A → Aₙ` are locally constant: they are continuous for the discrete
-topology on `Aₙ`. -/
+/-- The projections $`\lim A \to A_n` are locally constant: they are continuous for the discrete
+topology on $`A_n`. -/
 theorem isLocallyConstant_limπ (n : ℕ) : IsLocallyConstant (F.limπ n) :=
   (IsLocallyConstant.iff_eventually_eq _).2 fun x ↦ (F.hasBasis_nhds x).mem_of_mem (i := n) trivial
 

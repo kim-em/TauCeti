@@ -7,39 +7,46 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Topology.Homology
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the scalars of a topological module
 
-A topological module over a topological ring `R` is in particular a topological abelian group,
-that is a topological `ℤ`-module for the canonical action of `ℤ`, and a continuous `R`-linear map
-is a continuous `ℤ`-linear map. This file packages that observation as the functor
-`TopModuleCat.restrictScalarsInt : TopModuleCat R ⥤ TopModuleCat ℤ` and proves that it preserves
-homology: the kernel of a continuous linear map and the cokernel with its quotient topology do not
-see the scalars, so the functor preserves kernels and cokernels, hence homology.
+A topological module over a topological ring $`R` is in particular a topological abelian group, that
+is a topological $`\mathbb{Z}`-module for the canonical action of $`\mathbb{Z}`, and a continuous
+$`R`-linear map is a continuous $`\mathbb{Z}`-linear map. This file packages that observation as the
+functor {forward}`TopModuleCat.restrictScalarsInt`, from topological $`R`-modules to topological
+$`\mathbb{Z}`-modules, and proves that it preserves homology: the kernel of a continuous linear map
+and the cokernel with its quotient topology do not see the scalars, so the functor preserves
+kernels and cokernels, hence homology.
 
-The target ring is `ℤ` and not an arbitrary ring `S` with a ring homomorphism `S →+* R`: only for
-`ℤ` does every topological `R`-module carry a *canonical* `S`-module structure, the one every
-statement about topological abelian groups already uses, and restricting scalars along
-`Int.castRingHom R` would produce the structure `Module.compHom`, which agrees with the canonical
-one only propositionally. The application is continuous cohomology: Mathlib's
-`continuousCohomology n X` for `X : TopRep R G` is the homology of a complex of topological
-`R`-modules, and forgetting the scalars identifies it with the cohomology of the underlying
-topological representation over `ℤ`, on which the explicit low-degree descriptions are stated.
+The target ring is $`\mathbb{Z}` and not an arbitrary ring $`S` with a ring homomorphism from $`S`
+to $`R`: only for $`\mathbb{Z}` does every topological $`R`-module carry a _canonical_ $`S`-module
+structure, the one every statement about topological abelian groups already uses, and restricting
+scalars along {name}`Int.castRingHom` of $`R` would produce the structure {name}`Module.compHom`,
+which agrees with the canonical one only propositionally. The application is continuous cohomology:
+Mathlib's $`\operatorname{continuousCohomology}(n, X)` for $`X : \operatorname{TopRep}(R, G)` is the
+homology of a complex of topological $`R`-modules, and forgetting the scalars identifies it with the
+cohomology of the underlying topological representation over $`\mathbb{Z}`, on which the explicit
+low-degree descriptions are stated.
 
 ## Main definitions
 
-* `TopModuleCat.restrictScalarsInt`: the functor forgetting the scalars, with its instances
-  `Additive` and `PreservesHomology`.
-* `TopModuleCat.restrictScalarsInt.kerEquiv`, `TopModuleCat.restrictScalarsInt.cokerEquiv`: the
-  kernel and the cokernel of a continuous linear map, computed after forgetting the scalars, are
-  the kernel and the cokernel computed before.
+* {forward}`TopModuleCat.restrictScalarsInt`: the functor forgetting the scalars, with its instances
+  {name}`Additive` and {name (full := CategoryTheory.Functor.PreservesHomology)}`PreservesHomology`.
+* {forward}`TopModuleCat.restrictScalarsInt.kerEquiv`,
+  {forward}`TopModuleCat.restrictScalarsInt.cokerEquiv`: the kernel and the cokernel of a continuous
+  linear map, computed after forgetting the scalars, are the kernel and the cokernel computed
+  before.
 
 ## Main results
 
-* `TopModuleCat.restrictScalarsInt.preservesHomology`: forgetting the scalars preserves homology,
-  so that `CategoryTheory.ShortComplex.mapHomologyIso` identifies the homology computed after
-  forgetting the scalars with the underlying topological abelian group of the homology.
+* {forward}`TopModuleCat.restrictScalarsInt.preservesHomology`: forgetting the scalars preserves
+  homology, so that {name}`CategoryTheory.ShortComplex.mapHomologyIso` identifies the homology
+  computed after forgetting the scalars with the underlying topological abelian group of the
+  homology.
 -/
 
 public section
@@ -54,20 +61,22 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
 
 /-! ### The functor -/
 
-/-- Forgetting the scalars of a topological `R`-module: the underlying topological abelian group,
-as a topological `ℤ`-module for the canonical action of `ℤ`, with a continuous `R`-linear map read
-as a continuous `ℤ`-linear map. The body is exposed because a consumer must see that the
-underlying type of `restrictScalarsInt.obj M` is that of `M` before it can name its elements. -/
+/-- Forgetting the scalars of a topological {lean}`R`-module: the underlying topological abelian
+group, as a topological $`\mathbb{Z}`-module for the canonical action of $`\mathbb{Z}`, with a
+continuous {lean}`R`-linear map read as a continuous $`\mathbb{Z}`-linear map. The body is exposed
+because a consumer must see that the underlying type of the image of $`M` under this functor is
+that of $`M` before it can name its elements. -/
 @[expose] def restrictScalarsInt : TopModuleCat.{v} R ⥤ TopModuleCat.{v} ℤ where
   obj M := of ℤ M
   map f := ofHom (f.hom.restrictScalars ℤ)
 
-/-- The object underlying `M` after forgetting the scalars is `M` as a topological `ℤ`-module. -/
+/-- The object underlying {lean}`M` after forgetting the scalars is {lean}`M` as a topological
+$`\mathbb{Z}`-module. -/
 @[simp]
 theorem restrictScalarsInt_obj (M : TopModuleCat.{v} R) : restrictScalarsInt.obj M = of ℤ M :=
   (rfl)
 
-/-- Forgetting the scalars of a morphism restricts its scalars to `ℤ`. -/
+/-- Forgetting the scalars of a morphism restricts its scalars to $`\mathbb{Z}`. -/
 theorem restrictScalarsInt_map_hom {M N : TopModuleCat.{v} R} (f : M ⟶ N) :
     (restrictScalarsInt.map f).hom = f.hom.restrictScalars ℤ :=
   (rfl)
@@ -87,8 +96,8 @@ variable {M N : TopModuleCat.{v} R} (f : M ⟶ N)
 
 /-! ### Kernels -/
 
-/-- The kernel of `f`, computed after forgetting the scalars, is the kernel of `f` computed before,
-as a topological `ℤ`-module. -/
+/-- The kernel of {lean}`f`, computed after forgetting the scalars, is the kernel of {lean}`f`
+computed before, as a topological $`\mathbb{Z}`-module. -/
 def kerEquiv : ker (restrictScalarsInt.map f) ≃L[ℤ] restrictScalarsInt.obj (ker f) where
   toFun x := ⟨x.val, x.property⟩
   invFun x := ⟨x.val, x.property⟩
@@ -99,18 +108,18 @@ def kerEquiv : ker (restrictScalarsInt.map f) ≃L[ℤ] restrictScalarsInt.obj (
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- `kerEquiv` is the identity on the underlying elements. -/
+/-- {name}`kerEquiv` is the identity on the underlying elements. -/
 @[simp]
 theorem coe_kerEquiv_apply (x : ker (restrictScalarsInt.map f)) :
     (kerEquiv f x).val = x.val :=
   (rfl)
 
-/-- The kernel of `f`, computed after forgetting the scalars, is the kernel of `f` computed
-before, as an isomorphism in `TopModuleCat ℤ`. -/
+/-- The kernel of {lean}`f`, computed after forgetting the scalars, is the kernel of {lean}`f`
+computed before, as an isomorphism in {lean}`TopModuleCat ℤ`. -/
 noncomputable def kerIso : ker (restrictScalarsInt.map f) ≅ restrictScalarsInt.obj (ker f) :=
   ofIso (kerEquiv f)
 
-/-- `kerIso` is compatible with the inclusions of the kernels. -/
+/-- {name}`kerIso` is compatible with the inclusions of the kernels. -/
 @[reassoc (attr := simp)]
 theorem kerIso_hom_comp_map_kerι :
     (kerIso f).hom ≫ restrictScalarsInt.map (kerι f) = kerι (restrictScalarsInt.map f) := by
@@ -125,26 +134,27 @@ instance preservesKernel : PreservesLimit (parallelPair f 0) restrictScalarsInt.
 
 /-! ### Cokernels -/
 
-/-- The cokernel of `f`, computed after forgetting the scalars, is the cokernel of `f` computed
-before, as a topological `ℤ`-module. Both carry the quotient topology of `N`. -/
+/-- The cokernel of {lean}`f`, computed after forgetting the scalars, is the cokernel of {lean}`f`
+computed before, as a topological $`\mathbb{Z}`-module. Both carry the quotient topology of
+{lean}`N`. -/
 noncomputable def cokerEquiv :
     coker (restrictScalarsInt.map f) ≃L[ℤ] restrictScalarsInt.obj (coker f) :=
   { Submodule.Quotient.restrictScalarsEquiv ℤ (LinearMap.range (f.hom : M →ₗ[R] N)) with
     continuous_toFun := (Submodule.isQuotientMap_mkQ _).continuous_iff.2 continuous_quot_mk
     continuous_invFun := (Submodule.isQuotientMap_mkQ _).continuous_iff.2 continuous_quot_mk }
 
-/-- `cokerEquiv` sends the class of `x` to the class of `x`. -/
+/-- {name}`cokerEquiv` sends the class of {lean}`x` to the class of {lean}`x`. -/
 @[simp]
 theorem cokerEquiv_mk (x : N) :
     cokerEquiv f (Submodule.Quotient.mk x) = Submodule.Quotient.mk x :=
   (rfl)
 
-/-- The cokernel of `f`, computed after forgetting the scalars, is the cokernel of `f` computed
-before, as an isomorphism in `TopModuleCat ℤ`. -/
+/-- The cokernel of {lean}`f`, computed after forgetting the scalars, is the cokernel of {lean}`f`
+computed before, as an isomorphism in {lean}`TopModuleCat ℤ`. -/
 noncomputable def cokerIso : coker (restrictScalarsInt.map f) ≅ restrictScalarsInt.obj (coker f) :=
   ofIso (cokerEquiv f)
 
-/-- `cokerIso` is compatible with the projections onto the cokernels. -/
+/-- {name}`cokerIso` is compatible with the projections onto the cokernels. -/
 @[reassoc (attr := simp)]
 theorem cokerπ_comp_cokerIso_hom :
     cokerπ (restrictScalarsInt.map f) ≫ (cokerIso f).hom = restrictScalarsInt.map (cokerπ f) := by

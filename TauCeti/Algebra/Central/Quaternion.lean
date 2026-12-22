@@ -11,69 +11,80 @@ public import Mathlib.Data.Matrix.Basic
 import TauCeti.Algebra.Quaternion.Basic
 import Mathlib.Data.Matrix.Basis
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of the Hamilton quaternions
 
-The Hamilton quaternions `ℍ[R]` over a commutative ring `R` are the free `R`-module on `1, i, j, k`
-with `i² = j² = k² = -1`. This file computes their centre, and deduces that `ℍ[R]` is a *central*
-`R`-algebra whenever `2` is a regular element of `R`. Over `ℝ` this makes `ℍ[ℝ]` a central simple
-`ℝ`-algebra, since a division ring is a simple ring; the file closes by showing that this central
-simple algebra is not split, that is, not isomorphic to a matrix algebra over `R`.
+The Hamilton quaternions $`\mathbb{H}[R]` over a commutative ring $`R` are the free $`R`-module on
+$`1, i, j, k` with $`i^2 = j^2 = k^2 = -1`. This file computes their centre, and deduces that
+$`\mathbb{H}[R]` is a _central_ $`R`-algebra whenever $`2` is a regular element of $`R`. Over
+$`\mathbb{R}` this makes $`\mathbb{H}[\mathbb{R}]` a central simple $`\mathbb{R}`-algebra, since a
+division ring is a simple ring; the file closes by showing that this central simple algebra is not
+split, that is, not isomorphic to a matrix algebra over $`R`.
 
-The computation runs through `TauCeti.Quaternion.commute_iff`, which says that two quaternions
-commute exactly when `2` annihilates the three coordinates of the cross product of their imaginary
-parts. That criterion holds over an arbitrary commutative ring, with no regularity assumption: in
-characteristic two `ℍ[R]` really is commutative, and the criterion records that degeneration rather
-than excluding it.
+The computation runs through {forward}`TauCeti.Quaternion.commute_iff`, which says that two
+quaternions commute exactly when $`2` annihilates the three coordinates of the cross product of
+their imaginary parts. That criterion holds over an arbitrary commutative ring, with no regularity
+assumption: in characteristic two $`\mathbb{H}[R]` really is commutative, and the criterion records
+that degeneration rather than excluding it.
 
 ## Main results
 
-* `TauCeti.Quaternion.commute_iff`: two quaternions commute iff `2` annihilates the cross product
-  of their imaginary parts, and `TauCeti.Quaternion.commute_iff'`, its classical form for `2`
-  regular: two quaternions commute iff the cross product of their imaginary parts vanishes, that
-  is, iff the three `2 × 2` minors of the pair of imaginary parts all vanish. Over a field that is
-  the statement that the imaginary parts are parallel; over a general commutative ring vanishing
-  minors are weaker than one imaginary part being a scalar multiple of the other.
-* `TauCeti.Quaternion.mem_center_iff`: a quaternion is central iff `2` annihilates each of its
-  three imaginary coordinates.
-* `TauCeti.Quaternion.center_eq_bot`: if `2` is left regular in `R`, the centre of `ℍ[R]` is the
-  image of `R`; `TauCeti.Quaternion.mem_center_iff_im_eq_zero` says equivalently that the central
-  quaternions are those with vanishing imaginary part, and
-  `TauCeti.Quaternion.forall_mul_comm_iff_im_eq_zero` restates this as commuting with every
+* {forward}`TauCeti.Quaternion.commute_iff`: two quaternions commute iff $`2` annihilates the cross
+  product of their imaginary parts, and {forward}`TauCeti.Quaternion.commute_iff'`, its classical
+  form for $`2` regular: two quaternions commute iff the cross product of their imaginary parts
+  vanishes, that is, iff the three $`2 \times 2` minors of the pair of imaginary parts all vanish.
+  Over a field that is the statement that the imaginary parts are parallel; over a general
+  commutative ring vanishing minors are weaker than one imaginary part being a scalar multiple of
+  the other.
+* {forward}`TauCeti.Quaternion.mem_center_iff`: a quaternion is central iff $`2` annihilates each of
+  its three imaginary coordinates.
+* {forward}`TauCeti.Quaternion.center_eq_bot`: if $`2` is left regular in $`R`, the centre of
+  $`\mathbb{H}[R]` is the image of $`R`; {forward}`TauCeti.Quaternion.mem_center_iff_im_eq_zero`
+  says equivalently that the central quaternions are those with vanishing imaginary part, and
+  {forward}`TauCeti.Quaternion.forall_mul_comm_iff_im_eq_zero` restates this as commuting with every
   quaternion.
-* `TauCeti.Quaternion.forall_sub_mul_eq_zero_iff` and
-  `TauCeti.Quaternion.forall_mul_sub_eq_zero_iff`: when `ℍ[R]` has no zero divisors (for instance
-  over a linearly ordered commutative ring), a commutator with `x` multiplied by a fixed `c`
-  vanishes identically iff `c = 0` or `x` is real.
-* `TauCeti.Quaternion.im_inv_eq_zero_iff`: over a linearly ordered field, `x⁻¹` is real iff `x` is.
-* `TauCeti.Quaternion.instIsCentral`: `ℍ[R]` is a central `R`-algebra when `R` has no zero divisors
-  and `2 ≠ 0` in `R`; in particular `ℍ[ℝ]` is a central `ℝ`-algebra.
-* `TauCeti.Quaternion.isEmpty_algEquiv_matrix`: when `R` is nontrivial and `ℍ[R]` has no zero
-  divisors, `ℍ[R]` is not isomorphic to a matrix algebra of any size, so over a field
-  for which `ℍ[R]` is a division ring its Brauer class is nontrivial.
+* {forward}`TauCeti.Quaternion.forall_sub_mul_eq_zero_iff` and
+  {forward}`TauCeti.Quaternion.forall_mul_sub_eq_zero_iff`: when $`\mathbb{H}[R]` has no zero
+  divisors (for instance over a linearly ordered commutative ring), a commutator with $`x`
+  multiplied by a fixed $`c` vanishes identically iff $`c = 0` or $`x` is real.
+* {forward}`TauCeti.Quaternion.im_inv_eq_zero_iff`: over a linearly ordered field, $`x^{-1}` is real
+  iff $`x` is.
+* {forward}`TauCeti.Quaternion.instIsCentral`: $`\mathbb{H}[R]` is a central $`R`-algebra when $`R`
+  has no zero divisors and $`2 \ne 0` in $`R`; in particular $`\mathbb{H}[\mathbb{R}]` is a central
+  $`\mathbb{R}`-algebra.
+* {forward}`TauCeti.Quaternion.isEmpty_algEquiv_matrix`: when $`R` is nontrivial and
+  $`\mathbb{H}[R]` has no zero divisors, $`\mathbb{H}[R]` is not isomorphic to a matrix algebra of
+  any size, so over a field for which $`\mathbb{H}[R]` is a division ring its Brauer class is
+  nontrivial.
 
 ## Implementation notes
 
-The Hamilton computation here is for `Quaternion R = ℍ[R]`, with `i² = j² = k² = -1`. The centre
-genuinely depends on the structure constants, and the general algebra need not be central even over
-`ℝ`. For instance in
-`ℍ[ℝ, 0, 0, 0]` the products of `k` with each imaginary unit all vanish (`i * k = k * i = 0`,
-`j * k = k * j = 0` and `k * k = 0`), so `k` is a central element outside the image of `ℝ`; the
-other products of imaginary units are not all zero there, since `i * j = k` and `j * i = -k`.
+The Hamilton computation here is for $`\operatorname{Quaternion}(R) = \mathbb{H}[R]`, with
+$`i^2 = j^2 = k^2 = -1`. The centre genuinely depends on the structure constants, and the general
+algebra need not be central even over $`\mathbb{R}`. For instance in
+$`\mathbb{H}[\mathbb{R}, 0, 0, 0]` the products of $`k` with each imaginary unit all vanish
+($`i \cdot k = k \cdot i = 0`, $`j \cdot k = k \cdot j = 0` and $`k \cdot k = 0`), so $`k` is a
+central element outside the image of $`\mathbb{R}`; the other products of imaginary units are not
+all zero there, since $`i \cdot j = k` and $`j \cdot i = -k`.
 
-The regularity hypothesis of `center_eq_bot` is carried as `IsLeftRegular (2 : R)`, which is exactly
-what the proof consumes. `instIsCentral` restates it with the typeclass assumptions
-`[NoZeroDivisors R] [NeZero (2 : R)]` so that instance search can discharge it, as it does for
-`R = ℝ`. Conversely, if `ℍ[R]` itself has no zero divisors then `2` is automatically left regular
-in `R`, since `(r + r i)² = 2 r² i` (`Quaternion.isLeftRegular_two`); the results stated under
-`[NoZeroDivisors ℍ[R]]` use this.
+The regularity hypothesis of {forward (full := TauCeti.Quaternion.center_eq_bot)}`center_eq_bot` is
+carried as {name}`IsLeftRegular` for $`2` in $`R`, which is exactly what the proof consumes.
+{forward (full := TauCeti.Quaternion.instIsCentral)}`instIsCentral` restates it with the typeclass
+assumptions {name}`NoZeroDivisors` for $`R` and {name}`NeZero` for $`2` in $`R` so that instance
+search can discharge it, as it does for $`R = \mathbb{R}`. Conversely, if $`\mathbb{H}[R]` itself
+has no zero divisors then $`2` is automatically left regular in $`R`, since $`(r + r i)^2 = 2 r^2 i`
+({name}`Quaternion.isLeftRegular_two`); the results stated with a
+{name}`NoZeroDivisors` instance on $`\mathbb{H}[R]` use this.
 
 ## References
 
-The centrality of `ℍ` and the nonsplitting statement are the two halves of the classical
-computation of the Brauer group of `ℝ`; see for instance P. Gille and T. Szamuely,
-*Central Simple Algebras and Galois Cohomology*, CUP (2006), §1.1 and §2.1.
+The centrality of $`\mathbb{H}` and the nonsplitting statement are the two halves of the classical
+computation of the Brauer group of $`\mathbb{R}`; see for instance P. Gille and T. Szamuely,
+_Central Simple Algebras and Galois Cohomology_, CUP (2006), §1.1 and §2.1.
 -/
 
 public section
@@ -88,12 +99,12 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {x y : ℍ[R]}
 
-/-- **Two quaternions commute exactly when `2` annihilates the cross product of their imaginary
-parts.** The real part of a commutator always vanishes, and its three imaginary coordinates are
-twice the coordinates of the cross product `Im x × Im y`.
+/-- *Two quaternions commute exactly when $`2` annihilates the cross product of their imaginary
+parts.* The real part of a commutator always vanishes, and its three imaginary coordinates are
+twice the coordinates of the cross product $`\operatorname{Im} x \times \operatorname{Im} y`.
 
-No regularity assumption on `2` is made, so the statement also covers characteristic two, where
-`ℍ[R]` is commutative and all three conditions hold vacuously. -/
+No regularity assumption on $`2` is made, so the statement also covers characteristic two, where
+$`\mathbb{H}[R]` is commutative and all three conditions hold vacuously. -/
 theorem commute_iff :
     Commute x y ↔
       2 * (x.imJ * y.imK - x.imK * y.imJ) = 0 ∧
@@ -107,12 +118,12 @@ theorem commute_iff :
   · rintro ⟨hI, hJ, hK⟩
     exact ⟨by ring, by linear_combination hI, by linear_combination hJ, by linear_combination hK⟩
 
-/-- **Two quaternions commute exactly when the cross product of their imaginary parts vanishes**,
-once `2` is a left regular element of `R`. This is the classical form of
-`TauCeti.Quaternion.commute_iff`: two quaternions commute precisely when the three `2 × 2` minors
-of their imaginary parts vanish. Over a field that says the imaginary parts are parallel, but over
-a general commutative ring vanishing minors do not force one imaginary part to be a scalar multiple
-of the other. -/
+/-- *Two quaternions commute exactly when the cross product of their imaginary parts vanishes*, once
+$`2` is a left regular element of {lean}`R`. This is the classical form of
+{name}`TauCeti.Quaternion.commute_iff`: two quaternions commute precisely when the three
+$`2 \times 2` minors of their imaginary parts vanish. Over a field that says the imaginary parts are
+parallel, but over a general commutative ring vanishing minors do not force one imaginary part to be
+a scalar multiple of the other. -/
 theorem commute_iff' (h2 : IsLeftRegular (2 : R)) :
     Commute x y ↔
       x.imJ * y.imK = x.imK * y.imJ ∧
@@ -122,10 +133,10 @@ theorem commute_iff' (h2 : IsLeftRegular (2 : R)) :
     ⟨fun h ↦ sub_eq_zero.mp (h2 (by simpa using h)), fun h ↦ by simp [h]⟩
   rw [commute_iff, key, key, key]
 
-/-- **A quaternion is central exactly when `2` annihilates each of its imaginary coordinates.**
-Commuting with `i` and with `j` already forces all three conditions, and conversely those conditions
-make the cross product criterion of `TauCeti.Quaternion.commute_iff` hold against every
-quaternion. -/
+/-- *A quaternion is central exactly when $`2` annihilates each of its imaginary coordinates.*
+Commuting with $`i` and with $`j` already forces all three conditions, and conversely those
+conditions make the cross product criterion of {name}`TauCeti.Quaternion.commute_iff` hold against
+every quaternion. -/
 @[simp]
 theorem mem_center_iff :
     x ∈ Subalgebra.center R ℍ[R] ↔ 2 * x.imI = 0 ∧ 2 * x.imJ = 0 ∧ 2 * x.imK = 0 := by
@@ -146,7 +157,8 @@ theorem mem_center_iff :
     · linear_combination z.imI * hK - z.imK * hI
     · linear_combination z.imJ * hI - z.imI * hJ
 
-/-- **The centre of `ℍ[R]` is the image of `R`** as soon as `2` is a left regular element of `R`. -/
+/-- *The centre of $`\mathbb{H}[R]` is the image of {lean}`R`* as soon as $`2` is a left regular
+element of {lean}`R`. -/
 theorem center_eq_bot (h2 : IsLeftRegular (2 : R)) :
     Subalgebra.center R ℍ[R] = ⊥ := by
   refine le_antisymm (fun x hx ↦ Algebra.mem_bot.mpr ⟨x.re, ?_⟩) bot_le
@@ -154,24 +166,25 @@ theorem center_eq_bot (h2 : IsLeftRegular (2 : R)) :
   ext <;> simp [h2.mul_left_eq_zero_iff.mp hI, h2.mul_left_eq_zero_iff.mp hJ,
     h2.mul_left_eq_zero_iff.mp hK]
 
-/-- **A quaternion is central exactly when its imaginary part vanishes**, as soon as `2` is a left
-regular element of `R`. -/
+/-- *A quaternion is central exactly when its imaginary part vanishes*, as soon as $`2` is a left
+regular element of {lean}`R`. -/
 theorem mem_center_iff_im_eq_zero (h2 : IsLeftRegular (2 : R)) :
     x ∈ Subalgebra.center R ℍ[R] ↔ x.im = 0 := by
   rw [center_eq_bot h2, Algebra.mem_bot]
   refine ⟨fun ⟨r, hr⟩ ↦ hr ▸ _root_.Quaternion.im_coe r, fun h ↦ ⟨x.re, ?_⟩⟩
   simpa [h] using _root_.Quaternion.re_add_im x
 
-/-- **A quaternion commutes with every quaternion exactly when its imaginary part vanishes**, as
-soon as `2` is a left regular element of `R`. -/
+/-- *A quaternion commutes with every quaternion exactly when its imaginary part vanishes*, as
+soon as $`2` is a left regular element of {lean}`R`. -/
 theorem forall_mul_comm_iff_im_eq_zero (h2 : IsLeftRegular (2 : R)) :
     (∀ y, x * y = y * x) ↔ x.im = 0 := by
   rw [← mem_center_iff_im_eq_zero h2, Subalgebra.mem_center_iff]
   exact forall_congr' fun _ ↦ eq_comm
 
-/-- **The Hamilton quaternions are a central algebra.** Over a commutative ring with no zero
-divisors in which `2 ≠ 0`, the centre of `ℍ[R]` is exactly the image of `R`. Specialized to
-`R = ℝ` this is the centrality half of the statement that `ℍ[ℝ]` is a central simple `ℝ`-algebra. -/
+/-- *The Hamilton quaternions are a central algebra.* Over a commutative ring with no zero divisors
+in which $`2 \ne 0`, the centre of $`\mathbb{H}[R]` is exactly the image of {lean}`R`. Specialized
+to $`R = \mathbb{R}` this is the centrality half of the statement that $`\mathbb{H}[\mathbb{R}]` is
+a central simple $`\mathbb{R}`-algebra. -/
 instance instIsCentral [NoZeroDivisors R] [NeZero (2 : R)] : Algebra.IsCentral R ℍ[R] :=
   ⟨(center_eq_bot fun _ _ h ↦ mul_left_cancel₀ (NeZero.ne (2 : R)) h).le⟩
 
@@ -183,29 +196,31 @@ variable {R : Type*} [CommRing R] [NoZeroDivisors ℍ[R]]
 
 variable {x c : ℍ[R]}
 
-/-- The commutator with `x` followed by right multiplication by `c` vanishes identically exactly
-when `c = 0` or `x` is real. -/
+/-- The commutator with {lean}`x` followed by right multiplication by {lean}`c` vanishes identically
+exactly when $`c = 0` or {lean}`x` is real. -/
 theorem forall_sub_mul_eq_zero_iff : (∀ y, (x * y - y * x) * c = 0) ↔ c = 0 ∨ x.im = 0 := by
   rw [← forall_mul_comm_iff_im_eq_zero _root_.Quaternion.isLeftRegular_two]
   simp only [mul_eq_zero, sub_eq_zero, forall_or_right, or_comm]
 
-/-- Left multiplication by `c` of the commutator with `x` vanishes identically exactly when `c = 0`
-or `x` is real. -/
+/-- Left multiplication by {lean}`c` of the commutator with {lean}`x` vanishes identically exactly
+when $`c = 0` or {lean}`x` is real. -/
 theorem forall_mul_sub_eq_zero_iff : (∀ y, c * (y * x - x * y) = 0) ↔ c = 0 ∨ x.im = 0 := by
   rw [← forall_mul_comm_iff_im_eq_zero _root_.Quaternion.isLeftRegular_two]
   simp only [mul_eq_zero, sub_eq_zero, forall_or_left, eq_comm]
 
 variable (R) [Nontrivial R]
 
-/-- **The Hamilton quaternions are not split once they have no zero divisors**: `ℍ[R]` is then not
-isomorphic, as an `R`-algebra, to any matrix algebra `Matrix n n R`. For `n` with at least two
-elements such a matrix algebra has nonzero zero divisors; for `n` with at most one element it is
-commutative, whereas a commutative `ℍ[R]` forces `2 = 0` in `R` and then `(1 + i) ^ 2 = 0`. This
-applies in particular over a linearly ordered commutative ring.
+/-- *The Hamilton quaternions are not split once they have no zero divisors*: $`\mathbb{H}[R]` is
+then not isomorphic, as an {lean}`R`-algebra, to any matrix algebra {lean}`Matrix n n R`. For
+{lean}`n` with at least two elements such a matrix algebra has nonzero zero divisors; for {lean}`n`
+with at most one element it is commutative, whereas a commutative $`\mathbb{H}[R]` forces $`2 = 0`
+in {lean}`R` and then $`(1 + i)^2 = 0`. This applies in particular over a linearly ordered
+commutative ring.
 
-Together with `TauCeti.Quaternion.instIsCentral` and the simplicity of a division ring this says,
-for a field `R` over which `ℍ[R]` is a division ring, that the Brauer class of `ℍ[R]` is
-nontrivial; over `ℝ` it is the nonidentity element of the Brauer group. -/
+Together with {name}`TauCeti.Quaternion.instIsCentral` and the simplicity of a division ring this
+says, for a field {lean}`R` over which $`\mathbb{H}[R]` is a division ring, that the Brauer class of
+$`\mathbb{H}[R]` is nontrivial; over $`\mathbb{R}` it is the nonidentity element of the Brauer
+group. -/
 theorem isEmpty_algEquiv_matrix (n : Type*) [Fintype n] :
     IsEmpty (ℍ[R] ≃ₐ[R] Matrix n n R) := by
   classical

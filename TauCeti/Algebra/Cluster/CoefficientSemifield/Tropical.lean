@@ -10,28 +10,33 @@ public import TauCeti.Algebra.Group.FreeAbelianCharacter
 public import TauCeti.Algebra.Tropical.Basic
 public import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Algebra.Tropical.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tropical coefficient semifields
 
-The tropical coefficient semifield `Trop J` is the free abelian group on `J`, with auxiliary
-addition given by the componentwise minimum of exponents. Its generators encode the frozen
-columns of a geometric cluster seed. The index type may be infinite: every element still has
-finite support. Relabelling the generators preserves both operations, and for finite `J` the
-exponent presentation agrees with the product of one-dimensional tropical groups.
+The tropical coefficient semifield {forward_lean (ns := TauCeti.InfTropical)}`Trop J` is the free
+abelian group on $`J`, with auxiliary addition given by the componentwise minimum of exponents. Its
+generators encode the frozen columns of a geometric cluster seed. The index type may be infinite:
+every element still has finite support. Relabelling the generators preserves both operations, and
+for finite $`J` the exponent presentation agrees with the product of one-dimensional tropical
+groups.
 
-Group evaluation `Trop.eval` extends any family `J → Q` in a commutative group to a
-homomorphism `Trop J →* Q` using `TauCeti.freeAbelianCharEquiv`. Such evaluations
-need not preserve tropical addition, so they are deliberately not coefficient-semifield
-homomorphisms. In contrast, `InfTropical.reindex` preserves both operations.
-Evaluation at a single coordinate also preserves both operations.
+Group evaluation {forward (full := TauCeti.Trop.eval)}`Trop.eval` extends any family $`J \to Q` in a
+commutative group to a homomorphism `Trop J →* Q` using {name}`TauCeti.freeAbelianCharEquiv`. Such
+evaluations need not preserve tropical addition, so they are deliberately not coefficient-semifield
+homomorphisms. In contrast, {name (full := TauCeti.InfTropical.reindex)}`InfTropical.reindex`
+preserves both operations. Evaluation at a single coordinate also preserves both operations.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Definition 2.2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Definition 2.2.
 
-The group evaluation reuses `freeAbelianCharEquiv`; finite exponents and relabelling reuse
-Mathlib's `Finsupp.equivFunOnFinite` and `Equiv` reindexing.
+The group evaluation reuses {name (full := TauCeti.freeAbelianCharEquiv)}`freeAbelianCharEquiv`;
+finite exponents and relabelling reuse Mathlib's {name}`Finsupp.equivFunOnFinite` and {name}`Equiv`
+reindexing.
 -/
 
 public section
@@ -51,7 +56,7 @@ instance instCoefficientSemifield [AddCommGroup A] [SemilatticeInf A] [IsOrdered
 
 end InfTropical
 
-/-- The tropical coefficient semifield on `J`: finitely supported integer exponents,
+/-- The tropical coefficient semifield on {lean}`J`: finitely supported integer exponents,
 with multiplication adding exponents and auxiliary addition taking their minimum. -/
 abbrev Trop (J : Type*) := InfTropical (J →₀ ℤ)
 
@@ -59,7 +64,7 @@ namespace Trop
 
 variable {J J' J'' : Type*}
 
-/-- The tropical generator with exponent one at `j` and zero elsewhere. -/
+/-- The tropical generator with exponent one at {lean}`j` and zero elsewhere. -/
 noncomputable def generator (j : J) : Trop J := InfTropical.ofAdd (Finsupp.single j 1)
 
 theorem generator_def (j : J) : generator j = InfTropical.ofAdd (Finsupp.single j 1) := (rfl)
@@ -145,7 +150,7 @@ theorem ofAdd_eq_prod (a : J →₀ ℤ) :
   simpa only [eval_generator_left, MonoidHom.id_apply] using (eval_ofAdd (generator : J → Trop J) a)
 
 /-- Evaluation commutes with postcomposition by a group homomorphism;
-`comp_eval_apply` is the pointwise form. -/
+{forward}`comp_eval_apply` is the pointwise form. -/
 @[simp]
 theorem comp_eval {Q R : Type*} [CommGroup Q] [CommGroup R] (f : Q →* R) (q : J → Q) :
     f.comp (eval q) = eval (f ∘ q) := by
@@ -157,7 +162,7 @@ theorem comp_eval_apply {Q R : Type*} [CommGroup Q] [CommGroup R] (f : Q →* R)
     (a : Trop J) : f (eval q a) = eval (f ∘ q) a :=
   DFunLike.congr_fun (comp_eval f q) a
 
-/-- Evaluating a tropical exponent vector in `MinTropical A` takes the `ℤ`-linear
+/-- Evaluating a tropical exponent vector in {lean}`MinTropical A` takes the $`\mathbb{Z}`-linear
 combination of the generator values weighted by the exponents. -/
 @[simp]
 theorem untrop_eval_trop {A : Type*} [AddCommGroup A] (g : J → A) (a : Trop J) :

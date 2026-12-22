@@ -13,26 +13,30 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.RingTheory.RingHom.Surjective
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Faithful flatness of finite products under cobase change in `CommRingCat`
+# Faithful flatness of finite products under cobase change in {name}`CommRingCat`
 
-If `Pᵢ = A' ⊗_A Bᵢ` are pushouts in `CommRingCat` along a common map `A → A'`, then `∏ Pᵢ` is the
-pushout of `∏ Bᵢ` along `A → A'` (`TauCeti.isPushout_pi`), so faithful flatness of a map
-`A → ∏ Bᵢ` passes to the cobase-changed map `A' → ∏ Pᵢ`, although the factors `A → Bᵢ` need not
-be faithfully flat individually.
+If $`P_i = A' \otimes_A B_i` are pushouts in {name}`CommRingCat` along a common map $`A \to A'`,
+then $`\prod P_i` is the pushout of $`\prod B_i` along $`A \to A'` ({name}`TauCeti.isPushout_pi`),
+so faithful flatness of a map $`A \to \prod B_i` passes to the cobase-changed map
+$`A' \to \prod P_i`, although the factors $`A \to B_i` need not be faithfully flat individually.
 
-The same holds for bijectivity: if `A → ∏ Bᵢ` is bijective, exhibiting `A` as a finite product,
-then so is `A' → ∏ Pᵢ`. Injectivity follows from faithful flatness. For surjectivity, each
-`A' → Pᵢ` is surjective as a cobase change of the surjection `A → Bᵢ`, and the images in `A'` of
-the idempotents of `A` lifting the unit vectors of `∏ Bᵢ` glue the preimages of the components.
+The same holds for bijectivity: if $`A \to \prod B_i` is bijective, exhibiting $`A` as a finite
+product, then so is $`A' \to \prod P_i`. Injectivity follows from faithful flatness. For
+surjectivity, each $`A' \to P_i` is surjective as a cobase change of the surjection $`A \to B_i`,
+and the images in $`A'` of the idempotents of $`A` lifting the unit vectors of $`\prod B_i` glue the
+preimages of the components.
 
 ## Main statements
 
-* `RingHom.FaithfullyFlat.pi_of_isPushout`: cobase change in `CommRingCat` of a faithfully flat
-  map into a finite product.
-* `CommRingCat.bijective_pi_of_isPushout`: cobase change in `CommRingCat` of a decomposition of a
-  ring as a finite product.
+* {forward}`RingHom.FaithfullyFlat.pi_of_isPushout`: cobase change in {name}`CommRingCat` of a
+  faithfully flat map into a finite product.
+* {forward}`CommRingCat.bijective_pi_of_isPushout`: cobase change in {name}`CommRingCat` of a
+  decomposition of a ring as a finite product.
 -/
 
 public section
@@ -43,9 +47,10 @@ universe u
 
 namespace RingHom.FaithfullyFlat
 
-/-- **Cobase change of a faithfully flat map into a finite product.** If `A → ∏ Bᵢ` is faithfully
-flat and the squares `A ⟶ Bᵢ ⟶ Pᵢ`, `A ⟶ A' ⟶ Pᵢ` are pushouts in `CommRingCat`, then
-`A' → ∏ Pᵢ` is faithfully flat. -/
+/-- *Cobase change of a faithfully flat map into a finite product.* If $`A \to \prod B_i` is
+faithfully flat and the squares $`A \longrightarrow B_i \longrightarrow P_i`,
+$`A \longrightarrow A' \longrightarrow P_i` are pushouts in {name}`CommRingCat`, then
+$`A' \to \prod P_i` is faithfully flat. -/
 theorem pi_of_isPushout {ι : Type*} [_root_.Finite ι] {A A' : CommRingCat.{u}}
     {B P : ι → CommRingCat.{u}} {f : ∀ i, A ⟶ B i} {g : A ⟶ A'} {inl : ∀ i, B i ⟶ P i}
     {inr : ∀ i, A' ⟶ P i} (hf : (RingHom.pi fun i ↦ (f i).hom).FaithfullyFlat)
@@ -79,9 +84,9 @@ end RingHom.FaithfullyFlat
 
 namespace CommRingCat
 
-/-- **Cobase change of a finite product decomposition.** If `A → ∏ Bᵢ` is bijective and the
-squares `A ⟶ Bᵢ ⟶ Pᵢ`, `A ⟶ A' ⟶ Pᵢ` are pushouts in `CommRingCat`, then `A' → ∏ Pᵢ` is
-bijective. -/
+/-- *Cobase change of a finite product decomposition.* If $`A \to \prod B_i` is bijective and the
+squares $`A \longrightarrow B_i \longrightarrow P_i`, $`A \longrightarrow A' \longrightarrow P_i`
+are pushouts in {name}`CommRingCat`, then $`A' \to \prod P_i` is bijective. -/
 theorem bijective_pi_of_isPushout {ι : Type*} [_root_.Finite ι] {A A' : CommRingCat.{u}}
     {B P : ι → CommRingCat.{u}} {f : ∀ i, A ⟶ B i} {g : A ⟶ A'} {inl : ∀ i, B i ⟶ P i}
     {inr : ∀ i, A' ⟶ P i} (hf : Function.Bijective (RingHom.pi fun i ↦ (f i).hom))

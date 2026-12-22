@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of finite locally free sheaves
 
-Symmetric powers commute with restriction to a slice, and the `n`-th symmetric power of a free
-sheaf on `I` is free on the degree-`n` multisets in `I`. Therefore a finite local basis of
-a sheaf `M` induces a finite local basis of `Symⁿ M`. In particular, symmetric powers preserve
-finite local freeness.
+Symmetric powers commute with restriction to a slice, and the $`n`-th symmetric power of a free
+sheaf on $`I` is free on the degree-$`n` multisets in $`I`. Therefore a finite local basis of a
+sheaf $`M` induces a finite local basis of $`\operatorname{Sym}^n M`. In particular, symmetric
+powers preserve finite local freeness.
 
 ## Main declarations
 
-* `SheafOfModules.GeneratingSections.symmetricPower`: the local basis of `Symⁿ M` induced by a
-  finite local basis of `M`;
-* `SheafOfModules.isFiniteLocallyFree_symmetricPower`: symmetric powers preserve finite local
-  freeness.
+* {forward}`SheafOfModules.GeneratingSections.symmetricPower`: the local basis of
+  $`\operatorname{Sym}^n M` induced by a finite local basis of $`M`;
+* {forward}`SheafOfModules.isFiniteLocallyFree_symmetricPower`: symmetric powers preserve finite
+  local freeness.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16
 -/
 
 public section
@@ -51,8 +54,8 @@ variable [∀ X, (J.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {M : SheafOfModules.{u} (ringCatSheaf R)} {X : C}
 
-/-- A finite basis of `M` over `X` induces a basis of its `n`-th symmetric power, indexed by
-degree-`n` multisets in the original basis. -/
+/-- A finite basis of {lean}`M` over {lean}`X` induces a basis of its {lean}`n`-th symmetric power,
+indexed by degree-{lean}`n` multisets in the original basis. -/
 def GeneratingSections.symmetricPower (σ : (M.over X).GeneratingSections) [IsIso σ.π]
     [Finite σ.I] (n : ℕ) :
     (((SheafOfModules.symmetricPower R n).obj M).over X).GeneratingSections :=
@@ -63,7 +66,7 @@ def GeneratingSections.symmetricPower (σ : (M.over X).GeneratingSections) [IsIs
 
 variable (σ : (M.over X).GeneratingSections) [IsIso σ.π] [Finite σ.I] (n : ℕ)
 
-/-- The basis `σ.symmetricPower n` is indexed by degree-`n` multisets in `σ.I`. -/
+/-- The basis {lean}`σ.symmetricPower n` is indexed by degree-{lean}`n` multisets in {lean}`σ.I`. -/
 @[simp]
 theorem GeneratingSections.symmetricPower_I :
     (σ.symmetricPower n).I = Sym σ.I n :=

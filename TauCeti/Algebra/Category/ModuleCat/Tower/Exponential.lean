@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Topology
 public import TauCeti.LinearAlgebra.End.Exp
 
+set_option doc.verso true
+
 /-!
 # Exponentials of compatible locally nilpotent endomorphisms
 
@@ -16,13 +18,16 @@ exponentiates to a linear automorphism of its limit. Each coordinate is the loca
 exponential at that level. The nilpotence bound may depend on both the vector and the level.
 The automorphism preserves and reflects every projection kernel and is continuous for the
 inverse limit topology. Intertwining morphisms of towers commute with these automorphisms.
-For uniformly nilpotent level maps, the coordinate formulas specialize to `IsNilpotent.exp`.
+For uniformly nilpotent level maps, the coordinate formulas specialize to {name}`IsNilpotent.exp`.
 
-This compatible-family construction uses `Module.End.locallyNilpotentExp` and
-`ModuleTower.limEquivOfIso`. Adapted from the completion construction in
-`Mei/Algebra/Lie/Filtered/Module.lean` in
+This compatible-family construction uses {name}`Module.End.locallyNilpotentExp` and
+{name (full := TauCeti.ModuleTower.limEquivOfIso)}`ModuleTower.limEquivOfIso`. Adapted from the
+completion construction in [Mei/Algebra/Lie/Filtered/Module.lean][Module] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0).
+
+[Module]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Algebra/Lie/Filtered/Module.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section

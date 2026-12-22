@@ -8,28 +8,36 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with trivial invertible sheaves
 
-For a sheaf of commutative rings `R` on a site, the free sheaf of `R`-modules on one generator
-is canonically isomorphic to the tensor unit by `SheafOfModules.freePUnitIsoUnit`, defined in
-`TauCeti/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean`. This file uses that comparison to show
-that tensoring an invertible sheaf with a globally trivial rank-one sheaf preserves invertibility.
+For a sheaf of commutative rings $`R` on a site, the free sheaf of $`R`-modules on one generator is
+canonically isomorphic to the tensor unit by
+{name (full := TauCeti.SheafOfModules.freePUnitIsoUnit)}`SheafOfModules.freePUnitIsoUnit`, defined
+in {module}`TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic`. This file uses that comparison to
+show that tensoring an invertible sheaf with a globally trivial rank-one sheaf preserves
+invertibility.
 
 ## Main declarations
 
-* `SheafOfModules.tensorProductFreePUnitIsoLeft` and
-  `SheafOfModules.tensorProductFreePUnitIsoRight` identify tensoring with that standard sheaf
-  with the identity;
-* `SheafOfModules.IsInvertible.tensorProduct_of_iso_unit_left` and
-  `SheafOfModules.IsInvertible.tensorProduct_of_iso_unit_right` show that a tensor product is
-  invertible when one factor is globally trivial and the other is invertible.
+* {forward (full := TauCeti.SheafOfModules.tensorProductFreePUnitIsoLeft)}`SheafOfModules.tensorProductFreePUnitIsoLeft`
+  and
+  {forward (full := TauCeti.SheafOfModules.tensorProductFreePUnitIsoRight)}`SheafOfModules.tensorProductFreePUnitIsoRight`
+  identify tensoring with that standard sheaf with the identity;
+* {forward (full := TauCeti.SheafOfModules.IsInvertible.tensorProduct_of_iso_unit_left)}`SheafOfModules.IsInvertible.tensorProduct_of_iso_unit_left`
+  and
+  {forward (full := TauCeti.SheafOfModules.IsInvertible.tensorProduct_of_iso_unit_right)}`SheafOfModules.IsInvertible.tensorProduct_of_iso_unit_right`
+  show that a tensor product is invertible when one factor is globally trivial and the other is
+  invertible.
 
 These are the local computations used after refining two trivializing covers to a common cover:
 both factors are the standard free rank-one sheaf there, so their tensor product is again
 trivial. Restriction compatibility is provided by
-`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Monoidal`.
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Monoidal`.
 -/
 
 public section

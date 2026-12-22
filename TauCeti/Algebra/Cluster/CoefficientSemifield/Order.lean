@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.CoefficientSemifield.Universal
 public import TauCeti.Algebra.MvPolynomial.Laurent.Order
 import Mathlib.Algebra.Tropical.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Orders of subtraction-free rational functions
 
@@ -59,7 +61,7 @@ theorem toLaurentFractionRing_injective : Function.Injective (toLaurentFractionR
   rw [toLaurentFractionRing, RingHom.coe_comp]
   exact (RingHom.injective _).comp toFractionRing_injective
 
-/-- Semiring evaluation sending the variable indexed by `f` to tropical exponent one
+/-- Semiring evaluation sending the variable indexed by {lean}`f` to tropical exponent one
 and every other variable to exponent zero. -/
 def tropicalEvaluation (f : K) : QsfZero K →+* MinTropical (WithTop ℤ) :=
   withZeroEquiv.toRingHom.comp <|

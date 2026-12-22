@@ -11,56 +11,62 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import TauCeti.Algebra.Homology.ModuleCat.Minimal.Basic
 public import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal free resolutions over a Noetherian local ring
 
-Let `(R, 𝔪)` be a Noetherian local ring and `M` a finite `R`-module. Then `M` has a *minimal
-free resolution*
+Let $`(R, \mathfrak{m})` be a Noetherian local ring and $`M` a finite $`R`-module. Then $`M` has a
+*minimal free resolution*
 
-`⋯ ⟶ F₂ ⟶ F₁ ⟶ F₀ ⟶ M ⟶ 0`
+$`\cdots \longrightarrow F_2 \longrightarrow F_1 \longrightarrow F_0 \longrightarrow M \longrightarrow 0`
 
-by finite free modules, every differential `Fᵢ₊₁ ⟶ Fᵢ` having image in `𝔪 • Fᵢ`
-(`ModuleCat.minimalFreeResolution`). No bound on the projective dimension of `M` is assumed, so
-the resolution may be infinite: over `k[x]/(x²)`, for instance, the residue field `k` has the
-minimal free resolution all of whose differentials are multiplication by `x`. Minimal free
-resolutions are where eventual periodicity of resolutions over a hypersurface is read off
-(Eisenbud), since their terms and differentials do not depend on choices.
+by finite free modules, every differential $`F_{i+1} \longrightarrow F_i` having image in
+$`\mathfrak{m} \cdot F_i` ({forward}`ModuleCat.minimalFreeResolution`). No bound on the projective
+dimension of $`M` is assumed, so the resolution may be infinite: over $`k[x]/(x^2)`, for instance,
+the residue field $`k` has the minimal free resolution all of whose differentials are multiplication
+by $`x`. Minimal free resolutions are where eventual periodicity of resolutions over a hypersurface
+is read off (Eisenbud), since their terms and differentials do not depend on choices.
 
-The resolution is built by iterating minimal covers. Every finite module `X` is the image of a
-finite free module `F` under a surjection `F ↠ X` whose kernel lies in `𝔪 • F`
-(`TauCeti.IsLocalRing.exists_surjective_ker_le_maximalIdeal_smul_shrink`). Covering `M` and
-then, again and again, the kernel of the last map, gives the resolution: since `R` is
-Noetherian, each kernel is a submodule of a finite free module and so finite, and the image of
-each differential is the kernel of the previous map, which lies in `𝔪` times its source. The
-assembly with `ChainComplex.mk'` follows Mathlib's `CategoryTheory.ProjectiveResolution.of`, with
+The resolution is built by iterating minimal covers. Every finite module $`X` is the image of a
+finite free module $`F` under a surjection $`F \twoheadrightarrow X` whose kernel lies in
+$`\mathfrak{m} \cdot F`
+({name}`TauCeti.IsLocalRing.exists_surjective_ker_le_maximalIdeal_smul_shrink`). Covering $`M` and
+then, again and again, the kernel of the last map, gives the resolution: since $`R` is Noetherian,
+each kernel is a submodule of a finite free module and so finite, and the image of each differential
+is the kernel of the previous map, which lies in $`\mathfrak{m}` times its source. The assembly with
+{name}`ChainComplex.mk'` follows Mathlib's {name}`CategoryTheory.ProjectiveResolution.of`, with
 minimal covers in place of projective covers.
 
-Two minimal projective resolutions with finite terms are isomorphic as complexes over `M`
-(`CategoryTheory.ProjectiveResolution.isoOfMinimal`), so the resolution constructed here is
-unique up to isomorphism, and its terms and differentials are invariants of `M`. When `M` has
-projective dimension at most `n`, a minimal free resolution of length at most `n` is
-`ModuleCat.exists_projectiveResolution_finite_free_minimal`.
+Two minimal projective resolutions with finite terms are isomorphic as complexes over $`M`
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Uniqueness")}`CategoryTheory.ProjectiveResolution.isoOfMinimal`),
+so the resolution constructed here is unique up to isomorphism, and its terms and differentials are
+invariants of $`M`. When $`M` has projective dimension at most $`n`, a minimal free resolution of
+length at most $`n` is
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.ChainComplex")}`ModuleCat.exists_projectiveResolution_finite_free_minimal`.
 
 ## Main definitions
 
-* `ModuleCat.minimalFreeResolution`: a minimal free resolution of a finite module over a
+* {forward}`ModuleCat.minimalFreeResolution`: a minimal free resolution of a finite module over a
   Noetherian local ring.
 
 ## Main results
 
-* `ModuleCat.isMinimal_minimalFreeResolution_complex`: every differential of
-  `ModuleCat.minimalFreeResolution M` has image in the maximal ideal times its target.
-* The instances `ModuleCat.finite_minimalFreeResolution_complex_X` and
-  `ModuleCat.free_minimalFreeResolution_complex_X`: its terms are finite free modules.
+* {forward}`ModuleCat.isMinimal_minimalFreeResolution_complex`: every differential of
+  {forward}`ModuleCat.minimalFreeResolution` applied to $`M` has image in the maximal ideal times
+  its target.
+* The instances {forward}`ModuleCat.finite_minimalFreeResolution_complex_X` and
+  {forward}`ModuleCat.free_minimalFreeResolution_complex_X`: its terms are finite free modules.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20:
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20:
   minimal free resolutions.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Section 1.3.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Section 1.3.
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 6.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 6.
 -/
 
 public section
@@ -75,9 +81,9 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [Small.{v} R]
 
 /-! ### Minimal covers -/
 
-/-- Every module `X` receives a map from a finite free module, which is a surjection with kernel
-in `𝔪` times its source when `X` is finite. The map chosen for a module that is not finite is
-never used. -/
+/-- Every module {lean}`X` receives a map from a finite free module, which is a surjection with
+kernel in $`\mathfrak{m}` times its source when {lean}`X` is finite. The map chosen for a module
+that is not finite is never used. -/
 private theorem exists_minimalCover (X : ModuleCat.{v} R) :
     ∃ (F : ModuleCat.{v} R) (p : F ⟶ X), Module.Finite R F ∧ Module.Free R F ∧
       (Module.Finite R X →
@@ -90,11 +96,11 @@ private theorem exists_minimalCover (X : ModuleCat.{v} R) :
   · exact ⟨of R (Fin 0 → Shrink.{v} R), 0, inferInstanceAs (Module.Finite R (Fin 0 → _)),
       inferInstanceAs (Module.Free R (Fin 0 → _)), fun h ↦ (hX h).elim⟩
 
-/-- The source of the chosen minimal cover of `X`. -/
+/-- The source of the chosen minimal cover of {lean}`X`. -/
 private noncomputable def coverObj (X : ModuleCat.{v} R) : ModuleCat.{v} R :=
   (exists_minimalCover X).choose
 
-/-- The chosen minimal cover of `X`. -/
+/-- The chosen minimal cover of {lean}`X`. -/
 private noncomputable def cover (X : ModuleCat.{v} R) : coverObj X ⟶ X :=
   (exists_minimalCover X).choose_spec.choose
 
@@ -114,7 +120,7 @@ private theorem ker_cover_le (X : ModuleCat.{v} R) [Module.Finite R X] :
 
 /-! ### Covering the kernel of a map -/
 
-/-- The minimal cover of the kernel of `f`, followed by the inclusion of that kernel. -/
+/-- The minimal cover of the kernel of {lean}`f`, followed by the inclusion of that kernel. -/
 private noncomputable def coverKer {X Y : ModuleCat.{v} R} (f : X ⟶ Y) :
     coverObj (of R (LinearMap.ker f.hom)) ⟶ X :=
   cover (of R (LinearMap.ker f.hom)) ≫ ofHom (LinearMap.ker f.hom).subtype
@@ -127,8 +133,8 @@ private theorem coverKer_comp {X Y : ModuleCat.{v} R} (f : X ⟶ Y) : coverKer f
 
 variable (M : ModuleCat.{v} R)
 
-/-- The complex `⋯ ⟶ F₁ ⟶ F₀` obtained by covering `M` minimally and then, at each step, the
-kernel of the last differential. -/
+/-- The complex $`\cdots \longrightarrow F_1 \longrightarrow F_0` obtained by covering {lean}`M`
+minimally and then, at each step, the kernel of the last differential. -/
 private noncomputable def complex : ChainComplex (ModuleCat.{v} R) ℕ :=
   ChainComplex.mk' _ _ (coverKer (cover M)) fun f ↦ ⟨_, coverKer f, coverKer_comp f⟩
 
@@ -163,7 +169,7 @@ private instance (n : ℕ) : Module.Free R ((complex M).X n) := (finite_free_com
 
 variable [IsNoetherianRing R]
 
-/-- The kernel of a map out of a finite module is finite, since `R` is Noetherian. -/
+/-- The kernel of a map out of a finite module is finite, since {lean}`R` is Noetherian. -/
 private instance {X Y : ModuleCat.{v} R} [Module.Finite R X] (f : X ⟶ Y) :
     Module.Finite R (of R (LinearMap.ker f.hom)) :=
   inferInstanceAs (Module.Finite R (LinearMap.ker f.hom))
@@ -189,8 +195,8 @@ private theorem ker_complex_d_one_zero_le :
   (congrArg (fun g ↦ LinearMap.ker (Hom.hom g)) (complex_d_one_zero M)).le.trans
     (ker_coverKer_le _)
 
-/-- The image of each differential is the kernel of the previous map, the augmentation `F₀ ↠ M`
-coming first. -/
+/-- The image of each differential is the kernel of the previous map, the augmentation
+$`F_0 \twoheadrightarrow M` coming first. -/
 private theorem range_complex_d_succ (n : ℕ) :
     LinearMap.range ((complex M).d (n + 2) (n + 1)).hom =
       LinearMap.ker ((complex M).d (n + 1) n).hom := by
@@ -198,7 +204,7 @@ private theorem range_complex_d_succ (n : ℕ) :
   rw [he, hom_comp, LinearMap.range_comp_of_range_eq_top _
     (LinearMap.range_eq_top.2 (ConcreteCategory.bijective_of_isIso e.hom).2), range_coverKer]
 
-/-- Every differential has kernel in `𝔪` times its source. -/
+/-- Every differential has kernel in $`\mathfrak{m}` times its source. -/
 private theorem ker_complex_d_le : ∀ n,
     LinearMap.ker ((complex M).d (n + 1) n).hom ≤ maximalIdeal R • ⊤
   | 0 => ker_complex_d_one_zero_le M
@@ -226,14 +232,17 @@ private theorem isMinimal_complex : (complex M).IsMinimal := by
 
 /-! ### The resolution -/
 
-/-- **Minimal free resolutions.** Over a Noetherian local ring `(R, 𝔪)`, a finite module `M` has
-a projective resolution `⋯ ⟶ F₁ ⟶ F₀ ⟶ M` by finite free modules in which every differential
-`Fᵢ₊₁ ⟶ Fᵢ` has image in `𝔪 • Fᵢ`. Its projective dimension need not be finite.
+/-- *Minimal free resolutions.* Over a Noetherian local ring $`(R, \mathfrak{m})`, a finite module
+{lean}`M` has a projective resolution
+$`\cdots \longrightarrow F_1 \longrightarrow F_0 \longrightarrow M` by finite free modules in which
+every differential $`F_{i+1} \longrightarrow F_i` has image in $`\mathfrak{m} \cdot F_i`. Its
+projective dimension need not be finite.
 
-The terms are finite and free (`ModuleCat.finite_minimalFreeResolution_complex_X`,
-`ModuleCat.free_minimalFreeResolution_complex_X`) and the complex is minimal
-(`ModuleCat.isMinimal_minimalFreeResolution_complex`). Any other minimal projective resolution
-of `M` with finite terms is isomorphic to it (`CategoryTheory.ProjectiveResolution.isoOfMinimal`).
+The terms are finite and free ({forward}`ModuleCat.finite_minimalFreeResolution_complex_X`,
+{forward}`ModuleCat.free_minimalFreeResolution_complex_X`) and the complex is minimal
+({forward}`ModuleCat.isMinimal_minimalFreeResolution_complex`). Any other minimal projective
+resolution of {lean}`M` with finite terms is isomorphic to it
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Uniqueness")}`CategoryTheory.ProjectiveResolution.isoOfMinimal`).
 -/
 noncomputable def minimalFreeResolution : ProjectiveResolution M where
   complex := complex M
@@ -251,18 +260,18 @@ noncomputable def minimalFreeResolution : ProjectiveResolution M where
     · rw [quasiIsoAt_iff_exactAt' (hL := ChainComplex.exactAt_succ_single_obj ..)]
       exact complex_exactAt_succ M n⟩
 
-/-- The terms of `ModuleCat.minimalFreeResolution M` are finite modules. -/
+/-- The terms of {lean}`ModuleCat.minimalFreeResolution M` are finite modules. -/
 instance finite_minimalFreeResolution_complex_X (n : ℕ) :
     Module.Finite R ((minimalFreeResolution M).complex.X n) :=
   inferInstanceAs (Module.Finite R ((complex M).X n))
 
-/-- The terms of `ModuleCat.minimalFreeResolution M` are free modules. -/
+/-- The terms of {lean}`ModuleCat.minimalFreeResolution M` are free modules. -/
 instance free_minimalFreeResolution_complex_X (n : ℕ) :
     Module.Free R ((minimalFreeResolution M).complex.X n) :=
   inferInstanceAs (Module.Free R ((complex M).X n))
 
-/-- `ModuleCat.minimalFreeResolution M` is minimal: every differential `Fᵢ₊₁ ⟶ Fᵢ` has image in
-`𝔪 • Fᵢ`. -/
+/-- {lean}`ModuleCat.minimalFreeResolution M` is minimal: every differential
+$`F_{i+1} \longrightarrow F_i` has image in $`\mathfrak{m} \cdot F_i`. -/
 theorem isMinimal_minimalFreeResolution_complex :
     (minimalFreeResolution M).complex.IsMinimal :=
   isMinimal_complex M

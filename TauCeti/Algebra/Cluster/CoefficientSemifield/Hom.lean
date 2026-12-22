@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Basic
 public import Mathlib.Algebra.Ring.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of coefficient semifields
 
 A homomorphism of coefficient semifields is a group homomorphism that also preserves the
 auxiliary addition. These are the maps along which the coefficients of a cluster algebra are
-specialized: a homomorphism `P → Q` carries the coefficient mutation rule over `P` to the one
-over `Q`.
+specialized: a homomorphism $`P \to Q` carries the coefficient mutation rule over $`P` to the one
+over $`Q`.
 
 ## Main declarations
 
-* `TauCeti.CoefficientSemifieldHom`: the bundled homomorphisms, with their `MonoidHomClass` and
-  `AddHomClass` instances, identity and composition.
-* `TauCeti.CoefficientSemifieldHom.fst`, `TauCeti.CoefficientSemifieldHom.snd` and
-  `TauCeti.CoefficientSemifieldHom.prod`: the projections of a binary product and the
+* {forward}`TauCeti.CoefficientSemifieldHom`: the bundled homomorphisms, with their
+  {name}`MonoidHomClass` and {name}`AddHomClass` instances, identity and composition.
+* {forward}`TauCeti.CoefficientSemifieldHom.fst`, {forward}`TauCeti.CoefficientSemifieldHom.snd` and
+  {forward}`TauCeti.CoefficientSemifieldHom.prod`: the projections of a binary product and the
   homomorphism into it determined by its two components.
-* `TauCeti.CoefficientSemifieldHom.eval` and `TauCeti.CoefficientSemifieldHom.pi`: the same for
-  indexed products.
-* `TauCeti.CoefficientSemifieldHom.prod_unique` and `TauCeti.CoefficientSemifieldHom.pi_unique`:
-  homomorphisms into products are determined by their components.
-* The `Unique` instance for homomorphisms into the one-element coefficient semifield.
+* {forward}`TauCeti.CoefficientSemifieldHom.eval` and {forward}`TauCeti.CoefficientSemifieldHom.pi`:
+  the same for indexed products.
+* {forward}`TauCeti.CoefficientSemifieldHom.prod_unique` and
+  {forward}`TauCeti.CoefficientSemifieldHom.pi_unique`: homomorphisms into products are determined
+  by their components.
+* The {name}`Unique` instance for homomorphisms into the one-element coefficient semifield.
 
 The universal properties of these products and of the one-element object are stated as limits in
-`TauCeti.CoefficientSemifieldCat`, in `TauCeti.Algebra.Category.CoefficientSemifieldCat.Limits`.
+{name (scope := "TauCeti.Algebra.Category.CoefficientSemifieldCat.Basic")}`TauCeti.CoefficientSemifieldCat`,
+in {module -checked}`TauCeti.Algebra.Category.CoefficientSemifieldCat.Limits`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2.
 -/
 
@@ -159,7 +164,8 @@ theorem coe_fst : ⇑(fst P Q) = Prod.fst :=
 theorem coe_snd : ⇑(snd P Q) = Prod.snd :=
   (rfl)
 
-/-- The homomorphism into a product of coefficient semifields with components `f` and `g`. -/
+/-- The homomorphism into a product of coefficient semifields with components {lean}`f` and
+{lean}`g`. -/
 protected def prod (f : CoefficientSemifieldHom P Q) (g : CoefficientSemifieldHom P R) :
     CoefficientSemifieldHom P (Q × R) :=
   { f.toMonoidHom.prod g.toMonoidHom with
@@ -202,7 +208,7 @@ def eval (i : ι) : CoefficientSemifieldHom (∀ i, A i) (A i) :=
 theorem eval_apply (i : ι) (x : ∀ i, A i) : eval A i x = x i :=
   (rfl)
 
-/-- The homomorphism into a product of coefficient semifields with components `f i`. -/
+/-- The homomorphism into a product of coefficient semifields with components $`f(i)`. -/
 protected def pi (f : ∀ i, CoefficientSemifieldHom P (A i)) :
     CoefficientSemifieldHom P (∀ i, A i) :=
   { MonoidHom.pi fun i => (f i).toMonoidHom with

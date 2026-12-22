@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.BasedChart.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.Algebra.QuantumTorus.Specialization
 
+set_option doc.verso true
+
 /-!
 # Specialization of central frozen coordinates
 

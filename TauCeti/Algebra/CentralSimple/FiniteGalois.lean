@@ -9,6 +9,9 @@ module
 -- theorem. Mathlib's Galois module also supplies the finite and Galois normal-closure instances.
 public import TauCeti.Algebra.CentralSimple.FiniteSeparable
 public import Mathlib.FieldTheory.Galois.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Galois splitting fields
@@ -23,13 +26,13 @@ crossed-product description of central simple algebras.
 
 ## Main result
 
-* `TauCeti.Algebra.exists_finiteGalois_splittingField`: a finite-dimensional central simple
+* {forward}`TauCeti.Algebra.exists_finiteGalois_splittingField`: a finite-dimensional central simple
   algebra has a finite Galois splitting field inside a separable closure.
 
 ## References
 
-See P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2,
-and R. S. Pierce, *Associative Algebras*, Chapter 13.
+See P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2,
+and R. S. Pierce, _Associative Algebras_, Chapter 13.
 -/
 
 public section
@@ -43,9 +46,9 @@ universe u w
 variable (K : Type u) [Field K] (A : Type w) [Ring A] [Algebra K A]
   [FiniteDimensional K A] [Algebra.IsCentral K A] [IsSimpleRing A]
 
-/-- **Every finite-dimensional central simple algebra has a finite Galois splitting field.**
+/-- *Every finite-dimensional central simple algebra has a finite Galois splitting field.*
 
-The field is an intermediate field of `SeparableClosure K`, so it comes with its specified
+The field is an intermediate field of {lean}`SeparableClosure K`, so it comes with its specified
 embedding into the separable closure as well as its finite-dimensional, Galois, and splitting
 properties. -/
 theorem exists_finiteGalois_splittingField :

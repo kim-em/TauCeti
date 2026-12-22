@@ -8,17 +8,21 @@ module
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import TauCeti.Algebra.Category.ModuleCat.Colimits
 public import TauCeti.CategoryTheory.Preadditive.Telescope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Telescopes mapped to modules
 
-Let `E : C ⥤ ModuleCat R` be an additive functor from a preadditive category. If `E` preserves
-the coproduct of the stages of a sequential diagram `D : ℕ ⥤ C` and a colimit of `D`, then `E`
-sends the telescope short complex of a colimit cocone over `D`
-(`CategoryTheory.Functor.telescopeShortComplex`) to a short exact sequence
-(`CategoryTheory.Functor.shortExact_map_telescopeShortComplex`). The image is identified with the
-module telescope `ModuleCat.telescopeShortComplex (D ⋙ E) (E.mapCocone c)`, which is short exact by
-`ModuleCat.shortExact_telescopeShortComplex`.
+Let $`E : C \to \operatorname{ModuleCat}(R)` be an additive functor from a preadditive category. If
+$`E` preserves the coproduct of the stages of a sequential diagram $`D : \mathbb{N} \to C` and a
+colimit of $`D`, then $`E` sends the telescope short complex of a colimit cocone over $`D`
+({name}`CategoryTheory.Functor.telescopeShortComplex`) to a short exact sequence
+({forward}`CategoryTheory.Functor.shortExact_map_telescopeShortComplex`). The image is identified
+with the module telescope {name}`ModuleCat.telescopeShortComplex` applied to $`D \ggg E` and to the
+image of $`c` under $`E` ({name}`CategoryTheory.Functor.mapCocone`), which is short exact by
+{name}`ModuleCat.shortExact_telescopeShortComplex`.
 
 This applies for instance to evaluation of complexes of modules in a fixed degree and to
 evaluation of module-valued presheaves at an object.

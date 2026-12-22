@@ -12,35 +12,44 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.MonoidalClosed
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Closed.Basic
 public import TauCeti.CategoryTheory.Monoidal.Closed.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed monoidal category of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site. This file makes sheaves of `R`-modules
-into a closed symmetric monoidal category. Consequently, tensoring on the left has the internal
-Hom functor as a right adjoint; Mathlib's standard `ihom.adjunction`, `ihom.ev`, and `ihom.coev`
-provide the tensor--Hom adjunction, evaluation, and coevaluation.
+Let $`R` be a sheaf of commutative rings on a small site. This file makes sheaves of $`R`-modules
+into a closed symmetric monoidal category. Consequently, tensoring on the left has the internal Hom
+functor as a right adjoint; Mathlib's standard
+{name (full := CategoryTheory.ihom.adjunction)}`ihom.adjunction`,
+{name (full := CategoryTheory.ihom.ev)}`ihom.ev`, and
+{name (full := CategoryTheory.ihom.coev)}`ihom.coev` provide the tensor--Hom adjunction, evaluation,
+and coevaluation.
 
 Presheaves of modules form a closed monoidal category by
-`TauCeti.PresheafOfModules.monoidalClosed`. Day's reflection theorem transports this closed
+{name}`TauCeti.PresheafOfModules.monoidalClosed`. Day's reflection theorem transports this closed
 structure across the reflective sheafification adjunction. Thus the internal Hom of sheaves is
 the sheafification of the presheaf internal Hom.
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.presheafMonoidalClosed` transfers the closed structure of
-  `TauCeti.PresheafOfModules.monoidalClosed` to presheaves of modules over the ring presheaf
-  underlying `R`;
-* `TauCeti.SheafOfModules.monoidalClosed` gives the closed structure on sheaves of modules;
-* `TauCeti.SheafOfModules.monoidalPreadditive` makes tensoring additive in each variable;
-* `SheafOfModules.ihom_obj` and `SheafOfModules.ihom_map` describe the internal Hom on objects
-  and morphisms by sheafification.
-* `SheafOfModules.dual` is the internal Hom into the unit. An isomorphism `e : M ≅ N` induces
-  `M.dual ≅ N.dual` by evaluating `e.ihomCongrLeft` at the unit.
+* {forward}`TauCeti.SheafOfModules.presheafMonoidalClosed` transfers the closed structure of
+  {name}`TauCeti.PresheafOfModules.monoidalClosed` to presheaves of modules over the ring presheaf
+  underlying $`R`;
+* {forward}`TauCeti.SheafOfModules.monoidalClosed` gives the closed structure on sheaves of modules;
+* {forward}`TauCeti.SheafOfModules.monoidalPreadditive` makes tensoring additive in each variable;
+* {forward}`SheafOfModules.ihom_obj` and {forward}`SheafOfModules.ihom_map` describe the internal
+  Hom on objects and morphisms by sheafification.
+* {forward}`SheafOfModules.dual` is the internal Hom into the unit. An isomorphism $`e : M \cong N`
+  induces $`\operatorname{dual}(M) \cong \operatorname{dual}(N)` by evaluating
+  {name (scope := "TauCeti.CategoryTheory.Monoidal.Closed.Basic")}`CategoryTheory.Iso.ihomCongrLeft`
+  of $`e` at the unit.
 
 The use of the special adjoint functor theorem and Day reflection follows the construction of
 closed monoidal structures on sheaf categories in Mathlib's
-`CategoryTheory.Monoidal.Braided.Reflection` and `Condensed.Light.Monoidal`.
+{module}`Mathlib.CategoryTheory.Monoidal.Braided.Reflection` and
+{module -checked}`Mathlib.Condensed.Light.Monoidal`.
 -/
 
 public section
@@ -55,15 +64,15 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C} (R : Sheaf 
 
 namespace TauCeti.SheafOfModules
 
-/-- The closed monoidal structure on presheaves of modules over the ring presheaf underlying `R`,
-transferred from `TauCeti.PresheafOfModules.monoidalClosed` so that instance search finds it at
-`(ringCatSheaf R).obj`. -/
+/-- The closed monoidal structure on presheaves of modules over the ring presheaf underlying
+{lean}`R`, transferred from {name}`TauCeti.PresheafOfModules.monoidalClosed` so that instance search
+finds it at {lean}`(ringCatSheaf R).obj`. -/
 instance presheafMonoidalClosed :
     MonoidalClosed (PresheafOfModules.{u} (ringCatSheaf R).obj) :=
   inferInstanceAs (MonoidalClosed (PresheafOfModules.{u}
     (R.obj ⋙ forget₂ CommRingCat RingCat.{u})))
 
-/-- The closed symmetric monoidal structure on sheaves of `R`-modules. It is obtained from the
+/-- The closed symmetric monoidal structure on sheaves of {lean}`R`-modules. It is obtained from the
 closed structure on presheaves of modules by Day's reflection theorem. -/
 instance monoidalClosed : MonoidalClosed (SheafOfModules.{u} (ringCatSheaf R)) :=
   Monoidal.Reflective.monoidalClosed

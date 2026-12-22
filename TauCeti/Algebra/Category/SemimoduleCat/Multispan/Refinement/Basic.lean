@@ -8,20 +8,25 @@ module
 public import TauCeti.Algebra.Category.SemimoduleCat.Multispan.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Multispan.Subdivision.Basic
 public import Mathlib.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching families under subdivisions with identity faces
 
-A subdivision copies chambers and faces and adds identity faces between chamber
-copies. Provided every chamber and face has at least one copy and the identity
-faces connect each chamber's copies, compatible chamber families descend uniquely.
-If the original face spans are jointly injective, this gives an equivalence of
-matching sections. Individual incidence maps need not be injective and the index
-sets may be infinite. Disconnected identity graphs also permit descent of a supplied
-section when its chamber copies already agree, every face has a copy and the
-original spans are jointly injective (`exists_sectionsPullback_eq_of_chambers_eq`).
-Chamber coverage also yields uniqueness and linear-family descent (`sectionsDescend`
-and `existsUnique_sectionsPullback_comp_eq_of_chambers_eq`).
+A subdivision copies chambers and faces and adds identity faces between chamber copies. Provided
+every chamber and face has at least one copy and the identity faces connect each chamber's copies,
+compatible chamber families descend uniquely. If the original face spans are jointly injective, this
+gives an equivalence of matching sections. Individual incidence maps need not be injective and the
+index sets may be infinite. Disconnected identity graphs also permit descent of a supplied section
+when its chamber copies already agree, every face has a copy and the original spans are jointly
+injective
+({forward (full := CategoryTheory.Limits.MultispanShape.Subdivision.exists_sectionsPullback_eq_of_chambers_eq)}`exists_sectionsPullback_eq_of_chambers_eq`).
+Chamber coverage also yields uniqueness and linear-family descent
+({forward (full := CategoryTheory.Limits.MultispanShape.Subdivision.sectionsDescend)}`sectionsDescend`
+and
+{forward (full := CategoryTheory.Limits.MultispanShape.Subdivision.existsUnique_sectionsPullback_comp_eq_of_chambers_eq)}`existsUnique_sectionsPullback_comp_eq_of_chambers_eq`).
 
 Surjectivity assumes face coverage but permits chambers with no copies. Injectivity
 of section pullback assumes chamber coverage and requires joint injectivity only
@@ -29,11 +34,14 @@ at faces without copies; with full face coverage it holds for arbitrary spans.
 Pullback combines the linear version of Mathlib's section precomposition with the canonical
 coefficient-diagram isomorphism.
 
-Adapted from `Mei/Algebra/Category/SemimoduleCat/Multispan/Refinement.lean` in
+Adapted from [Mei/Algebra/Category/SemimoduleCat/Multispan/Refinement.lean][Refinement] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 The original source credits Codex and carries the notice
 Copyright (c) 2026 Mei contributors. All rights reserved.
+
+[Refinement]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Category/SemimoduleCat/Multispan/Refinement.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

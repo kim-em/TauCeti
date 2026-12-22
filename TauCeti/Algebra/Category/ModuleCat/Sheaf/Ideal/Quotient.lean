@@ -10,38 +10,44 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Ideal.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Ideal.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a sheaf of rings by an ideal sheaf
 
-Let `R` be a sheaf of commutative rings on a site and `N ⊆ R` an ideal sheaf. The rings
-`R(U) ⧸ N(U)` form a presheaf of rings (`SheafOfModules.Submodule.quotientPresheaf`), which is not
-a sheaf in general; its sheafification is the quotient sheaf `R ⧸ N`
-(`SheafOfModules.Submodule.quotient`), with the projection `N.toQuotient : R ⟶ R ⧸ N`.
+Let $`R` be a sheaf of commutative rings on a site and $`N \subseteq R` an ideal sheaf. The rings
+$`R(U) / N(U)` form a presheaf of rings ({forward}`SheafOfModules.Submodule.quotientPresheaf`),
+which is not a sheaf in general; its sheafification is the quotient sheaf $`R / N`
+({forward}`SheafOfModules.Submodule.quotient`), with the projection
+{forward}`SheafOfModules.Submodule.toQuotient` of $`N`, a morphism $`R \longrightarrow R / N`.
 
 The projection has the following properties:
 
 * when the rings live in the universe of the site and the forgetful functor of commutative rings
-  preserves sheafification (for instance on a topological space), its ideal kernel is exactly `N`
-  (`SheafOfModules.Submodule.idealKernel_toQuotient`), so a section of `R` maps to zero in
-  `R ⧸ N` exactly when it is a section of `N`;
+  preserves sheafification (for instance on a topological space), its ideal kernel is exactly $`N`
+  ({forward}`SheafOfModules.Submodule.idealKernel_toQuotient`), so a section of $`R` maps to zero in
+  $`R / N` exactly when it is a section of $`N`;
 * under the same hypotheses, it is locally surjective
-  (`SheafOfModules.Submodule.isLocallySurjective_toQuotient`);
-* it is universal among morphisms of sheaves of commutative rings killing `N`: a morphism
-  `φ : R ⟶ S` to a sheaf of commutative rings whose ideal kernel contains `N` factors uniquely
-  through it (`SheafOfModules.Submodule.quotientLift`, `toQuotient_quotientLift`,
-  `quotient_hom_ext`).
+  ({forward}`SheafOfModules.Submodule.isLocallySurjective_toQuotient`);
+* it is universal among morphisms of sheaves of commutative rings killing $`N`: a morphism
+  $`\varphi : R \longrightarrow S` to a sheaf of commutative rings whose ideal kernel contains $`N`
+  factors uniquely through it ({forward}`SheafOfModules.Submodule.quotientLift`,
+  {forward (full := SheafOfModules.Submodule.toQuotient_quotientLift)}`toQuotient_quotientLift`,
+  {forward (full := SheafOfModules.Submodule.quotient_hom_ext)}`quotient_hom_ext`).
 
-When `R` is the structure sheaf of a locally ringed space and `N` is proper over every nonempty
-open set, the quotient sheaf is the structure sheaf of the closed subspace cut out by `N`
-(`AlgebraicGeometry.LocallyRingedSpace.quotient`); for an ideal of definition `𝒥` of a formal
-scheme `X`, which is always proper over every nonempty open set, it is the structure sheaf
-`O_X ⧸ 𝒥` of the quotient `X_𝒥` on the underlying space of `X`.
+When $`R` is the structure sheaf of a locally ringed space and $`N` is proper over every nonempty
+open set, the quotient sheaf is the structure sheaf of the closed subspace cut out by $`N`
+({name (scope := "TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Quotient")}`AlgebraicGeometry.LocallyRingedSpace.quotient`);
+for an ideal of definition $`\mathcal{J}` of a formal scheme $`X`, which is always proper over every
+nonempty open set, it is the structure sheaf $`O_X / \mathcal{J}` of the quotient $`X_{\mathcal{J}}`
+on the underlying space of $`X`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, 10.5.2.
-* K. Fujiwara and F. Kato, *Foundations of Rigid Geometry I*, Ch. I, 1.1.19–1.1.20.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, 10.5.2.
+* K. Fujiwara and F. Kato, _Foundations of Rigid Geometry I_, Ch. I, 1.1.19–1.1.20.
 -/
 
 public section
@@ -59,8 +65,9 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 /-! ### The quotient presheaf -/
 
-/-- The presheaf of quotient rings `U ↦ R(U) ⧸ N(U)`, with the restriction maps induced by those
-of `R`. Its sheafification is the quotient sheaf `N.quotient`. -/
+/-- The presheaf of quotient rings $`U \mapsto R(U) / N(U)`, with the restriction maps induced by
+those of {lean}`R`. Its sheafification is the quotient sheaf
+{forward}`SheafOfModules.Submodule.quotient` of {lean}`N`. -/
 @[expose] noncomputable def quotientPresheaf : Cᵒᵖ ⥤ CommRingCat.{u} where
   obj U := CommRingCat.of (R.obj.obj U ⧸ N.sections U)
   map {U V} f := CommRingCat.ofHom
@@ -73,7 +80,7 @@ of `R`. Its sheafification is the quotient sheaf `N.quotient`. -/
     ext x
     simp
 
-/-- The projection of `R` onto the presheaf of quotient rings `U ↦ R(U) ⧸ N(U)`. -/
+/-- The projection of {lean}`R` onto the presheaf of quotient rings $`U \mapsto R(U) / N(U)`. -/
 noncomputable def toQuotientPresheaf : R.obj ⟶ N.quotientPresheaf where
   app U := CommRingCat.ofHom (Ideal.Quotient.mk (N.sections U))
   naturality U V f := by
@@ -102,12 +109,12 @@ instance : Epi N.toQuotientPresheaf :=
 
 variable [HasWeakSheafify J CommRingCat.{u}]
 
-/-- The quotient `R ⧸ N` of a sheaf of commutative rings `R` by an ideal sheaf `N`: the
-sheafification of the presheaf of quotient rings `U ↦ R(U) ⧸ N(U)`. -/
+/-- The quotient $`R / N` of a sheaf of commutative rings {lean}`R` by an ideal sheaf {lean}`N`: the
+sheafification of the presheaf of quotient rings $`U \mapsto R(U) / N(U)`. -/
 noncomputable abbrev quotient : Sheaf J CommRingCat.{u} :=
   (presheafToSheaf J CommRingCat.{u}).obj N.quotientPresheaf
 
-/-- The projection `R ⟶ R ⧸ N` onto the quotient sheaf. -/
+/-- The projection $`R \longrightarrow R / N` onto the quotient sheaf. -/
 noncomputable def toQuotient : R ⟶ N.quotient :=
   ⟨N.toQuotientPresheaf ≫ toSheafify J N.quotientPresheaf⟩
 
@@ -118,7 +125,7 @@ theorem toQuotient_hom :
   (rfl)
 
 /-- The projection onto the quotient sheaf sends a section to the sheafified class of the section
-modulo `N`. -/
+modulo {lean}`N`. -/
 theorem toQuotient_hom_app_apply {U : Cᵒᵖ} (s : R.obj.obj U) :
     N.toQuotient.hom.app U s =
       (toSheafify J N.quotientPresheaf).app U (N.toQuotientPresheaf.app U s) :=
@@ -128,7 +135,7 @@ theorem toQuotient_hom_app_apply {U : Cᵒᵖ} (s : R.obj.obj U) :
 
 variable {S : Sheaf J CommRingCat.{u}} (φ : R ⟶ S) (hφ : N ≤ Sheaf.idealKernel φ)
 
-/-- The morphism from the quotient presheaf induced by a morphism killing `N`. -/
+/-- The morphism from the quotient presheaf induced by a morphism killing {lean}`N`. -/
 private noncomputable def quotientPresheafLift : N.quotientPresheaf ⟶ S.obj where
   app U := CommRingCat.ofHom (Ideal.Quotient.lift (N.sections U) (φ.hom.app U).hom
     fun _ hs ↦ (Sheaf.le_idealKernel_iff φ N).mp hφ U _ (mem_sections.mp hs))
@@ -145,9 +152,9 @@ private theorem toQuotientPresheaf_quotientPresheafLift :
   -- the lift sends the class of `x` to `φ x`
   rfl
 
-/-- **The universal property of the quotient sheaf.** A morphism `φ : R ⟶ S` of sheaves of
-commutative rings whose ideal kernel contains `N` factors through `R ⧸ N`
-(`toQuotient_quotientLift`), and uniquely so (`quotient_hom_ext`). -/
+/-- *The universal property of the quotient sheaf.* A morphism $`\varphi : R \longrightarrow S` of
+sheaves of commutative rings whose ideal kernel contains {lean}`N` factors through $`R / N`
+({forward}`toQuotient_quotientLift`), and uniquely so ({forward}`quotient_hom_ext`). -/
 noncomputable def quotientLift : N.quotient ⟶ S :=
   ⟨sheafifyLift J (N.quotientPresheafLift φ hφ) S.property⟩
 
@@ -182,7 +189,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{max u₁ v₁})]
   [J.PreservesSheafification (CategoryTheory.forget CommRingCat.{max u₁ v₁})]
 
-/-- Every section of the quotient sheaf is locally the image of a section of `R`. -/
+/-- Every section of the quotient sheaf is locally the image of a section of {lean}`R`. -/
 instance isLocallySurjective_toQuotient :
     Sheaf.IsLocallySurjective N.toQuotient := by
   have : Presheaf.IsLocallySurjective J N.toQuotientPresheaf :=
@@ -190,8 +197,8 @@ instance isLocallySurjective_toQuotient :
   rw [Sheaf.IsLocallySurjective, toQuotient_hom]
   infer_instance
 
-/-- **The kernel of the projection onto the quotient sheaf.** A section of `R` maps to zero in
-`R ⧸ N` exactly when it is a section of the ideal sheaf `N`. -/
+/-- *The kernel of the projection onto the quotient sheaf.* A section of {lean}`R` maps to zero in
+$`R / N` exactly when it is a section of the ideal sheaf {lean}`N`. -/
 @[simp]
 theorem idealKernel_toQuotient :
     Sheaf.idealKernel N.toQuotient = N := by
@@ -214,8 +221,8 @@ theorem idealKernel_toQuotient :
       rw [toQuotient_hom_app_apply, h0, map_zero]
     exact key s (mem_sections.mpr hs)
 
-/-- A section of `R` maps to zero in the quotient sheaf `R ⧸ N` exactly when it is a section
-of `N`. -/
+/-- A section of {lean}`R` maps to zero in the quotient sheaf $`R / N` exactly when it is a section
+of {lean}`N`. -/
 @[simp]
 theorem toQuotient_app_eq_zero_iff {U : Cᵒᵖ} {s : R.obj.obj U} :
     N.toQuotient.hom.app U s = 0 ↔ s ∈ N.sections U := by

@@ -7,69 +7,80 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of a ring along left ideals
 
-Let `A` be a ring, which need not be commutative, and `J₀ ⊇ J₁ ⊇ J₂ ⊇ ⋯` a decreasing family of
-left ideals of `A`. The completion `Â = lim A ⧸ Jₙ` (`TauCeti.ModuleTower.quotients`) is a left
-`A`-module, and the quotients `A ⧸ Jₙ` are only modules, not rings. This file constructs the ring
-structure of `Â` by extending the action of `A` on smooth modules to `Â`.
+Let $`A` be a ring, which need not be commutative, and
+$`J_0 \supseteq J_1 \supseteq J_2 \supseteq \cdots` a decreasing family of left ideals of $`A`. The
+completion $`\hat{A} = \lim A / J_n` ({name}`TauCeti.ModuleTower.quotients`) is a left $`A`-module,
+and the quotients $`A / J_n` are only modules, not rings. This file constructs the ring structure of
+{forward_lean}`Â` by extending the action of $`A` on smooth modules to {forward_lean}`Â`.
 
-**The action on smooth modules.** Let `M` be an `A`-module which is smooth for `J`, that is every
-vector `m` is killed by some `Jₙ` (`TauCeti.smoothModules`). Then `a • m` only depends on the class
-of `a` in `A ⧸ Jₙ`, so a point `x` of `Â` acts on `m` by `x • m = b • m` for any `b ∈ A` whose class
-modulo `Jₙ` is the `n`-th coordinate of `x` (`TauCeti.ModuleTower.limSmul`,
-`TauCeti.ModuleTower.limSmul_eq_smul`). This does not depend on the cutoff `n`, it extends the
-action of `A`, it commutes with linear maps between smooth modules, and it is the only extension of
-the action of `A` whose orbit maps `x ↦ x • m` are locally constant
-(`TauCeti.ModuleTower.eq_limSmul_of_isLocallyConstant`).
+*The action on smooth modules.* Let $`M` be an $`A`-module which is smooth for $`J`, that is every
+vector $`m` is killed by some $`J_n` ({name}`TauCeti.smoothModules`). Then $`a \cdot m` only depends
+on the class of $`a` in $`A / J_n`, so a point $`x` of {forward_lean}`Â` acts on $`m` by
+$`x \cdot m = b \cdot m` for any $`b \in A` whose class modulo $`J_n` is the $`n`-th coordinate of
+$`x` ({forward}`TauCeti.ModuleTower.limSmul`, {forward}`TauCeti.ModuleTower.limSmul_eq_smul`). This
+does not depend on the cutoff $`n`, it extends the action of $`A`, it commutes with linear maps
+between smooth modules, and it is the only extension of the action of $`A` whose orbit maps
+$`x \mapsto x \cdot m` are locally constant
+({forward}`TauCeti.ModuleTower.eq_limSmul_of_isLocallyConstant`).
 
-**The multiplication.** Suppose that the family satisfies the right-shift estimate
-`∀ b n, ∃ m, Jₘ b ⊆ Jₙ`. Then each quotient `A ⧸ Jₙ` is a smooth module, and the product of `x` and
-`y` in `Â` is defined coordinatewise by `(x y)ₙ = x • yₙ` (`TauCeti.ModuleTower.limMul`). Its ring
-laws come from the compatibility `(x y) • m = x • (y • m)` of the action on smooth modules
-(`TauCeti.ModuleTower.limSmul_limMul`), and the canonical map `A → Â` is multiplicative. The
-kernels of the projections `Â → A ⧸ Jₙ` are left ideals of `Â` and satisfy the right-shift estimate
-again, so multiplication is jointly continuous for the inverse limit topology
-(`TauCeti.ModuleTower.continuous_limMul`). The ring structure is
-`TauCeti.ModuleTower.limRing`; it is not an instance, since it depends on the right-shift estimate.
-With it, every smooth `A`-module is a module over `Â` (`TauCeti.ModuleTower.limModule`). The map
-of completions `TauCeti.ModuleTower.limQuotientsMap` induced by a ring homomorphism which is
-continuous for the left ideal topologies is multiplicative
-(`TauCeti.ModuleTower.limQuotientsMap_limMul`), by density of `A` and continuity.
+*The multiplication.* Suppose that the family satisfies the right-shift estimate
+$`\forall b, n, \exists m, J_m b \subseteq J_n`. Then each quotient $`A / J_n` is a smooth module,
+and the product of $`x` and $`y` in {forward_lean}`Â` is defined coordinatewise by
+$`(x y)_n = x \cdot y_n` ({forward}`TauCeti.ModuleTower.limMul`). Its ring laws come from the
+compatibility $`(x y) \cdot m = x \cdot (y \cdot m)` of the action on smooth modules
+({forward}`TauCeti.ModuleTower.limSmul_limMul`), and the canonical map {forward_lean}`A → Â` is
+multiplicative. The kernels of the projections $`\hat{A} \to A / J_n` are left ideals of
+{forward_lean}`Â` and satisfy the right-shift estimate again, so multiplication is jointly
+continuous for the inverse limit topology ({forward}`TauCeti.ModuleTower.continuous_limMul`). The
+ring structure is {forward}`TauCeti.ModuleTower.limRing`; it is not an instance, since it depends on
+the right-shift estimate. With it, every smooth $`A`-module is a module over {forward_lean}`Â`
+({forward}`TauCeti.ModuleTower.limModule`). The map of completions
+{name}`TauCeti.ModuleTower.limQuotientsMap` induced by a ring homomorphism which is continuous for
+the left ideal topologies is multiplicative ({forward}`TauCeti.ModuleTower.limQuotientsMap_limMul`),
+by density of $`A` and continuity.
 
-Mathlib's `UniformSpace.Completion.ring` completes a topological ring abstractly. Here the
-completion is the explicit inverse limit of modules `lim A ⧸ Jₙ`, and the action on smooth modules
-built on the way is needed in its own right. Only a basis of left ideals is used, never two-sided
-ideals: for the completed enveloping algebras of affine Lie algebras, the left ideals generated by
-the currents of high order are not two-sided.
+Mathlib's {name (scope := "Mathlib.Topology.Algebra.UniformRing")}`UniformSpace.Completion.ring`
+completes a topological ring abstractly. Here the completion is the explicit inverse limit of
+modules $`\lim A / J_n`, and the action on smooth modules built on the way is needed in its own
+right. Only a basis of left ideals is used, never two-sided ideals: for the completed enveloping
+algebras of affine Lie algebras, the left ideals generated by the currents of high order are not
+two-sided.
 
 ## Main definitions
 
-* `TauCeti.ModuleTower.limSmul`: the action of `lim A ⧸ Jₙ` on a smooth `A`-module.
-* `TauCeti.ModuleTower.limMul`: the multiplication of `lim A ⧸ Jₙ`.
-* `TauCeti.ModuleTower.limRing`: the ring structure of `lim A ⧸ Jₙ`.
-* `TauCeti.ModuleTower.toLimRingHom`: the canonical ring homomorphism `A → lim A ⧸ Jₙ`.
-* `TauCeti.ModuleTower.limModule`: the module structure over `lim A ⧸ Jₙ` of a smooth `A`-module.
+* {forward}`TauCeti.ModuleTower.limSmul`: the action of $`\lim A / J_n` on a smooth $`A`-module.
+* {forward}`TauCeti.ModuleTower.limMul`: the multiplication of $`\lim A / J_n`.
+* {forward}`TauCeti.ModuleTower.limRing`: the ring structure of $`\lim A / J_n`.
+* {forward}`TauCeti.ModuleTower.toLimRingHom`: the canonical ring homomorphism
+  $`A \to \lim A / J_n`.
+* {forward}`TauCeti.ModuleTower.limModule`: the module structure over $`\lim A / J_n` of a smooth
+  $`A`-module.
 
 ## Main results
 
-* `TauCeti.ModuleTower.limSmul_eq_smul`: the action is computed by any representative of a
+* {forward}`TauCeti.ModuleTower.limSmul_eq_smul`: the action is computed by any representative of a
   coordinate at a cutoff of the vector.
-* `TauCeti.ModuleTower.eq_limSmul_of_isLocallyConstant`: the action is the unique extension of the
-  action of `A` with locally constant orbit maps.
-* `TauCeti.ModuleTower.limSmul_limMul`: the action of a product is the composite of the actions.
-* `TauCeti.ModuleTower.limπ_limMul_eq_zero`,
-  `TauCeti.ModuleTower.exists_forall_limπ_limMul_eq_zero`: the kernels of the projections are left
-  ideals satisfying the right-shift estimate.
-* `TauCeti.ModuleTower.continuous_limMul`: multiplication is continuous.
-* `TauCeti.ModuleTower.limQuotientsMap_limMul`: the map of completions induced by a continuous
-  ring homomorphism is multiplicative.
+* {forward}`TauCeti.ModuleTower.eq_limSmul_of_isLocallyConstant`: the action is the unique extension
+  of the action of $`A` with locally constant orbit maps.
+* {forward}`TauCeti.ModuleTower.limSmul_limMul`: the action of a product is the composite of the
+  actions.
+* {forward}`TauCeti.ModuleTower.limπ_limMul_eq_zero`,
+  {forward}`TauCeti.ModuleTower.exists_forall_limπ_limMul_eq_zero`: the kernels of the projections
+  are left ideals satisfying the right-shift estimate.
+* {forward}`TauCeti.ModuleTower.continuous_limMul`: multiplication is continuous.
+* {forward}`TauCeti.ModuleTower.limQuotientsMap_limMul`: the map of completions induced by a
+  continuous ring homomorphism is multiplicative.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.1.2 and §3.2.1, for the completion
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.1.2 and §3.2.1, for the completion
   of an enveloping algebra along left ideals and its action on smooth modules.
 -/
 
@@ -91,8 +102,8 @@ section Smul
 
 variable {M : ModuleCat.{w} A}
 
-/-- Elements of `A` with the same class modulo `Jₙ` act in the same way on a vector killed by
-`Jₙ`. -/
+/-- Elements of {lean}`A` with the same class modulo $`J_n` act in the same way on a vector killed
+by $`J_n`. -/
 private theorem smul_eq_smul_of_quotientsπ_eq {N : Type*} [AddCommGroup N] [Module A N] {m : N}
     {n : ℕ} (hm : ∀ c ∈ J n, c • m = 0) {b b' : A}
     (h : quotientsπ J hJ n b = quotientsπ J hJ n b') :
@@ -100,17 +111,18 @@ private theorem smul_eq_smul_of_quotientsπ_eq {N : Type*} [AddCommGroup N] [Mod
   rw [← sub_eq_zero, ← map_sub, quotientsπ_eq_zero_iff] at h
   rw [← sub_eq_zero, ← sub_smul, hm _ h]
 
-/-- **The action of the completion `lim A ⧸ Jₙ` on a smooth module.** A point `x` acts on a vector
-`m` killed by `Jₙ` as any element of `A` whose class modulo `Jₙ` is the `n`-th coordinate of `x`
-(`TauCeti.ModuleTower.limSmul_eq_smul`). -/
+/-- *The action of the completion $`\lim A / J_n` on a smooth module.* A point {lean}`x` acts on a
+vector {lean}`m` killed by $`J_n` as any element of {lean}`A` whose class modulo $`J_n` is the
+$`n`-th coordinate of {lean}`x` ({forward}`TauCeti.ModuleTower.limSmul_eq_smul`). -/
 def limSmul (hM : smoothModules J M) (x : (quotients J hJ).lim) (m : M) : M :=
   (quotientsπ_surjective J hJ _
     ((quotients J hJ).limπ (smoothModules_iff.1 hM m).choose x)).choose • m
 
 variable (hM : smoothModules J M)
 
-/-- **The action of the completion is computed at any cutoff.** If `Jₙ` kills `m` and the class of
-`b` modulo `Jₙ` is the `n`-th coordinate of `x`, then `x` acts on `m` as `b`. -/
+/-- *The action of the completion is computed at any cutoff.* If $`J_n` kills {lean}`m` and the
+class of {lean}`b` modulo $`J_n` is the {lean}`n`-th coordinate of {lean}`x`, then {lean}`x` acts on
+{lean}`m` as {lean}`b`. -/
 theorem limSmul_eq_smul (x : (quotients J hJ).lim) {m : M} {n : ℕ} (hm : ∀ c ∈ J n, c • m = 0)
     {b : A} (hb : quotientsπ J hJ n b = (quotients J hJ).limπ n x) : limSmul hM x m = b • m := by
   set n₀ := (smoothModules_iff.1 hM m).choose
@@ -131,7 +143,7 @@ theorem exists_limSmul_eq_smul (x : (quotients J hJ).lim) (m : M) :
   obtain ⟨b, hb⟩ := quotientsπ_surjective J hJ n ((quotients J hJ).limπ n x)
   exact ⟨n, b, hn, hb, limSmul_eq_smul hM x hn hb⟩
 
-/-- **The action of the completion extends the action of `A`.** -/
+/-- *The action of the completion extends the action of {lean}`A`.* -/
 @[simp]
 theorem limSmul_toLimQuotients (a : A) (m : M) :
     limSmul hM (toLimQuotients J hJ a) m = a • m :=
@@ -179,7 +191,7 @@ theorem sub_limSmul (x y : (quotients J hJ).lim) (m : M) :
   eq_sub_of_add_eq (by rw [← add_limSmul, sub_add_cancel])
 
 /-- Scalar multiplication on the completion is compatible with its action on every smooth module
-whenever both scalar actions factor through `A`. -/
+whenever both scalar actions factor through {lean}`A`. -/
 @[simp]
 theorem smul_limSmul {S : Type*} [SMul S A] [SMul S (quotients J hJ).lim] [SMul S M]
     [IsScalarTower S A (quotients J hJ).lim] [IsScalarTower S A M]
@@ -190,14 +202,14 @@ theorem smul_limSmul {S : Type*} [SMul S A] [SMul S (quotients J hJ).lim] [SMul 
     rw [← smul_eq_mul, map_smul, hb, ← map_smul, smul_assoc, one_smul]
   rw [limSmul_eq_smul hM (r • x) hn hb', mul_smul, h, smul_assoc, one_smul]
 
-/-- **The action of the completion commutes with linear maps** between smooth modules. -/
+/-- *The action of the completion commutes with linear maps* between smooth modules. -/
 theorem map_limSmul {N : ModuleCat.{w} A} (hN : smoothModules J N) (f : M →ₗ[A] N)
     (x : (quotients J hJ).lim) (m : M) : f (limSmul hM x m) = limSmul hN x (f m) := by
   obtain ⟨n, b, hn, hb, h⟩ := exists_limSmul_eq_smul hM x m
   rw [h, limSmul_eq_smul hN x (fun c hc ↦ by rw [← map_smul, hn c hc, map_zero]) hb, map_smul]
 
-/-- **The orbit maps of the action of the completion are locally constant**: `x • m` only depends
-on the coordinate of `x` at a cutoff of `m`. -/
+/-- *The orbit maps of the action of the completion are locally constant*: $`x \cdot m` only depends
+on the coordinate of $`x` at a cutoff of {lean}`m`. -/
 theorem isLocallyConstant_limSmul (m : M) :
     IsLocallyConstant fun x : (quotients J hJ).lim ↦ limSmul hM x m := by
   refine (IsLocallyConstant.iff_eventually_eq _).2 fun x ↦ ?_
@@ -205,8 +217,9 @@ theorem isLocallyConstant_limSmul (m : M) :
   filter_upwards [((quotients J hJ).hasBasis_nhds x).mem_of_mem (i := n) trivial] with y hy
   rw [h, limSmul_eq_smul hM y hn (hb.trans hy.symm)]
 
-/-- **Uniqueness of the action of the completion.** A function of the completion which is locally
-constant and sends the image of each `a ∈ A` to `a • m` is the orbit map `x ↦ x • m`. -/
+/-- *Uniqueness of the action of the completion.* A function of the completion which is locally
+constant and sends the image of each $`a \in A` to $`a \cdot m` is the orbit map
+$`x \mapsto x \cdot m`. -/
 theorem eq_limSmul_of_isLocallyConstant {m : M} {g : (quotients J hJ).lim → M}
     (hg : IsLocallyConstant g) (hga : ∀ a, g (toLimQuotients J hJ a) = a • m) :
     g = fun x ↦ limSmul hM x m := by
@@ -226,7 +239,7 @@ section Mul
 variable (hJr : ∀ (b : A) (n : ℕ), ∃ m, ∀ c ∈ J m, c * b ∈ J n)
 include hJr
 
-/-- Under the right-shift estimate, every quotient `A ⧸ Jₙ` is a smooth module. -/
+/-- Under the right-shift estimate, every quotient $`A / J_n` is a smooth module. -/
 theorem smoothModules_quotients_obj (n : ℕ) :
     smoothModules J ((quotients J hJ).obj (op n)) := by
   refine smoothModules_iff.2 fun q ↦ ?_
@@ -234,8 +247,9 @@ theorem smoothModules_quotients_obj (n : ℕ) :
   obtain ⟨m, hm⟩ := hJr b n
   exact ⟨m, fun c hc ↦ by rw [← map_smul, smul_eq_mul, quotientsπ_eq_zero_iff]; exact hm c hc⟩
 
-/-- A point of the completion acts on the class of `c` modulo `Jₙ` as the class of `b c`, if
-`Jₘ c ⊆ Jₙ` and the class of `b` modulo `Jₘ` is the `m`-th coordinate of the point. -/
+/-- A point of the completion acts on the class of {lean}`c` modulo $`J_n` as the class of
+{lean}`b * c`, if $`J_m c \subseteq J_n` and the class of {lean}`b` modulo $`J_m` is the
+{lean}`m`-th coordinate of the point. -/
 theorem limSmul_quotientsπ {x : (quotients J hJ).lim} {n m : ℕ} {b c : A}
     (hc : ∀ c' ∈ J m, c' * c ∈ J n) (hb : quotientsπ J hJ m b = (quotients J hJ).limπ m x) :
     limSmul (smoothModules_quotients_obj hJr n) x (quotientsπ J hJ n c) =
@@ -244,22 +258,22 @@ theorem limSmul_quotientsπ {x : (quotients J hJ).lim} {n m : ℕ} {b c : A}
   rw [← map_smul, smul_eq_mul, quotientsπ_eq_zero_iff]
   exact hc c' hc'
 
-/-- **The multiplication of the completion** `lim A ⧸ Jₙ` along left ideals satisfying the
-right-shift estimate, given coordinatewise by `(x y)ₙ = x • yₙ` for the action of the completion on
-the smooth module `A ⧸ Jₙ`. -/
+/-- *The multiplication of the completion* $`\lim A / J_n` along left ideals satisfying the
+right-shift estimate, given coordinatewise by $`(x y)_n = x \cdot y_n` for the action of the
+completion on the smooth module $`A / J_n`. -/
 def limMul (x y : (quotients J hJ).lim) : (quotients J hJ).lim :=
   ⟨fun n ↦ limSmul (smoothModules_quotients_obj hJr n) x ((quotients J hJ).limπ n y),
     (quotients J hJ).mem_lim.2 fun n ↦ by
       rw [map_limSmul _ (smoothModules_quotients_obj hJr n), ← LinearMap.comp_apply,
         transition_comp_limπ]⟩
 
-/-- The coordinates of a product: `(x y)ₙ = x • yₙ`. -/
+/-- The coordinates of a product: $`(x y)_n = x \cdot y_n`. -/
 theorem limπ_limMul (x y : (quotients J hJ).lim) (n : ℕ) :
     (quotients J hJ).limπ n (limMul hJr x y) =
       limSmul (smoothModules_quotients_obj hJr n) x ((quotients J hJ).limπ n y) := by
   rw [limπ_apply, limMul]
 
-/-- **The action of a product is the composite of the actions**, on every smooth module. -/
+/-- *The action of a product is the composite of the actions*, on every smooth module. -/
 theorem limSmul_limMul {M : ModuleCat.{w} A} (hM : smoothModules J M)
     (x y : (quotients J hJ).lim) (m : M) :
     limSmul hM (limMul hJr x y) m = limSmul hM x (limSmul hM y m) := by
@@ -271,24 +285,25 @@ theorem limSmul_limMul {M : ModuleCat.{w} A} (hM : smoothModules J M)
   rw [h, limSmul_eq_smul hM x hbm hb', limSmul_eq_smul hM _ hn (b := b' * b), mul_smul]
   rw [limπ_limMul, ← hb, limSmul_quotientsπ hJr hk hb']
 
-/-- The action of `a ∈ A` on the completion is left multiplication by its image. -/
+/-- The action of $`a \in A` on the completion is left multiplication by its image. -/
 theorem smul_eq_limMul (a : A) (x : (quotients J hJ).lim) :
     a • x = limMul hJr (toLimQuotients J hJ a) x :=
   lim_ext _ fun n ↦ by rw [limπ_limMul, limSmul_toLimQuotients, map_smul]
 
-/-- The canonical map `A → lim A ⧸ Jₙ` is multiplicative. -/
+/-- The canonical map $`A \to \lim A / J_n` is multiplicative. -/
 theorem toLimQuotients_mul (a b : A) :
     toLimQuotients J hJ (a * b) =
       limMul hJr (toLimQuotients J hJ a) (toLimQuotients J hJ b) := by
   rw [← smul_eq_limMul, ← map_smul, smul_eq_mul]
 
-/-- **The kernels of the projections are left ideals of the completion.** -/
+/-- *The kernels of the projections are left ideals of the completion.* -/
 theorem limπ_limMul_eq_zero (x : (quotients J hJ).lim) {y : (quotients J hJ).lim} {n : ℕ}
     (hy : (quotients J hJ).limπ n y = 0) : (quotients J hJ).limπ n (limMul hJr x y) = 0 := by
   rw [limπ_limMul, hy, limSmul_zero]
 
-/-- **The right-shift estimate in the completion**: for every `y` and `n` there is `m` such that
-`x y` lies in the kernel of the `n`-th projection whenever `x` lies in that of the `m`-th one. -/
+/-- *The right-shift estimate in the completion*: for every {lean}`y` and {lean}`n` there is $`m`
+such that $`x y` lies in the kernel of the {lean}`n`-th projection whenever $`x` lies in that of the
+$`m`-th one. -/
 theorem exists_forall_limπ_limMul_eq_zero (y : (quotients J hJ).lim) (n : ℕ) :
     ∃ m, ∀ x : (quotients J hJ).lim, (quotients J hJ).limπ m x = 0 →
       (quotients J hJ).limπ n (limMul hJr x y) = 0 := by
@@ -298,8 +313,8 @@ theorem exists_forall_limπ_limMul_eq_zero (y : (quotients J hJ).lim) (n : ℕ) 
   rw [limπ_limMul, ← hb, limSmul_quotientsπ hJr hm (b := 0) (by rw [map_zero, hx]), zero_mul,
     map_zero]
 
-/-- The image of an element `c` commuting with all of `A` multiplies every point on the right as
-`c` acts on it. -/
+/-- The image of an element {lean}`c` commuting with all of {lean}`A` multiplies every point on the
+right as {lean}`c` acts on it. -/
 theorem limMul_toLimQuotients_of_commute {c : A} (hc : ∀ a : A, Commute a c)
     (x : (quotients J hJ).lim) : limMul hJr x (toLimQuotients J hJ c) = c • x := by
   refine lim_ext _ fun n ↦ ?_
@@ -332,28 +347,28 @@ theorem limMul_zero (x : (quotients J hJ).lim) : limMul hJr x 0 = 0 :=
 theorem zero_limMul (x : (quotients J hJ).lim) : limMul hJr 0 x = 0 :=
   lim_ext _ fun n ↦ by simp only [limπ_limMul, map_zero, zero_limSmul]
 
-/-- **Multiplication on the completion is associative.** -/
+/-- *Multiplication on the completion is associative.* -/
 theorem limMul_assoc (x y z : (quotients J hJ).lim) :
     limMul hJr (limMul hJr x y) z = limMul hJr x (limMul hJr y z) :=
   lim_ext _ fun n ↦ by simp only [limπ_limMul, limSmul_limMul]
 
-/-- The image of `1` is a left unit of the completion. -/
+/-- The image of $`1` is a left unit of the completion. -/
 theorem one_limMul (x : (quotients J hJ).lim) :
     limMul hJr (toLimQuotients J hJ 1) x = x := by
   rw [← smul_eq_limMul, one_smul]
 
-/-- The image of `1` is a right unit of the completion. -/
+/-- The image of $`1` is a right unit of the completion. -/
 theorem limMul_one (x : (quotients J hJ).lim) :
     limMul hJr x (toLimQuotients J hJ 1) = x := by
   rw [limMul_toLimQuotients_of_commute hJr Commute.one_right x, one_smul]
 
-/-- **The ring structure of the completion** `lim A ⧸ Jₙ` of a ring along left ideals satisfying the
-right-shift estimate, with the multiplication `TauCeti.ModuleTower.limMul` and unit the image of
-`1`. Its additive group is that of the limit of modules.
+/-- *The ring structure of the completion* $`\lim A / J_n` of a ring along left ideals satisfying
+the right-shift estimate, with the multiplication {name}`TauCeti.ModuleTower.limMul` and unit the
+image of $`1`. Its additive group is that of the limit of modules.
 
-The body is exposed so that, for an instance built from it, the additive structure is
-definitionally that of the limit, and the multiplication and unit unfold to `limMul` and the image
-of `1`. -/
+The body is exposed so that, for an instance built from it, the additive structure is definitionally
+that of the limit, and the multiplication and unit unfold to {name}`limMul` and the image of $`1`.
+-/
 @[expose, instance_reducible]
 def limRing : Ring (quotients J hJ).lim where
   __ := (inferInstance : AddCommGroup (quotients J hJ).lim)
@@ -367,8 +382,8 @@ def limRing : Ring (quotients J hJ).lim where
   one_mul := one_limMul hJr
   mul_one := limMul_one hJr
 
-/-- **The canonical ring homomorphism** `A → lim A ⧸ Jₙ`, for the ring structure
-`TauCeti.ModuleTower.limRing` given by the right-shift estimate. -/
+/-- *The canonical ring homomorphism* $`A \to \lim A / J_n`, for the ring structure
+{name}`TauCeti.ModuleTower.limRing` given by the right-shift estimate. -/
 def toLimRingHom :
     letI := limRing (hJ := hJ) hJr
     A →+* (quotients J hJ).lim :=
@@ -379,16 +394,16 @@ def toLimRingHom :
     map_zero' := map_zero _
     map_add' := map_add _ }
 
-/-- The canonical ring homomorphism is the canonical map `A → lim A ⧸ Jₙ`. -/
+/-- The canonical ring homomorphism is the canonical map $`A \to \lim A / J_n`. -/
 @[simp]
 theorem coe_toLimRingHom :
     letI := limRing (hJ := hJ) hJr
     ⇑(toLimRingHom hJr) = toLimQuotients J hJ :=
   (rfl)
 
-/-- **A smooth module is a module over the completion** `lim A ⧸ Jₙ`, for the ring structure
-`TauCeti.ModuleTower.limRing`, through the action `TauCeti.ModuleTower.limSmul`: a point acts on a
-vector killed by `Jₙ` as any representative of its `n`-th coordinate. -/
+/-- *A smooth module is a module over the completion* $`\lim A / J_n`, for the ring structure
+{name}`TauCeti.ModuleTower.limRing`, through the action {name}`TauCeti.ModuleTower.limSmul`: a point
+acts on a vector killed by $`J_n` as any representative of its $`n`-th coordinate. -/
 abbrev limModule {M : ModuleCat.{w} A} (hM : smoothModules J M) :
     letI := limRing (hJ := hJ) hJr
     Module (quotients J hJ).lim M :=
@@ -401,7 +416,7 @@ abbrev limModule {M : ModuleCat.{w} A} (hM : smoothModules J M) :
     add_smul := add_limSmul hM
     zero_smul := zero_limSmul hM }
 
-/-- The action of the completion on a smooth module is `TauCeti.ModuleTower.limSmul`. -/
+/-- The action of the completion on a smooth module is {name}`TauCeti.ModuleTower.limSmul`. -/
 theorem limModule_smul {M : ModuleCat.{w} A} (hM : smoothModules J M) (x : (quotients J hJ).lim)
     (m : M) :
     letI := limRing (hJ := hJ) hJr
@@ -409,9 +424,9 @@ theorem limModule_smul {M : ModuleCat.{w} A} (hM : smoothModules J M) (x : (quot
     x • m = limSmul hM x m :=
   rfl
 
-/-- **Multiplication on the completion is continuous** for the inverse limit topology: the
-`n`-th coordinate of `x y` only depends on the `n`-th coordinate of `y` and, through the
-right-shift estimate for `y`, on a coordinate of `x`. -/
+/-- *Multiplication on the completion is continuous* for the inverse limit topology: the
+$`n`-th coordinate of $`x y` only depends on the $`n`-th coordinate of $`y` and, through the
+right-shift estimate for $`y`, on a coordinate of $`x`. -/
 theorem continuous_limMul :
     Continuous fun p : (quotients J hJ).lim × (quotients J hJ).lim ↦ limMul hJr p.1 p.2 := by
   refine continuous_iff_continuousAt.2 fun p ↦ tendsto_nhds_iff.2 fun n ↦ ?_
@@ -435,9 +450,10 @@ variable {B : Type*} [Ring B] {J' : ℕ → Submodule B B} (hJ' : Antitone J')
   (hJ'r : ∀ (b : B) (n : ℕ), ∃ m, ∀ c ∈ J' m, c * b ∈ J' n)
   (σ : A →+* B) (hσ : ∀ n, ∃ m, J m ≤ (J' n).comap σ.toSemilinearMap)
 
-/-- **The map of completions induced by a ring homomorphism is multiplicative.** If `σ : A → B`
-carries, for every `n`, some `Jₘ` into `J'ₙ`, the induced map `lim A ⧸ Jₙ → lim B ⧸ J'ₙ`
-preserves the multiplications `TauCeti.ModuleTower.limMul`. -/
+/-- *The map of completions induced by a ring homomorphism is multiplicative.* If
+$`\sigma : A \to B` carries, for every $`n`, some $`J_m` into $`J'_n`, the induced map
+$`\lim A / J_n \to \lim B / J'_n` preserves the multiplications {name}`TauCeti.ModuleTower.limMul`.
+-/
 theorem limQuotientsMap_limMul (x y : (quotients J hJ).lim) :
     limQuotientsMap hJ hJ' σ.toSemilinearMap hσ (limMul hJr x y) =
       limMul hJ'r (limQuotientsMap hJ hJ' σ.toSemilinearMap hσ x)

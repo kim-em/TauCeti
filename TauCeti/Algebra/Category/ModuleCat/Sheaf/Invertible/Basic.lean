@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible sheaves of modules
 
-Mathlib's `SheafOfModules.IsLocallyFree` remembers local generating families but deliberately
+Mathlib's {name}`SheafOfModules.IsLocallyFree` remembers local generating families but deliberately
 allows their ranks to vary. This file refines that local data by requiring each local generating
 type to have exactly one element, which is the site-level content of being locally free of rank
 one. Nothing here is specific to schemes, so everything is stated for a sheaf of modules over an
@@ -18,21 +21,25 @@ arbitrary site.
 
 ## Main declarations
 
-* `SheafOfModules.LocalGeneratorsData.IsInvertible q` says that every presentation
-  `free (q.generators i).I ⟶ M.over (q.X i)` is an isomorphism and that each indexing type is
-  nonempty and a subsingleton;
-* `TauCeti.SheafOfModules.IsInvertible M` says that such data exists for the sheaf of modules `M`;
-* `SheafOfModules.LocalGeneratorsData.ofIso` transports local generator data along an
-  isomorphism of sheaves of modules, and `TauCeti.SheafOfModules.IsInvertible.of_iso` transports
-  invertibility along one.
+* {forward}`SheafOfModules.LocalGeneratorsData.IsInvertible` of $`q` says that every presentation
+  $`\operatorname{free}(I_i) \to \operatorname{over}(M, X_i)` (with $`I_i` the index type of the
+  generators of $`q` at $`i`) is an isomorphism and that each indexing type is nonempty and a
+  subsingleton;
+* {forward}`TauCeti.SheafOfModules.IsInvertible` of $`M` says that such data exists for the sheaf of
+  modules $`M`;
+* {forward}`SheafOfModules.LocalGeneratorsData.ofIso` transports local generator data along an
+  isomorphism of sheaves of modules, and {forward}`TauCeti.SheafOfModules.IsInvertible.of_iso`
+  transports invertibility along one.
 
 The predicate implies Mathlib's local freeness (and hence quasi-coherence). Every free sheaf whose
 indexing type is nonempty and a subsingleton is invertible.
 
 The scheme-level packaging, where such a sheaf is an invertible sheaf on a scheme, is in
-`TauCeti/AlgebraicGeometry/LineBundle/Basic.lean`. The construction reuses Mathlib's
-`SheafOfModules.LocalGeneratorsData`, `IsLocallyFreeData`, and `IsLocallyFree` API from
-`Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree`.
+{module -checked}`TauCeti.AlgebraicGeometry.LineBundle.Basic`. The construction reuses Mathlib's
+{name}`SheafOfModules.LocalGeneratorsData`,
+{name (full := SheafOfModules.LocalGeneratorsData.IsLocallyFreeData)}`IsLocallyFreeData`, and
+{name (full := SheafOfModules.IsLocallyFree)}`IsLocallyFree` API from
+{module}`Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree`.
 -/
 
 public section

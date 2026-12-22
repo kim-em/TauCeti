@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.SemimoduleCat.Multispan.Refinement.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Multispan.Subdivision.Morphism
 
+set_option doc.verso true
+
 /-!
 # Coefficient naturality of matching-section refinement
 
@@ -17,11 +19,13 @@ their inverses commute with the same transformation. Thus refining and descendin
 matching families are compatible with coefficient maps, without assuming that
 those coefficient maps are injective or surjective.
 
-Adapted from `Mei/Algebra/Category/SemimoduleCat/Multispan/Refinement/Naturality.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
-The original source credits Codex and carries the notice
-Copyright (c) 2026 Mei contributors. All rights reserved.
+Adapted from [Mei/Algebra/Category/SemimoduleCat/Multispan/Refinement/Naturality.lean][Naturality]
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0). The original source credits
+Codex and carries the notice Copyright (c) 2026 Mei contributors. All rights reserved.
+
+[Naturality]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Category/SemimoduleCat/Multispan/Refinement/Naturality.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

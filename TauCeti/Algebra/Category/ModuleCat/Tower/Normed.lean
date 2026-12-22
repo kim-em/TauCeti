@@ -10,41 +10,46 @@ public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Towers of complete normed groups with dense transitions have vanishing `lim¹`
+# Towers of complete normed groups with dense transitions have vanishing $`\lim^1`
 
-Let `V₀ ← V₁ ← V₂ ← ⋯` be a tower of complete normed abelian groups, for instance Banach spaces
-over a complete valued field, whose transitions `tₙ : Vₙ₊₁ → Vₙ` are continuous homomorphisms with
-dense range. Then the shift map `∏ₙ Vₙ → ∏ₙ Vₙ`, `(xₙ) ↦ (xₙ - tₙ(xₙ₊₁))`, is surjective, so the
-algebraic `lim¹` of the tower vanishes. The transitions need not be surjective: restriction of
-analytic functions from a closed disc to a strictly smaller one has dense, but not full, range.
-This is the analytic input to Kiehl's Theorem B on quasi-Stein spaces, where `Vₙ` are the Banach
-spaces of sections of a coherent sheaf over an increasing exhaustion by affinoids
-(Kiehl, proof of Satz 2.4).
+Let $`V_0 \leftarrow V_1 \leftarrow V_2 \leftarrow \cdots` be a tower of complete normed abelian
+groups, for instance Banach spaces over a complete valued field, whose transitions
+$`t_n : V_{n+1} \to V_n` are continuous homomorphisms with dense range. Then the shift map
+$`\prod_n V_n \to \prod_n V_n`, $`(x_n) \mapsto (x_n - t_n(x_{n+1}))`, is surjective, so the
+algebraic $`\lim^1` of the tower vanishes. The transitions need not be surjective: restriction of
+analytic functions from a closed disc to a strictly smaller one has dense, but not full, range. This
+is the analytic input to Kiehl's Theorem B on quasi-Stein spaces, where $`V_n` are the Banach spaces
+of sections of a coherent sheaf over an increasing exhaustion by affinoids (Kiehl, proof of Satz
+2.4).
 
 ## Implementation notes
 
-Write `S` for the endomorphism `(xₙ) ↦ (tₙ(xₙ₊₁))` of `∏ₙ Vₙ`, so that the shift is `1 - S`. The
-`n`-th coordinate of `Sʲ x` only depends on `x (n + j)`, through a continuous homomorphism
-`V_{n + j} → Vₙ`. For each `k` this gives a neighbourhood `Uₖ` of zero in `Vₖ` such that, whenever
-`eₖ ∈ Uₖ` for every `k`, `‖(Sʲ e)ₙ‖ ≤ 2⁻ʲ` for all `n` and `j`. Then `z = ∑ⱼ Sʲ e` converges
-coordinatewise and `(1 - S) z = e` by telescoping. Every `y` is the image under the shift of
-some `x` up to an error `e` of this kind: choose `xₖ₊₁` inductively, by density of the range of
-`tₖ`, so that `yₖ - (xₖ - tₖ(xₖ₊₁)) ∈ Uₖ`. Then `x + z` is a preimage of `y`.
+Write $`S` for the endomorphism $`(x_n) \mapsto (t_n(x_{n+1}))` of $`\prod_n V_n`, so that the shift
+is $`1 - S`. The $`n`-th coordinate of $`S^j x` only depends on $`x(n + j)`, through a continuous
+homomorphism $`V_{n + j} \to V_n`. For each $`k` this gives a neighbourhood $`U_k` of zero in $`V_k`
+such that, whenever $`e_k \in U_k` for every $`k`, $`\|(S^j e)_n\| \le 2^{-j}` for all $`n` and
+$`j`. Then $`z = \sum_j S^j e` converges coordinatewise and $`(1 - S) z = e` by telescoping. Every
+$`y` is the image under the shift of some $`x` up to an error $`e` of this kind: choose $`x_{k+1}`
+inductively, by density of the range of $`t_k`, so that $`y_k - (x_k - t_k(x_{k+1})) \in U_k`. Then
+$`x + z` is a preimage of $`y`.
 
 ## Main results
 
-* `TauCeti.CompactCoefficients.Tower.shift_surjective_of_denseRange`: the shift map of a tower of
-  complete normed groups with continuous transitions of dense range is surjective.
-* `TauCeti.CompactCoefficients.Tower.subsingleton_limOne_of_denseRange`: such a tower has
-  `lim¹ = 0`.
+* {forward}`TauCeti.CompactCoefficients.Tower.shift_surjective_of_denseRange`: the shift map of a
+  tower of complete normed groups with continuous transitions of dense range is surjective.
+* {forward}`TauCeti.CompactCoefficients.Tower.subsingleton_limOne_of_denseRange`: such a tower has
+  $`\lim^1 = 0`.
 
 ## References
 
-* R. Kiehl, *Theorem A und Theorem B in der nichtarchimedischen Funktionentheorie*, Invent. Math.
+* R. Kiehl, _Theorem A und Theorem B in der nichtarchimedischen Funktionentheorie_, Invent. Math.
   2 (1967), 256–273, proof of Satz 2.4.
-* N. Bourbaki, *General Topology*, Chapter II, §3.5 (the Mittag-Leffler theorem).
+* N. Bourbaki, _General Topology_, Chapter II, §3.5 (the Mittag-Leffler theorem).
 -/
 
 public section
@@ -63,8 +68,8 @@ universe u
 
 variable {V : ℕ → Type u} [∀ n, NormedAddCommGroup (V n)] (t : ∀ n, V (n + 1) →+ V n)
 
-/-- The endomorphism `(xₙ) ↦ (tₙ(xₙ₊₁))` of `∏ₙ Vₙ`; the shift map is its difference from the
-identity. -/
+/-- The endomorphism $`(x_n) \mapsto (t_n(x_{n+1}))` of $`\prod_n V_n`; the shift map is its
+difference from the identity. -/
 private def succMap : AddMonoid.End (∀ n, V n) :=
   AddMonoidHom.pi fun n ↦ (t n).comp (Pi.evalAddMonoidHom V (n + 1))
 
@@ -75,7 +80,8 @@ private theorem shift_mk_apply (x : ∀ n, V n) (n : ℕ) :
     (Tower.mk V t).shift x n = x n - succMap t x n := by
   rw [shift_apply, succMap_apply]
 
-/-- The `n`-th coordinate of `Sʲ x` vanishes when the `(n + j)`-th coordinate of `x` does. -/
+/-- The {lean}`n`-th coordinate of $`S^j x` vanishes when the $`(n + j)`-th coordinate of {lean}`x`
+does. -/
 private theorem succMap_pow_apply_eq_zero {j n : ℕ} {x : ∀ n, V n} (hx : x (n + j) = 0) :
     (succMap t ^ j) x n = 0 := by
   induction j generalizing n x with
@@ -87,8 +93,8 @@ private theorem succMap_pow_apply_eq_zero {j n : ℕ} {x : ∀ n, V n} (hx : x (
     -- `n + j + 1` and `n + (j + 1)` are the same index
     exact (congrArg (t (n + j)) hx).trans (map_zero _)
 
-/-- The `n`-th coordinate of `Sʲ x` is that of `Sʲ` applied to the `(n + j)`-th coordinate of
-`x` alone. -/
+/-- The {lean}`n`-th coordinate of $`S^j x` is that of $`S^j` applied to the $`(n + j)`-th
+coordinate of {lean}`x` alone. -/
 private theorem succMap_pow_apply_eq_single (j n : ℕ) (x : ∀ n, V n) :
     (succMap t ^ j) x n = (succMap t ^ j) (Pi.single (n + j) (x (n + j))) n := by
   rw [← sub_eq_zero, ← Pi.sub_apply, ← map_sub]
@@ -99,8 +105,8 @@ private theorem continuous_succMap_pow (hcont : ∀ n, Continuous (t n)) (j : �
   rw [AddMonoid.End.coe_pow]
   exact (continuous_pi fun n ↦ (hcont n).comp (continuous_apply (n + 1))).iterate j
 
-/-- For every `k`, the elements `v` of `Vₖ` for which `(Sᵏ⁻ⁿ v)ₙ` has norm less than `2⁻⁽ᵏ⁻ⁿ⁾` for
-all `n ≤ k` form a neighbourhood of zero. -/
+/-- For every {lean}`k`, the elements $`v` of $`V_k` for which $`(S^{k-n} v)_n` has norm less than
+$`2^{-(k-n)}` for all $`n \le k` form a neighbourhood of zero. -/
 private theorem eventually_norm_succMap_pow_single_lt (hcont : ∀ n, Continuous (t n)) (k : ℕ) :
     ∀ᶠ v in 𝓝 (0 : V k), ∀ n ∈ {n | n ≤ k},
       ‖(succMap t ^ (k - n)) (Pi.single k v) n‖ < (1 / 2 : ℝ) ^ (k - n) := by
@@ -110,8 +116,8 @@ private theorem eventually_norm_succMap_pow_single_lt (hcont : ∀ n, Continuous
   have hg0 : (succMap t ^ (k - n)) (Pi.single k (0 : V k)) n = 0 := by simp
   exact (hg.tendsto' 0 0 hg0).norm.eventually (gt_mem_nhds (by rw [norm_zero]; positivity))
 
-/-- Every family is the image under the shift map of some family, up to an error whose `k`-th
-term lies in a prescribed neighbourhood `Uₖ` of zero. -/
+/-- Every family is the image under the shift map of some family, up to an error whose $`k`-th
+term lies in a prescribed neighbourhood $`U_k` of zero. -/
 private theorem exists_forall_sub_shift_mem (hdense : ∀ n, DenseRange (t n))
     {U : ∀ k, Set (V k)} (hU : ∀ k, U k ∈ 𝓝 0) (y : ∀ n, V n) :
     ∃ x : ∀ n, V n, ∀ k, y k - (Tower.mk V t).shift x k ∈ U k := by
@@ -130,9 +136,9 @@ private theorem exists_forall_sub_shift_mem (hdense : ∀ n, DenseRange (t n))
   -- `x (k + 1)` is `g k (x k)` by construction
   exact hg k (x k)
 
-/-- A family `e` whose `k`-th term lies, for every `k`, in the neighbourhood of zero of
-`eventually_norm_succMap_pow_single_lt` is in the range of the shift map: it is the image of
-`∑ⱼ Sʲ e`. -/
+/-- A family {lean}`e` whose $`k`-th term lies, for every $`k`, in the neighbourhood of zero of
+{name}`eventually_norm_succMap_pow_single_lt` is in the range of the shift map: it is the image of
+$`\sum_j S^j e`. -/
 private theorem exists_shift_eq [∀ n, CompleteSpace (V n)] (hcont : ∀ n, Continuous (t n))
     {e : ∀ n, V n}
     (he : ∀ k, ∀ n ≤ k, ‖(succMap t ^ (k - n)) (Pi.single k (e k)) n‖ < (1 / 2 : ℝ) ^ (k - n)) :
@@ -151,10 +157,10 @@ private theorem exists_shift_eq [∀ n, CompleteSpace (V n)] (hcont : ∀ n, Con
   rw [shift_mk_apply, succMap_apply, hmap, (hsum n).tsum_eq_zero_add]
   simp
 
-/-- **The shift map of a tower of complete normed groups with dense transitions is surjective.**
-If the terms `Vₙ` of a tower are complete normed abelian groups and the transitions
-`tₙ : Vₙ₊₁ → Vₙ` are continuous with dense range, then every family `(yₙ)` is of the form
-`(xₙ - tₙ(xₙ₊₁))`. The transitions need not be surjective. -/
+/-- *The shift map of a tower of complete normed groups with dense transitions is surjective.*
+If the terms $`V_n` of a tower are complete normed abelian groups and the transitions
+$`t_n : V_{n+1} \to V_n` are continuous with dense range, then every family $`(y_n)` is of the form
+$`(x_n - t_n(x_{n+1}))`. The transitions need not be surjective. -/
 theorem shift_surjective_of_denseRange [∀ n, CompleteSpace (V n)]
     (hcont : ∀ n, Continuous (t n)) (hdense : ∀ n, DenseRange (t n)) :
     Function.Surjective (Tower.mk V t).shift := by
@@ -164,9 +170,9 @@ theorem shift_surjective_of_denseRange [∀ n, CompleteSpace (V n)]
   obtain ⟨z, hz⟩ := exists_shift_eq t hcont (e := y - (Tower.mk V t).shift x) hx
   exact ⟨x + z, by rw [map_add, hz, add_sub_cancel]⟩
 
-/-- **Towers of complete normed groups with dense transitions have vanishing `lim¹`.** If the
-terms `Vₙ` of a tower are complete normed abelian groups and the transitions are continuous with
-dense range, then `lim¹ V = 0`, whether or not the transitions are surjective. -/
+/-- *Towers of complete normed groups with dense transitions have vanishing $`\lim^1`.* If the
+terms $`V_n` of a tower are complete normed abelian groups and the transitions are continuous with
+dense range, then $`\lim^1 V = 0`, whether or not the transitions are surjective. -/
 theorem subsingleton_limOne_of_denseRange [∀ n, CompleteSpace (V n)]
     (hcont : ∀ n, Continuous (t n)) (hdense : ∀ n, DenseRange (t n)) :
     Subsingleton (Tower.mk V t).limOne :=

@@ -6,61 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth modules are the discrete modules over the completion
 
-Let `A` be a ring and `J₀ ⊇ J₁ ⊇ J₂ ⊇ ⋯` a decreasing family of left ideals of `A` satisfying the
-right-shift estimate `∀ b n, ∃ m, Jₘ b ⊆ Jₙ`, so that the completion `Â = lim A ⧸ Jₙ` is a
-topological ring (`TauCeti.ModuleTower.limRing`). This file proves that the category of
-`A`-modules which are smooth for `J` (`TauCeti.smoothModules`) is equivalent to the category of
-discrete `Â`-modules (`TauCeti.discreteModules`), the `Â`-modules all of whose orbit maps
-`x ↦ x • m` are continuous for the discrete topology on the module
-(`TauCeti.ModuleTower.smoothModulesEquivalence`).
+Let $`A` be a ring and $`J_0 \supseteq J_1 \supseteq J_2 \supseteq \cdots` a decreasing family of
+left ideals of $`A` satisfying the right-shift estimate
+$`\forall b\, n,\ \exists m,\ J_m b \subseteq J_n`, so that the completion $`\hat{A} = \lim A / J_n`
+is a topological ring ({name}`TauCeti.ModuleTower.limRing`). This file proves that the category of
+$`A`-modules which are smooth for $`J` ({name}`TauCeti.smoothModules`) is equivalent to the category
+of discrete {forward_lean}`Â`-modules ({name}`TauCeti.discreteModules`), the
+{forward_lean}`Â`-modules all of whose orbit maps $`x \mapsto x \cdot m` are continuous for the
+discrete topology on the module ({forward}`TauCeti.ModuleTower.smoothModulesEquivalence`).
 
 The two functors do not change the underlying abelian groups or linear maps.
 
-* A smooth `A`-module is an `Â`-module through the action `TauCeti.ModuleTower.limSmul`, under which
-  `x` acts on a vector killed by `Jₙ` as any representative of the `n`-th coordinate of `x`
-  (`TauCeti.ModuleTower.limModule`). Its orbit maps are locally constant, so it is discrete.
-* A discrete `Â`-module restricts along the canonical ring homomorphism `A → Â`
-  (`TauCeti.ModuleTower.toLimRingHom`) to a smooth `A`-module: the annihilator of a vector is an
-  open neighbourhood of zero, so it contains the kernel of some projection `Â → A ⧸ Jₙ`, whose
-  preimage in `A` is `Jₙ`.
+* A smooth $`A`-module is an {forward_lean}`Â`-module through the action
+  {name}`TauCeti.ModuleTower.limSmul`, under which $`x` acts on a vector killed by $`J_n` as any
+  representative of the $`n`-th coordinate of $`x` ({name}`TauCeti.ModuleTower.limModule`). Its
+  orbit maps are locally constant, so it is discrete.
+* A discrete {forward_lean}`Â`-module restricts along the canonical ring homomorphism
+  {forward_lean}`A → Â` ({name}`TauCeti.ModuleTower.toLimRingHom`) to a smooth $`A`-module: the
+  annihilator of a vector is an open neighbourhood of zero, so it contains the kernel of some
+  projection $`\hat{A} \to A / J_n`, whose preimage in $`A` is $`J_n`.
 
-Extending and then restricting gives back the action of `A`, since `limSmul` extends it. Restricting
-and then extending gives back the action of `Â`, by the uniqueness of an extension of the action
-of `A` with locally constant orbit maps (`TauCeti.ModuleTower.eq_limSmul_of_isLocallyConstant`),
-which rests on the density of `A` in `Â`.
+Extending and then restricting gives back the action of $`A`, since
+{name (full := TauCeti.ModuleTower.limSmul)}`limSmul` extends it. Restricting and then extending
+gives back the action of {forward_lean}`Â`, by the uniqueness of an extension of the action of $`A`
+with locally constant orbit maps ({name}`TauCeti.ModuleTower.eq_limSmul_of_isLocallyConstant`),
+which rests on the density of $`A` in {forward_lean}`Â`.
 
 ## Implementation notes
 
 The functors and the equivalence are exposed, so that the image of a module definitionally has the
-same carrier; the formulas for the actions (`TauCeti.ModuleTower.smoothModulesToDiscrete_obj_smul`,
-`TauCeti.ModuleTower.discreteModulesToSmooth_obj_smul`) are stated on that carrier. The unit and
-counit of the equivalence are identity maps on carriers
-(`TauCeti.ModuleTower.smoothModulesEquivalence_unitIso_hom_app_hom_apply` and its companions).
+same carrier; the formulas for the actions
+({forward}`TauCeti.ModuleTower.smoothModulesToDiscrete_obj_smul`,
+{forward}`TauCeti.ModuleTower.discreteModulesToSmooth_obj_smul`) are stated on that carrier. The
+unit and counit of the equivalence are identity maps on carriers
+({forward}`TauCeti.ModuleTower.smoothModulesEquivalence_unitIso_hom_app_hom_apply` and its
+companions).
 
 ## Main definitions
 
-* `TauCeti.ModuleTower.smoothModulesToDiscrete`: smooth `A`-modules as discrete `Â`-modules.
-* `TauCeti.ModuleTower.discreteModulesToSmooth`: restriction of discrete `Â`-modules to `A`.
-* `TauCeti.ModuleTower.smoothModulesEquivalence`: the equivalence of categories they form.
+* {forward}`TauCeti.ModuleTower.smoothModulesToDiscrete`: smooth $`A`-modules as discrete
+  {forward_lean}`Â`-modules.
+* {forward}`TauCeti.ModuleTower.discreteModulesToSmooth`: restriction of discrete
+  {forward_lean}`Â`-modules to $`A`.
+* {forward}`TauCeti.ModuleTower.smoothModulesEquivalence`: the equivalence of categories they form.
 
 ## Main results
 
-* `TauCeti.ModuleTower.discreteModules_limModule`: a smooth module is a discrete module over the
-  completion.
-* `TauCeti.ModuleTower.smoothModules_restrictScalars_toLimRingHom`: a discrete module over the
-  completion restricts to a smooth module.
-* `TauCeti.ModuleTower.limSmul_restrictScalars_toLimRingHom`: the action of the completion on a
-  discrete module is recovered from its restriction to `A`.
-* `TauCeti.ModuleTower.limSmul_restrictScalars`: the action of the completion on a smooth module
-  with scalars restricted along a ring endomorphism of `A` with a continuous extension.
+* {forward}`TauCeti.ModuleTower.discreteModules_limModule`: a smooth module is a discrete module
+  over the completion.
+* {forward}`TauCeti.ModuleTower.smoothModules_restrictScalars_toLimRingHom`: a discrete module over
+  the completion restricts to a smooth module.
+* {forward}`TauCeti.ModuleTower.limSmul_restrictScalars_toLimRingHom`: the action of the completion
+  on a discrete module is recovered from its restriction to $`A`.
+* {forward}`TauCeti.ModuleTower.limSmul_restrictScalars`: the action of the completion on a smooth
+  module with scalars restricted along a ring endomorphism of $`A` with a continuous extension.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.1.2 and §3.2.1, for the identification
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.1.2 and §3.2.1, for the identification
   of smooth modules over an affine Kac--Moody algebra with discrete modules over its completed
   enveloping algebra.
 -/
@@ -78,8 +88,8 @@ universe u w
 variable {A : Type u} [Ring A] {J : ℕ → Submodule A A} {hJ : Antitone J}
   (hJr : ∀ (b : A) (n : ℕ), ∃ m, ∀ c ∈ J m, c * b ∈ J n)
 
-/-- **A smooth module is a discrete module over the completion**: for the action
-`TauCeti.ModuleTower.limSmul`, every orbit map `x ↦ x • m` is locally constant. -/
+/-- *A smooth module is a discrete module over the completion*: for the action
+{name}`TauCeti.ModuleTower.limSmul`, every orbit map $`x \mapsto x \cdot m` is locally constant. -/
 theorem discreteModules_limModule {M : ModuleCat.{w} A} (hM : smoothModules J M) :
     letI := limRing (hJ := hJ) hJr
     letI := limModule hJr hM
@@ -90,9 +100,9 @@ theorem discreteModules_limModule {M : ModuleCat.{w} A} (hM : smoothModules J M)
     let _ : TopologicalSpace M := ⊥
     exact (isLocallyConstant_limSmul hM m).continuous
 
-/-- **A discrete module over the completion restricts to a smooth module**: the annihilator of a
-vector is open, so it contains the kernel of a projection `lim A ⧸ Jₙ → A ⧸ Jₙ`, and the image of
-`Jₙ` lies in that kernel. -/
+/-- *A discrete module over the completion restricts to a smooth module*: the annihilator of a
+vector is open, so it contains the kernel of a projection $`\lim A / J_n \to A / J_n`, and the image
+of $`J_n` lies in that kernel. -/
 theorem smoothModules_restrictScalars_toLimRingHom :
     letI := limRing (hJ := hJ) hJr
     ∀ {M : ModuleCat.{w} (quotients J hJ).lim}, discreteModules (quotients J hJ).lim M →
@@ -107,8 +117,8 @@ theorem smoothModules_restrictScalars_toLimRingHom :
     limπ_comp_toLimQuotients, quotientsπ_eq_zero_iff]
   exact ha
 
-/-- **The action of the completion on a discrete module is determined by the action of `A`**: it
-is the action `TauCeti.ModuleTower.limSmul` on the restriction of the module to `A`. -/
+/-- *The action of the completion on a discrete module is determined by the action of {lean}`A`*: it
+is the action {name}`TauCeti.ModuleTower.limSmul` on the restriction of the module to {lean}`A`. -/
 theorem limSmul_restrictScalars_toLimRingHom :
     letI := limRing (hJ := hJ) hJr
     ∀ {M : ModuleCat.{w} (quotients J hJ).lim} (hM : discreteModules (quotients J hJ).lim M)
@@ -125,9 +135,10 @@ theorem limSmul_restrictScalars_toLimRingHom :
     fun a ↦ ((ModuleCat.restrictScalars.smul_def (toLimRingHom hJr) a m).trans
       (by rw [coe_toLimRingHom])).symm) x).symm
 
-/-- **The action of the completion on a module with restricted scalars.** If `f : A →+* A` and a
-continuous map `g` of `lim A ⧸ Jₙ` satisfy `g ∘ ι = ι ∘ f`, then the completion acts on the
-restriction of scalars of a smooth module `M` along `f` by `x • m = g x • m`. -/
+/-- *The action of the completion on a module with restricted scalars.* If {lean}`f : A →+* A` and a
+continuous map {lean}`g` of $`\lim A / J_n` satisfy $`g \circ \iota = \iota \circ f`, then the
+completion acts on the restriction of scalars of a smooth module {lean}`M` along {lean}`f` by
+$`x \cdot m = g x \cdot m`. -/
 theorem limSmul_restrictScalars {f : A →+* A} {g : (quotients J hJ).lim → (quotients J hJ).lim}
     (hg : Continuous g) (hfg : ∀ x, g (toLimQuotients J hJ x) = toLimQuotients J hJ (f x))
     {M : ModuleCat.{w} A} (hM : smoothModules J M)
@@ -142,8 +153,8 @@ theorem limSmul_restrictScalars {f : A →+* A} {g : (quotients J hJ).lim → (q
       ((congrArg (limSmul hM · m) (hfg c)).trans (limSmul_toLimQuotients hM (f c) m)).trans
         (ModuleCat.restrictScalars.smul_def f c m).symm) x).symm
 
-/-- **Smooth `A`-modules are discrete modules over the completion** `lim A ⧸ Jₙ`, through the
-action `TauCeti.ModuleTower.limSmul`, with the same underlying linear maps. -/
+/-- *Smooth {lean}`A`-modules are discrete modules over the completion* $`\lim A / J_n`, through the
+action {name}`TauCeti.ModuleTower.limSmul`, with the same underlying linear maps. -/
 @[expose]
 def smoothModulesToDiscrete :
     letI := limRing (hJ := hJ) hJr
@@ -162,7 +173,7 @@ def smoothModulesToDiscrete :
           map_smul' x m := map_limSmul M.property N.property f.hom.hom x m } }
 
 /-- The completion acts on the image of a smooth module through
-`TauCeti.ModuleTower.limSmul`. -/
+{name}`TauCeti.ModuleTower.limSmul`. -/
 theorem smoothModulesToDiscrete_obj_smul (M : (smoothModules.{w} J).FullSubcategory)
     (x : (quotients J hJ).lim) (m : ((smoothModulesToDiscrete hJr).obj M).obj) :
     letI := limRing (hJ := hJ) hJr
@@ -177,8 +188,8 @@ theorem smoothModulesToDiscrete_map_hom_apply {M N : (smoothModules.{w} J).FullS
     ((smoothModulesToDiscrete hJr).map f).hom m = f.hom m :=
   (rfl)
 
-/-- **Restriction of discrete modules over the completion** `lim A ⧸ Jₙ` along the canonical ring
-homomorphism `A → lim A ⧸ Jₙ`, which lands in smooth `A`-modules. -/
+/-- *Restriction of discrete modules over the completion* $`\lim A / J_n` along the canonical ring
+homomorphism $`A \to \lim A / J_n`, which lands in smooth {lean}`A`-modules. -/
 @[expose]
 def discreteModulesToSmooth :
     letI := limRing (hJ := hJ) hJr
@@ -188,8 +199,8 @@ def discreteModulesToSmooth :
   (smoothModules J).lift ((discreteModules _).ι ⋙ ModuleCat.restrictScalars (toLimRingHom hJr))
     fun M ↦ smoothModules_restrictScalars_toLimRingHom hJr M.property
 
-/-- An element of `A` acts on the restriction of a discrete module over the completion through its
-image in the completion. -/
+/-- An element of {lean}`A` acts on the restriction of a discrete module over the completion through
+its image in the completion. -/
 theorem discreteModulesToSmooth_obj_smul :
     letI := limRing (hJ := hJ) hJr
     ∀ (M : (discreteModules.{w} (quotients J hJ).lim).FullSubcategory) (a : A)
@@ -208,11 +219,12 @@ theorem discreteModulesToSmooth_map_hom_apply :
       ((discreteModulesToSmooth hJr).map f).hom m = f.hom m :=
   fun _ _ ↦ (rfl)
 
-/-- **Smooth modules are the discrete modules over the completion.** For a decreasing family of
-left ideals `Jₙ` of `A` with the right-shift estimate, extending the action of `A` to
-`lim A ⧸ Jₙ` (`TauCeti.ModuleTower.smoothModulesToDiscrete`) is an equivalence from the category of
-`A`-modules smooth for `J` to the category of discrete `lim A ⧸ Jₙ`-modules, with inverse the
-restriction of scalars `TauCeti.ModuleTower.discreteModulesToSmooth`. -/
+/-- *Smooth modules are the discrete modules over the completion.* For a decreasing family of left
+ideals $`J_n` of {lean}`A` with the right-shift estimate, extending the action of {lean}`A` to
+$`\lim A / J_n` ({name}`TauCeti.ModuleTower.smoothModulesToDiscrete`) is an equivalence from the
+category of {lean}`A`-modules smooth for {lean}`J` to the category of discrete
+$`\lim A / J_n`-modules, with inverse the restriction of scalars
+{name}`TauCeti.ModuleTower.discreteModulesToSmooth`. -/
 @[expose]
 def smoothModulesEquivalence :
     letI := limRing (hJ := hJ) hJr
@@ -240,13 +252,13 @@ def smoothModulesEquivalence :
             (limSmul_restrictScalars_toLimRingHom hJr M.property x m))
       fun _ ↦ rfl)
 
-/-- The functor of the equivalence extends the action of `A` to the completion. -/
+/-- The functor of the equivalence extends the action of {lean}`A` to the completion. -/
 @[simp]
 theorem smoothModulesEquivalence_functor :
     (smoothModulesEquivalence (hJ := hJ) hJr).functor = smoothModulesToDiscrete hJr :=
   (rfl)
 
-/-- The inverse of the equivalence restricts the action of the completion to `A`. -/
+/-- The inverse of the equivalence restricts the action of the completion to {lean}`A`. -/
 @[simp]
 theorem smoothModulesEquivalence_inverse :
     (smoothModulesEquivalence (hJ := hJ) hJr).inverse = discreteModulesToSmooth hJr :=

@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.LocalRing.RingHom.Basic
 public import TauCeti.RingTheory.TowerLimit
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 import Mathlib.RingTheory.Jacobson.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units and residue fields of inverse limits of rings
@@ -24,11 +27,11 @@ nilpotence exponent, Noetherian hypothesis, or local-ring hypothesis is needed. 
 ring-theoretic input that allows a uniform bound on residue fibres at stage zero to control all
 residue fibres of an inverse limit.
 
-The limit is an arbitrary limiting cone in `CommRingCat`, rather than a new construction of the
-inverse-limit ring. Such a cone is a limit in the elementwise sense of `TauCeti.IsRingTowerLimit`
-(`CategoryTheory.Limits.IsLimit.isRingTowerLimit`), so unit detection is the general
-`TauCeti.IsRingTowerLimit.isLocalHom`, and residue-field descent uses
-`RingHom.liftOfSurjective`.
+The limit is an arbitrary limiting cone in {name}`CommRingCat`, rather than a new construction of
+the inverse-limit ring. Such a cone is a limit in the elementwise sense of
+{name}`TauCeti.IsRingTowerLimit` ({forward}`CategoryTheory.Limits.IsLimit.isRingTowerLimit`), so
+unit detection is the general {name}`TauCeti.IsRingTowerLimit.isLocalHom`, and residue-field descent
+uses {name}`RingHom.liftOfSurjective`.
 
 ## References
 
@@ -46,7 +49,8 @@ namespace CategoryTheory.Limits
 variable {F : ℕᵒᵖ ⥤ CommRingCat.{u}} {c : Cone F}
 
 /-- A limit cone of a tower of commutative rings exhibits its point as the limit of the tower in the
-elementwise sense of `TauCeti.IsRingTowerLimit`, with the successive transitions of the tower. -/
+elementwise sense of {name}`TauCeti.IsRingTowerLimit`, with the successive transitions of the tower.
+-/
 theorem IsLimit.isRingTowerLimit (hc : IsLimit c) :
     TauCeti.IsRingTowerLimit (A := fun n ↦ F.obj (Opposite.op n)) (R := c.pt)
       (fun n ↦ (F.map (homOfLE (Nat.le_succ n)).op).hom)

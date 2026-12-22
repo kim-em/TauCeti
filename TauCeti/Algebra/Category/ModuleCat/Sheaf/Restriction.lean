@@ -9,48 +9,55 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Localization
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import TauCeti.CategoryTheory.Sites.CoverLifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and sheafification for sheaves of modules
 
 For a continuous and cocontinuous functor between sites, this file identifies pushforward of the
 sheafification of a presheaf of modules with sheafification after pushforward. Restriction to a
-slice site is the special case given by `Over.forget X`.
+slice site is the special case given by {name}`CategoryTheory.Over.forget` of $`X`.
 
 Pushforward of sheaves of modules is additive, as is its specialization to restriction to a slice
 site.
 
 The comparison is obtained from the unit of Mathlib's sheafification adjunction. Its underlying
 morphism of presheaves of abelian groups is the sheafification map whiskered by the functor between
-sites. By `GrothendieckTopology.W.whiskerLeft_op`, cocontinuity ensures that sheafification
-still inverts this map after whiskering. Mathlib's localization result
-`PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms` transfers this
-conclusion to presheaves of modules.
+sites. By
+{name (full := CategoryTheory.GrothendieckTopology.W.whiskerLeft_op)}`GrothendieckTopology.W.whiskerLeft_op`,
+cocontinuity ensures that sheafification still inverts this map after whiskering. Mathlib's
+localization result {name}`PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms`
+transfers this conclusion to presheaves of modules.
 
-The iterated-slice comparison `Sheaf.iteratedSliceEquivalence` identifies two successive
+The iterated-slice comparison {forward}`Sheaf.iteratedSliceEquivalence` identifies two successive
 restrictions with restriction to the underlying object; its unit-sheaf and restricted-object
 isomorphisms make that identification usable for transporting local bases. The construction is
-adapted from
-[Brian Nugent's implementation](https://github.com/leanprover-community/mathlib4/blob/d58ff62e7a9df910516798545083fcd91b20dda6/Mathlib/Algebra/Category/ModuleCat/Sheaf/Generators.lean).
+adapted from [Brian Nugent's
+implementation](https://github.com/leanprover-community/mathlib4/blob/d58ff62e7a9df910516798545083fcd91b20dda6/Mathlib/Algebra/Category/ModuleCat/Sheaf/Generators.lean).
 
 ## Main declarations
 
-* `SheafOfModules.isIso_sheafification_map_pushforward_map_sheafificationAdjunction_unit_app`
-  shows that sheafification inverts the pushforward of the unit along a cocontinuous functor
-  for arbitrary coefficients;
-* `SheafOfModules.pushforwardSheafificationIso` is the sheafification-pushforward comparison for
-  a continuous and cocontinuous functor, natural in the presheaf as
-  `SheafOfModules.pushforwardSheafificationNatIso`;
-* `SheafOfModules.pushforwardSheafificationIso_inv_comp_map_counit` and
-  `SheafOfModules.sheafification_map_pushforward_map_comp_counit` describe the comparison through
-  the counits of the sheafification adjunctions;
-* `SheafOfModules.overSheafificationIso` is its specialization to a slice site;
-* `Sheaf.iteratedSliceEquivalence` identifies restriction to an iterated slice
+* {forward (full := TauCeti.SheafOfModules.isIso_sheafification_map_pushforward_map_sheafificationAdjunction_unit_app)}`SheafOfModules.isIso_sheafification_map_pushforward_map_sheafificationAdjunction_unit_app`
+  shows that sheafification inverts the pushforward of the unit along a cocontinuous functor for
+  arbitrary coefficients;
+* {forward (full := TauCeti.SheafOfModules.pushforwardSheafificationIso)}`SheafOfModules.pushforwardSheafificationIso`
+  is the sheafification-pushforward comparison for a continuous and cocontinuous functor, natural in
+  the presheaf as
+  {forward (full := TauCeti.SheafOfModules.pushforwardSheafificationNatIso)}`SheafOfModules.pushforwardSheafificationNatIso`;
+* {forward (full := TauCeti.SheafOfModules.pushforwardSheafificationIso_inv_comp_map_counit)}`SheafOfModules.pushforwardSheafificationIso_inv_comp_map_counit`
+  and
+  {forward (full := TauCeti.SheafOfModules.sheafification_map_pushforward_map_comp_counit)}`SheafOfModules.sheafification_map_pushforward_map_comp_counit`
+  describe the comparison through the counits of the sheafification adjunctions;
+* {forward (full := TauCeti.SheafOfModules.overSheafificationIso)}`SheafOfModules.overSheafificationIso`
+  is its specialization to a slice site;
+* {forward}`Sheaf.iteratedSliceEquivalence` identifies restriction to an iterated slice
   with restriction to the underlying object, with
-  `Sheaf.iteratedSliceEquivalenceUnitSheafIso` and
-  `Sheaf.iteratedSliceEquivalenceInverseObjIso` as the two comparisons it
+  {forward}`Sheaf.iteratedSliceEquivalenceUnitSheafIso` and
+  {forward}`Sheaf.iteratedSliceEquivalenceInverseObjIso` as the two comparisons it
   provides on unit sheaves and on restrictions of a sheaf of modules;
-* `SheafOfModules.pushforward` and `SheafOfModules.overFunctor` are additive.
+* {name}`SheafOfModules.pushforward` and {name}`SheafOfModules.overFunctor` are additive.
 
 These restriction compatibilities are what is needed to compare local trivializations of sheaves
 of modules on refinements of a cover.
@@ -73,16 +80,18 @@ open _root_.SheafOfModules
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 variable (R : Sheaf J RingCat.{u}) in
-/-- Restriction along `Over.iteratedSliceEquiv Y`, as an equivalence between sheaves of modules on
-the slice over `Y.left` and sheaves of modules on the iterated slice over `Y`. -/
+/-- Restriction along {lean}`Over.iteratedSliceEquiv Y`, as an equivalence between sheaves of
+modules on the slice over {lean}`Y.left` and sheaves of modules on the iterated slice over
+{lean}`Y`. -/
 noncomputable def _root_.Sheaf.iteratedSliceEquivalence {Z : C} (Y : Over Z) :
     SheafOfModules.{v} (R.over Y.left) ≌ SheafOfModules.{v} ((R.over Z).over Y) :=
   pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv Y)
     (S := (R.over Z).over Y) (R := R.over Y.left) (𝟙 _) (𝟙 _)
     (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
 
-/-- The forward direction of `iteratedSliceEquivalence` is restriction along
-`(Over.iteratedSliceEquiv Y).functor`. -/
+/-- The forward direction of
+{name (full := Sheaf.iteratedSliceEquivalence)}`iteratedSliceEquivalence` is restriction along
+{lean}`(Over.iteratedSliceEquiv Y).functor`. -/
 @[simp]
 theorem _root_.Sheaf.iteratedSliceEquivalence_functor
     (R : Sheaf J RingCat.{u}) {Z : C} (Y : Over Z) :
@@ -90,8 +99,9 @@ theorem _root_.Sheaf.iteratedSliceEquivalence_functor
       _root_.SheafOfModules.pushforward.{v} (F := (Over.iteratedSliceEquiv Y).functor) (𝟙 _) :=
   (rfl)
 
-/-- The backward direction of `iteratedSliceEquivalence` is restriction along
-`(Over.iteratedSliceEquiv Y).inverse`. -/
+/-- The backward direction of
+{name (full := Sheaf.iteratedSliceEquivalence)}`iteratedSliceEquivalence` is restriction along
+{lean}`(Over.iteratedSliceEquiv Y).inverse`. -/
 @[simp]
 theorem _root_.Sheaf.iteratedSliceEquivalence_inverse
     (R : Sheaf J RingCat.{u}) {Z : C} (Y : Over Z) :
@@ -99,10 +109,10 @@ theorem _root_.Sheaf.iteratedSliceEquivalence_inverse
       _root_.SheafOfModules.pushforward.{v} (F := (Over.iteratedSliceEquiv Y).inverse) (𝟙 _) :=
   (rfl)
 
-/-- The comparison of *unit sheaves* (each structure sheaf as a module over itself) used when
-transporting generating sections off an iterated slice: the unit sheaf on the slice over `Y.left`
-and the restriction along `(Sheaf.iteratedSliceEquivalence R Y).inverse` of the unit sheaf on the
-iterated slice over `Y` are definitionally equal. -/
+/-- The comparison of _unit sheaves_ (each structure sheaf as a module over itself) used when
+transporting generating sections off an iterated slice: the unit sheaf on the slice over
+{lean}`Y.left` and the restriction along {lean}`(Sheaf.iteratedSliceEquivalence R Y).inverse` of the
+unit sheaf on the iterated slice over {lean}`Y` are definitionally equal. -/
 noncomputable def _root_.Sheaf.iteratedSliceEquivalenceUnitSheafIso
     (R : Sheaf J RingCat.{u}) {Z : C}
     (Y : Over Z) :
@@ -131,10 +141,10 @@ theorem _root_.Sheaf.iteratedSliceEquivalenceUnitSheafIso_inv
       eqToHom (by rw [Sheaf.iteratedSliceEquivalence_inverse R Y]; rfl) :=
   (rfl)
 
-/-- The inverse of the unit isomorphism of `Sheaf.iteratedSliceEquivalence` at `M.over Y.left`,
-composed with the equality isomorphism that identifies
-`(Sheaf.iteratedSliceEquivalence R Y).functor.obj (M.over Y.left)` with
-`(M.over Z).over Y`. -/
+/-- The inverse of the unit isomorphism of {name}`Sheaf.iteratedSliceEquivalence` at
+{lean}`M.over Y.left`, composed with the equality isomorphism that identifies
+{lean}`(Sheaf.iteratedSliceEquivalence R Y).functor.obj (M.over Y.left)` with
+{lean}`(M.over Z).over Y`. -/
 noncomputable def _root_.Sheaf.iteratedSliceEquivalenceInverseObjIso
     (R : Sheaf J RingCat.{u}) {Z : C}
     (Y : Over Z) (M : SheafOfModules.{v} R) :
@@ -148,8 +158,8 @@ noncomputable def _root_.Sheaf.iteratedSliceEquivalenceInverseObjIso
           rfl)) ≪≫
     (Sheaf.iteratedSliceEquivalence R Y).unitIso.symm.app (M.over Y.left)
 
-/-- `Sheaf.iteratedSliceEquivalenceInverseObjIso` is the inverse unit isomorphism composed with the
-equality isomorphism supplied by `Sheaf.iteratedSliceEquivalence_functor`. -/
+/-- {name}`Sheaf.iteratedSliceEquivalenceInverseObjIso` is the inverse unit isomorphism composed
+with the equality isomorphism supplied by {name}`Sheaf.iteratedSliceEquivalence_functor`. -/
 theorem _root_.Sheaf.iteratedSliceEquivalenceInverseObjIso_def
     (R : Sheaf J RingCat.{u}) {Z : C} (Y : Over Z)
     (M : SheafOfModules.{v} R) :
@@ -248,7 +258,7 @@ instance isIso_sheafification_map_pushforward_map_sheafificationAdjunction_unit_
 end Coefficients
 
 /-- The pushforward of a sheafification unit, as a map of presheaves of modules. This is the
-canonical comparison whose sheafification is inverted by `pushforwardSheafificationIso`. -/
+canonical comparison whose sheafification is inverted by {forward}`pushforwardSheafificationIso`. -/
 def pushforwardToSheafify (P : PresheafOfModules.{v} R.obj) :
     (PresheafOfModules.pushforward (F := F)
         (pushforwardRingIso (J := J) (K := K) F R).inv).obj P ⟶
@@ -258,7 +268,7 @@ def pushforwardToSheafify (P : PresheafOfModules.{v} R.obj) :
     ((PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app P)
 
 /-- The comparison before sheafification is the image of the unit under the presheaf
-pushforward with coefficients identified by `pushforwardRingIso`. -/
+pushforward with coefficients identified by {name}`pushforwardRingIso`. -/
 theorem pushforwardToSheafify_def (P : PresheafOfModules.{v} R.obj) :
     pushforwardToSheafify (J := J) (K := K) F R P =
       (PresheafOfModules.pushforward (F := F)
@@ -290,7 +300,7 @@ theorem pushforwardToSheafify_naturality {P Q : PresheafOfModules.{v} R.obj} (f 
         ((PresheafOfModules.sheafification (𝟙 R.obj)).map f))
   rw [← G.map_comp, ← a.unit_naturality f, G.map_comp]
 
-/-- On underlying presheaves of abelian groups, `pushforwardToSheafify` is the canonical
+/-- On underlying presheaves of abelian groups, {name}`pushforwardToSheafify` is the canonical
 sheafification map whiskered by the functor between sites. -/
 theorem toPresheaf_map_pushforwardToSheafify
     (P : PresheafOfModules.{v} R.obj) :
@@ -328,8 +338,8 @@ def pushforwardSheafificationIso (P : PresheafOfModules.{v} R.obj) :
       (𝟙 (pushedRing (J := J) (K := K) F R).obj)).map
         (pushforwardToSheafify (J := J) (K := K) F R P))).symm
 
-/-- The inverse of `pushforwardSheafificationIso` is the canonical comparison obtained from the
-sheafification unit and counit. -/
+/-- The inverse of {name}`pushforwardSheafificationIso` is the canonical comparison obtained from
+the sheafification unit and counit. -/
 @[simp]
 theorem pushforwardSheafificationIso_inv (P : PresheafOfModules.{v} R.obj) :
     (pushforwardSheafificationIso F R P).inv =
@@ -362,7 +372,7 @@ theorem pushforwardSheafificationIso_inv_naturality
   rw [Category.assoc, sheafificationIso_hom_naturality]
   rw [Category.assoc]
 
-/-- `pushforwardSheafificationIso`, as a natural isomorphism of functors on presheaves of
+/-- {name}`pushforwardSheafificationIso`, as a natural isomorphism of functors on presheaves of
 modules: pushforward after sheafification is sheafification after pushforward. -/
 def pushforwardSheafificationNatIso :
     PresheafOfModules.sheafification (R := R) (𝟙 R.obj) ⋙
@@ -374,24 +384,25 @@ def pushforwardSheafificationNatIso :
   (NatIso.ofComponents (fun P ↦ (pushforwardSheafificationIso F R P).symm)
     (fun f ↦ pushforwardSheafificationIso_inv_naturality F R f)).symm
 
-/-- The components of `pushforwardSheafificationNatIso` are `pushforwardSheafificationIso`. -/
+/-- The components of {name}`pushforwardSheafificationNatIso` are
+{name}`pushforwardSheafificationIso`. -/
 @[simp]
 theorem pushforwardSheafificationNatIso_hom_app (P : PresheafOfModules.{v} R.obj) :
     (pushforwardSheafificationNatIso (J := J) (K := K) F R).hom.app P =
       (pushforwardSheafificationIso F R P).hom :=
   (rfl)
 
-/-- The inverse components of `pushforwardSheafificationNatIso` are the inverses of
-`pushforwardSheafificationIso`. -/
+/-- The inverse components of {name}`pushforwardSheafificationNatIso` are the inverses of
+{name}`pushforwardSheafificationIso`. -/
 @[simp]
 theorem pushforwardSheafificationNatIso_inv_app (P : PresheafOfModules.{v} R.obj) :
     (pushforwardSheafificationNatIso (J := J) (K := K) F R).inv.app P =
       (pushforwardSheafificationIso F R P).inv :=
   (rfl)
 
-/-- On the underlying presheaf of a sheaf of modules `M`, the inverse sheafification--pushforward
-comparison followed by the pushforward of the counit of the sheafification adjunction at `M` is
-the counit at the pushforward of `M`. -/
+/-- On the underlying presheaf of a sheaf of modules {lean}`M`, the inverse
+sheafification--pushforward comparison followed by the pushforward of the counit of the
+sheafification adjunction at {lean}`M` is the counit at the pushforward of {lean}`M`. -/
 @[reassoc]
 theorem pushforwardSheafificationIso_inv_comp_map_counit (M : SheafOfModules.{v} R) :
     (pushforwardSheafificationIso F R
@@ -432,10 +443,10 @@ theorem pushforwardSheafificationIso_inv_comp_map_counit (M : SheafOfModules.{v}
   rw [sheafificationIso_hom, sheafificationIso_hom] at key
   exact key
 
-/-- The sheafification of the pushforward of a morphism `f : P ⟶ M` from a presheaf of modules
-into (the underlying presheaf of) a sheaf of modules, followed by the counit for the pushforward
-of `M`, is the inverse sheafification--pushforward comparison followed by the pushforward of the
-adjoint morphism `P^# ⟶ M`. -/
+/-- The sheafification of the pushforward of a morphism $`f : P \longrightarrow M` from a presheaf
+of modules into (the underlying presheaf of) a sheaf of modules, followed by the counit for the
+pushforward of {lean}`M`, is the inverse sheafification--pushforward comparison followed by the
+pushforward of the adjoint morphism $`P^\# \longrightarrow M`. -/
 theorem sheafification_map_pushforward_map_comp_counit
     {P : PresheafOfModules.{v} R.obj} {M : SheafOfModules.{v} R}
     (f : P ⟶ (SheafOfModules.forget R ⋙ PresheafOfModules.restrictScalars (𝟙 R.obj)).obj M) :
@@ -471,8 +482,8 @@ def overSheafificationIso (R : Sheaf J RingCat.{u})
           (pushforwardRingIso (J := J.over X) (K := J) (Over.forget X) R).inv).obj P) :=
   pushforwardSheafificationIso (J := J.over X) (K := J) (Over.forget X) R P
 
-/-- The inverse of `overSheafificationIso` is the canonical comparison obtained from the
-sheafification unit and counit, as in `pushforwardSheafificationIso_inv`. -/
+/-- The inverse of {name}`overSheafificationIso` is the canonical comparison obtained from the
+sheafification unit and counit, as in {name}`pushforwardSheafificationIso_inv`. -/
 @[simp]
 theorem overSheafificationIso_inv (R : Sheaf J RingCat.{u})
     (P : PresheafOfModules.{v} R.obj) (X : C)
@@ -516,7 +527,7 @@ def overSheafificationNatIso (R : Sheaf J RingCat.{u}) (X : C)
   case app => exact fun P ↦ (overSheafificationIso R P X).symm
   case naturality => exact fun f ↦ overSheafificationIso_inv_naturality R f X
 
-/-- The forward component of `overSheafificationNatIso` is the generic
+/-- The forward component of {name}`overSheafificationNatIso` is the generic
 pushforward--sheafification comparison. -/
 @[simp]
 theorem overSheafificationNatIso_hom_app (R : Sheaf J RingCat.{u}) (X : C)
@@ -527,7 +538,7 @@ theorem overSheafificationNatIso_hom_app (R : Sheaf J RingCat.{u}) (X : C)
       (pushforwardSheafificationIso (J := J.over X) (K := J) (Over.forget X) R P).hom :=
   (rfl)
 
-/-- The inverse component of `overSheafificationNatIso` is the inverse generic
+/-- The inverse component of {name}`overSheafificationNatIso` is the inverse generic
 pushforward--sheafification comparison. -/
 @[simp]
 theorem overSheafificationNatIso_inv_app (R : Sheaf J RingCat.{u}) (X : C)

@@ -13,89 +13,101 @@ import Mathlib.LinearAlgebra.Matrix.Unique
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Algebra.Cellular.Matrix
 import TauCeti.RingTheory.Semisimple.Wedderburn.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity and Wedderburn decomposition of cellular algebras
 
 This file formalizes the ring-general split Wedderburn decomposition of cellular algebras whose
 Gram determinants are units, Graham and Lehrer's semisimplicity criterion over a field, and a
-sharpness counterexample over `ℤ`.
+sharpness counterexample over $`\mathbb{Z}`.
 
-Over an arbitrary commutative ring `R`, the cell representations `c.cellRep μ` assemble into an
-`R`-algebra homomorphism
+Over an arbitrary commutative ring $`R`, the cell representations
+{name}`TauCeti.CellularBasis.cellRep` of $`c` at μ assemble into an $`R`-algebra homomorphism
 
-`c.cellRepPiAlgHom : A →ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R`.
+{forward}`TauCeti.CellularBasis.cellRepPiAlgHom` for $`c`, from $`A` to
+$`\prod_{\mu \in \Lambda} \operatorname{Matrix}(M_\mu, M_\mu, R)`.
 
-Whenever every cell radical vanishes (in particular, whenever every `(c.gramMatrix μ).det` is a
-non-zero-divisor in `R`), `c.cellRepPiAlgHom` is injective
-(`TauCeti.CellularBasis.cellRepPiAlgHom_injective`,
-`TauCeti.CellularBasis.cellRepPiAlgHom_injective_of_forall_det_gramMatrix_mem_nonZeroDivisors`),
-without any finiteness hypothesis on `Λ`. Moreover, when `Λ` is finite and every
-`(c.gramMatrix μ).det` is a unit in `R`, triangular induction along `<` upgrades
-`c.cellRepPiAlgHom` to an explicit `R`-algebra isomorphism
-(`TauCeti.CellularBasis.cellRepPiAlgEquiv`)
+Whenever every cell radical vanishes (in particular, whenever every the determinant of
+{name}`TauCeti.CellularBasis.gramMatrix` for $`c` at μ is a non-zero-divisor in $`R`),
+{forward}`TauCeti.CellularBasis.cellRepPiAlgHom` for $`c` is injective
+({forward}`TauCeti.CellularBasis.cellRepPiAlgHom_injective`,
+{forward}`TauCeti.CellularBasis.cellRepPiAlgHom_injective_of_forall_det_gramMatrix_mem_nonZeroDivisors`),
+without any finiteness hypothesis on $`\Lambda`. Moreover, when $`\Lambda` is finite and every the
+determinant of {name}`TauCeti.CellularBasis.gramMatrix` for $`c` at μ is a unit in $`R`, triangular
+induction along $`<` upgrades {forward}`TauCeti.CellularBasis.cellRepPiAlgHom` for $`c` to an
+explicit $`R`-algebra isomorphism ({forward}`TauCeti.CellularBasis.cellRepPiAlgEquiv`)
 
-`A ≃ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R`,
+from $`A` to $`\prod_{\mu : \Lambda} \operatorname{Matrix}(M(\mu), M(\mu), R)`,
 
-implying `IsSemisimpleRing A` over any commutative semisimple base ring `R`
-(`TauCeti.CellularBasis.isSemisimpleRing_of_forall_isUnit_det_gramMatrix`). Conversely, when `A` is
-semisimple and `R` is nontrivial, every nonempty cell has nonzero bilinear form
-(`TauCeti.CellularBasis.cellForm_ne_zero_of_isSemisimpleRing`).
+implying {name}`IsSemisimpleRing` $`A` over any commutative semisimple base ring $`R`
+({forward}`TauCeti.CellularBasis.isSemisimpleRing_of_forall_isUnit_det_gramMatrix`). Conversely,
+when $`A` is semisimple and $`R` is nontrivial, every nonempty cell has nonzero bilinear form
+({forward}`TauCeti.CellularBasis.cellForm_ne_zero_of_isSemisimpleRing`).
 
-Over a field `K`, when `B` is semisimple every cell radical vanishes, so a cell module
-`d.CellModule μ` is simple if and only if `M μ` is nonempty
-(`TauCeti.CellularBasis.isSimpleModule_cellModule_iff_nonempty_of_isSemisimpleRing`), and (when
-`<` on `Λ` is well-founded) the nonempty cell modules classify all simple `B`-modules up to
-isomorphism
-(`TauCeti.CellularBasis.existsUnique_nonempty_and_nonempty_linearEquiv_of_isSemisimpleRing`).
-With a finite preorder `Λ` of cells, `d.cellRepPiAlgEquiv` specializes to the split
-Artin–Wedderburn isomorphism `B ≃ₐ[K] ∀ μ : Λ, Matrix (M μ) (M μ) K`, yielding **Graham–Lehrer
-Theorem 3.8**: the following are equivalent:
-1. `B` is a semisimple ring (`IsSemisimpleRing B`);
-2. every cell radical is trivial (`∀ μ, d.cellRadical μ = ⊥`);
-3. every cell bilinear form is nondegenerate (`∀ μ, (d.cellForm μ).Nondegenerate`);
-4. every Gram determinant is nonzero (`∀ μ, (d.gramMatrix μ).det ≠ 0`);
-5. `d.cellRepPiAlgHom` is bijective.
+Over a field $`K`, when $`B` is semisimple every cell radical vanishes, so a cell module
+{name}`TauCeti.CellularBasis.CellModule` of $`d` at μ is simple if and only if $`M \mu` is nonempty
+({forward}`TauCeti.CellularBasis.isSimpleModule_cellModule_iff_nonempty_of_isSemisimpleRing`), and
+(when $`<` on $`\Lambda` is well-founded) the nonempty cell modules classify all simple $`B`-modules
+up to isomorphism
+({forward}`TauCeti.CellularBasis.existsUnique_nonempty_and_nonempty_linearEquiv_of_isSemisimpleRing`).
+With a finite preorder $`\Lambda` of cells, {forward}`TauCeti.CellularBasis.cellRepPiAlgEquiv` for
+$`d` specializes to the split Artin–Wedderburn isomorphism of $`K`-algebras from $`B` to
+$`\prod_{\mu : \Lambda} \operatorname{Matrix}(M(\mu), M(\mu), K)`, yielding *Graham–Lehrer Theorem
+3.8*: the following are equivalent:
+1. $`B` is a semisimple ring ({name}`IsSemisimpleRing` $`B`);
+2. every cell radical is trivial ($`\forall \mu,\ \operatorname{cellRadical}(d, \mu) = \bot`);
+3. every cell bilinear form is nondegenerate
+   ($`\forall \mu,\ \operatorname{cellForm}(d, \mu) \text{ is nondegenerate}`);
+4. every Gram determinant is nonzero
+   ($`\forall \mu,\ \det(\operatorname{gramMatrix}(d, \mu)) \neq 0`);
+5. {forward}`TauCeti.CellularBasis.cellRepPiAlgHom` for $`d` is bijective.
 
-Moreover, any semisimple cellular `K`-algebra with well-founded cell order is automatically split
-over `K` (`TauCeti.CellularBasis.nonempty_splitWedderburnAlgebraPresentation`), with no
-algebraic-closure assumption on `K`. Finally, `CellularBasis.matrix ℤ Unit` witnesses that the
-field hypothesis in Theorem 3.8 is sharp
-(`TauCeti.CellularBasis.exists_cellularBasis_int_nondegenerate_and_not_isSemisimpleRing`).
+Moreover, any semisimple cellular $`K`-algebra with well-founded cell order is automatically split
+over $`K` ({forward}`TauCeti.CellularBasis.nonempty_splitWedderburnAlgebraPresentation`), with no
+algebraic-closure assumption on $`K`. Finally,
+{forward_lean (ns := TauCeti.CellularBasis)}`CellularBasis.matrix ℤ Unit` witnesses that the field
+hypothesis in Theorem 3.8 is sharp
+({forward}`TauCeti.CellularBasis.exists_cellularBasis_int_nondegenerate_and_not_isSemisimpleRing`).
 
 ## Main definitions
 
-* `TauCeti.CellularBasis.cellRepPiAlgHom`: the product of all cell representations
-  `A →ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R`.
-* `TauCeti.CellularBasis.cellRepPiAlgEquiv`: the ring-general split Wedderburn `R`-algebra
-  isomorphism `A ≃ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R` when `∀ μ, IsUnit (c.gramMatrix μ).det` and
-  `[Finite Λ]`.
+* {forward}`TauCeti.CellularBasis.cellRepPiAlgHom`: the product of all cell representations an
+  $`R`-algebra homomorphism from $`A` to
+  $`\prod_{\mu : \Lambda} \operatorname{Matrix}(M(\mu), M(\mu), R)`.
+* {forward}`TauCeti.CellularBasis.cellRepPiAlgEquiv`: the ring-general split Wedderburn $`R`-algebra
+  isomorphism from $`A` to $`\prod_{\mu : \Lambda} \operatorname{Matrix}(M(\mu), M(\mu), R)` when
+  $`\forall \mu,\ \operatorname{IsUnit}(\det(\operatorname{gramMatrix}(c, \mu)))` and
+  {forward_lean}`[Finite Λ]`.
 
 ## Main results
 
-* `TauCeti.CellularBasis.cellRepPiAlgHom_injective`,
-  `TauCeti.CellularBasis.cellRepPiAlgHom_injective_of_forall_det_gramMatrix_mem_nonZeroDivisors`,
-  `TauCeti.CellularBasis.cellRepPiAlgHom_surjective_of_forall_isUnit_det_gramMatrix`: injectivity
-  when all cell radicals vanish (or all Gram determinants are non-zero-divisors) and surjectivity
-  when `Λ` is finite and all Gram determinants are units.
-* `TauCeti.CellularBasis.isSemisimpleRing_of_forall_isUnit_det_gramMatrix`: unit Gram determinants
-  over a commutative semisimple ring imply `IsSemisimpleRing A`.
-* `TauCeti.CellularBasis.isSimpleModule_cellModule_of_isSemisimpleRing`,
-  `TauCeti.CellularBasis.isSimpleModule_cellModule_iff_nonempty_of_isSemisimpleRing`,
-  `TauCeti.CellularBasis.nonempty_cellModule_linearEquiv_iff_of_isSemisimpleRing`,
-  `TauCeti.CellularBasis.existsUnique_nonempty_and_nonempty_linearEquiv_of_isSemisimpleRing`:
-  simplicity and classification of simple modules directly by nonempty cell modules `d.CellModule μ`
-  when `[IsSemisimpleRing B]`.
-* `TauCeti.CellularBasis.isSemisimpleRing_iff_forall_cellRadical_eq_bot`,
-  `TauCeti.CellularBasis.isSemisimpleRing_iff_forall_nondegenerate_cellForm`,
-  `TauCeti.CellularBasis.isSemisimpleRing_iff_forall_det_gramMatrix_ne_zero`: Graham–Lehrer
+* {forward}`TauCeti.CellularBasis.cellRepPiAlgHom_injective`,
+  {forward}`TauCeti.CellularBasis.cellRepPiAlgHom_injective_of_forall_det_gramMatrix_mem_nonZeroDivisors`,
+  {forward}`TauCeti.CellularBasis.cellRepPiAlgHom_surjective_of_forall_isUnit_det_gramMatrix`:
+  injectivity when all cell radicals vanish (or all Gram determinants are non-zero-divisors) and
+  surjectivity when $`\Lambda` is finite and all Gram determinants are units.
+* {forward}`TauCeti.CellularBasis.isSemisimpleRing_of_forall_isUnit_det_gramMatrix`: unit Gram
+  determinants over a commutative semisimple ring imply {name}`IsSemisimpleRing` $`A`.
+* {forward}`TauCeti.CellularBasis.isSimpleModule_cellModule_of_isSemisimpleRing`,
+  {forward}`TauCeti.CellularBasis.isSimpleModule_cellModule_iff_nonempty_of_isSemisimpleRing`,
+  {forward}`TauCeti.CellularBasis.nonempty_cellModule_linearEquiv_iff_of_isSemisimpleRing`,
+  {forward}`TauCeti.CellularBasis.existsUnique_nonempty_and_nonempty_linearEquiv_of_isSemisimpleRing`:
+  simplicity and classification of simple modules directly by nonempty cell modules
+  {name}`TauCeti.CellularBasis.CellModule` of $`d` at μ when {name}`IsSemisimpleRing` $`B`.
+* {forward}`TauCeti.CellularBasis.isSemisimpleRing_iff_forall_cellRadical_eq_bot`,
+  {forward}`TauCeti.CellularBasis.isSemisimpleRing_iff_forall_nondegenerate_cellForm`,
+  {forward}`TauCeti.CellularBasis.isSemisimpleRing_iff_forall_det_gramMatrix_ne_zero`: Graham–Lehrer
   Theorem 3.8.
-* `TauCeti.CellularBasis.nonempty_splitWedderburnAlgebraPresentation`: every semisimple cellular
-  `K`-algebra (with well-founded cell order) admits a `SplitWedderburnAlgebraPresentation K B`.
+* {forward}`TauCeti.CellularBasis.nonempty_splitWedderburnAlgebraPresentation`: every semisimple
+  cellular $`K`-algebra (with well-founded cell order) admits a
+  {name}`TauCeti.SplitWedderburnAlgebraPresentation` for $`K` and $`B`.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Theorem 3.8.
 -/
 
@@ -112,20 +124,20 @@ variable {R A Λ : Type*} [CommRing R] [Ring A] [Algebra R A] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)] [∀ μ, DecidableEq (M μ)]
   (c : CellularBasis R A M)
 
-/-- The `R`-algebra homomorphism assembling all cell representations of `c` into a product of
-matrix algebras indexed by the cells `μ : Λ`. -/
+/-- The {lean}`R`-algebra homomorphism assembling all cell representations of {lean}`c` into a
+product of matrix algebras indexed by the cells $`\mu : \Lambda`. -/
 noncomputable def cellRepPiAlgHom : A →ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R :=
   AlgHom.pi c.cellRep
 
-/-- Evaluating `cellRepPiAlgHom` at a cell `μ` gives `c.cellRep μ`. -/
+/-- Evaluating {name}`cellRepPiAlgHom` at a cell {lean}`μ` gives {lean}`c.cellRep μ`. -/
 @[simp]
 theorem cellRepPiAlgHom_apply (a : A) (μ : Λ) :
     c.cellRepPiAlgHom a μ = c.cellRep μ a :=
   (rfl)
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- Decompose `x : A` along `c.basis` into its `μ`-cell part and the remaining support terms in
-cells `ν ≠ μ`. -/
+/-- Decompose $`x : A` along {lean}`c.basis` into its {lean}`μ`-cell part and the remaining support
+terms in cells $`\nu \ne \mu`. -/
 private theorem eq_sum_cell_add_sum_support_ne [DecidableEq Λ] (x : A) (μ : Λ) :
     x = (∑ s, ∑ t, c.basis.repr x ⟨μ, s, t⟩ • c.basis ⟨μ, s, t⟩) +
       ∑ j ∈ (c.basis.repr x).support with j.1 ≠ μ, c.basis.repr x j • c.basis j := by
@@ -150,9 +162,9 @@ private theorem eq_sum_cell_add_sum_support_ne [DecidableEq Λ] (x : A) (μ : Λ
   conv_lhs => rw [← c.basis.linearCombination_repr x, Finsupp.linearCombination_apply, Finsupp.sum]
   rw [hcell, Finset.sum_filter_add_sum_filter_not]
 
-/-- If `x : A` acts trivially on `c.CellModule μ` and has no nonzero cellular coordinate in any
-cell strictly above `μ`, then for each row `s₀ : M μ` the vector
-`∑ t, c.basis.repr x ⟨μ, s₀, t⟩ • c.cellBasis μ t` lies in `c.cellRadical μ`. -/
+/-- If $`x : A` acts trivially on {lean}`c.CellModule μ` and has no nonzero cellular coordinate in
+any cell strictly above {lean}`μ`, then for each row {lean}`s₀ : M μ` the vector
+{lean}`∑ t, c.basis.repr x ⟨μ, s₀, t⟩ • c.cellBasis μ t` lies in {lean}`c.cellRadical μ`. -/
 theorem sum_repr_cellBasis_mem_cellRadical {x : A} {μ : Λ} (hx0 : c.cellRep μ x = 0)
     (hmax : ∀ j ∈ (c.basis.repr x).support, ¬ μ < j.1) (s₀ : M μ) :
     ∑ t, c.basis.repr x ⟨μ, s₀, t⟩ • c.cellBasis μ t ∈ c.cellRadical μ := by
@@ -187,7 +199,7 @@ theorem sum_repr_cellBasis_mem_cellRadical {x : A} {μ : Λ} (hx0 : c.cellRep μ
   simpa [map_sum, map_smul, smul_eq_mul] using hcoord
 
 /-- Over any commutative ring, if every cell radical vanishes, the product of cell representations
-`c.cellRepPiAlgHom` is injective. -/
+{lean}`c.cellRepPiAlgHom` is injective. -/
 theorem cellRepPiAlgHom_injective (h : ∀ μ, c.cellRadical μ = ⊥) :
     Function.Injective c.cellRepPiAlgHom := by
   classical
@@ -208,14 +220,15 @@ theorem cellRepPiAlgHom_injective (h : ∀ μ, c.cellRadical μ = ⊥) :
   exact hi₀ hcoord
 
 /-- Over any commutative ring, if every Gram determinant is a non-zero-divisor,
-`c.cellRepPiAlgHom` is injective (with no finiteness hypothesis on `Λ`). -/
+{lean}`c.cellRepPiAlgHom` is injective (with no finiteness hypothesis on {lean}`Λ`). -/
 theorem cellRepPiAlgHom_injective_of_forall_det_gramMatrix_mem_nonZeroDivisors
     (h : ∀ μ, (c.gramMatrix μ).det ∈ nonZeroDivisors R) : Function.Injective c.cellRepPiAlgHom :=
   c.cellRepPiAlgHom_injective fun μ ↦
     c.cellRadical_eq_bot_of_det_gramMatrix_mem_nonZeroDivisors (h μ)
 
-/-- When `(c.gramMatrix μ).det` is a unit, any matrix `N : Matrix (M μ) (M μ) R` is realized at
-cell `μ` by an element `x : A` that annihilates all cells `τ ≠ μ` with `¬ τ < μ`. -/
+/-- When {lean}`(c.gramMatrix μ).det` is a unit, any matrix {lean}`N : Matrix (M μ) (M μ) R` is
+realized at cell {lean}`μ` by an element $`x : A` that annihilates all cells $`\tau \ne \mu` with
+$`\neg \tau < \mu`. -/
 private theorem exists_cellRep_eq_of_isUnit_det_gramMatrix {μ : Λ}
     (hμ : IsUnit (c.gramMatrix μ).det) (N : Matrix (M μ) (M μ) R) :
     ∃ x : A, c.cellRep μ x = N ∧ ∀ ⦃τ : Λ⦄, τ ≠ μ → ¬ τ < μ → c.cellRep τ x = 0 := by
@@ -228,8 +241,8 @@ private theorem exists_cellRep_eq_of_isUnit_det_gramMatrix {μ : Λ}
     simp [Matrix.sum_apply, Matrix.smul_apply, mul_ite, mul_zero]
   · simp [c.cellRep_basis_of_ne_of_not_lt hne hnlt]
 
-/-- Over any commutative ring, when `Λ` is finite and every Gram determinant is a unit,
-`c.cellRepPiAlgHom` is surjective. -/
+/-- Over any commutative ring, when {lean}`Λ` is finite and every Gram determinant is a unit,
+{lean}`c.cellRepPiAlgHom` is surjective. -/
 theorem cellRepPiAlgHom_surjective_of_forall_isUnit_det_gramMatrix [Finite Λ]
     (h : ∀ μ, IsUnit (c.gramMatrix μ).det) : Function.Surjective c.cellRepPiAlgHom := by
   classical
@@ -270,63 +283,67 @@ theorem cellRepPiAlgHom_surjective_of_forall_isUnit_det_gramMatrix [Finite Λ]
       Fintype.sum_eq_single μ (fun ν hν ↦ Pi.single_eq_of_ne (Ne.symm hν) _), Pi.single_eq_same]
   exact hF ▸ sum_mem fun μ _ ↦ hsingle μ (F μ)
 
-/-- Over any commutative ring, when `Λ` is finite and every Gram determinant is a unit,
-`c.cellRepPiAlgHom` is bijective. -/
+/-- Over any commutative ring, when {lean}`Λ` is finite and every Gram determinant is a unit,
+{lean}`c.cellRepPiAlgHom` is bijective. -/
 theorem cellRepPiAlgHom_bijective_of_forall_isUnit_det_gramMatrix [Finite Λ]
     (h : ∀ μ, IsUnit (c.gramMatrix μ).det) : Function.Bijective c.cellRepPiAlgHom :=
   ⟨c.cellRepPiAlgHom_injective_of_forall_det_gramMatrix_mem_nonZeroDivisors fun μ ↦
       (h μ).mem_nonZeroDivisors,
     c.cellRepPiAlgHom_surjective_of_forall_isUnit_det_gramMatrix h⟩
 
-/-- **Ring-general split Wedderburn decomposition of a cellular algebra**: over any commutative
-ring `R`, when `Λ` is finite and every Gram determinant is a unit in `R`, `c.cellRepPiAlgHom`
-upgrades to an `R`-algebra isomorphism `A ≃ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R`. -/
+/-- *Ring-general split Wedderburn decomposition of a cellular algebra*: over any commutative ring
+{lean}`R`, when {lean}`Λ` is finite and every Gram determinant is a unit in {lean}`R`,
+{lean}`c.cellRepPiAlgHom` upgrades to an {lean}`R`-algebra isomorphism
+{lean}`A ≃ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R`. -/
 noncomputable def cellRepPiAlgEquiv [Finite Λ] (h : ∀ μ, IsUnit (c.gramMatrix μ).det) :
     A ≃ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R :=
   AlgEquiv.ofBijective c.cellRepPiAlgHom
     (c.cellRepPiAlgHom_bijective_of_forall_isUnit_det_gramMatrix h)
 
-/-- Evaluating `c.cellRepPiAlgEquiv h a` at `μ` yields `c.cellRep μ a`. -/
+/-- Evaluating {lean}`c.cellRepPiAlgEquiv h a` at {lean}`μ` yields {lean}`c.cellRep μ a`. -/
 @[simp]
 theorem cellRepPiAlgEquiv_apply [Finite Λ] (h : ∀ μ, IsUnit (c.gramMatrix μ).det) (a : A)
     (μ : Λ) : c.cellRepPiAlgEquiv h a μ = c.cellRep μ a :=
   (rfl)
 
-/-- Coercing `cellRepPiAlgEquiv` to an algebra homomorphism recovers `c.cellRepPiAlgHom`. -/
+/-- Coercing {name}`cellRepPiAlgEquiv` to an algebra homomorphism recovers
+{lean}`c.cellRepPiAlgHom`. -/
 @[simp, norm_cast]
 theorem toAlgHom_cellRepPiAlgEquiv [Finite Λ] (h : ∀ μ, IsUnit (c.gramMatrix μ).det) :
     (c.cellRepPiAlgEquiv h : A →ₐ[R] ∀ μ : Λ, Matrix (M μ) (M μ) R) = c.cellRepPiAlgHom :=
   (rfl)
 
-/-- `c.cellRepPiAlgHom` is a right inverse to `(c.cellRepPiAlgEquiv h).symm`. -/
+/-- {lean}`c.cellRepPiAlgHom` is a right inverse to {lean}`(c.cellRepPiAlgEquiv h).symm`. -/
 @[simp]
 theorem cellRepPiAlgHom_cellRepPiAlgEquiv_symm [Finite Λ] (h : ∀ μ, IsUnit (c.gramMatrix μ).det)
     (m : ∀ μ : Λ, Matrix (M μ) (M μ) R) :
     c.cellRepPiAlgHom ((c.cellRepPiAlgEquiv h).symm m) = m :=
   (c.cellRepPiAlgEquiv h).apply_symm_apply m
 
-/-- The cell representation at `μ` of `(c.cellRepPiAlgEquiv h).symm m` is `m μ`. -/
+/-- The cell representation at {lean}`μ` of {lean}`(c.cellRepPiAlgEquiv h).symm m` is {lean}`m μ`.
+-/
 @[simp]
 theorem cellRep_cellRepPiAlgEquiv_symm [Finite Λ] (h : ∀ μ, IsUnit (c.gramMatrix μ).det)
     (m : ∀ μ : Λ, Matrix (M μ) (M μ) R) (μ : Λ) :
     c.cellRep μ ((c.cellRepPiAlgEquiv h).symm m) = m μ :=
   congrFun (c.cellRepPiAlgHom_cellRepPiAlgEquiv_symm h m) μ
 
-/-- `(c.cellRepPiAlgEquiv h).symm` is a left inverse to `c.cellRepPiAlgHom`. -/
+/-- {lean}`(c.cellRepPiAlgEquiv h).symm` is a left inverse to {lean}`c.cellRepPiAlgHom`. -/
 @[simp]
 theorem cellRepPiAlgEquiv_symm_cellRepPiAlgHom [Finite Λ] (h : ∀ μ, IsUnit (c.gramMatrix μ).det)
     (a : A) : (c.cellRepPiAlgEquiv h).symm (c.cellRepPiAlgHom a) = a :=
   (c.cellRepPiAlgEquiv h).symm_apply_apply a
 
-/-- Over a commutative semisimple base ring `R`, if `Λ` is finite and every Gram determinant is a
-unit, then `A` is a semisimple ring. -/
+/-- Over a commutative semisimple base ring {lean}`R`, if {lean}`Λ` is finite and every Gram
+determinant is a unit, then {lean}`A` is a semisimple ring. -/
 theorem isSemisimpleRing_of_forall_isUnit_det_gramMatrix [IsSemisimpleRing R] [Finite Λ]
     (h : ∀ μ, IsUnit (c.gramMatrix μ).det) : IsSemisimpleRing A :=
   (c.cellRepPiAlgEquiv h).toRingEquiv.symm.isSemisimpleRing
 
-/-- When `c.gramMatrix μ = 0`, the `R`-span of cellular basis vectors in cells `ν < μ` or `ν = μ`
-is a left ideal `I` of `A` containing every `c.basis ⟨μ, s, t⟩` whose products land inside
-`c.lowerSpan μ`. -/
+/-- When {lean}`c.gramMatrix μ = 0`, the {lean}`R`-span of cellular basis vectors in cells
+$`\nu < \mu` or $`\nu = \mu` is a left ideal $`I` of {lean}`A` containing every
+$`\operatorname{basis}(c, \langle \mu, s, t \rangle)` whose products land inside
+{lean}`c.lowerSpan μ`. -/
 private theorem exists_ideal_basis_mem_and_mul_mem_lowerSpan {μ : Λ}
     (hgram : c.gramMatrix μ = 0) :
     ∃ I : Ideal A, (∀ s t : M μ, c.basis ⟨μ, s, t⟩ ∈ I) ∧
@@ -372,8 +389,8 @@ private theorem exists_ideal_basis_mem_and_mul_mem_lowerSpan {μ : Λ}
            smul_mem' := fun a {_} hx ↦ hmul_L a hx },
     hbasis_le, fun _ hx _ hy ↦ hprod_low hx hy⟩
 
-/-- Over a nontrivial coefficient ring `R`, if `A` is a semisimple ring, every cell `μ` with
-nonempty index set `M μ` has nonzero bilinear form `c.cellForm μ ≠ 0`. -/
+/-- Over a nontrivial coefficient ring {lean}`R`, if {lean}`A` is a semisimple ring, every cell
+{lean}`μ` with nonempty index set {lean}`M μ` has nonzero bilinear form {lean}`c.cellForm μ ≠ 0`. -/
 theorem cellForm_ne_zero_of_isSemisimpleRing [Nontrivial R] [IsSemisimpleRing A] (μ : Λ)
     [Nonempty (M μ)] : c.cellForm μ ≠ 0 := by
   intro hform
@@ -398,7 +415,8 @@ variable {K B Λ : Type*} [Field K] [Ring B] [Algebra K B] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)] [∀ μ, DecidableEq (M μ)]
   (d : CellularBasis K B M)
 
-/-- Over a field `K`, if `B` is semisimple, every cell radical `d.cellRadical μ` is trivial. -/
+/-- Over a field {lean}`K`, if {lean}`B` is semisimple, every cell radical {lean}`d.cellRadical μ`
+is trivial. -/
 theorem cellRadical_eq_bot_of_isSemisimpleRing [IsSemisimpleRing B] (μ : Λ) :
     d.cellRadical μ = ⊥ := by
   rcases isEmpty_or_nonempty (M μ) with hEmpty | hNonempty
@@ -415,27 +433,28 @@ theorem cellRadical_eq_bot_of_isSemisimpleRing [IsSemisimpleRing B] (μ : Λ) :
       exact d.cellForm_ne_zero_of_isSemisimpleRing μ ((d.cellRadical_eq_top_iff μ).mp htop)
     simpa [hC_top] using hC.inf_eq_bot
 
-/-- Over a field `K`, if `B` is semisimple, every cell bilinear form is nondegenerate. -/
+/-- Over a field {lean}`K`, if {lean}`B` is semisimple, every cell bilinear form is nondegenerate.
+-/
 theorem nondegenerate_cellForm_of_isSemisimpleRing [IsSemisimpleRing B] (μ : Λ) :
     (d.cellForm μ).Nondegenerate :=
   (d.nondegenerate_cellForm_iff_cellRadical_eq_bot μ).mpr
     (d.cellRadical_eq_bot_of_isSemisimpleRing μ)
 
-/-- Over a field `K`, if `B` is semisimple, every Gram determinant `(d.gramMatrix μ).det` is
-nonzero. -/
+/-- Over a field {lean}`K`, if {lean}`B` is semisimple, every Gram determinant
+{lean}`(d.gramMatrix μ).det` is nonzero. -/
 theorem det_gramMatrix_ne_zero_of_isSemisimpleRing [IsSemisimpleRing B] (μ : Λ) :
     (d.gramMatrix μ).det ≠ 0 :=
   (d.cellRadical_eq_bot_iff_det_gramMatrix_ne_zero μ).mp
     (d.cellRadical_eq_bot_of_isSemisimpleRing μ)
 
-/-- Over a field `K`, if `B` is semisimple, every nonempty cell module `d.CellModule μ` is
-simple. -/
+/-- Over a field {lean}`K`, if {lean}`B` is semisimple, every nonempty cell module
+{lean}`d.CellModule μ` is simple. -/
 theorem isSimpleModule_cellModule_of_isSemisimpleRing [IsSemisimpleRing B] (μ : Λ)
     [Nonempty (M μ)] : IsSimpleModule B (d.CellModule μ) :=
   d.isSimpleModule_cellModule_of_cellRadical_eq_bot (d.cellRadical_eq_bot_of_isSemisimpleRing μ)
 
-/-- Over a field `K`, if `B` is semisimple, a cell module `d.CellModule μ` is simple if and only if
-its index set `M μ` is nonempty. -/
+/-- Over a field {lean}`K`, if {lean}`B` is semisimple, a cell module {lean}`d.CellModule μ` is
+simple if and only if its index set {lean}`M μ` is nonempty. -/
 theorem isSimpleModule_cellModule_iff_nonempty_of_isSemisimpleRing [IsSemisimpleRing B] (μ : Λ) :
     IsSimpleModule B (d.CellModule μ) ↔ Nonempty (M μ) := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ d.isSimpleModule_cellModule_of_isSemisimpleRing μ⟩
@@ -443,8 +462,9 @@ theorem isSimpleModule_cellModule_iff_nonempty_of_isSemisimpleRing [IsSemisimple
   by_contra h
   exact hxy ((d.cellModuleEquiv μ).injective (funext fun s ↦ (h ⟨s⟩).elim))
 
-/-- Over a field `K`, if `B` is semisimple and `M μ` is nonempty, `d.CellModule μ` is `B`-linearly
-equivalent to `d.CellModule ν` if and only if `μ = ν`. -/
+/-- Over a field {lean}`K`, if {lean}`B` is semisimple and {lean}`M μ` is nonempty,
+{lean}`d.CellModule μ` is {lean}`B`-linearly equivalent to {lean}`d.CellModule ν` if and only if
+$`\mu = \nu`. -/
 theorem nonempty_cellModule_linearEquiv_iff_of_isSemisimpleRing [IsSemisimpleRing B] {μ ν : Λ}
     [Nonempty (M μ)] : Nonempty (d.CellModule μ ≃ₗ[B] d.CellModule ν) ↔ μ = ν := by
   have eμ := (d.cellRadical μ).quotEquivOfEqBot (d.cellRadical_eq_bot_of_isSemisimpleRing μ)
@@ -458,30 +478,34 @@ section Finite
 
 variable [Finite Λ]
 
-/-- **Graham–Lehrer Theorem 3.8 (radical form).** Over a field `K` with finitely many cells, `B` is
-a semisimple ring if and only if every cell radical `d.cellRadical μ` is trivial. -/
+/-- *Graham–Lehrer Theorem 3.8 (radical form).* Over a field {lean}`K` with finitely many cells,
+{lean}`B` is a semisimple ring if and only if every cell radical
+$`\operatorname{cellRadical}(d, \mu)` is trivial. -/
 theorem isSemisimpleRing_iff_forall_cellRadical_eq_bot :
     IsSemisimpleRing B ↔ ∀ μ, d.cellRadical μ = ⊥ :=
   ⟨fun _ ↦ d.cellRadical_eq_bot_of_isSemisimpleRing,
     fun h ↦ d.isSemisimpleRing_of_forall_isUnit_det_gramMatrix fun μ ↦
       isUnit_iff_ne_zero.mpr ((d.cellRadical_eq_bot_iff_det_gramMatrix_ne_zero μ).mp (h μ))⟩
 
-/-- **Graham–Lehrer Theorem 3.8 (bilinear-form criterion).** Over a field `K` with finitely many
-cells, `B` is semisimple if and only if every cell bilinear form `d.cellForm μ` is nondegenerate. -/
+/-- *Graham–Lehrer Theorem 3.8 (bilinear-form criterion).* Over a field {lean}`K` with finitely many
+cells, {lean}`B` is semisimple if and only if every cell bilinear form
+$`\operatorname{cellForm}(d, \mu)` is nondegenerate. -/
 theorem isSemisimpleRing_iff_forall_nondegenerate_cellForm :
     IsSemisimpleRing B ↔ ∀ μ, (d.cellForm μ).Nondegenerate := by
   simp_rw [d.isSemisimpleRing_iff_forall_cellRadical_eq_bot,
     d.nondegenerate_cellForm_iff_cellRadical_eq_bot]
 
-/-- **Graham–Lehrer Theorem 3.8 (Gram-determinant criterion).** Over a field `K` with finitely many
-cells, `B` is semisimple if and only if `(d.gramMatrix μ).det ≠ 0` for every cell `μ`. -/
+/-- *Graham–Lehrer Theorem 3.8 (Gram-determinant criterion).* Over a field {lean}`K` with finitely
+many cells, {lean}`B` is semisimple if and only if $`\det(\operatorname{gramMatrix}(d, \mu)) \neq 0`
+for every cell $`\mu`.
+-/
 theorem isSemisimpleRing_iff_forall_det_gramMatrix_ne_zero :
     IsSemisimpleRing B ↔ ∀ μ, (d.gramMatrix μ).det ≠ 0 := by
   simp_rw [d.isSemisimpleRing_iff_forall_cellRadical_eq_bot,
     d.cellRadical_eq_bot_iff_det_gramMatrix_ne_zero]
 
-/-- Over a field `K` with finitely many cells, `d.cellRepPiAlgHom` is bijective if and only if `B`
-is semisimple. -/
+/-- Over a field {lean}`K` with finitely many cells, {lean}`d.cellRepPiAlgHom` is bijective if and
+only if {lean}`B` is semisimple. -/
 theorem cellRepPiAlgHom_bijective_iff_isSemisimpleRing :
     Function.Bijective d.cellRepPiAlgHom ↔ IsSemisimpleRing B :=
   ⟨fun hbij ↦ (AlgEquiv.ofBijective d.cellRepPiAlgHom hbij).symm.toRingEquiv.isSemisimpleRing,
@@ -490,8 +514,9 @@ theorem cellRepPiAlgHom_bijective_iff_isSemisimpleRing :
 
 end Finite
 
-/-- Over a field `K` with well-founded cell order, when `B` is semisimple every simple `B`-module is
-`B`-linearly equivalent to `d.CellModule μ` for a unique nonempty cell `μ`. -/
+/-- Over a field {lean}`K` with well-founded cell order, when {lean}`B` is semisimple every simple
+{lean}`B`-module is {lean}`B`-linearly equivalent to {name}`TauCeti.CellularBasis.CellModule` of
+$`d` at μ for a unique nonempty cell $`\mu`. -/
 theorem existsUnique_nonempty_and_nonempty_linearEquiv_of_isSemisimpleRing
     [WellFoundedLT Λ] [IsSemisimpleRing B] (S : Type*) [AddCommGroup S] [Module B S]
     [IsSimpleModule B S] :
@@ -505,9 +530,9 @@ theorem existsUnique_nonempty_and_nonempty_linearEquiv_of_isSemisimpleRing
       (d.cellRadical_eq_bot_of_isSemisimpleRing ν)).trans e'
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- Every semisimple cellular `K`-algebra with well-founded cell order (in particular, with
-finitely many cells) is split over `K`, admitting a `SplitWedderburnAlgebraPresentation K B` with no
-algebraic-closure assumption on `K`. -/
+/-- Every semisimple cellular {lean}`K`-algebra with well-founded cell order (in particular, with
+finitely many cells) is split over {lean}`K`, admitting a
+{lean}`SplitWedderburnAlgebraPresentation K B` with no algebraic-closure assumption on {lean}`K`. -/
 theorem nonempty_splitWedderburnAlgebraPresentation [WellFoundedLT Λ] [IsSemisimpleRing B]
     (d : CellularBasis K B M) :
     Nonempty (SplitWedderburnAlgebraPresentation K B) :=
@@ -516,9 +541,9 @@ theorem nonempty_splitWedderburnAlgebraPresentation [WellFoundedLT Λ] [IsSemisi
 
 end Field
 
-/-- **Sharpness of the field hypothesis in Theorem 3.8.** Over `ℤ`, there exists a cellular algebra
-(`Matrix Unit Unit ℤ` with `CellularBasis.matrix ℤ Unit`, isomorphic as a ring to `ℤ`) whose cell
-form is nondegenerate, yet which is not a semisimple ring. -/
+/-- *Sharpness of the field hypothesis in Theorem 3.8.* Over $`\mathbb{Z}`, there exists a cellular
+algebra ({lean}`Matrix Unit Unit ℤ` with {lean}`CellularBasis.matrix ℤ Unit`, isomorphic as a ring
+to $`\mathbb{Z}`) whose cell form is nondegenerate, yet which is not a semisimple ring. -/
 theorem exists_cellularBasis_int_nondegenerate_and_not_isSemisimpleRing :
     ∃ (A : Type) (_ : Ring A) (_ : Algebra ℤ A) (c : CellularBasis ℤ A (fun _ : Unit ↦ Unit)),
       (∀ μ, (c.cellForm μ).Nondegenerate) ∧ ¬ IsSemisimpleRing A := by

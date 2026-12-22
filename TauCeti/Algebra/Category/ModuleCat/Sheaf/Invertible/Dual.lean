@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.LocalIsomorphism
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Dual
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Closed
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of invertible sheaves
@@ -20,14 +23,15 @@ tensor product. This supplies inverses for the Picard group.
 
 ## Main declarations
 
-* `SheafOfModules.IsInvertible.dual` says that the dual of an invertible sheaf is invertible;
-* `SheafOfModules.isIso_evaluation_dual_of_isInvertible` says that evaluation of an invertible
-  sheaf against its dual is an isomorphism.
+* {forward}`SheafOfModules.IsInvertible.dual` says that the dual of an invertible sheaf is
+  invertible;
+* {forward}`SheafOfModules.isIso_evaluation_dual_of_isInvertible` says that evaluation of an
+  invertible sheaf against its dual is an isomorphism.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 6.
-* The Stacks Project, Section *Invertible modules*, Tag 01CR.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 6.
+* The Stacks Project, Section _Invertible modules_, Tag 01CR.
 -/
 
 public section
@@ -47,12 +51,13 @@ open _root_.SheafOfModules
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}}
 
-/-- The monoidal structure on sheaves of modules over the restriction of `R` to `X`. -/
+/-- The monoidal structure on sheaves of modules over the restriction of {lean}`R` to {lean}`X`. -/
 local instance invertibleDualMonoidalCategory (X : C) : MonoidalCategory
     (_root_.SheafOfModules.{u} ((ringCatSheaf R).over X)) :=
   monoidalCategory (R.over X)
 
-/-- The closed monoidal structure on sheaves of modules over the restriction of `R` to `X`. -/
+/-- The closed monoidal structure on sheaves of modules over the restriction of {lean}`R` to
+{lean}`X`. -/
 local instance invertibleDualMonoidalClosed (X : C) : MonoidalClosed
     (_root_.SheafOfModules.{u} ((ringCatSheaf R).over X)) :=
   monoidalClosed (R.over X)

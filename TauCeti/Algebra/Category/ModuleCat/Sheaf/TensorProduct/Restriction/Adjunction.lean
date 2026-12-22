@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products under pushforward along a left adjoint of sites
 
-Let `F : C ⥤ D` and `G : D ⥤ C` be continuous functors with `F ⊣ G`. Let `φ : S ⟶ F_* R` and
-`ψ : R ⟶ G_* S` be maps of sheaves of rings. For the inclusion of an open subset, `F` sends
-an open in the subset to the corresponding open of the ambient space, and pushforward along
-the canonical `φ` restricts module sheaves to the subset.
+Let $`F : C \to D` and $`G : D \to C` be continuous functors with $`F \dashv G`. Let
+$`\varphi : S \to F_* R` and $`\psi : R \to G_* S` be maps of sheaves of rings. For the inclusion of
+an open subset, $`F` sends an open in the subset to the corresponding open of the ambient space, and
+pushforward along the canonical $`\varphi` restricts module sheaves to the subset.
 
-The tensor comparison `φ_* M ⊗ φ_* N ⟶ φ_* (M ⊗ N)` is invertible as soon as `φ` and `ψ`
-are compatible with the counit of the site adjunction
-(`CategoryTheory.Adjunction.isIso_pushforward_μ`). This identity makes the transpose of `ψ`
-a section of `φ`. More generally,
-`TauCeti.SheafOfModules.isIso_pushforward_μ_of_surjective` applies to
-any continuous and cocontinuous functor with a sectionwise surjective coefficient map.
+The tensor comparison $`\varphi_* M \otimes \varphi_* N \to \varphi_* (M \otimes N)` is invertible
+as soon as $`\varphi` and $`\psi` are compatible with the counit of the site adjunction
+({forward}`CategoryTheory.Adjunction.isIso_pushforward_μ`). This identity makes the transpose of
+$`\psi` a section of $`\varphi`. More generally,
+{name}`TauCeti.SheafOfModules.isIso_pushforward_μ_of_surjective` applies to any continuous and
+cocontinuous functor with a sectionwise surjective coefficient map.
 
-When both coefficient identities hold, `SheafOfModules.pushforwardPushforwardAdj` gives
-`φ_* ⊣ ψ_*` on module sheaves. Its unit and counit respect the canonical tensor comparisons
-(`CategoryTheory.Adjunction.pushforwardPushforwardAdj_unit_app_tensor` and
-`CategoryTheory.Adjunction.pushforwardPushforwardAdj_counit_app_tensor`). The inverse of the
-tensor comparison for `φ_*` is then the mate of the comparison for `ψ_*`
-(`CategoryTheory.Adjunction.inv_pushforward_μ`).
+When both coefficient identities hold, {name}`SheafOfModules.pushforwardPushforwardAdj` gives
+$`\varphi_* \dashv \psi_*` on module sheaves. Its unit and counit respect the canonical tensor
+comparisons ({forward}`CategoryTheory.Adjunction.pushforwardPushforwardAdj_unit_app_tensor` and
+{forward}`CategoryTheory.Adjunction.pushforwardPushforwardAdj_counit_app_tensor`). The inverse of
+the tensor comparison for $`\varphi_*` is then the mate of the comparison for $`\psi_*`
+({forward}`CategoryTheory.Adjunction.inv_pushforward_μ`).
 
 ## References
 
-* G. M. Kelly, *Doctrinal adjunction*, Lecture Notes in Mathematics 420 (1974).
+* G. M. Kelly, _Doctrinal adjunction_, Lecture Notes in Mathematics 420 (1974).
 -/
 
 public section
@@ -73,8 +76,9 @@ variable (H₂ : haveI := Functor.isContinuous_comp F G J K J
         (Functor.sheafPushforwardContinuousNatTrans adj.unit _ _ _).app (ringCatSheaf S) =
       pushforwardIdHom (ringCatSheaf S))
 
-/-- The unit `M ⟶ ψ_* φ_* M` of the adjunction between pushforwards is compatible with the tensor
-maps of the two pushforwards. On sections both sides send `m ⊗ n` to its restriction. -/
+/-- The unit $`M \to \psi_* \varphi_* M` of the adjunction between pushforwards is compatible with
+the tensor maps of the two pushforwards. On sections both sides send $`m \otimes n` to its
+restriction. -/
 theorem pushforwardPushforwardAdj_unit_app_tensor
     (M N : SheafOfModules.{u} (ringCatSheaf R)) :
     (pushforwardPushforwardAdj adj φ ψ H₁ H₂).unit.app (M ⊗ N) =
@@ -100,8 +104,9 @@ theorem pushforwardPushforwardAdj_unit_app_tensor
   exact hφ.symm.trans (congrArg (((SheafOfModules.forget (ringCatSheaf S)).map
     (μ (pushforward φ) M N)).app (G.op.obj V)) hψ.symm)
 
-/-- The counit `φ_* ψ_* A ⟶ A` of the adjunction between pushforwards is compatible with the
-tensor maps of the two pushforwards. On sections both sides send `a ⊗ b` to its restriction. -/
+/-- The counit $`\varphi_* \psi_* A \to A` of the adjunction between pushforwards is compatible with
+the tensor maps of the two pushforwards. On sections both sides send $`a \otimes b` to its
+restriction. -/
 theorem pushforwardPushforwardAdj_counit_app_tensor
     (A B : SheafOfModules.{u} (ringCatSheaf S)) :
     μ (pushforward φ) ((pushforward ψ).obj A) ((pushforward ψ).obj B) ≫

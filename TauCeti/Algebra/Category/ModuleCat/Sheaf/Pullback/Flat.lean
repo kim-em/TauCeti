@@ -11,29 +11,33 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Stalk
 import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 import Mathlib.CategoryTheory.Abelian.Exact
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback along a flat morphism of ringed spaces is exact
 
-Let `(f, φ) : (Y, 𝒪_Y) → (X, 𝒪_X)` be a morphism of ringed spaces whose stalk maps
-`𝒪_{X,f(y)} → 𝒪_{Y,y}` are flat. Then pullback of sheaves of modules `f^*` preserves
-monomorphisms (`TauCeti.SheafOfModules.preservesMonomorphisms_pullback_of_flat`). Being a left
-adjoint, it also preserves finite colimits, so it preserves homology
-(`TauCeti.SheafOfModules.preservesHomology_pullback_of_flat`) and finite limits
-(`TauCeti.SheafOfModules.preservesFiniteLimits_pullback_of_flat`): `f^*` is exact. No hypothesis
-is made on the sheaves of modules; in particular they need not be quasi-coherent, which matters for
-injective resolutions.
+Let $`(f, \varphi) : (Y, \mathcal{O}_Y) \to (X, \mathcal{O}_X)` be a morphism of ringed spaces whose
+stalk maps $`\mathcal{O}_{X,f(y)} \to \mathcal{O}_{Y,y}` are flat. Then pullback of sheaves of
+modules $`f^*` preserves monomorphisms
+({forward}`TauCeti.SheafOfModules.preservesMonomorphisms_pullback_of_flat`). Being a left adjoint,
+it also preserves finite colimits, so it preserves homology
+({forward}`TauCeti.SheafOfModules.preservesHomology_pullback_of_flat`) and finite limits
+({forward}`TauCeti.SheafOfModules.preservesFiniteLimits_pullback_of_flat`): $`f^*` is exact. No
+hypothesis is made on the sheaves of modules; in particular they need not be quasi-coherent, which
+matters for injective resolutions.
 
 Injectivity of a morphism of sheaves of modules can be checked on stalks
-(`SheafOfModules.mono_iff_forall_injective_stalkMapCommRing`), and the stalk of `f^* G` at `y` is
-`𝒪_{Y,y} ⊗_{𝒪_{X,f(y)}} G_{f(y)}`, naturally in `G`
-(`TauCeti.SheafOfModules.pullbackStalkEquiv_naturality`). So the stalk map of `f^* g` at `y` is the
-base change of the stalk map of `g` at `f y` along a flat ring map, which is injective when that of
-`g` is.
+({name}`SheafOfModules.mono_iff_forall_injective_stalkMapCommRing`), and the stalk of $`f^* G` at
+$`y` is $`\mathcal{O}_{Y,y} \otimes_{\mathcal{O}_{X,f(y)}} G_{f(y)}`, naturally in $`G`
+({name}`TauCeti.SheafOfModules.pullbackStalkEquiv_naturality`). So the stalk map of $`f^* g` at $`y`
+is the base change of the stalk map of $`g` at $`f(y)` along a flat ring map, which is injective
+when that of $`g` is.
 
 ## References
 
-* The Stacks Project, *Sheaves of Modules*, the section on flat morphisms of ringed spaces.
+* The Stacks Project, _Sheaves of Modules_, the section on flat morphisms of ringed spaces.
 -/
 
 public section
@@ -55,9 +59,9 @@ variable {X Y : TopCat.{u}} {𝒪X : Sheaf (Opens.grothendieckTopology X) CommRi
   (φ : ringCatSheaf 𝒪X ⟶
     ((Opens.map f).sheafPushforwardContinuous RingCat.{u} _ _).obj (ringCatSheaf 𝒪Y))
 
-/-- **Flat pullback preserves monomorphisms.** If every stalk map `𝒪_{X,f(y)} → 𝒪_{Y,y}` of a
-morphism of ringed spaces `(f, φ)` is flat, then pullback of sheaves of modules along `(f, φ)`
-preserves monomorphisms. -/
+/-- *Flat pullback preserves monomorphisms.* If every stalk map
+$`\mathcal{O}_{X,f(y)} \to \mathcal{O}_{Y,y}` of a morphism of ringed spaces $`(f, \varphi)` is
+flat, then pullback of sheaves of modules along $`(f, \varphi)` preserves monomorphisms. -/
 theorem preservesMonomorphisms_pullback_of_flat (hφ : ∀ y, (ringStalkMap φ y).hom.Flat) :
     (pullback φ).PreservesMonomorphisms where
   preserves {G G'} g hg := by
@@ -83,16 +87,17 @@ theorem preservesMonomorphisms_pullback_of_flat (hφ : ∀ y, (ringStalkMap φ y
     rw [h]
     exact (LinearEquiv.injective _).comp (hbc.comp (LinearEquiv.injective _))
 
-/-- **Flat pullback is exact.** If every stalk map `𝒪_{X,f(y)} → 𝒪_{Y,y}` of a morphism of
-ringed spaces `(f, φ)` is flat, then pullback of sheaves of modules along `(f, φ)` preserves
-homology. -/
+/-- *Flat pullback is exact.* If every stalk map $`\mathcal{O}_{X,f(y)} \to \mathcal{O}_{Y,y}` of a
+morphism of ringed spaces $`(f, \varphi)` is flat, then pullback of sheaves of modules along
+$`(f, \varphi)` preserves homology. -/
 theorem preservesHomology_pullback_of_flat (hφ : ∀ y, (ringStalkMap φ y).hom.Flat) :
     (pullback φ).PreservesHomology :=
   have := preservesMonomorphisms_pullback_of_flat φ hφ
   Functor.preservesHomology_of_preservesMonos_and_cokernels _
 
-/-- If every stalk map `𝒪_{X,f(y)} → 𝒪_{Y,y}` of a morphism of ringed spaces `(f, φ)` is flat,
-then pullback of sheaves of modules along `(f, φ)` preserves finite limits. -/
+/-- If every stalk map $`\mathcal{O}_{X,f(y)} \to \mathcal{O}_{Y,y}` of a morphism of ringed spaces
+$`(f, \varphi)` is flat, then pullback of sheaves of modules along $`(f, \varphi)` preserves finite
+limits. -/
 theorem preservesFiniteLimits_pullback_of_flat (hφ : ∀ y, (ringStalkMap φ y).hom.Flat) :
     PreservesFiniteLimits (pullback φ) :=
   have := preservesHomology_pullback_of_flat φ hφ

@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.InternalHom
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal Hom and restriction of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site. Restriction of sheaves of `R`-modules
+Let $`R` be a sheaf of commutative rings on a small site. Restriction of sheaves of $`R`-modules
 to a slice site is strong monoidal. It therefore has a
 canonical comparison from the restriction of an internal Hom to the internal Hom of the
 restrictions. The comparison is natural in both arguments, and its defining equation says
@@ -20,17 +23,17 @@ that evaluation after restriction agrees with the restriction of evaluation.
 The named comparison packages the slice site's monoidal and closed instances, which must
 otherwise be supplied locally when applying the generic comparison.
 
-The comparison is an isomorphism for every sheaf of modules `M`
-(`SheafOfModules.isIso_overIhomComparison`), with no finiteness condition on `M`: restriction
-commutes with internal Hom. The internal Hom of sheaves of modules is obtained from that of
-presheaves of modules by Day reflection, so forgetting the sheaf condition carries the comparison
+The comparison is an isomorphism for every sheaf of modules $`M`
+({forward}`SheafOfModules.isIso_overIhomComparison`), with no finiteness condition on $`M`:
+restriction commutes with internal Hom. The internal Hom of sheaves of modules is obtained from that
+of presheaves of modules by Day reflection, so forgetting the sheaf condition carries the comparison
 for sheaves to the comparison for restriction of presheaves
-(`TauCeti.PresheafOfModules.isIso_ihomComparison_pushforward₀_overForget`), up to the
+({name}`TauCeti.PresheafOfModules.isIso_ihomComparison_pushforward₀_overForget`), up to the
 invertible comparisons of the forgetful functors. This uses that restriction commutes with
 forgetting the sheaf condition as a lax monoidal functor
-(`SheafOfModules.overFunctor_comp_forget_μ`). `SheafOfModules.overIhomIso` and
-`SheafOfModules.overDualIso` package the resulting restriction formulas for internal Hom and for
-the dual.
+({name}`SheafOfModules.overFunctor_comp_forget_μ`). {forward}`SheafOfModules.overIhomIso` and
+{forward}`SheafOfModules.overDualIso` package the resulting restriction formulas for internal Hom
+and for the dual.
 -/
 
 public section
@@ -61,9 +64,9 @@ local instance : MonoidalClosed
 
 variable (M N : SheafOfModules.{u} (ringCatSheaf R))
 
-/-- The canonical internal Hom comparison for restriction to the slice over `X`.
-Its component at `N` maps the restriction of `𝓗om(M,N)` to
-`𝓗om(M|_X,N|_X)`. -/
+/-- The canonical internal Hom comparison for restriction to the slice over {lean}`X`.
+Its component at $`N` maps the restriction of $`\mathcal{H}om(M,N)` to
+$`\mathcal{H}om(M|_X,N|_X)`. -/
 def overIhomComparison :
     TwoSquare (ihom M) (overFunctor (ringCatSheaf R) X)
       (overFunctor (ringCatSheaf R) X)
@@ -186,7 +189,8 @@ private theorem isIso_map_overIhomComparison_app :
     (((targetForget).ihomComparison (M.over X)).app (N.over X))
 
 /-- Restriction to a slice commutes with internal Hom: the canonical comparison
-`𝓗om(M, N)|_X ⟶ 𝓗om(M|_X, N|_X)` is an isomorphism for every sheaf of modules `M`. -/
+$`\mathcal{H}om(M, N)|_X \longrightarrow \mathcal{H}om(M|_X, N|_X)` is an isomorphism for every
+sheaf of modules {lean}`M`. -/
 instance isIso_overIhomComparison :
     IsIso (M.overIhomComparison R X) := by
   rw [NatTrans.isIso_iff_isIso_app]
@@ -196,7 +200,7 @@ instance isIso_overIhomComparison :
 
 end Forget
 
-/-- The restriction formula for internal Hom out of `M`. -/
+/-- The restriction formula for internal Hom out of {lean}`M`. -/
 def overIhomIso :
     ihom M ⋙ overFunctor (ringCatSheaf R) X ≅
       overFunctor (ringCatSheaf R) X ⋙ ihom (M.over X) :=
@@ -209,8 +213,8 @@ theorem overIhomIso_hom_app :
     (M.overIhomIso R X).hom.app N = (M.overIhomComparison R X).app N := by
   simp only [overIhomIso, asIso_hom]
 
-/-- The restriction formula for the internal-Hom dual of `M`. The target is the internal Hom into
-the tensor unit on the slice site. -/
+/-- The restriction formula for the internal-Hom dual of {lean}`M`. The target is the internal Hom
+into the tensor unit on the slice site. -/
 def overDualIso :
     ((ihom M).obj (unit (ringCatSheaf R))).over X ≅
       (ihom (M.over X)).obj (unit ((ringCatSheaf R).over X)) :=

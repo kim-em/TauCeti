@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Category.ModuleCat.Smooth.Basic
 public import Mathlib.Data.Fintype.Order
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite-sum presentations by smooth cyclic quotients
 
-For a downward directed family of left ideals `J i`, finitely many vectors in a smooth
+For a downward directed family of left ideals $`J_i`, finitely many vectors in a smooth
 module have a common annihilating ideal. If those vectors generate the module, their orbit
-maps descend to a surjection from a finite sum of copies of `A ⧸ J i`.
+maps descend to a surjection from a finite sum of copies of $`A / J i`.
 
 Here finite sums are represented by finite products of modules. These are module quotients:
 the left ideals need not be two-sided, and no quotient ring structure is used. The common
@@ -25,7 +27,7 @@ compatible actions on the cyclic quotients have been constructed.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for the use of
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for the use of
   congruence-induced presentations in integration of finitely generated smooth modules.
 -/
 
@@ -51,8 +53,8 @@ theorem exists_forall_smul_eq_zero_of_smoothModules
   exact ⟨i₀, fun k a ha ↦ hi k a (hi₀ k ha)⟩
 
 /-- A finite generating family in a smooth module gives a surjection from copies of one
-cyclic quotient. The map sends the class of `1` in the `k`-th summand to the specified
-`k`-th generator. -/
+cyclic quotient. The map sends the class of $`1` in the $`k`-th summand to the specified
+$`k`-th generator. -/
 theorem exists_surjective_pi_quotient_of_smoothModules_of_span_eq_top
     (hJ : Directed (· ≥ ·) J) {M : ModuleCat A} (hM : smoothModules J M)
     {κ : Type*} [Finite κ] [DecidableEq κ] (v : κ → M) (hv : Submodule.span A (Set.range v) = ⊤) :
@@ -78,7 +80,7 @@ theorem exists_surjective_pi_quotient_of_smoothModules_of_span_eq_top
   exact Submodule.span_le.mpr (Set.range_subset_iff.mpr fun k ↦ ⟨_, hf k⟩)
 
 /-- Every finitely generated smooth module is a quotient of a finite sum of copies of
-one cyclic quotient `A ⧸ J i`. The indexing number may be zero. -/
+one cyclic quotient $`A / J i`. The indexing number may be zero. -/
 theorem exists_surjective_pi_quotient_of_smoothModules
     (hJ : Directed (· ≥ ·) J) {M : ModuleCat A} [Module.Finite A M]
     (hM : smoothModules J M) :

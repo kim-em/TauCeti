@@ -8,21 +8,25 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Subobject
 public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic
 public import TauCeti.CategoryTheory.Functor.MittagLefflerTower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two Mittag–Leffler conditions on a tower of modules agree
 
-A tower of modules `F : ℕᵒᵖ ⥤ ModuleCat R` has two Mittag–Leffler conditions:
-`TauCeti.ModuleTower.IsMittagLeffler`, Mathlib's eventual-range condition on the underlying tower
-of types, and `CategoryTheory.Functor.IsMittagLefflerTower`, the condition on the image
-subobjects of the composite transitions, which makes sense in any category with images. We show
-that they agree, because under the order isomorphism `ModuleCat.subobjectModule` between
-subobjects and submodules the image subobject of a linear map is its range
-(`ModuleCat.subobjectModule_imageSubobject`).
+A tower of modules $`F \colon \mathbb{N}^{\mathrm{op}} \rightsquigarrow \operatorname{ModuleCat}(R)`
+has two Mittag–Leffler conditions: {name}`TauCeti.ModuleTower.IsMittagLeffler`, Mathlib's
+eventual-range condition on the underlying tower of types, and
+{name}`CategoryTheory.Functor.IsMittagLefflerTower`, the condition on the image subobjects of the
+composite transitions, which makes sense in any category with images. We show that they agree,
+because under the order isomorphism {name}`ModuleCat.subobjectModule` between subobjects and
+submodules the image subobject of a linear map is its range
+({name}`ModuleCat.subobjectModule_imageSubobject`).
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.isMittagLeffler_iff_isMittagLefflerTower`: the two Mittag–Leffler
+* {forward}`TauCeti.ModuleTower.isMittagLeffler_iff_isMittagLefflerTower`: the two Mittag–Leffler
   conditions on a tower of modules agree.
 
 ## References
@@ -42,7 +46,7 @@ namespace ModuleTower
 
 variable {R : Type u} [Ring R] (F : ModuleTower.{v} R)
 
-/-- **The two Mittag–Leffler conditions on a tower of modules agree**: Mathlib's eventual-range
+/-- *The two Mittag–Leffler conditions on a tower of modules agree*: Mathlib's eventual-range
 condition on the underlying tower of types holds exactly when the image subobjects of the
 composite transitions into each term stabilise. -/
 theorem isMittagLeffler_iff_isMittagLefflerTower :

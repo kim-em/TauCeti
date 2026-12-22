@@ -8,18 +8,22 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Basic
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+set_option doc.verso true
+
 /-!
 # Symmetric powers and restriction of scalars
 
-Let `f : S →+* R` be a morphism of commutative rings and `M` an `R`-module. Restriction of
-scalars has a natural symmetric-power comparison `Symⁿ_S M ⟶ Symⁿ_R M`, sending a product
-`m₁ ⋯ mₙ` of elements of `M` over `S` to the same product over `R`. It is the restriction to
-degree-`n` parts of the ring homomorphism of symmetric algebras `SymmetricAlgebra.mapₛₗ` induced
-by the identity of `M`, viewed as an `f`-semilinear map. It is an isomorphism when `f` is
-bijective, although this need not hold for a general ring map. This
-supplies the sectionwise maps for symmetric powers of pushforwards of module presheaves, in the
-same way as `TauCeti.ModuleCat.restrictScalarsExteriorPowerComparison` does for exterior powers.
-In degree zero it is `f` itself, read through the identifications `Sym⁰ ≅` the coefficient ring.
+Let $`f` from $`S` to $`R` be a morphism of commutative rings and $`M` an $`R`-module. Restriction
+of scalars has a natural symmetric-power comparison
+$`\operatorname{Sym}^n_S M \longrightarrow \operatorname{Sym}^n_R M`, sending a product
+$`m_1 \cdots m_n` of elements of $`M` over $`S` to the same product over $`R`. It is the restriction
+to degree-$`n` parts of the ring homomorphism of symmetric algebras {name}`SymmetricAlgebra.mapₛₗ`
+induced by the identity of $`M`, viewed as an $`f`-semilinear map. It is an isomorphism when $`f` is
+bijective, although this need not hold for a general ring map. This supplies the sectionwise maps
+for symmetric powers of pushforwards of module presheaves, in the same way as
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars")}`TauCeti.ModuleCat.restrictScalarsExteriorPowerComparison`
+does for exterior powers. In degree zero it is $`f` itself, read through the identifications
+$`\operatorname{Sym}^0 \cong` the coefficient ring.
 -/
 
 public section
@@ -78,8 +82,9 @@ def restrictScalarsSymmetricPowerComparison (n : ℕ) :
               (ModuleCat.symmetricPower.coe_map_apply φ n _).symm)))
 
 /-- The restriction-of-scalars comparison is computed in the symmetric algebra by the ring
-homomorphism induced by the identity of `M`, viewed as an `f`-semilinear map; it sends the
-generator of `m` over `S` to the generator of `m` over `R` (`SymmetricAlgebra.mapₛₗ_ι`). -/
+homomorphism induced by the identity of {lean}`M`, viewed as an {lean}`f`-semilinear map; it sends
+the generator of $`m` over {lean}`S` to the generator of $`m` over {lean}`R`
+({name}`SymmetricAlgebra.mapₛₗ_ι`). -/
 -- Explicit objects keep the coercion to a function in simp normal form.
 @[simp]
 theorem coe_restrictScalarsSymmetricPowerComparison_app_apply (n : ℕ)
@@ -136,8 +141,9 @@ section DegreeZero
 
 variable {S R : Type u} [CommRing S] [CommRing R] (f : S →+* R)
 
-/-- In degree zero the restriction-of-scalars comparison is the ring map `f`, read through the
-identifications `Sym⁰ ≅ S` and `Sym⁰ ≅ R` of `ModuleCat.symmetricPower.iso₀`. -/
+/-- In degree zero the restriction-of-scalars comparison is the ring map {lean}`f`, read through the
+identifications $`\operatorname{Sym}^0 \cong S` and $`\operatorname{Sym}^0 \cong R` of
+{name}`ModuleCat.symmetricPower.iso₀`. -/
 theorem iso₀_hom_restrictScalarsSymmetricPowerComparison_app_apply (M : ModuleCat.{u} R)
     (x : ((ModuleCat.restrictScalars f).obj M).symmetricPower 0) :
     (ModuleCat.symmetricPower.iso₀ M).hom

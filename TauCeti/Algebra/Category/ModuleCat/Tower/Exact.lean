@@ -9,52 +9,60 @@ public import Mathlib.Algebra.Module.SnakeLemma
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import TauCeti.Algebra.Exact.Pi
 import TauCeti.Algebra.Exact.Ladder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The six-term sequence of `lim` and `lim¹`
+# The six-term sequence of $`\lim` and $`\lim^1`
 
-Let `0 → A → B → C → 0` be a sequence of towers of `R`-modules, given by morphisms of towers
-`f : A ⟶ B` and `g : B ⟶ C` which are exact at every level, with `fₙ` injective and `gₙ`
-surjective. Then the products of the terms form a short exact sequence commuting with the shift
-maps, and the snake lemma gives an exact sequence
+Let $`0 \to A \to B \to C \to 0` be a sequence of towers of $`R`-modules, given by morphisms of
+towers $`f : A \longrightarrow B` and $`g : B \longrightarrow C` which are exact at every level,
+with $`f_n` injective and $`g_n` surjective. Then the products of the terms form a short exact
+sequence commuting with the shift maps, and the snake lemma gives an exact sequence
 
-```text
+```
 0 → lim A → lim B → lim C → lim¹ A → lim¹ B → lim¹ C → 0.
 ```
 
-This file constructs the connecting map `ModuleTower.connecting : lim C → lim¹ A`, characterizes
-it by `ModuleTower.connecting_apply` (lift a compatible family `c` to a family `b` of `B`; its
-shift comes from a family `a` of `A`, and the connecting map sends `c` to the class of `a`),
-proves exactness at each of the six terms and the naturality of the connecting map in morphisms
-of short exact sequences of towers. Each exactness statement only assumes the levelwise
-injectivity, exactness and surjectivity it uses. As a consequence, `lim B → lim C` is surjective
-whenever `lim¹ A` vanishes, for instance when the transitions of `A` are surjective
-(`ModuleTower.subsingleton_limOne_of_surjective`), and `lim¹ B` vanishes whenever `lim¹ A` and
-`lim¹ C` do.
+This file constructs the connecting map {forward}`TauCeti.ModuleTower.connecting` from
+$`\lim C` to $`\lim^1 A`, characterizes it by
+{forward (full := TauCeti.ModuleTower.connecting_apply)}`ModuleTower.connecting_apply` (lift a
+compatible family $`c` to a family $`b` of $`B`; its shift comes from a family $`a` of $`A`, and the
+connecting map sends $`c` to the class of $`a`), proves exactness at each of the six terms and the
+naturality of the connecting map in morphisms of short exact sequences of towers. Each exactness
+statement only assumes the levelwise injectivity, exactness and surjectivity it uses. As a
+consequence, $`\lim B \to \lim C` is surjective whenever $`\lim^1 A` vanishes, for instance when the
+transitions of $`A` are surjective
+({name (full := TauCeti.ModuleTower.subsingleton_limOne_of_surjective)}`ModuleTower.subsingleton_limOne_of_surjective`),
+and $`\lim^1 B` vanishes whenever $`\lim^1 A` and $`\lim^1 C` do.
 
 This six-term sequence is the input to Milnor sequences for towers of complexes and to the long
 exact sequences of derived limits of towers.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.connecting`: the connecting map `lim C → lim¹ A`.
-* `TauCeti.ModuleTower.exact_limMap`, `TauCeti.ModuleTower.exact_limMap_connecting`,
-  `TauCeti.ModuleTower.exact_connecting_limOneMap`, `TauCeti.ModuleTower.exact_limOneMap`:
-  exactness of the six-term sequence; exactness at the two ends is
-  `TauCeti.ModuleTower.limMap_injective` and `TauCeti.ModuleTower.limOneMap_surjective`.
-* `TauCeti.ModuleTower.connecting_naturality`: naturality of the connecting map.
-* `TauCeti.ModuleTower.exact_lim_subtype_shift`: `lim A ↪ ∏ₙ Aₙ → ∏ₙ Aₙ` is exact, the input to
-  the short exact sequence of a tower of complexes.
-* `TauCeti.ModuleTower.limMap_surjective_of_subsingleton_limOne`: `lim B → lim C` is surjective
-  when `lim¹ A = 0`.
-* `TauCeti.ModuleTower.subsingleton_limOne_of_exact`: `lim¹ B = 0` when `lim¹ A = 0` and
-  `lim¹ C = 0`.
+* {forward}`TauCeti.ModuleTower.connecting`: the connecting map $`\lim C \to \lim^1 A`.
+* {forward}`TauCeti.ModuleTower.exact_limMap`,
+  {forward}`TauCeti.ModuleTower.exact_limMap_connecting`,
+  {forward}`TauCeti.ModuleTower.exact_connecting_limOneMap`,
+  {forward}`TauCeti.ModuleTower.exact_limOneMap`: exactness of the six-term sequence; exactness at
+  the two ends is {name}`TauCeti.ModuleTower.limMap_injective` and
+  {name}`TauCeti.ModuleTower.limOneMap_surjective`.
+* {forward}`TauCeti.ModuleTower.connecting_naturality`: naturality of the connecting map.
+* {forward}`TauCeti.ModuleTower.exact_lim_subtype_shift`:
+  $`\lim A \hookrightarrow \prod_n A_n \to \prod_n A_n` is exact, the input to the short exact
+  sequence of a tower of complexes.
+* {forward}`TauCeti.ModuleTower.limMap_surjective_of_subsingleton_limOne`: $`\lim B \to \lim C` is
+  surjective when $`\lim^1 A = 0`.
+* {forward}`TauCeti.ModuleTower.subsingleton_limOne_of_exact`: $`\lim^1 B = 0` when $`\lim^1 A = 0`
+  and $`\lim^1 C = 0`.
 
 ## References
 
 * [Stacks: More on Algebra, Lemma 15.88.1, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
 * [Stacks: Algebra, Lemma 10.86.4, Tag 0598](https://stacks.math.columbia.edu/tag/0598)
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 -/
 
 public section
@@ -85,7 +93,8 @@ theorem comp_eq_zero_of_exact (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g
   ext n : 2
   exact ModuleCat.hom_ext (hfg (unop n)).linearMap_comp_eq_zero
 
-/-- Every compatible family `c` of `C` lifts to a family `b` of `B` whose shift comes from `A`. -/
+/-- Every compatible family {lean}`c` of $`C` lifts to a family $`b` of $`B` whose shift comes from
+$`A`. -/
 private theorem exists_lift (f : F ⟶ G) (g : G ⟶ H)
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
     (hg : ∀ n, Function.Surjective (g.app (op n)).hom) (c : H.lim) :
@@ -99,7 +108,8 @@ end Product
 
 section Lim
 
-/-- Exactness of `lim A → lim B → lim C` for a levelwise exact sequence `0 → A → B → C`. -/
+/-- Exactness of $`\lim A \to \lim B \to \lim C` for a levelwise exact sequence
+$`0 \to A \to B \to C`. -/
 theorem exact_limMap (hf : ∀ n, Function.Injective (f.app (op n)).hom)
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom) :
     Function.Exact (limMap f) (limMap g) := by
@@ -116,8 +126,8 @@ theorem exact_limMap (hf : ∀ n, Function.Injective (f.app (op n)).hom)
     exact LinearMap.mem_ker.1 (G.lim_eq_ker ▸ y.property)
   exact ⟨⟨x, hxlim⟩, Subtype.ext <| (coe_limMap_apply f _).trans hx⟩
 
-/-- If `lim¹ A` vanishes in a levelwise exact sequence `A → B → C`, every compatible
-family in `C` that lifts to a family in `B` also lifts to a compatible family in `B`. -/
+/-- If $`\lim^1 A` vanishes in a levelwise exact sequence $`A \to B \to C`, every compatible
+family in $`C` that lifts to a family in $`B` also lifts to a compatible family in $`B`. -/
 theorem mem_range_limMap_of_subsingleton_limOne
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
     [Subsingleton F.limOne] (z : H.lim) (y : G.Product) (hy : productMap g y = z) :
@@ -134,8 +144,8 @@ theorem mem_range_limMap_of_subsingleton_limOne
   refine ⟨⟨y + productMap f w, by rwa [lim_eq_ker, LinearMap.mem_ker]⟩, Subtype.ext ?_⟩
   simpa [hy] using hgw
 
-/-- If `lim¹ A` vanishes, then for a levelwise exact sequence `A → B → C → 0` the map
-`lim B → lim C` is surjective. -/
+/-- If $`\lim^1 A` vanishes, then for a levelwise exact sequence $`A \to B \to C \to 0` the map
+$`\lim B \to \lim C` is surjective. -/
 theorem limMap_surjective_of_subsingleton_limOne
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
     (hg : ∀ n, Function.Surjective (g.app (op n)).hom) [Subsingleton F.limOne] :
@@ -144,8 +154,8 @@ theorem limMap_surjective_of_subsingleton_limOne
   obtain ⟨y, hy⟩ := productMap_surjective hg (z : H.Product)
   exact mem_range_limMap_of_subsingleton_limOne hfg z y hy
 
-/-- If `lim¹ K` vanishes, a levelwise exact sequence `K → F → G → H` remains exact
-at `lim G`. No levelwise injectivity or surjectivity assumptions are needed. -/
+/-- If $`\lim^1 K` vanishes, a levelwise exact sequence $`K \to F \to G \to H` remains exact
+at {lean}`lim G`. No levelwise injectivity or surjectivity assumptions are needed. -/
 theorem exact_limMap_of_subsingleton_limOne {K : ModuleTower.{v} R} {i : K ⟶ F}
     (hif : ∀ n, Function.Exact (i.app (op n)).hom (f.app (op n)).hom)
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
@@ -157,8 +167,8 @@ theorem exact_limMap_of_subsingleton_limOne {K : ModuleTower.{v} R} {i : K ⟶ F
     (by rw [← coe_limMap_apply, hy, Submodule.coe_zero])
   exact mem_range_limMap_of_subsingleton_limOne hif y x hx
 
-/-- In a levelwise exact sequence `K → F → G → H`, vanishing of `lim¹ K` and `lim H`
-makes `lim F → lim G` surjective. -/
+/-- In a levelwise exact sequence $`K \to F \to G \to H`, vanishing of $`\lim^1 K` and {lean}`lim H`
+makes {lean}`lim F → lim G` surjective. -/
 theorem limMap_surjective_of_exact_of_subsingleton {K : ModuleTower.{v} R} {i : K ⟶ F}
     (hif : ∀ n, Function.Exact (i.app (op n)).hom (f.app (op n)).hom)
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
@@ -166,9 +176,10 @@ theorem limMap_surjective_of_exact_of_subsingleton {K : ModuleTower.{v} R} {i : 
   intro y
   exact (exact_limMap_of_subsingleton_limOne hif hfg y).mp (Subsingleton.elim _ _)
 
-/-- In a levelwise exact sequence `K → F → G`, let `x` be a compatible family of `F` killed by
-`lim F → lim G`. Then for `n ≤ m`, the `n`-th component of `x` is the image in `Fₙ` of the
-transition `Kₘ → Kₙ` applied to some element of `Kₘ`. -/
+/-- In a levelwise exact sequence $`K \to F \to G`, let {lean}`x` be a compatible family of
+{lean}`F` killed by {lean}`lim F → lim G`. Then for $`n \le m`, the {lean}`n`-th component of
+{lean}`x` is the image in $`F_n` of the transition $`K_m \to K_n` applied to some element of $`K_m`.
+-/
 theorem exists_app_transitionOfLE_eq_of_limMap_eq_zero {K : ModuleTower.{v} R} {i : K ⟶ F}
     (hif : ∀ n, Function.Exact (i.app (op n)).hom (f.app (op n)).hom) {x : F.lim}
     (hx : limMap f x = 0) {n m : ℕ} (h : n ≤ m) :
@@ -182,7 +193,8 @@ end Lim
 
 section LimOne
 
-/-- Exactness of `lim¹ A → lim¹ B → lim¹ C` for a levelwise exact sequence `A → B → C → 0`. -/
+/-- Exactness of $`\lim^1 A \to \lim^1 B \to \lim^1 C` for a levelwise exact sequence
+$`A \to B \to C \to 0`. -/
 theorem exact_limOneMap (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
     (hg : ∀ n, Function.Surjective (g.app (op n)).hom) :
     Function.Exact (limOneMap f) (limOneMap g) := by
@@ -196,8 +208,8 @@ theorem exact_limOneMap (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (
   obtain ⟨w, rfl⟩ := productMap_surjective hg z
   exact ⟨G.shift w, LinearMap.mem_range_self _ w, (shift_natural_apply g w).symm⟩
 
-/-- **`lim¹` of an extension.** For a levelwise exact sequence `A → B → C → 0` of towers, if
-`lim¹ A` and `lim¹ C` vanish then so does `lim¹ B`. -/
+/-- *$`\lim^1` of an extension.* For a levelwise exact sequence $`A \to B \to C \to 0` of towers, if
+$`\lim^1 A` and $`\lim^1 C` vanish then so does $`\lim^1 B`. -/
 theorem subsingleton_limOne_of_exact
     (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
     (hg : ∀ n, Function.Surjective (g.app (op n)).hom) [Subsingleton F.limOne]
@@ -210,13 +222,15 @@ end LimOne
 
 section Connecting
 
-/-- `lim A ↪ ∏ₙ Aₙ → ∏ₙ Aₙ` is exact: `lim A` is the kernel of the shift. -/
+/-- $`\lim A \hookrightarrow \prod_n A_n \to \prod_n A_n` is exact: $`\lim A` is the kernel of the
+shift. -/
 theorem exact_lim_subtype_shift (F : ModuleTower.{v} R) :
     Function.Exact F.lim.subtype F.shift := by
   rw [lim_eq_ker]
   exact LinearMap.exact_subtype_ker_map F.shift
 
-/-- The shift naturality square of a morphism of towers, over `ℤ` as the snake lemma uses it. -/
+/-- The shift naturality square of a morphism of towers, over $`\mathbb{Z}` as the snake lemma uses
+it. -/
 private theorem shift_natural_int (f : F ⟶ G) :
     ((productMap f).restrictScalars ℤ).comp (F.shift.restrictScalars ℤ) =
       (G.shift.restrictScalars ℤ).comp ((productMap f).restrictScalars ℤ) :=
@@ -227,9 +241,10 @@ variable (hf : ∀ n, Function.Injective (f.app (op n)).hom)
   (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
   (hg : ∀ n, Function.Surjective (g.app (op n)).hom)
 
-/-- The connecting map `lim C → lim¹ A` as a `ℤ`-linear map: the snake lemma for the shift maps
-on the short exact sequence of products `0 → ∏ₙ Aₙ → ∏ₙ Bₙ → ∏ₙ Cₙ → 0`, applied over `ℤ`.
-The `R`-linear version is `connecting`. -/
+/-- The connecting map $`\lim C \to \lim^1 A` as a $`\mathbb{Z}`-linear map: the snake lemma for the
+shift maps on the short exact sequence of products
+$`0 \to \prod_n A_n \to \prod_n B_n \to \prod_n C_n \to 0`, applied over $`\mathbb{Z}`. The
+{lean}`R`-linear version is {forward}`connecting`. -/
 private def connectingAux : H.lim →ₗ[ℤ] F.limOne :=
   SnakeLemma.δ' (F.shift.restrictScalars ℤ) (G.shift.restrictScalars ℤ)
     (H.shift.restrictScalars ℤ) ((productMap f).restrictScalars ℤ)
@@ -239,15 +254,16 @@ private def connectingAux : H.lim →ₗ[ℤ] F.limOne :=
     (exact_lim_subtype_shift H) ((LinearMap.range F.shift).mkQ.restrictScalars ℤ)
     (LinearMap.exact_map_mkQ_range F.shift) (productMap_surjective hg) (productMap_injective hf)
 
-/-- The snake-lemma characterization of `connectingAux`. -/
+/-- The snake-lemma characterization of {name}`connectingAux`. -/
 private theorem connectingAux_apply (c : H.lim) (b : G.Product) (hb : productMap g b = c)
     (a : F.Product) (ha : productMap f a = G.shift b) :
     connectingAux f g hf hfg hg c = Submodule.Quotient.mk a :=
   SnakeLemma.δ'_eq (x := c) (y := b) (hy := hb) (z := a) (hz := ha) ..
 
-/-- The connecting map `lim C → lim¹ A` of the six-term sequence of a levelwise short exact
-sequence of towers `0 → A → B → C → 0`. It sends a compatible family `c` to the class of any
-family `a` of `A` with `f(a) = δ(b)` for some lift `b` of `c`; see `connecting_apply`. -/
+/-- The connecting map $`\lim C \to \lim^1 A` of the six-term sequence of a levelwise short exact
+sequence of towers $`0 \to A \to B \to C \to 0`. It sends a compatible family $`c` to the class of
+any family $`a` of $`A` with $`f(a) = \delta(b)` for some lift $`b` of $`c`; see
+{forward}`connecting_apply`. -/
 def connecting : H.lim →ₗ[R] F.limOne where
   toFun := connectingAux f g hf hfg hg
   map_add' := map_add _
@@ -258,18 +274,20 @@ def connecting : H.lim →ₗ[R] F.limOne where
         (r • a) (by rw [map_smul, map_smul, ha]),
       RingHom.id_apply, Submodule.Quotient.mk_smul]
 
-/-- **The connecting map of the six-term sequence.** If `b` lifts the compatible family `c` of
-`C` and `f(a) = δ(b)`, then `c` is sent to the class of `a` in `lim¹ A`. -/
+/-- *The connecting map of the six-term sequence.* If {lean}`b` lifts the compatible family
+{lean}`c` of $`C` and $`f(a) = \delta(b)`, then {lean}`c` is sent to the class of {lean}`a` in
+$`\lim^1 A`. -/
 theorem connecting_apply (c : H.lim) (b : G.Product) (hb : productMap g b = c) (a : F.Product)
     (ha : productMap f a = G.shift b) :
     connecting f g hf hfg hg c = Submodule.Quotient.mk a :=
   connectingAux_apply f g hf hfg hg c b hb a ha
 
-/-- The underlying function of `connecting` is that of the snake-lemma map `connectingAux`. -/
+/-- The underlying function of {name}`connecting` is that of the snake-lemma map
+{name}`connectingAux`. -/
 private theorem coe_connecting : ⇑(connecting f g hf hfg hg) = connectingAux f g hf hfg hg :=
   (rfl)
 
-/-- Exactness of `lim B → lim C → lim¹ A`. -/
+/-- Exactness of $`\lim B \to \lim C \to \lim^1 A`. -/
 theorem exact_limMap_connecting : Function.Exact (limMap g) (connecting f g hf hfg hg) := by
   rw [coe_connecting]
   exact SnakeLemma.exact_δ'_right (F.shift.restrictScalars ℤ) (G.shift.restrictScalars ℤ)
@@ -282,7 +300,7 @@ theorem exact_limMap_connecting : Function.Exact (limMap g) (connecting f g hf h
     (productMap_surjective hg) (productMap_injective hf) ((limMap g).restrictScalars ℤ)
     (LinearMap.ext fun x ↦ (coe_limMap_apply g x).symm) Subtype.val_injective
 
-/-- Exactness of `lim C → lim¹ A → lim¹ B`. -/
+/-- Exactness of $`\lim C \to \lim^1 A \to \lim^1 B`. -/
 theorem exact_connecting_limOneMap : Function.Exact (connecting f g hf hfg hg) (limOneMap f) := by
   rw [coe_connecting]
   have hcomm : ((limOneMap f).restrictScalars ℤ).comp
@@ -299,9 +317,10 @@ theorem exact_connecting_limOneMap : Function.Exact (connecting f g hf hfg hg) (
     (LinearMap.exact_map_mkQ_range G.shift) (productMap_surjective hg) (productMap_injective hf)
     ((limOneMap f).restrictScalars ℤ) hcomm (Submodule.Quotient.mk_surjective _)
 
-/-- **Naturality of the connecting map.** A morphism `(α, β, γ)` from the short exact sequence of
-towers `0 → A → B → C → 0` to `0 → A' → B' → C' → 0` gives a commutative square relating the two
-connecting maps `lim C → lim¹ A` and `lim C' → lim¹ A'`. -/
+/-- *Naturality of the connecting map.* A morphism $`(\alpha, \beta, \gamma)` from the short exact
+sequence of towers $`0 \to A \to B \to C \to 0` to $`0 \to A' \to B' \to C' \to 0` gives a
+commutative square relating the two connecting maps $`\lim C \to \lim^1 A` and
+$`\lim C' \to \lim^1 A'`. -/
 theorem connecting_naturality {F' G' H' : ModuleTower.{v} R} {f' : F' ⟶ G'} {g' : G' ⟶ H'}
     (hf' : ∀ n, Function.Injective (f'.app (op n)).hom)
     (hfg' : ∀ n, Function.Exact (f'.app (op n)).hom (g'.app (op n)).hom)

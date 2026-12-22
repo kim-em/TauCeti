@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the internal-Hom stalk comparison
@@ -14,7 +17,7 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
 For a sheaf of modules of finite type, a germ of a local morphism is determined by its action
 on the source stalk. Thus the canonical map from the stalk of the internal Hom to linear maps
 between stalks is injective. The target sheaf is arbitrary, and the ringed space need not be a
-scheme. The theorem `SheafOfModules.ihomStalkComparison_injective` applies in particular
+scheme. The theorem {forward}`SheafOfModules.ihomStalkComparison_injective` applies in particular
 to finitely presented source sheaves.
 
 Finite generation lets finitely many neighborhoods on which generator images agree be replaced

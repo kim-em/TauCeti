@@ -25,78 +25,86 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.Finiteness.Descent
 import TauCeti.Algebra.CentralSimple.Wedderburn
 import TauCeti.Algebra.Central.Quaternion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting fields of a central simple algebra
 
-A field extension `L / K` **splits** a `K`-algebra `A` when the scalar extension `L ⊗[K] A` is a
-full matrix algebra over `L`. This file defines that predicate, `TauCeti.Algebra.IsSplittingField`,
-gives it its basic API, and settles the two cases that need no additional field theory: a
-**separably closed** extension splits every finite-dimensional central simple algebra, and over a
-**finite** base field every central simple algebra is already split by the base field itself.
+A field extension $`L / K` *splits* a $`K`-algebra $`A` when the scalar extension $`L \otimes_{K} A`
+is a full matrix algebra over $`L`. This file defines that predicate,
+{forward}`TauCeti.Algebra.IsSplittingField`, gives it its basic API, and settles the two cases that
+need no additional field theory: a *separably closed* extension splits every finite-dimensional
+central simple algebra, and over a *finite* base field every central simple algebra is already split
+by the base field itself.
 
-The name is qualified because Mathlib's root-namespace `IsSplittingField` is the unrelated
-predicate that a field extension splits a *polynomial*.
+The name is qualified because Mathlib's root-namespace
+{forward (full := TauCeti.Algebra.IsSplittingField)}`IsSplittingField` is the unrelated predicate
+that a field extension splits a _polynomial_.
 
 ## The matrix size
 
-For any `K`-algebra `A` admitting a splitting, the matrix size is forced to be
-`TauCeti.Algebra.deg K A`. Scalar extension preserves dimension, and an `n × n` matrix algebra
-has dimension `n ^ 2`, so a splitting gives `Module.finrank K A = n ^ 2`. The characteristic
-property `TauCeti.Algebra.deg_eq_of_finrank_eq_sq` then identifies the degree with `n`.
-Neither centrality nor simplicity is needed for this identification.
+For any $`K`-algebra $`A` admitting a splitting, the matrix size is forced to be
+{name}`TauCeti.Algebra.deg` of $`K` and $`A`. Scalar extension preserves dimension, and an
+$`n \times n` matrix algebra has dimension $`n^2`, so a splitting gives
+$`\operatorname{finrank}_K(A) = n^2`. The characteristic property
+{name}`TauCeti.Algebra.deg_eq_of_finrank_eq_sq` then identifies the degree with $`n`. Neither
+centrality nor simplicity is needed for this identification.
 
-The dimension calculation `TauCeti.Algebra.finrank_eq_sq_of_algEquiv_matrix` lives in
-`TauCeti/Algebra/Matrix/BaseChange.lean` and also allows extension to a nontrivial commutative
-`K`-algebra that need not be a field.
+The dimension calculation {name}`TauCeti.Algebra.finrank_eq_sq_of_algEquiv_matrix` lives in
+{module}`TauCeti.Algebra.Matrix.BaseChange` and also allows extension to a nontrivial commutative
+$`K`-algebra that need not be a field.
 
 ## Main results
 
-* `TauCeti.Algebra.IsSplittingField`: the predicate itself, unfolded by
-  `TauCeti.Algebra.isSplittingField_iff`, with the transport
-  `TauCeti.Algebra.isSplittingField_congr` along a `K`-algebra isomorphism of `A` and the
-  observation `TauCeti.Algebra.isSplittingField_matrix` that a full matrix algebra over `K` is
-  split by every extension (by the base change `TauCeti.Algebra.matrixBaseChangeAlgEquiv` of
-  `TauCeti/Algebra/Matrix/BaseChange.lean`).
-* `TauCeti.Algebra.IsSplittingField.finiteDimensional`: an algebra admitting a splitting field
-  is finite-dimensional over its base field.
-* `TauCeti.Algebra.IsSplittingField.matrix`: a splitting field for `A` also splits every full
-  matrix algebra over `A`.
-* `TauCeti.Algebra.IsSplittingField.of_isScalarTower`: every further field extension of a
-  splitting field still splits `A`.
-* `TauCeti.Algebra.isSplittingField_self_iff`: `A` is split by its own base field exactly when it
-  *is* a matrix algebra over it. This is the statement that "split" means what it should.
-* `TauCeti.Algebra.finrank_eq_sq_of_algEquiv_matrix` and
-  `TauCeti.Algebra.IsSplittingField.nonempty_algEquiv_matrix_deg`: the dimension count and the
-  identification of the matrix size with the degree, for any algebra admitting a splitting.
-* `TauCeti.Algebra.IsSplittingField.deg_dvd_finrank`: the degree of a division algebra
+* {forward}`TauCeti.Algebra.IsSplittingField`: the predicate itself, unfolded by
+  {forward}`TauCeti.Algebra.isSplittingField_iff`, with the transport
+  {forward}`TauCeti.Algebra.isSplittingField_congr` along a $`K`-algebra isomorphism of $`A` and the
+  observation {forward}`TauCeti.Algebra.isSplittingField_matrix` that a full matrix algebra over
+  $`K` is split by every extension (by the base change
+  {name}`TauCeti.Algebra.matrixBaseChangeAlgEquiv` of {module}`TauCeti.Algebra.Matrix.BaseChange`).
+* {forward}`TauCeti.Algebra.IsSplittingField.finiteDimensional`: an algebra admitting a splitting
+  field is finite-dimensional over its base field.
+* {forward}`TauCeti.Algebra.IsSplittingField.matrix`: a splitting field for $`A` also splits every
+  full matrix algebra over $`A`.
+* {forward}`TauCeti.Algebra.IsSplittingField.of_isScalarTower`: every further field extension of a
+  splitting field still splits $`A`.
+* {forward}`TauCeti.Algebra.isSplittingField_self_iff`: $`A` is split by its own base field exactly
+  when it _is_ a matrix algebra over it. This is the statement that "split" means what it should.
+* {name}`TauCeti.Algebra.finrank_eq_sq_of_algEquiv_matrix` and
+  {forward}`TauCeti.Algebra.IsSplittingField.nonempty_algEquiv_matrix_deg`: the dimension count and
+  the identification of the matrix size with the degree, for any algebra admitting a splitting.
+* {forward}`TauCeti.Algebra.IsSplittingField.deg_dvd_finrank`: the degree of a division algebra
   divides the degree of every field splitting it.
-* `TauCeti.Algebra.isSplittingField_of_isSepClosed`: **a separably closed extension splits
-  every finite-dimensional central simple algebra**.
-* `TauCeti.Algebra.isSplittingField_self_of_finite`: **over a finite field every central simple
-  algebra is split by the base field**, so there is nothing to split.
+* {forward}`TauCeti.Algebra.isSplittingField_of_isSepClosed`: *a separably closed extension splits
+  every finite-dimensional central simple algebra*.
+* {forward}`TauCeti.Algebra.isSplittingField_self_of_finite`: *over a finite field every central
+  simple algebra is split by the base field*, so there is nothing to split.
 
 ## Implementation notes
 
-`TauCeti.Algebra.IsSplittingField` is stated with `L ⊗[K] A`, the base field on the *left*, because
-that is the orientation in which `L ⊗[K] A` carries its `L`-algebra structure by
-`Algebra.TensorProduct.leftAlgebra` with no further glue, and it is the orientation of the base
-change in `TauCeti/Algebra/CentralSimple/Degree.lean`.
+{forward}`TauCeti.Algebra.IsSplittingField` is stated with $`L \otimes_{K} A`, the base field on the
+_left_, because that is the orientation in which $`L \otimes_{K} A` carries its $`L`-algebra
+structure by {name}`Algebra.TensorProduct.leftAlgebra` with no further glue, and it is the
+orientation of the base change in {module}`TauCeti.Algebra.CentralSimple.Degree`.
 
-The predicate deliberately asks for nothing of `A` beyond being a `K`-algebra: the elementary
+The predicate deliberately asks for nothing of $`A` beyond being a $`K`-algebra: the elementary
 lemmas and the degree-size characterization hold at that generality. A splitting itself implies
-finite-dimensionality, by `TauCeti.Algebra.IsSplittingField.finiteDimensional`. Central simplicity
-and finite-dimensionality enter as assumptions only in the existence theorems for splitting fields.
+finite-dimensionality, by {forward}`TauCeti.Algebra.IsSplittingField.finiteDimensional`. Central
+simplicity and finite-dimensionality enter as assumptions only in the existence theorems for
+splitting fields.
 
-Splitting ascends along field towers: if `L` splits `A`, so does every field extension `M` of `L`
-(`TauCeti.Algebra.IsSplittingField.of_isScalarTower`), and the matrix size does not change. A
-finite separable splitting extension may therefore be enlarged to its normal closure to obtain a
-finite Galois splitting extension. Ascent holds for any, possibly noncommutative, `K`-algebra `A`.
+Splitting ascends along field towers: if $`L` splits $`A`, so does every field extension $`M` of
+$`L` ({forward}`TauCeti.Algebra.IsSplittingField.of_isScalarTower`), and the matrix size does not
+change. A finite separable splitting extension may therefore be enlarged to its normal closure to
+obtain a finite Galois splitting extension. Ascent holds for any, possibly noncommutative,
+$`K`-algebra $`A`.
 
 ## References
 
-P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2, and
-R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 13.
+P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2, and
+R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 13.
 -/
 
 public section
@@ -109,12 +117,13 @@ namespace Algebra
 
 /-! ### Splitting fields -/
 
-/-- An extension `L / K` **splits** the `K`-algebra `A` when the scalar extension `L ⊗[K] A` is a
-full matrix algebra over `L`.
+/-- An extension $`L / K` *splits* the {lean}`K`-algebra {lean}`A` when the scalar extension
+$`L \otimes_{K} A` is a full matrix algebra over {lean}`L`.
 
 The matrix size is existentially quantified so that the predicate makes sense for an arbitrary
-`K`-algebra. Whenever a splitting exists, its size is forced to be
-`TauCeti.Algebra.deg K A` by `TauCeti.Algebra.IsSplittingField.nonempty_algEquiv_matrix_deg`. -/
+{lean}`K`-algebra. Whenever a splitting exists, its size is forced to be
+{lean}`TauCeti.Algebra.deg K A` by
+{forward}`TauCeti.Algebra.IsSplittingField.nonempty_algEquiv_matrix_deg`. -/
 def IsSplittingField (K A L : Type*) [Field K] [Ring A] [Algebra K A] [Field L] [Algebra K L] :
     Prop :=
   ∃ n : ℕ, Nonempty (L ⊗[K] A ≃ₐ[L] Matrix (Fin n) (Fin n) L)
@@ -122,12 +131,12 @@ def IsSplittingField (K A L : Type*) [Field K] [Ring A] [Algebra K A] [Field L] 
 variable (K : Type*) [Field K] (A : Type*) [Ring A] [Algebra K A]
   (L : Type*) [Field L] [Algebra K L]
 
-/-- **The definition, unfolded**: `L` splits `A` exactly when `L ⊗[K] A` is an `n × n` matrix
-algebra over `L` for some `n`.
+/-- *The definition, unfolded*: {lean}`L` splits {lean}`A` exactly when $`L \otimes_{K} A` is an
+$`n \times n` matrix algebra over {lean}`L` for some $`n`.
 
 This is the characterization at the generality the predicate is stated at, and everything below
 goes through it rather than through the body; the size is pinned by
-`TauCeti.Algebra.isSplittingField_iff_deg`. -/
+{forward}`TauCeti.Algebra.isSplittingField_iff_deg`. -/
 theorem isSplittingField_iff :
     IsSplittingField K A L ↔ ∃ n : ℕ, Nonempty (L ⊗[K] A ≃ₐ[L] Matrix (Fin n) (Fin n) L) :=
   Iff.rfl
@@ -141,27 +150,29 @@ theorem IsSplittingField.finiteDimensional (h : IsSplittingField K A L) :
   let : Module.Finite L (L ⊗[K] A) := Module.Finite.equiv e.toLinearEquiv.symm
   exact Module.Finite.of_finite_tensorProduct_of_faithfullyFlat L
 
-/-- Splitting is a property of the isomorphism class of `A`: a `K`-algebra isomorphic to a split
-one is split, by the same extension and with the same matrix size. -/
+/-- Splitting is a property of the isomorphism class of {lean}`A`: a {lean}`K`-algebra isomorphic to
+a split one is split, by the same extension and with the same matrix size. -/
 theorem IsSplittingField.of_algEquiv {B : Type*} [Ring B] [Algebra K B] (e : A ≃ₐ[K] B)
     (h : IsSplittingField K A L) : IsSplittingField K B L :=
   (isSplittingField_iff K B L).2 <| ((isSplittingField_iff K A L).1 h).imp fun _ ⟨f⟩ ↦
     ⟨(Algebra.TensorProduct.congr (AlgEquiv.refl (R := L) (A₁ := L)) e).symm.trans f⟩
 
-/-- Splitting transports along a `K`-algebra isomorphism of the algebra being split. -/
+/-- Splitting transports along a {lean}`K`-algebra isomorphism of the algebra being split. -/
 theorem isSplittingField_congr {B : Type*} [Ring B] [Algebra K B] (e : A ≃ₐ[K] B) :
     IsSplittingField K A L ↔ IsSplittingField K B L :=
   ⟨IsSplittingField.of_algEquiv K A L e, IsSplittingField.of_algEquiv K B L e.symm⟩
 
-/-- **A full matrix algebra over `K` is split by every extension of `K`**, by
-`TauCeti.Algebra.matrixBaseChangeAlgEquiv`. In particular it is split by `K` itself. -/
+/-- *A full matrix algebra over {lean}`K` is split by every extension of {lean}`K`*, by
+{name}`TauCeti.Algebra.matrixBaseChangeAlgEquiv`. In particular it is split by {lean}`K` itself. -/
 theorem isSplittingField_matrix (n : ℕ) : IsSplittingField K (Matrix (Fin n) (Fin n) K) L :=
   (isSplittingField_iff K _ L).2 ⟨n, ⟨matrixBaseChangeAlgEquiv K L (Fin n)⟩⟩
 
-/-- If `L` splits a `K`-algebra `A`, then it also splits every full matrix algebra over `A`.
+/-- If {lean}`L` splits a {lean}`K`-algebra {lean}`A`, then it also splits every full matrix algebra
+over {lean}`A`.
 
-After base change, the given splitting identifies each matrix entry with an `m × m` matrix over
-`L`; composing the two matrix indices gives an `(n * m) × (n * m)` matrix over `L`. -/
+After base change, the given splitting identifies each matrix entry with an $`m \times m` matrix
+over {lean}`L`; composing the two matrix indices gives an $`(n \cdot m) \times (n \cdot m)` matrix
+over {lean}`L`. -/
 theorem IsSplittingField.matrix (h : IsSplittingField K A L) (n : ℕ) :
     IsSplittingField K (Matrix (Fin n) (Fin n) A) L := by
   obtain ⟨m, ⟨e⟩⟩ := h
@@ -171,11 +182,12 @@ theorem IsSplittingField.matrix (h : IsSplittingField K A L) (n : ℕ) :
       (Matrix.compAlgEquiv (Fin n) (Fin m) L L).trans <|
         Matrix.reindexAlgEquiv L L finProdFinEquiv
 
-/-- **Every further field extension of a splitting field is a splitting field.**
+/-- *Every further field extension of a splitting field is a splitting field.*
 
-If `L` splits `A` and `M` is a field extension of `L` (compatibly with `K`), then `M ⊗[K] A` is
-again a full matrix algebra over `M`, of the same size as `L ⊗[K] A` is over `L`. Use this to
-replace a splitting field by any larger field, such as a normal or separable closure of it. -/
+If {lean}`L` splits {lean}`A` and {lean}`M` is a field extension of {lean}`L` (compatibly with
+{lean}`K`), then $`M \otimes_{K} A` is again a full matrix algebra over {lean}`M`, of the same size
+as $`L \otimes_{K} A` is over {lean}`L`. Use this to replace a splitting field by any larger field,
+such as a normal or separable closure of it. -/
 theorem IsSplittingField.of_isScalarTower (h : IsSplittingField K A L)
     (M : Type*) [Field M] [Algebra K M] [Algebra L M] [IsScalarTower K L M] :
     IsSplittingField K A M := by
@@ -185,8 +197,8 @@ theorem IsSplittingField.of_isScalarTower (h : IsSplittingField K A L)
     (Algebra.TensorProduct.congr (AlgEquiv.refl (R := M) (A₁ := M)) e).trans <|
       matrixBaseChangeAlgEquiv L M (Fin n)
 
-/-- **`A` is split by its own base field exactly when it is a matrix algebra over it.** This is the
-sanity check on the definition: over `L = K` the scalar extension does nothing, so "split" is
+/-- *{lean}`A` is split by its own base field exactly when it is a matrix algebra over it.* This is
+the sanity check on the definition: over $`L = K` the scalar extension does nothing, so "split" is
 literally "is a matrix algebra". -/
 theorem isSplittingField_self_iff :
     IsSplittingField K A K ↔ ∃ n : ℕ, Nonempty (A ≃ₐ[K] Matrix (Fin n) (Fin n) K) :=
@@ -194,27 +206,30 @@ theorem isSplittingField_self_iff :
     ⟨fun ⟨e⟩ ↦ ⟨(Algebra.TensorProduct.lid K A).symm.trans e⟩,
       fun ⟨e⟩ ↦ ⟨(Algebra.TensorProduct.lid K A).trans e⟩⟩
 
-/-- **`L` splits `A` exactly when `L` splits the `L`-algebra `L ⊗[K] A`.**
+/-- *{lean}`L` splits {lean}`A` exactly when {lean}`L` splits the {lean}`L`-algebra
+$`L \otimes_{K} A`.*
 
-Both sides say `∃ n, L ⊗[K] A ≃ₐ[L] Mₙ(L)`, the left through
-`TauCeti.Algebra.isSplittingField_self_iff` and the right by definition. The lemma exists to move
-between the two readings, and so to bring results about a field splitting an algebra over *itself*
-to bear on a scalar extension. -/
+Both sides say $`\exists n,\ L \otimes_K A \simeq_L M_n(L)` (an isomorphism of $`L`-algebras), the
+left through {name}`TauCeti.Algebra.isSplittingField_self_iff` and the right by definition. The
+lemma exists to move between the two readings, and so to bring results about a field splitting an
+algebra over _itself_ to bear on a scalar extension. -/
 theorem isSplittingField_baseChange_self_iff :
     IsSplittingField L (L ⊗[K] A) L ↔ IsSplittingField K A L :=
   (isSplittingField_self_iff L (L ⊗[K] A)).trans (isSplittingField_iff K A L).symm
 
-/-- **The matrix size of a splitting is the degree.** Any splitting
-`L ⊗[K] A ≃ₐ[L] Matrix (Fin n) (Fin n) L` has `n = TauCeti.Algebra.deg K A`, so the splitting
-can always be restated at that size. Centrality, simplicity, and finite-dimensionality need not
-be assumed: the splitting itself gives `Module.finrank K A = n ^ 2`. -/
+/-- *The matrix size of a splitting is the degree.* Any splitting
+$`L \otimes_K A \simeq_L \operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), L)` (an
+isomorphism of $`L`-algebras) has $`n = \operatorname{deg}(K, A)`, so the splitting can always be
+restated at that size. Centrality, simplicity, and finite-dimensionality need not be assumed: the
+splitting itself gives $`\operatorname{finrank}_K(A) = n^2`. -/
 theorem IsSplittingField.nonempty_algEquiv_matrix_deg (h : IsSplittingField K A L) :
     Nonempty (L ⊗[K] A ≃ₐ[L] Matrix (Fin (deg K A)) (Fin (deg K A)) L) := by
   obtain ⟨n, ⟨e⟩⟩ := (isSplittingField_iff K A L).1 h
   rw [deg_eq_of_finrank_eq_sq (finrank_eq_sq_of_algEquiv_matrix K A L e)]
   exact ⟨e⟩
 
-/-- An algebra is split by `L` exactly when `L ⊗[K] A` is the matrix algebra of size its degree. -/
+/-- An algebra is split by {lean}`L` exactly when $`L \otimes_{K} A` is the matrix algebra of size
+its degree. -/
 theorem isSplittingField_iff_deg :
     IsSplittingField K A L ↔
       Nonempty (L ⊗[K] A ≃ₐ[L] Matrix (Fin (deg K A)) (Fin (deg K A)) L) :=
@@ -222,10 +237,11 @@ theorem isSplittingField_iff_deg :
     fun h ↦ (isSplittingField_iff K A L).2 ⟨deg K A, h⟩⟩
 
 variable {K L} in
-/-- **The degree of a division algebra divides the degree of every field splitting it.**
+/-- *The degree of a division algebra divides the degree of every field splitting it.*
 
-Centrality of `D` is not assumed, and finite-dimensionality follows from the splitting. No
-finiteness of `L / K` is assumed either; when `L / K` is infinite, `finrank K L = 0`. -/
+Centrality of {lean}`D` is not assumed, and finite-dimensionality follows from the splitting. No
+finiteness of $`L / K` is assumed either; when $`L / K` is infinite,
+$`\operatorname{finrank}(K, L) = 0`. -/
 theorem IsSplittingField.deg_dvd_finrank {D : Type*} [DivisionRing D] [Algebra K D]
     (h : IsSplittingField K D L) : deg K D ∣ Module.finrank K L := by
   have := h.finiteDimensional
@@ -248,23 +264,24 @@ section CentralSimple
 
 variable [Algebra.IsCentral K A] [IsSimpleRing A] [FiniteDimensional K A]
 
-/-- **A separably closed extension splits every finite-dimensional central simple algebra.**
+/-- *A separably closed extension splits every finite-dimensional central simple algebra.*
 
 This is the base case of the separable splitting theory, and it needs no theory of maximal
-subfields: over a separably closed field the Wedderburn division algebra collapses, which is
-exactly `IsSimpleRing.nonempty_algEquiv_matrix_baseChange_of_isSepClosed`. Every
-finite-dimensional central simple `K`-algebra therefore has a separable splitting field, namely a
-separable closure of `K`. -/
+subfields: over a separably closed field the Wedderburn division algebra collapses, which is exactly
+{name}`IsSimpleRing.nonempty_algEquiv_matrix_baseChange_of_isSepClosed`. Every finite-dimensional
+central simple {lean}`K`-algebra therefore has a separable splitting field, namely a separable
+closure of {lean}`K`. -/
 theorem isSplittingField_of_isSepClosed [IsSepClosed L] : IsSplittingField K A L :=
   (isSplittingField_iff_deg K A L).2
     (IsSimpleRing.nonempty_algEquiv_matrix_baseChange_of_isSepClosed K L A)
 
-/-- **Over a finite field every central simple algebra is split by the base field.** A finite
-central division algebra is its own base field (little Wedderburn), so the Wedderburn presentation
-of `A` is already a matrix algebra over `K`; there is nothing left for an extension to split.
+/-- *Over a finite field every central simple algebra is split by the base field.* A finite central
+division algebra is its own base field (little Wedderburn), so the Wedderburn presentation of
+{lean}`A` is already a matrix algebra over {lean}`K`; there is nothing left for an extension to
+split.
 
-Together with `TauCeti.Algebra.isSplittingField_self_iff` this is the algebra-level content of the
-triviality of the Brauer group of a finite field. -/
+Together with {name}`TauCeti.Algebra.isSplittingField_self_iff` this is the algebra-level content of
+the triviality of the Brauer group of a finite field. -/
 theorem isSplittingField_self_of_finite [Finite K] : IsSplittingField K A K := by
   obtain ⟨n, -, -, he⟩ := IsSimpleRing.exists_algEquiv_matrix_of_finite K A
   exact (isSplittingField_self_iff K A).mpr ⟨n, he⟩
@@ -279,7 +296,7 @@ section Examples
 -- `open scoped Quaternion` would open that one and leave the `ℍ[·]` notation out of scope.
 open scoped _root_.Quaternion
 
-/-- **`ℂ` splits the real quaternions.** `ℂ` is algebraically closed, so this is
+/-- *`ℂ` splits the real quaternions.* `ℂ` is algebraically closed, so this is
 `TauCeti.Algebra.isSplittingField_of_isSepClosed`; all three of `Algebra.IsCentral ℝ ℍ[ℝ]`,
 `IsSimpleRing ℍ[ℝ]` and `FiniteDimensional ℝ ℍ[ℝ]` are found by instance search. -/
 example : IsSplittingField ℝ ℍ[ℝ] ℂ := isSplittingField_of_isSepClosed ℝ ℍ[ℝ] ℂ
@@ -291,7 +308,7 @@ example : Nonempty (ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ
     deg_eq_of_finrank_eq_sq (by rw [Quaternion.finrank_eq_four]; norm_num)
   exact hdeg ▸ (isSplittingField_of_isSepClosed ℝ ℍ[ℝ] ℂ).nonempty_algEquiv_matrix_deg ..
 
-/-- **`ℝ` does not split the real quaternions**, so a central simple algebra need not be split by
+/-- *`ℝ` does not split the real quaternions*, so a central simple algebra need not be split by
 its own base field and the notion is not vacuous. A splitting over `ℝ` would make `ℍ[ℝ]` a matrix
 algebra over `ℝ`, necessarily of size `2` by the dimension count, and a `2 × 2` matrix algebra has
 zero divisors while `ℍ[ℝ]` does not. -/

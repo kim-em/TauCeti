@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.CharP.Two
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs in characteristic two
 
-Over a ring of characteristic two, `-1 = 1`, so every ground-ring sign `(-1) ^ e`
-(`TauCeti.negOnePowCast`) acts trivially on modules
-(`TauCeti.negOnePowCast_smul_eq_self_of_charTwo`). This removes the Koszul signs of graded
+Over a ring of characteristic two, $`-1 = 1`, so every ground-ring sign $`(-1)^e`
+({name}`TauCeti.negOnePowCast`) acts trivially on modules
+({forward}`TauCeti.negOnePowCast_smul_eq_self_of_charTwo`). This removes the Koszul signs of graded
 equations when they are read in characteristic two. In particular every Koszul twist
-(`TauCeti.InternalGrading.koszulTwist`), which scales the elements of degree `e` by such a sign,
-is the identity (`TauCeti.InternalGrading.koszulTwist_eq_id_of_charTwo`).
+({name}`TauCeti.InternalGrading.koszulTwist`), which scales the elements of degree $`e` by such a
+sign, is the identity ({forward}`TauCeti.InternalGrading.koszulTwist_eq_id_of_charTwo`).
 
 ## Main results
 
-* `TauCeti.negOnePowCast_smul_eq_self_of_charTwo`: in characteristic two, the signs act trivially.
-* `TauCeti.InternalGrading.koszulTwist_eq_id_of_charTwo` and
-  `TauCeti.InternalGrading.twistedTuple_eq_self_of_charTwo`: in characteristic two, Koszul twists
-  are the identity.
+* {forward}`TauCeti.negOnePowCast_smul_eq_self_of_charTwo`: in characteristic two, the signs act
+  trivially.
+* {forward}`TauCeti.InternalGrading.koszulTwist_eq_id_of_charTwo` and
+  {forward}`TauCeti.InternalGrading.twistedTuple_eq_self_of_charTwo`: in characteristic two, Koszul
+  twists are the identity.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace TauCeti
 
 variable {R A : Type*} [Ring R] [CharP R 2] [AddCommGroup A] [Module R A]
 
-/-- Over a ring of characteristic two, every ground-ring sign `(-1) ^ e` acts trivially on its
+/-- Over a ring of characteristic two, every ground-ring sign $`(-1)^e` acts trivially on its
 modules. -/
 @[simp]
 theorem negOnePowCast_smul_eq_self_of_charTwo (e : ℤ) (a : A) : negOnePowCast R e • a = a := by
@@ -41,7 +45,7 @@ theorem negOnePowCast_smul_eq_self_of_charTwo (e : ℤ) (a : A) : negOnePowCast 
     negOnePow_smul_eq_self_of_neg_one_eq_one (CharTwo.neg_eq (1 : R))]
 
 /-- Over a ring of characteristic two, every Koszul twist is the identity: it scales each
-homogeneous element by a sign `(-1) ^ (q * e)`, which is `1`. -/
+homogeneous element by a sign $`(-1)^{q \cdot e}`, which is $`1`. -/
 @[simp]
 theorem InternalGrading.koszulTwist_eq_id_of_charTwo (G : InternalGrading R A ℤ) (q : ℤ) :
     G.koszulTwist q = LinearMap.id := by

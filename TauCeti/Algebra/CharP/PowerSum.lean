@@ -11,18 +11,21 @@ public import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power sums over a finite ring of exponential characteristic `p`
+# Power sums over a finite ring of exponential characteristic $`p`
 
-Let `R` be a finite commutative ring with `q` elements and exponential characteristic `p`, and let
-`a : R → R` be a map. The power sums `∑ c, a c ^ t` with `p ∣ t` are `p`-th powers of earlier
-power sums, so it is enough to check the vanishing of the power sums with `p ∤ t`.
+Let $`R` be a finite commutative ring with $`q` elements and exponential characteristic $`p`, and
+let $`a : R \to R` be a map. The power sums $`\sum_{c} a(c)^t` with $`p \mid t` are $`p`-th powers
+of earlier power sums, so it is enough to check the vanishing of the power sums with $`p \nmid t`.
 
 ## Main statements
 
-* `TauCeti.sum_pow_eq_zero_of_not_dvd`: if `∑ c, a c ^ t = 0` for `1 ≤ t ≤ q - 2` with `p ∤ t`,
-  then `∑ c, a c ^ t = 0` for `t < q - 1`.
+* {forward}`TauCeti.sum_pow_eq_zero_of_not_dvd`: if $`\sum_{c} a(c)^t = 0` for $`1 \le t \le q - 2`
+  with $`p \nmid t`, then $`\sum_{c} a(c)^t = 0` for $`t < q - 1`.
 -/
 
 public section
@@ -31,9 +34,9 @@ open Finset
 
 namespace TauCeti
 
-/-- Let `R` be a finite commutative ring with `q` elements and exponential characteristic `p`,
-and let `a : R → R` be a map with `∑ c, a c ^ t = 0` for `1 ≤ t ≤ q - 2` with `p ∤ t`. Then
-`∑ c, a c ^ t = 0` for every `t < q - 1`. -/
+/-- Let {lean}`R` be a finite commutative ring with $`q` elements and exponential characteristic
+{lean}`p`, and let $`a : R \to R` be a map with {lean}`∑ c, a c ^ t = 0` for $`1 \le t \le q - 2`
+with $`p \nmid t`. Then {lean}`∑ c, a c ^ t = 0` for every $`t < q - 1`. -/
 theorem sum_pow_eq_zero_of_not_dvd {R : Type*} [CommRing R] [Fintype R] (p : ℕ) [ExpChar R p]
     {a : R → R} (h : ∀ t, 1 ≤ t → t ≤ Fintype.card R - 2 → ¬ p ∣ t → ∑ c, a c ^ t = 0) :
     ∀ t < Fintype.card R - 1, ∑ c, a c ^ t = 0 := by

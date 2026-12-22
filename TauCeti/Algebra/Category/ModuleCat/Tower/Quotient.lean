@@ -8,63 +8,71 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Topology
 
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion of a module along a decreasing family of submodules
 
-Let `J₀ ⊇ J₁ ⊇ J₂ ⊇ ⋯` be a decreasing family of submodules of a module `M` over a ring `R`, which
-need not be commutative. The quotients `M ⧸ J₀ ← M ⧸ J₁ ← M ⧸ J₂ ← ⋯`, with the quotient maps
-`Submodule.factor` as transitions, form a tower (`TauCeti.ModuleTower.quotients`). Its limit,
-with the inverse limit topology of `TauCeti.Algebra.Category.ModuleCat.Tower.Topology`, is the
-completion of `M` for the linear topology in which the `Jₙ` form a basis of neighbourhoods of
-zero.
+Let $`J_0 \supseteq J_1 \supseteq J_2 \supseteq \cdots` be a decreasing family of submodules of a
+module $`M` over a ring $`R`, which need not be commutative. The quotients
+$`M / J_0 \leftarrow M / J_1 \leftarrow M / J_2 \leftarrow \cdots`, with the quotient maps
+{name}`Submodule.factor` as transitions, form a tower ({forward}`TauCeti.ModuleTower.quotients`).
+Its limit, with the inverse limit topology of
+{module}`TauCeti.Algebra.Category.ModuleCat.Tower.Topology`, is the completion of $`M` for the
+linear topology in which the $`J_n` form a basis of neighbourhoods of zero.
 
-The canonical map `M → lim M ⧸ Jₙ` (`TauCeti.ModuleTower.toLimQuotients`) sends `x` to the family
-of its classes. Its kernel is the intersection of the `Jₙ`, so it is injective exactly when this
-topology on `M` is Hausdorff; the preimage of the kernel of the `n`-th projection is `Jₙ`, so the
-topology induced on `M` is the `J`-topology; and its range is dense. The projections of the limit
-are surjective, since the transitions are.
+The canonical map $`M \to \lim M / J_n` ({forward}`TauCeti.ModuleTower.toLimQuotients`) sends $`x`
+to the family of its classes. Its kernel is the intersection of the $`J_n`, so it is injective
+exactly when this topology on $`M` is Hausdorff; the preimage of the kernel of the $`n`-th
+projection is $`J_n`, so the topology induced on $`M` is the $`J`-topology; and its range is dense.
+The projections of the limit are surjective, since the transitions are.
 
-The completion is functorial for maps which are continuous for these linear topologies. A
-semilinear map `f : M → N` such that every `J'ₙ` contains the image of some `Jₘ` induces a
-continuous semilinear map `lim M ⧸ Jₙ → lim N ⧸ J'ₙ` (`TauCeti.ModuleTower.limQuotientsMap`),
-whose `n`-th coordinate is the class of `f b` for any representative `b` of such an `m`-th
-coordinate. It extends `f`, it is the only continuous map extending `f`, and it is compatible with
+The completion is functorial for maps which are continuous for these linear topologies. A semilinear
+map $`f : M \to N` such that every $`J'_n` contains the image of some $`J_m` induces a continuous
+semilinear map $`\lim M / J_n \to \lim N / J'_n` ({forward}`TauCeti.ModuleTower.limQuotientsMap`),
+whose $`n`-th coordinate is the class of $`f(b)` for any representative $`b` of such an $`m`-th
+coordinate. It extends $`f`, it is the only continuous map extending $`f`, and it is compatible with
 identities and composition.
 
-The tower of the ideal-power filtration `Iⁿ⁺¹ M` of a module over a commutative ring, whose limit
-is Mathlib's `AdicCompletion`, is `TauCeti.ModuleTower.reduction` in
-`TauCeti.Algebra.Category.ModuleCat.Tower.Reduction`. The present construction allows arbitrary
-decreasing families over noncommutative rings, such as the left ideals of high-order currents in an
-enveloping algebra of an affine Lie algebra at a fixed level.
+The tower of the ideal-power filtration $`I^{n+1} M` of a module over a commutative ring, whose
+limit is Mathlib's adic completion, is
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Tower.Reduction")}`TauCeti.ModuleTower.reduction`
+in {module -checked}`TauCeti.Algebra.Category.ModuleCat.Tower.Reduction`. The present construction
+allows arbitrary decreasing families over noncommutative rings, such as the left ideals of
+high-order currents in an enveloping algebra of an affine Lie algebra at a fixed level.
 
 ## Main definitions
 
-* `TauCeti.ModuleTower.quotients`: the tower of quotients `M ⧸ Jₙ`.
-* `TauCeti.ModuleTower.quotientsObjEquiv`: the canonical identification of the `n`-th term of the
-  tower with `M ⧸ Jₙ`.
-* `TauCeti.ModuleTower.quotientsπ`, `TauCeti.ModuleTower.quotientsLift`,
-  `TauCeti.ModuleTower.quotientsLiftEquiv`: the quotient maps `M → M ⧸ Jₙ` and their universal
-  property.
-* `TauCeti.ModuleTower.toLimQuotients`: the canonical map `M → lim M ⧸ Jₙ`.
-* `TauCeti.ModuleTower.limQuotientsMap`: the map of completions induced by a continuous
+* {forward}`TauCeti.ModuleTower.quotients`: the tower of quotients $`M / J_n`.
+* {forward}`TauCeti.ModuleTower.quotientsObjEquiv`: the canonical identification of the $`n`-th term
+  of the tower with $`M / J_n`.
+* {forward}`TauCeti.ModuleTower.quotientsπ`, {forward}`TauCeti.ModuleTower.quotientsLift`,
+  {forward}`TauCeti.ModuleTower.quotientsLiftEquiv`: the quotient maps $`M \to M / J_n` and their
+  universal property.
+* {forward}`TauCeti.ModuleTower.toLimQuotients`: the canonical map $`M \to \lim M / J_n`.
+* {forward}`TauCeti.ModuleTower.limQuotientsMap`: the map of completions induced by a continuous
   semilinear map.
 
 ## Main results
 
-* `TauCeti.ModuleTower.limπ_quotients_surjective`: the projections of the limit are surjective.
-* `TauCeti.ModuleTower.ker_toLimQuotients`: the kernel of the canonical map is `⨅ n, Jₙ`.
-* `TauCeti.ModuleTower.comap_toLimQuotients_ker_limπ`: the canonical map pulls the kernel of the
-  `n`-th projection back to `Jₙ`.
-* `TauCeti.ModuleTower.denseRange_toLimQuotients`: the canonical map has dense range.
-* `TauCeti.ModuleTower.limπ_limQuotientsMap`, `TauCeti.ModuleTower.eq_limQuotientsMap`: the
-  coordinates of the induced map, and its uniqueness among continuous extensions of `f`.
-* `TauCeti.ModuleTower.exists_forall_mem_of_continuous`: a map extending to a continuous map of
-  the completions carries some `Jₘ` into each `J'ₙ`.
+* {forward}`TauCeti.ModuleTower.limπ_quotients_surjective`: the projections of the limit are
+  surjective.
+* {forward}`TauCeti.ModuleTower.ker_toLimQuotients`: the kernel of the canonical map is
+  $`\bigcap_n J_n`.
+* {forward}`TauCeti.ModuleTower.comap_toLimQuotients_ker_limπ`: the canonical map pulls the kernel
+  of the $`n`-th projection back to $`J_n`.
+* {forward}`TauCeti.ModuleTower.denseRange_toLimQuotients`: the canonical map has dense range.
+* {forward}`TauCeti.ModuleTower.limπ_limQuotientsMap`,
+  {forward}`TauCeti.ModuleTower.eq_limQuotientsMap`: the coordinates of the induced map, and its
+  uniqueness among continuous extensions of $`f`.
+* {forward}`TauCeti.ModuleTower.exists_forall_mem_of_continuous`: a map extending to a continuous
+  map of the completions carries some $`J_m` into each $`J'_n`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2, for completions of modules for linear
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2, for completions of modules for linear
   topologies.
 -/
 
@@ -81,9 +89,9 @@ universe v u
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   (J : ℕ → Submodule R M) (hJ : Antitone J)
 
-/-- The tower `M ⧸ J₀ ← M ⧸ J₁ ← M ⧸ J₂ ← ⋯` of quotients of a module `M` by a decreasing family
-of submodules `Jₙ`, with the quotient maps as transitions. Its terms are handled through the
-quotient maps `ModuleTower.quotientsπ`. -/
+/-- The tower $`M / J_0 \leftarrow M / J_1 \leftarrow M / J_2 \leftarrow \cdots` of quotients of a
+module {lean}`M` by a decreasing family of submodules $`J_n`, with the quotient maps as transitions.
+Its terms are handled through the quotient maps {forward}`ModuleTower.quotientsπ`. -/
 def quotients : ModuleTower.{v} R where
   obj n := ModuleCat.of R (M ⧸ J n.unop)
   map f := ModuleCat.ofHom (Submodule.factor (hJ (leOfHom f.unop)))
@@ -95,11 +103,12 @@ def quotients : ModuleTower.{v} R where
     ext x
     rfl
 
-/-- The `n`-th term of the tower of quotients is `M ⧸ Jₙ`. -/
+/-- The {lean}`n`-th term of the tower of quotients is $`M / J_n`. -/
 theorem quotients_obj (n : ℕ) : (quotients J hJ).obj (op n) = ModuleCat.of R (M ⧸ J n) :=
   (rfl)
 
-/-- The quotient map from `M` onto the `n`-th term `M ⧸ Jₙ` of the tower of quotients. -/
+/-- The quotient map from {lean}`M` onto the {lean}`n`-th term $`M / J_n` of the tower of quotients.
+-/
 def quotientsπ (n : ℕ) : M →ₗ[R] (quotients J hJ).obj (op n) :=
   (J n).mkQ
 
@@ -118,15 +127,15 @@ theorem quotientsπ_eq_quotientsπ_iff {n : ℕ} {x y : M} :
     quotientsπ J hJ n x = quotientsπ J hJ n y ↔ x - y ∈ J n := by
   rw [← sub_eq_zero, ← map_sub, quotientsπ_eq_zero_iff]
 
-/-- Linear maps out of a term of the tower of quotients agree once they agree on `M`. -/
+/-- Linear maps out of a term of the tower of quotients agree once they agree on {lean}`M`. -/
 @[ext]
 theorem quotients_hom_ext {P : Type*} [AddCommGroup P] [Module R P] {n : ℕ}
     {f g : (quotients J hJ).obj (op n) →ₗ[R] P}
     (h : f ∘ₗ quotientsπ J hJ n = g ∘ₗ quotientsπ J hJ n) : f = g :=
   Submodule.linearMap_qext _ h
 
-/-- The universal property of the `n`-th term of the tower of quotients: a linear map `M → P`
-killing `Jₙ` factors through `M ⧸ Jₙ`. -/
+/-- The universal property of the {lean}`n`-th term of the tower of quotients: a linear map
+$`M \to P` killing $`J_n` factors through $`M / J_n`. -/
 def quotientsLift {P : Type*} [AddCommGroup P] [Module R P] (n : ℕ) (f : M →ₗ[R] P)
     (hf : J n ≤ LinearMap.ker f) : (quotients J hJ).obj (op n) →ₗ[R] P :=
   (J n).liftQ f hf
@@ -137,8 +146,8 @@ theorem quotientsLift_quotientsπ {P : Type*} [AddCommGroup P] [Module R P] (n :
     quotientsLift J hJ n f hf (quotientsπ J hJ n x) = f x :=
   Submodule.liftQ_apply _ f x
 
-/-- A surjective linear map `f : M → P` with kernel `Jₙ` identifies the `n`-th term `M ⧸ Jₙ` of the
-tower of quotients with `P`. -/
+/-- A surjective linear map $`f : M \to P` with kernel $`J_n` identifies the {lean}`n`-th term
+$`M / J_n` of the tower of quotients with {lean}`P`. -/
 def quotientsLiftEquiv {P : Type*} [AddCommGroup P] [Module R P] (n : ℕ) (f : M →ₗ[R] P)
     (hf : LinearMap.ker f = J n) (hs : Function.Surjective f) :
     (quotients J hJ).obj (op n) ≃ₗ[R] P :=
@@ -176,9 +185,10 @@ theorem transition_quotientsπ (n : ℕ) (x : M) :
     (quotients J hJ).transition n (quotientsπ J hJ (n + 1) x) = quotientsπ J hJ n x :=
   LinearMap.congr_fun (transition_comp_quotientsπ J hJ n) x
 
-/-- The canonical linear equivalence identifying the `n`-th term of the tower of quotients with
-`M ⧸ Jₙ`. Because `quotients` is kept unexposed across `module` boundaries, downstream modules
-cannot unify `(quotients J hJ).obj (op n)` with `M ⧸ J n` definitionally via `LinearEquiv.refl`. -/
+/-- The canonical linear equivalence identifying the {lean}`n`-th term of the tower of quotients
+with $`M / J_n`. Because {name}`quotients` is kept unexposed across module boundaries, downstream
+modules cannot unify {lean}`(quotients J hJ).obj (op n)` with {lean}`M ⧸ J n` definitionally via
+{name}`LinearEquiv.refl`. -/
 def quotientsObjEquiv (n : ℕ) : (quotients J hJ).obj (op n) ≃ₗ[R] M ⧸ J n :=
   -- Inside this module `(quotients J hJ).obj (op n)` is definitionally `ModuleCat.of R (M ⧸ J n)`.
   LinearEquiv.refl R (M ⧸ J n)
@@ -193,7 +203,8 @@ theorem quotientsObjEquiv_symm_mk (n : ℕ) (x : M) :
     (quotientsObjEquiv J hJ n).symm (Submodule.Quotient.mk x) = quotientsπ J hJ n x :=
   (rfl)
 
-/-- Under `quotientsObjEquiv`, the composite transition `transitionOfLE h` is `Submodule.factor`. -/
+/-- Under {name}`quotientsObjEquiv`, the composite transition $`\operatorname{transitionOfLE}(h)` is
+{name}`Submodule.factor`. -/
 @[simp]
 theorem quotientsObjEquiv_transitionOfLE {n k : ℕ} (h : n ≤ k)
     (q : (quotients J hJ).obj (op k)) :
@@ -202,15 +213,16 @@ theorem quotientsObjEquiv_transitionOfLE {n k : ℕ} (h : n ≤ k)
   rw [transitionOfLE_def]
   rfl
 
-/-- Under `quotientsObjEquiv`, the one-step transition `transition n` is `Submodule.factor`. -/
+/-- Under {name}`quotientsObjEquiv`, the one-step transition $`\operatorname{transition}(n)` is
+{name}`Submodule.factor`. -/
 @[simp]
 theorem quotientsObjEquiv_transition (n : ℕ) (q : (quotients J hJ).obj (op (n + 1))) :
     quotientsObjEquiv J hJ n ((quotients J hJ).transition n q) =
       Submodule.factor (hJ (Nat.le_succ n)) (quotientsObjEquiv J hJ (n + 1) q) := by
   rw [← transitionOfLE_succ, quotientsObjEquiv_transitionOfLE]
 
-/-- Transporting `Submodule.factor` back through `(quotientsObjEquiv _ _ _).symm` gives
-`transitionOfLE`. -/
+/-- Transporting {name}`Submodule.factor` back through {lean}`(quotientsObjEquiv J hJ _).symm` gives
+{name}`transitionOfLE`. -/
 @[simp]
 theorem transitionOfLE_quotientsObjEquiv_symm {n k : ℕ} (h : n ≤ k) (q : M ⧸ J k) :
     (quotients J hJ).transitionOfLE h ((quotientsObjEquiv J hJ k).symm q) =
@@ -218,8 +230,8 @@ theorem transitionOfLE_quotientsObjEquiv_symm {n k : ℕ} (h : n ≤ k) (q : M �
   rw [transitionOfLE_def]
   rfl
 
-/-- Transporting the one-step `Submodule.factor` back through `(quotientsObjEquiv _ _ _).symm`
-gives `transition`. -/
+/-- Transporting the one-step {name}`Submodule.factor` back through
+{lean}`(quotientsObjEquiv J hJ _).symm` gives {name}`transition`. -/
 @[simp]
 theorem transition_quotientsObjEquiv_symm (n : ℕ) (q : M ⧸ J (n + 1)) :
     (quotients J hJ).transition n ((quotientsObjEquiv J hJ (n + 1)).symm q) =
@@ -232,12 +244,12 @@ theorem transition_quotients_surjective (n : ℕ) :
   rw [transition_def]
   exact Submodule.factor_surjective (hJ (Nat.le_succ n))
 
-/-- The projections `lim M ⧸ Jₖ → M ⧸ Jₙ` of the limit of the tower of quotients are
+/-- The projections $`\lim M / J_k \to M / J_n` of the limit of the tower of quotients are
 surjective. -/
 theorem limπ_quotients_surjective (n : ℕ) : Function.Surjective ((quotients J hJ).limπ n) :=
   limπ_surjective _ (transition_quotients_surjective J hJ) n
 
-/-- The canonical map `M → lim M ⧸ Jₙ`, sending `x` to the family of its classes. -/
+/-- The canonical map $`M \to \lim M / J_n`, sending $`x` to the family of its classes. -/
 def toLimQuotients : M →ₗ[R] (quotients J hJ).lim :=
   (quotients J hJ).limLift (quotientsπ J hJ) (transition_comp_quotientsπ J hJ)
 
@@ -251,32 +263,33 @@ theorem coe_toLimQuotients_apply (x : M) (n : ℕ) :
     (toLimQuotients J hJ x : (quotients J hJ).Product) n = quotientsπ J hJ n x := by
   rw [← limπ_apply, ← LinearMap.comp_apply, limπ_comp_toLimQuotients]
 
-/-- The canonical map pulls the kernel of the `n`-th projection back to `Jₙ`: the topology which
-the limit induces on `M` is the linear topology defined by the `Jₙ`. -/
+/-- The canonical map pulls the kernel of the {lean}`n`-th projection back to $`J_n`: the topology
+which the limit induces on {lean}`M` is the linear topology defined by the $`J_n`. -/
 @[simp]
 theorem comap_toLimQuotients_ker_limπ (n : ℕ) :
     (LinearMap.ker ((quotients J hJ).limπ n)).comap (toLimQuotients J hJ) = J n := by
   rw [← LinearMap.ker_comp, limπ_comp_toLimQuotients, ker_quotientsπ]
 
-/-- The kernel of the canonical map `M → lim M ⧸ Jₙ` is the intersection of the `Jₙ`. -/
+/-- The kernel of the canonical map $`M \to \lim M / J_n` is the intersection of the $`J_n`. -/
 @[simp]
 theorem ker_toLimQuotients : LinearMap.ker (toLimQuotients J hJ) = ⨅ n, J n := by
   simp only [toLimQuotients, ker_limLift, ker_quotientsπ]
 
-/-- The canonical map `M → lim M ⧸ Jₙ` is injective exactly when the `Jₙ` intersect to zero. -/
+/-- The canonical map $`M \to \lim M / J_n` is injective exactly when the $`J_n` intersect to zero.
+-/
 theorem toLimQuotients_injective_iff :
     Function.Injective (toLimQuotients J hJ) ↔ ⨅ n, J n = ⊥ := by
   rw [← LinearMap.ker_eq_bot, ker_toLimQuotients]
 
-/-- The canonical map `M → lim M ⧸ Jₙ` has dense range. -/
+/-- The canonical map $`M \to \lim M / J_n` has dense range. -/
 theorem denseRange_toLimQuotients : DenseRange (toLimQuotients J hJ) :=
   denseRange_iff.mpr fun x n ↦ by
     obtain ⟨y, hy⟩ := quotientsπ_surjective J hJ n ((quotients J hJ).limπ n x)
     exact ⟨y, by rw [limπ_apply, coe_toLimQuotients_apply, hy]⟩
 
 variable {J hJ} in
-/-- A representative of the `k`-th coordinate of a point of `lim M ⧸ Jₙ` also represents its
-`n`-th coordinate for `n ≤ k`. -/
+/-- A representative of the {lean}`k`-th coordinate of a point of $`\lim M / J_n` also represents
+its {lean}`n`-th coordinate for $`n \le k`. -/
 theorem quotientsπ_eq_limπ_of_le {x : (quotients J hJ).lim} {n k : ℕ} (h : n ≤ k) {b : M}
     (hb : quotientsπ J hJ k b = (quotients J hJ).limπ k x) :
     quotientsπ J hJ n b = (quotients J hJ).limπ n x := by
@@ -289,9 +302,9 @@ section Map
 variable {J hJ} {S : Type*} [Ring S] {τ : R →+* S} {N : Type*} [AddCommGroup N] [Module S N]
   {J' : ℕ → Submodule S N} {hJ' : Antitone J'} (f : M →ₛₗ[τ] N)
 
-/-- If `b` and `b'` represent the `m`-th and `m'`-th coordinates of a point of `lim M ⧸ Jₖ`, and
-`f` carries both `Jₘ` and `Jₘ'` into `J'ₙ`, then `f b` and `f b'` have the same class modulo
-`J'ₙ`. -/
+/-- If {lean}`b` and {lean}`b'` represent the {lean}`m`-th and {lean}`m'`-th coordinates of a point
+of $`\lim M / J_k`, and {lean}`f` carries both $`J_m` and $`J_m'` into $`J'_n`, then {lean}`f b` and
+{lean}`f b'` have the same class modulo $`J'_n`. -/
 private theorem quotientsπ_eq_quotientsπ_of_limπ_eq {x : (quotients J hJ).lim} {n m m' : ℕ}
     (hm : J m ≤ (J' n).comap f) (hm' : J m' ≤ (J' n).comap f) {b b' : M}
     (hb : quotientsπ J hJ m b = (quotients J hJ).limπ m x)
@@ -310,7 +323,8 @@ private theorem quotientsπ_eq_quotientsπ_of_limπ_eq {x : (quotients J hJ).lim
 
 variable (hJ hJ')
 
-/-- The map `M ⧸ Jₘ → N ⧸ J'ₙ` induced by `f`, between terms of the towers of quotients. -/
+/-- The map $`M / J_m \to N / J'_n` induced by {lean}`f`, between terms of the towers of quotients.
+-/
 private def quotientsMapQ {m n : ℕ} (h : J m ≤ (J' n).comap f) :
     (quotients J hJ).obj (op m) →ₛₗ[τ] (quotients J' hJ').obj (op n) :=
   (J m).mapQ (J' n) f h
@@ -322,8 +336,8 @@ private theorem quotientsMapQ_quotientsπ {m n : ℕ} (h : J m ≤ (J' n).comap 
 
 variable (hf : ∀ n, ∃ m, J m ≤ (J' n).comap f)
 
-/-- The `n`-th coordinate of `TauCeti.ModuleTower.limQuotientsMap`, computed at the order chosen
-by `hf`. -/
+/-- The {lean}`n`-th coordinate of {forward}`TauCeti.ModuleTower.limQuotientsMap`, computed at the
+order chosen by {lean}`hf`. -/
 private def limQuotientsMapCoord (n : ℕ) :
     (quotients J hJ).lim →ₛₗ[τ] (quotients J' hJ').obj (op n) :=
   quotientsMapQ hJ hJ' f (hf n).choose_spec ∘ₛₗ (quotients J hJ).limπ (hf n).choose
@@ -335,11 +349,11 @@ private theorem limQuotientsMapCoord_eq {x : (quotients J hJ).lim} {n m : ℕ}
   rw [limQuotientsMapCoord, LinearMap.comp_apply, ← hc, quotientsMapQ_quotientsπ]
   exact quotientsπ_eq_quotientsπ_of_limπ_eq f (hf n).choose_spec hm hc hb
 
-/-- **Functoriality of the completion.** A semilinear map `f : M → N` which is continuous for the
-linear topologies, in that for every `n` it carries some `Jₘ` into `J'ₙ`, induces a semilinear map
-`lim M ⧸ Jₙ → lim N ⧸ J'ₙ`. The `n`-th coordinate of the image of a point is the class of `f b`
-for any representative `b` of an `m`-th coordinate of the point with `f (Jₘ) ⊆ J'ₙ`
-(`TauCeti.ModuleTower.limπ_limQuotientsMap`). -/
+/-- *Functoriality of the completion.* A semilinear map $`f : M \to N` which is continuous for the
+linear topologies, in that for every $`n` it carries some $`J_m` into $`J'_n`, induces a semilinear
+map $`\lim M / J_n \to \lim N / J'_n`. The $`n`-th coordinate of the image of a point is the class
+of $`f(b)` for any representative $`b` of an $`m`-th coordinate of the point with
+$`f (J_m) \subseteq J'_n` ({forward}`TauCeti.ModuleTower.limπ_limQuotientsMap`). -/
 def limQuotientsMap : (quotients J hJ).lim →ₛₗ[τ] (quotients J' hJ').lim where
   toFun x := ⟨fun n ↦ limQuotientsMapCoord hJ hJ' f hf n x, (quotients J' hJ').mem_lim.2 fun n ↦ by
     obtain ⟨c, hc⟩ := quotientsπ_surjective J hJ _
@@ -353,15 +367,16 @@ def limQuotientsMap : (quotients J hJ).lim →ₛₗ[τ] (quotients J' hJ').lim 
   map_smul' r x := Subtype.ext <| funext fun n ↦
     map_smulₛₗ (limQuotientsMapCoord hJ hJ' f hf n) r x
 
-/-- The coordinates of the induced map: the `n`-th coordinate of the image of `x` is the class of
-`f b`, for any representative `b` of the `m`-th coordinate of `x` with `f (Jₘ) ⊆ J'ₙ`. -/
+/-- The coordinates of the induced map: the {lean}`n`-th coordinate of the image of {lean}`x` is the
+class of {lean}`f b`, for any representative {lean}`b` of the {lean}`m`-th coordinate of {lean}`x`
+with $`f (J_m) \subseteq J'_n`. -/
 theorem limπ_limQuotientsMap {x : (quotients J hJ).lim} {n m : ℕ} (hm : J m ≤ (J' n).comap f)
     {b : M} (hb : quotientsπ J hJ m b = (quotients J hJ).limπ m x) :
     (quotients J' hJ').limπ n (limQuotientsMap hJ hJ' f hf x) = quotientsπ J' hJ' n (f b) := by
   rw [limπ_apply]
   exact limQuotientsMapCoord_eq hJ hJ' f hf hm hb
 
-/-- The induced map extends `f`. -/
+/-- The induced map extends {lean}`f`. -/
 @[simp]
 theorem limQuotientsMap_toLimQuotients (b : M) :
     limQuotientsMap hJ hJ' f hf (toLimQuotients J hJ b) = toLimQuotients J' hJ' (f b) :=
@@ -380,8 +395,8 @@ theorem continuous_limQuotientsMap : Continuous (limQuotientsMap hJ hJ' f hf) :=
   rw [SetLike.mem_coe, LinearMap.mem_ker] at hx ⊢
   rw [limπ_limQuotientsMap hJ hJ' f hf hm (b := 0) (by rw [map_zero, hx]), map_zero, map_zero]
 
-/-- **Uniqueness of the induced map.** A continuous map `lim M ⧸ Jₙ → lim N ⧸ J'ₙ` extending `f`
-is `TauCeti.ModuleTower.limQuotientsMap hJ hJ' f hf`. -/
+/-- *Uniqueness of the induced map.* A continuous map $`\lim M / J_n \to \lim N / J'_n` extending
+{lean}`f` is {lean}`TauCeti.ModuleTower.limQuotientsMap hJ hJ' f hf`. -/
 theorem eq_limQuotientsMap {φ : (quotients J hJ).lim → (quotients J' hJ').lim} (hφ : Continuous φ)
     (h : ∀ b, φ (toLimQuotients J hJ b) = toLimQuotients J' hJ' (f b)) :
     φ = limQuotientsMap hJ hJ' f hf :=
@@ -412,10 +427,11 @@ theorem limQuotientsMap_comp {T : Type*} [Ring T] {τ' : S →+* T} {τ'' : R �
     LinearMap.comp_apply]
 
 variable {hJ hJ'} in
-/-- **A map whose extension to the completions is continuous carries some `Jₘ` into each `J'ₙ`.**
-If `φ : M → N` with `φ 0 = 0` and a continuous map `ψ : lim M ⧸ Jₙ → lim N ⧸ J'ₙ` satisfy
-`ψ ∘ ι = ι ∘ φ`, then for every `n` some `Jₘ` is carried into `J'ₙ` by `φ`. This is the converse of
-`TauCeti.ModuleTower.continuous_limQuotientsMap`, for maps that need not be additive. -/
+/-- *A map whose extension to the completions is continuous carries some $`J_m` into each $`J'_n`.*
+If $`\varphi : M \to N` with {lean}`φ 0 = 0` and a continuous map
+$`\psi : \lim M / J_n \to \lim N / J'_n` satisfy $`\psi \circ \iota = \iota \circ \varphi`, then for
+every {lean}`n` some $`J_m` is carried into $`J'_n` by {lean}`φ`. This is the converse of
+{name}`TauCeti.ModuleTower.continuous_limQuotientsMap`, for maps that need not be additive. -/
 theorem exists_forall_mem_of_continuous {φ : M → N} (hφ : φ 0 = 0)
     {ψ : (quotients J hJ).lim → (quotients J' hJ').lim} (hψ : Continuous ψ)
     (hφψ : ∀ x, ψ (toLimQuotients J hJ x) = toLimQuotients J' hJ' (φ x)) (n : ℕ) :

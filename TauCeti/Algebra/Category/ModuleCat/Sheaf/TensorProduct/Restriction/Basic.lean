@@ -10,22 +10,29 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.PushforwardZeroMonoidal
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of tensor products of sheaves of modules
 
-For a sheaf of commutative rings `R`, sheaves of `R`-modules `M` and `N`, and a continuous and
-cocontinuous functor between sites, this file identifies the pushforward of `M ⊗ N` with the tensor
-product of the pushforwards of `M` and `N`. Restriction to a slice site is the special case given by
-`Over.forget X`.
+For a sheaf of commutative rings $`R`, sheaves of $`R`-modules $`M` and $`N`, and a continuous and
+cocontinuous functor between sites, this file identifies the pushforward of $`M \otimes N` with the
+tensor product of the pushforwards of $`M` and $`N`. Restriction to a slice site is the special case
+given by {name (full := CategoryTheory.Over.forget)}`Over.forget` applied to $`X`.
 
-The proof combines `SheafOfModules.pushforwardSheafificationIso` with Mathlib's monoidal structure
-on `PresheafOfModules.pushforward₀OfCommRingCat`. No formalization is vendored.
+The proof combines
+{name (full := TauCeti.SheafOfModules.pushforwardSheafificationIso)}`SheafOfModules.pushforwardSheafificationIso`
+with Mathlib's monoidal structure on {name}`PresheafOfModules.pushforward₀OfCommRingCat`. No
+formalization is vendored.
 
 ## Main declarations
 
-* `SheafOfModules.pushforwardTensorProductIso` is the generic comparison;
-* `SheafOfModules.overTensorProductIso` specializes it to restriction over an object.
+* {forward (full := TauCeti.SheafOfModules.pushforwardTensorProductIso)}`SheafOfModules.pushforwardTensorProductIso`
+  is the generic comparison;
+* {forward (full := TauCeti.SheafOfModules.overTensorProductIso)}`SheafOfModules.overTensorProductIso`
+  specializes it to restriction over an object.
 
 The slice-site comparison lets tensor-product constructions be transported to a common
 restriction. In particular, it is used to combine local trivializations of invertible and finite
@@ -64,8 +71,9 @@ omit [F.IsCocontinuous J K] [HasWeakSheafify J AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Pushforward of modules over a sheaf of commutative rings, with commutativity forgotten on the
-coefficient sheaves. After unfolding `ringCatSheaf` and `sheafPushforwardContinuous`, the source
-and target coefficient sheaves are definitionally equal. -/
+coefficient sheaves. After unfolding {name}`ringCatSheaf` and
+{name (full := CategoryTheory.Functor.sheafPushforwardContinuous)}`sheafPushforwardContinuous`, the
+source and target coefficient sheaves are definitionally equal. -/
 abbrev pushforwardModule :
     SheafOfModules.{u} (ringCatSheaf R) ⥤
       SheafOfModules.{u} (ringCatSheaf (pushforwardCommRing (J := J) (K := K) F R)) :=
@@ -89,9 +97,10 @@ def pushforwardTensorProductIso
       ((pushforwardModule (J := J) (K := K) F R).obj M)
       ((pushforwardModule (J := J) (K := K) F R).obj N)).symm
 
-/-- For each object of the site, restriction of a tensor product is isomorphic to the tensor
-product of the restrictions. The coefficient sheaves on the target are definitionally equal after
-unfolding `ringCatSheaf`, `Sheaf.over`, and `sheafPushforwardContinuous`. -/
+/-- For each object of the site, restriction of a tensor product is isomorphic to the tensor product
+of the restrictions. The coefficient sheaves on the target are definitionally equal after unfolding
+{name}`ringCatSheaf`, {name}`Sheaf.over`, and
+{name (full := CategoryTheory.Functor.sheafPushforwardContinuous)}`sheafPushforwardContinuous`. -/
 def overTensorProductIso (M N : SheafOfModules.{u} (ringCatSheaf R)) (X : D)
     [(K.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
     [HasWeakSheafify (K.over X) AddCommGrpCat.{u}]
@@ -99,7 +108,7 @@ def overTensorProductIso (M N : SheafOfModules.{u} (ringCatSheaf R)) (X : D)
     (tensorProduct R M N).over X ≅ tensorProduct (R.over X) (M.over X) (N.over X) :=
   pushforwardTensorProductIso (J := K.over X) (K := K) (Over.forget X) R M N
 
-/-- The forward map of `pushforwardTensorProductIso` is the sheafification comparison composed
+/-- The forward map of {name}`pushforwardTensorProductIso` is the sheafification comparison composed
 with the tensorator of the pushforward, read through the defining identifications of the two
 tensor products. -/
 @[simp]
@@ -119,8 +128,8 @@ theorem pushforwardTensorProductIso_hom (M N : SheafOfModules.{u} (ringCatSheaf 
   -- and the two sides are identified by unfolding `Iso.trans`.
   rfl
 
-/-- The forward map of `overTensorProductIso` is the slice-site instance of
-`pushforwardTensorProductIso_hom`. -/
+/-- The forward map of {name}`overTensorProductIso` is the slice-site instance of
+{name}`pushforwardTensorProductIso_hom`. -/
 @[simp]
 theorem overTensorProductIso_hom (M N : SheafOfModules.{u} (ringCatSheaf R)) (X : D)
     [(K.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]

@@ -8,24 +8,27 @@ module
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Algebra.CharP.Frobenius.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on tensor products
 
 The tensor product of Frobenius endomorphisms agrees with Frobenius on the tensor product over a
-finite field (`TauCeti.tensorProductMap_frobeniusAlgHom_pow`); this identity makes Frobenius
-commute with bialgebra comultiplication, allowing the algebra endomorphism to be promoted to a
-bialgebra endomorphism. Over an arbitrary commutative semiring `k`, surjectivity of Frobenius
-transfers from two `k`-algebras to their tensor product
-(`TauCeti.frobenius_surjective_tensorProduct`), which feeds Witt-vector base change. Over a
-perfect commutative semiring, the `p ^ n`-th power of a tensor lies in the image of the tensor
-product of the subalgebras of `p ^ n`-th powers
-(`TauCeti.pow_mem_range_map_iterateFrobeniusRange`), which makes the subalgebra of `p ^ n`-th
-powers of a bialgebra stable under comultiplication.
+finite field ({forward}`TauCeti.tensorProductMap_frobeniusAlgHom_pow`); this identity makes
+Frobenius commute with bialgebra comultiplication, allowing the algebra endomorphism to be promoted
+to a bialgebra endomorphism. Over an arbitrary commutative semiring $`k`, surjectivity of Frobenius
+transfers from two $`k`-algebras to their tensor product
+({forward}`TauCeti.frobenius_surjective_tensorProduct`), which feeds Witt-vector base change. Over a
+perfect commutative semiring, the $`p^n`-th power of a tensor lies in the image of the tensor
+product of the subalgebras of $`p^n`-th powers
+({forward}`TauCeti.pow_mem_range_map_iterateFrobeniusRange`), which makes the subalgebra of
+$`p^n`-th powers of a bialgebra stable under comultiplication.
 
 ## References
 
-* Mathlib's `FiniteField.frobeniusAlgHom`, the finite-field Frobenius algebra endomorphism.
+* Mathlib's {name}`FiniteField.frobeniusAlgHom`, the finite-field Frobenius algebra endomorphism.
 -/
 
 public section
@@ -39,8 +42,8 @@ universe u v w
 variable (K : Type u) (S : Type v) (T : Type w)
   [Field K] [Fintype K] [CommRing S] [CommRing T] [Algebra K S] [Algebra K T]
 
-/-- The tensor product of the `n`th Frobenius iterates is the `n`th Frobenius iterate of the
-tensor product over the finite field `K`. -/
+/-- The tensor product of the {lean}`n`th Frobenius iterates is the {lean}`n`th Frobenius iterate of
+the tensor product over the finite field {lean}`K`. -/
 @[simp]
 theorem tensorProductMap_frobeniusAlgHom_pow (n : ℕ) :
     Algebra.TensorProduct.map (FiniteField.frobeniusAlgHom K S ^ n)
@@ -49,8 +52,8 @@ theorem tensorProductMap_frobeniusAlgHom_pow (n : ℕ) :
   Algebra.TensorProduct.ext' fun _ _ => by
     simp [FiniteField.coe_frobeniusAlgHom, pow_iterate, Algebra.TensorProduct.tmul_pow]
 
-/-- If Frobenius is surjective on two `k`-algebras `R` and `B`, then it is surjective on their
-tensor product `R ⊗[k] B`. -/
+/-- If Frobenius is surjective on two {lean}`k`-algebras {lean}`R` and {lean}`B`, then it is
+surjective on their tensor product $`R \otimes_{k} B`. -/
 theorem frobenius_surjective_tensorProduct {k R B : Type*} [CommSemiring k] [CommSemiring R]
     [CommSemiring B] [Algebra k R] [Algebra k B] {p : ℕ} [ExpChar R p] [ExpChar B p]
     [ExpChar (R ⊗[k] B) p] (hfrobR : Function.Surjective (frobenius R p))
@@ -63,8 +66,8 @@ theorem frobenius_surjective_tensorProduct {k R B : Type*} [CommSemiring k] [Com
       exact ⟨r' ⊗ₜ[k] b', by simp [← hr', ← hb', frobenius_def, Algebra.TensorProduct.tmul_pow]⟩)
     (fun _ _ ⟨x', hx'⟩ ⟨y', hy'⟩ ↦ ⟨x' + y', by rw [map_add, hx', hy']⟩)
 
-/-- The `p ^ n`-th power of a tensor lies in the image of the tensor product of the subalgebras
-of `p ^ n`-th powers. For a bialgebra this makes the subalgebra of `p ^ n`-th powers stable under
+/-- The $`p^n`-th power of a tensor lies in the image of the tensor product of the subalgebras
+of $`p^n`-th powers. For a bialgebra this makes the subalgebra of $`p^n`-th powers stable under
 comultiplication. -/
 theorem pow_mem_range_map_iterateFrobeniusRange {k A B : Type*} [CommSemiring k] [CommSemiring A]
     [CommSemiring B] [Algebra k A] [Algebra k B] {p n : ℕ} [ExpChar k p] [PerfectRing k p]

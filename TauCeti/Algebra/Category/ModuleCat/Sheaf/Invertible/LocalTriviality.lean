@@ -6,30 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local trivializations of invertible sheaves
 
-An invertible sheaf is locally free on a one-element basis. This file turns the
-singleton-indexed free presentations in `SheafOfModules.IsInvertible` into the standard
-geometric formulation: on every member of a cover, the sheaf is isomorphic to the free sheaf
-on `PUnit`.
+An invertible sheaf is locally free on a one-element basis. This file turns the singleton-indexed
+free presentations in
+{name (full := TauCeti.SheafOfModules.IsInvertible)}`SheafOfModules.IsInvertible` into the standard
+geometric formulation: on every member of a cover, the sheaf is isomorphic to the free sheaf on
+{name}`PUnit`.
 
-The structure `SheafOfModules.LocalTrivializations M` records such a cover and its
+The structure {forward}`SheafOfModules.LocalTrivializations` of $`M` records such a cover and its
 trivializing isomorphisms. The two formulations are equivalent:
 
-* `SheafOfModules.LocalGeneratorsData.IsInvertible.trivializationIso` standardizes each
+* {forward}`SheafOfModules.LocalGeneratorsData.IsInvertible.trivializationIso` standardizes each
   rank-one free presentation;
-* `LocalTrivializations.ofIso` transports a local trivialization atlas along an isomorphism;
-* `LocalTrivializations.isInvertible` recovers the local-generator formulation;
-* `LocalTrivializations.ofIsInvertible` constructs local trivializations from an invertible
-  sheaf;
-* `LocalTrivializations.nonempty_iff_isInvertible` characterizes invertibility by the existence
-  of local trivializations.
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.ofIso)}`LocalTrivializations.ofIso`
+  transports a local trivialization atlas along an isomorphism;
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.isInvertible)}`LocalTrivializations.isInvertible`
+  recovers the local-generator formulation;
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.ofIsInvertible)}`LocalTrivializations.ofIsInvertible`
+  constructs local trivializations from an invertible sheaf;
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.nonempty_iff_isInvertible)}`LocalTrivializations.nonempty_iff_isInvertible`
+  characterizes invertibility by the existence of local trivializations.
 
 This local-triviality interface is the form needed to prove that tensor products and duals of
 invertible sheaves remain invertible. The construction reuses Mathlib's free-sheaf functor and
-`LocalGeneratorsData`; no formalization is vendored.
+{name (full := SheafOfModules.LocalGeneratorsData)}`LocalGeneratorsData`; no formalization is
+vendored.
 -/
 
 public section
@@ -52,7 +59,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 /-- A local trivialization atlas for a sheaf of modules. It consists of a cover of the terminal
 object and, over every member of the cover, an isomorphism from the standard free rank-one
-sheaf to the restriction of `M`. -/
+sheaf to the restriction of {lean}`M`. -/
 structure LocalTrivializations (M : SheafOfModules.{u} R) where
   /-- The indexing type of the trivializing cover. -/
   I : Type u₁
@@ -60,14 +67,14 @@ structure LocalTrivializations (M : SheafOfModules.{u} R) where
   X : I → C
   /-- The chosen objects cover the terminal object. -/
   coversTop : J.CoversTop X
-  /-- The isomorphism from the standard free rank-one sheaf to `M` on each member of the
+  /-- The isomorphism from the standard free rank-one sheaf to {lean}`M` on each member of the
   cover. -/
   iso (i : I) :
     _root_.SheafOfModules.free (R := R.over (X i)) PUnit ≅ M.over (X i)
 
 
 /-- A rank-one free presentation on a member of a cover, standardized to an isomorphism from
-the free sheaf on `PUnit`. -/
+the free sheaf on {name}`PUnit`. -/
 def _root_.SheafOfModules.LocalGeneratorsData.IsInvertible.trivializationIso
     {q : SheafOfModules.LocalGeneratorsData M}
     (hq : SheafOfModules.LocalGeneratorsData.IsInvertible q) (i : q.I) :

@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 
+set_option doc.verso true
+
 /-!
 # Inverses of isomorphisms of semimodules
 
-An isomorphism in `SemimoduleCat R` whose forward map is a given linear equivalence has the
-inverse of that equivalence as its inverse map. This reads the inverse of an isomorphism off a
-computation of its forward map, through `CategoryTheory.Iso.toLinearEquivₛ`.
+An isomorphism in the category {name}`SemimoduleCat` of semimodules over a semiring $`R` whose
+forward map is a given linear equivalence has the inverse of that equivalence as its inverse map.
+This reads the inverse of an isomorphism off a computation of its forward map, through
+{name}`CategoryTheory.Iso.toLinearEquivₛ`.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace SemimoduleCat
 
 variable {R : Type*} [Semiring R] {M N : SemimoduleCat R}
 
-/-- If the forward map of an isomorphism of semimodules is the linear equivalence `f`, then its
-inverse map is `f.symm`. -/
+/-- If the forward map of an isomorphism of semimodules is the linear equivalence {lean}`f`, then
+its inverse map is {lean}`f.symm`. -/
 theorem inv_hom_eq_symm_toLinearMap (e : M ≅ N) {f : M ≃ₗ[R] N}
     (h : e.hom.hom = f.toLinearMap) : e.inv.hom = f.symm.toLinearMap := by
   obtain rfl : e.toLinearEquivₛ = f := LinearEquiv.toLinearMap_injective h

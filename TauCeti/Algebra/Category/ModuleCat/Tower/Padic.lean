@@ -13,34 +13,47 @@ import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.Algebra.Category.ModuleCat.Tower.Compact
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `lim` and `lim¹` of the multiplication-by-`p` tower
+# $`\lim` and $`\lim^1` of the multiplication-by-$`p` tower
 
-Let `p` be a prime and consider the tower of integers `ℤ ← ℤ ← ℤ ← ⋯` whose transition maps are
-multiplication by `p`, `ModuleTower.multiplicationTower (p : ℤ)`. Its limit vanishes
-(`ModuleTower.lim_multiplicationTower_eq_bot`), but its first derived limit is the nonzero group
-`ℤ_p ⧸ ℤ`: sending a family `(aₙ)` to the `p`-adically convergent sum `∑ₙ pⁿ aₙ` induces an
-isomorphism `lim¹ ≃ ℤ_[p] ⧸ ℤ`. Consequently the tower is not Mittag-Leffler, so the hypothesis
-of `ModuleTower.subsingleton_limOne_of_isMittagLeffler` cannot be dropped. The tower is the basic
-example of a nonvanishing `lim¹`: for instance the degree-zero homology of the tower of complexes
-`ℤ → ℤ/pⁿ⁺¹` is the multiplication-by-`p` tower (up to isomorphism), and its `lim¹` appears in the
-Milnor sequence of that tower.
+Let $`p` be a prime and consider the tower of integers
+$`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` whose transition maps
+are multiplication by $`p`,
+{forward_lean (ns := TauCeti.ModuleTower)}`ModuleTower.multiplicationTower (p : ℤ)`. Its limit
+vanishes
+({name (full := TauCeti.ModuleTower.lim_multiplicationTower_eq_bot)}`ModuleTower.lim_multiplicationTower_eq_bot`),
+but its first derived limit is the nonzero group $`\mathbb{Z}_p / \mathbb{Z}`: sending a family
+$`(a_n)` to the $`p`-adically convergent sum $`\sum_n p^n a_n` induces an isomorphism
+$`\lim^1 \simeq \mathbb{Z}_p / \mathbb{Z}`. Consequently the tower is not Mittag-Leffler, so the
+hypothesis of
+{name (full := TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler)}`ModuleTower.subsingleton_limOne_of_isMittagLeffler`
+cannot be dropped. The tower is the basic example of a nonvanishing $`\lim^1`: for instance the
+degree-zero homology of the tower of complexes $`\mathbb{Z} \to \mathbb{Z}/p^{n+1}` is the
+multiplication-by-$`p` tower (up to isomorphism), and its $`\lim^1` appears in the Milnor sequence
+of that tower.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.padicSum`: the `p`-adic summation map `(aₙ) ↦ ∑ₙ pⁿ aₙ` on the product of the
-  terms, with `TauCeti.ModuleTower.hasSum_padicSum`.
-* `TauCeti.ModuleTower.padicSum_shift`: the telescoping identity `∑ₙ pⁿ (xₙ - p xₙ₊₁) = x₀`.
-* `TauCeti.ModuleTower.padicSum_surjective`: every `p`-adic integer is such a sum.
-* `TauCeti.ModuleTower.mem_range_shift_multiplicationTower_iff`: a family lies in the image of the
-  shift map iff its `p`-adic sum is an integer.
-* `TauCeti.ModuleTower.limOneMultiplicationTowerEquiv`: the isomorphism `lim¹ ≃ ℤ_[p] ⧸ ℤ`.
-* `TauCeti.ModuleTower.not_isMittagLeffler_multiplicationTower`: the tower is not Mittag-Leffler.
+* {forward}`TauCeti.ModuleTower.padicSum`: the $`p`-adic summation map
+  $`(a_n) \mapsto \sum_n p^n a_n` on the product of the terms, with
+  {forward}`TauCeti.ModuleTower.hasSum_padicSum`.
+* {forward}`TauCeti.ModuleTower.padicSum_shift`: the telescoping identity
+  $`\sum_n p^n (x_n - p x_{n+1}) = x_0`.
+* {forward}`TauCeti.ModuleTower.padicSum_surjective`: every $`p`-adic integer is such a sum.
+* {forward}`TauCeti.ModuleTower.mem_range_shift_multiplicationTower_iff`: a family lies in the image
+  of the shift map iff its $`p`-adic sum is an integer.
+* {forward}`TauCeti.ModuleTower.limOneMultiplicationTowerEquiv`: the isomorphism
+  $`\lim^1 \simeq \mathbb{Z}_p / \mathbb{Z}`.
+* {forward}`TauCeti.ModuleTower.not_isMittagLeffler_multiplicationTower`: the tower is not
+  Mittag-Leffler.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 * [Stacks: More on Algebra, Lemma 15.88.1, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
 -/
 
@@ -54,8 +67,8 @@ namespace ModuleTower
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The `p`-adic summation map `(aₙ) ↦ ∑ₙ pⁿ aₙ` from the product of the terms of the
-multiplication-by-`p` tower of integers to `ℤ_[p]`. -/
+/-- The {lean}`p`-adic summation map $`(a_n) \mapsto \sum_n p^n a_n` from the product of the terms
+of the multiplication-by-{lean}`p` tower of integers to $`\mathbb{Z}_p`. -/
 def padicSum : (multiplicationTower (p : ℤ)).Product →+ ℤ_[p] :=
   AddMonoidHom.mk' (fun a ↦
     ∑' n, (p : ℤ_[p]) ^ n * (multiplicationTowerProductEquiv (p : ℤ) a n : ℤ_[p])) fun a b ↦ by
@@ -67,14 +80,14 @@ theorem padicSum_apply (a : (multiplicationTower (p : ℤ)).Product) :
       ∑' n, (p : ℤ_[p]) ^ n * (multiplicationTowerProductEquiv (p : ℤ) a n : ℤ_[p]) :=
   (rfl)
 
-/-- The series `∑ₙ pⁿ aₙ` converges in `ℤ_[p]` to `padicSum p a`. -/
+/-- The series $`\sum_n p^n a_n` converges in $`\mathbb{Z}_p` to {lean}`padicSum p a`. -/
 theorem hasSum_padicSum (a : (multiplicationTower (p : ℤ)).Product) :
     HasSum (fun n ↦ (p : ℤ_[p]) ^ n * (multiplicationTowerProductEquiv (p : ℤ) a n : ℤ_[p]))
       (padicSum p a) :=
   (PadicInt.summable_pow_mul _).hasSum
 
-/-- **Telescoping**: the `p`-adic sum of the shift of a family `x` is its zeroth term,
-`∑ₙ pⁿ (xₙ - xₙ₊₁ p) = x₀`. -/
+/-- *Telescoping*: the {lean}`p`-adic sum of the shift of a family {lean}`x` is its zeroth term,
+$`\sum_n p^n (x_n - x_{n+1} p) = x_0`. -/
 @[simp]
 theorem padicSum_shift (x : (multiplicationTower (p : ℤ)).Product) :
     padicSum p ((multiplicationTower (p : ℤ)).shift x) =
@@ -91,8 +104,8 @@ theorem padicSum_shift (x : (multiplicationTower (p : ℤ)).Product) :
   rw [padicSum_apply, tsum_congr hterm, hf.tsum_sub hf', hf.tsum_eq_zero_add, add_sub_cancel_right]
   simp [f]
 
-/-- **Every `p`-adic integer is a `p`-adic sum** `∑ₙ pⁿ aₙ` of integers: take for `aₙ` the
-`n`-th base-`p` digit, read off from the truncations `PadicInt.appr`. -/
+/-- *Every {lean}`p`-adic integer is a {lean}`p`-adic sum* $`\sum_n p^n a_n` of integers: take for
+$`a_n` the $`n`-th base-{lean}`p` digit, read off from the truncations {name}`PadicInt.appr`. -/
 theorem padicSum_surjective : Function.Surjective (padicSum p) := by
   intro z
   have hd (n : ℕ) : p ^ n ∣ z.appr (n + 1) - z.appr n :=
@@ -110,8 +123,8 @@ theorem padicSum_surjective : Function.Surjective (padicSum p) := by
   refine ⟨a, ((PadicInt.summable_pow_mul _).hasSum_iff_tendsto_nat.2 ?_).tsum_eq⟩
   simpa only [hpartial] using PadicInt.tendsto_appr z
 
-/-- **The image of the shift map of the multiplication-by-`p` tower** consists exactly of the
-families `(aₙ)` whose `p`-adic sum `∑ₙ pⁿ aₙ` is an integer. -/
+/-- *The image of the shift map of the multiplication-by-{lean}`p` tower* consists exactly of the
+families $`(a_n)` whose {lean}`p`-adic sum $`\sum_n p^n a_n` is an integer. -/
 theorem mem_range_shift_multiplicationTower_iff {a : (multiplicationTower (p : ℤ)).Product} :
     a ∈ LinearMap.range (multiplicationTower (p : ℤ)).shift ↔
       ∃ m : ℤ, (m : ℤ_[p]) = padicSum p a := by
@@ -138,8 +151,9 @@ theorem mem_range_shift_multiplicationTower_iff {a : (multiplicationTower (p : �
     refine mul_left_cancel₀ (pow_ne_zero N (Int.natCast_ne_zero.2 (Fact.out : p.Prime).ne_zero)) ?_
     linear_combination h - hx N
 
-/-- **`lim¹` of the multiplication-by-`p` tower is `ℤ_[p] ⧸ ℤ`**, the isomorphism being induced
-by the `p`-adic summation map `(aₙ) ↦ ∑ₙ pⁿ aₙ` (`limOneMultiplicationTowerEquiv_mk`). -/
+/-- *$`\lim^1` of the multiplication-by-{lean}`p` tower is $`\mathbb{Z}_p / \mathbb{Z}`*, the
+isomorphism being induced by the {lean}`p`-adic summation map $`(a_n) \mapsto \sum_n p^n a_n`
+({forward}`limOneMultiplicationTowerEquiv_mk`). -/
 def limOneMultiplicationTowerEquiv :
     (multiplicationTower (p : ℤ)).limOne ≃+ ℤ_[p] ⧸ (Int.castAddHom ℤ_[p]).range :=
   -- The `Submodule` quotient `limOne` is by definition the `QuotientAddGroup` quotient by
@@ -152,15 +166,15 @@ def limOneMultiplicationTowerEquiv :
       ((QuotientAddGroup.mk' (Int.castAddHom ℤ_[p]).range).comp (padicSum p))
       ((QuotientAddGroup.mk'_surjective _).comp (padicSum_surjective p)))
 
-/-- `limOneMultiplicationTowerEquiv` sends the class in `lim¹` of a family `(aₙ)` to the class in
-`ℤ_[p] ⧸ ℤ` of its `p`-adic sum `∑ₙ pⁿ aₙ`. -/
+/-- {name}`limOneMultiplicationTowerEquiv` sends the class in $`\lim^1` of a family $`(a_n)` to the
+class in $`\mathbb{Z}_p / \mathbb{Z}` of its {lean}`p`-adic sum $`\sum_n p^n a_n`. -/
 @[simp]
 theorem limOneMultiplicationTowerEquiv_mk (a : (multiplicationTower (p : ℤ)).Product) :
     limOneMultiplicationTowerEquiv p (Submodule.Quotient.mk a) = (padicSum p a : ℤ_[p] ⧸ _) :=
   -- `Submodule.Quotient.mk a` is by definition `QuotientAddGroup.mk a`, as noted above
   (rfl)
 
-/-- `lim¹` of the multiplication-by-`p` tower is nonzero. -/
+/-- $`\lim^1` of the multiplication-by-{lean}`p` tower is nonzero. -/
 instance nontrivial_limOne_multiplicationTower :
     Nontrivial (multiplicationTower (p : ℤ)).limOne :=
   have : Nontrivial (ℤ_[p] ⧸ (Int.castAddHom ℤ_[p]).range) :=
@@ -168,7 +182,7 @@ instance nontrivial_limOne_multiplicationTower :
       (h ▸ AddSubgroup.mem_top z : z ∈ (Int.castAddHom ℤ_[p]).range)
   (limOneMultiplicationTowerEquiv p).symm.injective.nontrivial
 
-/-- **The multiplication-by-`p` tower is not Mittag-Leffler**, since its `lim¹` does not
+/-- *The multiplication-by-{lean}`p` tower is not Mittag-Leffler*, since its $`\lim^1` does not
 vanish. -/
 theorem not_isMittagLeffler_multiplicationTower :
     ¬(multiplicationTower (p : ℤ)).IsMittagLeffler := fun h ↦

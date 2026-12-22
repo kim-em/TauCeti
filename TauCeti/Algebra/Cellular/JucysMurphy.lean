@@ -7,59 +7,66 @@ module
 
 public import TauCeti.Algebra.Cellular.Basic
 public import TauCeti.LinearAlgebra.Matrix.Triangular.Eigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jucys–Murphy elements of cellular algebras and Gram determinants
 
-Let `c` be a cellular basis of an `R`-algebra `A`, with cells `μ` and index sets `M μ`, each
-`M μ` carrying a partial order. Following Mathas, a family `L i` of elements of `A` is a family of
-**Jucys–Murphy elements** for `c`, with contents `content μ s i`, when the `L i` commute, are fixed
-by the anti-involution, and act triangularly on the cellular basis: modulo the cells strictly
-below `μ`,
+Let $`c` be a cellular basis of an $`R`-algebra $`A`, with cells $`\mu` and index sets $`M \mu`,
+each $`M \mu` carrying a partial order. Following Mathas, a family $`L(i)` of elements of $`A` is a
+family of *Jucys–Murphy elements* for $`c`, with contents $`\operatorname{content}(\mu, s, i)`, when
+the $`L(i)` commute, are fixed by the anti-involution, and act triangularly on the cellular basis:
+modulo the cells strictly below $`\mu`,
 
-`L i * C μ s t ≡ content μ s i • C μ s t + ∑ (s < u), r u • C μ u t`.
+$`L(i) \cdot C(\mu, s, t) \equiv \operatorname{content}(\mu, s, i) \cdot C(\mu, s, t) + \sum_{s < u} r(u) \cdot C(\mu, u, t)`.
 
 For Murphy's cellular basis of a type-A Hecke algebra, the additive Jucys–Murphy elements form
 such a family, with the quantum integers of the contents of the tableaux as contents and the
 dominance order on standard tableaux (Mathas, Example 2.15).
 
-The cell representation of each `L i` is then triangular on the standard basis of the cell module
-`W(μ)`, with diagonal entries the contents, and the Gram matrix of the cell form is invariant under
-it. When the contents separate the elements of `M μ` by units, the cell module therefore has a
-unitriangular basis of joint eigenvectors of the `L i`, its **seminormal basis**
-`TauCeti.triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t`, on which `L i` acts by
-`content μ t i`. The seminormal basis is orthogonal for the cell form, and the Gram determinant of
-the cell `μ` is the product of the values `γ_t` of the cell form on its vectors
-(`TauCeti.CellularBasis.IsJucysMurphyFamily.det_gramMatrix_eq_prod`). Only the separation of the
-contents inside the cell `μ` is needed; no separation across cells, and no field, is assumed.
+The cell representation of each $`L(i)` is then triangular on the standard basis of the cell module
+$`W(\mu)`, with diagonal entries the contents, and the Gram matrix of the cell form is invariant
+under it. When the contents separate the elements of $`M \mu` by units, the cell module therefore
+has a unitriangular basis of joint eigenvectors of the $`L(i)`, its *seminormal basis*
+$`\operatorname{triangularEigenvector}(i \mapsto \operatorname{cellRep}_c(\mu, L(i)), t)`, on which
+$`L(i)` acts by $`\operatorname{content}(\mu, t, i)`. The seminormal basis is orthogonal for the
+cell form, and the Gram determinant of the cell $`\mu` is the product of the values $`\gamma_t` of
+the cell form on its vectors
+({forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.det_gramMatrix_eq_prod`). Only the separation
+of the contents inside the cell $`\mu` is needed; no separation across cells, and no field, is
+assumed.
 
 ## Main definitions
 
-* `TauCeti.CellularBasis.IsJucysMurphyFamily c L content`: the elements `L i` are a family of
-  Jucys–Murphy elements of the cellular basis `c` with contents `content`.
-* `TauCeti.CellularBasis.IsJucysMurphyFamily.seminormalBasis`: the seminormal basis of a cell
-  module, as a `Module.Basis`.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily` $`c` $`L` $`\operatorname{content}`: the
+  elements $`L(i)` are a family of Jucys–Murphy elements of the cellular basis $`c` with contents
+  $`\operatorname{content}`.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.seminormalBasis`: the seminormal basis of a
+  cell module, as a {name}`Module.Basis`.
 
 ## Main results
 
-* `TauCeti.CellularBasis.IsJucysMurphyFamily.cellRep_apply_of_not_le`,
-  `TauCeti.CellularBasis.IsJucysMurphyFamily.cellRep_apply_self`: the cell representation of a
-  Jucys–Murphy element is triangular with the contents on the diagonal.
-* `TauCeti.CellularBasis.IsJucysMurphyFamily.triangularEigenvector_apply_self`,
-  `TauCeti.CellularBasis.IsJucysMurphyFamily.triangularEigenvector_apply_of_not_le`: the seminormal
-  basis is unitriangular with respect to the standard basis of the cell module.
-* `TauCeti.CellularBasis.IsJucysMurphyFamily.cellRep_mulVec_triangularEigenvector`: the seminormal
-  basis vectors are joint eigenvectors, with the contents as eigenvalues.
-* `TauCeti.CellularBasis.IsJucysMurphyFamily.eq_triangularEigenvector`: the seminormal basis vector
-  at `t` is the only unitriangular joint eigenvector with the contents of `t` as eigenvalues.
-* `IsJucysMurphyFamily.triangularEigenvector_dotProduct_gramMatrix_mulVec_eq_zero`: the
-  seminormal basis is orthogonal for the cell form.
-* `TauCeti.CellularBasis.IsJucysMurphyFamily.det_gramMatrix_eq_prod`: the Gram determinant is the
-  product of the values of the cell form on the seminormal basis.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.cellRep_apply_of_not_le`,
+  {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.cellRep_apply_self`: the cell representation
+  of a Jucys–Murphy element is triangular with the contents on the diagonal.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.triangularEigenvector_apply_self`,
+  {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.triangularEigenvector_apply_of_not_le`: the
+  seminormal basis is unitriangular with respect to the standard basis of the cell module.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.cellRep_mulVec_triangularEigenvector`: the
+  seminormal basis vectors are joint eigenvectors, with the contents as eigenvalues.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.eq_triangularEigenvector`: the seminormal
+  basis vector at $`t` is the only unitriangular joint eigenvector with the contents of $`t` as
+  eigenvalues.
+* {forward (full := TauCeti.CellularBasis.IsJucysMurphyFamily.triangularEigenvector_dotProduct_gramMatrix_mulVec_eq_zero)}`IsJucysMurphyFamily.triangularEigenvector_dotProduct_gramMatrix_mulVec_eq_zero`:
+  the seminormal basis is orthogonal for the cell form.
+* {forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.det_gramMatrix_eq_prod`: the Gram determinant
+  is the product of the values of the cell form on the seminormal basis.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*, J. Reine Angew. Math.
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_, J. Reine Angew. Math.
   619 (2008), 141–173, Sections 2 and 3.
 -/
 
@@ -74,10 +81,11 @@ namespace CellularBasis
 variable {R A Λ ι : Type*} [CommRing R] [Ring A] [Algebra R A] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)] [∀ μ, PartialOrder (M μ)]
 
-/-- The elements `L i` form a **family of Jucys–Murphy elements** of the cellular basis `c`, with
-contents `content μ s i`, in the sense of Mathas: they commute, they are fixed by the
-anti-involution, and modulo the cells strictly below `μ`,
-`L i * C μ s t ≡ content μ s i • C μ s t + ∑ (s < u), r u • C μ u t`. -/
+/-- The elements $`L(i)` form a *family of Jucys–Murphy elements* of the cellular basis {lean}`c`,
+with contents $`\operatorname{content}(\mu, s, i)`, in the sense of Mathas: they commute, they are
+fixed by the anti-involution, and modulo the cells strictly below $`\mu`,
+$`L(i) \cdot C(\mu, s, t) \equiv \operatorname{content}(\mu, s, i) \cdot C(\mu, s, t) + \sum_{s < u} r(u) \cdot C(\mu, u, t)`.
+-/
 structure IsJucysMurphyFamily (c : CellularBasis R A M) (L : ι → A)
     (content : ∀ μ, M μ → ι → R) : Prop where
   /-- The Jucys–Murphy elements commute. -/
@@ -96,8 +104,8 @@ namespace IsJucysMurphyFamily
 variable [∀ μ, DecidableEq (M μ)] {c : CellularBasis R A M} {L : ι → A}
   {content : ∀ μ, M μ → ι → R}
 
-/-- The entries of the cell representation of a Jucys–Murphy element: its coefficient at `(u, s)`
-is the content of `s` when `u = s`, plus a coefficient that vanishes unless `s < u`. -/
+/-- The entries of the cell representation of a Jucys–Murphy element: its coefficient at $`(u, s)`
+is the content of {lean}`s` when $`u = s`, plus a coefficient that vanishes unless $`s < u`. -/
 private theorem cellRep_apply_eq_ite_add (h : c.IsJucysMurphyFamily L content) (i : ι) (μ : Λ)
     (u s : M μ) :
     ∃ r : M μ → R, (∀ u, ¬ s < u → r u = 0) ∧
@@ -108,8 +116,8 @@ private theorem cellRep_apply_eq_ite_add (h : c.IsJucysMurphyFamily L content) (
   classical
   simp [Finsupp.single_apply]
 
-/-- The cell representation of a Jucys–Murphy element is lower triangular: its entry `(u, s)`
-vanishes unless `s ≤ u`. -/
+/-- The cell representation of a Jucys–Murphy element is lower triangular: its entry $`(u, s)`
+vanishes unless $`s \le u`. -/
 theorem cellRep_apply_of_not_le (h : c.IsJucysMurphyFamily L content) (i : ι) {μ : Λ}
     {s u : M μ} (hsu : ¬ s ≤ u) : c.cellRep μ (L i) u s = 0 := by
   obtain ⟨r, hr, he⟩ := h.cellRep_apply_eq_ite_add i μ u s
@@ -134,23 +142,23 @@ private theorem cellRep_triangular (h : c.IsJucysMurphyFamily L content) (μ : �
     ∀ i (s r : M μ), ¬ r ≤ s → c.cellRep μ (L i) s r = 0 :=
   fun i _ _ hrs ↦ h.cellRep_apply_of_not_le i hrs
 
-/-- Contents separating elements of `M μ` by units separate them through the diagonal entries of
-the cell representations. -/
+/-- Contents separating elements of {lean}`M μ` by units separate them through the diagonal entries
+of the cell representations. -/
 private theorem cellRep_sep (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     {P : M μ → M μ → Prop} (hsep : ∀ s u, P s u → ∃ i, IsUnit (content μ s i - content μ u i)) :
     ∀ s u, P s u → ∃ i, IsUnit (c.cellRep μ (L i) s s - c.cellRep μ (L i) u u) := by
   simpa [h.cellRep_apply_self] using hsep
 
-/-- The seminormal basis vector at `t` has coordinate `1` at `t`, provided the contents separate
-comparable elements of `M μ` by units. -/
+/-- The seminormal basis vector at {lean}`t` has coordinate $`1` at {lean}`t`, provided the contents
+separate comparable elements of {lean}`M μ` by units. -/
 theorem triangularEigenvector_apply_self (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s < u → ∃ i, IsUnit (content μ s i - content μ u i)) (t : M μ) :
     triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t t = 1 :=
   TauCeti.triangularEigenvector_apply_self (h.cellRep_triangular μ)
     (fun i j ↦ (h.commute i j).map _) (h.cellRep_sep hsep) t
 
-/-- The seminormal basis vector at `t` is supported on the elements `s ≥ t`, provided the contents
-separate comparable elements of `M μ` by units. -/
+/-- The seminormal basis vector at {lean}`t` is supported on the elements $`s \ge t`, provided the
+contents separate comparable elements of {lean}`M μ` by units. -/
 theorem triangularEigenvector_apply_of_not_le (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s < u → ∃ i, IsUnit (content μ s i - content μ u i)) {t s : M μ}
     (hts : ¬ t ≤ s) : triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t s = 0 :=
@@ -159,7 +167,7 @@ theorem triangularEigenvector_apply_of_not_le (h : c.IsJucysMurphyFamily L conte
 
 /-- The seminormal basis vectors of a cell module are joint eigenvectors of the Jucys–Murphy
 elements, with the contents as eigenvalues, provided the contents separate comparable elements of
-`M μ` by units. -/
+{lean}`M μ` by units. -/
 theorem cellRep_mulVec_triangularEigenvector (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s < u → ∃ i, IsUnit (content μ s i - content μ u i)) (i : ι) (t : M μ) :
     c.cellRep μ (L i) *ᵥ triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t =
@@ -167,27 +175,29 @@ theorem cellRep_mulVec_triangularEigenvector (h : c.IsJucysMurphyFamily L conten
   rw [mulVec_triangularEigenvector (h.cellRep_triangular μ)
     (fun i j ↦ (h.commute i j).map _) (h.cellRep_sep hsep), h.cellRep_apply_self]
 
-/-- The **seminormal basis** of the cell module `W(μ)`: the basis of `M μ → R` whose vector at `t`
-is the unitriangular joint eigenvector `triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t`
-(`TauCeti.CellularBasis.IsJucysMurphyFamily.seminormalBasis_apply`), provided the contents
-separate comparable elements of `M μ` by units. -/
+/-- The *seminormal basis* of the cell module $`W(\mu)`: the basis of {lean}`M μ → R` whose vector
+at $`t` is the unitriangular joint eigenvector
+{lean}`triangularEigenvector (fun i ↦ c.cellRep μ (L i))` at $`t`
+({forward}`TauCeti.CellularBasis.IsJucysMurphyFamily.seminormalBasis_apply`), provided the contents
+separate comparable elements of {lean}`M μ` by units. -/
 noncomputable def seminormalBasis (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s < u → ∃ i, IsUnit (content μ s i - content μ u i)) :
     Module.Basis (M μ) R (M μ → R) :=
   triangularEigenbasis (h.cellRep_triangular μ) (fun i j ↦ (h.commute i j).map _)
     (h.cellRep_sep hsep)
 
-/-- The vector at `t` of the seminormal basis is the unitriangular joint eigenvector at `t`. -/
+/-- The vector at {lean}`t` of the seminormal basis is the unitriangular joint eigenvector at
+{lean}`t`. -/
 @[simp]
 theorem seminormalBasis_apply (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s < u → ∃ i, IsUnit (content μ s i - content μ u i)) (t : M μ) :
     h.seminormalBasis hsep t = triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t :=
   triangularEigenbasis_apply _ _ _ t
 
-/-- **Uniqueness of the seminormal basis**: a vector of the cell module with coordinate `1` at `t`,
-supported on the elements `s ≥ t`, on which each Jucys–Murphy element `L i` acts by
-`content μ t i`, is the seminormal basis vector at `t`, provided the contents separate comparable
-elements of `M μ` by units. -/
+/-- *Uniqueness of the seminormal basis*: a vector of the cell module with coordinate $`1` at
+{lean}`t`, supported on the elements $`s \ge t`, on which each Jucys–Murphy element $`L(i)` acts by
+$`\operatorname{content}(\mu, t, i)`, is the seminormal basis vector at {lean}`t`, provided the
+contents separate comparable elements of {lean}`M μ` by units. -/
 theorem eq_triangularEigenvector (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s < u → ∃ i, IsUnit (content μ s i - content μ u i)) {t : M μ}
     {v : M μ → R} (hvt : v t = 1) (hv : ∀ s, ¬ t ≤ s → v s = 0)
@@ -197,7 +207,7 @@ theorem eq_triangularEigenvector (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (h.cellRep_sep hsep) hvt hv (by simpa [h.cellRep_apply_self] using hve)
 
 /-- The seminormal basis of a cell module is orthogonal for the cell form, provided the contents
-separate the elements of `M μ` by units. -/
+separate the elements of {lean}`M μ` by units. -/
 theorem triangularEigenvector_dotProduct_gramMatrix_mulVec_eq_zero
     (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s ≠ u → ∃ i, IsUnit (content μ s i - content μ u i)) {s t : M μ}
@@ -208,9 +218,10 @@ theorem triangularEigenvector_dotProduct_gramMatrix_mulVec_eq_zero
     (h.cellRep_triangular μ) (fun i j ↦ (h.commute i j).map _)
     (h.cellRep_sep hsep) (h.cellRep_transpose_mul_gramMatrix · μ) hst
 
-/-- **Mathas's Gram determinant formula**: if the contents of a family of Jucys–Murphy elements
-separate the elements of `M μ` by units, then the Gram determinant of the cell `μ` is the product,
-over `t : M μ`, of the values `γ_t` of the cell form on the seminormal basis vectors. -/
+/-- *Mathas's Gram determinant formula*: if the contents of a family of Jucys–Murphy elements
+separate the elements of {lean}`M μ` by units, then the Gram determinant of the cell {lean}`μ` is
+the product, over $`t : M \mu`, of the values $`\gamma_t` of the cell form on the seminormal basis
+vectors. -/
 theorem det_gramMatrix_eq_prod (h : c.IsJucysMurphyFamily L content) {μ : Λ}
     (hsep : ∀ s u : M μ, s ≠ u → ∃ i, IsUnit (content μ s i - content μ u i)) :
     (c.gramMatrix μ).det = ∏ t, triangularEigenvector (fun i ↦ c.cellRep μ (L i)) t ⬝ᵥ

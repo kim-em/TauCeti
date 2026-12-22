@@ -9,29 +9,34 @@ public import Mathlib.Algebra.Central.Defs
 public import Mathlib.Algebra.Star.Basic
 
 import Mathlib.Algebra.Star.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The involution induced on the centre of a central star algebra
 
-Let `B` be a star ring which is a central algebra over a commutative semiring `K`, with
-`algebraMap K B` injective (`FaithfulSMul K B`). The involution `x ↦ x*` maps
-the centre of `B`, the image of `K`, into itself, and since `K` is commutative it restricts to a
-ring endomorphism `σ` of `K` with `σ² = id` (`TauCeti.Algebra.centerInvolution`). An involution of
-a central simple algebra is of the first kind when `σ` is the identity and of the second kind
-otherwise.
+Let $`B` be a star ring which is a central algebra over a commutative semiring $`K`, with
+{name}`algebraMap` from $`K` to $`B` injective ({name}`FaithfulSMul` for $`K` acting on $`B`). The
+involution $`x \mapsto x^*` maps the centre of $`B`, the image of $`K`, into itself, and since $`K`
+is commutative it restricts to a ring endomorphism $`\sigma` of $`K` with $`\sigma^2 = id`
+({forward}`TauCeti.Algebra.centerInvolution`). An involution of a central simple algebra is of the
+first kind when $`\sigma` is the identity and of the second kind otherwise.
 
 ## Main definitions
 
-* `TauCeti.Algebra.centerInvolution K B`: the involution induced on the centre `K` of `B`.
+* {forward}`TauCeti.Algebra.centerInvolution` for $`K` and $`B`: the involution induced on the
+  centre $`K` of $`B`.
 
 ## Main results
 
-* `TauCeti.Algebra.algebraMap_centerInvolution`: `σ` is the restriction of `x ↦ x*`.
-* `TauCeti.Algebra.centerInvolution_centerInvolution`: `σ² = id`.
+* {forward}`TauCeti.Algebra.algebraMap_centerInvolution`: $`\sigma` is the restriction of
+  $`x \mapsto x^*`.
+* {forward}`TauCeti.Algebra.centerInvolution_centerInvolution`: $`\sigma^2 = id`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost, J.-P. Tignol, *The Book of Involutions*, §2.
+* M.-A. Knus, A. Merkurjev, M. Rost, J.-P. Tignol, _The Book of Involutions_, §2.
 -/
 
 public section
@@ -41,15 +46,16 @@ namespace TauCeti.Algebra
 variable (K : Type*) (B : Type*) [CommSemiring K] [Semiring B] [StarRing B] [Algebra K B]
   [Algebra.IsCentral K B]
 
-/-- The involution maps the image of `K` into itself. -/
+/-- The involution maps the image of {lean}`K` into itself. -/
 theorem exists_algebraMap_eq_star (x : K) : ∃ y : K, algebraMap K B y = star (algebraMap K B x) :=
   Algebra.mem_bot.mp <| Algebra.IsCentral.out <|
     Set.star_mem_center ((Subalgebra.center K B).algebraMap_mem x)
 
 variable [FaithfulSMul K B]
 
-/-- The **involution induced on the centre** `K` of `B`: `σ(x)` is the element of `K` with image
-`(algebraMap K B x)*`. It is a ring endomorphism since `K` is commutative. -/
+/-- The *involution induced on the centre* {lean}`K` of {lean}`B`: $`\sigma(x)` is the element of
+{lean}`K` with image $`(\operatorname{algebraMap}(K, B, x))^*`. It is a ring endomorphism since
+{lean}`K` is commutative. -/
 noncomputable def centerInvolution : K →+* K :=
   have hinj : Function.Injective (algebraMap K B) := FaithfulSMul.algebraMap_injective K B
   have hspec (x : K) : algebraMap K B (exists_algebraMap_eq_star K B x).choose =
@@ -62,13 +68,13 @@ noncomputable def centerInvolution : K →+* K :=
     map_zero' := hinj (by rw [hspec, map_zero, star_zero])
     map_add' x y := hinj (by rw [hspec, map_add, map_add, star_add, hspec, hspec]) }
 
-/-- The induced involution is the restriction of `x ↦ x*` to `K`. -/
+/-- The induced involution is the restriction of $`x \mapsto x^*` to {lean}`K`. -/
 @[simp]
 theorem algebraMap_centerInvolution (x : K) :
     algebraMap K B (centerInvolution K B x) = star (algebraMap K B x) :=
   (exists_algebraMap_eq_star K B x).choose_spec
 
-/-- The induced involution of `K` is an involution: `σ(σ(x)) = x`. -/
+/-- The induced involution of {lean}`K` is an involution: $`\sigma(\sigma(x)) = x`. -/
 @[simp]
 theorem centerInvolution_centerInvolution (x : K) :
     centerInvolution K B (centerInvolution K B x) = x :=

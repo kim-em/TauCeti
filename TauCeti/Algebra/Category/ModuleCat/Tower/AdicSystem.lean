@@ -16,51 +16,61 @@ import Mathlib.Algebra.Module.Projective
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic systems of modules and their limits
 
-Let `I` be an ideal of a commutative ring `A`. A tower of `A`-modules `M₀ ← M₁ ← M₂ ← ⋯` is an
-`I`-adic system if every transition `Mₙ₊₁ → Mₙ` is surjective with kernel `I^{n+1} Mₙ₊₁`, so
-that `Mₙ ≃ Mₙ₊₁ ⧸ I^{n+1} Mₙ₊₁` and `I^{n+1}` kills `Mₙ`. The reductions `M ⧸ I^{n+1} M` of an
-`A`-module `M` form the basic example.
+Let $`I` be an ideal of a commutative ring $`A`. A tower of $`A`-modules
+$`M_0 \leftarrow M_1 \leftarrow M_2 \leftarrow \cdots` is an $`I`-adic system if every transition
+$`M_{n+1} \to M_n` is surjective with kernel $`I^{n+1} M_{n+1}`, so that
+$`M_n \simeq M_{n+1} / I^{n+1} M_{n+1}` and $`I^{n+1}` kills $`M_n`. The reductions $`M / I^{n+1} M`
+of an $`A`-module $`M` form the basic example.
 
-If `A` is `I`-adically precomplete and `M₀` is a finite `A`-module, then the limit `L = lim Mₙ` is
-a finite `A`-module, each projection `L → Mₙ` is surjective with kernel `I^{n+1} L`, and so
-`L ⧸ I^{n+1} L ≃ Mₙ` (EGA I, Ch. 0, 7.2.9). Moreover, the morphisms from such a system to any
-`I`-adic system `(Nₙ)` are the linear maps `lim Mₙ → lim Nₙ` (EGA I, Ch. 0, 7.2.10). This
-reassembles a compatible system of finite modules over the truncations `A ⧸ I^{n+1}` of an adic
-ring into a single finite `A`-module; it is the algebraic input for coherent modules on formal
-schemes. Neither noetherianity of `A` nor finite generation of `I` is needed.
+If $`A` is $`I`-adically precomplete and $`M_0` is a finite $`A`-module, then the limit
+$`L = \lim M_n` is a finite $`A`-module, each projection $`L \to M_n` is surjective with kernel
+$`I^{n+1} L`, and so $`L / I^{n+1} L \simeq M_n` (EGA I, Ch. 0, 7.2.9). Moreover, the morphisms from
+such a system to any $`I`-adic system $`(N_n)` are the linear maps $`\lim M_n \to \lim N_n` (EGA I,
+Ch. 0, 7.2.10). This reassembles a compatible system of finite modules over the truncations
+$`A / I^{n+1}` of an adic ring into a single finite $`A`-module; it is the algebraic input for
+coherent modules on formal schemes. Neither noetherianity of $`A` nor finite generation of $`I` is
+needed.
 
 ## Main definitions
 
-* `TauCeti.ModuleTower.IsAdicSystem`: the tower is an `I`-adic system.
-* `TauCeti.ModuleTower.IsAdicSystem.levelModule`: each term over `A ⧸ I ^ (n + 1)`, with
-  quotient-linear transition `levelTransition` and bijective base-change map `levelReduction`.
-* `TauCeti.ModuleTower.IsAdicSystem.limQuotientEquiv`: `L ⧸ I^{n+1} L ≃ Mₙ`.
-* `TauCeti.ModuleTower.IsAdicSystem.limBaseChangeEquiv`: quotient-linear scalar change of the limit.
-* `TauCeti.ModuleTower.IsAdicSystem.ofLimHom`: the morphism of adic systems induced by a linear map
-  of their limits.
-* `TauCeti.ModuleTower.IsAdicSystem.limMapEquiv`: morphisms of adic systems are the linear maps of
-  their limits.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem`: the tower is an $`I`-adic system.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.levelModule`: each term over $`A / I^{n + 1}`, with
+  quotient-linear transition
+  {forward (full := TauCeti.ModuleTower.IsAdicSystem.levelTransition)}`levelTransition` and
+  bijective base-change map
+  {forward (full := TauCeti.ModuleTower.IsAdicSystem.levelReduction)}`levelReduction`.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.limQuotientEquiv`: $`L / I^{n+1} L \simeq M_n`.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.limBaseChangeEquiv`: quotient-linear scalar change of
+  the limit.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.ofLimHom`: the morphism of adic systems induced by a
+  linear map of their limits.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.limMapEquiv`: morphisms of adic systems are the linear
+  maps of their limits.
 
 ## Main results
 
-* `TauCeti.ModuleTower.IsAdicSystem.pow_smul_top_eq_bot`: `I^{n+1} Mₙ = 0`.
-* `TauCeti.ModuleTower.IsAdicSystem.surjective_limπ_comp`: bottom surjectivity implies
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.pow_smul_top_eq_bot`: $`I^{n+1} M_n = 0`.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.surjective_limπ_comp`: bottom surjectivity implies
   surjectivity onto each term.
-* `TauCeti.ModuleTower.IsAdicSystem.surjective_of_surjective_limπ_zero_comp`: bottom surjectivity
-  from an `I`-adically precomplete module implies surjectivity onto the limit.
-* `TauCeti.ModuleTower.IsAdicSystem.finite_obj`: if `M₀` is finite, then so is every `Mₙ`.
-* `TauCeti.ModuleTower.IsAdicSystem.finite_lim`: the limit is a finite module.
-* `TauCeti.ModuleTower.IsAdicSystem.ker_limπ`: the kernel of `L → Mₙ` is `I^{n+1} L`.
-* `TauCeti.ModuleTower.IsAdicSystem.isBaseChange_limπ`: `L → Mₙ` exhibits scalar change to
-  `A ⧸ I ^ (n + 1)`.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.surjective_of_surjective_limπ_zero_comp`: bottom
+  surjectivity from an $`I`-adically precomplete module implies surjectivity onto the limit.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.finite_obj`: if $`M_0` is finite, then so is every
+  $`M_n`.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.finite_lim`: the limit is a finite module.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.ker_limπ`: the kernel of $`L \to M_n` is $`I^{n+1} L`.
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.isBaseChange_limπ`: $`L \to M_n` exhibits scalar change
+  to $`A / I^{n + 1}`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.2.9–7.2.10.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.2.9–7.2.10.
 -/
 
 public section
@@ -73,12 +83,13 @@ universe v u
 
 variable {A : Type u} [CommRing A] (I : Ideal A) (F : ModuleTower.{v} A)
 
-/-- A tower `M₀ ← M₁ ← ⋯` of `A`-modules is an *`I`-adic system* if each transition
-`Mₙ₊₁ → Mₙ` is surjective with kernel `I^{n+1} Mₙ₊₁`, that is, `Mₙ ≃ Mₙ₊₁ ⧸ I^{n+1} Mₙ₊₁`. -/
+/-- A tower $`M_0 \leftarrow M_1 \leftarrow \cdots` of {lean}`A`-modules is an _{lean}`I`-adic
+system_ if each transition $`M_{n+1} \to M_n` is surjective with kernel $`I^{n+1} M_{n+1}`, that is,
+$`M_n \simeq M_{n+1} / I^{n+1} M_{n+1}`. -/
 structure IsAdicSystem : Prop where
-  /-- Each transition `Mₙ₊₁ → Mₙ` is surjective. -/
+  /-- Each transition $`M_{n+1} \to M_n` is surjective. -/
   transition_surjective (n : ℕ) : Function.Surjective (F.transition n)
-  /-- The kernel of the transition `Mₙ₊₁ → Mₙ` is `I^{n+1} Mₙ₊₁`. -/
+  /-- The kernel of the transition $`M_{n+1} \to M_n` is $`I^{n+1} M_{n+1}`. -/
   ker_transition (n : ℕ) : LinearMap.ker (F.transition n) = I ^ (n + 1) • ⊤
 
 namespace IsAdicSystem
@@ -86,7 +97,7 @@ namespace IsAdicSystem
 variable {I F} (hF : F.IsAdicSystem I)
 include hF
 
-/-- `I^{n+1}` kills the `n`-th term of an `I`-adic system. -/
+/-- $`I^{n+1}` kills the {lean}`n`-th term of an {lean}`I`-adic system. -/
 theorem pow_smul_top_eq_bot (n : ℕ) : I ^ (n + 1) • (⊤ : Submodule A (F.obj (op n))) = ⊥ := by
   -- `Mₙ` is the image of `Mₙ₊₁`, so `I^{n+1} Mₙ` is the image of `I^{n+1} Mₙ₊₁`, the kernel.
   have himage : I ^ (n + 1) • (⊤ : Submodule A (F.obj (op n))) =
@@ -95,7 +106,7 @@ theorem pow_smul_top_eq_bot (n : ℕ) : I ^ (n + 1) • (⊤ : Submodule A (F.ob
       LinearMap.range_eq_top.2 (hF.transition_surjective n)]
   rw [himage, ← LinearMap.le_ker_iff_map]
 
-/-- Every linear map into the `n`-th term of an `I`-adic system kills `I^{n+1}`. -/
+/-- Every linear map into the {lean}`n`-th term of an {lean}`I`-adic system kills $`I^{n+1}`. -/
 theorem pow_smul_top_le_ker {P : Type*} [AddCommGroup P] [Module A P] {n : ℕ}
     (f : P →ₗ[A] F.obj (op n)) : I ^ (n + 1) • (⊤ : Submodule A P) ≤ LinearMap.ker f := by
   rw [← Submodule.comap_bot, ← Submodule.map_le_iff_le_comap, Submodule.map_smul'',
@@ -104,8 +115,8 @@ theorem pow_smul_top_le_ker {P : Type*} [AddCommGroup P] [Module A P] {n : ℕ}
 
 variable {P : Type*} [AddCommGroup P] [Module A P] {φ : P →ₗ[A] F.lim}
 
-/-- Nakayama's lemma along the tower: if `P → L → M₀` is surjective, then so is every
-`P → L → Mₙ`. -/
+/-- Nakayama's lemma along the tower: if $`P \to L \to M_0` is surjective, then so is every
+$`P \to L \to M_n`. -/
 theorem surjective_limπ_comp (hφ : Function.Surjective (F.limπ 0 ∘ₗ φ)) (n : ℕ) :
     Function.Surjective (F.limπ n ∘ₗ φ) := by
   rw [← LinearMap.range_eq_top] at hφ ⊢
@@ -129,8 +140,8 @@ theorem surjective_limπ_comp (hφ : Function.Surjective (F.limπ 0 ∘ₗ φ)) 
           rw [Submodule.smul_sup, hsq, sup_bot_eq]
       _ ≤ LinearMap.range (F.limπ (n + 1) ∘ₗ φ) := Submodule.smul_le_right
 
-/-- One approximation step: an element of `L` vanishing in `Mₙ` agrees in `Mₙ₊₁` with the image
-of an element of `I^{n+1} P`. -/
+/-- One approximation step: an element of $`L` vanishing in $`M_n` agrees in $`M_{n+1}` with the
+image of an element of $`I^{n+1} P`. -/
 private theorem exists_mem_pow_smul_top_limπ_sub_eq_zero
     (hφ : ∀ n, Function.Surjective (F.limπ n ∘ₗ φ)) {n : ℕ} {z : F.lim}
     (hz : F.limπ n z = 0) :
@@ -143,8 +154,8 @@ private theorem exists_mem_pow_smul_top_limπ_sub_eq_zero
   obtain ⟨c, hc, hcz⟩ := hmem
   exact ⟨c, hc, by rw [map_sub, sub_eq_zero]; exact hcz.symm⟩
 
-/-- Successive approximation: if `P` is `I`-adically precomplete, an element of `L` vanishing in
-`Mₙ` is the image of an element of `I^{n+1} P`. -/
+/-- Successive approximation: if {lean}`P` is {lean}`I`-adically precomplete, an element of $`L`
+vanishing in $`M_n` is the image of an element of $`I^{n+1} P`. -/
 private theorem exists_mem_pow_smul_top_eq [IsPrecomplete I P]
     (hφ : ∀ n, Function.Surjective (F.limπ n ∘ₗ φ)) {n : ℕ} {z : F.lim}
     (hz : F.limπ n z = 0) : ∃ a ∈ I ^ (n + 1) • (⊤ : Submodule A P), φ a = z := by
@@ -187,8 +198,8 @@ private theorem exists_mem_pow_smul_top_eq [IsPrecomplete I P]
     rw [← sub_eq_zero, ← map_sub, hdiff, map_sub, h₁, h₂, sub_zero]
   simpa using h
 
-/-- A linear map to the limit of an `I`-adic system is surjective if its source is
-`I`-adically precomplete and its composite with the bottom projection is surjective. -/
+/-- A linear map to the limit of an {lean}`I`-adic system is surjective if its source is
+{lean}`I`-adically precomplete and its composite with the bottom projection is surjective. -/
 theorem surjective_of_surjective_limπ_zero_comp [IsPrecomplete I P]
     (hφ : Function.Surjective (F.limπ 0 ∘ₗ φ)) : Function.Surjective φ := by
   have hφn := hF.surjective_limπ_comp hφ
@@ -199,7 +210,7 @@ theorem surjective_of_surjective_limπ_zero_comp [IsPrecomplete I P]
     exact hc.symm
   exact ⟨a + c, by rw [map_add, ha, sub_add_cancel]⟩
 
-/-- A finite free module mapping onto the bottom term of an adic system with finite `M₀`. -/
+/-- A finite free module mapping onto the bottom term of an adic system with finite $`M_0`. -/
 private theorem exists_fin_surjective_limπ_zero_comp [Module.Finite A (F.obj (op 0))] :
     ∃ (k : ℕ) (φ : (Fin k → A) →ₗ[A] F.lim), Function.Surjective (F.limπ 0 ∘ₗ φ) := by
   obtain ⟨k, g, hg⟩ := Module.Finite.exists_fin' A (F.obj (op 0))
@@ -207,8 +218,9 @@ private theorem exists_fin_surjective_limπ_zero_comp [Module.Finite A (F.obj (o
     (F.limπ_surjective hF.transition_surjective 0)
   exact ⟨k, φ, hφ ▸ hg⟩
 
-/-- **Every term of an `I`-adic system with `M₀` finite is a finite module**, over any commutative
-ring: `Mₙ` is generated by lifts of generators of `M₀ = Mₙ ⧸ I Mₙ`, as `I` is nilpotent on `Mₙ`. -/
+/-- *Every term of an {lean}`I`-adic system with $`M_0` finite is a finite module*, over any
+commutative ring: $`M_n` is generated by lifts of generators of $`M_0 = M_n / I M_n`, as {lean}`I`
+is nilpotent on $`M_n`. -/
 theorem finite_obj [Module.Finite A (F.obj (op 0))] (n : ℕ) :
     Module.Finite A (F.obj (op n)) := by
   obtain ⟨k, φ, hφ⟩ := hF.exists_fin_surjective_limπ_zero_comp
@@ -218,20 +230,21 @@ noncomputable section QuotientLevels
 
 open scoped ChangeOfRings
 
-/-- The ideal `I ^ (n + 1)` annihilates the `n`-th term of an adic system. -/
+/-- The ideal $`I^{n + 1}` annihilates the {lean}`n`-th term of an adic system. -/
 lemma isTorsionBySet_obj (n : ℕ) :
     Module.IsTorsionBySet A (F.obj (op n)) (I ^ (n + 1) : Ideal A) :=
   (Module.isTorsionBySet_iff_subset_annihilator _ _).2 <| by
     rw [← Submodule.annihilator_top]
     exact Submodule.le_annihilator_iff.2 (hF.pow_smul_top_eq_bot n)
 
-/-- The `n`-th term of an `I`-adic system, as a module over `A ⧸ I ^ (n + 1)`. -/
+/-- The {lean}`n`-th term of an {lean}`I`-adic system, as a module over $`A / I^{n + 1}`. -/
 -- This is a type abbreviation: quotient scalar-action lemmas must see the original carrier.
 abbrev levelModule (n : ℕ) : ModuleCat.{v} (A ⧸ I ^ (n + 1)) :=
   letI := (isTorsionBySet_obj hF n).module
   ModuleCat.of _ (F.obj (op n))
 
-/-- The transition `Mₙ₊₁ → Mₙ` of an `I`-adic system, as a map of `A ⧸ I ^ (n + 2)`-modules. -/
+/-- The transition $`M_{n+1} \to M_n` of an {lean}`I`-adic system, as a map of
+$`A / I^{n + 2}`-modules. -/
 def levelTransition (n : ℕ) :
     levelModule hF (n + 1) ⟶ (ModuleCat.restrictScalars (Ideal.Quotient.factor
       (Ideal.pow_le_pow_right (I := I) (Nat.le_succ (n + 1))))).obj (levelModule hF n) :=
@@ -257,14 +270,15 @@ omit hF
 
 variable {F : ModuleTower.{max u v} A} (hF : F.IsAdicSystem I)
 
-/-- The map `(A ⧸ I ^ (n + 1)) ⊗ Mₙ₊₁ ⟶ Mₙ` induced by the transition of an `I`-adic system. -/
+/-- The map $`(A / I^{n + 1}) \otimes M_{n+1} \longrightarrow M_n` induced by the transition of an
+{lean}`I`-adic system. -/
 def levelReduction (n : ℕ) :
     (ModuleCat.extendScalars (Ideal.Quotient.factor
       (Ideal.pow_le_pow_right (I := I) (Nat.le_succ (n + 1))))).obj (levelModule hF (n + 1)) ⟶
       levelModule hF n :=
   ((ModuleCat.extendRestrictScalarsAdj _).homEquiv _ _).symm (levelTransition hF n)
 
-/-- The base-change map sends `1 ⊗ x` to the transition of `x`. -/
+/-- The base-change map sends $`1 \otimes x` to the transition of {lean}`x`. -/
 @[simp]
 lemma levelReduction_one_tmul (n : ℕ) (x : levelModule hF (n + 1)) :
     (levelReduction hF n).hom ((1 : A ⧸ I ^ (n + 1)) ⊗ₜ[A ⧸ I ^ (n + 1 + 1),
@@ -275,8 +289,9 @@ lemma levelReduction_one_tmul (n : ℕ) (x : levelModule hF (n + 1)) :
     rw [levelReduction, Equiv.apply_symm_apply]
     exact levelTransition_apply hF n x
 
-/-- `(A ⧸ I ^ (n + 1)) ⊗ Mₙ₊₁ ⟶ Mₙ` is bijective: the transition `Mₙ₊₁ → Mₙ` is surjective with
-kernel `I ^ (n + 1) Mₙ₊₁`, which is the kernel of `Mₙ₊₁ → (A ⧸ I ^ (n + 1)) ⊗ Mₙ₊₁`. -/
+/-- $`(A / I^{n + 1}) \otimes M_{n+1} \longrightarrow M_n` is bijective: the transition
+$`M_{n+1} \to M_n` is surjective with kernel $`I^{n + 1} M_{n+1}`, which is the kernel of
+$`M_{n+1} \to (A / I^{n + 1}) \otimes M_{n+1}`. -/
 lemma levelReduction_bijective (n : ℕ) : Function.Bijective (levelReduction hF n).hom := by
   let φ := Ideal.Quotient.factor (Ideal.pow_le_pow_right (I := I) (Nat.le_succ (n + 1)))
   have hφ : Function.Surjective φ := Ideal.Quotient.factor_surjective _
@@ -327,22 +342,23 @@ end QuotientLevels
 
 variable [IsPrecomplete I A] [Module.Finite A (F.obj (op 0))]
 
-/-- **The kernel of `lim Mₙ → Mₙ` is `I^{n+1} lim Mₙ`** for an `I`-adic system over an
-`I`-adically precomplete ring with `M₀` finite (EGA I, Ch. 0, 7.2.9). -/
+/-- *The kernel of $`\lim M_n \to M_n` is $`I^{n+1} \lim M_n`* for an {lean}`I`-adic system over an
+{lean}`I`-adically precomplete ring with $`M_0` finite (EGA I, Ch. 0, 7.2.9). -/
 theorem ker_limπ (n : ℕ) : LinearMap.ker (F.limπ n) = I ^ (n + 1) • ⊤ := by
   obtain ⟨k, φ, hφ⟩ := hF.exists_fin_surjective_limπ_zero_comp
   refine le_antisymm (fun z hz ↦ ?_) (hF.pow_smul_top_le_ker _)
   obtain ⟨a, ha, rfl⟩ := hF.exists_mem_pow_smul_top_eq (hF.surjective_limπ_comp hφ) hz
   exact Submodule.smul_top_le_comap_smul_top _ φ ha
 
-/-- **The limit of an `I`-adic system with `M₀` finite is a finite module** over an `I`-adically
-precomplete ring (EGA I, Ch. 0, 7.2.9). -/
+/-- *The limit of an {lean}`I`-adic system with $`M_0` finite is a finite module* over an
+{lean}`I`-adically precomplete ring (EGA I, Ch. 0, 7.2.9). -/
 theorem finite_lim : Module.Finite A F.lim := by
   obtain ⟨k, φ, hφ⟩ := hF.exists_fin_surjective_limπ_zero_comp
   exact Module.Finite.of_surjective φ (hF.surjective_of_surjective_limπ_zero_comp hφ)
 
-/-- **`lim Mₙ ⧸ I^{n+1} lim Mₙ ≃ Mₙ`** for an `I`-adic system over an `I`-adically precomplete ring
-with `M₀` finite (EGA I, Ch. 0, 7.2.9), induced by the projection `lim Mₙ → Mₙ`. -/
+/-- *$`\lim M_n / I^{n+1} \lim M_n \simeq M_n`* for an {lean}`I`-adic system over an
+{lean}`I`-adically precomplete ring with $`M_0` finite (EGA I, Ch. 0, 7.2.9), induced by the
+projection $`\lim M_n \to M_n`. -/
 noncomputable def limQuotientEquiv (n : ℕ) :
     (F.lim ⧸ I ^ (n + 1) • (⊤ : Submodule A F.lim)) ≃ₗ[A] F.obj (op n) :=
   (Submodule.quotEquivOfEq _ _ (hF.ker_limπ n).symm).trans
@@ -355,7 +371,7 @@ theorem limQuotientEquiv_mk (n : ℕ) (x : F.lim) :
 
 open scoped TensorProduct
 
-/-- The limit projection exhibits the `n`-th term as scalar change to `A ⧸ I ^ (n + 1)`. -/
+/-- The limit projection exhibits the {lean}`n`-th term as scalar change to $`A / I^{n + 1}`. -/
 theorem isBaseChange_limπ (n : ℕ) :
     letI := (hF.isTorsionBySet_obj n).isScalarTower (S := A)
     IsBaseChange (N := hF.levelModule n) (A ⧸ I ^ (n + 1)) (F.limπ n) := by
@@ -368,14 +384,14 @@ noncomputable def limBaseChangeEquiv (n : ℕ) :
     (A ⧸ I ^ (n + 1)) ⊗[A] F.lim ≃ₗ[A ⧸ I ^ (n + 1)] hF.levelModule n :=
   (hF.isBaseChange_limπ n).equiv
 
-/-- The scalar-change equivalence evaluates `1 ⊗ x` by the limit projection. -/
+/-- The scalar-change equivalence evaluates $`1 \otimes x` by the limit projection. -/
 @[simp↓]
 theorem limBaseChangeEquiv_one_tmul (n : ℕ) (x : F.lim) :
     hF.limBaseChangeEquiv n (1 ⊗ₜ[A] x) = F.limπ n x := by
   unfold limBaseChangeEquiv
   simp only [IsBaseChange.equiv_tmul, one_smul]
 
-/-- The inverse scalar-change equivalence sends a projected element to `1 ⊗ x`. -/
+/-- The inverse scalar-change equivalence sends a projected element to $`1 \otimes x`. -/
 @[simp↓]
 theorem limBaseChangeEquiv_symm_limπ (n : ℕ) (x : F.lim) :
     (hF.limBaseChangeEquiv n).symm (F.limπ n x) = 1 ⊗ₜ[A] x := by
@@ -386,8 +402,9 @@ theorem limBaseChangeEquiv_symm_limπ (n : ℕ) (x : F.lim) :
 
 variable {G : ModuleTower.{v} A} (hG : G.IsAdicSystem I) (φ : F.lim →ₗ[A] G.lim)
 
-/-- The `n`-th component of the morphism of `I`-adic systems induced by a linear map
-`φ : lim Mₙ → lim Nₙ`: the map `Mₙ ≃ lim Mₙ ⧸ I^{n+1} → lim Nₙ → Nₙ`. -/
+/-- The {lean}`n`-th component of the morphism of {lean}`I`-adic systems induced by a linear map
+$`\varphi : \lim M_n \to \lim N_n`: the map $`M_n \simeq \lim M_n / I^{n+1} \to \lim N_n \to N_n`.
+-/
 private noncomputable def ofLimHomApp (n : ℕ) : F.obj (op n) →ₗ[A] G.obj (op n) :=
   (I ^ (n + 1) • ⊤ : Submodule A F.lim).liftQ (G.limπ n ∘ₗ φ) (hG.pow_smul_top_le_ker _) ∘ₗ
     (hF.limQuotientEquiv n).symm.toLinearMap
@@ -400,9 +417,10 @@ private theorem ofLimHomApp_coe (n : ℕ) (x : F.lim) :
   simp only [ofLimHomApp, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hx,
       Submodule.liftQ_apply]
 
-/-- The morphism of `I`-adic systems induced by a linear map `φ : lim Mₙ → lim Nₙ` of their limits,
-over an `I`-adically precomplete ring with `M₀` finite (EGA I, Ch. 0, 7.2.10). It is the inverse of
-`ModuleTower.limMap`, see `ModuleTower.IsAdicSystem.limMapEquiv`. -/
+/-- The morphism of {lean}`I`-adic systems induced by a linear map
+$`\varphi : \lim M_n \to \lim N_n` of their limits, over an {lean}`I`-adically precomplete ring with
+$`M_0` finite (EGA I, Ch. 0, 7.2.10). It is the inverse of {name}`ModuleTower.limMap`, see
+{forward}`ModuleTower.IsAdicSystem.limMapEquiv`. -/
 noncomputable def ofLimHom : F ⟶ G :=
   NatTrans.ofOpSequence (fun n ↦ ModuleCat.ofHom (hF.ofLimHomApp hG φ n)) fun n ↦ by
     ext x
@@ -410,7 +428,8 @@ noncomputable def ofLimHom : F ⟶ G :=
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply, ← transition_def,
       limπ_apply, transition_coe_lim_succ, ofLimHomApp_coe]
 
-/-- The morphism induced by `φ` sends the `n`-th term of `x ∈ lim Mₙ` to that of `φ x`. -/
+/-- The morphism induced by {lean}`φ` sends the {lean}`n`-th term of $`x \in \lim M_n` to that of
+{lean}`φ x`. -/
 @[simp]
 theorem ofLimHom_app_coe_apply (n : ℕ) (x : F.lim) :
     ((hF.ofLimHom hG φ).app (op n)).hom ((x : F.Product) n) = (φ x : G.Product) n := by
@@ -427,10 +446,10 @@ theorem limMap_ofLimHom : limMap (hF.ofLimHom hG φ) = φ := by
 theorem ofLimHom_limMap (f : F ⟶ G) : hF.ofLimHom hG (limMap f) = f :=
   (limMap_inj hF.transition_surjective).1 (hF.limMap_ofLimHom hG _)
 
-/-- **Morphisms of `I`-adic systems are the linear maps of their limits** (EGA I, Ch. 0, 7.2.10):
-over an `I`-adically precomplete ring, if `M₀` is finite, then `f ↦ lim f` is a bijection from
-morphisms of towers `(Mₙ) ⟶ (Nₙ)` to linear maps `lim Mₙ → lim Nₙ`, for every `I`-adic system
-`(Nₙ)`. It is additive. -/
+/-- *Morphisms of {lean}`I`-adic systems are the linear maps of their limits* (EGA I, Ch. 0,
+7.2.10): over an {lean}`I`-adically precomplete ring, if $`M_0` is finite, then $`f \mapsto \lim f`
+is a bijection from morphisms of towers $`(M_n) \longrightarrow (N_n)` to linear maps
+$`\lim M_n \to \lim N_n`, for every {lean}`I`-adic system $`(N_n)`. It is additive. -/
 noncomputable def limMapEquiv : (F ⟶ G) ≃+ (F.lim →ₗ[A] G.lim) where
   toFun := limMap
   invFun := hF.ofLimHom hG

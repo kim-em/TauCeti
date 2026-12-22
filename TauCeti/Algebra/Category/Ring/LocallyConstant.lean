@@ -13,44 +13,54 @@ public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.FilteredColimit
 
 import TauCeti.Topology.LocallyConstant.Connected
 import TauCeti.Topology.LocallyConstant.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions on prime spectra
 
-For an abelian group `Λ`, `CommRingCat.locallyConstantSpec Λ` is the functor from commutative
-rings to abelian groups that sends `A` to the group `LC_Λ(A)` of locally constant functions
-`Spec A → Λ`, a ring map `f : A ⟶ B` acting by pulling back along `Spec B → Spec A`. Restricted to
-test rings (`TauCeti.TestRingCat`) it is the coefficient functor of the cohomology of functors on
-test rings with locally constant coefficients, and restricted to test algebras over a ring it is
-`TauCeti.TestRingOver.locallyConstant`.
+For an abelian group $`\Lambda`, {forward_lean}`CommRingCat.locallyConstantSpec Λ` is the functor
+from commutative rings to abelian groups that sends $`A` to the group
+$`\operatorname{LC}_\Lambda(A)` of locally constant functions $`\operatorname{Spec} A \to \Lambda`,
+a ring map $`f : A \longrightarrow B` acting by pulling back along
+$`\operatorname{Spec} B \to \operatorname{Spec} A`. Restricted to test rings
+({name (scope := "TauCeti.Algebra.Category.Ring.TestRing")}`TauCeti.TestRingCat`) it is the
+coefficient functor of the cohomology of functors on test rings with locally constant coefficients,
+and restricted to test algebras over a ring it is
+{name (scope := "TauCeti.Algebra.Category.CommAlgCat.TestRing")}`TauCeti.TestRingOver.locallyConstant`.
 
 Two properties of this functor are read off the topology of the spectra:
 
-* it splits along products: if two ring maps `A ⟶ B₁` and `A ⟶ B₂` identify `A` with `B₁ × B₂`,
-  they identify `LC_Λ(A)` with `LC_Λ(B₁) × LC_Λ(B₂)`, because `Spec (B₁ × B₂)` is the disjoint
-  union of `Spec B₁` and `Spec B₂` (`CommRingCat.locallyConstantSpec_map_prod_bijective`);
-* over rings with connected spectra, for instance domains, its values are the constants `Λ`, so
-  every ring map between two such rings induces a bijection
-  (`CommRingCat.locallyConstantSpec_map_bijective`).
+* it splits along products: if two ring maps $`A \longrightarrow B_1` and $`A \longrightarrow B_2`
+  identify $`A` with $`B_1 \times B_2`, they identify $`\operatorname{LC}_\Lambda(A)` with
+  $`\operatorname{LC}_\Lambda(B_1) \times \operatorname{LC}_\Lambda(B_2)`, because
+  $`\operatorname{Spec} (B_1 \times B_2)` is the disjoint union of $`\operatorname{Spec} B_1` and
+  $`\operatorname{Spec} B_2` ({forward}`CommRingCat.locallyConstantSpec_map_prod_bijective`);
+* over rings with connected spectra, for instance domains, its values are the constants $`\Lambda`,
+  so every ring map between two such rings induces a bijection
+  ({forward}`CommRingCat.locallyConstantSpec_map_bijective`).
 
 ## Main definitions
 
-* `CommRingCat.locallyConstantSpec Λ`: the functor `A ↦ LC_Λ(A)`, whose underlying functor to
-  types is `PrimeSpectrum.locallyConstantFunctor Λ` (`CommRingCat.locallyConstantSpec_comp_forget`).
+* {forward_lean}`CommRingCat.locallyConstantSpec Λ`: the functor
+  $`A \mapsto \operatorname{LC}_\Lambda(A)`, whose underlying functor to types is
+  {forward_lean}`PrimeSpectrum.locallyConstantFunctor Λ`
+  ({forward}`CommRingCat.locallyConstantSpec_comp_forget`).
 
 ## Main results
 
-* `CommRingCat.locallyConstantSpec_map_prod_bijective`: `LC_Λ` sends a product decomposition of a
-  ring to a product decomposition of groups.
-* `CommRingCat.locallyConstantSpec_map_bijective`: `LC_Λ` sends a ring map between rings with
-  connected spectra to a bijection.
+* {forward}`CommRingCat.locallyConstantSpec_map_prod_bijective`: $`\operatorname{LC}_\Lambda` sends
+  a product decomposition of a ring to a product decomposition of groups.
+* {forward}`CommRingCat.locallyConstantSpec_map_bijective`: $`\operatorname{LC}_\Lambda` sends a
+  ring map between rings with connected spectra to a bijection.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean, files `src/Lib/Cohomology/Etale/Basic.lean`
-  (declaration `New.Variety.locConstCoeff`), `src/Lib/Cohomology/Etale/DenseSubfunctors.lean`
-  (`New.Variety.hasPartitions_locConstCoeff`) and `src/Lib/Cohomology/Etale/FilteredLimits.lean`
-  (`New.Variety.bijective_const_of_isDomain`); Apache 2.0, Copyright 2026 Anthropic, PBC. The
+* grh-lean, https://github.com/lsernau/grh-lean, files src/Lib/Cohomology/Etale/Basic.lean
+  (declaration New.Variety.locConstCoeff), src/Lib/Cohomology/Etale/DenseSubfunctors.lean
+  (New.Variety.hasPartitions_locConstCoeff) and src/Lib/Cohomology/Etale/FilteredLimits.lean
+  (New.Variety.bijective_const_of_isDomain); Apache 2.0, Copyright 2026 Anthropic, PBC. The
   coefficient functor and its two properties are adapted from these declarations.
 -/
 
@@ -64,8 +74,9 @@ namespace CommRingCat
 
 variable (Λ : Type w) [AddCommGroup Λ]
 
-/-- The functor sending a commutative ring `A` to the group of locally constant functions
-`Spec A → Λ`; a ring map `f : A ⟶ B` acts by pulling back along `Spec B → Spec A`. -/
+/-- The functor sending a commutative ring $`A` to the group of locally constant functions
+$`\operatorname{Spec} A \to \Lambda`; a ring map $`f : A \longrightarrow B` acts by pulling back
+along $`\operatorname{Spec} B \to \operatorname{Spec} A`. -/
 -- Implicit-reducible so that the values of its restrictions, such as
 -- `TauCeti.TestRingOver.locallyConstant`, are seen as groups of locally constant functions when
 -- synthesizing instances.
@@ -75,8 +86,8 @@ def locallyConstantSpec : CommRingCat.{u} ⥤ AddCommGrpCat.{max u w} where
   map f := AddCommGrpCat.ofHom (LocallyConstant.comapAddMonoidHom
     ⟨PrimeSpectrum.comap f.hom, PrimeSpectrum.continuous_comap _⟩)
 
-/-- The underlying functor to types of `CommRingCat.locallyConstantSpec Λ` is
-`PrimeSpectrum.locallyConstantFunctor Λ`. -/
+/-- The underlying functor to types of {lean}`CommRingCat.locallyConstantSpec Λ` is
+{lean}`PrimeSpectrum.locallyConstantFunctor Λ`. -/
 lemma locallyConstantSpec_comp_forget :
     locallyConstantSpec.{w, u} Λ ⋙ forget AddCommGrpCat = PrimeSpectrum.locallyConstantFunctor Λ :=
   rfl
@@ -92,9 +103,11 @@ lemma locallyConstantSpec_map_apply {A B : CommRingCat.{u}} (f : A ⟶ B)
       g.comap ⟨PrimeSpectrum.comap f.hom, PrimeSpectrum.continuous_comap _⟩ :=
   (rfl)
 
-/-- If two ring maps `π₁ : A ⟶ B₁` and `π₂ : A ⟶ B₂` identify `A` with `B₁ × B₂`, they identify
-the locally constant functions on `Spec A` with pairs of locally constant functions on `Spec B₁`
-and on `Spec B₂`: the spectrum of `A` is the disjoint union of the spectra of `B₁` and `B₂`. -/
+/-- If two ring maps $`\pi_1 : A \longrightarrow B_1` and $`\pi_2 : A \longrightarrow B_2` identify
+{lean}`A` with $`B_1 \times B_2`, they identify the locally constant functions on
+$`\operatorname{Spec} A` with pairs of locally constant functions on $`\operatorname{Spec} B_1` and
+on $`\operatorname{Spec} B_2`: the spectrum of {lean}`A` is the disjoint union of the spectra of
+{lean}`B₁` and {lean}`B₂`. -/
 theorem locallyConstantSpec_map_prod_bijective {A B₁ B₂ : CommRingCat.{u}} (π₁ : A ⟶ B₁)
     (π₂ : A ⟶ B₂) (h : Function.Bijective fun x : A ↦ (π₁ x, π₂ x)) :
     Function.Bijective fun g : LocallyConstant (PrimeSpectrum A) Λ ↦

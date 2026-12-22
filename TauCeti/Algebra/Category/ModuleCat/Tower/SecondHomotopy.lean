@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Second homotopies of maps of countable towers
 
@@ -14,19 +16,21 @@ Specified homotopies of transition squares induce maps of homotopy limits. Chang
 square homotopies need not preserve the induced map, but a compatible family of second
 homotopies does give a homotopy of the induced maps.
 
-We assemble degree-shifting maps from level `n + 1` to level `n` on the product complexes.
-This assembly commutes with the Hom-complex differential. In degree `-2` it turns second
+We assemble degree-shifting maps from level $`n + 1` to level $`n` on the product complexes.
+This assembly commutes with the Hom-complex differential. In degree $`-2` it turns second
 homotopies of the adjacent squares into a second homotopy of the product-difference square.
 The native mapping-cocone construction then supplies the homotopy of homotopy-limit maps,
 with its specified correction term and the resulting equality on homology.
 
-The construction uses `ModuleTower.productComplexSquareHomotopy` and the native shifted-cone
-second-homotopy API `CochainComplex.mappingCocone.mapOfHomotopyHomotopy`; no independence
-from arbitrary choices of square homotopies is asserted.
+The construction uses
+{name (full := TauCeti.ModuleTower.productComplexSquareHomotopy)}`ModuleTower.productComplexSquareHomotopy`
+and the native shifted-cone second-homotopy API
+{name}`CochainComplex.mappingCocone.mapOfHomotopyHomotopy`; no independence from arbitrary choices
+of square homotopies is asserted.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 * The Stacks Project, More on Algebra, Tags 07KX and 0CQD.
 -/
 
@@ -52,8 +56,8 @@ local notation "tr" => fun n : ℕ ↦ NatTrans.mapHomologicalComplex
     (Quiver.Hom.op (homOfLE (Nat.le_succ n))))
   (ComplexShape.up ℤ)
 
-/-- Assemble cochains from level `n + 1` to level `n` into a cochain on product complexes.
-The output at level `n` uses only the input at level `n + 1`. -/
+/-- Assemble cochains from level $`n + 1` to level $`n` into a cochain on product complexes.
+The output at level $`n` uses only the input at level $`n + 1`. -/
 def productComplexTransitionCochain {a : ℤ}
     (s : ∀ n, Cochain ((ev (n + 1)).obj K) ((ev n).obj L) a) :
     Cochain ((productComplexFunctor R).obj K) ((productComplexFunctor R).obj L) a :=

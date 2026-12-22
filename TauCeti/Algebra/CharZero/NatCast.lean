@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Algebra.CharP.Defs
 import Mathlib.Algebra.CharP.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic zero from a natural cast that is neither zero nor a unit
 
-In a ring without zero divisors of prime characteristic `q`, the cast of a natural number `n` is
-zero when `q ∣ n` and a unit otherwise. So a ring without zero divisors in which some natural
-number has a cast that is neither zero nor a unit has characteristic zero. For example, `ℤ_p`
-and the ring of integers of any finite extension of `ℚ_p` have characteristic zero, since in each
-of them the cast of `p` is nonzero and not a unit.
+In a ring without zero divisors of prime characteristic $`q`, the cast of a natural number $`n` is
+zero when $`q \mid n` and a unit otherwise. So a ring without zero divisors in which some natural
+number has a cast that is neither zero nor a unit has characteristic zero. For example,
+$`\mathbb{Z}_p` and the ring of integers of any finite extension of $`\mathbb{Q}_p` have
+characteristic zero, since in each of them the cast of $`p` is nonzero and not a unit.
 
 ## Main results
 
-* `TauCeti.charZero_of_natCast_ne_zero_of_not_isUnit`: a ring without zero divisors in which
-  some natural cast is neither zero nor a unit has characteristic zero.
+* {forward}`TauCeti.charZero_of_natCast_ne_zero_of_not_isUnit`: a ring without zero divisors in
+  which some natural cast is neither zero nor a unit has characteristic zero.
 -/
 
 public section

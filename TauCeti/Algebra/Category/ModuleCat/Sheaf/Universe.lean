@@ -14,23 +14,26 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectiv
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.Topology.Sheaves.Abelian
 public import TauCeti.CategoryTheory.Sites.CoefficientEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large-universe sheaves of modules over a small ring
 
-The universe of sections of a sheaf need not equal the universe of its scalar ring. Replacing
-`R` by the isomorphic ring `ULift R` makes Mathlib's native Grothendieck-abelian instance
-applicable. The induced coefficient equivalence of sheaf categories then transports that
-instance back to sheaves of `R`-modules, without lifting their section carriers.
+The universe of sections of a sheaf need not equal the universe of its scalar ring. Replacing $`R`
+by the isomorphic ring {forward_lean}`ULift R` makes Mathlib's native Grothendieck-abelian instance
+applicable. The induced coefficient equivalence of sheaf categories then transports that instance
+back to sheaves of $`R`-modules, without lifting their section carriers.
 
 On any small site, the section universe may be larger than both the site and the scalar ring.
 These sheaves have enough injectives and support the construction of right derived functors.
 Sheafification exists in the stated universes; scalar restriction commutes with it by
-`CategoryTheory.sheafifyComposeIso`. In particular this applies to the open-set site of a
+{name}`CategoryTheory.sheafifyComposeIso`. In particular this applies to the open-set site of a
 topological space.
 
-The construction uses Mathlib's `ModuleCat.restrictScalarsEquivalenceOfRingEquiv` and the native
-Grothendieck-category theorem `CategoryTheory.IsGrothendieckAbelian.enoughInjectives`.
+The construction uses Mathlib's {name}`ModuleCat.restrictScalarsEquivalenceOfRingEquiv` and the
+native Grothendieck-category theorem {name}`CategoryTheory.IsGrothendieckAbelian.enoughInjectives`.
 -/
 
 public section

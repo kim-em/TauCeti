@@ -15,51 +15,56 @@ public import TauCeti.Algebra.Central.TensorProduct
 -- `LinearMap.exists_leftInverse_of_injective` only inside the proof of the converse.
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change preserves and detects centrality
 
-Let `A` be a central algebra over a field `K` and let `L / K` be a field extension. This file proves
-that the scalar extension `L ⊗[K] A` is central *over `L`*, and conversely that centrality of
-`L ⊗[K] A` over `L` forces centrality of `A` over `K`.
+Let $`A` be a central algebra over a field $`K` and let $`L / K` be a field extension. This file
+proves that the scalar extension $`L \otimes_{K} A` is central _over $`L`_, and conversely that
+centrality of $`L \otimes_{K} A` over $`L` forces centrality of $`A` over $`K`.
 
-This is a genuinely different statement from the centrality over `K` proved in
-`TauCeti/Algebra/Central/TensorProduct.lean`: that one asks both factors to be central over `K`, and
-for a nontrivial extension the factor `L` is not.
+This is a genuinely different statement from the centrality over $`K` proved in
+{module}`TauCeti.Algebra.Central.TensorProduct`: that one asks both factors to be central over $`K`,
+and for a nontrivial extension the factor $`L` is not.
 
-The proof is short once the centralizer computation is available. The centre of `L ⊗[K] A` is
-contained in the centralizer of `1 ⊗ A`, which is `L ⊗ 1` because `A` is central over `K`; and
-`L ⊗ 1` is exactly the image of `L`.
+The proof is short once the centralizer computation is available. The centre of $`L \otimes_{K} A`
+is contained in the centralizer of $`1 \otimes A`, which is $`L \otimes 1` because $`A` is central
+over $`K`; and $`L \otimes 1` is exactly the image of $`L`.
 
 ## Main results
 
-* `Algebra.IsCentral.baseChange`: **`L ⊗[K] A` is central over `L`** when `A` is central
-  over `K` and `L` is a commutative `K`-algebra free as a `K`-module. It is an instance, so
-  together with `IsSimpleRing.tensorProduct_of_isCentral_right` instance search sees
-  `L ⊗[K] A` as a central simple `L`-algebra with no glue.
-* `Algebra.IsCentral.of_baseChange`: the converse over a field `K`, so centrality is not
-  merely preserved by base change but **detected** by it.
-* `Algebra.isCentral_baseChange_iff`: the two packaged as an equivalence.
+* {forward}`Algebra.IsCentral.baseChange`: *$`L \otimes_{K} A` is central over $`L`* when $`A` is
+  central over $`K` and $`L` is a commutative $`K`-algebra free as a $`K`-module. It is an instance,
+  so together with
+  {name (scope := "TauCeti.Algebra.CentralSimple.TensorProduct")}`IsSimpleRing.tensorProduct_of_isCentral_right`
+  instance search sees $`L \otimes_{K} A` as a central simple $`L`-algebra with no glue.
+* {forward}`Algebra.IsCentral.of_baseChange`: the converse over a field $`K`, so centrality is not
+  merely preserved by base change but *detected* by it.
+* {forward}`Algebra.isCentral_baseChange_iff`: the two packaged as an equivalence.
 
-Central *simplicity* of a scalar extension, its degree, and the compatibility of base change with
-`⊗` and `ᵐᵒᵖ` are assembled from these in `TauCeti/Algebra/CentralSimple/BaseChange.lean`.
+Central _simplicity_ of a scalar extension, its degree, and the compatibility of base change with
+$`\otimes` and $`^{\mathrm{op}}` are assembled from these in
+{module -checked}`TauCeti.Algebra.CentralSimple.BaseChange`.
 
 ## Implementation notes
 
-The forward direction is stated over a commutative semiring `K` and a commutative `K`-algebra `L`
-that is free as a `K`-module, the hypotheses the centralizer computation
-`Algebra.TensorProduct.forall_commute_tmul_one_iff` needs; a field extension is the case of
-interest and satisfies them. The converse genuinely needs `K` to be a field: it splits off a
-`K`-linear retraction `L → K` of the structure map, which is where the vector-space hypothesis
-enters, and `L` need only be a nontrivial commutative `K`-algebra.
+The forward direction is stated over a commutative semiring $`K` and a commutative $`K`-algebra $`L`
+that is free as a $`K`-module, the hypotheses the centralizer computation
+{name}`Algebra.TensorProduct.forall_commute_tmul_one_iff` needs; a field extension is the case of
+interest and satisfies them. The converse genuinely needs $`K` to be a field: it splits off a
+$`K`-linear retraction $`L \to K` of the structure map, which is where the vector-space hypothesis
+enters, and $`L` need only be a nontrivial commutative $`K`-algebra.
 
-Both directions are about the `L`-algebra structure on `L ⊗[K] A` coming from the left factor, which
-is Mathlib's `Algebra.TensorProduct.leftAlgebra`.
+Both directions are about the $`L`-algebra structure on $`L \otimes_{K} A` coming from the left
+factor, which is Mathlib's {name}`Algebra.TensorProduct.leftAlgebra`.
 
 ## References
 
-See P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2, and
-R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12.
+See P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2, and
+R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12.
 -/
 
 public section
@@ -73,14 +78,15 @@ section Forward
 variable (K L A : Type*) [CommSemiring K] [CommSemiring L] [Algebra K L] [Module.Free K L]
   [Semiring A] [Algebra K A]
 
-/-- **Base change preserves centrality.** If `A` is a central `K`-algebra and `L` is a commutative
-`K`-algebra which is free as a `K`-module, then the scalar extension `L ⊗[K] A` is central over
-`L`.
+/-- *Base change preserves centrality.* If {lean}`A` is a central {lean}`K`-algebra and {lean}`L` is
+a commutative {lean}`K`-algebra which is free as a {lean}`K`-module, then the scalar extension
+$`L \otimes_{K} A` is central over {lean}`L`.
 
-Freeness of `L` and centrality of `A` are both used, through the centralizer computation
-`Algebra.TensorProduct.forall_commute_tmul_one_iff`: an element of `L ⊗[K] A` commuting with
-every `1 ⊗ₜ a` is of the form `l ⊗ₜ 1`, that is, a scalar. Centrality of `A` cannot be dropped, and
-`ℂ ⊗[ℝ] ℂ` is the standard witness. -/
+Freeness of {lean}`L` and centrality of {lean}`A` are both used, through the centralizer computation
+{name}`Algebra.TensorProduct.forall_commute_tmul_one_iff`: an element of $`L \otimes_{K} A`
+commuting with every $`1 \otimes a` is of the form $`l \otimes 1`, that is, a scalar. Centrality of
+{lean}`A` cannot be dropped, and $`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}` is the standard
+witness. -/
 instance baseChange [Algebra.IsCentral K A] : Algebra.IsCentral L (L ⊗[K] A) where
   out x hx := by
     rw [Subalgebra.mem_center_iff] at hx
@@ -101,12 +107,14 @@ section Converse
 variable {K L A : Type*} [Field K] [CommSemiring L] [Nontrivial L] [Algebra K L]
   [Semiring A] [Algebra K A]
 
-/-- **Base change detects centrality.** Over a field `K`, if the scalar extension `L ⊗[K] A` is
-central over a nontrivial commutative `K`-algebra `L`, then `A` was already central over `K`.
+/-- *Base change detects centrality.* Over a field {lean}`K`, if the scalar extension
+$`L \otimes_{K} A` is central over a nontrivial commutative {lean}`K`-algebra {lean}`L`, then
+{lean}`A` was already central over {lean}`K`.
 
-The centre of `A` lands in the centre of `L ⊗[K] A` under `a ↦ 1 ⊗ₜ a`, so a central `a` satisfies
-`1 ⊗ₜ a = l ⊗ₜ 1` for some `l : L`. Applying `L ⊗[K] A → A` built from a `K`-linear retraction of
-`K → L` turns that identity into `a = g l • 1`. -/
+The centre of {lean}`A` lands in the centre of $`L \otimes_{K} A` under
+{lean}`fun a : A => (1 : L) ⊗ₜ[K] a`, so a central $`a` satisfies $`1 \otimes a = l \otimes 1` for
+some $`l : L`. Applying $`L \otimes_{K} A \to A` built from a {lean}`K`-linear retraction of
+$`K \to L` turns that identity into $`a = g l \cdot 1`. -/
 theorem of_baseChange [Algebra.IsCentral L (L ⊗[K] A)] : Algebra.IsCentral K A where
   out a ha := by
     rw [Subalgebra.mem_center_iff] at ha
@@ -148,9 +156,10 @@ section Iff
 variable (K L A : Type*) [Field K] [CommSemiring L] [Nontrivial L] [Algebra K L]
   [Semiring A] [Algebra K A]
 
-/-- **Centrality passes both ways along a scalar extension.** Over a field `K`, an algebra `A` is
-central exactly when its scalar extension along a nontrivial commutative `K`-algebra `L` is central
-over `L`. Freeness of `L` is automatic here, `K` being a field. -/
+/-- *Centrality passes both ways along a scalar extension.* Over a field {lean}`K`, an algebra
+{lean}`A` is central exactly when its scalar extension along a nontrivial commutative
+{lean}`K`-algebra {lean}`L` is central over {lean}`L`. Freeness of {lean}`L` is automatic here,
+{lean}`K` being a field. -/
 @[simp]
 theorem isCentral_baseChange_iff :
     Algebra.IsCentral L (L ⊗[K] A) ↔ Algebra.IsCentral K A := by

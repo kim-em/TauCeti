@@ -11,30 +11,35 @@ public import TauCeti.Algebra.MvPolynomial.Laurent.Polynomial
 
 import Mathlib.Algebra.MvPolynomial.Equiv
 import TauCeti.Data.Nat.Cast.ZeroSumFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subtraction-free rational functions with formal coefficients
 
-The total quotient `PosZero P I` uses polynomials in the coordinates with coefficients in the
-formal monoid semiring `ℕ[P]`. For a commutative monoid `P` with unique products, it is a
-zero-sum-free semifield and its unit group `Pos P I` is a coefficient semifield. The formal
-sum of two coefficient monomials remains a sum in `ℕ[P]`, independently of the auxiliary
-addition on a coefficient semifield `P`.
+The total quotient `{forward_lean}`PosZero P I`` uses polynomials in the coordinates with coefficients in the
+formal monoid semiring $`\mathbb{N}[P]`. For a commutative monoid $`P` with unique products, it is a
+zero-sum-free semifield and its unit group `{lean}`Pos P I`` is a coefficient semifield. The formal
+sum of two coefficient monomials remains a sum in $`\mathbb{N}[P]`, independently of the auxiliary
+addition on a coefficient semifield $`P`.
 
 Evaluation sends the formal coefficient monomials and the variables to prescribed units in a
-zero-sum-free semifield and commutes with renaming on both `PosZero` and `Pos`. For a
-commutative monoid with unique products, `PosZero` embeds in the fraction field of the
-integral Laurent ring.
+zero-sum-free semifield and commutes with renaming on both
+{forward (full := TauCeti.PosZero)}`PosZero` and {forward (full := TauCeti.Pos)}`Pos`. For a
+commutative monoid with unique products, {forward (full := TauCeti.PosZero)}`PosZero` embeds in the
+fraction field of the integral Laurent ring.
 
-This extends the localization, evaluation, renaming, and integral comparison of `QsfZero`
-and the evaluation on units of `Qsf` in
-`TauCeti.Algebra.Cluster.CoefficientSemifield.Universal` to formal coefficients.
+This extends the localization, evaluation, renaming, and integral comparison of
+{forward_lean (ns := TauCeti.PosZero)}`QsfZero` and the evaluation on units of
+{forward_lean (ns := TauCeti.PosZero)}`Qsf` in
+{module}`TauCeti.Algebra.Cluster.CoefficientSemifield.Universal` to formal coefficients.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, §5, for coefficient
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, §5, for coefficient
   semifields and the formal group ring.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §2, for
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §2, for
   subtraction-free rational functions and their evaluation.
 -/
 
@@ -44,12 +49,12 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The total quotient of the polynomial semiring with coefficients in `MonoidAlgebra ℕ P`
-and variables indexed by `I`. -/
+/-- The total quotient of the polynomial semiring with coefficients in {lean}`MonoidAlgebra ℕ P`
+and variables indexed by {lean}`I`. -/
 abbrev PosZero (P I : Type*) [CommMonoid P] :=
   TotalQuotient (MvPolynomial I (MonoidAlgebra ℕ P))
 
-/-- The unit group of the total quotient `PosZero P I`. -/
+/-- The unit group of the total quotient {lean}`PosZero P I`. -/
 abbrev Pos (P I : Type*) [CommMonoid P] := (PosZero P I)ˣ
 
 namespace PosZero
@@ -91,7 +96,7 @@ section Monoid
 variable [CommMonoid P]
 
 /-- Evaluate a subtraction-free rational function by specializing each formal coefficient
-monomial by `φ` and each variable by `x`. -/
+monomial by {lean}`φ` and each variable by {lean}`x`. -/
 def eval (φ : P →* Sˣ) (x : I → Sˣ) : PosZero P I →+* S :=
   TotalQuotient.polynomialEval
     (MonoidAlgebra.lift ℕ S P ((Units.coeHom S).comp φ)).toRingHom
@@ -294,7 +299,7 @@ theorem laurentChart_X (i : I) :
     laurentChart (LaurentRing.X i) = ((X i : Pos P I) : PosZero P I) :=
   LaurentRing.aeval_X _ i
 
-/-- Along `MvPolynomial.toLaurent`, the chart is the canonical map from the polynomial
+/-- Along {name}`MvPolynomial.toLaurent`, the chart is the canonical map from the polynomial
 semiring into its total quotient. -/
 @[simp]
 theorem laurentChart_toLaurent (p : MvPolynomial I (MonoidAlgebra ℕ P)) :

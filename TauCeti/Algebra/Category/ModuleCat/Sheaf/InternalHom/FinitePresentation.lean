@@ -9,33 +9,38 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.FiniteType
 import TauCeti.Algebra.Category.ModuleCat.Presheaf.Restriction
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Over
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal-Hom stalk comparison for finitely presented sources
 
-Let `M` and `N` be sheaves of modules over a sheaf of commutative rings on a topological space.
-If `M` is finitely presented, the canonical comparison `𝓗om(M, N)ₓ ⟶ Hom(Mₓ, Nₓ)` from
-the stalk of the internal Hom to linear maps between the stalks is bijective, for an arbitrary
-target `N`. Injectivity only needs `M` to be of finite type and is
-`SheafOfModules.ihomStalkComparison_injective`; this file supplies surjectivity and packages the
-comparison as a linear equivalence.
+Let $`M` and $`N` be sheaves of modules over a sheaf of commutative rings on a topological space. If
+$`M` is finitely presented, the canonical comparison
+$`\mathcal{H}om(M, N)_x \longrightarrow \operatorname{Hom}(M_x, N_x)` from the stalk of the internal
+Hom to linear maps between the stalks is bijective, for an arbitrary target $`N`. Injectivity only
+needs $`M` to be of finite type and is {name}`SheafOfModules.ihomStalkComparison_injective`; this
+file supplies surjectivity and packages the comparison as a linear equivalence.
 
-For surjectivity, let `φ : Mₓ → Nₓ` be linear and choose a finite presentation of `M` on a
-neighbourhood `U` of `x`. The images under `φ` of the germs of the generators are germs of
-sections of `N` on a smaller neighbourhood. The relations hold among these sections at the level
-of germs, hence on a still smaller neighbourhood `V`, so the sections define a morphism
-`M|_V ⟶ N|_V` through the cokernel description of the restricted presentation. Its germ maps to
-`φ`, because both agree on the germs of the generators, which span `Mₓ`.
+For surjectivity, let $`\varphi : M_x \to N_x` be linear and choose a finite presentation of $`M` on
+a neighbourhood $`U` of $`x`. The images under $`\varphi` of the germs of the generators are germs
+of sections of $`N` on a smaller neighbourhood. The relations hold among these sections at the level
+of germs, hence on a still smaller neighbourhood $`V`, so the sections define a morphism
+$`M|_V \longrightarrow N|_V` through the cokernel description of the restricted presentation. Its
+germ maps to $`\varphi`, because both agree on the germs of the generators, which span $`M_x`.
 
 Without finite presentation the comparison need not be surjective, so no such statement is made
 for sources that are only of finite type.
 
 ## Main declarations
 
-* `SheafOfModules.ihomStalkComparison_surjective`: surjectivity for finitely presented sources;
-* `SheafOfModules.ihomStalkComparison_bijective`: bijectivity for finitely presented sources;
-* `SheafOfModules.ihomStalkEquiv`: the comparison as a linear equivalence
-  `𝓗om(M, N)ₓ ≃ Hom(Mₓ, Nₓ)`.
+* {forward}`SheafOfModules.ihomStalkComparison_surjective`: surjectivity for finitely presented
+  sources;
+* {forward}`SheafOfModules.ihomStalkComparison_bijective`: bijectivity for finitely presented
+  sources;
+* {forward}`SheafOfModules.ihomStalkEquiv`: the comparison as a linear equivalence
+  $`\mathcal{H}om(M, N)_x \simeq \operatorname{Hom}(M_x, N_x)`.
 
 ## References
 
@@ -348,9 +353,9 @@ theorem _root_.SheafOfModules.ihomStalkComparison_bijective [M.IsFinitePresentat
     Function.Bijective (M.ihomStalkComparison N x) :=
   ⟨M.ihomStalkComparison_injective N x, M.ihomStalkComparison_surjective N x⟩
 
-/-- For a finitely presented source sheaf `M`, the stalk at `x` of the internal Hom `𝓗om(M, N)`
-is the module of linear maps from the stalk of `M` to the stalk of `N`, through the canonical
-comparison `SheafOfModules.ihomStalkComparison`. -/
+/-- For a finitely presented source sheaf {lean}`M`, the stalk at {lean}`x` of the internal Hom
+$`\mathcal{H}om(M, N)` is the module of linear maps from the stalk of {lean}`M` to the stalk of
+{lean}`N`, through the canonical comparison {name}`SheafOfModules.ihomStalkComparison`. -/
 def _root_.SheafOfModules.ihomStalkEquiv [M.IsFinitePresentation] (x : X) :
     ↑(TopCat.Presheaf.stalk ((ihom M).obj N).val.presheaf x)
       ≃ₗ[↑(TopCat.Presheaf.stalk R.obj x)]

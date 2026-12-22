@@ -8,22 +8,29 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
 
+set_option doc.verso true
+
 /-!
 # The symmetric powers as functors on the category of modules
 
-Given `M : ModuleCat R` over a commutative ring `R` and `n : ℕ`, this file defines
-`M.symmetricPower n : ModuleCat R` as the degree-`n` homogeneous submodule
-`TauCeti.SymmetricAlgebra.homogeneousSubmodule R M n` of the symmetric algebra of `M`, and
-extends it to a functor `ModuleCat.symmetricPower.functor R n`. The zeroth and first symmetric
-powers are identified with `R` and with `M`, naturally.
+Given $`M : \operatorname{ModuleCat}(R)` over a commutative ring $`R` and $`n : \mathbb{N}`, this
+file defines {forward}`ModuleCat.symmetricPower` of $`M` and $`n`, an object of {name}`ModuleCat`
+over $`R` as the degree-$`n` homogeneous submodule
+{name}`TauCeti.SymmetricAlgebra.homogeneousSubmodule` applied to $`R`, $`M` and $`n` of the
+symmetric algebra of $`M`, and extends it to a functor {forward}`ModuleCat.symmetricPower.functor`
+(for $`R` and $`n`). The zeroth and first symmetric powers are identified with $`R` and with $`M`,
+naturally.
 
-The degree-`n` piece of the symmetric algebra is used rather than the symmetric tensor power
-`Sym[R]^n M`: Mathlib's `SymmetricPower R ι M` requires the index type `ι` to live in the universe
-of `R`, so `Sym[R]^n M = Sym[R] (Fin n) M` is only available for rings in `Type`, while the
-homogeneous pieces exist in every universe and assemble into the graded symmetric algebra.
+The degree-$`n` piece of the symmetric algebra is used rather than the symmetric tensor power
+$`\operatorname{Sym}[R]^n M`: Mathlib's $`\operatorname{SymmetricPower}(R, \iota, M)` requires the
+index type $`\iota` to live in the universe of $`R`, so
+$`\operatorname{Sym}[R]^n M = \operatorname{Sym}[R](\operatorname{Fin}(n), M)` is only available for
+rings in {lean}`Type`, while the homogeneous pieces exist in every universe and assemble into the
+graded symmetric algebra.
 
-This is the analogue of Mathlib's `ModuleCat.exteriorPower`, and it is the sectionwise input for
-the symmetric powers of presheaves and sheaves of modules.
+This is the analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ExteriorPower")}`ModuleCat.exteriorPower`, and
+it is the sectionwise input for the symmetric powers of presheaves and sheaves of modules.
 -/
 
 public section
@@ -36,15 +43,15 @@ namespace ModuleCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The `n`-th symmetric power of an object of `ModuleCat R`: the degree-`n` homogeneous
-submodule of its symmetric algebra. -/
+/-- The {lean}`n`-th symmetric power of an object of {lean}`ModuleCat R`: the degree-{lean}`n`
+homogeneous submodule of its symmetric algebra. -/
 abbrev symmetricPower (M : ModuleCat.{v} R) (n : ℕ) : ModuleCat.{max u v} R :=
   ModuleCat.of R (TauCeti.SymmetricAlgebra.homogeneousSubmodule R M n)
 
 namespace symmetricPower
 
-/-- Two morphisms out of `M.symmetricPower n` agree when they agree on every product of `n`
-generators. -/
+/-- Two morphisms out of {lean}`M.symmetricPower n` agree when they agree on every product of
+{lean}`n` generators. -/
 theorem hom_ext {M : ModuleCat.{v} R} {N : ModuleCat.{max u v} R} {n : ℕ}
     {f g : M.symmetricPower n ⟶ N}
     (h : ∀ (l : List M), l.length = n →
@@ -76,8 +83,8 @@ theorem hom_ext {M : ModuleCat.{v} R} {N : ModuleCat.{max u v} R} {n : ℕ}
     exact (map_smul f.hom r ⟨y, hy'⟩).trans
       ((congrArg (r • ·) (ih hy')).trans (map_smul g.hom r ⟨y, hy'⟩).symm)
 
-/-- The morphism on `n`-th symmetric powers induced by a morphism of modules: the restriction of
-the induced map of symmetric algebras. -/
+/-- The morphism on {lean}`n`-th symmetric powers induced by a morphism of modules: the restriction
+of the induced map of symmetric algebras. -/
 noncomputable def map {M N : ModuleCat.{v} R} (f : M ⟶ N) (n : ℕ) :
     M.symmetricPower n ⟶ N.symmetricPower n :=
   ofHom ((SymmetricAlgebra.map R f.hom).toLinearMap.restrict fun _ hx ↦
@@ -97,7 +104,7 @@ lemma coe_map_apply_eq_mapₛₗ {M N : ModuleCat.{v} R} (f : M ⟶ N) (n : ℕ)
   (coe_map_apply f n x).trans (RingHom.congr_fun (SymmetricAlgebra.mapₛₗ_eq_map f.hom) x.val).symm
 
 variable (R) in
-/-- The functor `ModuleCat R ⥤ ModuleCat R` which sends a module to its `n`-th symmetric
+/-- The functor {lean}`ModuleCat R ⥤ ModuleCat R` which sends a module to its {lean}`n`-th symmetric
 power. -/
 @[expose]
 noncomputable def functor (n : ℕ) : ModuleCat.{v} R ⥤ ModuleCat.{max u v} R where
@@ -120,17 +127,17 @@ lemma functor_map (n : ℕ) {M N : ModuleCat.{v} R} (f : M ⟶ N) :
     (functor R n).map f = map f n :=
   rfl
 
-/-- The isomorphism `M.symmetricPower 0 ≅ ModuleCat.of R R`. -/
+/-- The isomorphism {lean}`M.symmetricPower 0 ≅ ModuleCat.of R R`. -/
 noncomputable def iso₀ (M : ModuleCat.{u} R) : M.symmetricPower 0 ≅ ↧R :=
   (TauCeti.SymmetricAlgebra.homogeneousSubmoduleZeroEquiv R M).toModuleIso
 
-/-- The inverse of `iso₀` sends a scalar to its image in the symmetric algebra. -/
+/-- The inverse of {name}`iso₀` sends a scalar to its image in the symmetric algebra. -/
 @[simp]
 lemma coe_iso₀_inv_apply (M : ModuleCat.{u} R) (r : R) :
     Subtype.val ((iso₀ M).inv r) = algebraMap R (SymmetricAlgebra R M) r :=
   TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleZeroEquiv_symm_apply R M r
 
-/-- A degree-zero element is the image of the scalar `iso₀` assigns to it. -/
+/-- A degree-zero element is the image of the scalar {name}`iso₀` assigns to it. -/
 @[simp]
 lemma algebraMap_iso₀_hom_apply (M : ModuleCat.{u} R) (x : M.symmetricPower 0) :
     algebraMap R (SymmetricAlgebra R M) ((iso₀ M).hom x) = x.val :=
@@ -146,18 +153,18 @@ lemma iso₀_hom_naturality {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     rw [coe_map_apply, coe_iso₀_inv_apply, coe_iso₀_inv_apply, AlgHom.commutes]
   simp [h]
 
-/-- The isomorphism `M.symmetricPower 1 ≅ M`. -/
+/-- The isomorphism {lean}`M.symmetricPower 1 ≅ M`. -/
 noncomputable def iso₁ (M : ModuleCat.{u} R) : M.symmetricPower 1 ≅ M :=
   (TauCeti.SymmetricAlgebra.homogeneousSubmoduleOneEquiv R M).toModuleIso
 
-/-- The inverse of `iso₁` sends an element of the module to its generator in the symmetric
+/-- The inverse of {name}`iso₁` sends an element of the module to its generator in the symmetric
 algebra. -/
 @[simp]
 lemma coe_iso₁_inv_apply (M : ModuleCat.{u} R) (m : M) :
     Subtype.val ((iso₁ M).inv m) = SymmetricAlgebra.ι R M m :=
   TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleOneEquiv_symm_apply R M m
 
-/-- A degree-one element is the generator of the element `iso₁` assigns to it. -/
+/-- A degree-one element is the generator of the element {name}`iso₁` assigns to it. -/
 @[simp]
 lemma ι_iso₁_hom_apply (M : ModuleCat.{u} R) (x : M.symmetricPower 1) :
     SymmetricAlgebra.ι R M ((iso₁ M).hom x) = x.val :=

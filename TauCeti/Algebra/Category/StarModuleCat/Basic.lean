@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Star.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules with a compatible additive involution
 
-`TauCeti.StarModuleCat R` bundles the native `StarAddMonoid` and `StarModule R`
-structures. Its morphisms are linear maps commuting with star, and its faithful
-forgetful functor takes values in `ModuleCat R`. For `R = ℂ`, these are complex
-modules with conjugation, the natural category for descent to real modules.
+{forward}`TauCeti.StarModuleCat` over $`R` bundles the native {name}`StarAddMonoid` and
+{forward_lean}`StarModule R` structures. Its morphisms are linear maps commuting with star, and its
+faithful forgetful functor takes values in {name}`ModuleCat` over $`R`. For $`R = \mathbb{C}`, these
+are complex modules with conjugation, the natural category for descent to real modules.
 -/
 
 public section

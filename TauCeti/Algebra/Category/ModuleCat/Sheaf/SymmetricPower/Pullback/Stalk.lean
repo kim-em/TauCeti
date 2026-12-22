@@ -10,21 +10,26 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Stalk
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback commutes with symmetric powers on ringed spaces
 
-Let `(f, φ) : (Y, 𝒪_Y) → (X, 𝒪_X)` be a morphism of ringed spaces and `M` an `𝒪_X`-module. On
-the stalk at `y ∈ Y`, the canonical comparison `f^* Symⁿ M ⟶ Symⁿ f^* M` is the scalar-extension
-isomorphism `𝒪_{Y,y} ⊗ Symⁿ (M_{f(y)}) ≅ Symⁿ (𝒪_{Y,y} ⊗ M_{f(y)})` of
-`IsBaseChange.symmetricPowerEquiv`, read through `SheafOfModules.symmetricPowerStalkEquiv` and
-`TauCeti.SheafOfModules.pullbackStalkEquiv`. Since stalks detect isomorphisms, the comparison is
-an isomorphism in every degree, for every sheaf of modules: no quasi-coherence or finiteness
+Let $`(f, \varphi) : (Y, \mathcal{O}_Y) \to (X, \mathcal{O}_X)` be a morphism of ringed spaces and
+$`M` an $`\mathcal{O}_X`-module. On the stalk at $`y \in Y`, the canonical comparison
+$`f^* \operatorname{Sym}^n M \to \operatorname{Sym}^n f^* M` is the scalar-extension isomorphism
+$`\mathcal{O}_{Y,y} \otimes \operatorname{Sym}^n (M_{f(y)}) \cong \operatorname{Sym}^n (\mathcal{O}_{Y,y} \otimes M_{f(y)})`
+of {name}`IsBaseChange.symmetricPowerEquiv`, read through
+{name}`SheafOfModules.symmetricPowerStalkEquiv` and
+{name}`TauCeti.SheafOfModules.pullbackStalkEquiv`. Since stalks detect isomorphisms, the comparison
+is an isomorphism in every degree, for every sheaf of modules: no quasi-coherence or finiteness
 hypothesis is needed.
 
 ## Main declaration
 
-* `SheafOfModules.isIso_pullbackSymmetricPowerComparison`: the symmetric-power pullback
+* {forward}`SheafOfModules.isIso_pullbackSymmetricPowerComparison`: the symmetric-power pullback
   comparison along a morphism of ringed spaces is a natural isomorphism.
 
 ## References
@@ -54,8 +59,8 @@ variable {X Y : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology X) CommRingCa
   (M : SheafOfModules.{u} (ringCatSheaf R)) (n : ℕ)
 
 /-- The stalk map of the symmetric-power pullback comparison, on the pullback of the germ of a
-sheafified symmetric tensor `t`, is the map of symmetric algebras induced by `m ↦ 1 ⊗ m` applied
-to the image of `t` in the symmetric algebra of the stalk. -/
+sheafified symmetric tensor {lean}`t`, is the map of symmetric algebras induced by
+$`m \mapsto 1 \otimes m` applied to the image of {lean}`t` in the symmetric algebra of the stalk. -/
 private theorem pullbackSymmetricPowerComparison_stalk_one_tmul (y : Y)
     (U : Opens X) (hy : f y ∈ U)
     (t : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val (op U)).symmetricPower n) :
@@ -90,8 +95,8 @@ private theorem pullbackSymmetricPowerComparison_stalk_one_tmul (y : Y)
           (PresheafOfModules.germSemilinear_apply _ _ _ _ _).symm).trans
             (TauCeti.SheafOfModules.toPullbackStalkSemilinear_apply φ M y _).symm))
 
-/-- The stalk computation of `pullbackSymmetricPowerComparison_stalk_one_tmul`, for a pure
-tensor `a ⊗ v` with an arbitrary coefficient `a`. -/
+/-- The stalk computation of {name}`pullbackSymmetricPowerComparison_stalk_one_tmul`, for a pure
+tensor $`a \otimes v` with an arbitrary coefficient {lean}`a`. -/
 private theorem pullbackSymmetricPowerComparison_stalk_tmul (y : Y) (a : ↑(stalk S.obj y))
     (U : Opens X) (hy : f y ∈ U)
     (t : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val (op U)).symmetricPower n) :

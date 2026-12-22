@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 
+set_option doc.verso true
+
 /-!
 # Internal Hom from a finite free sheaf
 
@@ -61,9 +63,9 @@ theorem isFiniteLocallyFree_ihom_of_iso_free (I : Type u) [Finite I]
     (asIso ((MonoidalClosed.pre e.hom).app N)).symm hfree
 
 omit [HasBinaryProducts C] in
-/-- On a finite free chart of `M`, internal Hom from the restriction of `M` preserves finite
-local freeness. This is the chartwise input for descending internal Homs from a finite locally
-free source. -/
+/-- On a finite free chart of {lean}`M`, internal Hom from the restriction of {lean}`M` preserves
+finite local freeness. This is the chartwise input for descending internal Homs from a finite
+locally free source. -/
 theorem isFiniteLocallyFree_ihom_chart
     {M : _root_.SheafOfModules.{u} (ringCatSheaf R)}
     {q : M.LocalGeneratorsData.{u}} (i : q.I)

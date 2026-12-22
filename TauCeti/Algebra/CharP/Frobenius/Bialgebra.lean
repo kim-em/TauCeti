@@ -7,27 +7,30 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import TauCeti.Algebra.CharP.Frobenius.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius endomorphism of a commutative bialgebra over a finite field
 
-Let `S` be a commutative bialgebra over a finite field `K`. Its algebra map is injective, so the
-`#K`-power map is a ring endomorphism of `S` and of its tensor square. On the tensor square that
-endomorphism is the tensor square of the one on `S`, so it respects comultiplication, and the
-counit lands in `K`, where the `#K`-power map is the identity. The `#K`-power map is therefore a
-morphism of bialgebras.
+Let $`S` be a commutative bialgebra over a finite field $`K`. Its algebra map is injective, so the
+$`\#K`-power map is a ring endomorphism of $`S` and of its tensor square. On the tensor square that
+endomorphism is the tensor square of the one on $`S`, so it respects comultiplication, and the
+counit lands in $`K`, where the $`\#K`-power map is the identity. The $`\#K`-power map is therefore
+a morphism of bialgebras.
 
-Contravariantly this is the Frobenius endomorphism of the affine monoid scheme represented by `S`.
-When `S` is a Hopf algebra, this is an affine group-scheme endomorphism. On points over a
-`K`-algebra, it raises every coordinate to its `#K`-th power.
+Contravariantly this is the Frobenius endomorphism of the affine monoid scheme represented by $`S`.
+When $`S` is a Hopf algebra, this is an affine group-scheme endomorphism. On points over a
+$`K`-algebra, it raises every coordinate to its $`\#K`-th power.
 
 ## Main declarations
 
-* `TauCeti.frobeniusBialgHom`: the `#K`-power map as a bialgebra endomorphism.
+* {forward}`TauCeti.frobeniusBialgHom`: the $`\#K`-power map as a bialgebra endomorphism.
 
 ## References
 
-* Mathlib's `FiniteField.frobeniusAlgHom`, the finite-field Frobenius algebra endomorphism.
+* Mathlib's {name}`FiniteField.frobeniusAlgHom`, the finite-field Frobenius algebra endomorphism.
 -/
 
 public section
@@ -40,8 +43,8 @@ universe u
 
 variable (K : Type*) [Field K] [Fintype K] (S : Type u) [CommSemiring S] [Bialgebra K S]
 
-/-- **The `#K`-power map of a commutative bialgebra over a finite field, as a bialgebra
-endomorphism.** -/
+/-- *The $`\#K`-power map of a commutative bialgebra over a finite field, as a bialgebra
+endomorphism.* -/
 noncomputable def frobeniusBialgHom : S →ₐc[K] S :=
   let : CommRing S := (algebraMap K S).commSemiringToCommRing
   BialgHom.ofAlgHom (FiniteField.frobeniusAlgHom K S)
@@ -52,7 +55,7 @@ noncomputable def frobeniusBialgHom : S →ₐc[K] S :=
       simpa only [AlgHom.comp_apply, pow_one, FiniteField.coe_frobeniusAlgHom, map_pow] using
         congr($(tensorProductMap_frobeniusAlgHom_pow K S S 1) (Bialgebra.comulAlgHom K S x)))
 
-/-- The Frobenius bialgebra endomorphism raises an element to its `#K`-th power. -/
+/-- The Frobenius bialgebra endomorphism raises an element to its $`\#K`-th power. -/
 @[simp]
 theorem frobeniusBialgHom_apply (x : S) : frobeniusBialgHom K S x = x ^ Fintype.card K := by
   let : CommRing S := (algebraMap K S).commSemiringToCommRing

@@ -10,55 +10,63 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.RingTheory.Finiteness.Prod
 
 import TauCeti.LinearAlgebra.Dimension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley–Dickson double of a ring with involution
 
-For a possibly nonassociative ring `A` with an involution `star`, the **Cayley–Dickson double**
-`CayleyDickson A` is the set of ordered pairs `⟨a, b⟩` of elements of `A`, added coordinatewise
-and multiplied by
+For a possibly nonassociative ring $`A` with an involution {name}`star`, the *Cayley–Dickson double*
+{forward_lean (ns := TauCeti.CayleyDickson)}`CayleyDickson A` is the set of ordered pairs
+$`\langle a, b\rangle` of elements of $`A`, added coordinatewise and multiplied by
 
-`⟨a, b⟩ * ⟨c, d⟩ = ⟨a * c - star d * b, d * a + b * star c⟩`,
+$`\langle a, b\rangle \cdot \langle c, d\rangle = \langle a \cdot c - \operatorname{star}(d) \cdot b, d \cdot a + b \cdot \operatorname{star}(c)\rangle`,
 
-with unit `⟨1, 0⟩` and the involution `star ⟨a, b⟩ = ⟨star a, -b⟩`. Doubling `ℝ` with its trivial
-involution gives `ℂ`, doubling `ℂ` gives the quaternions, and doubling the quaternions `ℍ[ℝ]`
-gives the octonions, the eight-dimensional real division algebra; the identities of the double of
-the quaternions are proved in `TauCeti.Algebra.CayleyDickson.Quaternion`.
+with unit $`\langle1, 0\rangle` and the involution
+$`\operatorname{star}(\langle a, b\rangle) = \langle \operatorname{star}(a), -b\rangle`. Doubling
+$`\mathbb{R}` with its trivial involution gives $`\mathbb{C}`, doubling $`\mathbb{C}` gives the
+quaternions, and doubling the quaternions $`\mathbb{H}[\mathbb{R}]` gives the octonions, the
+eight-dimensional real division algebra; the identities of the double of the quaternions are proved
+in {module -checked}`TauCeti.Algebra.CayleyDickson.Quaternion`.
 
-The double of an associative ring is in general no longer associative, so it is a `NonAssocRing`
-and nothing more. This file builds that structure for every possibly nonassociative ring with
-involution: the additive and module structures, transported from `A × A`, the multiplication with
-its unit and integer casts,
-the involution, which reverses products, so that the double is again a ring with involution, and
-the two scalar towers for scalars acting on `A` compatibly with its product (and, for
-`SMulCommClass`, with its involution).
+The double of an associative ring is in general no longer associative, so it is a
+{name}`NonAssocRing` and nothing more. This file builds that structure for every possibly
+nonassociative ring with involution: the additive and module structures, transported from
+$`A \times A`, the multiplication with its unit and integer casts, the involution, which reverses
+products, so that the double is again a ring with involution, and the two scalar towers for scalars
+acting on $`A` compatibly with its product (and, for {name}`SMulCommClass`, with its involution).
 
 ## Main definitions
 
-* `TauCeti.CayleyDickson A`: the Cayley–Dickson double of `A`, the ordered pairs `⟨fst, snd⟩`.
-* `TauCeti.CayleyDickson.linearEquivProd`: the coordinates of an element of the double, as a
-  linear isomorphism with `A × A`.
+* {forward_lean}`TauCeti.CayleyDickson A`: the Cayley–Dickson double of $`A`, the ordered pairs
+  $`\langle \mathrm{fst}, \mathrm{snd}\rangle`.
+* {forward}`TauCeti.CayleyDickson.linearEquivProd`: the coordinates of an element of the double, as
+  a linear isomorphism with $`A \times A`.
 
 ## Main results
 
-* The double is a `NonAssocRing` with the product above, a `StarRing` with the involution
-  `star ⟨a, b⟩ = ⟨star a, -b⟩`, which reverses products, and a module over every ring of scalars
-  acting on `A`, with the two scalar towers when the action is compatible with the product of `A`
-  (and, for `SMulCommClass`, with its involution).
-* `TauCeti.CayleyDickson.finrank_eq`: the double has twice the dimension of `A`.
+* The double is a {name}`NonAssocRing` with the product above, a {name}`StarRing` with the
+  involution
+  $`\operatorname{star}(\langle a, b\rangle) = \langle \operatorname{star}(a), -b\rangle`, which
+  reverses products, and a module over every ring of scalars acting on $`A`, with the two scalar
+  towers when the action is compatible with the product of $`A` (and, for {name}`SMulCommClass`,
+  with its involution).
+* {forward}`TauCeti.CayleyDickson.finrank_eq`: the double has twice the dimension of $`A`.
 
 ## Implementation notes
 
-The double is a structure with two fields rather than the type `A × A` itself, so that it carries
-neither the coordinatewise product nor the coordinatewise involution of a product type. Several
-equivalent sign conventions for the product are in use; with the one chosen here the unit is
-`⟨1, 0⟩`, the element `⟨0, 1⟩` squares to `-1`, and the involution is
-`star ⟨a, b⟩ = ⟨star a, -b⟩`, positive on the double of `ℍ[ℝ]`.
+The double is a structure with two fields rather than the type $`A \times A` itself, so that it
+carries neither the coordinatewise product nor the coordinatewise involution of a product type.
+Several equivalent sign conventions for the product are in use; with the one chosen here the unit is
+$`\langle1, 0\rangle`, the element $`\langle0, 1\rangle` squares to $`-1`, and the involution is
+$`\operatorname{star}(\langle a, b\rangle) = \langle \operatorname{star}(a), -b\rangle`, positive on
+the double of $`\mathbb{H}[\mathbb{R}]`.
 
 ## References
 
-* J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. **39** (2002), 145–205, §2.2.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* J. C. Baez, _The octonions_, Bull. Amer. Math. Soc. *39* (2002), 145–205, §2.2.
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), §1.5.
 -/
 
@@ -66,8 +74,10 @@ public section
 
 namespace TauCeti
 
-/-- The **Cayley–Dickson double** of a ring with involution `A`: the ordered pairs `⟨fst, snd⟩` of
-elements of `A`, multiplied by `⟨a, b⟩ * ⟨c, d⟩ = ⟨a * c - star d * b, d * a + b * star c⟩`. -/
+/-- The *Cayley–Dickson double* of a ring with involution {lean}`A`: the ordered pairs
+$`\langle \mathrm{fst}, \mathrm{snd}\rangle` of elements of {lean}`A`, multiplied by
+$`\langle a, b\rangle \cdot \langle c, d\rangle = \langle a \cdot c - \operatorname{star}(d) \cdot b, d \cdot a + b \cdot \operatorname{star}(c)\rangle`.
+-/
 @[ext]
 structure CayleyDickson (A : Type*) where
   /-- The first coordinate of an element of the Cayley–Dickson double. -/
@@ -163,7 +173,7 @@ instance [AddCommGroupWithOne A] : AddCommGroupWithOne (CayleyDickson A) where
 
 variable (R A) in
 /-- The coordinates of an element of the Cayley–Dickson double, as a linear isomorphism with
-`A × A`, over any semiring acting on `A`. -/
+$`A \times A`, over any semiring acting on {lean}`A`. -/
 def linearEquivProd [Semiring R] [AddCommMonoid A] [Module R A] :
     CayleyDickson A ≃ₗ[R] A × A where
   toFun x := (x.fst, x.snd)
@@ -188,7 +198,7 @@ instance [Semiring R] [AddCommMonoid A] [Module R A] [Module.Finite R A] :
   Module.Finite.equiv (linearEquivProd R A).symm
 
 variable (R A) in
-/-- **The double has twice the dimension**: an element is a pair of elements of `A`. -/
+/-- *The double has twice the dimension*: an element is a pair of elements of {lean}`A`. -/
 theorem finrank_eq [Semiring R] [StrongRankCondition R] [AddCommMonoid A] [Module R A]
     [Module.Free R A] :
     Module.finrank R (CayleyDickson A) = 2 * Module.finrank R A := by
@@ -200,7 +210,9 @@ section Ring
 
 variable [NonAssocRing A] [StarRing A]
 
-/-- The Cayley–Dickson product `⟨a, b⟩ * ⟨c, d⟩ = ⟨a * c - star d * b, d * a + b * star c⟩`. -/
+/-- The Cayley–Dickson product
+$`\langle a, b\rangle \cdot \langle c, d\rangle = \langle a \cdot c - \operatorname{star}(d) \cdot b, d \cdot a + b \cdot \operatorname{star}(c)\rangle`.
+-/
 instance : Mul (CayleyDickson A) :=
   ⟨fun x y => ⟨x.fst * y.fst - star y.snd * x.snd, y.snd * x.fst + x.snd * star y.fst⟩⟩
 
@@ -218,20 +230,22 @@ instance : NonAssocRing (CayleyDickson A) where
   one_mul x := by ext <;> simp
   mul_one x := by ext <;> simp
 
-/-- The involution `star ⟨a, b⟩ = ⟨star a, -b⟩` of the Cayley–Dickson double. -/
+/-- The involution
+$`\operatorname{star}(\langle a, b\rangle) = \langle \operatorname{star}(a), -b\rangle` of the
+Cayley–Dickson double. -/
 instance : Star (CayleyDickson A) := ⟨fun x => ⟨star x.fst, -x.snd⟩⟩
 
 @[simp] theorem star_fst (x : CayleyDickson A) : (star x).fst = star x.fst := (rfl)
 @[simp] theorem star_snd (x : CayleyDickson A) : (star x).snd = -x.snd := (rfl)
 
-/-- The involution of the double reverses products, as the involution of `A` does, so the double
-is again a ring with involution. -/
+/-- The involution of the double reverses products, as the involution of {lean}`A` does, so the
+double is again a ring with involution. -/
 instance : StarRing (CayleyDickson A) where
   star_involutive x := by ext <;> simp
   star_mul x y := by ext <;> simp [StarMul.star_mul, add_comm]
   star_add x y := by ext <;> simp [add_comm]
 
-/-- Scalars acting on `A` compatibly with its product and involution commute with left
+/-- Scalars acting on {lean}`A` compatibly with its product and involution commute with left
 multiplication in the double. -/
 instance [Star R] [TrivialStar R] [Monoid R] [DistribMulAction R A] [SMulCommClass R A A]
     [IsScalarTower R A A] [StarModule R A] :
@@ -239,7 +253,8 @@ instance [Star R] [TrivialStar R] [Monoid R] [DistribMulAction R A] [SMulCommCla
   smul_comm r x y := by
     ext <;> simp [mul_smul_comm, smul_mul_assoc, smul_sub, smul_add]
 
-/-- Scalars acting on `A` compatibly with its product associate with the product of the double. -/
+/-- Scalars acting on {lean}`A` compatibly with its product associate with the product of the
+double. -/
 instance [Monoid R] [DistribMulAction R A] [SMulCommClass R A A] [IsScalarTower R A A] :
     IsScalarTower R (CayleyDickson A) (CayleyDickson A) where
   smul_assoc r x y := by

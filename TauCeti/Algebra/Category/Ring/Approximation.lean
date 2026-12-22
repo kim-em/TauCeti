@@ -9,13 +9,16 @@ public import Mathlib.CategoryTheory.MorphismProperty.Ind
 public import Mathlib.RingTheory.RingHomProperties
 public import Mathlib.RingTheory.FinitePresentation
 import Mathlib.Algebra.Category.Ring.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation by finitely presented algebras
 
-`CommRingCat.ind_finitePresentation` expresses any algebra as a small filtered colimit of
+{forward}`CommRingCat.ind_finitePresentation` expresses any algebra as a small filtered colimit of
 finitely presented algebras over the same base. This is the ring approximation used in
-Bhatt–Scholze, *Projectivity of the Witt vector affine Grassmannian*, Lemma 2.12.
+Bhatt–Scholze, _Projectivity of the Witt vector affine Grassmannian_, Lemma 2.12.
 
 Over a non-Noetherian base it does not suffice to take finitely generated subalgebras.
 Instead, at each finite set of generators we also vary a finitely generated ideal of

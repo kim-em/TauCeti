@@ -10,49 +10,54 @@ public import Mathlib.CategoryTheory.Sites.CoversTop.Over
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Biprod
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally free sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site with pullbacks. If `M` and `N` are locally
-free sheaves of `R`-modules, then so is `M ⊗ N`: on a common refinement of covers on which `M`
-and `N` are free, the restriction of `M ⊗ N` is the tensor product of two free sheaves, which is
-free on the product of the index types. If the site also has binary products, the unit is free on
-one generator, so local freeness is a monoidal property of sheaves of modules. Together with the
-corresponding result for finite presentation
-(`TauCeti.SheafOfModules.isMonoidal_isFinitePresentation`), this shows that finite locally free
-sheaves of modules form a monoidal full subcategory (`ObjectProperty.fullMonoidalSubcategory`).
+Let $`R` be a sheaf of commutative rings on a small site with pullbacks. If $`M` and $`N` are
+locally free sheaves of $`R`-modules, then so is $`M \otimes N`: on a common refinement of covers on
+which $`M` and $`N` are free, the restriction of $`M \otimes N` is the tensor product of two free
+sheaves, which is free on the product of the index types. If the site also has binary products, the
+unit is free on one generator, so local freeness is a monoidal property of sheaves of modules.
+Together with the corresponding result for finite presentation
+({name}`TauCeti.SheafOfModules.isMonoidal_isFinitePresentation`), this shows that finite locally
+free sheaves of modules form a monoidal full subcategory
+({name (full := CategoryTheory.ObjectProperty.fullMonoidalSubcategory)}`ObjectProperty.fullMonoidalSubcategory`).
 In appropriate geometric settings, these are the sheaves of sections of vector bundles.
 
 Finite locally free sheaves also contain the zero sheaf (the free sheaf on the empty type) and are
 closed under direct sums, hence under finite products, so they form an additive full subcategory.
 
 Local freeness is also shown to be invariant under isomorphism, by transporting local bases along
-an isomorphism (`SheafOfModules.LocalGeneratorsData.ofIsIso`).
+an isomorphism ({forward}`SheafOfModules.LocalGeneratorsData.ofIsIso`).
 
 Finally, local freeness descends along a covering family: local bases chosen after restricting to
 every member of a covering family can be combined into local bases on the original site. This
-descent construction is adapted from
-[Brian Nugent's implementation](https://github.com/leanprover-community/mathlib4/blob/d58ff62e7a9df910516798545083fcd91b20dda6/Mathlib/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean).
+descent construction is adapted from [Brian Nugent's
+implementation](https://github.com/leanprover-community/mathlib4/blob/d58ff62e7a9df910516798545083fcd91b20dda6/Mathlib/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean).
 
 ## Main declarations
 
-* `SheafOfModules.isLocallyFree`: local freeness as an `ObjectProperty`; it is closed under
-  isomorphisms;
-* `TauCeti.SheafOfModules.isLocallyFree_tensorObj`: `M ⊗ N` is locally free when `M` and `N`
-  are;
-* `TauCeti.SheafOfModules.isMonoidal_isLocallyFree`: local freeness is an
-  `ObjectProperty.IsMonoidal`;
-* `SheafOfModules.isFiniteLocallyFree`: the property of being locally free and finitely
-  presented, and `TauCeti.SheafOfModules.isMonoidal_isFiniteLocallyFree`: it is an
-  `ObjectProperty.IsMonoidal`;
-* `SheafOfModules.LocalGeneratorsData.bind` combines local-generator atlases over a cover, and
-  `SheafOfModules.IsLocallyFree.of_coversTop` shows that local freeness descends from a cover;
-* `TauCeti.SheafOfModules.isFiniteLocallyFree_free`: the free sheaf on a finite type is finite
-  locally free;
-* `TauCeti.SheafOfModules.containsZero_isFiniteLocallyFree` and
-  `TauCeti.SheafOfModules.isClosedUnderFiniteProducts_isFiniteLocallyFree`: finite locally free
-  sheaves contain a zero object and are closed under finite products.
+* {forward}`SheafOfModules.isLocallyFree`: local freeness as an
+  {name (full := CategoryTheory.ObjectProperty)}`ObjectProperty`; it is closed under isomorphisms;
+* {forward}`TauCeti.SheafOfModules.isLocallyFree_tensorObj`: $`M \otimes N` is locally free when
+  $`M` and $`N` are;
+* {forward}`TauCeti.SheafOfModules.isMonoidal_isLocallyFree`: local freeness is an
+  {name (full := CategoryTheory.ObjectProperty.IsMonoidal)}`ObjectProperty.IsMonoidal`;
+* {forward}`SheafOfModules.isFiniteLocallyFree`: the property of being locally free and finitely
+  presented, and {forward}`TauCeti.SheafOfModules.isMonoidal_isFiniteLocallyFree`: it is an
+  {name (full := CategoryTheory.ObjectProperty.IsMonoidal)}`ObjectProperty.IsMonoidal`;
+* {forward}`SheafOfModules.LocalGeneratorsData.bind` combines local-generator atlases over a cover,
+  and {forward}`SheafOfModules.IsLocallyFree.of_coversTop` shows that local freeness descends from a
+  cover;
+* {forward}`TauCeti.SheafOfModules.isFiniteLocallyFree_free`: the free sheaf on a finite type is
+  finite locally free;
+* {forward}`TauCeti.SheafOfModules.containsZero_isFiniteLocallyFree` and
+  {forward}`TauCeti.SheafOfModules.isClosedUnderFiniteProducts_isFiniteLocallyFree`: finite locally
+  free sheaves contain a zero object and are closed under finite products.
 
 ## References
 
@@ -81,9 +86,9 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {M N : SheafOfModules.{u} R}
 
-/-- Local generators data transported along an isomorphism `f : M ⟶ N`: the covering family is
-unchanged, and the generating sections of `M.over (q.X i)` are pushed forward along the
-restriction of `f`. -/
+/-- Local generators data transported along an isomorphism $`f : M \longrightarrow N`: the covering
+family is unchanged, and the generating sections of {lean}`fun i => M.over (q.X i)` are pushed
+forward along the restriction of {lean}`f`. -/
 def _root_.SheafOfModules.LocalGeneratorsData.ofIsIso (f : M ⟶ N) [IsIso f]
     (q : M.LocalGeneratorsData) : N.LocalGeneratorsData where
   I := q.I
@@ -173,11 +178,11 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [∀ X Y, ((J.over X).over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {M : SheafOfModules.{u} R}
 
-/-- Combine local-generator atlases on the restrictions of `M` to a covering family.
+/-- Combine local-generator atlases on the restrictions of {lean}`M` to a covering family.
 
 The resulting atlas is indexed by a covering object and then by a member of the atlas chosen on
 its slice, and its generators are the chosen ones, read off the iterated slice by
-`SheafOfModules.GeneratingSections.ofIteratedSlice`. -/
+{name}`SheafOfModules.GeneratingSections.ofIteratedSlice`. -/
 noncomputable def _root_.SheafOfModules.LocalGeneratorsData.bind {I : Type*}
     (X : I → C) (hX : J.CoversTop X)
     (D : ∀ i, _root_.SheafOfModules.LocalGeneratorsData (M.over (X i))) :
@@ -256,7 +261,7 @@ variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C] {J : GrothendieckT
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Finite locally free sheaves of modules are closed under binary products, which are the direct
-sums `M ⊞ N`. -/
+sums $`M \boxplus N`. -/
 instance isClosedUnderBinaryProducts_isFiniteLocallyFree :
     (isFiniteLocallyFree R).IsClosedUnderBinaryProducts where
   limitsOfShape_le := by

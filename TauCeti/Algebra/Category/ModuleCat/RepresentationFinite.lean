@@ -19,62 +19,69 @@ import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 import TauCeti.CategoryTheory.Skeletal
 import TauCeti.RingTheory.Semisimple.RegularIsotypicComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representation-finite rings
 
-A ring `A` is **representation-finite** (`TauCeti.IsRepresentationFinite`) if it has only finitely
-many isomorphism classes of finitely generated indecomposable modules. As for quivers
-(`TauCeti.IsFiniteRepType`), this is stated as the finiteness of the skeleton of the full
-subcategory these modules span, so that "isomorphism class" is Mathlib's. The modules are taken in
-a universe `w`, which is a parameter of the predicate.
+A ring $`A` is *representation-finite* ({forward}`TauCeti.IsRepresentationFinite`) if it has only
+finitely many isomorphism classes of finitely generated indecomposable modules. As for quivers
+({name (scope := "TauCeti.RepresentationTheory.Quiver.FiniteRepType.Basic")}`TauCeti.IsFiniteRepType`),
+this is stated as the finiteness of the skeleton of the full subcategory these modules span, so that
+"isomorphism class" is Mathlib's. The modules are taken in a universe $`w`, which is a parameter of
+the predicate.
 
 The predicate is used for the module category of a finite-dimensional algebra, where it says that
 the quiver of irreducible morphisms has finitely many vertices
-(`TauCeti.IrreducibleMorphismQuiver.finite_iff_isRepresentationFinite`), and for path algebras,
-where it agrees with finite representation type of the quiver
-(`TauCeti.isFiniteRepType_iff_isRepresentationFinite_pathAlgebra`).
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Quiver")}`TauCeti.IrreducibleMorphismQuiver.finite_iff_isRepresentationFinite`),
+and for path algebras, where it agrees with finite representation type of the quiver
+({name (scope := "TauCeti.RepresentationTheory.Quiver.FiniteRepType.PathAlgebra")}`TauCeti.isFiniteRepType_iff_isRepresentationFinite_pathAlgebra`).
 
 The skeleton, and with it its cardinality and representation-finiteness, is an invariant of the
 module category:
 
-* it does not depend on the universe of the modules, as long as `A` is small in it: every finitely
-  generated module is small, so `ModuleCat.uliftFunctor` identifies the finitely generated
+* it does not depend on the universe of the modules, as long as $`A` is small in it: every finitely
+  generated module is small, so {name}`ModuleCat.uliftFunctor` identifies the finitely generated
   indecomposable modules in two universes;
-* an equivalence of module categories `ModuleCat A ≌ ModuleCat B` preserves and reflects finite
-  generation and indecomposability (`CategoryTheory.Equivalence.indecomposable_functor_obj_iff`),
-  so it identifies the two skeletons.
+* an equivalence of module categories
+  $`\operatorname{ModuleCat}(A) \simeq \operatorname{ModuleCat}(B)` preserves and reflects finite
+  generation and indecomposability
+  ({name}`CategoryTheory.Equivalence.indecomposable_functor_obj_iff`), so it identifies the two
+  skeletons.
 
 Over a semisimple ring every finitely generated indecomposable module is simple, and there are only
 finitely many simple modules up to isomorphism, so a semisimple ring is representation-finite.
 
 To tell module categories apart with this invariant one has to compute it. Over a commutative
-semisimple ring `R`, a finite product of fields, the finitely generated indecomposable modules are
-the simple modules `R ⧸ m`, one for each maximal ideal `m`, and they are pairwise non-isomorphic
-because `m` is the annihilator of `R ⧸ m`. So their number is the number of maximal ideals.
+semisimple ring $`R`, a finite product of fields, the finitely generated indecomposable modules are
+the simple modules $`R / m`, one for each maximal ideal $`m`, and they are pairwise non-isomorphic
+because $`m` is the annihilator of $`R / m`. So their number is the number of maximal ideals.
 
 ## Main results
 
-* `TauCeti.skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable`,
-  `TauCeti.isRepresentationFinite_iff_isRepresentationFinite` and
-  `TauCeti.card_skeleton_finite_indecomposable_eq_card_skeleton_finite_indecomposable`: the
+* {forward}`TauCeti.skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable`,
+  {forward}`TauCeti.isRepresentationFinite_iff_isRepresentationFinite` and
+  {forward}`TauCeti.card_skeleton_finite_indecomposable_eq_card_skeleton_finite_indecomposable`: the
   isomorphism classes of finitely generated indecomposable modules, and so representation-finiteness
   and their number, do not depend on the universe of the modules.
-* `CategoryTheory.Equivalence.skeletonFiniteIndecomposableModulesEquiv`,
-  `CategoryTheory.Equivalence.isRepresentationFinite_iff` and
-  `CategoryTheory.Equivalence.card_skeleton_finite_indecomposable_modules_eq`: an equivalence of
-  module categories identifies these isomorphism classes, so the two rings are
+* {forward}`CategoryTheory.Equivalence.skeletonFiniteIndecomposableModulesEquiv`,
+  {forward}`CategoryTheory.Equivalence.isRepresentationFinite_iff` and
+  {forward}`CategoryTheory.Equivalence.card_skeleton_finite_indecomposable_modules_eq`: an
+  equivalence of module categories identifies these isomorphism classes, so the two rings are
   representation-finite together and have equally many finitely generated indecomposable modules.
-* `TauCeti.isRepresentationFinite_of_isSemisimpleRing`: semisimple rings are representation-finite.
-* `TauCeti.maximalSpectrumEquivSkeletonFiniteIndecomposable` and
-  `TauCeti.card_skeleton_finite_indecomposable_eq_card_maximalSpectrum`: over a commutative
+* {forward}`TauCeti.isRepresentationFinite_of_isSemisimpleRing`: semisimple rings are
+  representation-finite.
+* {forward}`TauCeti.maximalSpectrumEquivSkeletonFiniteIndecomposable` and
+  {forward}`TauCeti.card_skeleton_finite_indecomposable_eq_card_maximalSpectrum`: over a commutative
   semisimple ring the finitely generated indecomposable modules correspond to the maximal ideals.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. I (2006).
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995).
 -/
 
@@ -90,14 +97,14 @@ universe w v
 
 variable (A : Type v) [Ring A]
 
-/-- **Representation-finite rings**: `A` has only finitely many isomorphism classes of finitely
-generated indecomposable modules (in the universe `w`). It is stated as the finiteness of the
+/-- *Representation-finite rings*: {lean}`A` has only finitely many isomorphism classes of finitely
+generated indecomposable modules (in the universe $`w`). It is stated as the finiteness of the
 skeleton of the full subcategory they span. -/
 def IsRepresentationFinite : Prop :=
   Finite (Skeleton (ObjectProperty.FullSubcategory
     fun M : ModuleCat.{w} A ↦ Module.Finite A M ∧ Indecomposable M))
 
-/-- Unfolding `TauCeti.IsRepresentationFinite` in modules where its body is not exposed. -/
+/-- Unfolding {name}`TauCeti.IsRepresentationFinite` in modules where its body is not exposed. -/
 @[simp]
 theorem isRepresentationFinite_iff :
     IsRepresentationFinite.{w} A ↔ Finite (Skeleton (ObjectProperty.FullSubcategory
@@ -122,7 +129,7 @@ section Universe
 variable {A : Type u} [Ring A]
 
 variable (A) in
-/-- `ModuleCat.uliftFunctor`, restricted to the finitely generated indecomposable modules. -/
+/-- {name}`ModuleCat.uliftFunctor`, restricted to the finitely generated indecomposable modules. -/
 private abbrev uliftFiniteIndecomposable :
     ObjectProperty.FullSubcategory
         (fun M : ModuleCat.{v} A ↦ Module.Finite A M ∧ Indecomposable M) ⥤
@@ -133,8 +140,8 @@ private abbrev uliftFiniteIndecomposable :
       ModuleCat.uliftFunctor.{v'} A)
     fun M ↦ ULift.moduleEquiv.symm.finite_and_indecomposable M.property
 
-/-- The lift to the universe `max v v'` is an equivalence on finitely generated indecomposable
-modules, when `A` is small in `v`. -/
+/-- The lift to the universe $`\max(v, v')` is an equivalence on finitely generated indecomposable
+modules, when {lean}`A` is small in $`v`. -/
 private instance [Small.{v} A] : (uliftFiniteIndecomposable.{v, v'} A).IsEquivalence where
   essSurj := by
     rw [uliftFiniteIndecomposable, ObjectProperty.essSurj_lift_iff]
@@ -147,8 +154,8 @@ private instance [Small.{v} A] : (uliftFiniteIndecomposable.{v, v'} A).IsEquival
       ⟨(ULift.moduleEquiv.trans e.symm).toModuleIso⟩⟩
 
 variable (A) in
-/-- The isomorphism classes of finitely generated indecomposable modules in the universe `v`
-correspond to those in the universe `max v v'`. -/
+/-- The isomorphism classes of finitely generated indecomposable modules in the universe $`v`
+correspond to those in the universe $`\max(v, v')`. -/
 private noncomputable def skeletonFiniteIndecomposableEquivMax [Small.{v} A] :
     Skeleton (ObjectProperty.FullSubcategory
         fun M : ModuleCat.{v} A ↦ Module.Finite A M ∧ Indecomposable M) ≃
@@ -156,7 +163,7 @@ private noncomputable def skeletonFiniteIndecomposableEquivMax [Small.{v} A] :
         fun N : ModuleCat.{max v v'} A ↦ Module.Finite A N ∧ Indecomposable N) :=
   (uliftFiniteIndecomposable.{v, v'} A).mapSkeleton.objEquiv
 
-/-- The class of `M` is sent to the class of its lift `ULift M`. -/
+/-- The class of {lean}`M` is sent to the class of its lift {forward_lean}`ULift M`. -/
 private theorem skeletonFiniteIndecomposableEquivMax_toSkeleton [Small.{v} A]
     (M : ObjectProperty.FullSubcategory
       fun M : ModuleCat.{v} A ↦ Module.Finite A M ∧ Indecomposable M) :
@@ -170,9 +177,10 @@ private theorem skeletonFiniteIndecomposableEquivMax_toSkeleton [Small.{v} A]
 
 variable (A) in
 /-- The isomorphism classes of finitely generated indecomposable modules in two universes in which
-`A` is small correspond to each other, a class corresponding to the class of the linearly
+{lean}`A` is small correspond to each other, a class corresponding to the class of the linearly
 equivalent modules:
-`skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable_toSkeleton_eq_toSkeleton_iff`. -/
+{forward}`skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable_toSkeleton_eq_toSkeleton_iff`.
+-/
 noncomputable def skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable [Small.{v} A]
     [Small.{v'} A] :
     Skeleton (ObjectProperty.FullSubcategory
@@ -182,8 +190,8 @@ noncomputable def skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable 
   (skeletonFiniteIndecomposableEquivMax.{v, v', u} A).trans
     (skeletonFiniteIndecomposableEquivMax.{v', v, u} A).symm
 
-/-- The universe-change correspondence sends the class of `M` to the class of `N` exactly when `M`
-and `N` are linearly equivalent. -/
+/-- The universe-change correspondence sends the class of {lean}`M` to the class of {lean}`N`
+exactly when {lean}`M` and {lean}`N` are linearly equivalent. -/
 @[simp]
 theorem skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable_toSkeleton_eq_toSkeleton_iff
     [Small.{v} A] [Small.{v'} A]
@@ -216,7 +224,7 @@ theorem skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable_symm [Smal
     Equiv.symm_symm]
 
 variable (A) in
-/-- **The number of finitely generated indecomposable modules does not depend on the universe** of
+/-- *The number of finitely generated indecomposable modules does not depend on the universe* of
 the modules, among the universes in which the ring is small. -/
 theorem card_skeleton_finite_indecomposable_eq_card_skeleton_finite_indecomposable [Small.{v} A]
     [Small.{v'} A] :
@@ -236,7 +244,7 @@ theorem IsRepresentationFinite.of_small [Small.{v} A] (h : IsRepresentationFinit
   exact Finite.of_injective _ (uliftFiniteIndecomposable.{v', v} A).mapSkeleton_injective
 
 variable (A) in
-/-- **Representation-finiteness does not depend on the universe** of the modules, among the
+/-- *Representation-finiteness does not depend on the universe* of the modules, among the
 universes in which the ring is small. -/
 theorem isRepresentationFinite_iff_isRepresentationFinite [Small.{v} A] [Small.{v'} A] :
     IsRepresentationFinite.{v} A ↔ IsRepresentationFinite.{v'} A :=
@@ -271,9 +279,10 @@ private def congrFiniteIndecomposable (e : ModuleCat.{v} A ≌ ModuleCat.{v'} B)
     (e.finite_functor_obj_iff M) (e.indecomposable_functor_obj_iff M)))
 
 /-- An equivalence of module categories identifies the isomorphism classes of finitely generated
-indecomposable modules over the two rings, the class of `M` going to the class of `e.functor.obj M`
-(`skeletonFiniteIndecomposableModulesEquiv_toSkeleton_eq_toSkeleton_iff`). No linearity of the
-equivalence is needed, and the two module categories may live in different universes. -/
+indecomposable modules over the two rings, the class of $`M` going to the class of
+{lean}`e.functor.obj` applied to $`M`
+({forward}`skeletonFiniteIndecomposableModulesEquiv_toSkeleton_eq_toSkeleton_iff`). No linearity of
+the equivalence is needed, and the two module categories may live in different universes. -/
 noncomputable def skeletonFiniteIndecomposableModulesEquiv
     (e : ModuleCat.{v} A ≌ ModuleCat.{v'} B) :
     Skeleton (ObjectProperty.FullSubcategory
@@ -282,8 +291,9 @@ noncomputable def skeletonFiniteIndecomposableModulesEquiv
         fun N : ModuleCat.{v'} B ↦ Module.Finite B N ∧ Indecomposable N) :=
   (congrFiniteIndecomposable e).functor.mapSkeleton.objEquiv
 
-/-- The correspondence induced by an equivalence of module categories sends the class of `M` to the
-class of `N` exactly when `e.functor.obj M` is isomorphic to `N`. -/
+/-- The correspondence induced by an equivalence of module categories sends the class of {lean}`M`
+to the class of {lean}`N` exactly when {lean}`e.functor.obj` applied to $`M` is isomorphic to
+{lean}`N`. -/
 @[simp]
 theorem skeletonFiniteIndecomposableModulesEquiv_toSkeleton_eq_toSkeleton_iff
     (e : ModuleCat.{v} A ≌ ModuleCat.{v'} B)
@@ -318,8 +328,8 @@ theorem skeletonFiniteIndecomposableModulesEquiv_symm (e : ModuleCat.{v} A ≌ M
   -- `M` is the class of `e.inverse.obj N`, and `e.functor` takes it back to `N`.
   exact ⟨e.functor.mapIso f.symm ≪≫ e.counitIso.app N.obj⟩
 
-/-- **Rings with equivalent module categories have equally many finitely generated indecomposable
-modules** up to isomorphism. No linearity of the equivalence is needed, and the two module
+/-- *Rings with equivalent module categories have equally many finitely generated indecomposable
+modules* up to isomorphism. No linearity of the equivalence is needed, and the two module
 categories may live in different universes. -/
 theorem card_skeleton_finite_indecomposable_modules_eq
     (e : ModuleCat.{v} A ≌ ModuleCat.{v'} B) :
@@ -329,7 +339,7 @@ theorem card_skeleton_finite_indecomposable_modules_eq
         fun N : ModuleCat.{v'} B ↦ Module.Finite B N ∧ Indecomposable N)) :=
   Nat.card_congr e.skeletonFiniteIndecomposableModulesEquiv
 
-/-- **Rings with equivalent module categories are representation-finite together.** No linearity
+/-- *Rings with equivalent module categories are representation-finite together.* No linearity
 of the equivalence is needed, and the two module categories may live in different universes. -/
 theorem isRepresentationFinite_iff
     (e : ModuleCat.{v} A ≌ ModuleCat.{v'} B) :
@@ -347,7 +357,7 @@ universe v u
 
 section Semisimple
 
-/-- **Semisimple rings are representation-finite**: over a semisimple ring the finitely generated
+/-- *Semisimple rings are representation-finite*: over a semisimple ring the finitely generated
 indecomposable modules are simple, and there are only finitely many simple modules up to
 isomorphism. The modules may be taken in any universe. -/
 theorem isRepresentationFinite_of_isSemisimpleRing (A : Type u) [Ring A] [IsSemisimpleRing A] :
@@ -368,7 +378,7 @@ section CommSemisimple
 
 variable (R : Type u) [CommRing R]
 
-/-- The quotient `R ⧸ m` by a maximal ideal is a finitely generated indecomposable module. -/
+/-- The quotient $`R / m` by a maximal ideal is a finitely generated indecomposable module. -/
 private theorem finite_and_indecomposable_quotient (m : MaximalSpectrum R) :
     Module.Finite R (R ⧸ m.asIdeal) ∧ Indecomposable (ModuleCat.of R (R ⧸ m.asIdeal)) :=
   have : IsSimpleModule R (R ⧸ m.asIdeal) := isSimpleModule_iff_isCoatom.mpr m.isMaximal.out
@@ -399,9 +409,9 @@ private theorem bijective_toSkeleton_quotient [IsSemisimpleRing R] :
     exact ⟨f.symm.toModuleIso⟩
 
 /-- Over a commutative semisimple ring the maximal ideals correspond to the isomorphism classes of
-finitely generated indecomposable modules, in any universe in which the ring is small: `m` goes to
-the class of the simple module `R ⧸ m`
-(`TauCeti.maximalSpectrumEquivSkeletonFiniteIndecomposable_apply_eq_toSkeleton_iff`). -/
+finitely generated indecomposable modules, in any universe in which the ring is small: $`m` goes to
+the class of the simple module $`R / m`
+({forward}`TauCeti.maximalSpectrumEquivSkeletonFiniteIndecomposable_apply_eq_toSkeleton_iff`). -/
 noncomputable def maximalSpectrumEquivSkeletonFiniteIndecomposable [IsSemisimpleRing R]
     [Small.{v} R] :
     MaximalSpectrum R ≃ Skeleton (ObjectProperty.FullSubcategory
@@ -410,8 +420,8 @@ noncomputable def maximalSpectrumEquivSkeletonFiniteIndecomposable [IsSemisimple
     (skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable.{u, v, u} R)
 
 variable {R} in
-/-- The maximal ideal `m` corresponds to the class of `N` exactly when `N` is linearly equivalent
-to `R ⧸ m`. -/
+/-- The maximal ideal {lean}`m` corresponds to the class of {lean}`N` exactly when {lean}`N` is
+linearly equivalent to $`R / m`. -/
 @[simp]
 theorem maximalSpectrumEquivSkeletonFiniteIndecomposable_apply_eq_toSkeleton_iff
     [IsSemisimpleRing R] [Small.{v} R] {m : MaximalSpectrum R}
@@ -424,7 +434,7 @@ theorem maximalSpectrumEquivSkeletonFiniteIndecomposable_apply_eq_toSkeleton_iff
     skeletonFiniteIndecomposableEquivSkeletonFiniteIndecomposable_toSkeleton_eq_toSkeleton_iff]
 
 variable {R} in
-/-- The maximal ideal corresponding to the class of `N` is the annihilator of `N`. -/
+/-- The maximal ideal corresponding to the class of {lean}`N` is the annihilator of {lean}`N`. -/
 @[simp]
 theorem maximalSpectrumEquivSkeletonFiniteIndecomposable_symm_toSkeleton_asIdeal
     [IsSemisimpleRing R] [Small.{v} R]
@@ -436,8 +446,8 @@ theorem maximalSpectrumEquivSkeletonFiniteIndecomposable_symm_toSkeleton_asIdeal
     ((maximalSpectrumEquivSkeletonFiniteIndecomposable.{v, u} R).apply_symm_apply (toSkeleton N))
   rw [← f.annihilator_eq, Ideal.annihilator_quotient]
 
-/-- **Over a commutative semisimple ring the finitely generated indecomposable modules are counted
-by the maximal ideals**: they are the simple modules `R ⧸ m`, pairwise non-isomorphic. The modules
+/-- *Over a commutative semisimple ring the finitely generated indecomposable modules are counted
+by the maximal ideals*: they are the simple modules $`R / m`, pairwise non-isomorphic. The modules
 may be taken in any universe in which the ring is small. -/
 theorem card_skeleton_finite_indecomposable_eq_card_maximalSpectrum [IsSemisimpleRing R]
     [Small.{v} R] :
@@ -448,7 +458,7 @@ theorem card_skeleton_finite_indecomposable_eq_card_maximalSpectrum [IsSemisimpl
 
 end CommSemisimple
 
-/-- **The product of two fields has exactly two finitely generated indecomposable modules** up to
+/-- *The product of two fields has exactly two finitely generated indecomposable modules* up to
 isomorphism, the two factors: it has two maximal ideals. -/
 theorem card_skeleton_finite_indecomposable_prod_field (k ℓ : Type*) [Field k] [Field ℓ]
     [Small.{v} k] [Small.{v} ℓ] :

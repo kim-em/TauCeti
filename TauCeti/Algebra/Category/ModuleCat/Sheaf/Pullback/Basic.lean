@@ -10,20 +10,25 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of sheaves of modules
 
-For a continuous functor between small sites and a morphism `φ : S ⟶ F_* R` of sheaves of
-rings, `TauCeti.SheafOfModules.isRightAdjoint_pushforward_hom` supplies a right adjoint
-instance for pushforward along the underlying presheaf map. Mathlib then gives a right adjoint
-instance for sheaf pushforward, so `SheafOfModules.pullback φ` is available on small sites.
+For a continuous functor between small sites and a morphism $`\varphi : S \longrightarrow F_* R` of
+sheaves of rings, {forward}`TauCeti.SheafOfModules.isRightAdjoint_pushforward_hom` supplies a right
+adjoint instance for pushforward along the underlying presheaf map. Mathlib then gives a right
+adjoint instance for sheaf pushforward, so {name}`SheafOfModules.pullback` applied to $`\varphi` is
+available on small sites.
 
-The resulting pullback functor is additive (`SheafOfModules.additive_pullback`).
+The resulting pullback functor is additive ({forward}`SheafOfModules.additive_pullback`).
 
 Along a final continuous functor of sites, pullback of sheaves of modules preserves the unit:
-`TauCeti.SheafOfModules.pullbackObjUnitIso φ` is the isomorphism `φ^* S ≅ R` given by Mathlib's
-comparison map `SheafOfModules.pullbackObjUnitToUnit φ`.
+{forward}`TauCeti.SheafOfModules.pullbackObjUnitIso` applied to $`\varphi` is the isomorphism
+$`\varphi^* S \cong R` given by Mathlib's comparison map
+{name}`SheafOfModules.pullbackObjUnitToUnit` applied to $`\varphi`.
 -/
 
 public section
@@ -66,8 +71,8 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
   [(_root_.SheafOfModules.pushforward.{u} φ).IsRightAdjoint] [F.Final]
 
 /-- Pullback of sheaves of modules along a final continuous functor of sites preserves the unit:
-`φ^* S ≅ R`, the isomorphism being Mathlib's comparison map
-`SheafOfModules.pullbackObjUnitToUnit φ`. -/
+$`\varphi^* S \cong R`, the isomorphism being Mathlib's comparison map
+{lean}`SheafOfModules.pullbackObjUnitToUnit φ`. -/
 @[expose] def pullbackObjUnitIso :
     (_root_.SheafOfModules.pullback.{u} φ).obj (_root_.SheafOfModules.unit S) ≅
       _root_.SheafOfModules.unit R :=

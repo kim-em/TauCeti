@@ -8,40 +8,49 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
 public import TauCeti.CategoryTheory.GradedObject.MonObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of symmetric powers of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site. For a sheaf of `R`-modules `M`, the
-symmetric powers `Symⁿ M` are the graded pieces of the symmetric algebra `Sym M = ⨁ₙ Symⁿ M`.
-This file constructs its multiplication
-`SheafOfModules.symmetricPowerMul M i j : Symⁱ M ⊗ Symʲ M ⟶ Symⁱ⁺ʲ M`
-in the symmetric monoidal category of sheaves of `R`-modules: it is the sheafification of the
-sectionwise multiplication `PresheafOfModulesOfCommRing.symmetricPowerMul`, composed with the
+Let $`R` be a sheaf of commutative rings on a small site. For a sheaf of $`R`-modules $`M`, the
+symmetric powers $`\operatorname{Sym}^n M` are the graded pieces of the symmetric algebra
+$`\operatorname{Sym} M = \bigoplus_n \operatorname{Sym}^n M`. This file constructs its
+multiplication
+$`\operatorname{symmetricPowerMul}(M, i, j) : \operatorname{Sym}^i M \otimes \operatorname{Sym}^j M \longrightarrow \operatorname{Sym}^{i+j} M`
+in the symmetric monoidal category of sheaves of $`R`-modules: it is the sheafification of the
+sectionwise multiplication {name}`PresheafOfModulesOfCommRing.symmetricPowerMul`, composed with the
 tensor comparison of the monoidal functor sheafification.
 
-Together with the unit `R ≅ Sym⁰ M` of `SheafOfModules.symmetricPowerZeroIso`, the multiplication
-is natural in `M` and satisfies the graded unit, associativity and commutativity laws. These are
-the homogeneous laws taken by `CategoryTheory.GradedObject.monObjOfHomogeneous` and
-`CategoryTheory.GradedObject.isCommMonObj_monObjOfHomogeneous`, which assemble such data into a
-commutative algebra object in graded objects; on a scheme this is the input for the graded
-symmetric algebra of an `𝒪_X`-module, whose relative spectrum is the associated linear scheme.
-The laws are transported from the sectionwise ones along sheafification, which is a braided
+Together with the unit $`R \cong \operatorname{Sym}^0 M` of
+{name}`SheafOfModules.symmetricPowerZeroIso`, the multiplication is natural in $`M` and satisfies
+the graded unit, associativity and commutativity laws. These are the homogeneous laws taken by
+{name}`CategoryTheory.GradedObject.monObjOfHomogeneous` and
+{name}`CategoryTheory.GradedObject.isCommMonObj_monObjOfHomogeneous`, which assemble such data into
+a commutative algebra object in graded objects; on a scheme this is the input for the graded
+symmetric algebra of an $`\mathcal{O}_X`-module, whose relative spectrum is the associated linear
+scheme. The laws are transported from the sectionwise ones along sheafification, which is a braided
 monoidal functor.
 
 ## Main declarations
 
-* `SheafOfModules.symmetricPowerMul`: the multiplication `Symⁱ M ⊗ Symʲ M ⟶ Symⁱ⁺ʲ M`, with
-  defining equation `SheafOfModules.symmetricPowerMul_def`;
-* `SheafOfModules.symmetricPowerMul_naturality`: naturality in `M`;
-* `SheafOfModules.epi_symmetricPowerMul`: the multiplication is an epimorphism; in particular so
-  is `Symⁿ M ⊗ Sym¹ M ⟶ Symⁿ⁺¹ M`, which is the sense in which the symmetric algebra is generated
-  in degree one;
-* `SheafOfModules.symmetricPowerMul_assoc`, `symmetricPowerMul_comm`,
-  `symmetricPowerMul_one_mul` and `symmetricPowerMul_mul_one`: the graded associativity,
-  commutativity and unit laws;
-* `TauCeti.SheafOfModules.symmetricPowerLift_mul`: sheafifying sectionwise maps out of symmetric
-  powers preserves compatibility with multiplications.
+* {forward}`SheafOfModules.symmetricPowerMul`: the multiplication
+  $`\operatorname{Sym}^i M \otimes \operatorname{Sym}^j M \longrightarrow \operatorname{Sym}^{i+j} M`,
+  with defining equation {forward}`SheafOfModules.symmetricPowerMul_def`;
+* {forward}`SheafOfModules.symmetricPowerMul_naturality`: naturality in $`M`;
+* {forward}`SheafOfModules.epi_symmetricPowerMul`: the multiplication is an epimorphism; in
+  particular so is
+  $`\operatorname{Sym}^n M \otimes \operatorname{Sym}^1 M \longrightarrow \operatorname{Sym}^{n+1} M`,
+  which is the sense in which the symmetric algebra is generated in degree one;
+* {forward}`SheafOfModules.symmetricPowerMul_assoc`,
+  {forward (full := SheafOfModules.symmetricPowerMul_comm)}`symmetricPowerMul_comm`,
+  {forward (full := SheafOfModules.symmetricPowerMul_one_mul)}`symmetricPowerMul_one_mul` and
+  {forward (full := SheafOfModules.symmetricPowerMul_mul_one)}`symmetricPowerMul_mul_one`: the
+  graded associativity, commutativity and unit laws;
+* {forward}`TauCeti.SheafOfModules.symmetricPowerLift_mul`: sheafifying sectionwise maps out of
+  symmetric powers preserves compatibility with multiplications.
 -/
 
 public section
@@ -60,9 +69,10 @@ variable {R : Sheaf J CommRingCat.{u}}
 
 namespace SheafOfModules
 
-/-- The multiplication `Symⁱ M ⊗ Symʲ M ⟶ Symⁱ⁺ʲ M` of symmetric powers of a sheaf of modules:
-the sheafification of the sectionwise multiplication of symmetric powers, preceded by the tensor
-comparison of sheafification. -/
+/-- The multiplication
+$`\operatorname{Sym}^i M \otimes \operatorname{Sym}^j M \longrightarrow \operatorname{Sym}^{i+j} M`
+of symmetric powers of a sheaf of modules: the sheafification of the sectionwise multiplication of
+symmetric powers, preceded by the tensor comparison of sheafification. -/
 def symmetricPowerMul (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
     (symmetricPower R i).obj M ⊗ (symmetricPower R j).obj M ⟶ (symmetricPower R (i + j)).obj M :=
   ((symmetricPowerIso i M).hom ⊗ₘ (symmetricPowerIso j M).hom) ≫
@@ -72,8 +82,8 @@ def symmetricPowerMul (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
       (symmetricPowerIso (i + j) M).inv
 
 /-- The defining equation of the multiplication of symmetric powers of a sheaf of modules, through
-the identifications `symmetricPowerIso` of symmetric powers with sheafified sectionwise symmetric
-powers. -/
+the identifications {name}`symmetricPowerIso` of symmetric powers with sheafified sectionwise
+symmetric powers. -/
 theorem symmetricPowerMul_def (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
     symmetricPowerMul M i j =
       ((symmetricPowerIso i M).hom ⊗ₘ (symmetricPowerIso j M).hom) ≫
@@ -108,8 +118,8 @@ instance epi_symmetricPowerMul (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : 
   · exact @Functor.map_epi _ _ _ _ _ _ _ _ _
       (PresheafOfModulesOfCommRing.epi_symmetricPowerMul M.val i j)
 
-/-- The unit `R ≅ Sym⁰ M` is the sheafification of the sectionwise unit, preceded by the unit
-comparison of sheafification. -/
+/-- The unit $`R \cong \operatorname{Sym}^0 M` is the sheafification of the sectionwise unit,
+preceded by the unit comparison of sheafification. -/
 private theorem symmetricPowerZeroIso_inv_app_eq (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (symmetricPowerZeroIso R).inv.app M =
       Functor.LaxMonoidal.ε (PresheafOfModules.sheafification (𝟙 (ringCatSheaf R).obj)) ≫
@@ -121,7 +131,7 @@ private theorem symmetricPowerZeroIso_inv_app_eq (M : SheafOfModules.{u} (ringCa
   exact TauCeti.SheafOfModules.sheafificationIso_unit_inv R
 
 /-- The multiplication of symmetric powers of a sheaf of modules is associative, up to the
-identification of the degrees `i + (j + k)` and `i + j + k`. -/
+identification of the degrees $`i + (j + k)` and $`i + j + k`. -/
 @[reassoc]
 theorem symmetricPowerMul_assoc (M : SheafOfModules.{u} (ringCatSheaf R)) (i j k : ℕ) :
     (symmetricPowerMul M i j ▷ (symmetricPower R k).obj M) ≫ symmetricPowerMul M (i + j) k =
@@ -133,7 +143,7 @@ theorem symmetricPowerMul_assoc (M : SheafOfModules.{u} (ringCatSheaf R)) (i j k
     (PresheafOfModulesOfCommRing.symmetricPowerMul_assoc M.val) i j k
 
 /-- The multiplication of symmetric powers of a sheaf of modules is commutative, up to the
-identification of the degrees `i + j` and `j + i`. -/
+identification of the degrees $`i + j` and $`j + i`. -/
 @[reassoc]
 theorem symmetricPowerMul_comm (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
     (β_ ((symmetricPower R i).obj M) ((symmetricPower R j).obj M)).hom ≫
@@ -144,8 +154,8 @@ theorem symmetricPowerMul_comm (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : 
     (e := fun n ↦ symmetricPowerIso n M) _ _ (symmetricPowerMul_def M)
     (PresheafOfModulesOfCommRing.symmetricPowerMul_comm M.val) i j
 
-/-- The unit `R ≅ Sym⁰ M` is a left identity for the multiplication of symmetric powers, up to
-the identification of the degrees `0 + n` and `n`. -/
+/-- The unit $`R \cong \operatorname{Sym}^0 M` is a left identity for the multiplication of
+symmetric powers, up to the identification of the degrees $`0 + n` and {lean}`n`. -/
 @[reassoc]
 theorem symmetricPowerMul_one_mul (M : SheafOfModules.{u} (ringCatSheaf R)) (n : ℕ) :
     ((symmetricPowerZeroIso R).inv.app M ▷ (symmetricPower R n).obj M) ≫
@@ -157,8 +167,8 @@ theorem symmetricPowerMul_one_mul (M : SheafOfModules.{u} (ringCatSheaf R)) (n :
     (symmetricPowerZeroIso_inv_app_eq M)
     (PresheafOfModulesOfCommRing.symmetricPowerMul_one_mul M.val) n
 
-/-- The unit `R ≅ Sym⁰ M` is a right identity for the multiplication of symmetric powers, up to
-the identification of the degrees `n + 0` and `n`. -/
+/-- The unit $`R \cong \operatorname{Sym}^0 M` is a right identity for the multiplication of
+symmetric powers, up to the identification of the degrees $`n + 0` and {lean}`n`. -/
 @[reassoc]
 theorem symmetricPowerMul_mul_one (M : SheafOfModules.{u} (ringCatSheaf R)) (n : ℕ) :
     ((symmetricPower R n).obj M ◁ (symmetricPowerZeroIso R).inv.app M) ≫

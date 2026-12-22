@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Topology.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising colimits of topological modules with discrete apex
 
-A cocone on a diagram of topological modules whose apex is **discrete** is colimiting as
+A cocone on a diagram of topological modules whose apex is *discrete* is colimiting as
 soon as its legs are jointly surjective and any two elements with the same image in the apex
 already have a common image somewhere deeper in the diagram.
 
 Discreteness of the apex is what makes this a purely algebraic criterion. The colimit that Mathlib
-constructs in `TopModuleCat R` (`TopModuleCat.isColimit`) carries the finest topology making the
-legs continuous and the module operations continuous; a cocone with the right underlying module but
-a coarser topology on its apex is not colimiting. A discrete apex rules that out, since every map
-out of a discrete space is continuous. This is the situation of the finite-quotient description of
-continuous cohomology, whose apex is the discrete continuous cohomology of a compact group.
+constructs in {name}`TopModuleCat` over $`R` ({name}`TopModuleCat.isColimit`) carries the finest
+topology making the legs continuous and the module operations continuous; a cocone with the right
+underlying module but a coarser topology on its apex is not colimiting. A discrete apex rules that
+out, since every map out of a discrete space is continuous. This is the situation of the
+finite-quotient description of continuous cohomology, whose apex is the discrete continuous
+cohomology of a compact group.
 
 ## Main declarations
 
-* `TauCeti.TopModuleCat.isColimitOfJointlySurjective`: that recognition criterion.
+* {forward}`TauCeti.TopModuleCat.isColimitOfJointlySurjective`: that recognition criterion.
 
 ## Implementation notes
 
-The criterion is `TauCeti.ModuleCat.isColimitOfJointlySurjective` read through the forgetful
-functor to `ModuleCat R`. The descended linear map is continuous because the apex is discrete. No
-filteredness or universe bounds on the index category are needed.
+The criterion is {name}`TauCeti.ModuleCat.isColimitOfJointlySurjective` read through the forgetful
+functor to {name}`ModuleCat` over $`R`. The descended linear map is continuous because the apex is
+discrete. No filteredness or universe bounds on the index category are needed.
 -/
 
 public section

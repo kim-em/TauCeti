@@ -17,35 +17,44 @@ import TauCeti.Algebra.GroupWithZero.Pi
 import TauCeti.RingTheory.LocalRing.Localization
 import TauCeti.RingTheory.TestRing
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-ring points of the space of residue places
 
-For a ring homomorphism `α : D →+* P`, a functor `Z : CommRingCat.{u} ⥤ Type v`, and a lift
-`z : Z.obj (prodValuationRing α)` agreeing with `ξ : Z.obj (CommRingCat.of P)` over the product
-of residue fields `∏ κ(q)`, every point of the space of places `placeSpace Z α z` with values in
-a local ring `R` factors through a single residue place `(q, O')` via a local ring homomorphism
-`φ : O' →+* R` (assuming all residue fields of `P` are algebraically closed and `Z(U) → Z(L)` is
-injective for every valuation subring `U` of an algebraically closed field `L`). Moreover, the same
-factorization holds
-after restricting `φ` to any valuation subring `O ≤ O'` of `κ(q)` containing the image of `D`.
+For a ring homomorphism $`\alpha` from $`D` to $`P`, a functor $`Z` from {name}`CommRingCat` (in
+universe $`u`) to types in universe $`v`, and a lift
+$`z \in Z(\operatorname{prodValuationRing}(\alpha))` agreeing with $`\xi \in Z(P)` over the product
+of residue fields $`\prod \kappa(q)`, every point of the space of places
+$`\operatorname{placeSpace}(Z, \alpha, z)` with values in a local ring $`R` factors through a single
+residue place $`(q, O')` via a local ring homomorphism $`\varphi` from $`O'` to $`R` (assuming all
+residue fields of $`P` are algebraically closed and $`Z(U) \to Z(L)` is injective for every
+valuation subring $`U` of an algebraically closed field $`L`). Moreover, the same factorization
+holds after restricting $`\varphi` to any valuation subring $`O \le O'` of $`\kappa(q)` containing
+the image of $`D`.
 
 ## Main results
 
-* `TauCeti.ResiduePlace.exists_isLocalHom_eq_projHom_comp`: a local-ring point of
-  `placeSpace Z α z` factors through a single residue place `(q, O')` via a local homomorphism
-  `φ : O' →+* R`, simultaneously for every valuation subring `O ≤ O'` over `D`.
+* {forward}`TauCeti.ResiduePlace.exists_isLocalHom_eq_projHom_comp`: a local-ring point of
+  $`\operatorname{placeSpace}(Z, \alpha, z)` factors through a single residue place $`(q, O')` via a
+  local homomorphism $`\varphi` from $`O'` to $`R`, simultaneously for every valuation subring
+  $`O \le O'` over $`D`.
 
 ## Provenance
 
 Mathematically follows the local-ring factorization of points of the space of places in proper
-base change: P. Scholze, *Étale cohomology of diamonds*, Lemma 19.4, after R. Huber (1993).
+base change: P. Scholze, _Étale cohomology of diamonds_, Lemma 19.4, after R. Huber (1993).
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/ProperBaseChange/PlaceSpace.lean` (`placeSpace_mk_eq_projHom_comp`,
-`exists_isLocalHom_eq_projHom_comp`). Generalized to arbitrary universes `u, v` and unbundled
-from `IsProperOver`/`ValuativeLift` to the exact injectivity and compatibility hypotheses.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+cf8d57980d503952316f62ee86a46790e7d60e8c, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Cohomology/ProperBaseChange/PlaceSpace.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/Cohomology/ProperBaseChange/PlaceSpace.lean)
+(the source's lemma expressing a point of the space of places as a composite with the residue-place
+projection,
+{forward (full := TauCeti.ResiduePlace.exists_isLocalHom_eq_projHom_comp)}`exists_isLocalHom_eq_projHom_comp`).
+Generalized to arbitrary universes $`u, v` and unbundled from the source's properness class/the
+source's valuative-lift class to the exact injectivity and compatibility hypotheses.
 -/
 
 public section
@@ -205,9 +214,9 @@ private theorem exists_valuationSubring_factor {α : D →+* P}
       simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, hom_toFieldProd,
         IsLocalization.lift_eq]⟩
 
-/-- A point of `placeSpace Z α z` with values in a local ring `R` factors through a single residue
-place `j = (q, O')` via a local ring homomorphism `φ : O' →+* R`, simultaneously for every
-valuation subring `O ≤ O'` of `κ(q)` containing `α(D)`. -/
+/-- A point of {lean}`placeSpace Z α z` with values in a local ring {lean}`R` factors through a
+single residue place $`j = (q, O')` via a local ring homomorphism $`\varphi` from $`O'` to $`R`,
+simultaneously for every valuation subring $`O \le O'` of $`\kappa(q)` containing $`\alpha(D)`. -/
 theorem exists_isLocalHom_eq_projHom_comp {Z : CommRingCat.{u} ⥤ Type v} {α : D →+* P}
     {z : Z.obj (prodValuationRing α)} {ξ : Z.obj (CommRingCat.of P)}
     [∀ q : PrimeSpectrum P, IsAlgClosed q.asIdeal.ResidueField]

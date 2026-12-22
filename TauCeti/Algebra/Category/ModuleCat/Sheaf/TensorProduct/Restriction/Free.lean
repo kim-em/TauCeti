@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+
 /-!
 # Restriction of finite free sheaves
 
@@ -21,7 +23,7 @@ This is the local free-module calculation needed when comparing internal Homs an
 restriction.
 
 The preservation-of-biproducts argument adapts Mathlib's
-`CategoryTheory.Functor.preservesFiniteBiproductsOfAdditive` to a finite index type in the
+{name}`CategoryTheory.Functor.preservesFiniteBiproductsOfAdditive` to a finite index type in the
 sheaf's universe.
 -/
 

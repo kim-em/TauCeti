@@ -9,23 +9,27 @@ public import TauCeti.Algebra.Cluster.BFZ.Quiver.Basic
 
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Concatenation and subword mutation localization for BFZ quivers
 
-Amalgamating the BFZ quivers `Q(w₁)` and `Q(w₂)` along the shared boundary `w₁.bfzRightBoundary i`
-and `w₂.bfzLeftBoundary i` and defrosting the internal boundary vertices yields `Q(w₁ ++ w₂)`.
+Amalgamating the BFZ quivers $`Q(w_1)` and $`Q(w_2)` along the shared boundary
+`w₁.bfzRightBoundary i` and `w₂.bfzLeftBoundary i` and defrosting the internal boundary vertices
+yields $`Q(w_1 ++ w_2)`.
 
-Decomposing a word as `u ++ v ++ t` identifies `Q(u ++ v ++ t)` with the defrosting of the
-triple amalgamation of `Q(u)`, `Q(v)`, and `Q(t)`. By `WeightedIceQuiver.defrost_mutation` and
-`WeightedIceQuiver.mutation_amalgamate`, any sequence of mutations at exchangeable vertices of
-the subword `v` commutes with this amalgamation and leaves the remaining factors `Q(u)` and
-`Q(t)` unchanged.
+Decomposing a word as $`u ++ v ++ t` identifies $`Q(u ++ v ++ t)` with the defrosting of the triple
+amalgamation of $`Q(u)`, $`Q(v)`, and $`Q(t)`. By
+{name (full := TauCeti.WeightedIceQuiver.defrost_mutation)}`WeightedIceQuiver.defrost_mutation` and
+{name (full := TauCeti.WeightedIceQuiver.mutation_amalgamate)}`WeightedIceQuiver.mutation_amalgamate`,
+any sequence of mutations at exchangeable vertices of the subword $`v` commutes with this
+amalgamation and leaves the remaining factors $`Q(u)` and $`Q(t)` unchanged.
 
 ## References
 
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Duke Mathematical Journal 126 (2005), §§2.2–2.3.
-* V. Fock and A. Goncharov, *Cluster X-varieties, amalgamation, and Poisson–Lie groups*,
+* V. Fock and A. Goncharov, _Cluster X-varieties, amalgamation, and Poisson–Lie groups_,
   Algebra, Arithmetic, and Geometry (2009), §3.2.
 * A. Goncharov and L. Shen, *Quantum geometry of moduli spaces of local systems and
   representation theory*, §11.2.1 and §11.3.
@@ -41,7 +45,7 @@ variable {I : Type*} [DecidableEq I]
 
 /-! ### Concatenation embeddings and amalgamation -/
 
-/-- Embed vertices of `w₁` into vertices of `w₁ ++ w₂` by preserving colour and level. -/
+/-- Embed vertices of {lean}`w₁` into vertices of $`w_1 ++ w_2` by preserving colour and level. -/
 def bfzAppendLeftEmb (w₁ w₂ : List (I ⊕ I)) : w₁.BfzVertex ↪ (w₁ ++ w₂).BfzVertex where
   toFun v := ⟨v.color, v.level, by
     simpa only [bfzColorCount_append] using Nat.le_add_right_of_le v.level_le⟩
@@ -72,8 +76,8 @@ theorem bfzAppendLeftEmb_leftBoundary (w₁ w₂ : List (I ⊕ I)) (i : I) :
   rw [BfzVertex.ext_iff]
   simp
 
-/-- Embed vertices of `w₂` into vertices of `w₁ ++ w₂` by shifting each colour's level by
-its count in `w₁`. -/
+/-- Embed vertices of {lean}`w₂` into vertices of $`w_1 ++ w_2` by shifting each colour's level by
+its count in {lean}`w₁`. -/
 def bfzAppendRightEmb (w₁ w₂ : List (I ⊕ I)) : w₂.BfzVertex ↪ (w₁ ++ w₂).BfzVertex where
   toFun v := ⟨v.color, w₁.bfzColorCount v.color + v.level, by
     simpa only [bfzColorCount_append] using Nat.add_le_add_left v.level_le _⟩
@@ -111,8 +115,8 @@ theorem bfzAppendRightEmb_rightBoundary (w₁ w₂ : List (I ⊕ I)) (i : I) :
   rw [BfzVertex.ext_iff]
   simp [bfzColorCount_append]
 
-/-- Concatenation identifies the right boundary of `w₁` with the left boundary of `w₂` at every
-colour. -/
+/-- Concatenation identifies the right boundary of {lean}`w₁` with the left boundary of {lean}`w₂`
+at every colour. -/
 theorem bfzAppendLeftEmb_rightBoundary_eq_appendRightEmb_leftBoundary
     (w₁ w₂ : List (I ⊕ I)) (i : I) :
     w₁.bfzAppendLeftEmb w₂ (w₁.bfzRightBoundary i) =
@@ -120,7 +124,7 @@ theorem bfzAppendLeftEmb_rightBoundary_eq_appendRightEmb_leftBoundary
   rw [BfzVertex.ext_iff]
   simp
 
-/-- Embed exchangeable vertices of `w₁` into exchangeable vertices of `w₁ ++ w₂`. -/
+/-- Embed exchangeable vertices of {lean}`w₁` into exchangeable vertices of $`w_1 ++ w_2`. -/
 def bfzAppendLeftExchangeableEmb (w₁ w₂ : List (I ⊕ I)) :
     w₁.BfzExchangeable ↪ (w₁ ++ w₂).BfzExchangeable :=
   (w₁.bfzAppendLeftEmb w₂).subtypeMap fun {v} hv ↦ by
@@ -149,7 +153,7 @@ theorem mem_range_bfzAppendLeftExchangeableEmb_iff (w₁ w₂ : List (I ⊕ I))
     rw [color_bfzAppendLeftEmb] at h
     exact ⟨⟨x, (BfzVertex.isExchangeable_iff x).2 ⟨hv, h⟩⟩, Subtype.ext hx⟩
 
-/-- Embed exchangeable vertices of `w₂` into exchangeable vertices of `w₁ ++ w₂`. -/
+/-- Embed exchangeable vertices of {lean}`w₂` into exchangeable vertices of $`w_1 ++ w_2`. -/
 def bfzAppendRightExchangeableEmb (w₁ w₂ : List (I ⊕ I)) :
     w₂.BfzExchangeable ↪ (w₁ ++ w₂).BfzExchangeable :=
   (w₁.bfzAppendRightEmb w₂).subtypeMap fun {v} hv ↦ by
@@ -178,25 +182,25 @@ theorem mem_range_bfzAppendRightExchangeableEmb_iff (w₁ w₂ : List (I ⊕ I))
     rw [bfzColorCount_append] at hv
     exact ⟨⟨x, (BfzVertex.isExchangeable_iff x).2 ⟨by omega, by omega⟩⟩, Subtype.ext hx⟩
 
-/-- The left and right vertex embeddings for `w₁ ++ w₂`, indexed by `Bool` (`false` for `w₁`,
-`true` for `w₂`). -/
+/-- The left and right vertex embeddings for $`w_1 ++ w_2`, indexed by {name}`Bool` ({name}`false`
+for {lean}`w₁`, {name}`true` for {lean}`w₂`). -/
 def bfzAppendVertexEmb (w₁ w₂ : List (I ⊕ I)) :
     (b : Bool) → (cond b w₂ w₁).BfzVertex ↪ (w₁ ++ w₂).BfzVertex
   | false => w₁.bfzAppendLeftEmb w₂
   | true => w₁.bfzAppendRightEmb w₂
 
-/-- At `false`, the combined vertex embedding is the left factor embedding. -/
+/-- At {name}`false`, the combined vertex embedding is the left factor embedding. -/
 @[simp]
 theorem bfzAppendVertexEmb_false (w₁ w₂ : List (I ⊕ I)) :
     w₁.bfzAppendVertexEmb w₂ false = w₁.bfzAppendLeftEmb w₂ := (rfl)
 
-/-- At `true`, the combined vertex embedding is the right factor embedding. -/
+/-- At {name}`true`, the combined vertex embedding is the right factor embedding. -/
 @[simp]
 theorem bfzAppendVertexEmb_true (w₁ w₂ : List (I ⊕ I)) :
     w₁.bfzAppendVertexEmb w₂ true = w₁.bfzAppendRightEmb w₂ := (rfl)
 
-/-- Exchangeable vertices of `w₁` never collide with vertices of `w₂` under `bfzAppendVertexEmb`,
-and vice versa. -/
+/-- Exchangeable vertices of {lean}`w₁` never collide with vertices of {lean}`w₂` under
+{name}`bfzAppendVertexEmb`, and vice versa. -/
 theorem bfzAppendVertexEmb_exchangeable_ne (w₁ w₂ : List (I ⊕ I)) :
     ∀ (a b : Bool), a ≠ b →
       ∀ (k : (cond a w₂ w₁).BfzExchangeable) (x : (cond b w₂ w₁).BfzVertex),
@@ -225,8 +229,8 @@ theorem bfzAppendVertexEmb_exchangeable_ne (w₁ w₂ : List (I ⊕ I)) :
     omega
   · exact (hab rfl).elim
 
-/-- The disjoint embedding of exchangeable vertices of `w₁` and `w₂` into
-`(w₁ ++ w₂).BfzExchangeable`. -/
+/-- The disjoint embedding of exchangeable vertices of {lean}`w₁` and {lean}`w₂` into
+{lean}`(w₁ ++ w₂).BfzExchangeable`. -/
 def bfzAppendExchangeableEmb (w₁ w₂ : List (I ⊕ I)) :
     (Σ b : Bool, (cond b w₂ w₁).BfzExchangeable) ↪ (w₁ ++ w₂).BfzExchangeable :=
   Function.Embedding.codRestrict {x | x.IsExchangeable}
@@ -238,7 +242,7 @@ def bfzAppendExchangeableEmb (w₁ w₂ : List (I ⊕ I)) :
     · exact (w₁.bfzAppendLeftExchangeableEmb w₂ k).property
     · exact (w₁.bfzAppendRightExchangeableEmb w₂ k).property
 
-/-- `bfzAppendExchangeableEmb` commutes with `bfzExchangeableEmb`. -/
+/-- {name}`bfzAppendExchangeableEmb` commutes with {name}`bfzExchangeableEmb`. -/
 theorem bfzExchangeableEmb_bfzAppendExchangeableEmb (w₁ w₂ : List (I ⊕ I))
     (k : Σ b : Bool, (cond b w₂ w₁).BfzExchangeable) :
     (w₁ ++ w₂).bfzExchangeableEmb (w₁.bfzAppendExchangeableEmb w₂ k) =
@@ -246,7 +250,7 @@ theorem bfzExchangeableEmb_bfzAppendExchangeableEmb (w₁ w₂ : List (I ⊕ I))
         (w₁.bfzAppendVertexEmb w₂) (w₁.bfzAppendVertexEmb_exchangeable_ne w₂) k := by
   rw [bfzExchangeableEmb_apply, bfzAppendExchangeableEmb, Function.Embedding.codRestrict_apply]
 
-/-- At `false`, the combined exchangeable embedding is the left factor embedding. -/
+/-- At {name}`false`, the combined exchangeable embedding is the left factor embedding. -/
 @[simp]
 theorem bfzAppendExchangeableEmb_false (w₁ w₂ : List (I ⊕ I))
     (k : w₁.BfzExchangeable) :
@@ -255,7 +259,7 @@ theorem bfzAppendExchangeableEmb_false (w₁ w₂ : List (I ⊕ I))
   rw [bfzExchangeableEmb_bfzAppendExchangeableEmb, WeightedIceQuiver.amalgamateRow_apply]
   simp only [bfzAppendVertexEmb_false, bfzExchangeableEmb_apply, bfzAppendLeftExchangeableEmb_val]
 
-/-- At `true`, the combined exchangeable embedding is the right factor embedding. -/
+/-- At {name}`true`, the combined exchangeable embedding is the right factor embedding. -/
 @[simp]
 theorem bfzAppendExchangeableEmb_true (w₁ w₂ : List (I ⊕ I))
     (k : w₂.BfzExchangeable) :
@@ -281,8 +285,8 @@ theorem mem_range_bfzAppendExchangeableEmb_iff (w₁ w₂ : List (I ⊕ I))
     · exact ⟨⟨false, k⟩, (bfzAppendExchangeableEmb_false w₁ w₂ k).trans hk⟩
     · exact ⟨⟨true, k⟩, (bfzAppendExchangeableEmb_true w₁ w₂ k).trans hk⟩
 
-/-- Amalgamate weighted ice quivers on `w₁` and `w₂` along the shared boundary, keeping the
-colour-determined weights `fun v ↦ s v.color`. -/
+/-- Amalgamate weighted ice quivers on {lean}`w₁` and {lean}`w₂` along the shared boundary, keeping
+the colour-determined weights `fun v ↦ s v.color`. -/
 noncomputable def bfzAppendAmalgamate (w₁ w₂ : List (I ⊕ I)) {s : I → ℤ} (hs : ∀ i, 0 < s i)
     (q₁ : WeightedIceQuiver w₁.bfzExchangeableEmb)
     (q₂ : WeightedIceQuiver w₂.bfzExchangeableEmb)
@@ -327,8 +331,8 @@ private theorem extendByZero_bfzElementaryFullMatrix_congr {w : List (I ⊕ I)} 
   subst hee
   rfl
 
-/-- The full matrix of the amalgamation of `Q(w₁)` and `Q(w₂)` equals the full matrix of
-`Q(w₁ ++ w₂)`. -/
+/-- The full matrix of the amalgamation of $`Q(w_1)` and $`Q(w_2)` equals the full matrix of
+$`Q(w_1 ++ w_2)`. -/
 theorem fullMatrix_bfzAppendAmalgamate_bfzQuiver (w₁ w₂ : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) :
     (w₁.bfzAppendAmalgamate w₂ hs (w₁.bfzQuiver A s hs hAs) (w₂.bfzQuiver A s hs hAs)
@@ -366,8 +370,8 @@ theorem fullMatrix_bfzAppendAmalgamate_bfzQuiver (w₁ w₂ : List (I ⊕ I)) (A
     simp only [true_and, finCongr_apply, Fin.val_cast, Fin.val_natAdd, htake, bfzColorCount_append,
       add_assoc]
 
-/-- Every vertex of `w₁ ++ w₂` is integral in the amalgamation of `Q(w₁)` and `Q(w₂)`
-when it is exchangeable in `w₁ ++ w₂`. -/
+/-- Every vertex of $`w_1 ++ w_2` is integral in the amalgamation of $`Q(w_1)` and $`Q(w_2)`
+when it is exchangeable in $`w_1 ++ w_2`. -/
 theorem isIntegralAt_bfzAppendAmalgamate_bfzQuiver (w₁ w₂ : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (v : (w₁ ++ w₂).BfzExchangeable) :
@@ -378,8 +382,8 @@ theorem isIntegralAt_bfzAppendAmalgamate_bfzQuiver (w₁ w₂ : List (I ⊕ I)) 
     fullMatrix_bfzAppendAmalgamate_bfzQuiver w₁ w₂ A s hs hAs] using
     ((w₁ ++ w₂).bfzQuiver A s hs hAs).isIntegralAt_row v
 
-/-- Amalgamating `Q(w₁)` and `Q(w₂)` along the shared boundary and defrosting all internal
-vertices yields `Q(w₁ ++ w₂)`. -/
+/-- Amalgamating $`Q(w_1)` and $`Q(w_2)` along the shared boundary and defrosting all internal
+vertices yields $`Q(w_1 ++ w_2)`. -/
 theorem bfzQuiver_append (w₁ w₂ : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) :
     (w₁.bfzAppendAmalgamate w₂ hs (w₁.bfzQuiver A s hs hAs) (w₂.bfzQuiver A s hs hAs)
@@ -394,7 +398,8 @@ theorem bfzQuiver_append (w₁ w₂ : List (I ⊕ I)) (A : Matrix I I ℤ)
 
 /-! ### Triple decomposition and subword mutation localization -/
 
-/-- Embed vertices of a middle subword `v` into `u ++ v ++ t` (associated as `(u ++ v) ++ t`). -/
+/-- Embed vertices of a middle subword {lean}`v` into $`u ++ v ++ t` (associated as
+$`(u ++ v) ++ t`). -/
 def bfzSubwordVertexEmb (u v t : List (I ⊕ I)) : v.BfzVertex ↪ (u ++ v ++ t).BfzVertex :=
   (u.bfzAppendRightEmb v).trans ((u ++ v).bfzAppendLeftEmb t)
 
@@ -427,7 +432,8 @@ theorem mem_range_bfzSubwordVertexEmb_iff (u v t : List (I ⊕ I))
     rw [level_bfzSubwordVertexEmb]
     exact Nat.add_sub_of_le hlo
 
-/-- Embed exchangeable vertices of a subword `v` into `(u ++ v ++ t).BfzExchangeable`. -/
+/-- Embed exchangeable vertices of a subword {lean}`v` into {lean}`(u ++ v ++ t).BfzExchangeable`.
+-/
 def bfzSubwordExchangeableEmb (u v t : List (I ⊕ I)) :
     v.BfzExchangeable ↪ (u ++ v ++ t).BfzExchangeable :=
   (u.bfzAppendRightExchangeableEmb v).trans ((u ++ v).bfzAppendLeftExchangeableEmb t)
@@ -454,12 +460,12 @@ theorem mem_range_bfzSubwordExchangeableEmb_iff (u v t : List (I ⊕ I))
     rw [bfzColorCount_append] at hhi
     exact ⟨⟨y, (BfzVertex.isExchangeable_iff y).2 ⟨by omega, by omega⟩⟩, Subtype.ext hy⟩
 
-/-- The three-factor word family for `(u ++ v) ++ t`. It reduces at concrete indices during
+/-- The three-factor word family for $`(u ++ v) ++ t`. It reduces at concrete indices during
 rewriting in the dependent vertex and quiver families. -/
 abbrev bfzTripleWord (u v t : List (I ⊕ I)) (i : Fin 3) : List (I ⊕ I) :=
   Nat.casesOn i.val u fun n ↦ Nat.casesOn n v fun _ ↦ t
 
-/-- Vertex embeddings of the three factors of `u ++ v ++ t`. -/
+/-- Vertex embeddings of the three factors of $`u ++ v ++ t`. -/
 def bfzTripleVertexEmb (u v t : List (I ⊕ I)) :
     (i : Fin 3) → (bfzTripleWord u v t i).BfzVertex ↪ (u ++ v ++ t).BfzVertex
   | ⟨0, _⟩ => (u.bfzAppendLeftEmb v).trans ((u ++ v).bfzAppendLeftEmb t)
@@ -510,7 +516,7 @@ theorem mem_range_bfzTripleVertexEmb_iff (u v t : List (I ⊕ I)) (i : Fin 3)
     rw [bfzTripleVertexEmb, mem_range_bfzAppendRightEmb_iff]
     simp [bfzTripleWord, hlevel]
 
-/-- Exchangeable vertices of one factor of `u ++ v ++ t` never collide with any vertex of
+/-- Exchangeable vertices of one factor of $`u ++ v ++ t` never collide with any vertex of
 another factor. -/
 private theorem bfzTripleDisjoint_of_lt (u v t : List (I ⊕ I)) {i j : Fin 3} (hij : i.val < j.val)
     (k : (bfzTripleWord u v t i).BfzExchangeable) (x : (bfzTripleWord u v t j).BfzVertex) :
@@ -580,8 +586,8 @@ private theorem bfzTripleDisjoint_of_gt (u v t : List (I ⊕ I)) {i j : Fin 3} (
     rcases h with ⟨hc, hl⟩; rw [← hc] at hl hx; omega
   | 0, 0 | 0, 1 | 0, 2 | 1, 1 | 1, 2 | 2, 2 | n + 3, _ | _, n + 3 => omega
 
-/-- The images of `bfzTripleWord u v t` under `bfzTripleVertexEmb` satisfy the amalgamation
-disjointness condition. -/
+/-- The images of {lean}`bfzTripleWord u v t` under {name}`bfzTripleVertexEmb` satisfy the
+amalgamation disjointness condition. -/
 theorem bfzTripleVertexEmb_exchangeable_ne (u v t : List (I ⊕ I)) :
     ∀ (i j : Fin 3), i ≠ j →
       ∀ (k : (bfzTripleWord u v t i).BfzExchangeable) (x : (bfzTripleWord u v t j).BfzVertex),
@@ -593,8 +599,8 @@ theorem bfzTripleVertexEmb_exchangeable_ne (u v t : List (I ⊕ I)) :
   · exact (hij (Fin.ext heq)).elim
   · exact bfzTripleDisjoint_of_gt u v t hgt k x
 
-/-- The disjoint embedding of exchangeable vertices of `u`, `v`, and `t` into
-`(u ++ v ++ t).BfzExchangeable`. -/
+/-- The disjoint embedding of exchangeable vertices of {lean}`u`, {lean}`v`, and {lean}`t` into
+{lean}`(u ++ v ++ t).BfzExchangeable`. -/
 def bfzTripleExchangeableEmb (u v t : List (I ⊕ I)) :
     (Σ i : Fin 3, (bfzTripleWord u v t i).BfzExchangeable) ↪ (u ++ v ++ t).BfzExchangeable :=
   Function.Embedding.codRestrict {x | x.IsExchangeable}
@@ -608,7 +614,7 @@ def bfzTripleExchangeableEmb (u v t : List (I ⊕ I)) :
     · exact (bfzSubwordExchangeableEmb u v t k).property
     · exact ((u ++ v).bfzAppendRightExchangeableEmb t k).property
 
-/-- `bfzTripleExchangeableEmb` commutes with `bfzExchangeableEmb`. -/
+/-- {name}`bfzTripleExchangeableEmb` commutes with {name}`bfzExchangeableEmb`. -/
 theorem bfzExchangeableEmb_bfzTripleExchangeableEmb (u v t : List (I ⊕ I))
     (k : Σ i : Fin 3, (bfzTripleWord u v t i).BfzExchangeable) :
     (u ++ v ++ t).bfzExchangeableEmb (bfzTripleExchangeableEmb u v t k) =
@@ -698,7 +704,8 @@ private def bfzTripleQuivers {u v t : List (I ⊕ I)}
   | ⟨1, _⟩ => q₁
   | ⟨2, _⟩ => q₂
 
-/-- Amalgamate weighted ice quivers on `u`, `v`, and `t` along their shared boundaries. -/
+/-- Amalgamate weighted ice quivers on {lean}`u`, {lean}`v`, and {lean}`t` along their shared
+boundaries. -/
 noncomputable def bfzTripleAmalgamate (u v t : List (I ⊕ I)) {s : I → ℤ} (hs : ∀ i, 0 < s i)
     (q₀ : WeightedIceQuiver u.bfzExchangeableEmb)
     (q₁ : WeightedIceQuiver v.bfzExchangeableEmb)
@@ -777,8 +784,8 @@ private theorem fullMatrix_bfzTripleAmalgamate_bfzQuiver (u v t : List (I ⊕ I)
   rw [fullMatrix_bfzAppendAmalgamate] at huvt
   exact huvt
 
-/-- Every exchangeable vertex of `u ++ v ++ t` is integral in the triple amalgamation of
-`Q(u)`, `Q(v)`, and `Q(t)`. -/
+/-- Every exchangeable vertex of $`u ++ v ++ t` is integral in the triple amalgamation of
+$`Q(u)`, $`Q(v)`, and $`Q(t)`. -/
 theorem isIntegralAt_bfzTripleAmalgamate_bfzQuiver (u v t : List (I ⊕ I))
     (A : Matrix I I ℤ) (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : (u ++ v ++ t).BfzExchangeable) :
@@ -790,7 +797,7 @@ theorem isIntegralAt_bfzTripleAmalgamate_bfzQuiver (u v t : List (I ⊕ I))
     fullMatrix_bfzTripleAmalgamate_bfzQuiver u v t A s hs hAs] using
     ((u ++ v ++ t).bfzQuiver A s hs hAs).isIntegralAt_row k
 
-/-- Defrosting the triple amalgamation of `Q(u)`, `Q(v)`, and `Q(t)` yields `Q(u ++ v ++ t)`. -/
+/-- Defrosting the triple amalgamation of $`Q(u)`, $`Q(v)`, and $`Q(t)` yields $`Q(u ++ v ++ t)`. -/
 theorem bfzQuiver_append_append (u v t : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) :
     (bfzTripleAmalgamate u v t hs (u.bfzQuiver A s hs hAs) (v.bfzQuiver A s hs hAs)
@@ -832,8 +839,8 @@ theorem mutation_bfzAppendAmalgamate_true (w₁ w₂ : List (I ⊕ I)) {s : I �
   refine Finset.sum_congr rfl fun b _ ↦ ?_
   cases b <;> simp
 
-/-- After mutation at an exchangeable vertex of `w₁`, the amalgamation is integral at each
-exchangeable vertex of `w₁ ++ w₂`. -/
+/-- After mutation at an exchangeable vertex of {lean}`w₁`, the amalgamation is integral at each
+exchangeable vertex of $`w_1 ++ w_2`. -/
 theorem isIntegralAt_bfzAppendAmalgamate_mutation_left (w₁ w₂ : List (I ⊕ I))
     (A : Matrix I I ℤ) (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : w₁.BfzExchangeable) (l : (w₁ ++ w₂).BfzExchangeable) :
@@ -844,8 +851,8 @@ theorem isIntegralAt_bfzAppendAmalgamate_mutation_left (w₁ w₂ : List (I ⊕ 
   exact (WeightedIceQuiver.isIntegralAt_mutation_iff _ ⟨false, k⟩).2
     (isIntegralAt_bfzAppendAmalgamate_bfzQuiver w₁ w₂ A s hs hAs l)
 
-/-- Mutating `Q(w₁ ++ w₂)` at an exchangeable vertex of `w₁` commutes with amalgamation and
-defrosting, leaving `Q(w₂)` unchanged. -/
+/-- Mutating $`Q(w_1 ++ w_2)` at an exchangeable vertex of {lean}`w₁` commutes with amalgamation and
+defrosting, leaving $`Q(w_2)` unchanged. -/
 theorem mutation_bfzQuiver_append_left (w₁ w₂ : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : w₁.BfzExchangeable) :
@@ -860,8 +867,8 @@ theorem mutation_bfzQuiver_append_left (w₁ w₂ : List (I ⊕ I)) (A : Matrix 
   exact WeightedIceQuiver.defrost_congr
     (mutation_bfzAppendAmalgamate_false w₁ w₂ hs _ _ _ _ k) _ _ _ _ _
 
-/-- After mutation at an exchangeable vertex of `w₂`, the amalgamation is integral at each
-exchangeable vertex of `w₁ ++ w₂`. -/
+/-- After mutation at an exchangeable vertex of {lean}`w₂`, the amalgamation is integral at each
+exchangeable vertex of $`w_1 ++ w_2`. -/
 theorem isIntegralAt_bfzAppendAmalgamate_mutation_right (w₁ w₂ : List (I ⊕ I))
     (A : Matrix I I ℤ) (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : w₂.BfzExchangeable) (l : (w₁ ++ w₂).BfzExchangeable) :
@@ -872,8 +879,8 @@ theorem isIntegralAt_bfzAppendAmalgamate_mutation_right (w₁ w₂ : List (I ⊕
   exact (WeightedIceQuiver.isIntegralAt_mutation_iff _ ⟨true, k⟩).2
     (isIntegralAt_bfzAppendAmalgamate_bfzQuiver w₁ w₂ A s hs hAs l)
 
-/-- Mutating `Q(w₁ ++ w₂)` at an exchangeable vertex of `w₂` commutes with amalgamation and
-defrosting, leaving `Q(w₁)` unchanged. -/
+/-- Mutating $`Q(w_1 ++ w_2)` at an exchangeable vertex of {lean}`w₂` commutes with amalgamation and
+defrosting, leaving $`Q(w_1)` unchanged. -/
 theorem mutation_bfzQuiver_append_right (w₁ w₂ : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : w₂.BfzExchangeable) :
@@ -916,8 +923,8 @@ private theorem isIntegralAt_bfzTripleAmalgamate_mutation_mid_of_isIntegralAt
   rw [← mutation_bfzTripleAmalgamate_mid u v t hs q₀ q₁ q₂ hq₀ hq₁ hq₂ m]
   exact (WeightedIceQuiver.isIntegralAt_mutation_iff _ ⟨1, m⟩).2 hx
 
-/-- After mutation at an exchangeable vertex of the middle factor `v`, the triple amalgamation
-is integral at each exchangeable vertex of `u ++ v ++ t`. -/
+/-- After mutation at an exchangeable vertex of the middle factor {lean}`v`, the triple amalgamation
+is integral at each exchangeable vertex of $`u ++ v ++ t`. -/
 theorem isIntegralAt_bfzTripleAmalgamate_mutation_mid (u v t : List (I ⊕ I))
     (A : Matrix I I ℤ) (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : v.BfzExchangeable) (l : (u ++ v ++ t).BfzExchangeable) :
@@ -950,8 +957,8 @@ private theorem mutation_defrost_bfzTripleAmalgamate_mid (u v t : List (I ⊕ I)
   exact WeightedIceQuiver.defrost_congr
     (mutation_bfzTripleAmalgamate_mid u v t hs q₀ q₁ q₂ hq₀ hq₁ hq₂ k) _ _ _ _ _
 
-/-- Mutating `Q(u ++ v ++ t)` at an exchangeable vertex of the middle subword `v` commutes with
-triple amalgamation and defrosting, leaving `Q(u)` and `Q(t)` unchanged. -/
+/-- Mutating $`Q(u ++ v ++ t)` at an exchangeable vertex of the middle subword {lean}`v` commutes
+with triple amalgamation and defrosting, leaving $`Q(u)` and $`Q(t)` unchanged. -/
 theorem mutation_bfzQuiver_subword (u v t : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (k : v.BfzExchangeable) :
@@ -966,9 +973,9 @@ theorem mutation_bfzQuiver_subword (u v t : List (I ⊕ I)) (A : Matrix I I ℤ)
   exact mutation_defrost_bfzTripleAmalgamate_mid u v t hs _ _ _ _ _ _ k
     (fun l _ ↦ isIntegralAt_bfzTripleAmalgamate_bfzQuiver u v t A s hs hAs l)
 
-/-- If the initial triple amalgamation is integral at each exchangeable vertex of `u ++ v ++ t`
-outside the image of `bfzTripleExchangeableEmb`, it remains integral at those vertices after a
-sequence of mutations in the middle factor `v`. -/
+/-- If the initial triple amalgamation is integral at each exchangeable vertex of $`u ++ v ++ t`
+outside the image of {name}`bfzTripleExchangeableEmb`, it remains integral at those vertices after a
+sequence of mutations in the middle factor {lean}`v`. -/
 theorem isIntegralAt_bfzTripleAmalgamate_foldl_mutation (u v t : List (I ⊕ I)) {s : I → ℤ}
     (hs : ∀ i, 0 < s i) (q₀ : WeightedIceQuiver u.bfzExchangeableEmb)
     (q₂ : WeightedIceQuiver t.bfzExchangeableEmb)
@@ -1021,8 +1028,8 @@ private theorem foldl_mutation_defrost_bfzTripleAmalgamate (u v t : List (I ⊕ 
     simpa only [List.map_cons, List.foldl_cons, hstep] using
       ih (q₁.mutation m) (by simp [hq₁]) hmut_hint
 
-/-- Iterated mutations of `Q(u ++ v ++ t)` at any sequence of exchangeable vertices of `v`
-localize to `Q(v)`, leaving `Q(u)` and `Q(t)` unchanged. -/
+/-- Iterated mutations of $`Q(u ++ v ++ t)` at any sequence of exchangeable vertices of {lean}`v`
+localize to $`Q(v)`, leaving $`Q(u)` and $`Q(t)` unchanged. -/
 theorem foldl_mutation_bfzQuiver_subword (u v t : List (I ⊕ I)) (A : Matrix I I ℤ)
     (s : I → ℤ) (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j)
     (ms : List v.BfzExchangeable) :

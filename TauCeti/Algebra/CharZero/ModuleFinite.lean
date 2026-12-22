@@ -10,28 +10,33 @@ public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite rings that are finite over the integers have characteristic zero
 
-A ring that is finitely generated as a `ℤ`-module and has positive characteristic `q` is a
-finitely generated module over the finite ring `ZMod q`, hence finite. So an infinite ring that is
-a finite `ℤ`-module has characteristic zero. This is how the hypotheses `[Infinite S]` and
-`[Module.Finite ℤ S]`, under which Mathlib states results on absolute norms such as
-`Ideal.pow_inertiaDeg`, give the injectivity of `ℤ → S`.
+A ring that is finitely generated as a $`\mathbb{Z}`-module and has positive characteristic $`q` is
+a finitely generated module over the finite ring {forward_lean}`ZMod q`, hence finite. So an
+infinite ring that is a finite $`\mathbb{Z}`-module has characteristic zero. This is how the
+hypotheses {forward_lean}`[Infinite S]` and `[Module.Finite ℤ S]`, under which Mathlib states
+results on absolute norms such as {name (scope := "Mathlib.RingTheory.RamificationInertia.Inertia")}`Ideal.pow_inertiaDeg`, give the injectivity of
+$`\mathbb{Z} \to S`.
 
 ## Main results
 
-* `TauCeti.charZero_of_infinite_of_moduleFinite_int`: an infinite ring that is a finite
-  `ℤ`-module has characteristic zero.
+* {forward}`TauCeti.charZero_of_infinite_of_moduleFinite_int`: an infinite ring that is a finite
+  $`\mathbb{Z}`-module has characteristic zero.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- An infinite ring that is finitely generated as a `ℤ`-module has characteristic zero: in
-characteristic `q ≠ 0` it would be a finite module over the finite ring `ZMod q`. -/
+/-- An infinite ring that is finitely generated as a $`\mathbb{Z}`-module has characteristic zero:
+in characteristic $`q \ne 0` it would be a finite module over the finite ring
+{forward_lean}`ZMod q`. -/
 theorem charZero_of_infinite_of_moduleFinite_int (S : Type*) [Ring S] [Infinite S]
     [Module.Finite ℤ S] : CharZero S := by
   obtain ⟨q, hq⟩ := CharP.exists S

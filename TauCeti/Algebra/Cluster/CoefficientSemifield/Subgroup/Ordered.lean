@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Subgroup.Basic
 public import Mathlib.Algebra.Ring.Subring.Units
 
+set_option doc.verso true
+
 /-!
 # Positive units as a coefficient semifield
 

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module structures on restrictions to slice sites
@@ -16,14 +19,16 @@ Restricting a sheaf of modules to the slice over an object preserves its section
 For a commutative coefficient sheaf, these sections retain the action of the original
 commutative ring of sections after forgetting commutativity in the coefficient sheaf.
 
-Since `𝟙 X` is a terminal object of the slice over `X`, a global section of the restriction
-`M.over X` is the same as a section of `M` over `X`.
+Since $`\mathbb{1}_X` is a terminal object of the slice over $`X`, a global section of the
+restriction {name}`SheafOfModules.over` applied to $`M` and $`X` (written M.over X) is the same as a
+section of $`M` over $`X`.
 
 ## Main declarations
 
-* `SheafOfModules.overSectionModule`: the original commutative-ring action on sections of
+* {forward}`SheafOfModules.overSectionModule`: the original commutative-ring action on sections of
   a sheaf of modules restricted to a slice site;
-* `SheafOfModules.overSectionsEquiv`: global sections of `M.over X` are sections of `M` over `X`;
+* {forward}`SheafOfModules.overSectionsEquiv`: global sections of {name}`SheafOfModules.over`
+  applied to $`M` and $`X` (written M.over X) are sections of $`M` over $`X`;
 -/
 
 public section
@@ -51,9 +56,10 @@ section Sections
 
 variable {R : Sheaf J RingCat.{u}} (M : _root_.SheafOfModules.{v} R) (X : C)
 
-/-- Global sections of the restriction `M.over X` are the sections of `M` over `X`: a global
-section is determined by its value over the terminal object `𝟙 X`, and a section `s` over `X`
-gives the global section whose value over `f : Y ⟶ X` is the restriction of `s` along `f`. -/
+/-- Global sections of the restriction {lean}`M.over X` are the sections of {lean}`M` over
+{lean}`X`: a global section is determined by its value over the terminal object {lean}`𝟙 X`, and a
+section $`s` over {lean}`X` gives the global section whose value over $`f : Y \longrightarrow X` is
+the restriction of $`s` along $`f`. -/
 def _root_.SheafOfModules.overSectionsEquiv : (M.over X).sections ≃ M.val.obj (op X) where
   toFun s := s.eval (op (Over.mk (𝟙 X)))
   invFun s := PresheafOfModules.sectionsMk (fun Y ↦ M.val.map Y.unop.hom.op s)
@@ -69,15 +75,16 @@ def _root_.SheafOfModules.overSectionsEquiv : (M.over X).sections ≃ M.val.obj 
       CategoryTheory.Functor.map_id, AddCommGrpCat.hom_id]
     rfl
 
-/-- The section of `M` over `X` attached to a global section of `M.over X` is its value over
-the terminal object `𝟙 X`. -/
+/-- The section of {lean}`M` over {lean}`X` attached to a global section of {lean}`M.over X` is its
+value over the terminal object {lean}`𝟙 X`. -/
 @[simp]
 theorem _root_.SheafOfModules.overSectionsEquiv_apply (s : (M.over X).sections) :
     M.overSectionsEquiv X s = s.eval (op (Over.mk (𝟙 X))) :=
   (rfl)
 
-/-- The global section of `M.over X` attached to a section `s` of `M` over `X` takes the value
-`M.val.map f.op s` over `f : Y ⟶ X`. -/
+/-- The global section of {lean}`M.over X` attached to a section {lean}`s` of {lean}`M` over
+{lean}`X` takes the value {lean}`fun {Z : C} (f : Z ⟶ X) => M.val.map f.op s` over
+$`f : Y \longrightarrow X`. -/
 @[simp]
 theorem _root_.SheafOfModules.overSectionsEquiv_symm_apply_eval (s : M.val.obj (op X))
     (Y : Over X) : ((M.overSectionsEquiv X).symm s).eval (op Y) = M.val.map Y.hom.op s :=

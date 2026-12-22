@@ -8,35 +8,46 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of sheaves of modules
 
-Given a site `(C, J)` carrying a sheaf of commutative rings `R` and `n : ℕ`, the `n`-th symmetric
-power of a sheaf of `R`-modules `M` is obtained by taking sectionwise symmetric powers
-`Sym^n_{R(U)} M(U)` (`PresheafOfModulesOfCommRing.symmetricPower`, the degree-`n` parts of the
-sectionwise symmetric algebras) and sheafifying, exactly as the tensor product
-`TauCeti.SheafOfModules.tensorProduct` sheafifies sectionwise tensor products and
-`SheafOfModules.exteriorPower` sheafifies sectionwise exterior powers. On a scheme `X` this gives
-`SheafOfModules.symmetricPower X.sheaf n : X.Modules ⥤ X.Modules`, the symmetric powers of
-`𝒪ₓ`-modules. They are the graded pieces of the symmetric algebra `Sym(F) = ⨁ₙ Symⁿ(F)` of an
-`𝒪ₓ`-module `F`, whose relative spectrum is the linear scheme of a quasi-coherent `F`.
+Given a site $`(C, J)` carrying a sheaf of commutative rings $`R` and $`n : \mathbb{N}`, the $`n`-th
+symmetric power of a sheaf of $`R`-modules $`M` is obtained by taking sectionwise symmetric powers
+$`\operatorname{Sym}^n_{R(U)} M(U)` ({name}`PresheafOfModulesOfCommRing.symmetricPower`, the
+degree-$`n` parts of the sectionwise symmetric algebras) and sheafifying, exactly as the tensor
+product {name}`TauCeti.SheafOfModules.tensorProduct` sheafifies sectionwise tensor products and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic")}`TauCeti.SheafOfModules.exteriorPower`
+sheafifies sectionwise exterior powers. On a scheme $`X`, applying
+{forward}`SheafOfModules.symmetricPower` to the structure sheaf of $`X` and $`n` gives an
+endofunctor of $`X`-modules, the symmetric powers of $`\mathcal{O}_x`-modules. They are the
+graded pieces of the symmetric algebra
+$`\operatorname{Sym}(F) = \bigoplus_n \operatorname{Sym}^n(F)` of an $`\mathcal{O}_x`-module $`F`,
+whose relative spectrum is the linear scheme of a quasi-coherent $`F`.
 
 ## Main declarations
 
-* `SheafOfModules.symmetricPower R n` is the `n`-th symmetric power, as an endofunctor of
-  sheaves of `R`-modules;
-* `SheafOfModules.symmetricPowerIso` and `SheafOfModules.symmetricPower_map` are its
-  defining identification with the sheafification of the sectionwise symmetric power;
-* `TauCeti.SheafOfModules.symmetricPower_hom_ext` checks equality of maps out of a symmetric
-  power on the sheafifications of sectionwise symmetric tensors;
-* `TauCeti.SheafOfModules.symmetricPowerLift` sheafifies a sectionwise map out of a symmetric
-  power, compatibly with `symmetricPowerZeroIso` and `symmetricPowerOneIso`;
-* `SheafOfModules.symmetricPowerZeroIso` identifies `Sym⁰ M` with the structure sheaf, with
-  components computed by `symmetricPowerZeroIso_hom_app` and `symmetricPowerZeroIso_inv_app`;
-* `SheafOfModules.symmetricPowerOneIso` identifies `Sym¹ M` with `M`;
-* `SheafOfModules.overSymmetricPowerIso` identifies the restriction of `Symⁿ M` to a slice site
-  with the symmetric power of the restriction of `M`.
+* {forward}`TauCeti.SheafOfModules.symmetricPower` applied to $`R` and $`n` is the $`n`-th symmetric
+  power, as an endofunctor of sheaves of $`R`-modules;
+* {forward}`SheafOfModules.symmetricPowerIso` and {forward}`SheafOfModules.symmetricPower_map` are
+  its defining identification with the sheafification of the sectionwise symmetric power;
+* {forward}`TauCeti.SheafOfModules.symmetricPower_hom_ext` checks equality of maps out of a
+  symmetric power on the sheafifications of sectionwise symmetric tensors;
+* {forward}`TauCeti.SheafOfModules.symmetricPowerLift` sheafifies a sectionwise map out of a
+  symmetric power, compatibly with
+  {forward (full := SheafOfModules.symmetricPowerZeroIso)}`symmetricPowerZeroIso` and
+  {forward (full := SheafOfModules.symmetricPowerOneIso)}`symmetricPowerOneIso`;
+* {forward}`SheafOfModules.symmetricPowerZeroIso` identifies $`\operatorname{Sym}^0 M` with the
+  structure sheaf, with components computed by
+  {forward (full := SheafOfModules.symmetricPowerZeroIso_hom_app)}`symmetricPowerZeroIso_hom_app`
+  and
+  {forward (full := SheafOfModules.symmetricPowerZeroIso_inv_app)}`symmetricPowerZeroIso_inv_app`;
+* {forward}`SheafOfModules.symmetricPowerOneIso` identifies $`\operatorname{Sym}^1 M` with $`M`;
+* {forward}`SheafOfModules.overSymmetricPowerIso` identifies the restriction of
+  $`\operatorname{Sym}^n M` to a slice site with the symmetric power of the restriction of $`M`.
 -/
 
 public section
@@ -55,8 +66,8 @@ variable (R : Sheaf J CommRingCat.{u})
 
 namespace SheafOfModules
 
-/-- The `n`-th symmetric power of sheaves of `R`-modules: the sectionwise symmetric power of the
-underlying presheaf of modules, sheafified. -/
+/-- The {lean}`n`-th symmetric power of sheaves of {lean}`R`-modules: the sectionwise symmetric
+power of the underlying presheaf of modules, sheafified. -/
 def symmetricPower (n : ℕ) :
     SheafOfModules.{u} (ringCatSheaf R) ⥤ SheafOfModules.{u} (ringCatSheaf R) :=
   (SheafOfModules.forget (ringCatSheaf R)).comp
@@ -81,8 +92,9 @@ theorem symmetricPower_map (n : ℕ) {M N : SheafOfModules.{u} (ringCatSheaf R)}
         ((PresheafOfModulesOfCommRing.symmetricPower n).map φ.val) ≫ (symmetricPowerIso n N).inv :=
   (rfl)
 
-/-- On sections over `X`, the symmetric power of a morphism `φ` sends the sheafification of a
-sectionwise symmetric tensor `x` to the sheafification of its image under `Symⁿ (φ_X)`. -/
+/-- On sections over {lean}`X`, the symmetric power of a morphism {lean}`φ` sends the sheafification
+of a sectionwise symmetric tensor {lean}`x` to the sheafification of its image under
+$`\operatorname{Sym}^n (\varphi_X)`. -/
 theorem symmetricPower_map_val_app_unit (n : ℕ) {M N : SheafOfModules.{u} (ringCatSheaf R)}
     (φ : M ⟶ N) (X : Cᵒᵖ)
     (x : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val X).symmetricPower n) :
@@ -103,7 +115,7 @@ theorem symmetricPower_map_val_app_unit (n : ℕ) {M N : SheafOfModules.{u} (rin
 variable (R) in
 /-- The zeroth symmetric power of a sheaf of modules is the structure sheaf, naturally: the
 sheafification of the presheaf-level identification
-`PresheafOfModulesOfCommRing.symmetricPowerZeroIso`, followed by the identification of the
+{name}`PresheafOfModulesOfCommRing.symmetricPowerZeroIso`, followed by the identification of the
 sheafified unit with the structure sheaf. -/
 def symmetricPowerZeroIso :
     symmetricPower R 0 ≅ (Functor.const _).obj (SheafOfModules.unit (ringCatSheaf R)) :=
@@ -121,8 +133,8 @@ def symmetricPowerZeroIso :
 variable (R) in
 /-- The first symmetric power of a sheaf of modules is the sheaf itself, naturally: the
 sheafification of the presheaf-level identification
-`PresheafOfModulesOfCommRing.symmetricPowerOneIso`, followed by the counit
-`TauCeti.SheafOfModules.sheafificationIso`. -/
+{name}`PresheafOfModulesOfCommRing.symmetricPowerOneIso`, followed by the counit
+{name}`TauCeti.SheafOfModules.sheafificationIso`. -/
 def symmetricPowerOneIso : symmetricPower R 1 ≅ 𝟭 _ :=
   Functor.isoWhiskerLeft (SheafOfModules.forget (ringCatSheaf R))
       (Functor.isoWhiskerRight (PresheafOfModulesOfCommRing.symmetricPowerOneIso R.obj)
@@ -130,8 +142,8 @@ def symmetricPowerOneIso : symmetricPower R 1 ≅ 𝟭 _ :=
     NatIso.ofComponents (TauCeti.SheafOfModules.sheafificationIso (ringCatSheaf R))
       TauCeti.SheafOfModules.sheafificationIso_hom_naturality
 
-/-- On components, `symmetricPowerZeroIso` is the sheafification of the presheaf-level
-identification `PresheafOfModulesOfCommRing.symmetricPowerZeroIso`, followed by the
+/-- On components, {name}`symmetricPowerZeroIso` is the sheafification of the presheaf-level
+identification {name}`PresheafOfModulesOfCommRing.symmetricPowerZeroIso`, followed by the
 identification of the sheafified unit with the structure sheaf. -/
 @[simp, reassoc]
 theorem symmetricPowerZeroIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
@@ -143,9 +155,9 @@ theorem symmetricPowerZeroIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) 
           (SheafOfModules.unit (ringCatSheaf R))).hom :=
   (rfl)
 
-/-- On components, the inverse of `symmetricPowerZeroIso` is the identification of the structure
-sheaf with the sheafified unit, followed by the sheafification of the inverse presheaf-level
-identification `PresheafOfModulesOfCommRing.symmetricPowerZeroIso`. -/
+/-- On components, the inverse of {name}`symmetricPowerZeroIso` is the identification of the
+structure sheaf with the sheafified unit, followed by the sheafification of the inverse
+presheaf-level identification {name}`PresheafOfModulesOfCommRing.symmetricPowerZeroIso`. -/
 @[simp, reassoc]
 theorem symmetricPowerZeroIso_inv_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (symmetricPowerZeroIso R).inv.app M =
@@ -156,9 +168,9 @@ theorem symmetricPowerZeroIso_inv_app (M : SheafOfModules.{u} (ringCatSheaf R)) 
         (symmetricPowerIso 0 M).inv :=
   (rfl)
 
-/-- On components, `symmetricPowerOneIso` is the sheafification of the presheaf-level
-identification `PresheafOfModulesOfCommRing.symmetricPowerOneIso`, followed by the counit
-`TauCeti.SheafOfModules.sheafificationIso`. -/
+/-- On components, {name}`symmetricPowerOneIso` is the sheafification of the presheaf-level
+identification {name}`PresheafOfModulesOfCommRing.symmetricPowerOneIso`, followed by the counit
+{name}`TauCeti.SheafOfModules.sheafificationIso`. -/
 @[simp, reassoc]
 theorem symmetricPowerOneIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (symmetricPowerOneIso R).hom.app M =
@@ -216,7 +228,7 @@ def presheafPushforwardSymmetricPowerIso (n : ℕ) :
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [F.IsCocontinuous K J] [HasWeakSheafify K AddCommGrpCat.{u}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
-/-- On sections, `presheafPushforwardSymmetricPowerIso` is the identity. -/
+/-- On sections, {name}`presheafPushforwardSymmetricPowerIso` is the identity. -/
 @[simp]
 theorem presheafPushforwardSymmetricPowerIso_hom_app_app (n : ℕ)
     (M : PresheafOfModules.{u} (ringCatSheaf R).obj) (X : Dᵒᵖ) :
@@ -227,7 +239,7 @@ theorem presheafPushforwardSymmetricPowerIso_hom_app_app (n : ℕ)
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [F.IsCocontinuous K J] [HasWeakSheafify K AddCommGrpCat.{u}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
-/-- On sections, the inverse of `presheafPushforwardSymmetricPowerIso` is the identity. -/
+/-- On sections, the inverse of {name}`presheafPushforwardSymmetricPowerIso` is the identity. -/
 @[simp]
 theorem presheafPushforwardSymmetricPowerIso_inv_app_app (n : ℕ)
     (M : PresheafOfModules.{u} (ringCatSheaf R).obj) (X : Dᵒᵖ) :
@@ -249,7 +261,7 @@ def pushforwardSymmetricPowerIso (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf
         ((presheafPushforwardSymmetricPowerIso (K := K) F n).app M.val) ≪≫
     (symmetricPowerIso n ((pushforwardModule (J := K) F R).obj M)).symm
 
-/-- The forward map of `pushforwardSymmetricPowerIso` is the sheafification--pushforward
+/-- The forward map of {name}`pushforwardSymmetricPowerIso` is the sheafification--pushforward
 comparison followed by the sheafified sectionwise comparison. -/
 @[simp]
 theorem pushforwardSymmetricPowerIso_hom (n : ℕ)
@@ -264,7 +276,7 @@ theorem pushforwardSymmetricPowerIso_hom (n : ℕ)
         (symmetricPowerIso n ((pushforwardModule (J := K) F R).obj M)).inv :=
   (rfl)
 
-/-- The natural isomorphism whose components are `pushforwardSymmetricPowerIso`. -/
+/-- The natural isomorphism whose components are {name}`pushforwardSymmetricPowerIso`. -/
 private def pushforwardSymmetricPowerNatIso (n : ℕ) :
     symmetricPower R n ⋙ pushforwardModule (J := K) F R ≅
       pushforwardModule (J := K) F R ⋙ symmetricPower (pushforwardCommRing (J := K) F R) n :=
@@ -289,7 +301,7 @@ private theorem pushforwardSymmetricPowerIso_hom_eq (n : ℕ)
     (pushforwardSheafificationNatIso_hom_app F (ringCatSheaf R)
       ((PresheafOfModulesOfCommRing.symmetricPower (R := R.obj) n).obj M.val))).symm
 
-/-- `pushforwardSymmetricPowerIso` is natural in the sheaf of modules. -/
+/-- {name}`pushforwardSymmetricPowerIso` is natural in the sheaf of modules. -/
 @[reassoc]
 theorem pushforwardSymmetricPowerIso_hom_naturality (n : ℕ)
     {M N : SheafOfModules.{u} (ringCatSheaf R)} (φ : M ⟶ N) :
@@ -310,7 +322,7 @@ def overSymmetricPowerIso (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) (X
     ((symmetricPower R n).obj M).over X ≅ (symmetricPower (R.over X) n).obj (M.over X) :=
   pushforwardSymmetricPowerIso (K := J.over X) (Over.forget X) n M
 
-/-- The forward map of `overSymmetricPowerIso` is the slice-site pushforward comparison. -/
+/-- The forward map of {name}`overSymmetricPowerIso` is the slice-site pushforward comparison. -/
 @[simp]
 theorem overSymmetricPowerIso_hom (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) (X : C)
     [(J.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
@@ -320,7 +332,7 @@ theorem overSymmetricPowerIso_hom (n : ℕ) (M : SheafOfModules.{u} (ringCatShea
       (pushforwardSymmetricPowerIso (K := J.over X) (Over.forget X) n M).hom :=
   (rfl)
 
-/-- `overSymmetricPowerIso` is natural in the sheaf of modules. -/
+/-- {name}`overSymmetricPowerIso` is natural in the sheaf of modules. -/
 @[reassoc]
 theorem overSymmetricPowerIso_hom_naturality (n : ℕ)
     {M N : SheafOfModules.{u} (ringCatSheaf R)} (φ : M ⟶ N) (X : C)
@@ -362,16 +374,17 @@ theorem symmetricPower_hom_ext (n : ℕ) (M : _root_.SheafOfModules.{u} (ringCat
 
 variable {n : ℕ} {M B : _root_.SheafOfModules.{u} (ringCatSheaf R)}
 
-/-- The transpose along sheafification of a sectionwise map `ψ : Symⁿ M.val ⟶ B.val` out of the
-presheaf symmetric power of `M`: a morphism `Symⁿ M ⟶ B` of sheaves of modules, as
-`CategoryTheory.sheafifyLift` does for presheaves. -/
+/-- The transpose along sheafification of a sectionwise map $`\psi` from
+{lean}`(PresheafOfModulesOfCommRing.symmetricPower n).obj M.val` to {lean}`B.val`, out of the
+presheaf symmetric power of {lean}`M`: a morphism $`\operatorname{Sym}^n M \longrightarrow B` of
+sheaves of modules, as {name}`CategoryTheory.sheafifyLift` does for presheaves. -/
 def symmetricPowerLift (ψ : (PresheafOfModulesOfCommRing.symmetricPower n).obj M.val ⟶ B.val) :
     (symmetricPower R n).obj M ⟶ B :=
   (symmetricPowerIso n M).hom ≫
     (PresheafOfModules.sheafification (𝟙 (ringCatSheaf R).obj)).map ψ ≫
       (sheafificationIso _ B).hom
 
-/-- The defining equation of `symmetricPowerLift`. -/
+/-- The defining equation of {name}`symmetricPowerLift`. -/
 theorem symmetricPowerLift_def
     (ψ : (PresheafOfModulesOfCommRing.symmetricPower n).obj M.val ⟶ B.val) :
     symmetricPowerLift ψ = (symmetricPowerIso n M).hom ≫
@@ -379,8 +392,10 @@ theorem symmetricPowerLift_def
         (sheafificationIso _ B).hom :=
   (rfl)
 
-/-- A sectionwise map out of `Sym⁰ M.val` restricting to `one` along `R ≅ Sym⁰ M.val` lifts to a
-map out of `Sym⁰ M` restricting to `one` along `R ≅ Sym⁰ M`. -/
+/-- A sectionwise map out of {lean}`(PresheafOfModulesOfCommRing.symmetricPower 0).obj M.val`
+restricting to {lean}`one` along
+$`R \cong \operatorname{Sym}^0` of {lean}`M.val` lifts to a map out of $`\operatorname{Sym}^0 M`
+restricting to {lean}`one` along $`R \cong \operatorname{Sym}^0 M`. -/
 theorem symmetricPowerZeroIso_inv_app_comp_symmetricPowerLift
     {ψ : (PresheafOfModulesOfCommRing.symmetricPower 0).obj M.val ⟶ B.val}
     {one : _root_.SheafOfModules.unit (ringCatSheaf R) ⟶ B}
@@ -394,8 +409,11 @@ theorem symmetricPowerZeroIso_inv_app_comp_symmetricPowerLift
   erw [← Functor.map_comp_assoc, h]
   rw [sheafificationIso_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- A sectionwise map out of `Sym¹ M.val` restricting to `φ.val` along `M.val ≅ Sym¹ M.val`
-lifts to a map out of `Sym¹ M` restricting to `φ` along `M ≅ Sym¹ M`. -/
+/-- A sectionwise map out of {lean}`(PresheafOfModulesOfCommRing.symmetricPower 1).obj M.val`
+restricting to {lean}`φ.val` along
+{lean}`M.val ≅ (PresheafOfModulesOfCommRing.symmetricPower 1).obj M.val`
+lifts to a map out of $`\operatorname{Sym}^1 M` restricting to {lean}`φ` along
+$`M \cong \operatorname{Sym}^1 M`. -/
 theorem symmetricPowerOneIso_inv_app_comp_symmetricPowerLift
     {ψ : (PresheafOfModulesOfCommRing.symmetricPower 1).obj M.val ⟶ B.val} {φ : M ⟶ B}
     (h : (PresheafOfModulesOfCommRing.symmetricPowerOneIso R.obj).inv.app M.val ≫ ψ = φ.val) :

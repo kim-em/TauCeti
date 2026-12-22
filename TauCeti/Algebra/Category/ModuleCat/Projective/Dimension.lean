@@ -16,6 +16,8 @@ import TauCeti.Algebra.Category.ModuleCat.Projective.Basic
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.LinearAlgebra.FreeModule.PID
 
+set_option doc.verso true
+
 /-!
 # Projective dimension bounds for modules
 
@@ -24,27 +26,29 @@ module of finite length. This lets short resolutions of simple modules control h
 Ext groups of arbitrary finite-length modules, without choosing resolutions of their
 successive extensions.
 
-For a finitely generated module over a left Noetherian ring, vanishing of one Ext degree
-against every finitely generated target detects the corresponding projective-dimension bound.
-The proof adapts `ModuleCat.hasProjectiveDimensionLT_of_forall_finite` from
-`Mathlib/RingTheory/Regular/ProjectiveDimension.lean` (Nailin Guan), removing commutativity.
+For a finitely generated module over a left Noetherian ring, vanishing of one Ext degree against
+every finitely generated target detects the corresponding projective-dimension bound. The proof
+adapts
+{name (scope := "Mathlib.RingTheory.Regular.ProjectiveDimension")}`ModuleCat.hasProjectiveDimensionLT_of_forall_finite`
+from {module -checked}`Mathlib.RingTheory.Regular.ProjectiveDimension` (Nailin Guan), removing
+commutativity.
 
 Over a principal ideal ring without zero divisors, every module has projective dimension at most
 one: a submodule of a projective module is free, and hence projective. This supplies the
 hereditary condition in terms of Mathlib's projective-dimension predicate.
 
-For a module of projective dimension at most one, the standard free presentation has
-projective kernel and hence is a projective resolution of length one. More generally, for a
-surjection `f` from a projective module onto `M`, the projective dimension of `M` is at most
-`n + 1` exactly when that of `ker f` is at most `n`, and when `M` is not projective its projective
-dimension is exactly one more than that of `ker f`. Iterating this along a resolution of `M`
-by projective modules, `M` has projective dimension at most `k + 1` exactly when the image of
-`F_{k+1} → F_k` is projective, whichever resolution is chosen.
+For a module of projective dimension at most one, the standard free presentation has projective
+kernel and hence is a projective resolution of length one. More generally, for a surjection $`f`
+from a projective module onto $`M`, the projective dimension of $`M` is at most $`n + 1` exactly
+when that of $`\ker f` is at most $`n`, and when $`M` is not projective its projective dimension is
+exactly one more than that of $`\ker f`. Iterating this along a resolution of $`M` by projective
+modules, $`M` has projective dimension at most $`k + 1` exactly when the image of $`F_{k+1} \to F_k`
+is projective, whichever resolution is chosen.
 
-A quotient of a direct sum of copies of a semisimple module `X` is a direct summand of it, so its
-projective dimension is at most that of `X`. In particular, if `I` is a two-sided ideal with
-`R ⧸ I` a semisimple ring, every module annihilated by `I` has projective dimension at most that
-of `R ⧸ I`.
+A quotient of a direct sum of copies of a semisimple module $`X` is a direct summand of it, so its
+projective dimension is at most that of $`X`. In particular, if $`I` is a two-sided ideal with
+$`R / I` a semisimple ring, every module annihilated by $`I` has projective dimension at most that
+of $`R / I`.
 -/
 
 public section
@@ -70,10 +74,12 @@ theorem _root_.ModuleCat.hasProjectiveDimensionLT_of_isFiniteLength
   let _ := hM.hasProjectiveDimensionLT_zero
   exact hasProjectiveDimensionLT_of_ge M 0 n (Nat.zero_le n)
 
-/-- Over a left Noetherian ring, vanishing of `Extⁿ(M,L)` for every finite target `L`
-detects projective dimension `< n` of a finite source `M`. No commutativity is required.
+/-- Over a left Noetherian ring, vanishing of $`\operatorname{Ext}^n(M,L)` for every finite target
+$`L` detects projective dimension $`< n` of a finite source {lean}`M`. No commutativity is required.
 
-This generalizes Mathlib's `ModuleCat.hasProjectiveDimensionLT_of_forall_finite`. -/
+This generalizes Mathlib's
+{name (scope := "Mathlib.RingTheory.Regular.ProjectiveDimension")}`ModuleCat.hasProjectiveDimensionLT_of_forall_finite`.
+-/
 theorem _root_.ModuleCat.hasProjectiveDimensionLT_of_subsingleton_ext_finite
     [Small.{v} R] [IsNoetherianRing R] (M : ModuleCat.{v} R) [Module.Finite R M] (n : ℕ)
     (h : ∀ L : ModuleCat.{v} R, Module.Finite R L → Subsingleton (Abelian.Ext M L n)) :
@@ -117,9 +123,9 @@ theorem projective_projectiveShortComplex_X₁ [Small.{v} R] {M : ModuleCat.{v} 
   have h₁ := (M.shortExact_projectiveShortComplex.hasProjectiveDimensionLT_X₃_iff 0 h₂).mp hM
   exact projective_iff_hasProjectiveDimensionLT_one.mpr h₁
 
-/-- **Dimension shifting along a projective presentation.** For a surjection `f : P → M` from a
-projective module, `M` has projective dimension at most `n + 1` exactly when `ker f` has
-projective dimension at most `n`. -/
+/-- *Dimension shifting along a projective presentation.* For a surjection $`f : P \to M` from a
+projective module, {lean}`M` has projective dimension at most $`n + 1` exactly when $`\ker f` has
+projective dimension at most {lean}`n`. -/
 theorem _root_.LinearMap.hasProjectiveDimensionLE_succ_iff_ker {P M : Type v}
     [AddCommGroup P] [Module R P] [Module.Projective R P] [AddCommGroup M] [Module R M]
     {f : P →ₗ[R] M} (hf : Function.Surjective f) (n : ℕ) :
@@ -128,8 +134,8 @@ theorem _root_.LinearMap.hasProjectiveDimensionLE_succ_iff_ker {P M : Type v}
   (LinearMap.shortExact_shortComplexKer hf).hasProjectiveDimensionLT_X₃_iff n
     (inferInstanceAs (Projective (ModuleCat.of R P)))
 
-/-- For a surjection `f` from a projective module onto a module `M` that is not projective, the
-projective dimension of `M` is one more than that of `ker f`. -/
+/-- For a surjection {lean}`f` from a projective module onto a module {lean}`M` that is not
+projective, the projective dimension of {lean}`M` is one more than that of $`\ker f`. -/
 theorem _root_.LinearMap.projectiveDimension_ker_add_one {P M : Type v}
     [AddCommGroup P] [Module R P] [Module.Projective R P] [AddCommGroup M] [Module R M]
     {f : P →ₗ[R] M} (hf : Function.Surjective f) (hM : ¬ Module.Projective R M) :
@@ -139,10 +145,10 @@ theorem _root_.LinearMap.projectiveDimension_ker_add_one {P M : Type v}
     (inferInstanceAs (Projective (ModuleCat.of R P))) fun hMp ↦
       hM (have := hMp; f.moduleProjective_of_projective_of_surjective hf)).symm
 
-/-- **Projective dimension along a projective resolution.** Along a resolution
-`⋯ → F₁ → F₀ → M → 0` of `M` by projective modules, exact everywhere, the image of
-`d k : F_{k+1} → F_k` is projective exactly when `M` has projective dimension at most `k + 1`. In
-particular this projectivity does not depend on the resolution. -/
+/-- *Projective dimension along a projective resolution.* Along a resolution
+$`\cdots \to F_1 \to F_0 \to M \to 0` of {lean}`M` by projective modules, exact everywhere, the
+image of $`d k : F_{k+1} \to F_k` is projective exactly when {lean}`M` has projective dimension at
+most $`k + 1`. In particular this projectivity does not depend on the resolution. -/
 theorem projective_range_iff_hasProjectiveDimensionLE (k : ℕ) {F : ℕ → Type v}
     [∀ i, AddCommGroup (F i)] [∀ i, Module R (F i)] [∀ i, Module.Projective R (F i)]
     {M : Type v} [AddCommGroup M] [Module R M] {d : ∀ i, F (i + 1) →ₗ[R] F i}
@@ -169,9 +175,10 @@ theorem projective_range_iff_hasProjectiveDimensionLE (k : ℕ) {F : ℕ → Typ
       (fun x ↦ Subtype.ext_iff.trans (hd 0 x)) (fun i ↦ hd (i + 1)),
       ε'.hasProjectiveDimensionLE_succ_iff_ker hε']
 
-/-- A quotient of a direct sum of copies of a semisimple module `X` has projective dimension at
-most that of `X`: the quotient map splits, so the quotient is a direct summand of the direct sum,
-and a direct sum of modules of projective dimension `< n` has projective dimension `< n`. -/
+/-- A quotient of a direct sum of copies of a semisimple module {lean}`X` has projective dimension
+at most that of {lean}`X`: the quotient map splits, so the quotient is a direct summand of the
+direct sum, and a direct sum of modules of projective dimension $`< n` has projective dimension
+$`< n`. -/
 theorem _root_.LinearMap.hasProjectiveDimensionLT_of_surjective [Small.{v} R]
     {X M : ModuleCat.{v} R} [IsSemisimpleModule R X] {ι : Type v} (f : (ι →₀ X) →ₗ[R] M)
     (hf : Function.Surjective f) (n : ℕ) [HasProjectiveDimensionLT X n] :
@@ -186,10 +193,10 @@ theorem _root_.LinearMap.hasProjectiveDimensionLT_of_surjective [Small.{v} R]
     (ModuleCat.ofHom (e.toLinearMap ∘ₗ s)) (ModuleCat.ofHom (f ∘ₗ e.symm.toLinearMap))
     (by ext x; simpa using LinearMap.congr_fun hs x)).hasProjectiveDimensionLT n
 
-/-- **Modules annihilated by an ideal with semisimple quotient.** If `I` is a two-sided ideal with
-`R ⧸ I` a semisimple ring, then every module annihilated by `I` has projective dimension `< n` as
-soon as `R ⧸ I` does: it is a quotient, hence a direct summand, of a direct sum of copies of the
-semisimple module `R ⧸ I`. -/
+/-- *Modules annihilated by an ideal with semisimple quotient.* If {lean}`I` is a two-sided ideal
+with $`R / I` a semisimple ring, then every module annihilated by {lean}`I` has projective dimension
+$`< n` as soon as $`R / I` does: it is a quotient, hence a direct summand, of a direct sum of copies
+of the semisimple module $`R / I`. -/
 theorem _root_.Module.IsTorsionBySet.hasProjectiveDimensionLT [Small.{v} R] {I : Ideal R}
     [I.IsTwoSided] [IsSemisimpleRing (R ⧸ I)] {M : ModuleCat.{v} R}
     (hM : Module.IsTorsionBySet R M I) (n : ℕ)

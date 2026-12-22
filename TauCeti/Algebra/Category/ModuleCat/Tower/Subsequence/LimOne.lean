@@ -8,42 +8,53 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Exact
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Subsequence
 public import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first derived limit of a cofinal subsequence
 
-Let `φ : ℕ →o ℕ` be cofinal, that is, every `n` is at most some `φ m`. Sampling a tower `A` along
-`φ` gives the tower `n ↦ A_{φ n}` with the composite transition maps; this covers subsequences,
-deleting finitely many initial terms, and repeating terms. By `ModuleTower.limSubsequenceEquiv`
-sampling does not change `lim`; this file shows that it does not change `lim¹` either.
+Let $`\varphi : \mathbb{N} \to o \mathbb{N}` be cofinal, that is, every $`n` is at most some
+$`\varphi m`. Sampling a tower $`A` along $`\varphi` gives the tower $`n \mapsto A_{\varphi n}` with
+the composite transition maps; this covers subsequences, deleting finitely many initial terms, and
+repeating terms. By
+{name (full := TauCeti.ModuleTower.limSubsequenceEquiv)}`ModuleTower.limSubsequenceEquiv` sampling
+does not change $`\lim`; this file shows that it does not change $`\lim^1` either.
 
-On products, restriction `x ↦ (x_{φ n})ₙ` does not commute with the shift maps
-`δ(x)ₙ = xₙ - tₙ(xₙ₊₁)`, where `tₙ` is the transition map. Instead `δ' ∘ res = Σ ∘ δ`, where `Σ`
-sums the images in `A_{φ n}` of the coordinates `φ n ≤ k < φ (n + 1)`. The pair `(res, Σ)` is a
-map between the two-term complexes `δ` and `δ'` whose kernels and cokernels are `lim` and `lim¹`,
-and it induces the `lim¹` comparison. The key step is that a family `x` whose sum `Σ x` is a
-shift `δ' w` is itself a shift `δ z` with `res z = w`: the element `z_k` is the image of `w_n`
-plus the images of the `x_j` with `k ≤ j < φ n`, which is independent of the choice of `n` with
-`k ≤ φ n`. No surjectivity or Mittag-Leffler hypothesis is needed. The comparison is natural in
-morphisms of towers and, together with `ModuleTower.limSubsequenceEquiv`, compatible with the
-connecting map of the six-term sequence of a levelwise short exact sequence of towers.
-Consequently, a tower whose transitions are surjective from some index on has vanishing `lim¹`.
+On products, restriction $`x \mapsto (x_{\varphi n})_n` does not commute with the shift maps
+$`\delta(x)_n = x_n - t_n(x_{n+1})`, where $`t_n` is the transition map. Instead
+$`\delta' \circ \operatorname{res} = \Sigma \circ \delta`, where $`\Sigma` sums the images in
+$`A_{\varphi n}` of the coordinates $`\varphi n \le k < \varphi (n + 1)`. The pair
+$`(\operatorname{res}, \Sigma)` is a map between the two-term complexes $`\delta` and $`\delta'`
+whose kernels and cokernels are $`\lim` and $`\lim^1`, and it induces the $`\lim^1` comparison. The
+key step is that a family $`x` whose sum $`\Sigma x` is a shift $`\delta' w` is itself a shift
+$`\delta z` with $`\operatorname{res}(z) = w`: the element $`z_k` is the image of $`w_n` plus the
+images of the $`x_j` with $`k \le j < \varphi n`, which is independent of the choice of $`n` with
+$`k \le \varphi n`. No surjectivity or Mittag-Leffler hypothesis is needed. The comparison is
+natural in morphisms of towers and, together with
+{name (full := TauCeti.ModuleTower.limSubsequenceEquiv)}`ModuleTower.limSubsequenceEquiv`,
+compatible with the connecting map of the six-term sequence of a levelwise short exact sequence of
+towers. Consequently, a tower whose transitions are surjective from some index on has vanishing
+$`\lim^1`.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.subsequenceSum`: the map of products, intertwining the shift maps with
-  `TauCeti.ModuleTower.subsequenceRestriction` (`TauCeti.ModuleTower.subsequenceSum_comp_shift`).
-* `TauCeti.ModuleTower.limOneSubsequenceEquiv`: `lim¹ A ≃ lim¹ (A ∘ φ)`, induced by
-  `subsequenceSum`.
-* `TauCeti.ModuleTower.limOneSubsequenceEquiv_comp_connecting`: compatibility with the
-  connecting map `lim C → lim¹ A`.
-* `TauCeti.ModuleTower.subsingleton_limOne_of_surjective_of_le`: towers with eventually
-  surjective transitions have vanishing `lim¹`.
+* {forward}`TauCeti.ModuleTower.subsequenceSum`: the map of products, intertwining the shift maps
+  with {name}`TauCeti.ModuleTower.subsequenceRestriction`
+  ({forward}`TauCeti.ModuleTower.subsequenceSum_comp_shift`).
+* {forward}`TauCeti.ModuleTower.limOneSubsequenceEquiv`:
+  $`\lim^1 A \simeq \lim^1 (A \circ \varphi)`, induced by
+  {forward (full := TauCeti.ModuleTower.subsequenceSum)}`subsequenceSum`.
+* {forward}`TauCeti.ModuleTower.limOneSubsequenceEquiv_comp_connecting`: compatibility with the
+  connecting map $`\lim C \to \lim^1 A`.
+* {forward}`TauCeti.ModuleTower.subsingleton_limOne_of_surjective_of_le`: towers with eventually
+  surjective transitions have vanishing $`\lim^1`.
 
 ## References
 
 * [Stacks: More on Algebra, Lemma 15.88.1, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 -/
 
 public section
@@ -62,9 +73,9 @@ section Subsequence
 
 variable (F : ModuleTower.{v} R) (φ : ℕ →o ℕ)
 
-/-- The map of products sending `x` to the family whose `n`-th term is the sum of the images in
-`A_{φ n}` of the coordinates `x_k`, `φ n ≤ k < φ (n + 1)`. It intertwines the shift maps with
-`subsequenceRestriction` (`subsequenceSum_comp_shift`). -/
+/-- The map of products sending $`x` to the family whose $`n`-th term is the sum of the images in
+$`A_{\varphi n}` of the coordinates $`x_k`, $`\varphi n \le k < \varphi (n + 1)`. It intertwines the
+shift maps with {name}`subsequenceRestriction` ({forward}`subsequenceSum_comp_shift`). -/
 def subsequenceSum : F.Product →ₗ[R] (F.subsequence φ).Product :=
   LinearMap.pi fun n ↦ ∑ i ∈ Finset.range (φ (n + 1) - φ n),
     F.transitionOfLE (Nat.le_add_right (φ n) i) ∘ₗ LinearMap.proj (φ n + i)
@@ -76,7 +87,7 @@ theorem subsequenceSum_apply (x : F.Product) (n : ℕ) :
   simp only [subsequenceSum, LinearMap.pi_apply, LinearMap.sum_apply, LinearMap.comp_apply,
     LinearMap.proj_apply]
 
-/-- The image in `A_k` of the `j`-th coordinate of a family, or zero if `j < k`. -/
+/-- The image in $`A_k` of the {lean}`j`-th coordinate of a family, or zero if $`j < k`. -/
 private def pull (k j : ℕ) : F.Product →ₗ[R] F.obj (op k) :=
   if h : k ≤ j then F.transitionOfLE h ∘ₗ LinearMap.proj j else 0
 
@@ -104,8 +115,8 @@ private theorem subsequenceSum_apply_eq_sum_pull (x : F.Product) (n : ℕ) :
   rw [subsequenceSum_apply, Finset.sum_Ico_eq_sum_range]
   exact Finset.sum_congr rfl fun i _ ↦ (F.pull_of_le (Nat.le_add_right _ i) x).symm
 
-/-- Summing over the coordinates `φ n ≤ k < φ (n + 1)` intertwines the shift maps with
-restriction: `Σ ∘ δ = δ' ∘ res`. -/
+/-- Summing over the coordinates $`\varphi n \le k < \varphi (n + 1)` intertwines the shift maps
+with restriction: $`\Sigma \circ \delta = \delta' \circ \operatorname{res}`. -/
 theorem subsequenceSum_comp_shift :
     F.subsequenceSum φ ∘ₗ F.shift = (F.subsequence φ).shift ∘ₗ F.subsequenceRestriction φ := by
   ext x n
@@ -123,8 +134,10 @@ theorem subsequenceSum_shift (x : F.Product) :
     F.subsequenceSum φ (F.shift x) = (F.subsequence φ).shift (F.subsequenceRestriction φ x) :=
   LinearMap.congr_fun (F.subsequenceSum_comp_shift φ) x
 
-/-- Given `x` and `w` with `Σ x = δ' w`, the image of `w_n` in `A_k` plus the images of the `x_j`
-with `k ≤ j < φ n`. By `lift_eq` it does not depend on `n`. -/
+/-- Given {lean}`x` and {lean}`w` with $`\Sigma x = \delta' w`, the image of $`w_n` in $`A_k` plus
+the images of the $`x_j` with $`k \le j < \varphi n`. By {forward}`TauCeti.ModuleTower.lift_eq` it
+does not depend on {lean}`n`.
+-/
 private def lift (x : F.Product) (w : (F.subsequence φ).Product) (k n : ℕ) (h : k ≤ φ n) :
     F.obj (op k) :=
   F.transitionOfLE h (w n) + ∑ j ∈ Finset.Ico k (φ n), F.pull k j x
@@ -157,7 +170,7 @@ private theorem lift_eq {x : F.Product} {w : (F.subsequence φ).Product}
     | succ m hnm ih => rw [lift_succ hw (h.trans (φ.monotone hnm)), ih]
   rw [← key (le_max_left n m) h, ← key (le_max_right n m) h']
 
-/-- If `Σ x = δ' w`, then `x = δ z` for a family `z` restricting to `w`. -/
+/-- If $`\Sigma x = \delta' w`, then $`x = \delta z` for a family $`z` restricting to {lean}`w`. -/
 private theorem exists_shift_eq_and_subsequenceRestriction_eq (hφ : ∀ n, ∃ m, n ≤ φ m)
     {x : F.Product} {w : (F.subsequence φ).Product}
     (hw : F.subsequenceSum φ x = (F.subsequence φ).shift w) :
@@ -176,7 +189,7 @@ private theorem exists_shift_eq_and_subsequenceRestriction_eq (hφ : ∀ n, ∃ 
 
 variable (F φ)
 
-/-- The image in `A_k` of the `m`-th term of a sampled family, or zero if `φ m < k`. -/
+/-- The image in $`A_k` of the {lean}`m`-th term of a sampled family, or zero if {lean}`φ m < k`. -/
 private def pullSubsequence (k m : ℕ) : (F.subsequence φ).Product →ₗ[R] F.obj (op k) :=
   if h : k ≤ φ m then F.transitionOfLE h ∘ₗ LinearMap.proj m else 0
 
@@ -189,9 +202,9 @@ private theorem transitionOfLE_pullSubsequence {k k' m : ℕ} (h : k ≤ k') (h'
     F.transitionOfLE h (F.pullSubsequence φ k' m y) = F.pullSubsequence φ k m y := by
   simp [pullSubsequence_of_le F φ h', pullSubsequence_of_le F φ (h.trans h')]
 
-/-- Every family of the sampled tower is `Σ x` up to a shift. Put the sum of the images of
-the `y_m` with `φ m = k` in coordinate `k`; the defect is the shift of the family of partial
-sums over the earlier indices `m < n` with `φ m = φ n`. -/
+/-- Every family of the sampled tower is $`\Sigma x` up to a shift. Put the sum of the images of the
+$`y_m` with $`\varphi m = k` in coordinate $`k`; the defect is the shift of the family of partial
+sums over the earlier indices $`m < n` with $`\varphi m = \varphi n`. -/
 private theorem exists_subsequenceSum_eq_add_shift (hφ : ∀ n, ∃ m, n ≤ φ m)
     (y : (F.subsequence φ).Product) :
     ∃ x w, F.subsequenceSum φ x = y + (F.subsequence φ).shift w := by
@@ -249,7 +262,7 @@ private theorem exists_subsequenceSum_eq_add_shift (hφ : ∀ n, ∃ m, n ≤ φ
     have key (a b : F.obj (op (φ n))) : (0 : F.obj (op (φ n))) = a + (b - (b + a)) := by abel
     exact key _ _
 
-/-- The map `lim¹ A → lim¹ (A ∘ φ)` induced by `subsequenceSum`. -/
+/-- The map $`\lim^1 A \to \lim^1 (A \circ \varphi)` induced by {name}`subsequenceSum`. -/
 private def limOneSubsequenceMap : F.limOne →ₗ[R] (F.subsequence φ).limOne :=
   (LinearMap.range F.shift).mapQ (LinearMap.range (F.subsequence φ).shift)
     (F.subsequenceSum φ) <| by
@@ -275,7 +288,7 @@ private theorem limOneSubsequenceMap_bijective (hφ : ∀ n, ∃ m, n ≤ φ m) 
     rw [limOneSubsequenceMap_mk, hxw, Submodule.Quotient.mk_add,
       (Submodule.Quotient.mk_eq_zero _).2 (LinearMap.mem_range_self _ w), add_zero]
 
-/-- **Cofinal subsequences preserve `lim¹`.** The map is induced by `subsequenceSum`;
+/-- *Cofinal subsequences preserve $`\lim^1`.* The map is induced by {name}`subsequenceSum`;
 no condition on the transition maps is needed. -/
 def limOneSubsequenceEquiv (hφ : ∀ n, ∃ m, n ≤ φ m) : F.limOne ≃ₗ[R] (F.subsequence φ).limOne :=
   LinearEquiv.ofBijective (F.limOneSubsequenceMap φ) (F.limOneSubsequenceMap_bijective φ hφ)
@@ -299,7 +312,7 @@ section Naturality
 
 variable {F G H : ModuleTower.{v} R} (φ : ℕ →o ℕ) (hφ : ∀ n, ∃ m, n ≤ φ m)
 
-/-- `subsequenceSum` commutes with the product map of a morphism of towers. -/
+/-- {name}`subsequenceSum` commutes with the product map of a morphism of towers. -/
 theorem subsequenceSum_natural_apply (f : F ⟶ G) (x : F.Product) :
     G.subsequenceSum φ (productMap f x) =
       productMap (Functor.whiskerLeft φ.monotone.functor.op f) (F.subsequenceSum φ x) := by
@@ -307,7 +320,7 @@ theorem subsequenceSum_natural_apply (f : F ⟶ G) (x : F.Product) :
   simp only [subsequenceSum_apply, productMap_apply, map_sum]
   exact Finset.sum_congr rfl fun i _ ↦ (LinearMap.congr_fun (app_comp_transitionOfLE f _) _).symm
 
-/-- The comparison `limOneSubsequenceEquiv` is natural in morphisms of towers. -/
+/-- The comparison {name}`limOneSubsequenceEquiv` is natural in morphisms of towers. -/
 theorem limOneSubsequenceEquiv_naturality (f : F ⟶ G) :
     (G.limOneSubsequenceEquiv φ hφ).toLinearMap ∘ₗ limOneMap f =
       limOneMap (Functor.whiskerLeft φ.monotone.functor.op f) ∘ₗ
@@ -321,10 +334,10 @@ variable {f : F ⟶ G} {g : G ⟶ H}
   (hfg : ∀ n, Function.Exact (f.app (op n)).hom (g.app (op n)).hom)
   (hg : ∀ n, Function.Surjective (g.app (op n)).hom)
 
-/-- **Cofinal restriction commutes with the connecting map.** For a levelwise short exact
-sequence of towers `0 → A → B → C → 0`, the comparisons `lim C ≃ lim (C ∘ φ)`
-(`limSubsequenceEquiv`) and `lim¹ A ≃ lim¹ (A ∘ φ)` intertwine the connecting maps of
-`0 → A → B → C → 0` and of its restriction along `φ`. -/
+/-- *Cofinal restriction commutes with the connecting map.* For a levelwise short exact sequence of
+towers $`0 \to A \to B \to C \to 0`, the comparisons $`\lim C \simeq \lim (C \circ \varphi)`
+({name}`limSubsequenceEquiv`) and $`\lim^1 A \simeq \lim^1 (A \circ \varphi)` intertwine the
+connecting maps of $`0 \to A \to B \to C \to 0` and of its restriction along {lean}`φ`. -/
 theorem limOneSubsequenceEquiv_comp_connecting :
     (F.limOneSubsequenceEquiv φ hφ).toLinearMap ∘ₗ connecting f g hf hfg hg =
       connecting (Functor.whiskerLeft φ.monotone.functor.op f)
@@ -348,8 +361,8 @@ theorem limOneSubsequenceEquiv_comp_connecting :
 
 end Naturality
 
-/-- **Eventually surjective towers have vanishing `lim¹`.** If the transition maps `Aₙ₊₁ → Aₙ`
-are surjective for all `n ≥ k`, then `lim¹ A` vanishes. -/
+/-- *Eventually surjective towers have vanishing $`\lim^1`.* If the transition maps
+$`A_{n+1} \to A_n` are surjective for all $`n \ge k`, then $`\lim^1 A` vanishes. -/
 theorem subsingleton_limOne_of_surjective_of_le (F : ModuleTower.{v} R) (k : ℕ)
     (h : ∀ n, k ≤ n → Function.Surjective (F.transition n)) : Subsingleton F.limOne := by
   let φ : ℕ →o ℕ := ⟨(k + ·), fun _ _ h ↦ Nat.add_le_add_left h k⟩

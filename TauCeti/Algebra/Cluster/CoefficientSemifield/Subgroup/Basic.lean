@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 public import Mathlib.Algebra.Ring.WithZero
 
+set_option doc.verso true
+
 /-!
 # Addition-closed subgroups of units
 
@@ -24,11 +26,11 @@ maps and maps of the realized subsemirings. These constructions let subtraction-
 evaluation take values in an ambient algebra without requiring all its units to be
 closed under addition.
 
-Inversion uses Mathlib's `commGroupWithZeroOfIsUnitOrEqZero`; the comparison
-with zero adjunction uses `WithZero.lift'` and `MulEquiv.ofBijective`.
+Inversion uses Mathlib's {name}`commGroupWithZeroOfIsUnitOrEqZero`; the comparison
+with zero adjunction uses {name}`WithZero.lift'` and {name}`MulEquiv.ofBijective`.
 
 The coefficient-semifield convention is that of Fomin–Zelevinsky,
-*Cluster algebras IV: Coefficients*, Definition 2.1.
+_Cluster algebras IV: Coefficients_, Definition 2.1.
 -/
 
 public section

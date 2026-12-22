@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Stalk
 
 import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identity coherence for pullback of sheaves of modules
@@ -16,14 +19,14 @@ The canonical identification of pullback along the identity with the identity fu
 both the unit and the tensor comparison. Thus the oplax tensor map for identity pullback is
 the map induced by the identity comparison on each tensor factor.
 
-Mathlib's `SheafOfModules.pushforwardId` and `SheafOfModules.pullbackId` are the canonical
-identity comparisons. Identity pushforward respects the lax monoidal structure, and identity
-pullback respects the oplax monoidal structure. The unit and tensor formulas supply the identity
-normalization needed when comparing successive pullbacks of tensor products.
+Mathlib's {name}`SheafOfModules.pushforwardId` and {name}`SheafOfModules.pullbackId` are the
+canonical identity comparisons. Identity pushforward respects the lax monoidal structure, and
+identity pullback respects the oplax monoidal structure. The unit and tensor formulas supply the
+identity normalization needed when comparing successive pullbacks of tensor products.
 
 For sheaves on a topological space, identity pullback has the strong symmetric monoidal
 structure of pullback along the identity map, and its canonical identity comparison is
-monoidal (`TauCeti.SheafOfModules.isMonoidal_pullbackId_hom`).
+monoidal ({forward}`TauCeti.SheafOfModules.isMonoidal_pullbackId_hom`).
 -/
 
 public section

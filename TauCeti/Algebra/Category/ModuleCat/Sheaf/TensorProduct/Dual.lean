@@ -9,41 +9,51 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Biproduct
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite free sheaves of modules are self-dual
 
-Let `R` be a sheaf of commutative rings on a small site. In the symmetric monoidal category of
-sheaves of `R`-modules, the free sheaf `free I` on a finite type `I` is dualizable, with dual
-`free I` itself. Writing `eᵢ = ιFree i` for the basis sections, the evaluation
-`free I ⊗ free I ⟶ R` sends `eᵢ ⊗ eⱼ` to `δᵢⱼ`, and the coevaluation `R ⟶ free I ⊗ free I` sends
-`1` to `∑ i, eᵢ ⊗ eᵢ`.
+Let $`R` be a sheaf of commutative rings on a small site. In the symmetric monoidal category of
+sheaves of $`R`-modules, the free sheaf $`\operatorname{free}(I)` on a finite type $`I` is
+dualizable, with dual $`\operatorname{free}(I)` itself. Writing $`e_i` $`=`
+{name}`SheafOfModules.ιFree` $`i` for the basis sections, the evaluation
+$`\operatorname{free}(I) \otimes \operatorname{free}(I) \longrightarrow R` sends $`e_i \otimes e_j`
+to $`\delta_{ij}`, and the coevaluation
+$`R \longrightarrow \operatorname{free}(I) \otimes \operatorname{free}(I)` sends $`1` to
+$`\sum_i e_i \otimes e_i`.
 
-The pairing is obtained from `TauCeti.ExactPairing.biproduct`: the basic free-sheaf API in
-`TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic` identifies `free I` with the biproduct of `I`
-copies of the unit `R` (`TauCeti.SheafOfModules.biproductIsoFree`), and the unit is canonically
-self-dual.
-Finite free sheaves are the local models of finite locally free sheaves, so this is the local
-input for showing that finite locally free sheaves are dualizable.
+The pairing is obtained from {name}`TauCeti.ExactPairing.biproduct`: the basic free-sheaf API in
+{module}`TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic` identifies $`\operatorname{free}(I)`
+with the biproduct of $`I` copies of the unit $`R`
+({name}`TauCeti.SheafOfModules.biproductIsoFree`), and the unit is canonically self-dual. Finite
+free sheaves are the local models of finite locally free sheaves, so this is the local input for
+showing that finite locally free sheaves are dualizable.
 
 Combining the pairing with the closed structure of sheaves of modules identifies the internal Hom
-out of `free I` with tensoring by `free I`, and in particular the dual sheaf
-`𝓗om(free I, 𝒪)` with `free I` itself. Its basis sections are the dual basis: paired against the
-basis sections of `free I` they give `δᵢⱼ`.
+out of $`\operatorname{free}(I)` with tensoring by $`\operatorname{free}(I)`, and in particular the
+dual sheaf $`\mathcal{H}om(\operatorname{free}(I), \mathcal{O})` with $`\operatorname{free}(I)`
+itself. Its basis sections are the dual basis: paired against the basis sections of
+$`\operatorname{free}(I)` they give $`\delta_{ij}`.
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.exactPairingFree`: the exact pairing between `free I` and itself;
-* `TauCeti.SheafOfModules.ιFree_tensorHom_ιFree_evaluation`,
-  `TauCeti.SheafOfModules.ιFree_tensorHom_ιFree_evaluation_of_ne` and
-  `TauCeti.SheafOfModules.coevaluation_free`: its evaluation and coevaluation on basis sections;
-* `TauCeti.SheafOfModules.ihomFreeIso` and `TauCeti.SheafOfModules.dualFreeIso`: the internal Hom
-  out of `free I`, and the dual sheaf of `free I`;
-* `TauCeti.SheafOfModules.dualFreeι`: the basis sections of the dual sheaf;
-* `TauCeti.SheafOfModules.ιFree_tensorHom_dualFreeι_comp_ev` and its `_of_ne` variant: the
-  dual basis;
-* `SheafOfModules.isIso_evaluation_dual_of_iso_freePUnit`: evaluation against the dual is an
-  isomorphism for a sheaf isomorphic to the standard free rank-one sheaf.
+* {forward}`TauCeti.SheafOfModules.exactPairingFree`: the exact pairing between
+  $`\operatorname{free}(I)` and itself;
+* {forward}`TauCeti.SheafOfModules.ιFree_tensorHom_ιFree_evaluation`,
+  {forward}`TauCeti.SheafOfModules.ιFree_tensorHom_ιFree_evaluation_of_ne` and
+  {forward}`TauCeti.SheafOfModules.coevaluation_free`: its evaluation and coevaluation on basis
+  sections;
+* {forward}`TauCeti.SheafOfModules.ihomFreeIso` and {forward}`TauCeti.SheafOfModules.dualFreeIso`:
+  the internal Hom out of $`\operatorname{free}(I)`, and the dual sheaf of
+  $`\operatorname{free}(I)`;
+* {forward}`TauCeti.SheafOfModules.dualFreeι`: the basis sections of the dual sheaf;
+* {forward}`TauCeti.SheafOfModules.ιFree_tensorHom_dualFreeι_comp_ev` and
+  {forward}`TauCeti.SheafOfModules.ιFree_tensorHom_dualFreeι_comp_ev_of_ne`: the dual basis;
+* {forward}`SheafOfModules.isIso_evaluation_dual_of_iso_freePUnit`: evaluation against the dual is
+  an isomorphism for a sheaf isomorphic to the standard free rank-one sheaf.
 -/
 
 public section
@@ -65,8 +75,9 @@ section Pairing
 
 variable (I : Type u) [Finite I]
 
-/-- The free sheaf of modules on a finite type is self-dual: the evaluation pairs the basis
-sections `ιFree i` and `ιFree j` to `δᵢⱼ`, and the coevaluation is `∑ i, ιFree i ⊗ ιFree i`. -/
+/-- The free sheaf of modules on a finite type is self-dual: the evaluation pairs the basis sections
+{name}`ιFree` $`i` and {name}`ιFree` $`j` to $`\delta_{ij}`, and the coevaluation is
+$`\sum_i \iota\mathrm{Free}(i) \otimes \iota\mathrm{Free}(i)`. -/
 instance exactPairingFree :
     ExactPairing (free (R := ringCatSheaf R) I) (free (R := ringCatSheaf R) I) :=
   have := Fintype.ofFinite I
@@ -74,8 +85,8 @@ instance exactPairingFree :
 
 variable {I}
 
-/-- The evaluation of `free I` is the evaluation of the biproduct of copies of the unit,
-transported along `biproductIsoFree`. -/
+/-- The evaluation of $`\operatorname{free}(I)` is the evaluation of the biproduct of copies of the
+unit, transported along {name}`biproductIsoFree`. -/
 private theorem evaluation_free_eq :
     ε_ (free (R := ringCatSheaf R) I) (free I) =
       ((biproductIsoFree I).inv ⊗ₘ (biproductIsoFree I).inv) ≫
@@ -83,8 +94,8 @@ private theorem evaluation_free_eq :
   rw [tensorHom_def', Category.assoc]
   exact exactPairingCongr_evaluation (biproductIsoFree I).symm (biproductIsoFree I).symm
 
-/-- The coevaluation of `free I` is the coevaluation of the biproduct of copies of the unit,
-transported along `biproductIsoFree`. -/
+/-- The coevaluation of $`\operatorname{free}(I)` is the coevaluation of the biproduct of copies of
+the unit, transported along {name}`biproductIsoFree`. -/
 private theorem coevaluation_free_eq :
     η_ (free (R := ringCatSheaf R) I) (free I) =
       η_ (⨁ fun _ : I ↦ 𝟙_ (SheafOfModules.{u} (ringCatSheaf R))) (⨁ fun _ ↦ 𝟙_ _) ≫
@@ -93,7 +104,7 @@ private theorem coevaluation_free_eq :
   exact exactPairingCongr_coevaluation (biproductIsoFree I).symm (biproductIsoFree I).symm
 
 /-- The evaluation of the free sheaf on a finite type pairs each basis section with itself to
-`1`. -/
+$`1`. -/
 @[reassoc (attr := simp)]
 theorem ιFree_tensorHom_ιFree_evaluation (i : I) :
     (ιFree i ⊗ₘ ιFree i) ≫ ε_ (free (R := ringCatSheaf R) I) (free I) =
@@ -102,7 +113,7 @@ theorem ιFree_tensorHom_ιFree_evaluation (i : I) :
     ιFree_biproductIsoFree_inv (R := R) i,
     ExactPairing.biproduct_ι_tensorHom_biproduct_ι_evaluation, ExactPairing.unit_evaluation]
 
-/-- The evaluation of the free sheaf on a finite type pairs distinct basis sections to `0`. -/
+/-- The evaluation of the free sheaf on a finite type pairs distinct basis sections to $`0`. -/
 @[reassoc (attr := simp)]
 theorem ιFree_tensorHom_ιFree_evaluation_of_ne {i j : I} (h : i ≠ j) :
     (ιFree i ⊗ₘ ιFree j) ≫ ε_ (free (R := ringCatSheaf R) I) (free I) = 0 := by
@@ -130,7 +141,7 @@ def ihomFreeIso (M : SheafOfModules.{u} (ringCatSheaf R)) :
   (ihomIsoTensorLeft (free I) (free I)).app M
 
 /-- The dual of a finite free sheaf of modules, that is, the internal Hom into the structure
-sheaf, is free on the same index type. It is `TauCeti.SheafOfModules.ihomFreeIso` at the
+sheaf, is free on the same index type. It is {name}`TauCeti.SheafOfModules.ihomFreeIso` at the
 structure sheaf, followed by the right unitor. -/
 def dualFreeIso :
     (ihom (free (R := ringCatSheaf R) I)).obj (𝟙_ (SheafOfModules.{u} (ringCatSheaf R))) ≅
@@ -139,23 +150,23 @@ def dualFreeIso :
 
 variable {I}
 
-/-- The `i`-th basis section of the dual of `free I`, obtained by transporting the corresponding
-basis section along `TauCeti.SheafOfModules.dualFreeIso`. -/
+/-- The {lean}`i`-th basis section of the dual of $`\operatorname{free}(I)`, obtained by
+transporting the corresponding basis section along {name}`TauCeti.SheafOfModules.dualFreeIso`. -/
 def dualFreeι (i : I) :
     𝟙_ (SheafOfModules.{u} (ringCatSheaf R)) ⟶
       (ihom (free (R := ringCatSheaf R) I)).obj
         (𝟙_ (SheafOfModules.{u} (ringCatSheaf R))) :=
   ιFree i ≫ (dualFreeIso (R := R) I).inv
 
-/-- Transporting a dual basis section back along `TauCeti.SheafOfModules.dualFreeIso` recovers
+/-- Transporting a dual basis section back along {name}`TauCeti.SheafOfModules.dualFreeIso` recovers
 the corresponding basis section of the free sheaf. -/
 @[reassoc (attr := simp)]
 theorem dualFreeι_comp_dualFreeIso_hom (i : I) :
     dualFreeι (R := R) i ≫ (dualFreeIso (R := R) I).hom = ιFree i := by
   rw [dualFreeι, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- The basis sections of the dual sheaf are the dual basis: the `i`-th one evaluates on the
-`i`-th basis section of `free I` to `1`. -/
+/-- The basis sections of the dual sheaf are the dual basis: the {lean}`i`-th one evaluates on the
+{lean}`i`-th basis section of $`\operatorname{free}(I)` to $`1`. -/
 @[reassoc, simp]
 theorem ιFree_tensorHom_dualFreeι_comp_ev (i : I) :
     ((ιFree i ⊗ₘ dualFreeι (R := R) i) :
@@ -170,8 +181,8 @@ theorem ιFree_tensorHom_dualFreeι_comp_ev (i : I) :
     (tensorHom_ihomUnitIso_inv_comp_ev (D := free I) (Y := free I) (ιFree i) (ιFree i)).trans
       (ιFree_tensorHom_ιFree_evaluation (R := R) i)
 
-/-- The basis sections of the dual sheaf are the dual basis: the `j`-th one evaluates on the
-`i`-th basis section of `free I` to `0` when `i ≠ j`. -/
+/-- The basis sections of the dual sheaf are the dual basis: the {lean}`j`-th one evaluates on the
+{lean}`i`-th basis section of $`\operatorname{free}(I)` to $`0` when $`i \ne j`. -/
 @[reassoc, simp]
 theorem ιFree_tensorHom_dualFreeι_comp_ev_of_ne {i j : I} (h : i ≠ j) :
     ((ιFree i ⊗ₘ dualFreeι (R := R) j) :

@@ -4524,3 +4524,78 @@ TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Biproduct.lean: {} 
 TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Additivity.lean: {'math': 4, 'module': 1, 'forward': 3} tables=0 remaining=0 todo=0 long=0
 TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Descent.lean: {'math': 8, 'module-unchecked': 1, 'forward': 4, 'lean': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
 TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/DualNumbers.lean: {'name': 8, 'math': 38, 'todo': 5, 'forward': 5} tables=0 remaining=2 todo=5 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/FiniteLength.lean: {'module': 1, 'forward': 7, 'name': 6, 'lean': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/ForgetGrading/Basic.lean: {'math': 32, 'todo': 6, 'forward': 8, 'name': 8, 'lean': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/ForgetGrading/ExtZero.lean: {'forward': 2, 'lean': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/ForgetGrading/Pairing.lean: {'math': 30, 'name': 6, 'todo': 3, 'forward': 2, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/GlobalDimension.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/ForgetGrading/Comparison.lean: {'math': 24, 'todo': 13, 'forward': 14, 'name': 13, 'module': 1, 'lean': 5} tables=0 remaining=2 todo=13 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/GradedVectorSpace.lean: {'math': 48, 'todo': 28, 'module': 1, 'forward': 9, 'name': 2, 'lean': 7, 'tactic': 2} tables=0 remaining=14 todo=28 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/LinearResolution.lean: {'math': 9, 'todo': 4, 'name': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Matrix.lean: {'name': 2, 'math': 6, 'forward': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/ModuleResolution.lean: {'forward': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Basic.lean: {'math': 14, 'forward': 26, 'name': 19, 'todo': 11, 'lean': 6} tables=0 remaining=1 todo=11 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Numerical.lean: {'name': 2, 'forward': 10, 'math': 17, 'todo': 1, 'lean': 17} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Poincare/DualNumbers.lean: {'math': 7, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Poincare/Basic.lean: {'math': 31, 'todo': 15, 'forward': 12, 'name': 4, 'lean': 8} tables=0 remaining=1 todo=15 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Poincare/PowerSeries.lean: {'math': 9, 'todo': 2, 'name': 4, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Quotient.lean: {'math': 6, 'module': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Poincare/Euler.lean: {'math': 14, 'name': 9, 'todo': 14, 'module': 1, 'forward': 5} tables=0 remaining=1 todo=14 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Resolution.lean: {'forward': 5, 'math': 7, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Basic.lean: {'math': 44, 'forward': 31, 'todo': 9, 'module-unchecked': 1, 'lean': 18, 'name': 45} tables=0 remaining=2 todo=9 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/UniformBound.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Sesquilinear.lean: {'math': 26, 'name': 5, 'todo': 1, 'forward': 7, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Matrix.lean: {'forward': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/ModuleResolution.lean: {'forward': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Map.lean: {'math': 39, 'todo': 8, 'name': 28, 'forward': 12, 'lean': 28} tables=0 remaining=0 todo=8 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/ProjectiveCover.lean: {'math': 20, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Map.lean: {'todo': 3, 'math': 32, 'name': 21, 'forward': 6, 'lean': 10} tables=0 remaining=0 todo=3 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/UniformBound.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Numerical.lean: {'math': 25, 'forward': 15, 'module-unchecked': 1, 'todo': 1, 'name': 5, 'lean': 20} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Resolution.lean: {'math': 18, 'forward': 8, 'todo': 1, 'lean': 11, 'name': 5} tables=0 remaining=2 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/Fiber.lean: {'math': 7, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/Finite.lean: {'name': 10, 'todo': 7, 'math': 5, 'forward': 6, 'lean': 14} tables=0 remaining=7 todo=7 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/GradedDimension.lean: {'math': 24, 'forward': 13, 'todo': 3, 'name': 1, 'lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/Shift.lean: {'todo': 2, 'math': 9, 'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/Semicharacteristic.lean: {'math': 30, 'todo': 8, 'forward': 8, 'name': 6, 'lean': 20} tables=0 remaining=3 todo=8 long=0
+TauCeti/Algebra/Homology/ExactSequence.lean: {'todo': 2, 'math': 2, 'forward': 6, 'name': 1, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/MorseInequalities.lean: {'math': 82, 'todo': 10, 'name': 1, 'forward': 7, 'lean': 13} tables=0 remaining=2 todo=10 long=0
+TauCeti/Algebra/Homology/Ext/BaerSum.lean: {'name': 8, 'math': 2, 'forward': 6, 'lean': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/Ext/Anticomm.lean: {'math': 13, 'todo': 25, 'forward': 4, 'lean': 12, 'name': 1} tables=0 remaining=16 todo=25 long=0
+TauCeti/Algebra/Homology/Ext/Biproduct.lean: {'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Center.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Shift.lean: {'math': 27, 'todo': 41, 'name': 32, 'forward': 25, 'lean': 4} tables=0 remaining=5 todo=41 long=0
+TauCeti/Algebra/Homology/Ext/AcyclicResolution.lean: {'math': 127, 'todo': 7, 'forward': 28, 'name': 7, 'lean': 18} tables=0 remaining=2 todo=7 long=0
+TauCeti/Algebra/Homology/Ext/Coproduct.lean: {'lean': 1, 'math': 9} tables=0 remaining=1 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Copresentation.lean: {'math': 7, 'todo': 2, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Homology/Ext/Efface.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/DualNumbers.lean: {'math': 104, 'forward': 7, 'todo': 3, 'lean': 16, 'name': 8} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Homology/Ext/Equivalence.lean: {'math': 16, 'todo': 6, 'name': 7, 'forward': 5, 'lean': 7} tables=0 remaining=2 todo=6 long=0
+TauCeti/Algebra/Homology/Ext/FunctorCocycle.lean: {'math': 9, 'todo': 23, 'forward': 9, 'link': 3, 'lean': 17, 'name': 2} tables=0 remaining=10 todo=23 long=0
+TauCeti/Algebra/Homology/Ext/EquivFor.lean: {'math': 32, 'lean': 51, 'name': 5, 'todo': 4, 'forward': 2} tables=0 remaining=6 todo=4 long=0
+TauCeti/Algebra/Homology/Ext/GradedDualNumbers.lean: {'name': 6, 'math': 49, 'todo': 17, 'forward': 8, 'lean': 2} tables=0 remaining=1 todo=17 long=0
+TauCeti/Algebra/Homology/Ext/Line/Integration.lean: {'todo': 8, 'math': 27, 'forward': 27, 'link': 2, 'name': 5, 'lean': 9} tables=0 remaining=4 todo=8 long=0
+TauCeti/Algebra/Homology/Ext/LowDegree.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Map/AcyclicResolution.lean: {'math': 25, 'todo': 2, 'name': 5, 'forward': 3, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Homology/Ext/Line/Retract.lean: {'module': 2, 'todo': 22, 'math': 9, 'forward': 4, 'link': 3, 'name': 11, 'lean': 26} tables=0 remaining=14 todo=22 long=0
+TauCeti/Algebra/Homology/Ext/Map/Adjunction.lean: {'todo': 1, 'math': 5, 'name': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/Ext/Map/Descent.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Map/Injective.lean: {'math': 6, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Map/NatTrans.lean: {'math': 3, 'lean': 4} tables=0 remaining=1 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Map/Surjective.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Opposite.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/FiniteLerayHirsch.lean: {'math': 19, 'todo': 20, 'name': 17, 'forward': 17, 'link': 2, 'lean': 16} tables=0 remaining=12 todo=20 long=0
+TauCeti/Algebra/Homology/Ext/Preorder.lean: {'math': 9, 'todo': 4, 'forward': 2, 'name': 2, 'lean': 2} tables=0 remaining=3 todo=4 long=0
+TauCeti/Algebra/Homology/Ext/Projective/FirstBoundary.lean: {'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/MayerVietoris.lean: {'math': 28, 'todo': 18, 'name': 3, 'forward': 6, 'link': 1, 'lean': 14} tables=0 remaining=9 todo=18 long=0
+TauCeti/Algebra/Homology/Ext/Presentation.lean: {'math': 18, 'forward': 8, 'module': 1, 'todo': 17, 'lean': 16, 'name': 3} tables=0 remaining=2 todo=17 long=0
+TauCeti/Algebra/Homology/Ext/ProjectivePresentation/Map.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/ProjectivePresentation/Basic.lean: {'math': 8, 'forward': 1, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/Realization.lean: {'math': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/PushoutEquiv.lean: {'math': 14, 'todo': 5, 'forward': 1, 'lean': 4, 'name': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/Algebra/Homology/Ext/Retract.lean: {'math': 9, 'forward': 1, 'todo': 1, 'name': 2, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Homology/Ext/RightPresentation.lean: {'math': 7, 'forward': 1, 'todo': 1, 'name': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Homology/Ext/Projective/Resolution.lean: {'name': 24, 'math': 76, 'todo': 4, 'forward': 6, 'lean': 24} tables=0 remaining=9 todo=4 long=0
+TauCeti/Algebra/Homology/Ext/ShiftedCorner.lean: {'math': 4, 'todo': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Homology/Ext/Syzygy.lean: {'math': 23, 'name': 2, 'forward': 2, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Homology/Ext/TodaCancellation.lean: {'math': 24, 'todo': 12, 'lean': 22, 'forward_lean': 1, 'name': 1} tables=0 remaining=8 todo=12 long=0

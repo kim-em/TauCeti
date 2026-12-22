@@ -7,31 +7,35 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of sheaves of modules on underlying presheaves
 
-Let `F : C ⥤ D` be a continuous functor between sites, `R` and `S` sheaves of commutative
-rings on `D` and `C`, and `φ : S ⟶ F_* R` a morphism of the underlying sheaves of rings.
-This file describes the effect of `SheafOfModules.pushforward φ` on the underlying presheaves
-of modules and the associated map of presheaves of commutative rings.
+Let $`F \colon C \to D` be a continuous functor between sites, $`R` and $`S` sheaves of commutative
+rings on $`D` and $`C`, and $`\varphi \colon S \to F_* R` a morphism of the underlying sheaves of
+rings. This file describes the effect of the pushforward along $`\varphi` on the underlying
+presheaves of modules and the associated map of presheaves of commutative rings.
 
-For continuous functors `F ⊣ G`, if the coefficient maps `φ : S ⟶ F_* R` and `ψ : R ⟶ G_* S`
-satisfy the counit identity, the transpose of `ψ` is a section of `φ`. This holds for arbitrary
-sheaves of rings.
+For continuous functors $`F \dashv G`, if the coefficient maps $`\varphi \colon S \to F_* R` and
+$`\psi \colon R \to G_* S` satisfy the counit identity, the transpose of $`\psi` is a section of
+$`\varphi`. This holds for arbitrary sheaves of rings.
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.commRingCatHom` is the morphism of presheaves of commutative rings
-  underlying `φ`, computed on sections by `TauCeti.SheafOfModules.commRingCatHom_app`.
-* `TauCeti.SheafOfModules.presheafPushforward` is the underlying pushforward of module
-  presheaves, described by `TauCeti.SheafOfModules.presheafPushforward_def`.
-* `TauCeti.SheafOfModules.forget_map_pushforward_map` identifies the underlying morphism
+* {forward}`TauCeti.SheafOfModules.commRingCatHom` is the morphism of presheaves of commutative
+  rings underlying $`\varphi`, computed on sections by
+  {forward}`TauCeti.SheafOfModules.commRingCatHom_app`.
+* {forward}`TauCeti.SheafOfModules.presheafPushforward` is the underlying pushforward of module
+  presheaves, described by {forward}`TauCeti.SheafOfModules.presheafPushforward_def`.
+* {forward}`TauCeti.SheafOfModules.forget_map_pushforward_map` identifies the underlying morphism
   of a pushforward with the pushforward of the underlying morphism.
-* `Adjunction.sheafPushforwardContinuous_homEquiv_symm_comp_eq_id_of_counit_compatibility`
-  identifies the transpose of `ψ` as a section of the coefficient map `φ`.
-* `Adjunction.sheafPushforwardContinuous_coefficient_hom_app_surjective_of_counit_compatibility`
-  gives surjectivity of `φ.hom.app U` for each object `U`.
+* {forward (full := CategoryTheory.Adjunction.sheafPushforwardContinuous_homEquiv_symm_comp_eq_id_of_counit_compatibility)}`Adjunction.sheafPushforwardContinuous_homEquiv_symm_comp_eq_id_of_counit_compatibility`
+  identifies the transpose of $`\psi` as a section of the coefficient map $`\varphi`.
+* {forward (full := CategoryTheory.Adjunction.sheafPushforwardContinuous_coefficient_hom_app_surjective_of_counit_compatibility)}`Adjunction.sheafPushforwardContinuous_coefficient_hom_app_surjective_of_counit_compatibility`
+  gives surjectivity of $`\varphi_U` for each object $`U`.
 -/
 
 public section
@@ -54,9 +58,9 @@ variable {D : Type u₂} [Category.{v₂} D] {K : GrothendieckTopology D}
   {F : C ⥤ D} [F.IsContinuous J K] {S : Sheaf J CommRingCat.{u}} {R : Sheaf K CommRingCat.{u}}
   (φ : ringCatSheaf S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj (ringCatSheaf R))
 
-/-- The morphism of presheaves of commutative rings underlying `φ`. Its body is exposed so that
-sectionwise constructions over presheaves of commutative rings, pushed forward along it, are
-pushforwards along `φ.hom`. -/
+/-- The morphism of presheaves of commutative rings underlying {lean}`φ`. Its body is exposed so
+that sectionwise constructions over presheaves of commutative rings, pushed forward along it, are
+pushforwards along {lean}`φ.hom`. -/
 @[expose]
 def commRingCatHom : S.obj ⟶ F.op ⋙ R.obj where
   app U := CommRingCat.ofHom (φ.hom.app U).hom
@@ -64,18 +68,19 @@ def commRingCatHom : S.obj ⟶ F.op ⋙ R.obj where
     ext x
     exact congr($(φ.hom.naturality f).hom x)
 
-/-- On sections over `U`, the morphism of presheaves of commutative rings underlying `φ` is the
-ring map `φ.hom.app U`. -/
+/-- On sections over {lean}`U`, the morphism of presheaves of commutative rings underlying {lean}`φ`
+is the ring map {lean}`φ.hom.app U`. -/
 @[simp]
 lemma commRingCatHom_app (U : Cᵒᵖ) :
     (commRingCatHom φ).app U =
       CommRingCat.ofHom (R := S.obj.obj U) (S := R.obj.obj (F.op.obj U)) (φ.hom.app U).hom :=
   rfl
 
-/-- The pushforward of presheaves of modules underlying `SheafOfModules.pushforward φ`. It is
-Mathlib's `PresheafOfModules.pushforward φ.hom`, with source and target written as presheaves of
-modules over the presheaves of rings `(ringCatSheaf R).obj` and `(ringCatSheaf S).obj`, so that it
-composes with `SheafOfModules.forget` and with sheafification. -/
+/-- The pushforward of presheaves of modules underlying {lean}`SheafOfModules.pushforward φ`. It is
+Mathlib's {lean}`PresheafOfModules.pushforward φ.hom`, with source and target written as presheaves
+of modules over the presheaves of rings {lean}`(ringCatSheaf R).obj` and
+{lean}`(ringCatSheaf S).obj`, so that it composes with {name}`SheafOfModules.forget` and with
+sheafification. -/
 @[expose]
 def presheafPushforward :
     PresheafOfModules.{u} (ringCatSheaf R).obj ⥤ PresheafOfModules.{u} (ringCatSheaf S).obj :=
@@ -119,7 +124,8 @@ variable (H₁ : haveI := Functor.isContinuous_comp G F K J K
 
 include H₁
 
-/-- The counit identity on coefficient maps makes the transpose of `ψ` a section of `φ`. -/
+/-- The counit identity on coefficient maps makes the transpose of {lean}`ψ` a section of {lean}`φ`.
+-/
 theorem sheafPushforwardContinuous_homEquiv_symm_comp_eq_id_of_counit_compatibility :
     ((adj.sheafPushforwardContinuous (E := RingCat.{u}) J K).homEquiv _ _).symm ψ ≫ φ = 𝟙 _ := by
   apply ((adj.sheafPushforwardContinuous (E := RingCat.{u}) J K).homEquiv _ _).injective
@@ -128,7 +134,7 @@ theorem sheafPushforwardContinuous_homEquiv_symm_comp_eq_id_of_counit_compatibil
   -- `pushforwardCompHom ψ φ` is the composite of ψ with the image of φ under G_*.
   exact H₁.symm
 
-/-- The counit identity on coefficient maps makes `φ` surjective on each object. -/
+/-- The counit identity on coefficient maps makes {lean}`φ` surjective on each object. -/
 theorem sheafPushforwardContinuous_coefficient_hom_app_surjective_of_counit_compatibility
     (U : Cᵒᵖ) : Function.Surjective (φ.hom.app U) := by
   have h :=

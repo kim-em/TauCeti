@@ -8,18 +8,20 @@ module
 public import Mathlib.Algebra.CharP.Frobenius
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Frobenius and split nilpotent thickenings
 
-Suppose `f : R →+* S` has a ring section `s` and nilpotent kernel. In positive characteristic
-`p > 1`, every sufficiently high Frobenius iterate on `R` is `s ∘ F_S ∘ f`.
-An explicit version takes a bound on the nilpotence exponent, and the existence version gives
-one bound for all larger iterates. This factorization makes Frobenius base changes of families
-over nilpotent thickenings descend to the quotient base when a section is given.
+Suppose a ring homomorphism $`f` from $`R` to $`S` has a ring section $`s` and nilpotent kernel. In
+positive characteristic $`p > 1`, every sufficiently high Frobenius iterate on $`R` is
+$`s \circ F_S \circ f`. An explicit version takes a bound on the nilpotence exponent, and the
+existence version gives one bound for all larger iterates. This factorization makes Frobenius base
+changes of families over nilpotent thickenings descend to the quotient base when a section is given.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, proof of 5.3.6.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, proof of 5.3.6.
 -/
 
 public section

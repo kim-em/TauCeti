@@ -12,38 +12,44 @@ public import Mathlib.Algebra.Colimit.Ring
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import TauCeti.Algebra.Category.Ring.ULift
 public import TauCeti.Order.Interval.Set.Directed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Directed colimits in `CommRingCat` as direct limits of algebras
+# Directed colimits in {name}`CommRingCat` as direct limits of algebras
 
-Let `F : I ⥤ CommRingCat` be a diagram over a preorder `I`, and `i₀ : I` a stage. On the tail
-`Set.Ici i₀` above `i₀`, each stage `F.obj i` is an `F.obj i₀`-algebra through
-`F.map (homOfLE _)`, and so is `colimit F` through `colimit.ι F i₀`. The maps of `F` between the
-stages of the tail are then `F.obj i₀`-algebra maps forming a directed system, and so are the
-colimit injections from these stages. When `I` is directed, Mathlib's generic direct limit of this
-system is the categorical colimit: the map out of it induced by the colimit injections is an
-`F.obj i₀`-algebra isomorphism onto `colimit F`. Results about direct limits of algebras, such as
-base change along them, thereby apply to colimits of directed diagrams in `CommRingCat`.
+Let $`F`, a functor from $`I` to {name}`CommRingCat`, be a diagram over a preorder $`I`, and
+$`i_0 : I` a stage. On the tail $`\operatorname{Ici}(i_0) = \{ i \mid i_0 \le i \}` above $`i_0`,
+each stage $`F(i)` is an $`F(i_0)`-algebra through the image under $`F` of the morphism
+{name}`CategoryTheory.homOfLE` of $`i_0 \le i`, and so is $`\operatorname{colimit}(F)` through
+{forward_lean (ns := CategoryTheory.Limits)}`colimit.ι F i₀`. The maps of $`F` between the stages
+of the tail are then $`F(i_0)`-algebra maps forming a directed system, and so are the colimit
+injections from these stages. When $`I` is directed, Mathlib's generic direct limit of this system
+is the categorical colimit: the map out of it induced by the colimit injections is an
+$`F(i_0)`-algebra isomorphism onto $`\operatorname{colimit}(F)`. Results about direct limits of
+algebras, such as base change along them, thereby apply to colimits of directed diagrams in
+{name}`CommRingCat`.
 
 The index type may live in a smaller universe than the rings, as in
-`Mathlib/Algebra/Category/Ring/FilteredColimits.lean`.
+{module}`Mathlib.Algebra.Category.Ring.FilteredColimits`.
 
 ## Main declarations
 
-* `TauCeti.Ring.DirectLimit.diagram` packages a concrete directed system as a diagram, and
-  `TauCeti.Ring.DirectLimit.isColimitCocone` identifies its concrete ring colimit with the
+* {forward}`TauCeti.Ring.DirectLimit.diagram` packages a concrete directed system as a diagram, and
+  {forward}`TauCeti.Ring.DirectLimit.isColimitCocone` identifies its concrete ring colimit with the
   categorical colimit of the universe-lifted diagram.
 
-* `CategoryTheory.Functor.tailAlgebra`, `CategoryTheory.Functor.colimitAlgebra`: the
-  `F.obj i₀`-algebra structures on the stages above `i₀` and on `colimit F`.
-* `CategoryTheory.Functor.tailTransition`: the maps of `F` between the stages above `i₀`, as
-  `F.obj i₀`-algebra maps; they form a directed system.
-* `CategoryTheory.Functor.tailToColimit`: the colimit injections from the stages above `i₀`, as
-  `F.obj i₀`-algebra maps.
-* `CategoryTheory.Functor.directLimitTailToColimit`: the induced map from the direct limit of the
-  tail to `colimit F`.
-* `CategoryTheory.Functor.directLimitTailAlgEquivColimit`: for directed `I`, this map is an
-  `F.obj i₀`-algebra isomorphism.
+* {forward}`CategoryTheory.Functor.tailAlgebra`, {forward}`CategoryTheory.Functor.colimitAlgebra`:
+  the $`F(i_0)`-algebra structures on the stages above $`i_0` and on $`\operatorname{colimit}(F)`.
+* {forward}`CategoryTheory.Functor.tailTransition`: the maps of $`F` between the stages above
+  $`i_0`, as $`F(i_0)`-algebra maps; they form a directed system.
+* {forward}`CategoryTheory.Functor.tailToColimit`: the colimit injections from the stages above
+  $`i_0`, as $`F(i_0)`-algebra maps.
+* {forward}`CategoryTheory.Functor.directLimitTailToColimit`: the induced map from the direct limit
+  of the tail to $`\operatorname{colimit}(F)`.
+* {forward}`CategoryTheory.Functor.directLimitTailAlgEquivColimit`: for directed $`I`, this map is
+  an $`F(i_0)`-algebra isomorphism.
 -/
 
 public section
@@ -59,7 +65,7 @@ universe v u
 variable {ι : Type v} [Preorder ι] {G : ι → Type u} [∀ i, CommRing (G i)]
   (f : ∀ i j, i ≤ j → G i →+* G j) [DirectedSystem G (f · · ·)]
 
-/-- A directed system of commutative rings as a diagram in `CommRingCat`. -/
+/-- A directed system of commutative rings as a diagram in {name}`CommRingCat`. -/
 abbrev diagram : ι ⥤ CommRingCat.{u} where
   obj i := CommRingCat.of (G i)
   map {i j} h := CommRingCat.ofHom (f i j h.le)
@@ -68,17 +74,17 @@ abbrev diagram : ι ⥤ CommRingCat.{u} where
     (DirectedSystem.map_map' f g.le h.le _).symm
 
 -- Rewrite before simp reduces the projections of the abbreviation.
-/-- The object of `diagram f` at `i` is the stage ring `G i`. -/
+/-- The object of {lean}`diagram f` at {lean}`i` is the stage ring {lean}`G i`. -/
 @[simp↓]
 theorem diagram_obj (i : ι) : (diagram f).obj i = CommRingCat.of (G i) :=
   (rfl)
 
-/-- The underlying ring homomorphism of a map in `diagram f` is the stage transition. -/
+/-- The underlying ring homomorphism of a map in {lean}`diagram f` is the stage transition. -/
 @[simp↓]
 theorem diagram_map_hom {i j : ι} (h : i ⟶ j) : ((diagram f).map h).hom = f i j h.le :=
   (rfl)
 
-/-- The concrete ring colimit gives a cocone on the universe lift of `diagram f`. -/
+/-- The concrete ring colimit gives a cocone on the universe lift of {lean}`diagram f`. -/
 noncomputable abbrev cocone : Cocone (diagram f ⋙ CommRingCat.uliftFunctor.{v, u}) where
   pt := CommRingCat.of (_root_.Ring.DirectLimit G (f · · ·))
   ι.app i := CommRingCat.ofHom ((of G (f · · ·) i).comp ULift.ringEquiv.toRingHom)
@@ -97,7 +103,7 @@ theorem cocone_ι_app (i : ι) :
     (cocone f).ι.app i = CommRingCat.ofHom ((of G (f · · ·) i).comp ULift.ringEquiv.toRingHom) :=
   (rfl)
 
-/-- The concrete ring colimit is a colimit of the universe lift of `diagram f`. -/
+/-- The concrete ring colimit is a colimit of the universe lift of {lean}`diagram f`. -/
 noncomputable def isColimitCocone : IsColimit (cocone f) :=
   let g (c : Cocone (diagram f ⋙ CommRingCat.uliftFunctor.{v, u})) (i : ι) :
       G i →+* c.pt := (c.ι.app i).hom.comp ULift.ringEquiv.symm.toRingHom
@@ -127,13 +133,14 @@ universe w v u
 
 section Algebra
 
-/-- The colimit of `F` is an `F.obj i₀`-algebra through the colimit injection `colimit.ι F i₀`. -/
+/-- The colimit of {lean}`F` is an {lean}`F.obj i₀`-algebra through the colimit injection
+{lean}`colimit.ι F i₀`. -/
 noncomputable abbrev colimitAlgebra {I : Type v} [Category.{w} I] (F : I ⥤ CommRingCat.{u})
     (i₀ : I) [HasColimit F] : Algebra (F.obj i₀) (colimit F : CommRingCat.{u}) :=
   (colimit.ι F i₀).hom.toAlgebra
 
-/-- A stage `F.obj i` of the tail `Set.Ici i₀` is an `F.obj i₀`-algebra through the map of `F`
-from `i₀` to `i`. -/
+/-- A stage {lean}`F.obj i` of the tail {lean}`Set.Ici i₀` is an {lean}`F.obj i₀`-algebra through
+the map of {lean}`F` from {lean}`i₀` to {lean}`i`. -/
 abbrev tailAlgebra {I : Type v} [Preorder I] (F : I ⥤ CommRingCat.{u}) (i₀ : I) (i : Set.Ici i₀) :
     Algebra (F.obj i₀) (F.obj i) :=
   (F.map (homOfLE i.property)).hom.toAlgebra
@@ -146,8 +153,8 @@ section Tail
 
 variable {I : Type v} [Preorder I] (F : I ⥤ CommRingCat.{u}) (i₀ : I)
 
-/-- The transition maps of the tail of `F` above `i₀`: the maps of `F` between stages in
-`Set.Ici i₀`, as `F.obj i₀`-algebra maps. -/
+/-- The transition maps of the tail of {lean}`F` above {lean}`i₀`: the maps of {lean}`F` between
+stages in {lean}`Set.Ici i₀`, as {lean}`F.obj i₀`-algebra maps. -/
 def tailTransition (i j : Set.Ici i₀) (h : i ≤ j) : F.obj i →ₐ[F.obj i₀] F.obj j :=
   CommRingCat.toAlgHom (A := Under.mk (F.map (homOfLE i.property)))
     (B := Under.mk (F.map (homOfLE j.property))) (Under.homMk (F.map (homOfLE h))
@@ -158,7 +165,7 @@ theorem tailTransition_apply (i j : Set.Ici i₀) (h : i ≤ j) (x : F.obj i) :
     F.tailTransition i₀ i j h x = (F.map (homOfLE h)).hom x :=
   CommRingCat.toAlgHom_apply ..
 
-/-- The maps of `F` between the stages above `i₀` form a directed system. -/
+/-- The maps of {lean}`F` between the stages above {lean}`i₀` form a directed system. -/
 instance instDirectedSystemTailTransition :
     DirectedSystem (fun i : Set.Ici i₀ ↦ F.obj i) (F.tailTransition i₀ · · ·) where
   map_self i x := by simp
@@ -168,8 +175,8 @@ instance instDirectedSystemTailTransition :
 
 variable [HasColimit F]
 
-/-- The colimit injections from the stages of the tail of `F` above `i₀`, as `F.obj i₀`-algebra
-maps. -/
+/-- The colimit injections from the stages of the tail of {lean}`F` above {lean}`i₀`, as
+{lean}`F.obj i₀`-algebra maps. -/
 noncomputable def tailToColimit (i : Set.Ici i₀) : F.obj i →ₐ[F.obj i₀] (colimit F : CommRingCat) :=
   CommRingCat.toAlgHom (A := Under.mk (F.map (homOfLE i.property)))
     (B := Under.mk (colimit.ι F i₀)) (Under.homMk (colimit.ι F i) (colimit.w F _))
@@ -179,7 +186,8 @@ theorem tailToColimit_apply (i : Set.Ici i₀) (x : F.obj i) :
     F.tailToColimit i₀ i x = (colimit.ι F i).hom x :=
   CommRingCat.toAlgHom_apply ..
 
-/-- The colimit injections from the tail of `F` above `i₀` commute with its transitions. -/
+/-- The colimit injections from the tail of {lean}`F` above {lean}`i₀` commute with its transitions.
+-/
 @[simp]
 theorem tailToColimit_comp_tailTransition (i j : Set.Ici i₀) (h : i ≤ j) :
     (F.tailToColimit i₀ j).comp (F.tailTransition i₀ i j h) = F.tailToColimit i₀ i := by
@@ -189,9 +197,9 @@ theorem tailToColimit_comp_tailTransition (i j : Set.Ici i₀) (h : i ≤ j) :
 
 variable [IsDirectedOrder (Set.Ici i₀)]
 
-/-- The `F.obj i₀`-algebra map from the direct limit of the tail of `F` above `i₀` to
-`colimit F` induced by the colimit injections. Only the tail needs to be directed; it is when `I`
-is (`Set.Ici.isDirectedOrder`). -/
+/-- The {lean}`F.obj i₀`-algebra map from the direct limit of the tail of {lean}`F` above {lean}`i₀`
+to {lean}`colimit F` induced by the colimit injections. Only the tail needs to be directed; it is
+when {lean}`I` is ({name}`Set.Ici.isDirectedOrder`). -/
 noncomputable def directLimitTailToColimit :
     DirectLimit (fun i : Set.Ici i₀ ↦ F.obj i) (F.tailTransition i₀) →ₐ[F.obj i₀]
       (colimit F : CommRingCat) :=
@@ -217,7 +225,8 @@ section Colimit
 variable {I : Type v} [Preorder I] [IsDirectedOrder I] (F : I ⥤ CommRingCat.{max v u}) (i₀ : I)
   [HasColimit F]
 
-/-- The map from the direct limit of the tail of `F` above `i₀` to `colimit F` is bijective. -/
+/-- The map from the direct limit of the tail of {lean}`F` above {lean}`i₀` to {lean}`colimit F` is
+bijective. -/
 theorem bijective_directLimitTailToColimit :
     Function.Bijective (F.directLimitTailToColimit i₀) := by
   -- The directed preorder `I` is filtered, and the forgetful functor preserves filtered colimits
@@ -238,8 +247,9 @@ theorem bijective_directLimitTailToColimit :
   · obtain ⟨j, f, y, rfl⟩ := Concrete.exists_hom_ι_eq_of_isColimit F (colimit.isColimit F) r i₀
     exact ⟨⟦⟨⟨j, leOfHom f⟩, y⟩⟧, directLimitTailToColimit_mk ..⟩
 
-/-- The direct limit of the tail of `F` above the stage `i₀` is the colimit of `F`, as an
-`F.obj i₀`-algebra: the map induced by the colimit injections is an isomorphism. -/
+/-- The direct limit of the tail of {lean}`F` above the stage {lean}`i₀` is the colimit of
+{lean}`F`, as an {lean}`F.obj i₀`-algebra: the map induced by the colimit injections is an
+isomorphism. -/
 noncomputable def directLimitTailAlgEquivColimit :
     DirectLimit (fun i : Set.Ici i₀ ↦ F.obj i) (F.tailTransition i₀) ≃ₐ[F.obj i₀]
       (colimit F : CommRingCat) :=

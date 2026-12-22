@@ -12,6 +12,9 @@ public import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive cancellation in characteristic two
@@ -20,31 +23,33 @@ In a possibly nonassociative semiring of characteristic two, each element is its
 inverse. Consequently addition is cancellative, even when the given semiring structure lacks
 additive cancellation. This supplies the cancellation needed by the grid commutation chain-map
 criterion. The same holds in any module over a semiring of characteristic two
-(`TauCeti.add_self_eq_zero_of_charTwo`), which is how terms appearing twice cancel in sign-free
-differentials, so negation is the identity there (`TauCeti.neg_eq_self_of_charTwo`), and there
-`a + b = 0` exactly when `a = b` (`TauCeti.add_eq_zero_iff_eq_of_charTwo`).
-Adding two homotopy relations `a + p = D k + k'` and `p + b = D t + t'` cancels the shared term `p`
-(`TauCeti.add_eq_map_add_add_of_charTwo`).
+({forward}`TauCeti.add_self_eq_zero_of_charTwo`), which is how terms appearing twice cancel in
+sign-free differentials, so negation is the identity there
+({forward}`TauCeti.neg_eq_self_of_charTwo`), and there $`a + b = 0` exactly when $`a = b`
+({forward}`TauCeti.add_eq_zero_iff_eq_of_charTwo`). Adding two homotopy relations
+$`a + p = D(k) + k'` and $`p + b = D(t) + t'` cancels the shared term $`p`
+({forward}`TauCeti.add_eq_map_add_add_of_charTwo`).
 
 Two consequences for quadratic equations follow. In a ring of characteristic two without zero
-divisors, if `a` is a root of `X ^ 2 + t X - s`, then the roots are exactly `a` and `a + t`
-(`TauCeti.sq_add_mul_eq_iff_of_charTwo`). An algebra endomorphism over a ring of
+divisors, if $`a` is a root of $`X^2 + t X - s`, then the roots are exactly $`a` and $`a + t`
+({forward}`TauCeti.sq_add_mul_eq_iff_of_charTwo`). An algebra endomorphism over a ring of
 characteristic two that translates an element by a scalar is an involution on that element
-(`AlgHom.apply_apply_of_apply_eq_add_algebraMap`), as for the translations permuting these roots.
+({forward}`AlgHom.apply_apply_of_apply_eq_add_algebraMap`), as for the translations permuting these
+roots.
 
-Since `1 + 1 = 0`, the exclusive-or of bits is their sum: the indicator of a bit of an exclusive-or
+Since $`1 + 1 = 0`, the exclusive-or of bits is their sum: the indicator of a bit of an exclusive-or
 of natural numbers accumulated over a list is the sum of the indicators of that bit of the terms
-(`TauCeti.ite_testBit_foldl_xor_of_charTwo`). This compares a computation on binary
+({forward}`TauCeti.ite_testBit_foldl_xor_of_charTwo`). This compares a computation on binary
 representations with a sum in any additive monoid with one of characteristic two.
 
-A nontrivial semiring that is an algebra over `ZMod 2` has characteristic two
-(`TauCeti.charP_two_of_algebra_zmod_two`). This is the instance-shaped `p = 2` case of Mathlib's
-`charP_of_injective_algebraMap'`, usable as a local instance for `ZMod 2`-algebras. Without any
-nontriviality, `2 = 0` passes from a commutative semiring to every algebra over it
-(`TauCeti.two_eq_zero_of_algebra`). Conversely, where `2 ≠ 0` the elements `1` and `-1` differ
-(`TauCeti.one_ne_neg_one_of_two_ne_zero`).
-In a ring of characteristic two, every sign `±1 ∈ ℤˣ` is `1`
-(`TauCeti.intCast_intUnits_eq_one`), so signed counts reduce to unsigned ones.
+A nontrivial semiring that is an algebra over {lean}`ZMod 2` has characteristic two
+({forward}`TauCeti.charP_two_of_algebra_zmod_two`). This is the instance-shaped $`p = 2` case of
+Mathlib's {name}`charP_of_injective_algebraMap'`, usable as a local instance for
+{lean}`ZMod 2`-algebras. Without any nontriviality, $`2 = 0` passes from a commutative semiring to
+every algebra over it ({forward}`TauCeti.two_eq_zero_of_algebra`). Conversely, where $`2 \ne 0` the
+elements $`1` and $`-1` differ ({forward}`TauCeti.one_ne_neg_one_of_two_ne_zero`). In a ring of
+characteristic two, every sign $`\pm1 \in \mathbb{Z}^x` is $`1`
+({forward}`TauCeti.intCast_intUnits_eq_one`), so signed counts reduce to unsigned ones.
 
 -/
 
@@ -71,8 +76,8 @@ theorem neg_eq_self_of_charTwo (R : Type*) {M : Type*} [Semiring R] [CharP R 2]
     [AddCommGroup M] [Module R M] (x : M) : -x = x :=
   neg_eq_iff_add_eq_zero.2 (add_self_eq_zero_of_charTwo R x)
 
-/-- In a ring of characteristic two without zero divisors, if `a` is a root of `X ^ 2 + t X - s`,
-then the roots are exactly `a` and `a + t`. -/
+/-- In a ring of characteristic two without zero divisors, if {lean}`a` is a root of
+$`X^2 + t X - s`, then the roots are exactly {lean}`a` and $`a + t`. -/
 theorem sq_add_mul_eq_iff_of_charTwo {S : Type*} [CommRing S] [NoZeroDivisors S]
     [CharP S 2] {t s a b : S} (ha : a ^ 2 + t * a = s) :
     b ^ 2 + t * b = s ↔ b = a ∨ b = a + t := by
@@ -86,15 +91,15 @@ theorem sq_add_mul_eq_iff_of_charTwo {S : Type*} [CommRing S] [NoZeroDivisors S]
     · exact ha
     · linear_combination ha + (a * t + t ^ 2) * h2
 
-/-- In a module over a semiring of characteristic two, `a + b = 0` exactly when `a = b`. -/
+/-- In a module over a semiring of characteristic two, $`a + b = 0` exactly when $`a = b`. -/
 theorem add_eq_zero_iff_eq_of_charTwo (R : Type*) {M : Type*} [Semiring R] [CharP R 2]
     [AddCommMonoid M] [Module R M] {a b : M} : a + b = 0 ↔ a = b := by
   refine ⟨fun h => ?_, fun h => h ▸ add_self_eq_zero_of_charTwo R a⟩
   rw [← add_zero a, ← add_self_eq_zero_of_charTwo R b, ← add_assoc, h, zero_add]
 
 /-- In a module over a semiring of characteristic two, adding the homotopy relations
-`a + p = D k + k'` and `p + b = D t + t'` for an additive map `D` cancels the shared term `p`:
-`a + b = D (k + t) + (k' + t')`. -/
+{lean}`a + p = D k + k'` and {lean}`p + b = D t + t'` for an additive map {lean}`D` cancels the
+shared term {lean}`p`: {lean}`a + b = D (k + t) + (k' + t')`. -/
 theorem add_eq_map_add_add_of_charTwo (R : Type*) {V W F : Type*} [Semiring R] [CharP R 2]
     [Add V] [AddCommMonoid W] [Module R W] [FunLike F V W] [AddHomClass F V W] (D : F)
     {a b p k' t' : W} {k t : V} (h₁ : a + p = D k + k') (h₂ : p + b = D t + t') :
@@ -115,31 +120,32 @@ theorem ite_testBit_foldl_xor_of_charTwo {R α : Type*} [AddMonoidWithOne R] [Ch
     rw [List.foldl_cons, ih, Nat.testBit_xor, List.map_cons, List.sum_cons, ← add_assoc]
     cases a.testBit p <;> cases (f x).testBit p <;> simp [one_add_one_eq_two, CharTwo.two_eq_zero]
 
-/-- A nontrivial semiring that is an algebra over `ZMod 2` has characteristic two, the algebra map
-from the field `ZMod 2` being injective. -/
+/-- A nontrivial semiring that is an algebra over {lean}`ZMod 2` has characteristic two, the algebra
+map from the field {lean}`ZMod 2` being injective. -/
 theorem charP_two_of_algebra_zmod_two (k : Type*) [Semiring k] [Nontrivial k]
     [Algebra (ZMod 2) k] : CharP k 2 :=
   charP_of_injective_algebraMap (algebraMap (ZMod 2) k).injective 2
 
-/-- If `2 = 0` in a commutative semiring `R`, then `2 = 0` in every `R`-algebra. -/
+/-- If $`2 = 0` in a commutative semiring {lean}`R`, then $`2 = 0` in every {lean}`R`-algebra. -/
 theorem two_eq_zero_of_algebra {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     (h2 : (2 : R) = 0) : (2 : A) = 0 := by
   rw [← map_ofNat (algebraMap R A) 2, h2, map_zero]
 
-/-- In an additive group with one where `2 ≠ 0`, the elements `1` and `-1` differ. -/
+/-- In an additive group with one where $`2 \ne 0`, the elements $`1` and $`-1` differ. -/
 theorem one_ne_neg_one_of_two_ne_zero {R : Type*} [AddGroupWithOne R] (h2 : (2 : R) ≠ 0) :
     (1 : R) ≠ -1 :=
   fun h ↦ h2 (by rwa [eq_neg_iff_add_eq_zero, one_add_one_eq_two] at h)
 
-/-- Every sign `±1 ∈ ℤˣ` is `1` in a ring of characteristic two, for instance in `ZMod 2`. -/
+/-- Every sign $`\pm1 \in \mathbb{Z}^x` is $`1` in a ring of characteristic two, for instance in
+{lean}`ZMod 2`. -/
 @[simp]
 theorem intCast_intUnits_eq_one {R : Type*} [Ring R] [CharP R 2] (u : ℤˣ) : ((u : ℤ) : R) = 1 := by
   rcases Int.units_eq_one_or u with rfl | rfl <;> simp [CharTwo.neg_eq]
 
 end TauCeti
 
-/-- Over a ring of characteristic two, an algebra endomorphism translating `x` by a scalar sends
-`x + a` back to `x`, so applying it twice fixes `x`. -/
+/-- Over a ring of characteristic two, an algebra endomorphism translating {lean}`x` by a scalar
+sends $`x + a` back to {lean}`x`, so applying it twice fixes {lean}`x`. -/
 theorem AlgHom.apply_apply_of_apply_eq_add_algebraMap {R A : Type*} [CommSemiring R] [CharP R 2]
     [Semiring A] [Algebra R A] (f : A →ₐ[R] A) {x : A} {a : R} (h : f x = x + algebraMap R A a) :
     f (f x) = x := by

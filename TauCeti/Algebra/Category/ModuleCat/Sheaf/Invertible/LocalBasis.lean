@@ -8,17 +8,21 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.LocalTriviality
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible sheaves from local bases
 
-A sheaf of modules `M` over a sheaf of rings `R` is invertible as soon as it has a *local basis*
-on each member `X i` of a cover: a section `s i` of `M` over `X i` such that, over every object
-`Y` mapping to `X i`, every section of `M` over `Y` is a unique multiple of the restriction of
-`s i` to `Y`. The section `s i` is then a global basis of the restriction `M.over (X i)`, so
-multiplication by it is an isomorphism from the structure sheaf of the slice to `M.over (X i)`
-(`TauCeti.SheafOfModules.isIso_unitHomEquiv_symm`), and these isomorphisms form a rank-one local
-trivialization atlas (`TauCeti.SheafOfModules.LocalTrivializations`).
+A sheaf of modules $`M` over a sheaf of rings $`R` is invertible as soon as it has a _local basis_
+on each member $`X(i)` of a cover: a section $`s(i)` of $`M` over $`X(i)` such that, over every
+object $`Y` mapping to $`X(i)`, every section of $`M` over $`Y` is a unique multiple of the
+restriction of $`s(i)` to $`Y`. The section $`s(i)` is then a global basis of the restriction
+{name}`SheafOfModules.over` of $`M` over $`X(i)`, so multiplication by it is an isomorphism from the
+structure sheaf of the slice to {name}`SheafOfModules.over` of $`M` over $`X(i)`
+({name}`TauCeti.SheafOfModules.isIso_unitHomEquiv_symm`), and these isomorphisms form a rank-one
+local trivialization atlas ({name}`TauCeti.SheafOfModules.LocalTrivializations`).
 
 This is the form in which local frames of a line bundle given by explicit functions, such as the
 frames of an automorphy sheaf in the charts of a modular curve, show that the sheaf they
@@ -26,10 +30,10 @@ trivialize is invertible.
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.LocalTrivializations.ofBijectiveSMul`: the rank-one local trivialization
-  atlas given by local bases.
-* `TauCeti.SheafOfModules.IsInvertible.of_bijective_smul`: a sheaf of modules with local bases on
-  a cover is invertible.
+* {forward}`TauCeti.SheafOfModules.LocalTrivializations.ofBijectiveSMul`: the rank-one local
+  trivialization atlas given by local bases.
+* {forward}`TauCeti.SheafOfModules.IsInvertible.of_bijective_smul`: a sheaf of modules with local
+  bases on a cover is invertible.
 -/
 
 public section
@@ -47,11 +51,13 @@ namespace SheafOfModules
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M : _root_.SheafOfModules.{u} R}
 
-/-- **A local basis trivializes the restriction.** If `s` is a section of `M` over `X` such that,
-over every `f : Y ⟶ X`, multiplying the restriction of `s` along `f` by scalars is a bijection
-`R(Y) → M(Y)`, then multiplication by `s` is an isomorphism from the structure sheaf of the slice
-over `X` to the restriction `M.over X`. This generalizes the construction
-`AlgebraicGeometry.Scheme.IdealSheafData.unitOverIsoOfIdealEqSpan`. -/
+/-- *A local basis trivializes the restriction.* If {lean}`s` is a section of {lean}`M` over
+{lean}`X` such that, over every $`f : Y \longrightarrow X`, multiplying the restriction of {lean}`s`
+along $`f` by scalars is a bijection $`R(Y) \to M(Y)`, then multiplication by {lean}`s` is an
+isomorphism from the structure sheaf of the slice over {lean}`X` to the restriction
+{lean}`M.over X`. This generalizes the construction
+{name (scope := "TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible")}`AlgebraicGeometry.Scheme.IdealSheafData.unitOverIsoOfIdealEqSpan`.
+-/
 def unitOverIsoOfBijectiveSMul {X : C} (s : M.val.obj (op X))
     (hs : ∀ (Y : C) (f : Y ⟶ X),
       Function.Bijective fun r : R.obj.obj (op Y) ↦ r • M.val.map f.op s) :
@@ -81,9 +87,9 @@ theorem unitOverIsoOfBijectiveSMul_hom_val_app {X : C} (s : M.val.obj (op X))
 variable [∀ Y : C, HasWeakSheafify (J.over Y) AddCommGrpCat.{u}]
   [∀ Y : C, (J.over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- The rank-one local trivialization atlas given by local bases `s i` on a cover `X i`: over each
-`X i`, the free sheaf on one generator is identified with the restriction of `M` by
-multiplication by `s i` (`TauCeti.SheafOfModules.unitOverIsoOfBijectiveSMul`). -/
+/-- The rank-one local trivialization atlas given by local bases $`s(i)` on a cover $`X(i)`: over
+each $`X(i)`, the free sheaf on one generator is identified with the restriction of {lean}`M` by
+multiplication by $`s(i)` ({name}`TauCeti.SheafOfModules.unitOverIsoOfBijectiveSMul`). -/
 def LocalTrivializations.ofBijectiveSMul {ι : Type u₁} (X : ι → C) (hX : J.CoversTop X)
     (s : ∀ i, M.val.obj (op (X i)))
     (hs : ∀ i (Y : C) (f : Y ⟶ X i),
@@ -121,9 +127,10 @@ theorem ofBijectiveSMul_iso (i : (ofBijectiveSMul X hX s hs).I) :
 
 end LocalTrivializations
 
-/-- **A sheaf of modules with local bases is invertible.** If a cover `X i` carries sections `s i`
-of `M` such that over every `f : Y ⟶ X i` every section of `M` over `Y` is a unique scalar multiple
-of the restriction of `s i`, then `M` is locally free of rank one. -/
+/-- *A sheaf of modules with local bases is invertible.* If a cover $`X(i)` carries sections $`s(i)`
+of {lean}`M` such that over every $`f : Y \longrightarrow X i` every section of {lean}`M` over $`Y`
+is a unique scalar multiple of the restriction of $`s(i)`, then {lean}`M` is locally free of rank
+one. -/
 theorem IsInvertible.of_bijective_smul {ι : Type u₁} (X : ι → C) (hX : J.CoversTop X)
     (s : ∀ i, M.val.obj (op (X i)))
     (hs : ∀ i (Y : C) (f : Y ⟶ X i),

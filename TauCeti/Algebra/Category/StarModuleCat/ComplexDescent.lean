@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Category.StarModuleCat.Basic
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.Dynamics.FixedPoints.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real descent as an equivalence of categories
@@ -18,13 +21,13 @@ from real modules to complex modules with conjugation. Morphisms on the complex 
 are complex-linear maps commuting with conjugation; the inverse functor takes fixed
 points. No finite-dimensionality or Hermitian pairing is needed.
 
-`TauCeti.complexDescent` has unit `w ↦ 1 ⊗ w` and counit `z ⊗ w ↦ z • w`.
-In particular it preserves the chosen real structure, not merely the underlying real
-dimension. These functorial comparisons allow real field generators and their
+{forward}`TauCeti.complexDescent` has unit $`w \mapsto 1 \otimes w` and counit
+$`z \otimes w \mapsto z \cdot w`. In particular it preserves the chosen real structure, not merely
+the underlying real dimension. These functorial comparisons allow real field generators and their
 complexifications to be transported without choosing a basis.
 
 The counit is the fixed-point equivalence of
-`TauCeti.LinearAlgebra.Complex.Conjugation`; see also Serre, *Linear Representations
+{module}`TauCeti.LinearAlgebra.Complex.Conjugation`; see also Serre, *Linear Representations
 of Finite Groups*, §13.2 for real forms.
 -/
 
@@ -110,7 +113,7 @@ noncomputable def StarModuleCat.complexificationRealPointsIso (V : StarModuleCat
   exact realPointsEquiv_tmul (starLinearEquiv_involutive V) z v
 
 /-- The inverse counit is the inverse of the supplied fixed-point equivalence, so its
-real/imaginary decomposition is given by `TauCeti.realPointsEquiv_symm_apply`. -/
+real/imaginary decomposition is given by {name}`TauCeti.realPointsEquiv_symm_apply`. -/
 @[simp] theorem StarModuleCat.complexificationRealPointsIso_inv_hom
     (V : StarModuleCat.{u} ℂ) :
     V.complexificationRealPointsIso.inv.hom =
@@ -168,8 +171,8 @@ noncomputable def complexificationCounitIso :
 @[simp] theorem StarModuleCat.complexificationCounitIso_inv_app (V : StarModuleCat.{u} ℂ) :
     complexificationCounitIso.inv.app V = V.complexificationRealPointsIso.inv := (rfl)
 
-/-- Real modules are equivalent to complex modules equipped with conjugation.
-The unit is `w ↦ 1 ⊗ w`, and the counit is `z ⊗ w ↦ z • w`. The equivalence
+/-- Real modules are equivalent to complex modules equipped with conjugation. The unit is
+$`w \mapsto 1 \otimes w`, and the counit is $`z \otimes w \mapsto z \cdot w`. The equivalence
 includes naturality and both triangle identities. -/
 -- The dependent unit/counit comparison lemmas below require the functor projections
 -- to compute when their types are checked; the equivalence itself is not an abbreviation.

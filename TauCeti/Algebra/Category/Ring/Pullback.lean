@@ -11,15 +11,19 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
 public import TauCeti.RingTheory.Pullback
 
 import TauCeti.RingTheory.FiberProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks in the category of rings
 
-The fibre product `RingHom.pullback f g` of ring homomorphisms `f : A →+* C` and `g : B →+* C`,
-the subring of pairs of `A × B` that agree in `C`, is the pullback of `f` and `g` in `RingCat`.
-The rings need not be commutative. This compares the explicit fibre product, on which Milnor
-squares are built, with the categorical pullback, so that limit arguments in `RingCat` apply
-to it. Mathlib's `CommRingCat.pullbackConeIsLimit` is the commutative counterpart.
+The fibre product {forward_lean}`RingHom.pullback f g` of ring homomorphisms $`f : A \to C` and
+$`g : B \to C`, the subring of pairs of $`A \times B` that agree in $`C`, is the pullback of $`f`
+and $`g` in {name}`RingCat`. The rings need not be commutative. This compares the explicit fibre
+product, on which Milnor squares are built, with the categorical pullback, so that limit arguments
+in {name}`RingCat` apply to it. Mathlib's {name}`CommRingCat.pullbackConeIsLimit` is the commutative
+counterpart.
 
 For commutative rings, a pullback square
 
@@ -31,30 +35,32 @@ For commutative rings, a pullback square
   A' ──q──▶  C
 ```
 
-with `p` surjective is also a pushout square: the natural map `B ⊗_A A' → C` is an
+with $`p` surjective is also a pushout square: the natural map $`B \otimes_A A' \to C` is an
 isomorphism. Such squares are Ferrand's affine pinchings and the Milnor squares of algebraic
-K-theory. For the fibre product `RingHom.pullback p q` itself this is `RingHom.isPushout_pullback`
-in `TauCeti.RingTheory.FiberProduct.Basic`; here it is transported along the isomorphism of
-pullback squares to an arbitrary pullback square, such as a conductor square.
+K-theory. For the fibre product {name}`RingHom.pullback` of $`p` and $`q` itself this is
+{name}`RingHom.isPushout_pullback` in {module}`TauCeti.RingTheory.FiberProduct.Basic`; here it is
+transported along the isomorphism of pullback squares to an arbitrary pullback square, such as a
+conductor square.
 
 ## Main definitions
 
-* `RingCat.pullbackCone f g`: the pullback cone on `RingHom.pullback f.hom g.hom`, with the two
+* {forward_lean}`RingCat.pullbackCone f g`: the pullback cone on {name}`RingHom.pullback` of the
+  underlying ring homomorphisms ({name}`RingCat.Hom.hom`) of $`f` and $`g`, with the two
   projections.
-* `RingCat.pullbackConeIsLimit f g`: this cone is a limit cone.
+* {forward_lean}`RingCat.pullbackConeIsLimit f g`: this cone is a limit cone.
 
 ## Main results
 
-* `RingHom.isPullback_pullback`: the fibre product `B ×_C A'` with its projections is a pullback
-  square in `CommRingCat`.
-* `CommRingCat.isPushout_of_isPullback_of_surjective`: a pullback square of commutative rings with a
-  surjective leg is a pushout square.
+* {forward}`RingHom.isPullback_pullback`: the fibre product $`B \times_C A'` with its projections is
+  a pullback square in {name}`CommRingCat`.
+* {forward}`CommRingCat.isPushout_of_isPullback_of_surjective`: a pullback square of commutative
+  rings with a surjective leg is a pushout square.
 
 ## References
 
-* D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France 131 (2003),
+* D. Ferrand, _Conducteur, descente et pincement_, Bull. Soc. Math. France 131 (2003),
   553–585, §1.1.
-* J. Milnor, *Introduction to algebraic K-theory*, Annals of Mathematics Studies 72 (1971),
+* J. Milnor, _Introduction to algebraic K-theory_, Annals of Mathematics Studies 72 (1971),
   §2.
 -/
 
@@ -68,12 +74,12 @@ namespace RingCat
 
 variable {A B C : RingCat.{u}} (f : A ⟶ C) (g : B ⟶ C)
 
-/-- The pullback cone in `RingCat` on the fibre product `RingHom.pullback f.hom g.hom`, with the
-projections `RingHom.pullbackFst` and `RingHom.pullbackSnd`.
+/-- The pullback cone in {name}`RingCat` on the fibre product {lean}`RingHom.pullback f.hom g.hom`,
+with the projections {name}`RingHom.pullbackFst` and {name}`RingHom.pullbackSnd`.
 
-The body is exposed because the statements of `pullbackCone_fst` and `pullbackCone_snd` compare
-morphisms out of `(pullbackCone f g).pt` with morphisms out of `of (f.hom.pullback g.hom)`, and
-these sources agree only after unfolding the cone. -/
+The body is exposed because the statements of {forward}`pullbackCone_fst` and
+{forward}`pullbackCone_snd` compare morphisms out of {lean}`(pullbackCone f g).pt` with morphisms
+out of {lean}`of (f.hom.pullback g.hom)`, and these sources agree only after unfolding the cone. -/
 @[expose]
 def pullbackCone : PullbackCone f g :=
   PullbackCone.mk (ofHom (f.hom.pullbackFst g.hom)) (ofHom (f.hom.pullbackSnd g.hom))
@@ -91,8 +97,9 @@ theorem pullbackCone_fst : (pullbackCone f g).fst = ofHom (f.hom.pullbackFst g.h
 theorem pullbackCone_snd : (pullbackCone f g).snd = ofHom (f.hom.pullbackSnd g.hom) :=
   (rfl)
 
-/-- The fibre product of rings is the pullback in `RingCat`: the cone `RingCat.pullbackCone f g`
-is a limit cone, with lift given by `RingHom.pullbackLift`. -/
+/-- The fibre product of rings is the pullback in {name}`RingCat`: the cone
+{lean}`RingCat.pullbackCone f g` is a limit cone, with lift given by {name}`RingHom.pullbackLift`.
+-/
 def pullbackConeIsLimit : IsLimit (pullbackCone f g) :=
   PullbackCone.IsLimit.mk _
     (fun s ↦ ofHom (f.hom.pullbackLift g.hom s.fst.hom s.snd.hom congr(($s.condition).hom)))
@@ -106,8 +113,8 @@ namespace RingHom
 
 variable {B C A' : Type u} [CommRing B] [CommRing C] [CommRing A'] (p : B →+* C) (q : A' →+* C)
 
-/-- The fibre product `B ×_C A'` of commutative rings, with its two projections, is a pullback
-square in `CommRingCat`. -/
+/-- The fibre product $`B \times_C A'` of commutative rings, with its two projections, is a pullback
+square in {name}`CommRingCat`. -/
 theorem isPullback_pullback :
     IsPullback (CommRingCat.ofHom (p.pullbackFst q)) (CommRingCat.ofHom (p.pullbackSnd q))
       (CommRingCat.ofHom p) (CommRingCat.ofHom q) :=
@@ -117,9 +124,9 @@ end RingHom
 
 namespace CommRingCat
 
-/-- **A pullback square of commutative rings along a surjection is a pushout square.** If
-`A` is the fibre product of `B` and `A'` over `C` and `p : B ⟶ C` is surjective, then the
-natural map `B ⊗_A A' → C` is an isomorphism. -/
+/-- *A pullback square of commutative rings along a surjection is a pushout square.* If {lean}`A` is
+the fibre product of {lean}`B` and {lean}`A'` over {lean}`C` and $`p : B \longrightarrow C` is
+surjective, then the natural map $`B \otimes_A A' \to C` is an isomorphism. -/
 theorem isPushout_of_isPullback_of_surjective {A B A' C : CommRingCat.{u}} {f : A ⟶ B}
     {g : A ⟶ A'} {p : B ⟶ C} {q : A' ⟶ C} (h : IsPullback f g p q)
     (hp : Function.Surjective p) :

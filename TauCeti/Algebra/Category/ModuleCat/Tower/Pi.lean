@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Products of module towers
 
@@ -15,12 +17,13 @@ The limit and first derived limit of an arbitrary product of countable module to
 the products of their limits and first derived limits. The comparisons are induced by the
 actual projection morphisms of towers and are natural in componentwise tower maps.
 
-For `lim¹`, the key point is that a family is in the image of the product difference map
+For $`\lim^1`, the key point is that a family is in the image of the product difference map
 exactly when every component is in the image of its difference map. No surjectivity or
 Mittag–Leffler hypothesis on the transitions is needed, and the index type may be empty.
 
-The difference-map description follows Weibel, *An introduction to homological algebra*,
-§3.5. We use the existing `ModuleTower.limMap` and `ModuleTower.limOneMap` for the comparisons.
+The difference-map description follows Weibel, _An introduction to homological algebra_, §3.5. We
+use the existing {name (full := TauCeti.ModuleTower.limMap)}`ModuleTower.limMap` and
+{name (full := TauCeti.ModuleTower.limOneMap)}`ModuleTower.limOneMap` for the comparisons.
 -/
 
 public section

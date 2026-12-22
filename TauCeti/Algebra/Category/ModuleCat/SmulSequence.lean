@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Functor.OfSequence
 
+set_option doc.verso true
+
 /-!
 # Sequences of scalar multiplications of modules
 
@@ -28,13 +30,13 @@ namespace ModuleCat
 
 variable {R : Type*} [CommRing R]
 
-/-- The sequence of copies of `M` with transition `n → n + 1` given by scalar multiplication
-by `a n`. This specializes Mathlib's `CategoryTheory.Functor.ofSequence`. The underlying module
-of every stage is definitionally `M`. -/
+/-- The sequence of copies of {lean}`M` with transition $`n \to n + 1` given by scalar
+multiplication by $`a(n)`. This specializes Mathlib's {name}`CategoryTheory.Functor.ofSequence`. The
+underlying module of every stage is definitionally {lean}`M`. -/
 abbrev smulSequence (M : ModuleCat.{v} R) (a : ℕ → R) : ℕ ⥤ ModuleCat.{v} R :=
   Functor.ofSequence (X := fun _ ↦ M) fun n ↦ ofHom (a n • LinearMap.id)
 
-/-- The transition `i → j` multiplies by the product over the intervening interval. -/
+/-- The transition $`i \to j` multiplies by the product over the intervening interval. -/
 @[simp↓]
 theorem smulSequence_map_apply (M : ModuleCat.{v} R) (a : ℕ → R) {i j : ℕ} (h : i ≤ j)
     (x : M) : (M.smulSequence a).map (homOfLE h) x = (∏ k ∈ Ico i j, a k) • x := by

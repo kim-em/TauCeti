@@ -10,21 +10,24 @@ public import Mathlib.CategoryTheory.Limits.Final.Type
 public import Mathlib.Algebra.Module.Submodule.Basic
 public import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Matching sections of semimodule diagrams
 
-The matching families of a diagram of semimodules form a submodule of the product of its
-objects. This supplies linear operations on matching families without an additive-inverse
-hypothesis. The construction follows Mathlib's `ModuleCat.sectionsSubmodule`, using the
-same `CategoryTheory.Functor.sections` carrier for semirings and semimodules.
-Natural transformations induce linear maps on these matching families, respecting
-identity and composition. Restriction along an index functor is linear as well.
-Their underlying maps are Mathlib section maps.
+The matching families of a diagram of semimodules form a submodule of the product of its objects.
+This supplies linear operations on matching families without an additive-inverse hypothesis. The
+construction follows Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Limits")}`ModuleCat.sectionsSubmodule`, using
+the same {name}`CategoryTheory.Functor.sections` carrier for semirings and semimodules. Natural
+transformations induce linear maps on these matching families, respecting identity and composition.
+Restriction along an index functor is linear as well. Their underlying maps are Mathlib section
+maps.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`61509bfe75ce943898bc99cfa509fb40bb78c614`, under the Apache 2.0 license.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+61509bfe75ce943898bc99cfa509fb40bb78c614, under the Apache 2.0 license.
 The section-precomposition construction is adapted from the same source at commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`.
+a79c57178cc83666fc244ca6e6eeaa722e9b8bc7.
 -/
 
 public section

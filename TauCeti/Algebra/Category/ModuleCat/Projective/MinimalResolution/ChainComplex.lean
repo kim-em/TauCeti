@@ -9,24 +9,26 @@ public import TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Ba
 public import TauCeti.Algebra.Category.ModuleCat.Projective.FiniteResolution
 public import TauCeti.Algebra.Homology.ModuleCat.Minimal.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded minimal free chain resolutions
 
-Over a Noetherian local ring `(R, 𝔪)`, a finite module of projective dimension at most `n`
-has a projective resolution by finite free modules, zero above degree `n`, with every
-unaugmented differential landing in `𝔪` times its target. Such resolutions are used to compare
-Koszul complexes with resolutions of the residue field: reduction modulo `𝔪` kills all the
-resolution differentials.
+Over a Noetherian local ring $`(R, \mathfrak{m})`, a finite module of projective dimension at most
+$`n` has a projective resolution by finite free modules, zero above degree $`n`, with every
+unaugmented differential landing in $`\mathfrak{m}` times its target. Such resolutions are used to
+compare Koszul complexes with resolutions of the residue field: reduction modulo $`\mathfrak{m}`
+kills all the resolution differentials.
 
 This file identifies the recursive minimality condition on a finite resolution with the
 condition on the differentials of its spliced chain complex. It then converts the minimal
-finite projective resolution into Mathlib's `CategoryTheory.ProjectiveResolution`, retaining
+finite projective resolution into Mathlib's {name}`CategoryTheory.ProjectiveResolution`, retaining
 both minimality and the length bound.
 
 ## References
 
 * The Stacks Project, Lemma 10.102.2 (00MT), minimal finite free resolutions.
-* Winfried Bruns and Jürgen Herzog, *Cohen–Macaulay Rings*, Section 1.3.
+* Winfried Bruns and Jürgen Herzog, _Cohen–Macaulay Rings_, Section 1.3.
 -/
 
 public section
@@ -90,9 +92,9 @@ end TauCeti.ExactStructure.FiniteResolution
 
 namespace ModuleCat
 
-/-- A finite module over a Noetherian local ring with projective dimension at most `n` has a
-minimal finite free projective resolution of length at most `n`: all terms are finite free,
-all terms above degree `n` vanish, and every differential lands in the maximal ideal times
+/-- A finite module over a Noetherian local ring with projective dimension at most {lean}`n` has a
+minimal finite free projective resolution of length at most {lean}`n`: all terms are finite free,
+all terms above degree {lean}`n` vanish, and every differential lands in the maximal ideal times
 its target. -/
 theorem exists_projectiveResolution_finite_free_minimal {R : Type u} [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] (M : ModuleCat.{u} R) [Module.Finite R M] {n : ℕ}

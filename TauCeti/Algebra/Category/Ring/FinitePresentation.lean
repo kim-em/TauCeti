@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.Ring.FinitePresentation
 public import Mathlib.CategoryTheory.MorphismProperty.Ind
 public import Mathlib.RingTheory.Extension.Presentation.Core
 public import Mathlib.RingTheory.RingHomProperties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of finitely presented algebras
@@ -21,9 +24,9 @@ This is the affine object-descent step for finitely presented schemes.
 
 ## Main results
 
-* `TauCeti.CommRingCat.exists_isPushout_of_finitePresentation`: descent to a stage, with
+* {forward}`TauCeti.CommRingCat.exists_isPushout_of_finitePresentation`: descent to a stage, with
   independently sized indexing categories.
-* `RingHom.FinitePresentation.preIndSpreads`: the instance for morphism-property consumers.
+* {forward}`RingHom.FinitePresentation.preIndSpreads`: the instance for morphism-property consumers.
 -/
 
 public section

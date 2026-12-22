@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import TauCeti.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+
 /-!
 # Cofinal subsequences of module towers
 
@@ -18,12 +20,14 @@ transition from any later index in the subsequence. In particular it makes no ch
 an inverse to a transition map.
 
 The equivalence is natural in morphisms of towers. It uses Mathlib's cofinality criterion
-`Monotone.final_functor_iff` and `Functor.Initial.isLimitWhiskerEquiv`, applied to
-`ModuleTower.isLimitLimCone`, rather than reconstructing the categorical limit.
+{name}`Monotone.final_functor_iff` and
+{name (full := CategoryTheory.Functor.Initial.isLimitWhiskerEquiv)}`Functor.Initial.isLimitWhiskerEquiv`,
+applied to {name (full := TauCeti.ModuleTower.isLimitLimCone)}`ModuleTower.isLimitLimCone`, rather
+than reconstructing the categorical limit.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
 -/
 
 public section
@@ -56,7 +60,7 @@ theorem subsequence_transition (n : ℕ) :
     (F.subsequence φ).transition n = F.transitionOfLE (φ.monotone (Nat.le_succ n)) := by
   rw [← transitionOfLE_succ, subsequence_transitionOfLE]
 
-/-- Restriction of a product family along `φ`. -/
+/-- Restriction of a product family along {lean}`φ`. -/
 def subsequenceRestriction : F.Product →ₗ[R] (F.subsequence φ).Product :=
   LinearMap.pi fun n ↦ LinearMap.proj (φ n)
 
@@ -123,7 +127,7 @@ theorem limSubsequenceEquiv_naturality (hφ : ∀ n, ∃ m, n ≤ φ m) (f : F �
   funext n
   simp [productMap_apply]
 
-/-- Restriction along `φ` commutes with the product map of a morphism of towers. -/
+/-- Restriction along {lean}`φ` commutes with the product map of a morphism of towers. -/
 theorem subsequenceRestriction_natural_apply (f : F ⟶ G) (x : F.Product) :
     G.subsequenceRestriction φ (productMap f x) =
       productMap (Functor.whiskerLeft φ.monotone.functor.op f) (F.subsequenceRestriction φ x) := by

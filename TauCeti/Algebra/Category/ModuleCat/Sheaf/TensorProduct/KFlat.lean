@@ -10,48 +10,51 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Flat
 public import TauCeti.Algebra.Homology.CochainComplex.ProjectiveResolution
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.DerivabilityStructure
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-flat resolutions of complexes of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site. Every cochain complex `K` of sheaves of
-`R`-modules, without any boundedness assumption, receives a quasi-isomorphism from a K-flat
-complex of flat sheaves of modules (`CochainComplex.exists_quasiIso_isKFlat_sheafOfModules`). If
-`K` is strictly bounded above by `n`, the resolution can be chosen strictly bounded above by `n`
-as well (`CochainComplex.exists_quasiIso_isKFlat_sheafOfModules_of_isStrictlyLE`). No points of
-the site are used.
+Let $`R` be a sheaf of commutative rings on a small site. Every cochain complex $`K` of sheaves of
+$`R`-modules, without any boundedness assumption, receives a quasi-isomorphism from a K-flat complex
+of flat sheaves of modules ({forward}`CochainComplex.exists_quasiIso_isKFlat_sheafOfModules`). If
+$`K` is strictly bounded above by $`n`, the resolution can be chosen strictly bounded above by $`n`
+as well ({forward}`CochainComplex.exists_quasiIso_isKFlat_sheafOfModules_of_isStrictlyLE`). No
+points of the site are used.
 
 In both cases the flat sheaves of modules are sheafifications of projective presheaves of modules
-(`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_obj_of_projective`). In the
-bounded above case, the underlying complex of presheaves of modules of `K` has a resolution by a
-bounded above complex of projective presheaves of modules
-(`CochainComplex.exists_quasiIso_projective`, since presheaves of modules have enough
-projectives). Sheafification is exact, so it carries this resolution to a quasi-isomorphism onto
-the sheafification of the underlying complex of `K`, which is `K` itself, and a bounded above
-complex of flat objects is K-flat (`CochainComplex.isKFlat_of_boundedAbove_flat`).
+({name}`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_obj_of_projective`). In
+the bounded above case, the underlying complex of presheaves of modules of $`K` has a resolution by
+a bounded above complex of projective presheaves of modules
+({name}`CochainComplex.exists_quasiIso_projective`, since presheaves of modules have enough
+projectives). Sheafification is exact, so it carries this resolution to a quasi-isomorphism onto the
+sheafification of the underlying complex of $`K`, which is $`K` itself, and a bounded above complex
+of flat objects is K-flat ({name}`CochainComplex.isKFlat_of_boundedAbove_flat`).
 
-In general, every sheaf of modules `X` is a quotient of the sheafification of a projective
-presheaf of modules mapping onto the underlying presheaf of `X`. Since sequential colimits and
+In general, every sheaf of modules $`X` is a quotient of the sheafification of a projective
+presheaf of modules mapping onto the underlying presheaf of $`X`. Since sequential colimits and
 countable coproducts of sheaves of modules are exact and commute with tensor products, the cell
-attachment construction `CochainComplex.kFlatResolution` along these quotient maps is a K-flat
-resolution of `K` with flat terms.
+attachment construction {name}`CochainComplex.kFlatResolution` along these quotient maps is a K-flat
+resolution of $`K` with flat terms.
 
 The cover of a sheaf of modules by the sheafification of the free presheaf of modules on its
 underlying presheaf of sets is functorial and flat
-(`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_free_obj`), and it is the
+({name}`PresheafOfModules.preservesFiniteLimits_tensorLeft_sheafification_free_obj`), and it is the
 counit of the composite of the free-forgetful adjunction of presheaves of modules with the
 sheafification adjunction, hence an epimorphism. The functorial cell attachment construction
 along it makes the inclusion of K-flat complexes a left derivability structure for
 quasi-isomorphisms
-(`CochainComplex.KFlat.instIsLeftDerivabilityStructureLocalizerMorphismSheafOfModules`).
+({forward}`CochainComplex.KFlat.instIsLeftDerivabilityStructureLocalizerMorphismSheafOfModules`).
 
 These are the K-flat replacements from which derived tensor products of complexes of sheaves of
-modules are computed (`TauCeti.derivedTensor`).
+modules are computed (the derived tensor product functor on the derived category).
 
 ## References
 
 * The Stacks Project, Cohomology on Sites, Section 21.17, Flat resolutions.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 -/
 
 public section
@@ -85,8 +88,8 @@ instance (K L : CochainComplex (SheafOfModules.{u} (ringCatSheaf R)) ℤ) :
   inferInstance
 
 /-- A cochain complex of sheaves of modules over a sheaf of commutative rings which is strictly
-bounded above by `n` receives a quasi-isomorphism from a K-flat complex of flat sheaves of modules
-which is also strictly bounded above by `n`. -/
+bounded above by {lean}`n` receives a quasi-isomorphism from a K-flat complex of flat sheaves of
+modules which is also strictly bounded above by {lean}`n`. -/
 theorem exists_quasiIso_isKFlat_sheafOfModules_of_isStrictlyLE
     (K : CochainComplex (SheafOfModules.{u} (ringCatSheaf R)) ℤ) (n : ℤ) [K.IsStrictlyLE n] :
     ∃ (P : CochainComplex (SheafOfModules.{u} (ringCatSheaf R)) ℤ) (π : P ⟶ K) (_ : QuasiIso π)
@@ -135,7 +138,7 @@ theorem exists_quasiIso_isKFlat_sheafOfModules
 
 namespace KFlat
 
-/-- **The K-flat left derivability structure on complexes of sheaves of modules.** Over a sheaf of
+/-- *The K-flat left derivability structure on complexes of sheaves of modules.* Over a sheaf of
 commutative rings on a small site, the inclusion of K-flat cochain complexes of sheaves of modules
 into all cochain complexes is a left derivability structure with respect to quasi-isomorphisms. -/
 instance instIsLeftDerivabilityStructureLocalizerMorphismSheafOfModules :

@@ -11,21 +11,24 @@ public import TauCeti.Algebra.Category.ModuleCat.Replete
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Exact
 public import TauCeti.Algebra.Category.ModuleCat.Tower.TowerLim
 public import TauCeti.CategoryTheory.Abelian.Tower.SixTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The categorical and the concrete connecting maps of towers of modules
 
 Countable products of modules are exact, so a short exact sequence of towers of modules has the
-categorical connecting morphism `CategoryTheory.ShortComplex.ShortExact.towerLimδ` of
-`TauCeti.CategoryTheory.Abelian.Tower.SixTerm`, besides the concrete connecting map
-`TauCeti.ModuleTower.connecting` of `TauCeti.Algebra.Category.ModuleCat.Tower.Exact`. Through the
-isomorphisms `TauCeti.ModuleTower.towerLimIso` and `TauCeti.ModuleTower.towerLimOneIso` the two
-connecting maps agree.
+categorical connecting morphism {name}`CategoryTheory.ShortComplex.ShortExact.towerLimδ` of
+{module}`TauCeti.CategoryTheory.Abelian.Tower.SixTerm`, besides the concrete connecting map
+{name}`TauCeti.ModuleTower.connecting` of {module}`TauCeti.Algebra.Category.ModuleCat.Tower.Exact`.
+Through the isomorphisms {name}`TauCeti.ModuleTower.towerLimIso` and
+{name}`TauCeti.ModuleTower.towerLimOneIso` the two connecting maps agree.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.towerLimδ_comp_towerLimOneIso_hom`: the categorical connecting morphism
-  is the concrete connecting map.
+* {forward}`TauCeti.ModuleTower.towerLimδ_comp_towerLimOneIso_hom`: the categorical connecting
+  morphism is the concrete connecting map.
 -/
 
 public section
@@ -40,9 +43,10 @@ universe v u
 
 variable {R : Type u} [Ring R] {S : ShortComplex (ModuleTower.{v} R)}
 
-/-- **The categorical connecting morphism is the concrete one.** Through `towerLimIso` and
-`towerLimOneIso`, the connecting morphism `lim F₃ ⟶ lim¹ F₁` of the categorical six-term sequence
-of a short exact sequence of towers of modules is `ModuleTower.connecting`. -/
+/-- *The categorical connecting morphism is the concrete one.* Through {name}`towerLimIso` and
+{name}`towerLimOneIso`, the connecting morphism $`\lim F_3 \longrightarrow \lim^1 F_1` of the
+categorical six-term sequence of a short exact sequence of towers of modules is
+{name}`ModuleTower.connecting`. -/
 theorem towerLimδ_comp_towerLimOneIso_hom (hS : S.ShortExact)
     (hf : ∀ n, Function.Injective (S.f.app (op n)).hom)
     (hfg : ∀ n, Function.Exact (S.f.app (op n)).hom (S.g.app (op n)).hom)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import TauCeti.CategoryTheory.Monoidal.Rigid.OfClosed
 
+set_option doc.verso true
+
 /-!
 # Local duality of finite locally free sheaves
 
@@ -94,12 +96,13 @@ variable [∀ X, (J.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {R : Sheaf J CommRingCat.{u}}
 
-/-- The monoidal structure on sheaves of modules over the restriction of `R` to `X`. -/
+/-- The monoidal structure on sheaves of modules over the restriction of {lean}`R` to {lean}`X`. -/
 local instance localMonoidalCategory (X : C) : MonoidalCategory
     (_root_.SheafOfModules.{u} ((ringCatSheaf R).over X)) :=
   monoidalCategory (R.over X)
 
-/-- The closed monoidal structure on sheaves of modules over the restriction of `R` to `X`. -/
+/-- The closed monoidal structure on sheaves of modules over the restriction of {lean}`R` to
+{lean}`X`. -/
 local instance localMonoidalClosed (X : C) : MonoidalClosed
     (_root_.SheafOfModules.{u} ((ringCatSheaf R).over X)) :=
   monoidalClosed (R.over X)

@@ -10,15 +10,17 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.ProZero
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso true
+
 /-!
 # Pro-isomorphisms induce isomorphisms on inverse limits
 
 A map of towers of modules whose kernel and cokernel are pro-zero induces an isomorphism
-on inverse limits. More generally, in a levelwise exact sequence `K → F → G → C`,
-pro-zero error towers `K` and `C` can both be discarded when taking the limit.
+on inverse limits. More generally, in a levelwise exact sequence $`K \to F \to G \to C`,
+pro-zero error towers $`K` and $`C` can both be discarded when taking the limit.
 
 The cokernel error disappears because its limit vanishes. Compatible target elements can
-therefore be lifted levelwise. The eventually-zero transitions of `K` kill lifted components
+therefore be lifted levelwise. The eventually-zero transitions of $`K` kill lifted components
 of any compatible family in the kernel, giving uniqueness. Vanishing of its first derived
 limit allows the levelwise lifts to be corrected into a compatible family. No surjectivity
 of the transitions is required.
@@ -30,7 +32,7 @@ these kernel errors until after taking the inverse limit.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, §3.5, the six-term limit sequence.
+* C. A. Weibel, _An introduction to homological algebra_, §3.5, the six-term limit sequence.
 * The Stacks Project, Lemma 52.3.2 (0BLD), cohomology and completion.
 * The Stacks Project, Lemma 52.12.7 (0EII), algebraization of formal sections.
 -/
@@ -47,8 +49,8 @@ universe v u
 
 variable {R : Type u} [Ring R] {K F G C : ModuleTower.{v} R}
 
-/-- In a levelwise exact sequence `K → F → G`, a pro-zero tower `K` makes
-`lim F → lim G` injective, without requiring `K → F` to be levelwise injective. -/
+/-- In a levelwise exact sequence $`K \to F \to G`, a pro-zero tower {lean}`K` makes
+{lean}`lim F → lim G` injective, without requiring $`K \to F` to be levelwise injective. -/
 theorem limMap_injective_of_exact_of_isProZero (i : K ⟶ F) (f : F ⟶ G)
     (hif : ∀ n, Function.Exact (i.app (op n)).hom (f.app (op n)).hom)
     (hK : K.IsProZero) : Function.Injective (limMap f) := by
@@ -58,7 +60,7 @@ theorem limMap_injective_of_exact_of_isProZero (i : K ⟶ F) (f : F ⟶ G)
   obtain ⟨k, hk⟩ := exists_app_transitionOfLE_eq_of_limMap_eq_zero hif hx hnm
   simp [← hk, hm]
 
-/-- Pro-zero error towers in a levelwise exact sequence `K → F → G → C` do not affect
+/-- Pro-zero error towers in a levelwise exact sequence $`K \to F \to G \to C` do not affect
 the inverse limit. No levelwise injectivity or surjectivity assumptions are needed. -/
 theorem limMap_bijective_of_exact_of_isProZero (i : K ⟶ F) (f : F ⟶ G) (g : G ⟶ C)
     (hif : ∀ n, Function.Exact (i.app (op n)).hom (f.app (op n)).hom)
@@ -70,23 +72,24 @@ theorem limMap_bijective_of_exact_of_isProZero (i : K ⟶ F) (f : F ⟶ G) (g : 
   exact ⟨limMap_injective_of_exact_of_isProZero i f hif hK,
     limMap_surjective_of_exact_of_subsingleton hif hfg⟩
 
-/-- The kernel tower of a morphism of towers `f : A ⟶ B` is the levelwise kernel:
-`ker f → A → B` is exact at every level. -/
+/-- The kernel tower of a morphism of towers $`f : A \longrightarrow B` is the levelwise kernel:
+$`\ker f \to A \to B` is exact at every level. -/
 theorem exact_kernel_ι_app (f : F ⟶ G) (n : ℕ) :
     Function.Exact ((kernel.ι f).app (op n)).hom (f.app (op n)).hom :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp <|
     (ShortComplex.exact_kernel f).map_of_mono_of_preservesKernel
       ((evaluation ℕᵒᵖ (ModuleCat.{v} R)).obj (op n)) inferInstance inferInstance
 
-/-- The cokernel tower of a morphism of towers `f : A ⟶ B` is the levelwise cokernel:
-`A → B → coker f` is exact at every level. -/
+/-- The cokernel tower of a morphism of towers $`f : A \longrightarrow B` is the levelwise cokernel:
+$`A \to B \to \operatorname{coker}(f)` is exact at every level. -/
 theorem exact_cokernel_π_app (f : F ⟶ G) (n : ℕ) :
     Function.Exact (f.app (op n)).hom ((cokernel.π f).app (op n)).hom :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp <|
     (ShortComplex.exact_cokernel f).map_of_epi_of_preservesCokernel
       ((evaluation ℕᵒᵖ (ModuleCat.{v} R)).obj (op n)) inferInstance inferInstance
 
-/-- Every level of the projection `B → coker f` onto the cokernel tower is surjective. -/
+/-- Every level of the projection $`B \to \operatorname{coker}(f)` onto the cokernel tower is
+surjective. -/
 theorem cokernel_π_app_surjective (f : F ⟶ G) (n : ℕ) :
     Function.Surjective ((cokernel.π f).app (op n)).hom :=
   (ModuleCat.epi_iff_surjective _).mp inferInstance

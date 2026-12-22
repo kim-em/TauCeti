@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.ProZero
 
+set_option doc.verso true
+
 /-!
 # Towers of kernels of powers
 
-For an endomorphism `f` of a module, the power-kernel tower has terms `ker (f ^ n)` and
-transitions induced by `f`, not by inclusion. It is pro-zero exactly when the kernels of
-powers stabilize. In particular it is pro-zero for a Noetherian module, or whenever `f`
+For an endomorphism $`f` of a module, the power-kernel tower has terms $`\ker (f^n)` and
+transitions induced by $`f`, not by inclusion. It is pro-zero exactly when the kernels of
+powers stabilize. In particular it is pro-zero for a Noetherian module, or whenever $`f`
 is nilpotent, without a finiteness hypothesis on the module in the latter case.
 
-For multiplication by a ring element `a`, the limit of this tower is the `a`-adic Tate
+For multiplication by a ring element $`a`, the limit of this tower is the $`a`-adic Tate
 module. The pro-zero criterion implies that both its limit and its first derived limit
-vanish: apply `TauCeti.ModuleTower.lim_eq_bot_of_isProZero` and
-`TauCeti.ModuleTower.subsingleton_limOne_of_isProZero`. These are the torsion-error terms
+vanish: apply {name}`TauCeti.ModuleTower.lim_eq_bot_of_isProZero` and
+{name}`TauCeti.ModuleTower.subsingleton_limOne_of_isProZero`. These are the torsion-error terms
 that occur when comparing completion of cohomology with cohomology of power quotients.
-In particular, a cohomology module killed by a power of `a` has no Tate-module obstruction
+In particular, a cohomology module killed by a power of $`a` has no Tate-module obstruction
 to the formal-section comparison.
 
 ## References
@@ -40,7 +42,7 @@ namespace Module.End
 
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- The tower `ker (f ^ n)` with transitions induced by `f`. For scalar multiplication,
+/-- The tower $`\ker (f^n)` with transitions induced by {lean}`f`. For scalar multiplication,
 its limit is the adic Tate module. -/
 -- Reducibility lets the tower's terms elaborate as submodules in its transition API.
 abbrev powerKernelTower (f : Module.End R M) : TauCeti.ModuleTower.{v} R where
@@ -63,20 +65,20 @@ abbrev powerKernelTower (f : Module.End R M) : TauCeti.ModuleTower.{v} R where
     have hjk := leOfHom h.unop
     omega
 
-/-- The term in degree `n` is the kernel of the `n`-th power. -/
+/-- The term in degree {lean}`n` is the kernel of the {lean}`n`-th power. -/
 @[simp]
 theorem powerKernelTower_obj (f : Module.End R M) (n : ℕ) :
     f.powerKernelTower.obj (op n) = ModuleCat.of R (LinearMap.ker (f ^ n)) :=
   (rfl)
 
-/-- A step transition acts on the ambient module by `f`. -/
+/-- A step transition acts on the ambient module by {lean}`f`. -/
 @[simp]
 theorem powerKernelTower_transition_apply (f : Module.End R M) (n : ℕ)
     (x : LinearMap.ker (f ^ (n + 1))) :
     (f.powerKernelTower.transition n x : M) = f x := by
   simp [TauCeti.ModuleTower.transition_def]
 
-/-- A composite transition from degree `m` to degree `n` acts by `f ^ (m - n)`. -/
+/-- A composite transition from degree {lean}`m` to degree {lean}`n` acts by $`f^{m - n}`. -/
 @[simp]
 theorem powerKernelTower_transitionOfLE_apply (f : Module.End R M) {n m : ℕ}
     (h : n ≤ m) (x : LinearMap.ker (f ^ m)) :

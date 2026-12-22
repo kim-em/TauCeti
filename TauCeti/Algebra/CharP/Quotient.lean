@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ring homomorphisms from characteristic `p` into a quotient ring
+# Ring homomorphisms from characteristic $`p` into a quotient ring
 
-If some ring of characteristic `p` maps to `R ⧸ I`, then `p` vanishes in `R ⧸ I`, that is,
-`(p : R) ∈ I` (`Ideal.natCast_mem_of_ringHom_charP`). Mathlib's
-`Ideal.natCast_mem_of_charP_quotient` is the case of the identity of `R ⧸ I`; unlike it, the
-statement here does not need `R ⧸ I` to have characteristic exactly `p`, so it also covers
-`I = ⊤`.
+If some ring of characteristic $`p` maps to $`R / I`, then $`p` vanishes in $`R / I`, that is,
+$`(p : R) \in I` ({forward}`Ideal.natCast_mem_of_ringHom_charP`). Mathlib's
+{name (scope := "Mathlib.Algebra.CharP.Quotient")}`Ideal.natCast_mem_of_charP_quotient` is the case
+of the identity of $`R / I`; unlike it, the statement here does not need $`R / I` to have
+characteristic exactly $`p`, so it also covers $`I = \top`.
 -/
 
 public section
 
-/-- If a ring of characteristic `p` maps to `R ⧸ I`, then `p ∈ I`. -/
+/-- If a ring of characteristic {lean}`p` maps to $`R / I`, then $`p \in I`. -/
 theorem Ideal.natCast_mem_of_ringHom_charP (p : ℕ) {S R : Type*} [NonAssocSemiring S] [CharP S p]
     [Ring R] {I : Ideal R} [I.IsTwoSided] (f : S →+* R ⧸ I) : (p : R) ∈ I :=
   Ideal.Quotient.eq_zero_iff_mem.mp <| by

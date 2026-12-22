@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.Algebra.Homology.DerivedCategory.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Module sheaves on the point site
 
@@ -23,11 +25,12 @@ ordinary derived comparison; it does not assert a comparison of enhanced mapping
 The coefficient ring need not be commutative. Both the module universe and the coefficient-ring
 universe are independent of the (small) point site.
 
-The abelian equivalence uses Mathlib's `SheafOfModules.evaluation` and
-`PresheafOfModules.isoMk`. Its derived lift uses
-`CategoryTheory.Equivalence.mapDerivedCategory`; the localization square and single-degree
-comparisons are available through `CategoryTheory.Functor.mapDerivedCategoryFactors` and
-`CategoryTheory.Functor.mapDerivedCategorySingleFunctor` applied to `evaluation R`.
+The abelian equivalence uses Mathlib's {name}`SheafOfModules.evaluation` and
+{name}`PresheafOfModules.isoMk`. Its derived lift uses
+{name}`CategoryTheory.Equivalence.mapDerivedCategory`; the localization square and single-degree
+comparisons are available through {name}`CategoryTheory.Functor.mapDerivedCategoryFactors` and
+{name}`CategoryTheory.Functor.mapDerivedCategorySingleFunctor` applied to
+$`\operatorname{evaluation}(R)`.
 -/
 
 public section

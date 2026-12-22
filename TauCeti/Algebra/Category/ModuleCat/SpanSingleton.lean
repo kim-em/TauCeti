@@ -8,29 +8,38 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Module.ULift
 public import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of modules as morphisms out of the base ring
 
-An element `m` of an `R`-module `M` is the morphism `R ⟶ M`, `a ↦ a • m`, of the category of
-`R`-modules (`LinearMap.toSpanSingleton`). Following it by a morphism `f` gives the morphism of
-`f m` (`ModuleCat.ofHom_toSpanSingleton_comp`), the categorical form of
-`LinearMap.comp_toSpanSingleton`. An isomorphism of modules carries generators to generators
-(`ModuleCat.span_singleton_apply_eq_top_iff`), the categorical form of
-`LinearEquiv.span_singleton_apply_eq_top_iff`. Conversely, every morphism `R ⟶ M` arises this
-way, from its value at `1` (`ModuleCat.homSelfLinearEquiv`).
+An element $`m` of an $`R`-module $`M` is the morphism $`R \longrightarrow M`,
+$`a \mapsto a \cdot m`, of the category of $`R`-modules ({name}`LinearMap.toSpanSingleton`).
+Following it by a morphism $`f` gives the morphism of $`f(m)`
+({forward}`ModuleCat.ofHom_toSpanSingleton_comp`), the categorical form of
+{name}`LinearMap.comp_toSpanSingleton`. An isomorphism of modules carries generators to generators
+({forward}`ModuleCat.span_singleton_apply_eq_top_iff`), the categorical form of
+{name}`LinearEquiv.span_singleton_apply_eq_top_iff`. Conversely, every morphism
+$`R \longrightarrow M` arises this way, from its value at $`1`
+({forward}`ModuleCat.homSelfLinearEquiv`).
 
-With the integers realised as `ULift ℤ`, as for integral coefficients of singular homology in a
-universe `u`, an element `a` of a module `N` over `ℤ` is the morphism `ℤ ⟶ N`, `1 ↦ a`
-(`TauCeti.uliftIntHom`), additive in `a` and natural in `N` (`TauCeti.uliftIntHom_comp`).
+With the integers realised as {lean}`ULift ℤ`, as for integral coefficients of singular homology in
+a universe $`u`, an element $`a` of a module $`N` over $`\mathbb{Z}` is the morphism
+$`\mathbb{Z} \longrightarrow N`, $`1 \mapsto a` ({forward}`TauCeti.uliftIntHom`), additive in $`a`
+and natural in $`N` ({forward}`TauCeti.uliftIntHom_comp`).
 
 ## Main results
 
-* `ModuleCat.homSelfLinearEquiv`: `(R ⟶ M) ≃ₗ M`, evaluation at `1`.
-* `ModuleCat.ofHom_toSpanSingleton_comp`: `(a ↦ a • m) ≫ f` is `a ↦ a • f m`.
-* `ModuleCat.span_singleton_apply_eq_top_iff`: `f x` spans the codomain of an isomorphism `f` if
-  and only if `x` spans its domain.
-* `TauCeti.uliftIntHom`: the morphism `ULift ℤ ⟶ N`, `1 ↦ a`, of modules over `ℤ`.
+* {forward}`ModuleCat.homSelfLinearEquiv`: the $`R`-linear equivalence between morphisms
+  $`R \longrightarrow M` and $`M`, evaluation at $`1`.
+* {forward}`ModuleCat.ofHom_toSpanSingleton_comp`: $`(a \mapsto a \cdot m) \gg f` is
+  $`a \mapsto a \cdot f m`.
+* {forward}`ModuleCat.span_singleton_apply_eq_top_iff`: $`f(x)` spans the codomain of an isomorphism
+  $`f` if and only if $`x` spans its domain.
+* {forward}`TauCeti.uliftIntHom`: the morphism {forward_lean}`ULift ℤ ⟶ N`, $`1 \mapsto a`, of
+  modules over $`\mathbb{Z}`.
 -/
 
 public section
@@ -47,16 +56,18 @@ variable {R : Type u} [Ring R] {S : Type*} [Semiring S] {M : ModuleCat.{u} R} [M
   [SMulCommClass R S M]
 
 variable (S M) in
-/-- The morphisms `R ⟶ M` of `R`-modules are the elements of `M`, by evaluation at `1`. -/
+/-- The morphisms $`R \longrightarrow M` of {lean}`R`-modules are the elements of {lean}`M`, by
+evaluation at $`1`. -/
 noncomputable def homSelfLinearEquiv : (of R R ⟶ M) ≃ₗ[S] M :=
   homLinearEquiv.trans (LinearMap.ringLmapEquivSelf R S M)
 
-/-- `ModuleCat.homSelfLinearEquiv` evaluates a morphism `R ⟶ M` at `1`. -/
+/-- {name}`ModuleCat.homSelfLinearEquiv` evaluates a morphism $`R \longrightarrow M` at $`1`. -/
 @[simp]
 theorem homSelfLinearEquiv_apply (g : of R R ⟶ M) : homSelfLinearEquiv S M g = g.hom 1 := by
   unfold homSelfLinearEquiv; rfl
 
-/-- The inverse of `ModuleCat.homSelfLinearEquiv` sends `m` to the morphism `a ↦ a • m`. -/
+/-- The inverse of {name}`ModuleCat.homSelfLinearEquiv` sends {lean}`m` to the morphism
+$`a \mapsto a \cdot m`. -/
 @[simp]
 theorem homSelfLinearEquiv_symm_apply (m : M) :
     (homSelfLinearEquiv S M).symm m = ofHom (LinearMap.toSpanSingleton R M m) := by
@@ -65,14 +76,15 @@ theorem homSelfLinearEquiv_symm_apply (m : M) :
 
 end HomSelf
 
-/-- Following the morphism `R ⟶ M`, `a ↦ a • m`, by a morphism `f` gives `a ↦ a • f m`. -/
+/-- Following the morphism $`R \longrightarrow M`, $`a \mapsto a \cdot m`, by a morphism {lean}`f`
+gives $`a \mapsto a \cdot f m`. -/
 theorem ofHom_toSpanSingleton_comp {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (m : M)
     (f : M ⟶ N) :
     ofHom (LinearMap.toSpanSingleton R M m) ≫ f = ofHom (LinearMap.toSpanSingleton R N (f m)) :=
   hom_ext (LinearMap.comp_toSpanSingleton f.hom m)
 
-/-- An isomorphism of modules carries generators to generators: `f x` spans the codomain if and
-only if `x` spans the domain. -/
+/-- An isomorphism of modules carries generators to generators: {lean}`f x` spans the codomain if
+and only if {lean}`x` spans the domain. -/
 theorem span_singleton_apply_eq_top_iff {R : Type u} [Ring R] {M N : ModuleCat.{v} R}
     (f : M ⟶ N) [IsIso f] {x : M} :
     Submodule.span R {f x} = ⊤ ↔ Submodule.span R {x} = ⊤ :=
@@ -82,8 +94,9 @@ end ModuleCat
 
 namespace TauCeti
 
-/-- The map of integral coefficients `ℤ ⟶ N`, with `ℤ` realised as `ULift ℤ`, sending `1` to
-`a`. Its effect on singular chains is multiplication of an integral chain by `a`. -/
+/-- The map of integral coefficients $`\mathbb{Z} \longrightarrow N`, with $`\mathbb{Z}` realised as
+{lean}`ULift ℤ`, sending $`1` to {lean}`a`. Its effect on singular chains is multiplication of an
+integral chain by {lean}`a`. -/
 noncomputable def uliftIntHom {N : ModuleCat.{u} ℤ} (a : N) : ModuleCat.of ℤ (ULift.{u} ℤ) ⟶ N :=
   ModuleCat.ofHom ((LinearMap.toSpanSingleton ℤ N a).comp
     (ULift.moduleEquiv (R := ℤ) (M := ℤ)).toLinearMap)
@@ -102,7 +115,8 @@ lemma uliftIntHom_add {N : ModuleCat.{u} ℤ} (a b : N) :
   rw [ModuleCat.hom_add, LinearMap.add_apply, uliftIntHom_apply, uliftIntHom_apply,
     uliftIntHom_apply, zsmul_add]
 
-/-- Following the morphism `ℤ ⟶ N`, `1 ↦ a`, by a morphism `f` gives `1 ↦ f a`. -/
+/-- Following the morphism $`\mathbb{Z} \longrightarrow N`, $`1 \mapsto a`, by a morphism {lean}`f`
+gives $`1 \mapsto f a`. -/
 @[simp, reassoc]
 lemma uliftIntHom_comp {N N' : ModuleCat.{u} ℤ} (a : N) (f : N ⟶ N') :
     uliftIntHom a ≫ f = uliftIntHom (f a) := by

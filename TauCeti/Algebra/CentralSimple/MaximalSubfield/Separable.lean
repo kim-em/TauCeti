@@ -11,6 +11,8 @@ import TauCeti.Algebra.CentralSimple.Centralizer.Simple
 import TauCeti.FieldTheory.Separable.Tower
 import Mathlib.FieldTheory.JacobsonNoether
 
+set_option doc.verso true
+
 /-!
 # Separable maximal subfields of central division algebras
 
@@ -26,10 +28,10 @@ then determines the subfield's degree.
 
 ## References
 
-* R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 13.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2.
+* R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 13.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2.
 
-The proof uses Mathlib's `JacobsonNoether.exists_separable_and_not_isCentral'` and Tau Ceti's
+The proof uses Mathlib's {name}`JacobsonNoether.exists_separable_and_not_isCentral'` and Tau Ceti's
 maximal separable commutative subalgebra and centralizer constructions.
 -/
 
@@ -45,8 +47,8 @@ variable {K D : Type*} [Field K] [DivisionRing D] [Algebra K D]
 /-- In a central division algebra, a separable commutative subalgebra of maximal dimension
 is its own centralizer, hence a maximal subfield.
 
-Maximality enters as the hypothesis `hmax`: no separable commutative subalgebra of `D` containing
-`L` has larger dimension over `K`. -/
+Maximality enters as the hypothesis {lean}`hmax`: no separable commutative subalgebra of {lean}`D`
+containing {lean}`L` has larger dimension over {lean}`K`. -/
 theorem centralizer_eq_self_of_isSeparable_forall_finrank_le (L : Subalgebra K D)
     [IsMulCommutative L] [Algebra.IsSeparable K L]
     (hmax : ∀ M : Subalgebra K D, L ≤ M → IsMulCommutative M → Algebra.IsSeparable K M →

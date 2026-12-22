@@ -9,16 +9,20 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of a tower with topological stages
 
 The compatible families inherit the subspace topology of the product of the given stages.
-`ModuleTower.limWithTopology` presents the same algebraic submodule as `ModuleTower.lim`
-on a carrier that uses the given stage topologies. Evaluation is continuous, and continuity
-into the limit is coordinatewise. A compatible family of continuous linear maps lifts
-uniquely to the limit. Continuous transitions between Hausdorff stages make the limit
-closed in the product, and compact stages then make the limit compact.
+{forward (full := TauCeti.ModuleTower.limWithTopology)}`ModuleTower.limWithTopology` presents the
+same algebraic submodule as {name (full := TauCeti.ModuleTower.lim)}`ModuleTower.lim` on a carrier
+that uses the given stage topologies. Evaluation is continuous, and continuity into the limit is
+coordinatewise. A compatible family of continuous linear maps lifts uniquely to the limit.
+Continuous transitions between Hausdorff stages make the limit closed in the product, and compact
+stages then make the limit compact.
 -/
 
 public section
@@ -35,7 +39,7 @@ variable {R : Type u} [Ring R] (F : ModuleTower.{v} R)
 
 /-- The compatible families, used with the product-subspace topology when stages have
 topologies. The distinct submodule name lets this topology coexist with the discrete-stage
-limit topology on `F.lim`. -/
+limit topology on {lean}`F.lim`. -/
 def limWithTopology : Submodule R F.Product := F.lim
 
 /-- The product-subspace limit uses the same algebraic submodule as the algebraic limit. -/
@@ -78,7 +82,7 @@ theorem limWithTopologyπ_apply (n : ℕ) (x : F.limWithTopology) :
     F.limWithTopologyπ n x = x.val n := by
   simp [limWithTopologyπ]
 
-/-- The transition sends the projection at level `n + 1` to the projection at level `n`. -/
+/-- The transition sends the projection at level $`n + 1` to the projection at level {lean}`n`. -/
 -- Apply compatibility before a constructor or lift simplifies the successor projection.
 @[simp↓]
 theorem transition_limWithTopologyπ_succ (x : F.limWithTopology) (n : ℕ) :

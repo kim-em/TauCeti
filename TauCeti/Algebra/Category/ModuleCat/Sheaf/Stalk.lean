@@ -10,29 +10,32 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
 import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.Topology.Sheaves.Sheafify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module structures on stalks of sheaves of modules
 
-The stalk of a sheaf of modules over a sheaf of rings is a module over the ring stalk.
-For commutative coefficient rings, it also retains the module action
-of the original commutative ring stalk when the coefficient sheaf forgets commutativity.
-The instance `SheafOfModules.stalkModule` exposes Mathlib's commutative presheaf stalk module
-structure independently of the internal Hom construction. For ordinary ring coefficients,
-Mathlib's presheaf stalk instance applies directly to the underlying presheaf of modules.
+The stalk of a sheaf of modules over a sheaf of rings is a module over the ring stalk. For
+commutative coefficient rings, it also retains the module action of the original commutative ring
+stalk when the coefficient sheaf forgets commutativity. The instance
+{forward}`SheafOfModules.stalkModule` exposes Mathlib's commutative presheaf stalk module structure
+independently of the internal Hom construction. For ordinary ring coefficients, Mathlib's presheaf
+stalk instance applies directly to the underlying presheaf of modules.
 
-The linear equivalence `PresheafOfModules.sheafificationStalkEquiv` identifies a module
+The linear equivalence {forward}`PresheafOfModules.sheafificationStalkEquiv` identifies a module
 presheaf stalk with its sheafification stalk, preserving the original commutative-ring
 stalk as coefficient ring. Its forward and inverse maps are characterized on germs.
 
-If finitely many sections generate the restriction of a sheaf of modules to a neighbourhood of
-`x`, their germs span the stalk at `x` over the ring stalk
-(`SheafOfModules.GeneratingSections.span_germ_eq_top`). Thus a linear map out of the stalk of a
-sheaf of finite type is determined by its values on the germs of local generators.
+If finitely many sections generate the restriction of a sheaf of modules to a neighbourhood of $`x`,
+their germs span the stalk at $`x` over the ring stalk
+({forward}`SheafOfModules.GeneratingSections.span_germ_eq_top`). Thus a linear map out of the stalk
+of a sheaf of finite type is determined by its values on the germs of local generators.
 
 A morphism of sheaves of modules is a monomorphism exactly when all its stalk maps are injective
-(`SheafOfModules.mono_iff_forall_injective_stalkMapCommRing`), as for the underlying sheaves of
-abelian groups.
+({forward}`SheafOfModules.mono_iff_forall_injective_stalkMapCommRing`), as for the underlying
+sheaves of abelian groups.
 -/
 
 public section
@@ -168,8 +171,8 @@ namespace SheafOfModules
 variable {X : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
   {M : SheafOfModules.{u} (TauCeti.SheafOfModules.ringCatSheaf R)}
 
-/-- If finitely many sections generate the restriction of `M` to a neighbourhood `U` of `x`,
-their germs span the stalk of `M` at `x` over the ring stalk. -/
+/-- If finitely many sections generate the restriction of {lean}`M` to a neighbourhood {lean}`U` of
+{lean}`x`, their germs span the stalk of {lean}`M` at {lean}`x` over the ring stalk. -/
 theorem GeneratingSections.span_germ_eq_top {U : Opens X} (G : (M.over U).GeneratingSections)
     [Finite G.I] {x : X} (hx : x ∈ U) :
     Submodule.span ↑(TopCat.Presheaf.stalk R.obj x) (Set.range fun k ↦

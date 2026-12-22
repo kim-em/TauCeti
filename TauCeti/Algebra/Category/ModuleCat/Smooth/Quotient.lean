@@ -10,31 +10,35 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Twist
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete modules over quotient rings
 
-For a two-sided ideal `I` of a topological ring `A`, discrete modules over `A / I`
-are equivalent to discrete `A`-modules annihilated by `I`. The quotient carries its
+For a two-sided ideal $`I` of a topological ring $`A`, discrete modules over $`A / I`
+are equivalent to discrete $`A`-modules annihilated by $`I`. The quotient carries its
 quotient topology. No closedness or completeness assumption is needed for this
 comparison: continuity descends because the quotient projection is a quotient map.
 
-The inverse uses Mathlib's `Module.IsTorsionBySet.module`; both functors keep the
+The inverse uses Mathlib's {name}`Module.IsTorsionBySet.module`; both functors keep the
 underlying abelian groups and maps. This comparison allows central-character
 conditions to be presented by quotient algebras.
 
-The comparison is equivariant for twisting by ring automorphisms. If a monoid `H` acts on `A`
-by automorphisms preserving `I` with continuous inverses, the action descends to `A ⧸ I`
-(`MonoidHom.quotientRingAut`), both sides carry twisting actions
-(`Ideal.discreteQuotientMonoidalLeftAction`, `Ideal.discreteAnnihilatedMonoidalLeftAction`), and
-both functors of `Ideal.discreteQuotientEquivalence` are left-linear for them
-(`Ideal.leftLinearDiscreteQuotientEquivalenceFunctor`,
-`Ideal.leftLinearDiscreteQuotientEquivalenceInverse`). The lineators of the restriction functor
-are identity maps of the underlying modules.
+The comparison is equivariant for twisting by ring automorphisms. If a monoid $`H` acts on $`A` by
+automorphisms preserving $`I` with continuous inverses, the action descends to $`A / I`
+({name}`MonoidHom.quotientRingAut`), both sides carry twisting actions
+({forward}`Ideal.discreteQuotientMonoidalLeftAction`,
+{forward}`Ideal.discreteAnnihilatedMonoidalLeftAction`), and both functors of
+{forward}`Ideal.discreteQuotientEquivalence` are left-linear for them
+({forward}`Ideal.leftLinearDiscreteQuotientEquivalenceFunctor`,
+{forward}`Ideal.leftLinearDiscreteQuotientEquivalenceInverse`). The lineators of the restriction
+functor are identity maps of the underlying modules.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), §3.2,
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), §3.2,
   for discrete modules over completed enveloping algebras and their quotients.
 -/
 
@@ -75,7 +79,7 @@ theorem discreteModules_restrictScalars_quotient_iff (M : ModuleCat.{v} (A ⧸ I
     I.isQuotientMap_mkQ.isOpen_preimage
       (s := {a : A ⧸ I | a • m = x})
 
-/-- Restriction of discrete quotient modules to modules annihilated by `I`. -/
+/-- Restriction of discrete quotient modules to modules annihilated by {lean}`I`. -/
 -- Exposed so that the underlying modules are available in the lineator formulas below.
 @[expose]
 def discreteQuotientRestriction : (discreteModules.{v} (A ⧸ I)).FullSubcategory ⥤
@@ -319,8 +323,8 @@ variable {H : Type*} [Monoid H] (a : H →* RingAut A) (hI : ∀ h, I.map (a h :
 
 omit [I.IsTwoSided] in
 include hI ha in
-/-- Twisting by automorphisms that preserve `I` and have continuous inverses preserves the discrete
-modules annihilated by `I`. -/
+/-- Twisting by automorphisms that preserve {lean}`I` and have continuous inverses preserves the
+discrete modules annihilated by {lean}`I`. -/
 lemma isStableUnderLeftAction_discreteAnnihilatedModules :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
     (discreteAnnihilatedModules.{v} I).IsStableUnderLeftAction (Discrete H) :=
@@ -332,8 +336,8 @@ lemma isStableUnderLeftAction_discreteAnnihilatedModules :
       exact x.property
     exact (ModuleCat.restrictScalars.smul_def _ _ m).trans (@hM.2 m ⟨_, hx⟩)
 
-/-- The twisting action of `H` on the discrete `A`-modules annihilated by `I`: the element `h`
-acts by restriction of scalars along `(a h)⁻¹`. -/
+/-- The twisting action of {lean}`H` on the discrete {lean}`A`-modules annihilated by {lean}`I`: the
+element $`h` acts by restriction of scalars along $`(a h)^{-1}`. -/
 -- Exposed so that the action is definitionally the restriction of the twisting action on all
 -- modules, as needed to compare it with the twisting action on other full subcategories.
 @[expose, instance_reducible]
@@ -343,8 +347,8 @@ noncomputable def discreteAnnihilatedMonoidalLeftAction :
   letI := I.isStableUnderLeftAction_discreteAnnihilatedModules a hI ha
   inferInstance
 
-/-- The twisting action of `H` on the discrete `A ⧸ I`-modules, through the automorphisms
-`a.quotientRingAut I hI` of `A ⧸ I` induced by `a`. -/
+/-- The twisting action of {lean}`H` on the discrete $`A / I`-modules, through the automorphisms
+{lean}`a.quotientRingAut I hI` of $`A / I` induced by {lean}`a`. -/
 -- Exposed so that the action is definitionally the restriction of the twisting action on all
 -- `A ⧸ I`-modules, as needed to compare it with other actions.
 @[expose, instance_reducible]
@@ -355,10 +359,11 @@ noncomputable def discreteQuotientMonoidalLeftAction :
     fun h => a.continuous_quotientRingAut_symm I hI (ha h)
   inferInstance
 
-/-- The quotient presentation `discreteQuotientEquivalence I` is equivariant: restricting the
-scalars of a discrete `A ⧸ I`-module along the quotient map commutes with the twisting actions of
-`H` on `A ⧸ I` and on `A`. Both twists of a module `M` are restriction of scalars along
-`Ideal.Quotient.mk I ∘ (a h)⁻¹`, and the lineators are identity maps of `M`. -/
+/-- The quotient presentation {lean}`discreteQuotientEquivalence I` is equivariant: restricting the
+scalars of a discrete $`A / I`-module along the quotient map commutes with the twisting actions of
+{lean}`H` on $`A / I` and on {lean}`A`. Both twists of a module $`M` by $`h ∈ H` are restriction
+of scalars along $`\operatorname{mk}_I \circ a(h)^{-1}`, the inverse of $`a(h)` followed by
+{lean}`Ideal.Quotient.mk I`, and the lineators are identity maps of $`M`. -/
 @[instance_reducible]
 noncomputable def leftLinearDiscreteQuotientEquivalenceFunctor :
     letI := I.discreteQuotientMonoidalLeftAction.{v} a hI ha
@@ -406,8 +411,9 @@ lemma leftLinearDiscreteQuotientEquivalenceFunctor_δₗ_hom_apply (c : Discrete
   (Ideal.Quotient.mk I).leftLinearRestrictScalars_δₗ_apply (a := a) (b := a.quotientRingAut I hI)
     (fun h x => (a.quotientRingAut_apply_mk I hI h x).symm) c M.obj x
 
-/-- Descent of discrete modules annihilated by `I` to `A ⧸ I`-modules is equivariant for the
-twisting actions, as the inverse of the equivariant equivalence `discreteQuotientEquivalence I`.
+/-- Descent of discrete modules annihilated by {lean}`I` to $`A / I`-modules is equivariant for the
+twisting actions, as the inverse of the equivariant equivalence
+{lean}`discreteQuotientEquivalence I`.
 -/
 @[instance_reducible]
 noncomputable def leftLinearDiscreteQuotientEquivalenceInverse :

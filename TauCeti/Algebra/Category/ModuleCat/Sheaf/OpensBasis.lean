@@ -8,25 +8,28 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Topology.Sheaves.Sheaf
 import Mathlib.Topology.Sheaves.SheafCondition.Sites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of sheaves of modules on a basis of opens
 
-Let `R` be a sheaf of rings on a topological space `T`, and let `B` be a family of opens of `T`
-forming a basis of its topology. A family of `R(B i)`-linear maps `M(B i) → N(B i)` between the
-sections of two sheaves of `R`-modules, compatible with restriction along the inclusions
-`B i ≤ B j`, extends uniquely to a morphism `M ⟶ N` of sheaves of modules. The underlying morphism
-of sheaves of abelian groups is Mathlib's `TopCat.Sheaf.restrictHomEquivHom`; linearity over every
-open is checked locally on the basis.
+Let $`R` be a sheaf of rings on a topological space $`T`, and let $`B` be a family of opens of $`T`
+forming a basis of its topology. A family of $`R(B i)`-linear maps $`M(B i) \to N(B i)` between the
+sections of two sheaves of $`R`-modules, compatible with restriction along the inclusions
+$`B i \le B j`, extends uniquely to a morphism $`M \longrightarrow N` of sheaves of modules. The
+underlying morphism of sheaves of abelian groups is Mathlib's
+{name}`TopCat.Sheaf.restrictHomEquivHom`; linearity over every open is checked locally on the basis.
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.homOfIsBasis`: the morphism glued from linear maps on a basis;
-* `TauCeti.SheafOfModules.homOfIsBasis_app`: it restricts to the given maps on the basis;
-* `TauCeti.SheafOfModules.hom_ext_of_isBasis`: morphisms of sheaves of modules agreeing on the
-  sections over a basis are equal.
+* {forward}`TauCeti.SheafOfModules.homOfIsBasis`: the morphism glued from linear maps on a basis;
+* {forward}`TauCeti.SheafOfModules.homOfIsBasis_app`: it restricts to the given maps on the basis;
+* {forward}`TauCeti.SheafOfModules.hom_ext_of_isBasis`: morphisms of sheaves of modules agreeing on
+  the sections over a basis are equal.
 
-This file is adapted from `QPainleve.AlgebraicGeometry.Modules.Hom` in
+This file is adapted from the module QPainleve.AlgebraicGeometry.Modules.Hom in
 [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache 2.0).
 -/
 
@@ -50,7 +53,7 @@ variable (φ : ∀ i,
   (hφ : ∀ {i j} (f : B i ⟶ B j) (s : M.val.presheaf.obj (op (B j))),
     φ i (M.val.presheaf.map f.op s) = N.val.presheaf.map f.op (φ j s))
 
-/-- The morphism of underlying abelian presheaves glued from the maps `φ i` on the basis. -/
+/-- The morphism of underlying abelian presheaves glued from the maps $`\varphi i` on the basis. -/
 private def homOfIsBasisPresheaf : M.val.presheaf ⟶ N.val.presheaf :=
   TopCat.Sheaf.restrictHomEquivHom _ ⟨_, N.isSheaf⟩ hB
     { app i := AddCommGrpCat.ofHom (φ i.unop).toAddMonoidHom
@@ -73,13 +76,15 @@ private lemma homOfIsBasisPresheaf_smul (U : Opens T) (r : R.obj.obj (op U))
   exact (congrArg (φ i) (M.val.map_smul _ r x)).trans <| ((φ i).map_smul _ _).trans <|
     (congrArg (R.obj.map (homOfLE hiU).op r • ·) (hnat x)).trans (N.val.map_smul _ r _).symm
 
-/-- The morphism of sheaves of modules glued from a family of linear maps `φ i : M(B i) → N(B i)`
-on a basis `B` of the topology of `T` which commute with restriction. -/
+/-- The morphism of sheaves of modules glued from a family of linear maps
+$`\varphi i : M(B i) \to N(B i)` on a basis {lean}`B` of the topology of {lean}`T` which commute
+with restriction. -/
 def homOfIsBasis : M ⟶ N :=
   ⟨PresheafOfModules.homMk (homOfIsBasisPresheaf hB φ hφ)
     (fun U ↦ homOfIsBasisPresheaf_smul hB φ hφ U.unop)⟩
 
-/-- On the sections over a basis open `B i`, the glued morphism is the given map `φ i`. -/
+/-- On the sections over a basis open {lean}`B i`, the glued morphism is the given map {lean}`φ i`.
+-/
 @[simp]
 theorem homOfIsBasis_app (i : ι) (x : M.val.presheaf.obj (op (B i))) :
     (homOfIsBasis hB φ hφ).val.app (op (B i)) x = φ i x :=
@@ -89,7 +94,7 @@ end
 
 include hB in
 /-- Two morphisms of sheaves of modules are equal if they agree on the sections over every open of
-a basis of the topology of `T`. -/
+a basis of the topology of {lean}`T`. -/
 theorem hom_ext_of_isBasis {f g : M ⟶ N}
     (h : ∀ i (x : M.val.presheaf.obj (op (B i))),
       f.val.app (op (B i)) x = g.val.app (op (B i)) x) :

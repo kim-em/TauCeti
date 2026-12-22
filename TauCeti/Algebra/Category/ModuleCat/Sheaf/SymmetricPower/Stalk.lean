@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Stalk
 
+set_option doc.verso true
+
 /-!
 # Stalks of symmetric powers of sheaves of modules
 
-The stalk of a sheaf symmetric power `Symⁿ M` at `x` is the symmetric power `Symⁿ (M_x)` over the
-ring stalk. The equivalence sends the germ of a sheafified symmetric tensor to its image under the
-germ map, and it is natural in the module sheaf. It combines
-`PresheafOfModules.symmetricPowerStalkEquiv` with invariance of stalks under sheafification.
+The stalk of a sheaf symmetric power $`\operatorname{Sym}^n M` at $`x` is the symmetric power
+$`\operatorname{Sym}^n (M_x)` over the ring stalk. The equivalence sends the germ of a sheafified
+symmetric tensor to its image under the germ map, and it is natural in the module sheaf. It combines
+{name}`PresheafOfModules.symmetricPowerStalkEquiv` with invariance of stalks under sheafification.
 
 ## References
 
@@ -37,8 +39,8 @@ namespace SheafOfModules
 variable {X : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
   (M : SheafOfModules.{u} (ringCatSheaf R)) (x : X) (n : ℕ)
 
-/-- The stalk of the `n`-th symmetric power of a sheaf of modules is canonically the `n`-th
-symmetric power of its stalk. -/
+/-- The stalk of the {lean}`n`-th symmetric power of a sheaf of modules is canonically the
+{lean}`n`-th symmetric power of its stalk. -/
 def symmetricPowerStalkEquiv :
     ↑(stalk ((symmetricPower R n).obj M).val.presheaf x) ≃ₗ[↑(stalk R.obj x)]
       homogeneousSubmodule ↑(stalk R.obj x) ↑(stalk M.val.presheaf x) n :=
@@ -48,7 +50,7 @@ def symmetricPowerStalkEquiv :
   e ≪≫ₗ (P.sheafificationStalkEquiv R x).symm ≪≫ₗ M.val.symmetricPowerStalkEquiv x n
 
 /-- The stalk equivalence sends the germ of the sheafification of a sectionwise symmetric tensor
-`t` over `U` to the image of `t` under the germ map of `M` on `U`. -/
+{lean}`t` over {lean}`U` to the image of {lean}`t` under the germ map of {lean}`M` on {lean}`U`. -/
 @[simp]
 theorem symmetricPowerStalkEquiv_germ (U : Opens X) (hx : x ∈ U)
     (t : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val (op U)).symmetricPower n) :
@@ -81,8 +83,8 @@ theorem symmetricPowerStalkEquiv_germ (U : Opens X) (hx : x ∈ U)
     ((congrArg (P.sheafificationStalkEquiv R x).symm ?_).trans h₃)
   exact (PresheafOfModules.stalkLinearEquivCommRing_apply x e _).trans (h₁.trans (congrArg _ h₂))
 
-/-- The inverse stalk equivalence sends the image of a sectionwise symmetric tensor `t` over `U`
-under the germ map to the germ of the sheafification of `t`. -/
+/-- The inverse stalk equivalence sends the image of a sectionwise symmetric tensor {lean}`t` over
+{lean}`U` under the germ map to the germ of the sheafification of {lean}`t`. -/
 @[simp]
 theorem symmetricPowerStalkEquiv_symm_homogeneousSubmoduleMapₛₗ (U : Opens X) (hx : x ∈ U)
     (t : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val (op U)).symmetricPower n) :
@@ -97,8 +99,8 @@ theorem symmetricPowerStalkEquiv_symm_homogeneousSubmoduleMapₛₗ (U : Opens X
   (M.symmetricPowerStalkEquiv x n).symm_apply_eq.mpr
     (M.symmetricPowerStalkEquiv_germ x n U hx t).symm
 
-/-- The presheaf naturality of `PresheafOfModules.symmetricPowerStalkEquiv`, on the germ of a
-sectionwise symmetric tensor `t` over `U`. -/
+/-- The presheaf naturality of {name}`PresheafOfModules.symmetricPowerStalkEquiv`, on the germ of a
+sectionwise symmetric tensor {lean}`t` over {lean}`U`. -/
 private theorem homogeneousSubmoduleMapₛₗ_germSemilinear_map_app
     {N : SheafOfModules.{u} (ringCatSheaf R)} (g : M ⟶ N) (U : Opens X) (hx : x ∈ U)
     (t : (PresheafOfModulesOfCommRing.obj (R := R.obj) M.val (op U)).symmetricPower n) :

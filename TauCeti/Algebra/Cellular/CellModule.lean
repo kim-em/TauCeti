@@ -9,26 +9,35 @@ public import TauCeti.Algebra.Cellular.Basic
 public import Mathlib.LinearAlgebra.Matrix.Action
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cell modules and their radicals
 
-A cellular basis gives a left module for each cell, with its canonical symmetric bilinear
-form. Cellular basis vectors from cells distinct from and not strictly above a cell (and more
-generally the inclusive cell ideal `leSpan ν` whenever `¬ μ ≤ ν`) act by zero on `CellModule μ`,
-and any vector annihilated by lower cells in a left `A`-module `S` induces an `A`-linear
-evaluation map `cellModuleHom` out of the cell module. Conversely, reading off the coordinates of
-an element on a fixed column `t₀` of a cell gives the column projection `toCellModule` from the
-algebra onto the cell module. It is `A`-linear on the left ideal spanned by the `C μ u t₀` and
+A cellular basis gives a left module for each cell, with its canonical symmetric bilinear form.
+Cellular basis vectors from cells distinct from and not strictly above a cell (and more generally
+the inclusive cell ideal $`\operatorname{leSpan}(\nu)` whenever $`\neg \mu \le \nu`) act by zero on
+$`\operatorname{CellModule}(\mu)`, and any vector annihilated by lower cells in a left $`A`-module
+$`S` induces an $`A`-linear evaluation map
+{forward (full := TauCeti.CellularBasis.cellModuleHom)}`cellModuleHom` out of the cell module.
+Conversely, reading off the coordinates of an element on a fixed column $`t_0` of a cell gives the
+column projection {forward (full := TauCeti.CellularBasis.toCellModule)}`toCellModule` from the
+algebra onto the cell module. It is $`A`-linear on the left ideal spanned by the $`C \mu u t_0` and
 the lower cells, and its kernel there is the span of the lower cells. Whenever a cell has nonzero
-form over a ring without zero divisors, any nonzero `A`-linear map
-`CellModule ν →ₗ[A] CellModule μ` forces `μ = ν ∨ μ < ν`; when an entry of the Gram matrix is a
-unit (in particular, whenever the form is nonzero over a field), the cell module is cyclically
-generated over `leSpan ν` by a single standard basis vector. Transporting a cellular basis along
-an `R`-algebra equivalence (`CellularBasis.map`) induces an `R`-linear equivalence
-`mapCellModuleEquiv` of cell modules intertwining the algebra actions, cell forms, and cell
-radicals, and equal cellular bases have cell modules identified by the coordinate-preserving
-`A`-linear equivalence `cellModuleEquivOfEq`.
+form over a ring without zero divisors, any nonzero $`A`-linear map from
+{forward (full := TauCeti.CellularBasis.CellModule)}`CellModule` $`\nu` to
+{forward (full := TauCeti.CellularBasis.CellModule)}`CellModule` $`\mu` forces
+$`\mu = \nu \lor \mu < \nu`; when an entry of the Gram matrix is a unit (in particular, whenever the
+form is nonzero over a field), the cell module is cyclically generated over
+$`\operatorname{leSpan}(\nu)` by a single standard basis vector. Transporting a cellular basis along
+an $`R`-algebra equivalence ({name (full := TauCeti.CellularBasis.map)}`CellularBasis.map`) induces
+an $`R`-linear equivalence
+{forward (full := TauCeti.CellularBasis.mapCellModuleEquiv)}`mapCellModuleEquiv` of cell modules
+intertwining the algebra actions, cell forms, and cell radicals, and equal cellular bases have cell
+modules identified by the coordinate-preserving $`A`-linear equivalence
+{forward (full := TauCeti.CellularBasis.cellModuleEquivOfEq)}`cellModuleEquivOfEq`.
 
 The radical of the form is an algebra submodule; because the form is symmetric, its
 nondegeneracy is equivalent to triviality of the cell radical, which holds whenever the Gram
@@ -38,13 +47,15 @@ with nonzero form has a simple quotient and is itself simple precisely when its 
 and any nonempty cell with trivial radical is simple. These are the modules from which the simple
 modules of a cellular algebra are classified.
 
-The module uses the existing matrix representation `CellularBasis.cellRep`; its underlying
-scalar module is identified with the functions on the cell's index set by `cellModuleEquiv`.
-No finiteness of the set of cells is required.
+The module uses the existing matrix representation
+{name (full := TauCeti.CellularBasis.cellRep)}`CellularBasis.cellRep`; its underlying scalar module
+is identified with the functions on the cell's index set by
+{forward (full := TauCeti.CellularBasis.cellModuleEquiv)}`cellModuleEquiv`. No finiteness of the set
+of cells is required.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Definition 2.1, Proposition 2.4, and Lemma 2.5. The cell modules and simple radical quotients
   constructed here lead to the classification in Theorem 3.4; this file does not prove
   completeness or pairwise non-isomorphism.
@@ -63,11 +74,11 @@ variable {R A Λ : Type*} [CommRing R] [Ring A] [Algebra R A] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)] [∀ μ, DecidableEq (M μ)]
   (c : CellularBasis R A M)
 
-/-- The left cell module of a cellular basis at `μ`. Its vectors have coordinates indexed by
-`M μ`, and the algebra acts through `cellRep`. The type synonym is exposed because the
+/-- The left cell module of a cellular basis at {lean}`μ`. Its vectors have coordinates indexed by
+{lean}`M μ`, and the algebra acts through {name}`cellRep`. The type synonym is exposed because the
 transported additive and module instances require its underlying function type during
-compilation; coordinates and the algebra action are provided by `cellModuleEquiv` and
-`cellModuleEquiv_smul`. -/
+compilation; coordinates and the algebra action are provided by {forward}`cellModuleEquiv` and
+{forward}`cellModuleEquiv_smul`. -/
 @[expose]
 def CellModule (_c : CellularBasis R A M) (μ : Λ) : Type _ := M μ → R
 
@@ -85,7 +96,7 @@ noncomputable instance (μ : Λ) : Module A (c.CellModule μ) :=
 def cellModuleEquiv (μ : Λ) : c.CellModule μ ≃ₗ[R] (M μ → R) :=
   LinearEquiv.refl R (M μ → R)
 
-/-- The defining algebra action on the cell module is matrix multiplication by `cellRep`. -/
+/-- The defining algebra action on the cell module is matrix multiplication by {name}`cellRep`. -/
 @[simp]
 theorem cellModuleEquiv_smul (μ : Λ) (a : A) (x : c.CellModule μ) :
     c.cellModuleEquiv μ (a • x) = c.cellRep μ a *ᵥ c.cellModuleEquiv μ x :=
@@ -103,7 +114,8 @@ instance (μ : Λ) : Module.Finite R (c.CellModule μ) :=
   Module.Finite.equiv (c.cellModuleEquiv μ).symm
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- The cell module of a cell `μ` is free of rank the cardinality of the index set `M μ`. -/
+/-- The cell module of a cell {lean}`μ` is free of rank the cardinality of the index set
+{lean}`M μ`. -/
 theorem finrank_cellModule [StrongRankCondition R] (μ : Λ) :
     finrank R (c.CellModule μ) = Fintype.card (M μ) :=
   (c.cellModuleEquiv μ).finrank_eq.trans (finrank_fintype_fun_eq_card R)
@@ -124,7 +136,7 @@ theorem cellBasis_repr_apply (μ : Λ) (x : c.CellModule μ) (s : M μ) :
     (c.cellBasis μ).repr x s = c.cellModuleEquiv μ x s := by
   simp [cellBasis]
 
-/-- The canonical bilinear form of the cell module, whose matrix is `gramMatrix`. -/
+/-- The canonical bilinear form of the cell module, whose matrix is {name}`gramMatrix`. -/
 noncomputable def cellForm (μ : Λ) : LinearMap.BilinForm R (c.CellModule μ) :=
   (c.gramMatrix μ).toBilin'.comp (c.cellModuleEquiv μ).toLinearMap
     (c.cellModuleEquiv μ).toLinearMap
@@ -140,7 +152,8 @@ theorem cellForm_cellBasis (μ : Λ) (s t : M μ) :
     c.cellForm μ (c.cellBasis μ s) (c.cellBasis μ t) = c.gramMatrix μ s t := by
   simp [cellForm, Matrix.toBilin'_single]
 
-/-- The matrix of `c.cellForm μ` in the standard cell basis `c.cellBasis μ` is `c.gramMatrix μ`. -/
+/-- The matrix of {lean}`c.cellForm μ` in the standard cell basis {lean}`c.cellBasis μ` is
+{lean}`c.gramMatrix μ`. -/
 @[simp]
 theorem toMatrix_cellBasis_cellForm (μ : Λ) :
     LinearMap.BilinForm.toMatrix (c.cellBasis μ) (c.cellForm μ) = c.gramMatrix μ := by
@@ -182,33 +195,35 @@ theorem basis_smul (μ : Λ) (s t : M μ) (x : c.CellModule μ) :
   simp [cellForm_apply, Matrix.mulVec, dotProduct, c.cellRep_basis, Pi.single_apply,
     Finset.sum_ite_irrel, ite_mul]
 
-/-- A cellular basis vector from a cell `ν` with `μ ≠ ν` and `¬ μ < ν` annihilates
-`c.CellModule μ`. -/
+/-- A cellular basis vector from a cell {lean}`ν` with $`\mu \ne \nu` and $`\neg \mu < \nu`
+annihilates {lean}`c.CellModule μ`. -/
 theorem basis_smul_eq_zero_of_ne_of_not_lt {μ ν : Λ} (hne : μ ≠ ν) (hnlt : ¬ μ < ν) (x y : M ν)
     (w : c.CellModule μ) : c.basis ⟨ν, x, y⟩ • w = 0 := by
   apply (c.cellModuleEquiv μ).injective
   rw [cellModuleEquiv_smul, c.cellRep_basis_of_ne_of_not_lt hne hnlt, Matrix.zero_mulVec, map_zero]
 
-/-- A cellular basis vector from a cell `ν` with `¬ μ ≤ ν` annihilates `c.CellModule μ`. -/
+/-- A cellular basis vector from a cell {lean}`ν` with $`\neg \mu \le \nu` annihilates
+{lean}`c.CellModule μ`. -/
 theorem basis_smul_eq_zero_of_not_le {μ ν : Λ} (h : ¬ μ ≤ ν) (x y : M ν)
     (w : c.CellModule μ) : c.basis ⟨ν, x, y⟩ • w = 0 :=
   c.basis_smul_eq_zero_of_ne_of_not_lt (fun hEq ↦ h hEq.le) (fun hlt ↦ h hlt.le) x y w
 
-/-- `A(≤ν)` acts as zero on `c.CellModule μ` whenever `¬ μ ≤ ν`. -/
+/-- $`A(\le\nu)` acts as zero on {lean}`c.CellModule μ` whenever $`\neg \mu \le \nu`. -/
 theorem smul_eq_zero_of_mem_leSpan {ν μ : Λ} (h : ¬ μ ≤ ν) {x : A} (hx : x ∈ c.leSpan ν)
     (m : c.CellModule μ) : x • m = 0 := by
   apply (c.cellModuleEquiv μ).injective
   simp [c.cellRep_eq_zero_of_mem_leSpan h hx]
 
-/-- `A(≤ν)` acts as zero on any quotient of `c.CellModule μ` whenever `¬ μ ≤ ν`. -/
+/-- $`A(\le\nu)` acts as zero on any quotient of {lean}`c.CellModule μ` whenever
+$`\neg \mu \le \nu`. -/
 theorem smul_quotient_eq_zero_of_mem_leSpan {ν μ : Λ} (h : ¬ μ ≤ ν) {x : A} (hx : x ∈ c.leSpan ν)
     {N : Submodule A (c.CellModule μ)} (m : c.CellModule μ ⧸ N) : x • m = 0 := by
   induction m using Submodule.Quotient.induction_on with
   | _ y =>
     rw [← Submodule.Quotient.mk_smul, c.smul_eq_zero_of_mem_leSpan h hx, Submodule.Quotient.mk_zero]
 
-/-- If `c.gramMatrix ν t s` is a unit, then every element of `c.CellModule ν` lies in the
-`c.leSpan ν`-orbit of `c.cellBasis ν s`. -/
+/-- If {lean}`c.gramMatrix ν t s` is a unit, then every element of {lean}`c.CellModule ν` lies in
+the {lean}`c.leSpan ν`-orbit of {lean}`c.cellBasis ν s`. -/
 theorem exists_mem_leSpan_smul_cellBasis_eq {ν : Λ} {t s : M ν}
     (hts : IsUnit (c.gramMatrix ν t s)) (x : c.CellModule ν) :
     ∃ a ∈ c.leSpan ν, a • c.cellBasis ν s = x := by
@@ -224,8 +239,8 @@ theorem exists_mem_leSpan_smul_cellBasis_eq {ν : Λ} {t s : M ν}
   simp_rw [hstep]
   exact (c.cellBasis ν).sum_repr x
 
-/-- Over a commutative ring without zero divisors, a nonzero `A`-linear map from a cell module with
-nonzero form into another cell module forces `μ = ν ∨ μ < ν`. -/
+/-- Over a commutative ring without zero divisors, a nonzero {lean}`A`-linear map from a cell module
+with nonzero form into another cell module forces $`\mu = \nu \lor \mu < \nu`. -/
 theorem eq_or_lt_of_linearMap_cellModule_ne_zero [NoZeroDivisors R] {ν μ : Λ}
     (hν : c.cellForm ν ≠ 0) {f : c.CellModule ν →ₗ[A] c.CellModule μ} (hf : f ≠ 0) :
     μ = ν ∨ μ < ν := by
@@ -246,16 +261,17 @@ theorem eq_or_lt_of_linearMap_cellModule_ne_zero [NoZeroDivisors R] {ν μ : Λ}
   ext x
   exact LinearMap.congr_fun hres x
 
-/-- Order form of `eq_or_lt_of_linearMap_cellModule_ne_zero`: over a commutative ring without zero
-divisors, a nonzero `A`-linear map `c.CellModule ν →ₗ[A] c.CellModule μ` from a cell with nonzero
-form implies `μ ≤ ν`. -/
+/-- Order form of {name}`eq_or_lt_of_linearMap_cellModule_ne_zero`: over a commutative ring without
+zero divisors, a nonzero {lean}`A`-linear map {lean}`c.CellModule ν →ₗ[A] c.CellModule μ` from a
+cell with nonzero form implies $`\mu \le \nu`. -/
 theorem le_of_linearMap_cellModule_ne_zero [NoZeroDivisors R] {ν μ : Λ}
     (hν : c.cellForm ν ≠ 0) {f : c.CellModule ν →ₗ[A] c.CellModule μ} (hf : f ≠ 0) : μ ≤ ν :=
   le_of_eq_or_lt (c.eq_or_lt_of_linearMap_cellModule_ne_zero hν hf)
 
-/-- Given a left `A`-module `S`, an index `t₀ : M μ`, and a vector `x₀ : S` annihilated by
-`c.lowerSpan μ`, standard coordinates induce an `A`-linear homomorphism `c.CellModule μ →ₗ[A] S`
-sending `c.cellBasis μ u` to `c.basis ⟨μ, u, t₀⟩ • x₀`. -/
+/-- Given a left {lean}`A`-module {lean}`S`, an index {lean}`t₀ : M μ`, and a vector $`x_0 : S`
+annihilated by {lean}`c.lowerSpan μ`, standard coordinates induce an {lean}`A`-linear homomorphism
+{lean}`c.CellModule μ →ₗ[A] S` sending {lean}`c.cellBasis μ` at $`u` to
+{lean}`fun u => c.basis ⟨μ, u, t₀⟩ • x₀` at $`u`. -/
 noncomputable def cellModuleHom {S : Type*} [AddCommGroup S] [Module A S] {μ : Λ} (t₀ : M μ)
     (x₀ : S) (hlow : ∀ z ∈ c.lowerSpan μ, z • x₀ = 0) : c.CellModule μ →ₗ[A] S where
   toFun w := ∑ u, algebraMap R A (c.cellModuleEquiv μ w u) • (c.basis ⟨μ, u, t₀⟩ • x₀)
@@ -290,15 +306,15 @@ noncomputable def cellModuleHom {S : Type*} [AddCommGroup S] [Module A S] {μ : 
       congrArg (· • (c.basis ⟨μ, q, t₀⟩ • x₀))
         ((congrArg (algebraMap R A) (mul_comm _ _)).trans (map_mul _ _ _))
 
-/-- Evaluating `cellModuleHom` on a vector expands it in the standard cell coordinates. -/
+/-- Evaluating {name}`cellModuleHom` on a vector expands it in the standard cell coordinates. -/
 theorem cellModuleHom_apply {S : Type*} [AddCommGroup S] [Module A S] {μ : Λ} (t₀ : M μ)
     (x₀ : S) (hlow : ∀ z ∈ c.lowerSpan μ, z • x₀ = 0) (w : c.CellModule μ) :
     c.cellModuleHom t₀ x₀ hlow w =
       ∑ u, algebraMap R A (c.cellModuleEquiv μ w u) • (c.basis ⟨μ, u, t₀⟩ • x₀) :=
   (rfl)
 
-/-- `cellModuleHom` sends the standard basis vector `c.cellBasis μ s` to
-`c.basis ⟨μ, s, t₀⟩ • x₀`. -/
+/-- {name}`cellModuleHom` sends the standard basis vector {lean}`c.cellBasis μ s` to
+{lean}`c.basis ⟨μ, s, t₀⟩ • x₀`. -/
 @[simp]
 theorem cellModuleHom_cellBasis {S : Type*} [AddCommGroup S] [Module A S] {μ : Λ} (t₀ : M μ)
     (x₀ : S) (hlow : ∀ z ∈ c.lowerSpan μ, z • x₀ = 0) (s : M μ) :
@@ -311,23 +327,24 @@ section ColumnProjection
 
 omit [∀ μ, DecidableEq (M μ)]
 
-/-- The `R`-linear map `A → W(μ)` reading off the coordinates of an element on the column `t₀` of
-the cell `μ`: the coordinate of `c.toCellModule μ t₀ x` at `u` is the coefficient of `C μ u t₀`
-in `x`. It sends `C μ s t₀` to the standard basis vector at `s`
-(`TauCeti.CellularBasis.toCellModule_basis`) and kills `A(<μ)`. On the left ideal spanned by the
-`C μ u t₀` and `A(<μ)` it is `A`-linear (`TauCeti.CellularBasis.toCellModule_mul`), with kernel
-`A(<μ)` (`TauCeti.CellularBasis.toCellModule_eq_zero_iff`). -/
+/-- The {lean}`R`-linear map $`A \to W(\mu)` reading off the coordinates of an element on the column
+{lean}`t₀` of the cell {lean}`μ`: the coordinate of $`\operatorname{toCellModule}(\mu, t_0, x)` at
+$`u` is the coefficient of $`C \mu u t_0` in $`x`. It sends $`C \mu s t_0` to the standard basis
+vector at $`s` ({forward}`TauCeti.CellularBasis.toCellModule_basis`) and kills $`A(<\mu)`. On the
+left ideal spanned by the $`C \mu u t_0` and $`A(<\mu)` it is {lean}`A`-linear
+({forward}`TauCeti.CellularBasis.toCellModule_mul`), with kernel $`A(<\mu)`
+({forward}`TauCeti.CellularBasis.toCellModule_eq_zero_iff`). -/
 noncomputable def toCellModule (μ : Λ) (t₀ : M μ) : A →ₗ[R] c.CellModule μ :=
   (c.cellModuleEquiv μ).symm.toLinearMap ∘ₗ LinearMap.pi fun u ↦ c.basis.coord ⟨μ, u, t₀⟩
 
-/-- The coordinates of `c.toCellModule μ t₀ x` are the coordinates of `x` on the column `t₀` of
-the cell `μ`. -/
+/-- The coordinates of {lean}`c.toCellModule μ t₀ x` are the coordinates of {lean}`x` on the column
+{lean}`t₀` of the cell {lean}`μ`. -/
 @[simp]
 theorem cellModuleEquiv_toCellModule (μ : Λ) (t₀ : M μ) (x : A) (u : M μ) :
     c.cellModuleEquiv μ (c.toCellModule μ t₀ x) u = c.basis.repr x ⟨μ, u, t₀⟩ := by
   simp [toCellModule]
 
-/-- The column projection sends `C μ s t₀` to the standard basis vector at `s`. -/
+/-- The column projection sends $`C \mu s t_0` to the standard basis vector at {lean}`s`. -/
 @[simp]
 theorem toCellModule_basis (μ : Λ) (s t₀ : M μ) :
     c.toCellModule μ t₀ (c.basis ⟨μ, s, t₀⟩) = c.cellBasis μ s := by
@@ -336,15 +353,15 @@ theorem toCellModule_basis (μ : Λ) (s t₀ : M μ) :
   ext u
   simp [Pi.single_apply, Finsupp.single_apply, eq_comm]
 
-/-- The column projection kills `A(<μ)`. -/
+/-- The column projection kills $`A(<\mu)`. -/
 theorem toCellModule_eq_zero_of_mem_lowerSpan {μ : Λ} (t₀ : M μ) {x : A}
     (hx : x ∈ c.lowerSpan μ) : c.toCellModule μ t₀ x = 0 := by
   apply (c.cellModuleEquiv μ).injective
   ext u
   simpa using c.mem_lowerSpan_iff.1 hx ⟨μ, u, t₀⟩ (lt_irrefl μ)
 
-/-- Left multiplication keeps the column `t₀` of the cell `μ` modulo `A(<μ)`: `a * C μ s t₀` lies
-in the span of the `C μ u t₀` plus `A(<μ)`. -/
+/-- Left multiplication keeps the column {lean}`t₀` of the cell {lean}`μ` modulo $`A(<\mu)`:
+$`a \cdot C(\mu, s, t_0)` lies in the span of the $`C \mu u t_0` plus $`A(<\mu)`. -/
 theorem mul_basis_mem_span_sup_lowerSpan (a : A) (μ : Λ) (s t₀ : M μ) :
     a * c.basis ⟨μ, s, t₀⟩ ∈
       Submodule.span R (Set.range fun u ↦ c.basis ⟨μ, u, t₀⟩) ⊔ c.lowerSpan μ := by
@@ -355,8 +372,8 @@ theorem mul_basis_mem_span_sup_lowerSpan (a : A) (μ : Λ) (s t₀ : M μ) :
     (Submodule.sum_mem _ fun u _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨u, rfl⟩))
     (c.mul_basis_sub_sum_mem a μ s t₀)
 
-/-- An element of the span of the `C μ u t₀` plus `A(<μ)` is, modulo `A(<μ)`, the combination of
-the `C μ u t₀` with its coordinates on the column `t₀`. -/
+/-- An element of the span of the $`C \mu u t_0` plus $`A(<\mu)` is, modulo $`A(<\mu)`, the
+combination of the $`C \mu u t_0` with its coordinates on the column {lean}`t₀`. -/
 private theorem exists_eq_sum_add_of_mem_span_sup_lowerSpan {μ : Λ} {t₀ : M μ} {x : A}
     (hx : x ∈ Submodule.span R (Set.range fun u ↦ c.basis ⟨μ, u, t₀⟩) ⊔ c.lowerSpan μ) :
     ∃ l ∈ c.lowerSpan μ,
@@ -370,8 +387,8 @@ private theorem exists_eq_sum_add_of_mem_span_sup_lowerSpan {μ : Λ} {t₀ : M 
   classical
   simp [hlu, Finsupp.single_apply]
 
-/-- On the span of the `C μ u t₀` plus `A(<μ)`, the kernel of the column projection is
-`A(<μ)`. -/
+/-- On the span of the $`C \mu u t_0` plus $`A(<\mu)`, the kernel of the column projection is
+$`A(<\mu)`. -/
 theorem toCellModule_eq_zero_iff {μ : Λ} {t₀ : M μ} {x : A}
     (hx : x ∈ Submodule.span R (Set.range fun u ↦ c.basis ⟨μ, u, t₀⟩) ⊔ c.lowerSpan μ) :
     c.toCellModule μ t₀ x = 0 ↔ x ∈ c.lowerSpan μ := by
@@ -384,8 +401,9 @@ theorem toCellModule_eq_zero_iff {μ : Λ} {t₀ : M μ} {x : A}
 
 end ColumnProjection
 
-/-- The column projection sends `a * C μ s t₀` to `a` acting on the standard basis vector at `s`:
-it is the column-projection form of the action of `A` on the cell module through `cellRep`. -/
+/-- The column projection sends $`a \cdot C(\mu, s, t_0)` to {lean}`a` acting on the standard basis
+vector at {lean}`s`: it is the column-projection form of the action of {lean}`A` on the cell module
+through {name}`cellRep`. -/
 @[simp]
 theorem toCellModule_mul_basis (a : A) (μ : Λ) (s t₀ : M μ) :
     c.toCellModule μ t₀ (a * c.basis ⟨μ, s, t₀⟩) = a • c.cellBasis μ s := by
@@ -396,8 +414,9 @@ theorem toCellModule_mul_basis (a : A) (μ : Λ) (s t₀ : M μ) :
   ext v
   simp [Matrix.mulVec, dotProduct, Pi.single_apply, eq_comm]
 
-/-- On the span of the `C μ u t₀` and `A(<μ)`, a left ideal by
-`TauCeti.CellularBasis.mul_basis_mem_span_sup_lowerSpan`, the column projection is `A`-linear. -/
+/-- On the span of the $`C \mu u t_0` and $`A(<\mu)`, a left ideal by
+{name}`TauCeti.CellularBasis.mul_basis_mem_span_sup_lowerSpan`, the column projection is
+{lean}`A`-linear. -/
 theorem toCellModule_mul {μ : Λ} {t₀ : M μ} (a : A) {x : A}
     (hx : x ∈ Submodule.span R (Set.range fun u ↦ c.basis ⟨μ, u, t₀⟩) ⊔ c.lowerSpan μ) :
     c.toCellModule μ t₀ (a * x) = a • c.toCellModule μ t₀ x := by
@@ -445,27 +464,30 @@ theorem restrictScalars_cellRadical (μ : Λ) :
 theorem cellRadical_eq_top_iff (μ : Λ) : c.cellRadical μ = ⊤ ↔ c.cellForm μ = 0 := by
   simp [Submodule.eq_top_iff', LinearMap.ext_iff]
 
-/-- Because `c.cellForm μ` is symmetric, it is nondegenerate (`SeparatingLeft ∧ SeparatingRight`)
-if and only if `c.cellRadical μ = ⊥`. -/
+/-- Because {lean}`c.cellForm μ` is symmetric, it is nondegenerate
+({name (full := LinearMap.SeparatingLeft)}`SeparatingLeft` ∧
+{name (full := LinearMap.SeparatingRight)}`SeparatingRight`) if and only if
+{lean}`c.cellRadical μ = ⊥`. -/
 theorem nondegenerate_cellForm_iff_cellRadical_eq_bot (μ : Λ) :
     (c.cellForm μ).Nondegenerate ↔ c.cellRadical μ = ⊥ := by
   simp only [(c.isSymm_cellForm μ).isRefl.nondegenerate_iff_separatingLeft,
     LinearMap.SeparatingLeft, Submodule.eq_bot_iff, mem_cellRadical]
 
-/-- The Gram matrix `c.gramMatrix μ` is nondegenerate if and only if `c.cellRadical μ = ⊥`. -/
+/-- The Gram matrix {lean}`c.gramMatrix μ` is nondegenerate if and only if
+{lean}`c.cellRadical μ = ⊥`. -/
 theorem nondegenerate_gramMatrix_iff_cellRadical_eq_bot (μ : Λ) :
     (c.gramMatrix μ).Nondegenerate ↔ c.cellRadical μ = ⊥ := by
   rw [← c.toMatrix_cellBasis_cellForm μ, LinearMap.BilinForm.nondegenerate_toMatrix_iff,
     c.nondegenerate_cellForm_iff_cellRadical_eq_bot]
 
-/-- Over any commutative ring, if `(c.gramMatrix μ).det` is a non-zero-divisor, then
-`c.cellRadical μ = ⊥`. -/
+/-- Over any commutative ring, if {lean}`(c.gramMatrix μ).det` is a non-zero-divisor, then
+{lean}`c.cellRadical μ = ⊥`. -/
 theorem cellRadical_eq_bot_of_det_gramMatrix_mem_nonZeroDivisors {μ : Λ}
     (h : (c.gramMatrix μ).det ∈ nonZeroDivisors R) : c.cellRadical μ = ⊥ :=
   (c.nondegenerate_gramMatrix_iff_cellRadical_eq_bot μ).mp (.of_det_mem_nonZeroDivisors h)
 
-/-- An `R`-linear equivalence between cell modules that preserves the cell forms identifies the
-cell radicals. -/
+/-- An {lean}`R`-linear equivalence between cell modules that preserves the cell forms identifies
+the cell radicals. -/
 theorem apply_mem_cellRadical_iff {B Λ' : Type*} [Ring B] [Algebra R B] [Preorder Λ']
     {M' : Λ' → Type*} [∀ ν, Fintype (M' ν)] [∀ ν, DecidableEq (M' ν)]
     {c' : CellularBasis R B M'} {μ : Λ} {ν : Λ'} (e : c.CellModule μ ≃ₗ[R] c'.CellModule ν)
@@ -481,10 +503,11 @@ section OfEq
 
 variable {c} {c' : CellularBasis R A M}
 
-/-- The `A`-linear equivalence between the cell modules of two equal cellular bases, preserving
-coordinates in the standard cell basis. It identifies the cell modules of cellular bases that are
-equal but not definitionally so, for instance a transported basis `c.map e` with a rescaled basis
-`c'.rescale w`. -/
+/-- The {lean}`A`-linear equivalence between the cell modules of two equal cellular bases,
+preserving coordinates in the standard cell basis. It identifies the cell modules of cellular bases
+that are equal but not definitionally so, for instance a transported basis
+{name (full := TauCeti.CellularBasis.map)}`map` of $`c` along $`e` with a rescaled basis,
+the rescaling of $`c'` by units $`w`. -/
 noncomputable def cellModuleEquivOfEq (h : c = c') (μ : Λ) :
     c.CellModule μ ≃ₗ[A] c'.CellModule μ where
   __ := (c.cellModuleEquiv μ).trans (c'.cellModuleEquiv μ).symm
@@ -492,19 +515,19 @@ noncomputable def cellModuleEquivOfEq (h : c = c') (μ : Λ) :
     subst h
     simp
 
-/-- `cellModuleEquivOfEq` preserves standard coordinates. -/
+/-- {name}`cellModuleEquivOfEq` preserves standard coordinates. -/
 @[simp]
 theorem cellModuleEquiv_cellModuleEquivOfEq (h : c = c') (μ : Λ) (x : c.CellModule μ) :
     c'.cellModuleEquiv μ (cellModuleEquivOfEq h μ x) = c.cellModuleEquiv μ x :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- The inverse of `cellModuleEquivOfEq` preserves standard coordinates. -/
+/-- The inverse of {name}`cellModuleEquivOfEq` preserves standard coordinates. -/
 @[simp]
 theorem cellModuleEquiv_cellModuleEquivOfEq_symm (h : c = c') (μ : Λ) (x : c'.CellModule μ) :
     c.cellModuleEquiv μ ((cellModuleEquivOfEq h μ).symm x) = c'.cellModuleEquiv μ x :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- `cellModuleEquivOfEq` carries each standard cell basis vector to the corresponding one. -/
+/-- {name}`cellModuleEquivOfEq` carries each standard cell basis vector to the corresponding one. -/
 @[simp]
 theorem cellModuleEquivOfEq_cellBasis (h : c = c') (μ : Λ) (s : M μ) :
     cellModuleEquivOfEq h μ (c.cellBasis μ s) = c'.cellBasis μ s := by
@@ -512,14 +535,14 @@ theorem cellModuleEquivOfEq_cellBasis (h : c = c') (μ : Λ) (s : M μ) :
   apply (c.cellModuleEquiv μ).injective
   simp
 
-/-- The inverse of `cellModuleEquivOfEq` carries each standard cell basis vector back to the
+/-- The inverse of {name}`cellModuleEquivOfEq` carries each standard cell basis vector back to the
 corresponding one. -/
 @[simp]
 theorem cellModuleEquivOfEq_symm_cellBasis (h : c = c') (μ : Λ) (s : M μ) :
     (cellModuleEquivOfEq h μ).symm (c'.cellBasis μ s) = c.cellBasis μ s :=
   (cellModuleEquivOfEq h μ).symm_apply_eq.mpr (cellModuleEquivOfEq_cellBasis h μ s).symm
 
-/-- `cellModuleEquivOfEq` is an isometry for the cell bilinear forms. -/
+/-- {name}`cellModuleEquivOfEq` is an isometry for the cell bilinear forms. -/
 @[simp]
 theorem cellForm_cellModuleEquivOfEq (h : c = c') (μ : Λ) (x y : c.CellModule μ) :
     c'.cellForm μ (cellModuleEquivOfEq h μ x) (cellModuleEquivOfEq h μ y) = c.cellForm μ x y := by
@@ -533,21 +556,21 @@ section Map
 variable {B : Type*} [Ring B] [Algebra R B]
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- The canonical `R`-linear equivalence between the cell modules of `c` and `c.map e`, preserving
-coordinates in the standard cell basis. -/
+/-- The canonical {lean}`R`-linear equivalence between the cell modules of {lean}`c` and
+{lean}`c.map e`, preserving coordinates in the standard cell basis. -/
 noncomputable def mapCellModuleEquiv (e : A ≃ₐ[R] B) (μ : Λ) :
     c.CellModule μ ≃ₗ[R] (c.map e).CellModule μ :=
   (c.cellModuleEquiv μ).trans ((c.map e).cellModuleEquiv μ).symm
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- `mapCellModuleEquiv` preserves standard coordinates. -/
+/-- {name}`mapCellModuleEquiv` preserves standard coordinates. -/
 @[simp]
 theorem cellModuleEquiv_mapCellModuleEquiv (e : A ≃ₐ[R] B) (μ : Λ) (x : c.CellModule μ) :
     (c.map e).cellModuleEquiv μ (c.mapCellModuleEquiv e μ x) = c.cellModuleEquiv μ x := by
   simp [mapCellModuleEquiv]
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- The inverse of `mapCellModuleEquiv` preserves standard coordinates. -/
+/-- The inverse of {name}`mapCellModuleEquiv` preserves standard coordinates. -/
 @[simp]
 theorem cellModuleEquiv_mapCellModuleEquiv_symm (e : A ≃ₐ[R] B) (μ : Λ)
     (x : (c.map e).CellModule μ) :
@@ -555,7 +578,7 @@ theorem cellModuleEquiv_mapCellModuleEquiv_symm (e : A ≃ₐ[R] B) (μ : Λ)
   simp [mapCellModuleEquiv]
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- `mapCellModuleEquiv` carries each standard cell basis vector to the corresponding one. -/
+/-- {name}`mapCellModuleEquiv` carries each standard cell basis vector to the corresponding one. -/
 @[simp]
 theorem mapCellModuleEquiv_cellBasis (e : A ≃ₐ[R] B) (μ : Λ) (s : M μ) :
     c.mapCellModuleEquiv e μ (c.cellBasis μ s) = (c.map e).cellBasis μ s := by
@@ -564,20 +587,23 @@ theorem mapCellModuleEquiv_cellBasis (e : A ≃ₐ[R] B) (μ : Λ) (s : M μ) :
   simp
 
 omit [∀ μ, DecidableEq (M μ)] in
-/-- The inverse of `mapCellModuleEquiv` carries each standard cell basis vector back to `c`. -/
+/-- The inverse of {name}`mapCellModuleEquiv` carries each standard cell basis vector back to
+{lean}`c`. -/
 @[simp]
 theorem mapCellModuleEquiv_symm_cellBasis (e : A ≃ₐ[R] B) (μ : Λ) (s : M μ) :
     (c.mapCellModuleEquiv e μ).symm ((c.map e).cellBasis μ s) = c.cellBasis μ s :=
   (c.mapCellModuleEquiv e μ).symm_apply_eq.mpr (c.mapCellModuleEquiv_cellBasis e μ s).symm
 
-/-- `mapCellModuleEquiv` intertwines the action of `a : A` with the action of `e a : B`. -/
+/-- {name}`mapCellModuleEquiv` intertwines the action of $`a : A` with the action of
+{lean}`e a : B`. -/
 @[simp]
 theorem mapCellModuleEquiv_smul (e : A ≃ₐ[R] B) (μ : Λ) (a : A) (x : c.CellModule μ) :
     c.mapCellModuleEquiv e μ (a • x) = e a • c.mapCellModuleEquiv e μ x := by
   apply ((c.map e).cellModuleEquiv μ).injective
   simp
 
-/-- The inverse of `mapCellModuleEquiv` intertwines the action of `b : B` with `e.symm b : A`. -/
+/-- The inverse of {name}`mapCellModuleEquiv` intertwines the action of $`b : B` with
+{lean}`e.symm b : A`. -/
 @[simp]
 theorem mapCellModuleEquiv_symm_smul (e : A ≃ₐ[R] B) (μ : Λ) (b : B)
     (x : (c.map e).CellModule μ) :
@@ -586,14 +612,14 @@ theorem mapCellModuleEquiv_symm_smul (e : A ≃ₐ[R] B) (μ : Λ) (b : B)
   apply (c.cellModuleEquiv μ).injective
   simp
 
-/-- `mapCellModuleEquiv` is an isometry for the cell bilinear forms. -/
+/-- {name}`mapCellModuleEquiv` is an isometry for the cell bilinear forms. -/
 @[simp]
 theorem cellForm_mapCellModuleEquiv (e : A ≃ₐ[R] B) (μ : Λ) (x y : c.CellModule μ) :
     (c.map e).cellForm μ (c.mapCellModuleEquiv e μ x) (c.mapCellModuleEquiv e μ y) =
       c.cellForm μ x y := by
   simp [cellForm_apply]
 
-/-- The inverse of `mapCellModuleEquiv` is an isometry for the cell bilinear forms. -/
+/-- The inverse of {name}`mapCellModuleEquiv` is an isometry for the cell bilinear forms. -/
 @[simp]
 theorem cellForm_mapCellModuleEquiv_symm (e : A ≃ₐ[R] B) (μ : Λ)
     (x y : (c.map e).CellModule μ) :
@@ -601,30 +627,31 @@ theorem cellForm_mapCellModuleEquiv_symm (e : A ≃ₐ[R] B) (μ : Λ)
       (c.map e).cellForm μ x y := by
   simp [cellForm_apply]
 
-/-- `mapCellModuleEquiv` identifies the cell radicals of `c` and `c.map e`. -/
+/-- {name}`mapCellModuleEquiv` identifies the cell radicals of {lean}`c` and {lean}`c.map e`. -/
 theorem mapCellModuleEquiv_mem_cellRadical_map_iff (e : A ≃ₐ[R] B) (μ : Λ) (x : c.CellModule μ) :
     c.mapCellModuleEquiv e μ x ∈ (c.map e).cellRadical μ ↔ x ∈ c.cellRadical μ :=
   c.apply_mem_cellRadical_iff _ (c.cellForm_mapCellModuleEquiv e μ) x
 
-/-- The inverse of `mapCellModuleEquiv` identifies the cell radicals of `c.map e` and `c`. -/
+/-- The inverse of {name}`mapCellModuleEquiv` identifies the cell radicals of {lean}`c.map e` and
+{lean}`c`. -/
 theorem mapCellModuleEquiv_symm_mem_cellRadical_iff (e : A ≃ₐ[R] B) (μ : Λ)
     (x : (c.map e).CellModule μ) :
     (c.mapCellModuleEquiv e μ).symm x ∈ c.cellRadical μ ↔ x ∈ (c.map e).cellRadical μ := by
   rw [← c.mapCellModuleEquiv_mem_cellRadical_map_iff e μ, LinearEquiv.apply_symm_apply]
 
-/-- Vanishing of the cell form is invariant under `CellularBasis.map`. -/
+/-- Vanishing of the cell form is invariant under {name}`CellularBasis.map`. -/
 @[simp]
 theorem cellForm_map_eq_zero_iff (e : A ≃ₐ[R] B) (μ : Λ) :
     (c.map e).cellForm μ = 0 ↔ c.cellForm μ = 0 := by
   simp only [cellForm_eq_zero_iff, gramMatrix_map]
 
-/-- Triviality of the cell radical is invariant under `CellularBasis.map`. -/
+/-- Triviality of the cell radical is invariant under {name}`CellularBasis.map`. -/
 @[simp]
 theorem cellRadical_map_eq_bot_iff (e : A ≃ₐ[R] B) (μ : Λ) :
     (c.map e).cellRadical μ = ⊥ ↔ c.cellRadical μ = ⊥ := by
   simp only [← nondegenerate_gramMatrix_iff_cellRadical_eq_bot, gramMatrix_map]
 
-/-- Nondegeneracy of the cell form is invariant under `CellularBasis.map`. -/
+/-- Nondegeneracy of the cell form is invariant under {name}`CellularBasis.map`. -/
 @[simp]
 theorem nondegenerate_cellForm_map_iff (e : A ≃ₐ[R] B) (μ : Λ) :
     ((c.map e).cellForm μ).Nondegenerate ↔ (c.cellForm μ).Nondegenerate := by
@@ -636,14 +663,15 @@ section IsDomain
 
 variable [IsDomain R]
 
-/-- Over an integral domain `R`, the cell bilinear form `c.cellForm μ` is nondegenerate if and only
-if its Gram determinant `(c.gramMatrix μ).det` is nonzero. -/
+/-- Over an integral domain {lean}`R`, the cell bilinear form {lean}`c.cellForm μ` is nondegenerate
+if and only if its Gram determinant {lean}`(c.gramMatrix μ).det` is nonzero. -/
 theorem nondegenerate_cellForm_iff_det_gramMatrix_ne_zero (μ : Λ) :
     (c.cellForm μ).Nondegenerate ↔ (c.gramMatrix μ).det ≠ 0 := by
   rw [LinearMap.BilinForm.nondegenerate_iff_det_ne_zero (c.cellBasis μ),
     toMatrix_cellBasis_cellForm]
 
-/-- Over an integral domain `R`, `c.cellRadical μ = ⊥` if and only if `(c.gramMatrix μ).det ≠ 0`. -/
+/-- Over an integral domain {lean}`R`, {lean}`c.cellRadical μ = ⊥` if and only if
+{lean}`(c.gramMatrix μ).det ≠ 0`. -/
 theorem cellRadical_eq_bot_iff_det_gramMatrix_ne_zero (μ : Λ) :
     c.cellRadical μ = ⊥ ↔ (c.gramMatrix μ).det ≠ 0 := by
   rw [← c.nondegenerate_cellForm_iff_cellRadical_eq_bot,
@@ -680,7 +708,7 @@ theorem le_cellRadical_of_ne_top (N : Submodule B (d.CellModule μ)) (hN : N ≠
   exact hN (d.eq_top_of_not_le_cellRadical μ N h)
 
 /-- Over a field, a cell with nonzero form has a maximal submodule given by its radical.
-By `le_cellRadical_of_ne_top`, it is the unique maximal submodule. -/
+By {name}`le_cellRadical_of_ne_top`, it is the unique maximal submodule. -/
 theorem isCoatom_cellRadical (h : d.cellForm μ ≠ 0) : IsCoatom (d.cellRadical μ) := by
   refine ⟨by simpa using h, fun N hN => ?_⟩
   by_contra htop
@@ -712,8 +740,9 @@ theorem isSimpleModule_cellModule_of_cellRadical_eq_bot [Nonempty (M μ)]
     (mt (d.cellRadical_eq_top_iff μ).mpr (h ▸ bot_ne_top))).mpr h
 
 variable {μ} in
-/-- Over a field, when `d.cellForm μ ≠ 0`, there is a standard basis vector of `d.CellModule μ`
-whose `d.leSpan μ`-orbit is the entire cell module (Graham–Lehrer, Lemma 2.5). -/
+/-- Over a field, when {lean}`d.cellForm μ ≠ 0`, there is a standard basis vector of
+{lean}`d.CellModule μ` whose {lean}`d.leSpan μ`-orbit is the entire cell module (Graham–Lehrer,
+Lemma 2.5). -/
 theorem exists_cellBasis_forall_exists_mem_leSpan_smul_eq (hμ : d.cellForm μ ≠ 0) :
     ∃ s : M μ, ∀ x : d.CellModule μ, ∃ a ∈ d.leSpan μ, a • d.cellBasis μ s = x := by
   obtain ⟨_, s, hts⟩ := d.exists_gramMatrix_ne_zero hμ

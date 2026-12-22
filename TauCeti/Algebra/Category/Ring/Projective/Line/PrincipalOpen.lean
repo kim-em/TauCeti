@@ -9,29 +9,45 @@ public import Mathlib.CategoryTheory.Subfunctor.Image
 public import TauCeti.Algebra.Category.CommAlgCat.Away.Points
 public import TauCeti.Algebra.Category.Ring.Projective.Line.MultiHomogeneousIdeal
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.IdealFamily.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal opens of affine space inside products of the projective line
 
 This file constructs the functor-level geometry connecting principal opens
-`TauCeti.CommAlgCat.basicOpen g a` of affine space `Spec T` (for `e : MvPolynomial ι A ≃ₐ[A] T`)
-with products `(ℙ¹)^ι` of the projective line and their multihomogeneous ideal families:
+{name}`TauCeti.CommAlgCat.basicOpen` $`g` $`a` of affine space $`\operatorname{Spec} T`
+(for an $`A`-algebra equivalence $`e` from {name}`MvPolynomial` $`\iota` $`A` to $`T`) with products
+$`(\mathbb{P}^1)^{\iota}` of the projective line and their multihomogeneous ideal families:
 
-* `TauCeti.projLine.affineToProjLinePow`, `TauCeti.projLine.mono_affineToProjLinePow`: the
-  monomorphic embedding of affine `ι`-space into `(ℙ¹)^ι` via `projLine.affinePt`.
-* `TauCeti.projLine.multiHomogeneousIdealFamily`,
-  `TauCeti.projLine.multiHomogeneousIdealFamily_bot_eq_top_iff`: the `IdealFamily` on `(ℙ¹)^ι`
-  associated to `Φ : MvPolynomial ι A` and `J : Ideal A`, and the identification of its unit-ideal
-  locus (for `J = ⊥`, `Φ = e.symm a`) with the image of `TauCeti.CommAlgCat.basicOpen g a` under
-  `affineToProjLinePow g e`.
+* {forward}`TauCeti.projLine.affineToProjLinePow`,
+  {forward}`TauCeti.projLine.mono_affineToProjLinePow`: the monomorphic embedding of affine
+  $`\iota`-space into $`(\mathbb{P}^1)^{\iota}` via
+  {name (full := TauCeti.projLine.affinePt)}`projLine.affinePt`.
+* {forward}`TauCeti.projLine.multiHomogeneousIdealFamily`,
+  {forward}`TauCeti.projLine.multiHomogeneousIdealFamily_bot_eq_top_iff`: the
+  {name (full := CategoryTheory.IdealFamily)}`IdealFamily` on $`(\mathbb{P}^1)^{\iota}` associated
+  to a polynomial $`\Phi` in {name}`MvPolynomial` $`\iota` $`A` and an {name}`Ideal` $`J` of $`A`,
+  and the identification of its unit-ideal locus (for $`J = \bot`, $`\Phi = e^{-1}(a)`) with the
+  image of {name}`TauCeti.CommAlgCat.basicOpen` $`g` $`a` under
+  {forward}`TauCeti.projLine.affineToProjLinePow` applied to $`g` and $`e`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Duality/GoodPairs.lean` (`New.Variety.affineToLines`,
-`New.Variety.multihomFamily`, `New.Variety.multihomogeneousIdeal_eq_top_iff`), generalized from
-`Fin d` on `TestOver A` to an arbitrary index type `ι` and functor `g : C ⥤ CommAlgCat A`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs] (the source's
+[New.Variety.affineToLines][GoodPairs-133], [New.Variety.multihomFamily][GoodPairs-200]
+and [New.Variety.multihomogeneousIdeal\_eq\_top\_iff][GoodPairs-152]), generalized from
+{forward_lean}`Fin d` on the source's test objects over $`A` to an arbitrary index type
+$`\iota` and functor $`g` from $`C` to {name}`CommAlgCat` $`A`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
+[GoodPairs-133]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean#L133
+[GoodPairs-152]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean#L152
+[GoodPairs-200]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean#L200
 -/
 
 public section
@@ -45,9 +61,10 @@ namespace TauCeti.projLine
 variable {C : Type u'} [Category.{v'} C] {ι : Type v} {A T : Type u} [CommRing A] [CommRing T]
   [Algebra A T] (g : C ⥤ CommAlgCat.{u} A)
 
-/-- For an `A`-algebra equivalence `e : MvPolynomial ι A ≃ₐ[A] T`, the natural embedding of
-`Spec T` into `(ℙ¹)^ι` along `g`, sending `ψ : T →ₐ[A] g.obj c` to
-`fun i ↦ affinePt (ψ (e (X i)))`. -/
+/-- For an {lean}`A`-algebra equivalence {lean}`e : MvPolynomial ι A ≃ₐ[A] T`, the natural embedding
+of $`\operatorname{Spec} T` into $`(\mathbb{P}^1)^{\iota}` along {lean}`g`, sending
+an {lean}`A`-algebra map $`\psi : T \to g(c)`
+to $`i \mapsto \operatorname{affinePt}(\psi(e(X_i)))`. -/
 noncomputable def affineToProjLinePow (e : MvPolynomial ι A ≃ₐ[A] T) :
     (g ⋙ uliftCoyoneda.{v}.obj (Opposite.op (CommAlgCat.of A T))) ⟶
       (g ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ projLinePow.{u, v} ι) where
@@ -58,8 +75,8 @@ noncomputable def affineToProjLinePow (e : MvPolynomial ι A ≃ₐ[A] T) :
     exact (map_affinePt ((g ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).map f)
       (ψ.down.hom (e (.X i)))).symm
 
-/-- Evaluating `affineToProjLinePow g e` at a point `ψ` gives `affinePt (ψ (e (X i)))` in
-coordinate `i`. -/
+/-- Evaluating {lean}`affineToProjLinePow g e` at a point {lean}`ψ` gives
+$`\operatorname{affinePt}(\psi(e(X(i))))` in coordinate {lean}`i`. -/
 @[simp]
 theorem affineToProjLinePow_app_apply (e : MvPolynomial ι A ≃ₐ[A] T) (c : C)
     (ψ : ULift.{v} (CommAlgCat.of A T ⟶ g.obj c)) (i : ι) :
@@ -70,8 +87,8 @@ theorem affineToProjLinePow_app_apply (e : MvPolynomial ι A ≃ₐ[A] T) (c : C
       affinePt (B := CommRingCat.of (g.obj c)) (ψ.down.hom (e (.X i))) :=
   (rfl)
 
-/-- `affineToProjLinePow g e` is a monomorphism: an `A`-algebra map out of `T ≃ₐ[A] A[X_i]` is
-determined by its values on the generators `e (X i)`. -/
+/-- {lean}`affineToProjLinePow g e` is a monomorphism: an {lean}`A`-algebra map out of
+$`T \simeq_{A} A[X_i]` is determined by its values on the generators $`e(X_i)`. -/
 instance mono_affineToProjLinePow (e : MvPolynomial ι A ≃ₐ[A] T) :
     Mono (affineToProjLinePow g e) := by
   have (c : C) : Mono ((affineToProjLinePow g e).app c) :=
@@ -84,8 +101,8 @@ instance mono_affineToProjLinePow (e : MvPolynomial ι A ≃ₐ[A] T) :
       exact AlgHom.congr_fun hcomp p
   exact NatTrans.mono_of_mono_app (affineToProjLinePow g e)
 
-/-- The compatible family of multihomogeneous ideals on `(ℙ¹)^ι` along `g` associated to
-`Φ : MvPolynomial ι A` and `J : Ideal A`. -/
+/-- The compatible family of multihomogeneous ideals on $`(\mathbb{P}^1)^{\iota}` along {lean}`g`
+associated to {lean}`Φ : MvPolynomial ι A` and {lean}`J : Ideal A`. -/
 noncomputable def multiHomogeneousIdealFamily [Fintype ι] (Φ : MvPolynomial ι A) (J : Ideal A) :
     IdealFamily
       (Functor.Elements.π (g ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ projLinePow.{u, v} ι) ⋙
@@ -110,9 +127,9 @@ theorem multiHomogeneousIdealFamily_ideal [Fintype ι] (Φ : MvPolynomial ι A) 
         (fun i ↦ (unimodularRow (x.val i)).swap) :=
   (rfl)
 
-/-- For `J = ⊥` and `a : T`, the multihomogeneous ideal of `e.symm a` at an element `x` of `(ℙ¹)^ι`
-is the unit ideal if and only if `x.val` lies in the image of `TauCeti.CommAlgCat.basicOpen g a`
-under `affineToProjLinePow g e`. -/
+/-- For $`J = \bot` and $`a : T`, the multihomogeneous ideal of {lean}`e.symm a` at an element
+{lean}`x` of $`(\mathbb{P}^1)^{\iota}` is the unit ideal if and only if {lean}`x.val` lies in the
+image of {lean}`TauCeti.CommAlgCat.basicOpen g a` under {lean}`affineToProjLinePow g e`. -/
 theorem multiHomogeneousIdealFamily_bot_eq_top_iff [Fintype ι] (e : MvPolynomial ι A ≃ₐ[A] T)
     (a : T)
     (x : (g ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ projLinePow.{u, v} ι).Elements) :

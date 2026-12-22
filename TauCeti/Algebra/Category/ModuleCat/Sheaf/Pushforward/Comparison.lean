@@ -8,34 +8,43 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.OfCommRing
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pushforward.Basic
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafifying a sectionwise pushforward comparison
 
-Let `F : C ⥤ D` be a continuous functor between sites, `S` and `R` sheaves of commutative
-rings on `C` and `D`, and `φ : S ⟶ F_* R` a morphism of the underlying sheaves of rings. Many
-endofunctors `T` of sheaves of modules, such as exterior and symmetric powers, are the
-sheafification of a sectionwise endofunctor `P` of presheaves of modules. Given such
-presentations `T_S` of `P_S` over `S` and `T_R` of `P_R` over `R`, a sectionwise comparison
-`c : φ_* ⋙ P_S ⟶ P_R ⋙ φ_*` induces a natural comparison `T_S ∘ φ_* ⟶ φ_* ∘ T_R`: the transpose
-along sheafification of `c` followed by the pushforward of the sheafification unit of `P_R M`.
+Let $`F \colon C \longrightarrow D` be a continuous functor between sites, $`S` and $`R` sheaves of
+commutative rings on $`C` and $`D`, and $`\varphi \colon S \longrightarrow F_* R` a morphism of the
+underlying sheaves of rings. Many endofunctors $`T` of sheaves of modules, such as exterior and
+symmetric powers, are the sheafification of a sectionwise endofunctor $`P` of presheaves of modules.
+Given such presentations $`T_S` of $`P_S` over $`S` and $`T_R` of $`P_R` over $`R`, a sectionwise
+comparison $`c \colon \varphi_* \ggg P_S \longrightarrow P_R \ggg \varphi_*` induces a natural
+comparison $`T_S \circ \varphi_* \longrightarrow \varphi_* \circ T_R`: the transpose along
+sheafification of $`c` followed by the pushforward of the sheafification unit of $`P_R M`.
 
-The presentations are passed as identifications `T.obj M ≅ (P M)^#` together with the induced
-formula for `T.map`, which is how `SheafOfModules.exteriorPower` and
-`SheafOfModules.symmetricPower` are presented (`SheafOfModules.exteriorPowerIso`,
-`SheafOfModules.exteriorPower_map`, and their symmetric-power counterparts).
+The presentations are passed as identifications $`T(M) \cong P(M)^\#` together with the induced
+formula for the action of $`T` on morphisms, which is how
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic")}`TauCeti.SheafOfModules.exteriorPower`
+and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Basic")}`TauCeti.SheafOfModules.symmetricPower`
+are presented
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic")}`TauCeti.SheafOfModules.exteriorPowerIso`,
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic")}`TauCeti.SheafOfModules.exteriorPower_map`,
+and their symmetric-power counterparts).
 
 ## Main declarations
 
-* `TauCeti.SheafOfModules.sheafifyPushforwardComparison`: the comparison
-  `T_S ∘ φ_* ⟶ φ_* ∘ T_R`, determined on underlying presheaves by
-  `unit_comp_forget_map_sheafifyPushforwardComparison_app`;
-* `TauCeti.SheafOfModules.sheafifyPushforwardComparison_app_comp_pushforward_map_eq_comp`: the
-  comparison is compatible with sheafified maps out of `T_S` and `T_R` whose sectionwise maps are
-  compatible with `c`, as for the identifications of zeroth and first exterior and symmetric
+* {forward}`TauCeti.SheafOfModules.sheafifyPushforwardComparison`: the comparison
+  $`T_S \circ \varphi_* \longrightarrow \varphi_* \circ T_R`, determined on underlying presheaves by
+  {forward (full := TauCeti.SheafOfModules.unit_comp_forget_map_sheafifyPushforwardComparison_app)}`unit_comp_forget_map_sheafifyPushforwardComparison_app`;
+* {forward}`TauCeti.SheafOfModules.sheafifyPushforwardComparison_app_comp_pushforward_map_eq_comp`:
+  the comparison is compatible with sheafified maps out of $`T_S` and $`T_R` whose sectionwise maps
+  are compatible with $`c`, as for the identifications of zeroth and first exterior and symmetric
   powers with the structure sheaf and the module;
-* `TauCeti.SheafOfModules.isIso_sheafifyPushforwardComparison`: the comparison is invertible
-  when the sectionwise comparison is invertible and the functor of sites is cocontinuous.
+* {forward}`TauCeti.SheafOfModules.isIso_sheafifyPushforwardComparison`: the comparison is
+  invertible when the sectionwise comparison is invertible and the functor of sites is cocontinuous.
 -/
 
 public section
@@ -72,7 +81,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
     PR ⋙ PresheafOfModulesOfCommRing.pushforward (commRingCatHom φ))
 
 /-- The presheaf map transposed to the sheafified comparison: the sectionwise comparison followed
-by the pushforward of the sheafification unit of `P_R M`. -/
+by the pushforward of the sheafification unit of $`P_R M`. -/
 private def sheafifyPushforwardPresheafMap (M : _root_.SheafOfModules.{u} (ringCatSheaf R)) :
     PS.obj ((_root_.SheafOfModules.pushforward φ).obj M).val ⟶
       (_root_.SheafOfModules.forget _).obj ((_root_.SheafOfModules.pushforward φ).obj
@@ -119,9 +128,10 @@ private lemma sheafifyPushforwardPresheafMap_naturality
   exact (congrArg (_ ≫ ·) ((presheafPushforward φ).map_comp _ _)).trans
     (Category.assoc _ _ _).symm
 
-/-- The natural comparison `T_S (φ_* M) ⟶ φ_* (T_R M)` induced by a sectionwise comparison
-`c : φ_* ⋙ P_S ⟶ P_R ⋙ φ_*`, for sheafified presentations `eS` of `T_S` and `eR` of `T_R`: the
-transpose along sheafification of `c` followed by the pushforward of the sheafification unit. -/
+/-- The natural comparison $`T_S(\varphi_*(M)) \longrightarrow \varphi_*(T_R(M))` induced by a
+sectionwise comparison $`c \colon \varphi_* \ggg P_S \longrightarrow P_R \ggg \varphi_*`, for
+sheafified presentations {lean}`eS` of $`T_S` and {lean}`eR` of $`T_R`: the transpose along
+sheafification of {lean}`c` followed by the pushforward of the sheafification unit. -/
 def sheafifyPushforwardComparison :
     _root_.SheafOfModules.pushforward φ ⋙ TS ⟶ TR ⋙ _root_.SheafOfModules.pushforward φ where
   app M := (eS _).hom ≫
@@ -138,7 +148,7 @@ def sheafifyPushforwardComparison :
       (Category.assoc _ _ _).symm
 
 /-- On underlying presheaves, the sheafified comparison restricted along the sheafification unit
-is the sectionwise comparison followed by the pushforward of the sheafification unit of `P_R M`.
+is the sectionwise comparison followed by the pushforward of the sheafification unit of $`P_R M`.
 This determines the comparison, by the universal property of sheafification. -/
 @[reassoc]
 theorem unit_comp_forget_map_sheafifyPushforwardComparison_app
@@ -155,13 +165,15 @@ theorem unit_comp_forget_map_sheafifyPushforwardComparison_app
   exact ((PresheafOfModules.sheafificationAdjunction (𝟙 (ringCatSheaf S).obj)).homEquiv_unit
     _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 
-/-- The sheafified comparison is compatible with maps `fS : T_S (φ_* M) ⟶ A` and
-`fR : T_R M ⟶ B` that are sheafifications of sectionwise maps `oS` and `oR`, and with a map
-`g : A ⟶ φ_* B` such that `c` followed by `φ_* oR` is `oS` followed by `g`. For instance, with
-`g = 𝟙` this identifies the comparison in degree one with the identity, through the
-identifications of first exterior or symmetric powers with the module, and it identifies the
-comparison in degree zero with the unit map `𝒪 ⟶ φ_* 𝒪`, through the identifications of zeroth
-exterior or symmetric powers with the structure sheaves. -/
+/-- The sheafified comparison is compatible with maps
+$`fS \colon T_S(\varphi_*(M)) \longrightarrow A` and $`fR \colon T_R(M) \longrightarrow B` that are
+sheafifications of sectionwise maps {lean}`oS` and {lean}`oR`, and with a map
+$`g \colon A \longrightarrow \varphi_*(B)` such that {lean}`c` followed by $`\varphi_*(oR)` is
+{lean}`oS` followed by {lean}`g`. For instance, with $`g = 𝟙` this identifies the comparison in
+degree one with the identity, through the identifications of first exterior or symmetric powers with
+the module, and it identifies the comparison in degree zero with the unit map
+$`\mathcal{O} \longrightarrow \varphi_* \mathcal{O}`, through the identifications of zeroth exterior
+or symmetric powers with the structure sheaves. -/
 theorem sheafifyPushforwardComparison_app_comp_pushforward_map_eq_comp
     (M : _root_.SheafOfModules.{u} (ringCatSheaf R))
     {A : _root_.SheafOfModules.{u} (ringCatSheaf S)}

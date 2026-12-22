@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Types.CardinalFiltered
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite matrices over filtered colimits of semirings and rings
@@ -18,11 +21,12 @@ stage. Matrix equalities holding in the colimit hold simultaneously at a later s
 For commutative rings, a finite matrix of relations likewise lifts to one stage.
 
 The lifting argument uses Mathlib's
-`Types.FilteredColimit.jointly_surjective_of_isColimit_of_hasCardinalLT` at `ℵ₀`.
-Equality detection uses `Types.FilteredColimit.isColimit_eq_iff'` and
-`IsFiltered.wideSpan` to make finitely many entry equalities hold along one arrow.
-These arguments are adapted from the closed Tau Ceti PR #55719,
-<https://github.com/TauCetiProject/TauCeti/pull/55719>.
+{name (full := CategoryTheory.Limits.Types.FilteredColimit.jointly_surjective_of_isColimit_of_hasCardinalLT)}`Types.FilteredColimit.jointly_surjective_of_isColimit_of_hasCardinalLT`
+at {forward_lean}`ℵ₀`. Equality detection uses
+{name (full := CategoryTheory.Limits.Types.FilteredColimit.isColimit_eq_iff')}`Types.FilteredColimit.isColimit_eq_iff'`
+and {name (full := CategoryTheory.IsFiltered.wideSpan)}`IsFiltered.wideSpan` to make finitely many
+entry equalities hold along one arrow. These arguments are adapted from the closed Tau Ceti PR
+#55719, {url}`https://github.com/TauCetiProject/TauCeti/pull/55719`.
 -/
 
 public section

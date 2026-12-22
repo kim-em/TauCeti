@@ -14,6 +14,9 @@ public import TauCeti.FieldTheory.IsSepClosed
 -- Non-public: Jacobson--Noether supplies a separable element outside the centre of any
 -- noncommutative algebraic central division algebra.
 import Mathlib.FieldTheory.JacobsonNoether
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central simple algebras over separably closed fields
@@ -24,27 +27,27 @@ and is the field-theoretic input for refining an arbitrary finite splitting exte
 separable one.
 
 The only extra issue over the algebraically closed proof is the coefficient division algebra in
-Artin--Wedderburn.  If an algebraic central division algebra `D` over a separably closed
-field `K` were larger than `K`, the Jacobson--Noether theorem would produce an element of `D`
-outside `K` that is separable over `K`.  Its irreducible minimal polynomial would have degree one,
-because `K` is separably closed, so the element would in fact lie in `K`, a contradiction.
+Artin--Wedderburn.  If an algebraic central division algebra $`D` over a separably closed
+field $`K` were larger than $`K`, the Jacobson--Noether theorem would produce an element of $`D`
+outside $`K` that is separable over $`K`.  Its irreducible minimal polynomial would have degree one,
+because $`K` is separably closed, so the element would in fact lie in $`K`, a contradiction.
 
 The scalar-extension and splitting consequences live in
-`TauCeti/Algebra/CentralSimple/Degree.lean` and
-`TauCeti/Algebra/CentralSimple/Splitting.lean`, where they replace the former algebraically closed
-special cases.
+{module -checked}`TauCeti.Algebra.CentralSimple.Degree` and
+{module -checked}`TauCeti.Algebra.CentralSimple.Splitting`, where they replace the former
+algebraically closed special cases.
 
 ## Main results
 
-* `TauCeti.baseFieldAlgEquivOfIsSepClosed`: an algebraic central division algebra over a
+* {forward}`TauCeti.baseFieldAlgEquivOfIsSepClosed`: an algebraic central division algebra over a
   separably closed field is the base field.
-* `IsSimpleRing.exists_algEquiv_matrix_of_isSepClosed`: a finite-dimensional central simple
+* {forward}`IsSimpleRing.exists_algEquiv_matrix_of_isSepClosed`: a finite-dimensional central simple
   algebra over a separably closed field is a full matrix algebra.
 
 ## References
 
-See N. Jacobson, *Basic Algebra II*, 2nd ed., Chapter 15, and P. Gille and T. Szamuely,
-*Central Simple Algebras and Galois Cohomology*, Section 2.2.
+See N. Jacobson, _Basic Algebra II_, 2nd ed., Chapter 15, and P. Gille and T. Szamuely,
+_Central Simple Algebras and Galois Cohomology_, Section 2.2.
 -/
 
 public section
@@ -103,8 +106,8 @@ variable (K : Type*) [Field K] [IsSepClosed K]
 variable (A : Type u) [Ring A] [Algebra K A] [Algebra.IsCentral K A] [IsSimpleRing A]
   [FiniteDimensional K A]
 
-/-- **Artin--Wedderburn over a separably closed field.** A finite-dimensional central simple
-`K`-algebra is a full matrix algebra over `K`. -/
+/-- *Artin--Wedderburn over a separably closed field.* A finite-dimensional central simple
+{lean}`K`-algebra is a full matrix algebra over {lean}`K`. -/
 theorem exists_algEquiv_matrix_of_isSepClosed :
     ∃ (n : ℕ) (_ : NeZero n), Module.finrank K A = n ^ 2 ∧
       Nonempty (A ≃ₐ[K] Matrix (Fin n) (Fin n) K) :=

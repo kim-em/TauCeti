@@ -8,6 +8,9 @@ module
 -- Public: the finite descent theorem and the separable-closure and intermediate-field API occur in
 -- the exported theorem.
 public import TauCeti.Algebra.CentralSimple.SplittingDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite separable splitting fields
@@ -18,13 +21,13 @@ field which is automatically separable over the base field.
 
 ## Main result
 
-* `TauCeti.Algebra.exists_isSplittingField_finiteDimensional_isSeparable`: every
+* {forward}`TauCeti.Algebra.exists_isSplittingField_finiteDimensional_isSeparable`: every
   finite-dimensional central simple algebra has a finite separable splitting field.
 
 ## References
 
-See P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Section 2.2,
-and R. S. Pierce, *Associative Algebras*, Chapter 13.
+See P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, Section 2.2,
+and R. S. Pierce, _Associative Algebras_, Chapter 13.
 -/
 
 public section
@@ -38,10 +41,10 @@ universe u w
 variable (K : Type u) [Field K] (A : Type w) [Ring A] [Algebra K A]
   [FiniteDimensional K A] [Algebra.IsCentral K A] [IsSimpleRing A]
 
-/-- **Every finite-dimensional central simple algebra has a finite separable splitting field.**
+/-- *Every finite-dimensional central simple algebra has a finite separable splitting field.*
 
 The result exposes a finite intermediate field of the separable closure which splits the algebra.
-It is automatically separable over `K` by the intermediate-field instance. -/
+It is automatically separable over {lean}`K` by the intermediate-field instance. -/
 theorem exists_isSplittingField_finiteDimensional_isSeparable :
     ∃ L : IntermediateField K (SeparableClosure K),
       FiniteDimensional K L ∧ IsSplittingField K A L :=

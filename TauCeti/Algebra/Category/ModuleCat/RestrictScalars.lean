@@ -11,84 +11,95 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear maps, finite generation and projectivity under restriction of scalars
 
-Restriction of scalars along a ring homomorphism `f : R →+* S` keeps the underlying abelian
-group of a module and only changes which ring acts on it. This file records when the two
-finiteness properties defining `K₀(proj R)` and `G₀(mod R)` survive it. It also restricts a
-semilinear map along compatible coefficient maps to a linear map, or a linear equivalence
-when the original map is bijective.
+Restriction of scalars along a ring homomorphism $`f \colon R \to S` keeps the underlying abelian
+group of a module and only changes which ring acts on it. This file records when the two finiteness
+properties defining $`K_0(\operatorname{proj}(R))` and $`G_0(\operatorname{mod}(R))` survive it. It
+also restricts a semilinear map along compatible coefficient maps to a linear map, or a linear
+equivalence when the original map is bijective.
 
-* Along a **surjective** ring homomorphism, finite generation is preserved and reflected: every
-  scalar of `S` is the image of a scalar of `R`, so the `S`-span and the `R`-span of a set
-  coincide. For the same reason every `R`-linear map between such modules is `S`-linear, so
+* Along a *surjective* ring homomorphism, finite generation is preserved and reflected: every
+  scalar of $`S` is the image of a scalar of $`R`, so the $`S`-span and the $`R`-span of a set
+  coincide. For the same reason every $`R`-linear map between such modules is $`S`-linear, so
   restriction of scalars is full.
-* Along a ring homomorphism making `S` a **finitely generated** `R`-module, finite generation is
+* Along a ring homomorphism making $`S` a *finitely generated* $`R`-module, finite generation is
   preserved and reflected, so restriction of scalars is a functor between the categories of
   finitely generated modules.
-* Along a ring homomorphism making `S` a **projective** `R`-module, projectivity is preserved: a
-  projective `S`-module is a direct summand of a free `S`-module, which is projective over `R`.
-* Along a ring **isomorphism**, projectivity is preserved and reflected: the identity of the
+* Along a ring homomorphism making $`S` a *projective* $`R`-module, projectivity is preserved: a
+  projective $`S`-module is a direct summand of a free $`S`-module, which is projective over $`R`.
+* Along a ring *isomorphism*, projectivity is preserved and reflected: the identity of the
   module is then a semilinear equivalence between the two module structures.
 
-Restriction of scalars along `f : B →+* A` keeps the underlying abelian group of an `A`-module `Z`
-and lets `b` act as `f b`. So an additive isomorphism `g : Z ≃ W` onto a `B`-module `W` with
-`g (f b • z) = b • g z` is an isomorphism of `B`-modules from the restricted module to `W`. Along a
-surjective homomorphism of `R`-algebras `σ : Γ → Γ'`, restriction of scalars does not change which
-additive endomorphisms of a `Γ'`-module are linear, so it keeps the endomorphism algebra.
+Restriction of scalars along $`f \colon B \to A` keeps the underlying abelian group of an
+$`A`-module $`Z` and lets $`b` act as $`f(b)`. So an additive isomorphism $`g : Z \simeq W` onto a
+$`B`-module $`W` with $`g(f(b) \cdot z) = b \cdot g(z)` is an isomorphism of $`B`-modules from the
+restricted module to $`W`. Along a surjective homomorphism of $`R`-algebras
+$`\sigma : \Gamma \to \Gamma'`, restriction of scalars does not change which additive endomorphisms
+of a $`\Gamma'`-module are linear, so it keeps the endomorphism algebra.
 
 The API is dot notation on the ring homomorphism, respectively the ring isomorphism: use
-`f.finite_restrictScalars_iff hf M` and `e.projective_restrictScalars_iff M`.
+{forward}`RingHom.finite_restrictScalars_iff`, by dot notation on $`f`, applied to the surjectivity
+hypothesis and $`M`, and {forward}`RingEquiv.projective_restrictScalars_iff`, by dot notation on
+$`e`, applied to $`M`.
 
 ## Main definitions
 
-* `ModuleCat.restrictScalarsLinearMap`: a semilinear map viewed linearly after
+* {forward}`ModuleCat.restrictScalarsLinearMap`: a semilinear map viewed linearly after
   restriction along compatible coefficient homomorphisms.
-* `ModuleCat.restrictScalarsLinearEquivOfBijective`: a bijective semilinear map viewed as a
+* {forward}`ModuleCat.restrictScalarsLinearEquivOfBijective`: a bijective semilinear map viewed as a
   linear equivalence after restriction along compatible coefficient homomorphisms.
-* `RingHom.restrictScalarsSemilinearMap`: the identity of a module, as a semilinear map from its
-  restriction of scalars.
-* `RingEquiv.restrictScalarsSemilinearEquiv`: the identity of a module, as a semilinear
+* {forward}`RingHom.restrictScalarsSemilinearMap`: the identity of a module, as a semilinear map
+  from its restriction of scalars.
+* {forward}`RingEquiv.restrictScalarsSemilinearEquiv`: the identity of a module, as a semilinear
   equivalence from its restriction of scalars along a ring isomorphism.
-* `RingHom.finiteModulesRestrictScalars`: restriction of scalars along a finite ring
+* {forward}`RingHom.finiteModulesRestrictScalars`: restriction of scalars along a finite ring
   homomorphism, as a functor between the categories of finitely generated modules.
-* `RingHom.finiteModulesRestrictScalarsCompιIso`: the underlying module of an image under
-  `RingHom.finiteModulesRestrictScalars` is the restriction of scalars, naturally in the module.
-* `ModuleCat.uliftUnitToRestrictScalars`: the `R`-linear map `ULift R → S`, `x ↦ f x.down`, into
-  the restriction of scalars of `S` along `f : R →+* S`, and `ModuleCat.unitToRestrictScalars`,
-  the map `R → S`, `x ↦ f x`.
-* `ModuleCat.isScalarTower_restrictScalars_algebraMap`: the actions of `R` and `S` on the
-  restriction of scalars of an `S`-module along `algebraMap R S` form a scalar tower.
-* `ModuleCat.restrictScalarsAlgebraMapIso`: restricting the scalars of an `S`-module along
-  `algebraMap R S` gives back its compatible `R`-module structure.
-* `ModuleCat.restrictScalarsOpOpIso`: restricting scalars along `A ≃+* Aᵐᵒᵖᵐᵒᵖ` carries the
-  `Aᵐᵒᵖᵐᵒᵖ`-module `Aᵐᵒᵖ` to the regular module `A`.
-* `RingHom.restrictScalarsIsoOfAddEquiv`: an equivariant additive isomorphism, as an isomorphism
-  out of a module with restricted scalars.
-* `AlgHom.moduleEndRestrictScalarsAlgEquiv`: restriction of scalars along a surjective algebra
-  homomorphism keeps the endomorphism algebra.
+* {forward}`RingHom.finiteModulesRestrictScalarsCompιIso`: the underlying module of an image under
+  {forward}`RingHom.finiteModulesRestrictScalars` is the restriction of scalars, naturally in the
+  module.
+* {forward}`ModuleCat.uliftUnitToRestrictScalars`: the $`R`-linear map {forward_lean}`ULift R → S`,
+  $`x \mapsto f(\operatorname{down}(x))`, into the restriction of scalars of $`S` along
+  $`f \colon R \to S`, and {forward}`ModuleCat.unitToRestrictScalars`, the map $`R \to S`,
+  $`x \mapsto f x`.
+* {forward}`ModuleCat.isScalarTower_restrictScalars_algebraMap`: the actions of $`R` and $`S` on the
+  restriction of scalars of an $`S`-module along {name}`algebraMap` from $`R` to $`S` form a scalar
+  tower.
+* {forward}`ModuleCat.restrictScalarsAlgebraMapIso`: restricting the scalars of an $`S`-module along
+  {name}`algebraMap` from $`R` to $`S` gives back its compatible $`R`-module structure.
+* {forward}`ModuleCat.restrictScalarsOpOpIso`: restricting scalars along $`A \simeq_{+*} A^{mopmop}`
+  carries the $`A^{mopmop}`-module $`A^{mop}` to the regular module $`A`.
+* {forward}`RingHom.restrictScalarsIsoOfAddEquiv`: an equivariant additive isomorphism, as an
+  isomorphism out of a module with restricted scalars.
+* {forward}`AlgHom.moduleEndRestrictScalarsAlgEquiv`: restriction of scalars along a surjective
+  algebra homomorphism keeps the endomorphism algebra.
 
 ## Main results
 
-* `RingHom.finite_restrictScalars_iff` and `RingHom.isFG_restrictScalars_iff`: finite generation
-  is invariant under restriction of scalars along a surjective ring homomorphism.
-* `RingHom.full_restrictScalars`: restriction of scalars along a surjective ring homomorphism is
-  full.
-* `RingHom.finite_restrictScalars_iff_of_finite`: finite generation is invariant under
-  restriction of scalars along a ring homomorphism `f : R →+* S` making `S` a finitely generated
-  `R`-module.
-* `RingHom.projective_restrictScalars_of_projective`: projectivity is preserved by restriction of
-  scalars along a ring homomorphism `f : R →+* S` making `S` a projective `R`-module.
-* `RingEquiv.projective_restrictScalars_iff`: projectivity is invariant under restriction of
-  scalars along a ring isomorphism.
-* `RingHom.exists_restrictScalars_linearEquiv_quotient`: a quotient of the regular module
+* {forward}`RingHom.finite_restrictScalars_iff` and {forward}`RingHom.isFG_restrictScalars_iff`:
+  finite generation is invariant under restriction of scalars along a surjective ring homomorphism.
+* {forward}`RingHom.full_restrictScalars`: restriction of scalars along a surjective ring
+  homomorphism is full.
+* {forward}`RingHom.finite_restrictScalars_iff_of_finite`: finite generation is invariant under
+  restriction of scalars along a ring homomorphism $`f \colon R \to S` making $`S` a finitely
+  generated $`R`-module.
+* {forward}`RingHom.projective_restrictScalars_of_projective`: projectivity is preserved by
+  restriction of scalars along a ring homomorphism $`f \colon R \to S` making $`S` a projective
+  $`R`-module.
+* {forward}`RingEquiv.projective_restrictScalars_iff`: projectivity is invariant under restriction
+  of scalars along a ring isomorphism.
+* {forward}`RingHom.exists_restrictScalars_linearEquiv_quotient`: a quotient of the regular module
   remains a quotient of the regular module after restriction along a surjective ring homomorphism.
-* `ModuleCat.restrictScalars.smul_eq_zero_of_map_eq_zero`: a scalar killed by `f` acts by zero
-  on every module with scalars restricted along `f`.
-* `ModuleCat.preservesColimitsOfShape_restrictScalars`: restriction of scalars preserves colimits
-  of any shape that exist in `AddCommGrpCat`, with independent ring and module universes.
+* {forward}`ModuleCat.restrictScalars.smul_eq_zero_of_map_eq_zero`: a scalar killed by $`f` acts by
+  zero on every module with scalars restricted along $`f`.
+* {forward}`ModuleCat.preservesColimitsOfShape_restrictScalars`: restriction of scalars preserves
+  colimits of any shape that exist in {name}`AddCommGrpCat`, with independent ring and module
+  universes.
 -/
 
 public section
@@ -101,8 +112,8 @@ variable {R : Type u₁} {S : Type u₂} [Ring R] [Ring S]
 
 namespace RingHom
 
-/-- The identity map of an `S`-module `M`, as an `f`-semilinear map from `M` with scalars
-restricted along `f : R →+* S` to `M` itself. -/
+/-- The identity map of an {lean}`S`-module {lean}`M`, as an {lean}`f`-semilinear map from {lean}`M`
+with scalars restricted along {lean}`f : R →+* S` to {lean}`M` itself. -/
 def restrictScalarsSemilinearMap (f : R →+* S) (M : ModuleCat.{v} S) :
     (ModuleCat.restrictScalars f).obj M →ₛₗ[f] M where
   toFun m := m
@@ -115,9 +126,9 @@ theorem restrictScalarsSemilinearMap_apply (f : R →+* S) (M : ModuleCat.{v} S)
     f.restrictScalarsSemilinearMap M m = m :=
   (rfl)
 
-/-- **Finite generation along a surjective ring homomorphism.** Restricting scalars along a
-surjective ring homomorphism preserves and reflects finite generation: every scalar of `S` is the
-image of a scalar of `R`, so the two spans of a set agree. -/
+/-- *Finite generation along a surjective ring homomorphism.* Restricting scalars along a surjective
+ring homomorphism preserves and reflects finite generation: every scalar of {lean}`S` is the image
+of a scalar of {lean}`R`, so the two spans of a set agree. -/
 theorem finite_restrictScalars_iff (f : R →+* S) (hf : Function.Surjective f)
     (M : ModuleCat.{v} S) :
     Module.Finite R ((ModuleCat.restrictScalars f).obj M) ↔ Module.Finite S M :=
@@ -125,9 +136,9 @@ theorem finite_restrictScalars_iff (f : R →+* S) (hf : Function.Surjective f)
   LinearMap.finite_iff_of_bijective (f.restrictScalarsSemilinearMap M)
     Function.bijective_id
 
-/-- **Restriction of scalars along a surjective ring homomorphism is full.** An `R`-linear map
-between `S`-modules with scalars restricted along a surjective `f : R →+* S` is `S`-linear, since
-every scalar of `S` is the image of a scalar of `R`. -/
+/-- *Restriction of scalars along a surjective ring homomorphism is full.* An {lean}`R`-linear map
+between {lean}`S`-modules with scalars restricted along a surjective {lean}`f : R →+* S` is
+{lean}`S`-linear, since every scalar of {lean}`S` is the image of a scalar of {lean}`R`. -/
 theorem full_restrictScalars (f : R →+* S) (hf : Function.Surjective f) :
     (ModuleCat.restrictScalars.{v} f).Full where
   map_surjective {M N} g :=
@@ -146,9 +157,10 @@ theorem isFG_restrictScalars_iff (f : R →+* S) (hf : Function.Surjective f)
     ModuleCat.isFG R ((ModuleCat.restrictScalars f).obj M) ↔ ModuleCat.isFG S M := by
   rw [ModuleCat.isFG_iff, ModuleCat.isFG_iff, f.finite_restrictScalars_iff hf]
 
-/-- **Finite generation along a finite ring homomorphism.** If `S` is finitely generated as an
-`R`-module through `f : R →+* S`, then restricting scalars along `f` preserves and reflects finite
-generation. Reflection holds for every `f`, since the `S`-span of a set contains its `R`-span. -/
+/-- *Finite generation along a finite ring homomorphism.* If {lean}`S` is finitely generated as an
+{lean}`R`-module through {lean}`f : R →+* S`, then restricting scalars along {lean}`f` preserves and
+reflects finite generation. Reflection holds for every {lean}`f`, since the {lean}`S`-span of a set
+contains its {lean}`R`-span. -/
 theorem finite_restrictScalars_iff_of_finite (f : R →+* S)
     (hf : letI := f.toModule; Module.Finite R S) (M : ModuleCat.{v} S) :
     Module.Finite R ((ModuleCat.restrictScalars f).obj M) ↔ Module.Finite S M := by
@@ -164,9 +176,9 @@ theorem finite_restrictScalars_iff_of_finite (f : R →+* S)
     have hRM : Module.Finite R M := Module.Finite.trans S M
     exact hRM
 
-/-- **Projectivity along a projective ring homomorphism.** If `S` is a projective `R`-module
-through `f : R →+* S`, then restriction of scalars along `f` sends every projective `S`-module to
-a projective `R`-module. -/
+/-- *Projectivity along a projective ring homomorphism.* If {lean}`S` is a projective
+{lean}`R`-module through {lean}`f : R →+* S`, then restriction of scalars along {lean}`f` sends
+every projective {lean}`S`-module to a projective {lean}`R`-module. -/
 theorem projective_restrictScalars_of_projective (f : R →+* S)
     (hf : letI := f.toModule; Module.Projective R S)
     (M : ModuleCat.{v} S) [Module.Projective S M] :
@@ -181,10 +193,10 @@ theorem projective_restrictScalars_of_projective (f : R →+* S)
   have hRM : Module.Projective R M := Module.Projective.trans R S M
   exact hRM
 
-/-- **Restriction of scalars on finitely generated modules.** A ring homomorphism
-`f : R →+* S` making `S` a finitely generated `R`-module induces a functor from the finitely
-generated `S`-modules to the finitely generated `R`-modules, sending a module to the same module
-with scalars restricted along `f`. -/
+/-- *Restriction of scalars on finitely generated modules.* A ring homomorphism {lean}`f : R →+* S`
+making {lean}`S` a finitely generated {lean}`R`-module induces a functor from the finitely generated
+{lean}`S`-modules to the finitely generated {lean}`R`-modules, sending a module to the same module
+with scalars restricted along {lean}`f`. -/
 noncomputable def finiteModulesRestrictScalars (f : R →+* S)
     (hf : letI := f.toModule; Module.Finite R S) : FGModuleCat.{v} S ⥤ FGModuleCat.{v} R :=
   (ModuleCat.isFG R).lift ((ModuleCat.isFG S).ι ⋙ ModuleCat.restrictScalars f)
@@ -197,7 +209,7 @@ instance (f : R →+* S) (hf : letI := f.toModule; Module.Finite R S) :
   infer_instance
 
 /-- The underlying module of the image of a finitely generated module under
-`RingHom.finiteModulesRestrictScalars` is the module with scalars restricted along `f`,
+{name}`RingHom.finiteModulesRestrictScalars` is the module with scalars restricted along {lean}`f`,
 naturally in the module. -/
 noncomputable def finiteModulesRestrictScalarsCompιIso (f : R →+* S)
     (hf : letI := f.toModule; Module.Finite R S) :
@@ -216,10 +228,10 @@ end RingHom
 namespace RingEquiv
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm in
-/-- The identity map of an `S`-module `M`, as an `e`-semilinear equivalence from `M` with scalars
-restricted along `e : R ≃+* S` to `M` itself. The underlying additive group of
-`(ModuleCat.restrictScalars (e : R →+* S)).obj M` is `M`, and `map_smul'` is
-`ModuleCat.restrictScalars.smul_def`. -/
+/-- The identity map of an {lean}`S`-module {lean}`M`, as an {lean}`e`-semilinear equivalence from
+{lean}`M` with scalars restricted along {lean}`e : R ≃+* S` to {lean}`M` itself. The underlying
+additive group of {lean}`(ModuleCat.restrictScalars (e : R →+* S)).obj M` is {lean}`M`, and
+{name (full := LinearMap.map_smul')}`map_smul'` is {name}`ModuleCat.restrictScalars.smul_def`. -/
 def restrictScalarsSemilinearEquiv (e : R ≃+* S) (M : ModuleCat.{v} S) :
     (ModuleCat.restrictScalars (e : R →+* S)).obj M ≃ₛₗ[(e : R →+* S)] M where
   toFun m := m
@@ -251,7 +263,7 @@ theorem restrictScalarsSemilinearEquiv_symm_apply (e : R ≃+* S) (M : ModuleCat
   (rfl)
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm in
-/-- **Projectivity along a ring isomorphism.** Restricting scalars along a ring isomorphism
+/-- *Projectivity along a ring isomorphism.* Restricting scalars along a ring isomorphism
 preserves and reflects projectivity: the identity is a semilinear equivalence between the two
 module structures, and projectivity transports along semilinear equivalences. -/
 theorem projective_restrictScalars_iff (e : R ≃+* S) (M : ModuleCat.{v} S) :
@@ -264,8 +276,8 @@ end RingEquiv
 
 namespace ModuleCat
 
-/-- A scalar killed by `f : R →+* S` acts by zero on every `S`-module with scalars restricted
-along `f`. -/
+/-- A scalar killed by {lean}`f : R →+* S` acts by zero on every {lean}`S`-module with scalars
+restricted along {lean}`f`. -/
 theorem restrictScalars.smul_eq_zero_of_map_eq_zero {f : R →+* S} {M : ModuleCat.{v} S} {r : R}
     (hr : f r = 0) (m : (restrictScalars f).obj M) : r • m = 0 := by
   rw [restrictScalars.smul_def, hr, zero_smul]
@@ -297,7 +309,7 @@ theorem restrictScalarsLinearMap_apply (x) :
 
 /-- A bijective semilinear map becomes a linear equivalence after restricting both scalar
 actions along compatible ring homomorphisms. The source and target retain the native
-`ModuleCat.restrictScalars` carriers; no inverse coefficient homomorphism is needed. -/
+{name}`ModuleCat.restrictScalars` carriers; no inverse coefficient homomorphism is needed. -/
 noncomputable def restrictScalarsLinearEquivOfBijective (hg : Function.Bijective g) :
     (restrictScalars f₁).obj M₁ ≃ₗ[R₀] (restrictScalars f₂).obj M₂ :=
   LinearEquiv.ofBijective (restrictScalarsLinearMap f₁ f₂ g hσ) hg
@@ -328,8 +340,8 @@ theorem apply_restrictScalarsLinearEquivOfBijective_symm_apply (hg : Function.Bi
 
 end SemilinearMap
 
-/-- The `R`-linear map `ULift R → S`, `x ↦ f x.down`, as a morphism to the restriction of scalars
-of `S` along `f : R →+* S`. -/
+/-- The {lean}`R`-linear map {lean}`ULift R → S`, $`x \mapsto f(\operatorname{down}(x))`, as a
+morphism to the restriction of scalars of {lean}`S` along {lean}`f : R →+* S`. -/
 noncomputable def uliftUnitToRestrictScalars {R S : Type v} [Ring R] [Ring S] (f : R →+* S) :
     of R (ULift.{v} R) ⟶ (restrictScalars f).obj (of S S) :=
   ofHom (Y := (restrictScalars f).obj (of S S))
@@ -344,8 +356,8 @@ lemma uliftUnitToRestrictScalars_apply {R S : Type v} [Ring R] [Ring S] (f : R �
     uliftUnitToRestrictScalars f x = (f x.down : S) :=
   (rfl)
 
-/-- The `R`-linear map `R → S`, `x ↦ f x`, as a morphism to the restriction of scalars of `S` along
-`f : R →+* S`. -/
+/-- The {lean}`R`-linear map $`R \to S`, $`x \mapsto f x`, as a morphism to the restriction of
+scalars of {lean}`S` along {lean}`f : R →+* S`. -/
 noncomputable def unitToRestrictScalars {R S : Type v} [Ring R] [Ring S] (f : R →+* S) :
     of R R ⟶ (restrictScalars f).obj (of S S) :=
   ofHom (Y := (restrictScalars f).obj (of S S))
@@ -359,14 +371,14 @@ lemma unitToRestrictScalars_apply {R S : Type v} [Ring R] [Ring S] (f : R →+* 
     unitToRestrictScalars f x = (f x : S) :=
   (rfl)
 
-/-- The map `R → S` underlying `ModuleCat.unitToRestrictScalars f` is `f`, so it is injective
-exactly when `f` is. -/
+/-- The map $`R \to S` underlying {lean}`ModuleCat.unitToRestrictScalars f` is {lean}`f`, so it is
+injective exactly when {lean}`f` is. -/
 lemma injective_unitToRestrictScalars_iff {R S : Type v} [Ring R] [Ring S] {f : R →+* S} :
     Function.Injective (unitToRestrictScalars f) ↔ Function.Injective f :=
   Iff.rfl
 
-/-- Restriction of scalars preserves colimits of any shape that exist in `AddCommGrpCat.{v}`,
-with no constraint between the ring universes and the module universe `v`. -/
+/-- Restriction of scalars preserves colimits of any shape that exist in {lean}`AddCommGrpCat.{v}`,
+with no constraint between the ring universes and the module universe $`v`. -/
 instance preservesColimitsOfShape_restrictScalars
     {J : Type*} [Category* J] [Limits.HasColimitsOfShape J AddCommGrpCat.{v}] (f : R →+* S) :
     Limits.PreservesColimitsOfShape J (restrictScalars.{v} f) :=
@@ -376,8 +388,8 @@ section Algebra
 
 variable {R : Type u₁} {S : Type u₂} [CommRing R] [Ring S] [Algebra R S]
 
-/-- The restriction of scalars of an `S`-module along `algebraMap R S` is an `R`-module for which
-the actions of `R` and `S` form a scalar tower. -/
+/-- The restriction of scalars of an {lean}`S`-module along {lean}`algebraMap R S` is an
+{lean}`R`-module for which the actions of {lean}`R` and {lean}`S` form a scalar tower. -/
 instance isScalarTower_restrictScalars_algebraMap (N : ModuleCat.{v} S) :
     IsScalarTower R S ((restrictScalars (algebraMap R S)).obj N) :=
   IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
@@ -390,14 +402,14 @@ scoped instance module (V : ModuleCat.{v} L) :
     Module L ((ModuleCat.restrictScalars (algebraMap K L)).obj V) := V.isModule
 
 variable {K L : Type*} [CommRing K] [CommRing L] [Algebra K L] in
-/-- `ModuleCat.isScalarTower_restrictScalars_algebraMap`, restated for the local action above:
+/-- {name}`ModuleCat.isScalarTower_restrictScalars_algebraMap`, restated for the local action above:
 instance synthesis does not unify that action with the one in the global statement. -/
 scoped instance (V : ModuleCat.{v} L) :
     IsScalarTower K L ((ModuleCat.restrictScalars (algebraMap K L)).obj V) :=
   ModuleCat.isScalarTower_restrictScalars_algebraMap V
 
 variable {K L : Type*} [CommRing K] [CommRing L] [Algebra K L] in
-/-- Commutativity of the `L`- and `K`-actions on the carrier of a restricted module. -/
+/-- Commutativity of the {lean}`L`- and {lean}`K`-actions on the carrier of a restricted module. -/
 scoped instance (V : ModuleCat.{v} L) :
     SMulCommClass L K ((ModuleCat.restrictScalars (algebraMap K L)).obj V) :=
   ⟨fun a c x ↦ by
@@ -406,8 +418,9 @@ scoped instance (V : ModuleCat.{v} L) :
 
 end RestrictedAction
 
-/-- For an `S`-module `M` whose `R`-module structure factors through `algebraMap R S`,
-restricting the scalars of `M` along `algebraMap R S` gives back `M` as an `R`-module. -/
+/-- For an {lean}`S`-module {lean}`M` whose {lean}`R`-module structure factors through
+{lean}`algebraMap R S`, restricting the scalars of {lean}`M` along {lean}`algebraMap R S` gives back
+{lean}`M` as an {lean}`R`-module. -/
 noncomputable def restrictScalarsAlgebraMapIso (M : Type v) [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] :
     (restrictScalars.{v} (algebraMap R S)).obj (of S M) ≅ of R M where
@@ -446,8 +459,8 @@ section OpOp
 
 variable (A : Type u) [Ring A]
 
-/-- Restricting scalars along `A ≃+* Aᵐᵒᵖᵐᵒᵖ` carries `Aᵐᵒᵖ`, the regular right module of `Aᵐᵒᵖ`, to
-the regular module `A`, through `MulOpposite.unop`. -/
+/-- Restricting scalars along {lean}`A ≃+* Aᵐᵒᵖᵐᵒᵖ` carries $`A^{mop}`, the regular right module of
+$`A^{mop}`, to the regular module {lean}`A`, through {name}`MulOpposite.unop`. -/
 noncomputable def restrictScalarsOpOpIso :
     (restrictScalars.{u} (RingEquiv.opOp A).toRingHom).obj (of Aᵐᵒᵖᵐᵒᵖ Aᵐᵒᵖ) ≅ of A A :=
   let X := (restrictScalars.{u} (RingEquiv.opOp A).toRingHom).obj (of Aᵐᵒᵖᵐᵒᵖ Aᵐᵒᵖ)
@@ -465,8 +478,9 @@ end OpOp
 
 end ModuleCat
 
-/-- A quotient of the regular `S`-module, after restriction along a surjective ring homomorphism
-`f : R →+* S`, is linearly equivalent to `R ⧸ I` for some left ideal `I` of `R`. -/
+/-- A quotient of the regular {lean}`S`-module, after restriction along a surjective ring
+homomorphism {lean}`f : R →+* S`, is linearly equivalent to $`R / I` for some left ideal $`I` of
+{lean}`R`. -/
 theorem RingHom.exists_restrictScalars_linearEquiv_quotient (f : R →+* S)
     (hf : Function.Surjective f) {Y : ModuleCat.{v} S}
     (q : S →ₗ[S] Y) (hq : Function.Surjective q) :
@@ -490,22 +504,22 @@ namespace RingHom
 variable {A : Type u₁} {B : Type u₂} [Ring A] [Ring B] (f : B →+* A) {Z : ModuleCat.{v} A}
   {W : ModuleCat.{v} B} (g : Z ≃+ W) (hg : ∀ (b : B) (z : Z), g (f b • z) = b • g z)
 
-/-- **An isomorphism out of a module with restricted scalars.** For a ring homomorphism
-`f : B →+* A`, an additive isomorphism `g : Z ≃ W` from an `A`-module to a `B`-module that turns
-the action of `f b` into the action of `b` is an isomorphism from `Z`, with scalars restricted
-along `f`, to `W`. -/
+/-- *An isomorphism out of a module with restricted scalars.* For a ring homomorphism
+{lean}`f : B →+* A`, an additive isomorphism $`g : Z \simeq W` from an {lean}`A`-module to a
+{lean}`B`-module that turns the action of $`f(b)` into the action of $`b` is an isomorphism from
+{lean}`Z`, with scalars restricted along {lean}`f`, to {lean}`W`. -/
 def restrictScalarsIsoOfAddEquiv : (ModuleCat.restrictScalars f).obj Z ≅ W :=
   -- The restricted module has carrier `Z` and action `b • z = f b • z`, by definition.
   LinearEquiv.toModuleIso
     ({ g with map_smul' := hg } : (ModuleCat.restrictScalars f).obj Z ≃ₗ[B] W)
 
-/-- `RingHom.restrictScalarsIsoOfAddEquiv` acts as the additive isomorphism. -/
+/-- {name}`RingHom.restrictScalarsIsoOfAddEquiv` acts as the additive isomorphism. -/
 @[simp]
 theorem restrictScalarsIsoOfAddEquiv_hom_apply (z : (ModuleCat.restrictScalars f).obj Z) :
     (f.restrictScalarsIsoOfAddEquiv g hg).hom z = g z :=
   (rfl)
 
-/-- The inverse of `RingHom.restrictScalarsIsoOfAddEquiv` acts as the inverse additive
+/-- The inverse of {name}`RingHom.restrictScalarsIsoOfAddEquiv` acts as the inverse additive
 isomorphism. -/
 @[simp]
 theorem restrictScalarsIsoOfAddEquiv_inv_apply (w : W) :
@@ -522,10 +536,11 @@ variable {R : Type*} [CommSemiring R] {Γ Γ' : Type*} [Ring Γ] [Ring Γ'] [Alg
   [Algebra R Γ'] (σ : Γ →ₐ[R] Γ') (hσ : Function.Surjective σ) (W : Type v) [AddCommGroup W]
   [Module Γ' W] [Module R W] [IsScalarTower R Γ' W]
 
-/-- **Endomorphisms after restriction of scalars along a surjection.** Restricting the scalars of
-a `Γ'`-module `W` along a surjective homomorphism of `R`-algebras `σ : Γ → Γ'` does not change its
-endomorphism algebra: an additive endomorphism of `W` commutes with `σ γ` for all `γ` exactly when
-it commutes with every element of `Γ'`. -/
+/-- *Endomorphisms after restriction of scalars along a surjection.* Restricting the scalars of a
+{lean}`Γ'`-module {lean}`W` along a surjective homomorphism of {lean}`R`-algebras
+$`\sigma : \Gamma \to \Gamma'` does not change its endomorphism algebra: an additive endomorphism of
+{lean}`W` commutes with $`\sigma \gamma` for all $`\gamma` exactly when it commutes with every
+element of {lean}`Γ'`. -/
 noncomputable def moduleEndRestrictScalarsAlgEquiv :
     Module.End Γ ((ModuleCat.restrictScalars (σ : Γ →+* Γ')).obj (ModuleCat.of Γ' W)) ≃ₐ[R]
       Module.End Γ' W :=
@@ -553,14 +568,14 @@ noncomputable def moduleEndRestrictScalarsAlgEquiv :
         rw [Module.algebraMap_end_apply, ← algebraMap_smul Γ' r w]
         exact congrArg (· • w) (σ.commutes r)
 
-/-- `AlgHom.moduleEndRestrictScalarsAlgEquiv` keeps the underlying function. -/
+/-- {name}`AlgHom.moduleEndRestrictScalarsAlgEquiv` keeps the underlying function. -/
 @[simp]
 theorem moduleEndRestrictScalarsAlgEquiv_apply
     (φ : Module.End Γ ((ModuleCat.restrictScalars (σ : Γ →+* Γ')).obj (ModuleCat.of Γ' W)))
     (w : W) : σ.moduleEndRestrictScalarsAlgEquiv hσ W φ w = φ w :=
   (rfl)
 
-/-- The inverse of `AlgHom.moduleEndRestrictScalarsAlgEquiv` keeps the underlying function. -/
+/-- The inverse of {name}`AlgHom.moduleEndRestrictScalarsAlgEquiv` keeps the underlying function. -/
 @[simp]
 theorem moduleEndRestrictScalarsAlgEquiv_symm_apply (ψ : Module.End Γ' W) (w : W) :
     (σ.moduleEndRestrictScalarsAlgEquiv hσ W).symm ψ w = ψ w :=

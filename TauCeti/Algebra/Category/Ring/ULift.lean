@@ -9,18 +9,22 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 public import Mathlib.Algebra.Ring.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universe lift functor for commutative rings
 
-`CommRingCat.uliftFunctor` sends a commutative ring `R` in universe `u` to `ULift R` in universe
-`max u v`. It is fully faithful, and it preserves `u`-small limits and `u`-small filtered colimits.
-The two preservation results are what is needed to transport a sheaf of rings, together with its
-stalks, from universe `u` to universe `max u v`.
+{forward}`CommRingCat.uliftFunctor` sends a commutative ring $`R` in universe $`u` to
+{forward_lean}`ULift R` in universe $`\max(u, v)`. It is fully faithful, and it preserves $`u`-small
+limits and $`u`-small filtered colimits. The two preservation results are what is needed to
+transport a sheaf of rings, together with its stalks, from universe $`u` to universe $`\max(u, v)`.
 
-The proofs follow those for `GrpCat.uliftFunctor` in `Mathlib/Algebra/Category/Grp/Ulift.lean`
-by Sophie Morel: the forgetful functor to types preserves and reflects the relevant limits and
-colimits, and `CategoryTheory.uliftFunctor` on types preserves them.
+The proofs follow those for {name}`GrpCat.uliftFunctor` in
+{module -checked}`Mathlib.Algebra.Category.Grp.Ulift` by Sophie Morel: the forgetful functor to
+types preserves and reflects the relevant limits and colimits, and
+{name}`CategoryTheory.uliftFunctor` on types preserves them.
 -/
 
 public section
@@ -37,13 +41,13 @@ def uliftFunctor : CommRingCat.{u} ⥤ CommRingCat.{max u v} where
   obj R := CommRingCat.of (ULift.{v} R)
   map f := CommRingCat.ofHom f.hom.ulift
 
-/-- The universe lift of a commutative ring is `ULift` of it. -/
+/-- The universe lift of a commutative ring is {name}`ULift` of it. -/
 @[simp]
 theorem uliftFunctor_obj (R : CommRingCat.{u}) :
     uliftFunctor.{v}.obj R = CommRingCat.of (ULift.{v} R) :=
   rfl
 
-/-- The universe lift of a ring homomorphism is `RingHom.ulift` of it. -/
+/-- The universe lift of a ring homomorphism is {name}`RingHom.ulift` of it. -/
 @[simp]
 theorem uliftFunctor_map_hom {R S : CommRingCat.{u}} (f : R ⟶ S) :
     (uliftFunctor.{v}.map f).hom = f.hom.ulift :=
@@ -58,7 +62,7 @@ instance : uliftFunctor.{v, u}.Full := uliftFunctorFullyFaithful.full
 
 instance : uliftFunctor.{v, u}.Faithful := uliftFunctorFullyFaithful.faithful
 
-/-- The universe lift functor for commutative rings preserves `u`-small limits. -/
+/-- The universe lift functor for commutative rings preserves $`u`-small limits. -/
 noncomputable instance uliftFunctor_preservesLimit {J : Type u} [Category.{u} J]
     (K : J ⥤ CommRingCat.{u}) : PreservesLimit K uliftFunctor.{v, u} where
   preserves lc := by
@@ -71,11 +75,11 @@ noncomputable instance uliftFunctor_preservesLimit {J : Type u} [Category.{u} J]
 noncomputable instance uliftFunctor_preservesLimitsOfShape {J : Type u} [Category.{u} J] :
     PreservesLimitsOfShape J uliftFunctor.{v, u} where
 
-/-- The universe lift functor for commutative rings preserves `u`-small limits. -/
+/-- The universe lift functor for commutative rings preserves $`u`-small limits. -/
 noncomputable instance uliftFunctor_preservesLimitsOfSize :
     PreservesLimitsOfSize.{u, u} uliftFunctor.{v, u} where
 
-/-- The universe lift functor for commutative rings preserves `u`-small filtered colimits. -/
+/-- The universe lift functor for commutative rings preserves $`u`-small filtered colimits. -/
 noncomputable instance uliftFunctor_preservesColimit {J : Type u} [Category.{u} J] [IsFiltered J]
     (K : J ⥤ CommRingCat.{u}) : PreservesColimit K uliftFunctor.{v, u} where
   preserves lc := by
@@ -87,7 +91,7 @@ noncomputable instance uliftFunctor_preservesColimit {J : Type u} [Category.{u} 
       isColimitOfPreserves CategoryTheory.uliftFunctor.{v}
         (isColimitOfPreserves (forget CommRingCat) lc)⟩
 
-/-- The universe lift functor for commutative rings preserves `u`-small filtered colimits. -/
+/-- The universe lift functor for commutative rings preserves $`u`-small filtered colimits. -/
 noncomputable instance uliftFunctor_preservesFilteredColimitsOfSize :
     PreservesFilteredColimitsOfSize.{u, u} uliftFunctor.{v, u} where
   preserves_filtered_colimits _ _ _ := ⟨fun {_} ↦ inferInstance⟩

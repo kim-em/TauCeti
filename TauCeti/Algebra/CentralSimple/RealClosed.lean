@@ -37,85 +37,95 @@ import Mathlib.Algebra.QuaternionBasis
 import Mathlib.FieldTheory.Minpoly.Field
 -- Proof-only: `ℝ` and its quaternions, for the worked examples.
 import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius' theorem over a real closed field
 
-Let `R` be a real closed field, for instance `ℝ`. A finite-dimensional division algebra over `R`
-whose centre is `R` is `R`-isomorphic either to `R` itself or to the Hamilton quaternions
-`ℍ[R] = (-1, -1)_R`. This is the classification the Brauer group of a real closed field needs: it
-says that the two Brauer classes already known -- the identity and the class of `ℍ[R]` -- are all
-there are.
+Let $`R` be a real closed field, for instance $`\mathbb{R}`. A finite-dimensional division algebra
+over $`R` whose centre is $`R` is $`R`-isomorphic either to $`R` itself or to the Hamilton
+quaternions $`\mathbb{H}[R] = (-1, -1)_R`. This is the classification the Brauer group of a real
+closed field needs: it says that the two Brauer classes already known -- the identity and the class
+of $`\mathbb{H}[R]` -- are all there are.
 
-Without the centrality hypothesis the list grows by exactly one entry, the complexification
-`R[i] = QuadraticAlgebra R (-1) 0` (which is `ℂ` when `R = ℝ`): every finite-dimensional division
-algebra over `R` is `R`, `R[i]` or `ℍ[R]`. This general form is what the classification of
-finite-dimensional real algebras with a positive involution uses, where the simple factors have
-centre `ℝ` or `ℂ`. The centre of such an algebra is a finite extension of `R`, so `R` or `R[i]`
-(`TauCeti.RealClosure.nonempty_algEquiv_or`). In the first case the central theorem applies. In
-the second the algebra is a finite-dimensional division algebra over the algebraically closed field
-`R[i]`, hence `R[i]` itself.
+Without the centrality hypothesis the list grows by exactly one entry, the complexification $`R[i]`,
+the algebra {name}`QuadraticAlgebra` over $`R` with parameters $`-1` and $`0` (which is
+$`\mathbb{C}` when $`R = \mathbb{R}`): every finite-dimensional division algebra over $`R` is $`R`,
+$`R[i]` or $`\mathbb{H}[R]`. This general form is what the classification of finite-dimensional real
+algebras with a positive involution uses, where the simple factors have centre $`\mathbb{R}` or
+$`\mathbb{C}`. The centre of such an algebra is a finite extension of $`R`, so $`R` or $`R[i]`
+({name}`TauCeti.RealClosure.nonempty_algEquiv_or`). In the first case the central theorem applies.
+In the second the algebra is a finite-dimensional division algebra over the algebraically closed
+field $`R[i]`, hence $`R[i]` itself.
 
 The proof of the central theorem runs in three steps, and only the first uses anything about
 central simple algebras.
 
-*The degree is at most two.* A central division algebra has a subfield of degree `deg R D`
-(`TauCeti.Algebra.exists_subalgebra_isField_isSeparable_finrank_eq_deg`), and a finite extension
-of `R` is `R` or `R[i]`, so that degree is `1` or `2` and `finrank R D` is `1` or `4`.
+_The degree is at most two._ A central division algebra has a subfield of degree $`\deg(R, D)`
+({name}`TauCeti.Algebra.exists_subalgebra_isField_isSeparable_finrank_eq_deg`), and a finite
+extension of $`R` is $`R` or $`R[i]`, so that degree is $`1` or $`2` and
+$`\operatorname{finrank}(R, D)` is $`1` or $`4`.
 
-*Every element satisfies a quadratic over `R`.* The minimal polynomial of `y : D` is irreducible,
-`D` being a domain, and irreducible polynomials over `R` have degree at most two
-(`Polynomial.natDegree_le_two_of_irreducible`); reducing `X ^ 2` modulo it writes `y * y` as an
-`R`-combination of `1` and `y` (`TauCeti.exists_mul_self_eq_algebraMap_add_smul`). Completing the
-square and rescaling turn any `y` outside `R` into an `i` with `i * i = -1`
-(`TauCeti.exists_mul_self_eq_neg_one`): a scalar `r` that is not a square in `R` has `-r` a square.
+_Every element satisfies a quadratic over $`R`._ The minimal polynomial of $`y : D` is irreducible,
+$`D` being a domain, and irreducible polynomials over $`R` have degree at most two
+({name}`Polynomial.natDegree_le_two_of_irreducible`); reducing $`X^2` modulo it writes $`y \cdot y`
+as an $`R`-combination of $`1` and $`y` ({forward}`TauCeti.exists_mul_self_eq_algebraMap_add_smul`).
+Completing the square and rescaling turn any $`y` outside $`R` into an $`i` with $`i \cdot i = -1`
+({forward}`TauCeti.exists_mul_self_eq_neg_one`): a scalar $`r` that is not a square in $`R` has
+$`-r` a square.
 
-*A second imaginary unit anticommutes with the first.* Some `x` does not commute with `i`: if every
-element did, every `y` outside the plane `span {1, i}` would recentre and rescale to a square root
-of `-1` commuting with `i`, hence equal to `±i`, which puts `y` in the plane, and the plane is too
-small for a four-dimensional algebra. Then `j = x + i * x * i` satisfies
-`i * j = i * x - x * i = -(j * i)`, so it is nonzero and anticommutes with `i`. Anticommutation
-forces `j * j` to be a scalar, necessarily a non-square because a square one would factor in
-the domain `D` and put `j` in `R`; rescaling `j` makes `j * j = -1`. The pair `(i, j)` is a
-`QuaternionAlgebra.Basis`, so `ℍ[R]` maps to `D`, and the map is injective because `ℍ[R]` is a
-simple ring and surjective because both sides have dimension `4`.
+_A second imaginary unit anticommutes with the first._ Some $`x` does not commute with $`i`: if
+every element did, every $`y` outside the plane $`\operatorname{span}\{1, i\}` would recentre and
+rescale to a square root of $`-1` commuting with $`i`, hence equal to $`\pm i`, which puts $`y` in
+the plane, and the plane is too small for a four-dimensional algebra. Then
+$`j = x + i \cdot x \cdot i` satisfies $`i \cdot j = i \cdot x - x \cdot i = -(j \cdot i)`, so it is
+nonzero and anticommutes with $`i`. Anticommutation forces $`j \cdot j` to be a scalar, necessarily
+a non-square because a square one would factor in the domain $`D` and put $`j` in $`R`; rescaling
+$`j` makes $`j \cdot j = -1`. The pair $`(i, j)` is a {name}`QuaternionAlgebra.Basis`, so
+$`\mathbb{H}[R]` maps to $`D`, and the map is injective because $`\mathbb{H}[R]` is a simple ring
+and surjective because both sides have dimension $`4`.
 
 Beyond the degree bound no maximal subfield, centralizer theorem or Skolem-Noether argument is
 needed; the rest is the elementary Frobenius argument.
 
 ## Main results
 
-* `TauCeti.exists_mul_self_eq_algebraMap_add_smul`: every element of a finite-dimensional algebra
-  over a real closed field that is a domain satisfies a monic quadratic over the base.
-* `TauCeti.exists_mul_self_eq_neg_one`: such an algebra other than the base contains a square root
-  of `-1`.
-* `TauCeti.exists_mul_self_eq_neg_one_and_mul_eq_neg_mul`: a square root of `-1` that is not
-  central has an anticommuting partner, again a square root of `-1`.
-* `TauCeti.Algebra.deg_le_two`: **a central division algebra over a real closed field has degree
-  at most `2`.**
-* `TauCeti.nonempty_algEquiv_quaternion_of_finrank_eq_four`: a four-dimensional algebra over a
-  real closed field `R` that is a domain is `ℍ[R]`.
-* `TauCeti.nonempty_algEquiv_self_or_quaternion`: **Frobenius' theorem**, a central division
-  algebra over a real closed field `R` is `R` or `ℍ[R]`.
-* `TauCeti.nonempty_algEquiv_self_or_quadraticAlgebra_or_quaternion`: **Frobenius' theorem**
-  without the centrality hypothesis, a division algebra over `R` is `R`, `R[i]` or `ℍ[R]`.
+* {forward}`TauCeti.exists_mul_self_eq_algebraMap_add_smul`: every element of a finite-dimensional
+  algebra over a real closed field that is a domain satisfies a monic quadratic over the base.
+* {forward}`TauCeti.exists_mul_self_eq_neg_one`: such an algebra other than the base contains a
+  square root of $`-1`.
+* {forward}`TauCeti.exists_mul_self_eq_neg_one_and_mul_eq_neg_mul`: a square root of $`-1` that is
+  not central has an anticommuting partner, again a square root of $`-1`.
+* {forward}`TauCeti.Algebra.deg_le_two`: *a central division algebra over a real closed field has
+  degree at most $`2`.*
+* {forward}`TauCeti.nonempty_algEquiv_quaternion_of_finrank_eq_four`: a four-dimensional algebra
+  over a real closed field $`R` that is a domain is $`\mathbb{H}[R]`.
+* {forward}`TauCeti.nonempty_algEquiv_self_or_quaternion`: *Frobenius' theorem*, a central division
+  algebra over a real closed field $`R` is $`R` or $`\mathbb{H}[R]`.
+* {forward}`TauCeti.nonempty_algEquiv_self_or_quadraticAlgebra_or_quaternion`: *Frobenius' theorem*
+  without the centrality hypothesis, a division algebra over $`R` is $`R`, $`R[i]` or
+  $`\mathbb{H}[R]`.
 
 ## Implementation notes
 
-Mathlib's `NormedAlgebra.Real.exists_isMonicOfDegree_two_and_aeval_eq_zero` is the same quadratic
-relation over `ℝ`, but it is stated for an element of a normed `ℝ`-algebra whose norm is
-multiplicative. That hypothesis is not available here, `D` carrying no norm; the relation is
-therefore reproved from the minimal polynomial.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Algebra.GelfandMazur")}`NormedAlgebra.Real.exists_isMonicOfDegree_two_and_aeval_eq_zero`
+is the same quadratic relation over $`\mathbb{R}`, but it is stated for an element of a normed
+$`\mathbb{R}`-algebra whose norm is multiplicative. That hypothesis is not available here, $`D`
+carrying no norm; the relation is therefore reproved from the minimal polynomial.
 
-The three quadratic lemmas are stated for a domain rather than a division ring: no inverse in `D`
-is ever taken, only inverses of scalars, so `[Ring D] [IsDomain D]` is what the arguments use. The
-division algebras of Frobenius' theorem supply those instances.
+The three quadratic lemmas are stated for a domain rather than a division ring: no inverse in $`D`
+is ever taken, only inverses of scalars, so the pair of instances {name}`Ring` $`D`,
+{name}`IsDomain` $`D` is what the arguments use. The division algebras of Frobenius' theorem supply
+those instances.
 
 ## References
 
-See R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 13, and P. Gille, T. Szamuely, *Central
+See R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 13, and P. Gille, T. Szamuely, *Central
 Simple Algebras and Galois Cohomology*, CUP (2006), §1.1. For real closed fields, see J. Bochnak,
-M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer (1998), §1.3.
+M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer (1998), §1.3.
 -/
 
 public section
@@ -137,12 +147,14 @@ section Quadratic
 variable {D : Type*} [Ring D] [IsDomain D] [Algebra R D] [FiniteDimensional R D]
 
 variable (R) in
-/-- **Every element of a finite-dimensional algebra over a real closed field that is a domain
-satisfies a monic quadratic over the base**: `y * y = a + b * y` for `a` and `b` in `R`.
+/-- *Every element of a finite-dimensional algebra over a real closed field that is a domain
+satisfies a monic quadratic over the base*: $`y \cdot y = a + b \cdot y` for $`a` and $`b` in
+{lean}`R`.
 
-The minimal polynomial `p` of `y` is irreducible because `D` is a domain, so it has degree at most
-two (`Polynomial.natDegree_le_two_of_irreducible`). The remainder of `X ^ 2` modulo `p` then has
-degree at most one, and it takes the value `y * y` at `y` because `p` vanishes there. -/
+The minimal polynomial $`p` of {lean}`y` is irreducible because {lean}`D` is a domain, so it has
+degree at most two ({name}`Polynomial.natDegree_le_two_of_irreducible`). The remainder of $`X^2`
+modulo $`p` then has degree at most one, and it takes the value $`y \cdot y` at {lean}`y` because
+$`p` vanishes there. -/
 theorem exists_mul_self_eq_algebraMap_add_smul (y : D) :
     ∃ a b : R, y * y = algebraMap R D a + b • y := by
   have hint : IsIntegral R y := .of_finite R y
@@ -163,18 +175,19 @@ theorem exists_mul_self_eq_algebraMap_add_smul (y : D) :
   simp [Algebra.smul_def, add_comm]
 
 omit [FiniteDimensional R D] in
-/-- **A non-scalar element whose square is a scalar rescales to a square root of `-1`**: if
-`u * u = algebraMap R D r` and `u` is not itself a scalar, then `c • u` squares to `-1` for some
-`c` in `R`.
+/-- *A non-scalar element whose square is a scalar rescales to a square root of $`-1`*: if
+{lean}`u * u = algebraMap R D r` and {lean}`u` is not itself a scalar, then $`c \cdot u` squares to
+$`-1` for some $`c` in {lean}`R`.
 
-The scalar `r` is not a square, since `r = s * s` would make `u` and the scalar `s` two commuting
-elements with the same square, which in a domain forces `u = ±s`
-(`Commute.mul_self_eq_mul_self_iff`) and so puts `u` in `R`. As `R` is real closed, `-r` is then a
-square `s * s` with `s ≠ 0`, and `c = s⁻¹` normalises the square.
+The scalar {lean}`r` is not a square, since $`r = s \cdot s` would make {lean}`u` and the scalar
+$`s` two commuting elements with the same square, which in a domain forces $`u = \pm s`
+({name}`Commute.mul_self_eq_mul_self_iff`) and so puts {lean}`u` in {lean}`R`. As {lean}`R` is real
+closed, $`-r` is then a square $`s \cdot s` with $`s \ne 0`, and $`c = s^{-1}` normalises the
+square.
 
-This is the private engine shared by the two square roots of `-1` built below,
-`TauCeti.exists_mul_self_eq_neg_one` and
-`TauCeti.exists_mul_self_eq_neg_one_and_mul_eq_neg_mul`. -/
+This is the private engine shared by the two square roots of $`-1` built below,
+{forward}`TauCeti.exists_mul_self_eq_neg_one` and
+{forward}`TauCeti.exists_mul_self_eq_neg_one_and_mul_eq_neg_mul`. -/
 private theorem exists_smul_mul_self_eq_neg_one {u : D} {r : R}
     (hu : u * u = algebraMap R D r) (hbot : u ∉ (⊥ : Subalgebra R D)) :
     ∃ c : R, (c • u) * (c • u) = -1 := by
@@ -198,7 +211,7 @@ private theorem exists_smul_mul_self_eq_neg_one {u : D} {r : R}
   exact ⟨s⁻¹, by
     rw [smul_mul_smul_comm, hu, Algebra.smul_def, ← map_mul, hscal, map_neg, map_one]⟩
 
-/-- **Every non-scalar element can be recentred and rescaled to a square root of `-1`.** -/
+/-- *Every non-scalar element can be recentred and rescaled to a square root of $`-1`.* -/
 private theorem exists_smul_sub_mul_self_eq_neg_one {y : D} (hy : y ∉ (⊥ : Subalgebra R D)) :
     ∃ b c : R, (c • (y - algebraMap R D (b / 2))) * (c • (y - algebraMap R D (b / 2))) = -1 := by
   obtain ⟨a, b, hab⟩ := exists_mul_self_eq_algebraMap_add_smul R y
@@ -221,8 +234,8 @@ private theorem exists_smul_sub_mul_self_eq_neg_one {y : D} (hy : y ∉ (⊥ : S
   obtain ⟨c, hc⟩ := exists_smul_mul_self_eq_neg_one hu hune
   exact ⟨b, c, hudef ▸ hc⟩
 
-/-- **A finite-dimensional algebra over a real closed field `R` that is a domain and is not `R`
-contains a square root of `-1`.** -/
+/-- *A finite-dimensional algebra over a real closed field {lean}`R` that is a domain and is not
+{lean}`R` contains a square root of $`-1`.* -/
 theorem exists_mul_self_eq_neg_one (h : finrank R D ≠ 1) : ∃ i : D, i * i = -1 := by
   -- Some `y` is not a scalar.
   obtain ⟨y, hy⟩ : ∃ y : D, y ∉ (⊥ : Subalgebra R D) := by
@@ -233,8 +246,8 @@ theorem exists_mul_self_eq_neg_one (h : finrank R D ≠ 1) : ∃ i : D, i * i = 
   obtain ⟨b, c, hc⟩ := exists_smul_sub_mul_self_eq_neg_one hy
   exact ⟨_, hc⟩
 
-/-- **A square root of `-1` in a domain of dimension more than `2` over a real closed field is not
-central.** -/
+/-- *A square root of $`-1` in a domain of dimension more than $`2` over a real closed field is not
+central.* -/
 private theorem exists_mul_ne_mul_of_two_lt_finrank {i : D} (hi : i * i = -1)
     (h : 2 < finrank R D) : ∃ x : D, x * i ≠ i * x := by
   by_contra hc
@@ -277,16 +290,17 @@ private theorem exists_mul_ne_mul_of_two_lt_finrank {i : D} (hi : i * i = -1)
 
 variable (R) in
 include R in
-/-- **A square root of `-1` that does not commute with everything has an anticommuting partner**:
-if `i * i = -1` and some `x` fails to commute with `i`, then there is a `j` with `j * j = -1` and
-`i * j = -(j * i)`.
+/-- *A square root of $`-1` that does not commute with everything has an anticommuting partner*: if
+$`i \cdot i = -1` and some {lean}`x` fails to commute with {lean}`i`, then there is a $`j` with
+$`j \cdot j = -1` and $`i \cdot j = -(j \cdot i)`.
 
-The partner is built from `x` as follows. The element `j₀ = x + i * x * i` satisfies
-`i * j₀ = i * x - x * i = -(j₀ * i)`, so it is nonzero and anticommutes with `i`. Its square
-commutes with `i`, so in the quadratic `j₀ * j₀ = a + b * j₀` the linear coefficient `b` must
-vanish, `i * j₀` being nonzero. So `j₀ * j₀` is a scalar while `j₀` itself is not, `j₀` being a
-scalar only if it commuted with `i`; `exists_smul_mul_self_eq_neg_one` then rescales `j₀` to a
-square root of `-1`, and rescaling keeps the anticommutation. -/
+The partner is built from {lean}`x` as follows. The element $`j_0 = x + i \cdot x \cdot i` satisfies
+$`i \cdot j_0 = i \cdot x - x \cdot i = -(j_0 \cdot i)`, so it is nonzero and anticommutes with
+{lean}`i`. Its square commutes with {lean}`i`, so in the quadratic
+$`j_0 \cdot j_0 = a + b \cdot j_0` the linear coefficient $`b` must vanish, $`i \cdot j_0` being
+nonzero. So $`j_0 \cdot j_0` is a scalar while $`j_0` itself is not, $`j_0` being a scalar only if
+it commuted with {lean}`i`; {name}`exists_smul_mul_self_eq_neg_one` then rescales $`j_0` to a square
+root of $`-1`, and rescaling keeps the anticommutation. -/
 theorem exists_mul_self_eq_neg_one_and_mul_eq_neg_mul {i x : D} (hi : i * i = -1)
     (hx : x * i ≠ i * x) : ∃ j : D, j * j = -1 ∧ i * j = -(j * i) := by
   -- Two elements below come out equal to their own negatives; `CharZero.eq_neg_self_iff` then makes
@@ -339,9 +353,9 @@ end Quadratic
 namespace Algebra
 
 variable (R) in
-/-- **A central division algebra over a real closed field has degree at most `2`.** When `D` is
-finite dimensional its degree is `1` or `2`, a maximal subfield being `R` or `R[i]`; otherwise
-`finrank R D = 0`, so the degree is `0`. -/
+/-- *A central division algebra over a real closed field has degree at most $`2`.* When {lean}`D` is
+finite dimensional its degree is $`1` or $`2`, a maximal subfield being {lean}`R` or $`R[i]`;
+otherwise $`\operatorname{finrank}(R, D) = 0`, so the degree is $`0`. -/
 theorem deg_le_two (D : Type*) [DivisionRing D] [Algebra R D] [Algebra.IsCentral R D] :
     deg R D ≤ 2 := by
   by_cases hD : FiniteDimensional R D
@@ -363,7 +377,7 @@ end Algebra
 
 section Examples
 
-/-- **The real quaternions have a subfield of degree `2`.** The general theorem produces one
+/-- *The real quaternions have a subfield of degree `2`.* The general theorem produces one
 without exhibiting a copy of `ℂ` by hand. Which subfield it is takes the classification of the
 finite extensions of `ℝ` to say: every degree-`2` extension of `ℝ` is
 `ℝ`-isomorphic to `ℂ`. The example in `TauCeti/Algebra/CentralSimple/Subfield.lean` exhibits a
@@ -375,7 +389,7 @@ example : ∃ L : Subalgebra ℝ ℍ[ℝ], IsField ↥L ∧ Module.finrank ℝ �
     Algebra.exists_subalgebra_isField_isSeparable_finrank_eq_deg ℝ ℍ[ℝ]
   exact ⟨L, hfield, hdim.trans hdeg⟩
 
-/-- **A subalgebra of `ℍ[ℝ]` of degree `2` is not the base field**, so when `deg K D > 1` the
+/-- *A subalgebra of `ℍ[ℝ]` of degree `2` is not the base field*, so when `deg K D > 1` the
 subfield produced above genuinely enlarges the centre; the existence theorem is not answered by
 `K` itself. -/
 example (L : Subalgebra ℝ ℍ[ℝ]) (h : Module.finrank ℝ ↥L = 2) : L ≠ ⊥ := by
@@ -387,14 +401,14 @@ end Examples
 
 /-! ### Frobenius' theorem -/
 
-/-- A four-dimensional algebra without zero divisors over a real closed field `R` is
-`R`-isomorphic to the Hamilton quaternions `ℍ[R]`. Such an algebra is automatically a division
-algebra, being a domain of finite dimension over a field.
+/-- A four-dimensional algebra without zero divisors over a real closed field {lean}`R` is
+{lean}`R`-isomorphic to the Hamilton quaternions $`\mathbb{H}[R]`. Such an algebra is automatically
+a division algebra, being a domain of finite dimension over a field.
 
 This is the substantive half of Frobenius' theorem, and the form to reach for once the dimension is
-known: `TauCeti.nonempty_algEquiv_self_or_quaternion` re-derives the degree bound and hands back a
-disjunction that still has to be eliminated. The absence of zero divisors is what rules out the
-split central simple algebra `Matrix (Fin 2) (Fin 2) R`. -/
+known: {forward}`TauCeti.nonempty_algEquiv_self_or_quaternion` re-derives the degree bound and hands
+back a disjunction that still has to be eliminated. The absence of zero divisors is what rules out
+the split central simple algebra {lean}`Matrix (Fin 2) (Fin 2) R`. -/
 theorem nonempty_algEquiv_quaternion_of_finrank_eq_four (D : Type*) [Ring D] [IsDomain D]
     [Algebra R D] (h4 : finrank R D = 4) :
     Nonempty (D ≃ₐ[R] ℍ[R]) := by
@@ -426,12 +440,14 @@ theorem nonempty_algEquiv_quaternion_of_finrank_eq_four (D : Type*) [Ring D] [Is
   exact ⟨(AlgEquiv.ofBijective f ⟨hinj, hsurj⟩).symm⟩
 
 variable (R) in
-/-- **Frobenius' theorem.** A finite-dimensional division algebra with centre `R` over a real
-closed field `R` is `R`-isomorphic either to `R` or to the Hamilton quaternions `ℍ[R]`.
+/-- *Frobenius' theorem.* A finite-dimensional division algebra with centre {lean}`R` over a real
+closed field {lean}`R` is {lean}`R`-isomorphic either to {lean}`R` or to the Hamilton quaternions
+$`\mathbb{H}[R]`.
 
-This is the classification to use when nothing is known about `D` beyond the hypotheses. If
-`finrank R D = 4` is already in hand, `TauCeti.nonempty_algEquiv_quaternion_of_finrank_eq_four`
-gives the quaternion isomorphism directly, with no disjunction to discharge. -/
+This is the classification to use when nothing is known about {lean}`D` beyond the hypotheses. If
+$`\operatorname{finrank}(R, D) = 4` is already in hand,
+{name}`TauCeti.nonempty_algEquiv_quaternion_of_finrank_eq_four` gives the quaternion isomorphism
+directly, with no disjunction to discharge. -/
 theorem nonempty_algEquiv_self_or_quaternion (D : Type*) [DivisionRing D] [Algebra R D]
     [Algebra.IsCentral R D] [FiniteDimensional R D] :
     Nonempty (D ≃ₐ[R] R) ∨ Nonempty (D ≃ₐ[R] ℍ[R]) := by
@@ -457,13 +473,14 @@ theorem nonempty_algEquiv_self_or_quaternion (D : Type*) [DivisionRing D] [Algeb
 
 open scoped RealClosure in
 variable (R) in
-/-- **Frobenius' theorem**, general form: every finite-dimensional associative division algebra
-over a real closed field `R` is `R`-isomorphic to `R`, to its complexification
-`R[i] = QuadraticAlgebra R (-1) 0` or to the Hamilton quaternions `ℍ[R]`. Over `ℝ`, the
-complexification is `ℂ` by `QuadraticAlgebra.equivComplex`.
+/-- *Frobenius' theorem*, general form: every finite-dimensional associative division algebra over a
+real closed field {lean}`R` is {lean}`R`-isomorphic to {lean}`R`, to its complexification $`R[i]`,
+the algebra {name}`QuadraticAlgebra` over $`R` with parameters $`-1` and $`0` or to the Hamilton
+quaternions $`\mathbb{H}[R]`. Over $`\mathbb{R}`, the complexification is $`\mathbb{C}` by
+{name}`QuadraticAlgebra.equivComplex`.
 
-No centrality is assumed; when the centre is known to be `R`,
-`TauCeti.nonempty_algEquiv_self_or_quaternion` rules out `R[i]`. -/
+No centrality is assumed; when the centre is known to be {lean}`R`,
+{name}`TauCeti.nonempty_algEquiv_self_or_quaternion` rules out $`R[i]`. -/
 theorem nonempty_algEquiv_self_or_quadraticAlgebra_or_quaternion (D : Type*) [DivisionRing D]
     [Algebra R D] [FiniteDimensional R D] :
     Nonempty (D ≃ₐ[R] R) ∨ Nonempty (D ≃ₐ[R] QuadraticAlgebra R (-1) 0) ∨

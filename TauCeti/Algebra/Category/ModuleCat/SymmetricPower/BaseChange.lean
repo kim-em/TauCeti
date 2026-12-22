@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Extension of scalars and symmetric powers
 
@@ -17,14 +19,15 @@ commutative rings. The natural comparison constructed here is induced by the uni
 extension--restriction adjunction on homogeneous symmetric-algebra elements. It is the module
 calculation used for pullback of symmetric powers of quasicoherent sheaves on affine schemes.
 
-The comparison uses `TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivBaseChange`;
-its categorical packaging follows `TauCeti.extendScalarsExteriorPowerNatIso`. The identity law
-uses Mathlib's canonical `ModuleCat.extendScalarsId`. No flatness or finiteness assumption is
-needed.
+The comparison uses {name}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivBaseChange`; its
+categorical packaging follows
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.ExteriorPower.BaseChange")}`TauCeti.extendScalarsExteriorPowerNatIso`.
+The identity law uses Mathlib's canonical {name}`ModuleCat.extendScalarsId`. No flatness or
+finiteness assumption is needed.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Exercise 5.16.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Exercise 5.16.
 -/
 
 public section
@@ -81,7 +84,8 @@ theorem coe_extendScalarsSymmetricPowerIso_hom_tmul (n : ℕ)
     TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleEquivBaseChange_symm_apply
       (R := R) (S := S) (M := M) n (s ⊗ₜ[R] x)
 
-/-- The comparison sends `1 ⊗ (m₁ ⋯ mₙ)` to the product of the generators `1 ⊗ mᵢ`. -/
+/-- The comparison sends $`1 \otimes (m_1 \cdots m_n)` to the product of the generators
+$`1 \otimes m_i`. -/
 theorem coe_extendScalarsSymmetricPowerIso_hom_one_tmul_prod (M : ModuleCat.{max u₁ v} R)
     (l : List M) (hl : (l.map (SymmetricAlgebra.ι R M)).prod ∈
       TauCeti.SymmetricAlgebra.homogeneousSubmodule R M l.length) :

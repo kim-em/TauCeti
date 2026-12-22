@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Stalk
 
 import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition coherence for pullback of sheaves of modules
@@ -16,11 +19,11 @@ The canonical comparison from successive pullbacks to pullback along the composi
 ringed spaces respects the strong symmetric monoidal structures. Its unit and tensor
 compatibilities are the canonical oplax composition formulas for pullback.
 
-* `SheafOfModules.pullbackCompBraided` equips pullback along the composite site functor with the
-  braided structure of pullback along the composite map of spaces.
-* `TauCeti.SheafOfModules.isMonoidal_pullbackComp_hom` states that the canonical composition
-  comparison is monoidal. The inverse inherits monoidality through Mathlib's natural-isomorphism
-  API.
+* {forward}`SheafOfModules.pullbackCompBraided` equips pullback along the composite site functor
+  with the braided structure of pullback along the composite map of spaces.
+* {forward}`TauCeti.SheafOfModules.isMonoidal_pullbackComp_hom` states that the canonical
+  composition comparison is monoidal. The inverse inherits monoidality through Mathlib's
+  natural-isomorphism API.
 -/
 
 public section

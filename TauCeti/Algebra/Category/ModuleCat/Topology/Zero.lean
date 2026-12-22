@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Topology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Zero objects in `TopModuleCat`
+# Zero objects in {name}`TopModuleCat`
 
-A topological module whose carrier is a subsingleton is a zero object of `TopModuleCat R`
-(`TopModuleCat.isZero_of_subsingleton`), the counterpart for `TopModuleCat R` of
-`ModuleCat.isZero_of_subsingleton`. It turns the vanishing of a cohomology module of
-`TopModuleCat R`, recorded as a `Subsingleton` instance on its carrier, into the categorical
-statement `IsZero` used by bundled interfaces.
+A topological module whose carrier is a subsingleton is a zero object of {name}`TopModuleCat` $`R`
+({forward}`TopModuleCat.isZero_of_subsingleton`), the counterpart for {name}`TopModuleCat` $`R` of
+{name}`ModuleCat.isZero_of_subsingleton`. It turns the vanishing of a cohomology module of
+{name}`TopModuleCat` $`R`, recorded as a {name}`Subsingleton` instance on its carrier, into the
+categorical statement {name}`CategoryTheory.Limits.IsZero` used by bundled interfaces.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TopModuleCat
 variable {R : Type*} [Ring R] [TopologicalSpace R]
 
 /-- A topological module whose carrier is a subsingleton is a zero object, as in
-`ModuleCat.isZero_of_subsingleton`. -/
+{name}`ModuleCat.isZero_of_subsingleton`. -/
 theorem isZero_of_subsingleton (M : TopModuleCat R) [Subsingleton M] : IsZero M :=
   (IsZero.iff_id_eq_zero M).2 (by ext x; exact Subsingleton.elim _ _)
 

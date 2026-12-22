@@ -7,38 +7,50 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.StdBasis
 public import TauCeti.Algebra.Cellular.CellModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular basis of a matrix algebra
 
-The full matrix algebra `Matrix n n R` over a commutative ring is cellular with a single cell:
-the cellular basis consists of the matrix units `Matrix.single i j 1`, indexed by pairs of rows
-and columns, and the anti-involution is the transpose. Since there is no lower cell, the cellular
-axiom `a * single s t 1 = ∑ u, a u s • single u t 1` holds on the nose.
+The full matrix algebra {forward_lean}`Matrix n n R` over a commutative ring is cellular with a
+single cell: the cellular basis consists of the matrix units {name}`Matrix.single` applied to $`i`,
+$`j` and $`1`, indexed by pairs of rows and columns, and the anti-involution is the transpose. Since
+there is no lower cell, the cellular axiom
+$`a \cdot \operatorname{single}(s, t, 1) = \sum_u a(u, s) \cdot \operatorname{single}(u, t, 1)`
+holds on the nose.
 
-The cell representation of this cellular basis is the identity of `Matrix n n R`, and its Gram
-matrix is the identity matrix, because `single s t 1 * single u v 1` is `single s v 1` when
-`t = u` and zero otherwise. Consequently, its cell radical is trivial and its cell bilinear form is
-nondegenerate (and nonzero whenever `R` is nontrivial and `n` is nonempty).
+The cell representation of this cellular basis is the identity of {forward_lean}`Matrix n n R`, and
+its Gram matrix is the identity matrix, because
+$`\operatorname{single}(s, t, 1) \cdot \operatorname{single}(u, v, 1)` is
+$`\operatorname{single}(s, v, 1)` when $`t = u` and zero otherwise. Consequently, its cell radical
+is trivial and its cell bilinear form is nondegenerate (and nonzero whenever $`R` is nontrivial and
+$`n` is nonempty).
 
 ## Main definitions
 
-* `TauCeti.CellularBasis.matrix R n`: the cellular basis of `Matrix n n R` by matrix units.
+* {forward}`TauCeti.CellularBasis.matrix` of $`R` and $`n`: the cellular basis of
+  {forward_lean}`Matrix n n R` by matrix units.
 
 ## Main results
 
-* `TauCeti.CellularBasis.cellRep_matrix`: its cell representation is the identity.
-* `TauCeti.CellularBasis.gramMatrix_matrix`: its Gram matrix is the identity matrix.
-* `TauCeti.CellularBasis.cellRadical_matrix`, `TauCeti.CellularBasis.nondegenerate_cellForm_matrix`,
-  `TauCeti.CellularBasis.cellForm_matrix_ne_zero`: its cell radical is `⊥` and its cell form is
-  nondegenerate (and nonzero when `[Nontrivial R]` and `[Nonempty n]`).
-* `TauCeti.CellularBasis.not_isSimpleModule_matrix_int_cellModule_quotient`: over `ℤ`, the radical
-  quotient of `CellularBasis.matrix ℤ Unit` is not simple, showing that the field hypothesis in
-  `TauCeti.CellularBasis.isSimpleModule_cellModule_quotient_iff` is sharp.
+* {forward}`TauCeti.CellularBasis.cellRep_matrix`: its cell representation is the identity.
+* {forward}`TauCeti.CellularBasis.gramMatrix_matrix`: its Gram matrix is the identity matrix.
+* {forward}`TauCeti.CellularBasis.cellRadical_matrix`,
+  {forward}`TauCeti.CellularBasis.nondegenerate_cellForm_matrix`,
+  {forward}`TauCeti.CellularBasis.cellForm_matrix_ne_zero`: its cell radical is $`\bot` and its cell
+  form is nondegenerate (and nonzero when {forward_lean}`[Nontrivial R]` and
+  {forward_lean}`[Nonempty n]`).
+* {forward}`TauCeti.CellularBasis.not_isSimpleModule_matrix_int_cellModule_quotient`: over
+  $`\mathbb{Z}`, the radical quotient of
+  {forward_lean (ns := TauCeti.CellularBasis)}`CellularBasis.matrix ℤ Unit` is not simple, showing
+  that the field hypothesis in {name}`TauCeti.CellularBasis.isSimpleModule_cellModule_quotient_iff`
+  is sharp.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Example 1.2.
 -/
 
@@ -50,8 +62,8 @@ namespace TauCeti.CellularBasis
 
 variable (R n : Type*) [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- The cellular basis of the matrix algebra `Matrix n n R`: one cell, the matrix units
-`Matrix.single s t 1` as basis, and the transpose as anti-involution. -/
+/-- The cellular basis of the matrix algebra {lean}`Matrix n n R`: one cell, the matrix units
+{lean}`fun s t : n => Matrix.single s t (1 : R)` as basis, and the transpose as anti-involution. -/
 noncomputable def matrix : CellularBasis R (Matrix n n R) (fun _ : Unit => n) where
   basis := (Matrix.stdBasis R n n).reindex
     ((Equiv.sigmaEquivProd Unit (n × n)).trans (Equiv.uniqueProd (n × n) Unit)).symm
@@ -78,7 +90,8 @@ theorem lowerSpan_matrix : (matrix R n).lowerSpan () = ⊥ := by
     Set.eq_empty_of_forall_notMem fun _ hi => lt_irrefl () hi
   rw [lowerSpan_def, h, Set.image_empty, Submodule.span_empty]
 
-/-- The single cell `()` of `CellularBasis.matrix R n` spans the entire matrix algebra. -/
+/-- The single cell {lean}`()` of {lean}`CellularBasis.matrix R n` spans the entire matrix algebra.
+-/
 @[simp]
 theorem leSpan_matrix : (matrix R n).leSpan () = ⊤ := by
   have h : {i : Σ _ : Unit, n × n | i.1 ≤ ()} = Set.univ :=
@@ -102,27 +115,28 @@ theorem gramMatrix_matrix : (matrix R n).gramMatrix () = 1 := by
   simpa [Matrix.one_apply, Matrix.single_apply] using
     ((matrix R n).cellRep_basis () t t u t).symm
 
-/-- The single cell of `CellularBasis.matrix R n` has trivial cell radical over any commutative
-ring `R`. -/
+/-- The single cell of {lean}`CellularBasis.matrix R n` has trivial cell radical over any
+commutative ring {lean}`R`. -/
 @[simp]
 theorem cellRadical_matrix : (matrix R n).cellRadical () = ⊥ :=
   (matrix R n).cellRadical_eq_bot_of_det_gramMatrix_mem_nonZeroDivisors (by simp)
 
-/-- Over any commutative ring `R`, the single cell of `CellularBasis.matrix R n` has nondegenerate
-bilinear form. -/
+/-- Over any commutative ring {lean}`R`, the single cell of {lean}`CellularBasis.matrix R n` has
+nondegenerate bilinear form. -/
 theorem nondegenerate_cellForm_matrix : ((matrix R n).cellForm ()).Nondegenerate :=
   ((matrix R n).nondegenerate_cellForm_iff_cellRadical_eq_bot ()).mpr cellRadical_matrix
 
-/-- Over a nontrivial commutative ring `R` and nonempty finite index type `n`, the single cell of
-`CellularBasis.matrix R n` has nonzero bilinear form. -/
+/-- Over a nontrivial commutative ring {lean}`R` and nonempty finite index type {lean}`n`, the
+single cell of {lean}`CellularBasis.matrix R n` has nonzero bilinear form. -/
 theorem cellForm_matrix_ne_zero [Nontrivial R] [Nonempty n] :
     (matrix R n).cellForm () ≠ 0 := by
   rw [ne_eq, (matrix R n).cellForm_eq_zero_iff, gramMatrix_matrix]
   exact one_ne_zero
 
-/-- **Sharpness of the field hypothesis.** For `CellularBasis.matrix ℤ Unit` (whose cell form is
-nonzero by `cellForm_matrix_ne_zero` and whose cell radical is `⊥` by `cellRadical_matrix`), the
-radical quotient is isomorphic to `ℤ` and is not a simple module. -/
+/-- *Sharpness of the field hypothesis.* For {lean}`CellularBasis.matrix ℤ Unit` (whose cell form is
+nonzero by {name}`cellForm_matrix_ne_zero` and whose cell radical is $`\bot` by
+{name}`cellRadical_matrix`), the radical quotient is isomorphic to $`\mathbb{Z}` and is not a simple
+module. -/
 theorem not_isSimpleModule_matrix_int_cellModule_quotient :
     ¬ IsSimpleModule (Matrix Unit Unit ℤ)
       ((CellularBasis.matrix ℤ Unit).CellModule () ⧸

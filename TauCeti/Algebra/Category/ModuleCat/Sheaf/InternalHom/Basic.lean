@@ -11,47 +11,52 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Over
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
 import TauCeti.CategoryTheory.Monoidal.Closed.Basic
 import TauCeti.CategoryTheory.Monoidal.Closed.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the internal Hom of sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site, and let `M` and `N` be sheaves of
-`R`-modules. The internal Hom `𝓗om(M, N)` of sheaves of modules is defined as the sheafification
-of the internal Hom of the underlying presheaves of modules
-(`SheafOfModules.ihom_obj`). This file shows that the sheafification does nothing: the presheaf
-internal Hom of two sheaves is already a sheaf. Its sections over `U` are the morphisms
-`M|_U ⟶ N|_U` of restrictions to the slice over `U`
-(`TauCeti.PresheafOfModules.ihomObjEquiv`), and since `N` is a sheaf, compatible local morphisms
-of restrictions glue uniquely: under this identification the presheaf internal Hom has the sheaf
-of local linear morphisms `PresheafOfModules.linearHom M N` as its underlying presheaf of sets.
-This needs no sheaf condition on the source `M`.
+Let $`R` be a sheaf of commutative rings on a small site, and let $`M` and $`N` be sheaves of
+$`R`-modules. The internal Hom $`\mathcal{H}om(M, N)` of sheaves of modules is defined as the
+sheafification of the internal Hom of the underlying presheaves of modules
+({name}`SheafOfModules.ihom_obj`). This file shows that the sheafification does nothing: the
+presheaf internal Hom of two sheaves is already a sheaf. Its sections over $`U` are the morphisms
+$`M|_U \longrightarrow N|_U` of restrictions to the slice over $`U`
+({name}`TauCeti.PresheafOfModules.ihomObjEquiv`), and since $`N` is a sheaf, compatible local
+morphisms of restrictions glue uniquely: under this identification the presheaf internal Hom has the
+sheaf of local linear morphisms {name}`PresheafOfModules.linearHom` of $`M` and $`N` as its
+underlying presheaf of sets. This needs no sheaf condition on the source $`M`.
 
 Consequently the sections of the sheaf internal Hom are computed exactly as for sheaves of
-morphisms: a section of `𝓗om(M, N)` over `U` is a morphism of sheaves of modules
-`M.over U ⟶ N.over U`, compatibly with restriction and naturally in both `M` and `N`. This is
-the sectionwise description on which the comparison of `𝓗om(M, N)` with restriction to a slice
-rests, for sources `M` that are only locally free.
+morphisms: a section of $`\mathcal{H}om(M, N)` over $`U` is a morphism of sheaves of modules
+$`M|_U \longrightarrow N|_U`, compatibly with restriction and naturally in both $`M` and $`N`. This
+is the sectionwise description on which the comparison of $`\mathcal{H}om(M, N)` with restriction to
+a slice rests, for sources $`M` that are only locally free.
 
 ## Main declarations
 
-* `PresheafOfModules.isSheaf_ihom_val`: the presheaf internal Hom from any presheaf of modules into
-  a sheaf of modules is a sheaf;
-* `SheafOfModules.ihomCompForgetIso`: the underlying presheaf of the sheaf internal Hom is the
-  presheaf internal Hom, naturally in the source and target;
-* `SheafOfModules.ihomObjEquiv`: the sections of `𝓗om(M, N)` over `U` are the morphisms
-  `M.over U ⟶ N.over U`; `SheafOfModules.ihomObjEquiv_apply` reads the morphism attached to a
-  section off the presheaf internal Hom, `SheafOfModules.ihomObjEquiv_symm_apply` reads the
-  section attached to a morphism off it in the same way, and the equivalence is compatible with
-  restriction by `SheafOfModules.ihomObjEquiv_map_app`, natural in the target by
-  `SheafOfModules.ihomObjEquiv_ihom_map_app`, and natural in the source by
-  `SheafOfModules.ihomObjEquiv_pre_app_app`. Its evaluation formula is
-  `SheafOfModules.ihomObjEquiv_apply_app`, with additivity and scalar compatibility recorded in
-  `SheafOfModules.ihomObjEquiv_add_app` and `SheafOfModules.ihomObjEquiv_smul_app`.
+* {forward}`PresheafOfModules.isSheaf_ihom_val`: the presheaf internal Hom from any presheaf of
+  modules into a sheaf of modules is a sheaf;
+* {forward}`SheafOfModules.ihomCompForgetIso`: the underlying presheaf of the sheaf internal Hom is
+  the presheaf internal Hom, naturally in the source and target;
+* {forward}`SheafOfModules.ihomObjEquiv`: the sections of $`\mathcal{H}om(M, N)` over $`U` are the
+  morphisms $`M|_U \longrightarrow N|_U`; {forward}`SheafOfModules.ihomObjEquiv_apply` reads the
+  morphism attached to a section off the presheaf internal Hom,
+  {forward}`SheafOfModules.ihomObjEquiv_symm_apply` reads the section attached to a morphism off it
+  in the same way, and the equivalence is compatible with restriction by
+  {forward}`SheafOfModules.ihomObjEquiv_map_app`, natural in the target by
+  {forward}`SheafOfModules.ihomObjEquiv_ihom_map_app`, and natural in the source by
+  {forward}`SheafOfModules.ihomObjEquiv_pre_app_app`. Its evaluation formula is
+  {forward}`SheafOfModules.ihomObjEquiv_apply_app`, with additivity and scalar compatibility
+  recorded in {forward}`SheafOfModules.ihomObjEquiv_add_app` and
+  {forward}`SheafOfModules.ihomObjEquiv_smul_app`.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 1.15 (the sheaf
-  `𝓗om(M, N)` and its sections).
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 1.15 (the sheaf
+  $`\mathcal{H}om(M, N)` and its sections).
 -/
 
 public section
@@ -72,15 +77,15 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
   {R : Sheaf J CommRingCat.{u}} (M N : _root_.SheafOfModules.{u} (ringCatSheaf R))
 
-/-- The sections over `U` of the internal Hom of the underlying presheaves of two sheaves of
-modules are the morphisms of their restrictions to the slice over `U`. -/
+/-- The sections over {lean}`U` of the internal Hom of the underlying presheaves of two sheaves of
+modules are the morphisms of their restrictions to the slice over {lean}`U`. -/
 private def ihomValObjEquiv (U : C) :
     ((ihom M.val).obj N.val).obj (op U) ≃ (M.over U ⟶ N.over U) :=
   (PresheafOfModules.ihomObjEquiv (R := R.obj) U M.val N.val).trans
     ((fullyFaithfulForget _).homEquiv (X := M.over U) (Y := N.over U)).symm
 
-/-- The morphism of restrictions attached by `ihomValObjEquiv` to a section of the presheaf
-internal Hom is the one given by `TauCeti.PresheafOfModules.ihomObjEquiv`. -/
+/-- The morphism of restrictions attached by {name}`ihomValObjEquiv` to a section of the presheaf
+internal Hom is the one given by {name}`TauCeti.PresheafOfModules.ihomObjEquiv`. -/
 private theorem ihomValObjEquiv_val (U : C) (s : ((ihom M.val).obj N.val).obj (op U)) :
     (ihomValObjEquiv M N U s).val = PresheafOfModules.ihomObjEquiv (R := R.obj) U M.val N.val s :=
   (fullyFaithfulForget _).map_preimage (X := M.over U) (Y := N.over U) _
@@ -199,7 +204,7 @@ private theorem ihomCompForgetIsoApp_naturality (M : _root_.SheafOfModules.{u}
 
 /-- The underlying presheaf of the internal Hom of sheaves of modules is the internal Hom of the
 underlying presheaves: the sheafification defining the former is an isomorphism, since the latter
-is already a sheaf (`PresheafOfModules.isSheaf_ihom_val`). -/
+is already a sheaf ({name}`PresheafOfModules.isSheaf_ihom_val`). -/
 def _root_.SheafOfModules.ihomCompForgetIso :
     ihom M ⋙ forget (ringCatSheaf R) ≅ forget (ringCatSheaf R) ⋙ ihom M.val :=
   NatIso.ofComponents (ihomCompForgetIsoApp M)
@@ -246,15 +251,15 @@ theorem _root_.SheafOfModules.ihomCompForgetIso_pre_app
   rw [ihomCompForgetIso_hom_app, ihomCompForgetIso_hom_app]
   exact ihomCompForgetIsoApp_pre M N f
 
-/-- The sections over `U` of the internal Hom `𝓗om(M, N)` of sheaves of modules are the morphisms
-`M.over U ⟶ N.over U` of restrictions to the slice over `U`. -/
+/-- The sections over {lean}`U` of the internal Hom $`\mathcal{H}om(M, N)` of sheaves of modules are
+the morphisms {lean}`M.over U ⟶ N.over U` of restrictions to the slice over {lean}`U`. -/
 def _root_.SheafOfModules.ihomObjEquiv (U : C) :
     ((ihom M).obj N).val.obj (op U) ≃ (M.over U ⟶ N.over U) :=
   ((PresheafOfModules.evaluation _ (op U)).mapIso
     ((ihomCompForgetIso M).app N)).toLinearEquiv.toEquiv.trans (ihomValObjEquiv M N U)
 
-/-- The morphism of restrictions attached to a section of `𝓗om(M, N)` is the one attached to its
-image in the presheaf internal Hom (`TauCeti.PresheafOfModules.ihomObjEquiv`). -/
+/-- The morphism of restrictions attached to a section of $`\mathcal{H}om(M, N)` is the one attached
+to its image in the presheaf internal Hom ({name}`TauCeti.PresheafOfModules.ihomObjEquiv`). -/
 theorem _root_.SheafOfModules.ihomObjEquiv_apply (U : C) (s : ((ihom M).obj N).val.obj (op U)) :
     M.ihomObjEquiv N U s =
       ⟨PresheafOfModules.ihomObjEquiv (R := R.obj) U M.val N.val
@@ -264,8 +269,9 @@ theorem _root_.SheafOfModules.ihomObjEquiv_apply (U : C) (s : ((ihom M).obj N).v
       (Iso.toLinearEquiv_apply
         ((PresheafOfModules.evaluation _ (op U)).mapIso ((ihomCompForgetIso M).app N)) s))))
 
-/-- The section of `𝓗om(M, N)` attached to a morphism of restrictions is the image of the section
-of the presheaf internal Hom attached to it (`TauCeti.PresheafOfModules.ihomObjEquiv`). -/
+/-- The section of $`\mathcal{H}om(M, N)` attached to a morphism of restrictions is the image of the
+section of the presheaf internal Hom attached to it
+({name}`TauCeti.PresheafOfModules.ihomObjEquiv`). -/
 theorem _root_.SheafOfModules.ihomObjEquiv_symm_apply (U : C) (φ : M.over U ⟶ N.over U) :
     (M.ihomObjEquiv N U).symm φ =
       ((ihomCompForgetIso M).inv.app N).app (op U)
@@ -284,8 +290,8 @@ theorem _root_.SheafOfModules.ihomObjEquiv_symm_apply (U : C) (φ : M.over U ⟶
 
 -- This is not a simp lemma: `SheafOfModules.ihom_obj` rewrites the internal Hom in its left-hand
 -- side.
-/-- Restricting a section of `𝓗om(M, N)` along `g : V ⟶ U` restricts the corresponding morphism
-of restrictions to the slice over `V`. -/
+/-- Restricting a section of $`\mathcal{H}om(M, N)` along $`g : V \longrightarrow U` restricts the
+corresponding morphism of restrictions to the slice over {lean}`V`. -/
 theorem _root_.SheafOfModules.ihomObjEquiv_map_app {U : C} (s : ((ihom M).obj N).val.obj (op U))
     {V : C} (g : V ⟶ U) {W : C} (h : W ⟶ V) (m : M.val.obj (op W)) :
     ((M.ihomObjEquiv N V (((ihom M).obj N).val.map g.op s)).val.app (op (Over.mk h))) m =
@@ -299,8 +305,9 @@ theorem _root_.SheafOfModules.ihomObjEquiv_map_app {U : C} (s : ((ihom M).obj N)
   exact congrArg (fun x ↦ (PresheafOfModules.ihomObjEquiv (R := R.obj) V M.val N.val x).app'
     (op (Over.mk h)) m) hnat
 
-/-- The sections equivalence is natural in the target: applying `𝓗om(M, α)` to a section
-corresponds to postcomposing the morphism of restrictions with the restriction of `α`. -/
+/-- The sections equivalence is natural in the target: applying $`\mathcal{H}om(M, \alpha)` to a
+section corresponds to postcomposing the morphism of restrictions with the restriction of {lean}`α`.
+-/
 theorem _root_.SheafOfModules.ihomObjEquiv_ihom_map_app {N' : _root_.SheafOfModules.{u}
     (ringCatSheaf R)} (α : N ⟶ N') (U : C) (s : ((ihom M).obj N).val.obj (op U)) :
     M.ihomObjEquiv N' U (((ihom M).map α).val.app (op U) s) =
@@ -313,8 +320,9 @@ theorem _root_.SheafOfModules.ihomObjEquiv_ihom_map_app {N' : _root_.SheafOfModu
   exact congrArg Hom.mk (PresheafOfModules.ihomObjEquiv_ihom_map_app (R := R.obj) U M.val N.val
     α.val _)
 
-/-- The sections equivalence is natural in the source: applying `Hom(β, N)` to a section
-corresponds to precomposing the morphism of restrictions with the restriction of `β`. -/
+/-- The sections equivalence is natural in the source: applying $`\operatorname{Hom}(\beta, N)` to a
+section corresponds to precomposing the morphism of restrictions with the restriction of {lean}`β`.
+-/
 theorem _root_.SheafOfModules.ihomObjEquiv_pre_app_app
     {M' : _root_.SheafOfModules.{u} (ringCatSheaf R)} (β : M' ⟶ M) (U : C)
     (s : ((ihom M).obj N).val.obj (op U)) :

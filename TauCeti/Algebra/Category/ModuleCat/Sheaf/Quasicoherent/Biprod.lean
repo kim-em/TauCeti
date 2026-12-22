@@ -13,36 +13,44 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.CategoryTheory.Sites.CoversTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of quasi-coherent and locally free sheaves of modules
 
-Let `R` be a sheaf of rings on a site with pullbacks. This file shows that the binary biproduct
-(direct sum) `M ⊞ N` of two sheaves of `R`-modules is quasi-coherent, of finite type, finitely
-presented, or locally free as soon as `M` and `N` are. In particular, direct sums of finite
-locally free sheaves (locally free and finitely presented) are finite locally free.
-The finite-presentation object property is closed under binary products; when the site also has
-binary products, it contains a zero object and is closed under finite products.
+Let $`R` be a sheaf of rings on a site with pullbacks. This file shows that the binary biproduct
+(direct sum) $`M \boxplus N` of two sheaves of $`R`-modules is quasi-coherent, of finite type,
+finitely presented, or locally free as soon as $`M` and $`N` are. In particular, direct sums of
+finite locally free sheaves (locally free and finitely presented) are finite locally free. The
+finite-presentation object property is closed under binary products; when the site also has binary
+products, it contains a zero object and is closed under finite products.
 
-The local input is that generating sections, and presentations, of `M` and `N` give generating
-sections, and a presentation, of `M ⊞ N`: the free sheaf on `I ⊕ I'` is `free I ⊞ free I'`
-(`SheafOfModules.freeBiprodIso`), and the biproduct of two cokernels is a cokernel
-(`CategoryTheory.Limits.CokernelCofork.isColimitBiprod`). Restriction to a slice site is additive,
-so it commutes with direct sums (`SheafOfModules.overBiprodIso`), and the local data of `M` and `N`
-are compared on a common refinement of their covers.
+The local input is that generating sections, and presentations, of $`M` and $`N` give generating
+sections, and a presentation, of $`M \boxplus N`: the free sheaf on $`I \oplus I'` is
+$`\operatorname{free}(I) \boxplus \operatorname{free}(I')`
+({forward (full := TauCeti.SheafOfModules.freeBiprodIso)}`SheafOfModules.freeBiprodIso`), and the
+biproduct of two cokernels is a cokernel
+({name}`CategoryTheory.Limits.CokernelCofork.isColimitBiprod`). Restriction to a slice site is
+additive, so it commutes with direct sums ({forward}`SheafOfModules.overBiprodIso`), and the local
+data of $`M` and $`N` are compared on a common refinement of their covers.
 
 The common-refinement construction follows the tensor-product closure formalization in
-`SheafOfModules.QuasicoherentData.tensor`.
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Monoidal")}`SheafOfModules.QuasicoherentData.tensor`.
 
 ## Main declarations
 
-* `SheafOfModules.GeneratingSections.biprod` and `SheafOfModules.Presentation.biprod`: the
-  generating sections and the presentation of `M ⊞ N` built from those of `M` and `N`;
-* `SheafOfModules.LocalGeneratorsData.biprod` and `SheafOfModules.QuasicoherentData.biprod`: their
-  local versions, on a common refinement of the two covers;
-* `TauCeti.SheafOfModules.isQuasicoherent_biprod`, `TauCeti.SheafOfModules.isFiniteType_biprod`,
-  `TauCeti.SheafOfModules.isFinitePresentation_biprod` and
-  `TauCeti.SheafOfModules.isLocallyFree_biprod`.
+* {forward}`SheafOfModules.GeneratingSections.biprod` and
+  {forward}`SheafOfModules.Presentation.biprod`: the generating sections and the presentation of
+  $`M \boxplus N` built from those of $`M` and $`N`;
+* {forward}`SheafOfModules.LocalGeneratorsData.biprod` and
+  {forward}`SheafOfModules.QuasicoherentData.biprod`: their local versions, on a common refinement
+  of the two covers;
+* {forward}`TauCeti.SheafOfModules.isQuasicoherent_biprod`,
+  {forward}`TauCeti.SheafOfModules.isFiniteType_biprod`,
+  {forward}`TauCeti.SheafOfModules.isFinitePresentation_biprod` and
+  {forward}`TauCeti.SheafOfModules.isLocallyFree_biprod`.
 -/
 
 public section
@@ -64,8 +72,8 @@ section Global
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- The direct sum of the free sheaves of modules on `I` and on `I'` is the free sheaf of modules
-on `I ⊕ I'`. -/
+/-- The direct sum of the free sheaves of modules on {lean}`I` and on {lean}`I'` is the free sheaf
+of modules on $`I \oplus I'`. -/
 def freeBiprodIso (I I' : Type u) : free (R := R) I ⊞ free I' ≅ free (I ⊕ I') :=
   biprod.isoCoprod _ _ ≪≫ freeSumIso I I'
 
@@ -93,8 +101,8 @@ theorem freeMap_inr_freeBiprodIso_inv (I I' : Type u) :
 
 variable {M N : SheafOfModules.{u} R}
 
-/-- Generating sections of `M` and of `N` give generating sections of `M ⊞ N`, indexed by the
-disjoint union of the two index types. -/
+/-- Generating sections of {lean}`M` and of {lean}`N` give generating sections of {lean}`M ⊞ N`,
+indexed by the disjoint union of the two index types. -/
 @[expose]
 def _root_.SheafOfModules.GeneratingSections.biprod (G : M.GeneratingSections)
     (H : N.GeneratingSections) : (M ⊞ N).GeneratingSections where
@@ -109,8 +117,8 @@ theorem _root_.SheafOfModules.GeneratingSections.biprod_I (G : M.GeneratingSecti
     (H : N.GeneratingSections) : (G.biprod H).I = (G.I ⊕ H.I) :=
   (rfl)
 
-/-- The generating morphism of `G.biprod H` is the direct sum of the generating morphisms, read
-through `freeBiprodIso`. -/
+/-- The generating morphism of {lean}`G.biprod H` is the direct sum of the generating morphisms,
+read through {name}`freeBiprodIso`. -/
 @[simp]
 theorem _root_.SheafOfModules.GeneratingSections.biprod_π (G : M.GeneratingSections)
     (H : N.GeneratingSections) :
@@ -132,8 +140,8 @@ instance _root_.SheafOfModules.GeneratingSections.isIso_biprod_π (G : M.Generat
   exact IsIso.comp_isIso' (Iso.isIso_inv _)
     (biprod.mapIso (@asIso _ _ _ _ _ hG) (@asIso _ _ _ _ _ hH)).isIso_hom
 
-/-- Presentations of `M` and of `N` give a presentation of `M ⊞ N`: its generators and its
-relations are indexed by the disjoint unions of those of `M` and `N`. -/
+/-- Presentations of {lean}`M` and of {lean}`N` give a presentation of {lean}`M ⊞ N`: its generators
+and its relations are indexed by the disjoint unions of those of {lean}`M` and {lean}`N`. -/
 @[expose]
 def _root_.SheafOfModules.Presentation.biprod (P : M.Presentation) (Q : N.Presentation) :
     (M ⊞ N).Presentation :=
@@ -237,9 +245,9 @@ theorem overBiprodIso_hom_snd (X : C) :
 
 variable [HasPullbacks C]
 
-/-- Local generators of `M` and of `N` give local generators of `M ⊞ N`. Its cover is the common
-refinement of the two covers, and over each of its members the generators are the direct sum of
-the restricted generators of `M` and `N`. -/
+/-- Local generators of {lean}`M` and of {lean}`N` give local generators of {lean}`M ⊞ N`. Its cover
+is the common refinement of the two covers, and over each of its members the generators are the
+direct sum of the restricted generators of {lean}`M` and {lean}`N`. -/
 @[expose, simps I X generators]
 def _root_.SheafOfModules.LocalGeneratorsData.biprod (qM : M.LocalGeneratorsData)
     (qN : N.LocalGeneratorsData) : (M ⊞ N).LocalGeneratorsData :=
@@ -271,9 +279,9 @@ instance (qM : M.LocalGeneratorsData) (qN : N.LocalGeneratorsData) [qM.IsFiniteT
         (hG := LocalGeneratorsData.IsFiniteType.isFiniteType (p := qM.ofRefinement _ _ _ _) i)
         (hH := LocalGeneratorsData.IsFiniteType.isFiniteType (p := qN.ofRefinement _ _ _ _) i))
 
-/-- Quasi-coherent data for `M` and for `N` give quasi-coherent data for `M ⊞ N`. Its cover is the
-common refinement of the two covers, and over each of its members the presentation is the direct
-sum of the restricted presentations of `M` and `N`. -/
+/-- Quasi-coherent data for {lean}`M` and for {lean}`N` give quasi-coherent data for {lean}`M ⊞ N`.
+Its cover is the common refinement of the two covers, and over each of its members the presentation
+is the direct sum of the restricted presentations of {lean}`M` and {lean}`N`. -/
 @[expose, simps I X presentation]
 def _root_.SheafOfModules.QuasicoherentData.biprod (qM : M.QuasicoherentData)
     (qN : N.QuasicoherentData) : (M ⊞ N).QuasicoherentData :=

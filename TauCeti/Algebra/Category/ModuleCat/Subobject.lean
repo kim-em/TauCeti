@@ -8,16 +8,19 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Images
 public import Mathlib.Algebra.Category.ModuleCat.Subobject
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules as categorical subobjects
 
-The order isomorphism `ModuleCat.subobjectModule` sends a subobject to the range of its arrow,
+The order isomorphism {name}`ModuleCat.subobjectModule` sends a subobject to the range of its arrow,
 and its inverse represents a submodule by its subtype inclusion. We identify the underlying object
-with the submodule and characterize factorization through its arrow by pointwise membership.
-Under this correspondence, the subobject represented by a monomorphism and the image subobject of a
-linear map both correspond to the range of that map. Through any such identification of lattices,
-an object is nonzero exactly when the module is nontrivial (`OrderIso.nontrivial_iff_not_isZero`).
+with the submodule and characterize factorization through its arrow by pointwise membership. Under
+this correspondence, the subobject represented by a monomorphism and the image subobject of a linear
+map both correspond to the range of that map. Through any such identification of lattices, an object
+is nonzero exactly when the module is nontrivial ({forward}`OrderIso.nontrivial_iff_not_isZero`).
 -/
 
 public section

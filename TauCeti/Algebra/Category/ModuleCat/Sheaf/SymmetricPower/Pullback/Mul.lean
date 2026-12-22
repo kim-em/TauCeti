@@ -9,42 +9,51 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Mul
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Pullback
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric-power pullback comparison is multiplicative
 
-Let `F : C ⥤ D` be a continuous functor between small sites, `S` and `R` sheaves of commutative
-rings, and `φ : S ⟶ F_* R`. The comparisons `Symⁿ (φ_* M) ⟶ φ_* (Symⁿ M)` of
-`SheafOfModules.pushforwardSymmetricPowerComparison` carry the multiplication of the symmetric
-powers of `φ_* M` to the pushforward of the multiplication of those of `M`, through the tensor
-map of the lax monoidal pushforward (`SheafOfModules.pushforwardSymmetricPowerComparison_mul`).
-So they assemble into a morphism of graded algebras `Sym (φ_* M) ⟶ φ_* (Sym M)`.
+Let $`F : C \to D` be a continuous functor between small sites, $`S` and $`R` sheaves of commutative
+rings, and $`\varphi : S \longrightarrow F_* R`. The comparisons
+$`\operatorname{Sym}^n(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym}^n M)` of
+{name}`SheafOfModules.pushforwardSymmetricPowerComparison` carry the multiplication of the symmetric
+powers of $`\varphi_* M` to the pushforward of the multiplication of those of $`M`, through the
+tensor map of the lax monoidal pushforward
+({forward}`SheafOfModules.pushforwardSymmetricPowerComparison_mul`). So they assemble into a
+morphism of graded algebras
+$`\operatorname{Sym}(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym} M)`.
 
-Taking mates, the same holds for the comparisons `G (Symⁿ M) ⟶ Symⁿ (G M)` of a left adjoint `G`
-of pushforward, such as the pullback of sheaves of modules along a morphism of ringed spaces:
-`G` sends `m₁ ⋯ mᵢ · m'₁ ⋯ m'ⱼ` to the product of the images of `m₁ ⋯ mᵢ` and `m'₁ ⋯ m'ⱼ`.
-For an oplax monoidal `G` compatible with the adjunction this is
-`SheafOfModules.map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`, through the
-oplax tensor comparison `G (A ⊗ B) ⟶ G A ⊗ G B`. When `G` is strong monoidal, as pullback along a
-morphism of ringed spaces is (`SheafOfModules.pullbackBraided`), it reads through the tensor map
-`G A ⊗ G B ⟶ G (A ⊗ B)` of the monoidal structure
-(`SheafOfModules.μ_comp_map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`).
+Taking mates, the same holds for the comparisons
+$`G(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(G(M))` of a left adjoint $`G` of
+pushforward, such as the pullback of sheaves of modules along a morphism of ringed spaces: $`G`
+sends $`m_1 \cdots m_i \cdot m'_1 \cdots m'_j` to the product of the images of $`m_1 \cdots m_i` and
+$`m'_1 \cdots m'_j`. For an oplax monoidal $`G` compatible with the adjunction this is
+{forward}`SheafOfModules.map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`, through
+the oplax tensor comparison $`G (A \otimes B) \longrightarrow G A \otimes G B`. When $`G` is strong
+monoidal, as pullback along a morphism of ringed spaces is
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Stalk")}`SheafOfModules.pullbackBraided`),
+it reads through the tensor map $`G A \otimes G B \longrightarrow G (A \otimes B)` of the monoidal
+structure
+({forward}`SheafOfModules.μ_comp_map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`).
 
 The pushforward statement is checked on sectionwise symmetric tensors: the sheaf comparison is the
-sheafification of the sectionwise one (`TauCeti.SheafOfModules.symmetricPowerLift`), which is
+sheafification of the sectionwise one ({name}`TauCeti.SheafOfModules.symmetricPowerLift`), which is
 computed by a ring homomorphism of symmetric algebras
-(`TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_mul`), and sheafifying sectionwise
-maps preserves compatibility with the multiplications
-(`TauCeti.SheafOfModules.symmetricPowerLift_mul`).
+({name}`TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_mul`), and sheafifying
+sectionwise maps preserves compatibility with the multiplications
+({name}`TauCeti.SheafOfModules.symmetricPowerLift_mul`).
 
 ## Main declarations
 
-* `SheafOfModules.pushforwardSymmetricPowerComparison_mul`: the pushforward comparisons are
+* {forward}`SheafOfModules.pushforwardSymmetricPowerComparison_mul`: the pushforward comparisons are
   compatible with the multiplications;
-* `SheafOfModules.map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`: so are the
-  pullback comparisons, through the oplax tensor comparison of the left adjoint;
-* `SheafOfModules.μ_comp_map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`: the
-  same, through the tensor map of a strong monoidal left adjoint.
+* {forward}`SheafOfModules.map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`: so are
+  the pullback comparisons, through the oplax tensor comparison of the left adjoint;
+* {forward}`SheafOfModules.μ_comp_map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app`:
+  the same, through the tensor map of a strong monoidal left adjoint.
 
 ## References
 
@@ -72,7 +81,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   (φ : ringCatSheaf S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj (ringCatSheaf R))
 
 /-- The sectionwise map whose sheafification is the pushforward comparison: the sectionwise
-comparison followed by the pushforward of the sheafification map of `Symⁿ M`. -/
+comparison followed by the pushforward of the sheafification map of $`\operatorname{Sym}^n M`. -/
 private def pushforwardSymmetricPowerPresheafMap (n : ℕ)
     (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (PresheafOfModulesOfCommRing.symmetricPower n).obj ((pushforward φ).obj M).val ⟶
@@ -107,8 +116,9 @@ omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrp
   [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The sectionwise pushforward comparisons are compatible with the multiplications, through the
 tensor map of the pushforward of underlying presheaves of modules. This is
-`TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_mul`, whose tensor map is that of
-the pushforward along `commRingCatHom φ`; the two tensor maps agree (`presheafPushforward_μ`). -/
+{name}`TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_mul`, whose tensor map is that
+of the pushforward along {lean}`commRingCatHom φ`; the two tensor maps agree
+({name}`presheafPushforward_μ`). -/
 private theorem presheafPushforwardSymmetricPowerComparison_mul
     (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
     ((TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison (commRingCatHom φ) i).app
@@ -160,10 +170,10 @@ private theorem pushforwardSymmetricPowerPresheafMap_mul
   exact (reassoc_of% presheafPushforwardSymmetricPowerComparison_mul φ M i j)
     ((presheafPushforward φ).map (symmetricPowerUnit (i + j) M))
 
-/-- **The pushforward comparison is multiplicative.** The comparisons
-`Symⁿ (φ_* M) ⟶ φ_* (Symⁿ M)` carry the multiplication of symmetric powers of `φ_* M` to the
-pushforward of the multiplication of symmetric powers of `M`, through the tensor map of the lax
-monoidal pushforward. -/
+/-- *The pushforward comparison is multiplicative.* The comparisons
+$`\operatorname{Sym}^n(\varphi_* M) \longrightarrow \varphi_*(\operatorname{Sym}^n M)` carry the
+multiplication of symmetric powers of $`\varphi_* M` to the pushforward of the multiplication of
+symmetric powers of {lean}`M`, through the tensor map of the lax monoidal pushforward. -/
 @[reassoc]
 theorem pushforwardSymmetricPowerComparison_mul (M : SheafOfModules.{u} (ringCatSheaf R))
     (i j : ℕ) :
@@ -185,11 +195,13 @@ theorem pushforwardSymmetricPowerComparison_mul (M : SheafOfModules.{u} (ringCat
 variable {φ} {G : SheafOfModules.{u} (ringCatSheaf S) ⥤ SheafOfModules.{u} (ringCatSheaf R)}
   (adj : G ⊣ pushforward φ)
 
-/-- **The pullback comparison is multiplicative.** For a left adjoint `G` of pushforward that is
+/-- *The pullback comparison is multiplicative.* For a left adjoint {lean}`G` of pushforward that is
 oplax monoidal compatibly with the adjunction, such as the pullback of sheaves of modules, the
-comparisons `G (Symⁿ M) ⟶ Symⁿ (G M)` carry `G` of the multiplication of symmetric powers of `M`
-to the multiplication of symmetric powers of `G M`, through the oplax tensor comparison
-`G (Symⁱ M ⊗ Symʲ M) ⟶ G (Symⁱ M) ⊗ G (Symʲ M)`. -/
+comparisons $`G(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(G(M))` carry {lean}`G`
+of the multiplication of symmetric powers of {lean}`M` to the multiplication of symmetric powers of
+{lean}`G.obj M`, through the oplax tensor comparison
+$`G(\operatorname{Sym}^i M \otimes \operatorname{Sym}^j M) \longrightarrow G(\operatorname{Sym}^i M) \otimes G(\operatorname{Sym}^j M)`.
+-/
 @[reassoc]
 theorem map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app [G.OplaxMonoidal]
     [adj.IsMonoidal] (M : SheafOfModules.{u} (ringCatSheaf S)) (i j : ℕ) :
@@ -211,12 +223,13 @@ theorem map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app [G.Oplax
   -- The remaining sides differ only in writing `M` as `(𝟭 _).obj M`.
   rfl
 
-/-- For a strong monoidal left adjoint `G` of pushforward compatible with the adjunction, such as
-the pullback of sheaves of modules along a morphism of ringed spaces
-(`SheafOfModules.pullbackBraided`), the comparisons `G (Symⁿ M) ⟶ Symⁿ (G M)` carry the
-multiplication of symmetric powers of `M`, read through the tensor map
-`G (Symⁱ M) ⊗ G (Symʲ M) ⟶ G (Symⁱ M ⊗ Symʲ M)`, to the multiplication of symmetric powers of
-`G M`. -/
+/-- For a strong monoidal left adjoint {lean}`G` of pushforward compatible with the adjunction, such
+as the pullback of sheaves of modules along a morphism of ringed spaces
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Stalk")}`SheafOfModules.pullbackBraided`),
+the comparisons $`G(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(G(M))` carry the
+multiplication of symmetric powers of {lean}`M`, read through the tensor map
+$`G(\operatorname{Sym}^i M) \otimes G(\operatorname{Sym}^j M) \longrightarrow G(\operatorname{Sym}^i M \otimes \operatorname{Sym}^j M)`,
+to the multiplication of symmetric powers of {lean}`G.obj M`. -/
 @[reassoc]
 theorem μ_comp_map_symmetricPowerMul_comp_pullbackSymmetricPowerComparison_app [G.Monoidal]
     [adj.IsMonoidal] (M : SheafOfModules.{u} (ringCatSheaf S)) (i j : ℕ) :

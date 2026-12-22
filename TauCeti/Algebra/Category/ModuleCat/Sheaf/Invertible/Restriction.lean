@@ -8,29 +8,33 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.LocalTriviality
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting local trivializations
 
-A local trivialization of a sheaf of modules over an object `X` remains a trivialization after
-restriction along a morphism `f : Y ⟶ X`. This file packages that elementary but necessary
-step for the local-triviality formulation of invertible sheaves.
+A local trivialization of a sheaf of modules over an object $`X` remains a trivialization after
+restriction along a morphism $`f : Y \longrightarrow X`. This file packages that elementary but
+necessary step for the local-triviality formulation of invertible sheaves.
 
 ## Main declarations
 
-* `SheafOfModules.overMapFreePUnitIso` identifies the restriction of the standard free
-  rank-one sheaf over `X` with the standard free rank-one sheaf over `Y`;
-* `SheafOfModules.LocalTrivializations.isoOver` restricts one chosen trivialization in an atlas
-  along a morphism into its covering object;
-* `SheafOfModules.LocalTrivializations.ofRefinement` transports an entire atlas to any cover
-  equipped with refinement arrows into the original cover.
+* {forward (full := TauCeti.SheafOfModules.overMapFreePUnitIso)}`SheafOfModules.overMapFreePUnitIso`
+  identifies the restriction of the standard free rank-one sheaf over $`X` with the standard free
+  rank-one sheaf over $`Y`;
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.isoOver)}`SheafOfModules.LocalTrivializations.isoOver`
+  restricts one chosen trivialization in an atlas along a morphism into its covering object;
+* {forward (full := TauCeti.SheafOfModules.LocalTrivializations.ofRefinement)}`SheafOfModules.LocalTrivializations.ofRefinement`
+  transports an entire atlas to any cover equipped with refinement arrows into the original cover.
 
 The common refinement of two atlases can therefore carry both sets of trivializations on the
 same cover. Together with compatibility of tensor products with restriction, this is the final
 local-triviality input for closure of invertible sheaves under tensor product.
 
-No formalization is vendored. The construction reuses Mathlib's `SheafOfModules.overMap`,
-`SheafOfModules.overFunctorMap`, and `SheafOfModules.overMapUnitIso`, and the standard
+No formalization is vendored. The construction reuses Mathlib's {name}`SheafOfModules.overMap`,
+{name}`SheafOfModules.overFunctorMap`, and {name}`SheafOfModules.overMapUnitIso`, and the standard
 free-rank-one/tensor-unit comparison already in Tau Ceti.
 -/
 
@@ -51,8 +55,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [∀ Y : C, HasWeakSheafify (J.over Y) AddCommGrpCat.{u}]
   [∀ Y : C, (J.over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- Restriction along `f : Y ⟶ X` carries the standard free rank-one sheaf over `X` to the
-standard free rank-one sheaf over `Y`.
+/-- Restriction along $`f : Y \longrightarrow X` carries the standard free rank-one sheaf over
+{lean}`X` to the standard free rank-one sheaf over {lean}`Y`.
 
 For one generator this follows directly by identifying both free sheaves with their tensor
 units and using Mathlib's canonical comparison for restriction of the unit. -/
@@ -74,7 +78,7 @@ namespace LocalTrivializations
 variable {M : SheafOfModules.{u} R}
 
 /-- Restrict one member of a local trivialization atlas along a morphism into its covering
-object. The resulting isomorphism trivializes `M` over the source of that morphism. -/
+object. The resulting isomorphism trivializes {lean}`M` over the source of that morphism. -/
 def isoOver (t : LocalTrivializations M) (i : t.I) {Y : C} (f : Y ⟶ t.X i) :
     _root_.SheafOfModules.free (R := R.over Y) PUnit ≅ M.over Y :=
   (overMapFreePUnitIso (R := R) f).symm ≪≫
@@ -83,7 +87,7 @@ def isoOver (t : LocalTrivializations M) (i : t.I) {Y : C} (f : Y ⟶ t.X i) :
 
 /-- Replace the cover of a local trivialization atlas by a refining cover.
 
-Each object `Y j` of the new cover is equipped with a chosen arrow into an object of the old
+Each object $`Y(j)` of the new cover is equipped with a chosen arrow into an object of the old
 cover. Restricting the corresponding old trivialization along that arrow supplies the new one. -/
 def ofRefinement (t : LocalTrivializations M) {I : Type u₁} (Y : I → C)
     (coversTop : J.CoversTop Y) (index : I → t.I) (map : ∀ j, Y j ⟶ t.X (index j)) :

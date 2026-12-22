@@ -12,58 +12,72 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.Product
 public import TauCeti.RingTheory.Ideal.Quotient.PowTransition
 
 public import TauCeti.RingTheory.AdicCompletion.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite modules over a complete ring as adic systems
 
-Let `I` be an ideal of a commutative ring `A`. The reductions `M ⧸ I M ← M ⧸ I² M ← ⋯` of an
-`A`-module `M` form a tower, the *reduction* of `M`: the tower of quotients
-`TauCeti.ModuleTower.quotients` of the `I`-adic filtration `n ↦ I^{n+1} M`, which is an `I`-adic
-system. Its limit is the `I`-adic completion of `M`, so `M` is recovered from its reduction exactly
-when it is `I`-adically complete.
+Let $`I` be an ideal of a commutative ring $`A`. The reductions
+$`M / I M \leftarrow M / I^2 M \leftarrow \cdots` of an $`A`-module $`M` form a tower, the
+_reduction_ of $`M`: the tower of quotients {name}`TauCeti.ModuleTower.quotients` of the $`I`-adic
+filtration $`n \mapsto I^{n+1} M`, which is an $`I`-adic system. Its limit is the $`I`-adic
+completion of $`M`, so $`M` is recovered from its reduction exactly when it is $`I`-adically
+complete.
 
-Conversely, the limit `L` of an `I`-adic system `(Mₙ)` with `M₀` finite over an `I`-adically
-precomplete ring is a finite module whose reduction is `(Mₙ)` again
-(`ModuleTower.IsAdicSystem.reductionLimIso`), and linear maps into an `I`-adically complete module
-are exactly the morphisms of the reductions (`ModuleTower.reductionMap_bijective`). Hence over a
-noetherian `I`-adically complete ring, reduction is an equivalence from finite modules to `I`-adic
-systems with finite `M₀` (EGA I, Ch. 0, 7.2.9–7.2.10). Over an adic noetherian ring with ideal of
-definition `I`, these are the compatible systems of finite modules over the truncations
-`A ⧸ I^{n+1}`; this is the affine case of the description of coherent modules on a noetherian
-formal scheme as compatible systems of coherent modules on its thickenings.
+Conversely, the limit $`L` of an $`I`-adic system $`(M_n)` with $`M_0` finite over an $`I`-adically
+precomplete ring is a finite module whose reduction is $`(M_n)` again
+({forward (full := TauCeti.ModuleTower.IsAdicSystem.reductionLimIso)}`ModuleTower.IsAdicSystem.reductionLimIso`),
+and linear maps into an $`I`-adically complete module are exactly the morphisms of the reductions
+({forward (full := TauCeti.ModuleTower.reductionMap_bijective)}`ModuleTower.reductionMap_bijective`).
+Hence over a noetherian $`I`-adically complete ring, reduction is an equivalence from finite modules
+to $`I`-adic systems with finite $`M_0` (EGA I, Ch. 0, 7.2.9–7.2.10). Over an adic noetherian ring
+with ideal of definition $`I`, these are the compatible systems of finite modules over the
+truncations $`A / I^{n+1}`; this is the affine case of the description of coherent modules on a
+noetherian formal scheme as compatible systems of coherent modules on its thickenings.
 
 ## Main definitions
 
-* `TauCeti.ModuleTower.reduction`: the tower `n ↦ M ⧸ I^{n+1} M` of an `A`-module `M`.
-* `TauCeti.ModuleTower.reductionπ`: the quotient maps onto the terms of the reduction.
-* `TauCeti.ModuleTower.reductionMap`, `TauCeti.ModuleTower.reductionFunctor`: reduction of linear
-  maps, and reduction as a functor from `A`-modules to towers.
-* `TauCeti.ModuleTower.limReductionEquiv`: the limit of the reduction is the adic completion.
-* `TauCeti.ModuleTower.toLimReduction`: the canonical map from `M` to the limit of its reduction.
-* `TauCeti.ModuleTower.FiniteAdicSystem`: the category of `I`-adic systems with finite `M₀`.
-* `TauCeti.ModuleTower.finiteReduction`: reduction of finite modules to finite adic systems.
-* `TauCeti.ModuleTower.finiteLim`: inverse limit of finite adic systems over a precomplete ring.
-* `TauCeti.ModuleTower.finiteReductionEquiv`: the explicit reduction–limit equivalence, with
-  counit induced by the limit projections.
+* {forward}`TauCeti.ModuleTower.reduction`: the tower $`n \mapsto M / I^{n+1} M` of an $`A`-module
+  $`M`.
+* {forward}`TauCeti.ModuleTower.reductionπ`: the quotient maps onto the terms of the reduction.
+* {forward}`TauCeti.ModuleTower.reductionMap`, {forward}`TauCeti.ModuleTower.reductionFunctor`:
+  reduction of linear maps, and reduction as a functor from $`A`-modules to towers.
+* {forward}`TauCeti.ModuleTower.limReductionEquiv`: the limit of the reduction is the adic
+  completion.
+* {forward}`TauCeti.ModuleTower.toLimReduction`: the canonical map from $`M` to the limit of its
+  reduction.
+* {forward}`TauCeti.ModuleTower.FiniteAdicSystem`: the category of $`I`-adic systems with finite
+  $`M_0`.
+* {forward}`TauCeti.ModuleTower.finiteReduction`: reduction of finite modules to finite adic
+  systems.
+* {forward}`TauCeti.ModuleTower.finiteLim`: inverse limit of finite adic systems over a precomplete
+  ring.
+* {forward}`TauCeti.ModuleTower.finiteReductionEquiv`: the explicit reduction–limit equivalence,
+  with counit induced by the limit projections.
 
 ## Main results
 
-* `TauCeti.ModuleTower.isAdicSystem_reduction`: the reduction of a module is an `I`-adic system.
-* `TauCeti.ModuleTower.toLimReduction_bijective`: an `I`-adically complete module is the limit of
-  its reduction.
-* `TauCeti.ModuleTower.reductionMap_bijective`: linear maps into an `I`-adically complete
+* {forward}`TauCeti.ModuleTower.isAdicSystem_reduction`: the reduction of a module is an $`I`-adic
+  system.
+* {forward}`TauCeti.ModuleTower.toLimReduction_bijective`: an $`I`-adically complete module is the
+  limit of its reduction.
+* {forward}`TauCeti.ModuleTower.reductionMap_bijective`: linear maps into an $`I`-adically complete
   module are the morphisms of the reductions.
-* `TauCeti.ModuleTower.IsAdicSystem.reductionLimIso`: an `I`-adic system with finite `M₀` over an
-  `I`-adically precomplete ring is the reduction of its limit.
-* `TauCeti.ModuleTower.finiteReduction_isEquivalence`: over a noetherian `I`-adically complete
-  ring, reduction is an equivalence from finite modules to `I`-adic systems with finite `M₀`.
-* `TauCeti.ModuleTower.toLimReduction_injective_iff`, `toLimReduction_surjective_iff`: `M` maps
-  injectively (surjectively) to the limit of its reduction iff it is `I`-adically Hausdorff
-  (precomplete).
+* {forward}`TauCeti.ModuleTower.IsAdicSystem.reductionLimIso`: an $`I`-adic system with finite
+  $`M_0` over an $`I`-adically precomplete ring is the reduction of its limit.
+* {forward}`TauCeti.ModuleTower.finiteReduction_isEquivalence`: over a noetherian $`I`-adically
+  complete ring, reduction is an equivalence from finite modules to $`I`-adic systems with finite
+  $`M_0`.
+* {forward}`TauCeti.ModuleTower.toLimReduction_injective_iff`,
+  {forward (full := TauCeti.ModuleTower.toLimReduction_surjective_iff)}`toLimReduction_surjective_iff`:
+  $`M` maps injectively (surjectively) to the limit of its reduction iff it is $`I`-adically
+  Hausdorff (precomplete).
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.2.9–7.2.10.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.2.9–7.2.10.
 * [Stacks: Lemma 30.23.1, Tag 087W](https://stacks.math.columbia.edu/tag/087W)
 -/
 
@@ -83,19 +97,20 @@ section Reduction
 
 variable (M : Type v) [AddCommGroup M] [Module A M]
 
-/-- The *reduction* of an `A`-module `M` along an ideal `I`: the tower
-`M ⧸ I M ← M ⧸ I² M ← M ⧸ I³ M ← ⋯` with the quotient maps as transitions, the tower of quotients
-`ModuleTower.quotients` of the `I`-adic filtration `n ↦ I^{n+1} M`. Its terms are handled through
-the quotient maps `ModuleTower.reductionπ`, with the universal property `ModuleTower.quotientsLift`
-and the ext lemma `ModuleTower.quotients_hom_ext` of the tower of quotients. -/
+/-- The _reduction_ of an {lean}`A`-module {lean}`M` along an ideal {lean}`I`: the tower
+$`M / I M \leftarrow M / I^2 M \leftarrow M / I^3 M \leftarrow \cdots` with the quotient maps as
+transitions, the tower of quotients {name}`ModuleTower.quotients` of the {lean}`I`-adic filtration
+$`n \mapsto I^{n+1} M`. Its terms are handled through the quotient maps
+{forward}`ModuleTower.reductionπ`, with the universal property {name}`ModuleTower.quotientsLift` and
+the ext lemma {name}`ModuleTower.quotients_hom_ext` of the tower of quotients. -/
 noncomputable abbrev reduction : ModuleTower.{v} A :=
   quotients _ (I.pow_succ_smul_top_antitone M)
 
-/-- The quotient map from `M` onto the `n`-th term `M ⧸ I^{n+1} M` of its reduction. -/
+/-- The quotient map from {lean}`M` onto the {lean}`n`-th term $`M / I^{n+1} M` of its reduction. -/
 noncomputable abbrev reductionπ (n : ℕ) : M →ₗ[A] (reduction I M).obj (op n) :=
   quotientsπ _ (I.pow_succ_smul_top_antitone M) n
 
-/-- **The reduction of a module is an `I`-adic system.** -/
+/-- *The reduction of a module is an {lean}`I`-adic system.* -/
 theorem isAdicSystem_reduction : (reduction I M).IsAdicSystem I where
   transition_surjective := transition_quotients_surjective _ _
   ker_transition n := by
@@ -104,12 +119,12 @@ theorem isAdicSystem_reduction : (reduction I M).IsAdicSystem I where
       Submodule.map_smul'', Submodule.map_top,
       LinearMap.range_eq_top.2 (quotientsπ_surjective _ _ (n + 1))]
 
-/-- The canonical map `M → lim (M ⧸ I^{n+1} M)` from a module to the limit of its reduction. -/
+/-- The canonical map $`M \to \lim (M / I^{n+1} M)` from a module to the limit of its reduction. -/
 noncomputable abbrev toLimReduction : M →ₗ[A] (reduction I M).lim :=
   toLimQuotients _ (I.pow_succ_smul_top_antitone M)
 
-/-- The map `M ⧸ I^{n+1} M → M ⧸ I^n M` from the `n`-th term of the reduction to the `n`-th term
-of Mathlib's adic completion. -/
+/-- The map $`M / I^{n+1} M \to M / I^n M` from the {lean}`n`-th term of the reduction to the
+{lean}`n`-th term of Mathlib's adic completion. -/
 private noncomputable def toAdicQuotient (n : ℕ) :
     (reduction I M).obj (op n) →ₗ[A] M ⧸ (I ^ n • ⊤ : Submodule A M) :=
   quotientsLift _ _ n (I ^ n • ⊤ : Submodule A M).mkQ <| by
@@ -120,8 +135,8 @@ private theorem toAdicQuotient_reductionπ (n : ℕ) (x : M) :
     toAdicQuotient I M n (reductionπ I M n x) = Submodule.Quotient.mk x :=
   quotientsLift_quotientsπ _ _ n _ _ x
 
-/-- The map `M ⧸ I^{n+1} M → M ⧸ I^{n+1} M` from the `(n + 1)`-st term of Mathlib's adic completion
-to the `n`-th term of the reduction. -/
+/-- The map $`M / I^{n+1} M \to M / I^{n+1} M` from the $`(n + 1)`-st term of Mathlib's adic
+completion to the {lean}`n`-th term of the reduction. -/
 private noncomputable def ofAdicQuotient (n : ℕ) :
     M ⧸ (I ^ (n + 1) • ⊤ : Submodule A M) →ₗ[A] (reduction I M).obj (op n) :=
   (I ^ (n + 1) • ⊤ : Submodule A M).liftQ (reductionπ I M n)
@@ -131,7 +146,8 @@ private theorem ofAdicQuotient_mk (n : ℕ) (x : M) :
     ofAdicQuotient I M n (Submodule.Quotient.mk x) = reductionπ I M n x :=
   Submodule.liftQ_apply _ _ x
 
-/-- The map `lim (M ⧸ I^{n+1} M) → AdicCompletion I M`, reindexing compatible families. -/
+/-- The map $`\lim (M / I^{n+1} M) \to \operatorname{AdicCompletion}(I, M)`, reindexing compatible
+families. -/
 private noncomputable def toAdicCompletion : (reduction I M).lim →ₗ[A] AdicCompletion I M :=
   AdicCompletion.lift I (fun n ↦ toAdicQuotient I M n ∘ₗ (reduction I M).limπ n)
     fun {m n} hmn ↦ by
@@ -147,7 +163,8 @@ private theorem toAdicCompletion_val (y : (reduction I M).lim) (n : ℕ) :
     (toAdicCompletion I M y).val n = toAdicQuotient I M n ((reduction I M).limπ n y) :=
   rfl
 
-/-- The map `AdicCompletion I M → lim (M ⧸ I^{n+1} M)`, reindexing compatible families. -/
+/-- The map $`\operatorname{AdicCompletion}(I, M) \to \lim (M / I^{n+1} M)`, reindexing compatible
+families. -/
 private noncomputable def ofAdicCompletion : AdicCompletion I M →ₗ[A] (reduction I M).lim :=
   (reduction I M).limLift (fun n ↦ ofAdicQuotient I M n ∘ₗ AdicCompletion.eval I M (n + 1))
     fun n ↦ by
@@ -164,8 +181,9 @@ private theorem limπ_ofAdicCompletion (x : AdicCompletion I M) (n : ℕ) :
   rw [ofAdicCompletion, ← LinearMap.comp_apply, limπ_comp_limLift, LinearMap.comp_apply,
     AdicCompletion.eval_apply]
 
-/-- **The limit of the reduction of `M` is the `I`-adic completion of `M`.** The two differ only in
-their indexing: Mathlib's `AdicCompletion I M` uses the quotients `M ⧸ I^n M` from `n = 0`. -/
+/-- *The limit of the reduction of {lean}`M` is the {lean}`I`-adic completion of {lean}`M`.* The two
+differ only in their indexing: Mathlib's {lean}`AdicCompletion I M` uses the quotients $`M / I^n M`
+from $`n = 0`. -/
 noncomputable def limReductionEquiv : (reduction I M).lim ≃ₗ[A] AdicCompletion I M :=
   LinearEquiv.ofLinearMap (toAdicCompletion I M) (ofAdicCompletion I M)
     (by
@@ -191,24 +209,25 @@ theorem limReductionEquiv_toLimReduction (x : M) :
     coe_toLimQuotients_apply, toAdicQuotient_reductionπ, AdicCompletion.of_apply,
     Submodule.mkQ_apply]
 
-/-- The `n`-th term of the image in `AdicCompletion I M` of `y ∈ lim (M ⧸ I^{k+1} M)`, computed from
-a representative of its `n`-th term. -/
+/-- The {lean}`n`-th term of the image in {lean}`AdicCompletion I M` of
+$`y \in \lim (M / I^{k+1} M)`, computed from a representative of its {lean}`n`-th term. -/
 theorem limReductionEquiv_apply_val {y : (reduction I M).lim} {n : ℕ} {m : M}
     (h : (reduction I M).limπ n y = reductionπ I M n m) :
     (limReductionEquiv I M y).val n = Submodule.Quotient.mk m := by
   simp only [limReductionEquiv, LinearEquiv.coe_ofLinearMap, toAdicCompletion_val, h,
     toAdicQuotient_reductionπ]
 
-/-- The `n`-th term of the preimage in `lim (M ⧸ I^{k+1} M)` of `x ∈ AdicCompletion I M`, computed
-from a representative of the `(n + 1)`-st term of `x`. -/
+/-- The {lean}`n`-th term of the preimage in $`\lim (M / I^{k+1} M)` of
+$`x \in \operatorname{AdicCompletion}(I, M)`, computed from a representative of the $`(n + 1)`-st
+term of {lean}`x`. -/
 theorem limπ_limReductionEquiv_symm_apply {x : AdicCompletion I M} {n : ℕ} {m : M}
     (h : x.val (n + 1) = Submodule.Quotient.mk m) :
     (reduction I M).limπ n ((limReductionEquiv I M).symm x) = reductionπ I M n m := by
   simp only [limReductionEquiv, LinearEquiv.symm_ofLinearMap, LinearEquiv.coe_ofLinearMap,
     limπ_ofAdicCompletion, h, ofAdicQuotient_mk]
 
-/-- Under the canonical quotient identification, the `n`-th projection of the inverse
-completion comparison is the `(n + 1)`-st coordinate of the adic completion. -/
+/-- Under the canonical quotient identification, the {lean}`n`-th projection of the inverse
+completion comparison is the $`(n + 1)`-st coordinate of the adic completion. -/
 @[simp↓]
 theorem quotientsObjEquiv_limπ_limReductionEquiv_symm (n : ℕ) (x : AdicCompletion I M) :
     quotientsObjEquiv _ (I.pow_succ_smul_top_antitone M) n
@@ -224,23 +243,23 @@ theorem toLimReduction_eq :
     rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.eq_symm_apply,
       limReductionEquiv_toLimReduction]
 
-/-- The canonical map to the limit of the reduction is injective exactly when `M` is
-`I`-adically Hausdorff. -/
+/-- The canonical map to the limit of the reduction is injective exactly when {lean}`M` is
+{lean}`I`-adically Hausdorff. -/
 theorem toLimReduction_injective_iff :
     Function.Injective (toLimReduction I M) ↔ IsHausdorff I M := by
   rw [toLimReduction_eq, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact ((limReductionEquiv I M).symm.toEquiv.comp_injective _).trans
     AdicCompletion.of_injective_iff
 
-/-- The canonical map to the limit of the reduction is surjective exactly when `M` is
-`I`-adically precomplete. -/
+/-- The canonical map to the limit of the reduction is surjective exactly when {lean}`M` is
+{lean}`I`-adically precomplete. -/
 theorem toLimReduction_surjective_iff :
     Function.Surjective (toLimReduction I M) ↔ IsPrecomplete I M := by
   rw [toLimReduction_eq, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact ((limReductionEquiv I M).symm.toEquiv.comp_surjective _).trans
     AdicCompletion.of_surjective_iff
 
-/-- **An `I`-adically complete module is the limit of its reduction.** -/
+/-- *An {lean}`I`-adically complete module is the limit of its reduction.* -/
 theorem toLimReduction_bijective [IsAdicComplete I M] : Function.Bijective (toLimReduction I M) :=
   ⟨(toLimReduction_injective_iff I M).2 inferInstance,
     (toLimReduction_surjective_iff I M).2 inferInstance⟩
@@ -254,13 +273,14 @@ section Functor
 variable {M N P : Type v} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
   [AddCommGroup P] [Module A P]
 
-/-- Composing a linear map `M → N` with the quotient map of `N` kills `I^{n+1} M`. -/
+/-- Composing a linear map $`M \to N` with the quotient map of {lean}`N` kills $`I^{n+1} M`. -/
 private theorem pow_smul_top_le_ker_reductionπ_comp (u : M →ₗ[A] N) (n : ℕ) :
     I ^ (n + 1) • (⊤ : Submodule A M) ≤ LinearMap.ker (reductionπ I N n ∘ₗ u) := by
   rw [LinearMap.ker_comp, ker_quotientsπ]
   exact Submodule.smul_top_le_comap_smul_top _ _
 
-/-- The `n`-th component `M ⧸ I^{n+1} M → N ⧸ I^{n+1} N` of `ModuleTower.reductionMap`. -/
+/-- The {lean}`n`-th component $`M / I^{n+1} M \to N / I^{n+1} N` of
+{forward}`ModuleTower.reductionMap`. -/
 private noncomputable def reductionMapApp (u : M →ₗ[A] N) (n : ℕ) :
     (reduction I M).obj (op n) →ₗ[A] (reduction I N).obj (op n) :=
   quotientsLift _ _ n (reductionπ I N n ∘ₗ u) (pow_smul_top_le_ker_reductionπ_comp I u n)
@@ -269,9 +289,9 @@ private theorem reductionMapApp_reductionπ (u : M →ₗ[A] N) (n : ℕ) (x : M
     reductionMapApp I u n (reductionπ I M n x) = reductionπ I N n (u x) :=
   quotientsLift_quotientsπ _ _ n _ _ x
 
-/-- The morphism `M ⧸ I^{n+1} M ⟶ N ⧸ I^{n+1} N` of `A`-modules given by `reductionMapApp`. The
-module structures are those of the terms of the reductions, so that `ModuleCat.ofHom` does not
-unfold `reduction`. -/
+/-- The morphism $`M / I^{n+1} M \longrightarrow N / I^{n+1} N` of {lean}`A`-modules given by
+{name}`reductionMapApp`. The module structures are those of the terms of the reductions, so that
+{name}`ModuleCat.ofHom` does not unfold {name}`reduction`. -/
 private noncomputable def reductionMapHom (u : M →ₗ[A] N) (n : ℕ) :
     (reduction I M).obj (op n) ⟶ (reduction I N).obj (op n) :=
   @ModuleCat.ofHom A _ _ _ _ ((reduction I M).obj (op n)).isModule _
@@ -281,8 +301,8 @@ private theorem hom_reductionMapHom (u : M →ₗ[A] N) (n : ℕ) :
     (reductionMapHom I u n).hom = reductionMapApp I u n :=
   ModuleCat.hom_ofHom _
 
-/-- The morphism of reductions given by the maps `M ⧸ I^{n+1} M → N ⧸ I^{n+1} N` induced by a
-linear map `u : M → N`. -/
+/-- The morphism of reductions given by the maps $`M / I^{n+1} M \to N / I^{n+1} N` induced by a
+linear map $`u : M \to N`. -/
 noncomputable def reductionMap (u : M →ₗ[A] N) : reduction I M ⟶ reduction I N :=
   NatTrans.ofOpSequence (reductionMapHom I u) fun n ↦ by
     ext x
@@ -321,7 +341,8 @@ theorem limMap_reductionMap_toLimReduction (u : M →ₗ[A] N) (x : M) :
     limMap (reductionMap I u) (toLimReduction I M x) = toLimReduction I N (u x) :=
   Subtype.ext <| funext fun n ↦ by simp
 
-/-- `limReductionEquiv` intertwines `limMap` of a reduced linear map with `AdicCompletion.map`. -/
+/-- {name}`limReductionEquiv` intertwines {name}`limMap` of a reduced linear map with
+{name}`AdicCompletion.map`. -/
 -- The same statement, proved the same way, is in
 -- [TauCeti PR #41469](https://github.com/TauCetiProject/TauCeti/pull/41469) by @chrisflav.
 @[simp]
@@ -336,7 +357,7 @@ theorem limReductionEquiv_limMap_reductionMap (u : M →ₗ[A] N) (y : (reductio
   rw [limReductionEquiv_apply_val I N hm', AdicCompletion.map_val_apply,
     limReductionEquiv_apply_val I M hm.symm, LinearMap.reduceModIdeal_apply]
 
-/-- Reduction along `I` as a functor from `A`-modules to towers. -/
+/-- Reduction along {lean}`I` as a functor from {lean}`A`-modules to towers. -/
 @[expose, simps]
 noncomputable def reductionFunctor : ModuleCat.{v} A ⥤ ModuleTower.{v} A where
   obj M := reduction I M
@@ -349,8 +370,9 @@ instance : (reductionFunctor.{v} I).Additive where
 
 variable {I}
 
-/-- **Linear maps into an `I`-adically complete module are the morphisms of the reductions**
-(EGA I, Ch. 0, 7.2.10): `u ↦ (u mod I^{n+1})ₙ` is a bijection. The source module is arbitrary. -/
+/-- *Linear maps into an {lean}`I`-adically complete module are the morphisms of the reductions*
+(EGA I, Ch. 0, 7.2.10): $`u \mapsto (u \bmod I^{n+1})_n` is a bijection. The source module is
+arbitrary. -/
 theorem reductionMap_bijective [IsAdicComplete I N] :
     Function.Bijective (reductionMap I : (M →ₗ[A] N) → (reduction I M ⟶ reduction I N)) := by
   let e := LinearEquiv.ofBijective _ (toLimReduction_bijective I N)
@@ -373,9 +395,10 @@ namespace IsAdicSystem
 variable {I} {F : ModuleTower.{v} A} (hF : F.IsAdicSystem I) [IsPrecomplete I A]
   [Module.Finite A (F.obj (op 0))]
 
-/-- The isomorphism `lim Mₙ ⧸ I^{n+1} lim Mₙ ≃ Mₙ` induced by the projection `lim Mₙ → Mₙ`, which is
-onto with kernel `I^{n+1} lim Mₙ` (`ModuleTower.IsAdicSystem.ker_limπ`), with source the `n`-th
-term of the reduction of `lim Mₙ`. -/
+/-- The isomorphism $`\lim M_n / I^{n+1} \lim M_n \simeq M_n` induced by the projection
+$`\lim M_n \to M_n`, which is onto with kernel $`I^{n+1} \lim M_n`
+({name}`ModuleTower.IsAdicSystem.ker_limπ`), with source the {lean}`n`-th term of the reduction of
+$`\lim M_n`. -/
 private noncomputable def reductionLimEquiv (n : ℕ) :
     (reduction I F.lim).obj (op n) ≃ₗ[A] F.obj (op n) :=
   quotientsLiftEquiv _ (I.pow_succ_smul_top_antitone F.lim) n (F.limπ n) (hF.ker_limπ n)
@@ -385,9 +408,9 @@ private theorem reductionLimEquiv_reductionπ (n : ℕ) (x : F.lim) :
     hF.reductionLimEquiv n (reductionπ I F.lim n x) = F.limπ n x :=
   quotientsLiftEquiv_quotientsπ _ _ n _ _ _ x
 
-/-- **An `I`-adic system is the reduction of its limit** (EGA I, Ch. 0, 7.2.9), over an
-`I`-adically precomplete ring with `M₀` finite: the isomorphisms `lim Mₙ ⧸ I^{n+1} ≃ Mₙ` are
-compatible with the transitions. -/
+/-- *An {lean}`I`-adic system is the reduction of its limit* (EGA I, Ch. 0, 7.2.9), over an
+{lean}`I`-adically precomplete ring with $`M_0` finite: the isomorphisms
+$`\lim M_n / I^{n+1} \simeq M_n` are compatible with the transitions. -/
 noncomputable def reductionLimIso : reduction I F.lim ≅ F :=
   NatIso.ofComponents (fun n ↦ (hF.reductionLimEquiv n.unop).toModuleIso) <| by
     rintro ⟨n⟩ ⟨k⟩ f
@@ -406,7 +429,7 @@ end IsAdicSystem
 
 section Finite
 
-/-- The property of a tower of being an `I`-adic system with finite term `M₀`. -/
+/-- The property of a tower of being an {lean}`I`-adic system with finite term $`M_0`. -/
 def isFiniteAdicSystem : ObjectProperty (ModuleTower.{v} A) :=
   fun F ↦ F.IsAdicSystem I ∧ Module.Finite A (F.obj (op 0))
 
@@ -415,11 +438,11 @@ theorem isFiniteAdicSystem_iff (F : ModuleTower.{v} A) :
     isFiniteAdicSystem I F ↔ F.IsAdicSystem I ∧ Module.Finite A (F.obj (op 0)) :=
   Iff.rfl
 
-/-- The category of `I`-adic systems with finite term `M₀`, a full subcategory of the towers of
-`A`-modules. -/
+/-- The category of {lean}`I`-adic systems with finite term $`M_0`, a full subcategory of the towers
+of {lean}`A`-modules. -/
 abbrev FiniteAdicSystem := (isFiniteAdicSystem.{v} I).FullSubcategory
 
-/-- Reduction of finite `A`-modules to `I`-adic systems with finite `M₀`. -/
+/-- Reduction of finite {lean}`A`-modules to {lean}`I`-adic systems with finite $`M_0`. -/
 @[expose, simps! obj_obj map_hom]
 noncomputable def finiteReduction : FGModuleCat.{v} A ⥤ FiniteAdicSystem.{v} I :=
   (isFiniteAdicSystem I).lift ((ModuleCat.isFG A).ι ⋙ reductionFunctor I) fun M ↦
@@ -442,17 +465,17 @@ instance [IsNoetherianRing A] [IsAdicComplete I A] : (finiteReduction I).Full wh
     obtain ⟨u, hu⟩ := (reductionMap_bijective (M := M) (N := N)).2 f.hom
     exact ⟨ObjectProperty.homMk (ModuleCat.ofHom u), ObjectProperty.hom_ext _ hu⟩
 
-/-- Every `I`-adic system with finite `M₀` over an `I`-adically precomplete ring is the reduction
-of a finite module, its limit. -/
+/-- Every {lean}`I`-adic system with finite $`M_0` over an {lean}`I`-adically precomplete ring is
+the reduction of a finite module, its limit. -/
 instance [IsPrecomplete I A] : (finiteReduction.{v} I).EssSurj where
   mem_essImage F := by
     obtain ⟨hF, _⟩ := (isFiniteAdicSystem_iff I _).1 F.property
     have := hF.finite_lim
     exact ⟨FGModuleCat.of A F.obj.lim, ⟨ObjectProperty.isoMk _ hF.reductionLimIso⟩⟩
 
-/-- **Finite modules are finite adic systems** (EGA I, Ch. 0, 7.2.9–7.2.10): over a noetherian
-`I`-adically complete ring, `M ↦ (M ⧸ I^{n+1} M)ₙ` is an equivalence from finite `A`-modules to
-`I`-adic systems with finite `M₀`, with quasi-inverse the limit. -/
+/-- *Finite modules are finite adic systems* (EGA I, Ch. 0, 7.2.9–7.2.10): over a noetherian
+{lean}`I`-adically complete ring, $`M \mapsto (M / I^{n+1} M)_n` is an equivalence from finite
+{lean}`A`-modules to {lean}`I`-adic systems with finite $`M_0`, with quasi-inverse the limit. -/
 instance finiteReduction_isEquivalence [IsNoetherianRing A] [IsAdicComplete I A] :
     (finiteReduction.{v} I).IsEquivalence where
 

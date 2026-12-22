@@ -10,43 +10,49 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.RingTheory.Artinian.Module
 
 import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mittag-Leffler towers of modules
 
-A tower of modules `A₀ ← A₁ ← A₂ ← ⋯` is *Mittag-Leffler* if, for every `n`, the images of the
-composite transitions `Aₖ → Aₙ` stabilise as `k` grows. We take this to be Mathlib's
-`CategoryTheory.Functor.IsMittagLeffler` for the underlying functor `ℕᵒᵖ ⥤ Type`, and show that it
-is the eventual constancy of the images, which are submodules. Towers with surjective transitions
-and towers of Artinian modules (for instance, of modules with finitely many elements) are
-Mittag-Leffler.
+A tower of modules $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots` is _Mittag-Leffler_ if,
+for every $`n`, the images of the composite transitions $`A_k \to A_n` stabilise as $`k` grows. We
+take this to be Mathlib's {name}`CategoryTheory.Functor.IsMittagLeffler` for the underlying functor
+$`\mathbb{N}^{\mathrm{op}} \to \mathrm{Type}`, and show that it is the eventual constancy of the
+images, which are submodules. Towers with surjective transitions and towers of Artinian modules (for
+instance, of modules with finitely many elements) are Mittag-Leffler.
 
-The main result is that a Mittag-Leffler tower has vanishing `lim¹` (Stacks, Tag 07KW). This
-feeds the exactness of `lim` on short exact sequences of towers whose kernel is Mittag-Leffler,
-the vanishing of the `lim¹` term in Milnor sequences, and derived limits of towers of complexes.
+The main result is that a Mittag-Leffler tower has vanishing $`\lim^1` (Stacks, Tag 07KW). This
+feeds the exactness of $`\lim` on short exact sequences of towers whose kernel is Mittag-Leffler,
+the vanishing of the $`\lim^1` term in Milnor sequences, and derived limits of towers of complexes.
 
 ## Implementation notes
 
-Writing `Bₙ ⊆ Aₙ` for the stable image, the transitions map `Bₙ₊₁` onto `Bₙ`, and every composite
-transition `Aₖ → Aₙ` with `k` large has image in `Bₙ`. Finite partial sums of the composite
-transitions reduce a family in `∏ₙ Aₙ`, modulo the image of the shift, to a family in `∏ₙ Bₙ`;
-`ModuleTower.mem_range_shift_of_le_map` handles the latter.
+Writing $`B_n \subseteq A_n` for the stable image, the transitions map $`B_{n+1}` onto $`B_n`, and
+every composite transition $`A_k \to A_n` with $`k` large has image in $`B_n`. Finite partial sums
+of the composite transitions reduce a family in $`\prod_n A_n`, modulo the image of the shift, to a
+family in $`\prod_n B_n`;
+{name (full := TauCeti.ModuleTower.mem_range_shift_of_le_map)}`ModuleTower.mem_range_shift_of_le_map`
+handles the latter.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.IsMittagLeffler`: the Mittag-Leffler condition on a tower of modules.
-* `TauCeti.ModuleTower.isMittagLeffler_iff_ranges`: it holds exactly when, for every `n`, the
-  images `range (Aₖ → Aₙ)` are eventually constant.
-* `TauCeti.ModuleTower.isMittagLeffler_of_surjective_of_le`,
-  `TauCeti.ModuleTower.isMittagLeffler_of_surjective`,
-  `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian`: towers with eventually surjective
+* {forward}`TauCeti.ModuleTower.IsMittagLeffler`: the Mittag-Leffler condition on a tower of
+  modules.
+* {forward}`TauCeti.ModuleTower.isMittagLeffler_iff_ranges`: it holds exactly when, for every $`n`,
+  the images $`\operatorname{range}(A_k \to A_n)` are eventually constant.
+* {forward}`TauCeti.ModuleTower.isMittagLeffler_of_surjective_of_le`,
+  {forward}`TauCeti.ModuleTower.isMittagLeffler_of_surjective`,
+  {forward}`TauCeti.ModuleTower.isMittagLeffler_of_isArtinian`: towers with eventually surjective
   transitions, towers with surjective transitions, and towers of Artinian modules, are
   Mittag-Leffler.
-* `TauCeti.ModuleTower.exists_limπ_eq_of_forall_mem_range`: in a Mittag-Leffler tower, an element
-  of `Aₙ` in the image of every composite transition into `Aₙ` lifts to `lim A`.
-* `TauCeti.ModuleTower.shift_surjective_of_isMittagLeffler`,
-  `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`: Mittag-Leffler towers have
-  surjective shift map, hence vanishing `lim¹`.
+* {forward}`TauCeti.ModuleTower.exists_limπ_eq_of_forall_mem_range`: in a Mittag-Leffler tower, an
+  element of $`A_n` in the image of every composite transition into $`A_n` lifts to $`\lim A`.
+* {forward}`TauCeti.ModuleTower.shift_surjective_of_isMittagLeffler`,
+  {forward}`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`: Mittag-Leffler towers have
+  surjective shift map, hence vanishing $`\lim^1`.
 
 ## References
 
@@ -66,23 +72,23 @@ universe v u
 
 variable {R : Type u} [Ring R] (F : ModuleTower.{v} R)
 
-/-- A tower of modules is *Mittag-Leffler* if, for every `n`, the images of the composite
-transitions `Aₖ → Aₙ` stabilise as `k` grows: Mathlib's `Functor.IsMittagLeffler` for the
-underlying functor `ℕᵒᵖ ⥤ Type`. See `isMittagLeffler_iff_ranges` for the formulation in terms of
-the ranges of `transitionOfLE`. -/
+/-- A tower of modules is _Mittag-Leffler_ if, for every $`n`, the images of the composite
+transitions $`A_k \to A_n` stabilise as $`k` grows: Mathlib's {name}`Functor.IsMittagLeffler` for
+the underlying functor {lean}`ℕᵒᵖ ⥤ Type`. See {forward}`isMittagLeffler_iff_ranges` for the
+formulation in terms of the ranges of {name}`transitionOfLE`. -/
 abbrev IsMittagLeffler : Prop :=
   (F ⋙ forget (ModuleCat R)).IsMittagLeffler
 
-/-- The image of the map of types underlying `F.map f` is the range of the composite
+/-- The image of the map of types underlying {lean}`F.map f` is the range of the composite
 transition. -/
 private theorem range_forget_map {n k : ℕ} (f : op k ⟶ op n) :
     Set.range ((F ⋙ forget (ModuleCat R)).map f) =
       (LinearMap.range (F.transitionOfLE (leOfHom f.unop)) : Set (F.obj (op n))) := by
   simp [LinearMap.coe_range]
 
-/-- **Eventual-range form of the Mittag-Leffler condition**: a tower is Mittag-Leffler if and
-only if, for every `n`, the images of the composite transitions `Aₖ → Aₙ` are constant for all
-`k` beyond some `m ≥ n`. -/
+/-- *Eventual-range form of the Mittag-Leffler condition*: a tower is Mittag-Leffler if and
+only if, for every $`n`, the images of the composite transitions $`A_k \to A_n` are constant for all
+$`k` beyond some $`m \ge n`. -/
 theorem isMittagLeffler_iff_ranges : F.IsMittagLeffler ↔
     ∀ n, ∃ m, ∃ hnm : n ≤ m, ∀ k (hmk : m ≤ k),
       LinearMap.range (F.transitionOfLE (hnm.trans hmk)) =
@@ -103,9 +109,9 @@ theorem isMittagLeffler_iff_ranges : F.IsMittagLeffler ↔
       ← hm (max m k) (le_max_left m k)]
     exact F.range_transitionOfLE_le hnk (le_max_right m k)
 
-/-- **Towers whose transitions are eventually surjective are Mittag-Leffler**: it suffices that
-`F.transition n` is surjective for all `n ≥ N`. For `N = 0` this covers towers with surjective
-transitions. -/
+/-- *Towers whose transitions are eventually surjective are Mittag-Leffler*: it suffices that
+{name}`TauCeti.ModuleTower.transition` of $`F` at $`n` is surjective for all $`n \ge N`. For
+$`N = 0` this covers towers with surjective transitions. -/
 theorem isMittagLeffler_of_surjective_of_le (N : ℕ)
     (h : ∀ n, N ≤ n → Function.Surjective (F.transition n)) : F.IsMittagLeffler := by
   refine (F.isMittagLeffler_iff_ranges).2 fun n ↦ ⟨max n N, le_max_left n N, fun k hk ↦ ?_⟩
@@ -114,14 +120,14 @@ theorem isMittagLeffler_of_surjective_of_le (N : ℕ)
       (F.transitionOfLE_surjective (fun i hi ↦ h i ((le_max_right n N).trans hi)) hk),
     Submodule.map_top]
 
-/-- **Towers with surjective transitions are Mittag-Leffler.** -/
+/-- *Towers with surjective transitions are Mittag-Leffler.* -/
 theorem isMittagLeffler_of_surjective (h : ∀ n, Function.Surjective (F.transition n)) :
     F.IsMittagLeffler :=
   F.isMittagLeffler_of_surjective_of_le 0 fun n _ ↦ h n
 
-/-- **Towers of Artinian modules are Mittag-Leffler**: the images of the composite transitions
-`Aₖ → Aₙ` form a descending chain of submodules of `Aₙ`, which stabilises. This covers towers of
-modules with finitely many elements, which are Artinian by `isArtinian_of_finite`. -/
+/-- *Towers of Artinian modules are Mittag-Leffler*: the images of the composite transitions
+$`A_k \to A_n` form a descending chain of submodules of $`A_n`, which stabilises. This covers towers
+of modules with finitely many elements, which are Artinian by {name}`isArtinian_of_finite`. -/
 theorem isMittagLeffler_of_isArtinian [∀ n, IsArtinian R (F.obj (op n))] : F.IsMittagLeffler := by
   refine (F.isMittagLeffler_iff_ranges).2 fun n ↦ ?_
   obtain ⟨N, hN⟩ := IsArtinian.monotone_stabilizes
@@ -131,9 +137,9 @@ theorem isMittagLeffler_of_isArtinian [∀ n, IsArtinian R (F.obj (op n))] : F.I
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le ((Nat.le_add_right n N).trans hk)
   exact (OrderDual.toDual_inj.1 (hN j (by omega))).symm
 
-/-- **Lifting along a Mittag-Leffler tower.** In a Mittag-Leffler tower, an element of `Aₙ` lying
-in the image of every composite transition `Aₖ → Aₙ` is the `n`th component of an element of
-`lim A`. -/
+/-- *Lifting along a Mittag-Leffler tower.* In a Mittag-Leffler tower, an element of $`A_n` lying in
+the image of every composite transition $`A_k \to A_n` is the {lean}`n`th component of an element of
+$`\lim A`. -/
 theorem exists_limπ_eq_of_forall_mem_range (h : F.IsMittagLeffler) {n : ℕ} (x : F.obj (op n))
     (hx : ∀ k (hnk : n ≤ k), x ∈ LinearMap.range (F.transitionOfLE hnk)) :
     ∃ y : F.lim, F.limπ n y = x := by
@@ -148,9 +154,9 @@ theorem exists_limπ_eq_of_forall_mem_range (h : F.IsMittagLeffler) {n : ℕ} (x
   · rw [range_forget_map]
     exact hx k.unop (leOfHom f.unop)
 
-/-- Let `Bₙ ⊆ Aₙ` be submodules such that, for every `n`, some composite transition `Aₘ → Aₙ` has
-image in `Bₙ`. Then every family `(bₙ)` agrees with the image of some family under the shift
-map modulo the `Bₙ`. -/
+/-- Let $`B_n \subseteq A_n` be submodules such that, for every $`n`, some composite transition
+$`A_m \to A_n` has image in $`B_n`. Then every family $`(b_n)` agrees with the image of some family
+under the shift map modulo the $`B_n`. -/
 private theorem exists_sub_shift_mem (B : ∀ n, Submodule R (F.obj (op n)))
     (hB : ∀ n, ∃ m, ∃ hnm : n ≤ m, LinearMap.range (F.transitionOfLE hnm) ≤ B n)
     (b : F.Product) : ∃ y : F.Product, ∀ n, b n - F.shift y n ∈ B n := by
@@ -187,7 +193,7 @@ private theorem exists_sub_shift_mem (B : ∀ n, Submodule R (F.obj (op n)))
   rw [hsum]
   exact Submodule.sum_mem _ fun k hk ↦ hg_mem ((hM_ge n).trans (Finset.mem_Ico.1 hk).1)
 
-/-- **The shift map of a Mittag-Leffler tower is surjective.** -/
+/-- *The shift map of a Mittag-Leffler tower is surjective.* -/
 theorem shift_surjective_of_isMittagLeffler (h : F.IsMittagLeffler) :
     Function.Surjective F.shift := by
   choose m hnm hm using (F.isMittagLeffler_iff_ranges).1 h
@@ -212,7 +218,7 @@ theorem shift_surjective_of_isMittagLeffler (h : F.IsMittagLeffler) :
   obtain ⟨z, hz⟩ := F.mem_range_shift_of_le_map B hB hy
   exact ⟨y + z, funext fun n ↦ by rw [map_add, hz, Pi.add_apply, add_sub_cancel]⟩
 
-/-- **Mittag-Leffler towers have vanishing `lim¹`** (Stacks, Tag 07KW). -/
+/-- *Mittag-Leffler towers have vanishing $`\lim^1`* (Stacks, Tag 07KW). -/
 theorem subsingleton_limOne_of_isMittagLeffler (h : F.IsMittagLeffler) :
     Subsingleton F.limOne :=
   F.subsingleton_limOne_iff.2 (F.shift_surjective_of_isMittagLeffler h)

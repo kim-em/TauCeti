@@ -8,74 +8,84 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic
 public import TauCeti.CategoryTheory.Functor.ProZero
 import Mathlib.RingTheory.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pro-zero towers of modules
 
-A tower of modules `A₀ ← A₁ ← A₂ ← ⋯` is pro-zero (`CategoryTheory.Functor.IsProZero`) when every
-term `Aₙ` is killed by some composite transition `Aₘ → Aₙ`. This file shows that a pro-zero tower
-has `lim A = 0` and `lim¹ A = 0`, so pro-zero error terms are invisible to `lim` and `lim¹`.
+A tower of modules $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots` is pro-zero
+({name}`CategoryTheory.Functor.IsProZero`) when every term $`A_n` is killed by some composite
+transition $`A_m \to A_n`. This file shows that a pro-zero tower has $`\lim A = 0` and
+$`\lim^1 A = 0`, so pro-zero error terms are invisible to $`\lim` and $`\lim^1`.
 
-The basic family of examples is the tower `R ← R ← ⋯` whose transitions are right multiplication
-by an element `a`: it is pro-zero exactly when `a` is nilpotent. In particular, for a prime `p` the
-tower `ℤ ← ℤ ← ⋯` with transitions multiplication by `p` is not pro-zero.
+The basic family of examples is the tower $`R \leftarrow R \leftarrow \cdots` whose transitions are
+right multiplication by an element $`a`: it is pro-zero exactly when $`a` is nilpotent. In
+particular, for a prime $`p` the tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with
+transitions multiplication by $`p` is not pro-zero.
 
-The file also gives a pro-zero criterion for towers over a commutative ring `R` with an ideal `I`.
-Suppose that from some level `d` on every transition map `Aₖ₊₁ → Aₖ` lands in `I • Aₖ`. Then the
-composite transition `A_{w+n} → A_w` lands in `Iⁿ • A_w` for `w ≥ d`, and if moreover each `Aₙ` is
-killed by a power of `I`, the tower is pro-zero.
+The file also gives a pro-zero criterion for towers over a commutative ring $`R` with an ideal $`I`.
+Suppose that from some level $`d` on every transition map $`A_{k+1} \to A_k` lands in
+$`I \cdot A_k`. Then the composite transition $`A_{w+n} \to A_w` lands in $`I^n \cdot A_w` for
+$`w \ge d`, and if moreover each $`A_n` is killed by a power of $`I`, the tower is pro-zero.
 
-This is the Artin–Rees step in Huber's proof that a Huber ring with a noetherian ring of
-definition is sheafy. There `Aₖ = Hᵖ(Y, Iᵏ𝒢)` for `p ≥ 1` and a coherent sheaf `𝒢` on a scheme
-`Y` proper over a noetherian ring `C` with ideal `I`, and the transitions are induced by the
-inclusions `Iᵏ⁺¹𝒢 ⊆ Iᵏ𝒢`. The direct sum `⨁ₖ Aₖ` is a finitely generated graded module over the
-Rees algebra `C[It]` (EGA III, 3.3.2). So by
-`reesAlgebra.exists_forall_ge_piece_add_one_eq_grade_one_smul` every element of `Aₖ₊₁`, for `k`
-large, is a sum of products `(a t) • x` with `a ∈ I` and `x ∈ Aₖ`. The transition sends such a
-product to `a • x`, so it lands in `I • Aₖ`. When `Y → Spec C` is an isomorphism over the
-complement of `V(I)`, as for the submodule blowup of Huber's proof, a power of `I` kills each `Aₖ`
-(`TauCeti.Huber.PairOfDefinition.exists_pow_le_annihilator_cohomology_submoduleBlowup`). The tower
-is then pro-zero: for each `u` there is `v` such that every class of `A_v` dies in `A_u`.
+This is the Artin–Rees step in Huber's proof that a Huber ring with a noetherian ring of definition
+is sheafy. There $`A_k = H^p(Y, I^k\mathcal{G})` for $`p \ge 1` and a coherent sheaf $`\mathcal{G}`
+on a scheme $`Y` proper over a noetherian ring $`C` with ideal $`I`, and the transitions are induced
+by the inclusions $`I^{k+1}\mathcal{G} \subseteq I^k\mathcal{G}`. The direct sum $`\bigoplus_k A_k`
+is a finitely generated graded module over the Rees algebra $`C[It]` (EGA III, 3.3.2). So by
+{name (scope := "TauCeti.RingTheory.ReesAlgebra.GradedModule")}`reesAlgebra.exists_forall_ge_piece_add_one_eq_grade_one_smul`
+every element of $`A_{k+1}`, for $`k` large, is a sum of products $`(a t) \cdot x` with $`a \in I`
+and $`x \in A_k`. The transition sends such a product to $`a \cdot x`, so it lands in
+$`I \cdot A_k`. When $`Y \to \operatorname{Spec} C` is an isomorphism over the complement of
+$`V(I)`, as for the submodule blowup of Huber's proof, a power of $`I` kills each $`A_k`
+({name (scope := "TauCeti.AlgebraicGeometry.Blowup.Submodule.Cohomology")}`TauCeti.Huber.PairOfDefinition.exists_pow_le_annihilator_cohomology_submoduleBlowup`).
+The tower is then pro-zero: for each $`u` there is $`v` such that every class of $`A_v` dies in
+$`A_u`.
 
-The torsion hypothesis cannot be dropped: in the multiplication-by-`p` tower of integers every
-transition lands in `p • ℤ`, but the tower is not pro-zero.
+The torsion hypothesis cannot be dropped: in the multiplication-by-$`p` tower of integers every
+transition lands in $`p \cdot \mathbb{Z}`, but the tower is not pro-zero.
 
 ## Main declarations
 
-* `TauCeti.ModuleTower.isProZero_iff_exists_transitionOfLE_eq_zero`: a tower of modules is pro-zero
-  exactly when every term is killed by some composite transition `transitionOfLE`.
-* `TauCeti.ModuleTower.lim_eq_bot_of_isProZero`,
-  `TauCeti.ModuleTower.subsingleton_limOne_of_isProZero`: pro-zero towers have vanishing `lim` and
-  `lim¹`; `TauCeti.ModuleTower.isMittagLeffler_of_isProZero`: they are Mittag-Leffler.
-* `TauCeti.ModuleTower.limMap_comp_eq_zero_of_isProZero`,
-  `TauCeti.ModuleTower.limOneMap_comp_eq_zero_of_isProZero`: a morphism of towers factoring
-  through a pro-zero tower induces zero on `lim` and on `lim¹`.
-* `TauCeti.ModuleTower.range_transitionOfLE_le_pow_smul_top`: if the transitions between levels
-  `w` and `k` land in `I` times their targets, the composite transition `Aₖ → A_w` lands in
-  `I ^ (k - w) • A_w`.
-* `TauCeti.ModuleTower.transitionOfLE_eq_zero_of_pow_le_annihilator`: an explicit level from
-  which the composite transitions into `Aₙ` vanish, when `I ^ c` kills `Aₙ`.
-* `TauCeti.ModuleTower.isProZero_of_range_transition_le_smul_top`: a tower whose transitions
-  eventually land in `I` times their targets, and whose terms are killed by powers of `I`, is
-  pro-zero.
-* `TauCeti.ModuleTower.multiplicationTower`: the tower `R ← R ← ⋯` with transitions right
-  multiplication by `a`.
-* `TauCeti.ModuleTower.multiplicationTowerProductEquiv`: the product of its terms is the module of
-  sequences `ℕ → R`, on which the shift is `δ(x)ₙ = xₙ - xₙ₊₁ * a`
-  (`TauCeti.ModuleTower.multiplicationTowerProductEquiv_shift`).
-* `TauCeti.ModuleTower.lim_multiplicationTower_eq_bot`: for an integer `p` that is not a unit, the
-  multiplication-by-`p` tower of integers has `lim = 0`.
-* `TauCeti.ModuleTower.isProZero_multiplicationTower_iff`: it is pro-zero exactly when `a` is
-  nilpotent; `TauCeti.ModuleTower.isProZero_multiplicationTower_iff_eq_zero` is the case of a
-  reduced ring.
+* {forward}`TauCeti.ModuleTower.isProZero_iff_exists_transitionOfLE_eq_zero`: a tower of modules is
+  pro-zero exactly when every term is killed by some composite transition
+  {forward}`TauCeti.ModuleTower.transitionOfLE`.
+* {forward}`TauCeti.ModuleTower.lim_eq_bot_of_isProZero`,
+  {forward}`TauCeti.ModuleTower.subsingleton_limOne_of_isProZero`: pro-zero towers have vanishing
+  $`\lim` and $`\lim^1`; {forward}`TauCeti.ModuleTower.isMittagLeffler_of_isProZero`: they are
+  Mittag-Leffler.
+* {forward}`TauCeti.ModuleTower.limMap_comp_eq_zero_of_isProZero`,
+  {forward}`TauCeti.ModuleTower.limOneMap_comp_eq_zero_of_isProZero`: a morphism of towers factoring
+  through a pro-zero tower induces zero on $`\lim` and on $`\lim^1`.
+* {forward}`TauCeti.ModuleTower.range_transitionOfLE_le_pow_smul_top`: if the transitions between
+  levels $`w` and $`k` land in $`I` times their targets, the composite transition $`A_k \to A_w`
+  lands in $`I^{k - w} \cdot A_w`.
+* {forward}`TauCeti.ModuleTower.transitionOfLE_eq_zero_of_pow_le_annihilator`: an explicit level
+  from which the composite transitions into $`A_n` vanish, when $`I^c` kills $`A_n`.
+* {forward}`TauCeti.ModuleTower.isProZero_of_range_transition_le_smul_top`: a tower whose
+  transitions eventually land in $`I` times their targets, and whose terms are killed by powers of
+  $`I`, is pro-zero.
+* {forward}`TauCeti.ModuleTower.multiplicationTower`: the tower $`R \leftarrow R \leftarrow \cdots`
+  with transitions right multiplication by $`a`.
+* {forward}`TauCeti.ModuleTower.multiplicationTowerProductEquiv`: the product of its terms is the
+  module of sequences $`\mathbb{N} \to R`, on which the shift is
+  $`\delta(x)_n = x_n - x_{n+1} \cdot a`
+  ({forward}`TauCeti.ModuleTower.multiplicationTowerProductEquiv_shift`).
+* {forward}`TauCeti.ModuleTower.lim_multiplicationTower_eq_bot`: for an integer $`p` that is not a
+  unit, the multiplication-by-$`p` tower of integers has $`\lim = 0`.
+* {forward}`TauCeti.ModuleTower.isProZero_multiplicationTower_iff`: it is pro-zero exactly when $`a`
+  is nilpotent; {forward}`TauCeti.ModuleTower.isProZero_multiplicationTower_iff_eq_zero` is the case
+  of a reduced ring.
 
 ## References
 
-* B. Bhatt, *On the direct summand conjecture and its derived variant*, Invent. Math. 212 (2018),
+* B. Bhatt, _On the direct summand conjecture and its derived variant_, Invent. Math. 212 (2018),
   §3 (pro-zero towers, in their almost form).
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, proof of (1.3.1)(i), p. 528.
-* A. Grothendieck, *Éléments de géométrie algébrique III*, Publ. Math. IHÉS 11 (1961),
+* A. Grothendieck, _Éléments de géométrie algébrique III_, Publ. Math. IHÉS 11 (1961),
   Ch. III, (3.3.1) and (3.3.2).
 -/
 
@@ -95,8 +105,8 @@ section IsProZero
 
 variable {R : Type u} [Ring R] (F : ModuleTower.{v} R)
 
-/-- A tower of modules is pro-zero exactly when every term `Aₙ` is killed by some composite
-transition `Aₘ → Aₙ`. -/
+/-- A tower of modules is pro-zero exactly when every term $`A_n` is killed by some composite
+transition $`A_m \to A_n`. -/
 theorem isProZero_iff_exists_transitionOfLE_eq_zero :
     F.IsProZero ↔ ∀ n, ∃ (m : ℕ) (h : n ≤ m), F.transitionOfLE h = 0 := by
   rw [Functor.isProZero_iff_forall_exists_le]
@@ -104,7 +114,7 @@ theorem isProZero_iff_exists_transitionOfLE_eq_zero :
 
 variable {F}
 
-/-- A pro-zero tower has `lim A = 0`. -/
+/-- A pro-zero tower has $`\lim A = 0`. -/
 theorem lim_eq_bot_of_isProZero (hF : F.IsProZero) : F.lim = ⊥ := by
   have h := hF.isZero_of_isLimit F.isLimitLimCone
   rw [limCone_pt, ModuleCat.isZero_of_iff_subsingleton] at h
@@ -117,7 +127,7 @@ theorem isMittagLeffler_of_isProZero (hF : F.IsProZero) : F.IsMittagLeffler := b
   obtain ⟨m, h, hm⟩ := (F.isProZero_iff_exists_transitionOfLE_eq_zero).1 hF n
   exact ⟨m, h, fun k hmk ↦ by simp [← F.transitionOfLE_comp_transitionOfLE h hmk, hm]⟩
 
-/-- A pro-zero tower has `lim¹ A = 0`. -/
+/-- A pro-zero tower has $`\lim^1 A = 0`. -/
 theorem subsingleton_limOne_of_isProZero (hF : F.IsProZero) : Subsingleton F.limOne :=
   F.subsingleton_limOne_of_isMittagLeffler (isMittagLeffler_of_isProZero hF)
 
@@ -140,12 +150,12 @@ end IsProZero
 
 section IdealContracting
 
-/-! ### Towers whose transitions land in `I` times their targets -/
+/-! ### Towers whose transitions land in $`I` times their targets -/
 
 variable {R : Type u} [CommRing R] (F : ModuleTower.{v} R) (I : Ideal R)
 
-/-- If every transition `Aⱼ₊₁ → Aⱼ` with `w ≤ j < k` lands in `I • Aⱼ`, then the composite
-transition `Aₖ → A_w` lands in `I ^ (k - w) • A_w`. -/
+/-- If every transition $`A_{j+1} \to A_j` with $`w \le j < k` lands in $`I \cdot A_j`, then the
+composite transition $`A_k \to A_w` lands in $`I^{k - w} \cdot A_w`. -/
 theorem range_transitionOfLE_le_pow_smul_top {w k : ℕ} (hwk : w ≤ k)
     (hF : ∀ j, w ≤ j → j < k → LinearMap.range (F.transition j) ≤ I • ⊤) :
     LinearMap.range (F.transitionOfLE hwk) ≤ I ^ (k - w) • ⊤ := by
@@ -162,9 +172,9 @@ theorem range_transitionOfLE_le_pow_smul_top {w k : ℕ} (hwk : w ≤ k)
         _ ≤ I • I ^ (k - w) • ⊤ :=
           Submodule.smul_mono le_rfl (ih fun j hwj hjk ↦ hF j hwj (hjk.trans k.lt_succ_self))
 
-/-- **An explicit vanishing level.** Suppose `I ^ c` kills `Aₙ`, and every transition
-`Aⱼ₊₁ → Aⱼ` with `w ≤ j < k` lands in `I • Aⱼ`, where `n ≤ w` and `w + c ≤ k`. Then the composite
-transition `Aₖ → Aₙ` vanishes. -/
+/-- *An explicit vanishing level.* Suppose $`I^c` kills $`A_n`, and every transition
+$`A_{j+1} \to A_j` with $`w \le j < k` lands in $`I \cdot A_j`, where $`n \le w` and $`w + c \le k`.
+Then the composite transition $`A_k \to A_n` vanishes. -/
 theorem transitionOfLE_eq_zero_of_pow_le_annihilator {n k : ℕ} (h : n ≤ k) {w c : ℕ}
     (hnw : n ≤ w) (hwk : w + c ≤ k)
     (hF : ∀ j, w ≤ j → j < k → LinearMap.range (F.transition j) ≤ I • ⊤)
@@ -184,12 +194,13 @@ theorem transitionOfLE_eq_zero_of_pow_le_annihilator {n k : ℕ} (h : n ≤ k) {
         rw [← Submodule.le_annihilator_iff, Submodule.annihilator_top]
         exact hc
 
-/-- **Pro-zero towers from `I`-contracting transitions.** If from some level on every transition
-`Aₖ₊₁ → Aₖ` lands in `I • Aₖ`, and every term `Aₙ` is killed by some power of `I`, then the tower
-is pro-zero: every `Aₙ` is killed by some composite transition `Aₘ → Aₙ`.
+/-- *Pro-zero towers from {lean}`I`-contracting transitions.* If from some level on every transition
+$`A_{k+1} \to A_k` lands in $`I \cdot A_k`, and every term $`A_n` is killed by some power of
+{lean}`I`, then the tower is pro-zero: every $`A_n` is killed by some composite transition
+$`A_m \to A_n`.
 
 This is the Artin–Rees step of Huber's proof of (1.3.1)(i), applied to the cohomology modules
-`Aₖ = Hᵖ(Y, Iᵏ𝒢)`. -/
+$`A_k = H^p(Y, I^k\mathcal{G})`. -/
 theorem isProZero_of_range_transition_le_smul_top
     (hF : ∃ d, ∀ k ≥ d, LinearMap.range (F.transition k) ≤ I • ⊤)
     (htors : ∀ n, ∃ c, I ^ c ≤ Module.annihilator R (F.obj (op n))) :
@@ -208,8 +219,8 @@ section MultiplicationTower
 
 variable {R : Type u} [Ring R]
 
-/-- The tower `R ← R ← R ← ⋯` of left `R`-modules whose transition maps are right multiplication
-`x ↦ x * a` by an element `a`. -/
+/-- The tower $`R \leftarrow R \leftarrow R \leftarrow \cdots` of left {lean}`R`-modules whose
+transition maps are right multiplication $`x \mapsto x \cdot a` by an element {lean}`a`. -/
 @[expose] def multiplicationTower (a : R) : ModuleTower.{u} R :=
   Functor.ofOpSequence (X := fun _ ↦ ModuleCat.of R R) fun _ ↦
     ModuleCat.ofHom (LinearMap.toSpanSingleton R R a)
@@ -226,8 +237,8 @@ theorem multiplicationTower_transition (a : R) (n : ℕ) :
   -- `ModuleCat.hom_ofHom`, stated for the carrier `R` rather than `ModuleCat.of R R`
   rfl
 
-/-- The composite transition `Aₖ → Aₙ` of `multiplicationTower a` is right multiplication by
-`a ^ (k - n)`. -/
+/-- The composite transition $`A_k \to A_n` of {lean}`multiplicationTower a` is right multiplication
+by $`a^{k - n}`. -/
 @[simp]
 theorem multiplicationTower_transitionOfLE (a : R) {n k : ℕ} (h : n ≤ k) :
     (multiplicationTower a).transitionOfLE h = LinearMap.toSpanSingleton R R (a ^ (k - n)) := by
@@ -247,25 +258,26 @@ theorem multiplicationTower_transitionOfLE (a : R) {n k : ℕ} (h : n ≤ k) :
       multiplicationTower_transition]
     exact key
 
-/-- The terms of `multiplicationTower a` are `R` itself, so the product of its terms is the module
-of sequences `ℕ → R`. -/
+/-- The terms of {lean}`multiplicationTower a` are {lean}`R` itself, so the product of its terms is
+the module of sequences $`\mathbb{N} \to R`. -/
 def multiplicationTowerProductEquiv (a : R) : (multiplicationTower a).Product ≃ₗ[R] (ℕ → R) :=
   -- `(multiplicationTower a).obj (op n)` is `ModuleCat.of R R` by definition
   LinearEquiv.refl R (ℕ → R)
 
-/-- The `n`-th term of the sequence attached to a family `x` is its component `xₙ`. Not `@[simp]`:
-it would rewrite the left-hand side of `multiplicationTowerProductEquiv_shift`. -/
+/-- The {lean}`n`-th term of the sequence attached to a family {lean}`x` is its component $`x_n`.
+Not {attr}`@[simp]`: it would rewrite the left-hand side of
+{forward}`multiplicationTowerProductEquiv_shift`. -/
 theorem multiplicationTowerProductEquiv_apply (a : R) (x : (multiplicationTower a).Product)
     (n : ℕ) : multiplicationTowerProductEquiv a x n = x n :=
   (rfl)
 
-/-- The component `xₙ` of the family attached to a sequence `x` is its `n`-th term. -/
+/-- The component $`x_n` of the family attached to a sequence {lean}`x` is its {lean}`n`-th term. -/
 theorem multiplicationTowerProductEquiv_symm_apply (a : R) (x : ℕ → R) (n : ℕ) :
     (multiplicationTowerProductEquiv a).symm x n = x n :=
   (rfl)
 
-/-- The shift map of `multiplicationTower a`, as a map of sequences:
-`δ(x)ₙ = xₙ - xₙ₊₁ * a`. -/
+/-- The shift map of {lean}`multiplicationTower a`, as a map of sequences:
+$`\delta(x)_n = x_n - x_{n+1} \cdot a`. -/
 @[simp]
 theorem multiplicationTowerProductEquiv_shift (a : R) (x : (multiplicationTower a).Product)
     (n : ℕ) :
@@ -274,8 +286,8 @@ theorem multiplicationTowerProductEquiv_shift (a : R) (x : (multiplicationTower 
   rw [← smul_eq_mul, ← LinearMap.toSpanSingleton_apply, ← multiplicationTower_transition]
   exact shift_apply _ x n
 
-/-- A sequence lies in `lim` of `multiplicationTower a` exactly when `xₙ₊₁ * a = xₙ` for all
-`n`. -/
+/-- A sequence lies in {name}`lim` of {lean}`multiplicationTower a` exactly when
+$`x_{n+1} \cdot a = x_n` for all $`n`. -/
 theorem mem_lim_multiplicationTower_iff {a : R} {x : (multiplicationTower a).Product} :
     x ∈ (multiplicationTower a).lim ↔ ∀ n,
       multiplicationTowerProductEquiv a x (n + 1) * a = multiplicationTowerProductEquiv a x n := by
@@ -284,8 +296,8 @@ theorem mem_lim_multiplicationTower_iff {a : R} {x : (multiplicationTower a).Pro
   simp only [multiplicationTowerProductEquiv_shift, Pi.zero_apply, sub_eq_zero]
   exact forall_congr' fun n ↦ eq_comm
 
-/-- **The multiplication-by-`p` tower has vanishing limit** for every integer `p` that is not a
-unit: every term of a compatible family is divisible by every power of `p`. -/
+/-- *The multiplication-by-{lean}`p` tower has vanishing limit* for every integer {lean}`p` that is
+not a unit: every term of a compatible family is divisible by every power of {lean}`p`. -/
 theorem lim_multiplicationTower_eq_bot {p : ℤ} (hp : ¬IsUnit p) :
     (multiplicationTower p).lim = ⊥ := by
   refine eq_bot_iff.2 fun x hx ↦ (Submodule.mem_bot ℤ).2 <|
@@ -301,7 +313,7 @@ theorem lim_multiplicationTower_eq_bot {p : ℤ} (hp : ¬IsUnit p) :
   obtain ⟨k, hk⟩ := Int.finiteMultiplicity_iff.2 ⟨mt Int.isUnit_iff_natAbs_eq.2 hp, h0⟩
   exact hk (hdvd (k + 1))
 
-/-- **The multiplication tower is pro-zero exactly for nilpotent elements.** -/
+/-- *The multiplication tower is pro-zero exactly for nilpotent elements.* -/
 theorem isProZero_multiplicationTower_iff (a : R) :
     (multiplicationTower a).IsProZero ↔ IsNilpotent a := by
   rw [isProZero_iff_exists_transitionOfLE_eq_zero]
@@ -315,8 +327,9 @@ theorem isProZero_multiplicationTower_iff (a : R) :
     rw [multiplicationTower_transitionOfLE, Nat.add_sub_cancel_left, hk]
     exact LinearMap.toSpanSingleton_zero R R
 
-/-- Over a reduced ring the multiplication tower by `a` is pro-zero only for `a = 0`. For instance,
-for a prime `p` the tower `ℤ ← ℤ ← ⋯` with transitions multiplication by `p` is not pro-zero. -/
+/-- Over a reduced ring the multiplication tower by {lean}`a` is pro-zero only for $`a = 0`. For
+instance, for a prime $`p` the tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with
+transitions multiplication by $`p` is not pro-zero. -/
 theorem isProZero_multiplicationTower_iff_eq_zero [IsReduced R] (a : R) :
     (multiplicationTower a).IsProZero ↔ a = 0 := by
   rw [isProZero_multiplicationTower_iff, isNilpotent_iff_eq_zero]

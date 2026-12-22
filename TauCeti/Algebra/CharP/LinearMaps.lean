@@ -27,62 +27,69 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.Module.Torsion.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unipotent endomorphisms and `p`-power order in characteristic `p`
+# Unipotent endomorphisms and $`p`-power order in characteristic $`p`
 
-The endomorphism algebra of a nonzero vector space over a field `k` of exponential characteristic
-`p` has the same exponential characteristic, because `k` acts faithfully on it, so an operator of
-`p`-power order is unipotent: this is the ring-level
-`TauCeti.isNilpotent_sub_one_of_pow_expChar_pow_eq_one` read in `Module.End k V`.  Over a zero
-vector space the conclusion is vacuous, every endomorphism being `0`, so no nontriviality hypothesis
-is needed.
+The endomorphism algebra of a nonzero vector space over a field $`k` of exponential characteristic
+$`p` has the same exponential characteristic, because $`k` acts faithfully on it, so an operator of
+$`p`-power order is unipotent: this is the ring-level
+{name}`TauCeti.isNilpotent_sub_one_of_pow_expChar_pow_eq_one` read in {name}`Module.End` of $`k` and
+$`V`. Over a zero vector space the conclusion is vacuous, every endomorphism being $`0`, so no
+nontriviality hypothesis is needed.
 
 Mathlib records the characteristic of an endomorphism algebra in
-`Mathlib/Algebra/CharP/LinearMaps.lean`, whose `Module.charP_end` transfers a prime characteristic
-along a non-torsion element; the exponential characteristic of a vector space needs no such element.
-The same holds for an `R`-algebra `A` acting on itself: left multiplication `Algebra.lmul` embeds
-`A` into `Module.End R A`, so the two have the same characteristic and exponential characteristic.
+{module -checked}`Mathlib.Algebra.CharP.LinearMaps`, whose
+{name (scope := "Mathlib.Algebra.CharP.LinearMaps")}`Module.charP_end` transfers a prime
+characteristic along a non-torsion element; the exponential characteristic of a vector space needs
+no such element. The same holds for an $`R`-algebra $`A` acting on itself: left multiplication
+{name}`Algebra.lmul` embeds $`A` into {name}`Module.End` of $`R` and $`A`, so the two have the same
+characteristic and exponential characteristic.
 
 ## Main results
 
-* `Module.End.instCharP`: the endomorphisms `Module.End R A` of an `R`-algebra `A` have the
-  characteristic of `A`.
-* `Module.End.instExpChar`: the endomorphisms `Module.End R A` of an `R`-algebra `A` have the
-  exponential characteristic of `A`.
-* `Module.charP_end_of_nsmul_eq_zero`: the endomorphisms of a nontrivial module killed by
-  a prime `ℓ` have characteristic `ℓ`.
-* `Module.nsmul_eq_zero_of_natCast_eq_zero`: every element of a module over a semiring `A` in which
-  `(p : A) = 0` is killed by `p`.
-* `Module.End.isNilpotent_sub_one_of_pow_expChar_pow_eq_one`: an endomorphism of `p`-power order of
-  a vector space over a field of exponential characteristic `p` is unipotent.
-* `Module.End.exists_pow_char_pow_eq_one_of_isNilpotent_sub_one`: conversely, in characteristic
-  `p` a unipotent endomorphism has `p`-power order.
+* {forward}`Module.End.instCharP`: the endomorphisms {forward_lean}`Module.End R A` of an
+  $`R`-algebra $`A` have the characteristic of $`A`.
+* {forward}`Module.End.instExpChar`: the endomorphisms {forward_lean}`Module.End R A` of an
+  $`R`-algebra $`A` have the exponential characteristic of $`A`.
+* {forward}`Module.charP_end_of_nsmul_eq_zero`: the endomorphisms of a nontrivial module killed by
+  a prime $`\mathcal{l}` have characteristic $`\mathcal{l}`.
+* {forward}`Module.nsmul_eq_zero_of_natCast_eq_zero`: every element of a module over a semiring $`A`
+  in which $`(p : A) = 0` is killed by $`p`.
+* {forward}`Module.End.isNilpotent_sub_one_of_pow_expChar_pow_eq_one`: an endomorphism of $`p`-power
+  order of a vector space over a field of exponential characteristic $`p` is unipotent.
+* {forward}`Module.End.exists_pow_char_pow_eq_one_of_isNilpotent_sub_one`: conversely, in
+  characteristic $`p` a unipotent endomorphism has $`p`-power order.
 -/
 
 public section
 
 namespace Module.End
 
-/-- The `R`-linear endomorphisms of an `R`-algebra `A` have the characteristic of `A`,
-since left multiplication `Algebra.lmul` embeds `A` into `Module.End R A`. -/
+/-- The {lean}`R`-linear endomorphisms of an {lean}`R`-algebra {lean}`A` have the characteristic of
+{lean}`A`, since left multiplication {name}`Algebra.lmul` embeds {lean}`A` into
+{lean}`Module.End R A`. -/
 instance instCharP {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] (p : ℕ)
     [CharP A p] : CharP (Module.End R A) p :=
   charP_of_injective_ringHom (f := (Algebra.lmul R A).toRingHom) Algebra.lmul_injective p
 
-/-- The `R`-linear endomorphisms of an `R`-algebra `A` have the exponential characteristic of `A`,
-since left multiplication `Algebra.lmul` embeds `A` into `Module.End R A`. -/
+/-- The {lean}`R`-linear endomorphisms of an {lean}`R`-algebra {lean}`A` have the exponential
+characteristic of {lean}`A`, since left multiplication {name}`Algebra.lmul` embeds {lean}`A` into
+{lean}`Module.End R A`. -/
 instance instExpChar {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] (p : ℕ)
     [ExpChar A p] : ExpChar (Module.End R A) p :=
   expChar_of_injective_ringHom (f := (Algebra.lmul R A).toRingHom) Algebra.lmul_injective p
 
 variable {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
 
-/-- **In exponential characteristic `p`, an endomorphism of `p`-power order is unipotent.** Over a
-nonzero vector space this is the ring-level
-`TauCeti.isNilpotent_sub_one_of_pow_expChar_pow_eq_one` read in the endomorphism algebra, whose
-exponential characteristic is that of `k` because `k` acts faithfully on it; over a zero vector
-space every endomorphism is `0`. -/
+/-- *In exponential characteristic {lean}`p`, an endomorphism of {lean}`p`-power order is
+unipotent.* Over a nonzero vector space this is the ring-level
+{name}`TauCeti.isNilpotent_sub_one_of_pow_expChar_pow_eq_one` read in the endomorphism algebra,
+whose exponential characteristic is that of {lean}`k` because {lean}`k` acts faithfully on it; over
+a zero vector space every endomorphism is $`0`. -/
 theorem isNilpotent_sub_one_of_pow_expChar_pow_eq_one {p n : ℕ} [ExpChar k p]
     {f : Module.End k V} (h : f ^ p ^ n = 1) : IsNilpotent (f - 1) := by
   rcases subsingleton_or_nontrivial V with _ | _
@@ -91,9 +98,9 @@ theorem isNilpotent_sub_one_of_pow_expChar_pow_eq_one {p n : ℕ} [ExpChar k p]
       expChar_of_injective_algebraMap (FaithfulSMul.algebraMap_injective k (Module.End k V)) p
     exact TauCeti.isNilpotent_sub_one_of_pow_expChar_pow_eq_one h
 
-/-- **In characteristic `p`, a unipotent endomorphism has `p`-power order**: this is
-`TauCeti.exists_one_add_pow_eq_one_of_natCast_eq_zero` read in the endomorphism algebra, where `p`
-vanishes. For `p = 0` the conclusion is the tautology `f ^ 0 = 1`. -/
+/-- *In characteristic {lean}`p`, a unipotent endomorphism has {lean}`p`-power order*: this is
+{name}`TauCeti.exists_one_add_pow_eq_one_of_natCast_eq_zero` read in the endomorphism algebra, where
+{lean}`p` vanishes. For $`p = 0` the conclusion is the tautology $`f^0 = 1`. -/
 theorem exists_pow_char_pow_eq_one_of_isNilpotent_sub_one {p : ℕ} [CharP k p]
     {f : Module.End k V} (h : IsNilpotent (f - 1)) : ∃ n : ℕ, f ^ p ^ n = 1 := by
   have hp : (p : Module.End k V) = 0 := by
@@ -102,8 +109,8 @@ theorem exists_pow_char_pow_eq_one_of_isNilpotent_sub_one {p : ℕ} [CharP k p]
 
 end Module.End
 
-/-- A nontrivial module over a semiring `A` whose elements are all killed by a prime `ℓ`
-has endomorphism semiring of characteristic `ℓ`. -/
+/-- A nontrivial module over a semiring {lean}`A` whose elements are all killed by a prime {lean}`ℓ`
+has endomorphism semiring of characteristic {lean}`ℓ`. -/
 theorem Module.charP_end_of_nsmul_eq_zero {A S : Type*} [Semiring A] [AddCommMonoid S]
     [Module A S] [Nontrivial S] {ℓ : ℕ} (hℓ : ℓ.Prime) (hkill : ∀ s : S, ℓ • s = 0) :
     CharP (Module.End A S) ℓ := by
@@ -112,7 +119,8 @@ theorem Module.charP_end_of_nsmul_eq_zero {A S : Type*} [Semiring A] [AddCommMon
   rw [natCast_apply_eq_smul, LinearMap.zero_apply]
   exact hkill s
 
-/-- Every element of a module over a semiring `A` in which `(p : A) = 0` is killed by `p`. -/
+/-- Every element of a module over a semiring {lean}`A` in which $`(p : A) = 0` is killed by
+{lean}`p`. -/
 theorem Module.nsmul_eq_zero_of_natCast_eq_zero {A M : Type*} [Semiring A] [AddCommMonoid M]
     [Module A M] {p : ℕ} (hp : (p : A) = 0) (m : M) : p • m = 0 := by
   rw [← Nat.cast_smul_eq_nsmul A, hp, zero_smul]

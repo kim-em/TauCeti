@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Algebra.Cellular.CellModule
 public import TauCeti.LinearAlgebra.Basis.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a cellular basis by units
 
-Let `C μ s t` be a cellular basis of an `R`-algebra `A` and let `w μ s` be units of `R`, one for
-each cell `μ` and each `s : M μ`. Then the vectors `w μ s w μ t • C μ s t` again form a cellular
-basis of `A`, with the same anti-involution and the same cell ideals: this is
-`TauCeti.CellularBasis.rescale`. Rescalings of this kind compare cellular bases that differ only
-in their normalization, for example a basis built from elements `T_w` with one built from their
-rescalings `q^(ℓ(w)) T_w`, or the images of a basis under a sign twist.
+Let $`C \mu s t` be a cellular basis of an $`R`-algebra $`A` and let $`w \mu s` be units of $`R`,
+one for each cell $`\mu` and each $`s : M \mu`. Then the vectors $`w \mu s w \mu t \cdot C \mu s t`
+again form a cellular basis of $`A`, with the same anti-involution and the same cell ideals: this is
+{forward}`TauCeti.CellularBasis.rescale`. Rescalings of this kind compare cellular bases that differ
+only in their normalization, for example a basis built from elements $`T_w` with one built from
+their rescalings $`q^{\mathcal{l}(w)} T_w`, or the images of a basis under a sign twist.
 
-A rescaling conjugates every cell representation by the diagonal matrix of the `w μ s` and
-multiplies the Gram matrix on both sides by it, so the Gram determinant changes by the square of
-a unit. The coordinate rescaling `x ↦ (w μ s)⁻¹ x_s` is an `A`-linear isomorphism of cell modules
-which is an isometry for the cell forms (`TauCeti.CellularBasis.rescaleCellModuleEquiv`). In
-particular, the vanishing and the nondegeneracy of the cell forms, and hence the heads of the
-cell modules, do not depend on the normalization.
+A rescaling conjugates every cell representation by the diagonal matrix of the $`w \mu s` and
+multiplies the Gram matrix on both sides by it, so the Gram determinant changes by the square of a
+unit. The coordinate rescaling $`x \mapsto (w \mu s)^{-1} x_s` is an $`A`-linear isomorphism of cell
+modules which is an isometry for the cell forms
+({forward}`TauCeti.CellularBasis.rescaleCellModuleEquiv`). In particular, the vanishing and the
+nondegeneracy of the cell forms, and hence the heads of the cell modules, do not depend on the
+normalization.
 
 ## Main definitions
 
-* `TauCeti.CellularBasis.rescale`: the cellular basis `w μ s w μ t • C μ s t`.
-* `TauCeti.CellularBasis.rescaleCellModuleEquiv`: the isometric isomorphism of cell modules.
+* {forward}`TauCeti.CellularBasis.rescale`: the cellular basis $`w \mu s w \mu t \cdot C \mu s t`.
+* {forward}`TauCeti.CellularBasis.rescaleCellModuleEquiv`: the isometric isomorphism of cell
+  modules.
 
 ## Main results
 
-* `TauCeti.CellularBasis.lowerSpan_rescale`: rescaling does not change the cell ideals.
-* `TauCeti.CellularBasis.cellRep_rescale_apply`: the cell representation of the rescaled basis.
-* `TauCeti.CellularBasis.gramMatrix_rescale_apply`,
-  `TauCeti.CellularBasis.det_gramMatrix_rescale`: its Gram matrices and Gram determinants.
-* `TauCeti.CellularBasis.cellForm_rescaleCellModuleEquiv`,
-  `TauCeti.CellularBasis.cellForm_rescaleCellModuleEquiv_symm`: the isomorphism of cell modules
-  and its inverse preserve the cell forms.
+* {forward}`TauCeti.CellularBasis.lowerSpan_rescale`: rescaling does not change the cell ideals.
+* {forward}`TauCeti.CellularBasis.cellRep_rescale_apply`: the cell representation of the rescaled
+  basis.
+* {forward}`TauCeti.CellularBasis.gramMatrix_rescale_apply`,
+  {forward}`TauCeti.CellularBasis.det_gramMatrix_rescale`: its Gram matrices and Gram determinants.
+* {forward}`TauCeti.CellularBasis.cellForm_rescaleCellModuleEquiv`,
+  {forward}`TauCeti.CellularBasis.cellForm_rescaleCellModuleEquiv_symm`: the isomorphism of cell
+  modules and its inverse preserve the cell forms.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Definition 1.1 and Section 2.
 -/
 
@@ -57,8 +63,8 @@ variable {R A Λ : Type*} [CommRing R] [Ring A] [Algebra R A] [Preorder Λ]
   {M : Λ → Type*} [∀ μ, Fintype (M μ)]
   (c : CellularBasis R A M) (w : ∀ μ, M μ → Rˣ)
 
-/-- The cellular basis `w μ s w μ t • C μ s t` obtained by rescaling the cellular basis `C μ s t`
-by units `w μ s`, with the same anti-involution. -/
+/-- The cellular basis $`w \mu s w \mu t \cdot C \mu s t` obtained by rescaling the cellular basis
+$`C \mu s t` by units $`w \mu s`, with the same anti-involution. -/
 noncomputable def rescale : CellularBasis R A M where
   basis := c.basis.unitsSMul fun i ↦ w i.1 i.2.1 * w i.1 i.2.2
   antiInvolution := c.antiInvolution
@@ -76,7 +82,7 @@ noncomputable def rescale : CellularBasis R A M where
     congr 1
     grind [Units.val_mul, Units.inv_mul]
 
-/-- The basis vector `C' μ s t` of the rescaled basis is `w μ s w μ t • C μ s t`. -/
+/-- The basis vector $`C' \mu s t` of the rescaled basis is $`w \mu s w \mu t \cdot C \mu s t`. -/
 @[simp]
 theorem rescale_basis (μ : Λ) (s t : M μ) :
     (c.rescale w).basis ⟨μ, s, t⟩ = (w μ s * w μ t : R) • c.basis ⟨μ, s, t⟩ := by
@@ -95,13 +101,13 @@ theorem rescale_basis_repr (x : A) (μ : Λ) (s t : M μ) :
   rw [rescale, Basis.repr_unitsSMul, Units.smul_def, mul_inv_rev, smul_eq_mul, Units.val_mul,
     mul_comm (((w μ t)⁻¹ : Rˣ) : R)]
 
-/-- Rescaling does not change the span `A(<μ)` of the cells strictly below `μ`. -/
+/-- Rescaling does not change the span $`A(<\mu)` of the cells strictly below {lean}`μ`. -/
 @[simp]
 theorem lowerSpan_rescale (μ : Λ) : (c.rescale w).lowerSpan μ = c.lowerSpan μ := by
   rw [lowerSpan_def, lowerSpan_def]
   exact Basis.span_image_unitsSMul _ _ _
 
-/-- Rescaling does not change the span `A(≤μ)` of the cells below or at `μ`. -/
+/-- Rescaling does not change the span $`A(\le\mu)` of the cells below or at {lean}`μ`. -/
 @[simp]
 theorem leSpan_rescale (μ : Λ) : (c.rescale w).leSpan μ = c.leSpan μ := by
   rw [leSpan_def, leSpan_def]
@@ -109,8 +115,8 @@ theorem leSpan_rescale (μ : Λ) : (c.rescale w).leSpan μ = c.leSpan μ := by
 
 variable [∀ μ, DecidableEq (M μ)]
 
-/-- The cell representation of the rescaled basis is the cell representation of `c` conjugated
-by the diagonal matrix of the units `w μ s`. -/
+/-- The cell representation of the rescaled basis is the cell representation of {lean}`c` conjugated
+by the diagonal matrix of the units {lean}`w μ s`. -/
 @[simp]
 theorem cellRep_rescale_apply (μ : Λ) (a : A) (u s : M μ) :
     (c.rescale w).cellRep μ a u s =
@@ -119,7 +125,8 @@ theorem cellRep_rescale_apply (μ : Λ) (a : A) (u s : M μ) :
     rescale_basis_repr, smul_eq_mul]
   grind [Units.inv_mul]
 
-/-- The Gram matrix of the rescaled basis: `φ'_μ(t, u) = w μ t w μ u φ_μ(t, u)`. -/
+/-- The Gram matrix of the rescaled basis:
+$`\varphi'_{\mu}(t, u) = w \mu t w \mu u \varphi_{\mu}(t, u)`. -/
 @[simp]
 theorem gramMatrix_rescale_apply (μ : Λ) (t u : M μ) :
     (c.rescale w).gramMatrix μ t u = w μ t * w μ u * c.gramMatrix μ t u := by
@@ -129,8 +136,8 @@ theorem gramMatrix_rescale_apply (μ : Λ) (t u : M μ) :
   rw [← h]
   grind [Units.inv_mul]
 
-/-- The Gram matrix of the rescaled basis is that of `c` multiplied on both sides by the diagonal
-matrix of the units `w μ s`. -/
+/-- The Gram matrix of the rescaled basis is that of {lean}`c` multiplied on both sides by the
+diagonal matrix of the units $`w \mu s`. -/
 theorem gramMatrix_rescale (μ : Λ) :
     (c.rescale w).gramMatrix μ =
       Matrix.diagonal (fun s ↦ (w μ s : R)) * c.gramMatrix μ *
@@ -145,9 +152,9 @@ theorem det_gramMatrix_rescale (μ : Λ) :
   rw [gramMatrix_rescale, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal]
   ring
 
-/-- The isomorphism between the cell modules of `c` and of its rescaling `c.rescale w`, which
-divides the coordinate at `s` by `w μ s`. It sends the standard basis vector of `s` to
-`(w μ s)⁻¹` times the standard basis vector of the rescaled basis. -/
+/-- The isomorphism between the cell modules of {lean}`c` and of its rescaling {lean}`c.rescale w`,
+which divides the coordinate at $`s` by $`w \mu s`. It sends the standard basis vector of $`s` to
+$`(w \mu s)^{-1}` times the standard basis vector of the rescaled basis. -/
 noncomputable def rescaleCellModuleEquiv (μ : Λ) :
     c.CellModule μ ≃ₗ[A] (c.rescale w).CellModule μ where
   toFun x := ((c.rescale w).cellModuleEquiv μ).symm
@@ -173,16 +180,16 @@ noncomputable def rescaleCellModuleEquiv (μ : Λ) :
     refine Finset.sum_congr rfl fun s _ ↦ ?_
     grind [Units.inv_mul]
 
-/-- The coordinates of the image of `x` under `rescaleCellModuleEquiv` are those of `x` divided
-by the units `w μ s`. -/
+/-- The coordinates of the image of {lean}`x` under {name}`rescaleCellModuleEquiv` are those of
+{lean}`x` divided by the units {lean}`w μ s`. -/
 @[simp]
 theorem cellModuleEquiv_rescaleCellModuleEquiv (μ : Λ) (x : c.CellModule μ) (s : M μ) :
     (c.rescale w).cellModuleEquiv μ (c.rescaleCellModuleEquiv w μ x) s =
       (((w μ s)⁻¹ : Rˣ) : R) * c.cellModuleEquiv μ x s := by
   simp [rescaleCellModuleEquiv]
 
-/-- The coordinates of the inverse image of `x` under `rescaleCellModuleEquiv` are those of `x`
-multiplied by the units `w μ s`. -/
+/-- The coordinates of the inverse image of {lean}`x` under {name}`rescaleCellModuleEquiv` are those
+of {lean}`x` multiplied by the units {lean}`w μ s`. -/
 @[simp]
 theorem cellModuleEquiv_rescaleCellModuleEquiv_symm (μ : Λ) (x : (c.rescale w).CellModule μ)
     (s : M μ) :
@@ -190,8 +197,8 @@ theorem cellModuleEquiv_rescaleCellModuleEquiv_symm (μ : Λ) (x : (c.rescale w)
       w μ s * (c.rescale w).cellModuleEquiv μ x s := by
   simp [rescaleCellModuleEquiv]
 
-/-- `rescaleCellModuleEquiv` sends the standard basis vector of `s` to `(w μ s)⁻¹` times the
-standard basis vector of `s` for the rescaled basis. -/
+/-- {name}`rescaleCellModuleEquiv` sends the standard basis vector of {lean}`s` to {lean}`(w μ s)⁻¹`
+times the standard basis vector of {lean}`s` for the rescaled basis. -/
 @[simp]
 theorem rescaleCellModuleEquiv_cellBasis (μ : Λ) (s : M μ) :
     c.rescaleCellModuleEquiv w μ (c.cellBasis μ s) =
@@ -205,8 +212,8 @@ theorem rescaleCellModuleEquiv_cellBasis (μ : Λ) (s : M μ) :
     simp
   · simp [h]
 
-/-- The inverse of `rescaleCellModuleEquiv` sends the standard basis vector of `s` for the rescaled
-basis to `w μ s` times the standard basis vector of `s`. -/
+/-- The inverse of {name}`rescaleCellModuleEquiv` sends the standard basis vector of {lean}`s` for
+the rescaled basis to {lean}`w μ s` times the standard basis vector of {lean}`s`. -/
 @[simp]
 theorem rescaleCellModuleEquiv_symm_cellBasis (μ : Λ) (s : M μ) :
     (c.rescaleCellModuleEquiv w μ).symm ((c.rescale w).cellBasis μ s) =
@@ -220,7 +227,7 @@ theorem rescaleCellModuleEquiv_symm_cellBasis (μ : Λ) (s : M μ) :
     simp
   · simp [h]
 
-/-- `rescaleCellModuleEquiv` is an isometry for the cell forms. -/
+/-- {name}`rescaleCellModuleEquiv` is an isometry for the cell forms. -/
 @[simp]
 theorem cellForm_rescaleCellModuleEquiv (μ : Λ) (x y : c.CellModule μ) :
     (c.rescale w).cellForm μ (c.rescaleCellModuleEquiv w μ x) (c.rescaleCellModuleEquiv w μ y) =
@@ -230,7 +237,7 @@ theorem cellForm_rescaleCellModuleEquiv (μ : Λ) (x y : c.CellModule μ) :
   refine Finset.sum_congr rfl fun t _ ↦ Finset.sum_congr rfl fun u _ ↦ ?_
   grind [Units.inv_mul]
 
-/-- The inverse of `rescaleCellModuleEquiv` is an isometry for the cell forms. -/
+/-- The inverse of {name}`rescaleCellModuleEquiv` is an isometry for the cell forms. -/
 @[simp]
 theorem cellForm_rescaleCellModuleEquiv_symm (μ : Λ) (x y : (c.rescale w).CellModule μ) :
     c.cellForm μ ((c.rescaleCellModuleEquiv w μ).symm x) ((c.rescaleCellModuleEquiv w μ).symm y) =
@@ -238,7 +245,8 @@ theorem cellForm_rescaleCellModuleEquiv_symm (μ : Λ) (x y : (c.rescale w).Cell
   rw [← cellForm_rescaleCellModuleEquiv, LinearEquiv.apply_symm_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- `rescaleCellModuleEquiv` identifies the cell radicals of `c` and of its rescaling. -/
+/-- {name}`rescaleCellModuleEquiv` identifies the cell radicals of {lean}`c` and of its rescaling.
+-/
 theorem rescaleCellModuleEquiv_mem_cellRadical_iff (μ : Λ) (x : c.CellModule μ) :
     c.rescaleCellModuleEquiv w μ x ∈ (c.rescale w).cellRadical μ ↔ x ∈ c.cellRadical μ :=
   c.apply_mem_cellRadical_iff ((c.rescaleCellModuleEquiv w μ).restrictScalars R)

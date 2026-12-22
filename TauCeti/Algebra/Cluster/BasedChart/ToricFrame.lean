@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Cluster.BasedChart.OreLocalization
 
+set_option doc.verso true
+
 /-!
 # Generating based charts and toric frames
 
@@ -17,13 +19,14 @@ when a unique algebra equivalence from the initial skew field carries the reinde
 initial monomials to the chart's monomials. For a chart in the initial skew field, this
 equivalence is the automorphism in the toric-frame criterion.
 
-When the parameter has infinite order, `BasedChart.form_eq_of_map_monomial` recovers
-preservation of the integral forms from the monomial formula, giving the toric-frame
+When the parameter has infinite order,
+{name (full := TauCeti.BasedChart.form_eq_of_map_monomial)}`BasedChart.form_eq_of_map_monomial`
+recovers preservation of the integral forms from the monomial formula, giving the toric-frame
 criterion at the generic parameter.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), Definition 4.3.
 -/
 

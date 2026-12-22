@@ -9,13 +9,16 @@ public import TauCeti.Algebra.Category.ModuleCat.Smooth.Basic
 public import TauCeti.Algebra.Subalgebra.Center.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 
+set_option doc.verso true
+
 /-!
 # Center-linearity of discrete modules
 
-The center of an algebra acts on morphisms of discrete modules by central multiplication.
-On `Ext` the same scalar acts by pushforward along central multiplication on the target.
-Use `attribute [local instance] TauCeti.instLinearCenterDiscreteModules` to enable this
-structure without installing scalar restrictions on all modules via `ModuleCat.Algebra`.
+The center of an algebra acts on morphisms of discrete modules by central multiplication. On
+$`\operatorname{Ext}` the same scalar acts by pushforward along central multiplication on the
+target. Use {lit}`attribute [local instance]` with
+{forward}`TauCeti.instLinearCenterDiscreteModules` to enable this structure without installing
+scalar restrictions on all modules via the instances of the namespace ModuleCat.Algebra.
 -/
 
 public section

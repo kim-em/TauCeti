@@ -9,15 +9,21 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Submodule
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Category.Ring.Adjunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel ideals of sheaf morphisms
 
-`CategoryTheory.Sheaf.idealKernel` assembles the sectionwise ring-homomorphism kernels into a
-`SheafOfModules.Submodule` of the structure module. Its locality follows from separatedness
-of the target sheaf. `le_idealKernel_iff` characterizes containment by sectionwise vanishing.
-`idealKernel_eq_bot_of_injective` gives vanishing for sectionwise injective maps, and
-`idealKernel_le_comp` gives the kernel inclusion under postcomposition.
+{forward}`CategoryTheory.Sheaf.idealKernel` assembles the sectionwise ring-homomorphism kernels into
+a {name}`SheafOfModules.Submodule` of the structure module. Its locality follows from separatedness
+of the target sheaf. {forward (full := CategoryTheory.Sheaf.le_idealKernel_iff)}`le_idealKernel_iff`
+characterizes containment by sectionwise vanishing.
+{forward (full := CategoryTheory.Sheaf.idealKernel_eq_bot_of_injective)}`idealKernel_eq_bot_of_injective`
+gives vanishing for sectionwise injective maps, and
+{forward (full := CategoryTheory.Sheaf.idealKernel_le_comp)}`idealKernel_le_comp` gives the kernel
+inclusion under postcomposition.
 -/
 
 public section
@@ -49,14 +55,14 @@ noncomputable def idealKernel (φ : R ⟶ S) :
       h.trans (hzero.trans (map_zero _).symm)
     (RingHom.mem_ker (f := (φ.hom.app U).hom)).mpr hsection
 
-/-- The section formula for `idealKernel` identifies its ideal on each object with the
+/-- The section formula for {name}`idealKernel` identifies its ideal on each object with the
 ring-homomorphism kernel there. It is the simplification rule for evaluating this construction. -/
 @[simp]
 theorem idealKernel_obj (φ : R ⟶ S) (U : Cᵒᵖ) :
     (idealKernel φ).toSubmodule.obj U = RingHom.ker (φ.hom.app U).hom :=
   (rfl)
 
-/-- A submodule of the structure sheaf lies in `idealKernel φ` exactly when `φ` vanishes
+/-- A submodule of the structure sheaf lies in {lean}`idealKernel φ` exactly when {lean}`φ` vanishes
 on its sections over every object of the site. -/
 theorem le_idealKernel_iff (φ : R ⟶ S) (N : (SheafOfModules.unit (ringCatSheaf R)).Submodule) :
     N ≤ idealKernel φ ↔

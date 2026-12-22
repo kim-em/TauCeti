@@ -11,66 +11,80 @@ public import TauCeti.Algebra.Category.ModuleCat.Smooth.Basic
 public import TauCeti.CategoryTheory.Monoidal.Action.Basic
 public import TauCeti.CategoryTheory.Monoidal.Action.FullSubcategory
 public import TauCeti.CategoryTheory.Monoidal.Action.Pseudofunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting modules by ring automorphisms
 
-Let a monoid `H` act on a ring `A` by ring automorphisms, through a monoid homomorphism
-`a : H →* RingAut A`. Twisting an `A`-module `M` by `h : H` means restricting its scalars along
-`(a h)⁻¹`: the twisted module `T_h M` has the same underlying abelian group as `M`, with
-`x` acting as `(a h)⁻¹ x` acts on `M`. A morphism of modules is the same map between the
-twisted modules. Since `(a (g * h))⁻¹ = (a h)⁻¹ ∘ (a g)⁻¹`, twisting by `g * h` is twisting by
-`h` and then by `g`, so that `T_(g * h) = T_g ∘ T_h`.
+Let a monoid $`H` act on a ring $`A` by ring automorphisms, through a monoid homomorphism $`a`, from
+$`H` to {name}`RingAut` $`A`. Twisting an $`A`-module $`M` by $`h : H` means restricting its scalars
+along $`(a h)^{-1}`: the twisted module $`T_h M` has the same underlying abelian group as $`M`, with
+$`x` acting as $`(a h)^{-1} x` acts on $`M`. A morphism of modules is the same map between the
+twisted modules. Since $`(a(g \cdot h))^{-1} = (a(h))^{-1} \circ (a(g))^{-1}`, twisting by
+$`g \cdot h` is twisting by $`h` and then by $`g`, so that $`T_{g \cdot h} = T_g \circ T_h`.
 
-This file assembles these twists into a left action of `Discrete H` on `ModuleCat A`, in the
-sense of Mathlib's `MonoidalLeftAction`, that is, a coherent categorical action of `H`:
+This file assembles these twists into a left action of {forward_lean}`CategoryTheory.Discrete H` on
+{name}`ModuleCat` $`A`, in the sense of Mathlib's
+{name (full := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`MonoidalLeftAction`, that is, a
+coherent categorical action of $`H`:
 
-* `MonoidHom.restrictScalarsMonoidalLeftAction a`: the action, with action functors
-  `ModuleCat.restrictScalars (a h).symm`. Its unitor and associator are the comparison
-  isomorphisms of restriction of scalars, `ModuleCat.restrictScalarsId'App` and
-  `ModuleCat.restrictScalarsComp'App`, whose underlying linear maps are identities.
-  As natural isomorphisms of action functors they are `ModuleCat.restrictScalarsId'` and
-  `ModuleCat.restrictScalarsComp'` (`MonoidHom.actionUnitNatIso_restrictScalarsMonoidalLeftAction`
-  and `MonoidHom.actionLeftTensorIso_restrictScalarsMonoidalLeftAction`).
-* The action functors are additive equivalences, and they are `R`-linear for an `R`-algebra `A`
-  when `H` acts by `R`-algebra automorphisms.
-* `MonoidHom.twistElem`: an element of `M` viewed in its twist, with the twisting action of `A`
-  (`MonoidHom.smul_twistElem`) and the unitor and associator computed on such elements. When `H`
-  acts by `R`-algebra automorphisms, `MonoidHom.twistLinearEquiv` identifies `M` with its twists
-  as `R`-modules.
-* A property of modules is stable under the action when it is preserved by each twist. This is
-  the case for the discrete modules of a topological ring (`TauCeti.discreteModules`) when `H`
+* {forward}`MonoidHom.restrictScalarsMonoidalLeftAction` applied to $`a`: the action, with action
+  functors {name}`ModuleCat.restrictScalars` along {name}`RingEquiv.symm` of $`a(h)`. Its unitor and
+  associator are the comparison isomorphisms of restriction of scalars,
+  {name}`ModuleCat.restrictScalarsId'App` and {name}`ModuleCat.restrictScalarsComp'App`, whose
+  underlying linear maps are identities. As natural isomorphisms of action functors they are
+  {name}`ModuleCat.restrictScalarsId'` and {name}`ModuleCat.restrictScalarsComp'`
+  ({forward}`MonoidHom.actionUnitNatIso_restrictScalarsMonoidalLeftAction` and
+  {forward}`MonoidHom.actionLeftTensorIso_restrictScalarsMonoidalLeftAction`).
+* The action functors are additive equivalences, and they are $`R`-linear for an $`R`-algebra $`A`
+  when $`H` acts by $`R`-algebra automorphisms.
+* {forward}`MonoidHom.twistElem`: an element of $`M` viewed in its twist, with the twisting action
+  of $`A` ({forward}`MonoidHom.smul_twistElem`) and the unitor and associator computed on such
+  elements. When $`H` acts by $`R`-algebra automorphisms, {forward}`MonoidHom.twistLinearEquiv`
+  identifies $`M` with its twists as $`R`-modules.
+* A property of modules is stable under the action when it is preserved by each twist. This is the
+  case for the discrete modules of a topological ring ({name}`TauCeti.discreteModules`) when $`H`
   acts by homeomorphisms, and for the smooth modules for a family of left ideals
-  (`TauCeti.smoothModules`) when each twist preserves the family up to cofinality. The action
-  then restricts to these full subcategories (`MonoidHom.discreteModulesMonoidalLeftAction`,
-  `MonoidHom.smoothModulesMonoidalLeftAction`).
-* `RingHom.leftLinearRestrictScalars`: restriction of scalars along a ring homomorphism
+  ({name}`TauCeti.smoothModules`) when each twist preserves the family up to cofinality. The action
+  then restricts to these full subcategories
+  ({forward}`MonoidHom.discreteModulesMonoidalLeftAction`,
+  {forward}`MonoidHom.smoothModulesMonoidalLeftAction`).
+* {forward}`RingHom.leftLinearRestrictScalars`: restriction of scalars along a ring homomorphism
   intertwining two such actions is equivariant for the twisting actions, with identity lineators.
 
-Through `MonoidalLeftAction.pseudofunctor`, the action is a pseudofunctor out of the one-object
-bicategory of `H` whose unit and composition comparisons are those of restriction of scalars.
-For a monoid `G` acting on `A` by ring automorphisms and on a type `X`,
-`TauCeti.actionCategoryTwist X a` is this pseudofunctor composed with the label functor
-`ActionCategory.π` of the action category `G ⋉ X`, so that an arrow labelled `g` acts by
-restricting scalars along `(a g)⁻¹`.
+Through
+{name (full := CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctor)}`MonoidalLeftAction.pseudofunctor`,
+the action is a pseudofunctor out of the one-object bicategory of $`H` whose unit and composition
+comparisons are those of restriction of scalars. For a monoid $`G` acting on $`A` by ring
+automorphisms and on a type $`X`, {forward}`TauCeti.actionCategoryTwist` applied to $`X` and $`a` is
+this pseudofunctor composed with the label functor
+{name (full := CategoryTheory.ActionCategory.π)}`ActionCategory.π` of the action category
+$`G \ltimes X`, so that an arrow labelled $`g` acts by restricting scalars along $`(a g)^{-1}`.
 
 ## Implementation notes
 
-The action is built directly from `ModuleCat.restrictScalars` and its comparison isomorphisms,
-rather than by composing Mathlib's `RingCat.moduleCatRestrictScalarsPseudofunctor` with a functor
-out of `SingleObj H`: along that route the action would live on a `Cat` object and its associator
-would pick up the composition comparisons of the functor `SingleObj H ⥤ RingCatᵒᵖ`, so that it
-would not be `ModuleCat.restrictScalarsComp'App` on the nose. The morphisms of `Discrete H` act
-by identity maps, rather than by `eqToHom`, so that every coherence condition is an equality of
-identity maps.
+The action is built directly from {name}`ModuleCat.restrictScalars` and its comparison isomorphisms,
+rather than by composing Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Pseudofunctor")}`RingCat.moduleCatRestrictScalarsPseudofunctor`
+with a functor out of {name (full := CategoryTheory.SingleObj)}`SingleObj` $`H`: along that route
+the action would live on a {name (full := CategoryTheory.Cat)}`Cat` object and its associator would
+pick up the composition comparisons of the functor from
+{name (full := CategoryTheory.SingleObj)}`SingleObj` $`H` to the opposite category of
+{name (scope := "Mathlib.Algebra.Category.Ring.Basic")}`RingCat`, so that it would not be
+{name}`ModuleCat.restrictScalarsComp'App` on the nose. The morphisms of
+{forward_lean}`CategoryTheory.Discrete H` act by identity maps, rather than by
+{name (full := CategoryTheory.eqToHom)}`eqToHom`, so that every coherence condition is an equality
+of identity maps.
 
 ## References
 
 Twisting categories of modules over completed enveloping algebras by automorphisms is the
 categorical action of loop groups in
 
-* Edward Frenkel, [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
-  §1.3.
+* Edward Frenkel, [Langlands Correspondence for Loop
+  Groups](https://math.berkeley.edu/~frenkel/loop.pdf), §1.3.
 -/
 
 public section
@@ -83,10 +97,11 @@ namespace MonoidHom
 
 variable {H : Type*} [Monoid H] {A : Type u} [Ring A] (a : H →* RingAut A)
 
-/-- The left action of a monoid `H` on `ModuleCat A` by twisting along a homomorphism
-`a : H →* RingAut A`: an element `h` acts by restricting scalars along `(a h)⁻¹`. The associator
-`(g * h) ⊙ₗ M ≅ g ⊙ₗ h ⊙ₗ M` and the unitor `1 ⊙ₗ M ≅ M` are the comparison isomorphisms
-of restriction of scalars, with identity underlying linear maps. -/
+/-- The left action of a monoid {lean}`H` on {lean}`ModuleCat A` by twisting along a homomorphism
+{lean}`a : H →* RingAut A`: an element $`h` acts by restricting scalars along $`(a h)^{-1}`. The
+associator $`(g \cdot h) \odot_l M \cong g \odot_l h \odot_l M` and the unitor
+$`1 \odot_l M \cong M` are the comparison isomorphisms of restriction of scalars, with identity
+underlying linear maps. -/
 -- The body is exposed: the twisted module `h ⊙ₗ M` must be definitionally the restriction of
 -- scalars of `M`, so that the lemmas below can state the comparison isomorphisms and the
 -- underlying maps in terms of `ModuleCat.restrictScalars` and of elements of `M`.
@@ -119,7 +134,7 @@ noncomputable def restrictScalarsMonoidalLeftAction :
   leftUnitor_actionHom _ _ := by ext; rfl
   rightUnitor_actionHom _ _ := by ext; rfl
 
-/-- An element `h` acts on `ModuleCat A` by restricting scalars along `(a h)⁻¹`. -/
+/-- An element {lean}`h` acts on {lean}`ModuleCat A` by restricting scalars along $`(a h)^{-1}`. -/
 lemma restrictScalarsMonoidalLeftAction_actionObj (h : Discrete H) (M : ModuleCat.{v} A) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
     h ⊙ₗ M = (ModuleCat.restrictScalars ((a h.as).symm : A →+* A)).obj M :=
@@ -133,7 +148,7 @@ lemma restrictScalarsMonoidalLeftAction_actionHomRight_hom_apply (h : Discrete H
     (h ⊴ₗ f) x = f x :=
   (rfl)
 
-/-- The action of a morphism of `Discrete H` on a twisted module is the identity map of the
+/-- The action of a morphism of {lean}`Discrete H` on a twisted module is the identity map of the
 underlying abelian group. -/
 @[simp]
 lemma restrictScalarsMonoidalLeftAction_actionHomLeft_hom_apply {c c' : Discrete H} (f : c ⟶ c')
@@ -175,16 +190,16 @@ lemma restrictScalarsMonoidalLeftAction_actionUnitIso_inv_apply (M : ModuleCat.{
   (rfl)
 
 /-- The unit comparison of the twisting action, as a natural isomorphism of action functors, is
-`ModuleCat.restrictScalarsId'`. -/
+{name}`ModuleCat.restrictScalarsId'`. -/
 lemma actionUnitNatIso_restrictScalarsMonoidalLeftAction :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
     actionUnitNatIso (Discrete H) (ModuleCat.{v} A) =
       ModuleCat.restrictScalarsId' ((a 1).symm : A →+* A) (by ext; simp [RingAut.one_eq_refl]) :=
   (rfl)
 
-/-- The product comparison `T_(g * h) ≅ T_h ⋙ T_g` of the twisting action, as a natural
-isomorphism of action functors, is `ModuleCat.restrictScalarsComp'` for the factorization
-`(a (g * h))⁻¹ = (a h)⁻¹ ∘ (a g)⁻¹`. -/
+/-- The product comparison $`T_{g \cdot h} \cong T_h \ggg T_g` of the twisting action, as a natural
+isomorphism of action functors, is {name}`ModuleCat.restrictScalarsComp'` for the factorization
+$`(a(g \cdot h))^{-1} = (a(h))^{-1} \circ (a(g))^{-1}`. -/
 lemma actionLeftTensorIso_restrictScalarsMonoidalLeftAction (g h : H) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
     actionLeftTensorIso (ModuleCat.{v} A) (Discrete.mk g) (Discrete.mk h) =
@@ -209,8 +224,8 @@ instance isEquivalence_actionLeft_restrictScalarsMonoidalLeftAction (c : Discret
   inferInstanceAs (ModuleCat.restrictScalars (a c.as).symm.toRingHom).IsEquivalence
 
 open ModuleCat.Algebra in
-/-- If `A` is an `R`-algebra and `H` acts by `R`-algebra automorphisms, the twisting action
-functors are `R`-linear. -/
+/-- If {lean}`A` is an {lean}`R`-algebra and {lean}`H` acts by {lean}`R`-algebra automorphisms, the
+twisting action functors are {lean}`R`-linear. -/
 lemma linear_actionLeft_restrictScalarsMonoidalLeftAction (R : Type*) [CommSemiring R]
     [Algebra R A] (ha : ∀ h r, a h (algebraMap R A r) = algebraMap R A r) (c : Discrete H) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -221,9 +236,9 @@ lemma linear_actionLeft_restrictScalarsMonoidalLeftAction (R : Type*) [CommSemir
 
 section TwistElem
 
-/-- An element of an `A`-module `X`, viewed in its twist `c ⊙ₗ X`. The twist has the same
-underlying abelian group, so this is the identity; it records the twisted type, so that rewriting
-lemmas about elements of twists stay type-correct. -/
+/-- An element of an {lean}`A`-module {lean}`X`, viewed in its twist $`c \odot_l X`. The twist has
+the same underlying abelian group, so this is the identity; it records the twisted type, so that
+rewriting lemmas about elements of twists stay type-correct. -/
 -- The body is exposed: a twisted element must be definitionally the element itself, so that maps
 -- between twists that are identities of the underlying abelian groups can be computed by `rfl`.
 @[expose]
@@ -244,7 +259,7 @@ lemma exists_twistElem_eq (c : Discrete H) {X : ModuleCat.{v} A}
     ∃ y : X, a.twistElem c y = x :=
   ⟨x, rfl⟩
 
-/-- An element `t` acts on the twist by `c` as `(a c)⁻¹ t` acts on the module. -/
+/-- An element {lean}`t` acts on the twist by {lean}`c` as $`(a c)^{-1} t` acts on the module. -/
 lemma smul_twistElem (c : Discrete H) {X : ModuleCat.{v} A} (t : A) (x : X) :
     t • a.twistElem c x = a.twistElem c ((a c.as).symm t • x) :=
   ModuleCat.restrictScalars.smul_def ((a c.as).symm : A →+* A) t x
@@ -285,8 +300,8 @@ lemma actionUnitIso_inv_twistElem {X : ModuleCat.{v} A} (x : X) :
   (rfl)
 
 open ModuleCat.Algebra in
-/-- If `A` is an `R`-algebra and `H` acts by `R`-algebra automorphisms, an `A`-module and its
-twist are the same `R`-module. -/
+/-- If {lean}`A` is an {lean}`R`-algebra and {lean}`H` acts by {lean}`R`-algebra automorphisms, an
+{lean}`A`-module and its twist are the same {lean}`R`-module. -/
 def twistLinearEquiv (R : Type*) [CommSemiring R] [Algebra R A]
     (ha : ∀ h r, a h (algebraMap R A r) = algebraMap R A r) (c : Discrete H)
     (M : ModuleCat.{v} A) :
@@ -318,7 +333,8 @@ lemma twistLinearEquiv_symm_apply (R : Type*) [CommSemiring R] [Algebra R A]
   (rfl)
 
 open ModuleCat.Algebra in
-/-- If `H` acts by `R`-algebra automorphisms, twisting commutes with the action of `R`. -/
+/-- If {lean}`H` acts by {lean}`R`-algebra automorphisms, twisting commutes with the action of
+{lean}`R`. -/
 lemma twistElem_smul {R : Type*} [CommSemiring R] [Algebra R A]
     (ha : ∀ h r, a h (algebraMap R A r) = algebraMap R A r) (c : Discrete H)
     {M : ModuleCat.{v} A} (r : R) (x : M) :
@@ -327,8 +343,8 @@ lemma twistElem_smul {R : Type*} [CommSemiring R] [Algebra R A]
 
 end TwistElem
 
-/-- A property of `A`-modules is stable under the twisting action if and only if it is preserved
-by restriction of scalars along each `(a h)⁻¹`. -/
+/-- A property of {lean}`A`-modules is stable under the twisting action if and only if it is
+preserved by restriction of scalars along each $`(a h)^{-1}`. -/
 lemma isStableUnderLeftAction_restrictScalarsMonoidalLeftAction_iff {a : H →* RingAut A}
     {P : ObjectProperty (ModuleCat.{v} A)} :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -338,8 +354,9 @@ lemma isStableUnderLeftAction_restrictScalarsMonoidalLeftAction_iff {a : H →* 
   letI := a.restrictScalarsMonoidalLeftAction.{v}
   ⟨fun hP h M hM => hP.prop_actionObj (Discrete.mk h) M hM, fun hP => ⟨fun c M hM => hP c.as M hM⟩⟩
 
-/-- When `H` acts on a topological ring `A` by homeomorphisms, the twisting action preserves the
-discrete modules, so it restricts to the full subcategory of discrete `A`-modules. -/
+/-- When {lean}`H` acts on a topological ring {lean}`A` by homeomorphisms, the twisting action
+preserves the discrete modules, so it restricts to the full subcategory of discrete
+{lean}`A`-modules. -/
 lemma isStableUnderLeftAction_discreteModules [TopologicalSpace A]
     (ha : ∀ h, Continuous (a h).symm) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -347,9 +364,9 @@ lemma isStableUnderLeftAction_discreteModules [TopologicalSpace A]
   isStableUnderLeftAction_restrictScalarsMonoidalLeftAction_iff.2 fun h _ hM =>
     TauCeti.discreteModules_restrictScalars (ha h) hM
 
-/-- When each twist pulls every left ideal of the family `J` back to a superset of some member of
-`J`, the twisting action preserves the modules that are smooth for `J`, so it restricts to the
-full subcategory of smooth modules. -/
+/-- When each twist pulls every left ideal of the family {lean}`J` back to a superset of some member
+of {lean}`J`, the twisting action preserves the modules that are smooth for {lean}`J`, so it
+restricts to the full subcategory of smooth modules. -/
 lemma isStableUnderLeftAction_smoothModules {ι : Type*} (J : ι → Submodule A A)
     (hJ : ∀ h i, ∃ i', J i' ≤ Ideal.comap (a h).symm (J i)) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -357,9 +374,10 @@ lemma isStableUnderLeftAction_smoothModules {ι : Type*} (J : ι → Submodule A
   isStableUnderLeftAction_restrictScalarsMonoidalLeftAction_iff.2 fun h _ hM =>
     TauCeti.smoothModules_restrictScalars _ (hJ h) hM
 
-/-- The twisting action of `H` on the discrete modules of a topological ring `A`, when `H` acts by
-homeomorphisms: the restriction of `MonoidHom.restrictScalarsMonoidalLeftAction a` to the full
-subcategory `TauCeti.discreteModules A`. -/
+/-- The twisting action of {lean}`H` on the discrete modules of a topological ring {lean}`A`, when
+{lean}`H` acts by homeomorphisms: the restriction of
+{lean}`MonoidHom.restrictScalarsMonoidalLeftAction a` to the full subcategory
+{lean}`TauCeti.discreteModules A`. -/
 -- Exposed so that the action is definitionally the restriction of the twisting action on all
 -- modules, as needed to compare it with twisting actions on other full subcategories.
 @[expose, instance_reducible]
@@ -370,7 +388,7 @@ noncomputable def discreteModulesMonoidalLeftAction [TopologicalSpace A]
   letI := a.isStableUnderLeftAction_discreteModules.{v} ha
   inferInstance
 
-/-- An element `h` twists a discrete module by restricting its scalars along `(a h)⁻¹`. -/
+/-- An element {lean}`h` twists a discrete module by restricting its scalars along $`(a h)^{-1}`. -/
 lemma discreteModulesMonoidalLeftAction_actionObj_obj [TopologicalSpace A]
     (ha : ∀ h, Continuous (a h).symm) (h : Discrete H)
     (M : (TauCeti.discreteModules.{v} A).FullSubcategory) :
@@ -378,8 +396,8 @@ lemma discreteModulesMonoidalLeftAction_actionObj_obj [TopologicalSpace A]
     (h ⊙ₗ M).obj = (ModuleCat.restrictScalars ((a h.as).symm : A →+* A)).obj M.obj :=
   (rfl)
 
-/-- An element `h` twists a morphism of discrete modules by restricting its scalars along
-`(a h)⁻¹`. -/
+/-- An element {lean}`h` twists a morphism of discrete modules by restricting its scalars along
+$`(a h)^{-1}`. -/
 lemma discreteModulesMonoidalLeftAction_actionHomRight_hom [TopologicalSpace A]
     (ha : ∀ h, Continuous (a h).symm) (h : Discrete H)
     {M N : (TauCeti.discreteModules.{v} A).FullSubcategory} (f : M ⟶ N) :
@@ -387,9 +405,10 @@ lemma discreteModulesMonoidalLeftAction_actionHomRight_hom [TopologicalSpace A]
     (h ⊴ₗ f).hom = (ModuleCat.restrictScalars ((a h.as).symm : A →+* A)).map f.hom :=
   (rfl)
 
-/-- The twisting action of `H` on the modules that are smooth for a family `J` of left ideals,
-when each twist preserves the family up to cofinality: the restriction of
-`MonoidHom.restrictScalarsMonoidalLeftAction a` to the full subcategory `TauCeti.smoothModules J`.
+/-- The twisting action of {lean}`H` on the modules that are smooth for a family {lean}`J` of left
+ideals, when each twist preserves the family up to cofinality: the restriction of
+{lean}`MonoidHom.restrictScalarsMonoidalLeftAction a` to the full subcategory
+{lean}`TauCeti.smoothModules J`.
 -/
 -- Exposed so that the action is definitionally the restriction of the twisting action on all
 -- modules, as needed to compare it with twisting actions on other full subcategories.
@@ -401,7 +420,7 @@ noncomputable def smoothModulesMonoidalLeftAction {ι : Type*} (J : ι → Submo
   letI := a.isStableUnderLeftAction_smoothModules.{v} J hJ
   inferInstance
 
-/-- An element `h` twists a smooth module by restricting its scalars along `(a h)⁻¹`. -/
+/-- An element {lean}`h` twists a smooth module by restricting its scalars along $`(a h)^{-1}`. -/
 lemma smoothModulesMonoidalLeftAction_actionObj_obj {ι : Type*} (J : ι → Submodule A A)
     (hJ : ∀ h i, ∃ i', J i' ≤ Ideal.comap (a h).symm (J i)) (h : Discrete H)
     (M : (TauCeti.smoothModules.{v} J).FullSubcategory) :
@@ -409,8 +428,8 @@ lemma smoothModulesMonoidalLeftAction_actionObj_obj {ι : Type*} (J : ι → Sub
     (h ⊙ₗ M).obj = (ModuleCat.restrictScalars ((a h.as).symm : A →+* A)).obj M.obj :=
   (rfl)
 
-/-- An element `h` twists a morphism of smooth modules by restricting its scalars along
-`(a h)⁻¹`. -/
+/-- An element {lean}`h` twists a morphism of smooth modules by restricting its scalars along
+$`(a h)^{-1}`. -/
 lemma smoothModulesMonoidalLeftAction_actionHomRight_hom {ι : Type*} (J : ι → Submodule A A)
     (hJ : ∀ h i, ∃ i', J i' ≤ Ideal.comap (a h).symm (J i)) (h : Discrete H)
     {M N : (TauCeti.smoothModules.{v} J).FullSubcategory} (f : M ⟶ N) :
@@ -428,11 +447,11 @@ variable {H : Type*} [Monoid H] {A : Type u} [Ring A] {B : Type*} [Ring B] (f : 
   {a : H →* RingAut A} {b : H →* RingAut B} (hf : ∀ h x, f (a h x) = b h (f x))
 
 include hf in
-/-- If a ring homomorphism `f : A →+* B` intertwines actions `a` and `b` of `H` by ring
-automorphisms, then restriction of scalars along `f` is equivariant for the twisting actions.
-Twisting the restriction of a `B`-module by `h` and restricting its twist are both restriction
-of scalars along `f ∘ (a h)⁻¹ = (b h)⁻¹ ∘ f`, and the lineators are the identity maps of the
-underlying abelian group. -/
+/-- If a ring homomorphism {lean}`f : A →+* B` intertwines actions {lean}`a` and {lean}`b` of
+{lean}`H` by ring automorphisms, then restriction of scalars along {lean}`f` is equivariant for the
+twisting actions. Twisting the restriction of a {lean}`B`-module by $`h` and restricting its twist
+are both restriction of scalars along $`f \circ (a h)^{-1} = (b h)^{-1} \circ f`, and the lineators
+are the identity maps of the underlying abelian group. -/
 @[instance_reducible]
 noncomputable def leftLinearRestrictScalars :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -471,7 +490,7 @@ noncomputable def leftLinearRestrictScalars :
     μₗ_comp_δₗ _ _ := by ext; rfl
     δₗ_comp_μₗ _ _ := by ext; rfl }
 
-/-- The lax lineators of `RingHom.leftLinearRestrictScalars` are identity maps. -/
+/-- The lax lineators of {name}`RingHom.leftLinearRestrictScalars` are identity maps. -/
 @[simp]
 lemma leftLinearRestrictScalars_μₗ_apply (c : Discrete H) (M : ModuleCat.{v} B) (x : M) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -480,7 +499,7 @@ lemma leftLinearRestrictScalars_μₗ_apply (c : Discrete H) (M : ModuleCat.{v} 
     μₗ (ModuleCat.restrictScalars.{v} f) c M x = x :=
   (rfl)
 
-/-- The oplax lineators of `RingHom.leftLinearRestrictScalars` are identity maps. -/
+/-- The oplax lineators of {name}`RingHom.leftLinearRestrictScalars` are identity maps. -/
 @[simp]
 lemma leftLinearRestrictScalars_δₗ_apply (c : Discrete H) (M : ModuleCat.{v} B) (x : M) :
     letI := a.restrictScalarsMonoidalLeftAction.{v}
@@ -498,11 +517,11 @@ open Bicategory
 variable {G : Type*} [Monoid G] (X : Type*) [MulAction G X] {A : Type u} [Ring A]
   (a : G →* RingAut A)
 
-/-- The twisting action of `G` on `ModuleCat A`, as a pseudofunctor out of the action category
-`G ⋉ X` (an action groupoid when `G` is a group): an arrow labelled `g` acts by restricting
-scalars along `(a g)⁻¹`. It is the classifying pseudofunctor of
-`MonoidHom.restrictScalarsMonoidalLeftAction` composed with the label functor
-`ActionCategory.π G X`. -/
+/-- The twisting action of {lean}`G` on {lean}`ModuleCat A`, as a pseudofunctor out of the action
+category $`G \ltimes X` (an action groupoid when {lean}`G` is a group): an arrow labelled $`g` acts
+by restricting scalars along $`(a g)^{-1}`. It is the classifying pseudofunctor of
+{name}`MonoidHom.restrictScalarsMonoidalLeftAction` composed with the label functor
+{lean}`ActionCategory.π G X`. -/
 -- The body is exposed: the transport functors must be definitionally restrictions of scalars, so
 -- that full subcategories of this family can be stated and computed in terms of
 -- `ModuleCat.restrictScalars`.
@@ -520,15 +539,16 @@ lemma actionCategoryTwist_obj (x : LocallyDiscrete (ActionCategory G X)) :
     (actionCategoryTwist.{v} X a).obj x = Cat.of (ModuleCat.{v} A) :=
   rfl
 
-/-- The transport functor of `actionCategoryTwist X a` along an arrow labelled `g` is restriction
-of scalars along `(a g)⁻¹`. -/
+/-- The transport functor of {lean}`actionCategoryTwist X a` along an arrow labelled $`g` is
+restriction of scalars along $`(a g)^{-1}`. -/
 lemma actionCategoryTwist_map_toFunctor {x y : LocallyDiscrete (ActionCategory G X)}
     (f : x ⟶ y) :
     ((actionCategoryTwist.{v} X a).map f).toFunctor =
       ModuleCat.restrictScalars ((a f.as.hom).symm : A →+* A) :=
   rfl
 
-/-- The unit comparison of `actionCategoryTwist X a` is `ModuleCat.restrictScalarsId'App`. -/
+/-- The unit comparison of {lean}`actionCategoryTwist X a` is
+{name}`ModuleCat.restrictScalarsId'App`. -/
 lemma actionCategoryTwist_mapId_app (x : LocallyDiscrete (ActionCategory G X))
     (M : ModuleCat.{v} A) :
     (Cat.Hom.toNatIso ((actionCategoryTwist.{v} X a).mapId x)).app M =
@@ -536,9 +556,11 @@ lemma actionCategoryTwist_mapId_app (x : LocallyDiscrete (ActionCategory G X))
         (by ext; simp [RingAut.one_eq_refl]) M :=
   Iso.ext rfl
 
-/-- The composition comparison of `actionCategoryTwist X a` at `f ≫ g`, an arrow labelled by the
-product `g.hom * f.hom`, is `ModuleCat.restrictScalarsComp'App` for the factorization
-`(a (g.hom * f.hom))⁻¹ = (a f.hom)⁻¹ ∘ (a g.hom)⁻¹`. -/
+/-- The composition comparison of {lean}`actionCategoryTwist X a` at $`f \gg g`, an arrow labelled
+by the product {lean}`g.as.hom * f.as.hom`, is {name}`ModuleCat.restrictScalarsComp'App` for the
+factorization
+$`(a(\operatorname{hom}(g) \cdot \operatorname{hom}(f)))^{-1} = (a(\operatorname{hom}(f)))^{-1} \circ (a(\operatorname{hom}(g)))^{-1}`.
+-/
 lemma actionCategoryTwist_mapComp_app {x y z : LocallyDiscrete (ActionCategory G X)}
     (f : x ⟶ y) (g : y ⟶ z) (M : ModuleCat.{v} A) :
     (Cat.Hom.toNatIso ((actionCategoryTwist.{v} X a).mapComp f g)).app M =
