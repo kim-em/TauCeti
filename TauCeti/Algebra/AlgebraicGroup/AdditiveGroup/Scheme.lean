@@ -12,67 +12,76 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Reduced
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive group scheme
 
-For a commutative ring `R`, the one-dimensional additive group is represented by the symmetric
+For a commutative ring $`R`, the one-dimensional additive group is represented by the symmetric
 Hopf algebra
 
-`R[x] = SymmetricAlgebra R R`, with `x = SymmetricAlgebra.ι R R 1`.
+$`R[x]` = {forward_lean}`SymmetricAlgebra R R`, with {forward_lean}`x = SymmetricAlgebra.ι R R 1`.
 
-The generator is primitive, its counit is zero, and its antipode is `-x`. Applying relative
-spectrum packages this Hopf algebra as a group object over `Spec R`. This file exposes the
-underlying spectrum, structural morphism, multiplication source, and the three group operations
-through Tau Ceti's generic Hopf-spectrum projection interface. Downstream that interface does not
-apply to the group scheme directly, because the group scheme is a `def` whose body is not exposed
-outside this module; it applies only after rewriting with `TauCeti.AdditiveGroup.groupScheme_def`.
+The generator is primitive, its counit is zero, and its antipode is $`-x`. Applying relative
+spectrum packages this Hopf algebra as a group object over $`\operatorname{Spec} R`. This file
+exposes the underlying spectrum, structural morphism, multiplication source, and the three group
+operations through Tau Ceti's generic Hopf-spectrum projection interface. Downstream that interface
+does not apply to the group scheme directly, because the group scheme is a definition whose body is
+not exposed outside this module; it applies only after rewriting with
+{forward}`TauCeti.AdditiveGroup.groupScheme_def`.
 
-The singleton basis of `R` identifies the coordinate algebra with a polynomial algebra on the
-same-universe singleton `ULift (Fin 1)`; over a reduced ring the coordinate algebra is reduced by
-the general instance `TauCeti.SymmetricAlgebra.instIsReduced`. Contravariant spectrum and
+The singleton basis of $`R` identifies the coordinate algebra with a polynomial algebra on the
+same-universe singleton {lean}`ULift (Fin 1)`; over a reduced ring the coordinate algebra is reduced
+by the general instance {name}`TauCeti.SymmetricAlgebra.instIsReduced`. Contravariant spectrum and
 Mathlib's affine-space spectrum isomorphism then identify the underlying scheme with affine
-one-space over `Spec R`. The identification is packaged in `Over (Spec R)`, so compatibility with
-the structural morphism is part of the isomorphism. This uses only the algebra equivalence: the
-standard bialgebra instance on `MvPolynomial` has group-like variables and is not the additive
-Hopf structure.
+one-space over $`\operatorname{Spec} R`. The identification is packaged in
+{name (full := CategoryTheory.Over)}`Over` of $`\operatorname{Spec} R`, so compatibility with the
+structural morphism is part of the isomorphism. This uses only the algebra equivalence: the standard
+bialgebra instance on {name}`MvPolynomial` has group-like variables and is not the additive Hopf
+structure.
 
-For a same-universe commutative `R`-algebra `A`, Mathlib's spectrum-points equivalence followed by
-`AdditiveGroup.gaPointsMulEquiv` identifies scheme-valued points with `(A, +)`. The resulting
-identification is natural in `A`. The construction includes the zero ring and zero value algebra.
-The same-universe restriction comes from the current `hopfSpec`, `Spec.mapMulEquiv`, and
-affine-space APIs.
+For a same-universe commutative $`R`-algebra $`A`, Mathlib's spectrum-points equivalence followed by
+{name (full := TauCeti.AdditiveGroup.gaPointsMulEquiv)}`AdditiveGroup.gaPointsMulEquiv` identifies
+scheme-valued points with $`(A, +)`. The resulting identification is natural in $`A`. The
+construction includes the zero ring and zero value algebra. The same-universe restriction comes from
+the current {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`,
+{name (full := AlgebraicGeometry.Spec.mapMulEquiv)}`Spec.mapMulEquiv`, and affine-space APIs.
 
 ## Main declarations
 
-* `TauCeti.AdditiveGroup.coordinateHopfAlgebra`: the symmetric Hopf algebra representing `G_a`.
-* `TauCeti.AdditiveGroup.coordinateAlgEquiv`: its rank-one polynomial presentation.
-* `TauCeti.AdditiveGroup.groupScheme`: the additive group scheme over `Spec R`.
-* `TauCeti.AdditiveGroup.groupSchemeAffineSpaceIso`: its canonical identification with affine
-  one-space over the base.
-* `TauCeti.AdditiveGroup.isAffine_groupScheme` and
-  `TauCeti.AdditiveGroup.locallyOfFinitePresentation_groupScheme`: affineness and local finite
-  presentation. Local finite type follows by instance search.
-* `TauCeti.AdditiveGroup.groupSchemePointMulEquiv`: the canonical passage between algebra points
-  and scheme-valued points.
-* `TauCeti.AdditiveGroup.schemePointsMulEquiv`: scheme-valued points are the additive group of
-  the value algebra.
-* `TauCeti.AdditiveGroup.gaSchemePointParamMul`: the scheme-valued point whose parameter is the
-  product of two parameters in the value algebra.
-* `TauCeti.AdditiveGroup.schemePointsMulEquiv_mapValue`: covariance in the value algebra.
+* {forward}`TauCeti.AdditiveGroup.coordinateHopfAlgebra`: the symmetric Hopf algebra representing
+  $`G_a`.
+* {forward}`TauCeti.AdditiveGroup.coordinateAlgEquiv`: its rank-one polynomial presentation.
+* {forward}`TauCeti.AdditiveGroup.groupScheme`: the additive group scheme over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AdditiveGroup.groupSchemeAffineSpaceIso`: its canonical identification with
+  affine one-space over the base.
+* {forward}`TauCeti.AdditiveGroup.isAffine_groupScheme` and
+  {forward}`TauCeti.AdditiveGroup.locallyOfFinitePresentation_groupScheme`: affineness and local
+  finite presentation. Local finite type follows by instance search.
+* {forward}`TauCeti.AdditiveGroup.groupSchemePointMulEquiv`: the canonical passage between algebra
+  points and scheme-valued points.
+* {forward}`TauCeti.AdditiveGroup.schemePointsMulEquiv`: scheme-valued points are the additive group
+  of the value algebra.
+* {forward}`TauCeti.AdditiveGroup.gaSchemePointParamMul`: the scheme-valued point whose parameter is
+  the product of two parameters in the value algebra.
+* {forward}`TauCeti.AdditiveGroup.schemePointsMulEquiv_mapValue`: covariance in the value algebra.
 
 ## References
 
 The Hopf structure and algebra-valued point calculation are
-`TauCeti.Algebra.HopfAlgebra.SymmetricAlgebra.Basic` and
-`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic`. The operation formulas specialize
-`TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec`. The affine coordinate presentation follows
-the spectrum-transport pattern in `TauCetiProject/TauCeti`, revision
-`90f7e09cf472553c4d268db39fcae6b84bd91e04`,
-`TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Scheme.lean` (Apache 2.0), specialized to Mathlib's
-rank-one symmetric-algebra and affine-space equivalences. The scheme-valued-points interface follows
-the Lean Zulip discussion
-[#Is there code for X? > Algebraic groups](https://leanprover.zulipchat.com/#narrow/channel/217875-Is%20there%20code%20for%20X%3F/topic/Algebraic%20groups).
+{module}`TauCeti.Algebra.HopfAlgebra.SymmetricAlgebra.Basic` and
+{module}`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic`. The operation formulas specialize
+{module}`TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec`. The affine coordinate presentation
+follows the spectrum-transport pattern in
+[TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti), revision
+90f7e09cf472553c4d268db39fcae6b84bd91e04,
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme` (Apache 2.0), specialized to
+Mathlib's rank-one symmetric-algebra and affine-space equivalences. The scheme-valued-points
+interface follows the Lean Zulip discussion [#Is there code for X? > Algebraic
+groups](https://leanprover.zulipchat.com/#narrow/channel/217875-Is%20there%20code%20for%20X%3F/topic/Algebraic%20groups).
 -/
 
 public section
@@ -103,7 +112,7 @@ noncomputable def coordinateAlgEquiv :
     SymmetricAlgebra R R ≃ₐ[R] MvPolynomial (CoordinateIndex.{u}) R :=
   SymmetricAlgebra.equivMvPolynomial (coordinateBasis R)
 
-/-- The polynomial presentation sends the additive coordinate `ι(1)` to the unique variable. -/
+/-- The polynomial presentation sends the additive coordinate $`\iota(1)` to the unique variable. -/
 @[simp]
 lemma coordinateAlgEquiv_ι_one :
     coordinateAlgEquiv R (SymmetricAlgebra.ι R R 1) =
@@ -117,14 +126,15 @@ end CoordinateAlgebra
 variable (R : Type u) [CommRing R]
 
 /-- The commutative Hopf algebra representing the one-dimensional additive group. Its carrier is
-`SymmetricAlgebra R R`, with primitive generator `SymmetricAlgebra.ι R R 1`. -/
+{lean}`SymmetricAlgebra R R`, with primitive generator {lean}`SymmetricAlgebra.ι R R 1`. -/
 noncomputable abbrev coordinateHopfAlgebra : CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.of R (SymmetricAlgebra R R)
 
 /-- The additive group scheme obtained by applying relative spectrum to the symmetric Hopf
 algebra on one generator.
 
-The same-universe restriction is imposed by Mathlib's current `hopfSpec` construction. -/
+The same-universe restriction is imposed by Mathlib's current
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction. -/
 noncomputable def groupScheme : Grp (Over (Spec (CommRingCat.of R))) :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
     (Opposite.op (coordinateHopfAlgebra R))
@@ -153,7 +163,7 @@ lemma groupScheme_X_left :
   exact hopfSpec_obj_X_left R (coordinateHopfAlgebra R)
 
 /-- The structural morphism of the additive group scheme is induced by the symmetric algebra's
-`R`-algebra structure map. -/
+{lean}`R`-algebra structure map. -/
 lemma groupScheme_X_hom :
     (groupScheme R).X.hom =
       eqToHom (groupScheme_X_left R) ≫
@@ -182,10 +192,12 @@ private lemma groupSchemeAffineSpaceIsoLeft_over :
   ext r
   exact (coordinateAlgEquiv R).symm.commutes r
 
-/-- The additive group scheme's underlying scheme is canonically affine one-space over `Spec R`.
+/-- The additive group scheme's underlying scheme is canonically affine one-space over
+$`\operatorname{Spec} R`.
 
-This is an isomorphism in `Over (Spec R)`, not an isomorphism of Hopf algebras or group objects.
-The polynomial presentation is used only as an algebra presentation. -/
+This is an isomorphism in {name (full := CategoryTheory.Over)}`Over` of $`\operatorname{Spec} R`,
+not an isomorphism of Hopf algebras or group objects. The polynomial presentation is used only as an
+algebra presentation. -/
 noncomputable def groupSchemeAffineSpaceIso :
     (groupScheme R).X ≅
       (𝔸(CoordinateIndex.{u}; Spec (CommRingCat.of R))).asOver
@@ -223,9 +235,9 @@ variable {R} (A : Type u) [CommRing A] [Algebra R A]
 /-- Mathlib's spectrum-points equivalence, with its target presented as the underlying object of
 the additive group scheme. It sends an algebra point to its contravariant spectrum morphism.
 
-The retyping is what makes the equivalence usable: `groupScheme` is not exposed outside this
-module, so `AlgebraicGeometry.Spec.mapMulEquiv` cannot be applied to a point of `(groupScheme R).X`
-downstream. -/
+The retyping is what makes the equivalence usable: {name}`groupScheme` is not exposed outside this
+module, so {name}`AlgebraicGeometry.Spec.mapMulEquiv` cannot be applied to a point of
+{lean}`(groupScheme R).X` downstream. -/
 noncomputable def groupSchemePointMulEquiv :
     WithConv (SymmetricAlgebra R R →ₐ[R] A) ≃*
       ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -249,18 +261,18 @@ lemma groupSchemePointMulEquiv_apply_left
 /-- The group of scheme-valued points of the additive group scheme is the additive group of the
 value algebra.
 
-The source consists of morphisms over `Spec R` from `Spec A` to the underlying object of
-`groupScheme R`. It is written multiplicatively to match the group law on a hom-set into a group
-object. -/
+The source consists of morphisms over $`\operatorname{Spec} R` from $`\operatorname{Spec} A` to the
+underlying object of {lean}`groupScheme R`. It is written multiplicatively to match the group law on
+a hom-set into a group object. -/
 noncomputable def schemePointsMulEquiv :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R).X) ≃* Multiplicative A :=
   (groupSchemePointMulEquiv A).symm.trans
     (gaPointsMulEquiv (R := R) (A := A))
 
-/-- The scheme-valued point whose additive parameter is the product of the parameters of `p` and
-`q` in the value algebra. This is not the group operation on scheme-valued points, which adds
-parameters. -/
+/-- The scheme-valued point whose additive parameter is the product of the parameters of {lean}`p`
+and {lean}`q` in the value algebra. This is not the group operation on scheme-valued points, which
+adds parameters. -/
 noncomputable def gaSchemePointParamMul
     (p q : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R).X) :
@@ -278,8 +290,8 @@ theorem gaSchemePointParamMul_groupSchemePointMulEquiv
       groupSchemePointMulEquiv A (gaPointParamMul F G) := by
   simp [gaSchemePointParamMul]
 
-/-- Under the scheme-points equivalence, `gaSchemePointParamMul p q` has parameter equal to the
-product of the parameters of `p` and `q` in the value algebra. -/
+/-- Under the scheme-points equivalence, {lean}`gaSchemePointParamMul A p q` has parameter equal to
+the product of the parameters of {lean}`p` and {lean}`q` in the value algebra. -/
 @[simp]
 theorem schemePointsMulEquiv_gaSchemePointParamMul
     (p q : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -291,7 +303,7 @@ theorem schemePointsMulEquiv_gaSchemePointParamMul
   simp only [gaSchemePointParamMul, schemePointsMulEquiv, MulEquiv.trans_apply,
     MulEquiv.symm_apply_apply, gaPointsMulEquiv_gaPointParamMul]
 
-/-- A scheme-valued point corresponds to the value at the additive coordinate `ι(1)` of its
+/-- A scheme-valued point corresponds to the value at the additive coordinate $`\iota(1)` of its
 canonical algebra point. -/
 lemma toAdd_schemePointsMulEquiv
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -302,9 +314,9 @@ lemma toAdd_schemePointsMulEquiv
   simp only [schemePointsMulEquiv, MulEquiv.trans_apply]
   exact toAdd_gaPointsMulEquiv _
 
-/-- Evaluating the scheme-points equivalence on a point presented by `groupSchemePointMulEquiv`
-gives the value of the algebra-points equivalence `gaPointsMulEquiv` at the underlying algebra
-point. -/
+/-- Evaluating the scheme-points equivalence on a point presented by
+{name}`groupSchemePointMulEquiv` gives the value of the algebra-points equivalence
+{name}`gaPointsMulEquiv` at the underlying algebra point. -/
 @[simp]
 theorem schemePointsMulEquiv_groupSchemePointMulEquiv
     (q : WithConv (coordinateHopfAlgebra R →ₐ[R] A)) :
@@ -333,8 +345,8 @@ lemma schemePointsMulEquiv_symm_apply (a : Multiplicative A) :
 variable {B : Type u} [CommRing B] [Algebra R B]
 
 /-- The scheme-valued point identification is covariantly natural in the value algebra. An
-`R`-algebra map `A → B` becomes precomposition by the reversed spectrum map, and sends the
-corresponding additive value `a` to its image in `B`. -/
+{lean}`R`-algebra map $`A \to B` becomes precomposition by the reversed spectrum map, and sends the
+corresponding additive value $`a` to its image in {lean}`B`. -/
 theorem schemePointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R).X) :

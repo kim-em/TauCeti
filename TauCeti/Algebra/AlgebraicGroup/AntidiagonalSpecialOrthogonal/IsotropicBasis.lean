@@ -13,34 +13,39 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis
 import TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Symmetric
 import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antidiagonal bases extending a basis of a maximal isotropic subspace
 
-Let `B` be a nondegenerate symmetric bilinear form on a vector space `V` of dimension `l` over a
-field in which `2` is invertible and every element is a square (for instance an algebraically closed
-field of characteristic not two). Every basis `e` of a totally isotropic subspace of dimension
-`l / 2` extends to a basis `b` of `V` whose Gram matrix is the antidiagonal matrix `J_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`), with `e` in the first `l / 2` positions, in
-its given order. So an ordered basis adapted to a flag in the isotropic subspace gives coordinates
-in which `B` is the form of `SO_l^J` and the flag is the standard one. This is the orthogonal
-counterpart of `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`.
+Let $`B` be a nondegenerate symmetric bilinear form on a vector space $`V` of dimension $`l` over a
+field in which $`2` is invertible and every element is a square (for instance an algebraically
+closed field of characteristic not two). Every basis $`e` of a totally isotropic subspace of
+dimension $`l / 2` extends to a basis $`b` of $`V` whose Gram matrix is the antidiagonal matrix
+$`J_l` ({name}`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`), with $`e` in the first $`l / 2`
+positions, in its given order. So an ordered basis adapted to a flag in the isotropic subspace gives
+coordinates in which $`B` is the form of $`\operatorname{SO}_l^J` and the flag is the standard one.
+This is the orthogonal counterpart of
+{name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`.
 
-The dual partners `f'` of `e` are chosen isotropic
-(`LinearMap.BilinForm.IsSymm.exists_dual_isotropic_family`) and placed in the mirror positions
-`l - 1 - i`. For odd `l` the middle vector is an anisotropic vector orthogonal to `e` and `f'`
-(`LinearMap.BilinForm.IsSymm.exists_orthogonal_apply_self_ne_zero`), rescaled by a square root to
-have square length `1`.
+The dual partners $`f'` of $`e` are chosen isotropic
+({name}`LinearMap.BilinForm.IsSymm.exists_dual_isotropic_family`) and placed in the mirror positions
+$`l - 1 - i`. For odd $`l` the middle vector is an anisotropic vector orthogonal to $`e` and $`f'`
+({name}`LinearMap.BilinForm.IsSymm.exists_orthogonal_apply_self_ne_zero`), rescaled by a square root
+to have square length $`1`.
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.exists_basis_toMatrix_eq_formMatrix_castLE_eq`: the
-  extension.
-* `TauCeti.AntidiagonalSpecialOrthogonal.nondegenerate_toBilin'_formMatrix` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.toBilin'_formMatrix_mulVec`: the form `x ↦ y ↦ xᵀ J_l y`
-  on `k^l` is nondegenerate, and matrices of `O_l^J` act on it by isometries.
-* `TauCeti.AntidiagonalSpecialOrthogonal.toMatrix_mem_constantForm_pointsSubgroup`: the
-  change-of-basis matrix of a basis of `k^l` with Gram matrix `J_l` lies in `O_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.exists_basis_toMatrix_eq_formMatrix_castLE_eq`:
+  the extension.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.nondegenerate_toBilin'_formMatrix` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.toBilin'_formMatrix_mulVec`: the form
+  $`x \mapsto y \mapsto x^T J_l y` on $`k^l` is nondegenerate, and matrices of $`O_l^J` act on it by
+  isometries.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.toMatrix_mem_constantForm_pointsSubgroup`: the
+  change-of-basis matrix of a basis of $`k^l` with Gram matrix $`J_l` lies in $`O_l^J`.
 -/
 
 public section
@@ -53,10 +58,10 @@ open LinearMap.BilinForm Module Submodule
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {B : BilinForm K V}
 
-/-- **Antidiagonal bases.** For a nondegenerate symmetric form on a space of dimension `l`, over a
-field in which `2` is invertible and every element is a square, every basis `e` of a totally
-isotropic subspace of dimension `l / 2` extends to a basis whose Gram matrix is `J_l`, with `e` in
-the first `l / 2` positions. -/
+/-- *Antidiagonal bases.* For a nondegenerate symmetric form on a space of dimension {lean}`l`, over
+a field in which $`2` is invertible and every element is a square, every basis {lean}`e` of a
+totally isotropic subspace of dimension $`l / 2` extends to a basis whose Gram matrix is $`J_l`,
+with {lean}`e` in the first $`l / 2` positions. -/
 theorem exists_basis_toMatrix_eq_formMatrix_castLE_eq [Invertible (2 : K)]
     (hsq : ∀ a : K, IsSquare a) (hB : B.IsSymm) (hnd : B.Nondegenerate) {l : ℕ}
     (hl : finrank K V = l)
@@ -113,7 +118,7 @@ theorem exists_basis_toMatrix_eq_formMatrix_castLE_eq [Invertible (2 : K)]
   · rw [hb]
     simp [d]
 
-/-! ### The form `x ↦ y ↦ xᵀ J_l y` on `k^l` -/
+/-! ### The form $`x \mapsto y \mapsto x^T J_l y` on $`k^l` -/
 
 section StandardForm
 
@@ -121,13 +126,13 @@ open scoped Matrix
 
 variable {k : Type*} [Field k] {l : ℕ}
 
-/-- The form `x ↦ y ↦ xᵀ J_l y` is nondegenerate. -/
+/-- The form $`x \mapsto y \mapsto x^T J_l y` is nondegenerate. -/
 theorem nondegenerate_toBilin'_formMatrix :
     (Matrix.toBilin' (formMatrix k l)).Nondegenerate :=
   (Matrix.Nondegenerate.of_det_ne_zero isUnit_det_formMatrix.ne_zero).toBilin'
 
-/-- A matrix with `g J_l gᵀ = J_l` also satisfies `gᵀ J_l g = J_l`, so it is an isometry of the
-form `x ↦ y ↦ xᵀ J_l y` acting on column vectors. -/
+/-- A matrix with $`g J_l g^T = J_l` also satisfies $`g^T J_l g = J_l`, so it is an isometry of the
+form $`x \mapsto y \mapsto x^T J_l y` acting on column vectors. -/
 theorem toBilin'_formMatrix_mulVec {T : Type*} [CommRing T] {g : Matrix (Fin l) (Fin l) T}
     (hg : g * formMatrix T l * gᵀ = formMatrix T l) (x y : Fin l → T) :
     Matrix.toBilin' (formMatrix T l) (g *ᵥ x) (g *ᵥ y) =
@@ -136,8 +141,8 @@ theorem toBilin'_formMatrix_mulVec {T : Type*} [CommRing T] {g : Matrix (Fin l) 
   conv_rhs => rw [← hg, ← Matrix.toBilin'_comp]
   simp
 
-/-- The matrix whose columns form a basis of `k^l` in which the form `x ↦ y ↦ xᵀ J_l y` has Gram
-matrix `J_l` lies in `O_l^J`. -/
+/-- The matrix whose columns form a basis of $`k^l` in which the form
+$`x \mapsto y \mapsto x^T J_l y` has Gram matrix $`J_l` lies in $`O_l^J`. -/
 theorem toMatrix_mem_constantForm_pointsSubgroup (b : Basis (Fin l) k (Fin l → k))
     (hb : toMatrix b (Matrix.toBilin' (formMatrix k l)) = formMatrix k l)
     [Invertible ((Pi.basisFun k (Fin l)).toMatrix b)] :

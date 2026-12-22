@@ -11,50 +11,59 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 import TauCeti.Algebra.Coalgebra.Convolution
 import TauCeti.Algebra.Polynomial.Degree.Comp
 import TauCeti.Algebra.Polynomial.Eval.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions of reduced affine groups on the additive group by automorphisms are through characters
 
-Let `H` be a commutative Hopf algebra over `R`, so that `A ↦ (H →ₐ[R] A)` is the functor of
-points of the affine group `Spec H`. An action of `Spec H` on the affine line `𝔸¹` fixing the
-origin is a family of actions of the groups of points `H →ₐ[R] A` on the commutative
-`R`-semialgebras `A`, natural in `A` and fixing `0`. Every action of `Spec H` on the additive group
-`𝔾ₐ` by group automorphisms gives one, since `𝔾ₐ(A) = A`
-(`TauCeti.AdditiveGroup.gaPointsMulEquiv`).
+Let $`H` be a commutative Hopf algebra over $`R`, so that
+$`A \mapsto \operatorname{Hom}_{R\text{-alg}}(H, A)` is the functor of points of the affine group
+$`\operatorname{Spec} H`. An action of $`\operatorname{Spec} H` on the affine line $`\mathbb{A}^1`
+fixing the origin is a family of actions of the groups of points
+$`\operatorname{Hom}_{R\text{-alg}}(H, A)` on the commutative $`R`-semialgebras $`A`, natural in
+$`A` and fixing $`0`. Every action of $`\operatorname{Spec} H` on the additive group $`\mathbb{G}_a`
+by group automorphisms gives one, since $`\mathbb{G}_a(A) = A`
+({name}`TauCeti.AdditiveGroup.gaPointsMulEquiv`).
 
-When `H` is reduced, every such action is linear and given by a unique character of `Spec H`:
-there is a unique group-like element `χ` of `H` with `g • a = g(χ) * a` for every `A`, every
-point `g : H →ₐ[R] A` and every `a ∈ A`. Conversely every group-like element defines such an
-action, the points action on the one-dimensional comodule `TauCeti.Comodule.groupLike`
-(`TauCeti.Comodule.endOfPoint_groupLike`). Thus a torus, or any smooth affine group over a field,
-acting on `𝔾ₐ` by group automorphisms acts through a character; this is how a torus acts by
-conjugation on a one-dimensional vector subgroup, such as a root group.
+When $`H` is reduced, every such action is linear and given by a unique character of
+$`\operatorname{Spec} H`: there is a unique group-like element $`\chi` of $`H` with
+$`g \cdot a = g(\chi) \cdot a` for every $`A`, every point
+$`g \in \operatorname{Hom}_{R\text{-alg}}(H, A)` and every $`a \in A`. Conversely every group-like
+element defines such an action, the points action on the one-dimensional comodule
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Trivial")}`TauCeti.Comodule.groupLike`
+({name (scope := "TauCeti.Algebra.Coalgebra.Comodule.PointsAction")}`TauCeti.Comodule.endOfPoint_groupLike`).
+Thus a torus, or any smooth affine group over a field, acting on $`\mathbb{G}_a` by group
+automorphisms acts through a character; this is how a torus acts by conjugation on a one-dimensional
+vector subgroup, such as a root group.
 
-The proof is by the Yoneda lemma (`Polynomial.eq_aevalTower_of_naturality`). The action is
-determined by the polynomial `F ∈ H[X]` obtained by letting the universal point `H → H[X]` act on
-the universal element `X`: the action of `g` on `a` is the evaluation of `F`, with coefficients
-pushed along `g`, at `a`. The action of the
-inverse universal point provides a right compositional inverse of `F`, so `F` has degree at most
-one over the reduced ring `H` (`Polynomial.natDegree_le_one_of_comp_eq_X_left`); it has no
-constant term since the action fixes `0`. Its linear coefficient is the character `χ`, and the
-action axioms at the universal points make it group-like.
+The proof is by the Yoneda lemma ({name}`Polynomial.eq_aevalTower_of_naturality`). The action is
+determined by the polynomial $`F \in H[X]` obtained by letting the universal point $`H \to H[X]` act
+on the universal element $`X`: the action of $`g` on $`a` is the evaluation of $`F`, with
+coefficients pushed along $`g`, at $`a`. The action of the inverse universal point provides a right
+compositional inverse of $`F`, so $`F` has degree at most one over the reduced ring $`H`
+({name}`Polynomial.natDegree_le_one_of_comp_eq_X_left`); it has no constant term since the action
+fixes $`0`. Its linear coefficient is the character $`\chi`, and the action axioms at the universal
+points make it group-like.
 
-Reducedness of `H` is necessary. Over a field `k` of characteristic `p > 0`, the group `μₚ`, with
-nonreduced coordinate ring `k[t]/(t^p - 1)`, acts on `𝔾ₐ` by the automorphisms
-`a ↦ ζ a + (ζ - 1) a^p`, which are not linear.
+Reducedness of $`H` is necessary. Over a field $`k` of characteristic $`p > 0`, the group $`\mu_p`,
+with nonreduced coordinate ring $`k[t]/(t^p - 1)`, acts on $`\mathbb{G}_a` by the automorphisms
+$`a \mapsto \zeta a + (\zeta - 1) a^p`, which are not linear.
 
 ## Main results
 
-* `TauCeti.AdditiveGroup.existsUnique_groupLike_act_eq_mul_of_naturality`: a natural action of
-  an affine group with reduced coordinate ring on `𝔸¹` fixing the origin is multiplication by the
-  values of a unique group-like element.
-* `TauCeti.AdditiveGroup.existsUnique_groupLike_mulAut_act_eq_mul_of_naturality`: the same for a
-  natural action on `𝔾ₐ` by group automorphisms, read on the parameters of the points of `𝔾ₐ`.
+* {forward}`TauCeti.AdditiveGroup.existsUnique_groupLike_act_eq_mul_of_naturality`: a natural action
+  of an affine group with reduced coordinate ring on $`\mathbb{A}^1` fixing the origin is
+  multiplication by the values of a unique group-like element.
+* {forward}`TauCeti.AdditiveGroup.existsUnique_groupLike_mulAut_act_eq_mul_of_naturality`: the same
+  for a natural action on $`\mathbb{G}_a` by group automorphisms, read on the parameters of the
+  points of $`\mathbb{G}_a`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 21.11 and the proof of Theorem 16.33.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 21.11 and the proof of Theorem 16.33.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.6.
 -/
 
 public section
@@ -70,19 +79,21 @@ universe u v
 
 variable {R : Type u} {H : Type v} [CommSemiring R] [CommRing H] [HopfAlgebra R H]
 
-/-- The universal point of `H` with values in `H[X]`: the inclusion of the constants. -/
+/-- The universal point of {lean}`H` with values in $`H[X]`: the inclusion of the constants. -/
 private noncomputable abbrev univPoint : WithConv (H →ₐ[R] H[X]) :=
   toConv (IsScalarTower.toAlgHom R H H[X])
 
-/-- **Actions of reduced affine groups on `𝔸¹` fixing the origin are through characters.** Let
-`H` be a commutative Hopf algebra over `R` with reduced underlying ring, and let the groups of
-points `H →ₐ[R] A` act on the commutative `R`-semialgebras `A`, naturally in `A` and fixing `0`.
-Then there is a unique group-like element `χ` of `H` such that every point `g` acts by
-multiplication by `g χ`.
+/-- *Actions of reduced affine groups on $`\mathbb{A}^1` fixing the origin are through characters.*
+Let {lean}`H` be a commutative Hopf algebra over {lean}`R` with reduced underlying ring, and let the
+groups of points $`\operatorname{Hom}_{R\text{-alg}}(H, A)` act on the commutative
+{lean}`R`-semialgebras $`A`, naturally in $`A` and fixing $`0`. Then there is a unique group-like
+element $`\chi` of {lean}`H` such that every point $`g` acts by multiplication by $`g \chi`.
 
-Every action of `Spec H` on the additive group `𝔾ₐ` by group automorphisms gives such a family
-(`TauCeti.AdditiveGroup.existsUnique_groupLike_mulAut_act_eq_mul_of_naturality`). Reducedness
-cannot be dropped: `μₚ` acts nonlinearly on `𝔾ₐ` in characteristic `p`. -/
+Every action of $`\operatorname{Spec} H` on the additive group $`\mathbb{G}_a` by group
+automorphisms gives such a family
+({forward}`TauCeti.AdditiveGroup.existsUnique_groupLike_mulAut_act_eq_mul_of_naturality`).
+Reducedness cannot be dropped: $`\mu_p` acts nonlinearly on $`\mathbb{G}_a` in characteristic $`p`.
+-/
 theorem existsUnique_groupLike_act_eq_mul_of_naturality [IsReduced H]
     (act : ∀ (A : Type v) [CommSemiring A] [Algebra R A], WithConv (H →ₐ[R] A) → A → A)
     (act_mapValue : ∀ (A B : Type v) [CommSemiring A] [Algebra R A] [CommSemiring B]
@@ -146,12 +157,13 @@ theorem existsUnique_groupLike_act_eq_mul_of_naturality [IsReduced H]
   have h := hχ' H (toConv (AlgHom.id R H)) 1
   rwa [act_id_one, ofConv_toConv, AlgHom.id_apply, mul_one, eq_comm] at h
 
-/-- **Actions of reduced affine groups on `𝔾ₐ` by group automorphisms are through characters.**
-Let `H` be a commutative Hopf algebra over `R` with reduced underlying ring, and let the groups of
-points `H →ₐ[R] A` act on the groups of points of `𝔾ₐ = Spec (SymmetricAlgebra R R)` by group
-automorphisms, naturally in `A`. Then there is a unique group-like element `χ` of `H` such that
-every point `g` acts on the parameter `a ∈ A` of a point of `𝔾ₐ`
-(`TauCeti.AdditiveGroup.gaPointsMulEquiv`) by multiplication by `g χ`. -/
+/-- *Actions of reduced affine groups on $`\mathbb{G}_a` by group automorphisms are through
+characters.* Let {lean}`H` be a commutative Hopf algebra over {lean}`R` with reduced underlying
+ring, and let the groups of points $`\operatorname{Hom}_{R\text{-alg}}(H, A)` act on the groups of
+points of $`\mathbb{G}_a = \operatorname{Spec}(\operatorname{SymmetricAlgebra}(R, R))` by group
+automorphisms, naturally in $`A`. Then there is a unique group-like element $`\chi` of {lean}`H`
+such that every point $`g` acts on the parameter $`a \in A` of a point of $`\mathbb{G}_a`
+({name}`TauCeti.AdditiveGroup.gaPointsMulEquiv`) by multiplication by $`g \chi`. -/
 theorem existsUnique_groupLike_mulAut_act_eq_mul_of_naturality [IsReduced H]
     (act : ∀ (A : Type v) [CommSemiring A] [Algebra R A],
       WithConv (H →ₐ[R] A) →* MulAut (WithConv (SymmetricAlgebra R R →ₐ[R] A)))

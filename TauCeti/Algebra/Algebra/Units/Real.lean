@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Ring.Subring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive real scalar units of a real algebra
@@ -17,15 +20,15 @@ real algebra. Its members are precisely the units represented by positive real s
 
 ## Main definitions and results
 
-* `Units.posRealSubgroup`: positive real scalar units of a real algebra.
-* `Units.mem_posRealSubgroup_iff_exists_algebraMap_eq`: membership represented by a positive
-  real scalar.
+* {forward}`Units.posRealSubgroup`: positive real scalar units of a real algebra.
+* {forward}`Units.mem_posRealSubgroup_iff_exists_algebraMap_eq`: membership represented by a
+  positive real scalar.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for positive real diagonal factors.
-* Mathlib, `Units.posSubgroup` and `Units.map`.
+* Mathlib, {name}`Units.posSubgroup` and {name}`Units.map`.
 -/
 
 public noncomputable section

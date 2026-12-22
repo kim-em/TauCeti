@@ -9,28 +9,33 @@ public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.Congr
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.BaseChange
 public import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Naturality of `O(SO_l^J) ≅ O(SO_l)` in the base ring
+# Naturality of $`O(\operatorname{SO}_l^J) \cong O(\operatorname{SO}_l)` in the base ring
 
-Over a ring `R` containing `1/2` and a square root `i` of `-1`, conjugation by the congruence
-matrix `P = (1 - i)/2 · 1 + (1 + i)/2 · J_l` identifies the coordinate Hopf algebras of `SO_l^J`
-and of the special orthogonal group `SO_l` of the identity form
-(`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraIsoSpecialOrthogonal`). For an
-`R`-algebra `K` containing `1/2`, the congruence matrix maps to the congruence matrix of the image
-of `i` (`TauCeti.AntidiagonalSpecialOrthogonal.map_congrUnit`), so along the base-change
-isomorphisms of `SO_l^J` and `SO_l` the scalar extension of the identification over `R` is the
-identification over `K`
-(`baseChangeMap_coordinateHopfAlgebraIsoSpecialOrthogonal_hom_comp`). The same holds for the
-group-scheme isomorphism `TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSpecialOrthogonal`
-along the base-change isomorphisms `TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeBaseChangeIso`
-and `TauCeti.SpecialOrthogonal.groupSchemeBaseChangeIso`, for `K` in the universe of `R`
-(`map_groupSchemeIsoSpecialOrthogonal_hom_comp_groupSchemeBaseChangeIso_hom`), obtained from the
-coordinate form by `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality`.
-The proof specializes the naturality of quotient isomorphisms under base change
-(`TauCeti.CommHopfAlgCat.baseChangeMap_quotientIsoOfComapEq_hom_comp`)
-to the naturality of conjugation on `GL_l`
-(`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`).
+Over a ring $`R` containing $`1/2` and a square root $`i` of $`-1`, conjugation by the congruence
+matrix $`P = (1 - i)/2 \cdot 1 + (1 + i)/2 \cdot J_l` identifies the coordinate Hopf algebras of
+$`\operatorname{SO}_l^J` and of the special orthogonal group $`\operatorname{SO}_l` of the identity
+form ({name}`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraIsoSpecialOrthogonal`). For
+an $`R`-algebra $`K` containing $`1/2`, the congruence matrix maps to the congruence matrix of the
+image of $`i` ({forward}`TauCeti.AntidiagonalSpecialOrthogonal.map_congrUnit`), so along the
+base-change isomorphisms of $`\operatorname{SO}_l^J` and $`\operatorname{SO}_l` the scalar extension
+of the identification over $`R` is the identification over $`K`
+({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.baseChangeMap_coordinateHopfAlgebraIsoSpecialOrthogonal_hom_comp)}`baseChangeMap_coordinateHopfAlgebraIsoSpecialOrthogonal_hom_comp`).
+The same holds for the group-scheme isomorphism
+{name}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSpecialOrthogonal` along the base-change
+isomorphisms {name}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeBaseChangeIso` and
+{name}`TauCeti.SpecialOrthogonal.groupSchemeBaseChangeIso`, for $`K` in the universe of $`R`
+({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.map_groupSchemeIsoSpecialOrthogonal_hom_comp_groupSchemeBaseChangeIso_hom)}`map_groupSchemeIsoSpecialOrthogonal_hom_comp_groupSchemeBaseChangeIso_hom`),
+obtained from the coordinate form by
+{name}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality`. The proof
+specializes the naturality of quotient isomorphisms under base change
+({name}`TauCeti.CommHopfAlgCat.baseChangeMap_quotientIsoOfComapEq_hom_comp`) to the naturality of
+conjugation on $`\operatorname{GL}_l`
+({name}`TauCeti.GeneralLinear.baseChangeMap_conjCoordinateIso_hom_comp`).
 -/
 
 public section
@@ -47,7 +52,7 @@ section Coordinate
 
 variable (K : Type max u v) [CommRing K] [Algebra R K] [Invertible (2 : K)]
 
-/-- **The congruence matrix is natural in the base ring.** -/
+/-- *The congruence matrix is natural in the base ring.* -/
 theorem map_congrUnit (hi : i * i = -1) :
     GeneralLinearGroup.map (algebraMap R K) (congrUnit l hi) =
       congrUnit l (mul_self_map_of_mul_self_eq_neg_one (algebraMap R K) hi) := by
@@ -60,9 +65,10 @@ theorem map_congrUnit (hi : i * i = -1) :
     congrMatrix_apply]
   simp only [map_add, apply_ite (algebraMap R K), map_mul, map_sub, map_one, map_zero, h2]
 
-/-- **The identification `O(SO_l^J) ≅ O(SO_l)` is natural in the base ring.** Along the
-base-change isomorphisms of `SO_l^J` and `SO_l`, the scalar extension of the identification over
-`R` is the identification over `K`, for the image of `i`. -/
+/-- *The identification $`O(\operatorname{SO}_l^J) \cong O(\operatorname{SO}_l)` is natural in the
+base ring.* Along the base-change isomorphisms of $`\operatorname{SO}_l^J` and
+$`\operatorname{SO}_l`, the scalar extension of the identification over {lean}`R` is the
+identification over {lean}`K`, for the image of {lean}`i`. -/
 @[reassoc]
 theorem baseChangeMap_coordinateHopfAlgebraIsoSpecialOrthogonal_hom_comp (hi : i * i = -1) :
     CommHopfAlgCat.baseChangeMap (K := K) (coordinateHopfAlgebraIsoSpecialOrthogonal l hi).hom ≫
@@ -82,7 +88,7 @@ theorem baseChangeMap_coordinateHopfAlgebraIsoSpecialOrthogonal_hom_comp (hi : i
 
 end Coordinate
 
-/-! ### Naturality of the group-scheme isomorphism -/
+/-! ## Naturality of the group-scheme isomorphism -/
 
 section GroupScheme
 
@@ -90,9 +96,10 @@ open _root_.AlgebraicGeometry
 
 variable (K : Type u) [CommRing K] [Algebra R K] [Invertible (2 : K)]
 
-/-- **The isomorphism `SO_l^J ≅ SO_l` of group schemes is natural in the base ring.** Along the
-base-change isomorphisms of `SO_l^J` and `SO_l`, the base change of the isomorphism over `R` is
-the isomorphism over `K`, for the image of `i`. -/
+/-- *The isomorphism $`\operatorname{SO}_l^J \cong \operatorname{SO}_l` of group schemes is natural
+in the base ring.* Along the base-change isomorphisms of $`\operatorname{SO}_l^J` and
+$`\operatorname{SO}_l`, the base change of the isomorphism over {lean}`R` is the isomorphism over
+{lean}`K`, for the image of {lean}`i`. -/
 @[reassoc]
 theorem map_groupSchemeIsoSpecialOrthogonal_hom_comp_groupSchemeBaseChangeIso_hom
     (hi : i * i = -1) :

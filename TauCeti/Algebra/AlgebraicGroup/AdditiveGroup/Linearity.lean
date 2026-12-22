@@ -8,43 +8,50 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 import TauCeti.Algebra.Polynomial.Doubling
 import Mathlib.Algebra.Polynomial.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions on vector groups in characteristic zero are linear
 
-Let `R` be a commutative `ℚ`-algebra and `M` an `R`-module, with vector group
-`V(M) = Spec (SymmetricAlgebra R M)`, whose `A`-valued points are the `R`-linear maps
-`M →ₗ[R] A` (`TauCeti.AdditiveGroup.pointsMulEquiv`). Every endomorphism of the group functor of
-`V(M)` that is natural in the value algebra `A` is `A`-linear on `M →ₗ[R] A`, and the same holds
-for natural families of such endomorphisms parametrized by the points of an affine scheme
-`Spec H`. Consequently an action of an affine group `Spec H`, or more generally of the affine
-monoid of a bialgebra `H`, on `V(M)` by group automorphisms is linear: each point
-`g : H →ₐ[R] A` acts on `V(M)(A) = M →ₗ[R] A` by an `A`-linear automorphism, and these form
-homomorphisms to the `A`-linear automorphism groups, natural in `A`. This
-is how a torus acts on a vector subgroup of a unipotent group in characteristic zero.
+Let $`R` be a commutative $`\mathbb{Q}`-algebra and $`M` an $`R`-module, with vector group
+$`V(M) = \operatorname{Spec}(\operatorname{SymmetricAlgebra}(R, M))`, whose $`A`-valued points are
+the $`R`-linear maps $`\operatorname{Hom}_R(M, A)` ({name}`TauCeti.AdditiveGroup.pointsMulEquiv`).
+Every endomorphism of the group functor of $`V(M)` that is natural in the value algebra $`A` is
+$`A`-linear on $`\operatorname{Hom}_R(M, A)`, and the same holds for natural families of such
+endomorphisms parametrized by the points of an affine scheme $`\operatorname{Spec} H`. Consequently
+an action of an affine group $`\operatorname{Spec} H`, or more generally of the affine monoid of a
+bialgebra $`H`, on $`V(M)` by group automorphisms is linear: each point $`g`, an $`R`-algebra
+homomorphism from $`H` to $`A`, acts on $`V(M)(A) = \operatorname{Hom}_R(M, A)` by an $`A`-linear
+automorphism, and these form homomorphisms to the $`A`-linear automorphism groups, natural in $`A`.
+This is how a torus acts on a vector subgroup of a unipotent group in characteristic zero.
 
-The proof follows the line through a point. For a point `f` and the polynomial algebra `A[X]`,
-let a point `g` act on the point `X • f` of `V(M)` over `A[X]`. Naturality along the
-substitution `X ↦ 2 X`, together with additivity, shows that every value of the result is a
-polynomial `p` with `p (2 X) = 2 p (X)`, hence of the form `c X`
-(`Polynomial.comp_C_two_mul_X_eq_C_two_mul_iff`); naturality along the evaluations `X ↦ a` then
-gives `g • (a • f) = a • (g • f)`.
+The proof follows the line through a point. For a point $`f` and the polynomial algebra $`A[X]`, let
+a point $`g` act on the point $`X \cdot f` of $`V(M)` over $`A[X]`. Naturality along the
+substitution $`X \mapsto 2 X`, together with additivity, shows that every value of the result is a
+polynomial $`p` with $`p(2X) = 2p(X)`, hence of the form $`cX`
+({name}`Polynomial.comp_C_two_mul_X_eq_C_two_mul_iff`); naturality along the evaluations
+$`X \mapsto a` then gives $`g \cdot (a \cdot f) = a \cdot (g \cdot f)`.
 
-The rational hypothesis cannot be dropped: in characteristic `p > 0` the Frobenius
-endomorphism of `𝔾ₐ` (`TauCeti.AdditiveGroup.frobeniusEnd`), `a ↦ a ^ p`, is a natural additive
-endomorphism of the points of `𝔾ₐ` that is not linear.
+The rational hypothesis cannot be dropped: in characteristic $`p > 0` the Frobenius endomorphism of
+$`\mathbb{G}_a`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Frobenius")}`TauCeti.AdditiveGroup.frobeniusEnd`),
+$`a \mapsto a^p`, is a natural additive endomorphism of the points of $`\mathbb{G}_a` that is not
+linear.
 
 ## Main results
 
-* `TauCeti.AdditiveGroup.map_smul_of_naturality`: a natural family of additive endomorphisms of
-  the points of `V(M)`, parametrized by the points of `Spec H`, is linear over the value algebra.
-* `TauCeti.AdditiveGroup.linearAutOfNaturality`: a natural action of an affine group, or monoid,
-  on `V(M)` by group automorphisms, as homomorphisms to the `A`-linear automorphisms of
-  `M →ₗ[R] A`.
+* {forward}`TauCeti.AdditiveGroup.map_smul_of_naturality`: a natural family of additive
+  endomorphisms of the points of $`V(M)`, parametrized by the points of $`\operatorname{Spec} H`, is
+  linear over the value algebra.
+* {forward}`TauCeti.AdditiveGroup.linearAutOfNaturality`: a natural action of an affine group, or
+  monoid, on $`V(M)` by group automorphisms, as homomorphisms to the $`A`-linear automorphisms of
+  $`\operatorname{Hom}_R(M, A)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), the proof of Theorem 16.33, where a maximal torus acts
+* J. S. Milne, _Algebraic Groups_ (2017), the proof of Theorem 16.33, where a maximal torus acts
   linearly on a normal vector subgroup of a solvable group.
 -/
 
@@ -63,10 +70,11 @@ section Naturality
 variable {R : Type u} [CommRing R] [Algebra ℚ R] {H : Type v} [Semiring H] [Algebra R H]
 variable {M : Type w} [AddCommMonoid M] [Module R M]
 
-/-- **Natural additive endomorphisms of a vector group are linear in characteristic zero.** Over
-a commutative `ℚ`-algebra `R`, let the points `g : H →ₐ[R] A` of `Spec H` act on the points
-`M →ₗ[R] A` of the vector group `V(M)` by additive maps, naturally in the commutative
-`R`-algebra `A`. Then each point acts `A`-linearly. -/
+/-- *Natural additive endomorphisms of a vector group are linear in characteristic zero.* Over a
+commutative $`\mathbb{Q}`-algebra {lean}`R`, let the points {lean}`g : H →ₐ[R] A` of
+$`\operatorname{Spec} H` act on the points {lean}`M →ₗ[R] A` of the vector group $`V(M)` by additive
+maps, naturally in the commutative {lean}`R`-algebra {lean}`A`. Then each point acts
+{lean}`A`-linearly. -/
 theorem map_smul_of_naturality
     (act : ∀ (A : Type x) [CommRing A] [Algebra R A], (H →ₐ[R] A) → (M →ₗ[R] A) →+ (M →ₗ[R] A))
     (act_comp : ∀ (A B : Type x) [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
@@ -126,8 +134,8 @@ variable {M : Type w} [AddCommMonoid M] [Module R M]
 variable (act : ∀ (A : Type x) [CommRing A] [Algebra R A],
   WithConv (H →ₐ[R] A) →* MulAut (WithConv (SymmetricAlgebra R M →ₐ[R] A)))
 
-/-- The action of a point `g` on the points of `V(M)`, read on their linear maps
-`M →ₗ[R] A` (`TauCeti.AdditiveGroup.pointsMulEquiv`). -/
+/-- The action of a point {lean}`g` on the points of $`V(M)`, read on their linear maps
+{lean}`M →ₗ[R] A` ({name}`TauCeti.AdditiveGroup.pointsMulEquiv`). -/
 private noncomputable def paramAddAut (A : Type x) [CommRing A] [Algebra R A]
     (g : WithConv (H →ₐ[R] A)) : (M →ₗ[R] A) ≃+ (M →ₗ[R] A) :=
   AddEquiv.toMultiplicative.symm
@@ -154,8 +162,8 @@ private theorem paramAddAut_mapValue
   rw [paramAddAut_apply, ← toAdd_pointsMulEquiv_mapValue, ← toAdd_pointsMulEquiv_mapValue,
     paramAddAut_apply, act_mapValue]
 
-/-- Over a `ℚ`-algebra, the action of a point on the linear maps of the points of `V(M)` is
-linear over the value algebra. -/
+/-- Over a $`\mathbb{Q}`-algebra, the action of a point on the linear maps of the points of $`V(M)`
+is linear over the value algebra. -/
 private theorem paramAddAut_map_smul [Algebra ℚ R]
     (act_mapValue : ∀ (A B : Type x) [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
       (φ : A →ₐ[R] B) (g : WithConv (H →ₐ[R] A)) (P : WithConv (SymmetricAlgebra R M →ₐ[R] A)),
@@ -171,14 +179,15 @@ private theorem paramAddAut_map_smul [Algebra ℚ R]
     g.ofConv a f
   simpa only [AddEquiv.coe_toAddMonoidHom, toConv_ofConv] using h
 
-/-- **Actions on vector groups in characteristic zero are linear.** Over a commutative
-`ℚ`-algebra `R`, let the affine monoid `Spec H` of a bialgebra `H`, for instance an affine group,
-act on the vector group `V(M)` by group automorphisms of the points, naturally in the commutative
-`R`-algebra `A`. Then each point `g : H →ₐ[R] A` acts on the points `M →ₗ[R] A` of `V(M)` by an
-`A`-linear automorphism, and this is a monoid homomorphism, a group homomorphism when `H` is a
-Hopf algebra, to the `A`-linear automorphisms of `M →ₗ[R] A`
-(`TauCeti.AdditiveGroup.linearAutOfNaturality_apply`), natural in `A`
-(`TauCeti.AdditiveGroup.linearAutOfNaturality_mapValue`). -/
+/-- *Actions on vector groups in characteristic zero are linear.* Over a commutative
+$`\mathbb{Q}`-algebra {lean}`R`, let the affine monoid $`\operatorname{Spec} H` of a bialgebra
+{lean}`H`, for instance an affine group, act on the vector group $`V(M)` by group automorphisms of
+the points, naturally in the commutative {lean}`R`-algebra {lean}`A`. Then each point $`g`, an
+$`R`-algebra homomorphism from $`H` to $`A`, acts on the points {lean}`M →ₗ[R] A` of $`V(M)` by an
+{lean}`A`-linear automorphism, and this is a monoid homomorphism, a group homomorphism when
+{lean}`H` is a Hopf algebra, to the {lean}`A`-linear automorphisms of {lean}`M →ₗ[R] A`
+({forward}`TauCeti.AdditiveGroup.linearAutOfNaturality_apply`), natural in {lean}`A`
+({forward}`TauCeti.AdditiveGroup.linearAutOfNaturality_mapValue`). -/
 noncomputable def linearAutOfNaturality [Algebra ℚ R]
     (act_mapValue : ∀ (A B : Type x) [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
       (φ : A →ₐ[R] B) (g : WithConv (H →ₐ[R] A)) (P : WithConv (SymmetricAlgebra R M →ₐ[R] A)),
@@ -202,9 +211,9 @@ variable [Algebra ℚ R]
     (φ : A →ₐ[R] B) (g : WithConv (H →ₐ[R] A)) (P : WithConv (SymmetricAlgebra R M →ₐ[R] A)),
     AlgHom.mapValue φ (act A g P) = act B (AlgHom.mapValue φ g) (AlgHom.mapValue φ P))
 
-/-- The linear automorphism through which a point `g` acts sends the linear map `P ∘ ι` of a
-point `P` of `V(M)` (`TauCeti.AdditiveGroup.toAdd_pointsMulEquiv`) to the linear map of
-`g • P`. -/
+/-- The linear automorphism through which a point {lean}`g` acts sends the linear map
+$`P \circ \iota` of a point {lean}`P` of $`V(M)`
+({name}`TauCeti.AdditiveGroup.toAdd_pointsMulEquiv`) to the linear map of $`g \cdot P`. -/
 @[simp]
 theorem linearAutOfNaturality_apply (A : Type x) [CommRing A] [Algebra R A]
     (g : WithConv (H →ₐ[R] A)) (P : WithConv (SymmetricAlgebra R M →ₐ[R] A)) :

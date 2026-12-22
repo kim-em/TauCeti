@@ -9,21 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.Contraction
 
+set_option doc.verso true
+
 /-!
 # Tensor coordinates for points of a vector group
 
-For a finite projective module `P`, the points of `Spec (Sym P)` over an algebra `A` are
-canonically `A ⊗ P*`. The identification preserves the additive group law and is natural
-in `A`. The dual here is essential: `Spec (Sym P)` represents linear forms on `P`.
+For a finite projective module $`P`, the points of $`\operatorname{Spec}(\operatorname{Sym} P)` over
+an algebra $`A` are canonically $`A \otimes P^*`. The identification preserves the additive group
+law and is natural in $`A`. The dual here is essential: $`\operatorname{Spec}(\operatorname{Sym} P)`
+represents linear forms on $`P`.
 
-The construction combines `AdditiveGroup.pointsMulEquiv` with Mathlib's finite-projective
-tensor–Hom equivalence `dualTensorHomEquiv`. The linear map `P →ₗ[R] A` of the
-point with coordinates `x` is the one attached to `x` by
-`TauCeti.Module.Dual.baseChangeLinearMapEquiv`.
+The construction combines
+{name (full := TauCeti.AdditiveGroup.pointsMulEquiv)}`AdditiveGroup.pointsMulEquiv` with Mathlib's
+finite-projective tensor–Hom equivalence {name}`dualTensorHomEquiv`. The linear map from $`P` to
+$`A` over $`R` of the point with coordinates $`x` is the one attached to $`x` by
+{name}`TauCeti.Module.Dual.baseChangeLinearMapEquiv`.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique II*, (1.7.8).
+* A. Grothendieck, _Éléments de géométrie algébrique II_, (1.7.8).
 -/
 
 public section
@@ -37,7 +41,8 @@ variable {R : Type*} [CommSemiring R] (P : Type*) [AddCommMonoid P] [Module R P]
   [Module.Finite R P] [Module.Projective R P]
   (A : Type*) [CommSemiring A] [Algebra R A]
 
-/-- Tensor coordinates for the points of the vector group `Spec (Sym P)`. -/
+/-- Tensor coordinates for the points of the vector group
+$`\operatorname{Spec}(\operatorname{Sym} P)`. -/
 noncomputable def tensorPointsMulEquiv : Multiplicative (A ⊗[R] Module.Dual R P) ≃*
     WithConv (SymmetricAlgebra R P →ₐ[R] A) :=
   ((TensorProduct.comm R A (Module.Dual R P)).trans
@@ -49,7 +54,7 @@ theorem tensorPointsMulEquiv_apply_ι (x : A ⊗[R] Module.Dual R P) (p : P) :
       dualTensorHom R P A (TensorProduct.comm R A (Module.Dual R P) x) p := by
   simp [tensorPointsMulEquiv, dualTensorHomEquiv]
 
-/-- A pure tensor gives the point sending `p` to `φ(p) • a`. -/
+/-- A pure tensor gives the point sending {lean}`p` to $`\varphi(p) \cdot a`. -/
 @[simp]
 theorem tensorPointsMulEquiv_tmul_apply_ι (a : A) (φ : Module.Dual R P) (p : P) :
     (tensorPointsMulEquiv P A (Multiplicative.ofAdd (a ⊗ₜ[R] φ))).ofConv
@@ -57,8 +62,8 @@ theorem tensorPointsMulEquiv_tmul_apply_ι (a : A) (φ : Module.Dual R P) (p : P
   rw [tensorPointsMulEquiv_apply_ι]
   simp
 
-/-- The linear map `P →ₗ[R] A` of the point with tensor coordinates `x` is the one attached to
-`x` by `Module.Dual.baseChangeLinearMapEquiv`. -/
+/-- The linear map {lean}`P →ₗ[R] A` of the point with tensor coordinates {lean}`x` is the one
+attached to {lean}`x` by {name}`Module.Dual.baseChangeLinearMapEquiv`. -/
 @[simp]
 theorem toLinearMap_tensorPointsMulEquiv_comp_ι (x : A ⊗[R] Module.Dual R P) :
     (tensorPointsMulEquiv P A (Multiplicative.ofAdd x)).ofConv.toLinearMap ∘ₗ

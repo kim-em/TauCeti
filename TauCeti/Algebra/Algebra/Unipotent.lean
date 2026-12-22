@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.Algebra.Ring.Action.ConjAct
 
+set_option doc.verso true
+
 /-!
 # Unipotence of conjugation
 

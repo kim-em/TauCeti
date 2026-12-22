@@ -13,69 +13,81 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import TauCeti.LinearAlgebra.Matrix.Antitranspose
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special orthogonal group of the antidiagonal form
 
-For a commutative ring `R` and `l : ℕ`, let `J_l` be the antidiagonal permutation matrix, with
-`1` at the entries `(i, l - 1 - i)` and `0` elsewhere. This file constructs
+For a commutative ring $`R` and $`l : \mathbb{N}`, let $`J_l` be the antidiagonal permutation
+matrix, with $`1` at the entries $`(i, l - 1 - i)` and $`0` elsewhere. This file constructs
 
-```text
+```
 SO_l^J = {g ∈ SL_l : g J_l gᵀ = J_l}
 ```
 
-as a closed subgroup scheme of `GL_l` over `R`: the defining Hopf ideal is the join of the
-constant-form Hopf ideal of `J_l` (`TauCeti.ConstantForm.definingHopfIdeal`) and the determinant
-kernel (`TauCeti.SpecialLinear.definingHopfIdeal`), exactly as `TauCeti.SpecialOrthogonal` does for
-the identity form. No closure computation is repeated: the join of Hopf ideals is a Hopf ideal,
-and on points it cuts out the intersection of the two point subgroups.
+as a closed subgroup scheme of $`\operatorname{GL}_l` over $`R`: the defining Hopf ideal is the join
+of the constant-form Hopf ideal of $`J_l` ({name}`TauCeti.ConstantForm.definingHopfIdeal`) and the
+determinant kernel ({name}`TauCeti.SpecialLinear.definingHopfIdeal`), exactly as the special
+orthogonal construction does for the identity form. No closure computation is repeated: the join of
+Hopf ideals is a Hopf ideal, and on points it cuts out the intersection of the two point subgroups.
 
-Since `J_l` is symmetric with `J_l² = 1`, the row convention `g J_l gᵀ = J_l` used by
-`TauCeti.ConstantForm` and the column convention `gᵀ J_l g = J_l` cut out the same subgroup. Over
-a field of characteristic not two, `SO_l^J` is the split special orthogonal group of the quadratic
-form `x ↦ ½ xᵀ J_l x`. No smoothness is claimed here; the comparison with the special
-orthogonal group of the split quadratic form over `ℤ[1/2]` is a separate step.
-The diagonal torus `diag(t₁, …, tₙ, (1), tₙ⁻¹, …, t₁⁻¹)` is in
-`TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.DiagonalTorus`.
+Since $`J_l` is symmetric with $`J_l^2 = 1`, the row convention $`g J_l g^T = J_l` used by the
+constant-form construction and the column convention $`g^T J_l g = J_l` cut out the same subgroup.
+Over a field of characteristic not two, $`\operatorname{SO}_l^J` is the split special orthogonal
+group of the quadratic form $`x \mapsto \frac{1}{2} x^T J_l x`. No smoothness is claimed here; the
+comparison with the special orthogonal group of the split quadratic form over $`\mathbb{Z}[1/2]` is
+a separate step. The diagonal torus
+$`\operatorname{diag}(t_1, \ldots, t_n, (1), t_n^{-1}, \ldots, t_1^{-1})` is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.DiagonalTorus`.
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`: the antidiagonal matrix `J_l`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.formMatrix_mul_transpose_mul_formMatrix`: the adjoint
-  `J_l Yᵀ J_l` for `J_l` is the antitranspose `Matrix.antitranspose`; a matrix `g` preserves `J_l`
-  exactly when `g * gᴬ = 1` (`mul_formMatrix_mul_transpose_eq_iff`), equivalently
-  `gᵀ J_l g = J_l` (`transpose_mul_formMatrix_mul_eq_iff`), and `Yᴬ = -Y` exactly when
-  `Yᵀ J_l + J_l Y = 0` (`antitranspose_eq_neg_iff`); such a `g` has determinant squaring to one
-  (`det_mul_self_eq_one_of_mul_formMatrix_mul_transpose_eq`).
-* `TauCeti.AntidiagonalSpecialOrthogonal.pointsSubgroup`: the subgroup
-  `{g ∈ GL_l(A) : det g = 1, g J_l gᵀ = J_l}`, with its maps along ring homomorphisms.
-  Conjugation by any matrix preserving `J_l` preserves it
-  (`mul_mul_inv_mem_pointsSubgroup`), and the permutation matrix of a permutation commuting with
-  `rev` preserves `J_l` (`permutationGL_mem_constantForm_pointsSubgroup`).
-* `TauCeti.AntidiagonalSpecialOrthogonal.definingHopfIdeal`,
-  `TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra`,
-  `TauCeti.AntidiagonalSpecialOrthogonal.groupScheme` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.inclusion`: the subgroup scheme and its closed
-  immersion into `GL_l`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv`: its algebra-valued points are
-  `pointsSubgroup l A`, naturally in `A` (`pointsMulEquiv_mapValue`).
-* `TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraBaseChangeIso`: the coordinate
-  Hopf algebra commutes with base change along every `R → K`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeBaseChangeIso`: so does the group scheme,
-  compatibly with the inclusions into `GL_l`
-  (`map_inclusion_comp_groupSchemeBaseChangeIso_hom`).
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`: the antidiagonal matrix $`J_l`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix_mul_transpose_mul_formMatrix`: the
+  adjoint $`J_l Y^T J_l` for $`J_l` is the antitranspose {name}`Matrix.antitranspose`; a matrix $`g`
+  preserves $`J_l` exactly when $`g g^A = 1`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.mul_formMatrix_mul_transpose_eq_iff)}`mul_formMatrix_mul_transpose_eq_iff`),
+  equivalently $`g^T J_l g = J_l`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.transpose_mul_formMatrix_mul_eq_iff)}`transpose_mul_formMatrix_mul_eq_iff`),
+  and $`Y^A = -Y` exactly when $`Y^T J_l + J_l Y = 0`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.antitranspose_eq_neg_iff)}`antitranspose_eq_neg_iff`);
+  such a $`g` has determinant squaring to one
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.det_mul_self_eq_one_of_mul_formMatrix_mul_transpose_eq)}`det_mul_self_eq_one_of_mul_formMatrix_mul_transpose_eq`).
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.pointsSubgroup`: the subgroup
+  $`\{g \in \operatorname{GL}_l(A) : \det g = 1,\ g J_l g^T = J_l\}`, with its maps along ring
+  homomorphisms. Conjugation by any matrix preserving $`J_l` preserves it
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.mul_mul_inv_mem_pointsSubgroup)}`mul_mul_inv_mem_pointsSubgroup`),
+  and the permutation matrix of a permutation commuting with {name (full := Fin.rev)}`rev` preserves
+  $`J_l`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.permutationGL_mem_constantForm_pointsSubgroup)}`permutationGL_mem_constantForm_pointsSubgroup`).
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.definingHopfIdeal`,
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra`,
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.groupScheme` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.inclusion`: the subgroup scheme and its closed
+  immersion into $`\operatorname{GL}_l`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv`: its algebra-valued points are
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.pointsSubgroup` of $`l` and $`A`, naturally in
+  $`A`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_mapValue)}`pointsMulEquiv_mapValue`).
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraBaseChangeIso`: the
+  coordinate Hopf algebra commutes with base change along every $`R \to K`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeBaseChangeIso`: so does the group
+  scheme, compatibly with the inclusions into $`\operatorname{GL}_l`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.map_inclusion_comp_groupSchemeBaseChangeIso_hom)}`map_inclusion_comp_groupSchemeBaseChangeIso_hom`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10, for groups preserving a constant bilinear form.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10, for groups preserving a constant bilinear form.
 * Y. Cai, S. Friedberg, E. Kaplan, *Doubling constructions: local and global theory, with an
   application to global functoriality for non-generic cuspidal representations*, Ann. of Math.
-  §1, for the split `SO_l` defined by `J_l`.
+  §1, for the split $`\operatorname{SO}_l` defined by $`J_l`.
 * The Stacks Project, [Tag 022W](https://stacks.math.columbia.edu/tag/022W), for the ambient
   general linear group scheme.
 
-The construction is assembled from `TauCeti.ConstantForm` and `TauCeti.SpecialLinear` through the
-Hopf-ideal join, following `TauCeti.SpecialOrthogonal`.
+The construction is assembled from the constant-form construction and the special linear
+construction through the Hopf-ideal join, following the special orthogonal construction.
 -/
 
 public section
@@ -93,13 +105,13 @@ section FormMatrix
 
 variable (α : Type*) [Zero α] [One α] (l : ℕ)
 
-/-- **The antidiagonal permutation matrix `J_l`**: the permutation matrix of `Fin.revPerm`, whose
-entry at `(i, j)` is `1` when `j = l - 1 - i` and `0` otherwise. -/
+/-- *The antidiagonal permutation matrix $`J_l`*: the permutation matrix of {name}`Fin.revPerm`,
+whose entry at $`(i, j)` is $`1` when $`j = l - 1 - i` and $`0` otherwise. -/
 def formMatrix : Matrix (Fin l) (Fin l) α :=
   (Fin.revPerm : Equiv.Perm (Fin l)).permMatrix α
 
 variable {α l} in
-/-- The entries of `J_l`. -/
+/-- The entries of $`J_l`. -/
 @[simp]
 theorem formMatrix_apply (i j : Fin l) :
     formMatrix α l i j = if j = Fin.rev i then 1 else 0 := by
@@ -108,7 +120,7 @@ theorem formMatrix_apply (i j : Fin l) :
   exact if_congr (Option.mem_def.trans (Option.some_inj.trans eq_comm)) rfl rfl
 
 variable {α l} in
-/-- The entry of `J_l` at `(i, k)` vanishes when `i + k ≥ l`. -/
+/-- The entry of $`J_l` at $`(i, k)` vanishes when $`i + k \ge l`. -/
 theorem formMatrix_apply_eq_zero {i k : Fin l} (hik : l ≤ (i : ℕ) + k) :
     formMatrix α l i k = 0 := by
   rw [formMatrix_apply, ite_eq_right]
@@ -116,12 +128,12 @@ theorem formMatrix_apply_eq_zero {i k : Fin l} (hik : l ≤ (i : ℕ) + k) :
   rw [Fin.val_rev] at hik
   omega
 
-/-- `J_l` is symmetric. -/
+/-- $`J_l` is symmetric. -/
 @[simp]
 theorem transpose_formMatrix : (formMatrix α l)ᵀ = formMatrix α l := by
   rw [formMatrix, transpose_permMatrix, Equiv.Perm.inv_def, Fin.revPerm_symm]
 
-/-- Mapping `J_l` entrywise along a map preserving `0` and `1` gives `J_l`. -/
+/-- Mapping $`J_l` entrywise along a map preserving $`0` and $`1` gives $`J_l`. -/
 theorem map_formMatrix {β : Type*} [Zero β] [One β] (f : α → β) (h0 : f 0 = 0) (h1 : f 1 = 1) :
     (formMatrix α l).map f = formMatrix β l := by
   ext i j
@@ -134,29 +146,29 @@ section FormMatrixRing
 
 variable {T : Type*} [NonAssocSemiring T] {l : ℕ}
 
-/-- `J_l² = 1`. -/
+/-- $`J_l^2 = 1`. -/
 @[simp]
 theorem formMatrix_mul_self : formMatrix T l * formMatrix T l = 1 := by
   rw [formMatrix, ← permMatrix_mul,
     show (Fin.revPerm : Equiv.Perm (Fin l)) * Fin.revPerm = 1 from Equiv.ext Fin.rev_rev,
     permMatrix_one]
 
-/-- Right multiplication by `J_l` reverses the columns. -/
+/-- Right multiplication by $`J_l` reverses the columns. -/
 @[simp]
 theorem mul_formMatrix_apply {m : Type*} (M : Matrix m (Fin l) T) (i : m) (j : Fin l) :
     (M * formMatrix T l) i j = M i (Fin.rev j) := by
   rw [formMatrix, Equiv.Perm.permMatrix, PEquiv.mul_toMatrix_toPEquiv, Fin.revPerm_symm,
     submatrix_apply, id, Fin.revPerm_apply]
 
-/-- Left multiplication by `J_l` reverses the rows. -/
+/-- Left multiplication by $`J_l` reverses the rows. -/
 @[simp]
 theorem formMatrix_mul_apply {n : Type*} (M : Matrix (Fin l) n T) (i : Fin l) (j : n) :
     (formMatrix T l * M) i j = M (Fin.rev i) j := by
   rw [formMatrix, Equiv.Perm.permMatrix, PEquiv.toMatrix_toPEquiv_mul, submatrix_apply, id,
     Fin.revPerm_apply]
 
-/-- Framing `J_l` by a diagonal matrix: `diag(d) J_l diag(d)ᵀ` has the entry `d i d (l - 1 - i)` at
-`(i, l - 1 - i)` and `0` elsewhere. -/
+/-- Framing $`J_l` by a diagonal matrix: $`\operatorname{diag}(d) J_l \operatorname{diag}(d)^T` has
+the entry $`d(i) d(l - 1 - i)` at $`(i, l - 1 - i)` and $`0` elsewhere. -/
 theorem diagonal_mul_formMatrix_mul_transpose_diagonal (d : Fin l → T) (i j : Fin l) :
     (diagonal d * formMatrix T l * (diagonal d)ᵀ) i j =
       if j = Fin.rev i then d i * d (Fin.rev i) else 0 := by
@@ -165,7 +177,7 @@ theorem diagonal_mul_formMatrix_mul_transpose_diagonal (d : Fin l → T) (i j : 
   · rw [h, mul_one]
   · rw [mul_zero, zero_mul]
 
-/-- A diagonal matrix preserves `J_l` exactly when each diagonal entry is inverse to the entry in
+/-- A diagonal matrix preserves $`J_l` exactly when each diagonal entry is inverse to the entry in
 the mirror-image position. -/
 theorem diagonal_mul_formMatrix_mul_transpose_diagonal_eq_iff (d : Fin l → T) :
     diagonal d * formMatrix T l * (diagonal d)ᵀ = formMatrix T l ↔
@@ -179,7 +191,7 @@ theorem diagonal_mul_formMatrix_mul_transpose_diagonal_eq_iff (d : Fin l → T) 
     ext i j
     rw [diagonal_mul_formMatrix_mul_transpose_diagonal, formMatrix_apply, h]
 
-/-- Framing the transpose by `J_l` gives the antitranspose: `J_l Yᵀ J_l = Yᴬ`. -/
+/-- Framing the transpose by $`J_l` gives the antitranspose: $`J_l Y^T J_l = Y^A`. -/
 theorem formMatrix_mul_transpose_mul_formMatrix (Y : Matrix (Fin l) (Fin l) T) :
     formMatrix T l * Yᵀ * formMatrix T l = Y.antitranspose := by
   ext i j
@@ -187,15 +199,15 @@ theorem formMatrix_mul_transpose_mul_formMatrix (Y : Matrix (Fin l) (Fin l) T) :
 
 end FormMatrixRing
 
-/-- `J_l` acts on vectors by reversing the coordinates. -/
+/-- $`J_l` acts on vectors by reversing the coordinates. -/
 theorem formMatrix_mulVec {R : Type*} [CommRing R] {l : ℕ} (y : Fin l → R) :
     formMatrix R l *ᵥ y = fun i ↦ y i.rev := by
   rw [formMatrix, permMatrix_mulVec]
   ext i
   simp [Fin.revPerm_apply]
 
-/-- **A matrix preserves `J_l` exactly when its antitranspose is a right inverse**:
-`g J_l gᵀ = J_l ↔ g * gᴬ = 1`. -/
+/-- *A matrix preserves $`J_l` exactly when its antitranspose is a right inverse*:
+$`g J_l g^T = J_l \iff g g^A = 1`. -/
 theorem mul_formMatrix_mul_transpose_eq_iff {T : Type*} [Semiring T] {l : ℕ}
     (g : Matrix (Fin l) (Fin l) T) :
     g * formMatrix T l * gᵀ = formMatrix T l ↔ g * g.antitranspose = 1 := by
@@ -209,8 +221,8 @@ theorem mul_formMatrix_mul_transpose_eq_iff {T : Type*} [Semiring T] {l : ℕ}
           simp only [Matrix.mul_assoc, formMatrix_mul_self, Matrix.mul_one]
       _ = formMatrix T l := by rw [h, Matrix.one_mul]
 
-/-- **`gᵀ J_l g = J_l` exactly when the antitranspose of `g` is a right inverse**:
-`gᵀ J_l g = J_l ↔ g * gᴬ = 1`. -/
+/-- *$`g^T J_l g = J_l` exactly when the antitranspose of {lean}`g` is a right inverse*:
+$`g^T J_l g = J_l \iff g g^A = 1`. -/
 theorem transpose_mul_formMatrix_mul_eq_iff {T : Type*} [CommRing T] {l : ℕ}
     (g : Matrix (Fin l) (Fin l) T) :
     gᵀ * formMatrix T l * g = formMatrix T l ↔ g * g.antitranspose = 1 := by
@@ -225,8 +237,8 @@ theorem transpose_mul_formMatrix_mul_eq_iff {T : Type*} [CommRing T] {l : ℕ}
           simp only [← Matrix.mul_assoc, formMatrix_mul_self, Matrix.one_mul]
       _ = formMatrix T l := by rw [h, Matrix.mul_one]
 
-/-- **A matrix is anti-fixed by the antitranspose exactly when it is skew for `J_l`**:
-`Yᴬ = -Y ↔ Yᵀ J_l + J_l Y = 0`. -/
+/-- *A matrix is anti-fixed by the antitranspose exactly when it is skew for $`J_l`*:
+$`Y^A = -Y \iff Y^T J_l + J_l Y = 0`. -/
 theorem antitranspose_eq_neg_iff {T : Type*} [Ring T] {l : ℕ} (Y : Matrix (Fin l) (Fin l) T) :
     Y.antitranspose = -Y ↔ Yᵀ * formMatrix T l + formMatrix T l * Y = 0 := by
   rw [← formMatrix_mul_transpose_mul_formMatrix]
@@ -240,12 +252,12 @@ theorem antitranspose_eq_neg_iff {T : Type*} [Ring T] {l : ℕ} (Y : Matrix (Fin
     rw [Matrix.mul_assoc, eq_neg_of_add_eq_zero_left h, Matrix.mul_neg, ← Matrix.mul_assoc,
       formMatrix_mul_self, Matrix.one_mul]
 
-/-- The determinant of `J_l` is a unit, as `J_l² = 1`. -/
+/-- The determinant of $`J_l` is a unit, as $`J_l^2 = 1`. -/
 theorem isUnit_det_formMatrix {T : Type*} [CommRing T] {l : ℕ} : IsUnit (formMatrix T l).det :=
   isUnit_det_of_left_inverse formMatrix_mul_self
 
-/-- **A matrix preserving `J_l` has determinant squaring to one**: if `g J_l gᵀ = J_l`, then
-`det g * det g = 1`. -/
+/-- *A matrix preserving $`J_l` has determinant squaring to one*: if $`g J_l g^T = J_l`, then
+{lean}`det g * det g = 1`. -/
 theorem det_mul_self_eq_one_of_mul_formMatrix_mul_transpose_eq {T : Type*} [CommRing T] {l : ℕ}
     {g : Matrix (Fin l) (Fin l) T} (hg : g * formMatrix T l * gᵀ = formMatrix T l) :
     g.det * g.det = 1 := by
@@ -259,14 +271,14 @@ section PointsSubgroup
 
 variable (l : ℕ) (A : Type w) [CommRing A]
 
-/-- **The points of `SO_l^J` over `A`**: the invertible matrices of determinant one that preserve
-`J_l` in the row convention, `g J_l gᵀ = J_l`. -/
+/-- *The points of $`\operatorname{SO}_l^J` over {lean}`A`*: the invertible matrices of determinant
+one that preserve $`J_l` in the row convention, $`g J_l g^T = J_l`. -/
 def pointsSubgroup : Subgroup (GL (Fin l) A) :=
   (Matrix.GeneralLinearGroup.det : GL (Fin l) A →* Aˣ).ker ⊓
     ConstantForm.pointsSubgroup (formMatrix A l)
 
 variable {l A} in
-/-- Membership in the points of `SO_l^J`: determinant one and `g J_l gᵀ = J_l`. -/
+/-- Membership in the points of $`\operatorname{SO}_l^J`: determinant one and $`g J_l g^T = J_l`. -/
 @[simp]
 theorem mem_pointsSubgroup_iff (g : GL (Fin l) A) :
     g ∈ pointsSubgroup l A ↔ (g : Matrix (Fin l) (Fin l) A).det = 1 ∧
@@ -277,7 +289,7 @@ theorem mem_pointsSubgroup_iff (g : GL (Fin l) A) :
 
 variable {l A} {B : Type v} [CommRing B]
 
-/-- Entrywise mapping along a ring homomorphism preserves the points of `SO_l^J`. -/
+/-- Entrywise mapping along a ring homomorphism preserves the points of $`\operatorname{SO}_l^J`. -/
 theorem map_mem_pointsSubgroup (f : A →+* B) {g : GL (Fin l) A} (hg : g ∈ pointsSubgroup l A) :
     Matrix.GeneralLinearGroup.map f g ∈ pointsSubgroup l B := by
   rw [pointsSubgroup, Subgroup.mem_inf, MonoidHom.mem_ker] at hg ⊢
@@ -287,27 +299,27 @@ theorem map_mem_pointsSubgroup (f : A →+* B) {g : GL (Fin l) A} (hg : g ∈ po
   · rw [← map_formMatrix A l f f.map_zero f.map_one]
     exact ConstantForm.map_mem_pointsSubgroup f hg₂
 
-/-- The homomorphism of point groups of `SO_l^J` induced by a ring homomorphism. -/
+/-- The homomorphism of point groups of $`\operatorname{SO}_l^J` induced by a ring homomorphism. -/
 def pointsSubgroupMap (f : A →+* B) : pointsSubgroup l A →* pointsSubgroup l B :=
   ((Matrix.GeneralLinearGroup.map f).comp (pointsSubgroup l A).subtype).codRestrict _
     fun g => map_mem_pointsSubgroup f g.property
 
-/-- The induced map on points of `SO_l^J` is entrywise mapping of matrices. -/
+/-- The induced map on points of $`\operatorname{SO}_l^J` is entrywise mapping of matrices. -/
 @[simp]
 theorem coe_pointsSubgroupMap (f : A →+* B) (g : pointsSubgroup l A) :
     (pointsSubgroupMap f g : GL (Fin l) B) = Matrix.GeneralLinearGroup.map f (g : GL (Fin l) A) :=
   (rfl)
 
-/-- **`SO_l^J` is normal in `O_l^J`**: conjugation by a matrix preserving `J_l` preserves the
-points of `SO_l^J`. -/
+/-- *$`\operatorname{SO}_l^J` is normal in $`O_l^J`*: conjugation by a matrix preserving $`J_l`
+preserves the points of $`\operatorname{SO}_l^J`. -/
 theorem mul_mul_inv_mem_pointsSubgroup {h g : GL (Fin l) A}
     (hh : h ∈ ConstantForm.pointsSubgroup (formMatrix A l)) (hg : g ∈ pointsSubgroup l A) :
     h * g * h⁻¹ ∈ pointsSubgroup l A := by
   rw [pointsSubgroup, Subgroup.mem_inf] at hg ⊢
   exact ⟨(MonoidHom.normal_ker _).conj_mem g hg.1 h, mul_mem (mul_mem hh hg.2) (inv_mem hh)⟩
 
-/-- **Permutation matrices preserving `J_l`**: the permutation matrix of a permutation of
-`Fin l` commuting with `rev` lies in `O_l^J`. -/
+/-- *Permutation matrices preserving $`J_l`*: the permutation matrix of a permutation of
+{lean}`Fin l` commuting with {name (full := Fin.rev)}`rev` lies in $`O_l^J`. -/
 theorem permutationGL_mem_constantForm_pointsSubgroup {σ : Equiv.Perm (Fin l)}
     (hσ : ∀ i, Fin.rev (σ i) = σ (Fin.rev i)) :
     permutationGL (k := A) σ ∈ ConstantForm.pointsSubgroup (formMatrix A l) := by
@@ -322,20 +334,21 @@ end PointsSubgroup
 
 variable (R : Type u) [CommRing R] (l : ℕ)
 
-/-- **The defining Hopf ideal of `SO_l^J`**: the join of the constant-form Hopf ideal of `J_l`,
-generated by the entries of `X J_l Xᵀ - J_l`, and the determinant kernel. -/
+/-- *The defining Hopf ideal of $`\operatorname{SO}_l^J`*: the join of the constant-form Hopf ideal
+of $`J_l`, generated by the entries of $`X J_l X^T - J_l`, and the determinant kernel. -/
 noncomputable def definingHopfIdeal :
     HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R l) :=
   ConstantForm.definingHopfIdeal R l (formMatrix R l) ⊔ SpecialLinear.definingHopfIdeal R l
 
-/-- The defining Hopf ideal of `SO_l^J` is the join of the form and determinant Hopf ideals. -/
+/-- The defining Hopf ideal of $`\operatorname{SO}_l^J` is the join of the form and determinant Hopf
+ideals. -/
 theorem definingHopfIdeal_def :
     definingHopfIdeal R l =
       ConstantForm.definingHopfIdeal R l (formMatrix R l) ⊔ SpecialLinear.definingHopfIdeal R l :=
   (rfl)
 
 /-- The underlying ideal of the defining Hopf ideal is generated by the entries of
-`X J_l Xᵀ - J_l` together with the localized generic determinant minus one. -/
+$`X J_l X^T - J_l` together with the localized generic determinant minus one. -/
 @[simp]
 theorem definingHopfIdeal_toIdeal :
     (definingHopfIdeal R l).toIdeal =
@@ -346,8 +359,8 @@ theorem definingHopfIdeal_toIdeal :
   rw [definingHopfIdeal, HopfIdeal.sup_toIdeal, ConstantForm.definingHopfIdeal_toIdeal,
     SpecialLinear.definingHopfIdeal_toIdeal]
 
-/-- A coordinate morphism kills the defining ideal of `SO_l^J` exactly when its generic matrix
-`X` satisfies `X J_l Xᵀ = J_l` and has determinant one. -/
+/-- A coordinate morphism kills the defining ideal of $`\operatorname{SO}_l^J` exactly when its
+generic matrix $`X` satisfies $`X J_l X^T = J_l` and has determinant one. -/
 theorem definingHopfIdeal_toIdeal_le_ker_iff {T : Type*} [CommRing T] [Algebra R T]
     (phi : GeneralLinear.coordinateHopfAlgebra R l →ₐ[R] T) :
     (definingHopfIdeal R l).toIdeal ≤ RingHom.ker (phi : _ →+* T) ↔
@@ -359,41 +372,46 @@ theorem definingHopfIdeal_toIdeal_le_ker_iff {T : Type*} [CommRing T] [Algebra R
     map_formMatrix R l _ (map_zero _) (map_one _)]
   exact Iff.rfl.and (SpecialLinear.definingHopfIdeal_toIdeal_le_ker_iff R l (phi : _ →+* T))
 
-/-- The coordinate Hopf algebra of `SO_l^J`. -/
+/-- The coordinate Hopf algebra of $`\operatorname{SO}_l^J`. -/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra R l) (definingHopfIdeal R l)
 
-/-- The quotient coordinate morphism `O(GL_l) ⟶ O(SO_l^J)`. -/
+/-- The quotient coordinate morphism
+$`O(\operatorname{GL}_l) \longrightarrow O(\operatorname{SO}_l^J)`. -/
 noncomputable def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra R l ⟶ coordinateHopfAlgebra R l :=
   CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra R l) (definingHopfIdeal R l)
 
-/-- The coordinate morphism of `SO_l^J` is the quotient by its defining Hopf ideal. -/
+/-- The coordinate morphism of $`\operatorname{SO}_l^J` is the quotient by its defining Hopf ideal.
+-/
 theorem coordinateMap_def :
     coordinateMap R l =
       CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra R l)
         (definingHopfIdeal R l) := by
   rw [coordinateMap]
 
-/-- The coordinate morphism of `SO_l^J` sends an ambient coordinate to its quotient class. -/
+/-- The coordinate morphism of $`\operatorname{SO}_l^J` sends an ambient coordinate to its quotient
+class. -/
 theorem coordinateMap_apply (h : GeneralLinear.coordinateHopfAlgebra R l) :
     (coordinateMap R l).hom h = Ideal.Quotient.mkₐ R (definingHopfIdeal R l).toIdeal h := by
   rw [coordinateMap_def]
   exact CommHopfAlgCat.mkQuotient_apply _ _ h
 
-/-- Restriction of functions from `GL_l` to `SO_l^J` is surjective. -/
+/-- Restriction of functions from $`\operatorname{GL}_l` to $`\operatorname{SO}_l^J` is surjective.
+-/
 theorem coordinateMap_hom_surjective : Function.Surjective (coordinateMap R l).hom := by
   rw [coordinateMap_def]
   exact CommHopfAlgCat.mkQuotient_surjective _ _
 
-/-- A function on `GL_l` restricts to zero on `SO_l^J` exactly when it lies in the defining Hopf
-ideal of `SO_l^J`. -/
+/-- A function on $`\operatorname{GL}_l` restricts to zero on $`\operatorname{SO}_l^J` exactly when
+it lies in the defining Hopf ideal of $`\operatorname{SO}_l^J`. -/
 theorem coordinateMap_hom_eq_zero_iff (h : GeneralLinear.coordinateHopfAlgebra R l) :
     (coordinateMap R l).hom h = 0 ↔ h ∈ definingHopfIdeal R l := by
   rw [coordinateMap_apply, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem,
     HopfIdeal.mem_toIdeal]
 
-/-- Every entry of `X J_l Xᵀ - J_l` vanishes in the coordinate Hopf algebra of `SO_l^J`. -/
+/-- Every entry of $`X J_l X^T - J_l` vanishes in the coordinate Hopf algebra of
+$`\operatorname{SO}_l^J`. -/
 @[simp]
 theorem coordinateMap_relationMatrix (i j : Fin l) :
     (coordinateMap R l).hom (ConstantForm.relationMatrix R l (formMatrix R l) i j) = 0 := by
@@ -401,7 +419,7 @@ theorem coordinateMap_relationMatrix (i j : Fin l) :
   exact Ideal.mem_sup_left
     (Ideal.subset_span (ConstantForm.relationMatrix_mem_relationSet R l _ i j))
 
-/-- The generic determinant is one in the coordinate Hopf algebra of `SO_l^J`. -/
+/-- The generic determinant is one in the coordinate Hopf algebra of $`\operatorname{SO}_l^J`. -/
 @[simp↓]
 theorem coordinateMap_determinantGroupLike :
     (coordinateMap R l).hom (GeneralLinear.determinantGroupLike R l) = 1 := by
@@ -410,19 +428,20 @@ theorem coordinateMap_determinantGroupLike :
     ← HopfIdeal.mem_toIdeal, definingHopfIdeal_toIdeal]
   exact Ideal.mem_sup_right (Ideal.subset_span rfl)
 
-/-- **The group scheme `SO_l^J`**, the closed subgroup scheme of `GL_l` preserving `J_l` with
-determinant one. -/
+/-- *The group scheme $`\operatorname{SO}_l^J`*, the closed subgroup scheme of
+$`\operatorname{GL}_l` preserving $`J_l` with determinant one. -/
 noncomputable abbrev groupScheme :=
   CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra R l) (definingHopfIdeal R l)
 
-/-- `SO_l^J` is the quotient spectrum of its coordinate Hopf algebra. -/
+/-- $`\operatorname{SO}_l^J` is the quotient spectrum of its coordinate Hopf algebra. -/
 theorem groupScheme_def :
     groupScheme R l =
       CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra R l)
         (definingHopfIdeal R l) :=
   rfl
 
-/-- The closed-subgroup inclusion of `SO_l^J` into the general linear group scheme. -/
+/-- The closed-subgroup inclusion of $`\operatorname{SO}_l^J` into the general linear group scheme.
+-/
 noncomputable def inclusion : groupScheme R l ⟶ GeneralLinear.groupScheme R l :=
   GeneralLinear.hopfIdealInclusion R l (definingHopfIdeal R l)
 
@@ -431,13 +450,14 @@ theorem inclusion_def :
     inclusion R l = GeneralLinear.hopfIdealInclusion R l (definingHopfIdeal R l) := by
   rw [inclusion]
 
-/-- The inclusion of `SO_l^J` into `GL_l` is a closed immersion. -/
+/-- The inclusion of $`\operatorname{SO}_l^J` into $`\operatorname{GL}_l` is a closed immersion. -/
 instance isClosedImmersion_inclusion :
     AlgebraicGeometry.IsClosedImmersion (inclusion R l).hom.hom.left := by
   rw [inclusion_def]
   infer_instance
 
-/-- The coordinate Hopf algebra of `SO_l^J`, bundled with its finite-type property. -/
+/-- The coordinate Hopf algebra of $`\operatorname{SO}_l^J`, bundled with its finite-type property.
+-/
 noncomputable def finiteTypeCoordinateHopfAlgebra : FiniteTypeCommHopfAlgCat R :=
   FiniteTypeCommHopfAlgCat.quotient
     (⟨GeneralLinear.coordinateHopfAlgebra R l,
@@ -445,8 +465,8 @@ noncomputable def finiteTypeCoordinateHopfAlgebra : FiniteTypeCommHopfAlgCat R :
       FiniteTypeCommHopfAlgCat R)
     (definingHopfIdeal R l)
 
-/-- The finite-type package has the coordinate Hopf algebra of `SO_l^J` as its underlying
-object. -/
+/-- The finite-type package has the coordinate Hopf algebra of $`\operatorname{SO}_l^J` as its
+underlying object. -/
 @[simp]
 theorem finiteTypeCoordinateHopfAlgebra_obj :
     (finiteTypeCoordinateHopfAlgebra R l).obj = coordinateHopfAlgebra R l := by
@@ -458,9 +478,9 @@ section Points
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- Mapping a point of `SO_l^J` along the quotient coordinate morphism gives its ambient
-general-linear point. `CommHopfAlgCat.quotientPointsHom` is by definition the points map induced
-by the quotient morphism, so this is `coordinateMap_def` read on points. -/
+/-- Mapping a point of $`\operatorname{SO}_l^J` along the quotient coordinate morphism gives its
+ambient general-linear point. {name}`CommHopfAlgCat.quotientPointsHom` is by definition the points
+map induced by the quotient morphism, so this is {name}`coordinateMap_def` read on points. -/
 -- Not `@[simp]`: `CommHopfAlgCat.Hom.mapPointsFunctor_app_apply` already rewrites the left-hand
 -- side to its composition form before this lemma could apply.
 theorem mapPointsFunctor_coordinateMap_app
@@ -472,7 +492,8 @@ theorem mapPointsFunctor_coordinateMap_app
   rw [coordinateMap_def]
   rfl
 
-/-- The matrix subgroup of `GL_l(A)` cut out by the defining Hopf ideal is `pointsSubgroup l A`. -/
+/-- The matrix subgroup of $`\operatorname{GL}_l(A)` cut out by the defining Hopf ideal is
+{lean}`pointsSubgroup l A`. -/
 theorem hopfIdealPointsSubgroup_definingHopfIdeal :
     GeneralLinear.hopfIdealPointsSubgroup l (definingHopfIdeal R l) A = pointsSubgroup l A := by
   rw [definingHopfIdeal, GeneralLinear.hopfIdealPointsSubgroup_sup,
@@ -480,8 +501,8 @@ theorem hopfIdealPointsSubgroup_definingHopfIdeal :
     SpecialLinear.hopfIdealPointsSubgroup_definingHopfIdeal,
     map_formMatrix R l _ (map_zero _) (map_one _), pointsSubgroup, inf_comm]
 
-/-- **The points of `SO_l^J`**: the group of algebra-valued points of its coordinate Hopf algebra
-is `pointsSubgroup l A`, the determinant-one matrices preserving `J_l`. -/
+/-- *The points of $`\operatorname{SO}_l^J`*: the group of algebra-valued points of its coordinate
+Hopf algebra is {lean}`pointsSubgroup l A`, the determinant-one matrices preserving $`J_l`. -/
 noncomputable def pointsMulEquiv :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R l) (CommAlgCat.of R A) ≃*
       pointsSubgroup l A :=
@@ -489,8 +510,8 @@ noncomputable def pointsMulEquiv :
     (CommAlgCat.of R A)).trans
     (MulEquiv.subgroupCongr (hopfIdealPointsSubgroup_definingHopfIdeal R l))
 
-/-- Under the `SO_l^J` and general-linear point equivalences, the quotient-point inclusion is the
-inclusion of `pointsSubgroup l A` into `GL_l(A)`. -/
+/-- Under the $`\operatorname{SO}_l^J` and general-linear point equivalences, the quotient-point
+inclusion is the inclusion of {lean}`pointsSubgroup l A` into $`\operatorname{GL}_l(A)`. -/
 theorem pointsMulEquiv_coe
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R l) (CommAlgCat.of R A)) :
     GeneralLinear.pointsMulEquiv l
@@ -501,8 +522,8 @@ theorem pointsMulEquiv_coe
   rw [pointsMulEquiv, MulEquiv.trans_apply, MulEquiv.subgroupCongr_apply,
     GeneralLinear.coe_hopfIdealPointsSubgroupMulEquiv_apply]
 
-/-- The ambient point attached to a point of `SO_l^J` is the general-linear point of its
-matrix. -/
+/-- The ambient point attached to a point of $`\operatorname{SO}_l^J` is the general-linear point of
+its matrix. -/
 @[simp↓]
 theorem quotientPointsHom_pointsMulEquiv_symm (g : pointsSubgroup l A) :
     CommHopfAlgCat.quotientPointsHom
@@ -514,8 +535,8 @@ theorem quotientPointsHom_pointsMulEquiv_symm (g : pointsSubgroup l A) :
 
 variable {B : Type v} [CommRing B] [Algebra R B]
 
-/-- **The points of `SO_l^J` are natural in the value algebra**: postcomposition of Hopf points
-agrees with entrywise mapping of matrices. -/
+/-- *The points of $`\operatorname{SO}_l^J` are natural in the value algebra*: postcomposition of
+Hopf points agrees with entrywise mapping of matrices. -/
 theorem pointsMulEquiv_mapValue (phi : A →ₐ[R] B)
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R l) (CommAlgCat.of R A)) :
     pointsMulEquiv R l (A := B) (AlgHom.mapValue (H := coordinateHopfAlgebra R l) phi f) =
@@ -524,7 +545,7 @@ theorem pointsMulEquiv_mapValue (phi : A →ₐ[R] B)
   rw [coe_pointsSubgroupMap, ← pointsMulEquiv_coe, ← pointsMulEquiv_coe,
     ← CommHopfAlgCat.mapValue_quotientPointsHom, GeneralLinear.pointsMulEquiv_mapValue]
 
-/-- Naturality of the inverse point equivalence of `SO_l^J` in the value algebra. -/
+/-- Naturality of the inverse point equivalence of $`\operatorname{SO}_l^J` in the value algebra. -/
 theorem mapValue_pointsMulEquiv_symm_apply (phi : A →ₐ[R] B) (g : pointsSubgroup l A) :
     AlgHom.mapValue (H := coordinateHopfAlgebra R l) phi ((pointsMulEquiv R l (A := A)).symm g) =
       (pointsMulEquiv R l (A := B)).symm (pointsSubgroupMap (phi : A →+* B) g) := by
@@ -548,7 +569,7 @@ private theorem definingHopfIdeal_toIdeal_eq_span_union (S : Type*) [CommRing S]
   rw [definingHopfIdeal_toIdeal, Ideal.span_union]
 
 /-- The general-linear base-change isomorphism carries the base-changed defining Hopf ideal of
-`SO_l^J` onto the defining Hopf ideal over the new base. -/
+$`\operatorname{SO}_l^J` onto the defining Hopf ideal over the new base. -/
 theorem map_baseChangeHopfIdeal_definingHopfIdeal :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := K) (definingHopfIdeal R l)).map
         (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K l).hom.hom =
@@ -568,8 +589,8 @@ theorem map_baseChangeHopfIdeal_definingHopfIdeal :
     congr 1
     exact congrArg (fun x ↦ x - 1) hdet
 
-/-- **Base change of `SO_l^J`**: scalar extension of its coordinate Hopf algebra along `R → K` is
-canonically the coordinate Hopf algebra of `SO_l^J` over `K`. -/
+/-- *Base change of $`\operatorname{SO}_l^J`*: scalar extension of its coordinate Hopf algebra along
+$`R \to K` is canonically the coordinate Hopf algebra of $`\operatorname{SO}_l^J` over {lean}`K`. -/
 noncomputable def coordinateHopfAlgebraBaseChangeIso :
     CommHopfAlgCat.baseChange (K := K) (coordinateHopfAlgebra R l) ≅
       coordinateHopfAlgebra K l :=
@@ -578,8 +599,8 @@ noncomputable def coordinateHopfAlgebraBaseChangeIso :
     (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R K l)
     (map_baseChangeHopfIdeal_definingHopfIdeal R l K)
 
-/-- The base-change isomorphism of `SO_l^J` is compatible with the quotient coordinate morphisms
-from the corresponding general-linear coordinate Hopf algebras. -/
+/-- The base-change isomorphism of $`\operatorname{SO}_l^J` is compatible with the quotient
+coordinate morphisms from the corresponding general-linear coordinate Hopf algebras. -/
 @[simp]
 theorem baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom :
     CommHopfAlgCat.baseChangeMap (K := K) (coordinateMap R l) ≫
@@ -592,7 +613,7 @@ theorem baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom 
     (map_baseChangeHopfIdeal_definingHopfIdeal R l K)
 
 /-- On a pure tensor of a restricted general-linear function, the base-change isomorphism of
-`SO_l^J` is the general-linear base-change isomorphism followed by restriction. -/
+$`\operatorname{SO}_l^J` is the general-linear base-change isomorphism followed by restriction. -/
 theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul_coordinateMap
     (s : K) (x : GeneralLinear.coordinateHopfAlgebra R l) :
     (coordinateHopfAlgebraBaseChangeIso R l K).hom.hom (s ⊗ₜ[R] (coordinateMap R l).hom x) =
@@ -604,8 +625,8 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul_coordinateMap
     CommHopfAlgCat.baseChangeMap_apply_tmul] at h
   exact h
 
-/-- The inverse base-change isomorphism of `SO_l^J` is compatible with the quotient coordinate
-morphisms. -/
+/-- The inverse base-change isomorphism of $`\operatorname{SO}_l^J` is compatible with the quotient
+coordinate morphisms. -/
 @[reassoc]
 theorem coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_inv :
     coordinateMap K l ≫ (coordinateHopfAlgebraBaseChangeIso R l K).inv =
@@ -614,7 +635,8 @@ theorem coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_inv :
   rw [coordinateMap_def, coordinateMap_def, coordinateHopfAlgebraBaseChangeIso]
   exact CommHopfAlgCat.mkQuotient_comp_quotientBaseChangeIsoOfMapEq_inv _ _ _ _
 
-/-- The finite-type coordinate Hopf algebra of `SO_l^J` commutes with base change. -/
+/-- The finite-type coordinate Hopf algebra of $`\operatorname{SO}_l^J` commutes with base change.
+-/
 noncomputable def finiteTypeCoordinateHopfAlgebraBaseChangeIso :
     FiniteTypeCommHopfAlgCat.baseChange (K := K) (finiteTypeCoordinateHopfAlgebra R l) ≅
       finiteTypeCoordinateHopfAlgebra K l :=
@@ -633,25 +655,26 @@ open _root_.AlgebraicGeometry
 
 variable (K : Type u) [CommRing K] [Algebra R K]
 
-/-- **Base change of the group scheme `SO_l^J`**: its base change to `K` is the group scheme
-`SO_l^J` over `K`, the Hopf-ideal base-change comparison of `GL_l` at the defining Hopf ideals. -/
+/-- *Base change of the group scheme $`\operatorname{SO}_l^J`*: its base change to {lean}`K` is the
+group scheme $`\operatorname{SO}_l^J` over {lean}`K`, the Hopf-ideal base-change comparison of
+$`\operatorname{GL}_l` at the defining Hopf ideals. -/
 noncomputable def groupSchemeBaseChangeIso :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).mapGrp.obj
         (groupScheme R l) ≅ groupScheme K l :=
   GeneralLinear.hopfIdealBaseChangeIso R K l (definingHopfIdeal R l) (definingHopfIdeal K l)
     (coordinateHopfAlgebraBaseChangeIso R l K).symm
 
-/-- The base-change isomorphism of `SO_l^J` is the Hopf-ideal base-change comparison of `GL_l`
-for the inverse base-change isomorphism of coordinate Hopf algebras. -/
+/-- The base-change isomorphism of $`\operatorname{SO}_l^J` is the Hopf-ideal base-change comparison
+of $`\operatorname{GL}_l` for the inverse base-change isomorphism of coordinate Hopf algebras. -/
 theorem groupSchemeBaseChangeIso_def :
     groupSchemeBaseChangeIso R l K =
       GeneralLinear.hopfIdealBaseChangeIso R K l (definingHopfIdeal R l)
         (definingHopfIdeal K l) (coordinateHopfAlgebraBaseChangeIso R l K).symm :=
   (rfl)
 
-/-- **Base change of `SO_l^J` is compatible with the inclusions.** Along the base-change
-isomorphisms, the base change of the inclusion of `SO_l^J` into `GL_l` over `R` is the inclusion
-over `K`. -/
+/-- *Base change of $`\operatorname{SO}_l^J` is compatible with the inclusions.* Along the
+base-change isomorphisms, the base change of the inclusion of $`\operatorname{SO}_l^J` into
+$`\operatorname{GL}_l` over {lean}`R` is the inclusion over {lean}`K`. -/
 @[reassoc]
 theorem map_inclusion_comp_groupSchemeBaseChangeIso_hom :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).mapGrp.map

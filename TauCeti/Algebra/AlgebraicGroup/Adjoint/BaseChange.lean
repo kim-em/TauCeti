@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Center.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and adjoint semisimple affine groups
@@ -24,13 +27,13 @@ points over either field.
 
 ## Main declaration
 
-* `TauCeti.adjointSemisimpleCommHopfAlgProperty.baseChange_iff`: adjointness of a semisimple
-  affine group is equivalent to adjointness after a field extension.
+* {forward}`TauCeti.adjointSemisimpleCommHopfAlgProperty.baseChange_iff`: adjointness of a
+  semisimple affine group is equivalent to adjointness after a field extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.k and 21.4.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.k and 21.4.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 -/
 
 public section

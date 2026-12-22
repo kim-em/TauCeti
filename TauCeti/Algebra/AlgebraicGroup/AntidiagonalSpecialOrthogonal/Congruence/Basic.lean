@@ -8,46 +8,52 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Congruence.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SO_l^J` and the special orthogonal group of the identity form
+# $`\operatorname{SO}_l^J` and the special orthogonal group of the identity form
 
-Let `R` be a commutative ring in which `2` is invertible and which contains a square root `i` of
-`-1`. Then the antidiagonal form `J_l` (`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`) is
-congruent to the identity form: with `a = (1 - i) / 2` and `b = (1 + i) / 2`, the symmetric matrix
+Let $`R` be a commutative ring in which $`2` is invertible and which contains a square root $`i` of
+$`-1`. Then the antidiagonal form $`J_l` ({name}`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`)
+is congruent to the identity form: with $`a = (1 - i) / 2` and $`b = (1 + i) / 2`, the symmetric
+matrix
 
-`P = a · 1 + b · J_l`
+$`P = a \cdot 1 + b \cdot J_l`
 
-satisfies `P J_l Pᵀ = (a + b J_l)² J_l = (a² + b²) J_l + 2ab = 1`, since `J_l² = 1`,
-`a² = -i/2`, `b² = i/2` and `2ab = 1` (`TauCeti.AntidiagonalSpecialOrthogonal.congrMatrix`,
-`TauCeti.AntidiagonalSpecialOrthogonal.congrMatrix_mul_formMatrix_mul_transpose`). On each pair
-`(e_k, e_{l-1-k})` it is the block `[[a, b], [b, a]]`, and `1 = a + b` on the middle basis vector
-for odd `l`.
+satisfies $`P J_l P^T = (a + b J_l)^2 J_l = (a^2 + b^2) J_l + 2ab = 1`, since $`J_l^2 = 1`,
+$`a^2 = -i/2`, $`b^2 = i/2` and $`2ab = 1`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.congrMatrix`,
+{forward}`TauCeti.AntidiagonalSpecialOrthogonal.congrMatrix_mul_formMatrix_mul_transpose`). On each
+pair $`(e_k, e_{l-1-k})` it is the block $`[[a, b], [b, a]]`, and $`1 = a + b` on the middle basis
+vector for odd $`l`.
 
-Conjugation by `P` preserves determinants, so it identifies the determinant-one subgroup schemes
-of the two congruent forms: for every congruence `P C Pᵀ = C'`, the coordinate automorphism of
-conjugation pulls the join of the constant-form Hopf ideal of `C'` and the determinant kernel back
-to the corresponding join for `C`
-(`TauCeti.ConstantForm.sup_specialLinear_comapOfSurjective_conjCoordinateIso`). Hence the
+Conjugation by $`P` preserves determinants, so it identifies the determinant-one subgroup schemes
+of the two congruent forms: for every congruence $`P C P^T = C'`, the coordinate automorphism of
+conjugation pulls the join of the constant-form Hopf ideal of $`C'` and the determinant kernel back
+to the corresponding join for $`C`
+({name}`TauCeti.ConstantForm.sup_specialLinear_comapOfSurjective_conjCoordinateIso`). Hence the
 coordinate Hopf algebras are isomorphic,
 
-`O(SO_l^J) ≅ O(SO_l)`
+$`O(\operatorname{SO}_l^J) \cong O(\operatorname{SO}_l)`
 
-as commutative Hopf algebras over `R`, where `O(SO_l)` is
-`TauCeti.SpecialOrthogonal.coordinateHopfAlgebra`, the coordinate Hopf algebra of the special
+as commutative Hopf algebras over $`R`, where $`O(\operatorname{SO}_l)` is
+{name}`TauCeti.SpecialOrthogonal.coordinateHopfAlgebra`, the coordinate Hopf algebra of the special
 orthogonal group of the identity form
-(`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraIsoSpecialOrthogonal`), and `SO_l^J`
-is smooth over `R` (`TauCeti.AntidiagonalSpecialOrthogonal.smooth_coordinateHopfAlgebra`).
-Taking spectra gives an isomorphism of group schemes `SO_l^J ≅ SO_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSpecialOrthogonal`), which inside `GL_l` is
-conjugation by `P`
-(`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSpecialOrthogonal_hom_comp_inclusion`), and
-its inverse sends `M ∈ SO_l(A)` to `P⁻¹ M P` on `A`-valued points
-(`pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSpecialOrthogonal_hom`).
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraIsoSpecialOrthogonal`), and
+$`\operatorname{SO}_l^J` is smooth over $`R`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.smooth_coordinateHopfAlgebra`). Taking spectra
+gives an isomorphism of group schemes $`\operatorname{SO}_l^J \cong \operatorname{SO}_l`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSpecialOrthogonal`), which inside
+$`\operatorname{GL}_l` is conjugation by $`P`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSpecialOrthogonal_hom_comp_inclusion`),
+and its inverse sends $`M \in \operatorname{SO}_l(A)` to $`P^{-1} M P` on $`A`-valued points
+({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSpecialOrthogonal_hom)}`pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSpecialOrthogonal_hom`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10, for groups preserving a constant bilinear form.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10, for groups preserving a constant bilinear form.
 -/
 
 public section
@@ -66,12 +72,13 @@ section CongrMatrix
 
 variable {R : Type u} [CommRing R] [Invertible (2 : R)] (l : ℕ) (i : R)
 
-/-- The **congruence matrix** `P = a · 1 + b · J_l`, with `a = (1 - i) / 2` and `b = (1 + i) / 2`.
-For `i² = -1` it satisfies `P J_l Pᵀ = 1`. -/
+/-- The *congruence matrix* $`P = a \cdot 1 + b \cdot J_l`, with $`a = (1 - i) / 2` and
+$`b = (1 + i) / 2`. For $`i^2 = -1` it satisfies $`P J_l P^T = 1`. -/
 noncomputable def congrMatrix : Matrix (Fin l) (Fin l) R :=
   (⅟2 * (1 - i)) • (1 : Matrix (Fin l) (Fin l) R) + (⅟2 * (1 + i)) • formMatrix R l
 
-/-- The congruence matrix is `a · 1 + b · J_l`, with `a = (1 - i) / 2` and `b = (1 + i) / 2`. -/
+/-- The congruence matrix is $`a \cdot 1 + b \cdot J_l`, with $`a = (1 - i) / 2` and
+$`b = (1 + i) / 2`. -/
 theorem congrMatrix_def :
     congrMatrix l i =
       (⅟2 * (1 - i)) • (1 : Matrix (Fin l) (Fin l) R) + (⅟2 * (1 + i)) • formMatrix R l :=
@@ -79,8 +86,8 @@ theorem congrMatrix_def :
 
 variable {l i}
 
-/-- The entries of the congruence matrix: `a` on the diagonal and `b` on the antidiagonal (their
-sum `1` at the middle entry for odd `l`). -/
+/-- The entries of the congruence matrix: $`a` on the diagonal and $`b` on the antidiagonal (their
+sum $`1` at the middle entry for odd {lean}`l`). -/
 @[simp]
 theorem congrMatrix_apply (j k : Fin l) :
     congrMatrix l i j k =
@@ -94,7 +101,7 @@ theorem transpose_congrMatrix : (congrMatrix l i)ᵀ = congrMatrix l i := by
   rw [congrMatrix, transpose_add, transpose_smul, transpose_smul, transpose_one,
     transpose_formMatrix]
 
-/-- **The antidiagonal form is congruent to the identity form**: `P J_l Pᵀ = 1` when `i² = -1`. -/
+/-- *The antidiagonal form is congruent to the identity form*: $`P J_l P^T = 1` when $`i^2 = -1`. -/
 theorem congrMatrix_mul_formMatrix_mul_transpose (hi : i * i = -1) :
     congrMatrix l i * formMatrix R l * (congrMatrix l i)ᵀ = 1 := by
   have h2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
@@ -113,7 +120,7 @@ theorem congrMatrix_mul_formMatrix_mul_transpose (hi : i * i = -1) :
     _ = 1 := by rw [hJ, h1, zero_smul, one_smul, zero_add]
 
 variable (l) in
-/-- The congruence matrix as an invertible matrix, with inverse `J_l Pᵀ`. -/
+/-- The congruence matrix as an invertible matrix, with inverse $`J_l P^T`. -/
 noncomputable def congrUnit (hi : i * i = -1) : GL (Fin l) R :=
   ⟨congrMatrix l i, formMatrix R l * (congrMatrix l i)ᵀ, by
     rw [← Matrix.mul_assoc, congrMatrix_mul_formMatrix_mul_transpose hi],
@@ -125,13 +132,13 @@ theorem coe_congrUnit (hi : i * i = -1) :
     (congrUnit l hi : Matrix (Fin l) (Fin l) R) = congrMatrix l i :=
   (rfl)
 
-/-- The inverse of the congruence unit is `J_l P`. -/
+/-- The inverse of the congruence unit is $`J_l P`. -/
 theorem coe_congrUnit_inv (hi : i * i = -1) :
     (↑(congrUnit l hi)⁻¹ : Matrix (Fin l) (Fin l) R) = formMatrix R l * congrMatrix l i := by
   rw [← transpose_congrMatrix (l := l) (i := i)]
   rfl
 
-/-- The inverse of the congruence matrix is `J_l P`. -/
+/-- The inverse of the congruence matrix is $`J_l P`. -/
 @[simp]
 theorem inv_congrMatrix (hi : i * i = -1) :
     (congrMatrix l i)⁻¹ = formMatrix R l * congrMatrix l i := by
@@ -143,8 +150,8 @@ end CongrMatrix
 
 variable {R : Type u} [CommRing R] [Invertible (2 : R)] (l : ℕ) {i : R}
 
-/-- Conjugation by the inverse of the congruence matrix pulls the defining Hopf ideal of `SO_l` back
-to that of `SO_l^J`. -/
+/-- Conjugation by the inverse of the congruence matrix pulls the defining Hopf ideal of
+$`\operatorname{SO}_l` back to that of $`\operatorname{SO}_l^J`. -/
 theorem specialOrthogonal_comapOfSurjective_conjCoordinateIso_congrUnit_inv (hi : i * i = -1) :
     (SpecialOrthogonal.definingHopfIdeal R l).comapOfSurjective
         (GeneralLinear.conjCoordinateIso (congrUnit l hi)⁻¹).hom.hom
@@ -155,9 +162,9 @@ theorem specialOrthogonal_comapOfSurjective_conjCoordinateIso_congrUnit_inv (hi 
   exact ConstantForm.sup_specialLinear_comapOfSurjective_conjCoordinateIso_inv (congrUnit l hi)
     (by rw [coe_congrUnit]; exact congrMatrix_mul_formMatrix_mul_transpose hi)
 
-/-- **`SO_l^J` and `SO_l` have isomorphic coordinate Hopf algebras** over a ring containing `1/2`
-and a square root `i` of `-1`, through conjugation by the inverse of the congruence matrix on
-`GL_l`. -/
+/-- *$`\operatorname{SO}_l^J` and $`\operatorname{SO}_l` have isomorphic coordinate Hopf algebras*
+over a ring containing $`1/2` and a square root {lean}`i` of $`-1`, through conjugation by the
+inverse of the congruence matrix on $`\operatorname{GL}_l`. -/
 noncomputable def coordinateHopfAlgebraIsoSpecialOrthogonal (hi : i * i = -1) :
     coordinateHopfAlgebra R l ≅ SpecialOrthogonal.coordinateHopfAlgebra R l :=
   CommHopfAlgCat.quotientIsoOfComapEq (GeneralLinear.conjCoordinateIso (congrUnit l hi)⁻¹)
@@ -165,7 +172,7 @@ noncomputable def coordinateHopfAlgebraIsoSpecialOrthogonal (hi : i * i = -1) :
     (specialOrthogonal_comapOfSurjective_conjCoordinateIso_congrUnit_inv l hi)
 
 /-- The isomorphism of coordinate Hopf algebras is the quotient isomorphism induced by conjugation
-by the inverse of the congruence matrix on `GL_l`. -/
+by the inverse of the congruence matrix on $`\operatorname{GL}_l`. -/
 theorem coordinateHopfAlgebraIsoSpecialOrthogonal_def (hi : i * i = -1) :
     coordinateHopfAlgebraIsoSpecialOrthogonal l hi =
       CommHopfAlgCat.quotientIsoOfComapEq (GeneralLinear.conjCoordinateIso (congrUnit l hi)⁻¹)
@@ -174,7 +181,7 @@ theorem coordinateHopfAlgebraIsoSpecialOrthogonal_def (hi : i * i = -1) :
   (rfl)
 
 /-- The isomorphism of coordinate Hopf algebras is induced by conjugation by the inverse of the
-congruence matrix on the coordinates of `GL_l`. -/
+congruence matrix on the coordinates of $`\operatorname{GL}_l`. -/
 @[reassoc (attr := simp)]
 theorem coordinateMap_comp_coordinateHopfAlgebraIsoSpecialOrthogonal_hom (hi : i * i = -1) :
     coordinateMap R l ≫ (coordinateHopfAlgebraIsoSpecialOrthogonal l hi).hom =
@@ -185,7 +192,7 @@ theorem coordinateMap_comp_coordinateHopfAlgebraIsoSpecialOrthogonal_hom (hi : i
     CommHopfAlgCat.mkQuotient_comp_quotientIsoOfComapEq_hom]
 
 /-- The inverse isomorphism of coordinate Hopf algebras is induced by conjugation by the congruence
-matrix on the coordinates of `GL_l`. -/
+matrix on the coordinates of $`\operatorname{GL}_l`. -/
 @[reassoc (attr := simp)]
 theorem coordinateMap_comp_coordinateHopfAlgebraIsoSpecialOrthogonal_inv (hi : i * i = -1) :
     SpecialOrthogonal.coordinateMap R l ≫ (coordinateHopfAlgebraIsoSpecialOrthogonal l hi).inv =
@@ -194,7 +201,8 @@ theorem coordinateMap_comp_coordinateHopfAlgebraIsoSpecialOrthogonal_inv (hi : i
     coordinateMap_comp_coordinateHopfAlgebraIsoSpecialOrthogonal_hom,
     GeneralLinear.conjCoordinateIso_inv, Iso.symm_hom, Iso.hom_inv_id_assoc]
 
-/-- **`SO_l^J` is smooth** over a ring containing `1/2` and a square root of `-1`. -/
+/-- *$`\operatorname{SO}_l^J` is smooth* over a ring containing $`1/2` and a square root of $`-1`.
+-/
 theorem smooth_coordinateHopfAlgebra (hi : i * i = -1) :
     Algebra.Smooth R (coordinateHopfAlgebra R l) :=
   Algebra.Smooth.of_equiv
@@ -202,9 +210,9 @@ theorem smooth_coordinateHopfAlgebra (hi : i * i = -1) :
 
 /-! ### The isomorphism of group schemes -/
 
-/-- **`SO_l^J` is isomorphic to `SO_l` as a group scheme** over a ring containing `1/2` and a
-square root `i` of `-1`: the spectrum of the isomorphism of coordinate Hopf algebras, so that on
-points it is conjugation by the congruence matrix `P`. -/
+/-- *$`\operatorname{SO}_l^J` is isomorphic to $`\operatorname{SO}_l` as a group scheme* over a ring
+containing $`1/2` and a square root {lean}`i` of $`-1`: the spectrum of the isomorphism of
+coordinate Hopf algebras, so that on points it is conjugation by the congruence matrix $`P`. -/
 noncomputable def groupSchemeIsoSpecialOrthogonal (hi : i * i = -1) :
     groupScheme R l ≅ SpecialOrthogonal.groupScheme R l :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).mapIso
@@ -220,7 +228,7 @@ theorem groupSchemeIsoSpecialOrthogonal_def (hi : i * i = -1) :
         eqToIso (SpecialOrthogonal.groupScheme_def R l).symm :=
   (rfl)
 
-/-- Followed by the quotient-spectrum presentation `SpecialOrthogonal.groupScheme_def`, the
+/-- Followed by the quotient-spectrum presentation {name}`SpecialOrthogonal.groupScheme_def`, the
 isomorphism of group schemes is the spectrum of the inverse isomorphism of coordinate Hopf
 algebras. -/
 @[reassoc]
@@ -231,9 +239,11 @@ theorem groupSchemeIsoSpecialOrthogonal_hom_comp_eqToHom (hi : i * i = -1) :
   simp only [groupSchemeIsoSpecialOrthogonal_def, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
     Iso.op_inv, eqToIso.hom, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-/-- **Inside `GL_l`, the isomorphism `SO_l^J ≅ SO_l` is conjugation by the congruence matrix.**
-Followed by the inclusion of `SO_l`, it is the inclusion of `SO_l^J` followed by the automorphism
-of `GL_l` induced by `GeneralLinear.conjCoordinateIso P`. -/
+/-- *Inside $`\operatorname{GL}_l`, the isomorphism
+$`\operatorname{SO}_l^J \cong \operatorname{SO}_l` is conjugation by the congruence matrix.*
+Followed by the inclusion of $`\operatorname{SO}_l`, it is the inclusion of $`\operatorname{SO}_l^J`
+followed by the automorphism of $`\operatorname{GL}_l` induced by
+{name}`GeneralLinear.conjCoordinateIso` applied to $`P`. -/
 theorem groupSchemeIsoSpecialOrthogonal_hom_comp_inclusion (hi : i * i = -1) :
     (groupSchemeIsoSpecialOrthogonal l hi).hom ≫ SpecialOrthogonal.inclusion R l =
       inclusion R l ≫ eqToHom (GeneralLinear.groupScheme_def R l) ≫
@@ -247,9 +257,10 @@ theorem groupSchemeIsoSpecialOrthogonal_hom_comp_inclusion (hi : i * i = -1) :
     Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, ← Functor.map_comp_assoc,
     ← op_comp, coordinateMap_comp_coordinateHopfAlgebraIsoSpecialOrthogonal_inv]
 
-/-- **On points, the inverse isomorphism `SO_l ≅ SO_l^J` is conjugation by `P⁻¹`.**
-Precomposing with `coordinateHopfAlgebraIsoSpecialOrthogonal l hi` sends an `A`-valued point of
-`SO_l` with ambient matrix `M` to the point of `SO_l^J` with ambient matrix `P⁻¹ M P`. -/
+/-- *On points, the inverse isomorphism $`\operatorname{SO}_l \cong \operatorname{SO}_l^J` is
+conjugation by $`P^{-1}`.* Precomposing with {lean}`coordinateHopfAlgebraIsoSpecialOrthogonal l hi`
+sends an {lean}`A`-valued point of $`\operatorname{SO}_l` with ambient matrix $`M` to the point of
+$`\operatorname{SO}_l^J` with ambient matrix $`P^{-1} M P`. -/
 theorem pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSpecialOrthogonal_hom
     (hi : i * i = -1) (A : CommAlgCat.{v} R)
     (f : HopfAlgebra.points (R := R) (H := SpecialOrthogonal.coordinateHopfAlgebra R l) A) :

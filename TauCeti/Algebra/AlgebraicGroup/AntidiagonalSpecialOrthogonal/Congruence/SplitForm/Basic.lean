@@ -14,65 +14,76 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Congruence.Basic
 import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Polar
 import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SO_l^J` and the special orthogonal group of the split form
+# $`\operatorname{SO}_l^J` and the special orthogonal group of the split form
 
-For `l : ℕ` let `q_l` be the standard split quadratic form on `Rˡ`,
+For $`l : \mathbb{N}` let $`q_l` be the standard split quadratic form on $`R^l`,
 
-`q_l(x) = Σ_{2i < l} x_i x_{l-1-i}`,
+$`q_l(x) = \Sigma_{2i < l} x_i x_{l-1-i}`,
 
-that is `x₀ x_{2n-1} + ⋯ + x_{n-1} x_n` for `l = 2n` and `x₀ x_{2n} + ⋯ + x_{n-1} x_{n+1} + x_n²`
-for `l = 2n + 1` (`TauCeti.QuadraticForm.splitForm`). It is defined over every commutative ring,
-with no assumption on `2`.
+that is $`x_0 x_{2n-1} + \cdots + x_{n-1} x_n` for $`l = 2n` and
+$`x_0 x_{2n} + \cdots + x_{n-1} x_{n+1} + x_n^2` for $`l = 2n + 1`
+({name}`TauCeti.QuadraticForm.splitForm`). It is defined over every commutative ring, with no
+assumption on $`2`.
 
-Let `δ` be the diagonal matrix with entries `2` at the indices `i` with `2i + 1 < l` and `1`
-elsewhere, so `δ = diag(2·Iₙ, Iₙ)` for `l = 2n` and `δ = diag(2·Iₙ, 1, Iₙ)` for `l = 2n + 1`.
-Over every commutative ring,
+Let $`\delta` be the diagonal matrix with entries $`2` at the indices $`i` with $`2i + 1 < l` and
+$`1` elsewhere, so $`\delta = \operatorname{diag}(2\cdot I_n, I_n)` for $`l = 2n` and
+$`\delta = \operatorname{diag}(2\cdot I_n, 1, I_n)` for $`l = 2n + 1`. Over every commutative ring,
 
-`q_l(δ y) = yᵀ J_l y`
+$`q_l(\delta y) = y^T J_l y`
 
-(`TauCeti.AntidiagonalSpecialOrthogonal.splitForm_diagonal_splitScale_mulVec`), where `J_l` is the
-antidiagonal matrix (`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`), which reverses the
-coordinates (`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix_mulVec`): each pair
-`y_i y_{l-1-i}` occurs twice in `yᵀ J_l y` and once in `q_l` with the factor `2` from `δ`, and the
-middle square `y_n²` occurs once in both. So when `2` is invertible, conjugation by `δ` carries
-`SO_l^J = {g ∈ SL_l : g J_l gᵀ = J_l}` onto the determinant-one matrices preserving `q_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal.mem_detKernelPointsSubgroup_splitForm_iff`). In
-coordinates, the coordinate automorphism of conjugation by `δ⁻¹` pulls the Hopf ideal of
-`ker(det) ⊆ O(q_l)` (`TauCeti.QuadraticOrthogonal.detKernelHopfIdeal`) back to that of `SO_l^J`,
-giving an isomorphism of group schemes
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.splitForm_diagonal_splitScale_mulVec`), where
+$`J_l` is the antidiagonal matrix ({name}`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix`), which
+reverses the coordinates ({name}`TauCeti.AntidiagonalSpecialOrthogonal.formMatrix_mulVec`): each
+pair $`y_i y_{l-1-i}` occurs twice in $`y^T J_l y` and once in $`q_l` with the factor $`2` from
+$`\delta`, and the middle square $`y_n^2` occurs once in both. So when $`2` is invertible,
+conjugation by $`\delta` carries
+$`\operatorname{SO}_l^J = \{g \in \operatorname{SL}_l : g J_l g^T = J_l\}` onto the determinant-one
+matrices preserving $`q_l`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.mem_detKernelPointsSubgroup_splitForm_iff`). In
+coordinates, the coordinate automorphism of conjugation by $`\delta^{-1}` pulls the Hopf ideal of
+$`\ker(\det) \subseteq O(q_l)` ({name}`TauCeti.QuadraticOrthogonal.detKernelHopfIdeal`) back to that
+of $`\operatorname{SO}_l^J`, giving an isomorphism of group schemes
 
-`SO_l^J ≅ ker(det) ⊆ O(q_l)`
+$`\operatorname{SO}_l^J \cong \ker(\det) \subseteq O(q_l)`
 
-over every commutative ring in which `2` is invertible. For `l` odd the target is the special
-orthogonal group scheme `SO(q_l)` of the split form.
+over every commutative ring in which $`2` is invertible. For $`l` odd the target is the special
+orthogonal group scheme $`\operatorname{SO}(q_l)` of the split form.
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.splitScale` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.splitDelta`: the diagonal entries of `δ`, and `δ` as an
-  invertible matrix when `2` is invertible, built with `Matrix.GeneralLinearGroup.diagonal`
-  (`coe_splitDelta`,
-  `coe_splitDelta_inv`).
-* `TauCeti.AntidiagonalSpecialOrthogonal.splitForm_diagonal_splitScale_mulVec`:
-  `q_l(δ y) = yᵀ J_l y`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.forall_splitForm_mulVec_iff`: `x` preserves `q_l`
-  exactly when `δ⁻¹ x δ` preserves `J_l`; with determinant one
-  (`TauCeti.AntidiagonalSpecialOrthogonal.mem_detKernelPointsSubgroup_splitForm_iff`), exactly
-  when `δ⁻¹ x δ ∈ SO_l^J`.
-* `detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv`, in the same namespace:
-  conjugation by `δ⁻¹` pulls the Hopf ideal of `ker(det) ⊆ O(q_l)` back to that of `SO_l^J`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraIsoSplitForm` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSplitForm`: the isomorphisms of coordinate
-  Hopf algebras and of group schemes.
-* `coordinateMap_comp_coordinateHopfAlgebraIsoSplitForm_hom` and
-  `mkQuotient_comp_coordinateHopfAlgebraIsoSplitForm_inv`, in the same namespace: on the
-  coordinates of `GL_l` the isomorphism is conjugation by `δ⁻¹`, and its inverse conjugation by `δ`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSplitForm_hom_comp_detKernelInclusion`:
-  inside `GL_l` the isomorphism of group schemes is conjugation by `δ`.
-* `pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSplitForm_hom`, in the same namespace:
-  on points, a matrix `M` of `ker(det) ⊆ O(q_l)` goes to the matrix `δ⁻¹ M δ` of `SO_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.splitScale` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.splitDelta`: the diagonal entries of $`\delta`,
+  and $`\delta` as an invertible matrix when $`2` is invertible, built with
+  {name}`Matrix.GeneralLinearGroup.diagonal`
+  ({forward (full := TauCeti.AntidiagonalSpecialOrthogonal.coe_splitDelta)}`coe_splitDelta`,
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.coe_splitDelta_inv)}`coe_splitDelta_inv`).
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.splitForm_diagonal_splitScale_mulVec`:
+  $`q_l(\delta y) = y^T J_l y`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.forall_splitForm_mulVec_iff`: $`x` preserves
+  $`q_l` exactly when $`\delta^{-1} x \delta` preserves $`J_l`; with determinant one
+  ({forward}`TauCeti.AntidiagonalSpecialOrthogonal.mem_detKernelPointsSubgroup_splitForm_iff`),
+  exactly when $`\delta^{-1} x \delta \in \operatorname{SO}_l^J`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv)}`detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv`,
+  in the same namespace: conjugation by $`\delta^{-1}` pulls the Hopf ideal of
+  $`\ker(\det) \subseteq O(q_l)` back to that of $`\operatorname{SO}_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.coordinateHopfAlgebraIsoSplitForm` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSplitForm`: the isomorphisms of
+  coordinate Hopf algebras and of group schemes.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.coordinateMap_comp_coordinateHopfAlgebraIsoSplitForm_hom)}`coordinateMap_comp_coordinateHopfAlgebraIsoSplitForm_hom`
+  and
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.mkQuotient_comp_coordinateHopfAlgebraIsoSplitForm_inv)}`mkQuotient_comp_coordinateHopfAlgebraIsoSplitForm_inv`,
+  in the same namespace: on the coordinates of $`\operatorname{GL}_l` the isomorphism is conjugation
+  by $`\delta^{-1}`, and its inverse conjugation by $`\delta`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSplitForm_hom_comp_detKernelInclusion`:
+  inside $`\operatorname{GL}_l` the isomorphism of group schemes is conjugation by $`\delta`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSplitForm_hom)}`pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSplitForm_hom`,
+  in the same namespace: on points, a matrix $`M` of $`\ker(\det) \subseteq O(q_l)` goes to the
+  matrix $`\delta^{-1} M \delta` of $`\operatorname{SO}_l^J`.
 -/
 
 public section
@@ -85,24 +96,25 @@ namespace TauCeti.AntidiagonalSpecialOrthogonal
 
 universe u v
 
-/-! ### The matrix `δ` -/
+/-! ### The matrix $`\delta` -/
 
 section SplitDelta
 
 variable (R : Type*) [CommRing R] (l : ℕ)
 
-/-- The diagonal entries of `δ`: `2` at the indices `i` with `2i + 1 < l`, `1` elsewhere. -/
+/-- The diagonal entries of $`\delta`: $`2` at the indices $`i` with $`2i + 1 < l`, $`1` elsewhere.
+-/
 def splitScale : Fin l → R :=
   fun i ↦ if 2 * (i : ℕ) + 1 < l then 2 else 1
 
 variable {R l}
 
-/-- The entries of `splitScale`. -/
+/-- The entries of {name}`splitScale`. -/
 theorem splitScale_apply (i : Fin l) :
     splitScale R l i = if 2 * (i : ℕ) + 1 < l then 2 else 1 :=
   (rfl)
 
-/-- **`q_l(δ y) = yᵀ J_l y`** over every commutative ring. -/
+/-- *$`q_l(\delta y) = y^T J_l y`* over every commutative ring. -/
 theorem splitForm_diagonal_splitScale_mulVec (y : Fin l → R) :
     splitForm R l (diagonal (splitScale R l) *ᵥ y) = y ⬝ᵥ (formMatrix R l *ᵥ y) := by
   -- Each pair `y_i y_{l-1-i}` occurs twice on the right and once, with the factor `2` of `δ`, on
@@ -136,11 +148,11 @@ theorem splitForm_diagonal_splitScale_mulVec (y : Fin l → R) :
       ring
 
 variable (R l) in
-/-- The matrix `δ` as an element of `GL_l(R)`, when `2` is invertible. -/
+/-- The matrix $`\delta` as an element of $`\operatorname{GL}_l(R)`, when $`2` is invertible. -/
 noncomputable def splitDelta [Invertible (2 : R)] : GL (Fin l) R :=
   GeneralLinearGroup.diagonal fun i ↦ if 2 * (i : ℕ) + 1 < l then unitOfInvertible 2 else 1
 
-/-- The matrix of `δ` is the diagonal matrix of `splitScale R l`. -/
+/-- The matrix of $`\delta` is the diagonal matrix of {lean}`splitScale R l`. -/
 @[simp]
 theorem coe_splitDelta [Invertible (2 : R)] :
     (splitDelta R l : Matrix (Fin l) (Fin l) R) = diagonal (splitScale R l) := by
@@ -150,8 +162,8 @@ theorem coe_splitDelta [Invertible (2 : R)] :
   rw [splitScale_apply]
   split_ifs <;> simp
 
-/-- The matrix of `δ⁻¹` is diagonal, with entries `⅟2` at the indices `i` with `2i + 1 < l` and `1`
-elsewhere. -/
+/-- The matrix of $`\delta^{-1}` is diagonal, with entries {lean}`(⅟2 : R)` at the indices $`i` with
+$`2i + 1 < l` and $`1` elsewhere. -/
 theorem coe_splitDelta_inv [Invertible (2 : R)] :
     (((splitDelta R l)⁻¹ : GL (Fin l) R) : Matrix (Fin l) (Fin l) R) =
       diagonal fun i : Fin l ↦ if 2 * (i : ℕ) + 1 < l then ⅟2 else (1 : R) := by
@@ -162,19 +174,20 @@ theorem coe_splitDelta_inv [Invertible (2 : R)] :
   split_ifs <;> simp
 
 variable (R l) in
-/-- The diagonal matrix `δ` is upper triangular. -/
+/-- The diagonal matrix $`\delta` is upper triangular. -/
 theorem splitDelta_mem_upperTriangularGroup [Invertible (2 : R)] :
     splitDelta R l ∈ upperTriangularGroup (Fin l) R :=
   diagGL_mem_upperTriangularGroup _
 
-/-- **The polar form of `yᵀ J_l y` has Gram matrix `J_l + J_lᵀ = 2 J_l`**, over every commutative
+/-- *The polar form of $`y^T J_l y` has Gram matrix $`J_l + J_l^T = 2 J_l`*, over every commutative
 ring. -/
 theorem toMatrix_polarBilin_toQuadraticForm'_formMatrix :
     LinearMap.BilinForm.toMatrix (Pi.basisFun R (Fin l))
         (formMatrix R l).toQuadraticForm'.polarBilin = (2 : R) • formMatrix R l := by
   rw [toMatrix_polarBilin_toQuadraticForm', transpose_formMatrix, two_smul]
 
-/-- **`x` preserves `q_l` exactly when `δ⁻¹ x δ` preserves `J_l`**, when `2` is invertible. -/
+/-- *{lean}`x` preserves $`q_l` exactly when $`\delta^{-1} x \delta` preserves $`J_l`*, when $`2` is
+invertible. -/
 theorem forall_splitForm_mulVec_iff [Invertible (2 : R)] (x : GL (Fin l) R) :
     (∀ z, splitForm R l ((x : Matrix (Fin l) (Fin l) R) *ᵥ z) = splitForm R l z) ↔
       (((splitDelta R l)⁻¹ * x * splitDelta R l : GL (Fin l) R) : Matrix (Fin l) (Fin l) R) *
@@ -198,7 +211,7 @@ theorem forall_splitForm_mulVec_iff [Invertible (2 : R)] (x : GL (Fin l) R) :
     Matrix.mul_smul, Matrix.smul_mul]
   exact (isUnit_of_invertible (2 : R)).smul_left_cancel
 
-/-- Mapping `δ` along a ring homomorphism gives `δ`. -/
+/-- Mapping $`\delta` along a ring homomorphism gives $`\delta`. -/
 @[simp]
 theorem map_splitDelta {A : Type*} [CommRing A] [Invertible (2 : R)] [Invertible (2 : A)]
     (f : R →+* A) : GeneralLinearGroup.map f (splitDelta R l) = splitDelta A l := by
@@ -207,8 +220,8 @@ theorem map_splitDelta {A : Type*} [CommRing A] [Invertible (2 : R)] [Invertible
   ext i
   split_ifs <;> simp [map_ofNat]
 
-/-- **`x` preserves `q_l` with determinant one exactly when `δ⁻¹ x δ ∈ SO_l^J`**, when `2` is
-invertible. -/
+/-- *{lean}`x` preserves $`q_l` with determinant one exactly when
+$`\delta^{-1} x \delta \in \operatorname{SO}_l^J`*, when $`2` is invertible. -/
 theorem mem_detKernelPointsSubgroup_splitForm_iff {A : Type*} [CommRing A] [Algebra R A]
     [Invertible (2 : A)] (x : GL (Fin l) A) :
     x ∈ QuadraticOrthogonal.detKernelPointsSubgroup R l (splitForm R l) A ↔
@@ -219,15 +232,15 @@ theorem mem_detKernelPointsSubgroup_splitForm_iff {A : Type*} [CommRing A] [Alge
 
 end SplitDelta
 
-/-! ### The isomorphism `SO_l^J ≅ ker(det) ⊆ O(q_l)` -/
+/-! ### The isomorphism $`\operatorname{SO}_l^J \cong \ker(\det) \subseteq O(q_l)` -/
 
 section HopfIdeal
 
 variable (R : Type u) [CommRing R] [Invertible (2 : R)] (l : ℕ)
 
-/-- **Conjugation by `δ⁻¹` pulls the Hopf ideal of `ker(det) ⊆ O(q_l)` back to that of
-`SO_l^J`**, when `2` is invertible: a matrix `x` preserves `q_l` with determinant one exactly
-when `δ⁻¹ x δ` lies in `SO_l^J`. -/
+/-- *Conjugation by $`\delta^{-1}` pulls the Hopf ideal of $`\ker(\det) \subseteq O(q_l)` back to
+that of $`\operatorname{SO}_l^J`*, when $`2` is invertible: a matrix $`x` preserves $`q_l` with
+determinant one exactly when $`\delta^{-1} x \delta` lies in $`\operatorname{SO}_l^J`. -/
 theorem detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv :
     (QuadraticOrthogonal.detKernelHopfIdeal R l (splitForm R l)).comapOfSurjective
         (GeneralLinear.conjCoordinateIso (splitDelta R l)⁻¹).hom.hom
@@ -247,8 +260,9 @@ theorem detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv :
   simp only [map_mul, map_inv, GeneralLinear.pointsMulEquiv_mapValue, MulEquiv.apply_symm_apply,
     Algebra.toRingHom_ofId, map_splitDelta, inv_inv]
 
-/-- **`SO_l^J` and `ker(det) ⊆ O(q_l)` have isomorphic coordinate Hopf algebras** when `2` is
-invertible, through conjugation by `δ⁻¹` on `GL_l`. -/
+/-- *$`\operatorname{SO}_l^J` and $`\ker(\det) \subseteq O(q_l)` have isomorphic coordinate Hopf
+algebras* when $`2` is invertible, through conjugation by $`\delta^{-1}` on $`\operatorname{GL}_l`.
+-/
 noncomputable def coordinateHopfAlgebraIsoSplitForm :
     coordinateHopfAlgebra R l ≅
       QuadraticOrthogonal.detKernelCoordinateHopfAlgebra R l (splitForm R l) :=
@@ -256,7 +270,8 @@ noncomputable def coordinateHopfAlgebraIsoSplitForm :
     (QuadraticOrthogonal.detKernelHopfIdeal R l (splitForm R l))
     (detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv R l)
 
-/-- The coordinate isomorphism is the quotient isomorphism induced by conjugation by `δ⁻¹`. -/
+/-- The coordinate isomorphism is the quotient isomorphism induced by conjugation by $`\delta^{-1}`.
+-/
 theorem coordinateHopfAlgebraIsoSplitForm_def :
     coordinateHopfAlgebraIsoSplitForm R l =
       CommHopfAlgCat.quotientIsoOfComapEq (GeneralLinear.conjCoordinateIso (splitDelta R l)⁻¹)
@@ -264,8 +279,8 @@ theorem coordinateHopfAlgebraIsoSplitForm_def :
         (detKernelHopfIdeal_comapOfSurjective_conjCoordinateIso_splitDelta_inv R l) :=
   (rfl)
 
-/-- The isomorphism of coordinate Hopf algebras is induced by conjugation by `δ⁻¹` on the
-coordinates of `GL_l`. -/
+/-- The isomorphism of coordinate Hopf algebras is induced by conjugation by $`\delta^{-1}` on the
+coordinates of $`\operatorname{GL}_l`. -/
 @[reassoc (attr := simp)]
 theorem coordinateMap_comp_coordinateHopfAlgebraIsoSplitForm_hom :
     coordinateMap R l ≫ (coordinateHopfAlgebraIsoSplitForm R l).hom =
@@ -275,8 +290,8 @@ theorem coordinateMap_comp_coordinateHopfAlgebraIsoSplitForm_hom :
   rw [coordinateMap_def, coordinateHopfAlgebraIsoSplitForm,
     CommHopfAlgCat.mkQuotient_comp_quotientIsoOfComapEq_hom]
 
-/-- The inverse isomorphism of coordinate Hopf algebras is induced by conjugation by `δ` on the
-coordinates of `GL_l`. -/
+/-- The inverse isomorphism of coordinate Hopf algebras is induced by conjugation by $`\delta` on
+the coordinates of $`\operatorname{GL}_l`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_coordinateHopfAlgebraIsoSplitForm_inv :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra R l)
@@ -286,9 +301,10 @@ theorem mkQuotient_comp_coordinateHopfAlgebraIsoSplitForm_inv :
   rw [Iso.comp_inv_eq, Category.assoc, coordinateMap_comp_coordinateHopfAlgebraIsoSplitForm_hom,
     GeneralLinear.conjCoordinateIso_inv, Iso.symm_hom, Iso.hom_inv_id_assoc]
 
-/-- **On points, the inverse isomorphism `ker(det) ⊆ O(q_l) ≅ SO_l^J` is conjugation by `δ⁻¹`.**
-Precomposing with `coordinateHopfAlgebraIsoSplitForm R l` sends an `A`-valued point of
-`ker(det) ⊆ O(q_l)` with matrix `M` to the point of `SO_l^J` with matrix `δ⁻¹ M δ`. -/
+/-- *On points, the inverse isomorphism $`\ker(\det) \subseteq O(q_l) \cong \operatorname{SO}_l^J`
+is conjugation by $`\delta^{-1}`.* Precomposing with {lean}`coordinateHopfAlgebraIsoSplitForm R l`
+sends an {lean}`A`-valued point of $`\ker(\det) \subseteq O(q_l)` with matrix $`M` to the point of
+$`\operatorname{SO}_l^J` with matrix $`\delta^{-1} M \delta`. -/
 theorem pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSplitForm_hom
     (A : Type v) [CommRing A] [Algebra R A]
     (f : HopfAlgebra.points (R := R)
@@ -309,8 +325,9 @@ theorem pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraIsoSplitForm_hom
     CommHopfAlgCat.Hom.mapPointsFunctor_comp_app_apply, CommHopfAlgCat.quotientPointsHom]
   exact GeneralLinear.pointsMulEquiv_mapPointsFunctor_conjCoordinateIso _ _ _
 
-/-- **`SO_l^J ≅ ker(det) ⊆ O(q_l)`** as group schemes over every commutative ring in which `2` is
-invertible; for odd `l` the target is the special orthogonal group scheme of the split form. -/
+/-- *$`\operatorname{SO}_l^J \cong \ker(\det) \subseteq O(q_l)`* as group schemes over every
+commutative ring in which $`2` is invertible; for odd {lean}`l` the target is the special orthogonal
+group scheme of the split form. -/
 noncomputable def groupSchemeIsoSplitForm :
     groupScheme R l ≅ QuadraticOrthogonal.detKernelGroupScheme R l (splitForm R l) :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).mapIso
@@ -322,9 +339,12 @@ theorem groupSchemeIsoSplitForm_def :
       (coordinateHopfAlgebraIsoSplitForm R l).op.symm :=
   (rfl)
 
-/-- **Inside `GL_l`, the isomorphism `SO_l^J ≅ ker(det) ⊆ O(q_l)` is conjugation by `δ`.**
-Followed by the inclusion of `ker(det) ⊆ O(q_l)`, it is the inclusion of `SO_l^J` followed by the
-automorphism of `GL_l` induced by `GeneralLinear.conjCoordinateIso δ`. -/
+/-- *Inside $`\operatorname{GL}_l`, the isomorphism
+$`\operatorname{SO}_l^J \cong \ker(\det) \subseteq O(q_l)` is conjugation by $`\delta`.* Followed by
+the inclusion of $`\ker(\det) \subseteq O(q_l)`, it is the inclusion of $`\operatorname{SO}_l^J`
+followed by the automorphism of $`\operatorname{GL}_l` induced by
+{lean}`GeneralLinear.conjCoordinateIso (splitDelta R l)`, where $`\delta` is
+{name}`splitDelta`. -/
 theorem groupSchemeIsoSplitForm_hom_comp_detKernelInclusion :
     (groupSchemeIsoSplitForm R l).hom ≫
         QuadraticOrthogonal.detKernelInclusion R l (splitForm R l) =

@@ -10,67 +10,79 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule
 import TauCeti.Algebra.Bialgebra.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive group is unipotent
 
-Let `R` be a commutative ring and let `R[x] = SymmetricAlgebra R R` be the coordinate Hopf
-algebra of the additive group `𝔾ₐ`, with primitive generator `x = ι(1)`. This file proves that
-**every point of `𝔾ₐ` is unipotent**: for every commutative `R`-algebra `A`, every point
-`g : R[x] →ₐ[R] A` acts on the scalar extension of every finitely generated comodule by an
-automorphism whose difference from the identity is nilpotent. Over a field this says that `𝔾ₐ`
-acts unipotently in every finite-dimensional representation, which is the geometric definition of
-a unipotent group; together with the smoothness of `R[x]` it exhibits `𝔾ₐ` as a smooth unipotent
-affine algebraic group.
+Let $`R` be a commutative ring and let $`R[x] = \operatorname{SymmetricAlgebra}(R, R)` be the
+coordinate Hopf algebra of the additive group $`\mathbb{G}_a`, with primitive generator
+$`x = \iota(1)`. This file proves that *every point of $`\mathbb{G}_a` is unipotent*: for every
+commutative $`R`-algebra $`A`, every point $`g`, an $`R`-algebra homomorphism from $`R[x]` to $`A`
+acts on the scalar extension of every finitely generated comodule by an automorphism whose
+difference from the identity is nilpotent. Over a field this says that $`\mathbb{G}_a` acts
+unipotently in every finite-dimensional representation, which is the geometric definition of a
+unipotent group; together with the smoothness of $`R[x]` it exhibits $`\mathbb{G}_a` as a smooth
+unipotent affine algebraic group.
 
-The proof is the classical divided-power argument. The monomials `xⁿ` form a basis of `R[x]`
-(`monomialBasis`), so the coaction of a comodule `V` can be written `ρ v = ∑ₙ Nₙ v ⊗ xⁿ` for a
-family of endomorphisms `Nₙ` of `V` (`coactComponent`), only finitely many of which are nonzero
-on any given vector. The counit axiom says `N₀ = id`, and coassociativity, combined with the
-binomial expansion `Δ(xⁿ) = ∑ₖ (n choose k) xᵏ ⊗ xⁿ⁻ᵏ` of the primitive generator, says that
-`Nᵢ ∘ Nⱼ = (i + j choose i) Nᵢ₊ⱼ`. A point `g` then acts by `a ⊗ v ↦ ∑ᵢ a (g x)ⁱ ⊗ Nᵢ v`, so its
-difference from the identity involves only the components of positive index. Filtering `V` by the
-submodules `Vₚ` on which every `Nᵢ` with `i > p` vanishes (`coactFiltration`), that difference
-carries `Vₚ` into `Vₚ₋₁` and annihilates `V₀`; since a finitely generated comodule is `V_d` for
-some `d`, the `(d + 1)`-st power of the difference vanishes.
+The proof is the classical divided-power argument. The monomials $`x^n` form a basis of $`R[x]`
+({forward (full := TauCeti.AdditiveGroup.monomialBasis)}`monomialBasis`), so the coaction of a
+comodule $`V` can be written $`\rho(v) = \sum_n N_n(v) \otimes x^n` for a family of endomorphisms
+$`N_n` of $`V` ({forward (full := TauCeti.AdditiveGroup.coactComponent)}`coactComponent`), only
+finitely many of which are nonzero on any given vector. The counit axiom says $`N_0 = id`, and
+coassociativity, combined with the binomial expansion
+$`\Delta(x^n) = \sum_k \binom{n}{k} x^k \otimes x^{n-k}` of the primitive generator, says that
+$`N_i \circ N_j = \binom{i + j}{i} N_{i+j}`. A point $`g` then acts by
+$`a \otimes v \mapsto \sum_i a \, g(x)^i \otimes N_i(v)`, so its difference from the identity
+involves only the components of positive index. Filtering $`V` by the submodules $`V_p` on which
+every $`N_i` with $`i > p` vanishes
+({forward (full := TauCeti.AdditiveGroup.coactFiltration)}`coactFiltration`), that difference
+carries $`V_p` into $`V_{p-1}` and annihilates $`V_0`; since a finitely generated comodule is $`V_d`
+for some $`d`, the $`(d + 1)`-st power of the difference vanishes.
 
 ## Main definitions
 
-* `TauCeti.AdditiveGroup.monomialBasis`: the monomials `xⁿ` as a basis of `R[x]`, with
-  `TauCeti.AdditiveGroup.coeff` its coordinate functionals.
-* `TauCeti.AdditiveGroup.coactComponent`: the `n`-th divided-power component `Nₙ` of the coaction
-  of an `R[x]`-comodule, and `TauCeti.AdditiveGroup.coactDecomposition` the family of all of them.
-* `TauCeti.AdditiveGroup.coactFiltration`: the divided-power filtration of an `R[x]`-comodule.
+* {forward}`TauCeti.AdditiveGroup.monomialBasis`: the monomials $`x^n` as a basis of $`R[x]`, with
+  {forward}`TauCeti.AdditiveGroup.coeff` its coordinate functionals.
+* {forward}`TauCeti.AdditiveGroup.coactComponent`: the $`n`-th divided-power component $`N_n` of the
+  coaction of an $`R[x]`-comodule, and {forward}`TauCeti.AdditiveGroup.coactDecomposition` the
+  family of all of them.
+* {forward}`TauCeti.AdditiveGroup.coactFiltration`: the divided-power filtration of an
+  $`R[x]`-comodule.
 
 ## Main results
 
-* `TauCeti.AdditiveGroup.coactComponent_coactComponent`: the divided-power components compose by
-  the binomial rule `Nᵢ ∘ Nⱼ = (i + j choose i) Nᵢ₊ⱼ`.
-* `TauCeti.AdditiveGroup.exists_coactFiltration_eq_top`: the filtration of a finitely generated
-  comodule is exhausted at a finite stage.
-* `TauCeti.AdditiveGroup.exists_ne_zero_coact_eq_tmul_one`: **Kolchin's theorem for `𝔾ₐ`**, every
-  nonzero comodule over `R[x]` contains a nonzero fixed vector.
-* `TauCeti.AdditiveGroup.isNilpotent_endOfPoint_sub_one` and
-  `TauCeti.AdditiveGroup.isUnipotentPoint`: **every point of `𝔾ₐ` is unipotent.**
-* `TauCeti.AdditiveGroup.smoothUnipotentCommHopfAlgProperty_coordinateHopfAlgebra`: **`𝔾ₐ` over a
-  field is a smooth unipotent affine group**, together with the geometric-point form
-  `TauCeti.AdditiveGroup.geometricallyUnipotentPointsCommHopfAlgProperty_coordinateHopfAlgebra`.
-* `TauCeti.AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`: **`𝔾ₐ` over a field
-  is unipotent** in the comodule sense, every nonzero representation having a nonzero fixed vector.
+* {forward}`TauCeti.AdditiveGroup.coactComponent_coactComponent`: the divided-power components
+  compose by the binomial rule $`N_i \circ N_j = \binom{i + j}{i} N_{i+j}`.
+* {forward}`TauCeti.AdditiveGroup.exists_coactFiltration_eq_top`: the filtration of a finitely
+  generated comodule is exhausted at a finite stage.
+* {forward}`TauCeti.AdditiveGroup.exists_ne_zero_coact_eq_tmul_one`: *Kolchin's theorem for
+  $`\mathbb{G}_a`*, every nonzero comodule over $`R[x]` contains a nonzero fixed vector.
+* {forward}`TauCeti.AdditiveGroup.isNilpotent_endOfPoint_sub_one` and
+  {forward}`TauCeti.AdditiveGroup.isUnipotentPoint`: *every point of $`\mathbb{G}_a` is unipotent.*
+* {forward}`TauCeti.AdditiveGroup.smoothUnipotentCommHopfAlgProperty_coordinateHopfAlgebra`:
+  *$`\mathbb{G}_a` over a field is a smooth unipotent affine group*, together with the
+  geometric-point form
+  {forward}`TauCeti.AdditiveGroup.geometricallyUnipotentPointsCommHopfAlgProperty_coordinateHopfAlgebra`.
+* {forward}`TauCeti.AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`:
+  *$`\mathbb{G}_a` over a field is unipotent* in the comodule sense, every nonzero representation
+  having a nonzero fixed vector.
 
 ## Implementation notes
 
 The component calculations reuse the coefficient-functional API in
-`TauCeti.Algebra.Coalgebra.Comodule.Basic`. The same API underlies the weight decomposition of a
-comodule over a monoid algebra. The coalgebra-specific calculations differ: group-like basis
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Basic`. The same API underlies the weight decomposition
+of a comodule over a monoid algebra. The coalgebra-specific calculations differ: group-like basis
 elements give orthogonal idempotents there, while the primitive generator here gives the binomial
 composition rule and hence a filtration rather than a splitting.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and I.7.8.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §8.3.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and I.7.8.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §8.3.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -88,8 +100,8 @@ section MonomialBasis
 
 variable (R : Type u) [CommSemiring R]
 
-/-- **The monomials `xⁿ` in the coordinate `x = ι(1)` form a basis of the coordinate algebra
-`R[x] = SymmetricAlgebra R R` of the additive group.** -/
+/-- *The monomials $`x^n` in the coordinate $`x = \iota(1)` form a basis of the coordinate algebra
+$`R[x] =` {lean}`SymmetricAlgebra R R` of the additive group.* -/
 noncomputable def monomialBasis : Basis ℕ R (SymmetricAlgebra R R) :=
   (Basis.symmetricAlgebra (Basis.singleton Unit R)).reindex (Finsupp.uniqueEquiv ())
 
@@ -103,12 +115,13 @@ theorem monomialBasis_apply (n : ℕ) :
     ← MvPolynomial.X_pow_eq_monomial, map_pow, SymmetricAlgebra.equivMvPolynomial_symm_X,
     Basis.singleton_apply]
 
-/-- The `n`-th coefficient functional of the coordinate algebra of `𝔾ₐ`: the coefficient of the
-monomial `xⁿ`. -/
+/-- The {lean}`n`-th coefficient functional of the coordinate algebra of $`\mathbb{G}_a`: the
+coefficient of the monomial $`x^n`. -/
 noncomputable def coeff (n : ℕ) : SymmetricAlgebra R R →ₗ[R] R :=
   (monomialBasis R).coord n
 
-/-- The `n`-th coefficient functional is the `n`-th coordinate of the basis of monomials. -/
+/-- The {lean}`n`-th coefficient functional is the {lean}`n`-th coordinate of the basis of
+monomials. -/
 theorem coeff_eq_coord (n : ℕ) : coeff R n = (monomialBasis R).coord n := (rfl)
 
 @[simp]
@@ -116,7 +129,7 @@ theorem coeff_pow (m n : ℕ) :
     coeff R n ((ι R R 1 : SymmetricAlgebra R R) ^ m) = if m = n then 1 else 0 := by
   rw [coeff, ← monomialBasis_apply R m, Basis.coord_apply, Basis.repr_self_apply]
 
-/-- The coefficient of `x⁰` is the counit. -/
+/-- The coefficient of $`x^0` is the counit. -/
 theorem coeff_zero_eq_counit :
     coeff R 0 = Coalgebra.counit (R := R) (A := SymmetricAlgebra R R) := by
   refine (monomialBasis R).ext fun n => ?_
@@ -125,9 +138,9 @@ theorem coeff_zero_eq_counit :
   simp only [Bialgebra.counitAlgHom_apply, SymmetricAlgebra.counit_ι]
   cases n <;> simp
 
-/-- **The coefficient functionals are a divided-power system.** Pairing the `i`-th and `j`-th
-coefficients across the comultiplication returns `(i + j choose i)` times the `(i + j)`-th
-coefficient. -/
+/-- *The coefficient functionals are a divided-power system.* Pairing the {lean}`i`-th and
+{lean}`j`-th coefficients across the comultiplication returns {lean}`(i + j).choose i` times the
+$`(i + j)`-th coefficient. -/
 theorem coeff_comp_tensorComponent_comp_comul (i j : ℕ) :
     coeff R i ∘ₗ _root_.LinearMap.tensorComponent (coeff R j) ∘ₗ
         Coalgebra.comul (R := R) (A := SymmetricAlgebra R R) =
@@ -157,8 +170,8 @@ theorem coeff_comp_tensorComponent_comp_comul (i j : ℕ) :
     · simp [hmi]
 
 variable {R} in
-/-- The coordinates of a tensor `t ∈ M ⊗ R[x]` in the monomial basis are its contractions with
-the coefficient functionals. -/
+/-- The coordinates of a tensor $`t \in M \otimes R[x]` in the monomial basis are its contractions
+with the coefficient functionals. -/
 theorem _root_.TensorProduct.equivFinsuppOfBasisRight_additiveGroupMonomialBasis_apply
     {M : Type*} [AddCommMonoid M] [Module R M] (t : M ⊗[R] SymmetricAlgebra R R) (n : ℕ) :
     TensorProduct.equivFinsuppOfBasisRight (monomialBasis R) t n =
@@ -167,7 +180,7 @@ theorem _root_.TensorProduct.equivFinsuppOfBasisRight_additiveGroupMonomialBasis
     LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
 
 variable {R} in
-/-- **The coefficient functionals separate tensors**: two elements of `M ⊗ R[x]` with the same
+/-- *The coefficient functionals separate tensors*: two elements of $`M \otimes R[x]` with the same
 contraction against every coefficient functional are equal. -/
 theorem tensor_eq_of_forall_tensorComponent_coeff_eq {M : Type*} [AddCommMonoid M] [Module R M]
     {s t : M ⊗[R] SymmetricAlgebra R R}
@@ -185,8 +198,9 @@ section CoactComponent
 variable (R : Type u) [CommSemiring R] (V : Type v) [AddCommMonoid V] [Module R V]
 variable [Comodule R (SymmetricAlgebra R R) V]
 
-/-- **The `n`-th divided-power component of the coaction** of a comodule over the coordinate
-algebra of `𝔾ₐ`: writing the coaction as `ρ v = ∑ₙ Nₙ v ⊗ xⁿ`, this is `Nₙ`. -/
+/-- *The {lean}`n`-th divided-power component of the coaction* of a comodule over the coordinate
+algebra of $`\mathbb{G}_a`: writing the coaction as $`\rho(v) = \sum_n N_n(v) \otimes x^n`, this is
+$`N_n`. -/
 noncomputable def coactComponent (n : ℕ) : V →ₗ[R] V :=
   Comodule.coactComponent (R := R) (C := SymmetricAlgebra R R) (M := V) (coeff R n)
 
@@ -204,8 +218,9 @@ theorem coactComponent_zero : coactComponent R V 0 = LinearMap.id := by
     LinearMap.comp_apply, Comodule.lTensor_counit_coact]
   simp
 
-/-- **The divided-power components compose by the binomial rule** `Nᵢ ∘ Nⱼ = (i + j choose i)
-Nᵢ₊ⱼ`. This is coassociativity of the coaction, read off in the monomial basis. -/
+/-- *The divided-power components compose by the binomial rule*
+$`N_i \circ N_j = \binom{i + j}{i} N_{i+j}`. This is coassociativity of the coaction, read off in
+the monomial basis. -/
 @[simp]
 theorem coactComponent_coactComponent (i j : ℕ) (v : V) :
     coactComponent R V i (coactComponent R V j v) =
@@ -222,9 +237,9 @@ variable (R : Type u) [CommSemiring R] (V : Type v) [AddCommMonoid V] [Module R 
 
 variable [Comodule R (SymmetricAlgebra R R) V]
 
-/-- **The divided-power decomposition of the coaction**, as a finitely supported family: writing
-`ρ v = ∑ₙ Nₙ v ⊗ xⁿ`, this collects the vectors `Nₙ v`, only finitely many of which are
-nonzero. -/
+/-- *The divided-power decomposition of the coaction*, as a finitely supported family: writing
+$`\rho(v) = \sum_n N_n(v) \otimes x^n`, this collects the vectors $`N_n v`, only finitely many of
+which are nonzero. -/
 noncomputable def coactDecomposition : V →ₗ[R] (ℕ →₀ V) :=
   (TensorProduct.equivFinsuppOfBasisRight (monomialBasis R)).toLinearMap ∘ₗ
     Comodule.coact (R := R) (C := SymmetricAlgebra R R)
@@ -235,7 +250,8 @@ theorem coactDecomposition_apply (v : V) (n : ℕ) :
   rw [coactDecomposition, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.equivFinsuppOfBasisRight_additiveGroupMonomialBasis_apply, coactComponent_apply]
 
-/-- The coaction is recovered from its divided-power components: `ρ v = ∑ₙ Nₙ v ⊗ xⁿ`. -/
+/-- The coaction is recovered from its divided-power components:
+$`\rho(v) = \sum_n N_n(v) \otimes x^n`. -/
 theorem coact_eq_sum (v : V) :
     Comodule.coact (R := R) (C := SymmetricAlgebra R R) v =
       (coactDecomposition R V v).sum fun i w =>
@@ -253,9 +269,9 @@ section Filtration
 variable (R : Type u) [CommSemiring R] (V : Type v) [AddCommMonoid V] [Module R V]
 variable [Comodule R (SymmetricAlgebra R R) V]
 
-/-- **The divided-power filtration of a `𝔾ₐ`-comodule**: the `p`-th step consists of the vectors
-whose divided-power components above `p` all vanish. Equivalently, it is the preimage under the
-coaction of `V ⊗ (R ⊕ Rx ⊕ ⋯ ⊕ Rxᵖ)`. -/
+/-- *The divided-power filtration of a $`\mathbb{G}_a`-comodule*: the {lean}`p`-th step consists of
+the vectors whose divided-power components above {lean}`p` all vanish. Equivalently, it is the
+preimage under the coaction of $`V \otimes (R \oplus Rx \oplus \cdots \oplus Rx^p)`. -/
 noncomputable def coactFiltration (p : ℕ) : Submodule R V :=
   ⨅ i ∈ Set.Ioi p, LinearMap.ker (coactComponent R V i)
 
@@ -281,7 +297,7 @@ theorem coactComponent_mem_coactFiltration {p i : ℕ} (hi : 0 < i) {v : V}
   intro j hj
   rw [coactComponent_coactComponent, (mem_coactFiltration R).1 hv (j + i) (by omega), smul_zero]
 
-/-- **The divided-power filtration of a finitely generated comodule is exhaustive.** Each vector
+/-- *The divided-power filtration of a finitely generated comodule is exhaustive.* Each vector
 has only finitely many nonzero divided-power components, and finitely many generators bound them
 all at once. -/
 theorem exists_coactFiltration_eq_top [Module.Finite R V] :
@@ -307,7 +323,7 @@ variable [Comodule R (SymmetricAlgebra R R) V]
 variable {V}
 
 /-- The zeroth step of the divided-power filtration is the set of fixed vectors: a vector has
-coaction `v ↦ v ⊗ 1` exactly when all its positive divided-power components vanish. -/
+coaction $`v \mapsto v \otimes 1` exactly when all its positive divided-power components vanish. -/
 theorem mem_coactFiltration_zero_iff {v : V} :
     v ∈ coactFiltration R V 0 ↔
       Comodule.coact (R := R) (C := SymmetricAlgebra R R) v =
@@ -323,11 +339,11 @@ theorem mem_coactFiltration_zero_iff {v : V} :
       ← pow_zero (ι R R 1 : SymmetricAlgebra R R), coeff_pow, ite_eq_right (by omega),
       zero_smul]
 
-/-- **Kolchin's theorem for `𝔾ₐ`**: every nonzero vector of a comodule over the coordinate
+/-- *Kolchin's theorem for $`\mathbb{G}_a`*: every nonzero vector of a comodule over the coordinate
 algebra of the additive group produces a nonzero fixed vector, over an arbitrary base and with no
-finiteness hypothesis. The witness is the top nonvanishing divided-power component `Nᵢ v`: by the
-binomial composition rule each further component of it is a component of `v` of strictly larger
-index, which vanishes by maximality. -/
+finiteness hypothesis. The witness is the top nonvanishing divided-power component $`N_i v`: by the
+binomial composition rule each further component of it is a component of {lean}`v` of strictly
+larger index, which vanishes by maximality. -/
 theorem exists_ne_zero_coact_eq_tmul_one {v : V} (hv : v ≠ 0) :
     ∃ w : V, w ≠ 0 ∧ Comodule.coact (R := R) (C := SymmetricAlgebra R R) w =
       w ⊗ₜ[R] (1 : SymmetricAlgebra R R) := by
@@ -360,8 +376,8 @@ variable (R : Type u) [CommSemiring R] (V : Type v) [AddCommMonoid V] [Module R 
 variable [Comodule R (SymmetricAlgebra R R) V]
 variable {A : Type w} [CommSemiring A] [Algebra R A]
 
-/-- **A point of `𝔾ₐ` acts through the divided-power components of the coaction.** A point with
-parameter `g x` sends `a ⊗ v` to `∑ᵢ a (g x)ⁱ ⊗ Nᵢ v`. -/
+/-- *A point of $`\mathbb{G}_a` acts through the divided-power components of the coaction.* A point
+with parameter $`g(x)` sends $`a \otimes v` to $`\sum_i a \, g(x)^i \otimes N_i(v)`. -/
 theorem endOfPoint_tmul_eq_sum (g : SymmetricAlgebra R R →ₐ[R] A) (a : A) (v : V) :
     Comodule.endOfPoint V g (a ⊗ₜ[R] v) =
       (coactDecomposition R V v).sum fun i w =>
@@ -415,8 +431,8 @@ theorem endOfPoint_sub_one_tmul_mem (g : SymmetricAlgebra R R →ₐ[R] A) (a : 
   exact Submodule.tmul_mem_baseChange_of_mem _
     (coactComponent_mem_coactFiltration R V (Nat.pos_of_ne_zero (Finset.ne_of_mem_erase hi)) hv)
 
-/-- **The action of a point is unipotent on each step of the filtration**: on the base change of
-the `p`-th step, the `(p + 1)`-st power of the action minus the identity vanishes. -/
+/-- *The action of a point is unipotent on each step of the filtration*: on the base change of
+the {lean}`p`-th step, the $`(p + 1)`-st power of the action minus the identity vanishes. -/
 theorem pow_endOfPoint_sub_one_apply_eq_zero (g : SymmetricAlgebra R R →ₐ[R] A) (p : ℕ)
     {z : A ⊗[R] V} (hz : z ∈ (coactFiltration R V p).baseChange A) :
     ((Comodule.endOfPoint V g - 1) ^ (p + 1)) z = 0 := by
@@ -439,7 +455,7 @@ theorem pow_endOfPoint_sub_one_apply_eq_zero (g : SymmetricAlgebra R R →ₐ[R]
     rw [pow_succ, mul_apply_eq_comp]
     exact ih (h hz)
 
-/-- **Every point of `𝔾ₐ` acts unipotently on every finitely generated comodule.** -/
+/-- *Every point of $`\mathbb{G}_a` acts unipotently on every finitely generated comodule.* -/
 theorem isNilpotent_endOfPoint_sub_one [Module.Finite R V]
     (g : SymmetricAlgebra R R →ₐ[R] A) :
     IsNilpotent (Comodule.endOfPoint V g - 1) := by
@@ -456,31 +472,31 @@ section AffineGroup
 
 variable (R : Type u) [CommRing R]
 
-/-- **Every point of the additive group is unipotent.** A point of `𝔾ₐ` valued in a commutative
-`R`-algebra acts on every finitely generated comodule, over a field on every finite-dimensional
-representation, by a unipotent automorphism. -/
+/-- *Every point of the additive group is unipotent.* A point of $`\mathbb{G}_a` valued in a
+commutative {lean}`R`-algebra acts on every finitely generated comodule, over a field on every
+finite-dimensional representation, by a unipotent automorphism. -/
 theorem isUnipotentPoint {A : Type w} [CommRing A] [Algebra R A]
     (g : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     HopfAlgebra.IsUnipotentPoint g := by
   rw [HopfAlgebra.isUnipotentPoint_iff_forall_isNilpotent_endOfPoint_sub_one]
   exact fun M => isNilpotent_endOfPoint_sub_one R M g.ofConv
 
-/-- **The additive group has only unipotent geometric points.** -/
+/-- *The additive group has only unipotent geometric points.* -/
 theorem geometricallyUnipotentPointsCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] :
     geometricallyUnipotentPointsCommHopfAlgProperty k (coordinateHopfAlgebra k) := by
   rw [geometricallyUnipotentPointsCommHopfAlgProperty_iff]
   exact fun g => isUnipotentPoint k g
 
-/-- **The additive group `𝔾ₐ` is a smooth unipotent affine group.** -/
+/-- *The additive group $`\mathbb{G}_a` is a smooth unipotent affine group.* -/
 theorem smoothUnipotentCommHopfAlgProperty_coordinateHopfAlgebra (k : Type u) [Field k] :
     smoothUnipotentCommHopfAlgProperty k
       (FiniteTypeCommHopfAlgCat.of k (SymmetricAlgebra k k)) := by
   rw [smoothUnipotentCommHopfAlgProperty_iff]
   exact ⟨inferInstance, fun g => isUnipotentPoint k g⟩
 
-/-- **The additive group is unipotent** over every field: every nonzero comodule over its
-coordinate algebra `k[x]` has a nonzero fixed vector. -/
+/-- *The additive group is unipotent* over every field: every nonzero comodule over its
+coordinate algebra $`k[x]` has a nonzero fixed vector. -/
 theorem unipotentCommHopfAlgProperty_coordinateHopfAlgebra (k : Type u) [Field k] :
     unipotentCommHopfAlgProperty k (coordinateHopfAlgebra k) :=
   (unipotentCommHopfAlgProperty_iff k _).mpr fun M _ _ _ _ _ => by

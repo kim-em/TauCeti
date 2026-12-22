@@ -8,49 +8,57 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.DiagonalTorus
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.DetKernel
 public import TauCeti.LinearAlgebra.QuadraticForm.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal torus of `ker(det) ⊆ O(q_l)` over every ring
+# The diagonal torus of $`\ker(\det) \subseteq O(q_l)` over every ring
 
-Let `q_l(x) = Σ_{2i < l} x_i x_{l-1-i}` be the standard split form on `Rˡ`
-(`TauCeti.QuadraticForm.splitForm`), over any commutative ring `R`, with no assumption on `2`.
-With `n = l / 2`, the diagonal matrices
+Let $`q_l(x) = \Sigma_{2i < l} x_i x_{l-1-i}` be the standard split form on $`R^l`
+({name}`TauCeti.QuadraticForm.splitForm`), over any commutative ring $`R`, with no assumption on
+$`2`. With $`n = l / 2`, the diagonal matrices
 
-```text
+```
 diag(t₁, …, tₙ, (1), tₙ⁻¹, …, t₁⁻¹)
 ```
 
-(the middle entry `1` only for odd `l`) preserve `q_l`, since each hyperbolic pair
-`x_i x_{l-1-i}` is multiplied by `t_i t_i⁻¹ = 1`, and have determinant one. So the rank-`n` split
-torus embeds in the determinant-one subgroup scheme `ker(det) ⊆ O(q_l)`, which for odd `l` is the
-special orthogonal group scheme `SO(q_l)` of the split form. Its diagonal entries are the
-characters of the weights `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusWeight` (`±εᵢ`, and
-`0` in the middle), the same as for the diagonal torus of `SO_l^J`.
+(the middle entry $`1` only for odd $`l`) preserve $`q_l`, since each hyperbolic pair
+$`x_i x_{l-1-i}` is multiplied by $`t_i t_i^{-1} = 1`, and have determinant one. So the rank-$`n`
+split torus embeds in the determinant-one subgroup scheme $`\ker(\det) \subseteq O(q_l)`, which for
+odd $`l` is the special orthogonal group scheme $`\operatorname{SO}(q_l)` of the split form. Its
+diagonal entries are the characters of the weights
+{name}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusWeight` ($`\pm\varepsilon_i`, and $`0` in
+the middle), the same as for the diagonal torus of $`\operatorname{SO}_l^J`.
 
 The coordinate morphism factors the general-linear weight torus through the quotient defining
-`ker(det) ⊆ O(q_l)`; the needed vanishing is checked on the universal point of the torus.
+$`\ker(\det) \subseteq O(q_l)`; the needed vanishing is checked on the universal point of the torus.
 
 ## Main declarations
 
-In the namespace `TauCeti.AntidiagonalSpecialOrthogonal`:
+In the namespace TauCeti.AntidiagonalSpecialOrthogonal:
 
-* `diagGL_torusCharacter_mem_detKernelPointsSubgroup_splitForm`: the diagonal matrix of a torus
-  point lies in `ker(det) ⊆ O(q_l)`.
-* `splitFormDiagonalTorusCoordinateMap`: the coordinate morphism of the diagonal torus of
-  `ker(det) ⊆ O(q_l)`, with `mkQuotient_comp_splitFormDiagonalTorusCoordinateMap` and
-  `splitFormDiagonalTorusCoordinateMap_surjective` (a closed subgroup over every ring).
-* `detKernelPointsMulEquiv_splitFormDiagonalTorusPoints`: on points, `t` goes to
-  `diag(t₁, …, tₙ, (1), tₙ⁻¹, …, t₁⁻¹)`.
-* `splitFormDiagonalTorus`: the morphism of group schemes from the split torus.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.diagGL_torusCharacter_mem_detKernelPointsSubgroup_splitForm)}`diagGL_torusCharacter_mem_detKernelPointsSubgroup_splitForm`:
+  the diagonal matrix of a torus point lies in $`\ker(\det) \subseteq O(q_l)`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.splitFormDiagonalTorusCoordinateMap)}`splitFormDiagonalTorusCoordinateMap`:
+  the coordinate morphism of the diagonal torus of $`\ker(\det) \subseteq O(q_l)`, with
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.mkQuotient_comp_splitFormDiagonalTorusCoordinateMap)}`mkQuotient_comp_splitFormDiagonalTorusCoordinateMap`
+  and
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.splitFormDiagonalTorusCoordinateMap_surjective)}`splitFormDiagonalTorusCoordinateMap_surjective`
+  (a closed subgroup over every ring).
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.detKernelPointsMulEquiv_splitFormDiagonalTorusPoints)}`detKernelPointsMulEquiv_splitFormDiagonalTorusPoints`:
+  on points, $`t` goes to $`\operatorname{diag}(t_1, \ldots, t_n, (1), t_n^{-1}, \ldots, t_1^{-1})`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.splitFormDiagonalTorus)}`splitFormDiagonalTorus`:
+  the morphism of group schemes from the split torus.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3, for the diagonal maximal tori of the
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3, for the diagonal maximal tori of the
   orthogonal groups.
-* B. Conrad, *Reductive group schemes*, Appendix C, for the special orthogonal group scheme of
+* B. Conrad, _Reductive group schemes_, Appendix C, for the special orthogonal group scheme of
   the standard split form over any ring.
 * The construction follows
-  `TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.DiagonalTorus`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.DiagonalTorus`.
 -/
 
 public section
@@ -65,9 +73,9 @@ universe u w
 
 variable (R : Type u) [CommRing R] (l : ℕ)
 
-/-- **The diagonal matrix of a torus point lies in `ker(det) ⊆ O(q_l)`**: the diagonal entries in
-mirror-image positions are inverse to each other, so `q_l` is preserved, and their product is
-`1`. -/
+/-- *The diagonal matrix of a torus point lies in $`\ker(\det) \subseteq O(q_l)`*: the diagonal
+entries in mirror-image positions are inverse to each other, so $`q_l` is preserved, and their
+product is $`1`. -/
 theorem diagGL_torusCharacter_mem_detKernelPointsSubgroup_splitForm {A : Type w} [CommRing A]
     [Algebra R A] (s : ULift.{u} (Fin (l / 2)) → Aˣ) :
     GeneralLinearGroup.diagonal (fun i ↦ torusCharacter s (diagonalTorusWeight.{u} l i)) ∈
@@ -84,8 +92,8 @@ theorem diagGL_torusCharacter_mem_detKernelPointsSubgroup_splitForm {A : Type w}
   · rw [GeneralLinearGroup.coe_diagonal_apply, det_diagonal,
       prod_torusCharacter_diagonalTorusWeight]
 
-/-- The general-linear weight torus of `diagonalTorusWeight` kills the Hopf ideal of
-`ker(det) ⊆ O(q_l)`. -/
+/-- The general-linear weight torus of {name}`diagonalTorusWeight` kills the Hopf ideal of
+$`\ker(\det) \subseteq O(q_l)`. -/
 theorem detKernelHopfIdeal_splitForm_toIdeal_le_ker_weightTorusCoordinateMap :
     (QuadraticOrthogonal.detKernelHopfIdeal R l (splitForm R l)).toIdeal ≤
       RingHom.ker (GeneralLinear.weightTorusCoordinateMap
@@ -100,10 +108,10 @@ theorem detKernelHopfIdeal_splitForm_toIdeal_le_ker_weightTorusCoordinateMap :
   rw [h]
   exact diagGL_torusCharacter_mem_detKernelPointsSubgroup_splitForm R l _
 
-/-- **The coordinate morphism of the diagonal torus of `ker(det) ⊆ O(q_l)`**, over every
-commutative ring: the general-linear weight torus of `diagonalTorusWeight`, factored through the
-quotient defining `ker(det) ⊆ O(q_l)`. Its direction is opposite to the represented group-scheme
-morphism. -/
+/-- *The coordinate morphism of the diagonal torus of $`\ker(\det) \subseteq O(q_l)`*, over every
+commutative ring: the general-linear weight torus of {name}`diagonalTorusWeight`, factored through
+the quotient defining $`\ker(\det) \subseteq O(q_l)`. Its direction is opposite to the represented
+group-scheme morphism. -/
 noncomputable def splitFormDiagonalTorusCoordinateMap :
     QuadraticOrthogonal.detKernelCoordinateHopfAlgebra R l (splitForm R l) ⟶
       (DiagonalizableGroup.coordinateRing R
@@ -112,8 +120,8 @@ noncomputable def splitFormDiagonalTorusCoordinateMap :
     (GeneralLinear.weightTorusCoordinateMap (diagonalTorusWeight l))
     (detKernelHopfIdeal_splitForm_toIdeal_le_ker_weightTorusCoordinateMap R l)
 
-/-- Restricting from `GL_l` to `ker(det) ⊆ O(q_l)` and then to the diagonal torus is the
-general-linear weight torus of `diagonalTorusWeight`. -/
+/-- Restricting from $`\operatorname{GL}_l` to $`\ker(\det) \subseteq O(q_l)` and then to the
+diagonal torus is the general-linear weight torus of {name}`diagonalTorusWeight`. -/
 @[simp]
 theorem mkQuotient_comp_splitFormDiagonalTorusCoordinateMap :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra R l)
@@ -122,23 +130,23 @@ theorem mkQuotient_comp_splitFormDiagonalTorusCoordinateMap :
       GeneralLinear.weightTorusCoordinateMap (diagonalTorusWeight l) :=
   CommHopfAlgCat.mkQuotient_comp_liftQuotient _ _ _
 
-/-- **The diagonal torus is a closed subgroup of `ker(det) ⊆ O(q_l)`**: its coordinate morphism
-is surjective over every commutative base ring. -/
+/-- *The diagonal torus is a closed subgroup of $`\ker(\det) \subseteq O(q_l)`*: its coordinate
+morphism is surjective over every commutative base ring. -/
 theorem splitFormDiagonalTorusCoordinateMap_surjective :
     Function.Surjective (splitFormDiagonalTorusCoordinateMap R l).hom :=
   CommHopfAlgCat.liftQuotient_surjective_of_surjective _ _ _
     (GeneralLinear.weightTorusCoordinateMap_surjective _ span_range_diagonalTorusWeight_eq_top)
 
-/-- The diagonal-torus homomorphism of `ker(det) ⊆ O(q_l)` on `A`-points: the component at `A`
-of the point map of `splitFormDiagonalTorusCoordinateMap`. -/
+/-- The diagonal-torus homomorphism of $`\ker(\det) \subseteq O(q_l)` on {lean}`A`-points: the
+component at {lean}`A` of the point map of {name}`splitFormDiagonalTorusCoordinateMap`. -/
 noncomputable def splitFormDiagonalTorusPoints (A : Type w) [CommRing A] [Algebra R A] :
     WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A) →*
       WithConv (QuadraticOrthogonal.detKernelCoordinateHopfAlgebra R l (splitForm R l) →ₐ[R] A) :=
   ((CommHopfAlgCat.Hom.mapPointsFunctor (splitFormDiagonalTorusCoordinateMap R l)).app
     (CommAlgCat.of R A)).hom
 
-/-- `splitFormDiagonalTorusPoints` is the component of the point map of
-`splitFormDiagonalTorusCoordinateMap`. -/
+/-- {name}`splitFormDiagonalTorusPoints` is the component of the point map of
+{name}`splitFormDiagonalTorusCoordinateMap`. -/
 theorem splitFormDiagonalTorusPoints_apply (A : Type w) [CommRing A] [Algebra R A]
     (p : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A)) :
     splitFormDiagonalTorusPoints R l A p =
@@ -146,9 +154,10 @@ theorem splitFormDiagonalTorusPoints_apply (A : Type w) [CommRing A] [Algebra R 
         (CommAlgCat.of R A) p :=
   (rfl)
 
-/-- **The diagonal torus of `ker(det) ⊆ O(q_l)` on points.** A point `t` of the split torus goes
-to the diagonal matrix whose `i`-th entry is the character of `diagonalTorusWeight l i`:
-`diag(t₁, …, tₙ, (1), tₙ⁻¹, …, t₁⁻¹)`. -/
+/-- *The diagonal torus of $`\ker(\det) \subseteq O(q_l)` on points.* A point $`t` of the split
+torus goes to the diagonal matrix whose $`i`-th entry is the character of
+{forward_lean}`diagonalTorusWeight l i`:
+$`\operatorname{diag}(t_1, \ldots, t_n, (1), t_n^{-1}, \ldots, t_1^{-1})`. -/
 theorem detKernelPointsMulEquiv_splitFormDiagonalTorusPoints (A : Type w) [CommRing A]
     [Algebra R A]
     (p : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A)) :
@@ -166,8 +175,9 @@ theorem detKernelPointsMulEquiv_splitFormDiagonalTorusPoints (A : Type w) [CommR
   exact GeneralLinear.pointsMulEquiv_mapPointsFunctor_weightTorusCoordinateMap _
     (CommAlgCat.of R A) p
 
-/-- **The diagonal torus of `ker(det) ⊆ O(q_l)`** as a group-scheme morphism from the rank-`l / 2`
-split torus, over every commutative ring; for odd `l` the target is `SO(q_l)`. -/
+/-- *The diagonal torus of $`\ker(\det) \subseteq O(q_l)`* as a group-scheme morphism from the
+rank-$`l / 2` split torus, over every commutative ring; for odd {lean}`l` the target is
+$`\operatorname{SO}(q_l)`. -/
 noncomputable def splitFormDiagonalTorus :
     SplitTorus.groupScheme R (ULift.{u} (Fin (l / 2))) ⟶
       QuadraticOrthogonal.detKernelGroupScheme R l (splitForm R l) :=

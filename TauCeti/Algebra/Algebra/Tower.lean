@@ -8,61 +8,71 @@ module
 public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra towers: restriction of scalars and reversing a tower
 
-Restricting the scalars of an `S`-algebra homomorphism along `R → S` (`AlgHom.restrictScalars`)
-commutes with composition. Mathlib records injectivity of `AlgHom.restrictScalars` and its
-interaction with the underlying ring and linear maps, but not this composition law, which is what a
-rewrite needs when a composite homomorphism is restricted and then fed to a construction that is
-functorial in `R`-algebra homomorphisms.
+Restricting the scalars of an $`S`-algebra homomorphism along $`R \to S`
+({name}`AlgHom.restrictScalars`) commutes with composition. Mathlib records injectivity of
+{name}`AlgHom.restrictScalars` and its interaction with the underlying ring and linear maps, but not
+this composition law, which is what a rewrite needs when a composite homomorphism is restricted and
+then fed to a construction that is functorial in $`R`-algebra homomorphisms.
 
-When `algebraMap R S` has a right inverse `algebraMap S R`, for instance when it is bijective, a
-tower `R → S → M` can be reversed to a tower `S → R → M`, so that invariants of `M` relative to
-two isomorphic base rings can be compared through tower formulas in both directions.
+When {name}`algebraMap` from $`R` to $`S` has a right inverse {name}`algebraMap` from $`S` to $`R`,
+for instance when it is bijective, a tower $`R \to S \to M` can be reversed to a tower
+$`S \to R \to M`, so that invariants of $`M` relative to two isomorphic base rings can be compared
+through tower formulas in both directions.
 
-An `R`-algebra structure on an `S`-algebra `A` is determined by the scalar tower condition: every
-`R`-algebra structure with `IsScalarTower R S A` is the one obtained by restricting scalars along
-`R → S`. This identifies a restricted-scalars structure, such as the real algebra structure on
-operators over an `RCLike` field, with the structure an instance provides in a concrete case.
+An $`R`-algebra structure on an $`S`-algebra $`A` is determined by the scalar tower condition: every
+$`R`-algebra structure with {name}`IsScalarTower` for $`R`, $`S`, $`A` is the one obtained by
+restricting scalars along $`R \to S`. This identifies a restricted-scalars structure, such as the
+real algebra structure on operators over an
+{name (scope := "Mathlib.Analysis.RCLike.Basic")}`RCLike` field, with the structure an instance
+provides in a concrete case.
 
 ## Main results
 
-* `LinearMap.restrictScalars_extendScalarsOfSurjective` and
-  `LinearMap.extendScalarsOfSurjectiveEquiv_symm_apply` identify restriction of scalars
+* {forward}`LinearMap.restrictScalars_extendScalarsOfSurjective` and
+  {forward}`LinearMap.extendScalarsOfSurjectiveEquiv_symm_apply` identify restriction of scalars
   as the inverse of extension along a surjective algebra map.
-* `AlgEquiv.restrictScalars_smul` and `AlgEquiv.restrictScalarsHom_smul`: restricting the base
-  ring preserves the action of an automorphism on the algebra.
-* `AlgHom.restrictScalars_self` identifies `f.restrictScalars S` with `f` for an
-  `S`-algebra homomorphism restricted along the identity.
-* `AlgHom.restrictScalars_comp`: `(f.comp g).restrictScalars R = (f.restrictScalars R).comp
-  (g.restrictScalars R)`.
-* `TauCeti.IsScalarTower.toAlgHom_self`: the structure map from an algebra to itself is the
+* {forward}`AlgEquiv.restrictScalars_smul` and {forward}`AlgEquiv.restrictScalarsHom_smul`:
+  restricting the base ring preserves the action of an automorphism on the algebra.
+* {forward}`AlgHom.restrictScalars_self` identifies {name}`AlgHom.restrictScalars` applied to $`S`
+  and $`f` with $`f` for an $`S`-algebra homomorphism restricted along the identity.
+* {forward}`AlgHom.restrictScalars_comp`:
+  $`\operatorname{restrictScalars}_R(f \circ g) = \operatorname{restrictScalars}_R(f) \circ \operatorname{restrictScalars}_R(g)`.
+* {forward}`TauCeti.IsScalarTower.toAlgHom_self`: the structure map from an algebra to itself is the
   identity as a homomorphism over the base.
-* `IsScalarTower.of_algebraMap_rightInverse`: a tower `R → S → M` gives a tower `S → R → M` when
-  `algebraMap S R` is a right inverse of `algebraMap R S`.
-* `Algebra.restrictScalars_eq`: an `R`-algebra structure on `A` compatible with the `S`-algebra
-  structure is `Algebra.restrictScalars R S A`.
-* `AlgEquiv.toRingEquiv_algebraMap_of_tower`: an `S`-algebra isomorphism fixes the image of `R`,
-  stated as a compatibility of the underlying ring isomorphism along `RingEquiv.refl R`.
-* `AlgHom.isScalarTower_compHom`: restricting a module action along an `R`-algebra homomorphism
-  preserves the scalar tower with `R`.
-* `AlgHom.lsmul_compHom`: for the module structure defined by a representation
-  `φ : A →ₐ[R] Module.End R M`, the action `Algebra.lsmul R R M` is `φ`.
-* `AlgHom.exists_linearEquiv_iff_nonempty_linearEquiv`: a linear equivalence intertwining two
-  representations exists if and only if the modules they define are isomorphic.
-* `IsScalarTower.linearMap_eq_restrictScalars_comp`: in a tower `R → S → A`, the structure map
-  `R → A` is the composite of `R → S` and `S → A` as `R`-linear maps.
-* `Submodule.annihilator_restrictScalars_span`: extending an `A`-submodule `N` by an `A`-algebra
-  `R` preserves its `A`-annihilator.
-* `Module.IsTorsionBySet.span`: if `s ⊆ A` annihilates `N`, it also annihilates the `R`-span of
-  `N`.
-* `SMulCommClass.of_isScalarTower_of_isScalarTower`: consecutive scalar towers `R → S → N` and
-  `S → K → N` with `K` a commutative monoid induce `SMulCommClass R K N`.
-* `IsScalarTower.pow_smul_eq_algebraMap_add_of_le`: scaling an equation
-  `r ^ j • z = algebraMap A B a + r ^ (j + m) • w` in a scalar tower `S → A → B` up to any
-  exponent `k ≥ j`.
+* {forward}`IsScalarTower.of_algebraMap_rightInverse`: a tower $`R \to S \to M` gives a tower
+  $`S \to R \to M` when {name}`algebraMap` from $`S` to $`R` is a right inverse of
+  {name}`algebraMap` from $`R` to $`S`.
+* {forward}`Algebra.restrictScalars_eq`: an $`R`-algebra structure on $`A` compatible with the
+  $`S`-algebra structure is {name}`Algebra.restrictScalars` for $`R`, $`S`, $`A`.
+* {forward}`AlgEquiv.toRingEquiv_algebraMap_of_tower`: an $`S`-algebra isomorphism fixes the image
+  of $`R`, stated as a compatibility of the underlying ring isomorphism along {name}`RingEquiv.refl`
+  on $`R`.
+* {forward}`AlgHom.isScalarTower_compHom`: restricting a module action along an $`R`-algebra
+  homomorphism preserves the scalar tower with $`R`.
+* {forward}`AlgHom.lsmul_compHom`: for the module structure defined by a representation $`\varphi`,
+  an $`R`-algebra homomorphism from $`A` to {name}`Module.End` of $`M` over $`R`, the action
+  {name}`Algebra.lsmul` over $`R`, $`R` on $`M` is $`\varphi`.
+* {forward}`AlgHom.exists_linearEquiv_iff_nonempty_linearEquiv`: a linear equivalence intertwining
+  two representations exists if and only if the modules they define are isomorphic.
+* {forward}`IsScalarTower.linearMap_eq_restrictScalars_comp`: in a tower $`R \to S \to A`, the
+  structure map $`R \to A` is the composite of $`R \to S` and $`S \to A` as $`R`-linear maps.
+* {forward}`Submodule.annihilator_restrictScalars_span`: extending an $`A`-submodule $`N` by an
+  $`A`-algebra $`R` preserves its $`A`-annihilator.
+* {forward}`Module.IsTorsionBySet.span`: if $`s \subseteq A` annihilates $`N`, it also annihilates
+  the $`R`-span of $`N`.
+* {forward}`SMulCommClass.of_isScalarTower_of_isScalarTower`: consecutive scalar towers
+  $`R \to S \to N` and $`S \to K \to N` with $`K` a commutative monoid induce {name}`SMulCommClass`
+  for $`R`, $`K`, $`N`.
+* {forward}`IsScalarTower.pow_smul_eq_algebraMap_add_of_le`: scaling an equation
+  $`r^j \cdot z = \operatorname{algebraMap}_{A,B}(a) + r^{j+m} \cdot w` in a scalar tower
+  $`S \to A \to B` up to any exponent $`k \ge j`.
 -/
 
 public section
@@ -114,7 +124,8 @@ theorem AlgEquiv.restrictScalarsHom_smul (g : A ≃ₐ[S] A) (x : A) :
     AlgEquiv.restrictScalarsHom R g • x = g • x := by
   rw [AlgEquiv.restrictScalarsHom_apply, AlgEquiv.restrictScalars_smul]
 
-/-- Restricting an `S`-algebra homomorphism along the identity of `S` leaves it unchanged. -/
+/-- Restricting an {lean}`S`-algebra homomorphism along the identity of {lean}`S` leaves it
+unchanged. -/
 @[simp]
 theorem AlgHom.restrictScalars_self (f : A →ₐ[S] B) : f.restrictScalars S = f :=
   AlgHom.ext (AlgHom.restrictScalars_apply S f)
@@ -126,9 +137,10 @@ theorem AlgHom.restrictScalars_comp (f : B →ₐ[S] C) (g : A →ₐ[S] B) :
     (f.comp g).restrictScalars R = (f.restrictScalars R).comp (g.restrictScalars R) :=
   rfl
 
-/-- A tower `R → S → M` gives a tower `S → R → M` when `algebraMap S R` is a right inverse of
-`algebraMap R S`. Here `M` is any type with an action of `S` and a scalar multiplication by `R`,
-for instance an `S`-algebra or an `S`-module; the tower makes `R` act through `algebraMap R S`. -/
+/-- A tower $`R \to S \to M` gives a tower $`S \to R \to M` when {lean}`algebraMap S R` is a right
+inverse of {lean}`algebraMap R S`. Here {lean}`M` is any type with an action of {lean}`S` and a
+scalar multiplication by {lean}`R`, for instance an {lean}`S`-algebra or an {lean}`S`-module; the
+tower makes {lean}`R` act through {lean}`algebraMap R S`. -/
 theorem IsScalarTower.of_algebraMap_rightInverse {M : Type*} [SMul R M] [MulAction S M]
     [IsScalarTower R S M] [Algebra S R]
     (h : Function.RightInverse (algebraMap S R) (algebraMap R S)) : IsScalarTower S R M :=
@@ -136,21 +148,23 @@ theorem IsScalarTower.of_algebraMap_rightInverse {M : Type*} [SMul R M] [MulActi
     rw [← algebraMap_smul S (s • r) m, ← algebraMap_smul S r m, Algebra.smul_def, map_mul, h s,
       mul_smul]⟩
 
-/-- An `R`-algebra structure on the `S`-algebra `A` forming a scalar tower `R → S → A` is the one
-obtained by restricting scalars along `R → S`. -/
+/-- An {lean}`R`-algebra structure on the {lean}`S`-algebra {lean}`A` forming a scalar tower
+$`R \to S \to A` is the one obtained by restricting scalars along $`R \to S`. -/
 theorem Algebra.restrictScalars_eq : Algebra.restrictScalars R S A = ‹Algebra R A› :=
   Algebra.algebra_ext _ _ fun r ↦ (IsScalarTower.algebraMap_apply R S A r).symm
 
-/-- **An isomorphism of `S`-algebras fixes the constants** of a scalar tower `R → S`, in the form
-`τ (algebraMap R A c) = algebraMap R B (σ c)` with `τ = e.toRingEquiv` and `σ = RingEquiv.refl R`.
-This is the compatibility hypothesis of semilinear transports such as
-`TauCeti.Place.equivOfRingEquiv`, which `AlgEquiv.commutes` matches only up to unfolding. -/
+/-- *An isomorphism of {lean}`S`-algebras fixes the constants* of a scalar tower $`R \to S`, in the
+form $`\tau(\operatorname{algebraMap}_{R,A}(c)) = \operatorname{algebraMap}_{R,B}(\sigma(c))` with
+$`\tau` being {lean}`e.toRingEquiv` and $`\sigma` being {lean}`RingEquiv.refl R`. This is the
+compatibility hypothesis of semilinear transports such as
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Equiv")}`TauCeti.Place.equivOfRingEquiv`,
+which {name}`AlgEquiv.commutes` matches only up to unfolding. -/
 theorem AlgEquiv.toRingEquiv_algebraMap_of_tower (e : A ≃ₐ[S] B) (c : R) :
     e.toRingEquiv (algebraMap R A c) = algebraMap R B (RingEquiv.refl R c) :=
   (e.restrictScalars R).commutes c
 
-/-- Restricting a module action along an `R`-algebra homomorphism preserves the scalar tower with
-`R`. -/
+/-- Restricting a module action along an {lean}`R`-algebra homomorphism preserves the scalar tower
+with {lean}`R`. -/
 theorem AlgHom.isScalarTower_compHom {R A B M : Type*} [CommSemiring R] [Semiring A] [Semiring B]
     [Algebra R A] [Algebra R B] [AddCommMonoid M] [Module R M] [Module B M] [IsScalarTower R B M]
     (f : A →ₐ[R] B) :
@@ -160,8 +174,9 @@ theorem AlgHom.isScalarTower_compHom {R A B M : Type*} [CommSemiring R] [Semirin
   exact IsScalarTower.of_algebraMap_smul fun r m ↦ by
     simp [MulAction.compHom_smul_def, algebraMap_smul]
 
-/-- Making `M` an `A`-module through a representation `φ : A →ₐ[R] Module.End R M`, the action
-`Algebra.lsmul R R M` of `A` on `M` is `φ` itself. -/
+/-- Making {lean}`M` an {lean}`A`-module through a representation
+{lean}`φ : A →ₐ[R] Module.End R M`, the action {name}`Algebra.lsmul` over $`R`, $`R` on $`M` of
+{lean}`A` on {lean}`M` is {lean}`φ` itself. -/
 theorem AlgHom.lsmul_compHom {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid M] [Module R M] (φ : A →ₐ[R] Module.End R M) :
     letI : Module A M := Module.compHom M φ.toRingHom
@@ -173,8 +188,9 @@ theorem AlgHom.lsmul_compHom {R A M : Type*} [CommSemiring R] [Semiring A] [Alge
   rw [Algebra.lsmul_coe]
   exact MulAction.compHom_smul_def _ _ _
 
-/-- An `R`-linear equivalence intertwining two representations `φ` and `ψ` of `A` exists if and
-only if the `A`-modules they define through `Module.compHom` are isomorphic. -/
+/-- An {lean}`R`-linear equivalence intertwining two representations {lean}`φ` and {lean}`ψ` of
+{lean}`A` exists if and only if the {lean}`A`-modules they define through {name}`Module.compHom` are
+isomorphic. -/
 theorem AlgHom.exists_linearEquiv_iff_nonempty_linearEquiv {R A M N : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     (φ : A →ₐ[R] Module.End R M) (ψ : A →ₐ[R] Module.End R N) :
@@ -192,15 +208,15 @@ theorem AlgHom.exists_linearEquiv_iff_nonempty_linearEquiv {R A M N : Type*} [Co
     simpa [MulAction.compHom_smul_def] using e.map_smul a x
 
 variable (R S A) in
-/-- In a tower `R → S → A`, the structure map `R → A` is the composite of `R → S` and `S → A`, as
-`R`-linear maps. -/
+/-- In a tower $`R \to S \to A`, the structure map $`R \to A` is the composite of $`R \to S` and
+$`S \to A`, as {lean}`R`-linear maps. -/
 theorem IsScalarTower.linearMap_eq_restrictScalars_comp :
     Algebra.linearMap R A = (Algebra.linearMap S A).restrictScalars R ∘ₗ Algebra.linearMap R S := by
   ext
   simp
 
-/-- Extending an `A`-submodule `N` to its `R`-span along an `A`-algebra `R` preserves its
-`A`-annihilator. -/
+/-- Extending an {lean}`A`-submodule {lean}`N` to its {lean}`R`-span along an {lean}`A`-algebra
+{lean}`R` preserves its {lean}`A`-annihilator. -/
 @[simp]
 theorem Submodule.annihilator_restrictScalars_span {A R M : Type*} [CommSemiring A] [Semiring R]
     [Algebra A R] [AddCommMonoid M] [Module A M] [Module R M] [IsScalarTower A R M]
@@ -219,8 +235,8 @@ theorem Submodule.annihilator_restrictScalars_span {A R M : Type*} [CommSemiring
     rw [← algebraMap_smul R a (r • y), smul_smul, Algebra.commutes, ← smul_smul,
       algebraMap_smul, hy, smul_zero]
 
-/-- If a set `s ⊆ A` annihilates an `A`-submodule `N`, then it also annihilates the `R`-span of
-`N` in any scalar tower `A → R → M`. -/
+/-- If a set $`s \subseteq A` annihilates an {lean}`A`-submodule {lean}`N`, then it also annihilates
+the {lean}`R`-span of {lean}`N` in any scalar tower $`A \to R \to M`. -/
 theorem Module.IsTorsionBySet.span {A R M : Type*} [CommSemiring A] [Semiring R] [Algebra A R]
     [AddCommMonoid M] [Module A M] [Module R M] [IsScalarTower A R M]
     (N : Submodule A M) {s : Set A} (hs : Module.IsTorsionBySet A N s) :
@@ -234,8 +250,8 @@ theorem Module.IsTorsionBySet.span {A R M : Type*} [CommSemiring A] [Semiring R]
   rintro ⟨x, hx⟩
   exact Subtype.ext (Submodule.mem_annihilator.mp ha' x hx)
 
-/-- Consecutive scalar towers `R → S → N` and `S → K → N` with `S` a monoid and `K` a
-commutative monoid induce `SMulCommClass R K N`. -/
+/-- Consecutive scalar towers $`R \to S \to N` and $`S \to K \to N` with {lean}`S` a monoid and
+{lean}`K` a commutative monoid induce {lean}`SMulCommClass R K N`. -/
 theorem SMulCommClass.of_isScalarTower_of_isScalarTower {R : Type*} (S : Type*) {K N : Type*}
     [SMul R S] [SMul S K] [Monoid S] [CommMonoid K] [SMul R N] [MulAction S N] [MulAction K N]
     [IsScalarTower R S N] [IsScalarTower S K N] :
@@ -244,8 +260,8 @@ theorem SMulCommClass.of_isScalarTower_of_isScalarTower {R : Type*} (S : Type*) 
     rw [← one_smul S (k • n), ← smul_assoc, ← one_smul K (k • n), ← smul_assoc, smul_comm,
       smul_assoc, one_smul, smul_assoc, one_smul]
 
-/-- Scaling an equation `r ^ j • z = algebraMap A B a + r ^ (j + m) • w` in a scalar tower
-`S → A → B` up to any exponent `k ≥ j`. -/
+/-- Scaling an equation {lean}`r ^ j • z = algebraMap A B a + r ^ (j + m) • w` in a scalar tower
+$`S \to A \to B` up to any exponent $`k \ge j`. -/
 theorem IsScalarTower.pow_smul_eq_algebraMap_add_of_le {S A B : Type*} [CommSemiring S]
     [CommSemiring A] [Semiring B] [Algebra S A] [Algebra S B] [Algebra A B] [IsScalarTower S A B]
     {r : S} {z w : B} {a : A} {j k m : ℕ} (hj : j ≤ k)

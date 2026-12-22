@@ -8,34 +8,38 @@ module
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebra of the additive group
 
-The vector group represented by `SymmetricAlgebra R M` has `B`-valued tangent module
-`M →ₗ[R] B`. Concretely, a counit-valued derivation is determined by its values on the
-generators `SymmetricAlgebra.ι R M x`, and every linear assignment of generator values extends
-uniquely to such a derivation. `AdditiveGroup.tangentLinearEquiv` packages this as an `R`-linear
-equivalence. Specializing to `M = R` gives
-`AdditiveGroup.gaTangentLinearEquiv`, the identification of the tangent module of `𝔾ₐ` with
-`B`.
+The vector group represented by {name}`SymmetricAlgebra` of $`M` over $`R` has $`B`-valued tangent
+module the $`R`-linear maps $`M \to B`. Concretely, a counit-valued derivation is determined by
+its values on the generators $`\iota_{R,M}(x)`, and every linear assignment of generator values
+extends uniquely to such a derivation.
+{forward (full := TauCeti.AdditiveGroup.tangentLinearEquiv)}`AdditiveGroup.tangentLinearEquiv`
+packages this as an $`R`-linear equivalence. Specializing to $`M = R` gives
+{forward (full := TauCeti.AdditiveGroup.gaTangentLinearEquiv)}`AdditiveGroup.gaTangentLinearEquiv`,
+the identification of the tangent module of $`\mathbb{G}_a` with $`B`.
 
 Over commutative coefficient rings, the convolution bracket of two tangent derivations is zero:
 the symmetric-algebra coproduct is cocommutative, so the general abelianity instance for
 counit-valued derivations applies. Thus the tangent Lie algebra of every additive vector group
 is abelian.
 
-The tangent equivalence specializes `SymmetricAlgebra.mkDerivationEquiv` and transports the
-coefficient synonym back to `B`. No choice of basis or finiteness hypothesis on `M` is needed,
-and the linear equivalence allows a noncommutative coefficient semiring `B`.
+The tangent equivalence specializes {name}`SymmetricAlgebra.mkDerivationEquiv` and transports the
+coefficient synonym back to $`B`. No choice of basis or finiteness hypothesis on $`M` is needed,
+and the linear equivalence allows a noncommutative coefficient semiring $`B`.
 
 ## Main declarations
 
-* `TauCeti.AdditiveGroup.tangentLinearEquiv`: tangent derivations of a vector group are linear
-  maps from its coordinate module.
-* `TauCeti.AdditiveGroup.gaTangentLinearEquiv`: the tangent module of `𝔾ₐ` is the coefficient
-  algebra `B`.
-* `TauCeti.AdditiveGroup.tangent_bracket_eq_zero`: the tangent Lie bracket is zero.
+* {forward}`TauCeti.AdditiveGroup.tangentLinearEquiv`: tangent derivations of a vector group are
+  linear maps from its coordinate module.
+* {forward}`TauCeti.AdditiveGroup.gaTangentLinearEquiv`: the tangent module of $`\mathbb{G}_a` is
+  the coefficient algebra $`B`.
+* {forward}`TauCeti.AdditiveGroup.tangent_bracket_eq_zero`: the tangent Lie bracket is zero.
 -/
 
 public section
@@ -54,12 +58,13 @@ variable {R : Type u} [CommSemiring R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 variable {B : Type w} [Semiring B] [Algebra R B]
 
-/-- The tangent module of the additive vector group represented by `SymmetricAlgebra R M` is
-the module `M →ₗ[R] B` of possible generator values.
+/-- The tangent module of the additive vector group represented by {lean}`SymmetricAlgebra R M` is
+the module {lean}`M →ₗ[R] B` of possible generator values.
 
-The equivalence sends a derivation `d` to `x ↦ d (SymmetricAlgebra.ι R M x)`, transported from
-the counit coefficient synonym back to `B`. Its inverse sends `f : M →ₗ[R] B` to the unique
-derivation taking each generator to `f x`. -/
+The equivalence sends a derivation $`d` to
+{lean}`fun (d : Derivation R (SymmetricAlgebra R M) (CounitAlgebra R (SymmetricAlgebra R M) B)) (x : M) => d (SymmetricAlgebra.ι R M x)`,
+transported from the counit coefficient synonym back to {lean}`B`. Its inverse sends $`f` in
+{lean}`M →ₗ[R] B` to the unique derivation taking each generator to $`f(x)`. -/
 noncomputable def tangentLinearEquiv :
     Derivation R (SymmetricAlgebra R M)
         (CounitAlgebra R (SymmetricAlgebra R M) B) ≃ₗ[R] (M →ₗ[R] B) :=
@@ -90,17 +95,18 @@ theorem tangentLinearEquiv_symm_apply_ι (f : M →ₗ[R] B) (x : M) :
     AlgEquiv.toLinearEquiv_apply]
   exact CounitAlgebra.algEquivSelf_symm_apply R (SymmetricAlgebra R M) B (f x)
 
-/-- The tangent module of the one-dimensional additive group `𝔾ₐ` is the value algebra `B`.
+/-- The tangent module of the one-dimensional additive group $`\mathbb{G}_a` is the value algebra
+{lean}`B`.
 
-This is the specialization of `tangentLinearEquiv` to the rank-one coordinate module `M = R`;
-it sends a derivation to its value on the coordinate `SymmetricAlgebra.ι R R 1`. -/
+This is the specialization of {name}`tangentLinearEquiv` to the rank-one coordinate module $`M = R`;
+it sends a derivation to its value on the coordinate {lean}`SymmetricAlgebra.ι R R 1`. -/
 noncomputable def gaTangentLinearEquiv :
     Derivation R (SymmetricAlgebra R R)
         (CounitAlgebra R (SymmetricAlgebra R R) B) ≃ₗ[R] B :=
   (tangentLinearEquiv (R := R) (M := R) (B := B)).trans
     (LinearMap.ringLmapEquivSelf R R B)
 
-/-- The `𝔾ₐ` tangent equivalence reads a derivation on the coordinate `ι(1)`. -/
+/-- The $`\mathbb{G}_a` tangent equivalence reads a derivation on the coordinate $`\iota(1)`. -/
 @[simp]
 theorem gaTangentLinearEquiv_apply
     (d : Derivation R (SymmetricAlgebra R R)
@@ -115,7 +121,7 @@ theorem gaTangentLinearEquiv_apply
 generator.
 
 The generator of a vector group is primitive, so its counit vanishes; the Leibniz rule then
-leaves the factor `ι(x) ^ (k - 1)`, which acts on the counit coefficient algebra through that
+leaves the factor $`\iota(x)^{k - 1}`, which acts on the counit coefficient algebra through that
 vanishing counit. Only the linear term of a coordinate function survives differentiation at
 the identity, which is what makes a differential read off a linear coefficient. -/
 theorem tangent_ι_pow_eq_zero
@@ -131,8 +137,8 @@ theorem tangent_ι_pow_eq_zero
         SymmetricAlgebra.counit_ι, zero_pow (by omega)]
     simp only [Nat.add_sub_cancel, hc, map_zero, zero_mul, nsmul_zero]
 
-/-- The derivation corresponding to `b : B` under the `𝔾ₐ` tangent equivalence takes the
-coordinate `ι(1)` to `b`. -/
+/-- The derivation corresponding to $`b : B` under the $`\mathbb{G}_a` tangent equivalence takes the
+coordinate $`\iota(1)` to {lean}`b`. -/
 @[simp]
 theorem gaTangentLinearEquiv_symm_apply_ι (b : B) :
     (gaTangentLinearEquiv (R := R) (B := B)).symm b

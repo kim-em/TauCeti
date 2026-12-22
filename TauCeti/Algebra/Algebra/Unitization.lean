@@ -17,80 +17,96 @@ public import Mathlib.Tactic.NoncommRing
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the forced unitization
 
-A nonunital algebra `A` is a two-sided ideal of its forced unitization: `(r, a) * a'` is
-`r • a' + a * a'` in `A`, and `a' * (r, a)` is `r • a' + a' * a`.
+A nonunital algebra $`A` is a two-sided ideal of its forced unitization: $`(r, a) \cdot a'` is
+$`r \cdot a' + a \cdot a'` in $`A`, and $`a' \cdot (r, a)` is $`r \cdot a' + a' \cdot a`.
 
-A homomorphism of nonunital algebras `f : A →ₙₐ[R] B` induces a unital algebra homomorphism
-`Unitization R A →ₐ[R] Unitization R B`, sending `(r, a)` to `(r, f a)`. This is the non-star
-counterpart of Mathlib's `Unitization.starMap`, and it is functorial. A linear map `φ : A → B`
-and a scalar `t : R` give the linear map `(r, a) ↦ (t r, φ a)` of unitizations.
+A homomorphism of nonunital algebras $`f` from $`A` to $`B` over $`R` induces a unital algebra
+homomorphism from {forward_lean}`Unitization R A` to {forward_lean}`Unitization R B`, sending
+$`(r, a)` to $`(r, f(a))`. This is the non-star counterpart of Mathlib's
+{name}`Unitization.starMap`, and it is functorial. A linear map $`\varphi : A \to B` and a scalar
+$`t : R` give the linear map $`(r, a) \mapsto (t r, \varphi a)` of unitizations.
 
-For a unital algebra `B`, the forced unitization is the product algebra `B × R`, through
-`(r, b) ↦ (r • 1 + b, r)`: forcing a new unit onto `B` adds a copy of the scalars.
+For a unital algebra $`B`, the forced unitization is the product algebra $`B \times R`, through
+$`(r, b) \mapsto (r \cdot 1 + b, r)`: forcing a new unit onto $`B` adds a copy of the scalars.
 
-For a unital algebra `B`, the map `x ↦ 1 + (x - 1_B)` is a unital multiplicative map
-`B → Unitization R B` (a star monoid homomorphism when `B` is a star algebra). It acts on
-`B ⊆ Unitization R B` by multiplication as `x` does, so it carries unitaries of `B` to unitaries
-of the unitization implementing the same conjugation on `B`.
+For a unital algebra $`B`, the map $`x \mapsto 1 + (x - 1_B)` is a unital multiplicative map
+{forward_lean}`B → Unitization R B` (a star monoid homomorphism when $`B` is a star algebra). It
+acts on $`B \subseteq \operatorname{Unitization}(R, B)` by multiplication as $`x` does, so it
+carries unitaries of $`B` to unitaries of the unitization implementing the same conjugation on $`B`.
 
-Star projections of a non-unital star algebra `A` that are conjugate by a unitary `u` of its
-unitization are Murray–von Neumann equivalent in `A`, through the partial isometry `u * p ∈ A`.
+Star projections of a non-unital star algebra $`A` that are conjugate by a unitary $`u` of its
+unitization are Murray–von Neumann equivalent in $`A`, through the partial isometry
+$`u \cdot p \in A`.
 
 ## Main declarations
 
-* `Unitization.mul_inr`, `Unitization.inr_mul_eq_inr`: `A` is a two-sided ideal of
-  `Unitization R A`.
-* `Unitization.inr_snd_of_fst_eq_zero`: an element with scalar part `0` lies in `A`.
-* `Unitization.instSmall`: the unitization of `w`-small types is `w`-small.
-* `Unitization.instModuleFinite`: the unitization of finite modules is a finite module.
-* `Unitization.instModuleFree`: the unitization of free modules is free.
-* `Unitization.instModuleMulOpposite`: `A` is a right `Unitization R A`-module, by
-  `a • x = x.fst • a + a * x.snd` (`Unitization.inr_op_smul`).
-* `Unitization.conjStar`: the element `u * x * star u` of `A`, for `u` in the unitization and
-  `x : A`, with `Unitization.inr_conjStar`, `Unitization.conjStar_mul`,
-  `Unitization.conjStar_smul`, `Unitization.star_conjStar`, `IsSelfAdjoint.conjStar` and
-  `Unitization.conjStar_nonneg`.
-* `Unitization.map`: the unital algebra homomorphism induced on forced unitizations.
-* `Unitization.map_id`, `Unitization.map_comp`: functoriality.
-* `Unitization.fstHom_comp_map`: the induced map preserves the augmentation.
-* `Unitization.map_surjective`: the induced map of a surjective homomorphism is surjective.
-* `Unitization.linearMap`: the extension `(r, a) ↦ (t r, φ a)` of a linear map to the
-  unitizations.
-* `Unitization.mapScalars`: for an algebra `R → S` and an `S`-algebra `A`, the map
-  `Unitization R A → Unitization S A`, `(r, a) ↦ (algebraMap R S r, a)`.
-* `Unitization.fstHom_comp_mapScalars`, `Unitization.mapScalars_map`: change of scalars lies over
-  `algebraMap R S` on the augmentations and commutes with `Unitization.map`.
-* `Unitization.eq_of_fst_eq_of_mapScalars_eq`, `Unitization.exists_fst_eq_and_mapScalars_eq`:
-  `Unitization R A` is the fibre product of `R` and `Unitization S A` over `S`.
-* `Unitization.fstStarAlgHom`: the augmentation `(r, a) ↦ r` as a star algebra homomorphism.
-* `Unitization.fstAlgEquivOfSubsingleton`, `Unitization.fstStarAlgEquivOfSubsingleton`: when `A`
-  is a subsingleton, the augmentation `Unitization.fstHom` upgrades to an algebra (or `⋆`-algebra)
-  equivalence onto `R`.
-* `Unitization.traceExtension`: the extension `(r, a) ↦ g r + f a` of an additive map `f` on `A`
-  to the unitization, tracial when `f` is (`Unitization.traceExtension_mul_comm`).
-* `Unitization.prodAlgEquiv`: for a unital algebra `A`, the splitting
-  `Unitization R A ≃ₐ[R] A × R`, `(r, a) ↦ (r • 1 + a, r)`, whose components are the lift of the
-  identity and the augmentation (`Unitization.fst_comp_prodAlgEquiv`,
-  `Unitization.snd_comp_prodAlgEquiv`).
-* `Unitization.starLift_comp_inr`: the lift of a star homomorphism restricts to it on `A`.
-* `Unitization.mem_range_starMap_iff`: the image of `Unitization.starMap φ` consists of the
-  elements whose component in the nonunital algebra lies in the image of `φ`.
-* `Unitization.starMap_zero_apply`: the zero star homomorphism induces the scalar part
-  `(r, a) ↦ (r, 0)` on unitizations.
-* `Unitization.prodStarAlgEquiv`: for a unital star algebra `A`, the splitting
-  `Unitization R A ≃⋆ₐ[R] A × R`, `(r, a) ↦ (r • 1 + a, r)`.
-* `Unitization.starMap_comp_starMap_of_comp_eq`: `Unitization.starMap` sends commutative squares
-  of star homomorphisms to commutative squares.
-* `Unitization.oneAddInrSubOne`: for unital `B`, the star monoid homomorphism
-  `x ↦ 1 + (x - 1_B)` from `B` to its unitization.
-* `IsStarProjection.exists_star_mul_self_eq_of_star_mul_self_eq_unitization`: a projection `p` and
-  an idempotent `q` of a non-unital star algebra with `u⋆u = p` and `uu⋆ = q` for some `u` in its
-  unitization are Murray–von Neumann equivalent.
-* `IsStarProjection.exists_star_mul_self_eq_of_mem_unitary_unitization`: projections of a
+* {forward}`Unitization.mul_inr`, {forward}`Unitization.inr_mul_eq_inr`: $`A` is a two-sided ideal
+  of {forward_lean}`Unitization R A`.
+* {forward}`Unitization.inr_snd_of_fst_eq_zero`: an element with scalar part $`0` lies in $`A`.
+* {forward}`Unitization.instSmall`: the unitization of $`w`-small types is $`w`-small.
+* {forward}`Unitization.instModuleFinite`: the unitization of finite modules is a finite module.
+* {forward}`Unitization.instModuleFree`: the unitization of free modules is free.
+* {forward}`Unitization.instModuleMulOpposite`: $`A` is a right
+  {forward_lean}`Unitization R A`-module, by
+  $`a \cdot x = \operatorname{fst}(x) \cdot a + a \cdot \operatorname{snd}(x)`
+  ({forward}`Unitization.inr_op_smul`).
+* {forward}`Unitization.conjStar`: the element $`u \cdot x \cdot \operatorname{star}(u)` of $`A`,
+  for $`u` in the unitization and $`x : A`, with {forward}`Unitization.inr_conjStar`,
+  {forward}`Unitization.conjStar_mul`, {forward}`Unitization.conjStar_smul`,
+  {forward}`Unitization.star_conjStar`, {forward}`IsSelfAdjoint.conjStar` and
+  {forward}`Unitization.conjStar_nonneg`.
+* {forward}`Unitization.map`: the unital algebra homomorphism induced on forced unitizations.
+* {forward}`Unitization.map_id`, {forward}`Unitization.map_comp`: functoriality.
+* {forward}`Unitization.fstHom_comp_map`: the induced map preserves the augmentation.
+* {forward}`Unitization.map_surjective`: the induced map of a surjective homomorphism is surjective.
+* {forward}`Unitization.linearMap`: the extension $`(r, a) \mapsto (t r, \varphi a)` of a linear map
+  to the unitizations.
+* {forward}`Unitization.mapScalars`: for an algebra $`R \to S` and an $`S`-algebra $`A`, the map
+  {forward_lean}`Unitization R A → Unitization S A`,
+  $`(r, a) \mapsto (\operatorname{algebraMap}(R, S, r), a)`.
+* {forward}`Unitization.fstHom_comp_mapScalars`, {forward}`Unitization.mapScalars_map`: change of
+  scalars lies over {name}`algebraMap` from $`R` to $`S` on the augmentations and commutes with
+  {forward}`Unitization.map`.
+* {forward}`Unitization.eq_of_fst_eq_of_mapScalars_eq`,
+  {forward}`Unitization.exists_fst_eq_and_mapScalars_eq`: {forward_lean}`Unitization R A` is the
+  fibre product of $`R` and {forward_lean}`Unitization S A` over $`S`.
+* {forward}`Unitization.fstStarAlgHom`: the augmentation $`(r, a) \mapsto r` as a star algebra
+  homomorphism.
+* {forward}`Unitization.fstAlgEquivOfSubsingleton`,
+  {forward}`Unitization.fstStarAlgEquivOfSubsingleton`: when $`A` is a subsingleton, the
+  augmentation {name}`Unitization.fstHom` upgrades to an algebra (or $`\star`-algebra) equivalence
+  onto $`R`.
+* {forward}`Unitization.traceExtension`: the extension $`(r, a) \mapsto g r + f a` of an additive
+  map $`f` on $`A` to the unitization, tracial when $`f` is
+  ({forward}`Unitization.traceExtension_mul_comm`).
+* {forward}`Unitization.prodAlgEquiv`: for a unital algebra $`A`, the splitting an $`R`-algebra
+  equivalence from {forward_lean}`Unitization R A` to $`A \times R`,
+  $`(r, a) \mapsto (r \cdot 1 + a, r)`, whose components are the lift of the identity and the
+  augmentation ({forward}`Unitization.fst_comp_prodAlgEquiv`,
+  {forward}`Unitization.snd_comp_prodAlgEquiv`).
+* {forward}`Unitization.starLift_comp_inr`: the lift of a star homomorphism restricts to it on $`A`.
+* {forward}`Unitization.mem_range_starMap_iff`: the image of {name}`Unitization.starMap` φ consists
+  of the elements whose component in the nonunital algebra lies in the image of $`\varphi`.
+* {forward}`Unitization.starMap_zero_apply`: the zero star homomorphism induces the scalar part
+  $`(r, a) \mapsto (r, 0)` on unitizations.
+* {forward}`Unitization.prodStarAlgEquiv`: for a unital star algebra $`A`, the splitting a star
+  $`R`-algebra equivalence from {forward_lean}`Unitization R A` to $`A \times R`,
+  $`(r, a) \mapsto (r \cdot 1 + a, r)`.
+* {forward}`Unitization.starMap_comp_starMap_of_comp_eq`: {name}`Unitization.starMap` sends
+  commutative squares of star homomorphisms to commutative squares.
+* {forward}`Unitization.oneAddInrSubOne`: for unital $`B`, the star monoid homomorphism
+  $`x \mapsto 1 + (x - 1_B)` from $`B` to its unitization.
+* {forward}`IsStarProjection.exists_star_mul_self_eq_of_star_mul_self_eq_unitization`: a projection
+  $`p` and an idempotent $`q` of a non-unital star algebra with $`u^\star u = p` and
+  $`u u^\star = q` for some $`u` in its unitization are Murray–von Neumann equivalent.
+* {forward}`IsStarProjection.exists_star_mul_self_eq_of_mem_unitary_unitization`: projections of a
   non-unital star algebra that are conjugate by a unitary of its unitization are Murray–von
   Neumann equivalent.
 -/
@@ -101,36 +117,36 @@ universe w
 
 namespace Unitization
 
-/-- A nonunital algebra `A` is a left ideal of its unitization: `x * a` lies in `A`, with value
-`x.fst • a + x.snd * a`. -/
+/-- A nonunital algebra {lean}`A` is a left ideal of its unitization: $`x \cdot a` lies in
+{lean}`A`, with value {lean}`x.fst • a + x.snd * a`. -/
 theorem mul_inr {R A : Type*} [MulZeroClass R] [NonUnitalNonAssocSemiring A]
     [SMulWithZero R A] (x : Unitization R A) (a : A) : x * inr a = inr (x.fst • a + x.snd * a) :=
   Unitization.ext (by simp) (by simp)
 
-/-- A nonunital algebra `A` is a right ideal of its unitization: `a * x` lies in `A`, with value
-`x.fst • a + a * x.snd`. This mirrors `Unitization.mul_inr`; the name `Unitization.inr_mul` is
-Mathlib's statement that `inr` is multiplicative. -/
+/-- A nonunital algebra {lean}`A` is a right ideal of its unitization: $`a \cdot x` lies in
+{lean}`A`, with value {lean}`x.fst • a + a * x.snd`. This mirrors {name}`Unitization.mul_inr`; the
+name {name}`Unitization.inr_mul` is Mathlib's statement that {name}`inr` is multiplicative. -/
 theorem inr_mul_eq_inr {R A : Type*} [MulZeroClass R] [NonUnitalNonAssocSemiring A]
     [SMulWithZero R A] (a : A) (x : Unitization R A) :
     (inr a : Unitization R A) * x = inr (x.fst • a + a * x.snd) :=
   Unitization.ext (by simp) (by simp)
 
-/-- An element of the unitization with scalar part `0` is the image of its `A`-part. -/
+/-- An element of the unitization with scalar part $`0` is the image of its {lean}`A`-part. -/
 theorem inr_snd_of_fst_eq_zero {R A : Type*} [Zero R] {w : Unitization R A} (h : w.fst = 0) :
     (inr w.snd : Unitization R A) = w :=
   Unitization.ext (by simp [h]) rfl
 
-/-- The unitization `R ⊕ A` is `w`-small when `R` and `A` are. -/
+/-- The unitization $`R \oplus A` is $`w`-small when {lean}`R` and {lean}`A` are. -/
 instance instSmall {R A : Type*} [Small.{w} R] [Small.{w} A] : Small.{w} (Unitization R A) :=
   small_of_injective toProd_injective
 
-/-- The unitization `R ⊕ A` is a finite `S`-module when `R` and `A` are. -/
+/-- The unitization $`R \oplus A` is a finite {lean}`S`-module when {lean}`R` and {lean}`A` are. -/
 instance instModuleFinite {S R A : Type*} [Semiring S] [AddCommMonoid R] [AddCommMonoid A]
     [Module S R] [Module S A] [Module.Finite S R] [Module.Finite S A] :
     Module.Finite S (Unitization R A) :=
   .equiv (linearEquiv S R A).symm
 
-/-- The unitization is free over `S` when both summands are free over `S`. -/
+/-- The unitization is free over {lean}`S` when both summands are free over {lean}`S`. -/
 instance instModuleFree {S R A : Type*} [Semiring S] [AddCommMonoid R] [AddCommMonoid A]
     [Module S R] [Module S A] [Module.Free S R] [Module.Free S A] :
     Module.Free S (Unitization R A) :=
@@ -140,8 +156,9 @@ section RightModule
 
 variable {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
 
-/-- The right action of the unitization on `A`, `a • x = x.fst • a + a * x.snd`: right
-multiplication on the right ideal `A` of `Unitization R A`. -/
+/-- The right action of the unitization on {lean}`A`,
+$`a \cdot x = \operatorname{fst}(x) \cdot a + a \cdot \operatorname{snd}(x)`: right multiplication
+on the right ideal {lean}`A` of {lean}`Unitization R A`. -/
 instance instSMulMulOpposite : SMul (Unitization R A)ᵐᵒᵖ A where
   smul x a := x.unop.fst • a + a * x.unop.snd
 
@@ -149,7 +166,8 @@ theorem op_smul_eq (x : Unitization R A) (a : A) :
     MulOpposite.op x • a = x.fst • a + a * x.snd :=
   rfl
 
-/-- The right action of `x` on `A` is right multiplication by `x` in the unitization. -/
+/-- The right action of {lean}`x` on {lean}`A` is right multiplication by {lean}`x` in the
+unitization. -/
 theorem inr_op_smul (x : Unitization R A) (a : A) :
     (inr (MulOpposite.op x • a) : Unitization R A) = inr a * x :=
   (inr_mul_eq_inr a x).symm
@@ -160,7 +178,7 @@ theorem op_inr_smul (a b : A) : MulOpposite.op (inr b : Unitization R A) • a =
 
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- A nonunital algebra `A` is a right module over its unitization. -/
+/-- A nonunital algebra {lean}`A` is a right module over its unitization. -/
 instance instModuleMulOpposite : Module (Unitization R A)ᵐᵒᵖ A :=
   inr_injective.module _ (inrHom R R A).toAddMonoidHom fun x a ↦ inr_op_smul x.unop a
 
@@ -171,25 +189,26 @@ section ConjStar
 variable {R A : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [StarRing A]
   [Module R A]
 
-/-- The element `u * x * star u` of `A`, for `u` in the unitization `Unitization R A` and `x : A`:
-the `A`-part of the product computed in the unitization, which lies in the ideal `A`. -/
+/-- The element {lean}`u * x * star u` of {lean}`A`, for {lean}`u` in the unitization
+{lean}`Unitization R A` and $`x : A`: the {lean}`A`-part of the product computed in the unitization,
+which lies in the ideal {lean}`A`. -/
 def conjStar (u : Unitization R A) (x : A) : A :=
   (u * (x : Unitization R A) * star u).snd
 
-/-- `u * x * star u` computed in the unitization is the image of `u.conjStar x`. -/
+/-- {lean}`u * x * star u` computed in the unitization is the image of {lean}`u.conjStar x`. -/
 @[simp]
 theorem inr_conjStar (u : Unitization R A) (x : A) :
     (inr (u.conjStar x) : Unitization R A) = u * (x : Unitization R A) * star u :=
   inr_snd_of_fst_eq_zero (by simp)
 
-/-- Conjugation by `1` is the identity. -/
+/-- Conjugation by $`1` is the identity. -/
 @[simp]
 theorem conjStar_one [StarModule R A] (x : A) : (1 : Unitization R A).conjStar x = x :=
   inr_injective (R := R) (by simp)
 
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- Conjugation sends `0` to `0`. -/
+/-- Conjugation sends $`0` to $`0`. -/
 @[simp]
 theorem conjStar_zero (u : Unitization R A) : u.conjStar 0 = 0 :=
   inr_injective (R := R) (by simp)
@@ -208,7 +227,7 @@ theorem conjStar_smul (u : Unitization R A) (r : R) (x : A) :
 
 variable [StarModule R A]
 
-/-- Conjugation commutes with `star`. -/
+/-- Conjugation commutes with {name}`star`. -/
 theorem star_conjStar (u : Unitization R A) (x : A) :
     star (u.conjStar x) = u.conjStar (star x) :=
   inr_injective (R := R) (by simp [inr_star, mul_assoc])
@@ -223,8 +242,9 @@ theorem conjStar_mul (u v : Unitization R A) (x : A) :
     (u * v).conjStar x = u.conjStar (v.conjStar x) :=
   inr_injective (R := R) (by simp [mul_assoc])
 
-/-- Conjugation by an element of the unitization preserves nonnegativity in a star-ordered `A`:
-it sends `star s * s` to `star w * w` for `w = s * star u ∈ A`. -/
+/-- Conjugation by an element of the unitization preserves nonnegativity in a star-ordered
+{lean}`A`: it sends $`\operatorname{star}(s) \cdot s` to $`\operatorname{star}(w) \cdot w` for
+$`w = s \cdot \operatorname{star}(u) \in A`. -/
 theorem conjStar_nonneg [PartialOrder A] [StarOrderedRing A] (u : Unitization R A) {x : A}
     (hx : 0 ≤ x) : 0 ≤ u.conjStar x := by
   induction hx using StarOrderedRing.induction_on with
@@ -270,13 +290,13 @@ original homomorphism. -/
 theorem snd_map (f : A →ₙₐ[R] B) (x : Unitization R A) : (map f x).snd = f x.snd := by
   simp [map, algebraMap_eq_inl]
 
-/-- The induced map of forced unitizations preserves the augmentation `(r, a) ↦ r`. -/
+/-- The induced map of forced unitizations preserves the augmentation $`(r, a) \mapsto r`. -/
 @[simp]
 theorem fstHom_comp_map (f : A →ₙₐ[R] B) : (fstHom R B).comp (map f) = fstHom R A :=
   AlgHom.ext fun x ↦ by simp
 
 /-- A surjective homomorphism of nonunital algebras induces a surjective homomorphism of forced
-unitizations: `(r, b)` is the image of `(r, a)` for any preimage `a` of `b`. -/
+unitizations: $`(r, b)` is the image of $`(r, a)` for any preimage $`a` of {lean}`b`. -/
 theorem map_surjective {f : A →ₙₐ[R] B} (hf : Function.Surjective f) :
     Function.Surjective (map f) := fun y ↦ by
   obtain ⟨a, ha⟩ := hf y.snd
@@ -299,43 +319,44 @@ section LinearMap
 variable {R A B : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid B]
   [Module R B]
 
-/-- The extension `(r, a) ↦ (t r, φ a)` of an `R`-linear map `φ : A → B` to the unitizations,
-scaling the unit by `t : R`. -/
+/-- The extension $`(r, a) \mapsto (t r, \varphi a)` of an {lean}`R`-linear map $`\varphi : A \to B`
+to the unitizations, scaling the unit by $`t : R`. -/
 def linearMap (t : R) (φ : A →ₗ[R] B) : Unitization R A →ₗ[R] Unitization R B where
   toFun x := inl (t * x.fst) + inr (φ x.snd)
   map_add' x y := by ext <;> simp [mul_add]
   map_smul' c x := by ext <;> simp [mul_left_comm]
 
-/-- `linearMap t φ` sends `(r, a)` to `(t r, φ a)`. -/
+/-- {lean}`linearMap t φ` sends $`(r, a)` to $`(t r, \varphi a)`. -/
 theorem linearMap_apply (t : R) (φ : A →ₗ[R] B) (x : Unitization R A) :
     linearMap t φ x = inl (t * x.fst) + inr (φ x.snd) :=
   (rfl)
 
-/-- The scalar part of `linearMap t φ x` is `t` times that of `x`. -/
+/-- The scalar part of {lean}`linearMap t φ x` is {lean}`t` times that of {lean}`x`. -/
 @[simp]
 theorem fst_linearMap (t : R) (φ : A →ₗ[R] B) (x : Unitization R A) :
     (linearMap t φ x).fst = t * x.fst := by
   simp [linearMap_apply]
 
-/-- The `B`-part of `linearMap t φ x` is `φ` of the `A`-part of `x`. -/
+/-- The {lean}`B`-part of {lean}`linearMap t φ x` is {lean}`φ` of the {lean}`A`-part of {lean}`x`.
+-/
 @[simp]
 theorem snd_linearMap (t : R) (φ : A →ₗ[R] B) (x : Unitization R A) :
     (linearMap t φ x).snd = φ x.snd := by
   simp [linearMap_apply]
 
-/-- `linearMap t φ` restricts to `φ` on `A`. -/
+/-- {lean}`linearMap t φ` restricts to {lean}`φ` on {lean}`A`. -/
 @[simp]
 theorem linearMap_inr (t : R) (φ : A →ₗ[R] B) (a : A) :
     linearMap t φ (inr a) = inr (φ a) := by
   simp [linearMap_apply]
 
-/-- `linearMap t φ` multiplies scalars by `t`. -/
+/-- {lean}`linearMap t φ` multiplies scalars by {lean}`t`. -/
 @[simp]
 theorem linearMap_inl (t : R) (φ : A →ₗ[R] B) (r : R) :
     linearMap t φ (inl r) = inl (t * r) := by
   simp [linearMap_apply]
 
-/-- `linearMap t φ` sends `1` to `t`. -/
+/-- {lean}`linearMap t φ` sends $`1` to {lean}`t`. -/
 @[simp]
 theorem linearMap_one (t : R) (φ : A →ₗ[R] B) :
     linearMap t φ 1 = inl t := by
@@ -349,46 +370,49 @@ variable (R S A : Type*) {B : Type*} [CommSemiring R] [CommSemiring S] [Algebra 
   [NonUnitalSemiring A] [Module S A] [IsScalarTower S A A] [SMulCommClass S A A] [Module R A]
   [IsScalarTower R S A] [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- Change of the scalar ring of a forced unitization: for an algebra `R → S` and an `S`-algebra
-`A`, the unital `R`-algebra homomorphism `Unitization R A → Unitization S A` sending `(r, a)` to
-`(algebraMap R S r, a)`. -/
+/-- Change of the scalar ring of a forced unitization: for an algebra $`R \to S` and an
+{lean}`S`-algebra {lean}`A`, the unital {lean}`R`-algebra homomorphism
+{lean}`Unitization R A → Unitization S A` sending $`(r, a)` to
+$`(\operatorname{algebraMap}(R, S, r), a)`. -/
 def mapScalars : Unitization R A →ₐ[R] Unitization S A :=
   lift ((inrNonUnitalAlgHom S A).restrictScalars R)
 
 variable {R S A}
 
-/-- Change of scalars of forced unitizations is the identity on `A`. -/
+/-- Change of scalars of forced unitizations is the identity on {lean}`A`. -/
 @[simp]
 theorem mapScalars_inr (a : A) : mapScalars R S A (inr a : Unitization R A) = inr a := by
   simp [mapScalars]
 
-/-- Change of scalars of forced unitizations applies `algebraMap R S` to the scalar component. -/
+/-- Change of scalars of forced unitizations applies {lean}`algebraMap R S` to the scalar component.
+-/
 @[simp]
 theorem fst_mapScalars (x : Unitization R A) :
     (mapScalars R S A x).fst = algebraMap R S x.fst := by
   simp [mapScalars, Algebra.algebraMap_eq_smul_one]
 
-/-- Change of scalars of forced unitizations leaves the component in `A` unchanged. -/
+/-- Change of scalars of forced unitizations leaves the component in {lean}`A` unchanged. -/
 @[simp]
 theorem snd_mapScalars (x : Unitization R A) : (mapScalars R S A x).snd = x.snd := by
   simp [mapScalars, Algebra.algebraMap_eq_smul_one]
 
-/-- An element of the forced unitization over `R` is determined by its scalar part and its change
-of scalars to `S`, which keeps the component in `A`. -/
+/-- An element of the forced unitization over {lean}`R` is determined by its scalar part and its
+change of scalars to {lean}`S`, which keeps the component in {lean}`A`. -/
 theorem eq_of_fst_eq_of_mapScalars_eq {x y : Unitization R A} (hfst : x.fst = y.fst)
     (h : mapScalars R S A x = mapScalars R S A y) : x = y :=
   Unitization.ext hfst (by simpa using congrArg (·.snd) h)
 
-/-- An element of the forced unitization over `S` whose scalar part comes from `r : R` is the
-change of scalars of an element with scalar part `r`. With
-`Unitization.eq_of_fst_eq_of_mapScalars_eq`, this makes `Unitization R A` the fibre product of `R`
-and `Unitization S A` over `S`. -/
+/-- An element of the forced unitization over {lean}`S` whose scalar part comes from $`r : R` is the
+change of scalars of an element with scalar part {lean}`r`. With
+{name}`Unitization.eq_of_fst_eq_of_mapScalars_eq`, this makes {lean}`Unitization R A` the fibre
+product of {lean}`R` and {lean}`Unitization S A` over {lean}`S`. -/
 theorem exists_fst_eq_and_mapScalars_eq {x : Unitization S A} {r : R}
     (h : x.fst = algebraMap R S r) :
     ∃ y : Unitization R A, y.fst = r ∧ mapScalars R S A y = x :=
   ⟨inl r + inr x.snd, by simp, Unitization.ext (by simp [h]) (by simp)⟩
 
-/-- Change of scalars of forced unitizations lies over `algebraMap R S` on the augmentations. -/
+/-- Change of scalars of forced unitizations lies over {lean}`algebraMap R S` on the augmentations.
+-/
 @[simp]
 theorem fstHom_comp_mapScalars :
     (fstHom S A : Unitization S A →+* S).comp
@@ -397,7 +421,7 @@ theorem fstHom_comp_mapScalars :
   RingHom.ext fun x ↦ by simp
 
 /-- Change of scalars of forced unitizations commutes with the maps induced by homomorphisms of
-nonunital `S`-algebras. -/
+nonunital {lean}`S`-algebras. -/
 theorem mapScalars_map [NonUnitalSemiring B] [Module S B] [IsScalarTower S B B]
     [SMulCommClass S B B] [Module R B] [IsScalarTower R S B] [IsScalarTower R B B]
     [SMulCommClass R B B] (f : A →ₙₐ[S] B) (x : Unitization R A) :
@@ -411,12 +435,13 @@ section Augmentation
 variable (R A : Type*) [CommSemiring R] [Star R] [NonUnitalSemiring A] [Star A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- The augmentation `Unitization R A → R`, `(r, a) ↦ r`, as a star algebra homomorphism. -/
+/-- The augmentation {lean}`Unitization R A → R`, $`(r, a) \mapsto r`, as a star algebra
+homomorphism. -/
 def fstStarAlgHom : Unitization R A →⋆ₐ[R] R where
   toAlgHom := fstHom R A
   map_star' := fst_star
 
-/-- The augmentation sends `(r, a)` to `r`. -/
+/-- The augmentation sends $`(r, a)` to $`r`. -/
 @[simp]
 theorem fstStarAlgHom_apply (x : Unitization R A) : fstStarAlgHom R A x = x.fst :=
   (rfl)
@@ -429,8 +454,8 @@ variable {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [Subsingleton A]
 
 variable (R A) in
-/-- When `A` is a subsingleton, the augmentation `Unitization.fstHom` upgrades to an algebra
-equivalence `Unitization R A ≃ₐ[R] R` with inverse `Unitization.inl`. -/
+/-- When {lean}`A` is a subsingleton, the augmentation {name}`Unitization.fstHom` upgrades to an
+algebra equivalence {lean}`Unitization R A ≃ₐ[R] R` with inverse {name}`Unitization.inl`. -/
 def fstAlgEquivOfSubsingleton : Unitization R A ≃ₐ[R] R :=
   { fstHom R A with
     invFun := inl
@@ -446,8 +471,9 @@ theorem fstAlgEquivOfSubsingleton_symm_apply (r : R) :
     (fstAlgEquivOfSubsingleton R A).symm r = inl r := (rfl)
 
 variable (R A) in
-/-- When `A` is a subsingleton, the augmentation `Unitization.fstHom` upgrades to a `⋆`-algebra
-equivalence `Unitization R A ≃⋆ₐ[R] R` with inverse `Unitization.inl`. -/
+/-- When {lean}`A` is a subsingleton, the augmentation {name}`Unitization.fstHom` upgrades to a
+$`\star`-algebra equivalence {lean}`Unitization R A ≃⋆ₐ[R] R` with inverse {name}`Unitization.inl`.
+-/
 def fstStarAlgEquivOfSubsingleton [Star R] [Star A] : Unitization R A ≃⋆ₐ[R] R :=
   { fstAlgEquivOfSubsingleton R A with
     map_smul' := map_smul (fstHom R A)
@@ -467,8 +493,8 @@ section TraceExtension
 
 variable {R A M : Type*} [AddCommMonoid R] [AddCommMonoid A] [AddCommMonoid M]
 
-/-- The extension `f⁺ (r, a) = g r + f a` of an additive map `f : A →+ M` to the unitization,
-with value `g` on the scalars. -/
+/-- The extension $`f^+ (r, a) = g r + f a` of an additive map {lean}`f : A →+ M` to the
+unitization, with value {lean}`g` on the scalars. -/
 def traceExtension (g : R →+ M) (f : A →+ M) : Unitization R A →+ M :=
   (g.coprod f).comp (addEquiv R A).toAddMonoidHom
 
@@ -496,10 +522,10 @@ section Unital
 
 variable (R A : Type*) [CommSemiring R] [Ring A] [Algebra R A]
 
-/-- For a unital algebra `A`, the forced unitization splits as a product:
-`Unitization R A ≃ₐ[R] A × R`, `(r, a) ↦ (r • 1 + a, r)`, with inverse
-`(b, r) ↦ (r, b - r • 1)`. Its components are `Unitization.lift` of the identity and the
-augmentation `Unitization.fstHom`. -/
+/-- For a unital algebra {lean}`A`, the forced unitization splits as a product:
+{lean}`Unitization R A ≃ₐ[R] A × R`, $`(r, a) \mapsto (r \cdot 1 + a, r)`, with inverse
+$`(b, r) \mapsto (r, b - r \cdot 1)`. Its components are {name}`Unitization.lift` of the identity
+and the augmentation {name}`Unitization.fstHom`. -/
 def prodAlgEquiv : Unitization R A ≃ₐ[R] A × R where
   toFun x := (lift (NonUnitalAlgHom.id R A) x, x.fst)
   invFun y := inl y.2 + inr (y.1 - algebraMap R A y.2)
@@ -511,43 +537,44 @@ def prodAlgEquiv : Unitization R A ≃ₐ[R] A × R where
 
 variable {R A}
 
-/-- The splitting `Unitization R A ≃ₐ[R] A × R` sends `(r, a)` to `(r • 1 + a, r)`. -/
+/-- The splitting {lean}`Unitization R A ≃ₐ[R] A × R` sends $`(r, a)` to $`(r \cdot 1 + a, r)`. -/
 @[simp]
 theorem prodAlgEquiv_apply (x : Unitization R A) :
     prodAlgEquiv R A x = (algebraMap R A x.fst + x.snd, x.fst) := by
   simp [prodAlgEquiv]
 
-/-- The inverse of the splitting `Unitization R A ≃ₐ[R] A × R` sends `(b, r)` to
-`(r, b - r • 1)`. -/
+/-- The inverse of the splitting {lean}`Unitization R A ≃ₐ[R] A × R` sends $`(b, r)` to
+$`(r, b - r \cdot 1)`. -/
 @[simp]
 theorem prodAlgEquiv_symm_apply (y : A × R) :
     (prodAlgEquiv R A).symm y = inl y.2 + inr (y.1 - algebraMap R A y.2) :=
   (rfl)
 
-/-- The first component of the splitting `Unitization R A ≃ₐ[R] A × R` is the map
-`(r, a) ↦ r • 1 + a`, the lift of the identity of `A`. -/
+/-- The first component of the splitting {lean}`Unitization R A ≃ₐ[R] A × R` is the map
+$`(r, a) \mapsto r \cdot 1 + a`, the lift of the identity of {lean}`A`. -/
 @[simp]
 theorem fst_comp_prodAlgEquiv :
     (RingHom.fst A R).comp (prodAlgEquiv R A : Unitization R A →+* A × R) =
       (lift (NonUnitalAlgHom.id R A) : Unitization R A →+* A) :=
   RingHom.ext fun x ↦ by simp
 
-/-- The second component of the splitting `Unitization R A ≃ₐ[R] A × R` is the augmentation. -/
+/-- The second component of the splitting {lean}`Unitization R A ≃ₐ[R] A × R` is the augmentation.
+-/
 @[simp]
 theorem snd_comp_prodAlgEquiv :
     (RingHom.snd A R).comp (prodAlgEquiv R A : Unitization R A →+* A × R) =
       (fstHom R A : Unitization R A →+* R) :=
   RingHom.ext fun x ↦ by simp
 
-/-- Through the splitting `Unitization R A ≃ₐ[R] A × R`, the lift of the identity of `A` is the
-first projection. -/
+/-- Through the splitting {lean}`Unitization R A ≃ₐ[R] A × R`, the lift of the identity of {lean}`A`
+is the first projection. -/
 -- Not `@[simp]`: `Unitization.lift_apply` rewrites the left-hand side.
 theorem lift_comp_prodAlgEquiv_symm :
     (lift (NonUnitalAlgHom.id R A) : Unitization R A →+* A).comp
         ((prodAlgEquiv R A).symm : A × R →+* Unitization R A) = RingHom.fst A R :=
   RingHom.ext fun y ↦ by simp
 
-/-- Through the splitting `Unitization R A ≃ₐ[R] A × R`, the augmentation is the second
+/-- Through the splitting {lean}`Unitization R A ≃ₐ[R] A × R`, the augmentation is the second
 projection. -/
 @[simp]
 theorem fstHom_comp_prodAlgEquiv_symm :
@@ -580,15 +607,15 @@ variable {R A B : Type*} [CommSemiring R] [StarRing R]
   [NonUnitalSemiring B] [StarRing B] [Module R B] [IsScalarTower R B B] [SMulCommClass R B B]
   [StarModule R B]
 
-/-- An element of `Unitization R B` lies in the image of `Unitization.starMap φ` exactly when its
-component in `B` lies in the image of `φ`. -/
+/-- An element of {lean}`Unitization R B` lies in the image of {lean}`Unitization.starMap φ` exactly
+when its component in {lean}`B` lies in the image of {lean}`φ`. -/
 theorem mem_range_starMap_iff {φ : A →⋆ₙₐ[R] B} {x : Unitization R B} :
     x ∈ Set.range (starMap φ) ↔ x.snd ∈ Set.range φ := by
   refine ⟨fun ⟨y, hy⟩ ↦ ⟨y.snd, by rw [← hy, snd_starMap]⟩, fun ⟨a, ha⟩ ↦ ?_⟩
   exact ⟨inl x.fst + (a : Unitization R A), Unitization.ext (by simp) (by simp [ha])⟩
 
 /-- The map of unitizations induced by the zero star homomorphism keeps only the scalar part:
-it sends `(r, a)` to `(r, 0)`. -/
+it sends $`(r, a)` to $`(r, 0)`. -/
 theorem starMap_zero_apply (x : Unitization R A) : starMap (0 : A →⋆ₙₐ[R] B) x = inl x.fst := by
   ext <;> simp
 
@@ -605,8 +632,9 @@ variable {R A B C D : Type*} [CommSemiring R] [StarRing R]
   [NonUnitalSemiring D] [StarRing D] [Module R D] [IsScalarTower R D D] [SMulCommClass R D D]
   [StarModule R D]
 
-/-- **Commutative squares of unitizations.** If star homomorphisms satisfy `ψ ∘ φ = ψ' ∘ φ'`, then
-so do the induced homomorphisms of the unitizations: `ψ⁺ ∘ φ⁺ = ψ'⁺ ∘ φ'⁺`. -/
+/-- *Commutative squares of unitizations.* If star homomorphisms satisfy
+$`\psi \circ \varphi = \psi' \circ \varphi'`, then so do the induced homomorphisms of the
+unitizations: $`\psi^+ \circ \varphi^+ = \psi'^+ \circ \varphi'^+`. -/
 theorem starMap_comp_starMap_of_comp_eq {φ : A →⋆ₙₐ[R] B} {ψ : B →⋆ₙₐ[R] D}
     {φ' : A →⋆ₙₐ[R] C} {ψ' : C →⋆ₙₐ[R] D} (h : ψ.comp φ = ψ'.comp φ') :
     ⇑(starMap ψ) ∘ ⇑(starMap φ) = ⇑(starMap ψ') ∘ ⇑(starMap φ') := by
@@ -619,9 +647,9 @@ namespace Unitization
 variable {R B : Type*} [CommRing R] [StarRing R] [Ring B] [StarRing B] [Module R B]
   [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
 
-/-- For a unital algebra `B`, the unital multiplicative map `B → Unitization R B` sending `x` to
-`1 + (x - 1_B)`. It maps unitaries of `B` to unitaries of the unitization acting on `B` by the
-same conjugation. -/
+/-- For a unital algebra {lean}`B`, the unital multiplicative map {lean}`B → Unitization R B`
+sending $`x` to $`1 + (x - 1_B)`. It maps unitaries of {lean}`B` to unitaries of the unitization
+acting on {lean}`B` by the same conjugation. -/
 noncomputable def oneAddInrSubOne : B →⋆* Unitization R B where
   toFun x := 1 + inr (x - 1)
   map_one' := by simp
@@ -633,18 +661,20 @@ noncomputable def oneAddInrSubOne : B →⋆* Unitization R B where
       noncomm_ring
   map_star' x := by simp [← inr_star]
 
-/-- `Unitization.oneAddInrSubOne` sends `x` to `1 + (x - 1_B)`. -/
+/-- {name}`Unitization.oneAddInrSubOne` sends {lean}`x` to $`1 + (x - 1_B)`. -/
 @[simp]
 theorem oneAddInrSubOne_apply (x : B) :
     oneAddInrSubOne x = (1 + inr (x - 1) : Unitization R B) := by
   rfl
 
-/-- Left multiplication by `oneAddInrSubOne x` acts on `B` as left multiplication by `x`. -/
+/-- Left multiplication by {lean}`(oneAddInrSubOne x : Unitization R B)` acts on {lean}`B` as left
+multiplication by {lean}`x`. -/
 theorem oneAddInrSubOne_mul_inr (x c : B) :
     (oneAddInrSubOne x : Unitization R B) * inr c = inr (x * c) := by
   simp [add_mul, sub_mul, ← inr_mul]
 
-/-- Right multiplication by `oneAddInrSubOne x` acts on `B` as right multiplication by `x`. -/
+/-- Right multiplication by {lean}`(oneAddInrSubOne x : Unitization R B)` acts on {lean}`B` as right
+multiplication by {lean}`x`. -/
 theorem inr_mul_oneAddInrSubOne (c x : B) :
     (inr c : Unitization R B) * oneAddInrSubOne x = inr (c * x) := by
   simp [mul_add, mul_sub, ← inr_mul]
@@ -653,10 +683,11 @@ end Unitization
 
 namespace IsStarProjection
 
-/-- Let `p` be a star projection and `q` an idempotent of a non-unital star algebra `A`. If an
-element `u` of its unitization has `star u * u = p` and `u * star u = q`, then `p` and `q` are
-Murray–von Neumann equivalent in `A`: `v = u * p` lies in `A`, with `star v * v = p` and
-`v * star v = q`. -/
+/-- Let {lean}`p` be a star projection and {lean}`q` an idempotent of a non-unital star algebra
+{lean}`A`. If an element {lean}`u` of its unitization has {lean}`star u * u = p` and
+{lean}`u * star u = q`, then {lean}`p` and {lean}`q` are Murray–von Neumann equivalent in {lean}`A`:
+$`v = u \cdot p` lies in {lean}`A`, with $`\operatorname{star}(v) \cdot v = p` and
+$`v \cdot \operatorname{star}(v) = q`. -/
 theorem exists_star_mul_self_eq_of_star_mul_self_eq_unitization {R A : Type*} [CommSemiring R]
     [StarRing R] [NonUnitalSemiring A] [StarRing A] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] [StarModule R A] {p q : A} (hp : IsStarProjection p)
@@ -676,9 +707,10 @@ theorem exists_star_mul_self_eq_of_star_mul_self_eq_unitization {R A : Type*} [C
     simp only [← mul_assoc]
     rw [hu₂, mul_assoc, hu₂, ← Unitization.inr_mul, hq.eq]
 
-/-- Star projections `p` and `q` of a non-unital star algebra `A` that are conjugate by a unitary
-of its unitization are Murray–von Neumann equivalent in `A`: `v = u * p` lies in `A`, with
-`star v * v = p` and `v * star v = q`. -/
+/-- Star projections {lean}`p` and {lean}`q` of a non-unital star algebra {lean}`A` that are
+conjugate by a unitary of its unitization are Murray–von Neumann equivalent in {lean}`A`:
+$`v = u \cdot p` lies in {lean}`A`, with $`\operatorname{star}(v) \cdot v = p` and
+$`v \cdot \operatorname{star}(v) = q`. -/
 theorem exists_star_mul_self_eq_of_mem_unitary_unitization {R A : Type*} [CommSemiring R]
     [StarRing R] [NonUnitalSemiring A] [StarRing A] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] [StarModule R A] {p q : A} (hp : IsStarProjection p)
@@ -708,9 +740,9 @@ section Unital
 variable (R A : Type*) [CommSemiring R] [StarRing R] [Ring A] [StarRing A] [Algebra R A]
   [StarModule R A]
 
-/-- For a unital star algebra `A`, the forced unitization splits as a product:
-`Unitization R A ≃⋆ₐ[R] A × R`, `(r, a) ↦ (r • 1 + a, r)`, with inverse
-`(b, r) ↦ (r, b - r • 1)`. -/
+/-- For a unital star algebra {lean}`A`, the forced unitization splits as a product:
+{lean}`Unitization R A ≃⋆ₐ[R] A × R`, $`(r, a) \mapsto (r \cdot 1 + a, r)`, with inverse
+$`(b, r) \mapsto (r, b - r \cdot 1)`. -/
 def prodStarAlgEquiv : Unitization R A ≃⋆ₐ[R] A × R where
   toFun x := (starLift (NonUnitalStarAlgHom.id R A) x, x.fst)
   invFun y := (inl y.2 + inr (y.1 - algebraMap R A y.2) : Unitization R A)
@@ -721,14 +753,14 @@ def prodStarAlgEquiv : Unitization R A ≃⋆ₐ[R] A × R where
   map_star' x := Prod.ext (map_star (starLift (NonUnitalStarAlgHom.id R A)) x) (fst_star x)
   map_smul' r x := Prod.ext (map_smul (starLift (NonUnitalStarAlgHom.id R A)) r x) (fst_smul r x)
 
-/-- The splitting `Unitization R A ≃⋆ₐ[R] A × R` sends `(r, a)` to `(r • 1 + a, r)`. -/
+/-- The splitting {lean}`Unitization R A ≃⋆ₐ[R] A × R` sends $`(r, a)` to $`(r \cdot 1 + a, r)`. -/
 @[simp]
 theorem prodStarAlgEquiv_apply (x : Unitization R A) :
     prodStarAlgEquiv R A x = (algebraMap R A x.fst + x.snd, x.fst) := by
   simp [prodStarAlgEquiv]
 
-/-- The inverse of the splitting `Unitization R A ≃⋆ₐ[R] A × R` sends `(b, r)` to
-`(r, b - r • 1)`. -/
+/-- The inverse of the splitting {lean}`Unitization R A ≃⋆ₐ[R] A × R` sends $`(b, r)` to
+$`(r, b - r \cdot 1)`. -/
 @[simp]
 theorem prodStarAlgEquiv_symm_apply (y : A × R) :
     (prodStarAlgEquiv R A).symm y = inl y.2 + inr (y.1 - algebraMap R A y.2) :=

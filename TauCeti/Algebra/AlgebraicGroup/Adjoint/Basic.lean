@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Center.Isomorphism
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint semisimple affine groups in Hopf coordinates
 
-A semisimple affine group over a field is **adjoint** when its scheme-theoretic center is
-trivial.  For a commutative Hopf algebra `H`, closed subgroup schemes are encoded
+A semisimple affine group over a field is *adjoint* when its scheme-theoretic center is
+trivial.  For a commutative Hopf algebra $`H`, closed subgroup schemes are encoded
 contravariantly by Hopf ideals.  Thus the center is trivial precisely when its defining ideal is
 the augmentation ideal, which cuts out the identity subgroup.
 
 This file packages that condition as an isomorphism-invariant property of semisimple finite-type
 commutative Hopf algebras.  Its characteristic pointwise form says that every universally central
 algebra-valued point is the identity.  This criterion quantifies over all commutative value
-algebras; testing only rational points would miss infinitesimal centers such as `mu_p` in
-characteristic `p`.
+algebras; testing only rational points would miss infinitesimal centers such as $`mu_p` in
+characteristic $`p`.
 
 ## Main declarations
 
-* `TauCeti.adjointSemisimpleCommHopfAlgProperty`: adjointness for semisimple finite-type
+* {forward}`TauCeti.adjointSemisimpleCommHopfAlgProperty`: adjointness for semisimple finite-type
   commutative Hopf algebras.
-* `TauCeti.AdjointSemisimpleCommHopfAlgCat`: the corresponding full subcategory.
-* `TauCeti.adjointSemisimpleCommHopfAlgProperty_iff_forall_isCentralPoint_eq_one`: adjointness is
-  equivalent to triviality of every universally central algebra-valued point.
+* {forward}`TauCeti.AdjointSemisimpleCommHopfAlgCat`: the corresponding full subcategory.
+* {forward}`TauCeti.adjointSemisimpleCommHopfAlgProperty_iff_forall_isCentralPoint_eq_one`:
+  adjointness is equivalent to triviality of every universally central algebra-valued point.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.k and 21.4.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.k and 21.4.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {k : Type u} [Field k]
 
 /-- The object property selecting adjoint semisimple affine groups in Hopf coordinates.
 
-An object is already semisimple by belonging to `SemisimpleCommHopfAlgCat k`.  Adjointness says
+An object is already semisimple by belonging to {lean}`SemisimpleCommHopfAlgCat k`. Adjointness says
 that its represented center is the identity subgroup, so the center defining ideal is the
 augmentation ideal. -/
 def adjointSemisimpleCommHopfAlgProperty (k : Type u) [Field k] :

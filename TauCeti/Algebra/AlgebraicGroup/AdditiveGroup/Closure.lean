@@ -11,6 +11,8 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 import TauCeti.Algebra.CharZero.IntCast
 import TauCeti.LinearAlgebra.SymmetricAlgebra.RankOne
 
+set_option doc.verso true
+
 /-!
 # Powers along an additive one-parameter subgroup
 
@@ -20,7 +22,7 @@ to the zero polynomial on the additive group.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, proof of Lemma 2.13.
 -/
 

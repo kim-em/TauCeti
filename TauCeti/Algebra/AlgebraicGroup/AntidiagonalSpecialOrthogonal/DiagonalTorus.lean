@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal torus of `SO_l^J`
+# The diagonal torus of $`\operatorname{SO}_l^J`
 
-Let `n = l / 2`, so that `l = 2n` or `l = 2n + 1`. This file embeds the rank-`n` split torus in
-the special orthogonal group `SO_l^J` of the antidiagonal form `J_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal`) as the diagonal matrices
+Let $`n = l / 2`, so that $`l = 2n` or $`l = 2n + 1`. This file embeds the rank-$`n` split torus in
+the special orthogonal group $`\operatorname{SO}_l^J` of the antidiagonal form $`J_l`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal`) as the diagonal matrices
 
-```text
+```
 diag(t₁, …, tₙ, (1), tₙ⁻¹, …, t₁⁻¹),
 ```
 
-with the middle entry `1` present only for odd `l`. The `i`-th diagonal entry is the character
-of the weight `εᵢ` for `i < n`, of `-ε_{l-1-i}` for `l - 1 - i < n`, and of `0` in the middle.
-These weights are the standard weights `±εᵢ` (and `0` for `l` odd) of the split orthogonal
-groups of types `Bₙ` and `Dₙ`.
+with the middle entry $`1` present only for odd $`l`. The $`i`-th diagonal entry is the character of
+the weight $`\varepsilon_i` for $`i < n`, of $`-\varepsilon_{l-1-i}` for $`l - 1 - i < n`, and of
+$`0` in the middle. These weights are the standard weights $`\pm\varepsilon_i` (and $`0` for $`l`
+odd) of the split orthogonal groups of types $`B_n` and $`D_n`.
 
 The coordinate morphism is obtained by factoring the general-linear weight torus
-`TauCeti.GeneralLinear.weightTorusCoordinateMap` through the quotient defining `SO_l^J`: the
-weights in mirror-image positions are opposite, so the diagonal matrix of their characters
-preserves `J_l`, and they sum to zero, so its determinant is one. The weights `εᵢ` occur among
-them, so they span the character lattice and the coordinate morphism is surjective over every
-commutative base ring; contravariantly, the torus is a closed subgroup of `SO_l^J`.
+{name}`TauCeti.GeneralLinear.weightTorusCoordinateMap` through the quotient defining
+$`\operatorname{SO}_l^J`: the weights in mirror-image positions are opposite, so the diagonal matrix
+of their characters preserves $`J_l`, and they sum to zero, so its determinant is one. The weights
+$`\varepsilon_i` occur among them, so they span the character lattice and the coordinate morphism is
+surjective over every commutative base ring; contravariantly, the torus is a closed subgroup of
+$`\operatorname{SO}_l^J`.
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusWeight`: the weights of the diagonal
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusWeight`: the weights of the diagonal
   entries.
-* `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusCoordinateMap` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorus`: the coordinate morphism and the
-  group-scheme morphism from the rank-`l / 2` split torus to `SO_l^J`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.coordinateMap_comp_diagonalTorusCoordinateMap`: its
-  composite with `O(GL_l) ⟶ O(SO_l^J)` is the general-linear weight torus.
-* `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusCoordinateMap_surjective`: the coordinate
-  morphism is surjective.
-* `TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_diagonalTorusPoints`: on points, `t` goes
-  to the diagonal matrix of the weight characters.
-* `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusCoordinateMap_baseChange`: compatibility
-  with scalar extension.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusCoordinateMap` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorus`: the coordinate morphism and the
+  group-scheme morphism from the rank-$`l / 2` split torus to $`\operatorname{SO}_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.coordinateMap_comp_diagonalTorusCoordinateMap`:
+  its composite with $`O(\operatorname{GL}_l) \longrightarrow O(\operatorname{SO}_l^J)` is the
+  general-linear weight torus.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusCoordinateMap_surjective`: the
+  coordinate morphism is surjective.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_diagonalTorusPoints`: on points,
+  $`t` goes to the diagonal matrix of the weight characters.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusCoordinateMap_baseChange`:
+  compatibility with scalar extension.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3, for the diagonal maximal tori of the
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3, for the diagonal maximal tori of the
   orthogonal groups in the antidiagonal model.
-* The construction follows `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Basic`.
+* The construction follows
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Basic`.
 -/
 
 public section
@@ -66,16 +72,17 @@ universe u w
 
 section Weights
 
-/-- The weight of the `i`-th diagonal entry of the diagonal torus of `SO_l^J`, as a function on
-the universe-lifted coordinates of the rank-`l / 2` split torus: `εᵢ` when `i < l / 2`,
-`-ε_{l-1-i}` when `l - 1 - i < l / 2`, and `0` for the middle entry of odd `l`. -/
+/-- The weight of the {lean}`i`-th diagonal entry of the diagonal torus of $`\operatorname{SO}_l^J`,
+as a function on the universe-lifted coordinates of the rank-$`l / 2` split torus: $`\varepsilon_i`
+when $`i < l / 2`, $`-\varepsilon_{l-1-i}` when $`l - 1 - i < l / 2`, and $`0` for the middle entry
+of odd {lean}`l`. -/
 def diagonalTorusWeight (l : ℕ) (i : Fin l) : ULift.{u} (Fin (l / 2)) → ℤ :=
   fun k =>
     (if (i : ℕ) = k.down then 1 else 0) - (if ((Fin.rev i : Fin l) : ℕ) = k.down then 1 else 0)
 
 variable {l : ℕ}
 
-/-- The values of `diagonalTorusWeight`. -/
+/-- The values of {name}`diagonalTorusWeight`. -/
 @[simp]
 theorem diagonalTorusWeight_apply (i : Fin l) (k : ULift.{u} (Fin (l / 2))) :
     diagonalTorusWeight.{u} l i k =
@@ -89,7 +96,8 @@ theorem diagonalTorusWeight_rev (i : Fin l) :
   funext k
   simp only [diagonalTorusWeight_apply, Fin.rev_rev, Pi.neg_apply, neg_sub]
 
-/-- The weight of the `k`-th diagonal entry, for `k < l / 2`, is the coordinate weight `ε_k`. -/
+/-- The weight of the {lean}`k`-th diagonal entry, for $`k < l / 2`, is the coordinate weight
+$`\varepsilon_k`. -/
 @[simp]
 theorem diagonalTorusWeight_castLE (k : Fin (l / 2)) :
     diagonalTorusWeight.{u} l (Fin.castLE (Nat.div_le_self l 2) k) =
@@ -108,13 +116,14 @@ theorem diagonalTorusWeight_castLE (k : Fin (l / 2)) :
     simp only [h', h'', ite_false]
     rw [ite_eq_right_iff.mpr (fun h => by omega), sub_zero]
 
-/-- The weight of the mirror image of the `k`-th diagonal entry, for `k < l / 2`, is `-ε_k`. -/
+/-- The weight of the mirror image of the {lean}`k`-th diagonal entry, for $`k < l / 2`, is
+$`-\varepsilon_k`. -/
 theorem diagonalTorusWeight_rev_castLE (k : Fin (l / 2)) :
     diagonalTorusWeight.{u} l (Fin.rev (Fin.castLE (Nat.div_le_self l 2) k)) =
       -Pi.single (ULift.up k) 1 := by
   rw [diagonalTorusWeight_rev, diagonalTorusWeight_castLE]
 
-/-- The middle entry, neither among the first `l / 2` nor their mirror images, has weight `0`. -/
+/-- The middle entry, neither among the first $`l / 2` nor their mirror images, has weight $`0`. -/
 theorem diagonalTorusWeight_eq_zero {i : Fin l} (hi : l / 2 ≤ i) (hrev : l / 2 ≤ Fin.rev i) :
     diagonalTorusWeight.{u} l i = 0 := by
   funext k
@@ -122,7 +131,7 @@ theorem diagonalTorusWeight_eq_zero {i : Fin l} (hi : l / 2 ≤ i) (hrev : l / 2
   rw [diagonalTorusWeight_apply, ite_eq_right_iff.mpr (fun h => by omega),
     ite_eq_right_iff.mpr (fun h => by omega), sub_zero, Pi.zero_apply]
 
-/-- An entry that is its own mirror image, the middle entry for odd `l`, has weight `0`. -/
+/-- An entry that is its own mirror image, the middle entry for odd {lean}`l`, has weight $`0`. -/
 theorem diagonalTorusWeight_eq_zero_of_rev_eq {i : Fin l} (h : Fin.rev i = i) :
     diagonalTorusWeight.{u} l i = 0 := by
   have h' := congrArg Fin.val h
@@ -139,7 +148,7 @@ theorem sum_diagonalTorusWeight_eq_zero : ∑ i, diagonalTorusWeight.{u} l i = 0
   rw [sub_eq_zero]
   exact (Fintype.sum_equiv Fin.revPerm _ _ fun _ => rfl).symm
 
-/-- The weights of the diagonal torus span the character lattice of the rank-`l / 2` split
+/-- The weights of the diagonal torus span the character lattice of the rank-$`l / 2` split
 torus. -/
 theorem span_range_diagonalTorusWeight_eq_top :
     Submodule.span ℤ (Set.range (diagonalTorusWeight.{u} l)) = ⊤ := by
@@ -157,14 +166,14 @@ theorem torusCharacter_diagonalTorusWeight_mul_rev {A : Type w} [CommRing A]
         torusCharacter s (diagonalTorusWeight.{u} l (Fin.rev i)) = 1 := by
   rw [diagonalTorusWeight_rev, torusCharacter_neg, Units.mul_inv]
 
-/-- The diagonal entries of a diagonal-torus point multiply to `1`. -/
+/-- The diagonal entries of a diagonal-torus point multiply to $`1`. -/
 theorem prod_torusCharacter_diagonalTorusWeight {A : Type w} [CommRing A]
     (s : ULift.{u} (Fin (l / 2)) → Aˣ) :
     ∏ i, (torusCharacter s (diagonalTorusWeight.{u} l i) : A) = 1 := by
   rw [← Units.coe_prod, ← torusCharacter_sum, sum_diagonalTorusWeight_eq_zero, torusCharacter_zero,
     Units.val_one]
 
-/-- The diagonal matrix of a diagonal-torus point preserves `J_l`. -/
+/-- The diagonal matrix of a diagonal-torus point preserves $`J_l`. -/
 theorem diagonal_torusCharacter_mul_formMatrix_mul_transpose {A : Type w} [CommRing A]
     (s : ULift.{u} (Fin (l / 2)) → Aˣ) :
     diagonal (fun i ↦ (torusCharacter s (diagonalTorusWeight.{u} l i) : A)) * formMatrix A l *
@@ -179,7 +188,7 @@ end Weights
 
 variable (R : Type u) [CommRing R] (l : ℕ)
 
-/-- The diagonal matrix of the weight characters preserves `J_l`. -/
+/-- The diagonal matrix of the weight characters preserves $`J_l`. -/
 private theorem map_genericMatrix_weightTorusCoordinateMap_preserves :
     (GeneralLinear.genericMatrix R l).map
         (GeneralLinear.weightTorusCoordinateMap (R := R)
@@ -200,9 +209,9 @@ private theorem map_genericMatrix_weightTorusCoordinateMap_preserves :
     diagonalTorusWeight_rev, Pi.neg_apply, add_neg_cancel, toAdd_one, FunLike.coe_zero,
     Pi.zero_apply]
 
-/-- **The coordinate morphism of the diagonal torus of `SO_l^J`.** It restricts functions on
-`SO_l^J` to the rank-`l / 2` split torus embedded through `diagonalTorusWeight`. Its direction is
-opposite to the represented group-scheme morphism. -/
+/-- *The coordinate morphism of the diagonal torus of $`\operatorname{SO}_l^J`.* It restricts
+functions on $`\operatorname{SO}_l^J` to the rank-$`l / 2` split torus embedded through
+{name}`diagonalTorusWeight`. Its direction is opposite to the represented group-scheme morphism. -/
 noncomputable def diagonalTorusCoordinateMap :
     coordinateHopfAlgebra R l ⟶
       (DiagonalizableGroup.coordinateRing R
@@ -214,8 +223,8 @@ noncomputable def diagonalTorusCoordinateMap :
         GeneralLinear.weightTorusCoordinateMap_determinantGroupLike _
           sum_diagonalTorusWeight_eq_zero⟩)
 
-/-- Restricting from `GL_l` to `SO_l^J` and then to the diagonal torus is the general-linear
-weight torus of `diagonalTorusWeight`. -/
+/-- Restricting from $`\operatorname{GL}_l` to $`\operatorname{SO}_l^J` and then to the diagonal
+torus is the general-linear weight torus of {name}`diagonalTorusWeight`. -/
 @[simp]
 theorem coordinateMap_comp_diagonalTorusCoordinateMap :
     coordinateMap R l ≫ diagonalTorusCoordinateMap R l =
@@ -223,8 +232,8 @@ theorem coordinateMap_comp_diagonalTorusCoordinateMap :
   rw [coordinateMap_def]
   exact CommHopfAlgCat.mkQuotient_comp_liftQuotient _ _ _
 
-/-- The coordinate morphism of the diagonal torus of `SO_l^J` is surjective over every
-commutative base ring. -/
+/-- The coordinate morphism of the diagonal torus of $`\operatorname{SO}_l^J` is surjective over
+every commutative base ring. -/
 theorem diagonalTorusCoordinateMap_surjective :
     Function.Surjective (diagonalTorusCoordinateMap R l).hom :=
   CommHopfAlgCat.liftQuotient_surjective_of_surjective _ _ _
@@ -232,15 +241,16 @@ theorem diagonalTorusCoordinateMap_surjective :
 
 /-! ### Algebra-valued points -/
 
-/-- The diagonal-torus homomorphism on `A`-points: the component at `A` of the point map of
-`diagonalTorusCoordinateMap`. -/
+/-- The diagonal-torus homomorphism on {lean}`A`-points: the component at {lean}`A` of the point map
+of {name}`diagonalTorusCoordinateMap`. -/
 noncomputable def diagonalTorusPoints (A : Type w) [CommRing A] [Algebra R A] :
     WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R l →ₐ[R] A) :=
   ((CommHopfAlgCat.Hom.mapPointsFunctor (diagonalTorusCoordinateMap R l)).app
     (CommAlgCat.of R A)).hom
 
-/-- `diagonalTorusPoints` is the component of the point map of `diagonalTorusCoordinateMap`. -/
+/-- {name}`diagonalTorusPoints` is the component of the point map of
+{name}`diagonalTorusCoordinateMap`. -/
 theorem diagonalTorusPoints_apply (A : Type w) [CommRing A] [Algebra R A]
     (p : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A)) :
     diagonalTorusPoints R l A p =
@@ -248,9 +258,10 @@ theorem diagonalTorusPoints_apply (A : Type w) [CommRing A] [Algebra R A]
         (CommAlgCat.of R A) p :=
   (rfl)
 
-/-- **The diagonal torus of `SO_l^J` on algebra-valued points.** A point `t` of the split torus
-goes to the diagonal matrix whose `i`-th entry is the character of `diagonalTorusWeight l i`:
-`diag(t₁, …, tₙ, (1), tₙ⁻¹, …, t₁⁻¹)`. -/
+/-- *The diagonal torus of $`\operatorname{SO}_l^J` on algebra-valued points.* A point $`t` of the
+split torus goes to the diagonal matrix whose $`i`-th entry is the character of
+{forward_lean}`diagonalTorusWeight l i`:
+$`\operatorname{diag}(t_1, \ldots, t_n, (1), t_n^{-1}, \ldots, t_1^{-1})`. -/
 theorem pointsMulEquiv_diagonalTorusPoints (A : Type w) [CommRing A] [Algebra R A]
     (p : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A)) :
     (pointsMulEquiv R l (A := A) (diagonalTorusPoints R l A p) : GL (Fin l) A) =
@@ -265,15 +276,15 @@ theorem pointsMulEquiv_diagonalTorusPoints (A : Type w) [CommRing A] [Algebra R 
   exact GeneralLinear.pointsMulEquiv_mapPointsFunctor_weightTorusCoordinateMap _
     (CommAlgCat.of R A) p
 
-/-- The `k`-th diagonal entry of a diagonal-torus point, for `k < l / 2`, is `t_k`. -/
+/-- The {lean}`k`-th diagonal entry of a diagonal-torus point, for $`k < l / 2`, is $`t_k`. -/
 theorem torusCharacter_diagonalTorusWeight_castLE {A : Type w} [CommRing A]
     (s : ULift.{u} (Fin (l / 2)) → Aˣ) (k : Fin (l / 2)) :
     torusCharacter s (diagonalTorusWeight.{u} l (Fin.castLE (Nat.div_le_self l 2) k)) =
       s (ULift.up k) := by
   rw [diagonalTorusWeight_castLE, torusCharacter_single, zpow_one]
 
-/-- The mirror image of the `k`-th diagonal entry of a diagonal-torus point, for `k < l / 2`, is
-`t_k⁻¹`. -/
+/-- The mirror image of the {lean}`k`-th diagonal entry of a diagonal-torus point, for $`k < l / 2`,
+is $`t_k^{-1}`. -/
 @[simp]
 theorem torusCharacter_diagonalTorusWeight_rev_castLE {A : Type w} [CommRing A]
     (s : ULift.{u} (Fin (l / 2)) → Aˣ) (k : Fin (l / 2)) :
@@ -284,7 +295,8 @@ theorem torusCharacter_diagonalTorusWeight_rev_castLE {A : Type w} [CommRing A]
 
 /-! ### The group-scheme morphism and base change -/
 
-/-- **The coordinate morphism of the diagonal torus of `SO_l^J` commutes with base change.** -/
+/-- *The coordinate morphism of the diagonal torus of $`\operatorname{SO}_l^J` commutes with base
+change.* -/
 theorem diagonalTorusCoordinateMap_baseChange (K : Type u) [CommRing K] [Algebra R K] :
     (coordinateHopfAlgebraBaseChangeIso R l K).inv ≫
         CommHopfAlgCat.baseChangeMap (diagonalTorusCoordinateMap R l) ≫
@@ -307,8 +319,8 @@ theorem diagonalTorusCoordinateMap_baseChange (K : Type u) [CommRing K] [Algebra
   rw [← GeneralLinear.weightTorusBaseChangeCoordinateMap_def]
   exact GeneralLinear.weightTorusBaseChangeCoordinateMap_eq R K _
 
-/-- **The diagonal torus of `SO_l^J`** as a group-scheme morphism from the rank-`l / 2` split
-torus. -/
+/-- *The diagonal torus of $`\operatorname{SO}_l^J`* as a group-scheme morphism from the
+rank-$`l / 2` split torus. -/
 noncomputable def diagonalTorus :
     SplitTorus.groupScheme R (ULift.{u} (Fin (l / 2))) ⟶ groupScheme R l :=
   eqToHom
@@ -318,7 +330,7 @@ noncomputable def diagonalTorus :
     eqToHom (groupScheme_def R l).symm
 
 /-- The diagonal torus is relative spectrum applied contravariantly to its coordinate morphism,
-transported across the named presentations of the split torus and `SO_l^J`. -/
+transported across the named presentations of the split torus and $`\operatorname{SO}_l^J`. -/
 theorem diagonalTorus_def :
     diagonalTorus R l =
       eqToHom

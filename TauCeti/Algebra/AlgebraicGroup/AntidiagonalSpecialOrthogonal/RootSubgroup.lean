@@ -7,54 +7,66 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root subgroups of `SO_l^J`
+# Root subgroups of $`\operatorname{SO}_l^J`
 
-Let `J_l` be the antidiagonal matrix and `SO_l^J = {g ∈ SL_l : g J_l gᵀ = J_l}`
-(`TauCeti.AntidiagonalSpecialOrthogonal`). Write `i' = l - 1 - i` (`Fin.rev i`) for the mirror
-image of an index. For indices `i ≠ j` with `j ≠ i'`, neither of which is the middle index of
-odd `l`, put
+Let $`J_l` be the antidiagonal matrix and $`SO_l^J = \{g \in SL_l : g J_l g^{T} = J_l\}`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal`). Write $`i' = l - 1 - i`
+({forward_lean}`Fin.rev i`) for the mirror image of an index. For indices $`i \ne j` with
+$`j \ne i'`, neither of which is the middle index of odd $`l`, put
 
-```text
+```
 N_ij = E_ij - E_{j' i'},    x_ij(a) = 1 + a N_ij.
 ```
 
-Then `N_ij J_l` is antisymmetric, `N_ij J_l N_ijᵀ = 0` and `N_ij² = 0`, so `x_ij(a)` preserves
-`J_l`, has determinant one, and `a ↦ x_ij(a)` is a homomorphism `𝔾ₐ → SO_l^J`. This file promotes
-it to a morphism of affine group schemes over every commutative ring. For `i, j < l / 2`, `x_ij` is
-the root subgroup of the root `ε_i - ε_j` of the diagonal torus
-(`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorus`); for `i < l / 2 ≤ j` (so `j' < l / 2`) it
-is that of `ε_i + ε_{j'}`, and for `j < l / 2 ≤ i` that of `-(ε_{i'} + ε_j)`. Since
-`N_{j' i'} = -N_ij`, the pairs `(i, j)` and `(j', i')` give the same root subgroup with opposite
-parameter, `x_{j' i'}(a) = x_ij(-a)`; this covers the pairs with `i, j ≥ l / 2`. In `1`-indexed
-notation, `x_{ε_i - ε_j}(a) = I + a(E_ij - E_{l+1-j, l+1-i})`.
+Then $`N_{ij} J_l` is antisymmetric, $`N_{ij} J_l N_{ij}^T = 0` and $`N_{ij}^2 = 0`, so $`x_{ij}(a)`
+preserves $`J_l`, has determinant one, and $`a \mapsto x_{ij}(a)` is a homomorphism
+$`\mathbb{G}_a \to \operatorname{SO}_l^J`. This file promotes it to a morphism of affine group
+schemes over every commutative ring. For $`i, j < l / 2`, $`x_{ij}` is the root subgroup of the root
+$`\varepsilon_i - \varepsilon_j` of the diagonal torus
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorus`); for $`i < l / 2 \le j` (so
+$`j' < l / 2`) it is that of $`\varepsilon_i + \varepsilon_{j'}`, and for $`j < l / 2 \le i` that of
+$`-(\varepsilon_{i'} + \varepsilon_j)`. Since $`N_{j' i'} = -N_{ij}`, the pairs $`(i, j)` and
+$`(j', i')` give the same root subgroup with opposite parameter, $`x_{j' i'}(a) = x_{ij}(-a)`; this
+covers the pairs with $`i, j \ge l / 2`. In $`1`-indexed notation,
+$`x_{\varepsilon_i - \varepsilon_j}(a) = I + a(E_{ij} - E_{l+1-j, l+1-i})`.
 
-Each root subgroup is a closed subgroup scheme of `SO_l^J`. For `i < j` the matrix `x_ij(a)` is
-upper triangular, and the root subgroup factors through the upper triangular subgroup of `SO_l^J`
-as a closed subgroup scheme.
+Each root subgroup is a closed subgroup scheme of $`\operatorname{SO}_l^J`. For $`i < j` the matrix
+$`x_{ij}(a)` is upper triangular, and the root subgroup factors through the upper triangular
+subgroup of $`\operatorname{SO}_l^J` as a closed subgroup scheme.
 
-The construction follows `TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`: the
-natural homomorphism on algebra-valued points determines the coordinate Hopf-algebra morphism by
-full faithfulness of the functor of points. The factorization through the upper triangular
-subgroup follows `TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.RootSubgroup`.
+The construction follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`: the natural
+homomorphism on algebra-valued points determines the coordinate Hopf-algebra morphism by full
+faithfulness of the functor of points. The factorization through the upper triangular subgroup
+follows {module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.RootSubgroup`.
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.RootSubgroupIndex`: an index pair `(i, j)` as above.
-* `TauCeti.AntidiagonalSpecialOrthogonal.rootMatrix`: the matrix `x_ij(a)`, with
-  `rootMatrix_mul_formMatrix_mul_transpose` and `det_rootMatrix`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.rootSubgroupCoordinateMap` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.rootSubgroup`: the coordinate morphism and the
-  group-scheme morphism `𝔾ₐ → SO_l^J`, a closed immersion, with
-  `pointsMulEquiv_rootSubgroupPoints` on points.
-* `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.rootSubgroup`: for `i < j`, the factored
-  morphism `𝔾ₐ → B`, a closed immersion, with `rootSubgroup_comp_inclusion` and
-  `pointsMulEquiv_rootSubgroupCoordinateMap` on points.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.RootSubgroupIndex`: an index pair $`(i, j)` as
+  above.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.rootMatrix`: the matrix $`x_{ij}(a)`, with
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.rootMatrix_mul_formMatrix_mul_transpose)}`rootMatrix_mul_formMatrix_mul_transpose`
+  and {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.det_rootMatrix)}`det_rootMatrix`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.rootSubgroupCoordinateMap` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.rootSubgroup`: the coordinate morphism and the
+  group-scheme morphism $`\mathbb{G}_a \to \operatorname{SO}_l^J`, a closed immersion, with
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_rootSubgroupPoints)}`pointsMulEquiv_rootSubgroupPoints`
+  on points.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.rootSubgroup`: for $`i < j`, the
+  factored morphism $`\mathbb{G}_a \to B`, a closed immersion, with
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.rootSubgroup_comp_inclusion)}`rootSubgroup_comp_inclusion`
+  and
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.pointsMulEquiv_rootSubgroupCoordinateMap)}`pointsMulEquiv_rootSubgroupCoordinateMap`
+  on points.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3, for the root subgroups of the
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3, for the root subgroups of the
   orthogonal groups in the antidiagonal model.
 -/
 
@@ -68,13 +80,13 @@ universe u v w
 
 /-! ### The matrices -/
 
-/-- **An index pair for a root subgroup of `SO_l^J`**: two distinct indices `i ≠ j`, neither of
-which is the middle index `i = l - 1 - i` of odd `l`, with `j ≠ l - 1 - i`, so that
-`E_ij ≠ E_{j' i'}`. -/
+/-- *An index pair for a root subgroup of $`\operatorname{SO}_l^J`*: two distinct indices
+$`i \ne j`, neither of which is the middle index $`i = l - 1 - i` of odd {lean}`l`, with
+$`j \ne l - 1 - i`, so that $`E_{ij} \ne E_{j' i'}`. -/
 structure RootSubgroupIndex (l : ℕ) where
-  /-- The row index of the elementary matrix `E_ij`. -/
+  /-- The row index of the elementary matrix $`E_{ij}`. -/
   i : Fin l
-  /-- The column index of the elementary matrix `E_ij`. -/
+  /-- The column index of the elementary matrix $`E_{ij}`. -/
   j : Fin l
   ne : i ≠ j
   i_ne_rev : i ≠ Fin.rev i
@@ -85,7 +97,7 @@ section Matrices
 
 variable {A : Type w} [CommRing A] {l : ℕ}
 
-/-- `E_ij J_l = E_{i j'}`. -/
+/-- $`E_{ij} J_l = E_{i j'}`. -/
 theorem single_mul_formMatrix (i j : Fin l) :
     Matrix.single i j (1 : A) * formMatrix A l = Matrix.single i (Fin.rev j) 1 := by
   ext p q
@@ -96,22 +108,22 @@ theorem single_mul_formMatrix (i j : Fin l) :
     simp [hb.symm]
   · simp
 
-/-- The nilpotent matrix `N_ij = E_ij - E_{j' i'}`. -/
+/-- The nilpotent matrix $`N_{ij} = E_{ij} - E_{j' i'}`. -/
 def rootNilpotent (i j : Fin l) : Matrix (Fin l) (Fin l) A :=
   Matrix.single i j 1 - Matrix.single (Fin.rev j) (Fin.rev i) 1
 
-/-- The nilpotent matrix `N_ij` is `E_ij - E_{j' i'}`. -/
+/-- The nilpotent matrix $`N_{ij}` is $`E_{ij} - E_{j' i'}`. -/
 theorem rootNilpotent_def (i j : Fin l) :
     rootNilpotent (A := A) i j = Matrix.single i j 1 - Matrix.single (Fin.rev j) (Fin.rev i) 1 :=
   (rfl)
 
-/-- `N_ij J_l = E_{i j'} - E_{j' i}`. -/
+/-- $`N_{ij} J_l = E_{i j'} - E_{j' i}`. -/
 theorem rootNilpotent_mul_formMatrix (i j : Fin l) :
     rootNilpotent (A := A) i j * formMatrix A l =
       Matrix.single i (Fin.rev j) 1 - Matrix.single (Fin.rev j) i 1 := by
   rw [rootNilpotent, sub_mul, single_mul_formMatrix, single_mul_formMatrix, Fin.rev_rev]
 
-/-- `J_l N_ijᵀ = -(N_ij J_l)`: the matrix `N_ij J_l` is antisymmetric. -/
+/-- $`J_l N_{ij}^T = -(N_{ij} J_l)`: the matrix $`N_{ij} J_l` is antisymmetric. -/
 theorem formMatrix_mul_transpose_rootNilpotent (i j : Fin l) :
     formMatrix A l * (rootNilpotent (A := A) i j)ᵀ = -(rootNilpotent i j * formMatrix A l) := by
   rw [← transpose_formMatrix A l, ← transpose_mul, transpose_formMatrix,
@@ -119,7 +131,7 @@ theorem formMatrix_mul_transpose_rootNilpotent (i j : Fin l) :
 
 variable (r : RootSubgroupIndex l)
 
-/-- `N_ij J_l N_ijᵀ = 0`. -/
+/-- $`N_{ij} J_l N_{ij}^T = 0`. -/
 theorem rootNilpotent_mul_formMatrix_mul_transpose :
     rootNilpotent (A := A) r.i r.j * formMatrix A l * (rootNilpotent r.i r.j)ᵀ = 0 := by
   have hrev : Fin.rev r.j ≠ Fin.rev r.i := fun h => r.ne (Fin.rev_injective h).symm
@@ -131,7 +143,7 @@ theorem rootNilpotent_mul_formMatrix_mul_transpose :
     single_mul_single_of_ne _ _ _ _ r.i_ne_rev]
   simp
 
-/-- `N_ij² = 0`. -/
+/-- $`N_{ij}^2 = 0`. -/
 theorem rootNilpotent_mul_self :
     rootNilpotent (A := A) r.i r.j * rootNilpotent r.i r.j = 0 := by
   have hrev : Fin.rev r.i ≠ Fin.rev r.j := fun h => r.ne (Fin.rev_injective h)
@@ -142,45 +154,45 @@ theorem rootNilpotent_mul_self :
     single_mul_single_of_ne _ _ _ _ hrev]
   simp
 
-/-- **The root matrix** `x_ij(a) = 1 + a N_ij = 1 + a(E_ij - E_{j' i'})`. -/
+/-- *The root matrix* $`x_{ij}(a) = 1 + a N_{ij} = 1 + a(E_{ij} - E_{j' i'})`. -/
 def rootMatrix (a : A) : Matrix (Fin l) (Fin l) A :=
   1 + a • rootNilpotent r.i r.j
 
-/-- The root matrix is `1 + a N_ij`. -/
+/-- The root matrix is $`1 + a N_{ij}`. -/
 theorem rootMatrix_def (a : A) : rootMatrix r a = 1 + a • rootNilpotent r.i r.j :=
   (rfl)
 
-/-- `x_ij(0) = 1`. -/
+/-- $`x_{ij}(0) = 1`. -/
 @[simp]
 theorem rootMatrix_zero : rootMatrix r (0 : A) = 1 := by
   rw [rootMatrix, zero_smul, add_zero]
 
-/-- `x_ij(a + b) = x_ij(a) x_ij(b)`. -/
+/-- $`x_{ij}(a + b) = x_{ij}(a) x_{ij}(b)`. -/
 theorem rootMatrix_add (a b : A) : rootMatrix r (a + b) = rootMatrix r a * rootMatrix r b := by
   simp only [rootMatrix, add_mul, mul_add, one_mul, mul_one, smul_mul_smul, rootNilpotent_mul_self,
     smul_zero, add_smul]
   abel
 
-/-- **`x_ij(a)` preserves `J_l`**: `x_ij(a) J_l x_ij(a)ᵀ = J_l`. -/
+/-- *$`x_{ij}(a)` preserves $`J_l`*: $`x_{ij}(a) J_l x_{ij}(a)^T = J_l`. -/
 theorem rootMatrix_mul_formMatrix_mul_transpose (a : A) :
     rootMatrix r a * formMatrix A l * (rootMatrix r a)ᵀ = formMatrix A l := by
   simp [rootMatrix, add_mul, mul_add, formMatrix_mul_transpose_rootNilpotent,
     rootNilpotent_mul_formMatrix_mul_transpose]
 
-/-- `x_ij(a)` is the product of the two commuting transvections `1 + a E_ij` and
-`1 - a E_{j' i'}`. -/
+/-- $`x_{ij}(a)` is the product of the two commuting transvections $`1 + a E_{ij}` and
+$`1 - a E_{j' i'}`. -/
 theorem rootMatrix_eq_transvection_mul_transvection (a : A) :
     rootMatrix r a = transvection r.i r.j a * transvection (Fin.rev r.j) (Fin.rev r.i) (-a) := by
   simp [transvection, rootMatrix, rootNilpotent, mul_add, add_mul,
     single_mul_single_of_ne _ _ _ _ r.j_ne_rev, single_neg, sub_eq_add_neg, add_assoc]
 
-/-- **`x_ij(a)` has determinant one.** -/
+/-- *$`x_{ij}(a)` has determinant one.* -/
 @[simp]
 theorem det_rootMatrix (a : A) : (rootMatrix r a).det = 1 := by
   rw [rootMatrix_eq_transvection_mul_transvection, det_mul, det_transvection_of_ne _ _ r.ne,
     det_transvection_of_ne _ _ fun h => r.ne (Fin.rev_injective h).symm, mul_one]
 
-/-- For `i < j`, the root matrix `x_ij(a)` is upper triangular. -/
+/-- For $`i < j`, the root matrix $`x_{ij}(a)` is upper triangular. -/
 theorem isUpperTriangular_rootMatrix (h : r.i < r.j) (a : A) :
     (rootMatrix r a).IsUpperTriangular := by
   intro p q hpq
@@ -189,7 +201,7 @@ theorem isUpperTriangular_rootMatrix (h : r.i < r.j) (a : A) :
     (Fin.rev_le_rev.mpr h.le) (1 : A) hpq
   simp [rootMatrix, rootNilpotent, Matrix.one_apply_ne (show p ≠ q from hpq.ne'), h1, h2]
 
-/-- The entry of `x_ij(a)` at `(i, j)` is `a`. -/
+/-- The entry of $`x_{ij}(a)` at $`(i, j)` is {lean}`a`. -/
 @[simp]
 theorem rootMatrix_apply_i_j (a : A) : rootMatrix r a r.i r.j = a := by
   have h : ¬(Fin.rev r.j = r.i ∧ Fin.rev r.i = r.j) := fun h =>
@@ -211,7 +223,7 @@ section Points
 
 variable {l : ℕ} (r : RootSubgroupIndex l) (A : Type w) [CommRing A]
 
-/-- The root subgroup `a ↦ x_ij(a)` as a homomorphism into `GL_l(A)`. -/
+/-- The root subgroup $`a \mapsto x_{ij}(a)` as a homomorphism into $`\operatorname{GL}_l(A)`. -/
 def rootHom : Multiplicative A →* GL (Fin l) A where
   toFun a :=
     ⟨rootMatrix r a.toAdd, rootMatrix r (-a.toAdd),
@@ -222,24 +234,25 @@ def rootHom : Multiplicative A →* GL (Fin l) A where
 
 variable {A}
 
-/-- The matrix of `rootHom` at `a` is the root matrix `x_ij(a)`. -/
+/-- The matrix of {name}`rootHom` at {lean}`a` is the root matrix $`x_{ij}(a)`. -/
 @[simp]
 theorem coe_rootHom (a : Multiplicative A) :
     (rootHom r A a : Matrix (Fin l) (Fin l) A) = rootMatrix r a.toAdd :=
   (rfl)
 
-/-- The root subgroup lands in the points of `SO_l^J`. -/
+/-- The root subgroup lands in the points of $`\operatorname{SO}_l^J`. -/
 theorem rootHom_mem_pointsSubgroup (a : Multiplicative A) :
     rootHom r A a ∈ pointsSubgroup l A :=
   (mem_pointsSubgroup_iff _).mpr
     ⟨det_rootMatrix r _, rootMatrix_mul_formMatrix_mul_transpose r _⟩
 
-/-- **The root subgroup on points**, `a ↦ x_ij(a)`, as a homomorphism into the points of
-`SO_l^J`. -/
+/-- *The root subgroup on points*, $`a \mapsto x_{ij}(a)`, as a homomorphism into the points of
+$`\operatorname{SO}_l^J`. -/
 def rootPoints : Multiplicative A →* pointsSubgroup l A :=
   (rootHom r A).codRestrict _ (rootHom_mem_pointsSubgroup r)
 
-/-- The underlying invertible matrix of `rootPoints` at `a` is `rootHom` at `a`. -/
+/-- The underlying invertible matrix of {name}`rootPoints` at {lean}`a` is {name}`rootHom` at
+{lean}`a`. -/
 @[simp]
 theorem coe_rootPoints (a : Multiplicative A) :
     ((rootPoints r a : pointsSubgroup l A) : GL (Fin l) A) = rootHom r A a :=
@@ -266,16 +279,16 @@ variable {R : Type u} [CommRing R] {l : ℕ} (r : RootSubgroupIndex l)
 variable {A : Type w} [CommRing A] [Algebra R A]
 variable {B : Type v} [CommRing B] [Algebra R B]
 
-/-- The root subgroup on Hopf points: an `A`-point of `𝔾ₐ` goes to the `A`-point of `SO_l^J` given
-by its root matrix. -/
+/-- The root subgroup on Hopf points: an {lean}`A`-point of $`\mathbb{G}_a` goes to the
+{lean}`A`-point of $`\operatorname{SO}_l^J` given by its root matrix. -/
 noncomputable def rootSubgroupPoints :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R l →ₐ[R] A) :=
   (pointsMulEquiv R l (A := A)).symm.toMonoidHom.comp
     ((rootPoints r).comp (AdditiveGroup.gaPointsMulEquiv (R := R) (A := A)).toMonoidHom)
 
-/-- Under the point equivalence of `SO_l^J`, a root point is the root matrix of its additive
-parameter. -/
+/-- Under the point equivalence of $`\operatorname{SO}_l^J`, a root point is the root matrix of its
+additive parameter. -/
 @[simp↓]
 theorem pointsMulEquiv_rootSubgroupPoints
     (q : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :
@@ -317,8 +330,8 @@ section Scheme
 
 variable {R : Type u} [CommRing R] {l : ℕ} (r : RootSubgroupIndex l)
 
-/-- **The coordinate morphism `O(SO_l^J) → O(𝔾ₐ)` of the root subgroup**, recovered from its
-natural action on points. -/
+/-- *The coordinate morphism $`O(\operatorname{SO}_l^J) \to O(\mathbb{G}_a)` of the root subgroup*,
+recovered from its natural action on points. -/
 noncomputable def rootSubgroupCoordinateMap :
     coordinateHopfAlgebra R l ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
   CommHopfAlgCat.homOfPointsMap (rootSubgroupPointsMap.{u, u} (R := R) r)
@@ -346,8 +359,8 @@ theorem mapPointsFunctor_rootSubgroupCoordinateMap_app (A : CommAlgCat.{w} R)
   refine (mapValue_rootSubgroupPoints r q.ofConv _).trans ?_
   rw [AlgHom.mapValue_apply, ofConv_toConv, AlgHom.comp_id, toConv_ofConv]
 
-/-- **The root subgroup `x_ij : 𝔾ₐ → SO_l^J`**, as a morphism of affine group schemes over the
-base ring. -/
+/-- *The root subgroup $`x_{ij} : \mathbb{G}_a \to \operatorname{SO}_l^J`*, as a morphism of affine
+group schemes over the base ring. -/
 noncomputable def rootSubgroup : AdditiveGroup.groupScheme R ⟶ groupScheme R l :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
     (hopfSpec (CommRingCat.of R)).map (rootSubgroupCoordinateMap r).op ≫
@@ -361,9 +374,9 @@ theorem rootSubgroup_def :
         eqToHom (groupScheme_def R l).symm :=
   (rfl)
 
-/-- **The generic point of the root subgroup**: restricting functions from `GL_l` to `SO_l^J` and
-then to the root subgroup sends the generic matrix to the root matrix of the coordinate of
-`𝔾ₐ`. -/
+/-- *The generic point of the root subgroup*: restricting functions from $`\operatorname{GL}_l` to
+$`\operatorname{SO}_l^J` and then to the root subgroup sends the generic matrix to the root matrix
+of the coordinate of $`\mathbb{G}_a`. -/
 theorem pointToGeneralLinear_coordinateMap_comp_rootSubgroupCoordinateMap :
     ((GeneralLinear.pointToGeneralLinear l
         (toConv (coordinateMap R l ≫ rootSubgroupCoordinateMap r).hom.toAlgHom) :
@@ -385,8 +398,8 @@ theorem pointToGeneralLinear_coordinateMap_comp_rootSubgroupCoordinateMap :
   rw [hpt, pointsMulEquiv_rootSubgroupPoints, coe_rootPoints, coe_rootHom]
   simp [q₀]
 
-/-- The root coordinate morphism sends the coordinate at `(a, b)` to the `(a, b)` entry of the root
-matrix of the coordinate of `𝔾ₐ`. -/
+/-- The root coordinate morphism sends the coordinate at $`(a, b)` to the $`(a, b)` entry of the
+root matrix of the coordinate of $`\mathbb{G}_a`. -/
 @[simp↓]
 theorem rootSubgroupCoordinateMap_coordinateMap_genericMatrix (a b : Fin l) :
     (rootSubgroupCoordinateMap r).hom
@@ -397,15 +410,15 @@ theorem rootSubgroupCoordinateMap_coordinateMap_genericMatrix (a b : Fin l) :
     WithConv.ofConv_toConv, CommHopfAlgCat.hom_comp, BialgHom.comp_toAlgHom, AlgHom.comp_apply,
     BialgHom.coe_toAlgHom, BialgHom.coe_toAlgHom]
 
-/-- The root coordinate morphism is surjective: the entry at `(i, j)` restricts to the coordinate
-of `𝔾ₐ`. -/
+/-- The root coordinate morphism is surjective: the entry at $`(i, j)` restricts to the coordinate
+of $`\mathbb{G}_a`. -/
 theorem rootSubgroupCoordinateMap_surjective :
     Function.Surjective (rootSubgroupCoordinateMap (R := R) r).hom := by
   apply (rootSubgroupCoordinateMap (R := R) r).hom.toAlgHom.surjective_of_ι_one_mem_range
   exact ⟨_, (rootSubgroupCoordinateMap_coordinateMap_genericMatrix r r.i r.j).trans
     (rootMatrix_apply_i_j r _)⟩
 
-/-- **The root subgroup is a closed subgroup scheme of `SO_l^J`.** -/
+/-- *The root subgroup is a closed subgroup scheme of $`\operatorname{SO}_l^J`.* -/
 instance isClosedImmersion_rootSubgroup :
     IsClosedImmersion (rootSubgroup (R := R) r).hom.hom.left := by
   rw [rootSubgroup_def]
@@ -421,8 +434,9 @@ namespace UpperTriangular
 
 variable (R : Type u) [CommRing R] {l : ℕ} (r : RootSubgroupIndex l)
 
-/-- For `i < j`, restricting functions from `GL_l` to `SO_l^J` and then to the root subgroup kills
-the defining Hopf ideal of the upper triangular subgroup of `SO_l^J`. -/
+/-- For $`i < j`, restricting functions from $`\operatorname{GL}_l` to $`\operatorname{SO}_l^J` and
+then to the root subgroup kills the defining Hopf ideal of the upper triangular subgroup of
+$`\operatorname{SO}_l^J`. -/
 theorem definingHopfIdeal_toIdeal_le_ker_rootSubgroupCoordinateMap (h : r.i < r.j) :
     (definingHopfIdeal R l).toIdeal ≤
       RingHom.ker (AntidiagonalSpecialOrthogonal.coordinateMap R l ≫
@@ -434,8 +448,8 @@ theorem definingHopfIdeal_toIdeal_le_ker_rootSubgroupCoordinateMap (h : r.i < r.
   exact ⟨⟨det_rootMatrix r _, rootMatrix_mul_formMatrix_mul_transpose r _⟩,
     isUpperTriangular_rootMatrix r h _⟩
 
-/-- **The coordinate morphism `O(B) → O(𝔾ₐ)` of a positive root subgroup**, for `i < j`, where
-`B` is the upper triangular subgroup of `SO_l^J`. -/
+/-- *The coordinate morphism $`O(B) \to O(\mathbb{G}_a)` of a positive root subgroup*, for $`i < j`,
+where $`B` is the upper triangular subgroup of $`\operatorname{SO}_l^J`. -/
 noncomputable def rootSubgroupCoordinateMap (h : r.i < r.j) :
     coordinateHopfAlgebra R l ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
   CommHopfAlgCat.liftQuotient (definingHopfIdeal R l)
@@ -443,8 +457,8 @@ noncomputable def rootSubgroupCoordinateMap (h : r.i < r.j) :
       AntidiagonalSpecialOrthogonal.rootSubgroupCoordinateMap r)
     (definingHopfIdeal_toIdeal_le_ker_rootSubgroupCoordinateMap R r h)
 
-/-- Restricting from `SO_l^J` to the upper triangular subgroup and then to a positive root
-subgroup is restriction to that root subgroup. -/
+/-- Restricting from $`\operatorname{SO}_l^J` to the upper triangular subgroup and then to a
+positive root subgroup is restriction to that root subgroup. -/
 @[reassoc (attr := simp)]
 theorem coordinateMap_comp_rootSubgroupCoordinateMap (h : r.i < r.j) :
     coordinateMap R l ≫ rootSubgroupCoordinateMap R r h =
@@ -454,7 +468,7 @@ theorem coordinateMap_comp_rootSubgroupCoordinateMap (h : r.i < r.j) :
     (by rw [AntidiagonalSpecialOrthogonal.coordinateMap_def])
 
 /-- The coordinate morphism of a positive root subgroup of the upper triangular subgroup is
-surjective, since its composite with restriction from `SO_l^J` is. -/
+surjective, since its composite with restriction from $`\operatorname{SO}_l^J` is. -/
 theorem rootSubgroupCoordinateMap_surjective (h : r.i < r.j) :
     Function.Surjective (rootSubgroupCoordinateMap R r h).hom := by
   have hs := AntidiagonalSpecialOrthogonal.rootSubgroupCoordinateMap_surjective (R := R) r
@@ -462,8 +476,8 @@ theorem rootSubgroupCoordinateMap_surjective (h : r.i < r.j) :
     BialgHom.coe_comp] at hs
   exact hs.of_comp
 
-/-- **The positive root subgroup `x_ij : 𝔾ₐ → B`**, for `i < j`, where `B` is the upper
-triangular subgroup of `SO_l^J`. -/
+/-- *The positive root subgroup $`x_{ij} : \mathbb{G}_a \to B`*, for $`i < j`, where $`B` is the
+upper triangular subgroup of $`\operatorname{SO}_l^J`. -/
 noncomputable def rootSubgroup (h : r.i < r.j) : AdditiveGroup.groupScheme R ⟶ groupScheme R l :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
     (hopfSpec (CommRingCat.of R)).map (rootSubgroupCoordinateMap R r h).op
@@ -475,7 +489,8 @@ theorem rootSubgroup_def (h : r.i < r.j) :
         (hopfSpec (CommRingCat.of R)).map (rootSubgroupCoordinateMap R r h).op :=
   (rfl)
 
-/-- **A positive root subgroup of `SO_l^J` factors through the upper triangular subgroup.** -/
+/-- *A positive root subgroup of $`\operatorname{SO}_l^J` factors through the upper triangular
+subgroup.* -/
 @[reassoc (attr := simp)]
 theorem rootSubgroup_comp_inclusion (h : r.i < r.j) :
     rootSubgroup R r h ≫ inclusion R l = AntidiagonalSpecialOrthogonal.rootSubgroup r := by
@@ -491,8 +506,8 @@ instance isClosedImmersion_rootSubgroup (h : r.i < r.j) :
   exact (CommHopfAlgCat.isClosedImmersion_eqToHom_comp_hopfSpec_map_iff
     (AdditiveGroup.groupScheme_def R) _).mpr (rootSubgroupCoordinateMap_surjective R r h)
 
-/-- **A positive root subgroup of the upper triangular subgroup on points**: the factored root map
-gives the same root matrix `x_ij(a)` on algebra-valued points. -/
+/-- *A positive root subgroup of the upper triangular subgroup on points*: the factored root map
+gives the same root matrix $`x_{ij}(a)` on algebra-valued points. -/
 @[simp]
 theorem pointsMulEquiv_rootSubgroupCoordinateMap {A : Type w} [CommRing A] [Algebra R A]
     (h : r.i < r.j)

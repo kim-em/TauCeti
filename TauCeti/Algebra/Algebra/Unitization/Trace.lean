@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Trace
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.LinearAlgebra.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Trace of left multiplication in a unitization
 

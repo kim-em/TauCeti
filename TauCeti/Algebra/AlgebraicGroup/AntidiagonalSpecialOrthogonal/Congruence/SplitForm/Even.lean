@@ -8,31 +8,36 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.Congruence.SplitForm.Basic
 import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Polar
 import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SO_l^J` and the split form in even rank
+# $`\operatorname{SO}_l^J` and the split form in even rank
 
-For even `l`, the form `q_J(y) = ½ yᵀ J_l y` is the standard split form
-`q_l(y) = Σ_{2i < l} y_i y_{l-1-i}` itself: `yᵀ J_l y = 2 q_l(y)` over every commutative ring
-(`TauCeti.AntidiagonalSpecialOrthogonal.two_mul_splitForm_of_even`). So when `2` is invertible no
-conjugation by `δ` is needed: a matrix preserves `q_l` exactly when it preserves `J_l`, and the Hopf
-ideal of `ker(det) ⊆ O(q_l)` is the Hopf ideal of `SO_l^J`, that is
+For even $`l`, the form $`q_J(y) = \tfrac{1}{2} y^T J_l y` is the standard split form
+$`q_l(y) = \Sigma_{2i < l} y_i y_{l-1-i}` itself: $`y^T J_l y = 2 q_l(y)` over every commutative
+ring ({forward}`TauCeti.AntidiagonalSpecialOrthogonal.two_mul_splitForm_of_even`). So when $`2` is
+invertible no conjugation by $`\delta` is needed: a matrix preserves $`q_l` exactly when it
+preserves $`J_l`, and the Hopf ideal of $`\ker(\det) \subseteq O(q_l)` is the Hopf ideal of
+$`\operatorname{SO}_l^J`, that is
 
-`ker(det) ⊆ O(q_l) = SO_l^J`
+$`\ker(\det) \subseteq O(q_l) = \operatorname{SO}_l^J`
 
-as closed subgroup schemes of `GL_l` over every commutative ring in which `2` is invertible. For odd
-`l` the comparison needs `δ` (`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSplitForm`).
+as closed subgroup schemes of $`\operatorname{GL}_l` over every commutative ring in which $`2` is
+invertible. For odd $`l` the comparison needs $`\delta`
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.groupSchemeIsoSplitForm`).
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.two_mul_splitForm_of_even`: `2 q_l(y) = yᵀ J_l y` for
-  even `l`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.forall_splitForm_mulVec_iff_of_even`: for even `l`, `x`
-  preserves `q_l` exactly when `x J_l xᵀ = J_l`, when `2` is invertible.
-* `TauCeti.AntidiagonalSpecialOrthogonal.mem_detKernelPointsSubgroup_splitForm_iff_of_even`: the
-  points of `ker(det) ⊆ O(q_l)` are the points of `SO_l^J`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.detKernelHopfIdeal_splitForm_of_even`: the Hopf ideals of
-  `ker(det) ⊆ O(q_l)` and of `SO_l^J` agree.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.two_mul_splitForm_of_even`:
+  $`2 q_l(y) = y^T J_l y` for even $`l`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.forall_splitForm_mulVec_iff_of_even`: for even
+  $`l`, $`x` preserves $`q_l` exactly when $`x J_l x^T = J_l`, when $`2` is invertible.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.mem_detKernelPointsSubgroup_splitForm_iff_of_even`:
+  the points of $`\ker(\det) \subseteq O(q_l)` are the points of $`\operatorname{SO}_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.detKernelHopfIdeal_splitForm_of_even`: the Hopf
+  ideals of $`\ker(\det) \subseteq O(q_l)` and of $`\operatorname{SO}_l^J` agree.
 -/
 
 public section
@@ -49,8 +54,8 @@ section Points
 
 variable {R : Type*} [CommRing R] {l : ℕ}
 
-/-- **`2 q_l(y) = yᵀ J_l y` in even rank**, over every commutative ring: each pair
-`y_i y_{l-1-i}` occurs twice in `yᵀ J_l y` and once in `q_l`, and there is no middle square. -/
+/-- *$`2 q_l(y) = y^T J_l y` in even rank*, over every commutative ring: each pair
+$`y_i y_{l-1-i}` occurs twice in $`y^T J_l y` and once in $`q_l`, and there is no middle square. -/
 theorem two_mul_splitForm_of_even (hl : Even l) (y : Fin l → R) :
     2 * splitForm R l y = y ⬝ᵥ (formMatrix R l *ᵥ y) := by
   rw [← splitForm_diagonal_splitScale_mulVec, splitForm_apply, splitForm_apply, Finset.mul_sum]
@@ -64,7 +69,7 @@ theorem two_mul_splitForm_of_even (hl : Even l) (y : Fin l → R) :
     ring
   · simp only [h, ↓reduceIte, mul_zero]
 
-/-- **In even rank, `x` preserves `q_l` exactly when `x J_l xᵀ = J_l`**, when `2` is
+/-- *In even rank, {lean}`x` preserves $`q_l` exactly when $`x J_l x^T = J_l`*, when $`2` is
 invertible. -/
 theorem forall_splitForm_mulVec_iff_of_even [Invertible (2 : R)] (hl : Even l)
     (x : GL (Fin l) R) :
@@ -81,8 +86,8 @@ theorem forall_splitForm_mulVec_iff_of_even [Invertible (2 : R)] (hl : Even l)
     ← (isUnit_of_invertible (2 : R)).smul_left_cancel, ← h]
   simp only [← two_mul_splitForm_of_even hl, (isUnit_of_invertible (2 : R)).mul_right_inj]
 
-/-- **In even rank, the points of `ker(det) ⊆ O(q_l)` are the points of `SO_l^J`**, when `2` is
-invertible. -/
+/-- *In even rank, the points of $`\ker(\det) \subseteq O(q_l)` are the points of
+$`\operatorname{SO}_l^J`*, when $`2` is invertible. -/
 theorem mem_detKernelPointsSubgroup_splitForm_iff_of_even {A : Type*} [CommRing A] [Algebra R A]
     [Invertible (2 : A)] (hl : Even l) (x : GL (Fin l) A) :
     x ∈ QuadraticOrthogonal.detKernelPointsSubgroup R l (splitForm R l) A ↔
@@ -93,9 +98,10 @@ theorem mem_detKernelPointsSubgroup_splitForm_iff_of_even {A : Type*} [CommRing 
 
 end Points
 
-/-- **`ker(det) ⊆ O(q_l) = SO_l^J` in even rank**: when `2` is invertible in `R` and `l` is even,
-the Hopf ideal of the determinant-one subgroup of the orthogonal group scheme of the split form
-`q_l` is the Hopf ideal of `SO_l^J`, so the two are the same closed subgroup scheme of `GL_l`. -/
+/-- *$`\ker(\det) \subseteq O(q_l) = \operatorname{SO}_l^J` in even rank*: when $`2` is invertible
+in {lean}`R` and {lean}`l` is even, the Hopf ideal of the determinant-one subgroup of the orthogonal
+group scheme of the split form $`q_l` is the Hopf ideal of $`\operatorname{SO}_l^J`, so the two are
+the same closed subgroup scheme of $`\operatorname{GL}_l`. -/
 theorem detKernelHopfIdeal_splitForm_of_even (R : Type u) [CommRing R] [Invertible (2 : R)]
     {l : ℕ} (hl : Even l) :
     QuadraticOrthogonal.detKernelHopfIdeal R l (splitForm R l) = definingHopfIdeal R l := by

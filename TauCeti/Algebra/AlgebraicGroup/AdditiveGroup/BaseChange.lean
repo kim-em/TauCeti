@@ -9,53 +9,62 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 public import TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of additive groups
 
-The vector group attached to a `k`-module `M` is represented by the symmetric bialgebra
-`SymmetricAlgebra k M`. This file specializes the generic symmetric-bialgebra base-change
-equivalence to the rank-one additive group `𝔾ₐ`, and records the corresponding
-functor-of-points calculation: if `A` is a commutative `K`-algebra, then the convolution monoid
-of `K`-algebra maps out of `K ⊗[k] SymmetricAlgebra k M` is the additive monoid of `k`-linear
-maps `M →ₗ[k] A`.
+The vector group attached to a $`k`-module $`M` is represented by the symmetric bialgebra
+$`\operatorname{SymmetricAlgebra}(k, M)`. This file specializes the generic symmetric-bialgebra
+base-change equivalence to the rank-one additive group $`\mathbb{G}_a`, and records the
+corresponding functor-of-points calculation: if $`A` is a commutative $`K`-algebra, then the
+convolution monoid of $`K`-algebra maps out of $`K \otimes_k \operatorname{SymmetricAlgebra}(k, M)`
+is the additive monoid of $`k`-linear maps from $`M` to $`A`.
 
-The coordinate result imported from `TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange`
+The coordinate result imported from {module}`TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange`
 transports the counit and comultiplication, hence is bialgebra-level. No separate antipode or
 Hopf-equivalence packaging is asserted here.
 
-The equivalence first restricts a base-changed point along `m ↦ 1 ⊗ ι(m)` using
-`AlgHom.baseChangePointsMulEquiv`, then applies `AdditiveGroup.pointsMulEquiv`. The
+The equivalence first restricts a base-changed point along $`m \mapsto 1 \otimes \iota(m)` using
+{name (full := TauCeti.AlgHom.baseChangePointsMulEquiv)}`AlgHom.baseChangePointsMulEquiv`, then
+applies {name (full := TauCeti.AdditiveGroup.pointsMulEquiv)}`AdditiveGroup.pointsMulEquiv`. The
 characteristic lemmas spell out the generator values, the inverse map on scalar multiples of
-generators, and the one-dimensional additive group `𝔾ₐ`.
+generators, and the one-dimensional additive group $`\mathbb{G}_a`.
 
 ## Main declarations
 
-* `TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv`: the rank-one specialization for `𝔾ₐ`.
-* `TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_tmul_ι`: its forward coordinate formula.
-* `TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_tmul_one`: its formula on scalar copies.
-* `TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_symm_ι`: the inverse formula for the additive
-  coordinate.
-* `TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_one_tmul_gaScalarTensorBialgEquiv_one_tmul`: the
-  equivalence is compatible with a scalar tower `R → k → K`.
-* `TauCeti.AdditiveGroup.baseChangePointsMulEquiv`: base-changed vector-group points are
-  `k`-linear maps `M →ₗ[k] A`.
-* `TauCeti.AdditiveGroup.toAdd_baseChangePointsMulEquiv_apply`: the equivalence reads a
-  point on `1 ⊗ ι(m)`.
-* `TauCeti.AdditiveGroup.baseChangePointsMulEquiv_symm_apply_tmul_ι`: the inverse
+* {forward}`TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv`: the rank-one specialization for
+  $`\mathbb{G}_a`.
+* {forward}`TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_tmul_ι`: its forward coordinate formula.
+* {forward}`TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_tmul_one`: its formula on scalar copies.
+* {forward}`TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_symm_ι`: the inverse formula for the
+  additive coordinate.
+* {forward}`TauCeti.AdditiveGroup.gaScalarTensorBialgEquiv_one_tmul_gaScalarTensorBialgEquiv_one_tmul`:
+  the equivalence is compatible with a scalar tower $`R \to k \to K`.
+* {forward}`TauCeti.AdditiveGroup.baseChangePointsMulEquiv`: base-changed vector-group points are
+  $`k`-linear maps from $`M` to $`A`.
+* {forward}`TauCeti.AdditiveGroup.toAdd_baseChangePointsMulEquiv_apply`: the equivalence reads a
+  point on $`1 \otimes \iota(m)`.
+* {forward}`TauCeti.AdditiveGroup.baseChangePointsMulEquiv_symm_apply_tmul_ι`: the inverse
   equivalence evaluates scalar multiples of base-changed generators.
-* `TauCeti.AdditiveGroup.gaBaseChangePointsMulEquiv`: the base-changed `𝔾ₐ` points are the
-  additive monoid of `A`.
+* {forward}`TauCeti.AdditiveGroup.gaBaseChangePointsMulEquiv`: the base-changed $`\mathbb{G}_a`
+  points are the additive monoid of $`A`.
 
 ## References
 
-The coordinate-bialgebra equivalence is
-`SymmetricAlgebra.scalarTensorBialgEquiv`.
-The generic points base-change step is Tau Ceti's `AlgHom.baseChangePointsMulEquiv`; the
-vector-group points calculation is Tau Ceti's `AdditiveGroup.pointsMulEquiv`. This specialization
-follows the API pattern of `RootsOfUnityGroup.baseChangePointsMulEquiv`,
-`SplitTorus.baseChangePointsMulEquiv`, and `DiagonalizableGroup.baseChangePointsMulEquiv`.
-The construction follows W. C. Waterhouse, *Introduction to Affine Group Schemes*, §1.
+The coordinate-bialgebra equivalence is {name}`SymmetricAlgebra.scalarTensorBialgEquiv`. The generic
+points base-change step is Tau Ceti's
+{name (full := TauCeti.AlgHom.baseChangePointsMulEquiv)}`AlgHom.baseChangePointsMulEquiv`; the
+vector-group points calculation is Tau Ceti's
+{name (full := TauCeti.AdditiveGroup.pointsMulEquiv)}`AdditiveGroup.pointsMulEquiv`. This
+specialization follows the API pattern of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.BaseChange")}`TauCeti.RootsOfUnityGroup.baseChangePointsMulEquiv`,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SplitTorus.BaseChange")}`TauCeti.SplitTorus.baseChangePointsMulEquiv`,
+and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange")}`TauCeti.DiagonalizableGroup.baseChangePointsMulEquiv`.
+The construction follows W. C. Waterhouse, _Introduction to Affine Group Schemes_, §1.
 -/
 
 public section
@@ -126,11 +135,11 @@ private theorem symmetricAlgebraBialgEquiv_symm_ι {P N : Type*}
 
 section GaCoordinateBialgebra
 
-/-- **Base change of the additive coordinate bialgebra is the additive coordinate bialgebra over
-the new base.**
+/-- *Base change of the additive coordinate bialgebra is the additive coordinate bialgebra over
+the new base.*
 
-This is the rank-one specialization of `SymmetricAlgebra.scalarTensorBialgEquiv`,
-transported along `K ⊗[k] k ≃ K`. -/
+This is the rank-one specialization of {name}`SymmetricAlgebra.scalarTensorBialgEquiv`,
+transported along $`K \otimes_{k} k \simeq K`. -/
 noncomputable def gaScalarTensorBialgEquiv :
     K ⊗[k] SymmetricAlgebra k k ≃ₐc[K] SymmetricAlgebra K K :=
   (SymmetricAlgebra.scalarTensorBialgEquiv
@@ -138,8 +147,8 @@ noncomputable def gaScalarTensorBialgEquiv :
     symmetricAlgebraBialgEquiv (K := K)
       (Algebra.TensorProduct.rid k K K).toLinearEquiv
 
-/-- The `𝔾ₐ` coordinate equivalence sends `s ⊗ ι(r)` to
-`s • ι(algebraMap k K r)`. -/
+/-- The $`\mathbb{G}_a` coordinate equivalence sends $`s \otimes \iota(r)` to
+{lean}`s • ι K K (algebraMap k K r)`. -/
 @[simp]
 theorem gaScalarTensorBialgEquiv_tmul_ι (s : K) (r : k) :
     gaScalarTensorBialgEquiv (k := k) (K := K)
@@ -164,7 +173,8 @@ theorem gaScalarTensorBialgEquiv_tmul_ι (s : K) (r : k) :
         mul_comm (algebraMap k K r) s]
       exact map_smul (SymmetricAlgebra.ι K K) s (algebraMap k K r)
 
-/-- The `𝔾ₐ` coordinate equivalence identifies the scalar copy of `K` on both sides. -/
+/-- The $`\mathbb{G}_a` coordinate equivalence identifies the scalar copy of {lean}`K` on both
+sides. -/
 @[simp]
 theorem gaScalarTensorBialgEquiv_tmul_one (s : K) :
     gaScalarTensorBialgEquiv (k := k) (K := K) (s ⊗ₜ[k] 1) =
@@ -184,8 +194,8 @@ theorem gaScalarTensorBialgEquiv_tmul_one (s : K) :
         (Algebra.TensorProduct.rid k K K).toLinearEquiv :
           SymmetricAlgebra K (K ⊗[k] k) ≃ₐ[K] SymmetricAlgebra K K) s
 
-/-- The inverse `𝔾ₐ` coordinate equivalence sends `ι(s)` to the pure tensor
-`s ⊗ ι(1)`. -/
+/-- The inverse $`\mathbb{G}_a` coordinate equivalence sends $`\iota(s)` to the pure tensor
+$`s \otimes \iota(1)`. -/
 @[simp]
 theorem gaScalarTensorBialgEquiv_symm_ι (s : K) :
     (gaScalarTensorBialgEquiv (k := k) (K := K)).symm
@@ -203,9 +213,9 @@ theorem gaScalarTensorBialgEquiv_symm_ι (s : K) :
           (s ⊗ₜ[k] SymmetricAlgebra.ι k k 1)) := congrArg _ h.symm
     _ = _ := BialgEquiv.symm_apply_apply _ _
 
-/-- **Base change of the `𝔾ₐ` coordinate bialgebra composes in stages.** For a scalar tower
-`R → k → K`, extending a coordinate function of `𝔾ₐ` over `R` to `k` and then to `K` agrees with
-extending it to `K` directly. -/
+/-- *Base change of the $`\mathbb{G}_a` coordinate bialgebra composes in stages.* For a scalar tower
+$`R \to k \to K`, extending a coordinate function of $`\mathbb{G}_a` over {lean}`R` to {lean}`k` and
+then to {lean}`K` agrees with extending it to {lean}`K` directly. -/
 theorem gaScalarTensorBialgEquiv_one_tmul_gaScalarTensorBialgEquiv_one_tmul {R : Type*}
     [CommSemiring R] [Algebra R k] [Algebra R K] [IsScalarTower R k K]
     (y : SymmetricAlgebra R R) :
@@ -235,11 +245,12 @@ end GaCoordinateBialgebra
 
 end CoordinateBialgebra
 
-/-- The `A`-points of the base change `K ⊗[k] SymmetricAlgebra k M` of the vector group on
-`M` are the additive monoid of `k`-linear maps `M →ₗ[k] A`.
+/-- The {lean}`A`-points of the base change {lean}`K ⊗[k] SymmetricAlgebra k M` of the vector group
+on {lean}`M` are the additive monoid of {lean}`k`-linear maps {lean}`M →ₗ[k] A`.
 
-The source is the convolution monoid of `K`-algebra maps out of the base-changed bialgebra;
-the target is written multiplicatively as `Multiplicative (M →ₗ[k] A)` to match `≃*`. -/
+The source is the convolution monoid of {lean}`K`-algebra maps out of the base-changed bialgebra;
+the target is written multiplicatively as {lean}`Multiplicative (M →ₗ[k] A)` to match
+{name}`MulEquiv`. -/
 noncomputable def baseChangePointsMulEquiv :
     WithConv (K ⊗[k] SymmetricAlgebra k M →ₐ[K] A) ≃* Multiplicative (M →ₗ[k] A) :=
   (AlgHom.baseChangePointsMulEquiv (k := k) (K := K)
@@ -247,7 +258,7 @@ noncomputable def baseChangePointsMulEquiv :
     (pointsMulEquiv (R := k) (M := M) (A := A))
 
 /-- The base-changed vector-group points equivalence reads a point by evaluating it on the
-base-changed generator `1 ⊗ ι(m)`. -/
+base-changed generator $`1 \otimes \iota(m)`. -/
 @[simp]
 theorem toAdd_baseChangePointsMulEquiv_apply
     (F : WithConv (K ⊗[k] SymmetricAlgebra k M →ₐ[K] A)) (m : M) :
@@ -267,7 +278,7 @@ theorem baseChangePointsMulEquiv_symm_apply_tmul_ι
   simp [baseChangePointsMulEquiv, pointsMulEquiv_symm_apply]
 
 /-- The inverse base-changed vector-group points equivalence takes the generator indexed by
-`m` to the value of the chosen linear map at `m`. -/
+{lean}`m` to the value of the chosen linear map at {lean}`m`. -/
 theorem baseChangePointsMulEquiv_symm_apply_ι
     (φ : Multiplicative (M →ₗ[k] A)) (m : M) :
     ((baseChangePointsMulEquiv (k := k) (K := K) (A := A) (M := M)).symm φ).ofConv
@@ -281,15 +292,15 @@ section Ga
 variable {A : Type w} [CommSemiring A]
 variable [Algebra K A] [Algebra k A] [IsScalarTower k K A]
 
-/-- The base-changed one-dimensional additive group `𝔾ₐ` has `A`-points the additive monoid
-of the value algebra `A`. -/
+/-- The base-changed one-dimensional additive group $`\mathbb{G}_a` has {lean}`A`-points the
+additive monoid of the value algebra {lean}`A`. -/
 noncomputable def gaBaseChangePointsMulEquiv :
     WithConv (K ⊗[k] SymmetricAlgebra k k →ₐ[K] A) ≃* Multiplicative A :=
   (baseChangePointsMulEquiv (k := k) (K := K) (A := A) (M := k)).trans
     (AddEquiv.toMultiplicative (LinearMap.ringLmapEquivSelf k k A).toAddEquiv)
 
-/-- The base-changed `𝔾ₐ` points equivalence reads a point by evaluating it on
-`1 ⊗ ι(1)`. -/
+/-- The base-changed $`\mathbb{G}_a` points equivalence reads a point by evaluating it on
+$`1 \otimes \iota(1)`. -/
 @[simp]
 theorem toAdd_gaBaseChangePointsMulEquiv
     (F : WithConv (K ⊗[k] SymmetricAlgebra k k →ₐ[K] A)) :
@@ -298,8 +309,8 @@ theorem toAdd_gaBaseChangePointsMulEquiv
   rw [gaBaseChangePointsMulEquiv]
   simp
 
-/-- The inverse base-changed `𝔾ₐ` points equivalence takes the generator `1 ⊗ ι(1)` to the
-chosen value. -/
+/-- The inverse base-changed $`\mathbb{G}_a` points equivalence takes the generator
+$`1 \otimes \iota(1)` to the chosen value. -/
 @[simp]
 theorem gaBaseChangePointsMulEquiv_symm_apply_ι (a : Multiplicative A) :
     ((gaBaseChangePointsMulEquiv (k := k) (K := K) (A := A)).symm a).ofConv

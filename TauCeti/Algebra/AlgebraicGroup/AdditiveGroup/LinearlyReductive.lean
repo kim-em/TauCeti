@@ -8,33 +8,37 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.LinearlyReductive
 import TauCeti.Algebra.Coalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive group is not linearly reductive
 
-Over any field the additive group `𝔾ₐ` is unipotent in the strong sense that every nonzero
-comodule over its coordinate algebra `k[x]` contains a nonzero fixed vector
-(`TauCeti.AdditiveGroup.exists_ne_zero_coact_eq_tmul_one`, Kolchin's theorem for `𝔾ₐ`, which needs
-neither algebraic closedness nor finite-dimensionality). That supply of fixed vectors is exactly
-what `TauCeti.HopfAlgebra.comul_eq_tmul_one_of_isLinearlyReductive_of_forall_exists_fixed` asks
-for, so a linearly reductive `𝔾ₐ` would have `Δ h = h ⊗ 1`, hence `h = ε(h) · 1`, for every `h`.
-The coordinate algebra is a polynomial algebra and its coordinate `x` has counit `0`, so `𝔾ₐ` is
-not linearly reductive over any field.
+Over any field the additive group $`\mathbb{G}_a` is unipotent in the strong sense that every
+nonzero comodule over its coordinate algebra $`k[x]` contains a nonzero fixed vector
+({name}`TauCeti.AdditiveGroup.exists_ne_zero_coact_eq_tmul_one`, Kolchin's theorem for
+$`\mathbb{G}_a`, which needs neither algebraic closedness nor finite-dimensionality). That supply of
+fixed vectors is exactly what
+{name}`TauCeti.HopfAlgebra.comul_eq_tmul_one_of_isLinearlyReductive_of_forall_exists_fixed` asks
+for, so a linearly reductive $`\mathbb{G}_a` would have $`\Delta h = h \otimes 1`, hence
+$`h = \varepsilon(h) \cdot 1`, for every $`h`. The coordinate algebra is a polynomial algebra and
+its coordinate $`x` has counit $`0`, so $`\mathbb{G}_a` is not linearly reductive over any field.
 
 This is the worked example that gives the triviality theorem content: unipotent groups other than
 the trivial one exist, so complete reducibility genuinely fails for them.
 
 ## Main results
 
-* `TauCeti.AdditiveGroup.not_isLinearlyReductive`: the coordinate algebra of `𝔾ₐ` over a field is
-  not linearly reductive.
-* `TauCeti.AdditiveGroup.not_linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`: the same
-  statement for the object property.
+* {forward}`TauCeti.AdditiveGroup.not_isLinearlyReductive`: the coordinate algebra of
+  $`\mathbb{G}_a` over a field is not linearly reductive.
+* {forward}`TauCeti.AdditiveGroup.not_linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`:
+  the same statement for the object property.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2 and §8.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2 and §8.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -45,9 +49,9 @@ namespace AdditiveGroup
 
 universe u
 
-/-- **The additive group is not linearly reductive**, over any field: its coordinate algebra
-`k[x]` admits a finite-dimensional representation that is not completely reducible, since
-otherwise every element of `k[x]` would be a scalar. -/
+/-- *The additive group is not linearly reductive*, over any field: its coordinate algebra
+$`k[x]` admits a finite-dimensional representation that is not completely reducible, since
+otherwise every element of $`k[x]` would be a scalar. -/
 theorem not_isLinearlyReductive (k : Type u) [Field k] :
     ¬ Coalgebra.IsLinearlyReductive.{u, u, u} k (SymmetricAlgebra k k) := by
   intro hlr
@@ -67,7 +71,7 @@ theorem not_isLinearlyReductive (k : Type u) [Field k] :
   rw [hcounit, zero_smul] at hx
   exact (monomialBasis k).ne_zero 1 hx
 
-/-- The object-property form of `TauCeti.AdditiveGroup.not_isLinearlyReductive`. -/
+/-- The object-property form of {name}`TauCeti.AdditiveGroup.not_isLinearlyReductive`. -/
 theorem not_linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] :
     ¬ linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k) := fun h ↦

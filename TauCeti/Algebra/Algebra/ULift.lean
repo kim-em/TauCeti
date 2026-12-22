@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Algebra.Algebra.Equiv
 
+set_option doc.verso true
+
 /-!
 # Simultaneous universe lifting of algebras and their automorphisms
 
-Lift both the scalar ring and an algebra, using Mathlib's `ULift.algebra'` scalar action.
+Lift both the scalar ring and an algebra, using Mathlib's {name}`ULift.algebra'` scalar action.
 If the structure map of an algebra is surjective, so is that of its universe lift. The
-structure map of any algebra over `ULift ℤ` is the integer cast.
+structure map of any algebra over {lean}`ULift ℤ` is the integer cast.
 The automorphism group of the lifted algebra is identified with the original automorphism
 group by conjugating with the down/up equivalences. This identification allows cocycles
 indexed by algebra automorphisms to be transported to larger universes.
@@ -36,13 +38,13 @@ theorem algebraMap_comp_ringEquiv_symm :
         (algebraMap R A) :=
   RingHom.ext fun _ ↦ rfl
 
-/-- If `algebraMap R A` is surjective, then so is the structure map of the lifted algebra
-`ULift A` over the same scalar ring. -/
+/-- If {lean}`algebraMap R A` is surjective, then so is the structure map of the lifted algebra
+{lean}`ULift A` over the same scalar ring. -/
 theorem algebraMap_surjective (h : Function.Surjective (algebraMap R A)) :
     Function.Surjective (algebraMap R (ULift.{t} A)) := fun y ↦
   (h y.down).imp fun _ hr ↦ ULift.down_injective ((ULift.down_algebraMap _).trans hr)
 
-/-- The structure map of any algebra over `ULift ℤ` is the integer cast of the underlying
+/-- The structure map of any algebra over {lean}`ULift ℤ` is the integer cast of the underlying
 integer. -/
 @[simp]
 theorem algebraMap_int_apply {B : Type*} [Ring B] [Algebra (ULift.{t} ℤ) B] (r : ULift.{t} ℤ) :

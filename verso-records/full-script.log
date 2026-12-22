@@ -2,3 +2,5 @@
 2026-12-21 23:10:38 remaining 77756 (P=16)
 2026-12-21 23:23:22 batch 400/77756 in 764s, avail 32 GB, load 457
 2026-12-21 23:23:22 pressure (avail 32 GB, load 457): P=8
+2026-12-21 23:44:52 batch 800/77756 in 1290s, avail 40 GB, load 436
+2026-12-21 23:44:52 pressure (avail 41 GB, load 436): P=4

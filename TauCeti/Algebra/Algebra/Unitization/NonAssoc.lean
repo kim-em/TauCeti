@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
+set_option doc.verso true
+
 /-!
 # Unitization without associativity
 
@@ -61,7 +63,7 @@ instance (priority := low) instIsScalarTowerMul [CommSemigroup R] [AddZeroClass 
         smul_mul_assoc, mul_comm r y.fst]
 
 /-- If both factors are formally real and the scalar action preserves zero in both
-arguments, the unitization is formally real. No distributivity on `A` is required. -/
+arguments, the unitization is formally real. No distributivity on {lean}`A` is required. -/
 instance instIsFormallyReal [NonUnitalNonAssocSemiring R]
     [AddCommMonoid A] [Mul A] [SMulWithZero R A] [IsFormallyReal R] [IsFormallyReal A] :
     IsFormallyReal (Unitization R A) where

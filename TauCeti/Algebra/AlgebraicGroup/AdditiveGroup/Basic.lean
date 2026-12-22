@@ -9,41 +9,48 @@ public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.Algebra.Bialgebra.SymmetricAlgebra.Basic
 public import TauCeti.Algebra.HopfAlgebra.SymmetricAlgebra.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive group
 
-The affine scheme `Spec (SymmetricAlgebra R M)` is the **additive (vector) group** on `M`, in
-the convention `V(M) = Spec (Sym M)` of EGA II, (1.7.8); in general it does not represent
-`A ↦ M ⊗[R] A`. Its functor of points is computed here: for a commutative `R`-algebra `A`, the
-convolution monoid of `R`-algebra maps `SymmetricAlgebra R M →ₐ[R] A` is the additive monoid of
-`R`-linear maps `M →ₗ[R] A`, with convolution corresponding to addition. Over a commutative
-semiring these points form only a monoid; over a commutative ring they form a group, in which
-the inverse of a point corresponds to the negative of its linear map. Taking `M = R` recovers the
-one-dimensional additive group `𝔾ₐ = Spec R[X]`, whose `A`-valued points are `(A, +)`; the
-`R`-points are this construction specialized to `A = R`.
+The affine scheme $`\operatorname{Spec}(\operatorname{SymmetricAlgebra}(R, M))` is the *additive
+(vector) group* on $`M`, in the convention $`V(M) = \operatorname{Spec}(\operatorname{Sym} M)` of
+EGA II, (1.7.8); in general it does not represent $`A \mapsto M \otimes_{R} A`. Its functor of
+points is computed here: for a commutative $`R`-algebra $`A`, the convolution monoid of $`R`-algebra
+maps $`\operatorname{Hom}_{R\text{-alg}}(\operatorname{SymmetricAlgebra}(R, M), A)` is the additive
+monoid of $`R`-linear maps $`\operatorname{Hom}_R(M, A)`, with convolution corresponding to
+addition. Over a commutative semiring these points form only a monoid; over a commutative ring they
+form a group, in which the inverse of a point corresponds to the negative of its linear map. Taking
+$`M = R` recovers the one-dimensional additive group $`\mathbb{G}_a = \operatorname{Spec} R[X]`,
+whose $`A`-valued points are $`(A, +)`; the $`R`-points are this construction specialized to
+$`A = R`.
 
 ## Main declarations
 
-* `TauCeti.AdditiveGroup.pointsMulEquiv`: the convolution monoid of points
-  `SymmetricAlgebra R M →ₐ[R] A` is the additive monoid `M →ₗ[R] A`.
-* `TauCeti.AdditiveGroup.gaPointsMulEquiv`: the monoid of `A`-valued points of `𝔾ₐ` over `R`
-  is the additive monoid of `A`.
-* `TauCeti.AdditiveGroup.gaPointParamMul`: multiplication of the parameters of two `𝔾ₐ`-points.
-* `TauCeti.AdditiveGroup.pointsMulEquiv_mapValue`: the points equivalence is natural in the
+* {forward}`TauCeti.AdditiveGroup.pointsMulEquiv`: the convolution monoid of points
+  $`\operatorname{Hom}_{R\text{-alg}}(\operatorname{SymmetricAlgebra}(R, M), A)` is the additive
+  monoid $`\operatorname{Hom}_R(M, A)`.
+* {forward}`TauCeti.AdditiveGroup.gaPointsMulEquiv`: the monoid of $`A`-valued points of
+  $`\mathbb{G}_a` over $`R` is the additive monoid of $`A`.
+* {forward}`TauCeti.AdditiveGroup.gaPointParamMul`: multiplication of the parameters of two
+  $`\mathbb{G}_a`-points.
+* {forward}`TauCeti.AdditiveGroup.pointsMulEquiv_mapValue`: the points equivalence is natural in the
   value algebra.
 
 ## See also
 
 The symmetric-algebra Hopf structure is supplied by
-`TauCeti.Algebra.HopfAlgebra.SymmetricAlgebra.Basic`, and the evaluation of convolution on
-generators by `TauCeti.Algebra.Bialgebra.SymmetricAlgebra.Basic`, on top of Mathlib's
+{module}`TauCeti.Algebra.HopfAlgebra.SymmetricAlgebra.Basic`, and the evaluation of convolution on
+generators by {module}`TauCeti.Algebra.Bialgebra.SymmetricAlgebra.Basic`, on top of Mathlib's
 symmetric-algebra bialgebra and convolution monoid APIs.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique II*, Publ. Math. IHÉS 8 (1961), (1.7.8)
-  (the vector bundle `V(E)` defined by a quasi-coherent module `E`).
+* A. Grothendieck, _Éléments de géométrie algébrique II_, Publ. Math. IHÉS 8 (1961), (1.7.8)
+  (the vector bundle $`V(E)` defined by a quasi-coherent module $`E`).
 -/
 
 public section
@@ -62,10 +69,11 @@ variable {R : Type u} [CommSemiring R] {M : Type v} [AddCommMonoid M] [Module R 
 variable {A : Type w} [CommSemiring A] [Algebra R A]
 variable {B : Type*} [CommSemiring B] [Algebra R B]
 
-/-- **The convolution monoid of points of a vector group.** For a commutative `R`-algebra `A`,
-the convolution monoid of `R`-algebra maps out of `SymmetricAlgebra R M` is the additive monoid
-of `R`-linear maps `M →ₗ[R] A`: a point `F` corresponds to the linear map `x ↦ F (ι x)`, and
-convolution of points corresponds to addition of linear maps. -/
+/-- *The convolution monoid of points of a vector group.* For a commutative {lean}`R`-algebra
+{lean}`A`, the convolution monoid of {lean}`R`-algebra maps out of {lean}`SymmetricAlgebra R M` is
+the additive monoid of {lean}`R`-linear maps {lean}`M →ₗ[R] A`: a point $`F` corresponds to the
+linear map $`x \mapsto F(\iota(x))`, and convolution of points corresponds to addition of linear
+maps. -/
 @[expose] def pointsMulEquiv :
     WithConv (SymmetricAlgebra R M →ₐ[R] A) ≃* Multiplicative (M →ₗ[R] A) where
   toFun F := Multiplicative.ofAdd (SymmetricAlgebra.lift.symm F.ofConv)
@@ -81,20 +89,20 @@ convolution of points corresponds to addition of linear maps. -/
       simp [LinearMap.add_apply]
     exact (congrArg Multiplicative.ofAdd h).trans (ofAdd_add _ _)
 
-/-- A point of the additive group, as a linear map, is `x ↦ F (ι x)`. -/
+/-- A point of the additive group, as a linear map, is $`x \mapsto F(\iota(x))`. -/
 @[simp]
 theorem toAdd_pointsMulEquiv (F : WithConv (SymmetricAlgebra R M →ₐ[R] A)) :
     Multiplicative.toAdd (pointsMulEquiv F) = SymmetricAlgebra.lift.symm F.ofConv :=
   rfl
 
-/-- The converse of `toAdd_pointsMulEquiv`, so that `simp` is confluent with
-`Multiplicative.ofAdd_toAdd`. -/
+/-- The converse of {name}`toAdd_pointsMulEquiv`, so that {tactic}`simp` is confluent with
+{name (scope := "Mathlib.Algebra.Group.TypeTags.Basic")}`Multiplicative.ofAdd_toAdd`. -/
 @[simp]
 theorem ofAdd_lift_symm_ofConv (F : WithConv (SymmetricAlgebra R M →ₐ[R] A)) :
     Multiplicative.ofAdd (SymmetricAlgebra.lift.symm F.ofConv) = pointsMulEquiv F :=
   rfl
 
-/-- The linear map underlying a point evaluates as `x ↦ F (ι x)`. -/
+/-- The linear map underlying a point evaluates as $`x \mapsto F(\iota(x))`. -/
 theorem toAdd_pointsMulEquiv_apply (F : WithConv (SymmetricAlgebra R M →ₐ[R] A)) (x : M) :
     Multiplicative.toAdd (pointsMulEquiv F) x = F.ofConv (ι R M x) := by
   simp
@@ -106,8 +114,8 @@ theorem pointsMulEquiv_symm_apply (φ : Multiplicative (M →ₗ[R] A)) :
       toConv (SymmetricAlgebra.lift (Multiplicative.toAdd φ)) :=
   rfl
 
-/-- Reading a vector-group point as a linear map is natural in the value algebra:
-post-composing the point with an `R`-algebra map post-composes the corresponding linear map. -/
+/-- Reading a vector-group point as a linear map is natural in the value algebra: post-composing the
+point with an {lean}`R`-algebra map post-composes the corresponding linear map. -/
 theorem toAdd_pointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (F : WithConv (SymmetricAlgebra R M →ₐ[R] A)) :
     Multiplicative.toAdd
@@ -157,24 +165,25 @@ section Ga
 variable {R : Type u} [CommSemiring R] {A : Type w} [CommSemiring A] [Algebra R A]
 variable {B : Type*} [CommSemiring B] [Algebra R B]
 
-/-- **The one-dimensional additive monoid of points** for `𝔾ₐ = Spec (SymmetricAlgebra R R)`.
-Specializing the vector group to `M = R`, the convolution monoid of `A`-valued points over `R`
-is the additive monoid `(A, +)`. -/
+/-- *The one-dimensional additive monoid of points* for
+$`\mathbb{G}_a = \operatorname{Spec}(\operatorname{SymmetricAlgebra}(R, R))`. Specializing the
+vector group to $`M = R`, the convolution monoid of {lean}`A`-valued points over {lean}`R` is the
+additive monoid $`(A, +)`. -/
 noncomputable def gaPointsMulEquiv :
     WithConv (SymmetricAlgebra R R →ₐ[R] A) ≃* Multiplicative A :=
   pointsMulEquiv.trans
     (AddEquiv.toMultiplicative (LinearMap.ringLmapEquivSelf R R A).toAddEquiv)
 
-/-- A point of `𝔾ₐ` corresponds to the element of the value algebra obtained by evaluating it at
-the generator `ι 1`. -/
+/-- A point of $`\mathbb{G}_a` corresponds to the element of the value algebra obtained by
+evaluating it at the generator $`\iota 1`. -/
 @[simp]
 theorem toAdd_gaPointsMulEquiv (F : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     Multiplicative.toAdd (gaPointsMulEquiv F) = F.ofConv (ι R R 1) := by
   rw [gaPointsMulEquiv]
   simp
 
-/-- The converse of `toAdd_gaPointsMulEquiv`, so that `simp` is confluent with
-`Multiplicative.ofAdd_toAdd`. -/
+/-- The converse of {name}`toAdd_gaPointsMulEquiv`, so that {tactic}`simp` is confluent with
+{name (scope := "Mathlib.Algebra.Group.TypeTags.Basic")}`Multiplicative.ofAdd_toAdd`. -/
 @[simp]
 theorem ofAdd_ofConv_ι_one (F : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     Multiplicative.ofAdd (F.ofConv (ι R R 1)) = gaPointsMulEquiv F := by
@@ -189,7 +198,7 @@ theorem gaPointsMulEquiv_toConv_id :
   simp
 
 /-- The inverse equivalence sends an element of the value algebra to the corresponding
-`A`-valued point of `𝔾ₐ`. -/
+{lean}`A`-valued point of $`\mathbb{G}_a`. -/
 @[simp]
 theorem gaPointsMulEquiv_symm_apply_ι (a : Multiplicative A) :
     ((gaPointsMulEquiv (R := R) (A := A)).symm a).ofConv (ι R R 1) =
@@ -197,9 +206,9 @@ theorem gaPointsMulEquiv_symm_apply_ι (a : Multiplicative A) :
   rw [gaPointsMulEquiv]
   simp
 
-/-- Reading a `𝔾ₐ`-point as an element of the value algebra is natural in the value algebra:
-post-composing the point with an `R`-algebra map applies that map to the corresponding
-element. -/
+/-- Reading a $`\mathbb{G}_a`-point as an element of the value algebra is natural in the value
+algebra: post-composing the point with an {lean}`R`-algebra map applies that map to the
+corresponding element. -/
 theorem toAdd_gaPointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (F : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     Multiplicative.toAdd
@@ -208,7 +217,7 @@ theorem toAdd_gaPointsMulEquiv_mapValue (φ : A →ₐ[R] B)
       φ (Multiplicative.toAdd (gaPointsMulEquiv F)) := by
   simp
 
-/-- The `𝔾ₐ` points equivalence is natural in the value algebra. -/
+/-- The $`\mathbb{G}_a` points equivalence is natural in the value algebra. -/
 theorem gaPointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (F : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     gaPointsMulEquiv (R := R) (A := B)
@@ -216,7 +225,7 @@ theorem gaPointsMulEquiv_mapValue (φ : A →ₐ[R] B)
       Multiplicative.ofAdd (φ (Multiplicative.toAdd (gaPointsMulEquiv F))) :=
   congrArg Multiplicative.ofAdd (toAdd_gaPointsMulEquiv_mapValue φ F)
 
-/-- Naturality of the inverse `𝔾ₐ` points equivalence in the value algebra. -/
+/-- Naturality of the inverse $`\mathbb{G}_a` points equivalence in the value algebra. -/
 theorem mapValue_gaPointsMulEquiv_symm_apply (φ : A →ₐ[R] B) (a : Multiplicative A) :
     AlgHom.mapValue (H := SymmetricAlgebra R R) φ
         ((gaPointsMulEquiv (R := R) (A := A)).symm a) =
@@ -225,11 +234,11 @@ theorem mapValue_gaPointsMulEquiv_symm_apply (φ : A →ₐ[R] B) (a : Multiplic
   apply (gaPointsMulEquiv (R := R) (A := B)).injective
   simp only [gaPointsMulEquiv_mapValue, MulEquiv.apply_symm_apply]
 
-/-- The `A`-valued point of `𝔾ₐ` whose parameter is the product of the parameters of `F` and
-`G`.
+/-- The {lean}`A`-valued point of $`\mathbb{G}_a` whose parameter is the product of the parameters
+of {lean}`F` and {lean}`G`.
 
-This is not the convolution multiplication of `𝔾ₐ(A)`: convolution corresponds to addition,
-whereas `gaPointParamMul F G` records multiplication in the value algebra. -/
+This is not the convolution multiplication of $`\mathbb{G}_a(A)`: convolution corresponds to
+addition, whereas {lean}`gaPointParamMul F G` records multiplication in the value algebra. -/
 noncomputable def gaPointParamMul
     (F G : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     WithConv (SymmetricAlgebra R R →ₐ[R] A) :=
@@ -238,7 +247,7 @@ noncomputable def gaPointParamMul
       (Multiplicative.toAdd (gaPointsMulEquiv F) *
         Multiplicative.toAdd (gaPointsMulEquiv G))
 
-/-- Under the points equivalence, `gaPointParamMul` is multiplication in the value algebra. -/
+/-- Under the points equivalence, {name}`gaPointParamMul` is multiplication in the value algebra. -/
 @[simp]
 theorem gaPointsMulEquiv_gaPointParamMul
     (F G : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
@@ -248,8 +257,8 @@ theorem gaPointsMulEquiv_gaPointParamMul
           Multiplicative.toAdd (gaPointsMulEquiv G)) := by
   rw [gaPointParamMul, MulEquiv.apply_symm_apply]
 
-/-- The value of `gaPointParamMul F G` on the additive coordinate is the product of the two original
-coordinate values. -/
+/-- The value of {lean}`gaPointParamMul F G` on the additive coordinate is the product of the two
+original coordinate values. -/
 @[simp]
 theorem gaPointParamMul_apply_ι (F G : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     (gaPointParamMul F G).ofConv (ι R R 1) =
@@ -257,7 +266,7 @@ theorem gaPointParamMul_apply_ι (F G : WithConv (SymmetricAlgebra R R →ₐ[R]
   simpa only [toAdd_gaPointsMulEquiv, toAdd_ofAdd] using
     congrArg Multiplicative.toAdd (gaPointsMulEquiv_gaPointParamMul F G)
 
-/-- Multiplication of `𝔾ₐ`-point parameters is natural in the value algebra. -/
+/-- Multiplication of $`\mathbb{G}_a`-point parameters is natural in the value algebra. -/
 theorem mapValue_gaPointParamMul (φ : A →ₐ[R] B)
     (F G : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     AlgHom.mapValue (H := SymmetricAlgebra R R) φ (gaPointParamMul F G) =
@@ -273,8 +282,8 @@ section GaRing
 
 variable {R : Type u} [CommRing R] {A : Type w} [CommRing A] [Algebra R A]
 
-/-- In additive notation, the convolution inverse of a `𝔾ₐ`-point is the negative of its value
-on the generator `ι 1`. -/
+/-- In additive notation, the convolution inverse of a $`\mathbb{G}_a`-point is the negative of its
+value on the generator $`\iota 1`. -/
 theorem toAdd_gaPointsMulEquiv_inv (F : WithConv (SymmetricAlgebra R R →ₐ[R] A)) :
     Multiplicative.toAdd (gaPointsMulEquiv (F⁻¹)) = -Multiplicative.toAdd (gaPointsMulEquiv F) := by
   rw [map_inv]

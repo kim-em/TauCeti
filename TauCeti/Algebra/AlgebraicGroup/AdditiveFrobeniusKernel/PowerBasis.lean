@@ -8,28 +8,33 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveFrobeniusKernel.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The power basis of the coordinate ring of `αₚ`
+# The power basis of the coordinate ring of $`\alpha_p`
 
-Over a base ring `R` of prime characteristic `p`, the coordinate ring of `αₚ` is
-`R[x] / (xᵖ)` (`TauCeti.AlphaP.CoordinateRing`). Through the identification of `R[x]` with the
-polynomial ring (`SymmetricAlgebra.equivPolynomial`), it is `AdjoinRoot (Xᵖ)`
-(`TauCeti.AlphaP.coordinateRingEquivAdjoinRoot`). Write `[x]` for the class of `x`. Transporting
-Mathlib's `AdjoinRoot.powerBasis'`, the coordinate ring is free over `R` with basis
-`1, [x], …, [x]ᵖ⁻¹` (`TauCeti.AlphaP.powerBasis`).
+Over a base ring $`R` of prime characteristic $`p`, the coordinate ring of $`\alpha_p` is
+$`R[x] / (x^p)` ({name}`TauCeti.AlphaP.CoordinateRing`). Through the identification of $`R[x]` with
+the polynomial ring ({name}`SymmetricAlgebra.equivPolynomial`), it is
+$`\operatorname{AdjoinRoot}(X^p)` ({forward}`TauCeti.AlphaP.coordinateRingEquivAdjoinRoot`). Write
+$`[x]` for the class of $`x`. Transporting Mathlib's {name}`AdjoinRoot.powerBasis'`, the coordinate
+ring is free over $`R` with basis $`1, [x], \ldots, [x]^{p-1}`
+({forward}`TauCeti.AlphaP.powerBasis`).
 
 ## Main definitions
 
-* `TauCeti.AlphaP.coordinateRingEquivAdjoinRoot`: the algebra isomorphism
-  `R[x] / (xᵖ) ≃ AdjoinRoot (Xᵖ)`.
-* `TauCeti.AlphaP.powerBasis`: the power basis `1, [x], …, [x]ᵖ⁻¹` of `R[x] / (xᵖ)`.
+* {forward}`TauCeti.AlphaP.coordinateRingEquivAdjoinRoot`: the algebra isomorphism
+  $`R[x] / (x^p) \simeq` {name}`AdjoinRoot` $`(X^p)`.
+* {forward}`TauCeti.AlphaP.powerBasis`: the power basis $`1, [x], \ldots, [x]^{p-1}` of
+  $`R[x] / (x^p)`.
 
 ## Main results
 
-* `TauCeti.AlphaP.powerBasis_gen`: the generator of the power basis is `[x]`.
-* `TauCeti.AlphaP.powerBasis_dim`: the power basis has `p` elements.
-* `TauCeti.AlphaP.powerBasis_basis_apply`: its `i`-th vector is `[x]ⁱ`.
+* {forward}`TauCeti.AlphaP.powerBasis_gen`: the generator of the power basis is $`[x]`.
+* {forward}`TauCeti.AlphaP.powerBasis_dim`: the power basis has $`p` elements.
+* {forward}`TauCeti.AlphaP.powerBasis_basis_apply`: its $`i`-th vector is $`[x]^i`.
 -/
 
 public section
@@ -44,16 +49,16 @@ universe u
 
 variable {R : Type u} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
 
-/-- The coordinate ring of `αₚ` is `AdjoinRoot (Xᵖ)`, through the identification of the
-coordinate ring of `𝔾ₐ` with the polynomial ring. -/
+/-- The coordinate ring of $`\alpha_p` is $`\operatorname{AdjoinRoot}(X^p)`, through the
+identification of the coordinate ring of $`\mathbb{G}_a` with the polynomial ring. -/
 noncomputable def coordinateRingEquivAdjoinRoot :
     CoordinateRing (R := R) p ≃ₐ[R] AdjoinRoot (X ^ p : R[X]) :=
   Ideal.quotientEquivAlg _ _ SymmetricAlgebra.equivPolynomial <| by
     rw [hopfIdeal_toIdeal, Ideal.map_span, Set.image_singleton, map_pow, RingHom.coe_coe,
       equivPolynomial_ι_one]
 
-/-- The isomorphism `R[x] / (xᵖ) ≃ AdjoinRoot (Xᵖ)` sends the class of `f` to the class of the
-polynomial corresponding to `f`. -/
+/-- The isomorphism $`R[x] / (x^p) \simeq` {name}`AdjoinRoot` $`(X^p)` sends the class of {lean}`f`
+to the class of the polynomial corresponding to {lean}`f`. -/
 @[simp]
 theorem coordinateRingEquivAdjoinRoot_mk (f : SymmetricAlgebra R R) :
     coordinateRingEquivAdjoinRoot p
@@ -61,11 +66,11 @@ theorem coordinateRingEquivAdjoinRoot_mk (f : SymmetricAlgebra R R) :
       AdjoinRoot.mk (X ^ p) (equivPolynomial f) := by
   exact Ideal.quotientEquivAlg_mk ..
 
-/-- **The power basis `1, [x], …, [x]ᵖ⁻¹` of the coordinate ring of `αₚ`.** -/
+/-- *The power basis $`1, [x], \ldots, [x]^{p-1}` of the coordinate ring of $`\alpha_p`.* -/
 noncomputable def powerBasis : PowerBasis R (CoordinateRing (R := R) p) :=
   (AdjoinRoot.powerBasis' (monic_X_pow p)).map (coordinateRingEquivAdjoinRoot p).symm
 
-/-- The generator of `TauCeti.AlphaP.powerBasis` is the class of `x`. -/
+/-- The generator of {name}`TauCeti.AlphaP.powerBasis` is the class of $`x`. -/
 theorem powerBasis_gen :
     (powerBasis (R := R) p).gen =
       Ideal.Quotient.mk (hopfIdeal (R := R) p).toIdeal (ι R R 1 : SymmetricAlgebra R R) := by
@@ -77,13 +82,14 @@ theorem powerBasis_gen :
   refine Eq.trans ?_ (coordinateRingEquivAdjoinRoot_mk p _).symm
   rw [equivPolynomial_ι_one, AdjoinRoot.mk_X]
 
-/-- The power basis of the coordinate ring of `αₚ` has `p` elements. -/
+/-- The power basis of the coordinate ring of $`\alpha_p` has {lean}`p` elements. -/
 @[simp]
 theorem powerBasis_dim : (powerBasis (R := R) p).dim = p := by
   have := CharP.nontrivial_of_char_ne_one (R := R) (Fact.out (p := p.Prime)).ne_one
   rw [powerBasis, PowerBasis.map_dim, AdjoinRoot.powerBasis'_dim, natDegree_X_pow]
 
-/-- The `i`-th vector of the power basis of the coordinate ring of `αₚ` is the class of `xⁱ`. -/
+/-- The {lean}`i`-th vector of the power basis of the coordinate ring of $`\alpha_p` is the class of
+$`x^i`. -/
 theorem powerBasis_basis_apply (i : Fin (powerBasis (R := R) p).dim) :
     (powerBasis (R := R) p).basis i =
       Ideal.Quotient.mk (hopfIdeal (R := R) p).toIdeal

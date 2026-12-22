@@ -10,45 +10,58 @@ public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.RootS
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
 public import TauCeti.Algebra.Ring.Invertible
 public import TauCeti.LinearAlgebra.Matrix.Exponential.CubeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Short root subgroups of `SO_l^J` for odd `l`
+# Short root subgroups of $`\operatorname{SO}_l^J` for odd $`l`
 
-Let `l` be odd, `m` the middle index (`m = l - 1 - m`), and `i ≠ m` another index, with mirror
-image `i' = l - 1 - i`. The nilpotent matrix `N = E_im - E_{m i'}` (`rootNilpotent i m`) satisfies
-`N² = -E_{i i'}` and `N³ = 0`, and `N J_l` is antisymmetric. Over a ring containing `½`, put
+Let $`l` be odd, {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.ShortRootIndex.m)}`m` the
+middle index ($`m = l - 1 - m`), and $`i \ne m` another index, with mirror image $`i' = l - 1 - i`.
+The nilpotent matrix $`N = E_{im} - E_{m i'}` ($`\operatorname{rootNilpotent}(i, m)`) satisfies
+$`N^2 = -E_{i i'}` and $`N^3 = 0`, and $`N J_l` is antisymmetric. Over a ring containing
+$`\tfrac{1}{2}`, put
 
-```text
+```
 x_i(a) = 1 + a N + ½ a² N² = 1 + a(E_im - E_{m i'}) - ½ a² E_{i i'}.
 ```
 
-This is the exponential of `a N` (`TauCeti.RingTheory.Nilpotent.Exp.CubeZero`), so
-`x_i(a + b) = x_i(a) x_i(b)`, it preserves `J_l`, and it has determinant one; `a ↦ x_i(a)` is a
-homomorphism `𝔾ₐ → SO_l^J`, promoted here to a closed immersion of affine group schemes over every
-ring containing `½`. For `l = 3` and `i = 0` it is the matrix
-with rows `(1, a, -a²/2)`, `(0, 1, -a)`, `(0, 0, 1)`; its entry `-a²/2` is why `2` must be
-invertible. For `i < m` it is the root subgroup of the short root `ε_i` of the diagonal torus, and
-conjugation by `d = diag(d_k)` with `d_{k'} = d_k⁻¹` and `d_m = 1` scales its parameter by `d_i`.
+This is the exponential of $`a N` ({module}`TauCeti.RingTheory.Nilpotent.Exp.CubeZero`), so
+$`x_i(a + b) = x_i(a) x_i(b)`, it preserves $`J_l`, and it has determinant one; $`a \mapsto x_i(a)`
+is a homomorphism $`\mathbb{G}_a \to \operatorname{SO}_l^J`, promoted here to a closed immersion of
+affine group schemes over every ring containing $`\tfrac{1}{2}`. For $`l = 3` and $`i = 0` it is the
+matrix with rows $`(1, a, -a^2/2)`, $`(0, 1, -a)`, $`(0, 0, 1)`; its entry $`-a^2/2` is why $`2`
+must be invertible. For $`i < m` it is the root subgroup of the short root $`\varepsilon_i` of the
+diagonal torus, and conjugation by $`d = \operatorname{diag}(d_k)` with $`d_{k'} = d_k^{-1}` and
+$`d_m = 1` scales its parameter by $`d_i`.
 
-The construction of the group-scheme morphism follows `TauCeti.AntidiagonalSpecialOrthogonal`'s
-long root subgroups (`TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.RootSubgroup`).
+The construction of the group-scheme morphism follows the antidiagonal special orthogonal group's
+long root subgroups
+({module}`TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.RootSubgroup`).
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.ShortRootIndex`: a pair `(i, m)` as above.
-* `TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix`: the matrix `x_i(a)`, with
-  `shortRootMatrix_mul_formMatrix_mul_transpose`, `det_shortRootMatrix`, `shortRootMatrix_add`
-  and `shortRootMatrix_apply_i_rev`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.diagonal_mul_shortRootMatrix_mul_diagonal_inv` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusPoints_mul_shortRootSubgroupPoints_mul_inv`:
-  the diagonal torus acts on `x_i` through the weight `w_i` of the `i`-th diagonal entry.
-* `TauCeti.AntidiagonalSpecialOrthogonal.shortRootSubgroupCoordinateMap` and
-  `TauCeti.AntidiagonalSpecialOrthogonal.shortRootSubgroup`: the coordinate morphism and the
-  closed immersion `𝔾ₐ → SO_l^J`, with `pointsMulEquiv_shortRootSubgroupPoints` on points.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.ShortRootIndex`: a pair $`(i, m)` as above.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix`: the matrix $`x_i(a)`, with
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix_mul_formMatrix_mul_transpose)}`shortRootMatrix_mul_formMatrix_mul_transpose`,
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.det_shortRootMatrix)}`det_shortRootMatrix`,
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix_add)}`shortRootMatrix_add`
+  and
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix_apply_i_rev)}`shortRootMatrix_apply_i_rev`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonal_mul_shortRootMatrix_mul_diagonal_inv` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusPoints_mul_shortRootSubgroupPoints_mul_inv`:
+  the diagonal torus acts on $`x_i` through the weight $`w_i` of the
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.ShortRootIndex.i)}`i`-th diagonal entry.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.shortRootSubgroupCoordinateMap` and
+  {forward}`TauCeti.AntidiagonalSpecialOrthogonal.shortRootSubgroup`: the coordinate morphism and
+  the closed immersion $`\mathbb{G}_a \to \operatorname{SO}_l^J`, with
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.pointsMulEquiv_shortRootSubgroupPoints)}`pointsMulEquiv_shortRootSubgroupPoints`
+  on points.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3, for the root subgroups of the
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3, for the root subgroups of the
   orthogonal groups in the antidiagonal model.
 -/
 
@@ -62,8 +75,8 @@ universe u v w
 
 /-! ### The matrices -/
 
-/-- **An index pair for a short root subgroup of `SO_l^J`**: the middle index `m = l - 1 - m` of
-odd `l` and another index `i ≠ m`. -/
+/-- *An index pair for a short root subgroup of $`\operatorname{SO}_l^J`*: the middle index
+$`m = l - 1 - m` of odd {lean}`l` and another index $`i \ne m`. -/
 structure ShortRootIndex (l : ℕ) where
   /-- The index of the short root. -/
   i : Fin l
@@ -76,7 +89,7 @@ namespace ShortRootIndex
 
 variable {l : ℕ} (s : ShortRootIndex l)
 
-/-- The index `i` is not its own mirror image: only the middle index is. -/
+/-- The index {name}`i` is not its own mirror image: only the middle index is. -/
 theorem i_ne_rev : s.i ≠ Fin.rev s.i := by
   intro h
   have h1 := congrArg Fin.val h
@@ -84,7 +97,7 @@ theorem i_ne_rev : s.i ≠ Fin.rev s.i := by
   rw [Fin.val_rev] at h1 h2
   exact s.ne (Fin.ext (by omega))
 
-/-- The mirror image of `i` is not the middle index. -/
+/-- The mirror image of {name}`i` is not the middle index. -/
 theorem rev_ne_m : Fin.rev s.i ≠ s.m := fun h =>
   s.ne (by rw [← Fin.rev_rev s.i, h, s.rev_m])
 
@@ -94,12 +107,13 @@ section Matrices
 
 variable {A : Type w} [CommRing A] {l : ℕ} (s : ShortRootIndex l)
 
-/-- `N = E_im - E_{m i'}` for the middle index `m`. -/
+/-- $`N = E_{im} - E_{m i'}` for the middle index
+{name (full := TauCeti.AntidiagonalSpecialOrthogonal.ShortRootIndex.m)}`m`. -/
 theorem rootNilpotent_shortRoot :
     rootNilpotent (A := A) s.i s.m = single s.i s.m 1 - single s.m (Fin.rev s.i) 1 := by
   rw [rootNilpotent_def, s.rev_m]
 
-/-- `N² = -E_{i i'}`. -/
+/-- $`N^2 = -E_{i i'}`. -/
 theorem rootNilpotent_shortRoot_mul_self :
     rootNilpotent (A := A) s.i s.m * rootNilpotent s.i s.m = -single s.i (Fin.rev s.i) 1 := by
   rw [rootNilpotent_shortRoot, sub_mul, mul_sub, mul_sub,
@@ -107,25 +121,27 @@ theorem rootNilpotent_shortRoot_mul_self :
     single_mul_single_of_ne _ _ _ _ s.rev_ne_m, single_mul_single_of_ne _ _ _ _ s.i_ne_rev.symm]
   simp
 
-/-- `N³ = 0`. -/
+/-- $`N^3 = 0`. -/
 theorem rootNilpotent_shortRoot_mul_self_mul_self :
     rootNilpotent (A := A) s.i s.m * rootNilpotent s.i s.m * rootNilpotent s.i s.m = 0 := by
   rw [rootNilpotent_shortRoot_mul_self, rootNilpotent_shortRoot, neg_mul, mul_sub,
     single_mul_single_of_ne _ _ _ _ s.rev_ne_m, single_mul_single_of_ne _ _ _ _ s.i_ne_rev.symm]
   simp
 
-/-- **The short root matrix** `x_i(a) = 1 + a N + h a² N²`, where `h` plays the role of `½`. -/
+/-- *The short root matrix* $`x_i(a) = 1 + a N + h a^2 N^2`, where {lean}`h` plays the role of
+$`\tfrac{1}{2}`.
+-/
 def shortRootMatrix (h a : A) : Matrix (Fin l) (Fin l) A :=
   1 + a • rootNilpotent s.i s.m + (h * a * a) • (rootNilpotent s.i s.m * rootNilpotent s.i s.m)
 
-/-- The short root matrix is `1 + a N + h a² N²`. -/
+/-- The short root matrix is $`1 + a N + h a^2 N^2`. -/
 theorem shortRootMatrix_def (h a : A) :
     shortRootMatrix s h a =
       1 + a • rootNilpotent s.i s.m +
         (h * a * a) • (rootNilpotent s.i s.m * rootNilpotent s.i s.m) :=
   (rfl)
 
-/-- The short root matrix is `1 + a(E_im - E_{m i'}) - h a² E_{i i'}`. -/
+/-- The short root matrix is $`1 + a(E_{im} - E_{m i'}) - h a^2 E_{i i'}`. -/
 theorem shortRootMatrix_eq (h a : A) :
     shortRootMatrix s h a =
       1 + a • (single s.i s.m 1 - single s.m (Fin.rev s.i) 1) -
@@ -133,24 +149,24 @@ theorem shortRootMatrix_eq (h a : A) :
   rw [shortRootMatrix_def, rootNilpotent_shortRoot_mul_self, rootNilpotent_shortRoot, smul_neg,
     ← sub_eq_add_neg]
 
-/-- `x_i(0) = 1`. -/
+/-- $`x_i(0) = 1`. -/
 @[simp]
 theorem shortRootMatrix_zero (h : A) : shortRootMatrix s h 0 = 1 := by
   simp [shortRootMatrix_def]
 
-/-- **`x_i(a + b) = x_i(a) x_i(b)`** when `2h = 1`. -/
+/-- *$`x_i(a + b) = x_i(a) x_i(b)`* when $`2h = 1`. -/
 theorem shortRootMatrix_add {h : A} (hh : 2 * h = 1) (a b : A) :
     shortRootMatrix s h (a + b) = shortRootMatrix s h a * shortRootMatrix s h b :=
   one_add_smul_add_smul_mul_self_add hh (rootNilpotent_shortRoot_mul_self_mul_self s) a b
 
-/-- **`x_i(a)` preserves `J_l`** when `2h = 1`: `x_i(a) J_l x_i(a)ᵀ = J_l`. -/
+/-- *$`x_i(a)` preserves $`J_l`* when $`2h = 1`: $`x_i(a) J_l x_i(a)^T = J_l`. -/
 theorem shortRootMatrix_mul_formMatrix_mul_transpose {h : A} (hh : 2 * h = 1) (a : A) :
     shortRootMatrix s h a * formMatrix A l * (shortRootMatrix s h a)ᵀ = formMatrix A l :=
   one_add_smul_add_smul_mul_self_mul_mul_transpose _ hh
     (rootNilpotent_shortRoot_mul_self_mul_self s) (formMatrix_mul_transpose_rootNilpotent s.i s.m) a
 
-/-- `x_i(a)` is the product of the transvections `1 + a E_im`, `1 - a E_{m i'}` and
-`1 + (a² - h a²) E_{i i'}`. -/
+/-- $`x_i(a)` is the product of the transvections $`1 + a E_{im}`, $`1 - a E_{m i'}` and
+$`1 + (a^2 - h a^2) E_{i i'}`. -/
 theorem shortRootMatrix_eq_transvection_mul (h a : A) :
     shortRootMatrix s h a =
       transvection s.i s.m a * transvection s.m (Fin.rev s.i) (-a) *
@@ -163,34 +179,34 @@ theorem shortRootMatrix_eq_transvection_mul (h a : A) :
   simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, single_apply, smul_eq_mul]
   split_ifs <;> ring
 
-/-- **`x_i(a)` has determinant one.** -/
+/-- *$`x_i(a)` has determinant one.* -/
 @[simp]
 theorem det_shortRootMatrix (h a : A) : (shortRootMatrix s h a).det = 1 := by
   rw [shortRootMatrix_eq_transvection_mul, det_mul, det_mul, det_transvection_of_ne _ _ s.ne,
     det_transvection_of_ne _ _ fun h => s.rev_ne_m h.symm,
     det_transvection_of_ne _ _ s.i_ne_rev, mul_one, mul_one]
 
-/-- The entry of `x_i(a)` at `(i, m)` is `a`. -/
+/-- The entry of $`x_i(a)` at $`(i, m)` is {lean}`a`. -/
 @[simp]
 theorem shortRootMatrix_apply_i_m (h a : A) : shortRootMatrix s h a s.i s.m = a := by
   rw [shortRootMatrix_eq]
   simp [Matrix.one_apply_ne s.ne, s.ne.symm, s.rev_ne_m]
 
-/-- **The entry of `x_i(a)` at `(i, i')` is `-h a²`**, that is `-a²/2`. -/
+/-- *The entry of $`x_i(a)` at $`(i, i')` is $`-h a^2`*, that is $`-a^2/2`. -/
 @[simp]
 theorem shortRootMatrix_apply_i_rev (h a : A) :
     shortRootMatrix s h a s.i (Fin.rev s.i) = -(h * a * a) := by
   rw [shortRootMatrix_eq]
   simp [Matrix.one_apply_ne s.i_ne_rev, s.ne.symm, s.rev_ne_m.symm]
 
-/-- Mapping a short root matrix entrywise along a ring homomorphism maps `h` and `a`. -/
+/-- Mapping a short root matrix entrywise along a ring homomorphism maps {lean}`h` and {lean}`a`. -/
 theorem map_shortRootMatrix {B : Type v} [CommRing B] (f : A →+* B) (h a : A) :
     (shortRootMatrix s h a).map f = shortRootMatrix s (f h) (f a) := by
   refine Matrix.ext fun p q => ?_
   simp [shortRootMatrix_eq, Matrix.one_apply, Matrix.single_apply, apply_ite f]
 
-/-- **Conjugating a short root matrix by a diagonal matrix of the torus shape.** If
-`d_{k'} = d_k⁻¹` for every `k` and `d_m = 1`, then `d x_i(a) d⁻¹ = x_i(d_i a)`. -/
+/-- *Conjugating a short root matrix by a diagonal matrix of the torus shape.* If
+$`d_{k'} = d_k^{-1}` for every $`k` and $`d_m = 1`, then $`d x_i(a) d^{-1} = x_i(d_i a)`. -/
 theorem diagonal_mul_shortRootMatrix_mul_diagonal_inv (d : Fin l → Aˣ)
     (hd : ∀ k, d (Fin.rev k) = (d k)⁻¹) (hm : d s.m = 1) (h a : A) :
     diagonal (fun k ↦ (d k : A)) * shortRootMatrix s h a *
@@ -234,8 +250,8 @@ section Points
 
 variable {l : ℕ} (s : ShortRootIndex l) {A : Type w} [CommRing A] {h : A} (hh : 2 * h = 1)
 
-/-- The short root subgroup `a ↦ x_i(a)` as a homomorphism into `GL_l(A)`, given `h` with
-`2h = 1`. -/
+/-- The short root subgroup $`a \mapsto x_i(a)` as a homomorphism into $`\operatorname{GL}_l(A)`,
+given {lean}`h` with $`2h = 1`. -/
 def shortRootHom : Multiplicative A →* GL (Fin l) A where
   toFun a :=
     ⟨shortRootMatrix s h a.toAdd, shortRootMatrix s h (-a.toAdd),
@@ -244,24 +260,25 @@ def shortRootHom : Multiplicative A →* GL (Fin l) A where
   map_one' := Units.ext (shortRootMatrix_zero s h)
   map_mul' a b := Units.ext (shortRootMatrix_add s hh a.toAdd b.toAdd)
 
-/-- The matrix of `shortRootHom` at `a` is the short root matrix `x_i(a)`. -/
+/-- The matrix of {name}`shortRootHom` at {lean}`a` is the short root matrix $`x_i(a)`. -/
 @[simp]
 theorem coe_shortRootHom (a : Multiplicative A) :
     (shortRootHom s hh a : Matrix (Fin l) (Fin l) A) = shortRootMatrix s h a.toAdd :=
   (rfl)
 
-/-- The short root subgroup lands in the points of `SO_l^J`. -/
+/-- The short root subgroup lands in the points of $`\operatorname{SO}_l^J`. -/
 theorem shortRootHom_mem_pointsSubgroup (a : Multiplicative A) :
     shortRootHom s hh a ∈ pointsSubgroup l A :=
   (mem_pointsSubgroup_iff _).mpr
     ⟨det_shortRootMatrix s h _, shortRootMatrix_mul_formMatrix_mul_transpose s hh _⟩
 
-/-- **The short root subgroup on points**, `a ↦ x_i(a)`, as a homomorphism into the points of
-`SO_l^J`. -/
+/-- *The short root subgroup on points*, $`a \mapsto x_i(a)`, as a homomorphism into the points of
+$`\operatorname{SO}_l^J`. -/
 def shortRootPoints : Multiplicative A →* pointsSubgroup l A :=
   (shortRootHom s hh).codRestrict _ (shortRootHom_mem_pointsSubgroup s hh)
 
-/-- The underlying invertible matrix of `shortRootPoints` at `a` is `shortRootHom` at `a`. -/
+/-- The underlying invertible matrix of {name}`shortRootPoints` at {lean}`a` is {name}`shortRootHom`
+at {lean}`a`. -/
 @[simp]
 theorem coe_shortRootPoints (a : Multiplicative A) :
     ((shortRootPoints s hh a : pointsSubgroup l A) : GL (Fin l) A) = shortRootHom s hh a :=
@@ -290,8 +307,9 @@ variable {R : Type u} [CommRing R] [Invertible (2 : R)] {l : ℕ} (s : ShortRoot
 variable {A : Type w} [CommRing A] [Algebra R A]
 variable {B : Type v} [CommRing B] [Algebra R B]
 
-/-- The short root subgroup on Hopf points: an `A`-point of `𝔾ₐ` goes to the `A`-point of
-`SO_l^J` given by its short root matrix, with `h = ½`. -/
+/-- The short root subgroup on Hopf points: an {lean}`A`-point of $`\mathbb{G}_a` goes to the
+{lean}`A`-point of $`\operatorname{SO}_l^J` given by its short root matrix, with
+$`h = \tfrac{1}{2}`. -/
 noncomputable def shortRootSubgroupPoints :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R l →ₐ[R] A) :=
@@ -299,8 +317,8 @@ noncomputable def shortRootSubgroupPoints :
     ((shortRootPoints s (two_mul_map_invOf_two (algebraMap R A))).comp
       (AdditiveGroup.gaPointsMulEquiv (R := R) (A := A)).toMonoidHom)
 
-/-- Under the point equivalence of `SO_l^J`, a short root point is the short root matrix of its
-additive parameter. -/
+/-- Under the point equivalence of $`\operatorname{SO}_l^J`, a short root point is the short root
+matrix of its additive parameter. -/
 @[simp↓]
 theorem pointsMulEquiv_shortRootSubgroupPoints
     (q : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :
@@ -345,8 +363,8 @@ section Scheme
 
 variable {R : Type u} [CommRing R] [Invertible (2 : R)] {l : ℕ} (s : ShortRootIndex l)
 
-/-- **The coordinate morphism `O(SO_l^J) → O(𝔾ₐ)` of the short root subgroup**, recovered from
-its natural action on points. -/
+/-- *The coordinate morphism $`O(\operatorname{SO}_l^J) \to O(\mathbb{G}_a)` of the short root
+subgroup*, recovered from its natural action on points. -/
 noncomputable def shortRootSubgroupCoordinateMap :
     coordinateHopfAlgebra R l ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
   CommHopfAlgCat.homOfPointsMap (shortRootSubgroupPointsMap.{u, u} (R := R) s)
@@ -363,8 +381,8 @@ theorem mapPointsFunctor_shortRootSubgroupCoordinateMap_app (A : CommAlgCat.{w} 
   refine (mapValue_shortRootSubgroupPoints s q.ofConv _).trans ?_
   rw [AlgHom.mapValue_apply, ofConv_toConv, AlgHom.comp_id, toConv_ofConv]
 
-/-- **The short root subgroup `x_i : 𝔾ₐ → SO_l^J`**, as a morphism of affine group schemes over
-a base ring containing `½`. -/
+/-- *The short root subgroup $`x_i : \mathbb{G}_a \to \operatorname{SO}_l^J`*, as a morphism of
+affine group schemes over a base ring containing $`\tfrac{1}{2}`. -/
 noncomputable def shortRootSubgroup : AdditiveGroup.groupScheme R ⟶ groupScheme R l :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
     (hopfSpec (CommRingCat.of R)).map (shortRootSubgroupCoordinateMap s).op ≫
@@ -379,9 +397,9 @@ theorem shortRootSubgroup_def :
         eqToHom (groupScheme_def R l).symm :=
   (rfl)
 
-/-- **The generic point of the short root subgroup**: restricting functions from `GL_l` to
-`SO_l^J` and then to the short root subgroup sends the generic matrix to the short root matrix of
-the coordinate of `𝔾ₐ`. -/
+/-- *The generic point of the short root subgroup*: restricting functions from
+$`\operatorname{GL}_l` to $`\operatorname{SO}_l^J` and then to the short root subgroup sends the
+generic matrix to the short root matrix of the coordinate of $`\mathbb{G}_a`. -/
 theorem pointToGeneralLinear_coordinateMap_comp_shortRootSubgroupCoordinateMap :
     ((GeneralLinear.pointToGeneralLinear l
         (toConv (coordinateMap R l ≫ shortRootSubgroupCoordinateMap s).hom.toAlgHom) :
@@ -403,8 +421,8 @@ theorem pointToGeneralLinear_coordinateMap_comp_shortRootSubgroupCoordinateMap :
   rw [hpt, pointsMulEquiv_shortRootSubgroupPoints, coe_shortRootPoints, coe_shortRootHom]
   simp [q₀]
 
-/-- The short root coordinate morphism sends the coordinate at `(a, b)` to the `(a, b)` entry of
-the short root matrix of the coordinate of `𝔾ₐ`. -/
+/-- The short root coordinate morphism sends the coordinate at $`(a, b)` to the $`(a, b)` entry of
+the short root matrix of the coordinate of $`\mathbb{G}_a`. -/
 @[simp↓]
 theorem shortRootSubgroupCoordinateMap_coordinateMap_genericMatrix (a b : Fin l) :
     (shortRootSubgroupCoordinateMap s).hom
@@ -415,15 +433,15 @@ theorem shortRootSubgroupCoordinateMap_coordinateMap_genericMatrix (a b : Fin l)
     WithConv.ofConv_toConv, CommHopfAlgCat.hom_comp, BialgHom.comp_toAlgHom, AlgHom.comp_apply,
     BialgHom.coe_toAlgHom, BialgHom.coe_toAlgHom]
 
-/-- The short root coordinate morphism is surjective: the entry at `(i, m)` restricts to the
-coordinate of `𝔾ₐ`. -/
+/-- The short root coordinate morphism is surjective: the entry at $`(i, m)` restricts to the
+coordinate of $`\mathbb{G}_a`. -/
 theorem shortRootSubgroupCoordinateMap_surjective :
     Function.Surjective (shortRootSubgroupCoordinateMap (R := R) s).hom := by
   apply (shortRootSubgroupCoordinateMap (R := R) s).hom.toAlgHom.surjective_of_ι_one_mem_range
   exact ⟨_, (shortRootSubgroupCoordinateMap_coordinateMap_genericMatrix s s.i s.m).trans
     (shortRootMatrix_apply_i_m s _ _)⟩
 
-/-- **The short root subgroup is a closed subgroup scheme of `SO_l^J`.** -/
+/-- *The short root subgroup is a closed subgroup scheme of $`\operatorname{SO}_l^J`.* -/
 instance isClosedImmersion_shortRootSubgroup :
     IsClosedImmersion (shortRootSubgroup (R := R) s).hom.hom.left := by
   rw [shortRootSubgroup_def]
@@ -440,9 +458,11 @@ section Torus
 variable {R : Type u} [CommRing R] [Invertible (2 : R)] {l : ℕ} (s : ShortRootIndex l)
 variable {A : Type v} [CommRing A] [Algebra R A]
 
-/-- **The diagonal torus of `SO_l^J` acts on the short root subgroup `x_i` through the weight
-`w_i`** of the `i`-th diagonal entry: conjugation by a point `t` of the diagonal torus scales the
-parameter by the value at `t` of `w_i`, which is `ε_i` for `i < l / 2`. -/
+/-- *The diagonal torus of $`\operatorname{SO}_l^J` acts on the short root subgroup $`x_i` through
+the weight $`w_i`* of the
+{name (full := TauCeti.AntidiagonalSpecialOrthogonal.ShortRootIndex.i)}`i`-th diagonal entry:
+conjugation by a point {lean}`t` of the diagonal torus scales the parameter by the value at
+{lean}`t` of $`w_i`, which is $`\varepsilon_i` for $`i < l / 2`. -/
 theorem diagonalTorusPoints_mul_shortRootSubgroupPoints_mul_inv
     (t : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin (l / 2)) →₀ ℤ)) →ₐ[R] A))
     (c : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 
+set_option doc.verso true
+
 /-!
 # Differentials of additive one-parameter subgroups
 
@@ -19,15 +21,15 @@ These statements
 allow a root-space trivialization to be compared with its root-subgroup parametrization without
 repeating matrix calculations after scalar extension.
 
-The tangent normalization is `TauCeti.AdditiveGroup.gaTangentLinearEquiv`. The application to
-root subgroups follows `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint`. The
-coefficient-change calculation follows
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Differential`.
+The tangent normalization is {name}`TauCeti.AdditiveGroup.gaTangentLinearEquiv`. The application to
+root subgroups follows {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint`.
+The coefficient-change calculation follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Differential`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section
@@ -44,8 +46,8 @@ section Semiring
 
 variable {R : Type u} [CommSemiring R] {B : Type v} [CommSemiring B] [Algebra R B]
 
-/-- The additive tangent vector with parameter `c` is coefficient change of the unit tangent
-vector, multiplied by `c`. -/
+/-- The additive tangent vector with parameter {lean}`c` is coefficient change of the unit tangent
+vector, multiplied by {lean}`c`. -/
 theorem gaTangentLinearEquiv_symm_eq_smul_mapValue (c : B) :
     (gaTangentLinearEquiv (R := R) (B := B)).symm c =
       c • Derivation.mapValue (Algebra.ofId R B)
@@ -58,7 +60,8 @@ theorem gaTangentLinearEquiv_symm_eq_smul_mapValue (c : B) :
   simp only [map_one]
   erw [Bialgebra.CounitAlgebra.algEquivSelf_apply, mul_one]
 
-/-- The additive tangent vector with parameter `c` is `c` times the unit tangent vector. -/
+/-- The additive tangent vector with parameter {lean}`c` is {lean}`c` times the unit tangent vector.
+-/
 theorem gaTangentLinearEquiv_symm_eq_smul_symm_one (c : B) :
     (gaTangentLinearEquiv (R := R) (B := B)).symm c =
       c • (gaTangentLinearEquiv (R := R) (B := B)).symm 1 := by
@@ -141,7 +144,8 @@ variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
 
 /-- Scalar extension of the unit tangent vector of an additive one-parameter subgroup is its
 coefficient-valued differential with the prescribed parameter. This identity is for explicit
-rewriting; the general pure-tensor simp rule is `Derivation.tangentScalarExtensionEquiv_tmul`. -/
+rewriting; the general pure-tensor simp rule is {name}`Derivation.tangentScalarExtensionEquiv_tmul`.
+-/
 theorem tangentScalarExtensionEquiv_tmul_derivationComp (c : B)
     (φ : H →ₐc[R] SymmetricAlgebra R R) :
     Derivation.tangentScalarExtensionEquiv (R := R) (A := H) (B := B)

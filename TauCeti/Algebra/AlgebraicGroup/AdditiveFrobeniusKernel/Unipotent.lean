@@ -9,34 +9,42 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveFrobeniusKernel.PowerBasis
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Morphism
 import TauCeti.Algebra.Bialgebra.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Frobenius kernel `αₚ` is unipotent
+# The Frobenius kernel $`\alpha_p` is unipotent
 
-Over a base ring `R` of prime characteristic `p`, the coordinate Hopf algebra of `αₚ` is
-`R[x] / (xᵖ)` (`TauCeti.AlphaP.CoordinateRing`), free with basis `1, [x], …, [x]ᵖ⁻¹`
-(`TauCeti.AlphaP.powerBasis`), where `[x]` is the class of `x`. This file shows that the
-`R`-linear map `R[x] / (xᵖ) → R[x]` sending `[x]ⁱ` to `xⁱ` for `i < p`
-(`TauCeti.AlphaP.truncation`, reduction modulo `xᵖ`) is an injective coalgebra map sending `1`
-to `1` (`TauCeti.AlphaP.truncationCoalgHom`). It is not multiplicative, but it preserves the
-comultiplication because `Δ(xⁿ) = ∑ (n choose i) xⁱ ⊗ xⁿ⁻ⁱ` only involves exponents at most `n`.
+Over a base ring $`R` of prime characteristic $`p`, the coordinate Hopf algebra of $`\alpha_p` is
+$`R[x] / (x^p)` ({name}`TauCeti.AlphaP.CoordinateRing`), free with basis
+$`1, [x], \ldots, [x]^{p-1}` ({name}`TauCeti.AlphaP.powerBasis`), where $`[x]` is the class of $`x`.
+This file shows that the $`R`-linear map $`R[x] / (x^p) \to R[x]` sending $`[x]^i` to $`x^i` for
+$`i < p` ({forward}`TauCeti.AlphaP.truncation`, reduction modulo $`x^p`) is an injective coalgebra
+map sending $`1` to $`1` ({forward}`TauCeti.AlphaP.truncationCoalgHom`). It is not multiplicative,
+but it preserves the comultiplication because
+$`\Delta(x^n) = \sum_i \binom{n}{i} x^i \otimes x^{n-i}` only involves exponents at most $`n`.
 
-So the coalgebra of `αₚ` is the subcoalgebra `span {1, x, …, xᵖ⁻¹}` of the coalgebra of `𝔾ₐ`.
-Over a field `k` of characteristic `p`, every `αₚ`-comodule is then a `𝔾ₐ`-comodule with the
-same fixed vectors, and since `𝔾ₐ` is unipotent
-(`TauCeti.AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`), so is `αₚ`
-(`TauCeti.AlphaP.unipotentCommHopfAlgProperty_coordinateRing`). Together with
-`TauCeti.AlphaP.coordinateRing_not_isReduced`, this shows that `αₚ` is unipotent but not smooth.
+So the coalgebra of $`\alpha_p` is the subcoalgebra $`\operatorname{span}\{1, x, \ldots, x^{p-1}\}`
+of the coalgebra of $`\mathbb{G}_a`. Over a field $`k` of characteristic $`p`, every
+$`\alpha_p`-comodule is then a $`\mathbb{G}_a`-comodule with the same fixed vectors, and since
+$`\mathbb{G}_a` is unipotent
+({name}`TauCeti.AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`), so is
+$`\alpha_p` ({forward}`TauCeti.AlphaP.unipotentCommHopfAlgProperty_coordinateRing`). Together with
+{name}`TauCeti.AlphaP.coordinateRing_not_isReduced`, this shows that $`\alpha_p` is unipotent but
+not smooth.
 
 ## Main definitions
 
-* `TauCeti.AlphaP.truncation`: the linear map `R[x] / (xᵖ) → R[x]`, `[x]ⁱ ↦ xⁱ`.
-* `TauCeti.AlphaP.truncationCoalgHom`: the coalgebra map `R[x] / (xᵖ) → R[x]`, `[x]ⁱ ↦ xⁱ`.
+* {forward}`TauCeti.AlphaP.truncation`: the linear map $`R[x] / (x^p) \to R[x]`,
+  $`[x]^i \mapsto x^i`.
+* {forward}`TauCeti.AlphaP.truncationCoalgHom`: the coalgebra map $`R[x] / (x^p) \to R[x]`,
+  $`[x]^i \mapsto x^i`.
 
 ## Main results
 
-* `TauCeti.AlphaP.truncationCoalgHom_injective`: the coalgebra map is injective.
-* `TauCeti.AlphaP.unipotentCommHopfAlgProperty_coordinateRing`: `αₚ` is unipotent.
+* {forward}`TauCeti.AlphaP.truncationCoalgHom_injective`: the coalgebra map is injective.
+* {forward}`TauCeti.AlphaP.unipotentCommHopfAlgProperty_coordinateRing`: $`\alpha_p` is unipotent.
 -/
 
 public section
@@ -52,16 +60,17 @@ universe u
 
 variable {R : Type u} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
 
-/-- The `R`-linear map `R[x] / (xᵖ) → R[x]` sending `[x]ⁱ` to `xⁱ` for `i < p`: the class of `f`
-goes to the remainder of `f` modulo `xᵖ` (`AdjoinRoot.modByMonicHom`). -/
+/-- The {lean}`R`-linear map $`R[x] / (x^p) \to R[x]` sending $`[x]^i` to $`x^i` for $`i < p`: the
+class of $`f` goes to the remainder of $`f` modulo $`x^p` ({name}`AdjoinRoot.modByMonicHom`). -/
 noncomputable def truncation : CoordinateRing (R := R) p →ₗ[R] SymmetricAlgebra R R :=
   equivPolynomial.symm.toLinearMap ∘ₗ AdjoinRoot.modByMonicHom (monic_X_pow p) ∘ₗ
     (coordinateRingEquivAdjoinRoot (R := R) p).toLinearMap
 
-/-- The truncation map sends `[x]ⁿ`, for `n < p`, to `xⁿ`.
+/-- The truncation map sends $`[x]^n`, for $`n < p`, to $`x^n`.
 
-The class is taken modulo `Ideal.span {x ^ p}`, the `simp` normal form of
-`(hopfIdeal p).toIdeal`, as in `TauCeti.AlphaP.mk_ι_pow_eq_zero`. -/
+The class is taken modulo {lean}`Ideal.span {(ι R R 1 : SymmetricAlgebra R R) ^ p}` (written
+$`\operatorname{span}\{x^p\}`), the {tactic}`simp` normal form of
+{lean}`(hopfIdeal (R := R) p).toIdeal`, as in {name}`TauCeti.AlphaP.mk_ι_pow_eq_zero`. -/
 @[simp]
 theorem truncation_mk_pow {n : ℕ} (hn : n < p) :
     truncation p (Ideal.Quotient.mk (Ideal.span {(ι R R 1 : SymmetricAlgebra R R) ^ p})
@@ -76,7 +85,7 @@ theorem truncation_mk_pow {n : ℕ} (hn : n < p) :
     AdjoinRoot.modByMonicHom_mk, (modByMonic_eq_self_iff (monic_X_pow p)).mpr (by
       rw [degree_X_pow, degree_X_pow]; exact_mod_cast hn), map_pow, equivPolynomial_symm_X]
 
-/-- The truncation map sends the `i`-th vector `[x]ⁱ` of the power basis to `xⁱ`. -/
+/-- The truncation map sends the {lean}`i`-th vector $`[x]^i` of the power basis to $`x^i`. -/
 theorem truncation_powerBasis_basis (i : Fin (powerBasis (R := R) p).dim) :
     truncation p ((powerBasis (R := R) p).basis i) =
       (ι R R 1 : SymmetricAlgebra R R) ^ (i : ℕ) := by
@@ -86,7 +95,7 @@ theorem truncation_powerBasis_basis (i : Fin (powerBasis (R := R) p).dim) :
   -- other, since the quotient type depends on the ideal.
   exact truncation_mk_pow p (i.isLt.trans_eq (powerBasis_dim p))
 
-/-- The truncation map is a section of the quotient map `R[x] → R[x] / (xᵖ)`. -/
+/-- The truncation map is a section of the quotient map $`R[x] \to R[x] / (x^p)`. -/
 theorem mk_truncation (a : CoordinateRing (R := R) p) :
     Ideal.Quotient.mk (hopfIdeal (R := R) p).toIdeal (truncation p a) = a := by
   apply (coordinateRingEquivAdjoinRoot (R := R) p).injective
@@ -101,7 +110,7 @@ theorem mk_truncation (a : CoordinateRing (R := R) p) :
 theorem truncation_injective : Function.Injective (truncation (R := R) p) :=
   Function.LeftInverse.injective (g := Ideal.Quotient.mk _) (mk_truncation p)
 
-/-- The truncation map sends `1` to `1`. -/
+/-- The truncation map sends $`1` to $`1`. -/
 @[simp]
 theorem truncation_one : truncation (R := R) p 1 = 1 := by
   -- The middle step applies `truncation_mk_pow`, stated over `Ideal.span {x ^ p}`, to a class
@@ -113,8 +122,9 @@ theorem truncation_one : truncation (R := R) p 1 = 1 := by
         truncation_mk_pow p (Fact.out (p := p.Prime)).pos
     _ = 1 := pow_zero _
 
-/-- **The coalgebra of `αₚ` is a subcoalgebra of the coalgebra of `𝔾ₐ`**: the truncation map
-`R[x] / (xᵖ) → R[x]`, `[x]ⁱ ↦ xⁱ` for `i < p`, preserves the counit and the comultiplication. -/
+/-- *The coalgebra of $`\alpha_p` is a subcoalgebra of the coalgebra of $`\mathbb{G}_a`*: the
+truncation map $`R[x] / (x^p) \to R[x]`, $`[x]^i \mapsto x^i` for $`i < p`, preserves the counit and
+the comultiplication. -/
 noncomputable def truncationCoalgHom :
     CoordinateRing (R := R) p →ₗc[R] SymmetricAlgebra R R where
   toLinearMap := truncation p
@@ -141,13 +151,13 @@ theorem truncationCoalgHom_apply (a : CoordinateRing (R := R) p) :
     truncationCoalgHom p a = truncation p a :=
   (rfl)
 
-/-- The coalgebra map `R[x] / (xᵖ) → R[x]` is injective. -/
+/-- The coalgebra map $`R[x] / (x^p) \to R[x]` is injective. -/
 theorem truncationCoalgHom_injective : Function.Injective (truncationCoalgHom (R := R) p) :=
   truncation_injective p
 
-/-- **`αₚ` is unipotent**: over a field `k` of characteristic `p`, every nonzero representation of
-`αₚ` has a nonzero fixed vector. Its coalgebra embeds in that of the unipotent group `𝔾ₐ` by a
-map sending `1` to `1`. -/
+/-- *$`\alpha_p` is unipotent*: over a field {lean}`k` of characteristic {lean}`p`, every nonzero
+representation of $`\alpha_p` has a nonzero fixed vector. Its coalgebra embeds in that of the
+unipotent group $`\mathbb{G}_a` by a map sending $`1` to $`1`. -/
 theorem unipotentCommHopfAlgProperty_coordinateRing (k : Type u) [Field k] [CharP k p] :
     unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k (CoordinateRing (R := k) p)) :=
   (AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra k).of_coalgHom_injective
