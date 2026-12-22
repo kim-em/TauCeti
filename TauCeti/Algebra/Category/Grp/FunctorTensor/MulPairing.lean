@@ -15,9 +15,9 @@ set_option doc.verso true
 # Ring multiplication pairings for objectwise tensor products
 
 This file constructs the multiplication pairing {forward}`CategoryTheory.Functor.mulPairing` for
-any ring-valued functor {lean}`(Φ : C ⥤ RingCat)`, together with its evaluation on pure tensors,
-naturality, restriction compatibility, associativity, and commutativity for
-{lean}`C ⥤ CommRingCat`.
+any ring-valued functor $`\Phi` from a category $`C` to {name}`RingCat`, together with its
+evaluation on pure tensors, naturality, restriction compatibility, associativity, and
+commutativity for functors from $`C` to {name}`CommRingCat`.
 
 ## Main definitions and results
 
@@ -27,17 +27,17 @@ naturality, restriction compatibility, associativity, and commutativity for
   {forward}`CategoryTheory.Functor.whiskerLeft_mulPairing`,
   {forward}`CategoryTheory.Functor.mulPairing_assoc`,
   {forward}`CategoryTheory.Functor.comm_comp_mulPairing`:
-  multiplication pairing $`(\Phi \ggg U) \otimes (\Phi \ggg U) \longrightarrow \Phi \ggg U` for
-  {lean}`(Φ : C ⥤ RingCat)` (where $`U` is {lean}`forget₂ RingCat AddCommGrpCat`), its evaluation,
-  naturality, restriction compatibility, associativity, and commutativity for
-  {lean}`C ⥤ CommRingCat`.
+  multiplication pairing $`(\Phi \ggg U) \otimes (\Phi \ggg U) \longrightarrow \Phi \ggg U` for a
+  functor $`\Phi` from $`C` to {name}`RingCat` (where $`U` is
+  {lean}`CategoryTheory.forget₂ RingCat AddCommGrpCat`), its evaluation, naturality, restriction
+  compatibility, associativity, and commutativity for functors from $`C` to {name}`CommRingCat`.
 
 ## References
 
 * ShortProof: grh-lean, https://github.com/lsernau/grh-lean (commit
   e4a38e1fd292c45690e455458c58cca52d646a87, Apache 2.0, Copyright 2026 Anthropic, PBC), file
   src/Lib/Cohomology/Hodge/Site.lean (the source's multiplication pairing), generalized here from
-  {lean}`AlgCat k` to {name}`RingCat`.
+  the category of $`k`-algebras to {name}`RingCat`.
 -/
 
 public section

@@ -8,28 +8,31 @@ module
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import TauCeti.Algebra.Category.LieModuleCat.EssentiallySmall
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of virtual finite Lie modules
 
-Let `L` be a Lie algebra over a commutative ring `R` satisfying the rank-nullity theorem (for
-instance, a field). Lie modules finite over `R` form the essentially small category
-`TauCeti.FGLieModuleCat R L` with binary biproducts, so they have a split Grothendieck group
-`TauCeti.SplitK0 (FGLieModuleCat R L)`: the group of virtual finite modules `[M] - [N]`, with
-`[M ⊕ N] = [M] + [N]`. Dimension is an isomorphism invariant, additive on direct sums, so it
+Let $`L` be a Lie algebra over a commutative ring $`R` satisfying the rank-nullity theorem (for
+instance, a field). Lie modules finite over $`R` form the essentially small category
+{name}`TauCeti.FGLieModuleCat` $`R` $`L` with binary biproducts, so they have a split Grothendieck group
+{name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`R` $`L`: the group of virtual finite modules $`[M] - [N]`, with
+$`[M \oplus N] = [M] + [N]`. Dimension is an isomorphism invariant, additive on direct sums, so it
 descends to a homomorphism
 
-`TauCeti.FGLieModuleCat.finrankK0 R : SplitK0 (FGLieModuleCat R L) →+ ℤ`
+{forward}`TauCeti.FGLieModuleCat.finrankK0` $`R`, an additive group homomorphism from {name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`R` $`L` to ℤ
 
-sending `[M] - [N]` to `dim M - dim N`.
+sending $`[M] - [N]` to $`\dim M - \dim N`.
 
 ## Main definitions
 
-* `TauCeti.FGLieModuleCat.finrankK0`: the dimension of a virtual module.
+* {forward}`TauCeti.FGLieModuleCat.finrankK0`: the dimension of a virtual module.
 
 ## Main results
 
-* `TauCeti.FGLieModuleCat.finrankK0_splitK0_of`: the value on the class of a module.
+* {forward}`TauCeti.FGLieModuleCat.finrankK0_splitK0_of`: the value on the class of a module.
 -/
 
 public section
@@ -56,8 +59,8 @@ private noncomputable def finrankInvariant :
       (LinearEquiv.ofInjective _ (LinearMap.inr_injective (R := R))).finrank_eq.symm] at h
     rw [(biprodLieModuleEquiv M N).toLinearEquiv.finrank_eq, ← h, Nat.cast_add]
 
-/-- **The dimension of a virtual finite Lie module**: the homomorphism on the split Grothendieck
-group sending `[M] - [N]` to `dim M - dim N`. -/
+/-- *The dimension of a virtual finite Lie module*: the homomorphism on the split Grothendieck
+group sending $`[M] - [N]` to $`\dim M - \dim N`. -/
 noncomputable def finrankK0 : SplitK0 (FGLieModuleCat.{w} R L) →+ ℤ :=
   SplitK0.lift (finrankInvariant R)
 

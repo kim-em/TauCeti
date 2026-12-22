@@ -23,3 +23,5 @@
 2026-12-22 04:20:15 batch 800/75501 in 599s, avail 26 GB, load 541
 2026-12-22 04:51:39 batch 1200/75501 in 1884s, avail 23 GB, load 831
 2026-12-22 04:51:39 pressure (avail 23 GB, load 831): P=8
+2026-12-22 05:23:31 batch 1600/75501 in 1912s, avail 39 GB, load 619
+2026-12-22 05:23:31 pressure (avail 39 GB, load 619): P=4

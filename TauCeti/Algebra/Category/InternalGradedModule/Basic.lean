@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internally graded modules
 
-`InternalGradedModule` bundles a module with an `InternalGrading`.
-Its morphisms are linear maps that preserve each homogeneous piece.
+{forward (full := TauCeti.InternalGradedModule)}`InternalGradedModule` bundles a module with an
+{forward_lean (ns := TauCeti.InternalGradedModule.Hom)}`InternalGrading`. Its morphisms are linear
+maps that preserve each homogeneous piece.
 -/
 
 public section
@@ -23,7 +27,7 @@ namespace TauCeti
 
 universe u v w
 
-/-- A bundled module with an internal grading indexed by `ι`. -/
+/-- A bundled module with an internal grading indexed by {lean}`ι`. -/
 structure InternalGradedModule (R : Type u) [Ring R] (ι : Type w) [DecidableEq ι] where
   /-- The total module. -/
   toModuleCat : ModuleCat.{v} R
@@ -34,7 +38,8 @@ namespace InternalGradedModule
 
 variable {R : Type u} [Ring R] {ι : Type w} [DecidableEq ι]
 
-/-- A morphism of `InternalGradedModule`s is a linear map preserving each homogeneous piece. -/
+/-- A morphism of {name}`InternalGradedModule`s is a linear map preserving each homogeneous piece.
+-/
 @[ext]
 structure Hom (X Y : InternalGradedModule.{u, v, w} R ι) where
   /-- The linear map on the total modules. -/

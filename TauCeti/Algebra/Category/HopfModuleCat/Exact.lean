@@ -12,35 +12,38 @@ public import TauCeti.CategoryTheory.Exact.Monoidal
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of all bialgebra modules is biexact
 
-Let `H` be a bialgebra over a field `k`. Tensoring with a fixed module, on either side, carries
-short exact sequences in `HopfModuleCat k H` to short exact sequences. Injectivity, surjectivity
-and exactness of the underlying maps do not see the action of `H`, and the underlying map of a
-tensor product of morphisms is the tensor product over `k` of the underlying maps. Over a field
-every module is flat, so tensoring over `k` preserves all three. No finiteness and no antipode
-are needed.
+Let $`H` be a bialgebra over a field $`k`. Tensoring with a fixed module, on either side, carries
+short exact sequences in {name}`TauCeti.HopfModuleCat` for $`k` and $`H` to short exact sequences.
+Injectivity, surjectivity and exactness of the underlying maps do not see the action of $`H`, and
+the underlying map of a tensor product of morphisms is the tensor product over $`k` of the
+underlying maps. Over a field every module is flat, so tensoring over $`k` preserves all three. No
+finiteness and no antipode are needed.
 
-Consequently the canonical exact structure on `HopfModuleCat k H` is monoidal. This is the input
-for tensoring injective presentations, which models the suspension of the stable module category
-of a finite-dimensional Hopf algebra by a tensor product, and for descending tensor products to
-Grothendieck groups.
+Consequently the canonical exact structure on {name}`TauCeti.HopfModuleCat` for $`k` and $`H` is
+monoidal. This is the input for tensoring injective presentations, which models the suspension of
+the stable module category of a finite-dimensional Hopf algebra by a tensor product, and for
+descending tensor products to Grothendieck groups.
 
 ## Main results
 
-* `TauCeti.HopfModuleCat.shortExact_of_ladder`: a short complex identified with a short exact
-  pair of `k`-linear maps by `k`-linear equivalences is short exact.
-* `TauCeti.HopfModuleCat.shortExact_map_tensorLeft`,
-  `TauCeti.HopfModuleCat.shortExact_map_tensorRight`: tensoring with a fixed module preserves
-  short exact sequences.
-* `TauCeti.HopfModuleCat.isMonoidal_abelian`: the canonical exact structure on
-  `HopfModuleCat k H` is monoidal.
+* {forward}`TauCeti.HopfModuleCat.shortExact_of_ladder`: a short complex identified with a short
+  exact pair of $`k`-linear maps by $`k`-linear equivalences is short exact.
+* {forward}`TauCeti.HopfModuleCat.shortExact_map_tensorLeft`,
+  {forward}`TauCeti.HopfModuleCat.shortExact_map_tensorRight`: tensoring with a fixed module
+  preserves short exact sequences.
+* {forward}`TauCeti.HopfModuleCat.isMonoidal_abelian`: the canonical exact structure on
+  {name}`TauCeti.HopfModuleCat` for $`k` and $`H` is monoidal.
 
 ## References
 
-* M. Khovanov, *Hopfological algebra and categorification at a root of unity: the first steps*,
+* M. Khovanov, _Hopfological algebra and categorification at a root of unity: the first steps_,
   J. Knot Theory Ramifications 25 (2016), §1.
 -/
 
@@ -58,8 +61,8 @@ section Algebra
 
 variable {k : Type u} [Field k] {H : Type v} [Ring H] [Algebra k H]
 
-/-- A short complex of modules is short exact when it is identified, by `k`-linear equivalences
-commuting with its maps, with a short exact pair of `k`-linear maps. -/
+/-- A short complex of modules is short exact when it is identified, by {lean}`k`-linear
+equivalences commuting with its maps, with a short exact pair of {lean}`k`-linear maps. -/
 theorem shortExact_of_ladder (S : ShortComplex (HopfModuleCat k H))
     {Y₁ Y₂ Y₃ : Type*} [AddCommGroup Y₁] [Module k Y₁] [AddCommGroup Y₂] [Module k Y₂]
     [AddCommGroup Y₃] [Module k Y₃] {f : Y₁ →ₗ[k] Y₂} {g : Y₂ →ₗ[k] Y₃}
@@ -79,7 +82,7 @@ end Algebra
 
 variable {k : Type u} [Field k] {H : Type v} [Ring H] [Bialgebra k H]
 
-/-- **Tensoring on the left is exact.** Tensoring with a fixed module on the left carries a short
+/-- *Tensoring on the left is exact.* Tensoring with a fixed module on the left carries a short
 exact sequence of modules over a bialgebra to a short exact sequence. -/
 theorem shortExact_map_tensorLeft {S : ShortComplex (HopfModuleCat k H)} (hS : S.ShortExact)
     (M : HopfModuleCat k H) : (S.map (tensorLeft M)).ShortExact := by
@@ -95,7 +98,7 @@ theorem shortExact_map_tensorLeft {S : ShortComplex (HopfModuleCat k H)} (hS : S
       ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 hS.exact)
       hS.moduleCat_surjective_g
 
-/-- **Tensoring on the right is exact.** Tensoring with a fixed module on the right carries a
+/-- *Tensoring on the right is exact.* Tensoring with a fixed module on the right carries a
 short exact sequence of modules over a bialgebra to a short exact sequence. -/
 theorem shortExact_map_tensorRight {S : ShortComplex (HopfModuleCat k H)} (hS : S.ShortExact)
     (M : HopfModuleCat k H) : (S.map (tensorRight M)).ShortExact := by
@@ -111,8 +114,8 @@ theorem shortExact_map_tensorRight {S : ShortComplex (HopfModuleCat k H)} (hS : 
       ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 hS.exact)
       hS.moduleCat_surjective_g
 
-/-- **The tensor product of all bialgebra modules is biexact.** The canonical exact structure on
-`HopfModuleCat k H` is monoidal. -/
+/-- *The tensor product of all bialgebra modules is biexact.* The canonical exact structure on
+{lean}`HopfModuleCat k H` is monoidal. -/
 instance isMonoidal_abelian : (ExactStructure.abelian (HopfModuleCat k H)).IsMonoidal where
   isConflationExact_tensorLeft M := ⟨fun hS => (ExactStructure.abelian_conflation _).2
     (shortExact_map_tensorLeft ((ExactStructure.abelian_conflation _).1 hS) M)⟩
