@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Ext
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Pi
 
+set_option doc.verso true
+
 /-!
 # Finitely many group structures on a finite type
 

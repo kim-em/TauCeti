@@ -11,63 +11,71 @@ public import TauCeti.Algebra.LinearRecurrence.VariableCoefficient
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Topology.Bornology.BoundedOperation
 import TauCeti.Analysis.Asymptotics.Sum.Divergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three-term recurrences, Casoratians, and reduction-of-order convergence of continued fractions
 
-Let `a, b : ℕ → K` be 1-indexed coefficient sequences, and let
-`contFrac a b : GenContFract K` be the continued fraction `a₁ / (b₁ + a₂ / (b₂ + ⋯))` with head
-`0` and `(n + 1)`-st partial numerator and denominator `(a (n + 1), b (n + 1))`. Its continuant
-sequences `n ↦ Aₙ₋₁ = ((contFrac a b).contsAux n).a` and `n ↦ Bₙ₋₁ = ((contFrac a b).contsAux n).b`
-form the basis of solutions of the three-term recurrence
-`y(n + 1) = bₙ y(n) + aₙ y(n - 1)` (`n ≥ 1`) with initial values `(1, 0)` and `(0, 1)`.
+Let $`a, b : \mathbb{N} \to K` be 1-indexed coefficient sequences, and let
+{forward_lean (ns := TauCeti)}`contFrac a b`, a {name}`GenContFract` over $`K`, be the continued
+fraction $`a_1 / (b_1 + a_2 / (b_2 + \cdots))` with head $`0` and $`(n + 1)`-st partial numerator
+and denominator $`(a(n + 1), b(n + 1))`. Its continuant sequences $`n \mapsto A_{n-1}`, given by
+{forward_lean (ns := TauCeti)}`fun n => ((contFrac a b).contsAux n).a` and $`n \mapsto B_{n-1}`,
+given by {forward_lean (ns := TauCeti)}`fun n => ((contFrac a b).contsAux n).b` form the basis of
+solutions of the three-term recurrence $`y(n + 1) = b_n y(n) + a_n y(n - 1)` ($`n \ge 1`) with
+initial values $`(1, 0)` and $`(0, 1)`.
 
-Following Gautschi (1967, §1), every solution `f` is the linear combination
-`f(n) = Aₙ₋₁ f(0) + Bₙ₋₁ f(1)`, so Mathlib's determinant formula `GenContFract.determinant` yields
-the Casoratian identity
-`f(m) u(m + 1) - f(m + 1) u(m) = (-1)^m (a₁ ⋯ aₘ) (f(0) u(1) - f(1) u(0))`
-for any pair of recurrence solutions `f` and `u`. Dividing it by `f(m) f(m + 1)` and summing
-telescopes `u(n) / f(n)` for any solution `u`, on a range where `f` does not vanish. Over a
-topological field, when `f(0) ≠ 0`, the denominators `Bₙ` are eventually nonzero and
-`f(n + 1) / Bₙ → 0`, the convergents `Aₙ / Bₙ` tend to `-f(1) / f(0)`. Over a normed field the
-second condition follows when `f` is eventually nonzero and the reduction-of-order partial sums
-`∑_{m = N}^{n - 1} (-1)^m (a₁ ⋯ aₘ) / (f(m) f(m + 1))` diverge in norm, since then
-`‖Bₙ / f(n + 1)‖ → ∞`. If some partial numerator `a_N` (`N ≥ 1`) vanishes, the continued fraction
-terminates: every convergent of index `n ≥ N - 1` with `Bₙ ≠ 0` equals the one of index `N - 1`.
-Minimal solutions, the converse direction and Pincherle's theorem are in
-`TauCeti.Algebra.ContinuedFractions.Pincherle`.
+Following Gautschi (1967, §1), every solution $`f` is the linear combination
+$`f(n) = A_{n-1} f(0) + B_{n-1} f(1)`, so Mathlib's determinant formula
+{name}`GenContFract.determinant` yields the Casoratian identity
+$`f(m) u(m + 1) - f(m + 1) u(m) = (-1)^m (a_1 \cdots a_m) (f(0) u(1) - f(1) u(0))` for any pair of
+recurrence solutions $`f` and $`u`. Dividing it by $`f(m) f(m + 1)` and summing telescopes
+$`u(n) / f(n)` for any solution $`u`, on a range where $`f` does not vanish. Over a topological
+field, when $`f(0) \ne 0`, the denominators $`B_n` are eventually nonzero and
+$`f(n + 1) / B_n \to 0`, the convergents $`A_n / B_n` tend to $`-f(1) / f(0)`. Over a normed field
+the second condition follows when $`f` is eventually nonzero and the reduction-of-order partial sums
+$`\sum_{m = N}^{n - 1} (-1)^m (a_1 \cdots a_m) / (f(m) f(m + 1))` diverge in norm, since then
+$`\|B_n / f(n + 1)\| \to \infty`. If some partial numerator $`a_N` ($`N \ge 1`) vanishes, the
+continued fraction terminates: every convergent of index $`n \ge N - 1` with $`B_n \ne 0` equals the
+one of index $`N - 1`. Minimal solutions, the converse direction and Pincherle's theorem are in
+{module -checked}`TauCeti.Algebra.ContinuedFractions.Pincherle`.
 
 ## Main definitions
 
-* `TauCeti.contFrac a b` — the `GenContFract K` with head `0` and 1-indexed partial numerators `a`
-  and partial denominators `b`.
+* {forward}`TauCeti.contFrac` $`a` $`b` — the {forward_lean}`GenContFract K` with head $`0` and
+  1-indexed partial numerators $`a` and partial denominators $`b`.
 
 ## Main results
 
-* `TauCeti.eq_contsAux_of_recurrence` — any solution `f` of `f(n + 1) = bₙ f(n) + aₙ f(n - 1)`
-  (`n ≥ 1`) satisfies `f(n) = Aₙ₋₁ f(0) + Bₙ₋₁ f(1)`.
-* `TauCeti.contFrac_contsAux_det` — `Aₘ₋₁ Bₘ - Bₘ₋₁ Aₘ = (-1)^m ∏_{j = 1}^m aⱼ`.
-* `TauCeti.contFrac_convs_eq_zero_of_partDen_eq_zero` — if all partial denominators vanish, every
-  convergent is `0`.
-* `TauCeti.contFrac_convs_stable_of_partNum_eq_zero` — if `a_N = 0` with `N ≥ 1`, the convergent
-  of any index `n ≥ N - 1` with `Bₙ ≠ 0` equals the one of index `N - 1`.
-* `TauCeti.casoratian_of_recurrence`, `TauCeti.casoratian_contFrac_contsAux_b` — the Casoratian
-  identities for general solutions and against the denominator continuants.
-* `TauCeti.IsRecurrenceSolution.div_sub_div_eq_mul_sum` — the reduction-of-order telescoping sum
-  for `u(n) / f(n)`, for two solutions `f` and `u` with `f` nonzero on the summation range.
-* `TauCeti.IsRecurrenceSolution.tendsto_norm_div_atTop`,
-  `TauCeti.tendsto_norm_contFrac_dens_div_atTop` — for `f` eventually nonzero, divergence of
-  `‖u(n) / f(n)‖` (Casoratian of `u` against `f` nonzero), and of `‖Bₙ / f(n + 1)‖`
-  (`f(0) ≠ 0`), from norm divergence of the reduction-of-order partial sums.
-* `TauCeti.tendsto_convs_contFrac_of_tendsto_div_dens`,
-  `TauCeti.tendsto_convs_contFrac_of_tendsto_norm_sum` — for `f(0) ≠ 0`, convergence of
-  `(contFrac a b).convs` to `-f(1) / f(0)` over a topological field from eventually nonzero `Bₙ`
-  and `f(n + 1) / Bₙ → 0`, and over a normed field, for `f` eventually nonzero, from norm
-  divergence of the reduction-of-order partial sums.
+* {forward}`TauCeti.eq_contsAux_of_recurrence` — any solution $`f` of
+  $`f(n + 1) = b_n f(n) + a_n f(n - 1)` ($`n \ge 1`) satisfies
+  $`f(n) = A_{n-1} f(0) + B_{n-1} f(1)`.
+* {forward}`TauCeti.contFrac_contsAux_det` —
+  $`A_{m-1} B_m - B_{m-1} A_m = (-1)^m \prod_{j = 1}^m a_j`.
+* {forward}`TauCeti.contFrac_convs_eq_zero_of_partDen_eq_zero` — if all partial denominators vanish,
+  every convergent is $`0`.
+* {forward}`TauCeti.contFrac_convs_stable_of_partNum_eq_zero` — if $`a_N = 0` with $`N \ge 1`, the
+  convergent of any index $`n \ge N - 1` with $`B_n \ne 0` equals the one of index $`N - 1`.
+* {forward}`TauCeti.casoratian_of_recurrence`, {forward}`TauCeti.casoratian_contFrac_contsAux_b` —
+  the Casoratian identities for general solutions and against the denominator continuants.
+* {forward}`TauCeti.IsRecurrenceSolution.div_sub_div_eq_mul_sum` — the reduction-of-order
+  telescoping sum for $`u(n) / f(n)`, for two solutions $`f` and $`u` with $`f` nonzero on the
+  summation range.
+* {forward}`TauCeti.IsRecurrenceSolution.tendsto_norm_div_atTop`,
+  {forward}`TauCeti.tendsto_norm_contFrac_dens_div_atTop` — for $`f` eventually nonzero, divergence
+  of $`\|u(n) / f(n)\|` (Casoratian of $`u` against $`f` nonzero), and of $`\|B_n / f(n + 1)\|`
+  ($`f(0) \ne 0`), from norm divergence of the reduction-of-order partial sums.
+* {forward}`TauCeti.tendsto_convs_contFrac_of_tendsto_div_dens`,
+  {forward}`TauCeti.tendsto_convs_contFrac_of_tendsto_norm_sum` — for $`f(0) \ne 0`, convergence of
+  {forward_lean (ns := TauCeti)}`(contFrac a b).convs` to $`-f(1) / f(0)` over a topological field
+  from eventually nonzero $`B_n` and $`f(n + 1) / B_n \to 0`, and over a normed field, for $`f`
+  eventually nonzero, from norm divergence of the reduction-of-order partial sums.
 
 ## References
 
-* W. Gautschi, *Computational aspects of three-term recurrence relations*, SIAM Rev. 9 (1967),
+* W. Gautschi, _Computational aspects of three-term recurrence relations_, SIAM Rev. 9 (1967),
   24–82, §1.
 -/
 
@@ -78,49 +86,52 @@ open scoped Topology
 
 namespace TauCeti
 
-/-! ### The continued fraction `a₁ / (b₁ + a₂ / (b₂ + ⋯))` -/
+/-! ### The continued fraction $`a_1 / (b_1 + a_2 / (b_2 + \cdots))` -/
 
 section Zero
 
 variable {K : Type*} [Zero K]
 
-/-- The generalized continued fraction `a₁ / (b₁ + a₂ / (b₂ + ⋯))` with head `0` and 1-indexed
-partial numerators `a (n + 1)` and partial denominators `b (n + 1)`. -/
+/-- The generalized continued fraction $`a_1 / (b_1 + a_2 / (b_2 + \cdots))` with head $`0` and
+1-indexed partial numerators $`a(n + 1)` and partial denominators $`b(n + 1)`. -/
 def contFrac (a b : ℕ → K) : GenContFract K :=
   ⟨0, Stream'.Seq.ofStream fun n => ⟨a (n + 1), b (n + 1)⟩⟩
 
-/-- Unfolding `contFrac` to its head `0` and stream of 1-indexed numerator-denominator pairs. -/
+/-- Unfolding {name}`contFrac` to its head $`0` and stream of 1-indexed numerator-denominator pairs.
+-/
 theorem contFrac_def (a b : ℕ → K) :
     contFrac a b = ⟨0, Stream'.Seq.ofStream fun n => ⟨a (n + 1), b (n + 1)⟩⟩ := (rfl)
 
-/-- The head term of `contFrac a b` is `0`. -/
+/-- The head term of {lean}`contFrac a b` is $`0`. -/
 @[simp]
 theorem contFrac_h (a b : ℕ → K) : (contFrac a b).h = 0 := (rfl)
 
-/-- The `n`-th 0-indexed pair of `contFrac a b` consists of `a (n + 1)` and `b (n + 1)`. -/
+/-- The {lean}`n`-th 0-indexed pair of {lean}`contFrac a b` consists of {lean}`a (n + 1)` and
+{lean}`b (n + 1)`. -/
 @[simp]
 theorem contFrac_s_get? (a b : ℕ → K) (n : ℕ) :
     (contFrac a b).s.get? n = some ⟨a (n + 1), b (n + 1)⟩ := (rfl)
 
-/-- The `n`-th 0-indexed partial numerator of `contFrac a b` is `a (n + 1)`. -/
+/-- The {lean}`n`-th 0-indexed partial numerator of {lean}`contFrac a b` is {lean}`a (n + 1)`. -/
 @[simp]
 theorem contFrac_partNums_get? (a b : ℕ → K) (n : ℕ) :
     (contFrac a b).partNums.get? n = some (a (n + 1)) := by
   simp [GenContFract.partNums]
 
-/-- The `n`-th 0-indexed partial denominator of `contFrac a b` is `b (n + 1)`. -/
+/-- The {lean}`n`-th 0-indexed partial denominator of {lean}`contFrac a b` is {lean}`b (n + 1)`. -/
 @[simp]
 theorem contFrac_partDens_get? (a b : ℕ → K) (n : ℕ) :
     (contFrac a b).partDens.get? n = some (b (n + 1)) := by
   simp [GenContFract.partDens]
 
-/-- The infinite continued fraction `contFrac a b` never terminates in `Stream'.Seq`. -/
+/-- The infinite continued fraction {lean}`contFrac a b` never terminates in {name}`Stream'.Seq`. -/
 @[simp]
 theorem not_terminatedAt_contFrac (a b : ℕ → K) (n : ℕ) :
     ¬(contFrac a b).TerminatedAt n := by
   simp [GenContFract.terminatedAt_iff_s_none]
 
-/-- `contFrac a b` depends only on the values of `a` and `b` at positive indices `n ≥ 1`. -/
+/-- {lean}`contFrac a b` depends only on the values of {lean}`a` and {lean}`b` at positive indices
+$`n \ge 1`. -/
 theorem contFrac_congr {a a' b b' : ℕ → K} (ha : ∀ ⦃n : ℕ⦄, 1 ≤ n → a n = a' n)
     (hb : ∀ ⦃n : ℕ⦄, 1 ≤ n → b n = b' n) : contFrac a b = contFrac a' b' := by
   ext
@@ -135,8 +146,10 @@ section DivisionRing
 
 variable {K : Type*} [DivisionRing K]
 
-/-- The numerator continuants `n ↦ Aₙ₋₁ = ((contFrac a b).contsAux n).a` solve the three-term
-recurrence `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` for `n ≥ 1`; their initial values are `(1, 0)`. -/
+/-- The numerator continuants $`n \mapsto A_{n-1}`, given by
+{forward_lean (ns := TauCeti)}`fun n => ((contFrac a b).contsAux n).a` solve the three-term
+recurrence $`y(n + 1) = b_n y(n) + a_n y(n - 1)` for $`n \ge 1`; their initial values are $`(1, 0)`.
+-/
 theorem contFrac_contsAux_a_recurrence (a b : ℕ → K) :
     IsRecurrenceSolution a b fun n => ((contFrac a b).contsAux n).a := by
   refine isRecurrenceSolution_iff.2 fun n hn => ?_
@@ -146,8 +159,10 @@ theorem contFrac_contsAux_a_recurrence (a b : ℕ → K) :
   have h3 : m + 1 - 1 = m := by omega
   rw [h1, h2, h3, GenContFract.contsAux_recurrence (contFrac_s_get? a b m) rfl rfl]
 
-/-- The denominator continuants `n ↦ Bₙ₋₁ = ((contFrac a b).contsAux n).b` solve the three-term
-recurrence `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` for `n ≥ 1`; their initial values are `(0, 1)`. -/
+/-- The denominator continuants $`n \mapsto B_{n-1}`, given by
+{forward_lean (ns := TauCeti)}`fun n => ((contFrac a b).contsAux n).b` solve the three-term
+recurrence $`y(n + 1) = b_n y(n) + a_n y(n - 1)` for $`n \ge 1`; their initial values are $`(0, 1)`.
+-/
 theorem contFrac_contsAux_b_recurrence (a b : ℕ → K) :
     IsRecurrenceSolution a b fun n => ((contFrac a b).contsAux n).b := by
   refine isRecurrenceSolution_iff.2 fun n hn => ?_
@@ -157,26 +172,27 @@ theorem contFrac_contsAux_b_recurrence (a b : ℕ → K) :
   have h3 : m + 1 - 1 = m := by omega
   rw [h1, h2, h3, GenContFract.contsAux_recurrence (contFrac_s_get? a b m) rfl rfl]
 
-/-- The `n`-th numerator `Aₙ` of `contFrac a b` is the numerator continuant
-`((contFrac a b).contsAux (n + 1)).a`. -/
+/-- The {lean}`n`-th numerator $`A_n` of {lean}`contFrac a b` is the numerator continuant
+{lean}`((contFrac a b).contsAux (n + 1)).a`. -/
 theorem contFrac_nums_eq (a b : ℕ → K) (n : ℕ) :
     (contFrac a b).nums n = ((contFrac a b).contsAux (n + 1)).a := by
   rw [GenContFract.num_eq_conts_a, GenContFract.nth_cont_eq_succ_nth_contAux]
 
-/-- The `n`-th denominator `Bₙ` of `contFrac a b` is the denominator continuant
-`((contFrac a b).contsAux (n + 1)).b`. -/
+/-- The {lean}`n`-th denominator $`B_n` of {lean}`contFrac a b` is the denominator continuant
+{lean}`((contFrac a b).contsAux (n + 1)).b`. -/
 theorem contFrac_dens_eq (a b : ℕ → K) (n : ℕ) :
     (contFrac a b).dens n = ((contFrac a b).contsAux (n + 1)).b := by
   rw [GenContFract.den_eq_conts_b, GenContFract.nth_cont_eq_succ_nth_contAux]
 
-/-- The `n`-th convergent of `contFrac a b` is the ratio of the continuants at `n + 1`. -/
+/-- The {lean}`n`-th convergent of {lean}`contFrac a b` is the ratio of the continuants at $`n + 1`.
+-/
 theorem contFrac_convs_eq (a b : ℕ → K) (n : ℕ) :
     (contFrac a b).convs n =
       ((contFrac a b).contsAux (n + 1)).a / ((contFrac a b).contsAux (n + 1)).b := by
   rw [GenContFract.conv_eq_num_div_den, contFrac_nums_eq, contFrac_dens_eq]
 
-/-- Every solution `f` of `f(n + 1) = bₙ f(n) + aₙ f(n - 1)` (`n ≥ 1`) is the linear combination
-`Aₙ₋₁ f(0) + Bₙ₋₁ f(1)` of the continuants of `contFrac a b`. -/
+/-- Every solution {lean}`f` of $`f(n + 1) = b_n f(n) + a_n f(n - 1)` ($`n \ge 1`) is the linear
+combination $`A_{n-1} f(0) + B_{n-1} f(1)` of the continuants of {lean}`contFrac a b`. -/
 theorem eq_contsAux_of_recurrence {a b f : ℕ → K} (hf : IsRecurrenceSolution a b f) (n : ℕ) :
     f n = ((contFrac a b).contsAux n).a * f 0 + ((contFrac a b).contsAux n).b * f 1 := by
   induction n using Nat.twoStepInduction with
@@ -190,8 +206,8 @@ theorem eq_contsAux_of_recurrence {a b f : ℕ → K} (hf : IsRecurrenceSolution
     simp only [Nat.succ_eq_add_one, mul_add, add_mul, mul_assoc]
     abel
 
-/-- If all partial denominators `bₙ` (`n ≥ 1`) vanish, every convergent of `contFrac a b` is `0`:
-at each index one of the continuants `Aₙ`, `Bₙ` vanishes. -/
+/-- If all partial denominators $`b_n` ($`n \ge 1`) vanish, every convergent of {lean}`contFrac a b`
+is $`0`: at each index one of the continuants $`A_n`, $`B_n` vanishes. -/
 theorem contFrac_convs_eq_zero_of_partDen_eq_zero {a b : ℕ → K}
     (hb : ∀ ⦃n : ℕ⦄, 1 ≤ n → b n = 0) (n : ℕ) : (contFrac a b).convs n = 0 := by
   have key (m : ℕ) : ((contFrac a b).contsAux m).a = 0 ∨ ((contFrac a b).contsAux m).b = 0 := by
@@ -213,8 +229,8 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- Determinant identity for the continuants of `contFrac a b`:
-`Aₘ₋₁ Bₘ - Bₘ₋₁ Aₘ = (-1)^m ∏_{j = 1}^m aⱼ`. -/
+/-- Determinant identity for the continuants of {lean}`contFrac a b`:
+$`A_{m-1} B_m - B_{m-1} A_m = (-1)^m \prod_{j = 1}^m a_j`. -/
 theorem contFrac_contsAux_det (a b : ℕ → K) (m : ℕ) :
     ((contFrac a b).contsAux m).a * ((contFrac a b).contsAux (m + 1)).b -
         ((contFrac a b).contsAux m).b * ((contFrac a b).contsAux (m + 1)).a =
@@ -235,9 +251,9 @@ theorem contFrac_contsAux_det (a b : ℕ → K) (m : ℕ) :
     rw [(contFrac a b).determinant, hIcc, hshift]
     simp [prod_neg]
 
-/-- **Termination.** If `a_N = 0` for some `N ≥ 1`, then for `n ≥ N - 1` the convergent of index
-`n` with `Bₙ ≠ 0` equals the one of index `N - 1`: from index `N - 1` on, the continuant pairs
-`(Aₙ, Bₙ)` are multiples of `(A_{N - 1}, B_{N - 1})`. -/
+/-- *Termination.* If $`a_N = 0` for some $`N \ge 1`, then for $`n \ge N - 1` the convergent of
+index {lean}`n` with $`B_n \ne 0` equals the one of index $`N - 1`: from index $`N - 1` on, the
+continuant pairs $`(A_n, B_n)` are multiples of $`(A_{N - 1}, B_{N - 1})`. -/
 theorem contFrac_convs_stable_of_partNum_eq_zero {a b : ℕ → K} {N : ℕ} (hN : 1 ≤ N)
     (haN : a N = 0) {n : ℕ} (hn : N - 1 ≤ n) (hBn : (contFrac a b).dens n ≠ 0) :
     (contFrac a b).convs n = (contFrac a b).convs (N - 1) := by
@@ -272,9 +288,10 @@ theorem contFrac_convs_stable_of_partNum_eq_zero {a b : ℕ → K} {N : ℕ} (hN
     exact hBn (by rw [zero_mul] at hBc; exact hBc)
   exact mul_div_mul_left _ _ hc
 
-/-- **Casoratian identity** for two solutions `f` and `u` of
-`y(n + 1) = bₙ y(n) + aₙ y(n - 1)` (`n ≥ 1`):
-`f(m) u(m + 1) - f(m + 1) u(m) = (-1)^m (∏_{j = 1}^m aⱼ) (f(0) u(1) - f(1) u(0))`. -/
+/-- *Casoratian identity* for two solutions {lean}`f` and {lean}`u` of
+$`y(n + 1) = b_n y(n) + a_n y(n - 1)` ($`n \ge 1`):
+$`f(m) u(m + 1) - f(m + 1) u(m) = (-1)^m \left(\prod_{j = 1}^m a_j\right) (f(0) u(1) - f(1) u(0))`.
+-/
 theorem casoratian_of_recurrence {a b f u : ℕ → K} (hf : IsRecurrenceSolution a b f)
     (hu : IsRecurrenceSolution a b u) (m : ℕ) :
     f m * u (m + 1) - f (m + 1) * u m =
@@ -283,17 +300,19 @@ theorem casoratian_of_recurrence {a b f u : ℕ → K} (hf : IsRecurrenceSolutio
     eq_contsAux_of_recurrence hu m, eq_contsAux_of_recurrence hu (m + 1)]
   linear_combination (f 0 * u 1 - f 1 * u 0) * contFrac_contsAux_det a b m
 
-/-- Casoratian of a recurrence solution `f` against the denominator continuants `Bₘ₋₁` of
-`contFrac a b`: `f(m) Bₘ - f(m + 1) Bₘ₋₁ = (-1)^m (∏_{j = 1}^m aⱼ) f(0)`. -/
+/-- Casoratian of a recurrence solution {lean}`f` against the denominator continuants $`B_{m-1}` of
+{lean}`contFrac a b`: $`f(m) B_m - f(m + 1) B_{m-1} = (-1)^m \left(\prod_{j = 1}^m a_j\right) f(0)`.
+-/
 theorem casoratian_contFrac_contsAux_b {a b f : ℕ → K} (hf : IsRecurrenceSolution a b f)
     (m : ℕ) :
     f m * ((contFrac a b).contsAux (m + 1)).b - f (m + 1) * ((contFrac a b).contsAux m).b =
       (-1) ^ m * (∏ j ∈ Icc 1 m, a j) * f 0 := by
   simpa using casoratian_of_recurrence hf (contFrac_contsAux_b_recurrence a b) m
 
-/-- **Reduction-of-order telescoping.** If `f` and `u` solve the recurrence and `f` vanishes
-nowhere on `[N, n]`, then `u(n) / f(n) - u(N) / f(N)` equals
-`(f(0) u(1) - f(1) u(0)) ∑_{m = N}^{n - 1} (-1)^m (∏_{j = 1}^m aⱼ) / (f(m) f(m + 1))`. -/
+/-- *Reduction-of-order telescoping.* If {lean}`f` and {lean}`u` solve the recurrence and {lean}`f`
+vanishes nowhere on $`[N, n]`, then $`u(n) / f(n) - u(N) / f(N)` equals
+$`(f(0) u(1) - f(1) u(0)) \sum_{m = N}^{n - 1} (-1)^m \left(\prod_{j = 1}^m a_j\right) / (f(m) f(m + 1))`.
+-/
 theorem IsRecurrenceSolution.div_sub_div_eq_mul_sum {a b f u : ℕ → K}
     (hf : IsRecurrenceSolution a b f) (hu : IsRecurrenceSolution a b u) {N n : ℕ} (hn : N ≤ n)
     (hfN : ∀ k, N ≤ k → k ≤ n → f k ≠ 0) :
@@ -316,9 +335,11 @@ section TopologicalField
 
 variable {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K]
 
-/-- If `f` solves `f(n + 1) = bₙ f(n) + aₙ f(n - 1)` (`n ≥ 1`) with `f(0) ≠ 0`, the denominators
-`(contFrac a b).dens n` are eventually nonzero, and `f(n + 1) / (contFrac a b).dens n → 0`, then
-`(contFrac a b).convs` tends to `-f(1) / f(0)`. -/
+/-- If {lean}`f` solves $`f(n + 1) = b_n f(n) + a_n f(n - 1)` ($`n \ge 1`) with $`f(0) \ne 0`, the
+denominators {lean}`fun n => (contFrac a b).dens n` are eventually nonzero, and
+{lean}`Tendsto (fun n => f (n + 1) / (contFrac a b).dens n) atTop (𝓝 0)`, then
+{lean}`(contFrac a b).convs` tends to $`-f(1) / f(0)`.
+-/
 theorem tendsto_convs_contFrac_of_tendsto_div_dens {a b f : ℕ → K}
     (hf : IsRecurrenceSolution a b f) (hf0 : f 0 ≠ 0)
     (hdens : ∀ᶠ n in atTop, (contFrac a b).dens n ≠ 0)
@@ -344,7 +365,8 @@ section NormedField
 
 variable {K : Type*} [NormedField K]
 
-/-- If `‖u(n) / f(n)‖ → ∞` along a filter, then eventually `u(n) ≠ 0` and `f(n) / u(n) → 0`. -/
+/-- If $`\|u(n) / f(n)\| \to \infty` along a filter, then eventually $`u(n) \ne 0` and
+$`f(n) / u(n) \to 0`. -/
 theorem eventually_ne_zero_and_tendsto_div_of_tendsto_norm_div_atTop {α : Type*}
     {l : Filter α} {f u : α → K} (h : Tendsto (fun n => ‖u n / f n‖) l atTop) :
     (∀ᶠ n in l, u n ≠ 0) ∧ Tendsto (fun n => f n / u n) l (𝓝 0) := by
@@ -352,10 +374,10 @@ theorem eventually_ne_zero_and_tendsto_div_of_tendsto_norm_div_atTop {α : Type*
   refine ⟨(h.eventually_ne_cobounded 0).mono fun n hn h0 => hn (by rw [h0, zero_div]), ?_⟩
   exact (tendsto_inv₀_cobounded.comp h).congr fun n => by simp [inv_div]
 
-/-- If `f` is eventually nonzero and the reduction-of-order partial sums
-`∑_{m = N}^{n - 1} (-1)^m (∏_{j = 1}^m aⱼ) / (f(m) f(m + 1))` diverge in norm, then
-`‖u(n) / f(n)‖ → ∞` for every solution `u` whose Casoratian `f(0) u(1) - f(1) u(0)` against `f` is
-nonzero. -/
+/-- If {lean}`f` is eventually nonzero and the reduction-of-order partial sums
+$`\sum_{m = N}^{n - 1} (-1)^m \left(\prod_{j = 1}^m a_j\right) / (f(m) f(m + 1))` diverge in norm,
+then $`\|u(n) / f(n)\| \to \infty` for every solution {lean}`u` whose Casoratian
+{lean}`f 0 * u 1 - f 1 * u 0` against {lean}`f` is nonzero. -/
 theorem IsRecurrenceSolution.tendsto_norm_div_atTop {a b f u : ℕ → K}
     (hf : IsRecurrenceSolution a b f) (hu : IsRecurrenceSolution a b u)
     (hW : f 0 * u 1 - f 1 * u 0 ≠ 0) (hne : ∀ᶠ n in atTop, f n ≠ 0) {N : ℕ}
@@ -373,9 +395,9 @@ theorem IsRecurrenceSolution.tendsto_norm_div_atTop {a b f u : ℕ → K}
     ← hf.div_sub_div_eq_mul_sum hu hn fun k hk _ => hfM k hk]
   ring
 
-/-- Over a normed field, if `f` solves `f(n + 1) = bₙ f(n) + aₙ f(n - 1)` (`n ≥ 1`) with
-`f(0) ≠ 0`, `f` is eventually nonzero, and the reduction-of-order partial sums diverge in norm,
-then `‖(contFrac a b).dens n / f(n + 1)‖ → ∞`. -/
+/-- Over a normed field, if {lean}`f` solves $`f(n + 1) = b_n f(n) + a_n f(n - 1)` ($`n \ge 1`) with
+$`f(0) \ne 0`, {lean}`f` is eventually nonzero, and the reduction-of-order partial sums diverge in
+norm, then {lean}`Tendsto (fun n => ‖(contFrac a b).dens n / f (n + 1)‖) atTop atTop`. -/
 theorem tendsto_norm_contFrac_dens_div_atTop {a b f : ℕ → K} (hf : IsRecurrenceSolution a b f)
     (hf0 : f 0 ≠ 0) (hne : ∀ᶠ n in atTop, f n ≠ 0) {N : ℕ}
     (hdiv : Tendsto (fun n =>
@@ -387,11 +409,11 @@ theorem tendsto_norm_contFrac_dens_div_atTop {a b f : ℕ → K} (hf : IsRecurre
   exact (h.comp (tendsto_add_atTop_nat 1)).congr fun n => by
     rw [Function.comp_apply, contFrac_dens_eq]
 
-/-- **Reduction-of-order convergence of `contFrac a b`**: if `f` solves
-`f(n + 1) = bₙ f(n) + aₙ f(n - 1)` (`n ≥ 1`) with `f(0) ≠ 0`, `f` is eventually nonzero, and the
-partial sums `∑_{m = N}^{n - 1} (-1)^m (a₁ ⋯ aₘ) / (f(m) f(m + 1))` diverge in norm, then the
-denominators `(contFrac a b).dens n` are eventually nonzero and `(contFrac a b).convs` tends to
-`-f(1) / f(0)`. -/
+/-- *Reduction-of-order convergence of {lean}`contFrac a b`*: if {lean}`f` solves
+$`f(n + 1) = b_n f(n) + a_n f(n - 1)` ($`n \ge 1`) with $`f(0) \ne 0`, {lean}`f` is eventually
+nonzero, and the partial sums $`\sum_{m = N}^{n - 1} (-1)^m (a_1 \cdots a_m) / (f(m) f(m + 1))`
+diverge in norm, then the denominators {lean}`fun n => (contFrac a b).dens n` are eventually nonzero
+and {lean}`(contFrac a b).convs` tends to $`-f(1) / f(0)`. -/
 theorem tendsto_convs_contFrac_of_tendsto_norm_sum {a b f : ℕ → K}
     (hf : IsRecurrenceSolution a b f) (hf0 : f 0 ≠ 0) (hne : ∀ᶠ n in atTop, f n ≠ 0) {N : ℕ}
     (hdiv : Tendsto (fun n =>

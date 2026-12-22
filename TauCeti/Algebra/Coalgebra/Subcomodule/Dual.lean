@@ -15,44 +15,51 @@ import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Submodule
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.HopfAlgebra.Star
 import TauCeti.LinearAlgebra.Dual.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomodules of the dual comodule
 
-Let `M` be a finite-dimensional right comodule over a Hopf algebra `H` over a field `k`, and let
-`M*` carry the dual comodule structure `TauCeti.Comodule.dual`. Annihilators exchange the
-subcomodules of `M` and of `M*`: the annihilator `N^⊥ ≤ M*` of a subcomodule `N ≤ M` is always a
-subcomodule, and whenever the antipode `S` of `H` is injective (for instance when `H` is
-commutative or is a Hopf star algebra), the common kernel `W° ≤ M` of a subcomodule `W ≤ M*` is
-also a subcomodule. These constructions are mutually inverse, giving an order-reversing bijection
-between the two lattices of subcomodules (`TauCeti.Subcomodule.dualAnnihilatorOrderIso`). Thus,
-for example, `M*` is simple precisely when `M` is simple, and a simple subcomodule of `M`
-contained in every nonzero subcomodule corresponds to a maximal proper subcomodule of `M*`
-containing every proper subcomodule.
+Let $`M` be a finite-dimensional right comodule over a Hopf algebra $`H` over a field $`k`, and let
+$`M^*` carry the dual comodule structure {name}`TauCeti.Comodule.dual`. Annihilators exchange the
+subcomodules of $`M` and of $`M^*`: the annihilator $`N^{\perp} \le M^*` of a subcomodule $`N \le M`
+is always a subcomodule, and whenever the antipode $`S` of $`H` is injective (for instance when $`H`
+is commutative or is a Hopf star algebra), the common kernel $`W^{\circ} \le M` of a subcomodule
+$`W \le M^*` is also a subcomodule. These constructions are mutually inverse, giving an
+order-reversing bijection between the two lattices of subcomodules
+({forward}`TauCeti.Subcomodule.dualAnnihilatorOrderIso`). Thus, for example, $`M^*` is simple
+precisely when $`M` is simple, and a simple subcomodule of $`M` contained in every nonzero
+subcomodule corresponds to a maximal proper subcomodule of $`M^*` containing every proper
+subcomodule.
 
-Both directions compare matrix coefficients of `M` and `M*` through the equation
-`c(ev_m, φ) = S(c(φ, m))` (`TauCeti.Comodule.matrixCoefficient_dual_eval`). Cancelling `S` on the
-common kernel uses only injectivity of the antipode.
+Both directions compare matrix coefficients of $`M` and $`M^*` through the equation
+$`c(ev_m, \varphi) = S(c(\varphi, m))` ({name}`TauCeti.Comodule.matrixCoefficient_dual_eval`).
+Cancelling $`S` on the common kernel uses only injectivity of the antipode.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.dualAnnihilator`: the annihilator of a subcomodule, as a subcomodule of
-  the dual.
-* `TauCeti.Subcomodule.dualCoannihilator`: the common kernel of a subcomodule of the dual, when
-  the antipode is injective.
-* `TauCeti.Subcomodule.dualCoannihilator_dualAnnihilator` and
-  `TauCeti.Subcomodule.dualAnnihilator_dualCoannihilator`: the two constructions are inverse.
-* `TauCeti.Subcomodule.dualAnnihilatorOrderIso`: the order-reversing bijection between
-  subcomodules of `M` and of its dual.
-* `TauCeti.Subcomodule.dualAnnihilator_surjective`, `TauCeti.Subcomodule.isSimpleOrder_dual_iff`,
-  and `TauCeti.Subcomodule.isSimpleOrder_dual_iff_of_starCoalgebra`: surjectivity of
-  `dualAnnihilator` and transport of simplicity between `M` and `M*`.
-* `TauCeti.Subcomodule.isSimpleOrder_contravariantDual_iff`: the contravariant dual of `M` with
-  respect to an injective coalgebra endomorphism is simple precisely when `M` is simple.
+* {forward}`TauCeti.Subcomodule.dualAnnihilator`: the annihilator of a subcomodule, as a subcomodule
+  of the dual.
+* {forward}`TauCeti.Subcomodule.dualCoannihilator`: the common kernel of a subcomodule of the dual,
+  when the antipode is injective.
+* {forward}`TauCeti.Subcomodule.dualCoannihilator_dualAnnihilator` and
+  {forward}`TauCeti.Subcomodule.dualAnnihilator_dualCoannihilator`: the two constructions are
+  inverse.
+* {forward}`TauCeti.Subcomodule.dualAnnihilatorOrderIso`: the order-reversing bijection between
+  subcomodules of $`M` and of its dual.
+* {forward}`TauCeti.Subcomodule.dualAnnihilator_surjective`,
+  {forward}`TauCeti.Subcomodule.isSimpleOrder_dual_iff`, and
+  {forward}`TauCeti.Subcomodule.isSimpleOrder_dual_iff_of_starCoalgebra`: surjectivity of
+  {forward (full := TauCeti.Subcomodule.dualAnnihilator)}`dualAnnihilator` and transport of
+  simplicity between $`M` and $`M^*`.
+* {forward}`TauCeti.Subcomodule.isSimpleOrder_contravariantDual_iff`: the contravariant dual of $`M`
+  with respect to an injective coalgebra endomorphism is simple precisely when $`M` is simple.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -72,8 +79,8 @@ section Ring
 
 variable [Ring H] [HopfAlgebra k H] [Comodule k H M]
 
-/-- **The annihilator of a subcomodule.** The functionals vanishing on a subcomodule `N ≤ M`
-form a subcomodule `N^⊥` of the dual comodule. -/
+/-- *The annihilator of a subcomodule.* The functionals vanishing on a subcomodule $`N \le M`
+form a subcomodule $`N^{\perp}` of the dual comodule. -/
 noncomputable def dualAnnihilator (N : Subcomodule k H M) :
     Subcomodule k H (Module.Dual k M) :=
   ofSubmodule N.toSubmodule.dualAnnihilator fun φ hφ ↦ by
@@ -123,8 +130,9 @@ theorem dualAnnihilator_eq_top_iff {N : Subcomodule k H M} : N.dualAnnihilator =
 theorem dualAnnihilator_eq_bot_iff {N : Subcomodule k H M} : N.dualAnnihilator = ⊥ ↔ N = ⊤ := by
   rw [← dualAnnihilator_top, dualAnnihilator_injective.eq_iff]
 
-/-- **The common kernel of a subcomodule of the dual.** When the antipode is injective, the
-vectors killed by every functional of a subcomodule `W ≤ M*` form a subcomodule `W°` of `M`. -/
+/-- *The common kernel of a subcomodule of the dual.* When the antipode is injective, the vectors
+killed by every functional of a subcomodule $`W \le M^*` form a subcomodule $`W^{\circ}` of
+{lean}`M`. -/
 noncomputable def dualCoannihilator (W : Subcomodule k H (Module.Dual k M))
     (hS : Function.Injective (HopfAlgebra.antipode k : H → H)) :
     Subcomodule k H M :=
@@ -180,9 +188,9 @@ theorem dualCoannihilator_le_dualCoannihilator_iff {W X : Subcomodule k H (Modul
     dualCoannihilator_dualAnnihilator]
 
 variable (k H M) in
-/-- **Subcomodules of the dual.** Over a field, when the antipode is injective, taking
+/-- *Subcomodules of the dual.* Over a field, when the antipode is injective, taking
 annihilators is an order-reversing bijection between the subcomodules of a finite-dimensional
-comodule `M` and the subcomodules of its dual `M*`, with inverse the common kernel. -/
+comodule {lean}`M` and the subcomodules of its dual $`M^*`, with inverse the common kernel. -/
 noncomputable def dualAnnihilatorOrderIso
     (hS : Function.Injective (HopfAlgebra.antipode k : H → H)) :
     Subcomodule k H M ≃o (Subcomodule k H (Module.Dual k M))ᵒᵈ where
@@ -222,8 +230,8 @@ theorem dualCoannihilator_eq_top_iff {W : Subcomodule k H (Module.Dual k M)}
     W.dualCoannihilator hS = ⊤ ↔ W = ⊥ := by
   rw [← dualAnnihilator_eq_bot_iff, dualCoannihilator_dualAnnihilator]
 
-/-- When the antipode is injective, every subcomodule of the dual `M*` is the annihilator of its
-common kernel in `M`. -/
+/-- When the antipode is injective, every subcomodule of the dual $`M^*` is the annihilator of its
+common kernel in {lean}`M`. -/
 theorem dualAnnihilator_surjective
     (hS : Function.Injective (HopfAlgebra.antipode k : H → H)) :
     Function.Surjective (dualAnnihilator (k := k) (H := H) (M := M)) := fun W ↦
@@ -245,11 +253,12 @@ theorem isSimpleOrder_dual_iff_of_starCoalgebra [StarRing k] [StarRing H]
   isSimpleOrder_dual_iff TauCeti.HopfAlgebra.antipode_bijective.injective
 
 /-- Over a field, when the antipode is injective, the contravariant dual of a finite-dimensional
-comodule `M` with respect to an injective coalgebra endomorphism `θ` is simple if and only if `M`
-is simple.
+comodule {lean}`M` with respect to an injective coalgebra endomorphism {lean}`θ` is simple if and
+only if {lean}`M` is simple.
 
 For a coalgebra endomorphism that is not injective the statement fails: corestricting along
-`a ↦ ε(a) 1` gives the trivial coaction, for which every subspace is a subcomodule. -/
+$`a \mapsto \varepsilon(a) 1` gives the trivial coaction, for which every subspace is a subcomodule.
+-/
 theorem isSimpleOrder_contravariantDual_iff
     (hS : Function.Injective (HopfAlgebra.antipode k : H → H)) {θ : H →ₗc[k] H}
     (hθ : Function.Injective θ) :

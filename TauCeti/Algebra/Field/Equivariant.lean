@@ -9,13 +9,15 @@ public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Algebra.Ring.Hom.Defs
 
+set_option doc.verso true
+
 /-!
 # Equivariant additive maps from division rings to fields
 
-Let `a` and `b` be families of units in a division ring and a field, indexed by the same type.
-If `a` is surjective, a nonzero additive map intertwining the corresponding scalar
+Let $`a` and $`b` be families of units in a division ring and a field, indexed by the same type.
+If $`a` is surjective, a nonzero additive map intertwining the corresponding scalar
 multiplications is a scalar multiple of a unique field homomorphism. The scalar is its value
-at one, and the field homomorphism carries `a` to `b`.
+at one, and the field homomorphism carries $`a` to $`b`.
 
 This is the scalar-rigidity argument for maps between root subgroups normalized by a split
 torus: the pinning equation gives equivariance, and a nontrivial root character over an
@@ -24,7 +26,7 @@ is assumed.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
 -/
 
 public section

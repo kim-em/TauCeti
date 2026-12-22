@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Free
 
+set_option doc.verso true
+
 /-!
 # Leaves and depth of free magmas
 
@@ -16,8 +18,8 @@ longest path from a leaf to the root, and is strictly smaller than the number of
 Both projections commute with relabelling. They support reasoning about evaluation trees
 without choosing an operation on the leaf values.
 
-The leaf and depth constructions are adapted from `lean-NASC`
-(https://github.com/bjbraams/lean-NASC), `NASC/FloatingPoint/RoundingError.lean`.
+The leaf and depth constructions are adapted from lean-NASC
+(https://github.com/bjbraams/lean-NASC), in its file NASC/FloatingPoint/RoundingError.lean.
 -/
 
 public section

@@ -9,45 +9,57 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.RingTheory.Coalgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comultiplication and counit of a finite product of coalgebras
 
-Mathlib's coalgebra structure on a finite product `Π i, A i` is defined on the elements
-`Pi.single i a`. This file records its comultiplication and counit on an arbitrary element, as
-sums over the index type: `Δ f = ∑ i, (single i ⊗ single i) (Δ (f i))` and
-`ε f = ∑ i, ε (f i)`. It also computes the comultiplication of a component, the iterated
-comultiplication, and the counit contractions `ε(a₁) a₂` and `a₁ ε(a₂)` componentwise. When
-every `A i` is moreover an algebra, it computes componentwise the products in
-`(Π i, A i)^{⊗ 3}` and the expressions `F(f₁) G(f₂)` for componentwise linear maps `F` and `G`.
+Mathlib's coalgebra structure on a finite product $`\Pi i, A i` is defined on the elements
+{name}`Pi.single` $`i` $`a`. This file records its comultiplication and counit on an arbitrary
+element, as sums over the index type:
+$`\Delta(f) = \sum_i (\operatorname{single}(i) \otimes \operatorname{single}(i))(\Delta(f(i)))` and
+$`\varepsilon(f) = \sum_i \varepsilon(f(i))`. It also computes the comultiplication of a component,
+the iterated comultiplication, and the counit contractions $`\varepsilon(a_1) a_2` and
+$`a_1 \varepsilon(a_2)` componentwise. When every $`A(i)` is moreover an algebra, it computes
+componentwise the products in $`(\Pi i, A i)^{\otimes 3}` and the expressions $`F(f_1) G(f_2)` for
+componentwise linear maps $`F` and $`G`.
 
-For the algebra `n → R` of functions on a finite type, with indicator functions `eᵢ`, this gives
-`Δ f = ∑ i, eᵢ ⊗ f i eᵢ`. Multiplication after comultiplication is then the identity, and
-`Δ(1) = ∑ i, eᵢ ⊗ eᵢ` differs from `1 ⊗ 1` as soon as `n` has two elements and `R` is
-nontrivial.
+For the algebra $`n \to R` of functions on a finite type, with indicator functions $`e_i`, this
+gives $`\Delta(f) = \sum_i e_i \otimes f(i) e_i`. Multiplication after comultiplication is then the
+identity, and $`\Delta(1) = \sum_i e_i \otimes e_i` differs from $`1 \otimes 1` as soon as $`n` has
+two elements and $`R` is nontrivial.
 
 ## Main results
 
-* `Pi.comul_eq_sum`, `Pi.counit_eq_sum`: the comultiplication and counit of `Π i, A i`.
-* `Pi.comul_apply_eq_map_proj`: `Δ (f j) = (proj j ⊗ proj j) (Δ f)`.
-* `Pi.lTensor_comul_comul_eq_sum`: the iterated comultiplication of `Π i, A i`, componentwise.
-* `Pi.lift_lsmul_counit_map_single`, `Pi.rid_lTensor_counit_map_single`: the counit
-  contractions `ε(a₁) a₂` and `a₁ ε(a₂)` commute with `Pi.single`.
-* `Pi.assoc_comul_tmul_one_mul`, `Pi.one_tmul_comul_mul_assoc`: the triple products
-  `(Δ(f) ⊗ 1)(1 ⊗ Δ(g))` and `(1 ⊗ Δ(g))(Δ(f) ⊗ 1)`, componentwise.
-* `Pi.counit_comp_mulLeft_comp_single`, `Pi.counit_comp_mulRight_comp_single`: the functionals
-  `x ↦ ε(a x)` and `x ↦ ε(x c)` on the `i`-th component.
-* `Pi.mul'_map_comul_apply`, `Pi.mul'_lTensor_piMap_comul_apply`,
-  `Pi.mul'_rTensor_piMap_comul_apply`: the components of `F(f₁) G(f₂)` for componentwise
-  linear maps `F` and `G`.
-* `Pi.comul_eq_sum_single`: `Δ f = ∑ i, eᵢ ⊗ f i eᵢ` on `n → R`.
-* `Pi.mul'_comp_comul`: multiplication after comultiplication is the identity on `n → R`.
-* `Pi.comul_one_ne_one`: `Δ(1) ≠ 1 ⊗ 1` on `n → R` when `n` has two distinct elements and `R` is
-  nontrivial.
+* {forward}`Pi.comul_eq_sum`, {forward}`Pi.counit_eq_sum`: the comultiplication and counit of
+  $`\Pi i, A i`.
+* {forward}`Pi.comul_apply_eq_map_proj`:
+  $`\Delta(f(j)) = (\operatorname{proj}(j) \otimes \operatorname{proj}(j))(\Delta(f))`.
+* {forward}`Pi.lTensor_comul_comul_eq_sum`: the iterated comultiplication of $`\Pi i, A i`,
+  componentwise.
+* {forward}`Pi.lift_lsmul_counit_map_single`, {forward}`Pi.rid_lTensor_counit_map_single`: the
+  counit contractions $`\varepsilon(a_1) a_2` and $`a_1 \varepsilon(a_2)` commute with
+  {name}`Pi.single`.
+* {forward}`Pi.assoc_comul_tmul_one_mul`, {forward}`Pi.one_tmul_comul_mul_assoc`: the triple
+  products $`(\Delta(f) \otimes 1)(1 \otimes \Delta(g))` and
+  $`(1 \otimes \Delta(g))(\Delta(f) \otimes 1)`, componentwise.
+* {forward}`Pi.counit_comp_mulLeft_comp_single`, {forward}`Pi.counit_comp_mulRight_comp_single`: the
+  functionals $`x \mapsto \varepsilon(a x)` and $`x \mapsto \varepsilon(x c)` on the $`i`-th
+  component.
+* {forward}`Pi.mul'_map_comul_apply`, {forward}`Pi.mul'_lTensor_piMap_comul_apply`,
+  {forward}`Pi.mul'_rTensor_piMap_comul_apply`: the components of $`F(f_1) G(f_2)` for componentwise
+  linear maps $`F` and $`G`.
+* {forward}`Pi.comul_eq_sum_single`: $`\Delta(f) = \sum_i e_i \otimes f(i) e_i` on $`n \to R`.
+* {forward}`Pi.mul'_comp_comul`: multiplication after comultiplication is the identity on
+  $`n \to R`.
+* {forward}`Pi.comul_one_ne_one`: $`\Delta(1) \ne 1 \otimes 1` on $`n \to R` when $`n` has two
+  distinct elements and $`R` is nontrivial.
 
 ## Implementation notes
 
-Instance search does not find the distributivity laws of the triple tensor power of `Π i, A i`,
+Instance search does not find the distributivity laws of the triple tensor power of $`\Pi i, A i`,
 so the proofs computing products there first record its semiring structure as a local instance.
 -/
 
@@ -65,26 +77,29 @@ variable {A : n → Type*} [Π i, AddCommMonoid (A i)] [Π i, Module R (A i)]
   [Π i, CoalgebraStruct R (A i)]
 
 /-- The comultiplication of a finite product of coalgebras is
-`Δ f = ∑ i, (single i ⊗ single i) (Δ (f i))`. -/
+$`\Delta(f) = \sum_i (\operatorname{single}(i) \otimes \operatorname{single}(i))(\Delta(f(i)))`. -/
 theorem comul_eq_sum (f : Π i, A i) :
     comul (R := R) f =
       ∑ i, map (LinearMap.single R A i) (LinearMap.single R A i) (comul (f i)) := by
   conv_lhs => rw [← Finset.univ_sum_single f]
   simp [map_sum]
 
-/-- The counit of a finite product of coalgebras is `ε f = ∑ i, ε (f i)`. -/
+/-- The counit of a finite product of coalgebras is $`\varepsilon(f) = \sum_i \varepsilon(f(i))`. -/
 theorem counit_eq_sum (f : Π i, A i) : counit (R := R) f = ∑ i, counit (R := R) (f i) := by
   conv_lhs => rw [← Finset.univ_sum_single f]
   simp [map_sum]
 
-/-- The comultiplication of the `j`-th component of an element of a finite product of coalgebras is
-the `j`-th component of its comultiplication: `Δ (f j) = (proj j ⊗ proj j) (Δ f)`. -/
+/-- The comultiplication of the {lean}`j`-th component of an element of a finite product of
+coalgebras is the {lean}`j`-th component of its comultiplication:
+$`\Delta(f(j)) = (\operatorname{proj}(j) \otimes \operatorname{proj}(j))(\Delta(f))`. -/
 theorem comul_apply_eq_map_proj (f : Π i, A i) (j : n) :
     comul (R := R) (f j) = map (LinearMap.proj j) (LinearMap.proj j) (comul f) :=
   congr($(comul_comp_proj (R := R) (A := A) j) f)
 
-/-- The iterated comultiplication `(id ⊗ Δ) ∘ Δ` of a finite product of coalgebras is computed
-componentwise: `(id ⊗ Δ) (Δ f) = ∑ i, (single i ⊗ single i ⊗ single i) ((id ⊗ Δ) (Δ (f i)))`. -/
+/-- The iterated comultiplication $`(id \otimes \Delta) \circ \Delta` of a finite product of
+coalgebras is computed componentwise:
+$`(\operatorname{id} \otimes \Delta)(\Delta(f)) = \sum_i (\operatorname{single}(i) \otimes \operatorname{single}(i) \otimes \operatorname{single}(i))((\operatorname{id} \otimes \Delta)(\Delta(f(i))))`.
+-/
 theorem lTensor_comul_comul_eq_sum (f : Π i, A i) :
     comul.lTensor _ (comul (R := R) f) =
       ∑ i, map (LinearMap.single R A i) (map (LinearMap.single R A i) (LinearMap.single R A i))
@@ -95,8 +110,8 @@ theorem lTensor_comul_comul_eq_sum (f : Π i, A i) :
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
-/-- The contraction `a₁ ⊗ a₂ ↦ ε(a₁) a₂` of a finite product of coalgebras commutes with placing
-`A i ⊗ A i` in the `i`-th components. -/
+/-- The contraction $`a_1 \otimes a_2 \mapsto \varepsilon(a_1) a_2` of a finite product of
+coalgebras commutes with placing $`A i \otimes A i` in the {lean}`i`-th components. -/
 theorem lift_lsmul_counit_map_single (i : n) (w : A i ⊗[R] A i) :
     TensorProduct.lift (LinearMap.lsmul R (Π i, A i) ∘ₗ counit)
         (map (LinearMap.single R A i) (LinearMap.single R A i) w) =
@@ -105,8 +120,8 @@ theorem lift_lsmul_counit_map_single (i : n) (w : A i ⊗[R] A i) :
   | add x y hx hy => simp only [map_add, hx, hy, Pi.single_add]
   | tmul a b => simp [Pi.single_smul]
 
-/-- The contraction `a₁ ⊗ a₂ ↦ a₁ ε(a₂)` of a finite product of coalgebras commutes with placing
-`A i ⊗ A i` in the `i`-th components. -/
+/-- The contraction $`a_1 \otimes a_2 \mapsto a_1 \varepsilon(a_2)` of a finite product of
+coalgebras commutes with placing $`A i \otimes A i` in the {lean}`i`-th components. -/
 theorem rid_lTensor_counit_map_single (i : n) (w : A i ⊗[R] A i) :
     TensorProduct.rid R (Π i, A i) (counit.lTensor _
         (map (LinearMap.single R A i) (LinearMap.single R A i) w)) =
@@ -122,8 +137,8 @@ section Algebra
 variable {A : n → Type*} [Π i, Semiring (A i)] [Π i, Algebra R (A i)]
   [Π i, CoalgebraStruct R (A i)]
 
-/-- `(Δ(f) ⊗ 1)(1 ⊗ Δ(g))` in a finite product of algebras with coalgebra structures, computed
-componentwise. -/
+/-- $`(\Delta(f) \otimes 1)(1 \otimes \Delta(g))` in a finite product of algebras with coalgebra
+structures, computed componentwise. -/
 theorem assoc_comul_tmul_one_mul (f g : Π i, A i) :
     TensorProduct.assoc R _ _ _ (comul (R := R) f ⊗ₜ (1 : Π i, A i)) * (1 ⊗ₜ comul g) =
       ∑ j, map (LinearMap.single R A j) (map (LinearMap.single R A j) (LinearMap.single R A j))
@@ -136,8 +151,8 @@ theorem assoc_comul_tmul_one_mul (f g : Π i, A i) :
   simp only [map_sum, sum_tmul, Finset.sum_mul,
     Algebra.TensorProduct.assoc_map_single_tmul_one_mul]
 
-/-- `(1 ⊗ Δ(g))(Δ(f) ⊗ 1)` in a finite product of algebras with coalgebra structures, computed
-componentwise. -/
+/-- $`(1 \otimes \Delta(g))(\Delta(f) \otimes 1)` in a finite product of algebras with coalgebra
+structures, computed componentwise. -/
 theorem one_tmul_comul_mul_assoc (f g : Π i, A i) :
     (1 ⊗ₜ comul g) * TensorProduct.assoc R _ _ _ (comul (R := R) f ⊗ₜ (1 : Π i, A i)) =
       ∑ j, map (LinearMap.single R A j) (map (LinearMap.single R A j) (LinearMap.single R A j))
@@ -150,23 +165,23 @@ theorem one_tmul_comul_mul_assoc (f g : Π i, A i) :
   simp only [map_sum, sum_tmul, Finset.mul_sum,
     Algebra.TensorProduct.one_tmul_map_single_mul_assoc]
 
-/-- The functional `x ↦ ε(a x)` of a finite product, restricted to the `i`-th component, only
-sees `a i`. -/
+/-- The functional $`x \mapsto \varepsilon(a x)` of a finite product, restricted to the {lean}`i`-th
+component, only sees {lean}`a i`. -/
 theorem counit_comp_mulLeft_comp_single (a : Π i, A i) (i : n) :
     (counit ∘ₗ LinearMap.mulLeft R a) ∘ₗ LinearMap.single R A i =
       counit ∘ₗ LinearMap.mulLeft R (a i) :=
   LinearMap.ext fun x ↦ by simp [← Pi.single_mul_right]
 
-/-- The functional `x ↦ ε(x c)` of a finite product, restricted to the `i`-th component, only
-sees `c i`. -/
+/-- The functional $`x \mapsto \varepsilon(x c)` of a finite product, restricted to the {lean}`i`-th
+component, only sees {lean}`c i`. -/
 theorem counit_comp_mulRight_comp_single (c : Π i, A i) (i : n) :
     (counit ∘ₗ LinearMap.mulRight R c) ∘ₗ LinearMap.single R A i =
       counit ∘ₗ LinearMap.mulRight R (c i) :=
   LinearMap.ext fun x ↦ by simp [← Pi.single_mul_left]
 
-/-- The `j`-th component of `F(f₁) G(f₂)` in a finite product, for linear maps `F` and `G` whose
-`j`-th components only depend on the `j`-th component through `F'` and `G'`, is
-`F'((f j)₁) G'((f j)₂)`. -/
+/-- The {lean}`j`-th component of $`F(f_1) G(f_2)` in a finite product, for linear maps {lean}`F`
+and {lean}`G` whose {lean}`j`-th components only depend on the {lean}`j`-th component through
+{lean}`F'` and {lean}`G'`, is $`F'((f j)_1) G'((f j)_2)`. -/
 theorem mul'_map_comul_apply {F G : (Π i, A i) →ₗ[R] (Π i, A i)} {j : n}
     {F' G' : A j →ₗ[R] A j} (hF : ∀ f, F f j = F' (f j)) (hG : ∀ f, G f j = G' (f j))
     (f : Π i, A i) :
@@ -177,16 +192,16 @@ theorem mul'_map_comul_apply {F G : (Π i, A i) →ₗ[R] (Π i, A i)} {j : n}
   | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
   | tmul a b => simp [hF, hG]
 
-/-- The `j`-th component of `f₁ S(f₂)` in a finite product, for the componentwise linear map
-`LinearMap.piMap S`, is `(f j)₁ S_j((f j)₂)`. -/
+/-- The {lean}`j`-th component of $`f_1 S(f_2)` in a finite product, for the componentwise linear
+map {lean}`LinearMap.piMap S`, is $`(f j)_1 S_j((f j)_2)`. -/
 theorem mul'_lTensor_piMap_comul_apply (S : Π i, A i →ₗ[R] A i) (f : Π i, A i) (j : n) :
     LinearMap.mul' R (Π i, A i) ((LinearMap.piMap S).lTensor _ (comul f)) j =
       LinearMap.mul' R (A j) ((S j).lTensor _ (comul (f j))) := by
   rw [LinearMap.lTensor_def, LinearMap.lTensor_def]
   exact mul'_map_comul_apply (by simp) (by simp) f
 
-/-- The `j`-th component of `S(f₁) f₂` in a finite product, for the componentwise linear map
-`LinearMap.piMap S`, is `S_j((f j)₁) (f j)₂`. -/
+/-- The {lean}`j`-th component of $`S(f_1) f_2` in a finite product, for the componentwise linear
+map {lean}`LinearMap.piMap S`, is $`S_j((f j)_1) (f j)_2`. -/
 theorem mul'_rTensor_piMap_comul_apply (S : Π i, A i →ₗ[R] A i) (f : Π i, A i) (j : n) :
     LinearMap.mul' R (Π i, A i) ((LinearMap.piMap S).rTensor _ (comul f)) j =
       LinearMap.mul' R (A j) ((S j).rTensor _ (comul (f j))) := by
@@ -195,19 +210,19 @@ theorem mul'_rTensor_piMap_comul_apply (S : Π i, A i →ₗ[R] A i) (f : Π i, 
 
 end Algebra
 
-/-- The comultiplication of the functions `n → R` on a finite type is `Δ f = ∑ i, eᵢ ⊗ f i eᵢ`,
-where `eᵢ` is the indicator function of `i`. -/
+/-- The comultiplication of the functions $`n \to R` on a finite type is
+$`\Delta(f) = \sum_i e_i \otimes f(i) e_i`, where $`e_i` is the indicator function of $`i`. -/
 theorem comul_eq_sum_single (f : n → R) :
     comul (R := R) f = ∑ i, Pi.single i 1 ⊗ₜ Pi.single i (f i) := by
   simp [comul_eq_sum]
 
-/-- On the functions `n → R` on a finite type, multiplication after comultiplication is the
+/-- On the functions $`n \to R` on a finite type, multiplication after comultiplication is the
 identity. -/
 theorem mul'_comp_comul : LinearMap.mul' R (n → R) ∘ₗ comul = LinearMap.id :=
   LinearMap.ext fun f ↦ by simp [comul_eq_sum_single, ← Pi.single_mul, Finset.univ_sum_single]
 
-/-- The comultiplication of the functions `n → R` on a finite type with two distinct elements,
-over a nontrivial `R`, is not unital. -/
+/-- The comultiplication of the functions $`n \to R` on a finite type with two distinct elements,
+over a nontrivial {lean}`R`, is not unital. -/
 theorem comul_one_ne_one [Nontrivial R] {i j : n} (hij : i ≠ j) :
     comul (R := R) (1 : n → R) ≠ 1 := by
   intro h

@@ -8,85 +8,89 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex of reduced transformations between A-infinity morphisms
 
-Let `f g : A ⟶ B` be morphisms of `A∞` algebras, with bar maps `F` and `G` between the reduced bar
-constructions `Tᶜ(sA)` and `Tᶜ(sB)`.  Following Lyubashenko, a *transformation* of degree `p` from
-`f` to `g` is an `(F, G)`-coderivation of degree `p` between the coaugmented bar constructions,
-whose Taylor components `rₙ : A^{⊗ n} ⟶ B` have degree `p - n + 1` and include a nullary
-component `r₀`, an element of `B` of degree `p + 1`.  This file treats only the *reduced*
-transformations, those with `r₀ = 0`.  They are exactly the `(F, G)`-coderivations between the
-reduced bar constructions: linear maps `D : Tᶜ(sA) ⟶ Tᶜ(sB)` raising the suspended total degree by
-`p` and satisfying
+Let $`f g : A \longrightarrow B` be morphisms of `A∞` algebras, with bar maps $`F` and $`G` between
+the reduced bar constructions `Tᶜ(sA)` and `Tᶜ(sB)`. Following Lyubashenko, a _transformation_ of
+degree $`p` from $`f` to $`g` is an $`(F, G)`-coderivation of degree $`p` between the coaugmented
+bar constructions, whose Taylor components $`r_n : A^{\otimes n} \longrightarrow B` have degree
+$`p - n + 1` and include a nullary component $`r_0`, an element of $`B` of degree $`p + 1`. This
+file treats only the _reduced_ transformations, those with $`r_0 = 0`. They are exactly the
+$`(F, G)`-coderivations between the reduced bar constructions: linear maps `D : Tᶜ(sA) ⟶ Tᶜ(sB)`
+raising the suspended total degree by $`p` and satisfying
 
-`Δ ∘ D = (D ⊗ G) ∘ Δ + (F ⊗ D) ∘ (τ ⊗ 1) ∘ Δ`,
+$`\Delta \circ D = (D \otimes G) \circ \Delta + (F \otimes D) \circ (\tau \otimes 1) \circ \Delta`,
 
-with `τ` the letterwise Koszul twist of parameter `p` of `Tᶜ(sA)`.  Such a map is determined by its
-suspended Taylor components `π ∘ D`, the components `Dₙ` for `n ≥ 1`.  The differential of a
-reduced transformation is its graded commutator with the bar differentials,
+with $`\tau` the letterwise Koszul twist of parameter $`p` of `Tᶜ(sA)`. Such a map is determined by
+its suspended Taylor components $`\pi \circ D`, the components $`D_n` for $`n \ge 1`. The
+differential of a reduced transformation is its graded commutator with the bar differentials,
 
 `δD = b_B ∘ D - (-1)^p D ∘ b_A`,
 
-which is again a reduced transformation, of degree `p + 1`, because `F` and `G` intertwine the bar
-differentials; `δ² = 0` because `b_A² = 0` and `b_B² = 0`.  These reduced transformations and their
-differential form the cochain complex of `R`-modules
-`AInfinityHom.reducedTransformationComplex f g`.  Since the `A∞` structures are uncurved and the
-morphisms have no nullary components, the nullary component of the differential of a
-transformation only involves `r₀`, so the reduced transformations form a subcomplex of the
-one-object case of Lyubashenko's complex of `A∞` transformations between `A∞` functors.  The full
-complex, with nullary components, and the composition of transformations, which makes the `A∞`
-category of `A∞` functors, are not constructed here.  The sign of the differential is that of the
-morphism complexes of right `A∞` modules, `TauCeti.AInfinityRightModule.homDifferential`.
+which is again a reduced transformation, of degree $`p + 1`, because $`F` and $`G` intertwine the
+bar differentials; $`\delta^2 = 0` because $`b_A^2 = 0` and $`b_B^2 = 0`. These reduced
+transformations and their differential form the cochain complex of $`R`-modules
+`AInfinityHom.reducedTransformationComplex f g`. Since the `A∞` structures are uncurved and the
+morphisms have no nullary components, the nullary component of the differential of a transformation
+only involves $`r_0`, so the reduced transformations form a subcomplex of the one-object case of
+Lyubashenko's complex of `A∞` transformations between `A∞` functors. The full complex, with nullary
+components, and the composition of transformations, which makes the `A∞` category of `A∞` functors,
+are not constructed here. The sign of the differential is that of the morphism complexes of right
+`A∞` modules, `TauCeti.AInfinityRightModule.homDifferential`.
 
-The existing notions sit inside this complex.  The difference `F - G` of the bar maps is a closed
-reduced transformation of degree zero, and a homotopy from `f` to `g` in the sense of Keller,
-which has no nullary component, is exactly a reduced transformation of degree `-1` whose
-differential is `F - G`; so `f` and `g` are homotopic exactly when `F - G` is a coboundary in this
-complex.  Composing with an `A∞` morphism on either side maps reduced transformations to reduced
+The existing notions sit inside this complex. The difference $`F - G` of the bar maps is a closed
+reduced transformation of degree zero, and a homotopy from $`f` to $`g` in the sense of Keller,
+which has no nullary component, is exactly a reduced transformation of degree $`-1` whose
+differential is $`F - G`; so $`f` and $`g` are homotopic exactly when $`F - G` is a coboundary in
+this complex. Composing with an `A∞` morphism on either side maps reduced transformations to reduced
 transformations and commutes with the differential, extending the composition of homotopies with
 morphisms.
 
 ## Main definitions
 
-* `TauCeti.AInfinityHom.reducedTransformationCochains`: the reduced transformations of degree `p`
-  from `f` to `g`, the `(F, G)`-coderivations of degree `p` between reduced bar constructions.
-* `TauCeti.AInfinityHom.reducedTransformationCochains.taylor`: the suspended Taylor components of
-  a reduced transformation.
-* `TauCeti.AInfinityHom.reducedTransformationDifferential`: the graded commutator with the bar
-  differentials.
-* `TauCeti.AInfinityHom.reducedTransformationComplex`: the complex of reduced transformations from
-  `f` to `g`.
-* `TauCeti.AInfinityHom.reducedTransformationCochains.compRight` and
-  `TauCeti.AInfinityHom.reducedTransformationCochains.compLeft`: composition of reduced
+* {forward}`TauCeti.AInfinityHom.reducedTransformationCochains`: the reduced transformations of
+  degree $`p` from $`f` to $`g`, the $`(F, G)`-coderivations of degree $`p` between reduced bar
+  constructions.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.taylor`: the suspended Taylor
+  components of a reduced transformation.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationDifferential`: the graded commutator with the
+  bar differentials.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationComplex`: the complex of reduced
+  transformations from $`f` to $`g`.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.compRight` and
+  {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.compLeft`: composition of reduced
   transformations with an `A∞` morphism after or before them.
-* `TauCeti.AInfinityHom.Homotopy.equivCochains`: homotopies from `f` to `g` are the reduced
-  transformations of degree `-1` bounding `F - G`.
+* {forward}`TauCeti.AInfinityHom.Homotopy.equivCochains`: homotopies from $`f` to $`g` are the
+  reduced transformations of degree $`-1` bounding $`F - G`.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.reducedTransformationCochains.ext`: a reduced transformation is determined
-  by its Taylor components.
-* `TauCeti.AInfinityHom.reducedTransformationDifferential_reducedTransformationDifferential`: the
-  differential squares to zero.
-* `TauCeti.AInfinityHom.reducedTransformationCochains.taylor_reducedTransformationDifferential`:
+* {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.ext`: a reduced transformation is
+  determined by its Taylor components.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationDifferential_reducedTransformationDifferential`:
+  the differential squares to zero.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.taylor_reducedTransformationDifferential`:
   the Taylor components of the differential of a reduced transformation.
-* `TauCeti.AInfinityHom.reducedTransformationDifferential_barMap_sub_barMap`: the difference of
-  the bar maps is a closed reduced transformation of degree zero.
-* `TauCeti.AInfinityHom.reducedTransformationDifferential_compRight` and
-  `TauCeti.AInfinityHom.reducedTransformationDifferential_compLeft`: composition with a morphism
-  commutes with the differential.
-* `TauCeti.AInfinityHom.Homotopy.equivCochains_compRight` and
-  `TauCeti.AInfinityHom.Homotopy.equivCochains_compLeft`: the identification of homotopies with
-  transformations is compatible with composition with a morphism.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationDifferential_barMap_sub_barMap`: the
+  difference of the bar maps is a closed reduced transformation of degree zero.
+* {forward}`TauCeti.AInfinityHom.reducedTransformationDifferential_compRight` and
+  {forward}`TauCeti.AInfinityHom.reducedTransformationDifferential_compLeft`: composition with a
+  morphism commutes with the differential.
+* {forward}`TauCeti.AInfinityHom.Homotopy.equivCochains_compRight` and
+  {forward}`TauCeti.AInfinityHom.Homotopy.equivCochains_compLeft`: the identification of homotopies
+  with transformations is compatible with composition with a morphism.
 
 ## References
 
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
   (2003), Sections 1--2, for `A∞` transformations as coderivations along a pair of `A∞` functors
   and their differential.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.7, for homotopies.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.7, for homotopies.
 -/
 
 public section
@@ -108,10 +112,10 @@ namespace AInfinityHom
 
 variable (f g : AInfinityHom AA BB)
 
-/-- The reduced transformations of degree `p` from the `A∞` morphism `f` to the `A∞` morphism
-`g`, the transformations with vanishing nullary component: the linear maps of reduced bar
-constructions of degree `p` for the suspended gradings which are coderivations along the bar maps
-of `f` and `g` with twist parameter `p`. -/
+/-- The reduced transformations of degree {lean}`p` from the `A∞` morphism {lean}`f` to the `A∞`
+morphism {lean}`g`, the transformations with vanishing nullary component: the linear maps of reduced
+bar constructions of degree {lean}`p` for the suspended gradings which are coderivations along the
+bar maps of {lean}`f` and {lean}`g` with twist parameter {lean}`p`. -/
 def reducedTransformationCochains (p : ℤ) :
     Submodule R (ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B) where
   carrier := {D |
@@ -123,17 +127,17 @@ def reducedTransformationCochains (p : ℤ) :
   add_mem' hD hD' := ⟨hD.1.add hD'.1, hD.2.add hD'.2⟩
   smul_mem' r _ hD := ⟨hD.1.smul r, hD.2.smul r⟩
 
-/-- The reduced transformations of a fixed degree form an additive group.  The instance is given
-explicitly: instance search does not find `Submodule.addCommGroup` for submodules of linear maps
-into reduced tensor words, a direct sum of tensor powers whose two additive structures only agree
-after unfolding. -/
+/-- The reduced transformations of a fixed degree form an additive group. The instance is given
+explicitly: instance search does not find {name}`Submodule.addCommGroup` for submodules of linear
+maps into reduced tensor words, a direct sum of tensor powers whose two additive structures only
+agree after unfolding. -/
 instance (p : ℤ) : AddCommGroup (reducedTransformationCochains f g p) :=
   @Submodule.addCommGroup R _ _ LinearMap.addCommGroup LinearMap.module _
 
 variable {f g}
 
-/-- Membership in the transformations of degree `p`: being a coderivation along the bar maps with
-twist parameter `p`, and having degree `p`. -/
+/-- Membership in the transformations of degree {lean}`p`: being a coderivation along the bar maps
+with twist parameter {lean}`p`, and having degree {lean}`p`. -/
 theorem mem_reducedTransformationCochains_iff {p : ℤ}
     {D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B} :
     D ∈ reducedTransformationCochains f g p ↔
@@ -152,7 +156,7 @@ theorem isGradedCoderivationAlong (D : reducedTransformationCochains f g p) :
       (D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B) :=
   D.property.1
 
-/-- A transformation of degree `p` raises the suspended total degree by `p`. -/
+/-- A transformation of degree {lean}`p` raises the suspended total degree by {lean}`p`. -/
 theorem isHomogeneous (D : reducedTransformationCochains f g p) :
     LinearMap.IsHomogeneous (D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B)
       (ReducedTensorWords.gradedPiece (AA.grading.shift 1))
@@ -160,8 +164,8 @@ theorem isHomogeneous (D : reducedTransformationCochains f g p) :
   D.property.2
 
 /-- The suspended Taylor components of a transformation: the transformation followed by the
-projection onto single letters.  On words of length `n` this is the suspension of the component
-`Dₙ`. -/
+projection onto single letters.  On words of length $`n` this is the suspension of the component
+$`D_n`. -/
 noncomputable def taylor (D : reducedTransformationCochains f g p) :
     ReducedTensorWords R A →ₗ[R] B :=
   ReducedTensorWords.letter R B ∘ₗ (D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B)
@@ -190,8 +194,8 @@ theorem taylor_smul (r : R) (D : reducedTransformationCochains f g p) :
     taylor (r • D) = r • taylor D :=
   LinearMap.comp_smul _ _ _
 
-/-- The Taylor components of a transformation of degree `p` have degree `p` for the suspended
-gradings. -/
+/-- The Taylor components of a transformation of degree {lean}`p` have degree {lean}`p` for the
+suspended gradings. -/
 theorem isHomogeneous_taylor (D : reducedTransformationCochains f g p) :
     LinearMap.IsHomogeneous (taylor D) (ReducedTensorWords.gradedPiece (AA.grading.shift 1))
       (BB.grading.shift 1).piece p := by
@@ -214,8 +218,8 @@ end reducedTransformationCochains
 
 /-! ### The differential -/
 
-/-- The graded commutator `b_B ∘ D - (-1)^p D ∘ b_A` of a transformation of degree `p` with the bar
-differentials is a transformation of degree `p + 1`. -/
+/-- The graded commutator $`b_B \circ D - (-1)^p D \circ b_A` of a transformation of degree
+{lean}`p` with the bar differentials is a transformation of degree $`p + 1`. -/
 theorem sub_negOnePow_smul_mem_reducedTransformationCochains {p : ℤ}
     {D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B}
     (hD : D ∈ reducedTransformationCochains f g p) :
@@ -240,8 +244,8 @@ theorem sub_negOnePow_smul_mem_reducedTransformationCochains {p : ℤ}
   exact h₁.sub (h₂.smul _)
 
 variable (f g) in
-/-- The differential of the complex of reduced transformations: a reduced transformation `D` of
-degree `p` is sent to its graded commutator `b_B ∘ D - (-1)^p D ∘ b_A` with the bar
+/-- The differential of the complex of reduced transformations: a reduced transformation $`D` of
+degree {lean}`p` is sent to its graded commutator $`b_B \circ D - (-1)^p D \circ b_A` with the bar
 differentials. -/
 noncomputable def reducedTransformationDifferential (p : ℤ) :
     reducedTransformationCochains f g p →ₗ[R] reducedTransformationCochains f g (p + 1) where
@@ -286,7 +290,7 @@ theorem reducedTransformationDifferential_comp_reducedTransformationDifferential
   LinearMap.ext (reducedTransformationDifferential_reducedTransformationDifferential p)
 
 /-- The Taylor components of the differential of a transformation: the letter component of
-`b_B ∘ D - (-1)^p D ∘ b_A` is `taylor_B ∘ D - (-1)^p taylor(D) ∘ b_A`. -/
+$`b_B \circ D - (-1)^p D \circ b_A` is `taylor_B ∘ D - (-1)^p taylor(D) ∘ b_A`. -/
 theorem reducedTransformationCochains.taylor_reducedTransformationDifferential {p : ℤ}
     (D : reducedTransformationCochains f g p) :
     taylor (reducedTransformationDifferential f g p D) =
@@ -309,7 +313,7 @@ theorem reducedTransformationDifferential_zero_eq_zero_iff
     fun h ↦ LinearMap.ext fun z ↦ by
       rw [LinearMap.sub_apply, LinearMap.congr_fun h z, sub_self, LinearMap.zero_apply]⟩
 
-/-- For a transformation of degree `-1`, the differential is `b_B ∘ H + H ∘ b_A`. -/
+/-- For a transformation of degree $`-1`, the differential is $`b_B \circ H + H \circ b_A`. -/
 theorem coe_reducedTransformationDifferential_neg_one (H : reducedTransformationCochains f g (-1)) :
     (reducedTransformationDifferential f g (-1) H :
         ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B) =
@@ -322,10 +326,10 @@ theorem coe_reducedTransformationDifferential_neg_one (H : reducedTransformation
 
 variable (f g)
 
-/-- The complex of reduced transformations from the `A∞` morphism `f` to the `A∞` morphism `g`,
-the subcomplex of transformations with vanishing nullary component.  Its degree-`p` term is the
-module of reduced transformations of degree `p`, and its differential is the graded commutator
-with the bar differentials. -/
+/-- The complex of reduced transformations from the `A∞` morphism {lean}`f` to the `A∞` morphism
+{lean}`g`, the subcomplex of transformations with vanishing nullary component. Its degree-$`p` term
+is the module of reduced transformations of degree $`p`, and its differential is the graded
+commutator with the bar differentials. -/
 @[expose]
 noncomputable def reducedTransformationComplex : CochainComplex (ModuleCat R) ℤ :=
   CochainComplex.of (fun p ↦ ModuleCat.of R (reducedTransformationCochains f g p))
@@ -333,15 +337,15 @@ noncomputable def reducedTransformationComplex : CochainComplex (ModuleCat R) �
     (fun p ↦ ModuleCat.hom_ext
       (reducedTransformationDifferential_comp_reducedTransformationDifferential p))
 
-/-- The degree-`p` term of the complex of transformations is the module of transformations of
-degree `p`. -/
+/-- The degree-{lean}`p` term of the complex of transformations is the module of transformations of
+degree {lean}`p`. -/
 @[simp]
 theorem reducedTransformationComplex_X (p : ℤ) :
     (reducedTransformationComplex f g).X p = ModuleCat.of R (reducedTransformationCochains f g p) :=
   (rfl)
 
 /-- The differential of the complex of transformations is induced by
-`reducedTransformationDifferential`. -/
+{name}`reducedTransformationDifferential`. -/
 @[simp]
 theorem reducedTransformationComplex_d (p : ℤ) :
     (reducedTransformationComplex f g).d p (p + 1) =
@@ -370,14 +374,15 @@ namespace Homotopy
 
 variable {f g}
 
-/-- The bar homotopy of a homotopy from `f` to `g` is a transformation of degree `-1`. -/
+/-- The bar homotopy of a homotopy from {lean}`f` to {lean}`g` is a transformation of degree $`-1`.
+-/
 theorem barHomotopy_mem_reducedTransformationCochains (h : Homotopy f g) :
     h.barHomotopy ∈ reducedTransformationCochains f g (-1) :=
   ⟨ReducedTensorWords.isGradedCoderivationAlong_neg_iff.2 h.isGradedCoderivationAlong_barHomotopy,
     h.isHomogeneous_barHomotopy⟩
 
-/-- Homotopies from `f` to `g` are exactly the reduced transformations of degree `-1` whose
-differential is the difference of the bar maps of `f` and `g`. -/
+/-- Homotopies from {lean}`f` to {lean}`g` are exactly the reduced transformations of degree $`-1`
+whose differential is the difference of the bar maps of {lean}`f` and {lean}`g`. -/
 def equivCochains :
     Homotopy f g ≃ {H : reducedTransformationCochains f g (-1) //
       (reducedTransformationDifferential f g (-1) H :
@@ -421,8 +426,8 @@ namespace reducedTransformationCochains
 
 variable {f g} {p : ℤ}
 
-/-- A transformation from `f` to `g` followed by an `A∞` morphism `k`: a transformation of the same
-degree from `k ∘ f` to `k ∘ g`. -/
+/-- A transformation from {lean}`f` to {lean}`g` followed by an `A∞` morphism {lean}`k`: a
+transformation of the same degree from $`k \circ f` to $`k \circ g`. -/
 def compRight (k : AInfinityHom BB CC) (p : ℤ) :
     reducedTransformationCochains f g p →ₗ[R]
       reducedTransformationCochains (k.comp f) (k.comp g) p where
@@ -446,8 +451,8 @@ theorem taylor_compRight (k : AInfinityHom BB CC) (D : reducedTransformationCoch
       k.taylor ∘ₗ (D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B) := by
   simp only [taylor_def, coe_compRight, AInfinityHom.taylor_def, LinearMap.comp_assoc]
 
-/-- An `A∞` morphism `k` followed by a transformation from `f` to `g`: a transformation of the same
-degree from `f ∘ k` to `g ∘ k`. -/
+/-- An `A∞` morphism {lean}`k` followed by a transformation from {lean}`f` to {lean}`g`: a
+transformation of the same degree from $`f \circ k` to $`g \circ k`. -/
 def compLeft (k : AInfinityHom CC AA) (p : ℤ) :
     reducedTransformationCochains f g p →ₗ[R]
       reducedTransformationCochains (f.comp k) (g.comp k) p where

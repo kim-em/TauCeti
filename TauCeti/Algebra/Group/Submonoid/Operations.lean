@@ -7,13 +7,15 @@ module
 
 public import Mathlib.Algebra.Group.Submonoid.Operations
 
+set_option doc.verso true
+
 /-!
 # Ambient values of isomorphisms of submonoids
 
-The equivalence induced by equality of submonoids preserves the ambient value in both
-directions. More generally, an isomorphism of submonoids (or subgroups) that agrees with an
-ambient isomorphism `φ` has inverse agreeing with `φ.symm`. The additive statements apply to
-additive submonoids and subgroups.
+The equivalence induced by equality of submonoids preserves the ambient value in both directions.
+More generally, an isomorphism of submonoids (or subgroups) that agrees with an ambient isomorphism
+$`\varphi` has inverse agreeing with $`\varphi^{-1}`. The additive statements apply to additive
+submonoids and subgroups.
 -/
 
 public section
@@ -39,8 +41,8 @@ theorem submonoidCongr_symm_apply (h : S = T) (x : T) :
   subst h
   rfl
 
-/-- An isomorphism `φS : ↥A ≃* ↥B` of multiplicatively closed subsets that agrees with an ambient
-isomorphism `φ` has inverse agreeing with `φ.symm`. -/
+/-- An isomorphism {lean}`φS : ↥A ≃* ↥B` of multiplicatively closed subsets that agrees with an
+ambient isomorphism {lean}`φ` has inverse agreeing with {lean}`φ.symm`. -/
 @[to_additive
   /-- An isomorphism `φS : ↥A ≃+ ↥B` of additively closed subsets that agrees with an ambient
   isomorphism `φ` has inverse agreeing with `φ.symm`. -/]

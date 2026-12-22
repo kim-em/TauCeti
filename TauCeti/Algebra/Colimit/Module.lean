@@ -9,37 +9,41 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.LinearAlgebra.TensorProduct.DirectLimit
 public import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps from finite modules into directed colimits of modules
 
-Let `(Gᵢ, fᵢⱼ)` be a directed system of `R`-modules over a directed preorder `ι`, and let
-`φᵢ : Gᵢ → L` be compatible linear maps (`φⱼ ∘ fᵢⱼ = φᵢ`). As in
-`TauCeti.Algebra.Colimit.CommonStage`, the colimit conditions are stated as hypotheses, so the
-results of the first part apply to `Module.DirectLimit` with its canonical maps, and equally to
-its tensor products with fixed modules.
+Let $`(G_i, f_{ij})` be a directed system of $`R`-modules over a directed preorder $`\iota`, and let
+$`\varphi_i : G_i \to L` be compatible linear maps ($`\varphi_j \circ f_{ij} = \varphi_i`). As in
+{module -checked}`TauCeti.Algebra.Colimit.CommonStage`, the colimit conditions are stated as
+hypotheses, so the results of the first part apply to {name}`Module.DirectLimit` with its canonical
+maps, and equally to its tensor products with fixed modules.
 
-* If every element of `L` comes from a stage, every linear map from a finite projective module
-  into `L` factors through a stage (`TauCeti.DirectLimit.exists_comp_eq_of_projective`).
-* If two elements of a stage with the same image in `L` become equal at a later stage, then two
-  linear maps from a finite module into a stage with the same composite to `L` become equal at a
-  later stage (`TauCeti.DirectLimit.exists_comp_eq_comp`).
-* Over a ring, under both conditions, every linear map from a finitely presented module into `L`
-  factors through a stage (`TauCeti.DirectLimit.exists_comp_eq_of_finitePresentation`).
+* If every element of $`L` comes from a stage, every linear map from a finite projective module
+  into $`L` factors through a stage ({forward}`TauCeti.DirectLimit.exists_comp_eq_of_projective`).
+* If two elements of a stage with the same image in $`L` become equal at a later stage, then two
+  linear maps from a finite module into a stage with the same composite to $`L` become equal at a
+  later stage ({forward}`TauCeti.DirectLimit.exists_comp_eq_comp`).
+* Over a ring, under both conditions, every linear map from a finitely presented module into $`L`
+  factors through a stage ({forward}`TauCeti.DirectLimit.exists_comp_eq_of_finitePresentation`).
 
-The second part supplies these conditions for tensor products of `Module.DirectLimit G f`: every
-element of `P ⊗ colim Gᵢ` comes from a stage, and two elements of `P ⊗ Gᵢ`, of `Gᵢ ⊗ Q` or of
-`P ⊗ (Gᵢ ⊗ Gᵢ)` with the same image in `P ⊗ colim Gᵢ`, `colim Gᵢ ⊗ Q` or
-`P ⊗ (colim Gᵢ ⊗ colim Gᵢ)` have the same image at a later stage. The one-factor statements come
-from Mathlib's identifications `TensorProduct.directLimitLeft` and
-`TensorProduct.directLimitRight`; the two-factor statement applies them one factor at a time.
-These are the finiteness arguments needed to descend comodules over a directed colimit of
-coalgebras to a stage.
+The second part supplies these conditions for tensor products of {name}`Module.DirectLimit`: every
+element of $`P \otimes \operatorname{colim}(G_i)` comes from a stage, and two elements of
+$`P \otimes G_i`, of $`G_i \otimes Q` or of $`P \otimes (G_i \otimes G_i)` with the same image in
+$`P \otimes \operatorname{colim}(G_i)`, $`\operatorname{colim}(G_i) \otimes Q` or
+$`P \otimes (\operatorname{colim}(G_i) \otimes \operatorname{colim}(G_i))` have the same image at a
+later stage. The one-factor statements come from Mathlib's identifications
+{name}`TensorProduct.directLimitLeft` and {name}`TensorProduct.directLimitRight`; the two-factor
+statement applies them one factor at a time. These are the finiteness arguments needed to descend
+comodules over a directed colimit of coalgebras to a stage.
 
 The finitely presented module factorization follows the proof plan of
-`TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finitePresentation` in
-`TauCeti/Algebra/Colimit/FinitePresentation.lean`: lift finitely many generators to a stage,
-then pass to a later stage where the finitely many relations vanish.
+{name (scope := "TauCeti.Algebra.Colimit.FinitePresentation")}`TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finitePresentation`
+in {module -checked}`TauCeti.Algebra.Colimit.FinitePresentation`: lift finitely many generators to a
+stage, then pass to a later stage where the finitely many relations vanish.
 -/
 
 public section
@@ -53,8 +57,8 @@ variable {R : Type*} [Semiring R] {ι : Type*} [Preorder ι] [IsDirectedOrder ι
   {f : ∀ i j, i ≤ j → G i →ₗ[R] G j} {L : Type*} [AddCommMonoid L] [Module R L]
   {φ : ∀ i, G i →ₗ[R] L} {M : Type*} [AddCommMonoid M] [Module R M]
 
-/-- If every element of `L` comes from a stage, then every linear map from a finite projective
-module into `L` factors through a stage. -/
+/-- If every element of {lean}`L` comes from a stage, then every linear map from a finite projective
+module into {lean}`L` factors through a stage. -/
 theorem exists_comp_eq_of_projective [Module.Finite R M] [Module.Projective R M]
     (hφf : ∀ i j (h : i ≤ j) x, φ j (f i j h x) = φ i x)
     (hcover : ∀ x : L, ∃ i a, φ i a = x) (u : M →ₗ[R] L) :
@@ -73,9 +77,9 @@ theorem exists_comp_eq_of_projective [Module.Finite R M] [Module.Projective R M]
   exact ⟨i, w ∘ₗ σ, by rw [← LinearMap.comp_assoc, hw, LinearMap.comp_assoc, hσ,
     LinearMap.comp_id]⟩
 
-/-- If two elements of a stage with the same image in `L` become equal at a later stage, then
-two linear maps from a finite module into a stage with the same composite to `L` become equal at
-a later stage. -/
+/-- If two elements of a stage with the same image in {lean}`L` become equal at a later stage, then
+two linear maps from a finite module into a stage with the same composite to {lean}`L` become equal
+at a later stage. -/
 theorem exists_comp_eq_comp [DirectedSystem G (f · · ·)] [Module.Finite R M]
     (hker : ∀ i (a b : G i), φ i a = φ i b → ∃ j, ∃ h : i ≤ j, f i j h a = f i j h b)
     {i : ι} {u v : M →ₗ[R] G i} (h : φ i ∘ₗ u = φ i ∘ₗ v) :
@@ -99,9 +103,9 @@ variable {R : Type*} [Ring R] {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
   {f : ∀ i j, i ≤ j → G i →ₗ[R] G j} {L : Type*} [AddCommGroup L] [Module R L]
   {φ : ∀ i, G i →ₗ[R] L} {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- If every element of `L` comes from a stage, and two elements of a stage with the same image
-in `L` become equal at a later stage, then every linear map from a finitely presented module into
-`L` factors through a stage. -/
+/-- If every element of {lean}`L` comes from a stage, and two elements of a stage with the same
+image in {lean}`L` become equal at a later stage, then every linear map from a finitely presented
+module into {lean}`L` factors through a stage. -/
 theorem exists_comp_eq_of_finitePresentation [DirectedSystem G (f · · ·)]
     [Module.FinitePresentation R M]
     (hφf : ∀ i j (h : i ≤ j) x, φ j (f i j h x) = φ i x)
@@ -142,8 +146,8 @@ variable {R : Type*} [CommSemiring R] {ι : Type*} [Preorder ι] [DecidableEq ι
   {f : ∀ i j, i ≤ j → G i →ₗ[R] G j}
   (P : Type*) [AddCommMonoid P] [Module R P] (Q : Type*) [AddCommMonoid Q] [Module R Q]
 
-/-- Under `TensorProduct.directLimitRight`, tensoring the canonical map of a stage with `P` is the
-canonical map of the tensored stage. -/
+/-- Under {name}`TensorProduct.directLimitRight`, tensoring the canonical map of a stage with
+{lean}`P` is the canonical map of the tensored stage. -/
 theorem directLimitRight_lTensor_of {i : ι} (x : P ⊗[R] G i) :
     directLimitRight f P ((of R ι G f i).lTensor P x) =
       of R ι (P ⊗[R] G ·) (fun _ _ h ↦ (f _ _ h).lTensor P) i x := by
@@ -151,21 +155,21 @@ theorem directLimitRight_lTensor_of {i : ι} (x : P ⊗[R] G i) :
   | tmul p g => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- Tensoring the canonical maps with `P` is compatible with the transition maps. -/
+/-- Tensoring the canonical maps with {lean}`P` is compatible with the transition maps. -/
 theorem lTensor_of_lTensor_f {i j : ι} (h : i ≤ j) (x : P ⊗[R] G i) :
     (of R ι G f j).lTensor P ((f i j h).lTensor P x) = (of R ι G f i).lTensor P x := by
   rw [← LinearMap.lTensor_comp_apply]
   congr 2
   exact LinearMap.ext fun _ ↦ of_f
 
-/-- Every element of `P ⊗ colim Gᵢ` comes from a stage. -/
+/-- Every element of $`P \otimes \operatorname{colim}(G_i)` comes from a stage. -/
 theorem exists_lTensor_of_eq [Nonempty ι] [IsDirectedOrder ι] (z : P ⊗[R] DirectLimit G f) :
     ∃ i x, (of R ι G f i).lTensor P x = z := by
   obtain ⟨i, x, hx⟩ := exists_of (directLimitRight f P z)
   exact ⟨i, x, (directLimitRight f P).injective (by rw [directLimitRight_lTensor_of, hx])⟩
 
-/-- Tensoring both factors of `Gᵢ ⊗ Gᵢ` with the transition maps, and then with `P`, gives a
-directed system. -/
+/-- Tensoring both factors of $`G_i \otimes G_i` with the transition maps, and then with {lean}`P`,
+gives a directed system. -/
 instance [DirectedSystem G (f · · ·)] :
     DirectedSystem (fun i ↦ P ⊗[R] (G i ⊗[R] G i))
       fun i j h ↦ (TensorProduct.map (f i j h) (f i j h)).lTensor P where
@@ -180,8 +184,8 @@ instance [DirectedSystem G (f · · ·)] :
 variable [IsDirectedOrder ι] [DirectedSystem G (f · · ·)]
 
 variable {P Q} in
-/-- Two elements of `P ⊗ Gᵢ` with the same image in `P ⊗ colim Gᵢ` have the same image in some
-later `P ⊗ Gⱼ`. -/
+/-- Two elements of $`P \otimes G_i` with the same image in $`P \otimes \operatorname{colim}(G_i)`
+have the same image in some later $`P \otimes G_j`. -/
 theorem exists_lTensor_eq_of_lTensor_of_eq {i : ι} {x y : P ⊗[R] G i}
     (h : (of R ι G f i).lTensor P x = (of R ι G f i).lTensor P y) :
     ∃ j, ∃ hij : i ≤ j, (f i j hij).lTensor P x = (f i j hij).lTensor P y := by
@@ -189,8 +193,8 @@ theorem exists_lTensor_eq_of_lTensor_of_eq {i : ι} {x y : P ⊗[R] G i}
   rw [← directLimitRight_lTensor_of, ← directLimitRight_lTensor_of, h]
 
 variable {P Q} in
-/-- Two elements of `Gᵢ ⊗ Q` with the same image in `colim Gᵢ ⊗ Q` have the same image in some
-later `Gⱼ ⊗ Q`. -/
+/-- Two elements of $`G_i \otimes Q` with the same image in $`\operatorname{colim}(G_i) \otimes Q`
+have the same image in some later $`G_j \otimes Q`. -/
 theorem exists_rTensor_eq_of_rTensor_of_eq {i : ι} {x y : G i ⊗[R] Q}
     (h : (of R ι G f i).rTensor Q x = (of R ι G f i).rTensor Q y) :
     ∃ j, ∃ hij : i ≤ j, (f i j hij).rTensor Q x = (f i j hij).rTensor Q y := by
@@ -198,8 +202,9 @@ theorem exists_rTensor_eq_of_rTensor_of_eq {i : ι} {x y : G i ⊗[R] Q}
   rw [← directLimitLeft_rTensor_of, ← directLimitLeft_rTensor_of, h]
 
 variable {P Q} in
-/-- Two elements of `P ⊗ (Gᵢ ⊗ Gᵢ)` with the same image in `P ⊗ (colim Gᵢ ⊗ colim Gᵢ)` have the
-same image in some later `P ⊗ (Gⱼ ⊗ Gⱼ)`. -/
+/-- Two elements of $`P \otimes (G_i \otimes G_i)` with the same image in
+$`P \otimes (\operatorname{colim}(G_i) \otimes \operatorname{colim}(G_i))` have the same image in
+some later $`P \otimes (G_j \otimes G_j)`. -/
 theorem exists_lTensor_map_eq_of_lTensor_map_of_eq {i : ι} {x y : P ⊗[R] (G i ⊗[R] G i)}
     (h : (TensorProduct.map (of R ι G f i) (of R ι G f i)).lTensor P x =
       (TensorProduct.map (of R ι G f i) (of R ι G f i)).lTensor P y) :

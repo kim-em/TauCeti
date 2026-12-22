@@ -8,28 +8,32 @@ module
 public import Mathlib.Algebra.Colimit.Module
 public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 public import Mathlib.RingTheory.Coalgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of coalgebras
 
-Let `(Cᵢ, fᵢⱼ)` be a directed system of `R`-coalgebras with coalgebra morphisms as transition
-maps. Its colimit as modules, `Module.DirectLimit C f`, is again a coalgebra: the
+Let $`(C_i, f_{ij})` be a directed system of $`R`-coalgebras with coalgebra morphisms as transition
+maps. Its colimit as modules, {name}`Module.DirectLimit` of $`C` and $`f`, is again a coalgebra: the
 comultiplication and the counit are the unique linear maps with
-`Δ (ofᵢ c) = (ofᵢ ⊗ ofᵢ) (Δ c)` and `ε (ofᵢ c) = ε c`. The canonical maps are then coalgebra
+$`\Delta(\operatorname{of}_i(c)) = (\operatorname{of}_i \otimes \operatorname{of}_i)(\Delta(c))` and
+$`\varepsilon(\operatorname{of}_i(c)) = \varepsilon(c)`. The canonical maps are then coalgebra
 morphisms, and a compatible family of coalgebra morphisms out of the stages induces a coalgebra
 morphism out of the colimit.
 
 The transition maps need not be injective, so the colimit is not in general a union of
 subcoalgebras of a fixed coalgebra. This is the situation of the coalgebra reconstructed from a
 fibre functor, the colimit of the duals of the finite-dimensional algebras of endomorphisms of
-the fibre functor on finite pieces of the category; see Deligne–Milne, *Tannakian categories*,
-proof of Proposition 2.14, and Huber–Müller-Stach, *Periods and Nori motives*, §7.1.
+the fibre functor on finite pieces of the category; see Deligne–Milne, _Tannakian categories_,
+proof of Proposition 2.14, and Huber–Müller-Stach, _Periods and Nori motives_, §7.1.
 
 ## Main definitions
 
-* `Module.DirectLimit.instCoalgebra`: the coalgebra structure on the colimit.
-* `Module.DirectLimit.ofCoalgHom`: the canonical map from a stage, as a coalgebra morphism.
-* `Module.DirectLimit.liftCoalgHom`: the coalgebra morphism out of the colimit induced by a
+* {forward}`Module.DirectLimit.instCoalgebra`: the coalgebra structure on the colimit.
+* {forward}`Module.DirectLimit.ofCoalgHom`: the canonical map from a stage, as a coalgebra morphism.
+* {forward}`Module.DirectLimit.liftCoalgHom`: the coalgebra morphism out of the colimit induced by a
   compatible family of coalgebra morphisms.
 -/
 

@@ -15,75 +15,89 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Zify
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hirzebruch–Jung continued fractions of rational numbers
 
-Given integers `0 < r < n`, the **Hirzebruch–Jung (minus) continued fraction**
-`n / r = [[b₁, …, bₗ]]` is defined recursively by taking the ceiling quotient
-`b₁ = ⌈n / r⌉ ≥ 2` and remainder `r' = b₁ * r - n` (`0 ≤ r' < r`), terminating when
-`r' = 0` and otherwise recursing on `(r, r')`:
+Given integers $`0 < r < n`, the *Hirzebruch–Jung (minus) continued fraction*
+$`n / r = [[b_1, \ldots, b_l]]` is defined recursively by taking the ceiling quotient
+$`b_1 = \lceil n / r\rceil \ge 2` and remainder $`r' = b_1 \cdot r - n` ($`0 \le r' < r`),
+terminating when $`r' = 0` and otherwise recursing on $`(r, r')`:
 
-```text
-n / r = b₁ - 1 / (b₂ - 1 / (⋯ - 1 / bₗ)).
-```
+$$`n / r = b_1 - 1 / (b_2 - 1 / (\cdots - 1 / b_l)).`
 
-Equivalently, `n / r` corresponds to the product of `SL₂(ℤ)` step matrices
-`∏ i, !![bᵢ, -1; 1, 0]`, whose first column is `(n, r)` in the coprime case (it sends
-`(1, 0)` to `(n, r)`). Reversing the list of digits corresponds to transposing-and-conjugating
-this matrix product, which replaces `r mod n` by its multiplicative inverse `r' mod n`. Compared
-with Mathlib's regular continued fraction `GenContFract.of ((n : ℚ) / r) = [a₀; a₁, a₂, …]`,
-each odd-indexed partial quotient `a₂ₖ₊₁` contributes `a₂ₖ₊₁ - 1` copies of `2`, while
-even-indexed partial quotients follow Hirzebruch's conversion rule: `a₀ ↦ a₀ + 1` unless it is
-the only quotient (a lone `a₀` is kept unchanged), an interior even-indexed `a₂ₖ ↦ a₂ₖ + 2`, and
-a final even-indexed `a₂ₖ` (`k ≥ 1`) `↦ a₂ₖ + 1`.
+Equivalently, $`n / r` corresponds to the product of $`\operatorname{SL}_2(\mathbb{Z})` step
+matrices $`\prod_i \begin{pmatrix} b_i & -1 \\ 1 & 0 \end{pmatrix}`, whose first column is $`(n, r)`
+in the coprime case (it sends $`(1, 0)` to $`(n, r)`). Reversing the list of digits corresponds to
+transposing-and-conjugating this matrix product, which replaces $`r \bmod n` by its multiplicative
+inverse $`r' \bmod n`. Compared with Mathlib's regular continued fraction
+$`n / r = [a_0; a_1, a_2, \ldots]` (as computed by {name}`GenContFract.of`), each odd-indexed
+partial quotient $`a_{2k+1}` contributes $`a_{2k+1} - 1` copies of $`2`, while even-indexed
+partial quotients follow Hirzebruch's
+conversion rule: $`a_0 \mapsto a_0 + 1` unless it is the only quotient (a lone $`a_0` is kept
+unchanged), an interior even-indexed $`a_{2k} \mapsto a_{2k} + 2`, and a final even-indexed
+$`a_{2k}` ($`k \ge 1`) $`\mapsto a_{2k} + 1`.
 
 ## Main definitions
 
-* `TauCeti.HirzebruchJung.hjExpansion`: the minus continued fraction digit list
-  `hjExpansion n r : List ℕ` (totalized to `[]` when `r = 0` or `n ≤ r`).
-* `TauCeti.HirzebruchJung.hjLength`: the length of `hjExpansion n r`.
-* `TauCeti.HirzebruchJung.hjEval`: rational evaluation `[[b₁, …, bₗ]]` of a digit list.
-* `TauCeti.HirzebruchJung.hjStepMatrix`, `TauCeti.HirzebruchJung.hjMatrix`: the
-  `SL(2, ℤ)` step matrices `ModularGroup.T ^ b * ModularGroup.S` (`!![b, -1; 1, 0]`) and their
+* {forward}`TauCeti.HirzebruchJung.hjExpansion`: the minus continued fraction digit list
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`(hjExpansion n r : List ℕ)` (totalized to {lean}`[]`
+  when $`r = 0` or $`n \le r`).
+* {forward}`TauCeti.HirzebruchJung.hjLength`: the length of
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjExpansion n r`.
+* {forward}`TauCeti.HirzebruchJung.hjEval`: rational evaluation $`[[b_1, \ldots, b_l]]` of a digit
+  list.
+* {forward}`TauCeti.HirzebruchJung.hjStepMatrix`, {forward}`TauCeti.HirzebruchJung.hjMatrix`: the
+  $`\operatorname{SL}(2, \mathbb{Z})` step matrices
+  {forward_lean}`ModularGroup.T ^ b * ModularGroup.S` ({forward_lean}`!![b, -1; 1, 0]`) and their
   list product.
-* `TauCeti.HirzebruchJung.regToHJ`: Hirzebruch's conversion from Euclidean regular continued
-  fraction digits to Hirzebruch–Jung digits.
-* `TauCeti.HirzebruchJung.hjSeq`: the linear recurrence `u_{i+2} = b_{i+1} • u_{i+1} - u_i`
-  driven by a digit list.
+* {forward}`TauCeti.HirzebruchJung.regToHJ`: Hirzebruch's conversion from Euclidean regular
+  continued fraction digits to Hirzebruch–Jung digits.
+* {forward}`TauCeti.HirzebruchJung.hjSeq`: the linear recurrence
+  $`u_{i+2} = b_{i+1} \cdot u_{i+1} - u_i` driven by a digit list.
 
 ## Main statements
 
-* `TauCeti.HirzebruchJung.two_le_of_mem_hjExpansion`: every digit of `hjExpansion n r` is at
-  least `2`.
-* `TauCeti.HirzebruchJung.hjEval_hjExpansion`: for `r < n`,
-  `hjEval (hjExpansion n r) = n / r`.
-* `TauCeti.HirzebruchJung.hjExpansion_mul_left`,
-  `TauCeti.HirzebruchJung.hjExpansion_div_gcd`: invariance under common positive scaling.
-* `TauCeti.HirzebruchJung.hjExpansion_hjMatrix`,
-  `TauCeti.HirzebruchJung.hjMatrix_hjExpansion_col0_eq_div_gcd`,
-  `TauCeti.HirzebruchJung.hjMatrix_reverse`: correspondence between `hjExpansion` and the
-  first column of `hjMatrix`, and reversal identity for `hjMatrix`.
-* `TauCeti.HirzebruchJung.hjExpansion_reverse`: for `r, r' < n` with `r * r' ≡ 1 [MOD n]`,
-  `hjExpansion n r' = (hjExpansion n r).reverse`.
-* `TauCeti.HirzebruchJung.hjExpansion_one_right`, `TauCeti.HirzebruchJung.hjExpansion_self_sub_one`:
-  `n / 1 = [[n]]` and `n / (n - 1) = [[2, …, 2]]`.
-* `TauCeti.HirzebruchJung.hjSeq_mul_sub_mul`: the determinant of two solutions of `hjSeq` is
-  constant.
-* `TauCeti.HirzebruchJung.hjSeq_one_inv_hjEval_length_add_one`: started from `(1, [[L]]⁻¹)`, the
-  recurrence on `L` vanishes one step after the last digit.
-* `TauCeti.HirzebruchJung.hjSeq_hjExpansion_length`,
-  `TauCeti.HirzebruchJung.hjSeq_hjExpansion_length_add_one`: started from `(n, r)`, the
-  recurrence on `hjExpansion n r` ends at `gcd n r` and then `0`.
-* `TauCeti.HirzebruchJung.hjExpansion_eq_regToHJ_euclidQuotients`,
-  `TauCeti.HirzebruchJung.hjExpansion_eq_regToHJ_of_genContFract`: comparison between
-  `hjExpansion n r` and `TauCeti.euclidQuotients n r` / Mathlib's `GenContFract.of ((n : ℚ) / r)`.
+* {forward}`TauCeti.HirzebruchJung.two_le_of_mem_hjExpansion`: every digit of
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjExpansion n r` is at least $`2`.
+* {forward}`TauCeti.HirzebruchJung.hjEval_hjExpansion`: for $`r < n`,
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjEval (hjExpansion n r) = n / r`.
+* {forward}`TauCeti.HirzebruchJung.hjExpansion_mul_left`,
+  {forward}`TauCeti.HirzebruchJung.hjExpansion_div_gcd`: invariance under common positive scaling.
+* {forward}`TauCeti.HirzebruchJung.hjExpansion_hjMatrix`,
+  {forward}`TauCeti.HirzebruchJung.hjMatrix_hjExpansion_col0_eq_div_gcd`,
+  {forward}`TauCeti.HirzebruchJung.hjMatrix_reverse`: correspondence between
+  {forward (full := TauCeti.HirzebruchJung.hjExpansion)}`hjExpansion` and the first column of
+  {forward (full := TauCeti.HirzebruchJung.hjMatrix)}`hjMatrix`, and reversal identity for
+  {forward (full := TauCeti.HirzebruchJung.hjMatrix)}`hjMatrix`.
+* {forward}`TauCeti.HirzebruchJung.hjExpansion_reverse`: for $`r, r' < n` with
+  {forward_lean}`r * r' ≡ 1 [MOD n]`,
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjExpansion n r' = (hjExpansion n r).reverse`.
+* {forward}`TauCeti.HirzebruchJung.hjExpansion_one_right`,
+  {forward}`TauCeti.HirzebruchJung.hjExpansion_self_sub_one`: $`n / 1 = [[n]]` and
+  $`n / (n - 1) = [[2, \ldots, 2]]`.
+* {forward}`TauCeti.HirzebruchJung.hjSeq_mul_sub_mul`: the determinant of two solutions of
+  {forward (full := TauCeti.HirzebruchJung.hjSeq)}`hjSeq` is constant.
+* {forward}`TauCeti.HirzebruchJung.hjSeq_one_inv_hjEval_length_add_one`: started from
+  $`(1, [[L]]^{-1})`, the recurrence on $`L` vanishes one step after the last digit.
+* {forward}`TauCeti.HirzebruchJung.hjSeq_hjExpansion_length`,
+  {forward}`TauCeti.HirzebruchJung.hjSeq_hjExpansion_length_add_one`: started from $`(n, r)`, the
+  recurrence on {forward_lean (ns := TauCeti.HirzebruchJung)}`hjExpansion n r` ends at $`\gcd(n, r)`
+  and then $`0`.
+* {forward}`TauCeti.HirzebruchJung.hjExpansion_eq_regToHJ_euclidQuotients`,
+  {forward}`TauCeti.HirzebruchJung.hjExpansion_eq_regToHJ_of_genContFract`: comparison between
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjExpansion n r` and
+  {forward_lean}`TauCeti.euclidQuotients n r` / Mathlib's
+  {forward_lean}`GenContFract.of ((n : ℚ) / r)`.
 
 ## References
 
-* F. Hirzebruch, *Hilbert modular surfaces*, L'Enseignement Mathématique 19 (1973), §2.5,
+* F. Hirzebruch, _Hilbert modular surfaces_, L'Enseignement Mathématique 19 (1973), §2.5,
   equation (19).
-* W. Fulton, *Introduction to Toric Varieties*, Princeton Univ. Press (1993), §2.6.
+* W. Fulton, _Introduction to Toric Varieties_, Princeton Univ. Press (1993), §2.6.
 -/
 
 public section
@@ -94,9 +108,9 @@ open scoped Matrix MatrixGroups
 
 /-! ### Definition and basic properties -/
 
-/-- The Hirzebruch–Jung (minus) continued fraction `[[b₁, …, bₗ]]` of `n / r`, where
-`b₁ = n ⌈/⌉ r ≥ 2` and the next remainder is `r' = b₁ * r - n < r`.
-Totalized to `[]` when `r = 0` or `n ≤ r`. -/
+/-- The Hirzebruch–Jung (minus) continued fraction $`[[b_1, \ldots, b_l]]` of $`n / r`, where
+$`b_1 = n \lceil/\rceil r \ge 2` and the next remainder is $`r' = b_1 \cdot r - n < r`.
+Totalized to {lean}`[]` when $`r = 0` or $`n \le r`. -/
 def hjExpansion (n r : ℕ) : List ℕ :=
   if r = 0 ∨ n ≤ r then []
   else
@@ -108,26 +122,26 @@ decreasing_by
   have hr0 : 0 < r := Nat.pos_of_ne_zero fun h => hnot (Or.inl h)
   exact Nat.ceilDiv_mul_sub_lt hr0
 
-/-- At `r = 0`, `hjExpansion` is empty. -/
+/-- At $`r = 0`, {name}`hjExpansion` is empty. -/
 @[simp]
 theorem hjExpansion_zero (n : ℕ) : hjExpansion n 0 = [] := by
   rw [hjExpansion]
   simp
 
-/-- When `n ≤ r`, `hjExpansion n r` is empty. -/
+/-- When $`n \le r`, {lean}`hjExpansion n r` is empty. -/
 @[simp]
 theorem hjExpansion_eq_nil_of_le {n r : ℕ} (h : n ≤ r) : hjExpansion n r = [] := by
   rw [hjExpansion]
   simp [h]
 
-/-- Recursive step of `hjExpansion` for `0 < r < n`. -/
+/-- Recursive step of {name}`hjExpansion` for $`0 < r < n`. -/
 theorem hjExpansion_of_lt {n r : ℕ} (hr : 0 < r) (h : r < n) :
     hjExpansion n r = (n ⌈/⌉ r) :: hjExpansion r ((n ⌈/⌉ r) * r - n) := by
   rw [hjExpansion]
   have hcond : ¬(r = 0 ∨ n ≤ r) := by omega
   simp [hcond]
 
-/-- `hjExpansion n r` is empty if and only if `r = 0` or `n ≤ r`. -/
+/-- {lean}`hjExpansion n r` is empty if and only if $`r = 0` or $`n \le r`. -/
 @[simp]
 theorem hjExpansion_eq_nil_iff {n r : ℕ} : hjExpansion n r = [] ↔ r = 0 ∨ n ≤ r := by
   by_cases h : r = 0 ∨ n ≤ r
@@ -138,7 +152,7 @@ theorem hjExpansion_eq_nil_iff {n r : ℕ} : hjExpansion n r = [] ↔ r = 0 ∨ 
     have hlt : r < n := Nat.lt_of_not_ge fun hle => h (Or.inr hle)
     simp [hjExpansion_of_lt hr hlt, h]
 
-/-- For `0 < r < n`, `hjExpansion n r` is nonempty. -/
+/-- For $`0 < r < n`, {lean}`hjExpansion n r` is nonempty. -/
 theorem hjExpansion_ne_nil {n r : ℕ} (hr : 0 < r) (h : r < n) : hjExpansion n r ≠ [] := by
   rw [ne_eq, hjExpansion_eq_nil_iff]
   omega
@@ -156,7 +170,7 @@ private theorem hjExpansion_ind {P : ℕ → ℕ → Prop}
     exact hstep n r hr0 (Nat.lt_of_not_ge fun hle => h (Or.inr hle))
       (Nat.mul_comm _ _ ▸ le_smul_ceilDiv (β := ℕ) hr0) (Nat.ceilDiv_mul_sub_lt hr0) ih
 
-/-- Every digit in `hjExpansion n r` is at least `2`. -/
+/-- Every digit in {lean}`hjExpansion n r` is at least $`2`. -/
 theorem two_le_of_mem_hjExpansion {n r b : ℕ} (hb : b ∈ hjExpansion n r) : 2 ≤ b := by
   induction n, r using hjExpansion_ind generalizing b with
   | hbase n r h => rcases h with rfl | h <;> simp_all
@@ -167,16 +181,16 @@ theorem two_le_of_mem_hjExpansion {n r b : ℕ} (hb : b ∈ hjExpansion n r) : 2
     · exact hb2
     · exact ih hb
 
-/-- The length of the Hirzebruch–Jung continued fraction of `n / r`. -/
+/-- The length of the Hirzebruch–Jung continued fraction of $`n / r`. -/
 def hjLength (n r : ℕ) : ℕ :=
   (hjExpansion n r).length
 
-/-- `hjLength n r` equals `(hjExpansion n r).length`. -/
+/-- {lean}`hjLength n r` equals {lean}`(hjExpansion n r).length`. -/
 @[simp]
 theorem hjLength_eq_length (n r : ℕ) : hjLength n r = (hjExpansion n r).length := by
   rw [hjLength]
 
-/-- For `0 < r < n`, `hjLength n r` is positive. -/
+/-- For $`0 < r < n`, {lean}`hjLength n r` is positive. -/
 theorem hjLength_pos {n r : ℕ} (hr : 0 < r) (h : r < n) : 0 < hjLength n r :=
   List.length_pos_of_ne_nil (hjExpansion_ne_nil hr h)
 
@@ -230,8 +244,8 @@ example : hjExpansion 12 7 = [2, 4, 2] := by
 
 /-! ### Rational evaluation -/
 
-/-- Evaluate a Hirzebruch–Jung digit list `[[b₁, …, bₗ]]` in `ℚ`:
-`[] ↦ 0`, `[b] ↦ b`, and `b :: c :: cs ↦ b - ([[c, …]])⁻¹`. -/
+/-- Evaluate a Hirzebruch–Jung digit list $`[[b_1, \ldots, b_l]]` in $`\mathbb{Q}`:
+$`[] \mapsto 0`, $`[b] \mapsto b`, and $`b :: c :: cs \mapsto b - ([[c, \ldots]])^{-1}`. -/
 def hjEval : List ℕ → ℚ
   | [] => 0
   | [b] => (b : ℚ)
@@ -251,15 +265,15 @@ theorem hjEval_cons_cons (b c : ℕ) (cs : List ℕ) :
     hjEval (b :: c :: cs) = (b : ℚ) - (hjEval (c :: cs))⁻¹ := by
   rw [hjEval]
 
-/-- Evaluation of `b :: cs` (using `0⁻¹ = 0` in `ℚ` when `cs = []`). -/
+/-- Evaluation of {lean}`b :: cs` (using $`0^{-1} = 0` in $`\mathbb{Q}` when {lean}`cs = []`). -/
 theorem hjEval_cons (b : ℕ) (cs : List ℕ) :
     hjEval (b :: cs) = (b : ℚ) - (hjEval cs)⁻¹ := by
   cases cs with
   | nil => simp
   | cons c cs' => rw [hjEval]
 
-/-- Every nonempty list of integers at least `2` evaluates to a rational strictly greater
-than `1`. -/
+/-- Every nonempty list of integers at least $`2` evaluates to a rational strictly greater
+than $`1`. -/
 theorem one_lt_hjEval {L : List ℕ} (hL : L ≠ []) (hb : ∀ b ∈ L, 2 ≤ b) :
     1 < hjEval L := by
   induction L with
@@ -277,7 +291,8 @@ theorem one_lt_hjEval {L : List ℕ} (hL : L ≠ []) (hb : ∀ b ∈ L, 2 ≤ b)
       rw [hjEval_cons_cons]
       linarith
 
-/-- For `r < n`, the Hirzebruch–Jung expansion `hjExpansion n r` evaluates back to `n / r`. -/
+/-- For $`r < n`, the Hirzebruch–Jung expansion {lean}`hjExpansion n r` evaluates back to $`n / r`.
+-/
 theorem hjEval_hjExpansion {n r : ℕ} (h : r < n) :
     hjEval (hjExpansion n r) = (n : ℚ) / r := by
   induction n, r using hjExpansion_ind with
@@ -308,7 +323,8 @@ theorem hjEval_hjExpansion {n r : ℕ} (h : r < n) :
 
 /-! ### Scaling invariance -/
 
-/-- `hjExpansion` is invariant under multiplying both arguments by a nonzero natural number. -/
+/-- {name}`hjExpansion` is invariant under multiplying both arguments by a nonzero natural number.
+-/
 theorem hjExpansion_mul_left (k n r : ℕ) (hk : k ≠ 0) :
     hjExpansion (k * n) (k * r) = hjExpansion n r := by
   have hk0 : 0 < k := Nat.pos_of_ne_zero hk
@@ -330,7 +346,7 @@ theorem hjExpansion_mul_left (k n r : ℕ) (hk : k ≠ 0) :
       rw [hmul, ← Nat.mul_sub_left_distrib]
     rw [hrem, ih]
 
-/-- Dividing both arguments by `Nat.gcd n r` preserves `hjExpansion`. -/
+/-- Dividing both arguments by {lean}`Nat.gcd n r` preserves {name}`hjExpansion`. -/
 theorem hjExpansion_div_gcd (n r : ℕ) :
     hjExpansion (n / n.gcd r) (r / n.gcd r) = hjExpansion n r := by
   set d := n.gcd r
@@ -345,15 +361,15 @@ theorem hjExpansion_div_gcd (n r : ℕ) :
 
 /-! ### Matrix representation and reversal symmetry -/
 
-/-- The `SL(2, ℤ)` step matrix `ModularGroup.T ^ b * ModularGroup.S`, with underlying matrix
-`!![b, -1; 1, 0]`. -/
+/-- The $`\operatorname{SL}(2, \mathbb{Z})` step matrix {lean}`ModularGroup.T ^ b * ModularGroup.S`,
+with underlying matrix {lean}`!![b, -1; 1, 0]`. -/
 def hjStepMatrix (b : ℤ) : SL(2, ℤ) :=
   ModularGroup.T ^ b * ModularGroup.S
 
 theorem hjStepMatrix_def (b : ℤ) : hjStepMatrix b = ModularGroup.T ^ b * ModularGroup.S :=
   (rfl)
 
-/-- Underlying `2 × 2` matrix of `hjStepMatrix b`. -/
+/-- Underlying $`2 \times 2` matrix of {lean}`hjStepMatrix b`. -/
 theorem coe_hjStepMatrix (b : ℤ) :
     (hjStepMatrix b : Matrix (Fin 2) (Fin 2) ℤ) = !![b, -1; 1, 0] := by
   rw [hjStepMatrix, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow,
@@ -376,8 +392,9 @@ theorem hjStepMatrix_one_zero (b : ℤ) : hjStepMatrix b 1 0 = 1 := by
 theorem hjStepMatrix_one_one (b : ℤ) : hjStepMatrix b 1 1 = 0 := by
   simp [coe_hjStepMatrix]
 
-/-- The `SL(2, ℤ)` matrix product `∏ b ∈ L, ModularGroup.T ^ (b : ℤ) * ModularGroup.S`
-associated with a digit list `L`. -/
+/-- The $`\operatorname{SL}(2, \mathbb{Z})` matrix product
+{lean}`(L.map fun b => ModularGroup.T ^ (b : ℤ) * ModularGroup.S).prod` associated with a digit list
+{lean}`L`. -/
 def hjMatrix (L : List ℕ) : SL(2, ℤ) :=
   (L.map fun b => hjStepMatrix (b : ℤ)).prod
 
@@ -395,34 +412,34 @@ theorem hjMatrix_append (L₁ L₂ : List ℕ) :
     hjMatrix (L₁ ++ L₂) = hjMatrix L₁ * hjMatrix L₂ := by
   simp [hjMatrix]
 
-/-- The `(0, 0)` entry of `hjStepMatrix b * M`. -/
+/-- The $`(0, 0)` entry of {lean}`hjStepMatrix b * M`. -/
 @[simp]
 theorem hjStepMatrix_mul_apply_zero_zero (b : ℤ) (M : SL(2, ℤ)) :
     (hjStepMatrix b * M) 0 0 = b * M 0 0 - M 1 0 := by
   simp [Matrix.SpecialLinearGroup.coe_mul, coe_hjStepMatrix, Matrix.mul_apply,
     Fin.sum_univ_two, sub_eq_add_neg]
 
-/-- The `(0, 1)` entry of `hjStepMatrix b * M`. -/
+/-- The $`(0, 1)` entry of {lean}`hjStepMatrix b * M`. -/
 @[simp]
 theorem hjStepMatrix_mul_apply_zero_one (b : ℤ) (M : SL(2, ℤ)) :
     (hjStepMatrix b * M) 0 1 = b * M 0 1 - M 1 1 := by
   simp [Matrix.SpecialLinearGroup.coe_mul, coe_hjStepMatrix, Matrix.mul_apply,
     Fin.sum_univ_two, sub_eq_add_neg]
 
-/-- The `(1, 0)` entry of `hjStepMatrix b * M`. -/
+/-- The $`(1, 0)` entry of {lean}`hjStepMatrix b * M`. -/
 @[simp]
 theorem hjStepMatrix_mul_apply_one_zero (b : ℤ) (M : SL(2, ℤ)) :
     (hjStepMatrix b * M) 1 0 = M 0 0 := by
   simp [Matrix.SpecialLinearGroup.coe_mul, coe_hjStepMatrix, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The `(1, 1)` entry of `hjStepMatrix b * M`. -/
+/-- The $`(1, 1)` entry of {lean}`hjStepMatrix b * M`. -/
 @[simp]
 theorem hjStepMatrix_mul_apply_one_one (b : ℤ) (M : SL(2, ℤ)) :
     (hjStepMatrix b * M) 1 1 = M 0 1 := by
   simp [Matrix.SpecialLinearGroup.coe_mul, coe_hjStepMatrix, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- Sign and ordering inequalities for the entries of `hjMatrix L` when `L ≠ []` and all digits are
-at least `2`. -/
+/-- Sign and ordering inequalities for the entries of {lean}`hjMatrix L` when $`L \ne []` and all
+digits are at least $`2`. -/
 theorem hjMatrix_entries {L : List ℕ} (hL : L ≠ []) (hb : ∀ b ∈ L, 2 ≤ b) :
     0 < hjMatrix L 1 0 ∧ hjMatrix L 1 0 < hjMatrix L 0 0 ∧
       0 < -hjMatrix L 0 1 ∧ 0 ≤ -hjMatrix L 1 1 ∧
@@ -449,7 +466,7 @@ theorem hjMatrix_entries {L : List ℕ} (hL : L ≠ []) (hb : ∀ b ∈ L, 2 ≤
       have hlt : -(b * M 0 1 - M 1 1) < b * M 0 0 - M 1 0 := by nlinarith
       refine ⟨by omega, hP00, by nlinarith, by omega, by nlinarith, hlt⟩
 
-/-- Recovering `L` as `hjExpansion` of the first column of `hjMatrix L`. -/
+/-- Recovering {lean}`L` as {name}`hjExpansion` of the first column of {lean}`hjMatrix L`. -/
 theorem hjExpansion_hjMatrix {L : List ℕ} (hb : ∀ b ∈ L, 2 ≤ b) :
     hjExpansion (hjMatrix L 0 0).natAbs (hjMatrix L 1 0).natAbs = L := by
   induction L with
@@ -488,8 +505,8 @@ theorem hjExpansion_hjMatrix {L : List ℕ} (hb : ∀ b ∈ L, 2 ≤ b) :
       rw [hP_nat, hQ_nat, hjExpansion_of_lt (hqp.1.trans hqp.2) hlt_pq, hdiv,
         Nat.sub_sub_self hqbp, ih_rec]
 
-/-- When `r < n` and `Nat.Coprime n r`, the first column of `hjMatrix (hjExpansion n r)`
-is `(n, r)`. -/
+/-- When $`r < n` and {lean}`Nat.Coprime n r`, the first column of
+{lean}`hjMatrix (hjExpansion n r)` is $`(n, r)`. -/
 theorem hjMatrix_hjExpansion_col0 {n r : ℕ} (h : r < n) (hcop : Nat.Coprime n r) :
     hjMatrix (hjExpansion n r) 0 0 = (n : ℤ) ∧
     hjMatrix (hjExpansion n r) 1 0 = (r : ℤ) := by
@@ -523,8 +540,8 @@ theorem hjMatrix_hjExpansion_col0 {n r : ℕ} (h : r < n) (hcop : Nat.Coprime n 
       zify [hnb]
       ring
 
-/-- The first column of `hjMatrix (hjExpansion n r)` equals `(n / d, r / d)` for `r < n`,
-where `d = Nat.gcd n r`. -/
+/-- The first column of {lean}`hjMatrix (hjExpansion n r)` equals $`(n / d, r / d)` for $`r < n`,
+where {forward_lean}`d = Nat.gcd n r`. -/
 theorem hjMatrix_hjExpansion_col0_eq_div_gcd {n r : ℕ} (h : r < n) :
     hjMatrix (hjExpansion n r) 0 0 = ((n / n.gcd r : ℕ) : ℤ) ∧
     hjMatrix (hjExpansion n r) 1 0 = ((r / n.gcd r : ℕ) : ℤ) := by
@@ -534,8 +551,8 @@ theorem hjMatrix_hjExpansion_col0_eq_div_gcd {n r : ℕ} (h : r < n) :
   rw [← hjExpansion_div_gcd]
   exact hjMatrix_hjExpansion_col0 hlt (Nat.coprime_div_gcd_div_gcd hd)
 
-/-- Reversing a digit list corresponds to transposing `hjMatrix L` and conjugating by
-`!![1, 0; 0, -1]`. -/
+/-- Reversing a digit list corresponds to transposing {lean}`hjMatrix L` and conjugating by
+{lean}`!![1, 0; 0, -1]`. -/
 theorem hjMatrix_reverse (L : List ℕ) :
     (hjMatrix L.reverse : Matrix (Fin 2) (Fin 2) ℤ) =
       !![(1 : ℤ), 0; 0, -1] * (hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ)ᵀ *
@@ -567,7 +584,7 @@ theorem hjMatrix_reverse (L : List ℕ) :
             (hjStepMatrix (b : ℤ) : Matrix (Fin 2) (Fin 2) ℤ)ᵀ) * S := by
           rw [hSS, Matrix.mul_one]
 
-/-- The `(0, 0)` entry of `hjMatrix L.reverse` equals that of `hjMatrix L`. -/
+/-- The $`(0, 0)` entry of {lean}`hjMatrix L.reverse` equals that of {lean}`hjMatrix L`. -/
 @[simp]
 theorem hjMatrix_reverse_zero_zero (L : List ℕ) :
     hjMatrix L.reverse 0 0 = hjMatrix L 0 0 := by
@@ -576,7 +593,7 @@ theorem hjMatrix_reverse_zero_zero (L : List ℕ) :
     Matrix.mul_fin_two] at h
   simpa using h
 
-/-- The `(1, 0)` entry of `hjMatrix L.reverse` equals `-hjMatrix L 0 1`. -/
+/-- The $`(1, 0)` entry of {lean}`hjMatrix L.reverse` equals {lean}`-hjMatrix L 0 1`. -/
 @[simp]
 theorem hjMatrix_reverse_one_zero (L : List ℕ) :
     hjMatrix L.reverse 1 0 = -hjMatrix L 0 1 := by
@@ -585,8 +602,8 @@ theorem hjMatrix_reverse_one_zero (L : List ℕ) :
     Matrix.mul_fin_two] at h
   simpa using h
 
-/-- Reversal symmetry of the Hirzebruch–Jung expansion: if `r, r' < n` and `r * r' ≡ 1 [MOD n]`,
-then `hjExpansion n r' = (hjExpansion n r).reverse`. -/
+/-- Reversal symmetry of the Hirzebruch–Jung expansion: if $`r, r' < n` and
+{lean}`r * r' ≡ 1 [MOD n]`, then {lean}`hjExpansion n r' = (hjExpansion n r).reverse`. -/
 theorem hjExpansion_reverse {n r r' : ℕ} (hr : r < n) (hr' : r' < n)
     (hmod : r * r' ≡ 1 [MOD n]) :
     hjExpansion n r' = (hjExpansion n r).reverse := by
@@ -631,7 +648,7 @@ theorem hjExpansion_reverse {n r r' : ℕ} (hr : r < n) (hr' : r' < n)
 
 /-! ### Two closed forms -/
 
-/-- The expansion of `n / 1` is the single digit `n`, for `1 < n`. -/
+/-- The expansion of $`n / 1` is the single digit {lean}`n`, for $`1 < n`. -/
 theorem hjExpansion_one_right {n : ℕ} (hn : 1 < n) : hjExpansion n 1 = [n] := by
   rw [hjExpansion_of_lt Nat.one_pos hn, ceilDiv_one, mul_one, Nat.sub_self, hjExpansion_zero]
 
@@ -657,7 +674,7 @@ private lemma hjExpansion_replicate_two (k m m' : ℕ) (hm : 0 < m) :
     rw [hadd, hjExpansion_of_lt hv0 hvu, hdiv, hrem, ih]
     simp [List.replicate_succ]
 
-/-- The expansion of `n / (n - 1)` is `n - 1` digits `2`. -/
+/-- The expansion of $`n / (n - 1)` is $`n - 1` digits $`2`. -/
 theorem hjExpansion_self_sub_one (n : ℕ) : hjExpansion n (n - 1) = List.replicate (n - 1) 2 := by
   cases n with
   | zero => simp
@@ -669,14 +686,14 @@ section Recurrence
 
 variable {M N : Type*} [AddCommGroup M] [AddCommGroup N]
 
-/-- The sequence `u₀ = u`, `u₁ = v`, `u_{i+2} = b_{i+1} • u_{i+1} - u_i` driven by a digit list
-`L = [b₁, …, bₗ]`. The entries `u₀, …, u_{ℓ+1}` are the meaningful ones; past the end of the list
-the sequence is totalized to stay at `u_{ℓ+1}`.
+/-- The sequence $`u_0 = u`, $`u_1 = v`, $`u_{i+2} = b_{i+1} \cdot u_{i+1} - u_i` driven by a digit
+list $`L = [b_1, \ldots, b_l]`. The entries $`u_0, \ldots, u_{\mathcal{l}+1}` are the meaningful
+ones; past the end of the list the sequence is totalized to stay at $`u_{\mathcal{l}+1}`.
 
-Started from `(n, r)` on `hjExpansion n r` it runs through the successive remainders of the
-Hirzebruch–Jung algorithm (`hjSeq_hjExpansion_length`, `hjSeq_hjExpansion_length_add_one`).
-Started from points of the plane it produces the points `Pᵢ` of the resolution of a cyclic
-quotient singularity. -/
+Started from $`(n, r)` on {forward_lean}`hjExpansion n r` it runs through the successive remainders
+of the Hirzebruch–Jung algorithm ({forward}`hjSeq_hjExpansion_length`,
+{forward}`hjSeq_hjExpansion_length_add_one`). Started from points of the plane it produces the
+points $`P_i` of the resolution of a cyclic quotient singularity. -/
 def hjSeq : List ℕ → M → M → ℕ → M
   | _, u, _, 0 => u
   | [], _, v, _ + 1 => v
@@ -697,7 +714,7 @@ theorem hjSeq_cons_add_one (b : ℕ) (L : List ℕ) (u v : M) (i : ℕ) :
 theorem hjSeq_one (L : List ℕ) (u v : M) : hjSeq L u v 1 = v := by
   cases L <;> simp
 
-/-- The defining recurrence `u_{i+2} = b_{i+1} • u_{i+1} - u_i`, for each digit of the list. -/
+/-- The defining recurrence $`u_{i+2} = b_{i+1} \cdot u_{i+1} - u_i`, for each digit of the list. -/
 theorem hjSeq_add_two {L : List ℕ} {i : ℕ} (h : i < L.length) (u v : M) :
     hjSeq L u v (i + 2) = L[i] • hjSeq L u v (i + 1) - hjSeq L u v i := by
   induction L generalizing u v i with
@@ -717,8 +734,8 @@ theorem map_hjSeq (f : M →+ N) (L : List ℕ) (u v : M) (i : ℕ) :
   | nil => cases i <;> simp
   | cons b L ih => cases i <;> simp [ih, map_sub, map_nsmul]
 
-/-- The determinant `xᵢ yᵢ₊₁ - xᵢ₊₁ yᵢ` of two solutions of the recurrence is constant along the
-digit list. -/
+/-- The determinant $`x_i y_{i+1} - x_{i+1} y_i` of two solutions of the recurrence is constant
+along the digit list. -/
 theorem hjSeq_mul_sub_mul {R : Type*} [CommRing R] {L : List ℕ} {i : ℕ} (hi : i ≤ L.length)
     (x₀ x₁ y₀ y₁ : R) :
     hjSeq L x₀ x₁ i * hjSeq L y₀ y₁ (i + 1) - hjSeq L x₀ x₁ (i + 1) * hjSeq L y₀ y₁ i =
@@ -736,8 +753,8 @@ private theorem ceilDiv_nsmul_sub_eq_natCast {n r : ℕ} (h : n ≤ n ⌈/⌉ r 
   push_cast [h]
   ring
 
-/-- Started from `(n, r)`, the recurrence on `hjExpansion n r` ends at the last nonzero remainder
-`gcd n r` of the Hirzebruch–Jung algorithm. -/
+/-- Started from $`(n, r)`, the recurrence on {lean}`hjExpansion n r` ends at the last nonzero
+remainder {lean}`gcd n r` of the Hirzebruch–Jung algorithm. -/
 theorem hjSeq_hjExpansion_length {n r : ℕ} (h : r < n) :
     hjSeq (hjExpansion n r) (n : ℤ) r (hjExpansion n r).length = n.gcd r := by
   induction n, r using hjExpansion_ind with
@@ -748,8 +765,8 @@ theorem hjSeq_hjExpansion_length {n r : ℕ} (h : r < n) :
     rw [hjExpansion_of_lt hr0 hnr, List.length_cons, hjSeq_cons_add_one,
       ceilDiv_nsmul_sub_eq_natCast hnb, ih hr'lt, Nat.gcd_mul_right_sub_right hnb, Nat.gcd_comm]
 
-/-- Started from `(n, r)`, the recurrence on `hjExpansion n r` reaches the remainder `0` one step
-after the last digit. -/
+/-- Started from $`(n, r)`, the recurrence on {lean}`hjExpansion n r` reaches the remainder $`0` one
+step after the last digit. -/
 theorem hjSeq_hjExpansion_length_add_one {n r : ℕ} (h : r < n) :
     hjSeq (hjExpansion n r) (n : ℤ) r ((hjExpansion n r).length + 1) = 0 := by
   induction n, r using hjExpansion_ind with
@@ -761,9 +778,10 @@ theorem hjSeq_hjExpansion_length_add_one {n r : ℕ} (h : r < n) :
       ceilDiv_nsmul_sub_eq_natCast hnb]
     exact ih hr'lt
 
-/-- **The recurrence started from `(1, [[L]]⁻¹)` vanishes one step after the last digit.** For a
-digit list `L = [b₁, …, bₗ]` with every digit at least `2`, the sequence `u₀ = 1`,
-`u₁ = [[b₁, …, bₗ]]⁻¹`, `u_{i+2} = b_{i+1} u_{i+1} - u_i` has `u_{ℓ+1} = 0`. -/
+/-- *The recurrence started from $`(1, [[L]]^{-1})` vanishes one step after the last digit.* For a
+digit list $`L = [b_1, \ldots, b_l]` with every digit at least $`2`, the sequence $`u_0 = 1`,
+$`u_1 = [[b_1, \ldots, b_l]]^{-1}`, $`u_{i+2} = b_{i+1} u_{i+1} - u_i` has $`u_{\mathcal{l}+1} = 0`.
+-/
 theorem hjSeq_one_inv_hjEval_length_add_one {L : List ℕ} (hb : ∀ b ∈ L, 2 ≤ b) :
     hjSeq L (1 : ℚ) (hjEval L)⁻¹ (L.length + 1) = 0 := by
   induction L with
@@ -787,10 +805,10 @@ theorem hjSeq_one_inv_hjEval_length_add_one {L : List ℕ} (hb : ∀ b ∈ L, 2 
 
 end Recurrence
 
-/-! ### Comparison with regular continued fractions (`GenContFract.of`) -/
+/-! ### Comparison with regular continued fractions ({name}`GenContFract.of`) -/
 
 /-- Hirzebruch's conversion from a list of regular continued fraction partial quotients
-`[a₀, a₁, …, aₖ]` to Hirzebruch–Jung minus continued fraction digits. -/
+$`[a_0, a_1, \ldots, a_k]` to Hirzebruch–Jung minus continued fraction digits. -/
 def regToHJ : List ℕ → List ℕ
   | [] => []
   | [a] => [a]
@@ -840,7 +858,7 @@ private lemma hjExpansion_mod_step {n r : ℕ} (hr0 : 0 < r) (h : r < n) (hm0 : 
   rw [hjExpansion_of_lt hr0 h, hceil, hrem, hrm_eq, hr_eq,
     hjExpansion_replicate_two (a₁ - 1) m m' hm0, List.cons_append]
 
-/-- For `r < n`, `hjExpansion n r` equals `regToHJ (TauCeti.euclidQuotients n r)`. -/
+/-- For $`r < n`, {lean}`hjExpansion n r` equals {lean}`regToHJ (TauCeti.euclidQuotients n r)`. -/
 theorem hjExpansion_eq_regToHJ_euclidQuotients {n r : ℕ} (h : r < n) :
     hjExpansion n r = regToHJ (TauCeti.euclidQuotients n r) := by
   induction r using Nat.strong_induction_on generalizing n with
@@ -874,9 +892,9 @@ theorem hjExpansion_eq_regToHJ_euclidQuotients {n r : ℕ} (h : r < n) :
             Nat.add_mod_right m m'] at ih'
           exact ih'
 
-/-- Comparison with Mathlib's regular continued fraction: for `0 < r < n`, if
-`GenContFract.of ((n : ℚ) / r)` has head `a₀` and partial denominators `as`, then
-`hjExpansion n r = regToHJ (a₀ :: as)`. -/
+/-- Comparison with Mathlib's regular continued fraction: for $`0 < r < n`, if
+{lean}`GenContFract.of ((n : ℚ) / r)` has head {lean}`a₀` and partial denominators {lean}`as`, then
+{lean}`hjExpansion n r = regToHJ (a₀ :: as)`. -/
 theorem hjExpansion_eq_regToHJ_of_genContFract {n r a₀ : ℕ} {as : List ℕ}
     (hr : 0 < r) (h : r < n)
     (hh : (GenContFract.of ((n : ℚ) / r)).h = (a₀ : ℤ))

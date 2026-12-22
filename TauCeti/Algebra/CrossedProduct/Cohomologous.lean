@@ -7,44 +7,53 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.Basic
 import Mathlib.LinearAlgebra.Basis.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomologous cocycles give isomorphic crossed products
 
-Two `2`-cocycles `z` and `w` of `Aut_K(L)` with values in `Lˣ` are **cohomologous** when they
-differ by the coboundary of a function `b : Aut_K(L) → Lˣ`:
-`w(σ, τ) = z(σ, τ) · σ(b(τ)) · b(στ)⁻¹ · b(σ)`.
-In Mathlib's language this says that the pointwise quotient `w / z` satisfies
-`groupCohomology.IsMulCoboundary₂`, and that is how `TauCeti.TwoCocycle.Cohomologous` is defined;
-`TauCeti.TwoCocycle.cohomologous_iff` is the explicit formula.
+Two $`2`-cocycles $`z` and $`w` of $`\operatorname{Aut}_K(L)` with values in $`L^x` are
+*cohomologous* when they differ by the coboundary of a function
+$`b : \operatorname{Aut}_K(L) \to L^x`:
+$`w(\sigma, \tau) = z(\sigma, \tau) \cdot \sigma(b(\tau)) \cdot b(\sigma\tau)^{-1} \cdot b(\sigma)`.
+In Mathlib's language this says that the pointwise quotient $`w / z` satisfies
+{name}`groupCohomology.IsMulCoboundary₂`, and that is how {forward}`TauCeti.TwoCocycle.Cohomologous`
+is defined; {forward}`TauCeti.TwoCocycle.cohomologous_iff` is the explicit formula.
 
-The crossed products of cohomologous cocycles are isomorphic as `K`-algebras: the `L`-linear
-map `u'_σ ↦ b(σ) · u_σ` from the crossed product of `w` to that of `z` is multiplicative, because
-`(b(σ) · u_σ) · (b(τ) · u_τ) = (b(σ) · σ(b(τ)) · z(σ, τ)) · u_{στ} = (w(σ, τ) · b(στ)) · u_{στ}`
-is its value on `u'_σ · u'_τ = w(σ, τ) · u'_{στ}`.
+The crossed products of cohomologous cocycles are isomorphic as $`K`-algebras: the $`L`-linear map
+$`u'_{\sigma} \mapsto b(\sigma) \cdot u_{\sigma}` from the crossed product of $`w` to that of $`z`
+is multiplicative, because
+$`(b(\sigma) \cdot u_{\sigma}) \cdot (b(\tau) \cdot u_{\tau}) = (b(\sigma) \cdot \sigma(b(\tau)) \cdot z(\sigma, \tau)) \cdot u_{\sigma\tau} = (w(\sigma, \tau) \cdot b(\sigma\tau)) \cdot u_{\sigma\tau}`
+is its value on $`u'_{\sigma} \cdot u'_{\tau} = w(\sigma, \tau) \cdot u'_{\sigma\tau}`.
 
 ## Main definitions
 
-* `TauCeti.TwoCocycle.Cohomologous z w`: the cocycles `z` and `w` differ by a coboundary.
-* `TauCeti.CrossedProduct.algEquivOfCoboundary b h`: for `w / z` the coboundary of `b`, the
-  `L`-linear `K`-algebra isomorphism `CrossedProduct w ≃ₐ[K] CrossedProduct z` sending `u'_σ` to
-  `b(σ) · u_σ`.
+* {forward}`TauCeti.TwoCocycle.Cohomologous` applied to $`z` and $`w`: the cocycles $`z` and $`w`
+  differ by a coboundary.
+* {forward}`TauCeti.CrossedProduct.algEquivOfCoboundary` applied to $`b` and $`h`: for $`w / z` the
+  coboundary of $`b`, the $`L`-linear $`K`-algebra isomorphism from {name}`TauCeti.CrossedProduct`
+  of $`w` to {name}`TauCeti.CrossedProduct` of $`z` sending $`u'_{\sigma}` to
+  $`b(\sigma) \cdot u_{\sigma}`.
 
 ## Main results
 
-* `TauCeti.TwoCocycle.cohomologous_iff`: being cohomologous, as the explicit formula in `L`.
-* `TauCeti.TwoCocycle.Cohomologous.refl`, `.symm`, `.trans`: it is an equivalence relation.
-* `TauCeti.TwoCocycle.cohomologous_iff_one_cohomologous_div`: `z` and `w` are cohomologous exactly
-  when `w / z` is cohomologous to the trivial cocycle.
-* `TauCeti.TwoCocycle.Cohomologous.comap`: inflation along a compatible pair preserves being
-  cohomologous.
-* `TauCeti.CrossedProduct.nonempty_algEquiv_of_cohomologous`: the crossed products of
-  cohomologous cocycles are isomorphic `K`-algebras.
+* {forward}`TauCeti.TwoCocycle.cohomologous_iff`: being cohomologous, as the explicit formula in
+  $`L`.
+* {forward}`TauCeti.TwoCocycle.Cohomologous.refl`, {forward}`TauCeti.TwoCocycle.Cohomologous.symm`,
+  {forward}`TauCeti.TwoCocycle.Cohomologous.trans`: it is an equivalence relation.
+* {forward}`TauCeti.TwoCocycle.cohomologous_iff_one_cohomologous_div`: $`z` and $`w` are
+  cohomologous exactly when $`w / z` is cohomologous to the trivial cocycle.
+* {forward}`TauCeti.TwoCocycle.Cohomologous.comap`: inflation along a compatible pair preserves
+  being cohomologous.
+* {forward}`TauCeti.CrossedProduct.nonempty_algEquiv_of_cohomologous`: the crossed products of
+  cohomologous cocycles are isomorphic $`K`-algebras.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -59,21 +68,23 @@ variable {K : Type u} [CommSemiring K] {L : Type v} [CommRing L] [Algebra K L]
 
 namespace TwoCocycle
 
-/-- Two `2`-cocycles `z` and `w` are **cohomologous** when their pointwise quotient `w / z` is a
-multiplicative `2`-coboundary, that is `w(σ, τ) = z(σ, τ) · σ(b(τ)) · b(στ)⁻¹ · b(σ)` for some
-`b : Aut_K(L) → Lˣ`; see `TwoCocycle.cohomologous_iff`. -/
+/-- Two $`2`-cocycles {lean}`z` and {lean}`w` are *cohomologous* when their pointwise quotient
+$`w / z` is a multiplicative $`2`-coboundary, that is
+$`w(\sigma, \tau) = z(\sigma, \tau) \cdot \sigma(b(\tau)) \cdot b(\sigma\tau)^{-1} \cdot b(\sigma)`
+for some $`b : \operatorname{Aut}_K(L) \to L^x`; see {forward}`TwoCocycle.cohomologous_iff`. -/
 def Cohomologous (z w : TwoCocycle K L) : Prop :=
   IsMulCoboundary₂ fun p : (L ≃ₐ[K] L) × (L ≃ₐ[K] L) => w.toFun p.1 p.2 / z.toFun p.1 p.2
 
-/-- The explicit multiplicative coboundary predicate underlying `TwoCocycle.Cohomologous`. -/
+/-- The explicit multiplicative coboundary predicate underlying {name}`TwoCocycle.Cohomologous`. -/
 theorem cohomologous_def {z w : TwoCocycle K L} :
     z.Cohomologous w ↔
       IsMulCoboundary₂ fun p : (L ≃ₐ[K] L) × (L ≃ₐ[K] L) =>
         w.toFun p.1 p.2 / z.toFun p.1 p.2 :=
   Iff.rfl
 
-/-- The cocycles `z` and `w` are cohomologous if and only if
-`w(σ, τ) = z(σ, τ) · σ(b(τ)) · b(στ)⁻¹ · b(σ)` for some `b : Aut_K(L) → Lˣ`. -/
+/-- The cocycles {lean}`z` and {lean}`w` are cohomologous if and only if
+$`w(\sigma, \tau) = z(\sigma, \tau) \cdot \sigma(b(\tau)) \cdot b(\sigma\tau)^{-1} \cdot b(\sigma)`
+for some $`b : \operatorname{Aut}_K(L) \to L^x`. -/
 theorem cohomologous_iff {z w : TwoCocycle K L} :
     z.Cohomologous w ↔ ∃ b : (L ≃ₐ[K] L) → Lˣ, ∀ σ τ : L ≃ₐ[K] L,
       (w.toFun σ τ : L) = z.toFun σ τ * σ (b τ : L) * (↑(b (σ * τ))⁻¹ : L) * b σ := by
@@ -111,7 +122,7 @@ theorem Cohomologous.trans {z w v : TwoCocycle K L} (h₁ : z.Cohomologous w)
   ac_rfl
 
 /-- Two cocycles are cohomologous exactly when their quotient is cohomologous to the trivial
-cocycle, that is, when `w / z` is a coboundary. -/
+cocycle, that is, when $`w / z` is a coboundary. -/
 theorem cohomologous_iff_one_cohomologous_div {z w : TwoCocycle K L} :
     z.Cohomologous w ↔ (1 : TwoCocycle K L).Cohomologous (w / z) := by
   simp only [cohomologous_def, toFun_div, toFun_one, div_one]
@@ -121,8 +132,8 @@ section Comap
 variable {M : Type w} [CommRing M] [Algebra K M] (f : (M ≃ₐ[K] M) →* (L ≃ₐ[K] L))
   (ι : L →ₐ[K] M) (hf : ∀ g x, ι (f g x) = g (ι x))
 
-/-- Inflation preserves being cohomologous: if `w / z` is the coboundary of `b`, then the
-inflation of `w / z` is the coboundary of `g ↦ ι (b (f g))`. -/
+/-- Inflation preserves being cohomologous: if $`w / z` is the coboundary of $`b`, then the
+inflation of $`w / z` is the coboundary of $`g \mapsto \iota(b(f(g)))`. -/
 theorem Cohomologous.comap {z w : TwoCocycle K L} (h : z.Cohomologous w) :
     (z.comap f ι hf).Cohomologous (w.comap f ι hf) := by
   obtain ⟨b, hb⟩ := cohomologous_iff.1 h
@@ -139,8 +150,9 @@ variable {z w : TwoCocycle K L} (b : (L ≃ₐ[K] L) → Lˣ)
   (h : ∀ σ τ : L ≃ₐ[K] L, σ • b τ / b (σ * τ) * b σ = w.toFun σ τ / z.toFun σ τ)
 
 variable (z w) in
-/-- The `L`-linear isomorphism `x · u'_σ ↦ (x · b(σ)) · u_σ` underlying
-`CrossedProduct.algEquivOfCoboundary`. -/
+/-- The {lean}`L`-linear isomorphism
+$`x \cdot u'_{\sigma} \mapsto (x \cdot b(\sigma)) \cdot u_{\sigma}` underlying
+{forward}`CrossedProduct.algEquivOfCoboundary`. -/
 private noncomputable def linearEquivOfCoboundary : CrossedProduct w ≃ₗ[L] CrossedProduct z :=
   (basis w).equiv ((basis z).unitsSMul b) (Equiv.refl _)
 
@@ -150,7 +162,7 @@ private theorem linearEquivOfCoboundary_smul_basis (σ : L ≃ₐ[K] L) (x : L) 
     Module.Basis.unitsSMul_apply, Units.smul_def, smul_smul]
 
 include h in
-/-- The multiplication identity behind `CrossedProduct.algEquivOfCoboundary`. -/
+/-- The multiplication identity behind {forward}`CrossedProduct.algEquivOfCoboundary`. -/
 private theorem linearEquivOfCoboundary_mul (a a' : CrossedProduct w) :
     linearEquivOfCoboundary z w b (a * a') =
       linearEquivOfCoboundary z w b a * linearEquivOfCoboundary z w b a' := by
@@ -171,42 +183,45 @@ private theorem linearEquivOfCoboundary_mul (a a' : CrossedProduct w) :
     rw [hw, map_mul]
     linear_combination (x * σ y * σ (b τ : L) * b σ * z.toFun σ τ) * Units.inv_mul (b (σ * τ))
 
-/-- **Cohomologous cocycles have isomorphic crossed products.** If `w / z` is the coboundary of
-`b : Aut_K(L) → Lˣ`, that is `w(σ, τ) = z(σ, τ) · σ(b(τ)) · b(στ)⁻¹ · b(σ)`, then
-`x · u'_σ ↦ (x · b(σ)) · u_σ` is an isomorphism of `K`-algebras from the crossed product of `w` to
-that of `z`. -/
+/-- *Cohomologous cocycles have isomorphic crossed products.* If $`w / z` is the coboundary of
+$`b : \operatorname{Aut}_K(L) \to L^x`, that is
+$`w(\sigma, \tau) = z(\sigma, \tau) \cdot \sigma(b(\tau)) \cdot b(\sigma\tau)^{-1} \cdot b(\sigma)`,
+then $`x \cdot u'_{\sigma} \mapsto (x \cdot b(\sigma)) \cdot u_{\sigma}` is an isomorphism of
+{lean}`K`-algebras from the crossed product of {lean}`w` to that of {lean}`z`. -/
 noncomputable def algEquivOfCoboundary : CrossedProduct w ≃ₐ[K] CrossedProduct z :=
   .ofLinearEquiv ((linearEquivOfCoboundary z w b).restrictScalars K)
     (linearEquivOfCoboundary_mul b h)
 
-/-- As a function, `CrossedProduct.algEquivOfCoboundary b h` is
-`linearEquivOfCoboundary z w b`: `AlgEquiv.ofLinearEquiv` and `LinearEquiv.restrictScalars` do not
-change the underlying function, so this holds by `rfl`. -/
+/-- As a function, {lean}`CrossedProduct.algEquivOfCoboundary b h` is
+{lean}`linearEquivOfCoboundary z w b`: {name}`AlgEquiv.ofLinearEquiv` and
+{name}`LinearEquiv.restrictScalars` do not change the underlying function, so this holds by
+{name}`rfl`. -/
 private theorem coe_algEquivOfCoboundary :
     ⇑(algEquivOfCoboundary b h) = linearEquivOfCoboundary z w b :=
   rfl
 
-/-- `CrossedProduct.algEquivOfCoboundary` sends `u'_σ` to `b(σ) · u_σ`. -/
+/-- {name}`CrossedProduct.algEquivOfCoboundary` sends $`u'_{\sigma}` to
+$`b(\sigma) \cdot u_{\sigma}`. -/
 @[simp]
 theorem algEquivOfCoboundary_basis (σ : L ≃ₐ[K] L) :
     algEquivOfCoboundary b h (basis w σ) = (b σ : L) • basis z σ := by
   rw [coe_algEquivOfCoboundary, ← one_smul L (basis w σ), linearEquivOfCoboundary_smul_basis,
     one_mul]
 
-/-- `CrossedProduct.algEquivOfCoboundary` is `L`-linear. -/
+/-- {name}`CrossedProduct.algEquivOfCoboundary` is {lean}`L`-linear. -/
 @[simp]
 theorem algEquivOfCoboundary_smul (x : L) (a : CrossedProduct w) :
     algEquivOfCoboundary b h (x • a) = x • algEquivOfCoboundary b h a := by
   rw [coe_algEquivOfCoboundary, map_smul]
 
-/-- `CrossedProduct.algEquivOfCoboundary` restricts to the identity on the embedded copies of
-`L`. -/
+/-- {name}`CrossedProduct.algEquivOfCoboundary` restricts to the identity on the embedded copies of
+{lean}`L`. -/
 @[simp]
 theorem algEquivOfCoboundary_inc (x : L) : algEquivOfCoboundary b h (inc w x) = inc z x := by
   rw [← mul_one (inc w x), ← smul_def, algEquivOfCoboundary_smul, map_one, smul_def, mul_one]
 
-/-- The coordinates of `CrossedProduct.algEquivOfCoboundary b h a` are those of `a`, the
-`σ`-th one multiplied by `b(σ)`. -/
+/-- The coordinates of {lean}`CrossedProduct.algEquivOfCoboundary b h a` are those of {lean}`a`, the
+{lean}`σ`-th one multiplied by $`b(\sigma)`. -/
 @[simp]
 theorem repr_algEquivOfCoboundary (a : CrossedProduct w) (σ : L ≃ₐ[K] L) :
     (basis z).repr (algEquivOfCoboundary b h a) σ = (basis w).repr a σ * b σ := by
@@ -218,7 +233,7 @@ theorem repr_algEquivOfCoboundary (a : CrossedProduct w) (σ : L ≃ₐ[K] L) :
   rw [Module.Basis.repr_unitsSMul, inv_smul_eq_iff, Units.smul_def, smul_eq_mul] at hσ
   rw [hσ, mul_comm]
 
-/-- **The crossed products of cohomologous cocycles are isomorphic `K`-algebras.** -/
+/-- *The crossed products of cohomologous cocycles are isomorphic {lean}`K`-algebras.* -/
 theorem nonempty_algEquiv_of_cohomologous (hzw : z.Cohomologous w) :
     Nonempty (CrossedProduct z ≃ₐ[K] CrossedProduct w) :=
   let ⟨b, hb⟩ := hzw

@@ -9,68 +9,82 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar.BarTwistingCochain
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.DG
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Cobar.TwistingCochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A∞` morphisms into DG algebras and the universal property of `Ω Tᶜ(sA)`
+# $`A_\infty` morphisms into DG algebras and the universal property of $`\Omega T^c(sA)`
 
-Let `A` be a nonunital `A∞` algebra, whose reduced bar construction `Tᶜ(sA)` is a noncounital
-differential graded coalgebra (`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`), and let
-`D` be a nonunital differential graded algebra, regarded as an `A∞` algebra with `m₁ = d`, `m₂` the
-product and no higher operations.  The suspended Taylor components of an `A∞` morphism `f : A ⟶ D`
-form a linear map `f : Tᶜ(sA) ⟶ D` raising the degree by one, and its component equation reads
+Let $`A` be a nonunital $`A_\infty` algebra, whose reduced bar construction $`T^c(sA)` is a
+noncounital differential graded coalgebra
+({name}`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`), and let $`D` be a nonunital
+differential graded algebra, regarded as an $`A_\infty` algebra with $`m_1 = d`, $`m_2` the product
+and no higher operations. The suspended Taylor components of an $`A_\infty` morphism
+$`f : A \longrightarrow D` form a linear map $`f : T^c(sA) \longrightarrow D` raising the degree by
+one, and its component equation reads
 
-`d (f z) + ∑ σ (f z') * f z'' = f (b z)`   for `Δ z = ∑ z' ⊗ z''`,
+$`d(f(z)) + \sum \sigma(f(z')) \cdot f(z'') = f(b(z))`   for $`\Delta z = \sum z' \otimes z''`,
 
-where `b` is the bar differential, `Δ` is reduced deconcatenation, and `σ : x ↦ (-1) ^ |x| x` is
-the Koszul twist of `D`.  This is the twisting-cochain equation of
-`TauCeti.IsTwistingCochain` after a change of sign: `τ = σ ∘ f`, that is
-`τ z = (-1) ^ (|z| + 1) f z` for `z` of degree `|z|` in `Tᶜ(sA)`, satisfies
-`d τ + τ b + μ (τ ⊗ τ) Δ = 0`.  The sign comes from comparing the suspension sign of `m₂`, carried
-by the Koszul twist of the left factor, with the Koszul sign of the tensor product of two
-degree-one maps in the twisting equation.  Hence `A∞` morphisms `A ⟶ D` into any nonunital DG
-algebra are the twisting cochains `Tᶜ(sA) ⟶ D` (`TauCeti.AInfinityAlgebra.homTwistingCochainEquiv`),
-naturally in both `A` and `D`.
+where $`b` is the bar differential, $`\Delta` is reduced deconcatenation, and
+$`\sigma : x \mapsto (-1)^{|x|} x` is the Koszul twist of $`D`. This is the twisting-cochain
+equation of {name}`TauCeti.IsTwistingCochain` after a change of sign: $`\tau = \sigma \circ f`, that
+is $`\tau z = (-1)^{|z| + 1} f z` for $`z` of degree $`|z|` in $`T^c(sA)`, satisfies
+$`d \tau + \tau b + \mu (\tau \otimes \tau) \Delta = 0`. The sign comes from comparing the
+suspension sign of $`m_2`, carried by the Koszul twist of the left factor, with the Koszul sign of
+the tensor product of two degree-one maps in the twisting equation. Hence $`A_\infty` morphisms
+$`A \longrightarrow D` into any nonunital DG algebra are the twisting cochains
+$`T^c(sA) \longrightarrow D` ({forward}`TauCeti.AInfinityAlgebra.homTwistingCochainEquiv`),
+naturally in both $`A` and $`D`.
 
-When `D` is unital, composing with the cobar universal property
-`TauCeti.IsNonCounitalDGCoalgebra.cobarTwistingCochainEquiv`, `A∞` morphisms `A ⟶ D` correspond to
-DG algebra maps `Ω Tᶜ(sA) ⟶ D` (`TauCeti.AInfinityAlgebra.cobarBarHomEquiv`).  The identity of
-`Ω Tᶜ(sA)` corresponds to the canonical `A∞` morphism `A ⟶ Ω Tᶜ(sA)`
-(`TauCeti.AInfinityAlgebra.toCobarBar`), whose Taylor components are `z ↦ (-1) ^ |z| s⁻¹ z`, and
-every `A∞` morphism from `A` to a DG algebra is a DG algebra map composed with it
-(`TauCeti.AInfinityAlgebra.cobarBarHomEquiv_symm_apply`).  Applying `cobarMap` to the induced bar
-coalgebra map makes `Ω Tᶜ(s-)` functorial (`TauCeti.AInfinityHom.cobarBarMap`) and renders
-the correspondence natural in both variables; the resulting bar–cobar adjunction on the
-categories of `A∞` and DG algebras is `TauCeti.AInfinityAlgCat.cobarBarAdjunction`.  Since
-`Tᶜ(sA)` is the coaugmentation coideal of the bar construction of the augmented algebra
-`R ⊕ A`, the DG algebra `Ω Tᶜ(sA)` is the enveloping DG algebra `Ω B (R ⊕ A)`, and this is its
-universal property among nonunital `A∞` morphisms out of `A`.  It holds over any commutative ring:
-no conilpotence, flatness or field hypothesis is involved.
+When $`D` is unital, composing with the cobar universal property
+{name}`TauCeti.IsNonCounitalDGCoalgebra.cobarTwistingCochainEquiv`, $`A_\infty` morphisms
+$`A \longrightarrow D` correspond to DG algebra maps $`\Omega T^c(sA) \longrightarrow D`
+({forward}`TauCeti.AInfinityAlgebra.cobarBarHomEquiv`). The identity of $`\Omega T^c(sA)`
+corresponds to the canonical $`A_\infty` morphism $`A \longrightarrow \Omega T^c(sA)`
+({forward}`TauCeti.AInfinityAlgebra.toCobarBar`), whose Taylor components are
+$`z \mapsto (-1)^{|z|} s^{-1} z`, and every $`A_\infty` morphism from $`A` to a DG algebra is a DG
+algebra map composed with it ({forward}`TauCeti.AInfinityAlgebra.cobarBarHomEquiv_symm_apply`).
+Applying {name (full := TauCeti.IsNonCounitalDGCoalgebra.cobarMap)}`cobarMap` to the induced bar
+coalgebra map makes $`\Omega T^c(s-)` functorial ({forward}`TauCeti.AInfinityHom.cobarBarMap`) and
+renders the correspondence natural in both variables; the resulting bar–cobar adjunction on the
+categories of $`A_\infty` and DG algebras is
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar.Adjunction")}`TauCeti.AInfinityAlgCat.cobarBarAdjunction`.
+Since $`T^c(sA)` is the coaugmentation coideal of the bar construction of the augmented algebra
+$`R \oplus A`, the DG algebra $`\Omega T^c(sA)` is the enveloping DG algebra
+$`\Omega B (R \oplus A)`, and this is its universal property among nonunital $`A_\infty` morphisms
+out of $`A`. It holds over any commutative ring: no conilpotence, flatness or field hypothesis is
+involved.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.homTwistingCochainEquiv`: `A∞` morphisms into a nonunital DG algebra
-  are the twisting cochains on the bar construction.
-* `TauCeti.AInfinityAlgebra.cobarBarHomEquiv`: `A∞` morphisms into a DG algebra are the DG
-  algebra maps out of the cobar construction of the bar construction.
-* `TauCeti.AInfinityAlgebra.toCobarBar`: the canonical `A∞` morphism `A ⟶ Ω Tᶜ(sA)`.
-* `TauCeti.AInfinityHom.cobarBarMap`: functoriality `Ω Tᶜ(sA) ⟶ Ω Tᶜ(sA')` along `A∞` morphisms.
+* {forward}`TauCeti.AInfinityAlgebra.homTwistingCochainEquiv`: $`A_\infty` morphisms into a
+  nonunital DG algebra are the twisting cochains on the bar construction.
+* {forward}`TauCeti.AInfinityAlgebra.cobarBarHomEquiv`: $`A_\infty` morphisms into a DG algebra are
+  the DG algebra maps out of the cobar construction of the bar construction.
+* {forward}`TauCeti.AInfinityAlgebra.toCobarBar`: the canonical $`A_\infty` morphism
+  $`A \longrightarrow \Omega T^c(sA)`.
+* {forward}`TauCeti.AInfinityHom.cobarBarMap`: functoriality
+  $`\Omega T^c(sA) \longrightarrow \Omega T^c(sA')` along $`A_\infty` morphisms.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.taylor_toCobarBar`: the Taylor components of the canonical morphism.
-* `TauCeti.AInfinityAlgebra.cobarBarHomEquiv_symm_apply`: the `A∞` morphism of a DG algebra map
-  `Ω Tᶜ(sA) ⟶ D` is that map composed with the canonical morphism.
-* `TauCeti.AInfinityHom.cobarBarMap_comp_toCobarBar`: naturality of `toCobarBar` with respect to
-  `cobarBarMap`.
+* {forward}`TauCeti.AInfinityAlgebra.taylor_toCobarBar`: the Taylor components of the canonical
+  morphism.
+* {forward}`TauCeti.AInfinityAlgebra.cobarBarHomEquiv_symm_apply`: the $`A_\infty` morphism of a DG
+  algebra map $`\Omega T^c(sA) \longrightarrow D` is that map composed with the canonical morphism.
+* {forward}`TauCeti.AInfinityHom.cobarBarMap_comp_toCobarBar`: naturality of
+  {forward (full := TauCeti.AInfinityAlgebra.toCobarBar)}`toCobarBar` with respect to
+  {forward (full := TauCeti.AInfinityHom.cobarBarMap)}`cobarBarMap`.
 
 ## References
 
-* B. Keller, *A-infinity algebras, modules and functor categories*, Contemporary Mathematics 406
+* B. Keller, _A-infinity algebras, modules and functor categories_, Contemporary Mathematics 406
   (2006), Section 4, for twisting cochains, the bar--cobar adjunction and the enveloping
-  differential graded algebra `Ω B A` of an augmented `A∞` algebra.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology, Homotopy and
+  differential graded algebra $`\Omega B A` of an augmented $`A_\infty` algebra.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology, Homotopy and
   Applications 3 (2001), Sections 3.4 and 3.6.
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Grundlehren der mathematischen Wissenschaften
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Grundlehren der mathematischen Wissenschaften
   346, Springer (2012), Section 2.2, for twisting morphisms and the bar--cobar adjunction.
 -/
 
@@ -89,12 +103,12 @@ variable {R : Type uR} {A : Type uA} {D : Type uD} [CommRing R] [AddCommGroup A]
   {𝒟 : ℤ → Submodule R D} [SetLike.GradedMul 𝒟] [DirectSum.Decomposition 𝒟] {d : D →ₗ[R] D}
   (𝒜 : AInfinityAlgebra R A) (hD : IsNonUnitalDGAlgebra 𝒟 d)
 
-/-! ### `A∞` morphisms into a DG algebra as twisting cochains -/
+/-! ### $`A_\infty` morphisms into a DG algebra as twisting cochains -/
 
-/-- For suspended Taylor components `g` of degree zero, `σ ∘ g` is a twisting cochain exactly when
-`g` satisfies the component equation of an `A∞` morphism.  This is the case `C = Tᶜ(sA)`,
-`F = coalgHom g` of
-`TauCeti.IsNonCounitalDGCoalgebra.isTwistingCochain_koszulTwist_comp_letter_comp_iff`. -/
+/-- For suspended Taylor components {lean}`g` of degree zero, $`\sigma \circ g` is a twisting
+cochain exactly when {lean}`g` satisfies the component equation of an $`A_\infty` morphism. This is
+the case $`C = T^c(sA)`, $`F = \operatorname{coalgHom}(g)` of
+{name}`TauCeti.IsNonCounitalDGCoalgebra.isTwistingCochain_koszulTwist_comp_letter_comp_iff`. -/
 private theorem isTwistingCochain_koszulTwist_comp_iff (g : ReducedTensorWords R A →ₗ[R] D)
     (hg : LinearMap.IsHomogeneous g (ReducedTensorWords.gradedPiece (𝒜.grading.shift 1))
       (hD.toAInfinityAlgebra.grading.shift 1).piece 0) :
@@ -113,10 +127,10 @@ private theorem isTwistingCochain_koszulTwist_comp_iff (g : ReducedTensorWords R
     hD.toAInfinityAlgebra.isGradedCoderivation_barDifferential, ← LinearMap.comp_assoc,
     letter_comp_barDifferential, ← LinearMap.comp_assoc, ReducedTensorWords.letter_comp_coalgHom]
 
-/-- **`A∞` morphisms into a nonunital DG algebra are the twisting cochains on the bar
-construction.**  An `A∞` morphism `f : A ⟶ D` corresponds to the twisting cochain
-`σ ∘ f : Tᶜ(sA) ⟶ D`, its suspended Taylor components followed by the Koszul twist
-`σ : x ↦ (-1) ^ |x| x` of `D`. -/
+/-- *$`A_\infty` morphisms into a nonunital DG algebra are the twisting cochains on the bar
+construction.* An $`A_\infty` morphism $`f : A \longrightarrow D` corresponds to the twisting
+cochain $`\sigma \circ f : T^c(sA) \longrightarrow D`, its suspended Taylor components followed by
+the Koszul twist $`\sigma : x \mapsto (-1)^{|x|} x` of {lean}`D`. -/
 noncomputable def homTwistingCochainEquiv :
     AInfinityHom 𝒜 hD.toAInfinityAlgebra ≃
       {τ : ReducedTensorWords R A →ₗ[R] D // IsTwistingCochain
@@ -141,15 +155,16 @@ noncomputable def homTwistingCochainEquiv :
   right_inv τ := Subtype.ext <| by
     simp only [AInfinityHom.taylor_ofTaylor, InternalGrading.koszulTwist_comp_koszulTwist_comp]
 
-/-- The twisting cochain of an `A∞` morphism is its Taylor map followed by the Koszul twist. -/
+/-- The twisting cochain of an $`A_\infty` morphism is its Taylor map followed by the Koszul twist.
+-/
 @[simp]
 theorem homTwistingCochainEquiv_apply
     (f : AInfinityHom 𝒜 hD.toAInfinityAlgebra) (z : ReducedTensorWords R A) :
     (homTwistingCochainEquiv 𝒜 hD f).val z =
       (InternalGrading.ofDecomposition 𝒟).koszulTwist 1 (f.taylor z) := (rfl)
 
-/-- The Taylor map of the `A∞` morphism of a twisting cochain is the twisting cochain followed by
-the Koszul twist. -/
+/-- The Taylor map of the $`A_\infty` morphism of a twisting cochain is the twisting cochain
+followed by the Koszul twist. -/
 @[simp]
 theorem taylor_homTwistingCochainEquiv_symm (τ : {τ : ReducedTensorWords R A →ₗ[R] D //
     IsTwistingCochain (ReducedTensorWords.grading (𝒜.grading.shift 1))
@@ -158,8 +173,8 @@ theorem taylor_homTwistingCochainEquiv_symm (τ : {τ : ReducedTensorWords R A �
       (InternalGrading.ofDecomposition 𝒟).koszulTwist 1 ∘ₗ τ.val := by
   simp only [homTwistingCochainEquiv, Equiv.coe_fn_symm_mk, AInfinityHom.taylor_ofTaylor]
 
-/-- The linear part of `(homTwistingCochainEquiv 𝒜 hD).symm` restricts the twisted cochain to
-`A`. -/
+/-- The linear part of {lean}`(homTwistingCochainEquiv 𝒜 hD).symm` restricts the twisted cochain to
+{lean}`A`. -/
 @[simp]
 theorem linearPart_homTwistingCochainEquiv_symm (τ : {τ : ReducedTensorWords R A →ₗ[R] D //
     IsTwistingCochain (ReducedTensorWords.grading (𝒜.grading.shift 1))
@@ -169,8 +184,8 @@ theorem linearPart_homTwistingCochainEquiv_symm (τ : {τ : ReducedTensorWords R
         ReducedTensorWords.ofLetter R A :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- Precomposing an `A∞` morphism with `k : A' ⟶ A` pulls back its bar twisting cochain along
-`k.barMap`. -/
+/-- Precomposing an $`A_\infty` morphism with $`k : A' \longrightarrow A` pulls back its bar
+twisting cochain along {lean}`k.barMap`. -/
 theorem homTwistingCochainEquiv_comp_right {A' : Type uA'} [AddCommGroup A'] [Module R A']
     {𝒜 : AInfinityAlgebra R A} {𝒜' : AInfinityAlgebra R A'} (hD : IsNonUnitalDGAlgebra 𝒟 d)
     (g : AInfinityHom 𝒜 hD.toAInfinityAlgebra) (k : AInfinityHom 𝒜' 𝒜) :
@@ -178,8 +193,8 @@ theorem homTwistingCochainEquiv_comp_right {A' : Type uA'} [AddCommGroup A'] [Mo
       (homTwistingCochainEquiv 𝒜 hD g).val ∘ₗ k.barMap :=
   LinearMap.ext fun _ ↦ by simp [AInfinityHom.taylor_comp]
 
-/-- Postcomposing an `A∞` morphism with a nonunital DG algebra morphism `ψ : D ⟶ E` pushes forward
-its bar twisting cochain by `ψ`. -/
+/-- Postcomposing an $`A_\infty` morphism with a nonunital DG algebra morphism
+$`\psi : D \longrightarrow E` pushes forward its bar twisting cochain by {lean}`ψ`. -/
 theorem homTwistingCochainEquiv_comp_left {E : Type uE} [NonUnitalRing E] [Module R E]
     [IsScalarTower R E E] [SMulCommClass R E E] {ℰ : ℤ → Submodule R E} [SetLike.GradedMul ℰ]
     [DirectSum.Decomposition ℰ] {dE : E →ₗ[R] E} {hD : IsNonUnitalDGAlgebra 𝒟 d}
@@ -199,7 +214,7 @@ theorem homTwistingCochainEquiv_comp_left {E : Type uE} [NonUnitalRing E] [Modul
 
 end NonUnital
 
-/-! ### The universal property of `Ω Tᶜ(sA)` -/
+/-! ### The universal property of $`\Omega T^c(sA)` -/
 
 section Unital
 
@@ -207,16 +222,17 @@ variable {R : Type uR} {A : Type uA} {D : Type uD} [CommRing R] [AddCommGroup A]
   [Ring D] [Algebra R D] {𝒟 : ℤ → Submodule R D} [GradedAlgebra 𝒟] {d : D →ₗ[R] D}
   (𝒜 : AInfinityAlgebra R A) (hD : IsDGAlgebra 𝒟 d)
 
-/-- **`A∞` morphisms into a DG algebra are the DG algebra maps out of `Ω Tᶜ(sA)`.**  An `A∞`
-morphism `f : A ⟶ D` corresponds to the DG algebra map sending the desuspended generator `s⁻¹ z`
-to `-σ (f z)` (`cobarBarHomEquiv_apply_ι`). -/
+/-- *$`A_\infty` morphisms into a DG algebra are the DG algebra maps out of $`\Omega T^c(sA)`.* An
+$`A_\infty` morphism $`f : A \longrightarrow D` corresponds to the DG algebra map sending the
+desuspended generator $`s^{-1} z` to $`-\sigma(f(z))` ({forward}`cobarBarHomEquiv_apply_ι`). -/
 noncomputable def cobarBarHomEquiv :
     AInfinityHom 𝒜 hD.toIsNonUnitalDGAlgebra.toAInfinityAlgebra ≃
       DGAlgHom 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hD :=
   (homTwistingCochainEquiv 𝒜 hD.toIsNonUnitalDGAlgebra).trans
     (𝒜.isNonCounitalDGCoalgebra_bar.cobarTwistingCochainEquiv hD).symm
 
-/-- The DG algebra map of an `A∞` morphism `f` sends `s⁻¹ z` to `-σ (f z)`. -/
+/-- The DG algebra map of an $`A_\infty` morphism {lean}`f` sends $`s^{-1} z` to $`-\sigma(f(z))`.
+-/
 @[simp]
 theorem cobarBarHomEquiv_apply_ι
     (f : AInfinityHom 𝒜 hD.toIsNonUnitalDGAlgebra.toAInfinityAlgebra) (z : ReducedTensorWords R A) :
@@ -224,8 +240,8 @@ theorem cobarBarHomEquiv_apply_ι
       -(InternalGrading.ofDecomposition 𝒟).koszulTwist 1 (f.taylor z) := by
   simp [cobarBarHomEquiv]
 
-/-- The Taylor map of the `A∞` morphism of a DG algebra map `φ : Ω Tᶜ(sA) ⟶ D` is
-`z ↦ -σ (φ (s⁻¹ z))`. -/
+/-- The Taylor map of the $`A_\infty` morphism of a DG algebra map
+$`\varphi : \Omega T^c(sA) \longrightarrow D` is $`z \mapsto -\sigma(\varphi(s^{-1} z))`. -/
 @[simp]
 theorem taylor_cobarBarHomEquiv_symm
     (φ : DGAlgHom 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hD) :
@@ -235,8 +251,8 @@ theorem taylor_cobarBarHomEquiv_symm
   ext z
   simp [cobarBarHomEquiv]
 
-/-- The linear part of `(cobarBarHomEquiv 𝒜 hD).symm φ` negates the Koszul-twisted action of `φ` on
-single-letter generators. -/
+/-- The linear part of {lean}`(cobarBarHomEquiv 𝒜 hD).symm φ` negates the Koszul-twisted action of
+{lean}`φ` on single-letter generators. -/
 @[simp]
 theorem linearPart_cobarBarHomEquiv_symm
     (φ : DGAlgHom 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hD) :
@@ -246,27 +262,30 @@ theorem linearPart_cobarBarHomEquiv_symm
           ReducedTensorWords.ofLetter R A) :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- The canonical `A∞` morphism `A ⟶ Ω Tᶜ(sA)`, corresponding to the identity of `Ω Tᶜ(sA)`
-under `cobarBarHomEquiv`. -/
+/-- The canonical $`A_\infty` morphism $`A \longrightarrow \Omega T^c(sA)`, corresponding to the
+identity of $`\Omega T^c(sA)` under {name}`cobarBarHomEquiv`. -/
 noncomputable def toCobarBar :
     AInfinityHom 𝒜 (IsDGAlgebra.toIsNonUnitalDGAlgebra
       𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential).toAInfinityAlgebra :=
   (cobarBarHomEquiv 𝒜 _).symm (DGAlgHom.id _)
 
-/-- The canonical morphism `A ⟶ Ω Tᶜ(sA)` corresponds to the identity of `Ω Tᶜ(sA)`. -/
+/-- The canonical morphism $`A \longrightarrow \Omega T^c(sA)` corresponds to the identity of
+$`\Omega T^c(sA)`. -/
 @[simp]
 theorem cobarBarHomEquiv_toCobarBar :
     cobarBarHomEquiv 𝒜 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential
       𝒜.toCobarBar = DGAlgHom.id _ :=
   Equiv.apply_symm_apply _ _
 
-/-- Under `(cobarBarHomEquiv 𝒜 _).symm`, the identity of `Ω Tᶜ(sA)` maps to `𝒜.toCobarBar`. -/
+/-- Under
+{lean}`(cobarBarHomEquiv 𝒜 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential).symm`,
+the identity of $`\Omega T^c(sA)` maps to {lean}`𝒜.toCobarBar`. -/
 @[simp]
 theorem cobarBarHomEquiv_symm_id :
     (cobarBarHomEquiv 𝒜 _).symm (DGAlgHom.id _) = 𝒜.toCobarBar := (rfl)
 
-/-- The Taylor components of the canonical morphism `A ⟶ Ω Tᶜ(sA)` are
-`z ↦ (-1) ^ |z| s⁻¹ z`. -/
+/-- The Taylor components of the canonical morphism $`A \longrightarrow \Omega T^c(sA)` are
+$`z \mapsto (-1)^{|z|} s^{-1} z`. -/
 @[simp]
 theorem taylor_toCobarBar :
     𝒜.toCobarBar.taylor =
@@ -275,7 +294,8 @@ theorem taylor_toCobarBar :
   ext z
   simp [InternalGrading.koszulTwist_shift]
 
-/-- The linear part of `𝒜.toCobarBar` sends `a : A` to `-ι (ofLetter (koszulTwist 1 a))`. -/
+/-- The linear part of {lean}`𝒜.toCobarBar` sends $`a : A` to
+$`-\iota(\operatorname{ofLetter}(\operatorname{koszulTwist}(1, a)))`. -/
 @[simp]
 theorem linearPart_toCobarBar :
     𝒜.toCobarBar.linearPart =
@@ -283,8 +303,8 @@ theorem linearPart_toCobarBar :
   LinearMap.ext fun _ ↦ by
     simp [ReducedTensorWords.koszulTwist_grading, InternalGrading.koszulTwist_one_shift_one]
 
-/-- The `A∞` morphism of a DG algebra map `φ : Ω Tᶜ(sA) ⟶ D` is `φ` composed with the canonical
-morphism `A ⟶ Ω Tᶜ(sA)`. -/
+/-- The $`A_\infty` morphism of a DG algebra map $`\varphi : \Omega T^c(sA) \longrightarrow D` is
+{lean}`φ` composed with the canonical morphism $`A \longrightarrow \Omega T^c(sA)`. -/
 theorem cobarBarHomEquiv_symm_apply
     (φ : DGAlgHom 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hD) :
     (cobarBarHomEquiv 𝒜 hD).symm φ =
@@ -341,8 +361,9 @@ variable {R : Type uR} {A : Type uA} {A' : Type uA'} {A'' : Type uA''} {D : Type
 
 namespace AInfinityHom
 
-/-- An `A∞` morphism `k : A ⟶ A'` induces a DG algebra morphism `Ω Tᶜ(sA) ⟶ Ω Tᶜ(sA')` on
-cobar-bar constructions, sending `ι w` to `ι (k.barMap w)`. -/
+/-- An $`A_\infty` morphism $`k : A \longrightarrow A'` induces a DG algebra morphism
+$`\Omega T^c(sA) \longrightarrow \Omega T^c(sA')` on cobar-bar constructions, sending $`\iota w` to
+$`\iota(\operatorname{barMap}_k(w))`. -/
 noncomputable def cobarBarMap (k : AInfinityHom 𝒜 𝒜') :
     DGAlgHom 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential
       𝒜'.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential :=
@@ -350,18 +371,20 @@ noncomputable def cobarBarMap (k : AInfinityHom 𝒜 𝒜') :
     (by simpa only [ReducedTensorWords.grading_piece] using k.isHomogeneous_barMap)
     (ReducedTensorWords.isCoalgHom_iff.1 k.isCoalgHom_barMap) k.barDifferential_comp_barMap
 
-/-- `cobarBarMap` sends a desuspended bar generator `ι w` to `ι (k.barMap w)`. -/
+/-- {name}`cobarBarMap` sends a desuspended bar generator $`\iota w` to
+$`\iota(\operatorname{barMap}_k(w))`. -/
 @[simp] theorem cobarBarMap_ι (k : AInfinityHom 𝒜 𝒜') (w : ReducedTensorWords R A) :
     k.cobarBarMap (TensorAlgebra.ι R w) = TensorAlgebra.ι R (k.barMap w) :=
   𝒜.isNonCounitalDGCoalgebra_bar.cobarMap_ι _ _ _ _ _ w
 
-/-- The identity `A∞` morphism induces the identity DG algebra morphism on `Ω Tᶜ(sA)`. -/
+/-- The identity $`A_\infty` morphism induces the identity DG algebra morphism on $`\Omega T^c(sA)`.
+-/
 @[simp] theorem cobarBarMap_id (𝒜 : AInfinityAlgebra R A) :
     (AInfinityHom.id 𝒜).cobarBarMap =
       DGAlgHom.id 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential :=
   𝒜.isNonCounitalDGCoalgebra_bar.cobarHom_ext _ fun _ ↦ by simp
 
-/-- `cobarBarMap` preserves composition of `A∞` morphisms. -/
+/-- {name}`cobarBarMap` preserves composition of $`A_\infty` morphisms. -/
 @[simp] theorem cobarBarMap_comp (k₂ : AInfinityHom 𝒜' 𝒜'') (k₁ : AInfinityHom 𝒜 𝒜') :
     (k₂.comp k₁).cobarBarMap = k₂.cobarBarMap.comp k₁.cobarBarMap :=
   𝒜.isNonCounitalDGCoalgebra_bar.cobarHom_ext _ fun _ ↦ by simp
@@ -370,7 +393,8 @@ end AInfinityHom
 
 namespace AInfinityAlgebra
 
-/-- Precomposing `g : A ⟶ D` with `k : A' ⟶ A` precomposes its cobar lift with `k.cobarBarMap`. -/
+/-- Precomposing $`g : A \longrightarrow D` with $`k : A' \longrightarrow A` precomposes its cobar
+lift with {lean}`k.cobarBarMap`. -/
 theorem cobarBarHomEquiv_comp_right (hD : IsDGAlgebra 𝒟 d)
     (g : AInfinityHom 𝒜 hD.toIsNonUnitalDGAlgebra.toAInfinityAlgebra) (k : AInfinityHom 𝒜' 𝒜) :
     𝒜'.cobarBarHomEquiv hD (g.comp k) = (𝒜.cobarBarHomEquiv hD g).comp k.cobarBarMap := by
@@ -379,8 +403,8 @@ theorem cobarBarHomEquiv_comp_right (hD : IsDGAlgebra 𝒟 d)
     IsNonCounitalDGCoalgebra.cobarTwistingCochainEquiv_comp_cobarMap]
   exact homTwistingCochainEquiv_comp_right hD.toIsNonUnitalDGAlgebra g k
 
-/-- The inverse bar--cobar correspondence is natural in its source `A∞` algebra along
-`cobarBarMap`. -/
+/-- The inverse bar--cobar correspondence is natural in its source $`A_\infty` algebra along
+{name (full := TauCeti.AInfinityHom.cobarBarMap)}`cobarBarMap`. -/
 theorem cobarBarHomEquiv_symm_comp_cobarBarMap (hD : IsDGAlgebra 𝒟 d) (k : AInfinityHom 𝒜' 𝒜)
     (φ : DGAlgHom 𝒜.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hD) :
     (𝒜'.cobarBarHomEquiv hD).symm (φ.comp k.cobarBarMap) =
@@ -389,7 +413,9 @@ theorem cobarBarHomEquiv_symm_comp_cobarBarMap (hD : IsDGAlgebra 𝒟 d) (k : AI
 
 end AInfinityAlgebra
 
-/-- The canonical `A∞` morphism `toCobarBar` is natural with respect to `cobarBarMap`. -/
+/-- The canonical $`A_\infty` morphism
+{name (full := TauCeti.AInfinityAlgebra.toCobarBar)}`toCobarBar` is natural with respect to
+{name (full := TauCeti.AInfinityHom.cobarBarMap)}`cobarBarMap`. -/
 theorem AInfinityHom.cobarBarMap_comp_toCobarBar (k : AInfinityHom 𝒜' 𝒜) :
     k.cobarBarMap.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.comp 𝒜'.toCobarBar =
       𝒜.toCobarBar.comp k := by

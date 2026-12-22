@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Cat
 import TauCeti.Algebra.Coalgebra.Comodule.OfInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting comodules across linear equivalences
 
-This file transports right comodule structures and their morphisms along `R`-linear
+This file transports right comodule structures and their morphisms along $`R`-linear
 equivalences. This lets tensor products, unitors, associators, and duals use canonical linear
 equivalences to move coactions between their underlying modules.
 
 ## Main declarations
 
-* `TauCeti.Comodule.Transport`: the transported right-comodule structure on the target of a
+* {forward}`TauCeti.Comodule.Transport`: the transported right-comodule structure on the target of a
   linear equivalence.
-* `TauCeti.Comodule.transportHom`: transport a comodule morphism across linear equivalences on
-  source and target.
-* `TauCeti.ComoduleCat.transport`: the bundled comodule obtained by transport.
-* `TauCeti.ComoduleCat.transportIso`: the bundled isomorphism from the original comodule to
+* {forward}`TauCeti.Comodule.transportHom`: transport a comodule morphism across linear equivalences
+  on source and target.
+* {forward}`TauCeti.ComoduleCat.transport`: the bundled comodule obtained by transport.
+* {forward}`TauCeti.ComoduleCat.transportIso`: the bundled isomorphism from the original comodule to
   its transport.
 -/
 
@@ -43,14 +46,14 @@ variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [AddCommMonoid N] [Module R N]
 
 /-- The coaction obtained by transporting a right-comodule structure across a linear
-equivalence `e : M ≃ₗ[R] N`.
+equivalence {lean}`e : M ≃ₗ[R] N`.
 
-It sends `n` to `(e ⊗ id) (ρ (e.symm n))`. -/
+It sends $`n` to $`(e \otimes \operatorname{id})(\rho(e^{-1}(n)))`. -/
 def transportCoact (e : M ≃ₗ[R] N) : N →ₗ[R] N ⊗[R] C :=
   TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ coact (R := R) (C := C) (M := M) ∘ₗ
     e.symm.toLinearMap
 
-/-- The transported coaction evaluates as `(e ⊗ id) (ρ (e.symm n))`. -/
+/-- The transported coaction evaluates as $`(e \otimes \operatorname{id})(\rho(e^{-1}(n)))`. -/
 @[simp]
 theorem transportCoact_apply (e : M ≃ₗ[R] N) (n : N) :
     transportCoact (R := R) (C := C) (M := M) (N := N) e n =
@@ -68,9 +71,10 @@ theorem transportCoact_refl :
 
 /-- Transport a right-comodule structure across a linear equivalence.
 
-If `M` is a right `C`-comodule and `e : M ≃ₗ[R] N`, then `N` becomes a right `C`-comodule by
-the coaction `(e ⊗ id) ∘ ρ ∘ e.symm`. This definition is intentionally not a global
-instance: the target module may carry several different coactions. -/
+If {lean}`M` is a right {lean}`C`-comodule and {lean}`e : M ≃ₗ[R] N`, then {lean}`N` becomes a right
+{lean}`C`-comodule by the coaction $`(e \otimes \operatorname{id}) \circ \rho \circ e^{-1}`. This
+definition is intentionally not a global instance: the target module may carry several different
+coactions. -/
 @[implicit_reducible]
 def Transport (e : M ≃ₗ[R] N) : Comodule R C N :=
   ofInjective (transportCoact (C := C) e) e.symm.toLinearMap e.symm.injective
@@ -78,7 +82,7 @@ def Transport (e : M ≃ₗ[R] N) : Comodule R C N :=
       ext n
       simp)
 
-/-- The transported coaction is `(e ⊗ id) ∘ ρ ∘ e.symm`. -/
+/-- The transported coaction is $`(e \otimes \operatorname{id}) \circ \rho \circ e^{-1}`. -/
 @[simp low]
 theorem transport_coact (e : M ≃ₗ[R] N) :
     letI : Comodule R C N := Transport (R := R) (C := C) (M := M) (N := N) e
@@ -86,7 +90,7 @@ theorem transport_coact (e : M ≃ₗ[R] N) :
       transportCoact (R := R) (C := C) (M := M) (N := N) e := by
   exact ofInjective_coact ..
 
-/-- Pointwise form of `transport_coact`. -/
+/-- Pointwise form of {name}`transport_coact`. -/
 @[simp↓ low]
 theorem transport_coact_apply (e : M ≃ₗ[R] N) (n : N) :
     letI : Comodule R C N := Transport (R := R) (C := C) (M := M) (N := N) e
@@ -167,7 +171,7 @@ theorem transportHom_toLinearMap (eM : M ≃ₗ[R] N) (eN : M' ≃ₗ[R] N') (f 
       eN.toLinearMap ∘ₗ f.toLinearMap ∘ₗ eM.symm.toLinearMap :=
   (rfl)
 
-/-- Pointwise form of `transportHom_toLinearMap`. -/
+/-- Pointwise form of {name}`transportHom_toLinearMap`. -/
 @[simp]
 theorem transportHom_apply (eM : M ≃ₗ[R] N) (eN : M' ≃ₗ[R] N') (f : Hom R C M M') (n : N) :
     letI : Comodule R C N := Transport (R := R) (C := C) (M := M) (N := N) eM
@@ -246,14 +250,14 @@ theorem transportInvHom_toLinearMap (e : M ≃ₗ[R] N) :
       e.symm.toLinearMap :=
   (rfl)
 
-/-- Pointwise form of `transportToHom_toLinearMap`. -/
+/-- Pointwise form of {name}`transportToHom_toLinearMap`. -/
 @[simp]
 theorem transportToHom_apply (e : M ≃ₗ[R] N) (m : M) :
     letI : Comodule R C N := Transport (R := R) (C := C) (M := M) (N := N) e
     transportToHom (R := R) (C := C) (M := M) (N := N) e m = e m :=
   (rfl)
 
-/-- Pointwise form of `transportInvHom_toLinearMap`. -/
+/-- Pointwise form of {name}`transportInvHom_toLinearMap`. -/
 @[simp]
 theorem transportInvHom_apply (e : M ≃ₗ[R] N) (n : N) :
     letI : Comodule R C N := Transport (R := R) (C := C) (M := M) (N := N) e
@@ -281,7 +285,7 @@ def transport (e : M ≃ₗ[R] N) : ComoduleCat.{u, v, x} R C where
   carrier := N
   instComodule := Comodule.Transport (R := R) (C := C) (M := M) (N := N) e
 
-/-- The coaction on `ComoduleCat.transport` is the transported coaction. -/
+/-- The coaction on {name}`ComoduleCat.transport` is the transported coaction. -/
 @[simp]
 theorem transport_coact (e : M ≃ₗ[R] N) :
     Comodule.coact (R := R) (C := C) (M := transport R C e) =

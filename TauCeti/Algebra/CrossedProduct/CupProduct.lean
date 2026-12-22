@@ -10,53 +10,63 @@ public import TauCeti.Algebra.CrossedProduct.TwoTorsion
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Cup
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.FieldTheory.IntermediateField.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quaternion symbol as a cup product
 
-Let `K` be a field in which `2` is invertible. This file proves that the comparison
-`TauCeti.brauerCohomologyEquiv K : Br(K) ≃ H²_cont(G_K, (Kˢ)ˣ)` sends the quaternion symbol
-`[(a, b)]` to the image under `TauCeti.h2MuToUnits K` of the cup product `(a) ∪ (b)` of the
-Kummer classes of `a` and `b` (`TauCeti.brauerCohomologyEquiv_quaternionClass`). Read through the
-`2`-torsion comparison `TauCeti.brauer2EquivH2 K : Br(K)[2] ≃ H²_cont(G_K, 𝔽₂)`, this is the
-classical identity `ι [(a, b)] = (a) ∪ (b)` (`TauCeti.brauer2EquivH2_quaternionClass`).
+Let $`K` be a field in which $`2` is invertible. This file proves that the comparison
+{name}`TauCeti.brauerCohomologyEquiv`
+$`K : \operatorname{Br}(K) \simeq H^2_{\mathrm{cont}}(G_K, (K^s)^x)` sends the quaternion symbol
+$`[(a, b)]` to the image under {name}`TauCeti.h2MuToUnits` $`K` of the cup product $`(a) \cup (b)`
+of the Kummer classes of $`a` and $`b` ({forward}`TauCeti.brauerCohomologyEquiv_quaternionClass`).
+Read through the $`2`-torsion comparison {name}`TauCeti.brauer2EquivH2`
+$`K : \operatorname{Br}(K)[2] \simeq H^2_{\mathrm{cont}}(G_K, \mathbb{F}_2)`, this is the
+classical identity $`\iota [(a, b)] = (a) \cup (b)`
+({forward}`TauCeti.brauer2EquivH2_quaternionClass`).
 
 On square classes, the quaternion symbol is a biadditive pairing
-`Kˣ/(Kˣ)² × Kˣ/(Kˣ)² → Br(K)[2]` (`TauCeti.BrauerGroup.quaternionPairing`), and `ι` carries it to
-the Kummer cup pairing `TauCeti.kummerCup` (`TauCeti.brauer2EquivH2_quaternionPairing`).
+$`K^x/(K^x)^2 \times K^x/(K^x)^2 \to \operatorname{Br}(K)[2]`
+({forward}`TauCeti.BrauerGroup.quaternionPairing`), and $`\iota` carries it to the Kummer cup
+pairing {name}`TauCeti.kummerCup` ({forward}`TauCeti.brauer2EquivH2_quaternionPairing`).
 
-If `a` is a square, both sides vanish. Otherwise, choose square roots `α` of `a` and `β` of `b` in
-`Kˢ`, and let `L = K(α)`, a quadratic Galois subextension of `Kˢ`. The computation has three steps.
+If $`a` is a square, both sides vanish. Otherwise, choose square roots $`\alpha` of $`a` and
+$`\beta` of $`b` in $`K^s`, and let $`L = K(\alpha)`, a quadratic Galois subextension of $`K^s`. The
+computation has three steps.
 
-* The quaternion algebra `(a, b)` is the crossed product of the quadratic cocycle of `b` over `L`
-  (`TauCeti.BrauerGroup.crossedProductClass_quadratic`), so the comparison sends `[(a, b)]` to the
-  inflation of that cocycle, `c(g, k) = b` if neither `g` nor `k` fixes `α`, and `1` otherwise
-  (`TauCeti.brauerCohomologyEquiv_crossedProductClass`).
-* On explicit cocycles, `(a)` and `(b)` are `χ_α(g) = [g α ≠ α]` and `χ_β(k) = [k β ≠ β]`, their
-  cup product is `χ_α(g) χ_β(k)`, and `h2MuToUnits K` sends it to the class of
-  `w(g, k) = (-1) ^ (χ_α(g) χ_β(k))`.
-* The two cocycles differ by the coboundary of the continuous cochain `f(g) = (g β) ^ χ_α(g)`:
-  `c = w · d f`. This is a direct check on the eight cases `g α = ± α`, `k α = ± α`, `k β = ± β`.
+* The quaternion algebra $`(a, b)` is the crossed product of the quadratic cocycle of $`b` over $`L`
+  ({name}`TauCeti.BrauerGroup.crossedProductClass_quadratic`), so the comparison sends $`[(a, b)]`
+  to the inflation of that cocycle, $`c(g, k) = b` if neither $`g` nor $`k` fixes $`\alpha`, and
+  $`1` otherwise ({name}`TauCeti.brauerCohomologyEquiv_crossedProductClass`).
+* On explicit cocycles, $`(a)` and $`(b)` are $`\chi_{\alpha}(g) = [g \alpha \ne \alpha]` and
+  $`\chi_{\beta}(k) = [k \beta \ne \beta]`, their cup product is
+  $`\chi_{\alpha}(g) \chi_{\beta}(k)`, and $`\operatorname{h2MuToUnits}(K)` sends it to the class of
+  $`w(g, k) = (-1)^{\chi_{\alpha}(g) \chi_{\beta}(k)}`.
+* The two cocycles differ by the coboundary of the continuous cochain
+  $`f(g) = (g \beta)^{\chi}_{\alpha}(g)`: $`c = w \cdot d f`. This is a direct check on the eight
+  cases $`g \alpha = \pm \alpha`, $`k \alpha = \pm \alpha`, $`k \beta = \pm \beta`.
 
 ## Main results
 
-* `TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`: the cyclic class represented
-  by the quadratic cocycle of `b` inflates to the image of `(a) ∪ (b)` in the multiplicative
-  coefficients.
-* `TauCeti.brauerCohomologyEquiv_quaternionClass`: the comparison sends `[(a, b)]` to
-  `h2MuToUnits K ((a) ∪ (b))`.
-* `TauCeti.brauer2EquivH2_quaternionClass`: the `2`-torsion comparison sends `[(a, b)]` to
-  `(a) ∪ (b)`.
-* `TauCeti.BrauerGroup.quaternionPairing`: the quaternion symbol as a biadditive pairing on
-  square classes with values in `Br(K)[2]`.
-* `TauCeti.brauer2EquivH2_quaternionPairing`: the `2`-torsion comparison carries the quaternion
-  pairing to the Kummer cup pairing.
+* {forward}`TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`: the cyclic class
+  represented by the quadratic cocycle of $`b` inflates to the image of $`(a) \cup (b)` in the
+  multiplicative coefficients.
+* {forward}`TauCeti.brauerCohomologyEquiv_quaternionClass`: the comparison sends $`[(a, b)]` to
+  $`\operatorname{h2MuToUnits}(K)((a) \cup (b))`.
+* {forward}`TauCeti.brauer2EquivH2_quaternionClass`: the $`2`-torsion comparison sends $`[(a, b)]`
+  to $`(a) \cup (b)`.
+* {forward}`TauCeti.BrauerGroup.quaternionPairing`: the quaternion symbol as a biadditive pairing on
+  square classes with values in $`\operatorname{Br}(K)[2]`.
+* {forward}`TauCeti.brauer2EquivH2_quaternionPairing`: the $`2`-torsion comparison carries the
+  quaternion pairing to the Kummer cup pairing.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §2, Proposition 5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), Proposition
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), Proposition
   4.7.1.
 -/
 
@@ -83,12 +93,12 @@ local instance : LocallyCompactSpace (AbsoluteGaloisGroup K) :=
     ⟨fun _ ↦ ⟨Set.univ, isCompact_univ, Filter.univ_mem⟩⟩
   WeaklyLocallyCompactSpace.locallyCompactSpace
 
-/-! ### The cup product of Kummer classes on explicit cocycles -/
+/-! # The cup product of Kummer classes on explicit cocycles -/
 
 variable [Invertible (2 : K)]
 
-/-- On an explicit class of `H²(G_K, 𝔽₂)`, `h2MuToUnits K` is the explicit coefficient map along
-`𝔽₂ ≃ μ₂ ⊆ (Kˢ)ˣ`. -/
+/-- On an explicit class of $`H^2(G_K, \mathbb{F}_2)`, {lean}`h2MuToUnits K` is the explicit
+coefficient map along $`\mathbb{F}_2 \simeq \mu_2 \subseteq (K^s)^x`. -/
 private theorem h2MuToUnits_explicitH2
     (z : H2 (AbsoluteGaloisGroup K) (trivialF2 (AbsoluteGaloisGroup K)).V) :
     (h2MuToUnits K).hom ((eqToHom (congrArg (continuousCohomology 2)
@@ -108,9 +118,10 @@ private theorem h2MuToUnits_explicitH2
   rfl
 
 open scoped Classical in
-/-- **The image of `(a) ∪ (b)` in `H²(G_K, (Kˢ)ˣ)` on an explicit cocycle.** If `α² = a` and
-`β² = b`, then `h2MuToUnits K ((a) ∪ (b))` is the class of the cocycle which is `-1` at `(g, k)`
-when `g α ≠ α` and `k β ≠ β`, and `1` otherwise. -/
+/-- *The image of $`(a) \cup (b)` in $`H^2(G_K, (K^s)^x)` on an explicit cocycle.* If
+$`\alpha^2 = a` and $`\beta^2 = b`, then $`\operatorname{h2MuToUnits}(K)((a) \cup (b))` is the class
+of the cocycle which is $`-1` at $`(g, k)` when $`g \alpha \ne \alpha` and $`k \beta \ne \beta`, and
+$`1` otherwise. -/
 private theorem exists_h2MuToUnits_cup_kummerClass {a b : Kˣ} {α β : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (hβ : β ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom b) :
@@ -147,11 +158,11 @@ private theorem exists_h2MuToUnits_cup_kummerClass {a b : Kˣ} {α β : (Separab
   by_cases h₁ : g • α = α <;> by_cases h₂ : k • β = β <;>
     simp only [h₁, h₂, ↓reduceIte, mul_zero, mul_one, one_ne_zero, true_or, or_true, or_self]
 
-/-! ### The coboundary -/
+/-! # The coboundary -/
 
 omit [Invertible (2 : K)] in
-/-- The Galois conjugates of a square root of an element of `K` are itself and its negative: the
-Kummer ratio `g α / α` is a square root of unity. -/
+/-- The Galois conjugates of a square root of an element of {lean}`K` are itself and its negative:
+the Kummer ratio {lean}`g α / α` is a square root of unity. -/
 private theorem smul_eq_or_eq_neg {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (g : AbsoluteGaloisGroup K) : g • α = α ∨ g • α = -α := by
@@ -163,12 +174,12 @@ private theorem smul_eq_or_eq_neg {a : Kˣ} {α : (SeparableClosure K)ˣ}
     exact Or.inr h
 
 omit [Invertible (2 : K)] in
-/-- The Galois action on the units of `Kˢ` commutes with negation. -/
+/-- The Galois action on the units of $`K^s` commutes with negation. -/
 private theorem smul_neg_units (g : AbsoluteGaloisGroup K) (x : (SeparableClosure K)ˣ) :
     g • -x = -(g • x) := by
   rw [AlgEquiv.smul_units_def, AlgEquiv.smul_units_def, Units.map_neg]
 
-/-- A unit of `Kˢ` is not its own negative, since `2` is invertible. -/
+/-- A unit of $`K^s` is not its own negative, since $`2` is invertible. -/
 private theorem neg_ne_self_units (α : (SeparableClosure K)ˣ) : -α ≠ α := by
   have h2 := ((isUnit_of_invertible (2 : K)).map (algebraMap K (SeparableClosure K))).ne_zero
   rw [map_ofNat] at h2
@@ -180,9 +191,9 @@ private theorem neg_ne_self_units (α : (SeparableClosure K)ˣ) : -α ≠ α := 
   exact α.ne_zero ((mul_eq_zero.1 h').resolve_left h2)
 
 open scoped Classical in
-/-- **The coboundary identity.** With `f(g) = 1` if `g α = α` and `f(g) = g β` otherwise, the
-coboundary `g(f(k)) f(gk)⁻¹ f(g)` is the quotient of the quadratic cocycle of `b` by the cup
-cocycle of `(a)` and `(b)`. -/
+/-- *The coboundary identity.* With $`f(g) = 1` if {lean}`g α = α` and $`f(g) = g \beta` otherwise,
+the coboundary $`g(f(k)) f(gk)^{-1} f(g)` is the quotient of the quadratic cocycle of {lean}`b` by
+the cup cocycle of $`(a)` and $`(b)`. -/
 private theorem coboundary_eq {a b : Kˣ} {α β : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (hβ : β ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom b)
@@ -206,10 +217,10 @@ private theorem coboundary_eq {a b : Kˣ} {α β : (SeparableClosure K)ˣ}
     | rw [← neg_inv, neg_mul, inv_mul_cancel, inv_neg_one]
 
 open scoped Classical in
-/-- **The inflated quadratic cocycle and the cup cocycle are cohomologous.** If `L ⊆ Kˢ` is a
-quadratic Galois subextension whose automorphisms are detected by `α`, with `α² = a`, then the
-inflation of the quadratic cocycle of `b` differs from the cup cocycle of `(a)` and `(b)` by a
-continuous coboundary. -/
+/-- *The inflated quadratic cocycle and the cup cocycle are cohomologous.* If $`L \subseteq K^s` is
+a quadratic Galois subextension whose automorphisms are detected by {lean}`α`, with $`\alpha^2 = a`,
+then the inflation of the quadratic cocycle of {lean}`b` differs from the cup cocycle of $`(a)` and
+$`(b)` by a continuous coboundary. -/
 private theorem inflateZ2_quadratic_sub_mem_B2 {a b : Kˣ} {α β : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (hβ : β ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom b)
@@ -250,14 +261,15 @@ private theorem inflateZ2_quadratic_sub_mem_B2 {a b : Kˣ} {α β : (SeparableCl
     toMul_zero]
   exact coboundary_eq hα hβ g k
 
-/-- **The cyclic class of `b` inflates to `(a) ∪ (b)`.** Let `L/K` be a quadratic Galois
-subextension of `Kˢ/K`, and suppose that restriction to `L` is trivial exactly on the
-automorphisms that fix a chosen square root `α` of `a`. Then the inflation of the quadratic
-cocycle with value `b` is the image under `h2MuToUnits` of the cup product of the Kummer classes
-of `a` and `b`.
+/-- *The cyclic class of {lean}`b` inflates to $`(a) \cup (b)`.* Let $`L/K` be a quadratic Galois
+subextension of $`K^s/K`, and suppose that restriction to {lean}`L` is trivial exactly on the
+automorphisms that fix a chosen square root {lean}`α` of {lean}`a`. Then the inflation of the
+quadratic cocycle with value {lean}`b` is the image under {name}`h2MuToUnits` of the cup product of
+the Kummer classes of {lean}`a` and {lean}`b`.
 
-Together with `TauCeti.quadraticNormQuotientEquiv_mk`, this says that under
-`H²(Gal(L/K), Lˣ) ≃ Kˣ / N_{L/K}(Lˣ)`, the class of `b` inflates to `(a) ∪ (b)`. -/
+Together with {name}`TauCeti.quadraticNormQuotientEquiv_mk`, this says that under
+$`H^2(\operatorname{Gal}(L/K), L^x) \simeq K^x / N_{L/K}(L^x)`, the class of {lean}`b` inflates to
+$`(a) \cup (b)`. -/
 theorem TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup {a b : Kˣ}
     {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
@@ -273,11 +285,13 @@ theorem TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup {a b : Kˣ}
   exact congrArg _ (H2pi_eq_iff.2
     (inflateZ2_quadratic_sub_mem_B2 hα hβ L hcard hr W hWv))
 
-/-! ### The symbol as a cup product -/
+/-! # The symbol as a cup product -/
 
-/-- **The quaternion symbol as a cup product.** The comparison `Br(K) ≃ H²_cont(G_K, (Kˢ)ˣ)` sends
-the quaternion symbol `[(a, b)]` to the image under `h2MuToUnits K` of the cup product
-`(a) ∪ (b) ∈ H²_cont(G_K, 𝔽₂)` of the Kummer classes of `a` and `b`. -/
+/-- *The quaternion symbol as a cup product.* The comparison
+$`\operatorname{Br}(K) \simeq H^2_{\mathrm{cont}}(G_K, (K^s)^\times)` sends the quaternion symbol
+$`[(a, b)]` to the image under {lean}`h2MuToUnits K` of the cup product
+$`(a) \cup (b) \in H^2_{\mathrm{cont}}(G_K, \mathbb{F}_2)` of the Kummer classes of {lean}`a` and
+{lean}`b`. -/
 theorem brauerCohomologyEquiv_quaternionClass (a b : Kˣ) :
     brauerCohomologyEquiv K (Additive.ofMul (BrauerGroup.quaternionClass a b)) =
       (h2MuToUnits K).hom ((trivialF2TopPairing (AbsoluteGaloisGroup K)).cup 1 1
@@ -317,9 +331,9 @@ theorem brauerCohomologyEquiv_quaternionClass (a b : Kˣ) :
     rw [AlgEquiv.restrictNormalHom_adjoin_eq_one_iff, AlgEquiv.smul_units_def, Units.ext_iff]
     simp only [Set.mem_singleton_iff, forall_eq, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- **The symbol as a cup product, `ι [(a, b)] = (a) ∪ (b)`.** The identification
-`Br(K)[2] ≃ H²_cont(G_K, 𝔽₂)` sends the quaternion symbol `[(a, b)]` to the cup product of the
-Kummer classes of `a` and `b`. -/
+/-- *The symbol as a cup product, $`\iota [(a, b)] = (a) \cup (b)`.* The identification
+$`\operatorname{Br}(K)[2] \simeq H^2_{\mathrm{cont}}(G_K, \mathbb{F}_2)` sends the quaternion symbol
+$`[(a, b)]` to the cup product of the Kummer classes of {lean}`a` and {lean}`b`. -/
 theorem brauer2EquivH2_quaternionClass (a b : Kˣ) :
     brauer2EquivH2 K (Additive.ofMul ⟨BrauerGroup.quaternionClass a b,
       BrauerGroup.mem_twoTorsion.2 (BrauerGroup.quaternionClass_sq a b)⟩) =
@@ -327,14 +341,14 @@ theorem brauer2EquivH2_quaternionClass (a b : Kˣ) :
   h2MuToUnits_injective K (by
     rw [brauer2EquivH2_h2MuToUnits, brauerCohomologyEquiv_quaternionClass])
 
-/-! ### The quaternion pairing on square classes -/
+/-! # The quaternion pairing on square classes -/
 
 namespace BrauerGroup
 
 variable (K) in
-/-- **The quaternion pairing** `Kˣ/(Kˣ)² × Kˣ/(Kˣ)² → Br(K)[2]`, `([a], [b]) ↦ [(a, b)]`: the
-quaternion symbol as a biadditive map on square classes with values in the `2`-torsion of the
-Brauer group, written additively. -/
+/-- *The quaternion pairing* $`K^x/(K^x)^2 \times K^x/(K^x)^2 \to \operatorname{Br}(K)[2]`,
+$`([a], [b]) \mapsto [(a, b)]`: the quaternion symbol as a biadditive map on square classes with
+values in the $`2`-torsion of the Brauer group, written additively. -/
 noncomputable def quaternionPairing :
     SquareClassGroup K →+ SquareClassGroup K →+ Additive (twoTorsion K) :=
   AddMonoidHom.mk'
@@ -361,9 +375,10 @@ theorem quaternionPairing_comm (x y : SquareClassGroup K) :
 
 end BrauerGroup
 
-/-- **The quaternion pairing is the Kummer cup pairing.** Under the identification
-`Br(K)[2] ≃ H²_cont(G_K, 𝔽₂)`, the quaternion pairing `([a], [b]) ↦ [(a, b)]` on square classes
-becomes the cup product pairing `([a], [b]) ↦ (a) ∪ (b)` of Kummer classes. -/
+/-- *The quaternion pairing is the Kummer cup pairing.* Under the identification
+$`\operatorname{Br}(K)[2] \simeq H^2_{\mathrm{cont}}(G_K, \mathbb{F}_2)`, the quaternion pairing
+$`([a], [b]) \mapsto [(a, b)]` on square classes becomes the cup product pairing
+$`([a], [b]) \mapsto (a) \cup (b)` of Kummer classes. -/
 @[simp]
 theorem brauer2EquivH2_quaternionPairing (x y : SquareClassGroup K) :
     brauer2EquivH2 K (BrauerGroup.quaternionPairing K x y) = kummerCup K x y := by

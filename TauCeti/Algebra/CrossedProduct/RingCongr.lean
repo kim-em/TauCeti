@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.CrossedProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed products across different base rings
@@ -16,21 +19,23 @@ crossed-product rings, even when their base rings live in different universes. T
 is coefficientwise and reindexes the crossed-product basis. It works for unnormalized
 cocycles and requires neither finiteness nor a Galois hypothesis.
 
-`comapRingEquiv` supplies the algebraic transport needed when identifying crossed products
-formed using different presentations of a field and its finite normal extensions. The
-coefficient and basis formulas specify the map independently of cohomology. The scalar
-compatibility theorem records how the two base rings act. `scalarExtensionEquiv` then
-identifies the tensor-defined scalar extension with the transported crossed product, with
-explicit pure-tensor, coefficient and basis formulas.
+{forward (full := TauCeti.CrossedProduct.comapRingEquiv)}`comapRingEquiv` supplies the algebraic
+transport needed when identifying crossed products formed using different presentations of a field
+and its finite normal extensions. The coefficient and basis formulas specify the map independently
+of cohomology. The scalar compatibility theorem records how the two base rings act.
+{forward (full := TauCeti.CrossedProduct.scalarExtensionEquiv)}`scalarExtensionEquiv` then
+identifies the tensor-defined scalar extension with the transported crossed product, with explicit
+pure-tensor, coefficient and basis formulas.
 
-The coordinate construction previously used for `CrossedProduct.congr` and
-`CrossedProduct.uliftEquiv` is generalized here, using Mathlib's `Finsupp.domCongr`
-and `Finsupp.mapRange.addEquiv`.
+The coordinate construction previously used for
+{name (scope := "TauCeti.Algebra.CrossedProduct.Congr")}`CrossedProduct.congr` and
+{name (scope := "TauCeti.Algebra.CrossedProduct.ULift")}`CrossedProduct.uliftEquiv` is generalized
+here, using Mathlib's {name}`Finsupp.domCongr` and {name}`Finsupp.mapRange.addEquiv`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public noncomputable section

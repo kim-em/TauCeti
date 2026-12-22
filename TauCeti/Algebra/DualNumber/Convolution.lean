@@ -7,11 +7,14 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Convolution
 public import TauCeti.Algebra.DualNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution with dual-number coefficients
 
-`WithConv.snd_comp_convMul` computes the first-order coefficient of a convolution
+{forward}`WithConv.snd_comp_convMul` computes the first-order coefficient of a convolution
 product. This product rule is used to differentiate the adjoint action.
 -/
 

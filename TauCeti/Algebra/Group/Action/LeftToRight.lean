@@ -9,47 +9,56 @@ public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Action.Opposite
 public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Converting left group actions into right actions by inversion
 
-Any left action `g • x` of a group `G` on a type `X` determines a right action `x · g = g⁻¹ • x`,
-encoded in Mathlib's convention as a left action of the opposite group `Gᵐᵒᵖ` with
-`MulOpposite.op g • x = g⁻¹ • x`. Algebraically this is scalar restriction along the group
-isomorphism `(MulEquiv.inv' G).symm : Gᵐᵒᵖ ≃* G` sending `op g` to `g⁻¹`.
+Any left action $`g \cdot x` of a group $`G` on a type $`X` determines a right action
+$`x \cdot g = g^{-1} \cdot x`, encoded in Mathlib's convention as a left action of the opposite
+group $`G^{mop}` with $`\operatorname{op}(g) \cdot x = g^{-1} \cdot x`. Algebraically this is scalar
+restriction along the group isomorphism
+{lean}`fun (G : Type) [Group G] => ((MulEquiv.inv' G).symm : Gᵐᵒᵖ ≃* G)` sending
+$`\operatorname{op} g` to $`g^{-1}`.
 
-On `G` itself, Mathlib already endows `G` with the right-multiplication action
-`Monoid.toOppositeMulAction : MulAction Gᵐᵒᵖ G` (`op g • p = p * g`), whereas converting the
-left-translation action `g • p = g * p` by inversion produces `op g • p = g⁻¹ * p`. To avoid
-conflicting `MulAction Gᵐᵒᵖ` instances when both actions are in scope, the converted right action is
-placed on a type copy `TauCeti.LeftToRightAction G X`, identified with `X` by
-`TauCeti.LeftToRightAction.equiv`. Topological structure and action continuity on this copy are
-developed in `TauCeti.Topology.Algebra.MulAction.LeftToRight`.
+On $`G` itself, Mathlib already endows $`G` with the right-multiplication action
+{lean}`fun (G : Type) [Group G] => (Monoid.toOppositeMulAction : MulAction Gᵐᵒᵖ G)`
+($`op g \cdot p = p \cdot g`), whereas converting the left-translation action
+$`g \cdot p = g \cdot p` by inversion produces $`op g \cdot p = g^{-1} \cdot p`. To avoid
+conflicting {forward_lean}`MulAction Gᵐᵒᵖ` instances when both actions are in scope, the converted
+right action is placed on a type copy {forward_lean}`TauCeti.LeftToRightAction G X`, identified with
+$`X` by {forward}`TauCeti.LeftToRightAction.equiv`. Topological structure and action continuity on
+this copy are developed in {module -checked}`TauCeti.Topology.Algebra.MulAction.LeftToRight`.
 
 Converting a left action to this right action preserves stabilizers, faithfulness, freeness, orbits,
 and pretransitivity.
 
 ## Main definitions
 
-* `TauCeti.LeftToRightAction G X`: a type copy of `X` carrying the right action
-  `op g • y = g⁻¹ • y` associated to a left `G`-action on `X`.
-* `TauCeti.LeftToRightAction.equiv G X`: the canonical equivalence `X ≃ LeftToRightAction G X`.
+* {forward_lean}`TauCeti.LeftToRightAction G X`: a type copy of $`X` carrying the right action
+  $`op g \cdot y = g^{-1} \cdot y` associated to a left $`G`-action on $`X`.
+* {forward_lean}`TauCeti.LeftToRightAction.equiv G X`: the canonical equivalence
+  {forward_lean (ns := TauCeti.LeftToRightAction)}`X ≃ LeftToRightAction G X`.
 
 ## Main results
 
-* `TauCeti.LeftToRightAction.op_smul_equiv`: `op g • equiv G X x = equiv G X (g⁻¹ • x)`.
-* `TauCeti.LeftToRightAction.comp_equiv_symm_op_smul_of_forall_smul_eq`: a projection
+* {forward}`TauCeti.LeftToRightAction.op_smul_equiv`:
+  $`op g \cdot \operatorname{equiv}(G, X, x) = \operatorname{equiv}(G, X, g^{-1} \cdot x)`.
+* {forward}`TauCeti.LeftToRightAction.comp_equiv_symm_op_smul_of_forall_smul_eq`: a projection
   invariant under the left action stays invariant under the converted right action.
-* `TauCeti.LeftToRightAction.forall_op_smul_eq_imp_eq_iff`: the converted right action is free if
-  and only if the original left action is free.
-* `TauCeti.LeftToRightAction.isPretransitive_iff`: the converted right action is pretransitive if
-  and only if the original left action is pretransitive.
-* `TauCeti.LeftToRightAction.op_smul_equiv_self`: for `G` acting on itself by left multiplication,
-  the converted right action is `op g • equiv G G p = equiv G G (g⁻¹ * p)`.
+* {forward}`TauCeti.LeftToRightAction.forall_op_smul_eq_imp_eq_iff`: the converted right action is
+  free if and only if the original left action is free.
+* {forward}`TauCeti.LeftToRightAction.isPretransitive_iff`: the converted right action is
+  pretransitive if and only if the original left action is pretransitive.
+* {forward}`TauCeti.LeftToRightAction.op_smul_equiv_self`: for $`G` acting on itself by left
+  multiplication, the converted right action is
+  $`op g \cdot \operatorname{equiv}(G, G, p) = \operatorname{equiv}(G, G, g^{-1} \cdot p)`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.2 and §10.6 (conversion between left and right principal actions via inversion).
 -/
 
@@ -59,9 +68,9 @@ open MulOpposite Set
 
 namespace TauCeti
 
-/-- A copy of `X` on which a group `G` acting on the left on `X` acts on the right via inversion:
-`MulOpposite.op g • x = g⁻¹ • x`. Using a type copy keeps this right action distinct from
-`Monoid.toOppositeMulAction` when `X = G`. -/
+/-- A copy of {lean}`X` on which a group $`G` acting on the left on {lean}`X` acts on the right via
+inversion: $`\operatorname{op}(g) \cdot x = g^{-1} \cdot x`. Using a type copy keeps this right
+action distinct from {name}`Monoid.toOppositeMulAction` when $`X = G`. -/
 -- Lean's module system needs this body to transport topological and manifold instances to the copy.
 @[expose] def LeftToRightAction (_ : Type*) (X : Type*) : Type _ :=
   X
@@ -73,7 +82,7 @@ section Equiv
 variable {G X : Type*}
 
 variable (G X) in
-/-- The identity equivalence from `X` to `LeftToRightAction G X`. -/
+/-- The identity equivalence from {lean}`X` to {lean}`LeftToRightAction G X`. -/
 -- Lean's module system needs this body to lift `equiv` to `LeftToRightAction.homeomorph` and
 -- `LeftToRightAction.diffeomorph`, and to identify basepoints of tangent spaces across `equiv`.
 @[expose] def equiv : X ≃ LeftToRightAction G X where
@@ -97,53 +106,56 @@ section Algebra
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- The right action of `G` (as a left action of `Gᵐᵒᵖ`) obtained from a left `G`-action on `X` by
-restricting scalars along `(MulEquiv.inv' G).symm : Gᵐᵒᵖ ≃* G`, so `op g` acts as `g⁻¹`. -/
+/-- The right action of {lean}`G` (as a left action of $`G^{mop}`) obtained from a left
+{lean}`G`-action on {lean}`X` by restricting scalars along
+{lean}`(MulEquiv.inv' G).symm : Gᵐᵒᵖ ≃* G`, so $`\operatorname{op} g` acts as $`g^{-1}`. -/
 instance instMulAction : MulAction Gᵐᵒᵖ (LeftToRightAction G X) :=
   MulAction.compHom X (MulEquiv.inv' G).symm.toMonoidHom
 
-/-- The converted right action of `g` on `equiv G X x` applies `g⁻¹` on the left. -/
+/-- The converted right action of {lean}`g` on {lean}`equiv G X x` applies $`g^{-1}` on the left. -/
 @[simp]
 theorem op_smul_equiv (g : G) (x : X) :
     op g • equiv G X x = equiv G X (g⁻¹ • x) :=
   (rfl)
 
-/-- Reading the converted right action of `g` back in `X` applies `g⁻¹` on the left. -/
+/-- Reading the converted right action of {lean}`g` back in {lean}`X` applies $`g^{-1}` on the left.
+-/
 @[simp]
 theorem equiv_symm_op_smul (g : G) (y : LeftToRightAction G X) :
     (equiv G X).symm (op g • y) = g⁻¹ • (equiv G X).symm y :=
   (rfl)
 
-/-- If the left action preserves `π`, the converted right action preserves the fibres of the
-transported projection `π ∘ (equiv G X).symm`. -/
+/-- If the left action preserves {lean}`π`, the converted right action preserves the fibres of the
+transported projection {lean}`π ∘ (equiv G X).symm`. -/
 theorem comp_equiv_symm_op_smul_of_forall_smul_eq {B : Type*} (π : X → B)
     (hπ : ∀ (g : G) (x : X), π (g • x) = π x) (g : G) (y : LeftToRightAction G X) :
     (π ∘ (equiv G X).symm) (op g • y) = (π ∘ (equiv G X).symm) y := by
   simpa only [Function.comp_apply, equiv_symm_op_smul] using hπ g⁻¹ ((equiv G X).symm y)
 
-/-- An element `g : Gᵐᵒᵖ` acts on `equiv G X x` by `g.unop⁻¹` on the left. -/
+/-- An element $`g : G^{mop}` acts on {lean}`equiv G X x` by {lean}`g.unop⁻¹` on the left. -/
 theorem smul_equiv (g : Gᵐᵒᵖ) (x : X) :
     g • equiv G X x = equiv G X (g.unop⁻¹ • x) :=
   (rfl)
 
-/-- Reading the action of `g : Gᵐᵒᵖ` back in `X` applies `g.unop⁻¹` on the left. -/
+/-- Reading the action of $`g : G^{mop}` back in {lean}`X` applies {lean}`g.unop⁻¹` on the left. -/
 theorem equiv_symm_smul (g : Gᵐᵒᵖ) (y : LeftToRightAction G X) :
     (equiv G X).symm (g • y) = g.unop⁻¹ • (equiv G X).symm y :=
   (rfl)
 
-/-- An element `g` fixes `equiv G X x` under the converted right action if and only if `g` fixes `x`
-under the original left action. -/
+/-- An element {lean}`g` fixes {lean}`equiv G X x` under the converted right action if and only if
+{lean}`g` fixes {lean}`x` under the original left action. -/
 theorem op_smul_eq_self_iff {g : G} {x : X} :
     op g • equiv G X x = equiv G X x ↔ g • x = x := by
   rw [op_smul_equiv, Equiv.apply_eq_iff_eq, inv_smul_eq_iff, eq_comm]
 
-/-- Membership in the stabilizer of `equiv G X x` for the converted right action agrees with
-membership in the stabilizer of `x` for the left action. -/
+/-- Membership in the stabilizer of {lean}`equiv G X x` for the converted right action agrees with
+membership in the stabilizer of {lean}`x` for the left action. -/
 theorem mem_stabilizer_op_iff {g : G} {x : X} :
     op g ∈ MulAction.stabilizer Gᵐᵒᵖ (equiv G X x) ↔ g ∈ MulAction.stabilizer G x := by
   rw [MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff, op_smul_eq_self_iff]
 
-/-- Pointwise freeness at `x` is preserved under converting a left action to a right action. -/
+/-- Pointwise freeness at {lean}`x` is preserved under converting a left action to a right action.
+-/
 theorem forall_op_smul_eq_imp_eq_at_iff {x : X} :
     (∀ g h : G, op g • equiv G X x = op h • equiv G X x → g = h) ↔
       ∀ g h : G, g • x = h • x → g = h := by
@@ -179,8 +191,8 @@ theorem faithfulSMul_iff :
 instance instFaithfulSMul [FaithfulSMul G X] : FaithfulSMul Gᵐᵒᵖ (LeftToRightAction G X) :=
   faithfulSMul_iff.2 ‹_›
 
-/-- The orbit of `equiv G X x` under the converted right action is the image of the left orbit of
-`x`. -/
+/-- The orbit of {lean}`equiv G X x` under the converted right action is the image of the left orbit
+of {lean}`x`. -/
 theorem orbit_equiv (x : X) :
     MulAction.orbit Gᵐᵒᵖ (equiv G X x) = equiv G X '' MulAction.orbit G x := by
   ext y
@@ -199,8 +211,8 @@ instance instIsPretransitive [MulAction.IsPretransitive G X] :
     MulAction.IsPretransitive Gᵐᵒᵖ (LeftToRightAction G X) :=
   isPretransitive_iff.2 ‹_›
 
-/-- For a group `G` acting on itself by left multiplication, the converted right action is
-`p · g = g⁻¹ * p`. -/
+/-- For a group $`G` acting on itself by left multiplication, the converted right action is
+$`p \cdot g = g^{-1} \cdot p`. -/
 theorem op_smul_equiv_self {H : Type*} [Group H] (g p : H) :
     op g • equiv H H p = equiv H H (g⁻¹ * p) :=
   (rfl)

@@ -8,28 +8,34 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Logic.Equiv.Basic
 import Mathlib.GroupTheory.QuotientGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a subgroup along a complement
 
-Let `i : M →* G` meet the subgroup `N` only in `i(1)`, and let `δ : D → M` be injective. If a
-subgroup `Γ` contains every `i(δ d)` and every element of `Γ` lies in some `N i(δ d)⁻¹`, then
-`(d, γ) ↦ i(δ d) γ` is a bijection `D × (Γ ∩ N) ≃ Γ`, where `Γ ∩ N` is `Γ.subgroupOf N`
-(`Subgroup.exists_equiv_prod_subgroupOf`).
+Let the monoid homomorphism $`i` from $`M` to $`G` meet the subgroup $`N` only in $`i(1)`, and let
+$`\delta : D \to M` be injective. If a subgroup $`\Gamma` contains every $`i(\delta d)` and every
+element of $`\Gamma` lies in some $`N i(\delta d)^{-1}`, then
+$`(d, \gamma) \mapsto i(\delta d) \gamma` is a bijection $`D \times (\Gamma \cap N) \simeq \Gamma`,
+where $`\Gamma \cap N` is the subgroup {name}`Subgroup.subgroupOf` of $`\Gamma` and $`N`
+({forward}`Subgroup.exists_equiv_prod_subgroupOf`).
 
 ## References
 
 The statement and proof are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean`
-(`New.exists_equiv_prod_subgroupOf`).
+2.0, Copyright 2026 Anthropic PBC), the file src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean
+(the source's corresponding lemma).
 -/
 
 public section
 
-/-- **Splitting a subgroup along a complement.** Let `i : M →* G` meet the subgroup `N` only in
-`i(1)`, and let `δ : D → M` be injective. If the subgroup `Γ` contains every `i(δ d)` and every
-`g ∈ Γ` has some `g i(δ d) ∈ N`, then `(d, γ) ↦ i(δ d) γ` is a bijection
-`D × (Γ ∩ N) ≃ Γ`. -/
+/-- *Splitting a subgroup along a complement.* Let {lean}`i : M →* G` meet the subgroup {lean}`N`
+only in $`i(1)`, and let $`\delta : D \to M` be injective. If the subgroup {lean}`Γ` contains every
+$`i(\delta d)` and every $`g \in \Gamma` has some $`g i(\delta d) \in N`, then
+$`(d, \gamma) \mapsto i(\delta d) \gamma` is a bijection $`D \times (\Gamma \cap N) \simeq \Gamma`.
+-/
 theorem Subgroup.exists_equiv_prod_subgroupOf {G M D : Type*} [Group G] [Group M]
     {N Γ : Subgroup G} {i : M →* G}
     (h_triv : ∀ a : M, i a ∈ N → a = 1) {δ : D → M} (hδ : δ.Injective)

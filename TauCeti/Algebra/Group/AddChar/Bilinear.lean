@@ -8,16 +8,18 @@ module
 public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Bicharacters from integer-valued biadditive maps
 
-An integer-valued biadditive map `B` on an additive monoid `A` and a unit `t` of a commutative
-monoid `M` give the bicharacter `(a, b) ↦ t^B(a, b)` on `A`. It is symmetric when `B` is, and when
-`t` has infinite order, `t^B(a, ·)` is trivial exactly when `B(a, ·)` vanishes.
+An integer-valued biadditive map $`B` on an additive monoid $`A` and a unit $`t` of a commutative
+monoid $`M` give the bicharacter $`(a, b) \mapsto t^B(a, b)` on $`A`. It is symmetric when $`B` is,
+and when $`t` has infinite order, $`t^B(a, \cdot)` is trivial exactly when $`B(a, \cdot)` vanishes.
 
 ## Main definitions
 
-* `AddChar.zpowBichar B t`: the bicharacter `(a, b) ↦ t^B(a, b)`.
+* {forward}`AddChar.zpowBichar` $`B` $`t`: the bicharacter $`(a, b) \mapsto t^B(a, b)`.
 -/
 
 public section
@@ -26,8 +28,8 @@ namespace AddChar
 
 variable {A M : Type*} [AddCommMonoid A] [CommMonoid M]
 
-/-- The bicharacter `(a, b) ↦ t^B(a, b)` of an integer-valued biadditive map `B` and a unit
-`t`. -/
+/-- The bicharacter $`(a, b) \mapsto t^B(a, b)` of an integer-valued biadditive map {lean}`B` and a
+unit {lean}`t`. -/
 def zpowBichar (B : A →+ A →+ ℤ) (t : Mˣ) : AddChar A (AddChar A M) where
   toFun a :=
     { toFun := fun b => ↑(t ^ B a b)
@@ -38,7 +40,7 @@ def zpowBichar (B : A →+ A →+ ℤ) (t : Mˣ) : AddChar A (AddChar A M) where
 
 variable (B : A →+ A →+ ℤ) (t : Mˣ)
 
-/-- The bicharacter of `B` and `t` is `t` raised to `B`. -/
+/-- The bicharacter of {lean}`B` and {lean}`t` is {lean}`t` raised to {lean}`B`. -/
 @[simp]
 theorem zpowBichar_apply (a b : A) : zpowBichar B t a b = ↑(t ^ B a b) :=
   (rfl)
@@ -48,7 +50,8 @@ theorem zpowBichar_comm {B : A →+ A →+ ℤ} (hB : ∀ a b, B a b = B b a) (a
     zpowBichar B t a b = zpowBichar B t b a := by
   rw [zpowBichar_apply, zpowBichar_apply, hB]
 
-/-- For `t` of infinite order, `t^B(a, ·)` is trivial exactly when `B(a, ·)` vanishes. -/
+/-- For {lean}`t` of infinite order, $`t^B(a, \cdot)` is trivial exactly when $`B(a, \cdot)`
+vanishes. -/
 theorem forall_zpowBichar_eq_one_iff {t : Mˣ} (ht : ¬IsOfFinOrder t) (a : A) :
     (∀ b, zpowBichar B t a b = 1) ↔ B a = 0 := by
   have hinj := injective_zpow_iff_not_isOfFinOrder.mpr ht

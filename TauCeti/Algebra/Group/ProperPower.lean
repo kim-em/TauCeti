@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Order.SuccPred.Nat
 public import TauCeti.Algebra.Group.Hom.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper powers in monoids
@@ -15,13 +18,14 @@ public import TauCeti.Algebra.Group.Hom.Defs
 A proper power is a power with a natural exponent at least two. In particular the identity is
 a proper power; the predicate makes no exception for it, so an element that is not a proper
 power is nontrivial. Multiplicative maps preserve proper powers, and conjugation by a unit preserves
-and reflects them (`IsConj.isProperPower_iff`).
+and reflects them ({forward}`IsConj.isProperPower_iff`).
 
 An element whose root exponents are bounded has a maximal-root decomposition: a nonzero
 exponent and a root that is not a proper power, of greatest exponent
-(`TauCeti.exists_maximalRoot_of_bddAbove`).
+({forward}`TauCeti.exists_maximalRoot_of_bddAbove`).
 
-The results on cyclic subgroups and centralizers are in `TauCeti.GroupTheory.ProperPower`.
+The results on cyclic subgroups and centralizers are in
+{module -checked}`TauCeti.GroupTheory.ProperPower`.
 -/
 
 public section
@@ -65,11 +69,11 @@ end IsProperPower
 theorem ne_one_of_not_isProperPower {x : M} (hx : ¬IsProperPower x) : x ≠ 1 :=
   fun h => hx (h ▸ .one)
 
-/-- An element `x` whose root exponents `{n | ∃ y, y ^ n = x}` are bounded above has a
-maximal-root decomposition `r ^ k = x` in which `k` is the greatest root exponent of `x`. The root
-`r` is not a proper power, since a root of `r` with exponent `m ≥ 2` would be a root of `x` with
-exponent `m * k > k`. The hypothesis forces `x ≠ 1`, as every natural number is a root exponent
-of the identity. -/
+/-- An element {lean}`x` whose root exponents {lean}`{n | ∃ y, y ^ n = x}` are bounded above has a
+maximal-root decomposition $`r^k = x` in which $`k` is the greatest root exponent of {lean}`x`. The
+root $`r` is not a proper power, since a root of $`r` with exponent $`m \ge 2` would be a root of
+{lean}`x` with exponent $`m \cdot k > k`. The hypothesis forces $`x \ne 1`, as every natural number
+is a root exponent of the identity. -/
 theorem exists_maximalRoot_of_bddAbove {x : M}
     (hbdd : BddAbove {n : ℕ | ∃ y : M, y ^ n = x}) :
     ∃ (r : M) (k : ℕ), k ≠ 0 ∧ r ^ k = x ∧ ¬IsProperPower r ∧
@@ -103,8 +107,8 @@ variable {G : Type*} [DivisionMonoid G]
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n <;>
     simpa using isProperPower_pow y (n := m) (by simpa using hn)
 
-/-- If `y ^ n` is not a proper power, then `n = 1` or `n = -1`. The exponent `0` is excluded
-because `y ^ 0 = 1` is a proper power. -/
+/-- If $`y^n` is not a proper power, then $`n = 1` or $`n = -1`. The exponent $`0` is excluded
+because $`y^0 = 1` is a proper power. -/
 theorem natAbs_eq_one_of_not_isProperPower_zpow {y : G} {n : ℤ}
     (h : ¬IsProperPower (y ^ n)) : n.natAbs = 1 := by
   have h0 : n ≠ 0 := fun hn => h (by simp [hn])

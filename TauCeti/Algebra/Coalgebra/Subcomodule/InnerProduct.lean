@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import Mathlib.Analysis.InnerProductSpace.Subspace
 
+set_option doc.verso true
+
 /-!
 # Inner products on subcomodules
 

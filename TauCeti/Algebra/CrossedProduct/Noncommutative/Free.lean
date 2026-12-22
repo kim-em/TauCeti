@@ -12,26 +12,31 @@ import Mathlib.Data.Finsupp.ToDFinsupp
 import Mathlib.Algebra.Module.Opposite
 import Mathlib.Algebra.Ring.AddAut
 
+set_option doc.verso true
+
 /-!
 # Crossed products as right modules over subgroup crossed products
 
-For a subgroup `H` of the index group of a crossed system `c`, its crossed product is a
-free right module over the restricted crossed product. A basis is given by `[t]`, with
-`t` chosen in each left coset of `H`. Right modules are expressed as left modules over
-the opposite ring; install `rightSubgroupModule c H` locally to use this action.
-No centrality of the coefficients or finiteness of the group is needed.
+For a subgroup $`H` of the index group of a crossed system $`c`, its crossed product is a free right
+module over the restricted crossed product. A basis is given by $`[t]`, with $`t` chosen in each
+left coset of $`H`. Right modules are expressed as left modules over the opposite ring; install
+{forward}`TauCeti.CrossedSystem.Algebra.rightSubgroupModule` applied to $`c` and $`H` locally to use
+this action. No centrality of the coefficients or finiteness of the group is needed.
 
 This decomposition supplies the algebraic finiteness input for extension of scalars
 from a subgroup crossed product. The coordinate change retains both the coefficient
-automorphism and the unit factor in `[t](d[h]) = σ_t(d)a(t,h)[th]`.
+automorphism and the unit factor in $`[t](d[h]) = \sigma_t(d)a(t,h)[th]`.
 
-The construction uses Mathlib's `Subgroup.groupEquivQuotientProdSubgroup` and finite-support
-coordinate equivalences, and the actual subgroup algebra map `comapHom`. It extends the coset
-regrouping argument of `TauCeti.MonoidAlgebra.basisCosets` to twisted noncommutative coefficients.
+The construction uses Mathlib's {name}`Subgroup.groupEquivQuotientProdSubgroup` and finite-support
+coordinate equivalences, and the actual subgroup algebra map
+{name (full := TauCeti.CrossedSystem.Algebra.comapHom)}`comapHom`. It extends the coset regrouping
+argument of
+{name (scope := "TauCeti.Algebra.MonoidAlgebra.CosetBasis")}`TauCeti.MonoidAlgebra.basisCosets` to
+twisted noncommutative coefficients.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -137,7 +142,7 @@ noncomputable def rightSubgroupBasis :
     Module.Basis (G ⧸ H) (Algebra (c.comap H.subtype))ᵐᵒᵖ (Algebra c) :=
   .ofRepr (cosetLinearEquiv c H).symm
 
-/-- The vector at a left coset is `[t]` for its chosen representative `t`. -/
+/-- The vector at a left coset is $`[t]` for its chosen representative $`t`. -/
 @[simp]
 theorem rightSubgroupBasis_apply (q : G ⧸ H) :
     rightSubgroupBasis c H q = basis c q.out := by
@@ -150,8 +155,8 @@ theorem rightSubgroupBasis_repr_basis (q : G ⧸ H) :
     (rightSubgroupBasis c H).repr (basis c q.out) = Finsupp.single q 1 := by
   rw [← rightSubgroupBasis_apply c H q, Module.Basis.repr_self]
 
-/-- Right subgroup coordinates of `[t]a`, with `t` the chosen representative, are supported
-at its coset and have value `a`. -/
+/-- Right subgroup coordinates of $`[t]a`, with $`t` the chosen representative, are supported
+at its coset and have value {lean}`a`. -/
 @[simp]
 theorem rightSubgroupBasis_repr_mul (q : G ⧸ H) (a : Algebra (c.comap H.subtype)) :
     (rightSubgroupBasis c H).repr (basis c q.out * comapHom c H.subtype a) =

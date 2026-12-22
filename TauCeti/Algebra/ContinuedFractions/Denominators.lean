@@ -9,47 +9,53 @@ public import Mathlib.Algebra.ContinuedFractions.Determinant
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominators of simple continued fractions with partial denominators at least one
 
-Let `s = [h; b₁, b₂, …]` be a simple continued fraction over an ordered field `K`, finite or
-infinite, with numerators `Aₙ` and denominators `Bₙ`, so that its convergents are `Aₙ / Bₙ`. The
-partial denominators `bᵢ` are arbitrary elements of `K`, not necessarily integers. If every
-`bᵢ` is at least `1`, then the denominators behave as they do for the continued fraction of a
-real number:
+Let $`s = [h; b_1, b_2, \ldots]` be a simple continued fraction over an ordered field $`K`, finite
+or infinite, with numerators $`A_n` and denominators $`B_n`, so that its convergents are
+$`A_n / B_n`. The partial denominators $`b_i` are arbitrary elements of $`K`, not necessarily
+integers. If every $`b_i` is at least $`1`, then the denominators behave as they do for the
+continued fraction of a real number:
 
-* `SimpContFract.dens_add_two`: the recurrence `Bₙ₊₂ = bₙ₊₂ Bₙ₊₁ + Bₙ`, valid for every simple
-  continued fraction;
-* `SimpContFract.one_le_dens`, `SimpContFract.dens_pos`: `1 ≤ Bₙ`;
-* `SimpContFract.dens_mono`: `Bₙ ≤ Bₙ₊₁`;
-* `SimpContFract.dens_add_dens_le`: `Bₙ + Bₙ₊₁ ≤ Bₙ₊₂` before the fraction terminates, hence
-  `SimpContFract.fib_add_two_le_dens_add_one`: `Bₙ₊₁` is at least the Fibonacci number
-  `Fₙ₊₂`;
-* `SimpContFract.convs_sub_convs_succ`: before the fraction terminates and provided `Bₙ` and
-  `Bₙ₊₁` are nonzero, consecutive convergents differ by `(-1)ⁿ⁺¹ / (Bₙ Bₙ₊₁)`, by the
-  determinant formula `SimpContFract.determinant`. This identity needs no bound on `bᵢ`;
-  `SimpContFract.abs_convs_sub_convs_succ` gives the absolute gap under `1 ≤ bᵢ`;
-* `SimpContFract.eventually_abs_convs_sub_convs_succ_lt`: over an archimedean field, the
-  distance between consecutive convergents is eventually less than any `ε > 0`.
+* {forward}`SimpContFract.dens_add_two`: the recurrence $`B_{n+2} = b_{n+2} B_{n+1} + B_n`, valid
+  for every simple continued fraction;
+* {forward}`SimpContFract.one_le_dens`, {forward}`SimpContFract.dens_pos`: $`1 \le B_n`;
+* {forward}`SimpContFract.dens_mono`: $`B_n \le B_{n+1}`;
+* {forward}`SimpContFract.dens_add_dens_le`: $`B_n + B_{n+1} \le B_{n+2}` before the fraction
+  terminates, hence {forward}`SimpContFract.fib_add_two_le_dens_add_one`: $`B_{n+1}` is at least the
+  Fibonacci number $`F_{n+2}`;
+* {forward}`SimpContFract.convs_sub_convs_succ`: before the fraction terminates and provided $`B_n`
+  and $`B_{n+1}` are nonzero, consecutive convergents differ by $`(-1)^{n+1} / (B_n B_{n+1})`, by
+  the determinant formula {name}`SimpContFract.determinant`. This identity needs no bound on $`b_i`;
+  {forward}`SimpContFract.abs_convs_sub_convs_succ` gives the absolute gap under $`1 \le b_i`;
+* {forward}`SimpContFract.eventually_abs_convs_sub_convs_succ_lt`: over an archimedean field, the
+  distance between consecutive convergents is eventually less than any $`\varepsilon > 0`.
 
 The last statement is what makes the intervals between consecutive convergents arbitrarily short,
 as needed when such intervals are used to isolate the real roots of a polynomial (Vincent's
 theorem). A terminating fraction has eventually constant convergents
-(`GenContFract.convs_stable_of_terminated`); an infinite one has denominators growing at least
+({name}`GenContFract.convs_stable_of_terminated`); an infinite one has denominators growing at least
 like the Fibonacci numbers.
 
-For the continued fraction `GenContFract.of v` of an element of a floor field, whose partial
-denominators are positive integers, Mathlib proves the corresponding facts in
-`Mathlib.Algebra.ContinuedFractions.Computation.Approximations`
-(`GenContFract.succ_nth_fib_le_of_nth_den`, `GenContFract.of_den_mono`,
-`GenContFract.abs_sub_convs_le`); the proofs here follow the same plan, using only the bound
-`1 ≤ bᵢ`.
+For the continued fraction
+{name (scope := "Mathlib.Algebra.ContinuedFractions.Computation.Approximations")}`GenContFract.of`
+of an element $`v` of a floor field, whose partial denominators are positive integers, Mathlib
+proves the corresponding facts in
+{module -checked}`Mathlib.Algebra.ContinuedFractions.Computation.Approximations`
+({name (scope := "Mathlib.Algebra.ContinuedFractions.Computation.Approximations")}`GenContFract.succ_nth_fib_le_of_nth_den`,
+{name (scope := "Mathlib.Algebra.ContinuedFractions.Computation.Approximations")}`GenContFract.of_den_mono`,
+{name (scope := "Mathlib.Algebra.ContinuedFractions.Computation.Approximations")}`GenContFract.abs_sub_convs_le`);
+the proofs here follow the same plan, using only the bound $`1 \le b_i`.
 
 ## References
 
-* A. Ya. Khinchin, *Continued Fractions*, University of Chicago Press, 1964, §§1–2.
-* M. Mignotte, *Mathematics for Computer Algebra*, Springer, 1992, §5.1.
+* A. Ya. Khinchin, _Continued Fractions_, University of Chicago Press, 1964, §§1–2.
+* M. Mignotte, _Mathematics for Computer Algebra_, Springer, 1992, §5.1.
 -/
 
 public section
@@ -62,8 +68,9 @@ section DivisionRing
 
 variable {K : Type*} [DivisionRing K] {s : SimpContFract K} {n : ℕ}
 
-/-- The recurrence `Bₙ₊₂ = bₙ₊₂ Bₙ₊₁ + Bₙ` for the denominators of a simple continued fraction,
-where `bₙ₊₂` is the partial denominator `(s : GenContFract K).partDens.get? (n + 1)`. -/
+/-- The recurrence $`B_{n+2} = b_{n+2} B_{n+1} + B_n` for the denominators of a simple continued
+fraction, where $`b_{n+2}` is the partial denominator
+{lean}`(s : GenContFract K).partDens.get? (n + 1)`. -/
 theorem dens_add_two {b : K} (hb : (s : GenContFract K).partDens.get? (n + 1) = some b) :
     (s : GenContFract K).dens (n + 2) =
       b * (s : GenContFract K).dens (n + 1) + (s : GenContFract K).dens n := by
@@ -74,8 +81,8 @@ end DivisionRing
 
 variable {K : Type*} [Field K] {s : SimpContFract K} {n : ℕ}
 
-/-- Before a simple continued fraction terminates, and provided `Bₙ` and `Bₙ₊₁` are nonzero,
-consecutive convergents differ by `(-1)ⁿ⁺¹ / (Bₙ Bₙ₊₁)`. -/
+/-- Before a simple continued fraction terminates, and provided $`B_n` and $`B_{n+1}` are nonzero,
+consecutive convergents differ by $`(-1)^{n+1} / (B_n B_{n+1})`. -/
 theorem convs_sub_convs_succ (hn : ¬(s : GenContFract K).TerminatedAt n)
     (h₀ : (s : GenContFract K).dens n ≠ 0) (h₁ : (s : GenContFract K).dens (n + 1) ≠ 0) :
     (s : GenContFract K).convs n - (s : GenContFract K).convs (n + 1) =
@@ -85,8 +92,8 @@ theorem convs_sub_convs_succ (hn : ¬(s : GenContFract K).TerminatedAt n)
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The denominators of a simple continued fraction whose partial denominators are at least `1`
-are at least `1`. -/
+/-- The denominators of a simple continued fraction whose partial denominators are at least $`1`
+are at least $`1`. -/
 theorem one_le_dens (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b)
     (n : ℕ) : 1 ≤ (s : GenContFract K).dens n := by
   induction n using Nat.twoStepInduction with
@@ -107,13 +114,13 @@ theorem one_le_dens (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b
       rw [dens_add_two h]
       nlinarith [hs _ _ h]
 
-/-- The denominators of a simple continued fraction whose partial denominators are at least `1`
+/-- The denominators of a simple continued fraction whose partial denominators are at least $`1`
 are positive. -/
 theorem dens_pos (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b) (n : ℕ) :
     0 < (s : GenContFract K).dens n :=
   zero_lt_one.trans_le (one_le_dens hs n)
 
-/-- The denominators of a simple continued fraction whose partial denominators are at least `1`
+/-- The denominators of a simple continued fraction whose partial denominators are at least $`1`
 form a monotone sequence. -/
 theorem dens_mono (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b) :
     Monotone (s : GenContFract K).dens := by
@@ -127,8 +134,8 @@ theorem dens_mono (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b �
       rw [dens_add_two h]
       nlinarith [hs _ _ h, one_le_dens hs n, one_le_dens hs (n + 1)]
 
-/-- Before a simple continued fraction whose partial denominators are at least `1` terminates,
-its denominators satisfy `Bₙ + Bₙ₊₁ ≤ Bₙ₊₂`. -/
+/-- Before a simple continued fraction whose partial denominators are at least $`1` terminates,
+its denominators satisfy $`B_n + B_{n+1} \le B_{n+2}`. -/
 theorem dens_add_dens_le (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b)
     (hn : ¬(s : GenContFract K).TerminatedAt (n + 1)) :
     (s : GenContFract K).dens n + (s : GenContFract K).dens (n + 1) ≤
@@ -138,8 +145,8 @@ theorem dens_add_dens_le (hs : ∀ n b, (s : GenContFract K).partDens.get? n = s
   rw [dens_add_two hb]
   nlinarith [hs _ _ hb, one_le_dens hs (n + 1)]
 
-/-- Before a simple continued fraction whose partial denominators are at least `1` terminates,
-its denominators grow at least like the Fibonacci numbers: `Fₙ₊₂ ≤ Bₙ₊₁`. -/
+/-- Before a simple continued fraction whose partial denominators are at least $`1` terminates,
+its denominators grow at least like the Fibonacci numbers: $`F_{n+2} \le B_{n+1}`. -/
 theorem fib_add_two_le_dens_add_one
     (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b)
     (hn : ¬(s : GenContFract K).TerminatedAt n) :
@@ -158,8 +165,8 @@ theorem fib_add_two_le_dens_add_one
     rw [Nat.fib_add_two, Nat.cast_add]
     linarith [ih₀ hn₀, ih₁ hn₁, dens_add_dens_le hs hn]
 
-/-- Before a simple continued fraction whose partial denominators are at least `1` terminates,
-consecutive convergents are at distance `1 / (Bₙ Bₙ₊₁)`. -/
+/-- Before a simple continued fraction whose partial denominators are at least $`1` terminates,
+consecutive convergents are at distance $`1 / (B_n B_{n+1})`. -/
 theorem abs_convs_sub_convs_succ
     (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b)
     (hn : ¬(s : GenContFract K).TerminatedAt n) :
@@ -169,7 +176,7 @@ theorem abs_convs_sub_convs_succ
   simp [abs_div, abs_of_pos (mul_pos (dens_pos hs n) (dens_pos hs _))]
 
 /-- Consecutive convergents of a simple continued fraction whose partial denominators are at
-least `1` are at distance at most `1 / (Bₙ Bₙ₊₁)`. -/
+least $`1` are at distance at most $`1 / (B_n B_{n+1})`. -/
 theorem abs_convs_sub_convs_succ_le
     (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b) (n : ℕ) :
     |(s : GenContFract K).convs n - (s : GenContFract K).convs (n + 1)| ≤
@@ -179,9 +186,9 @@ theorem abs_convs_sub_convs_succ_le
     exact inv_nonneg.2 (mul_pos (dens_pos hs n) (dens_pos hs _)).le
   · exact (abs_convs_sub_convs_succ hs hn).le
 
-/-- Over an archimedean ordered field, consecutive convergents of a simple continued fraction
-whose partial denominators are at least `1` eventually lie within any given distance `ε > 0` of
-each other. -/
+/-- Over an archimedean ordered field, consecutive convergents of a simple continued fraction whose
+partial denominators are at least $`1` eventually lie within any given distance $`\varepsilon > 0`
+of each other. -/
 theorem eventually_abs_convs_sub_convs_succ_lt [Archimedean K]
     (hs : ∀ n b, (s : GenContFract K).partDens.get? n = some b → 1 ≤ b) {ε : K} (hε : 0 < ε) :
     ∀ᶠ m in Filter.atTop,

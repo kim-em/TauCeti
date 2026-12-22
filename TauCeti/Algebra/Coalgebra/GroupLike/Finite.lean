@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
+set_option doc.verso true
+
 /-!
 # Finiteness of group-like elements
 

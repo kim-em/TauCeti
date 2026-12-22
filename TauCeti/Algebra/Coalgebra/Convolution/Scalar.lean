@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Convolution
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient algebra maps between convolution algebras
 
-Precomposition by a coalgebra homomorphism is linear over the coefficient algebra,
-not just over the base ring. In particular, transposing bialgebra multiplication
-is a homomorphism of convolution algebras over the coefficients.
-Tensoring with either counit gives two more such homomorphisms, the exterior products
-with the convolution unit; by `WithConv.mulTensor_convMul` and `WithConv.mulTensor_one_one`
-their products recover the exterior product of arbitrary linear maps, and their images commute
-(`WithConv.commute_mulTensor_one_mulTensor_one`). Post-composition with an algebra map of the
-coefficients commutes with transposed multiplication
-(`TauCeti.Bialgebra.convolutionDelta_convPostcomp`), and so preserves the Leibniz rule
-`δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` (`AlgHom.toConv_convPostcomp_comp_mul'`).
+Precomposition by a coalgebra homomorphism is linear over the coefficient algebra, not just over the
+base ring. In particular, transposing bialgebra multiplication is a homomorphism of convolution
+algebras over the coefficients. Tensoring with either counit gives two more such homomorphisms, the
+exterior products with the convolution unit; by {name}`WithConv.mulTensor_convMul` and
+{name}`WithConv.mulTensor_one_one` their products recover the exterior product of arbitrary linear
+maps, and their images commute ({name}`WithConv.commute_mulTensor_one_mulTensor_one`).
+Post-composition with an algebra map of the coefficients commutes with transposed multiplication
+({forward}`TauCeti.Bialgebra.convolutionDelta_convPostcomp`), and so preserves the Leibniz rule
+$`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1`
+({forward}`AlgHom.toConv_convPostcomp_comp_mul'`).
 
 ## References
 
-These constructions use Mathlib's `CoalgHom.convPrecomp` and Tau Ceti's
-`WithConv.mulTensor` and `WithConv.mulTensor_convMul`.
+These constructions use Mathlib's {name}`CoalgHom.convPrecomp` and Tau Ceti's
+{name}`WithConv.mulTensor` and {name}`WithConv.mulTensor_convMul`.
 -/
 
 public noncomputable section
@@ -129,7 +132,8 @@ end Bialgebra
 end TauCeti
 
 /-- Post-composition with an algebra map of the coefficients preserves the Leibniz rule
-`δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` in the convolution algebra. -/
+$`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1` in the convolution
+algebra. -/
 theorem AlgHom.toConv_convPostcomp_comp_mul' {R C C' A : Type*} [CommSemiring R]
     [CommSemiring C] [Algebra R C] [CommSemiring C'] [Algebra R C'] [Semiring A] [Bialgebra R A]
     (φ : C →ₐ[R] C') {δ : WithConv (A →ₗ[R] C)}

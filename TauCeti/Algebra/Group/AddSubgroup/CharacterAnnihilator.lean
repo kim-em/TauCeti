@@ -10,52 +10,60 @@ public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 public import TauCeti.Algebra.Group.AddChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The annihilator of an additive subgroup or submodule under a character pairing
 
-Let `R` be a commutative semiring, `V` and `W` additive groups which are `R`-modules,
-`L : V →ₗ[R] W →ₗ[R] R` a bilinear pairing and `ψ : AddChar R M` an additive character. For an
-additive subgroup `U` of `V`, the *character annihilator*
-`U.characterAnnihilator ψ L = {w ∈ W | ψ (L u w) = 1 for all u ∈ U}`
-is an additive subgroup of `W`. This is the annihilator that appears in Fourier analysis on a
-locally compact module: the Fourier transform of the indicator of `U` for the character pairing
-`(v, w) ↦ ψ (L v w)` is a multiple of the indicator of `U.characterAnnihilator ψ L`. For a local
-field, `ψ` a nontrivial additive character and `L` a nondegenerate pairing, the annihilator of a
-lattice is its dual lattice.
+Let $`R` be a commutative semiring, $`V` and $`W` additive groups which are $`R`-modules, $`L`, an
+$`R`-linear map from $`V` to the $`R`-linear maps from $`W` to $`R`, that is, a bilinear pairing and
+$`\psi` from $`R` to $`M`, that is, an additive character. For an additive subgroup $`U` of $`V`,
+the _character annihilator_
+$`\operatorname{characterAnnihilator}(U, \psi, L) = \{w \in W \mid \psi(L(u, w)) = 1 \text{ for all } u \in U\}`
+is an additive subgroup of $`W`. This is the annihilator that appears in Fourier analysis on a
+locally compact module: the Fourier transform of the indicator of $`U` for the character pairing
+$`(v, w) \mapsto \psi(L(v, w))` is a multiple of the indicator of
+$`\operatorname{characterAnnihilator}(U, \psi, L)`. For a local field, $`\psi` a nontrivial additive
+character and $`L` a nondegenerate pairing, the annihilator of a lattice is its dual lattice.
 
-The annihilator is in general not an `R`-submodule: for the real character `x ↦ exp (2πix)` and
-the multiplication pairing on `ℝ`, the annihilator of `ℤ` is `ℤ`. However, when `R` is an
-`S`-algebra and `U` is an `S`-submodule (for instance an `𝒪[K]`-lattice inside a vector space over
-a local field `K`), the annihilator is an `S`-submodule. No topology, nontriviality or
-nondegeneracy enters this file; the codomain `M` of the character is an arbitrary monoid.
+The annihilator is in general not an $`R`-submodule: for the real character
+$`x \mapsto \exp(2\pi i x)` and the multiplication pairing on $`\mathbb{R}`, the annihilator of
+$`\mathbb{Z}` is $`\mathbb{Z}`. However, when $`R` is an $`S`-algebra and $`U` is an $`S`-submodule
+(for instance an $`\mathcal{O}[K]`-lattice inside a vector space over a local field $`K`), the
+annihilator is an $`S`-submodule. No topology, nontriviality or nondegeneracy enters this file; the
+codomain $`M` of the character is an arbitrary monoid.
 
 ## Main definitions
 
-* `AddSubgroup.characterAnnihilator`: the annihilator of `U` for the pairing `ψ ∘ L`.
-* `Submodule.characterAnnihilator`: the annihilator of an `S`-submodule, as an `S`-submodule.
+* {forward}`AddSubgroup.characterAnnihilator`: the annihilator of $`U` for the pairing
+  $`\psi \circ L`.
+* {forward}`Submodule.characterAnnihilator`: the annihilator of an $`S`-submodule, as an
+  $`S`-submodule.
 
 ## Main results
 
-* `AddSubgroup.mem_characterAnnihilator`: the membership criterion.
-* `AddSubgroup.characterAnnihilator_bot`, `AddSubgroup.characterAnnihilator_zero`,
-  `AddSubgroup.characterAnnihilator_one`: the trivial subgroup, the zero pairing and the trivial
-  character have the whole group as annihilator.
-* `AddSubgroup.characterAnnihilator_anti`: the annihilator is antitone in the subgroup.
-* `AddSubgroup.characterAnnihilator_compl₂`: precomposing the pairing with a linear map in the
-  second variable pulls the annihilator back along that map.
-* `AddSubgroup.mem_characterAnnihilator_zmultiples`: the annihilator of the multiples of `v` is
-  the set where `ψ (L v ·)` is trivial.
-* `AddSubgroup.le_characterAnnihilator_iff`,
-  `AddSubgroup.le_characterAnnihilator_characterAnnihilator_flip`: the annihilators for `L` and
-  for the transposed pairing `L.flip` form a Galois connection, so each subgroup lies in its
-  double annihilator.
-* `Submodule.mem_characterAnnihilator`, `Submodule.toAddSubgroup_characterAnnihilator`: the
-  membership criterion for the submodule version, whose underlying additive subgroup is
-  `AddSubgroup.characterAnnihilator`.
-* `Submodule.characterAnnihilator_anti`, `Submodule.le_characterAnnihilator_iff`,
-  `Submodule.le_characterAnnihilator_characterAnnihilator_flip`: antitonicity and the Galois
-  connection for the submodule version.
+* {forward}`AddSubgroup.mem_characterAnnihilator`: the membership criterion.
+* {forward}`AddSubgroup.characterAnnihilator_bot`, {forward}`AddSubgroup.characterAnnihilator_zero`,
+  {forward}`AddSubgroup.characterAnnihilator_one`: the trivial subgroup, the zero pairing and the
+  trivial character have the whole group as annihilator.
+* {forward}`AddSubgroup.characterAnnihilator_anti`: the annihilator is antitone in the subgroup.
+* {forward}`AddSubgroup.characterAnnihilator_compl₂`: precomposing the pairing with a linear map in
+  the second variable pulls the annihilator back along that map.
+* {forward}`AddSubgroup.mem_characterAnnihilator_zmultiples`: the annihilator of the multiples of
+  $`v` is the set where $`\psi(L(v, \cdot))` is trivial.
+* {forward}`AddSubgroup.le_characterAnnihilator_iff`,
+  {forward}`AddSubgroup.le_characterAnnihilator_characterAnnihilator_flip`: the annihilators for
+  $`L` and for the transposed pairing {name}`LinearMap.flip` of $`L` form a Galois connection, so
+  each subgroup lies in its double annihilator.
+* {forward}`Submodule.mem_characterAnnihilator`,
+  {forward}`Submodule.toAddSubgroup_characterAnnihilator`: the membership criterion for the
+  submodule version, whose underlying additive subgroup is
+  {forward}`AddSubgroup.characterAnnihilator`.
+* {forward}`Submodule.characterAnnihilator_anti`, {forward}`Submodule.le_characterAnnihilator_iff`,
+  {forward}`Submodule.le_characterAnnihilator_characterAnnihilator_flip`: antitonicity and the
+  Galois connection for the submodule version.
 -/
 
 public section
@@ -65,8 +73,9 @@ variable {R V W W' M : Type*} [CommSemiring R] [AddCommGroup V] [Module R V]
 
 namespace AddSubgroup
 
-/-- The annihilator `{w | ψ (L u w) = 1 for all u ∈ U}` of an additive subgroup `U` of `V` for the
-character pairing `(v, w) ↦ ψ (L v w)`, as an additive subgroup of `W`. -/
+/-- The annihilator $`\{w \mid \psi(L(u, w)) = 1 \text{ for all } u \in U\}` of an additive subgroup
+{lean}`U` of {lean}`V` for the character pairing $`(v, w) \mapsto \psi(L(v, w))`, as an additive
+subgroup of {lean}`W`. -/
 def characterAnnihilator (U : AddSubgroup V) (ψ : AddChar R M) (L : V →ₗ[R] W →ₗ[R] R) :
     AddSubgroup W where
   carrier := {w | ∀ u ∈ U, ψ (L u w) = 1}
@@ -110,8 +119,8 @@ theorem characterAnnihilator_anti (h : U ≤ U') :
     U'.characterAnnihilator ψ L ≤ U.characterAnnihilator ψ L :=
   fun _ hw u hu ↦ hw u (h hu)
 
-/-- Precomposing the pairing with a linear map `T` in the second variable pulls the annihilator
-back along `T`. -/
+/-- Precomposing the pairing with a linear map {lean}`T` in the second variable pulls the
+annihilator back along {lean}`T`. -/
 theorem characterAnnihilator_compl₂ (U : AddSubgroup V) (ψ : AddChar R M)
     (L : V →ₗ[R] W →ₗ[R] R) (T : W' →ₗ[R] W) :
     U.characterAnnihilator ψ (L.compl₂ T) =
@@ -119,8 +128,9 @@ theorem characterAnnihilator_compl₂ (U : AddSubgroup V) (ψ : AddChar R M)
   ext w
   simp
 
-/-- The annihilator of the multiples of `v` is the set where `ψ (L v ·)` is trivial. This is
-tagged `simp high` so that it fires before the general `mem_characterAnnihilator`. -/
+/-- The annihilator of the multiples of {lean}`v` is the set where $`\psi(L(v, \cdot))` is trivial.
+This is tagged {attr}`simp high` so that it fires before the general
+{name}`mem_characterAnnihilator`. -/
 @[simp high]
 theorem mem_characterAnnihilator_zmultiples {v : V} :
     w ∈ (zmultiples v).characterAnnihilator ψ L ↔ ψ (L v w) = 1 := by
@@ -136,14 +146,14 @@ theorem mem_characterAnnihilator_zmultiples {v : V} :
   · refine ψ.map_eq_one_of_add_eq_zero (hnat n) ?_
     rw [← LinearMap.add_apply, ← map_add, neg_add_cancel, map_zero, LinearMap.zero_apply]
 
-/-- A subgroup `A` of `W` lies in the annihilator of `U` for `L` exactly when `U` lies in the
-annihilator of `A` for the transposed pairing `L.flip`. -/
+/-- A subgroup {lean}`A` of {lean}`W` lies in the annihilator of {lean}`U` for {lean}`L` exactly
+when {lean}`U` lies in the annihilator of {lean}`A` for the transposed pairing {lean}`L.flip`. -/
 theorem le_characterAnnihilator_iff {A : AddSubgroup W} :
     A ≤ U.characterAnnihilator ψ L ↔ U ≤ A.characterAnnihilator ψ L.flip :=
   ⟨fun h _ hu _ ha ↦ h ha _ hu, fun h _ ha _ hu ↦ h hu _ ha⟩
 
-/-- Every subgroup lies in its double annihilator, taken first for `L` and then for the
-transposed pairing `L.flip`. -/
+/-- Every subgroup lies in its double annihilator, taken first for {lean}`L` and then for the
+transposed pairing {lean}`L.flip`. -/
 theorem le_characterAnnihilator_characterAnnihilator_flip (U : AddSubgroup V) (ψ : AddChar R M)
     (L : V →ₗ[R] W →ₗ[R] R) :
     U ≤ (U.characterAnnihilator ψ L).characterAnnihilator ψ L.flip :=
@@ -156,9 +166,10 @@ namespace Submodule
 variable {S : Type*} [CommRing S] [Algebra S R] [Module S V] [IsScalarTower S R V] [Module S W]
   [IsScalarTower S R W]
 
-/-- The annihilator `{w | ψ (L u w) = 1 for all u ∈ U}` of an `S`-submodule `U` of `V` for the
-character pairing `(v, w) ↦ ψ (L v w)`, where `R` is an `S`-algebra, as an `S`-submodule of `W`.
-Its underlying additive subgroup is `AddSubgroup.characterAnnihilator`. -/
+/-- The annihilator $`\{w \mid \psi(L(u, w)) = 1 \text{ for all } u \in U\}` of an
+{lean}`S`-submodule {lean}`U` of {lean}`V` for the character pairing
+$`(v, w) \mapsto \psi(L(v, w))`, where {lean}`R` is an {lean}`S`-algebra, as an {lean}`S`-submodule
+of {lean}`W`. Its underlying additive subgroup is {name}`AddSubgroup.characterAnnihilator`. -/
 def characterAnnihilator (U : Submodule S V) (ψ : AddChar R M) (L : V →ₗ[R] W →ₗ[R] R) :
     Submodule S W where
   toAddSubmonoid := (U.toAddSubgroup.characterAnnihilator ψ L).toAddSubmonoid
@@ -189,14 +200,14 @@ theorem characterAnnihilator_anti {U' : Submodule S V} (h : U ≤ U') :
     U'.characterAnnihilator ψ L ≤ U.characterAnnihilator ψ L :=
   fun _ hw u hu ↦ hw u (h hu)
 
-/-- A submodule `A` of `W` lies in the annihilator of `U` for `L` exactly when `U` lies in the
-annihilator of `A` for the transposed pairing `L.flip`. -/
+/-- A submodule {lean}`A` of {lean}`W` lies in the annihilator of {lean}`U` for {lean}`L` exactly
+when {lean}`U` lies in the annihilator of {lean}`A` for the transposed pairing {lean}`L.flip`. -/
 theorem le_characterAnnihilator_iff {A : Submodule S W} :
     A ≤ U.characterAnnihilator ψ L ↔ U ≤ A.characterAnnihilator ψ L.flip :=
   ⟨fun h _ hu _ ha ↦ h ha _ hu, fun h _ ha _ hu ↦ h hu _ ha⟩
 
-/-- Every submodule lies in its double annihilator, taken first for `L` and then for the
-transposed pairing `L.flip`. -/
+/-- Every submodule lies in its double annihilator, taken first for {lean}`L` and then for the
+transposed pairing {lean}`L.flip`. -/
 theorem le_characterAnnihilator_characterAnnihilator_flip (U : Submodule S V) (ψ : AddChar R M)
     (L : V →ₗ[R] W →ₗ[R] R) :
     U ≤ (U.characterAnnihilator ψ L).characterAnnihilator ψ L.flip :=

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Opposite
 public import Mathlib.LinearAlgebra.Basis.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge changes of noncommutative crossed products
 
 Suppose two normalized crossed systems have coefficient automorphisms and factors related
-by a normalized family of units `b`. Their crossed products are isomorphic by the map
-`d[g] ↦ d b(g)[g]` from the new system to the original system. This map fixes coefficients;
-its inverse sends `d[g]` to `d b(g)⁻¹[g]`.
+by a normalized family of units $`b`. Their crossed products are isomorphic by the map
+$`d[g] \mapsto d b(g)[g]` from the new system to the original system. This map fixes coefficients;
+its inverse sends $`d[g]` to $`d b(g)^{-1}[g]`.
 
 The factors and coefficient algebra may be noncommutative. This comparison makes the
 crossed product attached to a group-extension section independent of that section up to
 algebra isomorphism, while retaining the actual change of basis.
 
-For right-coefficient multiplicities, `opInvGaugeEquiv` compares the opposite-coefficient,
-inverse-factor systems, with gauge coefficient `op (b(g)⁻¹)`.
+For right-coefficient multiplicities,
+{forward (full := TauCeti.CrossedSystem.Algebra.opInvGaugeEquiv)}`opInvGaugeEquiv` compares the
+opposite-coefficient, inverse-factor systems, with gauge coefficient $`op (b(g)^{-1})`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -42,10 +46,10 @@ variable {k : Type u} {D : Type v} {G : Type w}
   (hfactor : ∀ g h, (c'.factor g h : D) =
     (b g : D) * c.action g (b h) * c.factor g h * ↑(b (g * h))⁻¹)
 
-/-- A normalized gauge relating two crossed systems induces an algebra isomorphism,
-from the new system to the old one, sending `[g]` to `b(g)[g]`. The normalization `b 1 = 1` is
-not needed for the construction (an algebra isomorphism preserves `1` automatically) but is kept
-in the signature, since the comparison lemmas below use it. -/
+/-- A normalized gauge relating two crossed systems induces an algebra isomorphism, from the new
+system to the old one, sending $`[g]` to $`b(g)[g]`. The normalization {lean}`b 1 = 1` is not needed
+for the construction (an algebra isomorphism preserves $`1` automatically) but is kept in the
+signature, since the comparison lemmas below use it. -/
 noncomputable def gaugeEquiv (_hb : b 1 = 1)
     (hact : ∀ g d, c'.action g d = (b g : D) * c.action g d * ↑(b g)⁻¹)
     (hfactor : ∀ g h, (c'.factor g h : D) =
@@ -101,7 +105,7 @@ theorem gaugeEquiv_symm_basis (g : G) :
   simp
 
 /-- The same gauge compares the opposite-coefficient, inverse-factor algebras.
-The new basis element maps to `op (b(g)⁻¹) [g]`, as required for right-coefficient
+The new basis element maps to $`op (b(g)^{-1}) [g]`, as required for right-coefficient
 multiplicity modules. -/
 noncomputable def opInvGaugeEquiv : Algebra c'.opInv ≃ₐ[k] Algebra c.opInv := by
   have hinv (d : Dˣ) :

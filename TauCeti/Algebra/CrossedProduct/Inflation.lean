@@ -13,39 +13,49 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Colimit
 import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.DegreeTwoDescent
 import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation of crossed-product cocycles
 
-A `TwoCocycle K L` for a finite Galois subextension `L` of the separable closure of `K` inflates
-along restriction `G_K → Gal(L/K)` to a continuous cocycle of the absolute Galois group with
-values in `Additive (Kˢ)ˣ`. This file constructs its class `TwoCocycle.inflateH2` in the explicit
-continuous `H²`, reads it as `TwoCocycle.inflateClass` in Mathlib's continuous cohomology, and
-identifies the latter with the corresponding leg of the finite-quotient description of continuous
-cohomology.
+A {name (full := TauCeti.TwoCocycle)}`TwoCocycle` $`K` $`L` for a finite Galois subextension $`L` of
+the separable closure of $`K` inflates along restriction $`G_K \to \operatorname{Gal}(L/K)` to a
+continuous cocycle of the absolute Galois group with values in
+$`\operatorname{Additive}((K^{s})^{\times})`. This file constructs its class
+{forward (full := TauCeti.TwoCocycle.inflateH2)}`TwoCocycle.inflateH2` in the explicit continuous
+$`H^2`, reads it as {forward (full := TauCeti.TwoCocycle.inflateClass)}`TwoCocycle.inflateClass` in
+Mathlib's continuous cohomology, and identifies the latter with the corresponding leg of the
+finite-quotient description of continuous cohomology.
 
-The multiplicative-to-additive conversion is `Additive.ofMul`. Continuity follows because
-restriction has finite discrete target. A cocycle with the carry values of `b ∈ Kˣ` at `g` inflates
-to a cocycle with the carry values of `b` along restriction to `L`
-(`TwoCocycle.inflateZ2_apply_of_carry`). Inflation turns products of cocycles into sums of
-classes, cohomologous finite cocycles determine the same continuous class, and passing to a larger
-finite Galois subextension, along any compatible pair agreeing with the inclusions into `Kˢ`, does
-not change the class. `TwoCocycle.refine` is the refinement along the inclusion `L ⊆ M`.
+The multiplicative-to-additive conversion is {name}`Additive.ofMul`. Continuity follows because
+restriction has finite discrete target. A cocycle with the carry values of $`b \in K^x` at $`g`
+inflates to a cocycle with the carry values of $`b` along restriction to $`L`
+({forward (full := TauCeti.TwoCocycle.inflateZ2_apply_of_carry)}`TwoCocycle.inflateZ2_apply_of_carry`).
+Inflation turns products of cocycles into sums of classes, cohomologous finite cocycles determine
+the same continuous class, and passing to a larger finite Galois subextension, along any compatible
+pair agreeing with the inclusions into $`K^s`, does not change the class.
+{forward (full := TauCeti.TwoCocycle.refine)}`TwoCocycle.refine` is the refinement along the
+inclusion $`L \subseteq M`.
 
-Conversely, strict finite-quotient descent of continuous `2`-cocycles, followed by the infinite
+Conversely, strict finite-quotient descent of continuous $`2`-cocycles, followed by the infinite
 Galois correspondence, realizes every continuous cocycle as the inflation of a cocycle on a finite
 Galois subextension. Consequently every explicit and every continuous cohomology class is the
-inflated class of a bundled `GaloisCocycle`. Coboundaries descend in the same way: the inflation
-of a cocycle of `Gal(L/K)` is a continuous coboundary exactly when the cocycle becomes a coboundary
-over some finite Galois `M ⊇ L`, after refinement (`TwoCocycle.inflateZ2_mem_B2_iff`). The
-continuous primitive takes only finitely many values, which lie in `Mˣ` for the fixed field `M` of
-an open normal subgroup on whose cosets it is constant.
+inflated class of a bundled {forward_lean (ns := TauCeti.TwoCocycle)}`GaloisCocycle`. Coboundaries
+descend in the same way: the inflation of a cocycle of $`\operatorname{Gal}(L/K)` is a continuous
+coboundary exactly when the cocycle becomes a coboundary over some finite Galois $`M \supseteq L`,
+after refinement
+({forward (full := TauCeti.TwoCocycle.inflateZ2_mem_B2_iff)}`TwoCocycle.inflateZ2_mem_B2_iff`). The
+continuous primitive takes only finitely many values, which lie in $`M^x` for the fixed field $`M`
+of an open normal subgroup on whose cosets it is constant.
 
-Every statement holds for a field `K` in an arbitrary universe, both those about the explicit
-cocycle groups `Z²` and `B²` and the explicit `H²` and those about Mathlib's `continuousCohomology`.
+Every statement holds for a field $`K` in an arbitrary universe, both those about the explicit
+cocycle groups $`Z^2` and $`B^2` and the explicit $`H^2` and those about Mathlib's
+{name}`continuousCohomology`.
 
-The conventions follow Gille--Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4,
-and Serre, *Local Fields*, Chapter X.
+The conventions follow Gille--Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4,
+and Serre, _Local Fields_, Chapter X.
 -/
 
 public section
@@ -62,7 +72,7 @@ universe u
 
 namespace TwoCocycle
 
-/-! ### Inflated cocycles -/
+/-! ## Inflated cocycles -/
 
 section Cocycle
 
@@ -72,8 +82,8 @@ section Normal
 
 variable [Normal K L]
 
-/-- Inflation of a cocycle on `Gal(L/K)` to the absolute Galois group, along restriction and the
-inclusion `L ⊆ Kˢ`. -/
+/-- Inflation of a cocycle on $`\operatorname{Gal}(L/K)` to the absolute Galois group, along
+restriction and the inclusion $`L \subseteq K^s`. -/
 def inflate (c : TwoCocycle K L) : TwoCocycle K (SeparableClosure K) :=
   c.comap (AlgEquiv.restrictNormalHom L) L.val fun g x ↦
     AlgEquiv.restrictNormal_commutes g L x
@@ -93,8 +103,8 @@ section Finite
 
 variable [FiniteDimensional K L] [Normal K L]
 
-/-- The additive cochain `(g, h) ↦ c(g|_L, h|_L)` of the inflation of a cocycle of a finite normal
-subextension is continuous. -/
+/-- The additive cochain $`(g, h) \mapsto c(g|_L, h|_L)` of the inflation of a cocycle of a finite
+normal subextension is continuous. -/
 theorem continuous_ofMul_inflate_toFun (c : TwoCocycle K L) :
     Continuous fun p : AbsoluteGaloisGroup K × AbsoluteGaloisGroup K ↦
       (Additive.ofMul ((c.inflate L).toFun p.1 p.2) : UnitsCoeff K) := by
@@ -110,24 +120,24 @@ theorem continuous_ofMul_inflate_toFun (c : TwoCocycle K L) :
     ((InfiniteGalois.restrictNormalHom_continuous L).prodMap
       (InfiniteGalois.restrictNormalHom_continuous L))
 
-/-- The inflated cocycle as an element of the explicit continuous cocycle group `Z²`. -/
+/-- The inflated cocycle as an element of the explicit continuous cocycle group $`Z^2`. -/
 def inflateZ2 (c : TwoCocycle K L) :
     Z2 (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
   -- `IsCocycle₂` of a cochain `Additive.ofMul ∘ f` unfolds to `IsMulCocycle₂ f`.
   ⟨fun p ↦ Additive.ofMul ((c.inflate L).toFun p.1 p.2),
     mem_Z2_iff.2 ⟨c.continuous_ofMul_inflate_toFun L, (c.inflate L).isMulCocycle₂⟩⟩
 
-/-- The cocycle underlying `inflateZ2` is the additive cocycle of the inflated cocycle. -/
+/-- The cocycle underlying {name}`inflateZ2` is the additive cocycle of the inflated cocycle. -/
 @[simp]
 theorem coe_inflateZ2 (c : TwoCocycle K L) :
     (c.inflateZ2 L : AbsoluteGaloisGroup K × AbsoluteGaloisGroup K → UnitsCoeff K) =
       fun p ↦ Additive.ofMul ((c.inflate L).toFun p.1 p.2) :=
   (rfl)
 
-/-- **The inflation of a cocycle with carry values has carry values.** If `c(gⁱ, gʲ)` is `b ∈ Kˣ`
-when `i + j ≥ d` and `1` otherwise, for `i, j < d`, and `σ, τ ∈ G_K` restrict on `L` to `g ^ p`
-and `g ^ q` with `p, q < d`, then the inflation of `c` takes the value `b` at `(σ, τ)` if
-`p + q ≥ d` and `1` otherwise. -/
+/-- *The inflation of a cocycle with carry values has carry values.* If $`c(g^i, g^j)` is
+$`b \in K^x` when $`i + j \ge d` and $`1` otherwise, for $`i, j < d`, and $`\sigma, \tau \in G_K`
+restrict on {lean}`L` to $`g^p` and $`g^q` with $`p, q < d`, then the inflation of {lean}`c` takes
+the value {lean}`b` at $`(\sigma, \tau)` if $`p + q \ge d` and $`1` otherwise. -/
 theorem inflateZ2_apply_of_carry {g : L ≃ₐ[K] L} {d : ℕ} {b : Kˣ} {c : TwoCocycle K L}
     (hc : ∀ i j, i < d → j < d → c.toFun (g ^ i) (g ^ j) =
       if d ≤ i + j then Units.map (algebraMap K L : K →* L) b else 1)
@@ -178,9 +188,9 @@ variable {L} {M : IntermediateField K (SeparableClosure K)} [Normal K L] [Normal
   (hι : ∀ x, M.val (ι x) = L.val x)
 include hπι hι
 
-/-- Refining a normal subextension along a compatible pair `(π, ι)`, with `ι` compatible with the
-inclusions into `Kˢ`, before inflation does not change the cocycle on the absolute Galois
-group. -/
+/-- Refining a normal subextension along a compatible pair $`(\pi, \iota)`, with {lean}`ι`
+compatible with the inclusions into $`K^s`, before inflation does not change the cocycle on the
+absolute Galois group. -/
 theorem inflate_comap (c : TwoCocycle K L) : (c.comap π ι hπι).inflate M = c.inflate L := by
   ext g k
   rw [inflate_toFun, comap_toFun, inflate_toFun,
@@ -202,20 +212,21 @@ section Inclusion
 
 variable {L} {M : IntermediateField K (SeparableClosure K)} [Normal K L]
 
-/-- The refinement of a cocycle of `Gal(L/K)` to `Gal(M/K)` for `L ≤ M` inside `Kˢ`: its
-`comap` along restriction `Gal(M/K) → Gal(L/K)` and the inclusion `L ⊆ M`. -/
+/-- The refinement of a cocycle of $`\operatorname{Gal}(L/K)` to $`\operatorname{Gal}(M/K)` for
+$`L \le M` inside $`K^s`: its {name}`comap` along restriction
+$`\operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` and the inclusion $`L \subseteq M`. -/
 def refine (hLM : L ≤ M) (c : TwoCocycle K L) : TwoCocycle K M :=
   c.comap (inclusion hLM).restrictNormalHom (inclusion hLM)
     (inclusion hLM).restrictNormalHom_commutes
 
-/-- `refine` is `comap` along restriction and the inclusion. -/
+/-- {name}`refine` is {name}`comap` along restriction and the inclusion. -/
 theorem refine_def (hLM : L ≤ M) (c : TwoCocycle K L) :
     c.refine hLM = c.comap (inclusion hLM).restrictNormalHom (inclusion hLM)
       (inclusion hLM).restrictNormalHom_commutes :=
   (rfl)
 
-/-- On restrictions of automorphisms of `Kˢ`, the refinement of `c` to `M ⊇ L` takes the values
-of `c`, read in `Kˢ`. -/
+/-- On restrictions of automorphisms of $`K^s`, the refinement of {lean}`c` to $`M \supseteq L`
+takes the values of {lean}`c`, read in $`K^s`. -/
 theorem val_refine_toFun_restrictNormalHom [Normal K M] (hLM : L ≤ M) (c : TwoCocycle K L)
     (g k : Gal(SeparableClosure K/K)) :
     M.val ((c.refine hLM).toFun (AlgEquiv.restrictNormalHom M g)
@@ -239,9 +250,9 @@ section Coboundary
 
 variable [Normal K L]
 
-/-- If, on restrictions of automorphisms of `Kˢ`, the values of `c` are the coboundary of a
-cochain `B : Gal(M/K) → Mˣ`, then the refinement of `c` to `M ⊇ L` along the inclusion is a
-coboundary. -/
+/-- If, on restrictions of automorphisms of $`K^s`, the values of {lean}`c` are the coboundary of a
+cochain $`B : \operatorname{Gal}(M/K) \to M^x`, then the refinement of {lean}`c` to $`M \supseteq L`
+along the inclusion is a coboundary. -/
 private theorem one_cohomologous_refine {M : IntermediateField K (SeparableClosure K)}
     [Normal K M] (hLM : L ≤ M) (c : TwoCocycle K L) (B : Gal(M/K) → Mˣ)
     (hB : ∀ g k : Gal(SeparableClosure K/K),
@@ -264,7 +275,7 @@ private theorem one_cohomologous_refine {M : IntermediateField K (SeparableClosu
 variable [FiniteDimensional K L]
 
 /-- A cocycle whose inflation is a continuous coboundary becomes a coboundary over a finite Galois
-`M ⊇ L`: the continuous primitive descends to `M`, with values in `Mˣ`. -/
+$`M \supseteq L`: the continuous primitive descends to $`M`, with values in $`M^x`. -/
 private theorem exists_one_cohomologous_refine_of_inflateZ2_mem_B2 {c : TwoCocycle K L}
     (h : (c.inflateZ2 L : AbsoluteGaloisGroup K × AbsoluteGaloisGroup K → UnitsCoeff K) ∈
       B2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
@@ -305,9 +316,10 @@ private theorem exists_one_cohomologous_refine_of_inflateZ2_mem_B2 {c : TwoCocyc
     (fun x : UnitsCoeff K ↦ ((x.toMul : (SeparableClosure K)ˣ) : SeparableClosure K))
       (congrFun hd (g, k))).symm
 
-/-- **Continuous coboundaries descend to a finite level.** The inflation of a cocycle `c` of a
-finite normal `L ⊆ Kˢ` is a continuous coboundary exactly when `c` becomes a coboundary after
-refinement, along the inclusion, to some finite Galois `M ⊇ L` inside `Kˢ`. -/
+/-- *Continuous coboundaries descend to a finite level.* The inflation of a cocycle {lean}`c` of a
+finite normal $`L \subseteq K^s` is a continuous coboundary exactly when {lean}`c` becomes a
+coboundary after refinement, along the inclusion, to some finite Galois $`M \supseteq L` inside
+$`K^s`. -/
 theorem inflateZ2_mem_B2_iff {c : TwoCocycle K L} :
     (c.inflateZ2 L : AbsoluteGaloisGroup K × AbsoluteGaloisGroup K → UnitsCoeff K) ∈
         B2 (AbsoluteGaloisGroup K) (UnitsCoeff K) ↔
@@ -326,17 +338,17 @@ section ExplicitClass
 
 variable [FiniteDimensional K L] [Normal K L]
 
-/-- The class in the explicit continuous cohomology group `H²(G_K, (Kˢ)ˣ)` of the inflation of
-`c`. Unlike `inflateClass`, which lives in Mathlib's `continuousCohomology`, it is defined for a
-field `K` in any universe. -/
+/-- The class in the explicit continuous cohomology group $`H^2(G_K, (K^s)^x)` of the inflation of
+{lean}`c`. Unlike {forward}`inflateClass`, which lives in Mathlib's {name}`continuousCohomology`, it
+is defined for a field {lean}`K` in any universe. -/
 def inflateH2 (c : TwoCocycle K L) : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
   H2pi _ _ (c.inflateZ2 L)
 
-/-- The representative of the explicit class `inflateH2`. -/
+/-- The representative of the explicit class {name}`inflateH2`. -/
 theorem inflateH2_def (c : TwoCocycle K L) : c.inflateH2 L = H2pi _ _ (c.inflateZ2 L) :=
   (rfl)
 
-/-- **Inflation is additive**: the pointwise product of cocycles inflates to the sum of their
+/-- *Inflation is additive*: the pointwise product of cocycles inflates to the sum of their
 explicit classes. -/
 @[simp]
 theorem inflateH2_mul (z w : TwoCocycle K L) :
@@ -359,9 +371,9 @@ theorem inflateH2_eq_of_cohomologous {z w : TwoCocycle K L} (h : z.Cohomologous 
     z.inflateH2 L = w.inflateH2 L :=
   H2pi_eq_iff.2 (inflateZ2_sub_mem_B2 L h)
 
-/-- **The inflated class vanishes exactly when the cocycle splits at a finite level**: after
-refinement, along the inclusion, to some finite Galois `M ⊇ L` inside `Kˢ`, the cocycle becomes
-cohomologous to the trivial one. -/
+/-- *The inflated class vanishes exactly when the cocycle splits at a finite level*: after
+refinement, along the inclusion, to some finite Galois $`M \supseteq L` inside $`K^s`, the cocycle
+becomes cohomologous to the trivial one. -/
 theorem inflateH2_eq_zero_iff {c : TwoCocycle K L} :
     c.inflateH2 L = 0 ↔
       ∃ (M : IntermediateField K (SeparableClosure K)) (_ : FiniteDimensional K M)
@@ -371,7 +383,8 @@ theorem inflateH2_eq_zero_iff {c : TwoCocycle K L} :
 
 variable {L} in
 /-- Refining the finite normal subextension on which a cocycle is defined, along a compatible pair
-`(π, ι)` with `ι` compatible with the inclusions into `Kˢ`, does not change its inflated class. -/
+$`(\pi, \iota)` with {lean}`ι` compatible with the inclusions into $`K^s`, does not change its
+inflated class. -/
 theorem inflateH2_comap {M : IntermediateField K (SeparableClosure K)} [FiniteDimensional K M]
     [Normal K M] (π : (M ≃ₐ[K] M) →* (L ≃ₐ[K] L)) (ι : L →ₐ[K] M)
     (hπι : ∀ g x, ι (π g x) = g (ι x)) (hι : ∀ x, M.val (ι x) = L.val x) (c : TwoCocycle K L) :
@@ -399,38 +412,40 @@ private def galoisQuotientHom :
   { (quotientFixingSubgroupFieldRangeEquiv K L L.val).toMonoidHom with
     continuous_toFun := continuous_of_discreteTopology }
 
-/-- `galoisQuotientHom` is the quotient identification `quotientFixingSubgroupFieldRangeEquiv`. -/
+/-- {name}`galoisQuotientHom` is the quotient identification
+{name}`quotientFixingSubgroupFieldRangeEquiv`. -/
 private theorem galoisQuotientHom_apply
     (q : AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L L.val).toSubgroup) :
     galoisQuotientHom L q = quotientFixingSubgroupFieldRangeEquiv K L L.val q :=
   (rfl)
 
-/-- On the class of `g`, `galoisQuotientHom` is restriction of `g` to `L`. -/
+/-- On the class of {lean}`g`, {name}`galoisQuotientHom` is restriction of {lean}`g` to {lean}`L`.
+-/
 private theorem galoisQuotientHom_mk (g : AbsoluteGaloisGroup K) :
     galoisQuotientHom L g = AlgEquiv.restrictNormalHom L g :=
   ((galoisQuotientHom_apply L g).trans (quotientFixingSubgroupFieldRangeEquiv_mk K L L.val g)).trans
     (DFunLike.congr_fun (IntermediateField.restrictNormalHom_val L) g)
 
-/-- Inclusion of `Lˣ` in `(Kˢ)ˣ`, as an equivalence with the units fixed by
-`Gal(Kˢ/L)`. -/
+/-- Inclusion of $`L^x` in $`(K^s)^x`, as an equivalence with the units fixed by
+$`\operatorname{Gal}(K^s/L)`. -/
 private def finiteLevelCoeffEquiv :
     Additive Lˣ ≃+
       FixedPoints.addSubgroup (galoisOpenNormalSubgroup K L L.val).toSubgroup (UnitsCoeff K) :=
   embeddedUnitsEquivInvariants K L L.val
 
-/-- Inclusion of `Lˣ` in `(Kˢ)ˣ`, viewed as an additive map into the invariants fixed by
-`Gal(Kˢ/L)`. -/
+/-- Inclusion of $`L^x` in $`(K^s)^x`, viewed as an additive map into the invariants fixed by
+$`\operatorname{Gal}(K^s/L)`. -/
 private def finiteLevelCoeffHom :
     Additive Lˣ →+
       FixedPoints.addSubgroup (galoisOpenNormalSubgroup K L L.val).toSubgroup (UnitsCoeff K) :=
   (finiteLevelCoeffEquiv L).toAddMonoidHom
 
-/-- `finiteLevelCoeffHom` is the underlying map of `finiteLevelCoeffEquiv`. -/
+/-- {name}`finiteLevelCoeffHom` is the underlying map of {name}`finiteLevelCoeffEquiv`. -/
 private theorem finiteLevelCoeffHom_apply (b : Additive Lˣ) :
     finiteLevelCoeffHom L b = finiteLevelCoeffEquiv L b :=
   (rfl)
 
-/-- `finiteLevelCoeffHom` embeds a unit of `L` into `(Kˢ)ˣ`. -/
+/-- {name}`finiteLevelCoeffHom` embeds a unit of {lean}`L` into $`(K^s)^x`. -/
 private theorem coe_finiteLevelCoeffHom (b : Additive Lˣ) :
     (finiteLevelCoeffHom L b : UnitsCoeff K) =
       Additive.ofMul (Units.map L.val.toRingHom.toMonoidHom b.toMul) :=
@@ -458,7 +473,7 @@ private def galoisQuotientHomInv :
   { (quotientFixingSubgroupFieldRangeEquiv K L L.val).symm.toMonoidHom with
     continuous_toFun := continuous_of_discreteTopology }
 
-/-- `galoisQuotientHomInv` is the inverse quotient identification. -/
+/-- {name}`galoisQuotientHomInv` is the inverse quotient identification. -/
 private theorem galoisQuotientHomInv_apply (g : L ≃ₐ[K] L) :
     galoisQuotientHomInv L g = (quotientFixingSubgroupFieldRangeEquiv K L L.val).symm g :=
   (rfl)
@@ -507,8 +522,8 @@ private local instance : TopologicalSpace (Additive Lˣ) := ⊥
 
 private local instance : DiscreteTopology (Additive Lˣ) := ⟨rfl⟩
 
-/-- A cocycle at the finite quotient associated to `L` as a crossed-product cocycle of
-`Gal(L/K)`. -/
+/-- A cocycle at the finite quotient associated to {lean}`L` as a crossed-product cocycle of
+$`\operatorname{Gal}(L/K)`. -/
 private def ofFiniteLevelZ2
     (z : Z2 (AbsoluteGaloisGroup K ⧸
       (galoisOpenNormalSubgroup K L L.val).toSubgroup)
@@ -538,10 +553,11 @@ private theorem ofFiniteLevelZ2_toFun
     cocyclesMap2_apply _ _ _ _ _ _ continuous_of_discreteTopology
       (finiteLevelCoeffEquiv_symm_smul L) z g h
 
-/-- The cocycle at the finite quotient `G_K/G_L`, with values in the units fixed by `G_L`: the
-pullback, along the compatible pair given by the quotient identification `G_K/G_L ≃ Gal(L/K)` and
-the inclusion of `Lˣ` as the invariants, of `c` viewed as a cocycle of the discrete group
-`Gal(L/K)` with discrete coefficients. -/
+/-- The cocycle at the finite quotient $`G_K/G_L`, with values in the units fixed by $`G_L`: the
+pullback, along the compatible pair given by the quotient identification
+$`G_K/G_L \simeq \operatorname{Gal}(L/K)` and the inclusion of $`L^x` as the invariants, of
+{lean}`c` viewed as a cocycle of the discrete group $`\operatorname{Gal}(L/K)` with discrete
+coefficients. -/
 def finiteLevelZ2 (c : TwoCocycle K L) :
     Z2 (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L L.val).toSubgroup)
       (FixedPoints.addSubgroup (galoisOpenNormalSubgroup K L L.val).toSubgroup
@@ -583,14 +599,14 @@ private theorem finiteLevelZ2_ofFiniteLevelZ2
   rw [galoisQuotientHomInv_apply_quotientEquiv, galoisQuotientHomInv_apply_quotientEquiv]
   exact ofMul_unitsMap_finiteLevelCoeffEquiv_symm L ((z : _ → _) (q, r))
 
-/-- The class of a crossed-product cocycle at the finite quotient `G_K/G_L`. -/
+/-- The class of a crossed-product cocycle at the finite quotient $`G_K/G_L`. -/
 def finiteLevelClass (c : TwoCocycle K L) :
     H2 (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L L.val).toSubgroup)
       (FixedPoints.addSubgroup (galoisOpenNormalSubgroup K L L.val).toSubgroup
         (UnitsCoeff K)) :=
   H2pi _ _ (c.finiteLevelZ2 L)
 
-/-- The representative of the finite-level cohomology class `finiteLevelClass`. -/
+/-- The representative of the finite-level cohomology class {name}`finiteLevelClass`. -/
 theorem finiteLevelClass_def (c : TwoCocycle K L) :
     c.finiteLevelClass L = H2pi _ _ (c.finiteLevelZ2 L) :=
   (rfl)
@@ -616,7 +632,7 @@ private theorem cocyclesMap2_finiteLevelZ2_apply (c : TwoCocycle K L)
   simp only [inflate_toFun]
 
 /-- Inflating the finite-level representative gives the cocycle obtained directly by restricting
-absolute Galois automorphisms to `L`. -/
+absolute Galois automorphisms to {lean}`L`. -/
 private theorem explicitInfl2_finiteLevelClass (c : TwoCocycle K L) :
     explicitInfl2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
         (galoisOpenNormalSubgroup K L L.val).toSubgroup (c.finiteLevelClass L) =
@@ -642,21 +658,22 @@ section Finite
 
 variable (L : IntermediateField K (SeparableClosure K)) [FiniteDimensional K L] [Normal K L]
 
-/-- The continuous cohomology class represented by the inflation of `c`: the explicit class
-`inflateH2`, read in Mathlib's `continuousCohomology`. -/
+/-- The continuous cohomology class represented by the inflation of {lean}`c`: the explicit class
+{name}`inflateH2`, read in Mathlib's {name}`continuousCohomology`. -/
 def inflateClass (c : TwoCocycle K L) :
     continuousCohomology 2
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K)) :=
   explicitH2AddEquivContinuousCohomology (AbsoluteGaloisGroup K) (UnitsCoeff K) (c.inflateH2 L)
 
-/-- The continuous class `inflateClass` is the image of the explicit class `inflateH2`. -/
+/-- The continuous class {name}`inflateClass` is the image of the explicit class {name}`inflateH2`.
+-/
 theorem inflateClass_def (c : TwoCocycle K L) :
     c.inflateClass L =
       explicitH2AddEquivContinuousCohomology (AbsoluteGaloisGroup K) (UnitsCoeff K)
         (c.inflateH2 L) :=
   (rfl)
 
-/-- **Inflation is additive**: the pointwise product of cocycles inflates to the sum of their
+/-- *Inflation is additive*: the pointwise product of cocycles inflates to the sum of their
 continuous classes. -/
 @[simp]
 theorem inflateClass_mul (z w : TwoCocycle K L) :
@@ -680,9 +697,9 @@ theorem inflateClass_eq_of_cohomologous {z w : TwoCocycle K L} (h : z.Cohomologo
     z.inflateClass L = w.inflateClass L := by
   rw [inflateClass, inflateClass, inflateH2_eq_of_cohomologous L h]
 
-/-- **The inflated crossed-product class is the finite-quotient comparison class.** More
-precisely, its explicit `H²` representative is the image of the class at the quotient
-`G_K/G_L` under the `L`-leg of `explicitFiniteQuotientComparison2`. -/
+/-- *The inflated crossed-product class is the finite-quotient comparison class.* More
+precisely, its explicit $`H^2` representative is the image of the class at the quotient
+$`G_K/G_L` under the {lean}`L`-leg of {name}`explicitFiniteQuotientComparison2`. -/
 theorem inflateClass_eq_finiteQuotientComparison (c : TwoCocycle K L) :
     c.inflateClass L =
       explicitH2AddEquivContinuousCohomology (AbsoluteGaloisGroup K) (UnitsCoeff K)
@@ -703,8 +720,8 @@ variable {L M : IntermediateField K (SeparableClosure K)} [Normal K L] [Normal K
 include hι
 
 /-- Refining the finite normal subextension on which a cocycle is defined, along a compatible pair
-`(π, ι)` with `ι` compatible with the inclusions into `Kˢ`, does not change its inflated
-continuous cohomology class. -/
+$`(\pi, \iota)` with {lean}`ι` compatible with the inclusions into $`K^s`, does not change its
+inflated continuous cohomology class. -/
 theorem inflateClass_comap (c : TwoCocycle K L) :
     (c.comap π ι hπι).inflateClass M = c.inflateClass L := by
   rw [inflateClass, inflateClass, inflateH2_comap π ι hπι hι]
@@ -729,7 +746,7 @@ section ExplicitClass
 
 variable {K : Type u} [Field K]
 
-/-- The explicit class in `H²(G_K, (Kˢ)ˣ)` obtained by inflating a bundled finite Galois
+/-- The explicit class in $`H^2(G_K, (K^s)^x)` obtained by inflating a bundled finite Galois
 cocycle. -/
 def inflateH2 (c : GaloisCocycle K) : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
   c.cocycle.inflateH2 c.extension
@@ -764,8 +781,8 @@ section Exhaustion
 
 variable {K : Type u} [Field K]
 
-/-- **Every continuous `2`-cocycle of the absolute Galois group is inflated from a finite Galois
-subextension.** The equality is on cocycle representatives: no coboundary is subtracted.
+/-- *Every continuous $`2`-cocycle of the absolute Galois group is inflated from a finite Galois
+subextension.* The equality is on cocycle representatives: no coboundary is subtracted.
 
 The finite subextension is the fixed field of the open normal subgroup supplied by strict
 finite-quotient descent. -/
@@ -787,8 +804,8 @@ theorem exists_galoisCocycle_inflateZ2
   simpa only [Subgroup.quotientMkContinuousMonoidHom_apply, AddSubgroup.coe_subtype]
     using hy g h
 
-/-- **Every explicit degree-two class of the absolute Galois group is inflated from a finite
-Galois cocycle.** -/
+/-- *Every explicit degree-two class of the absolute Galois group is inflated from a finite
+Galois cocycle.* -/
 theorem exists_galoisCocycle_inflateH2 (x : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
     ∃ c : GaloisCocycle K, c.inflateH2 = x := by
   induction x using QuotientAddGroup.induction_on with
@@ -801,8 +818,8 @@ end Exhaustion
 
 variable {K : Type u} [Field K]
 
-/-- **Every continuous degree-two class of the absolute Galois group is inflated from a finite
-Galois cocycle.** -/
+/-- *Every continuous degree-two class of the absolute Galois group is inflated from a finite
+Galois cocycle.* -/
 theorem exists_galoisCocycle_inflateClass
     (x : continuousCohomology 2
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K))) :

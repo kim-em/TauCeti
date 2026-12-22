@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Data.Set.Lattice.Order
 import Mathlib.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges and equality loci of group homomorphisms
@@ -18,58 +21,66 @@ commutativity of the range as pairwise commutation of values, the compatibility 
 kernels with a commutative square, the range and kernel of the pointwise inverse of a homomorphism
 into a commutative group, the invariance of the kernel under postcomposition with an injective
 monoid homomorphism, the kernel of a pointwise product of homomorphisms, the kernel of a
-homomorphism into a product, the kernel of a homomorphism into `Multiplicative A` as an additive
-homomorphism, componentwise kernel subgroups `MonoidHom.kerOn` (with their lattice laws and
-invariance under compatible endomorphisms `MonoidHom.map_mem_kerOn_compl`), and the homomorphism
-between the ranges of two homomorphisms out of the same group when the first kernel lies in the
-second, an isomorphism when the kernels are equal (from the codomain of the first when it is
-surjective).
-For a commutative source group, if the integer power map is bijective on the kernel, an element
-with image `x ^ n` has a unique `n`-th root with image `x` whenever `x` has a preimage.
+homomorphism into a product, the kernel of a homomorphism into {forward_lean}`Multiplicative A` as
+an additive homomorphism, componentwise kernel subgroups {forward}`MonoidHom.kerOn` (with their
+lattice laws and invariance under compatible endomorphisms
+{forward}`MonoidHom.map_mem_kerOn_compl`), and the homomorphism between the ranges of two
+homomorphisms out of the same group when the first kernel lies in the second, an isomorphism when
+the kernels are equal (from the codomain of the first when it is surjective). For a commutative
+source group, if the integer power map is bijective on the kernel, an element with image $`x^n` has
+a unique $`n`-th root with image $`x` whenever $`x` has a preimage.
 
 ## Main results
 
-* `MonoidHom.mem_eqLocus`: membership in the equality locus is pointwise equality.
-* `MonoidHom.range_comp_of_surjective`: precomposition with a surjection preserves the range.
-* `MonoidHom.range_le_comap_range_of_comp_eq`: in a commutative square, the range of one side is
-  carried into the range of the opposite side.
-* `MonoidHom.ker_le_comap_ker_of_comp_eq`: in a commutative square, the kernel of one side is
-  carried into the kernel of the opposite side.
-* `MonoidHom.existsUnique_map_eq_and_zpow_eq_of_bijective_ker_zpow`: for a commutative source group,
-  bijectivity of powers on the kernel gives unique roots in the prescribed fibre.
-* `MonoidHom.forall_commute_iff_isMulCommutative_range`: the values of a homomorphism commute
-  pairwise exactly when its range is commutative.
-* `MonoidHom.range_inv`, `MonoidHom.ker_inv`: the pointwise inverse `f⁻¹` has the same range and
-  kernel as `f`.
-* `MonoidHom.ker_comp_of_injective_of_monoid`: postcomposing with an injective homomorphism of
-  monoids does not change the kernel.
-* `MonoidHom.ker_compl₂_compr₂_of_injective`, `AddMonoidHom.ker_compl₂_compr₂_of_injective`:
-  postcomposing a bimultiplicative or biadditive pairing with an injective homomorphism on its
-  target preserves the kernel of precomposition in the second slot.
-* `MonoidHom.mem_ker_compl₂_subtype_iff`, `AddMonoidHom.mem_ker_compl₂_subtype_iff`:
-  membership in the kernel of a pairing restricted on its second slot to a subgroup is pointwise
-  triviality against that subgroup.
-* `MonoidHom.mem_ker_zpowGroupHom`, `AddMonoidHom.mem_ker_zsmulAddGroupHom`: membership in the
-  kernel of an integer power map or of the multiplication by an integer.
-* `MonoidHom.ker_inf_ker_le_ker_mul`: the kernel of `f * g` contains the kernels' intersection.
-* `MonoidHom.ker_pi`: the kernel of `MonoidHom.pi f` is the intersection of the kernels of the
-  `f i`.
-* `MonoidHom.ker_toAdditiveLeft`: the kernel of `f : G →* Multiplicative A` viewed as an additive
-  homomorphism is its kernel viewed as an additive subgroup.
-* `MonoidHom.kerOn`, `MonoidHom.mem_kerOn`, `MonoidHom.kerOn_anti`, `MonoidHom.kerOn_empty`,
-  `MonoidHom.kerOn_union`, `MonoidHom.kerOn_iUnion`: componentwise kernel subgroup
-  `⨅ i ∈ S, (p i).ker` and its lattice laws.
-* `MonoidHom.map_mem_kerOn_compl`: an endomorphism `τ` compatible with `p` along `π` preserves
-  `kerOn p Sᶜ` for any `π`-backward-invariant set `S`.
-* `MonoidHom.rangeHom`: for `f : C →* N` and `g : C →* N'` with `f.ker ≤ g.ker`, the
-  homomorphism `f.range →* g.range` sending `f c` to `g c`.
-* `MonoidHom.rangeEquivRange`: for `f.ker = g.ker`, the isomorphism `f.range ≃* g.range` sending
-  `f c` to `g c`.
-* `MonoidHom.equivRangeOfSurjective`: for surjective `f : C →* N` with `f.ker = g.ker`, the
-  isomorphism `N ≃* g.range` sending `f c` to `g c`.
-* `MonoidHom.extend_subtype_comp_mul_of_mem_map_ker`: extending `f ∘ red` from a subgroup `H ≤ G`
-  by zero is right-invariant under `red.ker.map H.subtype`.
-* `Subgroup.sup_hom_ext`: homomorphisms out of a join are determined by their restrictions.
+* {forward}`MonoidHom.mem_eqLocus`: membership in the equality locus is pointwise equality.
+* {forward}`MonoidHom.range_comp_of_surjective`: precomposition with a surjection preserves the
+  range.
+* {forward}`MonoidHom.range_le_comap_range_of_comp_eq`: in a commutative square, the range of one
+  side is carried into the range of the opposite side.
+* {forward}`MonoidHom.ker_le_comap_ker_of_comp_eq`: in a commutative square, the kernel of one side
+  is carried into the kernel of the opposite side.
+* {forward}`MonoidHom.existsUnique_map_eq_and_zpow_eq_of_bijective_ker_zpow`: for a commutative
+  source group, bijectivity of powers on the kernel gives unique roots in the prescribed fibre.
+* {forward}`MonoidHom.forall_commute_iff_isMulCommutative_range`: the values of a homomorphism
+  commute pairwise exactly when its range is commutative.
+* {forward}`MonoidHom.range_inv`, {forward}`MonoidHom.ker_inv`: the pointwise inverse $`f^{-1}` has
+  the same range and kernel as $`f`.
+* {forward}`MonoidHom.ker_comp_of_injective_of_monoid`: postcomposing with an injective homomorphism
+  of monoids does not change the kernel.
+* {forward}`MonoidHom.ker_compl₂_compr₂_of_injective`,
+  {forward}`AddMonoidHom.ker_compl₂_compr₂_of_injective`: postcomposing a bimultiplicative or
+  biadditive pairing with an injective homomorphism on its target preserves the kernel of
+  precomposition in the second slot.
+* {forward}`MonoidHom.mem_ker_compl₂_subtype_iff`,
+  {forward}`AddMonoidHom.mem_ker_compl₂_subtype_iff`: membership in the kernel of a pairing
+  restricted on its second slot to a subgroup is pointwise triviality against that subgroup.
+* {forward}`MonoidHom.mem_ker_zpowGroupHom`, {forward}`AddMonoidHom.mem_ker_zsmulAddGroupHom`:
+  membership in the kernel of an integer power map or of the multiplication by an integer.
+* {forward}`MonoidHom.ker_inf_ker_le_ker_mul`: the kernel of $`f \cdot g` contains the kernels'
+  intersection.
+* {forward}`MonoidHom.ker_pi`: the kernel of {name}`MonoidHom.pi` applied to $`f` is the
+  intersection of the kernels of the $`f(i)`.
+* {forward}`MonoidHom.ker_toAdditiveLeft`: the kernel of a monoid homomorphism $`f` from $`G` to
+  {name}`Multiplicative` $`A` viewed as an additive homomorphism is its kernel viewed as an additive
+  subgroup.
+* {forward}`MonoidHom.kerOn`, {forward}`MonoidHom.mem_kerOn`, {forward}`MonoidHom.kerOn_anti`,
+  {forward}`MonoidHom.kerOn_empty`, {forward}`MonoidHom.kerOn_union`,
+  {forward}`MonoidHom.kerOn_iUnion`: componentwise kernel subgroup $`\inf_{i \in S} \ker(p(i))` and
+  its lattice laws.
+* {forward}`MonoidHom.map_mem_kerOn_compl`: an endomorphism $`\tau` compatible with $`p` along
+  $`\pi` preserves $`\operatorname{kerOn}(p, S^c)` for any $`\pi`-backward-invariant set $`S`.
+* {forward}`MonoidHom.rangeHom`: for a monoid homomorphism $`f` from $`C` to $`N` and a monoid
+  homomorphism $`g` from $`C` to $`N'` with $`\ker(f) \le \ker(g)`, the homomorphism from
+  $`\operatorname{range}(f)` to $`\operatorname{range}(g)` sending $`f(c)` to $`g(c)`.
+* {forward}`MonoidHom.rangeEquivRange`: for $`\ker(f) = \ker(g)`, the isomorphism
+  $`\operatorname{range}(f) \simeq_{*} \operatorname{range}(g)` sending $`f(c)` to $`g(c)`.
+* {forward}`MonoidHom.equivRangeOfSurjective`: for surjective a monoid homomorphism $`f` from $`C`
+  to $`N` with $`\ker(f) = \ker(g)`, the isomorphism $`N \simeq_{*} \operatorname{range}(g)` sending
+  $`f(c)` to $`g(c)`.
+* {forward}`MonoidHom.extend_subtype_comp_mul_of_mem_map_ker`: extending
+  $`f \circ \operatorname{red}` from a subgroup $`H \le G` by zero is right-invariant under
+  {name}`Subgroup.map` of $`\ker(\operatorname{red})` along {name}`Subgroup.subtype` of $`H`.
+* {forward}`Subgroup.sup_hom_ext`: homomorphisms out of a join are determined by their restrictions.
 -/
 
 public section
@@ -91,34 +102,38 @@ theorem range_comp_of_surjective {N P : Type*} [Group N] [Group P] (g : N →* P
     (hf : Function.Surjective f) : (g.comp f).range = g.range :=
   SetLike.coe_injective <| by simpa only [coe_range, coe_comp] using hf.range_comp g
 
-/-- In a commutative square `f₁ ∘ d = d' ∘ f₀` of group homomorphisms, `f₁` carries the range of
-`d` into the range of `d'`; this is what makes the square induce a map of cokernels
-`H ⧸ range d → H' ⧸ range d'` when the ranges are normal. -/
-@[to_additive /-- In a commutative square `f₁ ∘ d = d' ∘ f₀` of additive group homomorphisms, `f₁`
-carries the range of `d` into the range of `d'`; this is what makes the square induce a map
-`H ⧸ range d → H' ⧸ range d'` of cokernels. -/]
+/-- In a commutative square $`f_1 \circ d = d' \circ f_0` of group homomorphisms, {lean}`f₁` carries
+the range of {lean}`d` into the range of {lean}`d'`; this is what makes the square induce a map of
+cokernels {lean}`H ⧸ range d → H' ⧸ range d'` when the ranges are normal. -/
+@[to_additive /-- In a commutative square $`f_1 \circ d = d' \circ f_0` of additive group
+homomorphisms, {lean}`f₁` carries the range of {lean}`d` into the range of {lean}`d'`; this is what
+makes the square induce a map $`H / \operatorname{range}(d) \to H' / \operatorname{range}(d')` of
+cokernels. -/]
 theorem range_le_comap_range_of_comp_eq {H G' H' : Type*} [Group H] [Group G'] [Group H']
     {d : G →* H} {d' : G' →* H'} {f₀ : G →* G'} {f₁ : H →* H'} (h : f₁.comp d = d'.comp f₀) :
     d.range ≤ d'.range.comap f₁ := by
   rintro _ ⟨a, rfl⟩
   exact ⟨f₀ a, (DFunLike.congr_fun h a).symm⟩
 
-/-- In a commutative square `f₁ ∘ d = d' ∘ f₀` of monoid homomorphisms out of the groups `G` and
-`G'`, `f₀` carries the kernel of `d` into the kernel of `d'`; this is what makes the square restrict
-to a map of kernels `ker d → ker d'`. -/
-@[to_additive /-- In a commutative square `f₁ ∘ d = d' ∘ f₀` of additive monoid homomorphisms out of
-the additive groups `G` and `G'`, `f₀` carries the kernel of `d` into the kernel of `d'`; this is
-what makes the square restrict to a map `ker d → ker d'` of kernels. -/]
+/-- In a commutative square $`f_1 \circ d = d' \circ f_0` of monoid homomorphisms out of the groups
+{lean}`G` and {lean}`G'`, {lean}`f₀` carries the kernel of {lean}`d` into the kernel of {lean}`d'`;
+this is what makes the square restrict to a map of kernels {lean}`ker d → ker d'`. -/
+@[to_additive /-- In a commutative square $`f_1 \circ d = d' \circ f_0` of additive monoid
+homomorphisms out of the additive groups {lean}`G` and {lean}`G'`, {lean}`f₀` carries the kernel of
+{lean}`d` into the kernel of {lean}`d'`; this is what makes the square restrict to a map
+$`\ker d \to \ker d'` of kernels. -/]
 theorem ker_le_comap_ker_of_comp_eq {H G' H' : Type*} [MulOneClass H] [Group G'] [MulOneClass H']
     {d : G →* H} {d' : G' →* H'} {f₀ : G →* G'} {f₁ : H →* H'} (h : f₁.comp d = d'.comp f₀) :
     d.ker ≤ d'.ker.comap f₀ := fun a ha => by
   rw [Subgroup.mem_comap, mem_ker, ← comp_apply, ← h, comp_apply, mem_ker.mp ha, map_one]
 
-/-- For a commutative source group, if taking the `n`-th power is bijective on the kernel,
-an element over `x ^ n` has a unique `n`-th root over `x` whenever `x` has a preimage. -/
+/-- For a commutative source group, if taking the {lean}`n`-th power is bijective on the kernel, an
+element over $`x^n` has a unique {lean}`n`-th root over {lean}`x` whenever {lean}`x` has a preimage.
+-/
 @[to_additive
-  /-- For an additive commutative source group, if multiplication by `n` is bijective on the
-  kernel, an element over `n • x` has a unique solution over `x` whenever `x` has a preimage. -/]
+  /-- For an additive commutative source group, if multiplication by {lean}`n` is bijective on the
+  kernel, an element over {lean}`n • x` has a unique solution over {lean}`x` whenever {lean}`x` has
+  a preimage. -/]
 theorem existsUnique_map_eq_and_zpow_eq_of_bijective_ker_zpow {A B : Type*} [CommGroup A] [Group B]
     (f : A →* B) {n : ℤ} (hn : Function.Bijective (fun x : f.ker ↦ x ^ n))
     {x : B} {b y : A} (hb : f b = x) (hy : f y = x ^ n) :
@@ -164,11 +179,12 @@ theorem ker_inv {H : Type*} [CommGroup H] (f : G →* H) : f⁻¹.ker = f.ker :=
   simp
 
 /-- Postcomposing a homomorphism out of a group with an injective homomorphism of monoids does not
-change the kernel. Unlike `MonoidHom.ker_comp_of_injective`, the middle monoid need not be a
+change the kernel. Unlike {name}`MonoidHom.ker_comp_of_injective`, the middle monoid need not be a
 group. -/
 @[to_additive /-- Postcomposing a homomorphism out of an additive group with an injective
 homomorphism of additive monoids does not change the kernel. Unlike
-`AddMonoidHom.ker_comp_of_injective`, the middle additive monoid need not be an additive group. -/]
+{name}`AddMonoidHom.ker_comp_of_injective`, the middle additive monoid need not be an additive
+group. -/]
 theorem ker_comp_of_injective_of_monoid {N : Type*} [MulOneClass N] (f : G →* M) (g : M →* N)
     (hg : Function.Injective g) : (g.comp f).ker = f.ker := by
   ext x
@@ -187,83 +203,84 @@ theorem ker_compl₂_compr₂_of_injective {A B C D Q : Type*} [Group A] [MulOne
   exact forall_congr' fun q ↦ map_eq_one_iff i hi
 
 /-- Membership in the kernel of a bimultiplicative pairing restricted on the second slot to a
-subgroup `H` is pointwise triviality against `H`. -/
-@[to_additive (attr := simp high) /-- Membership in the kernel of a biadditive pairing
-restricted on the second slot to an additive subgroup `H` is pointwise triviality against `H`. -/]
+subgroup {lean}`H` is pointwise triviality against {lean}`H`. -/
+@[to_additive (attr := simp high) /-- Membership in the kernel of a biadditive pairing restricted on
+the second slot to an additive subgroup {lean}`H` is pointwise triviality against {lean}`H`. -/]
 theorem mem_ker_compl₂_subtype_iff {A B C : Type*} [Group A] [Group B] [CommMonoid C]
     (f : A →* B →* C) (H : Subgroup B) {a : A} :
     a ∈ (f.compl₂ H.subtype).ker ↔ ∀ b ∈ H, f a b = 1 := by
   simp only [mem_ker, DFunLike.ext_iff, compl₂_apply, one_apply, Subtype.forall,
     Subgroup.subtype_apply]
 
-/-- An element in the kernels of both `f` and `g` is in the kernel of their pointwise product. -/
-@[to_additive /-- An element in the kernels of both `f` and `g` is in the kernel of their
-pointwise sum. -/]
+/-- An element in the kernels of both {lean}`f` and {lean}`g` is in the kernel of their pointwise
+product. -/
+@[to_additive /-- An element in the kernels of both {lean}`f` and {lean}`g` is in the kernel of
+their pointwise sum. -/]
 theorem ker_inf_ker_le_ker_mul {H : Type*} [CommMonoid H] (f g : G →* H) :
     f.ker ⊓ g.ker ≤ (f * g).ker :=
   fun x hx ↦ by simp [mem_ker.mp hx.1, mem_ker.mp hx.2]
 
 /-- The kernel of a homomorphism into a product is the intersection of the kernels of its
-components. This is the family version of `MonoidHom.ker_prod`. -/
+components. This is the family version of {name}`MonoidHom.ker_prod`. -/
 @[to_additive /-- The kernel of an additive homomorphism into a product is the intersection of the
-kernels of its components. This is the family version of `AddMonoidHom.ker_prod`. -/]
+kernels of its components. This is the family version of {name}`AddMonoidHom.ker_prod`. -/]
 theorem ker_pi {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)] (f : ∀ i, G →* H i) :
     (MonoidHom.pi f).ker = ⨅ i, (f i).ker := by
   ext x
   simp [mem_ker, Subgroup.mem_iInf, funext_iff]
 
-/-- The kernel of `f : G →* Multiplicative A`, viewed as an additive homomorphism
-`Additive G →+ A`, is the kernel of `f` viewed as an additive subgroup. This is the
-`toAdditiveLeft` version of `MonoidHom.coe_toAdditive_ker`. -/
+/-- The kernel of {lean}`f : G →* Multiplicative A`, viewed as an additive homomorphism
+{lean}`Additive G →+ A`, is the kernel of {lean}`f` viewed as an additive subgroup. This is the
+{name}`toAdditiveLeft` version of {name}`MonoidHom.coe_toAdditive_ker`. -/
 @[simp]
 theorem ker_toAdditiveLeft {A : Type*} [AddZeroClass A] (f : G →* Multiplicative A) :
     (MonoidHom.toAdditiveLeft f).ker = Subgroup.toAddSubgroup f.ker :=
   rfl
 
-/-- The subgroup of elements annihilated by every component homomorphism `p i` for `i ∈ S`. -/
+/-- The subgroup of elements annihilated by every component homomorphism $`p(i)` for $`i \in S`. -/
 def kerOn {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) (S : Set ι) : Subgroup G :=
   ⨅ i ∈ S, (p i).ker
 
-/-- `kerOn p S` is the infimum of `(p i).ker` over `i ∈ S`. -/
+/-- {lean}`kerOn p S` is the infimum of $`\ker(p(i))` over $`i \in S`. -/
 theorem kerOn_eq_iInf {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) (S : Set ι) : kerOn p S = ⨅ i ∈ S, (p i).ker :=
   (rfl)
 
-/-- Every `kerOn p S` is a normal subgroup of `G`. -/
+/-- Every {lean}`kerOn p S` is a normal subgroup of {lean}`G`. -/
 instance kerOn_normal {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) (S : Set ι) : (kerOn p S).Normal :=
   Subgroup.normal_iInf_normal fun _ ↦ Subgroup.normal_iInf_normal fun _ ↦ inferInstance
 
-/-- An element lies in `kerOn p S` iff its `i`-th component is `1` for all `i ∈ S`. -/
+/-- An element lies in {lean}`kerOn p S` iff its $`i`-th component is $`1` for all $`i \in S`. -/
 @[simp]
 theorem mem_kerOn {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     {p : ∀ i : ι, G →* H i} {S : Set ι} {g : G} : g ∈ kerOn p S ↔ ∀ i ∈ S, p i g = 1 := by
   simp [kerOn, Subgroup.mem_iInf, mem_ker]
 
-/-- `kerOn` is antitone in the set of components. -/
+/-- {name}`kerOn` is antitone in the set of components. -/
 theorem kerOn_anti {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) : Antitone (kerOn p) :=
   fun _ _ hST ↦ iInf_le_iInf_of_subset hST
 
-/-- `kerOn` on the empty set is the whole group. -/
+/-- {name}`kerOn` on the empty set is the whole group. -/
 @[simp]
 theorem kerOn_empty {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) : kerOn p ∅ = ⊤ := by
   simp [kerOn]
 
-/-- `kerOn` turns binary unions into subgroup intersections. -/
+/-- {name}`kerOn` turns binary unions into subgroup intersections. -/
 theorem kerOn_union {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) (S T : Set ι) : kerOn p (S ∪ T) = kerOn p S ⊓ kerOn p T :=
   iInf_union
 
-/-- `kerOn` turns indexed unions into subgroup infima. -/
+/-- {name}`kerOn` turns indexed unions into subgroup infima. -/
 theorem kerOn_iUnion {ι α : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) (U : α → Set ι) : kerOn p (⋃ a, U a) = ⨅ a, kerOn p (U a) :=
   iInf_iUnion U (fun i ↦ (p i).ker)
 
-/-- If `(p (π i)).ker ≤ (p i).ker.comap τ` and `S` is `π`-backward-invariant (`π ⁻¹' S ⊆ S`), then
-`τ` maps `kerOn p Sᶜ` into itself. -/
+/-- If {lean}`∀ i, (p (π i)).ker ≤ (p i).ker.comap τ` and {lean}`S` is {lean}`π`-backward-invariant
+({lean}`π ⁻¹' S ⊆ S`), then {lean}`τ` maps {lean}`kerOn p Sᶜ` into itself. -/
 theorem map_mem_kerOn_compl {ι : Type*} {H : ι → Type*} [∀ i, MulOneClass (H i)]
     {p : ∀ i : ι, G →* H i} {τ : G →* G} {π : ι → ι}
     (hp : ∀ i, (p (π i)).ker ≤ (p i).ker.comap τ) {S : Set ι} (hS : π ⁻¹' S ⊆ S) {t : G}
@@ -281,9 +298,11 @@ theorem ker_eq_ker_of_injective {f : C →* N} {g : C →* N'} (hf : Function.In
     (hg : Function.Injective g) : f.ker = g.ker := by
   rw [(ker_eq_bot_iff f).2 hf, (ker_eq_bot_iff g).2 hg]
 
-/-- For `f.ker ≤ g.ker`, the homomorphism `f.range →* g.range` sending `f c` to `g c`. -/
-@[to_additive /-- For `f.ker ≤ g.ker`, the additive homomorphism `f.range →+ g.range` sending
-`f c` to `g c`. -/]
+/-- For {lean}`f.ker ≤ g.ker`, the homomorphism {lean}`f.range →* g.range` sending $`f(c)` to
+$`g(c)`.
+-/
+@[to_additive /-- For {lean}`f.ker ≤ g.ker`, the additive homomorphism {lean}`f.range →+ g.range`
+sending $`f(c)` to $`g(c)`. -/]
 noncomputable def rangeHom (h : f.ker ≤ g.ker) : f.range →* g.range :=
   f.rangeRestrict.liftOfSurjective f.rangeRestrict_surjective
     ⟨g.rangeRestrict, by rwa [ker_rangeRestrict, ker_rangeRestrict]⟩
@@ -302,11 +321,13 @@ theorem rangeHom_comp_rangeRestrict (h : f.ker ≤ g.ker) :
 
 variable (f g)
 
-/-- For homomorphisms `f : C →* N` and `g : C →* N'` with the same kernel, the isomorphism
-`f.range ≃* g.range` sending `f c` to `g c`, with inverse sending `g c` to `f c`. -/
-@[to_additive /-- For additive homomorphisms `f : C →+ N` and `g : C →+ N'` with the same kernel,
-the isomorphism `f.range ≃+ g.range` sending `f c` to `g c`, with inverse sending `g c` to
-`f c`. -/]
+/-- For homomorphisms {lean}`f : C →* N` and {lean}`g : C →* N'` with the same kernel, the
+isomorphism {lean}`f.range ≃* g.range` sending $`f(c)` to $`g(c)`, with inverse sending $`g(c)` to
+$`f(c)`.
+-/
+@[to_additive /-- For additive homomorphisms {lean}`f : C →+ N` and {lean}`g : C →+ N'` with the
+same kernel, the isomorphism {lean}`f.range ≃+ g.range` sending $`f(c)` to $`g(c)`, with inverse
+sending $`g(c)` to $`f(c)`. -/]
 noncomputable def rangeEquivRange (h : f.ker = g.ker) : f.range ≃* g.range :=
   (rangeHom f g h.le).toMulEquiv (rangeHom g f h.ge)
     ((cancel_right f.rangeRestrict_surjective).1 <| by
@@ -316,9 +337,9 @@ noncomputable def rangeEquivRange (h : f.ker = g.ker) : f.range ≃* g.range :=
 
 variable {f g}
 
-/-- As a homomorphism, `rangeEquivRange f g h` is `rangeHom f g h.le`. -/
-@[to_additive (attr := simp) /-- As an additive homomorphism, `rangeEquivRange f g h` is
-`rangeHom f g h.le`. -/]
+/-- As a homomorphism, {lean}`rangeEquivRange f g h` is {lean}`rangeHom f g h.le`. -/
+@[to_additive (attr := simp) /-- As an additive homomorphism,
+{lean}`AddMonoidHom.rangeEquivRange f g h` is {lean}`AddMonoidHom.rangeHom f g h.le`. -/]
 theorem rangeEquivRange_toMonoidHom (h : f.ker = g.ker) :
     (rangeEquivRange f g h : f.range →* g.range) = rangeHom f g h.le :=
   (rfl)
@@ -340,10 +361,11 @@ theorem rangeEquivRange_symm_rangeRestrict (h : f.ker = g.ker) (c : C) :
     (rangeEquivRange f g h).symm (g.rangeRestrict c) = f.rangeRestrict c :=
   rangeHom_rangeRestrict h.ge c
 
-/-- For a surjective homomorphism `f : C →* N` and a homomorphism `g : C →* N'` with the same
-kernel, the isomorphism `N ≃* g.range` sending `f c` to `g c`. -/
-@[to_additive /-- For a surjective additive homomorphism `f : C →+ N` and an additive homomorphism
-`g : C →+ N'` with the same kernel, the isomorphism `N ≃+ g.range` sending `f c` to `g c`. -/]
+/-- For a surjective homomorphism {lean}`f : C →* N` and a homomorphism {lean}`g : C →* N'` with the
+same kernel, the isomorphism {lean}`N ≃* g.range` sending $`f(c)` to $`g(c)`. -/
+@[to_additive /-- For a surjective additive homomorphism {lean}`f : C →+ N` and an additive
+homomorphism {lean}`g : C →+ N'` with the same kernel, the isomorphism {lean}`N ≃+ g.range` sending
+$`f(c)` to $`g(c)`. -/]
 noncomputable def equivRangeOfSurjective (hf : Function.Surjective f) (h : f.ker = g.ker) :
     N ≃* g.range :=
   (Subgroup.topEquiv.symm.trans (MulEquiv.subgroupCongr (range_eq_top.2 hf).symm)).trans
@@ -364,8 +386,8 @@ theorem equivRangeOfSurjective_symm_rangeRestrict (hf : Function.Surjective f)
 
 end rangeEquivRange
 
-/-- Extending `f ∘ red` from a subgroup `H ≤ G` by zero is right-invariant under
-`red.ker.map H.subtype`. -/
+/-- Extending {lean}`f ∘ red` from a subgroup $`H \le G` by zero is right-invariant under
+{lean}`red.ker.map H.subtype`. -/
 theorem extend_subtype_comp_mul_of_mem_map_ker {Q A : Type*} [Group Q] [Zero A]
     {H : Subgroup G} (red : H →* Q) (f : Q → A) (g k : G)
     (hk : k ∈ red.ker.map H.subtype) :
@@ -403,10 +425,10 @@ theorem sup_hom_ext {G M : Type*} [Group G] [Monoid M] (H K : Subgroup G)
 
 end Subgroup
 
-/-- An element is in the kernel of the power map with exponent `k` exactly when its `k`-th power is
-one. -/
-@[to_additive /-- An element is in the kernel of the multiplication by the integer `k` exactly when
-its `k`-th multiple is zero. -/]
+/-- An element is in the kernel of the power map with exponent {lean}`k` exactly when its
+{lean}`k`-th power is one. -/
+@[to_additive /-- An element is in the kernel of the multiplication by the integer {lean}`k` exactly
+when its {lean}`k`-th multiple is zero. -/]
 theorem MonoidHom.mem_ker_zpowGroupHom {M : Type*} [CommGroup M] {k : ℤ} {x : M} :
     x ∈ (zpowGroupHom (α := M) k).ker ↔ x ^ k = 1 := by
   rw [MonoidHom.mem_ker, zpowGroupHom_apply]

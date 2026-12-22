@@ -14,56 +14,66 @@ import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Coprime
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
 import TauCeti.LinearAlgebra.Projectivization.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overrings of prime index of the cubic ring of a binary cubic form
 
-Let `f` be an integral binary cubic form, `R(f)` its cubic ring `Cubic.CubicAlgebra f` and `p` a
-prime. An overring of index `p` of `R(f)` is a subring `S` of `R(f) ⊗ ℚ` containing `R(f)` in
-which `R(f)` has index `p`; here `R(f) ⊗ ℚ` is the cubic algebra of `f` over `ℚ`, containing
-`R(f)` through `Cubic.CubicAlgebra.mapRingHom`. This file shows that these overrings correspond to
-the points `α` of `ℙ¹(𝔽_p)` with `f(α') ≡ 0 (mod p²)` for every integral lift `α'` of `α`
-(`Cubic.projectiveZerosModSq`), the double zeros of `f` modulo `p` satisfying the extra condition
-of Bhargava–Shankar–Tsimerman, Proposition 16. This is the companion of the count of the subrings
-of index `p` by the zeros of `f` modulo `p` in `TauCeti.Algebra.CubicAlgebra.Index.Subring`.
+Let $`f` be an integral binary cubic form, $`R(f)` its cubic ring
+{forward_lean}`Cubic.CubicAlgebra f` and $`p` a prime. An overring of index $`p` of $`R(f)` is a
+subring $`S` of $`R(f) \otimes \mathbb{Q}` containing $`R(f)` in which $`R(f)` has index $`p`; here
+$`R(f) \otimes \mathbb{Q}` is the cubic algebra of $`f` over $`\mathbb{Q}`, containing $`R(f)`
+through {name}`Cubic.CubicAlgebra.mapRingHom`. This file shows that these overrings correspond to
+the points $`\alpha` of $`\mathbb{P}^1(\mathbb{F}_p)` with
+$`f(\alpha') \equiv 0 (\operatorname{mod}(p^2))` for every integral lift $`\alpha'` of $`\alpha`
+({name}`Cubic.projectiveZerosModSq`), the double zeros of $`f` modulo $`p` satisfying the extra
+condition of Bhargava–Shankar–Tsimerman, Proposition 16. This is the companion of the count of the
+subrings of index $`p` by the zeros of $`f` modulo $`p` in
+{module -checked}`TauCeti.Algebra.CubicAlgebra.Index.Subring`.
 
-An overring `S` of index `p` satisfies `p S ⊆ R(f)`, so it is `p⁻¹ J` for the ideal
-`J = p S ∩ R(f)`, which has `p R(f) ⊆ J`, `J * J ⊆ p J` and `[J : p R(f)] = p`
-(`RingHom.overringEquivIdeal`). We count these ideals for any commutative ring `A` with a
-`ℤ`-basis `⟨1, c 1, c 2⟩`, in terms of its index form `I_c`. Such an ideal `J` is `p A + ℤ u` for
-any `u ∈ J` outside `p A`, and `u = u₀ + u₁ c 1 + u₂ c 2` has `(u₁, u₂) ≢ 0 (mod p)` because
-`u² ∈ p A`. The point attached to `J` is the class of `(u₁, u₂)`; it does not depend on `u`.
-Moving it to `(1 : 0)`, that is choosing a basis with `c 1 ∈ J`, the conditions `c 1 * c 1 ∈ p J`
-and `c 1 * c 2 ∈ J` say that `p² ∣ a` and `p ∣ b` for the index form, which is the condition
-defining `Cubic.projectiveZerosModSq` (`Cubic.mem_projectiveZerosModSq_iff_exists`). Conversely,
-if `p² ∣ a` and `p ∣ b`, then after shifting `c 1` and `c 2` by scalars so that `c 1 * c 2` is a
-scalar, the ideal `(p, c 1)` is such an ideal. Two such ideals with the same point agree: if
-`u ∈ J` and `u + k ∈ J'` for an integer `k`, then `2 k u + k²` lies in `p A`, which forces `p ∣ k`.
+An overring $`S` of index $`p` satisfies $`p S \subseteq R(f)`, so it is $`p^{-1} J` for the ideal
+$`J = p S \cap R(f)`, which has $`p R(f) \subseteq J`, $`J \cdot J \subseteq p(J)` and
+$`[J : p R(f)] = p` ({name}`RingHom.overringEquivIdeal`). We count these ideals for any commutative
+ring $`A` with a $`\mathbb{Z}`-basis $`\langle1, c 1, c 2\rangle`, in terms of its index form
+$`I_c`. Such an ideal $`J` is $`p A + \mathbb{Z} u` for any $`u \in J` outside $`p A`, and
+$`u = u_0 + u_1 c 1 + u_2 c 2` has $`(u_1, u_2) \not\equiv 0 \pmod{p}` because $`u^2 \in p A`. The
+point attached to $`J` is the class of $`(u_1, u_2)`; it does not depend on $`u`. Moving it to
+$`(1 : 0)`, that is choosing a basis with $`c 1 \in J`, the conditions $`c(1) \cdot c(1) \in p(J)`
+and $`c(1) \cdot c(2) \in J` say that $`p^2 \mid a` and $`p \mid b` for the index form, which is the
+condition defining {name}`Cubic.projectiveZerosModSq`
+({name}`Cubic.mem_projectiveZerosModSq_iff_exists`). Conversely, if $`p^2 \mid a` and $`p \mid b`,
+then after shifting $`c(1)` and $`c(2)` by scalars so that $`c(1) \cdot c(2)` is a scalar, the ideal
+$`(p, c(1))` is such an ideal. Two such ideals with the same point agree: if $`u \in J` and
+$`u + k \in J'` for an integer $`k`, then $`2 k u + k^2` lies in $`p A`, which forces $`p \mid k`.
 
-The normal basis `⟨1, -ω, -θ⟩` of `R(f)` has index form `f`
-(`Cubic.CubicAlgebra.indexForm_negBasis`), which gives the count for `R(f)`.
+The normal basis $`\langle1, -\omega, -\theta\rangle` of $`R(f)` has index form $`f`
+({name}`Cubic.CubicAlgebra.indexForm_negBasis`), which gives the count for $`R(f)`.
 
 ## Main definitions
 
-* `Module.Basis.overringIdealEquiv`: for a basis `c` with `c 0 = 1`, the ideals `J` of `A` with
-  `p A ⊆ J`, `J * J ⊆ p J` and `[J : p A] = p` correspond to the projective zeros modulo `p²` of
-  the index form of `c`.
-* `Cubic.CubicAlgebra.overringIndexEquiv`: the overrings of index `p` of `R(f)` in `R(f) ⊗ ℚ`
-  correspond to the projective zeros of `f` modulo `p²`.
+* {forward}`Module.Basis.overringIdealEquiv`: for a basis $`c` with
+  {forward_lean (ns := Cubic.CubicAlgebra)}`c 0 = 1`, the ideals $`J` of $`A` with
+  $`p A \subseteq J`, $`J \cdot J \subseteq p(J)` and $`[J : p A] = p` correspond to the projective
+  zeros modulo $`p^2` of the index form of $`c`.
+* {forward}`Cubic.CubicAlgebra.overringIndexEquiv`: the overrings of index $`p` of $`R(f)` in
+  $`R(f) \otimes \mathbb{Q}` correspond to the projective zeros of $`f` modulo $`p^2`.
 
 ## Main results
 
-* `Module.Basis.coe_overringIdealEquiv_eq_mk_iff`: the point attached to `J` is the class of
-  `(x, y)` exactly when `r + x c 1 + y c 2 ∈ J` for some integer `r`.
-* `Cubic.CubicAlgebra.coe_overringIndexEquiv_eq_mk_iff`: the point attached to an overring `S` is
-  the class of `(x, y)` exactly when `(r + x ω + y θ) / p ∈ S` for some integer `r`.
-* `Cubic.CubicAlgebra.card_overring_index_eq_card_projectiveZerosModSq`: the number of overrings
-  of index `p` of `R(f)` is the number of projective zeros of `f` modulo `p²`.
+* {forward}`Module.Basis.coe_overringIdealEquiv_eq_mk_iff`: the point attached to $`J` is the class
+  of $`(x, y)` exactly when $`r + x c 1 + y c 2 \in J` for some integer $`r`.
+* {forward}`Cubic.CubicAlgebra.coe_overringIndexEquiv_eq_mk_iff`: the point attached to an overring
+  $`S` is the class of $`(x, y)` exactly when $`(r + x \omega + y \theta) / p \in S` for some
+  integer $`r`.
+* {forward}`Cubic.CubicAlgebra.card_overring_index_eq_card_projectiveZerosModSq`: the number of
+  overrings of index $`p` of $`R(f)` is the number of projective zeros of $`f` modulo $`p^2`.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §3, Proposition 16 and its proof.
+  terms*, Invent. Math. *193* (2013), 439–499, §3, Proposition 16 and its proof.
 -/
 
 public section
@@ -78,8 +88,8 @@ variable {A : Type*} [CommRing A]
 variable {c : Basis (Fin 3) ℤ A} (hc : c 0 = 1) {p : ℕ}
 include hc
 
-/-- The reduction modulo `p` of `(u₁, u₂)` for `u` as in
-`Module.Basis.not_dvd_and_dvd_of_notMem`. -/
+/-- The reduction modulo {lean}`p` of $`(u_1, u_2)` for {lean}`u` as in
+{name}`Module.Basis.not_dvd_and_dvd_of_notMem`. -/
 private theorem intCast_comp_ne_zero (hp : p.Prime) {J : Ideal A}
     (hmul : J * J ≤ Ideal.span {(p : A)} * J) {u : A} (hu : u ∈ J)
     (hu' : u ∉ Ideal.span {(p : A)}) :
@@ -89,9 +99,9 @@ private theorem intCast_comp_ne_zero (hp : p.Prime) {J : Ideal A}
     rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
   exacts [congr_fun h 0, congr_fun h 1]
 
-/-- **The point of an ideal.** For `J` with `p A ⊆ J`, `J * J ⊆ p J` and `[J : p A] = p`, and
-`u ∈ J` outside `p A`, the class of `(u₁, u₂)` is the class of `(x, y)` exactly when
-`r + x c 1 + y c 2 ∈ J` for some integer `r`. -/
+/-- *The point of an ideal.* For {lean}`J` with $`p A \subseteq J`, $`J \cdot J \subseteq p(J)` and
+$`[J : p A] = p`, and $`u \in J` outside $`p A`, the class of $`(u_1, u_2)` is the class of
+$`(x, y)` exactly when $`r + x c 1 + y c 2 \in J` for some integer $`r`. -/
 private theorem mk_eq_mk_iff_exists [Fact p.Prime] {J : Ideal A} (hJ : Ideal.span {(p : A)} ≤ J)
     (hmul : J * J ≤ Ideal.span {(p : A)} * J)
     (hrel : (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p) {u : A}
@@ -128,10 +138,11 @@ private theorem mk_eq_mk_iff_exists [Fact p.Prime] {J : Ideal A} (hJ : Ideal.spa
     · exact Eq.symm (by simpa [sub_eq_zero] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).2 h₂)
 
 omit hc in
-/-- **Index forms of bases adapted to an ideal.** If `J` has `p A ⊆ J`, `J * J ⊆ p J` and
-`[J : p A] = p`, and a basis `c'` with `c' 0 = 1` has `c' 1 ∈ J`, then the index form of `c'` has
-`p² ∣ a` and `p ∣ b`: every element of `J` has `c' 2`-coordinate divisible by `p`, and
-`c' 1 * c' 1 ∈ p J`, `c' 1 * c' 2 ∈ J`. -/
+/-- *Index forms of bases adapted to an ideal.* If {lean}`J` has $`p A \subseteq J`,
+$`J \cdot J \subseteq p(J)` and $`[J : p A] = p`, and a basis {lean}`c'` with {lean}`c' 0 = 1` has
+{lean}`c' 1 ∈ J`, then the index form of {lean}`c'` has $`p^2 \mid a` and $`p \mid b`: every element
+of {lean}`J` has {lean}`c' 2`-coordinate divisible by {lean}`p`, and $`c'(1) \cdot c'(1) \in p(J)`,
+{lean}`c' 1 * c' 2 ∈ J`. -/
 private theorem sq_dvd_indexForm_a_and_dvd_b [Fact p.Prime] {J : Ideal A}
     (hmul : J * J ≤ Ideal.span {(p : A)} * J)
     (hrel : (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p)
@@ -154,7 +165,7 @@ private theorem sq_dvd_indexForm_a_and_dvd_b [Fact p.Prime] {J : Ideal A}
   exact sq_dvd_indexForm_a_and_dvd_b_of_mul_self_eq hc' hww (h2 hw) (h2 (J.mul_mem_right _ h1))
 
 omit hc in
-/-- An ideal `J` with `[J : p A] = p` contains an element outside `p A`. -/
+/-- An ideal {lean}`J` with $`[J : p A] = p` contains an element outside $`p A`. -/
 private theorem exists_mem_notMem_span [Fact p.Prime] {J : Ideal A}
     (hrel : (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p) :
     ∃ u ∈ J, u ∉ Ideal.span {(p : A)} :=
@@ -162,8 +173,9 @@ private theorem exists_mem_notMem_span [Fact p.Prime] {J : Ideal A}
     (Fact.out : p.Prime).one_lt.ne' (hrel ▸ AddSubgroup.relIndex_eq_one.2 h)
 
 variable (p) in
-/-- The point of `ℙ¹(𝔽_p)` attached to an ideal `J` with `p A ⊆ J`, `J * J ⊆ p J` and
-`[J : p A] = p`: the class of `(u₁, u₂)` for some `u ∈ J` outside `p A`. -/
+/-- The point of $`\mathbb{P}^1(\mathbb{F}_p)` attached to an ideal {lean}`J` with
+$`p A \subseteq J`, $`J \cdot J \subseteq p(J)` and $`[J : p A] = p`: the class of $`(u_1, u_2)` for
+some $`u \in J` outside $`p A`. -/
 private noncomputable def point [Fact p.Prime]
     (J : {J : Ideal A // Ideal.span {(p : A)} ≤ J ∧ J * J ≤ Ideal.span {(p : A)} * J ∧
       (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p}) :
@@ -183,7 +195,8 @@ private theorem point_eq_mk_iff [Fact p.Prime]
     (exists_mem_notMem_span J.property.2.2).choose_spec.1
     (exists_mem_notMem_span J.property.2.2).choose_spec.2 v hv
 
-/-- The point attached to `J` is the class of `(u₁, u₂)` for every `u ∈ J` outside `p A`. -/
+/-- The point attached to {lean}`J` is the class of $`(u_1, u_2)` for every $`u \in J` outside
+$`p A`. -/
 private theorem point_eq_mk [Fact p.Prime]
     (J : {J : Ideal A // Ideal.span {(p : A)} ≤ J ∧ J * J ≤ Ideal.span {(p : A)} * J ∧
       (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p})
@@ -211,8 +224,8 @@ private theorem point_mem [Fact p.Prime]
   rw [hrow, mk_row_mem_projectiveZerosModSq_iff, ← hI]
   exact sq_dvd_indexForm_a_and_dvd_b hmul hrel hc'0 h1
 
-/-- Two ideals with the same point agree: if `u ∈ J` lies outside `p A` and `u + k ∈ J'` for an
-integer `k`, then `2 k u + k² ∈ p A`, which forces `p ∣ k`. -/
+/-- Two ideals with the same point agree: if $`u \in J` lies outside $`p A` and $`u + k \in J'` for
+an integer $`k`, then $`2 k u + k^2 \in p A`, which forces $`p \mid k`. -/
 private theorem le_of_point_eq [Fact p.Prime]
     {J J' : {J : Ideal A // Ideal.span {(p : A)} ≤ J ∧ J * J ≤ Ideal.span {(p : A)} * J ∧
       (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p}}
@@ -263,12 +276,13 @@ private theorem le_of_point_eq [Fact p.Prime]
   simpa using J'.val.sub_mem hy hkJ
 
 variable (c) (p) in
-/-- **Ideals giving overrings of index `p`.** Let `A` be a commutative ring with a `ℤ`-basis `c`
-whose first vector is `1`, and `p` a prime. The ideals `J` of `A` with `p A ⊆ J`, `J * J ⊆ p J`
-and `[J : p A] = p`, which give the overrings `p⁻¹ J` of index `p`, correspond to the points of
-`ℙ¹(𝔽_p)` at which every integral lift is a zero of the index form of `c` modulo `p²`. The point
-attached to `J` is the class of `(x, y)` exactly when `r + x c 1 + y c 2 ∈ J` for some integer
-`r` (`Module.Basis.coe_overringIdealEquiv_eq_mk_iff`). -/
+/-- *Ideals giving overrings of index {lean}`p`.* Let {lean}`A` be a commutative ring with a
+$`\mathbb{Z}`-basis {name}`c` whose first vector is $`1`, and {lean}`p` a prime. The ideals $`J` of
+{lean}`A` with $`p A \subseteq J`, $`J \cdot J \subseteq p(J)` and $`[J : p A] = p`, which give the
+overrings $`p^{-1} J` of index {lean}`p`, correspond to the points of $`\mathbb{P}^1(\mathbb{F}_p)`
+at which every integral lift is a zero of the index form of {name}`c` modulo $`p^2`. The point
+attached to $`J` is the class of $`(x, y)` exactly when $`r + x c 1 + y c 2 \in J` for some integer
+$`r` ({forward}`Module.Basis.coe_overringIdealEquiv_eq_mk_iff`). -/
 noncomputable def overringIdealEquiv [Fact p.Prime] :
     {J : Ideal A // Ideal.span {(p : A)} ≤ J ∧ J * J ≤ Ideal.span {(p : A)} * J ∧
       (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p} ≃
@@ -295,8 +309,8 @@ noncomputable def overringIdealEquiv [Fact p.Prime] :
     simp only [map_neg, map_zero, zero_add]
     abel
 
-/-- The point attached to `J` by `Module.Basis.overringIdealEquiv` is the class of `(x, y)`
-exactly when `r + x c 1 + y c 2 ∈ J` for some integer `r`. -/
+/-- The point attached to {lean}`J` by {name}`Module.Basis.overringIdealEquiv` is the class of
+$`(x, y)` exactly when $`r + x c 1 + y c 2 \in J` for some integer $`r`. -/
 theorem coe_overringIdealEquiv_eq_mk_iff [Fact p.Prime]
     (J : {J : Ideal A // Ideal.span {(p : A)} ≤ J ∧ J * J ≤ Ideal.span {(p : A)} * J ∧
       (Ideal.span {(p : A)}).toAddSubgroup.relIndex J.toAddSubgroup = p})
@@ -321,11 +335,12 @@ private theorem isUnit_natCast_inv_mul (y : (P.map (Int.castRingHom ℚ)).CubicA
   rw [IsUnit.unit_spec, ← map_natCast (algebraMap ℚ _), ← map_mul,
     mul_inv_cancel₀ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero), map_one]
 
-/-- **Overrings of index `p` of a cubic ring.** For an integral binary cubic form `f` and a prime
-`p`, the subrings `S` of `R(f) ⊗ ℚ` containing `R(f)` in which `R(f)` has index `p` correspond to
-the points of `ℙ¹(𝔽_p)` at which every integral lift is a zero of `f` modulo `p²`. The point
-attached to `S` is the class of `(x, y)` exactly when `(r + x ω + y θ) / p ∈ S` for some integer
-`r` (`Cubic.CubicAlgebra.coe_overringIndexEquiv_eq_mk_iff`). -/
+/-- *Overrings of index {lean}`p` of a cubic ring.* For an integral binary cubic form $`f` and a
+prime {lean}`p`, the subrings $`S` of $`R(f) \otimes \mathbb{Q}` containing $`R(f)` in which $`R(f)`
+has index {lean}`p` correspond to the points of $`\mathbb{P}^1(\mathbb{F}_p)` at which every
+integral lift is a zero of $`f` modulo $`p^2`. The point attached to $`S` is the class of $`(x, y)`
+exactly when $`(r + x \omega + y \theta) / p \in S` for some integer $`r`
+({forward}`Cubic.CubicAlgebra.coe_overringIndexEquiv_eq_mk_iff`). -/
 noncomputable def overringIndexEquiv :
     {S : Subring (P.map (Int.castRingHom ℚ)).CubicAlgebra //
       (mapRingHom (Int.castRingHom ℚ) P).range ≤ S ∧
@@ -337,8 +352,8 @@ noncomputable def overringIndexEquiv :
     ((negBasis P).overringIdealEquiv negBasis_zero p).trans
       (Equiv.subtypeEquivRight fun _ ↦ by rw [indexForm_negBasis])
 
-/-- The point attached to an overring `S` of index `p` of `R(f)` is the class of `(x, y)` exactly
-when `(r + x ω + y θ) / p ∈ S` for some integer `r`. -/
+/-- The point attached to an overring {lean}`S` of index {lean}`p` of $`R(f)` is the class of
+$`(x, y)` exactly when $`(r + x \omega + y \theta) / p \in S` for some integer $`r`. -/
 theorem coe_overringIndexEquiv_eq_mk_iff
     (S : {S : Subring (P.map (Int.castRingHom ℚ)).CubicAlgebra //
       (mapRingHom (Int.castRingHom ℚ) P).range ≤ S ∧
@@ -361,9 +376,10 @@ theorem coe_overringIndexEquiv_eq_mk_iff
   rw [RingHom.mem_overringEquivIdeal_iff, isUnit_natCast_inv_mul]
   simp [negBasis_one, negBasis_two]
 
-/-- **The number of overrings of index `p` of a cubic ring.** For an integral binary cubic form
-`f` and a prime `p`, the number of overrings of index `p` of the cubic ring `R(f)` in `R(f) ⊗ ℚ` is
-the number of points of `ℙ¹(𝔽_p)` at which every integral lift is a zero of `f` modulo `p²`. -/
+/-- *The number of overrings of index {lean}`p` of a cubic ring.* For an integral binary cubic form
+$`f` and a prime {lean}`p`, the number of overrings of index {lean}`p` of the cubic ring $`R(f)` in
+$`R(f) \otimes \mathbb{Q}` is the number of points of $`\mathbb{P}^1(\mathbb{F}_p)` at which every
+integral lift is a zero of $`f` modulo $`p^2`. -/
 theorem card_overring_index_eq_card_projectiveZerosModSq :
     Nat.card {S : Subring (P.map (Int.castRingHom ℚ)).CubicAlgebra //
       (mapRingHom (Int.castRingHom ℚ) P).range ≤ S ∧

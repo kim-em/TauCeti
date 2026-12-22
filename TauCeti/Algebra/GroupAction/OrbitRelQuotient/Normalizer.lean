@@ -9,38 +9,41 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import TauCeti.Algebra.Group.NormalizerQuotient.Basic
 import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizer and normalizer-quotient actions on subgroup orbit spaces
 
-For a subgroup `H` of a group `G` acting on `X`, the normalizer `N(H)` permutes the `H`-orbits by
-translating representatives, and elements of `H` act trivially, so the action descends to the
-normalizer quotient `N(H) / H`. This file records the normalizer and normalizer-quotient actions on
-`MulAction.orbitRel.Quotient H X`, criteria for their transitivity and freeness, and the
-identification of the `H`-orbit space with `N(H) / H` when `H` is normal and `G` acts freely and
+For a subgroup $`H` of a group $`G` acting on $`X`, the normalizer $`N(H)` permutes the $`H`-orbits
+by translating representatives, and elements of $`H` act trivially, so the action descends to the
+normalizer quotient $`N(H) / H`. This file records the normalizer and normalizer-quotient actions on
+$`X / H`, criteria for their transitivity and freeness, and the
+identification of the $`H`-orbit space with $`N(H) / H` when $`H` is normal and $`G` acts freely and
 transitively.
 
 ## Main declarations
 
-* `TauCeti.MulAction.orbitRelQuotient_smul_eq_smul_iff_mul_inv_mem_of_mem_normalizer` and
-  `TauCeti.MulAction.orbitRelQuotient_smul_eq_smul_iff_normalizerQuotientMk_inv_eq`: if the
-  normalizer of `H` acts freely, equality of two translates by elements of `N(H)` in the
-  `H`-orbit quotient is `g * k⁻¹ ∈ H`, equivalently equality of the corresponding inverse
-  representatives in `N(H) / H`.
-* `TauCeti.MulAction.normalizerOrbitRelQuotientPermHom`: the normalizer action on the
-  quotient by `H`-orbits.
-* `TauCeti.MulAction.normalizerQuotientOrbitRelQuotientPermHom`: the descended action of
-  `N(H) / H` on the quotient by `H`-orbits.
-* `TauCeti.MulAction.normalizerQuotientOrbitRelQuotientMulAction`: the descended `MulAction` of
-  `N(H) / H` on the quotient by `H`-orbits.
-* `TauCeti.MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal`: in a free transitive
-  action, the quotient by a normal subgroup is the normalizer quotient `N(H) / H`.
-* `Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient`: if the normalizer
-  acts transitively, then the descended `N(H) / H` action on the `H`-orbit quotient is
+* {forward}`TauCeti.MulAction.orbitRelQuotient_smul_eq_smul_iff_mul_inv_mem_of_mem_normalizer` and
+  {forward}`TauCeti.MulAction.orbitRelQuotient_smul_eq_smul_iff_normalizerQuotientMk_inv_eq`: if the
+  normalizer of $`H` acts freely, equality of two translates by elements of $`N(H)` in the
+  $`H`-orbit quotient is $`g \cdot k^{-1} \in H`, equivalently equality of the corresponding inverse
+  representatives in $`N(H) / H`.
+* {forward}`TauCeti.MulAction.normalizerOrbitRelQuotientPermHom`: the normalizer action on the
+  quotient by $`H`-orbits.
+* {forward}`TauCeti.MulAction.normalizerQuotientOrbitRelQuotientPermHom`: the descended action of
+  $`N(H) / H` on the quotient by $`H`-orbits.
+* {forward}`TauCeti.MulAction.normalizerQuotientOrbitRelQuotientMulAction`: the descended
+  {name}`MulAction` of $`N(H) / H` on the quotient by $`H`-orbits.
+* {forward}`TauCeti.MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal`: in a free transitive
+  action, the quotient by a normal subgroup is the normalizer quotient $`N(H) / H`.
+* {forward}`Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient`: if the normalizer
+  acts transitively, then the descended $`N(H) / H` action on the $`H`-orbit quotient is
   transitive.
-* `TauCeti.MulAction.normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff` and
-  `Subgroup.isCancelSMul_normalizerQuotient_orbitRelQuotient`: if the normalizer
-  of `H` acts freely, then the descended `N(H) / H` action on the `H`-orbit quotient is free.
+* {forward}`TauCeti.MulAction.normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff` and
+  {forward}`Subgroup.isCancelSMul_normalizerQuotient_orbitRelQuotient`: if the normalizer
+  of $`H` acts freely, then the descended $`N(H) / H` action on the $`H`-orbit quotient is free.
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace TauCeti
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- If the normalizer of `H` acts freely, two translates by elements of the normalizer have the
-same `H`-orbit class exactly when `g * k⁻¹ ∈ H`. -/
+/-- If the normalizer of {lean}`H` acts freely, two translates by elements of the normalizer have
+the same {lean}`H`-orbit class exactly when $`g \cdot k^{-1} \in H`. -/
 lemma MulAction.orbitRelQuotient_smul_eq_smul_iff_mul_inv_mem_of_mem_normalizer
     (H : Subgroup G) [IsCancelSMul (Subgroup.normalizer (H : Set G)) X] (x : X)
     (g k : Subgroup.normalizer (H : Set G)) :
@@ -63,9 +66,10 @@ lemma MulAction.orbitRelQuotient_smul_eq_smul_iff_mul_inv_mem_of_mem_normalizer
     Subgroup.mem_subgroupOf, ← Quotient.eq''] at h
   simpa [Subgroup.smul_def] using h
 
-/-- In an action whose normalizer of `H` acts freely, equality of the `H`-orbit classes of two
-translates by elements `g`, `k` of the normalizer is equality of the corresponding inverse
-representatives in the normalizer quotient `N(H) / H`. No normality of `H` is needed. -/
+/-- In an action whose normalizer of {lean}`H` acts freely, equality of the {lean}`H`-orbit classes
+of two translates by elements {lean}`g`, {lean}`k` of the normalizer is equality of the
+corresponding inverse representatives in the normalizer quotient $`N(H) / H`. No normality of
+{lean}`H` is needed. -/
 lemma MulAction.orbitRelQuotient_smul_eq_smul_iff_normalizerQuotientMk_inv_eq
     (H : Subgroup G) [IsCancelSMul (Subgroup.normalizer (H : Set G)) X] (x : X)
     (g k : Subgroup.normalizer (H : Set G)) :
@@ -88,7 +92,7 @@ private lemma normalizer_smul_mem_orbit (H : Subgroup G)
   · rw [← hh]
     simp [Subgroup.smul_def, mul_smul]
 
-/-- A normalizer representative acts on the quotient by `H`-orbits. -/
+/-- A normalizer representative acts on the quotient by {lean}`H`-orbits. -/
 def MulAction.normalizerOrbitRelQuotientMap (H : Subgroup G) (g : Subgroup.normalizer (H : Set G)) :
     MulAction.orbitRel.Quotient H X → MulAction.orbitRel.Quotient H X :=
   Quotient.map' (fun x : X => (g : G) • x) fun x y hxy => by
@@ -104,7 +108,7 @@ lemma MulAction.normalizerOrbitRelQuotientMap_apply (H : Subgroup G)
       Quotient.mk'' ((g : G) • x) :=
   by simp [MulAction.normalizerOrbitRelQuotientMap]
 
-/-- The normalizer representative `1` acts trivially on the orbit quotient. -/
+/-- The normalizer representative $`1` acts trivially on the orbit quotient. -/
 @[simp]
 lemma MulAction.normalizerOrbitRelQuotientMap_one (H : Subgroup G) :
     MulAction.normalizerOrbitRelQuotientMap (X := X) H 1 = id := by
@@ -191,8 +195,8 @@ lemma MulAction.normalizerOrbitRelQuotientPermHom_apply (H : Subgroup G)
       Quotient.mk'' ((g : G) • x) :=
   by simp [MulAction.normalizerOrbitRelQuotientPermHom]
 
-/-- Any normalizer representative whose underlying group element lies in `H` acts trivially
-on the quotient by `H`-orbits. -/
+/-- Any normalizer representative whose underlying group element lies in {lean}`H` acts trivially
+on the quotient by {lean}`H`-orbits. -/
 lemma MulAction.normalizerOrbitRelQuotientPermHom_eq_one_of_mem
     (H : Subgroup G) (g : Subgroup.normalizer (H : Set G)) (hg : (g : G) ∈ H) :
     MulAction.normalizerOrbitRelQuotientPermHom (X := X) H g = 1 := by
@@ -202,7 +206,7 @@ lemma MulAction.normalizerOrbitRelQuotientPermHom_eq_one_of_mem
   rw [MulAction.normalizerOrbitRelQuotientPermHom_apply]
   exact Quotient.sound' ⟨⟨(g : G), hg⟩, rfl⟩
 
-/-- The action of the normalizer on an orbit quotient descends to `N(H) / H`. -/
+/-- The action of the normalizer on an orbit quotient descends to $`N(H) / H`. -/
 def MulAction.normalizerQuotientOrbitRelQuotientPermHom (H : Subgroup G) :
     Subgroup.normalizerQuotient H →*
       Equiv.Perm (MulAction.orbitRel.Quotient H X) :=
@@ -220,7 +224,7 @@ lemma MulAction.normalizerQuotientOrbitRelQuotientPermHom_mk_apply (H : Subgroup
       Quotient.mk'' ((g : G) • x) :=
   by simp [MulAction.normalizerQuotientOrbitRelQuotientPermHom]
 
-/-- The normalizer quotient `N(H) / H` acts on the quotient by `H`-orbits. -/
+/-- The normalizer quotient $`N(H) / H` acts on the quotient by {lean}`H`-orbits. -/
 @[implicit_reducible]
 def MulAction.normalizerQuotientOrbitRelQuotientMulAction (H : Subgroup G) :
     MulAction (Subgroup.normalizerQuotient H) (MulAction.orbitRel.Quotient H X) :=
@@ -245,10 +249,10 @@ lemma MulAction.normalizerQuotientOrbitRelQuotient_smul_mk (H : Subgroup G)
       Quotient.mk'' ((g : G) • x)
     exact MulAction.normalizerQuotientOrbitRelQuotientPermHom_mk_apply (X := X) H g x
 
-/-- In a free transitive action, quotienting by a normal subgroup `H` identifies the
-`H`-orbit quotient with the normalizer quotient `N(H) / H`. The representative convention is
-the same as Mathlib's `equivSubgroupOrbitsQuotientGroup`: the class of `g • x` corresponds to
-the class of `g⁻¹`. -/
+/-- In a free transitive action, quotienting by a normal subgroup {lean}`H` identifies the
+{lean}`H`-orbit quotient with the normalizer quotient $`N(H) / H`. The representative convention is
+the same as Mathlib's {name}`MulAction.equivSubgroupOrbitsQuotientGroup`: the class of $`g \cdot x`
+corresponds to the class of $`g^{-1}`. -/
 noncomputable def MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal
     [MulAction.IsPretransitive G X] [IsCancelSMul G X] (H : Subgroup G) [H.Normal] (x : X) :
     MulAction.orbitRel.Quotient H X ≃ Subgroup.normalizerQuotient H :=
@@ -256,7 +260,7 @@ noncomputable def MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal
     (Subgroup.normalizerQuotientEquivQuotientOfNormal H).toEquiv.symm
 
 /-- The normal-subgroup orbit quotient equivalence, followed by the normalizer quotient's
-normal-case comparison, is Mathlib's equivalence to `G ⧸ H`. -/
+normal-case comparison, is Mathlib's equivalence to $`G / H`. -/
 @[simp]
 lemma
   MulAction.normalizerQuotientEquivQuotientOfNormal_orbitRelQuotientEquivNormalizerQuotientOfNormal
@@ -286,8 +290,8 @@ lemma MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_symm_mk
   rw [Subgroup.normalizerQuotientEquivQuotientOfNormal_mk]
   exact MulAction.equivSubgroupOrbitsQuotientGroup_symm_mk H x (g : G)
 
-/-- The normal-subgroup orbit-quotient equivalence sends the class of `g • x` to the
-normalizer-quotient class of `g⁻¹`. -/
+/-- The normal-subgroup orbit-quotient equivalence sends the class of $`g \cdot x` to the
+normalizer-quotient class of $`g^{-1}`. -/
 @[simp]
 lemma MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_apply_smul
     [MulAction.IsPretransitive G X] [IsCancelSMul G X] (H : Subgroup G) [H.Normal] (x : X) (g : G) :
@@ -321,7 +325,7 @@ lemma MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_map_smul_eq_mul_
   simp [mul_inv_rev]
 
 /-- Applying the inverse normal-subgroup orbit-quotient equivalence after right
-multiplication by `a⁻¹` is the same as acting by `a` on the orbit quotient. -/
+multiplication by $`a^{-1}` is the same as acting by {lean}`a` on the orbit quotient. -/
 lemma MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_symm_mul_inv
     [MulAction.IsPretransitive G X] [IsCancelSMul G X]
     (H : Subgroup G) [H.Normal] (x₀ : X) (a y : Subgroup.normalizerQuotient H) :
@@ -334,8 +338,8 @@ lemma MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_symm_mul_inv
     MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_map_smul_eq_mul_inv,
     Equiv.apply_symm_apply]
 
-/-- If the normalizer of `H` acts transitively on `X`, then the descended `N(H) / H` action on
-the quotient by `H`-orbits is transitive. -/
+/-- If the normalizer of {lean}`H` acts transitively on {lean}`X`, then the descended $`N(H) / H`
+action on the quotient by {lean}`H`-orbits is transitive. -/
 theorem _root_.Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient (H : Subgroup G)
     [MulAction.IsPretransitive (Subgroup.normalizer (H : Set G)) X] :
     letI := MulAction.normalizerQuotientOrbitRelQuotientMulAction (X := X) H
@@ -351,8 +355,8 @@ theorem _root_.Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient (H :
   exact MulAction.IsPretransitive.of_surjective_map
     (f := f) Quotient.mk''_surjective inferInstance
 
-/-- If `H` is normal and `G` acts transitively on `X`, then the descended `N(H) / H` action
-on the quotient by `H`-orbits is transitive. -/
+/-- If {lean}`H` is normal and {lean}`G` acts transitively on {lean}`X`, then the descended
+$`N(H) / H` action on the quotient by {lean}`H`-orbits is transitive. -/
 theorem _root_.Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient_of_normal
     [MulAction.IsPretransitive G X] (H : Subgroup G) [H.Normal] :
     letI := MulAction.normalizerQuotientOrbitRelQuotientMulAction (X := X) H
@@ -365,8 +369,8 @@ theorem _root_.Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient_of_n
       simpa using hg
   exact H.normalizerQuotient_isPretransitive_orbitRelQuotient (X := X)
 
-/-- Equality after the descended `N(H) / H` action on an `H`-orbit quotient is equality of
-normalizer-quotient elements, provided the normalizer of `H` acts freely. -/
+/-- Equality after the descended $`N(H) / H` action on an {lean}`H`-orbit quotient is equality of
+normalizer-quotient elements, provided the normalizer of {lean}`H` acts freely. -/
 @[simp]
 lemma MulAction.normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff
     (H : Subgroup G) [IsCancelSMul (Subgroup.normalizer (H : Set G)) X]
@@ -390,10 +394,10 @@ lemma MulAction.normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff
   · intro h
     rw [h]
 
-/-- If the normalizer of `H` acts freely on `X`, then the descended `N(H) / H` action on the
-quotient of `X` by `H`-orbits is free. This packages
-`normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff` as the cancellativity of the descended
-action. -/
+/-- If the normalizer of {lean}`H` acts freely on {lean}`X`, then the descended $`N(H) / H` action
+on the quotient of {lean}`X` by {lean}`H`-orbits is free. This packages
+{name (full := TauCeti.MulAction.normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff)}`normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff`
+as the cancellativity of the descended action. -/
 theorem _root_.Subgroup.isCancelSMul_normalizerQuotient_orbitRelQuotient
     (H : Subgroup G) [IsCancelSMul (Subgroup.normalizer (H : Set G)) X] :
     letI := MulAction.normalizerQuotientOrbitRelQuotientMulAction (X := X) H

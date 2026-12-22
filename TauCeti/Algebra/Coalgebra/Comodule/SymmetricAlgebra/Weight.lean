@@ -11,40 +11,48 @@ public import TauCeti.Algebra.Coalgebra.Comodule.SymmetricAlgebra.Polynomial
 import TauCeti.Algebra.Bialgebra.Hom.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Corestrict
 import TauCeti.Algebra.HopfAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of polynomial functions on a representation
 
-Let `V` be a comodule over a commutative Hopf algebra `H`, with a finite basis `b`. The polynomial
-functions on `V` form the comodule `TauCeti.Comodule.polynomial H b` on `MvPolynomial ι R`, on
-which the group acts by `(g • f)(v) = f(g⁻¹ v)`. This file computes its restriction to a
-diagonalizable subgroup that acts diagonally in the basis `b`.
+Let $`V` be a comodule over a commutative Hopf algebra $`H`, with a finite basis $`b`. The
+polynomial functions on $`V` form the comodule {name}`TauCeti.Comodule.polynomial` of $`H` and $`b`
+on $`\operatorname{MvPolynomial}(\iota, R)`, on which the group acts by
+$`(g \cdot f)(v) = f(g^{-1} v)`. This file computes its restriction to a diagonalizable subgroup
+that acts diagonally in the basis $`b`.
 
-The construction commutes with restriction along a morphism of Hopf algebras `φ : H → K`
-(`TauCeti.Comodule.corestrict_polynomial`), because `φ` commutes with the antipodes. When
-`K = R[G]` is the group algebra of a commutative group and `b i` has weight `wt i`, the coordinate
-function `X i` has weight `(wt i)⁻¹`, so the polynomial functions carry the diagonal action of
-`TauCeti.ComoduleAlgebra.mvPolynomialWeight` with the inverse weights
-(`TauCeti.Comodule.polynomial_ofWeights`): the monomial `X ^ s` is a weight vector of weight
-`∏ i, (wt i)⁻¹ ^ s i`. Together these give the weights of the polynomial functions on a
-representation of any affine group restricted to a diagonalizable subgroup, for instance of the
-symmetric powers of the dual of the standard representation of a classical group restricted to
-its diagonal torus (`TauCeti.Comodule.corestrict_polynomial_eq_ofWeights`).
+The construction commutes with restriction along a morphism of Hopf algebras $`\varphi : H \to K`
+({forward}`TauCeti.Comodule.corestrict_polynomial`), because $`\varphi` commutes with the antipodes.
+When $`K = R[G]` is the group algebra of a commutative group and $`b(i)` has weight
+$`\operatorname{wt}(i)`, the coordinate function $`X(i)` has weight $`(wt i)^{-1}`, so the
+polynomial functions carry the diagonal action of {name}`TauCeti.ComoduleAlgebra.mvPolynomialWeight`
+with the inverse weights ({forward}`TauCeti.Comodule.polynomial_ofWeights`): the monomial $`X^s` is
+a weight vector of weight $`\prod_i \left(\operatorname{wt}(i)^{-1}\right)^{s(i)}`. Together these
+give the weights of the polynomial functions on a representation of any affine group restricted to a
+diagonalizable subgroup, for instance of the symmetric powers of the dual of the standard
+representation of a classical group restricted to its diagonal torus
+({forward}`TauCeti.Comodule.corestrict_polynomial_eq_ofWeights`).
 
 ## Main results
 
-* `TauCeti.Comodule.map_comp_polynomialCoact` and `TauCeti.Comodule.corestrict_polynomial`:
-  forming polynomial functions commutes with restriction along a morphism of Hopf algebras.
-* `TauCeti.Comodule.polynomialCoact_ofWeights` and `TauCeti.Comodule.polynomial_ofWeights`: the
-  polynomial functions on a diagonal representation with weights `wt` are the diagonal action on
-  the polynomial ring with weights `wt⁻¹`.
-* `TauCeti.Comodule.corestrict_polynomial_eq_ofWeights`: if the restriction of `V` along
-  `φ : H → R[G]` is diagonal in the basis `b` with weights `wt`, the restriction of the polynomial
-  functions is diagonal in the monomial basis, with the monomial weights of `wt⁻¹`.
+* {forward}`TauCeti.Comodule.map_comp_polynomialCoact` and
+  {forward}`TauCeti.Comodule.corestrict_polynomial`: forming polynomial functions commutes with
+  restriction along a morphism of Hopf algebras.
+* {forward}`TauCeti.Comodule.polynomialCoact_ofWeights` and
+  {forward}`TauCeti.Comodule.polynomial_ofWeights`: the polynomial functions on a diagonal
+  representation with weights $`\operatorname{wt}` are the diagonal action on the polynomial ring
+  with weights $`wt^{-1}`.
+* {forward}`TauCeti.Comodule.corestrict_polynomial_eq_ofWeights`: if the restriction of $`V` along
+  $`\varphi : H \to R[G]` is diagonal in the basis $`b` with weights $`\operatorname{wt}`, the
+  restriction of the polynomial functions is diagonal in the monomial basis, with the monomial
+  weights of $`wt^{-1}`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part I, §§2.7 and 2.11.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part I, §§2.7 and 2.11.
 -/
 
 public section
@@ -63,10 +71,10 @@ section Corestrict
 
 variable [Comodule R H V]
 
-/-- **The coaction on polynomial functions commutes with restriction.** For a morphism of
-commutative Hopf algebras `φ : H → K`, applying `φ` to the coaction of `H` on the polynomial
-functions on `V` gives the coaction of `K` on the polynomial functions on the restricted
-comodule. -/
+/-- *The coaction on polynomial functions commutes with restriction.* For a morphism of commutative
+Hopf algebras $`\varphi : H \to K`, applying {lean}`φ` to the coaction of {lean}`H` on the
+polynomial functions on {lean}`V` gives the coaction of {lean}`K` on the polynomial functions on the
+restricted comodule. -/
 theorem map_comp_polynomialCoact (φ : H →ₐc[R] K) (b : Basis ι R V) :
     letI : Comodule R K V := Corestrict φ.toCoalgHom
     (Algebra.TensorProduct.map (AlgHom.id R (MvPolynomial ι R)) (φ : H →ₐ[R] K)).comp
@@ -80,9 +88,9 @@ theorem map_comp_polynomialCoact (φ : H →ₐc[R] K) (b : Basis ι R V) :
 
 variable [DecidableEq ι]
 
-/-- **Polynomial functions commute with restriction.** Restricting the comodule of polynomial
-functions on `V` along a morphism of commutative Hopf algebras `φ : H → K` gives the comodule of
-polynomial functions on the restriction of `V`. -/
+/-- *Polynomial functions commute with restriction.* Restricting the comodule of polynomial
+functions on {lean}`V` along a morphism of commutative Hopf algebras $`\varphi : H \to K` gives the
+comodule of polynomial functions on the restriction of {lean}`V`. -/
 theorem corestrict_polynomial (φ : H →ₐc[R] K) (b : Basis ι R V) :
     letI : Comodule R K V := Corestrict φ.toCoalgHom
     letI := polynomial H b
@@ -111,9 +119,9 @@ variable {G : Type*} [CommGroup G]
 
 open ComoduleAlgebra
 
-/-- On a diagonal representation with weights `wt` in the basis `b`, the coaction on polynomial
-functions sends the coordinate function `X i` to `X i ⊗ [(wt i)⁻¹]`: it is the diagonal coaction
-on the polynomial ring with the inverse weights. -/
+/-- On a diagonal representation with weights {lean}`wt` in the basis {lean}`b`, the coaction on
+polynomial functions sends the coordinate function $`X(i)` to $`X i \otimes [(wt i)^{-1}]`: it is
+the diagonal coaction on the polynomial ring with the inverse weights. -/
 theorem polynomialCoact_ofWeights (b : Basis ι R V) (wt : ι → G) :
     letI : Comodule R (MonoidAlgebra R G) V := ofWeights b wt
     polynomialCoact (MonoidAlgebra R G) b = mvPolynomialWeightCoact fun i ↦ (wt i)⁻¹ := by
@@ -130,9 +138,10 @@ theorem polynomialCoact_ofWeights (b : Basis ι R V) (wt : ι → G) :
 
 variable [DecidableEq ι]
 
-/-- **Polynomial functions on a diagonal representation.** If `V` is diagonal in the basis `b`
-with weights `wt`, the comodule of polynomial functions on `V` is diagonal in the monomial basis,
-and the monomial `X ^ s` has weight `∏ i, (wt i)⁻¹ ^ s i`. -/
+/-- *Polynomial functions on a diagonal representation.* If {lean}`V` is diagonal in the basis
+{lean}`b` with weights {lean}`wt`, the comodule of polynomial functions on {lean}`V` is diagonal in
+the monomial basis, and the monomial $`X^s` has weight
+$`\prod_i \left(\operatorname{wt}(i)^{-1}\right)^{s(i)}`. -/
 theorem polynomial_ofWeights (b : Basis ι R V) (wt : ι → G) :
     letI : Comodule R (MonoidAlgebra R G) V := ofWeights b wt
     polynomial (MonoidAlgebra R G) b =
@@ -141,11 +150,11 @@ theorem polynomial_ofWeights (b : Basis ι R V) (wt : ι → G) :
   refine Comodule.ext ?_
   rw [polynomial_coact, polynomialCoact_ofWeights, ofWeights_basisMonomials_coact]
 
-/-- **Weights of polynomial functions on a restricted representation.** Let `φ : H → R[G]` be a
-morphism of commutative Hopf algebras such that the restriction of `V` along `φ` is diagonal in
-the basis `b`, with weights `wt`. Then the restriction along `φ` of the polynomial functions on
-`V` is diagonal in the monomial basis, and the monomial `X ^ s` has weight
-`∏ i, (wt i)⁻¹ ^ s i`. -/
+/-- *Weights of polynomial functions on a restricted representation.* Let $`\varphi : H \to R[G]` be
+a morphism of commutative Hopf algebras such that the restriction of {lean}`V` along {lean}`φ` is
+diagonal in the basis {lean}`b`, with weights {lean}`wt`. Then the restriction along {lean}`φ` of
+the polynomial functions on {lean}`V` is diagonal in the monomial basis, and the monomial $`X^s` has
+weight $`\prod_i \left(\operatorname{wt}(i)^{-1}\right)^{s(i)}`. -/
 theorem corestrict_polynomial_eq_ofWeights [Comodule R H V] (φ : H →ₐc[R] MonoidAlgebra R G)
     (b : Basis ι R V) (wt : ι → G) (h : Corestrict φ.toCoalgHom = ofWeights b wt) :
     letI := polynomial H b

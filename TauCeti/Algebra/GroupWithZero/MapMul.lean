@@ -8,21 +8,27 @@ module
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.GroupWithZero.Defs
 import Mathlib.Algebra.GroupWithZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions additive on nonzero products
 
-A function `ℓ` from a monoid with zero to an additive monoid that satisfies
-`ℓ (x * y) = ℓ x + ℓ y` for nonzero `x` and `y` and vanishes at `1` is a homomorphism from the
-nonzero elements to the additive monoid. Logarithms are the typical example: a branch of a
-logarithm is only defined on nonzero elements, and its junk value at `0` plays no role. For a
-function additive on all products see `TauCeti.map_pow_eq_nsmul_of_map_mul_eq_add`.
+A function $`\mathcal{l}` from a monoid with zero to an additive monoid that satisfies
+$`\mathcal{l}(x \cdot y) = \mathcal{l}(x) + \mathcal{l}(y)` for nonzero $`x` and $`y` and vanishes
+at $`1` is a homomorphism from the nonzero elements to the additive monoid. Logarithms are the
+typical example: a branch of a logarithm is only defined on nonzero elements, and its junk value at
+$`0` plays no role. For a function additive on all products see
+{name (scope := "TauCeti.Algebra.Group.Hom.Defs")}`TauCeti.map_pow_eq_nsmul_of_map_mul_eq_add`.
 
 ## Main results
 
-* `TauCeti.map_pow_of_map_mul`: such a function turns powers of nonzero elements into multiples.
-* `TauCeti.map_inv_of_map_mul`: over a group with zero, it turns inverses into negatives.
-* `TauCeti.map_zpow_of_map_mul`: over a group with zero, it turns integer powers into multiples.
+* {forward}`TauCeti.map_pow_of_map_mul`: such a function turns powers of nonzero elements into
+  multiples.
+* {forward}`TauCeti.map_inv_of_map_mul`: over a group with zero, it turns inverses into negatives.
+* {forward}`TauCeti.map_zpow_of_map_mul`: over a group with zero, it turns integer powers into
+  multiples.
 -/
 
 public section
@@ -31,7 +37,7 @@ namespace TauCeti
 
 variable {M A : Type*} {ℓ : M → A}
 
-/-- A function that is additive on nonzero products and vanishes at `1` turns powers of nonzero
+/-- A function that is additive on nonzero products and vanishes at $`1` turns powers of nonzero
 elements into multiples. -/
 theorem map_pow_of_map_mul [MonoidWithZero M] [NoZeroDivisors M] [AddMonoid A]
     (hmul : ∀ {x y : M}, x ≠ 0 → y ≠ 0 → ℓ (x * y) = ℓ x + ℓ y) (hone : ℓ 1 = 0) {x : M}
@@ -42,7 +48,7 @@ theorem map_pow_of_map_mul [MonoidWithZero M] [NoZeroDivisors M] [AddMonoid A]
 
 variable [GroupWithZero M] [AddGroup A]
 
-/-- A function that is additive on nonzero products and vanishes at `1` turns inverses of nonzero
+/-- A function that is additive on nonzero products and vanishes at $`1` turns inverses of nonzero
 elements into negatives. -/
 theorem map_inv_of_map_mul (hmul : ∀ {x y : M}, x ≠ 0 → y ≠ 0 → ℓ (x * y) = ℓ x + ℓ y)
     (hone : ℓ 1 = 0) {x : M} (hx : x ≠ 0) : ℓ x⁻¹ = -ℓ x := by
@@ -50,7 +56,7 @@ theorem map_inv_of_map_mul (hmul : ∀ {x y : M}, x ≠ 0 → y ≠ 0 → ℓ (x
   rw [mul_inv_cancel₀ hx, hone] at h
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
-/-- A function that is additive on nonzero products and vanishes at `1` turns integer powers of
+/-- A function that is additive on nonzero products and vanishes at $`1` turns integer powers of
 nonzero elements into multiples. -/
 theorem map_zpow_of_map_mul (hmul : ∀ {x y : M}, x ≠ 0 → y ≠ 0 → ℓ (x * y) = ℓ x + ℓ y)
     (hone : ℓ 1 = 0) {x : M} (hx : x ≠ 0) (n : ℤ) : ℓ (x ^ n) = n • ℓ x := by

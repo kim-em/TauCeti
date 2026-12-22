@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting the combined coefficient of two coacted tensors
 
 The diagonal coaction on a tensor product of comodules multiplies the coefficients of the two
-factors (`TauCeti.Comodule.tensorCombine`). This file records how contracting the product
-coefficient against a linear functional (`LinearMap.tensorComponent`) splits when the functional
-splits on products, as a counit does, `ε (a * b) = ε a * ε b`, or a tangent vector at the
-identity does, `d (a * b) = d a * ε b + ε a * d b`.
+factors ({name}`TauCeti.Comodule.tensorCombine`). This file records how contracting the product
+coefficient against a linear functional ({name}`LinearMap.tensorComponent`) splits when the
+functional splits on products, as a counit does,
+$`\varepsilon(a \cdot b) = \varepsilon(a) \cdot \varepsilon(b)`, or a tangent vector at the identity
+does, $`d(a \cdot b) = d(a) \cdot \varepsilon(b) + \varepsilon(a) \cdot d(b)`.
 
 ## Main results
 
-* `TauCeti.Comodule.tensorComponent_tensorCombine`: contracting against a functional which splits
-  on products as `θ (a * b) = φ a * ψ b + φ' a * ψ' b` splits the contraction accordingly.
+* {forward}`TauCeti.Comodule.tensorComponent_tensorCombine`: contracting against a functional which
+  splits on products as $`\theta(a \cdot b) = \varphi(a) \cdot \psi(b) + \varphi'(a) \cdot \psi'(b)`
+  splits the contraction accordingly.
 -/
 
 public section
@@ -33,8 +38,9 @@ variable {R C V W : Type*} [CommSemiring R]
 variable [NonUnitalNonAssocSemiring C] [Module R C] [SMulCommClass R C C] [IsScalarTower R C C]
 variable [AddCommMonoid V] [Module R V] [AddCommMonoid W] [Module R W]
 
-/-- Contracting the combined coefficient of two coacted tensors against a functional which splits
-on products as `θ (a * b) = φ a * ψ b + φ' a * ψ' b` splits the contraction accordingly. -/
+/-- Contracting the combined coefficient of two coacted tensors against a functional which splits on
+products as $`\theta(a \cdot b) = \varphi(a) \cdot \psi(b) + \varphi'(a) \cdot \psi'(b)` splits the
+contraction accordingly. -/
 theorem tensorComponent_tensorCombine {θ φ ψ φ' ψ' : C →ₗ[R] R}
     (hθ : ∀ a b, θ (a * b) = φ a * ψ b + φ' a * ψ' b) (x : V ⊗[R] C) (y : W ⊗[R] C) :
     LinearMap.tensorComponent θ (tensorCombine (R := R) (C := C) (M := V) (N := W) (x ⊗ₜ y)) =

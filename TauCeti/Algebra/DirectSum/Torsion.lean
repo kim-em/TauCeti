@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.GroupTheory.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in direct sums
@@ -16,7 +19,8 @@ has finite order. Thus a family needs no uniform bound on the orders of its elem
 
 ## Main results
 
-* `IsAddTorsion.directSum`: direct sums of torsion additive commutative monoids are torsion.
+* {forward}`IsAddTorsion.directSum`: direct sums of torsion additive commutative monoids are
+  torsion.
 -/
 
 public section

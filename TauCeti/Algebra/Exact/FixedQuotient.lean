@@ -7,39 +7,45 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact sequence transfer for endomorphism-fixed subgroups modulo a subgroup
 
-Let `φC : C →+ C` be an additive endomorphism, `ι : C →+ M` an injective additive homomorphism
-intertwining `φC` with a function `φM : M → M` (not required to be additive) whose fixed points lie
-in the range of `ι` (for example when `Set.range φM ⊆ Set.range ι`), `kC : Q →+ C` an additive map
-landing in `φC.eqLocus (.id C)`, and `j : M →+ D` an additive map into an abelian group `D` with
-subgroup `S : AddSubgroup D`.
+Let $`\varphi_C : C \to C` be an additive endomorphism, $`\iota : C \to M` an injective additive
+homomorphism intertwining $`\varphi_C` with a function $`\varphi_M : M \to M` (not required to be
+additive) whose fixed points lie in the range of $`\iota` (for example when
+$`\operatorname{range}(\varphi_M) \subseteq \operatorname{range}(\iota)`), $`k_C : Q \to C` an
+additive map landing in $`\operatorname{eqLocus}(\varphi_C, \operatorname{id}_C)`, and
+$`j : M \to D` an additive map into an abelian group $`D` with subgroup $`S \subseteq D`.
 
 This file proves that exactness and surjectivity of the sequence
-`0 → Q → φC.eqLocus (.id C) → D ⧸ S → 0`
-are equivalent to the corresponding fixed-point properties in `M`:
-* membership of `c` in `φC.eqLocus (.id C)` is equivalent to `φM (ι c) = ι c`
-  (`TauCeti.mem_eqLocus_id_iff_apply_eq`);
-* exactness at `φC.eqLocus (.id C)` holds if and only if `j (ι (kC q)) ∈ S` for all `q : Q` and
-  every `y : M` with `φM y = y` and `j y ∈ S` lies in `Set.range (ι.comp kC)`
-  (`TauCeti.exact_codRestrict_eqLocus_quotientMk_iff`);
-* surjectivity of `φC.eqLocus (.id C) → D ⧸ S` holds if and only if every `β : D` admits `y : M`
-  with `φM y = y` and `j y - β ∈ S`
-  (`TauCeti.quotientMk_comp_eqLocus_surjective_iff`);
+$`0 \to Q \to \operatorname{eqLocus}(\varphi_C, \operatorname{id}_C) \to D / S \to 0`
+are equivalent to the corresponding fixed-point properties in $`M`:
+* membership of $`c` in $`\operatorname{eqLocus}(\varphi_C, \operatorname{id}_C)` is equivalent to
+  $`\varphi_M(\iota(c)) = \iota(c)` ({forward}`TauCeti.mem_eqLocus_id_iff_apply_eq`);
+* exactness at $`\operatorname{eqLocus}(\varphi_C, \operatorname{id}_C)` holds if and only if
+  $`j(\iota(\operatorname{kC}(q))) \in S` for all $`q : Q` and every $`y : M` with
+  $`\varphi_M(y) = y` and $`j y \in S` lies in $`\operatorname{range}(\iota \circ k_C)`
+  ({forward}`TauCeti.exact_codRestrict_eqLocus_quotientMk_iff`);
+* surjectivity of $`\operatorname{eqLocus}(\varphi_C, \operatorname{id}_C) \to D / S` holds if and
+  only if every $`\beta : D` admits $`y : M` with $`\varphi_M(y) = y` and $`j y - \beta \in S`
+  ({forward}`TauCeti.quotientMk_comp_eqLocus_surjective_iff`);
 * combining injectivity, exactness, and surjectivity gives the full short exact sequence
-  equivalence (`TauCeti.shortExact_eqLocus_quotientMk_iff`).
+  equivalence ({forward}`TauCeti.shortExact_eqLocus_quotientMk_iff`).
 
-In `p`-adic Hodge theory (`Q = ℚ_p`, `C = B_cris`, `M = B_max`, `D = B_dR`, `S = B_dR⁺`), this
-identifies the fundamental exact sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR / B_dR⁺ → 0` with the
-fixed-point kernel and coset-lifting statements for `B_max`.
+In $`p`-adic Hodge theory ($`Q = \mathbb{Q}_p`, $`C = B_{\mathrm{cris}}`, $`M = B_{\mathrm{max}}`,
+$`D = B_{\mathrm{dR}}`, $`S = B_{\mathrm{dR}}^+`), this identifies the fundamental exact sequence
+$`0 \to \mathbb{Q}_p \to B_{\mathrm{cris}}^{\varphi=1} \to B_{\mathrm{dR}} / B_{\mathrm{dR}}^+ \to 0`
+with the fixed-point kernel and coset-lifting statements for $`B_{\mathrm{max}}`.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque **223** (1994), 59–111.
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
-  **148** (1998), 485–571.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque *223* (1994), 59–111.
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
+  *148* (1998), 485–571.
 -/
 
 public section
@@ -51,8 +57,8 @@ section FixedQuotient
 variable {C M : Type*} [AddGroup C] [AddZeroClass M]
   {φC : C →+ C} {φM : M → M} {ι : C →+ M}
 
-/-- When `ι : C →+ M` is injective and intertwines `φC` with `φM`, an element `c : C` lies in
-`φC.eqLocus (.id C)` if and only if `ι c` is fixed by `φM`. -/
+/-- When {lean}`ι : C →+ M` is injective and intertwines {lean}`φC` with {lean}`φM`, an element
+$`c : C` lies in {lean}`φC.eqLocus (.id C)` if and only if {lean}`ι c` is fixed by {lean}`φM`. -/
 theorem mem_eqLocus_id_iff_apply_eq
     (hι : Function.Injective ι) (hφ : ∀ c : C, ι (φC c) = φM (ι c)) (c : C) :
     c ∈ φC.eqLocus (.id C) ↔ φM (ι c) = ι c := by
@@ -61,10 +67,11 @@ theorem mem_eqLocus_id_iff_apply_eq
 
 variable {D : Type*} [AddCommGroup D] {S : AddSubgroup D} {j : M →+ D}
 
-/-- **Exactness at the fixed subgroup transfers along `ι : C →+ M`.** When `ι` is injective,
-intertwines `φC` with `φM`, and captures every fixed point of `φM`, the pair
-`Q → φC.eqLocus (.id C) → D ⧸ S` is exact if and only if `j ∘ ι ∘ kC` lands in `S` and every
-`φM`-fixed element of `M` mapping into `S` lies in `Set.range (ι.comp kC)`. -/
+/-- *Exactness at the fixed subgroup transfers along {lean}`ι : C →+ M`.* When {lean}`ι` is
+injective, intertwines {lean}`φC` with {lean}`φM`, and captures every fixed point of {lean}`φM`, the
+pair {lean}`Q → φC.eqLocus (.id C) → D ⧸ S` is exact if and only if {lean}`j ∘ ι ∘ kC` lands in
+{lean}`S` and every {lean}`φM`-fixed element of {lean}`M` mapping into {lean}`S` lies in
+{lean}`Set.range (ι.comp kC)`. -/
 theorem exact_codRestrict_eqLocus_quotientMk_iff {Q : Type*} [AddZeroClass Q]
     {kC : Q →+ C} (hkC : ∀ q : Q, kC q ∈ φC.eqLocus (.id C))
     (hι : Function.Injective ι) (hφ : ∀ c : C, ι (φC c) = φM (ι c))
@@ -92,10 +99,10 @@ theorem exact_codRestrict_eqLocus_quotientMk_iff {Q : Type*} [AddZeroClass Q]
     · rintro ⟨q, rfl⟩
       exact hQ q
 
-/-- **Surjectivity onto `D ⧸ S` transfers along `ι : C →+ M`.** When `ι` is injective, intertwines
-`φC` with `φM`, and captures every fixed point of `φM`, the map `φC.eqLocus (.id C) → D ⧸ S` is
-surjective if and only if every `β : D` is congruent modulo `S` to `j y` for some `φM`-fixed
-`y : M`. -/
+/-- *Surjectivity onto $`D / S` transfers along {lean}`ι : C →+ M`.* When {lean}`ι` is injective,
+intertwines {lean}`φC` with {lean}`φM`, and captures every fixed point of {lean}`φM`, the map
+{lean}`φC.eqLocus (.id C) → D ⧸ S` is surjective if and only if every $`\beta : D` is congruent
+modulo {lean}`S` to $`j(y)` for some {lean}`φM`-fixed $`y : M`. -/
 theorem quotientMk_comp_eqLocus_surjective_iff
     (hι : Function.Injective ι) (hφ : ∀ c : C, ι (φC c) = φM (ι c))
     (hfix : ∀ y : M, φM y = y → y ∈ Set.range ι) :
@@ -115,9 +122,10 @@ theorem quotientMk_comp_eqLocus_surjective_iff
     simp only [AddMonoidHom.comp_apply, AddSubgroup.coe_subtype, QuotientAddGroup.mk'_apply]
     exact QuotientAddGroup.eq_iff_sub_mem.mpr hmem
 
-/-- **Short exact sequence transfer for `0 → Q → φC.eqLocus (.id C) → D ⧸ S → 0`.** Combines
-injectivity, exactness at `φC.eqLocus (.id C)`, and surjectivity onto `D ⧸ S` into the equivalent
-fixed-point conditions on `M`. -/
+/-- *Short exact sequence transfer for
+$`0 \to Q \to \operatorname{eqLocus}(\varphi_C, \operatorname{id}_C) \to D / S \to 0`.* Combines
+injectivity, exactness at {lean}`φC.eqLocus (.id C)`, and surjectivity onto $`D / S` into the
+equivalent fixed-point conditions on {lean}`M`. -/
 theorem shortExact_eqLocus_quotientMk_iff {Q : Type*} [AddZeroClass Q]
     {kC : Q →+ C} (hkC : ∀ q : Q, kC q ∈ φC.eqLocus (.id C))
     (hι : Function.Injective ι) (hφ : ∀ c : C, ι (φC c) = φM (ι c))

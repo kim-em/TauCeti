@@ -8,45 +8,50 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight vectors of a comodule
 
-A **weight vector** of a comodule `M` over a coalgebra `C` is a vector `v` whose coaction is
-`v ↦ v ⊗ c` for a single element `c` of `C`. Over a field, this is equivalent to the line it
-spans being a subcomodule.
-When `C` is the coordinate Hopf algebra of an affine group, this says that every point of the
-group scales `v`, by the value it takes on `c`.
+A *weight vector* of a comodule $`M` over a coalgebra $`C` is a vector $`v` whose coaction is
+$`v \mapsto v \otimes c` for a single element $`c` of $`C`. Over a field, this is equivalent to the
+line it spans being a subcomodule. When $`C` is the coordinate Hopf algebra of an affine group, this
+says that every point of the group scales $`v`, by the value it takes on $`c`.
 
 Over a field, the weight of a nonzero weight vector is automatically group-like: the counit law
-forces `ε c = 1` and coassociativity forces `Δ c = c ⊗ c`, because a nonzero vector of a vector
-space is detected by a linear functional. So a one-dimensional subcomodule of a comodule over a
-field is specified by a group-like element. When `C` is the coordinate Hopf algebra of an affine
-group, that group-like element is a character, so there is no need to carry group-likeness as a
-hypothesis. The weight-detection results also hold for projective modules over semifields,
-where nonzero vectors are likewise detected by normalized linear functionals. Over a general
-commutative semiring, `HasNonzeroWeightVector` explicitly requires its exhibited weight to be
-group-like, while stability of a weight under taking its span needs no further assumptions.
+forces $`\varepsilon c = 1` and coassociativity forces $`\Delta c = c \otimes c`, because a nonzero
+vector of a vector space is detected by a linear functional. So a one-dimensional subcomodule of a
+comodule over a field is specified by a group-like element. When $`C` is the coordinate Hopf algebra
+of an affine group, that group-like element is a character, so there is no need to carry
+group-likeness as a hypothesis. The weight-detection results also hold for projective modules over
+semifields, where nonzero vectors are likewise detected by normalized linear functionals. Over a
+general commutative semiring,
+{forward (full := TauCeti.Comodule.HasNonzeroWeightVector)}`HasNonzeroWeightVector` explicitly
+requires its exhibited weight to be group-like, while stability of a weight under taking its span
+needs no further assumptions.
 
 Weight vectors are the eigenvector form of the fixed vectors of
-`TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic`: a fixed vector is a weight vector of weight `1`.
-They are what the Lie--Kolchin argument produces for a connected solvable group, where fixed vectors
-are unavailable, and the flag induction of
-`TauCeti.Algebra.Coalgebra.Comodule.Flag.Triangular` turns them into a complete invariant flag.
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic`: a fixed vector is a weight vector
+of weight $`1`. They are what the Lie--Kolchin argument produces for a connected solvable group,
+where fixed vectors are unavailable, and the flag induction of
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Flag.Triangular` turns them into a complete
+invariant flag.
 
 ## Main declarations
 
-* `TauCeti.Comodule.HasNonzeroWeightVector`: a comodule contains a nonzero weight vector.
-* `TauCeti.Comodule.isGroupLikeElem_of_coact_eq_tmul`: the weight of a nonzero weight vector is
-  group-like.
-* `TauCeti.Comodule.eq_of_coact_eq_tmul`: the weight of a nonzero weight vector is unique.
-* `TauCeti.Comodule.exists_isGroupLikeElem_coact_eq_tmul_of_toSubmodule_eq_span`: a subcomodule
-  spanned by a single nonzero vector exhibits it as a weight vector.
+* {forward}`TauCeti.Comodule.HasNonzeroWeightVector`: a comodule contains a nonzero weight vector.
+* {forward}`TauCeti.Comodule.isGroupLikeElem_of_coact_eq_tmul`: the weight of a nonzero weight
+  vector is group-like.
+* {forward}`TauCeti.Comodule.eq_of_coact_eq_tmul`: the weight of a nonzero weight vector is unique.
+* {forward}`TauCeti.Comodule.exists_isGroupLikeElem_coact_eq_tmul_of_toSubmodule_eq_span`: a
+  subcomodule spanned by a single nonzero vector exhibits it as a weight vector.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 6.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 6.3.
 -/
 
 public section
@@ -65,11 +70,11 @@ variable {k : Type u} {C : Type v} {M : Type w}
 variable [CommSemiring k] [AddCommMonoid C] [Module k C] [Coalgebra k C]
 variable [AddCommMonoid M] [Module k M] [Comodule k C M]
 
-/-- A comodule has a nonzero weight vector if some nonzero `v` has coaction `v ⊗ c` for a
-group-like `c`.
+/-- A comodule has a nonzero weight vector if some nonzero $`v` has coaction $`v \otimes c` for a
+group-like $`c`.
 
-When `C` is the coordinate Hopf algebra of an affine group, this says that the group acts on the
-line spanned by `v` through the character corresponding to `c`. -/
+When {lean}`C` is the coordinate Hopf algebra of an affine group, this says that the group acts on
+the line spanned by $`v` through the character corresponding to $`c`. -/
 def HasNonzeroWeightVector (k : Type u) (C : Type v) (M : Type w)
     [CommSemiring k] [AddCommMonoid C] [Module k C] [Coalgebra k C]
     [AddCommMonoid M] [Module k M] [Comodule k C M] : Prop :=

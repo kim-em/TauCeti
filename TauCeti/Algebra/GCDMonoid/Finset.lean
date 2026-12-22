@@ -15,45 +15,54 @@ public import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.RingTheory.PrincipalIdealDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Greatest common divisors of finite families
 
-Natural numbers `f i`, `i ∈ s`, have greatest common divisor `1` in `ℕ` if and only if some
-integer combination of them is `1`. Mathlib's `Finset.gcd_eq_sum_mul` gives the forward direction
-for the gcd computed in `ℤ`; this file transfers it to the gcd in `ℕ`, where the hypothesis is
-usually established, for instance by `Finset.gcd_div_eq_one`.
+Natural numbers $`f(i)`, $`i \in s`, have greatest common divisor $`1` in $`\mathbb{N}` if and only
+if some integer combination of them is $`1`. Mathlib's {name}`Finset.gcd_eq_sum_mul` gives the
+forward direction for the gcd computed in $`\mathbb{Z}`; this file transfers it to the gcd in
+$`\mathbb{N}`, where the hypothesis is usually established, for instance by
+{name}`Finset.gcd_div_eq_one`.
 
-An element of a monoid has power one for the greatest common divisor of `f i`, `i ∈ s`, exactly
-when it has power one for every `f i` (`Finset.pow_gcd_eq_one`), the finite form of Mathlib's
-`pow_gcd_eq_one` for two exponents.
+An element of a monoid has power one for the greatest common divisor of $`f(i)`, $`i \in s`, exactly
+when it has power one for every $`f(i)` ({forward}`Finset.pow_gcd_eq_one`), the finite form of
+Mathlib's {name}`pow_gcd_eq_one` for two exponents.
 
 For natural-valued families, subtracting one entry from another preserves the gcd under the
-hypotheses of `Finset.gcd_update_sub`, and `gcd = 1` with `1 < ∑ w` forces two distinct positive
-entries (`Finset.exists_two_pos_of_gcd_eq_one_of_one_lt_sum`). In a normalized GCD monoid, a
-finite family's gcd vanishes exactly when the family is zero (`Finset.gcd_univ_eq_zero_iff`), and
-the gcd of a two-entry family is the binary gcd (`Finset.gcd_fin_two`).
+hypotheses of {forward}`Finset.gcd_update_sub`, and $`\gcd = 1` with $`1 < \sum w` forces two
+distinct positive entries ({forward}`Finset.exists_two_pos_of_gcd_eq_one_of_one_lt_sum`). In a
+normalized GCD monoid, a finite family's gcd vanishes exactly when the family is zero
+({forward}`Finset.gcd_univ_eq_zero_iff`), and the gcd of a two-entry family is the binary gcd
+({forward}`Finset.gcd_fin_two`).
 
 ## Main results
 
-* `Finset.gcd_eq_one_iff_exists_sum_natCast_mul_eq_one`: `s.gcd f = 1` in `ℕ` if and only if
-  `∑ i ∈ s, f i * c i = 1` for some `c : ι → ℤ`.
-* `Finset.natCast_gcd`: the gcd in `ℕ` of natural numbers, cast to `ℤ`, is their gcd in `ℤ`.
-* `Finset.pow_gcd_eq_one`: `a ^ s.gcd f = 1` if and only if `a ^ f i = 1` for every `i ∈ s`.
-* `Finset.gcd_update_sub`: subtracting `f i` from `f j` (`i ∈ s`, `i ≠ j`, `f i ≤ f j`)
-  leaves `s.gcd f` unchanged.
-* `Finset.gcd_univ_eq_zero_iff`: on a `Fintype`, `univ.gcd f = 0 ↔ f = 0`.
-* `Finset.exists_two_pos_of_gcd_eq_one_of_one_lt_sum`: a primitive family with sum `> 1` has two
-  distinct positive entries.
-* `Finset.gcd_fin_two`: `univ.gcd ![a, b] = gcd a b`.
+* {forward}`Finset.gcd_eq_one_iff_exists_sum_natCast_mul_eq_one`: $`\gcd_{i \in s} f(i) = 1` in
+  $`\mathbb{N}` if and only if $`\sum_{i \in s} f(i) \cdot c(i) = 1` for some
+  $`c : \iota \to \mathbb{Z}`.
+* {forward}`Finset.natCast_gcd`: the gcd in $`\mathbb{N}` of natural numbers, cast to $`\mathbb{Z}`,
+  is their gcd in $`\mathbb{Z}`.
+* {forward}`Finset.pow_gcd_eq_one`: $`a^{\gcd_{i \in s} f(i)} = 1` if and only if $`a^f i = 1` for
+  every $`i \in s`.
+* {forward}`Finset.gcd_update_sub`: subtracting $`f(i)` from $`f(j)` ($`i \in s`, $`i \ne j`,
+  $`f i \le f j`) leaves $`\gcd_{i \in s} f(i)` unchanged.
+* {forward}`Finset.gcd_univ_eq_zero_iff`: on a {name}`Fintype`,
+  $`\gcd_{i \in \operatorname{univ}} f(i) = 0 \iff f = 0`.
+* {forward}`Finset.exists_two_pos_of_gcd_eq_one_of_one_lt_sum`: a primitive family with sum $`> 1`
+  has two distinct positive entries.
+* {forward}`Finset.gcd_fin_two`: $`\gcd_{i \in \operatorname{univ}} {![a, b]}(i) = \gcd(a, b)`.
 -/
 
 public section
 
 namespace Finset
 
-/-- Bézout's identity for natural numbers: `f i`, `i ∈ s`, have greatest common divisor `1` if
-and only if some integer combination `∑ i ∈ s, f i * c i` is `1`. -/
+/-- Bézout's identity for natural numbers: $`f(i)`, $`i \in s`, have greatest common divisor $`1` if
+and only if some integer combination $`\sum_{i \in s} f(i) \cdot c(i)` is $`1`. -/
 theorem gcd_eq_one_iff_exists_sum_natCast_mul_eq_one {ι : Type*} {s : Finset ι} {f : ι → ℕ} :
     s.gcd f = 1 ↔ ∃ c : ι → ℤ, ∑ i ∈ s, (f i : ℤ) * c i = 1 := by
   refine ⟨fun h => ?_, fun ⟨c, hc⟩ => ?_⟩
@@ -67,8 +76,8 @@ theorem gcd_eq_one_iff_exists_sum_natCast_mul_eq_one {ι : Type*} {s : Finset ι
     rw [Nat.cast_one, ← hc]
     exact Finset.dvd_sum fun i hi => (Int.natCast_dvd_natCast.2 (Finset.gcd_dvd hi)).mul_right _
 
-/-- The greatest common divisor in `ℕ` of natural numbers `f i`, `i ∈ s`, cast to `ℤ`, is their
-greatest common divisor in `ℤ`. -/
+/-- The greatest common divisor in $`\mathbb{N}` of natural numbers $`f(i)`, $`i \in s`, cast to
+$`\mathbb{Z}`, is their greatest common divisor in $`\mathbb{Z}`. -/
 @[simp, norm_cast]
 theorem natCast_gcd {ι : Type*} {s : Finset ι} {f : ι → ℕ} :
     ((s.gcd f : ℕ) : ℤ) = s.gcd (fun i ↦ (f i : ℤ)) :=
@@ -76,14 +85,14 @@ theorem natCast_gcd {ι : Type*} {s : Finset ι} {f : ι → ℕ} :
     (Finset.dvd_gcd fun _ hi ↦ Int.natCast_dvd_natCast.2 (Finset.gcd_dvd hi))
     (Int.dvd_natCast.2 <| Finset.dvd_gcd fun _ hi ↦ Int.dvd_natCast.1 (Finset.gcd_dvd hi))
 
-/-- An element of a monoid has power one for the greatest common divisor of the exponents `f i`,
-`i ∈ s`, exactly when it has power one for each of them. -/
+/-- An element of a monoid has power one for the greatest common divisor of the exponents $`f(i)`,
+$`i \in s`, exactly when it has power one for each of them. -/
 theorem pow_gcd_eq_one {M ι : Type*} [Monoid M] (a : M) {s : Finset ι} {f : ι → ℕ} :
     a ^ s.gcd f = 1 ↔ ∀ i ∈ s, a ^ f i = 1 := by
   simp only [← orderOf_dvd_iff_pow_eq_one, Finset.dvd_gcd_iff]
 
-/-- Subtracting `f i` from `f j` (`i ∈ s`, `i ≠ j`, `f i ≤ f j`) leaves the greatest common
-divisor of a finite family of natural numbers over `s` unchanged. -/
+/-- Subtracting {lean}`f i` from {lean}`f j` ($`i \in s`, $`i \ne j`, {lean}`f i ≤ f j`) leaves the
+greatest common divisor of a finite family of natural numbers over {lean}`s` unchanged. -/
 theorem gcd_update_sub {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ℕ) {i j : ι}
     (hi : i ∈ s) (hij : i ≠ j) (hle : f i ≤ f j) :
     s.gcd (Function.update f j (f j - f i)) = s.gcd f := by

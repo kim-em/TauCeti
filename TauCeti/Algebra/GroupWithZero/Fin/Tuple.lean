@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Defs
 public import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a tuple at a nonzero entry
 
 In a commutative group with zero (for instance a semifield), dividing the other entries of a tuple
-`b : Fin (n + 1) → G₀` by a nonzero entry `b i` and reinserting `1` in position `i` gives
-`(b i)⁻¹ • b`. This is the normalization used by the standard affine charts of projective space
-and by dehomogenization of polynomials.
+$`b : \operatorname{Fin}(n + 1) \to G_0` by a nonzero entry $`b(i)` and reinserting $`1` in position
+$`i` gives $`(b i)^{-1} \cdot b`. This is the normalization used by the standard affine charts of
+projective space and by dehomogenization of polynomials.
 
 ## Main results
 
-* `Fin.insertNth_one_div_eq_inv_smul`: reinserting `1` at a nonzero coordinate into the coordinate
-  ratios recovers the tuple scaled by the inverse of that coordinate.
+* {forward}`Fin.insertNth_one_div_eq_inv_smul`: reinserting $`1` at a nonzero coordinate into the
+  coordinate ratios recovers the tuple scaled by the inverse of that coordinate.
 -/
 
 public section

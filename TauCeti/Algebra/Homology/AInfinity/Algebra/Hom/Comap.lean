@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Map
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Iso
 
+set_option doc.verso true
+
 /-!
 # Strict inclusions of pulled-back A-infinity algebras
 
-The injective linear map defining `AInfinityAlgebra.comap` intertwines all operations,
-so it defines a strict `A∞` morphism from the pullback to the original algebra.
-Its underlying linear map is the given map. This construction supplies the inclusion
-of the total algebra of a full `A∞` subcategory; when the map is bijective, the strict
-morphism is an `A∞` isomorphism.
+The injective linear map defining
+{name (full := TauCeti.AInfinityAlgebra.comap)}`AInfinityAlgebra.comap` intertwines all operations,
+so it defines a strict $`A_\infty` morphism from the pullback to the original algebra. Its
+underlying linear map is the given map. This construction supplies the inclusion of the total
+algebra of a full $`A_\infty` subcategory; when the map is bijective, the strict morphism is an
+$`A_\infty` isomorphism.
 -/
 
 public section
@@ -30,7 +33,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} [CommRing R]
   (hf : Function.Injective f) (hG : ∀ (p : ℤ) (a : A), f a ∈ ℬ.grading.piece p ↔ a ∈ G.piece p)
   (hm : ∀ n, 0 < n → ∀ x : Fin n → A, ℬ.m n (fun i ↦ f (x i)) ∈ LinearMap.range f)
 
-/-- The injective map along which an `A∞` algebra is pulled back, as a strict `A∞` morphism. -/
+/-- The injective map along which an $`A_\infty` algebra is pulled back, as a strict $`A_\infty`
+morphism. -/
 noncomputable def comapStrictHom : AInfinityStrictHom (ℬ.comap G f hf hG hm) ℬ where
   toLinearMap := f
   map_mem' ha := (hG _ _).2 (by rwa [comap_grading] at ha)
@@ -42,13 +46,13 @@ theorem comapStrictHom_toLinearMap :
     (ℬ.comapStrictHom G f hf hG hm).toLinearMap = f := by
   simp [comapStrictHom]
 
-/-- The strict `A∞` morphism `comapStrictHom` is the injective map along which the algebra is
-pulled back. -/
+/-- The strict $`A_\infty` morphism {name}`comapStrictHom` is the injective map along which the
+algebra is pulled back. -/
 @[simp]
 theorem coe_comapStrictHom : ⇑(ℬ.comapStrictHom G f hf hG hm) = f :=
   congrArg (fun g : A →ₗ[R] B ↦ ⇑g) (comapStrictHom_toLinearMap ℬ G f hf hG hm)
 
-/-- When the pullback map is bijective, `comapStrictHom` is an `A∞` isomorphism. -/
+/-- When the pullback map is bijective, {name}`comapStrictHom` is an $`A_\infty` isomorphism. -/
 theorem isIso_toAInfinityHom_comapStrictHom (hbij : Function.Bijective f) :
     (ℬ.comapStrictHom G f hf hG hm).toAInfinityHom.IsIso := by
   rw [AInfinityHom.isIso_iff_linearPart_bijective, AInfinityStrictHom.linearPart_toAInfinityHom,

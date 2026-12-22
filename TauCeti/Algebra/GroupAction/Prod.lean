@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Group.Action.Prod
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 
+set_option doc.verso true
+
 /-!
 # Independent product actions and their orbit spaces
 
-For actions of `G` on `X` and `K` on `Y`, the independent action of `G × K` on `X × Y` acts
-coordinatewise. It is scoped to avoid competing with the diagonal action when both are available.
-Use `open scoped TauCeti.IndependentProd` for this action. Its orbit space is canonically
-equivalent to the product of the two orbit spaces, using Mathlib's `Setoid.prodQuotientEquiv`.
+For actions of $`G` on $`X` and $`K` on $`Y`, the independent action of $`G \times K` on
+$`X \times Y` acts coordinatewise. It is scoped to avoid competing with the diagonal action when
+both are available. Use {syntax command}`open scoped TauCeti.IndependentProd` for this action.
+Its orbit space is canonically equivalent to the product of the two orbit spaces, using Mathlib's
+{name}`Setoid.prodQuotientEquiv`.
 -/
 
 public section

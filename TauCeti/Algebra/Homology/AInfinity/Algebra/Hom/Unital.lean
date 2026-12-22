@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Strict
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Degenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly unital morphisms of A-infinity algebras
 
-An `A∞` morphism between algebras with chosen strict units is strictly unital when its linear
-component carries the source unit to the target unit and every higher component vanishes as soon
-as one input is the source unit.  This file packages that property for general `A∞` morphisms.
+An $`A_\infty` morphism between algebras with chosen strict units is strictly unital when its linear
+component carries the source unit to the target unit and every higher component vanishes as soon as
+one input is the source unit. This file packages that property for general $`A_\infty` morphisms.
 
 The definition is stated through the unsuspended components, so it can be used without exposing
 the reduced bar construction.  The identity morphism is strictly unital, and a strict morphism is
@@ -24,25 +27,25 @@ unit-containing words, and their Taylor maps read only its one-letter component.
 
 ## Main definitions
 
-* `TauCeti.AInfinityHom.IsStrictlyUnital`: the strictly unitality predicate for a general
-  `A∞` morphism.
+* {forward}`TauCeti.AInfinityHom.IsStrictlyUnital`: the strictly unitality predicate for a general
+  $`A_\infty` morphism.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.isStrictlyUnital_id`: the identity is strictly unital.
-* `TauCeti.AInfinityHom.isStrictlyUnital_iff_of_strictUnit`: strict unitality is independent of the
-  chosen strict-unit witnesses.
-* `TauCeti.AInfinityHom.IsStrict.isStrictlyUnital_iff`: for a strict `A∞` morphism,
+* {forward}`TauCeti.AInfinityHom.isStrictlyUnital_id`: the identity is strictly unital.
+* {forward}`TauCeti.AInfinityHom.isStrictlyUnital_iff_of_strictUnit`: strict unitality is
+  independent of the chosen strict-unit witnesses.
+* {forward}`TauCeti.AInfinityHom.IsStrict.isStrictlyUnital_iff`: for a strict $`A_\infty` morphism,
   strictly unitality is equivalent to preservation of the unit by its linear part.
-* `TauCeti.AInfinityHom.IsStrictlyUnital.comp`: composition preserves strict unitality,
+* {forward}`TauCeti.AInfinityHom.IsStrictlyUnital.comp`: composition preserves strict unitality,
   including when both factors have nonzero higher components.
-* `TauCeti.AInfinityStrictUnitalHom.isStrictlyUnital_toAInfinityHom`: a bundled strictly
-  unital strict morphism gives a strictly unital `A∞` morphism.
+* {forward}`TauCeti.AInfinityStrictUnitalHom.isStrictlyUnital_toAInfinityHom`: a bundled strictly
+  unital strict morphism gives a strictly unital $`A_\infty` morphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -62,9 +65,9 @@ namespace AInfinityHom
 
 /-! ### The strictly unitality predicate -/
 
-/-- A general `A∞` morphism is **strictly unital** when its linear component preserves the
+/-- A general $`A_\infty` morphism is *strictly unital* when its linear component preserves the
 chosen unit and every component of arity other than one vanishes on a tuple containing the source
-unit.  Since `A∞` algebras here are uncurved, the arity-zero clause is vacuous. -/
+unit.  Since $`A_\infty` algebras here are uncurved, the arity-zero clause is vacuous. -/
 structure IsStrictlyUnital (f : AInfinityHom AA BB) {eA : A} {eB : B}
     (_hA : AA.StrictUnit eA) (_hB : BB.StrictUnit eB) : Prop where
   /-- The linear component preserves the chosen strict unit. -/
@@ -78,9 +81,9 @@ namespace IsStrictlyUnital
 variable {f : AInfinityHom AA BB} {eA : A} {eB : B}
   {hA : AA.StrictUnit eA} {hB : BB.StrictUnit eB}
 
-/-- A higher component of a strictly unital morphism vanishes when a specified input is the
-source unit.  This is not a `simp` lemma: neither the units nor the index of the unit input can
-be recovered from the left-hand side. -/
+/-- A higher component of a strictly unital morphism vanishes when a specified input is the source
+unit. This is not a {tactic}`simp` lemma: neither the units nor the index of the unit input can be
+recovered from the left-hand side. -/
 theorem component_eq_zero_of_eq_unit (hf : f.IsStrictlyUnital hA hB) {n : ℕ} (hn : n ≠ 1)
     (x : Fin n → A) {i : Fin n} (hi : x i = eA) : f.component n x = 0 :=
   hf.component_eq_zero hn x ⟨i, hi⟩
@@ -91,8 +94,8 @@ end AInfinityHom
 
 namespace AInfinityHom
 
-/-- A strict `A∞` morphism is strictly unital exactly when its linear part preserves the chosen
-strict unit.  All higher unit clauses follow from strictness. -/
+/-- A strict $`A_\infty` morphism is strictly unital exactly when its linear part preserves the
+chosen strict unit. All higher unit clauses follow from strictness. -/
 theorem IsStrict.isStrictlyUnital_iff {f : AInfinityHom AA BB} {eA : A} {eB : B}
     {hA : AA.StrictUnit eA} {hB : BB.StrictUnit eB} (hf : f.IsStrict) :
     f.IsStrictlyUnital hA hB ↔ f.linearPart eA = eB := by
@@ -105,7 +108,7 @@ theorem IsStrict.isStrictlyUnital_iff {f : AInfinityHom AA BB} {eA : A} {eB : B}
     exact MultilinearMap.congr_fun
       (hf.toStrictHom.component_toAInfinityHom_eq_zero hn) x
 
-/-- A strict `A∞` morphism whose linear part preserves the unit is strictly unital. -/
+/-- A strict $`A_\infty` morphism whose linear part preserves the unit is strictly unital. -/
 theorem IsStrict.isStrictlyUnital {f : AInfinityHom AA BB} {eA : A} {eB : B}
     {hA : AA.StrictUnit eA} {hB : BB.StrictUnit eB} (hf : f.IsStrict)
     (hunit : f.linearPart eA = eB) : f.IsStrictlyUnital hA hB :=
@@ -149,7 +152,7 @@ theorem taylor_eq_linearPart_letter (hf : f.IsStrictlyUnital hA hB)
   exact ReducedTensorWords.apply_eq_comp_letter_of_mem_degenerateWords f.taylor
     hf.taylor_of_tprod_eq_zero hz
 
-/-- The composite of two general strictly unital `A∞` morphisms is strictly unital. -/
+/-- The composite of two general strictly unital $`A_\infty` morphisms is strictly unital. -/
 theorem comp {CC : AInfinityAlgebra R C} {g : AInfinityHom BB CC} {eC : C}
     {hC : CC.StrictUnit eC} (hg : g.IsStrictlyUnital hB hC)
     (hf : f.IsStrictlyUnital hA hB) : (g.comp f).IsStrictlyUnital hA hC := by
@@ -175,7 +178,7 @@ end IsStrictlyUnital
 
 /-! ### Identities -/
 
-/-- The identity `A∞` morphism is strictly unital for every strict unit. -/
+/-- The identity $`A_\infty` morphism is strictly unital for every strict unit. -/
 @[simp]
 theorem isStrictlyUnital_id {eA : A} (hA : AA.StrictUnit eA) :
     (AInfinityHom.id AA).IsStrictlyUnital hA hA := by
@@ -183,7 +186,7 @@ theorem isStrictlyUnital_id {eA : A} (hA : AA.StrictUnit eA) :
   rw [linearPart_id]
   rfl
 
-/-- Strict unitality of `f` does not depend on the chosen strict-unit witnesses of source and
+/-- Strict unitality of {lean}`f` does not depend on the chosen strict-unit witnesses of source and
 target. -/
 theorem isStrictlyUnital_iff_of_strictUnit {eA₁ eA₂ : A} {eB₁ eB₂ : B}
     {hA₁ : AA.StrictUnit eA₁} {hA₂ : AA.StrictUnit eA₂}
@@ -199,8 +202,8 @@ namespace AInfinityStrictUnitalHom
 
 variable {eA : A} {eB : B} {hA : AA.StrictUnit eA} {hB : BB.StrictUnit eB}
 
-/-- A bundled strictly unital strict morphism, regarded as a general `A∞` morphism, is strictly
-unital in the componentwise sense. -/
+/-- A bundled strictly unital strict morphism, regarded as a general $`A_\infty` morphism, is
+strictly unital in the componentwise sense. -/
 @[simp]
 theorem isStrictlyUnital_toAInfinityHom (f : AInfinityStrictUnitalHom hA hB) :
     f.toAInfinityStrictHom.toAInfinityHom.IsStrictlyUnital hA hB := by

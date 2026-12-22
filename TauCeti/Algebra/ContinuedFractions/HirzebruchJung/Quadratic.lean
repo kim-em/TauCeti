@@ -26,73 +26,78 @@ import TauCeti.Algebra.CharZero.RatCast
 import TauCeti.Algebra.QuadraticDiscriminant
 import TauCeti.Dynamics.PeriodicPts.Finite
 import TauCeti.FieldTheory.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hirzebruch–Jung continued fractions of quadratic irrationals
 
-Let `F` be a field with two real embeddings `v₁ v₂ : F →+* ℝ`. The **Hirzebruch–Jung (minus)
-continued fraction** of `w ∈ F` with respect to `v₁` is computed inside `F` by the stream
+Let $`F` be a field with two real embeddings $`v_1, v_2`, ring homomorphisms from $`F` to
+$`\mathbb{R}`. The *Hirzebruch–Jung (minus) continued fraction* of $`w \in F` with respect to $`v_1`
+is computed inside $`F` by the stream
 
-```text
+```
 w₀ = w,   w_{j+1} = 1 / (b_j - w_j),   b_j = ⌈v₁ w_j⌉,
 ```
 
-so that `w_j = b_j - 1 / w_{j+1}` whenever `w_j` is irrational. The element `w` is **reduced** when
-`v₁ w > 1` and `0 < v₂ w < 1`. This file proves the two finiteness theorems of reduction theory
-for this algorithm, for any `w` that is a root of a quadratic polynomial with integer
+so that $`w_j = b_j - 1 / w_{j+1}` whenever $`w_j` is irrational. The element $`w` is *reduced* when
+$`v_1 w > 1` and $`0 < v_2 w < 1`. This file proves the two finiteness theorems of reduction theory
+for this algorithm, for any $`w` that is a root of a quadratic polynomial with integer
 coefficients:
 
-* the stream of `w` is eventually reduced as soon as `v₁ w ≠ v₂ w`;
-* the stream of a reduced `w` is purely periodic, so `w` is a periodic point of the step map
-  and its period `[b₀, …, b_{d-1}]` is a nonempty list of digits at least `2`.
+* the stream of $`w` is eventually reduced as soon as $`v_1 w \ne v_2 w`;
+* the stream of a reduced $`w` is purely periodic, so $`w` is a periodic point of the step map
+  and its period $`[b_0, \ldots, b_{d-1}]` is a nonempty list of digits at least $`2`.
 
-The step map is injective on reduced elements, it carries an integral quadratic relation for
-`w_j` to one for `w_{j+1}` with the same discriminant, and a reduced root of an integral
-quadratic of discriminant `Δ` has coefficients bounded by `Δ`. So the reduced elements of a fixed
-discriminant form a finite set on which the step map acts injectively. While neither of the next
-two successors of `w_j` is reduced, one step strictly increases the distance `|v₁ w_j - v₂ w_j|`,
+The step map is injective on reduced elements, it carries an integral quadratic relation for $`w_j`
+to one for $`w_{j+1}` with the same discriminant, and a reduced root of an integral quadratic of
+discriminant $`\Delta` has coefficients bounded by $`\Delta`. So the reduced elements of a fixed
+discriminant form a finite set on which the step map acts injectively. While neither of the next two
+successors of $`w_j` is reduced, one step strictly increases the distance $`|v_1 w_j - v_2 w_j|`,
 which forces the integral leading coefficients to decrease strictly in absolute value.
 
-For a real quadratic field `F`, with `v₁` and `v₂` its two real embeddings, these periods are the
-cycles of self-intersection numbers that resolve the cusps of Hilbert modular surfaces; the
+For a real quadratic field $`F`, with $`v_1` and $`v_2` its two real embeddings, these periods are
+the cycles of self-intersection numbers that resolve the cusps of Hilbert modular surfaces; the
 periodic continued fraction attached to a digit cycle is
-`TauCeti.HirzebruchJung.hjPeriodicEval`.
+{name (scope := "TauCeti.Algebra.ContinuedFractions.HirzebruchJung.Periodic")}`TauCeti.HirzebruchJung.hjPeriodicEval`.
 
 ## Main definitions
 
-* `TauCeti.HirzebruchJung.hjStep`: the step `w ↦ 1 / (⌈v₁ w⌉ - w)`.
-* `TauCeti.HirzebruchJung.hjStream`, `TauCeti.HirzebruchJung.hjDigit`: the complete quotients
-  `w_j` and the digits `b_j = ⌈v₁ w_j⌉`.
-* `TauCeti.HirzebruchJung.IsReduced`: `v₁ w > 1` and `0 < v₂ w < 1`.
-* `TauCeti.HirzebruchJung.hjPeriod`: the digits over one minimal period of the stream, `[]` when
-  the stream never returns to `w`.
+* {forward}`TauCeti.HirzebruchJung.hjStep`: the step $`w \mapsto 1 / (\lceil v_1 w\rceil - w)`.
+* {forward}`TauCeti.HirzebruchJung.hjStream`, {forward}`TauCeti.HirzebruchJung.hjDigit`: the
+  complete quotients $`w_j` and the digits $`b_j = \lceil v_1 w_j\rceil`.
+* {forward}`TauCeti.HirzebruchJung.IsReduced`: $`v_1 w > 1` and $`0 < v_2 w < 1`.
+* {forward}`TauCeti.HirzebruchJung.hjPeriod`: the digits over one minimal period of the stream,
+  {lean}`[]` when the stream never returns to $`w`.
 
 ## Main statements
 
-* `TauCeti.HirzebruchJung.sub_mul_hjStep`: `(b_j - w_j) * w_{j+1} = 1` for nonintegral `w_j`.
-* `TauCeti.HirzebruchJung.isReduced_hjStep_iff`, `TauCeti.HirzebruchJung.isReduced_hjStep`:
-  the successor of `w` is reduced exactly when `v₂ w < ⌈v₁ w⌉ - 1`; in particular
-  reducedness is preserved.
-* `TauCeti.HirzebruchJung.hjPeriod_hjStream`: advancing a periodic point along its stream rotates
-  its period.
-* `TauCeti.HirzebruchJung.IsReduced.mul`: a product of reduced elements is reduced.
-* `TauCeti.HirzebruchJung.injOn_hjStep`: the step is injective on reduced elements.
-* `TauCeti.HirzebruchJung.exists_isReduced_hjStream`: the stream of a quadratic irrational with
-  `v₁ w ≠ v₂ w` is eventually reduced.
-* `TauCeti.HirzebruchJung.IsReduced.mem_periodicPts`,
-  `TauCeti.HirzebruchJung.IsReduced.hjPeriod_ne_nil`: the stream of a reduced quadratic
+* {forward}`TauCeti.HirzebruchJung.sub_mul_hjStep`: $`(b_j - w_j) \cdot w_{j+1} = 1` for nonintegral
+  $`w_j`.
+* {forward}`TauCeti.HirzebruchJung.isReduced_hjStep_iff`,
+  {forward}`TauCeti.HirzebruchJung.isReduced_hjStep`: the successor of $`w` is reduced exactly when
+  $`v_2 w < \lceil v_1 w\rceil - 1`; in particular reducedness is preserved.
+* {forward}`TauCeti.HirzebruchJung.hjPeriod_hjStream`: advancing a periodic point along its stream
+  rotates its period.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.mul`: a product of reduced elements is reduced.
+* {forward}`TauCeti.HirzebruchJung.injOn_hjStep`: the step is injective on reduced elements.
+* {forward}`TauCeti.HirzebruchJung.exists_isReduced_hjStream`: the stream of a quadratic irrational
+  with $`v_1 w \ne v_2 w` is eventually reduced.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.mem_periodicPts`,
+  {forward}`TauCeti.HirzebruchJung.IsReduced.hjPeriod_ne_nil`: the stream of a reduced quadratic
   irrational is purely periodic, with a nonempty period.
-* `TauCeti.HirzebruchJung.IsReduced.exists_mem_hjPeriod_two_lt`: the period of a reduced element
-  is never all `2`s.
-* `TauCeti.HirzebruchJung.IsReduced.mem_periodicPts_of_finrank_le_two`: in a field of degree at
-  most two over `ℚ`, every reduced element has a purely periodic stream.
-* `TauCeti.HirzebruchJung.exists_hjStream_mem_periodicPts`: the stream of a quadratic irrational
-  with `v₁ w ≠ v₂ w` is eventually periodic.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.exists_mem_hjPeriod_two_lt`: the period of a reduced
+  element is never all $`2`s.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.mem_periodicPts_of_finrank_le_two`: in a field of
+  degree at most two over $`\mathbb{Q}`, every reduced element has a purely periodic stream.
+* {forward}`TauCeti.HirzebruchJung.exists_hjStream_mem_periodicPts`: the stream of a quadratic
+  irrational with $`v_1 w \ne v_2 w` is eventually periodic.
 
 ## References
 
-* F. Hirzebruch, *Hilbert modular surfaces*, Enseign. Math. 19 (1973), 183–281, §2.5.
-* D. Zagier, *Zetafunktionen und quadratische Körper*, Springer, 1981, §13.
+* F. Hirzebruch, _Hilbert modular surfaces_, Enseign. Math. 19 (1973), 183–281, §2.5.
+* D. Zagier, _Zetafunktionen und quadratische Körper_, Springer, 1981, §13.
 -/
 
 public section
@@ -105,27 +110,30 @@ variable {F : Type*} [Field F]
 
 /-! ### Definitions -/
 
-/-- The Hirzebruch–Jung step `w ↦ 1 / (⌈v₁ w⌉ - w)` in a field with a real embedding `v₁`. -/
+/-- The Hirzebruch–Jung step $`w \mapsto 1 / (\lceil v_1 w\rceil - w)` in a field with a real
+embedding {lean}`v₁`. -/
 noncomputable def hjStep (v₁ : F →+* ℝ) (w : F) : F :=
   ((⌈v₁ w⌉ : F) - w)⁻¹
 
-/-- The Hirzebruch–Jung stream of complete quotients `w₀ = w`, `w_{j+1} = 1 / (⌈v₁ w_j⌉ - w_j)`,
-the orbit of `w` under `TauCeti.HirzebruchJung.hjStep`. -/
+/-- The Hirzebruch–Jung stream of complete quotients $`w_0 = w`,
+$`w_{j+1} = 1 / (\lceil v_1 w_j\rceil - w_j)`, the orbit of {lean}`w` under
+{name}`TauCeti.HirzebruchJung.hjStep`. -/
 noncomputable def hjStream (v₁ : F →+* ℝ) (w : F) (j : ℕ) : F :=
   (hjStep v₁)^[j] w
 
-/-- The digit `b_j = ⌈v₁ w_j⌉` of the Hirzebruch–Jung expansion, so that
-`w_j = b_j - 1 / w_{j+1}` for irrational `w_j`. -/
+/-- The digit $`b_j = \lceil v_1 w_j\rceil` of the Hirzebruch–Jung expansion, so that
+$`w_j = b_j - 1 / w_{j+1}` for irrational $`w_j`. -/
 noncomputable def hjDigit (v₁ : F →+* ℝ) (w : F) (j : ℕ) : ℤ :=
   ⌈v₁ (hjStream v₁ w j)⌉
 
-/-- `w` is **reduced** for the ordered pair of real embeddings `(v₁, v₂)`: `v₁ w > 1` and
-`0 < v₂ w < 1`. -/
+/-- {lean}`w` is *reduced* for the ordered pair of real embeddings $`(v_1, v_2)`: {lean}`v₁ w > 1`
+and $`0 < v_2 w < 1`. -/
 def IsReduced (v₁ v₂ : F →+* ℝ) (w : F) : Prop :=
   1 < v₁ w ∧ 0 < v₂ w ∧ v₂ w < 1
 
-/-- The period `[b₀, …, b_{d-1}]` of the Hirzebruch–Jung expansion of `w`: the digits over one
-minimal period `d` of the stream, and `[]` when the stream never returns to `w`. -/
+/-- The period $`[b_0, \ldots, b_{d-1}]` of the Hirzebruch–Jung expansion of {lean}`w`: the digits
+over one minimal period $`d` of the stream, and {lean}`[]` when the stream never returns to
+{lean}`w`. -/
 noncomputable def hjPeriod (v₁ : F →+* ℝ) (w : F) : List ℤ :=
   (List.range (minimalPeriod (hjStep v₁) w)).map (hjDigit v₁ w)
 
@@ -170,7 +178,7 @@ theorem mem_hjPeriod {b : ℤ} :
 theorem hjPeriod_eq_nil_iff : hjPeriod v₁ w = [] ↔ w ∉ periodicPts (hjStep v₁) := by
   rw [← List.length_eq_zero_iff, length_hjPeriod, minimalPeriod_eq_zero_iff_notMem_periodicPts]
 
-/-- The stream is periodic with period the length of `hjPeriod`. This holds trivially when the
+/-- The stream is periodic with period the length of {name}`hjPeriod`. This holds trivially when the
 stream is not periodic, since the period is then empty. -/
 theorem hjStream_add_length_hjPeriod (v₁ : F →+* ℝ) (w : F) (j : ℕ) :
     hjStream v₁ w (j + (hjPeriod v₁ w).length) = hjStream v₁ w j := by
@@ -199,7 +207,7 @@ theorem map_hjStep (v v₁ : F →+* ℝ) (w : F) :
     v (hjStep v₁ w) = ((⌈v₁ w⌉ : ℝ) - v w)⁻¹ := by
   simp [hjStep_def]
 
-/-- If the successor of `w` is rational then so is `w = ⌈v₁ w⌉ - (hjStep v₁ w)⁻¹`; hence
+/-- If the successor of {lean}`w` is rational then so is {lean}`w = ⌈v₁ w⌉ - (hjStep v₁ w)⁻¹`; hence
 irrationality propagates along the stream. -/
 theorem hjStep_notMem_range_ratCast (hw : w ∉ range ((↑) : ℚ → F)) :
     hjStep v₁ w ∉ range ((↑) : ℚ → F) := by
@@ -217,7 +225,8 @@ theorem hjStream_notMem_range_ratCast (hw : w ∉ range ((↑) : ℚ → F)) (j 
   | zero => exact hw
   | succ j ih => rw [hjStream_succ]; exact hjStep_notMem_range_ratCast ih
 
-/-- Each nonterminal step of the stream, at a nonintegral element, inverts `⌈v₁ w⌉ - w`. -/
+/-- Each nonterminal step of the stream, at a nonintegral element, inverts
+$`\lceil v_1 w\rceil - w`. -/
 theorem sub_mul_hjStep (hw : w ∉ range ((↑) : ℤ → F)) :
     ((⌈v₁ w⌉ : F) - w) * hjStep v₁ w = 1 := by
   refine mul_inv_cancel₀ (sub_ne_zero.2 fun h => hw ⟨⌈v₁ w⌉, ?_⟩)
@@ -234,7 +243,7 @@ theorem one_lt_map_hjStep (hw : w ∉ range ((↑) : ℤ → F)) : 1 < v₁ (hjS
   rw [map_hjStep, one_lt_inv₀ (sub_pos.2 (map_lt_ceil v₁ hw))]
   linarith [Int.ceil_lt_add_one (v₁ w)]
 
-/-- After the first step, every digit of an irrational element is at least `2`. -/
+/-- After the first step, every digit of an irrational element is at least $`2`. -/
 theorem two_le_hjDigit_succ (hw : w ∉ range ((↑) : ℚ → F)) (j : ℕ) :
     2 ≤ hjDigit v₁ w (j + 1) := by
   rw [hjDigit_def, hjStream_succ]
@@ -267,7 +276,7 @@ theorem IsReduced.mul {x y : F} (hx : IsReduced v₁ v₂ x) (hy : IsReduced v�
   simp only [isReduced_iff, map_mul]
   exact ⟨by nlinarith, by positivity, by nlinarith⟩
 
-/-- The successor of `w` is reduced exactly when `v₂ w < ⌈v₁ w⌉ - 1`. -/
+/-- The successor of {lean}`w` is reduced exactly when {lean}`v₂ w < ⌈v₁ w⌉ - 1`. -/
 theorem isReduced_hjStep_iff : IsReduced v₁ v₂ (hjStep v₁ w) ↔ v₂ w < ⌈v₁ w⌉ - 1 := by
   by_cases hw : w ∈ range ((↑) : ℚ → F)
   · -- Both sides fail for rational `w`: its successor is rational, and `⌈q⌉ - 1 < q`.
@@ -302,23 +311,23 @@ theorem isReduced_hjStream (h : IsReduced v₁ v₂ w) (j : ℕ) :
 theorem IsReduced.two_le_hjDigit (h : IsReduced v₁ v₂ w) (j : ℕ) : 2 ≤ hjDigit v₁ w j :=
   (isReduced_hjStream h j).two_le_ceil
 
-/-- Every digit of the period of a reduced element is at least `2`. -/
+/-- Every digit of the period of a reduced element is at least $`2`. -/
 theorem IsReduced.two_le_of_mem_hjPeriod (h : IsReduced v₁ v₂ w) {b : ℤ}
     (hb : b ∈ hjPeriod v₁ w) : 2 ≤ b := by
   obtain ⟨j, -, rfl⟩ := mem_hjPeriod.1 hb
   exact h.two_le_hjDigit j
 
-/-- At a reduced element with digit `2`, the step strictly increases the second embedding:
-`v₂ w < 1 / (2 - v₂ w)` for `0 < v₂ w < 1`. -/
+/-- At a reduced element with digit $`2`, the step strictly increases the second embedding:
+{lean}`v₂ w < 1 / (2 - v₂ w)` for $`0 < v_2 w < 1`. -/
 private theorem IsReduced.map_lt_map_hjStep (h : IsReduced v₁ v₂ w) (h2 : ⌈v₁ w⌉ = 2) :
     v₂ w < v₂ (hjStep v₁ w) := by
   obtain ⟨-, h0, h1⟩ := h
   rw [map_hjStep, h2, Int.cast_ofNat, ← one_div, lt_div_iff₀ (by linarith)]
   nlinarith
 
-/-- **The period of a reduced element is not all `2`s**: some digit is at least `3`. Along a
-run of digits `2` the second embedding strictly increases, so the stream could not return to
-`w`. Hence the cycle of self-intersection numbers `-bᵢ` is never the degenerate all-`(-2)`
+/-- *The period of a reduced element is not all $`2`s*: some digit is at least $`3`. Along a
+run of digits $`2` the second embedding strictly increases, so the stream could not return to
+{lean}`w`. Hence the cycle of self-intersection numbers $`-b_i` is never the degenerate all-$`(-2)`
 cycle. -/
 theorem IsReduced.exists_mem_hjPeriod_two_lt (h : IsReduced v₁ v₂ w)
     (hp : hjPeriod v₁ w ≠ []) : ∃ b ∈ hjPeriod v₁ w, 2 < b := by
@@ -344,8 +353,8 @@ theorem IsReduced.exists_mem_hjPeriod_two_lt (h : IsReduced v₁ v₂ w)
   rw [Nat.sub_add_cancel hd0, hret] at this
   exact lt_irrefl _ this
 
-/-- The Hirzebruch–Jung step is injective on reduced elements: the digit of a reduced
-predecessor is determined by its successor, because the predecessor lies in `(0, 1)` at `v₂`. -/
+/-- The Hirzebruch–Jung step is injective on reduced elements: the digit of a reduced predecessor is
+determined by its successor, because the predecessor lies in $`(0, 1)` at {lean}`v₂`. -/
 theorem injOn_hjStep : InjOn (hjStep v₁) {w | IsReduced v₁ v₂ w} := by
   intro u hu u' hu' huu
   have e := sub_mul_hjStep (v₁ := v₁)
@@ -370,12 +379,12 @@ theorem injOn_hjStep : InjOn (hjStep v₁) {w | IsReduced v₁ v₂ w} := by
 
 /-! ### Integral quadratic relations along the stream -/
 
-/-- `w` is a root of an integral quadratic polynomial with nonzero leading coefficient and
-discriminant `Δ`. -/
+/-- {lean}`w` is a root of an integral quadratic polynomial with nonzero leading coefficient and
+discriminant {lean}`Δ`. -/
 private def HasDisc (w : F) (Δ : ℤ) : Prop :=
   ∃ A B C : ℤ, A ≠ 0 ∧ (A : F) * w ^ 2 + B * w + C = 0 ∧ discrim A B C = Δ
 
-/-- The step carries a quadratic relation for an irrational `w` to one for its successor, with
+/-- The step carries a quadratic relation for an irrational {lean}`w` to one for its successor, with
 the same discriminant. -/
 private theorem HasDisc.step {Δ : ℤ} (h : HasDisc w Δ) (hw : w ∉ range ((↑) : ℚ → F)) :
     HasDisc (hjStep v₁ w) Δ := by
@@ -409,7 +418,7 @@ private theorem map_quadratic (v : F →+* ℝ) {A B C : ℤ} (h : (A : F) * w ^
     (A : ℝ) * v w ^ 2 + B * v w + C = 0 := by
   simpa using congrArg v h
 
-/-- For distinct images under the two embeddings, `(A (v₁ w - v₂ w))²` is the discriminant. -/
+/-- For distinct images under the two embeddings, $`(A (v_1 w - v_2 w))^2` is the discriminant. -/
 private theorem HasDisc.exists_sq {Δ : ℤ} (h : HasDisc w Δ) (hne : v₁ w ≠ v₂ w) :
     ∃ A : ℤ, A ≠ 0 ∧ ((A : ℝ) * (v₁ w - v₂ w)) ^ 2 = Δ := by
   obtain ⟨A, B, C, hA, hw, rfl⟩ := h
@@ -420,7 +429,7 @@ private theorem HasDisc.exists_sq {Δ : ℤ} (h : HasDisc w Δ) (hne : v₁ w �
   linear_combination (A * (v₁ w + v₂ w) - B) * h₁ - 4 * A * h₂
 
 /-- A reduced element is determined by any integral quadratic relation it satisfies: it is the
-root greater than `1` at `v₁`. -/
+root greater than $`1` at {lean}`v₁`. -/
 private theorem subsingleton_isReduced_root (A B C : ℤ) :
     {u : F | IsReduced v₁ v₂ u ∧ A ≠ 0 ∧ (A : F) * u ^ 2 + B * u + C = 0}.Subsingleton := by
   rintro u ⟨hu, hA, hu₀⟩ u' ⟨hu', -, hu₀'⟩
@@ -477,8 +486,8 @@ theorem IsReduced.hjPeriod_ne_nil {A B C : ℤ} (h : IsReduced v₁ v₂ w) (hA 
     (hw : (A : F) * w ^ 2 + B * w + C = 0) : hjPeriod v₁ w ≠ [] :=
   hjPeriod_eq_nil_iff.not_left.2 (h.mem_periodicPts hA hw)
 
-/-- In a field of degree at most two over `ℚ`, the Hirzebruch–Jung stream of a reduced element is
-purely periodic. -/
+/-- In a field of degree at most two over $`\mathbb{Q}`, the Hirzebruch–Jung stream of a reduced
+element is purely periodic. -/
 theorem IsReduced.mem_periodicPts_of_finrank_le_two [CharZero F] [FiniteDimensional ℚ F]
     (hF : Module.finrank ℚ F ≤ 2) (h : IsReduced v₁ v₂ w) : w ∈ periodicPts (hjStep v₁) := by
   obtain ⟨A, B, C, hA, hw⟩ := exists_int_quadratic_eq_zero hF w
@@ -491,8 +500,8 @@ private theorem map_hjStep_ne (h : v₁ w ≠ v₂ w) :
   rw [map_hjStep, map_hjStep, Ne, inv_inj, sub_right_inj]
   exact h
 
-/-- If neither of the next two successors of a nonintegral `w` is reduced, then `v₂ w` lies in
-the same unit interval `(⌈v₁ w⌉ - 1, ⌈v₁ w⌉)` as `v₁ w`. -/
+/-- If neither of the next two successors of a nonintegral {lean}`w` is reduced, then {lean}`v₂ w`
+lies in the same unit interval $`(\lceil v_1 w\rceil - 1, \lceil v_1 w\rceil)` as {lean}`v₁ w`. -/
 private theorem ceil_sub_one_lt_map_and_map_lt_ceil (hw : w ∉ range ((↑) : ℤ → F))
     (h₁ : ¬IsReduced v₁ v₂ (hjStep v₁ w)) (h₂ : ¬IsReduced v₁ v₂ (hjStep v₁ (hjStep v₁ w))) :
     (⌈v₁ w⌉ : ℝ) - 1 < v₂ w ∧ v₂ w < ⌈v₁ w⌉ := by
@@ -508,8 +517,8 @@ private theorem ceil_sub_one_lt_map_and_map_lt_ceil (hw : w ∉ range ((↑) : �
   rw [isReduced_hjStep_iff]
   linarith
 
-/-- When `v₁ w` and `v₂ w` lie in the same open unit interval below `⌈v₁ w⌉`, one step strictly
-increases their distance. -/
+/-- When {lean}`v₁ w` and {lean}`v₂ w` lie in the same open unit interval below
+$`\lceil v_1 w\rceil`, one step strictly increases their distance. -/
 private theorem abs_sub_lt_abs_map_hjStep_sub (hw : w ∉ range ((↑) : ℤ → F))
     (hne : v₁ w ≠ v₂ w) (hy : (⌈v₁ w⌉ : ℝ) - 1 < v₂ w ∧ v₂ w < ⌈v₁ w⌉) :
     |v₁ w - v₂ w| < |v₁ (hjStep v₁ w) - v₂ (hjStep v₁ w)| := by
@@ -528,8 +537,8 @@ private theorem abs_sub_lt_abs_map_hjStep_sub (hw : w ∉ range ((↑) : ℤ →
   have : 0 < |v₁ w - v₂ w| := abs_pos.2 (sub_ne_zero.2 hne)
   nlinarith
 
-/-- The Hirzebruch–Jung stream of a quadratic irrational `w` with `v₁ w ≠ v₂ w` is eventually
-reduced. -/
+/-- The Hirzebruch–Jung stream of a quadratic irrational {lean}`w` with {lean}`v₁ w ≠ v₂ w` is
+eventually reduced. -/
 theorem exists_isReduced_hjStream {A B C : ℤ} (hv : v₁ w ≠ v₂ w) (hA : A ≠ 0)
     (hw : (A : F) * w ^ 2 + B * w + C = 0) : ∃ j, IsReduced v₁ v₂ (hjStream v₁ w j) := by
   have hirr : ∀ j, hjStream v₁ w j ∉ range ((↑) : ℤ → F) := fun j =>
@@ -564,8 +573,8 @@ theorem exists_isReduced_hjStream {A B C : ℤ} (hv : v₁ w ≠ v₂ w) (hA : A
     exact Int.natAbs_lt_iff_sq_lt.2 (by exact_mod_cast hsq')
   exact not_strictAnti_of_wellFoundedLT (fun j => (a j).natAbs) (strictAnti_nat_of_succ_lt hdec)
 
-/-- The Hirzebruch–Jung stream of a quadratic irrational `w` with `v₁ w ≠ v₂ w` is eventually
-periodic. -/
+/-- The Hirzebruch–Jung stream of a quadratic irrational {lean}`w` with {lean}`v₁ w ≠ v₂ w` is
+eventually periodic. -/
 theorem exists_hjStream_mem_periodicPts {A B C : ℤ} (hv : v₁ w ≠ v₂ w) (hA : A ≠ 0)
     (hw : (A : F) * w ^ 2 + B * w + C = 0) :
     ∃ j, hjStream v₁ w j ∈ periodicPts (hjStep v₁) := by

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Contraction
 public import TauCeti.Algebra.WithConv
 import TauCeti.Algebra.Coalgebra.Convolution
 
+set_option doc.verso true
+
 /-!
 # Characters of a convolution algebra after extending coefficients
 
@@ -20,7 +22,7 @@ evaluation at a group-like element over the base.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c and Aside 11.17,
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c and Aside 11.17,
   https://www.jmilne.org/math/Books/iAG2017.pdf.
 -/
 

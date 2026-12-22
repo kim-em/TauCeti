@@ -9,51 +9,57 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Unitary.Basic
 public import TauCeti.Algebra.Coalgebra.Star
 public import TauCeti.Algebra.HopfAlgebra.Integral.Positive
 public import TauCeti.Analysis.Matrix.GramFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic unitarization of finite comodules
 
-Let `A` be a complex Hopf star algebra, that is a complex Hopf algebra with a compatible star
-structure whose comultiplication is a star map, and let `h : A → ℂ` be a right invariant
-integral, `(h ⊗ id) Δ(a) = h(a) 1`. For a comodule `M` with a finite basis `(eⱼ)` and coefficient
-matrix `u`, so that `δ(eⱼ) = ∑ i, eᵢ ⊗ u i j`, the *Haar Gram matrix*
+Let $`A` be a complex Hopf star algebra, that is a complex Hopf algebra with a compatible star
+structure whose comultiplication is a star map, and let $`h : A \to \mathbb{C}` be a right invariant
+integral, $`(h \otimes id) \Delta(a) = h(a) 1`. For a comodule $`M` with a finite basis $`(e_j)` and
+coefficient matrix $`u`, so that $`\delta(e_j) = \sum_i e_i \otimes u(i, j)`, the _Haar Gram matrix_
 
-`G j l = h (∑ i, star (u i j) * u i l)`
+$`G(j, l) = h\left(\sum_i \operatorname{star}(u(i, j)) \cdot u(i, l)\right)`
 
-is the Gram matrix in the basis `(eⱼ)` of the averaged form `⟪v, w⟫_h = h ⟪δ v, δ w⟫_A`, where
-`⟪x ⊗ a, y ⊗ b⟫_A = ⟪x, y⟫ (star a * b)` is computed from the inner product making `(eⱼ)`
-orthonormal. Right invariance of `h` says that this form is invariant:
+is the Gram matrix in the basis $`(e_j)` of the averaged form
+$`\langle v, w \rangle_h = h(\langle \delta(v), \delta(w) \rangle_A)`, where
+$`\langle x \otimes a, y \otimes b \rangle_A = \langle x, y \rangle (\operatorname{star}(a) \cdot b)`
+is computed from the inner product making $`(e_j)` orthonormal. Right invariance of $`h` says that
+this form is invariant:
 
-`uᴴ G u = G`,
+$`u^{\mathsf{H}} G u = G`,
 
-with `G` viewed as a scalar matrix over `A`. If `h` is moreover nonzero and positive,
-`0 ≤ h (star a * a)`, then it is strictly positive, so `G` is positive definite: the counit
-recovers a vector from its coaction. Writing `G = Pᴴ P`, the basis whose change-of-basis matrix
-from `(eⱼ)` is `P⁻¹` has unitary coefficient matrix `P u P⁻¹`. Thus every comodule with a finite
-basis is unitarizable, in the sense of `TauCeti.Comodule.IsUnitary`: it is unitary for the inner
-product making this new basis orthonormal.
+with $`G` viewed as a scalar matrix over $`A`. If $`h` is moreover nonzero and positive,
+$`0 \le h(\operatorname{star}(a) \cdot a)`, then it is strictly positive, so $`G` is positive
+definite: the counit recovers a vector from its coaction. Writing $`G = P^{\mathsf{H}} P`, the basis
+whose change-of-basis matrix from $`(e_j)` is $`P^{-1}` has unitary coefficient matrix
+$`P u P^{-1}`. Thus every comodule with a finite basis is unitarizable, in the sense of
+{name}`TauCeti.Comodule.IsUnitary`: it is unitary for the inner product making this new basis
+orthonormal.
 
-No norm or completion of `A` is involved: positivity is the algebraic condition on squares, and
+No norm or completion of $`A` is involved: positivity is the algebraic condition on squares, and
 this is the algebraic unitarization used before any C⋆-completion of a compact quantum group.
 
 ## Main declarations
 
-* `TauCeti.Comodule.haarGramMatrix`: the Haar Gram matrix of a finite basis.
-* `TauCeti.Comodule.conjTranspose_coefficientMatrix_mul_haarGramMatrix_mul`: Haar invariance
-  `uᴴ G u = G` of the averaged form.
-* `TauCeti.Comodule.posDef_haarGramMatrix`: for a strictly positive functional, such as a nonzero
-  positive right invariant integral, the Haar Gram matrix is positive definite.
-* `TauCeti.Comodule.haarGramMatrix_eq_smul_one`: on a basis with unitary coefficient matrix the
-  averaged form is `h 1` times the original one.
-* `TauCeti.Comodule.coefficientMatrix_mem_unitary_of_haarGramMatrix_eq`: a factorization
-  `G = Pᴴ P` gives a basis with unitary coefficient matrix.
-* `TauCeti.Comodule.exists_basis_coefficientMatrix_mem_unitary`: every comodule with a finite
-  basis has a basis, indexed by the same type, with unitary coefficient matrix.
+* {forward}`TauCeti.Comodule.haarGramMatrix`: the Haar Gram matrix of a finite basis.
+* {forward}`TauCeti.Comodule.conjTranspose_coefficientMatrix_mul_haarGramMatrix_mul`: Haar
+  invariance $`u^{\mathsf{H}} G u = G` of the averaged form.
+* {forward}`TauCeti.Comodule.posDef_haarGramMatrix`: for a strictly positive functional, such as a
+  nonzero positive right invariant integral, the Haar Gram matrix is positive definite.
+* {forward}`TauCeti.Comodule.haarGramMatrix_eq_smul_one`: on a basis with unitary coefficient matrix
+  the averaged form is $`h(1)` times the original one.
+* {forward}`TauCeti.Comodule.coefficientMatrix_mem_unitary_of_haarGramMatrix_eq`: a factorization
+  $`G = P^{\mathsf{H}} P` gives a basis with unitary coefficient matrix.
+* {forward}`TauCeti.Comodule.exists_basis_coefficientMatrix_mem_unitary`: every comodule with a
+  finite basis has a basis, indexed by the same type, with unitary coefficient matrix.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Section 3.2.
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Section 3.2.
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
   Section 11.1.
 -/
 
@@ -70,13 +76,15 @@ section Coalgebra
 
 variable [Algebra ℂ A] [Coalgebra ℂ A] [Comodule ℂ A M]
 
-/-- The Haar Gram matrix `h (uᴴ u)` of a finite basis with coefficient matrix `u`: the Gram matrix
-of the averaged form `⟪v, w⟫_h = h ⟪δ v, δ w⟫_A` built from the inner product making the basis
-orthonormal. -/
+/-- The Haar Gram matrix $`h(u^{\mathsf{H}} u)` of a finite basis with coefficient matrix $`u`: the
+Gram matrix of the averaged form
+$`\langle v, w \rangle_h = h(\langle \delta(v), \delta(w) \rangle_A)` built from the inner product
+making the basis orthonormal. -/
 noncomputable def haarGramMatrix (h : A →ₗ[ℂ] ℂ) (b : Basis ι ℂ M) : Matrix ι ι ℂ :=
   ((coefficientMatrix (C := A) b)ᴴ * coefficientMatrix (C := A) b).map h
 
-/-- The entries of the Haar Gram matrix: `G j l = h (∑ i, star (u i j) * u i l)`. -/
+/-- The entries of the Haar Gram matrix:
+$`G(j, l) = h\left(\sum_i \operatorname{star}(u(i, j)) \cdot u(i, l)\right)`. -/
 @[simp]
 theorem haarGramMatrix_apply (h : A →ₗ[ℂ] ℂ) (b : Basis ι ℂ M) (j l : ι) :
     haarGramMatrix h b j l =
@@ -85,8 +93,8 @@ theorem haarGramMatrix_apply (h : A →ₗ[ℂ] ℂ) (b : Basis ι ℂ M) (j l :
 
 variable {h : A →ₗ[ℂ] ℂ}
 
-/-- On a basis with unitary coefficient matrix the averaged form is `h 1` times the inner product
-making the basis orthonormal. -/
+/-- On a basis with unitary coefficient matrix the averaged form is {lean}`h 1` times the inner
+product making the basis orthonormal. -/
 theorem haarGramMatrix_eq_smul_one [DecidableEq ι] (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
     haarGramMatrix h b = h 1 • (1 : Matrix ι ι ℂ) := by
@@ -104,10 +112,10 @@ theorem isHermitian_haarGramMatrix (hpos : ∀ a, 0 ≤ h (star a * a)) (b : Bas
     ((StarPositiveFunctional.mk h hpos).map_star a).symm
   simp [hstar, star_sum]
 
-/-- For a strictly positive functional `h`, the Haar Gram matrix of a finite basis is positive
+/-- For a strictly positive functional {lean}`h`, the Haar Gram matrix of a finite basis is positive
 definite: the averaged form is an inner product. By
-`LinearMap.IsRightInvariantIntegral.map_star_mul_self_pos` this applies to every nonzero positive
-right invariant integral. -/
+{name}`LinearMap.IsRightInvariantIntegral.map_star_mul_self_pos` this applies to every nonzero
+positive right invariant integral. -/
 theorem posDef_haarGramMatrix (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a)) (b : Basis ι ℂ M) :
     (haarGramMatrix h b).PosDef := by
   classical
@@ -143,8 +151,8 @@ section Bialgebra
 variable [Bialgebra ℂ A] [StarModule ℂ A] [StarCoalgebra ℂ A] [Comodule ℂ A M]
   {h : A →ₗ[ℂ] ℂ}
 
-/-- **Haar invariance** of the averaged form: for a right invariant integral `h`, the coefficient
-matrix `u` preserves the Haar Gram matrix, `uᴴ G u = G`. -/
+/-- *Haar invariance* of the averaged form: for a right invariant integral {lean}`h`, the
+coefficient matrix $`u` preserves the Haar Gram matrix, $`u^{\mathsf{H}} G u = G`. -/
 theorem conjTranspose_coefficientMatrix_mul_haarGramMatrix_mul (hh : h.IsRightInvariantIntegral)
     (b : Basis ι ℂ M) :
     (coefficientMatrix (C := A) b)ᴴ * (haarGramMatrix h b).map (algebraMap ℂ A) *
@@ -173,9 +181,9 @@ section HopfAlgebra
 variable [HopfAlgebra ℂ A] [StarModule ℂ A] [StarCoalgebra ℂ A] [Comodule ℂ A M]
   [DecidableEq ι] {h : A →ₗ[ℂ] ℂ}
 
-/-- **Algebraic unitarization.** If the Haar Gram matrix of `b` factors as `Pᴴ P` and the basis
-`c` has change-of-basis matrix from `b` inverse to `P`, then the coefficient matrix of `c` is
-unitary. -/
+/-- *Algebraic unitarization.* If the Haar Gram matrix of {lean}`b` factors as {lean}`Pᴴ * P` and
+the basis {lean}`c` has change-of-basis matrix from {lean}`b` inverse to {lean}`P`, then the
+coefficient matrix of {lean}`c` is unitary. -/
 theorem coefficientMatrix_mem_unitary_of_haarGramMatrix_eq (hh : h.IsRightInvariantIntegral)
     {b c : Basis ι ℂ M} {P : Matrix ι ι ℂ}
     (hP : haarGramMatrix h b = Pᴴ * P) (hc : P * b.toMatrix c = 1) :
@@ -209,7 +217,7 @@ theorem coefficientMatrix_mem_unitary_of_haarGramMatrix_eq (hh : h.IsRightInvari
   rw [Unitary.mem_iff, star_eq_conjTranspose, hS]
   exact ⟨map_antipode_mul_coefficientMatrix c, coefficientMatrix_mul_map_antipode c⟩
 
-/-- **Algebraic unitarization.** Over a complex Hopf star algebra with a nonzero positive right
+/-- *Algebraic unitarization.* Over a complex Hopf star algebra with a nonzero positive right
 invariant integral, every comodule with a finite basis has a basis, indexed by the same type,
 whose coefficient matrix is unitary. -/
 theorem exists_basis_coefficientMatrix_mem_unitary (hh : h.IsRightInvariantIntegral) (h0 : h ≠ 0)

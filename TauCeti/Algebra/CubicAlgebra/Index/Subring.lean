@@ -14,46 +14,52 @@ import TauCeti.Algebra.Algebra.Subalgebra.ZMod
 import TauCeti.Algebra.CubicAlgebra.Index.Form
 import TauCeti.Algebra.Polynomial.Cubic.Basic
 import TauCeti.RingTheory.CubicRing.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subrings of prime index in the cubic ring of a binary cubic form
 
-Let `f` be an integral binary cubic form, `R(f)` its cubic ring `Cubic.CubicAlgebra f`, and `p` a
-prime. A subring `S` of index `p` in `R(f)` contains `p R(f)`, so it is the preimage of a subring
-of `R(f) / p R(f)` of index `p`, which is the cubic algebra of `f` reduced modulo `p`. Over the
-field `𝔽_p` such a subring is a two-dimensional subalgebra, and these correspond to the projective
-zeros of the index form of the normal basis `⟨1, -ω, -θ⟩`, which is `f` itself
-(`Module.Basis.finrankTwoSubalgebraEquiv`, `Cubic.CubicAlgebra.indexForm_negBasis`). Hence the
-subrings of index `p` of `R(f)` correspond to the zeros of `f` modulo `p` on `ℙ¹(𝔽_p)`, and the
-number of subrings of index `p` is the number `ω_p(f)` of these zeros. When `f ≡ 0 (mod p)` every
-point is a zero, and `R(f)` has `p + 1` subrings of index `p`
-(`Cubic.CubicAlgebra.card_subring_index_of_map_eq_zero`).
+Let $`f` be an integral binary cubic form, $`R(f)` its cubic ring
+{forward_lean}`Cubic.CubicAlgebra f`, and $`p` a prime. A subring $`S` of index $`p` in $`R(f)`
+contains $`p R(f)`, so it is the preimage of a subring of $`R(f) / p R(f)` of index $`p`, which is
+the cubic algebra of $`f` reduced modulo $`p`. Over the field $`\mathbb{F}_p` such a subring is a
+two-dimensional subalgebra, and these correspond to the projective zeros of the index form of the
+normal basis $`\langle1, -\omega, -\theta\rangle`, which is $`f` itself
+({name}`Module.Basis.finrankTwoSubalgebraEquiv`, {name}`Cubic.CubicAlgebra.indexForm_negBasis`).
+Hence the subrings of index $`p` of $`R(f)` correspond to the zeros of $`f` modulo $`p` on
+$`\mathbb{P}^1(\mathbb{F}_p)`, and the number of subrings of index $`p` is the number $`\omega_p(f)`
+of these zeros. When $`f \equiv 0 (\operatorname{mod}(p))` every point is a zero, and $`R(f)` has
+$`p + 1` subrings of index $`p` ({forward}`Cubic.CubicAlgebra.card_subring_index_of_map_eq_zero`).
 
-The subring attached to a zero `(x : y)`, for any integers `x, y` reducing to it, is the preimage
-of `𝔽_p + 𝔽_p (x ω + y θ)` under reduction modulo `p`
-(`Cubic.CubicAlgebra.mem_subringIndexEquiv_symm_iff`). Since reduction maps `ℤ` onto `𝔽_p` with
-kernel `p R(f)`, this preimage is `ℤ + ℤ (x ω + y θ) + p R(f)`.
+The subring attached to a zero $`(x : y)`, for any integers $`x, y` reducing to it, is the preimage
+of $`\mathbb{F}_p + \mathbb{F}_p (x \omega + y \theta)` under reduction modulo $`p`
+({forward}`Cubic.CubicAlgebra.mem_subringIndexEquiv_symm_iff`). Since reduction maps $`\mathbb{Z}`
+onto $`\mathbb{F}_p` with kernel $`p R(f)`, this preimage is
+$`\mathbb{Z} + \mathbb{Z} (x \omega + y \theta) + p R(f)`.
 
 ## Main definitions
 
-* `Cubic.CubicAlgebra.subringIndexEquiv`: the bijection between the subrings of index `p` of
-  `R(f)` and the projective zeros of `f` modulo `p`.
+* {forward}`Cubic.CubicAlgebra.subringIndexEquiv`: the bijection between the subrings of index $`p`
+  of $`R(f)` and the projective zeros of $`f` modulo $`p`.
 
 ## Main results
 
-* `Cubic.CubicAlgebra.coe_subringIndexEquiv_eq_mk_iff`: the zero attached to `S` is the reduction
-  of `(x : y)` exactly when `x ω + y θ ∈ S`.
-* `Cubic.CubicAlgebra.mem_subringIndexEquiv_symm_iff`: the subring attached to the zero `(x : y)`
-  is the preimage of `𝔽_p + 𝔽_p (x ω + y θ)` under reduction modulo `p`.
-* `Cubic.CubicAlgebra.card_subring_index_eq_card_projectiveZeros`: the number of subrings of index
-  `p` of `R(f)` is the number of projective zeros of `f` modulo `p`.
-* `Cubic.CubicAlgebra.card_subring_index_of_map_eq_zero`: when `f ≡ 0 (mod p)`, `R(f)` has
-  `p + 1` subrings of index `p`.
+* {forward}`Cubic.CubicAlgebra.coe_subringIndexEquiv_eq_mk_iff`: the zero attached to $`S` is the
+  reduction of $`(x : y)` exactly when $`x \omega + y \theta \in S`.
+* {forward}`Cubic.CubicAlgebra.mem_subringIndexEquiv_symm_iff`: the subring attached to the zero
+  $`(x : y)` is the preimage of $`\mathbb{F}_p + \mathbb{F}_p (x \omega + y \theta)` under reduction
+  modulo $`p`.
+* {forward}`Cubic.CubicAlgebra.card_subring_index_eq_card_projectiveZeros`: the number of subrings
+  of index $`p` of $`R(f)` is the number of projective zeros of $`f` modulo $`p`.
+* {forward}`Cubic.CubicAlgebra.card_subring_index_of_map_eq_zero`: when
+  $`f \equiv 0 (\operatorname{mod}(p))`, $`R(f)` has $`p + 1` subrings of index $`p`.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §3, Proposition 15 and its proof.
+  terms*, Invent. Math. *193* (2013), 439–499, §3, Proposition 15 and its proof.
 -/
 
 public section
@@ -65,8 +71,8 @@ namespace Cubic.CubicAlgebra
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- In the cubic algebra of a form over `𝔽_p`, which has `p ^ 3` elements, a subalgebra has index
-`p` exactly when it is two-dimensional. -/
+/-- In the cubic algebra of a form over $`\mathbb{F}_p`, which has $`p^3` elements, a subalgebra has
+index {lean}`p` exactly when it is two-dimensional. -/
 private theorem index_eq_iff_finrank_eq_two {Q : Cubic (ZMod p)}
     (T : Subalgebra (ZMod p) Q.CubicAlgebra) :
     T.toSubring.toAddSubgroup.index = p ↔ finrank (ZMod p) T = 2 := by
@@ -89,7 +95,8 @@ private theorem index_eq_iff_finrank_eq_two {Q : Cubic (ZMod p)}
 
 variable {P : Cubic ℤ}
 
-/-- A subring of index `p` contains the kernel of reduction modulo `p`, which is `p R(f)`. -/
+/-- A subring of index {lean}`p` contains the kernel of reduction modulo {lean}`p`, which is
+$`p R(f)`. -/
 private theorem mem_of_mapRingHom_eq_zero {S : Subring P.CubicAlgebra}
     (hS : S.toAddSubgroup.index = p) {x : P.CubicAlgebra}
     (hx : mapRingHom (Int.castRingHom (ZMod p)) P x = 0) : x ∈ S := by
@@ -120,8 +127,8 @@ private theorem index_comap_mapRingHom
     (f := (mapRingHom (Int.castRingHom (ZMod p)) P).toAddMonoidHom)
     (mapRingHom_surjective _ ZMod.intCast_surjective)
 
-/-- Reduction modulo `p` matches the subrings of index `p` of `R(f)` with the two-dimensional
-subalgebras of the cubic algebra of `f` modulo `p`. -/
+/-- Reduction modulo {lean}`p` matches the subrings of index {lean}`p` of $`R(f)` with the
+two-dimensional subalgebras of the cubic algebra of $`f` modulo {lean}`p`. -/
 private noncomputable def subringIndexEquivSubalgebra (P : Cubic ℤ) (p : ℕ) [Fact p.Prime] :
     {S : Subring P.CubicAlgebra // S.toAddSubgroup.index = p} ≃
       {T : Subalgebra (ZMod p) (P.map (Int.castRingHom (ZMod p))).CubicAlgebra //
@@ -161,20 +168,21 @@ private theorem mapRingHom_mem_subringIndexEquivSubalgebra_iff
   rw [coe_subringIndexEquivSubalgebra, Subring.mem_toZModSubalgebra,
     ← Subring.mem_comap, comap_map_mapRingHom S.property]
 
-/-- The vector of the normal basis attached to the reduction of `(x, y)` is the reduction of
-`-(x ω + y θ)`. -/
+/-- The vector of the normal basis attached to the reduction of $`(x, y)` is the reduction of
+$`-(x \omega + y \theta)`. -/
 private theorem smul_negBasis_add_smul_negBasis (x y : ℤ) :
     ![(x : ZMod p), (y : ZMod p)] 0 • negBasis _ 1 +
         ![(x : ZMod p), (y : ZMod p)] 1 • negBasis _ 2 =
       -mapRingHom (Int.castRingHom (ZMod p)) P (x • ω P + y • θ P) := by
   ext <;> simp
 
-/-- **Subrings of index `p` of a cubic ring.** For an integral binary cubic form `f` and a prime
-`p`, the subrings of index `p` of the cubic ring `R(f)` correspond to the zeros of `f` modulo `p`
-on the projective line `ℙ¹(𝔽_p)`. A subring `S` goes to the reduction of `(x : y)` exactly when
-`x ω + y θ ∈ S` (`Cubic.CubicAlgebra.coe_subringIndexEquiv_eq_mk_iff`), and the subring attached
-to the zero `(x : y)` is the preimage of `𝔽_p + 𝔽_p (x ω + y θ)` under reduction modulo `p`
-(`Cubic.CubicAlgebra.mem_subringIndexEquiv_symm_iff`). -/
+/-- *Subrings of index {lean}`p` of a cubic ring.* For an integral binary cubic form $`f` and a
+prime {lean}`p`, the subrings of index {lean}`p` of the cubic ring $`R(f)` correspond to the zeros
+of $`f` modulo {lean}`p` on the projective line $`\mathbb{P}^1(\mathbb{F}_p)`. A subring $`S` goes
+to the reduction of $`(x : y)` exactly when $`x \omega + y \theta \in S`
+({forward}`Cubic.CubicAlgebra.coe_subringIndexEquiv_eq_mk_iff`), and the subring attached to the
+zero $`(x : y)` is the preimage of $`\mathbb{F}_p + \mathbb{F}_p (x \omega + y \theta)` under
+reduction modulo {lean}`p` ({forward}`Cubic.CubicAlgebra.mem_subringIndexEquiv_symm_iff`). -/
 noncomputable def subringIndexEquiv (P : Cubic ℤ) (p : ℕ) [Fact p.Prime] :
     {S : Subring P.CubicAlgebra // S.toAddSubgroup.index = p} ≃
       (P.map (Int.castRingHom (ZMod p))).projectiveZeros :=
@@ -182,8 +190,8 @@ noncomputable def subringIndexEquiv (P : Cubic ℤ) (p : ℕ) [Fact p.Prime] :
     ((negBasis _).finrankTwoSubalgebraEquiv negBasis_zero).trans
       (Equiv.subtypeEquivRight fun _ ↦ by rw [indexForm_negBasis])
 
-/-- The projective zero attached to a subring `S` of index `p` of `R(f)` is the reduction of
-`(x : y)` exactly when `x ω + y θ ∈ S`. -/
+/-- The projective zero attached to a subring {lean}`S` of index {lean}`p` of $`R(f)` is the
+reduction of $`(x : y)` exactly when $`x \omega + y \theta \in S`. -/
 theorem coe_subringIndexEquiv_eq_mk_iff
     (S : {S : Subring P.CubicAlgebra // S.toAddSubgroup.index = p}) (x y : ℤ)
     (hxy : ![(x : ZMod p), (y : ZMod p)] ≠ 0) :
@@ -195,9 +203,9 @@ theorem coe_subringIndexEquiv_eq_mk_iff
   rw [smul_negBasis_add_smul_negBasis, ← map_neg, mapRingHom_mem_subringIndexEquivSubalgebra_iff,
     neg_mem_iff]
 
-/-- The subring of index `p` of `R(f)` attached to the zero `(x : y)` of `f` modulo `p`, for
-integers `x, y` reducing to it, consists of the `z` whose reduction modulo `p` lies in
-`𝔽_p + 𝔽_p (x ω + y θ)`. -/
+/-- The subring of index {lean}`p` of $`R(f)` attached to the zero $`(x : y)` of $`f` modulo
+{lean}`p`, for integers $`x, y` reducing to it, consists of the {lean}`z` whose reduction modulo
+{lean}`p` lies in $`\mathbb{F}_p + \mathbb{F}_p (x \omega + y \theta)`. -/
 theorem mem_subringIndexEquiv_symm_iff (t : (P.map (Int.castRingHom (ZMod p))).projectiveZeros)
     (x y : ℤ) (hxy : ![(x : ZMod p), (y : ZMod p)] ≠ 0)
     (ht : t.val = Projectivization.mk (ZMod p) ![(x : ZMod p), (y : ZMod p)] hxy)
@@ -212,16 +220,18 @@ theorem mem_subringIndexEquiv_symm_iff (t : (P.map (Int.castRingHom (ZMod p))).p
     smul_negBasis_add_smul_negBasis, Submodule.span_insert, Submodule.span_insert,
     ← Set.neg_singleton, Submodule.span_neg]
 
-/-- **The number of subrings of index `p` of a cubic ring.** For an integral binary cubic form `f`
-and a prime `p`, the number of subrings of index `p` of the cubic ring `R(f)` is the number
-`ω_p(f)` of zeros of `f` modulo `p` on `ℙ¹(𝔽_p)`; when `f ≡ 0 (mod p)` this is `p + 1`. -/
+/-- *The number of subrings of index {lean}`p` of a cubic ring.* For an integral binary cubic form
+$`f` and a prime {lean}`p`, the number of subrings of index {lean}`p` of the cubic ring $`R(f)` is
+the number $`\omega_p(f)` of zeros of $`f` modulo {lean}`p` on $`\mathbb{P}^1(\mathbb{F}_p)`; when
+$`f \equiv 0 (\operatorname{mod}(p))` this is $`p + 1`. -/
 theorem card_subring_index_eq_card_projectiveZeros (P : Cubic ℤ) (p : ℕ) [Fact p.Prime] :
     Nat.card {S : Subring P.CubicAlgebra // S.toAddSubgroup.index = p} =
       Nat.card (P.map (Int.castRingHom (ZMod p))).projectiveZeros :=
   Nat.card_congr (subringIndexEquiv P p)
 
-/-- When `f ≡ 0 (mod p)`, every point of `ℙ¹(𝔽_p)` is a zero of `f` modulo `p`, so the cubic ring
-`R(f)` has `p + 1` subrings of index `p`. -/
+/-- When $`f \equiv 0 (\operatorname{mod}(p))`, every point of $`\mathbb{P}^1(\mathbb{F}_p)` is a
+zero of $`f` modulo {lean}`p`, so the cubic ring $`R(f)` has $`p + 1` subrings of index {lean}`p`.
+-/
 theorem card_subring_index_of_map_eq_zero (hP : P.map (Int.castRingHom (ZMod p)) = 0) :
     Nat.card {S : Subring P.CubicAlgebra // S.toAddSubgroup.index = p} = p + 1 := by
   rw [card_subring_index_eq_card_projectiveZeros, hP, card_projectiveZeros_zero, Nat.card_zmod]

@@ -8,10 +8,12 @@ module
 public import Mathlib.Algebra.Group.UniqueProds.Basic
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
 
+set_option doc.verso true
+
 /-!
 # Unique products in subobjects closed under multiplication
 
-Subsemigroups, submonoids and subgroups, and more generally the members of any `MulMemClass`,
+Subsemigroups, submonoids and subgroups, and more generally the members of any {name}`MulMemClass`,
 inherit unique products and two unique products from the ambient type. The additive instances
 allow unique-sum results to apply directly to additive submonoids and additive subgroups.
 -/

@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Algebra.Colimit.Ring
 public import Mathlib.Algebra.Polynomial.Lifts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic polynomials over directed colimits of rings
 
-Let `Ring.DirectLimit G f` be the directed colimit of commutative rings `G i`, indexed by a
-nonempty directed preorder. Mathlib's `Ring.DirectLimit.Polynomial.exists_of` shows that every
-polynomial over the colimit comes from a polynomial over some stage. This file shows that a monic
-polynomial over the colimit comes from a monic polynomial of the same `natDegree` over some stage.
+Let {name}`Ring.DirectLimit` $`G` $`f` be the directed colimit of commutative rings $`G(i)`, indexed
+by a nonempty directed preorder. Mathlib's {name}`Ring.DirectLimit.Polynomial.exists_of` shows that
+every polynomial over the colimit comes from a polynomial over some stage. This file shows that a
+monic polynomial over the colimit comes from a monic polynomial of the same
+{name (full := Polynomial.natDegree)}`natDegree` over some stage.
 
 ## Main results
 
-* `TauCeti.Ring.DirectLimit.Polynomial.exists_monic_of`: a monic polynomial over the colimit is
-  the image of a monic polynomial of the same `natDegree` over some stage.
+* {forward}`TauCeti.Ring.DirectLimit.Polynomial.exists_monic_of`: a monic polynomial over the
+  colimit is the image of a monic polynomial of the same
+  {name (full := Polynomial.natDegree)}`natDegree` over some stage.
 -/
 
 public section
@@ -34,7 +39,7 @@ variable {ι : Type*} [Preorder ι] {G : ι → Type*} [∀ i, CommRing (G i)]
   {f : ∀ i j, i ≤ j → G i →+* G j}
 
 /-- A monic polynomial over a directed colimit of rings is the image of a monic polynomial of the
-same `natDegree` over some stage. -/
+same {name}`natDegree` over some stage. -/
 theorem Polynomial.exists_monic_of [Nonempty ι] [IsDirectedOrder ι]
     {P : (_root_.Ring.DirectLimit G (f · · ·))[X]} (hP : P.Monic) :
     ∃ i, ∃ p : (G i)[X], p.Monic ∧ p.natDegree = P.natDegree ∧ p.map (of G (f · · ·) i) = P := by

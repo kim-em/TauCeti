@@ -9,34 +9,39 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Defs
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coassoc
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bar construction of an `A∞` algebra as a differential graded coalgebra
+# The bar construction of an $`A_\infty` algebra as a differential graded coalgebra
 
-The reduced bar construction `Tᶜ(sA) = ⨁_{n ≥ 1} (sA)^{⊗ n}` of an `A∞` algebra `A`, with reduced
-deconcatenation and the bar differential `b`, is a noncounital differential graded coalgebra
-(`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`).  Its grading is the total degree of
-the suspended letters, and the Koszul-signed co-Leibniz rule of a noncounital differential graded
-coalgebra is the twist-parameter-one co-Leibniz rule of `b`, because the Koszul twist of the total
-grading is the letterwise twist (`TauCeti.ReducedTensorWords.koszulTwist_grading`).
+The reduced bar construction $`T^{c}(sA) = \bigoplus_{n \ge 1} (sA)^{\otimes n}` of an $`A_\infty`
+algebra $`A`, with reduced deconcatenation and the bar differential $`b`, is a noncounital
+differential graded coalgebra ({forward}`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`).
+Its grading is the total degree of the suspended letters, and the Koszul-signed co-Leibniz rule of a
+noncounital differential graded coalgebra is the twist-parameter-one co-Leibniz rule of $`b`,
+because the Koszul twist of the total grading is the letterwise twist
+({name}`TauCeti.ReducedTensorWords.koszulTwist_grading`).
 
 Consequently the cobar construction applies to it:
-`TauCeti.IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential` makes
-`Ω Tᶜ(sA) = T(s⁻¹ Tᶜ(sA))`, with the cobar differential `TauCeti.cobarDifferential`, a
-differential graded algebra.  Since `Tᶜ(sA)` is
-the coaugmentation coideal of the bar construction of the augmented algebra `R ⊕ A`, this is the
-enveloping differential graded algebra `Ω B (R ⊕ A)` of that augmented `A∞` algebra.
+{name (scope := "TauCeti.Algebra.Homology.DG.Coalgebra.Cobar")}`TauCeti.IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential`
+makes $`\Omega T^{c}(sA) = T(s^{-1} T^{c}(sA))`, with the cobar differential
+{name (scope := "TauCeti.Algebra.Homology.DG.Coalgebra.Cobar")}`TauCeti.cobarDifferential`, a
+differential graded algebra. Since $`T^{c}(sA)` is the coaugmentation coideal of the bar
+construction of the augmented algebra $`R \oplus A`, this is the enveloping differential graded
+algebra $`\Omega B (R \oplus A)` of that augmented $`A_\infty` algebra.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`: the reduced bar construction of an
-  `A∞` algebra is a noncounital differential graded coalgebra.
+* {forward}`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`: the reduced bar construction of
+  an $`A_\infty` algebra is a noncounital differential graded coalgebra.
 
 ## References
 
-* B. Keller, *A-infinity algebras, modules and functor categories*, Contemporary Mathematics 406
-  (2006), Section 4, for the bar and cobar constructions of augmented `A∞` algebras.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Contemporary Mathematics 406
+  (2006), Section 4, for the bar and cobar constructions of augmented $`A_\infty` algebras.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -47,8 +52,8 @@ universe uR uA
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- **The reduced bar construction of an `A∞` algebra is a noncounital differential graded
-coalgebra**: the suspended tensor words `Tᶜ(sA)`, graded by total degree, with reduced
+/-- *The reduced bar construction of an $`A_\infty` algebra is a noncounital differential graded
+coalgebra*: the suspended tensor words $`T^{c}(sA)`, graded by total degree, with reduced
 deconcatenation and the bar differential. -/
 theorem isNonCounitalDGCoalgebra_bar (𝒜 : AInfinityAlgebra R A) :
     IsNonCounitalDGCoalgebra (ReducedTensorWords.grading (𝒜.grading.shift 1))

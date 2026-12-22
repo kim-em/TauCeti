@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anti-automorphisms of the range of a homomorphism
 
-If `σ : G →* Gᵐᵒᵖ` is an anti-homomorphism, such as the transpose of invertible matrices, and
-`κ : G →* C` has kernel stable under `σ`, then `κ g ↦ κ (σ g)` is a well-defined
-anti-endomorphism of the range of `κ`. When `σ` is involutive, so is the induced map, which is
-then an anti-automorphism of the range. It is defined only on that range: nothing is asserted
-about elements of `C` outside it.
+If $`\sigma`, a monoid homomorphism from $`G` to $`G^{\mathrm{mop}}`, is an anti-homomorphism, such
+as the transpose of invertible matrices, and $`\kappa`, a monoid homomorphism from $`G` to $`C`, has
+kernel stable under $`\sigma`, then $`\kappa(g) \mapsto \kappa(\sigma(g))` is a well-defined
+anti-endomorphism of the range of $`\kappa`. When $`\sigma` is involutive, so is the induced map,
+which is then an anti-automorphism of the range. It is defined only on that range: nothing is
+asserted about elements of $`C` outside it.
 
 This is the image anti-isomorphism used with transposition in Bass–Milnor–Serre's extension
 argument for Mennicke symbols.
 
 ## Main definitions
 
-* `MonoidHom.rangeOpHom`: the anti-endomorphism of the range of `κ` induced by an
-  anti-homomorphism of `G` that stabilizes the kernel of `κ`.
-* `MonoidHom.rangeOpMulEquiv`: the same map as an anti-automorphism of the range, when the
-  anti-homomorphism of `G` is involutive.
+* {forward}`MonoidHom.rangeOpHom`: the anti-endomorphism of the range of $`\kappa` induced by an
+  anti-homomorphism of $`G` that stabilizes the kernel of $`\kappa`.
+* {forward}`MonoidHom.rangeOpMulEquiv`: the same map as an anti-automorphism of the range, when the
+  anti-homomorphism of $`G` is involutive.
 
 ## Main results
 
-* `MonoidHom.rangeOpHom_rangeRestrict`, `MonoidHom.rangeOpMulEquiv_rangeRestrict`: the defining
-  formula of the induced map.
-* `MonoidHom.rangeOpHom_rangeOpHom`, `MonoidHom.rangeOpMulEquiv_rangeOpMulEquiv`: the induced map
-  is involutive.
-* `MonoidHom.rangeOpMulEquiv_symm_apply`: the inverse of the anti-automorphism is the map itself.
+* {forward}`MonoidHom.rangeOpHom_rangeRestrict`, {forward}`MonoidHom.rangeOpMulEquiv_rangeRestrict`:
+  the defining formula of the induced map.
+* {forward}`MonoidHom.rangeOpHom_rangeOpHom`, {forward}`MonoidHom.rangeOpMulEquiv_rangeOpMulEquiv`:
+  the induced map is involutive.
+* {forward}`MonoidHom.rangeOpMulEquiv_symm_apply`: the inverse of the anti-automorphism is the map
+  itself.
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), §9.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), §9.
 -/
 
 public section
@@ -47,9 +53,9 @@ namespace MonoidHom
 variable {G C F : Type*} [Group G] [Group C] [FunLike F G Gᵐᵒᵖ] [MonoidHomClass F G Gᵐᵒᵖ]
   (κ : G →* C) (σ : F)
 
-/-- If the kernel of `κ` is stable under an anti-homomorphism `σ : G → Gᵐᵒᵖ`, then
-`κ g ↦ κ (σ g)` is well defined on the range of `κ`, and is an anti-homomorphism from the range
-to itself. -/
+/-- If the kernel of {lean}`κ` is stable under an anti-homomorphism $`\sigma : G \to G^{mop}`, then
+$`\kappa(g) \mapsto \kappa(\sigma(g))` is well defined on the range of {lean}`κ`, and is an
+anti-homomorphism from the range to itself. -/
 noncomputable def rangeOpHom (hker : ∀ g, κ g = 1 → κ (σ g).unop = 1) :
     κ.range →* κ.rangeᵐᵒᵖ :=
   κ.rangeRestrict.liftOfSurjective κ.rangeRestrict_surjective
@@ -78,9 +84,10 @@ theorem rangeOpHom_rangeOpHom (hσ : ∀ g, (σ (σ g).unop).unop = g)
 
 variable (κ σ)
 
-/-- Let `σ` be an involutive anti-homomorphism of `G`, such as the transpose of invertible
-matrices, and suppose that the kernel of `κ` is stable under `σ`. Then `κ g ↦ κ (σ g)` is a
-well-defined involutive anti-automorphism of the range of `κ`. -/
+/-- Let {lean}`σ` be an involutive anti-homomorphism of {lean}`G`, such as the transpose of
+invertible matrices, and suppose that the kernel of {lean}`κ` is stable under {lean}`σ`. Then
+$`\kappa(g) \mapsto \kappa(\sigma(g))` is a well-defined involutive anti-automorphism of the range
+of {lean}`κ`. -/
 noncomputable def rangeOpMulEquiv (hσ : ∀ g, (σ (σ g).unop).unop = g)
     (hker : ∀ g, κ g = 1 → κ (σ g).unop = 1) : κ.range ≃* κ.rangeᵐᵒᵖ :=
   { κ.rangeOpHom σ hker with

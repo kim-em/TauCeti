@@ -8,27 +8,36 @@ module
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Algebra.Coalgebra.Convolution.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution series with coefficients in a power series ring
 
-Let `C` be a coalgebra over `k` and `R` a commutative `k`-algebra. A linear map `γ : C → R⟦t⟧`
-with values in `(t ^ a)` has `n`-th convolution power with values in `(t ^ (a n))`
-(`TauCeti.X_pow_dvd_convPow_apply`). So if `γ` has values in `(t)`, its reduction modulo `t ^ M`
-is nilpotent for convolution (`TauCeti.isNilpotent_convPostcomp_mkₐ`).
+Let $`C` be a coalgebra over $`k` and $`R` a commutative $`k`-algebra. A linear map
+$`\gamma : C \to R[\![t]\!]` with values in $`(t^a)` has $`n`-th convolution power with values in
+$`(t^{a n})` ({forward}`TauCeti.X_pow_dvd_convPow_apply`). So if $`\gamma` has values in $`(t)`, its
+reduction modulo $`t^M` is nilpotent for convolution
+({forward}`TauCeti.isNilpotent_convPostcomp_mkₐ`).
 
-For such `γ` and rational coefficients `cₙ`, when `R` is a `ℚ`-algebra, the series `∑ cₙ γⁿ`
-converges `t`-adically: the `m`-th coefficient of the partial sum `∑_{n < M} cₙ γⁿ` no longer
-changes once `M > m` (`TauCeti.coeff_sum_range_smul_pow_apply_of_lt`). The limit is
-`TauCeti.convSeries`, and modulo `t ^ M` it is the finite partial sum
-(`TauCeti.convPostcomp_mkₐ_convSeries`). For the exponential and logarithm coefficients these
-reductions are the finite exponential `IsNilpotent.exp` and logarithm `IsNilpotent.log`.
+For such $`\gamma` and rational coefficients $`c_n`, when $`R` is a $`\mathbb{Q}`-algebra, the
+series $`\sum c_n \gamma^n` converges $`t`-adically: the $`m`-th coefficient of the partial sum
+$`\sum_{n < M} c_n \gamma^n` no longer changes once $`M > m`
+({forward}`TauCeti.coeff_sum_range_smul_pow_apply_of_lt`). The limit is
+{forward}`TauCeti.convSeries`, and modulo $`t^M` it is the finite partial sum
+({forward}`TauCeti.convPostcomp_mkₐ_convSeries`). For the exponential and logarithm coefficients
+these reductions are the finite exponential
+{name (scope := "Mathlib.RingTheory.Nilpotent.Exp")}`IsNilpotent.exp` and logarithm
+{name (scope := "TauCeti.RingTheory.Nilpotent.Log")}`IsNilpotent.log`.
 
 ## Main declarations
 
-* `TauCeti.convSeries`: the `t`-adic sum `∑ cₙ γⁿ` in the convolution algebra.
-* `TauCeti.coeff_convSeries_apply`: its `m`-th coefficient is that of `∑_{n ≤ m} cₙ γⁿ`.
-* `TauCeti.convPostcomp_mkₐ_convSeries`: its reduction modulo `t ^ M` is `∑_{n < M} cₙ γⁿ`.
+* {forward}`TauCeti.convSeries`: the $`t`-adic sum $`\sum c_n \gamma^n` in the convolution algebra.
+* {forward}`TauCeti.coeff_convSeries_apply`: its $`m`-th coefficient is that of
+  $`\sum_{n \le m} c_n \gamma^n`.
+* {forward}`TauCeti.convPostcomp_mkₐ_convSeries`: its reduction modulo $`t^M` is
+  $`\sum_{n < M} c_n \gamma^n`.
 -/
 
 public section
@@ -43,20 +52,22 @@ variable {k C R : Type*} [CommSemiring k] [AddCommMonoid C] [Module k C] [Coalge
 
 section Levels
 
-/-- The `n`-th convolution power of a linear map with values in `(t ^ a)` has values in
-`(t ^ (a * n))`. -/
+/-- The {lean}`n`-th convolution power of a linear map with values in $`(t^a)` has values in
+$`(t^{a \cdot n})`. -/
 theorem X_pow_dvd_convPow_apply {γ : WithConv (C →ₗ[k] R⟦X⟧)} {a : ℕ}
     (hγ : ∀ c, X ^ a ∣ γ.ofConv c) (n : ℕ) (c : C) : X ^ (a * n) ∣ (γ ^ n).ofConv c := by
   have hmem := LinearMap.convPow_apply_mem_ideal_pow
     (fun c => Ideal.mem_span_singleton.2 (hγ c)) n c
   rwa [Ideal.span_singleton_pow, Ideal.mem_span_singleton, ← pow_mul] at hmem
 
-/-- The `n`-th convolution power of a linear map with values in `(t)` has values in `(t ^ n)`. -/
+/-- The {lean}`n`-th convolution power of a linear map with values in $`(t)` has values in $`(t^n)`.
+-/
 theorem X_pow_dvd_convPow_apply_of_X_dvd {γ : WithConv (C →ₗ[k] R⟦X⟧)}
     (hγ : ∀ c, X ∣ γ.ofConv c) (n : ℕ) (c : C) : X ^ n ∣ (γ ^ n).ofConv c := by
   simpa using X_pow_dvd_convPow_apply (a := 1) (by simpa using hγ) n c
 
-/-- Modulo `t ^ M`, a linear map with values in `(t)` has vanishing `M`-th convolution power. -/
+/-- Modulo $`t^M`, a linear map with values in $`(t)` has vanishing {lean}`M`-th convolution power.
+-/
 theorem convPostcomp_mkₐ_pow_eq_zero {γ : WithConv (C →ₗ[k] R⟦X⟧)}
     (hγ : ∀ c, X ∣ γ.ofConv c) (M : ℕ) :
     (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp γ ^ M = 0 := by
@@ -64,13 +75,13 @@ theorem convPostcomp_mkₐ_pow_eq_zero {γ : WithConv (C →ₗ[k] R⟦X⟧)}
   exact Ideal.Quotient.convPostcomp_mkₐ_eq_zero_iff.2 fun c =>
     Ideal.mem_span_singleton.2 (X_pow_dvd_convPow_apply_of_X_dvd hγ M c)
 
-/-- Modulo `t ^ M`, a linear map with values in `(t)` is nilpotent. -/
+/-- Modulo $`t^M`, a linear map with values in $`(t)` is nilpotent. -/
 theorem isNilpotent_convPostcomp_mkₐ {γ : WithConv (C →ₗ[k] R⟦X⟧)}
     (hγ : ∀ c, X ∣ γ.ofConv c) (M : ℕ) :
     IsNilpotent ((Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp γ) :=
   ⟨M, convPostcomp_mkₐ_pow_eq_zero hγ M⟩
 
-/-- Modulo `t ^ M`, a linear map `g` with `g - 1` valued in `(t)` is unipotent. -/
+/-- Modulo $`t^M`, a linear map {lean}`g` with $`g - 1` valued in $`(t)` is unipotent. -/
 theorem isNilpotent_convPostcomp_mkₐ_sub_one {g : WithConv (C →ₗ[k] R⟦X⟧)}
     (hg : ∀ c, X ∣ (g - 1).ofConv c) (M : ℕ) :
     IsNilpotent ((Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp g - 1) := by
@@ -82,8 +93,8 @@ section Series
 
 variable [Algebra ℚ R]
 
-/-- The series `∑ cₙ γⁿ`, taking its `m`-th coefficient from the partial sum up to `n = m`. For
-`γ` with values in `(t)` this is the `t`-adic limit of the partial sums. -/
+/-- The series $`\sum c_n \gamma^n`, taking its $`m`-th coefficient from the partial sum up to
+$`n = m`. For {lean}`γ` with values in $`(t)` this is the $`t`-adic limit of the partial sums. -/
 noncomputable def convSeries (c : ℕ → ℚ) (γ : WithConv (C →ₗ[k] R⟦X⟧)) :
     WithConv (C →ₗ[k] R⟦X⟧) :=
   toConv
@@ -91,15 +102,16 @@ noncomputable def convSeries (c : ℕ → ℚ) (γ : WithConv (C →ₗ[k] R⟦X
       map_add' a b := by ext m; simp [sum_add_distrib]
       map_smul' r a := by ext m; simp }
 
-/-- The `m`-th coefficient of the series `∑ cₙ γⁿ` is that of the partial sum `∑_{n ≤ m} cₙ γⁿ`.
+/-- The {lean}`m`-th coefficient of the series $`\sum c_n \gamma^n` is that of the partial sum
+$`\sum_{n \le m} c_n \gamma^n`.
 -/
 theorem coeff_convSeries_apply (c : ℕ → ℚ) (γ : WithConv (C →ₗ[k] R⟦X⟧)) (m : ℕ) (x : C) :
     coeff m ((convSeries c γ).ofConv x) =
       coeff m ((∑ n ∈ range (m + 1), c n • γ ^ n).ofConv x) := by
   simp [convSeries]
 
-/-- For `γ` with values in `(t)`, the `m`-th coefficient of the partial sum `∑_{n < M} cₙ γⁿ`
-stabilizes once the sum contains the term `n = m`. -/
+/-- For {lean}`γ` with values in $`(t)`, the {lean}`m`-th coefficient of the partial sum
+$`\sum_{n < M} c_n \gamma^n` stabilizes once the sum contains the term $`n = m`. -/
 theorem coeff_sum_range_smul_pow_apply_of_lt (c : ℕ → ℚ) {γ : WithConv (C →ₗ[k] R⟦X⟧)}
     (hγ : ∀ x, X ∣ γ.ofConv x) {m M : ℕ} (hmM : m < M) (x : C) :
     coeff m ((∑ n ∈ range M, c n • γ ^ n).ofConv x) =
@@ -112,8 +124,8 @@ theorem coeff_sum_range_smul_pow_apply_of_lt (c : ℕ → ℚ) {γ : WithConv (C
     rw [← ih (by omega)]
     simp [sum_range_succ, hcoeff]
 
-/-- **Truncation of the series.** Modulo `t ^ M`, the series `∑ cₙ γⁿ` of a linear map with
-values in `(t)` is its partial sum `∑_{n < M} cₙ γⁿ`. -/
+/-- *Truncation of the series.* Modulo $`t^M`, the series $`\sum c_n \gamma^n` of a linear map with
+values in $`(t)` is its partial sum $`\sum_{n < M} c_n \gamma^n`. -/
 theorem convPostcomp_mkₐ_convSeries (c : ℕ → ℚ) {γ : WithConv (C →ₗ[k] R⟦X⟧)}
     (hγ : ∀ x, X ∣ γ.ofConv x) (M : ℕ) :
     (Ideal.Quotient.mkₐ k (Ideal.span {(X : R⟦X⟧) ^ M})).convPostcomp (convSeries c γ) =

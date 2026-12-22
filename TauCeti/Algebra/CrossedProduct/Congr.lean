@@ -7,25 +7,31 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.RingCongr
 
+set_option doc.verso true
+
 /-!
 # Transport of crossed products along an algebra equivalence
 
-An equivalence `e : L ≃ₐ[K] M` identifies the automorphism groups by conjugation. If cocycles
-`c` and `d` correspond under this identification and the induced map on units, their crossed
-products are isomorphic by `x • u_σ ↦ e(x) • u_{e σ e⁻¹}`. The corresponding equality of Brauer
-classes over finite Galois fields is in `TauCeti.Algebra.CrossedProduct.BrauerClass`.
+An equivalence $`e` of $`K`-algebras from $`L` to $`M` identifies the automorphism groups by
+conjugation. If cocycles $`c` and $`d` correspond under this identification and the induced map on
+units, their crossed products are isomorphic by
+$`x \cdot u_{\sigma} \mapsto e(x) \cdot u_{e \sigma e^{-1}}`. The corresponding equality of Brauer
+classes over finite Galois fields is in
+{module -checked}`TauCeti.Algebra.CrossedProduct.BrauerClass`.
 
 In particular, this transports a crossed-product presentation to an isomorphic splitting field.
 The coefficient and basis formulas retain the specified algebra equivalence, rather than merely
 asserting the existence of an isomorphism of algebras.
 
-The construction specializes `CrossedProduct.comapRingEquiv` using Mathlib's
-`AlgEquiv.autCongr` and the scalar compatibility of the coefficient algebra equivalence.
+The construction specializes
+{name (full := TauCeti.CrossedProduct.comapRingEquiv)}`CrossedProduct.comapRingEquiv` using
+Mathlib's {name}`AlgEquiv.autCongr` and the scalar compatibility of the coefficient algebra
+equivalence.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section
@@ -82,8 +88,8 @@ private theorem repr_cocycleEqEquiv {c d : TwoCocycle K M} (h : c = d)
   rfl
 
 /-- Transport a crossed product along an equivalence of its coefficient algebras and the
-corresponding equality of cocycles. The coefficient of `u_σ` is mapped by `e`, and its index is
-conjugated by `e`. -/
+corresponding equality of cocycles. The coefficient of $`u_{\sigma}` is mapped by {lean}`e`, and its
+index is conjugated by {lean}`e`. -/
 def congr : CrossedProduct c ≃ₐ[K] CrossedProduct d :=
   let f := comapRingEquiv c e.toRingEquiv e.autCongr.symm (autCongr_symm_compat e)
   (AlgEquiv.ofCommutes (e := f.symm) (by
@@ -113,7 +119,7 @@ theorem congr_smul (x : L) (a : CrossedProduct c) :
     congr c d e hc (x • a) = e x • congr c d e hc a := by
   rw [smul_def, map_mul, congr_inc, smul_def]
 
-/-- In the transported basis, every coefficient is mapped by `e`. -/
+/-- In the transported basis, every coefficient is mapped by {lean}`e`. -/
 @[simp]
 theorem repr_congr (a : CrossedProduct c) (σ : M ≃ₐ[K] M) :
     (basis d).repr (congr c d e hc a) σ = e ((basis c).repr a (e.autCongr.symm σ)) := by

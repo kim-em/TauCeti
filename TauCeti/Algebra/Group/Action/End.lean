@@ -6,33 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Action.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Actions of `MulAut`: conjugation laws, coordinates of `mulAutArrow` and the dual action
+# Actions of {name}`MulAut`: conjugation laws, coordinates of {name}`mulAutArrow` and the dual
+action
 
-A group `G` acts on any type `α` with an action of `MulAut G` through the inner automorphisms,
-`s ↦ MulAut.conj s • (-)`. This file records the laws making this an action of `G` in the form
-`MulAut.conj s • a`, in which Mathlib writes the conjugate `sHs⁻¹` of a subgroup `H`.
+A group $`G` acts on any type $`\alpha` with an action of $`\operatorname{MulAut}(G)` through the
+inner automorphisms, $`s \mapsto \operatorname{MulAut.conj}(s) \bullet (-)`. This file records the
+laws making this an action of $`G` in the form $`\operatorname{MulAut.conj}(s) \bullet a`, in which
+Mathlib writes the conjugate $`sHs^{-1}` of a subgroup $`H`.
 
-Mathlib's `mulAutArrow` lets a group `G` acting on `A` act on `A → M` by multiplicative
+Mathlib's {name}`mulAutArrow` lets a group $`G` acting on $`A` act on $`A \to M` by multiplicative
 automorphisms. This file also records that action's evaluation formula in plain coordinates,
-supporting coordinate calculations in semidirect products built from `mulAutArrow`, particularly
-arbitrary-action permutation wreath products.
+supporting coordinate calculations in semidirect products built from {name}`mulAutArrow`,
+particularly arbitrary-action permutation wreath products.
 
-An action of a monoid `Γ` by automorphisms of a monoid `M` gives the dual action on the
-homomorphisms `M →* A` to a commutative monoid.
+An action of a monoid $`\Gamma` by automorphisms of a monoid $`M` gives the dual action on the
+homomorphisms $`M \to A` (as a {name}`MonoidHom`) to a commutative monoid.
 
 ## Main definitions
 
-* `MonoidHom.dualAction`: the action on `M →* A` that is dual to an action on `M`.
+* {forward}`MonoidHom.dualAction`: the action on $`M \to A` (as a {name}`MonoidHom`) that is dual to
+  an action on $`M`.
 
 ## Main results
 
-* `TauCeti.conj_one_smul`, `TauCeti.conj_mul_smul`, `TauCeti.conj_inv_smul_smul`: conjugation is
-  an action of `G` on any type on which `MulAut G` acts, for instance on the subgroups of `G`.
-* `TauCeti.mulAutArrow_apply_apply_eq_apply_inv_smul`: `mulAutArrow g f a = f (g⁻¹ • a)`.
-* `TauCeti.arrowAction_smul_eq_comp`, `TauCeti.arrowAction_smul_apply`: under Mathlib's
-  `arrowAction`, `g • x = x ∘ (g⁻¹ • ·)`, that is `(g • x) a = x (g⁻¹ • a)`.
+* {forward}`TauCeti.conj_one_smul`, {forward}`TauCeti.conj_mul_smul`,
+  {forward}`TauCeti.conj_inv_smul_smul`: conjugation is an action of $`G` on any type on which
+  {name}`MulAut` of $`G` acts, for instance on the subgroups of $`G`.
+* {forward}`TauCeti.mulAutArrow_apply_apply_eq_apply_inv_smul`:
+  $`\operatorname{mulAutArrow}(g, f, a) = f(g^{-1} \cdot a)`.
+* {forward}`TauCeti.arrowAction_smul_eq_comp`, {forward}`TauCeti.arrowAction_smul_apply`: under
+  Mathlib's {name}`arrowAction`, $`g \cdot x = x \circ (g^{-1} \cdot \cdot)`, that is
+  $`(g \cdot x) a = x (g^{-1} \cdot a)`.
 -/
 
 public section
@@ -41,9 +50,10 @@ namespace MonoidHom
 
 variable {Γ M : Type*} [Monoid Γ] [MulOneClass M]
 
-/-- The action of a monoid `Γ` on the homomorphisms `M →* A` that is dual to an action by
-automorphisms on `M`: the element `γ` sends `χ` to `m ↦ χ (γ⁻¹ • m)`, where `γ⁻¹ •` is the inverse
-of the automorphism `γ •`. -/
+/-- The action of a monoid {lean}`Γ` on the homomorphisms {lean}`M →* A` that is dual to an action
+by automorphisms on {lean}`M`: the element $`\gamma` sends $`\chi` to
+$`m \mapsto \chi (\gamma^{-1} \cdot m)`, where $`\gamma^{-1} \cdot` is the inverse of the
+automorphism $`\gamma \cdot`. -/
 def dualAction (β : Γ →* MulAut M) (A : Type*) [CommMonoid A] : Γ →* MulAut (M →* A) where
   toFun γ := (β γ).monoidHomCongrLeft
   map_one' := by ext χ m; simp [MulAut.one_def]
@@ -68,17 +78,18 @@ section Conj
 
 variable {G α : Type*} [Group G] [MulAction (MulAut G) α]
 
-/-- Conjugating by `1` acts trivially, for instance on the subgroups of `G`. -/
+/-- Conjugating by $`1` acts trivially, for instance on the subgroups of {lean}`G`. -/
 theorem conj_one_smul (a : α) : MulAut.conj (1 : G) • a = a := by
   simp
 
-/-- Conjugating by `s * t` is conjugating by `t` and then by `s`, for instance on the subgroups
-of `G`. -/
+/-- Conjugating by $`s \cdot t` is conjugating by {lean}`t` and then by {lean}`s`, for instance on
+the subgroups of {lean}`G`. -/
 theorem conj_mul_smul (s t : G) (a : α) :
     MulAut.conj (s * t) • a = MulAut.conj s • (MulAut.conj t • a) := by
   rw [map_mul, mul_smul]
 
-/-- Conjugating by `s⁻¹` undoes conjugating by `s`, for instance on the subgroups of `G`. -/
+/-- Conjugating by $`s^{-1}` undoes conjugating by {lean}`s`, for instance on the subgroups of
+{lean}`G`. -/
 theorem conj_inv_smul_smul (s : G) (a : α) : MulAut.conj s⁻¹ • (MulAut.conj s • a) = a := by
   rw [map_inv, inv_smul_smul]
 
@@ -88,7 +99,8 @@ section ArrowAction
 
 variable {G A B : Type*} [Group G] [MulAction G A]
 
-/-- Under `arrowAction`, a group acts on `A → B` by reindexing: `g • x = x ∘ (g⁻¹ • ·)`. -/
+/-- Under {name}`arrowAction`, a group acts on $`A \to B` by reindexing:
+$`g \cdot x = x \circ (g^{-1} \cdot \cdot)`. -/
 -- This is the defining equation of `arrowAction`. Mathlib's simps lemma `arrowAction_smul` is
 -- stated with a bare `SMul.smul` and does not rewrite `g • x`.
 theorem arrowAction_smul_eq_comp (g : G) (x : A → B) :
@@ -96,7 +108,7 @@ theorem arrowAction_smul_eq_comp (g : G) (x : A → B) :
     g • x = x ∘ (g⁻¹ • ·) :=
   (rfl)
 
-/-- Under `arrowAction`, `(g • x) a = x (g⁻¹ • a)`. -/
+/-- Under {name}`arrowAction`, $`(g \cdot x) a = x (g^{-1} \cdot a)`. -/
 theorem arrowAction_smul_apply (g : G) (x : A → B) (a : A) :
     letI := arrowAction (G := G) (A := A) (B := B)
     (g • x) a = x (g⁻¹ • a) :=
@@ -106,8 +118,8 @@ end ArrowAction
 
 variable {G M A : Type*} [Group G] [MulAction G A] [Monoid M]
 
-/-- The automorphism `mulAutArrow g` of `A → M` evaluates coordinates through `g⁻¹`:
-`mulAutArrow g f a = f (g⁻¹ • a)`. -/
+/-- The automorphism $`\operatorname{mulAutArrow}(g)` of $`A \to M` evaluates coordinates through
+$`g^{-1}`: {lean}`mulAutArrow g f a = f (g⁻¹ • a)`. -/
 -- `mulAutArrow_apply_apply` leaves `(g • f) a` for the non-instance `arrowAction`; its
 -- `arrowAction_smul` is stated with a bare `SMul.smul` and does not match, so the remaining
 -- step is the defining equation of that action. The `high` priority makes `simp` use this

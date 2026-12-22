@@ -13,17 +13,19 @@ import Mathlib.RingTheory.Flat.Basic
 import TauCeti.Algebra.Coalgebra.Basic
 import TauCeti.Algebra.DirectSum.Supported
 
+set_option doc.verso true
+
 /-!
 # Primitive elements in kernels of graded coalgebra maps
 
 Let a grading have an additive natural-number height, with only the zero degree of height zero.
-If the degree-zero piece is spanned by a counit-one element `g`, a kernel vector whose
-coproduct has positive height is `(g, g)`-skew primitive whenever the map is injective in
+If the degree-zero piece is spanned by a counit-one element $`g`, a kernel vector whose
+coproduct has positive height is $`(g, g)`-skew primitive whenever the map is injective in
 smaller heights.
-For the underlying coalgebras of connected braided bialgebras, `g` is the unit.
+For the underlying coalgebras of connected braided bialgebras, $`g` is the unit.
 
 The argument uses the reduced coproduct, as in
-`TauCeti.Algebra.Bialgebra.SymmetricAlgebra.Lift` for the word filtration.
+{module -checked}`TauCeti.Algebra.Bialgebra.SymmetricAlgebra.Lift` for the word filtration.
 -/
 
 public section
@@ -106,8 +108,8 @@ variable {K A B ι : Type*} [Field K] [AddCommGroup A] [Module K A] [Coalgebra K
   [AddCommGroup B] [Module K B] [Coalgebra K B] [AddMonoid ι] [DecidableEq ι]
 
 /-- A kernel vector of a graded coalgebra map whose coproduct is homogeneous of positive
-height is `(g, g)`-skew primitive if the map has zero kernel in smaller heights and the
-degree-zero piece is spanned by the counit-one element `g`. -/
+height is $`(g, g)`-skew primitive if the map has zero kernel in smaller heights and the
+degree-zero piece is spanned by the counit-one element {lean}`g`. -/
 theorem isSkewPrimitiveElem_of_eq_zero_of_lt_height
     (f : A →ₗc[K] B) (G : InternalGrading K A ι) (H : InternalGrading K B ι)
     (hf : LinearMap.IsHomogeneous f.toLinearMap G.piece H.piece 0)

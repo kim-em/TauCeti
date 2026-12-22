@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.GradedAlgebra.Generators
 import TauCeti.Algebra.FreeAlgebra.Rescale
 import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Gradings of free algebras by generator degrees
 

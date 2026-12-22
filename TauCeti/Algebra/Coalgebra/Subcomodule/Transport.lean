@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of subcomodules
@@ -17,10 +20,10 @@ its subcomodules and their underlying submodules.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.mapOrderIso`: the order isomorphism induced by mutually inverse comodule
-  morphisms.
-* `TauCeti.Subcomodule.transportOrderIso`: the carrier-compatible order isomorphism induced by
-  transport along a linear equivalence.
+* {forward}`TauCeti.Subcomodule.mapOrderIso`: the order isomorphism induced by mutually inverse
+  comodule morphisms.
+* {forward}`TauCeti.Subcomodule.transportOrderIso`: the carrier-compatible order isomorphism induced
+  by transport along a linear equivalence.
 -/
 
 public section

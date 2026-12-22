@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.CrossedProduct.Basic
 public import Mathlib.Algebra.Algebra.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Restriction of crossed products to an intermediate scalar ring
 
-For a scalar tower from commutative semirings `K` and `L` to a commutative ring `E`,
-restricting a cocycle of `Aut_K(E)` to `Aut_L(E)` embeds its crossed product in the original
-crossed product. The embedding sends each coefficient to itself and each basis element
-`u_σ` to `u_{σ|K}`. Its image consists exactly of the elements whose supported automorphisms
-fix the image of `algebraMap L E`. When `E` has no zero divisors, this image is the centralizer
-of the image of `L` under `inc c ∘ algebraMap L E`.
+For a scalar tower from commutative semirings $`K` and $`L` to a commutative ring $`E`, restricting
+a cocycle of $`\operatorname{Aut}_K(E)` to $`\operatorname{Aut}_L(E)` embeds its crossed product in
+the original crossed product. The embedding sends each coefficient to itself and each basis element
+$`u_{\sigma}` to $`u_{\sigma|K}`. Its image consists exactly of the elements whose supported
+automorphisms fix the image of {name}`algebraMap` from $`L` to $`E`. When $`E` has no zero divisors,
+this image is the centralizer of the image of $`L` under
+$`\operatorname{inc}(c) \circ \operatorname{algebraMap}(L, E)`.
 
 This identifies the algebra of a restricted cocycle, the algebraic ingredient in comparing
 scalar extension of Brauer classes with restriction in Galois cohomology. Neither finiteness
@@ -24,8 +27,8 @@ nor a Galois hypothesis is needed for the embedding or its centralizer descripti
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
 -/
 
 public section
@@ -39,14 +42,14 @@ variable {K L E : Type*} [CommSemiring K] [CommSemiring L] [CommRing E]
 
 namespace TwoCocycle
 
-/-- Restrict a cocycle to the automorphisms fixing the intermediate scalar ring `L`. -/
+/-- Restrict a cocycle to the automorphisms fixing the intermediate scalar ring {lean}`L`. -/
 def restrict (c : TwoCocycle K E) (L : Type*) [CommSemiring L]
     [Algebra K L] [Algebra L E] [IsScalarTower K L E] : TwoCocycle L E where
   toFun σ τ := c.toFun (σ.restrictScalars K) (τ.restrictScalars K)
   isMulCocycle₂ σ τ ρ :=
     c.isMulCocycle₂ (σ.restrictScalars K) (τ.restrictScalars K) (ρ.restrictScalars K)
 
-/-- Restriction evaluates the original cocycle on the underlying `K`-automorphisms. -/
+/-- Restriction evaluates the original cocycle on the underlying {lean}`K`-automorphisms. -/
 @[simp]
 theorem restrict_toFun (c : TwoCocycle K E) (σ τ : E ≃ₐ[L] E) :
     (c.restrict L).toFun σ τ = c.toFun (σ.restrictScalars K) (τ.restrictScalars K) :=
@@ -92,7 +95,7 @@ namespace CrossedProduct
 
 variable (c : TwoCocycle K E)
 
-/-- Extend coordinates by zero from `Aut_L(E)` to `Aut_K(E)`. -/
+/-- Extend coordinates by zero from $`\operatorname{Aut}_L(E)` to $`\operatorname{Aut}_K(E)`. -/
 private def restrictionLinearMap : CrossedProduct (c.restrict L) →ₗ[E] CrossedProduct c :=
   (basis c).repr.symm.toLinearMap ∘ₗ
     Finsupp.lmapDomain E E (AlgEquiv.restrictScalars K) ∘ₗ (basis (c.restrict L)).repr.toLinearMap
@@ -102,23 +105,24 @@ private theorem restrictionLinearMap_smul_basis (σ : E ≃ₐ[L] E) (x : E) :
       x • basis c (σ.restrictScalars K) := by
   simp [restrictionLinearMap]
 
-/-- The restricted crossed product is a `K`-algebra through its `L`-algebra structure. -/
+/-- The restricted crossed product is a {lean}`K`-algebra through its {lean}`L`-algebra structure.
+-/
 instance (priority := 100) instAlgebraRestrict : Algebra K (CrossedProduct (c.restrict L)) :=
   Algebra.restrictScalars K L _
 
-/-- The restricted crossed product carries a scalar tower from `K` through `L`. -/
+/-- The restricted crossed product carries a scalar tower from {lean}`K` through {lean}`L`. -/
 instance (priority := 100) instIsScalarTowerRestrictBase :
     IsScalarTower K L (CrossedProduct (c.restrict L)) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-/-- The induced `K`-action is compatible with the left coefficient action of `E`. -/
+/-- The induced {lean}`K`-action is compatible with the left coefficient action of {lean}`E`. -/
 instance (priority := 100) instIsScalarTowerRestrict :
     IsScalarTower K E (CrossedProduct (c.restrict L)) :=
   IsScalarTower.of_algebraMap_smul fun r a => by
     rw [IsScalarTower.algebraMap_apply K L E, algebraMap_smul E, algebraMap_smul L]
 
 /-- The embedding of the crossed product of the restricted cocycle, compatible with the
-`K`-algebra structure induced by its `L`-algebra structure. -/
+{lean}`K`-algebra structure induced by its {lean}`L`-algebra structure. -/
 def restrictHom : CrossedProduct (c.restrict L) →ₐ[K] CrossedProduct c :=
   AlgHom.ofLinearMap ((restrictionLinearMap c).restrictScalars K)
     (by
@@ -178,7 +182,7 @@ theorem restrictHom_injective : Function.Injective (restrictHom (L := L) c) := b
   exact hrepr
 
 /-- An element is in the restricted crossed product exactly when its coefficients vanish
-outside the automorphisms fixing `L`. -/
+outside the automorphisms fixing {lean}`L`. -/
 theorem mem_range_restrictHom_iff (a : CrossedProduct c) :
     a ∈ (restrictHom (L := L) c).range ↔
       ∀ σ ∉ Set.range (AlgEquiv.restrictScalars K : (E ≃ₐ[L] E) → E ≃ₐ[K] E),
@@ -197,8 +201,8 @@ theorem mem_range_restrictHom_iff (a : CrossedProduct c) :
   exact hr.trans (Finsupp.mem_range_mapDomain_iff (AlgEquiv.restrictScalars K)
     (AlgEquiv.restrictScalars_injective K) _)
 
-/-- The image of the restricted crossed product is the centralizer of the image of `L`
-under `inc c ∘ algebraMap L E`. This holds for any scalar tower with no zero divisors in `E`,
+/-- The image of the restricted crossed product is the centralizer of the image of {lean}`L` under
+{lean}`inc c ∘ algebraMap L E`. This holds for any scalar tower with no zero divisors in {lean}`E`,
 without finiteness or Galois assumptions. -/
 theorem range_restrictHom_eq_centralizer [NoZeroDivisors E] :
     (restrictHom (L := L) c).range =
@@ -225,8 +229,8 @@ theorem range_restrictHom_eq_centralizer [NoZeroDivisors E] :
     exact hσ ⟨AlgEquiv.ofCommutes (e := σ.toRingEquiv) hfix,
       AlgEquiv.ext fun _ => rfl⟩
 
-/-- The restricted crossed product is canonically equivalent as a `K`-algebra to the
-centralizer of the image of `L` under `inc c ∘ algebraMap L E`. -/
+/-- The restricted crossed product is canonically equivalent as a {lean}`K`-algebra to the
+centralizer of the image of {lean}`L` under {lean}`inc c ∘ algebraMap L E`. -/
 def restrictAlgEquivCentralizer [NoZeroDivisors E] :
     CrossedProduct (c.restrict L) ≃ₐ[K]
       Subalgebra.centralizer K (Set.range fun x : L => inc c (algebraMap L E x)) :=

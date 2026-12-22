@@ -13,6 +13,8 @@ public import TauCeti.RingTheory.GradedAlgebra.DecomposeTensor
 
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # The graded symmetric algebra of a comodule
 
@@ -28,14 +30,15 @@ Comodule morphisms induce morphisms of symmetric algebras, and algebra-valued po
 algebra homomorphisms on scalar extensions.
 
 The construction and proof organization adapt
-`TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Basic`; the symmetric algebra uses Mathlib's
-`SymmetricAlgebra.lift` without the square-zero relation needed for the exterior algebra.
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Basic`; the symmetric algebra
+uses Mathlib's {name}`SymmetricAlgebra.lift` without the square-zero relation needed for the
+exterior algebra.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d--7.f, for projective orbits and linear actions.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d--7.f, for projective orbits and linear actions.
 -/
 
 public section
@@ -59,7 +62,8 @@ variable {R H M N P : Type*} [CommSemiring R] [CommSemiring H] [Bialgebra R H]
 
 variable (R H M) in
 /-- The coaction of the symmetric algebra of a comodule, as an algebra homomorphism: it sends a
-generator `ι m` to `ι m₍₀₎ ⊗ m₍₁₎`, the coaction of `m` followed by the inclusion of generators. -/
+generator $`\iota m` to $`\iota m_{(0)} \otimes m_{(1)}`, the coaction of $`m` followed by the
+inclusion of generators. -/
 noncomputable def symmetricAlgebraCoact :
     SymmetricAlgebra R M →ₐ[R] SymmetricAlgebra R M ⊗[R] H :=
   SymmetricAlgebra.lift
@@ -71,7 +75,7 @@ theorem symmetricAlgebraCoact_ι (m : M) :
       (SymmetricAlgebra.ι R M).rTensor H (coact (R := R) (C := H) m) :=
   SymmetricAlgebra.lift_ι_apply _ _
 
-/-- Coassociativity of `symmetricAlgebraCoact`, as an equality of algebra homomorphisms. -/
+/-- Coassociativity of {name}`symmetricAlgebraCoact`, as an equality of algebra homomorphisms. -/
 private theorem symmetricAlgebraCoact_coassoc_algHom :
     (Algebra.TensorProduct.assoc R R R (SymmetricAlgebra R M) H H).toAlgHom.comp
         ((Algebra.TensorProduct.map (symmetricAlgebraCoact R H M) (AlgHom.id R H)).comp
@@ -138,10 +142,10 @@ private theorem symmetricAlgebraCoact_counit :
 
 variable (R H M) in
 /-- The symmetric algebra of a right comodule over a commutative bialgebra, with the
-multiplicative coaction `symmetricAlgebraCoact`.
+multiplicative coaction {name}`symmetricAlgebraCoact`.
 
-Following `Comodule.tensor`, this is deliberately *not* a global instance. Select it explicitly,
-or register it as a local instance. -/
+Following {name}`Comodule.tensor`, this is deliberately _not_ a global instance. Select it
+explicitly, or register it as a local instance. -/
 @[implicit_reducible]
 noncomputable def symmetricAlgebra : Comodule R H (SymmetricAlgebra R M) where
   coact := (symmetricAlgebraCoact R H M).toLinearMap
@@ -150,7 +154,7 @@ noncomputable def symmetricAlgebra : Comodule R H (SymmetricAlgebra R M) where
 
 attribute [local instance] symmetricAlgebra
 
-/-- The coaction of the symmetric-algebra comodule is `symmetricAlgebraCoact`. -/
+/-- The coaction of the symmetric-algebra comodule is {name}`symmetricAlgebraCoact`. -/
 @[simp]
 theorem symmetricAlgebra_coact :
     coact (R := R) (C := H) (M := SymmetricAlgebra R M) =
@@ -160,7 +164,8 @@ theorem symmetricAlgebra_coact :
 namespace Hom
 
 variable (R H M) in
-/-- The inclusion `ι : M → SymmetricAlgebra R M` of generators, as a comodule morphism. -/
+/-- The inclusion {lean}`(SymmetricAlgebra.ι R M : M → SymmetricAlgebra R M)` of generators, as a
+comodule morphism. -/
 noncomputable def symmetricAlgebraι : Hom R H M (SymmetricAlgebra R M) where
   toLinearMap := SymmetricAlgebra.ι R M
   map_coact := by
@@ -177,8 +182,8 @@ theorem symmetricAlgebraι_apply (m : M) :
     symmetricAlgebraι R H M m = SymmetricAlgebra.ι R M m :=
   (rfl)
 
-/-- The algebra homomorphism `SymmetricAlgebra.map f` induced by a comodule morphism commutes
-with the coactions. -/
+/-- The algebra homomorphism {lean}`SymmetricAlgebra.map R f.toLinearMap` induced by a comodule
+morphism commutes with the coactions. -/
 private theorem symmetricAlgebraCoact_comp_map (f : Hom R H M N) :
     (Algebra.TensorProduct.map (SymmetricAlgebra.map R f.toLinearMap) (AlgHom.id R H)).comp
         (symmetricAlgebraCoact R H M) =
@@ -240,8 +245,8 @@ end Hom
 
 section SymmetricPower
 
-/-- The coaction preserves the symmetric grading: the coaction of a degree-`n` element lies
-in the image of the degree-`n` piece tensored with `H`. -/
+/-- The coaction preserves the symmetric grading: the coaction of a degree-{lean}`n` element lies
+in the image of the degree-{lean}`n` piece tensored with {lean}`H`. -/
 theorem symmetricAlgebraCoact_mem_decomposeTensor {n : ℕ} {x : SymmetricAlgebra R M}
     (hx : x ∈ SymmetricAlgebra.homogeneousSubmodule R M n) :
     symmetricAlgebraCoact R H M x ∈
@@ -266,7 +271,7 @@ theorem symmetricAlgebraCoact_mem_decomposeTensor {n : ℕ} {x : SymmetricAlgebr
     exact SetLike.mul_mem_graded (hι _) hx
 
 variable (R H M) in
-/-- The degree-`n` homogeneous piece as a subcomodule of the symmetric algebra. -/
+/-- The degree-{lean}`n` homogeneous piece as a subcomodule of the symmetric algebra. -/
 noncomputable def symmetricPowerSubcomodule (n : ℕ) : Subcomodule R H (SymmetricAlgebra R M) :=
   Subcomodule.ofSubmodule (SymmetricAlgebra.homogeneousSubmodule R M n) fun _ hx ↦ by
     rw [symmetricAlgebra_coact, AlgHom.toLinearMap_apply, ← LinearMap.rTensor_def,
@@ -289,8 +294,8 @@ section Points
 
 variable (R H M) in
 /-- The coaction of the symmetric-algebra comodule is unital and multiplicative, so the points of
-`H` act on the scalar extension of the symmetric algebra by algebra homomorphisms
-(`IsRightComoduleAlgebra.endOfPointAlgHom`). -/
+{lean}`H` act on the scalar extension of the symmetric algebra by algebra homomorphisms
+({name}`IsRightComoduleAlgebra.endOfPointAlgHom`). -/
 theorem isRightComoduleAlgebra_symmetricAlgebra :
     IsRightComoduleAlgebra (symmetricAlgebra R H M) :=
   .of_toLinearMap_eq_coact symmetricAlgebra_coact.symm

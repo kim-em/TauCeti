@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Torsion
 public import TauCeti.Algebra.Group.Primary.Card
 
 import Mathlib.GroupTheory.NoncommPiCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary decomposition of finite abelian groups
@@ -17,23 +20,23 @@ This file packages the canonical decomposition of a finite abelian group as the 
 prime-primary components. The equivalence sends a tuple of primary elements to their sum in the
 ambient group. It also defines the part of an additive subgroup lying in one primary component.
 
-The proof follows the cardinality argument used by Mathlib's `Sylow.directProductOfNormal`:
-primary components for distinct primes have coprime cardinalities
-(`TauCeti.AddCommGroup.natCard_primaryComponent`), and the product of those cardinalities is the
-cardinality of the group. The equivalence uses Mathlib's canonical
-`AddCommGroup.primaryComponent` subgroups.
+The proof follows the cardinality argument used by Mathlib's
+{name (scope := "Mathlib.GroupTheory.Sylow")}`Sylow.directProductOfNormal`: primary components for
+distinct primes have coprime cardinalities ({name}`TauCeti.AddCommGroup.natCard_primaryComponent`),
+and the product of those cardinalities is the cardinality of the group. The equivalence uses
+Mathlib's canonical {name}`AddCommGroup.primaryComponent` subgroups.
 
 ## Main results
 
-* `AddSubgroup.primaryPart`: the part of a subgroup in one primary component.
-* `TauCeti.AddCommGroup.primaryDecomposition`: a finite abelian group is additively equivalent to
-  the product of its prime-primary components.
-* `TauCeti.AddCommGroup.primaryDecomposition_apply`: the equivalence is the sum of the component
-  inclusions.
+* {forward}`AddSubgroup.primaryPart`: the part of a subgroup in one primary component.
+* {forward}`TauCeti.AddCommGroup.primaryDecomposition`: a finite abelian group is additively
+  equivalent to the product of its prime-primary components.
+* {forward}`TauCeti.AddCommGroup.primaryDecomposition_apply`: the equivalence is the sum of the
+  component inclusions.
 
 ## References
 
-* D. Gorenstein, *Finite Groups*, Chapter 1.
+* D. Gorenstein, _Finite Groups_, Chapter 1.
 -/
 
 public section
@@ -42,7 +45,8 @@ namespace AddSubgroup
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- The `p`-primary part of `H`, regarded as a subgroup of the ambient `p`-primary component. -/
+/-- The {lean}`p`-primary part of {lean}`H`, regarded as a subgroup of the ambient {lean}`p`-primary
+component. -/
 def primaryPart (H : AddSubgroup G) (p : ℕ) :
     AddSubgroup (AddCommGroup.primaryComponent G p) :=
   H.comap (AddCommGroup.primaryComponent G p).subtype

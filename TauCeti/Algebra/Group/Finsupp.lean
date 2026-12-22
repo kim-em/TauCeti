@@ -11,13 +11,15 @@ public import Mathlib.GroupTheory.Divisible
 
 public import Mathlib.Data.Finsupp.SMulWithZero
 
+set_option doc.verso true
+
 /-!
 # Additive group properties of finitely supported functions
 
-Coercion to functions is an injective additive monoid homomorphism `(ι →₀ M) →+ (ι → M)`, so
-finitely supported functions have trivial additive units whenever their values do. For a
-commutative `M` this says that zero-sum-freeness passes to `ι →₀ M`; it is the coefficientwise
-form of zero-sum-freeness for monoid algebras and polynomials.
+Coercion to functions is an injective additive monoid homomorphism from $`\iota \to_0 M` to
+$`\iota \to M`, so finitely supported functions have trivial additive units whenever their values
+do. For a commutative $`M` this says that zero-sum-freeness passes to $`\iota \to_0 M`; it is the
+coefficientwise form of zero-sum-freeness for monoid algebras and polynomials.
 
 Finitely supported functions inherit divisibility under the pointwise action when the scalar
 type has zero and scalar multiplication preserves zero in the values.

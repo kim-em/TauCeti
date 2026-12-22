@@ -10,20 +10,22 @@ public import Mathlib.Algebra.Ring.Rat
 import Mathlib.RingTheory.Localization.Finiteness
 import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Rational spans of additive subgroups
 
-An element of a `ℚ`-module lies in the rational span of an additive subgroup `Q` exactly when some
-positive integer multiple of it lies in `Q`. This denominator-clearing result is used to pass
-from rational spans back to integer lattices.
+An element of a $`\mathbb{Q}`-module lies in the rational span of an additive subgroup $`Q` exactly
+when some positive integer multiple of it lies in $`Q`. This denominator-clearing result is used to
+pass from rational spans back to integer lattices.
 -/
 
 public section
 
 namespace AddSubgroup
 
-/-- An element `x` of a `ℚ`-module lies in the rational span of an additive subgroup `Q` exactly
-when `n • x ∈ Q` for some positive integer `n`. -/
+/-- An element {lean}`x` of a $`\mathbb{Q}`-module lies in the rational span of an additive subgroup
+{lean}`Q` exactly when $`n \cdot x \in Q` for some positive integer $`n`. -/
 theorem mem_rat_span_iff_exists_nsmul_mem {V : Type*} [AddCommGroup V]
     [Module ℚ V] (Q : AddSubgroup V) {x : V} :
     x ∈ Submodule.span ℚ (Q : Set V) ↔ ∃ n : ℕ, 0 < n ∧ n • x ∈ Q := by

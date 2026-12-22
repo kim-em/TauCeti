@@ -9,63 +9,79 @@ public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The permutation representation of a group action on an enumerated set
 
-A group `G` acting on a set `α` with `n` elements permutes them, and choosing an enumeration
-`e : α ≃ Fin n` turns that into a homomorphism `G →* Equiv.Perm (Fin n)`. This file is that
-transport and the price of the choice.
+A group $`G` acting on a set $`\alpha` with $`n` elements permutes them, and choosing an enumeration
+$`e : \alpha \simeq \operatorname{Fin}(n)` turns that into a homomorphism from $`G` to
+{forward_lean}`Equiv.Perm (Fin n)`. This file is that transport and the price of the choice.
 
-The action on `α` is the intrinsic object and needs no choices. A symmetric group does not
-appear until `e` is chosen, and the point is that the choice costs exactly one conjugation and
+The action on $`\alpha` is the intrinsic object and needs no choices. A symmetric group does not
+appear until $`e` is chosen, and the point is that the choice costs exactly one conjugation and
 no more:
 
-* the representation `permutationRepresentation e` depends on `e`;
-* but `permutationRepresentation e'` is conjugate to it inside `Equiv.Perm (Fin n)`, by the
-  re-indexing permutation `e.symm.trans e'` (`permutationRepresentation_eq_conj`), and the same
-  holds of the images (`map_permutationRepresentation_range_conj`).
+* the representation {forward (full := Equiv.permutationRepresentation)}`permutationRepresentation`
+  of $`e` depends on $`e`;
+* but {forward (full := Equiv.permutationRepresentation)}`permutationRepresentation` of $`e'` is
+  conjugate to it inside {forward_lean}`Equiv.Perm (Fin n)`, by the re-indexing permutation
+  $`e' \circ e^{-1}`
+  ({forward (full := Equiv.permutationRepresentation_eq_conj)}`permutationRepresentation_eq_conj`),
+  and the same holds of the images
+  ({forward (full := Equiv.map_permutationRepresentation_range_conj)}`map_permutationRepresentation_range_conj`).
 
 So the action is canonical, while the resulting subgroup of a particular symmetric group is
 canonical only up to conjugacy. This is the same phenomenon as Mathlib's
-`Polynomial.Gal.galActionHom`, which acts on `p.rootSet E` rather than on `Fin p.natDegree` for
-the same reason.
+{name (scope := "Mathlib.FieldTheory.PolynomialGaloisGroup")}`Polynomial.Gal.galActionHom`, which
+acts on {name (scope := "Mathlib.FieldTheory.PolynomialGaloisGroup")}`Polynomial.rootSet` of $`p` in
+$`E` rather than on $`\operatorname{Fin}(\operatorname{natDegree}(p))` for the same reason.
 
-Nothing in the construction uses that the target is `Fin n`, so it is stated for any bijection
-`e : α ≃ β`; the enumerations `e : α ≃ Fin n` are the motivating case.
+Nothing in the construction uses that the target is {forward_lean}`Fin n`, so it is stated for any
+bijection $`e : \alpha \simeq \beta`; the enumerations $`e : \alpha \simeq \operatorname{Fin}(n)`
+are the motivating case.
 
-`permutationRepresentation` needs no hypothesis. When the action is faithful it is injective,
-and `permutationEmbedding` bundles that as the injection `G ↪ S_n` into the ambient symmetric
-group; the isomorphism onto the image is `MonoidHom.ofInjective
-(permutationRepresentation_injective e)`, which needs no wrapper here.
+{forward (full := Equiv.permutationRepresentation)}`permutationRepresentation` needs no hypothesis.
+When the action is faithful it is injective, and
+{forward (full := Equiv.permutationEmbedding)}`permutationEmbedding` bundles that as the injection
+$`G \hookrightarrow S_n` into the ambient symmetric group; the isomorphism onto the image is
+{name}`MonoidHom.ofInjective` applied to
+{forward (full := Equiv.permutationRepresentation_injective)}`permutationRepresentation_injective`
+for $`e`, which needs no wrapper here.
 
-The motivating case is a Galois group permuting the embeddings of a field: `G = M ≃ₐ[F] M`
-acting on `L →ₐ[F] M` by postcomposition (`TauCeti/Algebra/GroupAction/AlgHom.lean`), where
-`TauCeti/FieldTheory/Normal/Embeddings.lean` supplies faithfulness from the generation
-hypothesis as `faithfulSMul_of_normalClosure_eq_top`.
+The motivating case is a Galois group permuting the embeddings of a field: the group $`G` of
+$`F`-algebra automorphisms of $`M` acting on the $`F`-algebra homomorphisms from $`L` to $`M` by
+postcomposition ({module -checked}`TauCeti.Algebra.GroupAction.AlgHom`), where
+{module -checked}`TauCeti.FieldTheory.Normal.Embeddings` supplies faithfulness from the generation
+hypothesis as
+{name (scope := "TauCeti.FieldTheory.Normal.Embeddings")}`faithfulSMul_of_normalClosure_eq_top`.
 
 ## Main results
 
-* `Equiv.permutationRepresentation`: the representation `G →* Equiv.Perm β` attached to a
-  bijection `e : α ≃ β`, such as an enumeration of `α`.
-* `Equiv.permutationRepresentation_apply`: it acts by `i ↦ e (g • e.symm i)`.
-* `Equiv.permutationRepresentation_injective`: it is injective when the action is faithful.
-* `Equiv.permutationEmbedding`: the injection `G ↪ Equiv.Perm β`, with
-  `Equiv.permutationEmbedding_apply` identifying its values.
-* `Equiv.permutationRepresentation_eq_conj` and
-  `Equiv.map_permutationRepresentation_range_conj`: replacing the enumeration conjugates the
-  representation, and its image.
-* `Equiv.permutationRepresentation_eq_of_map_smul`: an enumeration carrying the action to a
-  given homomorphism `ρ : G →* Equiv.Perm β` recovers `ρ`.
-* `Equiv.card_filter_permutationRepresentation_apply_eq_self`: the permutation of `g` has as many
-  fixed indices as `g` has fixed points.
-* `Equiv.ker_permutationRepresentation`, `Equiv.comap_stabilizer_permutationRepresentation` and
-  `Equiv.isPretransitive_range_permutationRepresentation_iff`: the kernel, the point stabilisers
-  and the transitivity of the representation are those of the action.
-* `Equiv.natCard_range_permutationRepresentation`: a faithful representation has as many elements
-  as `G`.
-* `Equiv.not_exists_map_conj_range_permutationRepresentation_eq`: faithful representations of a
-  commutative and a non-commutative group have non-conjugate images.
+* {forward}`Equiv.permutationRepresentation`: the representation from $`G` to
+  {forward_lean}`Equiv.Perm β` attached to a bijection $`e : \alpha \simeq \beta`, such as an
+  enumeration of $`\alpha`.
+* {forward}`Equiv.permutationRepresentation_apply`: it acts by $`i \mapsto e(g \cdot e^{-1}(i))`.
+* {forward}`Equiv.permutationRepresentation_injective`: it is injective when the action is faithful.
+* {forward}`Equiv.permutationEmbedding`: the injection {forward_lean}`G ↪ Equiv.Perm β`, with
+  {forward}`Equiv.permutationEmbedding_apply` identifying its values.
+* {forward}`Equiv.permutationRepresentation_eq_conj` and
+  {forward}`Equiv.map_permutationRepresentation_range_conj`: replacing the enumeration conjugates
+  the representation, and its image.
+* {forward}`Equiv.permutationRepresentation_eq_of_map_smul`: an enumeration carrying the action to a
+  given homomorphism $`\rho` from $`G` to {forward_lean}`Equiv.Perm β` recovers $`\rho`.
+* {forward}`Equiv.card_filter_permutationRepresentation_apply_eq_self`: the permutation of $`g` has
+  as many fixed indices as $`g` has fixed points.
+* {forward}`Equiv.ker_permutationRepresentation`,
+  {forward}`Equiv.comap_stabilizer_permutationRepresentation` and
+  {forward}`Equiv.isPretransitive_range_permutationRepresentation_iff`: the kernel, the point
+  stabilisers and the transitivity of the representation are those of the action.
+* {forward}`Equiv.natCard_range_permutationRepresentation`: a faithful representation has as many
+  elements as $`G`.
+* {forward}`Equiv.not_exists_map_conj_range_permutationRepresentation_eq`: faithful representations
+  of a commutative and a non-commutative group have non-conjugate images.
 
 -/
 
@@ -78,13 +94,13 @@ namespace Equiv
 variable {G α : Type*} [Group G] [MulAction G α]
 variable {β : Type*}
 
-/-- **The permutation representation of a group action, read through an enumeration `e`.** The
-action on `α` is canonical; `e` only names the points. -/
+/-- *The permutation representation of a group action, read through an enumeration {lean}`e`.* The
+action on {lean}`α` is canonical; {lean}`e` only names the points. -/
 def permutationRepresentation (e : α ≃ β) : G →* Equiv.Perm β :=
   (Equiv.permCongrHom e).toMonoidHom.comp (MulAction.toPermHom G α)
 
-/-- **The transported permutation sends an index to the index of its translate**: `i` names the
-point `e.symm i`, and its image names `g • e.symm i`. -/
+/-- *The transported permutation sends an index to the index of its translate*: {lean}`i` names the
+point {lean}`e.symm i`, and its image names {lean}`g • e.symm i`. -/
 @[simp]
 theorem permutationRepresentation_apply (e : α ≃ β) (g : G) (i : β) :
     permutationRepresentation e g i = e (g • e.symm i) := by
@@ -92,35 +108,37 @@ theorem permutationRepresentation_apply (e : α ≃ β) (g : G) (i : β) :
     Equiv.permCongrHom_coe, Equiv.permCongr_apply, MulAction.toPermHom_apply,
     MulAction.toPerm_apply]
 
-/-- **`G` embeds in `Equiv.Perm β`** when the action is faithful: an element acting trivially on
-the enumerated points fixes every point, hence is the identity. -/
+/-- *{lean}`G` embeds in {lean}`Equiv.Perm β`* when the action is faithful: an element acting
+trivially on the enumerated points fixes every point, hence is the identity. -/
 theorem permutationRepresentation_injective [FaithfulSMul G α] (e : α ≃ β) :
     Function.Injective (permutationRepresentation (G := G) e) :=
   (e.permCongrHom.toEquiv.comp_injective _).2 MulAction.toPerm_injective
 
-/-- **`G` injects into `Equiv.Perm β`**, for an enumeration `e` of the points and a faithful
-action on them. A consumer wanting the isomorphism onto the image instead writes
-`MonoidHom.ofInjective (permutationRepresentation_injective e)`. -/
+/-- *{lean}`G` injects into {lean}`Equiv.Perm β`*, for an enumeration {lean}`e` of the points and a
+faithful action on them. A consumer wanting the isomorphism onto the image instead writes
+{name}`MonoidHom.ofInjective` applied to
+{forward (full := Equiv.permutationRepresentation_injective)}`permutationRepresentation_injective`
+for $`e`. -/
 def permutationEmbedding [FaithfulSMul G α] (e : α ≃ β) : G ↪ Equiv.Perm β :=
   ⟨permutationRepresentation e, permutationRepresentation_injective e⟩
 
-/-- **The embedding acts as the representation.** -/
+/-- *The embedding acts as the representation.* -/
 @[simp]
 theorem permutationEmbedding_apply [FaithfulSMul G α] (e : α ≃ β) (g : G) :
     permutationEmbedding e g = permutationRepresentation e g :=
   (rfl)
 
-/-- **Replacing the enumeration conjugates the representation inside `Equiv.Perm β`**, by the
-re-indexing permutation `e.symm.trans e'`. The subgroup of `Equiv.Perm β` is therefore well
-defined only up to conjugacy, while the action on `α` itself is canonical. -/
+/-- *Replacing the enumeration conjugates the representation inside {lean}`Equiv.Perm β`*, by the
+re-indexing permutation {lean}`e.symm.trans e'`. The subgroup of {lean}`Equiv.Perm β` is therefore
+well defined only up to conjugacy, while the action on {lean}`α` itself is canonical. -/
 theorem permutationRepresentation_eq_conj (e e' : α ≃ β) (g : G) :
     permutationRepresentation e' g =
       (e.symm.trans e') * permutationRepresentation e g * (e.symm.trans e')⁻¹ := by
   ext i
   simp [Equiv.Perm.mul_apply]
 
-/-- **The represented subgroups of `Equiv.Perm β` are conjugate**, by the same re-indexing
-permutation. This is the subgroup-level form of `permutationRepresentation_eq_conj`, and it is
+/-- *The represented subgroups of {lean}`Equiv.Perm β` are conjugate*, by the same re-indexing
+permutation. This is the subgroup-level form of {name}`permutationRepresentation_eq_conj`, and it is
 what makes "canonical up to conjugacy" a statement about the image rather than about individual
 elements. -/
 theorem map_permutationRepresentation_range_conj (e e' : α ≃ β) :
@@ -130,30 +148,30 @@ theorem map_permutationRepresentation_range_conj (e e' : α ≃ β) :
   simp only [permutationRepresentation, ← MonoidHom.map_range]
   exact (Equiv.map_permCongrHom_eq_map_conj e e' _).symm
 
-/-- **An equivariant enumeration recovers the representation.** If `e` carries the action of `G`
-on `α` to the action of `G` on `β` through `ρ`, then `ρ` is the permutation representation
-read through `e`. -/
+/-- *An equivariant enumeration recovers the representation.* If {lean}`e` carries the action of
+{lean}`G` on {lean}`α` to the action of {lean}`G` on {lean}`β` through {lean}`ρ`, then {lean}`ρ` is
+the permutation representation read through {lean}`e`. -/
 theorem permutationRepresentation_eq_of_map_smul (e : α ≃ β) {ρ : G →* Equiv.Perm β}
     (he : ∀ (g : G) (x : α), e (g • x) = ρ g (e x)) : permutationRepresentation e = ρ := by
   ext g i
   simp [he]
 
-/-- **Fixed indices are fixed points**: read through `e`, the permutation of `g` has as many fixed
-indices as `g` has fixed points in `α`. -/
+/-- *Fixed indices are fixed points*: read through {lean}`e`, the permutation of {lean}`g` has as
+many fixed indices as {lean}`g` has fixed points in {lean}`α`. -/
 theorem card_filter_permutationRepresentation_apply_eq_self [Fintype β] [DecidableEq β]
     (e : α ≃ β) (g : G) :
     #{i | permutationRepresentation e g i = i} = Nat.card {x : α // g • x = x} := by
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   exact Nat.card_congr (e.subtypeEquiv fun x ↦ by simp).symm
 
-/-- **The kernel does not depend on the enumeration**: it is the kernel of the action. -/
+/-- *The kernel does not depend on the enumeration*: it is the kernel of the action. -/
 @[simp]
 theorem ker_permutationRepresentation (e : α ≃ β) :
     (permutationRepresentation (G := G) e).ker = (MulAction.toPermHom G α).ker :=
   MonoidHom.ker_comp_of_injective _ _ (Equiv.permCongrHom e).injective
 
-/-- **The point stabilisers of the representation are those of the action**: the stabiliser of
-the index `e x` pulls back to the stabiliser of `x`. -/
+/-- *The point stabilisers of the representation are those of the action*: the stabiliser of
+the index {lean}`e x` pulls back to the stabiliser of {lean}`x`. -/
 @[simp]
 theorem comap_stabilizer_permutationRepresentation (e : α ≃ β) (x : α) :
     (MulAction.stabilizer (Equiv.Perm β) (e x)).comap
@@ -162,7 +180,7 @@ theorem comap_stabilizer_permutationRepresentation (e : α ≃ β) (x : α) :
   ext g
   simp [MulAction.mem_stabilizer_iff]
 
-/-- **The representation is transitive exactly when the action is.** -/
+/-- *The representation is transitive exactly when the action is.* -/
 @[simp]
 theorem isPretransitive_range_permutationRepresentation_iff (e : α ≃ β) :
     MulAction.IsPretransitive (permutationRepresentation (G := G) e).range (β) ↔
@@ -170,14 +188,14 @@ theorem isPretransitive_range_permutationRepresentation_iff (e : α ≃ β) :
   rw [permutationRepresentation, MonoidHom.range_comp, Equiv.isPretransitive_map_permCongrHom_iff,
     MulAction.isPretransitive_range_toPermHom_iff]
 
-/-- **A faithful representation has as many elements as `G`**, since it is injective. -/
+/-- *A faithful representation has as many elements as {lean}`G`*, since it is injective. -/
 theorem natCard_range_permutationRepresentation [FaithfulSMul G α] (e : α ≃ β) :
     Nat.card (permutationRepresentation (G := G) e).range = Nat.card G :=
   (Nat.card_congr (MonoidHom.ofInjective (permutationRepresentation_injective e)).toEquiv).symm
 
-/-- **Faithful representations of a commutative and a non-commutative group are not conjugate.** A
-conjugate of the image of the commutative group `G` is commutative, while the image of `Γ` is
-isomorphic to `Γ`. -/
+/-- *Faithful representations of a commutative and a non-commutative group are not conjugate.* A
+conjugate of the image of the commutative group {lean}`G` is commutative, while the image of
+{lean}`Γ` is isomorphic to {lean}`Γ`. -/
 theorem not_exists_map_conj_range_permutationRepresentation_eq {Γ α' : Type*} [Group Γ]
     [MulAction Γ α'] [FaithfulSMul Γ α'] [IsMulCommutative G] (e : α ≃ β) (f : α' ≃ β)
     (hΓ : ¬ IsMulCommutative Γ) :

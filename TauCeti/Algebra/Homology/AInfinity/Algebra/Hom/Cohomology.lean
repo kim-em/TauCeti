@@ -6,62 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of a morphism of A-infinity algebras
 
-The linear part `f₁` of a morphism of `A∞` algebras is a chain map for the unary operations, so it
-carries cycles to cycles and boundaries to boundaries and descends to cohomology.  It is *not* a
-morphism of algebras at the chain level: the arity-two component equation only says that the
-defect `f₁(m₂(a,b)) - m₂(f₁a, f₁b)` is a unary boundary, produced by the arity-two component `f₂`.
-On cohomology that defect disappears, so the induced map is a morphism of the nonunital
-cohomology algebras.
+The linear part $`f_1` of a morphism of $`A_\infty` algebras is a chain map for the unary
+operations, so it carries cycles to cycles and boundaries to boundaries and descends to cohomology.
+It is _not_ a morphism of algebras at the chain level: the arity-two component equation only says
+that the defect $`f_1(m_2(a,b)) - m_2(f_1a, f_1b)` is a unary boundary, produced by the arity-two
+component $`f_2`. On cohomology that defect disappears, so the induced map is a morphism of the
+nonunital cohomology algebras.
 
-This is the invariance that makes cohomology usable for `A∞` algebras, and it is what the notion
-of a quasi-isomorphism rests on: a morphism whose induced map on cohomology is bijective.
+This is the invariance that makes cohomology usable for $`A_\infty` algebras, and it is what the
+notion of a quasi-isomorphism rests on: a morphism whose induced map on cohomology is bijective.
 
-The arity-two component equation is read off the bar-differential equation `b_B F = F b_A` on a
+The arity-two component equation is read off the bar-differential equation $`b_B F = F b_A` on a
 two-letter word, using that a tensor word is determined by its letter component and its
-deconcatenation.  Only the suspended arity-two Taylor component of `F` is needed, and it enters
+deconcatenation.  Only the suspended arity-two Taylor component of $`F` is needed, and it enters
 solely through the boundary it produces.
 
 ## Main definitions
 
-* `TauCeti.AInfinityHom.cyclesMap`: the linear part restricted to cycles.
-* `TauCeti.AInfinityHom.cohomologyMap`: the induced morphism of nonunital cohomology algebras.
-* `NonUnitalAlgHom.cohomologyStrictHom`: a degree-preserving morphism of cohomology
-  algebras as a strict morphism of the cohomology `A∞` algebras.
-* `TauCeti.AInfinityHom.cohomologyStrictHom`: the induced map as a strict morphism of the
-  cohomology `A∞` algebras.
-* `TauCeti.AInfinityHom.IsQuasiIso`: a morphism inducing a bijection on cohomology.
+* {forward}`TauCeti.AInfinityHom.cyclesMap`: the linear part restricted to cycles.
+* {forward}`TauCeti.AInfinityHom.cohomologyMap`: the induced morphism of nonunital cohomology
+  algebras.
+* {forward}`NonUnitalAlgHom.cohomologyStrictHom`: a degree-preserving morphism of cohomology
+  algebras as a strict morphism of the cohomology $`A_\infty` algebras.
+* {forward}`TauCeti.AInfinityHom.cohomologyStrictHom`: the induced map as a strict morphism of the
+  cohomology $`A_\infty` algebras.
+* {forward}`TauCeti.AInfinityHom.IsQuasiIso`: a morphism inducing a bijection on cohomology.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.linearPart_m_two_sub_mem_boundaries`: on cycles the linear part is
+* {forward}`TauCeti.AInfinityHom.linearPart_m_two_sub_mem_boundaries`: on cycles the linear part is
   multiplicative up to a boundary.
-* `TauCeti.AInfinityHom.cohomologyMap_cohomologyClass`: the induced map sends the class of a cycle
-  to the class of its image.
-* `TauCeti.AInfinityHom.cohomologyMap_mem_cohomologyGrading_piece`: the induced map preserves the
-  grading of cohomology.
-* `TauCeti.AInfinityHom.cohomologyMap_id` and `TauCeti.AInfinityHom.cohomologyMap_comp`: passage to
-  cohomology preserves identities and composition.
-* `TauCeti.AInfinityHom.cohomologyStrictHom_id` and
-  `TauCeti.AInfinityHom.cohomologyStrictHom_comp`: the same laws for strict cohomology morphisms.
-* `TauCeti.AInfinityHom.isQuasiIso_iff_forall_cycles`: the quasi-isomorphism condition stated on
-  cycles and boundaries.
-* `TauCeti.AInfinityHom.isQuasiIso_id` and `TauCeti.AInfinityHom.IsQuasiIso.comp`: identities are
-  quasi-isomorphisms and quasi-isomorphisms compose.
-* `TauCeti.AInfinityHom.IsQuasiIso.of_precomp` and `TauCeti.AInfinityHom.IsQuasiIso.of_postcomp`:
-  quasi-isomorphisms satisfy two out of three.
-* `TauCeti.AInfinityHom.IsQuasiIso.cohomologyStrictHomInv`: a quasi-isomorphism induces an inverse
-  strict quasi-isomorphism between its cohomology `A∞` algebras.
-* `TauCeti.AInfinityHom.IsQuasiIso.isQuasiIso_cohomologyStrictHom`: the forward strict
+* {forward}`TauCeti.AInfinityHom.cohomologyMap_cohomologyClass`: the induced map sends the class of
+  a cycle to the class of its image.
+* {forward}`TauCeti.AInfinityHom.cohomologyMap_mem_cohomologyGrading_piece`: the induced map
+  preserves the grading of cohomology.
+* {forward}`TauCeti.AInfinityHom.cohomologyMap_id` and
+  {forward}`TauCeti.AInfinityHom.cohomologyMap_comp`: passage to cohomology preserves identities and
+  composition.
+* {forward}`TauCeti.AInfinityHom.cohomologyStrictHom_id` and
+  {forward}`TauCeti.AInfinityHom.cohomologyStrictHom_comp`: the same laws for strict cohomology
+  morphisms.
+* {forward}`TauCeti.AInfinityHom.isQuasiIso_iff_forall_cycles`: the quasi-isomorphism condition
+  stated on cycles and boundaries.
+* {forward}`TauCeti.AInfinityHom.isQuasiIso_id` and {forward}`TauCeti.AInfinityHom.IsQuasiIso.comp`:
+  identities are quasi-isomorphisms and quasi-isomorphisms compose.
+* {forward}`TauCeti.AInfinityHom.IsQuasiIso.of_precomp` and
+  {forward}`TauCeti.AInfinityHom.IsQuasiIso.of_postcomp`: quasi-isomorphisms satisfy two out of
+  three.
+* {forward}`TauCeti.AInfinityHom.IsQuasiIso.cohomologyStrictHomInv`: a quasi-isomorphism induces an
+  inverse strict quasi-isomorphism between its cohomology $`A_\infty` algebras.
+* {forward}`TauCeti.AInfinityHom.IsQuasiIso.isQuasiIso_cohomologyStrictHom`: the forward strict
   cohomology morphism is a quasi-isomorphism too.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -93,7 +100,7 @@ private theorem coe_castStrictHom {𝒜 𝒜' : AInfinityAlgebra R A}
   rfl
 
 /-- A degree-preserving morphism between cohomology algebras is a strict morphism between the
-corresponding cohomology `A∞` algebras. -/
+corresponding cohomology $`A_\infty` algebras. -/
 noncomputable def cohomologyStrictHom (φ : 𝒜.Cohomology →ₙₐ[R] ℬ.Cohomology)
     (hφ : ∀ {p : ℤ} {c : 𝒜.Cohomology}, c ∈ 𝒜.cohomologyGrading.piece p →
       φ c ∈ ℬ.cohomologyGrading.piece p) :
@@ -107,7 +114,8 @@ noncomputable def cohomologyStrictHom (φ : 𝒜.Cohomology →ₙₐ[R] ℬ.Coh
         map_mem' := hφ
         map_d' := fun _ ↦ by simp only [LinearMap.zero_apply, map_zero] })
 
-/-- The strict morphism of cohomology `A∞` algebras induced by `φ` is `φ` itself. -/
+/-- The strict morphism of cohomology $`A_\infty` algebras induced by {lean}`φ` is {lean}`φ` itself.
+-/
 @[simp]
 theorem coe_cohomologyStrictHom (φ : 𝒜.Cohomology →ₙₐ[R] ℬ.Cohomology) (hφ) :
     ⇑(φ.cohomologyStrictHom hφ) = φ := by
@@ -133,8 +141,8 @@ variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} {CC : AInfinity
 
 /-! ### The arity-two component equation -/
 
-/-- The suspended arity-two Taylor component of an `A∞` morphism, as a bilinear map.  It is used
-only to exhibit the multiplicative defect of the linear part as a boundary. -/
+/-- The suspended arity-two Taylor component of an $`A_\infty` morphism, as a bilinear map. It is
+used only to exhibit the multiplicative defect of the linear part as a boundary. -/
 private noncomputable def taylorTwo (f : AInfinityHom AA BB) : A →ₗ[R] A →ₗ[R] B :=
   ((ReducedTensorWords.prepend R A).compr₂ f.taylor).compl₂ (ReducedTensorWords.ofLetter R A)
 
@@ -145,8 +153,8 @@ private theorem taylorTwo_apply (f : AInfinityHom AA BB) (a b : A) :
   rw [taylorTwo, LinearMap.compl₂_apply, LinearMap.compr₂_apply,
     ReducedTensorWords.prepend_ofLetter]
 
-/-- The bar map of an `A∞` morphism on a two-letter word: the two letters are either both kept,
-or collapsed by the arity-two component. -/
+/-- The bar map of an $`A_\infty` morphism on a two-letter word: the two letters are either both
+kept, or collapsed by the arity-two component. -/
 private theorem barMap_of_two (f : AInfinityHom AA BB) (a b : A) :
     f.barMap (ReducedTensorWords.of R A (2 : ℕ+) (PiTensorProduct.tprod R ![a, b])) =
       ReducedTensorWords.ofLetter R B (f.taylorTwo a b) +
@@ -238,21 +246,21 @@ private theorem linearPart_m_two_sub_eq (f : AInfinityHom AA BB) (a b : A) :
 
 /-! ### Cycles, boundaries, and cohomology -/
 
-/-- The linear part of an `A∞` morphism carries cycles to cycles. -/
+/-- The linear part of an $`A_\infty` morphism carries cycles to cycles. -/
 theorem linearPart_mem_cycles (f : AInfinityHom AA BB) {x : A} (hx : x ∈ AA.cycles) :
     f.linearPart x ∈ BB.cycles := by
   rw [AInfinityAlgebra.mem_cycles] at hx ⊢
   rw [← f.linearPart_m_one, hx, map_zero]
 
-/-- The linear part of an `A∞` morphism carries boundaries to boundaries. -/
+/-- The linear part of an $`A_\infty` morphism carries boundaries to boundaries. -/
 theorem linearPart_mem_boundaries (f : AInfinityHom AA BB) {x : A} (hx : x ∈ AA.boundaries) :
     f.linearPart x ∈ BB.boundaries := by
   rw [AInfinityAlgebra.mem_boundaries] at hx ⊢
   obtain ⟨y, rfl⟩ := hx
   exact ⟨f.linearPart y, (f.linearPart_m_one y).symm⟩
 
-/-- On cycles the linear part of an `A∞` morphism is multiplicative up to a boundary: the defect
-is the unary boundary of the arity-two component. -/
+/-- On cycles the linear part of an $`A_\infty` morphism is multiplicative up to a boundary: the
+defect is the unary boundary of the arity-two component. -/
 theorem linearPart_m_two_sub_mem_boundaries (f : AInfinityHom AA BB) {a b : A}
     (ha : a ∈ AA.cycles) (hb : b ∈ AA.cycles) :
     f.linearPart (AA.m 2 ![a, b]) - BB.m 2 ![f.linearPart a, f.linearPart b] ∈ BB.boundaries := by
@@ -263,11 +271,11 @@ theorem linearPart_m_two_sub_mem_boundaries (f : AInfinityHom AA BB) {a b : A}
     sub_zero, add_zero]
   exact BB.mem_boundaries.mpr ⟨f.taylorTwo (AA.grading.koszulTwist 1 a) b, rfl⟩
 
-/-- The linear part of an `A∞` morphism, restricted to cycles. -/
+/-- The linear part of an $`A_\infty` morphism, restricted to cycles. -/
 noncomputable def cyclesMap (f : AInfinityHom AA BB) : AA.cycles →ₗ[R] BB.cycles :=
   f.linearPart.restrict fun _ hx ↦ f.linearPart_mem_cycles hx
 
-/-- The cycle produced by `cyclesMap` is the linear part of the underlying cycle. -/
+/-- The cycle produced by {name}`cyclesMap` is the linear part of the underlying cycle. -/
 @[simp]
 theorem coe_cyclesMap (f : AInfinityHom AA BB) (x : AA.cycles) :
     (f.cyclesMap x : B) = f.linearPart x := (rfl)
@@ -286,9 +294,9 @@ private theorem mapQ_cohomologyClass (f : AInfinityHom AA BB) {x : A} (hx : x �
     Subtype.ext (f.coe_cyclesMap ⟨x, hx⟩)
   rw [AA.cohomologyClass_eq_mk, Submodule.mapQ_apply, hc, ← BB.cohomologyClass_eq_mk]
 
-/-- The morphism of nonunital cohomology algebras induced by an `A∞` morphism.  Multiplicativity
-is not an identity of the linear part: it holds on cohomology because the arity-two component
-makes the defect a boundary. -/
+/-- The morphism of nonunital cohomology algebras induced by an $`A_\infty` morphism.
+Multiplicativity is not an identity of the linear part: it holds on cohomology because the arity-two
+component makes the defect a boundary. -/
 noncomputable def cohomologyMap (f : AInfinityHom AA BB) :
     AA.Cohomology →ₙₐ[R] BB.Cohomology where
   toFun := Submodule.mapQ AA.boundariesInCycles BB.boundariesInCycles f.cyclesMap
@@ -312,7 +320,7 @@ theorem cohomologyMap_cohomologyClass (f : AInfinityHom AA BB) {x : A} (hx : x �
       BB.cohomologyClass (f.linearPart_mem_cycles hx) :=
   f.mapQ_cohomologyClass hx
 
-/-- The map induced on cohomology by an `A∞` morphism preserves degrees. -/
+/-- The map induced on cohomology by an $`A_\infty` morphism preserves degrees. -/
 theorem cohomologyMap_mem_cohomologyGrading_piece (f : AInfinityHom AA BB) {p : ℤ}
     {c : AA.Cohomology} (hc : c ∈ AA.cohomologyGrading.piece p) :
     f.cohomologyMap c ∈ BB.cohomologyGrading.piece p := by
@@ -320,20 +328,20 @@ theorem cohomologyMap_mem_cohomologyGrading_piece (f : AInfinityHom AA BB) {p : 
   rw [cohomologyMap_cohomologyClass]
   exact BB.cohomologyClass_mem_cohomologyGrading_piece _ (f.linearPart_mem hxp)
 
-/-- The map induced on cohomology by an `A∞` morphism, as a strict morphism of the cohomology `A∞`
-algebras. -/
+/-- The map induced on cohomology by an $`A_\infty` morphism, as a strict morphism of the cohomology
+$`A_\infty` algebras. -/
 noncomputable def cohomologyStrictHom (f : AInfinityHom AA BB) :
     AInfinityStrictHom AA.cohomologyAInfinityAlgebra BB.cohomologyAInfinityAlgebra :=
   f.cohomologyMap.cohomologyStrictHom f.cohomologyMap_mem_cohomologyGrading_piece
 
-/-- The strict morphism of cohomology `A∞` algebras induced by `f` is the map induced on
-cohomology. -/
+/-- The strict morphism of cohomology $`A_\infty` algebras induced by {lean}`f` is the map induced
+on cohomology. -/
 @[simp]
 theorem coe_cohomologyStrictHom (f : AInfinityHom AA BB) :
     ⇑f.cohomologyStrictHom = f.cohomologyMap :=
   NonUnitalAlgHom.coe_cohomologyStrictHom _ _
 
-/-- Passage to cohomology sends the identity `A∞` morphism to the identity. -/
+/-- Passage to cohomology sends the identity $`A_\infty` morphism to the identity. -/
 @[simp]
 theorem cohomologyMap_id (AA : AInfinityAlgebra R A) :
     (AInfinityHom.id AA).cohomologyMap = NonUnitalAlgHom.id R AA.Cohomology := by
@@ -343,7 +351,7 @@ theorem cohomologyMap_id (AA : AInfinityAlgebra R A) :
   congr 1
   simp only [linearPart_id, LinearMap.id_apply]
 
-/-- Passage to cohomology preserves composition of `A∞` morphisms. -/
+/-- Passage to cohomology preserves composition of $`A_\infty` morphisms. -/
 @[simp]
 theorem cohomologyMap_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) :
     (g.comp f).cohomologyMap = g.cohomologyMap.comp f.cohomologyMap := by
@@ -373,17 +381,17 @@ theorem cohomologyStrictHom_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA B
 
 /-! ### Quasi-isomorphisms -/
 
-/-- An `A∞` morphism is a quasi-isomorphism when its linear part induces a bijection on
+/-- An $`A_\infty` morphism is a quasi-isomorphism when its linear part induces a bijection on
 cohomology. -/
 def IsQuasiIso (f : AInfinityHom AA BB) : Prop :=
   Function.Bijective f.cohomologyMap
 
-/-- An `A∞` morphism is a quasi-isomorphism exactly when its induced map on cohomology is
+/-- An $`A_\infty` morphism is a quasi-isomorphism exactly when its induced map on cohomology is
 bijective. -/
 theorem isQuasiIso_def (f : AInfinityHom AA BB) :
     f.IsQuasiIso ↔ Function.Bijective f.cohomologyMap := Iff.rfl
 
-/-- **The quasi-isomorphism criterion on cycles.**  An `A∞` morphism is a quasi-isomorphism
+/-- *The quasi-isomorphism criterion on cycles.*  An $`A_\infty` morphism is a quasi-isomorphism
 exactly when every cycle of the target differs from the image of a cycle by a boundary, and every
 cycle whose image is a boundary is itself a boundary. -/
 theorem isQuasiIso_iff_forall_cycles (f : AInfinityHom AA BB) :
@@ -411,25 +419,25 @@ theorem isQuasiIso_iff_forall_cycles (f : AInfinityHom AA BB) :
       exact ⟨AA.cohomologyClass hx, by
         rwa [cohomologyMap_cohomologyClass, BB.cohomologyClass_eq_iff]⟩
 
-/-- The identity `A∞` morphism is a quasi-isomorphism. -/
+/-- The identity $`A_\infty` morphism is a quasi-isomorphism. -/
 @[simp]
 theorem isQuasiIso_id (AA : AInfinityAlgebra R A) : (AInfinityHom.id AA).IsQuasiIso := by
   rw [IsQuasiIso, cohomologyMap_id]
   exact Function.bijective_id
 
-/-- Quasi-isomorphisms of `A∞` algebras are closed under composition. -/
+/-- Quasi-isomorphisms of $`A_\infty` algebras are closed under composition. -/
 theorem IsQuasiIso.comp {g : AInfinityHom BB CC} {f : AInfinityHom AA BB} (hg : g.IsQuasiIso)
     (hf : f.IsQuasiIso) : (g.comp f).IsQuasiIso := by
   rw [IsQuasiIso, cohomologyMap_comp, NonUnitalAlgHom.coe_comp]
   exact Function.Bijective.comp hg hf
 
-/-- Two out of three: if `f` and `g ∘ f` are quasi-isomorphisms, then so is `g`. -/
+/-- Two out of three: if {lean}`f` and $`g \circ f` are quasi-isomorphisms, then so is {lean}`g`. -/
 theorem IsQuasiIso.of_precomp {g : AInfinityHom BB CC} {f : AInfinityHom AA BB}
     (hf : f.IsQuasiIso) (hgf : (g.comp f).IsQuasiIso) : g.IsQuasiIso := by
   rw [IsQuasiIso, cohomologyMap_comp, NonUnitalAlgHom.coe_comp] at hgf
   exact (Function.Bijective.of_comp_iff _ hf).1 hgf
 
-/-- Two out of three: if `g` and `g ∘ f` are quasi-isomorphisms, then so is `f`. -/
+/-- Two out of three: if {lean}`g` and $`g \circ f` are quasi-isomorphisms, then so is {lean}`f`. -/
 theorem IsQuasiIso.of_postcomp {g : AInfinityHom BB CC} {f : AInfinityHom AA BB}
     (hg : g.IsQuasiIso) (hgf : (g.comp f).IsQuasiIso) : f.IsQuasiIso := by
   rw [IsQuasiIso, cohomologyMap_comp, NonUnitalAlgHom.coe_comp] at hgf
@@ -503,8 +511,9 @@ theorem cohomologyMapInv_mem_cohomologyGrading_piece {f : AInfinityHom AA BB}
   simpa only [cohomologyMapInv_apply, add_zero, LinearEquiv.coe_toLinearMap] using
     he.linearEquiv_symm.map_mem hc
 
-/-- A quasi-isomorphism `AA ⟶ BB` identifies the cohomology `A∞` algebras; this is the strict
-morphism in the backward direction, inverse to the map induced on cohomology. -/
+/-- A quasi-isomorphism from {lean}`AA` to {lean}`BB` identifies the cohomology $`A_\infty`
+algebras; this is the strict morphism in the backward direction, inverse to the map induced on
+cohomology. -/
 noncomputable def cohomologyStrictHomInv {f : AInfinityHom AA BB} (hf : f.IsQuasiIso) :
     AInfinityStrictHom BB.cohomologyAInfinityAlgebra AA.cohomologyAInfinityAlgebra :=
   hf.cohomologyMapInv.cohomologyStrictHom hf.cohomologyMapInv_mem_cohomologyGrading_piece
@@ -539,7 +548,8 @@ theorem cohomologyStrictHom_comp_cohomologyStrictHomInv {f : AInfinityHom AA BB}
     NonUnitalAlgHom.coe_id, id_eq] using
     DFunLike.congr_fun (hf.cohomologyMap_comp_cohomologyMapInv) c
 
-/-- The class map of a cohomology `A∞` algebra is bijective, since its unary operation is zero. -/
+/-- The class map of a cohomology $`A_\infty` algebra is bijective, since its unary operation is
+zero. -/
 private theorem cohomologyModelClass_bijective (AA : AInfinityAlgebra R A) :
     Function.Bijective (fun x : AA.Cohomology =>
       AA.cohomologyAInfinityAlgebra.cohomologyClass (x := x) (by
@@ -584,7 +594,7 @@ private theorem isQuasiIso_cohomologyModelStrictHom
   rw [hcomm]
   exact hB.comp hg
 
-/-- The inverse strict morphism between cohomology `A∞` algebras is a quasi-isomorphism. -/
+/-- The inverse strict morphism between cohomology $`A_\infty` algebras is a quasi-isomorphism. -/
 theorem isQuasiIso_cohomologyStrictHomInv {f : AInfinityHom AA BB} (hf : f.IsQuasiIso) :
     hf.cohomologyStrictHomInv.toAInfinityHom.IsQuasiIso := by
   have heq : (⇑hf.cohomologyMapInv : BB.Cohomology → AA.Cohomology) =

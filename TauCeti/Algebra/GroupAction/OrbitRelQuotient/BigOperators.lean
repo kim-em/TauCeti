@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products over orbits
 
-A group action decomposes its type into orbits: `MulAction.selfEquivSigmaOrbits` sends a point `x`
-to its orbit `ω`, together with `x` as a point of the orbit of the chosen representative `ω.out`.
-Hence a product over the points satisfying a predicate preserved by the group is a product, over
-orbits, of products over the orbits of their representatives.
+A group action decomposes its type into orbits: {name}`MulAction.selfEquivSigmaOrbits` sends a point
+$`x` to its orbit $`\omega`, together with $`x` as a point of the orbit of the chosen representative
+$`\operatorname{out}(\omega)`. Hence a product over the points satisfying a predicate preserved by
+the group is a product, over orbits, of products over the orbits of their representatives.
 
 ## Main results
 
-* `MulAction.prod_subtype_eq_prod_orbit_out`: if `p` is preserved by `G`, the product of `f` over
-  the points satisfying `p` is the product, over the orbits `ω` whose chosen representative
-  satisfies `p`, of the products of `f` over the orbits of the representatives `ω.out`.
+* {forward}`MulAction.prod_subtype_eq_prod_orbit_out`: if $`p` is preserved by $`G`, the product of
+  $`f` over the points satisfying $`p` is the product, over the orbits $`\omega` whose chosen
+  representative satisfies $`p`, of the products of $`f` over the orbits of the representatives
+  $`\operatorname{out}(\omega)`.
 -/
 
 public section
@@ -30,19 +34,21 @@ namespace MulAction
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- `MulAction.selfEquivSigmaOrbits` sends `x` to `x`, as a point of the orbit of the chosen
-representative of its orbit. -/
-@[to_additive (attr := simp) /-- `AddAction.selfEquivSigmaOrbits` sends `x` to `x`, as a point of
-the orbit of the chosen representative of its orbit. -/]
+/-- {name}`MulAction.selfEquivSigmaOrbits` sends {lean}`x` to {lean}`x`, as a point of the orbit of
+the chosen representative of its orbit. -/
+@[to_additive (attr := simp) /-- {name}`AddAction.selfEquivSigmaOrbits` sends {lean}`x` to
+{lean}`x`, as a point of the orbit of the chosen representative of its orbit. -/]
 theorem selfEquivSigmaOrbits_apply_snd_coe (x : X) : ((selfEquivSigmaOrbits G X x).2 : X) = x :=
   rfl
 
-/-- **Products over orbits.** If `p` is preserved by `G`, the product of `f` over the points
-satisfying `p` is the product, over the orbits `ω` whose chosen representative satisfies `p`, of
-the products of `f` over the orbits of the representatives `ω.out`. -/
-@[to_additive /-- **Sums over orbits.** If `p` is preserved by `G`, the sum of `f` over the points
-satisfying `p` is the sum, over the orbits `ω` whose chosen representative satisfies `p`, of the
-sums of `f` over the orbits of the representatives `ω.out`. -/]
+/-- *Products over orbits.* If {lean}`p` is preserved by {lean}`G`, the product of {lean}`f` over
+the points satisfying {lean}`p` is the product, over the orbits $`\omega` whose chosen
+representative satisfies {lean}`p`, of the products of {lean}`f` over the orbits of the
+representatives $`\operatorname{out}(\omega)`. -/
+@[to_additive /-- *Sums over orbits.* If {lean}`p` is preserved by {lean}`G`, the sum of {lean}`f`
+over the points satisfying {lean}`p` is the sum, over the orbits $`\omega` whose chosen
+representative satisfies {lean}`p`, of the sums of {lean}`f` over the orbits of the representatives
+$`\operatorname{out}(\omega)`. -/]
 theorem prod_subtype_eq_prod_orbit_out {M : Type*} [CommMonoid M] {p : X → Prop}
     (hp : ∀ (g : G) (x : X), p x → p (g • x)) [Fintype {x // p x}]
     [Fintype {ω : orbitRel.Quotient G X // p ω.out}]

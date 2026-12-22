@@ -10,24 +10,27 @@ public import TauCeti.Algebra.CrossedProduct.Comparison
 public import TauCeti.Algebra.CrossedProduct.Restriction
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteSubextension
 
+set_option doc.verso true
+
 /-!
 # The cohomology class of a restricted crossed product
 
-Let `E/K` be finite Galois inside `Kˢ`, and let `L` be an intermediate scalar field,
-embedded by `σ : L →ₐ[K] Kˢ` compatibly with the scalar action on `E`. Restricting a
-cocycle of `Aut_K(E)` to `Aut_L(E)` gives a crossed product over `L`. Its image under
-`brauerCohomologyEquiv L` is the restriction of the original inflated cohomology class.
+Let $`E/K` be finite Galois inside $`K^s`, and let $`L` be an intermediate scalar field, embedded by
+$`\sigma`, a $`K`-algebra homomorphism from $`L` to $`K^s`, compatibly with the scalar action on
+$`E`. Restricting a cocycle of $`\operatorname{Aut}_K(E)` to $`\operatorname{Aut}_L(E)` gives a
+crossed product over $`L`. Its image under $`\operatorname{brauerCohomologyEquiv}(L)` is the
+restriction of the original inflated cohomology class.
 
-The statement does not require `L/K` to be normal. To evaluate the comparison over `L`,
-the finite Galois extension `E/L` is transported into `Lˢ`; both its crossed-product
-class and its inflated class are preserved by this transport. Combined with the
-centralizer description of `CrossedProduct.restrictHom`, this supplies the cohomological
-side of scalar-extension naturality of the Brauer comparison.
+The statement does not require $`L/K` to be normal. To evaluate the comparison over $`L`, the finite
+Galois extension $`E/L` is transported into $`L^s`; both its crossed-product class and its inflated
+class are preserved by this transport. Combined with the centralizer description of
+{name (full := TauCeti.CrossedProduct.restrictHom)}`CrossedProduct.restrictHom`, this supplies the
+cohomological side of scalar-extension naturality of the Brauer comparison.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section
@@ -49,7 +52,7 @@ local instance : IsGalois L E := IsGalois.tower_top_of_isGalois K L E
 
 include hσ
 
-/-- A restricted cocycle can be presented over a finite Galois subextension of `Lˢ`,
+/-- A restricted cocycle can be presented over a finite Galois subextension of $`L^s`,
 preserving both the crossed-product Brauer class and the restricted inflated class. -/
 private theorem exists_restricted_galoisCocycle (c : TwoCocycle K E) :
     ∃ g : GaloisCocycle L,
@@ -85,7 +88,7 @@ private theorem exists_restricted_galoisCocycle (c : TwoCocycle K E) :
     exact TwoCocycle.inflateClass_galoisResUnits σ E F e.toRingHom π he' hπ c d hd
 
 /-- The Brauer comparison commutes with restricting a finite Galois cocycle to the
-automorphisms fixing an intermediate scalar field, even when `L/K` is not normal. -/
+automorphisms fixing an intermediate scalar field, even when $`L/K` is not normal. -/
 theorem brauerCohomologyEquiv_restrict_crossedProductClass (c : TwoCocycle K E) :
     brauerCohomologyEquiv L
         (Additive.ofMul (BrauerGroup.crossedProductClass (c.restrict L))) =

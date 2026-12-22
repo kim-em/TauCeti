@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the inversion automorphism
 
-In a commutative group, inversion `MulEquiv.inv G` is an automorphism of order dividing two, so
-its `m`-th power in `MulAut G` raises every element to the sign `(-1)ᵐ`.
+In a commutative group, inversion {name}`MulEquiv.inv` $`G` is an automorphism of order dividing
+two, so its $`m`-th power in {name}`MulAut` $`G` raises every element to the sign $`(-1)^m`.
 
 ## Main results
 
-* `MulEquiv.inv_zpow_apply`: `(MulEquiv.inv G ^ m) x = x ^ (-1)ᵐ`.
+* {forward}`MulEquiv.inv_zpow_apply`: $`(\operatorname{inv}_G^{\,m})(x) = x^{(-1)^m}`.
 -/
 
 public section
 
 namespace MulEquiv
 
-/-- The `m`-th power of the inversion automorphism of a commutative group raises every element to
-the sign `(-1)ᵐ`. -/
+/-- The {lean}`m`-th power of the inversion automorphism of a commutative group raises every element
+to the sign $`(-1)^m`. -/
 @[simp]
 theorem inv_zpow_apply {G : Type*} [DivisionCommMonoid G] (m : ℤ) (x : G) :
     (MulEquiv.inv G ^ m) x = x ^ (m.negOnePow : ℤ) := by

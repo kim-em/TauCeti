@@ -7,31 +7,34 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of products
 
-A family of exact pairs `Xᵢ → Yᵢ → Zᵢ` gives an exact pair `∏ᵢ Xᵢ → ∏ᵢ Yᵢ → ∏ᵢ Zᵢ` of
-componentwise maps. This is the exactness of arbitrary products of abelian groups or modules,
-used for instance to pass from a levelwise exact sequence of towers to the exact sequence of the
-products of their terms. For linear maps the converse holds: a componentwise pair
-`LinearMap.piMap f`, `LinearMap.piMap g` is exact exactly when every `f i`, `g i` is
-(`LinearMap.exact_piMap_iff`).
+A family of exact pairs $`X_i \to Y_i \to Z_i` gives an exact pair
+$`\prod_i X_i \to \prod_i Y_i \to \prod_i Z_i` of componentwise maps. This is the exactness of
+arbitrary products of abelian groups or modules, used for instance to pass from a levelwise exact
+sequence of towers to the exact sequence of the products of their terms. For linear maps the
+converse holds: a componentwise pair {name}`LinearMap.piMap` of $`f`, {name}`LinearMap.piMap` of
+$`g` is exact exactly when every $`f(i)`, $`g(i)` is ({forward}`LinearMap.exact_piMap_iff`).
 -/
 
 public section
 
-/-- Products of exact pairs are exact: if `Xᵢ → Yᵢ → Zᵢ` is exact for every `i`, then so is the
-componentwise pair `∏ᵢ Xᵢ → ∏ᵢ Yᵢ → ∏ᵢ Zᵢ`. -/
+/-- Products of exact pairs are exact: if $`X_i \to Y_i \to Z_i` is exact for every $`i`, then so is
+the componentwise pair $`\prod_i X_i \to \prod_i Y_i \to \prod_i Z_i`. -/
 theorem Function.Exact.piMap {ι : Type*} {X Y Z : ι → Type*} [∀ i, Zero (Z i)]
     {f : ∀ i, X i → Y i} {g : ∀ i, Y i → Z i} (h : ∀ i, Function.Exact (f i) (g i)) :
     Function.Exact (Pi.map f) (Pi.map g) := by
   intro y
   simp only [funext_iff, Pi.map_apply, Pi.zero_apply, h _ _, Set.range_piMap, Set.mem_univ_pi]
 
-/-- **A componentwise pair of linear maps is exact exactly when each component pair is.** For
-families `f i : Mᵢ → Nᵢ` and `g i : Nᵢ → Pᵢ` of linear maps, `LinearMap.piMap f` and
-`LinearMap.piMap g` form an exact pair exactly when `f i`, `g i` does for every `i`. -/
+/-- *A componentwise pair of linear maps is exact exactly when each component pair is.* For
+families $`f i : M_i \to N_i` and $`g i : N_i \to P_i` of linear maps, {lean}`LinearMap.piMap f` and
+{lean}`LinearMap.piMap g` form an exact pair exactly when $`f(i)`, $`g(i)` does for every $`i`. -/
 theorem LinearMap.exact_piMap_iff {R ι : Type*} [Semiring R] {M N P : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, AddCommMonoid (N i)] [∀ i, AddCommMonoid (P i)]
     [∀ i, Module R (M i)] [∀ i, Module R (N i)] [∀ i, Module R (P i)]

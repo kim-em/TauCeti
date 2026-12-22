@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Algebra.Group.Irreducible.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility pulled back along divisibility-reflecting maps
 
-Mathlib's `Irreducible.of_map` pulls irreducibility back along a local monoid homomorphism.
+Mathlib's {name}`Irreducible.of_map` pulls irreducibility back along a local monoid homomorphism.
 Comparison maps such as the inclusion of polynomials into restricted or overconvergent power
-series are not local, but they reflect divisibility by a fixed nonzero element `x`. In a
-commutative monoid with zero and left cancellation this already suffices: if `f x` is
-irreducible, so is `x`.
+series are not local, but they reflect divisibility by a fixed nonzero element $`x`. In a
+commutative monoid with zero and left cancellation this already suffices: if $`f(x)` is
+irreducible, so is $`x`.
 
 ## Main results
 
-* `Irreducible.of_map_of_dvd`: irreducibility of `f x` implies irreducibility of `x`
-  when `f x ∣ f y` implies `x ∣ y`.
+* {forward}`Irreducible.of_map_of_dvd`: irreducibility of $`f(x)` implies irreducibility of $`x`
+  when $`f x \mid f y` implies $`x \mid y`.
 -/
 
 public section
@@ -28,8 +31,9 @@ public section
 variable {M N F : Type*} [CommMonoidWithZero M] [IsLeftCancelMulZero M] [Monoid N]
   [FunLike F M N] [MonoidHomClass F M N]
 
-/-- If a monoid homomorphism `f` reflects divisibility by an element `x`, then `x` is
-irreducible whenever `f x` is. Unlike `Irreducible.of_map`, `f` need not be local. -/
+/-- If a monoid homomorphism {lean}`f` reflects divisibility by an element {lean}`x`, then {lean}`x`
+is irreducible whenever {lean}`f x` is. Unlike {name}`Irreducible.of_map`, {lean}`f` need not be
+local. -/
 theorem Irreducible.of_map_of_dvd {f : F} {x : M}
     (hdvd : ∀ y, f x ∣ f y → x ∣ y) (h : Irreducible (f x)) : Irreducible x := by
   -- `x` is nonzero, since `f 0 = f 0 * f 0` would make the irreducible `f 0` a unit.

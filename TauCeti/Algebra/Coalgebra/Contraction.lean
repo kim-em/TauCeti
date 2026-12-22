@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Contraction of a coassociative coproduct
 

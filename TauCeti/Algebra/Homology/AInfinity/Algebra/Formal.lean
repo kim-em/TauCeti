@@ -6,50 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Formal `A∞` algebras
+# Formal $`A_\infty` algebras
 
-The cohomology `H(A)` of an `A∞` algebra `A` is a graded nonunital algebra, hence an `A∞`
-algebra with zero `m₁`, the cohomology product as `m₂`, and no higher operations; this is
-`AInfinityAlgebra.cohomologyAInfinityAlgebra`, and it is minimal.  The algebra `A` is *formal*
-when it admits an `A∞` quasi-isomorphism to this `A∞` algebra.  Over a field every `A∞`
-quasi-isomorphism has an `A∞` inverse up to homotopy, so there the direction of the
-quasi-isomorphism is immaterial.
-Minimal models are exactly what distinguishes the two notions: a minimal algebra is identified
-with its cohomology as a graded algebra via `m₂`, while formality additionally asks that its higher
+The cohomology $`H(A)` of an $`A_\infty` algebra $`A` is a graded nonunital algebra, hence an
+$`A_\infty` algebra with zero $`m_1`, the cohomology product as $`m_2`, and no higher operations;
+this is
+{name (full := TauCeti.AInfinityAlgebra.cohomologyAInfinityAlgebra)}`AInfinityAlgebra.cohomologyAInfinityAlgebra`,
+and it is minimal. The algebra $`A` is _formal_ when it admits an $`A_\infty` quasi-isomorphism to
+this $`A_\infty` algebra. Over a field every $`A_\infty` quasi-isomorphism has an $`A_\infty`
+inverse up to homotopy, so there the direction of the quasi-isomorphism is immaterial. Minimal
+models are exactly what distinguishes the two notions: a minimal algebra is identified with its
+cohomology as a graded algebra via $`m_2`, while formality additionally asks that its higher
 operations can be removed up to quasi-isomorphism.
 
-Formality is reflected along quasi-isomorphisms: if `A ⟶ B` is a quasi-isomorphism and `B` is
-formal, then so is `A`, because a quasi-isomorphism identifies the two cohomology algebras
-compatibly with their gradings.  A minimal algebra whose operations above arity two vanish is
-formal, since the class map is then a strict isomorphism onto its cohomology; in particular a
+Formality is reflected along quasi-isomorphisms: if $`A \longrightarrow B` is a quasi-isomorphism
+and $`B` is formal, then so is $`A`, because a quasi-isomorphism identifies the two cohomology
+algebras compatibly with their gradings. A minimal algebra whose operations above arity two vanish
+is formal, since the class map is then a strict isomorphism onto its cohomology; in particular a
 graded nonunital algebra with zero differential is formal.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.IsFormal`: existence of an `A∞` quasi-isomorphism to
-  `cohomologyAInfinityAlgebra`.
-* `TauCeti.AInfinityAlgebra.IsMinimal.toCohomology`: the identification of a minimal algebra with
-  its cohomology, as a strict morphism out of any minimal structure with the same grading and `m₂`
-  and no higher operations.
+* {forward}`TauCeti.AInfinityAlgebra.IsFormal`: existence of an $`A_\infty` quasi-isomorphism to
+  {name (full := TauCeti.AInfinityAlgebra.cohomologyAInfinityAlgebra)}`cohomologyAInfinityAlgebra`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.toCohomology`: the identification of a minimal
+  algebra with its cohomology, as a strict morphism out of any minimal structure with the same
+  grading and $`m_2` and no higher operations.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.IsMinimal.isFormal`: a minimal algebra with vanishing higher operations
-  is formal. `TauCeti.IsNonUnitalDGAlgebra.isFormal_toAInfinityAlgebra_of_differential_eq_zero`
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.isFormal`: a minimal algebra with vanishing higher
+  operations is formal.
+  {forward}`TauCeti.IsNonUnitalDGAlgebra.isFormal_toAInfinityAlgebra_of_differential_eq_zero`
   applies this to DG algebras with zero differential.
-* `TauCeti.AInfinityAlgebra.IsFormal.of_isQuasiIso`: formality is reflected along
-  quasi-isomorphisms; `TauCeti.AInfinityHom.IsIso.isFormal_iff` deduces invariance under `A∞`
-  isomorphism.
-* `TauCeti.AInfinityAlgebra.IsMinimal.isFormal_iff_exists_isIso`: a minimal `A∞` structure with
-  the grading and binary operation of a graded algebra is formal exactly when it is `A∞` isomorphic
-  to that graded algebra.
+* {forward}`TauCeti.AInfinityAlgebra.IsFormal.of_isQuasiIso`: formality is reflected along
+  quasi-isomorphisms; {forward}`TauCeti.AInfinityHom.IsIso.isFormal_iff` deduces invariance under
+  $`A_\infty` isomorphism.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.isFormal_iff_exists_isIso`: a minimal $`A_\infty`
+  structure with the grading and binary operation of a graded algebra is formal exactly when it is
+  $`A_\infty` isomorphic to that graded algebra.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.4.
-* T. Kadeishvili, *The algebraic structure in the homology of an `A(∞)`-algebra*.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
+* T. Kadeishvili, _The algebraic structure in the homology of an $`A(\infty)`-algebra_.
 -/
 
 public section
@@ -65,20 +70,21 @@ namespace AInfinityAlgebra
 
 /-! ### Formality -/
 
-/-- An `A∞` algebra is **formal** when it admits an `A∞` quasi-isomorphism to its cohomology,
-regarded as an `A∞` algebra whose only nonzero operation is the cohomology product `m₂`. -/
+/-- An $`A_\infty` algebra is *formal* when it admits an $`A_\infty` quasi-isomorphism to its
+cohomology, regarded as an $`A_\infty` algebra whose only nonzero operation is the cohomology
+product $`m_2`. -/
 def IsFormal (𝒜 : AInfinityAlgebra R A) : Prop :=
   ∃ f : AInfinityHom 𝒜 𝒜.cohomologyAInfinityAlgebra, f.IsQuasiIso
 
-/-- An `A∞` algebra is formal exactly when it has a quasi-isomorphism to its cohomology `A∞`
-algebra. -/
+/-- An $`A_\infty` algebra is formal exactly when it has a quasi-isomorphism to its cohomology
+$`A_\infty` algebra. -/
 theorem isFormal_def (𝒜 : AInfinityAlgebra R A) :
     𝒜.IsFormal ↔ ∃ f : AInfinityHom 𝒜 𝒜.cohomologyAInfinityAlgebra, f.IsQuasiIso := Iff.rfl
 
 variable {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B}
 
-/-- Formality is reflected along quasi-isomorphisms: if `𝒜 ⟶ ℬ` is a quasi-isomorphism and `ℬ` is
-formal, then `𝒜` is formal. -/
+/-- Formality is reflected along quasi-isomorphisms: if $`\mathcal{A} \longrightarrow \mathcal{B}`
+is a quasi-isomorphism and {lean}`ℬ` is formal, then {lean}`𝒜` is formal. -/
 theorem IsFormal.of_isQuasiIso {f : AInfinityHom 𝒜 ℬ} (hf : f.IsQuasiIso) (hℬ : ℬ.IsFormal) :
     𝒜.IsFormal := by
   obtain ⟨g, hg⟩ := hℬ
@@ -89,10 +95,11 @@ namespace IsMinimal
 
 variable {ℋ : AInfinityAlgebra R A}
 
-/-- For a minimal `𝒜`, and a minimal `A∞` structure `ℋ` on the same graded module with the same
-binary operation and no operations above arity two, the identification of `A` with the cohomology
-of `𝒜`, as a strict morphism from `ℋ` to the cohomology `A∞` algebra of `𝒜`.  Taking `ℋ = 𝒜`
-identifies a minimal algebra with vanishing higher operations with its cohomology. -/
+/-- For a minimal {lean}`𝒜`, and a minimal $`A_\infty` structure {lean}`ℋ` on the same graded module
+with the same binary operation and no operations above arity two, the identification of {lean}`A`
+with the cohomology of {lean}`𝒜`, as a strict morphism from {lean}`ℋ` to the cohomology $`A_\infty`
+algebra of {lean}`𝒜`. Taking $`\mathcal{H} = \mathcal{A}` identifies a minimal algebra with
+vanishing higher operations with its cohomology. -/
 noncomputable def toCohomology (h : 𝒜.IsMinimal) (hℋ : ℋ.IsMinimal)
     (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) (hG : 𝒜.grading = ℋ.grading) (h₂ : 𝒜.m 2 = ℋ.m 2) :
     AInfinityStrictHom ℋ 𝒜.cohomologyAInfinityAlgebra :=
@@ -103,7 +110,7 @@ noncomputable def toCohomology (h : 𝒜.IsMinimal) (hℋ : ℋ.IsMinimal)
       rw [cohomologyAInfinityAlgebra_m_two_apply, ← h₂]
       exact h.cohomologyEquiv_m_two a b
 
-/-- The strict morphism `toCohomology` is the identification of a minimal algebra with its
+/-- The strict morphism {name}`toCohomology` is the identification of a minimal algebra with its
 cohomology. -/
 @[simp]
 theorem coe_toCohomology (h : 𝒜.IsMinimal) (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 ≤ n → ℋ.m n = 0)
@@ -111,14 +118,14 @@ theorem coe_toCohomology (h : 𝒜.IsMinimal) (hℋ : ℋ.IsMinimal) (hm : ∀ n
     ⇑(h.toCohomology hℋ hm hG h₂) = h.cohomologyEquiv := by
   rw [toCohomology, AInfinityStrictHom.coe_ofMapMTwo, LinearEquiv.coe_toLinearMap]
 
-/-- The strict morphism `toCohomology` is bijective. -/
+/-- The strict morphism {name}`toCohomology` is bijective. -/
 theorem bijective_toCohomology (h : 𝒜.IsMinimal) (hℋ : ℋ.IsMinimal)
     (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) (hG : 𝒜.grading = ℋ.grading) (h₂ : 𝒜.m 2 = ℋ.m 2) :
     Function.Bijective (h.toCohomology hℋ hm hG h₂) := by
   rw [coe_toCohomology]
   exact h.cohomologyEquiv.bijective
 
-/-- A minimal `A∞` algebra whose operations of arity at least three vanish is formal: the
+/-- A minimal $`A_\infty` algebra whose operations of arity at least three vanish is formal: the
 identification with its cohomology is a strict isomorphism. -/
 theorem isFormal (h : 𝒜.IsMinimal) (hm : ∀ n, 3 ≤ n → 𝒜.m n = 0) : 𝒜.IsFormal := by
   refine ⟨(h.toCohomology h hm rfl rfl).toAInfinityHom, ?_⟩
@@ -126,8 +133,9 @@ theorem isFormal (h : 𝒜.IsMinimal) (hm : ∀ n, 3 ≤ n → 𝒜.m n = 0) : �
     AInfinityStrictHom.linearPart_toAInfinityHom]
   exact h.bijective_toCohomology h hm rfl rfl
 
-/-- A minimal `A∞` structure `𝒜` with the grading and the binary operation of a minimal `ℋ`
-without operations above arity two is formal exactly when it is `A∞` isomorphic to `ℋ`. -/
+/-- A minimal $`A_\infty` structure {lean}`𝒜` with the grading and the binary operation of a minimal
+{lean}`ℋ` without operations above arity two is formal exactly when it is $`A_\infty` isomorphic to
+{lean}`ℋ`. -/
 theorem isFormal_iff_exists_isIso (h : 𝒜.IsMinimal) (hℋ : ℋ.IsMinimal)
     (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) (hG : 𝒜.grading = ℋ.grading) (h₂ : 𝒜.m 2 = ℋ.m 2) :
     𝒜.IsFormal ↔ ∃ f : AInfinityHom 𝒜 ℋ, f.IsIso := by
@@ -147,7 +155,7 @@ end AInfinityAlgebra
 
 namespace AInfinityHom
 
-/-- Formality of an `A∞` algebra is invariant under `A∞` isomorphism. -/
+/-- Formality of an $`A_\infty` algebra is invariant under $`A_\infty` isomorphism. -/
 theorem IsIso.isFormal_iff {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B}
     {f : AInfinityHom 𝒜 ℬ} (hf : f.IsIso) : 𝒜.IsFormal ↔ ℬ.IsFormal :=
   ⟨fun h𝒜 ↦ h𝒜.of_isQuasiIso (f.isIso_inverse hf.linearPart_bijective).isQuasiIso,
@@ -155,7 +163,7 @@ theorem IsIso.isFormal_iff {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra
 
 end AInfinityHom
 
-/-- The `A∞` algebra of a nonunital DG algebra with vanishing differential is formal. -/
+/-- The $`A_\infty` algebra of a nonunital DG algebra with vanishing differential is formal. -/
 theorem IsNonUnitalDGAlgebra.isFormal_toAInfinityAlgebra_of_differential_eq_zero
     {A : Type uA} [NonUnitalRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
     {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Decomposition 𝒜]
@@ -164,7 +172,7 @@ theorem IsNonUnitalDGAlgebra.isFormal_toAInfinityAlgebra_of_differential_eq_zero
   ((h.isMinimal_toAInfinityAlgebra_iff).2 hd).isFormal fun _ hn ↦
     h.toAInfinityAlgebra_m_of_three_le hn
 
-/-- The `A∞` algebra of a graded nonunital algebra with zero differential is formal. -/
+/-- The $`A_\infty` algebra of a graded nonunital algebra with zero differential is formal. -/
 theorem IsNonUnitalDGAlgebra.isFormal_toAInfinityAlgebra_zero {A : Type uA} [NonUnitalRing A]
     [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] (𝒜 : ℤ → Submodule R A)
     [SetLike.GradedMul 𝒜] [DirectSum.Decomposition 𝒜] :

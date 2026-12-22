@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting maps of a split exact sequence
 
-Let `M --f--> N --g--> P` be an exact pair of linear maps. If `f` is injective and `l` is a right
-inverse of `g`, then `(x, y) ↦ f x + l y` is a bijection `M × P → N`
-(`Function.Exact.bijective_coprod_of_comp_eq_id`). Dually, if `g` is surjective and `l` is a left
-inverse of `f`, then `y ↦ (l y, g y)` is a bijection `N → M × P`
-(`Function.Exact.bijective_prod_of_comp_eq_id`).
+Let $`M --f-\to N --g-\to P` be an exact pair of linear maps. If $`f` is injective and $`l` is a
+right inverse of $`g`, then $`(x, y) \mapsto f x + l y` is a bijection $`M \times P \to N`
+({forward}`Function.Exact.bijective_coprod_of_comp_eq_id`). Dually, if $`g` is surjective and $`l`
+is a left inverse of $`f`, then $`y \mapsto (l y, g y)` is a bijection $`N \to M \times P`
+({forward}`Function.Exact.bijective_prod_of_comp_eq_id`).
 
-For a submodule `F ⊂ M` and a section `s` of the quotient map `M → M ⧸ F`, the first bijection is
-the splitting `F × M ⧸ F ≃ M`, `(x, y) ↦ x + s y` (`Submodule.prodEquivOfSection`).
+For a submodule $`F \subset M` and a section $`s` of the quotient map $`M \to M / F`, the first
+bijection is the splitting $`F \times M / F \simeq M`, $`(x, y) \mapsto x + s y`
+({forward}`Submodule.prodEquivOfSection`).
 
-Both are read off from Mathlib's `Function.Exact.splitSurjectiveEquiv` and
-`Function.Exact.splitInjectiveEquiv`, whose underlying linear equivalences are
-`LinearEquiv.ofBijective` of these maps (up to `symm`); the lemmas record this once so that callers
-do not depend on how those equivalences are built.
+Both are read off from Mathlib's {name}`Function.Exact.splitSurjectiveEquiv` and
+{name}`Function.Exact.splitInjectiveEquiv`, whose underlying linear equivalences are
+{name}`LinearEquiv.ofBijective` of these maps (up to {name}`symm`); the lemmas record this once so
+that callers do not depend on how those equivalences are built.
 -/
 
 public section
@@ -32,15 +36,15 @@ namespace Function.Exact
 variable {R M N P : Type*} [Semiring R] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
   [Module R M] [Module R N] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}
 
-/-- If `M --f--> N --g--> P` is exact, `f` is injective and `l` is a right inverse of `g`, then
-`(x, y) ↦ f x + l y` is a bijection `M × P → N`. -/
+/-- If $`M --f-\to N --g-\to P` is exact, {lean}`f` is injective and {lean}`l` is a right inverse of
+{lean}`g`, then $`(x, y) \mapsto f x + l y` is a bijection $`M \times P \to N`. -/
 theorem bijective_coprod_of_comp_eq_id (h : Exact f g) (hf : Injective f) {l : P →ₗ[R] N}
     (hl : g ∘ₗ l = LinearMap.id) : Bijective (f.coprod l) :=
   -- `f.coprod l` is by definition `f ∘ₗ fst + l ∘ₗ snd`, the map Mathlib inverts.
   (h.splitSurjectiveEquiv hf ⟨l, hl⟩).val.symm.bijective
 
-/-- If `M --f--> N --g--> P` is exact, `g` is surjective and `l` is a left inverse of `f`, then
-`y ↦ (l y, g y)` is a bijection `N → M × P`. -/
+/-- If $`M --f-\to N --g-\to P` is exact, {lean}`g` is surjective and {lean}`l` is a left inverse of
+{lean}`f`, then $`y \mapsto (l y, g y)` is a bijection $`N \to M \times P`. -/
 theorem bijective_prod_of_comp_eq_id (h : Exact f g) (hg : Surjective g) {l : N →ₗ[R] M}
     (hl : l ∘ₗ f = LinearMap.id) : Bijective (l.prod g) :=
   (h.splitInjectiveEquiv hg ⟨l, hl⟩).val.bijective
@@ -52,8 +56,8 @@ namespace Submodule
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] (F : Submodule R M)
   (s : M ⧸ F →ₗ[R] M) (hs : F.mkQ ∘ₗ s = LinearMap.id)
 
-/-- The splitting `F × M ⧸ F ≃ M`, `(x, y) ↦ x + s y`, given by a section `s` of the quotient map
-`M → M ⧸ F`. -/
+/-- The splitting $`F \times M / F \simeq M`, $`(x, y) \mapsto x + s y`, given by a section
+{lean}`s` of the quotient map $`M \to M / F`. -/
 noncomputable def prodEquivOfSection : (F × (M ⧸ F)) ≃ₗ[R] M :=
   LinearEquiv.ofBijective (F.subtype.coprod s)
     ((LinearMap.exact_subtype_mkQ F).bijective_coprod_of_comp_eq_id F.injective_subtype hs)

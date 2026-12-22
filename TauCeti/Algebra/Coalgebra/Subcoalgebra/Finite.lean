@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite subcoalgebras and directed unions
@@ -33,20 +36,22 @@ subcoalgebra. The counit matrix coefficient recovers the original element.
 
 ## Main declarations
 
-* `TauCeti.Subcoalgebra.exists_finite_subcoalgebra_mem`: the PID result for a coalgebra that is
-  free as a module.
-* `TauCeti.Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem`: the field specialization.
-* `TauCeti.Subcoalgebra.directedOn_finiteSubcoalgebras`: module-finite subcoalgebras are directed.
-* `TauCeti.Subcoalgebra.exists_finite_subcoalgebra_of_setFinite`: every finite subset is contained
-  in a module-finite subcoalgebra under the PID hypotheses.
-* `TauCeti.Subcoalgebra.sSup_finiteSubcoalgebras_eq_top`: a PID/free coalgebra is the supremum of
-  its module-finite subcoalgebras.
-* `TauCeti.Subcoalgebra.sSup_finiteDimensional_subcoalgebras_eq_top`: a coalgebra over a field is
-  the supremum of its finite-dimensional subcoalgebras.
+* {forward}`TauCeti.Subcoalgebra.exists_finite_subcoalgebra_mem`: the PID result for a coalgebra
+  that is free as a module.
+* {forward}`TauCeti.Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem`: the field
+  specialization.
+* {forward}`TauCeti.Subcoalgebra.directedOn_finiteSubcoalgebras`: module-finite subcoalgebras are
+  directed.
+* {forward}`TauCeti.Subcoalgebra.exists_finite_subcoalgebra_of_setFinite`: every finite subset is
+  contained in a module-finite subcoalgebra under the PID hypotheses.
+* {forward}`TauCeti.Subcoalgebra.sSup_finiteSubcoalgebras_eq_top`: a PID/free coalgebra is the
+  supremum of its module-finite subcoalgebras.
+* {forward}`TauCeti.Subcoalgebra.sSup_finiteDimensional_subcoalgebras_eq_top`: a coalgebra over a
+  field is the supremum of its finite-dimensional subcoalgebras.
 
 ## References
 
-See Sweedler, *Hopf Algebras*, Chapter 2; Milne, *Algebraic Groups*, Proposition 4.7 and
+See Sweedler, _Hopf Algebras_, Chapter 2; Milne, _Algebraic Groups_, Proposition 4.7 and
 Section 9d; and Hazewinkel, "Cofree coalgebras and multivariable recursiveness", Theorem 8.4.
 -/
 
@@ -60,7 +65,7 @@ namespace Subcoalgebra
 
 variable {R : Type u} {C : Type v}
 
-/-- The set of subcoalgebras that are finitely generated as `R`-modules. -/
+/-- The set of subcoalgebras that are finitely generated as {lean}`R`-modules. -/
 def finiteSubcoalgebras (R : Type u) (C : Type v) [CommSemiring R] [AddCommMonoid C]
     [Module R C] [Coalgebra R C] : Set (Subcoalgebra R C) :=
   {D | Module.Finite R D.toSubmodule}
@@ -69,7 +74,7 @@ section DirectedUnions
 
 variable [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
-/-- A subcoalgebra belongs to `finiteSubcoalgebras` exactly when its underlying module is
+/-- A subcoalgebra belongs to {name}`finiteSubcoalgebras` exactly when its underlying module is
 finite. -/
 @[simp]
 theorem mem_finiteSubcoalgebras {D : Subcoalgebra R C} :
@@ -166,8 +171,8 @@ theorem iUnion_finiteSubcoalgebras_eq_univ_of_exists_mem (hcover : ∀ c : C,
 
 end DirectedUnions
 
-/-- If `C` is a coalgebra that is free as a module over a commutative principal ideal domain,
-then every element of `C` belongs to a subcoalgebra that is finite as a module. -/
+/-- If {lean}`C` is a coalgebra that is free as a module over a commutative principal ideal domain,
+then every element of {lean}`C` belongs to a subcoalgebra that is finite as a module. -/
 theorem exists_finite_subcoalgebra_mem [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
     [AddCommGroup C] [Module R C] [Coalgebra R C] [Module.Free R C] (c : C) :
     ∃ D : Subcoalgebra R C, Module.Finite R D.toSubmodule ∧ c ∈ D := by

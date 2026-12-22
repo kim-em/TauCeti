@@ -7,15 +7,18 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import TauCeti.Algebra.Coalgebra.Comodule.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial comodules
 
-For a coalgebra `C` over `R` and a group-like element `g : GroupLike R C`, every `R`-module
-`M` has a right `C`-comodule structure with coaction `m ↦ m ⊗ g`. In a bialgebra, taking
-`g = 1` gives the trivial comodule. This is the comodule-theoretic analogue of the trivial
-representation, and the tensor-unit ingredient for the monoidal category of comodules over a
-Hopf algebra.
+For a coalgebra $`C` over $`R` and a group-like element $`g \in \operatorname{GroupLike}(R, C)`,
+every $`R`-module $`M` has a right $`C`-comodule structure with coaction $`m \mapsto m \otimes g`.
+In a bialgebra, taking $`g = 1` gives the trivial comodule. This is the comodule-theoretic analogue
+of the trivial representation, and the tensor-unit ingredient for the monoidal category of comodules
+over a Hopf algebra.
 
 The main definitions are intentionally explicit named comodule structures, not global
 instances: many modules carry nontrivial coactions, and typeclass search should not silently
@@ -23,22 +26,22 @@ choose the trivial one.
 
 ## Main definitions
 
-* `TauCeti.Comodule.groupLike`: the right comodule on any `R`-module with coaction
-  `m ↦ m ⊗ g`, for a group-like element `g`.
-* `TauCeti.Comodule.trivial`: the bialgebraic trivial right comodule on an `R`-module.
-* `TauCeti.Comodule.Hom.ofGroupLike`: any linear map is a comodule morphism between
+* {forward}`TauCeti.Comodule.groupLike`: the right comodule on any $`R`-module with coaction
+  $`m \mapsto m \otimes g`, for a group-like element $`g`.
+* {forward}`TauCeti.Comodule.trivial`: the bialgebraic trivial right comodule on an $`R`-module.
+* {forward}`TauCeti.Comodule.Hom.ofGroupLike`: any linear map is a comodule morphism between
   comodules attached to the same group-like element.
-* `TauCeti.Comodule.Hom.groupLikeEquiv`: these comodule morphisms are equivalent to ordinary
-  linear maps.
-* `TauCeti.Comodule.Hom.ofTrivial`: any linear map is a comodule morphism between trivial
+* {forward}`TauCeti.Comodule.Hom.groupLikeEquiv`: these comodule morphisms are equivalent to
+  ordinary linear maps.
+* {forward}`TauCeti.Comodule.Hom.ofTrivial`: any linear map is a comodule morphism between trivial
   comodules.
-* `TauCeti.Comodule.Hom.trivialEquiv`: these comodule morphisms are equivalent to ordinary
+* {forward}`TauCeti.Comodule.Hom.trivialEquiv`: these comodule morphisms are equivalent to ordinary
   linear maps.
-* `TauCeti.ComoduleCat.trivial`: the bundled tensor-unit comodule over a bialgebra.
+* {forward}`TauCeti.ComoduleCat.trivial`: the bundled tensor-unit comodule over a bialgebra.
 
 ## References
 
-The construction uses Mathlib's bialgebra API from `Mathlib.RingTheory.Bialgebra.GroupLike`.
+The construction uses Mathlib's bialgebra API from {module}`Mathlib.RingTheory.Bialgebra.GroupLike`.
 -/
 
 @[expose] public section
@@ -60,17 +63,17 @@ section GroupLikeDef
 
 variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
-/-- The map `m ↦ m ⊗ g` attached to a group-like element `g : GroupLike R C`, as an
-`R`-linear map `M →ₗ[R] M ⊗[R] C`. It serves as the coaction of the comodule structure
-`Comodule.groupLike g`. -/
+/-- The map $`m \mapsto m \otimes g` attached to a group-like element {lean}`g : GroupLike R C`, as
+an {lean}`R`-linear map {lean}`M →ₗ[R] M ⊗[R] C`. It serves as the coaction of the comodule
+structure {forward}`TauCeti.Comodule.groupLike` applied to {lean}`g`. -/
 def groupLikeCoact (g : GroupLike R C) : M →ₗ[R] M ⊗[R] C :=
   (TensorProduct.mk R M C).flip (g : C)
 
-/-- The right `C`-comodule structure on an `R`-module attached to a group-like element
-`g : GroupLike R C`, with coaction `m ↦ m ⊗ g`.
+/-- The right {lean}`C`-comodule structure on an {lean}`R`-module attached to a group-like element
+{lean}`g : GroupLike R C`, with coaction $`m \mapsto m \otimes g`.
 
-This is not registered as a global instance: an `R`-module can carry many coactions, and the
-group-like coaction should be selected explicitly with `Comodule.groupLike`. -/
+This is not registered as a global instance: an {lean}`R`-module can carry many coactions, and the
+group-like coaction should be selected explicitly with {name}`Comodule.groupLike`. -/
 @[implicit_reducible]
 def groupLike (g : GroupLike R C) : Comodule R C M where
   coact := groupLikeCoact (R := R) (C := C) (M := M) g
@@ -81,14 +84,14 @@ def groupLike (g : GroupLike R C) : Comodule R C M where
     ext m
     simp [groupLikeCoact]
 
-/-- The coaction attached to a group-like element sends `m` to `m ⊗ g`. -/
+/-- The coaction attached to a group-like element sends {lean}`m` to $`m \otimes g`. -/
 @[simp]
 theorem groupLike_coact_apply (g : GroupLike R C) (m : M) :
     letI : Comodule R C M := groupLike (R := R) (C := C) (M := M) g
     coact (R := R) (C := C) (M := M) m = m ⊗ₜ[R] (g : C) :=
   rfl
 
-/-- The coaction attached to a group-like element is the map `m ↦ m ⊗ g`. -/
+/-- The coaction attached to a group-like element is the map $`m \mapsto m \otimes g`. -/
 @[simp]
 theorem groupLike_coact (g : GroupLike R C) :
     letI : Comodule R C M := groupLike (R := R) (C := C) (M := M) g
@@ -111,7 +114,7 @@ def Hom.ofGroupLike (g : GroupLike R C) (f : M →ₗ[R] N) :
 
 namespace Hom
 
-/-- The underlying linear map of `Hom.ofGroupLike g f` is `f`. -/
+/-- The underlying linear map of {lean}`Hom.ofGroupLike g f` is {lean}`f`. -/
 @[simp]
 theorem ofGroupLike_toLinearMap (g : GroupLike R C) (f : M →ₗ[R] N) :
     letI : Comodule R C M := groupLike (R := R) (C := C) (M := M) g
@@ -172,7 +175,7 @@ def groupLikeEquiv (g : GroupLike R C) :
         rfl
       right_inv f := rfl }
 
-/-- Applying `groupLikeEquiv` returns the underlying linear map. -/
+/-- Applying {name}`groupLikeEquiv` returns the underlying linear map. -/
 @[simp]
 theorem groupLikeEquiv_apply (g : GroupLike R C) :
     letI : Comodule R C M := groupLike (R := R) (C := C) (M := M) g
@@ -184,7 +187,7 @@ theorem groupLikeEquiv_apply (g : GroupLike R C) :
   intro f
   rfl
 
-/-- The inverse of `groupLikeEquiv` sends a linear map to the corresponding morphism of
+/-- The inverse of {name}`groupLikeEquiv` sends a linear map to the corresponding morphism of
 group-like comodules. -/
 @[simp]
 theorem groupLikeEquiv_symm_apply (g : GroupLike R C) (f : M →ₗ[R] N) :
@@ -194,7 +197,7 @@ theorem groupLikeEquiv_symm_apply (g : GroupLike R C) (f : M →ₗ[R] N) :
       ofGroupLike (R := R) (C := C) g f :=
   rfl
 
-/-- Pointwise form of `groupLikeEquiv_symm_apply`. -/
+/-- Pointwise form of {name}`groupLikeEquiv_symm_apply`. -/
 @[simp]
 theorem groupLikeEquiv_symm_apply_apply (g : GroupLike R C) (f : M →ₗ[R] N) (m : M) :
     letI : Comodule R C M := groupLike (R := R) (C := C) (M := M) g
@@ -210,10 +213,10 @@ section TrivialDef
 
 variable [Semiring C] [Bialgebra R C]
 
-/-- The trivial right `C`-comodule structure on an `R`-module.
+/-- The trivial right {lean}`C`-comodule structure on an {lean}`R`-module.
 
-This is not registered as a global instance: an `R`-module can carry many coactions, and the
-trivial one should be selected explicitly with `Comodule.trivial`. -/
+This is not registered as a global instance: an {lean}`R`-module can carry many coactions, and the
+trivial one should be selected explicitly with {name}`Comodule.trivial`. -/
 @[implicit_reducible]
 def trivial : Comodule R C M :=
   groupLike (R := R) (C := C) (M := M) (1 : GroupLike R C)
@@ -222,13 +225,13 @@ section Trivial
 
 attribute [local instance] trivial
 
-/-- The coaction of the trivial right comodule sends `m` to `m ⊗ 1`. -/
+/-- The coaction of the trivial right comodule sends {lean}`m` to $`m \otimes 1`. -/
 @[simp]
 theorem trivial_coact_apply (m : M) :
     coact (R := R) (C := C) (M := M) m = m ⊗ₜ[R] (1 : C) :=
   rfl
 
-/-- The coaction of the trivial right comodule is the map `m ↦ m ⊗ 1`. -/
+/-- The coaction of the trivial right comodule is the map $`m \mapsto m \otimes 1`. -/
 @[simp]
 theorem trivial_coact :
     coact (R := R) (C := C) (M := M) = (TensorProduct.mk R M C).flip (1 : C) :=
@@ -240,7 +243,7 @@ def Hom.ofTrivial (f : M →ₗ[R] N) : Hom R C M N :=
 
 namespace Hom
 
-/-- The underlying linear map of `Hom.ofTrivial f` is `f`. -/
+/-- The underlying linear map of {lean}`Hom.ofTrivial (R := R) (C := C) f` is {lean}`f`. -/
 @[simp]
 theorem ofTrivial_toLinearMap (f : M →ₗ[R] N) : (ofTrivial (R := R) (C := C) f).toLinearMap = f :=
   ofGroupLike_toLinearMap (R := R) (C := C) (1 : GroupLike R C) f
@@ -271,13 +274,13 @@ theorem ofTrivial_comp {P : Type*} [AddCommMonoid P] [Module R P] (g : N →ₗ[
 def trivialEquiv : Hom R C M N ≃ (M →ₗ[R] N) :=
   groupLikeEquiv (R := R) (C := C) (M := M) (N := N) (1 : GroupLike R C)
 
-/-- Applying `trivialEquiv` returns the underlying linear map. -/
+/-- Applying {name}`trivialEquiv` returns the underlying linear map. -/
 @[simp]
 theorem trivialEquiv_apply (f : Hom R C M N) :
     trivialEquiv (R := R) (C := C) (M := M) (N := N) f = f.toLinearMap :=
   rfl
 
-/-- The inverse of `trivialEquiv` sends a linear map to the corresponding morphism of
+/-- The inverse of {name}`trivialEquiv` sends a linear map to the corresponding morphism of
 trivial comodules. -/
 @[simp]
 theorem trivialEquiv_symm_apply (f : M →ₗ[R] N) :
@@ -285,7 +288,7 @@ theorem trivialEquiv_symm_apply (f : M →ₗ[R] N) :
       ofTrivial (R := R) (C := C) f :=
   rfl
 
-/-- Pointwise form of `trivialEquiv_symm_apply`. -/
+/-- Pointwise form of {name}`trivialEquiv_symm_apply`. -/
 theorem trivialEquiv_symm_apply_apply (f : M →ₗ[R] N) (m : M) :
     (trivialEquiv (R := R) (C := C) (M := M) (N := N)).symm f m = f m :=
   rfl
@@ -305,7 +308,7 @@ variable (R : Type u) (C : Type v) [CommSemiring R] [Semiring C] [Bialgebra R C]
 /-- The bundled trivial right comodule over a bialgebra.
 
 This is the tensor-unit candidate for the monoidal category of right comodules: its
-underlying `R`-module is `R`, and its coaction is `r ↦ r ⊗ 1`. -/
+underlying {lean}`R`-module is {lean}`R`, and its coaction is $`r \mapsto r \otimes 1`. -/
 abbrev trivial : ComoduleCat.{u, v, u} R C :=
   letI : Comodule R C R := Comodule.trivial (R := R) (C := C) (M := R)
   of R C R

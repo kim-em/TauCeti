@@ -10,45 +10,53 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Group.Equiv.Basic
 public import TauCeti.Logic.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative and additive equivalences of Pi types
 
 Functions into products are multiplicatively (additively) equivalent to products of function
 spaces: a family of pairs regroups into a pair of families. In the torsion decomposition of an
-elliptic curve, each primary component of `E[N]` is a product of two cyclic groups; regrouping
+elliptic curve, each primary component of $`E[N]` is a product of two cyclic groups; regrouping
 lets the Chinese remainder theorem reassemble the first and second cyclic factors separately into
-`ZMod N`.
+$`\mathbb{Z}/N\mathbb{Z}`.
 
-Coordinate transport by `MulEquiv.arrowCongr` (`AddEquiv.arrowCongr`) inverts by reversing both
-the coordinate and alphabet equivalences. Iterating the relabelling of the coordinates by a
-permutation `σ` relabels them by a power of `σ` (`MulEquiv.iterate_arrowCongr_refl`).
+Coordinate transport by {name}`MulEquiv.arrowCongr` ({name}`AddEquiv.arrowCongr`) inverts by
+reversing both the coordinate and alphabet equivalences. Iterating the relabelling of the
+coordinates by a permutation $`\sigma` relabels them by a power of $`\sigma`
+({forward}`MulEquiv.iterate_arrowCongr_refl`).
 
-Transporting a product `∀ i, M i` of monoids along an equivalence `e : ι' ≃ ι` of the index types,
-`MulEquiv.piCongrLeft M e : (∀ i', M (e i')) ≃* ∀ i, M i`, is `Equiv.piCongrLeft` as a
-multiplicative equivalence; it relabels the factors of a product of groups. Relabelling along two
-equivalences in turn is relabelling along their composite (`MulEquiv.piCongrLeft_trans`).
+Transporting a product $`\prod_{i} M(i)` of monoids along an equivalence $`e : \iota' \simeq \iota`
+of the index types, {name}`MulEquiv.piCongrLeft` $`M` $`e`, a multiplicative equivalence
+$`\prod_{i'} M(e(i')) \simeq_{*} \prod_{i} M(i)`, is {name}`Equiv.piCongrLeft` as a multiplicative
+equivalence; it relabels the factors of a product of groups. Relabelling along two equivalences in
+turn is relabelling along their composite ({forward}`MulEquiv.piCongrLeft_trans`).
 
-A product indexed by `Option α` splits off its factor at `none`:
-`MulEquiv.piOptionEquivProd : (∀ a, N a) ≃* N none × ∀ a, N (some a)` is
-`Equiv.piOptionEquivProd` as a multiplicative equivalence.
+A product indexed by {forward_lean}`Option α` splits off its factor at {name}`none`:
+{forward}`MulEquiv.piOptionEquivProd`, a multiplicative equivalence
+$`\prod_{a} N(a) \simeq_{*} N(\operatorname{none}) \times \prod_{a} N(\operatorname{some}(a))` is
+{name}`Equiv.piOptionEquivProd` as a multiplicative equivalence.
 
-The equivalences `Fin.consMulEquiv` and `Fin.consAddEquiv` prepend a coordinate to a finite tuple.
+The equivalences {forward}`Fin.consMulEquiv` and {forward}`Fin.consAddEquiv` prepend a coordinate to
+a finite tuple.
 
 ## Main declarations
 
-* `Fin.consMulEquiv`, `Fin.consAddEquiv`: a tuple with a distinguished first coordinate.
-* `TauCeti.MulEquiv.arrowProdEquivProdArrow`:
-  `(∀ i, M i × N i) ≃* (∀ i, M i) × (∀ i, N i)`, with additive version
-  `TauCeti.AddEquiv.arrowProdEquivProdArrow`.
-* `MulEquiv.arrowCongr_symm`, `AddEquiv.arrowCongr_symm`: inversion reverses both equivalences
-  in function transport.
-* `MulEquiv.iterate_arrowCongr_refl`, `AddEquiv.iterate_arrowCongr_refl`: the `n`-th iterate of
-  relabelling a family by a permutation `σ` is relabelling by `σ ^ n`.
-* `MulEquiv.piCongrLeft`, `AddEquiv.piCongrLeft`: transport of dependent functions along an
-  equivalence of the index types.
-* `MulEquiv.piOptionEquivProd`, `AddEquiv.piOptionEquivProd`: splitting off the factor at `none`
-  of a product indexed by `Option α`.
+* {forward}`Fin.consMulEquiv`, {forward}`Fin.consAddEquiv`: a tuple with a distinguished first
+  coordinate.
+* {forward}`TauCeti.MulEquiv.arrowProdEquivProdArrow`:
+  $`\prod_{i} (M(i) \times N(i)) \simeq_{*} \left(\prod_{i} M(i)\right) \times \left(\prod_{i} N(i)\right)`,
+  with additive version {forward}`TauCeti.AddEquiv.arrowProdEquivProdArrow`.
+* {forward}`MulEquiv.arrowCongr_symm`, {forward}`AddEquiv.arrowCongr_symm`: inversion reverses both
+  equivalences in function transport.
+* {forward}`MulEquiv.iterate_arrowCongr_refl`, {forward}`AddEquiv.iterate_arrowCongr_refl`: the
+  $`n`-th iterate of relabelling a family by a permutation $`\sigma` is relabelling by $`\sigma^n`.
+* {forward}`MulEquiv.piCongrLeft`, {forward}`AddEquiv.piCongrLeft`: transport of dependent functions
+  along an equivalence of the index types.
+* {forward}`MulEquiv.piOptionEquivProd`, {forward}`AddEquiv.piOptionEquivProd`: splitting off the
+  factor at {name}`none` of a product indexed by {forward_lean}`Option α`.
 -/
 
 public section
@@ -80,9 +88,9 @@ namespace MulEquiv
 variable {ι ι' ι'' : Type*} (M : ι → Type*) [∀ i, Mul (M i)]
 
 /-- Transport dependent functions through an equivalence of the index types. This is
-`Equiv.piCongrLeft` as a `MulEquiv`. -/
+{name}`Equiv.piCongrLeft` as a {name}`MulEquiv`. -/
 @[to_additive /-- Transport dependent functions through an equivalence of the index types. This is
-`Equiv.piCongrLeft` as an `AddEquiv`. -/]
+{name}`Equiv.piCongrLeft` as an {name}`AddEquiv`. -/]
 def piCongrLeft (e : ι' ≃ ι) : (∀ i', M (e i')) ≃* ∀ i, M i :=
   (MulEquiv.mk (Equiv.piCongrLeft M e).symm fun _ _ ↦ (rfl)).symm
 
@@ -96,9 +104,10 @@ theorem piCongrLeft_apply_apply (e : ι' ≃ ι) (f : ∀ i', M (e i')) (i' : ι
     piCongrLeft M e f (e i') = f i' := by
   rw [coe_piCongrLeft, Equiv.piCongrLeft_apply_apply]
 
-/-- The inverse of relabelling along `e` reads the coordinate at `i'` from `e i'`. -/
-@[to_additive (attr := simp) /-- The inverse of relabelling along `e` reads the coordinate at `i'`
-from `e i'`. -/]
+/-- The inverse of relabelling along {lean}`e` reads the coordinate at {lean}`i'` from {lean}`e i'`.
+-/
+@[to_additive (attr := simp) /-- The inverse of relabelling along {lean}`e` reads the coordinate at
+{lean}`i'` from {lean}`e i'`. -/]
 theorem piCongrLeft_symm_apply (e : ι' ≃ ι) (f : ∀ i, M i) (i' : ι') :
     (piCongrLeft M e).symm f i' = f (e i') :=
   (rfl)
@@ -107,10 +116,10 @@ theorem piCongrLeft_symm_apply (e : ι' ≃ ι) (f : ∀ i, M i) (i' : ι') :
 theorem piCongrLeft_refl : piCongrLeft M (.refl ι) = .refl (∀ i, M i) :=
   (rfl)
 
-/-- Relabelling the factors along `e₁` and then along `e₂` is relabelling them along
-`e₁.trans e₂`. -/
-@[to_additive /-- Relabelling the summands along `e₁` and then along `e₂` is relabelling them along
-`e₁.trans e₂`. -/]
+/-- Relabelling the factors along {lean}`e₁` and then along {lean}`e₂` is relabelling them along
+{lean}`e₁.trans e₂`. -/
+@[to_additive /-- Relabelling the summands along {lean}`e₁` and then along {lean}`e₂` is relabelling
+them along {lean}`e₁.trans e₂`. -/]
 theorem piCongrLeft_trans (e₁ : ι'' ≃ ι') (e₂ : ι' ≃ ι) :
     (piCongrLeft (fun i' ↦ M (e₂ i')) e₁).trans (piCongrLeft M e₂) =
       piCongrLeft M (e₁.trans e₂) :=
@@ -118,10 +127,10 @@ theorem piCongrLeft_trans (e₁ : ι'' ≃ ι') (e₂ : ι' ≃ ι) :
 
 variable {α : Type*} {N : Option α → Type*} [∀ a, Mul (N a)]
 
-/-- A product indexed by `Option α` splits off the factor at `none`. This is
-`Equiv.piOptionEquivProd` as a `MulEquiv`. -/
-@[to_additive /-- A product indexed by `Option α` splits off the summand at `none`. This is
-`Equiv.piOptionEquivProd` as an `AddEquiv`. -/]
+/-- A product indexed by {lean}`Option α` splits off the factor at {name}`none`. This is
+{name}`Equiv.piOptionEquivProd` as a {name}`MulEquiv`. -/
+@[to_additive /-- A product indexed by {lean}`Option α` splits off the summand at {name}`none`. This
+is {name}`Equiv.piOptionEquivProd` as an {name}`AddEquiv`. -/]
 def piOptionEquivProd : (∀ a, N a) ≃* N none × ∀ a, N (some a) :=
   { Equiv.piOptionEquivProd with map_mul' := fun _ _ ↦ rfl }
 
@@ -152,13 +161,13 @@ variable {ι : Type*} (M N : ι → Type*) [∀ i, Mul (M i)] [∀ i, Mul (N i)]
 def arrowProdEquivProdArrow : (∀ i, M i × N i) ≃* (∀ i, M i) × (∀ i, N i) :=
   { Equiv.arrowProdEquivProdArrow ι M N with map_mul' := fun _ _ ↦ rfl }
 
-/-- `arrowProdEquivProdArrow` maps a function to its two component functions. -/
+/-- {name}`arrowProdEquivProdArrow` maps a function to its two component functions. -/
 @[to_additive (attr := simp) _root_.TauCeti.AddEquiv.arrowProdEquivProdArrow_apply
 /-- `arrowProdEquivProdArrow` maps a function to its two component functions. -/]
 theorem arrowProdEquivProdArrow_apply (f : ∀ i, M i × N i) :
     arrowProdEquivProdArrow M N f = (fun i ↦ (f i).1, fun i ↦ (f i).2) := (rfl)
 
-/-- The inverse of `arrowProdEquivProdArrow` pairs component functions pointwise. -/
+/-- The inverse of {name}`arrowProdEquivProdArrow` pairs component functions pointwise. -/
 @[to_additive (attr := simp) _root_.TauCeti.AddEquiv.arrowProdEquivProdArrow_symm_apply
 /-- The inverse of `arrowProdEquivProdArrow` pairs component functions pointwise. -/]
 theorem arrowProdEquivProdArrow_symm_apply (f : (∀ i, M i) × (∀ i, N i)) :

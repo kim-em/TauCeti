@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Logic.Pairwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise commuting termwise products
 
-If two families `a` and `b` in a semigroup each commute pairwise, and `a i` commutes with `b j`
-whenever `i ≠ j`, then the termwise products `a i * b i` commute pairwise. No commutation of `a i`
-with `b i` is needed.
+If two families $`a` and $`b` in a semigroup each commute pairwise, and $`a(i)` commutes with
+$`b(j)` whenever $`i \ne j`, then the termwise products $`a(i) \cdot b(i)` commute pairwise. No
+commutation of $`a(i)` with $`b(i)` is needed.
 
 ## Main results
 
-* `Pairwise.pairwise_commute_mul`: the termwise products of two pairwise commuting families whose
-  terms with different indices commute also commute pairwise.
+* {forward}`Pairwise.pairwise_commute_mul`: the termwise products of two pairwise commuting families
+  whose terms with different indices commute also commute pairwise.
 -/
 
 public section
 
 open Function
 
-/-- If the `a i` commute pairwise, the `b i` commute pairwise, and `a i` commutes with `b j`
-whenever `i ≠ j`, then the products `a i * b i` commute pairwise. -/
+/-- If the {lean}`a i` commute pairwise, the {lean}`b i` commute pairwise, and {lean}`a i` commutes
+with {lean}`b j` whenever $`i \ne j`, then the products {lean}`a i * b i` commute pairwise. -/
 theorem Pairwise.pairwise_commute_mul {ι N : Type*} [Semigroup N] {a b : ι → N}
     (ha : Pairwise (Commute on a)) (hb : Pairwise (Commute on b))
     (hab : Pairwise fun i j ↦ Commute (a i) (b j)) :

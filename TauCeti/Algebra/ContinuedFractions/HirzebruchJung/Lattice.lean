@@ -16,60 +16,65 @@ import TauCeti.Algebra.CharZero.RatCast
 import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.FieldTheory.Quadratic
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hirzebruch–Jung periods of lattices
 
-Let `F` be a field with two real embeddings `v₁ v₂ : F →+* ℝ`, and let `M = ℤx + ℤy` be a
-subgroup of `F` on two generators. This file shows that the Hirzebruch–Jung period of `x / y`
-is an invariant of `M`, up to cyclic rotation, as long as `(x, y)` is positively oriented and
-`x / y` is reduced.
+Let $`F` be a field with two real embeddings $`v_1, v_2`, ring homomorphisms from $`F` to
+$`\mathbb{R}`, and let $`M = \mathbb{Z}x + \mathbb{Z}y` be a subgroup of $`F` on two generators.
+This file shows that the Hirzebruch–Jung period of $`x / y` is an invariant of $`M`, up to cyclic
+rotation, as long as $`(x, y)` is positively oriented and $`x / y` is reduced.
 
-The steps `w ↦ 1 / (⌈v₁ w⌉ - w)` of the continued fraction are changes of basis of `M`. Write
-`w_j` for the complete quotients of `x / y` and `P_j = w₁ ⋯ w_j`. The points `A_j = y / P_j`
-satisfy `A_{j-1} = w_j A_j` and the three-term relation
+The steps $`w \mapsto 1 / (\lceil v_1 w\rceil - w)` of the continued fraction are changes of basis
+of $`M`. Write $`w_j` for the complete quotients of $`x / y` and $`P_j = w_1 \cdots w_j`. The points
+$`A_j = y / P_j` satisfy $`A_{j-1} = w_j A_j` and the three-term relation
 
-```text
+```
 A_j + A_{j+2} = b_{j+1} A_{j+1},   b_j = ⌈v₁ w_j⌉,
 ```
 
-and any two consecutive ones generate `M`. When `x / y` is reduced and `y` is positive at both
-embeddings, the points `A_j` descend strictly at `v₁` and ascend strictly at `v₂`, and no point
-of `M` which is positive at both embeddings lies strictly below the corner `(v₁ A_{j-1}, v₂ A_j)`.
-If the stream is periodic, it follows that every positive point of `M` that is the second vector
-of a reduced basis is some `A_j` times a power of the product `P_d` over one period (the
-multiplier `TauCeti.HirzebruchJung.hjMultiplier` of `x / y`), and that the quotients of any two
-reduced bases of `M` lie in the same periodic orbit.
+and any two consecutive ones generate $`M`. When $`x / y` is reduced and $`y` is positive at both
+embeddings, the points $`A_j` descend strictly at $`v_1` and ascend strictly at $`v_2`, and no point
+of $`M` which is positive at both embeddings lies strictly below the corner
+$`(v_1 A_{j-1}, v_2 A_j)`. If the stream is periodic, it follows that every positive point of $`M`
+that is the second vector of a reduced basis is some $`A_j` times a power of the product $`P_d` over
+one period (the multiplier {name}`TauCeti.HirzebruchJung.hjMultiplier` of $`x / y`), and that the
+quotients of any two reduced bases of $`M` lie in the same periodic orbit.
 
-For a real quadratic field `F`, with `v₁` and `v₂` its two real embeddings, the points `A_j` span
-the rays of the cone decomposition that resolves a cusp of a Hilbert modular surface with
-translation lattice `M`, and the period is the cycle of the negatives of its self-intersection
+For a real quadratic field $`F`, with $`v_1` and $`v_2` its two real embeddings, the points $`A_j`
+span the rays of the cone decomposition that resolves a cusp of a Hilbert modular surface with
+translation lattice $`M`, and the period is the cycle of the negatives of its self-intersection
 numbers.
 
 ## Main definitions
 
-* `TauCeti.HirzebruchJung.IsOriented`: a pair `(x, y)` is positively oriented for `(v₁, v₂)`.
+* {forward}`TauCeti.HirzebruchJung.IsOriented`: a pair $`(x, y)` is positively oriented for
+  $`(v_1, v_2)`.
 
 ## Main statements
 
-* `TauCeti.HirzebruchJung.span_hjStream_div_hjQuotientProd`: consecutive points `A_{j-1}, A_j`
-  generate the same subgroup as `x, y`.
-* `TauCeti.HirzebruchJung.inv_hjQuotientProd_add_inv_hjQuotientProd`: the three-term relation.
-* `TauCeti.HirzebruchJung.IsReduced.le_map_of_mem_span`: no positive point of `ℤx + ℤy` lies
-  strictly below the corner `(v₁ x, v₂ y)` of a reduced basis.
-* `TauCeti.HirzebruchJung.IsReduced.exists_hjStream_eq_of_span_eq`: two reduced bases of the same
-  subgroup differ by a step of the stream and a power of the product over one period.
-* `TauCeti.HirzebruchJung.IsOriented.exists_isReduced_span_eq`: an oriented pair with quadratic
-  irrational quotient can be replaced by one with reduced quotient. In a field of degree at most
-  two over `ℚ` this applies to every oriented pair
-  (`TauCeti.HirzebruchJung.IsOriented.exists_isReduced_span_eq_of_finrank_le_two`).
-* `TauCeti.HirzebruchJung.IsOriented.isRotated_hjPeriod`: the period of an oriented basis with
-  reduced quotient depends only on the subgroup, up to cyclic rotation.
+* {forward}`TauCeti.HirzebruchJung.span_hjStream_div_hjQuotientProd`: consecutive points
+  $`A_{j-1}, A_j` generate the same subgroup as $`x, y`.
+* {forward}`TauCeti.HirzebruchJung.inv_hjQuotientProd_add_inv_hjQuotientProd`: the three-term
+  relation.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.le_map_of_mem_span`: no positive point of
+  $`\mathbb{Z}x + \mathbb{Z}y` lies strictly below the corner $`(v_1 x, v_2 y)` of a reduced basis.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.exists_hjStream_eq_of_span_eq`: two reduced bases of
+  the same subgroup differ by a step of the stream and a power of the product over one period.
+* {forward}`TauCeti.HirzebruchJung.IsOriented.exists_isReduced_span_eq`: an oriented pair with
+  quadratic irrational quotient can be replaced by one with reduced quotient. In a field of degree
+  at most two over $`\mathbb{Q}` this applies to every oriented pair
+  ({forward}`TauCeti.HirzebruchJung.IsOriented.exists_isReduced_span_eq_of_finrank_le_two`).
+* {forward}`TauCeti.HirzebruchJung.IsOriented.isRotated_hjPeriod`: the period of an oriented basis
+  with reduced quotient depends only on the subgroup, up to cyclic rotation.
 
 ## References
 
-* F. Hirzebruch, *Hilbert modular surfaces*, Enseign. Math. 19 (1973), 183–281, §2.5.
-* G. van der Geer, *Hilbert Modular Surfaces*, Springer, 1988, Chapter II, §2.
+* F. Hirzebruch, _Hilbert modular surfaces_, Enseign. Math. 19 (1973), 183–281, §2.5.
+* G. van der Geer, _Hilbert Modular Surfaces_, Springer, 1988, Chapter II, §2.
 -/
 
 public section
@@ -83,8 +88,8 @@ variable {F : Type*} [Field F] {v₁ v₂ : F →+* ℝ} {w x y x' y' : F}
 
 /-! ### The stream as a change of basis -/
 
-/-- The pair `(x, y)` is **positively oriented** for the ordered pair of real embeddings
-`(v₁, v₂)`: the determinant `v₁ x * v₂ y - v₂ x * v₁ y` is positive. -/
+/-- The pair $`(x, y)` is *positively oriented* for the ordered pair of real embeddings
+$`(v_1, v_2)`: the determinant {lean}`v₁ x * v₂ y - v₂ x * v₁ y` is positive. -/
 def IsOriented (v₁ v₂ : F →+* ℝ) (x y : F) : Prop :=
   0 < v₁ x * v₂ y - v₂ x * v₁ y
 
@@ -123,8 +128,8 @@ theorem IsReduced.isOriented_iff (h : IsReduced v₁ v₂ (x / y)) :
     obtain ⟨ha, -, hc⟩ := isReduced_iff.1 h
     linarith)
 
-/-- The points `x_j = y w_j / P_j` and `y_j = y / P_j` satisfy `x_{j+1} = y_j` and
-`y_{j+1} = b_j y_j - x_j`. -/
+/-- The points $`x_j = y w_j / P_j` and $`y_j = y / P_j` satisfy $`x_{j+1} = y_j` and
+$`y_{j+1} = b_j y_j - x_j`. -/
 private theorem step_div_hjQuotientProd (hw : w ∉ range ((↑) : ℚ → F)) (y : F) (j : ℕ) :
     y * hjStream v₁ w (j + 1) / hjQuotientProd v₁ w (j + 1) = y / hjQuotientProd v₁ w j ∧
       y / hjQuotientProd v₁ w (j + 1) = hjDigit v₁ w j * (y / hjQuotientProd v₁ w j) -
@@ -141,8 +146,8 @@ private theorem step_div_hjQuotientProd (hw : w ∉ range ((↑) : ℚ → F)) (
   · field_simp
     linear_combination (-y) * hs
 
-/-- **The three-term relation** `A_j + A_{j+2} = b_{j+1} A_{j+1}` between the points
-`A_j = 1 / (w₁ ⋯ w_j)`. -/
+/-- *The three-term relation* $`A_j + A_{j+2} = b_{j+1} A_{j+1}` between the points
+$`A_j = 1 / (w_1 \cdots w_j)`. -/
 theorem inv_hjQuotientProd_add_inv_hjQuotientProd (hw : w ∉ range ((↑) : ℚ → F)) (j : ℕ) :
     (hjQuotientProd v₁ w j)⁻¹ + (hjQuotientProd v₁ w (j + 2))⁻¹ =
       hjDigit v₁ w (j + 1) * (hjQuotientProd v₁ w (j + 1))⁻¹ := by
@@ -153,9 +158,9 @@ theorem inv_hjQuotientProd_add_inv_hjQuotientProd (hw : w ∉ range ((↑) : ℚ
   rw [h₂]
   ring
 
-/-- **The stream is a change of basis.** For irrational `x / y` with complete quotients `w_j` and
-`P_j = w₁ ⋯ w_j`, the pair `(y w_j / P_j, y / P_j)`, whose quotient is `w_j`, generates the same
-subgroup of `F` as `(x, y)`. -/
+/-- *The stream is a change of basis.* For irrational $`x / y` with complete quotients $`w_j` and
+$`P_j = w_1 \cdots w_j`, the pair $`(y w_j / P_j, y / P_j)`, whose quotient is $`w_j`, generates the
+same subgroup of {lean}`F` as $`(x, y)`. -/
 theorem span_hjStream_div_hjQuotientProd (hw : x / y ∉ range ((↑) : ℚ → F)) (j : ℕ) :
     span ℤ {y * hjStream v₁ (x / y) j / hjQuotientProd v₁ (x / y) j,
       y / hjQuotientProd v₁ (x / y) j} = span ℤ {x, y} := by
@@ -172,7 +177,7 @@ theorem span_hjStream_div_hjQuotientProd (hw : x / y ∉ range ((↑) : ℚ → 
   rw [mul_div_right_comm, span_mul_pair_eq_smul, ← hsmul, smul_smul, div_mul_cancel₀ y hP,
     ← span_mul_pair_eq_smul, mul_div_cancel₀ x hy]
 
-/-- The change of basis of `TauCeti.HirzebruchJung.span_hjStream_div_hjQuotientProd` preserves
+/-- The change of basis of {name}`TauCeti.HirzebruchJung.span_hjStream_div_hjQuotientProd` preserves
 orientation. -/
 theorem IsOriented.hjStream_div_hjQuotientProd (h : IsOriented v₁ v₂ x y) (j : ℕ) :
     IsOriented v₁ v₂ (y * hjStream v₁ (x / y) j / hjQuotientProd v₁ (x / y) j)
@@ -187,7 +192,7 @@ theorem IsOriented.hjStream_div_hjQuotientProd (h : IsOriented v₁ v₂ x y) (j
     simp only [map_sub, map_mul, map_intCast] at ih ⊢
     linarith
 
-/-- **Existence of reduced bases.** An oriented pair `(x, y)` whose quotient is a root of an
+/-- *Existence of reduced bases.* An oriented pair $`(x, y)` whose quotient is a root of an
 integral quadratic polynomial generates the same subgroup as an oriented pair with reduced
 quotient. -/
 theorem IsOriented.exists_isReduced_span_eq (h : IsOriented v₁ v₂ x y) {A B C : ℤ} (hA : A ≠ 0)
@@ -200,8 +205,9 @@ theorem IsOriented.exists_isReduced_span_eq (h : IsOriented v₁ v₂ x y) {A B 
   rwa [div_div_div_cancel_right₀ (hjQuotientProd_ne_zero hirr j),
     mul_div_cancel_left₀ _ h.right_ne_zero]
 
-/-- **Existence of reduced bases in a quadratic field.** In a field of degree at most two over
-`ℚ`, every oriented pair generates the same subgroup as an oriented pair with reduced quotient. -/
+/-- *Existence of reduced bases in a quadratic field.* In a field of degree at most two over
+$`\mathbb{Q}`, every oriented pair generates the same subgroup as an oriented pair with reduced
+quotient. -/
 theorem IsOriented.exists_isReduced_span_eq_of_finrank_le_two [CharZero F] [FiniteDimensional ℚ F]
     (hF : Module.finrank ℚ F ≤ 2) (h : IsOriented v₁ v₂ x y) :
     ∃ x' y', IsOriented v₁ v₂ x' y' ∧ IsReduced v₁ v₂ (x' / y') ∧
@@ -217,9 +223,9 @@ private theorem IsReduced.map_lt_map (h : IsReduced v₁ v₂ (x / y)) (h₁ : 0
   rw [map_div₀] at ha hb hc
   exact ⟨(one_lt_div h₁).1 ha, (div_pos_iff_of_pos_right h₂).1 hb, (div_lt_one h₂).1 hc⟩
 
-/-- **No positive lattice point lies strictly below the corner of a reduced basis.** Let `x / y`
-be reduced with `y` positive at both embeddings. If `m ∈ ℤx + ℤy` is positive at both
-embeddings and `v₁ m < v₁ x`, then `v₂ y ≤ v₂ m`. -/
+/-- *No positive lattice point lies strictly below the corner of a reduced basis.* Let $`x / y` be
+reduced with {lean}`y` positive at both embeddings. If $`m \in \mathbb{Z}x + \mathbb{Z}y` is
+positive at both embeddings and {lean}`v₁ m < v₁ x`, then {lean}`v₂ y ≤ v₂ m`. -/
 theorem IsReduced.le_map_of_mem_span (h : IsReduced v₁ v₂ (x / y)) (h₁ : 0 < v₁ y)
     (h₂ : 0 < v₂ y) {m : F} (hm : m ∈ span ℤ {x, y}) (hm₁ : 0 < v₁ m) (hm₂ : 0 < v₂ m)
     (hlt : v₁ m < v₁ x) : v₂ y ≤ v₂ m := by
@@ -242,8 +248,8 @@ theorem IsReduced.le_map_of_mem_span (h : IsReduced v₁ v₂ (x / y)) (h₁ : 0
   have : b < 1 - a := by exact_mod_cast this
   omega
 
-/-- Two reduced bases `(x, y)` and `(x', y')` of the same subgroup agree if `v₁ y'` is at most
-`v₁ y` and greater than the value reached from `y` by one step of the stream. -/
+/-- Two reduced bases $`(x, y)` and $`(x', y')` of the same subgroup agree if {lean}`v₁ y'` is at
+most {lean}`v₁ y` and greater than the value reached from {lean}`y` by one step of the stream. -/
 private theorem eq_and_eq_of_le_of_lt (h : IsReduced v₁ v₂ (x / y)) (h₁ : 0 < v₁ y)
     (h₂ : 0 < v₂ y) (h' : IsReduced v₁ v₂ (x' / y')) (h₁' : 0 < v₁ y') (h₂' : 0 < v₂ y')
     (hspan : span ℤ {x', y'} = span ℤ {x, y}) (hle : v₁ y' ≤ v₁ y)
@@ -280,8 +286,9 @@ private theorem eq_and_eq_of_le_of_lt (h : IsReduced v₁ v₂ (x / y)) (h₁ : 
   · exact hxy'.not_ge (h.le_map_of_mem_span h₁ h₂
       (by rw [← hspan]; exact mem_span_pair.2 ⟨1, 0, by simp⟩) (h₁'.trans hyx') hx' hlt')
 
-/-- The case `v₁ y' ≤ v₁ y` of `TauCeti.HirzebruchJung.IsReduced.exists_hjStream_eq_of_span_eq`:
-the basis `(x', y')` is reached by the stream of `x / y`. -/
+/-- The case {lean}`v₁ y' ≤ v₁ y` of
+{forward}`TauCeti.HirzebruchJung.IsReduced.exists_hjStream_eq_of_span_eq`: the basis $`(x', y')` is
+reached by the stream of $`x / y`. -/
 private theorem exists_hjStream_eq_of_le (h : IsReduced v₁ v₂ (x / y)) (h₁ : 0 < v₁ y)
     (h₂ : 0 < v₂ y) (hper : x / y ∈ periodicPts (hjStep v₁)) (h' : IsReduced v₁ v₂ (x' / y'))
     (h₁' : 0 < v₁ y') (h₂' : 0 < v₂ y') (hspan : span ℤ {x', y'} = span ℤ {x, y})
@@ -317,8 +324,8 @@ private theorem exists_hjStream_eq_of_le (h : IsReduced v₁ v₂ (x / y)) (h₁
     (by rwa [hq, ← hjStream_succ, div_div, ← hjQuotientProd_succ])
   exact ⟨j, by rw [hx', hy', hq], hy'⟩
 
-/-- Multiplication by a power of the multiplier of an irrational `x / y` preserves the subgroup
-generated by `x` and `y`. -/
+/-- Multiplication by a power of the multiplier of an irrational $`x / y` preserves the subgroup
+generated by {lean}`x` and {lean}`y`. -/
 theorem span_hjMultiplier_pow_mul (hw : x / y ∉ range ((↑) : ℚ → F)) (n : ℕ) :
     span ℤ {hjMultiplier v₁ (x / y) ^ n * x, hjMultiplier v₁ (x / y) ^ n * y} = span ℤ {x, y} := by
   have hy : y ≠ 0 := by
@@ -334,10 +341,11 @@ theorem span_hjMultiplier_pow_mul (hw : x / y ∉ range ((↑) : ℚ → F)) (n 
     mul_assoc, mul_div_cancel_left₀ _ hε, mul_div_cancel_left₀ _ hε, mul_div_cancel₀ x hy] at this
   exact this.symm
 
-/-- **Uniqueness of reduced bases.** Let `(x, y)` and `(x', y')` generate the same subgroup of
-`F`, with `x / y` and `x' / y'` reduced and `y`, `y'` positive at both embeddings, and let `x / y`
-be periodic with multiplier `ε`. Then `x' / y'` is the
-complete quotient `w_j` of `x / y` for some `j`, and `y' = ε ^ n * y / (w₁ ⋯ w_j)` for some `n`. -/
+/-- *Uniqueness of reduced bases.* Let $`(x, y)` and $`(x', y')` generate the same subgroup of
+{lean}`F`, with $`x / y` and $`x' / y'` reduced and {lean}`y`, {lean}`y'` positive at both
+embeddings, and let $`x / y` be periodic with multiplier $`\varepsilon`. Then $`x' / y'` is the
+complete quotient $`w_j` of $`x / y` for some $`j`, and
+$`y' = \varepsilon^n \cdot y / (w_1 \cdots w_j)` for some $`n`. -/
 theorem IsReduced.exists_hjStream_eq_of_span_eq (h : IsReduced v₁ v₂ (x / y)) (h₁ : 0 < v₁ y)
     (h₂ : 0 < v₂ y) (hper : x / y ∈ periodicPts (hjStep v₁)) (h' : IsReduced v₁ v₂ (x' / y'))
     (h₁' : 0 < v₁ y') (h₂' : 0 < v₂ y') (hspan : span ℤ {x', y'} = span ℤ {x, y}) :
@@ -367,8 +375,8 @@ private theorem exists_pos_of_isOriented (ho : IsOriented v₁ v₂ x y)
     rw [← span_neg {x, y}]
     simp [Set.neg_insert]
 
-/-- The case of `TauCeti.HirzebruchJung.IsOriented.isRotated_hjPeriod` in which the first quotient
-is periodic. -/
+/-- The case of {forward}`TauCeti.HirzebruchJung.IsOriented.isRotated_hjPeriod` in which the first
+quotient is periodic. -/
 private theorem isRotated_hjPeriod_of_mem_periodicPts (ho : IsOriented v₁ v₂ x y)
     (h : IsReduced v₁ v₂ (x / y)) (hper : x / y ∈ periodicPts (hjStep v₁))
     (ho' : IsOriented v₁ v₂ x' y') (h' : IsReduced v₁ v₂ (x' / y'))
@@ -382,11 +390,11 @@ private theorem isRotated_hjPeriod_of_mem_periodicPts (ho : IsOriented v₁ v₂
     (hspan₂.trans (hspan.trans hspan₁.symm))
   exact ⟨j, by rw [hj, hjPeriod_hjStream hper]⟩
 
-/-- **The period is an invariant of the lattice.** Two oriented pairs that generate the same
-subgroup of `F` and have reduced quotients have the same Hirzebruch–Jung period up to cyclic
+/-- *The period is an invariant of the lattice.* Two oriented pairs that generate the same
+subgroup of {lean}`F` and have reduced quotients have the same Hirzebruch–Jung period up to cyclic
 rotation. If neither quotient is periodic, both periods are empty; over a real quadratic field
 every reduced quotient is periodic, by
-`TauCeti.HirzebruchJung.IsReduced.mem_periodicPts_of_finrank_le_two`. -/
+{name}`TauCeti.HirzebruchJung.IsReduced.mem_periodicPts_of_finrank_le_two`. -/
 theorem IsOriented.isRotated_hjPeriod (ho : IsOriented v₁ v₂ x y) (h : IsReduced v₁ v₂ (x / y))
     (ho' : IsOriented v₁ v₂ x' y') (h' : IsReduced v₁ v₂ (x' / y'))
     (hspan : span ℤ {x', y'} = span ℤ {x, y}) :

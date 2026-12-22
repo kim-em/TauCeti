@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Group.AutomorphyFactor.Basic
 
+set_option doc.verso true
+
 /-!
 # Changing the coefficient monoid of an automorphy factor
 

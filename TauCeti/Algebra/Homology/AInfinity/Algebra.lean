@@ -7,50 +7,57 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Coderivation
 public import TauCeti.Algebra.Module.GradedModule.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonunital A-infinity algebras
 
-An uncurved nonunital `A∞` algebra on an internally `ℤ`-graded module consists of operations
-`m n` of degree `2 - n`, with `m 0 = 0`, whose suspended Taylor map extends to a square-zero
-degree-one coderivation of the reduced tensor coalgebra.  This file packages that definition and
-exposes both of its standard presentations: the bar differential and the unsuspended Stasheff
-identities.
+An uncurved nonunital $`A_\infty` algebra on an internally $`\mathbb{Z}`-graded module consists of
+operations $`m(n)` of degree $`2 - n`, with $`m(0) = 0`, whose suspended Taylor map extends to a
+square-zero degree-one coderivation of the reduced tensor coalgebra. This file packages that
+definition and exposes both of its standard presentations: the bar differential and the unsuspended
+Stasheff identities.
 
-The comparison between the presentations uses the degree-`-1` suspension convention.  In
-particular, the arity-two identity has the sign `(-1)^|a|` on `m₂(a,m₁(b))`, while the arity-three
-identity becomes ordinary associativity when `m₃` vanishes.  Arity zero is explicitly forced to
+The comparison between the presentations uses the degree-$`-1` suspension convention. In particular,
+the arity-two identity has the sign $`(-1)^{|a|}` on $`m_2(a,m_1(b))`, while the arity-three
+identity becomes ordinary associativity when $`m_3` vanishes. Arity zero is explicitly forced to
 vanish, rather than being unconstrained data hidden from the bar construction.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra`: an uncurved nonunital `A∞` algebra.
-* `TauCeti.AInfinityAlgebra.barDifferential`: its square-zero bar coderivation.
-* `TauCeti.AInfinityAlgebra.ofStasheff`: construct an algebra from the unsuspended identities.
-* `TauCeti.AInfinityAlgebra.ofTaylor`: construct an algebra from a degree-one Taylor map whose
-  bar coderivation squares to zero.
-* `TauCeti.AInfinityAlgebra.differential`: the unary operation as a linear endomorphism.
-* `TauCeti.AInfinityAlgebra.mul`: the binary operation as a bilinear map.
+* {forward}`TauCeti.AInfinityAlgebra`: an uncurved nonunital $`A_\infty` algebra.
+* {forward}`TauCeti.AInfinityAlgebra.barDifferential`: its square-zero bar coderivation.
+* {forward}`TauCeti.AInfinityAlgebra.ofStasheff`: construct an algebra from the unsuspended
+  identities.
+* {forward}`TauCeti.AInfinityAlgebra.ofTaylor`: construct an algebra from a degree-one Taylor map
+  whose bar coderivation squares to zero.
+* {forward}`TauCeti.AInfinityAlgebra.differential`: the unary operation as a linear endomorphism.
+* {forward}`TauCeti.AInfinityAlgebra.mul`: the binary operation as a bilinear map.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.stasheff`: the unsuspended Stasheff identities, with
-  `stasheff_arity_one` through `stasheff_arity_four` evaluated verbatim.
-* `TauCeti.AInfinityAlgebra.m_one_m_two`, `TauCeti.AInfinityAlgebra.m_one_m_three` and
-  `TauCeti.AInfinityAlgebra.m_one_m_four`: the identities of arities two to four for arbitrary
-  inputs, with the Koszul signs carried by the degree-one twist.
-* `TauCeti.AInfinity.stasheff_arity_two_of_stasheffSum_eq_zero`: an operation family satisfying
-  the arity-two identity on homogeneous inputs satisfies the graded Leibniz rule on all inputs.
-* `TauCeti.AInfinityAlgebra.taylor_of_two` and
-  `TauCeti.AInfinityAlgebra.barDifferential_of_two`: the Taylor map and the bar differential on a
-  two-letter word.
-* `TauCeti.AInfinityAlgebra.taylor_eq_of_m_eq_zero`: the Taylor map when the operations of arity
-  at least three vanish.
+* {forward}`TauCeti.AInfinityAlgebra.stasheff`: the unsuspended Stasheff identities, with
+  {forward (full := TauCeti.AInfinityAlgebra.stasheff_arity_one)}`stasheff_arity_one` through
+  {forward (full := TauCeti.AInfinityAlgebra.stasheff_arity_four)}`stasheff_arity_four` evaluated
+  verbatim.
+* {forward}`TauCeti.AInfinityAlgebra.m_one_m_two`, {forward}`TauCeti.AInfinityAlgebra.m_one_m_three`
+  and {forward}`TauCeti.AInfinityAlgebra.m_one_m_four`: the identities of arities two to four for
+  arbitrary inputs, with the Koszul signs carried by the degree-one twist.
+* {forward}`TauCeti.AInfinity.stasheff_arity_two_of_stasheffSum_eq_zero`: an operation family
+  satisfying the arity-two identity on homogeneous inputs satisfies the graded Leibniz rule on all
+  inputs.
+* {forward}`TauCeti.AInfinityAlgebra.taylor_of_two` and
+  {forward}`TauCeti.AInfinityAlgebra.barDifferential_of_two`: the Taylor map and the bar
+  differential on a two-letter word.
+* {forward}`TauCeti.AInfinityAlgebra.taylor_eq_of_m_eq_zero`: the Taylor map when the operations of
+  arity at least three vanish.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -61,28 +68,33 @@ universe uR uA
 
 namespace TauCeti
 
-/-- An uncurved nonunital `A∞` algebra over a commutative ring.
+/-- An uncurved nonunital $`A_\infty` algebra over a commutative ring.
 
 The Taylor map is stored alongside the operations because suspension depends on the degrees of
-homogeneous inputs.  `taylor_isSuspension` determines it uniquely from `grading` and `m`, as
-recorded by `AInfinity.IsSuspension.taylor_eq`.  Its graded Taylor expansion is the primary bar
-coderivation, and `bar_square_zero` is the stored Stasheff law. -/
+homogeneous inputs.
+{forward (full := TauCeti.AInfinityAlgebra.taylor_isSuspension)}`taylor_isSuspension` determines it
+uniquely from {forward (full := TauCeti.AInfinityAlgebra.grading)}`grading` and
+{forward (full := TauCeti.AInfinityAlgebra.m)}`m`, as recorded by
+{name}`AInfinity.IsSuspension.taylor_eq`. Its graded Taylor expansion is the primary bar
+coderivation, and {forward (full := TauCeti.AInfinityAlgebra.bar_square_zero)}`bar_square_zero` is
+the stored Stasheff law. -/
 structure AInfinityAlgebra (R : Type uR) (A : Type uA) [CommRing R] [AddCommGroup A]
     [Module R A] where
   /-- The internal cohomological grading of the carrier. -/
   grading : InternalGrading R A ℤ
-  /-- The unsuspended arity-`n` operation. -/
+  /-- The unsuspended arity-{lean}`n` operation. -/
   m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A
   /-- The arity-zero operation vanishes: the algebra is uncurved. -/
   m_zero : m 0 = 0
-  /-- The operation `m n` has cohomological degree `2 - n`. -/
+  /-- The operation $`m(n)` has cohomological degree $`2 - n`. -/
   m_degree : ∀ n, 0 < n →
     MultilinearMap.IsHomogeneous (m n) (fun _ ↦ grading.piece) grading.piece (2 - n)
   /-- The Taylor map from nonempty suspended tensor words to suspended letters. -/
   taylor : ReducedTensorWords R A →ₗ[R] A
   /-- The Taylor map is the suspension of the displayed operations. -/
   taylor_isSuspension : AInfinity.IsSuspension grading taylor m
-  /-- The degree-one coderivation extended from `taylor` squares to zero. -/
+  /-- The degree-one coderivation extended from
+  {name (full := TauCeti.AInfinityAlgebra.taylor)}`taylor` squares to zero. -/
   bar_square_zero :
     ReducedTensorWords.gradedCoderiv (grading.shift 1) taylor 1 ∘ₗ
         ReducedTensorWords.gradedCoderiv (grading.shift 1) taylor 1 = 0
@@ -141,8 +153,8 @@ theorem barDifferential_sq_iff_stasheff (𝒜 : AInfinityAlgebra R A) :
   simpa only [barDifferential_def] using
     𝒜.taylor_isSuspension.comp_self_eq_zero_iff_forall_stasheffSum_eq_zero 𝒜.m_degree
 
-/-- The unsuspended operations of an `A∞` algebra satisfy every Stasheff identity on homogeneous
-inputs. In arity `0` the Stasheff sum is empty. -/
+/-- The unsuspended operations of an $`A_\infty` algebra satisfy every Stasheff identity on
+homogeneous inputs. In arity $`0` the Stasheff sum is empty. -/
 theorem stasheff (𝒜 : AInfinityAlgebra R A) (n : ℕ)
     (d : ℕ → ℤ) (x : ℕ → A) (hx : ∀ i < n, x i ∈ 𝒜.grading.piece (d i)) :
     AInfinity.stasheffSum 𝒜.m d x n = 0 := by
@@ -150,7 +162,7 @@ theorem stasheff (𝒜 : AInfinityAlgebra R A) (n : ℕ)
   · exact AInfinity.stasheffSum_zero (m := 𝒜.m) (d := d) (x := x)
   · exact 𝒜.barDifferential_sq_iff_stasheff.mp 𝒜.barDifferential_sq n hn d x hx
 
-/-- Construct an `A∞` algebra from homogeneous operations satisfying the unsuspended Stasheff
+/-- Construct an $`A_\infty` algebra from homogeneous operations satisfying the unsuspended Stasheff
 identities and a Taylor map realizing their suspension. -/
 def ofStasheff (G : InternalGrading R A ℤ)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A) (hm0 : m 0 = 0)
@@ -184,8 +196,8 @@ theorem ofStasheff_taylor (G : InternalGrading R A ℤ)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A) (hm0 hm F hFm hSI) :
     (ofStasheff G m hm0 hm F hFm hSI).taylor = F := (rfl)
 
-/-- `A∞` algebras are determined by their grading and unsuspended operations; the Taylor map is
-forced by the suspension relation and all remaining fields are propositions. -/
+/-- $`A_\infty` algebras are determined by their grading and unsuspended operations; the Taylor map
+is forced by the suspension relation and all remaining fields are propositions. -/
 @[ext]
 theorem ext {𝒜 𝒜' : AInfinityAlgebra R A} (hG : 𝒜.grading = 𝒜'.grading)
     (hm : 𝒜.m = 𝒜'.m) : 𝒜 = 𝒜' := by
@@ -200,8 +212,8 @@ theorem ext {𝒜 𝒜' : AInfinityAlgebra R A} (hG : 𝒜.grading = 𝒜'.gradi
       subst F'
       rfl
 
-/-- Construct an `A∞` algebra from a Taylor map of degree one for the suspended grading whose bar
-coderivation squares to zero.  Its operations are the desuspension of the Taylor map. -/
+/-- Construct an $`A_\infty` algebra from a Taylor map of degree one for the suspended grading whose
+bar coderivation squares to zero. Its operations are the desuspension of the Taylor map. -/
 noncomputable def ofTaylor (G : InternalGrading R A ℤ) (F : ReducedTensorWords R A →ₗ[R] A)
     (hF : LinearMap.IsHomogeneous F (ReducedTensorWords.gradedPiece (G.shift 1))
       (G.shift 1).piece 1)
@@ -235,17 +247,17 @@ theorem barDifferential_ofTaylor (G : InternalGrading R A ℤ) (F : ReducedTenso
     (ofTaylor G F hF hsq).barDifferential = ReducedTensorWords.gradedCoderiv (G.shift 1) F 1 :=
   (rfl)
 
-/-- The operations of an `A∞` algebra are the desuspension of its Taylor map. -/
+/-- The operations of an $`A_\infty` algebra are the desuspension of its Taylor map. -/
 theorem m_eq_desuspension (𝒜 : AInfinityAlgebra R A) :
     𝒜.m = AInfinity.desuspension 𝒜.grading 𝒜.taylor :=
   𝒜.taylor_isSuspension.eq_desuspension 𝒜.m_zero
 
-/-- `A∞` algebras are determined by their grading and Taylor map. -/
+/-- $`A_\infty` algebras are determined by their grading and Taylor map. -/
 theorem ext_of_taylor {𝒜 𝒜' : AInfinityAlgebra R A} (hG : 𝒜.grading = 𝒜'.grading)
     (h : 𝒜.taylor = 𝒜'.taylor) : 𝒜 = 𝒜' :=
   ext hG (by rw [m_eq_desuspension, m_eq_desuspension, hG, h])
 
-/-- Every `A∞` algebra is built from its own Taylor map. -/
+/-- Every $`A_\infty` algebra is built from its own Taylor map. -/
 @[simp]
 theorem ofTaylor_self (𝒜 : AInfinityAlgebra R A) :
     ofTaylor 𝒜.grading 𝒜.taylor (𝒜.taylor_isSuspension.isHomogeneous 𝒜.m_degree)
@@ -254,7 +266,7 @@ theorem ofTaylor_self (𝒜 : AInfinityAlgebra R A) :
 
 /-! ### Low-arity identities -/
 
-/-- The arity-one identity is `m₁ m₁ = 0`. -/
+/-- The arity-one identity is $`m_1 m_1 = 0`. -/
 theorem stasheff_arity_one (𝒜 : AInfinityAlgebra R A) (x : A) : 𝒜.m 1 ![𝒜.m 1 ![x]] = 0 := by
   let E : A →ₗ[R] A :=
     ((𝒜.m 1).curryRight ![]).comp ((𝒜.m 1).curryRight ![])
@@ -266,10 +278,10 @@ theorem stasheff_arity_one (𝒜 : AInfinityAlgebra R A) (x : A) : 𝒜.m 1 ![�
     simpa [E, AInfinity.stasheffSum_one] using h
   rw [hE, LinearMap.zero_apply]
 
-/-- **The arity-two Stasheff identity on all inputs.** If an operation family satisfies the
+/-- *The arity-two Stasheff identity on all inputs.* If an operation family satisfies the
 arity-two Stasheff identity on homogeneous inputs, its unary operation is a graded derivation of
-its binary operation, with sign `(-1)^p` on the second differentiated input when the first input
-has degree `p`; the second input need not be homogeneous. -/
+its binary operation, with sign $`(-1)^p` on the second differentiated input when the first input
+has degree {lean}`p`; the second input need not be homogeneous. -/
 theorem _root_.TauCeti.AInfinity.stasheff_arity_two_of_stasheffSum_eq_zero
     (G : InternalGrading R A ℤ) (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A)
     (hm : ∀ (e : ℕ → ℤ) (a : ℕ → A), (∀ i < 2, a i ∈ G.piece (e i)) →
@@ -297,7 +309,7 @@ theorem _root_.TauCeti.AInfinity.stasheff_arity_two_of_stasheffSum_eq_zero
     simpa [L, Q, a, d] using h
   exact LinearMap.congr_fun hLQ y
 
-/-- The arity-two identity is the graded Leibniz rule, with sign `(-1)^(d 0)` on the second
+/-- The arity-two identity is the graded Leibniz rule, with sign $`(-1)^{d 0}` on the second
 differentiated input. -/
 theorem stasheff_arity_two (𝒜 : AInfinityAlgebra R A) (x y : A) (p : ℤ)
     (hx : x ∈ 𝒜.grading.piece p) :
@@ -389,8 +401,8 @@ theorem stasheff_arity_four (𝒜 : AInfinityAlgebra R A) (a b c d : A) (p q r :
 
 /-! ### Algebras concentrated in degree zero -/
 
-/-- An `A∞` algebra concentrated in degree zero has no operations besides `m₂`: the operation
-`mₙ` has degree `2 - n`, which is nonzero for `n ≠ 2`. -/
+/-- An $`A_\infty` algebra concentrated in degree zero has no operations besides $`m_2`: the
+operation $`m_n` has degree $`2 - n`, which is nonzero for $`n \ne 2`. -/
 theorem m_eq_zero_of_forall_mem_piece_zero (𝒜 : AInfinityAlgebra R A)
     (h : ∀ x, x ∈ 𝒜.grading.piece 0) {n : ℕ} (hn : n ≠ 2) : 𝒜.m n = 0 := by
   rcases n.eq_zero_or_pos with rfl | hpos
@@ -403,7 +415,7 @@ theorem m_eq_zero_of_forall_mem_piece_zero (𝒜 : AInfinityAlgebra R A)
 
 /-! ### Low-arity identities for arbitrary inputs -/
 
-/-- The unary `A∞` operation, regarded as a linear differential on the total module. -/
+/-- The unary $`A_\infty` operation, regarded as a linear differential on the total module. -/
 def differential (𝒜 : AInfinityAlgebra R A) : A →ₗ[R] A :=
   (𝒜.m 1).curryRight ![]
 
@@ -452,7 +464,7 @@ theorem barDifferential_ofLetter (𝒜 : AInfinityAlgebra R A) (x : A) :
   rw [← taylor_ofLetter, ← letter_comp_barDifferential, LinearMap.comp_apply, ← hy,
     ReducedTensorWords.letter_ofLetter]
 
-/-- The binary `A∞` operation, regarded as a linear map in each argument. -/
+/-- The binary $`A_\infty` operation, regarded as a linear map in each argument. -/
 def mul (𝒜 : AInfinityAlgebra R A) : A →ₗ[R] A →ₗ[R] A :=
   LinearMap.mk₂ R (fun x y ↦ 𝒜.m 2 ![x, y])
     (fun x x' y ↦ by
@@ -476,7 +488,7 @@ theorem mul_mem_piece (𝒜 : AInfinityAlgebra R A) {p q : ℤ} {x y : A}
   have h := (𝒜.m_degree 2 two_pos).map_mem ![p, q] ![x, y] fun i ↦ by fin_cases i <;> simpa
   simpa using h
 
-/-- The ternary operation has degree `-1`. -/
+/-- The ternary operation has degree $`-1`. -/
 theorem m_three_mem_piece (𝒜 : AInfinityAlgebra R A) {p q r : ℤ} {x y z : A}
     (hx : x ∈ 𝒜.grading.piece p) (hy : y ∈ 𝒜.grading.piece q) (hz : z ∈ 𝒜.grading.piece r) :
     𝒜.m 3 ![x, y, z] ∈ 𝒜.grading.piece (p + q + r - 1) := by
@@ -529,25 +541,25 @@ theorem m_three_mem_piece (𝒜 : AInfinityAlgebra R A) {p q r : ℤ} {x y z : A
   convert (𝒜.m 3).map_update_add ![x, y, z] 2 z z' using 2 <;>
     congr 1 <;> funext i <;> fin_cases i <;> rfl
 
-/-- On a pure tensor word of length `n` the Taylor map evaluates the arity-`n` operation after
-twisting the `i`-th letter by the Koszul twist of parameter `n - 1 - i`; on homogeneous letters
-these twists multiply to the suspension sign `(-1) ^ suspExp n d`. -/
+/-- On a pure tensor word of length {lean}`n` the Taylor map evaluates the arity-{lean}`n` operation
+after twisting the $`i`-th letter by the Koszul twist of parameter $`n - 1 - i`; on homogeneous
+letters these twists multiply to the suspension sign $`(-1)^{\operatorname{suspExp}(n, d)}`. -/
 theorem taylor_of_tprod (𝒜 : AInfinityAlgebra R A) (n : {n : ℕ // 0 < n}) (x : Fin n.val → A) :
     𝒜.taylor (ReducedTensorWords.of R A n (PiTensorProduct.tprod R x)) =
       𝒜.m n.val fun i ↦ 𝒜.grading.koszulTwist ((n.val : ℤ) - 1 - i) (x i) := by
   rw [𝒜.taylor_isSuspension.taylor_eq (AInfinity.isSuspension_suspensionTaylor _ _),
     AInfinity.suspensionTaylor_of_tprod]
 
-/-- In positive arity, `𝒜.m n x` evaluates `𝒜.taylor` on the pure tensor word whose `i`-th
-letter is twisted by `koszulTwist ((n : ℤ) - 1 - i)`. -/
+/-- In positive arity, {lean}`𝒜.m n x` evaluates {lean}`𝒜.taylor` on the pure tensor word whose
+$`i`-th letter is twisted by $`\operatorname{koszulTwist}((n : \mathbb{Z}) - 1 - i)`. -/
 theorem m_apply_eq_taylor_of_tprod_koszulTwist (𝒜 : AInfinityAlgebra R A) {n : ℕ} (hn : 0 < n)
     (x : Fin n → A) :
     𝒜.m n x = 𝒜.taylor (ReducedTensorWords.of R A ⟨n, hn⟩
       (PiTensorProduct.tprod R fun i ↦ 𝒜.grading.koszulTwist ((n : ℤ) - 1 - i) (x i))) := by
   rw [𝒜.m_eq_desuspension, AInfinity.desuspension_apply _ _ hn]
 
-/-- The suspended Taylor map sends the word of the first `n` letters of a natural-indexed family of
-homogeneous letters to the piece of their total suspended degree plus one. -/
+/-- The suspended Taylor map sends the word of the first {lean}`n` letters of a natural-indexed
+family of homogeneous letters to the piece of their total suspended degree plus one. -/
 theorem taylor_of_tprod_mem (𝒜 : AInfinityAlgebra R A) {n : ℕ} (hn : 0 < n) (a : ℕ → A)
     (dA : ℕ → ℤ) (ha : ∀ i < n, a i ∈ (𝒜.grading.shift 1).piece (dA i)) :
     𝒜.taylor (ReducedTensorWords.of R A ⟨n, hn⟩ (PiTensorProduct.tprod R fun j : Fin n ↦ a j)) ∈
@@ -803,7 +815,7 @@ theorem m_one_m_three (𝒜 : AInfinityAlgebra R A) (x y z : A) :
   rw [← sub_eq_zero, ← h]
   abel
 
-/-- If the ternary operation vanishes, the arity-three identity says that `m₂` is associative. -/
+/-- If the ternary operation vanishes, the arity-three identity says that $`m_2` is associative. -/
 theorem m_two_assoc_of_m_three_eq_zero (𝒜 : AInfinityAlgebra R A) (h₃ : 𝒜.m 3 = 0)
     (x y z : A) :
     𝒜.m 2 ![𝒜.m 2 ![x, y], z] = 𝒜.m 2 ![x, 𝒜.m 2 ![y, z]] := by
@@ -813,12 +825,11 @@ theorem m_two_assoc_of_m_three_eq_zero (𝒜 : AInfinityAlgebra R A) (h₃ : �
   exact (sub_eq_zero.mp h.symm).symm
 
 /-- The arity-four Stasheff identity for arbitrary inputs, with the Koszul signs of the first three
-inputs carried by the degree-one twist.  It expresses the boundary of the quaternary operation
+inputs carried by the degree-one twist. It expresses the boundary of the quaternary operation
 through the composites of the binary and ternary operations, modulo the four terms in which the
-quaternary operation meets a unary boundary.  Since the inputs are arbitrary, this is the identity
-of four-linear maps
-`m₁m₄ - m₂(m₃ ⊗ 1) - m₂(1 ⊗ m₃) + m₃(m₂ ⊗ 1 ⊗ 1) - m₃(1 ⊗ m₂ ⊗ 1) + m₃(1 ⊗ 1 ⊗ m₂)
-  - m₄(m₁ ⊗ 1 ⊗ 1 ⊗ 1 + 1 ⊗ m₁ ⊗ 1 ⊗ 1 + 1 ⊗ 1 ⊗ m₁ ⊗ 1 + 1 ⊗ 1 ⊗ 1 ⊗ m₁) = 0`
+quaternary operation meets a unary boundary. Since the inputs are arbitrary, this is the identity of
+four-linear maps
+$`m_1 m_4 - m_2(m_3 \otimes 1) - m_2(1 \otimes m_3) + m_3(m_2 \otimes 1 \otimes 1) - m_3(1 \otimes m_2 \otimes 1) + m_3(1 \otimes 1 \otimes m_2) - m_4(m_1 \otimes 1 \otimes 1 \otimes 1 + 1 \otimes m_1 \otimes 1 \otimes 1 + 1 \otimes 1 \otimes m_1 \otimes 1 + 1 \otimes 1 \otimes 1 \otimes m_1) = 0`
 under the Koszul rule for tensor products of maps. -/
 theorem m_one_m_four (𝒜 : AInfinityAlgebra R A) (a b c d : A) :
     𝒜.m 1 ![𝒜.m 4 ![a, b, c, d]] =

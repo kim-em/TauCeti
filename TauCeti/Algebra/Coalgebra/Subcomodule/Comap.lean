@@ -9,15 +9,17 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Hom
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images of subcomodules
 
-This file adds inverse images of subcomodules under comodule morphisms. If
-`f : M → N` is a morphism of right comodules and `B ≤ N` is a subcomodule, then
-`B.comap f` has underlying submodule `B.toSubmodule.comap f`. Stability under the
-coaction follows because tensoring with the flat `R`-module `C` preserves the kernel of
-the composite `M → N → N / B`.
+This file adds inverse images of subcomodules under comodule morphisms. If $`f : M \to N` is a
+morphism of right comodules and $`B \le N` is a subcomodule, then {forward}`Subcomodule.comap` of
+$`B` along $`f` has underlying submodule $`f^{-1}(B)`. Stability under the coaction follows because
+tensoring with the flat $`R`-module $`C` preserves the kernel of the composite $`M \to N \to N / B`.
 
 Subobjects of representations need both images and inverse images: kernels,
 finite-subcomodule constructions and the dictionary between representations and comodules
@@ -25,22 +27,24 @@ are built from them.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.comap`: inverse image of a subcomodule under a comodule morphism.
-* `TauCeti.Subcomodule.mem_comap`, `comap_toSubmodule`: characteristic API.
-* `TauCeti.Subcomodule.map_le_iff_le_comap`, `gc_map_comap`: the usual image/preimage
+* {forward}`TauCeti.Subcomodule.comap`: inverse image of a subcomodule under a comodule morphism.
+* {forward}`TauCeti.Subcomodule.mem_comap`,
+  {forward (full := TauCeti.Subcomodule.comap_toSubmodule)}`comap_toSubmodule`: characteristic API.
+* {forward}`TauCeti.Subcomodule.map_le_iff_le_comap`,
+  {forward (full := TauCeti.Subcomodule.gc_map_comap)}`gc_map_comap`: the usual image/preimage
   Galois connection.
-* `TauCeti.Subcomodule.map_comap_eq_of_surjective`: a surjective morphism maps the inverse image
-  of a subcomodule onto it.
-* `TauCeti.Subcomodule.comap_bot_toSubmodule`: the bottom inverse image as a kernel.
-* `TauCeti.Comodule.Hom.ker_finite`: kernels in noetherian modules are finite.
-* `TauCeti.Comodule.Hom.eigenspace`: an eigenspace of a comodule endomorphism, as a
+* {forward}`TauCeti.Subcomodule.map_comap_eq_of_surjective`: a surjective morphism maps the inverse
+  image of a subcomodule onto it.
+* {forward}`TauCeti.Subcomodule.comap_bot_toSubmodule`: the bottom inverse image as a kernel.
+* {forward}`TauCeti.Comodule.Hom.ker_finite`: kernels in noetherian modules are finite.
+* {forward}`TauCeti.Comodule.Hom.eigenspace`: an eigenspace of a comodule endomorphism, as a
   subcomodule.
 
 ## References
 
 The construction is the standard inverse image of a subcomodule; see Sweedler,
-*Hopf Algebras*, Chapter 2. The exactness step reuses Mathlib's
-`Module.Flat.rTensor_exact` and `LinearMap.exact_subtype_ker_map`.
+_Hopf Algebras_, Chapter 2. The exactness step reuses Mathlib's
+{name}`Module.Flat.rTensor_exact` and {name}`LinearMap.exact_subtype_ker_map`.
 -/
 
 public section
@@ -195,7 +199,7 @@ theorem ker_toSubmodule (f : Hom R C M N) :
   Subcomodule.comap_bot_toSubmodule f
 
 /-- The kernel of a comodule morphism out of a noetherian module is finitely generated as an
-`R`-module. -/
+{lean}`R`-module. -/
 theorem ker_finite (f : Hom R C M N) [IsNoetherian R M] :
     Module.Finite R (ker (R := R) (C := C) f).toSubmodule := by
   exact (ker (R := R) (C := C) f).finite
@@ -225,7 +229,7 @@ variable {V : Type*} [AddCommGroup V] [Module R V] [Comodule R C V]
 namespace Hom
 
 /-- An eigenspace of a comodule endomorphism, over a flat coalgebra, is a subcomodule: the
-kernel of the comodule endomorphism `f - μ`. -/
+kernel of the comodule endomorphism $`f - \mu`. -/
 def eigenspace (f : Hom R C V V) (μ : R) : Subcomodule R C V :=
   ker (f + (-μ) • Hom.id R C V)
 

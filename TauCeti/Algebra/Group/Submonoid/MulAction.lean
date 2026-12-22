@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Algebra.Group.Submonoid.MulAction
 
-/-!
-# Scalar actions of `SetLike` structures
+set_option doc.verso true
 
-Mathlib's low-priority scalar action *by* an element of a `SetLike` subtype on another type is
+/-!
+# Scalar actions of {name}`SetLike` structures
+
+Mathlib's low-priority scalar action _by_ an element of a {name}`SetLike` subtype on another type is
 induced by coercion of the element to its ambient type. This file exposes the defining
 equation of that action.
 -/
@@ -21,7 +23,7 @@ namespace TauCeti
 
 variable {B S α : Type*} [SetLike S B] [SMul B α]
 
-/-- An element of a `SetLike` subtype acts by its coercion to the ambient type. -/
+/-- An element of a {name}`SetLike` subtype acts by its coercion to the ambient type. -/
 @[to_additive]
 theorem setLike_smul_def (C : S) (c : C) (a : α) : c • a = (c : B) • a := (rfl)
 

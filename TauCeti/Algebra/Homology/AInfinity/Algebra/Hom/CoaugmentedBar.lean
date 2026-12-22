@@ -10,17 +10,19 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Strict
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.CoaugmentedBar
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.CoalgHom
 
+set_option doc.verso true
+
 /-!
 # A-infinity morphisms on coaugmented bar constructions
 
-An `A∞` morphism is stored as a map of reduced bar coalgebras. Its coaugmented bar map fixes
+An $`A_\infty` morphism is stored as a map of reduced bar coalgebras. Its coaugmented bar map fixes
 the empty word and acts by the stored map on positive-length words. It is a coalgebra morphism
 which intertwines the coaugmented bar differentials. Identity and composition are preserved, and
 the coaugmented bar map of a strict morphism applies the morphism to every letter.
 These facts let module and bimodule bar constructions use the coaugmented coalgebra without
-changing the notion of `A∞` morphism.
+changing the notion of $`A_\infty` morphism.
 
-The bar convention follows B. Keller, *Introduction to A-infinity algebras and modules*,
+The bar convention follows B. Keller, _Introduction to A-infinity algebras and modules_,
 Sections 3.4 and 3.6.
 -/
 
@@ -40,7 +42,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
   {CC : AInfinityAlgebra R C}
 
-/-- The map of coaugmented bar constructions induced by an `A∞` morphism. -/
+/-- The map of coaugmented bar constructions induced by an $`A_\infty` morphism. -/
 noncomputable def coaugmentedBarMap (f : AInfinityHom AA BB) :
     TensorWords R A →ₗ[R] TensorWords R B :=
   ReducedTensorWords.coaugmentedMap f.barMap
@@ -126,14 +128,14 @@ theorem coaugmentedBarDifferential_comp_coaugmentedBarMap
     rw [hB, hA, coaugmentedBarMap_reducedInclusion,
       f.barDifferential_barMap]
 
-/-- The identity `A∞` morphism induces the identity on coaugmented bars. -/
+/-- The identity $`A_\infty` morphism induces the identity on coaugmented bars. -/
 @[simp]
 theorem coaugmentedBarMap_id (AA : AInfinityAlgebra R A) :
     (AInfinityHom.id AA).coaugmentedBarMap = LinearMap.id := by
   rw [coaugmentedBarMap, barMap_id,
     ReducedTensorWords.coaugmentedMap_id]
 
-/-- Composition of `A∞` morphisms induces composition on coaugmented bars. -/
+/-- Composition of $`A_\infty` morphisms induces composition on coaugmented bars. -/
 @[simp]
 theorem coaugmentedBarMap_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) :
     (g.comp f).coaugmentedBarMap = g.coaugmentedBarMap ∘ₗ f.coaugmentedBarMap := by
@@ -141,7 +143,8 @@ theorem coaugmentedBarMap_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB)
     ReducedTensorWords.coaugmentedMap_comp]
   rfl
 
-/-- The identity `A∞` morphism induces the identity coalgebra morphism on coaugmented bars. -/
+/-- The identity $`A_\infty` morphism induces the identity coalgebra morphism on coaugmented bars.
+-/
 @[simp]
 theorem coaugmentedBarCoalgHom_id (AA : AInfinityAlgebra R A) :
     (AInfinityHom.id AA).coaugmentedBarCoalgHom =
@@ -149,7 +152,7 @@ theorem coaugmentedBarCoalgHom_id (AA : AInfinityAlgebra R A) :
   apply CoalgHom.linearMapOfClass_injective
   simp
 
-/-- Composition of `A∞` morphisms induces composition of coaugmented coalgebra morphisms. -/
+/-- Composition of $`A_\infty` morphisms induces composition of coaugmented coalgebra morphisms. -/
 @[simp]
 theorem coaugmentedBarCoalgHom_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) :
     (g.comp f).coaugmentedBarCoalgHom =

@@ -16,66 +16,73 @@ import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.CharZero.RatCast
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplier of a Hirzebruch–Jung period
 
-Let `F` be a field with two real embeddings `v₁ v₂ : F →+* ℝ`, and let `w ∈ F` be reduced
-(`v₁ w > 1`, `0 < v₂ w < 1`) with purely periodic Hirzebruch–Jung stream
-`w₀ = w, w₁, …, w_d = w` of minimal period `d`. Each step `w_{j+1} = 1 / (b_j - w_j)` rescales the
-lattice `M_j = ℤ + ℤ w_j`: `M_{j+1} = w_{j+1} M_j`. Going once around the period therefore gives
-`ε M = M` for `M = ℤ + ℤ w` and the product of the complete quotients
+Let $`F` be a field with two real embeddings $`v_1, v_2` (ring homomorphisms from $`F` to
+$`\mathbb{R}`), and let $`w \in F` be reduced ($`v_1 w > 1`, $`0 < v_2 w < 1`) with purely periodic
+Hirzebruch–Jung stream $`w_0 = w, w_1, \ldots, w_d = w` of minimal period $`d`. Each step
+$`w_{j+1} = 1 / (b_j - w_j)` rescales the lattice $`M_j = \mathbb{Z} + \mathbb{Z} w_j`:
+$`M_{j+1} = w_{j+1} M_j`. Going once around the period therefore gives $`\varepsilon M = M` for
+$`M = \mathbb{Z} + \mathbb{Z} w` and the product of the complete quotients
 
-```text
+```
 ε = w₁ w₂ ⋯ w_d,
 ```
 
-the **multiplier** of the period (`TauCeti.HirzebruchJung.hjMultiplier`). Since every `w_j` is
-reduced, `v₁ ε > 1` and `0 < v₂ ε < 1`. The main theorem of this file is the converse: every
-`u ∈ F` that is positive at both embeddings and satisfies `u M = M` is an integer power of `ε`.
-For a real quadratic field `F` with its two embeddings, `ε` is thus the fundamental totally
-positive unit of the multiplier ring of `M`, the generator of the unit group that enters the cusp
-data of Hilbert modular surfaces.
+the *multiplier* of the period ({forward}`TauCeti.HirzebruchJung.hjMultiplier`). Since every $`w_j`
+is reduced, $`v_1 \varepsilon > 1` and $`0 < v_2 \varepsilon < 1`. The main theorem of this file is
+the converse: every $`u \in F` that is positive at both embeddings and satisfies $`u M = M` is an
+integer power of $`\varepsilon`. For a real quadratic field $`F` with its two embeddings,
+$`\varepsilon` is thus the fundamental totally positive unit of the multiplier ring of $`M`, the
+generator of the unit group that enters the cusp data of Hilbert modular surfaces.
 
 ## Main definitions
 
-* `TauCeti.HirzebruchJung.hjQuotientProd`: the product `P_j = w₁ ⋯ w_j` of complete quotients.
-* `TauCeti.HirzebruchJung.hjMultiplier`: the product `w₁ ⋯ w_d` of the complete quotients over
-  one minimal period.
+* {forward}`TauCeti.HirzebruchJung.hjQuotientProd`: the product $`P_j = w_1 \cdots w_j` of complete
+  quotients.
+* {forward}`TauCeti.HirzebruchJung.hjMultiplier`: the product $`w_1 \cdots w_d` of the complete
+  quotients over one minimal period.
 
 ## Main statements
 
-* `TauCeti.HirzebruchJung.hjStep_mul_mem_span_iff`,
-  `TauCeti.HirzebruchJung.hjQuotientProd_mul_mem_span_iff`: the step rescales the lattice,
-  `ℤ + ℤ w_n = (w₁ ⋯ w_n) (ℤ + ℤ w)`.
-* `TauCeti.HirzebruchJung.hjMultiplier_mul_mem_span_iff`: `ε (ℤ + ℤ w) = ℤ + ℤ w`.
-* `TauCeti.HirzebruchJung.IsReduced.isReduced_hjMultiplier`: `v₁ ε > 1` and `0 < v₂ ε < 1`.
-* `TauCeti.HirzebruchJung.IsReduced.one_le_add`: a positive element `p + q w` of the lattice of a
-  reduced `w` has `p + q ≥ 1`.
-* `TauCeti.HirzebruchJung.IsReduced.eq_of_span_eq`: two reduced elements with the same lattice
-  `ℤ + ℤ w` are equal.
-* `TauCeti.HirzebruchJung.IsReduced.exists_zpow_hjMultiplier_eq`: every positive multiplier of
-  `ℤ + ℤ w` is an integer power of `ε`, and
-  `TauCeti.HirzebruchJung.IsReduced.exists_zpow_hjMultiplier_eq_iff` is the resulting
+* {forward}`TauCeti.HirzebruchJung.hjStep_mul_mem_span_iff`,
+  {forward}`TauCeti.HirzebruchJung.hjQuotientProd_mul_mem_span_iff`: the step rescales the lattice,
+  $`\mathbb{Z} + \mathbb{Z} w_n = (w_1 \cdots w_n) (\mathbb{Z} + \mathbb{Z} w)`.
+* {forward}`TauCeti.HirzebruchJung.hjMultiplier_mul_mem_span_iff`:
+  $`\varepsilon (\mathbb{Z} + \mathbb{Z} w) = \mathbb{Z} + \mathbb{Z} w`.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.isReduced_hjMultiplier`: $`v_1 \varepsilon > 1` and
+  $`0 < v_2 \varepsilon < 1`.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.one_le_add`: a positive element $`p + q w` of the
+  lattice of a reduced $`w` has $`p + q \ge 1`.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.eq_of_span_eq`: two reduced elements with the same
+  lattice $`\mathbb{Z} + \mathbb{Z} w` are equal.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.exists_zpow_hjMultiplier_eq`: every positive multiplier
+  of $`\mathbb{Z} + \mathbb{Z} w` is an integer power of $`\varepsilon`, and
+  {forward}`TauCeti.HirzebruchJung.IsReduced.exists_zpow_hjMultiplier_eq_iff` is the resulting
   characterisation.
 
 ## Implementation notes
 
-The converse avoids convex hulls. Call an element of `M` *positive* when it is positive at both
-embeddings. For reduced `w`, every positive `p + q w` has `p + q ≥ 1`, so `1` is not a sum of two
-positive elements of `M`. This property is invariant under multiplication by a positive
-multiplier `u` of `M`, so `u` is not a sum of two positive elements either. After multiplying `u`
-by a power of `ε`, the slope `v₂ u / v₁ u` lies between the slopes of `1` and `ε⁻¹`; then some
-partial product `P = w₁ ⋯ w_{i+1}` puts `P u = p + q w_{i+1}` in the positive cone spanned by `1`
-and `w_{i+1}`, and indecomposability forces `P u = w_{i+1}`. Hence `w₁ ⋯ w_i u = 1`, so
-`M_i = M`, and two reduced elements generating the same lattice `ℤ + ℤ w` are equal. Minimality of
-the period gives `i = 0`.
+The converse avoids convex hulls. Call an element of $`M` _positive_ when it is positive at both
+embeddings. For reduced $`w`, every positive $`p + q w` has $`p + q \ge 1`, so $`1` is not a sum of
+two positive elements of $`M`. This property is invariant under multiplication by a positive
+multiplier $`u` of $`M`, so $`u` is not a sum of two positive elements either. After multiplying
+$`u` by a power of $`\varepsilon`, the slope $`v_2 u / v_1 u` lies between the slopes of $`1` and
+$`\varepsilon^{-1}`; then some partial product $`P = w_1 \cdots w_{i+1}` puts $`P u = p + q w_{i+1}`
+in the positive cone spanned by $`1` and $`w_{i+1}`, and indecomposability forces $`P u = w_{i+1}`.
+Hence $`w_1 \cdots w_i u = 1`, so $`M_i = M`, and two reduced elements generating the same lattice
+$`\mathbb{Z} + \mathbb{Z} w` are equal. Minimality of the period gives $`i = 0`.
 
 ## References
 
-* F. Hirzebruch, *Hilbert modular surfaces*, Enseign. Math. 19 (1973), 183–281, §2.5 (the lemma
+* F. Hirzebruch, _Hilbert modular surfaces_, Enseign. Math. 19 (1973), 183–281, §2.5 (the lemma
   preceding (19)) and §2.6.
-* G. van der Geer, *Hilbert modular surfaces*, Springer, 1988, Chapter II, §2.
+* G. van der Geer, _Hilbert modular surfaces_, Springer, 1988, Chapter II, §2.
 -/
 
 public section
@@ -89,9 +96,9 @@ variable {F : Type*} [Field F] {v₁ v₂ : F →+* ℝ} {w : F}
 
 /-! ### Products of complete quotients -/
 
-/-- The product `P_j = w₁ ⋯ w_j` of the complete quotients of `w` after the first. The inverses
-`1 / P_j` are the successive points of `ℤw + ℤ` produced by the continued fraction, starting
-from `1 / P₀ = 1`. -/
+/-- The product $`P_j = w_1 \cdots w_j` of the complete quotients of {lean}`w` after the first. The
+inverses $`1 / P_j` are the successive points of $`\mathbb{Z} w + \mathbb{Z}` produced by the
+continued fraction, starting from $`1 / P_0 = 1`. -/
 noncomputable def hjQuotientProd (v₁ : F →+* ℝ) (w : F) (j : ℕ) : F :=
   ∏ i ∈ Finset.range j, hjStream v₁ w (i + 1)
 
@@ -119,9 +126,9 @@ theorem hjQuotientProd_ne_zero (hw : w ∉ range ((↑) : ℚ → F)) (j : ℕ) 
 
 /-! ### The multiplier -/
 
-/-- The **multiplier** of the Hirzebruch–Jung expansion of `w`: the product `w₁ w₂ ⋯ w_d` of the
-complete quotients over one minimal period `d` of the stream. It is the empty product `1` when the
-stream never returns to `w`. -/
+/-- The *multiplier* of the Hirzebruch–Jung expansion of {lean}`w`: the product
+$`w_1 w_2 \cdots w_d` of the complete quotients over one minimal period $`d` of the stream. It is
+the empty product $`1` when the stream never returns to {lean}`w`. -/
 noncomputable def hjMultiplier (v₁ : F →+* ℝ) (w : F) : F :=
   hjQuotientProd v₁ w (minimalPeriod (hjStep v₁) w)
 
@@ -133,7 +140,7 @@ theorem hjQuotientProd_length_hjPeriod (v₁ : F →+* ℝ) (w : F) :
     hjQuotientProd v₁ w (hjPeriod v₁ w).length = hjMultiplier v₁ w := by
   rw [hjMultiplier_def, length_hjPeriod]
 
-/-- Over `n` periods the product of the complete quotients is the `n`-th power of the
+/-- Over {lean}`n` periods the product of the complete quotients is the {lean}`n`-th power of the
 multiplier. -/
 theorem hjQuotientProd_mul_length_hjPeriod (v₁ : F →+* ℝ) (w : F) (n : ℕ) :
     hjQuotientProd v₁ w (n * (hjPeriod v₁ w).length) = hjMultiplier v₁ w ^ n := by
@@ -143,10 +150,11 @@ theorem hjQuotientProd_mul_length_hjPeriod (v₁ : F →+* ℝ) (w : F) (n : ℕ
     rw [add_one_mul, hjQuotientProd_add, hjStream_mul_length_hjPeriod, ih,
       hjQuotientProd_length_hjPeriod, pow_succ]
 
-/-! ### The lattice `ℤ + ℤ w` along the stream -/
+/-! ### The lattice $`\mathbb{Z} + \mathbb{Z} w` along the stream -/
 
-/-- One step of the stream rescales the lattice: `ℤ + ℤ w' = w' (ℤ + ℤ w)` for the successor
-`w' = 1 / (⌈v₁ w⌉ - w)` of a nonintegral `w`. -/
+/-- One step of the stream rescales the lattice:
+$`\mathbb{Z} + \mathbb{Z} w' = w' (\mathbb{Z} + \mathbb{Z} w)` for the successor
+$`w' = 1 / (\lceil v_1 w\rceil - w)` of a nonintegral {lean}`w`. -/
 theorem hjStep_mul_mem_span_iff (hw : w ∉ range ((↑) : ℤ → F)) {x : F} :
     hjStep v₁ w * x ∈ span ℤ {1, hjStep v₁ w} ↔ x ∈ span ℤ {1, w} := by
   have h := sub_mul_hjStep (v₁ := v₁) hw
@@ -163,7 +171,8 @@ theorem hjStep_mul_mem_span_iff (hw : w ∉ range ((↑) : ℤ → F)) {x : F} :
     linear_combination q * h
 
 /-- The partial products of the complete quotients rescale the lattice:
-`ℤ + ℤ w_n = (w₁ ⋯ w_n) (ℤ + ℤ w)` for irrational `w`. -/
+$`\mathbb{Z} + \mathbb{Z} w_n = (w_1 \cdots w_n) (\mathbb{Z} + \mathbb{Z} w)` for irrational
+{lean}`w`. -/
 theorem hjQuotientProd_mul_mem_span_iff (hw : w ∉ range ((↑) : ℚ → F)) (n : ℕ) {x : F} :
     hjQuotientProd v₁ w n * x ∈ span ℤ {1, hjStream v₁ w n} ↔ x ∈ span ℤ {1, w} := by
   induction n generalizing x with
@@ -173,7 +182,8 @@ theorem hjQuotientProd_mul_mem_span_iff (hw : w ∉ range ((↑) : ℚ → F)) (
       hjStep_mul_mem_span_iff
         (notMem_range_intCast_of_notMem_range_ratCast (hjStream_notMem_range_ratCast hw n)), ih]
 
-/-- The multiplier `ε` of an irrational `w` preserves its lattice: `ε (ℤ + ℤ w) = ℤ + ℤ w`. -/
+/-- The multiplier $`\varepsilon` of an irrational {lean}`w` preserves its lattice:
+$`\varepsilon (\mathbb{Z} + \mathbb{Z} w) = \mathbb{Z} + \mathbb{Z} w`. -/
 theorem hjMultiplier_mul_mem_span_iff (hw : w ∉ range ((↑) : ℚ → F)) {x : F} :
     hjMultiplier v₁ w * x ∈ span ℤ {1, w} ↔ x ∈ span ℤ {1, w} := by
   have h := hjQuotientProd_mul_mem_span_iff (v₁ := v₁) hw (minimalPeriod (hjStep v₁) w) (x := x)
@@ -181,7 +191,7 @@ theorem hjMultiplier_mul_mem_span_iff (hw : w ∉ range ((↑) : ℚ → F)) {x 
 
 /-! ### Positivity of the multiplier -/
 
-/-- The partial products `w₁ ⋯ w_{n+1}` of the complete quotients of a reduced element are
+/-- The partial products $`w_1 \cdots w_{n+1}` of the complete quotients of a reduced element are
 reduced. -/
 theorem IsReduced.isReduced_hjQuotientProd (h : IsReduced v₁ v₂ w) (n : ℕ) :
     IsReduced v₁ v₂ (hjQuotientProd v₁ w (n + 1)) := by
@@ -191,16 +201,16 @@ theorem IsReduced.isReduced_hjQuotientProd (h : IsReduced v₁ v₂ w) (n : ℕ)
     rw [hjQuotientProd_succ]
     exact ih.mul (isReduced_hjStream h _)
 
-/-- The partial products `w₁ ⋯ w_j` of the complete quotients of a reduced element are positive
-at the first embedding. -/
+/-- The partial products $`w_1 \cdots w_j` of the complete quotients of a reduced element are
+positive at the first embedding. -/
 theorem IsReduced.pos_left_hjQuotientProd (h : IsReduced v₁ v₂ w) (j : ℕ) :
     0 < v₁ (hjQuotientProd v₁ w j) := by
   cases j with
   | zero => simp [hjQuotientProd_zero]
   | succ n => exact (h.isReduced_hjQuotientProd n).pos_left
 
-/-- The partial products `w₁ ⋯ w_j` of the complete quotients of a reduced element are positive
-at the second embedding. -/
+/-- The partial products $`w_1 \cdots w_j` of the complete quotients of a reduced element are
+positive at the second embedding. -/
 theorem IsReduced.pos_right_hjQuotientProd (h : IsReduced v₁ v₂ w) (j : ℕ) :
     0 < v₂ (hjQuotientProd v₁ w j) := by
   cases j with
@@ -211,7 +221,8 @@ theorem IsReduced.pos_right_hjQuotientProd (h : IsReduced v₁ v₂ w) (j : ℕ)
 theorem IsReduced.hjMultiplier_ne_zero (h : IsReduced v₁ v₂ w) : hjMultiplier v₁ w ≠ 0 :=
   hjQuotientProd_ne_zero h.notMem_range_ratCast _
 
-/-- The multiplier of a reduced, purely periodic `w` is reduced: `v₁ ε > 1` and `0 < v₂ ε < 1`. -/
+/-- The multiplier of a reduced, purely periodic {lean}`w` is reduced: $`v_1 \varepsilon > 1` and
+$`0 < v_2 \varepsilon < 1`. -/
 theorem IsReduced.isReduced_hjMultiplier (h : IsReduced v₁ v₂ w)
     (hper : w ∈ periodicPts (hjStep v₁)) : IsReduced v₁ v₂ (hjMultiplier v₁ w) := by
   obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_lt (minimalPeriod_pos_of_mem_periodicPts hper)
@@ -220,8 +231,8 @@ theorem IsReduced.isReduced_hjMultiplier (h : IsReduced v₁ v₂ w)
 
 /-! ### Positive elements of the lattice of a reduced element -/
 
-/-- **The segment from `1` to `w` supports the positive part of `ℤ + ℤ w`.** If `w` is reduced,
-every `p + q w` that is positive at both embeddings has `p + q ≥ 1`. -/
+/-- *The segment from $`1` to {lean}`w` supports the positive part of $`\mathbb{Z} + \mathbb{Z} w`.*
+If {lean}`w` is reduced, every $`p + q w` that is positive at both embeddings has $`p + q \ge 1`. -/
 theorem IsReduced.one_le_add (h : IsReduced v₁ v₂ w) {p q : ℤ} (h₁ : 0 < v₁ (p + q * w))
     (h₂ : 0 < v₂ (p + q * w)) : 1 ≤ p + q := by
   obtain ⟨hw₁, hw₂, hw₃⟩ := isReduced_iff.1 h
@@ -229,8 +240,8 @@ theorem IsReduced.one_le_add (h : IsReduced v₁ v₂ w) {p q : ℤ} (h₁ : 0 <
   suffices (0 : ℝ) < p + q by exact_mod_cast this
   rcases le_or_gt 0 (q : ℝ) with hq | hq <;> nlinarith
 
-/-- For reduced `w`, `1` is not a sum of two elements of `ℤ + ℤ w` that are positive at both
-embeddings. -/
+/-- For reduced {lean}`w`, $`1` is not a sum of two elements of $`\mathbb{Z} + \mathbb{Z} w` that
+are positive at both embeddings. -/
 private theorem IsReduced.add_ne_one (h : IsReduced v₁ v₂ w) {y z : F}
     (hy : y ∈ span ℤ {1, w}) (hz : z ∈ span ℤ {1, w}) (hy₁ : 0 < v₁ y) (hy₂ : 0 < v₂ y)
     (hz₁ : 0 < v₁ z) (hz₂ : 0 < v₂ z) : y + z ≠ 1 := by
@@ -256,8 +267,9 @@ private theorem IsReduced.add_ne_one (h : IsReduced v₁ v₂ w) {y z : F}
   have hp' : p + p' = 1 := by exact_mod_cast hp
   omega
 
-/-- For reduced `w`, a positive `Y` is not a sum of two positive elements of a set `S` that
-multiplication by `Y⁻¹` carries into `ℤ + ℤ w`: rescaling would split `1` in `ℤ + ℤ w`. -/
+/-- For reduced {lean}`w`, a positive {lean}`Y` is not a sum of two positive elements of a set
+{lean}`S` that multiplication by $`Y^{-1}` carries into $`\mathbb{Z} + \mathbb{Z} w`: rescaling
+would split $`1` in $`\mathbb{Z} + \mathbb{Z} w`. -/
 private theorem IsReduced.add_ne_of_inv_mul_mem (h : IsReduced v₁ v₂ w) {S : Set F} {Y : F}
     (hY₁ : 0 < v₁ Y) (hY₂ : 0 < v₂ Y) (hS : ∀ z ∈ S, Y⁻¹ * z ∈ span ℤ {1, w}) {y z : F}
     (hy : y ∈ S) (hz : z ∈ S) (hy₁ : 0 < v₁ y) (hy₂ : 0 < v₂ y) (hz₁ : 0 < v₁ z)
@@ -269,8 +281,8 @@ private theorem IsReduced.add_ne_of_inv_mul_mem (h : IsReduced v₁ v₂ w) {S :
   exact h.add_ne_one (hS y hy) (hS z hz) (hpos v₁ hY₁ y hy₁) (hpos v₂ hY₂ y hy₂)
     (hpos v₁ hY₁ z hz₁) (hpos v₂ hY₂ z hz₂) (by rw [← mul_add, hyz, inv_mul_cancel₀ hY])
 
-/-- **A reduced element is determined by its lattice.** Two reduced elements `w` and `w'` with
-`ℤ + ℤ w = ℤ + ℤ w'` are equal. -/
+/-- *A reduced element is determined by its lattice.* Two reduced elements {lean}`w` and {lean}`w'`
+with $`\mathbb{Z} + \mathbb{Z} w = \mathbb{Z} + \mathbb{Z} w'` are equal. -/
 theorem IsReduced.eq_of_span_eq {w' : F} (h : IsReduced v₁ v₂ w) (h' : IsReduced v₁ v₂ w')
     (e : span ℤ {1, w} = span ℤ ({1, w'} : Set F)) : w = w' := by
   have hw' : w' ∈ span ℤ {1, w} := e ▸ subset_span (by simp)
@@ -314,9 +326,10 @@ theorem IsReduced.eq_of_span_eq {w' : F} (h : IsReduced v₁ v₂ w) (h' : IsRed
 
 /-! ### Every positive multiplier is a power of the multiplier -/
 
-/-- **The cone step.** Let `w` be reduced and let `v₁ X ≤ v₂ X`, such that `X w ∈ ℤ + ℤ w` has
-`v₂ (X w) < v₁ (X w)`. Then `X w = p + q w` with `p ≥ 0` and `q > 0`. If
-moreover `X w` is not a sum of two positive elements of `ℤ + ℤ w`, then `p + q = 1`, so `X = 1`. -/
+/-- *The cone step.* Let {lean}`w` be reduced and let {lean}`v₁ X ≤ v₂ X`, such that
+$`X w \in \mathbb{Z} + \mathbb{Z} w` has {lean}`v₂ (X * w) < v₁ (X * w)`. Then $`X w = p + q w` with
+$`p \ge 0` and $`q > 0`. If moreover {lean}`X * w` is not a sum of two positive elements of
+$`\mathbb{Z} + \mathbb{Z} w`, then $`p + q = 1`, so $`X = 1`. -/
 private theorem IsReduced.eq_one_of_mul_mem_span (h : IsReduced v₁ v₂ w) {X : F}
     (hle : v₁ X ≤ v₂ X) (hlt : v₂ (X * w) < v₁ (X * w))
     (hmem : X * w ∈ span ℤ {1, w})
@@ -367,10 +380,11 @@ private theorem IsReduced.eq_one_of_mul_mem_span (h : IsReduced v₁ v₂ w) {X 
   simp only [Int.cast_zero, Int.cast_one, zero_add, one_mul] at hpq
   exact (mul_eq_right₀ h.ne_zero).1 hpq.symm
 
-/-- If `w₁ ⋯ w_{i+1}` moves the slope `v₂ u / v₁ u` of a positive multiplier `u` of `ℤ + ℤ w` from
-at least `1` (for `w₁ ⋯ w_i`) to below `1`, then `w₁ ⋯ w_i u = 1`. Indeed `(w₁ ⋯ w_{i+1}) u` is
-not a sum of two positive elements of `ℤ + ℤ w_{i+1}`, since its inverse carries that lattice
-into `ℤ + ℤ w`, and the cone step applies. -/
+/-- If $`w_1 \cdots w_{i+1}` moves the slope {lean}`v₂ u / v₁ u` of a positive multiplier {lean}`u`
+of $`\mathbb{Z} + \mathbb{Z} w` from at least $`1` (for $`w_1 \cdots w_i`) to below $`1`, then
+$`w_1 \cdots w_i u = 1`. Indeed $`(w_1 \cdots w_{i+1}) u` is not a sum of two positive elements of
+$`\mathbb{Z} + \mathbb{Z} w_{i+1}`, since its inverse carries that lattice into
+$`\mathbb{Z} + \mathbb{Z} w`, and the cone step applies. -/
 private theorem IsReduced.prod_mul_eq_one_of_slope (h : IsReduced v₁ v₂ w) {u : F}
     (hu₁ : 0 < v₁ u) (hu₂ : 0 < v₂ u) (hu : ∀ x, x ∈ span ℤ {1, w} ↔ u * x ∈ span ℤ {1, w})
     {i : ℕ} (hle : v₁ (hjQuotientProd v₁ w i * u) ≤ v₂ (hjQuotientProd v₁ w i * u))
@@ -392,8 +406,9 @@ private theorem IsReduced.prod_mul_eq_one_of_slope (h : IsReduced v₁ v₂ w) {
       one_mul]
     exact hz
 
-/-- If `w₁ ⋯ w_i u = 1` for a multiplier `u` of `ℤ + ℤ w`, with `i` less than the period of the
-reduced element `w`, then `i = 0`: otherwise `ℤ + ℤ w_i = ℤ + ℤ w` would force `w_i = w`. -/
+/-- If $`w_1 \cdots w_i u = 1` for a multiplier {lean}`u` of $`\mathbb{Z} + \mathbb{Z} w`, with
+{lean}`i` less than the period of the reduced element {lean}`w`, then $`i = 0`: otherwise
+$`\mathbb{Z} + \mathbb{Z} w_i = \mathbb{Z} + \mathbb{Z} w` would force $`w_i = w`. -/
 private theorem IsReduced.eq_zero_of_prod_mul_eq_one (h : IsReduced v₁ v₂ w) {u : F}
     (hu : ∀ x, x ∈ span ℤ {1, w} ↔ u * x ∈ span ℤ {1, w}) {i : ℕ}
     (hi : i < minimalPeriod (hjStep v₁) w)
@@ -406,9 +421,10 @@ private theorem IsReduced.eq_zero_of_prod_mul_eq_one (h : IsReduced v₁ v₂ w)
     (hjStream_eq_iterate v₁ w i).symm.trans (h.eq_of_span_eq (isReduced_hjStream h i) hMi).symm
   exact Nat.eq_zero_of_dvd_of_lt (IsPeriodicPt.minimalPeriod_dvd hwi) hi
 
-/-- **Every positive multiplier of `ℤ + ℤ w` is a power of the multiplier of the period.** If `w`
-is reduced with purely periodic stream, and `u` is positive at both embeddings with
-`u (ℤ + ℤ w) = ℤ + ℤ w`, then `u = εⁿ` for some `n : ℤ`, where `ε = w₁ ⋯ w_d`. -/
+/-- *Every positive multiplier of $`\mathbb{Z} + \mathbb{Z} w` is a power of the multiplier of the
+period.* If {lean}`w` is reduced with purely periodic stream, and {lean}`u` is positive at both
+embeddings with $`u (\mathbb{Z} + \mathbb{Z} w) = \mathbb{Z} + \mathbb{Z} w`, then
+$`u = \varepsilon^n` for some $`n : \mathbb{Z}`, where $`\varepsilon = w_1 \cdots w_d`. -/
 theorem IsReduced.exists_zpow_hjMultiplier_eq (h : IsReduced v₁ v₂ w)
     (hper : w ∈ periodicPts (hjStep v₁)) {u : F} (hu₁ : 0 < v₁ u) (hu₂ : 0 < v₂ u)
     (hu : ∀ x, x ∈ span ℤ {1, w} ↔ u * x ∈ span ℤ {1, w}) :
@@ -452,9 +468,10 @@ theorem IsReduced.exists_zpow_hjMultiplier_eq (h : IsReduced v₁ v₂ w)
   rw [zpow_neg, eq_comm]
   exact eq_inv_of_mul_eq_one_right hX1
 
-/-- **The positive multipliers of `ℤ + ℤ w` are the powers of the multiplier of the period.** For
-reduced `w` with purely periodic stream, `u` is positive at both embeddings with
-`u (ℤ + ℤ w) = ℤ + ℤ w` exactly when `u = εⁿ` for some `n : ℤ`. -/
+/-- *The positive multipliers of $`\mathbb{Z} + \mathbb{Z} w` are the powers of the multiplier of
+the period.* For reduced {lean}`w` with purely periodic stream, {lean}`u` is positive at both
+embeddings with $`u (\mathbb{Z} + \mathbb{Z} w) = \mathbb{Z} + \mathbb{Z} w` exactly when
+$`u = \varepsilon^n` for some $`n : \mathbb{Z}`. -/
 theorem IsReduced.exists_zpow_hjMultiplier_eq_iff (h : IsReduced v₁ v₂ w)
     (hper : w ∈ periodicPts (hjStep v₁)) {u : F} :
     (0 < v₁ u ∧ 0 < v₂ u ∧ ∀ x, x ∈ span ℤ {1, w} ↔ u * x ∈ span ℤ {1, w}) ↔

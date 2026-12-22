@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite `q`-th-power orbits in a monoid
+# Finite $`q`-th-power orbits in a monoid
 
-For a natural number `q`, a length `d`, and an element `a` of a monoid `M`, this file defines the
-finite set `TauCeti.frobeniusOrbit q d a = {a ^ (q ^ i) | 0 ≤ i < d}` of the first `d` iterated
-`q`-th powers of `a`, together with its basic membership, cardinality, stability, and
-functoriality lemmas.
+For a natural number $`q`, a length $`d`, and an element $`a` of a monoid $`M`, this file defines
+the finite set {forward}`TauCeti.frobeniusOrbit` $`(q, d, a) = \{a^{q^i} \mid 0 \le i < d\}` of the
+first $`d` iterated $`q`-th powers of $`a`, together with its basic membership, cardinality,
+stability, and functoriality lemmas.
 
 ## Main declarations
 
-* `TauCeti.frobeniusOrbit`: `{a ^ (q ^ i) | 0 ≤ i < d}` as a `Finset M`.
-* `TauCeti.frobeniusOrbit_zero`, `TauCeti.frobeniusOrbit_one`, `TauCeti.mem_frobeniusOrbit`,
-  `TauCeti.mem_frobeniusOrbit_self`, `TauCeti.frobeniusOrbit_nonempty`,
-  `TauCeti.card_frobeniusOrbit_le`, `TauCeti.card_frobeniusOrbit_of_injOn`,
-  `TauCeti.card_frobeniusOrbit_eq_iff_injOn`: basic membership, nonemptiness, and cardinality
-  lemmas.
-* `TauCeti.pow_mem_frobeniusOrbit`, `TauCeti.pow_pow_mem_frobeniusOrbit`,
-  `TauCeti.frobeniusOrbit_eq_of_mem`: stability under `· ^ q`, iterated powers, and orbit partition
-  when `a ^ (q ^ d) = a`.
-* `MonoidHom.image_frobeniusOrbit`, `TauCeti.image_val_frobeniusOrbit`: compatibility with monoid
-  homomorphisms `f : M →* N` and unit coercion `Units.val : Mˣ → M`.
+* {forward}`TauCeti.frobeniusOrbit`: $`\{a^{q^i} \mid 0 \le i < d\}` as a {forward_lean}`Finset M`.
+* {forward}`TauCeti.frobeniusOrbit_zero`, {forward}`TauCeti.frobeniusOrbit_one`,
+  {forward}`TauCeti.mem_frobeniusOrbit`, {forward}`TauCeti.mem_frobeniusOrbit_self`,
+  {forward}`TauCeti.frobeniusOrbit_nonempty`, {forward}`TauCeti.card_frobeniusOrbit_le`,
+  {forward}`TauCeti.card_frobeniusOrbit_of_injOn`,
+  {forward}`TauCeti.card_frobeniusOrbit_eq_iff_injOn`: basic membership, nonemptiness, and
+  cardinality lemmas.
+* {forward}`TauCeti.pow_mem_frobeniusOrbit`, {forward}`TauCeti.pow_pow_mem_frobeniusOrbit`,
+  {forward}`TauCeti.frobeniusOrbit_eq_of_mem`: stability under $`x \mapsto x^q`, iterated powers,
+  and orbit partition when $`a^{q^d} = a`.
+* {forward}`MonoidHom.image_frobeniusOrbit`, {forward}`TauCeti.image_val_frobeniusOrbit`:
+  compatibility with monoid homomorphisms $`f` from $`M` to $`N` and unit coercion
+  {name}`Units.val` from $`M^\times` to $`M`.
 
 ## References
 
-* Adapted from `src/Lib/LocalGL/Green/TauFunctions.lean` in grh-lean
+* Adapted from src/Lib/LocalGL/Green/TauFunctions.lean in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
 -/
 
@@ -44,57 +49,58 @@ namespace TauCeti
 
 variable {M : Type*} [Monoid M]
 
-/-- The `d`-step `q`-th-power orbit `{a ^ (q ^ i) | 0 ≤ i < d}` of an element `a` in a monoid. -/
+/-- The {lean}`d`-step {lean}`q`-th-power orbit $`\{a^{q^i} \mid 0 \le i < d\}` of an element
+{lean}`a` in a monoid. -/
 noncomputable def frobeniusOrbit (q d : ℕ) (a : M) : Finset M :=
   open scoped Classical in
   (Finset.range d).image fun i : ℕ ↦ a ^ (q ^ i)
 
-/-- The Frobenius orbit of length `0` is empty. -/
+/-- The Frobenius orbit of length $`0` is empty. -/
 @[simp]
 theorem frobeniusOrbit_zero (q : ℕ) (a : M) : frobeniusOrbit q 0 a = ∅ := by
   classical
   simp [frobeniusOrbit]
 
-/-- The Frobenius orbit of length `1` is the singleton `{a}`. -/
+/-- The Frobenius orbit of length $`1` is the singleton {lean}`({a} : Finset M)`. -/
 @[simp]
 theorem frobeniusOrbit_one (q : ℕ) (a : M) : frobeniusOrbit q 1 a = {a} := by
   classical
   simp [frobeniusOrbit]
 
-/-- Membership in `TauCeti.frobeniusOrbit q d a`. -/
+/-- Membership in {lean}`TauCeti.frobeniusOrbit q d a`. -/
 @[simp]
 theorem mem_frobeniusOrbit {q d : ℕ} {a b : M} :
     b ∈ frobeniusOrbit q d a ↔ ∃ i < d, a ^ (q ^ i) = b := by
   classical
   simp [frobeniusOrbit]
 
-/-- Every element `a` belongs to its Frobenius orbit of positive length `d`. -/
+/-- Every element {lean}`a` belongs to its Frobenius orbit of positive length {lean}`d`. -/
 theorem mem_frobeniusOrbit_self {q d : ℕ} (hd : 0 < d) (a : M) :
     a ∈ frobeniusOrbit q d a :=
   mem_frobeniusOrbit.mpr ⟨0, hd, by simp⟩
 
-/-- A Frobenius orbit of positive length `d` is nonempty. -/
+/-- A Frobenius orbit of positive length {lean}`d` is nonempty. -/
 theorem frobeniusOrbit_nonempty {q d : ℕ} (hd : 0 < d) (a : M) :
     (frobeniusOrbit q d a).Nonempty :=
   ⟨a, mem_frobeniusOrbit_self hd a⟩
 
-/-- A Frobenius orbit of length `d` has cardinality at most `d`. -/
+/-- A Frobenius orbit of length {lean}`d` has cardinality at most {lean}`d`. -/
 theorem card_frobeniusOrbit_le (q d : ℕ) (a : M) :
     (frobeniusOrbit q d a).card ≤ d := by
   classical
   simpa [frobeniusOrbit] using Finset.card_image_le (f := fun i : ℕ ↦ a ^ (q ^ i))
     (s := Finset.range d)
 
-/-- If the first `d` iterated `q`-th powers of `a` are pairwise distinct, then
-`TauCeti.frobeniusOrbit q d a` has cardinality `d`. -/
+/-- If the first {lean}`d` iterated {lean}`q`-th powers of {lean}`a` are pairwise distinct, then
+{lean}`TauCeti.frobeniusOrbit q d a` has cardinality {lean}`d`. -/
 theorem card_frobeniusOrbit_of_injOn {q d : ℕ} {a : M}
     (hinj : Set.InjOn (fun i : ℕ ↦ a ^ (q ^ i)) (Finset.range d : Set ℕ)) :
     (frobeniusOrbit q d a).card = d := by
   classical
   rw [frobeniusOrbit, Finset.card_image_of_injOn hinj, Finset.card_range]
 
-/-- The `d`-step Frobenius orbit of `a` has cardinality `d` if and only if the first `d` iterated
-`q`-th powers of `a` are pairwise distinct. -/
+/-- The {lean}`d`-step Frobenius orbit of {lean}`a` has cardinality {lean}`d` if and only if the
+first {lean}`d` iterated {lean}`q`-th powers of {lean}`a` are pairwise distinct. -/
 theorem card_frobeniusOrbit_eq_iff_injOn {q d : ℕ} {a : M} :
     (frobeniusOrbit q d a).card = d ↔
       Set.InjOn (fun i : ℕ ↦ a ^ (q ^ i)) (Finset.range d : Set ℕ) := by
@@ -102,8 +108,8 @@ theorem card_frobeniusOrbit_eq_iff_injOn {q d : ℕ} {a : M} :
   simpa [frobeniusOrbit] using
     Finset.card_image_iff (f := fun i : ℕ ↦ a ^ (q ^ i)) (s := Finset.range d)
 
-/-- If `a` is fixed by the `q ^ d`-th power map, then `TauCeti.frobeniusOrbit q d a` is closed
-under raising to the `q`-th power. -/
+/-- If {lean}`a` is fixed by the $`q^d`-th power map, then {lean}`TauCeti.frobeniusOrbit q d a` is
+closed under raising to the {lean}`q`-th power. -/
 theorem pow_mem_frobeniusOrbit {q d : ℕ} {a b : M} (hb : b ∈ frobeniusOrbit q d a)
     (hfix : a ^ (q ^ d) = a) : b ^ q ∈ frobeniusOrbit q d a := by
   obtain ⟨i, hi, rfl⟩ := mem_frobeniusOrbit.mp hb
@@ -114,8 +120,8 @@ theorem pow_mem_frobeniusOrbit {q d : ℕ} {a b : M} (hb : b ∈ frobeniusOrbit 
     rw [hid, hfix]
     exact mem_frobeniusOrbit_self (by omega) a
 
-/-- If `a` is fixed by the `q ^ d`-th power map (`0 < d`), then every iterated `q`-th power
-`a ^ (q ^ m)` lies in `TauCeti.frobeniusOrbit q d a`. -/
+/-- If {lean}`a` is fixed by the $`q^d`-th power map ($`0 < d`), then every iterated {lean}`q`-th
+power $`a^{q^m}` lies in {lean}`TauCeti.frobeniusOrbit q d a`. -/
 theorem pow_pow_mem_frobeniusOrbit {q d : ℕ} {a : M} (hd : 0 < d) (hfix : a ^ (q ^ d) = a)
     (m : ℕ) : a ^ (q ^ m) ∈ frobeniusOrbit q d a := by
   induction m with
@@ -124,8 +130,9 @@ theorem pow_pow_mem_frobeniusOrbit {q d : ℕ} {a : M} (hd : 0 < d) (hfix : a ^ 
     rw [Nat.pow_add_one, pow_mul]
     exact pow_mem_frobeniusOrbit ih hfix
 
-/-- If `a` is fixed by the `q ^ d`-th power map (`0 < d`) and `b` lies in the `d`-step Frobenius
-orbit of `a`, then `b` and `a` have the same `d`-step Frobenius orbit. -/
+/-- If {lean}`a` is fixed by the $`q^d`-th power map ($`0 < d`) and {lean}`b` lies in the
+{lean}`d`-step Frobenius orbit of {lean}`a`, then {lean}`b` and {lean}`a` have the same
+{lean}`d`-step Frobenius orbit. -/
 theorem frobeniusOrbit_eq_of_mem {q d : ℕ} {a b : M} (hd : 0 < d) (hfix : a ^ (q ^ d) = a)
     (hb : b ∈ frobeniusOrbit q d a) : frobeniusOrbit q d b = frobeniusOrbit q d a := by
   obtain ⟨i, hi, rfl⟩ := mem_frobeniusOrbit.mp hb
@@ -166,7 +173,8 @@ end MonoidHom
 
 namespace TauCeti
 
-/-- Coercing units maps a Frobenius orbit in `Mˣ` to the corresponding Frobenius orbit in `M`. -/
+/-- Coercing units maps a Frobenius orbit in $`M^x` to the corresponding Frobenius orbit in
+{lean}`M`. -/
 @[simp]
 theorem image_val_frobeniusOrbit {M : Type*} [Monoid M] [DecidableEq M] (q d : ℕ) (x : Mˣ) :
     (frobeniusOrbit q d x).image (Units.val : Mˣ → M) = frobeniusOrbit q d (x : M) :=

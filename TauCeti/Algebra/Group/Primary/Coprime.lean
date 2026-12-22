@@ -9,18 +9,20 @@ public import Mathlib.GroupTheory.Torsion
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.Data.Nat.GCD
 
+set_option doc.verso true
+
 /-!
 # Representatives modulo a primary component
 
-In a torsion abelian group, the index of the `n`-primary component counts the elements of
-order prime to `n`. Indeed, every coset has a unique such representative, even when neither
+In a torsion abelian group, the index of the $`n`-primary component counts the elements of
+order prime to $`n`. Indeed, every coset has a unique such representative, even when neither
 the primary component nor its quotient is finite.
 -/
 
 public section
 
-/-- The quotient map modulo the `n`-primary component of a torsion abelian group is bijective
-on the elements with order prime to `n`. -/
+/-- The quotient map modulo the {lean}`n`-primary component of a torsion abelian group is bijective
+on the elements with order prime to {lean}`n`. -/
 theorem IsAddTorsion.mk_primaryComponent_restrict_coprime_bijective {A : Type*} [AddCommGroup A]
     (hA : IsAddTorsion A) (n : ℕ) :
     Function.Bijective fun x : {x : A // (addOrderOf x).Coprime n} ↦

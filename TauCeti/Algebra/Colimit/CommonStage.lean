@@ -7,31 +7,36 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.DirectedInverseSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving finitely many elements of a directed colimit to a common stage
 
-Let `(Aᵢ, tᵢⱼ)` be a directed system of types over a directed preorder `ι`, and let `φᵢ : Aᵢ → L`
-be compatible maps (`φⱼ ∘ tᵢⱼ = φᵢ`). The colimit conditions are stated as hypotheses rather than
-for a particular construction, and only the underlying functions are used, so the results apply
-to Mathlib's `Ring.DirectLimit` with its canonical maps as well as to any other cocone of rings,
-modules or sets with these properties.
+Let $`(A_i, t_{ij})` be a directed system of types over a directed preorder $`\iota`, and let
+$`\varphi_i : A_i \to L` be compatible maps ($`\varphi_j \circ t_{ij} = \varphi_i`). The colimit
+conditions are stated as hypotheses rather than for a particular construction, and only the
+underlying functions are used, so the results apply to Mathlib's
+{name (scope := "Mathlib.Algebra.Colimit.Ring")}`Ring.DirectLimit` with its canonical maps as well
+as to any other cocone of rings, modules or sets with these properties.
 
-If every element of `L` comes from some stage, then finitely many elements of `L` come from a
-common stage (`TauCeti.DirectLimit.exists_lift`), and finitely many images of elements of
-subsets `Sᵢ ⊆ Aᵢ` preserved by the transition maps lift into a common `Sⱼ`
-(`TauCeti.DirectLimit.exists_lift_mem`). If moreover two elements of a stage with the
-same image in `L` become equal at a later stage, then two pairs of elements of two stages with
-the same images in `L` become equal at a common later stage
-(`TauCeti.DirectLimit.exists_eq_eq_of_eq_eq`).
+If every element of $`L` comes from some stage, then finitely many elements of $`L` come from a
+common stage ({forward}`TauCeti.DirectLimit.exists_lift`), and finitely many images of elements of
+subsets $`S_i \subseteq A_i` preserved by the transition maps lift into a common $`S_j`
+({forward}`TauCeti.DirectLimit.exists_lift_mem`). If moreover two elements of a stage with the
+same image in $`L` become equal at a later stage, then two pairs of elements of two stages with
+the same images in $`L` become equal at a common later stage
+({forward}`TauCeti.DirectLimit.exists_eq_eq_of_eq_eq`).
 
 ## Main results
 
-* `TauCeti.DirectLimit.exists_lift`: finitely many elements of the colimit lift to a common stage.
-* `TauCeti.DirectLimit.exists_lift_mem`: finitely many images of elements of a compatible family
-  of subsets `Sᵢ ⊆ Aᵢ` lift into a common `Sⱼ`.
-* `TauCeti.DirectLimit.exists_eq_eq_of_eq_eq`: two pairs of elements with the same images in the
-  colimit become equal at a common later stage.
+* {forward}`TauCeti.DirectLimit.exists_lift`: finitely many elements of the colimit lift to a common
+  stage.
+* {forward}`TauCeti.DirectLimit.exists_lift_mem`: finitely many images of elements of a compatible
+  family of subsets $`S_i \subseteq A_i` lift into a common $`S_j`.
+* {forward}`TauCeti.DirectLimit.exists_eq_eq_of_eq_eq`: two pairs of elements with the same images
+  in the colimit become equal at a common later stage.
 -/
 
 public section
@@ -44,7 +49,7 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {A : ι → Type*}
 
 include hφt in
 /-- Finitely many elements of the colimit, each the image of an element of a family of subsets
-`Sᵢ ⊆ Aᵢ` preserved by the transition maps, lift into `Sⱼ` at a common stage `j`. -/
+$`S_i \subseteq A_i` preserved by the transition maps, lift into $`S_j` at a common stage $`j`. -/
 theorem exists_lift_mem [Nonempty ι] [∀ i, Nonempty (A i)] (S : ∀ i, Set (A i))
     (hS : ∀ i j (h : i ≤ j), ∀ a ∈ S i, t i j h a ∈ S j) (X : Finset L)
     (hX : ∀ x ∈ X, ∃ i, ∃ a ∈ S i, φ i a = x) :
@@ -69,8 +74,8 @@ theorem exists_lift [Nonempty L] [∀ i, Nonempty (A i)] (hcover : ∀ x : L, �
   exact ⟨i, g, fun x hx ↦ (hg x hx).2⟩
 
 include hφt in
-/-- Two pairs of elements of stages `i` and `j` with the same images in the colimit become equal
-at a common later stage. -/
+/-- Two pairs of elements of stages {lean}`i` and {lean}`j` with the same images in the colimit
+become equal at a common later stage. -/
 theorem exists_eq_eq_of_eq_eq [DirectedSystem A fun i j h ↦ t i j h]
     (hker : ∀ i (a b : A i), φ i a = φ i b → ∃ j, ∃ h : i ≤ j, t i j h a = t i j h b)
     {i j : ι} {a b : A i} {a' b' : A j} (ha : φ i a = φ j a') (hb : φ i b = φ j b') :

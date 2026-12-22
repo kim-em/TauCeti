@@ -9,44 +9,56 @@ public import TauCeti.Algebra.CrossedProduct.BrauerClass
 import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.FieldTheory.Galois.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflating a cocycle along a compatible pair
 
-A **compatible pair** for `2`-cocycles is a homomorphism `f : Aut_K(M) → Aut_K(L)` together with
-an embedding `ι : L →ₐ[K] M` intertwining it, `ι (f g x) = g (ι x)`. The pair that matters is
-restriction `Gal(M/K) → Gal(L/K)` with the inclusion, for finite Galois extensions `K ⊆ L ⊆ M`.
-Along such a pair a `2`-cocycle `c` of `Aut_K(L)` with values in `Lˣ` **inflates** to the cocycle
-`c.comap f ι hf : (g, g') ↦ ι (c (f g, f g'))` of `Aut_K(M)`; without the intertwining hypothesis
-this function would not be a cocycle, which is why the hypothesis is an argument of
-`TauCeti.TwoCocycle.comap`. The inflation itself is defined in
-`TauCeti.Algebra.CrossedProduct.Basic`, and `TauCeti.TwoCocycle.Cohomologous.comap` (inflation
-preserves being cohomologous) is in `TauCeti.Algebra.CrossedProduct.Cohomologous`.
+A *compatible pair* for $`2`-cocycles is a homomorphism
+$`f : \operatorname{Aut}_K(M) \to \operatorname{Aut}_K(L)` together with an embedding
+$`\iota : L \to M`, a homomorphism of $`K`-algebras, intertwining it,
+$`\iota(f(g)(x)) = g(\iota(x))`. The pair that matters is restriction
+$`\operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` with the inclusion, for finite Galois
+extensions $`K \subseteq L \subseteq M`. Along such a pair a $`2`-cocycle $`c` of
+$`\operatorname{Aut}_K(L)` with values in $`L^x` *inflates* to the cocycle
+$`\operatorname{comap}(c, f, \iota, hf) : (g, g') \mapsto \iota(c(f(g), f(g')))` of
+$`\operatorname{Aut}_K(M)`; without the intertwining hypothesis this function would not be a
+cocycle, which is why the hypothesis is an argument of {name}`TauCeti.TwoCocycle.comap`. The
+inflation itself is defined in {module}`TauCeti.Algebra.CrossedProduct.Basic`, and
+{name}`TauCeti.TwoCocycle.Cohomologous.comap` (inflation preserves being cohomologous) is in
+{module}`TauCeti.Algebra.CrossedProduct.Cohomologous`.
 
 The theorem of the file is that inflation does not change the Brauer class of the crossed product.
-Write `A = (L, Gal(L/K), c)`, `B = (M, Gal(M/K), c.comap f ι hf)` and `r = [M : L]`. Choose an
-`L`-basis `m_i` of `M` and let `m*_i` be the dual basis for the trace form of `M/L`, and let
-`ψ : A → B` be the `K`-linear map `x · u_σ ↦ ∑_{f g = σ} ι(x) · u'_g` spreading a coefficient over
-the fibre of `f`. Then
-`Φ : M_r(A) → B, X ↦ ∑_{i,j} m*_i · ψ(X i j) · m_j`
-is an isomorphism of `K`-algebras. It is multiplicative because the fibres of `f` are cosets of the
-subgroup `Gal(M/L)`, over which the automorphisms sum to the trace, so that
-`ψ(a) · y · ψ(a') = ψ(a · Tr_{M/L}(y) · a')` and `Tr_{M/L}(m_j m*_k) = δ_{jk}`; it is unital by
-Dedekind's independence of characters, which gives `∑_i m*_i · g(m_i) = δ_{g,1}` for `g` fixing
-`L`; and it is bijective because `M_r(A)` is simple and both sides have dimension `[M : K]²`.
+Write $`A = (L, \operatorname{Gal}(L/K), c)`,
+$`B = (M, \operatorname{Gal}(M/K), \operatorname{comap}(c, f, \iota, hf))` and $`r = [M : L]`.
+Choose an $`L`-basis $`m_i` of $`M` and let $`m^*_i` be the dual basis for the trace form of $`M/L`,
+and let $`\psi : A \to B` be the $`K`-linear map
+$`x \cdot u_{\sigma} \mapsto \sum_{f g = \sigma} \iota(x) \cdot u'_g` spreading a coefficient over
+the fibre of $`f`. Then
+$`\Phi : M_r(A) \to B,\ X \mapsto \sum_{i,j} m^*_i \cdot \psi(X_{ij}) \cdot m_j` is an isomorphism
+of $`K`-algebras. It is multiplicative because the fibres of $`f` are cosets of the subgroup
+$`\operatorname{Gal}(M/L)`, over which the automorphisms sum to the trace, so that
+$`\psi(a) \cdot y \cdot \psi(a') = \psi(a \cdot \operatorname{Tr}_{M/L}(y) \cdot a')` and
+$`\operatorname{Tr}_{M/L}(m_j m^*_k) = \delta_{jk}`; it is unital by Dedekind's independence of
+characters, which gives $`\sum_i m^*_i \cdot g(m_i) = \delta_{g,1}` for $`g` fixing $`L`; and it is
+bijective because $`M_r(A)` is simple and both sides have dimension $`[M : K]^2`.
 
 ## Main results
 
-* `TauCeti.CrossedProduct.nonempty_algEquiv_matrix_comap`: for a tower `K ⊆ L ⊆ M` of finite
-  Galois extensions, the crossed product of the inflated cocycle is isomorphic to the algebra of
-  `[M : L] × [M : L]` matrices over the crossed product of `c`.
-* `TauCeti.BrauerGroup.crossedProductClass_comap`: **inflation does not change the Brauer class**,
-  `[(M, Gal(M/K), c.comap f ι hf)] = [(L, Gal(L/K), c)]`.
+* {forward}`TauCeti.CrossedProduct.nonempty_algEquiv_matrix_comap`: for a tower
+  $`K \subseteq L \subseteq M` of finite Galois extensions, the crossed product of the inflated
+  cocycle is isomorphic to the algebra of $`[M : L] \times [M : L]` matrices over the crossed
+  product of $`c`.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_comap`: *inflation does not change the Brauer
+  class*,
+  $`[(M, \operatorname{Gal}(M/K), \operatorname{comap}(c, f, \iota, hf))] = [(L, \operatorname{Gal}(L/K), c)]`.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -70,8 +82,8 @@ variable {K : Type u} [Field K] {L : Type v} [Field L] [Algebra K L] {M : Type w
 
 variable (c : TwoCocycle K L)
 
-/-- The `K`-linear map `a ↦ ∑_g a_{f g} · u_g`, spreading the coefficient of `u_σ` over the fibre of
-`f` above `σ`. -/
+/-- The {lean}`K`-linear map $`a \mapsto \sum_g a_{f g} \cdot u_g`, spreading the coefficient of
+$`u_{\sigma}` over the fibre of {lean}`f` above $`\sigma`. -/
 private noncomputable def fiberMap :
     CrossedProduct c →ₗ[K] CrossedProduct (c.comap f (IsScalarTower.toAlgHom K L M) hf) where
   toFun a := ∑ g, algebraMap L M ((basis c).repr a (f g)) • basis _ g
@@ -97,8 +109,8 @@ private theorem fiberMap_smul_basis [DecidableEq (L ≃ₐ[K] L)] (σ : L ≃ₐ
     Finsupp.single_apply]
   by_cases h : f g = σ <;> simp [h]
 
-/-- The multiplication rule behind the matrix decomposition: sandwiching `u'_y` between two images
-of `fiberMap` is `fiberMap` of the product sandwiching the trace of `y`. -/
+/-- The multiplication rule behind the matrix decomposition: sandwiching $`u'_y` between two images
+of {name}`fiberMap` is {name}`fiberMap` of the product sandwiching the trace of {lean}`y`. -/
 private theorem fiberMap_mul_inc_mul [IsGalois K M] (a a' : CrossedProduct c) (y : M) :
     fiberMap f hf c a * inc _ y * fiberMap f hf c a' =
       fiberMap f hf c (a * inc c (Algebra.trace L M y) * a') := by
@@ -153,8 +165,9 @@ variable [FiniteDimensional L M] [Algebra.IsSeparable L M] {ι : Type*} [Fintype
   [DecidableEq ι] (m : Basis ι L M)
 
 variable (f hf c) in
-/-- The `K`-linear map `X ↦ ∑_{i,j} m*ᵢ · fiberMap(X i j) · mⱼ`, which is the matrix decomposition
-of the crossed product of the inflated cocycle. -/
+/-- The {lean}`K`-linear map
+$`X \mapsto \sum_{i,j} m^*_i \cdot \operatorname{fiberMap}(X_{ij}) \cdot m_j`, which is the matrix
+decomposition of the crossed product of the inflated cocycle. -/
 private noncomputable def matrixLinearMap : Matrix ι ι (CrossedProduct c) →ₗ[K]
     CrossedProduct (c.comap f (IsScalarTower.toAlgHom K L M) hf) where
   toFun X := ∑ i, ∑ j, inc _ (m.traceDual i) * fiberMap f hf c (X i j) * inc _ (m j)
@@ -226,10 +239,12 @@ private theorem matrixLinearMap_one [IsGalois K M] : matrixLinearMap f hf c m 1 
 end Dual
 
 variable (f hf) in
-/-- **The crossed product of an inflated cocycle is a matrix algebra over the crossed product.**
-For finite Galois extensions `K ⊆ L ⊆ M` and `f : Gal(M/K) → Gal(L/K)` compatible with the
-inclusion `L ⊆ M`, the crossed product of `c.comap f` is isomorphic to the algebra of
-`[M : L] × [M : L]` matrices over the crossed product of `c`. -/
+/-- *The crossed product of an inflated cocycle is a matrix algebra over the crossed product.* For
+finite Galois extensions $`K \subseteq L \subseteq M` and
+$`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+$`L \subseteq M`, the crossed product of {lean}`c.comap f (IsScalarTower.toAlgHom K L M) hf` is
+isomorphic to the algebra of $`[M : L] \times [M : L]` matrices over the crossed product of
+{lean}`c`. -/
 theorem nonempty_algEquiv_matrix_comap [IsGalois K M] (c : TwoCocycle K L) :
     Nonempty (CrossedProduct (c.comap f (IsScalarTower.toAlgHom K L M) hf) ≃ₐ[K]
       Matrix (Fin (finrank L M)) (Fin (finrank L M)) (CrossedProduct c)) := by
@@ -268,9 +283,10 @@ namespace BrauerGroup
 variable {K : Type u} [Field K] {L M : Type v} [Field L] [Field M] [Algebra K L] [Algebra K M]
   [FiniteDimensional K L] [IsGalois K L] [FiniteDimensional K M] [IsGalois K M]
 
-/-- **Inflation does not change the Brauer class.** For finite Galois extensions `L/K` and `M/K`,
-an embedding `ι : L → M` and a homomorphism `f : Gal(M/K) → Gal(L/K)` intertwined by it, the
-cocycle `c.comap f ι hf` of `M/K` presents the same Brauer class as `c`. -/
+/-- *Inflation does not change the Brauer class.* For finite Galois extensions $`L/K` and $`M/K`, an
+embedding $`\iota : L \to M` and a homomorphism
+$`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` intertwined by it, the cocycle
+{lean}`c.comap f ι hf` of $`M/K` presents the same Brauer class as {lean}`c`. -/
 theorem crossedProductClass_comap (f : (M ≃ₐ[K] M) →* (L ≃ₐ[K] L)) (ι : L →ₐ[K] M)
     (hf : ∀ g x, ι (f g x) = g (ι x)) (c : TwoCocycle K L) :
     crossedProductClass (c.comap f ι hf) = crossedProductClass c := by

@@ -8,17 +8,21 @@ module
 public import TauCeti.Algebra.LinearRecurrence.ExponentialPolynomial
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.Group.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of exponential polynomials
 
-A regular function of a character and an additive parameter is determined by
-its values on the natural powers of `generator`. This uniqueness result lets
-polynomial relations on natural samples extend to every point of `Point`.
+A regular function of a character and an additive parameter is determined by its values on the
+natural powers of {forward (full := TauCeti.ExponentialPolynomial.generator)}`generator`. This
+uniqueness result lets polynomial relations on natural samples extend to every point of
+{forward (full := TauCeti.ExponentialPolynomial.Point)}`Point`.
 
 ## References
 
-* D. W. Morris, *Ratner's Theorems on Unipotent Flows*, §4.3, Proposition 4.3.3 and
+* D. W. Morris, _Ratner's Theorems on Unipotent Flows_, §4.3, Proposition 4.3.3 and
   Theorem 4.3.4, pp. 131–132, for the real Jordan factors in an algebraic group.
   The interpolation argument here uses exponential polynomials.
 -/
@@ -39,7 +43,8 @@ theorem Point.ext {z w : Point} (h₁ : ∀ a, (z.1 a : ℂ) = (w.1 a : ℂ))
 
 noncomputable section
 
-/-- The point `(id, ofAdd 1)`. Its `n`th power evaluates exponential polynomials at `n`. -/
+/-- The point $`(\operatorname{id}, \operatorname{ofAdd}(1))`. Its $`n`th power evaluates
+exponential polynomials at $`n`. -/
 def generator : Point := (MonoidHom.id _, Multiplicative.ofAdd 1)
 
 @[simp] theorem generator_fst : generator.1 = MonoidHom.id _ := (rfl)

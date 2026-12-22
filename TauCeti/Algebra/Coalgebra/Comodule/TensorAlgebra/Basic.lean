@@ -10,56 +10,65 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Algebra.PointsAction
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.RingTheory.GradedAlgebra.DecomposeTensor
 public import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor algebra of a comodule
 
-Let `H` be a bialgebra over a commutative semiring `R` and `M` a right `H`-comodule.
-The tensor algebra `TensorAlgebra R M` is again a right `H`-comodule, with the coaction
-determined multiplicatively by that of `M`: in Sweedler notation `m ↦ m₍₀₎ ⊗ m₍₁₎`,
+Let $`H` be a bialgebra over a commutative semiring $`R` and $`M` a right $`H`-comodule. The tensor
+algebra $`\operatorname{TensorAlgebra}(R, M)` is again a right $`H`-comodule, with the coaction
+determined multiplicatively by that of $`M`: in Sweedler notation
+$`m \mapsto m_{(0)} \otimes m_{(1)}`,
 
-`ι m₁ * ⋯ * ι mₙ ↦ ∏ᵢ (ι mᵢ₍₀₎ ⊗ mᵢ₍₁₎)`.
+$`\iota(m_1) \cdots \iota(m_n) \mapsto \prod_i (\iota(m_{i(0)}) \otimes m_{i(1)})`.
 
-By the universal property of the tensor algebra, the coaction of `M` extends to an algebra
-homomorphism `tensorAlgebraCoact : TensorAlgebra R M →ₐ[R] TensorAlgebra R M ⊗[R] H`, and the
-comodule laws hold because they hold on generators. Since the tensor algebra imposes no relation
-on its generators, `H` need not be commutative, unlike for the symmetric and exterior algebras.
-This coaction preserves the grading, so every homogeneous piece, the image of `⨂[R]^n M`, is a
-subcomodule. The points of `H` act on the scalar extension of the tensor algebra by algebra
-endomorphisms, compatibly with their action on `M` through the comodule morphism
-`Hom.tensorAlgebraι`.
+By the universal property of the tensor algebra, the coaction of $`M` extends to an algebra
+homomorphism {forward}`TauCeti.Comodule.tensorAlgebraCoact` of $`R`-algebras from
+$`\operatorname{TensorAlgebra}(R, M)` to $`\operatorname{TensorAlgebra}(R, M) \otimes_R H`, and the
+comodule laws hold because they hold on generators. Since the tensor algebra imposes no relation on
+its generators, $`H` need not be commutative, unlike for the symmetric and exterior algebras. This
+coaction preserves the grading, so every homogeneous piece, the image of $`\bigotimes[R]^n M`, is a
+subcomodule. The points of $`H` act on the scalar extension of the tensor algebra by algebra
+endomorphisms, compatibly with their action on $`M` through the comodule morphism
+{forward (full := TauCeti.Comodule.Hom.tensorAlgebraι)}`Hom.tensorAlgebraι`.
 
-For an affine group `G = Spec H` with a representation `M`, this is the representation of `G` on
-all tensors built from `M`. Taking `M = V × Vᵛ` for a representation `V` and its dual gives the
-mixed tensors of `V`, the representations in which a reductive group is cut out as the stabilizer
-of finitely many tensors.
+For an affine group $`G = \operatorname{Spec} H` with a representation $`M`, this is the
+representation of $`G` on all tensors built from $`M`. Taking $`M = V \times V^v` for a
+representation $`V` and its dual gives the mixed tensors of $`V`, the representations in which a
+reductive group is cut out as the stabilizer of finitely many tensors.
 
-Following `Comodule.tensor`, `Comodule.tensorAlgebra` is not a global instance.
+Following {name (full := TauCeti.Comodule.tensor)}`Comodule.tensor`,
+{forward (full := TauCeti.Comodule.tensorAlgebra)}`Comodule.tensorAlgebra` is not a global instance.
 
 ## Main declarations
 
-* `TauCeti.Comodule.tensorAlgebraCoact`: the coaction of the tensor algebra, as an algebra
+* {forward}`TauCeti.Comodule.tensorAlgebraCoact`: the coaction of the tensor algebra, as an algebra
   homomorphism.
-* `TauCeti.Comodule.tensorAlgebra`: the right `H`-comodule structure on `TensorAlgebra R M`.
-* `TauCeti.Comodule.Hom.tensorAlgebraι` and `TauCeti.Comodule.Hom.tensorAlgebraMap`: the
-  inclusion of generators and the functoriality of the tensor algebra, as comodule morphisms.
-* `TauCeti.Comodule.tensorAlgebraCoact_mem_decomposeTensor`: the coaction preserves degrees.
-* `TauCeti.Comodule.tensorPowerSubcomodule`: the degree-`n` piece of the tensor algebra as a
-  subcomodule.
-* `TauCeti.Comodule.isRightComoduleAlgebra_tensorAlgebra`: the coaction is an algebra
+* {forward}`TauCeti.Comodule.tensorAlgebra`: the right $`H`-comodule structure on
+  $`\operatorname{TensorAlgebra}(R, M)`.
+* {forward}`TauCeti.Comodule.Hom.tensorAlgebraι` and
+  {forward}`TauCeti.Comodule.Hom.tensorAlgebraMap`: the inclusion of generators and the
+  functoriality of the tensor algebra, as comodule morphisms.
+* {forward}`TauCeti.Comodule.tensorAlgebraCoact_mem_decomposeTensor`: the coaction preserves
+  degrees.
+* {forward}`TauCeti.Comodule.tensorPowerSubcomodule`: the degree-$`n` piece of the tensor algebra as
+  a subcomodule.
+* {forward}`TauCeti.Comodule.isRightComoduleAlgebra_tensorAlgebra`: the coaction is an algebra
   homomorphism, so points act on the scalar extension of the tensor algebra by
-  `IsRightComoduleAlgebra.endOfPointAlgHom`.
+  {name (full := TauCeti.IsRightComoduleAlgebra.endOfPointAlgHom)}`IsRightComoduleAlgebra.endOfPointAlgHom`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* P. Deligne, *Hodge cycles on abelian varieties*, §3, pp. 22–23,
-  <https://jmilne.org/math/Documents/Deligne82.pdf>, for mixed tensors.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* P. Deligne, _Hodge cycles on abelian varieties_, §3, pp. 22–23,
+  {url}`https://jmilne.org/math/Documents/Deligne82.pdf`, for mixed tensors.
 
 The construction and proof organization adapt
-`TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Basic` and
-`TauCeti.Algebra.Coalgebra.Comodule.SymmetricAlgebra.Basic`; the tensor algebra uses Mathlib's
-`TensorAlgebra.lift`, with no relation to check.
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Basic` and
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.SymmetricAlgebra.Basic`; the tensor algebra
+uses Mathlib's {name}`TensorAlgebra.lift`, with no relation to check.
 -/
 
 public section
@@ -81,7 +90,8 @@ variable {R H M N P : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
 variable (R H M) in
 /-- The coaction of the tensor algebra of a comodule, as an algebra homomorphism: it sends a
-generator `ι m` to `ι m₍₀₎ ⊗ m₍₁₎`, the coaction of `m` followed by the inclusion of generators. -/
+generator $`\iota m` to $`\iota m_{(0)} \otimes m_{(1)}`, the coaction of $`m` followed by the
+inclusion of generators. -/
 noncomputable def tensorAlgebraCoact : TensorAlgebra R M →ₐ[R] TensorAlgebra R M ⊗[R] H :=
   TensorAlgebra.lift R ((TensorAlgebra.ι R).rTensor H ∘ₗ coact (R := R) (C := H) (M := M))
 
@@ -91,7 +101,7 @@ theorem tensorAlgebraCoact_ι (m : M) :
       (TensorAlgebra.ι R).rTensor H (coact (R := R) (C := H) m) :=
   TensorAlgebra.lift_ι_apply _ _
 
-/-- Coassociativity of `tensorAlgebraCoact`, as an equality of algebra homomorphisms. -/
+/-- Coassociativity of {name}`tensorAlgebraCoact`, as an equality of algebra homomorphisms. -/
 private theorem tensorAlgebraCoact_coassoc_algHom :
     (Algebra.TensorProduct.assoc R R R (TensorAlgebra R M) H H).toAlgHom.comp
         ((Algebra.TensorProduct.map (tensorAlgebraCoact R H M) (AlgHom.id R H)).comp
@@ -155,10 +165,10 @@ theorem tensorAlgebraCoact_counit :
 
 variable (R H M) in
 /-- The tensor algebra of a right comodule over a bialgebra, with the multiplicative coaction
-`tensorAlgebraCoact`.
+{name}`tensorAlgebraCoact`.
 
-Following `Comodule.tensor`, this is deliberately *not* a global instance. Select it explicitly,
-or register it as a local instance. -/
+Following {name}`Comodule.tensor`, this is deliberately _not_ a global instance. Select it
+explicitly, or register it as a local instance. -/
 @[expose, implicit_reducible]
 noncomputable def tensorAlgebra : Comodule R H (TensorAlgebra R M) where
   coact := (tensorAlgebraCoact R H M).toLinearMap
@@ -167,7 +177,7 @@ noncomputable def tensorAlgebra : Comodule R H (TensorAlgebra R M) where
 
 attribute [local instance] tensorAlgebra
 
-/-- The coaction of the tensor-algebra comodule is `tensorAlgebraCoact`. -/
+/-- The coaction of the tensor-algebra comodule is {name}`tensorAlgebraCoact`. -/
 @[simp]
 theorem tensorAlgebra_coact :
     coact (R := R) (C := H) (M := TensorAlgebra R M) = (tensorAlgebraCoact R H M).toLinearMap :=
@@ -176,7 +186,8 @@ theorem tensorAlgebra_coact :
 namespace Hom
 
 variable (R H M) in
-/-- The inclusion `ι : M → TensorAlgebra R M` of generators, as a comodule morphism. -/
+/-- The inclusion {name (full := TensorAlgebra.ι)}`ι` : {lean}`M → TensorAlgebra R M` of generators,
+as a comodule morphism. -/
 noncomputable def tensorAlgebraι : Hom R H M (TensorAlgebra R M) where
   toLinearMap := TensorAlgebra.ι R
   map_coact := by
@@ -214,7 +225,8 @@ private theorem tensorAlgebraCoact_comp_lift (f : Hom R H M N) :
     TensorAlgebra.lift_ι_apply, Hom.coe_toLinearMap]
 
 /-- The map of tensor algebras induced by a comodule morphism, as a comodule morphism. Its
-underlying map is the algebra homomorphism `TensorAlgebra.lift R (ι R ∘ₗ f)`. -/
+underlying map is the algebra homomorphism
+{lean}`TensorAlgebra.lift R (TensorAlgebra.ι R ∘ₗ f.toLinearMap)`. -/
 noncomputable def tensorAlgebraMap (f : Hom R H M N) :
     Hom R H (TensorAlgebra R M) (TensorAlgebra R N) where
   toLinearMap := (TensorAlgebra.lift R (TensorAlgebra.ι R ∘ₗ f.toLinearMap)).toLinearMap
@@ -263,8 +275,9 @@ end Hom
 
 section TensorPower
 
-/-- The coaction of the tensor algebra preserves the grading: it maps the degree-`n` piece
-`(range ι) ^ n` into the image of `(range ι) ^ n ⊗[R] H`. -/
+/-- The coaction of the tensor algebra preserves the grading: it maps the degree-{lean}`n` piece
+{lean}`LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ n` into the image of
+{lean}`↥(LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ n) ⊗[R] H`. -/
 theorem tensorAlgebraCoact_mem_decomposeTensor {n : ℕ} {x : TensorAlgebra R M}
     (hx : x ∈ LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ n) :
     tensorAlgebraCoact R H M x ∈
@@ -291,8 +304,9 @@ theorem tensorAlgebraCoact_mem_decomposeTensor {n : ℕ} {x : TensorAlgebra R M}
     exact SetLike.mul_mem_graded (hι _) hx
 
 variable (R H M) in
-/-- The degree-`n` piece `(range ι) ^ n` of the tensor algebra, the image of `⨂[R]^n M`, as a
-subcomodule. -/
+/-- The degree-{lean}`n` piece
+{lean}`LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ n` of the tensor algebra,
+the image of $`\bigotimes[R]^n M`, as a subcomodule. -/
 noncomputable def tensorPowerSubcomodule (n : ℕ) : Subcomodule R H (TensorAlgebra R M) :=
   Subcomodule.ofSubmodule (LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ n)
     fun _ hx ↦ by
@@ -317,9 +331,9 @@ end TensorPower
 section Points
 
 variable (R H M) in
-/-- The coaction of the tensor-algebra comodule is unital and multiplicative, so the points of `H`
-act on the scalar extension of the tensor algebra by algebra homomorphisms
-(`IsRightComoduleAlgebra.endOfPointAlgHom`). -/
+/-- The coaction of the tensor-algebra comodule is unital and multiplicative, so the points of
+{lean}`H` act on the scalar extension of the tensor algebra by algebra homomorphisms
+({name}`IsRightComoduleAlgebra.endOfPointAlgHom`). -/
 theorem isRightComoduleAlgebra_tensorAlgebra :
     IsRightComoduleAlgebra (tensorAlgebra R H M) :=
   .of_toLinearMap_eq_coact tensorAlgebra_coact.symm

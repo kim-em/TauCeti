@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Lattice and map operations on products of subgroups
 
-For subgroups `H ≤ G` and `K ≤ G'`, the direct product `H.prod K ≤ G × G'` commutes with binary
-infima and suprema, and `H₁.prod H₂ = K₁.prod K₂` holds componentwise. Mapping along the factor
-inclusions `MonoidHom.inl` and `MonoidHom.inr` produces `H.prod ⊥` and `⊥.prod K`, while pulling
-back along the inclusions or pushing forward along `MonoidHom.fst` and `MonoidHom.snd` recovers
-the factors. The ranges of the factor inclusions are `⊤.prod ⊥` and `⊥.prod ⊤`, the kernels of the
-opposite projections. The components of `Subgroup.prodEquiv` are the components of the pair.
-The kernel of the first coordinate of a product equivalence is equivalent to the second factor.
-All statements carry `@[to_additive]` for additive subgroups.
+For subgroups $`H \le G` and $`K \le G'`, the direct product $`H \times K \le G \times G'` commutes
+with binary infima and suprema, and $`H_1 \times H_2 = K_1 \times K_2` holds componentwise. Mapping
+along the factor inclusions {name}`MonoidHom.inl` and {name}`MonoidHom.inr` produces
+$`H \times \bot` and $`\bot \times K`, while pulling back along the inclusions or pushing forward
+along {name}`MonoidHom.fst` and {name}`MonoidHom.snd` recovers the factors. The ranges of the factor
+inclusions are $`\top \times \bot` and $`\bot \times \top`, the kernels of the opposite projections.
+The components of {name}`Subgroup.prodEquiv` are the components of the pair. The kernel of the first
+coordinate of a product equivalence is equivalent to the second factor. All statements carry
+{attr}`@[to_additive]` for additive subgroups.
 -/
 
 public section
@@ -26,15 +29,15 @@ namespace Subgroup
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- Mapping a subgroup along the left factor inclusion gives its product with `⊥`. -/
+/-- Mapping a subgroup along the left factor inclusion gives its product with $`\bot`. -/
 @[to_additive /-- Mapping an additive subgroup along the left factor inclusion gives its product
-with `⊥`. -/]
+with $`\bot`. -/]
 theorem map_inl (H : Subgroup G) : H.map (MonoidHom.inl G G') = H.prod ⊥ :=
   toSubmonoid_injective (Submonoid.map_inl H.toSubmonoid)
 
-/-- Mapping a subgroup along the right factor inclusion gives its product with `⊥`. -/
+/-- Mapping a subgroup along the right factor inclusion gives its product with $`\bot`. -/
 @[to_additive /-- Mapping an additive subgroup along the right factor inclusion gives its product
-with `⊥`. -/]
+with $`\bot`. -/]
 theorem map_inr (K : Subgroup G') : K.map (MonoidHom.inr G G') = (⊥ : Subgroup G).prod K :=
   toSubmonoid_injective (Submonoid.map_inr K.toSubmonoid)
 
@@ -82,9 +85,9 @@ theorem prod_eq_prod_iff {H₁ K₁ : Subgroup G} {H₂ K₂ : Subgroup G'} :
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- A product subgroup is the whole product group if and only if both factors are `⊤`. -/
-@[to_additive (attr := simp) prod_eq_top_iff /-- A product of additive subgroups is `⊤` if and only
-if both factors are `⊤`. -/]
+/-- A product subgroup is the whole product group if and only if both factors are $`\top`. -/
+@[to_additive (attr := simp) prod_eq_top_iff /-- A product of additive subgroups is $`\top` if and
+only if both factors are $`\top`. -/]
 theorem prod_eq_top_iff {H : Subgroup G} {K : Subgroup G'} :
     H.prod K = ⊤ ↔ H = ⊤ ∧ K = ⊤ := by
   rw [← top_prod_top, prod_eq_prod_iff]
@@ -97,9 +100,10 @@ theorem prod_inf_prod (H₁ K₁ : Subgroup G) (H₂ K₂ : Subgroup G') :
   ext x
   simp [mem_prod, and_and_and_comm]
 
-/-- A product subgroup is the join of its two coordinate factors `H.prod ⊥` and `⊥.prod K`. -/
+/-- A product subgroup is the join of its two coordinate factors {lean}`H.prod (⊥ : Subgroup G')`
+and {lean}`(⊥ : Subgroup G).prod K`. -/
 @[to_additive prod_bot_sup_bot_prod /-- A product of additive subgroups is the join of its two
-coordinate factors `H.prod ⊥` and `⊥.prod K`. -/]
+coordinate factors $`H \times \bot` and $`\bot \times K`. -/]
 theorem prod_bot_sup_bot_prod (H : Subgroup G) (K : Subgroup G') :
     (H.prod (⊥ : Subgroup G')) ⊔ ((⊥ : Subgroup G).prod K) = H.prod K := by
   refine le_antisymm (sup_le (prod_mono le_rfl bot_le) (prod_mono bot_le le_rfl)) fun p hp => ?_
@@ -116,15 +120,15 @@ theorem prod_sup_prod (H₁ K₁ : Subgroup G) (H₂ K₂ : Subgroup G') :
   simp only [← map_inl, ← map_inr, map_sup]
   ac_rfl
 
-/-- The first component of `Subgroup.prodEquiv` is the first component of the pair. -/
-@[to_additive (attr := simp) /-- The first component of `AddSubgroup.prodEquiv`. -/]
+/-- The first component of {name}`Subgroup.prodEquiv` is the first component of the pair. -/
+@[to_additive (attr := simp) /-- The first component of {name}`AddSubgroup.prodEquiv`. -/]
 theorem prodEquiv_apply_fst (H : Subgroup G) (K : Subgroup G') (p : H.prod K) :
     (H.prodEquiv K p).1 = ⟨(p : G × G').1, (mem_prod.mp p.property).1⟩ :=
   -- `prodEquiv` is built from `Equiv.Set.prod`, which splits the pair into its components.
   (rfl)
 
-/-- The second component of `Subgroup.prodEquiv` is the second component of the pair. -/
-@[to_additive (attr := simp) /-- The second component of `AddSubgroup.prodEquiv`. -/]
+/-- The second component of {name}`Subgroup.prodEquiv` is the second component of the pair. -/
+@[to_additive (attr := simp) /-- The second component of {name}`AddSubgroup.prodEquiv`. -/]
 theorem prodEquiv_apply_snd (H : Subgroup G) (K : Subgroup G') (p : H.prod K) :
     (H.prodEquiv K p).2 = ⟨(p : G × G').2, (mem_prod.mp p.property).2⟩ :=
   -- By definition, as in `prodEquiv_apply_fst`.
@@ -136,17 +140,19 @@ namespace MonoidHom
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- The range of the left factor inclusion is the product subgroup `⊤.prod ⊥`, the kernel of the
-second projection (`MonoidHom.ker_snd`). -/
+/-- The range of the left factor inclusion is the product subgroup
+{lean}`(⊤ : Subgroup G).prod (⊥ : Subgroup G')`, the kernel of the second projection
+({name}`MonoidHom.ker_snd`). -/
 @[to_additive /-- The range of the left factor inclusion is the product of additive subgroups
-`⊤.prod ⊥`, the kernel of the second projection (`AddMonoidHom.ker_snd`). -/]
+$`\top \times \bot`, the kernel of the second projection ({name}`AddMonoidHom.ker_snd`). -/]
 theorem range_inl : (inl G G').range = (⊤ : Subgroup G).prod ⊥ := by
   rw [range_eq_map, Subgroup.map_inl]
 
-/-- The range of the right factor inclusion is the product subgroup `⊥.prod ⊤`, the kernel of the
-first projection (`MonoidHom.ker_fst`). -/
+/-- The range of the right factor inclusion is the product subgroup
+{lean}`(⊥ : Subgroup G).prod (⊤ : Subgroup G')`, the kernel of the first projection
+({name}`MonoidHom.ker_fst`). -/
 @[to_additive /-- The range of the right factor inclusion is the product of additive subgroups
-`⊥.prod ⊤`, the kernel of the first projection (`AddMonoidHom.ker_fst`). -/]
+$`\bot \times \top`, the kernel of the first projection ({name}`AddMonoidHom.ker_fst`). -/]
 theorem range_inr : (inr G G').range = (⊥ : Subgroup G).prod ⊤ := by
   rw [range_eq_map, Subgroup.map_inr]
 

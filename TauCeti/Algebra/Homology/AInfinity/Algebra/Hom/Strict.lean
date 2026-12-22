@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Component
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict morphisms of A-infinity algebras
 
-A strict morphism of uncurved nonunital `A∞` algebras is a degree-zero linear map that commutes
-with every unsuspended operation.  It is the special case of an `A∞` morphism whose components
+A strict morphism of uncurved nonunital $`A_\infty` algebras is a degree-zero linear map that commutes
+with every unsuspended operation.  It is the special case of an $`A_\infty` morphism whose components
 above arity one vanish.  Applying the map letterwise gives the corresponding morphism between
 reduced tensor coalgebras; the deconcatenation naturality theorem records its coalgebra equation.
 
 This file bundles strict morphisms and supplies their extensionality, identity, composition, and
-strict-unit-preservation API.  It also identifies strict morphisms with general `A∞` morphisms
+strict-unit-preservation API.  It also identifies strict morphisms with general $`A_\infty` morphisms
 whose Taylor components above arity one vanish.  The operation equations are stated both as
 multilinear-map equalities and pointwise, so later constructions can use them without unfolding
 the structure.  The components of a composite also simplify when either factor is strict: a
@@ -26,24 +29,24 @@ to every input.
 
 ## Main definitions
 
-* `TauCeti.AInfinityStrictHom`: a strict morphism of nonunital `A∞` algebras.
-* `TauCeti.AInfinityStrictHom.barMap`: its letterwise map on reduced tensor words.
-* `TauCeti.AInfinityStrictHom.toAInfinityHom`: a strict morphism as an `A∞` morphism.
-* `TauCeti.AInfinityHom.IsStrict`: the Taylor components above arity one vanish.
-* `TauCeti.AInfinityStrictUnitalHom`: a strict morphism preserving chosen strict units.
+* {forward}`TauCeti.AInfinityStrictHom`: a strict morphism of nonunital $`A_\infty` algebras.
+* {forward}`TauCeti.AInfinityStrictHom.barMap`: its letterwise map on reduced tensor words.
+* {forward}`TauCeti.AInfinityStrictHom.toAInfinityHom`: a strict morphism as an $`A_\infty` morphism.
+* {forward}`TauCeti.AInfinityHom.IsStrict`: the Taylor components above arity one vanish.
+* {forward}`TauCeti.AInfinityStrictUnitalHom`: a strict morphism preserving chosen strict units.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.isStrict_iff_exists_eq_toAInfinityHom`: the strict `A∞` morphisms are
-  exactly the images of strict morphisms.
-* `TauCeti.AInfinityHom.component_comp_of_isStrict_outer` and
-  `TauCeti.AInfinityHom.component_comp_of_isStrict_inner`: the component formulas for a composite
-  having a strict factor.
+* {forward}`TauCeti.AInfinityHom.isStrict_iff_exists_eq_toAInfinityHom`: the strict $`A_\infty` morphisms
+  are exactly the images of strict morphisms.
+* {forward}`TauCeti.AInfinityHom.component_comp_of_isStrict_outer` and
+  {forward}`TauCeti.AInfinityHom.component_comp_of_isStrict_inner`: the component formulas for a
+  composite having a strict factor.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -62,9 +65,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
   {CC : AInfinityAlgebra R C}
 
-/-- A strict morphism of uncurved nonunital `A∞` algebras.
+/-- A strict morphism of uncurved nonunital $`A_\infty` algebras.
 
-The underlying linear map has degree zero and intertwines every operation `m n`.  In particular,
+The underlying linear map has degree zero and intertwines every operation {name (full := AInfinityAlgebra.m)}`m` $`n`.  In particular,
 the arity-one equation says that it is a chain map, while the arity-two equation says that it
 preserves the binary product. -/
 structure AInfinityStrictHom (AA : AInfinityAlgebra R A) (BB : AInfinityAlgebra R B)
@@ -72,7 +75,7 @@ structure AInfinityStrictHom (AA : AInfinityAlgebra R A) (BB : AInfinityAlgebra 
   /-- A strict morphism preserves the internal degree. -/
   map_mem' : ∀ {p : ℤ} {a : A}, a ∈ AA.grading.piece p →
     toLinearMap a ∈ BB.grading.piece p
-  /-- A strict morphism commutes with every `A∞` operation. -/
+  /-- A strict morphism commutes with every $`A_\infty` operation. -/
   map_m' : ∀ n : ℕ,
     toLinearMap.compMultilinearMap (AA.m n) =
       (BB.m n).compLinearMap fun _ ↦ toLinearMap
@@ -106,7 +109,7 @@ theorem coe_toLinearMap (f : AInfinityStrictHom AA BB) : ⇑f.toLinearMap = f :=
 theorem coe_mk (f : A →ₗ[R] B) (hf hm) :
     ⇑(AInfinityStrictHom.mk f hf hm : AInfinityStrictHom AA BB) = f := rfl
 
-/-- Two strict `A∞` morphisms are equal if they agree on every element. -/
+/-- Two strict $`A_\infty` morphisms are equal if they agree on every element. -/
 @[ext]
 theorem ext {f g : AInfinityStrictHom AA BB} (h : ∀ a, f a = g a) : f = g :=
   toLinearMap_injective <| LinearMap.ext h
@@ -124,8 +127,8 @@ theorem isHomogeneous (f : AInfinityStrictHom AA BB) :
   intro p a ha
   simpa only [add_zero] using f.map_mem' ha
 
-/-- A bijective strict morphism reflects degrees: an element has degree `p` exactly when its image
-does. -/
+/-- A bijective strict morphism reflects degrees: an element has degree {lean}`p` exactly when its
+image does. -/
 theorem map_mem_iff_of_bijective (f : AInfinityStrictHom AA BB) (hf : Function.Bijective f)
     {p : ℤ} {a : A} : f a ∈ BB.grading.piece p ↔ a ∈ AA.grading.piece p := by
   refine ⟨fun ha ↦ ?_, f.map_mem⟩
@@ -136,7 +139,7 @@ theorem map_mem_iff_of_bijective (f : AInfinityStrictHom AA BB) (hf : Function.B
   rwa [add_zero, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hea
 
 /-- The underlying linear map of a strict morphism is homogeneous of degree zero for the gradings
-shifted by `c`; the case `c = 1` is the suspended grading of the bar construction. -/
+shifted by {lean}`c`; the case $`c = 1` is the suspended grading of the bar construction. -/
 theorem isHomogeneous_shift (f : AInfinityStrictHom AA BB) (c : ℤ) :
     LinearMap.IsHomogeneous f.toLinearMap (AA.grading.shift c).piece
       (BB.grading.shift c).piece 0 := by
@@ -149,13 +152,13 @@ theorem isHomogeneous_shift (f : AInfinityStrictHom AA BB) (c : ℤ) :
   rw [hA, hB]
   exact LinearMap.isHomogeneous_shift_iff.2 f.isHomogeneous
 
-/-- A strict morphism commutes with the arity-`n` operation, as a multilinear-map equality. -/
+/-- A strict morphism commutes with the arity-{lean}`n` operation, as a multilinear-map equality. -/
 theorem map_m_map (f : AInfinityStrictHom AA BB) (n : ℕ) :
     f.toLinearMap.compMultilinearMap (AA.m n) =
       (BB.m n).compLinearMap fun _ ↦ f.toLinearMap :=
   f.map_m' n
 
-/-- A strict morphism commutes pointwise with the arity-`n` operation. -/
+/-- A strict morphism commutes pointwise with the arity-{lean}`n` operation. -/
 @[simp]
 theorem map_m (f : AInfinityStrictHom AA BB) (n : ℕ) (x : Fin n → A) :
     f (AA.m n x) = BB.m n (fun i ↦ f (x i)) := by
@@ -178,7 +181,7 @@ theorem map_m_two (f : AInfinityStrictHom AA BB) (a b : A) :
   funext i
   fin_cases i <;> rfl
 
-/-- The identity strict morphism of an `A∞` algebra. -/
+/-- The identity strict morphism of an $`A_\infty` algebra. -/
 protected def id (AA : AInfinityAlgebra R A) : AInfinityStrictHom AA AA where
   toLinearMap := LinearMap.id
   map_mem' ha := by simpa using ha
@@ -197,7 +200,7 @@ theorem coe_id (AA : AInfinityAlgebra R A) : ⇑(AInfinityStrictHom.id AA) = _ro
 theorem id_apply (AA : AInfinityAlgebra R A) (a : A) : AInfinityStrictHom.id AA a = a :=
   (rfl)
 
-/-- Composition of strict morphisms of `A∞` algebras. -/
+/-- Composition of strict morphisms of $`A_\infty` algebras. -/
 def comp (g : AInfinityStrictHom BB CC) (f : AInfinityStrictHom AA BB) :
     AInfinityStrictHom AA CC where
   toLinearMap := g.toLinearMap.comp f.toLinearMap
@@ -231,7 +234,7 @@ theorem id_comp (f : AInfinityStrictHom AA BB) :
   ext a
   simp only [comp_apply, id_apply]
 
-/-- Composition of strict `A∞` morphisms is associative. -/
+/-- Composition of strict $`A_\infty` morphisms is associative. -/
 @[simp]
 theorem comp_assoc {D : Type uD} [AddCommGroup D] [Module R D]
     {DD : AInfinityAlgebra R D} (h : AInfinityStrictHom CC DD)
@@ -346,13 +349,13 @@ theorem barMap_comp (g : AInfinityStrictHom BB CC) (f : AInfinityStrictHom AA BB
 
 end AInfinityStrictHom
 
-/-! ### Comparison with general `A∞` morphisms -/
+/-! ### Comparison with general $`A_\infty` morphisms -/
 
 namespace AInfinityStrictHom
 
 variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} {CC : AInfinityAlgebra R C}
 
-/-- A strict morphism as an `A∞` morphism: its bar map applies the morphism to every letter. -/
+/-- A strict morphism as an $`A_\infty` morphism: its bar map applies the morphism to every letter. -/
 noncomputable def toAInfinityHom (f : AInfinityStrictHom AA BB) : AInfinityHom AA BB where
   barMap := f.barMap
   isCoalgHom_barMap := by
@@ -372,7 +375,7 @@ theorem taylor_toAInfinityHom (f : AInfinityStrictHom AA BB) :
   rw [AInfinityHom.taylor_def, barMap_toAInfinityHom, barMap_def,
     ReducedTensorWords.letter_comp_map]
 
-/-- Composing an `A∞` morphism with a strict morphism applies the strict morphism to its Taylor
+/-- Composing an $`A_\infty` morphism with a strict morphism applies the strict morphism to its Taylor
 components. -/
 theorem taylor_toAInfinityHom_comp (g : AInfinityStrictHom BB CC) (f : AInfinityHom AA BB) :
     (g.toAInfinityHom.comp f).taylor = g.toLinearMap ∘ₗ f.taylor := by
@@ -404,21 +407,21 @@ theorem component_toAInfinityHom_eq_zero (f : AInfinityStrictHom AA BB) {n : ℕ
     rw [ReducedTensorWords.component_of_of_ne R A hlength]
     simp
 
-/-- Passing from strict morphisms to `A∞` morphisms is injective. -/
+/-- Passing from strict morphisms to $`A_\infty` morphisms is injective. -/
 theorem toAInfinityHom_injective :
     Function.Injective (toAInfinityHom : AInfinityStrictHom AA BB → AInfinityHom AA BB) := by
   intro f g h
   apply toLinearMap_injective
   rw [← linearPart_toAInfinityHom, h, linearPart_toAInfinityHom]
 
-/-- The identity strict morphism induces the identity `A∞` morphism. -/
+/-- The identity strict morphism induces the identity $`A_\infty` morphism. -/
 @[simp]
 theorem toAInfinityHom_id (AA : AInfinityAlgebra R A) :
     (AInfinityStrictHom.id AA).toAInfinityHom = AInfinityHom.id AA := by
   apply AInfinityHom.barMap_injective
   rw [barMap_toAInfinityHom, AInfinityHom.barMap_id, barMap_id]
 
-/-- Passing from strict morphisms to `A∞` morphisms preserves composition. -/
+/-- Passing from strict morphisms to $`A_\infty` morphisms preserves composition. -/
 @[simp]
 theorem toAInfinityHom_comp (g : AInfinityStrictHom BB CC) (f : AInfinityStrictHom AA BB) :
     (g.comp f).toAInfinityHom = g.toAInfinityHom.comp f.toAInfinityHom := by
@@ -432,7 +435,7 @@ namespace AInfinityHom
 
 variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
 
-/-- An `A∞` morphism is *strict* when its Taylor components above arity one vanish, that is,
+/-- An $`A_\infty` morphism is _strict_ when its Taylor components above arity one vanish, that is,
 when its Taylor map only reads the letter component through the linear part. -/
 def IsStrict (f : AInfinityHom AA BB) : Prop :=
   f.taylor = f.linearPart ∘ₗ ReducedTensorWords.letter R A
@@ -441,19 +444,19 @@ def IsStrict (f : AInfinityHom AA BB) : Prop :=
 theorem isStrict_iff (f : AInfinityHom AA BB) :
     f.IsStrict ↔ f.taylor = f.linearPart ∘ₗ ReducedTensorWords.letter R A := (Iff.rfl)
 
-/-- The identity `A∞` morphism is strict. -/
+/-- The identity $`A_\infty` morphism is strict. -/
 @[simp]
 theorem isStrict_id (AA : AInfinityAlgebra R A) : (AInfinityHom.id AA).IsStrict := by
   rw [IsStrict, taylor_id, linearPart_id, LinearMap.id_comp]
 
-/-- A composite of strict `A∞` morphisms is strict. -/
+/-- A composite of strict $`A_\infty` morphisms is strict. -/
 @[simp]
 theorem IsStrict.comp {CC : AInfinityAlgebra R C} {g : AInfinityHom BB CC}
     {f : AInfinityHom AA BB} (hg : g.IsStrict) (hf : f.IsStrict) : (g.comp f).IsStrict := by
   rw [IsStrict, taylor_comp, hg, LinearMap.comp_assoc, ← f.taylor_def, hf,
     linearPart_comp, LinearMap.comp_assoc]
 
-/-- The strict morphism determined by the linear part of a strict `A∞` morphism. -/
+/-- The strict morphism determined by the linear part of a strict $`A_\infty` morphism. -/
 noncomputable def IsStrict.toStrictHom {f : AInfinityHom AA BB} (hf : f.IsStrict) :
     AInfinityStrictHom AA BB where
   toLinearMap := f.linearPart
@@ -512,13 +515,13 @@ theorem IsStrict.toAInfinityHom_toStrictHom {f : AInfinityHom AA BB} (hf : f.IsS
   apply AInfinityHom.ext
   rw [AInfinityStrictHom.taylor_toAInfinityHom, IsStrict.toStrictHom_toLinearMap, hf]
 
-/-- The `A∞` morphism induced by a strict morphism is strict. -/
+/-- The $`A_\infty` morphism induced by a strict morphism is strict. -/
 @[simp]
 theorem isStrict_toAInfinityHom (f : AInfinityStrictHom AA BB) : f.toAInfinityHom.IsStrict := by
   rw [IsStrict, AInfinityStrictHom.taylor_toAInfinityHom,
     AInfinityStrictHom.linearPart_toAInfinityHom]
 
-/-- The strict `A∞` morphisms are exactly those induced by strict morphisms. -/
+/-- The strict $`A_\infty` morphisms are exactly those induced by strict morphisms. -/
 theorem isStrict_iff_exists_eq_toAInfinityHom (f : AInfinityHom AA BB) :
     f.IsStrict ↔ ∃ g : AInfinityStrictHom AA BB, g.toAInfinityHom = f := by
   refine ⟨fun hf ↦ ⟨hf.toStrictHom, hf.toAInfinityHom_toStrictHom⟩, ?_⟩
@@ -566,7 +569,7 @@ end AInfinityHom
 
 /-! ### Strictly unital strict morphisms -/
 
-/-- A strictly unital strict morphism between `A∞` algebras with chosen strict units. -/
+/-- A strictly unital strict morphism between $`A_\infty` algebras with chosen strict units. -/
 structure AInfinityStrictUnitalHom {eA : A} {eB : B}
     (hA : AA.StrictUnit eA) (hB : BB.StrictUnit eB)
     extends AInfinityStrictHom AA BB where

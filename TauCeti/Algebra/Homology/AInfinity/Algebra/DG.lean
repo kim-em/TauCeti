@@ -8,59 +8,65 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Strict
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Unital
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differential graded algebras as `A∞` algebras
+# Differential graded algebras as $`A_\infty` algebras
 
-A nonunital differential graded algebra `(A, d)` is an `A∞` algebra with `m₁ = d`, `m₂` the
-product, and `m n = 0` for `n ≥ 3`.  The arity-one and arity-two Stasheff identities are `d² = 0`
-and the graded Leibniz rule, the arity-three identity is associativity, and every identity of arity
-at least four vanishes term by term, because each of its terms contains an operation of arity at
-least three.  No unit is needed for any of this, and a morphism of nonunital DG algebras is a
-strict `A∞` morphism.  For a unital DG algebra the unit is moreover a strict unit, and a morphism
-of DG algebras is a strictly unital strict `A∞` morphism.
+A nonunital differential graded algebra $`(A, d)` is an $`A_\infty` algebra with $`m_1 = d`, $`m_2`
+the product, and $`m_n = 0` for $`n \ge 3`. The arity-one and arity-two Stasheff identities are
+$`d^2 = 0` and the graded Leibniz rule, the arity-three identity is associativity, and every
+identity of arity at least four vanishes term by term, because each of its terms contains an
+operation of arity at least three. No unit is needed for any of this, and a morphism of nonunital DG
+algebras is a strict $`A_\infty` morphism. For a unital DG algebra the unit is moreover a strict
+unit, and a morphism of DG algebras is a strictly unital strict $`A_\infty` morphism.
 
-The nonunital generality matters because cohomology algebras need not be unital: the cohomology
-of an `A∞` algebra is only a graded nonunital algebra, and it becomes an `A∞` algebra, with zero
-unary operation, through `TauCeti.isNonUnitalDGAlgebra_zero`.
+The nonunital generality matters because cohomology algebras need not be unital: the cohomology of
+an $`A_\infty` algebra is only a graded nonunital algebra, and it becomes an $`A_\infty` algebra,
+with zero unary operation, through {name}`TauCeti.isNonUnitalDGAlgebra_zero`.
 
-Conversely, an `A∞` algebra structure on a graded nonunital algebra whose binary operation is the
-product makes its unary operation a DG algebra differential.  If its higher operations vanish, it
-is the `A∞` algebra of that DG algebra.  Thus nonunital DG algebras are exactly the `A∞` algebras
-on graded nonunital algebras whose binary operation is the product and whose higher operations
-vanish.
+Conversely, an $`A_\infty` algebra structure on a graded nonunital algebra whose binary operation is
+the product makes its unary operation a DG algebra differential. If its higher operations vanish, it
+is the $`A_\infty` algebra of that DG algebra. Thus nonunital DG algebras are exactly the
+$`A_\infty` algebras on graded nonunital algebras whose binary operation is the product and whose
+higher operations vanish.
 
 ## Main definitions
 
-* `TauCeti.AInfinity.dgOperation`: the operations `m₀ = w`, `m₁ = d`, `m₂` the product, and zero
-  in arity at least three, shared with the curved construction.
-* `TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra`: the `A∞` algebra of a nonunital DG algebra.
-* `TauCeti.NonUnitalDGAlgHom.toAInfinityStrictHom`: a nonunital DG algebra morphism as a strict
-  `A∞` morphism.
-* `TauCeti.DGAlgHom.toAInfinityStrictUnitalHom`: a DG algebra morphism as a strictly unital
-  strict `A∞` morphism.
+* {forward}`TauCeti.AInfinity.dgOperation`: the operations $`m_0 = w`, $`m_1 = d`, $`m_2` the
+  product, and zero in arity at least three, shared with the curved construction.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra`: the $`A_\infty` algebra of a nonunital
+  DG algebra.
+* {forward}`TauCeti.NonUnitalDGAlgHom.toAInfinityStrictHom`: a nonunital DG algebra morphism as a
+  strict $`A_\infty` morphism.
+* {forward}`TauCeti.DGAlgHom.toAInfinityStrictUnitalHom`: a DG algebra morphism as a strictly unital
+  strict $`A_\infty` morphism.
 
 ## Main results
 
-* `TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_one_apply`,
-  `toAInfinityAlgebra_m_two_apply`, and `toAInfinityAlgebra_m_of_three_le`: its operations are the
-  differential, the product, and zero.
-* `TauCeti.IsNonUnitalDGAlgebra.mem_toAInfinityAlgebra_grading_piece`: its homogeneous elements
-  are those of the DG algebra.
-* `TauCeti.IsNonUnitalDGAlgebra.isHomogeneous_koszulTwist_comp_iff`: `σ ∘ g` raises the degree
-  by one exactly when `g` has degree zero into the suspended grading.
-* `TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra_taylor`: its Taylor map is the differential on
-  single letters and the signed product on two-letter words.
-* `TauCeti.IsDGAlgebra.strictUnit_one`: the unit of a DG algebra is a strict unit.
-* `TauCeti.AInfinityAlgebra.isNonUnitalDGAlgebra_differential` and
-  `TauCeti.AInfinityAlgebra.isDGAlgebra_differential`: the unary operation of an `A∞` algebra
-  whose binary operation is the product is a DG algebra differential.
-* `TauCeti.AInfinityAlgebra.eq_toAInfinityAlgebra`: such an `A∞` algebra with vanishing higher
-  operations is the `A∞` algebra of that DG algebra.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_one_apply`,
+  {forward (full := TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_two_apply)}`toAInfinityAlgebra_m_two_apply`,
+  and
+  {forward (full := TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_of_three_le)}`toAInfinityAlgebra_m_of_three_le`:
+  its operations are the differential, the product, and zero.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.mem_toAInfinityAlgebra_grading_piece`: its homogeneous
+  elements are those of the DG algebra.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.isHomogeneous_koszulTwist_comp_iff`: $`\sigma \circ g`
+  raises the degree by one exactly when $`g` has degree zero into the suspended grading.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra_taylor`: its Taylor map is the
+  differential on single letters and the signed product on two-letter words.
+* {forward}`TauCeti.IsDGAlgebra.strictUnit_one`: the unit of a DG algebra is a strict unit.
+* {forward}`TauCeti.AInfinityAlgebra.isNonUnitalDGAlgebra_differential` and
+  {forward}`TauCeti.AInfinityAlgebra.isDGAlgebra_differential`: the unary operation of an
+  $`A_\infty` algebra whose binary operation is the product is a DG algebra differential.
+* {forward}`TauCeti.AInfinityAlgebra.eq_toAInfinityAlgebra`: such an $`A_\infty` algebra with
+  vanishing higher operations is the $`A_\infty` algebra of that DG algebra.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.4.
 -/
 
 public section
@@ -85,9 +91,10 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC} [CommRing R]
 
 namespace AInfinity
 
-/-- The operations of a differential `d` and a curvature `w` on an algebra: `m₀ = w`, `m₁ = d`,
-`m₂` is the product, and all other operations vanish. For `w = 0` these are the `A∞` operations of
-a nonunital DG algebra; in general they are the curved `A∞` operations of a curved DG algebra. -/
+/-- The operations of a differential {lean}`d` and a curvature {lean}`w` on an algebra: $`m_0 = w`,
+$`m_1 = d`, $`m_2` is the product, and all other operations vanish. For $`w = 0` these are the
+$`A_\infty` operations of a nonunital DG algebra; in general they are the curved $`A_\infty`
+operations of a curved DG algebra. -/
 noncomputable def dgOperation (d : A →ₗ[R] A) (w : A) :
     ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A
   | 0 => MultilinearMap.constOfIsEmpty (RingHom.id R) _ w
@@ -121,8 +128,8 @@ theorem dgOperation_of_three_le (d : A →ₗ[R] A) (w : A) {n : ℕ} (hn : 3 �
   rfl
 
 omit [DirectSum.Decomposition 𝒜] in
-/-- The operation `dgOperation d w n` has degree `2 - n` when `d` raises degree by one and `w` has
-degree two. -/
+/-- The operation {name}`TauCeti.AInfinity.dgOperation` applied to $`d`, $`w` and $`n` has degree
+$`2 - n` when {lean}`d` raises degree by one and {lean}`w` has degree two. -/
 theorem isHomogeneous_dgOperation {w : A} (hd : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → d a ∈ 𝒜 (p + 1))
     (hw : w ∈ 𝒜 2) (n : ℕ) :
     MultilinearMap.IsHomogeneous (dgOperation d w n) (fun _ ↦ 𝒜) 𝒜 (2 - n) := by
@@ -160,8 +167,8 @@ private theorem stasheffSum_operation (h : IsNonUnitalDGAlgebra 𝒜 d) (n : ℕ
     exact AInfinity.stasheffSum_eq_zero_of_m_eq_zero_of_three_le _ _ _ (by omega)
       fun _ ↦ dgOperation_of_three_le d 0
 
-/-- The `A∞` algebra of a nonunital DG algebra: `m₁ = d`, `m₂` is the product, and `m n = 0` for
-`n ≥ 3`. -/
+/-- The $`A_\infty` algebra of a nonunital DG algebra: $`m_1 = d`, $`m_2` is the product, and
+$`m_n = 0` for $`n \ge 3`. -/
 noncomputable def toAInfinityAlgebra (h : IsNonUnitalDGAlgebra 𝒜 d) : AInfinityAlgebra R A :=
   AInfinityAlgebra.ofStasheff (InternalGrading.ofDecomposition 𝒜) (dgOperation d 0)
     (dgOperation_zero_zero d)
@@ -173,22 +180,23 @@ noncomputable def toAInfinityAlgebra (h : IsNonUnitalDGAlgebra 𝒜 d) : AInfini
       rw [InternalGrading.ofDecomposition_piece] at hx
       exact stasheffSum_operation h n e x hx)
 
-/-- The `A∞` algebra of a nonunital DG algebra carries the grading of the algebra. -/
+/-- The $`A_\infty` algebra of a nonunital DG algebra carries the grading of the algebra. -/
 @[simp]
 theorem toAInfinityAlgebra_grading (h : IsNonUnitalDGAlgebra 𝒜 d) :
     h.toAInfinityAlgebra.grading = InternalGrading.ofDecomposition 𝒜 := by
   rw [toAInfinityAlgebra, AInfinityAlgebra.ofStasheff_grading]
 
-/-- The homogeneous elements of degree `p` for the grading of the `A∞` algebra of a nonunital DG
-algebra are the elements of `𝒜 p`. Not `@[simp]`: `simp` already proves it from
-`toAInfinityAlgebra_grading` and `InternalGrading.ofDecomposition_piece`. -/
+/-- The homogeneous elements of degree {lean}`p` for the grading of the $`A_\infty` algebra of a
+nonunital DG algebra are the elements of {lean}`𝒜 p`. Not {attr}`@[simp]`: {tactic}`simp` already
+proves it from {name}`toAInfinityAlgebra_grading` and {name}`InternalGrading.ofDecomposition_piece`.
+-/
 theorem mem_toAInfinityAlgebra_grading_piece (h : IsNonUnitalDGAlgebra 𝒜 d) {p : ℤ} {a : A} :
     a ∈ h.toAInfinityAlgebra.grading.piece p ↔ a ∈ 𝒜 p := by
   rw [toAInfinityAlgebra_grading, InternalGrading.ofDecomposition_piece]
 
-/-- `σ ∘ g` raises the degree of `A` by one exactly when `g` has degree zero into the suspended
-grading of `A`, for any grading `ℳ` of the source, where `σ : a ↦ (-1) ^ |a| a` is the Koszul
-twist of `A`. -/
+/-- $`\sigma \circ g` raises the degree of {lean}`A` by one exactly when {lean}`g` has degree zero
+into the suspended grading of {lean}`A`, for any grading {lean}`ℳ` of the source, where
+$`\sigma : a \mapsto (-1)^{|a|} a` is the Koszul twist of {lean}`A`. -/
 theorem isHomogeneous_koszulTwist_comp_iff (h : IsNonUnitalDGAlgebra 𝒜 d) {M : Type uM}
     [AddCommMonoid M] [Module R M] {ℳ : ℤ → Submodule R M} (g : M →ₗ[R] A) :
     LinearMap.IsHomogeneous ((InternalGrading.ofDecomposition 𝒜).koszulTwist 1 ∘ₗ g) ℳ 𝒜 1 ↔
@@ -199,38 +207,38 @@ theorem isHomogeneous_koszulTwist_comp_iff (h : IsNonUnitalDGAlgebra 𝒜 d) {M 
   simp only [LinearMap.isHomogeneous_def, InternalGrading.shift_piece, toAInfinityAlgebra_grading,
     InternalGrading.ofDecomposition_piece, LinearMap.comp_apply, add_zero, hσ]
 
-/-- The unary operation of the `A∞` algebra of a nonunital DG algebra is the differential. -/
+/-- The unary operation of the $`A_\infty` algebra of a nonunital DG algebra is the differential. -/
 @[simp]
 theorem toAInfinityAlgebra_m_one_apply (h : IsNonUnitalDGAlgebra 𝒜 d) (x : Fin 1 → A) :
     h.toAInfinityAlgebra.m 1 x = d (x 0) := by
   rw [toAInfinityAlgebra, AInfinityAlgebra.ofStasheff_m, dgOperation_one_apply]
 
-/-- The binary operation of the `A∞` algebra of a nonunital DG algebra is the product. -/
+/-- The binary operation of the $`A_\infty` algebra of a nonunital DG algebra is the product. -/
 @[simp]
 theorem toAInfinityAlgebra_m_two_apply (h : IsNonUnitalDGAlgebra 𝒜 d) (x : Fin 2 → A) :
     h.toAInfinityAlgebra.m 2 x = x 0 * x 1 := by
   rw [toAInfinityAlgebra, AInfinityAlgebra.ofStasheff_m, dgOperation_two_apply]
 
-/-- The operations of arity at least three of the `A∞` algebra of a nonunital DG algebra
+/-- The operations of arity at least three of the $`A_\infty` algebra of a nonunital DG algebra
 vanish. -/
 theorem toAInfinityAlgebra_m_of_three_le (h : IsNonUnitalDGAlgebra 𝒜 d) {n : ℕ} (hn : 3 ≤ n) :
     h.toAInfinityAlgebra.m n = 0 := by
   rw [toAInfinityAlgebra, AInfinityAlgebra.ofStasheff_m, dgOperation_of_three_le d 0 hn]
 
-/-- The simp-normal form of `toAInfinityAlgebra_m_of_three_le`. -/
+/-- The simp-normal form of {name}`toAInfinityAlgebra_m_of_three_le`. -/
 @[simp]
 theorem toAInfinityAlgebra_m_add_three (h : IsNonUnitalDGAlgebra 𝒜 d) (n : ℕ) :
     h.toAInfinityAlgebra.m (n + 3) = 0 :=
   h.toAInfinityAlgebra_m_of_three_le (by omega)
 
-/-- The differential of the `A∞` algebra of a nonunital DG algebra is the DG differential. -/
+/-- The differential of the $`A_\infty` algebra of a nonunital DG algebra is the DG differential. -/
 @[simp]
 theorem toAInfinityAlgebra_differential (h : IsNonUnitalDGAlgebra 𝒜 d) :
     h.toAInfinityAlgebra.differential = d := by
   ext x
   simp
 
-/-- The bilinear product of the `A∞` algebra of a nonunital DG algebra is the algebra
+/-- The bilinear product of the $`A_\infty` algebra of a nonunital DG algebra is the algebra
 multiplication. -/
 @[simp]
 theorem toAInfinityAlgebra_mul (h : IsNonUnitalDGAlgebra 𝒜 d) :
@@ -238,9 +246,9 @@ theorem toAInfinityAlgebra_mul (h : IsNonUnitalDGAlgebra 𝒜 d) :
   ext x y
   simp
 
-/-- The Taylor map of the `A∞` algebra of a nonunital DG algebra: the differential on single
-letters, and the product on two-letter words, with the Koszul twist `a ↦ (-1) ^ |a| a` of the left
-letter carrying the suspension sign. -/
+/-- The Taylor map of the $`A_\infty` algebra of a nonunital DG algebra: the differential on single
+letters, and the product on two-letter words, with the Koszul twist $`a \mapsto (-1)^{|a|} a` of the
+left letter carrying the suspension sign. -/
 theorem toAInfinityAlgebra_taylor (h : IsNonUnitalDGAlgebra 𝒜 d) :
     h.toAInfinityAlgebra.taylor = d ∘ₗ ReducedTensorWords.letter R A +
       LinearMap.mul' R A ∘ₗ
@@ -259,7 +267,7 @@ namespace NonUnitalDGAlgHom
 variable {hA : IsNonUnitalDGAlgebra 𝒜 dA} {hB : IsNonUnitalDGAlgebra ℬ dB}
   {hC : IsNonUnitalDGAlgebra 𝒞 dC}
 
-/-- A morphism of nonunital DG algebras is a strict morphism of their `A∞` algebras. -/
+/-- A morphism of nonunital DG algebras is a strict morphism of their $`A_\infty` algebras. -/
 noncomputable def toAInfinityStrictHom (f : NonUnitalDGAlgHom hA hB) :
     AInfinityStrictHom hA.toAInfinityAlgebra hB.toAInfinityAlgebra where
   toLinearMap := (f : A →ₗ[R] B)
@@ -268,20 +276,20 @@ noncomputable def toAInfinityStrictHom (f : NonUnitalDGAlgHom hA hB) :
     ext x
     rcases n with _ | _ | _ | n <;> simp
 
-/-- The strict `A∞` morphism of a nonunital DG algebra morphism has the same underlying
+/-- The strict $`A_\infty` morphism of a nonunital DG algebra morphism has the same underlying
 function. -/
 @[simp]
 theorem coe_toAInfinityStrictHom (f : NonUnitalDGAlgHom hA hB) :
     ⇑f.toAInfinityStrictHom = f := (rfl)
 
-/-- The identity nonunital DG algebra morphism gives the identity strict `A∞` morphism. -/
+/-- The identity nonunital DG algebra morphism gives the identity strict $`A_\infty` morphism. -/
 @[simp]
 theorem toAInfinityStrictHom_id :
     (NonUnitalDGAlgHom.id hA).toAInfinityStrictHom = AInfinityStrictHom.id _ := by
   ext a
   simp
 
-/-- Passing from nonunital DG algebra morphisms to strict `A∞` morphisms preserves
+/-- Passing from nonunital DG algebra morphisms to strict $`A_\infty` morphisms preserves
 composition. -/
 @[simp]
 theorem toAInfinityStrictHom_comp (g : NonUnitalDGAlgHom hB hC) (f : NonUnitalDGAlgHom hA hB) :
@@ -293,7 +301,7 @@ end NonUnitalDGAlgHom
 
 namespace AInfinityAlgebra
 
-/-- If the binary operation of an `A∞` algebra structure on a graded nonunital algebra is the
+/-- If the binary operation of an $`A_\infty` algebra structure on a graded nonunital algebra is the
 product, its unary operation is a nonunital DG algebra differential. -/
 theorem isNonUnitalDGAlgebra_differential (𝒜' : AInfinityAlgebra R A)
     (hG : 𝒜'.grading = InternalGrading.ofDecomposition 𝒜) (hm₂ : ∀ a b, 𝒜'.m 2 ![a, b] = a * b) :
@@ -306,9 +314,9 @@ theorem isNonUnitalDGAlgebra_differential (𝒜' : AInfinityAlgebra R A)
     have := 𝒜'.stasheff_arity_two a b p (by simpa [hG] using ha)
     simpa [hm₂, ← negOnePow_smul_eq_negOnePowCast_smul] using this
 
-/-- An `A∞` algebra structure on a graded nonunital algebra whose binary operation is the product
-and whose higher operations vanish is the `A∞` algebra of the nonunital DG algebra given by its
-unary operation. -/
+/-- An $`A_\infty` algebra structure on a graded nonunital algebra whose binary operation is the
+product and whose higher operations vanish is the $`A_\infty` algebra of the nonunital DG algebra
+given by its unary operation. -/
 theorem eq_toAInfinityAlgebra (𝒜' : AInfinityAlgebra R A)
     (hG : 𝒜'.grading = InternalGrading.ofDecomposition 𝒜) (hm₂ : ∀ a b, 𝒜'.m 2 ![a, b] = a * b)
     (hm : ∀ n, 3 ≤ n → 𝒜'.m n = 0) :
@@ -346,7 +354,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
 
 namespace IsDGAlgebra
 
-/-- The unit of a DG algebra is a strict unit of its `A∞` algebra. -/
+/-- The unit of a DG algebra is a strict unit of its $`A_\infty` algebra. -/
 theorem strictUnit_one (h : IsDGAlgebra 𝒜 d) :
     h.toIsNonUnitalDGAlgebra.toAInfinityAlgebra.StrictUnit 1 where
   degree_zero := by simpa using SetLike.one_mem_graded 𝒜
@@ -367,33 +375,33 @@ namespace DGAlgHom
 
 variable {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB} {hC : IsDGAlgebra 𝒞 dC}
 
-/-- A morphism of DG algebras is a strictly unital strict morphism of their `A∞` algebras. -/
+/-- A morphism of DG algebras is a strictly unital strict morphism of their $`A_\infty` algebras. -/
 noncomputable def toAInfinityStrictUnitalHom (f : DGAlgHom hA hB) :
     AInfinityStrictUnitalHom hA.strictUnit_one hB.strictUnit_one where
   toAInfinityStrictHom := f.toNonUnitalDGAlgHom.toAInfinityStrictHom
   map_unit' := by simp
 
-/-- The strict `A∞` morphism underlying a DG algebra morphism is that of the nonunital DG algebra
-morphism obtained by forgetting units. -/
+/-- The strict $`A_\infty` morphism underlying a DG algebra morphism is that of the nonunital DG
+algebra morphism obtained by forgetting units. -/
 @[simp]
 theorem toAInfinityStrictHom_toAInfinityStrictUnitalHom (f : DGAlgHom hA hB) :
     f.toAInfinityStrictUnitalHom.toAInfinityStrictHom =
       f.toNonUnitalDGAlgHom.toAInfinityStrictHom := (rfl)
 
-/-- The `A∞` morphism of a DG algebra morphism has the same underlying function. -/
+/-- The $`A_\infty` morphism of a DG algebra morphism has the same underlying function. -/
 @[simp]
 theorem coe_toAInfinityStrictUnitalHom (f : DGAlgHom hA hB) :
     ⇑f.toAInfinityStrictUnitalHom = f :=
   f.toNonUnitalDGAlgHom.coe_toAInfinityStrictHom.trans f.coe_toNonUnitalDGAlgHom
 
-/-- The identity DG algebra morphism gives the identity `A∞` morphism. -/
+/-- The identity DG algebra morphism gives the identity $`A_\infty` morphism. -/
 @[simp]
 theorem toAInfinityStrictUnitalHom_id :
     (DGAlgHom.id hA).toAInfinityStrictUnitalHom = AInfinityStrictUnitalHom.id _ := by
   ext a
   simp
 
-/-- Passing from DG algebra morphisms to `A∞` morphisms preserves composition. -/
+/-- Passing from DG algebra morphisms to $`A_\infty` morphisms preserves composition. -/
 @[simp]
 theorem toAInfinityStrictUnitalHom_comp (g : DGAlgHom hB hC) (f : DGAlgHom hA hB) :
     (g.comp f).toAInfinityStrictUnitalHom =
@@ -401,7 +409,7 @@ theorem toAInfinityStrictUnitalHom_comp (g : DGAlgHom hB hC) (f : DGAlgHom hA hB
   ext a
   simp
 
-/-- The `A∞` morphism underlying a DG algebra morphism is strictly unital. -/
+/-- The $`A_\infty` morphism underlying a DG algebra morphism is strictly unital. -/
 @[simp]
 theorem isStrictlyUnital_toAInfinityHom (f : DGAlgHom hA hB) :
     f.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.IsStrictlyUnital
@@ -413,8 +421,8 @@ end DGAlgHom
 
 namespace AInfinityAlgebra
 
-/-- If the binary operation of an `A∞` algebra structure on a graded algebra is the product, its
-unary operation is a DG algebra differential. -/
+/-- If the binary operation of an $`A_\infty` algebra structure on a graded algebra is the product,
+its unary operation is a DG algebra differential. -/
 theorem isDGAlgebra_differential (𝒜' : AInfinityAlgebra R A)
     (hG : 𝒜'.grading = InternalGrading.ofDecomposition 𝒜) (hm₂ : ∀ a b, 𝒜'.m 2 ![a, b] = a * b) :
     IsDGAlgebra 𝒜 𝒜'.differential :=

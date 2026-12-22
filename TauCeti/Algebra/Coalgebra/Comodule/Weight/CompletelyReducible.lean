@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Space
 import TauCeti.Algebra.Coalgebra.Subcomodule.Lattice
 
+set_option doc.verso true
+
 /-!
 # Weight spaces in completely reducible comodules
 
@@ -18,12 +20,12 @@ a nonzero weight vector. Together with Lie--Kolchin, this turns complete reducib
 representations of connected solvable groups into diagonalizability.
 
 The complement argument follows
-`TauCeti.Comodule.fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed`,
+{name}`TauCeti.Comodule.fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed`,
 with the sum of all weight spaces replacing the fixed subcomodule.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12 and §16.a.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12 and §16.a.
 -/
 
 public section

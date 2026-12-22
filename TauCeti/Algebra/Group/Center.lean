@@ -8,26 +8,32 @@ module
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Data.Set.Insert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers, multiplicative equivalences, conjugation by units, and commutative magmas
 
-Basic lemmas for `Set.centralizer`:
+Basic lemmas for {name}`Set.centralizer`:
 
-* `Set.mem_centralizer_singleton_iff`: centralizing a singleton means commuting with its element.
-* `Set.centralizer_image` (and its additive counterpart `Set.addCentralizer_image`): multiplicative
-  equivalences commute with taking centralizers.
-* `Set.conj_mem_centralizer`: if conjugation by the inverse of a unit `u` maps a set `S` of a
-  monoid into itself, then conjugation by `u` maps the centralizer of `S` into itself. Applying
-  this twice shows that a double commutant is preserved by every unit whose conjugations preserve
-  the original set in both directions, which is how spatially implemented automorphisms extend to
-  von Neumann algebras.
-* `Set.apply_mem_centralizer_range` (and its additive counterpart
-  `Set.apply_mem_addCentralizer_range`): every value of a multiplicative homomorphism from a
-  commutative magma lies in the centralizer of its range.
-* `Set.mem_centralizer_iff_fst_snd` and `Set.centralizer_eq_prod_centralizer_image` (with their
-  additive counterparts): an element of `M × N` centralizes a set `S` exactly when its components
-  centralize the projections of `S`, so `C(S) = C(S₁) × C(S₂)`.
+* {forward}`Set.mem_centralizer_singleton_iff`: centralizing a singleton means commuting with its
+  element.
+* {forward}`Set.centralizer_image` (and its additive counterpart
+  {forward}`Set.addCentralizer_image`): multiplicative equivalences commute with taking
+  centralizers.
+* {forward}`Set.conj_mem_centralizer`: if conjugation by the inverse of a unit $`u` maps a set $`S`
+  of a monoid into itself, then conjugation by $`u` maps the centralizer of $`S` into itself.
+  Applying this twice shows that a double commutant is preserved by every unit whose conjugations
+  preserve the original set in both directions, which is how spatially implemented automorphisms
+  extend to von Neumann algebras.
+* {forward}`Set.apply_mem_centralizer_range` (and its additive counterpart
+  {forward}`Set.apply_mem_addCentralizer_range`): every value of a multiplicative homomorphism from
+  a commutative magma lies in the centralizer of its range.
+* {forward}`Set.mem_centralizer_iff_fst_snd` and
+  {forward}`Set.centralizer_eq_prod_centralizer_image` (with their additive counterparts): an
+  element of $`M \times N` centralizes a set $`S` exactly when its components centralize the
+  projections of $`S`, so $`C(S) = C(S_1) \times C(S_2)`.
 -/
 
 public section
@@ -59,8 +65,8 @@ section Monoid
 
 variable {M : Type*} [Monoid M] {S : Set M}
 
-/-- Conjugation by a unit `u` maps the centralizer of `S` into itself when conjugation by `u⁻¹`
-maps `S` into itself. -/
+/-- Conjugation by a unit {lean}`u` maps the centralizer of {lean}`S` into itself when conjugation
+by $`u^{-1}` maps {lean}`S` into itself. -/
 theorem conj_mem_centralizer (u : Mˣ) (hS : ∀ s ∈ S, ↑u⁻¹ * s * ↑u ∈ S) {x : M}
     (hx : x ∈ S.centralizer) : ↑u * x * ↑u⁻¹ ∈ S.centralizer := by
   intro s hs
@@ -89,8 +95,8 @@ section Prod
 
 variable {M N : Type*} [Mul M] [Mul N]
 
-/-- **Centralizers in a product.** An element `c` of `M × N` centralizes a set `S` exactly when
-its components centralize the projections of `S`. -/
+/-- *Centralizers in a product.* An element {lean}`c` of $`M \times N` centralizes a set {lean}`S`
+exactly when its components centralize the projections of {lean}`S`. -/
 @[to_additive mem_addCentralizer_iff_fst_snd
   /-- An element `c` of `M × N` additively centralizes a set `S` exactly when its components
   additively centralize the projections of `S`. -/]
@@ -100,8 +106,8 @@ theorem mem_centralizer_iff_fst_snd {S : Set (M × N)} {c : M × N} :
     forall_apply_eq_imp_iff₂, Prod.ext_iff, Prod.fst_mul, Prod.snd_mul]
   exact ⟨fun h ↦ ⟨fun q hq ↦ (h q hq).1, fun q hq ↦ (h q hq).2⟩, fun h q hq ↦ ⟨h.1 q hq, h.2 q hq⟩⟩
 
-/-- The centralizer of a set `S` in `M × N` is the product of the centralizers of the projections
-of `S`. -/
+/-- The centralizer of a set {lean}`S` in $`M \times N` is the product of the centralizers of the
+projections of {lean}`S`. -/
 @[to_additive addCentralizer_eq_prod_addCentralizer_image
   /-- The additive centralizer of a set `S` in `M × N` is the product of the additive centralizers
   of the projections of `S`. -/]

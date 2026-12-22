@@ -6,42 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Colimit.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colimit of a module along an endomorphism
 
-For an endomorphism `T` of a module `M`, the *iterate colimit* `T.IterateColimit`, written
-`M[T⁻¹]`, is the direct limit of `M → M → M → ⋯` whose transition maps are all `T`. Writing
-`mk T n x` for the class of `x` in the `n`-th copy of `M`, the canonical map `of T = mk T 0`
-intertwines `T` with a linear automorphism `linearEquiv T` of the colimit, whose inverse sends
-`mk T n x` to `mk T (n + 1) x`. So `mk T n x` is `T⁻ⁿ x`: `T` becomes invertible on the colimit
-(`Module.End.IterateColimit.linearEquiv`), and linear maps out of it are given by compatible
-families of maps on the stages (`Module.End.IterateColimit.lift`,
-`Module.End.IterateColimit.hom_ext`). A linear map intertwining `T` with an endomorphism `S` of
-another module induces a linear map `M[T⁻¹] → N[S⁻¹]` (`Module.End.IterateColimit.map`),
-functorially and compatibly with the automorphisms induced by `T` and `S`.
+For an endomorphism $`T` of a module $`M`, the _iterate colimit_
+{forward}`Module.End.IterateColimit` of $`T`, written $`M[T^{-1}]`, is the direct limit of
+$`M \to M \to M \to \cdots` whose transition maps are all $`T`. Writing
+$`\operatorname{mk}(T, n, x)` for the class of $`x` in the $`n`-th copy of $`M`, the canonical map
+$`\operatorname{of}(T) = \operatorname{mk}(T, 0)` intertwines $`T` with a linear automorphism
+$`\operatorname{linearEquiv}(T)` of the colimit, whose inverse sends $`\operatorname{mk}(T, n, x)`
+to $`\operatorname{mk}(T, n + 1, x)`. So $`\operatorname{mk}(T, n, x)` is $`T^{-n} x`: $`T` becomes
+invertible on the colimit ({forward}`Module.End.IterateColimit.linearEquiv`), and linear maps out of
+it are given by compatible families of maps on the stages
+({forward}`Module.End.IterateColimit.lift`, {forward}`Module.End.IterateColimit.hom_ext`). A linear
+map intertwining $`T` with an endomorphism $`S` of another module induces a linear map
+$`M[T^{-1}] \to N[S^{-1}]` ({forward}`Module.End.IterateColimit.map`), functorially and compatibly
+with the automorphisms induced by $`T` and $`S`.
 
 Two elements of one stage agree in the colimit exactly when they agree after applying a power of
-`T` (`Module.End.IterateColimit.mk_eq_mk_iff`), so the kernel of the canonical map is the stable
-kernel `⨆ k, ker (T ^ k)` (`Module.End.IterateColimit.ker_of`).
+$`T` ({forward}`Module.End.IterateColimit.mk_eq_mk_iff`), so the kernel of the canonical map is the
+stable kernel $`\bigsqcup_k \ker(T^k)` ({forward}`Module.End.IterateColimit.ker_of`).
 
-This is the module counterpart of the ring version `RingHom.IterateColimit`, which it follows.
+This is the module counterpart of the ring version
+{name (scope := "TauCeti.Algebra.Colimit.Ring.Iterate")}`RingHom.IterateColimit`, which it follows.
 
 ## Main definitions
 
-* `Module.End.IterateColimit T`: the direct limit `M[T⁻¹]` of `M` along `T`.
-* `Module.End.IterateColimit.mk T n`, `Module.End.IterateColimit.of T`: the maps from the stages.
-* `Module.End.IterateColimit.lift`: the universal property of the colimit.
-* `Module.End.IterateColimit.linearEquiv T`: the automorphism of the colimit induced by `T`.
-* `Module.End.IterateColimit.map`: the map of iterate colimits induced by an intertwining linear
-  map.
+* {forward}`Module.End.IterateColimit` of $`T`: the direct limit $`M[T^{-1}]` of $`M` along $`T`.
+* {forward}`Module.End.IterateColimit.mk` of $`T` and $`n`, {forward}`Module.End.IterateColimit.of`
+  of $`T`: the maps from the stages.
+* {forward}`Module.End.IterateColimit.lift`: the universal property of the colimit.
+* {forward}`Module.End.IterateColimit.linearEquiv` of $`T`: the automorphism of the colimit induced
+  by $`T`.
+* {forward}`Module.End.IterateColimit.map`: the map of iterate colimits induced by an intertwining
+  linear map.
 
 ## Main results
 
-* `Module.End.IterateColimit.mk_eq_mk_iff`: `mk T n x = mk T n y` iff `Tᵏ x = Tᵏ y` for some `k`.
-* `Module.End.IterateColimit.ker_of`: the kernel of the canonical map is the stable kernel.
-* `Module.End.IterateColimit.map_id`, `Module.End.IterateColimit.map_comp`,
-  `Module.End.IterateColimit.map_linearEquiv`: functoriality of the induced maps, and their
+* {forward}`Module.End.IterateColimit.mk_eq_mk_iff`:
+  $`\operatorname{mk}(T, n, x) = \operatorname{mk}(T, n, y)` iff $`T^k x = T^k y` for some $`k`.
+* {forward}`Module.End.IterateColimit.ker_of`: the kernel of the canonical map is the stable kernel.
+* {forward}`Module.End.IterateColimit.map_id`, {forward}`Module.End.IterateColimit.map_comp`,
+  {forward}`Module.End.IterateColimit.map_linearEquiv`: functoriality of the induced maps, and their
   compatibility with the induced automorphisms.
 -/
 
@@ -55,7 +65,7 @@ variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] (T : Module.E
 
 namespace IterateColimit
 
-/-- The transition maps `T ^ (n - m)` of the directed system defining the iterate colimit. -/
+/-- The transition maps $`T^{n - m}` of the directed system defining the iterate colimit. -/
 def transition (m n : ℕ) (_ : m ≤ n) : Module.End R M :=
   T ^ (n - m)
 
@@ -72,24 +82,25 @@ instance directedSystem : DirectedSystem (fun _ : ℕ ↦ M) (transition T · ·
 
 end IterateColimit
 
-/-- The *iterate colimit* `M[T⁻¹]` of an endomorphism `T` of `M`: the direct limit of
-`M → M → M → ⋯` along `T`, in which `T` becomes invertible
-(`Module.End.IterateColimit.linearEquiv`). -/
+/-- The _iterate colimit_ $`M[T^{-1}]` of an endomorphism {lean}`T` of {lean}`M`: the direct limit
+of $`M \to M \to M \to \cdots` along {lean}`T`, in which {lean}`T` becomes invertible
+({forward}`Module.End.IterateColimit.linearEquiv`). -/
 abbrev IterateColimit : Type _ :=
   Module.DirectLimit (fun _ : ℕ ↦ M) (IterateColimit.transition T)
 
 namespace IterateColimit
 
-/-- The map from the `n`-th copy of `M` to the iterate colimit; `mk T n x` is `T⁻ⁿ x` for the
-automorphism `Module.End.IterateColimit.linearEquiv T` induced by `T`. -/
+/-- The map from the {lean}`n`-th copy of {lean}`M` to the iterate colimit;
+$`\operatorname{mk}(T, n, x)` is $`T^{-n} x` for the automorphism
+{lean}`Module.End.IterateColimit.linearEquiv T` induced by {lean}`T`. -/
 noncomputable def mk (n : ℕ) : M →ₗ[R] T.IterateColimit :=
   Module.DirectLimit.of R ℕ (fun _ : ℕ ↦ M) (transition T) n
 
-/-- `mk T n` is the canonical map of the `n`-th stage into the direct limit. -/
+/-- {lean}`mk T n` is the canonical map of the {lean}`n`-th stage into the direct limit. -/
 theorem mk_def (n : ℕ) : mk T n = Module.DirectLimit.of R ℕ (fun _ : ℕ ↦ M) (transition T) n :=
   (rfl)
 
-/-- The canonical map from `M` to its iterate colimit along `T`. -/
+/-- The canonical map from {lean}`M` to its iterate colimit along {lean}`T`. -/
 noncomputable def of : M →ₗ[R] T.IterateColimit :=
   mk T 0
 
@@ -99,7 +110,8 @@ theorem mk_zero : mk T 0 = of T :=
 
 variable {T}
 
-/-- The class of `Tᵏ x` in the `(n + k)`-th copy of `M` is the class of `x` in the `n`-th. -/
+/-- The class of $`T^k x` in the $`(n + k)`-th copy of {lean}`M` is the class of {lean}`x` in the
+{lean}`n`-th. -/
 @[simp]
 theorem mk_add_pow_apply (n k : ℕ) (x : M) : mk T (n + k) ((T ^ k) x) = mk T n x := by
   have h := Module.DirectLimit.of_f (R := R) (G := fun _ : ℕ ↦ M) (f := transition T)
@@ -113,13 +125,14 @@ theorem mk_succ_apply (n : ℕ) (x : M) : mk T (n + 1) (T x) = mk T n x := by
 theorem of_eq_mk (n : ℕ) (x : M) : of T x = mk T n ((T ^ n) x) := by
   rw [← mk_zero, ← mk_add_pow_apply 0 n x, zero_add]
 
-/-- Every element of the iterate colimit is `mk T n x` for some stage `n` and `x : M`. -/
+/-- Every element of the iterate colimit is $`\operatorname{mk}(T, n, x)` for some stage $`n` and
+$`x : M`. -/
 theorem exists_eq_mk (z : T.IterateColimit) : ∃ (n : ℕ) (x : M), z = mk T n x := by
   obtain ⟨n, x, rfl⟩ := Module.DirectLimit.exists_of z
   exact ⟨n, x, by rw [mk_def]⟩
 
-/-- **Equality in the iterate colimit.** Two elements of the same stage agree in the colimit
-exactly when they agree after applying some power of `T`. -/
+/-- *Equality in the iterate colimit.* Two elements of the same stage agree in the colimit
+exactly when they agree after applying some power of {lean}`T`. -/
 theorem mk_eq_mk_iff {n : ℕ} {x y : M} :
     mk T n x = mk T n y ↔ ∃ k : ℕ, (T ^ k) x = (T ^ k) y := by
   refine ⟨fun h ↦ ?_, fun ⟨k, hk⟩ ↦ ?_⟩
@@ -129,7 +142,7 @@ theorem mk_eq_mk_iff {n : ℕ} {x y : M} :
     exact ⟨j - n, hxy⟩
   · rw [← mk_add_pow_apply n k x, ← mk_add_pow_apply n k y, hk]
 
-/-- An element of a stage vanishes in the iterate colimit exactly when some power of `T` kills
+/-- An element of a stage vanishes in the iterate colimit exactly when some power of {lean}`T` kills
 it. -/
 theorem mk_eq_zero_iff {n : ℕ} {x : M} : mk T n x = 0 ↔ ∃ k : ℕ, (T ^ k) x = 0 := by
   rw [← map_zero (mk T n), mk_eq_mk_iff]
@@ -141,7 +154,7 @@ theorem of_eq_of_iff {x y : M} : of T x = of T y ↔ ∃ k : ℕ, (T ^ k) x = (T
 theorem of_eq_zero_iff {x : M} : of T x = 0 ↔ ∃ k : ℕ, (T ^ k) x = 0 :=
   mk_eq_zero_iff
 
-/-- The kernel of the canonical map to the iterate colimit is the stable kernel of `T`. -/
+/-- The kernel of the canonical map to the iterate colimit is the stable kernel of {lean}`T`. -/
 theorem ker_of : ker (of T) = ⨆ k, ker (T ^ k) := by
   ext x
   rw [mem_ker, of_eq_zero_iff,
@@ -155,9 +168,9 @@ section Lift
 variable {P : Type*} [AddCommMonoid P] [Module R P]
 
 variable (T) in
-/-- **The universal property of the iterate colimit.** A sequence of linear maps
-`g n : M →ₗ[R] P` with `g (n + 1) ∘ T = g n` induces a linear map from the iterate colimit,
-sending `mk T n x` to `g n x`. -/
+/-- *The universal property of the iterate colimit.* A sequence of linear maps
+{lean}`fun n => (g n : M →ₗ[R] P)` with $`g (n + 1) \circ T = g n` induces a linear map from the
+iterate colimit, sending $`\operatorname{mk}(T, n, x)` to $`g(n)(x)`. -/
 noncomputable def lift (g : ℕ → M →ₗ[R] P) (hg : ∀ n x, g (n + 1) (T x) = g n x) :
     T.IterateColimit →ₗ[R] P :=
   Module.DirectLimit.lift R ℕ (fun _ : ℕ ↦ M) (transition T) g fun m n hmn x ↦ by
@@ -186,11 +199,12 @@ theorem hom_ext {g₁ g₂ : T.IterateColimit →ₗ[R] P} (h : ∀ n, g₁ ∘�
 
 end Lift
 
-/-! ### The automorphism induced by `T` -/
+/-! ### The automorphism induced by $`T` -/
 
 variable (T) in
-/-- The linear automorphism of the iterate colimit induced by `T`: it sends `mk T n x` to
-`mk T n (T x)`, and its inverse sends `mk T n x` to `mk T (n + 1) x`. -/
+/-- The linear automorphism of the iterate colimit induced by {lean}`T`: it sends
+$`\operatorname{mk}(T, n, x)` to $`\operatorname{mk}(T, n, T(x))`, and its inverse sends
+$`\operatorname{mk}(T, n, x)` to $`\operatorname{mk}(T, n + 1, x)`. -/
 noncomputable def linearEquiv : T.IterateColimit ≃ₗ[R] T.IterateColimit :=
   LinearEquiv.ofLinearMap
     (lift T (fun n ↦ mk T n ∘ₗ T) fun n x ↦ by rw [comp_apply, comp_apply, mk_succ_apply])
@@ -207,7 +221,7 @@ theorem linearEquiv_symm_mk (n : ℕ) (x : M) :
     (linearEquiv T).symm (mk T n x) = mk T (n + 1) x := by
   rw [linearEquiv, LinearEquiv.symm_ofLinearMap, LinearEquiv.coe_ofLinearMap, lift_mk]
 
-/-- The canonical map from `M` to its iterate colimit intertwines `T` with the induced
+/-- The canonical map from {lean}`M` to its iterate colimit intertwines {lean}`T` with the induced
 automorphism. -/
 @[simp]
 theorem linearEquiv_of (x : M) : linearEquiv T (of T x) = of T (T x) :=
@@ -225,8 +239,8 @@ variable {N P : Type*} [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module 
   {S : Module.End R N} {U : Module.End R P}
 
 variable (T S) in
-/-- The map of iterate colimits induced by a linear map `f : M →ₗ[R] N` intertwining `T` with `S`;
-it sends `mk T n x` to `mk S n (f x)`. -/
+/-- The map of iterate colimits induced by a linear map {lean}`f : M →ₗ[R] N` intertwining {lean}`T`
+with {lean}`S`; it sends $`\operatorname{mk}(T, n, x)` to $`\operatorname{mk}(S, n, f(x))`. -/
 noncomputable def map (f : M →ₗ[R] N) (hf : S ∘ₗ f = f ∘ₗ T) :
     T.IterateColimit →ₗ[R] S.IterateColimit :=
   lift T (fun n ↦ mk S n ∘ₗ f) fun n x ↦ by
@@ -254,7 +268,8 @@ theorem map_comp (f : M →ₗ[R] N) (hf : S ∘ₗ f = f ∘ₗ T) (g : N →�
   ext n x
   simp
 
-/-- The induced map of iterate colimits commutes with the automorphisms induced by `T` and `S`. -/
+/-- The induced map of iterate colimits commutes with the automorphisms induced by {lean}`T` and
+{lean}`S`. -/
 theorem map_linearEquiv (f : M →ₗ[R] N) (hf : S ∘ₗ f = f ∘ₗ T) (z : T.IterateColimit) :
     map T S f hf (linearEquiv T z) = linearEquiv S (map T S f hf z) := by
   obtain ⟨n, x, rfl⟩ := exists_eq_mk z

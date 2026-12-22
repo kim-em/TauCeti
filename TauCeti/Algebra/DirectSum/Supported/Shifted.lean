@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.DirectSum.Supported
 
+set_option doc.verso true
+
 /-!
 # Graded modules supported on a translated monoid
 
@@ -16,17 +18,20 @@ The grading, its decomposition and support inclusions do not require a degree fu
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean` in
+Adapted from [Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0). Original notice:
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original notice:
 Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   arXiv:1503.06183v5, §2.1 and Definition 2.10.
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   arXiv:1411.1394v2, §3.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -42,7 +47,7 @@ section Monoid
 variable {Γ : Type*} [AddZeroClass Γ]
   (ℳ : Γ → Submodule R M) (P : AddSubmonoid Γ) (p : Γ)
 
-/-- The submodule supported in the translate `p + P`. -/
+/-- The submodule supported in the translate $`p + P`. -/
 def shiftedSubmodule : Submodule R M := ⨆ n : P, ℳ (p + n)
 
 /-- The shifted submodule is the sum of its allowed homogeneous pieces. -/
@@ -58,7 +63,7 @@ theorem shiftedSubmodule_eq_iSup_image :
 theorem le_shiftedSubmodule {n : Γ} (hn : n ∈ P) : ℳ (p + n) ≤ shiftedSubmodule ℳ P p :=
   le_iSup (fun n : P => ℳ (p + n)) ⟨n, hn⟩
 
-/-- The base homogeneous piece at degree `p` lies in the shifted module. -/
+/-- The base homogeneous piece at degree {lean}`p` lies in the shifted module. -/
 theorem le_shiftedSubmodule_zero : ℳ p ≤ shiftedSubmodule ℳ P p := by
   simpa only [add_zero] using le_shiftedSubmodule ℳ P p P.zero_mem
 
@@ -70,7 +75,7 @@ def shiftedInclusion (n : P) : ℳ (p + n) →ₗ[R] shiftedSubmodule ℳ P p :=
 theorem coe_shiftedInclusion (n : P) (x : ℳ (p + n)) :
     (shiftedInclusion ℳ P p n x : M) = x := (rfl)
 
-/-- Relative degree `n` is ambient degree `p + n` in the shifted submodule. -/
+/-- Relative degree {lean}`n` is ambient degree $`p + n` in the shifted submodule. -/
 def shiftedGrading (n : Γ) : Submodule R (shiftedSubmodule ℳ P p) :=
   (ℳ (p + n)).comap (shiftedSubmodule ℳ P p).subtype
 
@@ -79,7 +84,7 @@ theorem shiftedGrading_def (n : Γ) :
     shiftedGrading ℳ P p n =
       (ℳ (p + n)).comap (shiftedSubmodule ℳ P p).subtype := (rfl)
 
-/-- Relative homogeneity is ambient homogeneity after adding `p`. -/
+/-- Relative homogeneity is ambient homogeneity after adding {lean}`p`. -/
 @[simp]
 theorem mem_shiftedGrading {n : Γ} {x : shiftedSubmodule ℳ P p} :
     x ∈ shiftedGrading ℳ P p n ↔ (x : M) ∈ ℳ (p + n) := (Iff.rfl)
@@ -117,7 +122,7 @@ variable {Γ : Type*} [AddGroup Γ]
   (ℳ : Γ → Submodule R M) (P : AddSubmonoid Γ) (p : Γ)
   [DecidableEq Γ] [_root_.DirectSum.Decomposition ℳ]
 
-/-- The ambient direct-sum decomposition induces the relative grading on `p + P`. -/
+/-- The ambient direct-sum decomposition induces the relative grading on $`p + P`. -/
 instance instDecompositionShiftedGrading :
     _root_.DirectSum.Decomposition (shiftedGrading ℳ P p) := by
   let 𝓝 := fun q => (ℳ q).comap (shiftedSubmodule ℳ P p).subtype
@@ -162,7 +167,7 @@ def shiftedSupportInclusion (q : Γ) (hpq : p - q ∈ P) :
 theorem coe_shiftedSupportInclusion (q : Γ) (hpq : p - q ∈ P) (x : shiftedSubmodule ℳ P p) :
     (shiftedSupportInclusion ℳ P p q hpq x : M) = x := (rfl)
 
-/-- The ambient components outside `p + P` vanish exactly on the shifted module. -/
+/-- The ambient components outside $`p + P` vanish exactly on the shifted module. -/
 theorem mem_shiftedSubmodule_iff [DecidableEq Γ] [_root_.DirectSum.Decomposition ℳ] {x : M} :
     x ∈ shiftedSubmodule ℳ P p ↔
       ∀ q, q - p ∉ P → (_root_.DirectSum.decompose ℳ x q : M) = 0 := by

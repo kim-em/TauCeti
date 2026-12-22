@@ -14,46 +14,57 @@ public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Algebra.Ring.Action.Submonoid
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A distributive action on the additive type tag
 
-`Mathlib/Algebra/Group/Action/TypeTags.lean` transports an action along the type tags on the
-*acting* monoid: `Additive.addAction` turns a `MulAction α β` into an `AddAction (Additive α) β`.
-This file is the missing counterpart on the side that is acted **on**: a monoid `M` acting on a
-monoid `A` by monoid endomorphisms acts distributively on `Additive A`, because `g • 1 = 1` and
-`g • (a * b) = g • a * g • b` are literally `g • 0 = 0` and `g • (x + y) = g • x + g • y` read in
-additive notation.
+{module}`Mathlib.Algebra.Group.Action.TypeTags` transports an action along the type tags on the
+_acting_ monoid: {name}`Additive.addAction` turns a a multiplicative action ({name}`MulAction`) of
+$`\alpha` on $`\beta` into an additive action ({name}`AddAction`) of {name}`Additive` $`\alpha` on
+$`\beta`. This file is the missing counterpart on the side that is acted *on*: a monoid $`M` acting
+on a monoid $`A` by monoid endomorphisms acts distributively on {forward_lean}`Additive A`, because
+$`g \cdot 1 = 1` and $`g \cdot (a \cdot b) = g \cdot a \cdot g \cdot b` are literally
+$`g \cdot 0 = 0` and $`g \cdot (x + y) = g \cdot x + g \cdot y` read in additive notation.
 
 Mathlib records the same transport only as a representation,
-`Representation.ofMulDistribMulAction : Representation ℤ M (Additive G)` for a commutative `G`,
-which is not usable where a bare `DistribMulAction M (Additive A)` instance is what typeclass
-search must find. Multiplicative coefficient modules — the units of a field, the roots of unity —
-reach the additive world of cohomology through exactly this instance, and their equivariant
-homomorphisms through `MulDistribMulActionHom.toAdditive`, which reads a monoid homomorphism
-`A →ₑ*[φ] B` equivariant along `φ : M →* N` as an additive homomorphism
-`Additive A →ₑ+[φ] Additive B` equivariant along the same `φ` (in particular `A →*[M] B` as
-`Additive A →+[M] Additive B`).
+{name (scope := "Mathlib.RepresentationTheory.Basic")}`Representation.ofMulDistribMulAction`, a
+{name (scope := "Mathlib.RepresentationTheory.Basic")}`Representation` of $`M` over
+$`\mathbb{Z}` on {name}`Additive` $`G` for a commutative $`G`, which is not usable where a bare
+{name}`DistribMulAction` of $`M` on {name}`Additive` $`A` instance is what typeclass search must
+find. Multiplicative coefficient modules — the units of a field, the roots of unity — reach the
+additive world of cohomology through exactly this instance, and their equivariant homomorphisms
+through {forward}`MulDistribMulActionHom.toAdditive`, which reads a monoid
+homomorphism from $`A` to $`B` (a {name}`MulDistribMulActionHom` along $`\varphi`) equivariant along
+$`\varphi`, a monoid homomorphism ({name}`MonoidHom`) from $`M` to $`N`, as an additive homomorphism
+from {name}`Additive` $`A` to {name}`Additive` $`B` (a {name}`DistribMulActionHom` along $`\varphi`)
+equivariant along the same $`\varphi` (in particular from $`A` to $`B` (a
+{name}`MulDistribMulActionHom` over $`M`) as from {name}`Additive` $`A` to {name}`Additive` $`B` (a
+{name}`DistribMulActionHom` over $`M`)).
 
-The inverse transport `Multiplicative.mulDistribMulAction` reads a distributive action on an
-additive monoid `A` as an action by monoid endomorphisms on `Multiplicative A`. It is what lets an
-additive coefficient module enter a construction stated for multiplicative ones, such as the
-twisted product of a factor set.
+The inverse transport {forward}`Multiplicative.mulDistribMulAction` reads a distributive action on
+an additive monoid $`A` as an action by monoid endomorphisms on {forward_lean}`Multiplicative A`. It
+is what lets an additive coefficient module enter a construction stated for multiplicative ones,
+such as the twisted product of a factor set.
 
-This file also transfers cancellativity (`Additive.isLeftCancelVAdd`, `Additive.isCancelVAdd`,
-`Multiplicative.isLeftCancelSMul`, `Multiplicative.isCancelSMul`) and point stabilizers
-(`TauCeti.stabilizer_multiplicative`, `TauCeti.stabilizer_additive`) on the *acting* side,
-complementing `Additive.vadd` and `Multiplicative.smul`.
+This file also transfers cancellativity ({forward}`Additive.isLeftCancelVAdd`,
+{forward}`Additive.isCancelVAdd`, {forward}`Multiplicative.isLeftCancelSMul`,
+{forward}`Multiplicative.isCancelSMul`) and point stabilizers
+({forward}`TauCeti.stabilizer_multiplicative`, {forward}`TauCeti.stabilizer_additive`) on the
+_acting_ side, complementing {name}`Additive.vadd` and {name}`Multiplicative.smul`.
 
 The two transported actions have the same fixed points as the original ones:
-`FixedPoints.addSubgroup_additive` and `FixedPoints.subgroup_multiplicative` identify the fixed
-subgroup on a type tag with the image of the original fixed subgroup under Mathlib's subgroup
-correspondences `Subgroup.toAddSubgroup` and `AddSubgroup.toSubgroup`. Likewise
-`AddMonoidHom.toMultiplicative_map_smul` says that an additive homomorphism compatible with a map
-of acting monoids stays compatible on the multiplicative type tags.
+{forward}`FixedPoints.addSubgroup_additive` and {forward}`FixedPoints.subgroup_multiplicative`
+identify the fixed subgroup on a type tag with the image of the original fixed subgroup under
+Mathlib's subgroup correspondences {name}`Subgroup.toAddSubgroup` and
+{name}`AddSubgroup.toSubgroup`. Likewise {forward}`AddMonoidHom.toMultiplicative_map_smul` says that
+an additive homomorphism compatible with a map of acting monoids stays compatible on the
+multiplicative type tags.
 
-A submodule `W ≤ V` acts on `V` by translations; on the multiplicative type tag this reads
-`g • x = toAdd g + x` (`Submodule.multiplicative_smul_eq_add`).
+A submodule $`W \le V` acts on $`V` by translations; on the multiplicative type tag this reads
+$`g \cdot x = \operatorname{toAdd}(g) + x` ({forward}`Submodule.multiplicative_smul_eq_add`).
 -/
 
 public section
@@ -79,7 +90,7 @@ end Cancel
 variable {M A : Type*} [Monoid M] [Monoid A] [MulDistribMulAction M A]
 
 /-- A monoid acting on a monoid by monoid endomorphisms acts distributively on the additive type
-tag: `smul_one` becomes `smul_zero` and `smul_mul'` becomes `smul_add`. -/
+tag: {name}`smul_one` becomes {name}`smul_zero` and {name}`smul_mul'` becomes {name}`smul_add`. -/
 instance distribMulAction : DistribMulAction M (Additive A) where
   smul g x := ofMul (g • x.toMul)
   one_smul x := congrArg ofMul (one_smul M x.toMul)
@@ -124,7 +135,8 @@ end Cancel
 variable {M A : Type*} [Monoid M] [AddMonoid A] [DistribMulAction M A]
 
 /-- A monoid acting distributively on an additive monoid acts by monoid endomorphisms on the
-multiplicative type tag: `smul_zero` becomes `smul_one` and `smul_add` becomes `smul_mul`. -/
+multiplicative type tag: {name}`smul_zero` becomes {name}`smul_one` and {name}`smul_add` becomes
+{name (full := MulDistribMulAction.smul_mul)}`smul_mul`. -/
 instance mulDistribMulAction : MulDistribMulAction M (Multiplicative A) where
   smul g x := ofAdd (g • x.toAdd)
   one_smul x := congrArg ofAdd (one_smul M x.toAdd)
@@ -144,8 +156,8 @@ end Multiplicative
 
 namespace Submodule
 
-/-- **Translations along a submodule.** An element `g` of `Multiplicative W` acts on `V` by the
-translation `x ↦ toAdd g + x`. -/
+/-- *Translations along a submodule.* An element {lean}`g` of {lean}`Multiplicative W` acts on
+{lean}`V` by the translation {lean}`fun x => (g.toAdd : V) + x`. -/
 @[simp]
 theorem multiplicative_smul_eq_add {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
     (W : Submodule R V) (g : Multiplicative W) (x : V) :
@@ -156,8 +168,10 @@ end Submodule
 
 namespace AddMonoidHom
 
-/-- An additive homomorphism `φ` compatible with a map of acting monoids `ψ`, in the sense that
-`φ (ψ g • m) = g • φ m`, stays compatible with `ψ` on the multiplicative type tags. -/
+/-- An additive homomorphism {lean}`φ` compatible with a map of acting monoids {lean}`ψ`, in the
+sense that {lean}`∀ m, φ (ψ g • m) = g • φ m`, stays compatible with {lean}`ψ` on the multiplicative
+type tags.
+-/
 theorem toMultiplicative_map_smul {M N A B : Type*} [Monoid M] [Monoid N] [AddMonoid A]
     [AddMonoid B] [DistribMulAction M A] [DistribMulAction N B] (φ : A →+ B) (ψ : N → M)
     (h : ∀ (g : N) (a : A), φ (ψ g • a) = g • φ a) (g : N) (x : Multiplicative A) :
@@ -169,15 +183,15 @@ end AddMonoidHom
 
 namespace FixedPoints
 
-/-- The fixed points of the distributive action on `Additive A` are the fixed points of the action
-on `A`, read additively. -/
+/-- The fixed points of the distributive action on {lean}`Additive A` are the fixed points of the
+action on {lean}`A`, read additively. -/
 theorem addSubgroup_additive (M A : Type*) [Monoid M] [Group A] [MulDistribMulAction M A] :
     FixedPoints.addSubgroup M (Additive A) = (FixedPoints.subgroup M A).toAddSubgroup := by
   ext x
   simp [← Additive.toMul_smul, Additive.toMul.injective.eq_iff]
 
-/-- The fixed points of the action on `Multiplicative A` are the fixed points of the distributive
-action on `A`, read multiplicatively. -/
+/-- The fixed points of the action on {lean}`Multiplicative A` are the fixed points of the
+distributive action on {lean}`A`, read multiplicatively. -/
 theorem subgroup_multiplicative (M A : Type*) [Monoid M] [AddGroup A] [DistribMulAction M A] :
     FixedPoints.subgroup M (Multiplicative A) = (FixedPoints.addSubgroup M A).toSubgroup := by
   ext x
@@ -190,8 +204,9 @@ namespace MulDistribMulActionHom
 variable {M N A B : Type*} [Monoid M] [Monoid N] {φ : M →* N} [Monoid A] [Monoid B]
   [MulDistribMulAction M A] [MulDistribMulAction N B]
 
-/-- A monoid homomorphism equivariant along `φ`, read on the additive type tags as an additive
-homomorphism equivariant along `φ` for the distributive actions `Additive.distribMulAction`. -/
+/-- A monoid homomorphism equivariant along {lean}`φ`, read on the additive type tags as an additive
+homomorphism equivariant along {lean}`φ` for the distributive actions
+{name}`Additive.distribMulAction`. -/
 def toAdditive (f : A →ₑ*[φ] B) : Additive A →ₑ+[φ] Additive B where
   toFun x := Additive.ofMul (f x.toMul)
   map_smul' g x := congrArg Additive.ofMul (map_smulₛₗ f g x.toMul)
@@ -215,16 +230,16 @@ end MulDistribMulActionHom
 
 namespace TauCeti
 
-/-- The stabilizer of `x` under `Multiplicative G` is the multiplicative subgroup corresponding to
-the additive stabilizer of `x` under `G`. -/
+/-- The stabilizer of {lean}`x` under {lean}`Multiplicative G` is the multiplicative subgroup
+corresponding to the additive stabilizer of {lean}`x` under {lean}`G`. -/
 @[simp]
 theorem stabilizer_multiplicative {G X : Type*} [AddGroup G] [AddAction G X] (x : X) :
     MulAction.stabilizer (Multiplicative G) x = (AddAction.stabilizer G x).toSubgroup := by
   ext g
   simp [MulAction.mem_stabilizer_iff, AddAction.mem_stabilizer_iff]
 
-/-- The stabilizer of `x` under `Additive G` is the additive subgroup corresponding to the
-multiplicative stabilizer of `x` under `G`. -/
+/-- The stabilizer of {lean}`x` under {lean}`Additive G` is the additive subgroup corresponding to
+the multiplicative stabilizer of {lean}`x` under {lean}`G`. -/
 @[simp]
 theorem stabilizer_additive {G X : Type*} [Group G] [MulAction G X] (x : X) :
     AddAction.stabilizer (Additive G) x = (MulAction.stabilizer G x).toAddSubgroup := by

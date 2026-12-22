@@ -6,48 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Hom.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative maps applied entrywise
 
-A multiplicative map applied entrywise to a scalar multiple `c • v` of a family gives
-`f c • (f ∘ v)`. This is the scalar companion of Mathlib's `map_comp_mul` and `map_comp_pow`.
+A multiplicative map applied entrywise to a scalar multiple $`c \cdot v` of a family gives
+$`f c \cdot (f \circ v)`. This is the scalar companion of Mathlib's {name}`map_comp_mul` and
+{name}`map_comp_pow`.
 
 Composing a monoid homomorphism with an injective one does not change whether it is trivial.
-This is the triviality companion of Mathlib's `MonoidHom.cancel_left`.
+This is the triviality companion of Mathlib's {name}`MonoidHom.cancel_left`.
 
 A bare map from a monoid to an additive monoid that turns products into sums turns powers into
-multiples. This is the unbundled form of `map_pow` for such maps, for use when the map is not
-packaged as a homomorphism into `Multiplicative`. A multiplicative map that need not preserve `1`
-still preserves positive powers.
+multiples. This is the unbundled form of {name}`map_pow` for such maps, for use when the map is not
+packaged as a homomorphism into the multiplicative type synonym of the target (from
+{module -checked}`Mathlib.Algebra.Group.TypeTags.Basic`). A multiplicative map that need not
+preserve $`1` still preserves positive powers.
 
-For a group endomorphism `φ`, solutions to `φ y = a * y` differ by right multiplication by a
-unique `φ`-fixed element.
+For a group endomorphism $`\varphi`, solutions to $`\varphi(y) = a \cdot y` differ by right
+multiplication by a unique $`\varphi`-fixed element.
 
 ## Main results
 
-* `TauCeti.map_comp_smul`: `f ∘ (c • v) = f c • (f ∘ v)`.
-* `MonoidHom.comp_eq_one_iff`: for injective `g`, `g.comp f = 1 ↔ f = 1`.
-* `TauCeti.map_pow_eq_nsmul_of_map_mul_eq_add`: if `u (g * h) = u g + u h` then
-  `u (g ^ n) = n • u g`.
-* `TauCeti.map_pow_succ`: for `f` in a `MulHomClass`, `f (a ^ (n + 1)) = f a ^ (n + 1)`.
-* `MonoidHom.map_inv_mul_eq_self_of_map_eq_mul` and
-  `MonoidHom.map_eq_mul_iff_existsUnique_fixed`: transition-element invariance and unique-factor
-  characterization for solutions of `φ y = a * y`.
+* {forward}`TauCeti.map_comp_smul`: $`f \circ (c \cdot v) = f c \cdot (f \circ v)`.
+* {forward}`MonoidHom.comp_eq_one_iff`: for injective $`g`,
+  {lean}`∀ {M N P : Type} [MulOneClass M] [MulOneClass N] [MulOneClass P] (g : N →* P) (f : M →* N), g.comp f = 1 ↔ f = 1`.
+* {forward}`TauCeti.map_pow_eq_nsmul_of_map_mul_eq_add`: if $`u(g \cdot h) = u(g) + u(h)` then
+  $`u (g^n) = n \cdot u g`.
+* {forward}`TauCeti.map_pow_succ`: for $`f` in a {name}`MulHomClass`,
+  $`f (a^{n + 1}) = f a^{n + 1}`.
+* {forward}`MonoidHom.map_inv_mul_eq_self_of_map_eq_mul` and
+  {forward}`MonoidHom.map_eq_mul_iff_existsUnique_fixed`: transition-element invariance and
+  unique-factor characterization for solutions of $`\varphi(y) = a \cdot y`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A multiplicative map applied entrywise to `c • v` gives `f c • (f ∘ v)`. -/
+/-- A multiplicative map applied entrywise to $`c \cdot v` gives {lean}`f c • (f ∘ v)`. -/
 @[simp]
 theorem map_comp_smul {F M N ι : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
     (f : F) (c : M) (v : ι → M) : f ∘ (c • v) = f c • (f ∘ v) :=
   funext fun _ ↦ map_mul f _ _
 
 /-- A map from a monoid to an additive left-cancellative monoid that sends products to sums sends
-powers to multiples: `u (g ^ n) = n • u g`. -/
+powers to multiples: {lean}`u (g ^ n) = n • u g`. -/
 theorem map_pow_eq_nsmul_of_map_mul_eq_add {M A : Type*} [Monoid M] [AddLeftCancelMonoid A]
     {u : M → A} (hu : ∀ g h, u (g * h) = u g + u h) (g : M) (n : ℕ) : u (g ^ n) = n • u g := by
   induction n with
@@ -56,8 +63,8 @@ theorem map_pow_eq_nsmul_of_map_mul_eq_add {M A : Type*} [Monoid M] [AddLeftCanc
     exact add_left_cancel (a := u 1) (by rw [add_zero, ← hu, mul_one])
   | succ n ih => rw [pow_succ, hu, ih, succ_nsmul]
 
-/-- A multiplicative map between monoids, not necessarily preserving `1`, preserves positive
-powers. This is the form of `map_pow` for `MulHomClass`. -/
+/-- A multiplicative map between monoids, not necessarily preserving $`1`, preserves positive
+powers. This is the form of {name}`map_pow` for {name}`MulHomClass`. -/
 theorem map_pow_succ {F M N : Type*} [FunLike F M N] [Monoid M] [Monoid N] [MulHomClass F M N]
     (f : F) (a : M) (n : ℕ) : f (a ^ (n + 1)) = f a ^ (n + 1) := by
   induction n with
@@ -73,8 +80,8 @@ theorem MonoidHom.comp_eq_one_iff {M N P : Type*} [MulOne M] [MulOneClass N] [Mu
     {g : N →* P} (hg : Function.Injective g) {f : M →* N} : g.comp f = 1 ↔ f = 1 := by
   simpa only [MonoidHom.comp_one] using MonoidHom.cancel_left (f₁ := f) (f₂ := 1) hg
 
-/-- If an endomorphism `φ` of a group satisfies `φ y = a * y` and `φ y' = a * y'`, then `φ` fixes
-the transition element `y⁻¹ * y'`. -/
+/-- If an endomorphism {lean}`φ` of a group satisfies {lean}`φ y = a * y` and {lean}`φ y' = a * y'`,
+then {lean}`φ` fixes the transition element $`y^{-1} \cdot y'`. -/
 @[to_additive
   /-- If an endomorphism `φ` of an additive group satisfies `φ y = a + y` and `φ y' = a + y'`,
   then `φ` fixes the difference `-y + y'`. -/]
@@ -83,8 +90,9 @@ theorem MonoidHom.map_inv_mul_eq_self_of_map_eq_mul {G : Type*} [Group G] (φ : 
     φ (y⁻¹ * y') = y⁻¹ * y' := by
   rw [map_mul, map_inv, hy, hy', mul_inv_rev, mul_assoc, inv_mul_cancel_left]
 
-/-- Given `φ y = a * y` for a group endomorphism `φ`, another element `y'` satisfies
-`φ y' = a * y'` if and only if `y' = y * p` for a unique `φ`-fixed element `p`. -/
+/-- Given {lean}`φ y = a * y` for a group endomorphism {lean}`φ`, another element {lean}`y'`
+satisfies {lean}`φ y' = a * y'` if and only if $`y' = y \cdot p` for a unique {lean}`φ`-fixed
+element $`p`. -/
 @[to_additive
   /-- Given `φ y = a + y` for an additive group endomorphism `φ`, another element `y'`
   satisfies `φ y' = a + y'` if and only if `y' = y + p` for a unique `φ`-fixed element `p`. -/]

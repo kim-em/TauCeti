@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Homology.ConcreteCategory
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso true
+
 /-!
 # The Gerstenhaber bracket on positive-arity Hochschild cohomology
 
@@ -26,8 +28,8 @@ in this file is that of the positive-arity subcomplex, not unrestricted Hochschi
 
 ## References
 
-* M. Gerstenhaber, *The cohomology structure of an associative ring*.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* M. Gerstenhaber, _The cohomology structure of an associative ring_.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -45,7 +47,7 @@ universe uR uA
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   (𝒜 : AInfinityAlgebra R A)
 
-/-- The adjacent differentials computing positive-arity Hochschild cohomology in degree `p`.
+/-- The adjacent differentials computing positive-arity Hochschild cohomology in degree {lean}`p`.
 The abbreviation keeps the three homogeneous cochain modules as its carriers. -/
 private abbrev shortComplex (p : ℤ) : ShortComplex (ModuleCat R) :=
   ShortComplex.moduleCatMk (d 𝒜 (p - 1) p (by omega)) (d 𝒜 p (p + 1) rfl)

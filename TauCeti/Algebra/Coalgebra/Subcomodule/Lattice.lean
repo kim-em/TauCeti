@@ -8,33 +8,45 @@ module
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joins of subcomodules
 
-This file adds suprema to the lightweight `Subcomodule` structure. The supremum of a family
-of subcomodules has underlying submodule the supremum of the underlying submodules; the
-coaction is stable because each summand lies in the inverse image under `ρ` of the tensor
-product of the larger submodule with the coalgebra. The universal property of the submodule
-supremum then gives the same containment for the join.
+This file adds suprema to the lightweight {forward_lean (ns := TauCeti.Subcomodule)}`Subcomodule`
+structure. The supremum of a family of subcomodules has underlying submodule the supremum of the
+underlying submodules; the coaction is stable because each summand lies in the inverse image under
+$`\rho` of the tensor product of the larger submodule with the coalgebra. The universal property of
+the submodule supremum then gives the same containment for the join.
 
 ## Main declarations
 
-* `Subcomodule.instCompleteSemilatticeSup`: arbitrary suprema of subcomodules.
-* `Subcomodule.iSup_toSubmodule`, `Subcomodule.mem_iSup`, `Subcomodule.mem_sSup`:
-  characteristic API for arbitrary joins.
-* `Subcomodule.coe_iSup_of_directed`, `Subcomodule.mem_iSup_of_directed`:
-  a nonempty directed join has carrier equal to the union of the carriers.
-* `Subcomodule.sup_toSubmodule`, `Subcomodule.mem_sup`: characteristic API for binary joins.
-* `Subcomodule.iSup_finite`, `Subcomodule.sup_finite`, `Subcomodule.finset_sup_finite`:
-  finite generation is preserved by finite joins.
-* `Subcomodule.map_sup`, `Subcomodule.map_iSup`: images preserve joins.
+* {forward (full := TauCeti.Subcomodule.instCompleteSemilatticeSup)}`Subcomodule.instCompleteSemilatticeSup`:
+  arbitrary suprema of subcomodules.
+* {forward (full := TauCeti.Subcomodule.iSup_toSubmodule)}`Subcomodule.iSup_toSubmodule`,
+  {forward (full := TauCeti.Subcomodule.mem_iSup)}`Subcomodule.mem_iSup`,
+  {forward (full := TauCeti.Subcomodule.mem_sSup)}`Subcomodule.mem_sSup`: characteristic API for
+  arbitrary joins.
+* {forward (full := TauCeti.Subcomodule.coe_iSup_of_directed)}`Subcomodule.coe_iSup_of_directed`,
+  {forward (full := TauCeti.Subcomodule.mem_iSup_of_directed)}`Subcomodule.mem_iSup_of_directed`: a
+  nonempty directed join has carrier equal to the union of the carriers.
+* {forward (full := TauCeti.Subcomodule.sup_toSubmodule)}`Subcomodule.sup_toSubmodule`,
+  {forward (full := TauCeti.Subcomodule.mem_sup)}`Subcomodule.mem_sup`: characteristic API for
+  binary joins.
+* {forward (full := TauCeti.Subcomodule.iSup_finite)}`Subcomodule.iSup_finite`,
+  {forward (full := TauCeti.Subcomodule.sup_finite)}`Subcomodule.sup_finite`,
+  {forward (full := TauCeti.Subcomodule.finset_sup_finite)}`Subcomodule.finset_sup_finite`: finite
+  generation is preserved by finite joins.
+* {forward (full := TauCeti.Subcomodule.map_sup)}`Subcomodule.map_sup`,
+  {forward (full := TauCeti.Subcomodule.map_iSup)}`Subcomodule.map_iSup`: images preserve joins.
 
 ## References
 
-The lattice construction is adapted from `TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice`,
-and the image-join lemmas follow the corresponding map API in
-`TauCeti.Algebra.Coalgebra.Subcoalgebra.Map`.
+The lattice construction is adapted from
+{module -checked}`TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice`, and the image-join lemmas follow
+the corresponding map API in {module -checked}`TauCeti.Algebra.Coalgebra.Subcoalgebra.Map`.
 -/
 
 public section
@@ -197,14 +209,14 @@ theorem mem_sSup_of_directedOn {S : Set (Subcomodule R C M)} (hS : S.Nonempty)
   simp only [sSup_eq_iSup', mem_iSup_of_directed (fun N : S ↦ N.val) hdir.directed_val,
     SetCoe.exists, exists_prop]
 
-/-- The join of finitely generated subcomodules is finitely generated as an `R`-module. -/
+/-- The join of finitely generated subcomodules is finitely generated as an {lean}`R`-module. -/
 theorem sup_finite (N P : Subcomodule R C M)
     [Module.Finite R N.toSubmodule] [Module.Finite R P.toSubmodule] :
     Module.Finite R (N ⊔ P).toSubmodule := by
   rw [sup_toSubmodule, Module.Finite.iff_fg]
   exact (Module.Finite.iff_fg.mp inferInstance).sup (Module.Finite.iff_fg.mp inferInstance)
 
-/-- The join of finitely generated subcomodules is finitely generated as an `R`-module. -/
+/-- The join of finitely generated subcomodules is finitely generated as an {lean}`R`-module. -/
 instance instFiniteSup (N P : Subcomodule R C M)
     [Module.Finite R N.toSubmodule] [Module.Finite R P.toSubmodule] :
     Module.Finite R (N ⊔ P).toSubmodule :=
@@ -231,7 +243,7 @@ theorem mem_finset_sup {s : Finset ι} {N : ι → Subcomodule R C M} {m : M} :
     (Submodule.mem_iSup_finset_iff_exists_sum (fun i => (N i).toSubmodule) m)
 
 /-- A finite supremum of finitely generated subcomodules is finitely generated as an
-`R`-module. -/
+{lean}`R`-module. -/
 theorem iSup_finite {ι : Sort*} [Finite ι] (N : ι → Subcomodule R C M)
     (hN : ∀ i, Module.Finite R (N i).toSubmodule) :
     Module.Finite R (⨆ i, N i).toSubmodule := by
@@ -240,7 +252,7 @@ theorem iSup_finite {ι : Sort*} [Finite ι] (N : ι → Subcomodule R C M)
     fun i => Module.Finite.iff_fg.mp (hN i)
 
 /-- A finite join of finitely generated subcomodules is finitely generated as an
-`R`-module. -/
+{lean}`R`-module. -/
 theorem finset_sup_finite (s : Finset ι) (N : ι → Subcomodule R C M)
     (hN : ∀ i ∈ s, Module.Finite R (N i).toSubmodule) :
     Module.Finite R (s.sup N).toSubmodule := by

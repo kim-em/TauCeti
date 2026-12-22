@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Data.SetLike.Fintype
 public import Mathlib.Order.OrderIsoNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite decreasing filtrations of groups
@@ -18,12 +21,12 @@ This elementary observation is useful for ramification filtrations.
 
 ## Main results
 
-* `TauCeti.Subgroup.exists_forall_eq_iInf_of_antitone`: a decreasing filtration with finite first
-  term eventually equals its intersection.
-* `TauCeti.Subgroup.exists_forall_eq_bot_of_antitone_iInf_eq_bot`: a decreasing filtration with
-  finite first term and trivial intersection is eventually trivial.
+* {forward}`TauCeti.Subgroup.exists_forall_eq_iInf_of_antitone`: a decreasing filtration with finite
+  first term eventually equals its intersection.
+* {forward}`TauCeti.Subgroup.exists_forall_eq_bot_of_antitone_iInf_eq_bot`: a decreasing filtration
+  with finite first term and trivial intersection is eventually trivial.
 
-Both results also hold for additive subgroups, under the names in `TauCeti.AddSubgroup`.
+Both results also hold for additive subgroups, under the names in {forward}`TauCeti.AddSubgroup`.
 -/
 
 public section

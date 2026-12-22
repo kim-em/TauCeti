@@ -8,29 +8,41 @@ module
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joins of subcoalgebras
 
-This file adds suprema to the lightweight `Subcoalgebra` structure. The supremum of a family
-of subcoalgebras has underlying submodule the supremum of the underlying submodules; the
-comultiplication is stable because each summand lies in the inverse image under `Δ` of the
-larger submodule's tensor square. The universal property of the submodule supremum then gives
-the same containment for the join. These constructions use only `CoalgebraStruct`, without
-the coalgebra axioms.
+This file adds suprema to the lightweight {forward_lean (ns := TauCeti.Subcoalgebra)}`Subcoalgebra`
+structure. The supremum of a family of subcoalgebras has underlying submodule the supremum of the
+underlying submodules; the comultiplication is stable because each summand lies in the inverse image
+under $`\Delta` of the larger submodule's tensor square. The universal property of the submodule
+supremum then gives the same containment for the join. These constructions use only
+{name}`CoalgebraStruct`, without the coalgebra axioms.
 
 ## Main declarations
 
-* `Subcoalgebra.instCompleteSemilatticeSup`: arbitrary suprema of subcoalgebras.
-* `Subcoalgebra.iSup_toSubmodule`, `Subcoalgebra.mem_iSup`, `Subcoalgebra.mem_sSup`:
-  characteristic API for arbitrary joins.
-* `Subcoalgebra.mem_iSup_of_directed`, `Subcoalgebra.coe_iSup_of_directed`:
+* {forward (full := TauCeti.Subcoalgebra.instCompleteSemilatticeSup)}`Subcoalgebra.instCompleteSemilatticeSup`:
+  arbitrary suprema of subcoalgebras.
+* {forward (full := TauCeti.Subcoalgebra.iSup_toSubmodule)}`Subcoalgebra.iSup_toSubmodule`,
+  {forward (full := TauCeti.Subcoalgebra.mem_iSup)}`Subcoalgebra.mem_iSup`,
+  {forward (full := TauCeti.Subcoalgebra.mem_sSup)}`Subcoalgebra.mem_sSup`: characteristic API for
+  arbitrary joins.
+* {forward (full := TauCeti.Subcoalgebra.mem_iSup_of_directed)}`Subcoalgebra.mem_iSup_of_directed`,
+  {forward (full := TauCeti.Subcoalgebra.coe_iSup_of_directed)}`Subcoalgebra.coe_iSup_of_directed`:
   a nonempty directed supremum is the union of its members.
-* `Subcoalgebra.mem_sSup_of_directedOn`, `Subcoalgebra.coe_sSup_of_directedOn`:
+* {forward (full := TauCeti.Subcoalgebra.mem_sSup_of_directedOn)}`Subcoalgebra.mem_sSup_of_directedOn`,
+  {forward (full := TauCeti.Subcoalgebra.coe_sSup_of_directedOn)}`Subcoalgebra.coe_sSup_of_directedOn`:
   the corresponding set-indexed directed-union results.
-* `Subcoalgebra.sup_toSubmodule`, `Subcoalgebra.mem_sup`: characteristic API for binary joins.
-* `Subcoalgebra.iSup_finite`, `Subcoalgebra.sup_finite`, `Subcoalgebra.finset_sup_finite`:
-  finite generation is preserved by finite joins.
+* {forward (full := TauCeti.Subcoalgebra.sup_toSubmodule)}`Subcoalgebra.sup_toSubmodule`,
+  {forward (full := TauCeti.Subcoalgebra.mem_sup)}`Subcoalgebra.mem_sup`: characteristic API for
+  binary joins.
+* {forward (full := TauCeti.Subcoalgebra.iSup_finite)}`Subcoalgebra.iSup_finite`,
+  {forward (full := TauCeti.Subcoalgebra.sup_finite)}`Subcoalgebra.sup_finite`,
+  {forward (full := TauCeti.Subcoalgebra.finset_sup_finite)}`Subcoalgebra.finset_sup_finite`: finite
+  generation is preserved by finite joins.
 -/
 
 public section
@@ -174,14 +186,14 @@ instance instCompleteSemilatticeSup : CompleteSemilatticeSup (Subcoalgebra R C) 
     · rw [← toSubmodule_le_toSubmodule, sSup_toSubmodule]
       exact iSup_le fun E ↦ toSubmodule_le_toSubmodule.2 (hD E.property)
 
-/-- The join of finitely generated subcoalgebras is finitely generated as an `R`-module. -/
+/-- The join of finitely generated subcoalgebras is finitely generated as an {lean}`R`-module. -/
 theorem sup_finite (D E : Subcoalgebra R C)
     [Module.Finite R D.toSubmodule] [Module.Finite R E.toSubmodule] :
     Module.Finite R (D ⊔ E).toSubmodule := by
   rw [sup_toSubmodule, Module.Finite.iff_fg]
   exact (Module.Finite.iff_fg.mp inferInstance).sup (Module.Finite.iff_fg.mp inferInstance)
 
-/-- The join of finitely generated subcoalgebras is finitely generated as an `R`-module. -/
+/-- The join of finitely generated subcoalgebras is finitely generated as an {lean}`R`-module. -/
 instance instFiniteSup (D E : Subcoalgebra R C)
     [Module.Finite R D.toSubmodule] [Module.Finite R E.toSubmodule] :
     Module.Finite R (D ⊔ E).toSubmodule :=
@@ -208,7 +220,7 @@ theorem mem_finset_sup {s : Finset ι} {D : ι → Subcoalgebra R C} {c : C} :
     (Submodule.mem_iSup_finset_iff_exists_sum (fun i => (D i).toSubmodule) c)
 
 /-- A finite supremum of finitely generated subcoalgebras is finitely generated as an
-`R`-module. -/
+{lean}`R`-module. -/
 theorem iSup_finite [Finite ι] (D : ι → Subcoalgebra R C)
     (hD : ∀ i, Module.Finite R (D i).toSubmodule) :
     Module.Finite R (⨆ i, D i).toSubmodule := by
@@ -217,7 +229,7 @@ theorem iSup_finite [Finite ι] (D : ι → Subcoalgebra R C)
     fun i ↦ Module.Finite.iff_fg.mp (hD i)
 
 /-- A finite join of finitely generated subcoalgebras is finitely generated as an
-`R`-module. -/
+{lean}`R`-module. -/
 theorem finset_sup_finite (s : Finset ι) (D : ι → Subcoalgebra R C)
     (hD : ∀ i ∈ s, Module.Finite R (D i).toSubmodule) :
     Module.Finite R (s.sup D).toSubmodule := by

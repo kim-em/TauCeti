@@ -9,17 +9,21 @@ public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 import Mathlib.Algebra.Ring.Int.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squares, powers and finite products
 
-For integer powers of a common element `r` of a group, one of `r ^ m`, `r ^ n` and `r ^ m * r ^ n`
-is a square (`TauCeti.isSquare_zpow_or_isSquare_zpow_or_isSquare_zpow_mul_zpow`), since one of
-`m`, `n` and `m + n` is even.
+For integer powers of a common element $`r` of a group, one of $`r^m`, $`r^n` and $`r^m \cdot r^n`
+is a square ({forward}`TauCeti.isSquare_zpow_or_isSquare_zpow_or_isSquare_zpow_mul_zpow`), since one
+of $`m`, $`n` and $`m + n` is even.
 
 A unit square factor does not change whether an element is a square
-(`IsUnit.isSquare_sq_mul_iff`, `IsUnit.isSquare_mul_sq_iff`), and neither does a multiplicative
-equivalence (`MulEquiv.isSquare_apply_iff`, with additive version `AddEquiv.even_apply_iff`).
+({forward}`IsUnit.isSquare_sq_mul_iff`, {forward}`IsUnit.isSquare_mul_sq_iff`), and neither does a
+multiplicative equivalence ({forward}`MulEquiv.isSquare_apply_iff`, with additive version
+{forward}`AddEquiv.even_apply_iff`).
 
 If all but the last entries of two finite families agree modulo squares, agreement of their
 products modulo squares determines the last entry. This is useful when prescribing the last
@@ -30,8 +34,8 @@ public section
 
 namespace TauCeti
 
-/-- For integer powers of a common element `r` of a group, one of `r ^ m`, `r ^ n` and
-`r ^ m * r ^ n` is a square: one of `m`, `n` and `m + n` is even. -/
+/-- For integer powers of a common element {lean}`r` of a group, one of $`r^m`, $`r^n` and
+$`r^m \cdot r^n` is a square: one of {lean}`m`, {lean}`n` and $`m + n` is even. -/
 theorem isSquare_zpow_or_isSquare_zpow_or_isSquare_zpow_mul_zpow {G : Type*} [Group G] (r : G)
     (m n : ℤ) : IsSquare (r ^ m) ∨ IsSquare (r ^ n) ∨ IsSquare (r ^ m * r ^ n) := by
   obtain hm | hm := Int.even_or_odd m
@@ -40,8 +44,8 @@ theorem isSquare_zpow_or_isSquare_zpow_or_isSquare_zpow_mul_zpow {G : Type*} [Gr
   · exact .inr (.inl (hn.isSquare_zpow r))
   · exact .inr (.inr (by rw [← zpow_add]; exact (hm.add_odd hn).isSquare_zpow r))
 
-/-- Agreement modulo squares of two products over `s`, and of all their factors except the one
-at `j ∈ s`, forces agreement of the factors at `j`. -/
+/-- Agreement modulo squares of two products over {lean}`s`, and of all their factors except the one
+at $`j \in s`, forces agreement of the factors at {lean}`j`. -/
 theorem isSquare_div_of_isSquare_prod_div_prod
     {G ι : Type*} [CommGroup G] {s : Finset ι} {a b : ι → G} {j : ι} (hj : j ∈ s)
     (h : ∀ i ∈ s, i ≠ j → IsSquare (a i / b i))

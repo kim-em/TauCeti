@@ -6,50 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.CrossedProduct.Cohomologous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology classes of crossed-product cocycles
 
-A `TwoCocycle K L` is the multiplicative form of an inhomogeneous `2`-cocycle of
-`Aut_K(L)` with values in `Lˣ`. This file connects that explicit object to Mathlib's second group
-cohomology. The map `TwoCocycle.cohomologyClass` reads a crossed-product cocycle as a class in
-`H²(Aut_K(L), Lˣ)`, and `TwoCocycle.cohomologyClass_eq_iff` proves that equality of classes is
-exactly the explicit coboundary relation already used by crossed products.
+A {forward}`TauCeti.TwoCocycle` over $`K` and $`L` is the multiplicative form of an inhomogeneous
+$`2`-cocycle of $`\operatorname{Aut}_K(L)` with values in $`L^x`. This file connects that explicit
+object to Mathlib's second group cohomology. The map
+{forward (full := TauCeti.TwoCocycle.cohomologyClass)}`TwoCocycle.cohomologyClass` reads a
+crossed-product cocycle as a class in $`H^2(\operatorname{Aut}_K(L), L^x)`, and
+{forward (full := TauCeti.TwoCocycle.cohomologyClass_eq_iff)}`TwoCocycle.cohomologyClass_eq_iff`
+proves that equality of classes is exactly the explicit coboundary relation already used by crossed
+products.
 
-Consequently `TwoCocycle.cohomologyClassEquiv` identifies `H²(Aut_K(L), Lˣ)` with explicit
-`2`-cocycles modulo `TwoCocycle.Cohomologous`. This is the finite-cohomology input needed to apply
-the Hilbert 90 injectivity theorem to the classification of crossed-product Brauer classes.
+Consequently
+{forward (full := TauCeti.TwoCocycle.cohomologyClassEquiv)}`TwoCocycle.cohomologyClassEquiv`
+identifies $`H^2(\operatorname{Aut}_K(L), L^x)` with explicit $`2`-cocycles modulo
+{name (full := TauCeti.TwoCocycle.Cohomologous)}`TwoCocycle.Cohomologous`. This is the
+finite-cohomology input needed to apply the Hilbert 90 injectivity theorem to the classification of
+crossed-product Brauer classes.
 
 ## Universes
 
-Mathlib's multiplicative interface to `groupCohomology.cocycles₂` (`cocyclesOfIsMulCocycle₂`,
-`coboundariesOfIsMulCoboundary₂`, `isMulCoboundary₂_of_mem_coboundaries₂`) is stated for an acting
-group and coefficient group in `Type`. This comes from Mathlib's low-degree group cohomology, which
-requires the acting group to share the universe of the coefficient ring, here `ℤ : Type`. The
-underlying `TwoCocycle` and `CrossedProduct` definitions remain universe-polymorphic; only their
-comparison with `groupCohomology` has this restriction.
+Mathlib's multiplicative interface to {name}`groupCohomology.cocycles₂`
+({name (full := groupCohomology.cocyclesOfIsMulCocycle₂)}`cocyclesOfIsMulCocycle₂`,
+{name (full := groupCohomology.coboundariesOfIsMulCoboundary₂)}`coboundariesOfIsMulCoboundary₂`,
+{name (full := groupCohomology.isMulCoboundary₂_of_mem_coboundaries₂)}`isMulCoboundary₂_of_mem_coboundaries₂`)
+is stated for an acting group and coefficient group in {lean}`Type`. This comes from Mathlib's
+low-degree group cohomology, which requires the acting group to share the universe of the
+coefficient ring, here {lean}`ℤ : Type`. The underlying
+{forward_lean (ns := TauCeti.TwoCocycle)}`TwoCocycle` and
+{name (full := TauCeti.CrossedProduct)}`CrossedProduct` definitions remain universe-polymorphic;
+only their comparison with {name}`groupCohomology` has this restriction.
 
 ## Main results
 
-* `TauCeti.TwoCocycle.toCocycles₂`: the additive `2`-cocycle underlying an explicit
+* {forward}`TauCeti.TwoCocycle.toCocycles₂`: the additive $`2`-cocycle underlying an explicit
   crossed-product cocycle.
-* `TauCeti.TwoCocycle.cohomologyClass`: its class in `H²(Aut_K(L), Lˣ)`.
-* `TauCeti.TwoCocycle.cohomologyClass_eq_iff`: two explicit cocycles determine the same class
-  exactly when they are cohomologous.
-* `TauCeti.TwoCocycle.cohomologyClassEquiv`: second cohomology classifies explicit cocycles modulo
-  the cohomologous relation.
+* {forward}`TauCeti.TwoCocycle.cohomologyClass`: its class in $`H^2(\operatorname{Aut}_K(L), L^x)`.
+* {forward}`TauCeti.TwoCocycle.cohomologyClass_eq_iff`: two explicit cocycles determine the same
+  class exactly when they are cohomologous.
+* {forward}`TauCeti.TwoCocycle.cohomologyClassEquiv`: second cohomology classifies explicit cocycles
+  modulo the cohomologous relation.
 
 ## References
 
 The construction adapts the factor-set classification of
-`TauCeti/GroupTheory/GroupExtension/Cohomology.lean` (`TauCeti.FactorSet.toCocycles₂`,
-`TauCeti.FactorSet.cohomologyClass_eq_iff`, `TauCeti.FactorSet.cohomologyClassEquiv`) from
-normalized factor sets of an arbitrary group to the unnormalized cocycles of `Aut_K(L)` used by
-crossed products; since those cocycles are not normalized, no normalization step is needed for
-surjectivity.
+{module -checked}`TauCeti.GroupTheory.GroupExtension.Cohomology`
+({name (scope := "TauCeti.GroupTheory.GroupExtension.Cohomology")}`TauCeti.FactorSet.toCocycles₂`,
+{name (scope := "TauCeti.GroupTheory.GroupExtension.Cohomology")}`TauCeti.FactorSet.cohomologyClass_eq_iff`,
+{name (scope := "TauCeti.GroupTheory.GroupExtension.Cohomology")}`TauCeti.FactorSet.cohomologyClassEquiv`)
+from normalized factor sets of an arbitrary group to the unnormalized cocycles of
+$`\operatorname{Aut}_K(L)` used by crossed products; since those cocycles are not normalized, no
+normalization step is needed for surjectivity.
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
 -/
 
 public section
@@ -66,21 +81,23 @@ section Class
 
 variable (z w : TwoCocycle K L)
 
-/-- A crossed-product `2`-cocycle, read as a `2`-cocycle valued in `Additive Lˣ`. -/
+/-- A crossed-product $`2`-cocycle, read as a $`2`-cocycle valued in {lean}`Additive Lˣ`. -/
 def toCocycles₂ : cocycles₂ (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) :=
   cocyclesOfIsMulCocycle₂ z.isMulCocycle₂
 
-/-- The additive cocycle underlying `z` evaluates to `Additive.ofMul (z(σ, τ))`. -/
+/-- The additive cocycle underlying {lean}`z` sends $`(\sigma, \tau)` to
+{name}`Additive.ofMul` applied to $`z(\sigma, \tau)`. -/
 @[simp]
 theorem coe_toCocycles₂ :
     ⇑z.toCocycles₂ = fun p : (L ≃ₐ[K] L) × (L ≃ₐ[K] L) => Additive.ofMul (z.toFun p.1 p.2) :=
   (rfl)
 
-/-- The class in `H²(Aut_K(L), Lˣ)` represented by a crossed-product `2`-cocycle. -/
+/-- The class in $`H^2(\operatorname{Aut}_K(L), L^x)` represented by a crossed-product $`2`-cocycle.
+-/
 noncomputable def cohomologyClass : H2 (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) :=
   H2π _ z.toCocycles₂
 
-/-- The cohomology class of `z` is the image of its underlying additive cocycle. -/
+/-- The cohomology class of {lean}`z` is the image of its underlying additive cocycle. -/
 theorem cohomologyClass_def :
     z.cohomologyClass = H2π (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) z.toCocycles₂ :=
   (rfl)
@@ -94,8 +111,8 @@ theorem coe_toCocycles₂_sub :
   simp only [coe_toCocycles₂, ofMul_div]
   rfl
 
-/-- Two crossed-product cocycles represent the same class in `H²(Aut_K(L), Lˣ)` exactly when
-they are cohomologous. -/
+/-- Two crossed-product cocycles represent the same class in $`H^2(\operatorname{Aut}_K(L), L^x)`
+exactly when they are cohomologous. -/
 theorem cohomologyClass_eq_iff : z.cohomologyClass = w.cohomologyClass ↔ z.Cohomologous w := by
   rw [cohomologous_def]
   rw [eq_comm, cohomologyClass_def, cohomologyClass_def, H2π_eq_iff, coe_toCocycles₂_sub]
@@ -123,8 +140,8 @@ end Class
 
 section Classification
 
-/-- Every class in `H²(Aut_K(L), Lˣ)` is represented by an explicit crossed-product
-`2`-cocycle. -/
+/-- Every class in $`H^2(\operatorname{Aut}_K(L), L^x)` is represented by an explicit
+crossed-product $`2`-cocycle. -/
 theorem exists_cohomologyClass_eq
     (x : H2 (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ)) :
     ∃ z : TwoCocycle K L, z.cohomologyClass = x := by
@@ -139,24 +156,24 @@ theorem exists_cohomologyClass_eq
       exact cocycles₂_ext fun _ _ => rfl
 
 variable (K L) in
-/-- The setoid of cohomologous crossed-product `2`-cocycles, presented as the kernel of their
+/-- The setoid of cohomologous crossed-product $`2`-cocycles, presented as the kernel of their
 cohomology class. -/
 noncomputable def cohomologousSetoid : Setoid (TwoCocycle K L) :=
   Setoid.ker cohomologyClass
 
-/-- The relation of `TwoCocycle.cohomologousSetoid` is `TwoCocycle.Cohomologous`. -/
+/-- The relation of {name}`TwoCocycle.cohomologousSetoid` is {name}`TwoCocycle.Cohomologous`. -/
 @[simp]
 theorem cohomologousSetoid_apply {z w : TwoCocycle K L} :
     cohomologousSetoid K L z w ↔ z.Cohomologous w :=
   Setoid.ker_def.trans (cohomologyClass_eq_iff z w)
 
 variable (K L) in
-/-- Second group cohomology classifies crossed-product `2`-cocycles modulo coboundaries. -/
+/-- Second group cohomology classifies crossed-product $`2`-cocycles modulo coboundaries. -/
 noncomputable def cohomologyClassEquiv :
     Quotient (cohomologousSetoid K L) ≃ H2 (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) :=
   Setoid.quotientKerEquivOfSurjective _ exists_cohomologyClass_eq
 
-/-- `TwoCocycle.cohomologyClassEquiv` sends the class of a cocycle to its cohomology class. -/
+/-- {name}`TwoCocycle.cohomologyClassEquiv` sends the class of a cocycle to its cohomology class. -/
 @[simp]
 theorem cohomologyClassEquiv_apply_mk (z : TwoCocycle K L) :
     cohomologyClassEquiv K L (Quotient.mk _ z) = z.cohomologyClass :=

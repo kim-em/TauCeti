@@ -7,43 +7,48 @@ module
 
 public import Mathlib.Algebra.Group.ForwardDiff
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The backward difference operator
 
-The backward difference with step `h` of a function `f` from an additive group to an additive
-commutative group is `∇_h f (x) = f x - f (x - h)`. With `h = 1` it is the operator `∇` of the
-theory of classical orthogonal polynomials of a discrete variable (Koekoek, Lesky and
-Swarttouw, *Hypergeometric orthogonal polynomials and their q-analogues*, (1.16.2); DLMF §18.1(i)).
-Mathlib's `fwdDiff h f (x) = f (x + h) - f x` is the forward difference `Δ_h`.
+The backward difference with step $`h` of a function $`f` from an additive group to an additive
+commutative group is $`\nabla_h f(x) = f(x) - f(x - h)`. With $`h = 1` it is the operator $`\nabla`
+of the theory of classical orthogonal polynomials of a discrete variable (Koekoek, Lesky and
+Swarttouw, _Hypergeometric orthogonal polynomials and their q-analogues_, (1.16.2); DLMF §18.1(i)).
+Mathlib's $`\operatorname{fwdDiff}(h, f, x) = f(x + h) - f(x)` is the forward difference
+$`\Delta_h`.
 
-Over an additive commutative group, the backward difference is the forward difference
-evaluated one step back, and also the negative of the forward difference with step `-h`. Through
-these two identities, Mathlib's Newton formulae and its polynomial results for `fwdDiff` give
-their backward counterparts. Newton's formulae hold over any additive group: along the line
-`x + ℤ h`, the backward difference with step `h` is the backward difference with step `1` of a
-function on `ℤ`, where the commutative case applies.
+Over an additive commutative group, the backward difference is the forward difference evaluated one
+step back, and also the negative of the forward difference with step $`-h`. Through these two
+identities, Mathlib's Newton formulae and its polynomial results for {name}`fwdDiff` give their
+backward counterparts. Newton's formulae hold over any additive group: along the line
+$`x + \mathbb{Z} h`, the backward difference with step $`h` is the backward difference with step
+$`1` of a function on $`\mathbb{Z}`, where the commutative case applies.
 
 ## Main declarations
 
-* `TauCeti.bwdDiff`: the backward difference `∇_h f (x) = f x - f (x - h)`.
-* `TauCeti.bwdDiff_iter_apply_add_zsmul`: the iterated backward difference along `x + ℤ h` as
-  an iterated backward difference on `ℤ`.
-* `TauCeti.bwdDiff_eq_fwdDiff_sub`: `∇_h f (x) = Δ_h f (x - h)`.
-* `TauCeti.bwdDiff_eq_neg_fwdDiff_neg`: `∇_h = -Δ_{-h}`.
-* `TauCeti.bwdDiff_iter_eq_fwdDiff_iter_sub`: `∇_hⁿ f (x) = Δ_hⁿ f (x - n h)`.
-* `TauCeti.bwdDiff_iter_eq_neg_one_pow_smul_fwdDiff_iter`: `∇_hⁿ = (-1)ⁿ Δ_{-h}ⁿ`.
-* `TauCeti.bwdDiff_iter_eq_sum`: Newton's formula
-  `∇_hⁿ f (x) = ∑_{k ≤ n} (-1)ᵏ C(n, k) f (x - k h)`.
-* `TauCeti.shift_sub_eq_sum_bwdDiff_iter`: its inverse
-  `f (x - n h) = ∑_{k ≤ n} (-1)ᵏ C(n, k) ∇_hᵏ f (x)`.
-* `Polynomial.bwdDiff_iter_degree_eq_factorial`: the `d`-th backward difference of a polynomial
-  of degree `d` is the constant `d!` times its leading coefficient.
-* `Polynomial.bwdDiff_iter_eq_zero_of_degree_lt`,
-  `Polynomial.bwdDiff_iter_degree_add_one_eq_zero`: a backward difference of order greater than
-  the degree of a polynomial vanishes.
-* `TauCeti.sum_range_smul_bwdDiff`: summation by parts for the backward difference on
-  `{0, …, n - 1}`.
+* {forward}`TauCeti.bwdDiff`: the backward difference $`\nabla_h f(x) = f(x) - f(x - h)`.
+* {forward}`TauCeti.bwdDiff_iter_apply_add_zsmul`: the iterated backward difference along
+  $`x + \mathbb{Z} h` as an iterated backward difference on $`\mathbb{Z}`.
+* {forward}`TauCeti.bwdDiff_eq_fwdDiff_sub`: $`\nabla_h f(x) = \Delta_h f(x - h)`.
+* {forward}`TauCeti.bwdDiff_eq_neg_fwdDiff_neg`: $`\nabla_h = -\Delta_{-h}`.
+* {forward}`TauCeti.bwdDiff_iter_eq_fwdDiff_iter_sub`: $`\nabla_h^n f(x) = \Delta_h^n f(x - n h)`.
+* {forward}`TauCeti.bwdDiff_iter_eq_neg_one_pow_smul_fwdDiff_iter`:
+  $`\nabla_h^n = (-1)^n \Delta_{-h}^n`.
+* {forward}`TauCeti.bwdDiff_iter_eq_sum`: Newton's formula
+  $`\nabla_h^n f(x) = \sum_{k \le n} (-1)^k C(n, k) f(x - k h)`.
+* {forward}`TauCeti.shift_sub_eq_sum_bwdDiff_iter`: its inverse
+  $`f(x - n h) = \sum_{k \le n} (-1)^k C(n, k) \nabla_h^k f(x)`.
+* {forward}`Polynomial.bwdDiff_iter_degree_eq_factorial`: the $`d`-th backward difference of a
+  polynomial of degree $`d` is the constant $`d!` times its leading coefficient.
+* {forward}`Polynomial.bwdDiff_iter_eq_zero_of_degree_lt`,
+  {forward}`Polynomial.bwdDiff_iter_degree_add_one_eq_zero`: a backward difference of order greater
+  than the degree of a polynomial vanishes.
+* {forward}`TauCeti.sum_range_smul_bwdDiff`: summation by parts for the backward difference on
+  $`\{0, \ldots, n - 1\}`.
 -/
 
 public section
@@ -57,8 +62,9 @@ section AddGroup
 
 variable {M G : Type*} [AddGroup M] [AddCommGroup G]
 
-/-- The backward difference `∇_h f (x) = f x - f (x - h)` with step `h`. With `h = 1` it is the
-operator `∇` of DLMF §18.1(i). The forward difference is Mathlib's `fwdDiff h f`. -/
+/-- The backward difference $`\nabla_h f(x) = f(x) - f(x - h)` with step {lean}`h`. With $`h = 1` it
+is the operator $`\nabla` of DLMF §18.1(i). The forward difference is Mathlib's
+$`\operatorname{fwdDiff}(h, f)`. -/
 def bwdDiff (h : M) (f : M → G) : M → G :=
   fun x ↦ f x - f (x - h)
 
@@ -113,8 +119,9 @@ theorem bwdDiff_iter_finsetSum {α : Type*} (h : M) (s : Finset α) (f : α → 
   | zero => rfl
   | succ n ih => simp only [Function.iterate_succ_apply, bwdDiff_finsetSum, ih]
 
-/-- Along the line `x + ℤ h`, the iterated backward difference with step `h` is the iterated
-backward difference with step `1` of the function `j ↦ f (x + j • h)` on `ℤ`. -/
+/-- Along the line $`x + \mathbb{Z} h`, the iterated backward difference with step {lean}`h` is the
+iterated backward difference with step $`1` of the function $`j \mapsto f (x + j \cdot h)` on
+$`\mathbb{Z}`. -/
 theorem bwdDiff_iter_apply_add_zsmul (h : M) (f : M → G) (n : ℕ) (x : M) (m : ℤ) :
     (bwdDiff h)^[n] f (x + m • h) = (bwdDiff (1 : ℤ))^[n] (fun j : ℤ ↦ f (x + j • h)) m := by
   induction n generalizing m with
@@ -130,19 +137,19 @@ section AddCommGroup
 variable {M G : Type*} [AddCommGroup M] [AddCommGroup G]
 
 /-- The backward difference is the forward difference one step back:
-`∇_h f (x) = Δ_h f (x - h)`. -/
+$`\nabla_h f(x) = \Delta_h f(x - h)`. -/
 theorem bwdDiff_eq_fwdDiff_sub (h : M) (f : M → G) (x : M) :
     bwdDiff h f x = Δ_[h] f (x - h) := by
   rw [bwdDiff_apply, fwdDiff, sub_add_cancel]
 
-/-- The backward difference with step `h` is the negative of the forward difference with step
-`-h`. -/
+/-- The backward difference with step {lean}`h` is the negative of the forward difference with step
+$`-h`. -/
 theorem bwdDiff_eq_neg_fwdDiff_neg (h : M) (f : M → G) : bwdDiff h f = -Δ_[-h] f := by
   funext x
   rw [bwdDiff_apply, Pi.neg_apply, fwdDiff, neg_sub, ← sub_eq_add_neg]
 
-/-- The iterated backward difference is the iterated forward difference `n` steps back:
-`∇_hⁿ f (x) = Δ_hⁿ f (x - n h)`. -/
+/-- The iterated backward difference is the iterated forward difference {lean}`n` steps back:
+$`\nabla_h^n f(x) = \Delta_h^n f(x - n h)`. -/
 theorem bwdDiff_iter_eq_fwdDiff_iter_sub (h : M) (f : M → G) (n : ℕ) (x : M) :
     (bwdDiff h)^[n] f x = Δ_[h]^[n] f (x - n • h) := by
   induction n generalizing f with
@@ -156,8 +163,8 @@ theorem bwdDiff_iter_eq_fwdDiff_iter_sub (h : M) (f : M → G) (n : ℕ) (x : M)
     rw [Function.iterate_succ_apply, ih, hf, fwdDiff_iter_comp_add,
       ← Function.iterate_succ_apply, hx]
 
-/-- The iterated backward difference with step `h` is `(-1) ^ n` times the iterated forward
-difference with step `-h`. -/
+/-- The iterated backward difference with step {lean}`h` is $`(-1)^n` times the iterated forward
+difference with step $`-h`. -/
 theorem bwdDiff_iter_eq_neg_one_pow_smul_fwdDiff_iter (h : M) (f : M → G) (n : ℕ) :
     (bwdDiff h)^[n] f = (-1 : ℤ) ^ n • Δ_[-h]^[n] f := by
   induction n with
@@ -172,8 +179,8 @@ section Newton
 
 variable {M G : Type*} [AddGroup M] [AddCommGroup G]
 
-/-- **Newton's formula for the backward difference.** The `n`-th backward difference of `f` at
-`x` in terms of the values `f (x - k h)`, `0 ≤ k ≤ n`. -/
+/-- *Newton's formula for the backward difference.* The {lean}`n`-th backward difference of
+{lean}`f` at {lean}`x` in terms of the values $`f(x - k h)`, $`0 \le k \le n`. -/
 theorem bwdDiff_iter_eq_sum (h : M) (f : M → G) (n : ℕ) (x : M) :
     (bwdDiff h)^[n] f x =
       ∑ k ∈ range (n + 1), ((-1 : ℤ) ^ k * (n.choose k : ℤ)) • f (x - k • h) := by
@@ -189,8 +196,8 @@ theorem bwdDiff_iter_eq_sum (h : M) (f : M → G) (n : ℕ) (x : M) :
   rw [harg, add_tsub_cancel_right, Nat.sub_sub_self hkn, Nat.choose_symm hkn, neg_zsmul,
     natCast_zsmul, ← sub_eq_add_neg]
 
-/-- **Inverse of Newton's formula for the backward difference.** The value `f (x - n h)` in
-terms of the iterated backward differences of `f` at `x`. -/
+/-- *Inverse of Newton's formula for the backward difference.* The value {lean}`f (x - n • h)` in
+terms of the iterated backward differences of {lean}`f` at {lean}`x`. -/
 theorem shift_sub_eq_sum_bwdDiff_iter (h : M) (f : M → G) (n : ℕ) (x : M) :
     f (x - n • h) =
       ∑ k ∈ range (n + 1), ((-1 : ℤ) ^ k * (n.choose k : ℤ)) • (bwdDiff h)^[k] f x := by
@@ -212,8 +219,8 @@ end Newton
 
 /-! ### Summation by parts -/
 
-/-- **Summation by parts for the backward difference** on `{0, …, n - 1}`:
-`∑_{x=0}^{n-1} f(x) ∇g(x) = f(n - 1) g(n - 1) - f(-1) g(-1) - ∑_{x=0}^{n-1} ∇f(x) g(x - 1)`.
+/-- *Summation by parts for the backward difference* on $`\{0, \ldots, n - 1\}`:
+$`\sum_{x=0}^{n-1} f(x) \nabla g(x) = f(n - 1) g(n - 1) - f(-1) g(-1) - \sum_{x=0}^{n-1} \nabla f(x) g(x - 1)`.
 -/
 theorem sum_range_smul_bwdDiff {R G : Type*} [Ring R] [AddCommGroup G] [Module R G]
     (f : ℤ → R) (g : ℤ → G) (n : ℕ) :
@@ -236,23 +243,23 @@ open TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The `d`-th backward difference of a polynomial of degree `d` is the constant `d!` times its
+/-- The $`d`-th backward difference of a polynomial of degree $`d` is the constant $`d!` times its
 leading coefficient. This is the backward analogue of
-`Polynomial.fwdDiff_iter_degree_eq_factorial`. -/
+{name}`Polynomial.fwdDiff_iter_degree_eq_factorial`. -/
 theorem bwdDiff_iter_degree_eq_factorial (P : R[X]) :
     (bwdDiff 1)^[P.natDegree] P.eval = P.leadingCoeff • P.natDegree ! := funext fun x ↦ by
   rw [bwdDiff_iter_eq_fwdDiff_iter_sub, P.fwdDiff_iter_degree_eq_factorial, Pi.smul_apply,
     Pi.smul_apply, Pi.natCast_apply, Pi.natCast_apply]
 
 /-- A backward difference of order greater than the degree of a polynomial vanishes. This is the
-backward analogue of `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`. -/
+backward analogue of {name}`Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`. -/
 theorem bwdDiff_iter_eq_zero_of_degree_lt {P : R[X]} {n : ℕ} (hP : P.natDegree < n) :
     (bwdDiff 1)^[n] P.eval = 0 := funext fun x ↦ by
   rw [bwdDiff_iter_eq_fwdDiff_iter_sub, fwdDiff_iter_eq_zero_of_degree_lt hP, Pi.zero_apply,
     Pi.zero_apply]
 
-/-- The `(d + 1)`-th backward difference of a polynomial of degree `d` vanishes. This is the
-backward analogue of `Polynomial.fwdDiff_iter_degree_add_one_eq_zero`. -/
+/-- The $`(d + 1)`-th backward difference of a polynomial of degree $`d` vanishes. This is the
+backward analogue of {name}`Polynomial.fwdDiff_iter_degree_add_one_eq_zero`. -/
 theorem bwdDiff_iter_degree_add_one_eq_zero (P : R[X]) :
     (bwdDiff 1)^[P.natDegree + 1] P.eval = 0 :=
   bwdDiff_iter_eq_zero_of_degree_lt (Nat.lt_succ_self _)

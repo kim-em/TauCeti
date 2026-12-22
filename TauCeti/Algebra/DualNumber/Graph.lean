@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.DualNumber.TensorProduct
 import TauCeti.Algebra.DualNumber.Kernel
 
+set_option doc.verso true
+
 /-!
 # Dual-number graph evaluation
 
@@ -54,8 +56,8 @@ theorem dualNumberGraphAlgHom_eps (φ : A →ₐ[R] R[ε]) :
 
 end Semiring
 
-/-- If the reduction of a dual-number point vanishes precisely on `(t)`, the affine
-graph is cut out by `t - ε λ`, where `λ` is the infinitesimal value of `t`. -/
+/-- If the reduction of a dual-number point vanishes precisely on $`(t)`, the affine graph is cut
+out by $`t - \varepsilon \lambda`, where $`\lambda` is the infinitesimal value of {lean}`t`. -/
 theorem ker_dualNumberGraphAlgHom_eq_span_singleton
     {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (φ : A →ₐ[R] R[ε]) {t : A}
     (ht : RingHom.ker ((fstHom R R R : R[ε] →+* R).comp φ.toRingHom) = Ideal.span {t}) :

@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise products with at most two points
 
 In a cancellative commutative monoid in which squaring is injective, if the pointwise product
-`D * E` has at most two points `a` and `b`, then `D` or `E` has at most one point
-(`Set.subsingleton_or_subsingleton_of_mul_subset_pair`). With two distinct points `d, d'` of `D`
-and `e, e'` of `E`, cancellation forces `d * e = d' * e'` and `d * e' = d' * e`, so
-`d ^ 2 = d' ^ 2`. The additive version
-(`Set.subsingleton_or_subsingleton_of_add_subset_pair`) is about Minkowski sums.
+$`D \cdot E` has at most two points $`a` and $`b`, then $`D` or $`E` has at most one point
+({forward}`Set.subsingleton_or_subsingleton_of_mul_subset_pair`). With two distinct points $`d, d'`
+of $`D` and $`e, e'` of $`E`, cancellation forces $`d \cdot e = d' \cdot e'` and
+$`d \cdot e' = d' \cdot e`, so $`d^2 = d'^2`. The additive version
+({forward}`Set.subsingleton_or_subsingleton_of_add_subset_pair`) is about Minkowski sums.
 
 This is the lattice step of the segment criterion for the irreducibility of a multivariate
 polynomial whose Newton polytope is a segment between distinct exponent vectors whose only
@@ -23,8 +26,9 @@ lattice points are its endpoints.
 
 ## Main statements
 
-* `Set.subsingleton_or_subsingleton_of_mul_subset_pair`: if `D * E ⊆ {a, b}`, then `D` or `E` is
-  a subsingleton; its additive version `Set.subsingleton_or_subsingleton_of_add_subset_pair`.
+* {forward}`Set.subsingleton_or_subsingleton_of_mul_subset_pair`: if
+  $`D \cdot E \subseteq \{a, b\}`, then $`D` or $`E` is a subsingleton; its additive version
+  {forward}`Set.subsingleton_or_subsingleton_of_add_subset_pair`.
 -/
 
 public section
@@ -34,9 +38,10 @@ open scoped Pointwise
 namespace Set
 
 /-- In a cancellative commutative monoid in which squaring is injective, if the pointwise product
-`D * E` lies in `{a, b}`, then `D` or `E` has at most one point. -/
+$`D \cdot E` lies in {lean}`({a, b} : Set M)`, then {lean}`D` or {lean}`E` has at most one point. -/
 @[to_additive /-- In a cancellative commutative additive monoid in which doubling is injective, if
-the Minkowski sum `D + E` lies in `{a, b}`, then `D` or `E` has at most one point. -/]
+the Minkowski sum $`D + E` lies in {lean}`({a, b} : Set M)`, then {lean}`D` or {lean}`E` has at most
+one point. -/]
 theorem subsingleton_or_subsingleton_of_mul_subset_pair {M : Type*} [CommMonoid M]
     [IsCancelMul M] (hM : Function.Injective fun x : M ↦ x ^ 2) {D E : Set M} {a b : M}
     (h : D * E ⊆ {a, b}) :

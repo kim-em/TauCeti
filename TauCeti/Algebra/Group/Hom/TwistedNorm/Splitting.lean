@@ -11,72 +11,85 @@ public import TauCeti.Algebra.Group.Subgroup.Ker
 import Mathlib.Data.Set.Lattice.Disjoint
 import Mathlib.Data.Set.Lattice.Image
 import Mathlib.Data.Set.Lattice.Indexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localized splitting and gluing of twisted 1-cocycles
 
-Let `G` be a group with an endomorphism `τ : G →* G` and component homomorphisms
-`p : ∀ i : ι, G →* H i`. For `S : Set ι`, `MonoidHom.kerOn p S` (in
-`TauCeti.Algebra.Group.Subgroup.Ker`) is the subgroup of elements trivial on `S`. A subgroup
-`K ≤ G` splits twisted `1`-cocycles of length `q` on `S`
-(`MonoidHom.TwistedCocycleSplitsOn p τ q S K`) if every `s ∈ K` with `τ.twistedNorm q s = 1`
-admits `t ∈ K` trivial outside `S` such that `t⁻¹ * s * τ t` is trivial on `S`.
+Let $`G` be a group with an endomorphism $`\tau`, a monoid homomorphism from $`G` to $`G` and
+component monoid homomorphisms $`p_i : G \to H_i` for $`i \in \iota`. For $`S \subseteq \iota`,
+{name}`MonoidHom.kerOn` applied to $`p` and $`S` (in {module}`TauCeti.Algebra.Group.Subgroup.Ker`)
+is the subgroup of elements trivial on $`S`. A subgroup $`K \le G` splits twisted $`1`-cocycles of
+length $`q` on $`S` ({forward}`MonoidHom.TwistedCocycleSplitsOn` applied to $`p, \tau, q, S, K`)
+if every $`s \in K` with $`\operatorname{twistedNorm}(\tau, q, s) = 1`
+({name}`MonoidHom.twistedNorm`) admits $`t \in K` trivial outside $`S` such that
+$`t^{-1} \cdot s \cdot \tau(t)` is trivial on $`S`.
 
-When the projections satisfy `(p (π i)).ker ≤ (p i).ker.comap τ` along `π : ι → ι`, `τ` preserves
-`kerOn p Sᶜ` for any `π`-backward-invariant `S` (`MonoidHom.map_mem_kerOn_compl`), localized
-splittings glue across disjoint `π`-backward-invariant sets (`TwistedCocycleSplitsOn.union`,
-`TwistedCocycleSplitsOn.biUnion`), and when the components are jointly faithful they glue across
-complementary `π`-invariant sets `S`, `Sᶜ` to yield a global coboundary `τ t = s⁻¹ * t` in `K ⊓ N`
-(`TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul`).
+When the projections satisfy $`\ker(p(\pi(i))) \le \tau^{-1}(\ker(p(i)))` along
+$`\pi : \iota \to \iota`, $`\tau` preserves $`\operatorname{kerOn}(p, S^c)` for any
+$`\pi`-backward-invariant $`S` ({name}`MonoidHom.map_mem_kerOn_compl`), localized splittings glue
+across disjoint $`\pi`-backward-invariant sets
+({forward (full := MonoidHom.TwistedCocycleSplitsOn.union)}`TwistedCocycleSplitsOn.union`,
+{forward (full := MonoidHom.TwistedCocycleSplitsOn.biUnion)}`TwistedCocycleSplitsOn.biUnion`), and
+when the components are jointly faithful they glue across complementary $`\pi`-invariant sets $`S`,
+$`S^c` to yield a global coboundary $`\tau(t) = s^{-1} \cdot t` in $`K \sqcap N`
+({forward (full := MonoidHom.TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul)}`TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul`).
 
 ## Main definitions and results
 
-* `MonoidHom.TwistedCocycleSplitsOn`, `MonoidHom.twistedCocycleSplitsOn_iff`,
-  `MonoidHom.twistedCocycleSplitsOn_empty`, `MonoidHom.twistedCocycleSplitsOn_univ_iff`:
-  localized splitting predicate and its empty/universal characterizations.
-* `MonoidHom.mul_inv_mul_map_mem_kerOn_union`: products of disjoint localized splittings split on
-  the union.
-* `MonoidHom.TwistedCocycleSplitsOn.union`, `MonoidHom.TwistedCocycleSplitsOn.biUnion`,
-  `MonoidHom.TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul`: binary, finite-union, and
+* {forward}`MonoidHom.TwistedCocycleSplitsOn`, {forward}`MonoidHom.twistedCocycleSplitsOn_iff`,
+  {forward}`MonoidHom.twistedCocycleSplitsOn_empty`,
+  {forward}`MonoidHom.twistedCocycleSplitsOn_univ_iff`: localized splitting predicate and its
+  empty/universal characterizations.
+* {forward}`MonoidHom.mul_inv_mul_map_mem_kerOn_union`: products of disjoint localized splittings
+  split on the union.
+* {forward}`MonoidHom.TwistedCocycleSplitsOn.union`,
+  {forward}`MonoidHom.TwistedCocycleSplitsOn.biUnion`,
+  {forward}`MonoidHom.TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul`: binary, finite-union, and
   complementary gluing of localized cocycle splittings.
 
 ## Attribution
 
-`MonoidHom.TwistedCocycleSplitsOn` and `MonoidHom.TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul`
-are adapted and generalized from `New.CocyclesSplit` in `src/Lib/GaloisRep/BaseChange/Defs.lean`
-and `New.exists_mem_inf_galoisGf_eq_inv_mul_of_cocyclesSplit` in
-`src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward}`MonoidHom.TwistedCocycleSplitsOn` and
+{forward}`MonoidHom.TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul` are adapted and generalized
+from the source's definition of split cocycles in
+[src/Lib/GaloisRep/BaseChange/Defs.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/Defs.lean)
+and the source's gluing lemma for split cocycles in
+[src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
 
 namespace MonoidHom
 
-/-- Localized splitting of twisted `1`-cocycles of length `q` for `τ` in `K` over `S`: every
-`s ∈ K` with `τ.twistedNorm q s = 1` admits `t ∈ K` in `kerOn p Sᶜ` with
-`t⁻¹ * s * τ t ∈ kerOn p S`. -/
+/-- Localized splitting of twisted $`1`-cocycles of length {lean}`q` for {lean}`τ` in {lean}`K` over
+{lean}`S`: every $`s \in K` with $`\operatorname{twistedNorm}(\tau, q, s) = 1`
+({name}`MonoidHom.twistedNorm`) admits $`t \in K` in {lean}`kerOn p Sᶜ` with
+$`t^{-1} \cdot s \cdot \tau(t) \in \operatorname{kerOn}(p, S)`. -/
 def TwistedCocycleSplitsOn {G ι : Type*} [Group G] {H : ι → Type*} [∀ i, MulOneClass (H i)]
     (p : ∀ i : ι, G →* H i) (τ : G →* G) (q : ℕ) (S : Set ι) (K : Subgroup G) : Prop :=
   ∀ s ∈ K, τ.twistedNorm q s = 1 → ∃ t ∈ K, t ∈ kerOn p Sᶜ ∧ t⁻¹ * s * τ t ∈ kerOn p S
 
-/-- Unfolding lemma for `TwistedCocycleSplitsOn`. -/
+/-- Unfolding lemma for {name}`TwistedCocycleSplitsOn`. -/
 theorem twistedCocycleSplitsOn_iff {G ι : Type*} [Group G] {H : ι → Type*} [∀ i, MulOneClass (H i)]
     {p : ∀ i : ι, G →* H i} {τ : G →* G} {q : ℕ} {S : Set ι} {K : Subgroup G} :
     TwistedCocycleSplitsOn p τ q S K ↔
       ∀ s ∈ K, τ.twistedNorm q s = 1 → ∃ t ∈ K, t ∈ kerOn p Sᶜ ∧ t⁻¹ * s * τ t ∈ kerOn p S :=
   Iff.rfl
 
-/-- Twisted `1`-cocycles always split on `∅`, via `t = 1`. -/
+/-- Twisted $`1`-cocycles always split on {lean}`(∅ : Set ι)`, via $`t = 1`. -/
 @[simp]
 theorem twistedCocycleSplitsOn_empty {G ι : Type*} [Group G] {H : ι → Type*}
     [∀ i, MulOneClass (H i)] (p : ∀ i : ι, G →* H i) (τ : G →* G) (q : ℕ) (K : Subgroup G) :
     TwistedCocycleSplitsOn p τ q ∅ K :=
   fun _ _ _ ↦ ⟨1, K.one_mem, one_mem _, by simp⟩
 
-/-- When the component homomorphisms are jointly faithful, localized splitting on `Set.univ` is
-equivalent to global coboundary splitting `τ t = s⁻¹ * t` inside `K`. -/
+/-- When the component homomorphisms are jointly faithful, localized splitting on {name}`Set.univ`
+is equivalent to global coboundary splitting $`\tau(t) = s^{-1} \cdot t` inside {lean}`K`. -/
 theorem twistedCocycleSplitsOn_univ_iff {G ι : Type*} [Group G] {H : ι → Type*}
     [∀ i, MulOneClass (H i)] {p : ∀ i : ι, G →* H i} (h_inj : ∀ x : G, (∀ i, p i x = 1) → x = 1)
     (τ : G →* G) (q : ℕ) (K : Subgroup G) :
@@ -90,9 +103,10 @@ theorem twistedCocycleSplitsOn_univ_iff {G ι : Type*} [Group G] {H : ι → Typ
       _ = s⁻¹ * t := by rw [h', mul_one]
   · exact fun h i ↦ by rw [h, mul_assoc, mul_inv_cancel_left, inv_mul_cancel, map_one]
 
-/-- Product of two disjoint localized splittings: if `t₁ ∈ kerOn p S₁ᶜ` splits `s` on `S₁` and
-`t₂ ∈ kerOn p S₂ᶜ` splits `s` on `S₂` for disjoint `π`-backward-invariant sets `S₁`, `S₂`, then
-`t₁ * t₂` splits `s` on `S₁ ∪ S₂`. -/
+/-- Product of two disjoint localized splittings: if {lean}`t₁ ∈ kerOn p S₁ᶜ` splits {lean}`s` on
+{lean}`S₁` and {lean}`t₂ ∈ kerOn p S₂ᶜ` splits {lean}`s` on {lean}`S₂` for disjoint
+{lean}`π`-backward-invariant sets {lean}`S₁`, {lean}`S₂`, then $`t_1 \cdot t_2` splits {lean}`s` on
+$`S_1 \cup S_2`. -/
 theorem mul_inv_mul_map_mem_kerOn_union {G ι : Type*} [Group G] {H : ι → Type*}
     [∀ i, MulOneClass (H i)] {p : ∀ i : ι, G →* H i} {τ : G →* G} {π : ι → ι}
     (hp : ∀ i, (p (π i)).ker ≤ (p i).ker.comap τ) {S₁ S₂ : Set ι} (hdisj : Disjoint S₁ S₂)
@@ -113,7 +127,7 @@ theorem mul_inv_mul_map_mem_kerOn_union {G ι : Type*} [Group G] {H : ι → Typ
     simpa only [mul_inv_rev, map_mul, mem_kerOn.mp ht₁_inv i hi₁,
       mem_kerOn.mp hτt₁ i hi₁, one_mul, mul_one] using mem_kerOn.mp ht₂_on i hi
 
-/-- Gluing localized splittings across two disjoint `π`-backward-invariant component sets. -/
+/-- Gluing localized splittings across two disjoint {lean}`π`-backward-invariant component sets. -/
 theorem TwistedCocycleSplitsOn.union {G ι : Type*} [Group G] {H : ι → Type*}
     [∀ i, MulOneClass (H i)] {p : ∀ i : ι, G →* H i} {τ : G →* G} {q : ℕ} {π : ι → ι}
     (hp : ∀ i, (p (π i)).ker ≤ (p i).ker.comap τ) {S₁ S₂ : Set ι} {K₁ K₂ : Subgroup G}
@@ -129,8 +143,8 @@ theorem TwistedCocycleSplitsOn.union {G ι : Type*} [Group G] {H : ι → Type*}
       (kerOn_anti p (Set.compl_subset_compl.mpr Set.subset_union_right) ht₂_off),
     mul_inv_mul_map_mem_kerOn_union hp hdisj hS₁ hS₂ ht₁_off ht₂_off ht₁_on ht₂_on⟩
 
-/-- Gluing localized splittings across a finite pairwise-disjoint family of `π`-backward-invariant
-component sets. -/
+/-- Gluing localized splittings across a finite pairwise-disjoint family of
+{lean}`π`-backward-invariant component sets. -/
 theorem TwistedCocycleSplitsOn.biUnion {G ι α : Type*} [Group G] {H : ι → Type*}
     [∀ i, MulOneClass (H i)] {p : ∀ i : ι, G →* H i} {τ : G →* G} {q : ℕ} {π : ι → ι}
     (hp : ∀ i, (p (π i)).ker ≤ (p i).ker.comap τ) (s : Finset α) {U : α → Set ι}
@@ -181,10 +195,11 @@ theorem TwistedCocycleSplitsOn.biUnion {G ι α : Type*} [Group G] {H : ι → T
       exact mul_inv_mul_map_mem_kerOn_union hp hdisj_ins (hU a ha_mem) hU_rest ht₁_off ht₂_off
         ht₁_on ht₂_on
 
-/-- Complementary gluing of twisted `1`-cocycles: if the components `p i` are jointly faithful and
-satisfy `(p (π i)).ker ≤ (p i).ker.comap τ`, `S` is `π`-invariant, `kerOn p S ≤ K`,
-`kerOn p Sᶜ ≤ N`, and twisted `1`-cocycles split in `K` on `S` and in `N` on `Sᶜ`, then every
-`s ∈ K ⊓ N` with `τ.twistedNorm q s = 1` satisfies `τ t = s⁻¹ * t` for some `t ∈ K ⊓ N`. -/
+/-- Complementary gluing of twisted $`1`-cocycles: if the components $`p(i)` are jointly faithful
+and satisfy $`\ker(p(\pi(i))) \le \tau^{-1}(\ker(p(i)))`, {lean}`S` is {lean}`π`-invariant,
+{lean}`kerOn p S ≤ K`, {lean}`kerOn p Sᶜ ≤ N`, and twisted $`1`-cocycles split in {lean}`K` on
+{lean}`S` and in {lean}`N` on $`S^c`, then every $`s \in K \sqcap N` with
+{lean}`τ.twistedNorm q s = 1` satisfies $`\tau(t) = s^{-1} \cdot t` for some $`t \in K \sqcap N`. -/
 theorem TwistedCocycleSplitsOn.exists_mem_inf_eq_inv_mul {G ι : Type*} [Group G]
     {H : ι → Type*} [∀ i, MulOneClass (H i)] {p : ∀ i : ι, G →* H i} {τ : G →* G} {q : ℕ}
     {π : ι → ι} (hp : ∀ i, (p (π i)).ker ≤ (p i).ker.comap τ)

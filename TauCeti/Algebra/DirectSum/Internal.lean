@@ -12,93 +12,110 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Order.SupIndep
 import TauCeti.Data.DFinsupp.ExtendDomain
 import TauCeti.LinearAlgebra.Submodule.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal direct sums from explicit equivalences
 
-This file provides reusable infrastructure for direct sums of submodules.  The generic
-`DirectSum.piInclusion`, `DirectSum.piSubmodule`, and `DirectSum.piSubmoduleEquiv` declarations
-describe their componentwise inclusion and range, while `DirectSum.isInternal_of_lof` gives a
+This file provides reusable infrastructure for direct sums of submodules. The generic
+{forward (full := TauCeti.DirectSum.piInclusion)}`DirectSum.piInclusion`,
+{forward (full := TauCeti.DirectSum.piSubmodule)}`DirectSum.piSubmodule`, and
+{forward (full := TauCeti.DirectSum.piSubmoduleEquiv)}`DirectSum.piSubmoduleEquiv` declarations
+describe their componentwise inclusion and range, while
+{forward (full := TauCeti.DirectSum.isInternal_of_lof)}`DirectSum.isInternal_of_lof` gives a
 criterion for proving that a family of submodules is an internal direct sum by identifying its
-summands with the components of a linear equivalence. `DirectSum.of_mk_eq_zero` records that the
-summand injection of a vanishing element of a submodule is zero.
+summands with the components of a linear equivalence. {forward}`DirectSum.of_mk_eq_zero` records
+that the summand injection of a vanishing element of a submodule is zero.
 
-A second group of declarations concerns maps between decompositions. Homogeneous projections,
-viewed in the ambient additive monoid, commute with finite sums (`DirectSum.coe_decompose_sum`).
-`DirectSum.decompose_map_eq_sum` computes a target component by summing source components
-over its degree fiber, with no injectivity or finite-fiber assumption on the degree map;
-applied to the identity map, `DirectSum.Decomposition.eq_zero_of_mem_of_forall_ne` shows that any
+A second group of declarations concerns maps between decompositions. Homogeneous projections, viewed
+in the ambient additive monoid, commute with finite sums ({forward}`DirectSum.coe_decompose_sum`).
+{forward}`DirectSum.decompose_map_eq_sum` computes a target component by summing source components
+over its degree fiber, with no injectivity or finite-fiber assumption on the degree map; applied to
+the identity map, {forward}`DirectSum.Decomposition.eq_zero_of_mem_of_forall_ne` shows that any
 summand of a second decomposition whose degree lies outside the image of the degree map is zero.
-This formula is adapted from `Mei/Algebra/DirectSum/Map.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0),
-by the Mei contributors (Authors: Codex).
-`DirectSum.map_decompose_shift` says that an additive map carrying each summand of one
-decomposition into a summand of another, along an injective reindexing of the degrees, commutes
-with the homogeneous projections; applied to the identity map,
-`DirectSum.Decomposition.mem_iff_of_mem_shift`, `DirectSum.Decomposition.eq_of_subset_shift`, and
-`DirectSum.Decomposition.eq_of_subset` show that one-sided inclusion between internal
+This formula is adapted from [Mei/Algebra/DirectSum/Map.lean][Map] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0), by the Mei contributors
+(Authors: Codex). {forward}`DirectSum.map_decompose_shift` says that an additive map carrying each
+summand of one decomposition into a summand of another, along an injective reindexing of the
+degrees, commutes with the homogeneous projections; applied to the identity map,
+{forward}`DirectSum.Decomposition.mem_iff_of_mem_shift`,
+{forward}`DirectSum.Decomposition.eq_of_subset_shift`, and
+{forward}`DirectSum.Decomposition.eq_of_subset` show that one-sided inclusion between internal
 decompositions along an injective reindexing (or on the same index type) implies componentwise
-equality. Meanwhile, `DirectSum.isInternal_comap` and
-`DirectSum.Decomposition.restrict` transport a decomposition backwards along an injective additive
-map whose range contains the homogeneous projections of its elements, with
-`DirectSum.map_decompose_restrict` computing the projections of the restricted decomposition.
-Conversely, `DirectSum.isInternal_map` pushes a decomposition forward along a surjective additive
-map whose fibres are compatible with the homogeneous projections, such as a quotient map with
-homogeneous kernel.
+equality. Meanwhile,
+{forward (full := TauCeti.DirectSum.isInternal_comap)}`DirectSum.isInternal_comap` and
+{forward (full := TauCeti.DirectSum.Decomposition.restrict)}`DirectSum.Decomposition.restrict`
+transport a decomposition backwards along an injective additive map whose range contains the
+homogeneous projections of its elements, with
+{forward (full := TauCeti.DirectSum.map_decompose_restrict)}`DirectSum.map_decompose_restrict`
+computing the projections of the restricted decomposition. Conversely,
+{forward (full := TauCeti.DirectSum.isInternal_map)}`DirectSum.isInternal_map` pushes a
+decomposition forward along a surjective additive map whose fibres are compatible with the
+homogeneous projections, such as a quotient map with homogeneous kernel.
 
-A third group is about maps compatible with a decomposition. Two linear maps out of a finite
-product `P → M` agree as soon as they agree on the homogeneous single-coordinate functions
-`Pi.single x α`, `LinearMap.pi_ext_of_decomposition`, and two additive maps out of `α →₀ M`
-agree as soon as they agree on the homogeneous singles `Finsupp.single x c`,
-`Finsupp.addHom_ext_of_decomposition`.
+A third group is about maps compatible with a decomposition. Two linear maps out of a finite product
+$`P \to M` agree as soon as they agree on the homogeneous single-coordinate functions
+{name}`Pi.single` $`x` α, {forward}`LinearMap.pi_ext_of_decomposition`, and two additive maps out of
+$`\alpha \to_0 M` agree as soon as they agree on the homogeneous singles {name}`Finsupp.single` $`x`
+$`c`, {forward}`Finsupp.addHom_ext_of_decomposition`.
 
-`DirectSum.IsInternal.iSup_fiber` collects an internal decomposition along the fibers of any map,
-`DirectSum.IsInternal.comp_equiv` and `DirectSum.Decomposition.compEquiv` reindex one along an
-equivalence of the index types (with `DirectSum.decompose_compEquiv` computing the reindexed
-decomposition), `DirectSum.IsInternal.nat_cons_bot` prepends the zero submodule to a
-natural-number-indexed internal decomposition, and `DirectSum.IsInternal.of_algebraMap_surjective`
-lifts an internal decomposition along a surjective algebra map via
-`Submodule.orderIsoOfAlgebraMapSurjective`.
+{forward}`DirectSum.IsInternal.iSup_fiber` collects an internal decomposition along the fibers of
+any map, {forward}`DirectSum.IsInternal.comp_equiv` and {forward}`DirectSum.Decomposition.compEquiv`
+reindex one along an equivalence of the index types (with {forward}`DirectSum.decompose_compEquiv`
+computing the reindexed decomposition), {forward}`DirectSum.IsInternal.nat_cons_bot` prepends the
+zero submodule to a natural-number-indexed internal decomposition, and
+{forward}`DirectSum.IsInternal.of_algebraMap_surjective` lifts an internal decomposition along a
+surjective algebra map via {name}`Submodule.orderIsoOfAlgebraMapSurjective`.
 
-`DirectSum.IsInternal.iSup_inf_eq_of_component_mem` restricts an internal decomposition to any
-submodule that contains the canonical components of each of its elements,
-`DirectSum.IsInternal.submodule_eq_top_of_forall_ne` and `DirectSum.mem_of_forall_ne_eq_bot` show
-that when all pieces outside one degree vanish, that piece is everything and every element lies in
-it, and over a ring `DirectSum.isInternal_submodule_comap_subtype` turns a
-supremum-independent family with supremum `S` into an internal direct sum of `S` via
-`(A i).comap S.subtype`. Over any additive commutative monoid, if two sums over the same `Finset`
-take their `i`-th terms from the `i`-th summand of an internal direct sum and are equal, then their
-terms are equal at every index of that `Finset` (`DirectSum.IsInternal.eq_of_finsetSum_eq`).
+{forward}`DirectSum.IsInternal.iSup_inf_eq_of_component_mem` restricts an internal decomposition to
+any submodule that contains the canonical components of each of its elements,
+{forward}`DirectSum.IsInternal.submodule_eq_top_of_forall_ne` and
+{forward (full := TauCeti.DirectSum.mem_of_forall_ne_eq_bot)}`DirectSum.mem_of_forall_ne_eq_bot`
+show that when all pieces outside one degree vanish, that piece is everything and every element lies
+in it, and over a ring {forward}`DirectSum.isInternal_submodule_comap_subtype` turns a
+supremum-independent family with supremum $`S` into an internal direct sum of $`S` via
+{name}`Submodule.comap` of $`A(i)` along {name}`Submodule.subtype` of $`S`. Over any additive
+commutative monoid, if two sums over the same {name}`Finset` take their $`i`-th terms from the
+$`i`-th summand of an internal direct sum and are equal, then their terms are equal at every index
+of that {name}`Finset` ({forward}`DirectSum.IsInternal.eq_of_finsetSum_eq`).
 
-`DirectSum.support_decompose_nonempty_iff` and `DirectSum.mem_support_decompose_iff` characterize
-nonemptiness and membership in `(DirectSum.decompose ℳ x).support` in terms of nonvanishing of `x`
-and its homogeneous components `(DirectSum.decompose ℳ x i : M)`.
-`DirectSum.coe_decompose_smul_add_of_right_mem` computes the components of a scalar action on a
-homogeneous element when the scalar and module decompositions are compatible, and
-`DirectSum.decompose_map_eq_zero_of_lt` and `DirectSum.decompose_map_of_le` compute the components
-of the image of an additive map from an `ℕ`-graded to a `ℤ`-graded additive monoid that raises
-degrees by a fixed integer, such as `b ↦ b • m` for a homogeneous `m`.
-When the ambient carrier is an additive commutative group, `DirectSum.coe_decompose_neg` shows that
-homogeneous projections commute with negation even when the summand type carries only
-`AddSubmonoidClass` (such as submodules over a semiring), giving closure of each summand under
-negation, subtraction, and integer scaling (`DirectSum.Decomposition.neg_mem`,
-`DirectSum.Decomposition.sub_mem`, `DirectSum.Decomposition.zsmul_mem`).
+{forward}`DirectSum.support_decompose_nonempty_iff` and
+{forward}`DirectSum.mem_support_decompose_iff` characterize nonemptiness and membership in the
+{name}`DFinsupp.support` of {name}`DirectSum.decompose` $`\mathcal{M}` $`x` in terms of nonvanishing
+of $`x` and its homogeneous components the coercion to $`M` of {name}`DirectSum.decompose`
+$`\mathcal{M}` $`x` $`i`. {forward}`DirectSum.coe_decompose_smul_add_of_right_mem` computes the
+components of a scalar action on a homogeneous element when the scalar and module decompositions are
+compatible, and {forward}`DirectSum.decompose_map_eq_zero_of_lt` and
+{forward}`DirectSum.decompose_map_of_le` compute the components of the image of an additive map from
+an $`\mathbb{N}`-graded to a $`\mathbb{Z}`-graded additive monoid that raises degrees by a fixed
+integer, such as $`b \mapsto b \cdot m` for a homogeneous $`m`. When the ambient carrier is an
+additive commutative group, {forward}`DirectSum.coe_decompose_neg` shows that homogeneous
+projections commute with negation even when the summand type carries only {name}`AddSubmonoidClass`
+(such as submodules over a semiring), giving closure of each summand under negation, subtraction,
+and integer scaling ({forward}`DirectSum.Decomposition.neg_mem`,
+{forward}`DirectSum.Decomposition.sub_mem`, {forward}`DirectSum.Decomposition.zsmul_mem`).
 
-Finally, the external direct sum `⨁ i, M i` of a family of `R`-modules is the internal direct sum
-of its summands `DirectSum.summand R M i`, the ranges of the inclusions `DirectSum.lof R ι M i`
-(`DirectSum.isInternal_summand`). The resulting decomposition `DirectSum.instDecompositionSummand`
-has `i`-th component `DirectSum.of M i (x i)` (`DirectSum.coe_decompose_summand`).
+Finally, the external direct sum $`\bigoplus i, M i` of a family of $`R`-modules is the internal
+direct sum of its summands {forward}`DirectSum.summand` $`R` $`M` $`i`, the ranges of the inclusions
+{name}`DirectSum.lof` $`R` ι $`M` $`i` ({forward}`DirectSum.isInternal_summand`). The resulting
+decomposition {forward}`DirectSum.instDecompositionSummand` has $`i`-th component
+{name}`DirectSum.of` $`M` $`i` $`x(i)` ({forward}`DirectSum.coe_decompose_summand`).
 
 Over any semiring, the spans of the basis vectors in the fibers of a map on the index set of a basis
-form an internal direct sum (`Module.Basis.isInternal_span_image_fiber`), and the basis vectors in
-one fiber form a basis of their span (`Module.Basis.spanImageFiber`).
+form an internal direct sum ({forward}`Module.Basis.isInternal_span_image_fiber`), and the basis
+vectors in one fiber form a basis of their span ({forward}`Module.Basis.spanImageFiber`).
 
-For an internal direct sum `hV : DirectSum.IsInternal V` of submodules,
-`DirectSum.IsInternal.ofBijective_coeLinearMap_symm_eq_lof` evaluates the inverse equivalence on a
-summand `V i`, `DirectSum.IsInternal.induction` provides induction from summands, zero, and
-addition, and `DirectSum.isInternal_ne_bot_iff'` restricts an internal direct sum to its nonzero
-summands over any semiring and additive commutative monoid.
+For an internal direct sum $`hV` proving {name}`DirectSum.IsInternal` $`V` of submodules,
+{forward}`DirectSum.IsInternal.ofBijective_coeLinearMap_symm_eq_lof` evaluates the inverse
+equivalence on a summand $`V(i)`, {forward}`DirectSum.IsInternal.induction` provides induction from
+summands, zero, and addition, and {forward}`DirectSum.isInternal_ne_bot_iff'` restricts an internal
+direct sum to its nonzero summands over any semiring and additive commutative monoid.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/Algebra/DirectSum/Map.lean
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public section
@@ -155,14 +172,15 @@ private theorem DirectSum.piInclusion_injective {R ι : Type*} {M : ι → Type*
   refine (DirectSum.lmap_injective fun i ↦ (N i).subtype).mpr fun i ↦ ?_
   exact (N i).injective_subtype
 
-/-- The linear equivalence from the direct sum of submodules to `piSubmodule N`. -/
+/-- The linear equivalence from the direct sum of submodules to {lean}`DirectSum.piSubmodule N`. -/
 noncomputable def DirectSum.piSubmoduleEquiv {R ι : Type*} {M : ι → Type*} [Semiring R]
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (N : ∀ i, Submodule R (M i)) :
     (⨁ i, N i) ≃ₗ[R] DirectSum.piSubmodule N :=
   LinearEquiv.ofInjective (DirectSum.piInclusion N)
     (DirectSum.piInclusion_injective N)
 
-/-- The underlying map of `piSubmoduleEquiv` is the canonical inclusion. -/
+/-- The underlying map of {name (full := TauCeti.DirectSum.piSubmoduleEquiv)}`piSubmoduleEquiv` is
+the canonical inclusion. -/
 @[simp]
 theorem DirectSum.piSubmoduleEquiv_apply {R ι : Type*} {M : ι → Type*} [Semiring R]
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (N : ∀ i, Submodule R (M i))
@@ -172,7 +190,8 @@ theorem DirectSum.piSubmoduleEquiv_apply {R ι : Type*} {M : ι → Type*} [Semi
   rw [DirectSum.piSubmoduleEquiv]
   exact LinearEquiv.ofInjective_apply _ x
 
-/-- The inverse of `piSubmoduleEquiv` has the expected componentwise values. -/
+/-- The inverse of {name (full := TauCeti.DirectSum.piSubmoduleEquiv)}`piSubmoduleEquiv` has the
+expected componentwise values. -/
 @[simp]
 theorem DirectSum.piSubmoduleEquiv_symm_apply {R ι : Type*} {M : ι → Type*} [Semiring R]
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (N : ∀ i, Submodule R (M i))
@@ -202,10 +221,10 @@ theorem DirectSum.lof_mem_piSubmodule {R ι : Type*} {M : ι → Type*} [Semirin
   refine ⟨DirectSum.lof R ι (fun i ↦ N i) i x, ?_⟩
   exact DirectSum.piInclusion_lof N i x
 
-/-- Restrict an internal direct sum decomposition along an injective additive map `f` which detects
-membership in the summands and whose range contains every homogeneous projection of each of its
-elements: the summands `𝓝` pulled back from `ℳ` are again an internal direct sum. The summands may
-be any additive subobjects, such as submodules over unrelated scalar semirings. -/
+/-- Restrict an internal direct sum decomposition along an injective additive map {lean}`f` which
+detects membership in the summands and whose range contains every homogeneous projection of each of
+its elements: the summands {lean}`𝓝` pulled back from {lean}`ℳ` are again an internal direct sum.
+The summands may be any additive subobjects, such as submodules over unrelated scalar semirings. -/
 theorem DirectSum.isInternal_comap {ι M N S T F : Type*} [DecidableEq ι]
     [AddCommMonoid M] [AddCommMonoid N] [SetLike S M] [AddSubmonoidClass S M]
     [SetLike T N] [AddSubmonoidClass T N] [FunLike F N M] [AddMonoidHomClass F N M]
@@ -251,11 +270,11 @@ theorem DirectSum.isInternal_comap {ι M N S T F : Type*} [DecidableEq ι]
     rw [hcoe, hy]
     simpa using DirectSum.Decomposition.left_inv (ℳ := ℳ) (f x)
 
-/-- Push an internal direct sum decomposition forward along a surjective additive map `f` whose
-fibres are compatible with the homogeneous projections: if `f x = f y`, then the projections of `x`
-and `y` have the same images. The images of the summands, here any additive subobjects `𝓝 i` with
-`y ∈ 𝓝 i ↔ ∃ x ∈ ℳ i, f x = y`, are again an internal direct sum. For a ring hom this is the
-grading induced on a quotient by a homogeneous kernel. -/
+/-- Push an internal direct sum decomposition forward along a surjective additive map {lean}`f`
+whose fibres are compatible with the homogeneous projections: if $`f(x) = f(y)`, then the
+projections of $`x` and $`y` have the same images. The images of the summands, here any additive
+subobjects $`\mathcal{N} i` with {lean}`∀ i y, y ∈ 𝓝 i ↔ ∃ x ∈ ℳ i, f x = y`, are again an internal
+direct sum. For a ring hom this is the grading induced on a quotient by a homogeneous kernel. -/
 theorem DirectSum.isInternal_map {ι M N S T F : Type*} [DecidableEq ι]
     [AddCommMonoid M] [AddCommMonoid N] [SetLike S M] [AddSubmonoidClass S M]
     [SetLike T N] [AddSubmonoidClass T N] [FunLike F M N] [AddMonoidHomClass F M N]
@@ -361,9 +380,9 @@ theorem decompose_map_eq_sum {ι κ M N S T : Type*}
     _ = _ := by simp_rw [hproj]; rw [Finset.sum_filter]
 
 open Classical in
-/-- If an internal decomposition `ℳ` maps into an internal decomposition `𝓝` of the same
-additive commutative monoid along a degree map `σ : ι → κ`, any element of a summand `𝓝 j`
-whose degree `j` lies outside the image of `σ` is zero. -/
+/-- If an internal decomposition {lean}`ℳ` maps into an internal decomposition {lean}`𝓝` of the same
+additive commutative monoid along a degree map $`\sigma : \iota \to \kappa`, any element of a
+summand {lean}`𝓝 j` whose degree {lean}`j` lies outside the image of {lean}`σ` is zero. -/
 theorem Decomposition.eq_zero_of_mem_of_forall_ne {ι κ M S T : Type*}
     [DecidableEq ι] [DecidableEq κ] [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M] [SetLike T M] [AddSubmonoidClass T M]
@@ -375,10 +394,10 @@ theorem Decomposition.eq_zero_of_mem_of_forall_ne {ι κ M S T : Type*}
   simp only [AddMonoidHom.id_apply] at hsum
   exact hsum.trans (Finset.sum_eq_zero fun i hi ↦ (hj i (Finset.mem_filter.mp hi).2).elim)
 
-/-- An additive map which carries the degree-`i` summand of one internal decomposition into the
-degree-`σ i` summand of another, along an injective reindexing `σ` of the degrees, commutes with
-the homogeneous projections. The summands may be any additive subobjects, including submodules
-over unrelated scalar semirings. -/
+/-- An additive map which carries the degree-{lean}`i` summand of one internal decomposition into
+the degree-{lean}`σ i` summand of another, along an injective reindexing {lean}`σ` of the degrees,
+commutes with the homogeneous projections. The summands may be any additive subobjects, including
+submodules over unrelated scalar semirings. -/
 theorem map_decompose_shift {ι κ M N S T : Type*}
     [DecidableEq ι] [DecidableEq κ] [AddCommMonoid M] [AddCommMonoid N]
     [SetLike S M] [AddSubmonoidClass S M] [SetLike T N] [AddSubmonoidClass T N]
@@ -398,9 +417,9 @@ theorem map_decompose_shift {ι κ M N S T : Type*}
         decompose_of_mem_ne 𝓝 hxN fun hc ↦ Ne.symm hij (hσ hc)]
   | add x y hx hy => simp [hx, hy]
 
-/-- For an injective map `σ` of the degrees, an additive map carries each degree-`i` summand of one
-internal decomposition into the degree-`σ i` summand of another exactly when it intertwines the
-homogeneous projections in the degrees `i` and `σ i`. -/
+/-- For an injective map {lean}`σ` of the degrees, an additive map carries each degree-$`i` summand
+of one internal decomposition into the degree-$`\sigma i` summand of another exactly when it
+intertwines the homogeneous projections in the degrees $`i` and $`\sigma i`. -/
 theorem forall_mem_iff_map_decompose {ι κ M N S T : Type*}
     [DecidableEq ι] [DecidableEq κ] [AddCommMonoid M] [AddCommMonoid N]
     [SetLike S M] [AddSubmonoidClass S M] [SetLike T N] [AddSubmonoidClass T N]
@@ -413,9 +432,9 @@ theorem forall_mem_iff_map_decompose {ι κ M N S T : Type*}
   rw [decompose_of_mem_same ℳ hx] at hi
   exact hi ▸ SetLike.coe_mem _
 
-/-- If an internal decomposition `ℳ` maps into an internal decomposition `𝓝` of the same
-additive commutative monoid along an injective reindexing `σ` of the degrees, then each summand
-`ℳ i` has the same elements as `𝓝 (σ i)`. -/
+/-- If an internal decomposition {lean}`ℳ` maps into an internal decomposition {lean}`𝓝` of the same
+additive commutative monoid along an injective reindexing {lean}`σ` of the degrees, then each
+summand {lean}`ℳ i` has the same elements as {lean}`𝓝 (σ i)`. -/
 theorem Decomposition.mem_iff_of_mem_shift {ι κ M S T : Type*}
     [DecidableEq ι] [DecidableEq κ] [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M] [SetLike T M] [AddSubmonoidClass T M]
@@ -428,8 +447,9 @@ theorem Decomposition.mem_iff_of_mem_shift {ι κ M S T : Type*}
   simp only [AddMonoidHom.id_apply, decompose_of_mem_same 𝓝 hx] at hproj
   exact hproj ▸ (decompose ℳ x i).property
 
-/-- If each summand of an internal decomposition `ℳ` is contained in the `σ`-shifted summand of
-an internal decomposition `𝓝` along an injective reindexing `σ`, then `ℳ i = 𝓝 (σ i)`. -/
+/-- If each summand of an internal decomposition {lean}`ℳ` is contained in the {lean}`σ`-shifted
+summand of an internal decomposition {lean}`𝓝` along an injective reindexing {lean}`σ`, then
+{lean}`ℳ i = 𝓝 (σ i)`. -/
 theorem Decomposition.eq_of_subset_shift {ι κ M S : Type*}
     [DecidableEq ι] [DecidableEq κ] [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M]
@@ -453,7 +473,8 @@ namespace TauCeti
 
 /-- Homogeneous projection in a restricted decomposition agrees with projection in the ambient
 additive monoid. Only the forward direction of the membership condition defining a restriction is
-needed: `f` may be any additive map carrying each summand of `𝓝` into the same summand of `ℳ`. -/
+needed: {lean}`f` may be any additive map carrying each summand of {lean}`𝓝` into the same summand
+of {lean}`ℳ`. -/
 @[simp]
 theorem DirectSum.map_decompose_restrict {ι M N S T F : Type*} [DecidableEq ι]
     [AddCommMonoid M] [AddCommMonoid N] [SetLike S M] [AddSubmonoidClass S M]
@@ -513,8 +534,8 @@ theorem DirectSum.isInternal_of_lof {R ι M : Type*} [Semiring R] [DecidableEq �
   rw [DirectSum.isInternal_iff_bijective_coeLinearMap, hcoe]
   exact F.bijective
 
-/-- When all summands of an internal direct sum of submodules outside index `i` vanish, the
-summand at `i` is everything. -/
+/-- When all summands of an internal direct sum of submodules outside index {lean}`i` vanish, the
+summand at {lean}`i` is everything. -/
 theorem _root_.DirectSum.IsInternal.submodule_eq_top_of_forall_ne {R M ι : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [DecidableEq ι] {A : ι → Submodule R M}
     (hA : _root_.DirectSum.IsInternal A) {i : ι} (h : ∀ j, j ≠ i → A j = ⊥) : A i = ⊤ := by
@@ -526,8 +547,8 @@ theorem _root_.DirectSum.IsInternal.submodule_eq_top_of_forall_ne {R M ι : Type
   · rw [h j hj]
     exact bot_le
 
-/-- When all pieces of a direct-sum decomposition of submodules outside degree `i` vanish, every
-element lies in the degree-`i` piece. -/
+/-- When all pieces of a direct-sum decomposition of submodules outside degree {lean}`i` vanish,
+every element lies in the degree-{lean}`i` piece. -/
 theorem DirectSum.mem_of_forall_ne_eq_bot {R M ι : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [DecidableEq ι] {ℳ : ι → Submodule R M} [_root_.DirectSum.Decomposition ℳ]
     {i : ι} (h : ∀ j, j ≠ i → ℳ j = ⊥) (x : M) : x ∈ ℳ i :=
@@ -538,9 +559,10 @@ end TauCeti
 
 namespace LinearMap
 
-/-- Two linear maps out of `P → M` agree if they agree on the homogeneous single-coordinate
-functions `Pi.single x α`, with `α` in a piece `ℳ q` of a decomposition of `M`. The pieces may be
-any additive subobjects, such as submodules over an unrelated scalar semiring. -/
+/-- Two linear maps out of $`P \to M` agree if they agree on the homogeneous single-coordinate
+functions {name}`Pi.single` $`x` α, with $`\alpha` in a piece $`\mathcal{M} q` of a decomposition of
+{lean}`M`. The pieces may be any additive subobjects, such as submodules over an unrelated scalar
+semiring. -/
 theorem pi_ext_of_decomposition {R ι M N P σ : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [AddCommMonoid N] [Module R N] [Finite P] [DecidableEq P] [DecidableEq ι]
     [SetLike σ M] [AddSubmonoidClass σ M] (ℳ : ι → σ) [DirectSum.Decomposition ℳ]
@@ -557,8 +579,8 @@ end LinearMap
 
 namespace Finsupp
 
-/-- Two additive maps out of `α →₀ M` agree if they agree on `Finsupp.single x c` for every `x`
-and every `c` in a piece `ℳ i` of a decomposition of `M`. -/
+/-- Two additive maps out of {lean}`α →₀ M` agree if they agree on {name}`Finsupp.single` $`x` $`c`
+for every $`x` and every $`c` in a piece $`\mathcal{M} i` of a decomposition of {lean}`M`. -/
 theorem addHom_ext_of_decomposition {ι α M N σ : Type*} [DecidableEq ι] [AddCommMonoid M]
     [SetLike σ M] [AddSubmonoidClass σ M] (ℳ : ι → σ) [DirectSum.Decomposition ℳ]
     [AddZeroClass N] {φ ψ : (α →₀ M) →+ N}
@@ -633,7 +655,7 @@ end DirectSum.IsInternal
 namespace DirectSum
 
 /-- Reindexing an internal direct sum along an equivalence of index types commutes with the
-canonical recomposition map `DirectSum.coeAddMonoidHom`. -/
+canonical recomposition map {name}`DirectSum.coeAddMonoidHom`. -/
 @[simp]
 theorem coeAddMonoidHom_equivCongrLeft {M S κ κ' : Type*} [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M] [DecidableEq κ] [DecidableEq κ']
@@ -671,15 +693,15 @@ end DirectSum.IsInternal
 
 namespace DirectSum
 
-/-- Transport a `DirectSum.Decomposition` along an equivalence of the index types. -/
+/-- Transport a {name}`DirectSum.Decomposition` along an equivalence of the index types. -/
 @[instance_reducible]
 noncomputable def Decomposition.compEquiv {M S κ κ' : Type*} [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M] [DecidableEq κ] [DecidableEq κ']
     (A : κ' → S) [Decomposition A] (e : κ ≃ κ') : Decomposition (A ∘ e) :=
   ((Decomposition.isInternal A).comp_equiv e).chooseDecomposition
 
-/-- Decomposing an element with respect to a reindexed family `A ∘ e` is reindexing its
-`A`-decomposition along `e.symm`. -/
+/-- Decomposing an element with respect to a reindexed family $`A \circ e` is reindexing its
+{lean}`A`-decomposition along {lean}`e.symm`. -/
 @[simp]
 theorem decompose_compEquiv {M S κ κ' : Type*} [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M] [DecidableEq κ] [DecidableEq κ']
@@ -719,7 +741,7 @@ theorem nat_cons_bot {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   rw [← hfamily]
   exact h.iSup_fiber Nat.succ
 
-/-- **Restricting an internal decomposition to a component-stable subspace.** If a subspace
+/-- *Restricting an internal decomposition to a component-stable subspace.* If a subspace
 contains every canonical component of each of its elements, then it is the internal sum of its
 intersections with the original summands. -/
 theorem iSup_inf_eq_of_component_mem
@@ -739,9 +761,9 @@ theorem iSup_inf_eq_of_component_mem
   exact Submodule.sum_mem _ fun i _ ↦
     Submodule.mem_iSup_of_mem i ⟨hp m hm i, (e.symm m i).property⟩
 
-/-- Lifting an internal direct sum of `R`-submodules along a surjective algebra map `R → S`
-(via `Submodule.orderIsoOfAlgebraMapSurjective`) yields an internal direct sum of
-`S`-submodules. -/
+/-- Lifting an internal direct sum of {lean}`R`-submodules along a surjective algebra map $`R \to S`
+(via {name}`Submodule.orderIsoOfAlgebraMapSurjective`) yields an internal direct sum of
+{lean}`S`-submodules. -/
 theorem of_algebraMap_surjective {R S M ι : Type*} [CommRing R] [Ring S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] [DecidableEq ι]
     (hsurj : Function.Surjective (algebraMap R S)) {ℳ : ι → Submodule R M}
@@ -752,9 +774,9 @@ theorem of_algebraMap_surjective {R S M ι : Type*} [CommRing R] [Ring S] [Algeb
     (hℳ.submodule_iSupIndep.map_orderIso e) ?_
   rw [← map_iSup e, hℳ.submodule_iSup_eq_top, map_top]
 
-/-- **Finite sums in an internal direct sum are compared termwise.** If two sums over the same
-`Finset` `s`, each taking its `i`-th term from the `i`-th summand, are equal, then their terms are
-equal at every index in `s`. -/
+/-- *Finite sums in an internal direct sum are compared termwise.* If two sums over the same
+{name}`Finset` {lean}`s`, each taking its {lean}`i`-th term from the {lean}`i`-th summand, are
+equal, then their terms are equal at every index in {lean}`s`. -/
 theorem eq_of_finsetSum_eq {ι M σ : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike σ M]
     [AddSubmonoidClass σ M] {A : ι → σ} (h : IsInternal A) {s : Finset ι} {v w : ι → M}
     (hv : ∀ i ∈ s, v i ∈ A i) (hw : ∀ i ∈ s, w i ∈ A i)
@@ -778,10 +800,12 @@ variable {ι A M σA σM : Type*} [DecidableEq ι] [Add ι] [IsRightCancelAdd ι
   [SetLike σM M] [AddSubmonoidClass σM M] (ℳ : ι → σM) [Decomposition ℳ]
   [SetLike.GradedSMul 𝒜 ℳ]
 
-/-- For compatible decompositions of a semiring and its module, the degree-`i + j` component of
-`a • x`, for `x` homogeneous of degree `j`, is the degree-`i` component of `a` acting on `x`.
-Only right cancellation of addition on the degrees is needed. This is the module analogue of
-Mathlib's `DirectSum.coe_decompose_mul_add_of_right_mem`. -/
+/-- For compatible decompositions of a semiring and its module, the degree-$`i + j` component of
+$`a \cdot x`, for {lean}`x` homogeneous of degree {lean}`j`, is the degree-{lean}`i` component of
+{lean}`a` acting on {lean}`x`. Only right cancellation of addition on the degrees is needed. This is
+the module analogue of Mathlib's
+{name (scope := "Mathlib.RingTheory.GradedAlgebra.Basic")}`DirectSum.coe_decompose_mul_add_of_right_mem`.
+-/
 theorem coe_decompose_smul_add_of_right_mem {a : A} {x : M} {i j : ι} (hx : x ∈ ℳ j) :
     (decompose ℳ (a • x) (i + j) : M) = (decompose 𝒜 a i : A) • x := by
   induction a using Decomposition.inductionOn 𝒜 with
@@ -806,10 +830,12 @@ theorem of_mk_eq_zero {ι R A : Type*} [DecidableEq ι] [Semiring R] [AddCommMon
   subst hx
   exact map_zero _
 
-/-- Let `g` be an additive map from an `ℕ`-graded additive monoid to a `ℤ`-graded one which
-raises degrees by `j`, carrying `ℬ i` into `ℳ (j + i)`. Then the degree-`d` component of `g b`
-vanishes whenever `d < j`. For example, `g` may be `b ↦ b • m` for a homogeneous `m ∈ ℳ j` of a
-graded module, or a nonunital graded action such as multiplication by a positive-degree ideal. -/
+/-- Let {lean}`g` be an additive map from an $`\mathbb{N}`-graded additive monoid to a
+$`\mathbb{Z}`-graded one which raises degrees by {lean}`j`, carrying $`\mathcal{B} i` into
+$`\mathcal{M} (j + i)`. Then the degree-{lean}`d` component of {lean}`g b` vanishes whenever
+$`d < j`. For example, {lean}`g` may be $`b \mapsto b \cdot m` for a homogeneous
+$`m \in \mathcal{M} j` of a graded module, or a nonunital graded action such as multiplication by a
+positive-degree ideal. -/
 theorem decompose_map_eq_zero_of_lt {B M σB σM : Type*} [AddCommMonoid B] [SetLike σB B]
     [AddSubmonoidClass σB B] (ℬ : ℕ → σB) [Decomposition ℬ] [AddCommMonoid M]
     [SetLike σM M] [AddSubmonoidClass σM M] (ℳ : ℤ → σM) [Decomposition ℳ]
@@ -821,10 +847,11 @@ theorem decompose_map_eq_zero_of_lt {B M σB σM : Type*} [AddCommMonoid B] [Set
   | @homogeneous i b => exact decompose_of_mem_ne ℳ (hg i b b.property) (by omega)
   | add b₁ b₂ hb₁ hb₂ => simp [hb₁, hb₂]
 
-/-- Let `g` be an additive map from an `ℕ`-graded additive monoid to a `ℤ`-graded one which
-raises degrees by `j`, carrying `ℬ i` into `ℳ (j + i)`. For `j ≤ d`, the degree-`d` component of
-`g b` is the image under `g` of the degree-`(d - j)` component of `b`. For example, `g` may be
-`b ↦ b • m` for a homogeneous `m ∈ ℳ j` of a graded module. -/
+/-- Let {lean}`g` be an additive map from an $`\mathbb{N}`-graded additive monoid to a
+$`\mathbb{Z}`-graded one which raises degrees by {lean}`j`, carrying $`\mathcal{B} i` into
+$`\mathcal{M} (j + i)`. For $`j \le d`, the degree-{lean}`d` component of {lean}`g b` is the image
+under {lean}`g` of the degree-$`(d - j)` component of {lean}`b`. For example, {lean}`g` may be
+$`b \mapsto b \cdot m` for a homogeneous $`m \in \mathcal{M} j` of a graded module. -/
 theorem decompose_map_of_le {B M σB σM : Type*} [AddCommMonoid B] [SetLike σB B]
     [AddSubmonoidClass σB B] (ℬ : ℕ → σB) [Decomposition ℬ] [AddCommMonoid M]
     [SetLike σM M] [AddSubmonoidClass σM M] (ℳ : ℤ → σM) [Decomposition ℳ]
@@ -841,14 +868,15 @@ section Support
 variable {ι M σ : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike σ M] [AddSubmonoidClass σ M]
   (ℳ : ι → σ) [Decomposition ℳ] [∀ (i : ι) (x : ℳ i), Decidable (x ≠ 0)]
 
-/-- The homogeneous support of `x` in an internal direct sum is nonempty if and only if `x ≠ 0`. -/
+/-- The homogeneous support of {lean}`x` in an internal direct sum is nonempty if and only if
+$`x \ne 0`. -/
 theorem support_decompose_nonempty_iff {x : M} :
     (decompose ℳ x).support.Nonempty ↔ x ≠ 0 := by
   rw [← Finset.ne_empty_iff_nonempty, not_iff_not, DFinsupp.support_eq_empty]
   exact (decomposeAddEquiv ℳ).map_eq_zero_iff
 
-/-- A degree `i` lies in the homogeneous support of `x` if and only if the `i`-th homogeneous
-component `(decompose ℳ x i : M)` is nonzero. -/
+/-- A degree {lean}`i` lies in the homogeneous support of {lean}`x` if and only if the {lean}`i`-th
+homogeneous component {lean}`(decompose ℳ x i : M)` is nonzero. -/
 theorem mem_support_decompose_iff {x : M} {i : ι} :
     i ∈ (decompose ℳ x).support ↔ (decompose ℳ x i : M) ≠ 0 := by
   rw [DFinsupp.mem_support_iff, Ne, ← Subtype.coe_inj, ZeroMemClass.coe_zero]
@@ -867,23 +895,23 @@ theorem coe_decompose_neg (ℳ : ι → σ) [Decomposition ℳ] (x : M) (i : ι)
     rw [← AddMemClass.coe_add, ← DirectSum.add_apply, ← decompose_add, neg_add_cancel,
       decompose_zero, DirectSum.zero_apply, ZeroMemClass.coe_zero]
 
-/-- Each summand of a `DirectSum.Decomposition` of an additive commutative group is closed under
-negation, even when the summand type carries only `AddSubmonoidClass` (such as `Submodule R M`
-over a semiring `R`). -/
+/-- Each summand of a {name}`DirectSum.Decomposition` of an additive commutative group is closed
+under negation, even when the summand type carries only {name}`AddSubmonoidClass` (such as
+{name}`Submodule` $`R` {lean}`M` over a semiring $`R`). -/
 theorem Decomposition.neg_mem {ℳ : ι → σ} [Decomposition ℳ] {i : ι} {x : M} (hx : x ∈ ℳ i) :
     -x ∈ ℳ i := by
   rw [← decompose_of_mem_same ℳ hx, ← coe_decompose_neg]
   exact (decompose ℳ (-x) i).property
 
-/-- Each summand of a `DirectSum.Decomposition` of an additive commutative group is closed under
-subtraction. -/
+/-- Each summand of a {name}`DirectSum.Decomposition` of an additive commutative group is closed
+under subtraction. -/
 theorem Decomposition.sub_mem {ℳ : ι → σ} [Decomposition ℳ] {i : ι} {x y : M}
     (hx : x ∈ ℳ i) (hy : y ∈ ℳ i) : x - y ∈ ℳ i := by
   rw [sub_eq_add_neg]
   exact add_mem hx (Decomposition.neg_mem hy)
 
-/-- Each summand of a `DirectSum.Decomposition` of an additive commutative group is closed under
-integer scalar multiplication. -/
+/-- Each summand of a {name}`DirectSum.Decomposition` of an additive commutative group is closed
+under integer scalar multiplication. -/
 theorem Decomposition.zsmul_mem {ℳ : ι → σ} [Decomposition ℳ] {i : ι} {x : M}
     (hx : x ∈ ℳ i) (n : ℤ) : n • x ∈ ℳ i := by
   cases n with
@@ -897,33 +925,33 @@ section Module
 variable {ι : Type*} (R : Type*) (M : ι → Type*) [DecidableEq ι] [Semiring R]
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The `i`-th summand of the external direct sum `⨁ i, M i`: the image of `M i` under the
-inclusion `DirectSum.lof R ι M i`. -/
+/-- The {lean}`i`-th summand of the external direct sum {lean}`⨁ i, M i`: the image of {lean}`M i`
+under the inclusion {lean}`DirectSum.lof R ι M i`. -/
 def summand (i : ι) : Submodule R (⨁ i, M i) :=
   LinearMap.range (lof R ι M i)
 
-/-- The `i`-th summand is the range of the inclusion `DirectSum.lof R ι M i`. -/
+/-- The {lean}`i`-th summand is the range of the inclusion {lean}`DirectSum.lof R ι M i`. -/
 theorem summand_def (i : ι) : summand R M i = LinearMap.range (lof R ι M i) :=
   (rfl)
 
 variable {R M}
 
-/-- An element of `⨁ i, M i` lies in the `i`-th summand exactly when it is `DirectSum.of M i m`
-for some `m : M i`. -/
+/-- An element of {lean}`⨁ i, M i` lies in the {lean}`i`-th summand exactly when it is
+{lean}`DirectSum.of M i` $`m` for some $`m` in {lean}`M i`. -/
 theorem mem_summand {i : ι} {x : ⨁ i, M i} :
     x ∈ summand R M i ↔ ∃ m : M i, of M i m = x := by
   simp [summand, lof_eq_of]
 
-/-- The element `DirectSum.lof R ι M i m` lies in the `i`-th summand. -/
+/-- The element {lean}`DirectSum.lof R ι M i m` lies in the {lean}`i`-th summand. -/
 theorem lof_mem_summand (i : ι) (m : M i) : lof R ι M i m ∈ summand R M i :=
   LinearMap.mem_range_self _ m
 
-/-- The element `DirectSum.of M i m` lies in the `i`-th summand. -/
+/-- The element {lean}`DirectSum.of M i m` lies in the {lean}`i`-th summand. -/
 theorem of_mem_summand (i : ι) (m : M i) : of M i m ∈ summand R M i :=
   mem_summand.mpr ⟨m, rfl⟩
 
-/-- An element `z` in the `c`-th summand of `⨁ i, 𝒜 i` whose image under
-`DirectSum.coeLinearMap 𝒜` equals `(x : A)` is `DirectSum.of (fun i => 𝒜 i) c x`. -/
+/-- An element {lean}`z` in the {lean}`c`-th summand of {lean}`⨁ i, 𝒜 i` whose image under
+{lean}`DirectSum.coeLinearMap 𝒜` equals $`(x : A)` is {lean}`DirectSum.of (fun i => 𝒜 i) c x`. -/
 theorem eq_of_mem_summand_of_coeLinearMap_eq {A : Type*} [AddCommMonoid A] [Module R A]
     (𝒜 : ι → Submodule R A) {c : ι} {z : ⨁ i, 𝒜 i}
     (hz : z ∈ summand R (fun i => ↥(𝒜 i)) c) {x : 𝒜 c}
@@ -934,7 +962,7 @@ theorem eq_of_mem_summand_of_coeLinearMap_eq {A : Type*} [AddCommMonoid A] [Modu
   exact Subtype.ext (by simpa only [coeLinearMap_of] using hx)
 
 /-- The summands of the external direct sum form an internal direct sum: they are the ranges of
-the inclusions `DirectSum.lof R ι M i`. -/
+the inclusions {name}`DirectSum.lof` $`R` ι $`M` $`i`. -/
 theorem isInternal_summand : IsInternal (summand R M) :=
   TauCeti.DirectSum.isInternal_of_lof
     (e := fun i ↦ LinearEquiv.ofInjective (lof R ι M i) (of_injective i))
@@ -944,8 +972,8 @@ theorem isInternal_summand : IsInternal (summand R M) :=
 noncomputable instance instDecompositionSummand : Decomposition (summand R M) :=
   isInternal_summand.chooseDecomposition
 
-/-- The `i`-th component of an element `x` of `⨁ i, M i` for the summand decomposition is the
-summand `x i`. -/
+/-- The {lean}`i`-th component of an element {lean}`x` of {lean}`⨁ i, M i` for the summand
+decomposition is the summand {lean}`x i`. -/
 @[simp]
 theorem coe_decompose_summand (x : ⨁ i, M i) (i : ι) :
     (decompose (summand R M) x i : ⨁ i, M i) = of M i (x i) := by
@@ -963,9 +991,9 @@ end Module
 
 end DirectSum
 
-/-- **A basis split along the fibers of a map gives an internal direct sum**: if `b` is a basis of
-`M` and `w : ι → κ` is any map of the index type, then the spans of the basis vectors in the fibers
-of `w` form an internal direct sum decomposition of `M`. -/
+/-- *A basis split along the fibers of a map gives an internal direct sum*: if {lean}`b` is a basis
+of {lean}`M` and $`w : \iota \to \kappa` is any map of the index type, then the spans of the basis
+vectors in the fibers of {lean}`w` form an internal direct sum decomposition of {lean}`M`. -/
 theorem Module.Basis.isInternal_span_image_fiber {R ι κ M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [DecidableEq κ] (b : Module.Basis ι R M) (w : ι → κ) :
     DirectSum.IsInternal fun c : κ => Submodule.span R (b '' {i | w i = c}) := by
@@ -998,21 +1026,22 @@ theorem Module.Basis.isInternal_span_image_fiber {R ι κ M : Type*} [Semiring R
     rintro _ ⟨i, rfl⟩
     exact ⟨DirectSum.of (fun c => A c) (w i) ⟨b i, Submodule.subset_span ⟨i, rfl, rfl⟩⟩, by simp⟩
 
-/-- The basis vectors of `b` in the fiber of `w : ι → κ` over `c`, as a basis of their span. -/
+/-- The basis vectors of {lean}`b` in the fiber of $`w : \iota \to \kappa` over {lean}`c`, as a
+basis of their span. -/
 noncomputable def Module.Basis.spanImageFiber {R ι κ M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] (b : Module.Basis ι R M) (w : ι → κ) (c : κ) :
     Module.Basis {i // w i = c} R (Submodule.span R (b '' {i | w i = c})) :=
   (Module.Basis.span (b.linearIndependent.comp _ Subtype.val_injective)).map
     (LinearEquiv.ofEq _ _ (by rw [Set.range_comp, Subtype.range_coe_subtype]))
 
-/-- The vectors of `Module.Basis.spanImageFiber` are the basis vectors of `b`. -/
+/-- The vectors of {name}`Module.Basis.spanImageFiber` are the basis vectors of {lean}`b`. -/
 @[simp]
 theorem Module.Basis.spanImageFiber_apply {R ι κ M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] (b : Module.Basis ι R M) (w : ι → κ) (c : κ) (i : {i // w i = c}) :
     (b.spanImageFiber w c i : M) = b i := by
   simp [Module.Basis.spanImageFiber, Module.Basis.span_apply]
 
-/-- The coordinates in `Module.Basis.spanImageFiber` are the coordinates in `b`. -/
+/-- The coordinates in {name}`Module.Basis.spanImageFiber` are the coordinates in {lean}`b`. -/
 @[simp]
 theorem Module.Basis.spanImageFiber_repr_apply {R ι κ M : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) (w : ι → κ) (c : κ)
@@ -1026,9 +1055,11 @@ theorem Module.Basis.spanImageFiber_repr_apply {R ι κ M : Type*} [Semiring R]
     fun j => ?_) x
   simp [Finsupp.single_apply_left Subtype.val_injective]
 
-/-- If a supremum-independent family of submodules `A` over a ring has supremum `S`, then its
-traces `(A i).comap S.subtype` on `S` form an internal direct sum of `S` (the ring hypothesis is
-required by `DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top`). -/
+/-- If a supremum-independent family of submodules {lean}`A` over a ring has supremum {lean}`S`,
+then its traces {name}`Submodule.comap` of $`A(i)` along {name}`Submodule.subtype` of $`S` on
+{lean}`S` form an internal direct sum of {lean}`S` (the ring hypothesis is required by
+{name}`DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top`).
+-/
 theorem DirectSum.isInternal_submodule_comap_subtype {R ι M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [DecidableEq ι] {A : ι → Submodule R M} {S : Submodule R M}
     (hind : iSupIndep A) (hsup : ⨆ i, A i = S) :
@@ -1038,8 +1069,9 @@ theorem DirectSum.isInternal_submodule_comap_subtype {R ι M : Type*} [Ring R] [
   subst hS
   simpa using Submodule.biSup_comap_subtype_eq_top Set.univ A
 
-/-- The inverse of `LinearEquiv.ofBijective (DirectSum.coeLinearMap V) hV` maps `v ∈ V i` to the
-`i`-th summand `DirectSum.lof R ι _ i ⟨v, hv⟩`. -/
+/-- The inverse of {lean}`LinearEquiv.ofBijective (DirectSum.coeLinearMap V) hV` maps
+{lean}`v ∈ V i` to the {lean}`i`-th summand
+$`\operatorname{lof}(R, \iota, \_, i, \langle v, hv \rangle)`. -/
 theorem DirectSum.IsInternal.ofBijective_coeLinearMap_symm_eq_lof {R M ι : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [DecidableEq ι] {V : ι → Submodule R M}
     (hV : DirectSum.IsInternal V) {i : ι} {v : M} (hv : v ∈ V i) :
@@ -1048,8 +1080,8 @@ theorem DirectSum.IsInternal.ofBijective_coeLinearMap_symm_eq_lof {R M ι : Type
   (LinearEquiv.ofBijective (DirectSum.coeLinearMap V) hV).symm_apply_eq.mpr
     (DirectSum.coeLinearMap_of V i ⟨v, hv⟩).symm
 
-/-- Induction principle for an internal direct sum: a predicate holding on every summand `V i`,
-at `0`, and closed under addition holds on all of `M`. -/
+/-- Induction principle for an internal direct sum: a predicate holding on every summand $`V(i)`,
+at $`0`, and closed under addition holds on all of {lean}`M`. -/
 @[elab_as_elim]
 theorem DirectSum.IsInternal.induction {R M ι : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [DecidableEq ι] {V : ι → Submodule R M} (hV : DirectSum.IsInternal V)
@@ -1060,7 +1092,7 @@ theorem DirectSum.IsInternal.induction {R M ι : Type*} [Semiring R] [AddCommMon
 
 /-- A family of submodules over a semiring forms an internal direct sum if and only if the
 subfamily of its nonzero submodules does. This generalizes Mathlib's
-`DirectSum.isInternal_ne_bot_iff` from rings and additive commutative groups to semirings and
+{name}`DirectSum.isInternal_ne_bot_iff` from rings and additive commutative groups to semirings and
 additive commutative monoids. -/
 @[simp]
 theorem DirectSum.isInternal_ne_bot_iff' {R ι M : Type*} [Semiring R] [AddCommMonoid M]

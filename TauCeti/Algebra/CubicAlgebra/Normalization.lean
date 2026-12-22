@@ -8,47 +8,57 @@ module
 public import TauCeti.Algebra.CubicAlgebra.Basic
 import Mathlib.LinearAlgebra.Transvection.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Algebras with a basis `1, ω, θ` are cubic algebras of binary cubic forms
+# Algebras with a basis $`1, \omega, \theta` are cubic algebras of binary cubic forms
 
-Let `A` be a commutative `R`-algebra with a basis `1, ω, θ` whose first vector is `1`. Shifting
-`ω` and `θ` by scalars makes `ωθ` a scalar, and then associativity forces the remaining products
-into the table of a binary cubic form: if `ωθ = r`, `ω² = p + qω + sθ` and `θ² = t + uω + vθ`, then
-`r = su`, `p = -sv` and `t = -qu`, which is the table of `⟨-s, q, -v, u⟩ : Cubic R`. Hence `A` is
-isomorphic to the cubic algebra of that form. Together with `Cubic.CubicAlgebra` this gives the
-correspondence between binary cubic forms and commutative `R`-algebras with a basis `1, ω, θ` in
-which `ωθ` is a scalar, and shows that every basis whose first vector is `1` can be brought to this
-shape. The `GL₂`-equivariance of the form under a change of basis is not treated here.
+Let $`A` be a commutative $`R`-algebra with a basis $`1, \omega, \theta` whose first vector is $`1`.
+Shifting $`\omega` and $`\theta` by scalars makes $`\omega\theta` a scalar, and then associativity
+forces the remaining products into the table of a binary cubic form: if $`\omega\theta = r`,
+$`\omega^2 = p + q\omega + s\theta` and $`\theta^2 = t + u\omega + v\theta`, then $`r = su`,
+$`p = -sv` and $`t = -qu`, which is the table of $`\langle -s, q, -v, u\rangle` as a cubic over
+$`R`. Hence $`A` is isomorphic to the cubic algebra of that form. Together with
+{name}`Cubic.CubicAlgebra` this gives the correspondence between binary cubic forms and commutative
+$`R`-algebras with a basis $`1, \omega, \theta` in which $`\omega\theta` is a scalar, and shows that
+every basis whose first vector is $`1` can be brought to this shape. The
+$`\operatorname{GL}_2`-equivariance of the form under a change of basis is not treated here.
 
 ## Main definitions
 
-* `Module.Basis.cubicForm c`: the binary cubic form read off a basis `c` with `c 0 = 1` from the
-  products `c 1 * c 1`, `c 1 * c 2` and `c 2 * c 2`.
-* `Module.Basis.cubicAlgEquiv c`: for a basis with `c 0 = 1` and `c 1 * c 2` a scalar, the algebra
-  isomorphism `c.cubicForm.CubicAlgebra ≃ₐ[R] A` sending `ω ↦ c 1` and `θ ↦ c 2`.
-* `Module.Basis.cubicNormalize b`: the basis obtained from `b` by shifting `b 1` and `b 2` by
-  scalars.
+* {forward}`Module.Basis.cubicForm` $`c`: the binary cubic form read off a basis $`c` with
+  {forward_lean (ns := Cubic.CubicAlgebra)}`c 0 = 1` from the products $`c(1) \cdot c(1)`,
+  $`c(1) \cdot c(2)` and $`c(2) \cdot c(2)`.
+* {forward}`Module.Basis.cubicAlgEquiv` $`c`: for a basis with
+  {forward_lean (ns := Cubic.CubicAlgebra)}`c 0 = 1` and $`c(1) \cdot c(2)` a scalar, the
+  $`R`-algebra isomorphism from the cubic algebra ({name}`Cubic.CubicAlgebra`) of the form
+  {forward}`Module.Basis.cubicForm` $`c` to $`A` sending $`\omega \mapsto c 1` and
+  $`\theta \mapsto c 2`.
+* {forward}`Module.Basis.cubicNormalize` $`b`: the basis obtained from $`b` by shifting $`b(1)` and
+  $`b(2)` by scalars.
 
 ## Main results
 
-* `Cubic.CubicAlgebra.eq_mul_and_eq_neg_mul_and_eq_neg_mul_of_linearIndependent`: associativity
-  forces the table.
-* `Cubic.CubicAlgebra.cubicForm_basis`: the form read off the basis `1, ω, θ` of `P.CubicAlgebra`
-  is `P`.
-* `Module.Basis.cubicNormalize_one_mul_cubicNormalize_two`: after the shift, the product of the
-  second and third basis vectors is a scalar, and
-  `Module.Basis.eq_repr_mul_of_sub_mul_sub_eq_algebraMap` says that no other shift does this.
-* `Module.Basis.cubicForm_cubicNormalize`: the shift does not change the form.
-* `Module.Basis.exists_cubicAlgebra_algEquiv`: every commutative `R`-algebra with a basis whose
-  first vector is `1` is isomorphic to the cubic algebra of some binary cubic form.
+* {forward}`Cubic.CubicAlgebra.eq_mul_and_eq_neg_mul_and_eq_neg_mul_of_linearIndependent`:
+  associativity forces the table.
+* {forward}`Cubic.CubicAlgebra.cubicForm_basis`: the form read off the basis $`1, \omega, \theta` of
+  {forward_lean (ns := Cubic)}`(P : Cubic R).CubicAlgebra` is $`P`.
+* {forward}`Module.Basis.cubicNormalize_one_mul_cubicNormalize_two`: after the shift, the product of
+  the second and third basis vectors is a scalar, and
+  {forward}`Module.Basis.eq_repr_mul_of_sub_mul_sub_eq_algebraMap` says that no other shift does
+  this.
+* {forward}`Module.Basis.cubicForm_cubicNormalize`: the shift does not change the form.
+* {forward}`Module.Basis.exists_cubicAlgebra_algEquiv`: every commutative $`R`-algebra with a basis
+  whose first vector is $`1` is isomorphic to the cubic algebra of some binary cubic form.
 
 ## References
 
-* M. M. Wood, *Parametrizing quartic algebras over an arbitrary base*, Algebra & Number Theory
-  **5** (2011), 1069–1094, §2.
-* W. T. Gan, B. Gross, G. Savin, *Fourier coefficients of modular forms on `G₂`*, Duke Math. J.
-  **115** (2002), 105–169.
+* M. M. Wood, _Parametrizing quartic algebras over an arbitrary base_, Algebra & Number Theory
+  *5* (2011), 1069–1094, §2.
+* W. T. Gan, B. Gross, G. Savin, _Fourier coefficients of modular forms on $`G_2`_, Duke Math. J.
+  *115* (2002), 105–169.
 -/
 
 public section
@@ -57,10 +67,10 @@ namespace Cubic.CubicAlgebra
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Associativity forces the cubic table.** Let `1, ω', θ'` be linearly independent in a
-commutative `R`-algebra, with `ω'θ' = r`, `ω'² = p + qω' + sθ'` and `θ'² = t + uω' + vθ'`. Then
-`r = su`, `p = -sv` and `t = -qu`; that is, these products are the table of the form
-`⟨-s, q, -v, u⟩`. -/
+/-- *Associativity forces the cubic table.* Let $`1, \omega', \theta'` be linearly independent in a
+commutative {lean}`R`-algebra, with $`\omega'\theta' = r`, $`\omega'^2 = p + q\omega' + s\theta'`
+and $`\theta'^2 = t + u\omega' + v\theta'`. Then $`r = su`, $`p = -sv` and $`t = -qu`; that is,
+these products are the table of the form $`\langle-s, q, -v, u\rangle`. -/
 theorem eq_mul_and_eq_neg_mul_and_eq_neg_mul_of_linearIndependent {ω' θ' : A}
     (hli : LinearIndependent R ![1, ω', θ']) {r p q s t u v : R}
     (hωθ : ω' * θ' = algebraMap R A r) (hωω : ω' * ω' = algebraMap R A p + q • ω' + s • θ')
@@ -91,11 +101,13 @@ section CubicForm
 
 variable {R A : Type*} [Ring R] [AddCommMonoid A] [Mul A] [Module R A] (c : Basis (Fin 3) R A)
 
-/-- The binary cubic form read off a basis `c`, meant for bases whose first vector is `1`. Writing
-`c 1 * c 1 = p c 0 + q c 1 + s c 2`, `c 1 * c 2 = e₀ c 0 + e₁ c 1 + e₂ c 2` and
-`c 2 * c 2 = t c 0 + u c 1 + v c 2`, it is `⟨-s, q - 2e₂, 2e₁ - v, u⟩`. When `c 1 * c 2` is a
-multiple of `c 0` this is `⟨-s, q, -v, u⟩`, and when `c 0 = 1` it does not change under the
-normalizing shift `Module.Basis.cubicNormalize` (`Module.Basis.cubicForm_cubicNormalize`). -/
+/-- The binary cubic form read off a basis {name}`c`, meant for bases whose first vector is $`1`.
+Writing $`c(1) \cdot c(1) = p(c, 0) + q(c, 1) + s(c, 2)`,
+$`c(1) \cdot c(2) = e_0(c, 0) + e_1(c, 1) + e_2(c, 2)` and
+$`c(2) \cdot c(2) = t(c, 0) + u(c, 1) + v(c, 2)`, it is $`\langle-s, q - 2e_2, 2e_1 - v, u\rangle`.
+When {lean}`c 1 * c 2` is a multiple of {lean}`c 0` this is $`\langle-s, q, -v, u\rangle`, and when
+{forward_lean}`c 0 = 1` it does not change under the normalizing shift
+{forward}`Module.Basis.cubicNormalize` ({forward}`Module.Basis.cubicForm_cubicNormalize`). -/
 noncomputable def cubicForm : Cubic R :=
   ⟨-c.repr (c 1 * c 1) 2, c.repr (c 1 * c 1) 1 - 2 * c.repr (c 1 * c 2) 2,
     2 * c.repr (c 1 * c 2) 1 - c.repr (c 2 * c 2) 2, c.repr (c 2 * c 2) 1⟩
@@ -112,27 +124,30 @@ theorem cubicForm_c : c.cubicForm.c = 2 * c.repr (c 1 * c 2) 1 - c.repr (c 2 * c
 
 end CubicForm
 
-/-- In a basis with `c 0 = 1`, every element is `x₀ + x₁ c 1 + x₂ c 2` in its coordinates. -/
+/-- In a basis with {lean}`c 0 = 1`, every element is $`x_0 + x_1 c 1 + x_2 c 2` in its coordinates.
+-/
 theorem algebraMap_repr_add_smul_add_smul {R A : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] (c : Basis (Fin 3) R A) (hc₀ : c 0 = 1) (x : A) :
     algebraMap R A (c.repr x 0) + c.repr x 1 • c 1 + c.repr x 2 • c 2 = x := by
   conv_rhs => rw [← c.sum_repr x]
   rw [Fin.sum_univ_three, hc₀, Algebra.algebraMap_eq_smul_one]
 
-/-- `Module.Basis.algebraMap_repr_add_smul_add_smul` for a `ℤ`-basis, with integer casts and
-products in place of the algebra map and the scalar actions, the form `linear_combination` uses. -/
+/-- {name}`Module.Basis.algebraMap_repr_add_smul_add_smul` for a $`\mathbb{Z}`-basis, with integer
+casts and products in place of the algebra map and the scalar actions, the form
+{tactic}`linear_combination` uses. -/
 theorem eq_intCast_add_mul {A : Type*} [Ring A] (c : Basis (Fin 3) ℤ A) (hc₀ : c 0 = 1) (x : A) :
     x = (c.repr x 0 : A) + (c.repr x 1 : A) * c 1 + (c.repr x 2 : A) * c 2 := by
   simpa [zsmul_eq_mul] using (c.algebraMap_repr_add_smul_add_smul hc₀ x).symm
 
-/-- In a basis with `c 0 = 1`, the coordinates of `r + x c 1 + y c 2` are `(r, x, y)`. -/
+/-- In a basis with {lean}`c 0 = 1`, the coordinates of $`r + x\,c(1) + y\,c(2)` are $`(r, x, y)`.
+-/
 theorem repr_algebraMap_add_smul_add_smul {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (c : Basis (Fin 3) R A) (hc₀ : c 0 = 1) (r x y : R) (i : Fin 3) :
     c.repr (algebraMap R A r + x • c 1 + y • c 2) i = ![r, x, y] i := by
   simp only [map_add, map_smul, repr_algebraMap hc₀, repr_self]
   fin_cases i <;> simp
 
-/-- A basis with `c 0 = 1` is the linearly independent family `1, c 1, c 2`. -/
+/-- A basis with {lean}`c 0 = 1` is the linearly independent family $`1, c(1), c(2)`. -/
 private theorem linearIndependent_one_cons {R A : Type*} [Semiring R] [AddCommMonoid A]
     [Module R A] [One A] (c : Basis (Fin 3) R A) (hc₀ : c 0 = 1) :
     LinearIndependent R ![1, c 1, c 2] := by
@@ -147,8 +162,8 @@ section CubicAlgEquiv
 variable (c : Basis (Fin 3) R A) (hc₀ : c 0 = 1) {r : R} (hc : c 1 * c 2 = algebraMap R A r)
 include hc₀ hc
 
-/-- For a basis with `c 0 = 1` and `c 1 * c 2` a scalar, `c 1` and `c 2` satisfy the table of
-`c.cubicForm`. -/
+/-- For a basis with {lean}`c 0 = 1` and {lean}`c 1 * c 2` a scalar, {lean}`c 1` and {lean}`c 2`
+satisfy the table of {lean}`c.cubicForm`. -/
 private theorem mul_table_cubicForm :
     c 1 * c 2 = algebraMap R A (-(c.cubicForm.a * c.cubicForm.d)) ∧
     c 1 * c 1 = algebraMap R A (-(c.cubicForm.a * c.cubicForm.c)) + c.cubicForm.b • c 1 -
@@ -169,28 +184,29 @@ private theorem mul_table_cubicForm :
   · conv_lhs => rw [← algebraMap_repr_add_smul_add_smul c hc₀ (c 2 * c 2)]
     simp [ht, he₁, he₂, sub_eq_add_neg]
 
-/-- For a basis with `c 0 = 1` and `c 1 * c 2` a scalar, `c 1 * c 2 = -ad` for the coefficients
-of `c.cubicForm`. -/
+/-- For a basis with {lean}`c 0 = 1` and {lean}`c 1 * c 2` a scalar, $`c(1) \cdot c(2) = -ad` for
+the coefficients of {lean}`c.cubicForm`. -/
 theorem apply_one_mul_apply_two_cubicForm :
     c 1 * c 2 = algebraMap R A (-(c.cubicForm.a * c.cubicForm.d)) :=
   (mul_table_cubicForm c hc₀ hc).1
 
-/-- For a basis with `c 0 = 1` and `c 1 * c 2` a scalar, `c 1 * c 1 = -ac + b c 1 - a c 2` for
-the coefficients of `c.cubicForm`. -/
+/-- For a basis with {lean}`c 0 = 1` and {lean}`c 1 * c 2` a scalar,
+$`c(1) \cdot c(1) = -ac + b\,c(1) - a\,c(2)` for the coefficients of {lean}`c.cubicForm`. -/
 theorem apply_one_mul_apply_one_cubicForm :
     c 1 * c 1 = algebraMap R A (-(c.cubicForm.a * c.cubicForm.c)) + c.cubicForm.b • c 1 -
       c.cubicForm.a • c 2 :=
   (mul_table_cubicForm c hc₀ hc).2.1
 
-/-- For a basis with `c 0 = 1` and `c 1 * c 2` a scalar, `c 2 * c 2 = -bd + d c 1 - c c 2` for
-the coefficients of `c.cubicForm`. -/
+/-- For a basis with {lean}`c 0 = 1` and {lean}`c 1 * c 2` a scalar,
+$`c(2) \cdot c(2) = -bd + d\,c(1) - c\,c(2)` for the coefficients of {lean}`c.cubicForm`. -/
 theorem apply_two_mul_apply_two_cubicForm :
     c 2 * c 2 = algebraMap R A (-(c.cubicForm.b * c.cubicForm.d)) + c.cubicForm.d • c 1 -
       c.cubicForm.c • c 2 :=
   (mul_table_cubicForm c hc₀ hc).2.2
 
-/-- A commutative `R`-algebra with a basis `1, ω, θ` such that `ωθ` is a scalar is the cubic
-algebra of the form `c.cubicForm`, through `ω ↦ c 1` and `θ ↦ c 2`. -/
+/-- A commutative {lean}`R`-algebra with a basis $`1, \omega, \theta` such that $`\omega\theta` is a
+scalar is the cubic algebra of the form {lean}`c.cubicForm`, through $`\omega \mapsto c 1` and
+$`\theta \mapsto c 2`. -/
 noncomputable def cubicAlgEquiv : c.cubicForm.CubicAlgebra ≃ₐ[R] A :=
   AlgEquiv.ofBijective (lift (c 1) (c 2) (c.apply_one_mul_apply_two_cubicForm hc₀ hc)
       (c.apply_one_mul_apply_one_cubicForm hc₀ hc)
@@ -233,7 +249,8 @@ end Module.Basis
 
 namespace Cubic.CubicAlgebra
 
-/-- The form read off the basis `1, ω, θ` of the cubic algebra of `P` is `P` itself. -/
+/-- The form read off the basis $`1, \omega, \theta` of the cubic algebra of {lean}`P` is {lean}`P`
+itself. -/
 @[simp]
 theorem cubicForm_basis {R : Type*} [CommRing R] (P : Cubic R) : (basis P).cubicForm = P := by
   ext <;> simp [omega_mul_omega, theta_mul_theta, omega_mul_theta]
@@ -247,9 +264,9 @@ open Cubic Cubic.CubicAlgebra
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 variable (b : Basis (Fin 3) R A) (hb₀ : b 0 = 1)
 
-/-- The normalization of a basis `1, b 1, b 2` of a commutative algebra: if
-`b 1 * b 2 = e₀ + e₁ b 1 + e₂ b 2`, it is the basis `1, b 1 - e₂, b 2 - e₁`, the image of `b` under
-the transvection `x ↦ x - (e₂ x₁ + e₁ x₂) • 1`. -/
+/-- The normalization of a basis $`1, b(1), b(2)` of a commutative algebra: if
+$`b(1) \cdot b(2) = e_0 + e_1(b, 1) + e_2(b, 2)`, it is the basis $`1, b 1 - e_2, b 2 - e_1`, the
+image of {name}`b` under the transvection $`x \mapsto x - (e_2 x_1 + e_1 x_2) \cdot 1`. -/
 noncomputable def cubicNormalize : Basis (Fin 3) R A :=
   b.map <| LinearEquiv.transvection
     (f := -(b.repr (b 1 * b 2) 2 • b.coord 1 + b.repr (b 1 * b 2) 1 • b.coord 2)) (v := 1)
@@ -271,8 +288,8 @@ theorem cubicNormalize_two :
   simp [cubicNormalize, LinearMap.transvection.apply, Algebra.algebraMap_eq_smul_one,
     sub_eq_add_neg]
 
-/-- The coordinates in the normalized basis: the coordinates of `b 1` and `b 2` are unchanged, and
-the coordinate of `1` absorbs the shifts. -/
+/-- The coordinates in the normalized basis: the coordinates of {lean}`b 1` and {lean}`b 2` are
+unchanged, and the coordinate of $`1` absorbs the shifts. -/
 theorem cubicNormalize_repr (x : A) :
     (b.cubicNormalize hb₀).repr x = ![b.repr x 0 + b.repr (b 1 * b 2) 2 * b.repr x 1 +
       b.repr (b 1 * b 2) 1 * b.repr x 2, b.repr x 1, b.repr x 2] := by
@@ -293,8 +310,8 @@ theorem cubicNormalize_one_mul_cubicNormalize_two :
   linear_combination -hsum
 
 include hb₀ in
-/-- The shifts in `Module.Basis.cubicNormalize` are the only scalar shifts of `b 1` and `b 2` whose
-product is a scalar. -/
+/-- The shifts in {name}`Module.Basis.cubicNormalize` are the only scalar shifts of {lean}`b 1` and
+{lean}`b 2` whose product is a scalar. -/
 theorem eq_repr_mul_of_sub_mul_sub_eq_algebraMap {u v w : R}
     (h : (b 1 - algebraMap R A u) * (b 2 - algebraMap R A v) = algebraMap R A w) :
     u = b.repr (b 1 * b 2) 2 ∧ v = b.repr (b 1 * b 2) 1 := by
@@ -321,9 +338,9 @@ theorem cubicForm_cubicNormalize : (b.cubicNormalize hb₀).cubicForm = b.cubicF
       repr_algebraMap hb₀] <;> ring
 
 include hb₀ in
-/-- **Algebras with a basis `1, ω, θ` come from binary cubic forms.** A commutative `R`-algebra
-with a basis whose first vector is `1` is isomorphic to the cubic algebra of some binary cubic
-form. -/
+/-- *Algebras with a basis $`1, \omega, \theta` come from binary cubic forms.* A commutative
+{lean}`R`-algebra with a basis whose first vector is $`1` is isomorphic to the cubic algebra of some
+binary cubic form. -/
 theorem exists_cubicAlgebra_algEquiv : ∃ P : Cubic R, Nonempty (P.CubicAlgebra ≃ₐ[R] A) :=
   ⟨(b.cubicNormalize hb₀).cubicForm,
     ⟨(b.cubicNormalize hb₀).cubicAlgEquiv (b.cubicNormalize_zero hb₀)

@@ -7,58 +7,68 @@ module
 
 public import TauCeti.Algebra.Group.CrossedModule.Basic
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient groupoid of a crossed module
 
-The **quotient groupoid** of a crossed module `∂ : T → H` has the elements of `H` as objects; an
-arrow `h ⟶ h'` is an element `x : T` with `∂ x * h = h'`, and arrows compose by multiplication
-in `T`. It is the action groupoid of `T` acting on `H` by left translation through `∂`, built
-here as Mathlib's `ActionCategory` on a type synonym `CrossedModule.TranslationSpace` of `H`
+The *quotient groupoid* of a crossed module $`\partial : T \to H` has the elements of $`H` as
+objects; an arrow $`h \longrightarrow h'` is an element $`x : T` with $`\partial x \cdot h = h'`,
+and arrows compose by multiplication in $`T`. It is the action groupoid of $`T` acting on $`H` by
+left translation through $`\partial`, built here as Mathlib's
+{name (full := CategoryTheory.ActionCategory)}`ActionCategory` on a type synonym
+{forward (full := TauCeti.CrossedModule.TranslationSpace)}`CrossedModule.TranslationSpace` of $`H`
 carrying that action.
 
-Its isomorphism classes are the elements of the cokernel `H ⧸ ∂.range`, a group because the range
-of `∂` is normal, and the automorphism group of every object is the kernel of `∂`, which is
-central in `T`. This is the groupoid underlying the strict `2`-group of the crossed module, the
-nonabelian form of the groupoid of a two-term complex: the kernel plays the role of `H⁻¹` and the
-cokernel that of `H⁰`. A morphism of crossed modules induces a functor of quotient groupoids,
-acting on objects by the homomorphism of targets and on arrows by the homomorphism of sources.
+Its isomorphism classes are the elements of the cokernel $`H / \operatorname{range}(\partial)`, a
+group because the range of $`\partial` is normal, and the automorphism group of every object is the
+kernel of $`\partial`, which is central in $`T`. This is the groupoid underlying the strict
+$`2`-group of the crossed module, the nonabelian form of the groupoid of a two-term complex: the
+kernel plays the role of $`H^{-1}` and the cokernel that of $`H^0`. A morphism of crossed modules
+induces a functor of quotient groupoids, acting on objects by the homomorphism of targets and on
+arrows by the homomorphism of sources.
 
-The arrows `h ⟶ h'` are labelled by elements of `T` (`CrossedModule.QuotientCategory.label`),
-and arrows with the same label coincide; when `∂` is injective, as for a normal subgroup, there
-is at most one arrow between two objects.
+The arrows $`h \longrightarrow h'` are labelled by elements of $`T`
+({forward (full := TauCeti.CrossedModule.QuotientCategory.label)}`CrossedModule.QuotientCategory.label`),
+and arrows with the same label coincide; when $`\partial` is injective, as for a normal subgroup,
+there is at most one arrow between two objects.
 
 ## Main definitions
 
-* `TauCeti.CrossedModule.TranslationSpace`: the set `H` with `T` acting by `x • h = ∂ x * h`.
-* `TauCeti.CrossedModule.QuotientCategory`: the quotient groupoid of a crossed module.
-* `TauCeti.CrossedModule.QuotientCategory.objEquiv`: its objects are the elements of `H`.
-* `TauCeti.CrossedModule.QuotientCategory.homEquiv`: its arrows `h ⟶ h'` are the elements
-  `x : T` with `∂ x * h = h'`.
-* `TauCeti.CrossedModule.QuotientCategory.isomorphismClassesEquiv`: its isomorphism classes are
-  the cokernel `H ⧸ ∂.range`.
-* `TauCeti.CrossedModule.QuotientCategory.autMulEquiv`: the automorphism group of each object is
-  the kernel of `∂`.
-* `TauCeti.CrossedModule.Hom.functor`: the functor induced by a morphism of crossed modules.
+* {forward}`TauCeti.CrossedModule.TranslationSpace`: the set $`H` with $`T` acting by
+  $`x \cdot h = \partial x \cdot h`.
+* {forward}`TauCeti.CrossedModule.QuotientCategory`: the quotient groupoid of a crossed module.
+* {forward}`TauCeti.CrossedModule.QuotientCategory.objEquiv`: its objects are the elements of $`H`.
+* {forward}`TauCeti.CrossedModule.QuotientCategory.homEquiv`: its arrows $`h \longrightarrow h'` are
+  the elements $`x : T` with $`\partial x \cdot h = h'`.
+* {forward}`TauCeti.CrossedModule.QuotientCategory.isomorphismClassesEquiv`: its isomorphism classes
+  are the cokernel $`H / \operatorname{range}(\partial)`.
+* {forward}`TauCeti.CrossedModule.QuotientCategory.autMulEquiv`: the automorphism group of each
+  object is the kernel of $`\partial`.
+* {forward}`TauCeti.CrossedModule.Hom.functor`: the functor induced by a morphism of crossed
+  modules.
 
 ## Main results
 
-* `TauCeti.CrossedModule.QuotientCategory.isIsomorphic_objEquiv_iff`: two objects are isomorphic
-  exactly when they lie in the same coset of the range of `∂`.
-* `TauCeti.CrossedModule.QuotientCategory.subsingleton_hom_of_injective`: for injective `∂` there
-  is at most one arrow between two objects.
-* `TauCeti.CrossedModule.Hom.functor_id`, `TauCeti.CrossedModule.Hom.functor_comp`: the induced
-  functors are compatible with identities and composites.
-* `TauCeti.CrossedModule.Hom.isomorphismClassesEquiv_functor_obj`,
-  `TauCeti.CrossedModule.Hom.autMulEquiv_functor_mapAut`: on isomorphism classes and on
+* {forward}`TauCeti.CrossedModule.QuotientCategory.isIsomorphic_objEquiv_iff`: two objects are
+  isomorphic exactly when they lie in the same coset of the range of $`\partial`.
+* {forward}`TauCeti.CrossedModule.QuotientCategory.subsingleton_hom_of_injective`: for injective
+  $`\partial` there is at most one arrow between two objects.
+* {forward}`TauCeti.CrossedModule.Hom.functor_id`,
+  {forward}`TauCeti.CrossedModule.Hom.functor_comp`: the induced functors are compatible with
+  identities and composites.
+* {forward}`TauCeti.CrossedModule.Hom.isomorphismClassesEquiv_functor_obj`,
+  {forward}`TauCeti.CrossedModule.Hom.autMulEquiv_functor_mapAut`: on isomorphism classes and on
   automorphism groups, the induced functor is the induced homomorphism of cokernels and of
   kernels.
 
 ## References
 
-* M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017),
+* M. Kisin, _Mod p points on Shimura varieties of abelian type_, J. Amer. Math. Soc. 30 (2017),
   §3.2.1.
-* J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999), §1.1.
+* J.-P. Labesse, _Cohomologie, stabilisation et changement de base_, Astérisque 257 (1999), §1.1.
 -/
 
 public section
@@ -71,20 +81,20 @@ namespace CrossedModule
 
 variable {T H : Type*} [Group T] [Group H] (M : CrossedModule T H)
 
-/-- The set `H`, on which `T` acts by left translation through the boundary,
-`x • h = ∂ x * h`: the objects of the quotient groupoid of the crossed module. It is a type
-synonym so that this action is not an instance on `H` itself. -/
+/-- The set {lean}`H`, on which {lean}`T` acts by left translation through the boundary,
+$`x \cdot h = \partial x \cdot h`: the objects of the quotient groupoid of the crossed module. It is
+a type synonym so that this action is not an instance on {lean}`H` itself. -/
 @[expose]
 def TranslationSpace (_M : CrossedModule T H) : Type _ :=
   H
 
 namespace TranslationSpace
 
-/-- The identification of `H` with the translation space of a crossed module. -/
+/-- The identification of {lean}`H` with the translation space of a crossed module. -/
 def of : H ≃ M.TranslationSpace :=
   Equiv.refl H
 
-/-- `T` acts on the translation space by left translation through the boundary. -/
+/-- {lean}`T` acts on the translation space by left translation through the boundary. -/
 instance : MulAction T M.TranslationSpace :=
   MulAction.compHom H M.boundary
 
@@ -106,8 +116,8 @@ theorem orbitRel_of_iff {h h' : H} :
   · rintro ⟨y, hy⟩
     exact ⟨M.act h y⁻¹, by rw [M.boundary_act]; simp [hy, mul_assoc]⟩
 
-/-- An element of `T` fixes a point of the translation space exactly when it lies in the kernel
-of the boundary. -/
+/-- An element of {lean}`T` fixes a point of the translation space exactly when it lies in the
+kernel of the boundary. -/
 theorem mem_stabilizer_iff {x : T} {h : M.TranslationSpace} :
     x ∈ stabilizer T h ↔ x ∈ M.boundary.ker := by
   obtain ⟨h, rfl⟩ := (of M).surjective h
@@ -133,19 +143,20 @@ theorem map_of {T' H' : Type*} [Group T'] [Group H'] {M' : CrossedModule T' H'} 
 
 end TranslationSpace
 
-/-- The **quotient groupoid** of a crossed module `∂ : T → H`: the action groupoid of `T`
-acting on `H` by left translation through `∂`. Its objects are the elements of `H`, and an arrow
-`h ⟶ h'` is an element `x : T` with `∂ x * h = h'`. -/
+/-- The *quotient groupoid* of a crossed module $`\partial : T \to H`: the action groupoid of
+{lean}`T` acting on {lean}`H` by left translation through $`\partial`. Its objects are the elements
+of {lean}`H`, and an arrow $`h \longrightarrow h'` is an element $`x : T` with
+$`\partial x \cdot h = h'`. -/
 abbrev QuotientCategory : Type _ :=
   ActionCategory T M.TranslationSpace
 
 namespace QuotientCategory
 
-/-- The identification of `H` with the objects of the quotient groupoid. -/
+/-- The identification of {lean}`H` with the objects of the quotient groupoid. -/
 def objEquiv : H ≃ M.QuotientCategory :=
   (TranslationSpace.of M).trans (ActionCategory.objEquiv _ _)
 
-/-- The object of the quotient groupoid at `h : H` is the object of the action groupoid at the
+/-- The object of the quotient groupoid at $`h : H` is the object of the action groupoid at the
 corresponding point of the translation space. -/
 theorem objEquiv_apply (h : H) :
     objEquiv M h = ActionCategory.objEquiv T M.TranslationSpace (TranslationSpace.of M h) :=
@@ -153,7 +164,7 @@ theorem objEquiv_apply (h : H) :
 
 variable {M}
 
-/-- The label `x : T` of an arrow of the quotient groupoid. -/
+/-- The label $`x : T` of an arrow of the quotient groupoid. -/
 def label {X Y : M.QuotientCategory} (f : X ⟶ Y) : T :=
   f.hom
 
@@ -215,8 +226,8 @@ theorem label_eqToHom {X Y : M.QuotientCategory} (h : X = Y) : label (eqToHom h)
   ActionCategory.eqToHom_hom h
 
 variable (M) in
-/-- The arrows `h ⟶ h'` of the quotient groupoid are the elements `x : T` with
-`∂ x * h = h'`. -/
+/-- The arrows $`h \longrightarrow h'` of the quotient groupoid are the elements $`x : T` with
+$`\partial x \cdot h = h'`. -/
 def homEquiv (h h' : H) :
     (objEquiv M h ⟶ objEquiv M h') ≃ {x : T // M.boundary x * h = h'} where
   toFun f := ⟨label f, boundary_label_mul f⟩
@@ -256,7 +267,7 @@ theorem isIsomorphic_objEquiv_iff {h h' : H} :
 
 variable (M) in
 /-- The isomorphism classes of the quotient groupoid of a crossed module are the elements of the
-cokernel `H ⧸ ∂.range` of its boundary. -/
+cokernel $`H / \operatorname{range}(\partial)` of its boundary. -/
 def isomorphismClassesEquiv :
     _root_.Quotient (isIsomorphicSetoid M.QuotientCategory) ≃ H ⧸ M.boundary.range :=
   (Quotient.congr (objEquiv M) fun _ _ ↦
@@ -280,7 +291,7 @@ section Aut
 
 variable (M) in
 /-- The automorphism group of an object of the quotient groupoid of a crossed module is the
-kernel of the boundary, a commutative group (`CrossedModule.ker_le_center`). -/
+kernel of the boundary, a commutative group ({name}`CrossedModule.ker_le_center`). -/
 def autMulEquiv (h : H) : Aut (objEquiv M h) ≃* M.boundary.ker :=
   (ActionCategory.stabilizerMulEquivAut T (TranslationSpace.of M h)).symm.trans
     (MulEquiv.subgroupCongr (TranslationSpace.stabilizer_eq_ker _))
@@ -306,8 +317,9 @@ open QuotientCategory
 variable {M} {T' H' T'' H'' : Type*} [Group T'] [Group H'] [Group T''] [Group H'']
   {M' : CrossedModule T' H'} {M'' : CrossedModule T'' H''}
 
-/-- The functor of quotient groupoids induced by a morphism of crossed modules: it sends the
-object `h` to `f.right h` and the arrow labelled `x` to the arrow labelled `f.left x`. -/
+/-- The functor of quotient groupoids induced by a morphism of crossed modules: it sends the object
+$`h` to the image of $`h` under {name}`TauCeti.CrossedModule.Hom.right` of $`f` and the arrow
+labelled $`x` to the arrow labelled {lean}`f.left` applied to $`x`. -/
 def functor (f : Hom M M') : M.QuotientCategory ⥤ M'.QuotientCategory :=
   ActionCategory.map f.left (TranslationSpace.map f)
 
@@ -343,7 +355,7 @@ theorem isomorphismClassesEquiv_functor_obj (f : Hom M M') (X : M.QuotientCatego
 
 /-- On automorphism groups, the functor induced by a morphism of crossed modules is the
 homomorphism it induces on kernels, after transporting along the identification of the image of
-the object `h` with the object `f.right h`. -/
+the object {lean}`h` with the object {lean}`f.right h`. -/
 theorem autMulEquiv_functor_mapAut (f : Hom M M') (h : H) (e : Aut (objEquiv M h)) :
     autMulEquiv M' (f.right h)
         (Aut.autMulEquivOfIso (eqToIso (functor_obj_objEquiv f h)) (f.functor.mapAut _ e)) =

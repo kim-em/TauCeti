@@ -8,49 +8,56 @@ module
 public import Mathlib.Algebra.Colimit.DirectLimit
 public import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of monoids, rings and algebras
 
-Basic API for Mathlib's generic `DirectLimit G f` of a directed system of monoids or groups `G i`
-with monoid homomorphisms as transition maps, of a directed system of rings with ring
-homomorphisms as transition maps, and of a directed system of `A`-algebras with `A`-algebra
+Basic API for Mathlib's generic $`\operatorname{DirectLimit}(G, f)` of a directed system of monoids
+or groups $`G(i)` with monoid homomorphisms as transition maps, of a directed system of rings with
+ring homomorphisms as transition maps, and of a directed system of $`A`-algebras with $`A`-algebra
 transition maps.
 
-Mathlib equips `DirectLimit G f` with its monoid and group structures and bundles the canonical
-maps from the components as linear maps and ring homomorphisms. Here they are bundled as monoid
-homomorphisms `TauCeti.DirectLimit.Monoid.of G f i : G i →* DirectLimit G f`, with the universal
-property `TauCeti.DirectLimit.Monoid.lift`. The canonical map, its universal property, their
-compatibility lemmas and `TauCeti.DirectLimit.Monoid.hom_ext` follow Mathlib's
-`DirectLimit.Ring.of`, `DirectLimit.Ring.lift` and `DirectLimit.Ring.hom_ext` in
-`Mathlib/Algebra/Colimit/DirectLimit.lean`, with monoid homomorphisms in place of ring
+Mathlib equips $`\operatorname{DirectLimit}(G, f)` with its monoid and group structures and bundles
+the canonical maps from the components as linear maps and ring homomorphisms. Here they are bundled
+as monoid homomorphisms {forward}`TauCeti.DirectLimit.Monoid.of` (applied to $`G`, $`f` and $`i`), a
+monoid homomorphism from $`G(i)` to $`\operatorname{DirectLimit}(G, f)`, with the universal property
+{forward}`TauCeti.DirectLimit.Monoid.lift`. The canonical map, its universal property, their
+compatibility lemmas and {forward}`TauCeti.DirectLimit.Monoid.hom_ext` follow Mathlib's
+{name}`DirectLimit.Ring.of`, {name}`DirectLimit.Ring.lift` and {name}`DirectLimit.Ring.hom_ext` in
+{module}`Mathlib.Algebra.Colimit.DirectLimit`, with monoid homomorphisms in place of ring
 homomorphisms. Every element of the direct limit comes from some component, and the index set is
 directed, so every finite subset of the direct limit lies in the image of a single component
-(`TauCeti.DirectLimit.Monoid.exists_subset_range_of`). This is how properties defined by finitely
-many elements at a time pass to direct limits.
+({forward}`TauCeti.DirectLimit.Monoid.exists_subset_range_of`). This is how properties defined by
+finitely many elements at a time pass to direct limits.
 
 ## Main declarations
 
-* `TauCeti.DirectLimit.Monoid.of`: the canonical map from a component, as a monoid homomorphism.
-* `TauCeti.DirectLimit.Monoid.lift`: the universal property of the direct limit of monoids.
-* `TauCeti.DirectLimit.Monoid.hom_ext`: monoid homomorphisms out of the direct limit agree when
-  they agree on every component.
-* `TauCeti.DirectLimit.Monoid.exists_subset_range_of`: every finite subset of the direct limit lies
-  in the image of a single component.
-* `TauCeti.DirectLimit.Algebra.of_comp_f`: the canonical maps into a direct limit of algebras are
-  compatible with the transition maps. This is the algebra version of
-  `TauCeti.Ring.DirectLimit.of_comp_f` in `TauCeti/Algebra/Colimit/Ring/Basic.lean`.
-* `TauCeti.DirectLimit.Algebra.toLinearMap_of`: the canonical maps into a direct limit of algebras
-  and into the direct limit of the underlying modules agree.
-* `TauCeti.DirectLimit.Algebra.of_eq_zero_iff`, `TauCeti.DirectLimit.Algebra.of_injective`: an
-  element of a stage vanishes in the direct limit of algebras if and only if it vanishes at a later
-  stage, and the canonical maps are injective when the transition maps are.
-* `TauCeti.DirectLimit.Algebra.exists_lift`: finitely many elements of a direct limit of algebras
-  come from a common stage.
-* `TauCeti.DirectLimit.Ring.of_comp_f`: the same compatibility for Mathlib's generic direct limit
-  of rings, with canonical maps `DirectLimit.Ring.of`.
-* `TauCeti.DirectedSystem.ringHom_self`, `TauCeti.DirectedSystem.ringHom_comp`: the axioms of a
-  directed system of ring homomorphisms, stated as equalities of ring homomorphisms.
+* {forward}`TauCeti.DirectLimit.Monoid.of`: the canonical map from a component, as a monoid
+  homomorphism.
+* {forward}`TauCeti.DirectLimit.Monoid.lift`: the universal property of the direct limit of monoids.
+* {forward}`TauCeti.DirectLimit.Monoid.hom_ext`: monoid homomorphisms out of the direct limit agree
+  when they agree on every component.
+* {forward}`TauCeti.DirectLimit.Monoid.exists_subset_range_of`: every finite subset of the direct
+  limit lies in the image of a single component.
+* {forward}`TauCeti.DirectLimit.Algebra.of_comp_f`: the canonical maps into a direct limit of
+  algebras are compatible with the transition maps. This is the algebra version of
+  {name (scope := "TauCeti.Algebra.Colimit.Ring.Basic")}`TauCeti.Ring.DirectLimit.of_comp_f` in
+  {module -checked}`TauCeti.Algebra.Colimit.Ring.Basic`.
+* {forward}`TauCeti.DirectLimit.Algebra.toLinearMap_of`: the canonical maps into a direct limit of
+  algebras and into the direct limit of the underlying modules agree.
+* {forward}`TauCeti.DirectLimit.Algebra.of_eq_zero_iff`,
+  {forward}`TauCeti.DirectLimit.Algebra.of_injective`: an element of a stage vanishes in the direct
+  limit of algebras if and only if it vanishes at a later stage, and the canonical maps are
+  injective when the transition maps are.
+* {forward}`TauCeti.DirectLimit.Algebra.exists_lift`: finitely many elements of a direct limit of
+  algebras come from a common stage.
+* {forward}`TauCeti.DirectLimit.Ring.of_comp_f`: the same compatibility for Mathlib's generic direct
+  limit of rings, with canonical maps {name}`DirectLimit.Ring.of`.
+* {forward}`TauCeti.DirectedSystem.ringHom_self`, {forward}`TauCeti.DirectedSystem.ringHom_comp`:
+  the axioms of a directed system of ring homomorphisms, stated as equalities of ring homomorphisms.
 -/
 
 public section

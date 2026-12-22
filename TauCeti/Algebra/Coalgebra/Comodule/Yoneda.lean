@@ -9,50 +9,57 @@ public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.Algebra.Coalgebra.Convolution
 import Mathlib.Algebra.Ring.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodules from natural actions on points
 
-Let `H` be a commutative bialgebra over a commutative semiring `R` and `V` an `R`-module. A
-comodule structure on `V` makes each point `g : H →ₐ[R] A` act on the scalar extension
-`A ⊗[R] V` by the `A`-linear map `TauCeti.Comodule.endOfPoint V g`; these actions are
-multiplicative in `g` and natural in the commutative value semiring `A`. This file proves the
-converse, which is the Yoneda lemma for representations: a family of `A`-linear actions of the
-convolution monoids `WithConv (H →ₐ[R] A)` on `A ⊗[R] V`, multiplicative and natural in `A`, is
-`endOfPoint` for exactly one comodule structure on `V` (`TauCeti.Comodule.ofNaturality`,
-`TauCeti.Comodule.endOfPoint_ofNaturality` and `TauCeti.Comodule.eq_ofNaturality`).
+Let $`H` be a commutative bialgebra over a commutative semiring $`R` and $`V` an $`R`-module. A
+comodule structure on $`V` makes each point $`g`, an $`R`-algebra homomorphism from $`H` to $`A`,
+act on the scalar extension $`A \otimes_{R} V` by the $`A`-linear map
+{forward}`TauCeti.Comodule.endOfPoint` applied to $`V` and $`g`; these actions are multiplicative in
+$`g` and natural in the commutative value semiring $`A`. This file proves the converse, which is the
+Yoneda lemma for representations: a family of $`A`-linear actions of the convolution monoids
+$`\operatorname{WithConv}(\operatorname{Hom}_{R\text{-alg}}(H, A))` on $`A \otimes_{R} V`,
+multiplicative and natural in $`A`, is {forward_lean (ns := TauCeti.Comodule)}`endOfPoint` for
+exactly one comodule structure on $`V` ({forward}`TauCeti.Comodule.ofNaturality`,
+{forward}`TauCeti.Comodule.endOfPoint_ofNaturality` and
+{forward}`TauCeti.Comodule.eq_ofNaturality`).
 
-The coaction sends `v` to the action of the universal point `AlgHom.id R H` on `1 ⊗ v`, read in
-`V ⊗[R] H`. Naturality along a point `g : H →ₐ[R] A` computes the action of `g` from this
-universal value. The counit law is the action of the identity point, and coassociativity is
-multiplicativity at the two inclusions `H → H ⊗[R] H`, whose convolution product is the
-comultiplication.
+The coaction sends $`v` to the action of the universal point {name}`AlgHom.id` (the identity of $`H`
+as an $`R`-algebra) on $`1 \otimes v`, read in $`V \otimes_{R} H`. Naturality along a point $`g`, an
+$`R`-algebra homomorphism from $`H` to $`A`, computes the action of $`g` from this universal value.
+The counit law is the action of the identity point, and coassociativity is multiplicativity at the
+two inclusions $`H \to H \otimes_{R} H`, whose convolution product is the comultiplication.
 
-Thus a linear action of an affine group on a vector group, given on points, is a representation.
-For a finite projective module `M`, the points of the vector group `Spec (Sym M)` are the linear
-maps `M →ₗ[R] A`, which are the scalar extensions of the dual module of `M`; a natural family of
-linear actions on them is a comodule structure on the dual module
-(`TauCeti.Comodule.dualOfNaturality`).
-This is how a torus acting by conjugation on the centre of the unipotent radical of a group gives
-a comodule over its coordinate ring.
+Thus a linear action of an affine group on a vector group, given on points, is a representation. For
+a finite projective module $`M`, the points of the vector group
+$`\operatorname{Spec}(\operatorname{Sym} M)` are the linear maps $`\operatorname{Hom}_{R}(M, A)`,
+which are the scalar extensions of the dual module of $`M`; a natural family of linear actions on
+them is a comodule structure on the dual module ({forward}`TauCeti.Comodule.dualOfNaturality`). This
+is how a torus acting by conjugation on the centre of the unipotent radical of a group gives a
+comodule over its coordinate ring.
 
 ## Main declarations
 
-* `TauCeti.Comodule.ofNaturality`: the comodule structure defined by a natural multiplicative
-  family of linear actions on points.
-* `TauCeti.Comodule.endOfPoint_ofNaturality`: its points act by the given family.
-* `TauCeti.Comodule.eq_ofNaturality`: it is the only comodule structure whose points act by the
-  given family.
-* `TauCeti.Comodule.dualOfNaturality`: the comodule structure on the dual module of `M` defined by a
-  natural family of linear actions on the linear maps `M →ₗ[R] A`, with points acting by the given
-  family (`TauCeti.Comodule.baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality`).
-* `TauCeti.Comodule.eq_dualOfNaturality`: it is the only comodule structure on the dual module whose
-  points act by the given family.
+* {forward}`TauCeti.Comodule.ofNaturality`: the comodule structure defined by a natural
+  multiplicative family of linear actions on points.
+* {forward}`TauCeti.Comodule.endOfPoint_ofNaturality`: its points act by the given family.
+* {forward}`TauCeti.Comodule.eq_ofNaturality`: it is the only comodule structure whose points act by
+  the given family.
+* {forward}`TauCeti.Comodule.dualOfNaturality`: the comodule structure on the dual module of $`M`
+  defined by a natural family of linear actions on the linear maps $`\operatorname{Hom}_{R}(M, A)`,
+  with points acting by the given family
+  ({forward}`TauCeti.Comodule.baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality`).
+* {forward}`TauCeti.Comodule.eq_dualOfNaturality`: it is the only comodule structure on the dual
+  module whose points act by the given family.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part I, 2.8.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part I, 2.8.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a.
 -/
 
 public section
@@ -72,8 +79,8 @@ section Naturality
 variable (ρ : ∀ (A : Type v) [CommSemiring A] [Algebra R A],
     WithConv (H →ₐ[R] A) →* Module.End A (A ⊗[R] V))
 
-/-- The coaction defined by a family of actions on points: `v` is sent to the action of the
-universal point on `1 ⊗ v`, read in `V ⊗[R] H`. -/
+/-- The coaction defined by a family of actions on points: $`v` is sent to the action of the
+universal point on $`1 \otimes v`, read in $`V \otimes_{R} H`. -/
 private noncomputable def coactOfNaturality : V →ₗ[R] V ⊗[R] H :=
   (TensorProduct.comm R H V).toLinearMap ∘ₗ
     (ρ H (toConv (AlgHom.id R H))).restrictScalars R ∘ₗ TensorProduct.mk R H V 1
@@ -123,7 +130,8 @@ private theorem counit_coactOfNaturality :
     LinearMap.lTensor_comm, ← h, TensorProduct.comm_tmul, LinearMap.flip_apply,
     TensorProduct.mk_apply]
 
-/-- Reassociating a pure tensor against `1 ⊗ h`: the shape of the left side of coassociativity. -/
+/-- Reassociating a pure tensor against $`1 \otimes h`: the shape of the left side of
+coassociativity. -/
 private theorem comm_assoc_comm_tmul (y : H ⊗[R] V) (h : H) :
     TensorProduct.comm R V (H ⊗[R] H)
         (TensorProduct.assoc R V H H (TensorProduct.comm R H V y ⊗ₜ[R] h)) =
@@ -174,28 +182,29 @@ private theorem coassoc_coactOfNaturality :
     | add x y hx hy => simp only [map_add, hx, hy]
   rw [hright, ← hleft, coactOfNaturality_apply]
 
-/-- **The comodule structure defined by a natural action on points.** A family `ρ` of
-`A`-linear actions of the convolution monoids `WithConv (H →ₐ[R] A)` on the scalar extensions
-`A ⊗[R] V`, natural in the commutative value semiring `A` (`hρ`), defines a comodule structure
-on `V`:
-the coaction of `v` is the action of the universal point `AlgHom.id R H` on `1 ⊗ v`. Its points
-act by `ρ` (`TauCeti.Comodule.endOfPoint_ofNaturality`), and it is the only comodule structure
-with this property (`TauCeti.Comodule.eq_ofNaturality`). -/
+/-- *The comodule structure defined by a natural action on points.* A family {lean}`ρ` of
+$`A`-linear actions of the convolution monoids
+$`\operatorname{WithConv}(\operatorname{Hom}_{R\text{-alg}}(H, A))` on the scalar extensions
+$`A \otimes_{R} V`, natural in the commutative value semiring $`A` ({lean}`hρ`), defines a comodule
+structure on {lean}`V`: the coaction of $`v` is the action of the universal point
+{lean}`AlgHom.id R H` on $`1 \otimes v`. Its points act by {lean}`ρ`
+({forward}`TauCeti.Comodule.endOfPoint_ofNaturality`), and it is the only comodule structure with
+this property ({forward}`TauCeti.Comodule.eq_ofNaturality`). -/
 @[instance_reducible]
 noncomputable def ofNaturality : Comodule R H V where
   coact := coactOfNaturality ρ
   coassoc := coassoc_coactOfNaturality hρ
   lTensor_counit_comp_coact := counit_coactOfNaturality hρ
 
-/-- The coaction of `TauCeti.Comodule.ofNaturality` sends `v` to the action of the universal
-point on `1 ⊗ v`, read in `V ⊗[R] H`. -/
+/-- The coaction of {name}`TauCeti.Comodule.ofNaturality` sends {lean}`v` to the action of the
+universal point on $`1 \otimes v`, read in $`V \otimes_{R} H`. -/
 theorem coact_ofNaturality_apply (v : V) :
     letI := ofNaturality hρ
     coact (R := R) (C := H) v =
       TensorProduct.comm R H V (ρ H (toConv (AlgHom.id R H)) (1 ⊗ₜ[R] v)) :=
   (rfl)
 
-/-- **The points of the comodule `TauCeti.Comodule.ofNaturality` act by the given family.** -/
+/-- *The points of the comodule {name}`TauCeti.Comodule.ofNaturality` act by the given family.* -/
 theorem endOfPoint_ofNaturality (A : Type v) [CommSemiring A] [Algebra R A]
     (g : WithConv (H →ₐ[R] A)) :
     letI := ofNaturality hρ
@@ -204,8 +213,9 @@ theorem endOfPoint_ofNaturality (A : Type v) [CommSemiring A] [Algebra R A]
   rw [endOfPoint_tmul, apply_tmul_eq hρ, ← pointCochain_apply, coact_ofNaturality_apply,
     pointCochain_comm]
 
-/-- **Uniqueness of the comodule structure with given point actions.** A comodule structure on
-`V` whose points act by a natural family `ρ` is `TauCeti.Comodule.ofNaturality`. -/
+/-- *Uniqueness of the comodule structure with given point actions.* A comodule structure on
+{lean}`V` whose points act by a natural family {lean}`ρ` is {name}`TauCeti.Comodule.ofNaturality`.
+-/
 theorem eq_ofNaturality [c : Comodule R H V]
     (hc : ∀ (A : Type v) [CommSemiring A] [Algebra R A] (g : WithConv (H →ₐ[R] A)),
       endOfPoint V g.ofConv = ρ A g) :
@@ -226,7 +236,7 @@ variable {R : Type u} [CommRing R] {H : Type v} [CommSemiring H] [Bialgebra R H]
   (ρ : ∀ (A : Type v) [CommRing A] [Algebra R A],
     WithConv (H →ₐ[R] A) →* Module.End A (M →ₗ[R] A))
 
-/-- The action on the linear maps `M →ₗ[R] A`, read on `A ⊗[R] Module.Dual R M`. -/
+/-- The action on the linear maps {lean}`M →ₗ[R] A`, read on {lean}`A ⊗[R] Module.Dual R M`. -/
 private noncomputable def dualAction (A : Type v) [CommSemiring A] [Algebra R A] :
     WithConv (H →ₐ[R] A) →* Module.End A (A ⊗[R] Module.Dual R M) :=
   let : CommRing A := (algebraMap R A).commSemiringToCommRing
@@ -263,18 +273,19 @@ private theorem rTensor_dualAction (A B : Type v) [CommSemiring A] [Algebra R A]
   rw [baseChangeLinearMapEquiv_dualAction, AlgHom.baseChangeLinearMapEquiv_rTensor,
     AlgHom.baseChangeLinearMapEquiv_rTensor, baseChangeLinearMapEquiv_dualAction, hρ]
 
-/-- **The representation defined by a natural linear action on a vector group.** Let `M` be a
-finite projective module. A family `ρ` of `A`-linear actions of the convolution monoids
-`WithConv (H →ₐ[R] A)` on the modules `M →ₗ[R] A`, the points of the vector group `Spec (Sym M)`,
-natural in the commutative value algebra `A` (`hρ`), defines a comodule structure on the dual
-module of `M`. Its points act by `ρ`
-(`TauCeti.Comodule.baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality`). -/
+/-- *The representation defined by a natural linear action on a vector group.* Let {lean}`M` be a
+finite projective module. A family {lean}`ρ` of $`A`-linear actions of the convolution monoids
+$`\operatorname{WithConv}(\operatorname{Hom}_{R\text{-alg}}(H, A))` on the modules
+$`\operatorname{Hom}_{R}(M, A)`, the points of the vector group
+$`\operatorname{Spec}(\operatorname{Sym} M)`, natural in the commutative value algebra $`A`
+({lean}`hρ`), defines a comodule structure on the dual module of {lean}`M`. Its points act by
+{lean}`ρ` ({forward}`TauCeti.Comodule.baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality`). -/
 @[instance_reducible]
 noncomputable def dualOfNaturality : Comodule R H (Module.Dual R M) :=
   ofNaturality (rTensor_dualAction hρ)
 
-/-- **The points of the comodule `TauCeti.Comodule.dualOfNaturality` act by the given family**,
-under the identification of `A ⊗[R] Module.Dual R M` with `M →ₗ[R] A`. -/
+/-- *The points of the comodule {name}`TauCeti.Comodule.dualOfNaturality` act by the given family*,
+under the identification of {lean}`A ⊗[R] Module.Dual R M` with {lean}`M →ₗ[R] A`. -/
 theorem baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality (A : Type v) [CommRing A]
     [Algebra R A] (g : WithConv (H →ₐ[R] A)) (x : A ⊗[R] Module.Dual R M) :
     letI := dualOfNaturality hρ
@@ -282,10 +293,10 @@ theorem baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality (A : Type v) [CommR
       ρ A g (Module.Dual.baseChangeLinearMapEquiv x) := by
   rw [dualOfNaturality, endOfPoint_ofNaturality, baseChangeLinearMapEquiv_dualAction]
 
-/-- **Uniqueness of the comodule structure on the dual module with given point actions.** A
-comodule structure on the dual module of `M` whose points act by a natural family `ρ`, under the
-identification of `A ⊗[R] Module.Dual R M` with `M →ₗ[R] A`, is
-`TauCeti.Comodule.dualOfNaturality`. -/
+/-- *Uniqueness of the comodule structure on the dual module with given point actions.* A comodule
+structure on the dual module of {lean}`M` whose points act by a natural family {lean}`ρ`, under the
+identification of $`A \otimes_{R}` {lean}`Module.Dual R M` with $`\operatorname{Hom}_{R}(M, A)`, is
+{name}`TauCeti.Comodule.dualOfNaturality`. -/
 theorem eq_dualOfNaturality [c : Comodule R H (Module.Dual R M)]
     (hc : ∀ (A : Type v) [CommRing A] [Algebra R A] (g : WithConv (H →ₐ[R] A))
       (x : A ⊗[R] Module.Dual R M),

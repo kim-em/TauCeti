@@ -13,53 +13,60 @@ import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import TauCeti.RingTheory.RootsOfUnity.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive characters
 
 ## Main results
 
-* `AddChar.map_sum_eq_prod`: an additive character turns finite sums into products.
-* `AddChar.sum_range_nat_mul_mul_sub_one`: `(∑_{i < N} ψ(i x)) (ψ(x) - 1) = ψ(N x) - 1`.
-* `AddChar.map_sum_apply_sum_eq_prod`: a bicharacter turns two finite sums into a double product.
-* `AddChar.apply_eq_prod_single`: an additive character of a finite product of additive monoids is
-  the product of its values on the components.
-* `AddChar.map_mul_map_neg`, `AddChar.map_neg_mul_map`: `ψ a * ψ (-a) = 1` for a character of an
-  additive group with values in any monoid, where Mathlib's `AddChar.map_neg_eq_inv` needs a
-  division monoid.
-* `AddChar.map_eq_one_of_add_eq_zero`: an additive character trivial at `x` is trivial at every
-  additive left inverse of `x`, even over a monoid.
-* `AddChar.map_neg_apply`: evaluating a character-valued character `χ : AddChar I (AddChar G M)` at
-  `-i` and `x` yields `(χ i x)⁻¹`.
-* `AddChar.exists_ne_of_separates`: a family of characters on an additive group whose common kernel
-  is trivial separates distinct points.
-* `AddChar.pow_char_eq_one`: every additive character on a ring of characteristic `p`, such as
-  `ZMod p`, takes values in the `p`-th roots of unity.
-* `AddChar.pow_ringChar_eq_one`: the order of an additive character of a ring divides the
+* {forward}`AddChar.map_sum_eq_prod`: an additive character turns finite sums into products.
+* {forward}`AddChar.sum_range_nat_mul_mul_sub_one`:
+  $`(\sum_{i < N} \psi(i x)) (\psi(x) - 1) = \psi(N x) - 1`.
+* {forward}`AddChar.map_sum_apply_sum_eq_prod`: a bicharacter turns two finite sums into a double
+  product.
+* {forward}`AddChar.apply_eq_prod_single`: an additive character of a finite product of additive
+  monoids is the product of its values on the components.
+* {forward}`AddChar.map_mul_map_neg`, {forward}`AddChar.map_neg_mul_map`:
+  $`\psi(a) \cdot \psi(-a) = 1` for a character of an additive group with values in any monoid,
+  where Mathlib's {name}`AddChar.map_neg_eq_inv` needs a division monoid.
+* {forward}`AddChar.map_eq_one_of_add_eq_zero`: an additive character trivial at $`x` is trivial at
+  every additive left inverse of $`x`, even over a monoid.
+* {forward}`AddChar.map_neg_apply`: evaluating a character-valued character
+  $`\chi : \operatorname{AddChar}(I, \operatorname{AddChar}(G, M))` at $`-i` and $`x` yields
+  $`(\chi i x)^{-1}`.
+* {forward}`AddChar.exists_ne_of_separates`: a family of characters on an additive group whose
+  common kernel is trivial separates distinct points.
+* {forward}`AddChar.pow_char_eq_one`: every additive character on a ring of characteristic $`p`,
+  such as {forward_lean}`ZMod p`, takes values in the $`p`-th roots of unity.
+* {forward}`AddChar.pow_ringChar_eq_one`: the order of an additive character of a ring divides the
   characteristic.
-* `AddChar.apply_mul_sum`: multiplying the sum of the values of a character by one value leaves
-  it unchanged.
-* `AddChar.sum_eq_zero_of_isLeftRegular_sub_one`: the values of an additive character of a finite
-  group sum to zero once some `ψ b - 1` is left-regular, over any commutative ring.
-* `AddChar.isIntegral_apply`: the values of an additive character of a finite group are algebraic
-  integers.
-* `AddChar.toIntegralClosure` restricts such a character to the algebraic integers.
-* `MonoidHom.compAddChar_eq_pow`: if `ψ ^ n = 1` and `σ` sends a primitive `n`-th root of unity
-  `ζ` to `ζ ^ c`, then `σ ∘ ψ = ψ ^ c`.
-* `MonoidHom.orderOf_compAddChar`: composing with an injective monoid homomorphism preserves the
-  order of an additive character.
+* {forward}`AddChar.apply_mul_sum`: multiplying the sum of the values of a character by one value
+  leaves it unchanged.
+* {forward}`AddChar.sum_eq_zero_of_isLeftRegular_sub_one`: the values of an additive character of a
+  finite group sum to zero once some $`\psi b - 1` is left-regular, over any commutative ring.
+* {forward}`AddChar.isIntegral_apply`: the values of an additive character of a finite group are
+  algebraic integers.
+* {forward}`AddChar.toIntegralClosure` restricts such a character to the algebraic integers.
+* {forward}`MonoidHom.compAddChar_eq_pow`: if $`\psi^n = 1` and $`\sigma` sends a primitive $`n`-th
+  root of unity $`\zeta` to $`\zeta^c`, then $`\sigma \circ \psi = \psi^c`.
+* {forward}`MonoidHom.orderOf_compAddChar`: composing with an injective monoid homomorphism
+  preserves the order of an additive character.
 -/
 
 public section
 
-/-- An additive character on a ring of characteristic `p` takes values in the `p`-th roots of
-unity; for instance every additive character on `ZMod p` does. -/
+/-- An additive character on a ring of characteristic {lean}`p` takes values in the {lean}`p`-th
+roots of unity; for instance every additive character on {lean}`ZMod p` does. -/
 @[simp]
 theorem AddChar.pow_char_eq_one {R M : Type*} [NonAssocSemiring R] (p : ℕ) [CharP R p]
     [Monoid M] (ψ : AddChar R M) (x : R) : ψ x ^ p = 1 := by
   simp [← AddChar.map_nsmul_eq_pow]
 
-/-- An additive character on a ring has order dividing the characteristic: `ψ ^ ringChar R = 1`. -/
+/-- An additive character on a ring has order dividing the characteristic:
+{lean}`ψ ^ ringChar R = 1`. -/
 theorem AddChar.pow_ringChar_eq_one {R M : Type*} [NonAssocSemiring R] [CommMonoid M]
     (ψ : AddChar R M) : ψ ^ ringChar R = 1 := by
   ext x
@@ -72,8 +79,8 @@ theorem AddChar.map_sum_eq_prod {ι A M : Type*} [AddCommMonoid A] [CommMonoid M
   | empty => simp
   | cons a s ha ih => rw [Finset.sum_cons, map_add_eq_mul, ih, Finset.prod_cons]
 
-/-- **The geometric-sum identity for character sums.** For an additive character `ψ` of a
-semiring, `(∑_{i < N} ψ(i x)) (ψ(x) - 1) = ψ(N x) - 1`. -/
+/-- *The geometric-sum identity for character sums.* For an additive character {lean}`ψ` of a
+semiring, $`(\sum_{i < N} \psi(i x)) (\psi(x) - 1) = \psi(N x) - 1`. -/
 theorem AddChar.sum_range_nat_mul_mul_sub_one {R M : Type*} [NonAssocSemiring R] [Ring M]
     (ψ : AddChar R M) (x : R) (N : ℕ) :
     (∑ i ∈ Finset.range N, ψ ((i : R) * x)) * (ψ x - 1) = ψ ((N : R) * x) - 1 := by
@@ -88,7 +95,7 @@ theorem AddChar.map_sum_apply_sum_eq_prod {ι κ A B M : Type*}
   simp only [AddChar.map_sum_eq_prod, prod_apply]
 
 /-- An additive character of a finite product of additive monoids is the product of its values on
-the components: `φ b = ∏ i, φ (Pi.single i (b i))`. -/
+the components: {lean}`φ b = ∏ i, φ (Pi.single i (b i))`. -/
 theorem AddChar.apply_eq_prod_single {ι : Type*} [DecidableEq ι] [Fintype ι] {A : ι → Type*}
     [∀ i, AddCommMonoid (A i)] {M : Type*} [CommMonoid M] (φ : AddChar (∀ i, A i) M)
     (b : ∀ i, A i) : φ b = ∏ i, φ (Pi.single i (b i)) := by
@@ -103,9 +110,10 @@ theorem AddChar.apply_mul_sum {A R : Type*} [AddGroup A] [Fintype A] [CommSemiri
   rw [Finset.mul_sum]
   exact Fintype.sum_equiv (Equiv.addLeft b) _ _ fun y ↦ (map_add_eq_mul ..).symm
 
-/-- The values of an additive character of a finite group sum to zero as soon as `ψ b - 1` is
-left-regular for some `b`, for instance a unit. This is `AddChar.sum_eq_zero_of_ne_one` without
-the assumption that the target ring is a domain. -/
+/-- The values of an additive character of a finite group sum to zero as soon as {lean}`ψ b - 1` is
+left-regular for some {lean}`b`, for instance a unit. This is
+{name (scope := "Mathlib.NumberTheory.LegendreSymbol.AddCharacter")}`AddChar.sum_eq_zero_of_ne_one`
+without the assumption that the target ring is a domain. -/
 theorem AddChar.sum_eq_zero_of_isLeftRegular_sub_one {A R : Type*} [AddGroup A] [Fintype A]
     [CommRing R] {ψ : AddChar A R} {b : A} (hb : IsLeftRegular (ψ b - 1)) : ∑ a, ψ a = 0 :=
   hb (by simp only [sub_mul, ψ.apply_mul_sum, one_mul, sub_self, mul_zero])
@@ -131,29 +139,28 @@ theorem AddChar.coe_toIntegralClosure_apply {A R : Type*} [AddGroup A] [Finite A
     (ψ : AddChar A R) (a : A) : (ψ.toIntegralClosure a : R) = ψ a := by
   simp [AddChar.toIntegralClosure]
 
-/-- An additive character trivial at `x` is trivial at every `y` with `y + x = 0`. Over an
-additive group this says `ψ (-x) = 1`; the statement needs neither negation in the domain nor
-inverses in the codomain, so it also applies to characters of semirings with values in a
-monoid. -/
+/-- An additive character trivial at {lean}`x` is trivial at every {lean}`y` with $`y + x = 0`. Over
+an additive group this says $`\psi (-x) = 1`; the statement needs neither negation in the domain nor
+inverses in the codomain, so it also applies to characters of semirings with values in a monoid. -/
 theorem AddChar.map_eq_one_of_add_eq_zero {A M : Type*} [AddMonoid A] [Monoid M]
     (ψ : AddChar A M) {x y : A} (hx : ψ x = 1) (hxy : y + x = 0) : ψ y = 1 :=
   calc ψ y = ψ y * ψ x := by rw [hx, mul_one]
     _ = 1 := by rw [← AddChar.map_add_eq_mul, hxy, AddChar.map_zero_eq_one]
 
-/-- The values of an additive character at `a` and `-a` multiply to `1`, in any monoid. -/
+/-- The values of an additive character at {lean}`a` and $`-a` multiply to $`1`, in any monoid. -/
 @[simp]
 theorem AddChar.map_mul_map_neg {A M : Type*} [AddGroup A] [Monoid M] (ψ : AddChar A M) (a : A) :
     ψ a * ψ (-a) = 1 := by
   rw [← AddChar.map_add_eq_mul, add_neg_cancel, AddChar.map_zero_eq_one]
 
-/-- The values of an additive character at `-a` and `a` multiply to `1`, in any monoid. -/
+/-- The values of an additive character at $`-a` and {lean}`a` multiply to $`1`, in any monoid. -/
 @[simp]
 theorem AddChar.map_neg_mul_map {A M : Type*} [AddGroup A] [Monoid M] (ψ : AddChar A M) (a : A) :
     ψ (-a) * ψ a = 1 := by
   rw [← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
 
-/-- Evaluating a character-valued additive character `χ : AddChar I (AddChar G M)` at `-i` and `x`
-yields `(χ i x)⁻¹`. -/
+/-- Evaluating a character-valued additive character {lean}`χ : AddChar I (AddChar G M)` at $`-i`
+and {lean}`x` yields {lean}`(χ i x)⁻¹`. -/
 @[simp]
 theorem AddChar.map_neg_apply {I G M : Type*} [AddGroup I] [AddMonoid G] [DivisionCommMonoid M]
     (χ : AddChar I (AddChar G M)) (i : I) (x : G) : χ (-i) x = (χ i x)⁻¹ :=
@@ -176,9 +183,9 @@ theorem AddChar.exists_ne_of_separates {I G M : Type*} [AddGroup G] [Monoid M]
     (hxy : x ≠ y) : ∃ i : I, χ i x ≠ χ i y := by
   simpa [Function.ne_iff] using (injective_pi_toAddMonoidHom_of_separates hsep).ne hxy
 
-/-- **The Galois action on an additive character.** If `ψ ^ n = 1` and a monoid endomorphism `σ`
-of a domain sends a primitive `n`-th root of unity `ζ` to `ζ ^ c`, then `σ ∘ ψ = ψ ^ c`: every
-value of `ψ` is a power of `ζ`. -/
+/-- *The Galois action on an additive character.* If $`\psi^n = 1` and a monoid endomorphism
+{lean}`σ` of a domain sends a primitive {lean}`n`-th root of unity {lean}`ζ` to $`\zeta^c`, then
+$`\sigma \circ \psi = \psi^c`: every value of {lean}`ψ` is a power of {lean}`ζ`. -/
 theorem MonoidHom.compAddChar_eq_pow {A S : Type*} [AddMonoid A] [CommRing S] [IsDomain S]
     {ψ : AddChar A S} {n : ℕ} [NeZero n] (hψ : ψ ^ n = 1) {ζ : S} (hζ : IsPrimitiveRoot ζ n)
     {σ : S →* S} {c : ℕ} (hσ : σ ζ = ζ ^ c) : σ.compAddChar ψ = ψ ^ c := by

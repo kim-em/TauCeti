@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.CoaugmentedBar
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Completed.LengthBound
 
+set_option doc.verso true
+
 /-!
 # Completing finite-arity bar differentials
 
-If an `A∞` algebra has no operations above arity `c + 1`, its coaugmented bar
+If an $`A_\infty` algebra has no operations above arity $`c + 1`, its coaugmented bar
 differential extends to the product of all tensor powers. The resulting linear
 endomorphism is square-zero, agrees with the finite bar differential, and lowers
-the descending length filtration by at most `c`. It is independent of the chosen
+the descending length filtration by at most $`c`. It is independent of the chosen
 arity bound and is unique among extensions admitting any uniform length bound.
 
 The completed co-Leibniz identity is separate from this square-zero linear extension.
@@ -22,8 +24,8 @@ Arbitrary unbounded-arity operations require additional convergence data to defi
 an endomorphism of this product.
 
 The bar convention follows Getzler--Jones, *A-infinity algebras and the cyclic bar
-complex*, Sections 1--2, and Keller, *Introduction to A-infinity algebras and modules*,
-Section 3.6. The completion follows Loday--Vallette, *Algebraic Operads*, Chapters 9--10.
+complex*, Sections 1--2, and Keller, _Introduction to A-infinity algebras and modules_,
+Section 3.6. The completion follows Loday--Vallette, _Algebraic Operads_, Chapters 9--10.
 -/
 
 public section
@@ -44,13 +46,13 @@ theorem hasLengthBound_coaugmentedBarDifferential (𝒜 : AInfinityAlgebra R A) 
       𝒜.taylor_comp_of_eq_zero_of_m_eq_zero n (h𝒜 n.val hn)
 
 /-- The finite-prefix extension of the coaugmented bar differential to completed tensor words.
-When operations above arity `c + 1` vanish, it agrees with the original differential on finite
+When operations above arity $`c + 1` vanish, it agrees with the original differential on finite
 words and squares to zero. -/
 noncomputable def completedBarDifferential (𝒜 : AInfinityAlgebra R A) (c : ℕ) :
     CompletedTensorWords R A →ₗ[R] CompletedTensorWords R A :=
   CompletedTensorWords.extend c 𝒜.coaugmentedBarDifferential
 
-/-- The completed bar differential is the finite-prefix extension at length bound `c`. -/
+/-- The completed bar differential is the finite-prefix extension at length bound {lean}`c`. -/
 theorem completedBarDifferential_def (𝒜 : AInfinityAlgebra R A) (c : ℕ) :
     𝒜.completedBarDifferential c =
       CompletedTensorWords.extend c 𝒜.coaugmentedBarDifferential := by
@@ -73,7 +75,7 @@ theorem completedBarDifferential_coe (𝒜 : AInfinityAlgebra R A) (c : ℕ)
   rw [completedBarDifferential_def]
   exact CompletedTensorWords.extend_coe c _ (𝒜.hasLengthBound_coaugmentedBarDifferential c h𝒜) x
 
-/-- The completed bar differential lowers the descending length filtration by at most `c`. -/
+/-- The completed bar differential lowers the descending length filtration by at most {lean}`c`. -/
 theorem map_completedBarDifferential_filtration_le (𝒜 : AInfinityAlgebra R A) (c : ℕ)
     (n : ℕ) :
     Submodule.map (𝒜.completedBarDifferential c)

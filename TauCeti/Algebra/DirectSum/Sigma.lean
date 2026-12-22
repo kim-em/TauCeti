@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Data.DFinsupp.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining an internal direct sum by decompositions of its summands
 
-If a module `M` is identified with an external direct sum `⨁ i, N i`, and each summand `N i` is
-in turn the internal direct sum of a family of submodules `B i j`, then `M` is the internal direct
-sum of the images of all the `B i j`, indexed by the pairs `⟨i, j⟩` of the sigma type. This is the
-step that iterates a decomposition, as in building a basis adapted to a chain of subgroups one
-link at a time.
+If a module $`M` is identified with an external direct sum $`\bigoplus i, N i`, and each summand
+$`N(i)` is in turn the internal direct sum of a family of submodules $`B(i, j)`, then $`M` is the
+internal direct sum of the images of all the $`B(i, j)`, indexed by the pairs $`\langle i, j\rangle`
+of the sigma type. This is the step that iterates a decomposition, as in building a basis adapted to
+a chain of subgroups one link at a time.
 
 ## Main results
 
-* `DirectSum.sigmaLcurryEquiv_symm_apply`: componentwise evaluation of the inverse of
-  `DirectSum.sigmaLcurryEquiv`.
-* `LinearEquiv.isInternal_sigma_map`: the images of the `B i j` form an internal direct sum.
+* {forward}`DirectSum.sigmaLcurryEquiv_symm_apply`: componentwise evaluation of the inverse of
+  {name}`DirectSum.sigmaLcurryEquiv`.
+* {forward}`LinearEquiv.isInternal_sigma_map`: the images of the $`B(i, j)` form an internal direct
+  sum.
 -/
 
 public section
 
 open scoped DirectSum
 
-/-- Componentwise evaluation of the inverse of `DirectSum.sigmaLcurryEquiv`. -/
+/-- Componentwise evaluation of the inverse of {name}`DirectSum.sigmaLcurryEquiv`. -/
 @[simp]
 theorem DirectSum.sigmaLcurryEquiv_symm_apply (A : Type*) {ι : Type*} {α : ι → Type*}
     {δ : ∀ i, α i → Type*} [Semiring A] [DecidableEq ι]
@@ -39,10 +43,10 @@ theorem DirectSum.sigmaLcurryEquiv_symm_apply (A : Type*) {ι : Type*} {α : ι 
   rw [sigmaLcurryEquiv, DFinsupp.sigmaCurryLEquiv_symm_apply, DFinsupp.sigmaCurryEquiv_symm_apply,
     DFinsupp.sigmaUncurry_apply]
 
-/-- **Refining a decomposition by decompositions of its summands.** If `E` identifies the
-external direct sum `⨁ i, N i` with `M`, and each `N i` is the internal direct sum of a family
-`B i`, then `M` is the internal direct sum of the images of all the `B i j` in `M`, indexed by the
-pairs `⟨i, j⟩`. -/
+/-- *Refining a decomposition by decompositions of its summands.* If {lean}`E` identifies the
+external direct sum {lean}`⨁ i, N i` with {lean}`M`, and each $`N(i)` is the internal direct sum of
+a family $`B(i)`, then {lean}`M` is the internal direct sum of the images of all the $`B(i, j)` in
+{lean}`M`, indexed by the pairs $`\langle i, j\rangle`. -/
 theorem LinearEquiv.isInternal_sigma_map {R ι M : Type*} [Semiring R] [DecidableEq ι]
     [AddCommMonoid M] [Module R M] {N : ι → Type*} [∀ i, AddCommMonoid (N i)]
     [∀ i, Module R (N i)] {κ : ι → Type*} [∀ i, DecidableEq (κ i)]

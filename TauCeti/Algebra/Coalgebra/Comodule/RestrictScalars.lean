@@ -8,27 +8,30 @@ module
 public import TauCeti.Algebra.Coalgebra.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.Cat
 public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for comodules over a base-changed coalgebra
 
-A comodule over `A ⊗[R] C` can be regarded as a `C`-comodule over `R`, without
+A comodule over $`A \otimes_{R} C` can be regarded as a $`C`-comodule over $`R`, without
 changing its carrier. Its coaction uses the tensor cancellation equivalence
-`M ⊗[A] (A ⊗[R] C) ≃ M ⊗[R] C`. Invariant vectors are unchanged.
+$`M \otimes_{A} (A \otimes_{R} C) \simeq M \otimes_{R} C`. Invariant vectors are unchanged.
 This permits exactness of invariants to be transported to an extension field,
 even when a finite-dimensional representation becomes infinite dimensional after
 restriction to the original field.
 
-`ComoduleCat.restrictScalars` packages the construction as a functor between the
-categories of all comodules. It restricts the module action along `algebraMap R A`
-and preserves the underlying carriers and functions.
+{forward (full := TauCeti.ComoduleCat.restrictScalars)}`ComoduleCat.restrictScalars` packages the
+construction as a functor between the categories of all comodules. It restricts the module action
+along {name}`algebraMap` from $`R` to $`A` and preserves the underlying carriers and functions.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2, change of base ring.
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2, change of base ring.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 
-The tensor comparison is Mathlib's `TensorProduct.AlgebraTensorModule.cancelBaseChange`.
+The tensor comparison is Mathlib's {name}`TensorProduct.AlgebraTensorModule.cancelBaseChange`.
 -/
 
 public section
@@ -110,7 +113,7 @@ theorem restrictScalars_coact :
   (rfl)
 
 /-- Restriction of scalars preserves the equation defining a vector of a prescribed
-coalgebra weight. In particular it preserves invariant vectors when the weight is `1`. -/
+coalgebra weight. In particular it preserves invariant vectors when the weight is $`1`. -/
 @[simp]
 theorem restrictScalarsCoact_eq_tmul_iff (m : M) (c : C) :
     restrictScalarsCoact (R := R) (A := A) (C := C) m = m ⊗ₜ[R] c ↔
@@ -195,8 +198,8 @@ variable (R : Type u) (A : Type v) (C : Type w)
   [CommSemiring R] [CommSemiring A] [Algebra R A]
   [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
-/-- Regard a comodule over `A ⊗[R] C` as a `C`-comodule over `R`, restricting the module
-scalars and cancelling scalar extension in its coaction. Underlying carriers and morphism
+/-- Regard a comodule over $`A \otimes_{R} C` as a {lean}`C`-comodule over {lean}`R`, restricting
+the module scalars and cancelling scalar extension in its coaction. Underlying carriers and morphism
 functions are unchanged; no finiteness assumption on the comodule is needed. -/
 -- Expose the object carrier so vectors and morphism functions retain their original types.
 @[expose]
@@ -226,7 +229,7 @@ noncomputable def restrictScalars :
     let _ := IsScalarTower.of_compHom R A P
     exact Comodule.Hom.restrictScalars_comp g f
 
-/-- The restricted object uses the module action induced by `algebraMap R A` and the
+/-- The restricted object uses the module action induced by {lean}`algebraMap R A` and the
 coaction given by tensor cancellation. -/
 @[simp]
 theorem restrictScalars_obj (M : ComoduleCat.{v, max v w, x} A (A ⊗[R] C)) :
@@ -237,7 +240,7 @@ theorem restrictScalars_obj (M : ComoduleCat.{v, max v w, x} A (A ⊗[R] C)) :
        of R C M) :=
   (rfl)
 
-/-- The restricted scalar action is the original action through `algebraMap R A`. -/
+/-- The restricted scalar action is the original action through {lean}`algebraMap R A`. -/
 @[simp]
 theorem restrictScalars_obj_smul (M : ComoduleCat.{v, max v w, x} A (A ⊗[R] C))
     (r : R) (m : (restrictScalars R A C).obj M) :

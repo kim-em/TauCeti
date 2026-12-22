@@ -10,70 +10,87 @@ public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Group.AddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms as permutations, inner automorphisms, and powers of endomorphism families
 
-The permutation underlying an automorphism, `MulAut.toPerm`, acts as the automorphism does, and
-it determines the automorphism by `MulEquiv.toEquiv_injective`. This moves `orderOf` and cycle
-arguments from automorphisms to permutations.
+The permutation underlying an automorphism, {name}`MulAut.toPerm`, acts as the automorphism does,
+and it determines the automorphism by {name}`MulEquiv.toEquiv_injective`. This moves {name}`orderOf`
+and cycle arguments from automorphisms to permutations.
 
-For groups, conjugating the inner automorphism `MulAut.conj g` by an automorphism `φ` gives
-`MulAut.conj (φ g)`, and transport of automorphisms along an isomorphism, `MulAut.congr`, is
-functorial and carries `MulAut.conj g` to `MulAut.conj (e g)`.
+For groups, conjugating the inner automorphism {name}`MulAut.conj` $`g` by an automorphism
+$`\varphi` gives $`\operatorname{conj}(\varphi(g))`, and transport of automorphisms along an
+isomorphism, {name}`MulAut.congr`, is functorial and carries {name}`MulAut.conj` $`g` to
+{name}`MulAut.conj` $`(e(g))`.
 
-A permutation representation `ρ : Γ →* Equiv.Perm α` restricts, through Mathlib's
-`Equiv.Perm.subtypePerm`, to every subset that each `ρ g` preserves (`MonoidHom.subtypePerm`).
+A permutation representation $`\rho`, a monoid homomorphism from $`\Gamma` to {name}`Equiv.Perm`
+$`\alpha` restricts, through Mathlib's {name}`Equiv.Perm.subtypePerm`, to every subset that each
+$`\rho g` preserves ({forward}`MonoidHom.subtypePerm`).
 
-A family `f : ℕ → M →* M` of endomorphisms of a type with multiplication and a distinguished
-one, indexed additively so that `f 0` is the identity and `f (a + b)` is the composite of `f a`
-and `f b`, is an additive character `AddChar ℕ (Monoid.End M)`. Thus multiplication of indices
-corresponds to powers in the endomorphism monoid: the `m`-th power of `f k` is `f (k * m)`.
-No associativity or identity laws for multiplication on `M` are needed.
+A family $`f \colon \mathbb{N} \to (M \to_{*} M)` of endomorphisms of a type with multiplication
+and a distinguished one, indexed additively so that $`f(0)` is the identity and $`f(a + b)` is the
+composite of $`f(a)` and
+$`f(b)`, is an additive character {name}`AddChar` {lean}`ℕ` ({name}`Monoid.End` $`M`). Thus
+multiplication of indices corresponds to powers in the endomorphism monoid: the $`m`-th power of
+$`f(k)` is $`f(k \cdot m)`. No associativity or identity laws for multiplication on $`M` are needed.
 
-This is the shape of the iteration laws of an iterated Frobenius, `Frob_0 = id` and
-`Frob_(a + b) = Frob_a ∘ Frob_b`, and the lemma packages Mathlib's `AddChar.map_nsmul_eq_pow`
-for that shape once, so that each Chevalley carrier only supplies its two iteration laws.
+This is the shape of the iteration laws of an iterated Frobenius,
+$`\operatorname{Frob}_0 = \operatorname{id}` and
+$`\operatorname{Frob}_{a + b} = \operatorname{Frob}_a \circ \operatorname{Frob}_b`, and the lemma
+packages Mathlib's {name}`AddChar.map_nsmul_eq_pow` for that shape once, so that each Chevalley
+carrier only supplies its two iteration laws.
 
-Over `ℤ`, a family `f : ℤ → M →* M` with `f 0 = id` and `f k ∘ f l = f (k + l)` consists of
-automorphisms, `TauCeti.MulAut.ofHomFamily`, whose products, inverses and powers are again members
-of the family.
+Over $`\mathbb{Z}`, a family $`f`, sending each integer to a multiplicative endomorphism of $`M`
+with $`f(0) = \operatorname{id}` and $`f k \circ f l = f (k + l)` consists of automorphisms,
+{forward}`TauCeti.MulAut.ofHomFamily`, whose products, inverses and powers are again members of the
+family.
 
-Mathlib states multiplication and the identity of the monoid `Function.End α` of self-maps of
-`α` only as equalities of functions (`Function.End.mul_def`, `Function.End.one_def`), and states
-nothing about its powers, which are iterates by definition. This file adds the pointwise forms as
-simp lemmas, mirroring `Equiv.Perm.mul_apply`, `Equiv.Perm.one_apply` and `Equiv.Perm.coe_pow`,
-so that `simp` evaluates `(f * g) a`, `(1 : Function.End α) a` and `(f ^ n) a`, for instance
-after `map_mul`, `map_one` or `map_pow` has rewritten the image under a monoid homomorphism to
-`Function.End α`.
+Mathlib states multiplication and the identity of the monoid {forward_lean}`Function.End α` of
+self-maps of $`\alpha` only as equalities of functions ({name}`Function.End.mul_def`,
+{name}`Function.End.one_def`), and states nothing about its powers, which are iterates by
+definition. This file adds the pointwise forms as simp lemmas, mirroring
+{name}`Equiv.Perm.mul_apply`, {name}`Equiv.Perm.one_apply` and {name}`Equiv.Perm.coe_pow`, so that
+{tactic}`simp` evaluates $`(f \cdot g)(a)`, {forward_lean}`(1 : Function.End α) a` and $`(f^n) a`,
+for instance after {name}`map_mul`, {name}`map_one` or {name}`map_pow` has rewritten the image under
+a monoid homomorphism to {forward_lean}`Function.End α`.
 
 ## Main definitions
 
-* `MonoidHom.subtypePerm`: the restriction of a permutation representation to an invariant
+* {forward}`MonoidHom.subtypePerm`: the restriction of a permutation representation to an invariant
   subset.
-* `MonoidHom.restrictMulAut`: restriction of a group action to a stable subgroup.
-* `TauCeti.MulAut.ofHomFamily`: the automorphisms given by a `ℤ`-indexed family of endomorphisms
-  that is additive in the index.
+* {forward}`MonoidHom.restrictMulAut`: restriction of a group action to a stable subgroup.
+* {forward}`TauCeti.MulAut.ofHomFamily`: the automorphisms given by a $`\mathbb{Z}`-indexed family
+  of endomorphisms that is additive in the index.
 
 ## Main results
 
-* `MulAut.toPerm_apply`: the permutation underlying an automorphism applies as the automorphism.
-* `MonoidHom.iterate_mulAut_orderOf_apply`: iterating the automorphism `φ g` for `orderOf g` steps
-  is the identity.
-* `MulAut.mul_conj_mul_inv`: `φ * conj g * φ⁻¹ = conj (φ g)`.
-* `MulAut.congr_conj`: transport along an isomorphism `e` sends `conj g` to `conj (e g)`.
-* `MulAut.congr_refl`, `MulAut.congr_symm`, `MulAut.congr_trans`: functoriality of `MulAut.congr`.
-* `Monoid.End.one_eq_id`, `Monoid.End.mul_eq_comp`: identification of the monoid unit and
-  multiplication on `Monoid.End M` with `MonoidHom.id` and `MonoidHom.comp`.
-* `Function.End.mul_apply`, `Function.End.one_apply`, `Function.End.pow_apply`:
-  `(f * g) a = f (g a)`, `(1 : Function.End α) a = a` and `(f ^ n) a = f^[n] a`.
-* `TauCeti.iterate_map_pow_eq_pow_pow_mul`: if `f z = z ^ a`, then
-  `f^[k] (z ^ n) = z ^ (a ^ k * n)`.
-* `IsOfFinOrder.iterate_map_eq_self_iff_modEq`: if `f z = z ^ a` and `z` has finite order, then
-  `f^[k]` fixes `z` exactly when `a ^ k ≡ 1 [MOD orderOf z]`.
-* `TauCeti.Monoid.End.pow_eq_of_add_eq_comp`: `f k ^ m = f (k * m)` in `Monoid.End M`.
-* `TauCeti.MulAut.ofHomFamily_mul`, `TauCeti.MulAut.ofHomFamily_inv`,
-  `TauCeti.MulAut.ofHomFamily_pow`: products, inverses and powers within such a family.
+* {forward}`MulAut.toPerm_apply`: the permutation underlying an automorphism applies as the
+  automorphism.
+* {forward}`MonoidHom.iterate_mulAut_orderOf_apply`: iterating the automorphism $`\varphi g` for
+  $`\operatorname{orderOf}(g)` steps is the identity.
+* {forward}`MulAut.mul_conj_mul_inv`:
+  $`\varphi \cdot \operatorname{conj}(g) \cdot \varphi^{-1} = \operatorname{conj}(\varphi(g))`.
+* {forward}`MulAut.congr_conj`: transport along an isomorphism $`e` sends $`\operatorname{conj}(g)`
+  to $`\operatorname{conj}(e(g))`.
+* {forward}`MulAut.congr_refl`, {forward}`MulAut.congr_symm`, {forward}`MulAut.congr_trans`:
+  functoriality of {name}`MulAut.congr`.
+* {forward}`Monoid.End.one_eq_id`, {forward}`Monoid.End.mul_eq_comp`: identification of the monoid
+  unit and multiplication on {name}`Monoid.End` $`M` with {name}`MonoidHom.id` and
+  {name}`MonoidHom.comp`.
+* {forward}`Function.End.mul_apply`, {forward}`Function.End.one_apply`,
+  {forward}`Function.End.pow_apply`: $`(f \cdot g)(a) = f(g(a))`,
+  {forward_lean}`(1 : Function.End α) a = a` and $`(f^n) a = f^n a`.
+* {forward}`TauCeti.iterate_map_pow_eq_pow_pow_mul`: if $`f z = z^a`, then
+  $`f^k (z^n) = z^{a^k \cdot n}`.
+* {forward}`IsOfFinOrder.iterate_map_eq_self_iff_modEq`: if $`f z = z^a` and $`z` has finite order,
+  then $`f^k` fixes $`z` exactly when $`a^k \equiv 1 \pmod{\operatorname{orderOf}(z)}`.
+* {forward}`TauCeti.Monoid.End.pow_eq_of_add_eq_comp`: $`f(k)^m = f(k \cdot m)` in
+  {name}`Monoid.End` $`M`.
+* {forward}`TauCeti.MulAut.ofHomFamily_mul`, {forward}`TauCeti.MulAut.ofHomFamily_inv`,
+  {forward}`TauCeti.MulAut.ofHomFamily_pow`: products, inverses and powers within such a family.
 -/
 
 public section
@@ -115,7 +132,7 @@ instance {M : Type*} [Mul M] : IsOneApplyEqSelf (MulAut M) where
 instance {M : Type*} [Mul M] : IsMulApplyEqComp (MulAut M) where
   mul_apply_eq_comp := mul_apply M
 
-/-- Iterating the automorphism `φ g` for `orderOf g` steps is the identity. -/
+/-- Iterating the automorphism {lean}`φ g` for {lean}`orderOf g` steps is the identity. -/
 @[simp]
 theorem _root_.MonoidHom.iterate_mulAut_orderOf_apply {G M : Type*} [Monoid G] [Mul M]
     (φ : G →* MulAut M) (g : G) (x : M) :
@@ -126,14 +143,14 @@ section Group
 
 variable {G H K : Type*} [Group G] [Group H] [Group K]
 
-/-- Conjugating the inner automorphism by `g` by an automorphism `φ` gives the inner automorphism
-by `φ g`. -/
+/-- Conjugating the inner automorphism by {lean}`g` by an automorphism {lean}`φ` gives the inner
+automorphism by {lean}`φ g`. -/
 theorem mul_conj_mul_inv (φ : MulAut G) (g : G) : φ * conj g * φ⁻¹ = conj (φ g) := by
   ext x
   simp
 
-/-- Transporting the inner automorphism by `g` along an isomorphism `e` gives the inner
-automorphism by `e g`. -/
+/-- Transporting the inner automorphism by {lean}`g` along an isomorphism {lean}`e` gives the inner
+automorphism by {lean}`e g`. -/
 theorem congr_conj (e : G ≃* H) (g : G) : congr e (conj g) = conj (e g) := by
   ext x
   simp
@@ -162,7 +179,7 @@ open Equiv
 
 variable {Γ α : Type*} [MulOneClass Γ]
 
-/-- The restriction of a permutation representation to a subset that every `ρ g` preserves. -/
+/-- The restriction of a permutation representation to a subset that every $`\rho g` preserves. -/
 def subtypePerm (ρ : Γ →* Perm α) (p : α → Prop) (h : ∀ g x, p (ρ g x) ↔ p x) :
     Γ →* Perm {x // p x} where
   toFun g := (ρ g).subtypePerm (h g)
@@ -180,7 +197,7 @@ theorem subtypePerm_apply_coe (ρ : Γ →* Perm α) (p : α → Prop) (h : ∀ 
 
 variable {N Q : Type*} [Group N] [Group Q]
 
-/-- Restrict a group action `φ : Q →* MulAut N` to a `φ`-stable subgroup `H ≤ N`. -/
+/-- Restrict a group action {lean}`φ : Q →* MulAut N` to a {lean}`φ`-stable subgroup $`H \le N`. -/
 def restrictMulAut (φ : Q →* MulAut N) (H : Subgroup N)
     (hH : ∀ (q : Q) {x : N}, x ∈ H → φ q x ∈ H) : Q →* MulAut H where
   toFun q :=
@@ -195,15 +212,16 @@ def restrictMulAut (φ : Q →* MulAut N) (H : Subgroup N)
   map_one' := by ext x; exact congrArg (· x.val) (map_one φ)
   map_mul' q₁ q₂ := by ext x; simp
 
-/-- Evaluating `MonoidHom.restrictMulAut` agrees with `φ` on the underlying group `N`. -/
+/-- Evaluating {name}`MonoidHom.restrictMulAut` agrees with {lean}`φ` on the underlying group
+{lean}`N`. -/
 @[simp]
 theorem restrictMulAut_apply_coe (φ : Q →* MulAut N) (H : Subgroup N)
     (hH : ∀ (q : Q) {x : N}, x ∈ H → φ q x ∈ H) (q : Q) (x : H) :
     (φ.restrictMulAut H hH q x : N) = φ q x :=
   (rfl)
 
-/-- Evaluating the inverse of `MonoidHom.restrictMulAut` agrees with `(φ q).symm` on the
-underlying group `N`. -/
+/-- Evaluating the inverse of {name}`MonoidHom.restrictMulAut` agrees with {lean}`(φ q).symm` on the
+underlying group {lean}`N`. -/
 @[simp]
 theorem restrictMulAut_symm_apply_coe (φ : Q →* MulAut N) (H : Subgroup N)
     (hH : ∀ (q : Q) {x : N}, x ∈ H → φ q x ∈ H) (q : Q) (x : H) :
@@ -216,13 +234,14 @@ namespace Monoid.End
 
 variable {M : Type*} [MulOne M]
 
-/-- The identity element of `Monoid.End M` is `MonoidHom.id M`. -/
-@[to_additive one_eq_id /-- The identity element of `AddMonoid.End M` is `AddMonoidHom.id M`. -/]
+/-- The identity element of {lean}`Monoid.End M` is {lean}`MonoidHom.id M`. -/
+@[to_additive one_eq_id /-- The identity element of {lean}`AddMonoid.End M` is
+{lean}`AddMonoidHom.id M`. -/]
 theorem one_eq_id : (1 : Monoid.End M) = MonoidHom.id M := rfl
 
-/-- Multiplication in `Monoid.End M` is composition `MonoidHom.comp`. -/
+/-- Multiplication in {lean}`Monoid.End M` is composition {name}`MonoidHom.comp`. -/
 @[to_additive mul_eq_comp
-  /-- Multiplication in `AddMonoid.End M` is composition `AddMonoidHom.comp`. -/]
+  /-- Multiplication in {lean}`AddMonoid.End M` is composition {name}`AddMonoidHom.comp`. -/]
 theorem mul_eq_comp (f g : Monoid.End M) : f * g = f.comp g := rfl
 
 end Monoid.End
@@ -231,15 +250,16 @@ namespace Function.End
 
 variable {α : Type*}
 
-/-- Multiplication in `Function.End α` is composition: `(f * g) a = f (g a)`. -/
+/-- Multiplication in {lean}`Function.End α` is composition: {lean}`(f * g) a = f (g a)`. -/
 @[simp]
 theorem mul_apply (f g : Function.End α) (a : α) : (f * g) a = f (g a) := rfl
 
-/-- The identity of `Function.End α` is the identity map: `(1 : Function.End α) a = a`. -/
+/-- The identity of {lean}`Function.End α` is the identity map: {lean}`(1 : Function.End α) a = a`.
+-/
 @[simp]
 theorem one_apply (a : α) : (1 : Function.End α) a = a := rfl
 
-/-- Powers in `Function.End α` are iterates: `(f ^ n) a = f^[n] a`. -/
+/-- Powers in {lean}`Function.End α` are iterates: $`(f^n) a = f^n a`. -/
 @[simp]
 theorem pow_apply (f : Function.End α) (n : ℕ) (a : α) : (f ^ n) a = f^[n] a := rfl
 
@@ -249,8 +269,9 @@ namespace TauCeti
 
 variable {M : Type*} [MulOne M]
 
-/-- **Indices multiply under taking powers** in the endomorphism monoid: if `f 0` is the identity
-and `f (a + b) = f a ∘ f b`, then the `m`-th power of `f k` is `f (k * m)`. -/
+/-- *Indices multiply under taking powers* in the endomorphism monoid: if {lean}`f 0` is the
+identity and $`f (a + b) = f a \circ f b`, then the {lean}`m`-th power of {lean}`f k` is
+{lean}`f (k * m)`. -/
 -- `Monoid.End` is definitionally a bundled `MonoidHom`; the `show` picks its composition monoid
 -- structure before the power is elaborated.
 theorem Monoid.End.pow_eq_of_add_eq_comp (f : ℕ → M →* M) (h0 : f 0 = MonoidHom.id M)
@@ -271,8 +292,9 @@ section HomFamily
 variable {N : Type*} [MulOneClass N] (f : ℤ → N →* N)
   (hf : ∀ k l, (f k).comp (f l) = f (k + l)) (h0 : f 0 = MonoidHom.id N)
 
-/-- A family of endomorphisms `f k` with `f k ∘ f l = f (k + l)` and `f 0 = id` consists of
-automorphisms, with `f (-k)` inverse to `f k`. -/
+/-- A family of endomorphisms {lean}`f k` with $`f k \circ f l = f (k + l)` and
+$`f(0) = \operatorname{id}` consists of automorphisms, with {lean}`f (-k)` inverse to {lean}`f k`.
+-/
 def MulAut.ofHomFamily (k : ℤ) : MulAut N :=
   MonoidHom.toMulEquiv (f k) (f (-k)) (by rw [hf, neg_add_cancel, h0])
     (by rw [hf, add_neg_cancel, h0])
@@ -310,8 +332,8 @@ theorem MulAut.ofHomFamily_pow (k : ℤ) (n : ℕ) :
 
 end HomFamily
 
-/-- If a monoid endomorphism `f` sends `z` to `z ^ a`, then its `k`-th iterate sends `z ^ n` to
-`z ^ (a ^ k * n)`. -/
+/-- If a monoid endomorphism {lean}`f` sends {lean}`z` to $`z^a`, then its {lean}`k`-th iterate
+sends $`z^n` to $`z^{a^k \cdot n}`. -/
 theorem iterate_map_pow_eq_pow_pow_mul {M F : Type*} [Monoid M] [FunLike F M M]
     [MonoidHomClass F M M] (f : F) {z : M} {a : ℕ} (hz : f z = z ^ a) (k n : ℕ) :
     f^[k] (z ^ n) = z ^ (a ^ k * n) := by
@@ -319,8 +341,9 @@ theorem iterate_map_pow_eq_pow_pow_mul {M F : Type*} [Monoid M] [FunLike F M M]
   | zero => simp
   | succ k ih => simp [Function.iterate_succ_apply', ih, hz, ← pow_mul, pow_succ', mul_assoc]
 
-/-- Let `f` be a monoid endomorphism that sends an element `z` of finite order to `z ^ a`. Then the
-`k`-th iterate of `f` fixes `z` exactly when `a ^ k ≡ 1` modulo the order of `z`. -/
+/-- Let {lean}`f` be a monoid endomorphism that sends an element {lean}`z` of finite order to
+$`z^a`. Then the {lean}`k`-th iterate of {lean}`f` fixes {lean}`z` exactly when $`a^k \equiv 1`
+modulo the order of {lean}`z`. -/
 theorem _root_.IsOfFinOrder.iterate_map_eq_self_iff_modEq {M F : Type*} [Monoid M] [FunLike F M M]
     [MonoidHomClass F M M] (f : F) {z : M} {a : ℕ} (hz : IsOfFinOrder z) (hfz : f z = z ^ a)
     (k : ℕ) : f^[k] z = z ↔ a ^ k ≡ 1 [MOD orderOf z] := by

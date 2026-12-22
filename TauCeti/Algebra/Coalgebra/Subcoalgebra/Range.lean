@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Map
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Structure
 
+set_option doc.verso true
+
 /-!
 # The surjection onto the image coalgebra
 
-For a coalgebra map `f : C →ₗc[R] D`, the subcoalgebra `(⊤ : Subcoalgebra R C).map f`
-is its range. When this subcoalgebra and the target are flat, the range inherits a
-coalgebra structure and `f` factors through it by a surjective coalgebra map.
-This is the coalgebra factorization underlying the image of corestriction on comodules.
+For a coalgebra map $`f` from $`C` to $`D` over $`R`, the subcoalgebra $`f(\top)`, the image
+under {name (full := TauCeti.Subcoalgebra.map)}`Subcoalgebra.map` of the top subcoalgebra of
+$`C`, is its range. When this subcoalgebra and the target are flat, the range inherits a
+coalgebra structure and $`f` factors through it by a surjective coalgebra map. This is the
+coalgebra factorization underlying the image of corestriction on comodules.
 -/
 
 public section

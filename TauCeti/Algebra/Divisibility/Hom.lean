@@ -7,31 +7,40 @@ module
 
 public import Mathlib.Algebra.Divisibility.Hom
 public import Mathlib.Algebra.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of power divisibility along monoid homomorphisms
 
-If `h : A → B` is a monoid homomorphism between commutative monoids, `h ξ` is regular in `B`, and
-divisibility by `ξ` descends along `h` (`h ξ ∣ h a → ξ ∣ a`), then divisibility by every power
-`ξ ^ n` descends along `h` (`h ξ ^ n ∣ h a → ξ ^ n ∣ a`).
+If $`h : A \to B` is a monoid homomorphism between commutative monoids, $`h \xi` is regular in $`B`,
+and divisibility by $`\xi` descends along $`h` ($`h \xi \mid h a \to \xi \mid a`), then divisibility
+by every power $`\xi^n` descends along $`h` ($`h \xi^n \mid h a \to \xi^n \mid a`).
 
 ## Main results
 
-* `TauCeti.pow_dvd_of_map_pow_dvd`: power-divisibility descent along a `MonoidHomClass`.
+* {forward}`TauCeti.pow_dvd_of_map_pow_dvd`: power-divisibility descent along a
+  {name}`MonoidHomClass`.
 
 ## References
 
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean`
-  (`New.Period.xi_pow_dvd_of_algebraMap_BPlus_dvd`).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (the source's lemma
+  that a power of $`\xi` divides an element when it divides that element's image under the algebra
+  map into $`B^+`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `h ξ` is regular and `h ξ ∣ h a → ξ ∣ a`, then `h ξ ^ n ∣ h a → ξ ^ n ∣ a` for all `n`. -/
+/-- If {lean}`h ξ` is regular and {lean}`h ξ ∣ h a → ξ ∣ a`, then {lean}`h ξ ^ n ∣ h a → ξ ^ n ∣ a`
+for all {lean}`n`. -/
 theorem pow_dvd_of_map_pow_dvd {F A B : Type*} [CommMonoid A] [CommMonoid B] [FunLike F A B]
     [MonoidHomClass F A B] (h : F) {ξ : A} (hreg : IsRegular (h ξ))
     (h1 : ∀ a : A, h ξ ∣ h a → ξ ∣ a) : ∀ {n : ℕ} {a : A}, h ξ ^ n ∣ h a → ξ ^ n ∣ a

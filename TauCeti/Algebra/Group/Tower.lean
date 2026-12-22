@@ -7,59 +7,69 @@ module
 
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.GroupTheory.GroupAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The nonabelian `lim¹` of a tower of groups
+# The nonabelian $`\lim^1` of a tower of groups
 
-A tower of groups `G₀ ← G₁ ← G₂ ← ⋯` is given by its transition homomorphisms
-`rₙ : Gₙ₊₁ →* Gₙ` (`TauCeti.GroupTower`). The product `∏ₙ Gₙ` acts on the set `∏ₙ Gₙ` by
-`(g • h)ₙ = gₙ hₙ rₙ(gₙ₊₁)⁻¹`. The stabilizer of the identity family is the subgroup `lim G` of
-compatible families, and the orbit set of this action is the *nonabelian* `lim¹ G` of Bousfield
-and Kan. It is only a pointed set, pointed by the orbit of the identity family, and it vanishes
-exactly when the action is transitive, for instance when every transition map is surjective.
+A tower of groups $`G_0 \leftarrow G_1 \leftarrow G_2 \leftarrow \cdots` is given by its transition
+homomorphisms $`r_n` from $`G_{n+1}` to $`G_n` ({forward}`TauCeti.GroupTower`). The product
+$`\prod_n G_n` acts on the set $`\prod_n G_n` by $`(g \cdot h)_n = g_n h_n r_n(g_{n+1})^{-1}`. The
+stabilizer of the identity family is the subgroup $`\lim G` of compatible families, and the orbit
+set of this action is the _nonabelian_ $`\lim^1 G` of Bousfield and Kan. It is only a pointed set,
+pointed by the orbit of the identity family, and it vanishes exactly when the action is transitive,
+for instance when every transition map is surjective.
 
 These are the terms of the Milnor sequence for the components of a homotopy limit of a tower of
-spaces, such as the mapping space out of a CW complex along its skeleta: there `Gₙ` is the
-fundamental group of the `n`-th stage at a chosen compatible family of base points.
+spaces, such as the mapping space out of a CW complex along its skeleta: there $`G_n` is the
+fundamental group of the $`n`-th stage at a chosen compatible family of base points.
 
-Algebraically, the orbit of an arbitrary family of group elements `x : ∀ n, G n` (with no
-compatibility condition) may serve as the reference orbit instead of that of `1`. Changing the
-reference to `x` replaces the transition maps by their conjugates `gₙ₊₁ ↦ xₙ rₙ(gₙ₊₁) xₙ⁻¹`
-(`TauCeti.GroupTower.conj`); right translation by `x⁻¹` identifies the two orbit sets, sending the
-orbit of `x` to the base point (`TauCeti.GroupTower.limOneEquivConj`), and the stabilizer of `x`
-is the limit of the conjugated tower (`TauCeti.GroupTower.stabilizer_eq_lim_conj`).
+Algebraically, the orbit of an arbitrary family of group elements $`x \in \prod_n G_n` (with no
+compatibility condition) may serve as the reference orbit instead of that of $`1`. Changing the
+reference to $`x` replaces the transition maps by their conjugates
+$`g_{n+1} \mapsto x_n r_n(g_{n+1}) x_n^{-1}` ({forward}`TauCeti.GroupTower.conj`); right translation
+by $`x^{-1}` identifies the two orbit sets, sending the orbit of $`x` to the base point
+({forward}`TauCeti.GroupTower.limOneEquivConj`), and the stabilizer of $`x` is the limit of the
+conjugated tower ({forward}`TauCeti.GroupTower.stabilizer_eq_lim_conj`).
 
 When the groups are abelian this orbit set is the cokernel of the shift map
-`gₙ ↦ gₙ rₙ(gₙ₊₁)⁻¹`; for towers of modules this comparison with `TauCeti.ModuleTower.limOne` is
-`TauCeti.ModuleTower.groupTowerLimOneEquiv`.
+$`g_n \mapsto g_n r_n(g_{n+1})^{-1}`; for towers of modules this comparison with
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Tower.Basic")}`TauCeti.ModuleTower.limOne` is
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Tower.GroupTower")}`TauCeti.ModuleTower.groupTowerLimOneEquiv`.
 
 ## Main definitions
 
-* `TauCeti.GroupTower`: a tower of groups, given by its transition homomorphisms.
-* `TauCeti.GroupTower.Twisted`: the product `∏ₙ Gₙ` with the twisted action of `∏ₙ Gₙ`.
-* `TauCeti.GroupTower.lim`: the subgroup of compatible families, with its coordinate projections
-  `TauCeti.GroupTower.proj` and the universal property `TauCeti.GroupTower.lift`.
-* `TauCeti.GroupTower.limOne`: the orbit set of the twisted action, pointed by the orbit of `1`.
-* `TauCeti.GroupTower.Hom`: morphisms of towers, with the induced maps `Hom.limMap` and
-  `Hom.limOneMap`.
-* `TauCeti.GroupTower.conj`: the tower conjugated by a family of elements.
+* {forward}`TauCeti.GroupTower`: a tower of groups, given by its transition homomorphisms.
+* {forward}`TauCeti.GroupTower.Twisted`: the product $`\prod_n G_n` with the twisted action of
+  $`\prod_n G_n`.
+* {forward}`TauCeti.GroupTower.lim`: the subgroup of compatible families, with its coordinate
+  projections {forward}`TauCeti.GroupTower.proj` and the universal property
+  {forward}`TauCeti.GroupTower.lift`.
+* {forward}`TauCeti.GroupTower.limOne`: the orbit set of the twisted action, pointed by the orbit of
+  $`1`.
+* {forward}`TauCeti.GroupTower.Hom`: morphisms of towers, with the induced maps
+  {forward (full := TauCeti.GroupTower.Hom.limMap)}`Hom.limMap` and
+  {forward (full := TauCeti.GroupTower.Hom.limOneMap)}`Hom.limOneMap`.
+* {forward}`TauCeti.GroupTower.conj`: the tower conjugated by a family of elements.
 
 ## Main statements
 
-* `TauCeti.GroupTower.stabilizer_one`: the stabilizer of the identity family is `lim G`.
-* `TauCeti.GroupTower.limOne_mk_eq_mk_iff`: two families have the same class in `lim¹ G` exactly
-  when the action of some `g` carries one to the other.
-* `TauCeti.GroupTower.isPretransitive_of_surjective`: if every transition map is surjective, the
-  twisted action is transitive.
-* `TauCeti.GroupTower.subsingleton_limOne_of_surjective`: towers with surjective transition maps
-  have trivial `lim¹`.
-* `TauCeti.GroupTower.limOneEquivConj`: change of the reference family.
+* {forward}`TauCeti.GroupTower.stabilizer_one`: the stabilizer of the identity family is $`\lim G`.
+* {forward}`TauCeti.GroupTower.limOne_mk_eq_mk_iff`: two families have the same class in $`\lim^1 G`
+  exactly when the action of some $`g` carries one to the other.
+* {forward}`TauCeti.GroupTower.isPretransitive_of_surjective`: if every transition map is
+  surjective, the twisted action is transitive.
+* {forward}`TauCeti.GroupTower.subsingleton_limOne_of_surjective`: towers with surjective transition
+  maps have trivial $`\lim^1`.
+* {forward}`TauCeti.GroupTower.limOneEquivConj`: change of the reference family.
 
 ## References
 
-* A. K. Bousfield and D. M. Kan, *Homotopy limits, completions and localizations*, Lecture Notes
+* A. K. Bousfield and D. M. Kan, _Homotopy limits, completions and localizations_, Lecture Notes
   in Mathematics 304, Springer, 1972, Chapter IX, §2.
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Section VI.2.
 -/
 
@@ -69,8 +79,8 @@ namespace TauCeti
 
 universe u v w
 
-/-- A tower of groups `G₀ ← G₁ ← G₂ ← ⋯`, given by its transition homomorphisms
-`Gₙ₊₁ →* Gₙ`. -/
+/-- A tower of groups $`G_0 \leftarrow G_1 \leftarrow G_2 \leftarrow \cdots`, given by its
+transition homomorphisms from $`G_{n+1}` to $`G_n`. -/
 abbrev GroupTower (G : ℕ → Type u) [∀ n, Group (G n)] : Type u :=
   ∀ n, G (n + 1) →* G n
 
@@ -78,10 +88,10 @@ namespace GroupTower
 
 variable {G : ℕ → Type u} [∀ n, Group (G n)] (r : GroupTower G)
 
-/-! ### The twisted action and `lim¹` -/
+/-! ### The twisted action and $`\lim^1` -/
 
-/-- The product `∏ₙ Gₙ` of the groups of a tower `r`, regarded as the set on which `∏ₙ Gₙ` acts
-by `(g • h)ₙ = gₙ hₙ rₙ(gₙ₊₁)⁻¹`. -/
+/-- The product $`\prod_n G_n` of the groups of a tower {lean}`r`, regarded as the set on which
+$`\prod_n G_n` acts by $`(g \cdot h)_n = g_n h_n r_n(g_{n+1})^{-1}`. -/
 @[ext]
 structure Twisted (r : GroupTower G) where
   /-- A family of elements of the groups of the tower, as a point of the twisted action. -/
@@ -89,7 +99,8 @@ structure Twisted (r : GroupTower G) where
   /-- The family of elements underlying a point of the twisted action. -/
   val : ∀ n, G n
 
-/-- The twisted action `(g • h)ₙ = gₙ hₙ rₙ(gₙ₊₁)⁻¹` of `∏ₙ Gₙ` on `∏ₙ Gₙ`. -/
+/-- The twisted action $`(g \cdot h)_n = g_n h_n r_n(g_{n+1})^{-1}` of $`\prod_n G_n` on
+$`\prod_n G_n`. -/
 instance : SMul (∀ n, G n) r.Twisted where
   smul g x := ⟨fun n ↦ g n * x.val n * (r n (g (n + 1)))⁻¹⟩
 
@@ -102,8 +113,8 @@ instance : MulAction (∀ n, G n) r.Twisted where
   one_smul x := by ext n; simp
   mul_smul g g' x := by ext n; simp [mul_assoc]
 
-/-- The limit `lim G` of a tower: the subgroup of families `(gₙ)` with `rₙ(gₙ₊₁) = gₙ` for
-every `n`. -/
+/-- The limit $`\lim G` of a tower: the subgroup of families $`(g_n)` with $`r_n(g_{n+1}) = g_n` for
+every $`n`. -/
 def lim : Subgroup (∀ n, G n) where
   carrier := {g | ∀ n, r n (g (n + 1)) = g n}
   mul_mem' hg hg' n := by simp [hg n, hg' n]
@@ -114,7 +125,7 @@ def lim : Subgroup (∀ n, G n) where
 lemma mem_lim {g : ∀ n, G n} : g ∈ r.lim ↔ ∀ n, r n (g (n + 1)) = g n :=
   Iff.rfl
 
-/-- The projection `lim G →* Gₙ` to the `n`-th coordinate. -/
+/-- The projection {lean}`r.lim →* G n` to the {lean}`n`-th coordinate. -/
 def proj (n : ℕ) : r.lim →* G n :=
   (Pi.evalMonoidHom G n).comp r.lim.subtype
 
@@ -122,8 +133,8 @@ def proj (n : ℕ) : r.lim →* G n :=
 lemma proj_apply (n : ℕ) (g : r.lim) : r.proj n g = (g : ∀ n, G n) n :=
   (rfl)
 
-/-- The transition map carries the `(n + 1)`-st coordinate of a compatible family to its
-`n`-th coordinate. -/
+/-- The transition map carries the $`(n + 1)`-st coordinate of a compatible family to its
+{lean}`n`-th coordinate. -/
 @[simp]
 lemma map_coe_succ (n : ℕ) (g : r.lim) : r n ((g : ∀ n, G n) (n + 1)) = (g : ∀ n, G n) n :=
   g.property n
@@ -137,8 +148,8 @@ section Lift
 
 variable {M : Type*} [MulOneClass M]
 
-/-- The homomorphism into `lim G` determined by homomorphisms `fₙ : M →* Gₙ` with
-`rₙ ∘ fₙ₊₁ = fₙ`: the universal property of the limit. -/
+/-- The homomorphism into $`\lim G` determined by homomorphisms $`f_n` from $`M` to $`G_n` with
+$`r_n \circ f_{n+1} = f_n`: the universal property of the limit. -/
 def lift (f : ∀ n, M →* G n) (hf : ∀ n x, r n (f (n + 1) x) = f n x) : M →* r.lim :=
   (MonoidHom.pi f).codRestrict r.lim fun x n ↦ hf n x
 
@@ -147,30 +158,31 @@ lemma coe_lift_apply (f : ∀ n, M →* G n) (hf : ∀ n x, r n (f (n + 1) x) = 
     (n : ℕ) : (r.lift f hf x : ∀ n, G n) n = f n x :=
   (rfl)
 
-/-- Homomorphisms into `lim G` agree when all their coordinates agree. -/
+/-- Homomorphisms into $`\lim G` agree when all their coordinates agree. -/
 lemma hom_ext {φ ψ : M →* r.lim} (h : ∀ n, (r.proj n).comp φ = (r.proj n).comp ψ) : φ = ψ :=
   MonoidHom.ext fun x ↦ r.lim_ext fun n ↦ DFunLike.congr_fun (h n) x
 
-/-- `lift` is the only homomorphism into `lim G` with coordinates `fₙ`. -/
+/-- {name}`lift` is the only homomorphism into $`\lim G` with coordinates $`f_n`. -/
 lemma eq_lift (f : ∀ n, M →* G n) (hf : ∀ n x, r n (f (n + 1) x) = f n x) {φ : M →* r.lim}
     (h : ∀ n, (r.proj n).comp φ = f n) : φ = r.lift f hf :=
   r.hom_ext fun n ↦ (h n).trans (MonoidHom.ext fun x ↦ by simp)
 
 end Lift
 
-/-- The nonabelian `lim¹` of a tower of groups: the orbit set of the twisted action of `∏ₙ Gₙ`
-on `∏ₙ Gₙ`. It is a pointed set, pointed by the orbit of the identity family. -/
+/-- The nonabelian $`\lim^1` of a tower of groups: the orbit set of the twisted action of
+$`\prod_n G_n` on $`\prod_n G_n`. It is a pointed set, pointed by the orbit of the identity family.
+-/
 abbrev limOne : Type u :=
   MulAction.orbitRel.Quotient (∀ n, G n) r.Twisted
 
-/-- `lim¹` is pointed by the orbit of the identity family. -/
+/-- $`\lim^1` is pointed by the orbit of the identity family. -/
 instance : One r.limOne :=
   ⟨Quotient.mk'' ⟨1⟩⟩
 
 lemma one_def : (1 : r.limOne) = Quotient.mk'' ⟨1⟩ :=
   (rfl)
 
-/-- Two families have the same class in `lim¹` exactly when the twisted action of some family
+/-- Two families have the same class in $`\lim^1` exactly when the twisted action of some family
 carries the second to the first. -/
 theorem limOne_mk_eq_mk_iff {x y : ∀ n, G n} :
     (Quotient.mk'' ⟨x⟩ : r.limOne) = Quotient.mk'' ⟨y⟩ ↔
@@ -194,7 +206,7 @@ theorem isPretransitive_of_surjective (h : ∀ n, Function.Surjective (r n)) :
   obtain ⟨g', hg'⟩ := key y
   exact ⟨g'⁻¹ * g, by rw [mul_smul, hg, ← hg', inv_smul_smul]⟩
 
-/-- Towers with surjective transition maps have trivial `lim¹`. -/
+/-- Towers with surjective transition maps have trivial $`\lim^1`. -/
 theorem subsingleton_limOne_of_surjective (h : ∀ n, Function.Surjective (r n)) :
     Subsingleton r.limOne :=
   have := r.isPretransitive_of_surjective h
@@ -202,8 +214,8 @@ theorem subsingleton_limOne_of_surjective (h : ∀ n, Function.Surjective (r n))
 
 /-! ### Change of the reference family -/
 
-/-- The tower `r` conjugated by a family `x`, with transition maps
-`gₙ₊₁ ↦ xₙ rₙ(gₙ₊₁) xₙ⁻¹`. -/
+/-- The tower {lean}`r` conjugated by a family {lean}`x`, with transition maps
+$`g_{n+1} \mapsto x_n r_n(g_{n+1}) x_n^{-1}`. -/
 def conj (x : ∀ n, G n) : GroupTower G :=
   fun n ↦ (MulAut.conj (x n)).toMonoidHom.comp (r n)
 
@@ -217,8 +229,8 @@ lemma conj_one : r.conj 1 = r := by
   ext n g
   simp
 
-/-- Right translation by `x⁻¹` carries the twisted action of `r` to that of the conjugated tower
-`r.conj x`, and the family `x` to the identity family. -/
+/-- Right translation by $`x^{-1}` carries the twisted action of {lean}`r` to that of the conjugated
+tower {lean}`r.conj x`, and the family {lean}`x` to the identity family. -/
 def twistedEquivConj (x : ∀ n, G n) : r.Twisted ≃ (r.conj x).Twisted where
   toFun y := ⟨y.val * x⁻¹⟩
   invFun y := ⟨y.val * x⟩
@@ -240,8 +252,8 @@ lemma twistedEquivConj_smul (x g : ∀ n, G n) (y : r.Twisted) :
   ext n
   simp [mul_assoc]
 
-/-- The stabilizer of a family `x` under the twisted action of `r` is the limit of the tower
-conjugated by `x`. -/
+/-- The stabilizer of a family {lean}`x` under the twisted action of {lean}`r` is the limit of the
+tower conjugated by {lean}`x`. -/
 theorem stabilizer_eq_lim_conj (x : ∀ n, G n) :
     MulAction.stabilizer (∀ n, G n) (⟨x⟩ : r.Twisted) = (r.conj x).lim := by
   ext g
@@ -254,8 +266,9 @@ theorem stabilizer_eq_lim_conj (x : ∀ n, G n) :
 theorem stabilizer_one : MulAction.stabilizer (∀ n, G n) (⟨1⟩ : r.Twisted) = r.lim := by
   rw [stabilizer_eq_lim_conj, conj_one]
 
-/-- Changing the reference family: right translation by `x⁻¹` identifies `lim¹` of `r` with
-`lim¹` of the conjugated tower `r.conj x`, carrying the class of `x` to the base point. -/
+/-- Changing the reference family: right translation by $`x^{-1}` identifies $`\lim^1` of {lean}`r`
+with $`\lim^1` of the conjugated tower {lean}`r.conj x`, carrying the class of {lean}`x` to the base
+point. -/
 def limOneEquivConj (x : ∀ n, G n) : r.limOne ≃ (r.conj x).limOne :=
   Quotient.congr (r.twistedEquivConj x) fun y z ↦ by
     simp only [MulAction.orbitRel_apply, MulAction.mem_orbit_iff, ← twistedEquivConj_smul]
@@ -280,11 +293,11 @@ lemma limOneEquivConj_mk_self (x : ∀ n, G n) :
 
 variable {H : ℕ → Type v} [∀ n, Group (H n)] {K : ℕ → Type w} [∀ n, Group (K n)]
 
-/-- A morphism of towers of groups: homomorphisms `Gₙ →* Hₙ` commuting with the transition
-maps. -/
+/-- A morphism of towers of groups: homomorphisms from $`G_n` to $`H_n` commuting with the
+transition maps. -/
 @[ext]
 structure Hom (r : GroupTower G) (s : GroupTower H) where
-  /-- The homomorphism between the `n`-th groups of the towers. -/
+  /-- The homomorphism between the {lean}`n`-th groups of the towers. -/
   app (n : ℕ) : G n →* H n
   /-- The homomorphisms commute with the transition maps. -/
   comm (n : ℕ) (g : G (n + 1)) : s n (app (n + 1) g) = app n (r n g)
@@ -312,7 +325,7 @@ lemma Hom.comp_app (f : Hom r s) (f' : Hom s t) (n : ℕ) :
     (f.comp f').app n = (f'.app n).comp (f.app n) :=
   (rfl)
 
-/-- The homomorphism `lim G →* lim H` induced by a morphism of towers. -/
+/-- The homomorphism from $`\lim G` to $`\lim H` induced by a morphism of towers. -/
 def Hom.limMap (f : Hom r s) : r.lim →* s.lim :=
   ((MonoidHom.piMap f.app).comp r.lim.subtype).codRestrict s.lim fun g n ↦ by
     simp [r.mem_lim.1 g.property n]
@@ -330,7 +343,8 @@ lemma Hom.limMap_comp (f : Hom r s) (f' : Hom s t) :
     (f.comp f').limMap = f'.limMap.comp f.limMap :=
   (rfl)
 
-/-- The map `∏ₙ Gₙ → ∏ₙ Hₙ` of twisted products given levelwise by a morphism of towers. -/
+/-- The map $`\prod_n G_n \to \prod_n H_n` of twisted products given levelwise by a morphism of
+towers. -/
 def Hom.twistedMap (f : Hom r s) (x : r.Twisted) : s.Twisted :=
   ⟨fun n ↦ f.app n (x.val n)⟩
 
@@ -345,7 +359,7 @@ lemma Hom.twistedMap_smul (f : Hom r s) (g : ∀ n, G n) (x : r.Twisted) :
   ext n
   simp
 
-/-- The map of pointed sets `lim¹ G → lim¹ H` induced by a morphism of towers. -/
+/-- The map of pointed sets $`\lim^1 G \to \lim^1 H` induced by a morphism of towers. -/
 def Hom.limOneMap (f : Hom r s) : r.limOne → s.limOne :=
   Quotient.map' f.twistedMap fun x y h ↦ by
     obtain ⟨g, rfl⟩ := MulAction.orbitRel_apply.1 h

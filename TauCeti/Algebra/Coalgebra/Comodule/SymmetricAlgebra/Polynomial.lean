@@ -19,54 +19,60 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 public import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.RingTheory.MvPolynomial.Binomial.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial functions on a comodule
 
-Let `V` be a right comodule over a commutative Hopf algebra `H`, with a finite basis `b`
-indexed by `ι`. The polynomial functions on `V` are the symmetric algebra of the dual comodule
-`V*`. Writing them in the coordinates `X i = b*ᵢ` identifies them with `MvPolynomial ι R`, and this
-file transports the comodule structure along that identification.
+Let $`V` be a right comodule over a commutative Hopf algebra $`H`, with a finite basis $`b` indexed
+by $`\iota`. The polynomial functions on $`V` are the symmetric algebra of the dual comodule $`V^*`.
+Writing them in the coordinates $`X_i = b^*_i` identifies them with the polynomial ring
+{name}`MvPolynomial` over $`R` in variables indexed by $`\iota`, and this file transports the
+comodule structure along that identification.
 
-Concretely, the coaction is the algebra homomorphism sending the coordinate `X i` to
-`∑ j, X j ⊗ S(c(b*ᵢ, b j))`, where `c(b*ᵢ, b j)` is a matrix coefficient of `V` and `S` is the
-antipode. On algebra-valued points this is the contragredient action `(g • f)(v) = f(g⁻¹ v)`: a
-point `g` substitutes `∑ j, g(S(c(b*ᵢ, b j))) X j` for `X i`. Every homogeneous component is a
-subcomodule. In prime characteristic, the polynomials in the pth powers of the variables
-also form a subcomodule, without a perfectness hypothesis on the coefficient ring.
+Concretely, the coaction is the algebra homomorphism sending the coordinate $`X_i` to
+$`\sum_j X_j \otimes S(c(b^*_i, b(j)))`, where $`c(b^*_i, b(j))` is a matrix coefficient of $`V` and
+$`S` is the antipode. On algebra-valued points this is the contragredient action
+$`(g \cdot f)(v) = f(g^{-1} v)`: a point $`g` substitutes $`\sum_j g(S(c(b^*_i, b(j)))) X_j` for
+$`X_i`. Every homogeneous component is a subcomodule. In prime characteristic, the polynomials in
+the pth powers of the variables also form a subcomodule, without a perfectness hypothesis on the
+coefficient ring.
 
-For the standard representation of `SL₂` these are the binary forms, the basic rational
-representations of `SL₂`.
+For the standard representation of $`\operatorname{SL}_2` these are the binary forms, the basic
+rational representations of $`\operatorname{SL}_2`.
 
-In two variables `x = X 0` and `y = X 1`, over a ring without zero divisors, the span of the
-monomials `xⁱ yʲ` of degree `d = i + j` whose binomial coefficient `d choose i` is nonzero in `R`
-is a subcomodule, for every coaction of this form. In characteristic zero it is the whole
-homogeneous component; in characteristic `p` it is a proper subcomodule exactly when some
-`d choose i` vanishes. The reason is the identity
-`C(d, i) C(i, r) C(j, s) = C(d, r + s) C(r + s, r) C(d - r - s, j - s)`: the coaction expands
-`xⁱ yʲ` into monomials `x^(r + s) y^(d - r - s)` with coefficient divisible by `C(i, r) C(j, s)`.
+In two variables $`x = X_0` and $`y = X_1`, over a ring without zero divisors, the span of the
+monomials $`x^i y^j` of degree $`d = i + j` whose binomial coefficient $`\binom{d}{i}` is nonzero in
+$`R` is a subcomodule, for every coaction of this form. In characteristic zero it is the whole
+homogeneous component; in characteristic $`p` it is a proper subcomodule exactly when some
+$`\binom{d}{i}` vanishes. The reason is the identity
+$`C(d, i)\, C(i, r)\, C(j, s) = C(d, r + s)\, C(r + s, r)\, C(d - r - s, j - s)`: the coaction
+expands $`x^i y^j` into monomials $`x^{r + s} y^{d - r - s}` with coefficient divisible by
+$`C(i, r)\, C(j, s)`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.polynomial`: the comodule of polynomial functions on `V`, in the coordinates
-  of the basis `b`.
-* `TauCeti.Comodule.polynomial_coact_X`: the coaction of a coordinate function.
-* `TauCeti.Comodule.polynomialCoact`: the coaction as an algebra homomorphism.
-* `TauCeti.Comodule.polynomialCoact_expand_mem`: the coaction preserves polynomials in
+* {forward}`TauCeti.Comodule.polynomial`: the comodule of polynomial functions on $`V`, in the
+  coordinates of the basis $`b`.
+* {forward}`TauCeti.Comodule.polynomial_coact_X`: the coaction of a coordinate function.
+* {forward}`TauCeti.Comodule.polynomialCoact`: the coaction as an algebra homomorphism.
+* {forward}`TauCeti.Comodule.polynomialCoact_expand_mem`: the coaction preserves polynomials in
   pth powers of variables.
-* `TauCeti.Comodule.polynomialExpandSubcomodule`: polynomials in pth powers of variables, as a
-  subcomodule over any coefficient semiring of characteristic `p`.
-* `TauCeti.Comodule.polynomialHomogeneousSubcomodule`: the homogeneous polynomial functions of a
-  fixed degree, as a subcomodule.
-* `TauCeti.Comodule.polynomialBinomialSubcomodule`: in two variables, the monomials of degree `d`
-  with nonzero binomial coefficient span a subcomodule.
-* `TauCeti.Comodule.algebraTensorAlgEquiv_endOfPoint_polynomial`: a point acts on polynomial
-  functions by the contragredient linear substitution.
+* {forward}`TauCeti.Comodule.polynomialExpandSubcomodule`: polynomials in pth powers of variables,
+  as a subcomodule over any coefficient semiring of characteristic $`p`.
+* {forward}`TauCeti.Comodule.polynomialHomogeneousSubcomodule`: the homogeneous polynomial functions
+  of a fixed degree, as a subcomodule.
+* {forward}`TauCeti.Comodule.polynomialBinomialSubcomodule`: in two variables, the monomials of
+  degree $`d` with nonzero binomial coefficient span a subcomodule.
+* {forward}`TauCeti.Comodule.algebraTensorAlgEquiv_endOfPoint_polynomial`: a point acts on
+  polynomial functions by the contragredient linear substitution.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.2.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a.
 -/
 
 public section
@@ -84,9 +90,9 @@ variable {R H V ι : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 section Coact
 
 variable (H) in
-/-- The coaction on polynomial functions on `V`, as an algebra homomorphism: it sends the
-coordinate `X i` to `∑ j, X j ⊗ S(c(b*ᵢ, b j))`. By `polynomial_coact` it is the coaction of
-`polynomial H b`. -/
+/-- The coaction on polynomial functions on {lean}`V`, as an algebra homomorphism: it sends the
+coordinate $`X_i` to $`\sum_j X_j \otimes S(c(b^*_i, b(j)))`. By {forward}`polynomial_coact` it is
+the coaction of {forward}`TauCeti.Comodule.polynomial` applied to {lean}`H` and {lean}`b`. -/
 noncomputable def polynomialCoact (b : Basis ι R V) :
     MvPolynomial ι R →ₐ[R] MvPolynomial ι R ⊗[R] H :=
   MvPolynomial.aeval fun i ↦ ∑ j, MvPolynomial.X j ⊗ₜ[R]
@@ -104,7 +110,7 @@ section Frobenius
 
 variable (H) (b : Basis ι R V) (p : ℕ) [Fact p.Prime] [CharP R p]
 
-/-- The range of substitution `X i ↦ X i ^ p` is stable under the polynomial coaction.
+/-- The range of substitution $`X i \mapsto X i^p` is stable under the polynomial coaction.
 The coefficients are left unchanged, so this does not require a perfect base ring. -/
 theorem polynomialCoact_expand_mem (f : MvPolynomial ι R) :
     polynomialCoact H b (MvPolynomial.expand p f) ∈
@@ -140,11 +146,13 @@ end Frobenius
 variable [DecidableEq ι]
 
 variable (H) in
-/-- The comodule of polynomial functions on a comodule `V` with a finite basis `b`, in the
-coordinates of `b`: the symmetric algebra of the dual comodule, transported along the
-identification of `Sym(V*)` with `MvPolynomial ι R` sending `b*ᵢ` to `X i`.
+/-- The comodule of polynomial functions on a comodule {lean}`V` with a finite basis {lean}`b`, in
+the coordinates of {lean}`b`: the symmetric algebra of the dual comodule, transported along the
+identification of $`\operatorname{Sym}(V^*)` with {lean}`MvPolynomial ι R` sending $`b^*_i` to
+$`X_i`.
 
-This is deliberately not a global instance, since `MvPolynomial ι R` carries many coactions. -/
+This is deliberately not a global instance, since {lean}`MvPolynomial ι R` carries many coactions.
+-/
 @[implicit_reducible]
 noncomputable def polynomial (b : Basis ι R V) : Comodule R H (MvPolynomial ι R) :=
   haveI := Module.Finite.of_basis b
@@ -153,7 +161,7 @@ noncomputable def polynomial (b : Basis ι R V) : Comodule R H (MvPolynomial ι 
   letI := symmetricAlgebra R H (Module.Dual R V)
   Transport (SymmetricAlgebra.equivMvPolynomial b.dualBasis).toLinearEquiv
 
-/-- The coaction of the coordinate function `X i` on polynomial functions. -/
+/-- The coaction of the coordinate function $`X_i` on polynomial functions. -/
 theorem polynomial_coact_X (b : Basis ι R V) (i : ι) :
     letI := polynomial H b
     coact (R := R) (C := H) (MvPolynomial.X i : MvPolynomial ι R) =
@@ -173,7 +181,7 @@ theorem polynomial_coact_X (b : Basis ι R V) (i : ι) :
     id_eq]
   simp only [Basis.coe_dualBasis]
 
-/-- The coaction on polynomial functions is the algebra homomorphism `polynomialCoact`. -/
+/-- The coaction on polynomial functions is the algebra homomorphism {name}`polynomialCoact`. -/
 theorem polynomial_coact (b : Basis ι R V) :
     letI := polynomial H b
     coact (R := R) (C := H) (M := MvPolynomial ι R) = (polynomialCoact H b).toLinearMap := by
@@ -204,7 +212,7 @@ theorem polynomial_coact_apply (b : Basis ι R V) (f : MvPolynomial ι R) :
 
 variable (H) in
 /-- The polynomial functions in the pth powers of the coordinates form a subcomodule in
-characteristic `p`. The coefficients remain in the original semiring. -/
+characteristic {lean}`p`. The coefficients remain in the original semiring. -/
 noncomputable def polynomialExpandSubcomodule (b : Basis ι R V) (p : ℕ)
     [Fact p.Prime] [CharP R p] :
     letI := polynomial H b
@@ -216,7 +224,7 @@ noncomputable def polynomialExpandSubcomodule (b : Basis ι R V) (p : ℕ)
       rw [polynomial_coact_apply]
       exact polynomialCoact_expand_mem H b p f }
 
-/-- Membership in the polynomial Frobenius subcomodule means being an expansion by `p`. -/
+/-- Membership in the polynomial Frobenius subcomodule means being an expansion by {lean}`p`. -/
 @[simp]
 theorem mem_polynomialExpandSubcomodule (b : Basis ι R V) (p : ℕ)
     [Fact p.Prime] [CharP R p] {f : MvPolynomial ι R} :
@@ -224,8 +232,8 @@ theorem mem_polynomialExpandSubcomodule (b : Basis ι R V) (p : ℕ)
   Iff.rfl
 
 variable (H) in
-/-- The homogeneous polynomial functions of degree `d` on `V`, as a subcomodule of
-`polynomial H b`: the image of the `d`-th symmetric power of `V*`. -/
+/-- The homogeneous polynomial functions of degree {lean}`d` on {lean}`V`, as a subcomodule of
+{lean}`polynomial H b`: the image of the {lean}`d`-th symmetric power of $`V^*`. -/
 noncomputable def polynomialHomogeneousSubcomodule (b : Basis ι R V) (d : ℕ) :
     letI := polynomial H b
     Subcomodule R H (MvPolynomial ι R) :=
@@ -255,9 +263,9 @@ section Points
 
 variable {A : Type*} [CommSemiring A] [Algebra R A]
 
-/-- **Points act on polynomial functions by the contragredient substitution.** Under
-`A ⊗[R] R[X] ≃ A[X]`, an `A`-point `g` substitutes `∑ j, g(S(c(b*ᵢ, b j))) X j` for `X i`; that
-is, `(g • f)(v) = f(g⁻¹ v)`. -/
+/-- *Points act on polynomial functions by the contragredient substitution.* Under
+$`A \otimes_{R} R[X] \simeq A[X]`, an {lean}`A`-point {lean}`g` substitutes
+$`\sum_j g(S(c(b^*_i, b(j)))) X_j` for $`X_i`; that is, $`(g \cdot f)(v) = f(g^{-1} v)`. -/
 theorem algebraTensorAlgEquiv_endOfPoint_polynomial (b : Basis ι R V) (g : H →ₐ[R] A)
     (f : MvPolynomial ι R) :
     letI := polynomial H b
@@ -291,8 +299,8 @@ section Binomial
 
 variable [NoZeroDivisors R]
 
-/-- The coaction sends a monomial `xⁱ yʲ` with nonzero `(i + j) choose i` into the tensor
-product of the binomial span with `H`. -/
+/-- The coaction sends a monomial $`x^i y^j` with nonzero $`\binom{i + j}{i}` into the tensor
+product of the binomial span with {lean}`H`. -/
 private theorem polynomialCoact_X_pow_mul_X_pow_mem (b : Basis (Fin 2) R V) {d i j : ℕ}
     (hij : i + j = d) (hi : (d.choose i : R) ≠ 0) :
     polynomialCoact H b (MvPolynomial.X 0 ^ i * MvPolynomial.X 1 ^ j) ∈
@@ -338,13 +346,13 @@ private theorem polynomialCoact_X_pow_mul_X_pow_mem (b : Basis (Fin 2) R V) {d i
   exact key.elim hi h0
 
 variable (H) in
-/-- **The binomial span of binary forms**, as a subcomodule of the polynomial functions on a
-comodule with a basis indexed by `Fin 2`, over a ring without zero divisors: the span of the
-monomials `xⁱ yʲ` in `x = X 0` and `y = X 1` of degree `i + j = d` whose binomial coefficient
-`d choose i` is nonzero in `R`.
+/-- *The binomial span of binary forms*, as a subcomodule of the polynomial functions on a
+comodule with a basis indexed by {lean}`Fin 2`, over a ring without zero divisors: the span of the
+monomials $`x^i y^j` in $`x = X_0` and $`y = X_1` of degree $`i + j = d` whose binomial coefficient
+$`\binom{d}{i}` is nonzero in {lean}`R`.
 
-For the standard representation of `SL₂` over a field this is the simple socle of the binary forms
-of degree `d`. -/
+For the standard representation of $`\operatorname{SL}_2` over a field this is the simple socle of
+the binary forms of degree {lean}`d`. -/
 noncomputable def polynomialBinomialSubcomodule (b : Basis (Fin 2) R V) (d : ℕ) :
     letI := polynomial H b
     Subcomodule R H (MvPolynomial (Fin 2) R) :=
@@ -371,8 +379,8 @@ theorem polynomialBinomialSubcomodule_toSubmodule (b : Basis (Fin 2) R V) (d : �
       MvPolynomial.restrictSupport R {m | m 0 + m 1 = d ∧ (d.choose (m 0) : R) ≠ 0} :=
   (rfl)
 
-/-- A polynomial lies in the binomial span exactly when each of its monomials `xⁱ yʲ` has degree
-`i + j = d` and nonzero binomial coefficient `d choose i`. -/
+/-- A polynomial lies in the binomial span exactly when each of its monomials $`x^i y^j` has degree
+$`i + j = d` and nonzero binomial coefficient $`\binom{d}{i}`. -/
 @[simp]
 theorem mem_polynomialBinomialSubcomodule (b : Basis (Fin 2) R V) {d : ℕ}
     {f : MvPolynomial (Fin 2) R} :
@@ -383,8 +391,8 @@ theorem mem_polynomialBinomialSubcomodule (b : Basis (Fin 2) R V) {d : ℕ}
     MvPolynomial.mem_restrictSupport_iff, Set.subset_def]
   simp only [Finset.mem_coe, Set.mem_ofPred_eq]
 
-/-- The monomial `xⁱ yʲ` lies in the binomial span of degree `d` exactly when `i + j = d` and
-`d choose i` is nonzero. -/
+/-- The monomial $`x^i y^j` lies in the binomial span of degree {lean}`d` exactly when $`i + j = d`
+and $`\binom{d}{i}` is nonzero. -/
 theorem X_pow_mul_X_pow_mem_polynomialBinomialSubcomodule_iff [Nontrivial R]
     (b : Basis (Fin 2) R V) {d i j : ℕ} :
     (MvPolynomial.X 0 ^ i * MvPolynomial.X 1 ^ j : MvPolynomial (Fin 2) R) ∈
@@ -393,8 +401,8 @@ theorem X_pow_mul_X_pow_mem_polynomialBinomialSubcomodule_iff [Nontrivial R]
   rw [← Subcomodule.mem_toSubmodule, polynomialBinomialSubcomodule_toSubmodule]
   exact X_pow_mul_X_pow_mem_restrictSupport_binomial_iff
 
-/-- A submodule contains the binomial span of degree `d` exactly when it contains each monomial
-`xⁱ yʲ` with `i + j = d` and nonzero binomial coefficient `d choose i`. -/
+/-- A submodule contains the binomial span of degree {lean}`d` exactly when it contains each
+monomial $`x^i y^j` with $`i + j = d` and nonzero binomial coefficient $`\binom{d}{i}`. -/
 theorem polynomialBinomialSubcomodule_toSubmodule_le_iff (b : Basis (Fin 2) R V) {d : ℕ}
     {p : Submodule R (MvPolynomial (Fin 2) R)} :
     letI := polynomial H b
@@ -405,7 +413,7 @@ theorem polynomialBinomialSubcomodule_toSubmodule_le_iff (b : Basis (Fin 2) R V)
   rw [polynomialBinomialSubcomodule_toSubmodule]
   exact restrictSupport_binomial_le_iff
 
-/-- The binomial span consists of homogeneous polynomials of degree `d`. -/
+/-- The binomial span consists of homogeneous polynomials of degree {lean}`d`. -/
 theorem polynomialBinomialSubcomodule_le_polynomialHomogeneousSubcomodule
     (b : Basis (Fin 2) R V) (d : ℕ) :
     polynomialBinomialSubcomodule H b d ≤ polynomialHomogeneousSubcomodule H b d := by

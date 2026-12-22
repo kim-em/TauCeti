@@ -8,26 +8,31 @@ module
 public import TauCeti.Algebra.CrossedProduct.Inflation
 public import TauCeti.FieldTheory.GaloisCohomology.Units.Restriction
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Subextension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation of compatible cocycles and field-extension restriction
 
-Let `L/K` be a field extension, and identify its separable closure with that of `K`
-using an embedding `σ : L → Kˢ`. Suppose that finite normal subextensions `E ⊆ Kˢ`
-and `F ⊆ Lˢ` are related by a ring embedding compatible with that identification,
-and that their automorphisms intertwine through a homomorphism `π : Aut_L(F) → Aut_K(E)`.
-If two finite cocycles agree under this compatible pair, inflation of the cocycle over `F`
-is restriction of the inflated class over `E`.
+Let $`L/K` be a field extension, and identify its separable closure with that of $`K` using an
+embedding $`\sigma : L \to K^s`. Suppose that finite normal subextensions $`E \subseteq K^s` and
+$`F \subseteq L^s` are related by a ring embedding compatible with that identification, and that
+their automorphisms intertwine through a homomorphism
+$`\pi : \operatorname{Aut}_L(F) \to \operatorname{Aut}_K(E)`. If two finite cocycles agree under
+this compatible pair, inflation of the cocycle over $`F` is restriction of the inflated class over
+$`E`.
 
-The comparison uses the existing `TwoCocycle.inflateClass` and `galoisResUnits`, including
-the coefficient identification between the units of the two separable closures. It applies
-to the restricted cocycle of an intermediate field, without requiring that intermediate
-field to be normal over `K`.
+The comparison uses the existing
+{name (full := TauCeti.TwoCocycle.inflateClass)}`TwoCocycle.inflateClass` and
+{forward_lean (ns := TauCeti.TwoCocycle)}`galoisResUnits`, including the coefficient identification
+between the units of the two separable closures. It applies to the restricted cocycle of an
+intermediate field, without requiring that intermediate field to be normal over $`K`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section

@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
 
+set_option doc.verso true
+
 /-!
 # Tensor products of group-like comodules
 
-Tensoring modules with group-like weights `g` and `h` gives the weight `g * h`.
+Tensoring modules with group-like weights $`g` and $`h` gives the weight $`g \cdot h`.
 The scalar tensor equivalence intertwines the coactions attached to group-like elements
-`g`, `h` and `z` exactly when `z = g * h`.
+$`g`, $`h` and $`z` exactly when $`z = g \cdot h`.
 -/
 
 public section
@@ -25,9 +27,9 @@ namespace GroupLike
 
 variable {R B : Type*} [CommSemiring R] [Semiring B] [Bialgebra R B]
 
-/-- The diagonal tensor coaction of modules with weights `g` and `h` is the coaction
-`x ↦ x ⊗ (g * h)` with weight `g * h`. Both source coactions are explicit, allowing
-coincident carriers. -/
+/-- The diagonal tensor coaction of modules with weights {lean}`g` and {lean}`h` is the coaction
+$`x \mapsto x \otimes (g \cdot h)` with weight $`g \cdot h`. Both source coactions are explicit,
+allowing coincident carriers. -/
 -- Simplify to the combined weight before `Comodule.tensor_coact` unfolds the coaction.
 @[simp↓]
 theorem tensor_coact {M N : Type*} [AddCommMonoid M] [Module R M]
@@ -42,9 +44,9 @@ theorem tensor_coact {M N : Type*} [AddCommMonoid M] [Module R M]
     @tensorCoact_tmul R B M N _ _ _ _ _ (groupLike g) _ _ (groupLike h)]
   simp
 
-/-- The canonical scalar tensor equivalence intertwines the rank-one coactions for
-`g`, `h` and `z` exactly when `z = g * h`. The two source coactions are supplied explicitly
-to the native tensor construction, so they can differ despite having the same carrier. -/
+/-- The canonical scalar tensor equivalence intertwines the rank-one coactions for {lean}`g`,
+{lean}`h` and {lean}`z` exactly when $`z = g \cdot h`. The two source coactions are supplied
+explicitly to the native tensor construction, so they can differ despite having the same carrier. -/
 -- Simplify the criterion before the individual coactions unfold.
 @[simp↓]
 theorem tensor_lid_map_coact_iff (g h z : GroupLike R B) :

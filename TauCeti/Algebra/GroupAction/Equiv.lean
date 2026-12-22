@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant equivalences of additive groups
@@ -16,14 +19,15 @@ This file records elementary facts about additive equivalences that intertwine g
 
 ## Main results
 
-* `AddEquiv.symm_map_smul_of_map_smul_of_rightInverse`: if `e (φ h • m) = h • e m` for a map
-  `φ : H → G` with a right inverse `ψ`, then `e.symm (ψ g • n) = g • e.symm n`. This covers a
-  change of the acting group along a multiplicative equivalence.
-* `AddEquiv.symm_map_smul_of_map_smul`: the inverse of an equivariant additive
+* {forward}`AddEquiv.symm_map_smul_of_map_smul_of_rightInverse`: if
+  $`e(\varphi(h) \cdot m) = h \cdot e(m)` for a map $`\varphi : H \to G` with a right inverse
+  $`\psi`, then $`e^{-1}(\psi(g) \cdot n) = g \cdot e^{-1}(n)`. This covers a change of the acting
+  group along a multiplicative equivalence.
+* {forward}`AddEquiv.symm_map_smul_of_map_smul`: the inverse of an equivariant additive
   equivalence is equivariant.
-* `AddEquiv.ofBijective_smul`: the additive equivalence of a bijective equivariant homomorphism is
-  equivariant, and `AddEquiv.ofBijective_toDistribMulActionHom` identifies the equivariant
-  homomorphism it carries with the original one.
+* {forward}`AddEquiv.ofBijective_smul`: the additive equivalence of a bijective equivariant
+  homomorphism is equivariant, and {forward}`AddEquiv.ofBijective_toDistribMulActionHom` identifies
+  the equivariant homomorphism it carries with the original one.
 -/
 
 public section
@@ -35,9 +39,11 @@ section Symm
 variable {G H M N : Type*} [Add M] [Add N] [SMul G M] [SMul H N]
 
 /-- The inverse of an additive equivalence compatible with a change of the acting group is
-compatible with a right inverse of that change: if `e (φ h • m) = h • e m` for a map `φ : H → G`
-and `ψ : G → H` satisfies `φ (ψ g) = g`, then `e.symm (ψ g • n) = g • e.symm n`. For a
-multiplicative equivalence `φ`, take `ψ = φ.symm` and `hφψ = φ.apply_symm_apply`. -/
+compatible with a right inverse of that change: if $`e(\varphi(h) \cdot m) = h \cdot e(m)` for a map
+$`\varphi : H \to G` and $`\psi : G \to H` satisfies {lean}`φ (ψ g) = g`, then
+{lean}`e.symm (ψ g • n) = g • e.symm n`. For a multiplicative equivalence {lean}`φ`, take {lean}`ψ`
+to be {name}`MulEquiv.symm` of {lean}`φ` and {lean}`hφψ` to be {name}`MulEquiv.apply_symm_apply` of
+{lean}`φ`. -/
 theorem symm_map_smul_of_map_smul_of_rightInverse (e : M ≃+ N) (φ : H → G) (ψ : G → H)
     (hφψ : Function.RightInverse ψ φ) (hequiv : ∀ (h : H) (m : M), e (φ h • m) = h • e m)
     (g : G) (n : N) :

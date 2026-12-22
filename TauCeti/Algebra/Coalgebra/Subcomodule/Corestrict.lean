@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import TauCeti.Data.List.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of subcomodules
@@ -22,23 +25,24 @@ corestriction.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.corestrict`: corestrict a subcomodule along a coalgebra morphism.
-* `TauCeti.Subcomodule.isSimpleOrder_of_corestrict_eq_ofWeights`: distinct one-dimensional
+* {forward}`TauCeti.Subcomodule.corestrict`: corestrict a subcomodule along a coalgebra morphism.
+* {forward}`TauCeti.Subcomodule.isSimpleOrder_of_corestrict_eq_ofWeights`: distinct one-dimensional
   weights connected by subcomodule-preserving involutions give a simple comodule.
-* `TauCeti.Subcomodule.weightComponent_mem_of_corestrict_eq_ofWeights`: restriction to a
+* {forward}`TauCeti.Subcomodule.weightComponent_mem_of_corestrict_eq_ofWeights`: restriction to a
   diagonal comodule extracts entire weight components, including repeated weights.
-* `TauCeti.Subcomodule.single_smul_mem_of_corestrict_eq_ofWeights`: restriction to distinct
+* {forward}`TauCeti.Subcomodule.single_smul_mem_of_corestrict_eq_ofWeights`: restriction to distinct
   one-dimensional weights extracts each scaled coordinate vector of a subcomodule vector.
-* `TauCeti.Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights`: distinct
+* {forward}`TauCeti.Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights`: distinct
   one-dimensional weights make each subcomodule the span of its contained coordinate vectors.
-* `TauCeti.Subcomodule.ofCorestrictOfSplit` and `corestrictOrderIsoOfSplit`: recovery and
-  order correspondence given a linear retraction over a commutative semiring.
-* `TauCeti.Subcomodule.map_id_coact_coe_eq_tmul_one`: a vector of a subcomodule fixed by the
-  corestricted coaction is fixed by the corestricted coaction of the ambient comodule.
+* {forward}`TauCeti.Subcomodule.ofCorestrictOfSplit` and
+  {forward (full := TauCeti.Subcomodule.corestrictOrderIsoOfSplit)}`corestrictOrderIsoOfSplit`:
+  recovery and order correspondence given a linear retraction over a commutative semiring.
+* {forward}`TauCeti.Subcomodule.map_id_coact_coe_eq_tmul_one`: a vector of a subcomodule fixed by
+  the corestricted coaction is fixed by the corestricted coaction of the ambient comodule.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -177,8 +181,8 @@ theorem toSubmodule_eq_span_of_corestrict_eq_ofWeights
     apply Subcomodule.mem_toSubmodule.mpr
     simpa only [Pi.basisFun_apply, Set.mem_ofPred_eq] using ha
 
-/-- **A comodule with distinct one-dimensional weights and a connected weight graph is
-simple.** The graph edges are supplied as involutions of the basis indices which preserve
+/-- *A comodule with distinct one-dimensional weights and a connected weight graph is
+simple.* The graph edges are supplied as involutions of the basis indices which preserve
 membership of basis vectors in every subcomodule. This isolates the type-independent argument
 used for minuscule standard comodules: restriction to the torus extracts a coordinate, and
 connected root moves propagate that coordinate basis vector to the whole basis. -/
@@ -243,9 +247,9 @@ variable {M : Type x} [AddCommMonoid M] [Module R M] [Comodule R C M]
 /-- A vector of a subcomodule that the corestricted coaction fixes is fixed by the corestricted
 coaction of the ambient comodule.
 
-This is the corestricted analogue of `TauCeti.Subcomodule.coact_coe_eq_tmul_one`; the coalgebra
-morphism is spelled out rather than installed as a comodule instance, so that both sides read in
-the ambient coalgebra `C`. -/
+This is the corestricted analogue of {name}`TauCeti.Subcomodule.coact_coe_eq_tmul_one`; the
+coalgebra morphism is spelled out rather than installed as a comodule instance, so that both sides
+read in the ambient coalgebra {lean}`C`. -/
 theorem map_id_coact_coe_eq_tmul_one (f : C →ₗc[R] D) (W : Subcomodule R C M) {n : W}
     (hn : TensorProduct.map LinearMap.id f.toLinearMap
         (Comodule.coact (R := R) (C := C) (M := W) n) = n ⊗ₜ[R] (1 : D)) :

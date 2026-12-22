@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Pointwise.Set.ListOfFn
 public import Mathlib.Algebra.Group.Submonoid.Membership
 import Mathlib.Algebra.Group.Submonoid.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Powers and submonoid closure
 

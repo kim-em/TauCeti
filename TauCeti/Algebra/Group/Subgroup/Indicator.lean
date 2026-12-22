@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Notation.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-invariance of subgroup indicator products
 
-For a monoid homomorphism `r : G →* H` from a group `G` to a `MulOneClass H`, a subgroup `C ≤ G`,
-and a function `F : H → A`, the pointwise product `(F ∘ r) * 1_C` is left-invariant under every
-element `g ∈ r.ker ⊓ C`.
+For a monoid homomorphism $`r : G \to H` from a group $`G` to a {forward_lean}`MulOneClass H`, a
+subgroup $`C \le G`, and a function $`F : H \to A`, the pointwise product $`(F \circ r) \cdot 1_C`
+is left-invariant under every element $`g \in \ker(r) \sqcap C`.
 
 ## Main results
 
-* `Subgroup.mul_indicator_one_comp_inv_mul_eq`: left-invariance of `(F ∘ r) * 1_C` under
-  `g ∈ r.ker ⊓ C`.
+* {forward}`Subgroup.mul_indicator_one_comp_inv_mul_eq`: left-invariance of $`(F \circ r) \cdot 1_C`
+  under $`g \in \ker(r) \sqcap C`.
 -/
 
 public section
 
 namespace Subgroup
 
-/-- A function of the form `(F ∘ r) * 1_C` is left-invariant under every `g ∈ r.ker ⊓ C`. -/
+/-- A function of the form $`(F \circ r) \cdot 1_C` is left-invariant under every
+{lean}`g ∈ r.ker ⊓ C`. -/
 theorem mul_indicator_one_comp_inv_mul_eq {G H A : Type*} [Group G] [MulOneClass H]
     [Mul A] [Zero A] [One A] (C : Subgroup G) {r : G →* H} (F : H → A)
     {g : G} (hg : g ∈ r.ker ⊓ C) (y : G) :

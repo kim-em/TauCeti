@@ -7,32 +7,40 @@ module
 
 public import Mathlib.Algebra.Colimit.Ring
 import TauCeti.Algebra.Colimit.CommonStage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of commutative rings
 
-Basic API for Mathlib's directed colimit `Ring.DirectLimit G f` of commutative rings `G i`.
+Basic API for Mathlib's directed colimit {name}`Ring.DirectLimit` of commutative rings $`G(i)` along
+transition maps $`f`.
 
 The canonical maps into the colimit are compatible with the transition maps as ring homomorphisms,
-and two elements of stages have the same image in the colimit if and only if they agree at a
-common later stage. When the transition maps `f i j` agree pointwise with maps `F i j` of some
-class of ring homomorphisms (for instance `A`-algebra maps), `Ring.DirectLimit G f` is isomorphic
-as a ring to Mathlib's generic directed colimit `DirectLimit G F`, compatibly with the canonical
-maps from the stages. For ring homomorphisms `F = f` this is Mathlib's
-`Ring.DirectLimit.ringEquiv`; for `A`-algebra maps `F` it identifies `Ring.DirectLimit G f` with a
-colimit that carries the `A`-algebra structure.
+and two elements of stages have the same image in the colimit if and only if they agree at a common
+later stage. When the transition maps $`f(i, j)` agree pointwise with maps $`F(i, j)` of some class
+of ring homomorphisms (for instance $`A`-algebra maps), {name}`Ring.DirectLimit` of $`G` and $`f` is
+isomorphic as a ring to Mathlib's generic directed colimit {name}`DirectLimit` of $`G` and $`F`,
+compatibly with the canonical maps from the stages. For ring homomorphisms $`F = f` this is
+Mathlib's {name}`Ring.DirectLimit.ringEquiv`; for $`A`-algebra maps $`F` it identifies
+{name}`Ring.DirectLimit` of $`G` and $`f` with a colimit that carries the $`A`-algebra structure.
 
 ## Main results
 
-* `TauCeti.Ring.DirectLimit.of_comp_f`: the canonical maps into the colimit are compatible with
-  the transition maps.
-* `TauCeti.Ring.DirectLimit.of_eq_of_iff`: two elements of stages have the same image in the
-  colimit if and only if they agree at a common later stage.
-* `TauCeti.Ring.DirectLimit.ringEquivOfEq`: the ring isomorphism between `Ring.DirectLimit G f`
-  and the generic colimit `DirectLimit G F` when `F i j` agrees pointwise with `f i j`, with its
-  values on stage elements in both directions (`ringEquivOfEq_of`, `ringEquivOfEq_symm_mk`).
-* `Ring.DirectLimit.ringEquivIntOfIsEmpty`: over an empty index set the colimit is `ℤ`.
-* `TauCeti.isDomain_of_directed`: a directed colimit of domains, possibly noncommutative,
+* {forward}`TauCeti.Ring.DirectLimit.of_comp_f`: the canonical maps into the colimit are compatible
+  with the transition maps.
+* {forward}`TauCeti.Ring.DirectLimit.of_eq_of_iff`: two elements of stages have the same image in
+  the colimit if and only if they agree at a common later stage.
+* {forward}`TauCeti.Ring.DirectLimit.ringEquivOfEq`: the ring isomorphism between
+  {name}`Ring.DirectLimit` of $`G` and $`f` and the generic colimit {name}`DirectLimit` of $`G`
+  and $`F` when $`F(i, j)` agrees pointwise with $`f(i, j)`, with its values on stage
+  elements in both directions
+  ({forward (full := TauCeti.Ring.DirectLimit.ringEquivOfEq_of)}`ringEquivOfEq_of`,
+  {forward (full := TauCeti.Ring.DirectLimit.ringEquivOfEq_symm_mk)}`ringEquivOfEq_symm_mk`).
+* {forward}`Ring.DirectLimit.ringEquivIntOfIsEmpty`: over an empty index set the colimit is
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.isDomain_of_directed`: a directed colimit of domains, possibly noncommutative,
   described elementwise, is a domain.
 -/
 
@@ -77,11 +85,12 @@ variable {ι : Type*} [Preorder ι] [Nonempty ι] [IsDirectedOrder ι] {G : ι �
   {F : ∀ i j (h : i ≤ j), T h} [DirectedSystem G (F · · ·)]
   (hF : ∀ i j hij x, F i j hij x = f i j hij x)
 
-/-- If the transition maps `f i j` of a directed system of commutative rings agree pointwise with
-maps `F i j` of some class of ring homomorphisms, then `Ring.DirectLimit G f` is isomorphic, as a
-ring, to the generic directed colimit `DirectLimit G F`. The isomorphism sends the image of an
-element of a stage under `Ring.DirectLimit.of` to its image under `DirectLimit.Ring.of`
-(`ringEquivOfEq_of`). For ring homomorphisms `F = f` this is `Ring.DirectLimit.ringEquiv`. -/
+/-- If the transition maps $`f(i, j)` of a directed system of commutative rings agree pointwise with
+maps $`F(i, j)` of some class of ring homomorphisms, then {lean}`Ring.DirectLimit G f` is
+isomorphic, as a ring, to the generic directed colimit {lean}`DirectLimit G F`. The isomorphism
+sends the image of an element of a stage under {name}`Ring.DirectLimit.of` to its image under
+{name}`DirectLimit.Ring.of` ({forward}`ringEquivOfEq_of`). For ring homomorphisms $`F = f` this is
+{name}`Ring.DirectLimit.ringEquiv`. -/
 noncomputable def ringEquivOfEq : _root_.Ring.DirectLimit G f ≃+* _root_.DirectLimit G F :=
   .ofRingHom
     (lift G f _ (_root_.DirectLimit.Ring.of G F) fun i j hij x ↦ by
@@ -106,7 +115,7 @@ end RingHomClass
 
 end TauCeti.Ring.DirectLimit
 
-/-- Over an empty index set, `Ring.DirectLimit G f` is `ℤ`. -/
+/-- Over an empty index set, {name}`Ring.DirectLimit` of $`G` and $`f` is $`\mathbb{Z}`. -/
 noncomputable def Ring.DirectLimit.ringEquivIntOfIsEmpty {ι : Type*} [Preorder ι] {G : ι → Type*}
     [∀ i, CommRing (G i)] [IsEmpty ι]
     (f : ∀ i j, i ≤ j → G i →+* G j) : ℤ ≃+* Ring.DirectLimit G fun i j h ↦ f i j h :=
@@ -116,9 +125,9 @@ noncomputable def Ring.DirectLimit.ringEquivIntOfIsEmpty {ι : Type*} [Preorder 
 
 namespace TauCeti
 
-/-- **A directed colimit of domains is a domain.** Here `R` is the colimit of
-the `G i` along `φ`: every element of `R` comes from some `G i`, and an element of `G i` sent to
-`0` in `R` is sent to `0` in some `G j`. -/
+/-- *A directed colimit of domains is a domain.* Here {lean}`R` is the colimit of the $`G(i)` along
+{lean}`φ`: every element of {lean}`R` comes from some $`G(i)`, and an element of $`G(i)` sent to
+$`0` in {lean}`R` is sent to $`0` in some $`G(j)`. -/
 theorem isDomain_of_directed {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {G : ι → Type*}
     [∀ i, Ring (G i)] {R : Type*} [Ring R] (f : ∀ i j, i ≤ j → G i →+* G j) (φ : ∀ i, G i →+* R)
     (hf : ∀ i j h x, φ j (f i j h x) = φ i x) (hsurj : ∀ x : R, ∃ i y, φ i y = x)

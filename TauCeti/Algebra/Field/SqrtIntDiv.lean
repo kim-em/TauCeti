@@ -7,27 +7,30 @@ module
 
 public import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Data.Int.Cast.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square roots of integers sharing a factor
 
-If `x` and `y` are square roots, in a field, of integers `a` and `b` that are both divisible by
-`c`, then `x * y / c` is a square root of the integer `(a / c) * (b / c)`, the product of the
-cofactors. For `c` a prime dividing two radicands, this is the square root of the product of their
-`c`-free parts, which is prime to `c` when neither radicand is divisible by `c²`.
+If $`x` and $`y` are square roots, in a field, of integers $`a` and $`b` that are both divisible by
+$`c`, then $`x \cdot y / c` is a square root of the integer $`(a / c) \cdot (b / c)`, the product of
+the cofactors. For $`c` a prime dividing two radicands, this is the square root of the product of
+their $`c`-free parts, which is prime to $`c` when neither radicand is divisible by $`c^2`.
 
 ## Main results
 
-* `TauCeti.mul_div_intCast_sq_eq`: `(x * y / c) ^ 2 = (a / c) * (b / c)`.
+* {forward}`TauCeti.mul_div_intCast_sq_eq`: $`(x \cdot y / c)^2 = (a / c) \cdot (b / c)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `x` and `y` are square roots of integers `a` and `b` that are both divisible by `c`, and
-`c` does not vanish in the field, then `x * y / c` is a square root of the integer
-`(a / c) * (b / c)`. -/
+/-- If {lean}`x` and {lean}`y` are square roots of integers {lean}`a` and {lean}`b` that are both
+divisible by {lean}`c`, and {lean}`c` does not vanish in the field, then $`x \cdot y / c` is a
+square root of the integer $`(a / c) \cdot (b / c)`. -/
 theorem mul_div_intCast_sq_eq {K : Type*} [Field K] {x y : K} {a b c : ℤ}
     (hx : x ^ 2 = algebraMap ℤ K a) (hy : y ^ 2 = algebraMap ℤ K b) (ha : c ∣ a) (hb : c ∣ b)
     (hc : (c : K) ≠ 0) :

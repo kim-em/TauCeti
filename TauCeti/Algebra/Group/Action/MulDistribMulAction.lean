@@ -9,48 +9,57 @@ public import Mathlib.Algebra.Group.Irreducible.Defs
 public import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Algebra.Group.Action.End
 import Mathlib.Algebra.Group.Irreducible.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative distributive actions on monoids
 
-A multiplicative distributive action of `G` on a monoid `A`, such as a `MulSemiringAction`, has
-`g • (a * b) = g • a * g • b`. Read with `A` acting on itself by left multiplication, this is
-`SMulDistribClass G A A`, the form taken by statements about semilinear actions on `A`-modules
-when the module is `A` itself. Moreover, because two-sided inverses in a monoid are unique, any
-`g : G` fixing a unit also fixes its inverse, so inclusion `FixedPoints.submonoid G B →* B`
-reflects and preserves units. When `G` is a group, each `g • ·` is a multiplicative
-automorphism of `A`, so it preserves irreducibility.
+A multiplicative distributive action of $`G` on a monoid $`A`, such as a
+{name (scope := "Mathlib.Algebra.Ring.Action.Basic")}`MulSemiringAction`, has
+$`g \cdot (a \cdot b) = g \cdot a \cdot g \cdot b`. Read with $`A` acting on itself by left
+multiplication, this is {name}`SMulDistribClass` for $`G`, $`A`, $`A`, the form taken by statements
+about semilinear actions on $`A`-modules when the module is $`A` itself. Moreover, because two-sided
+inverses in a monoid are unique, any $`g : G` fixing a unit also fixes its inverse, so inclusion
+{name}`FixedPoints.submonoid` (of $`G` acting on $`B`) into $`B` reflects and preserves units. When
+$`G` is a group, each $`g \cdot \cdot` is a multiplicative automorphism of $`A`, so it preserves
+irreducibility.
 
 ## Main results
 
-* `TauCeti.smulDistribClass_self`: `SMulDistribClass G A A` for a `MulDistribMulAction G A`.
-* `TauCeti.smul_val_inv_eq_of_smul_eq`: if `g` fixes a unit `u`, then `g` fixes `u⁻¹`.
-* `TauCeti.smul_val_zpow_eq_of_smul_eq`: if `g` scales a unit `t` by a unit `u`, then `g` scales
-  `t ^ c` by `u ^ c` for every integer `c`.
-* `TauCeti.smul_val_zpow_eq_map_zpow_mul`: the corresponding scaling identity when the scalar is
-  pushed forward along a monoid homomorphism `f : A →* B`.
-* `TauCeti.isUnit_coe_fixedPoints_submonoid_iff`: inclusion `FixedPoints.submonoid G B →* B`
-  reflects and preserves units.
-* `Irreducible.smul`: irreducibility is preserved by a multiplicative distributive group action.
+* {forward}`TauCeti.smulDistribClass_self`: {name}`SMulDistribClass` for $`G`, $`A`, $`A`
+  for a {name}`MulDistribMulAction` of $`G` on $`A`.
+* {forward}`TauCeti.smul_val_inv_eq_of_smul_eq`: if $`g` fixes a unit $`u`, then $`g` fixes
+  $`u^{-1}`.
+* {forward}`TauCeti.smul_val_zpow_eq_of_smul_eq`: if $`g` scales a unit $`t` by a unit $`u`, then
+  $`g` scales $`t^c` by $`u^c` for every integer $`c`.
+* {forward}`TauCeti.smul_val_zpow_eq_map_zpow_mul`: the corresponding scaling identity when the
+  scalar is pushed forward along a monoid homomorphism $`f` from $`A` to $`B`.
+* {forward}`TauCeti.isUnit_coe_fixedPoints_submonoid_iff`: inclusion
+  {name}`FixedPoints.submonoid` (of $`G` acting on $`B`) into $`B` reflects and preserves units.
+* {forward}`Irreducible.smul`: irreducibility is preserved by a multiplicative distributive group
+  action.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A multiplicative distributive action of `G` on a monoid `A` distributes over the action of `A`
-on itself by left multiplication. -/
+/-- A multiplicative distributive action of {lean}`G` on a monoid {lean}`A` distributes over the
+action of {lean}`A` on itself by left multiplication. -/
 instance smulDistribClass_self (G A : Type*) [Monoid G] [Monoid A] [MulDistribMulAction G A] :
     SMulDistribClass G A A :=
   ⟨smul_mul'⟩
 
-/-- If `g` fixes a unit `u : Bˣ` under a multiplicative action, `g` also fixes `u⁻¹`. -/
+/-- If {lean}`g` fixes a unit $`u : B^x` under a multiplicative action, {lean}`g` also fixes
+$`u^{-1}`. -/
 theorem smul_val_inv_eq_of_smul_eq {B G : Type*} [Monoid B] [Monoid G] [MulDistribMulAction G B]
     {u : Bˣ} {g : G} (hu : g • (u : B) = u) : g • (↑u⁻¹ : B) = ↑u⁻¹ :=
   Units.mul_eq_one_iff_eq_inv.mp <| by rw [← hu, ← smul_mul', Units.inv_mul, smul_one]
 
-/-- If a multiplicative distributive action scales a unit `t : Bˣ` by a unit `u : Bˣ`, then it
-scales `t ^ c` by `u ^ c` for every integer `c`. -/
+/-- If a multiplicative distributive action scales a unit $`t : B^x` by a unit $`u : B^x`, then it
+scales $`t^c` by $`u^c` for every integer {lean}`c`. -/
 theorem smul_val_zpow_eq_of_smul_eq {B G : Type*} [CommMonoid B] [Monoid G]
     [MulDistribMulAction G B] {u t : Bˣ} {g : G} (ht : g • (t : B) = (u : B) * t) (c : ℤ) :
     g • ((t ^ c : Bˣ) : B) = ((u ^ c : Bˣ) : B) * ((t ^ c : Bˣ) : B) := by
@@ -63,9 +72,9 @@ theorem smul_val_zpow_eq_of_smul_eq {B G : Type*} [CommMonoid B] [Monoid G]
     Units.val_mul] at hpow
   exact hpow
 
-/-- If a multiplicative distributive action scales a unit `t : Bˣ` by `f u` for a monoid
-homomorphism `f : A →* B` and a unit `u : Aˣ`, then it scales `t ^ c` by `f (u ^ c)` for every
-integer `c`. -/
+/-- If a multiplicative distributive action scales a unit $`t : B^x` by {lean}`f u` for a monoid
+homomorphism {lean}`f : A →* B` and a unit $`u : A^x`, then it scales $`t^c` by $`f (u^c)` for every
+integer {lean}`c`. -/
 theorem smul_val_zpow_eq_map_zpow_mul {A B G : Type*} [Monoid A] [CommMonoid B] [Monoid G]
     [MulDistribMulAction G B] (f : A →* B) {u : Aˣ} {t : Bˣ} {g : G}
     (ht : g • (t : B) = f u * t) (c : ℤ) :
@@ -75,7 +84,7 @@ theorem smul_val_zpow_eq_map_zpow_mul {A B G : Type*} [Monoid A] [CommMonoid B] 
   rw [← map_zpow, Units.coe_map] at h
   exact h
 
-/-- Inclusion `FixedPoints.submonoid G B →* B` reflects and preserves units. -/
+/-- Inclusion {lean}`FixedPoints.submonoid G B →* B` reflects and preserves units. -/
 @[simp] theorem isUnit_coe_fixedPoints_submonoid_iff {B G : Type*} [Monoid B] [Monoid G]
     [MulDistribMulAction G B] {x : FixedPoints.submonoid G B} : IsUnit (x : B) ↔ IsUnit x :=
   ⟨fun ⟨u, hu⟩ ↦ ⟨⟨x, ⟨↑u⁻¹, fun g ↦ smul_val_inv_eq_of_smul_eq (hu ▸ x.property g)⟩,

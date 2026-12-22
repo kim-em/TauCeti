@@ -9,42 +9,47 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.GroupTheory.Exponent
 public import Mathlib.LinearAlgebra.FreeModule.ModN
 public import TauCeti.Algebra.Group.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by a natural number coprime to an exponent
 
-Let `M` be an additive group and `p` a natural number killing every element of `M`. Multiplication
-by a natural number `n` coprime to `p` is then **bijective**
-(`TauCeti.nsmul_right_bijective_of_coprime`): the Bézout decomposition
-`TauCeti.exists_zsmul_add_zsmul_eq_of_coprime` writes every `m` as `i • (n • m) + j • (p • m)`, the
-second summand vanishes, and the coefficient `i` is independent of `m`, so `m ↦ i • m` is a
-two-sided inverse. No finiteness and no commutativity are involved. Two coprime exponents therefore
-leave nothing (`TauCeti.subsingleton_of_forall_nsmul_eq_zero_of_coprime`), so a nontrivial group has
-at most one prime exponent (`TauCeti.eq_of_prime_forall_nsmul_eq_zero`).
+Let $`M` be an additive group and $`p` a natural number killing every element of $`M`.
+Multiplication by a natural number $`n` coprime to $`p` is then *bijective*
+({forward}`TauCeti.nsmul_right_bijective_of_coprime`): the Bézout decomposition
+{name}`TauCeti.exists_zsmul_add_zsmul_eq_of_coprime` writes every $`m` as
+$`i \cdot (n \cdot m) + j \cdot (p \cdot m)`, the second summand vanishes, and the coefficient $`i`
+is independent of $`m`, so $`m \mapsto i \cdot m` is a two-sided inverse. No finiteness and no
+commutativity are involved. Two coprime exponents therefore leave nothing
+({forward}`TauCeti.subsingleton_of_forall_nsmul_eq_zero_of_coprime`), so a nontrivial group has at
+most one prime exponent ({forward}`TauCeti.eq_of_prime_forall_nsmul_eq_zero`).
 
-For a commutative `M` this computes the torsion subgroups and the reductions of `M` at every
-natural number at once. Away from the exponent, injectivity makes the torsion subgroup `M[n]` —
-Mathlib's `AddSubgroup.torsionBy M (n : ℤ)` — trivial and surjectivity makes `nM = M`, so the
-reduction `M / nM` — Mathlib's `ModN M n` — is trivial. At the exponent the two computations are the
-opposite ones: `M[p] = ⊤` (`TauCeti.torsionBy_eq_top_of_forall_nsmul_eq_zero`) and `pM = ⊥`, the
-latter making the reduction `M` itself (`TauCeti.modNEquiv`).
+For a commutative $`M` this computes the torsion subgroups and the reductions of $`M` at every
+natural number at once. Away from the exponent, injectivity makes the torsion subgroup $`M[n]` —
+Mathlib's {name}`AddSubgroup.torsionBy` of $`M` and $`n` — trivial and surjectivity makes
+$`nM = M`, so the reduction $`M / nM` — Mathlib's {name}`ModN` of $`M` and $`n` — is trivial. At the
+exponent the two computations are the opposite ones: $`M[p] = \top`
+({forward}`TauCeti.torsionBy_eq_top_of_forall_nsmul_eq_zero`) and $`pM = \bot`, the latter making
+the reduction $`M` itself ({forward}`TauCeti.modNEquiv`).
 
 ## Main definitions
 
-* `TauCeti.modNEquiv`: at the exponent, the reduction `M / pM` is `M` again.
+* {forward}`TauCeti.modNEquiv`: at the exponent, the reduction $`M / pM` is $`M` again.
 
 ## Main results
 
-* `TauCeti.nsmul_right_bijective_of_coprime`: multiplication by a natural number coprime to an
-  exponent is bijective, with `TauCeti.subsingleton_of_forall_nsmul_eq_zero_of_coprime` and
-  `TauCeti.eq_of_prime_forall_nsmul_eq_zero` the uniqueness consequences.
-* `TauCeti.torsionBy_eq_bot_of_coprime`, `TauCeti.subsingleton_modN_of_coprime`: away from the
-  exponent both the torsion subgroup and the reduction vanish.
-* `TauCeti.torsionBy_eq_top_of_forall_nsmul_eq_zero`,
-  `TauCeti.range_lsmul_eq_bot_of_forall_nsmul_eq_zero`: at the exponent itself everything is torsion
-  and multiplication is zero.
-* `Monoid.exists_forall_pow_mul_eq_self`: a natural number coprime to the exponent of a monoid is
-  invertible modulo that exponent.
+* {forward}`TauCeti.nsmul_right_bijective_of_coprime`: multiplication by a natural number coprime to
+  an exponent is bijective, with {forward}`TauCeti.subsingleton_of_forall_nsmul_eq_zero_of_coprime`
+  and {forward}`TauCeti.eq_of_prime_forall_nsmul_eq_zero` the uniqueness consequences.
+* {forward}`TauCeti.torsionBy_eq_bot_of_coprime`, {forward}`TauCeti.subsingleton_modN_of_coprime`:
+  away from the exponent both the torsion subgroup and the reduction vanish.
+* {forward}`TauCeti.torsionBy_eq_top_of_forall_nsmul_eq_zero`,
+  {forward}`TauCeti.range_lsmul_eq_bot_of_forall_nsmul_eq_zero`: at the exponent itself everything
+  is torsion and multiplication is zero.
+* {forward}`Monoid.exists_forall_pow_mul_eq_self`: a natural number coprime to the exponent of a
+  monoid is invertible modulo that exponent.
 -/
 
 public section
@@ -57,14 +62,14 @@ section AddGroup
 
 variable {M : Type*} [AddGroup M] {p q n : ℕ}
 
-/-- **Multiplication by a natural number coprime to an exponent is bijective.** If `p` kills every
-element of `M` and `n` is coprime to `p`, the Bézout decomposition
-`TauCeti.exists_zsmul_add_zsmul_eq_of_coprime` exhibits `m ↦ i • m` as a two-sided inverse of
-`m ↦ n • m`, because its `p`-multiple summand vanishes.
+/-- *Multiplication by a natural number coprime to an exponent is bijective.* If {lean}`p` kills
+every element of {lean}`M` and {lean}`n` is coprime to {lean}`p`, the Bézout decomposition
+{name}`TauCeti.exists_zsmul_add_zsmul_eq_of_coprime` exhibits $`m \mapsto i \cdot m` as a two-sided
+inverse of $`m \mapsto n \cdot m`, because its {lean}`p`-multiple summand vanishes.
 
-Mathlib's `Nat.Coprime.nsmul_right_bijective` is the same conclusion from a different hypothesis,
-coprimality with `Nat.card M` for a finite `M`. The hypothesis here asks for no finiteness: an
-infinite `𝔽_p`-vector space is covered. -/
+Mathlib's {name}`Nat.Coprime.nsmul_right_bijective` is the same conclusion from a different
+hypothesis, coprimality with {lean}`Nat.card M` for a finite {lean}`M`. The hypothesis here asks for
+no finiteness: an infinite $`\mathbb{F}_p`-vector space is covered. -/
 theorem nsmul_right_bijective_of_coprime (hp : ∀ m : M, p • m = 0) (h : Nat.Coprime n p) :
     Function.Bijective fun m : M ↦ n • m := by
   obtain ⟨i, j, hij⟩ := exists_zsmul_add_zsmul_eq_of_coprime (G := M) h
@@ -74,18 +79,18 @@ theorem nsmul_right_bijective_of_coprime (hp : ∀ m : M, p • m = 0) (h : Nat.
   · simpa only [key] using congrArg (fun z : M ↦ i • z) hxy
   · simpa only [natCast_zsmul, key] using zsmul_comm m i (n : ℤ)
 
-/-- **Two coprime exponents leave nothing.** If coprime naturals `p` and `q` both kill every
-element of `M` then `M` is trivial: multiplication by `q` is bijective by
-`TauCeti.nsmul_right_bijective_of_coprime` and is also the zero map. -/
+/-- *Two coprime exponents leave nothing.* If coprime naturals {lean}`p` and {lean}`q` both kill
+every element of {lean}`M` then {lean}`M` is trivial: multiplication by {lean}`q` is bijective by
+{name}`TauCeti.nsmul_right_bijective_of_coprime` and is also the zero map. -/
 theorem subsingleton_of_forall_nsmul_eq_zero_of_coprime (hp : ∀ m : M, p • m = 0)
     (hq : ∀ m : M, q • m = 0) (h : Nat.Coprime p q) : Subsingleton M := by
   have hinj := (nsmul_right_bijective_of_coprime hp h.symm).injective
   refine ⟨fun x y ↦ hinj ?_⟩
   simp only [hq]
 
-/-- **A nontrivial group has at most one prime exponent.** Two primes both killing a nontrivial
+/-- *A nontrivial group has at most one prime exponent.* Two primes both killing a nontrivial
 group are coprime unless equal, and coprime exponents leave nothing
-(`TauCeti.subsingleton_of_forall_nsmul_eq_zero_of_coprime`). -/
+({name}`TauCeti.subsingleton_of_forall_nsmul_eq_zero_of_coprime`). -/
 theorem eq_of_prime_forall_nsmul_eq_zero [Nontrivial M] (hp : p.Prime) (hq : q.Prime)
     (hp' : ∀ m : M, p • m = 0) (hq' : ∀ m : M, q • m = 0) : p = q := by
   by_contra hne
@@ -100,57 +105,59 @@ section Torsion
 
 variable {M : Type*} [AddCommGroup M] {p n : ℕ}
 
-/-- **Away from the exponent there is no torsion.** If `p` kills `M` and `n` is coprime to `p`,
-multiplication by `n` is injective, so the `n`-torsion subgroup `M[n]` is trivial. -/
+/-- *Away from the exponent there is no torsion.* If {lean}`p` kills {lean}`M` and {lean}`n` is
+coprime to {lean}`p`, multiplication by {lean}`n` is injective, so the {lean}`n`-torsion subgroup
+$`M[n]` is trivial. -/
 theorem torsionBy_eq_bot_of_coprime (hp : ∀ m : M, p • m = 0) (h : Nat.Coprime n p) :
     AddSubgroup.torsionBy M (n : ℤ) = ⊥ := by
   refine (AddSubgroup.eq_bot_iff_forall _).mpr fun m hm ↦ ?_
   have hinj := (nsmul_right_bijective_of_coprime hp h).injective
   exact hinj (by simpa only [smul_zero] using AddSubgroup.torsionBy.nsmul_iff.mp hm)
 
-/-- **Away from the exponent multiplication is onto.** If `p` kills `M` and `n` is coprime to `p`
-then `n M = M`, which is the statement that `TauCeti.subsingleton_modN_of_coprime` quotients by. -/
+/-- *Away from the exponent multiplication is onto.* If {lean}`p` kills {lean}`M` and {lean}`n` is
+coprime to {lean}`p` then $`n M = M`, which is the statement that
+{forward}`TauCeti.subsingleton_modN_of_coprime` quotients by. -/
 theorem range_lsmul_eq_top_of_coprime (hp : ∀ m : M, p • m = 0) (h : Nat.Coprime n p) :
     LinearMap.range (LinearMap.lsmul ℤ M (n : ℤ)) = ⊤ := by
   refine LinearMap.range_eq_top.mpr fun m ↦ ?_
   obtain ⟨x, hx⟩ := (nsmul_right_bijective_of_coprime hp h).surjective m
   exact ⟨x, by rw [LinearMap.lsmul_apply, Nat.cast_smul_eq_nsmul]; exact hx⟩
 
-/-- **Away from the exponent the reduction vanishes.** If `p` kills `M` and `n` is coprime to `p`
-then `M / nM` — Mathlib's `ModN M n` — is trivial. -/
+/-- *Away from the exponent the reduction vanishes.* If {lean}`p` kills {lean}`M` and {lean}`n` is
+coprime to {lean}`p` then $`M / nM` — Mathlib's {lean}`ModN M n` — is trivial. -/
 theorem subsingleton_modN_of_coprime (hp : ∀ m : M, p • m = 0) (h : Nat.Coprime n p) :
     Subsingleton (ModN M n) := by
   obtain ⟨hu⟩ :=
     Submodule.unique_quotient_iff_eq_top.mpr (range_lsmul_eq_top_of_coprime hp h)
   exact @Unique.instSubsingleton _ hu
 
-/-- **At the exponent everything is torsion.** If `p` kills `M` then the `p`-torsion subgroup
-`M[p]` — Mathlib's `AddSubgroup.torsionBy M (p : ℤ)` — is everything. -/
+/-- *At the exponent everything is torsion.* If {lean}`p` kills {lean}`M` then the {lean}`p`-torsion
+subgroup $`M[p]` — Mathlib's {lean}`AddSubgroup.torsionBy M (p : ℤ)` — is everything. -/
 theorem torsionBy_eq_top_of_forall_nsmul_eq_zero (hp : ∀ m : M, p • m = 0) :
     AddSubgroup.torsionBy M (p : ℤ) = ⊤ :=
   eq_top_iff.mpr fun m _ ↦ AddSubgroup.torsionBy.nsmul_iff.mpr (hp m)
 
-/-- **At the exponent multiplication is zero.** -/
+/-- *At the exponent multiplication is zero.* -/
 theorem range_lsmul_eq_bot_of_forall_nsmul_eq_zero (hp : ∀ m : M, p • m = 0) :
     LinearMap.range (LinearMap.lsmul ℤ M (p : ℤ)) = ⊥ := by
   refine LinearMap.range_eq_bot.mpr (LinearMap.ext fun m ↦ ?_)
   rw [LinearMap.lsmul_apply, Nat.cast_smul_eq_nsmul, hp m, LinearMap.zero_apply]
 
-/-- **At the exponent the reduction is the module itself.** Since `pM = 0`, the quotient
-`ModN M p = M / pM` is `M`, linearly over `ℤ`. -/
+/-- *At the exponent the reduction is the module itself.* Since $`pM = 0`, the quotient
+{lean}`ModN M p` $`= M / pM` is {lean}`M`, linearly over $`\mathbb{Z}`. -/
 noncomputable def modNEquiv (hp : ∀ m : M, p • m = 0) : ModN M p ≃ₗ[ℤ] M :=
   Submodule.quotEquivOfEqBot _ (range_lsmul_eq_bot_of_forall_nsmul_eq_zero hp)
 
-/-- `TauCeti.modNEquiv` undoes Mathlib's quotient map `ModN.mkQ`. Mathlib's
-`Submodule.quotEquivOfEqBot_apply_mk` is this statement for the `Submodule.Quotient.mk` spelling,
-which `ModN.mkQ` is definitionally but not syntactically, so it never fires here. -/
+/-- {name}`TauCeti.modNEquiv` undoes Mathlib's quotient map {name}`ModN.mkQ`. Mathlib's
+{name}`Submodule.quotEquivOfEqBot_apply_mk` is this statement for the {name}`Submodule.Quotient.mk`
+spelling, which {name}`ModN.mkQ` is definitionally but not syntactically, so it never fires here. -/
 @[simp]
 theorem modNEquiv_apply_mkQ (hp : ∀ m : M, p • m = 0) (m : M) :
     modNEquiv hp (ModN.mkQ p m) = m :=
   Submodule.quotEquivOfEqBot_apply_mk _ _ m
 
-/-- The inverse of `TauCeti.modNEquiv` is the quotient map `ModN.mkQ`, the `ModN` spelling that
-Mathlib's `Submodule.quotEquivOfEqBot_symm_apply` does not match. -/
+/-- The inverse of {name}`TauCeti.modNEquiv` is the quotient map {name}`ModN.mkQ`, the {name}`ModN`
+spelling that Mathlib's {name}`Submodule.quotEquivOfEqBot_symm_apply` does not match. -/
 @[simp]
 theorem modNEquiv_symm_apply (hp : ∀ m : M, p • m = 0) (m : M) :
     (modNEquiv hp).symm m = ModN.mkQ p m :=
@@ -161,7 +168,7 @@ end Torsion
 end TauCeti
 
 /-- A natural number coprime to the exponent of a monoid is invertible modulo the exponent, so
-that `g ^ (n * m) = g` for all `g`. -/
+that $`g^{n \cdot m} = g` for all $`g`. -/
 theorem Monoid.exists_forall_pow_mul_eq_self {M : Type*} [Monoid M] {n : ℕ}
     (hn : (Monoid.exponent M).Coprime n) : ∃ m : ℕ, ∀ g : M, g ^ (n * m) = g := by
   by_cases he : Monoid.exponent M = 0

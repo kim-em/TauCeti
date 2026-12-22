@@ -9,12 +9,14 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Module.Submodule.Basic
 import TauCeti.Algebra.Group.Units.Basic
 
+set_option doc.verso true
+
 /-!
 # Units acting trivially on a subquotient
 
-Fix two submodules `V` and `W` of a ring. If a group of units preserves `W` under
-conjugation, its elements that fix `V` modulo `W` form a subgroup. This subgroup is
-normal when the group also preserves `V`.
+Fix two submodules $`V` and $`W` of a ring. If a group of units preserves $`W` under
+conjugation, its elements that fix $`V` modulo $`W` form a subgroup. This subgroup is
+normal when the group also preserves $`V`.
 -/
 
 public section
@@ -24,7 +26,7 @@ namespace Subgroup
 variable {R A : Type*} [CommRing R] [Ring A] [Module R A] {H : Subgroup Aˣ}
   {V W : Submodule R A} {g : Aˣ}
 
-/-- The subgroup of `H` that fixes each vector of `V` modulo `W`. -/
+/-- The subgroup of {lean}`H` that fixes each vector of {lean}`V` modulo {lean}`W`. -/
 noncomputable def conjugationKernel (H : Subgroup Aˣ) (V W : Submodule R A)
     (hW : ∀ g ∈ H, ∀ y ∈ W, g.val * y * ↑(g⁻¹) ∈ W) : Subgroup Aˣ where
   carrier := {g | g ∈ H ∧ ∀ y ∈ V, g.val * y * ↑(g⁻¹) - y ∈ W}
@@ -53,7 +55,7 @@ variable {hW : ∀ g ∈ H, ∀ y ∈ W, g.val * y * ↑(g⁻¹) ∈ W}
 theorem conjugationKernel_le : conjugationKernel H V W hW ≤ H :=
   fun _ h ↦ h.1
 
-/-- The kernel is normal in `H` if `V` is invariant. -/
+/-- The kernel is normal in {lean}`H` if {lean}`V` is invariant. -/
 theorem le_normalizer_conjugationKernel (hV : ∀ g ∈ H, ∀ y ∈ V, g.val * y * ↑(g⁻¹) ∈ V) :
     H ≤ Subgroup.normalizer (conjugationKernel H V W hW : Set Aˣ) := by
   have hc {a b : Aˣ} (ha : a ∈ H) (hb : b ∈ conjugationKernel H V W hW) :

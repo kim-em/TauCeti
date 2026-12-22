@@ -8,26 +8,29 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Exactness of additive Hom and the extension property
 
-For an exact pair `X → Y → Z`, an additive homomorphism on `Y` vanishing on the image of
-`X` descends to `Y ⧸ ker g`. Precomposition gives an exact pair
-`Hom(Z, W) → Hom(Y, W) → Hom(X, W)` if and only if every additive homomorphism
-`Y ⧸ ker g →+ W` extends along the embedding `Y ⧸ ker g → Z`.
+For an exact pair $`X \to Y \to Z`, an additive homomorphism on $`Y` vanishing on the image of $`X`
+descends to $`Y / \ker g`. Precomposition gives an exact pair
+$`\operatorname{Hom}(Z, W) \to \operatorname{Hom}(Y, W) \to \operatorname{Hom}(X, W)` if and only if
+every additive homomorphism from $`Y / \ker g` to $`W` extends along the embedding
+$`Y / \ker g \to Z`.
 
-The groups `Y` and `Z` need not be commutative, and `X` only needs addition and an additive
+The groups $`Y` and $`Z` need not be commutative, and $`X` only needs addition and an additive
 identity. This criterion separates the quotient argument from the hypotheses used to obtain
 extensions, such as injectivity of the target or splitting of the embedding.
 -/
 
 public section
 
-/-- For an exact pair `X → Y → Z`, `Hom(-, W)` gives an exact pair
-`Hom(Z, W) → Hom(Y, W) → Hom(X, W)` if and only if every additive homomorphism
-`Y ⧸ ker g →+ W` extends along the embedding `Y ⧸ ker g → Z` induced by `g`. The additive
-groups `Y` and `Z` need not be commutative, and `X` only needs addition and an additive
-identity. -/
+/-- For an exact pair $`X \to Y \to Z`, $`\operatorname{Hom}(-, W)` gives an exact pair
+$`\operatorname{Hom}(Z, W) \to \operatorname{Hom}(Y, W) \to \operatorname{Hom}(X, W)` if and only if
+every additive homomorphism from $`Y / \ker g` to $`W` extends along the embedding
+$`Y / \ker g \to Z` induced by {lean}`g`. The additive groups {lean}`Y` and {lean}`Z` need not be
+commutative, and {lean}`X` only needs addition and an additive identity. -/
 theorem Function.Exact.exact_compHom'_iff_forall_exists_comp_eq {X Y Z W : Type*}
     [AddZeroClass X] [AddGroup Y] [AddGroup Z] [AddCommMonoid W] {f : X →+ Y} {g : Y →+ Z}
     (h : Function.Exact f g) :

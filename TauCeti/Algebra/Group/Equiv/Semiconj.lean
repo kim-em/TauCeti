@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semiconjugacy and intertwining for multiplicative equivalences
 
-An isomorphism `ψ : M ≃* M'` intertwines two endomorphisms `F : M →* M` and `F' : M' →* M'`
-when `(ψ : M →* M').comp F = F'.comp (ψ : M →* M')`. This is `Function.Semiconj ψ F F'` packaged
-for bundled monoid homomorphisms.
+An isomorphism $`\psi : M \simeq_{*} M'` intertwines two endomorphisms $`F`, a monoid homomorphism
+from $`M` to $`M`, and $`F'`, a monoid homomorphism from $`M'` to $`M'`, when
+$`\psi \circ F = F' \circ \psi` (as monoid homomorphisms). This is
+{forward_lean}`Function.Semiconj ψ F F'` packaged for bundled monoid homomorphisms.
 
 This file provides the inversion and composition laws for such intertwining relations, which
 show that intertwining by an isomorphism is symmetric and transitive.
 
 ## Main results
 
-* `MulEquiv.symm_comp_eq_comp_symm_iff`: `ψ.symm` intertwines `F'` with `F` exactly when `ψ`
-  intertwines `F` with `F'`.
-* `TauCeti.trans_comp_eq_comp_trans_of_comp_eq_comp`: intertwining relations compose along
-  `ψ.trans χ`.
+* {forward}`MulEquiv.symm_comp_eq_comp_symm_iff`: the inverse $`\psi^{-1}` ({name}`MulEquiv.symm`)
+  intertwines $`F'` with $`F` exactly when $`\psi` intertwines $`F` with $`F'`.
+* {forward}`TauCeti.trans_comp_eq_comp_trans_of_comp_eq_comp`: intertwining relations compose along
+  the composite $`\chi \circ \psi` ({name}`MulEquiv.trans`).
 -/
 
 public section
@@ -35,7 +39,7 @@ variable {M M' : Type*} [MulOneClass M] [MulOneClass M']
 /-- An isomorphism intertwines two endomorphisms exactly when its inverse intertwines them the
 other way.
 
-The equation is not symmetric in `ψ` and `ψ.symm`, so this provides the symmetry law for
+The equation is not symmetric in {lean}`ψ` and {lean}`ψ.symm`, so this provides the symmetry law for
 intertwining relations. -/
 @[simp]
 theorem symm_comp_eq_comp_symm_iff (ψ : M ≃* M') :

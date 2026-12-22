@@ -6,28 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero comodule
 
 This file adds the zero object for right comodules over a coalgebra.
 
-The zero comodule is implemented by the unique coaction on `PUnit`. The bundled API exposes
-the named zero objects through their `IsZero` characterizations, rather than through the
-concrete carrier.
+The zero comodule is implemented by the unique coaction on {name}`PUnit`. The bundled API exposes
+the named zero objects through their {name (full := CategoryTheory.Limits.IsZero)}`IsZero`
+characterizations, rather than through the concrete carrier.
 
 ## Main declarations
 
-* `TauCeti.ComoduleCat.zero`: the bundled zero comodule.
-* `TauCeti.ComoduleCat.subsingleton_zero`: the bundled zero comodule has subsingleton carrier.
-* `TauCeti.ComoduleCat.isZero_zero`: `ComoduleCat.zero` is a zero object.
-* `HasZeroObject (ComoduleCat R C)`.
+* {forward}`TauCeti.ComoduleCat.zero`: the bundled zero comodule.
+* {forward}`TauCeti.ComoduleCat.subsingleton_zero`: the bundled zero comodule has subsingleton
+  carrier.
+* {forward}`TauCeti.ComoduleCat.isZero_zero`:
+  {forward (full := TauCeti.ComoduleCat.zero)}`ComoduleCat.zero` is a zero object.
+* {forward}`TauCeti.ComoduleCat.hasZeroObject`: the category of comodules has a zero object.
 
 ## References
 
 The construction is the standard zero object in the category of comodules; see Sweedler, *Hopf
 Algebras*, Chapter 2. The proof that a subsingleton bundled comodule is zero follows Mathlib's
-`SemimoduleCat.isZero_of_subsingleton` / `ModuleCat.isZero_of_subsingleton` pattern.
+{name}`SemimoduleCat.isZero_of_subsingleton` /
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Basic")}`ModuleCat.isZero_of_subsingleton`
+pattern.
 -/
 
 public section
@@ -45,7 +52,7 @@ variable (R : Type u) (C : Type v)
 variable [CommSemiring R]
 variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
-/-- The unique right-comodule structure on the zero module `PUnit`. -/
+/-- The unique right-comodule structure on the zero module {name}`PUnit`. -/
 instance instPUnit : Comodule R C PUnit where
   coact := 0
   coassoc := by

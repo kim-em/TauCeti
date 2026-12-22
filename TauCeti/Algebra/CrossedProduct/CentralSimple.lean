@@ -8,40 +8,46 @@ module
 public import TauCeti.Algebra.CrossedProduct.Basic
 public import Mathlib.Algebra.Central.Basic
 public import Mathlib.RingTheory.Invariant.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed products are central simple
 
-For a commutative semiring `K`, a `K`-algebra `L` and a `2`-cocycle `c` of `Aut_K(L)` with values
-in `Lˣ`, this file proves that the crossed product `(L, Aut_K(L), c)` is a simple ring when `L` is a
-field, and that it is central over `K` when `L` has no zero divisors and every element of `L` fixed
-by `Aut_K(L)` comes from `K` (`Algebra.IsInvariant`), as is the case for a Galois extension of
-fields.
+For a commutative semiring $`K`, a $`K`-algebra $`L` and a $`2`-cocycle $`c` of
+$`\operatorname{Aut}_K(L)` with values in $`L^x`, this file proves that the crossed product
+$`(L, \operatorname{Aut}_K(L), c)` is a simple ring when $`L` is a field, and that it is central
+over $`K` when $`L` has no zero divisors and every element of $`L` fixed by
+$`\operatorname{Aut}_K(L)` comes from $`K` ({name}`Algebra.IsInvariant`), as is the case for a
+Galois extension of fields.
 
-Both proofs compare coefficients in the `L`-basis `u_σ`:
+Both proofs compare coefficients in the $`L`-basis $`u_{\sigma}`:
 
-* **simplicity**: a nonzero element `a = ∑ a_σ u_σ` of a two-sided ideal with at least two
-  coefficients `a_σ, a_ρ ≠ 0` gives the element `a · x - ρ(x) · a = ∑ a_τ (τ(x) - ρ(x)) u_τ` of
-  the ideal, which for `σ(x) ≠ ρ(x)` is nonzero with a smaller support. An element of minimal
-  support is therefore a single `y · u_σ`. Multiplying by `u_{σ⁻¹}` produces a nonzero
-  element of the embedded coefficient ring, even when `L` is only a commutative ring without
-  zero divisors. When `L` is a field, this element is a unit;
-* **centrality**: a central element commutes with `L`, so all its coefficients off `u_1` vanish
-  because distinct automorphisms differ somewhere, and it commutes with every `u_τ`, so its
-  remaining coefficient is fixed by `Aut_K(L)` and hence lies in `K`.
+* *simplicity*: a nonzero element $`a = \sum a_{\sigma} u_{\sigma}` of a two-sided ideal with at
+  least two coefficients $`a_{\sigma}, a_{\rho} \ne 0` gives the element
+  $`a \cdot x - \rho(x) \cdot a = \sum a_{\tau} (\tau(x) - \rho(x)) u_{\tau}` of the ideal, which
+  for $`\sigma(x) \ne \rho(x)` is nonzero with a smaller support. An element of minimal support is
+  therefore a single $`y \cdot u_{\sigma}`. Multiplying by $`u_{\sigma^{-1}}` produces a nonzero
+  element of the embedded coefficient ring, even when $`L` is only a commutative ring without zero
+  divisors. When $`L` is a field, this element is a unit;
+* *centrality*: a central element commutes with $`L`, so all its coefficients off $`u_1` vanish
+  because distinct automorphisms differ somewhere, and it commutes with every $`u_{\tau}`, so its
+  remaining coefficient is fixed by $`\operatorname{Aut}_K(L)` and hence lies in $`K`.
 
 ## Main results
 
-* `TauCeti.CrossedProduct.exists_ne_zero_and_inc_mem`: every nonzero two-sided ideal meets the
-  embedded coefficient ring nontrivially when `L` has no zero divisors.
-* `TauCeti.CrossedProduct.instIsSimpleRing`: the crossed product is a simple ring.
-* `TauCeti.CrossedProduct.instIsCentral`: if the fixed points of `Aut_K(L)` on `L` come from `K`
-  (for instance, if `L/K` is Galois), the crossed product is central over `K`.
+* {forward}`TauCeti.CrossedProduct.exists_ne_zero_and_inc_mem`: every nonzero two-sided ideal meets
+  the embedded coefficient ring nontrivially when $`L` has no zero divisors.
+* {forward}`TauCeti.CrossedProduct.instIsSimpleRing`: the crossed product is a simple ring.
+* {forward}`TauCeti.CrossedProduct.instIsCentral`: if the fixed points of $`\operatorname{Aut}_K(L)`
+  on $`L` come from $`K` (for instance, if $`L/K` is Galois), the crossed product is central over
+  $`K`.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -57,8 +63,8 @@ section Domain
 variable {K : Type u} [CommSemiring K] {L : Type v} [CommRing L] [NoZeroDivisors L] [Algebra K L]
   {c : TwoCocycle K L}
 
-/-- A nonzero element of a two-sided ideal of the crossed product whose support has at most `n`
-elements yields a nonzero single term `y · u_σ` of the ideal. -/
+/-- A nonzero element of a two-sided ideal of the crossed product whose support has at most
+{lean}`n` elements yields a nonzero single term $`y \cdot u_{\sigma}` of the ideal. -/
 private theorem exists_smul_basis_mem (I : TwoSidedIdeal (CrossedProduct c)) (n : ℕ) :
     ∀ a ∈ I, a ≠ 0 → ((basis c).repr a).support.card ≤ n →
       ∃ (σ : L ≃ₐ[K] L) (y : L), y ≠ 0 ∧ y • basis c σ ∈ I := by
@@ -118,7 +124,7 @@ section Simple
 variable {K : Type u} [CommSemiring K] {L : Type v} [Field L] [Algebra K L]
   {c : TwoCocycle K L}
 
-/-- **The crossed product is a simple ring.** -/
+/-- *The crossed product is a simple ring.* -/
 instance instIsSimpleRing : IsSimpleRing (CrossedProduct c) :=
   .of_eq_bot_or_eq_top fun I => or_iff_not_imp_left.2 fun hI => by
     obtain ⟨y, hy, hmem⟩ := exists_ne_zero_and_inc_mem c hI
@@ -132,8 +138,9 @@ section Central
 variable {K : Type u} [CommSemiring K] {L : Type v} [CommRing L] [NoZeroDivisors L] [Algebra K L]
   (c : TwoCocycle K L)
 
-/-- **The crossed product is central** over `K` when every element of `L` fixed by `Aut_K(L)` comes
-from `K`; this holds for instance when `L/K` is a Galois extension of fields. -/
+/-- *The crossed product is central* over {lean}`K` when every element of {lean}`L` fixed by
+$`\operatorname{Aut}_K(L)` comes from {lean}`K`; this holds for instance when $`L/K` is a Galois
+extension of fields. -/
 instance instIsCentral [Algebra.IsInvariant K L (L ≃ₐ[K] L)] :
     Algebra.IsCentral K (CrossedProduct c) where
   out a ha := by

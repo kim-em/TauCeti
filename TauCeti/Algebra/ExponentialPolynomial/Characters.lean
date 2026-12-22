@@ -10,6 +10,8 @@ public import TauCeti.Analysis.SpecialFunctions.Complex.ArchimedeanCharacter
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Analysis.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Character factors for real Jordan decomposition
 
@@ -20,7 +22,7 @@ real Jordan decomposition.
 
 ## References
 
-* D. W. Morris, *Ratner's Theorems on Unipotent Flows*, §4.3, Proposition 4.3.3 and
+* D. W. Morris, _Ratner's Theorems on Unipotent Flows_, §4.3, Proposition 4.3.3 and
   Theorem 4.3.4, pp. 131–132, for the real Jordan factors in an algebraic group.
   The interpolation argument here uses exponential polynomials.
 -/

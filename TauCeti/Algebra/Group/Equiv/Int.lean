@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Groups isomorphic to `ℤ`
+# Groups isomorphic to $`\mathbb{Z}`
 
-A group `G` with an isomorphism `Additive G ≃+ ℤ` is infinite cyclic. Transporting along the
-isomorphism, it is not a torsion group, and no power map `a ↦ a ^ d` with `d ≠ 1` is surjective on
-it, since `1 : ℤ` is not a multiple of such a `d`.
+A group $`G` with an isomorphism $`\operatorname{Additive}(G) \simeq_{+} \mathbb{Z}` is infinite
+cyclic. Transporting along the isomorphism, it is not a torsion group, and no power map
+$`a \mapsto a^d` with $`d \ne 1` is surjective on it, since $`1 : \mathbb{Z}` is not a multiple of
+such a $`d`.
 
 ## Main results
 
-* `TauCeti.not_isMulTorsion_of_addEquiv_int`: a group isomorphic to `ℤ` is not a torsion group.
-* `TauCeti.not_surjective_pow_of_addEquiv_int`: on a group isomorphic to `ℤ`, the power map
-  `a ↦ a ^ d` is not surjective for `d ≠ 1`.
+* {forward}`TauCeti.not_isMulTorsion_of_addEquiv_int`: a group isomorphic to $`\mathbb{Z}` is not a
+  torsion group.
+* {forward}`TauCeti.not_surjective_pow_of_addEquiv_int`: on a group isomorphic to $`\mathbb{Z}`, the
+  power map $`a \mapsto a^d` is not surjective for $`d \ne 1`.
 -/
 
 public section
@@ -27,15 +32,15 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- **A group isomorphic to `ℤ` is not a torsion group**, since `ℤ` is nontrivial and
-torsion-free. -/
+/-- *A group isomorphic to $`\mathbb{Z}` is not a torsion group*, since $`\mathbb{Z}` is nontrivial
+and torsion-free. -/
 theorem not_isMulTorsion_of_addEquiv_int (f : Additive G ≃+ ℤ) : ¬ IsMulTorsion G := fun h ↦
   have e : G ≃* Multiplicative ℤ := AddEquiv.toMultiplicativeRight f
   not_isMulTorsion_of_isMulTorsionFree (h.of_surjective (f := e.toMonoidHom) e.surjective)
 
-/-- **No power map other than the identity is surjective on a group isomorphic to `ℤ`**: under
-the isomorphism `a ↦ a ^ d` becomes multiplication by `d`, and `1 : ℤ` is a multiple of the natural
-number `d` only for `d = 1`. -/
+/-- *No power map other than the identity is surjective on a group isomorphic to $`\mathbb{Z}`*:
+under the isomorphism $`a \mapsto a^d` becomes multiplication by {lean}`d`, and $`1 : \mathbb{Z}` is
+a multiple of the natural number {lean}`d` only for $`d = 1`. -/
 theorem not_surjective_pow_of_addEquiv_int (f : Additive G ≃+ ℤ) {d : ℕ} (hd : d ≠ 1) :
     ¬ Function.Surjective fun a : G ↦ a ^ d := by
   intro h

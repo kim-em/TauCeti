@@ -9,6 +9,9 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.GradedMonoid
 public import TauCeti.Algebra.DirectSum.HomogeneousExtend
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over selected homogeneous components
@@ -16,33 +19,36 @@ import TauCeti.Algebra.DirectSum.Internal
 For an internal module grading, the sum of the pieces indexed by any set is
 characterized by vanishing of all excluded components. Such sums are stable
 under homogeneous projections. These criteria detect membership and homogeneity
-of `TauCeti.supportedLieSubalgebra`.
+of {name (scope := "TauCeti.Algebra.Lie.Graded.Supported")}`TauCeti.supportedLieSubalgebra`.
 
-The linear projection `TauCeti.DirectSum.supportedProj` onto such a sum keeps the components
-indexed by the set and discards the others. Composing two of them projects onto the intersection
-of the index sets, so operators prescribed by their effect on the homogeneous pieces can be cut
-down to a range of types, as in the Deligne complex of a Dolbeault complex. An additive map
-carrying each piece into a piece of another grading carries sums of pieces into sums of pieces
-(`TauCeti.DirectSum.map_mem_iSup`) and intertwines the corresponding projections
-(`TauCeti.DirectSum.map_supportedProj`).
+The linear projection {forward}`TauCeti.DirectSum.supportedProj` onto such a sum keeps the
+components indexed by the set and discards the others. Composing two of them projects onto the
+intersection of the index sets, so operators prescribed by their effect on the homogeneous pieces
+can be cut down to a range of types, as in the Deligne complex of a Dolbeault complex. An additive
+map carrying each piece into a piece of another grading carries sums of pieces into sums of pieces
+({forward}`TauCeti.DirectSum.map_mem_iSup`) and intertwines the corresponding projections
+({forward}`TauCeti.DirectSum.map_supportedProj`).
 
 The projection fixes the sums of pieces indexed by subsets of the set
-(`TauCeti.DirectSum.supportedProj_eq_self_of_subset`), kills those indexed by disjoint sets
-(`TauCeti.DirectSum.supportedProj_eq_zero_of_disjoint`), and is additive in disjoint index sets
-(`TauCeti.DirectSum.supportedProj_union`).
+({forward}`TauCeti.DirectSum.supportedProj_eq_self_of_subset`), kills those indexed by disjoint sets
+({forward}`TauCeti.DirectSum.supportedProj_eq_zero_of_disjoint`), and is additive in disjoint index
+sets ({forward}`TauCeti.DirectSum.supportedProj_union`).
 
-For a multiplication adding the indices of the pieces (`SetLike.GradedMul`), the product of sums
-of pieces is a sum of pieces, indexed by any set containing the sums of the indices
-(`TauCeti.DirectSum.mul_mem_iSup`).
+For a multiplication adding the indices of the pieces ({name}`SetLike.GradedMul`), the product of
+sums of pieces is a sum of pieces, indexed by any set containing the sums of the indices
+({forward}`TauCeti.DirectSum.mul_mem_iSup`).
 
-We use Mathlib's `DirectSum.decompose_of_mem_ne` and
-`DirectSum.sum_support_decompose` to detect and reconstruct the allowed support.
+We use Mathlib's {name}`DirectSum.decompose_of_mem_ne` and
+{name}`DirectSum.sum_support_decompose` to detect and reconstruct the allowed support.
 
-Adapted from `Mei/Algebra/DirectSum/Supported.lean` in
+Adapted from [Mei/Algebra/DirectSum/Supported.lean][Supported] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Supported]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/DirectSum/Supported.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -88,51 +94,52 @@ theorem isHomogeneous_iSup :
 
 variable {ℳ S} in
 omit [DecidableEq ι] [_root_.DirectSum.Decomposition ℳ] in
-/-- The sum of the pieces indexed by `S` lies in the sum of the pieces indexed by any superset. -/
+/-- The sum of the pieces indexed by {lean}`S` lies in the sum of the pieces indexed by any
+superset. -/
 theorem mem_iSup_of_subset {T : Set ι} (hST : S ⊆ T) {x : M} (hx : x ∈ ⨆ i : S, ℳ i) :
     x ∈ ⨆ i : T, ℳ i :=
   (iSup_mono' fun i ↦ ⟨⟨i, hST i.property⟩, le_rfl⟩ : (⨆ i : S, ℳ i) ≤ _) hx
 
 open scoped Classical in
-/-- The projection onto the sum of the pieces indexed by `S`: it fixes every piece indexed by
-`S` and kills every other piece. -/
+/-- The projection onto the sum of the pieces indexed by {lean}`S`: it fixes every piece indexed by
+{lean}`S` and kills every other piece. -/
 noncomputable def supportedProj : M →ₗ[R] M :=
   _root_.DirectSum.homogeneousExtend ℳ fun i ↦ if i ∈ S then (ℳ i).subtype else 0
 
 variable {ℳ S}
 
-/-- The projection onto the pieces indexed by `S` fixes a piece indexed by `S`. -/
+/-- The projection onto the pieces indexed by {lean}`S` fixes a piece indexed by {lean}`S`. -/
 theorem supportedProj_of_mem {i : ι} {x : M} (hx : x ∈ ℳ i) (hi : i ∈ S) :
     supportedProj ℳ S x = x := by
   simp [supportedProj, _root_.DirectSum.homogeneousExtend_of_mem ℳ _ hx, hi]
 
-/-- The projection onto the pieces indexed by `S` kills a piece not indexed by `S`. -/
+/-- The projection onto the pieces indexed by {lean}`S` kills a piece not indexed by {lean}`S`. -/
 theorem supportedProj_of_notMem {i : ι} {x : M} (hx : x ∈ ℳ i) (hi : i ∉ S) :
     supportedProj ℳ S x = 0 := by
   simp [supportedProj, _root_.DirectSum.homogeneousExtend_of_mem ℳ _ hx, hi]
 
-/-- The projection onto the pieces indexed by `S` fixes the sum of the pieces indexed by a subset
-of `S`. -/
+/-- The projection onto the pieces indexed by {lean}`S` fixes the sum of the pieces indexed by a
+subset of {lean}`S`. -/
 theorem supportedProj_eq_self_of_subset {T : Set ι} (hTS : T ⊆ S) {x : M}
     (hx : x ∈ ⨆ i : T, ℳ i) : supportedProj ℳ S x = x :=
   Submodule.iSup_induction _ (motive := fun x ↦ supportedProj ℳ S x = x) hx
     (fun i _ hx ↦ supportedProj_of_mem hx (hTS i.property)) (map_zero _)
     (fun _ _ hx hy ↦ by rw [map_add, hx, hy])
 
-/-- The projection onto the pieces indexed by `S` fixes the sum of those pieces. -/
+/-- The projection onto the pieces indexed by {lean}`S` fixes the sum of those pieces. -/
 theorem supportedProj_eq_self {x : M} (hx : x ∈ ⨆ i : S, ℳ i) : supportedProj ℳ S x = x :=
   supportedProj_eq_self_of_subset Set.Subset.rfl hx
 
-/-- The projection onto the pieces indexed by `S` kills the sum of the pieces indexed by a set
-disjoint from `S`. -/
+/-- The projection onto the pieces indexed by {lean}`S` kills the sum of the pieces indexed by a set
+disjoint from {lean}`S`. -/
 theorem supportedProj_eq_zero_of_disjoint {T : Set ι} (hST : Disjoint S T) {x : M}
     (hx : x ∈ ⨆ i : T, ℳ i) : supportedProj ℳ S x = 0 :=
   Submodule.iSup_induction _ (motive := fun x ↦ supportedProj ℳ S x = 0) hx
     (fun i _ hx ↦ supportedProj_of_notMem hx fun hi ↦ Set.disjoint_left.1 hST hi i.property)
     (map_zero _) (fun _ _ hx hy ↦ by rw [map_add, hx, hy, add_zero])
 
-/-- Projecting an element of the sum of the pieces indexed by `T` onto the pieces indexed by `S`
-lands in the sum of the pieces indexed by `S ∩ T`. -/
+/-- Projecting an element of the sum of the pieces indexed by {lean}`T` onto the pieces indexed by
+{lean}`S` lands in the sum of the pieces indexed by $`S \cap T`. -/
 theorem supportedProj_mem_iSup_inter {T : Set ι} {x : M} (hx : x ∈ ⨆ i : T, ℳ i) :
     supportedProj ℳ S x ∈ ⨆ i : ↥(S ∩ T), ℳ i := by
   refine Submodule.iSup_induction _
@@ -145,15 +152,15 @@ theorem supportedProj_mem_iSup_inter {T : Set ι} {x : M} (hx : x ∈ ⨆ i : T,
   · rw [supportedProj_of_notMem hx hi]
     exact Submodule.zero_mem _
 
-/-- The projection onto the pieces indexed by `S` preserves the sum of the pieces indexed by
-any `T`. -/
+/-- The projection onto the pieces indexed by {lean}`S` preserves the sum of the pieces indexed by
+any {lean}`T`. -/
 theorem supportedProj_mem_iSup_of_mem {T : Set ι} {x : M} (hx : x ∈ ⨆ i : T, ℳ i) :
     supportedProj ℳ S x ∈ ⨆ i : T, ℳ i :=
   mem_iSup_of_subset Set.inter_subset_right (supportedProj_mem_iSup_inter hx)
 
 variable (ℳ S)
 
-/-- The projection onto the pieces indexed by `S` lands in the sum of those pieces. -/
+/-- The projection onto the pieces indexed by {lean}`S` lands in the sum of those pieces. -/
 theorem supportedProj_mem_iSup (x : M) : supportedProj ℳ S x ∈ ⨆ i : S, ℳ i := by
   have hx : x ∈ ⨆ i : (Set.univ : Set ι), ℳ i := by
     rw [mem_iSup_iff_decompose_eq_zero ℳ _]
@@ -171,8 +178,8 @@ theorem supportedProj_univ (x : M) : supportedProj ℳ Set.univ x = x :=
 theorem supportedProj_empty (x : M) : supportedProj ℳ ∅ x = 0 := by
   simpa using supportedProj_mem_iSup ℳ ∅ x
 
-/-- The components of the projection onto the pieces indexed by `S` are those of the vector at
-the indices in `S`, and vanish at the others. -/
+/-- The components of the projection onto the pieces indexed by {lean}`S` are those of the vector at
+the indices in {lean}`S`, and vanish at the others. -/
 @[simp]
 theorem decompose_supportedProj (x : M) (i : ι) [Decidable (i ∈ S)] :
     (_root_.DirectSum.decompose ℳ (supportedProj ℳ S x) i : M) =
@@ -213,8 +220,8 @@ theorem supportedProj_union {T : Set ι} (hST : Disjoint S T) (x : M) :
     rw [map_add, map_add, map_add, hx, hy]
     abel
 
-/-- Projecting onto the pieces indexed by `T` and then onto those indexed by `S` is projecting
-onto the pieces indexed by `S ∩ T`. -/
+/-- Projecting onto the pieces indexed by {lean}`T` and then onto those indexed by {lean}`S` is
+projecting onto the pieces indexed by $`S \cap T`. -/
 @[simp]
 theorem supportedProj_supportedProj (T : Set ι) (x : M) :
     supportedProj ℳ S (supportedProj ℳ T x) = supportedProj ℳ (S ∩ T) x := by
@@ -238,8 +245,9 @@ variable {ℳ S} {R' N κ F : Type*} [Semiring R'] [AddCommMonoid N] [Module R' 
   {𝒩 : κ → Submodule R' N} {T : Set κ} [FunLike F M N] [AddMonoidHomClass F M N]
 
 omit [DecidableEq ι] [_root_.DirectSum.Decomposition ℳ] in
-/-- An additive map sending each piece `ℳ i` into `𝒩 (e i)` carries the sum of the pieces indexed
-by `S` into the sum of the pieces indexed by `T`, provided `e` maps `S` into `T`. -/
+/-- An additive map sending each piece $`\mathcal{M} i` into $`\mathcal{N}(e(i))` carries the sum of
+the pieces indexed by {lean}`S` into the sum of the pieces indexed by {lean}`T`, provided {lean}`e`
+maps {lean}`S` into {lean}`T`. -/
 theorem map_mem_iSup (f : F) {e : ι → κ} (hf : ∀ i x, x ∈ ℳ i → f x ∈ 𝒩 (e i))
     (hST : ∀ i ∈ S, e i ∈ T) {x : M} (hx : x ∈ ⨆ i : S, ℳ i) : f x ∈ ⨆ j : T, 𝒩 j :=
   Submodule.iSup_induction _ (motive := fun x ↦ f x ∈ ⨆ j : T, 𝒩 j) hx
@@ -248,9 +256,9 @@ theorem map_mem_iSup (f : F) {e : ι → κ} (hf : ∀ i x, x ∈ ℳ i → f x 
 
 variable [DecidableEq κ] [_root_.DirectSum.Decomposition 𝒩]
 
-/-- An additive map sending each piece `ℳ i` into `𝒩 (e i)` intertwines the projection onto the
-pieces indexed by `S` with the projection onto those indexed by `T`, provided `e i ∈ T` exactly
-when `i ∈ S`. -/
+/-- An additive map sending each piece $`\mathcal{M} i` into $`\mathcal{N}(e(i))` intertwines the
+projection onto the pieces indexed by {lean}`S` with the projection onto those indexed by {lean}`T`,
+provided $`e i \in T` exactly when $`i \in S`. -/
 theorem map_supportedProj (f : F) {e : ι → κ} (hf : ∀ i x, x ∈ ℳ i → f x ∈ 𝒩 (e i))
     (hST : ∀ i, e i ∈ T ↔ i ∈ S) (x : M) :
     f (supportedProj ℳ S x) = supportedProj 𝒩 T (f x) := by
@@ -264,8 +272,9 @@ theorem map_supportedProj (f : F) {e : ι → κ} (hf : ∀ i x, x ∈ ℳ i →
         supportedProj_of_notMem (hf i _ x.property) (mt (hST i).1 hi), map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- An injective additive map sending each piece `ℳ i` into `𝒩 (e i)` reflects membership in the
-sum of the pieces indexed by `S`, provided `e i ∈ T` exactly when `i ∈ S`. -/
+/-- An injective additive map sending each piece $`\mathcal{M} i` into $`\mathcal{N}(e(i))` reflects
+membership in the sum of the pieces indexed by {lean}`S`, provided $`e i \in T` exactly when
+$`i \in S`. -/
 theorem map_mem_iSup_iff (f : F) (hinj : Function.Injective f) {e : ι → κ}
     (hf : ∀ i x, x ∈ ℳ i → f x ∈ 𝒩 (e i)) (hST : ∀ i, e i ∈ T ↔ i ∈ S) {x : M} :
     f x ∈ (⨆ j : T, 𝒩 j) ↔ x ∈ ⨆ i : S, ℳ i := by
@@ -303,8 +312,9 @@ variable {A : Type*} [Add ι] [NonUnitalNonAssocSemiring A] [Module R A]
 
 omit [DecidableEq ι] in
 /-- For a multiplication adding the indices of the pieces, the product of a sum of the pieces
-indexed by `S` and a sum of the pieces indexed by `T` is a sum of the pieces indexed by `U`,
-provided `U` contains every sum of an index in `S` and an index in `T`. -/
+indexed by {lean}`S` and a sum of the pieces indexed by {lean}`T` is a sum of the pieces indexed by
+{lean}`U`, provided {lean}`U` contains every sum of an index in {lean}`S` and an index in {lean}`T`.
+-/
 theorem mul_mem_iSup (hU : ∀ i ∈ S, ∀ j ∈ T, i + j ∈ U) {x y : A} (hx : x ∈ ⨆ i : S, 𝒜 i)
     (hy : y ∈ ⨆ j : T, 𝒜 j) : x * y ∈ ⨆ k : U, 𝒜 k := by
   induction hx using Submodule.iSup_induction' with

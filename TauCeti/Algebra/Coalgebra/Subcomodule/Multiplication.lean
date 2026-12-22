@@ -10,35 +10,39 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.Coalgebra.Comodule.Regular
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of regular subcomodules
 
-For a bialgebra `H`, multiplication is a morphism from the tensor square of the regular
-right comodule to the regular right comodule. Consequently, if `N` and `P` are
-subcomodules of the regular comodule and a third subcomodule `Q` contains all products
-`n * p`, multiplication corestricts to a comodule morphism `N ⊗ P ⟶ Q`.
+For a bialgebra $`H`, multiplication is a morphism from the tensor square of the regular
+right comodule to the regular right comodule. Consequently, if $`N` and $`P` are
+subcomodules of the regular comodule and a third subcomodule $`Q` contains all products
+$`n \cdot p`, multiplication corestricts to a comodule morphism $`N \otimes P \longrightarrow Q`.
 
-When `H` is projective over the base semiring and `N` and `P` are finite submodules, the products
-of their elements lie in some finite regular subcomodule. This packages the multiplication
-map needed to compare tensor-compatible natural transformations on finite regular
-subcomodules: in Tannakian reconstruction, `TauCeti.Tannaka.localFunctional_mul` applies the
-tensor naturality of a tensor automorphism to these multiplication morphisms to show that its
-local functionals preserve products.
+When $`H` is projective over the base semiring and $`N` and $`P` are finite submodules, the products
+of their elements lie in some finite regular subcomodule. This packages the multiplication map
+needed to compare tensor-compatible natural transformations on finite regular subcomodules: in
+Tannakian reconstruction,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Multiplication")}`TauCeti.Tannaka.localFunctional_mul`
+applies the tensor naturality of a tensor automorphism to these multiplication morphisms to show
+that its local functionals preserve products.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.mulHom`: multiplication corestricted to a containing regular
+* {forward}`TauCeti.Subcomodule.mulHom`: multiplication corestricted to a containing regular
   subcomodule.
-* `TauCeti.Subcomodule.exists_finite_mul_le_of_exists_mem`: pairwise products lie in a
+* {forward}`TauCeti.Subcomodule.exists_finite_mul_le_of_exists_mem`: pairwise products lie in a
   finite regular subcomodule whenever every element does.
-* `TauCeti.Subcomodule.exists_finite_mul_le`: two finite submodules have all
+* {forward}`TauCeti.Subcomodule.exists_finite_mul_le`: two finite submodules have all
   their pairwise products in a third finite regular subcomodule.
 
 ## References
 
 The regular-comodule multiplication is the coalgebra-homomorphism part of the bialgebra
-axioms; see Sweedler, *Hopf Algebras*, Chapter 2. The finite containment argument uses the
+axioms; see Sweedler, _Hopf Algebras_, Chapter 2. The finite containment argument uses the
 finite-subcomodule theorem from the same chapter.
 -/
 
@@ -61,8 +65,8 @@ section MulMap
 
 variable [Algebra R H] [Coalgebra R H]
 
-/-- If a regular subcomodule contains every pairwise product from `N` and `P`, it contains
-every value of `Submodule.mulMap N.toSubmodule P.toSubmodule`. -/
+/-- If a regular subcomodule contains every pairwise product from {lean}`N` and {lean}`P`, it
+contains every value of {lean}`Submodule.mulMap N.toSubmodule P.toSubmodule`. -/
 theorem mulMap_mem (N P Q : Subcomodule R H H)
     (h : ∀ (n : N) (p : P), (n : H) * (p : H) ∈ Q) (x : N ⊗[R] P) :
     Submodule.mulMap N.toSubmodule P.toSubmodule x ∈ Q := by
@@ -77,8 +81,8 @@ section MulHom
 
 variable [Bialgebra R H]
 
-/-- Multiplication from `N ⊗ P`, corestricted to a regular subcomodule `Q` containing
-every product `n * p`. -/
+/-- Multiplication from $`N \otimes P`, corestricted to a regular subcomodule {lean}`Q` containing
+every product $`n \cdot p`. -/
 noncomputable def mulHom (N P Q : Subcomodule R H H)
     [Module.Flat R H]
     (h : ∀ (n : N) (p : P), (n : H) * (p : H) ∈ Q) :
@@ -116,7 +120,7 @@ theorem mulHom_tmul (N P Q : Subcomodule R H H)
   exact mulHom_tmul_def N P Q h n p
 
 /-- The underlying linear map of corestricted regular multiplication is Mathlib's
-`Submodule.mulMap`, with codomain restricted to `Q`. -/
+{name}`Submodule.mulMap`, with codomain restricted to {lean}`Q`. -/
 @[simp]
 theorem mulHom_toLinearMap (N P Q : Subcomodule R H H)
     [Module.Flat R H]
@@ -134,7 +138,7 @@ section FiniteContainment
 
 variable [Algebra R H] [Coalgebra R H]
 
-/-- If every element of `H` belongs to a finite regular subcomodule, then pairwise products
+/-- If every element of {lean}`H` belongs to a finite regular subcomodule, then pairwise products
 from two finite submodules lie in a finite regular subcomodule. -/
 theorem exists_finite_mul_le_of_exists_mem
     (hH : ∀ h : H, ∃ Q : Subcomodule R H H, Module.Finite R Q.toSubmodule ∧ h ∈ Q)
@@ -149,8 +153,8 @@ theorem exists_finite_mul_le_of_exists_mem
   refine ⟨Q, hQfinite, fun n p ↦ hQ ?_⟩
   exact ⟨n ⊗ₜ[R] p, rfl⟩
 
-/-- If `H` is projective over `R`, pairwise products from two finite submodules lie in a finite
-regular subcomodule. -/
+/-- If {lean}`H` is projective over {lean}`R`, pairwise products from two finite submodules lie in a
+finite regular subcomodule. -/
 theorem exists_finite_mul_le [Module.Projective R H] (N P : Submodule R H)
     [Module.Finite R N] [Module.Finite R P] :
     ∃ Q : Subcomodule R H H, Module.Finite R Q.toSubmodule ∧

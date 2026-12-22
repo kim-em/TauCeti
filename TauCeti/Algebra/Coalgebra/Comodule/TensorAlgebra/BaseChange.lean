@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorAlgebra.Basic
 public import TauCeti.LinearAlgebra.TensorAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point actions on tensor algebras and scalar extension
 
-Let `M` be a comodule over a bialgebra `H`, and let `g` be an `A`-point of `H`. There are two ways
-to let `g` act on tensors after extending scalars to `A`: through the comodule
-`TensorAlgebra R M` and its point action on `A ⊗[R] TensorAlgebra R M`, or through the
-`A`-algebra endomorphism of `TensorAlgebra A (A ⊗[R] M)` that applies the point action of `g` on
-`A ⊗[R] M` to every generator. The base-change isomorphism `TensorAlgebra.baseChangeEquiv`
-intertwines the two actions.
+Let $`M` be a comodule over a bialgebra $`H`, and let $`g` be an $`A`-point of $`H`. There are two
+ways to let $`g` act on tensors after extending scalars to $`A`: through the comodule
+{name}`TensorAlgebra` of $`M` over $`R` and its point action on
+$`A \otimes_{R} \operatorname{TensorAlgebra}(R, M)`, or through the $`A`-algebra endomorphism of
+$`\operatorname{TensorAlgebra}(A, A \otimes_{R} M)` that applies the point action of $`g` on
+$`A \otimes_{R} M` to every generator. The base-change isomorphism
+{name}`TensorAlgebra.baseChangeEquiv` intertwines the two actions.
 
-Consequently a tensor `t` over `R` is fixed by `g` in the comodule `TensorAlgebra R M` exactly when
-its image in `TensorAlgebra A (A ⊗[R] M)` is fixed by the tensor-algebra map of `g`. This turns
-scheme-theoretic stabilizers of tensors, computed with comodules, into stabilizers for the
-functorial action on tensors over every coefficient algebra, including nonreduced ones. No
-flatness, freeness or finiteness assumption is needed.
+Consequently a tensor $`t` over $`R` is fixed by $`g` in the comodule {name}`TensorAlgebra` of $`M`
+over $`R` exactly when its image in $`\operatorname{TensorAlgebra}(A, A \otimes_{R} M)` is fixed by
+the tensor-algebra map of $`g`. This turns scheme-theoretic stabilizers of tensors, computed with
+comodules, into stabilizers for the functorial action on tensors over every coefficient algebra,
+including nonreduced ones. No flatness, freeness or finiteness assumption is needed.
 
 ## Main declarations
 
-* `TauCeti.TensorAlgebra.baseChangeEquiv_endOfPoint`: the base-change isomorphism intertwines the
-  two point actions.
-* `TauCeti.Comodule.endOfPoint_tensorAlgebra_one_tmul_eq_iff`: a point fixes a tensor over `R` in
-  the comodule exactly when the tensor-algebra map of its action fixes the image of the tensor.
+* {forward}`TauCeti.TensorAlgebra.baseChangeEquiv_endOfPoint`: the base-change isomorphism
+  intertwines the two point actions.
+* {forward}`TauCeti.Comodule.endOfPoint_tensorAlgebra_one_tmul_eq_iff`: a point fixes a tensor over
+  $`R` in the comodule exactly when the tensor-algebra map of its action fixes the image of the
+  tensor.
 
 ## References
 
-This adapts `TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.BaseChange` to the tensor algebra.
+This adapts {module -checked}`TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.BaseChange` to the
+tensor algebra.
 -/
 
 public section
@@ -71,10 +77,10 @@ theorem TensorAlgebra.baseChangeEquiv_endOfPoint (g : H →ₐ[R] A)
     LinearMap.baseChange_tmul] at hι
   simp [← hι, ← TensorAlgebra.baseChangeEquiv_symm_ι]
 
-/-- A point fixes the scalar extension `1 ⊗ t` of a tensor `t` over `R` in the tensor-algebra
-comodule exactly when the tensor-algebra map of its action on `A ⊗[R] M` fixes the image of `t`
-in `TensorAlgebra A (A ⊗[R] M)` under `TensorAlgebra.baseChange`, the map induced by
-`m ↦ 1 ⊗ m`. -/
+/-- A point fixes the scalar extension $`1 \otimes t` of a tensor {lean}`t` over {lean}`R` in the
+tensor-algebra comodule exactly when the tensor-algebra map of its action on $`A \otimes_{R} M`
+fixes the image of {lean}`t` in {lean}`TensorAlgebra A (A ⊗[R] M)` under
+{name}`TensorAlgebra.baseChange`, the map induced by $`m \mapsto 1 \otimes m`. -/
 theorem Comodule.endOfPoint_tensorAlgebra_one_tmul_eq_iff (g : H →ₐ[R] A)
     (t : TensorAlgebra R M) :
     endOfPoint (TensorAlgebra R M) g (1 ⊗ₜ[R] t) = 1 ⊗ₜ[R] t ↔

@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact triangles: vanishing middle terms and bijectivity chases
 
-In a sequence `M --r--> N --g--> Q --δ--> M --r--> N`, exact at `N`, at `Q` and at `M`, the middle
-term `Q` vanishes exactly when `r` is bijective (`Function.Exact.subsingleton_iff_bijective`): if
-`Q = 0`, exactness at `M` and at `N` makes `r` injective and surjective, and conversely an element
-of `Q` has a boundary `δ q` killed by `r`, hence zero, so it is the image `g a = g (r b) = 0`.
+In a sequence $`M --r-\to N --g-\to Q --\delta-\to M --r-\to N`, exact at $`N`, at $`Q` and at $`M`,
+the middle term $`Q` vanishes exactly when $`r` is bijective
+({forward}`Function.Exact.subsingleton_iff_bijective`): if $`Q = 0`, exactness at $`M` and at $`N`
+makes $`r` injective and surjective, and conversely an element of $`Q` has a boundary $`\delta q`
+killed by $`r`, hence zero, so it is the image $`g(a) = g(r(b)) = 0`.
 
-The main case is `N = M`: an exact triangle `M --r--> M --g--> Q --δ--> M`, such as the long exact
-homology sequence of a short exact sequence `0 → C --r--> C → C ⧸ r C → 0` of differential
-modules, or of `0 → K → C --r--> C → 0` read from the other side. When `r` is multiplication by a
-scalar `c`, `Function.Exact.subsingleton_iff_bijective_smul` states this for `c • ·` directly.
+The main case is $`N = M`: an exact triangle $`M --r-\to M --g-\to Q --\delta-\to M`, such as the
+long exact homology sequence of a short exact sequence $`0 \to C --r-\to C \to C / r C \to 0` of
+differential modules, or of $`0 \to K \to C --r-\to C \to 0` read from the other side. When $`r` is
+multiplication by a scalar $`c`, {forward}`Function.Exact.subsingleton_iff_bijective_smul` states
+this for $`c \cdot \cdot` directly.
 
-For two exact triangles `B → W → I → B` (`a, b, c`) and `I → P → K → I` (`d, e, f`) meeting at an
-additive group `I`, `Function.Exact.bijective_of_two_triangles` shows that if `d ∘ b : W → P` is
-bijective then `c ∘ f : K → B` is bijective (adapted from
-`New.Variety.TotalH.bijective_of_two_triangles` in
-`src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean` of `grh-lean`,
-https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC).
+For two exact triangles $`B \to W \to I \to B` ($`a, b, c`) and $`I \to P \to K \to I` ($`d, e, f`)
+meeting at an additive group $`I`, {forward}`Function.Exact.bijective_of_two_triangles` shows that
+if $`d \circ b : W \to P` is bijective then $`c \circ f : K \to B` is bijective (adapted from
+the corresponding two-triangles bijectivity lemma in
+the file src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean of grh-lean,
+https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace Function.Exact
 variable {M N Q : Type*} [AddGroup M] [AddZeroClass N] [Zero Q] {r : M →+ N} {g : N → Q}
   {δ : Q → M}
 
-/-- **The middle term of a five-term exact sequence vanishes exactly when the outer map is
-bijective.** For a sequence `M --r--> N --g--> Q --δ--> M --r--> N`, exact at `N`, at `Q` and at
-`M`, the term `Q` is trivial exactly when `r` is bijective. -/
+/-- *The middle term of a five-term exact sequence vanishes exactly when the outer map is
+bijective.* For a sequence $`M --r-\to N --g-\to Q --\delta-\to M --r-\to N`, exact at {lean}`N`, at
+{lean}`Q` and at {lean}`M`, the term {lean}`Q` is trivial exactly when {lean}`r` is bijective. -/
 theorem subsingleton_iff_bijective (h₁ : Exact r g) (h₂ : Exact g δ) (h₃ : Exact δ r) :
     Subsingleton Q ↔ Bijective r := by
   have hg : g 0 = 0 := by simpa using h₁.apply_apply_eq_zero 0
@@ -56,10 +60,10 @@ theorem subsingleton_iff_bijective (h₁ : Exact r g) (h₂ : Exact g δ) (h₃ 
     obtain ⟨b, rfl⟩ := hsurj a
     exact h₁.apply_apply_eq_zero b
 
-/-- **The middle term of an exact triangle of a scalar multiplication vanishes exactly when the
-scalar acts bijectively.** For an exact triangle `M --c•--> M --g--> Q --δ--> M`, the term `Q` is
-trivial exactly when `c • ·` is bijective on `M`. This is
-`Function.Exact.subsingleton_iff_bijective` for `r = c • ·`. -/
+/-- *The middle term of an exact triangle of a scalar multiplication vanishes exactly when the
+scalar acts bijectively.* For an exact triangle $`M --c\cdot-\to M --g-\to Q --\delta-\to M`, the
+term {lean}`Q` is trivial exactly when $`c \cdot \cdot` is bijective on {lean}`M`. This is
+{name}`Function.Exact.subsingleton_iff_bijective` for $`r = c \cdot \cdot`. -/
 theorem subsingleton_iff_bijective_smul {R : Type*} [DistribSMul R M] {c : R} {g : M → Q}
     (h₁ : Exact (c • · : M → M) g) (h₂ : Exact g δ) (h₃ : Exact δ (c • · : M → M)) :
     Subsingleton Q ↔ Bijective (c • · : M → M) := by
@@ -68,9 +72,9 @@ theorem subsingleton_iff_bijective_smul {R : Type*} [DistribSMul R M] {c : R} {g
   rw [← hc] at h₁ h₃ ⊢
   exact h₁.subsingleton_iff_bijective h₂ h₃
 
-/-- **Two exact triangles meeting at an additive group.** If two exact triangles
-`B → W → I → B` (`a, b, c`) and `I → P → K → I` (`d, e, f`) meet at `I` and the composite
-`d ∘ b : W → P` is bijective, then `c ∘ f : K → B` is bijective. -/
+/-- *Two exact triangles meeting at an additive group.* If two exact triangles
+$`B \to W \to I \to B` ($`a, b, c`) and $`I \to P \to K \to I` ($`d, e, f`) meet at {lean}`I` and
+the composite $`d \circ b : W \to P` is bijective, then $`c \circ f : K \to B` is bijective. -/
 theorem bijective_of_two_triangles {K P I W B : Type*} [AddMonoid K] [AddZeroClass P]
     [AddGroup I] [AddZeroClass W] [AddZeroClass B] {a : B → W} {b : W →+ I} {c : I →+ B}
     {d : I →+ P} {e : P → K} {f : K →+ I} (hab : Function.Exact a b) (hbc : Function.Exact b c)

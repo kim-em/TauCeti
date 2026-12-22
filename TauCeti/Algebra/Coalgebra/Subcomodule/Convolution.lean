@@ -10,17 +10,20 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.RepresentationTheory.Irreducible
 public import Mathlib.Algebra.Module.Projective
 import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple comodules and the convolution action
 
-Let `C` be a coalgebra that is projective over a commutative ring `R`, for instance any coalgebra
+Let $`C` be a coalgebra that is projective over a commutative ring $`R`, for instance any coalgebra
 over a field. Stability under every contraction of a coaction is then equivalent to being a
-subcomodule (`TauCeti.Subcomodule.convolutionSubmoduleOrderIso`). So the subcomodules of a comodule
-are exactly the subrepresentations of the multiplicative monoid of the convolution dual
-(`TauCeti.Subcomodule.convolutionSubrepresentationOrderIso`), and over a field a comodule is
-simple if and only if it is irreducible as such a representation
-(`TauCeti.Comodule.isIrreducible_convolutionAction_iff`).
+subcomodule ({name}`TauCeti.Subcomodule.convolutionSubmoduleOrderIso`). So the subcomodules of a
+comodule are exactly the subrepresentations of the multiplicative monoid of the convolution dual
+({forward}`TauCeti.Subcomodule.convolutionSubrepresentationOrderIso`), and over a field a comodule
+is simple if and only if it is irreducible as such a representation
+({forward}`TauCeti.Comodule.isIrreducible_convolutionAction_iff`).
 
 This uses the full linear dual of the coalgebra, rather than only rational points of
 an affine group. It applies to arbitrary projective coalgebras and includes nonreduced group
@@ -28,7 +31,7 @@ schemes.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -49,7 +52,7 @@ attribute [local instance] convolutionModule in
 /-- The subcomodules of a comodule over a projective coalgebra are the subrepresentations of the
 multiplicative monoid of the convolution dual, with the same underlying submodules. Both directions
 pass through the submodules for the convolution-dual action
-(`TauCeti.Subcomodule.toConvolutionSubmodule` and `Submodule.toSubcomodule`). -/
+({name}`TauCeti.Subcomodule.toConvolutionSubmodule` and {name}`Submodule.toSubcomodule`). -/
 noncomputable def convolutionSubrepresentationOrderIso :
     Subcomodule R C M ≃o
       Subrepresentation

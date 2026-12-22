@@ -10,28 +10,31 @@ public import TauCeti.Algebra.CrossedProduct.BaseChange.Restriction
 public import TauCeti.Algebra.CrossedProduct.GaloisCocycle.Refinement
 public import TauCeti.Algebra.BrauerGroup.TwoTorsionBaseChange
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Brauer–cohomology comparison
 
-For a finite separable extension `L/K`, scalar extension of Brauer classes corresponds
-under `brauerCohomologyEquiv` to restriction in absolute Galois cohomology. This holds
-for every Brauer class, without a quaternion presentation or a normality assumption
-on `L/K`. Restricting the comparison to two-torsion gives the corresponding square
-for `brauer2EquivH2` with trivial mod-two coefficients.
+For a finite separable extension $`L/K`, scalar extension of Brauer classes corresponds under
+{forward_lean (ns := TauCeti)}`brauerCohomologyEquiv` to restriction in absolute Galois cohomology.
+This holds for every Brauer class, without a quaternion presentation or a normality assumption on
+$`L/K`. Restricting the comparison to two-torsion gives the corresponding square for
+{forward_lean (ns := TauCeti)}`brauer2EquivH2` with trivial mod-two coefficients.
 
-The proof uses `BrauerGroup.exists_galoisCocycle_brauerClass_eq_with_le` to choose a
-crossed-product presentation over a finite Galois field containing the image of `L`.
-The restricted crossed product represents scalar extension by
-`TauCeti.BrauerGroup.baseChange_crossedProductClass`, and its cohomology class is
-restriction by `TauCeti.brauerCohomologyEquiv_restrict_crossedProductClass`.
-The two-torsion square then follows from the defining square of `brauer2EquivH2` and
-injectivity and restriction compatibility of `h2MuToUnits`.
+The proof uses {name}`BrauerGroup.exists_galoisCocycle_brauerClass_eq_with_le` to choose a
+crossed-product presentation over a finite Galois field containing the image of $`L`. The restricted
+crossed product represents scalar extension by
+{name}`TauCeti.BrauerGroup.baseChange_crossedProductClass`, and its cohomology class is restriction
+by {name}`TauCeti.brauerCohomologyEquiv_restrict_crossedProductClass`. The two-torsion square then
+follows from the defining square of {forward_lean (ns := TauCeti)}`brauer2EquivH2` and injectivity
+and restriction compatibility of {forward_lean (ns := TauCeti)}`h2MuToUnits`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section
@@ -46,7 +49,7 @@ variable {K L : Type u} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L
   (σ : L →ₐ[K] SeparableClosure K)
 
 /-- Scalar extension of any Brauer class corresponds to restriction under the
-Brauer–cohomology comparison, for a finite separable extension embedded in `Kˢ`.
+Brauer–cohomology comparison, for a finite separable extension embedded in $`K^s`.
 The extension need not be normal. -/
 theorem brauerCohomologyEquiv_baseChange (x : BrauerGroup K) :
     brauerCohomologyEquiv L (Additive.ofMul (BrauerGroup.baseChange K L x)) =
@@ -66,7 +69,7 @@ theorem brauerCohomologyEquiv_baseChange (x : BrauerGroup K) :
   rw [← hg, GaloisCocycle.brauerClass_def, BrauerGroup.baseChange_crossedProductClass]
   exact brauerCohomologyEquiv_restrict_crossedProductClass σ g.extension hσ g.cocycle
 
-/-- Scalar extension of any two-torsion Brauer class corresponds under `ι` to
+/-- Scalar extension of any two-torsion Brauer class corresponds under $`\iota` to
 restriction of its mod-two Galois cohomology class. -/
 theorem brauer2EquivH2_baseChange [Invertible (2 : K)] [Invertible (2 : L)]
     (x : BrauerGroup.twoTorsion K) :

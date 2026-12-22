@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Cohomology
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cohomology of differential graded algebra morphisms as `A∞` morphisms
+# Cohomology of differential graded algebra morphisms as $`A_\infty` morphisms
 
-This file proves `TauCeti.DGAlgHom.bijective_cohomologyMap_iff_isQuasiIso`: a DG algebra morphism
-induces a bijection on DG cohomology algebras if and only if its associated strict `A∞` morphism is
-a quasi-isomorphism.
+This file proves {forward}`TauCeti.DGAlgHom.bijective_cohomologyMap_iff_isQuasiIso`: a DG algebra
+morphism induces a bijection on DG cohomology algebras if and only if its associated strict
+$`A_\infty` morphism is a quasi-isomorphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} [CommRing R] [Ring A] [Ring B
   {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB}
 
 /-- A morphism of DG algebras induces a bijection on DG cohomology algebras if and only if its
-associated strict `A∞` morphism is a quasi-isomorphism. -/
+associated strict $`A_\infty` morphism is a quasi-isomorphism. -/
 theorem bijective_cohomologyMap_iff_isQuasiIso (f : DGAlgHom hA hB) :
     Function.Bijective f.cohomologyMap ↔
       f.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.IsQuasiIso := by

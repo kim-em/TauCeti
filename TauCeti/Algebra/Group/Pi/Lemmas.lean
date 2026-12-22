@@ -7,40 +7,55 @@ module
 
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Post-composition with a monoid homomorphism, one-point families and restriction
 
-`MonoidHom.compLeft f I` applies `f : α →* β` coordinatewise to a family `I → α`. It sends the
-one-point family `Pi.mulSingle i a` to the one-point family `Pi.mulSingle i (f a)`, since `f` sends
-`1` to `1`; more generally, `f ∘ Pi.mulSingle i a = Pi.mulSingle i (f a)` holds for any
-`1`-preserving map `f` (`TauCeti.map_comp_mulSingle`, `TauCeti.map_comp_single`).
+{name}`MonoidHom.compLeft` applied to $`f` and $`I` applies $`f`, a monoid homomorphism from
+$`\alpha` to $`\beta`, coordinatewise to a family $`I \to \alpha`. It sends the one-point family
+$`\operatorname{Pi.mulSingle}(i, a)` ({name}`Pi.mulSingle`) to the one-point family
+$`\operatorname{Pi.mulSingle}(i, f(a))`, since $`f` sends $`1` to $`1`; more generally,
+$`f \circ \operatorname{Pi.mulSingle}(i, a) = \operatorname{Pi.mulSingle}(i, f(a))` holds for any
+$`1`-preserving map $`f`
+({forward}`TauCeti.map_comp_mulSingle`, {forward}`TauCeti.map_comp_single`).
 
-Restriction `g ↦ fun i ↦ g (f i)` of a product of monoids along an injective map `f`, the monoid
-homomorphism `MonoidHom.pi fun i ↦ Pi.evalMonoidHom G (f i)`, is surjective: extend by `1` off the
-range of `f`.
+Restriction $`g \mapsto (i \mapsto g(f(i)))` of a product of monoids along an injective map $`f`,
+the monoid homomorphism
+$`\operatorname{MonoidHom.pi}(i \mapsto \operatorname{Pi.evalMonoidHom}(G, f(i)))` built with
+{name}`MonoidHom.pi` and {name}`Pi.evalMonoidHom`, is surjective: extend by
+$`1` off the range of $`f`.
 
 ## Main results
 
-* `TauCeti.map_comp_mulSingle`, `TauCeti.map_comp_single`: composing a `1`- or `0`-preserving map
-  with a one-point family gives the mapped one-point family.
-* `TauCeti.single_ne_neg_single`: if `x ≠ -x`, then `Pi.single a x ≠ -Pi.single b x`.
-* `TauCeti.neg_single_left_injective`: if `x ≠ 0`, then `a ↦ -Pi.single a x` is injective.
-* `TauCeti.single_ne_one`: over at least two indices, `Pi.single i x ≠ 1` when `0 ≠ 1`.
-* `MonoidHom.compLeft_mulSingle`, `AddMonoidHom.compLeft_single`: post-composition maps
-  one-point families to one-point families.
-* `MonoidHom.pi_evalMonoidHom_surjective_of_injective`,
-  `AddMonoidHom.pi_evalAddMonoidHom_surjective_of_injective`: restriction of a product of monoids
-  along an injective map is surjective.
-* `TauCeti.funLeftMonoidHom`: precomposition `(κ → G) →* (ι → G)` with a map `ι → κ`, with its
-  functoriality `funLeftMonoidHom_id` and `funLeftMonoidHom_comp`.
-* `Function.extend_const_eq_mulSingle`, `Function.extend_const_eq_single`: extending a constant
-  family from a unique index type yields `Pi.mulSingle` / `Pi.single`.
-* `Function.update_mul_mulSingle_self`, `Function.update_mul_mulSingle_of_ne`,
-  `Function.update_mul_mulSingle_eq_update_mul` and their additive versions: how `Function.update`
-  interacts with multiplying by a one-point family.
-* `Function.Involutive.add_self_comp_apply_eq`, `Function.Involutive.sub_self_comp_apply_eq_neg`:
-  for an involution `σ`, `c + c ∘ σ` is `σ`-even and `c - c ∘ σ` is `σ`-odd.
+* {forward}`TauCeti.map_comp_mulSingle`, {forward}`TauCeti.map_comp_single`: composing a $`1`- or
+  $`0`-preserving map with a one-point family gives the mapped one-point family.
+* {forward}`TauCeti.single_ne_neg_single`: if $`x \ne -x`, then
+  $`\operatorname{Pi.single}(a, x) \ne -\operatorname{Pi.single}(b, x)`.
+* {forward}`TauCeti.neg_single_left_injective`: if $`x \ne 0`, then
+  $`a \mapsto -\operatorname{Pi.single}(a, x)` is injective.
+* {forward}`TauCeti.single_ne_one`: over at least two indices,
+  $`\operatorname{Pi.single}(i, x) \ne 1` when $`0 \ne 1`.
+* {forward}`MonoidHom.compLeft_mulSingle`, {forward}`AddMonoidHom.compLeft_single`: post-composition
+  maps one-point families to one-point families.
+* {forward}`MonoidHom.pi_evalMonoidHom_surjective_of_injective`,
+  {forward}`AddMonoidHom.pi_evalAddMonoidHom_surjective_of_injective`: restriction of a product of
+  monoids along an injective map is surjective.
+* {forward}`TauCeti.funLeftMonoidHom`: precomposition a monoid homomorphism from $`\kappa \to G` to
+  $`\iota \to G` with a map $`\iota \to \kappa`, with its functoriality
+  {forward (full := TauCeti.funLeftMonoidHom_id)}`funLeftMonoidHom_id` and
+  {forward (full := TauCeti.funLeftMonoidHom_comp)}`funLeftMonoidHom_comp`.
+* {forward}`Function.extend_const_eq_mulSingle`, {forward}`Function.extend_const_eq_single`:
+  extending a constant family from a unique index type yields {name}`Pi.mulSingle` /
+  {name}`Pi.single`.
+* {forward}`Function.update_mul_mulSingle_self`, {forward}`Function.update_mul_mulSingle_of_ne`,
+  {forward}`Function.update_mul_mulSingle_eq_update_mul` and their additive versions: how
+  {name}`Function.update` interacts with multiplying by a one-point family.
+* {forward}`Function.Involutive.add_self_comp_apply_eq`,
+  {forward}`Function.Involutive.sub_self_comp_apply_eq_neg`: for an involution $`\sigma`,
+  $`c + c \circ \sigma` is $`\sigma`-even and $`c - c \circ \sigma` is $`\sigma`-odd.
 -/
 
 public section
@@ -57,11 +72,12 @@ section FunLeft
 
 variable (G : Type*) [MulOneClass G] {ι κ μ : Type*}
 
-/-- Precomposition with a map `f : ι → κ` as a monoid homomorphism `(κ → G) →* (ι → G)`. -/
+/-- Precomposition with a map $`f : \iota \to \kappa` as a monoid homomorphism
+{lean}`(κ → G) →* (ι → G)`. -/
 def funLeftMonoidHom (f : ι → κ) : (κ → G) →* (ι → G) :=
   MonoidHom.pi fun i => Pi.evalMonoidHom (fun _ : κ => G) (f i)
 
-/-- The homomorphism `funLeftMonoidHom G f` sends `γ` to `γ ∘ f`. -/
+/-- The homomorphism {lean}`funLeftMonoidHom G f` sends {lean}`γ` to $`\gamma \circ f`. -/
 @[simp]
 theorem funLeftMonoidHom_apply (f : ι → κ) (γ : κ → G) : funLeftMonoidHom G f γ = γ ∘ f :=
   (rfl)
@@ -71,24 +87,25 @@ theorem funLeftMonoidHom_apply (f : ι → κ) (γ : κ → G) : funLeftMonoidHo
 theorem funLeftMonoidHom_id : funLeftMonoidHom G (id : ι → ι) = MonoidHom.id _ :=
   MonoidHom.ext fun γ => by simp
 
-/-- Precomposition with a composite `g ∘ f` is the composite of the precompositions. -/
+/-- Precomposition with a composite $`g \circ f` is the composite of the precompositions. -/
 theorem funLeftMonoidHom_comp (f : ι → κ) (g : κ → μ) :
     funLeftMonoidHom G (g ∘ f) = (funLeftMonoidHom G f).comp (funLeftMonoidHom G g) :=
   MonoidHom.ext fun γ => by simp [Function.comp_assoc]
 
 end FunLeft
 
-/-- A map preserving `1` applied coordinatewise to `Pi.mulSingle i a` gives
-`Pi.mulSingle i (f a)`. -/
-@[to_additive (attr := simp) /-- A map preserving `0` applied coordinatewise to `Pi.single i a`
-gives `Pi.single i (f a)`. -/]
+/-- A map preserving $`1` applied coordinatewise to {lean}`(Pi.mulSingle i a : I → α)` gives
+{lean}`(Pi.mulSingle i (f a) : I → β)`. -/
+@[to_additive (attr := simp) /-- A map preserving $`0` applied coordinatewise to
+{lean}`(Pi.single i a : I → α)` gives {lean}`(Pi.single i (f a) : I → β)`. -/]
 theorem map_comp_mulSingle {F α β I : Type*} [One α] [One β] [DecidableEq I] [FunLike F α β]
     [OneHomClass F α β] (f : F) (i : I) (a : α) :
     f ∘ Pi.mulSingle i a = Pi.mulSingle i (f a) :=
   (Pi.mulSingle_op (fun _ ↦ f) (fun _ ↦ map_one f) i a).symm
 
-/-- If `x ≠ -x`, no one-point family `Pi.single a x` is the negative of another, `-Pi.single b x`:
-over `ℤ`, the coordinate vectors `eₐ` and `-e_b` are distinct. -/
+/-- If $`x \ne -x`, no one-point family {lean}`(Pi.single a x : ι → M)` is the negative of another,
+{lean}`(-Pi.single b x : ι → M)`: over $`\mathbb{Z}`, the coordinate vectors $`e_a` and $`-e_b` are
+distinct. -/
 theorem single_ne_neg_single {ι M : Type*} [DecidableEq ι] [NegZeroClass M] {x : M}
     (hx : x ≠ -x) (a b : ι) : (Pi.single a x : ι → M) ≠ -Pi.single b x := by
   intro h
@@ -98,13 +115,14 @@ theorem single_ne_neg_single {ι M : Type*} [DecidableEq ι] [NegZeroClass M] {x
   · rw [Pi.neg_apply, Pi.single_eq_same, Pi.single_eq_of_ne hab, neg_zero] at this
     exact hx (by rw [this, neg_zero])
 
-/-- If `x ≠ 0`, the negated one-point families `a ↦ -Pi.single a x` are pairwise distinct. -/
+/-- If $`x \ne 0`, the negated one-point families
+{lean}`(fun a ↦ -Pi.single a x : ι → ι → M)` are pairwise distinct. -/
 theorem neg_single_left_injective {ι M : Type*} [DecidableEq ι] [AddGroup M] {x : M}
     (hx : x ≠ 0) : Function.Injective (fun a ↦ -Pi.single a x : ι → ι → M) :=
   neg_injective.comp (Pi.single_left_injective hx)
 
 /-- Over an index type with at least two elements, a one-point family is never the constant
-family `1`, provided `0 ≠ 1`: it vanishes at every other index. -/
+family $`1`, provided $`0 \ne 1`: it vanishes at every other index. -/
 theorem single_ne_one {ι M : Type*} [DecidableEq ι] [Nontrivial ι] [Zero M] [One M]
     [NeZero (1 : M)] (i : ι) (x : M) : (Pi.single i x : ι → M) ≠ 1 := fun h => by
   obtain ⟨j, hj⟩ := exists_ne i
@@ -116,18 +134,18 @@ namespace MonoidHom
 
 variable {α β I : Type*} [MulOneClass α] [MulOneClass β] [DecidableEq I]
 
-/-- Post-composition with `f` sends the one-point family `Pi.mulSingle i a` to
-`Pi.mulSingle i (f a)`. -/
-@[to_additive (attr := simp) /-- Post-composition with `f` sends the one-point family
-`Pi.single i a` to `Pi.single i (f a)`. -/]
+/-- Post-composition with {lean}`f` sends the one-point family {lean}`(Pi.mulSingle i a : I → α)` to
+{lean}`(Pi.mulSingle i (f a) : I → β)`. -/
+@[to_additive (attr := simp) /-- Post-composition with {lean}`f` sends the one-point family
+{lean}`(Pi.single i a : I → α)` to {lean}`(Pi.single i (f a) : I → β)`. -/]
 theorem compLeft_mulSingle (f : α →* β) (i : I) (a : α) :
     f.compLeft I (Pi.mulSingle i a) = Pi.mulSingle i (f a) :=
   TauCeti.map_comp_mulSingle f i a
 
-/-- Restriction `g ↦ fun i ↦ g (f i)` of a product of monoids along an injective map `f` is
-surjective: extend by `1` off the range of `f`. -/
-@[to_additive /-- Restriction `g ↦ fun i ↦ g (f i)` of a product of additive monoids along an
-injective map `f` is surjective: extend by `0` off the range of `f`. -/]
+/-- Restriction $`g \mapsto (i \mapsto g(f(i)))` of a product of monoids along an injective map
+{lean}`f` is surjective: extend by $`1` off the range of {lean}`f`. -/
+@[to_additive /-- Restriction $`g \mapsto (i \mapsto g(f(i)))` of a product of additive monoids
+along an injective map {lean}`f` is surjective: extend by $`0` off the range of {lean}`f`. -/]
 theorem pi_evalMonoidHom_surjective_of_injective {σ τ : Type*} {G : τ → Type*}
     [∀ j, MulOneClass (G j)] {f : σ → τ} (hf : Function.Injective f) :
     Function.Surjective (MonoidHom.pi fun i ↦ Pi.evalMonoidHom G (f i)) :=
@@ -135,10 +153,11 @@ theorem pi_evalMonoidHom_surjective_of_injective {σ τ : Type*} {G : τ → Typ
 
 end MonoidHom
 
-/-- Extending a constant family on a unique index type `κ` along `f : κ → ι` with fallback `1`
-produces `Pi.mulSingle (f default) x`. -/
-@[to_additive /-- Extending a constant family on a unique index type `κ` along `f : κ → ι` with
-fallback `0` produces `Pi.single (f default) x`. -/]
+/-- Extending a constant family on a unique index type {lean}`κ` along $`f : \kappa \to \iota` with
+fallback $`1` produces {lean}`(Pi.mulSingle (f default) x : ι → α)`. -/
+@[to_additive /-- Extending a constant family on a unique index type {lean}`κ` along
+$`f : \kappa \to \iota` with fallback $`0` produces
+{lean}`(Pi.single (f default) x : ι → α)`. -/]
 theorem Function.extend_const_eq_mulSingle {κ ι α : Type*} [Unique κ] [DecidableEq ι]
     [One α] (f : κ → ι) (x : α) :
     Function.extend f (fun _ ↦ x) 1 = Pi.mulSingle (f default) x := by
@@ -149,25 +168,27 @@ namespace Function
 
 variable {ι M : Type*} [DecidableEq ι] [MulOneClass M]
 
-/-- Updating `f * Pi.mulSingle i b` at `i` forgets the one-point family. -/
-@[to_additive (attr := simp) /-- Updating `f + Pi.single i b` at `i` forgets the one-point
-family. -/]
+/-- Updating {lean}`f * Pi.mulSingle i b` at {lean}`i` forgets the one-point family. -/
+@[to_additive (attr := simp) /-- Updating {lean}`f + Pi.single i b` at {lean}`i` forgets the
+one-point family. -/]
 theorem update_mul_mulSingle_self (f : ι → M) (i : ι) (b x : M) :
     update (f * Pi.mulSingle i b) i x = update f i x := by
   funext j
   rcases eq_or_ne j i with rfl | h <;> simp [*]
 
-/-- Multiplying by a one-point family at `j` commutes with updating at another index `i`. -/
-@[to_additive /-- Adding a one-point family at `j` commutes with updating at another index
-`i`. -/]
+/-- Multiplying by a one-point family at {lean}`j` commutes with updating at another index
+{lean}`i`. -/
+@[to_additive /-- Adding a one-point family at {lean}`j` commutes with updating at another index
+{lean}`i`. -/]
 theorem update_mul_mulSingle_of_ne (f : ι → M) {i j : ι} (h : j ≠ i) (b x : M) :
     update (f * Pi.mulSingle j b) i x = update f i x * Pi.mulSingle j b := by
   funext k
   rcases eq_or_ne k i with rfl | hk <;> simp [*, Pi.mulSingle_apply, h.symm]
 
-/-- Multiplying an update at `i` by a one-point family at `i` multiplies the updated value. -/
-@[to_additive (attr := simp) /-- Adding a one-point family at `i` to an update at `i` adds to
-the updated value. -/]
+/-- Multiplying an update at {lean}`i` by a one-point family at {lean}`i` multiplies the updated
+value. -/
+@[to_additive (attr := simp) /-- Adding a one-point family at {lean}`i` to an update at {lean}`i`
+adds to the updated value. -/]
 theorem update_mul_mulSingle_eq_update_mul (f : ι → M) (i : ι) (x b : M) :
     update f i x * Pi.mulSingle i b = update f i (x * b) := by
   funext j
@@ -177,13 +198,13 @@ end Function
 
 namespace Function.Involutive
 
-/-- For an involution `σ`, the symmetrization `c + c ∘ σ` is `σ`-even. -/
+/-- For an involution {lean}`σ`, the symmetrization $`c + c \circ \sigma` is {lean}`σ`-even. -/
 theorem add_self_comp_apply_eq {G M : Type*} [AddCommMagma M] {σ : G → G}
     (hσ : Function.Involutive σ) (c : G → M) (g : G) :
     (c + c ∘ σ) (σ g) = (c + c ∘ σ) g := by
   simp only [Pi.add_apply, Function.comp_apply, hσ g, add_comm]
 
-/-- For an involution `σ`, the antisymmetrization `c - c ∘ σ` is `σ`-odd. -/
+/-- For an involution {lean}`σ`, the antisymmetrization $`c - c \circ \sigma` is {lean}`σ`-odd. -/
 theorem sub_self_comp_apply_eq_neg {G M : Type*} [SubtractionMonoid M] {σ : G → G}
     (hσ : Function.Involutive σ) (c : G → M) (g : G) :
     (c - c ∘ σ) (σ g) = -((c - c ∘ σ) g) := by

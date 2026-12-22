@@ -10,20 +10,22 @@ public import TauCeti.Algebra.CrossedProduct.Restriction
 public import TauCeti.Algebra.BrauerGroup.BaseChange
 import TauCeti.Algebra.BrauerGroup.Centralizer
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of a crossed-product class
 
-For a finite Galois extension `E/K` and an intermediate field `L`, scalar extension of
-the crossed-product class of a cocycle `c` is the class of `c.restrict L`.
-The existing embedding `CrossedProduct.restrictHom` identifies the restricted crossed
-product with the centralizer of `L` in the original algebra. The centralizer theorem
-then identifies its Brauer class with scalar extension. This supplies the algebraic
-side of the restriction square for the Brauer–cohomology comparison.
+For a finite Galois extension $`E/K` and an intermediate field $`L`, scalar extension of the
+crossed-product class of a cocycle $`c` is the class of $`\operatorname{restrict}(c, L)`. The
+existing embedding {name (full := TauCeti.CrossedProduct.restrictHom)}`CrossedProduct.restrictHom`
+identifies the restricted crossed product with the centralizer of $`L` in the original algebra. The
+centralizer theorem then identifies its Brauer class with scalar extension. This supplies the
+algebraic side of the restriction square for the Brauer–cohomology comparison.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section

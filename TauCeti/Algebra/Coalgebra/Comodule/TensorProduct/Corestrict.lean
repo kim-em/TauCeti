@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Bialgebra.Hom.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of trivial and diagonal coactions
@@ -19,12 +22,12 @@ of monoidal corestriction, without a finite generation hypothesis.
 
 ## Main results
 
-* `TauCeti.Comodule.corestrictCoact_trivial`: corestriction preserves the trivial coaction.
-* `TauCeti.Comodule.tensorCoact_corestrict`: corestriction preserves the diagonal coaction.
+* {forward}`TauCeti.Comodule.corestrictCoact_trivial`: corestriction preserves the trivial coaction.
+* {forward}`TauCeti.Comodule.tensorCoact_corestrict`: corestriction preserves the diagonal coaction.
 
 ## References
 
-* `TauCeti.Comodule.lTensor_comp_tensorCombine` moves the map through multiplication.
+* {name}`TauCeti.Comodule.lTensor_comp_tensorCombine` moves the map through multiplication.
 -/
 
 public section

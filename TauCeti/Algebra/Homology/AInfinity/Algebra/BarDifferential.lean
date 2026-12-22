@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unary and higher parts of the A-infinity bar differential
 
-The bar differential does not increase tensor length, and on the words of length at most `n` both
-it and the operations `m k` for `k ≤ n` only depend on the Taylor map on those words
-(`TauCeti.AInfinityAlgebra.barDifferential_apply_eq_of_mem_filtration` and
-`TauCeti.AInfinityAlgebra.m_eq_of_taylor_eq_on_filtration`).
+The bar differential does not increase tensor length, and on the words of length at most $`n` both
+it and the operations {name}`TauCeti.AInfinityAlgebra.m` $`k` for $`k \le n` only depend on the
+Taylor map on those words
+({forward}`TauCeti.AInfinityAlgebra.barDifferential_apply_eq_of_mem_filtration` and
+{forward}`TauCeti.AInfinityAlgebra.m_eq_of_taylor_eq_on_filtration`).
 
 The bar differential splits into a unary part acting on each letter and a higher part that
 strictly lowers tensor length. The corresponding Taylor maps agree with the original Taylor map
 on words of their respective arities. The higher part supplies the finite filtration step used
 in homological transfer.
 
-See Getzler--Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2, and Keller,
-*Introduction to A-infinity algebras and modules*, Section 3.3.
+See Getzler--Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2, and Keller,
+_Introduction to A-infinity algebras and modules_, Section 3.3.
 -/
 
 public section
@@ -42,8 +46,8 @@ theorem barDifferential_mem_filtration (𝒜 : AInfinityAlgebra R A) {n : ℕ}
   rw [barDifferential_def]
   exact ReducedTensorWords.gradedCoderiv_mem_filtration _ _ 1 hz
 
-/-- The bar differentials of two `A∞` structures with the same grading agree on the words of
-length at most `n` when their Taylor maps do. -/
+/-- The bar differentials of two $`A_\infty` structures with the same grading agree on the words of
+length at most {lean}`n` when their Taylor maps do. -/
 theorem barDifferential_apply_eq_of_mem_filtration {𝒜 𝒜' : AInfinityAlgebra R A}
     (hG : 𝒜.grading = 𝒜'.grading) {n : ℕ}
     (h : ∀ z ∈ ReducedTensorWords.filtration R A n, 𝒜.taylor z = 𝒜'.taylor z)
@@ -52,8 +56,8 @@ theorem barDifferential_apply_eq_of_mem_filtration {𝒜 𝒜' : AInfinityAlgebr
   rw [barDifferential_def, barDifferential_def, hG]
   exact ReducedTensorWords.gradedCoderiv_apply_eq_of_mem_filtration _ 1 h hz
 
-/-- Two `A∞` structures with the same grading whose Taylor maps agree on the words of length at
-most `n` have the same arity-`k` operation whenever `k ≤ n`. -/
+/-- Two $`A_\infty` structures with the same grading whose Taylor maps agree on the words of length
+at most {lean}`n` have the same arity-{lean}`k` operation whenever $`k \le n`. -/
 theorem m_eq_of_taylor_eq_on_filtration {𝒜 𝒜' : AInfinityAlgebra R A}
     (hG : 𝒜.grading = 𝒜'.grading) {k n : ℕ} (hkn : k ≤ n)
     (h : ∀ z ∈ ReducedTensorWords.filtration R A n, 𝒜.taylor z = 𝒜'.taylor z) :
@@ -282,7 +286,8 @@ theorem unaryBarDifferential_eq_gradedCoderiv (𝒜 : AInfinityAlgebra R A) :
       (𝒜.differential ∘ₗ ReducedTensorWords.letter R A) 1 := by
   rw [unaryBarDifferential, taylor_comp_ofLetter]
 
-/-- The unary Taylor map `m₁ ∘ letter` has degree one for the suspended grading. -/
+/-- The unary Taylor map $`m_1 \circ` {name}`ReducedTensorWords.letter` has degree one for the
+suspended grading. -/
 private theorem isHomogeneous_differential_comp_letter (𝒜 : AInfinityAlgebra R A) :
     LinearMap.IsHomogeneous (𝒜.differential ∘ₗ ReducedTensorWords.letter R A)
       (ReducedTensorWords.gradedPiece (𝒜.grading.shift 1)) (𝒜.grading.shift 1).piece 1 := by

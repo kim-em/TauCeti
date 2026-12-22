@@ -11,48 +11,59 @@ public import Mathlib.Algebra.Group.Prod
 public import TauCeti.Algebra.Group.Equiv.Pi
 public import TauCeti.Data.Finset.Pi
 public import TauCeti.Data.Finset.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of monoids indexed by finite sets
 
-For a family of monoids `π i` and finite sets `s ⊆ t` of indices, restricting a family indexed by
-`t` to `s` is a monoid homomorphism
-`Finset.restrict₂MonoidHom π h : (∀ i : t, π i) →* ∀ i : s, π i`.
-For disjoint `s` and `t`, gluing a family on `s` and a family on `t` is a multiplicative
-equivalence `MulEquiv.piFinsetUnion π h : (∀ i : s, π i) × (∀ i : t, π i) ≃* ∀ i : s ∪ t, π i`.
-Under it the restrictions to `s` and to `t` are the two projections of the product. Gluing is
-associative: this is the statement on underlying functions, `Equiv.restrict₂_piFinsetUnion_assoc`.
-For an embedding `f : ι' ↪ ι`, a family indexed by `s` with values in `π (f i)` is a family indexed
-by `s.map f`, by the multiplicative equivalence
-`MulEquiv.piFinsetMap π f s : (∀ i : s, π (f i)) ≃* ∀ j : s.map f, π j`, which commutes with
-restriction. A family indexed by a finite `s ⊆ ι ⊕ ι'` is the pair of its restrictions to
-`s.toLeft` and `s.toRight` (or, more generally, to its sets `l` and `r` of left and right
-indices), by the multiplicative equivalence
-`MulEquiv.piFinsetSum π s l r : (∀ i : s, π i) ≃* (∀ a : l, π (.inl a)) × ∀ b : r, π (.inr b)`,
-so such a family restricts to `1` on a smaller finite set exactly when both its parts do.
+For a family of monoids $`\pi i` and finite sets $`s \subseteq t` of indices, restricting a family
+indexed by $`t` to $`s` is a monoid homomorphism {forward}`Finset.restrict₂MonoidHom` π h :
+$`\prod_{i \in t} \pi(i) \to_{*} \prod_{i \in s} \pi(i)`. For disjoint $`s` and $`t`, gluing
+a family on $`s` and a family on $`t` is a multiplicative equivalence
+{forward}`MulEquiv.piFinsetUnion` π h :
+$`\left(\prod_{i \in s} \pi(i)\right) \times \left(\prod_{i \in t} \pi(i)\right) \simeq_{*} \prod_{i \in s \cup t} \pi(i)`.
+Under it the restrictions to $`s` and to $`t` are the two projections of the product. Gluing is
+associative: this is the statement on underlying functions,
+{name}`Equiv.restrict₂_piFinsetUnion_assoc`. For an embedding $`f : \iota' \hookrightarrow \iota`, a
+family indexed by $`s` with values in $`\pi(f(i))` is a family indexed by the image
+{name}`Finset.map` of $`s` under $`f`, by the multiplicative equivalence
+{forward}`MulEquiv.piFinsetMap` π f s :
+$`\prod_{i \in s} \pi(f(i)) \simeq_{*} \prod_{j \in \operatorname{map}(f, s)} \pi(j)`,
+which commutes with restriction. A family indexed by a finite $`s \subseteq \iota \oplus \iota'`
+is the pair of its restrictions to {name}`Finset.toLeft` of $`s` and {name}`Finset.toRight` of $`s`
+(or, more generally, to its sets $`l` and $`r` of left and right indices), by the multiplicative
+equivalence {forward}`MulEquiv.piFinsetSum` π s l r :
+$`\prod_{i \in s} \pi(i) \simeq_{*} \left(\prod_{a \in l} \pi(\operatorname{inl}(a))\right) \times \prod_{b \in r} \pi(\operatorname{inr}(b))`,
+so such a family restricts to $`1` on a smaller finite set exactly when both its parts do.
 
-These are the projections `Γ_J → Γ_I`, the disjoint-union identifications
-`Γ_(I ⊔ J) ≅ Γ_I × Γ_J` and the injective-reindexing identifications `Γ_I ≅ Γ_(f I)` of the groups
-`Γ_I = ∏_(α ∈ I) Γ_α` attached to the finite sets `I` of charts of an implicit atlas, in the sense
-of Pardon, and the splittings `Γ_I ≅ Γ₁_(I₁) × Γ₂_(I₂)` for a product of implicit atlases.
+These are the projections $`\Gamma_J \to \Gamma_I`, the disjoint-union identifications
+$`\Gamma_{I \sqcup J} \cong \Gamma_I \times \Gamma_J` and the injective-reindexing identifications
+$`\Gamma_I \cong \Gamma_{f I}` of the groups $`\Gamma_I = \prod_{\alpha \in I} \Gamma_{\alpha}`
+attached to the finite sets $`I` of charts of an implicit atlas, in the sense of Pardon, and the
+splittings $`\Gamma_I \cong {\Gamma_1}_{I_1} \times {\Gamma_2}_{I_2}` for a product of implicit
+atlases.
 
 ## Main definitions
 
-* `Finset.restrict₂MonoidHom`: restriction to a smaller finite set, as a monoid homomorphism.
-* `MulEquiv.piFinsetUnion`: `Equiv.piFinsetUnion` as a multiplicative equivalence.
-* `MulEquiv.piFinsetMap`: relabelling along an embedding, as a multiplicative equivalence.
-* `MulEquiv.piFinsetSum`: `Equiv.piFinsetSum` as a multiplicative equivalence.
+* {forward}`Finset.restrict₂MonoidHom`: restriction to a smaller finite set, as a monoid
+  homomorphism.
+* {forward}`MulEquiv.piFinsetUnion`: {name}`Equiv.piFinsetUnion` as a multiplicative equivalence.
+* {forward}`MulEquiv.piFinsetMap`: relabelling along an embedding, as a multiplicative equivalence.
+* {forward}`MulEquiv.piFinsetSum`: {name}`Equiv.piFinsetSum` as a multiplicative equivalence.
 
 ## Main results
 
-* `Finset.restrict₂_mul`, `Finset.restrict₂_add` and `Finset.restrict₂_smul`: restriction commutes
-  with the pointwise operations.
-* `MulEquiv.restrict₂MonoidHom_comp_piFinsetUnion_left` and
-  `MulEquiv.restrict₂MonoidHom_comp_piFinsetUnion_right`: the restrictions to the two pieces are
-  the projections of the product.
-* `MulEquiv.restrict₂_piFinsetMap`: relabelling along an embedding commutes with restriction.
-* `Finset.restrict₂_eq_one_iff_piFinsetSum`: a family on a finite subset of a sum type restricts
-  to `1` exactly when both of its parts do.
+* {forward}`Finset.restrict₂_mul`, {forward}`Finset.restrict₂_add` and
+  {forward}`Finset.restrict₂_smul`: restriction commutes with the pointwise operations.
+* {forward}`MulEquiv.restrict₂MonoidHom_comp_piFinsetUnion_left` and
+  {forward}`MulEquiv.restrict₂MonoidHom_comp_piFinsetUnion_right`: the restrictions to the two
+  pieces are the projections of the product.
+* {forward}`MulEquiv.restrict₂_piFinsetMap`: relabelling along an embedding commutes with
+  restriction.
+* {forward}`Finset.restrict₂_eq_one_iff_piFinsetSum`: a family on a finite subset of a sum type
+  restricts to $`1` exactly when both of its parts do.
 
 ## References
 
@@ -84,9 +95,9 @@ end Mul
 
 variable {ι : Type*} (π : ι → Type*) [∀ i, MulOneClass (π i)] {s t u : Finset ι}
 
-/-- Restricting a family indexed by `t` to `s ⊆ t`, as a monoid homomorphism. -/
-@[to_additive /-- Restricting a family indexed by `t` to `s ⊆ t`, as an additive monoid
-homomorphism. -/]
+/-- Restricting a family indexed by {lean}`t` to $`s \subseteq t`, as a monoid homomorphism. -/
+@[to_additive /-- Restricting a family indexed by {lean}`t` to $`s \subseteq t`, as an additive
+monoid homomorphism. -/]
 def restrict₂MonoidHom (h : s ⊆ t) : (∀ i : t, π i) →* ∀ i : s, π i where
   toFun := restrict₂ h
   map_one' := (rfl)
@@ -100,9 +111,10 @@ theorem coe_restrict₂MonoidHom (h : s ⊆ t) : ⇑(restrict₂MonoidHom π h) 
 theorem restrict₂MonoidHom_refl : restrict₂MonoidHom π (subset_refl s) = MonoidHom.id _ :=
   (rfl)
 
-/-- Restricting from `u` to `t` and then to `s` is restricting from `u` to `s`. -/
-@[to_additive (attr := simp) /-- Restricting from `u` to `t` and then to `s` is restricting from
-`u` to `s`. -/]
+/-- Restricting from {lean}`u` to {lean}`t` and then to {lean}`s` is restricting from {lean}`u` to
+{lean}`s`. -/
+@[to_additive (attr := simp) /-- Restricting from {lean}`u` to {lean}`t` and then to {lean}`s` is
+restricting from {lean}`u` to {lean}`s`. -/]
 theorem restrict₂MonoidHom_comp_restrict₂MonoidHom (hst : s ⊆ t) (htu : t ⊆ u) :
     (restrict₂MonoidHom π hst).comp (restrict₂MonoidHom π htu) =
       restrict₂MonoidHom π (hst.trans htu) :=
@@ -120,10 +132,11 @@ section Mul
 
 variable [∀ i, Mul (π i)]
 
-/-- Gluing a family on `s` and a family on `t` into a family on `s ∪ t`, for disjoint `s` and
-`t`. This is `Equiv.piFinsetUnion` as a `MulEquiv`. -/
-@[to_additive /-- Gluing a family on `s` and a family on `t` into a family on `s ∪ t`, for
-disjoint `s` and `t`. This is `Equiv.piFinsetUnion` as an `AddEquiv`. -/]
+/-- Gluing a family on {lean}`s` and a family on {lean}`t` into a family on $`s \cup t`, for
+disjoint {lean}`s` and {lean}`t`. This is {name}`Equiv.piFinsetUnion` as a {name}`MulEquiv`. -/
+@[to_additive /-- Gluing a family on {lean}`s` and a family on {lean}`t` into a family on
+$`s \cup t`, for disjoint {lean}`s` and {lean}`t`. This is {name}`Equiv.piFinsetUnion` as an
+{name}`AddEquiv`. -/]
 def piFinsetUnion (h : Disjoint s t) :
     ((∀ i : s, π i) × ∀ i : t, π i) ≃* ∀ i : (s ∪ t : Finset ι), π i where
   __ := Equiv.piFinsetUnion π h
@@ -143,18 +156,18 @@ end Mul
 
 variable [∀ i, MulOneClass (π i)]
 
-/-- Under `MulEquiv.piFinsetUnion`, restricting to `s` is the first projection. -/
-@[to_additive (attr := simp) /-- Under `AddEquiv.piFinsetUnion`, restricting to `s` is the first
-projection. -/]
+/-- Under {name}`MulEquiv.piFinsetUnion`, restricting to {lean}`s` is the first projection. -/
+@[to_additive (attr := simp) /-- Under {name}`AddEquiv.piFinsetUnion`, restricting to {lean}`s` is
+the first projection. -/]
 theorem restrict₂MonoidHom_comp_piFinsetUnion_left (h : Disjoint s t) :
     (restrict₂MonoidHom π subset_union_left).comp
         (piFinsetUnion π h : ((∀ i : s, π i) × ∀ i : t, π i) →* ∀ i : (s ∪ t : Finset ι), π i) =
       MonoidHom.fst _ _ :=
   MonoidHom.ext fun x ↦ Equiv.restrict₂_piFinsetUnion_left π h x
 
-/-- Under `MulEquiv.piFinsetUnion`, restricting to `t` is the second projection. -/
-@[to_additive (attr := simp) /-- Under `AddEquiv.piFinsetUnion`, restricting to `t` is the second
-projection. -/]
+/-- Under {name}`MulEquiv.piFinsetUnion`, restricting to {lean}`t` is the second projection. -/
+@[to_additive (attr := simp) /-- Under {name}`AddEquiv.piFinsetUnion`, restricting to {lean}`t` is
+the second projection. -/]
 theorem restrict₂MonoidHom_comp_piFinsetUnion_right (h : Disjoint s t) :
     (restrict₂MonoidHom π subset_union_right).comp
         (piFinsetUnion π h : ((∀ i : s, π i) × ∀ i : t, π i) →* ∀ i : (s ∪ t : Finset ι), π i) =
@@ -171,23 +184,24 @@ section Map
 
 variable {ι ι' : Type*} (π : ι → Type*) (f : ι' ↪ ι) (s t : Finset ι')
 
-/-- Relabelling a family indexed by `s` along an embedding `f`, as a family indexed by `s.map f`.
-Its inverse reads the coordinate at `i` in position `f i`. -/
-@[to_additive /-- Relabelling a family indexed by `s` along an embedding `f`, as a family indexed by
-`s.map f`. Its inverse reads the coordinate at `i` in position `f i`. -/]
+/-- Relabelling a family indexed by {lean}`s` along an embedding {lean}`f`, as a family indexed by
+{lean}`s.map f`. Its inverse reads the coordinate at $`i` in position $`f(i)`. -/
+@[to_additive /-- Relabelling a family indexed by {lean}`s` along an embedding {lean}`f`, as a
+family indexed by {lean}`s.map f`. Its inverse reads the coordinate at $`i` in position $`f(i)`. -/]
 noncomputable def piFinsetMap [∀ i, Mul (π i)] : (∀ i : s, π (f i)) ≃* ∀ j : s.map f, π j :=
   piCongrLeft (fun j : s.map f ↦ π j) (s.equivMap f)
 
-/-- The inverse of `MulEquiv.piFinsetMap` reads the coordinate at `i` in position `f i`. -/
-@[to_additive (attr := simp) /-- The inverse of `AddEquiv.piFinsetMap` reads the coordinate at `i`
-in position `f i`. -/]
+/-- The inverse of {name}`MulEquiv.piFinsetMap` reads the coordinate at {lean}`i` in position
+{lean}`f i`. -/
+@[to_additive (attr := simp) /-- The inverse of {name}`AddEquiv.piFinsetMap` reads the coordinate at
+{lean}`i` in position {lean}`f i`. -/]
 theorem piFinsetMap_symm_apply [∀ i, Mul (π i)] (g : ∀ j : s.map f, π j) (i : s) :
     (piFinsetMap π f s).symm g i = g ⟨f i, mem_map_of_mem f i.property⟩ :=
   piCongrLeft_symm_apply (fun j : s.map f ↦ π j) (s.equivMap f) g i
 
-/-- `MulEquiv.piFinsetMap` puts the coordinate at `i` in position `f i`. -/
-@[to_additive (attr := simp) /-- `AddEquiv.piFinsetMap` puts the coordinate at `i` in position
-`f i`. -/]
+/-- {name}`MulEquiv.piFinsetMap` puts the coordinate at {lean}`i` in position {lean}`f i`. -/
+@[to_additive (attr := simp) /-- {name}`AddEquiv.piFinsetMap` puts the coordinate at {lean}`i` in
+position {lean}`f i`. -/]
 theorem piFinsetMap_apply_mk [∀ i, Mul (π i)] (g : ∀ i : s, π (f i)) (i : s) :
     piFinsetMap π f s g ⟨f i, mem_map_of_mem f i.property⟩ = g i := by
   rw [← piFinsetMap_symm_apply π f s (piFinsetMap π f s g), symm_apply_apply]
@@ -212,12 +226,12 @@ section Sum
 variable {ι ι' : Type*} (π : ι ⊕ ι' → Type*) [∀ i, Mul (π i)] (s : Finset (ι ⊕ ι')) (l : Finset ι)
   (r : Finset ι')
 
-/-- Splitting a family on a finite `s ⊆ ι ⊕ ι'` into its restrictions to its sets `l` and `r` of
-left and right indices, such as `s.toLeft` and `s.toRight`. This is `Equiv.piFinsetSum` as a
-`MulEquiv`. -/
-@[to_additive /-- Splitting a family on a finite `s ⊆ ι ⊕ ι'` into its restrictions to its sets
-`l` and `r` of left and right indices, such as `s.toLeft` and `s.toRight`. This is
-`Equiv.piFinsetSum` as an `AddEquiv`. -/]
+/-- Splitting a family on a finite $`s \subseteq \iota \oplus \iota'` into its restrictions to its
+sets {lean}`l` and {lean}`r` of left and right indices, such as {lean}`s.toLeft` and
+{lean}`s.toRight`. This is {name}`Equiv.piFinsetSum` as a {name}`MulEquiv`. -/
+@[to_additive /-- Splitting a family on a finite $`s \subseteq \iota \oplus \iota'` into its
+restrictions to its sets {lean}`l` and {lean}`r` of left and right indices, such as {lean}`s.toLeft`
+and {lean}`s.toRight`. This is {name}`Equiv.piFinsetSum` as an {name}`AddEquiv`. -/]
 def piFinsetSum (hl : ∀ a, .inl a ∈ s ↔ a ∈ l := by simp)
     (hr : ∀ b, .inr b ∈ s ↔ b ∈ r := by simp) :
     (∀ i : s, π i) ≃* (∀ a : l, π (.inl a)) × ∀ b : r, π (.inr b) where
@@ -243,11 +257,13 @@ namespace Finset
 
 variable {ι ι' : Type*} {π : ι ⊕ ι' → Type*} [∀ i, One (π i)]
 
-/-- A family `f` on `t ⊆ ι ⊕ ι'` restricts to `1` on `s ⊆ t` exactly when its left and right parts
-restrict to `1` on `s.toLeft` and `s.toRight`. For families of groups: the subgroup `Γ_(t \ s)`
-of `Γ_t` splits as `Γ₁_(t₁ \ s₁) × Γ₂_(t₂ \ s₂)`. -/
-@[to_additive /-- A family `f` on `t ⊆ ι ⊕ ι'` restricts to `0` on `s ⊆ t` exactly when its left
-and right parts restrict to `0` on `s.toLeft` and `s.toRight`. -/]
+/-- A family {lean}`f` on $`t \subseteq \iota \oplus \iota'` restricts to $`1` on $`s \subseteq t`
+exactly when its left and right parts restrict to $`1` on {lean}`s.toLeft` and {lean}`s.toRight`.
+For families of groups: the subgroup $`\Gamma_{t \setminus s}` of $`\Gamma_t` splits as
+$`{\Gamma_1}_{t_1 \setminus s_1} \times {\Gamma_2}_{t_2 \setminus s_2}`. -/
+@[to_additive /-- A family {lean}`f` on $`t \subseteq \iota \oplus \iota'` restricts to $`0` on
+$`s \subseteq t` exactly when its left and right parts restrict to $`0` on {lean}`s.toLeft` and
+{lean}`s.toRight`. -/]
 theorem restrict₂_eq_one_iff_piFinsetSum {s t : Finset (ι ⊕ ι')} (h : s ⊆ t) (f : ∀ i : t, π i) :
     restrict₂ h f = 1 ↔
       restrict₂ (π := fun a ↦ π (.inl a)) (toLeft_subset_toLeft h)

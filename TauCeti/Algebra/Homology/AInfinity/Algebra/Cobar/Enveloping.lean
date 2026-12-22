@@ -10,71 +10,99 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar.TwistingCochain
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.DG.Cohomology
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Augmented
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Cobar.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The enveloping differential graded algebra of an augmented `A∞` algebra
+# The enveloping differential graded algebra of an augmented $`A_\infty` algebra
 
-For an augmented `A∞` algebra `(A, ε)`, whereas the unreduced cobar construction `Ω Tᶜ(sA)`
-classifies nonunital `A∞` morphisms out of `A`, forming the cobar construction
-`U(A, ε) = Ω B_∞ A = T(s⁻¹ Tᶜ(s(ker ε)))` on the reduced bar coalgebra of `ker ε` eliminates
-unit-containing bar words and carries the canonical augmentation
-`ε.envelopingAugmentation : U(A, ε) ⟶ R`.
+For an augmented $`A_\infty` algebra $`(A, \varepsilon)`, whereas the unreduced cobar construction
+$`\Omega T^c(sA)` classifies nonunital $`A_\infty` morphisms out of $`A`, forming the cobar
+construction $`U(A, \varepsilon) = \Omega B_{\infty} A = T(s^{-1} T^c(s(\ker \varepsilon)))` on the
+reduced bar coalgebra of $`\ker \varepsilon` eliminates unit-containing bar words and carries the
+canonical augmentation $`U(A, \varepsilon) \longrightarrow R`, namely
+{forward}`TauCeti.AInfinityAlgebra.Augmentation.envelopingAugmentation` of $`\varepsilon`.
 
-Together with the universal strictly unital `A∞` morphism `ε.toEnveloping : A ⟶ U(A, ε)`,
-`U(A, ε)` represents strictly unital `A∞` morphisms `(A, ε) ⟶ B` into any unital DG algebra `B`
-(`AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv`, `bijective_comp_toEnveloping`).
-Restricting to augmentation-preserving morphisms yields `augmentedEnvelopingDGAlgHomEquiv` and
-`bijective_augmented_comp_toEnveloping`.  Applying `cobarBarMap` to the induced morphism on reduced
-augmentation ideals makes `U(A, ε)` functorial (`AInfinityHom.IsAugmented.envelopingMap`).
+Together with the universal strictly unital $`A_\infty` morphism
+$`A \longrightarrow U(A, \varepsilon)`, namely
+{name}`TauCeti.AInfinityAlgebra.Augmentation.toEnveloping` of $`\varepsilon`,, $`U(A, \varepsilon)`
+represents strictly unital $`A_\infty` morphisms $`(A, \varepsilon) \longrightarrow B` into any
+unital DG algebra $`B`
+({forward (full := TauCeti.AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv)}`AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv`,
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.bijective_comp_toEnveloping)}`bijective_comp_toEnveloping`).
+Restricting to augmentation-preserving morphisms yields
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.augmentedEnvelopingDGAlgHomEquiv)}`augmentedEnvelopingDGAlgHomEquiv`
+and
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.bijective_augmented_comp_toEnveloping)}`bijective_augmented_comp_toEnveloping`.
+Applying {name (full := TauCeti.AInfinityHom.cobarBarMap)}`cobarBarMap` to the induced morphism on
+reduced augmentation ideals makes $`U(A, \varepsilon)` functorial
+({forward (full := TauCeti.AInfinityHom.IsAugmented.envelopingMap)}`AInfinityHom.IsAugmented.envelopingMap`).
 
-Transporting the contraction `cobarAugmentationIdealContraction` of the cobar augmentation ideal
-along the splitting `U(A, ε) = R ⊕ U⁺(A, ε)` gives an explicit homogeneous special contraction
-`envelopingContraction` of `U(A, ε)` onto `(A, m₁)` whose inclusion is the linear part of
-`ε.toEnveloping`, so `ε.toEnveloping` is a quasi-isomorphism over any commutative ring. For an
-augmented DG algebra `(B, e)`, the bar--cobar counit `DGAlgAugmentation.fromEnveloping : U(B) ⟶ B`
-is then a quasi-isomorphism.
+Transporting the contraction
+{name (full := TauCeti.AInfinityAlgebra.cobarAugmentationIdealContraction)}`cobarAugmentationIdealContraction`
+of the cobar augmentation ideal along the splitting
+$`U(A, \varepsilon) = R \oplus U^+(A, \varepsilon)` gives an explicit homogeneous special
+contraction
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.envelopingContraction)}`envelopingContraction`
+of $`U(A, \varepsilon)` onto $`(A, m_1)` whose inclusion is the linear part of
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.toEnveloping)}`toEnveloping` of
+$`\varepsilon`, so the morphism
+{forward}`TauCeti.AInfinityAlgebra.Augmentation.toEnveloping` of $`\varepsilon` is a
+quasi-isomorphism over any commutative ring. For an augmented DG algebra $`(B, e)`, the bar--cobar
+counit
+{forward (full := TauCeti.DGAlgAugmentation.fromEnveloping)}`DGAlgAugmentation.fromEnveloping`
+$`: U(B) \longrightarrow B` is then a quasi-isomorphism.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.Augmentation.envelopingAugmentation`: the canonical augmentation
-  `U(A, ε) ⟶ R`.
-* `TauCeti.AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv`: the universal-property bijection
-  between DG algebra maps `U(A, ε) ⟶ B` and strictly unital `A∞` morphisms `(A, ε) ⟶ B`.
-* `TauCeti.AInfinityAlgebra.Augmentation.augmentedEnvelopingDGAlgHomEquiv`: the augmented
-  universal-property bijection between augmented DG algebra maps `U(A, ε) ⟶ B` and strictly unital
-  augmented `A∞` morphisms `(A, ε) ⟶ (B, ε_B)`.
-* `TauCeti.AInfinityAlgebra.Augmentation.toEnveloping`: the canonical strictly unital augmented
-  `A∞` morphism `A ⟶ U(A, ε)`.
-* `TauCeti.AInfinityHom.IsAugmented.envelopingMap`: functoriality `U(A, ε) ⟶ U(A', ε')` along
-  augmented `A∞` morphisms.
-* `TauCeti.AInfinityAlgebra.Augmentation.envelopingContraction`: the explicit homogeneous special
-  contraction of `U(A, ε)` onto `(A, m₁)`.
-* `TauCeti.DGAlgAugmentation.fromEnveloping`: the bar--cobar counit `U(B) ⟶ B` of an augmented DG
-  algebra.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.envelopingAugmentation`: the canonical
+  augmentation $`U(A, \varepsilon) \longrightarrow R`.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv`: the universal-property
+  bijection between DG algebra maps $`U(A, \varepsilon) \longrightarrow B` and strictly unital
+  $`A_\infty` morphisms $`(A, \varepsilon) \longrightarrow B`.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.augmentedEnvelopingDGAlgHomEquiv`: the augmented
+  universal-property bijection between augmented DG algebra maps
+  $`U(A, \varepsilon) \longrightarrow B` and strictly unital augmented $`A_\infty` morphisms
+  $`(A, \varepsilon) \longrightarrow (B, \varepsilon_B)`.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.toEnveloping`: the canonical strictly unital
+  augmented $`A_\infty` morphism $`A \longrightarrow U(A, \varepsilon)`.
+* {forward}`TauCeti.AInfinityHom.IsAugmented.envelopingMap`: functoriality
+  $`U(A, \varepsilon) \longrightarrow U(A', \varepsilon')` along augmented $`A_\infty` morphisms.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.envelopingContraction`: the explicit homogeneous
+  special contraction of $`U(A, \varepsilon)` onto $`(A, m_1)`.
+* {forward}`TauCeti.DGAlgAugmentation.fromEnveloping`: the bar--cobar counit
+  $`U(B) \longrightarrow B` of an augmented DG algebra.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.Augmentation.taylor_toEnveloping`: Taylor formula for `ε.toEnveloping`.
-* `TauCeti.AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv_eq_comp_toEnveloping` and
-  `TauCeti.AInfinityAlgebra.Augmentation.bijective_comp_toEnveloping`: **the universal property of
-  `U(A, ε)`** among strictly unital `A∞` morphisms into unital DG algebras.
-* `TauCeti.AInfinityAlgebra.Augmentation.augmentedEnvelopingDGAlgHomEquiv_eq_comp_toEnveloping`
-  and `TauCeti.AInfinityAlgebra.Augmentation.bijective_augmented_comp_toEnveloping`: the augmented
-  universal property of `(U(A, ε), ε.envelopingAugmentation)`.
-* `TauCeti.AInfinityHom.IsAugmented.envelopingMap_comp_toEnveloping`: naturality of `toEnveloping`.
-* `TauCeti.AInfinityAlgebra.Augmentation.isQuasiIso_toEnveloping`: `A ⟶ U(A, ε)` is a
-  quasi-isomorphism.
-* `TauCeti.AInfinityHom.IsAugmented.bijective_cohomologyMap_envelopingMap_iff`: `U(f)` is a
-  quasi-isomorphism if and only if `f` is.
-* `TauCeti.DGAlgAugmentation.bijective_cohomologyMap_fromEnveloping`: the bar--cobar counit is a
-  quasi-isomorphism, natural in the augmented DG algebra (`fromEnveloping_naturality`).
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.taylor_toEnveloping`: Taylor formula for
+  the morphism {forward}`TauCeti.AInfinityAlgebra.Augmentation.toEnveloping` of $`\varepsilon`.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.envelopingDGAlgHomEquiv_eq_comp_toEnveloping` and
+  {forward}`TauCeti.AInfinityAlgebra.Augmentation.bijective_comp_toEnveloping`: *the universal
+  property of $`U(A, \varepsilon)`* among strictly unital $`A_\infty` morphisms into unital DG
+  algebras.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.augmentedEnvelopingDGAlgHomEquiv_eq_comp_toEnveloping`
+  and {forward}`TauCeti.AInfinityAlgebra.Augmentation.bijective_augmented_comp_toEnveloping`: the
+  augmented universal property of $`U(A, \varepsilon)` with its augmentation
+  {forward (full := TauCeti.AInfinityAlgebra.Augmentation.envelopingAugmentation)}`envelopingAugmentation`
+  of $`\varepsilon`.
+* {forward}`TauCeti.AInfinityHom.IsAugmented.envelopingMap_comp_toEnveloping`: naturality of
+  {forward (full := TauCeti.AInfinityAlgebra.Augmentation.toEnveloping)}`toEnveloping`.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.isQuasiIso_toEnveloping`:
+  $`A \longrightarrow U(A, \varepsilon)` is a quasi-isomorphism.
+* {forward}`TauCeti.AInfinityHom.IsAugmented.bijective_cohomologyMap_envelopingMap_iff`: $`U(f)` is
+  a quasi-isomorphism if and only if $`f` is.
+* {forward}`TauCeti.DGAlgAugmentation.bijective_cohomologyMap_fromEnveloping`: the bar--cobar counit
+  is a quasi-isomorphism, natural in the augmented DG algebra
+  ({forward (full := TauCeti.DGAlgAugmentation.fromEnveloping_naturality)}`fromEnveloping_naturality`).
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Section 2.2.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Section 4.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Chapter 11.
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Section 2.2.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Chapter 11.
 -/
 
 public section
@@ -95,19 +123,21 @@ namespace AInfinityAlgebra.Augmentation
 
 variable {𝒜 : AInfinityAlgebra R A}
 
-/-! ### The canonical augmentation of `U(A, ε)` -/
+/-! ### The canonical augmentation of $`U(A, \varepsilon)` -/
 
-/-- The canonical DG algebra augmentation `U(A, ε) = Ω Tᶜ(s(ker ε)) ⟶ R` of the enveloping DG
-algebra of an augmented `A∞` algebra. -/
+/-- The canonical DG algebra augmentation
+$`U(A, \varepsilon) = \Omega T^c(s(\ker \varepsilon)) \longrightarrow R` of the enveloping DG
+algebra of an augmented $`A_\infty` algebra. -/
 noncomputable abbrev envelopingAugmentation (ε : 𝒜.Augmentation) :
     DGAlgAugmentation ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential :=
   ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.cobarAugmentation
 
-/-! ### Universal property of `U(A, ε)` for strictly unital `A∞` morphisms -/
+/-! ### Universal property of $`U(A, \varepsilon)` for strictly unital $`A_\infty` morphisms -/
 
-/-- **Universal property of the enveloping DG algebra `U(A, ε) = Ω B_∞ A`**: DG algebra morphisms
-`U(A, ε) ⟶ B` into any unital DG algebra `B` correspond bijectively to strictly unital `A∞`
-morphisms `(A, ε) ⟶ B`. -/
+/-- *Universal property of the enveloping DG algebra $`U(A, \varepsilon) = \Omega B_{\infty} A`*: DG
+algebra morphisms $`U(A, \varepsilon) \longrightarrow B` into any unital DG algebra {lean}`B`
+correspond bijectively to strictly unital $`A_\infty` morphisms
+$`(A, \varepsilon) \longrightarrow B`. -/
 noncomputable def envelopingDGAlgHomEquiv (ε : 𝒜.Augmentation) (hB : IsDGAlgebra ℬ dB) :
     DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB ≃
       {f : AInfinityHom 𝒜 hB.toIsNonUnitalDGAlgebra.toAInfinityAlgebra //
@@ -115,15 +145,15 @@ noncomputable def envelopingDGAlgHomEquiv (ε : 𝒜.Augmentation) (hB : IsDGAlg
   (ε.reducedAlgebra.cobarBarHomEquiv hB).symm.trans
     (ε.strictlyUnitalHomEquiv hB.strictUnit_one).symm
 
-/-- Restricting `ε.envelopingDGAlgHomEquiv hB φ` to `ker ε` gives the nonunital bar--cobar morphism
-(`cobarBarHomEquiv`) of `φ` on `ker ε`. -/
+/-- Restricting {lean}`ε.envelopingDGAlgHomEquiv hB φ` to $`\ker \varepsilon` gives the nonunital
+bar--cobar morphism ({name}`cobarBarHomEquiv`) of {lean}`φ` on $`\ker \varepsilon`. -/
 @[simp] theorem envelopingDGAlgHomEquiv_comp_inclusion (ε : 𝒜.Augmentation) (hB : IsDGAlgebra ℬ dB)
     (φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB) :
     (ε.envelopingDGAlgHomEquiv hB φ).val.comp ε.inclusion.toAInfinityHom =
       (ε.reducedAlgebra.cobarBarHomEquiv hB).symm φ := by simp [envelopingDGAlgHomEquiv]
 
-/-- The DG algebra morphism `(ε.envelopingDGAlgHomEquiv hB).symm f` is the nonunital cobar lift
-(`cobarBarHomEquiv`) of `f` restricted to `ker ε`. -/
+/-- The DG algebra morphism {lean}`(ε.envelopingDGAlgHomEquiv hB).symm f` is the nonunital cobar
+lift ({name}`cobarBarHomEquiv`) of {lean}`f` restricted to $`\ker \varepsilon`. -/
 @[simp] theorem envelopingDGAlgHomEquiv_symm_apply (ε : 𝒜.Augmentation) (hB : IsDGAlgebra ℬ dB)
     (f : {f : AInfinityHom 𝒜 hB.toIsNonUnitalDGAlgebra.toAInfinityAlgebra //
       f.IsStrictlyUnital ε.isStrictUnit hB.strictUnit_one}) :
@@ -131,30 +161,34 @@ noncomputable def envelopingDGAlgHomEquiv (ε : 𝒜.Augmentation) (hB : IsDGAlg
       ε.reducedAlgebra.cobarBarHomEquiv hB (f.val.comp ε.inclusion.toAInfinityHom) := by
   simp [envelopingDGAlgHomEquiv]
 
-/-- The **universal strictly unital augmented `A∞` morphism** `A ⟶ U(A, ε)` into the enveloping
-differential graded algebra `U(A, ε) = Ω Tᶜ(s(ker ε))`. -/
+/-- The *universal strictly unital augmented $`A_\infty` morphism*
+$`A \longrightarrow U(A, \varepsilon)` into the enveloping differential graded algebra
+$`U(A, \varepsilon) = \Omega T^c(s(\ker \varepsilon))`. -/
 noncomputable def toEnveloping (ε : 𝒜.Augmentation) :
     AInfinityHom 𝒜 (IsNonUnitalDGAlgebra.toAInfinityAlgebra (IsDGAlgebra.toIsNonUnitalDGAlgebra
       ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential)) :=
   (ε.envelopingDGAlgHomEquiv _ (DGAlgHom.id _)).val
 
-/-- The universal morphism `ε.toEnveloping : A ⟶ U(A, ε)` is strictly unital. -/
+/-- The universal morphism $`A \longrightarrow U(A, \varepsilon)`, namely
+{name}`TauCeti.AInfinityAlgebra.Augmentation.toEnveloping` of $`\varepsilon`, is strictly unital. -/
 @[simp] theorem isStrictlyUnital_toEnveloping (ε : 𝒜.Augmentation) :
     ε.toEnveloping.IsStrictlyUnital ε.isStrictUnit (IsDGAlgebra.strictUnit_one
       ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential) :=
   (ε.envelopingDGAlgHomEquiv _ (DGAlgHom.id _)).property
 
-/-- Under `envelopingDGAlgHomEquiv`, the identity morphism of `U(A, ε)` maps to `ε.toEnveloping`. -/
+/-- Under {name}`envelopingDGAlgHomEquiv`, the identity morphism of $`U(A, \varepsilon)` maps to
+{lean}`ε.toEnveloping`. -/
 @[simp] theorem envelopingDGAlgHomEquiv_id (ε : 𝒜.Augmentation) :
     ε.envelopingDGAlgHomEquiv _ (DGAlgHom.id _) =
       ⟨ε.toEnveloping, ε.isStrictlyUnital_toEnveloping⟩ := (rfl)
 
-/-- Restricting `ε.toEnveloping` to `ker ε` recovers `ε.reducedAlgebra.toCobarBar`. -/
+/-- Restricting {lean}`ε.toEnveloping` to $`\ker \varepsilon` recovers
+{lean}`ε.reducedAlgebra.toCobarBar`. -/
 @[simp] theorem toEnveloping_comp_inclusion (ε : 𝒜.Augmentation) :
     ε.toEnveloping.comp ε.inclusion.toAInfinityHom = ε.reducedAlgebra.toCobarBar := by
   rw [toEnveloping, envelopingDGAlgHomEquiv_comp_inclusion, cobarBarHomEquiv_symm_id]
 
-/-- On any bar word, `ε.toEnveloping.taylor` splits into the scalar augmentation of its single
+/-- On any bar word, {lean}`ε.toEnveloping.taylor` splits into the scalar augmentation of its single
 letter plus the Koszul-twisted generator on its reduced bar word. -/
 @[simp] theorem taylor_toEnveloping (ε : 𝒜.Augmentation) (z : ReducedTensorWords R A) :
     ε.toEnveloping.taylor z = algebraMap R _ (ε (letter R A z)) +
@@ -166,16 +200,17 @@ letter plus the Koszul-twisted generator on its reduced bar word. -/
     LinearMap.comp_apply, taylor_toCobarBar] at hcomp
   rw [ε.isStrictlyUnital_toEnveloping.taylor_apply z, hcomp, ← Algebra.algebraMap_eq_smul_one]
 
-/-- The linear part of `ε.toEnveloping` subtracts the Koszul-twisted single-letter generator of
-`ε.reducedPart` from the scalar augmentation. -/
+/-- The linear part of {lean}`ε.toEnveloping` subtracts the Koszul-twisted single-letter generator
+of {lean}`ε.reducedPart` from the scalar augmentation. -/
 @[simp] theorem linearPart_toEnveloping (ε : 𝒜.Augmentation) :
     ε.toEnveloping.linearPart = Algebra.linearMap R _ ∘ₗ ε.toLinearMap -
       ι R ∘ₗ ofLetter R _ ∘ₗ ε.reducedAlgebra.grading.koszulTwist 1 ∘ₗ ε.reducedPart :=
   LinearMap.ext fun _ ↦ by
     simp [koszulTwist_grading, InternalGrading.koszulTwist_one_shift_one, sub_eq_add_neg]
 
-/-- Every strictly unital `A∞` morphism corresponding to `φ : U(A, ε) ⟶ B` factors as `φ` after
-the universal morphism `ε.toEnveloping`. -/
+/-- Every strictly unital $`A_\infty` morphism corresponding to
+$`\varphi : U(A, \varepsilon) \longrightarrow B` factors as {lean}`φ` after the universal morphism
+{lean}`ε.toEnveloping`. -/
 theorem envelopingDGAlgHomEquiv_eq_comp_toEnveloping (ε : 𝒜.Augmentation) (hB : IsDGAlgebra ℬ dB)
     (φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB) :
     (ε.envelopingDGAlgHomEquiv hB φ).val =
@@ -187,9 +222,10 @@ theorem envelopingDGAlgHomEquiv_eq_comp_toEnveloping (ε : 𝒜.Augmentation) (h
   rw [envelopingDGAlgHomEquiv_comp_inclusion, AInfinityHom.comp_assoc, toEnveloping_comp_inclusion,
     cobarBarHomEquiv_symm_apply]
 
-/-- Universal factorization characterization of `U(A, ε)`: a DG algebra morphism
-`φ : U(A, ε) ⟶ B` is the lift of a strictly unital `A∞` morphism `f : A ⟶ B` if and only if
-`φ ∘ ε.toEnveloping = f`. -/
+/-- Universal factorization characterization of $`U(A, \varepsilon)`: a DG algebra morphism
+$`\varphi : U(A, \varepsilon) \longrightarrow B` is the lift of a strictly unital $`A_\infty`
+morphism $`f : A \longrightarrow B` if and only if $`\varphi` composed with {lean}`ε.toEnveloping`
+equals $`f`. -/
 theorem eq_envelopingDGAlgHomEquiv_symm_iff (ε : 𝒜.Augmentation) (hB : IsDGAlgebra ℬ dB)
     (φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB)
     (f : {f : AInfinityHom 𝒜 hB.toIsNonUnitalDGAlgebra.toAInfinityAlgebra //
@@ -198,9 +234,9 @@ theorem eq_envelopingDGAlgHomEquiv_symm_iff (ε : 𝒜.Augmentation) (hB : IsDGA
       φ.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.comp ε.toEnveloping = f.val := by
   rw [Equiv.eq_symm_apply, Subtype.ext_iff, envelopingDGAlgHomEquiv_eq_comp_toEnveloping]
 
-/-- **Universal property of `U(A, ε)`**: every strictly unital `A∞` morphism from `(A, ε)` to a
-unital DG algebra `B` factors through `ε.toEnveloping` by a unique DG algebra morphism
-`U(A, ε) ⟶ B`. -/
+/-- *Universal property of $`U(A, \varepsilon)`*: every strictly unital $`A_\infty` morphism from
+$`(A, \varepsilon)` to a unital DG algebra {lean}`B` factors through {lean}`ε.toEnveloping` by a
+unique DG algebra morphism $`U(A, \varepsilon) \longrightarrow B`. -/
 theorem bijective_comp_toEnveloping (ε : 𝒜.Augmentation) (hB : IsDGAlgebra ℬ dB) :
     Function.Bijective fun φ :
         DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB ↦
@@ -213,7 +249,8 @@ theorem bijective_comp_toEnveloping (ε : 𝒜.Augmentation) (hB : IsDGAlgebra �
   convert (ε.envelopingDGAlgHomEquiv hB).bijective using 1
   exact funext fun φ ↦ Subtype.ext (ε.envelopingDGAlgHomEquiv_eq_comp_toEnveloping hB φ).symm
 
-/-- `envelopingDGAlgHomEquiv` is natural with respect to DG algebra morphisms in the target. -/
+/-- {name}`envelopingDGAlgHomEquiv` is natural with respect to DG algebra morphisms in the target.
+-/
 @[simp] theorem envelopingDGAlgHomEquiv_comp_left (ε : 𝒜.Augmentation) {hB : IsDGAlgebra ℬ dB}
     {hC : IsDGAlgebra 𝒞 dC} (ψ : DGAlgHom hB hC)
     (φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB) :
@@ -239,8 +276,9 @@ theorem envelopingDGAlgHomEquiv_symm_comp (ε : 𝒜.Augmentation) {hB : IsDGAlg
 
 /-! ### Specialization to augmented DG algebras -/
 
-/-- A DG algebra morphism `φ : U(A, ε) ⟶ B` preserves augmentations if and only if its
-corresponding strictly unital `A∞` morphism `(A, ε) ⟶ B` is augmented. -/
+/-- A DG algebra morphism $`\varphi : U(A, \varepsilon) \longrightarrow B` preserves augmentations
+if and only if its corresponding strictly unital $`A_\infty` morphism
+$`(A, \varepsilon) \longrightarrow B` is augmented. -/
 theorem comp_eq_envelopingAugmentation_iff (ε : 𝒜.Augmentation) {hB : IsDGAlgebra ℬ dB}
     (eB : DGAlgAugmentation hB)
     (φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB) :
@@ -255,9 +293,10 @@ theorem comp_eq_envelopingAugmentation_iff (ε : 𝒜.Augmentation) {hB : IsDGAl
   have heB : eB (φ (ι R w)) = 0 := by simpa using congrArg (· (ι R w)) h
   simp [heB]
 
-/-- **Augmented universal property of `U(A, ε) = Ω B_∞ A`**: augmentation-preserving DG algebra
-morphisms `U(A, ε) ⟶ B` correspond bijectively to strictly unital augmented `A∞` morphisms
-`(A, ε) ⟶ (B, ε_B)`. -/
+/-- *Augmented universal property of $`U(A, \varepsilon) = \Omega B_{\infty} A`*:
+augmentation-preserving DG algebra morphisms $`U(A, \varepsilon) \longrightarrow B` correspond
+bijectively to strictly unital augmented $`A_\infty` morphisms
+$`(A, \varepsilon) \longrightarrow (B, \varepsilon_B)`. -/
 noncomputable def augmentedEnvelopingDGAlgHomEquiv (ε : 𝒜.Augmentation) {hB : IsDGAlgebra ℬ dB}
     (eB : DGAlgAugmentation hB) :
     {φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential hB //
@@ -269,38 +308,42 @@ noncomputable def augmentedEnvelopingDGAlgHomEquiv (ε : 𝒜.Augmentation) {hB 
       (Equiv.subtypeEquivRight fun _ ↦
         ⟨fun h ↦ h.2, fun h ↦ ⟨by simpa using h.isStrictlyUnital, h⟩⟩))
 
-/-- The underlying `A∞` morphism of `ε.augmentedEnvelopingDGAlgHomEquiv eB φ` agrees with the
-unaugmented correspondence `ε.envelopingDGAlgHomEquiv hB φ.val`. -/
+/-- The underlying $`A_\infty` morphism of {lean}`ε.augmentedEnvelopingDGAlgHomEquiv eB φ` agrees
+with the unaugmented correspondence {lean}`ε.envelopingDGAlgHomEquiv hB φ.val`. -/
 @[simp] theorem augmentedEnvelopingDGAlgHomEquiv_apply_val (ε : 𝒜.Augmentation)
     {hB : IsDGAlgebra ℬ dB} (eB : DGAlgAugmentation hB) (φ) :
     (ε.augmentedEnvelopingDGAlgHomEquiv eB φ).val = (ε.envelopingDGAlgHomEquiv hB φ.val).val :=
   (rfl)
 
-/-- The underlying DG algebra morphism of `(ε.augmentedEnvelopingDGAlgHomEquiv eB).symm f` is the
-nonunital cobar lift (`cobarBarHomEquiv`) of `f` restricted to `ker ε`. -/
+/-- The underlying DG algebra morphism of {lean}`(ε.augmentedEnvelopingDGAlgHomEquiv eB).symm f` is
+the nonunital cobar lift ({name}`cobarBarHomEquiv`) of {lean}`f` restricted to $`\ker \varepsilon`.
+-/
 @[simp] theorem augmentedEnvelopingDGAlgHomEquiv_symm_apply_val (ε : 𝒜.Augmentation)
     {hB : IsDGAlgebra ℬ dB} (eB : DGAlgAugmentation hB) (f) :
     ((ε.augmentedEnvelopingDGAlgHomEquiv eB).symm f).val =
       ε.reducedAlgebra.cobarBarHomEquiv hB (f.val.comp ε.inclusion.toAInfinityHom) := by
   simp [augmentedEnvelopingDGAlgHomEquiv]
 
-/-- The universal morphism `ε.toEnveloping : A ⟶ U(A, ε)` is augmented. -/
+/-- The universal morphism $`A \longrightarrow U(A, \varepsilon)`, namely
+{name}`TauCeti.AInfinityAlgebra.Augmentation.toEnveloping` of $`\varepsilon`, is augmented. -/
 @[simp] theorem isAugmented_toEnveloping (ε : 𝒜.Augmentation) :
     ε.toEnveloping.IsAugmented ε ε.envelopingAugmentation.toAInfinityAugmentation :=
   (ε.comp_eq_envelopingAugmentation_iff ε.envelopingAugmentation (DGAlgHom.id _)).1
     (DGAlgHom.comp_id _)
 
-/-- Every augmented `A∞` morphism corresponding to `φ : U(A, ε) ⟶ B` factors as `φ` after the
-universal morphism `ε.toEnveloping`. -/
+/-- Every augmented $`A_\infty` morphism corresponding to
+$`\varphi : U(A, \varepsilon) \longrightarrow B` factors as {lean}`φ` after the universal morphism
+{lean}`ε.toEnveloping`. -/
 theorem augmentedEnvelopingDGAlgHomEquiv_eq_comp_toEnveloping (ε : 𝒜.Augmentation)
     {hB : IsDGAlgebra ℬ dB} (eB : DGAlgAugmentation hB) (φ) :
     (ε.augmentedEnvelopingDGAlgHomEquiv eB φ).val =
       φ.val.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.comp ε.toEnveloping :=
   ε.envelopingDGAlgHomEquiv_eq_comp_toEnveloping hB φ.val
 
-/-- Augmented universal factorization characterization of `U(A, ε)`: an augmentation-preserving DG
-algebra morphism `φ : U(A, ε) ⟶ B` is the lift of `f : A ⟶ B` if and only if
-`φ ∘ ε.toEnveloping = f`. -/
+/-- Augmented universal factorization characterization of $`U(A, \varepsilon)`: an
+augmentation-preserving DG algebra morphism $`\varphi : U(A, \varepsilon) \longrightarrow B` is the
+lift of $`f : A \longrightarrow B` if and only if $`\varphi` composed with {lean}`ε.toEnveloping`
+equals $`f`. -/
 theorem eq_augmentedEnvelopingDGAlgHomEquiv_symm_iff (ε : 𝒜.Augmentation)
     {hB : IsDGAlgebra ℬ dB} (eB : DGAlgAugmentation hB) (φ) (f) :
     φ = (ε.augmentedEnvelopingDGAlgHomEquiv eB).symm f ↔
@@ -308,9 +351,10 @@ theorem eq_augmentedEnvelopingDGAlgHomEquiv_symm_iff (ε : 𝒜.Augmentation)
         f.val := by
   rw [Equiv.eq_symm_apply, Subtype.ext_iff, augmentedEnvelopingDGAlgHomEquiv_eq_comp_toEnveloping]
 
-/-- **Augmented universal property of `U(A, ε)`**: every strictly unital augmented `A∞` morphism
-from `(A, ε)` to an augmented DG algebra `(B, ε_B)` factors through `ε.toEnveloping` by a unique
-augmentation-preserving DG algebra morphism `U(A, ε) ⟶ B`. -/
+/-- *Augmented universal property of $`U(A, \varepsilon)`*: every strictly unital augmented
+$`A_\infty` morphism from $`(A, \varepsilon)` to an augmented DG algebra $`(B, \varepsilon_B)`
+factors through {lean}`ε.toEnveloping` by a unique augmentation-preserving DG algebra morphism
+$`U(A, \varepsilon) \longrightarrow B`. -/
 theorem bijective_augmented_comp_toEnveloping (ε : 𝒜.Augmentation) {hB : IsDGAlgebra ℬ dB}
     (eB : DGAlgAugmentation hB) :
     Function.Bijective fun φ :
@@ -325,18 +369,21 @@ theorem bijective_augmented_comp_toEnveloping (ε : 𝒜.Augmentation) {hB : IsD
   exact funext fun φ ↦ Subtype.ext
     (ε.augmentedEnvelopingDGAlgHomEquiv_eq_comp_toEnveloping eB φ).symm
 
-/-! ### The enveloping contraction and the quasi-isomorphism `A ⟶ U(A, ε)` -/
+/-! ### The enveloping contraction and the quasi-isomorphism $`A \longrightarrow U(A, \varepsilon)`
+-/
 
 section Contraction
 
 variable (ε : 𝒜.Augmentation)
 
-/-- The internal `ℤ`-grading of the enveloping DG algebra `U(A, ε) = Ω Tᶜ(s(ker ε))`. -/
+/-- The internal $`\mathbb{Z}`-grading of the enveloping DG algebra
+$`U(A, \varepsilon) = \Omega T^c(s(\ker \varepsilon))`. -/
 noncomputable abbrev envelopingGrading :
     ℤ → Submodule R (TensorAlgebra R (ReducedTensorWords R ε.augmentationIdeal)) :=
   tensorAlgebraPiece ((ReducedTensorWords.grading (ε.reducedAlgebra.grading.shift 1)).shift (-1))
 
-/-- The differential of the enveloping DG algebra `U(A, ε) = Ω Tᶜ(s(ker ε))`. -/
+/-- The differential of the enveloping DG algebra
+$`U(A, \varepsilon) = \Omega T^c(s(\ker \varepsilon))`. -/
 noncomputable abbrev envelopingDifferential :
     Module.End R (TensorAlgebra R (ReducedTensorWords R ε.augmentationIdeal)) :=
   cobarDifferential (ReducedTensorWords.grading (ε.reducedAlgebra.grading.shift 1))
@@ -367,8 +414,8 @@ private theorem reducedPart_linearPart_toEnveloping (a : A) :
   simp [DGAlgAugmentation.coe_reducedPart,
     AInfinityAlgebra.coe_cobarAugmentationIdealContraction_incl]
 
-/-- **The explicit special contraction of `U(A, ε) = Ω Tᶜ(s(ker ε))` onto `(A, m₁)`**, whose
-inclusion is the linear part of `ε.toEnveloping`. -/
+/-- *The explicit special contraction of $`U(A, \varepsilon) = \Omega T^c(s(\ker \varepsilon))` onto
+$`(A, m_1)`*, whose inclusion is the linear part of {lean}`ε.toEnveloping`. -/
 noncomputable def envelopingContraction :
     LinearSpecialContraction ε.envelopingDifferential 𝒜.differential where
   incl := ε.toEnveloping.linearPart
@@ -404,7 +451,7 @@ noncomputable def envelopingContraction :
 @[simp] theorem envelopingContraction_incl :
     ε.envelopingContraction.incl = ε.toEnveloping.linearPart := (rfl)
 
-/-- The projection of `envelopingContraction` splits into scalar and reduced parts. -/
+/-- The projection of {name}`envelopingContraction` splits into scalar and reduced parts. -/
 @[simp] theorem envelopingContraction_proj_apply
     (z : TensorAlgebra R (ReducedTensorWords R ε.augmentationIdeal)) :
     ε.envelopingContraction.proj z =
@@ -412,7 +459,8 @@ noncomputable def envelopingContraction :
         (ε.reducedAlgebra.cobarAugmentationIdealContraction.proj
           (ε.envelopingAugmentation.reducedPart z) : A) := by simp [envelopingContraction]
 
-/-- The homotopy of `envelopingContraction` acts via the reduced homotopy on the reduced part. -/
+/-- The homotopy of {name}`envelopingContraction` acts via the reduced homotopy on the reduced part.
+-/
 @[simp] theorem envelopingContraction_homotopy_apply
     (z : TensorAlgebra R (ReducedTensorWords R ε.augmentationIdeal)) :
     ε.envelopingContraction.homotopy z =
@@ -451,8 +499,8 @@ theorem isHomogeneous_envelopingContraction_homotopy :
     ε.reducedAlgebra.isHomogeneous_cobarAugmentationIdealContraction_homotopy.map_mem
       (ε.reducedPart_mem_cobarReducedGrading hz)
 
-/-- **The canonical `A∞` morphism `A ⟶ U(A, ε)` is a quasi-isomorphism** over any commutative
-ring. -/
+/-- *The canonical $`A_\infty` morphism $`A \longrightarrow U(A, \varepsilon)` is a
+quasi-isomorphism* over any commutative ring. -/
 theorem isQuasiIso_toEnveloping : ε.toEnveloping.IsQuasiIso := by
   let c := ε.envelopingContraction
   refine (AInfinityHom.isQuasiIso_iff_forall_cycles _).2 ⟨fun y hy ↦ ?_, fun x _ hfx ↦ ?_⟩
@@ -474,9 +522,10 @@ theorem isQuasiIso_toEnveloping : ε.toEnveloping.IsQuasiIso := by
 
 end Contraction
 
-/-- A DG algebra morphism `φ : U(A, ε) ⟶ U(A', ε')` lying over an `A∞` morphism `f : A ⟶ A'`
-(that is, `φ ∘ ε.toEnveloping = ε'.toEnveloping ∘ f`) is a quasi-isomorphism if and only if `f`
-is. -/
+/-- A DG algebra morphism $`\varphi : U(A, \varepsilon) \longrightarrow U(A', \varepsilon')` lying
+over an $`A_\infty` morphism $`f : A \longrightarrow A'` (that is,
+{lean}`φ.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.comp ε.toEnveloping = ε'.toEnveloping.comp f`)
+is a quasi-isomorphism if and only if {lean}`f` is. -/
 theorem bijective_cohomologyMap_iff_isQuasiIso_of_comp_toEnveloping {𝒜' : AInfinityAlgebra R A'}
     (ε : 𝒜.Augmentation) (ε' : 𝒜'.Augmentation) {f : AInfinityHom 𝒜 𝒜'}
     {φ : DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential
@@ -498,8 +547,10 @@ variable {𝒜 : AInfinityAlgebra R A} {𝒜' : AInfinityAlgebra R A'} {𝒜'' :
   {ε : 𝒜.Augmentation} {ε' : 𝒜'.Augmentation} {ε'' : 𝒜''.Augmentation}
   {f : AInfinityHom 𝒜 𝒜'} {g : AInfinityHom 𝒜' 𝒜''}
 
-/-- A strictly unital augmented `A∞` morphism `f : (A, ε) ⟶ (A', ε')` induces an
-augmentation-preserving DG algebra morphism `U(A, ε) ⟶ U(A', ε')` on enveloping DG algebras. -/
+/-- A strictly unital augmented $`A_\infty` morphism
+$`f : (A, \varepsilon) \longrightarrow (A', \varepsilon')` induces an augmentation-preserving DG
+algebra morphism $`U(A, \varepsilon) \longrightarrow U(A', \varepsilon')` on enveloping DG algebras.
+-/
 noncomputable abbrev envelopingMap (hf : f.IsAugmented ε ε') :
     DGAlgHom ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential
       ε'.reducedAlgebra.isNonCounitalDGCoalgebra_bar.isDGAlgebra_cobarDifferential :=
@@ -510,12 +561,14 @@ noncomputable abbrev envelopingMap (hf : f.IsAugmented ε ε') :
     ε'.envelopingAugmentation.comp hf.envelopingMap = ε.envelopingAugmentation :=
   ε.reducedAlgebra.isNonCounitalDGCoalgebra_bar.cobarHom_ext _ fun _ ↦ by simp
 
-/-- `envelopingMap` preserves composition of augmented `A∞` morphisms. -/
+/-- {name}`envelopingMap` preserves composition of augmented $`A_\infty` morphisms. -/
 theorem envelopingMap_comp (hg : g.IsAugmented ε' ε'') (hf : f.IsAugmented ε ε') :
     (hg.comp hf).envelopingMap = hg.envelopingMap.comp hf.envelopingMap := by
   rw [envelopingMap, hg.reducedHom_comp hf, AInfinityHom.cobarBarMap_comp]
 
-/-- The universal morphism `toEnveloping` is natural with respect to `envelopingMap`. -/
+/-- The universal morphism
+{name (full := TauCeti.AInfinityAlgebra.Augmentation.toEnveloping)}`toEnveloping` is natural with
+respect to {name}`envelopingMap`. -/
 theorem envelopingMap_comp_toEnveloping (hf : f.IsAugmented ε ε') :
     hf.envelopingMap.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.comp ε.toEnveloping =
       ε'.toEnveloping.comp f := by
@@ -526,8 +579,8 @@ theorem envelopingMap_comp_toEnveloping (hf : f.IsAugmented ε ε') :
     AInfinityHom.cobarBarMap_comp_toCobarBar, AInfinityHom.comp_assoc,
     ← hf.inclusion_comp_reducedHom, ← AInfinityHom.comp_assoc, ε'.toEnveloping_comp_inclusion]
 
-/-- `U(f) : U(A, ε) ⟶ U(A', ε')` is a DG algebra quasi-isomorphism if and only if `f` is an `A∞`
-quasi-isomorphism. -/
+/-- $`U(f) : U(A, \varepsilon) \longrightarrow U(A', \varepsilon')` is a DG algebra
+quasi-isomorphism if and only if {lean}`f` is an $`A_\infty` quasi-isomorphism. -/
 theorem bijective_cohomologyMap_envelopingMap_iff (hf : f.IsAugmented ε ε') :
     Function.Bijective hf.envelopingMap.cohomologyMap ↔ f.IsQuasiIso :=
   AInfinityAlgebra.Augmentation.bijective_cohomologyMap_iff_isQuasiIso_of_comp_toEnveloping ε ε'
@@ -539,8 +592,8 @@ namespace AInfinityAlgebra.Augmentation
 
 variable {𝒜 : AInfinityAlgebra R A} {𝒜' : AInfinityAlgebra R A'}
 
-/-- `envelopingDGAlgHomEquiv` is natural in its source augmented `A∞` algebra along
-`envelopingMap`. -/
+/-- {name}`envelopingDGAlgHomEquiv` is natural in its source augmented $`A_\infty` algebra along
+{name (full := TauCeti.AInfinityHom.IsAugmented.envelopingMap)}`envelopingMap`. -/
 theorem envelopingDGAlgHomEquiv_comp_envelopingMap (ε : 𝒜.Augmentation)
     {ε' : 𝒜'.Augmentation} {f : AInfinityHom 𝒜 𝒜'} (hf : f.IsAugmented ε ε')
     (hB : IsDGAlgebra ℬ dB)
@@ -553,8 +606,8 @@ theorem envelopingDGAlgHomEquiv_comp_envelopingMap (ε : 𝒜.Augmentation)
     AInfinityStrictHom.toAInfinityHom_comp, AInfinityHom.comp_assoc,
     hf.envelopingMap_comp_toEnveloping, ← AInfinityHom.comp_assoc]
 
-/-- The inverse enveloping-algebra correspondence is natural in its source augmented `A∞` algebra
-along `envelopingMap`. -/
+/-- The inverse enveloping-algebra correspondence is natural in its source augmented $`A_\infty`
+algebra along {name (full := TauCeti.AInfinityHom.IsAugmented.envelopingMap)}`envelopingMap`. -/
 theorem envelopingDGAlgHomEquiv_symm_comp_right (ε : 𝒜.Augmentation)
     {ε' : 𝒜'.Augmentation} {f : AInfinityHom 𝒜 𝒜'} (hf : f.IsAugmented ε ε')
     (hB : IsDGAlgebra ℬ dB)
@@ -566,8 +619,8 @@ theorem envelopingDGAlgHomEquiv_symm_comp_right (ε : 𝒜.Augmentation)
     AInfinityHom.comp_assoc, ← hf.inclusion_comp_reducedHom, ← AInfinityHom.comp_assoc,
     cobarBarHomEquiv_comp_right]
 
-/-- `augmentedEnvelopingDGAlgHomEquiv` is natural in its source augmented `A∞` algebra along
-`envelopingMap`. -/
+/-- {name}`augmentedEnvelopingDGAlgHomEquiv` is natural in its source augmented $`A_\infty` algebra
+along {name (full := TauCeti.AInfinityHom.IsAugmented.envelopingMap)}`envelopingMap`. -/
 theorem augmentedEnvelopingDGAlgHomEquiv_comp_envelopingMap (ε : 𝒜.Augmentation)
     {ε' : 𝒜'.Augmentation} {f : AInfinityHom 𝒜 𝒜'} (hf : f.IsAugmented ε ε')
     {hB : IsDGAlgebra ℬ dB} (eB : DGAlgAugmentation hB) (φ) :
@@ -577,7 +630,8 @@ theorem augmentedEnvelopingDGAlgHomEquiv_comp_envelopingMap (ε : 𝒜.Augmentat
   ε.envelopingDGAlgHomEquiv_comp_envelopingMap hf hB φ.val
 
 /-- The inverse augmented enveloping-algebra correspondence is natural in its source augmented
-`A∞` algebra along `envelopingMap`. -/
+$`A_\infty` algebra along
+{name (full := TauCeti.AInfinityHom.IsAugmented.envelopingMap)}`envelopingMap`. -/
 theorem augmentedEnvelopingDGAlgHomEquiv_symm_comp_right (ε : 𝒜.Augmentation)
     {ε' : 𝒜'.Augmentation} {f : AInfinityHom 𝒜 𝒜'} (hf : f.IsAugmented ε ε')
     {hB : IsDGAlgebra ℬ dB} (eB : DGAlgAugmentation hB)
@@ -600,8 +654,9 @@ section SingleDGAugmentation
 
 variable (e : DGAlgAugmentation hB)
 
-/-- The canonical **bar--cobar counit** `U(B) ⟶ B` of an augmented DG algebra `(B, e)`: the DG
-algebra morphism corresponding to the identity of `B` under the universal property of `U(B)`. -/
+/-- The canonical *bar--cobar counit* $`U(B) \longrightarrow B` of an augmented DG algebra
+$`(B, e)`: the DG algebra morphism corresponding to the identity of {lean}`B` under the universal
+property of $`U(B)`. -/
 noncomputable def fromEnveloping :
     DGAlgHom (IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential
       e.toAInfinityAugmentation.reducedAlgebra.isNonCounitalDGCoalgebra_bar) hB :=
@@ -609,7 +664,8 @@ noncomputable def fromEnveloping :
     ⟨AInfinityHom.id _, AInfinityHom.isStrictlyUnital_iff_of_strictUnit.2
       (AInfinityHom.isStrictlyUnital_id hB.strictUnit_one)⟩
 
-/-- The bar--cobar counit sends a generator `ι z` to the Koszul-twisted single letter of `z`. -/
+/-- The bar--cobar counit sends a generator $`\iota z` to the Koszul-twisted single letter of
+{lean}`z`. -/
 @[simp] theorem fromEnveloping_ι
     (z : ReducedTensorWords R e.toAInfinityAugmentation.augmentationIdeal) :
     e.fromEnveloping (ι R z) = -(InternalGrading.ofDecomposition ℬ).koszulTwist 1
@@ -620,7 +676,8 @@ theorem fromEnveloping_ι_ofLetter (x : e.toAInfinityAugmentation.augmentationId
     e.fromEnveloping (ι R (ofLetter R _ x)) =
       -(InternalGrading.ofDecomposition ℬ).koszulTwist 1 (x : B) := by simp
 
-/-- The bar--cobar counit composed with the universal morphism `B ⟶ U(B)` is the identity. -/
+/-- The bar--cobar counit composed with the universal morphism $`B \longrightarrow U(B)` is the
+identity. -/
 @[simp] theorem fromEnveloping_comp_toEnveloping :
     e.fromEnveloping.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.comp
         e.toAInfinityAugmentation.toEnveloping = AInfinityHom.id _ := by
@@ -634,23 +691,24 @@ theorem fromEnveloping_ι_ofLetter (x : e.toAInfinityAugmentation.augmentationId
     Equiv.apply_symm_apply]
   exact AInfinityHom.isAugmented_id _
 
-/-- The bar--cobar counit `U(B) ⟶ B` is an `A∞` quasi-isomorphism. -/
+/-- The bar--cobar counit $`U(B) \longrightarrow B` is an $`A_\infty` quasi-isomorphism. -/
 theorem isQuasiIso_fromEnveloping :
     e.fromEnveloping.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.IsQuasiIso :=
   e.toAInfinityAugmentation.isQuasiIso_toEnveloping.of_precomp
     (by simp [AInfinityHom.isQuasiIso_id])
 
-/-- **The bar--cobar counit `U(B) ⟶ B` of an augmented DG algebra is a quasi-isomorphism.** -/
+/-- *The bar--cobar counit $`U(B) \longrightarrow B` of an augmented DG algebra is a
+quasi-isomorphism.* -/
 theorem bijective_cohomologyMap_fromEnveloping :
     Function.Bijective e.fromEnveloping.cohomologyMap :=
   (DGAlgHom.bijective_cohomologyMap_iff_isQuasiIso e.fromEnveloping).2 e.isQuasiIso_fromEnveloping
 
 end SingleDGAugmentation
 
-/-- **Naturality of the bar--cobar counit**: for a DG algebra morphism `g : B ⟶ C` and any DG
-algebra morphism `φ : U(B) ⟶ U(C)` lying over `g` (for instance the functoriality
-`AInfinityHom.IsAugmented.envelopingMap` when `g` preserves augmentations), the counits intertwine
-`φ` and `g`. -/
+/-- *Naturality of the bar--cobar counit*: for a DG algebra morphism $`g : B \longrightarrow C` and
+any DG algebra morphism $`\varphi : U(B) \longrightarrow U(C)` lying over {lean}`g` (for instance
+the functoriality {name}`AInfinityHom.IsAugmented.envelopingMap` when {lean}`g` preserves
+augmentations), the counits intertwine {lean}`φ` and {lean}`g`. -/
 theorem fromEnveloping_naturality (eB : DGAlgAugmentation hB) (eC : DGAlgAugmentation hC)
     (g : DGAlgHom hB hC)
     {φ : DGAlgHom
@@ -669,8 +727,9 @@ theorem fromEnveloping_naturality (eB : DGAlgAugmentation hB) (eC : DGAlgAugment
       fromEnveloping_comp_toEnveloping, AInfinityHom.comp_id, hφ]
     rw [← AInfinityHom.comp_assoc, fromEnveloping_comp_toEnveloping, AInfinityHom.id_comp]
 
-/-- Factoring `(ε.augmentedEnvelopingDGAlgHomEquiv e).symm` through `envelopingMap` and
-`fromEnveloping`. -/
+/-- Factoring {lean}`(ε.augmentedEnvelopingDGAlgHomEquiv e).symm` through
+{name (full := TauCeti.AInfinityHom.IsAugmented.envelopingMap)}`envelopingMap` and
+{name}`fromEnveloping`. -/
 theorem fromEnveloping_comp_envelopingMap {A : Type uA} [AddCommGroup A] [Module R A]
     {𝒜 : AInfinityAlgebra R A} {ε : 𝒜.Augmentation}
     (e : DGAlgAugmentation hB)
@@ -688,7 +747,8 @@ end DGAlgAugmentation
 
 namespace AInfinityAlgebra.Augmentation
 
-/-- Second triangle identity of the augmented enveloping bar–cobar adjunction for `(A, ε)`. -/
+/-- Second triangle identity of the augmented enveloping bar–cobar adjunction for
+$`(A, \varepsilon)`. -/
 @[simp] theorem fromEnveloping_comp_envelopingMap_toEnveloping
     {𝒜 : AInfinityAlgebra R A} (ε : 𝒜.Augmentation) :
     ε.envelopingAugmentation.fromEnveloping.comp ε.isAugmented_toEnveloping.envelopingMap =

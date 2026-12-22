@@ -9,24 +9,28 @@ public import TauCeti.Algebra.Group.CrossedHom
 public import TauCeti.Algebra.Group.LabuteComm
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed homomorphisms on Labute's commutator
 
-For a crossed homomorphism `F` for a character `χ : H → Rˣ` (`TauCeti.IsCrossedHom`), the value on
-Labute's commutator `(x, y) = x⁻¹y⁻¹xy` is determined by the values on `x` and `y`:
-`χ x * χ y * F (x, y) = (1 - χ y) F x + (χ x - 1) F y`. This file records this identity, its
-consequences for vanishing and for triviality of `χ`, and the value on a product of commutators.
+For a crossed homomorphism $`F` for a character $`\chi : H \to R^x` ({name}`TauCeti.IsCrossedHom`),
+the value on Labute's commutator $`(x, y) = x^{-1}y^{-1}xy` is determined by the values on $`x` and
+$`y`: $`\chi(x) \cdot \chi(y) \cdot F(x, y) = (1 - \chi(y))(F, x) + (\chi(x) - 1)(F, y)`. This file
+records this identity, its consequences for vanishing and for triviality of $`\chi`, and the value
+on a product of commutators.
 
 ## Main declarations
 
-* `TauCeti.IsCrossedHom.mul_mul_map_labuteComm`: the value on Labute's commutator.
-* `TauCeti.IsCrossedHom.map_labuteComm_eq_zero_of_eq_zero`: vanishing at `x` and `y` implies
-  vanishing at `(x, y)`.
-* `TauCeti.IsCrossedHom.map_list_range_prod_labuteComm`: the value on a product of commutators is
-  the sum of the values on the factors.
-* `TauCeti.IsCrossedHom.sum_map_labuteComm_eq_of_forall_eq_ite`: for a Kronecker delta, only
-  the commutator factor containing the generator contributes to a sum of commutator values.
+* {forward}`TauCeti.IsCrossedHom.mul_mul_map_labuteComm`: the value on Labute's commutator.
+* {forward}`TauCeti.IsCrossedHom.map_labuteComm_eq_zero_of_eq_zero`: vanishing at $`x` and $`y`
+  implies vanishing at $`(x, y)`.
+* {forward}`TauCeti.IsCrossedHom.map_list_range_prod_labuteComm`: the value on a product of
+  commutators is the sum of the values on the factors.
+* {forward}`TauCeti.IsCrossedHom.sum_map_labuteComm_eq_of_forall_eq_ite`: for a Kronecker delta,
+  only the commutator factor containing the generator contributes to a sum of commutator values.
 -/
 
 public section
@@ -39,8 +43,9 @@ variable {H : Type*} [Group H] {R : Type*} [CommRing R] {F' : Type*} [FunLike F'
   [MonoidHomClass F' H Rˣ] {χ : F'} {F : H → R} (hF : IsCrossedHom χ F)
 include hF
 
-/-- The value of a crossed homomorphism on Labute's commutator `(x, y) = x⁻¹y⁻¹xy`, multiplied
-through by `χ x * χ y`: it is read off `F (x * y) = F (y * x * (x, y))`. -/
+/-- The value of a crossed homomorphism on Labute's commutator $`(x, y) = x^{-1}y^{-1}xy`,
+multiplied through by {lean}`χ x * χ y`: it is read off $`F(x \cdot y) = F(y \cdot x \cdot (x, y))`.
+-/
 theorem IsCrossedHom.mul_mul_map_labuteComm (x y : H) :
     (χ x : R) * χ y * F (labuteComm x y) = (1 - χ y) * F x + (χ x - 1) * F y := by
   have h : y * x * labuteComm x y = x * y := by
@@ -50,29 +55,30 @@ theorem IsCrossedHom.mul_mul_map_labuteComm (x y : H) :
   rw [h, hF.map_mul x y, hF.map_mul y x, _root_.map_mul, Units.val_mul] at h1
   linear_combination -h1
 
-/-- A crossed homomorphism vanishing at `x` and `y` vanishes at `(x, y)`. -/
+/-- A crossed homomorphism vanishing at {lean}`x` and {lean}`y` vanishes at $`(x, y)`. -/
 theorem IsCrossedHom.map_labuteComm_eq_zero_of_eq_zero {x y : H} (hx : F x = 0) (hy : F y = 0) :
     F (labuteComm x y) = 0 := by
   have h := hF.mul_mul_map_labuteComm x y
   rw [hx, hy, mul_zero, mul_zero, add_zero, ← Units.val_mul] at h
   exact (Units.mul_right_eq_zero _).1 h
 
-/-- A crossed homomorphism vanishes at `(x, y)` when the character is trivial at `x` and `y`. -/
+/-- A crossed homomorphism vanishes at $`(x, y)` when the character is trivial at {lean}`x` and
+{lean}`y`. -/
 theorem IsCrossedHom.map_labuteComm_eq_zero_of_eq_one {x y : H} (hx : χ x = 1) (hy : χ y = 1) :
     F (labuteComm x y) = 0 := by
   have h := hF.mul_mul_map_labuteComm x y
   rwa [hx, hy, Units.val_one, one_mul, one_mul, sub_self, zero_mul, zero_mul, add_zero] at h
 
-/-- If a crossed homomorphism takes the value `1` at `x`, the value `0` at `y` and vanishes at
-`(x, y)`, then the character is trivial at `y`. -/
+/-- If a crossed homomorphism takes the value $`1` at {lean}`x`, the value $`0` at {lean}`y` and
+vanishes at $`(x, y)`, then the character is trivial at {lean}`y`. -/
 theorem IsCrossedHom.eq_one_of_map_labuteComm_eq_zero_left {x y : H} (hx : F x = 1) (hy : F y = 0)
     (h : F (labuteComm x y) = 0) : χ y = 1 := by
   have h' := hF.mul_mul_map_labuteComm x y
   rw [h, hx, hy, mul_zero, mul_zero, mul_one, add_zero, eq_comm, sub_eq_zero, eq_comm] at h'
   exact Units.val_eq_one.1 h'
 
-/-- If a crossed homomorphism takes the value `0` at `x`, the value `1` at `y` and vanishes at
-`(x, y)`, then the character is trivial at `x`. -/
+/-- If a crossed homomorphism takes the value $`0` at {lean}`x`, the value $`1` at {lean}`y` and
+vanishes at $`(x, y)`, then the character is trivial at {lean}`x`. -/
 theorem IsCrossedHom.eq_one_of_map_labuteComm_eq_zero_right {x y : H} (hx : F x = 0) (hy : F y = 1)
     (h : F (labuteComm x y) = 0) : χ x = 1 := by
   have h' := hF.mul_mul_map_labuteComm x y
@@ -80,7 +86,7 @@ theorem IsCrossedHom.eq_one_of_map_labuteComm_eq_zero_right {x y : H} (hx : F x 
   exact Units.val_eq_one.1 h'
 
 /-- The value of a crossed homomorphism on a product of Labute commutators indexed by
-`List.range m` is the sum of the values on the factors. -/
+{lean}`List.range m` is the sum of the values on the factors. -/
 theorem IsCrossedHom.map_list_range_prod_labuteComm (m : ℕ) (x y : ℕ → H) :
     F ((List.range m).map fun i ↦ labuteComm (x i) (y i)).prod =
       ∑ i ∈ range m, F (labuteComm (x i) (y i)) := by
@@ -92,10 +98,11 @@ theorem IsCrossedHom.map_list_range_prod_labuteComm (m : ℕ) (x y : ℕ → H) 
     intro i _
     rw [map_labuteComm, labuteComm_eq_one]
 
-/-- For a crossed homomorphism `F` with `F (x_i) = δ_{ij}` for some `s ≤ j < 2 * m + s`, only the
-factor containing `x_j` contributes to the sum of its values on the commutators
-`(x_s, x_{s+1}), (x_{s+2}, x_{s+3}), …` (the `0`-based pairs `(x (2i+s), x (2i+s+1))` for `i < m`):
-the sum is the value on the factor `(x (2 ((j-s)/2) + s), x (2 ((j-s)/2) + s + 1))`. -/
+/-- For a crossed homomorphism {lean}`F` with $`F (x_i) = \delta_{ij}` for some
+$`s \le j < 2 \cdot m + s`, only the factor containing $`x_j` contributes to the sum of its values
+on the commutators $`(x_s, x_{s+1}), (x_{s+2}, x_{s+3}), \ldots` (the $`0`-based pairs
+$`(x(2i+s), x(2i+s+1))` for $`i < m`): the sum is the value on the factor
+{lean}`(x (2 * ((j - s) / 2) + s), x (2 * ((j - s) / 2) + s + 1))`. -/
 theorem IsCrossedHom.sum_map_labuteComm_eq_of_forall_eq_ite {s m j : ℕ} (hsj : s ≤ j)
     (hj : j < 2 * m + s) {x : ℕ → H} (hFv : ∀ i, F (x i) = if i = j then 1 else 0) :
     ∑ i ∈ range m, F (labuteComm (x (2 * i + s)) (x (2 * i + s + 1))) =
@@ -105,8 +112,8 @@ theorem IsCrossedHom.sum_map_labuteComm_eq_of_forall_eq_ite {s m j : ℕ} (hsj :
       (by rw [hFv, ite_eq_right (by omega)]) (by rw [hFv, ite_eq_right (by omega)]))
     fun h0 ↦ absurd (mem_range.2 (by omega)) h0
 
-/-- For a crossed homomorphism `F` with `F (x_i) = δ_{ij}` for some `j < s`, the sum of its values
-on the commutators `(x (2i+s), x (2i+s+1))`, `i < m`, is `0`. -/
+/-- For a crossed homomorphism {lean}`F` with $`F (x_i) = \delta_{ij}` for some $`j < s`, the sum of
+its values on the commutators $`(x(2i+s), x(2i+s+1))`, $`i < m`, is $`0`. -/
 theorem IsCrossedHom.sum_map_labuteComm_eq_zero_of_forall_eq_ite {s m j : ℕ} (hj : j < s)
     {x : ℕ → H} (hFv : ∀ i, F (x i) = if i = j then 1 else 0) :
     ∑ i ∈ range m, F (labuteComm (x (2 * i + s)) (x (2 * i + s + 1))) = 0 :=

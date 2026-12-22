@@ -13,59 +13,67 @@ import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purely periodic Hirzebruch–Jung continued fractions
 
-A digit cycle `L = [b₁, …, bₗ]` with every `bᵢ ≥ 2` defines the purely periodic minus continued
-fraction
+A digit cycle $`L = [b_1, \ldots, b_l]` with every $`b_i \ge 2` defines the purely periodic minus
+continued fraction
 
-```text
+```
 w = b₁ - 1 / (b₂ - 1 / (⋯ - 1 / (bₗ - 1 / w))),
 ```
 
 that is, a fixed point of the Möbius transformation of
-`hjMatrix L = ∏ᵢ Tᵇⁱ S = !![a, b; c, d] ∈ SL(2, ℤ)`. Its fixed points are the roots
-`(a - d ± √(tr² - 4)) / (2 c)` of `c x² + (d - a) x - b`. This file shows that the matrix is
-hyperbolic exactly when some digit exceeds `2`, and that its two fixed points then lie on either
-side of `1`. The larger, `hjPeriodicEval L`, is the value of the periodic continued fraction,
-with first digit `b₁` (`b₁ - 1 < w < b₁`). The smaller, its conjugate `hjPeriodicEvalConj L`,
-lies in `(0, 1)`. Both satisfy the continued-fraction recursion under rotation of the cycle:
-`w(b :: L) = b - 1 / w(L ++ [b])`.
+$`\operatorname{hjMatrix}(L) = \prod_i T^{b_i} S = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in SL(2, \mathbb{Z})`.
+Its fixed points are the roots $`(a - d \pm \sqrt{tr^2 - 4}) / (2 c)` of $`c x^2 + (d - a) x - b`.
+This file shows that the matrix is hyperbolic exactly when some digit exceeds $`2`, and that its two
+fixed points then lie on either side of $`1`. The larger,
+{forward_lean (ns := TauCeti.HirzebruchJung)}`hjPeriodicEval L`, is the value of the periodic
+continued fraction, with first digit $`b_1` ($`b_1 - 1 < w < b_1`). The smaller, its conjugate
+{forward_lean (ns := TauCeti.HirzebruchJung)}`hjPeriodicEvalConj L`, lies in $`(0, 1)`. Both satisfy
+the continued-fraction recursion under rotation of the cycle: $`w(b :: L) = b - 1 / w(L ++ [b])`.
 
-In the language of reduction theory, these are the reduced quadratic irrationals `w > 1 > w' > 0`
+In the language of reduction theory, these are the reduced quadratic irrationals $`w > 1 > w' > 0`
 of the minus continued fraction algorithm, and the matrix is the corresponding automorph. When
-every digit is `2` the matrix is parabolic, with the single fixed point `1`.
+every digit is $`2` the matrix is parabolic, with the single fixed point $`1`.
 
 ## Main definitions
 
-* `TauCeti.HirzebruchJung.hjPeriodicEval`: the larger fixed point of `hjMatrix L`, the purely
-  periodic continued fraction with period `L`.
-* `TauCeti.HirzebruchJung.hjPeriodicEvalConj`: the smaller fixed point, its conjugate.
+* {forward}`TauCeti.HirzebruchJung.hjPeriodicEval`: the larger fixed point of
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjMatrix L`, the purely periodic continued fraction
+  with period $`L`.
+* {forward}`TauCeti.HirzebruchJung.hjPeriodicEvalConj`: the smaller fixed point, its conjugate.
 
 ## Main statements
 
-* `TauCeti.HirzebruchJung.two_le_trace_hjMatrix`,
-  `TauCeti.HirzebruchJung.two_lt_trace_hjMatrix_iff`,
-  `TauCeti.HirzebruchJung.isHyperbolic_hjMatrix_iff`: for digits at least `2`, the trace is at
-  least `2`, and the matrix is hyperbolic exactly when some digit exceeds `2`.
-* `TauCeti.HirzebruchJung.isParabolic_hjMatrix_replicate_two`: a nonempty cycle of `2`s gives a
-  parabolic matrix.
-* `TauCeti.HirzebruchJung.fixedBy_mapGL_hjMatrix`: the fixed points of `hjMatrix L` on the
-  projective line are `hjPeriodicEval L` and `hjPeriodicEvalConj L`.
-* `TauCeti.HirzebruchJung.hjPeriodicEval_cons`, `TauCeti.HirzebruchJung.hjPeriodicEvalConj_cons`:
-  the continued-fraction recursion under rotation.
-* `TauCeti.HirzebruchJung.sub_one_lt_hjPeriodicEval_cons`,
-  `TauCeti.HirzebruchJung.hjPeriodicEval_cons_lt`,
-  `TauCeti.HirzebruchJung.hjPeriodicEvalConj_pos`,
-  `TauCeti.HirzebruchJung.hjPeriodicEvalConj_lt_one`: the reduced inequalities
-  `b₁ - 1 < w < b₁` and `0 < w' < 1`.
+* {forward}`TauCeti.HirzebruchJung.two_le_trace_hjMatrix`,
+  {forward}`TauCeti.HirzebruchJung.two_lt_trace_hjMatrix_iff`,
+  {forward}`TauCeti.HirzebruchJung.isHyperbolic_hjMatrix_iff`: for digits at least $`2`, the trace
+  is at least $`2`, and the matrix is hyperbolic exactly when some digit exceeds $`2`.
+* {forward}`TauCeti.HirzebruchJung.isParabolic_hjMatrix_replicate_two`: a nonempty cycle of $`2`s
+  gives a parabolic matrix.
+* {forward}`TauCeti.HirzebruchJung.fixedBy_mapGL_hjMatrix`: the fixed points of
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjMatrix L` on the projective line are
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjPeriodicEval L` and
+  {forward_lean (ns := TauCeti.HirzebruchJung)}`hjPeriodicEvalConj L`.
+* {forward}`TauCeti.HirzebruchJung.hjPeriodicEval_cons`,
+  {forward}`TauCeti.HirzebruchJung.hjPeriodicEvalConj_cons`: the continued-fraction recursion under
+  rotation.
+* {forward}`TauCeti.HirzebruchJung.sub_one_lt_hjPeriodicEval_cons`,
+  {forward}`TauCeti.HirzebruchJung.hjPeriodicEval_cons_lt`,
+  {forward}`TauCeti.HirzebruchJung.hjPeriodicEvalConj_pos`,
+  {forward}`TauCeti.HirzebruchJung.hjPeriodicEvalConj_lt_one`: the reduced inequalities
+  $`b_1 - 1 < w < b_1` and $`0 < w' < 1`.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*,
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_,
   Ann. of Math. 184 (2016), 949–990, §3, (3.1)–(3.6).
-* D. Zagier, *Zetafunktionen und quadratische Körper*, Springer, 1981, §13.
+* D. Zagier, _Zetafunktionen und quadratische Körper_, Springer, 1981, §13.
 -/
 
 public section
@@ -77,11 +85,11 @@ open scoped Matrix MatrixGroups
 
 variable {L : List ℕ} {b : ℕ}
 
-/-! ### The image of `1` and the trace -/
+/-! ### The image of $`1` and the trace -/
 
-/-- The matrix `hjMatrix L` sends the vector `(1, 1)` to a vector `(u, v)` with `0 < v ≤ u`, and
-`v < u` exactly when some digit exceeds `2`: the Möbius transformation does not move `1` to the
-left, and moves it to the right exactly when some digit exceeds `2`. -/
+/-- The matrix {lean}`hjMatrix L` sends the vector $`(1, 1)` to a vector $`(u, v)` with
+$`0 < v \le u`, and $`v < u` exactly when some digit exceeds $`2`: the Möbius transformation does
+not move $`1` to the left, and moves it to the right exactly when some digit exceeds $`2`. -/
 private theorem hjMatrix_one_one_le (hb : ∀ a ∈ L, 2 ≤ a) :
     0 < hjMatrix L 1 0 + hjMatrix L 1 1 ∧
       hjMatrix L 1 0 + hjMatrix L 1 1 ≤ hjMatrix L 0 0 + hjMatrix L 0 1 ∧
@@ -110,8 +118,8 @@ private theorem hjMatrix_one_one_le (hb : ∀ a ∈ L, 2 ≤ a) :
       linarith
     · rintro (h | h) <;> linarith
 
-/-- The fixed-point quadratic of `hjMatrix L`, evaluated at `1`, in terms of the trace:
-`tr² - 4 = (2 c + d - a)² - 4 c q(1)`, where `q(1) = c + d - a - b`. -/
+/-- The fixed-point quadratic of {lean}`hjMatrix L`, evaluated at $`1`, in terms of the trace:
+$`tr^2 - 4 = (2 c + d - a)^2 - 4 c q(1)`, where $`q(1) = c + d - a - b`. -/
 private theorem trace_sq_sub_four_hjMatrix (L : List ℕ) :
     (hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 - 4 =
       (2 * hjMatrix L 1 0 + hjMatrix L 1 1 - hjMatrix L 0 0) ^ 2 -
@@ -121,14 +129,14 @@ private theorem trace_sq_sub_four_hjMatrix (L : List ℕ) :
   rw [trace_fin_two]
   linear_combination (4 : ℤ) * hdet
 
-/-- For a nonempty cycle with digits at least `2`, the trace of `hjMatrix L` is positive. -/
+/-- For a nonempty cycle with digits at least $`2`, the trace of {lean}`hjMatrix L` is positive. -/
 private theorem trace_hjMatrix_pos (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a) :
     0 < (hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace := by
   obtain ⟨-, -, -, -, h₁, h₂⟩ := hjMatrix_entries hL hb
   rw [trace_fin_two]
   linarith
 
-/-- For digits at least `2`, the trace of `hjMatrix L` is at least `2`. -/
+/-- For digits at least $`2`, the trace of {lean}`hjMatrix L` is at least $`2`. -/
 theorem two_le_trace_hjMatrix (hb : ∀ a ∈ L, 2 ≤ a) :
     2 ≤ (hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace := by
   rcases eq_or_ne L [] with rfl | hL
@@ -139,7 +147,9 @@ theorem two_le_trace_hjMatrix (hb : ∀ a ∈ L, 2 ≤ a) :
   have hsq := trace_sq_sub_four_hjMatrix L
   nlinarith
 
-/-- The matrix of a cycle of `2`s: `hjMatrix (replicate k 2) = !![k + 1, -k; k, 1 - k]`. -/
+/-- The matrix of a cycle of $`2`s:
+{lean}`(hjMatrix (List.replicate k 2) : Matrix (Fin 2) (Fin 2) ℤ) = !![(k : ℤ) + 1, -k; k, 1 - k]`.
+-/
 theorem coe_hjMatrix_replicate_two (k : ℕ) :
     (hjMatrix (List.replicate k 2) : Matrix (Fin 2) (Fin 2) ℤ) =
       !![(k : ℤ) + 1, -k; k, 1 - k] := by
@@ -150,8 +160,8 @@ theorem coe_hjMatrix_replicate_two (k : ℕ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
-/-- For digits at least `2`, the trace of `hjMatrix L` exceeds `2` exactly when some digit
-exceeds `2`. -/
+/-- For digits at least $`2`, the trace of {lean}`hjMatrix L` exceeds $`2` exactly when some digit
+exceeds $`2`. -/
 theorem two_lt_trace_hjMatrix_iff (hb : ∀ a ∈ L, 2 ≤ a) :
     2 < (hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace ↔ ∃ a ∈ L, 2 < a := by
   constructor
@@ -172,14 +182,15 @@ theorem two_lt_trace_hjMatrix_iff (hb : ∀ a ∈ L, 2 ≤ a) :
     have hsq := trace_sq_sub_four_hjMatrix L
     nlinarith [hlt.2 h]
 
-/-- For digits at least `2`, `hjMatrix L` is hyperbolic exactly when some digit exceeds `2`. -/
+/-- For digits at least $`2`, {lean}`hjMatrix L` is hyperbolic exactly when some digit exceeds $`2`.
+-/
 theorem isHyperbolic_hjMatrix_iff (hb : ∀ a ∈ L, 2 ≤ a) :
     (hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).IsHyperbolic ↔ ∃ a ∈ L, 2 < a := by
   rw [isHyperbolic_iff_two_lt_abs_trace (hjMatrix L).det_coe,
     abs_of_nonneg (zero_le_two.trans (two_le_trace_hjMatrix hb)), two_lt_trace_hjMatrix_iff hb]
 
-/-- A nonempty cycle of `2`s gives a parabolic matrix: for `L = [2]` this is `T² S`, which fixes
-`1` and no other point. -/
+/-- A nonempty cycle of $`2`s gives a parabolic matrix: for $`L = [2]` this is $`T^2 S`, which fixes
+$`1` and no other point. -/
 theorem isParabolic_hjMatrix_replicate_two {k : ℕ} (hk : k ≠ 0) :
     (hjMatrix (List.replicate k 2) : Matrix (Fin 2) (Fin 2) ℤ).IsParabolic := by
   refine ⟨?_, ?_⟩
@@ -191,20 +202,22 @@ theorem isParabolic_hjMatrix_replicate_two {k : ℕ} (hk : k ≠ 0) :
 
 /-! ### The fixed points -/
 
-/-- The purely periodic Hirzebruch–Jung continued fraction with period `L = [b₁, …, bₗ]`, as the
-solution of `w = b₁ - 1 / (⋯ - 1 / (bₗ - 1 / w))`: the larger fixed point
-`(a - d + √(tr² - 4)) / (2 c)` of the Möbius transformation of `hjMatrix L = !![a, b; c, d]`
-(`fixedBy_mapGL_hjMatrix`). It satisfies the recursion under rotation (`hjPeriodicEval_cons`),
-and when every digit is at least `2` and some digit exceeds `2` it lies strictly between
-`b₁ - 1` and `b₁` (`sub_one_lt_hjPeriodicEval_cons`, `hjPeriodicEval_cons_lt`). -/
+/-- The purely periodic Hirzebruch–Jung continued fraction with period $`L = [b_1, \ldots, b_l]`, as
+the solution of $`w = b_1 - 1 / (\cdots - 1 / (b_l - 1 / w))`: the larger fixed point
+$`(a - d + \sqrt{tr^2 - 4}) / (2 c)` of the Möbius transformation of {lean}`hjMatrix L`
+$`= \begin{pmatrix} a & b \\ c & d \end{pmatrix}` ({forward}`fixedBy_mapGL_hjMatrix`). It satisfies
+the recursion under rotation ({forward}`hjPeriodicEval_cons`), and when every digit is at least $`2`
+and some digit exceeds $`2` it lies strictly between $`b_1 - 1` and $`b_1`
+({forward}`sub_one_lt_hjPeriodicEval_cons`, {forward}`hjPeriodicEval_cons_lt`). -/
 noncomputable def hjPeriodicEval (L : List ℕ) : ℝ :=
   (hjMatrix L 0 0 - hjMatrix L 1 1 + √((hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 - 4)) /
     (2 * hjMatrix L 1 0)
 
-/-- The conjugate of `hjPeriodicEval L`: the smaller fixed point
-`(a - d - √(tr² - 4)) / (2 c)` of the Möbius transformation of `hjMatrix L = !![a, b; c, d]`.
-When every digit is at least `2` and some digit exceeds `2`, it lies in `(0, 1)`
-(`hjPeriodicEvalConj_pos`, `hjPeriodicEvalConj_lt_one`). -/
+/-- The conjugate of {lean}`hjPeriodicEval L`: the smaller fixed point
+$`(a - d - \sqrt{tr^2 - 4}) / (2 c)` of the Möbius transformation of {lean}`hjMatrix L`
+$`= \begin{pmatrix} a & b \\ c & d \end{pmatrix}`. When every digit is at least $`2` and some digit
+exceeds $`2`, it lies in $`(0, 1)` ({forward}`hjPeriodicEvalConj_pos`,
+{forward}`hjPeriodicEvalConj_lt_one`). -/
 noncomputable def hjPeriodicEvalConj (L : List ℕ) : ℝ :=
   (hjMatrix L 0 0 - hjMatrix L 1 1 - √((hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 - 4)) /
     (2 * hjMatrix L 1 0)
@@ -219,7 +232,7 @@ theorem hjPeriodicEvalConj_def (L : List ℕ) :
       √((hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 - 4)) / (2 * hjMatrix L 1 0) :=
   (rfl)
 
-/-- The square root in `hjPeriodicEval` squares to `tr² - 4` for digits at least `2`. -/
+/-- The square root in {name}`hjPeriodicEval` squares to $`tr^2 - 4` for digits at least $`2`. -/
 private theorem sqrt_trace_sq_sub_four_sq (hb : ∀ a ∈ L, 2 ≤ a) :
     √(((hjMatrix L : Matrix (Fin 2) (Fin 2) ℤ).trace : ℝ) ^ 2 - 4) ^ 2 =
       ((hjMatrix L 0 0 + hjMatrix L 1 1 : ℤ) : ℝ) ^ 2 - 4 := by
@@ -227,8 +240,8 @@ private theorem sqrt_trace_sq_sub_four_sq (hb : ∀ a ∈ L, 2 ≤ a) :
     exact_mod_cast two_le_trace_hjMatrix hb
   rw [Real.sq_sqrt (by nlinarith), trace_fin_two]
 
-/-- The fixed points of `hjMatrix L` on the affine line are the roots of the quadratic
-`c x² + (d - a) x - b`. -/
+/-- The fixed points of {lean}`hjMatrix L` on the affine line are the roots of the quadratic
+$`c x^2 + (d - a) x - b`. -/
 private theorem mapGL_hjMatrix_smul_coe_eq_iff (L : List ℕ) (x : ℝ) :
     mapGL ℝ (hjMatrix L) • (x : OnePoint ℝ) = x ↔
       (hjMatrix L 1 0 : ℝ) * (x * x) + (hjMatrix L 1 1 - hjMatrix L 0 0) * x +
@@ -236,8 +249,8 @@ private theorem mapGL_hjMatrix_smul_coe_eq_iff (L : List ℕ) (x : ℝ) :
   rw [← GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff]
   simp [GeneralLinearGroup.fixpointPolynomial, mapGL_coe_matrix, sq, sub_eq_add_neg]
 
-/-- The two roots of the fixed-point quadratic of `hjMatrix L` are `hjPeriodicEval L` and
-`hjPeriodicEvalConj L`. -/
+/-- The two roots of the fixed-point quadratic of {lean}`hjMatrix L` are {lean}`hjPeriodicEval L`
+and {lean}`hjPeriodicEvalConj L`. -/
 private theorem quadratic_eq_zero_iff_hjPeriodicEval (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a)
     (x : ℝ) :
     (hjMatrix L 1 0 : ℝ) * (x * x) + (hjMatrix L 1 1 - hjMatrix L 0 0) * x +
@@ -250,7 +263,7 @@ private theorem quadratic_eq_zero_iff_hjPeriodicEval (hL : L ≠ []) (hb : ∀ a
     (by rw [discrim, ← sq, hs]; linear_combination (-4 : ℝ) * hdet), hjPeriodicEval_def,
     hjPeriodicEvalConj_def, neg_sub]
 
-/-- `hjPeriodicEval L` is fixed by the Möbius transformation of `hjMatrix L`. -/
+/-- {lean}`hjPeriodicEval L` is fixed by the Möbius transformation of {lean}`hjMatrix L`. -/
 theorem mapGL_hjMatrix_smul_hjPeriodicEval (hb : ∀ a ∈ L, 2 ≤ a) :
     mapGL ℝ (hjMatrix L) • (hjPeriodicEval L : OnePoint ℝ) = hjPeriodicEval L := by
   rcases eq_or_ne L [] with rfl | hL
@@ -258,7 +271,7 @@ theorem mapGL_hjMatrix_smul_hjPeriodicEval (hb : ∀ a ∈ L, 2 ≤ a) :
   exact (mapGL_hjMatrix_smul_coe_eq_iff L _).2
     ((quadratic_eq_zero_iff_hjPeriodicEval hL hb _).2 (Or.inl rfl))
 
-/-- `hjPeriodicEvalConj L` is fixed by the Möbius transformation of `hjMatrix L`. -/
+/-- {lean}`hjPeriodicEvalConj L` is fixed by the Möbius transformation of {lean}`hjMatrix L`. -/
 theorem mapGL_hjMatrix_smul_hjPeriodicEvalConj (hb : ∀ a ∈ L, 2 ≤ a) :
     mapGL ℝ (hjMatrix L) • (hjPeriodicEvalConj L : OnePoint ℝ) = hjPeriodicEvalConj L := by
   rcases eq_or_ne L [] with rfl | hL
@@ -266,9 +279,9 @@ theorem mapGL_hjMatrix_smul_hjPeriodicEvalConj (hb : ∀ a ∈ L, 2 ≤ a) :
   exact (mapGL_hjMatrix_smul_coe_eq_iff L _).2
     ((quadratic_eq_zero_iff_hjPeriodicEval hL hb _).2 (Or.inr rfl))
 
-/-- **The fixed points of a Hirzebruch–Jung cycle matrix.** For a nonempty cycle with digits at
-least `2`, the Möbius transformation of `hjMatrix L` fixes exactly `hjPeriodicEval L` and
-`hjPeriodicEvalConj L` on the projective line; in particular it does not fix `∞`. -/
+/-- *The fixed points of a Hirzebruch–Jung cycle matrix.* For a nonempty cycle with digits at least
+$`2`, the Möbius transformation of {lean}`hjMatrix L` fixes exactly {lean}`hjPeriodicEval L` and
+{lean}`hjPeriodicEvalConj L` on the projective line; in particular it does not fix $`\infty`. -/
 theorem fixedBy_mapGL_hjMatrix (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a) :
     fixedBy (OnePoint ℝ) (mapGL ℝ (hjMatrix L)) =
       {(hjPeriodicEval L : OnePoint ℝ), (hjPeriodicEvalConj L : OnePoint ℝ)} := by
@@ -284,8 +297,8 @@ theorem fixedBy_mapGL_hjMatrix (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a) :
 
 /-! ### Location of the fixed points -/
 
-/-- The conjugate fixed point is positive: `a - d > √(tr² - 4)`, since
-`(a - d)² - (tr² - 4) = -4 b c > 0`. -/
+/-- The conjugate fixed point is positive: $`a - d > \sqrt{tr^2 - 4}`, since
+$`(a - d)^2 - (tr^2 - 4) = -4 b c > 0`. -/
 theorem hjPeriodicEvalConj_pos (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a) :
     0 < hjPeriodicEvalConj L := by
   obtain ⟨hc, -, hb', hd, -, -⟩ := hjMatrix_entries hL hb
@@ -301,7 +314,7 @@ theorem hjPeriodicEvalConj_pos (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a) :
   apply div_pos _ (by positivity)
   nlinarith
 
-/-- For digits at least `2`, the conjugate is at most the periodic value. -/
+/-- For digits at least $`2`, the conjugate is at most the periodic value. -/
 theorem hjPeriodicEvalConj_le_hjPeriodicEval (hb : ∀ a ∈ L, 2 ≤ a) :
     hjPeriodicEvalConj L ≤ hjPeriodicEval L := by
   have hc : (0 : ℝ) ≤ 2 * hjMatrix L 1 0 := by
@@ -313,11 +326,11 @@ theorem hjPeriodicEvalConj_le_hjPeriodicEval (hb : ∀ a ∈ L, 2 ≤ a) :
   rw [hjPeriodicEval_def, hjPeriodicEvalConj_def]
   exact div_le_div_of_nonneg_right (by linarith) hc
 
-/-- For a nonempty cycle with digits at least `2`, the periodic value is positive. -/
+/-- For a nonempty cycle with digits at least $`2`, the periodic value is positive. -/
 theorem hjPeriodicEval_pos (hL : L ≠ []) (hb : ∀ a ∈ L, 2 ≤ a) : 0 < hjPeriodicEval L :=
   (hjPeriodicEvalConj_pos hL hb).trans_le (hjPeriodicEvalConj_le_hjPeriodicEval hb)
 
-/-- The two fixed points satisfy `c (x - w) (x - w') = c x² + (d - a) x - b`. -/
+/-- The two fixed points satisfy $`c (x - w) (x - w') = c x^2 + (d - a) x - b`. -/
 private theorem mul_sub_hjPeriodicEval_mul_sub_hjPeriodicEvalConj (hL : L ≠ [])
     (hb : ∀ a ∈ L, 2 ≤ a) (x : ℝ) :
     hjMatrix L 1 0 * ((x - hjPeriodicEval L) * (x - hjPeriodicEvalConj L)) =
@@ -331,8 +344,8 @@ private theorem mul_sub_hjPeriodicEval_mul_sub_hjPeriodicEvalConj (hL : L ≠ []
   field_simp
   linear_combination (-1 : ℝ) * hs + (-4 : ℝ) * hdet
 
-/-- For digits at least `2`, some exceeding `2`, the quadratic `c x² + (d - a) x - b` is negative
-at `1`, so `1` lies strictly between the two fixed points. -/
+/-- For digits at least $`2`, some exceeding $`2`, the quadratic $`c x^2 + (d - a) x - b` is
+negative at $`1`, so $`1` lies strictly between the two fixed points. -/
 private theorem hjPeriodicEvalConj_lt_one_lt_hjPeriodicEval (hb : ∀ a ∈ L, 2 ≤ a)
     (h : ∃ a ∈ L, 2 < a) : hjPeriodicEvalConj L < 1 ∧ 1 < hjPeriodicEval L := by
   have hL : L ≠ [] := by
@@ -352,19 +365,20 @@ private theorem hjPeriodicEvalConj_lt_one_lt_hjPeriodicEval (hb : ∀ a ∈ L, 2
     exact (mul_neg_iff.1 this).elim (fun h ↦ h.2) fun h ↦ absurd hc (not_lt.2 h.1.le)
   constructor <;> nlinarith
 
-/-- For digits at least `2`, some exceeding `2`, the conjugate fixed point is less than `1`. -/
+/-- For digits at least $`2`, some exceeding $`2`, the conjugate fixed point is less than $`1`. -/
 theorem hjPeriodicEvalConj_lt_one (hb : ∀ a ∈ L, 2 ≤ a) (h : ∃ a ∈ L, 2 < a) :
     hjPeriodicEvalConj L < 1 :=
   (hjPeriodicEvalConj_lt_one_lt_hjPeriodicEval hb h).1
 
-/-- For digits at least `2`, some exceeding `2`, the periodic value exceeds `1`. -/
+/-- For digits at least $`2`, some exceeding $`2`, the periodic value exceeds $`1`. -/
 theorem one_lt_hjPeriodicEval (hb : ∀ a ∈ L, 2 ≤ a) (h : ∃ a ∈ L, 2 < a) :
     1 < hjPeriodicEval L :=
   (hjPeriodicEvalConj_lt_one_lt_hjPeriodicEval hb h).2
 
 /-! ### Rotation -/
 
-/-- The entries of `hjMatrix (L ++ [b]) = hjMatrix L * Tᵇ S`. -/
+/-- The entries of $`\operatorname{hjMatrix}(L ++ [b]) = \operatorname{hjMatrix}(L) \cdot T^b(S)`.
+-/
 private theorem hjMatrix_append_singleton_apply (L : List ℕ) (b : ℕ) :
     hjMatrix (L ++ [b]) 0 0 = b * hjMatrix L 0 0 + hjMatrix L 0 1 ∧
       hjMatrix (L ++ [b]) 0 1 = -hjMatrix L 0 0 ∧
@@ -383,9 +397,10 @@ private theorem trace_hjMatrix_append_singleton (L : List ℕ) (b : ℕ) :
   rw [hjMatrix_append, hjMatrix_cons, coe_mul, coe_mul, trace_mul_comm]
   simp
 
-/-- The shared step of `hjPeriodicEval_cons` and `hjPeriodicEvalConj_cons`: for either sign of
-the square root `s`, `(a - d ± s) / (2 c)` for `b :: L` is `b - 1 / y`, where `y` is the
-corresponding fixed point for `L ++ [b]`, provided the denominators do not vanish. -/
+/-- The shared step of {forward}`hjPeriodicEval_cons` and {forward}`hjPeriodicEvalConj_cons`: for
+either sign of the square root {lean}`s`, $`(a - d \pm s) / (2 c)` for $`b :: L` is $`b - 1 / y`,
+where $`y` is the corresponding fixed point for $`L ++ [b]`, provided the denominators do not
+vanish. -/
 private theorem cons_eq_sub_one_div (L : List ℕ) (b : ℕ) {s : ℝ}
     (hs : s ^ 2 = ((hjMatrix (b :: L) 0 0 + hjMatrix (b :: L) 1 1 : ℤ) : ℝ) ^ 2 - 4)
     (hc : (hjMatrix (b :: L) 1 0 : ℝ) ≠ 0)
@@ -403,15 +418,15 @@ private theorem cons_eq_sub_one_div (L : List ℕ) (b : ℕ) {s : ℝ}
   field_simp
   linear_combination hs + 4 * hdet
 
-/-- The rotated cycle `L ++ [b]` again has digits at least `2`, and the lower-left entry of
-`hjMatrix (b :: L)` does not vanish. -/
+/-- The rotated cycle $`L ++ [b]` again has digits at least $`2`, and the lower-left entry of
+{lean}`hjMatrix (b :: L)` does not vanish. -/
 private theorem hjMatrix_cons_rotate_facts (hb : ∀ a ∈ b :: L, 2 ≤ a) :
     (hjMatrix (b :: L) 1 0 : ℝ) ≠ 0 ∧ ∀ a ∈ L ++ [b], 2 ≤ a :=
   ⟨by exact_mod_cast (hjMatrix_entries (List.cons_ne_nil b L) hb).1.ne',
     fun a ha ↦ hb a (by simp at ha ⊢; tauto)⟩
 
-/-- **The continued-fraction recursion.** For digits at least `2`, the periodic value of
-`b :: L` is `b - 1 / w`, where `w` is the periodic value of the rotated cycle `L ++ [b]`. -/
+/-- *The continued-fraction recursion.* For digits at least $`2`, the periodic value of
+$`b :: L` is $`b - 1 / w`, where $`w` is the periodic value of the rotated cycle $`L ++ [b]`. -/
 theorem hjPeriodicEval_cons (hb : ∀ a ∈ b :: L, 2 ≤ a) :
     hjPeriodicEval (b :: L) = b - 1 / hjPeriodicEval (L ++ [b]) := by
   obtain ⟨hc, hb'⟩ := hjMatrix_cons_rotate_facts hb
@@ -424,9 +439,9 @@ theorem hjPeriodicEval_cons (hb : ∀ a ∈ b :: L, 2 ≤ a) :
   have hs0 := Real.sqrt_nonneg (((hjMatrix (b :: L) : Matrix (Fin 2) (Fin 2) ℤ).trace : ℝ) ^ 2 - 4)
   exact (by linarith : (0 : ℝ) < _).ne'
 
-/-- **The continued-fraction recursion for the conjugate.** For digits at least `2`, the
-conjugate of `b :: L` is `b - 1 / w'`, where `w'` is the conjugate of the rotated cycle
-`L ++ [b]`. -/
+/-- *The continued-fraction recursion for the conjugate.* For digits at least $`2`, the
+conjugate of $`b :: L` is $`b - 1 / w'`, where $`w'` is the conjugate of the rotated cycle
+$`L ++ [b]`. -/
 theorem hjPeriodicEvalConj_cons (hb : ∀ a ∈ b :: L, 2 ≤ a) :
     hjPeriodicEvalConj (b :: L) = b - 1 / hjPeriodicEvalConj (L ++ [b]) := by
   obtain ⟨hc, hb'⟩ := hjMatrix_cons_rotate_facts hb
@@ -443,7 +458,7 @@ theorem hjPeriodicEvalConj_cons (hb : ∀ a ∈ b :: L, 2 ≤ a) :
 
 /-! ### The reduced inequalities -/
 
-/-- For digits at least `2`, some exceeding `2`, the periodic value of `b :: L` exceeds `b - 1`.
+/-- For digits at least $`2`, some exceeding $`2`, the periodic value of $`b :: L` exceeds $`b - 1`.
 -/
 theorem sub_one_lt_hjPeriodicEval_cons (hb : ∀ a ∈ b :: L, 2 ≤ a) (h : ∃ a ∈ b :: L, 2 < a) :
     (b : ℝ) - 1 < hjPeriodicEval (b :: L) := by
@@ -453,7 +468,8 @@ theorem sub_one_lt_hjPeriodicEval_cons (hb : ∀ a ∈ b :: L, 2 ≤ a) (h : ∃
   have : 1 / hjPeriodicEval (L ++ [b]) < 1 := (div_lt_one (by linarith)).2 hw
   linarith
 
-/-- For digits at least `2`, the periodic value of `b :: L` is less than its first digit `b`. -/
+/-- For digits at least $`2`, the periodic value of $`b :: L` is less than its first digit
+{lean}`b`. -/
 theorem hjPeriodicEval_cons_lt (hb : ∀ a ∈ b :: L, 2 ≤ a) : hjPeriodicEval (b :: L) < b := by
   obtain ⟨-, hb'⟩ := hjMatrix_cons_rotate_facts hb
   have hw := hjPeriodicEval_pos (L := L ++ [b]) (by simp) hb'

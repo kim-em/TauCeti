@@ -10,43 +10,46 @@ public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Algebra.Group.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent powers and short products in a finite monoid
 
-Let `N` be a finite monoid with `|N|` elements. Every element `t` of `N` has an idempotent power:
-there is an exponent `p` with `0 < p ≤ |N|` and `t ^ (2 * p) = t ^ p`. Every product of a list of
-elements of `N` is already the product of a sublist of length less than `|N|`.
+Let $`N` be a finite monoid with $`|N|` elements. Every element $`t` of $`N` has an idempotent
+power: there is an exponent $`p` with $`0 < p \le |N|` and $`t^{2 \cdot p} = t^p`. Every product of
+a list of elements of $`N` is already the product of a sublist of length less than $`|N|`.
 
 Both facts bound the data needed to evaluate a morphism into a finite monoid on long words. If
-`t ^ p` is idempotent, the powers `t ^ k` with `k ≥ p` depend only on `k` modulo `p`
-(`TauCeti.pow_eq_pow_of_modEq_of_pow_add_eq`, in `TauCeti.Algebra.Group.Pow`); and every value of
-a word is the value of a word of length less than `|N|`. This is how they are used in
-recompression for equations in free groups and in free monoids with involution.
+$`t^p` is idempotent, the powers $`t^k` with $`k \ge p` depend only on $`k` modulo $`p`
+({name}`TauCeti.pow_eq_pow_of_modEq_of_pow_add_eq`, in {module}`TauCeti.Algebra.Group.Pow`); and
+every value of a word is the value of a word of length less than $`|N|`. This is how they are used
+in recompression for equations in free groups and in free monoids with involution.
 
-Since the exponent `p` is at most `|N|`, it divides `m !` for every `m ≥ |N|`. Hence the factorial
-powers `t ^ m !` are all equal from `m = |N|` on, and this common value is the idempotent power of
-`t`. The threshold `|N|` depends only on the monoid, not on `t`, which is what makes factorial
-powers converge in an inverse limit of finite monoids, as in Hida's ordinary projector.
+Since the exponent $`p` is at most $`|N|`, it divides $`m!` for every $`m \ge |N|`. Hence the
+factorial powers $`t^{m!}` are all equal from $`m = |N|` on, and this common value is the idempotent
+power of $`t`. The threshold $`|N|` depends only on the monoid, not on $`t`, which is what makes
+factorial powers converge in an inverse limit of finite monoids, as in Hida's ordinary projector.
 
 ## Main results
 
-* `TauCeti.exists_pow_two_mul_eq_pow`: every element `t` of a finite monoid `N` has a power
-  `t ^ p` with `0 < p ≤ |N|` and `t ^ (2 * p) = t ^ p`.
-* `List.exists_sublist_length_lt_card_prod_eq`: the product of a list of elements of a finite
-  monoid `N` is the product of a sublist of length less than `|N|`.
-* `TauCeti.pow_eq_pow_of_factorial_dvd`: `t ^ a = t ^ b` for all positive multiples `a` and `b`
-  of `m !` whenever `|N| ≤ m`.
-* `TauCeti.pow_factorial_eq_pow_factorial_of_card_le`: `t ^ n ! = t ^ m !` whenever
-  `|N| ≤ m ≤ n`.
-* `TauCeti.isIdempotentElem_pow_factorial_of_card_le`: `t ^ m !` is idempotent whenever
-  `|N| ≤ m`.
+* {forward}`TauCeti.exists_pow_two_mul_eq_pow`: every element $`t` of a finite monoid $`N` has a
+  power $`t^p` with $`0 < p \le |N|` and $`t^{2 \cdot p} = t^p`.
+* {forward}`List.exists_sublist_length_lt_card_prod_eq`: the product of a list of elements of a
+  finite monoid $`N` is the product of a sublist of length less than $`|N|`.
+* {forward}`TauCeti.pow_eq_pow_of_factorial_dvd`: $`t^a = t^b` for all positive multiples $`a` and
+  $`b` of $`m!` whenever $`|N| \le m`.
+* {forward}`TauCeti.pow_factorial_eq_pow_factorial_of_card_le`: $`t^{n!} = t^{m!}` whenever
+  $`|N| \le m \le n`.
+* {forward}`TauCeti.isIdempotentElem_pow_factorial_of_card_le`: $`t^{m!}` is idempotent whenever
+  $`|N| \le m`.
 
 ## References
 
 * V. Diekert, A. Jez, W. Plandowski, *Finding all solutions of equations in free groups and
   monoids with involution*, arXiv:1405.5133, §3.2 (idempotent power) and the proof of Lemma 11.
-* C. B. Khare, J. A. Thorne, *Potential automorphy and the Leopoldt conjecture*, Amer. J. Math.
+* C. B. Khare, J. A. Thorne, _Potential automorphy and the Leopoldt conjecture_, Amer. J. Math.
   139 (2017), §2.4, Lemma 2.10 and its proof (factorial powers in a finite set).
 -/
 
@@ -85,8 +88,9 @@ end List
 
 namespace TauCeti
 
-/-- In a finite monoid every element `t` has an idempotent power `t ^ p`, that is
-`t ^ (2 * p) = t ^ p`, whose exponent `p` is positive and at most the cardinality of the monoid. -/
+/-- In a finite monoid every element {lean}`t` has an idempotent power $`t^p`, that is
+$`t^{2 \cdot p} = t^p`, whose exponent $`p` is positive and at most the cardinality of the monoid.
+-/
 theorem exists_pow_two_mul_eq_pow [Finite N] (t : N) :
     ∃ p, 0 < p ∧ p ≤ Nat.card N ∧ t ^ (2 * p) = t ^ p := by
   -- The product `t ^ |N|` of `|N|` copies of `t` is the product `t ^ x` of a sublist, `x < |N|`.
@@ -106,8 +110,8 @@ theorem exists_pow_two_mul_eq_pow [Finite N] (t : N) :
   simp [Nat.ModEq, mul_left_comm]
 
 open Nat in
-/-- In a finite monoid, `t ^ a = t ^ b` for all positive multiples `a` and `b` of `m !` as soon as
-`|N| ≤ m`. -/
+/-- In a finite monoid, $`t^a = t^b` for all positive multiples {lean}`a` and {lean}`b` of $`m!` as
+soon as $`|N| \le m`. -/
 theorem pow_eq_pow_of_factorial_dvd [Finite N] (t : N) {m a b : ℕ}
     (hm : Nat.card N ≤ m) (ha : m ! ∣ a) (hb : m ! ∣ b) (ha0 : 0 < a) (hb0 : 0 < b) :
     t ^ a = t ^ b := by
@@ -121,14 +125,14 @@ theorem pow_eq_pow_of_factorial_dvd [Finite N] (t : N) {m a b : ℕ}
 
 open Nat in
 /-- In a finite monoid the factorial powers of an element are constant from the cardinality of
-the monoid on: `t ^ n ! = t ^ m !` whenever `|N| ≤ m ≤ n`. -/
+the monoid on: $`t^{n!} = t^{m!}` whenever $`|N| \le m \le n`. -/
 theorem pow_factorial_eq_pow_factorial_of_card_le [Finite N] (t : N) {m n : ℕ}
     (hm : Nat.card N ≤ m) (hmn : m ≤ n) : t ^ n ! = t ^ m ! :=
   pow_eq_pow_of_factorial_dvd t hm (Nat.factorial_dvd_factorial hmn) dvd_rfl
     (Nat.factorial_pos n) (Nat.factorial_pos m)
 
 open Nat in
-/-- In a finite monoid the factorial power `t ^ m !` is idempotent as soon as `|N| ≤ m`. -/
+/-- In a finite monoid the factorial power $`t^{m!}` is idempotent as soon as $`|N| \le m`. -/
 theorem isIdempotentElem_pow_factorial_of_card_le [Finite N] (t : N) {m : ℕ}
     (hm : Nat.card N ≤ m) : IsIdempotentElem (t ^ m !) := by
   rw [isIdempotentElem_iff, ← pow_add]

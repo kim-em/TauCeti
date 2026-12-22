@@ -10,47 +10,54 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Unitary.Orthogonality
 public import TauCeti.Algebra.Coalgebra.Comodule.Unitary.UnitarizingMatrix
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Isotypic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit weighted Schur orthogonality for finite unitary comodules
 
-Let `A` be a star bialgebra or Hopf star algebra equipped with invariant integrals, and let `M` and
-`N` be right `A`-comodules with finite bases `b` and `c` and coefficient matrices `u` and `v`.
+Let $`A` be a star bialgebra or Hopf star algebra equipped with invariant integrals, and let $`M`
+and $`N` be right $`A`-comodules with finite bases $`b` and $`c` and coefficient matrices $`u` and
+$`v`.
 
-1. **Cross-orthogonality of inequivalent simple comodules.** Combining the Haar cross-orthogonality
-   of `TauCeti.Algebra.Coalgebra.Comodule.Unitary.Orthogonality` with the fact that simple
+1. *Cross-orthogonality of inequivalent simple comodules.* Combining the Haar cross-orthogonality of
+   {module}`TauCeti.Algebra.Coalgebra.Comodule.Unitary.Orthogonality` with the fact that simple
    comodules with distinct coefficient spaces admit no nonzero morphism, all cross-pairings
-   `h (star (u i j) * v k l)` (for right invariant `h` and `u * uᴴ = 1`) and
-   `h (u i j * star (v k l))` (for left invariant `h` and `vᴴ * v = 1`) vanish.
+   $`h(\operatorname{star}(u(i, j)) \cdot v(k, l))` (for right invariant $`h` and
+   $`u \cdot u^{\mathsf{H}} = 1`) and $`h(u(i, j) \cdot \operatorname{star}(v(k, l)))` (for left
+   invariant $`h` and $`v^{\mathsf{H}} \cdot v = 1`) vanish.
 
-2. **Explicit weighted Schur orthogonality on a simple comodule (Hopf star algebras over `ℂ`).**
-   When `M` is simple, `u` is unitary, and `h` is a positive one-sided invariant integral, the
-   normalized unitarizing matrix `Ft = unitarizingMatrix h b` governs each pairing of matrix
-   coefficients (including at `h = 0`, where both sides vanish):
-   * `h (star (u i j) * u k l) = δ_{jl} * h 1 * (Ft⁻¹ i k / Tr Ft⁻¹)` (requiring only right
-     invariance);
-   * `h (u i j * star (u k l)) = δ_{ik} * h 1 * (Ft j l / Tr Ft)` (requiring only left invariance).
+2. *Explicit weighted Schur orthogonality on a simple comodule (Hopf star algebras over
+   $`\mathbb{C}`).* When $`M` is simple, $`u` is unitary, and $`h` is a positive one-sided invariant
+   integral, the normalized unitarizing matrix $`Ft = \operatorname{unitarizingMatrix}(h, b)`
+   governs each pairing of matrix coefficients (including at $`h = 0`, where both sides vanish):
+   * $`h(\operatorname{star}(u(i, j)) \cdot u(k, l)) = \delta_{jl} \cdot h(1) \cdot (Ft^{-1}(i, k) / \operatorname{Tr}(Ft^{-1}))`
+     (requiring only right invariance);
+   * $`h(u(i, j) \cdot \operatorname{star}(u(k, l))) = \delta_{ik} \cdot h(1) \cdot (Ft(j, l) / \operatorname{Tr}(Ft))`
+     (requiring only left invariance).
 
-   Specializing to `h : AlgebraicHaar A` sets `h 1 = 1`, so `unitarizingMatrix h b` is an explicit
-   witness for the unique matrix of `TauCeti.AlgebraicHaar.schur_orthogonality`.
+   Specializing to $`h` of type {name}`TauCeti.AlgebraicHaar` $`A` sets $`h(1) = 1`, so
+   $`\operatorname{unitarizingMatrix}(h, b)` is an explicit witness for the unique matrix of
+   {name}`TauCeti.AlgebraicHaar.schur_orthogonality`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.apply_star_mul_coefficientMatrix_eq_zero_of_ne` and
-  `TauCeti.Comodule.apply_coefficientMatrix_mul_star_eq_zero_of_ne`: orthogonality of matrix
-  coefficients of inequivalent simple comodules.
-* `TauCeti.Comodule.apply_coefficientMatrix_mul_star` and
-  `TauCeti.Comodule.apply_star_mul_coefficientMatrix`: the two weighted Schur orthogonality
+* {forward}`TauCeti.Comodule.apply_star_mul_coefficientMatrix_eq_zero_of_ne` and
+  {forward}`TauCeti.Comodule.apply_coefficientMatrix_mul_star_eq_zero_of_ne`: orthogonality of
+  matrix coefficients of inequivalent simple comodules.
+* {forward}`TauCeti.Comodule.apply_coefficientMatrix_mul_star` and
+  {forward}`TauCeti.Comodule.apply_star_mul_coefficientMatrix`: the two weighted Schur orthogonality
   formulas for an unnormalized positive one-sided invariant integral.
-* `TauCeti.AlgebraicHaar.apply_star_mul_coefficientMatrix`,
-  `TauCeti.AlgebraicHaar.apply_coefficientMatrix_mul_star`, and their
-  `TauCeti.Comodule.IsUnitary` versions: the normalized formulas.
+* {forward}`TauCeti.AlgebraicHaar.apply_star_mul_coefficientMatrix`,
+  {forward}`TauCeti.AlgebraicHaar.apply_coefficientMatrix_mul_star`, and their
+  {name}`TauCeti.Comodule.IsUnitary` versions: the normalized formulas.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Propositions 3.2.9 and
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Propositions 3.2.9 and
   3.2.17, Theorem 5.4.1.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Theorem 1.4.2, p. 9, and Theorem 1.6.6, Step 1, p. 18.
 -/
 
@@ -68,9 +75,9 @@ variable {R A M N ι κ : Type*} [CommRing R] [StarRing R] [Ring A] [StarRing A]
   [AddCommGroup M] [Module R M] [Comodule R A M] [IsSimpleOrder (Subcomodule R A M)]
   [AddCommGroup N] [Module R N] [Comodule R A N] [IsSimpleOrder (Subcomodule R A N)]
 
-/-- **Cross-orthogonality (first form).** Matrix coefficients of simple comodules with distinct
-coefficient spaces are orthogonal with respect to any right invariant integral `h`:
-`h (star (u i j) * v k l) = 0` when `u * uᴴ = 1`. -/
+/-- *Cross-orthogonality (first form).* Matrix coefficients of simple comodules with distinct
+coefficient spaces are orthogonal with respect to any right invariant integral {lean}`h`:
+$`h(\operatorname{star}(u(i, j)) \cdot v(k, l)) = 0` when $`u \cdot u^{\mathsf{H}} = 1`. -/
 theorem apply_star_mul_coefficientMatrix_eq_zero_of_ne [Fintype ι] [DecidableEq ι] [Finite κ]
     {h : A →ₗ[R] R} (hh : h.IsRightInvariantIntegral)
     (hne : matrixCoefficientSubmodule (R := R) (C := A) (M := M) ≠
@@ -81,9 +88,9 @@ theorem apply_star_mul_coefficientMatrix_eq_zero_of_ne [Fintype ι] [DecidableEq
   hh.map_star_coefficientMatrix_mul_eq_zero b c hu
     (hom_eq_zero_of_matrixCoefficientSubmodule_ne hne.symm) i j k l
 
-/-- **Cross-orthogonality (second form).** Matrix coefficients of simple comodules with distinct
-coefficient spaces satisfy `h (u i j * star (v k l)) = 0` for any left invariant integral `h` when
-`vᴴ * v = 1`. -/
+/-- *Cross-orthogonality (second form).* Matrix coefficients of simple comodules with distinct
+coefficient spaces satisfy $`h(u(i, j) \cdot \operatorname{star}(v(k, l))) = 0` for any left
+invariant integral {lean}`h` when $`v^{\mathsf{H}} \cdot v = 1`. -/
 theorem apply_coefficientMatrix_mul_star_eq_zero_of_ne [Finite ι] [Fintype κ] [DecidableEq κ]
     {h : A →ₗ[R] R} (hh : h.IsLeftInvariantIntegral)
     (hne : matrixCoefficientSubmodule (R := R) (C := A) (M := M) ≠
@@ -104,7 +111,8 @@ variable {A M ι : Type*} [Ring A] [StarRing A] [HopfAlgebra ℂ A]
   [AddCommGroup M] [Module ℂ M] [Comodule ℂ A M] [IsSimpleOrder (Subcomodule ℂ A M)]
   [Fintype ι] [DecidableEq ι]
 
-/-- Left invariance collapses `h (u i j * star (u k l))` to `δ_{ik} C j l` on a simple comodule. -/
+/-- Left invariance collapses $`h(u(i, j) \cdot \operatorname{star}(u(k, l)))` to
+$`\delta_{ik} C j l` on a simple comodule. -/
 private theorem exists_apply_coefficientMatrix_mul_star_eq_ite {h : A →ₗ[ℂ] ℂ}
     (hh : h.IsLeftInvariantIntegral) (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
@@ -122,9 +130,10 @@ private theorem exists_apply_coefficientMatrix_mul_star_eq_ite {h : A →ₗ[ℂ
   refine ⟨Matrix.of fun j l ↦ (hex j l).choose, fun i j k l ↦ ?_⟩
   exact (hex j l).choose_spec i k
 
-/-- **Weighted Schur orthogonality (second form).** For a positive left invariant integral `h` and
-a simple comodule `M` with unitary basis `b`,
-`h (u i j * star (u k l)) = δ_{ik} * h 1 * (Ft j l / Tr Ft)` where `Ft = unitarizingMatrix h b`. -/
+/-- *Weighted Schur orthogonality (second form).* For a positive left invariant integral {lean}`h`
+and a simple comodule {lean}`M` with unitary basis {lean}`b`,
+$`h(u(i, j) \cdot \operatorname{star}(u(k, l))) = \delta_{ik} \cdot h(1) \cdot (Ft(j, l) / \operatorname{Tr}(Ft))`
+where $`Ft = \operatorname{unitarizingMatrix}(h, b)`. -/
 theorem apply_coefficientMatrix_mul_star {h : A →ₗ[ℂ] ℂ}
     (hh : h.IsLeftInvariantIntegral) (hpos : ∀ a, 0 ≤ h (star a * a))
     (b : Basis ι ℂ M) (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A))
@@ -170,10 +179,11 @@ theorem apply_coefficientMatrix_mul_star {h : A →ₗ[ℂ] ℂ}
   · field_simp [hα, hh1]
   · rfl
 
-/-- **Weighted Schur orthogonality (first form).** For a positive right invariant integral `h` and
-a simple comodule `M` with unitary basis `b`,
-`h (star (u i j) * u k l) = δ_{jl} * h 1 * (Ft⁻¹ i k / Tr Ft⁻¹)` where
-`Ft = unitarizingMatrix h b`. -/
+/-- *Weighted Schur orthogonality (first form).* For a positive right invariant integral {lean}`h`
+and a simple comodule {lean}`M` with unitary basis {lean}`b`,
+$`h(\operatorname{star}(u(i, j)) \cdot u(k, l)) = \delta_{jl} \cdot h(1) \cdot (Ft^{-1}(i, k) / \operatorname{Tr}(Ft^{-1}))`
+where $`Ft = \operatorname{unitarizingMatrix}(h, b)`.
+-/
 theorem apply_star_mul_coefficientMatrix {h : A →ₗ[ℂ] ℂ}
     (hh : h.IsRightInvariantIntegral) (hpos : ∀ a, 0 ≤ h (star a * a))
     (b : Basis ι ℂ M) (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A))
@@ -238,8 +248,8 @@ variable {A M N ι κ : Type*} [Ring A] [StarRing A] [Bialgebra ℂ A]
   [AddCommGroup M] [Module ℂ M] [Comodule ℂ A M] [IsSimpleOrder (Subcomodule ℂ A M)]
   [AddCommGroup N] [Module ℂ N] [Comodule ℂ A N] [IsSimpleOrder (Subcomodule ℂ A N)]
 
-/-- Cross-orthogonality `h (star (u i j) * v k l) = 0` for `h : AlgebraicHaar A` on inequivalent
-simple comodules when `u * uᴴ = 1`. -/
+/-- Cross-orthogonality $`h(\operatorname{star}(u(i, j)) \cdot v(k, l)) = 0` for
+{lean}`h : AlgebraicHaar A` on inequivalent simple comodules when $`u \cdot u^{\mathsf{H}} = 1`. -/
 theorem apply_star_mul_coefficientMatrix_eq_zero_of_ne [Fintype ι] [DecidableEq ι] [Finite κ]
     (h : AlgebraicHaar A)
     (hne : matrixCoefficientSubmodule (R := ℂ) (C := A) (M := M) ≠
@@ -250,8 +260,8 @@ theorem apply_star_mul_coefficientMatrix_eq_zero_of_ne [Fintype ι] [DecidableEq
   Comodule.apply_star_mul_coefficientMatrix_eq_zero_of_ne
     h.isRightInvariantIntegral hne hu c i j k l
 
-/-- Cross-orthogonality `h (u i j * star (v k l)) = 0` for `h : AlgebraicHaar A` on inequivalent
-simple comodules when `vᴴ * v = 1`. -/
+/-- Cross-orthogonality $`h(u(i, j) \cdot \operatorname{star}(v(k, l))) = 0` for
+{lean}`h : AlgebraicHaar A` on inequivalent simple comodules when $`v^{\mathsf{H}} \cdot v = 1`. -/
 theorem apply_coefficientMatrix_mul_star_eq_zero_of_ne [Finite ι] [Fintype κ] [DecidableEq κ]
     (h : AlgebraicHaar A)
     (hne : matrixCoefficientSubmodule (R := ℂ) (C := A) (M := M) ≠
@@ -273,7 +283,8 @@ variable {A M ι : Type*} [Ring A] [StarRing A] [HopfAlgebra ℂ A]
   [Fintype ι] [DecidableEq ι]
 
 /-- Normalized first Schur orthogonality formula:
-`h (star (u i j) * u k l) = δ_{jl} * (Ft⁻¹ i k / Tr Ft⁻¹)`. -/
+$`h(\operatorname{star}(u(i, j)) \cdot u(k, l)) = \delta_{jl} \cdot (Ft^{-1}(i, k) / \operatorname{Tr}(Ft^{-1}))`.
+-/
 theorem apply_star_mul_coefficientMatrix (h : AlgebraicHaar A) (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) (i j k l : ι) :
     h (star (coefficientMatrix (C := A) b i j) * coefficientMatrix (C := A) b k l) =
@@ -284,7 +295,8 @@ theorem apply_star_mul_coefficientMatrix (h : AlgebraicHaar A) (b : Basis ι ℂ
     h.isRightInvariantIntegral h.map_star_mul_self_nonneg b hu i j k l
 
 /-- Normalized second Schur orthogonality formula:
-`h (u i j * star (u k l)) = δ_{ik} * (Ft j l / Tr Ft)`. -/
+$`h(u(i, j) \cdot \operatorname{star}(u(k, l))) = \delta_{ik} \cdot (Ft(j, l) / \operatorname{Tr}(Ft))`.
+-/
 theorem apply_coefficientMatrix_mul_star (h : AlgebraicHaar A) (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) (i j k l : ι) :
     h (coefficientMatrix (C := A) b i j * star (coefficientMatrix (C := A) b k l)) =

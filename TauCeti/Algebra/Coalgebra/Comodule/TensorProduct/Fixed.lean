@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.ContravariantDual
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant tensors and morphisms out of a dual comodule
 
-Let `H` be a commutative Hopf algebra over `R`, let `M` be a finite projective `H`-comodule and
-`N` an arbitrary one. A tensor `w = ∑ mᵢ ⊗ nᵢ` in `M ⊗ N` contracts functionals on `M` to vectors
-of `N`, by `φ ↦ ∑ φ(mᵢ) nᵢ`. If `w` is invariant under the diagonal coaction, this contraction is
-a morphism of comodules from the dual `Mᵛ` to `N`. For a representation of an affine group this is
-the familiar statement that an invariant vector of `M ⊗ N` is an equivariant map `Mᵛ → N`.
+Let $`H` be a commutative Hopf algebra over $`R`, let $`M` be a finite projective $`H`-comodule and
+$`N` an arbitrary one. A tensor $`w = \sum_i m_i \otimes n_i` in $`M \otimes N` contracts
+functionals on $`M` to vectors of $`N`, by $`\varphi \mapsto \sum_i \varphi(m_i) n_i`. If $`w` is
+invariant under the diagonal coaction, this contraction is a morphism of comodules from the dual
+$`M^v` to $`N`. For a representation of an affine group this is the familiar statement that an
+invariant vector of $`M \otimes N` is an equivariant map $`M^v \to N`.
 
-The construction composes three known facts: evaluation `M → Mᵛᵛ` is a morphism of comodules,
+The construction composes three known facts: evaluation $`M \to M^{vv}` is a morphism of comodules,
 because the antipode of a commutative Hopf algebra is an involution
-(`TauCeti.Comodule.dualEval`); the comodule of linear maps `Mᵛ → N` is the tensor
-product `Mᵛᵛ ⊗ N` (`TauCeti.Comodule.linearHom`); and its fixed vectors are the morphisms of
-comodules (`TauCeti.Comodule.mem_fixedSubcomodule_linearHom_iff`).
+({name}`TauCeti.Comodule.dualEval`); the comodule of linear maps $`M^v \to N` is the tensor product
+$`M^{vv} \otimes N` ({name}`TauCeti.Comodule.linearHom`); and its fixed vectors are the morphisms of
+comodules ({name}`TauCeti.Comodule.mem_fixedSubcomodule_linearHom_iff`).
 
 ## Main declarations
 
-* `TauCeti.Comodule.Hom.ofFixedTensor`: the morphism `Mᵛ → N` contracting against an invariant
-  tensor of `M ⊗ N`.
-* `TauCeti.Comodule.Hom.ofFixedTensor_apply`: it sends `φ` to the contraction of `φ` with the
-  first factor of the tensor.
+* {forward}`TauCeti.Comodule.Hom.ofFixedTensor`: the morphism $`M^v \to N` contracting against an
+  invariant tensor of $`M \otimes N`.
+* {forward}`TauCeti.Comodule.Hom.ofFixedTensor_apply`: it sends $`\varphi` to the contraction of
+  $`\varphi` with the first factor of the tensor.
 -/
 
 public section
@@ -47,10 +51,11 @@ variable [AddCommMonoid N] [Module R N] [Comodule R H N]
 
 attribute [local instance] dual tensor linearHom
 
-/-- **An invariant tensor of `M ⊗ N` is a morphism from the dual of `M` to `N`.** For a finite
-projective comodule `M` over a commutative Hopf algebra and a tensor `w = ∑ mᵢ ⊗ nᵢ` fixed by the
-diagonal coaction on `M ⊗ N`, the contraction `φ ↦ ∑ φ(mᵢ) nᵢ` is a morphism of comodules from
-the dual comodule of `M` to `N`. -/
+/-- *An invariant tensor of $`M \otimes N` is a morphism from the dual of {lean}`M` to {lean}`N`.*
+For a finite projective comodule {lean}`M` over a commutative Hopf algebra and a tensor
+$`w = \sum_i m_i \otimes n_i` fixed by the diagonal coaction on $`M \otimes N`, the contraction
+$`\varphi \mapsto \sum_i \varphi(m_i) n_i` is a morphism of comodules from the dual comodule of
+{lean}`M` to {lean}`N`. -/
 noncomputable def ofFixedTensor (w : M ⊗[R] N) (hw : w ∈ fixedSubcomodule R H (M ⊗[R] N)) :
     Hom R H (Module.Dual R M) N where
   toLinearMap := dualTensorHom R (Module.Dual R M) N
@@ -71,8 +76,9 @@ noncomputable def ofFixedTensor (w : M ⊗[R] N) (hw : w ∈ fixedSubcomodule R 
     exact (congrArg (TensorProduct.map (dualTensorHom R (Module.Dual R M) N) LinearMap.id) h).trans
       (TensorProduct.map_tmul _ _ _ _)
 
-/-- The morphism attached to an invariant tensor contracts a functional with the first factor of
-the tensor: it sends `φ` to `∑ φ(mᵢ) nᵢ` for the tensor `∑ mᵢ ⊗ nᵢ`. -/
+/-- The morphism attached to an invariant tensor contracts a functional with the first factor of the
+tensor: it sends {lean}`φ` to $`\sum_i \varphi(m_i) n_i` for the tensor $`\sum_i m_i \otimes n_i`.
+-/
 @[simp]
 theorem ofFixedTensor_apply (w : M ⊗[R] N) (hw : w ∈ fixedSubcomodule R H (M ⊗[R] N))
     (φ : Module.Dual R M) :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of group-like elements along coalgebra morphisms
@@ -17,10 +20,11 @@ reflects them, because its tensor square is injective.
 
 ## Main declarations
 
-* `CoalgEquiv.mapGroupLike`: the equivalence of group-like elements induced by a coalgebra
-  equivalence, compatible with `CoalgEquiv.refl`, `CoalgEquiv.trans` and `CoalgEquiv.symm`.
-* `TauCeti.isGroupLikeElem_map_iff_of_injective`: an injective morphism of flat coalgebras reflects
-  group-like elements.
+* {forward}`CoalgEquiv.mapGroupLike`: the equivalence of group-like elements induced by a coalgebra
+  equivalence, compatible with {name}`CoalgEquiv.refl`, {name}`CoalgEquiv.trans` and
+  {name}`CoalgEquiv.symm`.
+* {forward}`TauCeti.isGroupLikeElem_map_iff_of_injective`: an injective morphism of flat coalgebras
+  reflects group-like elements.
 -/
 
 public section

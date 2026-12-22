@@ -13,38 +13,42 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.Group.Units.PowEq
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.PowMonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The number of solutions of `y ^ d = a` in a finite group with zero
+# The number of solutions of $`y^d = a` in a finite group with zero
 
-Let `F` be a finite group with zero whose units form a cyclic group, for instance a finite field.
-Let `F` have `q` elements, let `d ≠ 0`, and write `d' = gcd(q - 1, d)`. A nonzero `a ∈ F` has
-`d'` roots of `y ^ d = a` if `a ^ ((q - 1) / d') = 1`, and none otherwise; the equation
-`y ^ d = 0` has the single root `0`. Summed over `x`, this counts the points of `y ^ d = g(x)`
-for every function `g` from a finite type to `F`:
-`#{(x, y) : y ^ d = g(x)} = #{x : g(x) = 0} + d' · #{x : g(x) ^ ((q - 1) / d') = 1}`.
+Let $`F` be a finite group with zero whose units form a cyclic group, for instance a finite field.
+Let $`F` have $`q` elements, let $`d \ne 0`, and write $`d' = \gcd(q - 1, d)`. A nonzero $`a \in F`
+has $`d'` roots of $`y^d = a` if $`a^{(q - 1) / d'} = 1`, and none otherwise; the equation
+$`y^d = 0` has the single root $`0`. Summed over $`x`, this counts the points of $`y^d = g(x)` for
+every function $`g` from a finite type to $`F`:
+$`\#\{(x, y) : y^d = g(x)\} = \#\{x : g(x) = 0\} + d' \cdot \#\{x : g(x)^{(q - 1) / d'} = 1\}`.
 
-For a finite field `F` and `g = f` a polynomial, this reduces Stepanov's count of the points of
-`y ^ d = f(x)` to the size of `{x : f(x) ^ ((q - 1) / d') = 1}`, which the auxiliary polynomial
+For a finite field $`F` and $`g = f` a polynomial, this reduces Stepanov's count of the points of
+$`y^d = f(x)` to the size of $`\{x : f(x)^{(q - 1) / d'} = 1\}`, which the auxiliary polynomial
 bounds.
 
 ## Main results
 
-* `TauCeti.natCard_pow_eq_of_ne_zero`: the number of roots of `y ^ d = a` for `a ≠ 0`.
-* `TauCeti.card_filter_pow_eq_eq_card_filter_zero_add_mul`: the number of points of
-  `y ^ d = g(x)`.
-* `TauCeti.card_filter_units_pow_eq_one`: exactly `gcd(q - 1, c)` units satisfy `a ^ c = 1`.
-* `TauCeti.sum_card_filter_mul_pow_eq_one`: summed over the units `a`, the sizes of the sets
-  `{x : (a * g(x)) ^ c = 1}` add up to `gcd(q - 1, c) · #{x : g(x) ≠ 0}`.
+* {forward}`TauCeti.natCard_pow_eq_of_ne_zero`: the number of roots of $`y^d = a` for $`a \ne 0`.
+* {forward}`TauCeti.card_filter_pow_eq_eq_card_filter_zero_add_mul`: the number of points of
+  $`y^d = g(x)`.
+* {forward}`TauCeti.card_filter_units_pow_eq_one`: exactly $`\gcd(q - 1, c)` units satisfy
+  $`a^c = 1`.
+* {forward}`TauCeti.sum_card_filter_mul_pow_eq_one`: summed over the units $`a`, the sizes of the
+  sets $`\{x : (a \cdot g(x))^c = 1\}` add up to $`\gcd(q - 1, c) \cdot \#\{x : g(x) \ne 0\}`.
 
 ## Implementation notes
 
-The roots of `y ^ d = a` with `a ≠ 0` are units (`Units.natCard_pow_eq_val`), and the unit group
-`Fˣ` is cyclic of order `q - 1`, so `IsCyclic.natCard_pow_eq` counts them.
+The roots of $`y^d = a` with $`a \ne 0` are units ({name}`Units.natCard_pow_eq_val`), and the unit
+group $`F^x` is cyclic of order $`q - 1`, so {name}`IsCyclic.natCard_pow_eq` counts them.
 
 ## References
 
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I.
 -/
 
@@ -56,10 +60,10 @@ namespace TauCeti
 
 variable {F : Type*} [GroupWithZero F] [IsCyclic Fˣ]
 
-/-- **The number of `d`-th roots of a nonzero element.** Let `F` be a finite group with zero whose
-units form a cyclic group, for instance a finite field. Let `F` have `q` elements, and let
-`d ≠ 0`. A nonzero `a` has `gcd(q - 1, d)` roots of `y ^ d = a` if
-`a ^ ((q - 1) / gcd(q - 1, d)) = 1`, and no root otherwise. -/
+/-- *The number of {lean}`d`-th roots of a nonzero element.* Let {lean}`F` be a finite group with
+zero whose units form a cyclic group, for instance a finite field. Let {lean}`F` have $`q` elements,
+and let $`d \ne 0`. A nonzero {lean}`a` has $`\gcd(q - 1, d)` roots of $`y^d = a` if
+$`a^{(q - 1) / \gcd(q - 1, d)} = 1`, and no root otherwise. -/
 theorem natCard_pow_eq_of_ne_zero [Finite F] [DecidableEq F] {d : ℕ} (hd : d ≠ 0) {a : F}
     (ha : a ≠ 0) :
     Nat.card {y : F // y ^ d = a} =
@@ -69,10 +73,11 @@ theorem natCard_pow_eq_of_ne_zero [Finite F] [DecidableEq F] {d : ℕ} (hd : d �
   rw [Units.natCard_pow_eq_val hd, IsCyclic.natCard_pow_eq, Nat.card_units]
   exact if_congr (by rw [← Units.val_pow_eq_pow_val, Units.val_eq_one]) rfl rfl
 
-/-- **The number of points of `y ^ d = g(x)`.** Let `F` be a finite group with zero whose units
-form a cyclic group, for instance a finite field. Let `F` have `q` elements, let `d ≠ 0`, and
-write `d' = gcd(q - 1, d)`. For every function `g : α → F` on a finite type `α`, the number of
-pairs `(x, y)` with `y ^ d = g(x)` is `#{x : g(x) = 0} + d' · #{x : g(x) ^ ((q - 1) / d') = 1}`.
+/-- *The number of points of $`y^d = g(x)`.* Let {lean}`F` be a finite group with zero whose units
+form a cyclic group, for instance a finite field. Let {lean}`F` have $`q` elements, let $`d \ne 0`,
+and write $`d' = \gcd(q - 1, d)`. For every function $`g : \alpha \to F` on a finite type {lean}`α`,
+the number of pairs $`(x, y)` with $`y^d = g(x)` is
+$`\#\{x : g(x) = 0\} + d' \cdot \#\{x : g(x)^{(q - 1) / d'} = 1\}`.
 -/
 theorem card_filter_pow_eq_eq_card_filter_zero_add_mul {α : Type*} [Fintype α] [Fintype F]
     [DecidableEq F] {d : ℕ} (hd : d ≠ 0) (g : α → F) :
@@ -91,20 +96,21 @@ theorem card_filter_pow_eq_eq_card_filter_zero_add_mul {α : Type*} [Fintype α]
   rw [card_filter, Fintype.sum_prod_type]
   simp_rw [← card_filter, hfiber, sum_add_distrib, ← mul_sum, sum_boole, Nat.cast_id]
 
-/-- **The number of `c`-th roots of unity.** Let `F` be a finite group with zero whose units form
-a cyclic group, for instance a finite field, and let `F` have `q` elements. Then exactly
-`gcd(q - 1, c)` units `a` satisfy `a ^ c = 1`. -/
+/-- *The number of {lean}`c`-th roots of unity.* Let {lean}`F` be a finite group with zero whose
+units form a cyclic group, for instance a finite field, and let {lean}`F` have $`q` elements. Then
+exactly $`\gcd(q - 1, c)` units $`a` satisfy $`a^c = 1`. -/
 theorem card_filter_units_pow_eq_one [Fintype F] [DecidableEq F] (c : ℕ) :
     #{a : Fˣ | a ^ c = 1} = (Nat.card F - 1).gcd c := by
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card, IsCyclic.natCard_pow_eq,
     Nat.card_units]
   simp
 
-/-- **Rescaling the values of a function by the units.** Let `F` be a finite group with zero whose
-units form a cyclic group, for instance a finite field. Let `F` have `q` elements, and let `c ≠ 0`.
-For every function `g : α → F` on a finite type `α`,
-`∑_{a ∈ Fˣ} #{x : (a * g(x)) ^ c = 1} = gcd(q - 1, c) · #{x : g(x) ≠ 0}`: each `x` with
-`g(x) ≠ 0` is counted by `gcd(q - 1, c)` units `a`, and each `x` with `g(x) = 0` by none. -/
+/-- *Rescaling the values of a function by the units.* Let {lean}`F` be a finite group with zero
+whose units form a cyclic group, for instance a finite field. Let {lean}`F` have $`q` elements, and
+let $`c \ne 0`. For every function $`g : \alpha \to F` on a finite type {lean}`α`,
+$`\sum_{a \in F^\times} \#\{x : (a \cdot g(x))^c = 1\} = \gcd(q - 1, c) \cdot \#\{x : g(x) \ne 0\}`:
+each $`x` with $`g(x) \ne 0` is counted by $`\gcd(q - 1, c)` units $`a`, and each $`x` with
+$`g(x) = 0` by none. -/
 theorem sum_card_filter_mul_pow_eq_one {α : Type*} [Fintype α] [Fintype F] [DecidableEq F]
     {c : ℕ} (hc : c ≠ 0) (g : α → F) :
     ∑ a : Fˣ, #{x | ((a : F) * g x) ^ c = 1} = (Nat.card F - 1).gcd c * #{x | g x ≠ 0} := by

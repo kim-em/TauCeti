@@ -18,42 +18,48 @@ import Mathlib.Algebra.Group.Action.Pointwise.Set.Finite
 import Mathlib.Logic.Equiv.Fin.Basic
 -- Non-public: `Finset.countable`, the index of the covering used for countability of `finitary`.
 import Mathlib.Logic.Equiv.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely supported permutations
 
 This file records small bridges for Mathlib's finite-support predicate for permutations,
-`(MulAction.fixedBy ι π)ᶜ.Finite`, and packages the permutations satisfying it as the **finitary
-symmetric group** `Equiv.Perm.finitary ι`, a subgroup of `Equiv.Perm ι`.
+{forward_lean}`(MulAction.fixedBy ι (π : Equiv.Perm ι))ᶜ.Finite`, and packages the permutations
+satisfying it as the *finitary symmetric group* {forward_lean}`Equiv.Perm.finitary ι`, a subgroup of
+{forward_lean}`Equiv.Perm ι`.
 
 The finitary symmetric group on a countable index type is itself countable; countability is what
 lets an action of it be handled one group element at a time under a filter closed under countable
-intersections (Mathlib's `CountableInterFilter`), such as the a.e. filter of a measure.
+intersections (a countable-intersection filter in Mathlib's sense), such as the a.e.
+filter of a measure.
 
-The file also supplies `Equiv.Perm.exists_prodCongrRight_mem_finitary_apply_eq_on_finset`:
-finitely many values of an arbitrary family of permutations can be matched by a family whose
-induced permutation of the product moves only finitely many indexed points altogether; the
-type synonym `FinitaryPerm` of the finitary symmetric group of `ℕ`, carrying the domain actions on
-path and array spaces that are installed beside those spaces; and the
-**block swap** `Nat.blockSwap N`, the finitely supported permutation of `ℕ` exchanging `[0, N)` with
-`[N, 2N)`, which carries any finite index set inside `[0, N)` onto a disjoint copy.
+The file also supplies {forward}`Equiv.Perm.exists_prodCongrRight_mem_finitary_apply_eq_on_finset`:
+finitely many values of an arbitrary family of permutations can be matched by a family whose induced
+permutation of the product moves only finitely many indexed points altogether; the type synonym
+{forward (full := TauCeti.FinitaryPerm)}`FinitaryPerm` of the finitary symmetric group of
+$`\mathbb{N}`, carrying the domain actions on path and array spaces that are installed beside those
+spaces; and the *block swap* {forward_lean}`Nat.blockSwap N`, the finitely supported permutation of
+$`\mathbb{N}` exchanging $`[0, N)` with $`[N, 2N)`, which carries any finite index set inside
+$`[0, N)` onto a disjoint copy.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Constructor for Mathlib's finite-support predicate from an eventual fixedness bound: in a
-linear order whose initial segments are finite, such as `ℕ`, a permutation fixing every point from
-some `N` on moves only finitely many points. -/
+/-- Constructor for Mathlib's finite-support predicate from an eventual fixedness bound: in a linear
+order whose initial segments are finite, such as $`\mathbb{N}`, a permutation fixing every point
+from some $`N` on moves only finitely many points. -/
 theorem finite_compl_fixedBy_of_eventually_eq_self {α : Type*} [LinearOrder α]
     [LocallyFiniteOrderBot α] {π : Equiv.Perm α} (hπ : ∃ N, ∀ n, N ≤ n → π n = n) :
     (MulAction.fixedBy α π)ᶜ.Finite := by
   obtain ⟨N, hN⟩ := hπ
   exact (Set.finite_Iio N).subset fun n hn => not_le.mp fun hNn => hn (by simpa using hN n hNn)
 
-/-- A finitely supported permutation of a nonempty preorder without maximal elements, such as `ℕ`
-or `ℤ`, fixes every point from some `N` on. -/
+/-- A finitely supported permutation of a nonempty preorder without maximal elements, such as
+$`\mathbb{N}` or $`\mathbb{Z}`, fixes every point from some $`N` on. -/
 theorem eventually_eq_self_of_finite_compl_fixedBy {α : Type*} [Preorder α]
     [Nonempty α] [NoMaxOrder α] {π : Equiv.Perm α}
     (hπ : (MulAction.fixedBy α π)ᶜ.Finite) : ∃ N, ∀ n, N ≤ n → π n = n := by
@@ -67,15 +73,15 @@ theorem eventually_eq_self_of_finite_compl_fixedBy {α : Type*} [Preorder α]
     exact (hmax hn' (hMN.le.trans hNn)).not_gt (hMN.trans_le hNn)
 
 /-- A permutation of a nonempty linear order without maximal elements whose initial segments are
-finite (that is, of order type `ω`, such as `ℕ`) is finitely supported iff it fixes every point
-from some `N` on. -/
+finite (that is, of order type $`\omega`, such as $`\mathbb{N}`) is finitely supported iff it fixes
+every point from some $`N` on. -/
 theorem finite_compl_fixedBy_iff_eventually_eq_self {α : Type*} [LinearOrder α]
     [LocallyFiniteOrderBot α] [Nonempty α] [NoMaxOrder α] {π : Equiv.Perm α} :
     (MulAction.fixedBy α π)ᶜ.Finite ↔ ∃ N, ∀ n, N ≤ n → π n = n :=
   ⟨eventually_eq_self_of_finite_compl_fixedBy, finite_compl_fixedBy_of_eventually_eq_self⟩
 
-/-- Mathlib's finite-support predicate `(MulAction.fixedBy α ·)ᶜ.Finite` is invariant under
-conjugation; in particular this applies to conjugation of permutations. -/
+/-- Mathlib's finite-support predicate {lean}`fun h : G => (MulAction.fixedBy α h)ᶜ.Finite` is
+invariant under conjugation; in particular this applies to conjugation of permutations. -/
 @[simp]
 theorem finite_compl_fixedBy_conj {G α : Type*} [Group G] [MulAction G α] {g h : G} :
     (MulAction.fixedBy α (g⁻¹ * h * g))ᶜ.Finite ↔ (MulAction.fixedBy α h)ᶜ.Finite := by
@@ -84,35 +90,36 @@ theorem finite_compl_fixedBy_conj {G α : Type*} [Group G] [MulAction G α] {g h
 
 /-! ## The block swap -/
 
-/-- The finitely supported permutation of `ℕ` that swaps the block `[0, N)` with `[N, 2N)`
-pointwise and fixes everything from `2 * N` on: Mathlib's half-swap `finAddFlip` on `Fin (N + N)`,
-transported to `ℕ` along the value embedding. -/
+/-- The finitely supported permutation of $`\mathbb{N}` that swaps the block $`[0, N)` with
+$`[N, 2N)` pointwise and fixes everything from $`2 \cdot N` on: Mathlib's half-swap
+{name}`finAddFlip` on {lean}`Fin (N + N)`, transported to $`\mathbb{N}` along the value embedding.
+-/
 def _root_.Nat.blockSwap (N : ℕ) : Equiv.Perm ℕ :=
   Equiv.Perm.viaFintypeEmbedding (finAddFlip (m := N) (n := N)) Fin.valEmbedding
 
-/-- On `[0, N)`, `N.blockSwap` shifts by `N`. -/
+/-- On $`[0, N)`, {lean}`N.blockSwap` shifts by {lean}`N`. -/
 @[simp]
 theorem _root_.Nat.blockSwap_apply_of_lt {N i : ℕ} (hi : i < N) : N.blockSwap i = N + i := by
   simpa only [Nat.blockSwap, finAddFlip_apply_castAdd, Fin.valEmbedding_apply, Fin.val_castAdd,
     Fin.val_natAdd] using
     Equiv.Perm.viaFintypeEmbedding_apply_image finAddFlip Fin.valEmbedding (Fin.castAdd N ⟨i, hi⟩)
 
-/-- On `[N, 2N)`, `N.blockSwap` shifts back by `N`. -/
+/-- On $`[N, 2N)`, {lean}`N.blockSwap` shifts back by {lean}`N`. -/
 @[simp]
 theorem _root_.Nat.blockSwap_apply_add_of_lt {N i : ℕ} (hi : i < N) : N.blockSwap (N + i) = i := by
   simpa only [Nat.blockSwap, finAddFlip_apply_natAdd, Fin.valEmbedding_apply, Fin.val_castAdd,
     Fin.val_natAdd] using
     Equiv.Perm.viaFintypeEmbedding_apply_image finAddFlip Fin.valEmbedding (Fin.natAdd N ⟨i, hi⟩)
 
-/-- From `2 * N` on, `N.blockSwap` is the identity. -/
+/-- From $`2 \cdot N` on, {lean}`N.blockSwap` is the identity. -/
 @[simp]
 theorem _root_.Nat.blockSwap_apply_of_le {N n : ℕ} (hn : N + N ≤ n) : N.blockSwap n = n := by
   refine Equiv.Perm.viaFintypeEmbedding_apply_notMem_range _ _ ?_
   rintro ⟨j, rfl⟩
   exact j.isLt.not_ge hn
 
-/-- `N.blockSwap` carries any index set inside `[0, N)` off itself: the moved copy lands in
-`[N, 2N)`. -/
+/-- {lean}`N.blockSwap` carries any index set inside $`[0, N)` off itself: the moved copy lands in
+$`[N, 2N)`. -/
 theorem _root_.Nat.disjoint_map_blockSwap {N : ℕ} {F : Finset ℕ} (hF : F ⊆ Finset.range N) :
     Disjoint F (F.map (Equiv.toEmbedding (N.blockSwap))) := by
   rw [Finset.disjoint_left]
@@ -123,12 +130,12 @@ theorem _root_.Nat.disjoint_map_blockSwap {N : ℕ} {F : Finset ℕ} (hF : F ⊆
   rw [Equiv.coe_toEmbedding, Nat.blockSwap_apply_of_lt hbN] at hb
   omega
 
-/-- `N.blockSwap` is finitely supported. -/
+/-- {lean}`N.blockSwap` is finitely supported. -/
 theorem _root_.Nat.finite_compl_fixedBy_blockSwap (N : ℕ) :
     (MulAction.fixedBy ℕ (N.blockSwap))ᶜ.Finite :=
   finite_compl_fixedBy_of_eventually_eq_self ⟨N + N, fun _ hn => Nat.blockSwap_apply_of_le hn⟩
 
-/-- `blockSwap N` is an involution: two swaps restore every index. -/
+/-- {forward_lean (ns := Nat)}`blockSwap N` is an involution: two swaps restore every index. -/
 @[simp]
 theorem _root_.Nat.blockSwap_blockSwap (N i : ℕ) : N.blockSwap (N.blockSwap i) = i := by
   rcases lt_or_ge i N with hi | hi
@@ -138,7 +145,7 @@ theorem _root_.Nat.blockSwap_blockSwap (N i : ℕ) : N.blockSwap (N.blockSwap i)
     rw [Nat.blockSwap_apply_add_of_lt hj, Nat.blockSwap_apply_of_lt hj]
   · rw [Nat.blockSwap_apply_of_le hi2, Nat.blockSwap_apply_of_le hi2]
 
-/-- `blockSwap N` is its own inverse. -/
+/-- {forward_lean (ns := Nat)}`blockSwap N` is its own inverse. -/
 @[simp]
 theorem _root_.Nat.blockSwap_symm (N : ℕ) : N.blockSwap.symm = N.blockSwap :=
   Equiv.ext fun i => by
@@ -165,14 +172,15 @@ end TauCeti
 
 namespace Equiv.Perm
 
-/-- The **finitary symmetric group** on `ι`: the subgroup of `Equiv.Perm ι` consisting of the
-permutations that move only finitely many points, i.e. those satisfying Mathlib's finite-support
-predicate `(MulAction.fixedBy ι π)ᶜ.Finite`.
+/-- The *finitary symmetric group* on {lean}`ι`: the subgroup of {lean}`Equiv.Perm ι` consisting of
+the permutations that move only finitely many points, i.e. those satisfying Mathlib's finite-support
+predicate {forward_lean}`(MulAction.fixedBy ι (π : Equiv.Perm ι))ᶜ.Finite`.
 
-For finite `ι` this is all of `Equiv.Perm ι`; the definition is interesting for infinite index
-types, where it is the group generated by the transpositions.
+For finite {lean}`ι` this is all of {lean}`Equiv.Perm ι`; the definition is interesting for infinite
+index types, where it is the group generated by the transpositions.
 
-Membership is `mem_finitary`; the structure body is not exposed, so that is the only interface. -/
+Membership is {forward}`mem_finitary`; the structure body is not exposed, so that is the only
+interface. -/
 def finitary (ι : Type*) : Subgroup (Equiv.Perm ι) where
   carrier := {π | (MulAction.fixedBy ι π)ᶜ.Finite}
   one_mem' := by simp
@@ -201,12 +209,13 @@ instance {ι : Type*} [Countable ι] : Countable (finitary ι) := by
     exact Subtype.ext (Equiv.coe_fn_injective (congrArg Subtype.val hπσ))
   exact hinj.countable
 
-/-- **A pair of embeddings from a finite type is realised by a permutation supported on their
-ranges.** For `f g : ι ↪ β` with `ι` finite there is a permutation of `β` carrying each `f i` to
-`g i` and fixing every point outside `Set.range f ∪ Set.range g`.
+/-- *A pair of embeddings from a finite type is realised by a permutation supported on their
+ranges.* For $`f g : \iota \hookrightarrow \beta` with {lean}`ι` finite there is a permutation of
+{lean}`β` carrying each $`f(i)` to $`g(i)` and fixing every point outside
+{lean}`Set.range f ∪ Set.range g`.
 
-That union is finite, so `Set.Finite.subset` turns the containment into finite support in the sense
-of `(MulAction.fixedBy β σ)ᶜ.Finite`. -/
+That union is finite, so {name}`Set.Finite.subset` turns the containment into finite support in the
+sense of {lean}`fun σ : Equiv.Perm β => (MulAction.fixedBy β σ)ᶜ.Finite`. -/
 theorem exists_compl_fixedBy_subset_apply_eq {ι β : Type*} [Finite ι] (f g : ι ↪ β) :
     ∃ σ : Equiv.Perm β,
       (MulAction.fixedBy β σ)ᶜ ⊆ Set.range f ∪ Set.range g ∧ ∀ i, σ (f i) = g i := by
@@ -230,11 +239,13 @@ theorem exists_compl_fixedBy_subset_apply_eq {ι β : Type*} [Finite ι] (f g : 
           Equiv.Perm.viaFintypeEmbedding_apply_image σ _ (f.codRestrict T hfT i)
       _ = g i := congrArg Subtype.val (hσ i)
 
-/-- Finite-support form of `Equiv.Perm.exists_compl_fixedBy_subset_apply_eq`: for `f g : ι ↪ β`
-with `ι` finite there is a permutation of `β` carrying each `f i` to `g i` whose support is finite.
+/-- Finite-support form of {name}`Equiv.Perm.exists_compl_fixedBy_subset_apply_eq`: for
+$`f g : \iota \hookrightarrow \beta` with {lean}`ι` finite there is a permutation of {lean}`β`
+carrying each $`f(i)` to $`g(i)` whose support is finite.
 
-This is the shape consumers of finitely supported reindexing want, `(MulAction.fixedBy β σ)ᶜ.Finite`
-being Mathlib's finite-support predicate. -/
+This is the shape consumers of finitely supported reindexing want,
+{lean}`fun σ : Equiv.Perm β => (MulAction.fixedBy β σ)ᶜ.Finite` being Mathlib's finite-support
+predicate. -/
 theorem exists_finite_compl_fixedBy_apply_eq {ι β : Type*} [Finite ι] (f g : ι ↪ β) :
     ∃ σ : Equiv.Perm β, (MulAction.fixedBy β σ)ᶜ.Finite ∧ ∀ i, σ (f i) = g i := by
   obtain ⟨σ, hsub, hval⟩ := exists_compl_fixedBy_subset_apply_eq f g
@@ -257,10 +268,10 @@ theorem compl_fixedBy_prodCongrRight {ι β : Type*} {τ : ι → Equiv.Perm β}
   ext ⟨a, b⟩
   simp [MulAction.mem_fixedBy, Equiv.Perm.smul_def]
 
-/-- **A row-wise family is finitely supported on the product exactly when it is finitely supported
-row by row.** The permutation of `ι × β` induced by `τ : ι → Equiv.Perm β` moves only finitely many
-cells iff only finitely many rows of `τ` are nontrivial and every row moves only finitely many
-points. -/
+/-- *A row-wise family is finitely supported on the product exactly when it is finitely supported
+row by row.* The permutation of $`\iota \times \beta` induced by {lean}`τ : ι → Equiv.Perm β` moves
+only finitely many cells iff only finitely many rows of {lean}`τ` are nontrivial and every row moves
+only finitely many points. -/
 @[grind =]
 theorem mem_finitary_prodCongrRight_iff {ι β : Type*} {τ : ι → Equiv.Perm β} :
     Equiv.prodCongrRight τ ∈ finitary (ι × β) ↔
@@ -289,9 +300,10 @@ theorem mem_finitary_prodCongrRight_iff {ι β : Type*} {τ : ι → Equiv.Perm 
     refine Set.mem_iUnion.2 ⟨p.1, Set.mem_iUnion.2 ⟨hrow, p.2, ?_, rfl⟩⟩
     simpa [MulAction.mem_fixedBy, Equiv.Perm.smul_def] using hp
 
-/-- **A family of permutations can be matched on finitely many indexed points by a family with
-finite total support.** Given `π : ι → Equiv.Perm β` and finitely many pairs `(i, b)`, there is a
-family `τ` agreeing with `π` at every listed pair and moving only finitely many pairs altogether. -/
+/-- *A family of permutations can be matched on finitely many indexed points by a family with finite
+total support.* Given {lean}`π : ι → Equiv.Perm β` and finitely many pairs $`(i, b)`, there is a
+family $`\tau` agreeing with {lean}`π` at every listed pair and moving only finitely many pairs
+altogether. -/
 theorem exists_prodCongrRight_mem_finitary_apply_eq_on_finset {ι β : Type*}
     (π : ι → Equiv.Perm β) (F : Finset (ι × β)) :
     ∃ τ : ι → Equiv.Perm β,
@@ -310,8 +322,8 @@ theorem exists_prodCongrRight_mem_finitary_apply_eq_on_finset {ι β : Type*}
   · simpa [rows, Finset.mem_image_of_mem _ hp] using
       hσ p.1 p.2 (Finset.mem_image.2 ⟨p, Finset.mem_filter.2 ⟨hp, rfl⟩, rfl⟩)
 
-/-- Two disjoint finite sets of cardinalities `k` and `l` are the images of the two windows of
-`Fin (k + l)` under a finitely supported permutation of `ℕ`. -/
+/-- Two disjoint finite sets of cardinalities {lean}`k` and {lean}`l` are the images of the two
+windows of {lean}`Fin (k + l)` under a finitely supported permutation of $`\mathbb{N}`. -/
 theorem exists_finite_compl_fixedBy_castAdd_natAdd (I J : Finset ℕ) (hIJ : Disjoint I J)
     {k l : ℕ} (hI : I.card = k) (hJ : J.card = l) :
     ∃ σ : Equiv.Perm ℕ, (MulAction.fixedBy ℕ σ)ᶜ.Finite ∧
@@ -328,8 +340,8 @@ theorem exists_finite_compl_fixedBy_castAdd_natAdd (I J : Finset ℕ) (hIJ : Dis
   · simpa [f, Fin.append_left] using hσ (Fin.castAdd l i)
   · simpa [f, Fin.append_right] using hσ (Fin.natAdd k j)
 
-/-- A permutation agreeing on the window `[k, k + l)` with the enumeration of `J` maps the window
-onto `J`. -/
+/-- A permutation agreeing on the window $`[k, k + l)` with the enumeration of {lean}`J` maps the
+window onto {lean}`J`. -/
 theorem map_Ico_eq_of_forall_apply_eq_orderEmbOfFin {σ : Equiv.Perm ℕ} {J : Finset ℕ} {k l : ℕ}
     (hJ : J.card = l) (h : ∀ j : Fin l, σ (k + j) = J.orderEmbOfFin hJ j) :
     (Finset.Ico k (k + l)).map σ.toEmbedding = J := by
@@ -349,17 +361,20 @@ namespace TauCeti
 
 /-! ## The finitary symmetric group as a type synonym -/
 
-/-- The **finitary symmetric group of `ℕ`**, the group of finitely supported permutations of `ℕ`,
-as a type synonym for `↥(Equiv.Perm.finitary ℕ)` carrying the domain actions on path and array
-spaces: finitary reindexing of the time index of a path `x : ℕ → α`, and diagonal relabelling of
-both coordinates of an array `x : ℕ × ℕ → α`. Each action is installed beside the space it acts
-on. The synonym is deliberate: these are actions on the *domain* of a function, whereas
-`Pi.instSMul` would make a subgroup of `Equiv.Perm ℕ` act on the *values* whenever the state space
-`α` carries an action of it — which it does for `α = ℕ`. Wrapping the group keeps the domain
-actions from competing with that one.
+/-- The *finitary symmetric group of $`\mathbb{N}`*, the group of finitely supported permutations of
+$`\mathbb{N}`, as a type synonym for {lean}`↥(Equiv.Perm.finitary ℕ)` carrying the domain actions on
+path and array spaces: finitary reindexing of the time index of a path $`x : \mathbb{N} \to \alpha`,
+and diagonal relabelling of both coordinates of an array
+$`x : \mathbb{N} \times \mathbb{N} \to \alpha`. Each action is installed beside the space it acts
+on. The synonym is deliberate: these are actions on the _domain_ of a function, whereas
+{name}`Pi.instSMul` would make a subgroup of {lean}`Equiv.Perm ℕ` act on the _values_ whenever the
+state space $`\alpha` carries an action of it — which it does for $`\alpha = \mathbb{N}`. Wrapping
+the group keeps the domain actions from competing with that one.
 
-The interface is `equivFinitary`, `toPerm`, `ofPerm` and `FinitaryPerm.ext`; no proof outside this
-section unfolds the synonym. -/
+The interface is {forward (full := TauCeti.FinitaryPerm.equivFinitary)}`equivFinitary`,
+{forward (full := TauCeti.FinitaryPerm.toPerm)}`toPerm`,
+{forward (full := TauCeti.FinitaryPerm.ofPerm)}`ofPerm` and {forward}`FinitaryPerm.ext`; no proof
+outside this section unfolds the synonym. -/
 -- The group structure, and with it `toPerm_one`, `toPerm_mul` and `toPerm_inv`, is transported
 -- along the synonym, so those lemmas hold definitionally and by nothing else; the module system
 -- therefore requires this definition and `equivFinitary`, `toPerm`, `ofPerm` below to be
@@ -374,28 +389,30 @@ instance instGroup : Group FinitaryPerm := inferInstanceAs (Group (Equiv.Perm.fi
 instance instCountable : Countable FinitaryPerm :=
   inferInstanceAs (Countable (Equiv.Perm.finitary ℕ))
 
-/-- The identification of `FinitaryPerm` with the finitary symmetric group `Equiv.Perm.finitary ℕ`
-that it abbreviates. -/
+/-- The identification of {name}`FinitaryPerm` with the finitary symmetric group
+{lean}`Equiv.Perm.finitary ℕ` that it abbreviates. -/
 @[expose]
 def equivFinitary : FinitaryPerm ≃ Equiv.Perm.finitary ℕ := Equiv.refl _
 
-/-- The finitely supported permutation of `ℕ` underlying an element of `FinitaryPerm`. -/
+/-- The finitely supported permutation of $`\mathbb{N}` underlying an element of
+{name}`FinitaryPerm`. -/
 @[expose]
 def toPerm (g : FinitaryPerm) : Equiv.Perm ℕ := (equivFinitary g).val
 
-/-- The permutation underlying an element of `FinitaryPerm` is finitely supported. -/
+/-- The permutation underlying an element of {name}`FinitaryPerm` is finitely supported. -/
 theorem finite_compl_fixedBy_toPerm (g : FinitaryPerm) :
     (MulAction.fixedBy ℕ (toPerm g))ᶜ.Finite :=
   Equiv.Perm.mem_finitary.mp (equivFinitary g).property
 
-/-- An element of `FinitaryPerm` is determined by the permutation underlying it. -/
+/-- An element of {name}`FinitaryPerm` is determined by the permutation underlying it. -/
 theorem toPerm_injective : Function.Injective toPerm := fun _ _ h =>
   equivFinitary.injective (Subtype.ext h)
 
 @[ext]
 theorem ext {g h : FinitaryPerm} (hgh : toPerm g = toPerm h) : g = h := toPerm_injective hgh
 
-/-- Package a finitely supported permutation of `ℕ` as an element of `FinitaryPerm`. -/
+/-- Package a finitely supported permutation of $`\mathbb{N}` as an element of {name}`FinitaryPerm`.
+-/
 @[expose]
 def ofPerm (π : Equiv.Perm ℕ) (hπ : (MulAction.fixedBy ℕ π)ᶜ.Finite) : FinitaryPerm :=
   equivFinitary.symm ⟨π, Equiv.Perm.mem_finitary.mpr hπ⟩

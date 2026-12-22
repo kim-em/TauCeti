@@ -12,40 +12,44 @@ public import TauCeti.Algebra.Group.Subgroup.Map
 import Mathlib.Order.Atoms
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate subgroups
 
-This file characterizes membership in the orbit of a subgroup under conjugation and transports
-that orbit across a group isomorphism. A conjugate of `H ≤ G` is the image of `H` under
-`MulAut.conj g` for some `g : G`. The number of conjugates is the normalizer index. Consequently,
-a conjugation-invariant sum over subgroups can be grouped by their conjugacy classes with
-that multiplicity.
+This file characterizes membership in the orbit of a subgroup under conjugation and transports that
+orbit across a group isomorphism. A conjugate of $`H \le G` is the image of $`H` under
+{name}`MulAut.conj` applied to $`g` for some $`g : G`. The number of conjugates is the normalizer
+index. Consequently, a conjugation-invariant sum over subgroups can be grouped by their conjugacy
+classes with that multiplicity.
 
 ## Main definitions
 
-* `MulEquiv.conjugateSubgroupsEquiv`: a group isomorphism identifies the conjugates of
+* {forward}`MulEquiv.conjugateSubgroupsEquiv`: a group isomorphism identifies the conjugates of
   corresponding subgroups.
-* `MulEquiv.orbitRelQuotientSubgroupEquiv`: a group isomorphism identifies the conjugacy classes of
-  subgroups.
+* {forward}`MulEquiv.orbitRelQuotientSubgroupEquiv`: a group isomorphism identifies the conjugacy
+  classes of subgroups.
 
 ## Main results
 
-* `TauCeti.mem_orbit_conjAct_iff`: orbit membership is subgroup conjugation.
-* `Subgroup.index_normalizer_eq_ncard_orbit`: the number of conjugates is the index of the
+* {forward}`TauCeti.mem_orbit_conjAct_iff`: orbit membership is subgroup conjugation.
+* {forward}`Subgroup.index_normalizer_eq_ncard_orbit`: the number of conjugates is the index of the
   normalizer.
-* `Subgroup.ncard_orbit_mul_relIndex_normalizer`: multiplying the number of conjugates by
-  `[N_G(H) : H]` gives `[G : H]`.
-* `TauCeti.sum_subgroups_eq_sum_conjugacy`: group a conjugation-invariant sum by subgroup
+* {forward}`Subgroup.ncard_orbit_mul_relIndex_normalizer`: multiplying the number of conjugates by
+  $`[N_G(H) : H]` gives $`[G : H]`.
+* {forward}`TauCeti.sum_subgroups_eq_sum_conjugacy`: group a conjugation-invariant sum by subgroup
   conjugacy classes.
-* `Subgroup.exists_map_conj_comap_eq_iff_of_surjective`, `Subgroup.exists_map_conj_comap_eq_iff`:
-  the preimages of two subgroups under a surjective group homomorphism, in particular under a
-  group isomorphism, are conjugate exactly when the subgroups are.
-* `Subgroup.exists_map_conj_mem_of_forall_covBy`: descent through maximal subgroups. In a finite
-  group, let `P` be a property of subgroups that is inherited by larger subgroups and by
-  conjugates. If a family of subgroups contains `⊤` and contains a conjugate of every maximal
-  subgroup with property `P` of each of its members, then it contains a conjugate of every
-  subgroup with property `P`.
+* {forward}`Subgroup.exists_map_conj_comap_eq_iff_of_surjective`,
+  {forward}`Subgroup.exists_map_conj_comap_eq_iff`: the preimages of two subgroups under a
+  surjective group homomorphism, in particular under a group isomorphism, are conjugate exactly when
+  the subgroups are.
+* {forward}`Subgroup.exists_map_conj_mem_of_forall_covBy`: descent through maximal subgroups. In a
+  finite group, let $`P` be a property of subgroups that is inherited by larger subgroups and by
+  conjugates. If a family of subgroups contains $`\top` and contains a conjugate of every maximal
+  subgroup with property $`P` of each of its members, then it contains a conjugate of every subgroup
+  with property $`P`.
 -/
 
 public section
@@ -54,7 +58,8 @@ namespace TauCeti
 
 open scoped Pointwise
 
-/-- Membership in the conjugacy orbit of `H` means being obtained from `H` by conjugation. -/
+/-- Membership in the conjugacy orbit of {lean}`H` means being obtained from {lean}`H` by
+conjugation. -/
 @[simp]
 theorem mem_orbit_conjAct_iff {G : Type*} [Group G] {H H' : Subgroup G} :
     H' ∈ MulAction.orbit (ConjAct G) H ↔ ∃ g : G, H.map (MulAut.conj g) = H' := by
@@ -84,7 +89,7 @@ theorem index_normalizer_eq_ncard_orbit {G : Type*} [Group G] (H : Subgroup G) :
           ConjAct.toConjAct.surjective)
     _ = _ := MulAction.index_stabilizer (ConjAct G) H
 
-/-- The number of conjugates of `H` times `[N_G(H) : H]` is `[G : H]`. -/
+/-- The number of conjugates of {lean}`H` times $`[N_G(H) : H]` is $`[G : H]`. -/
 theorem ncard_orbit_mul_relIndex_normalizer {G : Type*} [Group G] (H : Subgroup G) :
     (MulAction.orbit (ConjAct G) H).ncard * H.relIndex (normalizer (H : Set G)) = H.index := by
   rw [← H.index_normalizer_eq_ncard_orbit, mul_comm]
@@ -163,22 +168,24 @@ theorem conjugateSubgroupsEquiv_symm_apply {G G' : Type*} [Group G] [Group G']
   change e.mapSubgroup.symm J.val = J.val.map e.symm.toMonoidHom
   rfl
 
-/-- A group isomorphism identifies the conjugacy classes of subgroups of `G` and `G'`. -/
+/-- A group isomorphism identifies the conjugacy classes of subgroups of {lean}`G` and {lean}`G'`.
+-/
 def orbitRelQuotientSubgroupEquiv {G G' : Type*} [Group G] [Group G'] (e : G ≃* G') :
     MulAction.orbitRel.Quotient (ConjAct G) (Subgroup G) ≃
       MulAction.orbitRel.Quotient (ConjAct G') (Subgroup G') :=
   TauCeti.MulAction.orbitRelQuotientCongr (ConjAct.ofConjAct.trans (e.trans ConjAct.toConjAct))
     e.mapSubgroup.toEquiv fun g H ↦ Subgroup.map_map_conj H e.toMonoidHom (ConjAct.ofConjAct g)
 
-/-- `e.orbitRelQuotientSubgroupEquiv` maps the conjugacy class of `H` to that of its image. -/
+/-- {lean}`e.orbitRelQuotientSubgroupEquiv` maps the conjugacy class of {lean}`H` to that of its
+image. -/
 @[simp]
 theorem orbitRelQuotientSubgroupEquiv_mk {G G' : Type*} [Group G] [Group G'] (e : G ≃* G')
     (H : Subgroup G) :
     e.orbitRelQuotientSubgroupEquiv (Quotient.mk'' H) = Quotient.mk'' (H.map (e : G →* G')) :=
   (TauCeti.MulAction.orbitRelQuotientCongr_mk _ _ _ H).trans <| congrArg Quotient.mk'' <| by simp
 
-/-- `e.orbitRelQuotientSubgroupEquiv.symm` maps the conjugacy class of `H` to that of its image
-under `e.symm`. -/
+/-- {lean}`e.orbitRelQuotientSubgroupEquiv.symm` maps the conjugacy class of {lean}`H` to that of
+its image under {lean}`e.symm`. -/
 @[simp]
 theorem orbitRelQuotientSubgroupEquiv_symm_mk {G G' : Type*} [Group G] [Group G'] (e : G ≃* G')
     (H : Subgroup G') :
@@ -193,9 +200,9 @@ namespace Subgroup
 
 variable {G Γ : Type*} [Group G] [Group Γ]
 
-/-- **Conjugacy of subgroups is pulled back along surjective homomorphisms.** For a surjective
-homomorphism `f : G →* Γ`, the preimages of two subgroups of `Γ` are conjugate in `G` exactly when
-the subgroups themselves are conjugate in `Γ`. -/
+/-- *Conjugacy of subgroups is pulled back along surjective homomorphisms.* For a surjective
+homomorphism {lean}`f : G →* Γ`, the preimages of two subgroups of {lean}`Γ` are conjugate in
+{lean}`G` exactly when the subgroups themselves are conjugate in {lean}`Γ`. -/
 theorem exists_map_conj_comap_eq_iff_of_surjective {f : G →* Γ} (hf : Function.Surjective f)
     (H K : Subgroup Γ) :
     (∃ σ : G, (H.comap f).map (MulAut.conj σ : G →* G) = K.comap f) ↔
@@ -205,18 +212,19 @@ theorem exists_map_conj_comap_eq_iff_of_surjective {f : G →* Γ} (hf : Functio
   obtain ⟨σ, rfl⟩ := hf τ
   exact ⟨σ, (comap_map_conj H f σ).symm.trans (congrArg (comap f) hτ)⟩
 
-/-- **Conjugacy of subgroups is pulled back along group isomorphisms.** For an isomorphism
-`e : G ≃* Γ`, the preimages of two subgroups of `Γ` are conjugate in `G` exactly when the
-subgroups themselves are conjugate in `Γ`. -/
+/-- *Conjugacy of subgroups is pulled back along group isomorphisms.* For an isomorphism
+{lean}`e : G ≃* Γ`, the preimages of two subgroups of {lean}`Γ` are conjugate in {lean}`G` exactly
+when the subgroups themselves are conjugate in {lean}`Γ`. -/
 theorem exists_map_conj_comap_eq_iff (e : G ≃* Γ) (H K : Subgroup Γ) :
     (∃ σ : G, (H.comap (e : G →* Γ)).map (MulAut.conj σ : G →* G) = K.comap (e : G →* Γ)) ↔
       ∃ τ : Γ, H.map (MulAut.conj τ : Γ →* Γ) = K :=
   exists_map_conj_comap_eq_iff_of_surjective (f := (e : G →* Γ)) e.surjective H K
 
-/-- **Descent through maximal subgroups.** Let `P` be a property of subgroups of a finite group
-`G` that passes to larger subgroups and to conjugates, and let `𝓡` be a family of subgroups
-containing `⊤` such that every maximal subgroup `M` of a member of `𝓡` with `P M` is conjugate to a
-member of `𝓡`. Then every subgroup with property `P` is conjugate to a member of `𝓡`.
+/-- *Descent through maximal subgroups.* Let {lean}`P` be a property of subgroups of a finite group
+{lean}`G` that passes to larger subgroups and to conjugates, and let {lean}`𝓡` be a family of
+subgroups containing $`\top` such that every maximal subgroup $`M` of a member of {lean}`𝓡` with
+$`P(M)` is conjugate to a member of {lean}`𝓡`. Then every subgroup with property {lean}`P` is
+conjugate to a member of {lean}`𝓡`.
 
 Applied to the transitive subgroups of a finite symmetric group, this reduces the completeness of
 a list of representatives of transitive groups up to conjugacy to a check on the transitive maximal

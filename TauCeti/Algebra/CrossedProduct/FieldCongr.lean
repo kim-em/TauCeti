@@ -8,22 +8,24 @@ module
 public import TauCeti.Algebra.CrossedProduct.Inflation
 public import TauCeti.FieldTheory.GaloisCohomology.Congr
 
+set_option doc.verso true
+
 /-!
 # Finite cocycle inflation and field isomorphisms
 
-Finite cocycles on normal subextensions of the chosen separable closures can be transported
-along compatible coefficient and automorphism maps. Inflation commutes with a field
-isomorphism when those coefficient maps agree with its chosen separable-closure identification.
-The cocycle over the target field is constructed with `TwoCocycle.comap`; no compatibility
-of its inflated class is assumed.
+Finite cocycles on normal subextensions of the chosen separable closures can be transported along
+compatible coefficient and automorphism maps. Inflation commutes with a field isomorphism when those
+coefficient maps agree with its chosen separable-closure identification. The cocycle over the target
+field is constructed with {name (full := TauCeti.TwoCocycle.comap)}`TwoCocycle.comap`; no
+compatibility of its inflated class is assumed.
 
 The resulting cocycle and cohomology identities give the finite-generator equations for
 comparing Brauer/cohomology identifications across isomorphic presentations of a field.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public noncomputable section

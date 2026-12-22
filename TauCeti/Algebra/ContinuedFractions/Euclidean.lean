@@ -8,40 +8,49 @@ module
 public import Mathlib.Algebra.ContinuedFractions.Computation.Translations
 public import Mathlib.Algebra.ContinuedFractions.Translations
 public import Mathlib.Data.Rat.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean regular continued fraction of a rational quotient
 
-This file relates the Euclidean algorithm partial quotient list `TauCeti.euclidQuotients n r` of
-`(n : ℚ) / r` to Mathlib's `GenContFract.of ((n : ℚ) / r)`.
+This file relates the Euclidean algorithm partial quotient list
+{forward_lean}`TauCeti.euclidQuotients n r` of $`(n : \mathbb{Q}) / r` to Mathlib's
+{forward_lean}`GenContFract.of ((n : ℚ) / r)`.
 
 ## Main definitions
 
-* `TauCeti.euclidQuotients`: the finite list of regular continued fraction partial quotients
-  `[a₀, a₁, …, aₖ]` of `n / r`, computed by the Euclidean algorithm.
+* {forward}`TauCeti.euclidQuotients`: the finite list of regular continued fraction partial
+  quotients $`[a_0, a_1, \ldots, a_k]` of $`n / r`, computed by the Euclidean algorithm.
 
 ## Main statements
 
-* `TauCeti.euclidQuotients_tail_eq_nil_of_eq_zero_or_mod_eq_zero`: when `r = 0` or `n % r = 0`,
-  `(euclidQuotients n r).tail = []`.
-* `GenContFract.of_h_eq_headD_euclidQuotients`: the head term of `GenContFract.of ((n : ℚ) / r)`
-  equals `(TauCeti.euclidQuotients n r).headD 0`.
-* `GenContFract.of_partDens_get?_zero`: for `Int.fract v ≠ 0`, the partial denominator `0` of
-  `GenContFract.of v` is `⌊(Int.fract v)⁻¹⌋`.
-* `GenContFract.of_partDens_get?_succ`: shifting the index of `(of v).partDens.get?` by one
-  corresponds to replacing `v` with `(Int.fract v)⁻¹`.
-* `GenContFract.of_partDens_get?_eq_none_of_eq_zero_or_mod_eq_zero`: when `r = 0` or `n % r = 0`,
-  all partial denominators of `GenContFract.of ((n : ℚ) / r)` are `none`.
-* `GenContFract.of_partDens_get?_eq_tail_euclidQuotients`: the partial denominators of
-  `GenContFract.of ((n : ℚ) / r)` agree with `(TauCeti.euclidQuotients n r).tail`.
+* {forward}`TauCeti.euclidQuotients_tail_eq_nil_of_eq_zero_or_mod_eq_zero`: when $`r = 0` or
+  {forward_lean}`n % r = 0`, {forward_lean (ns := TauCeti)}`(euclidQuotients n r).tail = []`.
+* {forward}`GenContFract.of_h_eq_headD_euclidQuotients`: the head term of
+  {forward_lean}`GenContFract.of ((n : ℚ) / r)` equals
+  {forward_lean}`(TauCeti.euclidQuotients n r).headD 0`.
+* {forward}`GenContFract.of_partDens_get?_zero`: for $`\operatorname{fract}(v) \ne 0`, the partial
+  denominator $`0` of {name}`GenContFract.of` applied to $`v` is
+  $`\lfloor \operatorname{fract}(v)^{-1} \rfloor`.
+* {forward}`GenContFract.of_partDens_get?_succ`: shifting the index of the partial denominators of
+  {name}`GenContFract.of` applied to $`v` by one corresponds to replacing $`v` with
+  $`\operatorname{fract}(v)^{-1}`.
+* {forward}`GenContFract.of_partDens_get?_eq_none_of_eq_zero_or_mod_eq_zero`: when $`r = 0` or
+  {forward_lean}`n % r = 0`, all partial denominators of
+  {forward_lean}`GenContFract.of ((n : ℚ) / r)` are {name}`none`.
+* {forward}`GenContFract.of_partDens_get?_eq_tail_euclidQuotients`: the partial denominators of
+  {forward_lean}`GenContFract.of ((n : ℚ) / r)` agree with
+  {forward_lean}`(TauCeti.euclidQuotients n r).tail`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The finite list of regular continued fraction partial quotients `[a₀, a₁, …, aₖ]` of
-`n / r`, computed by the Euclidean algorithm. -/
+/-- The finite list of regular continued fraction partial quotients $`[a_0, a_1, \ldots, a_k]` of
+$`n / r`, computed by the Euclidean algorithm. -/
 def euclidQuotients (n : ℕ) : ℕ → List ℕ
   | 0 => []
   | r + 1 => (n / (r + 1)) :: euclidQuotients (r + 1) (n % (r + 1))
@@ -49,19 +58,19 @@ termination_by r => r
 decreasing_by
   exact Nat.mod_lt n (Nat.succ_pos r)
 
-/-- At `r = 0`, `euclidQuotients n 0` is empty. -/
+/-- At $`r = 0`, {lean}`euclidQuotients n 0` is empty. -/
 @[simp]
 theorem euclidQuotients_zero (n : ℕ) : euclidQuotients n 0 = [] := by
   rw [euclidQuotients]
 
-/-- Recursive step of `euclidQuotients` for positive `r`. -/
+/-- Recursive step of {name}`euclidQuotients` for positive {lean}`r`. -/
 theorem euclidQuotients_of_pos {n r : ℕ} (hr : 0 < r) :
     euclidQuotients n r = (n / r) :: euclidQuotients r (n % r) := by
   rcases r with _ | r
   · exact (Nat.not_lt_zero 0 hr).elim
   · rw [euclidQuotients]
 
-/-- When `r = 0` or `n % r = 0`, `(euclidQuotients n r).tail = []`. -/
+/-- When $`r = 0` or {lean}`n % r = 0`, {lean}`(euclidQuotients n r).tail = []`. -/
 theorem euclidQuotients_tail_eq_nil_of_eq_zero_or_mod_eq_zero {n r : ℕ}
     (h : r = 0 ∨ n % r = 0) :
     (euclidQuotients n r).tail = [] := by
@@ -76,29 +85,31 @@ open GenContFract (of)
 
 namespace GenContFract
 
-/-- The head term of Mathlib's `GenContFract.of ((n : ℚ) / r)` agrees with
-`(TauCeti.euclidQuotients n r).headD 0`. -/
+/-- The head term of Mathlib's {lean}`GenContFract.of ((n : ℚ) / r)` agrees with
+{lean}`(TauCeti.euclidQuotients n r).headD 0`. -/
 theorem of_h_eq_headD_euclidQuotients (n r : ℕ) :
     (of ((n : ℚ) / r)).h = ((TauCeti.euclidQuotients n r).headD 0 : ℤ) := by
   rcases Nat.eq_zero_or_pos r with rfl | hr
   · simp
   · simp [Rat.floor_natCast_div_natCast, TauCeti.euclidQuotients_of_pos hr]
 
-/-- For `Int.fract v ≠ 0`, the partial denominator `0` of `GenContFract.of v` is
-`⌊(Int.fract v)⁻¹⌋`. -/
+/-- For {lean}`Int.fract v ≠ 0`, the partial denominator $`0` of {lean}`GenContFract.of v` is
+{lean}`⌊(Int.fract v)⁻¹⌋`. -/
 theorem of_partDens_get?_zero {K : Type*} [DivisionRing K] [LinearOrder K] [FloorRing K] {v : K}
     (h : Int.fract v ≠ 0) : (of v).partDens.get? 0 = some (⌊(Int.fract v)⁻¹⌋ : K) := by
   have hs := of_s_head h
   rw [Stream'.Seq.head] at hs
   exact partDen_eq_s_b hs
 
-/-- Shifting the index of `(of v).partDens.get?` by one replaces `v` with `(Int.fract v)⁻¹`. -/
+/-- Shifting the index of {lean}`(of v).partDens.get?` by one replaces {lean}`v` with
+{lean}`(Int.fract v)⁻¹`. -/
 theorem of_partDens_get?_succ {K : Type*} [DivisionRing K] [LinearOrder K] [FloorRing K]
     (v : K) (k : ℕ) :
     (of v).partDens.get? (k + 1) = (of (Int.fract v)⁻¹).partDens.get? k := by
   simp [partDens, Stream'.Seq.map_get?, of_s_succ]
 
-/-- When `r = 0` or `n % r = 0`, `GenContFract.of ((n : ℚ) / r)` has no partial denominators. -/
+/-- When $`r = 0` or {lean}`n % r = 0`, {lean}`GenContFract.of ((n : ℚ) / r)` has no partial
+denominators. -/
 theorem of_partDens_get?_eq_none_of_eq_zero_or_mod_eq_zero {n r : ℕ}
     (h : r = 0 ∨ n % r = 0) (k : ℕ) :
     (of ((n : ℚ) / r)).partDens.get? k = none := by
@@ -117,8 +128,8 @@ theorem of_partDens_get?_eq_none_of_eq_zero_or_mod_eq_zero {n r : ℕ}
       exact of_s_of_int ℚ _
   exact partDen_none_iff_s_none.mpr (by simp [hs])
 
-/-- The partial denominators of Mathlib's `GenContFract.of ((n : ℚ) / r)` are the tail of
-`TauCeti.euclidQuotients n r`. -/
+/-- The partial denominators of Mathlib's {lean}`GenContFract.of ((n : ℚ) / r)` are the tail of
+{lean}`TauCeti.euclidQuotients n r`. -/
 theorem of_partDens_get?_eq_tail_euclidQuotients (n r k : ℕ) :
     (of ((n : ℚ) / r)).partDens.get? k =
       ((TauCeti.euclidQuotients n r).tail[k]?.map (Nat.cast : ℕ → ℚ)) := by

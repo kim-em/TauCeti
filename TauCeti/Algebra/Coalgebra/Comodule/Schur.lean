@@ -11,43 +11,48 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Intertwiner
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Convolution
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's lemma for comodules
 
-Let `C` be a coalgebra that is projective over a commutative ring `R`. Through the isomorphism
-between right `C`-subcomodules and `WithConv (C →ₗ[R] R)`-submodules, Schur's lemma for simple
-modules transfers to simple right comodules: every morphism out of a simple comodule is injective
-or zero, every morphism into a simple comodule is surjective or zero, and every nonzero morphism
-between simple comodules is bijective.
+Let $`C` be a coalgebra that is projective over a commutative ring $`R`. Through the isomorphism
+between right $`C`-subcomodules and submodules over the convolution algebra ({name}`WithConv`) of
+$`R`-linear maps $`C \to R`, Schur's lemma for simple modules transfers to simple right comodules:
+every morphism out of a simple comodule is injective or zero, every morphism into a simple comodule
+is surjective or zero, and every nonzero morphism between simple comodules is bijective.
 
 Over a flat coalgebra, a morphism out of a simple comodule is determined by its value at one
-nonzero vector (`TauCeti.Comodule.Hom.eq_of_apply_eq`).
+nonzero vector ({forward}`TauCeti.Comodule.Hom.eq_of_apply_eq`).
 
-Over an algebraically closed field `k`, every simple comodule is automatically finite dimensional
+Over an algebraically closed field $`k`, every simple comodule is automatically finite dimensional
 by the fundamental theorem of comodules, and every comodule endomorphism of a simple comodule is a
-scalar multiple of the identity (`TauCeti.Comodule.Hom.exists_eq_smul_id`). Consequently any matrix
-over `k` commuting with the coefficient matrix of a finite basis of a simple comodule is a scalar
-multiple of the identity matrix (`Module.Basis.exists_eq_smul_one_of_commute_coefficientMatrix`).
+scalar multiple of the identity ({forward}`TauCeti.Comodule.Hom.exists_eq_smul_id`). Consequently
+any matrix over $`k` commuting with the coefficient matrix of a finite basis of a simple comodule is
+a scalar multiple of the identity matrix
+({forward}`Module.Basis.exists_eq_smul_one_of_commute_coefficientMatrix`).
 
 ## Main declarations
 
-* `TauCeti.Comodule.Hom.eq_of_apply_eq`: a morphism out of a simple comodule is determined by its
-  value at a nonzero vector.
-* `TauCeti.Comodule.Hom.injective_or_eq_zero`, `TauCeti.Comodule.Hom.surjective_or_eq_zero`, and
-  `TauCeti.Comodule.Hom.bijective_of_ne_zero`: structural Schur's lemma for morphisms between
-  simple comodules.
-* `TauCeti.Comodule.Hom.exists_eq_smul_id`: over an algebraically closed field, every endomorphism
-  of a simple comodule is multiplication by a scalar.
-* `TauCeti.Comodule.Hom.exists_eq_smul_of_ne_zero`: over an algebraically closed field, the space of
-  comodule morphisms between two simple comodules is at most one-dimensional.
-* `Module.Basis.exists_eq_smul_one_of_commute_coefficientMatrix`: matrix form of Schur's lemma for
-  the coefficient matrix of a finite basis of a simple comodule.
+* {forward}`TauCeti.Comodule.Hom.eq_of_apply_eq`: a morphism out of a simple comodule is determined
+  by its value at a nonzero vector.
+* {forward}`TauCeti.Comodule.Hom.injective_or_eq_zero`,
+  {forward}`TauCeti.Comodule.Hom.surjective_or_eq_zero`, and
+  {forward}`TauCeti.Comodule.Hom.bijective_of_ne_zero`: structural Schur's lemma for morphisms
+  between simple comodules.
+* {forward}`TauCeti.Comodule.Hom.exists_eq_smul_id`: over an algebraically closed field, every
+  endomorphism of a simple comodule is multiplication by a scalar.
+* {forward}`TauCeti.Comodule.Hom.exists_eq_smul_of_ne_zero`: over an algebraically closed field, the
+  space of comodule morphisms between two simple comodules is at most one-dimensional.
+* {forward}`Module.Basis.exists_eq_smul_one_of_commute_coefficientMatrix`: matrix form of Schur's
+  lemma for the coefficient matrix of a finite basis of a simple comodule.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Chapter 2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Springer, 1979, Section 3.5.
+* M. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Chapter 2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Springer, 1979, Section 3.5.
 -/
 
 public section
@@ -121,8 +126,8 @@ section AlgClosed
 variable {k C M N : Type*} [Field k] [IsAlgClosed k] [AddCommGroup C] [Module k C] [Coalgebra k C]
   [AddCommGroup M] [Module k M] [Comodule k C M] [AddCommGroup N] [Module k N] [Comodule k C N]
 
-/-- **Schur's lemma for comodules.** Over an algebraically closed field, every endomorphism of a
-simple comodule is multiplication by a scalar. No finite-dimensionality hypothesis on `M` is
+/-- *Schur's lemma for comodules.* Over an algebraically closed field, every endomorphism of a
+simple comodule is multiplication by a scalar. No finite-dimensionality hypothesis on {lean}`M` is
 needed because every simple comodule over a field is finite dimensional. -/
 theorem exists_eq_smul_id [IsSimpleOrder (Subcomodule k C M)] (f : Hom k C M M) :
     ∃ c : k, f = c • Hom.id k C M := by
@@ -152,9 +157,9 @@ variable {k A M ι : Type*} [Field k] [IsAlgClosed k] [Ring A] [Algebra k A] [Co
   [AddCommGroup M] [Module k M] [Comodule k A M] [IsSimpleOrder (Subcomodule k A M)]
   [Fintype ι] [DecidableEq ι]
 
-/-- **Matrix form of Schur's lemma.** If a matrix `T` with entries in `k` (embedded via
-`algebraMap k A`) commutes with the coefficient matrix of a finite basis of a simple comodule over
-an algebraically closed field, then `T` is a scalar multiple of the identity matrix. -/
+/-- *Matrix form of Schur's lemma.* If a matrix {lean}`T` with entries in {lean}`k` (embedded via
+{lean}`algebraMap k A`) commutes with the coefficient matrix of a finite basis of a simple comodule
+over an algebraically closed field, then {lean}`T` is a scalar multiple of the identity matrix. -/
 theorem exists_eq_smul_one_of_commute_coefficientMatrix (b : Basis ι k M) (T : Matrix ι ι k)
     (hT : coefficientMatrix (C := A) b * T.map (algebraMap k A) =
       T.map (algebraMap k A) * coefficientMatrix (C := A) b) :

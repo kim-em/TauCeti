@@ -8,24 +8,29 @@ module
 public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.QuotSMulTop
 public import TauCeti.Algebra.Group.PowerClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power classes as reduction modulo `n`
+# Power classes as reduction modulo $`n`
 
-For a commutative group `G`, written additively, the integer multiples `n • G` are the additive
-form of the `n`th powers `Gⁿ`. Hence the reduction `QuotSMulTop n (Additive G)` of `G` modulo `n`
-is the group `G ⧸ Gⁿ` of `n`th power classes, written additively.
+For a commutative group $`G`, written additively, the integer multiples $`n \cdot G` are the
+additive form of the $`n`th powers $`G^n`. Hence the reduction
+$`\operatorname{QuotSMulTop}(n, \operatorname{Additive}(G))` of $`G` modulo $`n` is the group
+$`G / G^n` of $`n`th power classes, written additively.
 
 ## Main results
 
-* `TauCeti.zsmulTop_toAddSubgroup_eq_powerSubgroup`: `n • G` is the additive form of `Gⁿ`.
-* `TauCeti.quotSMulTop_mk_eq_zero_iff`: the class of `g` vanishes modulo `n` exactly when `g` is
-  an `n`th power.
-* `TauCeti.quotSMulTopPowerClassEquiv`: the additive equivalence between reduction modulo `n` and
-  the group of `n`th power classes. It is natural in `G`
-  (`TauCeti.quotSMulTopPowerClassEquiv_map`).
-* `TauCeti.quotIdealPowSMulTopPowerClassEquiv`: the linear equivalence from reduction
-  modulo `(n)^m` to the group of `n^m`th power classes.
+* {forward}`TauCeti.zsmulTop_toAddSubgroup_eq_powerSubgroup`: $`n \cdot G` is the additive form of
+  $`G^n`.
+* {forward}`TauCeti.quotSMulTop_mk_eq_zero_iff`: the class of $`g` vanishes modulo $`n` exactly when
+  $`g` is an $`n`th power.
+* {forward}`TauCeti.quotSMulTopPowerClassEquiv`: the additive equivalence between reduction modulo
+  $`n` and the group of $`n`th power classes. It is natural in $`G`
+  ({forward}`TauCeti.quotSMulTopPowerClassEquiv_map`).
+* {forward}`TauCeti.quotIdealPowSMulTopPowerClassEquiv`: the linear equivalence from reduction
+  modulo $`(n)^m` to the group of $`n^m`th power classes.
 -/
 
 public section
@@ -34,8 +39,8 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- In the additive group of a commutative group, the subgroup of integer multiples by `n` is the
-additive form of the subgroup of `n`th powers. -/
+/-- In the additive group of a commutative group, the subgroup of integer multiples by {lean}`n` is
+the additive form of the subgroup of {lean}`n`th powers. -/
 theorem zsmulTop_toAddSubgroup_eq_powerSubgroup {G : Type*} [CommGroup G] (n : ℕ) :
     ((n : ℤ) • (⊤ : Submodule ℤ (Additive G))).toAddSubgroup =
       (powerSubgroup G n).toAddSubgroup := by
@@ -48,8 +53,8 @@ theorem zsmulTop_toAddSubgroup_eq_powerSubgroup {G : Type*} [CommGroup G] (n : �
   · rintro ⟨y, hy⟩
     exact ⟨Additive.ofMul y, by simpa [natCast_zsmul] using congrArg Additive.ofMul hy⟩
 
-/-- The class of `g` in the reduction `QuotSMulTop n (Additive G)` modulo `n` vanishes exactly when
-`g` is an `n`th power in `G`. -/
+/-- The class of {lean}`g` in the reduction {name}`QuotSMulTop` of $`n` and {name}`Additive` $`G`
+modulo {lean}`n` vanishes exactly when {lean}`g` is an {lean}`n`th power in {lean}`G`. -/
 theorem quotSMulTop_mk_eq_zero_iff {G : Type*} [CommGroup G] (n : ℕ) (g : G) :
     (Submodule.Quotient.mk (Additive.ofMul g) : QuotSMulTop (n : ℤ) (Additive G)) = 0 ↔
       g ∈ (powMonoidHom n : G →* G).range := by
@@ -57,8 +62,8 @@ theorem quotSMulTop_mk_eq_zero_iff {G : Type*} [CommGroup G] (n : ℕ) (g : G) :
     zsmulTop_toAddSubgroup_eq_powerSubgroup, Additive.mem_toAddSubgroup, toMul_ofMul,
     powerSubgroup_eq_range_powMonoidHom]
 
-/-- Reduction modulo `n` of a commutative group, written additively, is its group of `n`th power
-classes. -/
+/-- Reduction modulo {lean}`n` of a commutative group, written additively, is its group of
+{lean}`n`th power classes. -/
 noncomputable def quotSMulTopPowerClassEquiv {G : Type*} [CommGroup G] (n : ℕ) :
     QuotSMulTop (n : ℤ) (Additive G) ≃+ Additive (powerClassQuotient G n) := by
   let f : Additive G →+ Additive (powerClassQuotient G n) :=
@@ -72,7 +77,7 @@ noncomputable def quotSMulTopPowerClassEquiv {G : Type*} [CommGroup G] (n : ℕ)
   exact (QuotientAddGroup.quotientAddEquivOfEq hker).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective f (powerClassHom_surjective G n))
 
-/-- The reduction/power-class equivalence sends the class of `x` to its power class. -/
+/-- The reduction/power-class equivalence sends the class of {lean}`x` to its power class. -/
 @[simp]
 theorem quotSMulTopPowerClassEquiv_mk {G : Type*} [CommGroup G] (n : ℕ) (x : Additive G) :
     quotSMulTopPowerClassEquiv n (Submodule.Quotient.mk x) =
@@ -80,8 +85,8 @@ theorem quotSMulTopPowerClassEquiv_mk {G : Type*} [CommGroup G] (n : ℕ) (x : A
   -- Both quotient equivalences are `lift`s, which compute on classes by definition.
   rfl
 
-/-- The reduction/power-class equivalence is natural: it intertwines the reduction modulo `n` of a
-homomorphism `f` with the map `powerClassMap n f` of power classes. -/
+/-- The reduction/power-class equivalence is natural: it intertwines the reduction modulo {lean}`n`
+of a homomorphism {lean}`f` with the map {lean}`powerClassMap n f` of power classes. -/
 theorem quotSMulTopPowerClassEquiv_map {G H : Type*} [CommGroup G] [CommGroup H] (n : ℕ)
     (f : G →* H) (x : QuotSMulTop (n : ℤ) (Additive G)) :
     quotSMulTopPowerClassEquiv n (QuotSMulTop.map (n : ℤ) f.toAdditive.toIntLinearMap x) =
@@ -90,7 +95,7 @@ theorem quotSMulTopPowerClassEquiv_map {G H : Type*} [CommGroup G] [CommGroup H]
   | H x => simp
 
 /-- The additive group of power classes is the quotient of a commutative group by the
-corresponding power of the ideal `(n)`. -/
+corresponding power of the ideal $`(n)`. -/
 noncomputable def quotIdealPowSMulTopPowerClassEquiv {G : Type*} [CommGroup G] (n m : ℕ) :
     (Additive G ⧸ (Ideal.span {(n : ℤ)}) ^ m • (⊤ : Submodule ℤ (Additive G))) ≃ₗ[ℤ]
       Additive (G ⧸ (powMonoidHom (n ^ m) : G →* G).range) := by

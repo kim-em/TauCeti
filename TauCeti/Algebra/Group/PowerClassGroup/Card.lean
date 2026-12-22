@@ -8,21 +8,25 @@ module
 public import Mathlib.Data.Nat.Factorization.Defs
 public import TauCeti.Algebra.Group.PowerClassGroup.Basic
 import Mathlib.GroupTheory.Sylow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinalities of power class groups
 
-Let `G` be a finite commutative group and `p` a prime. Once `p ^ m` contains the full power of `p`
-dividing `#G`, the `p ^ m`-th power map kills exactly the Sylow `p`-subgroup of `G`, so the power
-class group `G ⧸ G^(p^m)` has the order of that Sylow subgroup. It is the maximal `p`-quotient of
-`G`, and it no longer depends on `m`.
+Let $`G` be a finite commutative group and $`p` a prime. Once $`p^m` contains the full power of $`p`
+dividing $`\#G`, the $`p^m`-th power map kills exactly the Sylow $`p`-subgroup of $`G`, so the power
+class group $`G / G^{p^m}` has the order of that Sylow subgroup. It is the maximal $`p`-quotient of
+$`G`, and it no longer depends on $`m`.
 
 ## Main results
 
-* `TauCeti.natCard_powerClassQuotient_prime_pow`: `#(G ⧸ G^(p^m)) = p ^ v_p(#G)` whenever
-  `v_p(#G) ≤ m`.
-* `TauCeti.index_range_powMonoidHom_ordProj`: the maximal `p`-quotient `G ⧸ G^(ordProj[p] #G)` has
-  `ordProj[p] #G` elements, for every commutative group `G` and every natural number `p`.
+* {forward}`TauCeti.natCard_powerClassQuotient_prime_pow`: $`\#(G / G^{p^m}) = p^{v_p(\#G)}`
+  whenever $`v_p(\#G) \le m`.
+* {forward}`TauCeti.index_range_powMonoidHom_ordProj`: the maximal $`p`-quotient
+  $`G / G^{\operatorname{ordProj}_p(\#G)}` has $`\operatorname{ordProj}_p(\#G)` elements, for every
+  commutative group $`G` and every natural number $`p`.
 -/
 
 public section
@@ -35,9 +39,9 @@ theorem natCard_powerClassQuotient_one (G : Type*) [CommGroup G] :
   refine Nat.card_eq_one_iff_exists.mpr ⟨1, fun x ↦ ?_⟩
   simpa only [pow_one] using powerClassQuotient_pow_eq_one 1 x
 
-/-- **The `p`-power classes of a finite commutative group.** If `p ^ m` contains the full power
-of `p` dividing `#G`, then `G ⧸ G^(p^m)` has order that power of `p`, the order of a Sylow
-`p`-subgroup of `G`. -/
+/-- *The {lean}`p`-power classes of a finite commutative group.* If $`p^m` contains the full power
+of {lean}`p` dividing $`\#G`, then $`G / G^{p^m}` has order that power of {lean}`p`, the order of a
+Sylow {lean}`p`-subgroup of {lean}`G`. -/
 theorem natCard_powerClassQuotient_prime_pow (G : Type*) [CommGroup G] [Finite G] {p : ℕ}
     [Fact p.Prime] {m : ℕ} (hm : (Nat.card G).factorization p ≤ m) :
     Nat.card (powerClassQuotient G (p ^ m)) = p ^ (Nat.card G).factorization p := by
@@ -57,10 +61,12 @@ theorem natCard_powerClassQuotient_prime_pow (G : Type*) [CommGroup G] [Finite G
     rw [Sylow.card_eq_multiplicity P]
     exact pow_dvd_pow p hm
 
-/-- **The order of the maximal `p`-quotient.** The subgroup of `ordProj[p] #G`-th powers of a
-commutative group `G` has index `ordProj[p] #G`, the full power of `p` dividing `#G`. For finite
-`G` and prime `p` the quotient is the maximal `p`-quotient of `G`. Otherwise (`G` infinite, so that
-`#G = 0`, or `p` not prime) `ordProj[p] #G = 1` and both sides are `1`. -/
+/-- *The order of the maximal {lean}`p`-quotient.* The subgroup of
+$`\operatorname{ordProj}_p(\#G)`-th powers of a commutative group {lean}`G` has index
+$`\operatorname{ordProj}_p(\#G)`, the full power of {lean}`p` dividing $`\#G`. For finite {lean}`G`
+and prime {lean}`p` the quotient is the maximal {lean}`p`-quotient of {lean}`G`. Otherwise
+({lean}`G` infinite, so that {lean}`Nat.card G = 0`, or {lean}`p` not prime)
+{lean}`ordProj[p] (Nat.card G) = 1` and both sides are $`1`. -/
 theorem index_range_powMonoidHom_ordProj (G : Type*) [CommGroup G] (p : ℕ) :
     (powMonoidHom (ordProj[p] (Nat.card G)) : G →* G).range.index = ordProj[p] (Nat.card G) := by
   by_cases h : p.Prime ∧ Finite G

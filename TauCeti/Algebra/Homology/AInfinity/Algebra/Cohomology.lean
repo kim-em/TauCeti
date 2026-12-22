@@ -9,12 +9,15 @@ public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.DG
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.Algebra.Module.GradedModule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cohomology of an `A∞` algebra
+# Cohomology of an $`A_\infty` algebra
 
-The unary operation of an `A∞` algebra squares to zero, so it has cycles, boundaries, and a total
-cohomology module.  The arity-two Stasheff identity is the graded Leibniz rule for the binary
+The unary operation of an $`A_\infty` algebra squares to zero, so it has cycles, boundaries, and a
+total cohomology module. The arity-two Stasheff identity is the graded Leibniz rule for the binary
 operation, which therefore descends to a bilinear product on cohomology.
 
 The Leibniz sign depends only on the degree of the left factor.  With a cycle on the right it
@@ -22,56 +25,59 @@ disappears, so a boundary times a cycle is a boundary.  With a cycle on the left
 the degree-one Koszul twist, which carries cycles to cycles, so a cycle times a boundary is a
 boundary as well.  Neither argument needs homogeneous inputs.
 
-The arbitrary-input arity-three identity `AInfinityAlgebra.m_one_m_three` exhibits the associator
-of the binary operation as a unary boundary, so the induced product is associative on cohomology.
-Together with bilinearity, this makes the cohomology an associative nonunital `R`-algebra.
+The arbitrary-input arity-three identity
+{name (full := TauCeti.AInfinityAlgebra.m_one_m_three)}`AInfinityAlgebra.m_one_m_three` exhibits the
+associator of the binary operation as a unary boundary, so the induced product is associative on
+cohomology. Together with bilinearity, this makes the cohomology an associative nonunital
+$`R`-algebra.
 
-The unary operation has degree one, so it commutes with the homogeneous projections up to a shift
-of the degree by one.  Hence the homogeneous components of a cycle are cycles, and the degree-`p`
-component of a boundary `m₁(y)` is the boundary `m₁(y_{p-1})`.  The cycles therefore inherit the
-internal grading, the boundaries form a homogeneous submodule of them, and the cohomology is
-graded by the classes of homogeneous cycles.  The binary operation has degree zero, so the
-cohomology is a graded nonunital algebra: the graded algebra `H(A)` which carries the minimal
-models of `A` and against which formality of `A` is measured.  As a graded nonunital algebra with
-zero differential it is itself an `A∞` algebra, with zero `m₁`, the cohomology product as `m₂`,
-and no higher operations; degree-preserving algebra morphisms between cohomology algebras are
-strict morphisms of these `A∞` algebras.
+The unary operation has degree one, so it commutes with the homogeneous projections up to a shift of
+the degree by one. Hence the homogeneous components of a cycle are cycles, and the degree-$`p`
+component of a boundary $`m_1(y)` is the boundary $`m_1(y_{p-1})`. The cycles therefore inherit the
+internal grading, the boundaries form a homogeneous submodule of them, and the cohomology is graded
+by the classes of homogeneous cycles. The binary operation has degree zero, so the cohomology is a
+graded nonunital algebra: the graded algebra $`H(A)` which carries the minimal models of $`A` and
+against which formality of $`A` is measured. As a graded nonunital algebra with zero differential it
+is itself an $`A_\infty` algebra, with zero $`m_1`, the cohomology product as $`m_2`, and no higher
+operations; degree-preserving algebra morphisms between cohomology algebras are strict morphisms of
+these $`A_\infty` algebras.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.cycles` and `TauCeti.AInfinityAlgebra.boundaries`: the cycles and
-  boundaries of the unary operation.
-* `TauCeti.AInfinityAlgebra.Cohomology`: the total cohomology module.
-* `TauCeti.AInfinityAlgebra.cohomologyClassLinearMap`: the quotient map from cycles to cohomology.
-* `TauCeti.AInfinityAlgebra.cohomologyClass`: the class represented by a cycle.
-* `TauCeti.AInfinityAlgebra.cohomologyEquivOfCyclesEqTop`: the class-map equivalence when all
-  elements are cycles.
-* `TauCeti.AInfinityAlgebra.cohomologyEquivHomology`: the cohomology is the homology
-  `ker m₁ ⧸ im m₁` of the unary operation as a square-zero endomorphism.
-* `TauCeti.AInfinityAlgebra.cohomologyMul`: the product on cohomology induced by the binary
+* {forward}`TauCeti.AInfinityAlgebra.cycles` and {forward}`TauCeti.AInfinityAlgebra.boundaries`: the
+  cycles and boundaries of the unary operation.
+* {forward}`TauCeti.AInfinityAlgebra.Cohomology`: the total cohomology module.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyClassLinearMap`: the quotient map from cycles to
+  cohomology.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyClass`: the class represented by a cycle.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyEquivOfCyclesEqTop`: the class-map equivalence when
+  all elements are cycles.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyEquivHomology`: the cohomology is the homology
+  $`\ker m_1 / im m_1` of the unary operation as a square-zero endomorphism.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyMul`: the product on cohomology induced by the binary
   operation.
-* `TauCeti.AInfinityAlgebra.instNonUnitalRingCohomology`, together with the scalar tower and
-  commuting-scalars instances: the cohomology as an associative nonunital `R`-algebra.
-* `TauCeti.AInfinityAlgebra.cyclesGrading`: the internal grading of the cycles.
-* `TauCeti.AInfinityAlgebra.cohomologyGrading`: the internal grading of the cohomology by the
-  classes of homogeneous cycles.
-* `TauCeti.AInfinityAlgebra.cohomologyAInfinityAlgebra`: the cohomology as an `A∞` algebra whose
-  only nonzero operation is `m₂`.
+* {forward}`TauCeti.AInfinityAlgebra.instNonUnitalRingCohomology`, together with the scalar tower
+  and commuting-scalars instances: the cohomology as an associative nonunital $`R`-algebra.
+* {forward}`TauCeti.AInfinityAlgebra.cyclesGrading`: the internal grading of the cycles.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyGrading`: the internal grading of the cohomology by
+  the classes of homogeneous cycles.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologyAInfinityAlgebra`: the cohomology as an $`A_\infty`
+  algebra whose only nonzero operation is $`m_2`.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.isHomogeneous_cycles`: the homogeneous components of a cycle are
-  cycles.
-* `TauCeti.AInfinityAlgebra.decompose_cohomologyClass`: the degree-`p` component of the class of a
-  cycle is the class of its degree-`p` component.
-* `TauCeti.AInfinityAlgebra.instGradedMulCohomologyGrading`: the product on cohomology has degree
-  zero.
-* `TauCeti.AInfinityAlgebra.koszulTwist_cohomologyClass`: the Koszul twist of cohomology is induced
-  by the Koszul twist of cycles.
+* {forward}`TauCeti.AInfinityAlgebra.isHomogeneous_cycles`: the homogeneous components of a cycle
+  are cycles.
+* {forward}`TauCeti.AInfinityAlgebra.decompose_cohomologyClass`: the degree-$`p` component of the
+  class of a cycle is the class of its degree-$`p` component.
+* {forward}`TauCeti.AInfinityAlgebra.instGradedMulCohomologyGrading`: the product on cohomology has
+  degree zero.
+* {forward}`TauCeti.AInfinityAlgebra.koszulTwist_cohomologyClass`: the Koszul twist of cohomology is
+  induced by the Koszul twist of cycles.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -86,7 +92,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-! ### Cycles and boundaries -/
 
-/-- The cycles of an `A∞` algebra are the kernel of its unary operation. -/
+/-- The cycles of an $`A_\infty` algebra are the kernel of its unary operation. -/
 def cycles (𝒜 : AInfinityAlgebra R A) : Submodule R A :=
   LinearMap.ker 𝒜.differential
 
@@ -100,7 +106,7 @@ theorem mem_cycles (𝒜 : AInfinityAlgebra R A) {x : A} :
     x ∈ 𝒜.cycles ↔ 𝒜.m 1 ![x] = 0 := by
   rw [cycles, LinearMap.mem_ker, differential_apply]
 
-/-- The boundaries of an `A∞` algebra are the range of its unary operation. -/
+/-- The boundaries of an $`A_\infty` algebra are the range of its unary operation. -/
 def boundaries (𝒜 : AInfinityAlgebra R A) : Submodule R A :=
   LinearMap.range 𝒜.differential
 
@@ -167,17 +173,18 @@ theorem m_two_mem_boundaries_of_right (𝒜 : AInfinityAlgebra R A) {x y : A}
 def boundariesInCycles (𝒜 : AInfinityAlgebra R A) : Submodule R 𝒜.cycles :=
   𝒜.boundaries.submoduleOf 𝒜.cycles
 
-/-- A cycle belongs to `boundariesInCycles` exactly when its underlying element is a boundary. -/
+/-- A cycle belongs to {name}`boundariesInCycles` exactly when its underlying element is a boundary.
+-/
 @[simp]
 theorem mem_boundariesInCycles (𝒜 : AInfinityAlgebra R A) {x : 𝒜.cycles} :
     x ∈ 𝒜.boundariesInCycles ↔ (x : A) ∈ 𝒜.boundaries := by
   rw [boundariesInCycles, Submodule.submoduleOf, Submodule.mem_comap]
   rfl
 
-/-- The total cohomology module of an `A∞` algebra: unary cycles modulo unary boundaries.
+/-- The total cohomology module of an $`A_\infty` algebra: unary cycles modulo unary boundaries.
 
 Its elements are not required to be homogeneous; its internal grading is
-`AInfinityAlgebra.cohomologyGrading`. -/
+{forward}`AInfinityAlgebra.cohomologyGrading`. -/
 abbrev Cohomology (𝒜 : AInfinityAlgebra R A) := 𝒜.cycles ⧸ 𝒜.boundariesInCycles
 
 /-- The linear quotient map from cycles to cohomology. -/
@@ -283,8 +290,8 @@ theorem cohomologyClass_m_one_eq_zero (𝒜 : AInfinityAlgebra R A) (x : A) :
 
 /-! ### Comparison with the homology of the unary operation -/
 
-/-- The cohomology of an `A∞` algebra is the homology `ker m₁ ⧸ im m₁` of its unary operation,
-viewed as a square-zero linear endomorphism (`LinearMap.homology`). -/
+/-- The cohomology of an $`A_\infty` algebra is the homology $`\ker m_1 / im m_1` of its unary
+operation, viewed as a square-zero linear endomorphism ({name}`LinearMap.homology`). -/
 def cohomologyEquivHomology (𝒜 : AInfinityAlgebra R A) :
     𝒜.Cohomology ≃ₗ[R] 𝒜.differential.homology 𝒜.differential_comp_self_eq_zero :=
   Submodule.Quotient.equiv _ _ (LinearEquiv.ofEq _ _ 𝒜.cycles_def) <| by
@@ -306,7 +313,7 @@ theorem cohomologyEquivHomology_cohomologyClass (𝒜 : AInfinityAlgebra R A) {x
     Submodule.mapQ_apply, LinearMap.homologyπ_apply]
   exact congrArg _ (Subtype.ext (LinearEquiv.coe_ofEq_apply _ _))
 
-/-- The inverse comparison sends the homology class of a cycle of `m₁` to its cohomology class. -/
+/-- The inverse comparison sends the homology class of a cycle of $`m_1` to its cohomology class. -/
 theorem cohomologyEquivHomology_symm_homologyπ (𝒜 : AInfinityAlgebra R A)
     (z : LinearMap.ker 𝒜.differential) :
     𝒜.cohomologyEquivHomology.symm
@@ -382,7 +389,9 @@ theorem cohomologyMul_assoc (𝒜 : AInfinityAlgebra R A) (a b c : 𝒜.Cohomolo
 
 /-! ### The cohomology algebra -/
 
-/-- The cohomology of an `A∞` algebra is an associative nonunital ring under `cohomologyMul`. -/
+/-- The cohomology of an $`A_\infty` algebra is an associative nonunital ring under
+{name}`cohomologyMul`.
+-/
 instance instNonUnitalRingCohomology (𝒜 : AInfinityAlgebra R A) :
     NonUnitalRing 𝒜.Cohomology where
   mul := fun a b ↦ 𝒜.cohomologyMul a b
@@ -392,7 +401,7 @@ instance instNonUnitalRingCohomology (𝒜 : AInfinityAlgebra R A) :
   mul_zero a := (𝒜.cohomologyMul a).map_zero
   mul_assoc := 𝒜.cohomologyMul_assoc
 
-/-- Multiplication on cohomology is `cohomologyMul`. -/
+/-- Multiplication on cohomology is {name}`cohomologyMul`. -/
 @[simp]
 theorem cohomology_mul_eq_cohomologyMul (𝒜 : AInfinityAlgebra R A) (a b : 𝒜.Cohomology) :
     a * b = 𝒜.cohomologyMul a b :=
@@ -430,7 +439,7 @@ theorem isHomogeneous_cycles (𝒜 : AInfinityAlgebra R A) :
 noncomputable def cyclesGrading (𝒜 : AInfinityAlgebra R A) : InternalGrading R 𝒜.cycles ℤ :=
   𝒜.grading.submodule 𝒜.cycles 𝒜.isHomogeneous_cycles
 
-/-- A cycle has degree `p` exactly when its underlying element does. -/
+/-- A cycle has degree {lean}`p` exactly when its underlying element does. -/
 @[simp]
 theorem mem_cyclesGrading_piece (𝒜 : AInfinityAlgebra R A) {p : ℤ} {x : 𝒜.cycles} :
     x ∈ 𝒜.cyclesGrading.piece p ↔ (x : A) ∈ 𝒜.grading.piece p :=
@@ -443,8 +452,8 @@ theorem coe_decompose_cyclesGrading (𝒜 : AInfinityAlgebra R A) (p : ℤ) (x :
       decompose 𝒜.grading.piece (x : A) p :=
   𝒜.grading.coe_decompose_submodule 𝒜.cycles 𝒜.isHomogeneous_cycles p x
 
-/-- The boundaries form a homogeneous submodule of the cycles: the degree-`p` component of the
-boundary `m₁(y)` is the boundary `m₁(y_{p-1})`. -/
+/-- The boundaries form a homogeneous submodule of the cycles: the degree-$`p` component of the
+boundary $`m_1(y)` is the boundary $`m_1(y_{p-1})`. -/
 theorem isHomogeneous_boundariesInCycles (𝒜 : AInfinityAlgebra R A) :
     SetLike.IsHomogeneous 𝒜.cyclesGrading.piece 𝒜.boundariesInCycles := by
   intro p x hx
@@ -453,12 +462,13 @@ theorem isHomogeneous_boundariesInCycles (𝒜 : AInfinityAlgebra R A) :
   rw [coe_decompose_cyclesGrading, ← hy, ← sub_add_cancel p 1, ← differential_decompose]
   exact 𝒜.differential_mem_boundaries _
 
-/-- The internal grading of the cohomology: its degree-`p` piece consists of the classes of
-homogeneous cycles of degree `p`. -/
+/-- The internal grading of the cohomology: its degree-$`p` piece consists of the classes of
+homogeneous cycles of degree $`p`. -/
 noncomputable def cohomologyGrading (𝒜 : AInfinityAlgebra R A) : InternalGrading R 𝒜.Cohomology ℤ :=
   𝒜.cyclesGrading.quotient 𝒜.boundariesInCycles 𝒜.isHomogeneous_boundariesInCycles
 
-/-- A cohomology class has degree `p` exactly when it is represented by a cycle of degree `p`. -/
+/-- A cohomology class has degree {lean}`p` exactly when it is represented by a cycle of degree
+{lean}`p`. -/
 theorem mem_cohomologyGrading_piece_iff (𝒜 : AInfinityAlgebra R A) {p : ℤ}
     {c : 𝒜.Cohomology} :
     c ∈ 𝒜.cohomologyGrading.piece p ↔
@@ -470,13 +480,14 @@ theorem mem_cohomologyGrading_piece_iff (𝒜 : AInfinityAlgebra R A) {p : ℤ}
   · rintro ⟨x, hx, hp, rfl⟩
     exact ⟨⟨x, hx⟩, 𝒜.mem_cyclesGrading_piece.2 hp, rfl⟩
 
-/-- The class of a cycle of degree `p` has degree `p`. -/
+/-- The class of a cycle of degree {lean}`p` has degree {lean}`p`. -/
 theorem cohomologyClass_mem_cohomologyGrading_piece (𝒜 : AInfinityAlgebra R A) {p : ℤ} {x : A}
     (hx : x ∈ 𝒜.cycles) (hp : x ∈ 𝒜.grading.piece p) :
     𝒜.cohomologyClass hx ∈ 𝒜.cohomologyGrading.piece p :=
   𝒜.mem_cohomologyGrading_piece_iff.2 ⟨x, hx, hp, rfl⟩
 
-/-- The degree-`p` component of the class of a cycle is the class of its degree-`p` component. -/
+/-- The degree-{lean}`p` component of the class of a cycle is the class of its degree-{lean}`p`
+component. -/
 @[simp]
 theorem decompose_cohomologyClass (𝒜 : AInfinityAlgebra R A) (p : ℤ) {x : A}
     (hx : x ∈ 𝒜.cycles) :
@@ -497,7 +508,7 @@ theorem cohomologyMul_mem_cohomologyGrading_piece (𝒜 : AInfinityAlgebra R A) 
   exact 𝒜.cohomologyClass_mem_cohomologyGrading_piece _ (by
     simpa only [mul_apply] using 𝒜.mul_mem_piece hxp hyq)
 
-/-- The cohomology of an `A∞` algebra is a graded nonunital algebra. -/
+/-- The cohomology of an $`A_\infty` algebra is a graded nonunital algebra. -/
 instance instGradedMulCohomologyGrading (𝒜 : AInfinityAlgebra R A) :
     SetLike.GradedMul 𝒜.cohomologyGrading.piece where
   mul_mem _ _ _ _ ha hb := 𝒜.cohomologyMul_mem_cohomologyGrading_piece ha hb
@@ -529,49 +540,50 @@ theorem koszulTwist_cohomologyClass (𝒜 : AInfinityAlgebra R A) {a : A} (ha : 
 
 end Grading
 
-/-! ### The cohomology as an `A∞` algebra -/
+/-! ### The cohomology as an $`A_\infty` algebra -/
 
 section AInfinity
 
-/-- The cohomology of an `A∞` algebra, as the `A∞` algebra of a graded nonunital algebra with zero
-differential: `m₁ = 0`, `m₂` is the cohomology product, and all higher operations vanish. -/
+/-- The cohomology of an $`A_\infty` algebra, as the $`A_\infty` algebra of a graded nonunital
+algebra with zero differential: $`m_1 = 0`, $`m_2` is the cohomology product, and all higher
+operations vanish. -/
 noncomputable def cohomologyAInfinityAlgebra (𝒜 : AInfinityAlgebra R A) :
     AInfinityAlgebra R 𝒜.Cohomology :=
   (isNonUnitalDGAlgebra_zero 𝒜.cohomologyGrading.piece).toAInfinityAlgebra
 
-/-- The cohomology `A∞` algebra is the zero-differential DG algebra converted to an `A∞`
-algebra. -/
+/-- The cohomology $`A_\infty` algebra is the zero-differential DG algebra converted to an
+$`A_\infty` algebra. -/
 theorem cohomologyAInfinityAlgebra_eq_toAInfinityAlgebra (𝒜 : AInfinityAlgebra R A) :
     𝒜.cohomologyAInfinityAlgebra =
       (isNonUnitalDGAlgebra_zero 𝒜.cohomologyGrading.piece).toAInfinityAlgebra := by
   rw [cohomologyAInfinityAlgebra]
 
-/-- The grading of the cohomology `A∞` algebra is the grading of the cohomology. -/
+/-- The grading of the cohomology $`A_\infty` algebra is the grading of the cohomology. -/
 @[simp]
 theorem cohomologyAInfinityAlgebra_grading (𝒜 : AInfinityAlgebra R A) :
     𝒜.cohomologyAInfinityAlgebra.grading = 𝒜.cohomologyGrading := by
   rw [cohomologyAInfinityAlgebra, IsNonUnitalDGAlgebra.toAInfinityAlgebra_grading]
   exact InternalGrading.ext fun _ ↦ by rw [InternalGrading.ofDecomposition_piece]
 
-/-- The unary operation of the cohomology `A∞` algebra vanishes. -/
+/-- The unary operation of the cohomology $`A_\infty` algebra vanishes. -/
 @[simp]
 theorem cohomologyAInfinityAlgebra_m_one_apply (𝒜 : AInfinityAlgebra R A)
     (x : Fin 1 → 𝒜.Cohomology) : 𝒜.cohomologyAInfinityAlgebra.m 1 x = 0 := by
   rw [cohomologyAInfinityAlgebra, IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_one_apply,
     LinearMap.zero_apply]
 
-/-- The binary operation of the cohomology `A∞` algebra is the cohomology product. -/
+/-- The binary operation of the cohomology $`A_\infty` algebra is the cohomology product. -/
 @[simp]
 theorem cohomologyAInfinityAlgebra_m_two_apply (𝒜 : AInfinityAlgebra R A)
     (x : Fin 2 → 𝒜.Cohomology) : 𝒜.cohomologyAInfinityAlgebra.m 2 x = x 0 * x 1 := by
   rw [cohomologyAInfinityAlgebra, IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_two_apply]
 
-/-- The operations of arity at least three of the cohomology `A∞` algebra vanish. -/
+/-- The operations of arity at least three of the cohomology $`A_\infty` algebra vanish. -/
 theorem cohomologyAInfinityAlgebra_m_of_three_le (𝒜 : AInfinityAlgebra R A) {n : ℕ}
     (hn : 3 ≤ n) : 𝒜.cohomologyAInfinityAlgebra.m n = 0 := by
   rw [cohomologyAInfinityAlgebra, IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_of_three_le _ hn]
 
-/-- The simp-normal form of `cohomologyAInfinityAlgebra_m_of_three_le`. -/
+/-- The simp-normal form of {name}`cohomologyAInfinityAlgebra_m_of_three_le`. -/
 @[simp]
 theorem cohomologyAInfinityAlgebra_m_add_three (𝒜 : AInfinityAlgebra R A) (n : ℕ) :
     𝒜.cohomologyAInfinityAlgebra.m (n + 3) = 0 :=

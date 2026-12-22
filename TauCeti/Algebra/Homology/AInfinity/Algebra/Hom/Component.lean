@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of morphisms of A-infinity algebras
 
 The bar-coalgebra definition of an `A∞` morphism stores its suspended Taylor map
 `Tᶜ(sA) ⟶ sB`. This file exposes the corresponding unsuspended multilinear components
-`fₙ : Aⁿ ⟶ B`. The arity-`n` component has cohomological degree `1 - n`, and its
-suspension recovers the restriction of the Taylor map to words of length `n`.
+$`f_n : A^n \longrightarrow B`. The arity-$`n` component has cohomological degree $`1 - n`, and its
+suspension recovers the restriction of the Taylor map to words of length $`n`.
 
-The unsuspension sign is implemented by applying the Koszul twist of parameter `n - 1 - i` to
-input `i`. On homogeneous inputs of degrees `d i`, this is multiplication by
+The unsuspension sign is implemented by applying the Koszul twist of parameter $`n - 1 - i` to
+input $`i`. On homogeneous inputs of degrees `d i`, this is multiplication by
 `(-1) ^ MultilinearMap.suspExp n d`; applying the suspension sign a second time cancels it.
 Thus consumers can calculate with ordinary multilinear maps without unfolding the bar
 construction, while the stored coalgebra morphism remains the source of the composition and
@@ -24,20 +27,21 @@ component equations.
 
 ## Main definitions
 
-* `TauCeti.AInfinityHom.component`: the unsuspended component `fₙ`.
+* {forward}`TauCeti.AInfinityHom.component`: the unsuspended component $`f_n`.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.taylor_eq_suspend_component`: suspending `fₙ` recovers the Taylor map
-  on homogeneous pure tensors.
-* `TauCeti.AInfinityHom.isHomogeneous_component`: `fₙ` has degree `1 - n`.
-* `TauCeti.AInfinityHom.component_one`: `f₁` is the linear part.
-* `TauCeti.AInfinityHom.ext_component`: a morphism is determined by its unsuspended components.
+* {forward}`TauCeti.AInfinityHom.taylor_eq_suspend_component`: suspending $`f_n` recovers the Taylor
+  map on homogeneous pure tensors.
+* {forward}`TauCeti.AInfinityHom.isHomogeneous_component`: $`f_n` has degree $`1 - n`.
+* {forward}`TauCeti.AInfinityHom.component_one`: $`f_1` is the linear part.
+* {forward}`TauCeti.AInfinityHom.ext_component`: a morphism is determined by its unsuspended
+  components.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -58,7 +62,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 /-! ### Suspended and unsuspended arity components -/
 
-/-- The restriction of the suspended Taylor map of an `A∞` morphism to words of length `n`.
+/-- The restriction of the suspended Taylor map of an `A∞` morphism to words of length {lean}`n`.
 It is zero in arity zero. -/
 noncomputable def suspendedComponent (f : AInfinityHom AA BB) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) B :=
@@ -81,8 +85,8 @@ theorem suspendedComponent_apply (f : AInfinityHom AA BB) (n : ℕ) (hn : 0 < n)
   rw [suspendedComponent, dite_eq_left hn, PiTensorProduct.lift_symm,
     LinearMap.compMultilinearMap_apply, LinearMap.comp_apply]
 
-/-- The unsuspended arity-`n` component `fₙ : Aⁿ ⟶ B` of an `A∞` morphism. It is
-zero in arity zero. For positive arity, the Koszul twists undo the tensor-power suspension sign
+/-- The unsuspended arity-{lean}`n` component $`f_n : A^n \longrightarrow B` of an `A∞` morphism. It
+is zero in arity zero. For positive arity, the Koszul twists undo the tensor-power suspension sign
 in the Taylor map. -/
 noncomputable def component (f : AInfinityHom AA BB) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) B :=
@@ -104,7 +108,7 @@ theorem component_apply (f : AInfinityHom AA BB) (n : ℕ) (hn : 0 < n)
             AA.grading.koszulTwist ((n : ℤ) - 1 - i) (x i))) := by
   rw [component, MultilinearMap.compLinearMap_apply, suspendedComponent_apply f n hn]
 
-/-- Suspending the unsuspended component `fₙ` recovers the Taylor map on a homogeneous pure
+/-- Suspending the unsuspended component $`f_n` recovers the Taylor map on a homogeneous pure
 tensor. This is the commuting suspension square for an `A∞` morphism. -/
 theorem taylor_eq_suspend_component (f : AInfinityHom AA BB) (n : ℕ) (hn : 0 < n)
     (d : ℕ → ℤ) (x : ℕ → A) (hx : ∀ i < n, x i ∈ AA.grading.piece (d i)) :
@@ -140,7 +144,7 @@ theorem isHomogeneous_suspendedComponent (f : AInfinityHom AA BB) (n : ℕ) :
     apply f.isHomogeneous_taylor.map_mem
     exact ReducedTensorWords.mem_gradedPiece_of_tprod (AA.grading.shift 1) (by omega) x d hx
 
-/-- The unsuspended component `fₙ` has cohomological degree `1 - n`. -/
+/-- The unsuspended component $`f_n` has cohomological degree $`1 - n`. -/
 theorem isHomogeneous_component (f : AInfinityHom AA BB) (n : ℕ) :
     MultilinearMap.IsHomogeneous (f.component n)
       (fun _ ↦ AA.grading.piece) BB.grading.piece (1 - n) := by
@@ -165,7 +169,7 @@ theorem isHomogeneous_component (f : AInfinityHom AA BB) (n : ℕ) :
       AA.grading.koszulTwist_mem_piece ha ((n : ℤ) - 1 - i)
   simpa using hs.compLinearMap htwist
 
-/-- The arity-one component is the linear part, regarded as a multilinear map on `Fin 1`. -/
+/-- The arity-one component is the linear part, regarded as a multilinear map on {lean}`Fin 1`. -/
 @[simp]
 theorem component_one (f : AInfinityHom AA BB) :
     f.component 1 =

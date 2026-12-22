@@ -11,33 +11,41 @@ public import TauCeti.LinearAlgebra.PerfectPairing.Basis
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius trace pairing on the dual numbers
 
-This file equips the dual numbers over a commutative semiring with the perfect symmetric
-associative bilinear form obtained by taking the infinitesimal coefficient of a product, computes
-its Gram matrix `!![0, 1; 1, 0]` in `TauCeti.dualNumberBasis`, and characterizes when a scalar
-multiple `r • TrivSqZeroExt.sndHom` defines a perfect pairing versus a Frobenius functional.
+This file equips the dual numbers over a commutative semiring with the perfect symmetric associative
+bilinear form obtained by taking the infinitesimal coefficient of a product, computes its Gram
+matrix {lean}`!![0, 1; 1, 0]` in {name}`TauCeti.dualNumberBasis`, and characterizes when a scalar
+multiple {name}`TrivSqZeroExt.sndHom` scaled by $`r` defines a perfect pairing versus a Frobenius
+functional.
 
-In particular, over `ℤ` the scaled functional `2 • TrivSqZeroExt.sndHom ℤ ℤ` has Gram determinant
-`-4` and is a nondegenerate Frobenius functional whose multiplication pairing is not perfect.
+In particular, over $`\mathbb{Z}` the scaled functional {lean}`2 • TrivSqZeroExt.sndHom ℤ ℤ` has
+Gram determinant $`-4` and is a nondegenerate Frobenius functional whose multiplication pairing is
+not perfect.
 
 ## Main results
 
-* `TauCeti.dualNumberTracePairing`: the Frobenius trace pairing on the dual numbers.
-* `TauCeti.dualNumberTracePairing_isPerfPair` and `TauCeti.isPerfPair_mul_compr₂_sndHom`: the trace
-  pairing is perfect.
-* `TauCeti.dualNumberTracePairing_isSymm`: the trace pairing is symmetric.
-* `TauCeti.dualNumberTracePairing_mul_assoc`: the trace pairing is associative.
-* `TauCeti.toMatrix₂_dualNumberTracePairing` and `TauCeti.toMatrix₂_mul_compr₂_smul_sndHom`: Gram
-  matrices in the basis `(1, ε)`.
-* `TauCeti.isPerfPair_mul_compr₂_smul_sndHom_iff` and
-  `TauCeti.isFrobeniusFunctional_smul_sndHom_iff`: `r • sndHom` gives a perfect pairing iff `r` is a
-  unit, and a Frobenius functional iff multiplication by `r` has trivial kernel.
-* `TauCeti.isFrobeniusFunctional_two_smul_sndHom_int` and
-  `TauCeti.not_isPerfPair_mul_compr₂_two_smul_sndHom_int`: over `ℤ`, `2 • sndHom` is nondegenerate
-  with determinant `-4` (`TauCeti.det_toMatrix₂_mul_compr₂_two_smul_sndHom_int`) but not perfect.
+* {forward}`TauCeti.dualNumberTracePairing`: the Frobenius trace pairing on the dual numbers.
+* {forward}`TauCeti.dualNumberTracePairing_isPerfPair` and
+  {forward}`TauCeti.isPerfPair_mul_compr₂_sndHom`: the trace pairing is perfect.
+* {forward}`TauCeti.dualNumberTracePairing_isSymm`: the trace pairing is symmetric.
+* {forward}`TauCeti.dualNumberTracePairing_mul_assoc`: the trace pairing is associative.
+* {forward}`TauCeti.toMatrix₂_dualNumberTracePairing` and
+  {forward}`TauCeti.toMatrix₂_mul_compr₂_smul_sndHom`: Gram matrices in the basis
+  $`(1, \varepsilon)`.
+* {forward}`TauCeti.isPerfPair_mul_compr₂_smul_sndHom_iff` and
+  {forward}`TauCeti.isFrobeniusFunctional_smul_sndHom_iff`:
+  {name (full := TrivSqZeroExt.sndHom)}`sndHom` scaled by $`r` gives a perfect pairing iff $`r` is a
+  unit, and a Frobenius functional iff multiplication by $`r` has trivial kernel.
+* {forward}`TauCeti.isFrobeniusFunctional_two_smul_sndHom_int` and
+  {forward}`TauCeti.not_isPerfPair_mul_compr₂_two_smul_sndHom_int`: over $`\mathbb{Z}`,
+  {lean}`(2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ` is nondegenerate with determinant $`-4`
+  ({forward}`TauCeti.det_toMatrix₂_mul_compr₂_two_smul_sndHom_int`) but not perfect.
 -/
 
 public section
@@ -109,7 +117,8 @@ instance dualNumberTracePairing_isPerfPair : (dualNumberTracePairing k).IsPerfPa
     rw [(dualNumberTracePairing_isSymm k).eq z x]
     exact LinearMap.congr_fun hx z
 
-/-- The multiplication-projection pairing `(x, y) ↦ (x * y).snd` on the dual numbers is perfect. -/
+/-- The multiplication-projection pairing {lean}`fun x y : DualNumber k => (x * y).snd` on the dual
+numbers is perfect. -/
 instance isPerfPair_mul_compr₂_sndHom :
     ((LinearMap.mul k (DualNumber k)).compr₂ (TrivSqZeroExt.sndHom k k)).IsPerfPair :=
   dualNumberTracePairing_isPerfPair k
@@ -120,23 +129,25 @@ theorem dualNumberTracePairing_mul_assoc (x y z : DualNumber k) :
   rw [dualNumberTracePairing, LinearMap.compr₂_apply, LinearMap.compr₂_apply,
     LinearMap.mul_apply', LinearMap.mul_apply', mul_assoc]
 
-/-- In the basis `(1, ε)`, the Gram matrix of a scaled infinitesimal-projection pairing
-`r • sndHom` is `!![0, r; r, 0]`. -/
+/-- In the basis $`(1, \varepsilon)`, the Gram matrix of a scaled infinitesimal-projection pairing
+{name (full := TrivSqZeroExt.sndHom)}`sndHom` scaled by $`r` is {lean}`!![0, r; r, 0]`. -/
 theorem toMatrix₂_mul_compr₂_smul_sndHom (r : k) :
     LinearMap.toMatrix₂ (dualNumberBasis k) (dualNumberBasis k)
       ((LinearMap.mul k (DualNumber k)).compr₂ (r • TrivSqZeroExt.sndHom k k)) =
       !![0, r; r, 0] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [LinearMap.toMatrix₂_apply]
 
-/-- In the basis `(1, ε)`, the Gram matrix of `dualNumberTracePairing` is `!![0, 1; 1, 0]`. -/
+/-- In the basis $`(1, \varepsilon)`, the Gram matrix of {name}`dualNumberTracePairing` is
+{lean}`!![0, 1; 1, 0]`. -/
 theorem toMatrix₂_dualNumberTracePairing :
     LinearMap.toMatrix₂ (dualNumberBasis k) (dualNumberBasis k) (dualNumberTracePairing k) =
       !![0, 1; 1, 0] := by
   simpa [dualNumberTracePairing] using toMatrix₂_mul_compr₂_smul_sndHom k 1
 
-/-- Over any commutative semiring `k`, the scaled trace `r • sndHom` makes
-`(x, y) ↦ r * (x * y).snd` a perfect pairing on `DualNumber k` if and only if `r` is a unit in
-`k`. -/
+/-- Over any commutative semiring {lean}`k`, the scaled trace
+{name (full := TrivSqZeroExt.sndHom)}`sndHom` scaled by $`r` makes
+{lean}`fun x y : DualNumber k => r * (x * y).snd` a perfect pairing on {lean}`DualNumber k` if and
+only if {lean}`r` is a unit in {lean}`k`. -/
 theorem isPerfPair_mul_compr₂_smul_sndHom_iff (r : k) :
     ((LinearMap.mul k (DualNumber k)).compr₂ (r • TrivSqZeroExt.sndHom k k)).IsPerfPair ↔
       IsUnit r := by
@@ -154,8 +165,10 @@ theorem isPerfPair_mul_compr₂_smul_sndHom_iff (r : k) :
       ext x y; simp [dualNumberTracePairing, Units.smul_def, mul_add]
     rw [heq]; infer_instance
 
-/-- Over any commutative semiring `k`, the scaled trace `r • sndHom` is a Frobenius functional on
-`DualNumber k` if and only if multiplication by `r` on `k` has trivial kernel. -/
+/-- Over any commutative semiring {lean}`k`, the scaled trace
+{name (full := TrivSqZeroExt.sndHom)}`sndHom` scaled by $`r` is a Frobenius functional on
+{lean}`DualNumber k` if and only if multiplication by {lean}`r` on {lean}`k` has trivial kernel.
+-/
 theorem isFrobeniusFunctional_smul_sndHom_iff (r : k) :
     (r • TrivSqZeroExt.sndHom k k).IsFrobeniusFunctional ↔ ∀ x : k, r * x = 0 → x = 0 := by
   rw [LinearMap.isFrobeniusFunctional_iff]
@@ -174,28 +187,32 @@ section CommRing
 
 variable (R : Type w) [CommRing R]
 
-/-- Over a commutative ring `R`, the Gram matrix of `r • sndHom` in `(1, ε)` has determinant
-`-(r ^ 2)`. -/
+/-- Over a commutative ring {lean}`R`, the Gram matrix of
+{name (full := TrivSqZeroExt.sndHom)}`sndHom` scaled by $`r` in $`(1, \varepsilon)` has determinant
+$`-(r^2)`. -/
 theorem det_toMatrix₂_mul_compr₂_smul_sndHom (r : R) :
     (LinearMap.toMatrix₂ (dualNumberBasis R) (dualNumberBasis R)
       ((LinearMap.mul R (DualNumber R)).compr₂ (r • TrivSqZeroExt.sndHom R R))).det = -(r ^ 2) := by
   rw [toMatrix₂_mul_compr₂_smul_sndHom, Matrix.det_fin_two_of]; ring
 
-/-- Over `ℤ`, scaling the dual-number trace by `2` gives Gram determinant `-4` in `(1, ε)`. -/
+/-- Over $`\mathbb{Z}`, scaling the dual-number trace by $`2` gives Gram determinant $`-4` in
+$`(1, \varepsilon)`. -/
 theorem det_toMatrix₂_mul_compr₂_two_smul_sndHom_int :
     (LinearMap.toMatrix₂ (dualNumberBasis ℤ) (dualNumberBasis ℤ)
       ((LinearMap.mul ℤ (DualNumber ℤ)).compr₂ ((2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ))).det = -4 := by
   rw [det_toMatrix₂_mul_compr₂_smul_sndHom]; norm_num
 
-/-- Over `ℤ`, the scaled trace `2 • sndHom` is a Frobenius functional (its bilinear form is
-nondegenerate). -/
+/-- Over $`\mathbb{Z}`, the scaled trace {lean}`(2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ` is a Frobenius
+functional (its bilinear form is nondegenerate). -/
 theorem isFrobeniusFunctional_two_smul_sndHom_int :
     ((2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ).IsFrobeniusFunctional :=
   (isFrobeniusFunctional_smul_sndHom_iff ℤ 2).mpr fun _ hx =>
     (mul_eq_zero.mp hx).resolve_left (by decide)
 
-/-- Over `ℤ`, the multiplication pairing of `2 • sndHom` is not perfect, even though `2 • sndHom`
-is a Frobenius functional (`TauCeti.isFrobeniusFunctional_two_smul_sndHom_int`). -/
+/-- Over $`\mathbb{Z}`, the multiplication pairing of {lean}`(2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ` is
+not perfect, even though {lean}`(2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ` is a Frobenius functional
+({name}`TauCeti.isFrobeniusFunctional_two_smul_sndHom_int`).
+-/
 theorem not_isPerfPair_mul_compr₂_two_smul_sndHom_int :
     ¬ ((LinearMap.mul ℤ (DualNumber ℤ)).compr₂
       ((2 : ℤ) • TrivSqZeroExt.sndHom ℤ ℤ)).IsPerfPair := fun h => by

@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Corestrict
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Exterior images of subrepresentations
 
-The image of the exterior power of a subcomodule is a subcomodule of the ambient
-exterior power. Over a field, the image of the top exterior power of a finite-dimensional
-subcomodule `W` is a line in the ambient `n`th exterior power, where `n = finrank W`.
-When the subcomodule is invariant only after restricting to a subgroup, this line still
-lies in the restriction of the ambient `n`th exterior-power representation.
+The image of the exterior power of a subcomodule is a subcomodule of the ambient exterior power.
+Over a field, the image of the top exterior power of a finite-dimensional subcomodule $`W` is a line
+in the ambient $`n`th exterior power, where $`n = \operatorname{finrank}(W)`. When the subcomodule
+is invariant only after restricting to a subgroup, this line still lies in the restriction of the
+ambient $`n`th exterior-power representation.
 
 This constructs the invariant line used in Chevalley's subspace-to-line passage,
 inside a finite-dimensional ambient representation whenever the original representation
@@ -24,8 +26,8 @@ is finite-dimensional. It includes the zero subspace, whose determinant line has
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {R H M : Type*} [CommRing R] [CommSemiring H] [Bialgebra R H]
 
 attribute [local instance] Comodule.exteriorPower
 
-/-- The image of the `n`th exterior power of a subrepresentation in the ambient
+/-- The image of the {lean}`n`th exterior power of a subrepresentation in the ambient
 exterior representation. -/
 noncomputable def exteriorPowerImage (W : Subcomodule R H M) (n : ℕ) :
     Subcomodule R H (⋀[R]^n M) := by
@@ -78,8 +80,8 @@ local instance : Module.Flat k H := by
   infer_instance
 
 /-- The exterior image of a subrepresentation has the expected binomial dimension. For an
-infinite-dimensional subrepresentation both sides are the junk value `0`, except for `n = 0`
-where both are `1`. -/
+infinite-dimensional subrepresentation both sides are the junk value $`0`, except for $`n = 0`
+where both are $`1`. -/
 @[simp]
 theorem finrank_exteriorPowerImage (W : Subcomodule k H M) (n : ℕ) :
     Module.finrank k (W.exteriorPowerImage n) =
@@ -88,9 +90,10 @@ theorem finrank_exteriorPowerImage (W : Subcomodule k H M) (n : ℕ) :
   rw [exteriorPowerImage_toSubmodule,
     exteriorPower.finrank_range_map W.toSubmodule.injective_subtype]
 
-/-- The exterior image of a subrepresentation `W` in degree `Module.finrank k W` is a line. For a
-finite-dimensional `W` this is the top exterior image; for an infinite-dimensional `W` the junk
-value `Module.finrank k W = 0` makes it the zeroth exterior image, the line of scalars. -/
+/-- The exterior image of a subrepresentation {lean}`W` in degree {lean}`Module.finrank k W` is a
+line. For a finite-dimensional {lean}`W` this is the top exterior image; for an infinite-dimensional
+{lean}`W` the junk value {lean}`Module.finrank k W = 0` makes it the zeroth exterior image, the line
+of scalars. -/
 theorem finrank_exteriorPowerImage_finrank (W : Subcomodule k H M) :
     Module.finrank k (W.exteriorPowerImage (Module.finrank k W.toSubmodule)).toSubmodule = 1 :=
   (finrank_exteriorPowerImage W _).trans (Nat.choose_self _)
@@ -102,10 +105,10 @@ local instance : Module.Flat k K := by
   infer_instance
 
 /-- A subrepresentation of a restricted representation determines an invariant line in the
-restriction of the ambient `n`th exterior-power representation, where `n = Module.finrank k W`.
-The carrier is the image of the `n`th exterior power of the subrepresentation, with no basis
-choices: its top exterior power when the subrepresentation is finite-dimensional, and the
-zeroth exterior power (the junk value `n = 0`) otherwise. -/
+restriction of the ambient $`n`th exterior-power representation, where $`n` is
+{name}`Module.finrank` of $`W` over $`k`. The carrier is the image of the $`n`th exterior power of
+the subrepresentation, with no basis choices: its top exterior power when the subrepresentation is
+finite-dimensional, and the zeroth exterior power (the junk value $`n = 0`) otherwise. -/
 theorem exists_line_corestrict_exteriorPower (f : H →ₐc[k] K) :
     letI : Comodule k K M := Comodule.Corestrict f.toCoalgHom
     ∀ W : Subcomodule k K M,

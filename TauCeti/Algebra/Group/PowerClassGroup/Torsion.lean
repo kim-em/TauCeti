@@ -9,11 +9,13 @@ public import Mathlib.GroupTheory.Torsion
 public import TauCeti.Algebra.Group.PowerClassGroup.Basic
 import TauCeti.GroupTheory.QuotientGroup.PowMonoidHom
 
+set_option doc.verso true
+
 /-!
 # Power classes modulo torsion
 
 Counting power classes in the torsion-free quotient of a commutative group measures the
-contribution of the non-torsion part. The count takes values in `ℕ∞` so that infinite
+contribution of the non-torsion part. The count takes values in {lean}`ℕ∞` so that infinite
 quotients exceed every finite bound.
 -/
 
@@ -25,7 +27,7 @@ namespace TauCeti
 
 variable (A : Type*) [CommGroup A]
 
-/-- The number of `n`-th power classes after removing the torsion of `A`. -/
+/-- The number of {lean}`n`-th power classes after removing the torsion of {lean}`A`. -/
 noncomputable def powerClassCardModTorsion (n : ℕ) : ℕ∞ :=
   ENat.card (powerClassQuotient (A ⧸ torsion A) n)
 

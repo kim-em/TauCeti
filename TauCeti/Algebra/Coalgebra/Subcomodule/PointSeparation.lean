@@ -10,39 +10,44 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Submodule
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting subcomodules on geometric points
 
-Let `C` be a reduced commutative algebra of finite type over a field `k`, equipped with a
-coalgebra structure, and let `M` be a right `C`-comodule. A `k`-submodule `N` of `M` is a
+Let $`C` be a reduced commutative algebra of finite type over a field $`k`, equipped with a
+coalgebra structure, and let $`M` be a right $`C`-comodule. A $`k`-submodule $`N` of $`M` is a
 subcomodule if its scalar extension is
-preserved by every point of `C` valued in an algebraically closed extension of `k`.
+preserved by every point of $`C` valued in an algebraically closed extension of $`k`.
 
-The substantive direction is descent from pointwise stability. For `m ∈ N`, apply the quotient
-map `M ⟶ M/N` to `coact m`. Every coordinate of the resulting tensor vanishes at every
-geometric point, because the corresponding point action preserves the scalar extension of `N`.
-Reduced finite-type point separation makes every coordinate zero. Right exactness of tensor
-product then identifies `coact m` with a tensor in `N ⊗ C`.
+The substantive direction is descent from pointwise stability. For $`m \in N`, apply the quotient
+map $`M \longrightarrow M/N` to $`\operatorname{coact}(m)`. Every coordinate of the resulting tensor
+vanishes at every geometric point, because the corresponding point action preserves the scalar
+extension of $`N`. Reduced finite-type point separation makes every coordinate zero. Right exactness
+of tensor product then identifies $`\operatorname{coact}(m)` with a tensor in $`N \otimes C`.
 
-For example, `TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule` uses
-`TauCeti.Subcomodule.ofEndOfPointStable` to show that the invariants of a normal closed subgroup
-form a subcomodule of the ambient representation.
+For example,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Invariants")}`TauCeti.HopfIdeal.IsNormal.weightSpaceOneSubcomodule`
+uses {forward}`TauCeti.Subcomodule.ofEndOfPointStable` to show that the invariants of a normal
+closed subgroup form a subcomodule of the ambient representation.
 
 ## Main declarations
 
-* `Submodule.coact_mem_range_of_forall_endOfPoint_tmul_mem_baseChange`: pointwise
+* {forward}`Submodule.coact_mem_range_of_forall_endOfPoint_tmul_mem_baseChange`: pointwise
   stability implies the tensor-product stability condition defining a subcomodule.
-* `TauCeti.Subcomodule.ofEndOfPointStable`: promote a point-stable submodule to a subcomodule.
-* `TauCeti.Subcomodule.endOfPoint_mapsTo_baseChange`: every algebra-valued point preserves
+* {forward}`TauCeti.Subcomodule.ofEndOfPointStable`: promote a point-stable submodule to a
+  subcomodule.
+* {forward}`TauCeti.Subcomodule.endOfPoint_mapsTo_baseChange`: every algebra-valued point preserves
   the scalar extension of a subcomodule.
-* `TauCeti.Subcomodule.lid_rTensor_endOfPoint_mem`: contracting the action of an
+* {forward}`TauCeti.Subcomodule.lid_rTensor_endOfPoint_mem`: contracting the action of an
   algebra-valued point against a linear functional preserves every subcomodule.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.2.
 -/
 
 public section
@@ -66,8 +71,8 @@ variable [Field K] [Algebra k K] [IsAlgClosed K]
 /-- If every geometric point preserves the scalar extension of a submodule, the coaction of
 each element of that submodule belongs to its tensor product with the coefficient coalgebra.
 
-It is enough to test the pure tensors `1 ⊗ m`: the point action is linear over the value field,
-so this is equivalent to preservation of the whole scalar-extended submodule. -/
+It is enough to test the pure tensors $`1 \otimes m`: the point action is linear over the value
+field, so this is equivalent to preservation of the whole scalar-extended submodule. -/
 theorem coact_mem_range_of_forall_endOfPoint_tmul_mem_baseChange
     (N : Submodule k M)
     (hN : ∀ (g : C →ₐ[k] K) {m : M}, m ∈ N →

@@ -8,37 +8,41 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Decomposition
 import TauCeti.Algebra.Coalgebra.Subcoalgebra.Map
 import TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomodules of the regular comodule of a group-like-spanned coalgebra
 
-Let `C` be a coalgebra over a field `k` that is spanned by its group-like elements, such as a
+Let $`C` be a coalgebra over a field $`k` that is spanned by its group-like elements, such as a
 group algebra. A weight vector of the regular comodule is a scalar multiple of its weight, so the
-weight decomposition of a subcomodule `N` of the regular comodule writes every element of `N` as
-a combination of group-like elements lying in `N`. Hence `N` is spanned by the group-like
-elements it contains. This applies in particular to every subcoalgebra of `C`, and to the image
-of an injective coalgebra morphism into `C`: a coalgebra that embeds in a group-like-spanned
+weight decomposition of a subcomodule $`N` of the regular comodule writes every element of $`N` as
+a combination of group-like elements lying in $`N`. Hence $`N` is spanned by the group-like
+elements it contains. This applies in particular to every subcoalgebra of $`C`, and to the image
+of an injective coalgebra morphism into $`C`: a coalgebra that embeds in a group-like-spanned
 coalgebra is itself spanned by its group-like elements.
 
 For a commutative Hopf algebra this is the coordinate form of the fact that a quotient group of
 a diagonalizable group is diagonalizable: the coordinate ring of the quotient is a Hopf
 subalgebra of a group algebra.
 
-The field hypothesis cannot be weakened to a domain: in the group coalgebra `ℤ[G]` the
-submodule `2ℤ • g` is a subcomodule of the regular comodule that contains no group-like element.
+The field hypothesis cannot be weakened to a domain: in the group coalgebra $`\mathbb{Z}[G]` the
+submodule $`2\mathbb{Z} \cdot g` is a subcomodule of the regular comodule that contains no
+group-like element.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.toSubmodule_eq_span_groupLike`: a subcomodule of the regular comodule of a
-  group-like-spanned coalgebra is spanned by the group-like elements it contains.
-* `TauCeti.Subcoalgebra.groupLikeSetSpan_setOf_mem`: a subcoalgebra of a group-like-spanned
+* {forward}`TauCeti.Subcomodule.toSubmodule_eq_span_groupLike`: a subcomodule of the regular
+  comodule of a group-like-spanned coalgebra is spanned by the group-like elements it contains.
+* {forward}`TauCeti.Subcoalgebra.groupLikeSetSpan_setOf_mem`: a subcoalgebra of a group-like-spanned
   coalgebra is the subcoalgebra spanned by the group-like elements it contains.
-* `CoalgHom.groupLikeSetSpan_eq_top_of_injective`: the source of an injective coalgebra morphism
-  into a group-like-spanned coalgebra is spanned by its group-like elements.
+* {forward}`CoalgHom.groupLikeSetSpan_eq_top_of_injective`: the source of an injective coalgebra
+  morphism into a group-like-spanned coalgebra is spanned by its group-like elements.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(c).
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(c).
 -/
 
 public section
@@ -51,8 +55,8 @@ variable {k : Type u} {C : Type v} [Field k] [AddCommGroup C] [Module k C] [Coal
 
 namespace Subcomodule
 
-/-- **A subcomodule of the regular comodule of a group-like-spanned coalgebra over a field is
-spanned by the group-like elements it contains.** -/
+/-- *A subcomodule of the regular comodule of a group-like-spanned coalgebra over a field is
+spanned by the group-like elements it contains.* -/
 theorem toSubmodule_eq_span_groupLike
     (hC : Subcoalgebra.groupLikeSetSpan (R := k) (C := C) Set.univ = ⊤) (N : Subcomodule k C C) :
     N.toSubmodule = Submodule.span k ((↑) '' {g : GroupLike k C | (g : C) ∈ N}) := by
@@ -70,8 +74,8 @@ end Subcomodule
 
 namespace Subcoalgebra
 
-/-- **A subcoalgebra of a group-like-spanned coalgebra over a field is spanned by the group-like
-elements it contains.** -/
+/-- *A subcoalgebra of a group-like-spanned coalgebra over a field is spanned by the group-like
+elements it contains.* -/
 theorem groupLikeSetSpan_setOf_mem
     (hC : groupLikeSetSpan (R := k) (C := C) Set.univ = ⊤) (D : Subcoalgebra k C) :
     groupLikeSetSpan {g : GroupLike k C | (g : C) ∈ D} = D := by
@@ -89,9 +93,9 @@ namespace CoalgHom
 variable {k A B : Type*} [Field k] [AddCommGroup A] [AddCommGroup B] [Module k A] [Module k B]
   [Coalgebra k A] [Coalgebra k B]
 
-/-- **A coalgebra over a field that embeds in a group-like-spanned coalgebra is spanned by its
-group-like elements.** This is the counterpart for injective morphisms of
-`CoalgHom.groupLikeSetSpan_eq_top_of_surjective`. -/
+/-- *A coalgebra over a field that embeds in a group-like-spanned coalgebra is spanned by its
+group-like elements.* This is the counterpart for injective morphisms of
+{name}`CoalgHom.groupLikeSetSpan_eq_top_of_surjective`. -/
 theorem groupLikeSetSpan_eq_top_of_injective (f : A →ₗc[k] B) (hf : Function.Injective f)
     (hB : TauCeti.Subcoalgebra.groupLikeSetSpan (R := k) (C := B) Set.univ = ⊤) :
     TauCeti.Subcoalgebra.groupLikeSetSpan (R := k) (C := A) Set.univ = ⊤ := by

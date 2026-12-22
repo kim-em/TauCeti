@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Basic.Countable.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Countable` is preserved by `Additive` and `Multiplicative`
+# {name}`Countable` is preserved by {name}`Additive` and {name}`Multiplicative`
 
-Mathlib provides `Finite (Additive α)` and `Finite (Multiplicative α)` in
-`Mathlib/Algebra/Group/TypeTags/Finite.lean`, but no `Countable` counterparts. This file supplies
-those instances.
+Mathlib provides {forward_lean}`Finite (Additive α)` and {forward_lean}`Finite (Multiplicative α)`
+in {module -checked}`Mathlib.Algebra.Group.TypeTags.Finite`, but no {name}`Countable` counterparts.
+This file supplies those instances.
 
 ## Main results
 
-* `Additive.instCountable`: `Additive α` is countable whenever `α` is.
-* `Multiplicative.instCountable`: `Multiplicative α` is countable whenever `α` is.
+* {forward}`Additive.instCountable`: {forward_lean}`Additive α` is countable whenever $`\alpha` is.
+* {forward}`Multiplicative.instCountable`: {forward_lean}`Multiplicative α` is countable whenever
+  $`\alpha` is.
 -/
 
 public section
 
-/-- `Additive` preserves countability. -/
+/-- {name}`Additive` preserves countability. -/
 instance Additive.instCountable {α : Type*} [Countable α] : Countable (Additive α) :=
   Additive.toMul.injective.countable
 
-/-- `Multiplicative` preserves countability. -/
+/-- {name}`Multiplicative` preserves countability. -/
 instance Multiplicative.instCountable {α : Type*} [Countable α] : Countable (Multiplicative α) :=
   Multiplicative.toAdd.injective.countable
 

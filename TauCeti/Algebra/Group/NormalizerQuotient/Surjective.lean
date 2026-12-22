@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Algebra.Group.NormalizerQuotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Normalizer quotients under surjective homomorphisms
 
-For a surjection `f : G →* K` and subgroups `H ≤ G`, `L ≤ K` with
-`L.comap f = H`, the normalizer quotients of `H` and `L` are canonically
-isomorphic. The kernel of `f` is absorbed by `H`, so no injectivity assumption
-is needed. This permits computing a torus normalizer quotient before taking
-a central quotient of its ambient group.
+For a surjection $`f` from $`G` to $`K` (a group homomorphism, {name}`MonoidHom`) and subgroups
+$`H \le G`, $`L \le K` with $`f^{-1}(L) = H` (that is, {name}`Subgroup.comap` of $`L` along $`f` is
+$`H`), the normalizer quotients of $`H` and $`L` are canonically isomorphic. The kernel of $`f` is
+absorbed by $`H`, so no injectivity assumption is needed. This permits computing a torus normalizer
+quotient before taking a central quotient of its ambient group.
 
-The construction uses Mathlib's `Subgroup.comap_normalizer_eq_of_surjective`
-and the universal property of `Subgroup.normalizerQuotient`.
+The construction uses Mathlib's {name}`Subgroup.comap_normalizer_eq_of_surjective`
+and the universal property of {name}`Subgroup.normalizerQuotient`.
 -/
 
 public section

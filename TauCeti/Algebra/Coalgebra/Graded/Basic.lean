@@ -9,25 +9,30 @@ public import Mathlib.RingTheory.Coalgebra.Equiv
 public import TauCeti.Algebra.Coalgebra.BaseChange
 public import TauCeti.Algebra.Module.GradedModule.Dual.TensorProduct
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coalgebras, counit-coproduct degree behavior, and base change
 
-This file develops Frobenius-free homogeneity properties for `ℤ`-graded coalgebras over a
-commutative semiring `R`: evenness of counit degree on nontrivial even-supported coalgebras,
-counit degree `-d` from coproduct degree `d`, invariance under degree-zero coalgebra equivalences,
+This file develops Frobenius-free homogeneity properties for $`\mathbb{Z}`-graded coalgebras over a
+commutative semiring $`R`: evenness of counit degree on nontrivial even-supported coalgebras,
+counit degree $`-d` from coproduct degree $`d`, invariance under degree-zero coalgebra equivalences,
 and compatibility with tensor products and scalar extension over both trivially graded and
-`ℤ`-graded base algebras `S`.
+$`\mathbb{Z}`-graded base algebras $`S`.
 
 ## Main results
 
-* `Coalgebra.exists_eq_neg_two_mul_of_parityGrading_one_eq_bot_of_isHomogeneous_counit`,
-  `Coalgebra.isHomogeneous_counit_of_isHomogeneous_comul`.
-* `LinearEquiv.isHomogeneous_counit_iff`, `CoalgEquiv.isHomogeneous_counit_iff`,
-  `CoalgEquiv.isHomogeneous_comul_iff`.
-* `Coalgebra.isHomogeneous_counit_tensorProduct`, `Coalgebra.isHomogeneous_comul_tensorProduct`,
-  `Coalgebra.isHomogeneous_counit_baseChange`, `Coalgebra.isHomogeneous_comul_baseChange`,
-  `Coalgebra.isHomogeneous_restrictScalars_counit_baseChange`.
+* {forward}`Coalgebra.exists_eq_neg_two_mul_of_parityGrading_one_eq_bot_of_isHomogeneous_counit`,
+  {forward}`Coalgebra.isHomogeneous_counit_of_isHomogeneous_comul`.
+* {forward}`LinearEquiv.isHomogeneous_counit_iff`, {forward}`CoalgEquiv.isHomogeneous_counit_iff`,
+  {forward}`CoalgEquiv.isHomogeneous_comul_iff`.
+* {forward}`Coalgebra.isHomogeneous_counit_tensorProduct`,
+  {forward}`Coalgebra.isHomogeneous_comul_tensorProduct`,
+  {forward}`Coalgebra.isHomogeneous_counit_baseChange`,
+  {forward}`Coalgebra.isHomogeneous_comul_baseChange`,
+  {forward}`Coalgebra.isHomogeneous_restrictScalars_counit_baseChange`.
 -/
 
 public section
@@ -37,8 +42,8 @@ noncomputable section
 open scoped DirectSum TensorProduct
 open TauCeti
 
-/-- On a nontrivial internally `ℤ`-graded coalgebra supported in even degrees, any homogeneous
-degree `d` of the counit is even (`d = -2 * c`). -/
+/-- On a nontrivial internally $`\mathbb{Z}`-graded coalgebra supported in even degrees, any
+homogeneous degree {lean}`d` of the counit is even ($`d = -2 \cdot c`). -/
 theorem Coalgebra.exists_eq_neg_two_mul_of_parityGrading_one_eq_bot_of_isHomogeneous_counit
     {R A : Type*} [CommSemiring R] [AddCommMonoid A] [Nontrivial A] [Module R A]
     (𝒜 : ℤ → Submodule R A) [DirectSum.Decomposition 𝒜] [Coalgebra R A]
@@ -88,8 +93,9 @@ private theorem rid_lTensor_counitPiece_comul {R A : Type*} [CommSemiring R] [Ad
     DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component, Submodule.coe_subtype]
   exact DirectSum.decompose_of_mem_same G.piece ha
 
-/-- On any internally `ℤ`-graded coalgebra, if `comul` is homogeneous of degree `d`, then `counit`
-is homogeneous of degree `-d`. -/
+/-- On any internally $`\mathbb{Z}`-graded coalgebra, if
+{name (full := CoalgebraStruct.comul)}`comul` is homogeneous of degree {lean}`d`, then
+{name (full := CoalgebraStruct.counit)}`counit` is homogeneous of degree $`-d`. -/
 theorem Coalgebra.isHomogeneous_counit_of_isHomogeneous_comul {R A : Type*} [CommSemiring R]
     [AddCommMonoid A] [Module R A] [Coalgebra R A] (G : InternalGrading R A ℤ) {d : ℤ}
     (hΔ : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := A)) G.piece
@@ -124,7 +130,7 @@ variable {R A B : Type*} [CommSemiring R] [AddCommMonoid A] [AddCommMonoid B]
   [CoalgebraStruct R A] [CoalgebraStruct R B]
 
 /-- A counit-preserving degree-zero linear equivalence preserves homogeneity of the counit at any
-degree `d`. -/
+degree {lean}`d`. -/
 theorem LinearEquiv.isHomogeneous_counit_iff (e : A ≃ₗ[R] B)
     (he_hom : LinearMap.IsHomogeneous e.toLinearMap 𝒜 ℬ 0)
     (he_counit : ∀ a, Coalgebra.counit (R := R) (e a) = Coalgebra.counit (R := R) a) (d : ℤ) :
@@ -142,7 +148,8 @@ theorem LinearEquiv.isHomogeneous_counit_iff (e : A ≃ₗ[R] B)
   · simpa [← he_counit (e.symm b)] using hA p (e.symm b) (by simpa using hsymm.map_mem hb)
   · simpa [he_counit a] using hB p (e a) (by simpa using he_hom.map_mem ha)
 
-/-- A degree-zero coalgebra equivalence preserves homogeneity of the counit at any degree `d`. -/
+/-- A degree-zero coalgebra equivalence preserves homogeneity of the counit at any degree {lean}`d`.
+-/
 theorem CoalgEquiv.isHomogeneous_counit_iff (e : A ≃ₗc[R] B)
     (he_hom : LinearMap.IsHomogeneous (LinearMap.ofClass e) 𝒜 ℬ 0) (d : ℤ) :
     LinearMap.IsHomogeneous (Coalgebra.counit (R := R) (A := A)) 𝒜
@@ -167,8 +174,8 @@ private theorem CoalgEquiv.isHomogeneous_comul_imp (e : A ≃ₗc[R] B)
     LinearMap.ext fun _ => by simp [CoalgHomClass.map_comp_comul_apply]
   rw [hB_eq]; simpa using (he.tensorProduct he).comp (hA.comp hsymm)
 
-/-- A degree-zero coalgebra equivalence between internally `ℤ`-graded coalgebras preserves
-homogeneity of the coproduct at any degree `d`. -/
+/-- A degree-zero coalgebra equivalence between internally $`\mathbb{Z}`-graded coalgebras preserves
+homogeneity of the coproduct at any degree {lean}`d`. -/
 theorem CoalgEquiv.isHomogeneous_comul_iff (e : A ≃ₗc[R] B)
     (he_hom : LinearMap.IsHomogeneous (LinearMap.ofClass e) 𝒜 ℬ 0) (d : ℤ) :
     LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := A)) 𝒜
@@ -199,8 +206,9 @@ variable {R A B : Type*} [CommSemiring R] [AddCommMonoid A] [AddCommMonoid B]
   [Module R A] [Module R B] [CoalgebraStruct R A] [CoalgebraStruct R B]
   (GA : InternalGrading R A ℤ) (GB : InternalGrading R B ℤ) {dA dB : ℤ}
 
-/-- On a tensor product `A ⊗[R] B` of internally `ℤ`-graded coalgebras, homogeneous counits of
-degrees `dA` and `dB` tensor to a homogeneous counit of degree `dA + dB`. -/
+/-- On a tensor product $`A \otimes_{R} B` of internally $`\mathbb{Z}`-graded coalgebras,
+homogeneous counits of degrees {lean}`dA` and {lean}`dB` tensor to a homogeneous counit of degree
+{lean}`dA + dB`. -/
 theorem Coalgebra.isHomogeneous_counit_tensorProduct
     (hA : LinearMap.IsHomogeneous (Coalgebra.counit (R := R) (A := A)) GA.piece
       (trivialGrading R R) dA)
@@ -214,8 +222,9 @@ theorem Coalgebra.isHomogeneous_counit_tensorProduct
     ((GA.mem_dualPiece_iff_isHomogeneous_trivialGrading dA _).mpr hA)
     ((GB.mem_dualPiece_iff_isHomogeneous_trivialGrading dB _).mpr hB)
 
-/-- On a tensor product `A ⊗[R] B` of internally `ℤ`-graded coalgebras, homogeneous coproducts of
-degrees `dA` and `dB` tensor to a homogeneous coproduct of degree `dA + dB`. -/
+/-- On a tensor product $`A \otimes_{R} B` of internally $`\mathbb{Z}`-graded coalgebras,
+homogeneous coproducts of degrees {lean}`dA` and {lean}`dB` tensor to a homogeneous coproduct of
+degree {lean}`dA + dB`. -/
 theorem Coalgebra.isHomogeneous_comul_tensorProduct
     (hA : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := A)) GA.piece
       (GA.tensorProduct GA).piece dA)
@@ -239,8 +248,8 @@ section BaseChange
 variable {R S A : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid A] [Module R A] [CoalgebraStruct R A]
 
-/-- Extending scalars from `R` to a trivially graded commutative `R`-algebra `S` preserves
-homogeneity of the counit for `Submodule.baseChange`. -/
+/-- Extending scalars from {lean}`R` to a trivially graded commutative {lean}`R`-algebra {lean}`S`
+preserves homogeneity of the counit for {name}`Submodule.baseChange`. -/
 theorem Coalgebra.isHomogeneous_counit_baseChange (𝒜 : ℤ → Submodule R A) {d : ℤ}
     (hε : LinearMap.IsHomogeneous (Coalgebra.counit (R := R) (A := A)) 𝒜
       (trivialGrading R R) d) :
@@ -256,8 +265,9 @@ theorem Coalgebra.isHomogeneous_counit_baseChange (𝒜 : ℤ → Submodule R A)
           ((mem_trivialGrading_iff R R).mp (hε.map_mem ha)).resolve_left hp]
       exact (mem_trivialGrading_iff S S).mpr (Or.inr (LinearMap.mem_ker.mp (hle hz)))
 
-/-- Extending scalars of an internally `ℤ`-graded `R`-coalgebra `A` from `R` to a trivially graded
-commutative `R`-algebra `S` preserves homogeneity of the coproduct for `Submodule.baseChange`. -/
+/-- Extending scalars of an internally $`\mathbb{Z}`-graded {lean}`R`-coalgebra {lean}`A` from
+{lean}`R` to a trivially graded commutative {lean}`R`-algebra {lean}`S` preserves homogeneity of the
+coproduct for {name}`Submodule.baseChange`. -/
 theorem Coalgebra.isHomogeneous_comul_baseChange (𝒜 : ℤ → Submodule R A)
     [DirectSum.Decomposition 𝒜] {d : ℤ}
     (hΔ : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := A)) 𝒜
@@ -287,9 +297,10 @@ theorem Coalgebra.isHomogeneous_comul_baseChange (𝒜 : ℤ → Submodule R A)
     (by simpa [GSA] using Submodule.tmul_mem_baseChange_of_mem (1 : S) ha₁)
     (by simpa [GSA] using Submodule.tmul_mem_baseChange_of_mem (1 : S) ha₂)
 
-/-- Extending scalars along a `ℤ`-graded commutative `R`-algebra `S`: if the counit of `A` has
-degree `d` into `trivialGrading R R`, then the `S`-linear counit of `S ⊗[R] A` viewed over `R` is
-homogeneous of degree `d` from the total-degree grading of `S ⊗[R] A` into `𝒮`. -/
+/-- Extending scalars along a $`\mathbb{Z}`-graded commutative {lean}`R`-algebra {lean}`S`: if the
+counit of {lean}`A` has degree {lean}`d` into {lean}`trivialGrading R R`, then the {lean}`S`-linear
+counit of $`S \otimes_{R} A` viewed over {lean}`R` is homogeneous of degree {lean}`d` from the
+total-degree grading of $`S \otimes_{R} A` into {lean}`𝒮`. -/
 theorem Coalgebra.isHomogeneous_restrictScalars_counit_baseChange
     (𝒮 : ℤ → Submodule R S) [DirectSum.Decomposition 𝒮]
     (𝒜 : ℤ → Submodule R A) [DirectSum.Decomposition 𝒜] {d : ℤ}

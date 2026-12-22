@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 
 import TauCeti.Algebra.FreeAlgebra
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of free algebras
 

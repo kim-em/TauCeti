@@ -7,40 +7,45 @@ module
 
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import TauCeti.Algebra.Colimit.DirectLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelianization commutes with directed colimits of groups
 
-For a directed system of groups `G i` with transition homomorphisms `f i j h : G i →* G j`, the
-abelianizations `Abelianization (G i)` form a directed system along the induced homomorphisms
-`Group.Abelianization.map (f i j h)`. Its direct limit is the abelianization of the direct limit of
-the `G i` (`TauCeti.DirectLimit.abelianizationEquiv`): both are the universal commutative group
-receiving compatible homomorphisms from the `G i`.
+For a directed system of groups $`G(i)` with transition homomorphisms $`f(i, j, h)`, a group
+homomorphism from $`G(i)` to $`G(j)`, the abelianizations {name}`Group.Abelianization` of $`G(i)`
+form a directed system along the induced homomorphisms {name}`Group.Abelianization.map` applied to
+$`f(i, j, h)`. Its direct limit is the abelianization of the direct limit of the $`G(i)`
+({forward}`TauCeti.DirectLimit.abelianizationEquiv`): both are the universal commutative group
+receiving compatible homomorphisms from the $`G(i)`.
 
 Consequently the commutator subgroup of the direct limit is the union of the images of the
-commutator subgroups of the components (`TauCeti.DirectLimit.commutator_eq_iSup_map`), and an
-element coming from `G i` is a product of commutators in the direct limit exactly when its image
-in some later `G j` is a product of commutators there
-(`TauCeti.DirectLimit.Monoid.of_mem_commutator_iff`).
+commutator subgroups of the components ({forward}`TauCeti.DirectLimit.commutator_eq_iSup_map`), and
+an element coming from $`G(i)` is a product of commutators in the direct limit exactly when its
+image in some later $`G(j)` is a product of commutators there
+({forward}`TauCeti.DirectLimit.Monoid.of_mem_commutator_iff`).
 
-The main application is to algebraic `K₁`, the abelianization of the stable general linear
-group `GL_∞(A)`, which is the direct limit of the groups `GL (Fin n) A`. By the results here,
-`K₁(A)` is the direct limit of the abelianizations of the `GL (Fin n) A`
-(`TauCeti.AlgebraicK1.directLimitAbelianizationEquiv`).
+The main application is to algebraic $`K_1`, the abelianization of the stable general linear group
+$`\operatorname{GL}_{\infty}(A)`, which is the direct limit of the groups
+$`\operatorname{GL}(\operatorname{Fin}(n), A)`. By the results here, $`K_1(A)` is the direct limit
+of the abelianizations of the $`\operatorname{GL}(\operatorname{Fin}(n), A)`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable")}`TauCeti.AlgebraicK1.directLimitAbelianizationEquiv`).
 
 ## Main declarations
 
-* `TauCeti.DirectLimit.abelianizationEquiv`: the abelianization of a directed colimit of groups
-  is the directed colimit of their abelianizations.
-* `TauCeti.DirectLimit.Monoid.of_mem_commutator_iff`: membership in the commutator subgroup of a
-  directed colimit of groups is decided at a finite stage.
-* `TauCeti.DirectLimit.commutator_eq_iSup_map`: the commutator subgroup of a directed colimit of
-  groups is the supremum of the images of the commutator subgroups of the components.
+* {forward}`TauCeti.DirectLimit.abelianizationEquiv`: the abelianization of a directed colimit of
+  groups is the directed colimit of their abelianizations.
+* {forward}`TauCeti.DirectLimit.Monoid.of_mem_commutator_iff`: membership in the commutator subgroup
+  of a directed colimit of groups is decided at a finite stage.
+* {forward}`TauCeti.DirectLimit.commutator_eq_iSup_map`: the commutator subgroup of a directed
+  colimit of groups is the supremum of the images of the commutator subgroups of the components.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §3.
-* C. Weibel, *The K-book*, Graduate Studies in Mathematics 145 (2013), Chapter III, §1.
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §3.
+* C. Weibel, _The K-book_, Graduate Studies in Mathematics 145 (2013), Chapter III, §1.
 -/
 
 public section
@@ -71,8 +76,8 @@ instance directedSystem_abelianization :
 
 variable [IsDirectedOrder ι] [Nonempty ι]
 
-/-- **Abelianization commutes with directed colimits.** The abelianization of the direct limit of
-a directed system of groups is the direct limit of their abelianizations, the class of `x : G i`
+/-- *Abelianization commutes with directed colimits.* The abelianization of the direct limit of
+a directed system of groups is the direct limit of their abelianizations, the class of $`x \in G(i)`
 going to the class of its abelianization. -/
 def abelianizationEquiv :
     Group.Abelianization (DirectLimit G f) ≃*
@@ -88,28 +93,31 @@ def abelianizationEquiv :
       exact congrArg (Group.Abelianization.map · x) (MonoidHom.ext (Monoid.of_f h)))
     (by ext; simp) (by ext; simp)
 
-/-- The abelianization of a direct limit sends the class of `x : G i` to the class in the direct
-limit of the abelianization of `x`. -/
+/-- The abelianization of a direct limit sends the class of {lean}`x : G i` to the class in the
+direct limit of the abelianization of {lean}`x`. -/
 theorem abelianizationEquiv_of (i : ι) (x : G i) :
     abelianizationEquiv G f (Group.Abelianization.of (Monoid.of G f i x)) =
       Monoid.of _ _ i (Group.Abelianization.of x) := by
   simp [abelianizationEquiv]
 
-/-- `abelianizationEquiv_of`, in terms of the classes `⟦⟨i, x⟩⟧` of the direct limits. -/
+/-- {name}`abelianizationEquiv_of`, in terms of the classes $`[\langle i, x \rangle]` of the direct
+limits. -/
 @[simp]
 theorem abelianizationEquiv_mk (i : ι) (x : G i) :
     abelianizationEquiv G f (Group.Abelianization.of ⟦⟨i, x⟩⟧) =
       ⟦⟨i, Group.Abelianization.of x⟩⟧ := by
   simpa only [Monoid.of_apply] using abelianizationEquiv_of G f i x
 
-/-- The inverse of `abelianizationEquiv` sends the class of `x : Group.Abelianization (G i)` to its
-image along the canonical homomorphism `G i →* DirectLimit G f`. -/
+/-- The inverse of {name}`abelianizationEquiv` sends the class of
+{lean}`x : Group.Abelianization (G i)` to its image along the canonical homomorphism
+{lean}`G i →* DirectLimit G f`. -/
 theorem abelianizationEquiv_symm_of (i : ι) (x : Group.Abelianization (G i)) :
     (abelianizationEquiv G f).symm (Monoid.of _ _ i x) =
       Group.Abelianization.map (Monoid.of G f i) x := by
   simp [abelianizationEquiv]
 
-/-- `abelianizationEquiv_symm_of`, in terms of the classes `⟦⟨i, x⟩⟧` of the direct limit. -/
+/-- {name}`abelianizationEquiv_symm_of`, in terms of the classes $`[\langle i, x \rangle]` of the
+direct limit. -/
 @[simp]
 theorem abelianizationEquiv_symm_mk (i : ι) (x : Group.Abelianization (G i)) :
     (abelianizationEquiv G f).symm ⟦⟨i, x⟩⟧ = Group.Abelianization.map (Monoid.of G f i) x := by
@@ -117,8 +125,8 @@ theorem abelianizationEquiv_symm_mk (i : ι) (x : Group.Abelianization (G i)) :
 
 variable {G f}
 
-/-- An element coming from `G i` is a product of commutators in the direct limit exactly when its
-image in some later `G j` is a product of commutators there. -/
+/-- An element coming from {lean}`G i` is a product of commutators in the direct limit exactly when
+its image in some later $`G(j)` is a product of commutators there. -/
 theorem Monoid.of_mem_commutator_iff {i : ι} {x : G i} :
     Monoid.of G f i x ∈ commutator (DirectLimit G f) ↔
       ∃ j, ∃ h : i ≤ j, f i j h x ∈ commutator (G j) := by

@@ -9,25 +9,27 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hochschild.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 
+set_option doc.verso true
+
 /-!
 # The positive-arity suspended Hochschild complex
 
-The degree-`p` cochains are the degree-`p` linear maps `Tᶜ(sA) → sA`. Since the source is a
+The degree-$`p` cochains are the degree-$`p` linear maps $`T^c(sA) \to sA`. Since the source is a
 direct sum over positive tensor lengths, a cochain includes an arbitrary family of Taylor
 components, not merely a finitely supported family. The differential is the Gerstenhaber
 commutator with the Taylor map of the A-infinity algebra. This file packages the existing
 square-zero differential as a cochain complex of ground-ring modules and the Gerstenhaber
 bracket as a bilinear map of the appropriate degree.
 
-Degrees here are suspended degrees: an unsuspended arity-`n` map of internal degree `r` has
-cochain degree `r + n - 1`. In particular the A-infinity structure has degree one. These are
+Degrees here are suspended degrees: an unsuspended arity-$`n` map of internal degree $`r` has
+cochain degree $`r + n - 1`. In particular the A-infinity structure has degree one. These are
 positive-arity cochains, not the full Hochschild complex, which also has arity-zero cochains.
 No characteristic-zero hypothesis is needed.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* M. Gerstenhaber, *The cohomology structure of an associative ring*.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* M. Gerstenhaber, _The cohomology structure of an associative ring_.
 -/
 
 public section
@@ -45,7 +47,7 @@ universe uR uA
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   (𝒜 : AInfinityAlgebra R A)
 
-/-- The submodule of positive-arity suspended Hochschild cochains of degree `p`. -/
+/-- The submodule of positive-arity suspended Hochschild cochains of degree {lean}`p`. -/
 def cochains (p : ℤ) : Submodule R (ReducedTensorWords R A →ₗ[R] A) :=
   LinearMap.homogeneousSubmodule (S := R) (gradedPiece (𝒜.grading.shift 1))
     (𝒜.grading.shift 1).piece p
@@ -56,7 +58,7 @@ theorem mem_cochains {p : ℤ} {F : ReducedTensorWords R A →ₗ[R] A} :
       (𝒜.grading.shift 1).piece p := by
   rw [cochains, LinearMap.mem_homogeneousSubmodule]
 
-/-- The suspended Taylor map of the `A∞` algebra is a cochain of degree one. -/
+/-- The suspended Taylor map of the $`A_\infty` algebra is a cochain of degree one. -/
 theorem taylor_mem_cochains : 𝒜.taylor ∈ cochains 𝒜 1 :=
   (mem_cochains 𝒜).2 (𝒜.taylor_isSuspension.isHomogeneous 𝒜.m_degree)
 
@@ -82,7 +84,7 @@ theorem d_d (p q r : ℤ) (hpq : p + 1 = q) (hqr : q + 1 = r) (F : cochains 𝒜
   simp only [coe_d, ZeroMemClass.coe_zero, ← hpq, add_comm p 1]
   exact 𝒜.hochschildDifferential_hochschildDifferential ((mem_cochains 𝒜).mp F.property)
 
-/-- The positive-arity suspended Hochschild cochain complex, with differential `[m, -]`.
+/-- The positive-arity suspended Hochschild cochain complex, with differential $`[m, -]`.
 The abbreviation retains the degreewise cochain carriers. -/
 abbrev complex : CochainComplex (ModuleCat R) ℤ :=
   CochainComplex.of (fun p ↦ ModuleCat.of R (cochains 𝒜 p))
@@ -99,7 +101,7 @@ theorem complex_d (p q : ℤ) (h : p + 1 = q) :
     (fun p ↦ ModuleCat.ofHom (d 𝒜 p (p + 1) rfl)) p
 
 /-- The Gerstenhaber bracket of homogeneous cochains, bilinear and of summed degree.
-As with `d`, the equality permits an arbitrary normalized output index. -/
+As with {name}`d`, the equality permits an arbitrary normalized output index. -/
 def bracket {p q n : ℤ} (h : p + q = n) :
     cochains 𝒜 p →ₗ[R] cochains 𝒜 q →ₗ[R] cochains 𝒜 n :=
   LinearMap.mk₂ R

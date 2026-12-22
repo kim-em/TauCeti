@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.WithOne.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining an identity to a semigroup action
 
-An action of a semigroup `S` on `X` extends to a monoid action of `WithOne S`, the adjoined
-identity acting trivially (`TauCeti.instMulActionWithOne`). A condition on the parameter maps that
-holds for the identity map then holds for every element of `WithOne S` exactly when it holds for
-every element of `S` (`TauCeti.forall_withOne_smul_iff`).
+An action of a semigroup $`S` on $`X` extends to a monoid action of {forward_lean}`WithOne S`, the
+adjoined identity acting trivially ({forward}`TauCeti.instMulActionWithOne`). A condition on the
+parameter maps that holds for the identity map then holds for every element of
+{forward_lean}`WithOne S` exactly when it holds for every element of $`S`
+({forward}`TauCeti.forall_withOne_smul_iff`).
 -/
 
 public section
@@ -23,8 +27,8 @@ namespace TauCeti
 
 variable {S X : Type*} [Semigroup S] [SemigroupAction S X]
 
-/-- The monoid action of `WithOne S` extending a semigroup action of `S`, the adjoined identity
-acting trivially. -/
+/-- The monoid action of {lean}`WithOne S` extending a semigroup action of {lean}`S`, the adjoined
+identity acting trivially. -/
 instance instMulActionWithOne : MulAction (WithOne S) X where
   smul g x := WithOne.recOneCoe x (fun s ↦ s • x) g
   one_smul _ := rfl
@@ -36,13 +40,13 @@ instance instMulActionWithOne : MulAction (WithOne S) X where
       | one => rw [mul_one]; rfl
       | coe t => rw [← WithOne.coe_mul]; exact SemigroupAction.mul_smul s t x
 
-/-- A semigroup element acts through `WithOne S` as it acts on `X`. -/
+/-- A semigroup element acts through {lean}`WithOne S` as it acts on {lean}`X`. -/
 @[simp]
 theorem withOne_coe_smul (s : S) (x : X) : (s : WithOne S) • x = s • x :=
   (rfl)
 
-/-- A condition on the parameter maps holds for every element of `WithOne S` exactly when it
-holds for every element of `S`, provided it holds for the identity map. -/
+/-- A condition on the parameter maps holds for every element of {lean}`WithOne S` exactly when it
+holds for every element of {lean}`S`, provided it holds for the identity map. -/
 theorem forall_withOne_smul_iff {P : (X → X) → Prop} (h₁ : P id) :
     (∀ g : WithOne S, P (g • ·)) ↔ ∀ s : S, P (s • ·) := by
   refine ⟨fun h s ↦ h s, fun h g ↦ ?_⟩

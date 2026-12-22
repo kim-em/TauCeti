@@ -8,64 +8,67 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Extension
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bar coderivation of the coaugmented tensor coalgebra
 
-`TauCeti.AInfinityAlgebra.barDifferential` is the square-zero coderivation of the *reduced* tensor
-coalgebra, and the Stasheff identities are read off from it.  The module and bimodule theories
-need one step more: a right module is a coderivation over `b` on the cofree right bar comodule, and
-a bimodule a bicomodule coderivation, so in both cases `b` has to be available as a coderivation
-of the *coaugmented* tensor coalgebra, which also carries the empty word.
+{name}`TauCeti.AInfinityAlgebra.barDifferential` is the square-zero coderivation of the _reduced_
+tensor coalgebra, and the Stasheff identities are read off from it. The module and bimodule theories
+need one step more: a right module is a coderivation over $`b` on the cofree right bar comodule, and
+a bimodule a bicomodule coderivation, so in both cases $`b` has to be available as a coderivation of
+the _coaugmented_ tensor coalgebra, which also carries the empty word.
 
-This file supplies that extension, for the bar differential of an `A∞` algebra.  The empty word is
-annihilated, and on the coaugmented tensor coalgebra the extension is a
-`TauCeti.TensorWords.IsGradedCoderivation` of twist parameter one whose square is zero and which
-raises the total letter degree by one.
+This file supplies that extension, for the bar differential of an $`A_\infty` algebra. The empty
+word is annihilated, and on the coaugmented tensor coalgebra the extension is a
+{name}`TauCeti.TensorWords.IsGradedCoderivation` of twist parameter one whose square is zero and
+which raises the total letter degree by one.
 
 The extension itself is not specific to bar constructions: an endomorphism of the reduced words is
-extended to all tensor words by
-`TauCeti.TensorWords.extendReduced`, and the module
-`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Extension` proves there that the extension
-preserves the square-zero law, the homogeneity in the total letter degree, and the `q`-twisted
-co-Leibniz identity.  The results of this file are the applications of those three lemmas to
-`TauCeti.AInfinityAlgebra.barDifferential`, together with the empty-word case; the coaugmented
-co-Leibniz identity itself, the letterwise maps, and the total-letter-degree pieces are in
-`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.GradedCoderivation` and
-`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic`.
+extended to all tensor words by {name}`TauCeti.TensorWords.extendReduced`, and the module
+{module}`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Extension` proves there that the
+extension preserves the square-zero law, the homogeneity in the total letter degree, and the
+$`q`-twisted co-Leibniz identity. The results of this file are the applications of those three
+lemmas to {name}`TauCeti.AInfinityAlgebra.barDifferential`, together with the empty-word case; the
+coaugmented co-Leibniz identity itself, the letterwise maps, and the total-letter-degree pieces are
+in {module}`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.GradedCoderivation` and
+{module}`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.coaugmentedBarDifferential`: the bar coderivation extended to all
-  tensor words by zero on the empty word.
-* `TauCeti.AInfinityAlgebra.leftUnaryDifferential`: the differential `b_A ⊗ 1 + τ ⊗ d` of
-  `Tᶜ(sA) ⊗ M`, for an endomorphism `d` of `M`.
+* {forward}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential`: the bar coderivation extended to
+  all tensor words by zero on the empty word.
+* {forward}`TauCeti.AInfinityAlgebra.leftUnaryDifferential`: the differential
+  $`b_A \otimes 1 + \tau \otimes d` of $`T^c(sA) \otimes M`, for an endomorphism $`d` of $`M`.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_one`: the extension annihilates the empty
-  word.
-* `TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_comp_reducedInclusion`: the extension
-  restricts to the bar differential on the words of positive length.
-* `TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_subword`: on a block of a tuple it is the
-  bar differential of the corresponding nonempty block.
-* `TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_sq`: its square is zero.
-* `TauCeti.AInfinityAlgebra.isHomogeneous_coaugmentedBarDifferential`: it raises the total letter
-  degree by one, for the internal grading `TensorWords.grading` of the suspended words.
-* `TauCeti.AInfinityAlgebra.map_koszulTwist_coaugmentedBarDifferential`: the Koszul twist of the
-  suspended words anticommutes with it.
-* `TauCeti.AInfinityAlgebra.leftUnaryDifferential_comp_self`: the differential `b_A ⊗ 1 + τ ⊗ d`
-  of `Tᶜ(sA) ⊗ M` squares to zero when `d` does.
-* `TauCeti.AInfinityAlgebra.isGradedCoderivation_coaugmentedBarDifferential`: it is a
+* {forward}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_one`: the extension annihilates the
+  empty word.
+* {forward}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_comp_reducedInclusion`: the
+  extension restricts to the bar differential on the words of positive length.
+* {forward}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_subword`: on a block of a tuple it
+  is the bar differential of the corresponding nonempty block.
+* {forward}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential_sq`: its square is zero.
+* {forward}`TauCeti.AInfinityAlgebra.isHomogeneous_coaugmentedBarDifferential`: it raises the total
+  letter degree by one, for the internal grading
+  {name (full := TauCeti.TensorWords.grading)}`TensorWords.grading` of the suspended words.
+* {forward}`TauCeti.AInfinityAlgebra.map_koszulTwist_coaugmentedBarDifferential`: the Koszul twist
+  of the suspended words anticommutes with it.
+* {forward}`TauCeti.AInfinityAlgebra.leftUnaryDifferential_comp_self`: the differential
+  $`b_A \otimes 1 + \tau \otimes d` of $`T^c(sA) \otimes M` squares to zero when $`d` does.
+* {forward}`TauCeti.AInfinityAlgebra.isGradedCoderivation_coaugmentedBarDifferential`: it is a
   twist-parameter-one graded coderivation of the coaugmented tensor coalgebra.
-* `TauCeti.AInfinityAlgebra.letter_reducedProjection_coaugmentedBarDifferential` and
-  `TauCeti.AInfinityAlgebra.taylor_reducedProjection_coaugmentedBarDifferential`: its letter
-  component is the Taylor map, which vanishes after it.
+* {forward}`TauCeti.AInfinityAlgebra.letter_reducedProjection_coaugmentedBarDifferential` and
+  {forward}`TauCeti.AInfinityAlgebra.taylor_reducedProjection_coaugmentedBarDifferential`: its
+  letter component is the Taylor map, which vanishes after it.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -83,8 +86,8 @@ namespace AInfinityAlgebra
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-- The bar differential extended to the coaugmented tensor words: the square-zero coderivation
-`TauCeti.AInfinityAlgebra.barDifferential` of the reduced tensor coalgebra, sent along
-`TauCeti.TensorWords.extendReduced`, so that the empty word is annihilated. -/
+{name}`TauCeti.AInfinityAlgebra.barDifferential` of the reduced tensor coalgebra, sent along
+{name}`TauCeti.TensorWords.extendReduced`, so that the empty word is annihilated. -/
 noncomputable def coaugmentedBarDifferential (𝒜 : AInfinityAlgebra R A) :
     TensorWords R A →ₗ[R] TensorWords R A :=
   extendReduced 𝒜.barDifferential
@@ -173,19 +176,19 @@ section LeftUnary
 
 variable {M : Type*} [AddCommGroup M] [Module R M] (𝒜 : AInfinityAlgebra R A) (d : Module.End R M)
 
-/-- The differential `b_A ⊗ 1 + τ ⊗ d` of `Tᶜ(sA) ⊗ M`: the bar differential of `A` on the left
-word plus the operator `d` on the module factor, with the Koszul sign `τ` of moving `d` past the
-suspended left word. -/
+/-- The differential $`b_A \otimes 1 + \tau \otimes d` of $`T^c(sA) \otimes M`: the bar differential
+of {lean}`A` on the left word plus the operator {lean}`d` on the module factor, with the Koszul sign
+$`\tau` of moving {lean}`d` past the suspended left word. -/
 noncomputable def leftUnaryDifferential : Module.End R (TensorWords R A ⊗[R] M) :=
   𝒜.coaugmentedBarDifferential.rTensor M +
     TensorProduct.map ((TensorWords.grading (𝒜.grading.shift 1)).koszulTwist 1) d
 
-/-- The left unary differential is `b_A ⊗ 1 + τ ⊗ d`. -/
+/-- The left unary differential is $`b_A \otimes 1 + \tau \otimes d`. -/
 theorem leftUnaryDifferential_def :
     𝒜.leftUnaryDifferential d = 𝒜.coaugmentedBarDifferential.rTensor M +
       TensorProduct.map ((TensorWords.grading (𝒜.grading.shift 1)).koszulTwist 1) d := (rfl)
 
-/-- The left unary differential on `w ⊗ x` is `b_A w ⊗ x + τ w ⊗ d x`. -/
+/-- The left unary differential on $`w \otimes x` is $`b_A w \otimes x + \tau w \otimes d x`. -/
 @[simp]
 theorem leftUnaryDifferential_tmul (w : TensorWords R A) (x : M) :
     𝒜.leftUnaryDifferential d (w ⊗ₜ x) = 𝒜.coaugmentedBarDifferential w ⊗ₜ x +
@@ -194,8 +197,8 @@ theorem leftUnaryDifferential_tmul (w : TensorWords R A) (x : M) :
 
 variable {d}
 
-/-- The left unary differential has degree one for the total grading of `Tᶜ(sA) ⊗ M` when `d`
-has degree one. -/
+/-- The left unary differential has degree one for the total grading of $`T^c(sA) \otimes M` when
+{lean}`d` has degree one. -/
 theorem isHomogeneous_leftUnaryDifferential {K : InternalGrading R M ℤ}
     (hd : LinearMap.IsHomogeneous d K.piece K.piece 1) :
     LinearMap.IsHomogeneous (𝒜.leftUnaryDifferential d)
@@ -205,8 +208,8 @@ theorem isHomogeneous_leftUnaryDifferential {K : InternalGrading R M ℤ}
   simpa only [zero_add] using (𝒜.isHomogeneous_coaugmentedBarDifferential.rTensor K).add
     (((TensorWords.grading (𝒜.grading.shift 1)).isHomogeneous_koszulTwist 1).tensorProduct hd)
 
-/-- The left unary differential squares to zero when `d` does, since the Koszul twist
-anticommutes with the bar differential of `A`. -/
+/-- The left unary differential squares to zero when {lean}`d` does, since the Koszul twist
+anticommutes with the bar differential of {lean}`A`. -/
 theorem leftUnaryDifferential_comp_self (hdd : d ∘ₗ d = 0) :
     𝒜.leftUnaryDifferential d ∘ₗ 𝒜.leftUnaryDifferential d = 0 := by
   have hodd : 𝒜.coaugmentedBarDifferential ∘ₗ

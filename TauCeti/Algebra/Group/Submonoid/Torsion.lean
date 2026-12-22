@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion elements in submonoids
 
-A torsion-free submonoid `H : Submonoid G` contains no nontrivial element of finite order in the
-ambient monoid `G`.
+A torsion-free submonoid $`H` (a {name}`Submonoid` of $`G`) contains no nontrivial element of finite
+order in the ambient monoid $`G`.
 
 ## Main results
 
-* `Submonoid.eq_one_of_isOfFinOrder_mem`: a torsion-free submonoid contains no nontrivial ambient
-  element of finite order.
+* {forward}`Submonoid.eq_one_of_isOfFinOrder_mem`: a torsion-free submonoid contains no nontrivial
+  ambient element of finite order.
 -/
 
 public section
 
 namespace Submonoid
 
-/-- If `H : Submonoid G` is torsion-free, every element of `H` that has finite order in `G` is
-`1`. -/
+/-- If {lean}`H : Submonoid G` is torsion-free, every element of {lean}`H` that has finite order in
+{lean}`G` is $`1`. -/
 theorem eq_one_of_isOfFinOrder_mem {G : Type*} [Monoid G] (H : Submonoid G) [IsMulTorsionFree H]
     {x : G} (hx : x ∈ H) (hfin : IsOfFinOrder x) : x = 1 :=
   congrArg Subtype.val (Submonoid.isOfFinOrder_coe.mp hfin : IsOfFinOrder (⟨x, hx⟩ : H)).eq_one'

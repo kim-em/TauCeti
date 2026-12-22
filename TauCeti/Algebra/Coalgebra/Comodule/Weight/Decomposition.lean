@@ -11,43 +11,48 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Algebra.Coalgebra.Basic
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight decomposition of comodules over a group-like-spanned coalgebra
 
-Let `C` be a torsion-free coalgebra over a domain `k` whose group-like elements span `C`. Over a
-field and for `C` a commutative Hopf algebra, this says that `C` is the coordinate algebra of a
-diagonalizable group. This file proves that every `C`-comodule is the internal direct sum of its
+Let $`C` be a torsion-free coalgebra over a domain $`k` whose group-like elements span $`C`. Over a
+field and for $`C` a commutative Hopf algebra, this says that $`C` is the coordinate algebra of a
+diagonalizable group. This file proves that every $`C`-comodule is the internal direct sum of its
 group-like weight spaces: every representation of a diagonalizable group is diagonalizable.
-Conversely, over a field, the group-like elements span `C` as soon as every finite-dimensional
+Conversely, over a field, the group-like elements span $`C` as soon as every finite-dimensional
 subcomodule of the regular comodule is spanned by its group-like weight spaces.
 
-The proof expands the coaction in the basis `Subcoalgebra.groupLikeBasis` of `C` formed by the
-group-like elements. Writing `ρ m = ∑_g m_g ⊗ g`, the counit law gives `m = ∑_g m_g`, and
-coassociativity, read off by the coordinate functionals of the basis, shows that each `m_g` has
-weight `g`.
+The proof expands the coaction in the basis
+{name (full := TauCeti.Subcoalgebra.groupLikeBasis)}`Subcoalgebra.groupLikeBasis` of $`C` formed by
+the group-like elements. Writing $`\rho m = \sum_g m_g \otimes g`, the counit law gives
+$`m = \sum_g m_g`, and coassociativity, read off by the coordinate functionals of the basis, shows
+that each $`m_g` has weight $`g`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coactComponent_groupLikeBasis_coord_of_mem_weightSpace`: the coordinate of the
-  coaction along a group-like basis vector projects each weight space onto the corresponding one.
-* `TauCeti.Comodule.iSup_groupLikeWeightSpace_eq_top`: a comodule over a group-like-spanned
+* {forward}`TauCeti.Comodule.coactComponent_groupLikeBasis_coord_of_mem_weightSpace`: the coordinate
+  of the coaction along a group-like basis vector projects each weight space onto the corresponding
+  one.
+* {forward}`TauCeti.Comodule.iSup_groupLikeWeightSpace_eq_top`: a comodule over a group-like-spanned
   coalgebra is spanned by its group-like weight spaces.
-* `TauCeti.Comodule.iSupIndep_groupLikeWeightSpace_of_groupLikeSetSpan_eq_top`: over a
+* {forward}`TauCeti.Comodule.iSupIndep_groupLikeWeightSpace_of_groupLikeSetSpan_eq_top`: over a
   group-like-spanned coalgebra the group-like weight spaces of a comodule are independent.
-* `TauCeti.Comodule.isInternal_groupLikeWeightSpace`: a comodule over a group-like-spanned
+* {forward}`TauCeti.Comodule.isInternal_groupLikeWeightSpace`: a comodule over a group-like-spanned
   coalgebra is the internal direct sum of its group-like weight spaces.
-* `TauCeti.Subcomodule.iSup_groupLikeWeightSpace_le_comap_span_groupLike`: over a field, the
-  group-like weight spaces of a subcomodule of the regular comodule lie in the span of the
+* {forward}`TauCeti.Subcomodule.iSup_groupLikeWeightSpace_le_comap_span_groupLike`: over a field,
+  the group-like weight spaces of a subcomodule of the regular comodule lie in the span of the
   group-like elements it contains.
-* `TauCeti.Subcoalgebra.groupLikeSetSpan_eq_top_of_forall_finite_subcomodule`: conversely, a
-  coalgebra over a field is spanned by its group-like elements once every finite-dimensional
+* {forward}`TauCeti.Subcoalgebra.groupLikeSetSpan_eq_top_of_forall_finite_subcomodule`: conversely,
+  a coalgebra over a field is spanned by its group-like elements once every finite-dimensional
   subcomodule of the regular comodule is spanned by its group-like weight spaces.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Theorem 2.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Theorem 2.2.
 -/
 
 public section
@@ -95,8 +100,8 @@ theorem coactComponent_groupLikeBasis_coord_mem_weightSpace
     coactComponent_apply, map_smul, LinearMap.smul_apply, ← coactComponent_apply]
 
 open scoped Classical in
-/-- The coordinate of a coaction along the group-like basis vector `g` projects a vector of the
-weight space of `h` to itself if `h = g` and to zero otherwise. -/
+/-- The coordinate of a coaction along the group-like basis vector {lean}`g` projects a vector of
+the weight space of {lean}`h` to itself if $`h = g` and to zero otherwise. -/
 theorem coactComponent_groupLikeBasis_coord_of_mem_weightSpace
     (hC : Subcoalgebra.groupLikeSetSpan (R := k) (C := C) Set.univ = ⊤)
     (g h : GroupLike k C) {m : M} (hm : m ∈ _root_.GroupLike.weightSpace (M := M) h) :
@@ -109,8 +114,8 @@ theorem coactComponent_groupLikeBasis_coord_of_mem_weightSpace
   · simp
   · simp [hne, hne.symm]
 
-/-- **A comodule over a coalgebra spanned by its group-like elements is spanned by its group-like
-weight spaces.** -/
+/-- *A comodule over a coalgebra spanned by its group-like elements is spanned by its group-like
+weight spaces.* -/
 theorem iSup_groupLikeWeightSpace_eq_top
     (hC : Subcoalgebra.groupLikeSetSpan (R := k) (C := C) Set.univ = ⊤) :
     ⨆ g : GroupLike k C, _root_.GroupLike.weightSpace (M := M) g = ⊤ := by
@@ -143,8 +148,8 @@ theorem iSup_groupLikeWeightSpace_eq_top
   rw [he, ← coactComponent_apply]
   exact coactComponent_groupLikeBasis_coord_mem_weightSpace hC g m
 
-/-- **Over a coalgebra spanned by its group-like elements, the group-like weight spaces of a
-comodule are supremum-independent**, without assuming the comodule `M` is torsion-free. -/
+/-- *Over a coalgebra spanned by its group-like elements, the group-like weight spaces of a
+comodule are supremum-independent*, without assuming the comodule {lean}`M` is torsion-free. -/
 theorem iSupIndep_groupLikeWeightSpace_of_groupLikeSetSpan_eq_top
     (hC : Subcoalgebra.groupLikeSetSpan (R := k) (C := C) Set.univ = ⊤) :
     iSupIndep (_root_.GroupLike.weightSpace (M := M) : GroupLike k C → Submodule k M) := by
@@ -165,8 +170,8 @@ section Internal
 
 attribute [local instance] Classical.decEq
 
-/-- **A comodule over a coalgebra spanned by its group-like elements is the internal direct sum
-of its group-like weight spaces.** Over a field this says that every representation of a
+/-- *A comodule over a coalgebra spanned by its group-like elements is the internal direct sum
+of its group-like weight spaces.* Over a field this says that every representation of a
 diagonalizable group is diagonalizable. -/
 theorem isInternal_groupLikeWeightSpace
     (hC : Subcoalgebra.groupLikeSetSpan (R := k) (C := C) Set.univ = ⊤) :
@@ -186,10 +191,10 @@ universe u v
 
 variable {k : Type u} {C : Type v} [Field k] [AddCommGroup C] [Module k C] [Coalgebra k C]
 
-/-- The group-like weight spaces of a subcomodule `N` of the regular comodule of a coalgebra over
-a field lie in the span of the group-like elements contained in `N`. A weight vector of the
-regular comodule is a scalar multiple of its weight, which lies in `N` unless the vector is
-zero. -/
+/-- The group-like weight spaces of a subcomodule {lean}`N` of the regular comodule of a coalgebra
+over a field lie in the span of the group-like elements contained in {lean}`N`. A weight vector of
+the regular comodule is a scalar multiple of its weight, which lies in {lean}`N` unless the vector
+is zero. -/
 theorem iSup_groupLikeWeightSpace_le_comap_span_groupLike (N : Subcomodule k C C) :
     (⨆ g : GroupLike k C, _root_.GroupLike.weightSpace (M := N) g) ≤
       (Submodule.span k ((↑) '' {g : GroupLike k C | (g : C) ∈ N})).comap
@@ -215,11 +220,11 @@ universe u v
 
 variable {k : Type u} {C : Type v} [Field k] [AddCommGroup C] [Module k C] [Coalgebra k C]
 
-/-- **A coalgebra over a field is spanned by its group-like elements once every
+/-- *A coalgebra over a field is spanned by its group-like elements once every
 finite-dimensional subcomodule of the regular comodule is spanned by its group-like weight
-spaces.** A weight vector of the regular comodule is a scalar multiple of its weight, and every
+spaces.* A weight vector of the regular comodule is a scalar multiple of its weight, and every
 element lies in a finite-dimensional subcomodule. This is the converse of
-`TauCeti.Comodule.iSup_groupLikeWeightSpace_eq_top`. -/
+{name}`TauCeti.Comodule.iSup_groupLikeWeightSpace_eq_top`. -/
 theorem groupLikeSetSpan_eq_top_of_forall_finite_subcomodule
     (h : ∀ N : Subcomodule k C C, Module.Finite k N.toSubmodule →
       ⨆ g : GroupLike k C, _root_.GroupLike.weightSpace (M := N) g = ⊤) :

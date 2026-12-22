@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.GradedFunLike
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous pieces under graded maps
 
-For decompositions `ℳ` of `M` and `𝒩` of `N`, an injective additive map `f : M → N` sending each
-`ℳ i` into `𝒩 i` also reflects homogeneity: `f x ∈ 𝒩 i` exactly when `x ∈ ℳ i`
-(`Graded.map_mem_iff_of_injective_of_map_mem`). When the map belongs to a graded family,
-`Graded.map_mem_iff_of_injective` supplies the preservation hypothesis by typeclass inference.
-In particular the inverse of a bijective graded ring homomorphism is again graded.
+For decompositions $`\mathcal{M}` of $`M` and $`\mathcal{N}` of $`N`, an injective additive map
+$`f : M \to N` sending each $`\mathcal{M} i` into $`\mathcal{N} i` also reflects homogeneity:
+$`f x \in \mathcal{N} i` exactly when $`x \in \mathcal{M} i`
+({forward}`Graded.map_mem_iff_of_injective_of_map_mem`). When the map belongs to a graded family,
+{forward}`Graded.map_mem_iff_of_injective` supplies the preservation hypothesis by typeclass
+inference. In particular the inverse of a bijective graded ring homomorphism is again graded.
 
 A surjective graded additive map is surjective on each piece
-(`Function.Surjective.exists_mem_eq_of_graded`), so graded quotient properties can be checked
-on homogeneous preimages.
+({forward}`Function.Surjective.exists_mem_eq_of_graded`), so graded quotient properties can be
+checked on homogeneous preimages.
 -/
 
 public section
@@ -44,9 +48,9 @@ theorem Graded.map_mem_iff_of_injective_of_map_mem [AddMonoidHomClass F M N]
 
 variable [GradedFunLike F ℳ 𝒩] [AddMonoidHomClass F M N]
 
-/-- An injective graded additive map reflects homogeneity: `f x` is homogeneous of degree `i`
-exactly when `x` is. In particular the inverse of a bijective graded ring homomorphism is again
-graded. -/
+/-- An injective graded additive map reflects homogeneity: {lean}`f x` is homogeneous of degree
+{lean}`i` exactly when {lean}`x` is. In particular the inverse of a bijective graded ring
+homomorphism is again graded. -/
 theorem Graded.map_mem_iff_of_injective (f : F) (hf : Function.Injective f) {i : ι} {x : M} :
     f x ∈ 𝒩 i ↔ x ∈ ℳ i :=
   Graded.map_mem_iff_of_injective_of_map_mem ℳ 𝒩 f hf (fun _ _ ↦ Graded.map_mem f)

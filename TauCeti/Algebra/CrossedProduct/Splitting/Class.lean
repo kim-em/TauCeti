@@ -12,30 +12,36 @@ public import TauCeti.Algebra.CentralSimple.Splitting
 import Mathlib.LinearAlgebra.Basis.MulOpposite
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import TauCeti.Algebra.BrauerGroup.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cocycle of a splitting recovers the class of the algebra being split
 
-Let `L/K` be a finite Galois extension and `A` a finite-dimensional central simple `K`-algebra with
-a splitting `φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)`. This file proves that the crossed product of the cocycle
-`c = cocycleOfSplitting φ` has the Brauer class of `A`, and deduces that every central simple
-algebra split by `L` has the class of a crossed product over `L`.
+Let $`L/K` be a finite Galois extension and $`A` a finite-dimensional central simple $`K`-algebra
+with a splitting an $`L`-algebra isomorphism
+$`\varphi : L \otimes_K A \simeq_{L\text{-alg}} M_n(L)`. This file proves that the crossed product
+of the cocycle $`c = \operatorname{cocycleOfSplitting}(\varphi)` has the Brauer class of $`A`, and
+deduces that every central simple algebra split by $`L` has the class of a crossed product over
+$`L`.
 
 Together with the existence of finite Galois splitting fields, this shows that every Brauer class
-of `K` is the class of a crossed product, i.e. that the crossed-product construction from Galois
-`2`-cocycles to the Brauer group is surjective.
+of $`K` is the class of a crossed product, i.e. that the crossed-product construction from Galois
+$`2`-cocycles to the Brauer group is surjective.
 
 ## Main results
 
-* `TauCeti.BrauerGroup.crossedProductClass_cocycleOfSplitting`: the crossed product of the
-  cocycle attached to a splitting of `A` has the Brauer class of `A`.
-* `TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`: every central simple
-  algebra split by a finite Galois `L/K` has the Brauer class of a crossed product over `L`.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_cocycleOfSplitting`: the crossed product of the
+  cocycle attached to a splitting of $`A` has the Brauer class of $`A`.
+* {forward}`TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`: every central
+  simple algebra split by a finite Galois $`L/K` has the Brauer class of a crossed product over
+  $`L`.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -54,8 +60,8 @@ variable {K : Type u} [Field K] {A : Type u} [Ring A] [Algebra K A]
   {L : Type u} [Field L] [Algebra K L] {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   (φ : L ⊗[K] A ≃ₐ[L] Matrix n n L)
 
-/-- The right action of `A` on the row vectors `Lⁿ` through `a ↦ φ(1 ⊗ a)`, as a `K`-algebra
-homomorphism out of `Aᵐᵒᵖ`. -/
+/-- The right action of {lean}`A` on the row vectors $`L^n` through
+$`a \mapsto \varphi(1 \otimes a)`, as a {lean}`K`-algebra homomorphism out of $`A^{mop}`. -/
 private noncomputable def rowAction : Aᵐᵒᵖ →ₐ[K] Module.End K (n → L) where
   toFun a := (vecMulLinear (φ (1 ⊗ₜ a.unop))).restrictScalars K
   map_one' := LinearMap.ext fun w ↦ by
@@ -74,8 +80,9 @@ private theorem rowAction_apply (a : Aᵐᵒᵖ) (w : n → L) :
     rowAction φ a w = w ᵥ* φ (1 ⊗ₜ a.unop) :=
   (rfl)
 
-/-- The operator `w ↦ σ(w) · g_σ⁻¹` on the row vectors `Lⁿ`, with `g_σ = splittingConjugator φ σ`
-and `σ` acting entrywise. -/
+/-- The operator $`w \mapsto \sigma(w) \cdot g_{\sigma}^{-1}` on the row vectors $`L^n`, with
+$`g_{\sigma} = \operatorname{splittingConjugator}(\varphi, \sigma)` and {lean}`σ` acting entrywise.
+-/
 private noncomputable def rowGenerator (σ : L ≃ₐ[K] L) : Module.End K (n → L) where
   toFun w := (fun i ↦ σ (w i)) ᵥ* ((splittingConjugator φ σ)⁻¹ : GL n L)
   map_add' v w := by
@@ -91,8 +98,9 @@ private theorem rowGenerator_apply (σ : L ≃ₐ[K] L) (w : n → L) :
     rowGenerator φ σ w = (fun i ↦ σ (w i)) ᵥ* ((splittingConjugator φ σ)⁻¹ : GL n L) :=
   (rfl)
 
-/-- `g_σ⁻¹` intertwines the entrywise action of `σ` on `φ(1 ⊗ a)` with `φ(1 ⊗ a)`: the matrices
-`φ(1 ⊗ a)` are the fixed points of the twisted action `M ↦ g_σ · σ(M) · g_σ⁻¹`. -/
+/-- $`g_{\sigma}^{-1}` intertwines the entrywise action of {lean}`σ` on $`\varphi(1 \otimes a)` with
+$`\varphi(1 \otimes a)`: the matrices $`\varphi(1 \otimes a)` are the fixed points of the twisted
+action $`M \mapsto g_{\sigma} \cdot \sigma(M) \cdot g_{\sigma}^{-1}`. -/
 private theorem map_mul_inv_eq (σ : L ≃ₐ[K] L) (a : A) :
     (φ (1 ⊗ₜ a)).map σ * ((splittingConjugator φ σ)⁻¹ : GL n L) =
       ((splittingConjugator φ σ)⁻¹ : GL n L) * φ (1 ⊗ₜ a) := by
@@ -103,14 +111,15 @@ private theorem map_mul_inv_eq (σ : L ≃ₐ[K] L) (a : A) :
   conv_rhs => rw [← h]
   simp only [← mul_assoc, Units.inv_mul, one_mul]
 
-/-- `g_σ⁻¹ ∈ GL_n(L)` read through the entrywise action: `σ(g_τ⁻¹) · g_σ⁻¹ = c(σ, τ) · g_στ⁻¹`. -/
+/-- $`g_{\sigma}^{-1} \in \operatorname{GL}_n(L)` read through the entrywise action:
+$`\sigma(g_{\tau}^{-1}) \cdot g_{\sigma}^{-1} = c(\sigma, \tau) \cdot g_{\sigma}\tau^{-1}`. -/
 private theorem map_inv_mul_inv (σ τ : L ≃ₐ[K] L) :
     map (σ : L →+* L) (splittingConjugator φ τ)⁻¹ * (splittingConjugator φ σ)⁻¹ =
       scalar n ((cocycleOfSplitting φ).toFun σ τ) * (splittingConjugator φ (σ * τ))⁻¹ := by
   rw [← scalar_cocycleOfSplitting_mul φ σ τ, _root_.mul_inv_rev, _root_.mul_inv_rev, map_inv,
     GeneralLinearGroup.scalar_commute, inv_mul_cancel_right]
 
-/-- `g_1⁻¹ = c(1, 1)`, the normalization of the conjugators at the identity. -/
+/-- $`g_1^{-1} = c(1, 1)`, the normalization of the conjugators at the identity. -/
 private theorem inv_splittingConjugator_one :
     (splittingConjugator φ 1)⁻¹ = scalar n ((cocycleOfSplitting φ).toFun 1 1) := by
   have h := scalar_cocycleOfSplitting_mul φ 1 1
@@ -120,8 +129,8 @@ private theorem inv_splittingConjugator_one :
   rw [hmap, one_mul, ← mul_assoc, mul_eq_right] at h
   exact inv_eq_of_mul_eq_one_left h
 
-/-- The crossed product of `cocycleOfSplitting φ` acting on the row vectors `Lⁿ`: `L` by scalars
-and `u_σ` by `rowGenerator φ σ`. -/
+/-- The crossed product of {lean}`cocycleOfSplitting φ` acting on the row vectors $`L^n`: {lean}`L`
+by scalars and $`u_{\sigma}` by {lean}`fun σ ↦ rowGenerator φ σ`. -/
 private noncomputable def rowCrossedAction :
     CrossedProduct (cocycleOfSplitting φ) →ₐ[K] Module.End K (n → L) :=
   CrossedProduct.lift ⟨(Algebra.lsmul K K (n → L), rowGenerator φ),
@@ -161,7 +170,8 @@ private theorem commute_rowCrossedAction_rowAction (b : CrossedProduct (cocycleO
       simp only [mul_apply_eq_comp, rowAction_apply, rowGenerator_apply, hσ,
         vecMul_vecMul, map_mul_inv_eq]
 
-/-- The action of `CrossedProduct c ⊗[K] Aᵐᵒᵖ` on the row vectors `Lⁿ`. -/
+/-- The action of $`\operatorname{CrossedProduct}(c) \otimes_K A^{\mathrm{op}}`, with $`c` the
+cocycle {lean}`cocycleOfSplitting φ` on the row vectors $`L^n`. -/
 private noncomputable def rowTensorAction :
     CrossedProduct (cocycleOfSplitting φ) ⊗[K] Aᵐᵒᵖ →ₐ[K] Module.End K (n → L) :=
   Algebra.TensorProduct.lift (rowCrossedAction φ) (rowAction φ)
@@ -186,9 +196,11 @@ private theorem rowTensorAction_bijective : Function.Bijective (rowTensorAction 
 
 namespace BrauerGroup
 
-/-- **The cocycle of a splitting recovers the class of the algebra being split.** For a finite
-Galois `L/K` and a splitting `φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)` of a finite-dimensional central simple
-`K`-algebra `A`, the crossed product of `cocycleOfSplitting φ` is Brauer equivalent to `A`. -/
+/-- *The cocycle of a splitting recovers the class of the algebra being split.* For a finite Galois
+$`L/K` and a splitting an $`L`-algebra isomorphism
+$`\varphi : L \otimes_K A \simeq_{L\text{-alg}} M_n(L)` of a finite-dimensional central simple
+{lean}`K`-algebra {lean}`A`, the crossed product of {lean}`cocycleOfSplitting φ` is Brauer
+equivalent to {lean}`A`. -/
 theorem crossedProductClass_cocycleOfSplitting :
     crossedProductClass (cocycleOfSplitting φ) = mk (CSA.of K A) := by
   let d := Module.finrank K (n → L)
@@ -201,10 +213,10 @@ theorem crossedProductClass_cocycleOfSplitting :
   rw [mk_matrix, mk_base, mk_tensorProduct, mk_op, mul_inv_eq_one] at h
   rwa [crossedProductClass_def]
 
-/-- **Every algebra split by a finite Galois extension is a crossed product up to Brauer
-equivalence**: if `L/K` is finite Galois and splits the finite-dimensional central simple
-`K`-algebra `A`, then some `2`-cocycle of `Gal(L/K)` has the Brauer class of `A`, namely the
-cocycle of any splitting. -/
+/-- *Every algebra split by a finite Galois extension is a crossed product up to Brauer
+equivalence*: if $`L/K` is finite Galois and splits the finite-dimensional central simple
+{lean}`K`-algebra {lean}`A`, then some $`2`-cocycle of $`\operatorname{Gal}(L/K)` has the Brauer
+class of {lean}`A`, namely the cocycle of any splitting. -/
 theorem exists_crossedProductClass_eq_of_isSplittingField (h : Algebra.IsSplittingField K A L) :
     ∃ c : TwoCocycle K L, crossedProductClass c = mk (CSA.of K A) := by
   obtain ⟨m, ⟨φ⟩⟩ := (Algebra.isSplittingField_iff K A L).1 h

@@ -6,61 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of morphisms of A-infinity algebras
 
-Let `f g : A ⟶ B` be morphisms of `A∞` algebras, with bar maps `F` and `G` between the reduced
-bar constructions `Tᶜ(sA)` and `Tᶜ(sB)`.  Following Keller, a *homotopy* from `f` to `g` is a
-linear map `H : Tᶜ(sA) ⟶ Tᶜ(sB)` of degree `-1` which is a coderivation along `F` and `G`,
+Let $`f g : A \longrightarrow B` be morphisms of $`A_\infty` algebras, with bar maps $`F` and $`G`
+between the reduced bar constructions $`T^c(sA)` and $`T^c(sB)`. Following Keller, a _homotopy_ from
+$`f` to $`g` is a linear map $`H : T^c(sA) \longrightarrow T^c(sB)` of degree $`-1` which is a
+coderivation along $`F` and $`G`,
 
-`Δ ∘ H = (H ⊗ G) ∘ Δ + (F ⊗ H) ∘ (τ ⊗ 1) ∘ Δ`,
+$`\Delta \circ H = (H \otimes G) \circ \Delta + (F \otimes H) \circ (\tau \otimes 1) \circ \Delta`,
 
-with `τ` the letterwise Koszul twist of `Tᶜ(sA)`, and which satisfies the homotopy equation
+with $`\tau` the letterwise Koszul twist of $`T^c(sA)`, and which satisfies the homotopy equation
 
-`F - G = b_B ∘ H + H ∘ b_A`.
+$`F - G = b_B \circ H + H \circ b_A`.
 
-As for morphisms, the map on bar constructions is the stored datum.  Its suspended Taylor
-components `π ∘ H`, for `π` the projection onto single letters, are the components
-`hₙ : A^{⊗ n} ⟶ B` of degree `-n` of the homotopy, and they determine it.  The homotopy equation
-is equivalent to its projection onto single letters, the component equation
-`π ∘ (F - G) = π ∘ b_B ∘ H + π ∘ H ∘ b_A`: both sides of the full equation are untwisted
-coderivations along `F` and `G`, and such a coderivation is determined by its letter component
-(`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.sub_eq_comp_add_comp_iff`).
+As for morphisms, the map on bar constructions is the stored datum. Its suspended Taylor components
+$`\pi \circ H`, for $`\pi` the projection onto single letters, are the components
+$`h_n : A^{\otimes n} \longrightarrow B` of degree $`-n` of the homotopy, and they determine it. The
+homotopy equation is equivalent to its projection onto single letters, the component equation
+$`\pi \circ (F - G) = \pi \circ b_B \circ H + \pi \circ H \circ b_A`: both sides of the full
+equation are untwisted coderivations along $`F` and $`G`, and such a coderivation is determined by
+its letter component
+({name}`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.sub_eq_comp_add_comp_iff`).
 
-In arity one the component equation says that `h₁` is a chain homotopy between the linear parts,
-`f₁ - g₁ = m₁ h₁ + h₁ m₁`.  Consequently homotopic morphisms induce the same map on cohomology,
-and one of them is a quasi-isomorphism exactly when the other is.  Homotopies can be composed with
-morphisms on either side.
+In arity one the component equation says that $`h_1` is a chain homotopy between the linear parts,
+$`f_1 - g_1 = m_1 h_1 + h_1 m_1`. Consequently homotopic morphisms induce the same map on
+cohomology, and one of them is a quasi-isomorphism exactly when the other is. Homotopies can be
+composed with morphisms on either side.
 
 ## Main definitions
 
-* `TauCeti.AInfinityHom.Homotopy`: a homotopy between two morphisms of `A∞` algebras.
-* `TauCeti.AInfinityHom.Homotopy.taylor`: its suspended Taylor components.
-* `TauCeti.AInfinityHom.Homotopy.linearHomotopy`: its arity-one component `h₁`.
-* `TauCeti.AInfinityHom.Homotopy.ofCoderivation`: the homotopy given by a coderivation of degree
-  `-1` along the bar maps which satisfies the component equation.
-* `TauCeti.AInfinityHom.Homotopy.refl`: the zero homotopy from a morphism to itself.
-* `TauCeti.AInfinityHom.Homotopy.compRight` and `TauCeti.AInfinityHom.Homotopy.compLeft`:
-  composition of a homotopy with a morphism after it or before it.
+* {forward}`TauCeti.AInfinityHom.Homotopy`: a homotopy between two morphisms of $`A_\infty`
+  algebras.
+* {forward}`TauCeti.AInfinityHom.Homotopy.taylor`: its suspended Taylor components.
+* {forward}`TauCeti.AInfinityHom.Homotopy.linearHomotopy`: its arity-one component $`h_1`.
+* {forward}`TauCeti.AInfinityHom.Homotopy.ofCoderivation`: the homotopy given by a coderivation of
+  degree $`-1` along the bar maps which satisfies the component equation.
+* {forward}`TauCeti.AInfinityHom.Homotopy.refl`: the zero homotopy from a morphism to itself.
+* {forward}`TauCeti.AInfinityHom.Homotopy.compRight` and
+  {forward}`TauCeti.AInfinityHom.Homotopy.compLeft`: composition of a homotopy with a morphism after
+  it or before it.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.barMap_sub_barMap_iff`: the homotopy equation holds exactly when its
-  letter component does.
-* `TauCeti.AInfinityHom.Homotopy.ext`: a homotopy is determined by its Taylor components.
-* `TauCeti.AInfinityHom.Homotopy.taylor_sub_taylor`: the component equation.
-* `TauCeti.AInfinityHom.Homotopy.linearPart_sub_linearPart`: the arity-one component is a chain
-  homotopy between the linear parts.
-* `TauCeti.AInfinityHom.Homotopy.cohomologyMap_eq`: homotopic morphisms induce the same map on
-  cohomology.
-* `TauCeti.AInfinityHom.Homotopy.isQuasiIso_iff`: homotopic morphisms are quasi-isomorphisms
-  together.
+* {forward}`TauCeti.AInfinityHom.barMap_sub_barMap_iff`: the homotopy equation holds exactly when
+  its letter component does.
+* {forward}`TauCeti.AInfinityHom.Homotopy.ext`: a homotopy is determined by its Taylor components.
+* {forward}`TauCeti.AInfinityHom.Homotopy.taylor_sub_taylor`: the component equation.
+* {forward}`TauCeti.AInfinityHom.Homotopy.linearPart_sub_linearPart`: the arity-one component is a
+  chain homotopy between the linear parts.
+* {forward}`TauCeti.AInfinityHom.Homotopy.cohomologyMap_eq`: homotopic morphisms induce the same map
+  on cohomology.
+* {forward}`TauCeti.AInfinityHom.Homotopy.isQuasiIso_iff`: homotopic morphisms are
+  quasi-isomorphisms together.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.7.
-* K. Lefèvre-Hasegawa, *Sur les A-infini catégories*, thèse de doctorat, Université Paris 7
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.7.
+* K. Lefèvre-Hasegawa, _Sur les A-infini catégories_, thèse de doctorat, Université Paris 7
   (2003), Chapter 1.
 -/
 
@@ -80,31 +87,31 @@ namespace AInfinityHom
 
 variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} {CC : AInfinityAlgebra R C}
 
-/-- A homotopy from the `A∞` morphism `f` to the `A∞` morphism `g`, stored as a map of reduced bar
-constructions: a coderivation along the bar maps of `f` and `g`, of degree `-1` for the suspended
-gradings, whose bar commutator is the difference of the bar maps.  Its suspended Taylor components
-are `AInfinityHom.Homotopy.taylor`. -/
+/-- A homotopy from the $`A_\infty` morphism {lean}`f` to the $`A_\infty` morphism {lean}`g`, stored
+as a map of reduced bar constructions: a coderivation along the bar maps of {lean}`f` and {lean}`g`,
+of degree $`-1` for the suspended gradings, whose bar commutator is the difference of the bar maps.
+Its suspended Taylor components are {forward}`AInfinityHom.Homotopy.taylor`. -/
 structure Homotopy (f g : AInfinityHom AA BB) where
   /-- The homotopy on reduced bar constructions. -/
   barHomotopy : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B
-  /-- The homotopy is an odd coderivation along the bar maps of `f` and `g`. -/
+  /-- The homotopy is an odd coderivation along the bar maps of {lean}`f` and {lean}`g`. -/
   isGradedCoderivationAlong_barHomotopy :
     ReducedTensorWords.IsGradedCoderivationAlong (AA.grading.shift 1) 1 f.barMap g.barMap
       barHomotopy
-  /-- The homotopy has degree `-1` for the suspended gradings. -/
+  /-- The homotopy has degree $`-1` for the suspended gradings. -/
   isHomogeneous_barHomotopy : LinearMap.IsHomogeneous barHomotopy
     (ReducedTensorWords.gradedPiece (AA.grading.shift 1))
     (ReducedTensorWords.gradedPiece (BB.grading.shift 1)) (-1)
-  /-- The homotopy equation `F - G = b_B ∘ H + H ∘ b_A`. -/
+  /-- The homotopy equation $`F - G = b_B \circ H + H \circ b_A`. -/
   barMap_sub_barMap :
     f.barMap - g.barMap = BB.barDifferential ∘ₗ barHomotopy + barHomotopy ∘ₗ AA.barDifferential
 
 /-! ### The component equation -/
 
-/-- **The homotopy equation is equivalent to its projection onto single letters.**  For a
-coderivation `H` of degree `-1` along the bar maps of `f` and `g`, the equation
-`F - G = b_B ∘ H + H ∘ b_A` holds exactly when its letter component, the suspended component
-equation, holds. -/
+/-- *The homotopy equation is equivalent to its projection onto single letters.* For a coderivation
+{lean}`H` of degree $`-1` along the bar maps of {lean}`f` and {lean}`g`, the equation
+$`F - G = b_B \circ H + H \circ b_A` holds exactly when its letter component, the suspended
+component equation, holds. -/
 theorem barMap_sub_barMap_iff {f g : AInfinityHom AA BB}
     {H : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B}
     (hH : ReducedTensorWords.IsGradedCoderivationAlong (AA.grading.shift 1) 1 f.barMap g.barMap H)
@@ -140,15 +147,15 @@ theorem barHomotopy_injective :
 /-! ### Taylor components -/
 
 /-- The suspended Taylor components of a homotopy: its map of bar constructions followed by the
-projection onto single letters.  On words of length `n` this is the suspension of the component
-`hₙ`. -/
+projection onto single letters.  On words of length $`n` this is the suspension of the component
+$`h_n`. -/
 noncomputable def taylor (h : Homotopy f g) : ReducedTensorWords R A →ₗ[R] B :=
   ReducedTensorWords.letter R B ∘ₗ h.barHomotopy
 
 theorem taylor_def (h : Homotopy f g) :
     h.taylor = ReducedTensorWords.letter R B ∘ₗ h.barHomotopy := (rfl)
 
-/-- The Taylor components of a homotopy have degree `-1` for the suspended gradings. -/
+/-- The Taylor components of a homotopy have degree $`-1` for the suspended gradings. -/
 theorem isHomogeneous_taylor (h : Homotopy f g) :
     LinearMap.IsHomogeneous h.taylor (ReducedTensorWords.gradedPiece (AA.grading.shift 1))
       (BB.grading.shift 1).piece (-1) := by
@@ -169,17 +176,17 @@ theorem ext {h h' : Homotopy f g} (e : h.taylor = h'.taylor) : h = h' :=
 /-! ### Component equations -/
 
 /-- The suspended component equation of a homotopy: the difference of the Taylor components of
-`f` and `g` is the Taylor map of the target after the homotopy plus the Taylor components of the
-homotopy after the bar differential of the source.  On words of length `n` this is the arity-`n`
-relation between the components `fᵢ`, `gᵢ`, `hᵢ` and the operations `mⱼ`. -/
+{lean}`f` and {lean}`g` is the Taylor map of the target after the homotopy plus the Taylor
+components of the homotopy after the bar differential of the source. On words of length $`n` this is
+the arity-$`n` relation between the components $`f_i`, $`g_i`, $`h_i` and the operations $`m_j`. -/
 theorem taylor_sub_taylor (h : Homotopy f g) :
     f.taylor - g.taylor = BB.taylor ∘ₗ h.barHomotopy + h.taylor ∘ₗ AA.barDifferential :=
   (barMap_sub_barMap_iff h.isGradedCoderivationAlong_barHomotopy
     h.isHomogeneous_barHomotopy).1 h.barMap_sub_barMap
 
-/-- The homotopy from `f` to `g` given by a coderivation `H` of degree `-1` along their bar maps
-whose letter component satisfies the suspended component equation.  The full homotopy equation
-follows, since a coderivation along the bar maps is determined by its letter component. -/
+/-- The homotopy from {lean}`f` to {lean}`g` given by a coderivation {lean}`H` of degree $`-1` along
+their bar maps whose letter component satisfies the suspended component equation. The full homotopy
+equation follows, since a coderivation along the bar maps is determined by its letter component. -/
 noncomputable def ofCoderivation (H : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B)
     (hH : ReducedTensorWords.IsGradedCoderivationAlong (AA.grading.shift 1) 1 f.barMap g.barMap H)
     (hH₁ : LinearMap.IsHomogeneous H (ReducedTensorWords.gradedPiece (AA.grading.shift 1))
@@ -204,7 +211,7 @@ theorem taylor_ofCoderivation (H : ReducedTensorWords R A →ₗ[R] ReducedTenso
 
 /-! ### The arity-one component -/
 
-/-- The arity-one component `h₁` of a homotopy: its Taylor component on single letters. -/
+/-- The arity-one component $`h_1` of a homotopy: its Taylor component on single letters. -/
 noncomputable def linearHomotopy (h : Homotopy f g) : A →ₗ[R] B :=
   h.taylor ∘ₗ ReducedTensorWords.ofLetter R A
 
@@ -237,8 +244,8 @@ theorem linearHomotopy_mem (h : Homotopy f g) {p : ℤ} {a : A}
   -- This index is not definitionally equal to `p - 1`, so normalize it explicitly with `ring`.
   rwa [InternalGrading.shift_piece, show p - 1 + -1 + 1 = p - 1 by ring] at hh
 
-/-- **The arity-one component is a chain homotopy between the linear parts**:
-`f₁ - g₁ = m₁ h₁ + h₁ m₁`.  This is the arity-one component of the homotopy equation. -/
+/-- *The arity-one component is a chain homotopy between the linear parts*:
+$`f_1 - g_1 = m_1 h_1 + h_1 m_1`.  This is the arity-one component of the homotopy equation. -/
 theorem linearPart_sub_linearPart (h : Homotopy f g) (a : A) :
     f.linearPart a - g.linearPart a =
       BB.m 1 ![h.linearHomotopy a] + h.linearHomotopy (AA.m 1 ![a]) := by
@@ -249,7 +256,7 @@ theorem linearPart_sub_linearPart (h : Homotopy f g) (a : A) :
 
 /-! ### Cohomology -/
 
-/-- **Homotopic `A∞` morphisms induce the same map on cohomology.** -/
+/-- *Homotopic $`A_\infty` morphisms induce the same map on cohomology.* -/
 theorem cohomologyMap_eq (h : Homotopy f g) : f.cohomologyMap = g.cohomologyMap := by
   ext x
   obtain ⟨u, hu, rfl⟩ := AA.exists_cohomologyClass_eq x
@@ -257,13 +264,13 @@ theorem cohomologyMap_eq (h : Homotopy f g) : f.cohomologyMap = g.cohomologyMap 
     h.linearPart_sub_linearPart, AA.mem_cycles.1 hu, map_zero, add_zero]
   exact BB.mem_boundaries.2 ⟨_, rfl⟩
 
-/-- Homotopic `A∞` morphisms are quasi-isomorphisms together. -/
+/-- Homotopic $`A_\infty` morphisms are quasi-isomorphisms together. -/
 theorem isQuasiIso_iff (h : Homotopy f g) : f.IsQuasiIso ↔ g.IsQuasiIso := by
   rw [isQuasiIso_def, isQuasiIso_def, h.cohomologyMap_eq]
 
 /-! ### Identities and composition -/
 
-/-- The zero homotopy from an `A∞` morphism to itself. -/
+/-- The zero homotopy from an $`A_\infty` morphism to itself. -/
 def refl (f : AInfinityHom AA BB) : Homotopy f f where
   barHomotopy := 0
   isGradedCoderivationAlong_barHomotopy :=
@@ -281,8 +288,8 @@ theorem barHomotopy_refl (f : AInfinityHom AA BB) : (refl f).barHomotopy = 0 := 
 theorem taylor_refl (f : AInfinityHom AA BB) : (refl f).taylor = 0 := by
   simp only [taylor_def, barHomotopy_refl, LinearMap.comp_zero]
 
-/-- A homotopy from `f` to `g` followed by an `A∞` morphism `k`: a homotopy from `k ∘ f` to
-`k ∘ g`. -/
+/-- A homotopy from {lean}`f` to {lean}`g` followed by an $`A_\infty` morphism {lean}`k`: a homotopy
+from $`k \circ f` to $`k \circ g`. -/
 def compRight (h : Homotopy f g) (k : AInfinityHom BB CC) : Homotopy (k.comp f) (k.comp g) where
   barHomotopy := k.barMap ∘ₗ h.barHomotopy
   isGradedCoderivationAlong_barHomotopy := by
@@ -303,8 +310,8 @@ theorem taylor_compRight (h : Homotopy f g) (k : AInfinityHom BB CC) :
     (h.compRight k).taylor = k.taylor ∘ₗ h.barHomotopy := by
   simp only [taylor_def, barHomotopy_compRight, AInfinityHom.taylor_def, LinearMap.comp_assoc]
 
-/-- An `A∞` morphism `k` followed by a homotopy from `f` to `g`: a homotopy from `f ∘ k` to
-`g ∘ k`. -/
+/-- An $`A_\infty` morphism {lean}`k` followed by a homotopy from {lean}`f` to {lean}`g`: a homotopy
+from $`f \circ k` to $`g \circ k`. -/
 def compLeft (h : Homotopy f g) (k : AInfinityHom CC AA) : Homotopy (f.comp k) (g.comp k) where
   barHomotopy := h.barHomotopy ∘ₗ k.barMap
   isGradedCoderivationAlong_barHomotopy := by

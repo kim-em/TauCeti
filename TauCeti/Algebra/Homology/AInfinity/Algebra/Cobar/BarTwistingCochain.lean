@@ -10,71 +10,79 @@ public import TauCeti.Algebra.Homology.DG.Coalgebra.Cobar.TwistingCochain
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Cofree
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting cochains as DG coalgebra maps into the bar construction
 
-Let `(C, Δ, d_C)` be a noncounital differential graded coalgebra whose coproduct is conilpotent,
-for instance the coaugmentation coideal of a coaugmented conilpotent DG coalgebra, and let `D` be a
-nonunital differential graded algebra. Its bar construction `B D = Tᶜ(sD)` is the reduced tensor
-coalgebra on the suspension of `D`, with the bar differential `b` of `D` regarded as an `A∞`
-algebra with `m₁ = d`, `m₂` the product and no higher operations
-(`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`).
+Let $`(C, \Delta, d_C)` be a noncounital differential graded coalgebra whose coproduct is
+conilpotent, for instance the coaugmentation coideal of a coaugmented conilpotent DG coalgebra, and
+let $`D` be a nonunital differential graded algebra. Its bar construction $`B D = T^{c}(sD)` is the
+reduced tensor coalgebra on the suspension of $`D`, with the bar differential $`b` of $`D` regarded
+as an $`A_\infty` algebra with $`m_1 = d`, $`m_2` the product and no higher operations
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar")}`TauCeti.AInfinityAlgebra.isNonCounitalDGCoalgebra_bar`).
 
-This file proves the **bar side of the bar–cobar adjunction**: DG coalgebra maps `C ⟶ B D`, that
-is degree-zero linear maps `F` with `Δ_{B D} ∘ F = (F ⊗ F) ∘ Δ` and `b ∘ F = F ∘ d_C`, correspond
-bijectively to twisting cochains `τ : C ⟶ D` in the sense of `TauCeti.IsTwistingCochain`
-(`TauCeti.IsNonCounitalDGCoalgebra.barTwistingCochainEquiv`). The map `F` goes to
-`τ = σ ∘ π ∘ F`, where `π : B D ⟶ D` projects onto single letters and `σ : x ↦ (-1) ^ |x| x` is the
-Koszul twist of `D`; conversely `τ` goes to the cofree lift of `σ ∘ τ`
-(`LinearMap.IsConilpotent.cofreeLift`). The sign `σ` is the one relating the suspended product
-`m₂` to the Koszul sign in the quadratic term of the twisting equation, exactly as in
-`TauCeti.AInfinityAlgebra.homTwistingCochainEquiv`, which is the case `C = Tᶜ(sA)`.
+This file proves the *bar side of the bar–cobar adjunction*: DG coalgebra maps
+$`C \longrightarrow B D`, that is degree-zero linear maps $`F` with
+$`\Delta_{B D} \circ F = (F \otimes F) \circ \Delta` and $`b \circ F = F \circ d_C`, correspond
+bijectively to twisting cochains $`\tau : C \longrightarrow D` in the sense of
+{name}`TauCeti.IsTwistingCochain`
+({forward}`TauCeti.IsNonCounitalDGCoalgebra.barTwistingCochainEquiv`). The map $`F` goes to
+$`\tau = \sigma \circ \pi \circ F`, where $`\pi : B D \longrightarrow D` projects onto single
+letters and $`\sigma : x \mapsto (-1)^{|x|} x` is the Koszul twist of $`D`; conversely $`\tau` goes
+to the cofree lift of $`\sigma \circ \tau` ({name}`LinearMap.IsConilpotent.cofreeLift`). The sign
+$`\sigma` is the one relating the suspended product $`m_2` to the Koszul sign in the quadratic term
+of the twisting equation, exactly as in
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar.TwistingCochain")}`TauCeti.AInfinityAlgebra.homTwistingCochainEquiv`,
+which is the case $`C = T^{c}(sA)`.
 
-The coalgebra maps `C ⟶ Tᶜ(sD)` are the cofree lifts of their letter components, by the cofree
-property of the reduced tensor coalgebra. Such a lift has degree zero exactly when its letter
-component has (`TauCeti.ReducedTensorWords.isHomogeneous_iff_isHomogeneous_letter_comp`), and it
-intertwines `d_C` with `b` exactly when it does so after projecting onto letters
-(`TauCeti.ReducedTensorWords.comp_eq_comp_iff_letter_comp_eq`). On letters, `π ∘ b ∘ F` is
-`d ∘ π ∘ F` plus the product of the two halves of each cut of `Δ`, so the letter equation is the
-twisting equation after applying `σ`.
+The coalgebra maps $`C \longrightarrow T^{c}(sD)` are the cofree lifts of their letter components,
+by the cofree property of the reduced tensor coalgebra. Such a lift has degree zero exactly when its
+letter component has
+({name}`TauCeti.ReducedTensorWords.isHomogeneous_iff_isHomogeneous_letter_comp`), and it intertwines
+$`d_C` with $`b` exactly when it does so after projecting onto letters
+({name}`TauCeti.ReducedTensorWords.comp_eq_comp_iff_letter_comp_eq`). On letters,
+$`\pi \circ b \circ F` is $`d \circ \pi \circ F` plus the product of the two halves of each cut of
+$`\Delta`, so the letter equation is the twisting equation after applying $`\sigma`.
 
-When `D` is unital, composing with the cobar universal property
-`TauCeti.IsNonCounitalDGCoalgebra.cobarTwistingCochainEquiv` gives the bijection
-`Hom_{DGAlg}(Ω C, D) ≃ Tw(C, D) ≃ Hom_{DGCoalg}(C, Tᶜ(sD))`
-(`TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom`), the adjunction between `Ω` and
-`D ↦ Tᶜ(sD)`. Here `Tᶜ(sD)` is the bar construction of `D` regarded as a nonunital algebra, which
-is acyclic; it is not the bar construction `Tᶜ(sI)` of an augmented algebra on its augmentation
-ideal `I`, whose adjunction counit is a quasi-isomorphism. The bar correspondence is natural in
-the coalgebra and in the algebra, as is the cobar one. Everything holds over an arbitrary
-commutative ring: conilpotence of `Δ` is the only finiteness hypothesis.
+When $`D` is unital, composing with the cobar universal property
+{name}`TauCeti.IsNonCounitalDGCoalgebra.cobarTwistingCochainEquiv` gives the bijection
+$`\operatorname{Hom}_{\mathrm{DGAlg}}(\Omega C, D) \simeq \operatorname{Tw}(C, D) \simeq \operatorname{Hom}_{\mathrm{DGCoalg}}(C, T^{c}(sD))`
+({forward}`TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom`), the adjunction between $`\Omega`
+and $`D \mapsto T^{c}(sD)`. Here $`T^{c}(sD)` is the bar construction of $`D` regarded as a
+nonunital algebra, which is acyclic; it is not the bar construction $`T^{c}(sI)` of an augmented
+algebra on its augmentation ideal $`I`, whose adjunction counit is a quasi-isomorphism. The bar
+correspondence is natural in the coalgebra and in the algebra, as is the cobar one. Everything holds
+over an arbitrary commutative ring: conilpotence of $`\Delta` is the only finiteness hypothesis.
 
 ## Main definitions
 
-* `TauCeti.IsNonCounitalDGCoalgebra.barTwistingCochainEquiv`: DG coalgebra maps into the bar
-  construction are the twisting cochains.
-* `TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom`: DG algebra maps out of the cobar
-  construction are the DG coalgebra maps into the bar construction `Tᶜ(sA)` of the underlying
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.barTwistingCochainEquiv`: DG coalgebra maps into the
+  bar construction are the twisting cochains.
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom`: DG algebra maps out of the cobar
+  construction are the DG coalgebra maps into the bar construction $`T^{c}(sA)` of the underlying
   nonunital algebra.
 
 ## Main results
 
-* `TauCeti.IsNonCounitalDGCoalgebra.isTwistingCochain_koszulTwist_comp_letter_comp_iff`: a degree
-  zero coalgebra map into the bar construction intertwines the differentials exactly when the
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.isTwistingCochain_koszulTwist_comp_letter_comp_iff`: a
+  degree zero coalgebra map into the bar construction intertwines the differentials exactly when the
   Koszul twist of its letter component is a twisting cochain.
-* `TauCeti.IsNonCounitalDGCoalgebra.barTwistingCochainEquiv_symm_comp` and
-  `TauCeti.IsNonCounitalDGCoalgebra.map_comp_barTwistingCochainEquiv_symm`: naturality in the
-  coalgebra and in the algebra.
-* `TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom_comp_cobarMap` and
-  `TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom_comp`: naturality of the
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.barTwistingCochainEquiv_symm_comp` and
+  {forward}`TauCeti.IsNonCounitalDGCoalgebra.map_comp_barTwistingCochainEquiv_symm`: naturality in
+  the coalgebra and in the algebra.
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom_comp_cobarMap` and
+  {forward}`TauCeti.IsNonCounitalDGCoalgebra.cobarHomEquivBarHom_comp`: naturality of the
   adjunction bijection in the coalgebra and in the algebra.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Grundlehren der mathematischen Wissenschaften
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Grundlehren der mathematischen Wissenschaften
   346, Springer (2012), Section 2.2, Proposition 2.2.6, for the bar–cobar adjunction through
   twisting morphisms.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Contemporary Mathematics 406
+* B. Keller, _A-infinity algebras, modules and functor categories_, Contemporary Mathematics 406
   (2006), Section 4.
 -/
 
@@ -95,9 +103,9 @@ variable {R : Type uR} {C : Type uC} {D : Type uD} [CommRing R] [AddCommGroup C]
   {G : InternalGrading R C ℤ} {Δ : C →ₗ[R] C ⊗[R] C} {dC : C →ₗ[R] C}
   {𝒟 : ℤ → Submodule R D} [SetLike.GradedMul 𝒟] [DirectSum.Decomposition 𝒟] {d : D →ₗ[R] D}
 
-/-- On letters, the bar differential after a coalgebra map `F` is the differential of the letter
-component plus the product of the letter components of the two halves of each cut, the left one
-twisted. -/
+/-- On letters, the bar differential after a coalgebra map {lean}`F` is the differential of the
+letter component plus the product of the letter components of the two halves of each cut, the left
+one twisted. -/
 private theorem letter_barDifferential_apply (hD : IsNonUnitalDGAlgebra 𝒟 d)
     {F : C →ₗ[R] ReducedTensorWords R D}
     (hF : deconcatenation R D ∘ₗ F = TensorProduct.map F F ∘ₗ Δ) (c : C) :
@@ -111,8 +119,8 @@ private theorem letter_barDifferential_apply (hD : IsNonUnitalDGAlgebra 𝒟 d)
   simp only [LinearMap.add_apply, LinearMap.comp_apply, hFc, TensorProduct.map_map,
     LinearMap.comp_assoc]
 
-/-- The Koszul twist of the twisting-cochain expression of `σ ∘ π ∘ F` is minus the defect of the
-letter equation `π ∘ b ∘ F = π ∘ F ∘ d_C`. -/
+/-- The Koszul twist of the twisting-cochain expression of $`\sigma \circ \pi \circ F` is minus the
+defect of the letter equation $`\pi \circ b \circ F = \pi \circ F \circ d_C`. -/
 private theorem koszulTwist_twistingSum (hD : IsNonUnitalDGAlgebra 𝒟 d)
     {F : C →ₗ[R] ReducedTensorWords R D}
     (hF : deconcatenation R D ∘ₗ F = TensorProduct.map F F ∘ₗ Δ)
@@ -153,8 +161,8 @@ private theorem koszulTwist_twistingSum (hD : IsNonUnitalDGAlgebra 𝒟 d)
     InternalGrading.koszulTwist_koszulTwist]
   abel
 
-/-- A coalgebra map `F : C ⟶ Tᶜ(sD)` has degree zero exactly when `σ ∘ π ∘ F` raises the degree
-by one. -/
+/-- A coalgebra map $`F : C \longrightarrow T^{c}(sD)` has degree zero exactly when
+$`\sigma \circ \pi \circ F` raises the degree by one. -/
 private theorem isHomogeneous_iff (hC : IsNonCounitalDGCoalgebra G Δ dC)
     (hD : IsNonUnitalDGAlgebra 𝒟 d) {F : C →ₗ[R] ReducedTensorWords R D}
     (hF : deconcatenation R D ∘ₗ F = TensorProduct.map F F ∘ₗ Δ) :
@@ -164,8 +172,8 @@ private theorem isHomogeneous_iff (hC : IsNonCounitalDGCoalgebra G Δ dC)
   rw [grading_piece, isHomogeneous_iff_isHomogeneous_letter_comp hC.isHomogeneous_comul hF,
     hD.isHomogeneous_koszulTwist_comp_iff]
 
-/-- **A degree-zero coalgebra map into the bar construction is a DG coalgebra map exactly when
-the Koszul twist of its letter component is a twisting cochain.** -/
+/-- *A degree-zero coalgebra map into the bar construction is a DG coalgebra map exactly when
+the Koszul twist of its letter component is a twisting cochain.* -/
 theorem isTwistingCochain_koszulTwist_comp_letter_comp_iff (hC : IsNonCounitalDGCoalgebra G Δ dC)
     (hD : IsNonUnitalDGAlgebra 𝒟 d) {F : C →ₗ[R] ReducedTensorWords R D}
     (hF₀ : LinearMap.IsHomogeneous F G.piece
@@ -195,11 +203,12 @@ theorem isTwistingCochain_koszulTwist_comp_letter_comp_iff (hC : IsNonCounitalDG
     have hc := congrArg ((InternalGrading.ofDecomposition 𝒟).koszulTwist 1) (key c)
     rwa [InternalGrading.koszulTwist_koszulTwist, hl, sub_self, map_zero] at hc
 
-/-- **The bar side of the bar–cobar adjunction**: for a noncounital DG coalgebra `C` with
-conilpotent coproduct and a nonunital DG algebra `D`, DG coalgebra maps `F : C ⟶ Tᶜ(sD)` into the
-bar construction of `D` correspond bijectively to twisting cochains `C ⟶ D`. The forward map
-sends `F` to `σ ∘ π ∘ F`, the Koszul twist of its letter component; the inverse sends `τ` to the
-cofree lift of `σ ∘ τ`. -/
+/-- *The bar side of the bar–cobar adjunction*: for a noncounital DG coalgebra {lean}`C` with
+conilpotent coproduct and a nonunital DG algebra {lean}`D`, DG coalgebra maps
+$`F : C \longrightarrow T^{c}(sD)` into the bar construction of {lean}`D` correspond bijectively to
+twisting cochains $`C \longrightarrow D`. The forward map sends $`F` to $`\sigma \circ \pi \circ F`,
+the Koszul twist of its letter component; the inverse sends $`\tau` to the cofree lift of
+$`\sigma \circ \tau`. -/
 noncomputable def barTwistingCochainEquiv (hC : IsNonCounitalDGCoalgebra G Δ dC)
     (hΔ : Δ.IsConilpotent) (hD : IsNonUnitalDGAlgebra 𝒟 d) :
     {F : C →ₗ[R] ReducedTensorWords R D //
@@ -242,15 +251,16 @@ theorem barTwistingCochainEquiv_apply
     (hC.barTwistingCochainEquiv hΔ hD F).val c =
       (InternalGrading.ofDecomposition 𝒟).koszulTwist 1 (letter R D (F.val c)) := (rfl)
 
-/-- The DG coalgebra map of a twisting cochain `τ` is the cofree lift of `σ ∘ τ`. -/
+/-- The DG coalgebra map of a twisting cochain {lean}`τ` is the cofree lift of $`\sigma \circ \tau`.
+-/
 @[simp]
 theorem barTwistingCochainEquiv_symm_apply (τ : {τ : C →ₗ[R] D // IsTwistingCochain G Δ dC 𝒟 d τ}) :
     ((hC.barTwistingCochainEquiv hΔ hD).symm τ).val =
       hΔ.cofreeLift ((InternalGrading.ofDecomposition 𝒟).koszulTwist 1 ∘ₗ τ.val) := (rfl)
 
-/-- **Naturality in the coalgebra.** Pulling a twisting cochain back along a degree-zero map
-`g : C' ⟶ C` intertwining coproducts and differentials precomposes its DG coalgebra map with
-`g`. -/
+/-- *Naturality in the coalgebra.* Pulling a twisting cochain back along a degree-zero map
+$`g : C' \longrightarrow C` intertwining coproducts and differentials precomposes its DG coalgebra
+map with {lean}`g`. -/
 theorem barTwistingCochainEquiv_symm_comp {C' : Type uC'} [AddCommGroup C'] [Module R C']
     {G' : InternalGrading R C' ℤ} {Δ' : C' →ₗ[R] C' ⊗[R] C'} {dC' : C' →ₗ[R] C'}
     (hC' : IsNonCounitalDGCoalgebra G' Δ' dC') (hΔ' : Δ'.IsConilpotent)
@@ -263,8 +273,8 @@ theorem barTwistingCochainEquiv_symm_comp {C' : Type uC'} [AddCommGroup C'] [Mod
   simp only [barTwistingCochainEquiv_symm_apply, hΔ.cofreeLift_comp _ hΔ' hg_comul,
     LinearMap.comp_assoc]
 
-/-- **Naturality in the algebra.** Pushing a twisting cochain forward along a nonunital DG algebra
-morphism `ψ : D ⟶ E` applies `ψ` letterwise to its DG coalgebra map. -/
+/-- *Naturality in the algebra.* Pushing a twisting cochain forward along a nonunital DG algebra
+morphism $`\psi : D \longrightarrow E` applies {lean}`ψ` letterwise to its DG coalgebra map. -/
 theorem map_comp_barTwistingCochainEquiv_symm {E : Type uE} [NonUnitalRing E] [Module R E]
     [IsScalarTower R E E] [SMulCommClass R E E] {ℰ : ℤ → Submodule R E} [SetLike.GradedMul ℰ]
     [DirectSum.Decomposition ℰ] {dE : E →ₗ[R] E} {hE : IsNonUnitalDGAlgebra ℰ dE}
@@ -288,11 +298,12 @@ variable {R : Type uR} {C : Type uC} {A : Type uA} [CommRing R] [AddCommGroup C]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {dA : A →ₗ[R] A}
   (hC : IsNonCounitalDGCoalgebra G Δ dC) (hΔ : Δ.IsConilpotent) (hA : IsDGAlgebra 𝒜 dA)
 
-/-- **The adjunction between `Ω` and `A ↦ Tᶜ(sA)`**: for a noncounital DG coalgebra `C` with
-conilpotent coproduct and a DG algebra `A`, DG algebra maps `Ω C ⟶ A` out of the cobar construction
-correspond bijectively to DG coalgebra maps `C ⟶ Tᶜ(sA)`, both being the twisting cochains
-`C ⟶ A`. Here `Tᶜ(sA)` is the bar construction of `A` regarded as a nonunital algebra, not the
-bar construction `Tᶜ(sĀ)` of an augmented algebra on its augmentation ideal. -/
+/-- *The adjunction between $`\Omega` and $`A \mapsto T^{c}(sA)`*: for a noncounital DG coalgebra
+{lean}`C` with conilpotent coproduct and a DG algebra {lean}`A`, DG algebra maps
+$`\Omega C \longrightarrow A` out of the cobar construction correspond bijectively to DG coalgebra
+maps $`C \longrightarrow T^{c}(sA)`, both being the twisting cochains $`C \longrightarrow A`. Here
+$`T^{c}(sA)` is the bar construction of {lean}`A` regarded as a nonunital algebra, not the bar
+construction $`T^{c}(s\bar{A})` of an augmented algebra on its augmentation ideal. -/
 noncomputable def cobarHomEquivBarHom :
     DGAlgHom hC.isDGAlgebra_cobarDifferential hA ≃
       {F : C →ₗ[R] ReducedTensorWords R A //
@@ -303,8 +314,8 @@ noncomputable def cobarHomEquivBarHom :
   (hC.cobarTwistingCochainEquiv hA).trans
     (hC.barTwistingCochainEquiv hΔ hA.toIsNonUnitalDGAlgebra).symm
 
-/-- The letter component of the DG coalgebra map of `φ : Ω C ⟶ A` sends `c` to
-`-σ (φ (s⁻¹ c))`. -/
+/-- The letter component of the DG coalgebra map of $`\varphi : \Omega C \longrightarrow A` sends
+{lean}`c` to $`-\sigma(\varphi(s^{-1} c))`. -/
 @[simp]
 theorem letter_cobarHomEquivBarHom_apply (φ : DGAlgHom hC.isDGAlgebra_cobarDifferential hA)
     (c : C) :
@@ -314,7 +325,9 @@ theorem letter_cobarHomEquivBarHom_apply (φ : DGAlgHom hC.isDGAlgebra_cobarDiff
     LinearMap.IsConilpotent.letter_cofreeLift, LinearMap.comp_apply,
     cobarTwistingCochainEquiv_apply, map_neg]
 
-/-- The DG algebra map of a DG coalgebra map `F : C ⟶ Tᶜ(sA)` sends `s⁻¹ c` to `-σ (π (F c))`. -/
+/-- The DG algebra map of a DG coalgebra map $`F : C \longrightarrow T^{c}(sA)` sends $`s^{-1} c` to
+$`-\sigma(\pi(F(c)))`.
+-/
 @[simp]
 theorem cobarHomEquivBarHom_symm_apply_ι
     (F : {F : C →ₗ[R] ReducedTensorWords R A //
@@ -328,9 +341,9 @@ theorem cobarHomEquivBarHom_symm_apply_ι
   rw [cobarHomEquivBarHom, Equiv.symm_trans_apply, Equiv.symm_symm,
     cobarTwistingCochainEquiv_symm_apply_ι, barTwistingCochainEquiv_apply]
 
-/-- **Naturality in the coalgebra.** Precomposing `φ : Ω C ⟶ A` with the cobar map of a
-degree-zero map `g : C' ⟶ C` intertwining coproducts and differentials precomposes its DG
-coalgebra map with `g`. -/
+/-- *Naturality in the coalgebra.* Precomposing $`\varphi : \Omega C \longrightarrow A` with the
+cobar map of a degree-zero map $`g : C' \longrightarrow C` intertwining coproducts and differentials
+precomposes its DG coalgebra map with {lean}`g`. -/
 theorem cobarHomEquivBarHom_comp_cobarMap {C' : Type uC'} [AddCommGroup C'] [Module R C']
     {G' : InternalGrading R C' ℤ} {Δ' : C' →ₗ[R] C' ⊗[R] C'} {dC' : C' →ₗ[R] C'}
     (hC' : IsNonCounitalDGCoalgebra G' Δ' dC') (hΔ' : Δ'.IsConilpotent)
@@ -345,8 +358,8 @@ theorem cobarHomEquivBarHom_comp_cobarMap {C' : Type uC'} [AddCommGroup C'] [Mod
   congr 2
   exact Subtype.ext (cobarTwistingCochainEquiv_comp_cobarMap hC hA hC' φ g hg_hom hg_comul hg_d)
 
-/-- **Naturality in the algebra.** Postcomposing `φ : Ω C ⟶ A` with a DG algebra map
-`ψ : A ⟶ B` applies `ψ` letterwise to its DG coalgebra map. -/
+/-- *Naturality in the algebra.* Postcomposing $`\varphi : \Omega C \longrightarrow A` with a DG
+algebra map $`\psi : A \longrightarrow B` applies {lean}`ψ` letterwise to its DG coalgebra map. -/
 theorem cobarHomEquivBarHom_comp {B : Type uB} [Ring B] [Algebra R B] {ℬ : ℤ → Submodule R B}
     [GradedAlgebra ℬ] {dB : B →ₗ[R] B} {hB : IsDGAlgebra ℬ dB} (ψ : DGAlgHom hA hB)
     (φ : DGAlgHom hC.isDGAlgebra_cobarDifferential hA) :

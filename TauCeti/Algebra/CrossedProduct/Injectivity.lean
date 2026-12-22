@@ -8,41 +8,48 @@ module
 public import TauCeti.Algebra.CrossedProduct.TensorProduct
 public import TauCeti.Algebra.BrauerGroup.Splitting
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equal crossed-product classes come from cohomologous cocycles
 
-For a finite Galois extension `L/K`, the Brauer class of the crossed product `(L, Gal(L/K), c)`
-determines the cocycle `c` up to coboundaries: if two cocycles `z` and `w` have the same Brauer
-class, then they are cohomologous. Together with
-`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous` this says that the crossed-product
-construction is injective on cocycles modulo coboundaries, which is the injectivity half of the
-comparison between `H²(Gal(L/K), Lˣ)` and the relative Brauer group of `L/K`.
+For a finite Galois extension $`L/K`, the Brauer class of the crossed product
+$`(L, \operatorname{Gal}(L/K), c)` determines the cocycle $`c` up to coboundaries: if two cocycles
+$`z` and $`w` have the same Brauer class, then they are cohomologous. Together with
+{name}`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous` this says that the
+crossed-product construction is injective on cocycles modulo coboundaries, which is the injectivity
+half of the comparison between $`H^2(\operatorname{Gal}(L/K), L^x)` and the relative Brauer group of
+$`L/K`.
 
-Since `crossedProductClass` is multiplicative (`TauCeti.BrauerGroup.crossedProductClass_mul`), it
-suffices to show that a cocycle `c` whose crossed product is split is a coboundary. The argument is
-a dimension count. A split crossed product `A = (L, Gal(L/K), c)` of dimension `[L : K]²` is a
-matrix algebra `M_n(K)` with `n = [L : K]`, so it acts on a `K`-vector space `V` of dimension
-`[L : K]`. Restricted to `L ⊆ A`, this makes `V` a one-dimensional `L`-vector space, so
-`V = L · v` for any `v ≠ 0`. Each `u_σ` acts `σ`-semilinearly, hence `u_σ · v = b(σ) · v` for a
-unique `b(σ) ∈ Lˣ`, and expanding `u_σ · u_τ · v = c(σ, τ) · u_{στ} · v` gives
-`c(σ, τ) = σ(b(τ)) · b(στ)⁻¹ · b(σ)`.
+Since {name}`TauCeti.BrauerGroup.crossedProductClass` is multiplicative
+({name}`TauCeti.BrauerGroup.crossedProductClass_mul`), it suffices to show that a cocycle $`c` whose
+crossed product is split is a coboundary. The argument is a dimension count. A split crossed product
+$`A = (L, \operatorname{Gal}(L/K), c)` of dimension $`[L : K]^2` is a matrix algebra $`M_n(K)` with
+$`n = [L : K]`, so it acts on a $`K`-vector space $`V` of dimension $`[L : K]`. Restricted to
+$`L \subseteq A`, this makes $`V` a one-dimensional $`L`-vector space, so $`V = L \cdot v` for any
+$`v \ne 0`. Each $`u_{\sigma}` acts $`\sigma`-semilinearly, hence
+$`u_{\sigma} \cdot v = b(\sigma) \cdot v` for a unique $`b(\sigma) \in L^x`, and expanding
+$`u_{\sigma} \cdot u_{\tau} \cdot v = c(\sigma, \tau) \cdot u_{\sigma\tau} \cdot v` gives
+$`c(\sigma, \tau) = \sigma(b(\tau)) \cdot b(\sigma\tau)^{-1} \cdot b(\sigma)`.
 
 ## Main results
 
-* `TauCeti.TwoCocycle.one_cohomologous_of_algHom_end`: a cocycle whose crossed product acts on a
-  `K`-vector space of dimension `[L : K]` is a coboundary.
-* `TauCeti.BrauerGroup.crossedProductClass_one`: the trivial cocycle presents the identity class.
-* `TauCeti.BrauerGroup.crossedProductClass_eq_one_iff`: a crossed product is split exactly when
-  its cocycle is a coboundary.
-* `TauCeti.BrauerGroup.crossedProductClass_eq_iff`,
-  `TauCeti.BrauerGroup.cohomologous_of_crossedProductClass_eq`: two cocycles have the same Brauer
-  class exactly when they are cohomologous.
+* {forward}`TauCeti.TwoCocycle.one_cohomologous_of_algHom_end`: a cocycle whose crossed product acts
+  on a $`K`-vector space of dimension $`[L : K]` is a coboundary.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_one`: the trivial cocycle presents the identity
+  class.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_eq_one_iff`: a crossed product is split exactly
+  when its cocycle is a coboundary.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_eq_iff`,
+  {forward}`TauCeti.BrauerGroup.cohomologous_of_crossedProductClass_eq`: two cocycles have the same
+  Brauer class exactly when they are cohomologous.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X, §5.
 -/
 
 public section
@@ -57,10 +64,11 @@ variable {K : Type u} [Field K] {L : Type v} [Field L] [Algebra K L] [FiniteDime
   {V : Type*} [AddCommGroup V] [Module K V]
 
 open CrossedProduct in
-/-- **A crossed product with a module of dimension `[L : K]` has a trivial cocycle.** If the
-crossed product of `c` acts `K`-linearly on a `K`-vector space `V` with `dim_K V = [L : K]`, then
-`c` is a coboundary: `c(σ, τ) = σ(b(τ)) · b(στ)⁻¹ · b(σ)` for some `b : Aut_K(L) → Lˣ`. No
-Galois hypothesis is needed. -/
+/-- *A crossed product with a module of dimension $`[L : K]` has a trivial cocycle.* If the crossed
+product of {lean}`c` acts {lean}`K`-linearly on a {lean}`K`-vector space {lean}`V` with
+$`\dim_K V = [L : K]`, then {lean}`c` is a coboundary:
+$`c(\sigma, \tau) = \sigma(b(\tau)) \cdot b(\sigma\tau)^{-1} \cdot b(\sigma)` for some
+$`b : \operatorname{Aut}_K(L) \to L^x`. No Galois hypothesis is needed. -/
 theorem one_cohomologous_of_algHom_end (c : TwoCocycle K L)
     (ρ : CrossedProduct c →ₐ[K] Module.End K V)
     (hV : Module.finrank K V = Module.finrank K L) : (1 : TwoCocycle K L).Cohomologous c := by
@@ -105,14 +113,14 @@ namespace BrauerGroup
 variable {K : Type u} [Field K] {L : Type u} [Field L] [Algebra K L] [FiniteDimensional K L]
   [IsGalois K L]
 
-/-- **The trivial cocycle presents the identity Brauer class**: the crossed product of the
+/-- *The trivial cocycle presents the identity Brauer class*: the crossed product of the
 trivial cocycle of a finite Galois extension is split. -/
 @[simp]
 theorem crossedProductClass_one : crossedProductClass (1 : TwoCocycle K L) = 1 := by
   rw [← mul_eq_left (a := crossedProductClass (1 : TwoCocycle K L)), ← crossedProductClass_mul,
     mul_one]
 
-/-- **A crossed product is split exactly when its cocycle is a coboundary.** -/
+/-- *A crossed product is split exactly when its cocycle is a coboundary.* -/
 theorem crossedProductClass_eq_one_iff {c : TwoCocycle K L} :
     crossedProductClass c = 1 ↔ (1 : TwoCocycle K L).Cohomologous c := by
   refine ⟨fun h ↦ ?_, fun h ↦ (crossedProductClass_eq_of_cohomologous h).symm.trans
@@ -129,7 +137,7 @@ theorem crossedProductClass_eq_one_iff {c : TwoCocycle K L} :
   rw [Module.finrank_fin_fun]
   exact (Nat.pow_left_injective two_ne_zero hdim).symm
 
-/-- **Equal crossed-product classes come from cohomologous cocycles, and conversely.** -/
+/-- *Equal crossed-product classes come from cohomologous cocycles, and conversely.* -/
 theorem crossedProductClass_eq_iff {z w : TwoCocycle K L} :
     crossedProductClass z = crossedProductClass w ↔ z.Cohomologous w := by
   have hw : crossedProductClass w = crossedProductClass (w / z) * crossedProductClass z := by
@@ -137,9 +145,9 @@ theorem crossedProductClass_eq_iff {z w : TwoCocycle K L} :
   rw [hw, eq_comm, mul_eq_right, crossedProductClass_eq_one_iff,
     ← TwoCocycle.cohomologous_iff_one_cohomologous_div]
 
-/-- **Injectivity of the crossed-product construction.** Two cocycles of a finite Galois
+/-- *Injectivity of the crossed-product construction.* Two cocycles of a finite Galois
 extension whose crossed products have the same Brauer class are cohomologous. The converse is
-`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`. -/
+{name}`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`. -/
 theorem cohomologous_of_crossedProductClass_eq {z w : TwoCocycle K L}
     (h : crossedProductClass z = crossedProductClass w) : z.Cohomologous w :=
   crossedProductClass_eq_iff.1 h

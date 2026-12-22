@@ -9,18 +9,22 @@ public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.Algebra.Group.Hom.Lift
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing an additive character modulo a principal ideal
 
-Let `O` be a subring of a commutative ring `F`, `ϖ` a unit of `F` lying in `O`, and
-`π : O →+* R` a surjection with kernel `ϖ O`, such as the reduction `O → O / ϖ O` of the integers
-of a non-archimedean local field modulo a uniformiser. An additive character `ψ` of `F` with
-conductor `O`, that is, trivial on `t O` exactly when `t ∈ O`, induces the additive character
-`π x ↦ ψ (ϖ⁻¹ x)` of `R`, and this character is primitive.
+Let $`O` be a subring of a commutative ring $`F`, $`\varpi` a unit of $`F` lying in $`O`, and a ring
+homomorphism $`\pi : O \to R` a surjection with kernel $`\varpi O`, such as the reduction
+$`O \to O / \varpi O` of the integers of a non-archimedean local field modulo a uniformiser. An
+additive character $`\psi` of $`F` with conductor $`O`, that is, trivial on $`t O` exactly when
+$`t \in O`, induces the additive character $`\pi(x) \mapsto \psi(\varpi^{-1} x)` of $`R`, and this
+character is primitive.
 
-* `TauCeti.exists_isPrimitive_addChar_apply_eq`: the reduced additive character exists and is
-  primitive.
+* {forward}`TauCeti.exists_isPrimitive_addChar_apply_eq`: the reduced additive character exists and
+  is primitive.
 -/
 
 public section
@@ -29,9 +33,10 @@ namespace TauCeti
 
 variable {F R : Type*} [CommRing F] [CommRing R] {O : Subring F} {ϖ : Fˣ} {π : O →+* R}
 
-/-- **The reduced additive character.** Let `ψ` be an additive character of `F` with conductor
-`O`, that is, trivial on `t O` exactly when `t ∈ O`. Then `π x ↦ ψ (ϖ⁻¹ x)` is a well-defined
-primitive additive character of `R = O / ϖ O`. -/
+/-- *The reduced additive character.* Let {lean}`ψ` be an additive character of {lean}`F` with
+conductor {lean}`O`, that is, trivial on $`t O` exactly when $`t \in O`. Then
+$`\pi(x) \mapsto \psi(\varpi^{-1} x)` is a well-defined primitive additive character of
+$`R = O / \varpi O`. -/
 theorem exists_isPrimitive_addChar_apply_eq {M : Type*} [CommMonoid M] (hϖ : (ϖ : F) ∈ O)
     (hπ : Function.Surjective π) (hker : RingHom.ker π = Ideal.span {⟨ϖ, hϖ⟩})
     {ψ : AddChar F M} (hψ : ∀ t : F, (∀ x ∈ O, ψ (t * x) = 1) ↔ t ∈ O) :

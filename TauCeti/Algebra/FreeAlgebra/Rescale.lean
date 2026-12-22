@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.GradedAlgebra.Rescale
 import TauCeti.Algebra.FreeAlgebra
 import TauCeti.Algebra.Star.Free
 
+set_option doc.verso true
+
 /-!
 # Diagonal rescaling of a free algebra
 
@@ -97,8 +99,9 @@ open FreeAlgebra
 
 variable {R I : Type*} [CommSemiring R]
 
-/-- If `κ eᵢ = cᵢ eᵢ κ` for every `i`, then `κ x(e) = (c · x)(e) κ` for every `x` in the free
-algebra, where `c · x` is the diagonal scaling `θⱼ ↦ cⱼ θⱼ`. -/
+/-- If $`\kappa e_i = c_i e_i \kappa` for every $`i`, then $`\kappa x(e) = (c \cdot x)(e) \kappa`
+for every {lean}`x` in the free algebra, where $`c \cdot x` is the diagonal scaling
+$`\theta_j \mapsto c_j \theta_j`. -/
 theorem mul_lift_eq_lift_diagScale_mul {A : Type*} [Semiring A] [Algebra R A] {e : I → A}
     {κ : A} (c : I → R) (hκ : ∀ i, κ * e i = c i • (e i * κ)) (x : FreeAlgebra R I) :
     κ * lift R e x = lift R e (diagScale c x) * κ := by
@@ -108,8 +111,8 @@ theorem mul_lift_eq_lift_diagScale_mul {A : Type*} [Semiring A] [Algebra R A] {e
   | mul x y hx hy => rw [map_mul, ← mul_assoc, hx, mul_assoc, hy, map_mul, map_mul, mul_assoc]
   | add x y hx hy => rw [map_add, mul_add, hx, hy, map_add, map_add, add_mul]
 
-/-- If `eᵢ κ' = cᵢ κ' eᵢ` for every `i`, then `x(e) κ' = κ' (c · x)(e)` for every `x` in the free
-algebra. -/
+/-- If $`e_i \kappa' = c_i \kappa' e_i` for every $`i`, then
+$`x(e) \kappa' = \kappa' (c \cdot x)(e)` for every {lean}`x` in the free algebra. -/
 theorem lift_mul_eq_mul_lift_diagScale {A : Type*} [Semiring A] [Algebra R A] {e : I → A}
     {κ' : A} (c : I → R) (hκ' : ∀ i, e i * κ' = c i • (κ' * e i)) (x : FreeAlgebra R I) :
     lift R e x * κ' = κ' * lift R e (diagScale c x) := by

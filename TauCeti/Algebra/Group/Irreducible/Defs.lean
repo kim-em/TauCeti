@@ -8,19 +8,21 @@ module
 public import Mathlib.Algebra.Group.Irreducible.Defs
 public import Mathlib.Basic.Nontrivial.Defs
 
+set_option doc.verso true
+
 /-!
 # Irreducible elements and nontriviality
 
-A monoid with an irreducible element is nontrivial, since `1` is not irreducible.
+A monoid with an irreducible element is nontrivial, since $`1` is not irreducible.
 -/
 
 public section
 
 namespace Irreducible
 
-/-- A monoid with an irreducible element is nontrivial, since `1` is not irreducible. -/
+/-- A monoid with an irreducible element is nontrivial, since $`1` is not irreducible. -/
 @[to_additive /-- An additive monoid with an additively irreducible element is nontrivial, since
-`0` is not additively irreducible. -/]
+$`0` is not additively irreducible. -/]
 theorem nontrivial {M : Type*} [Monoid M] {p : M} (hp : Irreducible p) : Nontrivial M :=
   nontrivial_of_ne p 1 hp.ne_one
 

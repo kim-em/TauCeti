@@ -11,26 +11,29 @@ public import TauCeti.Algebra.ContinuedFractions.Denominators
 public import TauCeti.Order.Interval.Set.UnorderedInterval
 import Mathlib.FieldTheory.Perfect
 import TauCeti.Order.Interval.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root isolation between consecutive convergents
 
-`Polynomial.countP_roots_between_convs_le_one` gives the isolation conclusion of Vincent's
+{forward}`Polynomial.countP_roots_between_convs_le_one` gives the isolation conclusion of Vincent's
 method over an archimedean ordered field. For a squarefree polynomial, the open interval
 between consecutive convergents eventually contains at most one root in the field, counted
 with multiplicity. The partial denominators need only be at least one, not integers, and
 the continued fraction may terminate.
 
 Unlike the bound on sign variations in Vincent's theorem, this conclusion needs only the
-shrinking gaps of `SimpContFract.eventually_abs_convs_sub_convs_succ_lt`: every pair of
+shrinking gaps of {name}`SimpContFract.eventually_abs_convs_sub_convs_succ_lt`: every pair of
 distinct points of a finite set is eventually too far apart to fit in one such interval.
 This works even for closed intervals and does not require the convergents to have a limit
 in the field.
 
 ## References
 
-* M. Mignotte, *Mathematics for Computer Algebra*, Springer, 1992, Theorem 5.6, pp. 202–204.
-* A. G. Akritas, *Elements of Computer Algebra with Applications*, Wiley, 1989,
+* M. Mignotte, _Mathematics for Computer Algebra_, Springer, 1992, Theorem 5.6, pp. 202–204.
+* A. G. Akritas, _Elements of Computer Algebra with Applications_, Wiley, 1989,
   Theorem 7.3.8, p. 366.
 -/
 
@@ -42,10 +45,10 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
 
-/-- **Isolation between convergents.** Let `f` be squarefree over an Archimedean ordered field
-`K` and `c` a simple continued fraction over `K` with partial denominators at least one.
-Every sufficiently late pair of consecutive convergents has at most one root of `f` in `K`
-strictly between them, counted with multiplicity. -/
+/-- *Isolation between convergents.* Let {lean}`f` be squarefree over an Archimedean ordered field
+{lean}`K` and {lean}`c` a simple continued fraction over {lean}`K` with partial denominators at
+least one. Every sufficiently late pair of consecutive convergents has at most one root of {lean}`f`
+in {lean}`K` strictly between them, counted with multiplicity. -/
 theorem countP_roots_between_convs_le_one (f : K[X]) (hf : Squarefree f) (c : SimpContFract K)
     (hc : ∀ n b, (c : GenContFract K).partDens.get? n = some b → 1 ≤ b) :
     ∃ M, ∀ m ≥ M, f.roots.countP (fun x => x ∈ uIoo ((c : GenContFract K).convs m)

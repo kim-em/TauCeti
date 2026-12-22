@@ -8,25 +8,28 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Data.List.Nodup
 import Mathlib.Algebra.Ring.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Distinctness of the points `0, R, -R, n R, -(n R)`
+# Distinctness of the points $`0, R, -R, nR, -(nR)`
 
-In an additive group, the five elements `0, R, -R, n R, -(n R)` are pairwise distinct exactly when
-`R` is killed by none of `2n`, `n - 1` and `n + 1`.
+In an additive group, the five elements $`0, R, -R, nR, -(nR)` are pairwise distinct exactly when
+$`R` is killed by none of $`2n`, $`n - 1` and $`n + 1`.
 
 ## Main results
 
-* `TauCeti.nodup_zero_self_neg_nsmul_neg_nsmul_iff`: the five elements are pairwise distinct if and
-  only if `(2n) R`, `(n - 1) R` and `(n + 1) R` are all nonzero.
+* {forward}`TauCeti.nodup_zero_self_neg_nsmul_neg_nsmul_iff`: the five elements are pairwise
+  distinct if and only if $`(2n)R`, $`(n - 1)R` and $`(n + 1)R` are all nonzero.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In an additive group, the five elements `0, R, -R, n R, -(n R)` are pairwise distinct exactly
-when `R` is killed by none of `2n`, `n - 1` and `n + 1`. -/
+/-- In an additive group, the five elements $`0, R, -R, nR, -(nR)` are pairwise distinct exactly
+when {lean}`R` is killed by none of $`2n`, $`n - 1` and $`n + 1`. -/
 theorem nodup_zero_self_neg_nsmul_neg_nsmul_iff {A : Type*} [AddGroup A] {R : A} (n : ℕ) :
     [0, R, -R, n • R, -(n • R)].Nodup ↔
       (2 * n) • R ≠ 0 ∧ (n - 1) • R ≠ 0 ∧ (n + 1) • R ≠ 0 := by

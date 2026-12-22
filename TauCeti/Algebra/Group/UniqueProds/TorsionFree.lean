@@ -10,22 +10,26 @@ public import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Algebra.Group.UniqueProds.VectorSpace
 import Mathlib.GroupTheory.DivisibleHull
 import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion-free cancellative commutative monoids have unique products
 
 A torsion-free cancellative commutative monoid has two unique products. Mathlib proves this for
-finitely generated monoids, by embedding them into `ℤⁿ` (`AffineMonoid.to_twoUniqueProds`); here no
-finiteness is assumed. A torsion-free additive cancellative commutative monoid `M` has unique
-division (`IsAddTorsionFree.hasUniqueDiv`), so it embeds into its Grothendieck group, which again
-has unique division and therefore embeds into its divisible hull. The divisible hull is a
-`ℚ`-vector space, and those have two unique sums.
+finitely generated monoids, by embedding them into $`\mathbb{Z}^n`
+(Mathlib's result on affine monoids); here no finiteness is assumed. A torsion-free additive
+cancellative commutative monoid $`M` has unique division ({name}`IsAddTorsionFree.hasUniqueDiv`), so
+it embeds into its Grothendieck group, which again has unique division and therefore embeds into its
+divisible hull. The divisible hull is a $`\mathbb{Q}`-vector space, and those have two unique sums.
 
-Through `TauCeti.IsMulTorsionFree.to_twoUniqueProds`,
-`TauCeti.Module.IsTorsionFree.to_twoUniqueSums_int`, and Mathlib's instances for monoid algebras,
-this makes `R[M]` a domain whenever `R` is one and `M` is a torsion-free cancellative commutative
-monoid (`[IsMulTorsionFree M]`) or a torsion-free abelian group (`[Module.IsTorsionFree ℤ M]`,
-including free `ℤ`-modules), with no finite generation hypothesis.
+Through {forward}`TauCeti.IsMulTorsionFree.to_twoUniqueProds`,
+{forward}`TauCeti.Module.IsTorsionFree.to_twoUniqueSums_int`, and Mathlib's instances for monoid
+algebras, this makes $`R[M]` a domain whenever $`R` is one and $`M` is a torsion-free cancellative
+commutative monoid ({name}`IsMulTorsionFree` for $`M`) or a torsion-free abelian group
+({name}`Module.IsTorsionFree` over $`\mathbb{Z}` (ℤ) for $`M`, including free
+$`\mathbb{Z}`-modules), with no finite generation hypothesis.
 -/
 
 public section
@@ -50,8 +54,8 @@ instance (priority := low) IsMulTorsionFree.to_twoUniqueProds [CancelCommMonoid 
   Multiplicative.instTwoUniqueProdsOfTwoUniqueSums (M := Additive M)
 
 /-- A torsion-free abelian group has two unique sums; unlike
-`TauCeti.IsAddTorsionFree.to_twoUniqueSums`, this fires directly for `[Module.Free ℤ G]` via
-`Module.Free.instIsTorsionFree`. -/
+{name}`TauCeti.IsAddTorsionFree.to_twoUniqueSums`, this fires directly for {lean}`[Module.Free ℤ G]`
+via {name}`Module.Free.instIsTorsionFree`. -/
 instance (priority := low) Module.IsTorsionFree.to_twoUniqueSums_int {G : Type*} [AddCommGroup G]
     [Module.IsTorsionFree ℤ G] : TwoUniqueSums G :=
   have : HasUniqueDiv G := .of_isTorsionFree ℤ G

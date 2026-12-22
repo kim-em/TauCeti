@@ -9,50 +9,57 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.GroupTheory.Commutator.Basic
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed homomorphisms twisted by a unit-valued function
 
-Let `H` be a multiplicative type, `R` a semiring and `χ : H → Rˣ` a unit-valued function. A
-function `F : H → R` is a **crossed homomorphism** for `χ` when
+Let $`H` be a multiplicative type, $`R` a semiring and $`\chi : H \to R^x` a unit-valued function. A
+function $`F : H \to R` is a *crossed homomorphism* for $`\chi` when
 
-  `F (x * y) = χ x * F y + F x`
+  $`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)`
 
-for all `x y : H` (`TauCeti.IsCrossedHom`). When `H` is a group and `χ : H →* Rˣ` is a character,
-these are exactly the `1`-cocycles for the action of `H` on `R` through `χ`, written without a
-module structure on `R`.
+for all $`x, y \in H` ({forward}`TauCeti.IsCrossedHom`). When $`H` is a group and $`\chi`, a monoid
+homomorphism from $`H` to $`R^\times`, is a character, these are exactly the $`1`-cocycles for the
+action of $`H` on $`R` through $`\chi`, written without a module structure on $`R`.
 
 This file develops the elementary calculus for arbitrary unit-valued twists. Over a monoid and
-an additively cancellative semiring, crossed homomorphisms vanish at `1`, their values at natural
+an additively cancellative semiring, crossed homomorphisms vanish at $`1`, their values at natural
 powers are geometric sums, and they are additive on products where the twist is trivial. Over a
 group and a ring, their values at inverses are determined by their values at the original
 elements. Only the three-element product formula needs a multiplicative twist. The commutator
 formula holds for arbitrary unit-valued twists over a commutative ring.
 
 Continuous crossed homomorphisms and uniqueness on topological generating sets are treated in
-`TauCeti/Topology/Algebra/Group/CrossedHom.lean`. For `R = ℤ_p`, their values on a minimal
-generating tuple are what Labute's prescription property of a continuous character prescribes.
+{module -checked}`TauCeti.Topology.Algebra.Group.CrossedHom`. For $`R = \mathbb{Z}_p`, their values
+on a minimal generating tuple are what Labute's prescription property of a continuous character
+prescribes.
 
 ## Main definitions
 
-* `TauCeti.IsCrossedHom`: `F : H → R` is a crossed homomorphism for the unit-valued `χ`.
+* {forward}`TauCeti.IsCrossedHom`: $`F : H \to R` is a crossed homomorphism for the unit-valued
+  $`\chi`.
 
 ## Main results
 
-* `TauCeti.IsCrossedHom.ringHom_comp`: composing with a semiring homomorphism `φ` gives a crossed
-  homomorphism for `Units.map φ ∘ χ`.
-* `TauCeti.IsCrossedHom.map_pow`: `F (x ^ k) = (1 + χ x + ⋯ + χ x ^ (k - 1)) * F x`.
-* `TauCeti.IsCrossedHom.map_list_prod_of_forall_eq_one`: on a product of elements on which `χ` is
-  trivial, `F` is additive.
-* `TauCeti.IsCrossedHom.map_commutatorElement`: for a unit-valued twist into a commutative ring,
-  `F ⁅x, y⁆ = (χ x - 1) * F y - (χ y - 1) * F x`.
-* `TauCeti.IsCrossedHom.map_mul_mul`: for a multiplicative twist, the value on a product of
+* {forward}`TauCeti.IsCrossedHom.ringHom_comp`: composing with a semiring homomorphism $`\varphi`
+  gives a crossed homomorphism for the composite of {name}`Units.map` applied to $`\varphi` with
+  $`\chi`.
+* {forward}`TauCeti.IsCrossedHom.map_pow`:
+  $`F(x^k) = (1 + \chi(x) + \cdots + \chi(x)^{k - 1}) \cdot F(x)`.
+* {forward}`TauCeti.IsCrossedHom.map_list_prod_of_forall_eq_one`: on a product of elements on which
+  $`\chi` is trivial, $`F` is additive.
+* {forward}`TauCeti.IsCrossedHom.map_commutatorElement`: for a unit-valued twist into a commutative
+  ring, $`F([x, y]) = (\chi(x) - 1) \cdot F(y) - (\chi(y) - 1) \cdot F(x)`.
+* {forward}`TauCeti.IsCrossedHom.map_mul_mul`: for a multiplicative twist, the value on a product of
   three elements.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.3.
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.3.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2.
 -/
 
 public section
@@ -63,16 +70,17 @@ section Semiring
 
 variable {H : Type*} [Mul H] {R : Type*} [Semiring R]
 
-/-- A function `F : H → R` is a **crossed homomorphism** for the unit-valued function `χ` when
-`F (x * y) = χ x * F y + F x` for all `x y : H`. Here `χ` is any function `H → Rˣ`; when `H` is a
-group and `χ : H →* Rˣ` is a character, this is the `1`-cocycle condition for the action of `H` on
-`R` through `χ`. -/
+/-- A function $`F : H \to R` is a *crossed homomorphism* for the unit-valued function {lean}`χ`
+when $`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)` for all $`x, y \in H`. Here {lean}`χ` is any
+function $`H \to R^x`; when {lean}`H` is a group and $`\chi`, a monoid homomorphism from $`H` to
+$`R^\times`, is a character, this is the $`1`-cocycle condition for the action of {lean}`H` on
+{lean}`R` through {lean}`χ`. -/
 def IsCrossedHom (χ : H → Rˣ) (F : H → R) : Prop :=
   ∀ x y, F (x * y) = (χ x : R) * F y + F x
 
 variable {χ : H → Rˣ} {F : H → R}
 
-/-- The defining property of `IsCrossedHom`. -/
+/-- The defining property of {name}`IsCrossedHom`. -/
 theorem isCrossedHom_iff : IsCrossedHom χ F ↔ ∀ x y, F (x * y) = (χ x : R) * F y + F x :=
   Iff.rfl
 
@@ -92,8 +100,9 @@ theorem comp {H' : Type*} [Mul H'] {F'' : Type*} [FunLike F'' H' H] [MulHomClass
     IsCrossedHom χ' (F ∘ φ) := fun x y ↦ by
   simpa only [Function.comp_apply, _root_.map_mul, hχ'] using hF.map_mul (φ x) (φ y)
 
-/-- Composing a crossed homomorphism with a semiring homomorphism `φ : R →+* S` gives a crossed
-homomorphism for the unit-valued twist `Units.map φ ∘ χ`. -/
+/-- Composing a crossed homomorphism with a semiring homomorphism {lean}`φ : R →+* S` gives a
+crossed homomorphism for the unit-valued twist the composite of {name}`Units.map` applied to
+$`\varphi` with $`\chi`. -/
 theorem ringHom_comp {S : Type*} [Semiring S] (φ : R →+* S) :
     IsCrossedHom (Units.map (φ : R →* S) ∘ χ) (φ ∘ F) := fun x y ↦ by
   simpa only [Function.comp_apply, Units.coe_map, MonoidHom.coe_ofClass, map_add, _root_.map_mul]
@@ -126,7 +135,7 @@ namespace IsCrossedHom
 variable (hF : IsCrossedHom χ F)
 include hF
 
-/-- A crossed homomorphism into an additively cancellative semiring vanishes at `1`, even when
+/-- A crossed homomorphism into an additively cancellative semiring vanishes at $`1`, even when
 its twist is not multiplicative. -/
 theorem map_one : F 1 = 0 := by
   have h := hF.map_mul 1 1
@@ -165,7 +174,7 @@ theorem map_pow (x : H) (k : ℕ) :
     rw [pow_succ', hF.map_mul, ih, geom_sum_succ, add_mul, one_mul, mul_assoc]
 
 /-- On an element where the twist is trivial, a crossed homomorphism is additive along powers:
-`F (x ^ k) = k * F x`. -/
+{lean}`F (x ^ k) = k * F x`. -/
 theorem map_pow_of_eq_one {x : H} (hx : χ x = 1) (k : ℕ) : F (x ^ k) = k * F x := by
   simp [hF.map_pow, hx]
 
@@ -204,8 +213,8 @@ open scoped commutatorElement
 variable {H : Type*} [Group H] {R : Type*} [CommRing R]
   {F' : Type*} [FunLike F' H Rˣ] {χ : F'} {F : H → R}
 
-/-- The value of a crossed homomorphism on the commutator `⁅x, y⁆ = x * y * x⁻¹ * y⁻¹`; the
-twist kills the commutator on the values of `F`, because `Rˣ` is commutative. -/
+/-- The value of a crossed homomorphism on the commutator {lean}`⁅x, y⁆ = x * y * x⁻¹ * y⁻¹`; the
+twist kills the commutator on the values of {lean}`F`, because $`R^x` is commutative. -/
 theorem IsCrossedHom.map_commutatorElement (hF : IsCrossedHom χ F) (x y : H) :
     F ⁅x, y⁆ = ((χ x : R) - 1) * F y - ((χ y : R) - 1) * F x := by
   have hone : F 1 = 0 := hF.map_one

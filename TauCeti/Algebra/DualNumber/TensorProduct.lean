@@ -8,24 +8,32 @@ module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.DualNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the dual numbers
 
-For an `R`-algebra `A` that is also, compatibly, an algebra over a commutative `R`-algebra `S`,
-the dual numbers commute with base change: `A ⊗[R] R[ε] ≃ₐ[S] A[ε]`, sending `a ⊗ (r + t ε)` to
-`a • (r + t ε)` with `r` and `t` mapped into `A`. The algebra `A` need not be commutative; taking
-`A = S` gives the `S`-algebra isomorphism `S ⊗[R] R[ε] ≃ₐ[S] S[ε]`.
+For an $`R`-algebra $`A` that is also, compatibly, an algebra over a commutative $`R`-algebra $`S`,
+the dual numbers commute with base change:
+$`A \otimes_R R[\varepsilon] \simeq_{S\text{-alg}} A[\varepsilon]`, sending
+$`a \otimes (r + t \varepsilon)` to $`a \cdot (r + t \varepsilon)` with $`r` and $`t` mapped into
+$`A`. The algebra $`A` need not be commutative; taking $`A = S` gives the $`S`-algebra isomorphism
+$`S \otimes_R R[\varepsilon] \simeq_{S\text{-alg}} S[\varepsilon]`.
 
-The statement and naming are modelled on Mathlib's `MvPolynomial.algebraTensorAlgEquiv`
-(in `Mathlib/RingTheory/TensorProduct/MvPolynomial.lean`); as in Mathlib's `polyEquivTensor`
-(in `Mathlib/RingTheory/PolynomialAlgebra.lean`), the coefficient algebra may be noncommutative.
-The construction here assembles the two directions from `Algebra.TensorProduct.lift` and
-`DualNumber.lift`.
+The statement and naming are modelled on Mathlib's
+{name (scope := "Mathlib.RingTheory.TensorProduct.MvPolynomial")}`MvPolynomial.algebraTensorAlgEquiv`
+(in {module -checked}`Mathlib.RingTheory.TensorProduct.MvPolynomial`); as in Mathlib's
+{name (scope := "Mathlib.RingTheory.PolynomialAlgebra")}`polyEquivTensor` (in
+{module -checked}`Mathlib.RingTheory.PolynomialAlgebra`), the coefficient algebra may be
+noncommutative. The construction here assembles the two directions from
+{name}`Algebra.TensorProduct.lift` and {name}`DualNumber.lift`.
 
-For an `R`-module `M` and a commutative `R`-algebra `B`, the last section splits an element of
-`B[ε] ⊗[R] M` into its constant part and `ε` times its `ε`-coefficient, both in `B ⊗[R] M`
-(`rTensor_inlAlgHom_fstHom_add_eps_smul_rTensor_inlAlgHom_sndHom`).
+For an $`R`-module $`M` and a commutative $`R`-algebra $`B`, the last section splits an element of
+$`B[\varepsilon] \otimes_{R} M` into its constant part and $`\varepsilon` times its
+$`\varepsilon`-coefficient, both in $`B \otimes_{R} M`
+({forward (full := TauCeti.rTensor_inlAlgHom_fstHom_add_eps_smul_rTensor_inlAlgHom_sndHom)}`rTensor_inlAlgHom_fstHom_add_eps_smul_rTensor_inlAlgHom_sndHom`).
 -/
 
 public section
@@ -39,7 +47,7 @@ section AlgebraTensor
 variable (R S A : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
   [Semiring A] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
 
-/-- The base change `A ⊗[R] R[ε] ≃ₐ[S] A[ε]` of the dual numbers. -/
+/-- The base change {lean}`A ⊗[R] R[ε] ≃ₐ[S] A[ε]` of the dual numbers. -/
 noncomputable def dualNumberAlgebraTensorAlgEquiv : A ⊗[R] R[ε] ≃ₐ[S] A[ε] :=
   AlgEquiv.ofAlgHom
     (Algebra.TensorProduct.lift (inlAlgHom S A A)
@@ -56,37 +64,37 @@ noncomputable def dualNumberAlgebraTensorAlgEquiv : A ⊗[R] R[ε] ≃ₐ[S] A[�
 
 variable {R S A}
 
-/-- The scalar part of the base change of `a ⊗ x`. -/
+/-- The scalar part of the base change of $`a \otimes x`. -/
 @[simp]
 theorem dualNumberAlgebraTensorAlgEquiv_tmul_fst (a : A) (x : R[ε]) :
     (dualNumberAlgebraTensorAlgEquiv R S A (a ⊗ₜ x)).fst = a * algebraMap R A x.fst := by
   simp [dualNumberAlgebraTensorAlgEquiv, lift_apply_apply, algebraMap_eq_inl']
 
-/-- The infinitesimal part of the base change of `a ⊗ x`. -/
+/-- The infinitesimal part of the base change of $`a \otimes x`. -/
 @[simp]
 theorem dualNumberAlgebraTensorAlgEquiv_tmul_snd (a : A) (x : R[ε]) :
     (dualNumberAlgebraTensorAlgEquiv R S A (a ⊗ₜ x)).snd = a * algebraMap R A x.snd := by
   simp [dualNumberAlgebraTensorAlgEquiv, lift_apply_apply, algebraMap_eq_inl']
 
-/-- Base change sends `a ⊗ 1` to the constant `a`. -/
+/-- Base change sends $`a \otimes 1` to the constant {lean}`a`. -/
 @[simp]
 theorem dualNumberAlgebraTensorAlgEquiv_tmul_one (a : A) :
     dualNumberAlgebraTensorAlgEquiv R S A (a ⊗ₜ 1) = inl a := by
   simp [dualNumberAlgebraTensorAlgEquiv]
 
-/-- Base change sends `a ⊗ ε` to `a • ε`. -/
+/-- Base change sends $`a \otimes \varepsilon` to $`a \cdot \varepsilon`. -/
 @[simp]
 theorem dualNumberAlgebraTensorAlgEquiv_tmul_eps (a : A) :
     dualNumberAlgebraTensorAlgEquiv R S A (a ⊗ₜ ε) = a • ε := by
   simp [dualNumberAlgebraTensorAlgEquiv, ← inl_mul_eq_smul]
 
-/-- The inverse of base change sends `ε` to `1 ⊗ ε`. -/
+/-- The inverse of base change sends $`\varepsilon` to $`1 \otimes \varepsilon`. -/
 @[simp]
 theorem dualNumberAlgebraTensorAlgEquiv_symm_eps :
     (dualNumberAlgebraTensorAlgEquiv R S A).symm ε = 1 ⊗ₜ ε := by
   simp [dualNumberAlgebraTensorAlgEquiv, lift_apply_apply]
 
-/-- The inverse of base change sends a constant `a` to `a ⊗ 1`. -/
+/-- The inverse of base change sends a constant {lean}`a` to $`a \otimes 1`. -/
 @[simp]
 theorem dualNumberAlgebraTensorAlgEquiv_symm_inl (a : A) :
     (dualNumberAlgebraTensorAlgEquiv R S A).symm (inl a) = a ⊗ₜ 1 :=
@@ -99,7 +107,7 @@ section TensorDualNumber
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- Base change of the dual numbers, with `R[ε]` in the first tensor factor. -/
+/-- Base change of the dual numbers, with $`R[\varepsilon]` in the first tensor factor. -/
 noncomputable def tensorDualNumberAlgEquiv : R[ε] ⊗[R] A ≃ₐ[R] A[ε] :=
   (Algebra.TensorProduct.comm R R[ε] A).trans (dualNumberAlgebraTensorAlgEquiv R R A)
 
@@ -125,7 +133,7 @@ theorem tensorDualNumberAlgEquiv_one_tmul (a : A) :
     tensorDualNumberAlgEquiv (R := R) (A := A) (1 ⊗ₜ a) = inl a := by
   simp [tensorDualNumberAlgEquiv, dualNumberAlgebraTensorAlgEquiv_tmul_one]
 
-/-- The inverse equivalence places a constant `a` in the second tensor factor. -/
+/-- The inverse equivalence places a constant {lean}`a` in the second tensor factor. -/
 @[simp]
 theorem tensorDualNumberAlgEquiv_symm_inl (a : A) :
     (tensorDualNumberAlgEquiv (R := R) (A := A)).symm (inl a) = 1 ⊗ₜ a :=
@@ -154,12 +162,13 @@ variable {R : Type*} [CommSemiring R]
 
 section Module
 
-/-! ### Splitting elements of `B[ε] ⊗[R] M` -/
+/-! ## Splitting elements of $`B[\varepsilon] \otimes_{R} M` -/
 
 variable {B M : Type*} [CommSemiring B] [Algebra R B] [AddCommMonoid M] [Module R M]
 
-/-- `ε` times the image of `z` under the inclusion `B ⊗[R] M → B[ε] ⊗[R] M` along `b ↦ b` is the
-image of `z` along `b ↦ b ε`. -/
+/-- $`\varepsilon` times the image of {lean}`z` under the inclusion
+$`B \otimes_{R} M \to B[\varepsilon] \otimes_{R} M` along $`b \mapsto b` is the image of {lean}`z`
+along $`b \mapsto b \varepsilon`. -/
 theorem eps_smul_rTensor_inlAlgHom (z : B ⊗[R] M) :
     (ε : B[ε]) • LinearMap.rTensor M (inlAlgHom R B B).toLinearMap z =
       LinearMap.rTensor M ((inrHom B B).restrictScalars R) z := by
@@ -170,8 +179,8 @@ theorem eps_smul_rTensor_inlAlgHom (z : B ⊗[R] M) :
     ext <;> simp
   | add x y hx hy => simp only [map_add, smul_add, hx, hy]
 
-/-- An element of `B[ε] ⊗[R] M` is the sum of its constant part and `ε` times its
-`ε`-coefficient. -/
+/-- An element of $`B[\varepsilon] \otimes_{R} M` is the sum of its constant part and $`\varepsilon`
+times its $`\varepsilon`-coefficient. -/
 theorem rTensor_inlAlgHom_fstHom_add_eps_smul_rTensor_inlAlgHom_sndHom (y : B[ε] ⊗[R] M) :
     LinearMap.rTensor M (inlAlgHom R B B).toLinearMap
         (LinearMap.rTensor M (fstHom R B B).toLinearMap y) +
@@ -183,7 +192,8 @@ theorem rTensor_inlAlgHom_fstHom_add_eps_smul_rTensor_inlAlgHom_sndHom (y : B[ε
   rw [eps_smul_rTensor_inlAlgHom, ← LinearMap.rTensor_comp_apply, ← LinearMap.rTensor_comp_apply,
     ← LinearMap.add_apply, ← LinearMap.rTensor_add, h, LinearMap.rTensor_id, LinearMap.id_apply]
 
-/-- The `ε`-coefficient of the image of `B ⊗[R] M` in `B[ε] ⊗[R] M` vanishes. -/
+/-- The $`\varepsilon`-coefficient of the image of $`B \otimes_{R} M` in
+$`B[\varepsilon] \otimes_{R} M` vanishes. -/
 @[simp]
 theorem rTensor_sndHom_rTensor_inlAlgHom (z : B ⊗[R] M) :
     LinearMap.rTensor M ((sndHom B B).restrictScalars R)
@@ -193,7 +203,7 @@ theorem rTensor_sndHom_rTensor_inlAlgHom (z : B ⊗[R] M) :
   ext x
   simp
 
-/-- The `ε`-coefficient of `ε` times the image of `z` is `z`. -/
+/-- The $`\varepsilon`-coefficient of $`\varepsilon` times the image of {lean}`z` is {lean}`z`. -/
 @[simp]
 theorem rTensor_sndHom_eps_smul_rTensor_inlAlgHom (z : B ⊗[R] M) :
     LinearMap.rTensor M ((sndHom B B).restrictScalars R)

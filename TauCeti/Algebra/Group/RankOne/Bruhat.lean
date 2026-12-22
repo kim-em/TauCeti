@@ -9,22 +9,24 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+
 /-!
 # Rank-one Bruhat collection
 
 The rank-one relations collect words in an additive root group, its coroot and a Weyl
-representative into the two forms `x(a) h(s)` and `x(a) h(s) n x(b)`. This is an existence
+representative into the two forms $`x(a)\, h(s)` and $`x(a)\, h(s)\, n\, x(b)`. This is an existence
 statement: no faithfulness of the root or torus parametrizations, and no separation of the
 two cells, is assumed. It applies equally to simply connected and adjoint realizations.
 
-The hypotheses are the torus action, inversion of the coroot by `n`, its square, and the
+The hypotheses are the torus action, inversion of the coroot by $`n`, its square, and the
 rank-one exchange identity. They are verified for divided-power root groups in
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Bruhat`.
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Bruhat`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20 and Theorem 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20 and Theorem 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section

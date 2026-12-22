@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Algebra.Group.CrossedModule.Basic
 
+set_option doc.verso true
+
 /-!
 # Group actions on crossed modules
 
-A monoid `G` acting on groups `T` and `H` by group endomorphisms (`MulDistribMulAction`; by
-automorphisms when `G` is a group) acts **compatibly** on a crossed module `∂ : T → H` when `∂`
-is `G`-equivariant and the action of `H` on `T` is `G`-equivariant:
+A monoid $`G` acting on groups $`T` and $`H` by group endomorphisms ({name}`MulDistribMulAction`; by
+automorphisms when $`G` is a group) acts *compatibly* on a crossed module $`\partial : T \to H` when
+$`\partial` is $`G`-equivariant and the action of $`H` on $`T` is $`G`-equivariant:
 
-`∂ (g • x) = g • ∂ x` and `g • (h • x) = (g • h) • (g • x)`.
+$`\partial (g \cdot x) = g \cdot \partial x` and
+$`g \cdot (h \cdot x) = (g \cdot h) \cdot (g \cdot x)`.
 
-This is the setting of Galois cohomology with coefficients in a crossed module, where `G` is a
+This is the setting of Galois cohomology with coefficients in a crossed module, where $`G` is a
 Galois group acting on the points of a crossed module of algebraic groups, such as the map
-`G_sc → G` from the simply connected cover of the derived group of a connected reductive group.
+$`G_{sc} \to G` from the simply connected cover of the derived group of a connected reductive group.
 The cohomology itself is in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Nonabelian/CrossedModule/H0.lean`.
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H0`.
 
 ## Main definitions
 
-* `TauCeti.CrossedModule.IsEquivariant G M`: the actions of `G` on `T` and `H` are compatible with
-  the crossed module `M`.
+* {forward}`TauCeti.CrossedModule.IsEquivariant` $`G` $`M`: the actions of $`G` on $`T` and $`H` are
+  compatible with the crossed module $`M`.
 
 ## References
 
-* M. Borovoi, *Abelian Galois cohomology of reductive groups*, Mem. Amer. Math. Soc. 626 (1998),
+* M. Borovoi, _Abelian Galois cohomology of reductive groups_, Mem. Amer. Math. Soc. 626 (1998),
   §3.
-* J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999),
+* J.-P. Labesse, _Cohomologie, stabilisation et changement de base_, Astérisque 257 (1999),
   §1.1–1.2.
 -/
 
@@ -43,13 +46,14 @@ namespace CrossedModule
 
 variable {T H : Type*} [Group T] [Group H]
 
-/-- The actions of `G` on `T` and on `H` by group endomorphisms are **compatible** with the crossed
-module `M : T → H`: the boundary is `G`-equivariant, and so is the action of `H` on `T`. -/
+/-- The actions of {lean}`G` on {lean}`T` and on {lean}`H` by group endomorphisms are *compatible*
+with the crossed module $`M : T \to H`: the boundary is {lean}`G`-equivariant, and so is the action
+of {lean}`H` on {lean}`T`. -/
 class IsEquivariant (G : Type*) [Monoid G] [MulDistribMulAction G T] [MulDistribMulAction G H]
     (M : CrossedModule T H) : Prop where
-  /-- The boundary `∂ : T → H` is `G`-equivariant. -/
+  /-- The boundary $`\partial : T \to H` is {lean}`G`-equivariant. -/
   boundary_smul (g : G) (x : T) : M.boundary (g • x) = g • M.boundary x
-  /-- The action of `H` on `T` is `G`-equivariant. -/
+  /-- The action of {lean}`H` on {lean}`T` is {lean}`G`-equivariant. -/
   smul_act (g : G) (h : H) (x : T) : g • M.act h x = M.act (g • h) (g • x)
 
 attribute [simp] IsEquivariant.boundary_smul IsEquivariant.smul_act

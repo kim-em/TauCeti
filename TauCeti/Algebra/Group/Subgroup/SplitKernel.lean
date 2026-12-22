@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.NoncommCoprod
 
+set_option doc.verso true
+
 /-!
 # Direct products from centralizing sections
 

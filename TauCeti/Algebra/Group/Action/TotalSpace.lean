@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Data.Bundle
 
+set_option doc.verso true
+
 /-!
 # Fibrewise actions on total spaces
 

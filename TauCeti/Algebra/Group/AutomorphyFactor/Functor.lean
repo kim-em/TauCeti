@@ -8,11 +8,16 @@ module
 public import Mathlib.CategoryTheory.Action
 public import TauCeti.Algebra.Group.AutomorphyFactor.Basic
 
+set_option doc.verso true
+
 /-!
 # Functors from action categories associated to automorphy factors
 
-An automorphy factor (an action 1-cocycle) defines a functor `ActionCategory G X ⥤ SingleObj H`.
-For group actions, `ActionCategory.uncurry_curry` recovers this functor from its curried form.
+An automorphy factor (an action 1-cocycle) defines a functor from
+{name}`CategoryTheory.ActionCategory` of $`G` acting on $`X` to {name}`CategoryTheory.SingleObj` of
+$`H`. For group actions,
+{name (scope := "TauCeti.CategoryTheory.Groupoid.ActionCategory.Curry")}`CategoryTheory.ActionCategory.uncurry_curry`
+recovers this functor from its curried form.
 -/
 
 public section
@@ -24,7 +29,7 @@ namespace TauCeti.AutomorphicBundles.AutomorphyFactor
 variable {G X H : Type*} [Monoid G] [MulAction G X] [Monoid H]
     (B : AutomorphyFactor G X H)
 
-/-- The functor `ActionCategory G X ⥤ SingleObj H` associated with an action 1-cocycle. -/
+/-- The functor {lean}`ActionCategory G X ⥤ SingleObj H` associated with an action 1-cocycle. -/
 def toFunctor : ActionCategory G X ⥤ SingleObj H where
   obj _ := SingleObj.star H
   map {a _} f := B f.hom a.back

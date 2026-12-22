@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Algebra.Group.Equiv.Opposite
 
+set_option doc.verso true
+
 /-!
 # Unopposing a commutative multiplication
 
-Mathlib's `MulOpposite.opMulEquiv` identifies a commutative monoid with its opposite when
-the commutativity is available as a `CommMonoid` instance. This file provides the
+Mathlib's {name}`MulOpposite.opMulEquiv` identifies a commutative monoid with its opposite when the
+commutativity is available as a {name}`CommMonoid` instance. This file provides the
 explicit-hypothesis variant: for any type with a multiplication that commutes, as a hypothesis
 rather than an instance, the unopposite map is a multiplicative isomorphism. This is what makes the
-opposite disappear in comparisons such as `TauCeti.Deck.IsRegular.fundamentalGroupDeckEquiv`,
+opposite disappear in comparisons such as
+{name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.Basic")}`TauCeti.Deck.IsRegular.fundamentalGroupDeckEquiv`,
 where the deck group is commutative by a proof, not by an instance.
 -/
 
@@ -27,8 +30,8 @@ namespace MulOpposite
 variable {G : Type*} [Mul G]
 
 /-- The unopposite map on a type whose multiplication commutes is a multiplicative isomorphism.
-This is the explicit-hypothesis variant of `MulOpposite.opMulEquiv.symm`, for multiplications
-whose commutativity is a hypothesis rather than a `CommMonoid` instance. -/
+This is the explicit-hypothesis variant of the inverse of {name}`MulOpposite.opMulEquiv`, for
+multiplications whose commutativity is a hypothesis rather than a {name}`CommMonoid` instance. -/
 def unopMulEquivOfComm (hcomm : ∀ a b : G, a * b = b * a) : Gᵐᵒᵖ ≃* G where
   __ := MulOpposite.opEquiv.symm
   map_mul' _ _ := hcomm ..

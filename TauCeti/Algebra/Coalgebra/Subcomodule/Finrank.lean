@@ -7,18 +7,22 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a subcomodule
 
-A bundled subcomodule and its carrier submodule `TauCeti.Subcomodule.toSubmodule` have the same
-underlying type, so they have the same `Module.finrank`. Dimension counts over subcomodules pass
-through this definitional equality to reach linear-algebra dimension lemmas stated for `Submodule`.
+A bundled subcomodule and its carrier submodule {name}`TauCeti.Subcomodule.toSubmodule` have the
+same underlying type, so they have the same {name}`Module.finrank`. Dimension counts over
+subcomodules pass through this definitional equality to reach linear-algebra dimension lemmas stated
+for {name}`Submodule`.
 
 ## Main results
 
-* `TauCeti.Subcomodule.finrank_toSubmodule`: a subcomodule has the `Module.finrank` of its carrier
-  submodule.
+* {forward}`TauCeti.Subcomodule.finrank_toSubmodule`: a subcomodule has the {name}`Module.finrank`
+  of its carrier submodule.
 -/
 
 public section
@@ -29,7 +33,7 @@ variable {R C M : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalge
   [AddCommMonoid M] [Module R M] [Comodule R C M]
 
 /-- The type underlying a bundled subcomodule is the type underlying its carrier submodule, so the
-two have the same `Module.finrank`. -/
+two have the same {name}`Module.finrank`. -/
 @[simp]
 theorem finrank_toSubmodule (N : Subcomodule R C M) :
     Module.finrank R N.toSubmodule = Module.finrank R N :=

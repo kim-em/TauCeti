@@ -9,48 +9,52 @@ public import TauCeti.Algebra.ContinuedFractions.ReductionOfOrder
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Topology.Bornology.BoundedOperation
 import TauCeti.Analysis.Asymptotics.Sum.Divergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal solutions of three-term recurrences and Pincherle's theorem
 
-Let `a, b : ℕ → K` be 1-indexed coefficient sequences, and consider the three-term recurrence
-`y(n + 1) = bₙ y(n) + aₙ y(n - 1)` (`n ≥ 1`) and the continued fraction
-`contFrac a b = a₁/(b₁ + a₂/(b₂ + ⋯))` (`TauCeti.contFrac`). A solution `f` is *minimal* when
-`f ≠ 0` and every solution `u` that is not a scalar multiple of `f` is eventually nonzero with
-`f(n)/u(n) → 0`. Pincherle's theorem says that the continued fraction converges, with eventually
-nonzero denominators, exactly when the recurrence has a minimal solution `f` with `f(0) ≠ 0`, and
-that its value is then `-f(1)/f(0)`.
+Let $`a, b : \mathbb{N} \to K` be 1-indexed coefficient sequences, and consider the three-term
+recurrence $`y(n + 1) = b_n y(n) + a_n y(n - 1)` ($`n \ge 1`) and the continued fraction
+$`\operatorname{contFrac}(a, b) = a_1/(b_1 + a_2/(b_2 + \cdots))` ({name}`TauCeti.contFrac`). A
+solution $`f` is _minimal_ when $`f \ne 0` and every solution $`u` that is not a scalar multiple of
+$`f` is eventually nonzero with $`f(n)/u(n) \to 0`. Pincherle's theorem says that the continued
+fraction converges, with eventually nonzero denominators, exactly when the recurrence has a minimal
+solution $`f` with $`f(0) \ne 0`, and that its value is then $`-f(1)/f(0)`.
 
-The solutions are `TauCeti.IsRecurrenceSolution`. The continuants `n ↦ Aₙ₋₁`, `n ↦ Bₙ₋₁` of
-`contFrac a b` are the solutions with initial values `(1, 0)`, `(0, 1)`, and the Casoratian
-identity is `TauCeti.casoratian_of_recurrence`; summing it gives, when `f` is nonzero throughout
-`[N, n]`, `u(n)/f(n) - u(N)/f(N) = W ∑_{m = N}^{n - 1} (-1)^m a₁ ⋯ aₘ/(f(m) f(m + 1))` with
-`W = f(0) u(1) - f(1) u(0)` (`TauCeti.IsRecurrenceSolution.div_sub_div_eq_mul_sum`), from which
-every result here follows. No hypothesis `aₙ ≠ 0` is needed, except in the ratio criterion
-`TauCeti.IsRecurrenceSolution.isMinimalSolution_of_tendsto_div`. The convergence statements hold
-over any topological field with continuous inversion away from `0` and `T1` topology; the
+The solutions are {name}`TauCeti.IsRecurrenceSolution`. The continuants $`n \mapsto A_{n-1}`,
+$`n \mapsto B_{n-1}` of $`\operatorname{contFrac}(a, b)` are the solutions with initial values
+$`(1, 0)`, $`(0, 1)`, and the Casoratian identity is {name}`TauCeti.casoratian_of_recurrence`;
+summing it gives, when $`f` is nonzero throughout $`[N, n]`,
+$`u(n)/f(n) - u(N)/f(N) = W \sum_{m = N}^{n - 1} (-1)^m a_1 \cdots a_m/(f(m) f(m + 1))` with
+$`W = f(0) u(1) - f(1) u(0)` ({name}`TauCeti.IsRecurrenceSolution.div_sub_div_eq_mul_sum`), from
+which every result here follows. No hypothesis $`a_n \ne 0` is needed, except in the ratio criterion
+{forward}`TauCeti.IsRecurrenceSolution.isMinimalSolution_of_tendsto_div`. The convergence statements
+hold over any topological field with continuous inversion away from $`0` and $`T_1` topology; the
 reduction-of-order criterion is stated over a normed field.
 
 ## Main definitions
 
-* `TauCeti.IsMinimalSolution a b f`: `f` is a minimal solution.
+* {forward}`TauCeti.IsMinimalSolution` for $`a`, $`b`, $`f`: $`f` is a minimal solution.
 
 ## Main results
 
-* `TauCeti.IsRecurrenceSolution.exists_eq_smul_of_casoratian_eq_zero`,
-  `TauCeti.not_exists_eq_smul_of_casoratian_ne_zero`: a solution `u` is a scalar multiple of a
-  solution `f ≠ 0` exactly when their Casoratian vanishes.
-* `TauCeti.isMinimalSolution_iff`: the reduction-of-order criterion for minimality, for `f`
-  nonzero from some index `N` on.
-* `TauCeti.IsRecurrenceSolution.isMinimalSolution_of_tendsto_div`: a ratio criterion for
-  minimality, `f(n + 2) / (aₙ₊₁ f(n)) → 0`.
-* `TauCeti.tendsto_convs_of_isMinimalSolution`: a minimal solution with `f(0) ≠ 0` gives the value
-  `-f(1)/f(0)`.
-* `TauCeti.pincherle`: Pincherle's theorem.
+* {forward}`TauCeti.IsRecurrenceSolution.exists_eq_smul_of_casoratian_eq_zero`,
+  {forward}`TauCeti.not_exists_eq_smul_of_casoratian_ne_zero`: a solution $`u` is a scalar multiple
+  of a solution $`f \ne 0` exactly when their Casoratian vanishes.
+* {forward}`TauCeti.isMinimalSolution_iff`: the reduction-of-order criterion for minimality, for
+  $`f` nonzero from some index $`N` on.
+* {forward}`TauCeti.IsRecurrenceSolution.isMinimalSolution_of_tendsto_div`: a ratio criterion for
+  minimality, $`f(n + 2) / (a_{n+1} f(n)) \to 0`.
+* {forward}`TauCeti.tendsto_convs_of_isMinimalSolution`: a minimal solution with $`f(0) \ne 0` gives
+  the value $`-f(1)/f(0)`.
+* {forward}`TauCeti.pincherle`: Pincherle's theorem.
 
 ## References
 
-* W. Gautschi, *Computational aspects of three-term recurrence relations*, SIAM Rev. 9 (1967),
+* W. Gautschi, _Computational aspects of three-term recurrence relations_, SIAM Rev. 9 (1967),
   24–82, Theorem 1.1.
 * A. Cuyt, V. B. Petersen, B. Verdonk, H. Waadeland, W. B. Jones, *Handbook of Continued Fractions
   for Special Functions*, Springer (2008), Theorems 3.6.1 and 3.6.2.
@@ -73,7 +77,7 @@ section DivisionRing
 
 variable [DivisionRing K] {a b f : ℕ → K}
 
-/-- A solution `f ≠ 0` has a solution with nonzero Casoratian against it: one of the continuant
+/-- A solution $`f \ne 0` has a solution with nonzero Casoratian against it: one of the continuant
 solutions. -/
 theorem IsRecurrenceSolution.exists_casoratian_ne_zero (hf : IsRecurrenceSolution a b f)
     (hf0 : f ≠ 0) : ∃ u, IsRecurrenceSolution a b u ∧ f 0 * u 1 - f 1 * u 0 ≠ 0 := by
@@ -87,14 +91,15 @@ end DivisionRing
 
 variable [Field K] {a b f u : ℕ → K}
 
-/-- A sequence `u` with nonzero Casoratian `f(0) u(1) - f(1) u(0)` against `f` is not a scalar
-multiple of `f`. -/
+/-- A sequence {lean}`u` with nonzero Casoratian {lean}`f 0 * u 1 - f 1 * u 0` against {lean}`f` is
+not a scalar multiple of {lean}`f`. -/
 theorem not_exists_eq_smul_of_casoratian_ne_zero (h : f 0 * u 1 - f 1 * u 0 ≠ 0) :
     ¬∃ c : K, u = c • f := by
   rintro ⟨c, rfl⟩
   exact h (by simp only [Pi.smul_apply, smul_eq_mul]; ring)
 
-/-- Two solutions with vanishing Casoratian `f(0) u(1) - f(1) u(0)` are proportional, if `f ≠ 0`.
+/-- Two solutions with vanishing Casoratian {lean}`f 0 * u 1 - f 1 * u 0` are proportional, if
+$`f \ne 0`.
 -/
 theorem IsRecurrenceSolution.exists_eq_smul_of_casoratian_eq_zero
     (hf : IsRecurrenceSolution a b f) (hf0 : f ≠ 0) (hu : IsRecurrenceSolution a b u)
@@ -123,14 +128,14 @@ section Minimal
 
 variable {K : Type*} [Field K] [TopologicalSpace K] {a b f : ℕ → K}
 
-/-- A *minimal* solution `f` of the recurrence: `f ≠ 0`, and every solution `u` that is not a
-scalar multiple of `f` is eventually nonzero with `f(n)/u(n) → 0`. -/
+/-- A _minimal_ solution {lean}`f` of the recurrence: $`f \ne 0`, and every solution $`u` that is
+not a scalar multiple of {lean}`f` is eventually nonzero with $`f(n)/u(n) \to 0`. -/
 def IsMinimalSolution (a b f : ℕ → K) : Prop :=
   IsRecurrenceSolution a b f ∧ f ≠ 0 ∧
     ∀ u, IsRecurrenceSolution a b u → (¬ ∃ c : K, u = c • f) →
       (∀ᶠ n in atTop, u n ≠ 0) ∧ Tendsto (fun n => f n / u n) atTop (𝓝 0)
 
-/-- Unfolding `IsMinimalSolution`. -/
+/-- Unfolding {name}`IsMinimalSolution`. -/
 theorem isMinimalSolution_def :
     IsMinimalSolution a b f ↔ IsRecurrenceSolution a b f ∧ f ≠ 0 ∧
       ∀ u, IsRecurrenceSolution a b u → (¬ ∃ c : K, u = c • f) →
@@ -159,7 +164,7 @@ theorem IsMinimalSolution.eventually_ne {u : ℕ → K} (hf : IsMinimalSolution 
     ∀ᶠ n in atTop, u n ≠ 0 :=
   (hf.2.2 u hu hnot).1
 
-/-- A minimal solution is `o(u)` for every solution `u` that is not a multiple of it. -/
+/-- A minimal solution is $`o(u)` for every solution {lean}`u` that is not a multiple of it. -/
 theorem IsMinimalSolution.tendsto_div {u : ℕ → K} (hf : IsMinimalSolution a b f)
     (hu : IsRecurrenceSolution a b u) (hnot : ¬ ∃ c : K, u = c • f) :
     Tendsto (fun n => f n / u n) atTop (𝓝 0) :=
@@ -176,9 +181,9 @@ section NormedField
 
 variable {K : Type*} [NormedField K] {a b f : ℕ → K}
 
-/-- **The reduction-of-order criterion.** A solution `f` with `f(n) ≠ 0` for `n ≥ N` is minimal if
-and only if the partial sums of `∑_{m ≥ N} (-1)^m a₁ ⋯ aₘ/(f(m) f(m + 1))` tend to infinity in
-norm. -/
+/-- *The reduction-of-order criterion.* A solution {lean}`f` with $`f(n) \ne 0` for $`n \ge N` is
+minimal if and only if the partial sums of $`\sum_{m \ge N} (-1)^m a_1 \cdots a_m/(f(m) f(m + 1))`
+tend to infinity in norm. -/
 theorem isMinimalSolution_iff (hf : IsRecurrenceSolution a b f) {N : ℕ}
     (hfN : ∀ n, N ≤ n → f n ≠ 0) :
     IsMinimalSolution a b f ↔
@@ -208,8 +213,8 @@ theorem isMinimalSolution_iff (hf : IsRecurrenceSolution a b f) {N : ℕ}
     exact eventually_ne_zero_and_tendsto_div_of_tendsto_norm_div_atTop
       (hf.tendsto_norm_div_atTop hu hW (eventually_atTop.2 ⟨N, hfN⟩) hdiv)
 
-/-- **A ratio criterion for minimality.** If the partial numerators `aₙ` (`n ≥ 1`) are nonzero, a
-solution `f` that is eventually nonzero with `f(n + 2) / (aₙ₊₁ f(n)) → 0` is minimal. -/
+/-- *A ratio criterion for minimality.* If the partial numerators $`a_n` ($`n \ge 1`) are nonzero, a
+solution {lean}`f` that is eventually nonzero with $`f(n + 2) / (a_{n+1} f(n)) \to 0` is minimal. -/
 theorem IsRecurrenceSolution.isMinimalSolution_of_tendsto_div (hf : IsRecurrenceSolution a b f)
     (ha : ∀ ⦃n : ℕ⦄, 1 ≤ n → a n ≠ 0) (hne : ∀ᶠ n in atTop, f n ≠ 0)
     (hlim : Tendsto (fun n => f (n + 2) / (a (n + 1) * f n)) atTop (𝓝 0)) :
@@ -283,9 +288,9 @@ theorem IsMinimalSolution.exists_eq_smul [T1Space K] {g : ℕ → K}
     exact (div_mul_div_cancel₀ hgn).trans (div_self hfn)
   exact zero_ne_one (tendsto_nhds_unique hlim' tendsto_const_nhds)
 
-/-- **The value of the continued fraction given by a minimal solution.** If `f` is a minimal
-solution with `f(0) ≠ 0`, the denominators of `contFrac a b` are eventually nonzero and its
-convergents tend to `-f(1)/f(0)`. -/
+/-- *The value of the continued fraction given by a minimal solution.* If {lean}`f` is a minimal
+solution with $`f(0) \ne 0`, the denominators of {lean}`contFrac a b` are eventually nonzero and its
+convergents tend to $`-f(1)/f(0)`. -/
 theorem tendsto_convs_of_isMinimalSolution (hf : IsMinimalSolution a b f) (hf0 : f 0 ≠ 0) :
     (∀ᶠ n in atTop, (contFrac a b).dens n ≠ 0) ∧
       Tendsto (contFrac a b).convs atTop (𝓝 (-(f 1 / f 0))) := by
@@ -306,9 +311,10 @@ theorem tendsto_convs_of_isMinimalSolution (hf : IsMinimalSolution a b f) (hf0 :
 
 variable [ContinuousInv₀ K] [T1Space K]
 
-/-- **Pincherle's theorem** (Gautschi 1967, Theorem 1.1): `contFrac a b` converges, with eventually
-nonzero denominators, if and only if the recurrence has a minimal solution `f` with `f(0) ≠ 0`.
-The value is then `-f(1)/f(0)` (`TauCeti.tendsto_convs_of_isMinimalSolution`). -/
+/-- *Pincherle's theorem* (Gautschi 1967, Theorem 1.1): {lean}`contFrac a b` converges, with
+eventually nonzero denominators, if and only if the recurrence has a minimal solution $`f` with
+$`f(0) \ne 0`. The value is then $`-f(1)/f(0)` ({name}`TauCeti.tendsto_convs_of_isMinimalSolution`).
+-/
 theorem pincherle :
     (∃ v, (∀ᶠ n in atTop, (contFrac a b).dens n ≠ 0) ∧
         Tendsto (contFrac a b).convs atTop (𝓝 v)) ↔

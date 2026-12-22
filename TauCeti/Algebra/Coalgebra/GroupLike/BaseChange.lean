@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.BaseChange
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 
+set_option doc.verso true
+
 /-!
 # Descent of group-like elements
 

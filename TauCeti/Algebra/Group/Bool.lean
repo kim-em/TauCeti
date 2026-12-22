@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs as Booleans
 
-A Boolean `s` acts as a sign on a type with an involutive inversion, sending `g` to
-`cond s g g⁻¹`: `true` keeps `g` and `false` inverts it. This is how the letters `x ^ ±1` of
-signed words are evaluated.
+A Boolean $`s` acts as a sign on a type with an involutive inversion, sending $`g` to
+$`\operatorname{cond}(s, g, g^{-1})`: {name}`true` keeps $`g` and {name}`false` inverts it. This is
+how the letters $`x^{\pm 1}` of signed words are evaluated.
 
 ## Main results
 
-* `Bool.cond_cond_inv`: applying the same sign twice, the second time to the result of the first,
-  returns the element.
-* `Bool.inv_cond_inv`: inverting a signed element flips the sign.
-* `Bool.cond_inv_eq_of_mul_ne_one`: two signed copies of an element whose product is not the
-  identity have the same sign value.
+* {forward}`Bool.cond_cond_inv`: applying the same sign twice, the second time to the result of the
+  first, returns the element.
+* {forward}`Bool.inv_cond_inv`: inverting a signed element flips the sign.
+* {forward}`Bool.cond_inv_eq_of_mul_ne_one`: two signed copies of an element whose product is not
+  the identity have the same sign value.
 -/
 
 public section

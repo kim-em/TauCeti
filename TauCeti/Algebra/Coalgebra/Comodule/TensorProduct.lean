@@ -7,48 +7,58 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of comodules over a bialgebra
 
-This file constructs the tensor product of two right comodules over a bialgebra `C`. If `M`
-and `N` are right `C`-comodules, the coaction on `M ⊗ N` is the usual diagonal formula
+This file constructs the tensor product of two right comodules over a bialgebra $`C`. If $`M`
+and $`N` are right $`C`-comodules, the coaction on $`M \otimes N` is the usual diagonal formula
 
-`m ⊗ n ↦ m₀ ⊗ n₀ ⊗ m₁ n₁`,
+$`m \otimes n \mapsto m_0 \otimes n_0 \otimes m_1 n_1`,
 
-which multiplies the two coefficient factors in `C`. The file first builds this map
-(`tensorCombine`, `tensorCoact`), then verifies the coassociativity and counit laws and
-packages them as `Comodule.tensor`, and finally makes the construction functorial in both
-arguments (`Comodule.Hom.tensorMap`).
+which multiplies the two coefficient factors in $`C`. The file first builds this map
+({forward (full := TauCeti.Comodule.tensorCombine)}`tensorCombine`,
+{forward (full := TauCeti.Comodule.tensorCoact)}`tensorCoact`), then verifies the coassociativity
+and counit laws and packages them as {forward (full := TauCeti.Comodule.tensor)}`Comodule.tensor`,
+and finally makes the construction functorial in both arguments
+({forward (full := TauCeti.Comodule.Hom.tensorMap)}`Comodule.Hom.tensorMap`).
 
 Coefficient combination is natural in both carrier modules and respects the associator and
 unitors. Associativity needs only an associative coefficient multiplication, while the
 unitor laws need a multiplicative identity. For commutative coefficients it also respects
 the tensor symmetry. These compatibilities give the tensor product its monoidal structure.
 
-Following `Comodule.cofree`, `Comodule.tensor` is not a global instance: an `R`-module can
-carry many coactions, so a global instance on a tensor product would make `Comodule`
-resolution non-confluent.
+Following
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic")}`TauCeti.Comodule.cofree`,
+{forward (full := TauCeti.Comodule.tensor)}`Comodule.tensor` is not a global instance: an
+$`R`-module can carry many coactions, so a global instance on a tensor product would make
+{forward_lean (ns := TauCeti.Comodule.Hom)}`Comodule` resolution non-confluent.
 
 ## Main declarations
 
-* `TauCeti.Comodule.tensorCombine`: combines two coacted tensor factors.
-* `TauCeti.Comodule.tensorCoact`: the diagonal coaction on `M ⊗ N`.
-* `TauCeti.Comodule.tensorCombine_natural`: naturality of the combining map in the two
+* {forward}`TauCeti.Comodule.tensorCombine`: combines two coacted tensor factors.
+* {forward}`TauCeti.Comodule.tensorCoact`: the diagonal coaction on $`M \otimes N`.
+* {forward}`TauCeti.Comodule.tensorCombine_natural`: naturality of the combining map in the two
   comodule carriers.
-* `TauCeti.Comodule.tensorCombine_assoc`, `tensorCombine_lid`, and `tensorCombine_rid`:
-  compatibility of coefficient combination with the tensor associator and unitors.
-* `TauCeti.Comodule.tensorCombine_comm`: compatibility of coefficient combination with
+* {forward}`TauCeti.Comodule.tensorCombine_assoc`,
+  {forward (full := TauCeti.Comodule.tensorCombine_lid)}`tensorCombine_lid`, and
+  {forward (full := TauCeti.Comodule.tensorCombine_rid)}`tensorCombine_rid`: compatibility of
+  coefficient combination with the tensor associator and unitors.
+* {forward}`TauCeti.Comodule.tensorCombine_comm`: compatibility of coefficient combination with
   swapping the two carrier factors when the coefficient algebra is commutative.
-* `TauCeti.Comodule.tensorCoact_natural`: the diagonal coaction commutes with tensoring
+* {forward}`TauCeti.Comodule.tensorCoact_natural`: the diagonal coaction commutes with tensoring
   comodule morphisms.
-* `TauCeti.Comodule.lTensor_comp_tensorCombine`: an algebra homomorphism on the coefficients
-  passes through the combining map.
-* `TauCeti.Comodule.tensorCoact_coassoc` and `TauCeti.Comodule.tensorCoact_counit`:
-  the two comodule laws for the diagonal coaction.
-* `TauCeti.Comodule.tensor`: the right `C`-comodule structure on `M ⊗[R] N`.
-* `TauCeti.Comodule.Hom.tensorMap`: the tensor product of two comodule morphisms, with
-  `tensorMap_id` and `tensorMap_comp`.
+* {forward}`TauCeti.Comodule.lTensor_comp_tensorCombine`: an algebra homomorphism on the
+  coefficients passes through the combining map.
+* {forward}`TauCeti.Comodule.tensorCoact_coassoc` and
+  {forward}`TauCeti.Comodule.tensorCoact_counit`: the two comodule laws for the diagonal coaction.
+* {forward}`TauCeti.Comodule.tensor`: the right $`C`-comodule structure on $`M \otimes_{R} N`.
+* {forward}`TauCeti.Comodule.Hom.tensorMap`: the tensor product of two comodule morphisms, with
+  {forward (full := TauCeti.Comodule.Hom.tensorMap_id)}`tensorMap_id` and
+  {forward (full := TauCeti.Comodule.Hom.tensorMap_comp)}`tensorMap_comp`.
 
 ## References
 
@@ -78,23 +88,25 @@ variable [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid N] [Module R N]
 
 /-- Combine two coacted tensor factors by shuffling the middle factors together and multiplying
-the two `C`-components.
+the two {lean}`C`-components.
 
-On pure tensors it sends `(m ⊗ c) ⊗ (n ⊗ d)` to `(m ⊗ n) ⊗ cd`. -/
+On pure tensors it sends $`(m \otimes c) \otimes (n \otimes d)` to $`(m \otimes n) \otimes cd`. -/
 noncomputable def tensorCombine : (M ⊗[R] C) ⊗[R] (N ⊗[R] C) →ₗ[R] (M ⊗[R] N) ⊗[R] C :=
   TensorProduct.map (LinearMap.id : M ⊗[R] N →ₗ[R] M ⊗[R] N) (LinearMap.mul' R C) ∘ₗ
     (TensorProduct.tensorTensorTensorComm R M C N C).toLinearMap
 
-/-- Unfold `tensorCombine` to its defining composition. Kept `private`: the map's body is
-deliberately not exposed to downstream modules (the module system hides non-`@[expose]`d
-definition bodies), so this equation is an in-file helper for the lemmas below. -/
+/-- Unfold {name}`tensorCombine` to its defining composition. Kept
+{name (full := Lean.Parser.Command.private)}`private`: the map's body is deliberately not exposed
+to downstream modules (the module system hides non-{attr}`@[expose]`d definition bodies), so this
+equation is an in-file helper for the lemmas below. -/
 private theorem tensorCombine_def :
     tensorCombine (R := R) (C := C) (M := M) (N := N) =
       TensorProduct.map (LinearMap.id : M ⊗[R] N →ₗ[R] M ⊗[R] N) (LinearMap.mul' R C) ∘ₗ
         (TensorProduct.tensorTensorTensorComm R M C N C).toLinearMap :=
   rfl
 
-/-- `tensorCombine` sends `(m ⊗ c) ⊗ (n ⊗ d)` to `(m ⊗ n) ⊗ cd`. -/
+/-- {name}`tensorCombine` sends $`(m \otimes c) \otimes (n \otimes d)` to
+$`(m \otimes n) \otimes cd`. -/
 @[simp]
 theorem tensorCombine_tmul_tmul (m : M) (c : C) (n : N) (d : C) :
     tensorCombine (R := R) (C := C) (M := M) (N := N)
@@ -130,7 +142,7 @@ section Assoc
 variable [NonUnitalSemiring C] [Module R C] [SMulCommClass R C C] [IsScalarTower R C C]
 
 /-- Combining three coacted factors is compatible with reassociation. The two sides multiply
-the coefficient factors as `(c * d) * e` and `c * (d * e)`, respectively. -/
+the coefficient factors as $`(c \cdot d) \cdot e` and $`c \cdot (d \cdot e)`, respectively. -/
 theorem tensorCombine_assoc (x : M ⊗[R] C) (y : N ⊗[R] C) (z : P ⊗[R] C) :
     TensorProduct.map (TensorProduct.assoc R M N P).toLinearMap LinearMap.id
         (tensorCombine (R := R) (C := C) (M := M ⊗[R] N) (N := P)
@@ -167,7 +179,7 @@ section Unit
 
 variable [NonAssocSemiring C] [Module R C] [SMulCommClass R C C] [IsScalarTower R C C]
 
-/-- Combining the trivial coefficient `1` on the left and applying the left tensor unitor
+/-- Combining the trivial coefficient $`1` on the left and applying the left tensor unitor
 scales a coacted vector by the scalar in the trivial factor. -/
 theorem tensorCombine_lid (r : R) (x : M ⊗[R] C) :
     TensorProduct.map (TensorProduct.lid R M).toLinearMap LinearMap.id
@@ -180,7 +192,7 @@ theorem tensorCombine_lid (r : R) (x : M ⊗[R] C) :
   | tmul m c =>
     simpa using (smul_tmul' r m c).symm
 
-/-- Combining the trivial coefficient `1` on the left agrees with applying the inverse left
+/-- Combining the trivial coefficient $`1` on the left agrees with applying the inverse left
 tensor unitor to the carrier factor. -/
 theorem tensorCombine_lid_symm (x : M ⊗[R] C) :
     tensorCombine (R := R) (C := C) (M := R) (N := M)
@@ -190,7 +202,7 @@ theorem tensorCombine_lid_symm (x : M ⊗[R] C) :
     (TensorProduct.map (TensorProduct.lid R M).symm.toLinearMap LinearMap.id)
     (tensorCombine_lid (R := R) (C := C) (r := 1) x)
 
-/-- Combining the trivial coefficient `1` on the right and applying the right tensor unitor
+/-- Combining the trivial coefficient $`1` on the right and applying the right tensor unitor
 scales a coacted vector by the scalar in the trivial factor. -/
 theorem tensorCombine_rid (x : M ⊗[R] C) (r : R) :
     TensorProduct.map (TensorProduct.rid R M).toLinearMap LinearMap.id
@@ -203,7 +215,7 @@ theorem tensorCombine_rid (x : M ⊗[R] C) (r : R) :
   | tmul m c =>
     simpa using (smul_tmul' r m c).symm
 
-/-- Combining the trivial coefficient `1` on the right agrees with applying the inverse right
+/-- Combining the trivial coefficient $`1` on the right agrees with applying the inverse right
 tensor unitor to the carrier factor. -/
 theorem tensorCombine_rid_symm (x : M ⊗[R] C) :
     tensorCombine (R := R) (C := C) (M := M) (N := R)
@@ -254,9 +266,10 @@ noncomputable def tensorCoact [Semiring C] [Bialgebra R C]
     TensorProduct.map (coact (R := R) (C := C) (M := M))
       (coact (R := R) (C := C) (M := N))
 
-/-- Unfold `tensorCoact` to the combining map applied to the two component coactions. Kept
-`private` for the same reason as `tensorCombine_def`: the coaction's body is not exposed
-downstream, so this equation only serves the lemmas in this file. -/
+/-- Unfold {name}`tensorCoact` to the combining map applied to the two component coactions. Kept
+{name (full := Lean.Parser.Command.private)}`private` for the same reason as
+{name}`tensorCombine_def`: the coaction's body is not exposed downstream, so this equation only
+serves the lemmas in this file. -/
 private theorem tensorCoact_def [Semiring C] [Bialgebra R C]
     [AddCommMonoid M] [Module R M] [Comodule R C M]
     [AddCommMonoid N] [Module R N] [Comodule R C N] :
@@ -305,11 +318,11 @@ variable {D : Type y}
 variable [Semiring C] [Algebra R C] [Semiring D] [Algebra R D]
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- An `R`-algebra homomorphism `φ : C →ₐ[R] D` may be pushed through the combining map:
-`tensorCombine` multiplies the two coefficient factors, and `φ` is multiplicative.
+/-- An {lean}`R`-algebra homomorphism {lean}`φ : C →ₐ[R] D` may be pushed through the combining map:
+{name}`tensorCombine` multiplies the two coefficient factors, and {lean}`φ` is multiplicative.
 
-Taking `φ` to be the comultiplication and the counit of a bialgebra gives precisely the two
-compatibilities that make `tensorCoact` a coaction. -/
+Taking {lean}`φ` to be the comultiplication and the counit of a bialgebra gives precisely the two
+compatibilities that make {name}`tensorCoact` a coaction. -/
 theorem lTensor_comp_tensorCombine (φ : C →ₐ[R] D) :
     φ.toLinearMap.lTensor (M ⊗[R] N) ∘ₗ tensorCombine (R := R) (C := C) (M := M) (N := N) =
       tensorCombine (R := R) (C := D) (M := M) (N := N) ∘ₗ
@@ -348,10 +361,11 @@ variable [Semiring C] [Algebra R C]
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
 /-- Combining twice and then reassociating agrees with reassociating each factor first and
-then combining once over `C ⊗[R] C`.
+then combining once over $`C \otimes_{R} C`.
 
-This is pure bookkeeping about `tensorCombine` — it uses no coalgebra structure — and it is
-what turns the coassociativity of the two factors into the coassociativity of `tensorCoact`. -/
+This is pure bookkeeping about {name}`tensorCombine` — it uses no coalgebra structure — and it is
+what turns the coassociativity of the two factors into the coassociativity of {name}`tensorCoact`.
+-/
 theorem assoc_comp_tensorCombine_rTensor_comp_tensorCombine :
     TensorProduct.assoc R (M ⊗[R] N) C C ∘ₗ
         (tensorCombine (R := R) (C := C) (M := M) (N := N)).rTensor C ∘ₗ
@@ -375,11 +389,11 @@ variable [Semiring C] [Bialgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [AddCommMonoid N] [Module R N] [Comodule R C N]
 
-/-- The diagonal coaction on `M ⊗[R] N` is coassociative.
+/-- The diagonal coaction on $`M \otimes_{R} N` is coassociative.
 
 Coassociativity of the two factors puts the doubly coacted vectors into the form
-`m₀ ⊗ Δ(m₁)`, and the comultiplication of `C` is an algebra homomorphism, so it commutes with
-the multiplication that `tensorCombine` performs on the coefficients. -/
+$`m_0 \otimes \Delta(m_1)`, and the comultiplication of {lean}`C` is an algebra homomorphism, so it
+commutes with the multiplication that {name}`tensorCombine` performs on the coefficients. -/
 theorem tensorCoact_coassoc :
     TensorProduct.assoc R (M ⊗[R] N) C C ∘ₗ
         (tensorCoact (R := R) (C := C) (M := M) (N := N)).rTensor C ∘ₗ
@@ -426,7 +440,7 @@ theorem tensorCoact_coassoc :
   rw [tensorCoact_tmul, hsplit, h1, h2, coassoc_apply, coassoc_apply, h3]
 
 /-- Applying the counit to the diagonal coaction recovers the original tensor with
-coefficient `1`. -/
+coefficient $`1`. -/
 theorem tensorCoact_counit :
     Coalgebra.counit.lTensor (M ⊗[R] N) ∘ₗ
         tensorCoact (R := R) (C := C) (M := M) (N := N) =
@@ -446,12 +460,14 @@ theorem tensorCoact_counit :
   simp
 
 variable (R C M N) in
-/-- The tensor product of two right `C`-comodules over a bialgebra, with the diagonal coaction
-`m ⊗ n ↦ (m₀ ⊗ n₀) ⊗ m₁ n₁`.
+/-- The tensor product of two right {lean}`C`-comodules over a bialgebra, with the diagonal coaction
+$`m \otimes n \mapsto (m_0 \otimes n_0) \otimes m_1 n_1`.
 
-Following `Comodule.cofree`, this is deliberately *not* a global instance: an `R`-module can
-carry many coactions, so a global instance on a tensor product would make `Comodule`
-resolution non-confluent. Select it explicitly, or register it as a local instance. -/
+Following
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic")}`TauCeti.Comodule.cofree`, this
+is deliberately _not_ a global instance: an {lean}`R`-module can carry many coactions, so a global
+instance on a tensor product would make {name}`Comodule` resolution non-confluent. Select it
+explicitly, or register it as a local instance. -/
 @[expose, implicit_reducible]
 noncomputable def tensor : Comodule R C (M ⊗[R] N) where
   coact := tensorCoact
@@ -463,7 +479,7 @@ noncomputable def tensor : Comodule R C (M ⊗[R] N) where
 -- statement with `letI`. It is deliberately *not* a global instance; see `Comodule.tensor`.
 attribute [local instance] tensor
 
-/-- The coaction of the tensor-product comodule is the diagonal coaction `tensorCoact`. -/
+/-- The coaction of the tensor-product comodule is the diagonal coaction {name}`tensorCoact`. -/
 @[simp]
 theorem tensor_coact :
     coact (R := R) (C := C) (M := M ⊗[R] N) =
@@ -478,28 +494,28 @@ variable [AddCommMonoid N'] [Module R N'] [Comodule R C N']
 
 /-- The tensor product of two comodule morphisms, as a morphism of tensor-product comodules.
 
-Both source and target carry the diagonal coaction of `Comodule.tensor`; the required
-compatibility is `Comodule.tensorCoact_natural`. -/
+Both source and target carry the diagonal coaction of {name}`Comodule.tensor`; the required
+compatibility is {name}`Comodule.tensorCoact_natural`. -/
 @[expose]
 noncomputable def tensorMap (f : Hom R C M M') (g : Hom R C N N') :
     Hom R C (M ⊗[R] N) (M' ⊗[R] N') where
   toLinearMap := TensorProduct.map f.toLinearMap g.toLinearMap
   map_coact := tensorCoact_natural f g
 
-/-- The underlying linear map of `tensorMap f g` is the tensor product of the two underlying
+/-- The underlying linear map of {lean}`tensorMap f g` is the tensor product of the two underlying
 linear maps. -/
 @[simp]
 theorem tensorMap_toLinearMap (f : Hom R C M M') (g : Hom R C N N') :
     (tensorMap f g).toLinearMap = TensorProduct.map f.toLinearMap g.toLinearMap :=
   rfl
 
-/-- `tensorMap f g` acts as `f ⊗ g`. -/
+/-- {lean}`tensorMap f g` acts as $`f \otimes g`. -/
 @[simp]
 theorem tensorMap_apply (f : Hom R C M M') (g : Hom R C N N') (x : M ⊗[R] N) :
     tensorMap f g x = TensorProduct.map f.toLinearMap g.toLinearMap x :=
   rfl
 
-/-- `tensorMap` acts on a simple tensor as the pair of component morphisms. -/
+/-- {name}`tensorMap` acts on a simple tensor as the pair of component morphisms. -/
 @[simp]
 theorem tensorMap_tmul (f : Hom R C M M') (g : Hom R C N N') (m : M) (n : N) :
     tensorMap f g (m ⊗ₜ[R] n) = f m ⊗ₜ[R] g n :=
@@ -507,14 +523,25 @@ theorem tensorMap_tmul (f : Hom R C M M') (g : Hom R C N N') (m : M) (n : N) :
 
 /-- The tensor product of two identity morphisms is the identity morphism.
 
-This is not a `simp` lemma: its left-hand side is not in `simp`-normal form, because the `@[simp]`
-lemma `ComoduleCat.ofHom_id` rewrites each `Comodule.Hom.id R C _` to the categorical identity
-`𝟙 (ComoduleCat.of R C _)`. This fires even though no `ComoduleCat.ofHom` appears syntactically in
-the left-hand side: `ofHom` is a reducible `abbrev` for the identity coercion (a categorical
-morphism `of R C M ⟶ of R C N` just *is* a `Comodule.Hom R C M N`), so `simp` unifies `ofHom_id`'s
-left-hand side `ofHom (Comodule.Hom.id R C _)` with a bare `Comodule.Hom.id R C _`. Tagging this
-lemma `@[simp]` therefore fails the `simpNF` linter. (Contrast `cofreeMap_id`, whose left-hand side
-`cofreeMap LinearMap.id` carries no bare `Comodule.Hom.id` and so stays normal.) -/
+This is not a {tactic}`simp` lemma: its left-hand side is not in {tactic}`simp`-normal form, because
+the {attr}`@[simp]` lemma
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cat")}`TauCeti.ComoduleCat.ofHom_id` rewrites
+each {lean}`Comodule.Hom.id R C M` to the categorical identity
+$`\mathbb{1}(\operatorname{ComoduleCat.of}(R, C, \_))`. This fires even
+though no {name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cat")}`TauCeti.ComoduleCat.ofHom`
+appears syntactically in the left-hand side:
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cat") (full := TauCeti.ComoduleCat.ofHom)}`ofHom`
+is a reducible {name (full := Lean.Parser.Command.abbrev)}`abbrev` for the identity coercion (a
+categorical morphism $`of R C M \longrightarrow of R C N` just _is_ a {lean}`Comodule.Hom R C M N`),
+so {tactic}`simp` unifies
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cat")}`TauCeti.ComoduleCat.ofHom_id`'s
+left-hand side $`\operatorname{ComoduleCat.ofHom}(\operatorname{Comodule.Hom.id}(R, C, \_))` with a
+bare {lean}`Comodule.Hom.id R C M`. Tagging
+this lemma {attr}`@[simp]` therefore fails the {name (full := Batteries.Linter.simpNF)}`simpNF`
+linter. (Contrast
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic")}`TauCeti.Comodule.Hom.cofreeMap_id`,
+whose left-hand side $`\operatorname{cofreeMap}(\operatorname{LinearMap.id})` carries no bare
+{name}`Comodule.Hom.id` and so stays normal.) -/
 theorem tensorMap_id : tensorMap (id R C M) (id R C N) = id R C (M ⊗[R] N) := by
   apply toLinearMap_injective
   simp

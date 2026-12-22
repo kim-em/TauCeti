@@ -7,35 +7,42 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.Colimit.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals over directed colimits of rings
 
-Let `I i` be a compatible family of ideals in a directed system of commutative rings `G i`,
-indexed by a nonempty directed preorder: the transition maps `f i j` carry `I i` into `I j`. The
-colimit ideal of `Ring.DirectLimit G f` is `⨆ i, (I i).map (of G f i)`. This file shows that its
-elements are exactly the images of elements of the `I i`, and that the image of an element of a
-stage `i` lies in it, or is a unit modulo it, if and only if the same holds for the ideal `I j` at
-some stage `j ≥ i`.
+Let $`I(i)` be a compatible family of ideals in a directed system of commutative rings $`G(i)`,
+indexed by a nonempty directed preorder: the transition maps $`f(i, j)` carry $`I(i)` into $`I(j)`.
+The colimit ideal of {name}`Ring.DirectLimit` $`G` $`f` is
+$`\bigsqcup_i \operatorname{map}(\operatorname{of}(G, f, i), I(i))`. This file shows that its
+elements are exactly the images of elements of the $`I(i)`, and that the image of an element of a
+stage $`i` lies in it, or is a unit modulo it, if and only if the same holds for the ideal $`I(j)`
+at some stage $`j \ge i`.
 
-The same three statements hold in Mathlib's generic directed colimit `DirectLimit G F`, whose
-transition maps `F i j` belong to any class of ring homomorphisms (for instance `A`-algebra maps),
-for the colimit ideal `⨆ i, (I i).map (DirectLimit.Ring.of G F i)`. They are transported from
-`Ring.DirectLimit` along the isomorphism `TauCeti.Ring.DirectLimit.ringEquivOfEq`, which carries
-one colimit ideal to the other.
+The same three statements hold in Mathlib's generic directed colimit {name}`DirectLimit` $`G` $`F`,
+whose transition maps $`F(i, j)` belong to any class of ring homomorphisms (for instance
+$`A`-algebra maps), for the colimit ideal
+$`\bigsqcup_i \operatorname{map}(\operatorname{of}(G, F, i), I(i))`. They are
+transported from {name}`Ring.DirectLimit` along the isomorphism
+{name}`TauCeti.Ring.DirectLimit.ringEquivOfEq`, which carries one colimit ideal to the other.
 
 ## Main results
 
-* `TauCeti.Ring.DirectLimit.mem_iSup_map_of_iff`: membership in the colimit ideal.
-* `TauCeti.Ring.DirectLimit.of_mem_iSup_map_of_iff`,
-  `TauCeti.Ring.DirectLimit.isUnit_quotientMk_of_iff`: the image of an element of a stage `i`
-  lies in the colimit ideal, or is a unit modulo it, if and only if this holds for the ideal at
-  some stage `j ≥ i`.
-* `TauCeti.Ring.DirectLimit.map_ringEquivOfEq_iSup_map`: `ringEquivOfEq` carries the colimit ideal
-  of `Ring.DirectLimit G f` to that of `DirectLimit G F`.
-* `TauCeti.DirectLimit.Ring.mem_iSup_map_of_iff`, `TauCeti.DirectLimit.Ring.of_mem_iSup_map_of_iff`,
-  `TauCeti.DirectLimit.Ring.isUnit_quotientMk_of_iff`: the same three statements for the generic
-  colimit `DirectLimit G F`.
+* {forward}`TauCeti.Ring.DirectLimit.mem_iSup_map_of_iff`: membership in the colimit ideal.
+* {forward}`TauCeti.Ring.DirectLimit.of_mem_iSup_map_of_iff`,
+  {forward}`TauCeti.Ring.DirectLimit.isUnit_quotientMk_of_iff`: the image of an element of a stage
+  $`i` lies in the colimit ideal, or is a unit modulo it, if and only if this holds for the ideal at
+  some stage $`j \ge i`.
+* {forward}`TauCeti.Ring.DirectLimit.map_ringEquivOfEq_iSup_map`:
+  {name (full := TauCeti.Ring.DirectLimit.ringEquivOfEq)}`ringEquivOfEq` carries the colimit ideal
+  of {name}`Ring.DirectLimit` $`G` $`f` to that of {name}`DirectLimit` $`G` $`F`.
+* {forward}`TauCeti.DirectLimit.Ring.mem_iSup_map_of_iff`,
+  {forward}`TauCeti.DirectLimit.Ring.of_mem_iSup_map_of_iff`,
+  {forward}`TauCeti.DirectLimit.Ring.isUnit_quotientMk_of_iff`: the same three statements for the
+  generic colimit {name}`DirectLimit` $`G` $`F`.
 -/
 
 public section
@@ -123,9 +130,9 @@ variable {ι : Type*} [Preorder ι] [Nonempty ι] [IsDirectedOrder ι] {G : ι �
   [∀ i j (h : i ≤ j), RingHomClass (T h) (G i) (G j)]
   {F : ∀ i j (h : i ≤ j), T h} [DirectedSystem G (F · · ·)] {I : ∀ i, Ideal (G i)}
 
-/-- The ring isomorphism `ringEquivOfEq` between `Ring.DirectLimit G f` and the generic colimit
-`DirectLimit G F` carries the colimit ideal `⨆ i, (I i).map (of G f i)` of a family of ideals to
-its counterpart `⨆ i, (I i).map (DirectLimit.Ring.of G F i)`. -/
+/-- The ring isomorphism {name}`ringEquivOfEq` between {lean}`Ring.DirectLimit G f` and the generic
+colimit {lean}`DirectLimit G F` carries the colimit ideal {lean}`⨆ i, (I i).map (of G f i)` of a
+family of ideals to its counterpart {lean}`⨆ i, (I i).map (DirectLimit.Ring.of G F i)`. -/
 theorem map_ringEquivOfEq_iSup_map (hF : ∀ i j hij x, F i j hij x = f i j hij x) :
     (⨆ i, (I i).map (of G f i)).map (ringEquivOfEq hF) =
       ⨆ i, (I i).map (_root_.DirectLimit.Ring.of G F i) := by

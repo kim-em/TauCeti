@@ -9,6 +9,8 @@ public import Mathlib.Data.Multiset.Sort
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.Data.Fintype.Fiber
 
+set_option doc.verso true
+
 /-!
 # Sorted centralizer orders of conjugacy classes
 
@@ -31,7 +33,7 @@ private noncomputable def centralizerOrdersMultiset (G : Type*) [Group G] [Finit
   exact Finset.univ.val.map fun C : ConjClasses G ↦
     Nat.card (Subgroup.centralizer {C.out})
 
-/-- The centralizer orders of the conjugacy classes of `G`, sorted in nondecreasing order. -/
+/-- The centralizer orders of the conjugacy classes of {lean}`G`, sorted in nondecreasing order. -/
 noncomputable def centralizerOrders (G : Type*) [Group G] [Finite G] : List ℕ :=
   (centralizerOrdersMultiset G).sort (· ≤ ·)
 
@@ -100,8 +102,8 @@ theorem sum_map_centralizerOrders {G : Type*} [Group G] [Finite G]
   rw [((centralizerOrders_perm G).map f).sum_eq]
   simp
 
-/-- The multiplicity of `d` in the sorted centralizer-order list is the number of conjugacy
-classes whose chosen representative has centralizer order `d`. -/
+/-- The multiplicity of {lean}`d` in the sorted centralizer-order list is the number of conjugacy
+classes whose chosen representative has centralizer order {lean}`d`. -/
 @[simp]
 theorem count_centralizerOrders {G : Type*} [Group G] [Finite G]
     (d : ℕ) :

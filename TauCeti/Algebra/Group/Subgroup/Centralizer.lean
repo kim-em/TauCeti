@@ -17,42 +17,46 @@ public import Mathlib.Order.Zorn
 import TauCeti.Algebra.Group.Torsion
 -- `group` proves the conjugation identity behind `commute_conj_zpow_of_inv_mul_mem_centralizer`.
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers and maximal commutative subgroups
 
 Centralizers of a group of units are computed on the underlying monoid: a unit centralizes another
 exactly when their values commute. Mathlib has both halves —
-`Subgroup.mem_centralizer_singleton_iff` turns membership into an equation, and
-`Commute.units_val_iff` transports that equation between `Mˣ` and `M` — but not their combination,
-which is the form every concrete centralizer computation in a matrix group starts from.
+{name}`Subgroup.mem_centralizer_singleton_iff` turns membership into an equation, and
+{name}`Commute.units_val_iff` transports that equation between $`M^x` and $`M` — but not their
+combination, which is the form every concrete centralizer computation in a matrix group starts from.
 
 ## Main results
 
-* `TauCeti.mem_centralizer_singleton_iff_commute_val`: a unit lies in the centralizer of a unit `g`
-  exactly when the two commute as elements of the monoid.
-* `Subgroup.zpowers_le_centralizer_singleton`: an element's cyclic subgroup lies in its
+* {forward}`TauCeti.mem_centralizer_singleton_iff_commute_val`: a unit lies in the centralizer of a
+  unit $`g` exactly when the two commute as elements of the monoid.
+* {name}`Subgroup.zpowers_le_centralizer_singleton`: an element's cyclic subgroup lies in its
   centralizer.
-* `Subgroup.mem_centralizer_zpowers_iff`: an element centralizes a cyclic subgroup exactly when it
-  commutes with its generator.
-* `Subgroup.centralizer_singleton_eq_zpowers_of_centralizer_le`: an element whose cyclic subgroup
-  contains the centralizer of some element generates its own centralizer.
-* `Subgroup.eq_of_centralizer_eq_self_of_le_of_isMulCommutative`: a self-centralizing subgroup is
-  maximal among commutative subgroups.
-* `Subgroup.exists_maximal_isMulCommutative`: every commutative subgroup lies in a maximal one.
-* `Subgroup.centralizer_zpow_eq` and `Subgroup.centralizer_pow_eq`: nonzero powers have the same
-  centralizer as their base in groups with unique roots.
-* `Group.commute_conj_zpow_of_inv_mul_mem_centralizer`: conjugates of powers of `u` by `y` and
-  `y'` commute when `y⁻¹ * y'` centralizes `u`.
-* `Group.infinite_setOf_isConj_of_notMem_center`: in a group with unique roots, every noncentral
-  element has an infinite conjugacy class.
+* {forward}`Subgroup.mem_centralizer_zpowers_iff`: an element centralizes a cyclic subgroup exactly
+  when it commutes with its generator.
+* {forward}`Subgroup.centralizer_singleton_eq_zpowers_of_centralizer_le`: an element whose cyclic
+  subgroup contains the centralizer of some element generates its own centralizer.
+* {forward}`Subgroup.eq_of_centralizer_eq_self_of_le_of_isMulCommutative`: a self-centralizing
+  subgroup is maximal among commutative subgroups.
+* {forward}`Subgroup.exists_maximal_isMulCommutative`: every commutative subgroup lies in a maximal
+  one.
+* {forward}`Subgroup.centralizer_zpow_eq` and {forward}`Subgroup.centralizer_pow_eq`: nonzero powers
+  have the same centralizer as their base in groups with unique roots.
+* {forward}`Group.commute_conj_zpow_of_inv_mul_mem_centralizer`: conjugates of powers of $`u` by
+  $`y` and $`y'` commute when $`y^{-1} \cdot y'` centralizes $`u`.
+* {forward}`Group.infinite_setOf_isConj_of_notMem_center`: in a group with unique roots, every
+  noncentral element has an infinite conjugacy class.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Membership in the centralizer of a unit `g`, read on the underlying monoid. -/
+/-- Membership in the centralizer of a unit {lean}`g`, read on the underlying monoid. -/
 theorem mem_centralizer_singleton_iff_commute_val {M : Type*} [Monoid M] {g h : Mˣ} :
     h ∈ Subgroup.centralizer {g} ↔ Commute (g : M) (h : M) :=
   ⟨fun hh => Commute.units_val_iff.mpr (Subgroup.mem_centralizer_singleton_iff.mp hh).symm,
@@ -62,7 +66,8 @@ end TauCeti
 
 namespace Subgroup
 
-/-- An element centralizes the cyclic subgroup `⟨a⟩` exactly when it commutes with `a`. -/
+/-- An element centralizes the cyclic subgroup $`\langle a\rangle` exactly when it commutes with
+{lean}`a`. -/
 theorem mem_centralizer_zpowers_iff {G : Type*} [Group G] {a g : G} :
     g ∈ centralizer (zpowers a : Set G) ↔ g * a = a * g := by
   rw [zpowers_eq_closure, centralizer_closure, mem_centralizer_singleton_iff, commute_iff_eq]
@@ -130,7 +135,8 @@ namespace Group
 
 variable {G : Type*} [Group G]
 
-/-- Conjugates of powers of `u` by `y` and `y'` commute when `y⁻¹ * y'` centralizes `u`. -/
+/-- Conjugates of powers of {lean}`u` by {lean}`y` and {lean}`y'` commute when $`y^{-1} \cdot y'`
+centralizes {lean}`u`. -/
 theorem commute_conj_zpow_of_inv_mul_mem_centralizer {u y y' : G} (e e' : ℤ)
     (hy : y⁻¹ * y' ∈ Subgroup.centralizer {u}) :
     Commute (y * u ^ e * y⁻¹) (y' * u ^ e' * y'⁻¹) := by

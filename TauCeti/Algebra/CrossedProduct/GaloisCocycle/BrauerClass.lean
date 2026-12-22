@@ -11,33 +11,36 @@ public import TauCeti.Algebra.CrossedProduct.GaloisCocycle.Basic
 -- used only in the proof of surjectivity.
 import TauCeti.Algebra.CentralSimple.FiniteGalois
 import TauCeti.Algebra.CrossedProduct.Splitting.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every Brauer class is a crossed-product class
 
-A `TauCeti.GaloisCocycle K` bundles a finite Galois subextension `L` of the separable closure
-`Kˢ/K` with a `2`-cocycle of `Gal(L/K)` with values in `Lˣ`; its Brauer class is the class of the
-crossed product of its cocycle.
+A {name}`TauCeti.GaloisCocycle` over $`K` bundles a finite Galois subextension $`L` of the separable
+closure $`K^s/K` with a $`2`-cocycle of $`\operatorname{Gal}(L/K)` with values in $`L^x`; its Brauer
+class is the class of the crossed product of its cocycle.
 
-Every Brauer class of `K` is the class of the crossed product of such a bundled cocycle: a
-finite-dimensional central simple `K`-algebra `A` is split by a finite Galois subextension of
-`Kˢ/K` (`TauCeti.Algebra.exists_finiteGalois_splittingField`), and the crossed product of the
-cocycle attached to a splitting has the class of `A`
-(`TauCeti.BrauerGroup.crossedProductClass_cocycleOfSplitting`).
+Every Brauer class of $`K` is the class of the crossed product of such a bundled cocycle: a
+finite-dimensional central simple $`K`-algebra $`A` is split by a finite Galois subextension of
+$`K^s/K` ({name}`TauCeti.Algebra.exists_finiteGalois_splittingField`), and the crossed product of
+the cocycle attached to a splitting has the class of $`A`
+({name}`TauCeti.BrauerGroup.crossedProductClass_cocycleOfSplitting`).
 
 ## Main definitions
 
-* `TauCeti.GaloisCocycle.brauerClass`: the Brauer class of its crossed product.
+* {forward}`TauCeti.GaloisCocycle.brauerClass`: the Brauer class of its crossed product.
 
 ## Main results
 
-* `TauCeti.BrauerGroup.exists_galoisCocycle_brauerClass_eq`: every Brauer class of `K` is the
-  class of a bundled Galois cocycle.
+* {forward}`TauCeti.BrauerGroup.exists_galoisCocycle_brauerClass_eq`: every Brauer class of $`K` is
+  the class of a bundled Galois cocycle.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {K : Type u} [Field K]
 
 namespace GaloisCocycle
 
-/-- The **Brauer class of a Galois cocycle**: the class of the crossed product of its cocycle. -/
+/-- The *Brauer class of a Galois cocycle*: the class of the crossed product of its cocycle. -/
 noncomputable def brauerClass (g : GaloisCocycle K) : BrauerGroup.{u, u} K :=
   BrauerGroup.crossedProductClass g.cocycle
 
@@ -64,8 +67,8 @@ end GaloisCocycle
 
 namespace BrauerGroup
 
-/-- **Every Brauer class is obtained from a Galois cocycle**: each class of `Br(K)` is the class
-of the crossed product of a `2`-cocycle of a finite Galois subextension of `Kˢ/K`. -/
+/-- *Every Brauer class is obtained from a Galois cocycle*: each class of $`\operatorname{Br}(K)` is
+the class of the crossed product of a $`2`-cocycle of a finite Galois subextension of $`K^s/K`. -/
 theorem exists_galoisCocycle_brauerClass_eq (x : BrauerGroup.{u, u} K) :
     ∃ g : GaloisCocycle K, g.brauerClass = x := by
   induction x using BrauerGroup.inductionOn with | h A

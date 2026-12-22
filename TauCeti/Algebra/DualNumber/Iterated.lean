@@ -11,42 +11,57 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.DualNumber.Basic
 import Mathlib.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated dual numbers `R[ε][ε]`
+# Iterated dual numbers $`R[\varepsilon][\varepsilon]`
 
-Applying the dual-number construction twice to a semiring `R` produces the algebra
-`DualNumber (DualNumber R) = R[ε][ε]` generated over `R` by two commuting square-zero elements:
-the inner generator `ε₁ = inl ε` and the outer generator `ε₂ = ε`, whose product is
-`ε₁ ε₂ = inl ε * ε = ε • ε = inr ε`.
+Applying the dual-number construction twice to a semiring $`R` produces the algebra
+$`\operatorname{DualNumber}(\operatorname{DualNumber}(R)) = R[\varepsilon][\varepsilon]` generated
+over $`R` by two commuting square-zero elements: the inner generator
+$`\varepsilon_1 = \operatorname{inl}(\varepsilon)` and the outer generator
+$`\varepsilon_2 = \varepsilon`, whose product is
+$`\varepsilon_1 \varepsilon_2 = \operatorname{inl}(\varepsilon) \cdot \varepsilon = \varepsilon \bullet \varepsilon = \operatorname{inr}(\varepsilon)`.
 
-As an `R`-module, `R[ε][ε]` is free of rank four on the basis `{1, inl ε, ε, ε • ε}` indexed by
-`Fin 2 × Fin 2` (`TauCeti.iteratedDualNumberBasis`), assembled as the tower product of
-`TauCeti.dualNumberBasis R` and `TauCeti.dualNumberBasis R[ε]`. In particular, the `ε₁ ε₂`
-coordinate `z.snd.snd` of `r • (inl ε * ε)` recovers `r` without zero-divisor or characteristic
-hypotheses on `R`.
+As an $`R`-module, $`R[\varepsilon][\varepsilon]` is free of rank four on the basis
+$`\{1, \operatorname{inl}(\varepsilon), \varepsilon, \varepsilon \bullet \varepsilon\}` indexed by
+{lean}`Fin 2 × Fin 2` ({forward}`TauCeti.iteratedDualNumberBasis`), assembled as the tower product
+of {name}`TauCeti.dualNumberBasis` applied to $`R` and to $`R[\varepsilon]`. In
+particular, the $`\varepsilon_1 \varepsilon_2` coordinate
+$`\operatorname{snd}(\operatorname{snd}(z))` of
+$`z = r \bullet (\operatorname{inl}(\varepsilon) \cdot \varepsilon)` recovers $`r` without
+zero-divisor or characteristic hypotheses on $`R`.
 
-Over a commutative semiring `R`, evaluating `MvPolynomial (Fin 2) R` at `![inl ε, ε]` has kernel
-`(X 0 ^ 2, X 1 ^ 2)` (`TauCeti.ker_aeval_inl_eps_eps`). Over a commutative ring `R`, this yields
-the presentation `R[X₀, X₁] / (X₀², X₁²) ≃ₐ[R] R[ε][ε]`
-(`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv`).
+Over a commutative semiring $`R`, evaluating {name}`MvPolynomial` (variables indexed by
+{lean}`Fin 2`, coefficients in $`R`) at $`(\operatorname{inl}(\varepsilon), \varepsilon)` has kernel
+$`(X 0^2, X 1^2)` ({forward}`TauCeti.ker_aeval_inl_eps_eps`). Over a commutative ring $`R`, this
+yields the presentation
+$`R[X_0, X_1] / (X_0^2, X_1^2) \simeq_{R\text{-alg}} R[\varepsilon][\varepsilon]`
+({forward}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv`).
 
 ## Main definitions
 
-* `TauCeti.iteratedDualNumberBasis`: the `R`-module basis `{1, inl ε, ε, ε • ε}` of `R[ε][ε]`
-  indexed by `Fin 2 × Fin 2` (for a semiring `R`).
-* `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv`: for a commutative ring `R`, the
-  `R`-algebra equivalence
-  `MvPolynomial (Fin 2) R ⧸ Ideal.span {X 0 ^ 2, X 1 ^ 2} ≃ₐ[R] R[ε][ε]`.
+* {forward}`TauCeti.iteratedDualNumberBasis`: the $`R`-module basis
+  $`\{1, \operatorname{inl}(\varepsilon), \varepsilon, \varepsilon \bullet \varepsilon\}` of
+  $`R[\varepsilon][\varepsilon]` indexed by {lean}`Fin 2 × Fin 2` (for a semiring $`R`).
+* {forward}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv`: for a commutative ring $`R`,
+  the $`R`-algebra equivalence
+  $`\operatorname{MvPolynomial}(\operatorname{Fin}(2), R) / \operatorname{span}\{X(0)^2, X(1)^2\} \simeq_{R\text{-alg}} R[\varepsilon][\varepsilon]`.
 
 ## Main results
 
-* `TauCeti.inl_eps_pow_two`, `TauCeti.inl_eps_mul_eps`: `(inl ε) ^ 2 = 0` and
-  `inl ε * ε = ε • ε` in `R[ε][ε]`.
-* `TauCeti.finrank_iteratedDualNumber`: `Module.finrank R R[ε][ε] = 4` under
-  `StrongRankCondition R`.
-* `TauCeti.ker_aeval_inl_eps_eps`: over a commutative semiring `R`, the kernel of
-  `MvPolynomial.aeval ![inl ε, ε]` is `Ideal.span {X 0 ^ 2, X 1 ^ 2}`.
+* {forward}`TauCeti.inl_eps_pow_two`, {forward}`TauCeti.inl_eps_mul_eps`:
+  $`\operatorname{inl}(\varepsilon)^2 = 0` and
+  $`\operatorname{inl}(\varepsilon) \cdot \varepsilon = \varepsilon \bullet \varepsilon` in
+  $`R[\varepsilon][\varepsilon]`.
+* {forward}`TauCeti.finrank_iteratedDualNumber`:
+  $`\operatorname{finrank}_R(R[\varepsilon][\varepsilon]) = 4` under {name}`StrongRankCondition` for
+  $`R`.
+* {forward}`TauCeti.ker_aeval_inl_eps_eps`: over a commutative semiring $`R`, the kernel of
+  $`\operatorname{aeval}(\operatorname{inl}(\varepsilon), \varepsilon)` is {name}`Ideal.span` of
+  $`\{X(0)^2, X(1)^2\}`.
 -/
 
 public section
@@ -59,42 +74,47 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The inner infinitesimal generator `inl ε` of `R[ε][ε]` squares to zero. -/
+/-- The inner infinitesimal generator {lean}`(inl ε : R[ε][ε])` of $`R[\varepsilon][\varepsilon]`
+squares to zero. -/
 @[simp]
 theorem inl_eps_mul_inl_eps :
     (inl (ε : R[ε]) * inl (ε : R[ε]) : R[ε][ε]) = 0 := by
   ext <;> simp
 
-/-- The inner infinitesimal generator `inl ε` of `R[ε][ε]` satisfies `(inl ε) ^ 2 = 0`. -/
+/-- The inner infinitesimal generator {lean}`(inl ε : R[ε][ε])` of $`R[\varepsilon][\varepsilon]`
+satisfies $`\operatorname{inl}(\varepsilon)^2 = 0`. -/
 theorem inl_eps_pow_two : (inl (ε : R[ε]) : R[ε][ε]) ^ 2 = 0 := by
   simp
 
-/-- The product of the inner generator `inl ε` and the outer generator `ε` of `R[ε][ε]` is
-`ε • ε = inr ε`. -/
+/-- The product of the inner generator {lean}`(inl ε : R[ε][ε])` and the outer generator
+$`\varepsilon` of $`R[\varepsilon][\varepsilon]` is {lean}`(ε : R[ε]) • (ε : R[ε][ε]) = inr ε`. -/
 theorem inl_eps_mul_eps : (inl (ε : R[ε]) : R[ε][ε]) * ε = (ε : R[ε]) • ε := by
   ext <;> simp
 
-/-- Reversed product of the outer generator `ε` and the inner generator `inl ε` of `R[ε][ε]`. -/
+/-- Reversed product of the outer generator $`\varepsilon` and the inner generator
+{lean}`(inl ε : R[ε][ε])` of $`R[\varepsilon][\varepsilon]`. -/
 theorem eps_mul_inl_eps : (ε : R[ε][ε]) * inl (ε : R[ε]) = (ε : R[ε]) • ε := by
   rw [(commute_eps_left _).eq, inl_eps_mul_eps]
 
-/-- The product `inl ε * ε` in `R[ε][ε]` squares to zero. -/
+/-- The product {lean}`(inl ε : R[ε][ε]) * ε` in $`R[\varepsilon][\varepsilon]` squares to zero. -/
 @[simp]
 theorem inl_eps_mul_eps_pow_two : ((inl (ε : R[ε]) : R[ε][ε]) * ε) ^ 2 = 0 := by
   rw [inl_eps_mul_eps, ← inr_eq_smul_eps, sq, inr_mul_inr]
 
-/-- Extracting the `ε₁ ε₂` coordinate of `r • (inl ε * ε)` recovers `r`. -/
+/-- Extracting the $`\varepsilon_1 \varepsilon_2` coordinate of
+$`r \bullet (\operatorname{inl}(\varepsilon) \cdot \varepsilon)` recovers {lean}`r`. -/
 theorem snd_snd_smul_inl_eps_mul_eps (r : R) :
     (r • ((inl (ε : R[ε]) : R[ε][ε]) * ε)).snd.snd = r := by
   simp
 
-/-- Scalar multiplication on `inl ε * ε` in `R[ε][ε]` is injective over any semiring `R`. -/
+/-- Scalar multiplication on {lean}`(inl ε : R[ε][ε]) * ε` in $`R[\varepsilon][\varepsilon]` is
+injective over any semiring {lean}`R`. -/
 theorem smul_inl_eps_mul_eps_injective :
     Function.Injective fun r : R ↦ r • ((inl (ε : R[ε]) : R[ε][ε]) * ε) := fun r₁ r₂ h ↦ by
   simpa using congrArg (fun z : R[ε][ε] ↦ z.snd.snd) h
 
-/-- Over a nontrivial semiring, the top infinitesimal monomial `inl ε * ε` in `R[ε][ε]` is
-nonzero. -/
+/-- Over a nontrivial semiring, the top infinitesimal monomial {lean}`(inl ε : R[ε][ε]) * ε` in
+$`R[\varepsilon][\varepsilon]` is nonzero. -/
 theorem inl_eps_mul_eps_ne_zero [Nontrivial R] :
     (inl (ε : R[ε]) : R[ε][ε]) * ε ≠ 0 := fun h ↦
   one_ne_zero (α := R) (by simpa using congrArg (fun z : R[ε][ε] ↦ z.snd.snd) h)
@@ -105,35 +125,41 @@ section Basis
 
 variable (R : Type*) [Semiring R]
 
-/-- The `R`-module basis `{1, inl ε, ε, ε • ε}` of the iterated dual numbers `R[ε][ε]`, indexed
-by `Fin 2 × Fin 2` via `(i, j) ↦ (inl ε) ^ i * ε ^ j`. -/
+/-- The {lean}`R`-module basis
+$`\{1, \operatorname{inl}(\varepsilon), \varepsilon, \varepsilon \bullet \varepsilon\}` of the
+iterated dual numbers $`R[\varepsilon][\varepsilon]`, indexed by {lean}`Fin 2 × Fin 2` via
+$`(i, j) \mapsto \operatorname{inl}(\varepsilon)^i \cdot \varepsilon^j`.
+-/
 noncomputable def iteratedDualNumberBasis : Module.Basis (Fin 2 × Fin 2) R R[ε][ε] :=
   (dualNumberBasis R).smulTower (dualNumberBasis R[ε])
 
-/-- Over a semiring satisfying the strong rank condition, the iterated dual numbers `R[ε][ε]`
-have `R`-rank four. -/
+/-- Over a semiring satisfying the strong rank condition, the iterated dual numbers
+$`R[\varepsilon][\varepsilon]` have {lean}`R`-rank four. -/
 @[simp]
 theorem finrank_iteratedDualNumber [StrongRankCondition R] :
     Module.finrank R R[ε][ε] = 4 := by
   simp [Module.finrank_eq_card_basis (iteratedDualNumberBasis R)]
 
-/-- The `(0, 0)` basis element of `TauCeti.iteratedDualNumberBasis` is `1`. -/
+/-- The $`(0, 0)` basis element of {name}`TauCeti.iteratedDualNumberBasis` is $`1`. -/
 @[simp]
 theorem iteratedDualNumberBasis_zero_zero : iteratedDualNumberBasis R (0, 0) = 1 := by
   simp [iteratedDualNumberBasis]
 
-/-- The `(1, 0)` basis element of `TauCeti.iteratedDualNumberBasis` is `inl ε`. -/
+/-- The $`(1, 0)` basis element of {name}`TauCeti.iteratedDualNumberBasis` is
+{lean}`(inl ε : R[ε][ε])`. -/
 @[simp]
 theorem iteratedDualNumberBasis_one_zero :
     iteratedDualNumberBasis R (1, 0) = inl (ε : R[ε]) := by
   simp [iteratedDualNumberBasis, ← inl_mul_eq_smul]
 
-/-- The `(0, 1)` basis element of `TauCeti.iteratedDualNumberBasis` is `ε`. -/
+/-- The $`(0, 1)` basis element of {name}`TauCeti.iteratedDualNumberBasis` is $`\varepsilon`. -/
 @[simp]
 theorem iteratedDualNumberBasis_zero_one : iteratedDualNumberBasis R (0, 1) = ε := by
   simp [iteratedDualNumberBasis]
 
-/-- The `(1, 1)` basis element of `TauCeti.iteratedDualNumberBasis` is `ε • ε = inl ε * ε`. -/
+/-- The $`(1, 1)` basis element of {name}`TauCeti.iteratedDualNumberBasis` is
+{lean}`(ε : R[ε]) • (ε : R[ε][ε]) = inl ε * ε`.
+-/
 @[simp]
 theorem iteratedDualNumberBasis_one_one :
     iteratedDualNumberBasis R (1, 1) = (ε : R[ε]) • (ε : R[ε][ε]) := by
@@ -141,32 +167,35 @@ theorem iteratedDualNumberBasis_one_one :
 
 variable {R}
 
-/-- The `(0, 0)` coordinate of `z : R[ε][ε]` is `z.fst.fst`. -/
+/-- The $`(0, 0)` coordinate of $`z : R[\varepsilon][\varepsilon]` is {lean}`z.fst.fst`. -/
 @[simp]
 theorem _root_.DualNumber.iteratedDualNumberBasis_repr_zero_zero (z : R[ε][ε]) :
     (iteratedDualNumberBasis R).repr z (0, 0) = z.fst.fst := by
   simp [iteratedDualNumberBasis]
 
-/-- The `(1, 0)` coordinate of `z : R[ε][ε]` (along `inl ε`) is `z.fst.snd`. -/
+/-- The $`(1, 0)` coordinate of $`z : R[\varepsilon][\varepsilon]` (along {lean}`(inl ε : R[ε][ε])`)
+is {lean}`z.fst.snd`. -/
 @[simp]
 theorem _root_.DualNumber.iteratedDualNumberBasis_repr_one_zero (z : R[ε][ε]) :
     (iteratedDualNumberBasis R).repr z (1, 0) = z.fst.snd := by
   simp [iteratedDualNumberBasis]
 
-/-- The `(0, 1)` coordinate of `z : R[ε][ε]` (along `ε`) is `z.snd.fst`. -/
+/-- The $`(0, 1)` coordinate of $`z : R[\varepsilon][\varepsilon]` (along $`\varepsilon`) is
+{lean}`z.snd.fst`. -/
 @[simp]
 theorem _root_.DualNumber.iteratedDualNumberBasis_repr_zero_one (z : R[ε][ε]) :
     (iteratedDualNumberBasis R).repr z (0, 1) = z.snd.fst := by
   simp [iteratedDualNumberBasis]
 
-/-- The `(1, 1)` coordinate of `z : R[ε][ε]` (along `inl ε * ε`) is `z.snd.snd`. -/
+/-- The $`(1, 1)` coordinate of $`z : R[\varepsilon][\varepsilon]` (along
+{lean}`(inl ε : R[ε][ε]) * ε`) is {lean}`z.snd.snd`. -/
 @[simp]
 theorem _root_.DualNumber.iteratedDualNumberBasis_repr_one_one (z : R[ε][ε]) :
     (iteratedDualNumberBasis R).repr z (1, 1) = z.snd.snd := by
   simp [iteratedDualNumberBasis]
 
-/-- An `R`-linear map out of `R[ε][ε]` is determined by its values on `1`, `inl ε`, `ε`, and
-`inl ε * ε`. -/
+/-- An {lean}`R`-linear map out of $`R[\varepsilon][\varepsilon]` is determined by its values on
+$`1`, {lean}`(inl ε : R[ε][ε])`, $`\varepsilon`, and {lean}`(inl ε : R[ε][ε]) * ε`. -/
 theorem iteratedDualNumber_linearMap_ext {M : Type*} [AddCommMonoid M] [Module R M]
     ⦃f g : R[ε][ε] →ₗ[R] M⦄ (h00 : f 1 = g 1) (h10 : f (inl ε) = g (inl ε))
     (h01 : f ε = g ε) (h11 : f (inl ε * ε) = g (inl ε * ε)) : f = g :=
@@ -183,8 +212,9 @@ section DualNumber
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Evaluating a bivariate polynomial `p` at `![inl ε, ε]` in `R[ε][ε]` keeps its four coefficients
-of degrees `≤ 1` in each variable. -/
+/-- Evaluating a bivariate polynomial {lean}`p` at $`(\operatorname{inl}(\varepsilon), \varepsilon)`
+in $`R[\varepsilon][\varepsilon]` keeps its four coefficients of degrees $`\le 1` in each variable.
+-/
 theorem aeval_inl_eps_eps (p : MvPolynomial (Fin 2) R) :
     aeval ![inl (ε : R[ε]), (ε : R[ε][ε])] p =
       algebraMap R R[ε][ε] (p.coeff 0) +
@@ -246,15 +276,18 @@ private theorem aeval_inl_eps_eps_repr (z : R[ε][ε]) :
           MvPolynomial.C z.snd.snd * MvPolynomial.X 0 * MvPolynomial.X 1) = z := by
   ext <;> simp [algebraMap_eq_inl']
 
-/-- Evaluating bivariate polynomials over `R` at `![inl ε, ε]` is surjective onto `R[ε][ε]`. -/
+/-- Evaluating bivariate polynomials over {lean}`R` at
+$`(\operatorname{inl}(\varepsilon), \varepsilon)` is surjective onto $`R[\varepsilon][\varepsilon]`.
+-/
 theorem aeval_inl_eps_eps_surjective :
     Function.Surjective
       (MvPolynomial.aeval ![inl (ε : R[ε]), (ε : R[ε][ε])] :
         MvPolynomial (Fin 2) R →ₐ[R] R[ε][ε]) :=
   fun z ↦ ⟨_, aeval_inl_eps_eps_repr z⟩
 
-/-- Evaluating bivariate polynomials over `R` at `![inl ε, ε]` in `R[ε][ε]` has kernel
-`(X 0 ^ 2, X 1 ^ 2)`. -/
+/-- Evaluating bivariate polynomials over {lean}`R` at
+$`(\operatorname{inl}(\varepsilon), \varepsilon)` in $`R[\varepsilon][\varepsilon]` has kernel
+$`(X 0^2, X 1^2)`. -/
 @[simp]
 theorem ker_aeval_inl_eps_eps :
     RingHom.ker
@@ -298,9 +331,11 @@ section MvPolynomialQuotient
 
 variable (R : Type*) [CommRing R]
 
-/-- The bivariate polynomial presentation `R[X₀, X₁] / (X₀², X₁²) ≃ₐ[R] R[ε][ε]` of the iterated
-dual numbers, sending the residue class of `X 0` to `inl ε` and the residue class of `X 1` to
-`ε`. -/
+/-- The bivariate polynomial presentation
+$`R[X_0, X_1] / (X_0^2, X_1^2) \simeq_{R\text{-alg}} R[\varepsilon][\varepsilon]` of the iterated
+dual numbers, sending the residue class of {lean}`(MvPolynomial.X 0 : MvPolynomial (Fin 2) R)` to
+{lean}`(inl ε : R[ε][ε])` and the residue class of
+{lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) R)` to $`\varepsilon`. -/
 noncomputable def iteratedDualNumberMvPolynomialQuotientAlgEquiv :
     (MvPolynomial (Fin 2) R ⧸
         Ideal.span {(MvPolynomial.X 0 : MvPolynomial (Fin 2) R) ^ 2, MvPolynomial.X 1 ^ 2}) ≃ₐ[R]
@@ -310,8 +345,8 @@ noncomputable def iteratedDualNumberMvPolynomialQuotientAlgEquiv :
 
 variable {R}
 
-/-- `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` evaluates a residue class at
-`![inl ε, ε]`. -/
+/-- {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` evaluates a residue class at
+$`(\operatorname{inl}(\varepsilon), \varepsilon)`. -/
 @[simp]
 theorem _root_.MvPolynomial.iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk
     (p : MvPolynomial (Fin 2) R) :
@@ -321,8 +356,8 @@ theorem _root_.MvPolynomial.iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk
   simp only [iteratedDualNumberMvPolynomialQuotientAlgEquiv, AlgEquiv.trans_apply,
     Ideal.quotientEquivAlgOfEq_mk, Ideal.quotientKerAlgEquivOfSurjective_mk]
 
-/-- `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends the residue class of `X 0` to
-`inl ε`. -/
+/-- {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends the residue class of
+{lean}`(MvPolynomial.X 0 : MvPolynomial (Fin 2) R)` to {lean}`(inl ε : R[ε][ε])`. -/
 theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk_X_zero :
     iteratedDualNumberMvPolynomialQuotientAlgEquiv R
         (Ideal.Quotient.mk (Ideal.span {MvPolynomial.X 0 ^ 2, MvPolynomial.X 1 ^ 2})
@@ -330,8 +365,8 @@ theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk_X_zero :
       inl (ε : R[ε]) := by
   simp
 
-/-- `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends the residue class of `X 1` to
-`ε`. -/
+/-- {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends the residue class of
+{lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) R)` to $`\varepsilon`. -/
 theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk_X_one :
     iteratedDualNumberMvPolynomialQuotientAlgEquiv R
         (Ideal.Quotient.mk (Ideal.span {MvPolynomial.X 0 ^ 2, MvPolynomial.X 1 ^ 2})
@@ -339,8 +374,9 @@ theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk_X_one :
       (ε : R[ε][ε]) := by
   simp
 
-/-- The inverse of `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends `inl ε` to the
-residue class of `X 0`. -/
+/-- The inverse of {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends
+{lean}`(inl ε : R[ε][ε])` to the residue class of
+{lean}`(MvPolynomial.X 0 : MvPolynomial (Fin 2) R)`. -/
 @[simp]
 theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_inl_eps :
     (iteratedDualNumberMvPolynomialQuotientAlgEquiv R).symm (inl (ε : R[ε])) =
@@ -348,8 +384,8 @@ theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_inl_eps :
         (MvPolynomial.X 0) := by
   rw [AlgEquiv.symm_apply_eq, iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk_X_zero]
 
-/-- The inverse of `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends `ε` to the
-residue class of `X 1`. -/
+/-- The inverse of {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends
+$`\varepsilon` to the residue class of {lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) R)`. -/
 @[simp]
 theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_eps :
     (iteratedDualNumberMvPolynomialQuotientAlgEquiv R).symm (ε : R[ε][ε]) =
@@ -357,8 +393,8 @@ theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_eps :
         (MvPolynomial.X 1) := by
   rw [AlgEquiv.symm_apply_eq, iteratedDualNumberMvPolynomialQuotientAlgEquiv_mk_X_one]
 
-/-- The inverse of `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends
-`ε • ε = inl ε * ε` to the residue class of `X 0 * X 1`. -/
+/-- The inverse of {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` sends
+{lean}`(ε : R[ε]) • (ε : R[ε][ε]) = inl ε * ε` to the residue class of $`X(0) \cdot X(1)`. -/
 @[simp]
 theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_smul_eps :
     (iteratedDualNumberMvPolynomialQuotientAlgEquiv R).symm ((ε : R[ε]) • (ε : R[ε][ε])) =
@@ -367,8 +403,9 @@ theorem iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_smul_eps :
   rw [← inl_eps_mul_eps, map_mul, iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_inl_eps,
     iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_eps, map_mul]
 
-/-- The inverse of `TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` expands `z : R[ε][ε]`
-into the residue class of its four-term multilinear representative. -/
+/-- The inverse of {name}`TauCeti.iteratedDualNumberMvPolynomialQuotientAlgEquiv` expands
+$`z : R[\varepsilon][\varepsilon]` into the residue class of its four-term multilinear
+representative. -/
 theorem _root_.DualNumber.iteratedDualNumberMvPolynomialQuotientAlgEquiv_symm_apply
     (z : R[ε][ε]) :
     (iteratedDualNumberMvPolynomialQuotientAlgEquiv R).symm z =

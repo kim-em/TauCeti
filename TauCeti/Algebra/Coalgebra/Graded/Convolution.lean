@@ -11,49 +11,55 @@ public import TauCeti.RingTheory.GradedAlgebra.TwistByDegree
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Algebra.DirectSum.HomogeneousExtend
 import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution on a graded coalgebra
 
-Let `C` be a coalgebra over `R`, graded by submodules `𝒞 i` for `i` in an additive monoid, whose
-comultiplication preserves degree: `Δ c` has total degree `n` in `C ⊗[R] C` when `c` has
-degree `n`. The value of a convolution product `(f * g) c = ∑ f c₁ * g c₂` at an element `c` of
-degree `n` then only involves the products `f x * g y` for homogeneous `x` and `y` whose degrees add
-up to `n` (`LinearMap.convMul_apply_congr_of_mem`).
+Let $`C` be a coalgebra over $`R`, graded by submodules $`\mathcal{C} i` for $`i` in an additive
+monoid, whose comultiplication preserves degree: $`\Delta c` has total degree $`n` in
+$`C \otimes_{R} C` when $`c` has degree $`n`. The value of a convolution product
+$`(f * g)(c) = \sum f(c_1) \cdot g(c_2)` at an element $`c` of degree $`n` then only involves the
+products $`f(x) \cdot g(y)` for homogeneous $`x` and $`y` whose degrees add up to $`n`
+({forward}`LinearMap.convMul_apply_congr_of_mem`).
 
 If the convolution factors send each degree into the same degree of a graded algebra, so does their
-convolution product (`LinearMap.convMul_apply_mem`). The same holds for the unit `η ∘ ε` of the
-convolution product (`LinearMap.convOne_apply_mem`) and for convolution powers
-(`LinearMap.convPow_apply_mem`).
+convolution product ({forward}`LinearMap.convMul_apply_mem`). The same holds for the unit
+$`\eta \circ \varepsilon` of the convolution product ({forward}`LinearMap.convOne_apply_mem`) and
+for convolution powers ({forward}`LinearMap.convPow_apply_mem`).
 
 It follows that the counit vanishes in every nonzero degree
-(`Coalgebra.counit_eq_zero_of_mem_of_ne_zero`), and that degrees add under convolution: if `f k`
-vanishes outside degree `d k`, the convolution product of `f k₀, …, f kₘ` vanishes outside degree
-`d k₀ + ⋯ + d kₘ` (`LinearMap.list_prod_map_convMul_apply_eq_zero`).
+({forward}`Coalgebra.counit_eq_zero_of_mem_of_ne_zero`), and that degrees add under convolution: if
+$`f(k)` vanishes outside degree $`d(k)`, the convolution product of $`f k_0, \ldots, f k_m` vanishes
+outside degree $`d k_0 + \cdots + d k_m` ({forward}`LinearMap.list_prod_map_convMul_apply_eq_zero`).
 
-If `C` is moreover a graded bialgebra that is **connected**, meaning that every element of degree
-`0` is a scalar, an algebra map composed with the projection to degree `0` is the identity of the
-convolution product (`AlgHom.toConv_comp_proj_zero`). For gradings by `ℕ` this composite is the
-twist of the algebra map by `0` (`AlgHom.toConv_twistByDegree_zero`).
+If $`C` is moreover a graded bialgebra that is *connected*, meaning that every element of degree
+$`0` is a scalar, an algebra map composed with the projection to degree $`0` is the identity of the
+convolution product ({forward}`AlgHom.toConv_comp_proj_zero`). For gradings by $`\mathbb{N}` this
+composite is the twist of the algebra map by $`0` ({forward}`AlgHom.toConv_twistByDegree_zero`).
 
-For gradings by `ℕ`, a map `g` vanishing in degree `0` is locally nilpotent for the convolution
-product: `g ^ k` vanishes in every degree `n < k` (`LinearMap.convPow_apply_eq_zero_of_lt`). Hence a
-map `f` agreeing with the unit `η ∘ ε` in degree `0` is invertible
-(`LinearMap.isUnit_of_forall_mem_zero_apply_eq_convOne_apply`), with inverse given on an element of
-degree `n` by the finite geometric series `∑_(k ≤ n) (1 - f) ^ k`
-(`LinearMap.ringInverse_apply_of_mem`).
-This special case of a criterion of Takeuchi is how the antipode of a connected graded bialgebra is
-constructed, in `TauCeti.Algebra.HopfAlgebra.ConnectedGraded`.
+For gradings by $`\mathbb{N}`, a map $`g` vanishing in degree $`0` is locally nilpotent for the
+convolution product: $`g^k` vanishes in every degree $`n < k`
+({forward}`LinearMap.convPow_apply_eq_zero_of_lt`). Hence a map $`f` agreeing with the unit
+$`\eta \circ \varepsilon` in degree $`0` is invertible
+({forward}`LinearMap.isUnit_of_forall_mem_zero_apply_eq_convOne_apply`), with inverse given on an
+element of degree $`n` by the finite geometric series $`\sum_{k \le n} (1 - f)^k`
+({forward}`LinearMap.ringInverse_apply_of_mem`). This special case of a criterion of Takeuchi is how
+the antipode of a connected graded bialgebra is constructed, in
+{module -checked}`TauCeti.Algebra.HopfAlgebra.ConnectedGraded`.
 
-For gradings by `ℤ`, `Coalgebra.isHomogeneous_counit_of_isHomogeneous_comul` is the statement on the
-counit for a comultiplication of any degree. Here the degrees only need to form a right-cancellative
-additive monoid, so that gradings by `ℕ` are covered.
+For gradings by $`\mathbb{Z}`,
+{name (scope := "TauCeti.Algebra.Coalgebra.Graded.Basic")}`Coalgebra.isHomogeneous_counit_of_isHomogeneous_comul`
+is the statement on the counit for a comultiplication of any degree. Here the degrees only need to
+form a right-cancellative additive monoid, so that gradings by $`\mathbb{N}` are covered.
 
 ## References
 
-* M. Takeuchi, *Free Hopf algebras generated by coalgebras*, J. Math. Soc. Japan 23 (1971),
+* M. Takeuchi, _Free Hopf algebras generated by coalgebras_, J. Math. Soc. Japan 23 (1971),
   561–582.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7, Exercise 1.4.34(a)
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356v7, Exercise 1.4.34(a)
   (the invertibility criterion) and the proof of Proposition 1.4.24 (the geometric series).
 -/
 
@@ -67,9 +73,10 @@ variable {R C S ι : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C]
   [Semiring S] [Algebra R S] [DecidableEq ι] [AddMonoid ι] {𝒞 : ι → Submodule R C}
   [Decomposition 𝒞]
 
-/-- **Convolution products only see complementary degrees.** If the comultiplication preserves
-degree, two convolution products `f * g` and `f' * g'` agree at an element of degree `n` as soon as
-`f x * g y = f' x * g' y` for all homogeneous `x` and `y` whose degrees add up to `n`. -/
+/-- *Convolution products only see complementary degrees.* If the comultiplication preserves degree,
+two convolution products $`f \cdot g` and $`f' \cdot g'` agree at an element of degree {lean}`n` as
+soon as $`f(x) \cdot g(y) = f'(x) \cdot g'(y)` for all homogeneous $`x` and $`y` whose degrees add
+up to {lean}`n`. -/
 theorem LinearMap.convMul_apply_congr_of_mem [CoalgebraStruct R C]
     (hΔ : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := C)) 𝒞
       ((InternalGrading.ofDecomposition 𝒞).tensorProduct
@@ -87,8 +94,9 @@ theorem LinearMap.convMul_apply_congr_of_mem [CoalgebraStruct R C]
   rw [InternalGrading.ofDecomposition_piece] at hx hy
   simpa [LinearMap.mem_eqLocus] using h i j hij x hx y hy
 
-/-- **Convolution preserves degree.** If the comultiplication preserves degree and `f` and `g` send
-elements of each degree `i` into the degree-`i` part of a graded algebra, so does `f * g`. -/
+/-- *Convolution preserves degree.* If the comultiplication preserves degree and {lean}`f` and
+{lean}`g` send elements of each degree $`i` into the degree-$`i` part of a graded algebra, so does
+$`f \cdot g`. -/
 theorem LinearMap.convMul_apply_mem [CoalgebraStruct R C]
     (hΔ : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := C)) 𝒞
       ((InternalGrading.ofDecomposition 𝒞).tensorProduct
@@ -116,7 +124,7 @@ variable [IsRightCancelAdd ι] [Coalgebra R C]
 
 include hΔ
 
-/-- **The counit vanishes in nonzero degrees** on a graded coalgebra whose comultiplication
+/-- *The counit vanishes in nonzero degrees* on a graded coalgebra whose comultiplication
 preserves degree. -/
 theorem Coalgebra.counit_eq_zero_of_mem_of_ne_zero {n : ι} (hn : n ≠ 0) {c : C} (hc : c ∈ 𝒞 n) :
     Coalgebra.counit (R := R) c = 0 := by
@@ -137,10 +145,11 @@ theorem Coalgebra.counit_eq_zero_of_mem_of_ne_zero {n : ι} (hn : n ≠ 0) {c : 
         simp [hπ, decompose_of_mem_ne 𝒞 hx hi, decompose_of_mem_ne 𝒞 hy hj]
   simpa [hπ, decompose_of_mem_ne 𝒞 hc hn, decompose_of_mem_same 𝒞 hc, eq_comm] using h
 
-/-- **Degrees add under convolution.** On a graded coalgebra whose comultiplication preserves
-degree, let `f k`, for `k` in a list `l`, be linear maps such that `f k` vanishes outside degree
-`d k`. Their convolution product, in the order of `l`, vanishes outside degree
-`∑ k ∈ l, d k`. -/
+/-- *Degrees add under convolution.* On a graded coalgebra whose comultiplication preserves degree,
+let $`f(k)`, for $`k` in a list {lean}`l`, be linear maps such that $`f(k)` vanishes outside degree
+$`d(k)`. Their convolution product, in the order of {lean}`l`, vanishes outside degree
+$`\sum_{k \in l} d(k)`.
+-/
 theorem LinearMap.list_prod_map_convMul_apply_eq_zero {κ : Type*}
     {f : κ → WithConv (C →ₗ[R] S)} {d : κ → ι} {l : List κ}
     (hf : ∀ k ∈ l, ∀ m ≠ d k, ∀ x ∈ 𝒞 m, f k x = 0) {n : ι} (hn : n ≠ (l.map d).sum) {c : C}
@@ -157,9 +166,9 @@ theorem LinearMap.list_prod_map_convMul_apply_eq_zero {κ : Type*}
       simp [ih (fun k hk => hf k (List.mem_cons_of_mem _ hk)) hj hy]
     · simp [hf k List.mem_cons_self i hi x hx]
 
-/-- **The unit of the convolution product preserves degree.** On a graded coalgebra whose
-comultiplication preserves degree, the unit `η ∘ ε` sends elements of each degree `i` into the
-degree-`i` part of a graded algebra. -/
+/-- *The unit of the convolution product preserves degree.* On a graded coalgebra whose
+comultiplication preserves degree, the unit $`\eta \circ \varepsilon` sends elements of each degree
+{lean}`i` into the degree-{lean}`i` part of a graded algebra. -/
 theorem LinearMap.convOne_apply_mem {𝒮 : ι → Submodule R S} [SetLike.GradedOne 𝒮] {i : ι} {c : C}
     (hc : c ∈ 𝒞 i) : (1 : WithConv (C →ₗ[R] S)) c ∈ 𝒮 i := by
   rw [LinearMap.convOne_apply]
@@ -168,9 +177,9 @@ theorem LinearMap.convOne_apply_mem {𝒮 : ι → Submodule R S} [SetLike.Grade
   · rw [Coalgebra.counit_eq_zero_of_mem_of_ne_zero hΔ hi hc, map_zero]
     exact zero_mem _
 
-/-- **Convolution powers preserve degree.** If the comultiplication preserves degree and `f` sends
-elements of each degree `i` into the degree-`i` part of a graded algebra, so does every convolution
-power `f ^ k`. -/
+/-- *Convolution powers preserve degree.* If the comultiplication preserves degree and {lean}`f`
+sends elements of each degree {lean}`i` into the degree-{lean}`i` part of a graded algebra, so does
+every convolution power $`f^k`. -/
 theorem LinearMap.convPow_apply_mem {𝒮 : ι → Submodule R S} [SetLike.GradedMonoid 𝒮]
     {f : WithConv (C →ₗ[R] S)} (hf : ∀ i, ∀ x ∈ 𝒞 i, f x ∈ 𝒮 i) (k : ℕ) {i : ι} {c : C}
     (hc : c ∈ 𝒞 i) : (f ^ k) c ∈ 𝒮 i := by
@@ -188,10 +197,10 @@ section Connected
 
 variable {B : Type*} [Semiring B] [Bialgebra R B]
 
-/-- **An algebra map restricted to degree `0` is the identity of the convolution product** on a
-connected graded bialgebra: if the comultiplication preserves degree and every element of degree `0`
-is a scalar, an algebra map composed with the projection to degree `0` is the counit followed by the
-structure map of the target. -/
+/-- *An algebra map restricted to degree $`0` is the identity of the convolution product* on a
+connected graded bialgebra: if the comultiplication preserves degree and every element of degree
+$`0` is a scalar, an algebra map composed with the projection to degree $`0` is the counit followed
+by the structure map of the target. -/
 theorem AlgHom.toConv_comp_proj_zero [IsRightCancelAdd ι] {𝒜 : ι → Submodule R B} [GradedAlgebra 𝒜]
     (φ : B →ₐ[R] S)
     (hΔ : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := B)) 𝒜
@@ -212,9 +221,9 @@ theorem AlgHom.toConv_comp_proj_zero [IsRightCancelAdd ι] {𝒜 : ι → Submod
         Coalgebra.counit_eq_zero_of_mem_of_ne_zero hΔ hn b.property, map_zero]
   | add b c hb hc => rw [map_add, map_add, map_add, map_add, hb, hc]
 
-/-- **An algebra map agrees with the identity of the convolution product in degree `0`** on a
-connected graded bialgebra: if the comultiplication preserves degree and every element of degree `0`
-is a scalar, then `φ b = η (ε b)` for `b` of degree `0`. -/
+/-- *An algebra map agrees with the identity of the convolution product in degree $`0`* on a
+connected graded bialgebra: if the comultiplication preserves degree and every element of degree
+$`0` is a scalar, then $`\varphi(b) = \eta(\varepsilon(b))` for {lean}`b` of degree $`0`. -/
 theorem AlgHom.apply_eq_convOne_apply_of_mem_zero [IsRightCancelAdd ι] {𝒜 : ι → Submodule R B}
     [GradedAlgebra 𝒜] (φ : B →ₐ[R] S)
     (hΔ : LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := B)) 𝒜
@@ -225,8 +234,8 @@ theorem AlgHom.apply_eq_convOne_apply_of_mem_zero [IsRightCancelAdd ι] {𝒜 : 
   rw [← φ.toConv_comp_proj_zero hΔ h₀, ofConv_toConv, LinearMap.comp_apply,
     GradedAlgebra.proj_of_mem_same hb, AlgHom.toLinearMap_apply]
 
-/-- **The twist of an algebra map by `0` is the identity of the convolution product** on a connected
-graded bialgebra: if the comultiplication preserves degree and every element of degree `0` is a
+/-- *The twist of an algebra map by $`0` is the identity of the convolution product* on a connected
+graded bialgebra: if the comultiplication preserves degree and every element of degree $`0` is a
 scalar, it is the counit followed by the structure map of the target. -/
 theorem AlgHom.toConv_twistByDegree_zero {A : Type*} [CommSemiring A] [Algebra R A]
     {𝒜 : ℕ → Submodule R B} [GradedAlgebra 𝒜] (φ : B →ₐ[R] A)
@@ -251,9 +260,9 @@ variable [Coalgebra R C] {𝒞 : ℕ → Submodule R C} [Decomposition 𝒞]
 
 include hΔ
 
-/-- **Convolution powers of a map vanishing in degree `0` vanish in low degrees.** On an
-`ℕ`-graded coalgebra whose comultiplication preserves degree, if `g` vanishes in degree `0` then
-`g ^ k` vanishes in every degree `n < k`. -/
+/-- *Convolution powers of a map vanishing in degree $`0` vanish in low degrees.* On an
+$`\mathbb{N}`-graded coalgebra whose comultiplication preserves degree, if {lean}`g` vanishes in
+degree $`0` then $`g^k` vanishes in every degree $`n < k`. -/
 theorem LinearMap.convPow_apply_eq_zero_of_lt {g : WithConv (C →ₗ[R] S)}
     (hg : ∀ c ∈ 𝒞 0, g c = 0) {k n : ℕ} (hn : n < k) {c : C} (hc : c ∈ 𝒞 n) :
     (g ^ k) c = 0 := by
@@ -267,8 +276,8 @@ theorem LinearMap.convPow_apply_eq_zero_of_lt {g : WithConv (C →ₗ[R] S)}
     · simp [hg x hx]
     · simp [ih (by omega) hy]
 
-/-- The sum `∑_(k ≤ n) g ^ k` of the convolution powers of `g`, applied in degree `n`. It is the
-inverse of `1 - g` when `g` vanishes in degree `0`. -/
+/-- The sum $`\sum_{k \le n} g^k` of the convolution powers of {lean}`g`, applied in degree $`n`. It
+is the inverse of $`1 - g` when {lean}`g` vanishes in degree $`0`. -/
 private noncomputable def geomSumInv (g : WithConv (C →ₗ[R] S)) : WithConv (C →ₗ[R] S) :=
   toConv (homogeneousExtend 𝒞 fun n => (∑ k ∈ Finset.range (n + 1), g ^ k).ofConv ∘ₗ (𝒞 n).subtype)
 
@@ -279,8 +288,8 @@ private theorem geomSumInv_apply_of_mem (g : WithConv (C →ₗ[R] S)) {n : ℕ}
   rw [geomSumInv, WithConv.ofConv_toConv, homogeneousExtend_of_mem 𝒞 _ hc, LinearMap.comp_apply,
     Submodule.subtype_apply]
 
-/-- On an element of degree `n`, `geomSumInv g` agrees with every partial sum `∑_(k ≤ m) g ^ k`
-with `n ≤ m`, because the higher powers of `g` vanish there. -/
+/-- On an element of degree {lean}`n`, {lean}`geomSumInv (𝒞 := 𝒞) g` agrees with every partial sum
+$`\sum_{k \le m} g^k` with $`n \le m`, because the higher powers of {lean}`g` vanish there. -/
 private theorem geomSumInv_apply_of_mem_of_le {g : WithConv (C →ₗ[R] S)}
     (hg : ∀ c ∈ 𝒞 0, g c = 0) {n m : ℕ} (hnm : n ≤ m) {c : C} (hc : c ∈ 𝒞 n) :
     geomSumInv (𝒞 := 𝒞) g c = (∑ k ∈ Finset.range (m + 1), g ^ k) c := by
@@ -302,9 +311,9 @@ variable {S : Type*} [Ring S] [Algebra R S] [Coalgebra R C] {𝒞 : ℕ → Subm
 
 include hΔ
 
-/-- `geomSumInv g` is a two-sided inverse of `1 - g` when `g` vanishes in degree `0`: in degree
-`n` both products are `1 - g ^ (n + 1)`, by the geometric series, and `g ^ (n + 1)` vanishes
-there. -/
+/-- {lean}`geomSumInv (𝒞 := 𝒞) g` is a two-sided inverse of $`1 - g` when {lean}`g` vanishes in
+degree $`0`: in degree $`n` both products are $`1 - g^{n + 1}`, by the geometric series, and
+$`g^{n + 1}` vanishes there. -/
 private theorem one_sub_mul_geomSumInv_and_geomSumInv_mul_one_sub {g : WithConv (C →ₗ[R] S)}
     (hg : ∀ c ∈ 𝒞 0, g c = 0) :
     (1 - g) * geomSumInv (𝒞 := 𝒞) g = 1 ∧ geomSumInv (𝒞 := 𝒞) g * (1 - g) = 1 := by
@@ -322,8 +331,8 @@ private theorem one_sub_mul_geomSumInv_and_geomSumInv_mul_one_sub {g : WithConv 
       fun i j hij x hx y _ => by rw [geomSumInv_apply_of_mem_of_le hΔ hg (m := n) (by omega) hx],
       geom_sum_mul_neg, WithConv.ofConv_sub, LinearMap.sub_apply, hpow n c hc, sub_zero]
 
-/-- A linear map `f` that agrees with the unit `1` of the convolution product in degree `0` is
-invertible, with inverse `geomSumInv (1 - f)`. -/
+/-- A linear map {lean}`f` that agrees with the unit $`1` of the convolution product in degree $`0`
+is invertible, with inverse {lean}`geomSumInv (𝒞 := 𝒞) (1 - f)`. -/
 private theorem isUnit_and_inverse_eq_geomSumInv {f : WithConv (C →ₗ[R] S)}
     (hf : ∀ c ∈ 𝒞 0, f c = (1 : WithConv (C →ₗ[R] S)) c) :
     IsUnit f ∧ Ring.inverse f = geomSumInv (𝒞 := 𝒞) (1 - f) := by
@@ -334,18 +343,18 @@ private theorem isUnit_and_inverse_eq_geomSumInv {f : WithConv (C →ₗ[R] S)}
   let u : (WithConv (C →ₗ[R] S))ˣ := ⟨f, _, h₁, h₂⟩
   exact ⟨u.isUnit, by simpa [u] using Ring.inverse_unit u⟩
 
-/-- **Takeuchi's criterion, special case: a map agreeing with `η ∘ ε` in degree `0` is
-invertible.** On an `ℕ`-graded coalgebra whose comultiplication preserves degree, a linear map `f`
-that agrees with the unit `1 = η ∘ ε` of the convolution product in degree `0` is a unit for the
-convolution product. -/
+/-- *Takeuchi's criterion, special case: a map agreeing with $`\eta \circ \varepsilon` in degree
+$`0` is invertible.* On an $`\mathbb{N}`-graded coalgebra whose comultiplication preserves degree, a
+linear map {lean}`f` that agrees with the unit $`1 = \eta \circ \varepsilon` of the convolution
+product in degree $`0` is a unit for the convolution product. -/
 theorem LinearMap.isUnit_of_forall_mem_zero_apply_eq_convOne_apply {f : WithConv (C →ₗ[R] S)}
     (hf : ∀ c ∈ 𝒞 0, f c = (1 : WithConv (C →ₗ[R] S)) c) : IsUnit f :=
   (isUnit_and_inverse_eq_geomSumInv hΔ hf).1
 
-/-- **Takeuchi's formula for the convolution inverse.** On an `ℕ`-graded coalgebra whose
-comultiplication preserves degree, let `f` agree with the unit `1 = η ∘ ε` of the convolution
-product in degree `0`. On an element `c` of degree `n`, the convolution inverse of `f` is
-`f⁻¹ c = ∑_(k ≤ n) (1 - f) ^ k c`. -/
+/-- *Takeuchi's formula for the convolution inverse.* On an $`\mathbb{N}`-graded coalgebra whose
+comultiplication preserves degree, let {lean}`f` agree with the unit $`1 = \eta \circ \varepsilon`
+of the convolution product in degree $`0`. On an element {lean}`c` of degree {lean}`n`, the
+convolution inverse of {lean}`f` is $`f^{-1} c = \sum_{k \le n} (1 - f)^k c`. -/
 theorem LinearMap.ringInverse_apply_of_mem {f : WithConv (C →ₗ[R] S)}
     (hf : ∀ c ∈ 𝒞 0, f c = (1 : WithConv (C →ₗ[R] S)) c) {n : ℕ} {c : C} (hc : c ∈ 𝒞 n) :
     Ring.inverse f c = (∑ k ∈ Finset.range (n + 1), (1 - f) ^ k) c := by

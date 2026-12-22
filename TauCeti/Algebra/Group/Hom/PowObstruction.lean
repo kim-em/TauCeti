@@ -8,23 +8,28 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Int.TypeTags
 public import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations that obstruct powers
 
-Let `v : G →* Multiplicative ℤ` be a homomorphism, for example a discrete valuation on the units of
-a field. If `p` does not divide the integer `v x`, then `x` is not a `p`-th power. This is the
-standard way to show that a product of a root of unity and of powers of generators is not a `p`-th
-power: find one generator with a suitable valuation, such that all other generators that occur
-have valuation zero. Kummer theory uses this to bound the degree of an extension from below.
-Valuations are read additively through `Multiplicative.toAdd`.
+Let a monoid homomorphism $`v` from $`G` to {name}`Multiplicative` $`\mathbb{Z}` be a homomorphism,
+for example a discrete valuation on the units of a field. If $`p` does not divide the integer
+$`v(x)`, then $`x` is not a $`p`-th power. This is the standard way to show that a product of a root
+of unity and of powers of generators is not a $`p`-th power: find one generator with a suitable
+valuation, such that all other generators that occur have valuation zero. Kummer theory uses this to
+bound the degree of an extension from below. Valuations are read additively through
+{name}`Multiplicative.toAdd`.
 
 ## Main results
 
-* `MonoidHom.pow_ne_of_not_dvd_toAdd`: an element is not a `p`-th power if `p` does not divide its
-  valuation.
-* `MonoidHom.pow_ne_zpow_mul_prod_zpow`: the criterion for `ζ ^ t * ∏ i ∈ s, a i ^ k i`, where `ζ`
-  has finite order and only one factor contributes to the valuation.
+* {forward}`MonoidHom.pow_ne_of_not_dvd_toAdd`: an element is not a $`p`-th power if $`p` does not
+  divide its valuation.
+* {forward}`MonoidHom.pow_ne_zpow_mul_prod_zpow`: the criterion for
+  $`\zeta^t \cdot \prod_{i \in s} a(i)^{k(i)}`, where $`\zeta` has finite order and only one factor
+  contributes to the valuation.
 
 ## References
 
@@ -37,16 +42,17 @@ public section
 
 namespace MonoidHom
 
-/-- An element `x` is not a `p`-th power if `p` does not divide its valuation `v x`. -/
+/-- An element {lean}`x` is not a {lean}`p`-th power if {lean}`p` does not divide its valuation
+{lean}`v x`. -/
 theorem pow_ne_of_not_dvd_toAdd {G : Type*} [Monoid G] (v : G →* Multiplicative ℤ) {p : ℕ} {x : G}
     (hx : ¬ (p : ℤ) ∣ (v x).toAdd) (b : G) : b ^ p ≠ x := by
   rintro rfl
   exact hx ⟨(v b).toAdd, by simp⟩
 
-/-- Let `ζ` have finite order, and let every factor `a i` with `i ≠ j` and nonzero weight `k i` have
-valuation zero, that is, `v (a i) = 1`. If `p` does not divide `k j` times the valuation of `a j`,
-then `ζ ^ t * ∏ i ∈ s, a i ^ k i` is not a `p`-th power. The index `j` must lie in `s`, since the
-empty product is a `p`-th power. -/
+/-- Let {lean}`ζ` have finite order, and let every factor $`a(i)` with $`i \ne j` and nonzero weight
+$`k(i)` have valuation zero, that is, $`v(a(i)) = 1`. If {lean}`p` does not divide {lean}`k j` times
+the valuation of {lean}`a j`, then {lean}`ζ ^ t * ∏ i ∈ s, a i ^ k i` is not a {lean}`p`-th power.
+The index {lean}`j` must lie in {lean}`s`, since the empty product is a {lean}`p`-th power. -/
 theorem pow_ne_zpow_mul_prod_zpow {G ι : Type*} [CommGroup G] (v : G →* Multiplicative ℤ) {p : ℕ}
     {ζ : G} (hζ : IsOfFinOrder ζ) (t : ℤ) {s : Finset ι} {a : ι → G} {k : ι → ℤ} {j : ι}
     (hj : j ∈ s) (ha : ∀ i ∈ s, i ≠ j → k i ≠ 0 → v (a i) = 1)

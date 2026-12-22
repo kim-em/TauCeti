@@ -11,28 +11,31 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 public import TauCeti.LinearAlgebra.Semisimple
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.Algebra.Coalgebra.Subcomodule.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point actions on finite subcomodules
 
-Over a coalgebra `C` that is projective as an `R`-module, every comodule is the directed union of
+Over a coalgebra $`C` that is projective as an $`R`-module, every comodule is the directed union of
 its finite subcomodules. This file uses the scalar-extension form of that covering,
-`TauCeti.Subcomodule.exists_finite_subcomodule_subset_range`, to reduce bijectivity,
-semisimplicity and local unipotence of a point action `TauCeti.Comodule.endOfPoint` to finite
+{name}`TauCeti.Subcomodule.exists_finite_subcomodule_subset_range`, to reduce bijectivity,
+semisimplicity and local unipotence of a point action {name}`TauCeti.Comodule.endOfPoint` to finite
 subcomodules.
 
 ## Main declarations
 
-* `TauCeti.Comodule.bijective_endOfPoint_of_forall_finite`: bijectivity on all finite
+* {forward}`TauCeti.Comodule.bijective_endOfPoint_of_forall_finite`: bijectivity on all finite
   subcomodules gives bijectivity on the comodule, for a flat value algebra.
-* `TauCeti.Comodule.isSemisimple_endOfPoint_of_forall_finite`: semisimplicity on all finite
+* {forward}`TauCeti.Comodule.isSemisimple_endOfPoint_of_forall_finite`: semisimplicity on all finite
   subcomodules gives semisimplicity on the comodule.
-* `TauCeti.Comodule.exists_pow_endOfPoint_sub_one_apply_eq_zero_of_forall_finite`: a point acting
-  unipotently on all finite subcomodules acts locally unipotently on the comodule.
+* {forward}`TauCeti.Comodule.exists_pow_endOfPoint_sub_one_apply_eq_zero_of_forall_finite`: a point
+  acting unipotently on all finite subcomodules acts locally unipotently on the comodule.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.3, for the covering by finite
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.3, for the covering by finite
   subcomodules.
 -/
 

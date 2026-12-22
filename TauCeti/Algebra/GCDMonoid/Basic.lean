@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.GCDMonoid.Basic
 
+set_option doc.verso true
+
 /-!
 # Nontrivial rings with GCDs
 

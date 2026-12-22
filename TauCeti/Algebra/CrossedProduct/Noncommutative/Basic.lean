@@ -9,26 +9,30 @@ public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Algebra.Module.TransferInstance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed products with noncommutative coefficients
 
-A normalized crossed system consists of algebra automorphisms `σ_g` and units `a(g,h)`
-with `σ_g σ_h = Ad(a(g,h)) σ_(gh)` and the noncommutative cocycle law. The automorphisms
-need not form an action. Its crossed product is the finite-support algebra with multiplication
-`(d[g])(e[h]) = d σ_g(e) a(g,h)[gh]`.
+A normalized crossed system consists of algebra automorphisms $`\sigma_g` and units $`a(g,h)` with
+$`\sigma_g \sigma_h = \operatorname{Ad}(a(g,h)) \sigma_{gh}` and the noncommutative cocycle law. The
+automorphisms need not form an action. Its crossed product is the finite-support algebra with
+multiplication $`(d[g])(e[h]) = d \sigma_g(e) a(g,h)[gh]`.
 
 We construct its left coefficient-module basis, scalar inclusion, and universal property.
 The coefficient algebra need not be commutative, and its inclusion need not be central.
 Only the base semiring acts centrally. This is the algebraic setting for Clifford theory over
 nonsplitting fields, where equivariant endomorphisms form a nonscalar division algebra.
 
-The coordinate construction follows the existing `TauCeti.CrossedProduct` construction for
+The coordinate construction follows the existing
+{name (scope := "TauCeti.Algebra.CrossedProduct.Basic")}`TauCeti.CrossedProduct` construction for
 Galois cocycles, retaining the order of all noncommuting factors.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -53,8 +57,8 @@ structure CrossedSystem where
   /-- The twisting units in the coefficient algebra. -/
   factor : G → G → Dˣ
   /-- Left normalization of the factor. The identity acting trivially and the right
-  normalization follow from it (`TauCeti.CrossedSystem.action_one`,
-  `TauCeti.CrossedSystem.factor_one_right`). -/
+  normalization follow from it ({forward}`TauCeti.CrossedSystem.action_one`,
+  {forward}`TauCeti.CrossedSystem.factor_one_right`). -/
   factor_one_left (g : G) : factor 1 g = 1
   /-- The automorphisms compose up to the specified inner conjugation. -/
   action_mul (g h : G) (d : D) :
@@ -80,7 +84,7 @@ theorem action_one : c.action 1 = 1 := by
   rw [c.factor_one_left, Units.val_one, mul_one, one_mul, one_mul] at h
   simpa using (c.action 1).injective h
 
-/-- Right normalization of the factor: `factor g 1 = 1`. -/
+/-- Right normalization of the factor: $`\operatorname{factor}(g, 1) = 1`. -/
 @[simp]
 theorem factor_one_right (g : G) : c.factor g 1 = 1 := by
   -- the cocycle law at `(g, 1, 1)` makes `factor g 1` an idempotent unit
@@ -120,7 +124,8 @@ noncomputable instance : Module k (Algebra c) := (equivFinsupp c).module k
 instance : IsScalarTower k D (Algebra c) where
   smul_assoc r d a := (equivFinsupp c).injective (smul_assoc r d a.toFinsupp)
 
-/-- The coefficient-module basis, with `basis c g` denoting `[g]`. -/
+/-- The coefficient-module basis, with {forward}`TauCeti.CrossedSystem.Algebra.basis` applied to
+$`c` and $`g` (written basis c g) denoting $`[g]`. -/
 noncomputable def basis : Module.Basis G D (Algebra c) :=
   .ofRepr ((equivFinsupp c).linearEquiv D)
 
@@ -248,7 +253,7 @@ noncomputable instance : _root_.Algebra k (Algebra c) :=
     fun r a b => mul_smul_comm r a b
 
 variable (c) in
-/-- The coefficient inclusion `d ↦ d[1]`, which is generally noncentral. -/
+/-- The coefficient inclusion $`d \mapsto d[1]`, which is generally noncentral. -/
 noncomputable def inc : D →ₐ[k] Algebra c where
   toFun d := d • basis c 1
   map_one' := by simp [one_def]
@@ -313,7 +318,7 @@ variable (fu : {fu : (D →ₐ[k] R) × (G → R) //
       (∀ g h, fu.2 g * fu.2 h = fu.1 (c.factor g h) * fu.2 (g * h)) ∧
       fu.2 1 = 1})
 
-/-- The forward map of `CrossedSystem.Algebra.lift`, `d[g] ↦ f(d) u(g)`. -/
+/-- The forward map of {forward}`CrossedSystem.Algebra.lift`, $`d[g] \mapsto f(d) u(g)`. -/
 private noncomputable def liftAux : Algebra c →ₐ[k] R :=
   have hsb (g : G) (d : D) : (Finsupp.lsum k fun g ↦
       LinearMap.mulRight k (fu.val.2 g) ∘ₗ fu.val.1.toLinearMap)
@@ -349,11 +354,12 @@ private theorem liftAux_basis (g : G) : liftAux fu (basis c g) = fu.val.2 g := b
 private theorem liftAux_inc (d : D) : liftAux fu (inc c d) = fu.val.1 d := by
   rw [inc_apply, liftAux_smul_basis, fu.property.2.2, mul_one]
 
-/-- The **universal property of the crossed-product algebra**: algebra maps out of `Algebra c`
-correspond to a coefficient algebra map `f` and images `u g` of the basis elements respecting
-the twisting, multiplication, and identity relations. The forward map sends `d[g]` to
-`f(d) u(g)`; the inverse restricts to `inc c` and the basis. The shape, a subtype of compatible
-pairs, follows Mathlib's `Algebra.TensorProduct.liftEquiv`. -/
+/-- The *universal property of the crossed-product algebra*: algebra maps out of {lean}`Algebra c`
+correspond to a coefficient algebra map $`f` and images $`u(g)` of the basis elements respecting the
+twisting, multiplication, and identity relations. The forward map sends $`d[g]` to $`f(d) u(g)`; the
+inverse restricts to {lean}`inc c` and the basis. The shape, a subtype of compatible pairs, follows
+Mathlib's
+{name (scope := "Mathlib.RingTheory.TensorProduct.Basic")}`Algebra.TensorProduct.liftEquiv`. -/
 noncomputable def lift :
     {fu : (D →ₐ[k] R) × (G → R) //
       (∀ g d, fu.2 g * fu.1 d = fu.1 (c.action g d) * fu.2 g) ∧
@@ -367,7 +373,7 @@ noncomputable def lift :
   left_inv fu := Subtype.ext <| Prod.ext (AlgHom.ext (liftAux_inc fu)) (funext (liftAux_basis fu))
   right_inv F := algHom_ext (liftAux_inc _) (liftAux_basis _)
 
-/-- The universal map sends a coefficient multiple of `[g]` to `f(d) u(g)`. -/
+/-- The universal map sends a coefficient multiple of $`[g]` to $`f(d) u(g)`. -/
 @[simp]
 theorem lift_smul_basis (g : G) (d : D) :
     lift fu (d • basis c g) = fu.val.1 d * fu.val.2 g :=
@@ -383,7 +389,7 @@ theorem lift_basis (g : G) : lift fu (basis c g) = fu.val.2 g :=
 theorem lift_inc (d : D) : lift fu (inc c d) = fu.val.1 d :=
   liftAux_inc fu d
 
-/-- The inverse of the universal map restricts to `inc c` and the basis. -/
+/-- The inverse of the universal map restricts to {lean}`inc c` and the basis. -/
 @[simp]
 theorem lift_symm_apply_coe (F : Algebra c →ₐ[k] R) :
     (lift.symm F : (D →ₐ[k] R) × (G → R)) = (F.comp (inc c), F ∘ basis c) :=

@@ -8,56 +8,63 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Formal
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Comap
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsically formal graded algebras
 
-A graded algebra `H` is **intrinsically formal** when every `A∞` algebra whose cohomology algebra
-is isomorphic to `H` is formal: the cohomology algebra alone then determines every such `A∞`
-algebra up to quasi-isomorphism.
-Here `H` is presented as an `A∞` algebra `ℋ`, which the predicate requires to be minimal with no
-operations above arity two, and an isomorphism of cohomology algebras is a bijective strict
-morphism from `ℋ` to the cohomology `A∞` algebra
-`TauCeti.AInfinityAlgebra.cohomologyAInfinityAlgebra`.
+A graded algebra $`H` is *intrinsically formal* when every $`A_\infty` algebra whose cohomology
+algebra is isomorphic to $`H` is formal: the cohomology algebra alone then determines every such
+$`A_\infty` algebra up to quasi-isomorphism. Here $`H` is presented as an $`A_\infty` algebra
+$`\mathcal{H}`, which the predicate requires to be minimal with no operations above arity two, and
+an isomorphism of cohomology algebras is a bijective strict morphism from $`\mathcal{H}` to the
+cohomology $`A_\infty` algebra {name}`TauCeti.AInfinityAlgebra.cohomologyAInfinityAlgebra`.
 
-Minimality, formality and intrinsic formality are distinct predicates.  Minimality (`m₁ = 0`) is
-a property of one `A∞` structure; formality asks for a quasi-isomorphism from one `A∞` algebra to
-its cohomology algebra; intrinsic formality is a property of a graded algebra, quantifying over
-all `A∞` algebras with that cohomology.
+Minimality, formality and intrinsic formality are distinct predicates. Minimality ($`m_1 = 0`) is a
+property of one $`A_\infty` structure; formality asks for a quasi-isomorphism from one $`A_\infty`
+algebra to its cohomology algebra; intrinsic formality is a property of a graded algebra,
+quantifying over all $`A_\infty` algebras with that cohomology.
 
-The definition quantifies over all `A∞` algebras, while intrinsic formality is established by
-studying `A∞` structures on `H` itself, as in Kadeishvili's obstruction theory.  Over a field the
-two agree: `ℋ` is intrinsically formal exactly when every minimal `A∞` structure on `H` with the
-grading and the binary operation of `ℋ` is formal (`isIntrinsicallyFormal_iff`), equivalently
-`A∞` isomorphic to `ℋ` (`isIntrinsicallyFormal_iff_forall_exists_isIso`).  The reduction is
-Kadeishvili's theorem: an `A∞` algebra is quasi-isomorphic to its minimal model on cohomology,
-and the isomorphism of cohomology algebras pulls that model back to a minimal structure on `H`.
+The definition quantifies over all $`A_\infty` algebras, while intrinsic formality is established by
+studying $`A_\infty` structures on $`H` itself, as in Kadeishvili's obstruction theory. Over a field
+the two agree: $`\mathcal{H}` is intrinsically formal exactly when every minimal $`A_\infty`
+structure on $`H` with the grading and the binary operation of $`\mathcal{H}` is formal
+({forward (full := TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_iff)}`isIntrinsicallyFormal_iff`),
+equivalently $`A_\infty` isomorphic to $`\mathcal{H}`
+({forward (full := TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_iff_forall_exists_isIso)}`isIntrinsicallyFormal_iff_forall_exists_isIso`).
+The reduction is Kadeishvili's theorem: an $`A_\infty` algebra is quasi-isomorphic to its minimal
+model on cohomology, and the isomorphism of cohomology algebras pulls that model back to a minimal
+structure on $`H`.
 
-For example, an `A∞` algebra concentrated in degree zero has no operation besides `m₂`, so over a
-field a graded algebra concentrated in degree zero is intrinsically formal
-(`isIntrinsicallyFormal_of_forall_mem_piece_zero`): every `A∞` algebra whose cohomology is an
-ordinary associative algebra in degree zero is formal.
+For example, an $`A_\infty` algebra concentrated in degree zero has no operation besides $`m_2`, so
+over a field a graded algebra concentrated in degree zero is intrinsically formal
+({forward (full := TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_mem_piece_zero)}`isIntrinsicallyFormal_of_forall_mem_piece_zero`):
+every $`A_\infty` algebra whose cohomology is an ordinary associative algebra in degree zero is
+formal.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal`: the given `A∞` algebra is a graded algebra
-  (minimal, with no operations above arity two), and every `A∞` algebra whose cohomology algebra
-  is isomorphic to it is formal.
+* {forward}`TauCeti.AInfinityAlgebra.IsIntrinsicallyFormal`: the given $`A_\infty` algebra is a
+  graded algebra (minimal, with no operations above arity two), and every $`A_\infty` algebra whose
+  cohomology algebra is isomorphic to it is formal.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_isFormal`,
-  `TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_iff` and
-  `TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_iff_forall_exists_isIso`: over a field,
-  intrinsic formality is a statement about minimal `A∞` structures on the graded algebra itself.
-* `TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_mem_piece_zero`: over a field, a
-  graded algebra concentrated in degree zero is intrinsically formal.
+* {forward}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_isFormal`,
+  {forward}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_iff` and
+  {forward}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_iff_forall_exists_isIso`: over a field,
+  intrinsic formality is a statement about minimal $`A_\infty` structures on the graded algebra
+  itself.
+* {forward}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_mem_piece_zero`: over a field,
+  a graded algebra concentrated in degree zero is intrinsically formal.
 
 ## References
 
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
 -/
 
 public section
@@ -72,18 +79,18 @@ section CommRing
 
 variable {R : Type uR} {H : Type uH} [CommRing R] [AddCommGroup H] [Module R H]
 
-/-- A graded algebra, presented as an `A∞` algebra `ℋ`, is **intrinsically formal** when `ℋ` is
-minimal with no operations above arity two, so that it is a graded algebra, and every `A∞` algebra
-whose cohomology algebra is isomorphic to `ℋ`, through a bijective strict morphism from `ℋ` to its
-cohomology `A∞` algebra, is formal.  The `A∞` algebras quantified over have carriers in the
-universe of `H`. -/
+/-- A graded algebra, presented as an $`A_\infty` algebra {lean}`ℋ`, is *intrinsically formal* when
+{lean}`ℋ` is minimal with no operations above arity two, so that it is a graded algebra, and every
+$`A_\infty` algebra whose cohomology algebra is isomorphic to {lean}`ℋ`, through a bijective strict
+morphism from {lean}`ℋ` to its cohomology $`A_\infty` algebra, is formal. The $`A_\infty` algebras
+quantified over have carriers in the universe of {lean}`H`. -/
 def IsIntrinsicallyFormal (ℋ : AInfinityAlgebra R H) : Prop :=
   ℋ.IsMinimal ∧ (∀ n, 3 ≤ n → ℋ.m n = 0) ∧
     ∀ ⦃A : Type uH⦄ [AddCommGroup A] [Module R A] (𝒜 : AInfinityAlgebra R A)
       (f : AInfinityStrictHom ℋ 𝒜.cohomologyAInfinityAlgebra), Function.Bijective f → 𝒜.IsFormal
 
-/-- Unfold intrinsic formality: `ℋ` is minimal with no operations above arity two, and every `A∞`
-algebra with a cohomology algebra isomorphic to `ℋ` is formal. -/
+/-- Unfold intrinsic formality: {lean}`ℋ` is minimal with no operations above arity two, and every
+$`A_\infty` algebra with a cohomology algebra isomorphic to {lean}`ℋ` is formal. -/
 theorem isIntrinsicallyFormal_def (ℋ : AInfinityAlgebra R H) :
     ℋ.IsIntrinsicallyFormal ↔ ℋ.IsMinimal ∧ (∀ n, 3 ≤ n → ℋ.m n = 0) ∧
       ∀ ⦃A : Type uH⦄ [AddCommGroup A] [Module R A]
@@ -101,7 +108,7 @@ theorem IsIntrinsicallyFormal.m_eq_zero (h : ℋ.IsIntrinsicallyFormal) {n : ℕ
     ℋ.m n = 0 :=
   h.2.1 n hn
 
-/-- An `A∞` algebra whose cohomology algebra is isomorphic to an intrinsically formal graded
+/-- An $`A_\infty` algebra whose cohomology algebra is isomorphic to an intrinsically formal graded
 algebra is formal. -/
 theorem IsIntrinsicallyFormal.isFormal (h : ℋ.IsIntrinsicallyFormal) {A : Type uH}
     [AddCommGroup A] [Module R A] (𝒜 : AInfinityAlgebra R A)
@@ -109,8 +116,8 @@ theorem IsIntrinsicallyFormal.isFormal (h : ℋ.IsIntrinsicallyFormal) {A : Type
     𝒜.IsFormal :=
   h.2.2 𝒜 f hf
 
-/-- Every minimal `A∞` structure with the grading and the binary operation of an intrinsically
-formal graded algebra is formal. -/
+/-- Every minimal $`A_\infty` structure with the grading and the binary operation of an
+intrinsically formal graded algebra is formal. -/
 theorem IsIntrinsicallyFormal.isFormal_of_isMinimal (h : ℋ.IsIntrinsicallyFormal)
     (hG : ℬ.grading = ℋ.grading) (hℬ : ℬ.IsMinimal) (h₂ : ℬ.m 2 = ℋ.m 2) : ℬ.IsFormal :=
   h.isFormal ℬ (hℬ.toCohomology h.1 h.2.1 hG h₂) (hℬ.bijective_toCohomology h.1 h.2.1 hG h₂)
@@ -122,9 +129,9 @@ section Field
 variable {K : Type uK} {H : Type uH} [Field K] [AddCommGroup H] [Module K H]
   {ℋ : AInfinityAlgebra K H}
 
-/-- Over a field, a minimal graded algebra `ℋ` without operations above arity two is
-intrinsically formal as soon as every minimal `A∞` structure on the same graded module with the
-same binary operation is formal. -/
+/-- Over a field, a minimal graded algebra {lean}`ℋ` without operations above arity two is
+intrinsically formal as soon as every minimal $`A_\infty` structure on the same graded module with
+the same binary operation is formal. -/
 theorem isIntrinsicallyFormal_of_forall_isFormal (hℋ : ℋ.IsMinimal)
     (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) (h : ∀ ℬ : AInfinityAlgebra K H,
       ℬ.grading = ℋ.grading → ℬ.IsMinimal → ℬ.m 2 = ℋ.m 2 → ℬ.IsFormal) :
@@ -157,18 +164,18 @@ theorem isIntrinsicallyFormal_of_forall_isFormal (hℋ : ℋ.IsMinimal)
     (AInfinityHom.isIso_inverse s hs).isQuasiIso).of_isQuasiIso
     𝒜.isQuasiIso_minimalModelProjection
 
-/-- Over a field, a minimal graded algebra `ℋ` without operations above arity two is
-**intrinsically formal** exactly when every minimal `A∞` structure on the same graded module with
-the same binary operation is formal. -/
+/-- Over a field, a minimal graded algebra {lean}`ℋ` without operations above arity two is
+*intrinsically formal* exactly when every minimal $`A_\infty` structure on the same graded module
+with the same binary operation is formal. -/
 theorem isIntrinsicallyFormal_iff (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) :
     ℋ.IsIntrinsicallyFormal ↔ ∀ ℬ : AInfinityAlgebra K H,
       ℬ.grading = ℋ.grading → ℬ.IsMinimal → ℬ.m 2 = ℋ.m 2 → ℬ.IsFormal :=
   ⟨fun h _ hG hℬ h₂ ↦ h.isFormal_of_isMinimal hG hℬ h₂,
     isIntrinsicallyFormal_of_forall_isFormal hℋ hm⟩
 
-/-- Over a field, a minimal graded algebra `ℋ` without operations above arity two is
-intrinsically formal exactly when every minimal `A∞` structure on the same graded module with the
-same binary operation is `A∞` isomorphic to `ℋ`. -/
+/-- Over a field, a minimal graded algebra {lean}`ℋ` without operations above arity two is
+intrinsically formal exactly when every minimal $`A_\infty` structure on the same graded module with
+the same binary operation is $`A_\infty` isomorphic to {lean}`ℋ`. -/
 theorem isIntrinsicallyFormal_iff_forall_exists_isIso (hℋ : ℋ.IsMinimal)
     (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) :
     ℋ.IsIntrinsicallyFormal ↔ ∀ ℬ : AInfinityAlgebra K H,
@@ -178,7 +185,7 @@ theorem isIntrinsicallyFormal_iff_forall_exists_isIso (hℋ : ℋ.IsMinimal)
     forall_congr' fun h₂ ↦ hℬ.isFormal_iff_exists_isIso hℋ hm hG h₂
 
 /-- Over a field, a graded algebra concentrated in degree zero is intrinsically formal: every
-`A∞` algebra whose cohomology algebra is isomorphic to it is formal. -/
+$`A_\infty` algebra whose cohomology algebra is isomorphic to it is formal. -/
 theorem isIntrinsicallyFormal_of_forall_mem_piece_zero (h : ∀ x, x ∈ ℋ.grading.piece 0) :
     ℋ.IsIntrinsicallyFormal :=
   -- A structure with the grading of `ℋ` is concentrated in degree zero, so it has only `m₂`.

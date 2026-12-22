@@ -10,36 +10,39 @@ public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.RingTheory.EuclideanDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subfield algebra structures and equivalences
 
-When `k` is an `R`-algebra and `S` is a subfield of `k` containing the image of
-`algebraMap R k`, codomain restriction equips `S` with an `R`-algebra structure forming a
-scalar tower `R → S → k`.
+When $`k` is an $`R`-algebra and $`S` is a subfield of $`k` containing the image of
+{name}`algebraMap` $`R \to k`, codomain restriction equips $`S` with an $`R`-algebra structure
+forming a scalar tower $`R \to S \to k`.
 
-`RingEquiv.subfieldCongr` identifies two equal subfields. This file also records that it keeps
+{name}`RingEquiv.subfieldCongr` identifies two equal subfields. This file also records that it keeps
 the underlying element of the ambient field, the subfield analogue of Mathlib's
-`RingEquiv.coe_subringCongr_apply`. Finally, the prime subfield is itself a prime field, and each
-of its elements is a quotient of coprime integers.
+{name}`RingEquiv.coe_subringCongr_apply`. Finally, the prime subfield is itself a prime field, and
+each of its elements is a quotient of coprime integers.
 
 ## Main definitions
 
-* `Subfield.restrictAlgebra`: the `R`-algebra structure on a subfield `S` containing the image of
-  `algebraMap R k`.
-* `RingHom.botSubfieldEquiv`: a division ring homomorphism identifies the prime subfields.
+* {forward}`Subfield.restrictAlgebra`: the $`R`-algebra structure on a subfield $`S` containing the
+  image of {name}`algebraMap` $`R \to k`.
+* {forward}`RingHom.botSubfieldEquiv`: a division ring homomorphism identifies the prime subfields.
 
 ## Main results
 
-* `Subfield.isScalarTower_restrictAlgebra`: the scalar tower `IsScalarTower R S k` for
-  `S.restrictAlgebra`.
-* `RingEquiv.coe_subfieldCongr_apply`: `RingEquiv.subfieldCongr` keeps the underlying element
-  of the ambient field.
-* `RingHom.botSubfieldEquiv_apply_coe`: the induced prime-subfield equivalence acts by the
+* {forward}`Subfield.isScalarTower_restrictAlgebra`: the scalar tower
+  {name}`IsScalarTower` for $`R`, $`S` and $`k` given by {forward}`Subfield.restrictAlgebra`.
+* {forward}`RingEquiv.coe_subfieldCongr_apply`: {name}`RingEquiv.subfieldCongr` keeps the underlying
+  element of the ambient field.
+* {forward}`RingHom.botSubfieldEquiv_apply_coe`: the induced prime-subfield equivalence acts by the
   original homomorphism on underlying elements.
-* `Subfield.subsingleton_subfield_bot`: the prime subfield is a prime field, its only subfield
-  being itself.
-* `Subfield.exists_isCoprime_of_mem_bot`: an element of the prime subfield of a field is a
+* {forward}`Subfield.subsingleton_subfield_bot`: the prime subfield is a prime field, its only
+  subfield being itself.
+* {forward}`Subfield.exists_isCoprime_of_mem_bot`: an element of the prime subfield of a field is a
   quotient of coprime integers.
 -/
 
@@ -49,14 +52,14 @@ namespace Subfield
 
 variable {R k : Type*} [CommSemiring R] [Field k] [Algebra R k]
 
-/-- When the structure map `algebraMap R k` takes values in a subfield `S` of `k`, codomain
-restriction equips `S` with an `R`-algebra structure. -/
+/-- When the structure map {lean}`algebraMap R k` takes values in a subfield {lean}`S` of {lean}`k`,
+codomain restriction equips {lean}`S` with an {lean}`R`-algebra structure. -/
 @[instance_reducible]
 def restrictAlgebra (S : Subfield k) (hR : ∀ r : R, algebraMap R k r ∈ S) : Algebra R S :=
   RingHom.toAlgebra ((algebraMap R k).codRestrict S hR)
 
-/-- The restricted `R`-algebra structure on a subfield `S` of `k` containing the image of `R`
-forms a scalar tower `R → S → k`. -/
+/-- The restricted {lean}`R`-algebra structure on a subfield {lean}`S` of {lean}`k` containing the
+image of {lean}`R` forms a scalar tower $`R \to S \to k`. -/
 theorem isScalarTower_restrictAlgebra (S : Subfield k)
     (hR : ∀ r : R, algebraMap R k r ∈ S) :
     let := S.restrictAlgebra hR
@@ -72,14 +75,14 @@ namespace RingEquiv
 
 variable {K : Type*} [DivisionRing K] {s t : Subfield K}
 
-/-- `RingEquiv.subfieldCongr` keeps the underlying element of the ambient field. -/
+/-- {name}`RingEquiv.subfieldCongr` keeps the underlying element of the ambient field. -/
 @[simp]
 theorem coe_subfieldCongr_apply (h : s = t) (x : s) : (subfieldCongr h x : K) = x :=
   rfl
 
 end RingEquiv
 
-/-- A division ring homomorphism `f` induces an isomorphism between the prime subfields. -/
+/-- A division ring homomorphism {lean}`f` induces an isomorphism between the prime subfields. -/
 noncomputable def RingHom.botSubfieldEquiv {K L : Type*} [DivisionRing K] [DivisionRing L]
     (f : K →+* L) : (⊥ : Subfield K) ≃+* (⊥ : Subfield L) :=
   let g := f.comp (⊥ : Subfield K).subtype
@@ -92,7 +95,7 @@ noncomputable def RingHom.botSubfieldEquiv {K L : Type*} [DivisionRing K] [Divis
       _ = ⊥ := Subfield.map_bot f
   g.rangeRestrictFieldEquiv.trans (RingEquiv.subfieldCongr hrange)
 
-/-- The prime-subfield equivalence induced by `f` acts by `f` on underlying elements. -/
+/-- The prime-subfield equivalence induced by {lean}`f` acts by {lean}`f` on underlying elements. -/
 @[simp]
 theorem RingHom.botSubfieldEquiv_apply_coe {K L : Type*} [DivisionRing K] [DivisionRing L]
     (f : K →+* L) (x : (⊥ : Subfield K)) : (f.botSubfieldEquiv x : L) = f x := by
@@ -110,8 +113,9 @@ instance Subfield.subsingleton_subfield_bot {K : Type*} [DivisionRing K] :
     obtain ⟨y, hy, hyx⟩ := Subfield.mem_map.1 hx
     exact (Subtype.ext hyx : y = x) ▸ hy
 
-/-- An element `x` of the prime subfield of a field `K` is a quotient of coprime integers: there
-are coprime `a b : ℤ` with `b` nonzero in `K` and `x * b = a`. -/
+/-- An element {lean}`x` of the prime subfield of a field {lean}`K` is a quotient of coprime
+integers: there are coprime $`a b : \mathbb{Z}` with $`b` nonzero in {lean}`K` and $`x \cdot b = a`.
+-/
 theorem Subfield.exists_isCoprime_of_mem_bot {K : Type*} [Field K] {x : K}
     (hx : x ∈ (⊥ : Subfield K)) : ∃ a b : ℤ, IsCoprime a b ∧ (b : K) ≠ 0 ∧ x * b = a := by
   rw [← closure_empty, mem_closure_iff, Subring.closure_empty] at hx

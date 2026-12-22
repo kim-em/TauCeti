@@ -11,92 +11,108 @@ public import TauCeti.Algebra.Polynomial.Cubic.ProjectiveZeros.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.Algebra.Polynomial.Cubic.Basic
 import TauCeti.Algebra.Polynomial.Cubic.BinaryForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubic algebra of a binary cubic form
 
-To a binary cubic form `f(u, v) = a u³ + b u² v + c u v² + d v³` over a commutative ring `R`,
-recorded as Mathlib's `P = ⟨a, b, c, d⟩ : Cubic R`, attach the free rank-three commutative
-`R`-algebra `P.CubicAlgebra` with basis `1, ω, θ` and multiplication table
-`ωθ = -ad`, `ω² = -ac + bω - aθ`, `θ² = -bd + dω - cθ`.
-This is the forward construction `P ↦ P.CubicAlgebra` in the free (globally trivialized) case of
-the Delone–Faddeev–Gan–Gross–Savin correspondence between binary cubic forms and cubic algebras,
-in the sign convention of Wood. No
-division by `2` or `3` is used, so the construction works over every commutative ring, including
-`𝔽₂`, `𝔽₃` and `ℤ`. Locally free cubic algebras over a Dedekind domain are glued from these free
-pieces.
+To a binary cubic form $`f(u, v) = a u^3 + b u^2 v + c u v^2 + d v^3` over a commutative ring $`R`,
+recorded as Mathlib's $`P = \langle a, b, c, d\rangle`, a term of {name}`Cubic` $`R`, attach the
+free rank-three commutative $`R`-algebra {forward_lean}`Cubic.CubicAlgebra P` with basis
+$`1, \omega, \theta` and multiplication table $`\omega\theta = -ad`,
+$`\omega^2 = -ac + b\omega - a\theta`, $`\theta^2 = -bd + d\omega - c\theta`. This is the forward
+construction $`P \mapsto` {forward_lean}`Cubic.CubicAlgebra P` in the free (globally trivialized)
+case of the Delone–Faddeev–Gan–Gross–Savin correspondence between binary cubic forms and cubic
+algebras, in the sign convention of Wood. No division by $`2` or $`3` is used, so the construction
+works over every commutative ring, including $`\mathbb{F}_2`, $`\mathbb{F}_3` and $`\mathbb{Z}`.
+Locally free cubic algebras over a Dedekind domain are glued from these free pieces.
 
-The traces of `1, ω, θ` are `3, b, -c`, and the discriminant of the basis `1, ω, θ` is the
-discriminant `Cubic.discr P` of the form. This identifies the algebraic discriminant of a cubic
-algebra with the invariant of its binary cubic form.
+The traces of $`1, \omega, \theta` are $`3, b, -c`, and the discriminant of the basis
+$`1, \omega, \theta` is the discriminant $`\operatorname{discr}(P)` of the form. This identifies the
+algebraic discriminant of a cubic algebra with the invariant of its binary cubic form.
 
 ## Main definitions
 
-* `Cubic.CubicAlgebra P`: the cubic algebra of `P : Cubic R`, a structure with coordinates `re`,
-  `imOmega`, `imTheta` with respect to `1, ω, θ`.
-* `Cubic.CubicAlgebra.omega`, `Cubic.CubicAlgebra.theta`: the two non-unit basis vectors, with
-  scoped notation `ω` and `θ`.
-* `Cubic.CubicAlgebra.basis`: the `R`-basis `1, ω, θ`.
-* `Cubic.CubicAlgebra.negBasis`: the negated basis `1, -ω, -θ`, in which the table takes the
-  signs of Bhargava, Shankar and Tsimerman.
-* `Cubic.CubicAlgebra.lift`: the universal property; elements of a commutative `R`-algebra
-  satisfying the table of `P` define an algebra map out of `P.CubicAlgebra`.
-* `Cubic.CubicAlgebra.mapRingHom`: base change along `φ : R →+* S`, to the cubic algebra of
-  `P.map φ`.
-* `Cubic.CubicAlgebra.splitAlgEquiv`: for the form `uv(u - v)`, the cubic algebra is `R × R × R`.
+* {forward_lean}`Cubic.CubicAlgebra P`: the cubic algebra of {forward_lean}`(P : Cubic R)`, a
+  structure with coordinates {forward (full := Cubic.CubicAlgebra.re)}`re`,
+  {forward (full := Cubic.CubicAlgebra.imOmega)}`imOmega`,
+  {forward (full := Cubic.CubicAlgebra.imTheta)}`imTheta` with respect to $`1, \omega, \theta`.
+* {forward}`Cubic.CubicAlgebra.omega`, {forward}`Cubic.CubicAlgebra.theta`: the two non-unit basis
+  vectors, with scoped notation $`\omega` and $`\theta`.
+* {forward}`Cubic.CubicAlgebra.basis`: the $`R`-basis $`1, \omega, \theta`.
+* {forward}`Cubic.CubicAlgebra.negBasis`: the negated basis $`1, -\omega, -\theta`, in which the
+  table takes the signs of Bhargava, Shankar and Tsimerman.
+* {forward}`Cubic.CubicAlgebra.lift`: the universal property; elements of a commutative $`R`-algebra
+  satisfying the table of $`P` define an algebra map out of {forward_lean}`Cubic.CubicAlgebra P`.
+* {forward}`Cubic.CubicAlgebra.mapRingHom`: base change along a ring homomorphism
+  $`\varphi : R \to S`, to the cubic algebra of the image {name}`Cubic.map` of $`P` under
+  $`\varphi`.
+* {forward}`Cubic.CubicAlgebra.splitAlgEquiv`: for the form $`\operatorname{uv}(u - v)`, the cubic
+  algebra is $`R \times R \times R`.
 
 ## Main results
 
-* `Cubic.CubicAlgebra.instCommRing`, `Cubic.CubicAlgebra.instAlgebra`: the multiplication table is
-  commutative and associative, so `P.CubicAlgebra` is a commutative `R`-algebra.
-* `Cubic.CubicAlgebra.omega_mul_theta`, `Cubic.CubicAlgebra.omega_mul_omega`,
-  `Cubic.CubicAlgebra.theta_mul_theta`: the multiplication table.
-* `Cubic.CubicAlgebra.trace_apply`: `Tr(x₀ + x₁ω + x₂θ) = 3x₀ + bx₁ - cx₂`.
-* `Cubic.CubicAlgebra.discr_basis`, `Cubic.CubicAlgebra.discr_negBasis`: the discriminant of
-  `1, ω, θ`, and of `1, -ω, -θ`, is `Cubic.discr P`.
-* `Cubic.CubicAlgebra.projectiveZeros_splitForm`,
-  `Cubic.CubicAlgebra.card_projectiveZeros_splitForm`: over a field, the form `uv(u - v)` has the
-  three projective zeros `(1 : 0)`, `(0 : 1)` and `(1 : 1)`.
+* {forward}`Cubic.CubicAlgebra.instCommRing`, {forward}`Cubic.CubicAlgebra.instAlgebra`: the
+  multiplication table is commutative and associative, so {forward_lean}`Cubic.CubicAlgebra P` is a
+  commutative $`R`-algebra.
+* {forward}`Cubic.CubicAlgebra.omega_mul_theta`, {forward}`Cubic.CubicAlgebra.omega_mul_omega`,
+  {forward}`Cubic.CubicAlgebra.theta_mul_theta`: the multiplication table.
+* {forward}`Cubic.CubicAlgebra.trace_apply`:
+  $`\operatorname{Tr}(x_0 + x_1\omega + x_2\theta) = 3x_0 + bx_1 - cx_2`.
+* {forward}`Cubic.CubicAlgebra.discr_basis`, {forward}`Cubic.CubicAlgebra.discr_negBasis`: the
+  discriminant of $`1, \omega, \theta`, and of $`1, -\omega, -\theta`, is {name}`Cubic.discr` of
+  $`P`.
+* {forward}`Cubic.CubicAlgebra.projectiveZeros_splitForm`,
+  {forward}`Cubic.CubicAlgebra.card_projectiveZeros_splitForm`: over a field, the form
+  $`\operatorname{uv}(u - v)` has the three projective zeros $`(1 : 0)`, $`(0 : 1)` and $`(1 : 1)`.
 
 ## Implementation notes
 
 The structure and its additive and scalar instances follow the layout of Mathlib's
-`QuadraticAlgebra` (`Mathlib.Algebra.QuadraticAlgebra.Defs`): each instance is stated under the
-least structure on `R` it needs, and the multiplication starts at `CommRing R`. The base change
-`mapRingHom`, with its injectivity, surjectivity and functoriality lemmas, follows Mathlib's
-`QuadraticAlgebra.mapRingHom` (`Mathlib.Algebra.QuadraticAlgebra.Basic`).
+{name (scope := "Mathlib.Algebra.QuadraticAlgebra.Defs")}`QuadraticAlgebra`
+({module -checked}`Mathlib.Algebra.QuadraticAlgebra.Defs`): each instance is stated under the least
+structure on $`R` it needs, and the multiplication starts at {forward_lean}`CommRing R`. The base
+change {forward (full := Cubic.CubicAlgebra.mapRingHom)}`mapRingHom`, with its injectivity,
+surjectivity and functoriality lemmas, follows Mathlib's
+{name (scope := "Mathlib.Algebra.QuadraticAlgebra.Basic")}`QuadraticAlgebra.mapRingHom`
+({module -checked}`Mathlib.Algebra.QuadraticAlgebra.Basic`).
 
 ## References
 
-* M. M. Wood, *Parametrizing quartic algebras over an arbitrary base*, Algebra & Number Theory
-  **5** (2011), 1069–1094, §2.
-* W. T. Gan, B. Gross, G. Savin, *Fourier coefficients of modular forms on `G₂`*, Duke Math. J.
-  **115** (2002), 105–169.
+* M. M. Wood, _Parametrizing quartic algebras over an arbitrary base_, Algebra & Number Theory
+  *5* (2011), 1069–1094, §2.
+* W. T. Gan, B. Gross, G. Savin, _Fourier coefficients of modular forms on $`G_2`_, Duke Math. J.
+  *115* (2002), 105–169.
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §2.
+  terms*, Invent. Math. *193* (2013), 439–499, §2.
 -/
 
 @[expose] public section
 
 namespace Cubic
 
-/-- The cubic algebra of the binary cubic form `P = ⟨a, b, c, d⟩`: the free `R`-module with basis
-`1, ω, θ` and multiplication `ωθ = -ad`, `ω² = -ac + bω - aθ`, `θ² = -bd + dω - cθ`. An element is
-recorded by its coordinates `re`, `imOmega`, `imTheta`. -/
+/-- The cubic algebra of the binary cubic form $`P = \langle a, b, c, d\rangle`: the free
+{lean}`R`-module with basis $`1, \omega, \theta` and multiplication $`\omega\theta = -ad`,
+$`\omega^2 = -ac + b\omega - a\theta`, $`\theta^2 = -bd + d\omega - c\theta`. An element is recorded
+by its coordinates {forward (full := Cubic.CubicAlgebra.re)}`re`,
+{forward (full := Cubic.CubicAlgebra.imOmega)}`imOmega`,
+{forward (full := Cubic.CubicAlgebra.imTheta)}`imTheta`. -/
 @[ext]
 structure CubicAlgebra {R : Type*} (P : Cubic R) where
-  /-- The coefficient of `1`. -/
+  /-- The coefficient of $`1`. -/
   re : R
-  /-- The coefficient of `ω`. -/
+  /-- The coefficient of $`\omega`. -/
   imOmega : R
-  /-- The coefficient of `θ`. -/
+  /-- The coefficient of $`\theta`. -/
   imTheta : R
 
 namespace CubicAlgebra
 
 variable {R S T : Type*} {P : Cubic R}
 
-/-- The equivalence between the cubic algebra and `R × R × R`, by coordinates. -/
+/-- The equivalence between the cubic algebra and $`R \times R \times R`, by coordinates. -/
 @[simps]
 def equivProd (P : Cubic R) : P.CubicAlgebra ≃ R × R × R where
   toFun x := (x.re, x.imOmega, x.imTheta)
@@ -127,17 +143,17 @@ instance : One P.CubicAlgebra := ⟨⟨1, 0, 0⟩⟩
 @[simp] theorem imTheta_one : (1 : P.CubicAlgebra).imTheta = 0 := rfl
 
 variable (P) in
-/-- The basis vector `ω`. -/
+/-- The basis vector $`\omega`. -/
 def omega : P.CubicAlgebra := ⟨0, 1, 0⟩
 
 variable (P) in
-/-- The basis vector `θ`. -/
+/-- The basis vector $`\theta`. -/
 def theta : P.CubicAlgebra := ⟨0, 0, 1⟩
 
-/-- The basis vector `ω = ⟨0, 1, 0⟩` of `P.CubicAlgebra`. -/
+/-- The basis vector $`\omega = \langle0, 1, 0\rangle` of {forward_lean}`Cubic.CubicAlgebra P`. -/
 scoped notation "ω" => omega
 
-/-- The basis vector `θ = ⟨0, 0, 1⟩` of `P.CubicAlgebra`. -/
+/-- The basis vector $`\theta = \langle0, 0, 1\rangle` of {forward_lean}`Cubic.CubicAlgebra P`. -/
 scoped notation "θ" => theta
 
 @[simp] theorem re_omega : (ω P).re = 0 := rfl
@@ -253,7 +269,7 @@ section Semiring
 variable [Semiring R]
 
 variable (P) in
-/-- The coordinate linear equivalence with `Fin 3 → R`, in the order `1, ω, θ`. -/
+/-- The coordinate linear equivalence with {lean}`Fin 3 → R`, in the order $`1, \omega, \theta`. -/
 def linearEquivTuple : P.CubicAlgebra ≃ₗ[R] (Fin 3 → R) where
   toFun x := ![x.re, x.imOmega, x.imTheta]
   invFun v := ⟨v 0, v 1, v 2⟩
@@ -271,7 +287,7 @@ theorem linearEquivTuple_symm_apply (v : Fin 3 → R) :
     (linearEquivTuple P).symm v = ⟨v 0, v 1, v 2⟩ := rfl
 
 variable (P) in
-/-- The basis `1, ω, θ` of the cubic algebra. -/
+/-- The basis $`1, \omega, \theta` of the cubic algebra. -/
 noncomputable def basis : Module.Basis (Fin 3) R P.CubicAlgebra :=
   .ofEquivFun (linearEquivTuple P)
 
@@ -293,7 +309,8 @@ end Semiring
 
 variable [CommRing R]
 
-/-- Multiplication by the table `ωθ = -ad`, `ω² = -ac + bω - aθ`, `θ² = -bd + dω - cθ`. -/
+/-- Multiplication by the table $`\omega\theta = -ad`, $`\omega^2 = -ac + b\omega - a\theta`,
+$`\theta^2 = -bd + d\omega - c\theta`. -/
 instance : Mul P.CubicAlgebra :=
   ⟨fun x y ↦
     ⟨x.re * y.re - P.a * P.c * (x.imOmega * y.imOmega) -
@@ -323,7 +340,7 @@ theorem imTheta_mul : (x * y).imTheta = x.re * y.imTheta + x.imTheta * y.re -
 
 end Mul
 
-/-- The multiplication table is commutative and associative, with unit `1`. -/
+/-- The multiplication table is commutative and associative, with unit $`1`. -/
 instance instCommRing : CommRing P.CubicAlgebra where
   left_distrib _ _ _ := by ext <;> simp <;> ring
   right_distrib _ _ _ := by ext <;> simp <;> ring
@@ -359,21 +376,21 @@ end AlgebraMap
 theorem algebraMap_injective : Function.Injective (algebraMap R P.CubicAlgebra) :=
   fun _ _ h ↦ congr_arg re h
 
-/-- Every element is `x₀ + x₁ ω + x₂ θ` in its coordinates. -/
+/-- Every element is $`x_0 + x_1 \omega + x_2 \theta` in its coordinates. -/
 theorem algebraMap_add_smul_omega_add_smul_theta (x : P.CubicAlgebra) :
     algebraMap R P.CubicAlgebra x.re + x.imOmega • ω P + x.imTheta • θ P = x := by
   ext <;> simp
 
-/-- The multiplication table: `ωθ = -ad`. -/
+/-- The multiplication table: $`\omega\theta = -ad`. -/
 theorem omega_mul_theta : ω P * θ P = algebraMap R P.CubicAlgebra (-(P.a * P.d)) := by
   ext <;> simp
 
-/-- The multiplication table: `ω² = -ac + bω - aθ`. -/
+/-- The multiplication table: $`\omega^2 = -ac + b\omega - a\theta`. -/
 theorem omega_mul_omega :
     ω P * ω P = algebraMap R P.CubicAlgebra (-(P.a * P.c)) + P.b • ω P - P.a • θ P := by
   ext <;> simp
 
-/-- The multiplication table: `θ² = -bd + dω - cθ`. -/
+/-- The multiplication table: $`\theta^2 = -bd + d\omega - c\theta`. -/
 theorem theta_mul_theta :
     θ P * θ P = algebraMap R P.CubicAlgebra (-(P.b * P.d)) + P.d • ω P - P.c • θ P := by
   ext <;> simp
@@ -382,9 +399,9 @@ section Lift
 
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- **Universal property.** Elements `ω'`, `θ'` of a commutative `R`-algebra satisfying the
-multiplication table of `P` determine an algebra map `P.CubicAlgebra →ₐ[R] A` sending `ω ↦ ω'` and
-`θ ↦ θ'`. -/
+/-- *Universal property.* Elements {lean}`ω'`, {lean}`θ'` of a commutative {lean}`R`-algebra
+satisfying the multiplication table of {lean}`P` determine an algebra map
+{lean}`P.CubicAlgebra →ₐ[R] A` sending $`\omega \mapsto \omega'` and $`\theta \mapsto \theta'`. -/
 def lift (ω' θ' : A) (hωθ : ω' * θ' = algebraMap R A (-(P.a * P.d)))
     (hωω : ω' * ω' = algebraMap R A (-(P.a * P.c)) + P.b • ω' - P.a • θ')
     (hθθ : θ' * θ' = algebraMap R A (-(P.b * P.d)) + P.d • ω' - P.c • θ') :
@@ -420,7 +437,8 @@ theorem lift_theta : lift ω' θ' hωθ hωω hθθ (θ P) = θ' := by
 
 end Lift
 
-/-- Algebra maps out of the cubic algebra are determined by the images of `ω` and `θ`. -/
+/-- Algebra maps out of the cubic algebra are determined by the images of $`\omega` and $`\theta`.
+-/
 @[ext]
 theorem algHom_ext {A : Type*} [Semiring A] [Algebra R A] {f g : P.CubicAlgebra →ₐ[R] A}
     (hω : f (ω P) = g (ω P)) (hθ : f (θ P) = g (θ P)) : f = g := by
@@ -428,7 +446,7 @@ theorem algHom_ext {A : Type*} [Semiring A] [Algebra R A] {f g : P.CubicAlgebra 
   rw [← algebraMap_add_smul_omega_add_smul_theta x]
   simp [hω, hθ]
 
-/-- The trace of `x₀ + x₁ ω + x₂ θ` is `3 x₀ + b x₁ - c x₂`. -/
+/-- The trace of $`x_0 + x_1 \omega + x_2 \theta` is $`3 x_0 + b x_1 - c x_2`. -/
 theorem trace_apply (x : P.CubicAlgebra) :
     Algebra.trace R P.CubicAlgebra x = 3 * x.re + P.b * x.imOmega - P.c * x.imTheta := by
   rw [Algebra.trace_eq_matrix_trace (basis P), Matrix.trace_fin_three]
@@ -448,8 +466,9 @@ theorem trace_omega : Algebra.trace R P.CubicAlgebra (ω P) = P.b := by
 theorem trace_theta : Algebra.trace R P.CubicAlgebra (θ P) = -P.c := by
   simp [trace_apply]
 
-/-- **The discriminant of a cubic algebra is the discriminant of its form.** The trace-form
-discriminant of the basis `1, ω, θ` is `Cubic.discr P = b²c² - 4ac³ - 4b³d - 27a²d² + 18abcd`. -/
+/-- *The discriminant of a cubic algebra is the discriminant of its form.* The trace-form
+discriminant of the basis $`1, \omega, \theta` is
+$`\operatorname{discr}(P) = b^2c^2 - 4ac^3 - 4b^3d - 27a^2d^2 + 18abcd`. -/
 @[simp]
 theorem discr_basis : Algebra.discr R (basis P) = P.discr := by
   rw [Algebra.discr_def, Matrix.det_fin_three]
@@ -461,9 +480,9 @@ theorem discr_basis : Algebra.discr R (basis P) = P.discr := by
 /-! ### The negated basis -/
 
 variable (P) in
-/-- The negated basis `1, -ω, -θ`. In it the multiplication table takes the signs of Bhargava,
-Shankar and Tsimerman: see `neg_omega_mul_neg_theta`, `neg_omega_mul_neg_omega` and
-`neg_theta_mul_neg_theta`. -/
+/-- The negated basis $`1, -\omega, -\theta`. In it the multiplication table takes the signs of
+Bhargava, Shankar and Tsimerman: see {forward}`neg_omega_mul_neg_theta`,
+{forward}`neg_omega_mul_neg_omega` and {forward}`neg_theta_mul_neg_theta`. -/
 noncomputable def negBasis : Module.Basis (Fin 3) R P.CubicAlgebra :=
   (basis P).unitsSMul ![1, -1, -1]
 
@@ -481,25 +500,25 @@ theorem negBasis_repr (x : P.CubicAlgebra) :
     (negBasis P).repr x = ![x.re, -x.imOmega, -x.imTheta] := by
   ext i; fin_cases i <;> simp [negBasis, Module.Basis.repr_unitsSMul]
 
-/-- In the negated basis, `(-ω)(-θ) = -ad`. -/
+/-- In the negated basis, $`(-\omega)(-\theta) = -ad`. -/
 theorem neg_omega_mul_neg_theta :
     -ω P * -θ P = algebraMap R P.CubicAlgebra (-(P.a * P.d)) := by
   rw [neg_mul_neg, omega_mul_theta]
 
-/-- In the negated basis, `(-ω)² = -ac - b(-ω) + a(-θ)`. -/
+/-- In the negated basis, $`(-\omega)^2 = -ac - b(-\omega) + a(-\theta)`. -/
 theorem neg_omega_mul_neg_omega :
     -ω P * -ω P = algebraMap R P.CubicAlgebra (-(P.a * P.c)) - P.b • -ω P + P.a • -θ P := by
   rw [neg_mul_neg, omega_mul_omega]
   module
 
-/-- In the negated basis, `(-θ)² = -bd - d(-ω) + c(-θ)`. -/
+/-- In the negated basis, $`(-\theta)^2 = -bd - d(-\omega) + c(-\theta)`. -/
 theorem neg_theta_mul_neg_theta :
     -θ P * -θ P = algebraMap R P.CubicAlgebra (-(P.b * P.d)) - P.d • -ω P + P.c • -θ P := by
   rw [neg_mul_neg, theta_mul_theta]
   module
 
-/-- The discriminant of the negated basis `1, -ω, -θ` is also `Cubic.discr P`: the change of basis
-is `diag(1, -1, -1)`, whose determinant squares to `1`. -/
+/-- The discriminant of the negated basis $`1, -\omega, -\theta` is also {lean}`Cubic.discr P`: the
+change of basis is $`\operatorname{diag}(1, -1, -1)`, whose determinant squares to $`1`. -/
 @[simp]
 theorem discr_negBasis : Algebra.discr R (negBasis P) = P.discr := by
   have h : ⇑(negBasis P) =
@@ -515,8 +534,9 @@ section Map
 
 variable [CommRing S] (φ : R →+* S)
 
-/-- The ring homomorphism `P.CubicAlgebra →+* (P.map φ).CubicAlgebra` induced by `φ : R →+* S`,
-applying `φ` to each coordinate. It sends `ω` and `θ` to `ω` and `θ`. -/
+/-- The ring homomorphism {lean}`P.CubicAlgebra →+* (P.map φ).CubicAlgebra` induced by
+{lean}`φ : R →+* S`, applying {lean}`φ` to each coordinate. It sends $`\omega` and $`\theta` to
+$`\omega` and $`\theta`. -/
 def mapRingHom (P : Cubic R) : P.CubicAlgebra →+* (P.map φ).CubicAlgebra where
   toFun x := ⟨φ x.re, φ x.imOmega, φ x.imTheta⟩
   map_one' := by ext <;> simp
@@ -572,11 +592,12 @@ end Map
 
 /-! ### The split form -/
 
-/-- The form `uv(u - v)`, with coefficients `⟨0, 1, -1, 0⟩`. -/
+/-- The form $`\operatorname{uv}(u - v)`, with coefficients $`\langle0, 1, -1, 0\rangle`. -/
 abbrev splitForm (R : Type*) [Zero R] [One R] [Neg R] : Cubic R := ⟨0, 1, -1, 0⟩
 
-/-- For the form `uv(u - v)` the table reads `ωθ = 0`, `ω² = ω`, `θ² = θ`: the cubic algebra is
-`R × R × R`, through the three characters sending `(ω, θ)` to `(0, 0)`, `(1, 0)` and `(0, 1)`. -/
+/-- For the form $`\operatorname{uv}(u - v)` the table reads $`\omega\theta = 0`,
+$`\omega^2 = \omega`, $`\theta^2 = \theta`: the cubic algebra is $`R \times R \times R`, through the
+three characters sending $`(\omega, \theta)` to $`(0, 0)`, $`(1, 0)` and $`(0, 1)`. -/
 def splitAlgEquiv : (splitForm R).CubicAlgebra ≃ₐ[R] R × R × R :=
   AlgEquiv.ofLinearEquiv
     { toFun x := (x.re, x.re + x.imOmega, x.re + x.imTheta)
@@ -595,7 +616,8 @@ theorem splitAlgEquiv_apply (x : (splitForm R).CubicAlgebra) :
 theorem splitAlgEquiv_symm_apply (v : R × R × R) :
     (splitAlgEquiv (R := R)).symm v = ⟨v.1, v.2.1 - v.1, v.2.2 - v.1⟩ := rfl
 
-/-- The split form `uv(u - v)` vanishes exactly at `(1 : 0)`, `(0 : 1)` and `(1 : 1)`. -/
+/-- The split form $`\operatorname{uv}(u - v)` vanishes exactly at $`(1 : 0)`, $`(0 : 1)` and
+$`(1 : 1)`. -/
 theorem projectiveZeros_splitForm {K : Type*} [Field K] :
     (splitForm K).projectiveZeros =
       {.mk K ![1, 0] (by simp), .mk K ![0, 1] (by simp), .mk K ![1, 1] (by simp)} := by
@@ -617,7 +639,7 @@ theorem projectiveZeros_splitForm {K : Type*} [Field K] :
     · exact .inr (.inr ⟨s, rfl, sub_eq_zero.1 h'⟩)
   · rintro (⟨a, rfl, rfl⟩ | ⟨a, rfl, rfl⟩ | ⟨a, rfl, rfl⟩) <;> ring
 
-/-- Over every field, the split form `uv(u - v)` has three projective zeros. -/
+/-- Over every field, the split form $`\operatorname{uv}(u - v)` has three projective zeros. -/
 theorem card_projectiveZeros_splitForm {K : Type*} [Field K] :
     Nat.card (splitForm K).projectiveZeros = 3 := by
   rw [projectiveZeros_splitForm, Nat.card_coe_set_eq, Set.ncard_eq_three]

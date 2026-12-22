@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Group.Action.Equidecomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paradoxical sets
 
-Let `G` act on `X`. A set `S : Set X` is *paradoxical*, `TauCeti.Paradoxical G S`, when it is
-nonempty and splits into two disjoint sets `A ∪ B = S` each of which is equidecomposable with `S`
-using `G`. Informally, `S` can be cut into finitely many pieces which, moved by elements of `G`,
-reassemble into two copies of `S`. The empty set satisfies the splitting condition trivially and is
-excluded by the nonemptiness requirement.
+Let $`G` act on $`X`. A set {forward_lean}`(S : Set X)` is _paradoxical_,
+{forward}`TauCeti.Paradoxical` $`G` $`S`, when it is nonempty and splits into two disjoint sets
+$`A \cup B = S` each of which is equidecomposable with $`S` using $`G`. Informally, $`S` can be cut
+into finitely many pieces which, moved by elements of $`G`, reassemble into two copies of $`S`. The
+empty set satisfies the splitting condition trivially and is excluded by the nonemptiness
+requirement.
 
-The main result, `TauCeti.paradoxical_iff_exists_subset`, says that it is enough to find two
-disjoint subsets of `S`, not necessarily covering `S`, each equidecomposable with `S`. This is how
-paradoxical decompositions are usually exhibited, for instance for the free group of rank two. The
-proof enlarges one of the two subsets to the complement of the other using the Schröder–Bernstein
-theorem for equidecompositions, `TauCeti.EquidecomposableLE.antisymm`.
+The main result, {forward}`TauCeti.paradoxical_iff_exists_subset`, says that it is enough to find
+two disjoint subsets of $`S`, not necessarily covering $`S`, each equidecomposable with $`S`. This
+is how paradoxical decompositions are usually exhibited, for instance for the free group of rank
+two. The proof enlarges one of the two subsets to the complement of the other using the
+Schröder–Bernstein theorem for equidecompositions, {name}`TauCeti.EquidecomposableLE.antisymm`.
 
 Paradoxicality is invariant under equidecomposition, under equivariant bijections, and under
 changes of the acting group that do not change the action.
 
 ## Main definitions
 
-* `TauCeti.Paradoxical G S`: `S` is nonempty and is the union of two disjoint sets, each
-  equidecomposable with `S` using `G`.
+* {forward}`TauCeti.Paradoxical` $`G` $`S`: $`S` is nonempty and is the union of two disjoint sets,
+  each equidecomposable with $`S` using $`G`.
 
 ## Main results
 
-* `TauCeti.paradoxical_iff_exists_subset`: `S` is paradoxical exactly when it is nonempty and has
-  two disjoint subsets each equidecomposable with `S`.
-* `TauCeti.Paradoxical.of_equidecomposable`, `TauCeti.Equidecomposable.paradoxical_iff`:
-  paradoxicality passes to equidecomposable sets.
-* `TauCeti.paradoxical_image_equiv_iff`: paradoxicality is invariant under equivariant bijections.
-* `TauCeti.paradoxical_iff_of_surjective`: paradoxicality depends only on the transformations
-  through which the group acts.
+* {forward}`TauCeti.paradoxical_iff_exists_subset`: $`S` is paradoxical exactly when it is nonempty
+  and has two disjoint subsets each equidecomposable with $`S`.
+* {forward}`TauCeti.Paradoxical.of_equidecomposable`,
+  {forward}`TauCeti.Equidecomposable.paradoxical_iff`: paradoxicality passes to equidecomposable
+  sets.
+* {forward}`TauCeti.paradoxical_image_equiv_iff`: paradoxicality is invariant under equivariant
+  bijections.
+* {forward}`TauCeti.paradoxical_iff_of_surjective`: paradoxicality depends only on the
+  transformations through which the group acts.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, §1.
-* G. Tomkowicz, S. Wagon, *The Banach–Tarski Paradox*, 2nd ed., Definition 1.1 and Chapter 3.
+* A. Garrido, _An introduction to amenable groups_, §1.
+* G. Tomkowicz, S. Wagon, _The Banach–Tarski Paradox_, 2nd ed., Definition 1.1 and Chapter 3.
 -/
 
 public section
@@ -59,15 +65,16 @@ section SMul
 variable [SMul G X]
 
 variable (G) in
-/-- A set `S : Set X` is *paradoxical* for the action of `G` when it is nonempty and is the union
-of two disjoint sets `A` and `B`, each equidecomposable with `S` using `G`. -/
+/-- A set {lean}`S : Set X` is _paradoxical_ for the action of {lean}`G` when it is nonempty and is
+the union of two disjoint sets $`A` and $`B`, each equidecomposable with {lean}`S` using {lean}`G`.
+-/
 def Paradoxical (S : Set X) : Prop :=
   S.Nonempty ∧ ∃ A B : Set X, Disjoint A B ∧ A ∪ B = S ∧
     Equidecomposable G A S ∧ Equidecomposable G B S
 
 variable {S : Set X}
 
-/-- Unfolds `Paradoxical`. -/
+/-- Unfolds {name}`Paradoxical`. -/
 theorem paradoxical_iff :
     Paradoxical G S ↔ S.Nonempty ∧ ∃ A B : Set X, Disjoint A B ∧ A ∪ B = S ∧
       Equidecomposable G A S ∧ Equidecomposable G B S :=
@@ -82,7 +89,7 @@ theorem Paradoxical.nonempty (h : Paradoxical G S) : S.Nonempty :=
 theorem not_paradoxical_empty : ¬Paradoxical G (∅ : Set X) :=
   fun h => not_nonempty_empty h.nonempty
 
-/-- Paradoxicality is preserved by an equivariant bijection `e : X ≃ Y`. -/
+/-- Paradoxicality is preserved by an equivariant bijection $`e : X \simeq Y`. -/
 theorem Paradoxical.image_equiv [SMul G Y] (e : X ≃ Y)
     (he : ∀ (g : G) (x : X), e (g • x) = g • e x) (h : Paradoxical G S) :
     Paradoxical G (e '' S) := by
@@ -99,15 +106,16 @@ theorem paradoxical_image_equiv_iff [SMul G Y] (e : X ≃ Y)
     rw [e.symm_apply_eq, he, e.apply_symm_apply]
   simpa [e.symm_image_image] using h.image_equiv e.symm he'
 
-/-- A set paradoxical using `G` is paradoxical using `H` when each element of `G` acts as some
-element of `H` does. -/
+/-- A set paradoxical using {lean}`G` is paradoxical using {lean}`H` when each element of {lean}`G`
+acts as some element of {lean}`H` does. -/
 theorem Paradoxical.of_smul_eq [SMul H X] (φ : G → H) (hφ : ∀ (g : G) (x : X), φ g • x = g • x)
     (h : Paradoxical G S) : Paradoxical H S := by
   obtain ⟨hS, A, B, hAB, hAB', hA, hB⟩ := h
   exact ⟨hS, A, B, hAB, hAB', hA.of_smul_eq φ hφ, hB.of_smul_eq φ hφ⟩
 
 /-- Paradoxicality depends only on the transformations through which the group acts: a surjection
-`φ : G → H` with `φ g • x = g • x` identifies paradoxicality using `G` and using `H`. -/
+$`\varphi : G \to H` with $`\varphi g \cdot x = g \cdot x` identifies paradoxicality using {lean}`G`
+and using {lean}`H`. -/
 theorem paradoxical_iff_of_surjective [SMul H X] {φ : G → H} (hφs : Surjective φ)
     (hφ : ∀ (g : G) (x : X), φ g • x = g • x) : Paradoxical G S ↔ Paradoxical H S := by
   simp only [paradoxical_iff, equidecomposable_iff_of_surjective hφs hφ]
@@ -118,9 +126,9 @@ section Group
 
 variable [Group G] [MulAction G X] {S T : Set X}
 
-/-- **Paradoxical decompositions from disjoint subcopies.** A set `S` is paradoxical exactly when
-it is nonempty and has two disjoint subsets `A, B ⊆ S`, not necessarily covering `S`, each
-equidecomposable with `S`. -/
+/-- *Paradoxical decompositions from disjoint subcopies.* A set {lean}`S` is paradoxical exactly
+when it is nonempty and has two disjoint subsets $`A, B \subseteq S`, not necessarily covering
+{lean}`S`, each equidecomposable with {lean}`S`. -/
 theorem paradoxical_iff_exists_subset :
     Paradoxical G S ↔ S.Nonempty ∧ ∃ A ⊆ S, ∃ B ⊆ S, Disjoint A B ∧
       Equidecomposable G A S ∧ Equidecomposable G B S := by

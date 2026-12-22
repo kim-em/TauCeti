@@ -9,10 +9,12 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.Algebra.DualNumber.Basic
 
+set_option doc.verso true
+
 /-!
 # Principal kernels of homomorphisms of dual numbers
 
-If a homomorphism of dual numbers fixes `ε` and its scalar reduction has a
+If a homomorphism of dual numbers fixes $`\varepsilon` and its scalar reduction has a
 principal kernel, a generator lifts to a generator of the full kernel once
 its infinitesimal coefficient is cancelled. This computes the affine
 equation of the graph of a first-order deformation of a section.
@@ -26,9 +28,9 @@ open DualNumber
 
 namespace RingHom
 
-/-- Let `f : A[ε] →+* B[ε]` fix `ε` and reduce to `α : A →+* B`. If `t` generates the kernel of
-`α` and `u` lifts the infinitesimal coefficient of `f(t)`, then `t - ε u` generates the kernel
-of `f`. -/
+/-- Let {lean}`f : A[ε] →+* B[ε]` fix $`\varepsilon` and reduce to {lean}`α : A →+* B`. If {lean}`t`
+generates the kernel of {lean}`α` and {lean}`u` lifts the infinitesimal coefficient of $`f(t)`, then
+$`t - \varepsilon u` generates the kernel of {lean}`f`. -/
 theorem ker_eq_span_singleton_of_ker_scalar_eq_span_singleton
     {A B : Type*} [Ring A] [Ring B] (f : A[ε] →+* B[ε]) (hε : f ε = ε)
     {α : A →+* B} (hα : ∀ a, (f (inl a)).fst = α a)

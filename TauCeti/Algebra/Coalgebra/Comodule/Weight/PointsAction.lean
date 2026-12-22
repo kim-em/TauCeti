@@ -13,52 +13,56 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 public import TauCeti.Algebra.Bialgebra.GroupLike.ScalarTower
 import TauCeti.RingTheory.TensorProduct.LiftEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point actions on weight spaces and character values
 
-Let `H` be a coalgebra and algebra over a commutative semiring `k`, `M` an `H`-comodule and `K` a
-commutative `k`-algebra. A `K`-valued point `f : H →ₐ[k] K` acts on `K ⊗[k] M` by
-`TauCeti.Comodule.endOfPoint`. After base change, `K ⊗[k] M` is a comodule over the coalgebra
-`K ⊗[k] H`, and the group-like elements `χ` of `K ⊗[k] H` are the characters of the group
-defined over `K`. This file shows that `f` acts on the `χ`-weight space of `K ⊗[k] M` by
-multiplication by the value `f(χ)` of `χ` at `f`, that is, by the image of `χ` under the
-`K`-linear extension `K ⊗[k] H → K` of `f`.
+Let $`H` be a coalgebra and algebra over a commutative semiring $`k`, $`M` an $`H`-comodule and $`K`
+a commutative $`k`-algebra. A $`K`-valued point $`f`, a $`k`-algebra homomorphism from $`H` to $`K`
+({name}`AlgHom`), acts on $`K \otimes_{k} M` by {name}`TauCeti.Comodule.endOfPoint`. After base
+change, $`K \otimes_{k} M` is a comodule over the coalgebra $`K \otimes_{k} H`, and the group-like
+elements $`\chi` of $`K \otimes_{k} H` are the characters of the group defined over $`K`. This file
+shows that $`f` acts on the $`\chi`-weight space of $`K \otimes_{k} M` by multiplication by the
+value $`f(\chi)` of $`\chi` at $`f`, that is, by the image of $`\chi` under the $`K`-linear
+extension $`K \otimes_{k} H \to K` of $`f`.
 
 Two consequences relate eigenvalues of points to character values.
 
-* If `k` and `K` are fields and `K ⊗[k] H` is spanned by its group-like elements, as for the
-  coordinate algebra of a group of multiplicative type and `K` an algebraically closed field,
-  every eigenvalue of `f` on `K ⊗[k] M` is the value of a character at `f`: the weight spaces
-  span `K ⊗[k] M`, and eigenspaces for distinct eigenvalues are independent.
-* Conversely, if `k` is a field and `K` is nontrivial, the value of any character at `f` is an
-  eigenvalue of `f` on some finite-dimensional comodule, namely on a finite-dimensional
-  subcomodule of the regular comodule `H` whose scalar extension contains `χ`; there `χ` is an
+* If $`k` and $`K` are fields and $`K \otimes_{k} H` is spanned by its group-like elements, as for
+  the coordinate algebra of a group of multiplicative type and $`K` an algebraically closed field,
+  every eigenvalue of $`f` on $`K \otimes_{k} M` is the value of a character at $`f`: the weight
+  spaces span $`K \otimes_{k} M`, and eigenspaces for distinct eigenvalues are independent.
+* Conversely, if $`k` is a field and $`K` is nontrivial, the value of any character at $`f` is an
+  eigenvalue of $`f` on some finite-dimensional comodule, namely on a finite-dimensional subcomodule
+  of the regular comodule $`H` whose scalar extension contains $`\chi`; there $`\chi` is an
   eigenvector.
 
 So, for a group of multiplicative type, the eigenvalues of a point in all finite-dimensional
 representations are exactly the values of the geometric characters at that point. If the group
-already splits over an intermediate field `L` of `k → K`, the characters are defined over `L`,
-so the eigenvalues of an `L`-point, viewed as a `K`-point, are values of characters over `L` and
-lie in `L`.
+already splits over an intermediate field $`L` of $`k \to K`, the characters are defined over $`L`,
+so the eigenvalues of an $`L`-point, viewed as a $`K`-point, are values of characters over $`L` and
+lie in $`L`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.endOfPoint_eq_comp_baseChangeCoact`: the action of a point is the base-changed
-  coaction followed by the extended point on the coefficient factor.
-* `TauCeti.Comodule.endOfPoint_eq_smul_of_mem_weightSpace`: a point acts on the `χ`-weight space
-  by the value of `χ`.
-* `TauCeti.Comodule.exists_liftEquiv_eq_of_hasEigenvalue_endOfPoint`: over a group-like-spanned
-  base change, every eigenvalue of a point is a character value.
-* `TauCeti.Comodule.exists_hasEigenvalue_endOfPoint_liftEquiv`: every character value is an
+* {forward}`TauCeti.Comodule.endOfPoint_eq_comp_baseChangeCoact`: the action of a point is the
+  base-changed coaction followed by the extended point on the coefficient factor.
+* {forward}`TauCeti.Comodule.endOfPoint_eq_smul_of_mem_weightSpace`: a point acts on the
+  $`\chi`-weight space by the value of $`\chi`.
+* {forward}`TauCeti.Comodule.exists_liftEquiv_eq_of_hasEigenvalue_endOfPoint`: over a
+  group-like-spanned base change, every eigenvalue of a point is a character value.
+* {forward}`TauCeti.Comodule.exists_hasEigenvalue_endOfPoint_liftEquiv`: every character value is an
   eigenvalue on a finite-dimensional subcomodule of the regular comodule.
-* `TauCeti.Comodule.exists_algebraMap_liftEquiv_eq_of_hasEigenvalue_endOfPoint`: over a
-  splitting field `L`, every eigenvalue of an `L`-point is the value of a character over `L`.
+* {forward}`TauCeti.Comodule.exists_algebraMap_liftEquiv_eq_of_hasEigenvalue_endOfPoint`: over a
+  splitting field $`L`, every eigenvalue of an $`L`-point is the value of a character over $`L`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §2.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §2.2.
 -/
 
 public section
@@ -72,9 +76,9 @@ section CommSemiring
 variable {k H M K : Type*} [CommSemiring k] [Semiring H] [Algebra k H] [Coalgebra k H]
   [AddCommMonoid M] [Module k M] [Comodule k H M] [CommSemiring K] [Algebra k K]
 
-/-- The action of a `K`-point `f` on `K ⊗[k] M` is the base-changed coaction
-`K ⊗[k] M → (K ⊗[k] M) ⊗[K] (K ⊗[k] H)`, followed by the `K`-linear extension of `f` on the
-coefficient factor. -/
+/-- The action of a {lean}`K`-point {lean}`f` on $`K \otimes_{k} M` is the base-changed coaction
+$`K \otimes_{k} M \to (K \otimes_{k} M) \otimes_{K} (K \otimes_{k} H)`, followed by the
+{lean}`K`-linear extension of {lean}`f` on the coefficient factor. -/
 theorem endOfPoint_eq_comp_baseChangeCoact (f : H →ₐ[k] K) :
     endOfPoint M f = (TensorProduct.rid K (K ⊗[k] M)).toLinearMap ∘ₗ
       (AlgHom.liftEquiv k K H K f).toLinearMap.lTensor (K ⊗[k] M) ∘ₗ
@@ -86,9 +90,9 @@ theorem endOfPoint_eq_comp_baseChangeCoact (f : H →ₐ[k] K) :
   | tmul n h => simp [TensorProduct.smul_tmul', mul_comm]
   | add x y hx hy => simp only [map_add, smul_add, TensorProduct.tmul_add, hx, hy]
 
-/-- **A point acts on a weight space by the value of its character.** If `v ∈ K ⊗[k] M` lies in
-the weight space of a group-like element `χ` of `K ⊗[k] H`, then a `K`-point `f` of `H` acts on
-`v` by multiplication by `f(χ)`. -/
+/-- *A point acts on a weight space by the value of its character.* If $`v \in K \otimes_{k} M` lies
+in the weight space of a group-like element {lean}`χ` of $`K \otimes_{k} H`, then a {lean}`K`-point
+{lean}`f` of {lean}`H` acts on {lean}`v` by multiplication by $`f(\chi)`. -/
 theorem endOfPoint_eq_smul_of_mem_weightSpace (f : H →ₐ[k] K) {χ : GroupLike K (K ⊗[k] H)}
     {v : K ⊗[k] M}
     (hv : letI := baseChange (R := k) (H := H) (M := M) K
@@ -106,9 +110,9 @@ section Field
 variable {k H M K : Type*} [Field k] [Ring H] [Algebra k H] [Coalgebra k H]
   [AddCommGroup M] [Module k M] [Comodule k H M] [Field K] [Algebra k K]
 
-/-- **Over a group-like-spanned base change, eigenvalues of points are character values.** If the
-group-like elements span `K ⊗[k] H`, every eigenvalue of a `K`-point `f` on `K ⊗[k] M` is the value
-`f(χ)` of a group-like element `χ` of `K ⊗[k] H`. -/
+/-- *Over a group-like-spanned base change, eigenvalues of points are character values.* If the
+group-like elements span $`K \otimes_{k} H`, every eigenvalue of a {lean}`K`-point {lean}`f` on
+$`K \otimes_{k} M` is the value $`f(\chi)` of a group-like element $`\chi` of $`K \otimes_{k} H`. -/
 theorem exists_liftEquiv_eq_of_hasEigenvalue_endOfPoint
     (hH : Subcoalgebra.groupLikeSetSpan (R := K) (C := K ⊗[k] H) Set.univ = ⊤)
     (f : H →ₐ[k] K) {μ : K} (hμ : Module.End.HasEigenvalue (endOfPoint M f) μ) :
@@ -135,10 +139,10 @@ section Ring
 variable {k H K : Type*} [Field k] [Ring H] [Algebra k H] [Coalgebra k H] [CommRing K]
   [Nontrivial K] [Algebra k K]
 
-/-- **Character values are eigenvalues.** For a `K`-point `f` of `H` and a group-like element `χ`
-of `K ⊗[k] H`, the value `f(χ)` is an eigenvalue of `f` on some finite-dimensional subcomodule of
-the regular comodule `H`: on a subcomodule whose scalar extension contains `χ`, the vector `χ` is
-an eigenvector. -/
+/-- *Character values are eigenvalues.* For a {lean}`K`-point {lean}`f` of {lean}`H` and a
+group-like element {lean}`χ` of $`K \otimes_{k} H`, the value $`f(\chi)` is an eigenvalue of
+{lean}`f` on some finite-dimensional subcomodule of the regular comodule {lean}`H`: on a subcomodule
+whose scalar extension contains {lean}`χ`, the vector {lean}`χ` is an eigenvector. -/
 theorem exists_hasEigenvalue_endOfPoint_liftEquiv (f : H →ₐ[k] K) (χ : GroupLike K (K ⊗[k] H)) :
     ∃ N : Subcomodule k H H, Module.Finite k N ∧
       Module.End.HasEigenvalue (endOfPoint N f) (AlgHom.liftEquiv k K H K f χ) := by
@@ -173,10 +177,11 @@ variable {k H M L K : Type*} [Field k] [CommRing H] [Bialgebra k H] [AddCommGrou
   [Comodule k H M] [Field L] [Algebra k L] [Field K] [Algebra k K] [Algebra L K]
   [IsScalarTower k L K]
 
-/-- **Eigenvalues of points of a split group are character values over the splitting field.**
-If `L ⊗[k] H` is spanned by its group-like elements, then every eigenvalue of an `L`-point `g`,
-viewed as a `K`-point through `L → K`, is the image of the value `g(ψ) ∈ L` of a group-like element
-`ψ` of `L ⊗[k] H`, a character defined over `L`. In particular it lies in the image of `L`. -/
+/-- *Eigenvalues of points of a split group are character values over the splitting field.* If
+$`L \otimes_{k} H` is spanned by its group-like elements, then every eigenvalue of an
+{lean}`L`-point {lean}`g`, viewed as a {lean}`K`-point through $`L \to K`, is the image of the value
+$`g(\psi) \in L` of a group-like element $`\psi` of $`L \otimes_{k} H`, a character defined over
+{lean}`L`. In particular it lies in the image of {lean}`L`. -/
 theorem exists_algebraMap_liftEquiv_eq_of_hasEigenvalue_endOfPoint
     (hspan : Submodule.span L (Set.range (GroupLike.val (R := L) (A := L ⊗[k] H))) = ⊤)
     (g : H →ₐ[k] L) {μ : K}

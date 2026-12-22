@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.SymmetricAlgebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous components of polynomial functions on a comodule
 
-Let `V` be a comodule over a commutative Hopf algebra `H`, with a finite basis `b`. The polynomial
-functions on `V` form the comodule `TauCeti.Comodule.polynomial H b` on `MvPolynomial ι R`, and the
-homogeneous polynomials of each degree form a subcomodule of it
-(`TauCeti.Comodule.polynomialHomogeneousSubcomodule`). This file records the consequence that
-taking the homogeneous component of degree `d` is a morphism of comodules: the affine group scheme
-represented by `H` acts on polynomial functions by linear substitutions, which preserve degrees.
+Let $`V` be a comodule over a commutative Hopf algebra $`H`, with a finite basis $`b`. The
+polynomial functions on $`V` form the comodule {name}`TauCeti.Comodule.polynomial` applied to $`H`
+and $`b` on $`\operatorname{MvPolynomial}(\iota, R)`, and the homogeneous polynomials of each degree
+form a subcomodule of it ({name}`TauCeti.Comodule.polynomialHomogeneousSubcomodule`). This file
+records the consequence that taking the homogeneous component of degree $`d` is a morphism of
+comodules: the affine group scheme represented by $`H` acts on polynomial functions by linear
+substitutions, which preserve degrees.
 
 In particular a nonzero morphism of comodules into the polynomial functions has a nonzero
-homogeneous component (`TauCeti.Comodule.exists_polynomialHomogeneousComponentHom_comp_ne_zero`),
-which reduces questions about simple subcomodules of the polynomial functions to the homogeneous
-polynomials of a single degree.
+homogeneous component
+({forward}`TauCeti.Comodule.exists_polynomialHomogeneousComponentHom_comp_ne_zero`), which reduces
+questions about simple subcomodules of the polynomial functions to the homogeneous polynomials of a
+single degree.
 
 ## Main declarations
 
-* `TauCeti.Comodule.polynomialHomogeneousComponentHom`: the homogeneous component of degree `d`,
-  as an endomorphism of the comodule of polynomial functions.
-* `TauCeti.Comodule.exists_polynomialHomogeneousComponentHom_comp_ne_zero`: a nonzero morphism
-  into the polynomial functions has a nonzero homogeneous component.
+* {forward}`TauCeti.Comodule.polynomialHomogeneousComponentHom`: the homogeneous component of degree
+  $`d`, as an endomorphism of the comodule of polynomial functions.
+* {forward}`TauCeti.Comodule.exists_polynomialHomogeneousComponentHom_comp_ne_zero`: a nonzero
+  morphism into the polynomial functions has a nonzero homogeneous component.
 -/
 
 public section
@@ -42,9 +47,9 @@ namespace Comodule
 variable {R H V ι : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   [AddCommMonoid V] [Module R V] [Comodule R H V] [Fintype ι] [DecidableEq ι]
 
-/-- The coaction of a homogeneous polynomial of degree `e` is a sum of tensors with first factor
-homogeneous of degree `e`, so the degree-`d` component of the first factor keeps it when `d = e`
-and kills it otherwise. -/
+/-- The coaction of a homogeneous polynomial of degree {lean}`e` is a sum of tensors with first
+factor homogeneous of degree {lean}`e`, so the degree-{lean}`d` component of the first factor keeps
+it when $`d = e` and kills it otherwise. -/
 private theorem map_homogeneousComponent_coact_of_isHomogeneous (b : Basis ι R V) (d : ℕ) {e : ℕ}
     {f : MvPolynomial ι R} (hf : f.IsHomogeneous e) :
     letI := polynomial H b
@@ -68,9 +73,10 @@ private theorem map_homogeneousComponent_coact_of_isHomogeneous (b : Basis ι R 
   · rw [TensorProduct.map_zero_left, LinearMap.zero_apply]
 
 variable (H) in
-/-- **Taking a homogeneous component is a morphism of comodules.** The homogeneous component of
-degree `d` of a polynomial function on `V`, as an endomorphism of the comodule of polynomial
-functions `polynomial H b`: the coaction is by linear substitutions, which preserve degrees. -/
+/-- *Taking a homogeneous component is a morphism of comodules.* The homogeneous component of degree
+{lean}`d` of a polynomial function on {lean}`V`, as an endomorphism of the comodule of polynomial
+functions {lean}`polynomial H b`: the coaction is by linear substitutions, which preserve degrees.
+-/
 noncomputable def polynomialHomogeneousComponentHom (b : Basis ι R V) (d : ℕ) :
     letI := polynomial H b
     Hom R H (MvPolynomial ι R) (MvPolynomial ι R) :=
@@ -87,7 +93,7 @@ noncomputable def polynomialHomogeneousComponentHom (b : Basis ι R V) (d : ℕ)
       · rfl
       · rw [MvPolynomial.homogeneousComponent_eq_zero d f (by simpa using hd), map_zero] }
 
-/-- The morphism `polynomialHomogeneousComponentHom` takes the homogeneous component. -/
+/-- The morphism {name}`polynomialHomogeneousComponentHom` takes the homogeneous component. -/
 @[simp]
 theorem polynomialHomogeneousComponentHom_apply (b : Basis ι R V) (d : ℕ)
     (f : MvPolynomial ι R) :
@@ -95,7 +101,7 @@ theorem polynomialHomogeneousComponentHom_apply (b : Basis ι R V) (d : ℕ)
     polynomialHomogeneousComponentHom H b d f = MvPolynomial.homogeneousComponent d f :=
   (rfl)
 
-/-- **A nonzero morphism into the polynomial functions has a nonzero homogeneous component.** -/
+/-- *A nonzero morphism into the polynomial functions has a nonzero homogeneous component.* -/
 theorem exists_polynomialHomogeneousComponentHom_comp_ne_zero (b : Basis ι R V) {M : Type*}
     [AddCommMonoid M] [Module R M] [Comodule R H M]
     {g : letI := polynomial H b; Hom R H M (MvPolynomial ι R)}

@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the coefficient algebra of a noncommutative crossed product
 
 An algebra equivalence transports a crossed system by conjugating its coefficient
 automorphisms and mapping its unit factors. The corresponding crossed-product equivalence
-sends `d[g]` to `e(d)[g]`, retaining the index monoid and the order of all factors.
-More generally, `TauCeti.CrossedSystem.Algebra.congr` compares any two crossed systems
+sends $`d[g]` to $`e(d)[g]`, retaining the index monoid and the order of all factors.
+More generally, {forward}`TauCeti.CrossedSystem.Algebra.congr` compares any two crossed systems
 whose automorphisms and factors correspond under the specified coefficient equivalence.
 
 These comparisons allow crossed-product modules to be transported when an equivariant
 endomorphism algebra is replaced by an isomorphic algebra. Both forward and inverse
 coefficient formulas are available without unfolding the constructions.
 
-The construction follows `TauCeti.CrossedProduct.congr`, using the noncommutative
-crossed-product universal property and Mathlib's `Finsupp.mapRange.linearEquiv`.
+The construction follows
+{name (scope := "TauCeti.Algebra.CrossedProduct.Congr")}`TauCeti.CrossedProduct.congr`, using the
+noncommutative crossed-product universal property and Mathlib's
+{name}`Finsupp.mapRange.linearEquiv`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -104,7 +109,7 @@ private theorem coe_congrHom : ⇑(congrHom c d e hact hfactor) = congrLinearEqu
       congrLinearEquiv_smul_basis, smul_def]
 
 /-- An equivalence of coefficient algebras identifying the automorphisms and unit factors
-induces an equivalence of crossed products, sending `a[g]` to `e(a)[g]`. -/
+induces an equivalence of crossed products, sending $`a[g]` to $`e(a)[g]`. -/
 noncomputable def congr : Algebra c ≃ₐ[k] Algebra d :=
   AlgEquiv.ofBijective (congrHom c d e hact hfactor) (by
     rw [coe_congrHom]

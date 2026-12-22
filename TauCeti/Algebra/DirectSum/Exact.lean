@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of componentwise maps on direct sums
@@ -18,9 +21,9 @@ componentwise.
 
 ## Main results
 
-* `DirectSum.exact_lmap_iff`: a pair of componentwise maps of direct sums is exact if and only if
-  every component pair is.
-* `DirectSum.exact_map_iff`: the additive-monoid version for `DirectSum.map`.
+* {forward}`DirectSum.exact_lmap_iff`: a pair of componentwise maps of direct sums is exact if and
+  only if every component pair is.
+* {forward}`DirectSum.exact_map_iff`: the additive-monoid version for {name}`DirectSum.map`.
 -/
 
 public section

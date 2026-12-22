@@ -8,51 +8,60 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hochschild.Complex
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit.Degenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normalized Hochschild cochains of a strictly unital `A∞` algebra
+# Normalized Hochschild cochains of a strictly unital $`A_\infty` algebra
 
-Let `e` be a strict unit of an `A∞` algebra `A`.  A suspended Hochschild cochain
-`F : Tᶜ(sA) ⟶ sA` is **normalized** when it vanishes on every word one of whose letters is `e`,
-that is on the degenerate words `ReducedTensorWords.degenerateWords`.
+Let $`e` be a strict unit of an $`A_\infty` algebra $`A`. A suspended Hochschild cochain
+$`F : T^c(sA) \to sA` is *normalized* when it vanishes on every word one of whose letters is $`e`,
+that is on the degenerate words
+{name (full := TauCeti.ReducedTensorWords.degenerateWords)}`ReducedTensorWords.degenerateWords`.
 
-The Taylor map `m` of `A` is not normalized, since `m₂(e, a) = a`; nevertheless the Hochschild
-differential `[m, F] = m{F} - (-1)^q F{m}` of a normalized cochain `F` of degree `q` is normalized
-again (`StrictUnit.degenerateWords_le_ker_hochschildDifferential`).  On a word `z` with the unit in
-position `j`, all terms vanish except four: in `F{m}` the collapses of the two-letter blocks
-`[e, a]` and `[a, e]` around position `j`, and in `m{F}` the collapses `m₂(e, F(⋯))` and
-`m₂(F(⋯), e)` of everything but the unit, possible only when `j` is the first or the last
-position.  When the unit is interior the two collapses in `F{m}` produce the same word with
-opposite signs; at either end the surviving collapse in `F{m}` cancels the one in `m{F}`.  Brace
-and Gerstenhaber bracket preserve normalized cochains as well, for any homogeneous `e`
-(`ReducedTensorWords.degenerateWords_le_ker_gerstenhaberBracket`).
+The Taylor map $`m` of $`A` is not normalized, since $`m_2(e, a) = a`; nevertheless the Hochschild
+differential $`[m, F] = m\{F\} - (-1)^q F\{m\}` of a normalized cochain $`F` of degree $`q` is
+normalized again
+({forward (full := TauCeti.AInfinityAlgebra.StrictUnit.degenerateWords_le_ker_hochschildDifferential)}`StrictUnit.degenerateWords_le_ker_hochschildDifferential`).
+On a word $`z` with the unit in position $`j`, all terms vanish except four: in $`F\{m\}` the
+collapses of the two-letter blocks $`[e, a]` and $`[a, e]` around position $`j`, and in $`m\{F\}`
+the collapses $`m_2(e, F(\cdots))` and $`m_2(F(\cdots), e)` of everything but the unit, possible
+only when $`j` is the first or the last position. When the unit is interior the two collapses in
+$`F\{m\}` produce the same word with opposite signs; at either end the surviving collapse in
+$`F\{m\}` cancels the one in $`m\{F\}`. Brace and Gerstenhaber bracket preserve normalized cochains
+as well, for any homogeneous $`e`
+({name (full := TauCeti.ReducedTensorWords.degenerateWords_le_ker_gerstenhaberBracket)}`ReducedTensorWords.degenerateWords_le_ker_gerstenhaberBracket`).
 
-Thus the normalized cochains form a subcomplex `PositiveHochschild.normalizedComplex` of the
-positive-arity Hochschild complex, closed under the Gerstenhaber bracket.  Whether its inclusion
-`PositiveHochschild.normalizedComplexι` is a quasi-isomorphism is not addressed here.
+Thus the normalized cochains form a subcomplex
+{forward (full := TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedComplex)}`PositiveHochschild.normalizedComplex`
+of the positive-arity Hochschild complex, closed under the Gerstenhaber bracket. Whether its
+inclusion
+{forward (full := TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedComplexι)}`PositiveHochschild.normalizedComplexι`
+is a quasi-isomorphism is not addressed here.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedCochains`: the normalized cochains of
-  a given degree.
-* `TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedComplex`: the normalized Hochschild
-  complex of a strictly unital `A∞` algebra.
-* `TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedComplexι`: its inclusion into the
+* {forward}`TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedCochains`: the normalized cochains
+  of a given degree.
+* {forward}`TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedComplex`: the normalized
+  Hochschild complex of a strictly unital $`A_\infty` algebra.
+* {forward}`TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedComplexι`: its inclusion into the
   positive-arity Hochschild complex.
-* `TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedBracket`: the Gerstenhaber bracket of
-  normalized cochains.
+* {forward}`TauCeti.AInfinityAlgebra.PositiveHochschild.normalizedBracket`: the Gerstenhaber bracket
+  of normalized cochains.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.StrictUnit.degenerateWords_le_ker_hochschildDifferential`: the
+* {forward}`TauCeti.AInfinityAlgebra.StrictUnit.degenerateWords_le_ker_hochschildDifferential`: the
   Hochschild differential preserves normalized cochains.
 
 ## References
 
-* M. Gerstenhaber, *The cohomology structure of an associative ring*, Annals of Mathematics 78
+* M. Gerstenhaber, _The cohomology structure of an associative ring_, Annals of Mathematics 78
   (1963), 267--288.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -74,8 +83,8 @@ namespace StrictUnit
 
 variable {q : ℤ} {F : ReducedTensorWords R A →ₗ[R] A}
 
-/-- The `m{F}` half of the Hochschild differential of a normalized cochain on a homogeneous word
-with the unit at position `j`: only the collapses of all letters but a unit at either end
+/-- The $`m\{F\}` half of the Hochschild differential of a normalized cochain on a homogeneous word
+with the unit at position {lean}`j`: only the collapses of all letters but a unit at either end
 survive. -/
 private theorem taylor_gradedCoderiv_of_tprod (h : 𝒜.StrictUnit e)
     (hFe : degenerateWords R A e ≤ LinearMap.ker F) {n : ℕ} (x : Fin (n + 1) → A)
@@ -165,9 +174,9 @@ private theorem hochschildDifferential_of_tprod_eq_zero (h : 𝒜.StrictUnit e)
     simp (disch := omega) [hn, hjn', neg_eq_iff_eq_neg.mp hkt]
   · simp (disch := omega) [hj0, hjn']
 
-/-- **The Hochschild differential preserves normalized cochains.**  If `e` is a strict unit and
-the cochain `F` of degree `q` vanishes on every word containing `e`, so does its Hochschild
-differential `[m, F]`. -/
+/-- *The Hochschild differential preserves normalized cochains.* If {lean}`e` is a strict unit and
+the cochain {lean}`F` of degree {lean}`q` vanishes on every word containing {lean}`e`, so does its
+Hochschild differential $`[m, F]`. -/
 theorem degenerateWords_le_ker_hochschildDifferential (h : 𝒜.StrictUnit e)
     (hF : LinearMap.IsHomogeneous F (gradedPiece (𝒜.grading.shift 1))
       (𝒜.grading.shift 1).piece q)
@@ -185,8 +194,9 @@ end StrictUnit
 namespace PositiveHochschild
 
 variable (𝒜) in
-/-- The **normalized** cochains of degree `p` relative to `e`: the positive-arity suspended
-Hochschild cochains of degree `p` which vanish on every word one of whose letters is `e`. -/
+/-- The *normalized* cochains of degree {lean}`p` relative to {lean}`e`: the positive-arity
+suspended Hochschild cochains of degree {lean}`p` which vanish on every word one of whose letters is
+{lean}`e`. -/
 def normalizedCochains (e : A) (p : ℤ) : Submodule R (cochains 𝒜 p) :=
   (LinearMap.ker (LinearMap.lcomp R A (degenerateWords R A e).subtype)).comap
     (cochains 𝒜 p).subtype
@@ -204,7 +214,7 @@ theorem mem_normalizedCochains {p : ℤ} {F : cochains 𝒜 p} :
     ext ⟨z, hz⟩
     exact hF hz
 
-/-- The Hochschild differential of a strictly unital `A∞` algebra restricted to normalized
+/-- The Hochschild differential of a strictly unital $`A_\infty` algebra restricted to normalized
 cochains. -/
 def normalizedD (h : 𝒜.StrictUnit e) (p q : ℤ) (hpq : p + 1 = q) :
     normalizedCochains 𝒜 e p →ₗ[R] normalizedCochains 𝒜 e q :=
@@ -227,8 +237,8 @@ theorem normalizedD_normalizedD (h : 𝒜.StrictUnit e) (p q r : ℤ) (hpq : p +
   simp
 
 variable (𝒜) in
-/-- The **normalized Hochschild complex** of a strictly unital `A∞` algebra: the normalized
-positive-arity suspended Hochschild cochains, with differential `[m, -]`. -/
+/-- The *normalized Hochschild complex* of a strictly unital $`A_\infty` algebra: the normalized
+positive-arity suspended Hochschild cochains, with differential $`[m, -]`. -/
 abbrev normalizedComplex (h : 𝒜.StrictUnit e) : CochainComplex (ModuleCat R) ℤ :=
   CochainComplex.of (fun p ↦ ModuleCat.of R (normalizedCochains 𝒜 e p))
     (fun p ↦ ModuleCat.ofHom (normalizedD h p (p + 1) rfl)) (fun p ↦ by
@@ -261,7 +271,7 @@ instance (h : 𝒜.StrictUnit e) : CategoryTheory.Mono (normalizedComplexι 𝒜
   rw [ModuleCat.mono_iff_injective]
   exact Subtype.val_injective
 
-/-- The Gerstenhaber bracket of normalized cochains, relative to a homogeneous element `e`, is
+/-- The Gerstenhaber bracket of normalized cochains, relative to a homogeneous element {lean}`e`, is
 normalized. -/
 def normalizedBracket {E : ℤ} (he : e ∈ 𝒜.grading.piece E) {p q n : ℤ} (hn : p + q = n) :
     normalizedCochains 𝒜 e p →ₗ[R] normalizedCochains 𝒜 e q →ₗ[R] normalizedCochains 𝒜 e n :=

@@ -7,41 +7,43 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.BrauerClass
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of crossed-product algebras
 
-The pointwise product of two Galois `2`-cocycles is again a `2`-cocycle
-(`TauCeti.TwoCocycle.instCommGroup`). This file proves that its crossed product represents the
+The pointwise product of two Galois $`2`-cocycles is again a $`2`-cocycle
+({name}`TauCeti.TwoCocycle.instCommGroup`). This file proves that its crossed product represents the
 product of the two original Brauer classes.
 
-The algebra-level argument is the standard matrix stabilization. If `c` and `d` are cocycles of
-`G = Aut_K(L)`, the two crossed products act by commuting monomial matrices over the crossed
-product for `c * d`. In row `r`, the first action is supported on the single column `r * g`;
-in column `s`, the second is supported on the single row `h * s`. The cocycle identity says that
-these are algebra maps and commute. They therefore induce
+The algebra-level argument is the standard matrix stabilization. If $`c` and $`d` are cocycles of
+$`G = \operatorname{Aut}_K(L)`, the two crossed products act by commuting monomial matrices over the
+crossed product for $`c \cdot d`. In row $`r`, the first action is supported on the single column
+$`r \cdot g`; in column $`s`, the second is supported on the single row $`h \cdot s`. The cocycle
+identity says that these are algebra maps and commute. They therefore induce
 
-`CrossedProduct c ⊗[K] CrossedProduct d ≃ₐ[K]
-  Matrix G G (CrossedProduct (c * d))`.
+$`\operatorname{CrossedProduct}(c) \otimes_K \operatorname{CrossedProduct}(d) \simeq_{K\text{-alg}} \operatorname{Matrix}(G, G, \operatorname{CrossedProduct}(c d))`.
 
 The equality of dimensions makes the induced injective map an equivalence. Reindexing by
-`G ≃ Fin #G` exhibits the tensor product as a matrix algebra over `CrossedProduct (c * d)`, so
-the two sides have the same Brauer class.
+$`G \simeq \operatorname{Fin}(\#G)` exhibits the tensor product as a matrix algebra over
+$`\operatorname{CrossedProduct}(c d)`, so the two sides have the same Brauer class.
 
 ## Main results
 
-* `TauCeti.CrossedProduct.tensorProductAlgEquivMatrix`: the matrix stabilization above, with its
-  entries on `(x • u_σ) ⊗ 1` and `1 ⊗ (y • u_τ)` given by
-  `TauCeti.CrossedProduct.tensorProductAlgEquivMatrix_smul_basis_tmul_one_apply` and
-  `TauCeti.CrossedProduct.tensorProductAlgEquivMatrix_one_tmul_smul_basis_apply`.
-* `TauCeti.BrauerGroup.crossedProductClass_mul`: pointwise multiplication of cocycles presents
-  multiplication of their Brauer classes. Its universe-polymorphic form is
-  `TauCeti.BrauerGroup.crossedProductClass_mul_eq_mk_tensorProduct`.
+* {forward}`TauCeti.CrossedProduct.tensorProductAlgEquivMatrix`: the matrix stabilization above,
+  with its entries on $`(x \cdot u_{\sigma}) \otimes 1` and $`1 \otimes (y \cdot u_{\tau})` given by
+  {forward}`TauCeti.CrossedProduct.tensorProductAlgEquivMatrix_smul_basis_tmul_one_apply` and
+  {forward}`TauCeti.CrossedProduct.tensorProductAlgEquivMatrix_one_tmul_smul_basis_apply`.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_mul`: pointwise multiplication of cocycles
+  presents multiplication of their Brauer classes. Its universe-polymorphic form is
+  {forward}`TauCeti.BrauerGroup.crossedProductClass_mul_eq_mk_tensorProduct`.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -155,8 +157,9 @@ private theorem rightLinear_one (c d : TwoCocycle K L) : rightLinear c d 1 = 1 :
   · have h' : ρ ≠ 1 * τ := by simpa using h
     rw [ite_eq_right h', ite_eq_right h]
 
-/-- The scalar identity behind the commutation of the two actions, at the entry in row `τ * κ` and
-column `κ * σ`: it is the cocycle identity for `(τ, κ, σ)`. -/
+/-- The scalar identity behind the commutation of the two actions, at the entry in row
+$`\tau \cdot \kappa` and column $`\kappa \cdot \sigma`: it is the cocycle identity for
+$`(\tau, \kappa, \sigma)`. -/
 private theorem comm_scalar (c : TwoCocycle K L) (σ τ κ : L ≃ₐ[K] L) (x y : L) :
     (τ * κ) x * c.toFun (τ * κ) σ * (y * ↑(c.toFun τ (κ * σ))⁻¹) =
       y * ↑(c.toFun τ κ)⁻¹ * τ (κ x * c.toFun κ σ) := by
@@ -167,8 +170,8 @@ private theorem comm_scalar (c : TwoCocycle K L) (σ τ κ : L ≃ₐ[K] L) (x y
 
 variable [FiniteDimensional K L]
 
-/-- Left multiplication by `leftGenerator c d σ x` selects rows: row `ρ` of the product is row
-`ρ * σ` of `M`, scaled on the left by `ρ(x) · c(ρ, σ)`. -/
+/-- Left multiplication by {lean}`leftGenerator c d σ x` selects rows: row {lean}`ρ` of the product
+is row $`\rho \cdot \sigma` of {lean}`M`, scaled on the left by $`\rho(x) \cdot c(\rho, \sigma)`. -/
 private theorem leftGenerator_mul_apply (c d : TwoCocycle K L) (σ : L ≃ₐ[K] L) (x : L)
     (M : Matrix (L ≃ₐ[K] L) (L ≃ₐ[K] L) (CrossedProduct (c * d))) (ρ υ : L ≃ₐ[K] L) :
     (leftGenerator c d σ x * M) ρ υ = inc (c * d) (ρ x * c.toFun ρ σ) * M (ρ * σ) υ := by
@@ -178,8 +181,9 @@ private theorem leftGenerator_mul_apply (c d : TwoCocycle K L) (σ : L ≃ₐ[K]
     simp [hκ]
   · simp
 
-/-- Left multiplication by `rightGenerator c d σ x` selects rows: row `ρ` of the product is row
-`σ⁻¹ * ρ` of `M`, scaled on the left by `(x · c(σ, σ⁻¹ * ρ)⁻¹) · u_σ`. -/
+/-- Left multiplication by {lean}`rightGenerator c d σ x` selects rows: row {lean}`ρ` of the product
+is row $`\sigma^{-1} \cdot \rho` of {lean}`M`, scaled on the left by
+$`(x \cdot c(\sigma, \sigma^{-1} \cdot \rho)^{-1}) \cdot u_{\sigma}`. -/
 private theorem rightGenerator_mul_apply (c d : TwoCocycle K L) (σ : L ≃ₐ[K] L) (x : L)
     (M : Matrix (L ≃ₐ[K] L) (L ≃ₐ[K] L) (CrossedProduct (c * d))) (ρ υ : L ≃ₐ[K] L) :
     (rightGenerator c d σ x * M) ρ υ =
@@ -350,8 +354,8 @@ private theorem finrank_tensorProduct_eq_matrix (c d : TwoCocycle K L) :
     finrank_eq_finrank_sq]
   ring
 
-/-- The tensor product of the crossed products for `c` and `d` is a matrix algebra over the
-crossed product for their pointwise product. -/
+/-- The tensor product of the crossed products for {lean}`c` and {lean}`d` is a matrix algebra over
+the crossed product for their pointwise product. -/
 noncomputable def tensorProductAlgEquivMatrix (c d : TwoCocycle K L) :
     CrossedProduct c ⊗[K] CrossedProduct d ≃ₐ[K]
       Matrix (L ≃ₐ[K] L) (L ≃ₐ[K] L) (CrossedProduct (c * d)) :=
@@ -361,8 +365,9 @@ noncomputable def tensorProductAlgEquivMatrix (c d : TwoCocycle K L) :
     ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (finrank_tensorProduct_eq_matrix c d)).mp hinj⟩
 
-/-- The matrix of `(x • u_σ) ⊗ 1` under `tensorProductAlgEquivMatrix`: row `ρ` is supported on
-the single column `ρ * σ`, where the entry is `ρ(x) · c(ρ, σ)`. -/
+/-- The matrix of $`(x \cdot u_{\sigma}) \otimes 1` under {name}`tensorProductAlgEquivMatrix`: row
+{lean}`ρ` is supported on the single column $`\rho \cdot \sigma`, where the entry is
+$`\rho(x) \cdot c(\rho, \sigma)`. -/
 @[simp]
 theorem tensorProductAlgEquivMatrix_smul_basis_tmul_one_apply (c d : TwoCocycle K L)
     (σ : L ≃ₐ[K] L) (x : L) (ρ τ : L ≃ₐ[K] L) :
@@ -370,8 +375,9 @@ theorem tensorProductAlgEquivMatrix_smul_basis_tmul_one_apply (c d : TwoCocycle 
       if τ = ρ * σ then inc (c * d) (ρ x * c.toFun ρ σ) else 0 := by
   simp [tensorProductAlgEquivMatrix, tensorProductToMatrix, leftAlgHom]
 
-/-- The matrix of `1 ⊗ (y • u_σ)` under `tensorProductAlgEquivMatrix`: column `τ` is supported
-on the single row `σ * τ`, where the entry is `(y · c(σ, τ)⁻¹) · u_σ`. -/
+/-- The matrix of $`1 \otimes (y \cdot u_{\sigma})` under {name}`tensorProductAlgEquivMatrix`:
+column {lean}`τ` is supported on the single row $`\sigma \cdot \tau`, where the entry is
+$`(y \cdot c(\sigma, \tau)^{-1}) \cdot u_{\sigma}`. -/
 @[simp]
 theorem tensorProductAlgEquivMatrix_one_tmul_smul_basis_apply (c d : TwoCocycle K L)
     (σ : L ≃ₐ[K] L) (y : L) (ρ τ : L ≃ₐ[K] L) :
@@ -387,10 +393,10 @@ section
 
 variable {L : Type v} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The crossed product of the pointwise product of two Galois `2`-cocycles is Brauer equivalent
-to the tensor product of the two crossed products. This is the universe-polymorphic form of
-`crossedProductClass_mul`, which can only be stated when `L` lives in the universe of `K`, the
-universe in which `BrauerGroup` carries its multiplication. -/
+/-- The crossed product of the pointwise product of two Galois $`2`-cocycles is Brauer equivalent to
+the tensor product of the two crossed products. This is the universe-polymorphic form of
+{forward}`crossedProductClass_mul`, which can only be stated when {lean}`L` lives in the universe of
+{lean}`K`, the universe in which {name}`BrauerGroup` carries its multiplication. -/
 theorem crossedProductClass_mul_eq_mk_tensorProduct (c d : TwoCocycle K L) :
     crossedProductClass (c * d) =
       mk (CSA.tensorProduct (crossedProductCSA c) (crossedProductCSA d)) := by
@@ -413,8 +419,8 @@ end
 
 variable {L : Type u} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- **Multiplication of crossed-product classes.** The pointwise product of two Galois
-`2`-cocycles presents the product of the Brauer classes presented by the two cocycles. -/
+/-- *Multiplication of crossed-product classes.* The pointwise product of two Galois
+$`2`-cocycles presents the product of the Brauer classes presented by the two cocycles. -/
 @[simp]
 theorem crossedProductClass_mul (c d : TwoCocycle K L) :
     crossedProductClass (c * d) = crossedProductClass c * crossedProductClass d := by

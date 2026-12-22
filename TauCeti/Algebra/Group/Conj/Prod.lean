@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Conjugacy classes of a product
 

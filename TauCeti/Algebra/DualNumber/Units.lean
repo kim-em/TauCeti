@@ -10,41 +10,47 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.Algebra.DualNumber.Map
 import TauCeti.RingTheory.Extension.SquareZero.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of the dual numbers modulo scalars
 
-Over a commutative ring `R`, a dual number `a + bε` is a unit exactly when `a` is, and then
-`a + bε = a (1 + (b / a) ε)`. The infinitesimal units `1 + cε` multiply by adding the
-coefficients `c` (`TauCeti.dualNumberUnit_mul`), so the map `a + bε ↦ b / a` is a homomorphism
-from the units of `R[ε]` onto the additive group of `R` whose kernel is the group `Rˣ` of scalar
-units. Hence
+Over a commutative ring $`R`, a dual number $`a + b\varepsilon` is a unit exactly when $`a` is, and
+then $`a + b\varepsilon = a(1 + (b / a)\varepsilon)`. The infinitesimal units $`1 + c\varepsilon`
+multiply by adding the coefficients $`c` ({name}`TauCeti.dualNumberUnit_mul`), so the map
+$`a + b\varepsilon \mapsto b / a` is a homomorphism from the units of $`R[\varepsilon]` onto the
+additive group of $`R` whose kernel is the group $`R^x` of scalar units. Hence
 
-  `R[ε]ˣ ⧸ Rˣ ≃* R`,
+  $`R[\varepsilon]^\times / R^\times \simeq_{*} R`,
 
-written multiplicatively, with inverse `b ↦ 1 + bε`. This is the group `1 + tR` of principal
-units of the truncated polynomial ring `R[t] ⧸ (t²)`, which measures, for instance, the units of
-`R[t] ⧸ (t²)` that do not come from `R`.
+written multiplicatively, with inverse $`b \mapsto 1 + b\varepsilon`. This is the group $`1 + tR` of
+principal units of the truncated polynomial ring $`R[t] / (t^2)`, which measures, for instance, the
+units of $`R[t] / (t^2)` that do not come from $`R`.
 
 The scalar and infinitesimal coordinates together split the full unit group.
 The splitting commutes with ring homomorphisms on the coefficients.
 
 ## Main definitions
 
-* `TauCeti.dualNumberUnitsQuotientEquiv R`: the isomorphism `R[ε]ˣ ⧸ Rˣ ≃* Multiplicative R`,
-  `a + bε ↦ b / a`.
-* `TauCeti.dualNumberUnitsMulEquiv R`: the splitting `a + bε ↦ (a, b/a)`.
+* {forward}`TauCeti.dualNumberUnitsQuotientEquiv` applied to $`R`: the isomorphism
+  $`R[\varepsilon]^\times / R^\times \simeq_{*} \operatorname{Multiplicative}(R)`,
+  $`a + b\varepsilon \mapsto b / a`.
+* {forward}`TauCeti.dualNumberUnitsMulEquiv` applied to $`R`: the splitting
+  $`a + b\varepsilon \mapsto (a, b/a)`.
 
 ## Main results
 
-* `TauCeti.isMulCommutative_units_dualNumber`: the units of `R[ε]` commute, so every subgroup of
-  `R[ε]ˣ` is normal.
-* `TauCeti.dualNumber_fst_mul_fst_inv`: the scalar part of the inverse of a unit of `R[ε]` is the
-  inverse of its scalar part.
-* `TauCeti.dualNumberUnitsQuotientEquiv_mk`: the class of a unit `u` goes to
-  `u.snd * (u⁻¹).fst`, which is `b / a` for `u = a + bε`.
-* `TauCeti.dualNumberUnitsQuotientEquiv_symm_apply`: the inverse sends `b` to the class of
-  `1 + bε`.
+* {forward}`TauCeti.isMulCommutative_units_dualNumber`: the units of $`R[\varepsilon]` commute, so
+  every subgroup of $`R[\varepsilon]^x` is normal.
+* {forward}`TauCeti.dualNumber_fst_mul_fst_inv`: the scalar part of the inverse of a unit of
+  $`R[\varepsilon]` is the inverse of its scalar part.
+* {forward}`TauCeti.dualNumberUnitsQuotientEquiv_mk`: the class of a unit $`u` goes to
+  $`\operatorname{snd}(u) \cdot \operatorname{fst}(u^{-1})`, which is $`b / a` for
+  $`u = a + b\varepsilon`.
+* {forward}`TauCeti.dualNumberUnitsQuotientEquiv_symm_apply`: the inverse sends $`b` to the class of
+  $`1 + b\varepsilon`.
 -/
 
 public section
@@ -53,14 +59,15 @@ open TrivSqZeroExt
 
 namespace TauCeti
 
-/-- The units of the dual numbers over a commutative semiring commute. Instance search does not
-find this through the commutative semiring structure of `R[ε]` unaided, so it is recorded here; it
-makes every subgroup of `R[ε]ˣ` normal. -/
+/-- The units of the dual numbers over a commutative semiring commute. Instance search does not find
+this through the commutative semiring structure of $`R[\varepsilon]` unaided, so it is recorded
+here; it makes every subgroup of $`R[\varepsilon]^x` normal. -/
 instance isMulCommutative_units_dualNumber {R : Type*} [CommSemiring R] :
     IsMulCommutative (DualNumber R)ˣ :=
   CommMagma.to_isCommutative (G := (DualNumber R)ˣ)
 
-/-- The scalar part of the inverse of a unit of `R[ε]` is the inverse of its scalar part. -/
+/-- The scalar part of the inverse of a unit of $`R[\varepsilon]` is the inverse of its scalar part.
+-/
 theorem dualNumber_fst_mul_fst_inv {R : Type*} [Semiring R] (u : (DualNumber R)ˣ) :
     fst (u : DualNumber R) * fst ((u⁻¹ : (DualNumber R)ˣ) : DualNumber R) = 1 := by
   rw [← fst_mul, Units.mul_inv, fst_one]
@@ -92,7 +99,7 @@ theorem coe_dualNumberUnitsMulEquiv_symm_apply (a : Rˣ) (b : Multiplicative R) 
     SquareZeroExtension.squareZero_ι, coe_dualNumberUnit]
   exact mul_comm _ _
 
-/-- The infinitesimal component of `a + bε` is `b/a`. -/
+/-- The infinitesimal component of $`a + b\varepsilon` is $`b/a`. -/
 @[simp]
 theorem dualNumberUnitsMulEquiv_snd (u : (DualNumber R)ˣ) :
     (dualNumberUnitsMulEquiv R u).2 = Multiplicative.ofAdd
@@ -122,14 +129,15 @@ theorem dualNumberUnitsMulEquiv_symm_one_ofAdd (a : R) :
   apply Units.ext
   simp
 
-/-- The homomorphism `a + bε ↦ b / a` from the units of `R[ε]` to the additive group of `R`. -/
+/-- The homomorphism $`a + b\varepsilon \mapsto b / a` from the units of $`R[\varepsilon]` to the
+additive group of {lean}`R`. -/
 private noncomputable def unitsSndMulFstInv : (DualNumber R)ˣ →* Multiplicative R :=
   (MonoidHom.snd _ _).comp (dualNumberUnitsMulEquiv R).toMonoidHom
 
 private theorem unitsSndMulFstInv_apply (u : (DualNumber R)ˣ) :
     unitsSndMulFstInv R u = (dualNumberUnitsMulEquiv R u).2 := rfl
 
-/-- The kernel of `a + bε ↦ b / a` is the group of scalar units. -/
+/-- The kernel of $`a + b\varepsilon \mapsto b / a` is the group of scalar units. -/
 private theorem ker_unitsSndMulFstInv :
     (unitsSndMulFstInv R).ker =
       (Units.map (algebraMap R (DualNumber R) : R →* DualNumber R)).range := by
@@ -150,20 +158,22 @@ private theorem ker_unitsSndMulFstInv :
   · rintro ⟨a, rfl⟩
     simp [algebraMap_eq_inl]
 
-/-- `b ↦ 1 + bε` is a right inverse of `a + bε ↦ b / a`. -/
+/-- $`b \mapsto 1 + b\varepsilon` is a right inverse of $`a + b\varepsilon \mapsto b / a`. -/
 private theorem unitsSndMulFstInv_dualNumberUnit (b : Multiplicative R) :
     unitsSndMulFstInv R (dualNumberUnit b.toAdd) = b := by
   simp [unitsSndMulFstInv_apply]
 
-/-- **The units of the dual numbers modulo the scalar units are the additive group of `R`.** The
-class of a unit `a + bε` goes to `b / a`, and the inverse sends `b` to the class of `1 + bε`. -/
+/-- *The units of the dual numbers modulo the scalar units are the additive group of {lean}`R`.* The
+class of a unit $`a + b\varepsilon` goes to $`b / a`, and the inverse sends $`b` to the class of
+$`1 + b\varepsilon`. -/
 noncomputable def dualNumberUnitsQuotientEquiv :
     (DualNumber R)ˣ ⧸ (Units.map (algebraMap R (DualNumber R) : R →* DualNumber R)).range ≃*
       Multiplicative R :=
   (QuotientGroup.quotientMulEquivOfEq (ker_unitsSndMulFstInv R).symm).trans
     (QuotientGroup.quotientKerEquivOfRightInverse _ _ (unitsSndMulFstInv_dualNumberUnit R))
 
-/-- The class of a unit `u = a + bε` goes to `b / a`, written as `u.snd * (u⁻¹).fst`. -/
+/-- The class of a unit $`u = a + b\varepsilon` goes to $`b / a`, written as
+$`\operatorname{snd}(u) \cdot \operatorname{fst}(u^{-1})`. -/
 @[simp]
 theorem dualNumberUnitsQuotientEquiv_mk (u : (DualNumber R)ˣ) :
     dualNumberUnitsQuotientEquiv R u = Multiplicative.ofAdd
@@ -172,15 +182,16 @@ theorem dualNumberUnitsQuotientEquiv_mk (u : (DualNumber R)ˣ) :
     QuotientGroup.quotientKerEquivOfRightInverse_apply, QuotientGroup.kerLift_mk,
     unitsSndMulFstInv_apply, dualNumberUnitsMulEquiv_snd]
 
-/-- The inverse of `TauCeti.dualNumberUnitsQuotientEquiv` sends `b` to the class of `1 + bε`. -/
+/-- The inverse of {name}`TauCeti.dualNumberUnitsQuotientEquiv` sends {lean}`b` to the class of
+$`1 + b\varepsilon`. -/
 @[simp]
 theorem dualNumberUnitsQuotientEquiv_symm_apply (b : Multiplicative R) :
     (dualNumberUnitsQuotientEquiv R).symm b = dualNumberUnit b.toAdd := by
   rw [MulEquiv.symm_apply_eq, dualNumberUnitsQuotientEquiv_mk]
   simp
 
-/-- The change from the constant equation `t` to the deformed equation `t - εu` on an
-open where `t` is a unit multiplies by the principal unit `1 - ε(u/t)`. -/
+/-- The change from the constant equation {lean}`t` to the deformed equation $`t - \varepsilon u` on
+an open where {lean}`t` is a unit multiplies by the principal unit $`1 - \varepsilon(u/t)`. -/
 theorem inl_mul_dualNumberUnit_neg_mul_inv (t : Rˣ) (u : R) :
     inl (t : R) * (dualNumberUnit (-(u * ↑t⁻¹)) : DualNumber R) =
       inl (t : R) - inr u := by

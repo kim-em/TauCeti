@@ -8,27 +8,30 @@ module
 public import Mathlib.RingTheory.Coalgebra.Hom
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of subcoalgebras
 
 This file proves that coalgebra morphisms send subcoalgebras to subcoalgebras. The underlying
 submodule of the image is the ordinary image of the underlying submodule. As with
-`CoalgHom`, the source and target need only carry `CoalgebraStruct` instances.
+{name}`CoalgHom`, the source and target need only carry {name}`CoalgebraStruct` instances.
 
 Images preserve finite generation, allowing finite subcoalgebras to be transported along
 coalgebra morphisms.
 
 ## Main declarations
 
-* `TauCeti.Subcoalgebra.map`: the image of a subcoalgebra under a coalgebra morphism.
-* `TauCeti.Subcoalgebra.mem_map`: membership in an image subcoalgebra.
-* `TauCeti.Subcoalgebra.map_finite`: finite generation is preserved by image.
+* {forward}`TauCeti.Subcoalgebra.map`: the image of a subcoalgebra under a coalgebra morphism.
+* {forward}`TauCeti.Subcoalgebra.mem_map`: membership in an image subcoalgebra.
+* {forward}`TauCeti.Subcoalgebra.map_finite`: finite generation is preserved by image.
 
 ## References
 
 This uses the standard fact that a coalgebra morphism preserves comultiplication, so the
-image of a subcoalgebra is again a subcoalgebra. See Sweedler, *Hopf Algebras*, Chapter 2.
+image of a subcoalgebra is again a subcoalgebra. See Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -82,8 +85,8 @@ theorem mem_map_of_mem (f : C →ₗc[R] D) {A : Subcoalgebra R C} {c : C} (hc :
     f c ∈ A.map f :=
   (mem_map (f := f) (A := A)).2 ⟨c, hc, rfl⟩
 
-/-- The image subcoalgebra is contained in `B` exactly when each image of an element of the
-source subcoalgebra belongs to `B`. -/
+/-- The image subcoalgebra is contained in {lean}`B` exactly when each image of an element of the
+source subcoalgebra belongs to {lean}`B`. -/
 theorem map_le_iff {f : C →ₗc[R] D} {A : Subcoalgebra R C} {B : Subcoalgebra R D} :
     A.map f ≤ B ↔ ∀ ⦃c⦄, c ∈ A → f c ∈ B := by
   rw [← toSubmodule_le_toSubmodule, map_toSubmodule, Submodule.map_le_iff_le_comap]
@@ -146,7 +149,7 @@ theorem map_finset_sup {ι : Type*} (s : Finset ι) (f : C →ₗc[R] D) (A : ι
   | empty => rw [Finset.sup_empty, Finset.sup_empty, map_bot]
   | cons i s hi ih => rw [Finset.sup_cons, Finset.sup_cons, map_sup, ih]
 
-/-- The image of a finitely generated subcoalgebra is finitely generated as an `R`-module. -/
+/-- The image of a finitely generated subcoalgebra is finitely generated as an {lean}`R`-module. -/
 theorem map_finite (f : C →ₗc[R] D) (A : Subcoalgebra R C)
     [Module.Finite R A.toSubmodule] : Module.Finite R (A.map f).toSubmodule := by
   rw [map_toSubmodule]

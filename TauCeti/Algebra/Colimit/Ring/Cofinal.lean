@@ -9,14 +9,18 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.Algebra.Colimit.Ring
 import Mathlib.CategoryTheory.Filtered.Final
 import TauCeti.Algebra.Category.Ring.DirectLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of directed colimits of rings to cofinal subsets
 
-`TauCeti.Ring.DirectLimit.mapSubtype` compares the colimit over any subset with the full colimit
-and preserves the canonical maps from the retained stages. For a cofinal subset of a directed
-system, `TauCeti.Ring.DirectLimit.ringEquivOfIsCofinal` identifies the two colimits by Mathlib's
-`Functor.Final.isColimitWhiskerEquiv`.
+{forward}`TauCeti.Ring.DirectLimit.mapSubtype` compares the colimit over any subset with the full
+colimit and preserves the canonical maps from the retained stages. For a cofinal subset of a
+directed system, {forward}`TauCeti.Ring.DirectLimit.ringEquivOfIsCofinal` identifies the two
+colimits by Mathlib's
+{name (full := CategoryTheory.Functor.Final.isColimitWhiskerEquiv)}`Functor.Final.isColimitWhiskerEquiv`.
 -/
 
 public section
@@ -51,7 +55,7 @@ theorem mapSubtype_comp_of (i : s) :
 
 variable [IsDirectedOrder ι] [DirectedSystem G (f · · ·)]
 
-/-- The canonical comparison from a cofinal subsystem is an isomorphism in `CommRingCat`. -/
+/-- The canonical comparison from a cofinal subsystem is an isomorphism in {name}`CommRingCat`. -/
 theorem isIso_ofHom_mapSubtype_of_isCofinal (hs : IsCofinal s) :
     IsIso (CommRingCat.ofHom (mapSubtype (f := f) (s := s))) := by
   let ιs := (OrderEmbedding.subtype (· ∈ s)).monotone.functor

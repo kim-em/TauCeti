@@ -8,26 +8,30 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.LinearAlgebra.Pi
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decompositions of finite products of graded modules
 
-If finitely many modules `M i` are internal direct sums of submodules `ℳ i k`, then their product
-`∀ i, M i` is the internal direct sum of the products of the pieces of each degree, the submodules
-`Submodule.pi Set.univ fun i ↦ ℳ i k`: the part of degree `k` of a family is the family of the
-parts of degree `k` of its coordinates. A finite product of bigraded complexes, such as the smooth
-forms on a finite disjoint union of complex manifolds with their decomposition by type, is
-decomposed in this way.
+If finitely many modules $`M(i)` are internal direct sums of submodules $`\mathcal{M} i k`, then
+their product $`\forall i,\ M(i)` is the internal direct sum of the products of the pieces of each
+degree, the submodules {name}`Submodule.pi` of the pieces $`\mathcal{M} i k` over all $`i`: the part
+of degree $`k` of a family is the family of the parts of degree $`k` of its coordinates. A finite
+product of bigraded complexes, such as the smooth forms on a finite disjoint union of complex
+manifolds with their decomposition by type, is decomposed in this way.
 
 ## Main definitions
 
-* `TauCeti.DirectSum.Decomposition.pi`: the decomposition of a finite product of graded modules.
+* {forward}`TauCeti.DirectSum.Decomposition.pi`: the decomposition of a finite product of graded
+  modules.
 
 ## Main results
 
-* `TauCeti.DirectSum.coe_decompose_pi_apply`: for any decomposition of a product into the
-  products of the pieces, the coordinates of the part of degree `k` of a family are the parts of
-  degree `k` of its coordinates.
+* {forward}`TauCeti.DirectSum.coe_decompose_pi_apply`: for any decomposition of a product into the
+  products of the pieces, the coordinates of the part of degree $`k` of a family are the parts of
+  degree $`k` of its coordinates.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace TauCeti.DirectSum
 variable {ι κ R : Type*} [Semiring R] [DecidableEq κ] {M : ι → Type*} [∀ i, AddCommMonoid (M i)]
   [∀ i, Module R (M i)] (ℳ : ∀ i, κ → Submodule R (M i)) [∀ i, Decomposition (ℳ i)]
 
-/-- The decomposition of a finite product of graded modules: the part of degree `k` of a family is
-the family of the parts of degree `k` of its coordinates. -/
+/-- The decomposition of a finite product of graded modules: the part of degree $`k` of a family is
+the family of the parts of degree $`k` of its coordinates. -/
 noncomputable instance Decomposition.pi [Finite ι] :
     Decomposition fun k ↦ Submodule.pi Set.univ fun i ↦ ℳ i k :=
   letI := Fintype.ofFinite ι
@@ -63,8 +67,8 @@ noncomputable instance Decomposition.pi [Finite ι] :
       exact Subtype.ext (by simp [Finset.univ_sum_single]))
 
 /-- For any decomposition of a product of graded modules into the products of the pieces of each
-degree, the coordinates of the part of degree `k` of a family are the parts of degree `k` of its
-coordinates. -/
+degree, the coordinates of the part of degree {lean}`k` of a family are the parts of degree
+{lean}`k` of its coordinates. -/
 @[simp]
 theorem coe_decompose_pi_apply [Decomposition fun k ↦ Submodule.pi Set.univ fun i ↦ ℳ i k]
     (x : ∀ i, M i) (k : κ) (i : ι) :

@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Coalgebra.MulOpposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coalgebra lemmas for multiplicative opposites
 
-For an `R`-coalgebra `A` equipped with Mathlib's coalgebra structure on `Aᵐᵒᵖ`
-(`Mathlib.RingTheory.Coalgebra.MulOpposite`), this file records `@[simp]` evaluation lemmas for
-`Coalgebra.comul` and `Coalgebra.counit` on `MulOpposite.op`, the comultiplication transport
-`MulOpposite.comul_opLinearEquiv_symm`, the cocommutativity instance `MulOpposite.instIsCocomm`, and
-`Coalgebra.Repr.op` for mapping finite coproduct representations into `Aᵐᵒᵖ`.
+For an $`R`-coalgebra $`A` equipped with Mathlib's coalgebra structure on $`A^{mop}`
+({module}`Mathlib.RingTheory.Coalgebra.MulOpposite`), this file records {attr}`@[simp]` evaluation
+lemmas for {name}`Coalgebra.comul` and {name}`Coalgebra.counit` on {name}`MulOpposite.op`, the
+comultiplication transport {forward}`MulOpposite.comul_opLinearEquiv_symm`, the cocommutativity
+instance {forward}`MulOpposite.instIsCocomm`, and {forward}`Coalgebra.Repr.op` for mapping finite
+coproduct representations into $`A^{mop}`.
 -/
 
 public section
@@ -41,7 +45,7 @@ theorem counit_apply [CoalgebraStruct R A] (x : Aᵐᵒᵖ) :
     Coalgebra.counit (R := R) x = Coalgebra.counit (R := R) x.unop :=
   rfl
 
-/-- Comultiplication commutes with `(MulOpposite.opLinearEquiv R).symm`. -/
+/-- Comultiplication commutes with {lean}`(MulOpposite.opLinearEquiv R (M := A)).symm`. -/
 theorem comul_opLinearEquiv_symm [CoalgebraStruct R A] (x : Aᵐᵒᵖ) :
     Coalgebra.comul (R := R) ((opLinearEquiv R).symm x) =
       TensorProduct.map (opLinearEquiv R).symm.toLinearMap
@@ -63,7 +67,8 @@ namespace Coalgebra.Repr
 
 variable {R A ι : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [CoalgebraStruct R A]
 
-/-- Maps both legs of a finite coproduct representation to the multiplicative opposite `Aᵐᵒᵖ`. -/
+/-- Maps both legs of a finite coproduct representation to the multiplicative opposite $`A^{mop}`.
+-/
 def op {a : A} (r : Coalgebra.Repr R a ι) : Coalgebra.Repr R (MulOpposite.op a) ι where
   index := r.index
   left i := MulOpposite.op (r.left i)

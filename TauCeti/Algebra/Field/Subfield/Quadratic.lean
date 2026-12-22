@@ -8,13 +8,14 @@ module
 public import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Vanishing cross terms over subfields
 
-If `x²`, `a`, and `b` lie in a subfield but `x` does not, the square of `a + b * x` lies in
-that subfield exactly when `a * b = 0`, provided the ambient field has characteristic different
-from two.
-This criterion is used in square-class descent through quadratic extensions.
+If $`x^2`, $`a`, and $`b` lie in a subfield but $`x` does not, the square of $`a + b \cdot x` lies
+in that subfield exactly when $`a \cdot b = 0`, provided the ambient field has characteristic
+different from two. This criterion is used in square-class descent through quadratic extensions.
 -/
 
 public section
@@ -23,10 +24,11 @@ namespace TauCeti
 
 variable {L : Type*} [Field L]
 
-/-- **Vanishing cross term in a quadratic step.** If `x² ∈ F` but `x ∉ F`, then for `a, b ∈ F`
-the square `(a + b * x) ^ 2` lies in `F` exactly when its cross term vanishes: `a * b = 0`.
-Characteristic not two enters through `2 ≠ 0` in `L`. It holds for an arbitrary subfield `F` of
-`L`; no ambient base field or algebra tower is needed. -/
+/-- *Vanishing cross term in a quadratic step.* If $`x^2 \in F` but $`x \notin F`, then for
+$`a, b \in F` the square $`(a + b \cdot x)^2` lies in {lean}`F` exactly when its cross term
+vanishes: $`a \cdot b = 0`. Characteristic not two enters through $`2 \ne 0` in {lean}`L`. It holds
+for an arbitrary subfield {lean}`F` of {lean}`L`; no ambient base field or algebra tower is needed.
+-/
 theorem add_mul_sq_mem_iff_mul_eq_zero {S : Type*} [SetLike S L] [SubfieldClass S L] {F : S}
     {x : L} (hx2 : x ^ 2 ∈ F) (hxF : x ∉ F) [NeZero (2 : L)] {a b : L} (ha : a ∈ F)
     (hb : b ∈ F) : (a + b * x) ^ 2 ∈ F ↔ a * b = 0 := by

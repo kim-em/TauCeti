@@ -8,47 +8,56 @@ module
 public import TauCeti.Algebra.CrossedProduct.Cohomology
 public import TauCeti.FieldTheory.GaloisCohomology.Cyclic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CarryCocycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cyclic cocycles and the powers of `u_g`
+# Cyclic cocycles and the powers of $`u_g`
 
-Let `L` be a commutative `K`-algebra and `g` an automorphism of `L/K`. A `2`-cocycle `c` of
-`Aut_K(L)` with values in `Lˣ` has the **carry values** of `b ∈ Kˣ` at `g` below `d` if
+Let $`L` be a commutative $`K`-algebra and $`g` an automorphism of $`L/K`. A $`2`-cocycle $`c` of
+$`\operatorname{Aut}_K(L)` with values in $`L^x` has the *carry values* of $`b \in K^x` at $`g`
+below $`d` if
 
-`c(gⁱ, gʲ) = b` if `i + j ≥ d`, and `1` otherwise, for `0 ≤ i, j < d`.
+$`c(g^i, g^j) = b` if $`i + j \ge d`, and $`1` otherwise, for $`0 \le i, j < d`.
 
-In the crossed product of such a cocycle, `u_1 = 1` when `d > 0`, the powers of `u_g` below `d`
-are the basis elements `u_{gᵏ}`, and `u_g ^ d = b` when `d > 1` and `g ^ d = 1`. When `g` has
-order `d > 1` and generates `Aut_K(L)`, the crossed product is therefore generated over `L` by
-`u_g`, with `u_g ^ d = b` and `u_g x = g(x) u_g`: classically, it is the cyclic algebra
-`(L/K, g, b)`.
+In the crossed product of such a cocycle, $`u_1 = 1` when $`d > 0`, the powers of $`u_g` below $`d`
+are the basis elements $`u_{g^k}`, and $`u_g^d = b` when $`d > 1` and $`g^d = 1`. When $`g` has
+order $`d > 1` and generates $`\operatorname{Aut}_K(L)`, the crossed product is therefore generated
+over $`L` by $`u_g`, with $`u_g^d = b` and $`u_g x = g(x) u_g`: classically, it is the cyclic
+algebra $`(L/K, g, b)`.
 
-For a generator `g` of `Aut_K(L)`, the **cyclic cocycle** `TauCeti.TwoCocycle.cyclic hg b` has the
-carry values of `b` at `g` below `orderOf g` (`TauCeti.TwoCocycle.cyclic_toFun_pow`). It is `b`
-raised to the carry `TauCeti.ContCohomology.characterCarry χ` of the character `χ` of `Aut_K(L)`
-sending `g` to `1 / orderOf g`, so its cocycle identity is that of the carry
-(`TauCeti.ContCohomology.characterCarry_mul_add`). For `K L : Type` and `L/K` a finite field
-extension, its class in `H²(Gal(L/K), Lˣ)` is the class `TauCeti.cyclicClass` of `b` at `g`
-(`TauCeti.TwoCocycle.cohomologyClass_cyclic`).
+For a generator $`g` of $`\operatorname{Aut}_K(L)`, the *cyclic cocycle*
+{forward}`TauCeti.TwoCocycle.cyclic` of $`hg` and $`b` has the carry values of $`b` at $`g` below
+$`\operatorname{orderOf}(g)` ({forward}`TauCeti.TwoCocycle.cyclic_toFun_pow`). It is $`b` raised to
+the carry $`\operatorname{characterCarry}(\chi)` of the character $`\chi` of
+$`\operatorname{Aut}_K(L)` sending $`g` to $`1 / \operatorname{orderOf}(g)`, so its cocycle identity
+is that of the carry ({name}`TauCeti.ContCohomology.characterCarry_mul_add`). For $`K` and $`L`
+in {lean}`Type` and $`L/K` a finite field extension, its class in
+$`H^2(\operatorname{Gal}(L/K), L^x)` is the class {name}`TauCeti.cyclicClass` of $`b` at $`g`
+({forward}`TauCeti.TwoCocycle.cohomologyClass_cyclic`).
 
 ## Main definitions
 
-* `TauCeti.TwoCocycle.cyclic hg`: the cyclic cocycle of `b ∈ Kˣ` at a generator `g` of
-  `Aut_K(L)`, as a homomorphism `Kˣ →* TwoCocycle K L`.
+* {forward}`TauCeti.TwoCocycle.cyclic` applied to $`hg`: the cyclic cocycle of $`b \in K^x` at a
+  generator $`g` of $`\operatorname{Aut}_K(L)`, as a homomorphism of monoids from $`K^x` to
+  {name}`TauCeti.TwoCocycle` of $`K` and $`L`.
 
 ## Main results
 
-* `TauCeti.TwoCocycle.cyclic_toFun_pow`: the cyclic cocycle of `b` has the carry values of `b` at
-  `g` below `orderOf g`.
-* `TauCeti.TwoCocycle.cohomologyClass_cyclic`: its class is the cyclic class of `b` at `g`.
-* `TauCeti.CrossedProduct.basis_one_eq_one_of_carry`, `TauCeti.CrossedProduct.basis_pow_of_lt`,
-  `TauCeti.CrossedProduct.basis_pow_eq_algebraMap`: for a cocycle with the carry values of `b` at
-  `g` below `d`, `u_1 = 1` when `0 < d`, `u_g ^ k = u_{gᵏ}` for `k < d`, and `u_g ^ d = b` when
-  `1 < d` and `g ^ d = 1`.
+* {forward}`TauCeti.TwoCocycle.cyclic_toFun_pow`: the cyclic cocycle of $`b` has the carry values of
+  $`b` at $`g` below $`\operatorname{orderOf}(g)`.
+* {forward}`TauCeti.TwoCocycle.cohomologyClass_cyclic`: its class is the cyclic class of $`b` at
+  $`g`.
+* {forward}`TauCeti.CrossedProduct.basis_one_eq_one_of_carry`,
+  {forward}`TauCeti.CrossedProduct.basis_pow_of_lt`,
+  {forward}`TauCeti.CrossedProduct.basis_pow_eq_algebraMap`: for a cocycle with the carry values of
+  $`b` at $`g` below $`d`, $`u_1 = 1` when $`0 < d`, $`u_g^k = u_{g^k}` for $`k < d`, and
+  $`u_g^d = b` when $`1 < d` and $`g^d = 1`.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §2.5 and §4.7.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §2.5 and §4.7.
 -/
 
 public section
@@ -67,10 +76,11 @@ namespace TwoCocycle
 
 variable {g : L ≃ₐ[K] L} (hg : ∀ σ, σ ∈ Subgroup.zpowers g)
 
-/-- **The cyclic cocycle** of `b ∈ Kˣ` at a generator `g` of `Aut_K(L)`: `b` raised to the carry of
-the character of `Aut_K(L)` sending `g` to `1 / orderOf g`. At `(gⁱ, gʲ)` with
-`0 ≤ i, j < orderOf g`, it is `b` if `i + j ≥ orderOf g` and `1` otherwise (`cyclic_toFun_pow`).
-It is multiplicative in `b`, a homomorphism `Kˣ →* TwoCocycle K L`. -/
+/-- *The cyclic cocycle* of $`b \in K^x` at a generator {lean}`g` of $`\operatorname{Aut}_K(L)`:
+$`b` raised to the carry of the character of $`\operatorname{Aut}_K(L)` sending {lean}`g` to
+{lean}`1 / orderOf g`. At $`(g^i, g^j)` with $`0 \le i, j < \operatorname{orderOf}(g)`, it is $`b`
+if $`i + j \ge \operatorname{orderOf}(g)` and $`1` otherwise ({forward}`cyclic_toFun_pow`). It is
+multiplicative in $`b`, a homomorphism {lean}`Kˣ →* TwoCocycle K L`. -/
 def cyclic : Kˣ →* TwoCocycle K L where
   toFun b :=
     { toFun σ τ := Units.map (algebraMap K L : K →* L) b ^ characterCarry
@@ -89,8 +99,9 @@ def cyclic : Kˣ →* TwoCocycle K L where
   map_one' := TwoCocycle.ext <| funext₂ fun σ τ ↦ by simp
   map_mul' a b := TwoCocycle.ext <| funext₂ fun σ τ ↦ by simp [mul_zpow]
 
-/-- **The values of the cyclic cocycle**: for `0 ≤ i, j < orderOf g`, the cyclic cocycle of `b` at
-`(gⁱ, gʲ)` is `b` if `i + j ≥ orderOf g` and `1` otherwise. -/
+/-- *The values of the cyclic cocycle*: for $`0 \le i, j < \operatorname{orderOf}(g)`, the cyclic
+cocycle of {lean}`b` at $`(g^i, g^j)` is {lean}`b` if {lean}`i + j ≥ orderOf g` and $`1` otherwise.
+-/
 @[simp]
 theorem cyclic_toFun_pow (b : Kˣ) {i j : ℕ} (hi : i < orderOf g) (hj : j < orderOf g) :
     (cyclic hg b).toFun (g ^ i) (g ^ j) =
@@ -110,14 +121,14 @@ variable {c : TwoCocycle K L} {g : L ≃ₐ[K] L} {d : ℕ} {b : Kˣ}
     if d ≤ i + j then Units.map (algebraMap K L : K →* L) b else 1)
 include hc
 
-/-- A cocycle with the carry values of `b` at `g` below `d > 0` is normalized, `c(1, 1) = 1`: this
-is its value at `(g ^ 0, g ^ 0)`. So `u_1 = 1`. -/
+/-- A cocycle with the carry values of {lean}`b` at {lean}`g` below $`d > 0` is normalized,
+$`c(1, 1) = 1`: this is its value at $`(g^0, g^0)`. So $`u_1 = 1`. -/
 theorem basis_one_eq_one_of_carry (hd : 0 < d) : basis c 1 = 1 := by
   have h : c.toFun 1 1 = 1 := by simpa [hd.ne'] using hc 0 0 hd hd
   rw [basis_one, h, Units.val_one, map_one]
 
-/-- For a cocycle with the carry values of `b` at `g` below `d`, the powers of `u_g` below `d` are
-the basis elements `u_{g ^ k}`. -/
+/-- For a cocycle with the carry values of {lean}`b` at {lean}`g` below {lean}`d`, the powers of
+$`u_g` below {lean}`d` are the basis elements $`u_{g^k}`. -/
 theorem basis_pow_of_lt {k : ℕ} (hk : k < d) : basis c g ^ k = basis c (g ^ k) := by
   induction k with
   | zero => rw [pow_zero, pow_zero, basis_one_eq_one_of_carry hc hk]
@@ -128,8 +139,8 @@ theorem basis_pow_of_lt {k : ℕ} (hk : k < d) : basis c g ^ k = basis c (g ^ k)
     rw [pow_succ, ih (by omega), basis_mul_basis, h, ← pow_succ]
     simp
 
-/-- For a cocycle with the carry values of `b` at `g` below `d > 1`, where `g ^ d = 1`, the
-`d`-th power of `u_g` is `b`. -/
+/-- For a cocycle with the carry values of {lean}`b` at {lean}`g` below $`d > 1`, where $`g^d = 1`,
+the {lean}`d`-th power of $`u_g` is {lean}`b`. -/
 theorem basis_pow_eq_algebraMap (hd : 1 < d) (hgd : g ^ d = 1) :
     basis c g ^ d = algebraMap K (CrossedProduct c) b := by
   obtain ⟨k, rfl⟩ : ∃ k, d = k + 1 := ⟨d - 1, by omega⟩
@@ -151,9 +162,10 @@ variable {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
 
 namespace TwoCocycle
 
-/-- **The cyclic cocycle represents the cyclic class**: the class of the cyclic cocycle of `b` in
-`H²(Gal(L/K), Lˣ)` is the class `TauCeti.cyclicClass` of `b` at `g`, the image of `b` under
-two-periodicity of the cohomology of the cyclic group `Gal(L/K)`. -/
+/-- *The cyclic cocycle represents the cyclic class*: the class of the cyclic cocycle of {lean}`b`
+in $`H^2(\operatorname{Gal}(L/K), L^x)` is the class {name}`TauCeti.cyclicClass` of {lean}`b` at
+{lean}`g`, the image of {lean}`b` under two-periodicity of the cohomology of the cyclic group
+$`\operatorname{Gal}(L/K)`. -/
 theorem cohomologyClass_cyclic (b : Kˣ) :
     (cyclic hg b).cohomologyClass = cyclicClass hg (Additive.ofMul b) := by
   rw [cohomologyClass_def]

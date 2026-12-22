@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Group.Action.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions of list products
 
 Evaluation of a list product and its inverse in a monoid or group action as a right fold and a
-left fold of inverse actions (`List.prod_smul`, `List.inv_prod_smul`).
+left fold of inverse actions ({forward}`List.prod_smul`, {forward}`List.inv_prod_smul`).
 -/
 
 public section

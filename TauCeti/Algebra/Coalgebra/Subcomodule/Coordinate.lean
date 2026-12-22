@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate subcomodules
@@ -18,12 +21,12 @@ uses the universal coaction and requires no separation hypothesis on algebra-val
 
 ## Main declarations
 
-* `Module.Basis.coordinateSpanIsStable`: the coefficient-vanishing condition for a basis
+* {forward}`Module.Basis.coordinateSpanIsStable`: the coefficient-vanishing condition for a basis
   subset.
-* `Module.Basis.coordinateSpanSubcomodule`: the coordinate span as a subcomodule.
-* `Module.Basis.exists_subcomodule_toSubmodule_eq_span_iff_coordinateSpanIsStable`: the
+* {forward}`Module.Basis.coordinateSpanSubcomodule`: the coordinate span as a subcomodule.
+* {forward}`Module.Basis.exists_subcomodule_toSubmodule_eq_span_iff_coordinateSpanIsStable`: the
   coefficient criterion is also necessary.
-* `Module.Basis.weightCoordinateSpanIsStable_iff_blockTriangular`: every upper weight
+* {forward}`Module.Basis.weightCoordinateSpanIsStable_iff_blockTriangular`: every upper weight
   filtration step is stable exactly when the coefficient matrix is block triangular by weight.
 -/
 
@@ -43,8 +46,9 @@ variable [CommSemiring R]
 variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- The coefficient-matrix condition saying that the span of the basis vectors indexed by `s`
-is stable under the coaction. A column indexed by `j ∈ s` has no entry in a row outside `s`. -/
+/-- The coefficient-matrix condition saying that the span of the basis vectors indexed by {lean}`s`
+is stable under the coaction. A column indexed by $`j \in s` has no entry in a row outside
+{lean}`s`. -/
 def coordinateSpanIsStable (b : Basis ι R M) (s : Set ι) : Prop :=
   ∀ i, i ∉ s → ∀ j, j ∈ s → coefficientMatrix (C := C) b i j = 0
 
@@ -154,7 +158,7 @@ def weightCoordinateSpanIsStable (b : Basis ι R M) (weight : ι → α) : Prop 
 
 /-- The upper weight-filtration steps are stable exactly when the coefficient matrix is block
 triangular with respect to the opposite weight order. The opposite order records that a column
-of weight `r` may only have rows of weight at least `r`. -/
+of weight $`r` may only have rows of weight at least $`r`. -/
 @[simp]
 theorem weightCoordinateSpanIsStable_iff_blockTriangular (b : Basis ι R M) (weight : ι → α) :
     b.weightCoordinateSpanIsStable (C := C) weight ↔

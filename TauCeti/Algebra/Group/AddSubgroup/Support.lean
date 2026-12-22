@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Notation.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroup invariance on the support of a function
 
-If a function to a type with zero is invariant under translation by an additive subgroup `H` at
-every point of its support, then it is invariant under `H` everywhere: if `x` is outside the
-support but `x + u` is inside it, translating back by `-u ∈ H` would put `x` in the support.
+If a function to a type with zero is invariant under translation by an additive subgroup $`H` at
+every point of its support, then it is invariant under $`H` everywhere: if $`x` is outside the
+support but $`x + u` is inside it, translating back by $`-u \in H` would put $`x` in the support.
 
 ## Main results
 
-* `AddSubgroup.add_eq_of_add_eq_on_support`: invariance on the support implies invariance
+* {forward}`AddSubgroup.add_eq_of_add_eq_on_support`: invariance on the support implies invariance
   everywhere.
 -/
 

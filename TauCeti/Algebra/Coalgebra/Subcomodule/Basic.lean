@@ -9,70 +9,79 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomodules
 
-This file defines subcomodules of a right comodule as submodules whose elements have
-coaction in the tensor product of the submodule with the coalgebra. It is deliberately a
-lightweight predicate-style API: over a general commutative semiring, the map
-`N ⊗ C → M ⊗ C` need not be known injective, so the induced comodule structure on `N` is
-not registered here.
+This file defines subcomodules of a right comodule as submodules whose elements have coaction in the
+tensor product of the submodule with the coalgebra. It is deliberately a lightweight predicate-style
+API: over a general commutative semiring, the map $`N \otimes C \to M \otimes C` need not be known
+injective, so the induced comodule structure on $`N` is not registered here.
 
-Finite generation of a subcomodule is expressed by `Module.Finite R N.toSubmodule`;
-images under comodule morphisms preserve this property. Over a commutative ring, subcomodules of
-a comodule with additive inverses are closed under negation, so their subtypes are additive
-groups.
+Finite generation of a subcomodule is expressed by {name}`Module.Finite` over $`R` of the submodule
+{forward}`TauCeti.Subcomodule.toSubmodule` of $`N`; images under comodule morphisms preserve this
+property. Over a commutative ring, subcomodules of a comodule with additive inverses are closed
+under negation, so their subtypes are additive groups.
 
 ## Main definitions
 
-* `TauCeti.Subcomodule`: a submodule stable under the coaction.
-* `TauCeti.Subcomodule.toSubmodule`: the underlying submodule.
-* `TauCeti.Subcomodule.toSubmoduleEquiv`: the linear equivalence between a subcomodule and its
-  underlying submodule.
-* `TauCeti.Subcomodule.finite`: subcomodules of noetherian modules are finite.
-* `TauCeti.Subcomodule.instModuleFinite`: the same finiteness for the subtype of a subcomodule.
-* `TauCeti.Subcomodule.ext` and `TauCeti.Subcomodule.coact_mem`: subcomodules are determined by
-  their elements, and the coaction of an element lies in the tensor product of the subcomodule
-  with the coalgebra.
-* `TauCeti.Subcomodule.rid_lTensor_coact_mem`: a subcomodule is stable under contracting the
-  coaction against a linear functional on the coalgebra.
-* `TauCeti.Subcomodule.ofSubmodule`: build a subcomodule from a submodule and the tensor-product
-  stability condition.
-* `⊤` and `⊥`: the full and zero subcomodules, which bound the order of subcomodules.
-* `TauCeti.Subcomodule.toSubmodule_eq_top` and `TauCeti.Subcomodule.toSubmodule_eq_bot`: the
-  underlying submodule detects the extreme subcomodules.
-* `TauCeti.Subcomodule.ne_bot_iff`: a subcomodule is nonzero exactly when it contains a nonzero
-  vector.
-* `TauCeti.Subcomodule.nontrivial_iff`: the subcomodule lattice is nontrivial if and only if the
-  comodule is nontrivial.
-* `TauCeti.Subcomodule.isSimpleOrder_of_transitive`: a family of maps that preserves every
+* {forward}`TauCeti.Subcomodule`: a submodule stable under the coaction.
+* {forward}`TauCeti.Subcomodule.toSubmodule`: the underlying submodule.
+* {forward}`TauCeti.Subcomodule.toSubmoduleEquiv`: the linear equivalence between a subcomodule and
+  its underlying submodule.
+* {forward}`TauCeti.Subcomodule.finite`: subcomodules of noetherian modules are finite.
+* {forward}`TauCeti.Subcomodule.instModuleFinite`: the same finiteness for the subtype of a
+  subcomodule.
+* {forward}`TauCeti.Subcomodule.ext` and {forward}`TauCeti.Subcomodule.coact_mem`: subcomodules are
+  determined by their elements, and the coaction of an element lies in the tensor product of the
+  subcomodule with the coalgebra.
+* {forward}`TauCeti.Subcomodule.rid_lTensor_coact_mem`: a subcomodule is stable under contracting
+  the coaction against a linear functional on the coalgebra.
+* {forward}`TauCeti.Subcomodule.ofSubmodule`: build a subcomodule from a submodule and the
+  tensor-product stability condition.
+* $`\top` and $`\bot`: the full and zero subcomodules, which bound the order of subcomodules.
+* {forward}`TauCeti.Subcomodule.toSubmodule_eq_top` and
+  {forward}`TauCeti.Subcomodule.toSubmodule_eq_bot`: the underlying submodule detects the extreme
+  subcomodules.
+* {forward}`TauCeti.Subcomodule.ne_bot_iff`: a subcomodule is nonzero exactly when it contains a
+  nonzero vector.
+* {forward}`TauCeti.Subcomodule.nontrivial_iff`: the subcomodule lattice is nontrivial if and only
+  if the comodule is nontrivial.
+* {forward}`TauCeti.Subcomodule.isSimpleOrder_of_transitive`: a family of maps that preserves every
   subcomodule and acts transitively on nonzero vectors makes the subcomodule lattice simple.
-* `TauCeti.Comodule.nontrivial_of_isSimpleOrder` and
-  `Module.Basis.index_nonempty_of_isSimpleOrder`: every simple comodule is nontrivial, and every
-  basis of a simple comodule has a nonempty index type.
-* `TauCeti.Subcomodule.map`: the image of a subcomodule under a comodule morphism.
-* `TauCeti.Subcomodule.mem_map`, `TauCeti.Subcomodule.map_le_iff`, `TauCeti.Subcomodule.map_mono`,
-  `TauCeti.Subcomodule.map_bot`, `TauCeti.Subcomodule.map_id` and `TauCeti.Subcomodule.map_map`:
-  membership in an image, and the order and functoriality properties of `map`.
-* `TauCeti.Subcomodule.map_finite`: images preserve finite generation of the underlying
+* {forward}`TauCeti.Comodule.nontrivial_of_isSimpleOrder` and
+  {forward}`Module.Basis.index_nonempty_of_isSimpleOrder`: every simple comodule is nontrivial, and
+  every basis of a simple comodule has a nonempty index type.
+* {forward}`TauCeti.Subcomodule.map`: the image of a subcomodule under a comodule morphism.
+* {forward}`TauCeti.Subcomodule.mem_map`, {forward}`TauCeti.Subcomodule.map_le_iff`,
+  {forward}`TauCeti.Subcomodule.map_mono`, {forward}`TauCeti.Subcomodule.map_bot`,
+  {forward}`TauCeti.Subcomodule.map_id` and {forward}`TauCeti.Subcomodule.map_map`: membership in an
+  image, and the order and functoriality properties of
+  {forward (full := TauCeti.Subcomodule.map)}`map`.
+* {forward}`TauCeti.Subcomodule.map_finite`: images preserve finite generation of the underlying
   submodule.
-* `TauCeti.Comodule.Hom.range`: the image subcomodule of a comodule morphism.
-* `TauCeti.Comodule.Hom.range_toSubmodule`, `TauCeti.Comodule.Hom.mem_range` and
-  `TauCeti.Comodule.Hom.range_le_iff`: the underlying submodule, membership and order
+* {forward}`TauCeti.Comodule.Hom.range`: the image subcomodule of a comodule morphism.
+* {forward}`TauCeti.Comodule.Hom.range_toSubmodule`, {forward}`TauCeti.Comodule.Hom.mem_range` and
+  {forward}`TauCeti.Comodule.Hom.range_le_iff`: the underlying submodule, membership and order
   characterisation of the range.
-* `TauCeti.Comodule.Hom.range_finite`: ranges of morphisms out of finite modules are finite.
-* `TauCeti.Comodule.Hom.range_eq_top_of_ne_zero`: a nonzero morphism into a simple comodule has
-  full range.
-* The instance `AddSubgroupClass (Subcomodule R C M) M` over a commutative ring and an additive
-  group `M`: the subtype of a subcomodule is an additive group.
+* {forward}`TauCeti.Comodule.Hom.range_finite`: ranges of morphisms out of finite modules are
+  finite.
+* {forward}`TauCeti.Comodule.Hom.range_eq_top_of_ne_zero`: a nonzero morphism into a simple comodule
+  has full range.
+* The instance {name}`AddSubgroupClass` for {forward}`TauCeti.Subcomodule` $`R`, $`C`, $`M` in $`M`
+  over a commutative ring and an additive group $`M`: the subtype of a subcomodule is an additive
+  group.
 
 ## References
 
-This follows the standard definition of a subcomodule: `N ≤ M` satisfies
-`ρ(N) ⊆ N ⊗ C`. See Sweedler, *Hopf Algebras*, Chapter 2.
+This follows the standard definition of a subcomodule: $`N \le M` satisfies
+$`\rho(N) \subseteq N \otimes C`. See Sweedler, _Hopf Algebras_, Chapter 2.
 
-The lightweight range-based API follows the pattern of `TauCeti.Subcoalgebra`.
+The lightweight range-based API follows the pattern of
+{name (scope := "TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic")}`TauCeti.Subcoalgebra`.
 -/
 
 public section
@@ -88,14 +97,15 @@ variable [CommSemiring R]
 variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- A subcomodule of a right `C`-comodule `M`.
+/-- A subcomodule of a right {lean}`C`-comodule {lean}`M`.
 
-It is an `R`-submodule `carrier` such that the coaction of every element of `carrier` lies in
-the range of `carrier ⊗ C → M ⊗ C`. -/
+It is an {lean}`R`-submodule {forward (full := TauCeti.Subcomodule.carrier)}`carrier` such that the
+coaction of every element of {forward (full := TauCeti.Subcomodule.carrier)}`carrier` lies in the
+range of $`\operatorname{carrier} \otimes C \to M \otimes C`. -/
 structure Subcomodule where
   /-- The underlying submodule of a subcomodule. -/
   carrier : Submodule R M
-  /-- The coaction of an element of the submodule lies in its tensor product with `C`. -/
+  /-- The coaction of an element of the submodule lies in its tensor product with {lean}`C`. -/
   coact_mem' :
     ∀ ⦃m : M⦄, m ∈ carrier →
       Comodule.coact (R := R) (C := C) (M := M) m ∈
@@ -160,14 +170,14 @@ theorem coe_toSubmoduleEquiv_symm_apply (N : Subcomodule R C M) (x : N.toSubmodu
     ((N.toSubmoduleEquiv.symm x : N) : M) = x := by
   rfl
 
-/-- A subcomodule of a noetherian module is finitely generated as an `R`-module. -/
+/-- A subcomodule of a noetherian module is finitely generated as an {lean}`R`-module. -/
 theorem finite (N : Subcomodule R C M) [IsNoetherian R M] :
     Module.Finite R N.toSubmodule := by
   infer_instance
 
-/-- The subtype of a subcomodule of a noetherian module is finitely generated as an `R`-module.
-This is the form needed to treat a subcomodule of a finite-dimensional comodule over a field as a
-finite-dimensional comodule in its own right. -/
+/-- The subtype of a subcomodule of a noetherian module is finitely generated as an
+{lean}`R`-module. This is the form needed to treat a subcomodule of a finite-dimensional comodule
+over a field as a finite-dimensional comodule in its own right. -/
 instance instModuleFinite (N : Subcomodule R C M) [IsNoetherian R M] : Module.Finite R N :=
   Module.Finite.of_injective (SMulMemClass.subtype N) Subtype.val_injective
 
@@ -193,9 +203,9 @@ theorem coact_mem (N : Subcomodule R C M) {m : M} (hm : m ∈ N) :
 /-- A subcomodule is stable under contracting the coaction against a linear functional on the
 coalgebra.
 
-For a comodule over a Hopf algebra the contractions along the algebra homomorphisms `C →ₐ[R] R`
-are the actions of the `R`-valued points of the represented affine group, so this is the
-statement that a subcomodule is a subrepresentation. -/
+For a comodule over a Hopf algebra the contractions along the algebra homomorphisms from $`C` to
+$`R` over $`R` are the actions of the {lean}`R`-valued points of the represented affine group, so
+this is the statement that a subcomodule is a subrepresentation. -/
 theorem rid_lTensor_coact_mem (N : Subcomodule R C M) (f : C →ₗ[R] R) {m : M} (hm : m ∈ N) :
     TensorProduct.rid R M
         (LinearMap.lTensor M f (Comodule.coact (R := R) (C := C) (M := M) m)) ∈ N := by
@@ -225,8 +235,8 @@ theorem mem_ofSubmodule {N : Submodule R M} {hN} {m : M} :
     m ∈ ofSubmodule (R := R) (C := C) (M := M) N hN ↔ m ∈ N :=
   Iff.rfl
 
-/-- The coaction of any element lies in the tensor product of the top submodule with `C`,
-because the inclusion of `⊤` is surjective. -/
+/-- The coaction of any element lies in the tensor product of the top submodule with {lean}`C`,
+because the inclusion of $`\top` is surjective. -/
 theorem coact_mem_tensor_top (m : M) :
     Comodule.coact (R := R) (C := C) (M := M) m ∈
       LinearMap.range (TensorProduct.map (⊤ : Submodule R M).subtype
@@ -377,7 +387,7 @@ theorem map_toSubmodule (A : Subcomodule R C M) (f : Comodule.Hom R C M N) :
     (A.map f).toSubmodule = A.toSubmodule.map f.toLinearMap :=
   rfl
 
-/-- The image of a finitely generated subcomodule is finitely generated as an `R`-module. -/
+/-- The image of a finitely generated subcomodule is finitely generated as an {lean}`R`-module. -/
 theorem map_finite (f : Comodule.Hom R C M N) (A : Subcomodule R C M)
     [Module.Finite R A.toSubmodule] : Module.Finite R (A.map f).toSubmodule := by
   rw [map_toSubmodule]
@@ -394,8 +404,8 @@ theorem mem_map_of_mem (f : Comodule.Hom R C M N) {A : Subcomodule R C M} {m : M
     (hm : m ∈ A) : f m ∈ A.map f :=
   (mem_map (A := A) (f := f)).2 ⟨m, hm, rfl⟩
 
-/-- The image subcomodule is contained in `B` exactly when each image of an element of the
-source subcomodule belongs to `B`. -/
+/-- The image subcomodule is contained in {lean}`B` exactly when each image of an element of the
+source subcomodule belongs to {lean}`B`. -/
 theorem map_le_iff {A : Subcomodule R C M} {f : Comodule.Hom R C M N} {B : Subcomodule R C N} :
     A.map f ≤ B ↔ ∀ ⦃m⦄, m ∈ A → f m ∈ B := by
   rw [← toSubmodule_le_toSubmodule, map_toSubmodule, Submodule.map_le_iff_le_comap]
@@ -449,7 +459,7 @@ theorem range_toSubmodule (f : Hom R C M N) :
   rw [range, Subcomodule.map_toSubmodule, Subcomodule.top_toSubmodule, Submodule.map_top]
 
 /-- The range of a comodule morphism out of a finitely generated module is finitely generated
-as an `R`-module. -/
+as an {lean}`R`-module. -/
 theorem range_finite (f : Hom R C M N) [Module.Finite R M] :
     Module.Finite R (range (R := R) (C := C) f).toSubmodule := by
   rw [range_toSubmodule]
@@ -467,8 +477,8 @@ theorem mem_range_self (f : Hom R C M N) (m : M) :
   (Subcomodule.mem_map (A := (⊤ : Subcomodule R C M)) (f := f)).2
     ⟨m, Subcomodule.mem_top m, rfl⟩
 
-/-- The range of a comodule morphism is contained in `P` exactly when each value of the
-morphism belongs to `P`. -/
+/-- The range of a comodule morphism is contained in {lean}`P` exactly when each value of the
+morphism belongs to {lean}`P`. -/
 theorem range_le_iff {f : Hom R C M N} {P : Subcomodule R C N} :
     range (R := R) (C := C) f ≤ P ↔ ∀ m, f m ∈ P := by
   rw [range]

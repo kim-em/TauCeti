@@ -6,17 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isomorphism between a magma and its universe lift
 
-The multiplicative isomorphism `MulEquiv.ulift : ULift α ≃* α` is `ULift.down`, with inverse
-`ULift.up`. This file records both as simplification rules.
+The multiplicative isomorphism {name}`MulEquiv.ulift`, of type
+{lean}`∀ {α : Type _} [Mul α], ULift α ≃* α` is {name}`ULift.down`, with inverse {name}`ULift.up`.
+This file records both as simplification rules.
 
 ## Main results
 
-* `MulEquiv.ulift_apply`: `MulEquiv.ulift x = x.down`.
-* `MulEquiv.ulift_symm_apply`: `MulEquiv.ulift.symm x = ULift.up x`.
+* {forward}`MulEquiv.ulift_apply`:
+  {lean}`∀ {α : Type _} [Mul α] (x : ULift α), MulEquiv.ulift x = x.down`.
+* {forward}`MulEquiv.ulift_symm_apply`:
+  {lean}`∀ {α : Type _} [Mul α] (x : α), MulEquiv.ulift.symm x = ULift.up x`.
 -/
 
 public section
@@ -27,15 +33,16 @@ namespace MulEquiv
 
 variable {α : Type u} [Mul α]
 
-/-- The isomorphism `MulEquiv.ulift : ULift α ≃* α` evaluates by `ULift.down`. -/
-@[to_additive (attr := simp) /-- The isomorphism `AddEquiv.ulift : ULift α ≃+ α` evaluates by
-`ULift.down`. -/]
+/-- The isomorphism {lean}`MulEquiv.ulift : ULift α ≃* α` evaluates by {name}`ULift.down`. -/
+@[to_additive (attr := simp) /-- The isomorphism {lean}`AddEquiv.ulift : ULift α ≃+ α` evaluates by
+{name}`ULift.down`. -/]
 theorem ulift_apply (x : ULift.{v} α) : MulEquiv.ulift x = x.down :=
   (rfl)
 
-/-- The inverse of the isomorphism `MulEquiv.ulift : ULift α ≃* α` evaluates by `ULift.up`. -/
-@[to_additive (attr := simp) /-- The inverse of the isomorphism `AddEquiv.ulift : ULift α ≃+ α`
-evaluates by `ULift.up`. -/]
+/-- The inverse of the isomorphism {lean}`MulEquiv.ulift : ULift α ≃* α` evaluates by
+{name}`ULift.up`. -/
+@[to_additive (attr := simp) /-- The inverse of the isomorphism
+{lean}`AddEquiv.ulift : ULift α ≃+ α` evaluates by {name}`ULift.up`. -/]
 theorem ulift_symm_apply (x : α) : (MulEquiv.ulift : ULift.{v} α ≃* α).symm x = ULift.up x :=
   (rfl)
 

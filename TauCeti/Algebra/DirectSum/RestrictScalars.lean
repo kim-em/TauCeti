@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.DirectSum.Internal
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars for internal decompositions
 
@@ -17,9 +19,12 @@ underlying values, so a subobject is homogeneous before restriction exactly when
 it is homogeneous after restriction. This lets graded constructions retain their
 components when the coefficient semiring changes.
 
-Adapted from `Mei/Algebra/DirectSum/RestrictScalars.lean` in
+Adapted from [Mei/Algebra/DirectSum/RestrictScalars.lean][RestrictScalars] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+commit [68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/DirectSum/RestrictScalars.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

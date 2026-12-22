@@ -17,63 +17,69 @@ public import Mathlib.SetTheory.Cardinal.Finite
 -- Non-public: `Nat.card_units` counts the units of a group with zero, in one proof only.
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units and powers in groups with zero
 
-Elementary facts about a group with zero `G₀` and its units, and local ring homomorphisms.
+Elementary facts about a group with zero $`G_0` and its units, and local ring homomorphisms.
 
-A product `a ^ i * a⁻¹ ^ (n - i)`, in which the two exponents are natural numbers adding up to
-`n`, is the integer power `a ^ (2 * i - n)`.  Such a product is what a diagonal matrix
-`diag(a, a⁻¹)` contributes to a monomial of degree `n`, so the identity is the exponent
-bookkeeping behind a weight computation. In the same spirit, if `a ^ (2 * r + k) = 1` then
-`(a ^ (-2)) ^ r = a ^ k`, the bookkeeping behind the weight of an automorphy factor at a fixed
+A product $`a^i \cdot {a^{-1}}^{n - i}`, in which the two exponents are natural numbers adding up to
+$`n`, is the integer power $`a^{2 \cdot i - n}`. Such a product is what a diagonal matrix
+$`\operatorname{diag}(a, a^{-1})` contributes to a monomial of degree $`n`, so the identity is the
+exponent bookkeeping behind a weight computation. In the same spirit, if $`a^{2 \cdot r + k} = 1`
+then $`(a^{-2})^r = a^k`, the bookkeeping behind the weight of an automorphy factor at a fixed
 point.
 
-Mathlib splits an integer power as a quotient (`zpow_sub₀`, `zpow_natCast_sub_natCast₀`) and
-subtracts natural-number exponents (`pow_sub₀`, `inv_pow_sub₀`); this is the corresponding
-statement for the exponents `i` and `n - i` of `a` and `a⁻¹`.
+Mathlib splits an integer power as a quotient ({name}`zpow_sub₀`, {name}`zpow_natCast_sub_natCast₀`)
+and subtracts natural-number exponents ({name}`pow_sub₀`, {name}`inv_pow_sub₀`); this is the
+corresponding statement for the exponents $`i` and $`n - i` of $`a` and $`a^{-1}`.
 
-A group with zero with two elements has a trivial unit group: by `Nat.card_units` the units are
-one fewer than the elements, so there is exactly one of them.  This is why a field with two
+A group with zero with two elements has a trivial unit group: by {name}`Nat.card_units` the units
+are one fewer than the elements, so there is exactly one of them. This is why a field with two
 elements has no pair of distinct units, hence none of the invariants indexed by such a pair.
 
-A local ring homomorphism reflects units, and it carries the natural number `n` to `n`; so `n` is
+A local ring homomorphism reflects units, and it carries the natural number $`n` to $`n`; so $`n` is
 invertible in the source as soon as it is invertible in the target. For an algebra map of fields
-`K → L` this is how invertibility of `n` travels from `L` down to `K`.
+$`K \to L` this is how invertibility of $`n` travels from $`L` down to $`K`.
 
 Finally, the units of an infinite group with zero are infinite: deleting zero leaves infinitely
 many elements, each of which defines a unit. In particular, its unit group is nontrivial.
 
-Mathlib's `div_mul_div_cancel₀` cancels `b` in `a / b * (b / c) = a / c` for `b ≠ 0`. The identity
-also holds when `b = 0` as long as `a = 0` then, as for the elapsed time `max 0 (min t d)` of a time
-interval of length `d`; this is the companion of Mathlib's `div_mul_cancel_of_imp`.
+Mathlib's {name}`div_mul_div_cancel₀` cancels $`b` in $`a / b \cdot (b / c) = a / c` for $`b \ne 0`.
+The identity also holds when $`b = 0` as long as $`a = 0` then, as for the elapsed time
+{forward_lean}`max 0 (min t d)` of a time interval of length $`d`; this is the companion of
+Mathlib's {name}`div_mul_cancel_of_imp`.
 
-The units with a given value `x` form a set with at most one element, so the subgroup they
-generate has values the integer powers of `x`; and a subgroup of units containing the units with
-values `z ≠ 0` and `x` contains those with values `z ^ k * x`.
+The units with a given value $`x` form a set with at most one element, so the subgroup they
+generate has values the integer powers of $`x`; and a subgroup of units containing the units with
+values $`z \ne 0` and $`x` contains those with values $`z^k \cdot x`.
 
 ## Main results
 
-* `TauCeti.pow_mul_inv_pow_eq_zpow₀`: `a ^ i * a⁻¹ ^ (n - i) = a ^ (2 * i - n)` for `i ≤ n`.
-* `TauCeti.zpow_neg_two_pow_eq_zpow₀`: `(a ^ (-2)) ^ r = a ^ k` when `a ^ (2 * r + k) = 1`.
-* `TauCeti.subsingleton_units_of_natCard_eq_two`: a group with zero with two elements has a
+* {forward}`TauCeti.pow_mul_inv_pow_eq_zpow₀`: $`a^i \cdot {a^{-1}}^{n - i} = a^{2 \cdot i - n}` for
+  $`i \le n`.
+* {forward}`TauCeti.zpow_neg_two_pow_eq_zpow₀`: $`(a^{-2})^r = a^k` when $`a^{2 \cdot r + k} = 1`.
+* {forward}`TauCeti.subsingleton_units_of_natCard_eq_two`: a group with zero with two elements has a
   trivial unit group.
-* `TauCeti.natCard_eq_two_iff_forall_eq_zero_or_eq_one`: a group with zero has two elements
-  exactly when each of its elements is `0` or `1`.
-* `TauCeti.isUnit_natCast_of_isUnit_natCast`: a natural number invertible in the target of a
-  local ring homomorphism is invertible in its source.
-* `TauCeti.instInfiniteUnitsOfInfiniteGroupWithZero`: the units of an infinite group with zero
-  are infinite.
-* `TauCeti.div_mul_div_cancel_of_imp`: `a / b * (b / c) = a / c` when `b = 0` forces `a = 0`.
-* `TauCeti.exists_val_eq_zpow_of_mem_closure`: in a group with zero, every element of the subgroup
-  generated by the units with value `x` has value `x ^ n` for some `n : ℤ`.
-* `TauCeti.mem_of_val_eq_zpow_mul`: in a group with zero, a subgroup of units containing the units
-  with values `z ≠ 0` and `x` contains the unit with value `z ^ k * x`.
-* `TauCeti.inv_ne_zero_and_inv_eq_iff_mul_eq_one`: `a⁻¹` is a nonzero `b` exactly when
-  `a * b = 1`.
-* `Units.range_val_eq_compl_zero`: the values of the units of a group with zero are exactly its
-  nonzero elements.
+* {forward}`TauCeti.natCard_eq_two_iff_forall_eq_zero_or_eq_one`: a group with zero has two elements
+  exactly when each of its elements is $`0` or $`1`.
+* {forward}`TauCeti.isUnit_natCast_of_isUnit_natCast`: a natural number invertible in the target of
+  a local ring homomorphism is invertible in its source.
+* {forward}`TauCeti.instInfiniteUnitsOfInfiniteGroupWithZero`: the units of an infinite group with
+  zero are infinite.
+* {forward}`TauCeti.div_mul_div_cancel_of_imp`: $`a / b \cdot (b / c) = a / c` when $`b = 0` forces
+  $`a = 0`.
+* {forward}`TauCeti.exists_val_eq_zpow_of_mem_closure`: in a group with zero, every element of the
+  subgroup generated by the units with value $`x` has value $`x^n` for some $`n : \mathbb{Z}`.
+* {forward}`TauCeti.mem_of_val_eq_zpow_mul`: in a group with zero, a subgroup of units containing
+  the units with values $`z \ne 0` and $`x` contains the unit with value $`z^k \cdot x`.
+* {forward}`TauCeti.inv_ne_zero_and_inv_eq_iff_mul_eq_one`: $`a^{-1}` is a nonzero $`b` exactly when
+  $`a \cdot b = 1`.
+* {forward}`Units.range_val_eq_compl_zero`: the values of the units of a group with zero are exactly
+  its nonzero elements.
 -/
 
 public section
@@ -87,15 +93,15 @@ instance instInfiniteUnitsOfInfiniteGroupWithZero {G₀ : Type*} [GroupWithZero 
     (Set.finite_singleton (0 : G₀)).infinite_compl.to_subtype
   exact unitsEquivNeZero.infinite_iff.mpr this
 
-/-- **A power of `a` times a power of `a⁻¹` is an integer power of `a`**: for `i ≤ n`, the
-exponents `i` and `n - i` combine to `i - (n - i) = 2 * i - n`. -/
+/-- *A power of {lean}`a` times a power of $`a^{-1}` is an integer power of {lean}`a`*: for
+$`i \le n`, the exponents {lean}`i` and $`n - i` combine to $`i - (n - i) = 2 \cdot i - n`. -/
 theorem pow_mul_inv_pow_eq_zpow₀ {G₀ : Type*} [GroupWithZero G₀] {a : G₀} (ha : a ≠ 0) {i n : ℕ}
     (hi : i ≤ n) : a ^ i * a⁻¹ ^ (n - i) = a ^ (2 * (i : ℤ) - n) := by
   -- the exponent `2 * i - n` is the exponent of `a` minus the exponent of `a⁻¹`
   have hexp : 2 * (i : ℤ) - n = (i : ℤ) - ((n - i : ℕ) : ℤ) := by omega
   rw [hexp, zpow_sub₀ ha, zpow_natCast, zpow_natCast, inv_pow, div_eq_mul_inv]
 
-/-- If `a ^ (2 * r + k) = 1`, then the `r`-th power of `a ^ (-2)` is `a ^ k`. -/
+/-- If $`a^{2 \cdot r + k} = 1`, then the {lean}`r`-th power of $`a^{-2}` is $`a^k`. -/
 theorem zpow_neg_two_pow_eq_zpow₀ {G₀ : Type*} [GroupWithZero G₀] {a : G₀} {r : ℕ}
     {k : ℤ} (h : a ^ (2 * r + k) = 1) : (a ^ (-2 : ℤ)) ^ r = a ^ k := by
   by_cases ha : a = 0
@@ -111,14 +117,14 @@ theorem zpow_neg_two_pow_eq_zpow₀ {G₀ : Type*} [GroupWithZero G₀] {a : G�
   congr 1
   omega
 
-/-- **A group with zero with two elements has a trivial unit group.** Its units are one fewer than
-its elements, by `Nat.card_units`, so there is exactly one of them. -/
+/-- *A group with zero with two elements has a trivial unit group.* Its units are one fewer than
+its elements, by {name}`Nat.card_units`, so there is exactly one of them. -/
 theorem subsingleton_units_of_natCard_eq_two {G₀ : Type*} [GroupWithZero G₀]
     (h : Nat.card G₀ = 2) : Subsingleton G₀ˣ :=
   (Nat.card_eq_one_iff_unique.1 (by rw [Nat.card_units G₀, h])).1
 
-/-- **A group with zero has two elements exactly when every element is `0` or `1`.** A nonzero
-element is a unit, and the unit group is trivial (`subsingleton_units_of_natCard_eq_two`). -/
+/-- *A group with zero has two elements exactly when every element is $`0` or $`1`.* A nonzero
+element is a unit, and the unit group is trivial ({name}`subsingleton_units_of_natCard_eq_two`). -/
 theorem natCard_eq_two_iff_forall_eq_zero_or_eq_one {G₀ : Type*} [GroupWithZero G₀] :
     Nat.card G₀ = 2 ↔ ∀ d : G₀, d = 0 ∨ d = 1 := by
   refine ⟨fun h d ↦ ?_, fun h ↦ Nat.card_eq_two_iff.mpr
@@ -128,20 +134,21 @@ theorem natCard_eq_two_iff_forall_eq_zero_or_eq_one {G₀ : Type*} [GroupWithZer
   · exact Or.inl hd
   · exact Or.inr (congrArg Units.val (Subsingleton.elim (Units.mk0 d hd) 1))
 
-/-- **A natural number invertible after a local ring homomorphism was already invertible**: `f`
-carries `n` to `n`, and a local homomorphism reflects units. -/
+/-- *A natural number invertible after a local ring homomorphism was already invertible*: {lean}`f`
+carries {lean}`n` to {lean}`n`, and a local homomorphism reflects units. -/
 theorem isUnit_natCast_of_isUnit_natCast {R S F : Type*} [Semiring R] [Semiring S] [FunLike F R S]
     [RingHomClass F R S] (f : F) [IsLocalHom f] {n : ℕ} (hn : IsUnit (n : S)) : IsUnit (n : R) :=
   IsUnit.of_map f (n : R) (by rwa [map_natCast])
 
-/-- `a / b * (b / c) = a / c`, also for `b = 0` provided `a = 0` then. This is the degenerate-case
-companion of Mathlib's `div_mul_div_cancel₀`, as `div_mul_cancel_of_imp` is of `div_mul_cancel₀`. -/
+/-- $`a / b \cdot (b / c) = a / c`, also for $`b = 0` provided $`a = 0` then. This is the
+degenerate-case companion of Mathlib's {name}`div_mul_div_cancel₀`, as {name}`div_mul_cancel_of_imp`
+is of {name}`div_mul_cancel₀`. -/
 theorem div_mul_div_cancel_of_imp {G₀ : Type*} [GroupWithZero G₀] {a b c : G₀}
     (h : b = 0 → a = 0) : a / b * (b / c) = a / c := by
   rw [← mul_div_assoc, div_mul_cancel_of_imp h]
 
-/-- In a group with zero, the units with value `x` form a set with at most one element, so every
-element of the subgroup they generate has an integer power of `x` as its value. -/
+/-- In a group with zero, the units with value {lean}`x` form a set with at most one element, so
+every element of the subgroup they generate has an integer power of {lean}`x` as its value. -/
 theorem exists_val_eq_zpow_of_mem_closure {G₀ : Type*} [GroupWithZero G₀] {x : G₀} {y : G₀ˣ}
     (hy : y ∈ Subgroup.closure {u : G₀ˣ | (u : G₀) = x}) : ∃ n : ℤ, (y : G₀) = x ^ n := by
   by_cases hx : x = 0
@@ -156,8 +163,8 @@ theorem exists_val_eq_zpow_of_mem_closure {G₀ : Type*} [GroupWithZero G₀] {x
     obtain ⟨n, rfl⟩ := hy
     exact ⟨n, by simp⟩
 
-/-- In a group with zero, a subgroup of `G₀ˣ` containing the units with values `z ≠ 0` and `x`
-contains the unit with value `z ^ k * x` for every `k : ℤ`. -/
+/-- In a group with zero, a subgroup of $`G_0^x` containing the units with values $`z \ne 0` and
+{lean}`x` contains the unit with value $`z^k \cdot x` for every $`k : \mathbb{Z}`. -/
 theorem mem_of_val_eq_zpow_mul {G₀ : Type*} [GroupWithZero G₀] {H : Subgroup G₀ˣ} {z x : G₀}
     (hz0 : z ≠ 0) (hz : ∀ u : G₀ˣ, (u : G₀) = z → u ∈ H) (hx : ∀ u : G₀ˣ, (u : G₀) = x → u ∈ H)
     {k : ℤ} {u : G₀ˣ} (hu : (u : G₀) = z ^ k * x) : u ∈ H := by
@@ -167,8 +174,8 @@ theorem mem_of_val_eq_zpow_mul {G₀ : Type*} [GroupWithZero G₀] {H : Subgroup
   rw [show u = Units.mk0 z hz0 ^ k * Units.mk0 x hx0 from Units.ext (by simp [hu])]
   exact mul_mem (zpow_mem (hz _ rfl) k) (hx _ rfl)
 
-/-- In a group with zero, `a⁻¹` is a nonzero element `b` exactly when `a * b = 1`; with the
-convention `0⁻¹ = 0`, the condition `a⁻¹ ≠ 0` rules out `a = 0`. -/
+/-- In a group with zero, $`a^{-1}` is a nonzero element {lean}`b` exactly when $`a \cdot b = 1`;
+with the convention $`0^{-1} = 0`, the condition $`a^{-1} \ne 0` rules out $`a = 0`. -/
 theorem inv_ne_zero_and_inv_eq_iff_mul_eq_one {G₀ : Type*} [GroupWithZero G₀] {a b : G₀} :
     a⁻¹ ≠ 0 ∧ a⁻¹ = b ↔ a * b = 1 :=
   ⟨fun ⟨ha, hb⟩ ↦ hb ▸ mul_inv_cancel₀ (inv_eq_zero.not.1 ha), fun h ↦

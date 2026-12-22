@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Strict
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.BarDifferential
 
+set_option doc.verso true
+
 /-!
 # Strict morphisms preserve the bar differential split
 

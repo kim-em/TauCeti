@@ -12,30 +12,35 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points on the conics `a² + δ b² = 1`
+# Points on the conics $`a^2 + \delta b^2 = 1`
 
-Over a field `K` the conic `a² + δ b² = 1` always has the points `(±1, 0)`. This file shows that
-over a field with more than five elements in which `2 ≠ 0` it also has a point with both
-coordinates nonzero, for every `δ`. The rational parametrisation
-`t ↦ ((1 - δ t²) / (1 + δ t²), 2t / (1 + δ t²))` gives such a point for every `t` with `t ≠ 0` and
-`δ t² ≠ ±1`, and these exclusions are the roots of a nonzero polynomial of degree at most five, so
-a field with more than five elements has admissible `t`.
+Over a field $`K` the conic $`a^2 + \delta b^2 = 1` always has the points $`(\pm1, 0)`. This file
+shows that over a field with more than five elements in which $`2 \ne 0` it also has a point with
+both coordinates nonzero, for every $`\delta`. The rational parametrisation
+$`t \mapsto ((1 - \delta t^2) / (1 + \delta t^2), 2t / (1 + \delta t^2))` gives such a point for
+every $`t` with $`t \ne 0` and $`\delta t^2 \ne \pm1`, and these exclusions are the roots of a
+nonzero polynomial of degree at most five, so a field with more than five elements has admissible
+$`t`.
 
-Neither hypothesis can be weakened: in characteristic two `a² + b² δ = (a + b √δ)²`, so over
-`𝔽₂(δ)` the only solutions have `b = 0`, and over `𝔽₃` and `𝔽₅` the circle `a² + b² = 1` has no
-point with both coordinates nonzero. In particular the result holds over every infinite field in
-which `2 ≠ 0`.
+Neither hypothesis can be weakened: in characteristic two
+$`a^2 + b^2 \delta = (a + b \sqrt{\delta})^2`, so over $`\mathbb{F}_2(\delta)` the only solutions
+have $`b = 0`, and over $`\mathbb{F}_3` and $`\mathbb{F}_5` the circle $`a^2 + b^2 = 1` has no point
+with both coordinates nonzero. In particular the result holds over every infinite field in which
+$`2 \ne 0`.
 
-The statement is what makes a binary form `⟨1, δ⟩` represent `1` with both coordinates nonzero; it
-supplies the even unitary units `a + b • ω` outside the Lipschitz group in
-`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/LowRank/Six/Basic.lean`.
+The statement is what makes a binary form $`\langle1, \delta\rangle` represent $`1` with both
+coordinates nonzero; it supplies the even unitary units $`a + b \cdot \omega` outside the Lipschitz
+group in {module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Six.Basic`.
 
 ## Main results
 
-* `TauCeti.exists_sq_add_sq_mul_eq_one`: the conic `a² + b² δ = 1` has a point with both
-  coordinates nonzero over every field with more than five elements in which `2 ≠ 0`.
+* {forward}`TauCeti.exists_sq_add_sq_mul_eq_one`: the conic $`a^2 + b^2 \delta = 1` has a point with
+  both coordinates nonzero over every field with more than five elements in which $`2 \ne 0`.
 -/
 
 public section
@@ -44,8 +49,8 @@ namespace TauCeti
 
 open Cardinal Polynomial
 
-/-- **The conic `a² + b² δ = 1` has a point with both coordinates nonzero over every field with
-more than five elements in which `2 ≠ 0`.** -/
+/-- *The conic $`a^2 + b^2 \delta = 1` has a point with both coordinates nonzero over every field
+with more than five elements in which $`2 \ne 0`.* -/
 theorem exists_sq_add_sq_mul_eq_one {K : Type*} [Field K] [NeZero (2 : K)] (hK : 5 < #K) (δ : K) :
     ∃ a b : K, a ≠ 0 ∧ b ≠ 0 ∧ a ^ 2 + b ^ 2 * δ = 1 := by
   -- The rational parametrisation `t ↦ ((1 - δt²)/(1 + δt²), 2t/(1 + δt²))` works whenever `t ≠ 0`

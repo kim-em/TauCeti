@@ -7,36 +7,40 @@ module
 
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalizer quotient of a subgroup
 
-This file packages the algebraic quotient `N(H) / H`, where `N(H)` is the normalizer of a
-subgroup `H ≤ G`. For a connected covering space associated to `H ≤ π₁(X, x₀)`,
+This file packages the algebraic quotient $`N(H) / H`, where $`N(H)` is the normalizer of a
+subgroup $`H \le G`. For a connected covering space associated to $`H \le \pi_1(X, x_0)`,
 this quotient identifies its deck transformation group.
 
-The construction is deliberately only a thin local API around Mathlib's `Subgroup.normalizer`,
-`Subgroup.subgroupOf`, and quotient groups. Mathlib already proves that `H` is normal in its
+The construction is deliberately only a thin local API around Mathlib's {name}`Subgroup.normalizer`,
+{name}`Subgroup.subgroupOf`, and quotient groups. Mathlib already proves that $`H` is normal in its
 normalizer; this file gives the quotient a stable name and records its canonical quotient map,
-an equality criterion by multiplication by an element of `H`, and the comparison with `G / H`
+an equality criterion by multiplication by an element of $`H`, and the comparison with $`G / H`
 in the normal case.
 
 ## Main declarations
 
-* `Subgroup.normalizerQuotient`: the quotient `N(H) / H`.
-* `Subgroup.normalizerQuotientMk`: the canonical map `N(H) →* N(H) / H`.
-* `Subgroup.normalizerQuotientLift`: the universal property for maps out of
-  `N(H) / H` into any monoid.
-* `Subgroup.normalizerQuotientLift_injective_iff_centralizer_le`: the centralizer-kernel
+* {forward}`Subgroup.normalizerQuotient`: the quotient $`N(H) / H`.
+* {forward}`Subgroup.normalizerQuotientMk`: the canonical map a monoid homomorphism from $`N(H)` to
+  $`N(H) / H`.
+* {forward}`Subgroup.normalizerQuotientLift`: the universal property for maps out of
+  $`N(H) / H` into any monoid.
+* {forward}`Subgroup.normalizerQuotientLift_injective_iff_centralizer_le`: the centralizer-kernel
   criterion for a faithful lift.
-* `Subgroup.normalizerQuotientToQuotientOfNormal`: when `H` is normal in `G`,
-  the natural map `N(H) / H →* G / H`.
-* `Subgroup.normalizerQuotientEquivQuotientOfNormal`: when `H` is normal in `G`,
-  the normalizer quotient is canonically isomorphic to `G / H`.
-* `Subgroup.normalizerQuotientMulAut`: for a commutative `H`, conjugation by the normalizer
-  descends to an action of `N(H) / H` on `H` by automorphisms.
-* `Subgroup.normalizerQuotientMulAut_injective_iff`: the action is faithful exactly when
-  the centralizer of `H` is contained in `H`.
+* {forward}`Subgroup.normalizerQuotientToQuotientOfNormal`: when $`H` is normal in $`G`,
+  the natural map a monoid homomorphism from $`N(H) / H` to $`G / H`.
+* {forward}`Subgroup.normalizerQuotientEquivQuotientOfNormal`: when $`H` is normal in $`G`,
+  the normalizer quotient is canonically isomorphic to $`G / H`.
+* {forward}`Subgroup.normalizerQuotientMulAut`: for a commutative $`H`, conjugation by the
+  normalizer descends to an action of $`N(H) / H` on $`H` by automorphisms.
+* {forward}`Subgroup.normalizerQuotientMulAut_injective_iff`: the action is faithful exactly when
+  the centralizer of $`H` is contained in $`H`.
 
 -/
 
@@ -46,13 +50,14 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- The normalizer quotient `N(H) / H` of a subgroup `H ≤ G`. Here `H` is viewed as a normal
-subgroup of its normalizer, using Mathlib's `Subgroup.normal_in_normalizer` instance. -/
+/-- The normalizer quotient $`N(H) / H` of a subgroup $`H \le G`. Here {lean}`H` is viewed as a
+normal subgroup of its normalizer, using Mathlib's {name}`Subgroup.normal_in_normalizer` instance.
+-/
 abbrev normalizerQuotient (H : Subgroup G) : Type _ :=
   normalizer (H : Set G) ⧸
     H.subgroupOf (normalizer (H : Set G))
 
-/-- The canonical quotient map from the normalizer of `H` to `N(H) / H`. -/
+/-- The canonical quotient map from the normalizer of {lean}`H` to $`N(H) / H`. -/
 abbrev normalizerQuotientMk (H : Subgroup G) :
     normalizer (H : Set G) →* H.normalizerQuotient :=
   QuotientGroup.mk' (H.subgroupOf (normalizer (H : Set G)))
@@ -63,36 +68,36 @@ lemma normalizerQuotientMk_apply (H : Subgroup G) (g : normalizer (H : Set G)) :
     H.normalizerQuotientMk g = (g : H.normalizerQuotient) :=
   rfl
 
-/-- A normalizer element maps to the identity in `N(H) / H` exactly when its underlying
-element of `G` lies in `H`. -/
+/-- A normalizer element maps to the identity in $`N(H) / H` exactly when its underlying
+element of {lean}`G` lies in {lean}`H`. -/
 lemma normalizerQuotientMk_eq_one_iff (H : Subgroup G)
     (g : normalizer (H : Set G)) :
     H.normalizerQuotientMk g = 1 ↔ (g : G) ∈ H := by
   simp [normalizerQuotientMk, normalizerQuotient, mem_subgroupOf,
     QuotientGroup.eq_one_iff]
 
-/-- The kernel of the quotient map `N(H) →* N(H) / H` is the copy of `H` inside its
-normalizer. -/
+/-- The kernel of the quotient map a monoid homomorphism from $`N(H)` to $`N(H) / H` is the copy of
+{lean}`H` inside its normalizer. -/
 lemma normalizerQuotientMk_ker (H : Subgroup G) : (H.normalizerQuotientMk).ker =
     H.subgroupOf (normalizer (H : Set G)) := by
   exact QuotientGroup.ker_mk'
     (N := H.subgroupOf (normalizer (H : Set G)))
 
-/-- Every element of `N(H) / H` is represented by an element of the normalizer. -/
+/-- Every element of $`N(H) / H` is represented by an element of the normalizer. -/
 lemma normalizerQuotientMk_surjective (H : Subgroup G) :
     Function.Surjective H.normalizerQuotientMk :=
   QuotientGroup.mk'_surjective
     (H.subgroupOf (normalizer (H : Set G)))
 
-/-- The canonical map `N(H) →* N(H) / H` has full range. -/
+/-- The canonical map a monoid homomorphism from $`N(H)` to $`N(H) / H` has full range. -/
 lemma normalizerQuotientMk_range (H : Subgroup G) : (H.normalizerQuotientMk).range = ⊤ :=
   QuotientGroup.range_mk'
     (N := H.subgroupOf (normalizer (H : Set G)))
 
 variable {M : Type*} [Monoid M]
 
-/-- The universal property of `N(H) / H`: a homomorphism from the normalizer into a monoid
-that sends every ambient element of `H` to `1` descends to the normalizer quotient. -/
+/-- The universal property of $`N(H) / H`: a homomorphism from the normalizer into a monoid
+that sends every ambient element of {lean}`H` to $`1` descends to the normalizer quotient. -/
 abbrev normalizerQuotientLift (H : Subgroup G) (φ : normalizer (H : Set G) →* M)
     (hφ : ∀ g : normalizer (H : Set G), (g : G) ∈ H → φ g = 1) :
     H.normalizerQuotient →* M :=
@@ -100,7 +105,7 @@ abbrev normalizerQuotientLift (H : Subgroup G) (φ : normalizer (H : Set G) →*
     intro g hg
     exact hφ g hg)
 
-/-- The lift from `N(H) / H` evaluates on representatives as the original homomorphism. -/
+/-- The lift from $`N(H) / H` evaluates on representatives as the original homomorphism. -/
 @[simp]
 lemma normalizerQuotientLift_mk (H : Subgroup G) (φ : normalizer (H : Set G) →* M)
     (hφ : ∀ g : normalizer (H : Set G), (g : G) ∈ H → φ g = 1)
@@ -108,7 +113,7 @@ lemma normalizerQuotientLift_mk (H : Subgroup G) (φ : normalizer (H : Set G) �
     H.normalizerQuotientLift φ hφ (H.normalizerQuotientMk g) = φ g :=
   rfl
 
-/-- The lift from `N(H) / H`, composed with the quotient map, is the original homomorphism
+/-- The lift from $`N(H) / H`, composed with the quotient map, is the original homomorphism
 from the normalizer. -/
 @[simp]
 lemma normalizerQuotientLift_comp_mk (H : Subgroup G)
@@ -117,7 +122,7 @@ lemma normalizerQuotientLift_comp_mk (H : Subgroup G)
     (H.normalizerQuotientLift φ hφ).comp H.normalizerQuotientMk = φ :=
   rfl
 
-/-- A lift from `N(H) / H` is surjective exactly when the original homomorphism from the
+/-- A lift from $`N(H) / H` is surjective exactly when the original homomorphism from the
 normalizer is surjective. -/
 @[simp]
 lemma normalizerQuotientLift_surjective_iff (H : Subgroup G)
@@ -127,8 +132,8 @@ lemma normalizerQuotientLift_surjective_iff (H : Subgroup G)
   rw [← H.normalizerQuotientMk_surjective.of_comp_iff, ← MonoidHom.coe_comp,
     normalizerQuotientLift_comp_mk]
 
-/-- A lift from `N(H) / H` is injective exactly when the only normalizer elements killed by
-the original homomorphism are the elements of `H`. -/
+/-- A lift from $`N(H) / H` is injective exactly when the only normalizer elements killed by
+the original homomorphism are the elements of {lean}`H`. -/
 lemma normalizerQuotientLift_injective_iff (H : Subgroup G)
     (φ : normalizer (H : Set G) →* M)
     (hφ : ∀ g : normalizer (H : Set G), (g : G) ∈ H → φ g = 1) :
@@ -153,7 +158,7 @@ lemma normalizerQuotientLift_injective_iff_centralizer_le (H : Subgroup G)
     exact ⟨fun hg ↦ h hg, fun hg ↦ (hker g).mp (hφ g hg)⟩
 
 /-- The quotient equality criterion for representatives in the normalizer, stated in the
-ambient group `G`. -/
+ambient group {lean}`G`. -/
 lemma normalizerQuotientMk_eq_iff_div_mem (H : Subgroup G)
     (g k : normalizer (H : Set G)) :
     H.normalizerQuotientMk g = H.normalizerQuotientMk k ↔ (g : G) / (k : G) ∈ H := by
@@ -161,7 +166,7 @@ lemma normalizerQuotientMk_eq_iff_div_mem (H : Subgroup G)
     using QuotientGroup.eq_iff_div_mem
       (N := H.subgroupOf (normalizer (H : Set G))) (x := g) (y := k)
 
-/-- A version of the equality criterion using multiplication by an element of `H`. -/
+/-- A version of the equality criterion using multiplication by an element of {lean}`H`. -/
 lemma normalizerQuotientMk_eq_iff_exists_mul (H : Subgroup G)
     (g k : normalizer (H : Set G)) :
     H.normalizerQuotientMk g = H.normalizerQuotientMk k ↔
@@ -212,8 +217,8 @@ section Normal
 
 variable (H : Subgroup G) [H.Normal]
 
-/-- When `H` is normal in `G`, the normalizer quotient maps naturally to the ordinary quotient
-`G / H` by forgetting that representatives lie in the normalizer. -/
+/-- When {lean}`H` is normal in {lean}`G`, the normalizer quotient maps naturally to the ordinary
+quotient $`G / H` by forgetting that representatives lie in the normalizer. -/
 abbrev normalizerQuotientToQuotientOfNormal :
     H.normalizerQuotient →* G ⧸ H :=
   QuotientGroup.map (H.subgroupOf (normalizer (H : Set G))) H
@@ -222,7 +227,7 @@ abbrev normalizerQuotientToQuotientOfNormal :
       intro g hg
       exact hg)
 
-/-- The comparison map from `N(H) / H` to `G / H` sends a normalizer representative to its
+/-- The comparison map from $`N(H) / H` to $`G / H` sends a normalizer representative to its
 ordinary quotient class. -/
 @[simp]
 lemma normalizerQuotientToQuotientOfNormal_mk (g : normalizer (H : Set G)) :
@@ -230,16 +235,17 @@ lemma normalizerQuotientToQuotientOfNormal_mk (g : normalizer (H : Set G)) :
       QuotientGroup.mk' H (g : G) :=
   rfl
 
-/-- The ordinary quotient map `G →* G / H`, factored through the normalizer under normality,
-agrees with the comparison map from `N(H) / H`. -/
+/-- The ordinary quotient map {lean}`(QuotientGroup.mk' H : G →* G ⧸ H)`, factored through the
+normalizer under normality, agrees with the comparison map from $`N(H) / H`. -/
 @[simp]
 lemma normalizerQuotientToQuotientOfNormal_comp_mk :
     (H.normalizerQuotientToQuotientOfNormal).comp H.normalizerQuotientMk =
       (QuotientGroup.mk' H).comp (normalizer (H : Set G)).subtype :=
   rfl
 
-/-- If `H` is normal in `G`, then `N(H) / H` is canonically isomorphic to `G / H`. This is
-the algebraic form of the regular-cover specialization from `N(H) / H` to `π₁(X, x₀) / H`. -/
+/-- If {lean}`H` is normal in {lean}`G`, then $`N(H) / H` is canonically isomorphic to $`G / H`.
+This is the algebraic form of the regular-cover specialization from $`N(H) / H` to
+$`\pi_1(X, x_0) / H`. -/
 noncomputable abbrev normalizerQuotientEquivQuotientOfNormal :
     H.normalizerQuotient ≃* G ⧸ H :=
   QuotientGroup.congr
@@ -255,7 +261,7 @@ noncomputable abbrev normalizerQuotientEquivQuotientOfNormal :
         exact ⟨⟨g, by simp [normalizer_eq_top (H := H)]⟩, hg, rfl⟩)
 
 /-- The normal-case equivalence sends a normalizer representative to its ordinary quotient
-class in `G / H`. -/
+class in $`G / H`. -/
 lemma normalizerQuotientEquivQuotientOfNormal_mk (g : normalizer (H : Set G)) :
     H.normalizerQuotientEquivQuotientOfNormal (H.normalizerQuotientMk g) =
       QuotientGroup.mk' H (g : G) :=
@@ -274,15 +280,15 @@ section MulAut
 
 variable (H : Subgroup G) [IsMulCommutative H]
 
-/-- **Conjugation of a commutative subgroup by its normalizer quotient.** `H` acts trivially on
-itself by conjugation, so `Subgroup.normalizerMonoidHom` descends to `N(H) / H`. -/
+/-- *Conjugation of a commutative subgroup by its normalizer quotient.* {lean}`H` acts trivially on
+itself by conjugation, so {name}`Subgroup.normalizerMonoidHom` descends to $`N(H) / H`. -/
 def normalizerQuotientMulAut : H.normalizerQuotient →* MulAut H :=
   H.normalizerQuotientLift (normalizerMonoidHom H) fun g hg => by
     ext k
     have hcomm : (g : G) * k = k * g := congrArg Subtype.val (mul_comm' (⟨(g : G), hg⟩ : H) k)
     rw [normalizerMonoidHom_apply_apply_coe, MulAut.one_apply, hcomm, mul_inv_cancel_right]
 
-/-- The class of `g ∈ N(H)` acts on `H` by conjugation by `g`. -/
+/-- The class of $`g \in N(H)` acts on {lean}`H` by conjugation by {lean}`g`. -/
 @[simp]
 lemma coe_normalizerQuotientMulAut_mk_apply (g : normalizer (H : Set G)) (k : H) :
     ((H.normalizerQuotientMulAut (g : H.normalizerQuotient) k : H) : G) = g * k * (g : G)⁻¹ := by

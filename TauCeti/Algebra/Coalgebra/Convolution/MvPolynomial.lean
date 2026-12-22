@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of polynomial-valued linear maps
 
-Let `C` be a coalgebra over `R` and `A` a commutative `R`-algebra. This file computes the
-coefficients of convolution products of linear maps from `C` to `MvPolynomial σ A`, as convolution
-products of linear maps from `C` to `A`.
+Let $`C` be a coalgebra over $`R` and $`A` a commutative $`R`-algebra. This file computes the
+coefficients of convolution products of linear maps from $`C` to
+{forward_lean}`MvPolynomial σ A`, as convolution products of linear maps from $`C` to $`A`.
 
-* `LinearMap.coeff_convMul_apply`: the coefficient of `f * g` at `t` is the sum over `p + q = t` of
-  the convolution products of the coefficients of `f` at `p` and of `g` at `q`.
-* `LinearMap.coeff_list_prod_map_convMul_apply`: if `f i` takes values in the polynomials in the
-  single letter `x_i`, with coefficient `u i n` at `x_i ^ n`, the convolution product of the `f i`,
-  for `i` in a list of distinct letters, has at a monomial `∏ x_i ^ (t i)` in these letters the
-  coefficient given by the convolution product of the `u i (t i)` in the same order, and has no
-  other monomials.
+* {forward}`LinearMap.coeff_convMul_apply`: the coefficient of $`f \cdot g` at $`t` is the sum over
+  $`p + q = t` of the convolution products of the coefficients of $`f` at $`p` and of $`g` at $`q`.
+* {forward}`LinearMap.coeff_list_prod_map_convMul_apply`: if $`f(i)` takes values in the polynomials
+  in the single letter $`x_i`, with coefficient $`u(i, n)` at $`x_i^n`, the convolution product of
+  the $`f(i)`, for $`i` in a list of distinct letters, has at a monomial $`\prod x_i^{t(i)}` in
+  these letters the coefficient given by the convolution product of the $`u(i, t(i))` in the same
+  order, and has no other monomials.
 
 The second statement is how a product over an ordered alphabet turns a bialgebra that need not be
 cocommutative into polynomials that depend on the order of the letters.
@@ -36,9 +39,9 @@ namespace LinearMap
 variable {R C A σ : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [CommSemiring A]
   [Algebra R A] [DecidableEq σ]
 
-/-- The coefficient of a convolution product of polynomial-valued linear maps at `t` is the sum,
-over the decompositions `t = p + q`, of the convolution products of the coefficients at `p` and at
-`q`. -/
+/-- The coefficient of a convolution product of polynomial-valued linear maps at {lean}`t` is the
+sum, over the decompositions $`t = p + q`, of the convolution products of the coefficients at $`p`
+and at $`q`. -/
 theorem coeff_convMul_apply [CoalgebraStruct R C] (f g : WithConv (C →ₗ[R] MvPolynomial σ A))
     (t : σ →₀ ℕ) (c : C) :
     ((f * g) c).coeff t = ∑ p ∈ Finset.antidiagonal t,
@@ -48,11 +51,12 @@ theorem coeff_convMul_apply [CoalgebraStruct R C] (f g : WithConv (C →ₗ[R] M
     restrictScalars_apply, lcoeff_apply]
   exact Finset.sum_comm
 
-/-- **Coefficients of an ordered product of one-letter factors.** For each letter `i` let `f i` be a
-linear map from a coalgebra to the polynomials in the letter `x_i`, with coefficient `u i n` at
-`x_i ^ n`. For a list `l` of distinct letters, the coefficient at `∏ x_i ^ (t i)` of the convolution
-product of the `f i`, in the order of `l`, is the convolution product of the `u i (t i)` in the same
-order if every letter of the monomial is in `l`, and `0` otherwise. -/
+/-- *Coefficients of an ordered product of one-letter factors.* For each letter $`i` let $`f(i)` be
+a linear map from a coalgebra to the polynomials in the letter $`x_i`, with coefficient $`u(i, n)`
+at $`x_i^n`. For a list {lean}`l` of distinct letters, the coefficient at $`\prod x_i^{t(i)}` of the
+convolution product of the $`f(i)`, in the order of {lean}`l`, is the convolution product of the
+$`u(i, t(i))` in the same order if every letter of the monomial is in {lean}`l`, and $`0` otherwise.
+-/
 theorem coeff_list_prod_map_convMul_apply [Coalgebra R C]
     {f : σ → WithConv (C →ₗ[R] MvPolynomial σ A)} {u : σ → ℕ → WithConv (C →ₗ[R] A)}
     (hf : ∀ i (t : σ →₀ ℕ) c,

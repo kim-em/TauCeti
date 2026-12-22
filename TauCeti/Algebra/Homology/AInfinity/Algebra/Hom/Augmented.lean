@@ -8,33 +8,51 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Augmentation
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Unital
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit.Degenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Augmented morphisms of `A∞` algebras and reduction to the augmentation ideal
+# Augmented morphisms of $`A_\infty` algebras and reduction to the augmentation ideal
 
-An `A∞` morphism `f : A ⟶ B` between augmented uncurved `A∞` algebras `(A, ε)` and `(B, ε')` is
-**augmented** (`AInfinityHom.IsAugmented`) if it is strictly unital and `ε' ∘ f.taylor = ε ∘ letter`
-(`isAugmented_iff_taylor`). For differential graded algebras,
-`DGAlgHom.isAugmented_toAInfinityHom_iff` characterizes when a `DGAlgHom` induces an augmented `A∞`
-morphism with respect to `DGAlgAugmentation.toAInfinityAugmentation`.
+An $`A_\infty` morphism $`f : A \longrightarrow B` between augmented uncurved $`A_\infty` algebras
+$`(A, \varepsilon)` and $`(B, \varepsilon')` is *augmented*
+({forward (full := TauCeti.AInfinityHom.IsAugmented)}`AInfinityHom.IsAugmented`) if it is strictly
+unital and $`\varepsilon' \circ \operatorname{taylor}(f) = \varepsilon \circ \operatorname{letter}`
+({forward (full := TauCeti.AInfinityHom.isAugmented_iff_taylor)}`isAugmented_iff_taylor`). For
+differential graded algebras,
+{forward (full := TauCeti.DGAlgHom.isAugmented_toAInfinityHom_iff)}`DGAlgHom.isAugmented_toAInfinityHom_iff`
+characterizes when a {name (full := TauCeti.DGAlgHom)}`DGAlgHom` induces an augmented $`A_\infty` morphism with respect to
+{name (full := TauCeti.DGAlgAugmentation.toAInfinityAugmentation)}`DGAlgAugmentation.toAInfinityAugmentation`.
 
-More generally, for any target `A∞` algebra `B` with a strict unit `e_B`, restricting to `ker ε`
-and extending across the strict-unit splitting
-(`AInfinityAlgebra.Augmentation.extendStrictlyUnitalHom`) yields
-`AInfinityAlgebra.Augmentation.strictlyUnitalHomEquiv`, identifying strictly unital `A∞`
-morphisms `(A, ε) ⟶ (B, e_B)` with nonunital `A∞` morphisms `ker ε ⟶ B`. When `(B, ε')` is
-augmented, morphisms into `B` whose Taylor map lands in `ker ε'` factor uniquely through `ker ε'`
-(`AInfinityAlgebra.Augmentation.liftReducedHomEquiv`). Restricting `strictlyUnitalHomEquiv` along
-`liftReducedHomEquiv` produces `AInfinityAlgebra.Augmentation.extendReducedHom` and
-`AInfinityAlgebra.Augmentation.augmentedHomEquiv`, identifying strictly unital augmented morphisms
-`(A, ε) ⟶ (B, ε')` with nonunital `A∞` morphisms `ker ε ⟶ ker ε'`. Passing to `ker ε` eliminates
-unit-containing bar words so the nonunital bar--cobar adjunction on `ker ε` classifies strictly
-unital (and strictly unital augmented) morphisms out of `(A, ε)`.
+More generally, for any target $`A_\infty` algebra $`B` with a strict unit $`e_B`, restricting to
+$`\ker \varepsilon` and extending across the strict-unit splitting
+({forward (full := TauCeti.AInfinityAlgebra.Augmentation.extendStrictlyUnitalHom)}`AInfinityAlgebra.Augmentation.extendStrictlyUnitalHom`)
+yields
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.strictlyUnitalHomEquiv)}`AInfinityAlgebra.Augmentation.strictlyUnitalHomEquiv`,
+identifying strictly unital $`A_\infty` morphisms $`(A, \varepsilon) \longrightarrow (B, e_B)` with
+nonunital $`A_\infty` morphisms $`\ker \varepsilon \longrightarrow B`. When $`(B, \varepsilon')` is
+augmented, morphisms into $`B` whose Taylor map lands in $`\ker \varepsilon'` factor uniquely
+through $`\ker \varepsilon'`
+({forward (full := TauCeti.AInfinityAlgebra.Augmentation.liftReducedHomEquiv)}`AInfinityAlgebra.Augmentation.liftReducedHomEquiv`).
+Restricting
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.strictlyUnitalHomEquiv)}`strictlyUnitalHomEquiv`
+along
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.liftReducedHomEquiv)}`liftReducedHomEquiv`
+produces
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.extendReducedHom)}`AInfinityAlgebra.Augmentation.extendReducedHom`
+and
+{forward (full := TauCeti.AInfinityAlgebra.Augmentation.augmentedHomEquiv)}`AInfinityAlgebra.Augmentation.augmentedHomEquiv`,
+identifying strictly unital augmented morphisms
+$`(A, \varepsilon) \longrightarrow (B, \varepsilon')` with nonunital $`A_\infty` morphisms
+$`\ker \varepsilon \longrightarrow \ker \varepsilon'`. Passing to $`\ker \varepsilon` eliminates
+unit-containing bar words so the nonunital bar--cobar adjunction on $`\ker \varepsilon` classifies
+strictly unital (and strictly unital augmented) morphisms out of $`(A, \varepsilon)`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Section 4.
 -/
 
 public section
@@ -53,7 +71,8 @@ namespace AInfinityAlgebra.Augmentation
 
 variable {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B}
 
-/-- The canonical strict `A∞` inclusion of the reduced augmentation ideal `ker ε` into `A`. -/
+/-- The canonical strict $`A_\infty` inclusion of the reduced augmentation ideal $`\ker \varepsilon` into
+{lean}`A`. -/
 noncomputable def inclusion (ε : 𝒜.Augmentation) : AInfinityStrictHom ε.reducedAlgebra 𝒜 where
   toLinearMap := ε.augmentationIdeal.subtype
   map_mem' hx := by
@@ -71,7 +90,8 @@ noncomputable def inclusion (ε : 𝒜.Augmentation) : AInfinityStrictHom ε.red
   rw [AInfinityStrictHom.barMap_def, ← ReducedTensorWords.map_comp, ε.inclusion_toLinearMap,
     ε.reducedPart_comp_subtype, ReducedTensorWords.map_id]
 
-/-- Every bar word over `A` differs from its `ker ε` projection by a `ε.unit`-degenerate word. -/
+/-- Every bar word over {lean}`A` differs from its $`\ker \varepsilon` projection by a
+{lean}`ε.unit`-degenerate word. -/
 theorem sub_inclusion_barMap_map_reducedPart_mem_degenerateWords (ε : 𝒜.Augmentation)
     (z : ReducedTensorWords R A) :
     z - ε.inclusion.barMap (ReducedTensorWords.map (R := R) ε.reducedPart z) ∈
@@ -79,7 +99,8 @@ theorem sub_inclusion_barMap_map_reducedPart_mem_degenerateWords (ε : 𝒜.Augm
   rw [AInfinityStrictHom.barMap_def, ← LinearMap.comp_apply, ← ReducedTensorWords.map_comp]
   exact sub_map_mem_degenerateWords _ (fun a ↦ ⟨ε a, by simp [coe_reducedPart]⟩) z
 
-/-- On single letters, subtracting the reduced projection of `z` gives `ε (letter z) • ε.unit`. -/
+/-- On single letters, subtracting the reduced projection of {lean}`z` gives
+{lean}`ε (letter R A z) • ε.unit`. -/
 theorem letter_sub_inclusion_barMap_map_reducedPart (ε : 𝒜.Augmentation)
     (z : ReducedTensorWords R A) :
     letter R A (z - ε.inclusion.barMap (ReducedTensorWords.map (R := R) ε.reducedPart z)) =
@@ -107,8 +128,9 @@ private theorem liftReducedHom_component_eq (ε' : ℬ.Augmentation) {g : AInfin
   rw [← ε'.inclusion_toLinearMap, ← LinearMap.comp_assoc, ← ε'.inclusion.taylor_comp_barMap,
     LinearMap.comp_assoc, hcoalg, g.taylor_comp_barMap, ← LinearMap.comp_assoc, hinc]
 
-/-- **Universal property of the augmentation ideal**: `A∞` morphisms `A ⟶ ker ε'` correspond
-bijectively to `A∞` morphisms `g : A ⟶ B` whose Taylor map takes values in `ker ε'`. -/
+/-- *Universal property of the augmentation ideal*: $`A_\infty` morphisms
+$`A \longrightarrow \ker \varepsilon'` correspond bijectively to $`A_\infty` morphisms
+$`g : A \longrightarrow B` whose Taylor map takes values in $`\ker \varepsilon'`. -/
 noncomputable def liftReducedHomEquiv (𝒜 : AInfinityAlgebra R A) (ε' : ℬ.Augmentation) :
     AInfinityHom 𝒜 ε'.reducedAlgebra ≃
       {g : AInfinityHom 𝒜 ℬ // ∀ w, g.taylor w ∈ ε'.augmentationIdeal} where
@@ -133,7 +155,8 @@ noncomputable def liftReducedHomEquiv (𝒜 : AInfinityAlgebra R A) (ε' : ℬ.A
     (g) : ((liftReducedHomEquiv 𝒜 ε').symm g).taylor = ε'.reducedPart ∘ₗ g.val.taylor :=
   AInfinityHom.taylor_ofTaylor _ _ _
 
-/-- `(liftReducedHomEquiv 𝒜 ε').symm g` has linear part `ε'.reducedPart ∘ₗ g.val.linearPart`. -/
+/-- {lean}`(liftReducedHomEquiv 𝒜 ε').symm g` has linear part
+{lean}`ε'.reducedPart ∘ₗ g.val.linearPart`. -/
 @[simp] theorem linearPart_liftReducedHomEquiv_symm (𝒜 : AInfinityAlgebra R A)
     (ε' : ℬ.Augmentation) (g) :
     ((liftReducedHomEquiv 𝒜 ε').symm g).linearPart = ε'.reducedPart ∘ₗ g.val.linearPart :=
@@ -145,8 +168,8 @@ namespace AInfinityHom
 
 variable {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B} {𝒞 : AInfinityAlgebra R C}
 
-/-- A morphism of augmented `A∞` algebras is **augmented** when it is strictly unital, its linear
-part intertwines the augmentations, and all higher components land in `ker ε'`. -/
+/-- A morphism of augmented $`A_\infty` algebras is *augmented* when it is strictly unital, its linear
+part intertwines the augmentations, and all higher components land in $`\ker \varepsilon'`. -/
 structure IsAugmented (f : AInfinityHom 𝒜 ℬ) (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation) : Prop where
   /-- The morphism is strictly unital for the chosen strict units. -/
   isStrictlyUnital : f.IsStrictlyUnital ε.isStrictUnit ε'.isStrictUnit
@@ -155,8 +178,8 @@ structure IsAugmented (f : AInfinityHom 𝒜 ℬ) (ε : 𝒜.Augmentation) (ε' 
   /-- Every component above arity one lands in the target augmentation ideal. -/
   augmentation_component_eq_zero : ∀ {n : ℕ}, n ≠ 1 → ∀ x : Fin n → A, ε' (f.component n x) = 0
 
-/-- An `A∞` morphism is augmented if and only if it is strictly unital and its Taylor map
-intertwines augmentations via `letter`. -/
+/-- An $`A_\infty` morphism is augmented if and only if it is strictly unital and its Taylor map
+intertwines augmentations via {name}`letter`. -/
 theorem isAugmented_iff_taylor {f : AInfinityHom 𝒜 ℬ} {ε : 𝒜.Augmentation} {ε' : ℬ.Augmentation} :
     f.IsAugmented ε ε' ↔ f.IsStrictlyUnital ε.isStrictUnit ε'.isStrictUnit ∧
       ε'.toLinearMap ∘ₗ f.taylor = ε.toLinearMap ∘ₗ letter R A := by
@@ -178,11 +201,11 @@ theorem isAugmented_iff_taylor {f : AInfinityHom 𝒜 ℬ} {ε : 𝒜.Augmentati
       letter_subword_of_ne_one R A _ 0 hn] using LinearMap.congr_fun htaylor (of R A ⟨n, hnpos⟩
         (PiTensorProduct.tprod R fun i ↦ 𝒜.grading.koszulTwist ((n : ℤ) - 1 - i) (x i)))
 
-/-- The identity morphism of an augmented `A∞` algebra is augmented. -/
+/-- The identity morphism of an augmented $`A_\infty` algebra is augmented. -/
 @[simp] theorem isAugmented_id (ε : 𝒜.Augmentation) : (AInfinityHom.id 𝒜).IsAugmented ε ε :=
   isAugmented_iff_taylor.2 ⟨isStrictlyUnital_id ε.isStrictUnit, by rw [taylor_id]⟩
 
-/-- Composition preserves augmented `A∞` morphisms. -/
+/-- Composition preserves augmented $`A_\infty` morphisms. -/
 theorem IsAugmented.comp {g : AInfinityHom ℬ 𝒞} {f : AInfinityHom 𝒜 ℬ}
     {ε : 𝒜.Augmentation} {ε' : ℬ.Augmentation} {ε'' : 𝒞.Augmentation}
     (hg : g.IsAugmented ε' ε'') (hf : f.IsAugmented ε ε') : (g.comp f).IsAugmented ε ε'' := by
@@ -190,7 +213,7 @@ theorem IsAugmented.comp {g : AInfinityHom ℬ 𝒞} {f : AInfinityHom 𝒜 ℬ}
   exact ⟨hg.1.comp hf.1, by
     rw [taylor_comp, ← LinearMap.comp_assoc, hg.2, LinearMap.comp_assoc, ← f.taylor_def, hf.2]⟩
 
-/-- A strict `A∞` morphism is augmented if and only if its linear part preserves the unit and
+/-- A strict $`A_\infty` morphism is augmented if and only if its linear part preserves the unit and
 intertwines the augmentations. -/
 theorem IsStrict.isAugmented_iff {f : AInfinityHom 𝒜 ℬ} {ε : 𝒜.Augmentation} {ε' : ℬ.Augmentation}
     (hf : f.IsStrict) :
@@ -209,7 +232,7 @@ variable {D : Type uA} {E : Type uB} [Ring D] [Ring E] [Algebra R D] [Algebra R 
   {𝒟 : ℤ → Submodule R D} {ℰ : ℤ → Submodule R E} [GradedAlgebra 𝒟] [GradedAlgebra ℰ]
   {dD : D →ₗ[R] D} {dE : E →ₗ[R] E} {hD : IsDGAlgebra 𝒟 dD} {hE : IsDGAlgebra ℰ dE}
 
-/-- A DG algebra morphism induces an augmented `A∞` morphism iff it intertwines augmentations. -/
+/-- A DG algebra morphism induces an augmented $`A_\infty` morphism iff it intertwines augmentations. -/
 @[simp] theorem DGAlgHom.isAugmented_toAInfinityHom_iff (φ : DGAlgHom hD hE)
     (eD : DGAlgAugmentation hD) (eE : DGAlgAugmentation hE) :
     φ.toNonUnitalDGAlgHom.toAInfinityStrictHom.toAInfinityHom.IsAugmented
@@ -227,7 +250,7 @@ namespace AInfinityHom.IsStrictlyUnital
 variable {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B}
   {f f₁ f₂ : AInfinityHom 𝒜 ℬ} {ε : 𝒜.Augmentation} {eB : B} {hB : ℬ.StrictUnit eB}
 
-/-- A strictly unital `A∞` morphism out of an augmented `A∞` algebra splits on any bar word into
+/-- A strictly unital $`A_\infty` morphism out of an augmented $`A_\infty` algebra splits on any bar word into
 its scalar unit term plus its value on the reduced bar word. -/
 theorem taylor_apply (hf : f.IsStrictlyUnital ε.isStrictUnit hB) (z : ReducedTensorWords R A) :
     f.taylor z = ε (letter R A z) • eB +
@@ -239,8 +262,8 @@ theorem taylor_apply (hf : f.IsStrictlyUnital ε.isStrictUnit hB) (z : ReducedTe
       (ε.sub_inclusion_barMap_map_reducedPart_mem_degenerateWords z),
     ε.letter_sub_inclusion_barMap_map_reducedPart z, map_smul, hf.map_unit]
 
-/-- Two strictly unital `A∞` morphisms out of an augmented `A∞` algebra are equal as soon as their
-restrictions to `ker ε` agree. -/
+/-- Two strictly unital $`A_\infty` morphisms out of an augmented $`A_\infty` algebra are equal as soon as their
+restrictions to $`\ker \varepsilon` agree. -/
 theorem ext_comp_inclusion (hf₁ : f₁.IsStrictlyUnital ε.isStrictUnit hB)
     (hf₂ : f₂.IsStrictlyUnital ε.isStrictUnit hB)
     (h : f₁.comp ε.inclusion.toAInfinityHom = f₂.comp ε.inclusion.toAInfinityHom) : f₁ = f₂ := by
@@ -258,26 +281,29 @@ namespace AInfinityHom.IsAugmented
 variable {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B} {𝒞 : AInfinityAlgebra R C}
   {f : AInfinityHom 𝒜 ℬ} {ε : 𝒜.Augmentation} {ε' : ℬ.Augmentation}
 
-/-- The linear part of an augmented `A∞` morphism intertwines the augmentations pointwise. -/
+/-- The linear part of an augmented $`A_\infty` morphism intertwines the augmentations pointwise. -/
 theorem augmentation_comp_linearPart_apply (hf : f.IsAugmented ε ε') (a : A) :
     ε' (f.linearPart a) = ε a :=
   LinearMap.congr_fun hf.augmentation_comp_linearPart a
 
-/-- The Taylor map of an augmented `A∞` morphism intertwines the augmentations via `letter`. -/
+/-- The Taylor map of an augmented $`A_\infty` morphism intertwines the augmentations via {name}`letter`.
+-/
 theorem augmentation_comp_taylor (hf : f.IsAugmented ε ε') :
     ε'.toLinearMap ∘ₗ f.taylor = ε.toLinearMap ∘ₗ letter R A := (isAugmented_iff_taylor.1 hf).2
 
-/-- Pointwise augmentation compatibility of the Taylor map of an augmented `A∞` morphism. -/
+/-- Pointwise augmentation compatibility of the Taylor map of an augmented $`A_\infty` morphism. -/
 theorem augmentation_comp_taylor_apply (hf : f.IsAugmented ε ε') (z : ReducedTensorWords R A) :
     ε' (f.taylor z) = ε (letter R A z) := LinearMap.congr_fun hf.augmentation_comp_taylor z
 
-/-- The linear part of an augmented `A∞` morphism maps `ker ε` into `ker ε'`. -/
+/-- The linear part of an augmented $`A_\infty` morphism maps $`\ker \varepsilon` into
+$`\ker \varepsilon'`. -/
 theorem linearPart_mem_augmentationIdeal (hf : f.IsAugmented ε ε') {a : A}
     (ha : a ∈ ε.augmentationIdeal) : f.linearPart a ∈ ε'.augmentationIdeal := by
   rw [AInfinityAlgebra.Augmentation.mem_augmentationIdeal, hf.augmentation_comp_linearPart_apply]
   exact (ε.mem_augmentationIdeal).mp ha
 
-/-- Restricting an augmented `A∞` morphism to `ker ε` produces Taylor components in `ker ε'`. -/
+/-- Restricting an augmented $`A_\infty` morphism to $`\ker \varepsilon` produces Taylor components in
+$`\ker \varepsilon'`. -/
 theorem taylor_comp_inclusion_mem (hf : f.IsAugmented ε ε')
     (w : ReducedTensorWords R ε.augmentationIdeal) :
     (f.comp ε.inclusion.toAInfinityHom).taylor w ∈ ε'.augmentationIdeal := by
@@ -288,20 +314,22 @@ theorem taylor_comp_inclusion_mem (hf : f.IsAugmented ε ε')
   simpa [AInfinityAlgebra.Augmentation.mem_augmentationIdeal, AInfinityHom.taylor_comp] using
     LinearMap.congr_fun hzero w
 
-/-- An augmented `A∞` morphism splits on any bar word into its scalar unit term plus its value on
+/-- An augmented $`A_\infty` morphism splits on any bar word into its scalar unit term plus its value on
 the reduced bar word. -/
 theorem taylor_apply (hf : f.IsAugmented ε ε') (z : ReducedTensorWords R A) :
     f.taylor z = ε (letter R A z) • ε'.unit +
       f.taylor (ε.inclusion.barMap (ReducedTensorWords.map (R := R) ε.reducedPart z)) :=
   hf.isStrictlyUnital.taylor_apply z
 
-/-- Two augmented `A∞` morphisms are equal as soon as their restrictions to `ker ε` agree. -/
+/-- Two augmented $`A_\infty` morphisms are equal as soon as their restrictions to $`\ker \varepsilon`
+agree. -/
 theorem ext_comp_inclusion {f₁ f₂ : AInfinityHom 𝒜 ℬ}
     (hf₁ : f₁.IsAugmented ε ε') (hf₂ : f₂.IsAugmented ε ε')
     (h : f₁.comp ε.inclusion.toAInfinityHom = f₂.comp ε.inclusion.toAInfinityHom) : f₁ = f₂ :=
   hf₁.isStrictlyUnital.ext_comp_inclusion hf₂.isStrictlyUnital h
 
-/-- The nonunital `A∞` morphism `ker ε ⟶ ker ε'` induced on reduced augmentation ideals by `f`. -/
+/-- The nonunital $`A_\infty` morphism $`\ker \varepsilon \longrightarrow \ker \varepsilon'` induced on
+reduced augmentation ideals by {lean}`f`. -/
 noncomputable def reducedHom (hf : f.IsAugmented ε ε') :
     AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra :=
   (AInfinityAlgebra.Augmentation.liftReducedHomEquiv ε.reducedAlgebra ε').symm
@@ -311,12 +339,14 @@ noncomputable def reducedHom (hf : f.IsAugmented ε ε') :
     hf.reducedHom.taylor = ε'.reducedPart ∘ₗ f.taylor ∘ₗ ε.inclusion.barMap := by
   simp [reducedHom, AInfinityHom.taylor_comp]
 
-/-- The linear part of `hf.reducedHom` is `ε'.reducedPart ∘ₗ f.linearPart` on `ker ε`. -/
+/-- The linear part of {lean}`hf.reducedHom` is {lean}`ε'.reducedPart ∘ₗ f.linearPart` on
+$`\ker \varepsilon`. -/
 @[simp] theorem linearPart_reducedHom (hf : f.IsAugmented ε ε') :
     hf.reducedHom.linearPart = ε'.reducedPart ∘ₗ f.linearPart ∘ₗ ε.augmentationIdeal.subtype :=
   LinearMap.ext fun _ ↦ by simp [AInfinityStrictHom.barMap_def]
 
-/-- The induced morphism `hf.reducedHom` intertwines the augmentation-ideal inclusions with `f`. -/
+/-- The induced morphism {lean}`hf.reducedHom` intertwines the augmentation-ideal inclusions with
+{lean}`f`. -/
 @[simp] theorem inclusion_comp_reducedHom (hf : f.IsAugmented ε ε') :
     ε'.inclusion.toAInfinityHom.comp hf.reducedHom = f.comp ε.inclusion.toAInfinityHom :=
   congrArg Subtype.val ((AInfinityAlgebra.Augmentation.liftReducedHomEquiv _ _).apply_symm_apply _)
@@ -326,7 +356,7 @@ noncomputable def reducedHom (hf : f.IsAugmented ε ε') :
   rw [taylor_reducedHom, taylor_id, taylor_id, AInfinityStrictHom.barMap_def, letter_comp_map,
     ← LinearMap.comp_assoc, ε.inclusion_toLinearMap, ε.reducedPart_comp_subtype, LinearMap.id_comp]
 
-/-- Passing to `reducedHom` preserves composition of augmented `A∞` morphisms. -/
+/-- Passing to {name}`reducedHom` preserves composition of augmented $`A_\infty` morphisms. -/
 theorem reducedHom_comp {g : AInfinityHom ℬ 𝒞} {ε'' : 𝒞.Augmentation}
     (hg : g.IsAugmented ε' ε'') (hf : f.IsAugmented ε ε') :
     (hg.comp hf).reducedHom = hg.reducedHom.comp hf.reducedHom := by
@@ -338,8 +368,8 @@ theorem reducedHom_comp {g : AInfinityHom ℬ 𝒞} {ε'' : 𝒞.Augmentation}
 
 end AInfinityHom.IsAugmented
 
-/-- A strictly unital `A∞` morphism out of an augmented `A∞` algebra is augmented if and only if
-its restriction to `ker ε` has Taylor components in `ker ε'`. -/
+/-- A strictly unital $`A_\infty` morphism out of an augmented $`A_\infty` algebra is augmented if and only if
+its restriction to $`\ker \varepsilon` has Taylor components in $`\ker \varepsilon'`. -/
 theorem AInfinityHom.IsStrictlyUnital.isAugmented_iff_taylor_comp_inclusion_mem
     {𝒜 : AInfinityAlgebra R A} {ℬ : AInfinityAlgebra R B} {f : AInfinityHom 𝒜 ℬ}
     {ε : 𝒜.Augmentation} {ε' : ℬ.Augmentation}
@@ -431,16 +461,16 @@ private theorem extendStrictlyUnitalTaylor_component_eq (ε : 𝒜.Augmentation)
   dsimp only [t, LinearMap.comp_apply] at hsub hredr ⊢
   simpa only [← map_add, sub_add_cancel] using congrArg₂ (· + ·) hsub hredr
 
-/-- Extend any nonunital `A∞` morphism `g : ker ε ⟶ B` into a strictly unital `A∞` algebra
-`(B, e_B)` to a strictly unital `A∞` morphism `A ⟶ B`. -/
+/-- Extend any nonunital $`A_\infty` morphism $`g : \ker \varepsilon \longrightarrow B` into a strictly
+unital $`A_\infty` algebra $`(B, e_B)` to a strictly unital $`A_\infty` morphism $`A \longrightarrow B`. -/
 noncomputable def extendStrictlyUnitalHom (ε : 𝒜.Augmentation) {eB : B} (hB : ℬ.StrictUnit eB)
     (g : AInfinityHom ε.reducedAlgebra ℬ) : AInfinityHom 𝒜 ℬ :=
   AInfinityHom.ofTaylor (ε.extendStrictlyUnitalTaylor eB g)
     (ε.extendStrictlyUnitalTaylor_isHomogeneous hB g)
     (ε.extendStrictlyUnitalTaylor_component_eq hB g)
 
-/-- The Taylor map of `extendStrictlyUnitalHom` combines the scalar unit projection on single
-letters with `g.taylor` along `ε.reducedPart`. -/
+/-- The Taylor map of {name}`extendStrictlyUnitalHom` combines the scalar unit projection on single
+letters with {lean}`g.taylor` along {lean}`ε.reducedPart`. -/
 @[simp] theorem taylor_extendStrictlyUnitalHom (ε : 𝒜.Augmentation) {eB : B}
     (hB : ℬ.StrictUnit eB) (g : AInfinityHom ε.reducedAlgebra ℬ) :
     (ε.extendStrictlyUnitalHom hB g).taylor =
@@ -448,15 +478,16 @@ letters with `g.taylor` along `ε.reducedPart`. -/
         g.taylor ∘ₗ ReducedTensorWords.map (R := R) ε.reducedPart :=
   AInfinityHom.taylor_ofTaylor _ _ _
 
-/-- The linear part of `extendStrictlyUnitalHom` combines the unit map with `g.linearPart` on
-`ker ε`. -/
+/-- The linear part of {name}`extendStrictlyUnitalHom` combines the unit map with
+{lean}`g.linearPart` on $`\ker \varepsilon`. -/
 @[simp] theorem linearPart_extendStrictlyUnitalHom (ε : 𝒜.Augmentation) {eB : B}
     (hB : ℬ.StrictUnit eB) (g : AInfinityHom ε.reducedAlgebra ℬ) :
     (ε.extendStrictlyUnitalHom hB g).linearPart =
       LinearMap.toSpanSingleton R B eB ∘ₗ ε.toLinearMap + g.linearPart ∘ₗ ε.reducedPart :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- Extending a morphism `g : ker ε ⟶ B` yields a strictly unital `A∞` morphism. -/
+/-- Extending a morphism $`g : \ker \varepsilon \longrightarrow B` yields a strictly unital $`A_\infty`
+morphism. -/
 @[simp] theorem isStrictlyUnital_extendStrictlyUnitalHom (ε : 𝒜.Augmentation) {eB : B}
     (hB : ℬ.StrictUnit eB) (g : AInfinityHom ε.reducedAlgebra ℬ) :
     (ε.extendStrictlyUnitalHom hB g).IsStrictlyUnital ε.isStrictUnit hB := by
@@ -466,7 +497,7 @@ letters with `g.taylor` along `ε.reducedPart`. -/
   exact ε.extendStrictlyUnitalTaylor_of_tprod_eq_zero eB g ⟨n, hnpos⟩ hn _
     ⟨i, by rw [hi, 𝒜.grading.koszulTwist_apply_of_mem_zero ε.isStrictUnit.degree_zero]⟩
 
-/-- Restricting `ε.extendStrictlyUnitalHom hB g` to `ker ε` recovers `g`. -/
+/-- Restricting {lean}`ε.extendStrictlyUnitalHom hB g` to $`\ker \varepsilon` recovers {lean}`g`. -/
 @[simp] theorem extendStrictlyUnitalHom_comp_inclusion (ε : 𝒜.Augmentation) {eB : B}
     (hB : ℬ.StrictUnit eB) (g : AInfinityHom ε.reducedAlgebra ℬ) :
     (ε.extendStrictlyUnitalHom hB g).comp ε.inclusion.toAInfinityHom = g :=
@@ -475,16 +506,17 @@ letters with `g.taylor` along `ε.reducedPart`. -/
       extendStrictlyUnitalHom, AInfinityHom.taylor_ofTaylor,
       ε.extendStrictlyUnitalTaylor_comp_inclusion_barMap eB g]
 
-/-- Extending the restriction of a strictly unital morphism `f : A ⟶ B` recovers `f`. -/
+/-- Extending the restriction of a strictly unital morphism $`f : A \longrightarrow B` recovers
+{lean}`f`. -/
 theorem extendStrictlyUnitalHom_of_isStrictlyUnital (ε : 𝒜.Augmentation) {eB : B}
     {hB : ℬ.StrictUnit eB} {f : AInfinityHom 𝒜 ℬ} (hf : f.IsStrictlyUnital ε.isStrictUnit hB) :
     ε.extendStrictlyUnitalHom hB (f.comp ε.inclusion.toAInfinityHom) = f :=
   (ε.isStrictlyUnital_extendStrictlyUnitalHom hB _).ext_comp_inclusion hf
     (ε.extendStrictlyUnitalHom_comp_inclusion hB _)
 
-/-- **Reduction of strictly unital `A∞` morphisms to the augmentation ideal**: strictly unital
-`A∞` morphisms `(A, ε) ⟶ (B, e_B)` into any strictly unital `A∞` algebra correspond bijectively to
-nonunital `A∞` morphisms `ker ε ⟶ B`. -/
+/-- *Reduction of strictly unital $`A_\infty` morphisms to the augmentation ideal*: strictly unital $`A_\infty`
+morphisms $`(A, \varepsilon) \longrightarrow (B, e_B)` into any strictly unital $`A_\infty` algebra
+correspond bijectively to nonunital $`A_\infty` morphisms $`\ker \varepsilon \longrightarrow B`. -/
 noncomputable def strictlyUnitalHomEquiv (ε : 𝒜.Augmentation) {eB : B} (hB : ℬ.StrictUnit eB) :
     {f : AInfinityHom 𝒜 ℬ // f.IsStrictlyUnital ε.isStrictUnit hB} ≃
       AInfinityHom ε.reducedAlgebra ℬ where
@@ -503,14 +535,15 @@ noncomputable def strictlyUnitalHomEquiv (ε : 𝒜.Augmentation) {eB : B} (hB :
 
 /-! ### Specialization to augmented morphisms -/
 
-/-- Extend any nonunital `A∞` morphism `g : ker ε ⟶ ker ε'` between reduced augmentation ideals to
-a strictly unital augmented `A∞` morphism `A ⟶ B`. -/
+/-- Extend any nonunital $`A_\infty` morphism $`g : \ker \varepsilon \longrightarrow \ker \varepsilon'`
+between reduced augmentation ideals to a strictly unital augmented $`A_\infty` morphism
+$`A \longrightarrow B`. -/
 noncomputable def extendReducedHom (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation)
     (g : AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra) : AInfinityHom 𝒜 ℬ :=
   ε.extendStrictlyUnitalHom ε'.isStrictUnit (ε'.inclusion.toAInfinityHom.comp g)
 
-/-- The Taylor map of `extendReducedHom` combines the scalar unit projection on single letters with
-the reduced Taylor map along `ε.reducedPart`. -/
+/-- The Taylor map of {name}`extendReducedHom` combines the scalar unit projection on single letters
+with the reduced Taylor map along {lean}`ε.reducedPart`. -/
 @[simp] theorem taylor_extendReducedHom (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation)
     (g : AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra) :
     (ε.extendReducedHom ε' g).taylor = ε'.unitHom ∘ₗ ε.toLinearMap ∘ₗ letter R A +
@@ -520,14 +553,16 @@ the reduced Taylor map along `ε.reducedPart`. -/
     AInfinityStrictHom.taylor_toAInfinityHom_comp]
   exact LinearMap.ext fun _ ↦ by simp
 
-/-- The linear part of `extendReducedHom` combines the unit map with `g.linearPart` on `ker ε`. -/
+/-- The linear part of {name}`extendReducedHom` combines the unit map with {lean}`g.linearPart` on
+$`\ker \varepsilon`. -/
 @[simp] theorem linearPart_extendReducedHom (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation)
     (g : AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra) :
     (ε.extendReducedHom ε' g).linearPart =
       ε'.unitHom ∘ₗ ε.toLinearMap + ε'.augmentationIdeal.subtype ∘ₗ g.linearPart ∘ₗ ε.reducedPart :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- Extending a morphism `g : ker ε ⟶ ker ε'` yields a strictly unital augmented `A∞` morphism. -/
+/-- Extending a morphism $`g : \ker \varepsilon \longrightarrow \ker \varepsilon'` yields a strictly
+unital augmented $`A_\infty` morphism. -/
 @[simp] theorem isAugmented_extendReducedHom (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation)
     (g : AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra) :
     (ε.extendReducedHom ε' g).IsAugmented ε ε' :=
@@ -550,14 +585,15 @@ the reduced Taylor map along `ε.reducedPart`. -/
   rw [extendReducedHom, hf.inclusion_comp_reducedHom]
   exact ε.extendStrictlyUnitalHom_of_isStrictlyUnital hf.isStrictlyUnital
 
-/-- Extending the identity morphism of `ker ε` recovers the identity morphism of `A`. -/
+/-- Extending the identity morphism of $`\ker \varepsilon` recovers the identity morphism of
+{lean}`A`. -/
 @[simp] theorem extendReducedHom_id (ε : 𝒜.Augmentation) :
     ε.extendReducedHom ε (AInfinityHom.id ε.reducedAlgebra) = AInfinityHom.id 𝒜 := by
   rw [← AInfinityHom.IsAugmented.reducedHom_id ε, extendReducedHom_reducedHom]
 
-/-- **Reduction of augmented `A∞` morphisms to the augmentation ideal**: strictly unital augmented
-`A∞` morphisms `(A, ε) ⟶ (B, ε')` correspond bijectively to nonunital `A∞` morphisms
-`ker ε ⟶ ker ε'`. -/
+/-- *Reduction of augmented $`A_\infty` morphisms to the augmentation ideal*: strictly unital augmented
+$`A_\infty` morphisms $`(A, \varepsilon) \longrightarrow (B, \varepsilon')` correspond bijectively to
+nonunital $`A_\infty` morphisms $`\ker \varepsilon \longrightarrow \ker \varepsilon'`. -/
 noncomputable def augmentedHomEquiv (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation) :
     {f : AInfinityHom 𝒜 ℬ // f.IsAugmented ε ε'} ≃
       AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra :=
@@ -576,7 +612,8 @@ noncomputable def augmentedHomEquiv (ε : 𝒜.Augmentation) (ε' : ℬ.Augmenta
     (g : AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra) :
     ((ε.augmentedHomEquiv ε').symm g).val = ε.extendReducedHom ε' g := (rfl)
 
-/-- `extendReducedHom` preserves composition of morphisms between reduced augmentation ideals. -/
+/-- {name}`extendReducedHom` preserves composition of morphisms between reduced augmentation ideals.
+-/
 theorem extendReducedHom_comp (ε : 𝒜.Augmentation) (ε' : ℬ.Augmentation) (ε'' : 𝒞.Augmentation)
     (h : AInfinityHom ε'.reducedAlgebra ε''.reducedAlgebra)
     (g : AInfinityHom ε.reducedAlgebra ε'.reducedAlgebra) :

@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated coproducts and conilpotent coalgebras
 
-For a linear map `Δ : C ⟶ C ⊗ C`, thought of as the (reduced) coproduct of a noncounital
-coalgebra, the `n`-fold iterated coproduct `Δ⁽ⁿ⁾ : C ⟶ C^{⊗(n + 1)}` is defined by repeatedly
-cutting the left factor: `Δ⁽⁰⁾` is the identification of `C` with its first tensor power and
-`Δ⁽ⁿ⁺¹⁾ = (Δ⁽ⁿ⁾ ⊗ 1) ∘ Δ`, with the output factors flattened by Mathlib's tensor-power
-multiplication equivalence. The coproduct is *conilpotent* when every element is annihilated by
-some iterated coproduct.
+For a linear map $`\Delta : C \longrightarrow C \otimes C`, thought of as the (reduced) coproduct of
+a noncounital coalgebra, the $`n`-fold iterated coproduct
+$`\Delta^{(n)} : C \longrightarrow C^{\otimes(n + 1)}` is defined by repeatedly cutting the left
+factor: $`\Delta^{(0)}` is the identification of $`C` with its first tensor power and
+$`\Delta^{(n+1)} = (\Delta^{(n)} \otimes 1) \circ \Delta`, with the output factors flattened by
+Mathlib's tensor-power multiplication equivalence. The coproduct is _conilpotent_ when every element
+is annihilated by some iterated coproduct.
 
-This is the finiteness condition under which the reduced tensor coalgebra `Tᶜ(N)` is cofree: for
-a conilpotent coassociative `C`, a coalgebra map `C ⟶ Tᶜ(N)` is the same as a linear map
-`C ⟶ N`, whose `(n + 1)`-st Taylor component is computed from `Δ⁽ⁿ⁾`. The coaugmentation coideal
-of a coaugmented conilpotent coalgebra, such as the reduced bar construction, carries such a
-coproduct; Tau Ceti's noncounital differential graded coalgebras
-(`TauCeti.IsNonCounitalDGCoalgebra`) are stored by exactly this kind of map `Δ`.
+This is the finiteness condition under which the reduced tensor coalgebra $`T^c(N)` is cofree: for a
+conilpotent coassociative $`C`, a coalgebra map $`C \longrightarrow T^c(N)` is the same as a linear
+map $`C \longrightarrow N`, whose $`(n + 1)`-st Taylor component is computed from $`\Delta^{(n)}`.
+The coaugmentation coideal of a coaugmented conilpotent coalgebra, such as the reduced bar
+construction, carries such a coproduct; Tau Ceti's noncounital differential graded coalgebras
+({name (scope := "TauCeti.Algebra.Homology.DG.Coalgebra.Defs")}`TauCeti.IsNonCounitalDGCoalgebra`)
+are stored by exactly this kind of map $`\Delta`.
 
 Iterating on the left needs no coassociativity, and each iterated coproduct factors through the
 previous one, so once an iterate vanishes on an element all later ones do
-(`LinearMap.iteratedComul_eq_zero_of_le`). With coassociativity, the iterates can be split at any
-position (`LinearMap.iteratedComul_succ_add`). Neither statement needs flatness, a field, or any
-hypothesis on the characteristic.
+({forward}`LinearMap.iteratedComul_eq_zero_of_le`). With coassociativity, the iterates can be split
+at any position ({forward}`LinearMap.iteratedComul_succ_add`). Neither statement needs flatness, a
+field, or any hypothesis on the characteristic.
 
 ## Main definitions
 
-* `LinearMap.iteratedComul`: the `n`-fold iterated coproduct `C ⟶ C^{⊗(n + 1)}`.
-* `LinearMap.IsConilpotent`: every element is annihilated by some iterated coproduct.
+* {forward}`LinearMap.iteratedComul`: the $`n`-fold iterated coproduct
+  $`C \longrightarrow C^{\otimes(n + 1)}`.
+* {forward}`LinearMap.IsConilpotent`: every element is annihilated by some iterated coproduct.
 
 ## Main results
 
-* `LinearMap.iteratedComul_eq_zero_of_le`: the iterated coproducts vanishing on an element form an
-  upper set.
-* `LinearMap.iteratedComul_succ_add`: for a coassociative coproduct,
-  `Δ⁽ⁱ⁺ʲ⁺¹⁾ = (Δ⁽ⁱ⁾ ⊗ Δ⁽ʲ⁾) ∘ Δ` up to flattening.
-* `LinearMap.iteratedComul_comp`: iterated coproducts are natural along coalgebra maps.
+* {forward}`LinearMap.iteratedComul_eq_zero_of_le`: the iterated coproducts vanishing on an element
+  form an upper set.
+* {forward}`LinearMap.iteratedComul_succ_add`: for a coassociative coproduct,
+  $`\Delta^{(i+j+1)} = (\Delta^{(i)} \otimes \Delta^{(j)}) \circ \Delta` up to flattening.
+* {forward}`LinearMap.iteratedComul_comp`: iterated coproducts are natural along coalgebra maps.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Grundlehren der mathematischen Wissenschaften
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Grundlehren der mathematischen Wissenschaften
   346, Springer (2012), Sections 1.2.4 and 1.2.6, for iterated coproducts and conilpotent
   coalgebras.
 -/
@@ -61,10 +67,11 @@ namespace LinearMap
 variable {R : Type uR} {C : Type uC} {D : Type uD} [CommSemiring R] [AddCommMonoid C]
   [Module R C] [AddCommMonoid D] [Module R D]
 
-/-- The `n`-fold iterated coproduct `Δ⁽ⁿ⁾ : C ⟶ C^{⊗(n + 1)}` of a coproduct `Δ : C ⟶ C ⊗ C`,
-obtained by repeatedly cutting the left factor: `Δ⁽⁰⁾` identifies `C` with its first tensor power
-and `Δ⁽ⁿ⁺¹⁾ = (Δ⁽ⁿ⁾ ⊗ 1) ∘ Δ`, with the output factors flattened by
-`TensorPower.mulEquiv`. -/
+/-- The {lean}`n`-fold iterated coproduct $`\Delta^{(n)} : C \longrightarrow C^{\otimes(n + 1)}` of
+a coproduct $`\Delta : C \longrightarrow C \otimes C`, obtained by repeatedly cutting the left
+factor: $`\Delta^{(0)}` identifies {lean}`C` with its first tensor power and
+$`\Delta^{(n+1)} = (\Delta^{(n)} \otimes 1) \circ \Delta`, with the output factors flattened by
+{name}`TensorPower.mulEquiv`. -/
 noncomputable def iteratedComul (Δ : C →ₗ[R] C ⊗[R] C) :
     (n : ℕ) → C →ₗ[R] TensorPower R (n + 1) C
   | 0 => (TauCeti.TensorPower.oneEquiv R C).symm.toLinearMap
@@ -133,14 +140,14 @@ theorem iteratedComul_eq_zero_of_le {c : C} {m n : ℕ} (hc : Δ.iteratedComul m
 
 variable (Δ)
 
-/-- A coproduct `Δ : C ⟶ C ⊗ C` is **conilpotent** when every element of `C` is annihilated by
-some iterated coproduct `Δ⁽ⁿ⁾`. -/
+/-- A coproduct $`\Delta : C \longrightarrow C \otimes C` is *conilpotent* when every element of
+{lean}`C` is annihilated by some iterated coproduct $`\Delta^{(n)}`. -/
 def IsConilpotent : Prop :=
   ∀ c : C, ∃ n, Δ.iteratedComul n c = 0
 
 variable {Δ}
 
-/-- The defining property of a conilpotent coproduct, as a reusable `Iff`. -/
+/-- The defining property of a conilpotent coproduct, as a reusable {name}`Iff`. -/
 theorem isConilpotent_iff : Δ.IsConilpotent ↔ ∀ c : C, ∃ n, Δ.iteratedComul n c = 0 :=
   Iff.rfl
 
@@ -151,9 +158,9 @@ theorem IsConilpotent.exists_forall_iteratedComul_eq_zero (hΔ : Δ.IsConilpoten
   obtain ⟨n, hn⟩ := hΔ c
   exact ⟨n, fun _ hk ↦ iteratedComul_eq_zero_of_le hn hk⟩
 
-/-- **Generalized coassociativity.** For a coassociative coproduct, the iterated coproduct with
-`i + j + 2` output factors is obtained by applying `Δ⁽ⁱ⁾` and `Δ⁽ʲ⁾` to the two factors of `Δ`
-and flattening. -/
+/-- *Generalized coassociativity.* For a coassociative coproduct, the iterated coproduct with
+$`i + j + 2` output factors is obtained by applying $`\Delta^{(i)}` and $`\Delta^{(j)}` to the two
+factors of {lean}`Δ` and flattening. -/
 theorem iteratedComul_succ_add
     (hΔ : (TensorProduct.assoc R C C C).toLinearMap ∘ₗ Δ.rTensor C ∘ₗ Δ = Δ.lTensor C ∘ₗ Δ)
     (i j : ℕ) :
@@ -200,8 +207,8 @@ theorem iteratedComul_succ_add
     rw [hassoc]
     simp only [LinearMap.comp_assoc]
 
-/-- Iterated coproducts are natural along a coalgebra map: if `g : C ⟶ D` intertwines the
-coproducts, then `Δ_D⁽ⁿ⁾ ∘ g = g^{⊗(n + 1)} ∘ Δ_C⁽ⁿ⁾`. -/
+/-- Iterated coproducts are natural along a coalgebra map: if $`g : C \longrightarrow D` intertwines
+the coproducts, then $`\Delta_D^{(n)} \circ g = g^{\otimes(n + 1)} \circ \Delta_C^{(n)}`. -/
 theorem iteratedComul_comp {Δ' : D →ₗ[R] D ⊗[R] D} {g : C →ₗ[R] D}
     (hg : Δ' ∘ₗ g = TensorProduct.map g g ∘ₗ Δ) (n : ℕ) :
     Δ'.iteratedComul n ∘ₗ g = PiTensorProduct.map (fun _ ↦ g) ∘ₗ Δ.iteratedComul n := by

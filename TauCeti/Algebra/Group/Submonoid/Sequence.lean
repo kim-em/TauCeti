@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Group.Submonoid.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Divisibility by elements of a generated submonoid
 

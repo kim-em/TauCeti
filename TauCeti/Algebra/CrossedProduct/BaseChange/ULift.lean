@@ -10,18 +10,23 @@ public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Congr
 import TauCeti.Algebra.CrossedProduct.Congr
 import TauCeti.Algebra.CrossedProduct.FieldCongr
 import TauCeti.Algebra.CrossedProduct.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer–cohomology comparison and universe lifting
 
-For a field `K : Type u`, the lift `ULift.{w} K` is a field in the universe `max u w`. Its Brauer
-group is identified with that of `K` by scalar extension (`TauCeti.BrauerGroup.uliftEquiv`), and
-its explicit second Galois cohomology group with unit coefficients is identified with that of `K`
-by transporting the separable closure, the absolute Galois group and the unit coefficients along
-`K ≃+* ULift K` (`RingEquiv.unitsH2Congr`). This file proves that the comparison isomorphisms
-`brauerExplicitH2Equiv` of the two fields intertwine these identifications:
+For a field $`K : \operatorname{Type} u`, the lift {forward_lean}`ULift.{w} K` is a field in the
+universe $`\max(u, w)`. Its Brauer group is identified with that of $`K` by scalar extension
+({name}`TauCeti.BrauerGroup.uliftEquiv`), and its explicit second Galois cohomology group with unit
+coefficients is identified with that of $`K` by transporting the separable closure, the absolute
+Galois group and the unit coefficients along $`K \simeq_{+*} \operatorname{ULift}(K)`
+({name}`RingEquiv.unitsH2Congr`). This file proves that the comparison isomorphisms
+{forward_lean (ns := TauCeti)}`brauerExplicitH2Equiv` of the two fields intertwine these
+identifications:
 
-```text
+```
 Br(K)            ──≅──▶  H²(G_K, (Kˢ)ˣ)
   │ ULift K ⊗[K] -           │ transport along K ≃+* ULift K
   ▼                          ▼
@@ -32,43 +37,49 @@ Both vertical maps are defined independently of the comparison: the left one by 
 of central simple algebras, the right one by the continuous cocycle map of the chosen
 identification of separable closures.
 
-It suffices to check the square on the class of the crossed product of a cocycle `c` of a finite
-Galois `E ⊆ Kˢ`, since every Brauer class has this form. Transporting `ULift E` into
-`(ULift K)ˢ` gives a finite Galois `F ⊆ (ULift K)ˢ` isomorphic to `ULift E` over `ULift K`.
-The scalar extension of the crossed product of `c` is the lifted crossed product
-(`TauCeti.CrossedProduct.uliftEquiv`), which is the crossed product of the cocycle transported
-to `F` (`TauCeti.CrossedProduct.congr`); and transport of explicit cohomology sends the inflation
-of `c` to the inflation of that transported cocycle (`TauCeti.TwoCocycle.unitsH2Congr_inflateH2`).
+It suffices to check the square on the class of the crossed product of a cocycle $`c` of a finite
+Galois $`E \subseteq K^s`, since every Brauer class has this form. Transporting
+{forward_lean}`ULift E` into $`\operatorname{ULift}(K)^s` gives a finite Galois
+$`F \subseteq \operatorname{ULift}(K)^s` isomorphic to {forward_lean}`ULift E` over
+{forward_lean}`ULift K`. The scalar extension of the crossed product of $`c` is the lifted crossed
+product ({name}`TauCeti.CrossedProduct.uliftEquiv`), which is the crossed product of the cocycle
+transported to $`F` ({name}`TauCeti.CrossedProduct.congr`); and transport of explicit cohomology
+sends the inflation of $`c` to the inflation of that transported cocycle
+({name}`TauCeti.TwoCocycle.unitsH2Congr_inflateH2`).
 
-The same square holds for `brauerCohomologyEquiv`, valued in Mathlib's `continuousCohomology`,
-with right-hand vertical map the canonical transport `RingEquiv.unitsContinuousH2Congr` of the
-same compatible pair of group and coefficient maps. It follows from the explicit square, because
-the comparison of the explicit `H²` with `continuousCohomology` carries one transport to the other
-(`RingEquiv.explicitH2AddEquivContinuousCohomology_unitsH2Congr`).
+The same square holds for {forward_lean (ns := TauCeti)}`brauerCohomologyEquiv`, valued in Mathlib's
+{name}`continuousCohomology`, with right-hand vertical map the canonical transport
+{name}`RingEquiv.unitsContinuousH2Congr` of the same compatible pair of group and coefficient maps.
+It follows from the explicit square, because the comparison of the explicit $`H^2` with
+{name}`continuousCohomology` carries one transport to the other
+({name}`RingEquiv.explicitH2AddEquivContinuousCohomology_unitsH2Congr`).
 
-Restricted to `2`-torsion, the square holds for `brauer2EquivH2 : Br(K)[2] ≃ H²(G_K, 𝔽₂)`, with
-right-hand vertical map the transport `TauCeti.trivialF2Map2Equiv` of mod-two cohomology along
-`G_{ULift K} ≃ G_K`. It follows from the continuous square, because `brauer2EquivH2` is
-`brauerCohomologyEquiv` read through the injective map `h2MuToUnits`, and `h2MuToUnits` carries
-one transport to the other (`RingEquiv.h2MuToUnits_trivialF2Map2Equiv`).
+Restricted to $`2`-torsion, the square holds for
+$`\operatorname{brauer2EquivH2} : \operatorname{Br}(K)[2] \simeq H^2(G_K, \mathbb{F}_2)`, with
+right-hand vertical map the transport {name}`TauCeti.trivialF2Map2Equiv` of mod-two cohomology along
+$`G_{\operatorname{ULift}(K)} \simeq G_K`. It follows from the continuous square, because
+{forward_lean (ns := TauCeti)}`brauer2EquivH2` is
+{forward_lean (ns := TauCeti)}`brauerCohomologyEquiv` read through the injective map
+{forward_lean (ns := TauCeti)}`h2MuToUnits`, and {forward_lean (ns := TauCeti)}`h2MuToUnits` carries
+one transport to the other ({name}`RingEquiv.h2MuToUnits_trivialF2Map2Equiv`).
 
 ## Main results
 
-* `TauCeti.brauerExplicitH2Equiv_uliftEquiv`: the comparison commutes with universe lifting, for
-  every Brauer class.
-* `TauCeti.brauerExplicitH2Equiv_symm_unitsH2Congr`: the same square for the inverse
+* {forward}`TauCeti.brauerExplicitH2Equiv_uliftEquiv`: the comparison commutes with universe
+  lifting, for every Brauer class.
+* {forward}`TauCeti.brauerExplicitH2Equiv_symm_unitsH2Congr`: the same square for the inverse
   comparison.
-* `TauCeti.brauerCohomologyEquiv_uliftEquiv`,
-  `TauCeti.brauerCohomologyEquiv_symm_unitsContinuousH2Congr`: the two squares for the
+* {forward}`TauCeti.brauerCohomologyEquiv_uliftEquiv`,
+  {forward}`TauCeti.brauerCohomologyEquiv_symm_unitsContinuousH2Congr`: the two squares for the
   comparison with Mathlib's continuous cohomology.
-* `TauCeti.brauer2EquivH2_twoTorsionUliftEquiv`,
-  `TauCeti.brauer2EquivH2_symm_trivialF2Map2Equiv`: the two squares for the `2`-torsion
+* {forward}`TauCeti.brauer2EquivH2_twoTorsionUliftEquiv`,
+  {forward}`TauCeti.brauer2EquivH2_symm_trivialF2Map2Equiv`: the two squares for the $`2`-torsion
   comparison with mod-two cohomology.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section
@@ -85,9 +96,9 @@ open ContCohomology
 
 variable {K : Type u} [Field K]
 
-/-- The `ULift K`-algebra structure on the lift of a `K`-algebra, as in
-`TauCeti.CrossedProduct.uliftEquiv`. It is restricted to lifted carriers so that the
-subextensions of `(ULift K)ˢ` keep their usual `ULift K`-algebra structure. -/
+/-- The {lean}`ULift K`-algebra structure on the lift of a {lean}`K`-algebra, as in
+{name}`TauCeti.CrossedProduct.uliftEquiv`. It is restricted to lifted carriers so that the
+subextensions of $`\operatorname{ULift}(K)^s` keep their usual {lean}`ULift K`-algebra structure. -/
 private abbrev uliftAlgebra (A : Type*) [Semiring A] [Algebra K A] :
     Algebra (ULift.{w} K) (ULift.{w} A) :=
   ULift.algebra' K (ULift.{w} A)
@@ -98,8 +109,8 @@ section Generator
 
 variable (E : IntermediateField K (SeparableClosure K))
 
-/-- The embedding of `ULift E` into the separable closure of `ULift K` through the chosen
-identification of separable closures along `K ≃+* ULift K`. -/
+/-- The embedding of {lean}`ULift E` into the separable closure of {lean}`ULift K` through the
+chosen identification of separable closures along {lean}`K ≃+* ULift K`. -/
 private def uliftEmbedding :
     ULift.{w} E →ₐ[ULift.{w} K] SeparableClosure (ULift.{w} K) where
   toRingHom :=
@@ -115,11 +126,11 @@ private theorem uliftEmbedding_apply (x : E) :
       (ULift.ringEquiv.symm : K ≃+* ULift.{w} K).separableClosureCongr.symm (E.val x) :=
   (rfl)
 
-/-- The finite Galois subextension of `(ULift K)ˢ` corresponding to `E`. -/
+/-- The finite Galois subextension of $`\operatorname{ULift}(K)^s` corresponding to {lean}`E`. -/
 private abbrev uliftField : IntermediateField (ULift.{w} K) (SeparableClosure (ULift.{w} K)) :=
   (uliftEmbedding E).fieldRange
 
-/-- The coefficient map `E → F`, through `ULift E`. -/
+/-- The coefficient map $`E \to F`, through {lean}`ULift E`. -/
 private def uliftCoeff : E →+* uliftField.{u, w} E :=
   (uliftEmbedding E).equivFieldRange.toRingHom.comp
     (ULift.ringEquiv.symm : E ≃+* ULift.{w} E).toRingHom
@@ -128,7 +139,9 @@ private theorem uliftCoeff_apply (x : E) :
     uliftCoeff E x = (uliftEmbedding E).equivFieldRange (ULift.up x) :=
   (rfl)
 
-/-- The automorphism map `Gal(F / ULift K) → Gal(E / K)`, conjugation by `ULift E ≃ F`. -/
+/-- The automorphism map
+$`\operatorname{Gal}(F / \operatorname{ULift}(K)) \to \operatorname{Gal}(E / K)`, conjugation by
+{forward_lean}`ULift E ≃ F`. -/
 private def uliftAut :
     (uliftField.{u, w} E ≃ₐ[ULift.{w} K] uliftField.{u, w} E) →* (E ≃ₐ[K] E) :=
   AlgEquiv.uliftAutEquiv.symm.toMonoidHom.comp
@@ -172,8 +185,8 @@ private instance isGalois_uliftField : IsGalois (ULift.{w} K) (uliftField.{u, w}
 private instance : Normal (ULift.{w} K) (uliftField.{u, w} E) :=
   (isGalois_uliftField E).to_normal
 
-/-- Scalar extension to `ULift K` of the class of the crossed product of `c` is the class of the
-crossed product of `c` transported to `F`. -/
+/-- Scalar extension to {lean}`ULift K` of the class of the crossed product of {lean}`c` is the
+class of the crossed product of {lean}`c` transported to $`F`. -/
 private theorem uliftEquiv_crossedProductClass (c : TwoCocycle K E) :
     BrauerGroup.uliftEquiv.{u, w} K (BrauerGroup.crossedProductClass c) =
       BrauerGroup.crossedProductClass
@@ -211,9 +224,9 @@ private theorem brauerExplicitH2Equiv_uliftEquiv_crossedProductClass (c : TwoCoc
 
 end Generator
 
-/-- **The Brauer–cohomology comparison commutes with universe lifting.** Scalar extension of
-Brauer classes from `K` to `ULift K` corresponds, under `brauerExplicitH2Equiv`, to transport of
-explicit second Galois cohomology along `K ≃+* ULift K`. -/
+/-- *The Brauer–cohomology comparison commutes with universe lifting.* Scalar extension of Brauer
+classes from {lean}`K` to {lean}`ULift K` corresponds, under {name}`brauerExplicitH2Equiv`, to
+transport of explicit second Galois cohomology along {lean}`K ≃+* ULift K`. -/
 @[simp]
 theorem brauerExplicitH2Equiv_uliftEquiv (x : BrauerGroup K) :
     brauerExplicitH2Equiv (ULift.{w} K) (Additive.ofMul (BrauerGroup.uliftEquiv.{u, w} K x)) =
@@ -223,8 +236,8 @@ theorem brauerExplicitH2Equiv_uliftEquiv (x : BrauerGroup K) :
   rw [GaloisCocycle.brauerClass_def]
   exact brauerExplicitH2Equiv_uliftEquiv_crossedProductClass g.extension g.cocycle
 
-/-- **The inverse comparison commutes with universe lifting.** The transported class of
-`y ∈ H²(G_K, (Kˢ)ˣ)` corresponds to the scalar extension of the Brauer class of `y`. -/
+/-- *The inverse comparison commutes with universe lifting.* The transported class of
+$`y \in H^2(G_K, (K^s)^x)` corresponds to the scalar extension of the Brauer class of {lean}`y`. -/
 @[simp]
 theorem brauerExplicitH2Equiv_symm_unitsH2Congr (y : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
     (brauerExplicitH2Equiv (ULift.{w} K)).symm
@@ -234,9 +247,9 @@ theorem brauerExplicitH2Equiv_symm_unitsH2Congr (y : H2 (AbsoluteGaloisGroup K) 
   rw [AddEquiv.symm_apply_eq, brauerExplicitH2Equiv_uliftEquiv, ofMul_toMul,
     AddEquiv.apply_symm_apply]
 
-/-- **The comparison with continuous cohomology commutes with universe lifting.** Scalar extension
-of Brauer classes from `K` to `ULift K` corresponds, under `brauerCohomologyEquiv`, to transport of
-Mathlib's continuous second Galois cohomology along `K ≃+* ULift K`. -/
+/-- *The comparison with continuous cohomology commutes with universe lifting.* Scalar extension of
+Brauer classes from {lean}`K` to {lean}`ULift K` corresponds, under {name}`brauerCohomologyEquiv`,
+to transport of Mathlib's continuous second Galois cohomology along {lean}`K ≃+* ULift K`. -/
 @[simp]
 theorem brauerCohomologyEquiv_uliftEquiv (x : BrauerGroup K) :
     brauerCohomologyEquiv (ULift.{w} K) (Additive.ofMul (BrauerGroup.uliftEquiv.{u, w} K x)) =
@@ -245,8 +258,9 @@ theorem brauerCohomologyEquiv_uliftEquiv (x : BrauerGroup K) :
   rw [brauerCohomologyEquiv_apply, brauerCohomologyEquiv_apply, brauerExplicitH2Equiv_uliftEquiv,
     RingEquiv.explicitH2AddEquivContinuousCohomology_unitsH2Congr]
 
-/-- **The inverse continuous comparison commutes with universe lifting.** The transported class of
-`y ∈ H²_cont(G_K, (Kˢ)ˣ)` corresponds to the scalar extension of the Brauer class of `y`. -/
+/-- *The inverse continuous comparison commutes with universe lifting.* The transported class of
+$`y \in H^2_{\mathrm{cont}}(G_K, (K^s)^\times)` corresponds to the scalar extension of the Brauer
+class of {lean}`y`. -/
 @[simp]
 theorem brauerCohomologyEquiv_symm_unitsContinuousH2Congr
     (y : continuousCohomology 2 (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K))) :
@@ -261,10 +275,10 @@ attribute [local instance] locallyCompactSpace_absoluteGaloisGroup
 
 variable [Invertible (2 : K)] [Invertible (2 : ULift.{w} K)]
 
-/-- **The `2`-torsion comparison commutes with universe lifting.** Scalar extension of
-`2`-torsion Brauer classes from `K` to `ULift K` corresponds, under
-`brauer2EquivH2 : Br(K)[2] ≃ H²(G_K, 𝔽₂)`, to transport of mod-two cohomology along
-`G_{ULift K} ≃ G_K`. -/
+/-- *The $`2`-torsion comparison commutes with universe lifting.* Scalar extension of $`2`-torsion
+Brauer classes from {lean}`K` to {lean}`ULift K` corresponds, under
+$`\operatorname{brauer2EquivH2} : \operatorname{Br}(K)[2] \simeq H^2(G_K, \mathbb{F}_2)`, to
+transport of mod-two cohomology along $`G_{\operatorname{ULift}(K)} \simeq G_K`. -/
 @[simp]
 theorem brauer2EquivH2_twoTorsionUliftEquiv (x : BrauerGroup.twoTorsion K) :
     brauer2EquivH2 (ULift.{w} K)
@@ -276,9 +290,9 @@ theorem brauer2EquivH2_twoTorsionUliftEquiv (x : BrauerGroup.twoTorsion K) :
     brauer2EquivH2_h2MuToUnits, BrauerGroup.coe_twoTorsionUliftEquiv]
   exact brauerCohomologyEquiv_uliftEquiv (x : BrauerGroup K)
 
-/-- **The inverse `2`-torsion comparison commutes with universe lifting.** The transported class
-of `y ∈ H²(G_K, 𝔽₂)` corresponds to the scalar extension of the `2`-torsion Brauer class of
-`y`. -/
+/-- *The inverse $`2`-torsion comparison commutes with universe lifting.* The transported class of
+$`y \in H^2(G_K, \mathbb{F}_2)` corresponds to the scalar extension of the $`2`-torsion Brauer class
+of {lean}`y`. -/
 @[simp]
 theorem brauer2EquivH2_symm_trivialF2Map2Equiv
     (y : continuousCohomology 2 (trivialF2 (AbsoluteGaloisGroup K))) :

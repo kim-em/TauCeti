@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Group.AutomorphyFactor.Basic
 public import TauCeti.GroupTheory.FreeGroup.WordTransport
 public import TauCeti.GroupTheory.PresentedGroup
 
+set_option doc.verso true
+
 /-!
 # Descent of automorphy factors from free words
 
@@ -26,7 +28,8 @@ namespace TauCeti
 
 variable {ι G X H : Type*} [Group G] [MulAction G X] [Group H]
 
-/-- An action 1-cocycle on `G` evaluated at `q w` equals `freeWordTransport` of its generators. -/
+/-- An action 1-cocycle on {lean}`G` evaluated at {lean}`q w` equals {name}`freeWordTransport` of
+its generators. -/
 theorem AutomorphicBundles.AutomorphyFactor.apply_eq_freeWordTransport (C : AutomorphyFactor G X H)
     (q : FreeGroup ι →* G) {B : ι → X → H}
     (hgen : ∀ i x, C (q (FreeGroup.of i)) x = B i x) (w : FreeGroup ι) (x : X) :
@@ -43,7 +46,8 @@ theorem AutomorphicBundles.AutomorphyFactor.apply_eq_freeWordTransport (C : Auto
   | mul w₁ w₂ ih₁ ih₂ =>
     rw [map_mul, C.map_mul, freeWordTransport_mul, ih₁, ih₂, FreeGroup.lift_toPerm_apply]
 
-/-- Two words with the same image in `G` yield equal transport whenever a cocycle extends `B`. -/
+/-- Two words with the same image in {lean}`G` yield equal transport whenever a cocycle extends
+{lean}`B`. -/
 theorem freeWordTransport_eq_of_eq_on_quotient (q : FreeGroup ι →* G) {B : ι → X → H}
     (C : AutomorphyFactor G X H) (hgen : ∀ i x, C (q (FreeGroup.of i)) x = B i x)
     {w₁ w₂ : FreeGroup ι} (hw : q w₁ = q w₂) (x : X) :
@@ -63,8 +67,9 @@ theorem AutomorphicBundles.AutomorphyFactor.ext_of_surjective (q : FreeGroup ι 
   obtain ⟨w, rfl⟩ := hq g
   rw [C.apply_eq_freeWordTransport q h w x, C'.apply_eq_freeWordTransport q h' w x]
 
-/-- An action 1-cocycle on a quotient `G` of `FreeGroup ι` extending `B` exists uniquely iff
-`q.ker ≤ (generatorSemidirectHom T B).ker`, where `T i = toPerm (q (of i))`. -/
+/-- An action 1-cocycle on a quotient {lean}`G` of {lean}`FreeGroup ι` extending {lean}`B` exists
+uniquely iff $`\ker q \le \ker(\operatorname{generatorSemidirectHom}(T, B))`, where
+$`T(i) = \operatorname{toPerm}(q(\operatorname{of}(i)))`. -/
 theorem existsUnique_automorphyFactor_iff_of_surjective (q : FreeGroup ι →* G)
     (hq : Function.Surjective q) (B : ι → X → H) :
     (∃! C : AutomorphyFactor G X H, ∀ i x, C (q (FreeGroup.of i)) x = B i x) ↔
@@ -92,8 +97,8 @@ theorem existsUnique_automorphyFactor_iff_of_surjective (q : FreeGroup ι →* G
       simp only [C, AutomorphyFactor.coe_mk, hword, freeWordTransport_of]
     exact ⟨C, hgen, fun _ h ↦ AutomorphyFactor.ext_of_surjective q hq h hgen⟩
 
-/-- An action 1-cocycle on `PresentedGroup rels` extending generator values exists uniquely iff
-every relator word has trivial transport. -/
+/-- An action 1-cocycle on {lean}`PresentedGroup rels` extending generator values exists uniquely
+iff every relator word has trivial transport. -/
 theorem existsUnique_automorphyFactor_presentedGroup_iff {rels : Set (FreeGroup ι)}
     [MulAction (PresentedGroup rels) X] (B : ι → X → H) :
     (∃! C : AutomorphyFactor (PresentedGroup rels) X H, ∀ i x, C (PresentedGroup.of i) x = B i x) ↔
@@ -121,8 +126,8 @@ theorem existsUnique_automorphyFactor_iff_of_isAbelianization (q : FreeGroup ι 
   (existsUnique_automorphyFactor_iff_of_surjective q hq.surjective B).trans
     (ker_le_ker_generatorSemidirectHom_iff_of_ker_eq_commutator (X := X) q hq.ker_eq B)
 
-/-- An action 1-cocycle for `Multiplicative (ι →₀ ℤ)` extending generator values `B` exists uniquely
-iff `B` satisfies the commuting square relations. -/
+/-- An action 1-cocycle for {lean}`Multiplicative (ι →₀ ℤ)` extending generator values {lean}`B`
+exists uniquely iff {lean}`B` satisfies the commuting square relations. -/
 theorem existsUnique_automorphyFactor_finsupp_iff [MulAction (Multiplicative (ι →₀ ℤ)) X]
     (B : ι → X → H) :
     (∃! C : AutomorphyFactor (Multiplicative (ι →₀ ℤ)) X H,

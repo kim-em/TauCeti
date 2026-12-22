@@ -11,39 +11,44 @@ import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.ZMod.Defs
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A finite test for `p`-saturation
+# A finite test for $`p`-saturation
 
-Let `A` be an additive commutative group, `G` a subgroup of `A`, `p` a positive integer, and
-`gᵢ ∈ G`, indexed by a finite type `ι`, elements whose classes generate `G / p G`: every `x ∈ G` is
-`∑ cᵢ • gᵢ + p • y` with `y ∈ G` (when the `gᵢ` generate `G`, take `y = 0`). The subgroup `G` is
-`p`-saturated in `A` if `p • a ∈ G` implies `a ∈ G`. We show that `G` is `p`-saturated and the
-classes of the `gᵢ` are independent in `G / p G` exactly when two conditions hold: no nonzero
-coefficient vector `b : ι → {0, …, p - 1}` makes `∑ bᵢ • gᵢ` divisible by `p` in `A`, and the
-`p`-torsion of `A` lies in `G`. For prime `p` the first condition is a finite computation over
-`𝔽_p ^ ι`.
+Let $`A` be an additive commutative group, $`G` a subgroup of $`A`, $`p` a positive integer, and
+$`g_i \in G`, indexed by a finite type $`\iota`, elements whose classes generate $`G / p G`: every
+$`x \in G` is $`\sum c_i \cdot g_i + p \cdot y` with $`y \in G` (when the $`g_i` generate $`G`, take
+$`y = 0`). The subgroup $`G` is $`p`-saturated in $`A` if $`p \cdot a \in G` implies $`a \in G`. We
+show that $`G` is $`p`-saturated and the classes of the $`g_i` are independent in $`G / p G` exactly
+when two conditions hold: no nonzero coefficient vector $`b : \iota \to \{0, \ldots, p - 1\}` makes
+$`\sum b_i \cdot g_i` divisible by $`p` in $`A`, and the $`p`-torsion of $`A` lies in $`G`. For
+prime $`p` the first condition is a finite computation over $`\mathbb{F}_p^{\iota}`.
 
-Reducing integer coefficients modulo `p` shows that the finite test forces `p ∣ cᵢ` whenever
-`∑ cᵢ • gᵢ` is divisible by `p` in `A`. For saturation, write `p • a = ∑ cᵢ • gᵢ + p • y`; then
-`cᵢ = p * dᵢ`, so `a - y - ∑ dᵢ • gᵢ` is `p`-torsion, lies in `G`, and `a ∈ G`. Independence is
-the same reduction. Conversely, saturation puts the `p`-torsion into `G` and turns
-`∑ bᵢ • gᵢ = p • Q` into `Q ∈ G`; independence then gives `p ∣ bᵢ`, so `bᵢ = 0` for `bᵢ < p`.
+Reducing integer coefficients modulo $`p` shows that the finite test forces $`p \mid c_i` whenever
+$`\sum c_i \cdot g_i` is divisible by $`p` in $`A`. For saturation, write
+$`p \cdot a = \sum c_i \cdot g_i + p \cdot y`; then $`c_i = p \cdot d_i`, so
+$`a - y - \sum d_i \cdot g_i` is $`p`-torsion, lies in $`G`, and $`a \in G`. Independence is the
+same reduction. Conversely, saturation puts the $`p`-torsion into $`G` and turns
+$`\sum b_i \cdot g_i = p \cdot Q` into $`Q \in G`; independence then gives $`p \mid b_i`, so
+$`b_i = 0` for $`b_i < p`.
 
 ## Main results
 
-* `AddSubgroup.pSaturated_and_independent_iff`: `G` is `p`-saturated and the classes of
-  the `gᵢ` are independent in `G / p G` exactly when the finite test and the torsion condition
+* {forward}`AddSubgroup.pSaturated_and_independent_iff`: $`G` is $`p`-saturated and the classes of
+  the $`g_i` are independent in $`G / p G` exactly when the finite test and the torsion condition
   hold.
 
-The file ends with computed checks: for `A = ℤ`, `p = 2` and the generator `2`, the coefficient `1`
-fails the test and `2 ℤ` is not `2`-saturated; in `ZMod 3` the empty list generates `G / 2 G`
-for `G = ⊤`, and the criterion gives `2`-saturation; in `ZMod 2` the empty list passes the test
-for `G = ⊥`, but the torsion condition fails.
+The file ends with computed checks: for $`A = \mathbb{Z}`, $`p = 2` and the generator $`2`, the
+coefficient $`1` fails the test and $`2 \mathbb{Z}` is not $`2`-saturated; in {lean}`ZMod 3` the
+empty list generates $`G / 2 G` for $`G = \top`, and the criterion gives $`2`-saturation; in
+{lean}`ZMod 2` the empty list passes the test for $`G = \bot`, but the torsion condition fails.
 
 ## References
 
-* S. Siksek, *Infinite descent on elliptic curves*, Rocky Mountain J. Math. 25 (1995), §4,
+* S. Siksek, _Infinite descent on elliptic curves_, Rocky Mountain J. Math. 25 (1995), §4,
   equation (39), and §4.1, p. 17; §4.2, p. 18.
 -/
 
@@ -54,8 +59,9 @@ namespace AddSubgroup
 variable {A : Type*} [AddCommGroup A] {ι : Type*} [Fintype ι] {p : ℕ} {G : AddSubgroup A}
   {g : ι → A}
 
-/-- If no nonzero vector `b : ι → {0, …, p - 1}` makes `∑ bᵢ • gᵢ` divisible by `p`, then every
-integer vector `c` with `∑ cᵢ • gᵢ` divisible by `p` has all entries divisible by `p`. -/
+/-- If no nonzero vector $`b : \iota \to \{0, \ldots, p - 1\}` makes $`\sum b_i \cdot g_i` divisible
+by {lean}`p`, then every integer vector {lean}`c` with $`\sum c_i \cdot g_i` divisible by {lean}`p`
+has all entries divisible by {lean}`p`. -/
 private theorem dvd_of_forall_fin (hp : 0 < p)
     (htest : ∀ b : ι → Fin p, (∃ Q : A, ∑ i, (b i : ℕ) • g i = p • Q) → ∀ i, (b i : ℕ) = 0)
     {c : ι → ℤ} {Q : A} (hc : ∑ i, c i • g i = p • Q) (i : ι) : (p : ℤ) ∣ c i := by
@@ -73,11 +79,11 @@ private theorem dvd_of_forall_fin (hp : 0 < p)
   have hz := htest r ⟨Q - ∑ j, (c j / p) • g j, by rw [smul_sub, ← hc, hs]; abel⟩ i
   exact Int.dvd_of_emod_eq_zero (by rw [← hr i, hz, Nat.cast_zero])
 
-/-- **A finite test for `p`-saturation.** Let `p > 0` and let `g : ι → A` take values in
-`G` with classes generating `G / p G`. Then `G` is `p`-saturated in `A` and the classes of the
-`g i` are independent in `G / p G` exactly when two conditions hold together: no nonzero
-`b : ι → Fin p` makes `∑ i, b i • g i` divisible by `p` in `A`, and every `p`-torsion element
-of `A` lies in `G`. -/
+/-- *A finite test for {lean}`p`-saturation.* Let $`p > 0` and let $`g : \iota \to A` take values in
+{lean}`G` with classes generating $`G / p G`. Then {lean}`G` is {lean}`p`-saturated in {lean}`A` and
+the classes of the $`g(i)` are independent in $`G / p G` exactly when two conditions hold together:
+no nonzero $`b : \iota \to \operatorname{Fin}(p)` makes $`\sum_i b(i) \cdot g(i)` divisible by
+{lean}`p` in {lean}`A`, and every {lean}`p`-torsion element of {lean}`A` lies in {lean}`G`. -/
 theorem pSaturated_and_independent_iff (hp : 0 < p) (hg : ∀ i, g i ∈ G)
     (hgen : ∀ x ∈ G, ∃ b : ι → ℤ, ∃ y ∈ G, x = ∑ i, b i • g i + p • y) :
     ((∀ a : A, p • a ∈ G → a ∈ G) ∧

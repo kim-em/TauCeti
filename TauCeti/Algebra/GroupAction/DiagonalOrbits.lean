@@ -13,39 +13,42 @@ public import Mathlib.GroupTheory.GroupAction.Transitive
 public import Mathlib.GroupTheory.Index
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal orbits and stabilizer orbits
 
-If `G` acts transitively on `Y`, fixing a point `y : Y` identifies the diagonal orbit space
-of `X × Y` with the orbit space of `X` under the stabilizer of `y`. This is useful for replacing
-an object with a moving marked point by an object whose mark is fixed once and for all.
+If $`G` acts transitively on $`Y`, fixing a point $`y : Y` identifies the diagonal orbit space of
+$`X \times Y` with the orbit space of $`X` under the stabilizer of $`y`. This is useful for
+replacing an object with a moving marked point by an object whose mark is fixed once and for all.
 
-The forward map is canonical: it sends the stabilizer orbit of `x` to the diagonal orbit of
-`(x, y)`. Its injectivity does not require transitivity. Transitivity supplies surjectivity;
-the inverse sends the orbit of `(x, g • y)` to the stabilizer orbit of `g⁻¹ • x`.
+The forward map is canonical: it sends the stabilizer orbit of $`x` to the diagonal orbit of
+$`(x, y)`. Its injectivity does not require transitivity. Transitivity supplies surjectivity;
+the inverse sends the orbit of $`(x, g \cdot y)` to the stabilizer orbit of $`g^{-1} \cdot x`.
 
-For a subgroup `K` of `G`, the `G`-set `G ⧸ K` is transitive with stabilizer `K` at the coset `K`
-(`MulAction.stabilizer_quotient`). So the orbits of `K` on `X` are the diagonal orbits of `G` on
-`X × G ⧸ K` (`TauCeti.MulAction.orbitRelQuotientEquivProdQuotient`). When `X → X ⧸ G` is a
-principal bundle, this diagonal orbit space is the bundle associated to the homogeneous space
-`G ⧸ K`, and this bijection identifies it with `X ⧸ K`.
+For a subgroup $`K` of $`G`, the $`G`-set $`G / K` is transitive with stabilizer $`K` at the coset
+$`K` ({name}`MulAction.stabilizer_quotient`). So the orbits of $`K` on $`X` are the diagonal orbits
+of $`G` on $`X \times G / K` ({forward}`TauCeti.MulAction.orbitRelQuotientEquivProdQuotient`). When
+$`X \to X / G` is a principal bundle, this diagonal orbit space is the bundle associated to the
+homogeneous space $`G / K`, and this bijection identifies it with $`X / K`.
 
-The diagonal action on `X × Y` is free when the action on the first factor is
-(`TauCeti.isCancelSMul_prod`). The stabilizer of a pair is the intersection of the stabilizers of
-its coordinates (`TauCeti.MulAction.stabilizer_prod`).
+The diagonal action on $`X \times Y` is free when the action on the first factor is
+({forward}`TauCeti.isCancelSMul_prod`). The stabilizer of a pair is the intersection of the
+stabilizers of its coordinates ({forward}`TauCeti.MulAction.stabilizer_prod`).
 
 Swapping the coordinates maps diagonal orbits to diagonal orbits
-(`TauCeti.MulAction.swap_mem_orbit_swap_iff`), identifying the diagonal orbit spaces of `X × Y` and
-`Y × X` (`TauCeti.MulAction.orbitRelQuotientProdComm`).
+({forward}`TauCeti.MulAction.swap_mem_orbit_swap_iff`), identifying the diagonal orbit spaces of
+$`X \times Y` and $`Y \times X` ({forward}`TauCeti.MulAction.orbitRelQuotientProdComm`).
 
-When every orbit of every point stabilizer on `S` is finite (`TauCeti.FiniteStabilizerOrbits`),
-injectivity of the forward map shows that each diagonal orbit of `S × S` meets every row and every
-column in finitely many points. On a coset space `G ⧸ K`, this implies that `K ∩ g K g⁻¹` has
-finite index in `K` for every `g : G`
-(`Subgroup.isFiniteRelIndex_conjAct_of_finiteStabilizerOrbits`). It holds for the action of `G` on
-`G ⧸ U` for a normal subgroup `U` (`TauCeti.FiniteStabilizerOrbits.of_normal`): every point
-stabilizer is `U`, which acts trivially.
+When every orbit of every point stabilizer on $`S` is finite
+({forward}`TauCeti.FiniteStabilizerOrbits`), injectivity of the forward map shows that each diagonal
+orbit of $`S \times S` meets every row and every column in finitely many points. On a coset space
+$`G / K`, this implies that $`K \cap g K g^{-1}` has finite index in $`K` for every $`g : G`
+({forward}`Subgroup.isFiniteRelIndex_conjAct_of_finiteStabilizerOrbits`). It holds for the action of
+$`G` on $`G / U` for a normal subgroup $`U` ({forward}`TauCeti.FiniteStabilizerOrbits.of_normal`):
+every point stabilizer is $`U`, which acts trivially.
 -/
 
 public section
@@ -54,7 +57,7 @@ namespace TauCeti.MulAction
 
 variable {G X Y : Type*} [Group G] [MulAction G X] [MulAction G Y]
 
-/-- Attach a fixed mark `y` to a stabilizer orbit, giving a diagonal orbit. -/
+/-- Attach a fixed mark {lean}`y` to a stabilizer orbit, giving a diagonal orbit. -/
 def orbitRelQuotientStabilizerMap (y : Y) :
     MulAction.orbitRel.Quotient (MulAction.stabilizer G y) X →
       MulAction.orbitRel.Quotient G (X × Y) :=
@@ -75,7 +78,7 @@ theorem orbitRelQuotientStabilizerMap_injective (y : Y) :
   refine Quotient.sound' ⟨⟨g, MulAction.mem_stabilizer_iff.mpr (congrArg Prod.snd hg)⟩, ?_⟩
   simpa [Subgroup.smul_def] using congrArg Prod.fst hg
 
-/-- Every diagonal orbit admits a representative with mark `y` when the marking action is
+/-- Every diagonal orbit admits a representative with mark {lean}`y` when the marking action is
 transitive. -/
 theorem orbitRelQuotientStabilizerMap_surjective [MulAction.IsPretransitive G Y] (y : Y) :
     Function.Surjective (orbitRelQuotientStabilizerMap (G := G) (X := X) y) := by
@@ -102,7 +105,7 @@ theorem orbitRelQuotientStabilizerEquiv_symm_mk [MulAction.IsPretransitive G Y]
       Quotient.mk'' x := by
   rw [Equiv.symm_apply_eq, orbitRelQuotientStabilizerEquiv_mk]
 
-/-- Move the mark back to `y` by applying the inverse translator to the object as well. -/
+/-- Move the mark back to {lean}`y` by applying the inverse translator to the object as well. -/
 @[simp]
 theorem orbitRelQuotientStabilizerEquiv_symm_mk_smul [MulAction.IsPretransitive G Y]
     (y : Y) (x : X) (g : G) :
@@ -112,18 +115,18 @@ theorem orbitRelQuotientStabilizerEquiv_symm_mk_smul [MulAction.IsPretransitive 
   exact Quotient.sound' ⟨g, by simp⟩
 
 variable (X) in
-/-- **The orbits of a subgroup are the diagonal orbits marked by its cosets.** For a subgroup `K`
-of `G`, the `K`-orbit of `x` corresponds to the diagonal `G`-orbit of `(x, K)` in `X × G ⧸ K`, and
-the diagonal orbit of `(x, g K)` to the `K`-orbit of `g⁻¹ • x`. This is
-`TauCeti.MulAction.orbitRelQuotientStabilizerEquiv` at the coset `K`, whose stabilizer is `K`
-(`MulAction.stabilizer_quotient`). -/
+/-- *The orbits of a subgroup are the diagonal orbits marked by its cosets.* For a subgroup
+{lean}`K` of {lean}`G`, the {lean}`K`-orbit of $`x` corresponds to the diagonal {lean}`G`-orbit of
+$`(x, K)` in $`X \times G / K`, and the diagonal orbit of $`(x, g K)` to the {lean}`K`-orbit of
+$`g^{-1} \cdot x`. This is {name}`TauCeti.MulAction.orbitRelQuotientStabilizerEquiv` at the coset
+{lean}`K`, whose stabilizer is {lean}`K` ({name}`MulAction.stabilizer_quotient`). -/
 noncomputable def orbitRelQuotientEquivProdQuotient (K : Subgroup G) :
     MulAction.orbitRel.Quotient K X ≃ MulAction.orbitRel.Quotient G (X × G ⧸ K) :=
   (MulAction.orbitRelQuotientCongr (MulEquiv.subgroupCongr (MulAction.stabilizer_quotient K).symm)
     (Equiv.refl X) fun _ _ ↦ rfl).trans (orbitRelQuotientStabilizerEquiv ((1 : G) : G ⧸ K))
 
-/-- `TauCeti.MulAction.orbitRelQuotientEquivProdQuotient` sends the `K`-orbit of `x` to the
-diagonal orbit of `(x, K)`. -/
+/-- {name}`TauCeti.MulAction.orbitRelQuotientEquivProdQuotient` sends the {lean}`K`-orbit of
+{lean}`x` to the diagonal orbit of $`(x, K)`. -/
 @[simp]
 theorem orbitRelQuotientEquivProdQuotient_mk (K : Subgroup G) (x : X) :
     orbitRelQuotientEquivProdQuotient X K (Quotient.mk'' x) =
@@ -132,8 +135,8 @@ theorem orbitRelQuotientEquivProdQuotient_mk (K : Subgroup G) (x : X) :
   exact (congrArg (orbitRelQuotientStabilizerEquiv ((1 : G) : G ⧸ K))
     (MulAction.orbitRelQuotientCongr_mk _ _ _ x)).trans (orbitRelQuotientStabilizerEquiv_mk _ x)
 
-/-- The inverse of `TauCeti.MulAction.orbitRelQuotientEquivProdQuotient` sends the diagonal orbit
-of `(x, g K)` to the `K`-orbit of `g⁻¹ • x`. -/
+/-- The inverse of {name}`TauCeti.MulAction.orbitRelQuotientEquivProdQuotient` sends the diagonal
+orbit of $`(x, g K)` to the {lean}`K`-orbit of $`g^{-1} \cdot x`. -/
 @[simp]
 theorem orbitRelQuotientEquivProdQuotient_symm_mk (K : Subgroup G) (x : X) (g : G) :
     (orbitRelQuotientEquivProdQuotient X K).symm (Quotient.mk'' (x, (g : G ⧸ K))) =
@@ -141,8 +144,8 @@ theorem orbitRelQuotientEquivProdQuotient_symm_mk (K : Subgroup G) (x : X) (g : 
   rw [Equiv.symm_apply_eq, orbitRelQuotientEquivProdQuotient_mk]
   exact Quotient.sound' ⟨g, by simp⟩
 
-/-- A pair above `g • x` is in the diagonal orbit if and only if translating the second
-coordinate back by `g⁻¹` gives a point in the stabilizer orbit. -/
+/-- A pair above $`g \cdot x` is in the diagonal orbit if and only if translating the second
+coordinate back by $`g^{-1}` gives a point in the stabilizer orbit. -/
 theorem mem_orbit_prod_iff (x : X) (y z : Y) (g : G) :
     (g • x, z) ∈ MulAction.orbit G (x, y) ↔
       g⁻¹ • z ∈ MulAction.orbit (MulAction.stabilizer G x) y := by
@@ -159,14 +162,16 @@ theorem mem_orbit_prod_iff (x : X) (y z : Y) (g : G) :
     have he : b.val • y = g⁻¹ • z := (Subgroup.smul_def b y).symm.trans hb
     simp only [mul_smul, MulAction.mem_stabilizer_iff.mp b.property, he, smul_inv_smul, and_self]
 
-/-- Swapping the coordinates maps diagonal orbits of `X × Y` to diagonal orbits of `Y × X`. -/
+/-- Swapping the coordinates maps diagonal orbits of $`X \times Y` to diagonal orbits of
+$`Y \times X`. -/
 @[simp]
 theorem swap_mem_orbit_swap_iff {p q : X × Y} :
     q.swap ∈ MulAction.orbit G p.swap ↔ q ∈ MulAction.orbit G p := by
   simp only [MulAction.mem_orbit_iff, ← Prod.smul_swap, Prod.swap_inj]
 
 variable (G X Y) in
-/-- Swapping the coordinates identifies the diagonal orbits of `X × Y` with those of `Y × X`. -/
+/-- Swapping the coordinates identifies the diagonal orbits of $`X \times Y` with those of
+$`Y \times X`. -/
 def orbitRelQuotientProdComm :
     MulAction.orbitRel.Quotient G (X × Y) ≃ MulAction.orbitRel.Quotient G (Y × X) :=
   MulAction.orbitRelQuotientCongr (MulEquiv.refl G) (Equiv.prodComm X Y) fun g p ↦
@@ -201,9 +206,11 @@ section FiniteStabilizerOrbits
 
 variable (G S : Type*) [Group G] [MulAction G S]
 
-/-- Every orbit of every point stabilizer is finite: for all `x y : S`, the orbit of `y` under the
-stabilizer of `x` is finite. This holds when `G` is a topological group and every point stabilizer
-is compact and open (`TauCeti.FiniteStabilizerOrbits.of_isCompact_of_isOpen`). -/
+/-- Every orbit of every point stabilizer is finite: for all $`x, y \in S`, the orbit of $`y` under
+the stabilizer of $`x` is finite. This holds when {lean}`G` is a topological group and every point
+stabilizer is compact and open
+({name (scope := "TauCeti.Topology.Algebra.GroupAction.Discrete")}`TauCeti.FiniteStabilizerOrbits.of_isCompact_of_isOpen`).
+-/
 class FiniteStabilizerOrbits : Prop where
   finite_orbit (x y : S) : (orbit (stabilizer G x) y).Finite
 
@@ -214,8 +221,8 @@ instance (priority := 100) FiniteStabilizerOrbits.of_finite [Finite S] :
 
 variable {G S} [FiniteStabilizerOrbits G S]
 
-/-- The points `t` with `(t, s)` in a given diagonal orbit form a finite set: they lie in one orbit
-of the stabilizer of `s`. -/
+/-- The points $`t` with $`(t, s)` in a given diagonal orbit form a finite set: they lie in one
+orbit of the stabilizer of {lean}`s`. -/
 theorem FiniteStabilizerOrbits.finite_setOf_mk_left_eq (s : S)
     (q : Quotient (orbitRel G (S × S))) :
     {t | Quotient.mk (orbitRel G (S × S)) (t, s) = q}.Finite := by
@@ -228,7 +235,7 @@ theorem FiniteStabilizerOrbits.finite_setOf_mk_left_eq (s : S)
     simpa using ht.trans ht₀.symm
   exact Quotient.exact' (MulAction.orbitRelQuotientStabilizerMap_injective s hst)
 
-/-- The points `y` with `(x, y)` in a given diagonal orbit form a finite set, by swapping
+/-- The points $`y` with $`(x, y)` in a given diagonal orbit form a finite set, by swapping
 coordinates. -/
 theorem FiniteStabilizerOrbits.finite_setOf_mk_right_eq (x : S)
     (q : Quotient (orbitRel G (S × S))) :
@@ -238,8 +245,8 @@ theorem FiniteStabilizerOrbits.finite_setOf_mk_right_eq (x : S)
 
 end FiniteStabilizerOrbits
 
-/-- For `U` normal, the orbits of the point stabilizers on `G ⧸ U` are points: every stabilizer is
-`U`, which acts trivially on `G ⧸ U`. -/
+/-- For {lean}`U` normal, the orbits of the point stabilizers on $`G / U` are points: every
+stabilizer is {lean}`U`, which acts trivially on $`G / U`. -/
 instance FiniteStabilizerOrbits.of_normal {G : Type*} [Group G] (U : Subgroup G) [U.Normal] :
     FiniteStabilizerOrbits G (G ⧸ U) := by
   refine ⟨fun x y ↦ (Set.finite_singleton y).subset ?_⟩
@@ -251,8 +258,8 @@ instance FiniteStabilizerOrbits.of_normal {G : Type*} [Group G] (U : Subgroup G)
   simp [QuotientGroup.mk_mul, hg']
 
 open scoped Pointwise in
-/-- When every point stabilizer of `G ⧸ K` has finite orbits, `K ∩ g K g⁻¹` has finite index in `K`
-for every `g : G`. -/
+/-- When every point stabilizer of $`G / K` has finite orbits, $`K \cap g K g^{-1}` has finite index
+in {lean}`K` for every $`g : G`. -/
 instance _root_.Subgroup.isFiniteRelIndex_conjAct_of_finiteStabilizerOrbits {G : Type*} [Group G]
     {K : Subgroup G} [FiniteStabilizerOrbits G (G ⧸ K)] (g : G) :
     (ConjAct.toConjAct g • K).IsFiniteRelIndex K where
@@ -268,10 +275,10 @@ instance _root_.Subgroup.isFiniteRelIndex_conjAct_of_finiteStabilizerOrbits {G :
     have : Finite (orbit K ((g : G) : G ⧸ K)) := hfin.to_subtype
     exact Nat.card_ne_zero.2 ⟨⟨⟨_, mem_orbit_self _⟩⟩, this⟩
 
-/-- **A diagonal action is free when it is free on the first factor** and left-cancellative on
-the second, as every group action is: an element of `G` fixing a pair fixes its first coordinate.
+/-- *A diagonal action is free when it is free on the first factor* and left-cancellative on the
+second, as every group action is: an element of {lean}`G` fixing a pair fixes its first coordinate.
 -/
-@[to_additive /-- **A diagonal additive action is free when it is free on the first factor** and
+@[to_additive /-- *A diagonal additive action is free when it is free on the first factor* and
 left-cancellative on the second. -/]
 instance isCancelSMul_prod {G X Y : Type*} [SMul G X] [SMul G Y] [IsCancelSMul G X]
     [IsLeftCancelSMul G Y] : IsCancelSMul G (X × Y) where

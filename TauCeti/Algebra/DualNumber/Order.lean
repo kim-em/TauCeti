@@ -7,12 +7,16 @@ module
 
 public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.RingTheory.Ideal.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal order on the dual numbers
 
-Over a field `k`, the maximal ideal `𝔪` of the dual numbers `k[ε]` has local order `1`
-(`DualNumber.localOrder_maximalIdeal`), while its square `𝔪² = ⊥` has local order `∞`.
+Over a field $`k`, the maximal ideal $`\mathfrak{m}` of the dual numbers $`k[\varepsilon]` has local
+order $`1` ({forward}`DualNumber.localOrder_maximalIdeal`), while its square
+$`\mathfrak{m}^2 = \bot` has local order $`\infty`.
 -/
 
 public section
@@ -21,7 +25,8 @@ namespace DualNumber
 
 open IsLocalRing
 
-/-- On the dual numbers `k[ε] / (ε²)` over a field `k`, the maximal ideal has local order `1`. -/
+/-- On the dual numbers $`k[\varepsilon] / (\varepsilon^2)` over a field {lean}`k`, the maximal
+ideal has local order $`1`. -/
 @[simp]
 theorem localOrder_maximalIdeal {k : Type*} [Field k] :
     (maximalIdeal (DualNumber k)).localOrder = 1 := by

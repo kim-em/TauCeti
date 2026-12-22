@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Colimit.FinitePresentation
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting algebra isomorphisms at a finite stage
@@ -18,11 +21,11 @@ one of the inverse identities. This is an affine shrinking step for spreading is
 from local schemes.
 
 The argument uses the factorization and eventual-equality theorems of
-`TauCeti.Algebra.Colimit.FinitePresentation`.
+{module}`TauCeti.Algebra.Colimit.FinitePresentation`.
 
 ## Main result
 
-* `AlgHom.exists_bijective_lTensor_of_finitePresentation`: detect
+* {forward}`AlgHom.exists_bijective_lTensor_of_finitePresentation`: detect
   invertibility of a given algebra map after scalar extension at a finite stage.
 
 ## References

@@ -8,23 +8,29 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous components after extension of scalars
 
-Mathlib's `DirectSum.Decomposition.baseChange` extends an internal decomposition
+Mathlib's {name}`DirectSum.Decomposition.baseChange` extends an internal decomposition
 without flatness assumptions. Homogeneous projection of a pure tensor is the
 tensor of its homogeneous projection. This formula computes homogeneous components
 after scalar extension from the original components.
 
 Conversely, along a faithfully flat extension a family of submodules is an internal direct sum
-decomposition as soon as its scalar extensions are (`DirectSum.IsInternal.of_baseChange`). Without
-flatness, an independent family containing the scalar extensions of a family with supremum `⊤`
-consists of these scalar extensions (`iSupIndep.baseChange_eq_of_le`).
+decomposition as soon as its scalar extensions are ({forward}`DirectSum.IsInternal.of_baseChange`).
+Without flatness, an independent family containing the scalar extensions of a family with supremum
+$`\top` consists of these scalar extensions ({forward}`iSupIndep.baseChange_eq_of_le`).
 
-Adapted from `Mei/Algebra/DirectSum/BaseChange.lean` in
+Adapted from [Mei/Algebra/DirectSum/BaseChange.lean][BaseChange] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+commit [68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[BaseChange]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/DirectSum/BaseChange.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -52,8 +58,9 @@ section Ring
 
 variable {R S M ι : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M]
 
-/-- If the scalar extensions of a family `A` of submodules with supremum `⊤` lie in an independent
-family `W`, then `W` is the family of scalar extensions of `A`. No flatness is needed. -/
+/-- If the scalar extensions of a family {lean}`A` of submodules with supremum $`\top` lie in an
+independent family {lean}`W`, then {lean}`W` is the family of scalar extensions of {lean}`A`. No
+flatness is needed. -/
 theorem iSupIndep.baseChange_eq_of_le {A : ι → Submodule R M} {W : ι → Submodule S (S ⊗[R] M)}
     (hW : iSupIndep W) (hA : ⨆ i, A i = ⊤) (hle : ∀ i, (A i).baseChange S ≤ W i) (i : ι) :
     (A i).baseChange S = W i := by
@@ -65,7 +72,7 @@ variable [Module.FaithfullyFlat R S]
 
 /-- Along a faithfully flat extension, for instance a field extension, a family of submodules is
 an internal direct sum decomposition as soon as its scalar extensions are. This is the converse
-of `DirectSum.IsInternal.baseChange`. -/
+of {name}`DirectSum.IsInternal.baseChange`. -/
 theorem DirectSum.IsInternal.of_baseChange [DecidableEq ι] {U : ι → Submodule R M}
     (hU : DirectSum.IsInternal fun i ↦ (U i).baseChange S) : DirectSum.IsInternal U := by
   rw [DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top] at hU ⊢

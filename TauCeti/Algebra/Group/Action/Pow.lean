@@ -15,72 +15,81 @@ import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Algebra.Group.Int.TypeTags
 import Mathlib.Data.Nat.Find
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of an element acting on strings and on translated families
 
-For a monoid `M` acting on a type `V` with a zero, an element `x : M` and a vector `w : V`, the
-`x`-string of `w` is the sequence `w, x • w, x² • w, …`. This file shows that if the string
-contains `0` and `w ≠ 0`, then some nonzero term `xⁿ • w` is immediately followed by the zero
-term `x • xⁿ • w`. The action need not fix `0`, so later terms of the string may be nonzero
-again. Raising and lowering operators of representations, such as `E` and `F` for `U_q(sl₂)`,
-use this to produce highest- and lowest-weight vectors. When the action fixes the zero, once a
-term of the string vanishes all later terms vanish.
+For a monoid $`M` acting on a type $`V` with a zero, an element $`x : M` and a vector $`w : V`, the
+$`x`-string of $`w` is the sequence $`w, x \cdot w, x^2 \cdot w, \ldots`. This file shows that if
+the string contains $`0` and $`w \ne 0`, then some nonzero term $`x^n \cdot w` is immediately
+followed by the zero term $`x \cdot x^n \cdot w`. The action need not fix $`0`, so later terms of
+the string may be nonzero again. Raising and lowering operators of representations, such as $`E` and
+$`F` for $`U_q(sl_2)`, use this to produce highest- and lowest-weight vectors. When the action fixes
+the zero, once a term of the string vanishes all later terms vanish.
 
-An element `g` that translates a family `c : A → α`, indexed by an additive monoid, by `t`, in
-the sense that `g • c n = c (n + t)` for all `n`, translates it by `k • t` under its power `gᵏ`;
-for a group acting and an additive group of indices this holds for integer powers as well. An
-automorphism of a tree acting on its axis, parametrized by the integers, is an example.
+An element $`g` that translates a family $`c : A \to \alpha`, indexed by an additive monoid, by
+$`t`, in the sense that $`g \cdot c n = c (n + t)` for all $`n`, translates it by $`k \cdot t` under
+its power $`g^k`; for a group acting and an additive group of indices this holds for integer powers
+as well. An automorphism of a tree acting on its axis, parametrized by the integers, is an example.
 
-If the action of `g` commutes with an action of scalars and `g • v = μ • v`, then the powers of
-`g` act on `v` by the powers of `μ`; likewise, if two commuting elements of one monoid map a point
-to the same point, then so do their powers. A map intertwining the actions of two group elements
-intertwines the actions of their integer powers. Scalars correct power relations in a monoid: if
-`Aⁿ = a • 1` and `λⁿ a = 1`, then `(λ • A)ⁿ = 1`; if `(A B)ᵐ = b • Aⁿ` and `(λ μ)ᵐ b = λⁿ`, then
-`((λ • A) (μ • B))ᵐ = (λ • A)ⁿ`.
+If the action of $`g` commutes with an action of scalars and $`g \cdot v = \mu \cdot v`, then the
+powers of $`g` act on $`v` by the powers of $`\mu`; likewise, if two commuting elements of one
+monoid map a point to the same point, then so do their powers. A map intertwining the actions of two
+group elements intertwines the actions of their integer powers. Scalars correct power relations in a
+monoid: if $`A^n = a \cdot 1` and $`\lambda^n a = 1`, then $`(\lambda \cdot A)^n = 1`; if
+$`(A B)^m = b \cdot A^n` and $`(\lambda \mu)^m b = \lambda^n`, then
+$`((\lambda \cdot A) (\mu \cdot B))^m = (\lambda \cdot A)^n`.
 
-Along a path `a 0, a 1, …, a n` whose step `i` is carried back by `g i` to a translate by `l`, in
-the sense that `g i • a (i + 1) = l • a i`, with `l` commuting with every `g i`, the product
-`g 0 * ⋯ * g (n - 1)` carries the endpoint to `lⁿ • a 0`. Graded modules over a group graded
-algebra give such paths: when the structure map of a module raises degrees by a central `l`, a
-product of `n` coefficients along a path of generators shifts the degree by `lⁿ`. When the steps
-carry back to translates by varying integer powers `l^{mᵢ}` and right translates by `cᵢ`, a
-balanced map `π` out of two sets with actions turns the product into `l^{Σ mᵢ}` and the right
-action of the product of the `cᵢ` (and dually into the inverse product and `l^{-Σ mᵢ}`); the box
-tensor products of bordered Floer theory are graded this way. A balanced map that turns `l` on
-its second argument into `l'⁻¹` turns `l ^ m` on its first argument into `l' ^ m`.
+Along a path $`a 0, a 1, \ldots, a n` whose step $`i` is carried back by $`g(i)` to a translate by
+$`l`, in the sense that $`g i \cdot a (i + 1) = l \cdot a i`, with $`l` commuting with every
+$`g(i)`, the product $`g(0) \cdot \cdots \cdot g(n - 1)` carries the endpoint to $`l^n \cdot a 0`.
+Graded modules over a group graded algebra give such paths: when the structure map of a module
+raises degrees by a central $`l`, a product of $`n` coefficients along a path of generators shifts
+the degree by $`l^n`. When the steps carry back to translates by varying integer powers $`l^{m_i}`
+and right translates by $`c_i`, a balanced map $`\pi` out of two sets with actions turns the product
+into $`l^{\Sigma m_i}` and the right action of the product of the $`c_i` (and dually into the
+inverse product and $`l^{-\Sigma m_i}`); the box tensor products of bordered Floer theory are graded
+this way. A balanced map that turns $`l` on its second argument into $`l'^{-1}` turns $`l^m` on its
+first argument into $`l'^m`.
 
 ## Main results
 
-* `TauCeti.exists_pow_smul_ne_zero_and_smul_eq_zero`: if `xⁿ • w = 0` for some `n` and `w ≠ 0`,
-  then `xⁿ • w ≠ 0` and `x • xⁿ • w = 0` for some `n`.
-* `TauCeti.pow_smul_eq_zero_of_le`: for an action fixing `0`, if `xᵐ • w = 0` and `m ≤ n`, then
-  `xⁿ • w = 0`.
-* `TauCeti.pow_smul_eq_add_nsmul`, `TauCeti.zpow_smul_eq_add_zsmul`: if `g • c n = c (n + t)` for
-  all `n`, then `gᵏ • c n = c (n + k • t)`.
-* `TauCeti.pow_smul_eq_of_smul_eq`: if `g • v = μ • v`, then `gˡ • v = μˡ • v`.
-* `Commute.pow_smul_eq_pow_smul`: if `h` and `c` commute and `h • y = c • y`, then
-  `hˡ • y = cˡ • y`.
-* `TauCeti.smul_pow_eq_one`, `TauCeti.smul_mul_smul_pow_eq_smul_pow`: scalar corrections
-  `λ • A`, `μ • B` of power relations `Aⁿ = a • 1` and `(A B)ᵐ = b • Aⁿ` in a monoid.
-* `TauCeti.apply_zpow_smul`: if `f (a • x) = b • f x` for all `x`, then `f (aᶻ • x) = bᶻ • f x` for
-  every integer `z`.
-* `TauCeti.prod_ofFn_smul_eq_pow_smul`: if `g i • a (i + 1) = l • a i` along a path of length `n`,
-  then `(g 0 * ⋯ * g (n - 1)) • a n = lⁿ • a 0`.
-* `TauCeti.apply_zpow_smul_left`: a balanced map turning `l` into `l'⁻¹` on its second argument
-  turns `l ^ m` on its first argument into `l' ^ m`.
-* `TauCeti.apply_pow_mul_inv_smul_left`: a balanced map turning `l` and `c` into `l'⁻¹` and
-  `c'⁻¹` on its second argument turns `l ^ i * c⁻¹` on its first argument into `l' ^ i * c'⁻¹`.
-* `TauCeti.apply_prod_ofFn_smul`, `TauCeti.apply_inv_prod_ofFn_smul`: the values of a balanced map
-  along a path of translates by integer powers and by right actions.
+* {forward}`TauCeti.exists_pow_smul_ne_zero_and_smul_eq_zero`: if $`x^n \cdot w = 0` for some $`n`
+  and $`w \ne 0`, then $`x^n \cdot w \ne 0` and $`x \cdot x^n \cdot w = 0` for some $`n`.
+* {forward}`TauCeti.pow_smul_eq_zero_of_le`: for an action fixing $`0`, if $`x^m \cdot w = 0` and
+  $`m \le n`, then $`x^n \cdot w = 0`.
+* {forward}`TauCeti.pow_smul_eq_add_nsmul`, {forward}`TauCeti.zpow_smul_eq_add_zsmul`: if
+  $`g \cdot c n = c (n + t)` for all $`n`, then $`g^k \cdot c n = c (n + k \cdot t)`.
+* {forward}`TauCeti.pow_smul_eq_of_smul_eq`: if $`g \cdot v = \mu \cdot v`, then
+  $`g^l \cdot v = \mu^l \cdot v`.
+* {forward}`Commute.pow_smul_eq_pow_smul`: if $`h` and $`c` commute and $`h \cdot y = c \cdot y`,
+  then $`h^l \cdot y = c^l \cdot y`.
+* {forward}`TauCeti.smul_pow_eq_one`, {forward}`TauCeti.smul_mul_smul_pow_eq_smul_pow`: scalar
+  corrections $`\lambda \cdot A`, $`\mu \cdot B` of power relations $`A^n = a \cdot 1` and
+  $`(A B)^m = b \cdot A^n` in a monoid.
+* {forward}`TauCeti.apply_zpow_smul`: if $`f (a \cdot x) = b \cdot f x` for all $`x`, then
+  $`f (a^z \cdot x) = b^z \cdot f x` for every integer $`z`.
+* {forward}`TauCeti.prod_ofFn_smul_eq_pow_smul`: if $`g i \cdot a (i + 1) = l \cdot a i` along a
+  path of length $`n`, then $`(g(0) \cdot \cdots \cdot g(n - 1)) \cdot a(n) = l^n \cdot a(0)`.
+* {forward}`TauCeti.apply_zpow_smul_left`: a balanced map turning $`l` into $`l'^{-1}` on its second
+  argument turns $`l^m` on its first argument into $`l'^m`.
+* {forward}`TauCeti.apply_pow_mul_inv_smul_left`: a balanced map turning $`l` and $`c` into
+  $`l'^{-1}` and $`c'^{-1}` on its second argument turns $`l^i \cdot c^{-1}` on its first argument
+  into $`l'^i \cdot c'^{-1}`.
+* {forward}`TauCeti.apply_prod_ofFn_smul`, {forward}`TauCeti.apply_inv_prod_ofFn_smul`: the values
+  of a balanced map along a path of translates by integer powers and by right actions.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If some power of `x` kills a nonzero vector `w`, then the string `w, x • w, x² • w, …` has a
-nonzero term `xⁿ • w` immediately followed by the zero term `x • xⁿ • w`. -/
+/-- If some power of {lean}`x` kills a nonzero vector {lean}`w`, then the string
+$`w, x \cdot w, x^2 \cdot w, \ldots` has a nonzero term $`x^n \cdot w` immediately followed by the
+zero term $`x \cdot x^n \cdot w`. -/
 theorem exists_pow_smul_ne_zero_and_smul_eq_zero {M V : Type*} [Monoid M] [MulAction M V] [Zero V]
     {x : M} {w : V} (hw0 : w ≠ 0) (h : ∃ n : ℕ, x ^ n • w = 0) :
     ∃ n : ℕ, x ^ n • w ≠ 0 ∧ x • x ^ n • w = 0 := by
@@ -91,9 +100,10 @@ theorem exists_pow_smul_ne_zero_and_smul_eq_zero {M V : Type*} [Monoid M] [MulAc
   rw [← mul_smul, ← pow_succ', Nat.sub_add_cancel hn]
   exact Nat.find_spec h
 
-/-- If a power of `x` kills `w` and scalars fix `0`, then every higher power of `x` kills `w`.
-This is the action counterpart of `pow_mul_eq_zero_of_le`. It only uses `x • 0 = 0` and
-`(x * y) • w = x • y • w` (`IsScalarTower M M N`); no addition on `N` is needed. -/
+/-- If a power of {lean}`x` kills {lean}`w` and scalars fix $`0`, then every higher power of
+{lean}`x` kills {lean}`w`. This is the action counterpart of {name}`pow_mul_eq_zero_of_le`. It only
+uses $`x \cdot 0 = 0` and $`(x \cdot y) \cdot w = x \cdot y \cdot w` ({lean}`IsScalarTower M M N`);
+no addition on {lean}`N` is needed. -/
 theorem pow_smul_eq_zero_of_le {M N : Type*} [Monoid M] [Zero N] [SMulZeroClass M N]
     [IsScalarTower M M N] {x : M} {w : N} {m n : ℕ} (hmn : m ≤ n) (h : x ^ m • w = 0) :
     x ^ n • w = 0 := by
@@ -103,8 +113,8 @@ section Translate
 
 variable {α A : Type*}
 
-/-- If `g` translates a family `c` indexed by an additive monoid by `t`, then `gᵏ` translates it
-by `k • t`. -/
+/-- If {lean}`g` translates a family {lean}`c` indexed by an additive monoid by {lean}`t`, then
+$`g^k` translates it by $`k \cdot t`. -/
 theorem pow_smul_eq_add_nsmul {M : Type*} [Monoid M] [MulAction M α] [AddMonoid A] {g : M}
     {c : A → α} {t : A} (hg : ∀ n, g • c n = c (n + t)) (k : ℕ) (n : A) :
     g ^ k • c n = c (n + k • t) := by
@@ -112,8 +122,8 @@ theorem pow_smul_eq_add_nsmul {M : Type*} [Monoid M] [MulAction M α] [AddMonoid
   | zero => simp
   | succ k ih => rw [pow_succ', mul_smul, ih, hg, succ_nsmul, add_assoc]
 
-/-- If `g` translates a family `c` indexed by an additive group by `t`, then `gᵏ` translates it by
-`k • t` for every integer `k`. -/
+/-- If {lean}`g` translates a family {lean}`c` indexed by an additive group by {lean}`t`, then
+$`g^k` translates it by $`k \cdot t` for every integer {lean}`k`. -/
 theorem zpow_smul_eq_add_zsmul {G : Type*} [Group G] [MulAction G α] [AddGroup A] {g : G}
     {c : A → α} {t : A} (hg : ∀ n, g • c n = c (n + t)) (k : ℤ) (n : A) :
     g ^ k • c n = c (n + k • t) := by
@@ -124,8 +134,8 @@ theorem zpow_smul_eq_add_zsmul {G : Type*} [Group G] [MulAction G α] [AddGroup 
 
 end Translate
 
-/-- If the action of `g` commutes with the scalars and `g • v = μ • v`, then the powers of `g` act
-on `v` by the powers of `μ`. -/
+/-- If the action of {lean}`g` commutes with the scalars and $`g \cdot v = \mu \cdot v`, then the
+powers of {lean}`g` act on {lean}`v` by the powers of {lean}`μ`. -/
 theorem pow_smul_eq_of_smul_eq {G K α : Type*} [Monoid G] [Monoid K] [MulAction G α]
     [MulAction K α] [SMulCommClass G K α] {g : G} {v : α} {μ : K} (hg : g • v = μ • v) (l : ℕ) :
     g ^ l • v = μ ^ l • v := by
@@ -133,8 +143,8 @@ theorem pow_smul_eq_of_smul_eq {G K α : Type*} [Monoid G] [Monoid K] [MulAction
   | zero => simp
   | succ l ih => rw [pow_succ', mul_smul, ih, smul_comm, hg, smul_smul, pow_succ]
 
-/-- If two commuting elements `h` and `c` of a monoid map a point `y` to the same point, then so
-do their powers. -/
+/-- If two commuting elements {lean}`h` and {lean}`c` of a monoid map a point {lean}`y` to the same
+point, then so do their powers. -/
 theorem _root_.Commute.pow_smul_eq_pow_smul {M X : Type*} [Monoid M] [MulAction M X] {h c : M}
     (hhc : Commute h c) {y : X} (hy : h • y = c • y) (l : ℕ) : h ^ l • y = c ^ l • y := by
   induction l with
@@ -147,22 +157,23 @@ section ScalarCorrection
 variable {k M : Type*} [Monoid k] [Monoid M] [MulAction k M] [IsScalarTower k M M]
   [SMulCommClass k M M] {A B : M} {a b lam mu : k} {m n : ℕ}
 
-/-- **Scalar correction of `Aⁿ = a • 1`.** If `Aⁿ = a • 1` and `λⁿ a = 1`, then
-`(λ • A)ⁿ = 1`. -/
+/-- *Scalar correction of $`A^n = a \cdot 1`.* If $`A^n = a \cdot 1` and $`\lambda^n a = 1`, then
+$`(\lambda \cdot A)^n = 1`. -/
 theorem smul_pow_eq_one (h : A ^ n = a • 1) (hc : lam ^ n * a = 1) : (lam • A) ^ n = 1 := by
   rw [smul_pow, h, smul_smul, hc, one_smul]
 
-/-- **Scalar correction of `(A B)ᵐ = b • Aⁿ`.** If `(A B)ᵐ = b • Aⁿ` and `(λ μ)ᵐ b = λⁿ`, then
-`((λ • A) (μ • B))ᵐ = (λ • A)ⁿ`. -/
+/-- *Scalar correction of $`(A B)^m = b \cdot A^n`.* If $`(A B)^m = b \cdot A^n` and
+$`(\lambda \mu)^m b = \lambda^n`, then $`((\lambda \cdot A) (\mu \cdot B))^m = (\lambda \cdot A)^n`.
+-/
 theorem smul_mul_smul_pow_eq_smul_pow (h : (A * B) ^ m = b • A ^ n)
     (hc : (lam * mu) ^ m * b = lam ^ n) : (lam • A * mu • B) ^ m = (lam • A) ^ n := by
   rw [smul_mul_smul_comm, smul_pow, h, smul_smul, hc, smul_pow]
 
 end ScalarCorrection
 
-/-- A map intertwining the actions of group elements `a` and `b`, `f (a • x) = b • f x`,
-intertwines the actions of their integer powers. This is `Function.Semiconj.perm_zpow_right`
-read through `MulAction.toPermHom`. -/
+/-- A map intertwining the actions of group elements {lean}`a` and {lean}`b`,
+{lean}`f (a • x) = b • f x`, intertwines the actions of their integer powers. This is
+{name}`Function.Semiconj.perm_zpow_right` read through {name}`MulAction.toPermHom`. -/
 theorem apply_zpow_smul {G H α β : Type*} [Group G] [Group H] [MulAction G α] [MulAction H β]
     {f : α → β} {a : G} {b : H} (h : ∀ x, f (a • x) = b • f x) (z : ℤ) (x : α) :
     f (a ^ z • x) = b ^ z • f x := by
@@ -174,7 +185,7 @@ theorem apply_zpow_smul {G H α β : Type*} [Group G] [Group H] [MulAction G α]
   rw [← map_zpow, ← map_zpow] at this
   simpa only [MulAction.toPermHom_apply, MulAction.toPerm_apply] using this
 
-/-- A map intertwining the actions of the generator of `Multiplicative ℤ`
+/-- A map intertwining the actions of the generator of {lean}`Multiplicative ℤ`
 intertwines the actions of every element. -/
 theorem apply_smul_of_apply_ofAdd_one_smul {α β : Type*}
     [MulAction (Multiplicative ℤ) α] [MulAction (Multiplicative ℤ) β] {f : α → β}
@@ -182,10 +193,10 @@ theorem apply_smul_of_apply_ofAdd_one_smul {α β : Type*}
     (j : Multiplicative ℤ) (x : α) : f (j • x) = j • f x := by
   simpa only [← Int.ofAdd_mul, one_mul, ofAdd_toAdd] using apply_zpow_smul h j.toAdd x
 
-/-- **Products along a path of translates.** Along a path `a 0, …, a n` in which the step `i` is
-carried back by `g i` to the translate of the previous point by `l`, `g i • a (i + 1) = l • a i`,
-where `l` commutes with every `g i`, the product `g 0 * ⋯ * g (n - 1)` carries the endpoint to
-`lⁿ • a 0`. -/
+/-- *Products along a path of translates.* Along a path $`a 0, \ldots, a n` in which the step $`i`
+is carried back by $`g(i)` to the translate of the previous point by {lean}`l`,
+$`g i \cdot a (i + 1) = l \cdot a i`, where {lean}`l` commutes with every $`g(i)`, the product
+$`g(0) \cdot \cdots \cdot g(n - 1)` carries the endpoint to $`l^n \cdot a 0`. -/
 theorem prod_ofFn_smul_eq_pow_smul {M α : Type*} [Monoid M] [MulAction M α] {n : ℕ} {g : Fin n → M}
     {l : M} (hl : ∀ i, Commute (g i) l) {a : Fin (n + 1) → α}
     (h : ∀ i, g i • a i.succ = l • a i.castSucc) :
@@ -207,20 +218,22 @@ section BalancedPath
 
 open MulOpposite
 
-/-- **Translating the first argument of a balanced map by powers.** If `π : S → U → V` is balanced
-for left actions of `G` on `S` and `U`, `π (g • s) u = π s (g⁻¹ • u)`, and turns the action of `l`
-on `U` into that of `l'⁻¹` on `V`, then translating the first argument by `l ^ m` translates the
-value by `l' ^ m`. -/
+/-- *Translating the first argument of a balanced map by powers.* If $`\pi : S \to U \to V` is
+balanced for left actions of {lean}`G` on {lean}`S` and {lean}`U`,
+$`\pi (g \cdot s) u = \pi s (g^{-1} \cdot u)`, and turns the action of {lean}`l` on {lean}`U` into
+that of $`l'^{-1}` on {lean}`V`, then translating the first argument by $`l^m` translates the value
+by $`l'^m`. -/
 theorem apply_zpow_smul_left {G H S U V : Type*} [Group G] [Group H] [MulAction G S]
     [MulAction G U] [MulAction H V] {π : S → U → V} {l : G} {l' : H}
     (hπ : ∀ (g : G) s u, π (g • s) u = π s (g⁻¹ • u)) (hπl : ∀ s u, π s (l • u) = l'⁻¹ • π s u)
     (m : ℤ) (s : S) (u : U) : π (l ^ m • s) u = l' ^ m • π s u := by
   rw [hπ, ← zpow_neg, apply_zpow_smul (hπl s), inv_zpow', neg_neg]
 
-/-- **Translating the first argument of a balanced map by `l ^ i c⁻¹`.** If `π : S → U → V` is
-balanced for left actions of `G` on `S` and `U`, `π (g • s) u = π s (g⁻¹ • u)`, and turns the
-actions of `l` and `c` on `U` into those of `l'⁻¹` and `c'⁻¹` on `V`, then translating the first
-argument by `l ^ i * c⁻¹` translates the value by `l' ^ i * c'⁻¹`. -/
+/-- *Translating the first argument of a balanced map by $`l^i c^{-1}`.* If $`\pi : S \to U \to V`
+is balanced for left actions of {lean}`G` on {lean}`S` and {lean}`U`,
+$`\pi (g \cdot s) u = \pi s (g^{-1} \cdot u)`, and turns the actions of {lean}`l` and {lean}`c` on
+{lean}`U` into those of $`l'^{-1}` and $`c'^{-1}` on {lean}`V`, then translating the first argument
+by $`l^i \cdot c^{-1}` translates the value by $`l'^i \cdot c'^{-1}`. -/
 theorem apply_pow_mul_inv_smul_left {G H S U V : Type*} [Group G] [Group H] [MulAction G S]
     [MulAction G U] [MulAction H V] {π : S → U → V} {l c : G} {l' c' : H}
     (hπ : ∀ (g : G) s u, π (g • s) u = π s (g⁻¹ • u)) (hπl : ∀ s u, π s (l • u) = l'⁻¹ • π s u)
@@ -229,13 +242,14 @@ theorem apply_pow_mul_inv_smul_left {G H S U V : Type*} [Group G] [Group H] [Mul
   rw [mul_smul, ← zpow_natCast, apply_zpow_smul_left hπ hπl, hπ, inv_inv, hπc, zpow_natCast,
     mul_smul]
 
-/-- **A balanced map along a path of translates in its second argument.** Let `π : U → W → V` be
-balanced, `π (u · g) w = π u (g • w)`, equivariant for right actions of `K` on `W` and `V`, and
-turn the action of `l_G` on `W` into that of `l_H` on `V`. Along a path `w 0, …, w k` whose step
-`t` is carried back by `h t` to `l_G^{m t} • w t · c t`, moving the endpoint by `h 0 ⋯ h (k - 1)`
-multiplies the value of `π` by `l_H^{∑ t, m t}` on the left and by `c 0 ⋯ c (k - 1)` on the right.
-No commutation hypothesis between `l_H` and `K` is needed: it follows on the image of `π` from the
-balancing and equivariance hypotheses. -/
+/-- *A balanced map along a path of translates in its second argument.* Let $`\pi : U \to W \to V`
+be balanced, $`\pi (u \cdot g) w = \pi u (g \cdot w)`, equivariant for right actions of {lean}`K` on
+{lean}`W` and {lean}`V`, and turn the action of $`l_G` on {lean}`W` into that of $`l_H` on
+{lean}`V`. Along a path $`w 0, \ldots, w k` whose step $`t` is carried back by $`h(t)` to
+$`l_G^{m t} \cdot w t \cdot c t`, moving the endpoint by $`h 0 \cdots h (k - 1)` multiplies the
+value of {lean}`π` by $`l_H^{\sum_t m(t)}` on the left and by $`c 0 \cdots c (k - 1)` on the right.
+No commutation hypothesis between $`l_H` and {lean}`K` is needed: it follows on the image of
+{lean}`π` from the balancing and equivariance hypotheses. -/
 theorem apply_prod_ofFn_smul {G H K U W V : Type*} [Group G] [Group H] [Monoid K]
     [SMul Gᵐᵒᵖ U] [MulAction G W] [SMul Kᵐᵒᵖ W] [MulAction H V] [MulAction Kᵐᵒᵖ V]
     {π : U → W → V} {lG : G} {lH : H} (hπG : ∀ (g : G) u w, π (op g • u) w = π u (g • w))
@@ -270,12 +284,14 @@ theorem apply_prod_ofFn_smul {G H K U W V : Type*} [Group G] [Group H] [Monoid K
         simp only [smul_smul, ← zpow_add, Fin.sum_univ_succ, add_comm (m 0),
           List.ofFn_succ, List.prod_cons, op_mul]
 
-/-- **A balanced map along a path of translates.** Let `π : S → U → V` be balanced for left
-actions of `H` on `S` and `U`, `π (h • s) u = π s (h⁻¹ • u)`, turn a right action of `G` on `U`
-into the inverse left action on `V`, `π s (u · g) = g⁻¹ • π s u`, and turn the action of `l_H` on
-`U` into that of `l_G⁻¹` on `V`. Along a path `u 0, …, u k` whose step `t` is carried back by `h t`
-to `l_H^{m t} • u t · g t`, moving the first argument by `(h 0 ⋯ h (k - 1))⁻¹` multiplies the value
-of `π` at the endpoint by `(g 0 ⋯ g (k - 1))⁻¹ * l_G^{-∑ t, m t}`. -/
+/-- *A balanced map along a path of translates.* Let $`\pi : S \to U \to V` be balanced for left
+actions of {lean}`H` on {lean}`S` and {lean}`U`, $`\pi (h \cdot s) u = \pi s (h^{-1} \cdot u)`, turn
+a right action of {lean}`G` on {lean}`U` into the inverse left action on {lean}`V`,
+$`\pi s (u \cdot g) = g^{-1} \cdot \pi s u`, and turn the action of $`l_H` on {lean}`U` into that of
+$`l_G^{-1}` on {lean}`V`. Along a path $`u 0, \ldots, u k` whose step $`t` is carried back by
+$`h(t)` to $`l_H^{m t} \cdot u t \cdot g t`, moving the first argument by
+$`(h 0 \cdots h (k - 1))^{-1}` multiplies the value of {lean}`π` at the endpoint by
+$`(g(0) \cdots g(k - 1))^{-1} \cdot l_G^{-\sum_t m(t)}`. -/
 theorem apply_inv_prod_ofFn_smul {G H S U V : Type*} [Group G] [Group H] [SMul H S]
     [MulAction H U] [SMul Gᵐᵒᵖ U] [MulAction G V] {π : S → U → V} {lG : G} {lH : H}
     (hπH : ∀ (h : H) s u, π (h • s) u = π s (h⁻¹ • u))

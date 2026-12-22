@@ -8,13 +8,16 @@ module
 public import Mathlib.RingTheory.Coalgebra.Convolution
 public import Mathlib.RingTheory.Coalgebra.Primitive
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal rigidity of diagonal coalgebras
 
-The diagonal coalgebra `κ →₀ R` has comultiplication `eᵢ ↦ eᵢ ⊗ eᵢ`. Every coderivation
-from a cocommutative coalgebra into a diagonal coalgebra, along a comultiplicative map, is zero.
-Taking the source to be the coalgebra `R`, an element `x` of a diagonal coalgebra primitive
-relative to a group-like element `g`, meaning `Δ(x) = x ⊗ g + g ⊗ x`, is zero.
+The diagonal coalgebra $`\kappa \to_0 R` has comultiplication $`e_i \mapsto e_i \otimes e_i`. Every
+coderivation from a cocommutative coalgebra into a diagonal coalgebra, along a comultiplicative map,
+is zero. Taking the source to be the coalgebra $`R`, an element $`x` of a diagonal coalgebra
+primitive relative to a group-like element $`g`, meaning $`\Delta(x) = x \otimes g + g \otimes x`,
+is zero.
 
 For a diagonalizable group the coordinate coalgebra is diagonal in its character basis.
 The vanishing result is the infinitesimal rigidity of its group homomorphisms: differentiating
@@ -41,14 +44,14 @@ variable {R C κ : Type*} [CommSemiring R] [IsCancelAdd R]
 /-- Every coderivation from a cocommutative coalgebra into a diagonal coalgebra, along a
 comultiplicative map, is zero.
 
-The hypothesis `hd` is the co-Leibniz identity, with `f` in both undifferentiated factors.
-The linear map `f` need only preserve comultiplication, as expressed by `hf`; counit
-preservation is unnecessary. Taking `f` to be the identity of a diagonal coalgebra rules out
-nonzero coderivations of a diagonalizable coordinate coalgebra.
+The hypothesis {lean}`hd` is the co-Leibniz identity, with {lean}`f` in both undifferentiated
+factors. The linear map {lean}`f` need only preserve comultiplication, as expressed by {lean}`hf`;
+counit preservation is unnecessary. Taking {lean}`f` to be the identity of a diagonal coalgebra
+rules out nonzero coderivations of a diagonalizable coordinate coalgebra.
 
-Cocommutativity of the source cannot be dropped: on the `2 × 2` matrix coalgebra over `ℤ`, with
-`f` the projection `eᵢⱼ ↦ δᵢⱼ eᵢ`, the map sending `e₁₂` to `e₁ - e₂` and the other basis
-elements to zero is a nonzero coderivation. -/
+Cocommutativity of the source cannot be dropped: on the $`2 \times 2` matrix coalgebra over
+$`\mathbb{Z}`, with {lean}`f` the projection $`e_{ij} \mapsto \delta_{ij} e_i`, the map sending
+$`e_{12}` to $`e_1 - e_2` and the other basis elements to zero is a nonzero coderivation. -/
 theorem eq_zero_of_finsupp_comul_comp_eq (d f : C →ₗ[R] (κ →₀ R))
     (hf : comul ∘ₗ f = TensorProduct.map f f ∘ₗ comul)
     (hd : comul ∘ₗ d = (TensorProduct.map d f + TensorProduct.map f d) ∘ₗ comul) :

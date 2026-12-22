@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Algebra.GCDMonoid.Multiset
 
+set_option doc.verso true
+
 /-!
 # Prime divisors of the least common multiple of a multiset
 
 A prime divides the least common multiple of a multiset exactly when it divides one of its
-elements. This extends Mathlib's two-element statement `Prime.dvd_lcm` to multisets.
+elements. This extends Mathlib's two-element statement {name}`Prime.dvd_lcm` to multisets.
 -/
 
 public section

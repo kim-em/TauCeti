@@ -9,19 +9,24 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cobar.TwistingCochain
 public import TauCeti.Algebra.Homology.Contraction.Perturbation
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Cobar.TensorCoalgebra
 import TauCeti.LinearAlgebra.TensorAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting the cobar augmentation ideal of the bar construction
 
-For a nonunital `A∞` algebra `A` over a commutative ring `R`, homological perturbation of
-`cobarUnperturbedContraction` by the bar-differential perturbation `δ₁` yields an explicit
-homogeneous special contraction (`cobarAugmentationIdealContraction`) of `Ω⁺ Tᶜ(sA)` onto `(A, m₁)`.
+For a nonunital $`A_\infty` algebra $`A` over a commutative ring $`R`, homological perturbation of
+{name (full := TauCeti.IsNonCounitalDGCoalgebra.cobarUnperturbedContraction)}`cobarUnperturbedContraction`
+by the bar-differential perturbation $`\delta_1` yields an explicit homogeneous special contraction
+({forward (full := TauCeti.AInfinityAlgebra.cobarAugmentationIdealContraction)}`cobarAugmentationIdealContraction`)
+of $`\Omega^+ T^c(sA)` onto $`(A, m_1)`.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Springer (2012), Section 2.2.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Contemp. Math. 406 (2006), §4.
-* M. Crainic, *On the perturbation lemma, and deformations*, Section 2.
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Springer (2012), Section 2.2.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Contemp. Math. 406 (2006), §4.
+* M. Crainic, _On the perturbation lemma, and deformations_, Section 2.
 -/
 
 public section
@@ -48,7 +53,8 @@ private noncomputable abbrev unpert := 𝒜.barCoalg.cobarUnperturbedContraction
 private abbrev tensorRange (R A : Type*) [CommRing R] [AddCommGroup A] [Module R A] (n : ℕ) :=
   LinearMap.range (TensorPower.toTensorAlgebra (R := R) (M := ReducedTensorWords R A) (n := n))
 
-/-- The bar-differential perturbation `δ₁` on `Ω Tᶜ(sA)` induced by `-ι ∘ b`. -/
+/-- The bar-differential perturbation $`\delta_1` on $`\Omega T^c(sA)` induced by $`-\iota \circ b`.
+-/
 noncomputable def cobarBarPerturbation :
     Module.End R (TensorAlgebra R (ReducedTensorWords R A)) :=
   tensorAlgebraDerivation ((ReducedTensorWords.grading (𝒜.grading.shift 1)).shift (-1))
@@ -57,7 +63,9 @@ noncomputable def cobarBarPerturbation :
 @[simp] theorem cobarBarPerturbation_ι (c : ReducedTensorWords R A) :
     𝒜.cobarBarPerturbation (ι R c) = -ι R (𝒜.barDifferential c) := by simp [cobarBarPerturbation]
 
-/-- The bar-differential perturbation `δ₁` restricted to the augmentation ideal `Ω⁺ Tᶜ(sA)`. -/
+/-- The bar-differential perturbation $`\delta_1` restricted to the augmentation ideal
+$`\Omega^+ T^c(sA)`.
+-/
 noncomputable def cobarBarReducedPerturbation :
     Module.End R 𝒜.isNonCounitalDGCoalgebra_bar.cobarAugmentation.augmentationIdeal.toSubmodule :=
   𝒜.cobarBarPerturbation.restrict fun x _ ↦ 𝒜.barCoalg.cobarAugmentation.mem_augmentationIdeal.2 <|
@@ -150,7 +158,7 @@ private noncomputable def perturbedCobarContraction :
     (by simp [𝒜.cobarDeconcatReducedDifferential_add_cobarBarReducedPerturbation])
     𝒜.isUnit_one_add_cobarBarReducedPerturbation_mul_homotopy
 
-/-- Explicit homogeneous special contraction of `Ω⁺ Tᶜ(sA)` onto `(A, m₁)`. -/
+/-- Explicit homogeneous special contraction of $`\Omega^+ T^c(sA)` onto $`(A, m_1)`. -/
 noncomputable def cobarAugmentationIdealContraction :
     LinearSpecialContraction 𝒜.isNonCounitalDGCoalgebra_bar.cobarReducedDifferential
       𝒜.differential :=
@@ -173,7 +181,7 @@ noncomputable def cobarAugmentationIdealContraction :
   simp [cobarAugmentationIdealContraction, cobarTensorIncl_apply,
     InternalGrading.koszulTwist_one_shift_one]
 
-/-- The perturbed projection of `cobarAugmentationIdealContraction`. -/
+/-- The perturbed projection of {name}`cobarAugmentationIdealContraction`. -/
 theorem cobarAugmentationIdealContraction_proj :
     𝒜.cobarAugmentationIdealContraction.proj =
       𝒜.isNonCounitalDGCoalgebra_bar.cobarUnperturbedContraction.proj -
@@ -183,7 +191,7 @@ theorem cobarAugmentationIdealContraction_proj :
             𝒜.isNonCounitalDGCoalgebra_bar.cobarUnperturbedContraction.homotopy := by
   rw [cobarAugmentationIdealContraction, copy_proj, perturbedCobarContraction, perturb_proj]
 
-/-- The perturbed homotopy of `cobarAugmentationIdealContraction`. -/
+/-- The perturbed homotopy of {name}`cobarAugmentationIdealContraction`. -/
 theorem cobarAugmentationIdealContraction_homotopy :
     𝒜.cobarAugmentationIdealContraction.homotopy =
       𝒜.isNonCounitalDGCoalgebra_bar.cobarUnperturbedContraction.homotopy -

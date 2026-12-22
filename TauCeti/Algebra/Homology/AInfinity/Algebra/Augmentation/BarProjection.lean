@@ -7,30 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Augmentation
 import TauCeti.LinearAlgebra.TensorCoalgebra.Coassoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bar projection of an augmented `A∞` algebra
+# Bar projection of an augmented $`A_\infty` algebra
 
-Let `(A, ε)` be an augmented `A∞` algebra with augmentation ideal `I = ker ε`.  The letterwise
-reduced-part projection `π = ReducedTensorWords.map ε.reducedPart` retracts the bar map of the
-inclusion `I ⟶ A` (`TauCeti.AInfinityAlgebra.Augmentation.inclusion`).
+Let $`(A, \varepsilon)` be an augmented $`A_\infty` algebra with augmentation ideal
+$`I = \ker \varepsilon`. The letterwise reduced-part projection
+$`\pi = \operatorname{map}(\operatorname{reducedPart}_\varepsilon)` retracts the bar map of the
+inclusion $`I \longrightarrow A`
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Augmented")}`TauCeti.AInfinityAlgebra.Augmentation.inclusion`).
 
-This file computes `ε ∘ 𝒜.taylor` (`TauCeti.AInfinityAlgebra.Augmentation.comp_taylor`) and
-expresses `π ∘ b_A` as `b_I ∘ π` plus the two boundary unit-contraction terms coming from the
+This file computes $`\varepsilon` composed with {name}`TauCeti.AInfinityAlgebra.taylor` of
+$`\mathcal{A}` ({forward}`TauCeti.AInfinityAlgebra.Augmentation.comp_taylor`) and expresses
+$`\pi \circ b_A` as $`b_I \circ \pi` plus the two boundary unit-contraction terms coming from the
 strict unit acting in arity two
-(`TauCeti.AInfinityAlgebra.Augmentation.map_reducedPart_comp_barDifferential`).
+({forward}`TauCeti.AInfinityAlgebra.Augmentation.map_reducedPart_comp_barDifferential`).
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.Augmentation.comp_taylor`: the augmentation of the Taylor map is the
-  product of the two letter augmentations on length-two words and vanishes elsewhere.
-* `TauCeti.AInfinityAlgebra.Augmentation.map_reducedPart_comp_barDifferential`: the letterwise
-  reduced-part projection intertwines `b_A` with `b_I` up to the two unit-contraction terms.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.comp_taylor`: the augmentation of the Taylor map
+  is the product of the two letter augmentations on length-two words and vanishes elsewhere.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.map_reducedPart_comp_barDifferential`: the
+  letterwise reduced-part projection intertwines $`b_A` with $`b_I` up to the two unit-contraction
+  terms.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
-* K. Lefèvre-Hasegawa, *Sur les A-infini catégories*, Section 3.2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
+* K. Lefèvre-Hasegawa, _Sur les A-infini catégories_, Section 3.2.
 -/
 
 public section
@@ -81,7 +88,7 @@ private theorem of_tprod_sub_map_eq_sum_erase (ε : 𝒜.Augmentation) (n : {n :
     simp [piece]
   rw [hfalse, add_sub_cancel_left]
 
-/-- For arity other than two, the Taylor map of an augmented `A∞` algebra depends only on the
+/-- For arity other than two, the Taylor map of an augmented $`A_\infty` algebra depends only on the
 reduced-part projection of a pure word. -/
 private theorem taylor_of_tprod_eq_of_ne_two (ε : 𝒜.Augmentation) (n : {n : ℕ // 0 < n})
     (hn : n.val ≠ 2) (x : Fin n.val → A) :
@@ -100,7 +107,7 @@ private theorem taylor_of_tprod_eq_of_ne_two (ε : 𝒜.Augmentation) (n : {n : 
   rw [hy, (PiTensorProduct.tprod R).map_update_smul, map_smul, map_smul,
     ε.isStrictUnit.taylor_of_tprod_eq_zero n hn _ ⟨i, by simp⟩, smul_zero]
 
-/-- On a two-letter pure word, `ε ∘ 𝒜.taylor` evaluates to the product of the letter
+/-- On a two-letter pure word, {lean}`ε ∘ 𝒜.taylor` evaluates to the product of the letter
 augmentations. -/
 private theorem comp_taylor_two (ε : 𝒜.Augmentation) (a b : A) :
     ε (𝒜.taylor (ReducedTensorWords.of R A (2 : ℕ+) (PiTensorProduct.tprod R ![a, b]))) =
@@ -128,13 +135,14 @@ theorem comp_taylor (ε : 𝒜.Augmentation) :
   exact (ReducedTensorWords.eq_zero_of_factor_letter_pair R A (LinearMap.mul' R R)
     ε.toLinearMap ε.toLinearMap rfl n hn x).symm
 
-/-- The scalar projection `Tᶜ(sA) ⟶ R` extracting the augmentation of the single-letter
-component. -/
+/-- The scalar projection $`T^c(sA) \longrightarrow R` extracting the augmentation of the
+single-letter component. -/
 private noncomputable def scalarPart (ε : 𝒜.Augmentation) : ReducedTensorWords R A →ₗ[R] R :=
   ε.toLinearMap ∘ₗ ReducedTensorWords.letter R A
 
-/-- The left unit-contraction term `z ↦ ∑ ε(letter z₁) • map ε.reducedPart z₂` of
-`map ε.reducedPart ∘ₗ 𝒜.barDifferential`. -/
+/-- The left unit-contraction term
+$`z \mapsto \sum \varepsilon(\operatorname{letter}(z_1)) \cdot \operatorname{map}(\operatorname{reducedPart})(z_2)`
+of {lean}`ReducedTensorWords.map (R := R) ε.reducedPart ∘ₗ 𝒜.barDifferential`. -/
 @[expose] noncomputable def leftUnitTerm (ε : 𝒜.Augmentation) :
     ReducedTensorWords R A →ₗ[R] ReducedTensorWords R ε.augmentationIdeal :=
   (TensorProduct.lid R (ReducedTensorWords R ε.augmentationIdeal)).toLinearMap ∘ₗ
@@ -142,9 +150,10 @@ private noncomputable def scalarPart (ε : 𝒜.Augmentation) : ReducedTensorWor
       (ReducedTensorWords.map (R := R) ε.reducedPart) ∘ₗ
     ReducedTensorWords.deconcatenation R A
 
-/-- The right unit-contraction term `z ↦ ∑ ε(letter z₂) • map ε.reducedPart (τ z₁)` of
-`map ε.reducedPart ∘ₗ 𝒜.barDifferential`, where `τ` is the degree-one letterwise Koszul twist of
-the suspended grading. -/
+/-- The right unit-contraction term
+$`z \mapsto \sum \varepsilon(\operatorname{letter}(z_2)) \cdot \operatorname{map}(\operatorname{reducedPart})(\tau(z_1))`
+of {lean}`ReducedTensorWords.map (R := R) ε.reducedPart ∘ₗ 𝒜.barDifferential`, where $`\tau` is the
+degree-one letterwise Koszul twist of the suspended grading. -/
 @[expose] noncomputable def rightUnitTerm (ε : 𝒜.Augmentation) :
     ReducedTensorWords R A →ₗ[R] ReducedTensorWords R ε.augmentationIdeal :=
   (TensorProduct.rid R (ReducedTensorWords R ε.augmentationIdeal)).toLinearMap ∘ₗ
@@ -171,7 +180,7 @@ private theorem rightUnitTerm_eq (ε : 𝒜.Augmentation) :
       ReducedTensorWords.deconcatenation R A := by
   simp only [rightUnitTerm, scalarPart, LinearMap.comp_assoc]
 
-/-- Coassociativity comparison for `leftUnitTerm`. -/
+/-- Coassociativity comparison for {name}`leftUnitTerm`. -/
 private theorem deconcatenation_comp_leftUnitTerm (ε : 𝒜.Augmentation) :
     ReducedTensorWords.deconcatenation R ε.augmentationIdeal ∘ₗ ε.leftUnitTerm =
       TensorProduct.map ε.leftUnitTerm (ReducedTensorWords.map (R := R) ε.reducedPart) ∘ₗ
@@ -203,7 +212,7 @@ private theorem deconcatenation_comp_leftUnitTerm (ε : 𝒜.Augmentation) :
       simp [fL, M₁, TensorProduct.smul_tmul]
     rw [hleft, hassoc, LinearMap.comp_assoc]
 
-/-- Coassociativity comparison for `rightUnitTerm`. -/
+/-- Coassociativity comparison for {name}`rightUnitTerm`. -/
 private theorem deconcatenation_comp_rightUnitTerm (ε : 𝒜.Augmentation) :
     ReducedTensorWords.deconcatenation R ε.augmentationIdeal ∘ₗ ε.rightUnitTerm =
       TensorProduct.map (ReducedTensorWords.map (R := R) ε.reducedPart) ε.rightUnitTerm ∘ₗ
@@ -243,7 +252,8 @@ private theorem deconcatenation_comp_rightUnitTerm (ε : 𝒜.Augmentation) :
     dsimp only [fR, π, τ] at hnat
     rw [LinearMap.comp_assoc, hnat, ← LinearMap.comp_assoc, hassoc, LinearMap.comp_assoc]
 
-/-- Coassociativity cancellation between the cross terms of `leftUnitTerm` and `rightUnitTerm`. -/
+/-- Coassociativity cancellation between the cross terms of {name}`leftUnitTerm` and
+{name}`rightUnitTerm`. -/
 private theorem map_leftUnitTerm_comp_deconcatenation (ε : 𝒜.Augmentation) :
     TensorProduct.map (ReducedTensorWords.map (R := R) ε.reducedPart) ε.leftUnitTerm ∘ₗ
         LinearMap.rTensor _ (ReducedTensorWords.map (R := R) ((𝒜.grading.shift 1).koszulTwist 1)) ∘ₗ
@@ -275,8 +285,9 @@ private theorem map_leftUnitTerm_comp_deconcatenation (ε : 𝒜.Augmentation) :
       simp [M₂, fR, TensorProduct.smul_tmul, TensorProduct.tmul_smul]
     rw [hright, hassoc, LinearMap.comp_assoc]
 
-/-- The combination `ε.leftUnitTerm + (-1 : R) • ε.rightUnitTerm` is a graded coderivation along
-the letterwise reduced-part projection `ReducedTensorWords.map ε.reducedPart`. -/
+/-- The combination {lean}`ε.leftUnitTerm + (-1 : R) • ε.rightUnitTerm` is a graded coderivation
+along the letterwise reduced-part projection {lean}`ReducedTensorWords.map (R := R) ε.reducedPart`.
+-/
 theorem isGradedCoderivationAlong_unitTerms (ε : 𝒜.Augmentation) :
     ReducedTensorWords.IsGradedCoderivationAlong (𝒜.grading.shift 1) 1
       (ReducedTensorWords.map (R := R) ε.reducedPart)
@@ -289,7 +300,7 @@ theorem isGradedCoderivationAlong_unitTerms (ε : 𝒜.Augmentation) :
     LinearMap.add_comp, LinearMap.smul_comp, ε.map_leftUnitTerm_comp_deconcatenation]
   module
 
-/-- Decomposing `𝒜.m 2 ![𝒜.grading.koszulTwist 1 a, b]` into the reduced binary operation plus
+/-- Decomposing {lean}`𝒜.m 2 ![𝒜.grading.koszulTwist 1 a, b]` into the reduced binary operation plus
 scalar-multiple-of-unit corrections. -/
 private theorem m_two_eq_reduced_add (ε : 𝒜.Augmentation) (a b : A) :
     𝒜.m 2 ![𝒜.grading.koszulTwist 1 a, b] =
@@ -341,7 +352,8 @@ private theorem letter_comp_deconcatenation_eq_zero (ε : 𝒜.Augmentation)
   refine congrArg (· ∘ₗ ReducedTensorWords.deconcatenation R A) (TensorProduct.ext' fun u v ↦ ?_)
   simpa only [LinearMap.comp_apply, TensorProduct.map_tmul] using hH u v
 
-/-- On pure words of length other than two, the letter component of `leftUnitTerm` vanishes. -/
+/-- On pure words of length other than two, the letter component of {name}`leftUnitTerm` vanishes.
+-/
 private theorem letter_leftUnitTerm_of_ne_two (ε : 𝒜.Augmentation) (n : {n : ℕ // 0 < n})
     (hn : n.val ≠ 2) (x : Fin n.val → A) :
     ReducedTensorWords.letter R _
@@ -351,7 +363,8 @@ private theorem letter_leftUnitTerm_of_ne_two (ε : 𝒜.Augmentation) (n : {n :
     (TensorProduct.lid R ε.augmentationIdeal).toLinearMap ε.toLinearMap ε.reducedPart
     (fun u v ↦ by simp [scalarPart, letter_map_apply]) n hn x
 
-/-- On pure words of length other than two, the letter component of `rightUnitTerm` vanishes. -/
+/-- On pure words of length other than two, the letter component of {name}`rightUnitTerm` vanishes.
+-/
 private theorem letter_rightUnitTerm_of_ne_two (ε : 𝒜.Augmentation) (n : {n : ℕ // 0 < n})
     (hn : n.val ≠ 2) (x : Fin n.val → A) :
     ReducedTensorWords.letter R _
@@ -362,7 +375,7 @@ private theorem letter_rightUnitTerm_of_ne_two (ε : 𝒜.Augmentation) (n : {n 
     (ε.reducedPart ∘ₗ (𝒜.grading.shift 1).koszulTwist 1) ε.toLinearMap
     (fun u v ↦ by simp [scalarPart, letter_map_apply]) n hn x
 
-/-- The Taylor-level letter identity for `map_reducedPart_comp_barDifferential` on a
+/-- The Taylor-level letter identity for {forward}`map_reducedPart_comp_barDifferential` on a
 two-letter word. -/
 private theorem taylor_map_reducedPart_two (ε : 𝒜.Augmentation) (a b : A) :
     ε.reducedPart (𝒜.taylor (ReducedTensorWords.of R A (2 : ℕ+)
@@ -394,8 +407,8 @@ private theorem taylor_map_reducedPart_two (ε : 𝒜.Augmentation) (a b : A) :
     TensorProduct.lid_tmul, TensorProduct.rid_tmul, htwist_red, smul_neg, neg_one_smul, neg_neg]
   abel
 
-/-- The Taylor-level letter identity for `map_reducedPart_comp_barDifferential` on pure words
-of length other than two. -/
+/-- The Taylor-level letter identity for {forward}`map_reducedPart_comp_barDifferential` on pure
+words of length other than two. -/
 private theorem taylor_map_reducedPart_of_ne_two (ε : 𝒜.Augmentation) (n : {n : ℕ // 0 < n})
     (hn : n.val ≠ 2) (x : Fin n.val → A) :
     ε.reducedPart (𝒜.taylor (ReducedTensorWords.of R A n (PiTensorProduct.tprod R x))) =
@@ -409,8 +422,8 @@ private theorem taylor_map_reducedPart_of_ne_two (ε : 𝒜.Augmentation) (n : {
     smul_zero, add_zero, reducedAlgebra_taylor, LinearMap.comp_apply,
     ε.taylor_of_tprod_eq_of_ne_two n hn x]
 
-/-- Reducing the letter-projection comparison for `map_reducedPart_comp_barDifferential` to a
-Taylor-map identity. -/
+/-- Reducing the letter-projection comparison for {forward}`map_reducedPart_comp_barDifferential` to
+a Taylor-map identity. -/
 private theorem letter_comp_barDifferential_eq_of_taylor (ε : 𝒜.Augmentation)
     (h : ε.reducedPart ∘ₗ 𝒜.taylor =
       ε.reducedAlgebra.taylor ∘ₗ ReducedTensorWords.map (R := R) ε.reducedPart +
@@ -426,9 +439,10 @@ private theorem letter_comp_barDifferential_eq_of_taylor (ε : 𝒜.Augmentation
   simp only [LinearMap.comp_add, LinearMap.comp_smul, ← LinearMap.comp_assoc,
     AInfinityAlgebra.letter_comp_barDifferential]
 
-/-- The letterwise reduced-part projection `π = map reducedPart` intertwines the bar differential
-of `𝒜` with that of the reduced algebra `ε.reducedAlgebra`, up to the left and right
-unit-contraction terms `ε.leftUnitTerm + (-1 : R) • ε.rightUnitTerm`. -/
+/-- The letterwise reduced-part projection $`\pi` =
+{lean}`ReducedTensorWords.map (R := R) ε.reducedPart` intertwines the bar differential of {lean}`𝒜`
+with that of the reduced algebra {lean}`ε.reducedAlgebra`, up to the left and right unit-contraction
+terms {lean}`ε.leftUnitTerm + (-1 : R) • ε.rightUnitTerm`. -/
 theorem map_reducedPart_comp_barDifferential (ε : 𝒜.Augmentation) :
     ReducedTensorWords.map (R := R) ε.reducedPart ∘ₗ 𝒜.barDifferential =
       ε.reducedAlgebra.barDifferential ∘ₗ ReducedTensorWords.map (R := R) ε.reducedPart +

@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree tails in an internal direct sum
@@ -19,13 +22,18 @@ homogeneous embeddings.
 
 ## Attribution
 
-Adapted from `Mei/Algebra/DirectSum/Degree/Basic.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0). The comparison of degree tails along an
-injective homogeneous map, `LinearMap.comap_degreeTail_eq_of_injective`, is adapted from
-`Mei/Algebra/DirectSum/Degree/Map.lean` in the same repository, commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0). Original copyright and author credit
-are retained.
+Adapted from
+[Mei/Algebra/DirectSum/Degree/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/DirectSum/Degree/Basic.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). The comparison of degree tails
+along an injective homogeneous map, {forward}`LinearMap.comap_degreeTail_eq_of_injective`, is
+adapted from
+[Mei/Algebra/DirectSum/Degree/Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Algebra/DirectSum/Degree/Map.lean)
+in the same repository, commit [9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
+Original copyright and author credit are retained.
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -37,7 +45,7 @@ open _root_.DirectSum
 variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   (ℳ : ι → Submodule R M) (d : ι → ℤ)
 
-/-- The submodule supported in degrees at least `n`. -/
+/-- The submodule supported in degrees at least {lean}`n`. -/
 def degreeTail (n : ℕ) : Submodule R M := ⨆ i, ⨆ (_ : (n : ℤ) ≤ d i), ℳ i
 
 /-- The degree tail is the sum of its homogeneous components. -/
@@ -111,8 +119,9 @@ theorem iInf_degreeTail_eq_bot : (⨅ n : ℕ, degreeTail ℳ d n) = ⊥ := by
   simpa only [decomposeLinearEquiv_apply, decompose_zero,
     _root_.DirectSum.zero_apply, ZeroMemClass.coe_zero] using hi
 
-/-- In an external direct sum `⨁ i, N i`, graded by its summands, an element lies in the degree
-tail of cutoff `n` exactly when its coordinates `x i` of degree `d i < n` vanish. -/
+/-- In an external direct sum {lean}`⨁ i, N i`, graded by its summands, an element lies in the
+degree tail of cutoff {lean}`n` exactly when its coordinates $`x(i)` of degree $`d(i) < n` vanish.
+-/
 theorem mem_degreeTail_summand_iff {N : ι → Type*} [∀ i, AddCommMonoid (N i)]
     [∀ i, Module R (N i)] {n : ℕ} {x : ⨁ i, N i} :
     x ∈ degreeTail (summand R N) d n ↔ ∀ i, d i < n → x i = 0 := by

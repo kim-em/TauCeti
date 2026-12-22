@@ -10,14 +10,17 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Data.FunLike.Fintype
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting surjective additive homomorphisms
 
-`TauCeti.surjCard` uses `Nat.card` to count surjective `AddMonoidHom`s.
-`TauCeti.surjCard_congr` gives invariance under additive equivalences. The count is bounded
+{forward}`TauCeti.surjCard` uses {name}`Nat.card` to count surjective {name}`AddMonoidHom`s.
+{forward}`TauCeti.surjCard_congr` gives invariance under additive equivalences. The count is bounded
 by the number of homomorphisms for a finite source, is one for a trivial target,
-and is zero for a finite source smaller than the target. `TauCeti.surjCard_self` identifies
+and is zero for a finite source smaller than the target. {forward}`TauCeti.surjCard_self` identifies
 self-surjection counts with automorphism counts for finite types. For finite abelian groups,
 these surjection counts are the quantities averaged in Cohen–Lenstra moments.
 -/
@@ -27,7 +30,7 @@ public section
 namespace TauCeti
 
 /-- The natural cardinality of the subtype of surjective additive homomorphisms from
-`X` to `A`. As with `Nat.card`, an infinite subtype has count zero. -/
+{lean}`X` to {lean}`A`. As with {name}`Nat.card`, an infinite subtype has count zero. -/
 noncomputable def surjCard (X A : Type*) [AddZeroClass X] [AddZeroClass A] : ℕ :=
   Nat.card {f : X →+ A // Function.Surjective f}
 

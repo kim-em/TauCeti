@@ -9,11 +9,13 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Group.Submonoid.Units
 public import Mathlib.GroupTheory.Submonoid.Centralizer
 
+set_option doc.verso true
+
 /-!
 # Units in submonoids
 
-The units of a submonoid `S` of a monoid `M`, mapped into `Mˣ` by the inclusion, form the
-subgroup `S.units` of units of `M` lying in `S` together with their inverses. An element of a
+The units of a submonoid $`S` of a monoid $`M`, mapped into $`M^x` by the inclusion, form the
+subgroup $`S^\times` of units of $`M` lying in $`S` together with their inverses. An element of a
 submonoid of a group is a unit in that submonoid exactly when its inverse also lies in the
 submonoid. In any monoid, a unit lies in the units of a centralizer exactly when it lies in the
 centralizer. The additive versions are stated for additive units.
@@ -23,8 +25,8 @@ public section
 
 namespace Submonoid
 
-/-- The image of the units of a submonoid `S` in the units of the ambient monoid is
-`S.units`. -/
+/-- The image of the units of a submonoid {lean}`S` in the units of the ambient monoid is
+{lean}`S.units`. -/
 @[to_additive
 /-- The image of the additive units of an additive submonoid `S` in the additive units of the
 ambient monoid is `S.addUnits`. -/]
@@ -66,7 +68,8 @@ theorem mem_units_centralizer_iff {S : Set M} {g : Mˣ} :
   rw [mem_units_iff, and_iff_left_iff_imp]
   exact fun h s hs ↦ Commute.units_inv_right (h s hs)
 
-/-- A unit lies in the units of the centralizer of `{z}` exactly when it commutes with `z`. -/
+/-- A unit lies in the units of the centralizer of {lean}`({z} : Set M)` exactly when it commutes
+with {lean}`z`. -/
 @[to_additive
 /-- An additive unit lies in the additive units of the centralizer of `{z}` exactly when it
 commutes with `z`. -/]

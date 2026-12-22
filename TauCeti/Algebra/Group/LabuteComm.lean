@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labute's commutator
 
-Labute's commutator `(x, y) = x⁻¹y⁻¹xy` is the commutator convention in which the relators of the
-Demushkin normal forms are written; Mathlib's `⁅x, y⁆ = xyx⁻¹y⁻¹` is the other convention.
+Labute's commutator $`(x, y) = x^{-1}y^{-1}xy` is the commutator convention in which the relators of
+the Demushkin normal forms are written; Mathlib's $`[x, y] = xyx^{-1}y^{-1}` is the other
+convention.
 
 ## Main declarations
 
-* `TauCeti.labuteComm`: Labute's commutator.
-* `TauCeti.labuteComm_eq_commutatorElement_inv_inv`: its relation to Mathlib's commutator.
-* `TauCeti.map_labuteComm`: monoid homomorphisms preserve it.
-* `TauCeti.labuteComm_eq_one_iff_commute`: it is trivial exactly for commuting elements.
-* `TauCeti.labuteComm_mem_commutator`, `TauCeti.labuteComm_mem_of_mem_left`,
-  `TauCeti.labuteComm_mem_commutator_of_mem` and
-  `TauCeti.list_prod_map_labuteComm_range_mem_commutator`: it, and products of such, lie in the
-  commutator subgroup or in `⁅N, N⁆`.
+* {forward}`TauCeti.labuteComm`: Labute's commutator.
+* {forward}`TauCeti.labuteComm_eq_commutatorElement_inv_inv`: its relation to Mathlib's commutator.
+* {forward}`TauCeti.map_labuteComm`: monoid homomorphisms preserve it.
+* {forward}`TauCeti.labuteComm_eq_one_iff_commute`: it is trivial exactly for commuting elements.
+* {forward}`TauCeti.labuteComm_mem_commutator`, {forward}`TauCeti.labuteComm_mem_of_mem_left`,
+  {forward}`TauCeti.labuteComm_mem_commutator_of_mem` and
+  {forward}`TauCeti.list_prod_map_labuteComm_range_mem_commutator`: it, and products of such, lie in
+  the commutator subgroup or in $`[N, N]`.
 -/
 
 public section
@@ -34,16 +38,17 @@ open scoped commutatorElement
 
 variable {H : Type*} [Group H]
 
-/-- **Labute's commutator** `(x, y) = x⁻¹y⁻¹xy`, the convention in which the Demushkin
-normal-form relators are written. Mathlib's `⁅x, y⁆ = xyx⁻¹y⁻¹` is the other convention; the two
-are related by `TauCeti.labuteComm_eq_commutatorElement_inv_inv`, and generate the same
+/-- *Labute's commutator* $`(x, y) = x^{-1}y^{-1}xy`, the convention in which the Demushkin
+normal-form relators are written. Mathlib's $`[x, y] = xyx^{-1}y^{-1}` is the other convention; the
+two are related by {forward}`TauCeti.labuteComm_eq_commutatorElement_inv_inv`, and generate the same
 subgroups. -/
 def labuteComm (x y : H) : H := x⁻¹ * y⁻¹ * x * y
 
-/-- The defining equation of `TauCeti.labuteComm`. -/
+/-- The defining equation of {name}`TauCeti.labuteComm`. -/
 theorem labuteComm_def (x y : H) : labuteComm x y = x⁻¹ * y⁻¹ * x * y := (rfl)
 
-/-- Labute's commutator is Mathlib's commutator of the inverses: `(x, y) = ⁅x⁻¹, y⁻¹⁆`. -/
+/-- Labute's commutator is Mathlib's commutator of the inverses:
+{lean}`labuteComm x y = ⁅x⁻¹, y⁻¹⁆`. -/
 theorem labuteComm_eq_commutatorElement_inv_inv (x y : H) : labuteComm x y = ⁅x⁻¹, y⁻¹⁆ := by
   rw [labuteComm_def, commutatorElement_def, inv_inv, inv_inv]
 
@@ -72,20 +77,20 @@ theorem labuteComm_mem_commutator (x y : H) : labuteComm x y ∈ commutator H :=
   rw [labuteComm_eq_commutatorElement_inv_inv]
   exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
-/-- Labute's commutator `(x, y) = x⁻¹ (y⁻¹ x y)` of an element `x` of a normal subgroup `N` with
-any `y` lies in `N`. -/
+/-- Labute's commutator {lean}`labuteComm x y = x⁻¹ * (y⁻¹ * x * y)` of an element {lean}`x` of a
+normal subgroup {lean}`N` with any {lean}`y` lies in {lean}`N`. -/
 theorem labuteComm_mem_of_mem_left {N : Subgroup H} [N.Normal] {x : H} (hx : x ∈ N) (y : H) :
     labuteComm x y ∈ N := by
   rw [labuteComm_def, mul_assoc, mul_assoc]
   exact N.mul_mem (N.inv_mem hx) (by simpa only [mul_assoc] using ‹N.Normal›.conj_mem' _ hx y)
 
-/-- Labute's commutator of two elements of a subgroup `N` lies in `⁅N, N⁆`. -/
+/-- Labute's commutator of two elements of a subgroup {lean}`N` lies in {lean}`⁅N, N⁆`. -/
 theorem labuteComm_mem_commutator_of_mem {N : Subgroup H} {x y : H} (hx : x ∈ N) (hy : y ∈ N) :
     labuteComm x y ∈ ⁅N, N⁆ := by
   rw [labuteComm_eq_commutatorElement_inv_inv]
   exact Subgroup.commutator_mem_commutator (N.inv_mem hx) (N.inv_mem hy)
 
-/-- A product of Labute's commutators of elements of a subgroup `N` lies in `⁅N, N⁆`. -/
+/-- A product of Labute's commutators of elements of a subgroup {lean}`N` lies in {lean}`⁅N, N⁆`. -/
 theorem list_prod_map_labuteComm_range_mem_commutator {N : Subgroup H} (m : ℕ) {a b : ℕ → H}
     (ha : ∀ i < m, a i ∈ N) (hb : ∀ i < m, b i ∈ N) :
     ((List.range m).map fun i ↦ labuteComm (a i) (b i)).prod ∈ ⁅N, N⁆ := by

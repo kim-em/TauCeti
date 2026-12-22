@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.ListOfFn
 
+set_option doc.verso true
+
 /-!
 # Products of words in a monoid
 
@@ -20,8 +22,8 @@ open scoped Pointwise
 
 variable {M : Type*} [Monoid M]
 
-/-- The product of `k` words of length `p`, each raised to the power `n`,
-is a word of length `k * p * n`. -/
+/-- The product of {lean}`k` words of length {lean}`p`, each raised to the power {lean}`n`,
+is a word of length $`k \cdot p \cdot n`. -/
 theorem Set.prod_ofFn_pow_mem_pow (B : Set M) {k p : ℕ} {x : Fin k → M}
     (hx : ∀ i, x i ∈ B ^ p) (n : ℕ) :
     (List.ofFn fun i ↦ x i ^ n).prod ∈ B ^ (k * p * n) := by

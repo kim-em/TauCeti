@@ -15,52 +15,61 @@ public import TauCeti.GroupTheory.QuotientGroup.Basic
 import TauCeti.Algebra.Group.Subgroup.Conjugates
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.QuotientGroup.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation representations on coset spaces
 
-For a subgroup `H` of a group `G` and an enumeration `e : G ⧸ H ≃ β` of its left cosets,
-`Equiv.permutationRepresentation e : G →* Equiv.Perm β` is the permutation representation of `G` on
-`G ⧸ H` read through `e`. This file proves the classification and symmetry theorems for such coset
-representations, without assuming `H` normal or of finite index:
+For a subgroup $`H` of a group $`G` and an enumeration $`e : G / H \simeq \beta` of its left cosets,
+the homomorphism {name}`Equiv.permutationRepresentation` $`e` from $`G` to {name}`Equiv.Perm`
+$`\beta` is the permutation representation of $`G` on $`G / H` read through $`e`. This file proves
+the classification and symmetry theorems for such coset representations, without assuming $`H`
+normal or of finite index:
 
-* **Conjugacy (abstract Millington criterion).** Right multiplication by `g⁻¹` gives a left
-  `G`-equivariant bijection `G ⧸ H₁ ≃ G ⧸ H₂` when `g H₁ g⁻¹ = H₂`
-  (`Subgroup.quotientEquivOfConjAct`), so two coset representations are conjugate in `Equiv.Perm β`
-  iff the subgroups are conjugate (`Equiv.exists_conj_permutationRepresentation_quotient_iff`), and
-  pointed-conjugate iff `H₁ = H₂`
-  (`Equiv.exists_conj_permutationRepresentation_quotient_apply_eq_iff`).
-* **Transport along homomorphisms and right cosets.** Pointwise action preserves index
-  (`Subgroup.index_smul` in `TauCeti.GroupTheory.Index.Map`), giving the `ConjAct G`-subaction
-  `Subgroup.ofIndex` (with orbit identification `Subgroup.orbitOfIndexEquiv`, and equality of
-  orbits as conjugacy, `Subgroup.ofIndex_mk_eq_mk_iff`) transported across
-  `φ : G ≃* G'` by `MulEquiv.ofIndexEquiv`, `MulEquiv.ofIndexEquiv_conjAct_smul`, and
-  `MulEquiv.orbitRelQuotientOfIndexEquiv`; see also
-  `Equiv.permutationRepresentation_congrComapOfSurjectiveMk`,
-  `Equiv.permutationRepresentation_congrOfMapEq`, `Subgroup.rightCosetPerm`,
-  `Equiv.permCongr_rightCosetPerm`, and `Subgroup.quotientEquivOp`. Right multiplication makes
-  the right coset space a `Gᵐᵒᵖ`-set (`Subgroup.instMulActionOpQuotientRightRel`, with
-  `Subgroup.op_smul_quotientRightRel_mk`).
-* **Normal core, centralizer, and conjugate count.** The kernel of the coset representation is
-  `H.normalCore`, so its image is `G ⧸ H.normalCore`, of order `[G : H.normalCore]`
-  (`Equiv.ker_permutationRepresentation_quotient`,
-  `Equiv.rangePermutationRepresentationQuotientMulEquiv`,
-  `Equiv.natCard_range_permutationRepresentation_quotient`); its centralizer in `Equiv.Perm β` is
-  canonically `(H.normalizerQuotient)ᵐᵒᵖ` (`Subgroup.centralizerToPermHomQuotientMulEquiv`,
-  `Equiv.centralizerPermutationRepresentationQuotientMulEquiv`) of order `[N_G(H) : H]`, and the
-  number of conjugates of `H` times that centralizer order equals `H.index`
-  (`Equiv.natCard_orbit_conjAct_mul_natCard_centralizer_permutationRepresentation`,
-  `Equiv.natCard_orbit_conjAct_eq_index_div_natCard_centralizer`).
+* *Conjugacy (abstract Millington criterion).* Right multiplication by $`g^{-1}` gives a left
+  $`G`-equivariant bijection $`G / H_1 \simeq G / H_2` when $`g H_1 g^{-1} = H_2`
+  ({forward}`Subgroup.quotientEquivOfConjAct`), so two coset representations are conjugate in
+  {forward_lean}`Equiv.Perm β` iff the subgroups are conjugate
+  ({forward}`Equiv.exists_conj_permutationRepresentation_quotient_iff`), and pointed-conjugate iff
+  $`H_1 = H_2` ({forward}`Equiv.exists_conj_permutationRepresentation_quotient_apply_eq_iff`).
+* *Transport along homomorphisms and right cosets.* Pointwise action preserves index
+  ({name}`Subgroup.index_smul` in {module}`TauCeti.GroupTheory.Index.Map`), giving the
+  {forward_lean}`ConjAct G`-subaction {forward}`Subgroup.ofIndex` (with orbit identification
+  {forward}`Subgroup.orbitOfIndexEquiv`, and equality of orbits as conjugacy,
+  {forward}`Subgroup.ofIndex_mk_eq_mk_iff`) transported across $`\varphi : G \simeq_{*} G'` by
+  {forward}`MulEquiv.ofIndexEquiv`, {forward}`MulEquiv.ofIndexEquiv_conjAct_smul`, and
+  {forward}`MulEquiv.orbitRelQuotientOfIndexEquiv`; see also
+  {forward}`Equiv.permutationRepresentation_congrComapOfSurjectiveMk`,
+  {forward}`Equiv.permutationRepresentation_congrOfMapEq`, {forward}`Subgroup.rightCosetPerm`,
+  {forward}`Equiv.permCongr_rightCosetPerm`, and {forward}`Subgroup.quotientEquivOp`. Right
+  multiplication makes the right coset space a $`G^{mop}`-set
+  ({forward}`Subgroup.instMulActionOpQuotientRightRel`, with
+  {forward}`Subgroup.op_smul_quotientRightRel_mk`).
+* *Normal core, centralizer, and conjugate count.* The kernel of the coset representation is
+  {name}`Subgroup.normalCore` of $`H`, so its image is $`G / \operatorname{normalCore}(H)`, of order
+  $`[G : \operatorname{normalCore}(H)]` ({forward}`Equiv.ker_permutationRepresentation_quotient`,
+  {forward}`Equiv.rangePermutationRepresentationQuotientMulEquiv`,
+  {forward}`Equiv.natCard_range_permutationRepresentation_quotient`); its centralizer in
+  {forward_lean}`Equiv.Perm β` is canonically the opposite group of
+  {name}`Subgroup.normalizerQuotient` of $`H`
+  ({forward}`Subgroup.centralizerToPermHomQuotientMulEquiv`,
+  {forward}`Equiv.centralizerPermutationRepresentationQuotientMulEquiv`) of order $`[N_G(H) : H]`,
+  and the number of conjugates of $`H` times that centralizer order equals {name}`Subgroup.index` of
+  $`H` ({forward}`Equiv.natCard_orbit_conjAct_mul_natCard_centralizer_permutationRepresentation`,
+  {forward}`Equiv.natCard_orbit_conjAct_eq_index_div_natCard_centralizer`).
 
-* **Transitive actions.** Every transitive action is a coset representation: the representation
-  on the cosets of a point stabilizer, read through `TauCeti.quotientStabilizerEquiv`, is the
-  action (`TauCeti.permutationRepresentation_quotientStabilizerEquiv`).
+* *Transitive actions.* Every transitive action is a coset representation: the representation
+  on the cosets of a point stabilizer, read through {name}`TauCeti.quotientStabilizerEquiv`, is the
+  action ({forward}`TauCeti.permutationRepresentation_quotientStabilizerEquiv`).
 
 ## References
 
-* M. H. Millington, *Subgroups of the classical modular group*, J. London Math. Soc. (2) 1 (1969),
+* M. H. Millington, _Subgroups of the classical modular group_, J. London Math. Soc. (2) 1 (1969),
   351–357.
-* J. S. Milne, *Group Theory*, Chapter 1 (transitive `G`-sets, coset spaces, and `G`-automorphisms).
+* J. S. Milne, _Group Theory_, Chapter 1 (transitive $`G`-sets, coset spaces, and
+  $`G`-automorphisms).
 -/
 
 open scoped Pointwise
@@ -71,19 +80,20 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-! ### The fiber of index-`n` subgroups -/
+/-! ### The fiber of index-$`n` subgroups -/
 
-/-- The subgroups of `G` of index `n`, as a `ConjAct G`-invariant sub-action of `Subgroup G`.
-With `Subgroup.index`'s convention, `n = 0` denotes infinite-index subgroups. -/
+/-- The subgroups of {lean}`G` of index {lean}`n`, as a {lean}`ConjAct G`-invariant sub-action of
+{lean}`Subgroup G`. With {name}`Subgroup.index`'s convention, $`n = 0` denotes infinite-index
+subgroups. -/
 def ofIndex (G : Type*) [Group G] (n : ℕ) : SubMulAction (ConjAct G) (Subgroup G) where
   carrier := {H | H.index = n}
   smul_mem' g H hH := (index_smul g H).trans hH
 
-/-- A subgroup belongs to `Subgroup.ofIndex G n` if and only if its index is `n`. -/
+/-- A subgroup belongs to {lean}`Subgroup.ofIndex G n` if and only if its index is {lean}`n`. -/
 @[simp] theorem mem_ofIndex {n : ℕ} {H : Subgroup G} : H ∈ ofIndex G n ↔ H.index = n := Iff.rfl
 
-/-- Since conjugation preserves subgroup index, the `ConjAct G`-orbit of `H` inside
-`Subgroup.ofIndex G n` bijects with its conjugacy orbit in `Subgroup G`. -/
+/-- Since conjugation preserves subgroup index, the {lean}`ConjAct G`-orbit of {lean}`H` inside
+{lean}`Subgroup.ofIndex G n` bijects with its conjugacy orbit in {lean}`Subgroup G`. -/
 def orbitOfIndexEquiv {n : ℕ} (H : ofIndex G n) :
     MulAction.orbit (ConjAct G) H ≃ MulAction.orbit (ConjAct G) H.val where
   toFun K := ⟨K.val.val, by
@@ -97,8 +107,8 @@ def orbitOfIndexEquiv {n : ℕ} (H : ofIndex G n) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- Two subgroups of index `n` lie in the same orbit of the conjugation action exactly when one is
-the image of the other under conjugation by an element of `G`. -/
+/-- Two subgroups of index {lean}`n` lie in the same orbit of the conjugation action exactly when
+one is the image of the other under conjugation by an element of {lean}`G`. -/
 theorem ofIndex_mk_eq_mk_iff {n : ℕ} {H K : ofIndex G n} :
     (Quotient.mk'' H : MulAction.orbitRel.Quotient (ConjAct G) (ofIndex G n)) = Quotient.mk'' K ↔
       ∃ g : G, H.val.map (MulAut.conj g).toMonoidHom = K.val := by
@@ -108,9 +118,9 @@ theorem ofIndex_mk_eq_mk_iff {n : ℕ} {H K : ofIndex G n} :
 
 /-! ### Equivariant coset bijections for conjugate subgroups -/
 
-/-- Right multiplication by `g⁻¹` on left cosets, carrying `G ⧸ H₁` onto `G ⧸ H₂` when
-`g H₁ g⁻¹ = H₂`. Unlike conjugation of representatives, right multiplication commutes with the left
-translation action of `G` (`Subgroup.quotientEquivOfConjAct_smul`). -/
+/-- Right multiplication by $`g^{-1}` on left cosets, carrying $`G / H_1` onto $`G / H_2` when
+$`g H_1 g^{-1} = H_2`. Unlike conjugation of representatives, right multiplication commutes with the
+left translation action of {lean}`G` ({forward}`Subgroup.quotientEquivOfConjAct_smul`). -/
 def quotientEquivOfConjAct {H₁ H₂ : Subgroup G} {g : G}
     (h : ConjAct.toConjAct g • H₁ = H₂) : G ⧸ H₁ ≃ G ⧸ H₂ :=
   Quotient.congr (Equiv.mulRight g⁻¹) fun a b ↦ by
@@ -118,19 +128,20 @@ def quotientEquivOfConjAct {H₁ H₂ : Subgroup G} {g : G}
       mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, ConjAct.toConjAct_smul]
     exact iff_of_eq (congrArg (· ∈ H₁) (by group))
 
-/-- `Subgroup.quotientEquivOfConjAct` sends the left coset `x H₁` to `(x * g⁻¹) H₂`. -/
+/-- {name}`Subgroup.quotientEquivOfConjAct` sends the left coset $`x H_1` to
+$`(x \cdot g^{-1})(H_2)`. -/
 @[simp] theorem quotientEquivOfConjAct_mk {H₁ H₂ : Subgroup G} {g : G}
     (h : ConjAct.toConjAct g • H₁ = H₂) (x : G) :
     quotientEquivOfConjAct h (x : G ⧸ H₁) = ((x * g⁻¹ : G) : G ⧸ H₂) := (rfl)
 
-/-- The inverse of `Subgroup.quotientEquivOfConjAct` sends `x H₂` to `(x * g) H₁`. -/
+/-- The inverse of {name}`Subgroup.quotientEquivOfConjAct` sends $`x H_2` to $`(x \cdot g)(H_1)`. -/
 @[simp] theorem quotientEquivOfConjAct_symm_mk {H₁ H₂ : Subgroup G} {g : G}
     (h : ConjAct.toConjAct g • H₁ = H₂) (x : G) :
     (quotientEquivOfConjAct h).symm (x : G ⧸ H₂) = ((x * g : G) : G ⧸ H₁) :=
   (quotientEquivOfConjAct h).injective <| by
     rw [Equiv.apply_symm_apply, quotientEquivOfConjAct_mk, mul_inv_cancel_right]
 
-/-- `Subgroup.quotientEquivOfConjAct` is equivariant for left translation by `G`. -/
+/-- {name}`Subgroup.quotientEquivOfConjAct` is equivariant for left translation by {lean}`G`. -/
 theorem quotientEquivOfConjAct_smul {H₁ H₂ : Subgroup G} {g : G}
     (h : ConjAct.toConjAct g • H₁ = H₂) (k : G) (q : G ⧸ H₁) :
     quotientEquivOfConjAct h (k • q) = k • quotientEquivOfConjAct h q :=
@@ -140,23 +151,23 @@ theorem quotientEquivOfConjAct_smul {H₁ H₂ : Subgroup G} {g : G}
 
 /-! ### Right multiplication on right cosets -/
 
-/-- The permutation of the right coset space `Quotient (QuotientGroup.rightRel H)` induced by right
-multiplication by `g`: the right coset `H x` goes to `H (x * g)`. -/
+/-- The permutation of the right coset space {lean}`Quotient (QuotientGroup.rightRel H)` induced by
+right multiplication by {lean}`g`: the right coset $`H x` goes to $`H(x \cdot g)`. -/
 def rightCosetPerm (H : Subgroup G) (g : G) : Equiv.Perm (Quotient (QuotientGroup.rightRel H)) :=
   Quotient.congr (Equiv.mulRight g) fun a b ↦ by
     simp only [QuotientGroup.rightRel_apply, Equiv.coe_mulRight, mul_inv_rev, mul_assoc,
       mul_inv_cancel_left]
 
-/-- `H.rightCosetPerm g` sends the right coset `H x` to `H (x * g)`. -/
+/-- {lean}`H.rightCosetPerm g` sends the right coset $`H x` to $`H(x \cdot g)`. -/
 @[simp] theorem rightCosetPerm_mk (H : Subgroup G) (g x : G) :
     H.rightCosetPerm g (Quotient.mk'' x) = Quotient.mk'' (x * g) := (rfl)
 
-/-- Right multiplication by `1` induces the identity permutation on right cosets. -/
+/-- Right multiplication by $`1` induces the identity permutation on right cosets. -/
 @[simp] theorem rightCosetPerm_one (H : Subgroup G) : H.rightCosetPerm 1 = 1 :=
   Equiv.ext fun q ↦ Quotient.inductionOn q fun _ ↦ by simp
 
-/-- Right multiplication on right cosets reverses multiplication order: applying `g₂` on the right
-and then `g₁` on the right is right multiplication by `g₂ * g₁`. -/
+/-- Right multiplication on right cosets reverses multiplication order: applying {lean}`g₂` on the
+right and then {lean}`g₁` on the right is right multiplication by $`g_2 \cdot g_1`. -/
 theorem rightCosetPerm_mul (H : Subgroup G) (g₁ g₂ : G) :
     H.rightCosetPerm (g₂ * g₁) = H.rightCosetPerm g₁ * H.rightCosetPerm g₂ :=
   Equiv.ext fun q ↦ Quotient.inductionOn q fun _ ↦ by simp [mul_assoc]
@@ -175,32 +186,35 @@ theorem rightCosetPerm_out (H : Subgroup G) (g : G)
   (congrArg (H.rightCosetPerm g) (Quotient.out_eq' q).symm).trans
     (H.rightCosetPerm_mk g q.out)
 
-/-- Right multiplication by `g⁻¹` induces the inverse permutation on right cosets. -/
+/-- Right multiplication by $`g^{-1}` induces the inverse permutation on right cosets. -/
 @[simp] theorem rightCosetPerm_inv (H : Subgroup G) (g : G) :
     H.rightCosetPerm g⁻¹ = (H.rightCosetPerm g)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← rightCosetPerm_mul, mul_inv_cancel, rightCosetPerm_one])
 
-/-- The right action of `G` on the right coset space `Quotient (QuotientGroup.rightRel H)`, written
-as a left action of the opposite group: `op g` sends the right coset `H x` to `H (x * g)`. -/
+/-- The right action of {lean}`G` on the right coset space
+{lean}`Quotient (QuotientGroup.rightRel H)`, written as a left action of the opposite group:
+$`\operatorname{op} g` sends the right coset $`H x` to $`H(x \cdot g)`. -/
 instance instMulActionOpQuotientRightRel (H : Subgroup G) :
     MulAction Gᵐᵒᵖ (Quotient (QuotientGroup.rightRel H)) where
   smul g q := H.rightCosetPerm g.unop q
   one_smul q := DFunLike.congr_fun H.rightCosetPerm_one q
   mul_smul g₁ g₂ q := DFunLike.congr_fun (H.rightCosetPerm_mul g₁.unop g₂.unop) q
 
-/-- The right action of `G` on right cosets is right multiplication by the coset permutation. -/
+/-- The right action of {lean}`G` on right cosets is right multiplication by the coset permutation.
+-/
 theorem op_smul_eq_rightCosetPerm (H : Subgroup G) (g : G)
     (q : Quotient (QuotientGroup.rightRel H)) : MulOpposite.op g • q = H.rightCosetPerm g q :=
   (rfl)
 
-/-- The right action of `G` on right cosets sends `H x` to `H (x * g)`. -/
+/-- The right action of {lean}`G` on right cosets sends $`H x` to $`H(x \cdot g)`. -/
 @[simp] theorem op_smul_quotientRightRel_mk (H : Subgroup G) (g x : G) :
     MulOpposite.op g • (Quotient.mk'' x : Quotient (QuotientGroup.rightRel H)) =
       Quotient.mk'' (x * g) :=
   (rfl)
 
-/-- Under `QuotientGroup.quotientRightRelEquivQuotientLeftRel H` (`H x ↦ x⁻¹ H`), right
-multiplication by `g` on right cosets corresponds to left translation by `g⁻¹` on left cosets. -/
+/-- Under {lean}`QuotientGroup.quotientRightRelEquivQuotientLeftRel H` ($`H x \mapsto x^{-1} H`),
+right multiplication by {lean}`g` on right cosets corresponds to left translation by $`g^{-1}` on
+left cosets. -/
 theorem quotientRightRelEquivQuotientLeftRel_rightCosetPerm (H : Subgroup G) (g : G)
     (q : Quotient (QuotientGroup.rightRel H)) :
     QuotientGroup.quotientRightRelEquivQuotientLeftRel H (H.rightCosetPerm g q) =
@@ -210,24 +224,27 @@ theorem quotientRightRelEquivQuotientLeftRel_rightCosetPerm (H : Subgroup G) (g 
       QuotientGroup.quotientRightRelEquivQuotientLeftRel_mk, mul_inv_rev,
       MulAction.Quotient.smul_mk, smul_eq_mul]
 
-/-- Inversion viewed as an isomorphism `MulEquiv.inv' G : G ≃* Gᵐᵒᵖ` maps `H` onto `H.op`. -/
+/-- Inversion viewed as an isomorphism {lean}`MulEquiv.inv' G : G ≃* Gᵐᵒᵖ` maps {lean}`H` onto
+{lean}`H.op`. -/
 theorem map_inv'_eq_op (H : Subgroup G) :
     H.map (MulEquiv.inv' G : G →* Gᵐᵒᵖ) = H.op := by
   ext x
   obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
   simp [-MulOpposite.op_inv, inv_eq_iff_eq_inv]
 
-/-- The bijection `g H ↦ H g⁻¹` between left cosets `G ⧸ H` and right cosets `Gᵐᵒᵖ ⧸ H.op`,
-obtained by transporting `H` along `MulEquiv.inv' G : G ≃* Gᵐᵒᵖ`. -/
+/-- The bijection $`g H \mapsto H g^{-1}` between left cosets $`G / H` and right cosets
+{lean}`Gᵐᵒᵖ ⧸ H.op`, obtained by transporting {lean}`H` along {lean}`MulEquiv.inv' G : G ≃* Gᵐᵒᵖ`.
+-/
 def quotientEquivOp (H : Subgroup G) : G ⧸ H ≃ Gᵐᵒᵖ ⧸ H.op :=
   TauCeti.QuotientGroup.congrOfMapEq (MulEquiv.inv' G) H.map_inv'_eq_op
 
-/-- `Subgroup.quotientEquivOp` maps the left coset `g H` to `op g⁻¹ · H.op`. -/
+/-- {name}`Subgroup.quotientEquivOp` maps the left coset $`g H` to
+$`\operatorname{op}(g^{-1}) \cdot \operatorname{op}(H)`. -/
 @[simp] theorem quotientEquivOp_mk (H : Subgroup G) (g : G) :
     H.quotientEquivOp (g : G ⧸ H) = (MulOpposite.op g⁻¹ : Gᵐᵒᵖ ⧸ H.op) :=
   TauCeti.QuotientGroup.congrOfMapEq_mk (MulEquiv.inv' G) H.map_inv'_eq_op g
 
-/-! ### Centralizer of left translation on `G ⧸ H` -/
+/-! ### Centralizer of left translation on $`G / H` -/
 
 private theorem toPermHom_normalizer_op_mem_centralizer (H : Subgroup G)
     (u : (normalizer (H : Set G)).op) :
@@ -239,8 +256,9 @@ private theorem toPermHom_normalizer_op_mem_centralizer (H : Subgroup G)
     simp [Equiv.Perm.mul_apply, MulAction.Quotient.smul_mk, Subgroup.smul_def,
       MulOpposite.smul_eq_mul_unop, smul_eq_mul, mul_assoc]
 
-/-- The homomorphism `N_G(H) →* C_{Perm (G ⧸ H)}(G)ᵐᵒᵖ` sending `n` to right multiplication by `n`
-on left cosets via Mathlib's `(normalizer H).op` quotient action. -/
+/-- The homomorphism from $`N_G(H)` to $`C_{\operatorname{Perm}(G / H)}(G)^{mop}` sending $`n` to
+right multiplication by $`n` on left cosets via Mathlib's {lean}`(normalizer (H : Set G)).op`
+quotient action. -/
 private def normalizerToCentralizerOp (H : Subgroup G) :
     normalizer (H : Set G) →* (centralizer (Set.range (MulAction.toPermHom G (G ⧸ H))))ᵐᵒᵖ :=
   (((MulAction.toPermHom (normalizer (H : Set G)).op (G ⧸ H)).codRestrict _
@@ -302,15 +320,15 @@ private theorem normalizerQuotientEquivCentralizerOp_mk (H : Subgroup G)
   exact normalizerQuotientLift_mk H (normalizerToCentralizerOp H)
     (fun g hg ↦ (normalizerToCentralizerOp_eq_one_iff H g).mpr hg) n
 
-/-- **The `G`-automorphism group of `G ⧸ H` is `(N_G(H) / H)ᵐᵒᵖ`.** Every permutation of `G ⧸ H`
-centralizing left translation by `G` is right multiplication by a normalizer coset, and right
-multiplications compose in the opposite order. -/
+/-- *The {lean}`G`-automorphism group of $`G / H` is $`(N_G(H) / H)^{mop}`.* Every permutation of
+$`G / H` centralizing left translation by {lean}`G` is right multiplication by a normalizer coset,
+and right multiplications compose in the opposite order. -/
 noncomputable def centralizerToPermHomQuotientMulEquiv (H : Subgroup G) :
     centralizer (Set.range (MulAction.toPermHom G (G ⧸ H))) ≃* (H.normalizerQuotient)ᵐᵒᵖ :=
   (MulEquiv.opOp _).trans (MulEquiv.op (normalizerQuotientEquivCentralizerOp H).symm)
 
-/-- The inverse of `Subgroup.centralizerToPermHomQuotientMulEquiv` sends the opposite of a
-normalizer coset `n H` to right multiplication `x H ↦ (x * n) H`. -/
+/-- The inverse of {name}`Subgroup.centralizerToPermHomQuotientMulEquiv` sends the opposite of a
+normalizer coset $`n H` to right multiplication $`x H \mapsto (x \cdot n) H`. -/
 @[simp] theorem coe_centralizerToPermHomQuotientMulEquiv_symm_apply (H : Subgroup G)
     (n : normalizer (H : Set G)) (x : G) :
     (((H.centralizerToPermHomQuotientMulEquiv.symm
@@ -327,26 +345,27 @@ namespace MulEquiv
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- A group isomorphism identifies the subgroups of index `n` of `G` and `G'`. -/
+/-- A group isomorphism identifies the subgroups of index {lean}`n` of {lean}`G` and {lean}`G'`. -/
 def ofIndexEquiv (φ : G ≃* G') (n : ℕ) : Subgroup.ofIndex G n ≃ Subgroup.ofIndex G' n :=
   φ.mapSubgroup.subtypeEquiv fun H ↦ by simp [H.index_map_equiv φ]
 
-/-- `φ.ofIndexEquiv` acts on subgroups as `Subgroup.map φ`. -/
+/-- {lean}`φ.ofIndexEquiv` acts on subgroups as {lean}`Subgroup.map (φ : G →* G')`. -/
 @[simp] theorem coe_ofIndexEquiv_apply (φ : G ≃* G') (n : ℕ) (H : Subgroup.ofIndex G n) :
     (φ.ofIndexEquiv n H : Subgroup G') = H.val.map (φ : G →* G') := (rfl)
 
-/-- `(φ.ofIndexEquiv n).symm` acts on subgroups as `Subgroup.comap φ`. -/
+/-- {lean}`(φ.ofIndexEquiv n).symm` acts on subgroups as {lean}`Subgroup.comap (φ : G →* G')`. -/
 @[simp] theorem coe_ofIndexEquiv_symm_apply (φ : G ≃* G') (n : ℕ) (H : Subgroup.ofIndex G' n) :
     ((φ.ofIndexEquiv n).symm H : Subgroup G) = H.val.comap (φ : G →* G') :=
   (Subgroup.comap_equiv_eq_map_symm φ H.val).symm
 
-/-- `φ.ofIndexEquiv` is equivariant with respect to subgroup conjugation. -/
+/-- {lean}`φ.ofIndexEquiv` is equivariant with respect to subgroup conjugation. -/
 @[simp] theorem ofIndexEquiv_conjAct_smul (φ : G ≃* G') (n : ℕ) (g : G)
     (H : Subgroup.ofIndex G n) :
     φ.ofIndexEquiv n (ConjAct.toConjAct g • H) = ConjAct.toConjAct (φ g) • φ.ofIndexEquiv n H :=
   Subtype.ext (Subgroup.map_map_conj H.val φ.toMonoidHom g)
 
-/-- A group isomorphism identifies the conjugacy classes of subgroups of index `n` of `G` and `G'`.
+/-- A group isomorphism identifies the conjugacy classes of subgroups of index {lean}`n` of
+{lean}`G` and {lean}`G'`.
 -/
 def orbitRelQuotientOfIndexEquiv (φ : G ≃* G') (n : ℕ) :
     MulAction.orbitRel.Quotient (ConjAct G) (Subgroup.ofIndex G n) ≃
@@ -355,14 +374,14 @@ def orbitRelQuotientOfIndexEquiv (φ : G ≃* G') (n : ℕ) :
     (φ.ofIndexEquiv n) fun g H ↦ by
       simpa using φ.ofIndexEquiv_conjAct_smul n (ConjAct.ofConjAct g) H
 
-/-- `φ.orbitRelQuotientOfIndexEquiv` maps the conjugacy class of `H` to that of
-`φ.ofIndexEquiv n H`. -/
+/-- {lean}`φ.orbitRelQuotientOfIndexEquiv` maps the conjugacy class of {lean}`H` to that of
+{lean}`φ.ofIndexEquiv n H`. -/
 @[simp] theorem orbitRelQuotientOfIndexEquiv_mk (φ : G ≃* G') (n : ℕ) (H : Subgroup.ofIndex G n) :
     φ.orbitRelQuotientOfIndexEquiv n (Quotient.mk'' H) = Quotient.mk'' (φ.ofIndexEquiv n H) := by
   rw [orbitRelQuotientOfIndexEquiv, TauCeti.MulAction.orbitRelQuotientCongr_mk]
 
-/-- `(φ.orbitRelQuotientOfIndexEquiv n).symm` maps the conjugacy class of `H` to that of
-`φ.symm.ofIndexEquiv n H`. -/
+/-- {lean}`(φ.orbitRelQuotientOfIndexEquiv n).symm` maps the conjugacy class of {lean}`H` to that of
+{lean}`φ.symm.ofIndexEquiv n H`. -/
 @[simp] theorem orbitRelQuotientOfIndexEquiv_symm_mk (φ : G ≃* G') (n : ℕ)
     (H : Subgroup.ofIndex G' n) :
     (φ.orbitRelQuotientOfIndexEquiv n).symm (Quotient.mk'' H) =
@@ -379,28 +398,31 @@ variable {G G' β : Type*} [Group G] [Group G']
 
 /-! ### Normal core, conjugacy, and transport of enumerated coset representations -/
 
-/-- The kernel of the coset permutation representation of `H` read through `e : G ⧸ H ≃ β` is
-`H.normalCore`. -/
+/-- The kernel of the coset permutation representation of {lean}`H` read through
+$`e : G / H \simeq \beta` is {lean}`H.normalCore`. -/
 theorem ker_permutationRepresentation_quotient {H : Subgroup G} (e : G ⧸ H ≃ β) :
     (e.permutationRepresentation (G := G)).ker = H.normalCore := by
   rw [ker_permutationRepresentation, Subgroup.normalCore_eq_ker]
 
-/-- By the first isomorphism theorem, the image of the coset permutation representation of `H` is
-canonically isomorphic to `G ⧸ H.normalCore`. -/
+/-- By the first isomorphism theorem, the image of the coset permutation representation of {lean}`H`
+is canonically isomorphic to {lean}`G ⧸ H.normalCore`. -/
 noncomputable def rangePermutationRepresentationQuotientMulEquiv {H : Subgroup G} (e : G ⧸ H ≃ β) :
     (e.permutationRepresentation (G := G)).range ≃* G ⧸ H.normalCore :=
   (QuotientGroup.quotientKerEquivRange (e.permutationRepresentation (G := G))).symm.trans <|
     QuotientGroup.quotientMulEquivOfEq e.ker_permutationRepresentation_quotient
 
-/-- The image of the coset permutation representation of `H` has order `[G : H.normalCore]`. -/
+/-- The image of the coset permutation representation of {lean}`H` has order
+$`[G : \operatorname{normalCore}(H)]`.
+-/
 theorem natCard_range_permutationRepresentation_quotient {H : Subgroup G} (e : G ⧸ H ≃ β) :
     Nat.card (e.permutationRepresentation (G := G)).range = H.normalCore.index := by
   rw [Subgroup.index_eq_card]
   exact Nat.card_congr e.rangePermutationRepresentationQuotientMulEquiv.toEquiv
 
-/-- **Abstract Millington criterion.** For any two subgroups `H₁, H₂` of `G` and bijections
-`e₁ : G ⧸ H₁ ≃ β` and `e₂ : G ⧸ H₂ ≃ β`, the coset permutation representations read through `e₁`
-and `e₂` are conjugate in `Equiv.Perm β` if and only if `H₁` and `H₂` are conjugate in `G`. -/
+/-- *Abstract Millington criterion.* For any two subgroups $`H_1, H_2` of {lean}`G` and bijections
+$`e_1 : G / H_1 \simeq \beta` and $`e_2 : G / H_2 \simeq \beta`, the coset permutation
+representations read through {lean}`e₁` and {lean}`e₂` are conjugate in {lean}`Equiv.Perm β` if and
+only if {lean}`H₁` and {lean}`H₂` are conjugate in {lean}`G`. -/
 theorem exists_conj_permutationRepresentation_quotient_iff {H₁ H₂ : Subgroup G}
     (e₁ : G ⧸ H₁ ≃ β) (e₂ : G ⧸ H₂ ≃ β) :
     (∃ τ : Perm β, (MulAut.conj τ).toMonoidHom.comp (e₁.permutationRepresentation (G := G)) =
@@ -431,8 +453,9 @@ theorem exists_conj_permutationRepresentation_quotient_iff {H₁ H₂ : Subgroup
     rw [hf] at hc
     exact (Equiv.congr_fun hc i).symm
 
-/-- **Pointed Millington criterion.** Two coset representations on `β` are conjugate by a
-permutation carrying the base point `e₁ ⟦1⟧` to `e₂ ⟦1⟧` if and only if the subgroups are equal. -/
+/-- *Pointed Millington criterion.* Two coset representations on {lean}`β` are conjugate by a
+permutation carrying the base point {lean}`e₁ ⟦1⟧` to {lean}`e₂ ⟦1⟧` if and only if the subgroups
+are equal. -/
 theorem exists_conj_permutationRepresentation_quotient_apply_eq_iff {H₁ H₂ : Subgroup G}
     (e₁ : G ⧸ H₁ ≃ β) (e₂ : G ⧸ H₂ ≃ β) :
     (∃ τ : Perm β, τ (e₁ ((1 : G) : G ⧸ H₁)) = e₂ ((1 : G) : G ⧸ H₂) ∧
@@ -453,25 +476,26 @@ theorem exists_conj_permutationRepresentation_quotient_apply_eq_iff {H₁ H₂ :
     ext k i
     exact (Equiv.congr_fun (e₁.permutationRepresentation_eq_conj e₂ k) i).symm
 
-/-- Pulling back a coset numbering along `ψ : G →* G'` meeting every left coset of `B` precomposes
-the coset permutation representation with `ψ`. -/
+/-- Pulling back a coset numbering along {lean}`ψ : G →* G'` meeting every left coset of {lean}`B`
+precomposes the coset permutation representation with {lean}`ψ`. -/
 @[simp] theorem permutationRepresentation_congrComapOfSurjectiveMk (ψ : G →* G') (B : Subgroup G')
     (hψ : Function.Surjective fun g : G ↦ (ψ g : G' ⧸ B)) (e : G' ⧸ B ≃ β) :
     ((TauCeti.QuotientGroup.congrComapOfSurjectiveMk ψ B hψ).trans e).permutationRepresentation =
       (e.permutationRepresentation (G := G')).comp ψ :=
   permutationRepresentation_eq_of_map_smul _ fun _ _ ↦ by simp [MonoidHom.comp_apply]
 
-/-- Transporting a coset numbering along a group isomorphism `φ : G ≃* G'` carrying `A` onto `B`
-precomposes the coset permutation representation with `φ`. -/
+/-- Transporting a coset numbering along a group isomorphism {lean}`φ : G ≃* G'` carrying {lean}`A`
+onto {lean}`B` precomposes the coset permutation representation with {lean}`φ`. -/
 @[simp] theorem permutationRepresentation_congrOfMapEq (φ : G ≃* G') {A : Subgroup G}
     {B : Subgroup G'} (h : A.map (φ : G →* G') = B) (e : G' ⧸ B ≃ β) :
     ((TauCeti.QuotientGroup.congrOfMapEq φ h).trans e).permutationRepresentation (G := G) =
       (e.permutationRepresentation (G := G')).comp (φ : G →* G') :=
   permutationRepresentation_eq_of_map_smul _ fun _ _ ↦ by simp [MonoidHom.comp_apply]
 
-/-- Under the left-to-right coset bijection `H.quotientEquivOp : G ⧸ H ≃ Gᵐᵒᵖ ⧸ H.op`
-(`g H ↦ H g⁻¹`), the left action of `g` on `G ⧸ H` read through `H.quotientEquivOp.trans e` is the
-inverse of the action of `op g` on `Gᵐᵒᵖ ⧸ H.op` read through `e`. -/
+/-- Under the left-to-right coset bijection {lean}`H.quotientEquivOp : G ⧸ H ≃ Gᵐᵒᵖ ⧸ H.op`
+($`g H \mapsto H g^{-1}`), the left action of {lean}`g` on $`G / H` read through
+{lean}`H.quotientEquivOp.trans e` is the inverse of the action of $`\operatorname{op} g` on
+{lean}`Gᵐᵒᵖ ⧸ H.op` read through {lean}`e`. -/
 @[simp] theorem permutationRepresentation_quotientEquivOp_trans_apply (H : Subgroup G)
     (e : Gᵐᵒᵖ ⧸ H.op ≃ β) (g : G) :
     (H.quotientEquivOp.trans e).permutationRepresentation g =
@@ -479,10 +503,11 @@ inverse of the action of `op g` on `Gᵐᵒᵖ ⧸ H.op` read through `e`. -/
   rw [Subgroup.quotientEquivOp, permutationRepresentation_congrOfMapEq]
   simp [MulOpposite.op_inv]
 
-/-- If `r : Quotient (QuotientGroup.rightRel H) ≃ β` numbers the right cosets of `H` and
-`e := (QuotientGroup.quotientRightRelEquivQuotientLeftRel H).symm.trans r` is the induced numbering
-of left cosets via `g H ↦ H g⁻¹`, then right multiplication by `g` on right cosets read through `r`
-equals `(e.permutationRepresentation g)⁻¹`. -/
+/-- If {lean}`r : Quotient (QuotientGroup.rightRel H) ≃ β` numbers the right cosets of {lean}`H` and
+$`e`, defined as {lean}`(QuotientGroup.quotientRightRelEquivQuotientLeftRel H).symm.trans r`, is the
+induced numbering of left cosets via $`g H \mapsto H g^{-1}`, then right multiplication by {lean}`g`
+on right cosets read through {lean}`r` equals the inverse of {name}`Equiv.permutationRepresentation`
+$`e` evaluated at {lean}`g`. -/
 theorem permCongr_rightCosetPerm {H : Subgroup G}
     (r : Quotient (QuotientGroup.rightRel H) ≃ β) (g : G) :
     r.permCongr (H.rightCosetPerm g) =
@@ -495,8 +520,9 @@ theorem permCongr_rightCosetPerm {H : Subgroup G}
     symm_trans_apply, symm_apply_apply, symm_symm,
     ← Subgroup.quotientRightRelEquivQuotientLeftRel_rightCosetPerm, symm_apply_apply]
 
-/-- The centralizer in `Equiv.Perm β` of the image of the coset representation `G →* Equiv.Perm β`
-read through `e : G ⧸ H ≃ β` is canonically isomorphic to `(H.normalizerQuotient)ᵐᵒᵖ`. -/
+/-- The centralizer in {lean}`Equiv.Perm β` of the image of the coset representation
+{lean}`G →* Equiv.Perm β` read through $`e : G / H \simeq \beta` is canonically isomorphic to
+{lean}`(H.normalizerQuotient)ᵐᵒᵖ`. -/
 noncomputable def centralizerPermutationRepresentationQuotientMulEquiv {H : Subgroup G}
     (e : G ⧸ H ≃ β) :
     Subgroup.centralizer (Set.range (e.permutationRepresentation (G := G))) ≃*
@@ -512,8 +538,9 @@ noncomputable def centralizerPermutationRepresentationQuotientMulEquiv {H : Subg
     rw [← hg, ← map_mul, ← map_mul, e.permCongrHom.injective.eq_iff]).trans
     H.centralizerToPermHomQuotientMulEquiv
 
-/-- The inverse of `Equiv.centralizerPermutationRepresentationQuotientMulEquiv` sends the opposite
-of a normalizer coset `n H` to the conjugate by `e` of right multiplication `x H ↦ (x * n) H`. -/
+/-- The inverse of {name}`Equiv.centralizerPermutationRepresentationQuotientMulEquiv` sends the
+opposite of a normalizer coset $`n H` to the conjugate by {lean}`e` of right multiplication
+$`x H \mapsto (x \cdot n) H`. -/
 @[simp] theorem coe_centralizerPermutationRepresentationQuotientMulEquiv_symm_apply
     {H : Subgroup G} (e : G ⧸ H ≃ β) (n : Subgroup.normalizer (H : Set G)) (x : G) :
     (((e.centralizerPermutationRepresentationQuotientMulEquiv.symm
@@ -523,8 +550,9 @@ of a normalizer coset `n H` to the conjugate by `e` of right multiplication `x H
     TauCeti.Subgroup.coe_congrOfMapEq_symm_apply, MulEquiv.symm_symm, permCongrHom_coe,
     permCongr_apply, symm_apply_apply, Subgroup.coe_centralizerToPermHomQuotientMulEquiv_symm_apply]
 
-/-- The order of the centralizer of a coset permutation representation of `H` is the relative index
-`[N_G(H) : H]`. No finiteness assumption is needed (`Nat.card` is `0` when infinite). -/
+/-- The order of the centralizer of a coset permutation representation of {lean}`H` is the relative
+index $`[N_G(H) : H]`. No finiteness assumption is needed ({name}`Nat.card` is $`0` when infinite).
+-/
 theorem natCard_centralizer_permutationRepresentation_quotient {H : Subgroup G} (e : G ⧸ H ≃ β) :
     Nat.card (Subgroup.centralizer (Set.range (e.permutationRepresentation (G := G)))) =
       H.relIndex (Subgroup.normalizer (H : Set G)) := by
@@ -532,9 +560,9 @@ theorem natCard_centralizer_permutationRepresentation_quotient {H : Subgroup G} 
     Nat.card_congr MulOpposite.opEquiv.symm]
   rfl
 
-/-- **Orbit-automorphism product formula for a subgroup.** Multiplying the number of conjugates of
-`H` in `G` by the order of the centralizer of its coset permutation representation gives `H.index`.
-No finiteness assumption is needed (`Nat.card` is `0` when infinite). -/
+/-- *Orbit-automorphism product formula for a subgroup.* Multiplying the number of conjugates of
+{lean}`H` in {lean}`G` by the order of the centralizer of its coset permutation representation gives
+{lean}`H.index`. No finiteness assumption is needed ({name}`Nat.card` is $`0` when infinite). -/
 theorem natCard_orbit_conjAct_mul_natCard_centralizer_permutationRepresentation {H : Subgroup G}
     (e : G ⧸ H ≃ β) :
     Nat.card (MulAction.orbit (ConjAct G) H) *
@@ -543,8 +571,8 @@ theorem natCard_orbit_conjAct_mul_natCard_centralizer_permutationRepresentation 
   rw [e.natCard_centralizer_permutationRepresentation_quotient, Nat.card_coe_set_eq]
   exact H.ncard_orbit_mul_relIndex_normalizer
 
-/-- When the coset space is finite, the number of conjugates of `H` in `G` is `H.index` divided by
-the order of the centralizer of its coset permutation representation. -/
+/-- When the coset space is finite, the number of conjugates of {lean}`H` in {lean}`G` is
+{lean}`H.index` divided by the order of the centralizer of its coset permutation representation. -/
 theorem natCard_orbit_conjAct_eq_index_div_natCard_centralizer [Finite β] {H : Subgroup G}
     (e : G ⧸ H ≃ β) :
     Nat.card (MulAction.orbit (ConjAct G) H) =
@@ -557,10 +585,10 @@ end Equiv
 
 namespace TauCeti
 
-/-- For a transitive action of `G` on `Ω` and a point `a`, the permutation representation on the
-cosets of the stabilizer of `a`, read on `Ω` through `TauCeti.quotientStabilizerEquiv`, is the
-action itself. So the results of this file on coset representations apply to every transitive
-action. -/
+/-- For a transitive action of {lean}`G` on {lean}`Ω` and a point {lean}`a`, the permutation
+representation on the cosets of the stabilizer of {lean}`a`, read on {lean}`Ω` through
+{name}`TauCeti.quotientStabilizerEquiv`, is the action itself. So the results of this file on coset
+representations apply to every transitive action. -/
 @[simp]
 theorem permutationRepresentation_quotientStabilizerEquiv (G : Type*) {Ω : Type*} [Group G]
     [MulAction G Ω] [MulAction.IsPretransitive G Ω] (a : Ω) :

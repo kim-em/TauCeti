@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-like weight spaces for monoid-algebra comodules
 
-This file identifies the group-like weight space indexed by `single g 1` with the usual weight
-space of a comodule over a monoid algebra.
+This file identifies the group-like weight space indexed by {name}`MonoidAlgebra.single` $`g` $`1`
+with the usual weight space of a comodule over a monoid algebra.
 
 ## Main declaration
 
-* `TauCeti.Comodule.groupLikeWeightSpace_single_one`: the group-like and monoid-algebra weight
-  spaces agree.
+* {forward}`TauCeti.Comodule.groupLikeWeightSpace_single_one`: the group-like and monoid-algebra
+  weight spaces agree.
 -/
 
 public section
@@ -30,8 +33,8 @@ variable {R : Type u} {G : Type v} {M : Type w}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable [Comodule R (MonoidAlgebra R G) M]
 
-/-- The generic group-like weight space at `single g 1` is the usual monoid-algebra weight
-space. -/
+/-- The generic group-like weight space at {name}`MonoidAlgebra.single` $`g` $`1` is the usual
+monoid-algebra weight space. -/
 @[simp]
 theorem groupLikeWeightSpace_single_one (g : G) :
     GroupLike.weightSpace (M := M)

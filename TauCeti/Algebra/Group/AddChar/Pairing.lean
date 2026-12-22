@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Group.AddChar
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 
+set_option doc.verso true
+
 /-!
 # Summing finite character pairings
 
-An additive homomorphism `B →+ AddChar A K` pairs the two groups by evaluation.
-Nondegeneracy in a variable makes the sum over that variable detect the identity in the
-other. Summing in both orders compares the two group orders in the coefficient ring.
+An additive homomorphism from $`B` to the additive characters {name}`AddChar` from $`A` to $`K`
+pairs the two groups by evaluation. Nondegeneracy in a variable makes the sum over that variable
+detect the identity in the other. Summing in both orders compares the two group orders in the
+coefficient ring.
 -/
 
 public section

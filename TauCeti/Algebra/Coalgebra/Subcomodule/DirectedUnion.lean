@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 public import TauCeti.LinearAlgebra.Submodule.DirectedUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps out of directed unions of finite subcomodules
@@ -15,20 +18,21 @@ This file specializes the universal property of a directed union of submodules t
 subcomodules of a comodule. A compatible family of linear maps on the finite subcomodules glues to
 a linear map on the whole comodule as soon as every element lies in a finite subcomodule.
 
-In Tannakian reconstruction, `TauCeti.Tannaka.globalFunctional` uses this to glue the
-functionals that a tensor automorphism induces on the finite subcomodules of the regular comodule
-into one linear map on the Hopf algebra.
+In Tannakian reconstruction,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GlobalFunctional")}`TauCeti.Tannaka.globalFunctional`
+uses this to glue the functionals that a tensor automorphism induces on the finite subcomodules of
+the regular comodule into one linear map on the Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.finiteSubcomoduleLiftOfExistsMem`: glue a compatible family under an
+* {forward}`TauCeti.Subcomodule.finiteSubcomoduleLiftOfExistsMem`: glue a compatible family under an
   explicit covering hypothesis.
-* `TauCeti.Subcomodule.finiteSubcomoduleLift`: glue such a family when the coefficient coalgebra
-  is projective.
-* `TauCeti.Subcomodule.finiteSubcomoduleLift_apply`: the glued map restricts to each member of the
-  family.
-* `TauCeti.Subcomodule.finiteSubcomoduleLift_unique`: the restriction property characterizes the
-  glued map.
+* {forward}`TauCeti.Subcomodule.finiteSubcomoduleLift`: glue such a family when the coefficient
+  coalgebra is projective.
+* {forward}`TauCeti.Subcomodule.finiteSubcomoduleLift_apply`: the glued map restricts to each member
+  of the family.
+* {forward}`TauCeti.Subcomodule.finiteSubcomoduleLift_unique`: the restriction property
+  characterizes the glued map.
 -/
 
 public section
@@ -69,9 +73,9 @@ private theorem iSup_finiteSubcomodule_toSubmodule_eq_top
 
 /-- Glue a compatible family of linear maps on the finite subcomodules of a comodule.
 
-Compatibility is expressed along inclusions. The hypothesis `hM` says that the finite
-subcomodules cover `M`; it is supplied by `exists_finite_subcomodule_mem` whenever `C` is
-projective as an `R`-module. -/
+Compatibility is expressed along inclusions. The hypothesis {lean}`hM` says that the finite
+subcomodules cover {lean}`M`; it is supplied by {name}`exists_finite_subcomodule_mem` whenever
+{lean}`C` is projective as an {lean}`R`-module. -/
 noncomputable def finiteSubcomoduleLiftOfExistsMem
     (hM : ∀ m : M, ∃ N : Subcomodule R C M, Module.Finite R N.toSubmodule ∧ m ∈ N)
     (f : ∀ N : finiteSubcomodules (R := R) (C := C) (M := M), N.val →ₗ[R] P)

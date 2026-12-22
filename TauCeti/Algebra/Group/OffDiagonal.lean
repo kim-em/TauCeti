@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting symmetric families on pairs of distinct indices
 
-A family `c i j` of elements of a monoid, indexed by pairs of distinct indices and symmetric in
-them, is a product `κ i j * κ j i` for some family `κ`: choose one orientation of every unordered
-pair, put `c` on it and `1` on the other.
+A family $`c(i, j)` of elements of a monoid, indexed by pairs of distinct indices and symmetric in
+them, is a product $`\kappa(i, j) \cdot \kappa(j, i)` for some family $`\kappa`: choose one
+orientation of every unordered pair, put $`c` on it and $`1` on the other.
 
 ## Main results
 
-* `TauCeti.exists_mul_swap_eq_of_symm`: a symmetric family on pairs of distinct indices is the
-  product of a family and its transpose.
+* {forward}`TauCeti.exists_mul_swap_eq_of_symm`: a symmetric family on pairs of distinct indices is
+  the product of a family and its transpose.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **A symmetric family on pairs of distinct indices is the product of a family and its
-transpose**: for `c i j = c j i` there is `κ` with `κ i j * κ j i = c i j`. -/
+/-- *A symmetric family on pairs of distinct indices is the product of a family and its transpose*:
+for {lean}`∀ i j (h : i ≠ j), c i j h = c j i h.symm` there is $`\kappa` with
+$`\kappa(i, j) \cdot \kappa(j, i) = c(i, j)`. -/
 theorem exists_mul_swap_eq_of_symm {ι M : Type*} [MulOneClass M] (c : ∀ i j : ι, i ≠ j → M)
     (hc : ∀ i j (h : i ≠ j), c i j h = c j i h.symm) :
     ∃ κ : ∀ i j : ι, i ≠ j → M, ∀ i j (h : i ≠ j), κ i j h * κ j i h.symm = c i j h := by

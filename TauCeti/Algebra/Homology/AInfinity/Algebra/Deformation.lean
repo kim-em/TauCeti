@@ -7,84 +7,96 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hochschild.Cohomology
 import Mathlib.Algebra.Polynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Formal deformations of `A∞` structures and their obstructions
+# Formal deformations of $`A_\infty` structures and their obstructions
 
-Let `m` be the suspended Taylor map of an `A∞` algebra `𝒜`, a suspended Hochschild cochain of
-degree one satisfying the brace equation `m{m} = 0`.  Following Gerstenhaber, a formal deformation
-of `𝒜` is a power series `mₜ = m + t φ₁ + t² φ₂ + ⋯` of suspended Hochschild cochains of degree one
-which again satisfies the brace equation `mₜ{mₜ} = 0`.  Since the brace is bilinear, the
-coefficient of `tᵏ` in `mₜ{mₜ}` is
+Let $`m` be the suspended Taylor map of an $`A_\infty` algebra $`\mathcal{A}`, a suspended Hochschild
+cochain of degree one satisfying the brace equation $`m\{m\} = 0`. Following Gerstenhaber, a formal
+deformation of $`\mathcal{A}` is a power series $`m_t = m + t \varphi_1 + t^2 \varphi_2 + \cdots` of
+suspended Hochschild cochains of degree one which again satisfies the brace equation $`m_t\{m_t\} = 0`.
+Since the brace is bilinear, the coefficient of $`t^k` in $`m_t\{m_t\}` is
 
-`∑_{i + j = k} φᵢ{φⱼ}`,                                       (`deformationBrace`)
+$`\sum_{i + j = k} \varphi_i\{\varphi_j\}`,
+({forward (full := TauCeti.AInfinityAlgebra.deformationBrace)}`deformationBrace`)
 
-with `φ₀ = m`, so the brace equation is a sequence of equations in the cochains themselves.  A
-family `φ` is a **deformation of order `n`** (`IsDeformationOfOrder`) when `φ₀ = m`, the
-coefficients `φ₁, …, φₙ` have degree one, and these equations hold for `k ≤ n`, that is
-`mₜ{mₜ} = 0` modulo `tⁿ⁺¹`.  It is a **formal deformation** (`IsFormalDeformation`) when it is a
-deformation of every order.  Everything is phrased with braces, without any division, so it works
+with $`\varphi_0 = m`, so the brace equation is a sequence of equations in the cochains themselves.
+A family $`\varphi` is a *deformation of order $`n`*
+({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder)}`IsDeformationOfOrder`) when
+$`\varphi_0 = m`, the coefficients $`\varphi_1, \ldots, \varphi_n` have degree one, and these
+equations hold for $`k \le n`, that is $`m_t\{m_t\} = 0` modulo $`t^{n+1}`. It is a *formal deformation*
+({forward (full := TauCeti.AInfinityAlgebra.IsFormalDeformation)}`IsFormalDeformation`) when it is a
+deformation of every order. Everything is phrased with braces, without any division, so it works
 over every commutative ring.
 
-The coefficient of `tⁿ⁺¹` splits as
+The coefficient of $`t^{n+1}` splits as
 
-`∑_{i + j = n + 1} φᵢ{φⱼ} = Oₙ + [m, φₙ₊₁]`,                         (`deformationBrace_succ`)
+$`\sum_{i + j = n + 1} \varphi_i\{\varphi_j\} = O_n + [m, \varphi_{n+1}]`,
+({forward (full := TauCeti.AInfinityAlgebra.deformationBrace_succ)}`deformationBrace_succ`)
 
-where `[m, -]` is the Hochschild differential and the **obstruction**
-`Oₙ = ∑_{i + j = n + 1, 1 ≤ i, j ≤ n} φᵢ{φⱼ}` (`deformationObstruction`) is the coefficient of
-`tⁿ⁺¹` in the brace square of the truncation `m + t φ₁ + ⋯ + tⁿ φₙ`.  Hence a deformation of order
-`n` extends to order `n + 1` exactly when `[m, φₙ₊₁] = -Oₙ`
-(`IsDeformationOfOrder.isDeformationOfOrder_succ_iff`).  For `n = 0` the obstruction vanishes:
-first-order deformations are the Hochschild cocycles of degree one
-(`isDeformationOfOrder_one_iff`).
+where $`[m, -]` is the Hochschild differential and the *obstruction*
+$`O_n = \sum_{i + j = n + 1,\ 1 \le i, j \le n} \varphi_i\{\varphi_j\}`
+({forward (full := TauCeti.AInfinityAlgebra.deformationObstruction)}`deformationObstruction`) is the
+coefficient of $`t^{n+1}` in the brace square of the truncation
+$`m + t \varphi_1 + \cdots + t^n \varphi_n`. Hence a deformation of order $`n` extends to order
+$`n + 1` exactly when $`[m, \varphi_{n+1}] = -O_n`
+({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder.isDeformationOfOrder_succ_iff)}`IsDeformationOfOrder.isDeformationOfOrder_succ_iff`).
+For $`n = 0` the obstruction vanishes: first-order deformations are the Hochschild cocycles of
+degree one
+({forward (full := TauCeti.AInfinityAlgebra.isDeformationOfOrder_one_iff)}`isDeformationOfOrder_one_iff`).
 
-The obstruction of a deformation of order `n` is a Hochschild cocycle of degree two
-(`IsDeformationOfOrder.hochschildDifferential_deformationObstruction`).  So the obstruction has a
-class in the positive-arity Hochschild cohomology of degree two
-(`IsDeformationOfOrder.obstructionClass`), and the deformation extends to order `n + 1`, after
-changing only `φₙ₊₁`, exactly when this class vanishes
-(`IsDeformationOfOrder.obstructionClass_eq_zero_iff`).  In particular, if this cohomology group
-vanishes then every deformation of order `n` extends to a formal deformation
-(`IsDeformationOfOrder.exists_isFormalDeformation`).
+The obstruction of a deformation of order $`n` is a Hochschild cocycle of degree two
+({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder.hochschildDifferential_deformationObstruction)}`IsDeformationOfOrder.hochschildDifferential_deformationObstruction`).
+So the obstruction has a class in the positive-arity Hochschild cohomology of degree two
+({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder.obstructionClass)}`IsDeformationOfOrder.obstructionClass`),
+and the deformation extends to order $`n + 1`, after changing only $`\varphi_{n+1}`, exactly when
+this class vanishes
+({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder.obstructionClass_eq_zero_iff)}`IsDeformationOfOrder.obstructionClass_eq_zero_iff`).
+In particular, if this cohomology group vanishes then every deformation of order $`n` extends to a
+formal deformation
+({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder.exists_isFormalDeformation)}`IsDeformationOfOrder.exists_isFormalDeformation`).
 
-Degrees are suspended degrees: an arity-`n` component of internal degree `r` has cochain degree
-`r + n - 1`.  For an algebra concentrated in degree zero, a cochain of degree one has only an
-arity-two component and a cochain of degree two only an arity-three component, so the
-coefficients `φᵢ` are, up to the signs of the suspension, Gerstenhaber's two-cochains deforming
-the multiplication, and the obstruction is his three-cochain.
+Degrees are suspended degrees: an arity-$`n` component of internal degree $`r` has cochain degree
+$`r + n - 1`. For an algebra concentrated in degree zero, a cochain of degree one has only an
+arity-two component and a cochain of degree two only an arity-three component, so the coefficients
+$`\varphi_i` are, up to the signs of the suspension, Gerstenhaber's two-cochains deforming the
+multiplication, and the obstruction is his three-cochain.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.deformationBrace`: the coefficient `∑_{i + j = k} φᵢ{φⱼ}` of the brace
-  square of a power series of cochains.
-* `TauCeti.AInfinityAlgebra.IsDeformationOfOrder`: a deformation of order `n`.
-* `TauCeti.AInfinityAlgebra.IsFormalDeformation`: a formal deformation.
-* `TauCeti.AInfinityAlgebra.deformationObstruction`: the obstruction to extending a deformation of
-  order `n` to order `n + 1`.
-* `TauCeti.AInfinityAlgebra.IsDeformationOfOrder.obstructionClass`: its Hochschild cohomology
-  class.
+* {forward}`TauCeti.AInfinityAlgebra.deformationBrace`: the coefficient $`\sum_{i + j = k} \varphi_i\{\varphi_j\}` of
+  the brace square of a power series of cochains.
+* {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder`: a deformation of order $`n`.
+* {forward}`TauCeti.AInfinityAlgebra.IsFormalDeformation`: a formal deformation.
+* {forward}`TauCeti.AInfinityAlgebra.deformationObstruction`: the obstruction to extending a
+  deformation of order $`n` to order $`n + 1`.
+* {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder.obstructionClass`: its Hochschild
+  cohomology class.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.deformationBrace_succ`: the coefficient of `tⁿ⁺¹` is the obstruction
-  plus the Hochschild differential of `φₙ₊₁`.
-* `TauCeti.AInfinityAlgebra.IsDeformationOfOrder.isDeformationOfOrder_succ_iff`: a deformation of
-  order `n` is one of order `n + 1` exactly when `[m, φₙ₊₁] = -Oₙ`.
-* `TauCeti.AInfinityAlgebra.isDeformationOfOrder_one_iff`: first-order deformations are degree-one
-  Hochschild cocycles.
-* `TauCeti.AInfinityAlgebra.IsDeformationOfOrder.hochschildDifferential_deformationObstruction`:
+* {forward}`TauCeti.AInfinityAlgebra.deformationBrace_succ`: the coefficient of $`t^{n+1}` is the
+  obstruction plus the Hochschild differential of $`\varphi_{n+1}`.
+* {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder.isDeformationOfOrder_succ_iff`: a
+  deformation of order $`n` is one of order $`n + 1` exactly when $`[m, \varphi_{n+1}] = -O_n`.
+* {forward}`TauCeti.AInfinityAlgebra.isDeformationOfOrder_one_iff`: first-order deformations are
+  degree-one Hochschild cocycles.
+* {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder.hochschildDifferential_deformationObstruction`:
   the obstruction is a Hochschild cocycle.
-* `TauCeti.AInfinityAlgebra.IsDeformationOfOrder.obstructionClass_eq_zero_iff`: a deformation of
-  order `n` extends to order `n + 1` exactly when its obstruction class vanishes.
-* `TauCeti.AInfinityAlgebra.IsDeformationOfOrder.exists_isFormalDeformation`: if the Hochschild
-  cohomology of degree two vanishes, every deformation of order `n` extends to a formal
+* {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder.obstructionClass_eq_zero_iff`: a
+  deformation of order $`n` extends to order $`n + 1` exactly when its obstruction class vanishes.
+* {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder.exists_isFormalDeformation`: if the
+  Hochschild cohomology of degree two vanishes, every deformation of order $`n` extends to a formal
   deformation.
 
 ## References
 
-* M. Gerstenhaber, *On the deformation of rings and algebras*, Annals of Mathematics 79 (1964),
+* M. Gerstenhaber, _On the deformation of rings and algebras_, Annals of Mathematics 79 (1964),
   59--103, Sections 1.1--1.4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2,
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2,
   for braces and the coderivation description of the Hochschild complex.
 -/
 
@@ -101,8 +113,8 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-! ### The brace square of a power series of cochains -/
 
-/-- The coefficient `∑_{i + j = k} φ i {φ j}` of `tᵏ` in the brace square `mₜ{mₜ}` of the power
-series `mₜ = ∑ tⁱ φ i` of suspended Hochschild cochains of degree one. -/
+/-- The coefficient $`\sum_{i + j = k} \varphi(i)\{\varphi(j)\}` of $`t^k` in the brace square $`m_t\{m_t\}` of the power
+series $`m_t = \sum t^i \varphi(i)` of suspended Hochschild cochains of degree one. -/
 noncomputable def deformationBrace (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) (k : ℕ) :
     ReducedTensorWords R A →ₗ[R] A :=
   ∑ x ∈ Finset.antidiagonal k, brace (𝒜.grading.shift 1) (φ x.1) (φ x.2) 1
@@ -112,20 +124,20 @@ theorem deformationBrace_def (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) (
       ∑ x ∈ Finset.antidiagonal k, brace (𝒜.grading.shift 1) (φ x.1) (φ x.2) 1 :=
   (rfl)
 
-/-- The constant coefficient of the brace square is `φ₀{φ₀}`. -/
+/-- The constant coefficient of the brace square is $`\varphi_0\{\varphi_0\}`. -/
 @[simp]
 theorem deformationBrace_zero (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) :
     𝒜.deformationBrace φ 0 = brace (𝒜.grading.shift 1) (φ 0) (φ 0) 1 := by
   simp [deformationBrace_def]
 
-/-- The coefficient of `tᵏ` only depends on the coefficients `φ 0, …, φ k`. -/
+/-- The coefficient of $`t^k` only depends on the coefficients $`\varphi 0, \ldots, \varphi k`. -/
 theorem deformationBrace_congr {φ ψ : ℕ → ReducedTensorWords R A →ₗ[R] A} {k : ℕ}
     (h : ∀ i ≤ k, φ i = ψ i) : 𝒜.deformationBrace φ k = 𝒜.deformationBrace ψ k := by
   refine Finset.sum_congr rfl fun x hx ↦ ?_
   rw [Finset.mem_antidiagonal] at hx
   rw [h x.1 (by omega), h x.2 (by omega)]
 
-/-- If `φ 0, …, φ k` have degree one, the coefficient of `tᵏ` has degree two. -/
+/-- If $`\varphi 0, \ldots, \varphi k` have degree one, the coefficient of $`t^k` has degree two. -/
 theorem deformationBrace_mem_cochains {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} {k : ℕ}
     (h : ∀ i ≤ k, φ i ∈ PositiveHochschild.cochains 𝒜 1) :
     𝒜.deformationBrace φ k ∈ PositiveHochschild.cochains 𝒜 2 := by
@@ -137,21 +149,21 @@ theorem deformationBrace_mem_cochains {φ : ℕ → ReducedTensorWords R A →�
 
 /-! ### Deformations of finite order and formal deformations -/
 
-/-- The family `φ` is a **deformation of order `n`** of the `A∞` algebra `𝒜`: the power series
-`mₜ = ∑ tⁱ φ i` has constant term the suspended Taylor map `m` of `𝒜`, its coefficients up to
-order `n` are suspended Hochschild cochains of degree one, and it satisfies the brace equation
-`mₜ{mₜ} = 0` modulo `tⁿ⁺¹`.  Only the coefficients `φ 0, …, φ n` matter
-(`IsDeformationOfOrder.congr`). -/
+/-- The family {lean}`φ` is a *deformation of order {lean}`n`* of the $`A_\infty` algebra {lean}`𝒜`: the
+power series $`m_t = \sum t^i \varphi(i)` has constant term the suspended Taylor map {name}`m` of {lean}`𝒜`, its
+coefficients up to order {lean}`n` are suspended Hochschild cochains of degree one, and it satisfies
+the brace equation $`m_t\{m_t\} = 0` modulo $`t^{n+1}`. Only the coefficients
+$`\varphi 0, \ldots, \varphi n` matter ({forward}`IsDeformationOfOrder.congr`). -/
 structure IsDeformationOfOrder (n : ℕ) (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) : Prop where
-  /-- The constant term is the Taylor map of `𝒜`. -/
+  /-- The constant term is the Taylor map of {lean}`𝒜`. -/
   zero_eq : φ 0 = 𝒜.taylor
-  /-- The coefficients up to order `n` have degree one. -/
+  /-- The coefficients up to order {lean}`n` have degree one. -/
   mem_cochains : ∀ i ≤ n, φ i ∈ PositiveHochschild.cochains 𝒜 1
-  /-- The brace equation holds modulo `tⁿ⁺¹`. -/
+  /-- The brace equation holds modulo $`t^{n+1}`. -/
   deformationBrace_eq_zero : ∀ k ≤ n, 𝒜.deformationBrace φ k = 0
 
-/-- The family `φ` is a **formal deformation** of `𝒜`: the power series `mₜ = ∑ tⁱ φ i` has
-constant term `m`, all its coefficients have degree one, and it satisfies `mₜ{mₜ} = 0`. -/
+/-- The family {lean}`φ` is a *formal deformation* of {lean}`𝒜`: the power series $`m_t = \sum t^i \varphi(i)`
+has constant term {name}`m`, all its coefficients have degree one, and it satisfies $`m_t\{m_t\} = 0`. -/
 def IsFormalDeformation (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) : Prop :=
   ∀ n, 𝒜.IsDeformationOfOrder n φ
 
@@ -161,13 +173,14 @@ theorem isFormalDeformation_iff {φ : ℕ → ReducedTensorWords R A →ₗ[R] A
 
 variable {𝒜}
 
-/-- A deformation of order `n` is one of every smaller order. -/
+/-- A deformation of order {lean}`n` is one of every smaller order. -/
 theorem IsDeformationOfOrder.mono {n n' : ℕ} {φ : ℕ → ReducedTensorWords R A →ₗ[R] A}
     (h : 𝒜.IsDeformationOfOrder n' φ) (hn : n ≤ n') : 𝒜.IsDeformationOfOrder n φ :=
   ⟨h.zero_eq, fun i hi ↦ h.mem_cochains i (hi.trans hn),
     fun k hk ↦ h.deformationBrace_eq_zero k (hk.trans hn)⟩
 
-/-- Being a deformation of order `n` only depends on the coefficients `φ 0, …, φ n`. -/
+/-- Being a deformation of order {lean}`n` only depends on the coefficients
+$`\varphi 0, \ldots, \varphi n`. -/
 theorem IsDeformationOfOrder.congr {n : ℕ} {φ ψ : ℕ → ReducedTensorWords R A →ₗ[R] A}
     (h : 𝒜.IsDeformationOfOrder n φ) (hφψ : ∀ i ≤ n, φ i = ψ i) :
     𝒜.IsDeformationOfOrder n ψ :=
@@ -176,8 +189,8 @@ theorem IsDeformationOfOrder.congr {n : ℕ} {φ ψ : ℕ → ReducedTensorWords
       rw [← 𝒜.deformationBrace_congr fun i hi ↦ hφψ i (hi.trans hk)]
       exact h.deformationBrace_eq_zero k hk⟩
 
-/-- A deformation of order zero is just a family with constant term `m`: the brace equation
-modulo `t` is `m{m} = 0`. -/
+/-- A deformation of order zero is just a family with constant term {name}`m`: the brace equation
+modulo $`t` is $`m\{m\} = 0`. -/
 @[simp]
 theorem isDeformationOfOrder_zero_iff {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} :
     𝒜.IsDeformationOfOrder 0 φ ↔ φ 0 = 𝒜.taylor := by
@@ -189,9 +202,9 @@ theorem isDeformationOfOrder_zero_iff {φ : ℕ → ReducedTensorWords R A →�
 /-! ### The obstruction -/
 
 variable (𝒜) in
-/-- The **obstruction** to extending a deformation of order `n` to order `n + 1`: the coefficient
-`∑_{i + j = n + 1, 1 ≤ i, j ≤ n} φ i {φ j}` of `tⁿ⁺¹` in the brace square of the truncated series
-`∑_{i ≤ n} tⁱ φ i`. -/
+/-- The *obstruction* to extending a deformation of order {lean}`n` to order $`n + 1`: the
+coefficient $`\sum_{i + j = n + 1,\ 1 \le i, j \le n} \varphi(i)\{\varphi(j)\}` of $`t^{n+1}` in the brace square of the
+truncated series $`\sum_{i \le n} t^i \varphi i`. -/
 noncomputable def deformationObstruction (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) (n : ℕ) :
     ReducedTensorWords R A →ₗ[R] A :=
   𝒜.deformationBrace (fun i ↦ if i ≤ n then φ i else 0) (n + 1)
@@ -201,7 +214,7 @@ theorem deformationObstruction_def (φ : ℕ → ReducedTensorWords R A →ₗ[R
       𝒜.deformationBrace (fun i ↦ if i ≤ n then φ i else 0) (n + 1) :=
   (rfl)
 
-/-- The obstruction only depends on the coefficients `φ 0, …, φ n`. -/
+/-- The obstruction only depends on the coefficients $`\varphi 0, \ldots, \varphi n`. -/
 theorem deformationObstruction_congr {φ ψ : ℕ → ReducedTensorWords R A →ₗ[R] A} {n : ℕ}
     (h : ∀ i ≤ n, φ i = ψ i) : 𝒜.deformationObstruction φ n = 𝒜.deformationObstruction ψ n := by
   rw [deformationObstruction_def, deformationObstruction_def]
@@ -215,7 +228,7 @@ theorem deformationObstruction_zero (φ : ℕ → ReducedTensorWords R A →ₗ[
     𝒜.deformationObstruction φ 0 = 0 := by
   simp [deformationObstruction_def, deformationBrace_def, Finset.Nat.sum_antidiagonal_succ]
 
-/-- If `φ 0, …, φ n` have degree one, the obstruction has degree two. -/
+/-- If $`\varphi 0, \ldots, \varphi n` have degree one, the obstruction has degree two. -/
 theorem deformationObstruction_mem_cochains {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} {n : ℕ}
     (h : ∀ i ≤ n, φ i ∈ PositiveHochschild.cochains 𝒜 1) :
     𝒜.deformationObstruction φ n ∈ PositiveHochschild.cochains 𝒜 2 :=
@@ -223,8 +236,8 @@ theorem deformationObstruction_mem_cochains {φ : ℕ → ReducedTensorWords R A
     split_ifs with hi
     exacts [h i hi, zero_mem _]
 
-/-- **The coefficient of `tⁿ⁺¹` of the brace square** is the obstruction of the truncation at
-order `n` plus the Hochschild differential `[m, φ (n + 1)] = m{φ (n + 1)} + φ (n + 1){m}`. -/
+/-- *The coefficient of $`t^{n+1}` of the brace square* is the obstruction of the truncation at
+order {lean}`n` plus the Hochschild differential $`[m, \varphi(n + 1)] = m\{\varphi(n + 1)\} + \varphi(n + 1)\{m\}`. -/
 theorem deformationBrace_succ {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h₀ : φ 0 = 𝒜.taylor)
     (n : ℕ) :
     𝒜.deformationBrace φ (n + 1) =
@@ -252,9 +265,9 @@ theorem deformationBrace_succ {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} 
   -- The extreme terms form the Hochschild differential of `φ (n + 1)`.
   simp [hochschildDifferential_eq_brace_sub, h₀, G]
 
-/-- **Extending a deformation by one order.**  A deformation of order `n` is a deformation of
-order `n + 1` exactly when `φ (n + 1)` has degree one and its Hochschild differential is minus
-the obstruction. -/
+/-- *Extending a deformation by one order.* A deformation of order {lean}`n` is a deformation of
+order $`n + 1` exactly when {lean}`φ (n + 1)` has degree one and its Hochschild differential is
+minus the obstruction. -/
 theorem IsDeformationOfOrder.isDeformationOfOrder_succ_iff {n : ℕ}
     {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h : 𝒜.IsDeformationOfOrder n φ) :
     𝒜.IsDeformationOfOrder (n + 1) φ ↔ φ (n + 1) ∈ PositiveHochschild.cochains 𝒜 1 ∧
@@ -270,8 +283,9 @@ theorem IsDeformationOfOrder.isDeformationOfOrder_succ_iff {n : ℕ}
     · exact h.deformationBrace_eq_zero k (Nat.lt_succ_iff.1 hk)
     · rw [deformationBrace_succ h.zero_eq, hd, add_neg_cancel]
 
-/-- **First-order deformations are Hochschild cocycles.**  A family is a deformation of order one
-exactly when its constant term is `m` and `φ 1` is a Hochschild cocycle of degree one. -/
+/-- *First-order deformations are Hochschild cocycles.* A family is a deformation of order one
+exactly when its constant term is {name}`m` and {lean}`φ 1` is a Hochschild cocycle of degree one.
+-/
 theorem isDeformationOfOrder_one_iff {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} :
     𝒜.IsDeformationOfOrder 1 φ ↔ φ 0 = 𝒜.taylor ∧
       φ 1 ∈ PositiveHochschild.cochains 𝒜 1 ∧ 𝒜.hochschildDifferential 1 (φ 1) = 0 := by
@@ -282,8 +296,8 @@ theorem isDeformationOfOrder_one_iff {φ : ℕ → ReducedTensorWords R A →ₗ
   · refine ((isDeformationOfOrder_zero_iff.2 h₀).isDeformationOfOrder_succ_iff).2 ?_
     rwa [deformationObstruction_zero, neg_zero]
 
-/-- **The obstruction is a Hochschild cocycle.**  For a deformation of order `n`, the Hochschild
-differential of the obstruction to extending it to order `n + 1` vanishes. -/
+/-- *The obstruction is a Hochschild cocycle.*  For a deformation of order {lean}`n`, the Hochschild
+differential of the obstruction to extending it to order $`n + 1` vanishes. -/
 theorem IsDeformationOfOrder.hochschildDifferential_deformationObstruction {n : ℕ}
     {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h : 𝒜.IsDeformationOfOrder n φ) :
     𝒜.hochschildDifferential 2 (𝒜.deformationObstruction φ n) = 0 := by
@@ -352,15 +366,15 @@ theorem IsDeformationOfOrder.hochschildDifferential_deformationObstruction {n : 
   rw [hochschildDifferential_eq_brace_sub, negOnePowCast_even even_two, one_smul, e₁, e₂, hcomm',
     sub_self]
 
-/-- The obstruction of a deformation of order `n` is a cocycle of the positive-arity Hochschild
-complex. -/
+/-- The obstruction of a deformation of order {lean}`n` is a cocycle of the positive-arity
+Hochschild complex. -/
 theorem IsDeformationOfOrder.deformationObstruction_mem_cycles {n : ℕ}
     {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h : 𝒜.IsDeformationOfOrder n φ) :
     (⟨𝒜.deformationObstruction φ n, deformationObstruction_mem_cochains h.mem_cochains⟩ :
       PositiveHochschild.cochains 𝒜 2) ∈ PositiveHochschild.cycles 𝒜 2 :=
   (PositiveHochschild.mem_cycles 𝒜).2 h.hochschildDifferential_deformationObstruction
 
-/-- The **obstruction class** of a deformation of order `n`: the class of its obstruction in the
+/-- The *obstruction class* of a deformation of order {lean}`n`: the class of its obstruction in the
 positive-arity Hochschild cohomology of degree two. -/
 noncomputable def IsDeformationOfOrder.obstructionClass {n : ℕ}
     {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h : 𝒜.IsDeformationOfOrder n φ) :
@@ -372,9 +386,9 @@ theorem IsDeformationOfOrder.obstructionClass_def {n : ℕ}
     h.obstructionClass = Submodule.Quotient.mk ⟨_, h.deformationObstruction_mem_cycles⟩ :=
   (rfl)
 
-/-- **The obstruction class is the obstruction to extension.**  A deformation of order `n`
-extends to a deformation of order `n + 1` with the same coefficients up to order `n` exactly when
-its obstruction class vanishes. -/
+/-- *The obstruction class is the obstruction to extension.* A deformation of order {lean}`n`
+extends to a deformation of order $`n + 1` with the same coefficients up to order {lean}`n` exactly
+when its obstruction class vanishes. -/
 theorem IsDeformationOfOrder.obstructionClass_eq_zero_iff {n : ℕ}
     {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h : 𝒜.IsDeformationOfOrder n φ) :
     h.obstructionClass = 0 ↔
@@ -397,9 +411,9 @@ theorem IsDeformationOfOrder.obstructionClass_eq_zero_iff {n : ℕ}
       rw [← neg_one_smul R ψ, hochschildDifferential_smul, neg_one_smul, hdψ, neg_neg]
     exact ⟨⟨-ψ, by simpa using neg_mem hψ⟩, by simpa using hd⟩
 
-/-- **Unobstructedness.**  If the positive-arity Hochschild cohomology of degree two vanishes,
-every deformation of order `n` extends to a formal deformation with the same coefficients up to
-order `n`. -/
+/-- *Unobstructedness.* If the positive-arity Hochschild cohomology of degree two vanishes, every
+deformation of order {lean}`n` extends to a formal deformation with the same coefficients up to
+order {lean}`n`. -/
 theorem IsDeformationOfOrder.exists_isFormalDeformation
     [Subsingleton (PositiveHochschild.Cohomology 𝒜 2)] {n : ℕ}
     {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h : 𝒜.IsDeformationOfOrder n φ) :

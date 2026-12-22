@@ -8,59 +8,66 @@ module
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.GroupTheory.Subgroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed modules of groups
 
-A **crossed module** `∂ : T → H` is a group homomorphism together with an action of `H` on `T`
-by group automorphisms, written `h • x`, such that
+A *crossed module* $`\partial : T \to H` is a group homomorphism together with an action of $`H` on
+$`T` by group automorphisms, written $`h \cdot x`, such that
 
-* `∂` is equivariant for conjugation on `H`: `∂ (h • x) = h * ∂ x * h⁻¹`;
-* the **Peiffer identity** holds: `∂ x • y = x * y * x⁻¹`.
+* $`\partial` is equivariant for conjugation on $`H`:
+  $`\partial (h \cdot x) = h \cdot \partial x \cdot h^{-1}`;
+* the *Peiffer identity* holds: $`\partial x \cdot y = x \cdot y \cdot x^{-1}`.
 
-The basic examples are the inclusion of a normal subgroup, with `H` acting by conjugation, and
-an `H`-module `T`, that is a commutative group with an action of `H`, with the trivial boundary.
-For a connected reductive group `G`, the map `G_sc → G` from the simply connected cover of its
-derived group is a crossed module, and the Galois cohomology of crossed modules is the setting of
-the abelianized Galois cohomology of reductive groups (Borovoi, Labesse).
+The basic examples are the inclusion of a normal subgroup, with $`H` acting by conjugation, and an
+$`H`-module $`T`, that is a commutative group with an action of $`H`, with the trivial boundary. For
+a connected reductive group $`G`, the map $`G_{\mathrm{sc}} \to G` from the simply connected cover
+of its derived group is a crossed module, and the Galois cohomology of crossed modules is the
+setting of the abelianized Galois cohomology of reductive groups (Borovoi, Labesse).
 
-Two consequences of the axioms make the kernel and cokernel of `∂` behave like the homotopy groups
-of a two-term complex. The kernel of `∂` is central in `T`, hence commutative
-(`CrossedModule.ker_le_center`), and stable under `H`; the range of `∂` is a normal subgroup of
-`H`, so the cokernel `H ⧸ ∂.range` is a group. The quotient groupoid, whose isomorphism classes
+Two consequences of the axioms make the kernel and cokernel of $`\partial` behave like the homotopy
+groups of a two-term complex. The kernel of $`\partial` is central in $`T`, hence commutative
+({forward (full := TauCeti.CrossedModule.ker_le_center)}`CrossedModule.ker_le_center`), and stable
+under $`H`; the range of $`\partial` is a normal subgroup of $`H`, so the cokernel
+$`H / \operatorname{range}(\partial)` is a group. The quotient groupoid, whose isomorphism classes
 form the cokernel and whose automorphism groups are the kernel, is in
-`TauCeti/Algebra/Group/CrossedModule/QuotientCategory.lean`.
+{module -checked}`TauCeti.Algebra.Group.CrossedModule.QuotientCategory`.
 
 A morphism of crossed modules is a pair of homomorphisms commuting with the boundaries and the
-actions (`CrossedModule.Hom`). It induces homomorphisms of kernels and of cokernels. The bundled
-category of crossed modules, with the kernel and cokernel functors, is in
-`TauCeti/Algebra/Category/CrossedModuleCat/Basic.lean`.
+actions ({forward (full := TauCeti.CrossedModule.Hom)}`CrossedModule.Hom`). It induces homomorphisms
+of kernels and of cokernels. The bundled category of crossed modules, with the kernel and cokernel
+functors, is in {module -checked}`TauCeti.Algebra.Category.CrossedModuleCat.Basic`.
 
 ## Main definitions
 
-* `TauCeti.CrossedModule T H`: a crossed module structure `∂ : T →* H` with an action of `H` on
-  `T` by automorphisms.
-* `TauCeti.CrossedModule.ofNormal`: the crossed module of a normal subgroup.
-* `TauCeti.CrossedModule.ofCommGroup`: the crossed module of an `H`-module, with trivial boundary.
-* `TauCeti.CrossedModule.Hom`: morphisms of crossed modules, with identities `Hom.id` and
-  composition `Hom.comp`.
-* `TauCeti.CrossedModule.Hom.kerMap`, `TauCeti.CrossedModule.Hom.cokerMap`: the homomorphisms
-  induced by a morphism on the kernels and on the cokernels of the boundaries.
+* {forward}`TauCeti.CrossedModule` $`T` $`H`: a crossed module structure $`\partial : T \to H` (a
+  group homomorphism) with an action of $`H` on $`T` by automorphisms.
+* {forward}`TauCeti.CrossedModule.ofNormal`: the crossed module of a normal subgroup.
+* {forward}`TauCeti.CrossedModule.ofCommGroup`: the crossed module of an $`H`-module, with trivial
+  boundary.
+* {forward}`TauCeti.CrossedModule.Hom`: morphisms of crossed modules, with identities
+  {forward (full := TauCeti.CrossedModule.Hom.id)}`Hom.id` and composition
+  {forward (full := TauCeti.CrossedModule.Hom.comp)}`Hom.comp`.
+* {forward}`TauCeti.CrossedModule.Hom.kerMap`, {forward}`TauCeti.CrossedModule.Hom.cokerMap`: the
+  homomorphisms induced by a morphism on the kernels and on the cokernels of the boundaries.
 
 ## Main results
 
-* `TauCeti.CrossedModule.act_comp_boundary`: the Peiffer identity says that `∂` followed by the
-  action is conjugation.
-* `TauCeti.CrossedModule.ker_le_center`: the kernel of `∂` is central.
-* `TauCeti.CrossedModule.act_mem_ker`: the kernel of `∂` is stable under `H`.
-* `TauCeti.CrossedModule.normal_range_boundary`: the range of `∂` is normal.
+* {forward}`TauCeti.CrossedModule.act_comp_boundary`: the Peiffer identity says that $`\partial`
+  followed by the action is conjugation.
+* {forward}`TauCeti.CrossedModule.ker_le_center`: the kernel of $`\partial` is central.
+* {forward}`TauCeti.CrossedModule.act_mem_ker`: the kernel of $`\partial` is stable under $`H`.
+* {forward}`TauCeti.CrossedModule.normal_range_boundary`: the range of $`\partial` is normal.
 
 ## References
 
-* M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017),
+* M. Kisin, _Mod p points on Shimura varieties of abelian type_, J. Amer. Math. Soc. 30 (2017),
   §3.2.1.
-* J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999), §1.1.
-* M. Borovoi, *Abelian Galois cohomology of reductive groups*, Mem. Amer. Math. Soc. 626 (1998),
+* J.-P. Labesse, _Cohomologie, stabilisation et changement de base_, Astérisque 257 (1999), §1.1.
+* M. Borovoi, _Abelian Galois cohomology of reductive groups_, Mem. Amer. Math. Soc. 626 (1998),
   §3.
 -/
 
@@ -68,16 +75,18 @@ public section
 
 namespace TauCeti
 
-/-- A **crossed module** `∂ : T → H`: a group homomorphism `boundary`, together with an action
-`act` of `H` on `T` by group automorphisms, such that `∂ (h • x) = h * ∂ x * h⁻¹` and
-`∂ x • y = x * y * x⁻¹` (the Peiffer identity). -/
+/-- A *crossed module* $`\partial : T \to H`: a group homomorphism
+{forward (full := TauCeti.CrossedModule.boundary)}`boundary`, together with an action
+{forward (full := TauCeti.CrossedModule.act)}`act` of {lean}`H` on {lean}`T` by group automorphisms,
+such that $`\partial (h \cdot x) = h \cdot \partial x \cdot h^{-1}` and
+$`\partial x \cdot y = x \cdot y \cdot x^{-1}` (the Peiffer identity). -/
 @[ext]
 structure CrossedModule (T H : Type*) [Group T] [Group H] where
-  /-- The boundary homomorphism `∂ : T →* H`. -/
+  /-- The boundary homomorphism $`\partial : T \to H`. -/
   boundary : T →* H
-  /-- The action of `H` on `T` by group automorphisms. -/
+  /-- The action of {lean}`H` on {lean}`T` by group automorphisms. -/
   act : H →* MulAut T
-  /-- The boundary is equivariant for the conjugation action of `H` on itself. -/
+  /-- The boundary is equivariant for the conjugation action of {lean}`H` on itself. -/
   boundary_act (h : H) (x : T) : boundary (act h x) = h * boundary x * h⁻¹
   /-- The Peiffer identity: the action of a boundary is conjugation. -/
   act_boundary (x y : T) : act (boundary x) y = x * y * x⁻¹
@@ -88,18 +97,20 @@ attribute [simp] boundary_act act_boundary
 
 variable {T H : Type*} [Group T] [Group H] (M : CrossedModule T H)
 
-/-- The Peiffer identity, as an equality of homomorphisms: `∂` followed by the action of `H` on
-`T` is the conjugation action of `T` on itself. -/
+/-- The Peiffer identity, as an equality of homomorphisms: $`\partial` followed by the action of
+{lean}`H` on {lean}`T` is the conjugation action of {lean}`T` on itself. -/
 theorem act_comp_boundary : M.act.comp M.boundary = MulAut.conj := by
   ext x y
   simp
 
-/-- The action of `∂ x * h` is the action of `h` followed by conjugation by `x`. -/
+/-- The action of $`\partial x \cdot h` is the action of {lean}`h` followed by conjugation by
+{lean}`x`. -/
 theorem act_boundary_mul (x : T) (h : H) (y : T) :
     M.act (M.boundary x * h) y = x * M.act h y * x⁻¹ := by
   rw [map_mul, MulAut.mul_apply, act_boundary]
 
-/-- The action of `h * ∂ x` is conjugation by `x` followed by the action of `h`. -/
+/-- The action of $`h \cdot \partial x` is conjugation by {lean}`x` followed by the action of
+{lean}`h`. -/
 theorem act_mul_boundary (h : H) (x : T) (y : T) :
     M.act (h * M.boundary x) y = M.act h (x * y * x⁻¹) := by
   rw [map_mul, MulAut.mul_apply, act_boundary]
@@ -118,13 +129,13 @@ instance isMulCommutative_ker : IsMulCommutative M.boundary.ker :=
   IsMulCommutative.of_setLike_mul_comm fun _ hx y _ ↦
     ((Subgroup.mem_center_iff.mp (M.ker_le_center hx) y)).symm
 
-/-- The kernel of the boundary of a crossed module is stable under the action of `H`. -/
+/-- The kernel of the boundary of a crossed module is stable under the action of {lean}`H`. -/
 theorem act_mem_ker {x : T} (hx : x ∈ M.boundary.ker) (h : H) : M.act h x ∈ M.boundary.ker := by
   rw [MonoidHom.mem_ker] at hx ⊢
   simp [hx]
 
 /-- The range of the boundary of a crossed module is a normal subgroup, so the cokernel
-`H ⧸ M.boundary.range` is a group. -/
+{lean}`H ⧸ M.boundary.range` is a group. -/
 instance normal_range_boundary : M.boundary.range.Normal where
   conj_mem := by
     rintro _ ⟨x, rfl⟩ h
@@ -132,8 +143,8 @@ instance normal_range_boundary : M.boundary.range.Normal where
 
 section Examples
 
-/-- The **crossed module of a normal subgroup** `N` of `H`: the inclusion of `N`, with `H`
-acting on `N` by conjugation. -/
+/-- The *crossed module of a normal subgroup* {lean}`N` of {lean}`H`: the inclusion of {lean}`N`,
+with {lean}`H` acting on {lean}`N` by conjugation. -/
 def ofNormal (N : Subgroup H) [N.Normal] : CrossedModule N H where
   boundary := N.subtype
   act := MulAut.conjNormal
@@ -148,8 +159,8 @@ theorem ofNormal_boundary (N : Subgroup H) [N.Normal] : (ofNormal N).boundary = 
 theorem ofNormal_act (N : Subgroup H) [N.Normal] : (ofNormal N).act = MulAut.conjNormal :=
   (rfl)
 
-/-- The **crossed module of an `H`-module**: a commutative group `A` on which `H` acts by
-automorphisms, with the trivial boundary `A →* H`. -/
+/-- The *crossed module of an {lean}`H`-module*: a commutative group {lean}`A` on which {lean}`H`
+acts by automorphisms, with the trivial boundary {lean}`A →* H`. -/
 def ofCommGroup {A : Type*} [CommGroup A] (ρ : H →* MulAut A) : CrossedModule A H where
   boundary := 1
   act := ρ
@@ -172,9 +183,11 @@ section Hom
 variable {T' H' T'' H'' T''' H''' : Type*} [Group T'] [Group H'] [Group T''] [Group H'']
   [Group T'''] [Group H''']
 
-/-- A **morphism of crossed modules** from `∂ : T → H` to `∂' : T' → H'`: homomorphisms
-`left : T →* T'` and `right : H →* H'` with `∂' ∘ left = right ∘ ∂` and
-`left (h • x) = right h • left x`. -/
+/-- A *morphism of crossed modules* from $`\partial : T \to H` to $`\partial' : T' \to H'`:
+homomorphisms {forward (full := TauCeti.CrossedModule.Hom.left)}`left` from $`T` to $`T'` and
+{forward (full := TauCeti.CrossedModule.Hom.right)}`right` from $`H` to $`H'` with
+$`\partial' \circ \operatorname{left} = \operatorname{right} \circ \partial` and
+$`\operatorname{left}(h \cdot x) = \operatorname{right}(h) \cdot \operatorname{left}(x)`. -/
 @[ext]
 structure Hom (M : CrossedModule T H) (M' : CrossedModule T' H') where
   /-- The homomorphism on the sources of the boundaries. -/
@@ -183,7 +196,8 @@ structure Hom (M : CrossedModule T H) (M' : CrossedModule T' H') where
   right : H →* H'
   /-- The square formed by the boundaries commutes. -/
   boundary_left (x : T) : M'.boundary (left x) = right (M.boundary x)
-  /-- The homomorphism `left` is equivariant along `right`. -/
+  /-- The homomorphism {name (full := TauCeti.CrossedModule.Hom.left)}`left` is equivariant along
+  {name (full := TauCeti.CrossedModule.Hom.right)}`right`. -/
   left_act (h : H) (x : T) : left (M.act h x) = M'.act (right h) (left x)
 
 attribute [simp] Hom.boundary_left Hom.left_act
@@ -208,8 +222,8 @@ theorem id_right : (Hom.id M).right = MonoidHom.id H :=
 variable {M} {M' : CrossedModule T' H'} {M'' : CrossedModule T'' H''}
   {M''' : CrossedModule T''' H'''}
 
-/-- The homomorphism `left` of a morphism of crossed modules is equivariant along `right` for the
-inverse actions. -/
+/-- The homomorphism {name}`left` of a morphism of crossed modules is equivariant along
+{name}`right` for the inverse actions. -/
 @[simp]
 theorem left_act_symm (f : Hom M M') (h : H) (x : T) :
     f.left ((M.act h).symm x) = (M'.act (f.right h)).symm (f.left x) := by

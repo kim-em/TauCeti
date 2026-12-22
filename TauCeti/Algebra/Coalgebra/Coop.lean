@@ -9,23 +9,30 @@ public import Mathlib.RingTheory.Coalgebra.Basic
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Algebra.Module.Equiv.Opposite
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Co-opposite coalgebras
 
-For an `R`-coalgebra `A`, the co-opposite `TauCeti.Coop A` carries the same `R`-module (and, when
-present, `R`-algebra) structure as `A`, with the same counit and the reversed comultiplication
-`Δᶜᵒᵖ = τ ∘ Δ`.
+For an $`R`-coalgebra $`A`, the co-opposite {forward_lean}`TauCeti.Coop A` carries the same
+$`R`-module (and, when present, $`R`-algebra) structure as $`A`, with the same counit and the
+reversed comultiplication $`\Delta^{cop} = \tau \circ \Delta`.
 
 ## Main declarations
 
-* `TauCeti.Coop`: the co-opposite type wrapper.
-* `TauCeti.Coop.linearEquiv`, `TauCeti.Coop.unopLinearEquiv`, `TauCeti.Coop.algEquiv`: canonical
-  equivalences `Coop A ≃ A` and `(Coop A)ᵐᵒᵖ ≃ A`.
-* `TauCeti.Coop.instCoalgebra`, `TauCeti.Coop.instIsCocomm`: coalgebra instances on `Coop A`.
-* `TauCeti.Coop.comul_mk`, `TauCeti.Coop.counit_mk`, `TauCeti.Coop.comul_linearEquiv`: simp and
-  transport lemmas for the co-opposite coalgebra operations.
-* `Coalgebra.Repr.coop`: reverses the legs of a finite coproduct representation.
+* {forward}`TauCeti.Coop`: the co-opposite type wrapper.
+* {forward}`TauCeti.Coop.linearEquiv`, {forward}`TauCeti.Coop.unopLinearEquiv`,
+  {forward}`TauCeti.Coop.algEquiv`: canonical equivalences
+  {forward_lean (ns := TauCeti.Coop)}`Coop A ≃ A` and
+  {forward_lean (ns := TauCeti.Coop)}`(Coop A)ᵐᵒᵖ ≃ A`.
+* {forward}`TauCeti.Coop.instCoalgebra`, {forward}`TauCeti.Coop.instIsCocomm`: coalgebra instances
+  on {forward_lean (ns := TauCeti.Coop)}`Coop A`.
+* {forward}`TauCeti.Coop.comul_mk`, {forward}`TauCeti.Coop.counit_mk`,
+  {forward}`TauCeti.Coop.comul_linearEquiv`: simp and transport lemmas for the co-opposite coalgebra
+  operations.
+* {forward}`Coalgebra.Repr.coop`: reverses the legs of a finite coproduct representation.
 -/
 
 public section
@@ -37,11 +44,11 @@ namespace TauCeti
 universe u v
 
 /-- The co-opposite of a coalgebra (or bialgebra), keeping the algebra operations unchanged while
-reversing the order of comultiplication (`Δᶜᵒᵖ = τ ∘ Δ`). -/
+reversing the order of comultiplication ($`\Delta^{cop} = \tau \circ \Delta`). -/
 structure Coop (A : Type v) : Type v where
-  /-- Wraps an element of `A` as an element of `Coop A`. -/
+  /-- Wraps an element of {lean}`A` as an element of {lean}`Coop A`. -/
   mk ::
-  /-- Unwraps an element of `Coop A` back into `A`. -/
+  /-- Unwraps an element of {lean}`Coop A` back into {lean}`A`. -/
   val : A
 
 namespace Coop
@@ -69,7 +76,7 @@ theorem val_surjective : Function.Surjective (@val A) := fun a ↦ ⟨mk a, rfl�
 theorem mk_surjective : Function.Surjective (@mk A) := fun x ↦ ⟨x.val, rfl⟩
 
 variable (A) in
-/-- The underlying bijection `Coop A ≃ A`. -/
+/-- The underlying bijection {lean}`Coop A ≃ A`. -/
 def equiv : Coop A ≃ A where
   toFun := val
   invFun := mk
@@ -169,7 +176,7 @@ theorem mk_algebraMap [CommSemiring R] [Semiring A] [Algebra R A] (r : R) :
   rfl
 
 variable (A) in
-/-- `Coop.val` as an additive equivalence `Coop A ≃+ A`. -/
+/-- {name}`Coop.val` as an additive equivalence {lean}`Coop A ≃+ A`. -/
 def addEquiv [Add A] : Coop A ≃+ A where
   __ := equiv A
   map_add' _ _ := rfl
@@ -178,7 +185,7 @@ def addEquiv [Add A] : Coop A ≃+ A where
 @[simp] theorem addEquiv_symm_apply [Add A] (a : A) : (addEquiv A).symm a = mk a := by rfl
 
 variable (R A) in
-/-- `Coop.val` as an `R`-linear equivalence `Coop A ≃ₗ[R] A`. -/
+/-- {name}`Coop.val` as an {lean}`R`-linear equivalence {lean}`Coop A ≃ₗ[R] A`. -/
 def linearEquiv [Semiring R] [AddCommMonoid A] [Module R A] : Coop A ≃ₗ[R] A where
   __ := addEquiv A
   map_smul' _ _ := rfl
@@ -194,7 +201,7 @@ theorem linearEquiv_symm_apply [Semiring R] [AddCommMonoid A] [Module R A] (a : 
   rfl
 
 variable (R A) in
-/-- The canonical `R`-linear equivalence `(Coop A)ᵐᵒᵖ ≃ₗ[R] A`. -/
+/-- The canonical {lean}`R`-linear equivalence {lean}`(Coop A)ᵐᵒᵖ ≃ₗ[R] A`. -/
 def unopLinearEquiv [Semiring R] [AddCommMonoid A] [Module R A] : (Coop A)ᵐᵒᵖ ≃ₗ[R] A :=
   (MulOpposite.opLinearEquiv R).symm.trans (linearEquiv R A)
 
@@ -208,15 +215,15 @@ theorem unopLinearEquiv_symm_apply [Semiring R] [AddCommMonoid A] [Module R A] (
     (unopLinearEquiv R A).symm a = MulOpposite.op (mk a) := by
   rfl
 
-/-- The underlying linear map of `Coop.unopLinearEquiv R A` factors as
-`Coop.linearEquiv R A ∘ₗ (MulOpposite.opLinearEquiv R).symm`. -/
+/-- The underlying linear map of {lean}`Coop.unopLinearEquiv R A` factors as
+{lean}`(Coop.linearEquiv R A).toLinearMap ∘ₗ (MulOpposite.opLinearEquiv R).symm.toLinearMap`. -/
 theorem unopLinearEquiv_toLinearMap [Semiring R] [AddCommMonoid A] [Module R A] :
     (unopLinearEquiv R A).toLinearMap =
       (linearEquiv R A).toLinearMap ∘ₗ (MulOpposite.opLinearEquiv R).symm.toLinearMap := by
   rfl
 
 variable (A) in
-/-- `Coop.val` as a ring equivalence `Coop A ≃+* A`. -/
+/-- {name}`Coop.val` as a ring equivalence {lean}`Coop A ≃+* A`. -/
 def ringEquiv [Add A] [Mul A] : Coop A ≃+* A where
   __ := equiv A
   map_mul' _ _ := rfl
@@ -227,7 +234,7 @@ def ringEquiv [Add A] [Mul A] : Coop A ≃+* A where
   rfl
 
 variable (R A) in
-/-- `Coop.val` as an `R`-algebra equivalence `Coop A ≃ₐ[R] A`. -/
+/-- {name}`Coop.val` as an {lean}`R`-algebra equivalence {lean}`Coop A ≃ₐ[R] A`. -/
 def algEquiv [CommSemiring R] [Semiring A] [Algebra R A] : Coop A ≃ₐ[R] A where
   __ := ringEquiv A
   map_smul' _ _ := rfl
@@ -282,7 +289,7 @@ theorem counit_apply [CoalgebraStruct R A] (x : Coop A) :
     Coalgebra.counit (R := R) x = Coalgebra.counit (R := R) x.val := by
   rfl
 
-/-- Comultiplication commutes with `Coop.linearEquiv R A` up to swapping tensor factors. -/
+/-- Comultiplication commutes with {lean}`Coop.linearEquiv R A` up to swapping tensor factors. -/
 theorem comul_linearEquiv [CoalgebraStruct R A] (x : Coop A) :
     Coalgebra.comul (R := R) (linearEquiv R A x) =
       TensorProduct.map (linearEquiv R A).toLinearMap (linearEquiv R A).toLinearMap
@@ -401,7 +408,7 @@ open TauCeti
 variable {R A ι : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [CoalgebraStruct R A]
 
 /-- Reverses the legs of a finite coproduct representation to give a representation in
-`TauCeti.Coop A`. -/
+{lean}`TauCeti.Coop A`. -/
 def coop {a : A} (r : Coalgebra.Repr R a ι) : Coalgebra.Repr R (Coop.mk a) ι where
   index := r.index
   left i := Coop.mk (r.right i)

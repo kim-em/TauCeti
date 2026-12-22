@@ -7,45 +7,54 @@ module
 
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Opposites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heaps and their pointed groups
 
-A heap is a type with a ternary operation `heap x y z`, which in a group is `x * y⁻¹ * z`. It is
-a group that has forgotten its identity element. The empty type is a heap, and so is the set of
-isomorphisms between two isomorphic objects, which contains no preferred element. Heaps are the
-point-free form of torsors: the tensor isomorphisms between two fibre functors form a heap before
-any of them is chosen.
+A heap is a type with a ternary operation $`\operatorname{heap}(x, y, z)`, which in a group is
+$`x \cdot y^{-1} \cdot z`. It is a group that has forgotten its identity element. The empty type is
+a heap, and so is the set of isomorphisms between two isomorphic objects, which contains no
+preferred element. Heaps are the point-free form of torsors: the tensor isomorphisms between two
+fibre functors form a heap before any of them is chosen.
 
-The axioms are para-associativity `heap (heap x y z) u v = heap x y (heap z u v)` and the
-Mal'cev identities `heap x x y = y` and `heap x y y = x`. The middle para-associativity
-`heap x (heap u z y) v = heap x y (heap z u v)`, often listed among the axioms, follows from
-these (`TauCeti.Heap.heap_heap_middle`).
+The axioms are para-associativity
+$`\operatorname{heap}(\operatorname{heap}(x, y, z), u, v) = \operatorname{heap}(x, y, \operatorname{heap}(z, u, v))`
+and the Mal'cev identities $`\operatorname{heap}(x, x, y) = y` and
+$`\operatorname{heap}(x, y, y) = x`. The middle para-associativity
+$`\operatorname{heap}(x, \operatorname{heap}(u, z, y), v) = \operatorname{heap}(x, y, \operatorname{heap}(z, u, v))`,
+often listed among the axioms, follows from these ({forward}`TauCeti.Heap.heap_heap_middle`).
 
-A chosen point `e` makes a heap a group, with product `heap x e y`, unit `e` and inverse
-`heap e x e`, and this group recovers the heap as `x * y⁻¹ * z`. Changing the point from `e` to
-`f` gives the group isomorphism `x ↦ heap x e f`, and these isomorphisms compose:
-`heap (heap x e f) f g = heap x e g`.
+A chosen point $`e` makes a heap a group, with product $`\operatorname{heap}(x, e, y)`, unit $`e`
+and inverse $`\operatorname{heap}(e, x, e)`, and this group recovers the heap as
+$`x \cdot y^{-1} \cdot z`. Changing the point from $`e` to $`f` gives the group isomorphism
+$`x \mapsto \operatorname{heap}(x, e, f)`, and these isomorphisms compose:
+$`\operatorname{heap}(\operatorname{heap}(x, e, f), f, g) = \operatorname{heap}(x, e, g)`.
 
 ## Main definitions
 
-* `TauCeti.Heap`: a ternary operation satisfying para-associativity and the Mal'cev identities.
-* `TauCeti.HeapHom`: maps preserving the ternary operation.
-* `TauCeti.Heap.ofGroup`: the heap `x * y⁻¹ * z` of a group.
-* `TauCeti.Heap.PointedGroup e`: the heap with the group structure determined by the point `e`.
-* `TauCeti.Heap.pointedGroupEquiv e f`: the change-of-point isomorphism.
-* The opposite heap on `αᵐᵒᵖ`, with `heap x y z` given by `heap z y x` in `α`.
+* {forward}`TauCeti.Heap`: a ternary operation satisfying para-associativity and the Mal'cev
+  identities.
+* {forward}`TauCeti.HeapHom`: maps preserving the ternary operation.
+* {forward}`TauCeti.Heap.ofGroup`: the heap $`x \cdot y^{-1} \cdot z` of a group.
+* {forward_lean}`TauCeti.Heap.PointedGroup e`: the heap with the group structure determined by the
+  point $`e`.
+* {forward}`TauCeti.Heap.pointedGroupEquiv` of $`e` and $`f`: the change-of-point isomorphism.
+* The opposite heap on $`\alpha^{mop}`, with $`\operatorname{heap}(x, y, z)` given by
+  $`\operatorname{heap}(z, y, x)` in $`\alpha`.
 
 ## Main results
 
-* `TauCeti.Heap.heap_heap_middle`: the middle para-associativity.
-* `TauCeti.Heap.toPointedGroup_heap`: the pointed group recovers the heap.
-* `TauCeti.Heap.pointedGroupEquiv_trans`: change-of-point isomorphisms compose.
+* {forward}`TauCeti.Heap.heap_heap_middle`: the middle para-associativity.
+* {forward}`TauCeti.Heap.toPointedGroup_heap`: the pointed group recovers the heap.
+* {forward}`TauCeti.Heap.pointedGroupEquiv_trans`: change-of-point isomorphisms compose.
 
 ## References
 
-* R. Baer, *Zur Einführung des Scharbegriffs*, J. Reine Angew. Math. 160 (1929), 199–207.
-* A. Huber and S. Müller-Stach, *On the relation between Nori motives and Kontsevich periods*,
+* R. Baer, _Zur Einführung des Scharbegriffs_, J. Reine Angew. Math. 160 (1929), 199–207.
+* A. Huber and S. Müller-Stach, _On the relation between Nori motives and Kontsevich periods_,
   Appendix A.
 -/
 
@@ -55,10 +64,11 @@ namespace TauCeti
 
 universe u
 
-/-- A heap: a ternary operation `heap x y z`, to be thought of as `x * y⁻¹ * z`, which is
-para-associative and satisfies the Mal'cev identities. The empty type is allowed. -/
+/-- A heap: a ternary operation $`\operatorname{heap}(x, y, z)`, to be thought of as
+$`x \cdot y^{-1} \cdot z`, which is para-associative and satisfies the Mal'cev identities. The empty
+type is allowed. -/
 class Heap (α : Type u) where
-  /-- The ternary operation of a heap; in a group it is `x * y⁻¹ * z`. -/
+  /-- The ternary operation of a heap; in a group it is $`x \cdot y^{-1} \cdot z`. -/
   heap : α → α → α → α
   /-- Para-associativity. -/
   heap_assoc (x y z u v : α) : heap (heap x y z) u v = heap x y (heap z u v)
@@ -88,25 +98,25 @@ theorem heap_heap_middle (x y z u v : α) : heap x (heap u z y) v = heap x y (he
   have h : heap (heap u z y) y (heap z u v) = v := by simp
   rw [← heap_heap_cancel x (heap u z y) y, h]
 
-/-- The translation `z ↦ heap x y z` is injective. -/
+/-- The translation {lean}`fun z => heap x y z` is injective. -/
 theorem heap_right_injective (x y : α) : Function.Injective (heap x y) := fun z w h => by
   simpa using congrArg (heap y x) h
 
-/-- The translation `x ↦ heap x y z` is injective. -/
+/-- The translation {lean}`fun x => heap x y z` is injective. -/
 theorem heap_left_injective (y z : α) : Function.Injective fun x => heap x y z := fun x w h => by
   simpa using congrArg (fun t => heap t z y) h
 
 end Heap
 
-/-- The heap of a group, with `heap x y z = x * y⁻¹ * z`. This is not an instance, so that the
-heap of `Gᵐᵒᵖ` is not ambiguous. -/
+/-- The heap of a group, with $`\operatorname{heap}(x, y, z) = x \cdot y^{-1} \cdot z`. This is not
+an instance, so that the heap of $`G^{mop}` is not ambiguous. -/
 abbrev ofGroup (G : Type*) [Group G] : Heap G where
   heap x y z := x * y⁻¹ * z
   heap_assoc x y z u v := by simp only [mul_assoc]
   heap_self_left x y := by simp
   heap_self_right x y := by simp
 
-/-- The heap operation of a group is `x * y⁻¹ * z`. -/
+/-- The heap operation of a group is $`x \cdot y^{-1} \cdot z`. -/
 theorem ofGroup_heap {G : Type*} [Group G] (x y z : G) :
     @heap G (ofGroup G) x y z = x * y⁻¹ * z :=
   (rfl)
@@ -118,7 +128,7 @@ variable [Heap α]
 open MulOpposite
 
 /-- The opposite heap, with the order of the three arguments reversed. It is the heap whose
-left translations are the right translations of `α`. -/
+left translations are the right translations of {lean}`α`. -/
 instance : Heap αᵐᵒᵖ where
   heap x y z := op (heap (unop z) (unop y) (unop x))
   heap_assoc x y z u v := by simp
@@ -135,8 +145,8 @@ theorem unop_heap (x y z : αᵐᵒᵖ) : unop (heap x y z) = heap (unop z) (uno
 
 end Opposite
 
-/-- The heap `α` with a chosen point `e`, as a separate type carrying the group structure in
-which `e` is the unit. -/
+/-- The heap {lean}`α` with a chosen point {lean}`e`, as a separate type carrying the group
+structure in which {lean}`e` is the unit. -/
 @[ext]
 structure PointedGroup (e : α) where
   /-- The element of the pointed group given by an element of the heap. -/
@@ -199,14 +209,16 @@ theorem ofPointedGroup_inv (x : PointedGroup e) :
     x⁻¹.ofPointedGroup = heap e x.ofPointedGroup e :=
   (rfl)
 
-/-- The group of a pointed heap: `x * y = heap x e y`, with unit `e` and inverse `heap e x e`. -/
+/-- The group of a pointed heap: $`x \cdot y = \operatorname{heap}(x, e, y)`, with unit {lean}`e`
+and inverse $`\operatorname{heap}(e, x, e)`. -/
 instance : Group (PointedGroup e) where
   mul_assoc x y z := by ext; simp
   one_mul x := by ext; simp
   mul_one x := by ext; simp
   inv_mul_cancel x := by ext; simp
 
-/-- The pointed group recovers the heap: `heap x y z = x * y⁻¹ * z` for every choice of point. -/
+/-- The pointed group recovers the heap: $`\operatorname{heap}(x, y, z) = x \cdot y^{-1} \cdot z`
+for every choice of point. -/
 theorem toPointedGroup_heap (x y z : α) :
     (toPointedGroup (heap x y z) : PointedGroup e) =
       toPointedGroup x * (toPointedGroup y)⁻¹ * toPointedGroup z := by
@@ -220,7 +232,9 @@ section PointChange
 
 variable [Heap α]
 
-/-- Changing the chosen point from `e` to `f`: the group isomorphism `x ↦ heap x e f`. -/
+/-- Changing the chosen point from {lean}`e` to {lean}`f`: the group isomorphism
+$`x \mapsto \operatorname{heap}(x, e, f)`.
+-/
 def pointedGroupEquiv (e f : α) : PointedGroup e ≃* PointedGroup f where
   toFun x := toPointedGroup (heap x.ofPointedGroup e f)
   invFun x := toPointedGroup (heap x.ofPointedGroup f e)
@@ -243,7 +257,7 @@ theorem pointedGroupEquiv_self (e : α) : pointedGroupEquiv e e = MulEquiv.refl 
   ext; simp
 
 /-- The change-of-point isomorphisms satisfy the cocycle law
-`heap (heap x e f) f g = heap x e g`. -/
+$`\operatorname{heap}(\operatorname{heap}(x, e, f), f, g) = \operatorname{heap}(x, e, g)`. -/
 @[simp]
 theorem pointedGroupEquiv_trans (e f g : α) :
     (pointedGroupEquiv e f).trans (pointedGroupEquiv f g) = pointedGroupEquiv e g := by

@@ -13,19 +13,23 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.GroupTheory.OrderOfElement.Basic
 public import TauCeti.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy-class operations, class sizes and centralizer orders
 
-Inversion of a group is compatible with conjugacy: `x` and `y` are conjugate exactly when `x⁻¹` and
-`y⁻¹` are (`TauCeti.isConj_inv_iff`). So inversion descends to the conjugacy classes, where it is an
-involution, recorded here as an `InvolutiveInv (ConjClasses G)` instance; `C⁻¹` is the class of the
-inverses of the members of `C`, and it has the same size as `C`. A class fixed by this involution is
-a **real** class (`TauCeti.IsRealClass`).
+Inversion of a group is compatible with conjugacy: $`x` and $`y` are conjugate exactly when
+$`x^{-1}` and $`y^{-1}` are ({forward}`TauCeti.isConj_inv_iff`). So inversion descends to the
+conjugacy classes, where it is an involution, recorded here as an {name}`InvolutiveInv` (on
+{name}`ConjClasses` of $`G`) instance; $`C^{-1}` is the class of the inverses of the members of
+$`C`, and it has the same size as $`C`. A class fixed by this involution is a *real* class
+({forward}`TauCeti.IsRealClass`).
 
-Powering likewise commutes with conjugation, so for a **monoid** `M` it too descends to the
-conjugacy classes: `ConjClasses.pow C j`, written `C ^ j`, is the class of the `j`-th powers of
-the members of `C`.
+Powering likewise commutes with conjugation, so for a *monoid* $`M` it too descends to the conjugacy
+classes: {forward}`ConjClasses.pow` applied to $`C` and $`j`, written $`C^j`, is the class of the
+$`j`-th powers of the members of $`C`.
 
 The size of a conjugacy class is the index of the centralizer
 of any of its members, and so divides the order of the group: the orbit-stabilizer theorem for the
@@ -34,105 +38,115 @@ conjugacy, with no finiteness assumption.
 
 ## Main statements
 
-* `TauCeti.isConj_inv_iff`: conjugacy is inherited by inverses in both directions.
-* `IsConj.zpow`: conjugacy is preserved by integer powers in a group.
-* `MulEquiv.natCard_centralizer_apply`: multiplicative equivalences preserve centralizer orders.
-* `IsConj.natCard_centralizer_eq`: conjugate elements have the same centralizer order.
-* `ConjClasses.natCard_centralizer_out`: a class representative has the original centralizer order.
-* `ConjClasses.inv_mk`: the inverse of the class of `g` is the class of `g⁻¹`.
-* `ConjClasses.conj_mem_carrier` and `ConjClasses.conj_inv_mem_carrier`: a conjugacy class is
-  closed under conjugation.
-* `TauCeti.IsRealClass`: a class containing an element conjugate to its own inverse, with
-  `TauCeti.isRealClass_iff_inv_eq` identifying it with being fixed by inversion.
-* `ConjClasses.ncard_carrier_inv` and `ConjClasses.card_carrier_inv`: a conjugacy
-  class and its inverse have the same size, in `Set.ncard` and in `Nat.card` form.
-* `ConjClasses.ncard_carrier_mk` and `ConjClasses.card_carrier_mk`: the size of a
-  conjugacy class is the index of the centralizer of any of its members, in `Set.ncard` and in
-  `Nat.card` form.
-* `ConjClasses.ncard_carrier_mk_prod` and `ConjClasses.card_carrier_mk_prod`: the class of
-  `(g, h)` in a product of groups has the product of the sizes of the classes of `g` and `h`, in
-  `Set.ncard` and in `Nat.card` form.
-* `ConjClasses.card_carrier_mk_pow`: a power coprime to the order of an element preserves the
-  size of its conjugacy class.
-* `ConjClasses.ncard_carrier_mk_of_mem_center`: the class of a central element is a single
+* {forward}`TauCeti.isConj_inv_iff`: conjugacy is inherited by inverses in both directions.
+* {forward}`IsConj.zpow`: conjugacy is preserved by integer powers in a group.
+* {forward}`MulEquiv.natCard_centralizer_apply`: multiplicative equivalences preserve centralizer
+  orders.
+* {forward}`IsConj.natCard_centralizer_eq`: conjugate elements have the same centralizer order.
+* {forward}`ConjClasses.natCard_centralizer_out`: a class representative has the original
+  centralizer order.
+* {forward}`ConjClasses.inv_mk`: the inverse of the class of $`g` is the class of $`g^{-1}`.
+* {forward}`ConjClasses.conj_mem_carrier` and {forward}`ConjClasses.conj_inv_mem_carrier`: a
+  conjugacy class is closed under conjugation.
+* {forward}`TauCeti.IsRealClass`: a class containing an element conjugate to its own inverse, with
+  {forward}`TauCeti.isRealClass_iff_inv_eq` identifying it with being fixed by inversion.
+* {forward}`ConjClasses.ncard_carrier_inv` and {forward}`ConjClasses.card_carrier_inv`: a conjugacy
+  class and its inverse have the same size, in {name}`Set.ncard` and in {name}`Nat.card` form.
+* {forward}`ConjClasses.ncard_carrier_mk` and {forward}`ConjClasses.card_carrier_mk`: the size of a
+  conjugacy class is the index of the centralizer of any of its members, in {name}`Set.ncard` and in
+  {name}`Nat.card` form.
+* {forward}`ConjClasses.ncard_carrier_mk_prod` and {forward}`ConjClasses.card_carrier_mk_prod`: the
+  class of $`(g, h)` in a product of groups has the product of the sizes of the classes of $`g` and
+  $`h`, in {name}`Set.ncard` and in {name}`Nat.card` form.
+* {forward}`ConjClasses.card_carrier_mk_pow`: a power coprime to the order of an element preserves
+  the size of its conjugacy class.
+* {forward}`ConjClasses.ncard_carrier_mk_of_mem_center`: the class of a central element is a single
   point.
-* `ConjClasses.card_carrier_mul_orderOf_dvd`: the class size times the order of a member
+* {forward}`ConjClasses.card_carrier_mul_orderOf_dvd`: the class size times the order of a member
   divides the order of the group, so the quotient below is an exact ratio.
-* `ConjClasses.card_div_card_carrier_mul_orderOf_pos`: for a finite group that ratio is positive.
-* `ConjClasses.card_div_card_carrier_mul_orderOf_eq_card_centralizer_div_orderOf`: that
+* {forward}`ConjClasses.card_div_card_carrier_mul_orderOf_pos`: for a finite group that ratio is
+  positive.
+* {forward}`ConjClasses.card_div_card_carrier_mul_orderOf_eq_card_centralizer_div_orderOf`: that
   quotient equals the order of the centralizer divided by the order of the member.
-* `ConjClasses.one_div_orderOf_div_card_div_card_carrier_mul_orderOf`: dividing `1 / orderOf σ`
-  by that quotient, in a division semiring of characteristic zero, leaves `#C / #G`.
-* `ConjClasses.ncard_carrier_mk_eq_card_filter` and
-  `ConjClasses.card_carrier_mk_eq_card_filter`: the size of a conjugacy class as the
-  cardinality of a `Finset`, which makes it computable.
-* `ConjClasses.card_carrier_dvd_card`: the size of a conjugacy class divides the order of
-  the group, with `ConjClasses.card_carrier_cast_ne_zero` the consequence that the size of
+* {forward}`ConjClasses.one_div_orderOf_div_card_div_card_carrier_mul_orderOf`: dividing
+  $`1 / \operatorname{orderOf}(\sigma)` by that quotient, in a division semiring of characteristic
+  zero, leaves $`\#C / \#G`.
+* {forward}`ConjClasses.ncard_carrier_mk_eq_card_filter` and
+  {forward}`ConjClasses.card_carrier_mk_eq_card_filter`: the size of a conjugacy class as the
+  cardinality of a {name}`Finset`, which makes it computable.
+* {forward}`ConjClasses.card_carrier_dvd_card`: the size of a conjugacy class divides the order of
+  the group, with {forward}`ConjClasses.card_carrier_cast_ne_zero` the consequence that the size of
   a class is nonzero in any semiring where the group order is, and
-  `ConjClasses.card_carrier_div_card_ne_zero` the nonvanishing of `#C / #G` for a finite group.
-* `ConjClasses.mem_carrier_iff_of_isConj`: conjugate elements lie in the same conjugacy classes.
-* `ConjClasses.mk_out`: the class of the chosen representative of a class is that class.
-* `ConjClasses.mk_one_eq_mk_iff`: the class of `1` contains only `1`.
-* `ConjClasses.pow`: the power operation itself, with `C ^ j` its notation.
-* `ConjClasses.mem_pow_iff`: an element lies in `C ^ j` exactly when it is a
-  `j`-th power of a member of `C`, with `ConjClasses.mk_pow` the computation rule.
-* `ConjClasses.pow_zero`, `ConjClasses.pow_one` and
-  `ConjClasses.pow_mul`: the identity and composition laws for that power.
-* `ConjClasses.map_mk`: the computation rule for `ConjClasses.map` on representatives,
-  with `ConjClasses.map_pow` the consequence that the power is natural in the monoid, and
-  `ConjClasses.carrier_map_of_surjective` the carrier of the image under a surjective
-  homomorphism of groups.
-* `ConjClasses.map_coeHom_injective`: the conjugacy classes of units inject into the conjugacy
-  classes of the monoid.
-* `MulEquiv.conjClassesEquiv`: a multiplicative equivalence induces an equivalence of
+  {forward}`ConjClasses.card_carrier_div_card_ne_zero` the nonvanishing of $`\#C / \#G` for a finite
+  group.
+* {forward}`ConjClasses.mem_carrier_iff_of_isConj`: conjugate elements lie in the same conjugacy
+  classes.
+* {forward}`ConjClasses.mk_out`: the class of the chosen representative of a class is that class.
+* {forward}`ConjClasses.mk_one_eq_mk_iff`: the class of $`1` contains only $`1`.
+* {forward}`ConjClasses.pow`: the power operation itself, with $`C^j` its notation.
+* {forward}`ConjClasses.mem_pow_iff`: an element lies in $`C^j` exactly when it is a
+  $`j`-th power of a member of $`C`, with {forward}`ConjClasses.mk_pow` the computation rule.
+* {forward}`ConjClasses.pow_zero`, {forward}`ConjClasses.pow_one` and
+  {forward}`ConjClasses.pow_mul`: the identity and composition laws for that power.
+* {forward}`ConjClasses.map_mk`: the computation rule for {name}`ConjClasses.map` on
+  representatives, with {forward}`ConjClasses.map_pow` the consequence that the power is natural in
+  the monoid, and {forward}`ConjClasses.carrier_map_of_surjective` the carrier of the image under a
+  surjective homomorphism of groups.
+* {forward}`ConjClasses.map_coeHom_injective`: the conjugacy classes of units inject into the
+  conjugacy classes of the monoid.
+* {forward}`MulEquiv.conjClassesEquiv`: a multiplicative equivalence induces an equivalence of
   conjugacy classes, compatible with representatives, powers, inversion, composition, and
   multiplicative automorphisms acting on conjugacy classes.
-* `MulEquiv.ncard_carrier_conjClassesEquiv` and `MulEquiv.card_carrier_conjClassesEquiv`: that
-  equivalence preserves the size of a class, in `Set.ncard` and in `Nat.card` form.
-* `MulEquiv.ncard_carrier_mk_apply` and `MulEquiv.card_carrier_mk_apply`: a multiplicative
-  equivalence preserves the size of the conjugacy class of an element.
-* `MulEquiv.isConj_apply_iff`: a multiplicative equivalence preserves and reflects conjugacy.
-* `MulAut.smul_conjClasses_mk`: an automorphism acts on a conjugacy class by
+* {forward}`MulEquiv.ncard_carrier_conjClassesEquiv` and
+  {forward}`MulEquiv.card_carrier_conjClassesEquiv`: that equivalence preserves the size of a class,
+  in {name}`Set.ncard` and in {name}`Nat.card` form.
+* {forward}`MulEquiv.ncard_carrier_mk_apply` and {forward}`MulEquiv.card_carrier_mk_apply`: a
+  multiplicative equivalence preserves the size of the conjugacy class of an element.
+* {forward}`MulEquiv.isConj_apply_iff`: a multiplicative equivalence preserves and reflects
+  conjugacy.
+* {forward}`MulAut.smul_conjClasses_mk`: an automorphism acts on a conjugacy class by
   mapping its representative; inner automorphisms fix every class.
-* `ConjClasses.mk_ne_mk_of_orderOf_ne`: elements of different orders lie in different conjugacy
-  classes.
-* `List.pairwise_not_isConj_of_nodup_map`: a list on which a class invariant takes pairwise
+* {forward}`ConjClasses.mk_ne_mk_of_orderOf_ne`: elements of different orders lie in different
+  conjugacy classes.
+* {forward}`List.pairwise_not_isConj_of_nodup_map`: a list on which a class invariant takes pairwise
   distinct values is pairwise nonconjugate.
-* `Subgroup.eq_centralizer_of_card_le_card_mul_ncard`,
-  `Subgroup.index_centralizer_eq_ncard_of_card_le_card_mul_ncard` and
-  `ConjClasses.carrier_mk_eq_of_card_le_card_mul_ncard`: a subgroup `H` of the centralizer of `x`
-  and a set `s` of conjugates of `x` with `|G| ≤ |H| · |s|` are the centralizer and the class
-  of `x`.
+* {forward}`Subgroup.eq_centralizer_of_card_le_card_mul_ncard`,
+  {forward}`Subgroup.index_centralizer_eq_ncard_of_card_le_card_mul_ncard` and
+  {forward}`ConjClasses.carrier_mk_eq_of_card_le_card_mul_ncard`: a subgroup $`H` of the centralizer
+  of $`x` and a set $`s` of conjugates of $`x` with $`|G| \le |H| \cdot |s|` are the centralizer and
+  the class of $`x`.
 
-The automorphism action lemmas are in the `MulAut` namespace, so dot notation applies:
-`φ.smul_conjClasses_mk x` computes on a representative,
-`φ.smul_conjClasses_pow C n` handles powers, and
-`φ.smul_conjClasses_inv C` handles inversion.
+The automorphism action lemmas are in the {name}`MulAut` namespace, so dot notation applies:
+{forward}`MulAut.smul_conjClasses_mk` applied to φ and $`x` computes on a representative,
+{forward}`MulAut.smul_conjClasses_pow` applied to φ, $`C` and $`n` handles powers, and
+{forward}`MulAut.smul_conjClasses_inv` applied to φ and $`C` handles inversion.
 The representative and power formulas apply to monoids; the inversion formula and
 triviality of the inner action require a group.
 
 ## Implementation notes
 
-The inversion is an instance rather than a plain function so that the notation `C⁻¹`, the
-involutivity lemma `inv_inv` and the reindexing equivalence `Equiv.inv` are all available for
-conjugacy classes. Powering is instead a named definition `ConjClasses.pow` with a `Pow` instance
-delegating to it, so that `C.pow j` and the notation `C ^ j` are the same function;
-the lemmas below are all stated in the `^` form. There is still no
-multiplication on `ConjClasses M` — `Pow (ConjClasses M) ℕ` is a bare power operation, not the
-`npow` field of a monoid structure, and none of the lemmas here presuppose one.
+The inversion is an instance rather than a plain function so that the notation $`C^{-1}`, the
+involutivity lemma {name}`inv_inv` and the reindexing equivalence {name}`Equiv.inv` are all
+available for conjugacy classes. Powering is instead a named definition {forward}`ConjClasses.pow`
+with a {name}`Pow` instance delegating to it, so that {forward}`ConjClasses.pow` applied to $`C` and
+$`j` and the notation $`C^j` are the same function; the lemmas below are all stated in the $`C^j`
+form. There is still no multiplication on {name}`ConjClasses` $`M` — the instance
+{forward}`ConjClasses.instPowNat` is a bare power operation, not the {name}`NPow.npow` field of a
+monoid structure, and none of the lemmas here presuppose one.
 
-The classes `C ^ j` are what the von Mangoldt sums of the Chebotarev density theorem range over.
-A `private` regression `pow_two_cyclicFour` checks the power operation in the cyclic group of
+The classes $`C^j` are what the von Mangoldt sums of the Chebotarev density theorem range over. A
+private regression {forward}`pow_two_cyclicFour` checks the power operation in the cyclic group of
 order four: a group of exponent two has no proper nonidentity square, so it cannot separate a
-correct power operation from one that collapses to the identity. This operation is *not* adapted
-from the Birkbeck–Brasca `chebotarev-density` development, which works with `ConjClasses.mk` and
-`Subgroup.zpowers` directly and never forms `C ^ j`.
+correct power operation from one that collapses to the identity. This operation is _not_ adapted
+from the Birkbeck–Brasca chebotarev-density development, which works with {name}`ConjClasses.mk` and
+{name}`Subgroup.zpowers` directly and never forms $`C^j`.
 
-The two arithmetic statements concern the quotient `#G / (#C * orderOf σ)`. The first says the
-division is exact — `#C` is the index of the centralizer of `σ`, and `orderOf σ` divides that
-centralizer's order, so their product divides `#G` — and the second evaluates the quotient as the
-centralizer's order over `orderOf σ`. Neither asserts that either side counts anything; a caller
-wanting a cardinality interpretation must supply it.
+The two arithmetic statements concern the quotient
+$`\#G / (\#C \cdot \operatorname{orderOf}(\sigma))`. The first says the division is exact — $`\#C`
+is the index of the centralizer of $`\sigma`, and $`\operatorname{orderOf}(\sigma)` divides that
+centralizer's order, so their product divides $`\#G` — and the second evaluates the quotient as the
+centralizer's order over $`\operatorname{orderOf}(\sigma)`. Neither asserts that either side counts
+anything; a caller wanting a cardinality interpretation must supply it.
 -/
 
 public section
@@ -143,12 +157,12 @@ variable {G : Type*} [Group G]
 
 /-- Conjugacy is inherited by inverses in both directions.
 
-Not `@[simp]`: Mathlib's `isConj_iff` is itself `simp`, so the left-hand side simplifies to
-`∃ c, c * x⁻¹ * c⁻¹ = y⁻¹` and the simp normal form linter rejects the pair. -/
+Not {attr}`@[simp]`: Mathlib's {name}`isConj_iff` is itself {tactic}`simp`, so the left-hand side
+simplifies to {lean}`∃ c, c * x⁻¹ * c⁻¹ = y⁻¹` and the simp normal form linter rejects the pair. -/
 theorem isConj_inv_iff {x y : G} : IsConj x⁻¹ y⁻¹ ↔ IsConj x y := by
   simp only [IsConj, SemiconjBy.inv_right_iff]
 
-/-- **Inversion of conjugacy classes.** Inversion of the group respects conjugacy, so it descends
+/-- *Inversion of conjugacy classes.* Inversion of the group respects conjugacy, so it descends
 to the conjugacy classes; there it is an involution, because it is one on the group. -/
 instance instInvolutiveInvConjClasses : InvolutiveInv (ConjClasses G) where
   inv := Quotient.lift (fun g => ConjClasses.mk g⁻¹) fun _ _ h =>
@@ -178,7 +192,7 @@ namespace ConjClasses
 
 variable {G : Type*} [Group G]
 
-/-- The inverse of the conjugacy class of `g` is the conjugacy class of `g⁻¹`. -/
+/-- The inverse of the conjugacy class of {lean}`g` is the conjugacy class of $`g^{-1}`. -/
 @[simp]
 theorem inv_mk (g : G) : (ConjClasses.mk g)⁻¹ = ConjClasses.mk g⁻¹ :=
   (rfl)
@@ -206,26 +220,27 @@ theorem conj_inv_mem_carrier {C : ConjClasses G} {x : G} (hx : x ∈ C.carrier) 
     h⁻¹ * x * h ∈ C.carrier := by
   simpa using conj_mem_carrier hx h⁻¹
 
-/-- **A conjugacy class and its inverse have the same size**, inversion of the group restricting to
+/-- *A conjugacy class and its inverse have the same size*, inversion of the group restricting to
 a bijection between them.
 
-This is the `Set.ncard` form, which is the simp normal form: Mathlib's `Nat.card_coe_set_eq` is
-itself `simp`. See `ConjClasses.card_carrier_inv` for the `Nat.card` form. -/
+This is the {name}`Set.ncard` form, which is the simp normal form: Mathlib's
+{name}`Nat.card_coe_set_eq` is itself {tactic}`simp`. See {forward}`ConjClasses.card_carrier_inv`
+for the {name}`Nat.card` form. -/
 @[simp]
 theorem ncard_carrier_inv (C : ConjClasses G) :
     Set.ncard (C⁻¹).carrier = Set.ncard C.carrier :=
   Nat.card_congr ((Equiv.inv G).subtypeEquiv fun _ => mem_carrier_inv_iff)
 
-/-- **A conjugacy class and its inverse have the same size**, in `Nat.card` form.
+/-- *A conjugacy class and its inverse have the same size*, in {name}`Nat.card` form.
 
-Not `@[simp]`: Mathlib's `Nat.card_coe_set_eq` is itself `simp`, so the left-hand side simplifies
-to `(C⁻¹).carrier.ncard` and the simp normal form linter rejects the pair; that normalized form is
-`ConjClasses.ncard_carrier_inv`. -/
+Not {attr}`@[simp]`: Mathlib's {name}`Nat.card_coe_set_eq` is itself {tactic}`simp`, so the
+left-hand side simplifies to {lean}`(C⁻¹).carrier.ncard` and the simp normal form linter rejects the
+pair; that normalized form is {name}`ConjClasses.ncard_carrier_inv`. -/
 theorem card_carrier_inv (C : ConjClasses G) : Nat.card (C⁻¹).carrier = Nat.card C.carrier :=
   ncard_carrier_inv C
 
-/-- **The size of a conjugacy class is the index of the centralizer of any of its members.** The
-class is the orbit of `g` under the conjugation action and the centralizer is the stabilizer, so
+/-- *The size of a conjugacy class is the index of the centralizer of any of its members.* The class
+is the orbit of {lean}`g` under the conjugation action and the centralizer is the stabilizer, so
 this is the orbit-stabilizer theorem. -/
 theorem ncard_carrier_mk (g : G) :
     (ConjClasses.mk g).carrier.ncard = (Subgroup.centralizer {g}).index := by
@@ -234,7 +249,7 @@ theorem ncard_carrier_mk (g : G) :
   exact ((MulAction.stabilizer (ConjAct G) g).index_comap_of_surjective
     (f := ConjAct.toConjAct.toMonoidHom) ConjAct.toConjAct.surjective).symm
 
-/-- **The conjugacy class of a central element is a single point**: nothing moves it. -/
+/-- *The conjugacy class of a central element is a single point*: nothing moves it. -/
 @[simp]
 theorem ncard_carrier_mk_of_mem_center {M : Type*} [Monoid M] {g : M}
     (hg : g ∈ Submonoid.center M) : (ConjClasses.mk g).carrier.ncard = 1 := by
@@ -242,19 +257,19 @@ theorem ncard_carrier_mk_of_mem_center {M : Type*} [Monoid M] {g : M}
   intro x hx
   exact (mk_eq_mk_iff_isConj.mp (mem_carrier_iff_mk_eq.mp hx)).eq_of_right_mem_center hg
 
-/-- **The size of a conjugacy class is the index of the centralizer of any of its members**, in
-`Nat.card` form.
+/-- *The size of a conjugacy class is the index of the centralizer of any of its members*, in
+{name}`Nat.card` form.
 
-Not `@[simp]`: Mathlib's `Nat.card_coe_set_eq` is itself `simp`, so the left-hand side simplifies
-to `(ConjClasses.mk g).carrier.ncard` and the simp normal form linter rejects the pair; that
-normalized form is `ConjClasses.ncard_carrier_mk`. -/
+Not {attr}`@[simp]`: Mathlib's {name}`Nat.card_coe_set_eq` is itself {tactic}`simp`, so the
+left-hand side simplifies to {lean}`(ConjClasses.mk g).carrier.ncard` and the simp normal form
+linter rejects the pair; that normalized form is {name}`ConjClasses.ncard_carrier_mk`. -/
 theorem card_carrier_mk (g : G) :
     Nat.card (ConjClasses.mk g).carrier = (Subgroup.centralizer {g}).index := by
   rw [Nat.card_coe_set_eq, ncard_carrier_mk]
 
-/-- **The size of a conjugacy class in a product is the product of the sizes.** The centralizer of
-`(g, h)` in `G × H` is the product of the centralizers of `g` and `h`. See
-`ConjClasses.card_carrier_mk_prod` for the `Nat.card` form. -/
+/-- *The size of a conjugacy class in a product is the product of the sizes.* The centralizer of
+$`(g, h)` in $`G \times H` is the product of the centralizers of {lean}`g` and {lean}`h`. See
+{forward}`ConjClasses.card_carrier_mk_prod` for the {name}`Nat.card` form. -/
 theorem ncard_carrier_mk_prod {H : Type*} [Group H] (g : G) (h : H) :
     (ConjClasses.mk (g, h)).carrier.ncard =
       (ConjClasses.mk g).carrier.ncard * (ConjClasses.mk h).carrier.ncard := by
@@ -264,15 +279,15 @@ theorem ncard_carrier_mk_prod {H : Type*} [Group H] (g : G) (h : H) :
     simp [Subgroup.mem_centralizer_singleton_iff, Subgroup.mem_prod, Prod.commute_iff]
   rw [ncard_carrier_mk, ncard_carrier_mk, ncard_carrier_mk, hcent, Subgroup.index_prod]
 
-/-- **The size of a conjugacy class in a product is the product of the sizes**, in `Nat.card`
-form; the `Set.ncard` form is `ConjClasses.ncard_carrier_mk_prod`. -/
+/-- *The size of a conjugacy class in a product is the product of the sizes*, in {name}`Nat.card`
+form; the {name}`Set.ncard` form is {name}`ConjClasses.ncard_carrier_mk_prod`. -/
 theorem card_carrier_mk_prod {H : Type*} [Group H] (g : G) (h : H) :
     Nat.card (ConjClasses.mk (g, h)).carrier =
       Nat.card (ConjClasses.mk g).carrier * Nat.card (ConjClasses.mk h).carrier := by
   simpa only [Nat.card_coe_set_eq] using ncard_carrier_mk_prod g h
 
 /-- Raising an element to a power coprime to its order preserves the size of its conjugacy class.
-The statement also covers infinite groups, using `Nat.card`. -/
+The statement also covers infinite groups, using {name}`Nat.card`. -/
 theorem card_carrier_mk_pow (g : G) {n : ℕ}
     (hn : (orderOf g).Coprime n) :
     Nat.card (ConjClasses.mk (g ^ n)).carrier = Nat.card (ConjClasses.mk g).carrier := by
@@ -284,9 +299,9 @@ theorem card_carrier_mk_pow (g : G) {n : ℕ}
     ← Subgroup.zpowers_eq_closure, hzpowers, Subgroup.zpowers_eq_closure,
     Subgroup.centralizer_closure]
 
-/-- **The size of a conjugacy class as a `Finset` cardinality**: the members of the class of `g`
-are the elements of the monoid whose class is that of `g`, so in a finite monoid with decidable
-equality the class size is a count that can be evaluated. -/
+/-- *The size of a conjugacy class as a {name}`Finset` cardinality*: the members of the class of
+{lean}`g` are the elements of the monoid whose class is that of {lean}`g`, so in a finite monoid
+with decidable equality the class size is a count that can be evaluated. -/
 @[simp]
 theorem ncard_carrier_mk_eq_card_filter {M : Type*} [Monoid M] [Fintype M] [DecidableEq M]
     (g : M) :
@@ -297,15 +312,15 @@ theorem ncard_carrier_mk_eq_card_filter {M : Type*} [Monoid M] [Fintype M] [Deci
   ext x
   simp [mem_carrier_iff_mk_eq]
 
-/-- The size of a conjugacy class as a computable `Finset` cardinality, in `Nat.card` form.
-See `ncard_carrier_mk_eq_card_filter` for the `simp` normal form. -/
+/-- The size of a conjugacy class as a computable {name}`Finset` cardinality, in {name}`Nat.card`
+form. See {name}`ncard_carrier_mk_eq_card_filter` for the {tactic}`simp` normal form. -/
 theorem card_carrier_mk_eq_card_filter {M : Type*} [Monoid M] [Fintype M] [DecidableEq M]
     (g : M) :
     Nat.card (ConjClasses.mk g).carrier =
       {x ∈ (Finset.univ : Finset M) | ConjClasses.mk x = ConjClasses.mk g}.card := by
   rw [Nat.card_coe_set_eq, ncard_carrier_mk_eq_card_filter]
 
-/-- **The size of a conjugacy class divides the order of the group**, being the index of a
+/-- *The size of a conjugacy class divides the order of the group*, being the index of a
 centralizer. -/
 theorem card_carrier_dvd_card (C : ConjClasses G) : Nat.card C.carrier ∣ Nat.card G := by
   obtain ⟨x, rfl⟩ := exists_rep C
@@ -317,7 +332,7 @@ theorem card_carrier_cast_ne_zero {R : Type*} [Semiring R] (C : ConjClasses G)
     (h : (Nat.card G : R) ≠ 0) : (Nat.card C.carrier : R) ≠ 0 :=
   ne_zero_of_dvd_ne_zero h (Nat.cast_dvd_cast (card_carrier_dvd_card C))
 
-/-- The proportion `#C / #G` of a conjugacy class is nonzero in a division semiring whenever
+/-- The proportion $`\#C / \#G` of a conjugacy class is nonzero in a division semiring whenever
 the order of the group is nonzero there. -/
 theorem card_carrier_div_card_ne_zero {R : Type*} [DivisionSemiring R]
     (C : ConjClasses G) (hG : (Nat.card G : R) ≠ 0) :
@@ -328,16 +343,17 @@ end ConjClasses
 
 /-! ### Certifying a single centralizer and its class
 
-A subgroup `H` of the centralizer of `x` bounds the class of `x` above by `|G| / |H|`, and a set
-`s` of conjugates of `x` bounds it below by `|s|`. If `|G| ≤ |H| · |s|` the bounds meet. -/
+A subgroup $`H` of the centralizer of $`x` bounds the class of $`x` above by $`|G| / |H|`, and a set
+$`s` of conjugates of $`x` bounds it below by $`|s|`. If $`|G| \le |H| \cdot |s|` the bounds meet.
+-/
 
 namespace Subgroup
 
 variable {G : Type*} [Group G] [Finite G] {H : Subgroup G} {x : G} {s : Set G}
 
-/-- **The size of a class from a subgroup of the centralizer and a set of conjugates.** If `H`
-centralizes `x`, every element of `s` is conjugate to `x`, and `|G| ≤ |H| · |s|`, then the class
-of `x` has exactly `|s|` elements. -/
+/-- *The size of a class from a subgroup of the centralizer and a set of conjugates.* If {lean}`H`
+centralizes {lean}`x`, every element of {lean}`s` is conjugate to {lean}`x`, and
+$`|G| \le |H| \cdot |s|`, then the class of {lean}`x` has exactly $`|s|` elements. -/
 theorem index_centralizer_eq_ncard_of_card_le_card_mul_ncard (hH : H ≤ centralizer {x})
     (hs : s ⊆ (ConjClasses.mk x).carrier) (hcard : Nat.card G ≤ Nat.card H * s.ncard) :
     (centralizer {x}).index = s.ncard := by
@@ -348,9 +364,9 @@ theorem index_centralizer_eq_ncard_of_card_le_card_mul_ncard (hH : H ≤ central
     exact hcard.trans (Nat.mul_le_mul_right _ (card_le_of_le hH))
   exact Nat.le_of_mul_le_mul_left hle Nat.card_pos
 
-/-- **Recognizing a centralizer by its order.** If `H` centralizes `x`, every element of `s` is
-conjugate to `x`, and `|G| ≤ |H| · |s|`, then `H` is the whole centralizer of `x`. In particular
-the centralizer has the order of `H`. -/
+/-- *Recognizing a centralizer by its order.* If {lean}`H` centralizes {lean}`x`, every element of
+{lean}`s` is conjugate to {lean}`x`, and $`|G| \le |H| \cdot |s|`, then {lean}`H` is the whole
+centralizer of {lean}`x`. In particular the centralizer has the order of {lean}`H`. -/
 theorem eq_centralizer_of_card_le_card_mul_ncard (hH : H ≤ centralizer {x})
     (hs : s ⊆ (ConjClasses.mk x).carrier) (hcard : Nat.card G ≤ Nat.card H * s.ncard) :
     H = centralizer {x} := by
@@ -364,8 +380,9 @@ end Subgroup
 
 namespace ConjClasses
 
-/-- **Recognizing a conjugacy class by its size.** If `H` centralizes `x`, every element of `s`
-is conjugate to `x`, and `|G| ≤ |H| · |s|`, then `s` is the whole conjugacy class of `x`. -/
+/-- *Recognizing a conjugacy class by its size.* If {lean}`H` centralizes {lean}`x`, every element
+of {lean}`s` is conjugate to {lean}`x`, and $`|G| \le |H| \cdot |s|`, then {lean}`s` is the whole
+conjugacy class of {lean}`x`. -/
 theorem carrier_mk_eq_of_card_le_card_mul_ncard {G : Type*} [Group G] [Finite G]
     {H : Subgroup G} {x : G} {s : Set G}
     (hH : H ≤ Subgroup.centralizer {x}) (hs : s ⊆ (ConjClasses.mk x).carrier)
@@ -379,11 +396,11 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- **A real conjugacy class**: one containing an element conjugate to its own inverse. -/
+/-- *A real conjugacy class*: one containing an element conjugate to its own inverse. -/
 def IsRealClass (C : ConjClasses G) : Prop :=
   ∃ g : G, ConjClasses.mk g = C ∧ IsConj g g⁻¹
 
-/-- **A class is real exactly when inversion fixes it.** -/
+/-- *A class is real exactly when inversion fixes it.* -/
 @[simp]
 theorem isRealClass_iff_inv_eq {C : ConjClasses G} : IsRealClass C ↔ C⁻¹ = C := by
   constructor
@@ -397,7 +414,7 @@ theorem isRealClass_iff_inv_eq {C : ConjClasses G} : IsRealClass C ↔ C⁻¹ = 
 
 -- Not a `simp` lemma: `isRealClass_iff_inv_eq` and `ConjClasses.inv_mk` already rewrite the
 -- left-hand side to `ConjClasses.mk g⁻¹ = ConjClasses.mk g`, so tagging it makes `simpNF` fail.
-/-- The class of `g` is real exactly when `g` is conjugate to `g⁻¹`. -/
+/-- The class of {lean}`g` is real exactly when {lean}`g` is conjugate to $`g^{-1}`. -/
 theorem isRealClass_mk_iff {g : G} : IsRealClass (ConjClasses.mk g) ↔ IsConj g g⁻¹ := by
   rw [isRealClass_iff_inv_eq, ConjClasses.inv_mk, ConjClasses.mk_eq_mk_iff_isConj]
   exact ⟨IsConj.symm, IsConj.symm⟩
@@ -408,12 +425,13 @@ end TauCeti
 
 namespace ConjClasses
 
-/-- **The size of a conjugacy class times the order of a member divides the order of the group.**
+/-- *The size of a conjugacy class times the order of a member divides the order of the group.*
 
-For a *finite* group this is what makes `Nat.card G / (Nat.card C.carrier * orderOf σ)` an exact
-ratio rather than a truncated division, which
-`card_div_card_carrier_mul_orderOf_eq_card_centralizer_div_orderOf` then evaluates. No finiteness
-is assumed here: for an infinite group `Nat.card G` is `0`, and every natural number divides `0`. -/
+For a _finite_ group this is what makes {lean}`Nat.card G / (Nat.card C.carrier * orderOf σ)` an
+exact ratio rather than a truncated division, which
+{forward}`card_div_card_carrier_mul_orderOf_eq_card_centralizer_div_orderOf` then evaluates. No
+finiteness is assumed here: for an infinite group {lean}`Nat.card G` is $`0`, and every natural
+number divides $`0`. -/
 theorem card_carrier_mul_orderOf_dvd {G : Type*} [Group G] (C : ConjClasses G) (σ : G)
     (hσ : σ ∈ C.carrier) :
     Nat.card C.carrier * orderOf σ ∣ Nat.card G := by
@@ -423,12 +441,14 @@ theorem card_carrier_mul_orderOf_dvd {G : Type*} [Group G] (C : ConjClasses G) (
     (Subgroup.mem_centralizer_singleton_iff.mpr rfl)
   exact ⟨k, by rw [card_carrier_mk, mul_assoc, ← hk, Subgroup.index_mul_card]⟩
 
-/-- **That quotient is positive.** For a finite group the class size times the order of a member
-divides the group order and both are positive, so the ratio `Nat.card G / (#C.carrier * orderOf σ)`
-is a positive natural number rather than a truncation to zero.
+/-- *That quotient is positive.* For a finite group the class size times the order of a member
+divides the group order and both are positive, so the ratio
+{lean}`Nat.card G / (Nat.card C.carrier * orderOf σ)` is a positive natural number rather than a
+truncation to zero.
 
-Finiteness is needed, and not only for convenience: for an infinite `G` every one of
-`Nat.card G`, `Nat.card C.carrier` and `orderOf σ` may be `0`, and the quotient is then `0 / 0`. -/
+Finiteness is needed, and not only for convenience: for an infinite {lean}`G` every one of
+{lean}`Nat.card G`, {lean}`Nat.card C.carrier` and {lean}`orderOf σ` may be $`0`, and the quotient
+is then $`0 / 0`. -/
 theorem card_div_card_carrier_mul_orderOf_pos {G : Type*} [Group G] [Finite G]
     (C : ConjClasses G) (σ : G) (hσ : σ ∈ C.carrier) :
     0 < Nat.card G / (Nat.card C.carrier * orderOf σ) :=
@@ -436,14 +456,15 @@ theorem card_div_card_carrier_mul_orderOf_pos {G : Type*} [Group G] [Finite G]
   Nat.div_pos (Nat.le_of_dvd Nat.card_pos (C.card_carrier_mul_orderOf_dvd σ hσ))
     (Nat.mul_pos Nat.card_pos (orderOf_pos σ))
 
-/-- **That quotient in closed form.** Dividing the order of the group by the class size times the
+/-- *That quotient in closed form.* Dividing the order of the group by the class size times the
 order of a member leaves the order of the centralizer divided by that same order.
 
-`hindex` is what lets the centralizer's index cancel from both sides; it holds automatically when
-`G` is finite. The statement is an equality of `Nat.div` values, and no more: for a finite `G` both
-divisions are exact and it reads as an equality of ratios, but `hindex` alone does not give that.
-An infinite abelian group with an element of infinite order satisfies `hindex` while `Nat.card G`,
-the centralizer's cardinality and `orderOf σ` are all `0`, and the identity is then `0 / 0`. -/
+{lean}`hindex` is what lets the centralizer's index cancel from both sides; it holds automatically
+when {lean}`G` is finite. The statement is an equality of {name}`Nat.div` values, and no more: for a
+finite {lean}`G` both divisions are exact and it reads as an equality of ratios, but {lean}`hindex`
+alone does not give that. An infinite abelian group with an element of infinite order satisfies
+{lean}`hindex` while {lean}`Nat.card G`, the centralizer's cardinality and {lean}`orderOf σ` are all
+$`0`, and the identity is then $`0 / 0`. -/
 theorem card_div_card_carrier_mul_orderOf_eq_card_centralizer_div_orderOf {G : Type*} [Group G]
     (C : ConjClasses G) (σ : G) (hσ : σ ∈ C.carrier)
     (hindex : (Subgroup.centralizer {σ}).index ≠ 0) :
@@ -454,11 +475,11 @@ theorem card_div_card_carrier_mul_orderOf_eq_card_centralizer_div_orderOf {G : T
   rw [card_carrier_mk, ← Subgroup.index_mul_card (Subgroup.centralizer {σ}),
     Nat.mul_div_mul_left _ _ (Nat.pos_of_ne_zero hindex)]
 
-/-- **Dividing `1 / orderOf σ` by that quotient leaves `#C / #G`.** Since
-`#C.carrier * orderOf σ` divides `#G`, the quotient casts to the exact ratio, and in a division
-semiring of characteristic zero
-`(1 / orderOf σ) / (#G / (#C.carrier * orderOf σ)) = #C.carrier / #G`.
-For infinite groups both sides vanish because `Nat.card G = 0`. -/
+/-- *Dividing {lean}`1 / orderOf σ` by that quotient leaves $`\#C / \#G`.* Since
+{lean}`Nat.card C.carrier * orderOf σ` divides $`\#G`, the quotient casts to the exact ratio, and in
+a division semiring of characteristic zero
+{lean}`(1 / orderOf σ : K) / ((Nat.card G / (Nat.card C.carrier * orderOf σ) : ℕ) : K) = Nat.card C.carrier / Nat.card G`.
+For infinite groups both sides vanish because {lean}`Nat.card G = 0`. -/
 theorem one_div_orderOf_div_card_div_card_carrier_mul_orderOf {G : Type*} [Group G]
     {K : Type*} [DivisionSemiring K] [CharZero K] (C : ConjClasses G) (σ : G)
     (hσ : σ ∈ C.carrier) :
@@ -488,7 +509,7 @@ theorem mk_out {M : Type*} [Monoid M] (C : ConjClasses M) : ConjClasses.mk C.out
   -- `ConjClasses M` is the quotient by `IsConj.setoid M`, whose class map is `ConjClasses.mk`.
   Quotient.out_eq C
 
-/-- The class of `1` is the class of `x` exactly when `x = 1`. -/
+/-- The class of $`1` is the class of {lean}`x` exactly when $`x = 1`. -/
 @[simp]
 theorem mk_one_eq_mk_iff {M : Type*} [Monoid M] {x : M} :
     ConjClasses.mk 1 = ConjClasses.mk x ↔ x = 1 := by
@@ -498,17 +519,17 @@ theorem mk_one_eq_mk_iff {M : Type*} [Monoid M] {x : M} :
 
 variable {M : Type*} [Monoid M]
 
-/-- **The `j`-th power of a conjugacy class.** Powering respects conjugacy (`IsConj.pow`), so it
-descends to the conjugacy classes of a monoid: `C.pow j` is the class of the `j`-th powers of the
-members of `C`. The `Pow` instance below spells it `C ^ j`, which is the form every lemma here
-is stated in. -/
+/-- *The {lean}`j`-th power of a conjugacy class.* Powering respects conjugacy ({name}`IsConj.pow`),
+so it descends to the conjugacy classes of a monoid: {lean}`C.pow j` is the class of the
+{lean}`j`-th powers of the members of {lean}`C`. The {name}`Pow` instance below spells it $`C^j`,
+which is the form every lemma here is stated in. -/
 def pow (C : ConjClasses M) (j : ℕ) : ConjClasses M :=
   Quotient.map (· ^ j) (fun _ _ h ↦ IsConj.pow j h) C
 
 instance instPowNat : Pow (ConjClasses M) ℕ :=
   ⟨pow⟩
 
-/-- The `j`-th power of the class of `a` is the class of `a ^ j`. -/
+/-- The {lean}`j`-th power of the class of {lean}`a` is the class of $`a^j`. -/
 @[simp]
 theorem mk_pow (a : M) (j : ℕ) : ConjClasses.mk a ^ j = ConjClasses.mk (a ^ j) := by
   -- `pow` is sealed, so this is no longer `rfl`: a theorem exported from this module may only
@@ -518,7 +539,7 @@ theorem mk_pow (a : M) (j : ℕ) : ConjClasses.mk a ^ j = ConjClasses.mk (a ^ j)
   rw [pow]
   exact Quotient.map_mk _ _ _
 
-/-- An element lies in `C ^ j` exactly when it is a `j`-th power of a member of `C`. -/
+/-- An element lies in $`C^j` exactly when it is a {lean}`j`-th power of a member of {lean}`C`. -/
 @[simp]
 theorem mem_pow_iff {C : ConjClasses M} {τ : M} {j : ℕ} :
     τ ∈ (C ^ j).carrier ↔ ∃ σ ∈ C.carrier, σ ^ j = τ := by
@@ -531,7 +552,7 @@ theorem mem_pow_iff {C : ConjClasses M} {τ : M} {j : ℕ} :
   exact ⟨c * a * ↑c⁻¹, IsConj.symm ⟨c, Units.mk_semiconjBy c a⟩,
     by rw [Units.conj_pow, hc.eq, Units.mul_inv_cancel_right]⟩
 
-/-- The zeroth power of any conjugacy class is the class of `1`. -/
+/-- The zeroth power of any conjugacy class is the class of $`1`. -/
 @[simp]
 theorem pow_zero (C : ConjClasses M) : C ^ 0 = 1 := by
   obtain ⟨a, rfl⟩ := exists_rep C
@@ -543,17 +564,18 @@ theorem pow_one (C : ConjClasses M) : C ^ 1 = C := by
   obtain ⟨a, rfl⟩ := exists_rep C
   rw [mk_pow, _root_.pow_one]
 
-/-- Iterated powers compose: raising `C ^ i` to the `j`-th power gives `C ^ (i * j)`. Tagged
-`@[simp]` because the single power is the normal form: it rewrites towards `C ^ (i * j)`, which
-is the direction the rest of this API (`pow_zero`, `pow_one`, `mk_pow`) already normalises to.
-Note this is the mirror image of Mathlib's root-level `pow_mul`, which orients the equation the
-other way for monoid elements. -/
+/-- Iterated powers compose: raising $`C^i` to the {lean}`j`-th power gives $`C^{i \cdot j}`. Tagged
+{attr}`@[simp]` because the single power is the normal form: it rewrites towards $`C^{i \cdot j}`,
+which is the direction the rest of this API ({name}`pow_zero`, {name}`pow_one`, {name}`mk_pow`)
+already normalises to. Note this is the mirror image of Mathlib's root-level {name}`pow_mul`, which
+orients the equation the other way for monoid elements. -/
 @[simp]
 theorem pow_mul (C : ConjClasses M) (i j : ℕ) : (C ^ i) ^ j = C ^ (i * j) := by
   obtain ⟨a, rfl⟩ := exists_rep C
   rw [mk_pow, mk_pow, mk_pow, _root_.pow_mul]
 
-/-- The image of the class of `a` under `ConjClasses.map f` is the class of `f a`. -/
+/-- The image of the class of {lean}`a` under {lean}`ConjClasses.map f` is the class of {lean}`f a`.
+-/
 -- Mathlib defines `ConjClasses.map` as a `Quotient.lift` and provides no computation rule for it,
 -- so this reduction is stated here once and every naturality statement below rewrites with it.
 @[simp]
@@ -636,7 +658,8 @@ theorem conjClassesEquiv_refl :
 
 /-- A multiplicative equivalence preserves and reflects conjugacy.
 
-Not `@[simp]`: Mathlib's `isConj_iff` is itself `simp` and rewrites the left-hand side first. -/
+Not {attr}`@[simp]`: Mathlib's {name}`isConj_iff` is itself {tactic}`simp` and rewrites the
+left-hand side first. -/
 theorem isConj_apply_iff (e : M ≃* N) {a b : M} : IsConj (e a) (e b) ↔ IsConj a b :=
   ⟨fun h => by simpa using e.symm.toMonoidHom.map_isConj h, e.toMonoidHom.map_isConj⟩
 
@@ -676,8 +699,8 @@ theorem conjClassesEquiv_inv {G H : Type*} [Group G] [Group H] (e : G ≃* H)
   simp
 
 /-- An equivalence induced on conjugacy classes preserves the size of a class: the carrier of the
-image is the image of the carrier under the bijection `e`. See
-`MulEquiv.card_carrier_conjClassesEquiv` for the `Nat.card` form. -/
+image is the image of the carrier under the bijection {lean}`e`. See
+{forward}`MulEquiv.card_carrier_conjClassesEquiv` for the {name}`Nat.card` form. -/
 @[simp]
 theorem ncard_carrier_conjClassesEquiv (e : M ≃* N) (C : ConjClasses M) :
     (e.conjClassesEquiv C).carrier.ncard = C.carrier.ncard := by
@@ -689,27 +712,28 @@ theorem ncard_carrier_conjClassesEquiv (e : M ≃* N) (C : ConjClasses M) :
   simp only [ConjClasses.mem_carrier_iff_mk_eq, ConjClasses.mk_eq_mk_iff_isConj, isConj_apply_iff,
     Set.mem_image, e.injective.eq_iff, exists_eq_right]
 
-/-- An equivalence induced on conjugacy classes preserves the size of a class, in `Nat.card` form.
+/-- An equivalence induced on conjugacy classes preserves the size of a class, in {name}`Nat.card`
+form.
 
-Not `@[simp]`: Mathlib's `Nat.card_coe_set_eq` is itself `simp`, so the left-hand side simplifies
-to `(e.conjClassesEquiv C).carrier.ncard`; that normalized form is
-`MulEquiv.ncard_carrier_conjClassesEquiv`. -/
+Not {attr}`@[simp]`: Mathlib's {name}`Nat.card_coe_set_eq` is itself {tactic}`simp`, so the
+left-hand side simplifies to {lean}`(e.conjClassesEquiv C).carrier.ncard`; that normalized form is
+{name}`MulEquiv.ncard_carrier_conjClassesEquiv`. -/
 theorem card_carrier_conjClassesEquiv (e : M ≃* N) (C : ConjClasses M) :
     Nat.card (e.conjClassesEquiv C).carrier = Nat.card C.carrier := by
   simpa only [Nat.card_coe_set_eq] using ncard_carrier_conjClassesEquiv e C
 
 /-- A multiplicative equivalence preserves the size of the conjugacy class of an element. This is
-the form `MulEquiv.ncard_carrier_conjClassesEquiv` takes after `MulEquiv.conjClassesEquiv_mk`
-rewrites `e.conjClassesEquiv (ConjClasses.mk a)`. See `MulEquiv.card_carrier_mk_apply` for the
-`Nat.card` form. -/
+the form {name}`MulEquiv.ncard_carrier_conjClassesEquiv` takes after
+{name}`MulEquiv.conjClassesEquiv_mk` rewrites {lean}`e.conjClassesEquiv (ConjClasses.mk a)`. See
+{forward}`MulEquiv.card_carrier_mk_apply` for the {name}`Nat.card` form. -/
 @[simp]
 theorem ncard_carrier_mk_apply (e : M ≃* N) (a : M) :
     (ConjClasses.mk (e a)).carrier.ncard = (ConjClasses.mk a).carrier.ncard := by
   rw [← conjClassesEquiv_mk, ncard_carrier_conjClassesEquiv]
 
 /-- A multiplicative equivalence preserves the size of the conjugacy class of an element, in
-`Nat.card` form; the `Set.ncard` form is `MulEquiv.ncard_carrier_mk_apply`. Not `@[simp]`, for the
-same reason as `MulEquiv.card_carrier_conjClassesEquiv`. -/
+{name}`Nat.card` form; the {name}`Set.ncard` form is {name}`MulEquiv.ncard_carrier_mk_apply`. Not
+{attr}`@[simp]`, for the same reason as {name}`MulEquiv.card_carrier_conjClassesEquiv`. -/
 theorem card_carrier_mk_apply (e : M ≃* N) (a : M) :
     Nat.card (ConjClasses.mk (e a)).carrier = Nat.card (ConjClasses.mk a).carrier := by
   simpa only [Nat.card_coe_set_eq] using ncard_carrier_mk_apply e a
@@ -749,15 +773,15 @@ theorem mk_ne_mk_of_orderOf_ne {a b : M} (h : orderOf a ≠ orderOf b) :
     ConjClasses.mk a ≠ ConjClasses.mk b :=
   fun hclasses => h (mk_eq_mk_iff_isConj.mp hclasses).orderOf_eq
 
-/-- Two units that are conjugate in the monoid `M` are conjugate in the group of units, so the
-conjugacy classes of units inject into the conjugacy classes of `M`. -/
+/-- Two units that are conjugate in the monoid {lean}`M` are conjugate in the group of units, so the
+conjugacy classes of units inject into the conjugacy classes of {lean}`M`. -/
 theorem map_coeHom_injective (M : Type*) [Monoid M] :
     Function.Injective (ConjClasses.map (Units.coeHom M)) := by
   refine ConjClasses.forall_isConj.mpr fun u ↦ ConjClasses.forall_isConj.mpr fun v h ↦ ?_
   rw [ConjClasses.map_mk, ConjClasses.map_mk, ConjClasses.mk_eq_mk_iff_isConj] at h
   exact ConjClasses.mk_eq_mk_iff_isConj.mpr (IsConj.units_val_iff.mp h)
 
-/-- **A nonidentity square in the cyclic group of order four.** The generator has order four, its
+/-- *A nonidentity square in the cyclic group of order four.* The generator has order four, its
 class squares to the class of the element of order two, and those two classes are distinct. A group
 of exponent two cannot witness this: it has no proper nonidentity square, so it cannot tell a
 correct power operation from one that collapses to the identity. -/
@@ -781,10 +805,10 @@ end ConjClasses
 
 namespace List
 
-/-- **Nonconjugacy from a separating class invariant.** If `f` is constant on conjugacy classes
-and takes pairwise distinct values on the entries of `l`, then the entries of `l` are pairwise
-nonconjugate. The invariant may be an element order, an invariant of a fixed power, a character
-value, or a tuple of such values. -/
+/-- *Nonconjugacy from a separating class invariant.* If {lean}`f` is constant on conjugacy classes
+and takes pairwise distinct values on the entries of {lean}`l`, then the entries of {lean}`l` are
+pairwise nonconjugate. The invariant may be an element order, an invariant of a fixed power, a
+character value, or a tuple of such values. -/
 theorem pairwise_not_isConj_of_nodup_map {M α : Type*} [Monoid M] {f : M → α}
     (hf : ∀ ⦃x y : M⦄, IsConj x y → f x = f y) {l : List M} (hl : (l.map f).Nodup) :
     l.Pairwise fun x y => ¬ IsConj x y :=

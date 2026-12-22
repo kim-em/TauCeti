@@ -12,70 +12,80 @@ import Mathlib.Data.Fintype.Order
 import TauCeti.Algebra.Category.Ring.DirectLimit
 import TauCeti.Algebra.Colimit.DirectLimit
 import TauCeti.Algebra.Colimit.Ring.Cofinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps from finitely presented algebras into directed colimits
 
-Let `B i` be a directed system of `A`-algebras, indexed by a nonempty directed preorder, with
-`A`-algebra transition maps `f i j`, and let `DirectLimit B f` be its colimit, an `A`-algebra.
-This file shows that `Hom_A(S, -)` commutes with this colimit when `S` is finitely presented:
+Let $`B i` be a directed system of $`A`-algebras, indexed by a nonempty directed preorder, with
+$`A`-algebra transition maps $`f i j`, and let {name}`DirectLimit` of $`B` and $`f` be its colimit,
+an $`A`-algebra. This file shows that $`\operatorname{Hom}_A(S, -)` commutes with this colimit when
+$`S` is finitely presented:
 
-* an `A`-algebra map from a finitely presented `S` into the colimit factors through some stage,
-  and so does one from an `S` of finite type when the transition maps are injective;
-* two `A`-algebra maps from an `A`-algebra `S` of finite type into a stage that agree in the
+* an $`A`-algebra map from a finitely presented $`S` into the colimit factors through some stage,
+  and so does one from an $`S` of finite type when the transition maps are injective;
+* two $`A`-algebra maps from an $`A`-algebra $`S` of finite type into a stage that agree in the
   colimit already agree at a later stage.
 
-Combining these with the equivalence `(colim B i) ⊗[A] M ≃ₐ[A] colim (B i ⊗[A] M)` of
-`TauCeti.directLimitLeft`, maps from a finitely presented
-`A`-algebra `S` into `(colim B i) ⊗[A] M` descend to some `B i ⊗[A] M`, uniquely up to passing to
-a later stage. In base change form, every `R`-algebra map `R ⊗[A] S → R ⊗[A] M`, for
-`R = colim B i`, is the base change of a `B i`-algebra map `B i ⊗[A] S → B i ⊗[A] M`, and two such
-maps with the same base change agree at a later stage. For `S` and `M` finite étale this is the
-full faithfulness half of the statement that finite étale algebras over a directed colimit of
-rings are the directed 2-colimit of finite étale algebras over the stages.
+Combining these with the equivalence
+$`(\operatorname{colim}(B, i)) \otimes_{A} M \simeq_{A\text{-alg}} \operatorname{colim}(B i \otimes_{A} M)`
+of {name}`TauCeti.directLimitLeft`, maps from a finitely presented $`A`-algebra $`S` into
+$`(\operatorname{colim}(B, i)) \otimes_{A} M` descend to some $`B i \otimes_{A} M`, uniquely up to
+passing to a later stage. In base change form, every $`R`-algebra map
+$`R \otimes_{A} S \to R \otimes_{A} M`, for $`R = \operatorname{colim}(B, i)`, is the base change of
+a $`B i`-algebra map $`B i \otimes_{A} S \to B i \otimes_{A} M`, and two such maps with the same
+base change agree at a later stage. For $`S` and $`M` finite étale this is the full faithfulness
+half of the statement that finite étale algebras over a directed colimit of rings are the directed
+2-colimit of finite étale algebras over the stages.
 
-Over the base ring `ℤ`, the factorization statement also applies to Mathlib's `Ring.DirectLimit`:
-for a directed system of commutative rings `G i` indexed by a nonempty directed preorder, a ring
-homomorphism from a finitely presented ring into `Ring.DirectLimit G f` factors through some stage.
+Over the base ring $`\mathbb{Z}`, the factorization statement also applies to Mathlib's
+{name}`Ring.DirectLimit`: for a directed system of commutative rings $`G i` indexed by a nonempty
+directed preorder, a ring homomorphism from a finitely presented ring into {name}`Ring.DirectLimit`
+of $`G` and $`f` factors through some stage.
 
-Mathlib proves the first two statements for colimit cocones in `Under R` over `CommRingCat`
-(`RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit` and
-`RingHom.EssFiniteType.exists_comp_map_eq_of_isColimit`, in
-`Mathlib/Algebra/Category/Ring/FinitePresentation.lean`); the proofs here follow the same plan for
-the concrete colimit `DirectLimit` of a directed system of algebras.
+Mathlib proves the first two statements for colimit cocones in {name}`CategoryTheory.Under` $`R`
+over {name}`CommRingCat`
+({name (scope := "Mathlib.Algebra.Category.Ring.FinitePresentation")}`RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit`
+and
+{name (scope := "Mathlib.Algebra.Category.Ring.FinitePresentation")}`RingHom.EssFiniteType.exists_comp_map_eq_of_isColimit`,
+in {module -checked}`Mathlib.Algebra.Category.Ring.FinitePresentation`); the proofs here follow the
+same plan for the concrete colimit {name}`DirectLimit` of a directed system of algebras.
 
 ## Main results
 
-* `TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finitePresentation`: an `A`-algebra map from a
-  finitely presented `A`-algebra into a directed colimit of `A`-algebras factors through some
+* {forward}`TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finitePresentation`: an $`A`-algebra map
+  from a finitely presented $`A`-algebra into a directed colimit of $`A`-algebras factors through
+  some stage.
+* {forward}`TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finiteType`: if the transition maps are
+  injective, the same holds for an $`A`-algebra of finite type.
+* {forward}`RingHom.exists_of_comp_eq_of_finitePresentation`: for a directed system of commutative
+  rings indexed by a nonempty directed preorder, a ring homomorphism from a finitely presented ring
+  into {name}`Ring.DirectLimit` of $`G` and $`f` factors through some stage.
+* {forward}`TauCeti.DirectLimit.Algebra.exists_comp_eq_comp_of_finiteType`: two $`A`-algebra maps
+  from an $`A`-algebra of finite type into a stage which agree in the colimit agree at a later
   stage.
-* `TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finiteType`: if the transition maps are
-  injective, the same holds for an `A`-algebra of finite type.
-* `RingHom.exists_of_comp_eq_of_finitePresentation`: for a directed system of commutative rings
-  indexed by a nonempty directed preorder, a ring homomorphism from a finitely presented ring into
-  `Ring.DirectLimit G f` factors through some stage.
-* `TauCeti.DirectLimit.Algebra.exists_comp_eq_comp_of_finiteType`: two `A`-algebra maps from an
-  `A`-algebra of finite type into a stage which agree in the colimit agree at a later stage.
-* `TauCeti.DirectLimit.Algebra.exists_eq_rTensor_comp_of_finitePresentation`,
-  `TauCeti.DirectLimit.Algebra.exists_rTensor_comp_eq_rTensor_comp_of_finiteType`: the same two
-  statements for maps `S → (colim B i) ⊗[A] M`.
-* `TauCeti.DirectLimit.Algebra.exists_restrictScalars_comp_rTensor_eq_of_finitePresentation`,
-  `TauCeti.DirectLimit.Algebra.exists_rTensor_comp_restrictScalars_eq_of_finiteType`: descent
-  and eventual equality of maps between base changes `R ⊗[A] S → R ⊗[A] M`, for `S` finitely
-  presented.
+* {forward}`TauCeti.DirectLimit.Algebra.exists_eq_rTensor_comp_of_finitePresentation`,
+  {forward}`TauCeti.DirectLimit.Algebra.exists_rTensor_comp_eq_rTensor_comp_of_finiteType`: the same
+  two statements for maps $`S \to (\operatorname{colim}(B, i)) \otimes_{A} M`.
+* {forward}`TauCeti.DirectLimit.Algebra.exists_restrictScalars_comp_rTensor_eq_of_finitePresentation`,
+  {forward}`TauCeti.DirectLimit.Algebra.exists_rTensor_comp_restrictScalars_eq_of_finiteType`:
+  descent and eventual equality of maps between base changes $`R \otimes_{A} S \to R \otimes_{A} M`,
+  for $`S` finitely presented.
 
-* `RingHom.exists_of_comp_eq_of_finitePresentation_of_comp_algebraMap` descends a map from a
-  finitely presented algebra over a chosen stage, compatibly with the base. It adapts the
-  factorization over `ℤ` in `RingHom.exists_of_comp_eq_of_finitePresentation` by restricting
-  to the cofinal tail over the chosen stage. Compatibility over the base gives a section after
-  base change to that later stage, and the factorization equation recovers the section over
+* {forward}`RingHom.exists_of_comp_eq_of_finitePresentation_of_comp_algebraMap` descends a map from
+  a finitely presented algebra over a chosen stage, compatibly with the base. It adapts the
+  factorization over $`\mathbb{Z}` in {forward}`RingHom.exists_of_comp_eq_of_finitePresentation` by
+  restricting to the cofinal tail over the chosen stage. Compatibility over the base gives a section
+  after base change to that later stage, and the factorization equation recovers the section over
   the colimit.
-* `AlgHom.exists_section_of_finitePresentation` states this descent for sections of base changes,
-  with the compatibility square on pure tensors.
+* {forward}`AlgHom.exists_section_of_finitePresentation` states this descent for sections of base
+  changes, with the compatibility square on pure tensors.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Remark 1.2.9.
 -/
 
@@ -95,8 +105,8 @@ variable {A ι : Type*} [CommSemiring A] [Preorder ι] {B : ι → Type*} [∀ i
   [∀ i, Algebra A (B i)] {f : ∀ i j, i ≤ j → B i →ₐ[A] B j} [DirectedSystem B (f · · ·)]
   [IsDirectedOrder ι] [Nonempty ι] {S : Type*} [Semiring S] [Algebra A S]
 
-/-- Two `A`-algebra maps from an `A`-algebra of finite type into a stage of a directed colimit of
-`A`-algebras which agree in the colimit already agree at a later stage. -/
+/-- Two {lean}`A`-algebra maps from an {lean}`A`-algebra of finite type into a stage of a directed
+colimit of {lean}`A`-algebras which agree in the colimit already agree at a later stage. -/
 theorem exists_comp_eq_comp_of_finiteType [Algebra.FiniteType A S] {j : ι}
     {ψ₁ ψ₂ : S →ₐ[A] B j} (h : (of B f j).comp ψ₁ = (of B f j).comp ψ₂) :
     ∃ k, ∃ hjk : j ≤ k, (f j k hjk).comp ψ₁ = (f j k hjk).comp ψ₂ := by
@@ -117,9 +127,9 @@ theorem exists_comp_eq_comp_of_finiteType [Algebra.FiniteType A S] {j : ι}
   rw [← DirectedSystem.map_map' f (hjk ⟨x, hx⟩) (hkl ⟨x, hx⟩), hk]
   exact DirectedSystem.map_map' f _ _ _
 
-/-- An `A`-algebra map from an `A`-algebra of finite type into a directed colimit of `A`-algebras
-with injective transition maps factors through some stage. Without injectivity, finite type is
-not enough: see `exists_eq_comp_of_finitePresentation`. -/
+/-- An {lean}`A`-algebra map from an {lean}`A`-algebra of finite type into a directed colimit of
+{lean}`A`-algebras with injective transition maps factors through some stage. Without injectivity,
+finite type is not enough: see {forward}`exists_eq_comp_of_finitePresentation`. -/
 theorem exists_eq_comp_of_finiteType (hf : ∀ i j h, Function.Injective (f i j h))
     [Algebra.FiniteType A S] (φ : S →ₐ[A] DirectLimit B f) :
     ∃ i, ∃ ψ : S →ₐ[A] B i, φ = (of B f i).comp ψ := by
@@ -140,8 +150,9 @@ variable (M : Type*) [Semiring M] [Algebra A M]
 
 open _root_.Algebra.TensorProduct
 
-/-- Two `A`-algebra maps from an `A`-algebra `S` of finite type into a base change `B j ⊗[A] M`
-which agree in `(colim B i) ⊗[A] M` already agree in `B k ⊗[A] M` for some `k ≥ j`. -/
+/-- Two {lean}`A`-algebra maps from an {lean}`A`-algebra {lean}`S` of finite type into a base change
+{lean}`B j ⊗[A] M` which agree in $`(\operatorname{colim}(B, i)) \otimes_{A} M` already agree in
+$`B k \otimes_{A} M` for some $`k \ge j`. -/
 theorem exists_rTensor_comp_eq_rTensor_comp_of_finiteType [Algebra.FiniteType A S] {j : ι}
     {ψ₁ ψ₂ : S →ₐ[A] B j ⊗[A] M}
     (h : (rTensor M (of B f j)).comp ψ₁ = (rTensor M (of B f j)).comp ψ₂) :
@@ -161,15 +172,16 @@ variable {A ι : Type*} [CommSemiring A] [Preorder ι] {B : ι → Type*} [∀ i
 
 open _root_.Algebra.TensorProduct
 
-/-- A map of `R`-algebras `R ⊗[A] S → R ⊗[A] M` fixes `r ⊗ₜ 1`, the image of `r` under the
-algebra map. -/
+/-- A map of {lean}`R`-algebras $`R \otimes_{A} S \to R \otimes_{A} M` fixes
+{lean}`(r ⊗ₜ[A] (1 : S) : R ⊗[A] S)`, the image of {lean}`r` under the algebra map. -/
 private theorem map_tmul_one {R : Type*} [CommSemiring R] [Algebra A R]
     (Ψ : R ⊗[A] S →ₐ[R] R ⊗[A] M) (r : R) : Ψ (r ⊗ₜ 1) = r ⊗ₜ 1 := by
   simpa using Ψ.commutes r
 
-/-- **Eventual equality of maps between base changes.** If two `B j`-algebra maps
-`Ψ₁ Ψ₂ : B j ⊗[A] S → B j ⊗[A] M`, for `S` of finite type over `A`, have the same base change to
-`R = colim B i`, then they have the same base change to `B k` for some `k ≥ j`. -/
+/-- *Eventual equality of maps between base changes.* If two {lean}`B j`-algebra maps
+$`\Psi_1 \Psi_2 : B j \otimes_{A} S \to B j \otimes_{A} M`, for {lean}`S` of finite type over
+{lean}`A`, have the same base change to $`R = \operatorname{colim}(B, i)`, then they have the same
+base change to $`B k` for some $`k \ge j`. -/
 theorem exists_rTensor_comp_restrictScalars_eq_of_finiteType [Algebra.FiniteType A S] {j : ι}
     {Ψ₁ Ψ₂ : B j ⊗[A] S →ₐ[B j] B j ⊗[A] M}
     (h : (rTensor M (of B f j)).comp (Ψ₁.restrictScalars A) =
@@ -196,8 +208,8 @@ variable {A ι : Type*} [CommRing A] [Preorder ι] {B : ι → Type*} [∀ i, Co
 
 open _root_.Algebra.TensorProduct
 
-/-- An `A`-algebra map from a finitely presented `A`-algebra into a directed colimit of
-`A`-algebras factors through some stage. -/
+/-- An {lean}`A`-algebra map from a finitely presented {lean}`A`-algebra into a directed colimit of
+{lean}`A`-algebras factors through some stage. -/
 theorem exists_eq_comp_of_finitePresentation [Algebra.FinitePresentation A S]
     (φ : S →ₐ[A] DirectLimit B f) : ∃ i, ∃ ψ : S →ₐ[A] B i, φ = (of B f i).comp ψ := by
   classical
@@ -234,8 +246,8 @@ theorem exists_eq_comp_of_finitePresentation [Algebra.FinitePresentation A S]
   -- Both sides become `(of B f l).comp ((f i l hil).comp ψ₀)`.
   simp only [← hψ₀, ← of_comp_f hil, AlgHom.comp_assoc, he, Ideal.Quotient.liftₐ_comp]
 
-/-- An `A`-algebra map from a finitely presented `A`-algebra `S` into the base change
-`(colim B i) ⊗[A] M` factors through some `B i ⊗[A] M`. -/
+/-- An {lean}`A`-algebra map from a finitely presented {lean}`A`-algebra {lean}`S` into the base
+change $`(\operatorname{colim}(B, i)) \otimes_{A} M` factors through some $`B i \otimes_{A} M`. -/
 theorem exists_eq_rTensor_comp_of_finitePresentation [Algebra.FinitePresentation A S]
     (φ : S →ₐ[A] DirectLimit B f ⊗[A] M) :
     ∃ i, ∃ ψ : S →ₐ[A] B i ⊗[A] M, φ = (rTensor M (of B f i)).comp ψ := by
@@ -245,10 +257,11 @@ theorem exists_eq_rTensor_comp_of_finitePresentation [Algebra.FinitePresentation
   rw [← directLimitLeft_symm_comp_of, AlgHom.comp_assoc, ← hψ, ← AlgHom.comp_assoc,
     AlgEquiv.symm_comp, AlgHom.id_comp]
 
-/-- **Descent of maps between base changes.** Let `R = colim B i`. Every `R`-algebra map
-`Φ : R ⊗[A] S → R ⊗[A] M`, for `S` finitely presented over `A`, is the base change of a
-`B i`-algebra map `Ψ : B i ⊗[A] S → B i ⊗[A] M` for some `i`: the two agree on the image of
-`B i ⊗[A] S`, which generates `R ⊗[A] S` as an `R`-algebra. -/
+/-- *Descent of maps between base changes.* Let $`R = \operatorname{colim}(B, i)`. Every
+$`R`-algebra map $`\Phi : R \otimes_{A} S \to R \otimes_{A} M`, for {lean}`S` finitely presented
+over {lean}`A`, is the base change of a $`B i`-algebra map
+$`\Psi : B i \otimes_{A} S \to B i \otimes_{A} M` for some $`i`: the two agree on the image of
+$`B i \otimes_{A} S`, which generates $`R \otimes_{A} S` as an $`R`-algebra. -/
 theorem exists_restrictScalars_comp_rTensor_eq_of_finitePresentation
     [Algebra.FinitePresentation A S]
     (Φ : DirectLimit B f ⊗[A] S →ₐ[DirectLimit B f] DirectLimit B f ⊗[A] M) :
@@ -274,12 +287,14 @@ namespace RingHom
 variable {ι : Type*} [Preorder ι] [Nonempty ι] [IsDirectedOrder ι] {G : ι → Type*}
   [∀ i, CommRing (G i)] {f : ∀ i j, i ≤ j → G i →+* G j} [DirectedSystem G (f · · ·)]
 
-/-- Let `G i` be a directed system of commutative rings, indexed by a nonempty directed preorder,
-with transition maps `f i j`, and let `S` be a finitely presented ring (a finitely presented
-`ℤ`-algebra). Then every ring homomorphism `g : S →+* Ring.DirectLimit G f` factors through some
-stage: `g = (Ring.DirectLimit.of G f i).comp g'` for some `i` and some `g' : S →+* G i`. This is
-the surjectivity half of the statement that `Hom(S, -)` commutes with directed colimits for a
-finitely presented ring `S`. -/
+/-- Let $`G i` be a directed system of commutative rings, indexed by a nonempty directed preorder,
+with transition maps $`f i j`, and let {lean}`S` be a finitely presented ring (a finitely presented
+$`\mathbb{Z}`-algebra). Then every ring homomorphism
+{lean}`(g : S →+* Ring.DirectLimit G (f · · ·))` factors through some stage:
+{lean}`∃ i, ∃ g' : S →+* G i, g = (Ring.DirectLimit.of G (f · · ·) i).comp g'`,
+where $`g'` is a ring homomorphism from $`S` to $`G i`. This is the surjectivity half of the
+statement that $`\operatorname{Hom}(S, -)` commutes with directed colimits for a finitely presented
+ring {lean}`S`. -/
 theorem exists_of_comp_eq_of_finitePresentation {S : Type*} [CommRing S]
     [Algebra.FinitePresentation ℤ S] (g : S →+* Ring.DirectLimit G (f · · ·)) :
     ∃ i, ∃ g' : S →+* G i, (Ring.DirectLimit.of G (f · · ·) i).comp g' = g := by
@@ -307,9 +322,9 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {G : ι → Type*}
   [∀ i, CommRing (G i)] {f : ∀ i j, i ≤ j → G i →+* G j} [DirectedSystem G (f · · ·)]
   {i : ι} {S : Type*} [Semiring S] [Algebra (G i) S] [Algebra.FinitePresentation (G i) S]
 
-/-- A map from a finitely presented algebra over stage `i` to the direct limit that extends
-the canonical map from stage `i` factors through a later stage `j`, extending the transition
-map from `i` to `j`. This gives section descent as in Kedlaya and Liu, *Relative p-adic Hodge
+/-- A map from a finitely presented algebra over stage {lean}`i` to the direct limit that extends
+the canonical map from stage {lean}`i` factors through a later stage $`j`, extending the transition
+map from {lean}`i` to $`j`. This gives section descent as in Kedlaya and Liu, *Relative p-adic Hodge
 theory: foundations*, Remark 1.2.9. -/
 theorem RingHom.exists_of_comp_eq_of_finitePresentation_of_comp_algebraMap
     (g : S →+* Ring.DirectLimit G (f · · ·))
@@ -358,10 +373,10 @@ open Algebra.TensorProduct
 
 local notation "R∞" => Ring.DirectLimit G (f · · ·)
 
-/-- For `S` finitely presented over `G i`, every algebra section of its base change to the
-colimit descends to a stage `j ≥ i`. The two composites in the base-change square agree on
-pure tensors, which additively generate the base change. This is section descent in
-Kedlaya and Liu, *Relative p-adic Hodge theory: foundations*, Remark 1.2.9. -/
+/-- For {lean}`S` finitely presented over {lean}`G i`, every algebra section of its base change to
+the colimit descends to a stage $`j \ge i`. The two composites in the base-change square agree on
+pure tensors, which additively generate the base change. This is section descent in Kedlaya and Liu,
+_Relative p-adic Hodge theory: foundations_, Remark 1.2.9. -/
 theorem AlgHom.exists_section_of_finitePresentation :
     (fun [_base : Algebra (G i) R∞] ↦
       ∀ σ : R∞ ⊗[G i] S →ₐ[R∞] R∞, ∃ j, ∃ hij : i ≤ j,

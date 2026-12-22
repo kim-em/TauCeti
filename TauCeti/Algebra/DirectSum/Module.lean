@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.DirectSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation and injectivity lemmas for direct sums of modules
 
-Provides `@[simp]` evaluation lemmas for Mathlib's `DirectSum.linearEquivFunOnFintype`, and an
-injectivity criterion for the linear map out of a direct sum.
+Provides {attr}`@[simp]` evaluation lemmas for Mathlib's {name}`DirectSum.linearEquivFunOnFintype`,
+and an injectivity criterion for the linear map out of a direct sum.
 
 ## Main results
 
-* `DirectSum.linearEquivFunOnFintype_symm_apply`: componentwise evaluation of the inverse of
-  `DirectSum.linearEquivFunOnFintype`.
-* `iSupIndep.directSum_toModule_injective`: the map `⨁ i, M i → N` induced by injective linear
-  maps `M i → N` with independent ranges is injective.
+* {forward}`DirectSum.linearEquivFunOnFintype_symm_apply`: componentwise evaluation of the inverse
+  of {name}`DirectSum.linearEquivFunOnFintype`.
+* {forward}`iSupIndep.directSum_toModule_injective`: the map $`\bigoplus i, M i \to N` induced by
+  injective linear maps $`M i \to N` with independent ranges is injective.
 -/
 
 public section
@@ -27,7 +30,7 @@ open scoped DirectSum
 
 namespace DirectSum
 
-/-- Componentwise evaluation of the inverse of `DirectSum.linearEquivFunOnFintype`. -/
+/-- Componentwise evaluation of the inverse of {name}`DirectSum.linearEquivFunOnFintype`. -/
 @[simp]
 theorem linearEquivFunOnFintype_symm_apply (A ι : Type*) {M : ι → Type*}
     [Semiring A] [Fintype ι] [∀ i, AddCommMonoid (M i)] [∀ i, Module A (M i)]
@@ -38,8 +41,8 @@ theorem linearEquivFunOnFintype_symm_apply (A ι : Type*) {M : ι → Type*}
 
 end DirectSum
 
-/-- The linear map `⨁ i, M i → N` induced by injective linear maps `f i : M i → N` whose ranges
-are independent is injective. -/
+/-- The linear map {lean}`⨁ i, M i → N` induced by injective linear maps $`f i : M i \to N` whose
+ranges are independent is injective. -/
 theorem iSupIndep.directSum_toModule_injective {R ι N : Type*} {M : ι → Type*} [Ring R]
     [DecidableEq ι] [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] [AddCommGroup N] [Module R N]
     {f : ∀ i, M i →ₗ[R] N} (hind : iSupIndep fun i ↦ LinearMap.range (f i))

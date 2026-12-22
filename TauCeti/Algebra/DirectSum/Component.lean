@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Algebra.DirectSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous piece projections on an internally decomposed module
 
-For a family of submodules with a direct-sum decomposition, `TauCeti.homogeneousProj` is the linear
-projection `M →ₗ[R] ℳ η` onto the `η`-th homogeneous piece, and `TauCeti.homogeneousComponent`
-composes it with the submodule inclusion to give an endomorphism of the ambient module. These
-projections are idempotent and pairwise orthogonal, acting as the identity on their own piece and as
-zero on every other piece. A homogeneous substructure not contained in an additive submonoid
-contains a homogeneous element outside that submonoid. We also record the subtype-valued evaluations
-`TauCeti.decompose_apply_of_mem_same` and `TauCeti.decompose_apply_of_mem_ne` of
-`DirectSum.decompose` for any `AddSubmonoidClass` decomposition.
+For a family of submodules with a direct-sum decomposition, {forward}`TauCeti.homogeneousProj` is
+the linear projection an $`R`-linear map from $`M` to $`\mathcal{M}(\eta)` onto the $`\eta`-th
+homogeneous piece, and {forward}`TauCeti.homogeneousComponent` composes it with the submodule
+inclusion to give an endomorphism of the ambient module. These projections are idempotent and
+pairwise orthogonal, acting as the identity on their own piece and as zero on every other piece. A
+homogeneous substructure not contained in an additive submonoid contains a homogeneous element
+outside that submonoid. We also record the subtype-valued evaluations
+{forward}`TauCeti.decompose_apply_of_mem_same` and {forward}`TauCeti.decompose_apply_of_mem_ne` of
+{name}`DirectSum.decompose` for any {name}`AddSubmonoidClass` decomposition.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0),
-`Mei/Algebra/DirectSum/Component.lean`.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bac6f02d25746bc1c2ec808601d4e9284911c475](https://github.com/yuma-mizuno-lean/Mei/commit/bac6f02d25746bc1c2ec808601d4e9284911c475)
+(Apache 2.0),
+[Mei/Algebra/DirectSum/Component.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/Algebra/DirectSum/Component.lean).
 
 Conversely, the ranges of idempotent and pairwise orthogonal endomorphisms adding up to the
-identity form an internal direct sum (`TauCeti.DirectSum.isInternal_range_of_sum_eq`).
+identity form an internal direct sum ({forward}`TauCeti.DirectSum.isInternal_range_of_sum_eq`).
 
 When a family of homogeneous elements spans the module, each piece is spanned by the members of
-the family of its own degree (`TauCeti.span_image_eq_of_span_range_eq_top`).
+the family of its own degree ({forward}`TauCeti.span_image_eq_of_span_range_eq_top`).
 -/
 
 public noncomputable section
@@ -40,14 +45,14 @@ section AddCommMonoid
 variable {ι M σ : Type*} [DecidableEq ι] [AddCommMonoid M]
   [SetLike σ M] [AddSubmonoidClass σ M] (ℳ : ι → σ) [DirectSum.Decomposition ℳ]
 
-/-- Evaluating `DirectSum.decompose ℳ` at degree `i` on an element `hx : x ∈ ℳ i` returns the
-bundled element `⟨x, hx⟩`. -/
+/-- Evaluating {lean}`DirectSum.decompose ℳ` at degree {lean}`i` on an element {lean}`hx : x ∈ ℳ i`
+returns the bundled element $`\langle x, hx\rangle`. -/
 theorem decompose_apply_of_mem_same {i : ι} {x : M} (hx : x ∈ ℳ i) :
     DirectSum.decompose ℳ x i = ⟨x, hx⟩ :=
   Subtype.ext (DirectSum.decompose_of_mem_same ℳ hx)
 
-/-- Evaluating `DirectSum.decompose ℳ` at degree `j` on an element of a distinct piece `ℳ i`
-(`i ≠ j`) returns `0` in `ℳ j`. -/
+/-- Evaluating {lean}`DirectSum.decompose ℳ` at degree {lean}`j` on an element of a distinct piece
+{lean}`ℳ i` ($`i \ne j`) returns $`0` in {lean}`ℳ j`. -/
 theorem decompose_apply_of_mem_ne {i j : ι} {x : M} (hx : x ∈ ℳ i) (hij : i ≠ j) :
     DirectSum.decompose ℳ x j = 0 :=
   Subtype.ext (DirectSum.decompose_of_mem_ne ℳ hx hij)
@@ -57,31 +62,32 @@ end AddCommMonoid
 variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   [DecidableEq ι] (ℳ : ι → Submodule R M) [DirectSum.Decomposition ℳ]
 
-/-- Linear projection onto the `η`-th homogeneous piece of an internal direct-sum decomposition,
-sending `a` to `DirectSum.decompose ℳ a η`. -/
+/-- Linear projection onto the {lean}`η`-th homogeneous piece of an internal direct-sum
+decomposition, sending $`a` to {name}`DirectSum.decompose` {lean}`ℳ` $`a` evaluated at {lean}`η`. -/
 def homogeneousProj (η : ι) : M →ₗ[R] ℳ η :=
   (DirectSum.component R ι (fun i => ℳ i) η).comp
     (DirectSum.decomposeLinearEquiv ℳ).toLinearMap
 
-/-- Applying `homogeneousProj` evaluates `DirectSum.decompose` at the selected degree. -/
+/-- Applying {name}`homogeneousProj` evaluates {name}`DirectSum.decompose` at the selected degree.
+-/
 @[simp]
 theorem homogeneousProj_apply (η : ι) (a : M) :
     homogeneousProj ℳ η a = DirectSum.decompose ℳ a η := by
   rw [homogeneousProj, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component]
 
-/-- `homogeneousProj` returns a homogeneous input of its own degree bundled in `ℳ η`. -/
+/-- {name}`homogeneousProj` returns a homogeneous input of its own degree bundled in {lean}`ℳ η`. -/
 theorem homogeneousProj_apply_of_mem {η : ι} {a : M} (ha : a ∈ ℳ η) :
     homogeneousProj ℳ η a = ⟨a, ha⟩ := by
   rw [homogeneousProj_apply, decompose_apply_of_mem_same ℳ ha]
 
-/-- `homogeneousProj` annihilates homogeneous inputs of any other degree. -/
+/-- {name}`homogeneousProj` annihilates homogeneous inputs of any other degree. -/
 theorem homogeneousProj_apply_of_mem_ne {i η : ι} {a : M} (ha : a ∈ ℳ i) (h : i ≠ η) :
     homogeneousProj ℳ η a = 0 := by
   rw [homogeneousProj_apply, decompose_apply_of_mem_ne ℳ ha h]
 
-/-- On a homogeneous input of degree `i`, `homogeneousProj ℳ η` is the identity if `i = η` and zero
-otherwise. -/
+/-- On a homogeneous input of degree {lean}`i`, {lean}`homogeneousProj ℳ η` is the identity if
+$`i = \eta` and zero otherwise. -/
 theorem coe_homogeneousProj_apply_of_mem {i η : ι} {a : M} (ha : a ∈ ℳ i) :
     (homogeneousProj ℳ η a : M) = if i = η then a else 0 := by
   split_ifs with h
@@ -89,7 +95,7 @@ theorem coe_homogeneousProj_apply_of_mem {i η : ι} {a : M} (ha : a ∈ ℳ i) 
     rw [homogeneousProj_apply_of_mem ℳ ha]
   · rw [homogeneousProj_apply_of_mem_ne ℳ ha h, Submodule.coe_zero]
 
-/-- `homogeneousProj` is a left inverse to the submodule inclusion `(ℳ η).subtype`. -/
+/-- {name}`homogeneousProj` is a left inverse to the submodule inclusion {lean}`(ℳ η).subtype`. -/
 @[simp]
 theorem homogeneousProj_comp_subtype (η : ι) :
     (homogeneousProj ℳ η).comp (ℳ η).subtype = LinearMap.id := by
@@ -97,8 +103,8 @@ theorem homogeneousProj_comp_subtype (η : ι) :
   simp [DirectSum.decompose_coe]
 
 /-- Selection of a whole homogeneous piece as an endomorphism of the ambient
-module: the `η`-component of the direct-sum decomposition, included back into
-`M`. -/
+module: the {lean}`η`-component of the direct-sum decomposition, included back into
+{lean}`M`. -/
 def homogeneousComponent (η : ι) : Module.End R M :=
   (ℳ η).subtype.comp (homogeneousProj ℳ η)
 
@@ -135,8 +141,8 @@ theorem homogeneousComponent_apply_of_mem_ne {i η : ι} {a : M} (ha : a ∈ ℳ
     homogeneousComponent ℳ η a = 0 := by
   rw [homogeneousComponent_apply, DirectSum.decompose_of_mem_ne ℳ ha h]
 
-/-- The degree-`η` component of a sum of homogeneous submodules belongs to any submodule
-containing the summands of degree `η`. -/
+/-- The degree-{lean}`η` component of a sum of homogeneous submodules belongs to any submodule
+containing the summands of degree {lean}`η`. -/
 theorem homogeneousComponent_mem_of_mem_iSup {κ : Sort*} (d : κ → ι)
     {S : κ → Submodule R M} (hS : ∀ k, S k ≤ ℳ (d k)) {η : ι} {T : Submodule R M}
     (hT : ∀ k, d k = η → S k ≤ T) {x : M} (hx : x ∈ ⨆ k, S k) :
@@ -191,11 +197,11 @@ section Ring
 
 variable {R M ι : Type*} [Ring R] [AddCommGroup M] [Module R M] [DecidableEq ι]
 
-/-- **Orthogonal idempotents adding up to the identity split a module.** If the endomorphisms `p i`
-are idempotent, `p i ∘ p j = 0` for `i ≠ j`, and the `p i` over a finite set `s` add up to the
-identity, then the ranges of the `p i` form an internal direct sum. Unlike
-`TauCeti.isInternal_smul_top`, the index type need not be finite: only the `p i` with `i ∈ s` have
-to add up to the identity. -/
+/-- *Orthogonal idempotents adding up to the identity split a module.* If the endomorphisms $`p(i)`
+are idempotent, $`p i \circ p j = 0` for $`i \ne j`, and the $`p(i)` over a finite set {lean}`s` add
+up to the identity, then the ranges of the $`p(i)` form an internal direct sum. Unlike
+{name (scope := "TauCeti.RingTheory.Idempotents.Module")}`TauCeti.isInternal_smul_top`, the index
+type need not be finite: only the $`p(i)` with $`i \in s` have to add up to the identity. -/
 theorem DirectSum.isInternal_range_of_sum_eq {p : ι → M →ₗ[R] M} (s : Finset ι)
     (hp : ∀ i y, p i (p i y) = p i y) (hpq : ∀ i j, i ≠ j → ∀ y, p i (p j y) = 0)
     (hsum : ∀ y, ∑ i ∈ s, p i y = y) : DirectSum.IsInternal fun i => LinearMap.range (p i) := by

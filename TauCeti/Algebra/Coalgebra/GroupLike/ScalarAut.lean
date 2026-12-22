@@ -8,22 +8,27 @@ module
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar automorphisms on group-like elements of base-changed coalgebras
 
-For a commutative semiring extension `L/K` and a `K`-coalgebra `A`, the scalar-factor action on
-`L ⊗[K] A` preserves the counit and comultiplication equations defining group-like elements.
+For a commutative semiring extension $`L/K` and a $`K`-coalgebra $`A`, the scalar-factor action on
+$`L \otimes_{K} A` preserves the counit and comultiplication equations defining group-like elements.
 It therefore induces an action on the group-like elements without requiring multiplication on
-`A`. For bialgebras, compatibility with multiplication is proved in
-`TauCeti.Algebra.Bialgebra.GroupLike.ScalarAut`.
+$`A`. For bialgebras, compatibility with multiplication is proved in
+{module -checked}`TauCeti.Algebra.Bialgebra.GroupLike.ScalarAut`.
 
 ## Main declarations
 
-* `TauCeti.ScalarAut.counit_smul`: the counit commutes with the scalar-factor action.
-* `TauCeti.ScalarAut.comul_smul`: comultiplication commutes with the semilinear scalar action.
-* `TauCeti.ScalarAut.isGroupLikeElem_smul`: scalar automorphisms preserve group-like elements.
-* `TauCeti.ScalarAut.instGroupLikeMulAction`: the induced action on group-like elements.
+* {forward}`TauCeti.ScalarAut.counit_smul`: the counit commutes with the scalar-factor action.
+* {forward}`TauCeti.ScalarAut.comul_smul`: comultiplication commutes with the semilinear scalar
+  action.
+* {forward}`TauCeti.ScalarAut.isGroupLikeElem_smul`: scalar automorphisms preserve group-like
+  elements.
+* {forward}`TauCeti.ScalarAut.instGroupLikeMulAction`: the induced action on group-like elements.
 -/
 
 public section

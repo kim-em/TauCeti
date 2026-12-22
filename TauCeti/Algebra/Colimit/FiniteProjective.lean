@@ -10,25 +10,28 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.RingTheory.Subring.Basic
 import TauCeti.LinearAlgebra.Matrix.Idempotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective modules over directed unions of subrings
 
-Let `R` be the union (`⨆ i, S i = ⊤`) of a nonempty directed family of subrings. A finite projective
-`R`-module is isomorphic to the range of an idempotent matrix
-(`Module.Finite.exists_linearEquiv_range_vecMulLinear`). This file shows that the entries of the
-matrix can be taken in one member `S j`, where the matrix is again idempotent.
+Let $`R` be the union ($`\bigsqcup_{i} S(i) = \top`) of a nonempty directed family of subrings. A
+finite projective $`R`-module is isomorphic to the range of an idempotent matrix
+({name}`Module.Finite.exists_linearEquiv_range_vecMulLinear`). This file shows that the entries of
+the matrix can be taken in one member $`S(j)`, where the matrix is again idempotent.
 
 This is the first step for spreading out a finite projective module, for example the module of an
-Azumaya algebra, from a direct limit of rings to one of its stages. The idempotent over `S j`
-defines a finite projective module over `S j`. This file does not identify its base change to `R`
+Azumaya algebra, from a direct limit of rings to one of its stages. The idempotent over $`S(j)`
+defines a finite projective module over $`S(j)`. This file does not identify its base change to $`R`
 with the given module.
 
 ## Main results
 
-* `TauCeti.DirectLimit.exists_isIdempotentElem_range_of_finite_projective`: over the union of a
-  directed family of subrings, a finite projective module is the range of an idempotent matrix with
-  entries in one member of the family, up to isomorphism.
+* {forward}`TauCeti.DirectLimit.exists_isIdempotentElem_range_of_finite_projective`: over the union
+  of a directed family of subrings, a finite projective module is the range of an idempotent matrix
+  with entries in one member of the family, up to isomorphism.
 -/
 
 public section

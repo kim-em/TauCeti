@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlaps of translates of a set along a homomorphism
 
-Let `φ : I → G` be a homomorphism of groups, `G` commutative, and `K ⊆ G`. A point `y` lies in the
-translate `φ i * K` for at most `#φ⁻¹(K⁻¹ * K)` indices `i`
-(`Set.encard_setOf_div_mem_le`): if `y` lies in `φ i₀ * K`, then `i ↦ i / i₀` maps those indices
-injectively into `φ⁻¹(K⁻¹ * K)`. This is the counting step of amalgam (Wiener-type) bounds, where
-the translates of a compact neighbourhood of `0` by a discrete set of points overlap boundedly.
+Let $`\varphi : I \to G` be a homomorphism of groups, $`G` commutative, and $`K \subseteq G`. A
+point $`y` lies in the translate $`\varphi(i) \cdot K` for at most $`\#\varphi^{-1}(K^{-1} \cdot K)`
+indices $`i` ({forward}`Set.encard_setOf_div_mem_le`): if $`y` lies in $`\varphi(i_0) \cdot K`, then
+$`i \mapsto i / i_0` maps those indices injectively into $`\varphi^{-1}(K^{-1} \cdot K)`. This is
+the counting step of amalgam (Wiener-type) bounds, where the translates of a compact neighbourhood
+of $`0` by a discrete set of points overlap boundedly.
 
 ## Main results
 
-* `Set.encard_setOf_div_mem_le`, and its additive version `Set.encard_setOf_sub_mem_le`.
+* {forward}`Set.encard_setOf_div_mem_le`, and its additive version
+  {forward}`Set.encard_setOf_sub_mem_le`.
 
 ## Provenance
 
-Extracted from the proof of `New.Heisenberg.IsVacuum.wiener_bound` in grh-lean
+Extracted from the proof of the source's Wiener bound theorem in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Weil/Construction/WeilOperators.lean`.
+[src/Lib/Weil/Construction/WeilOperators.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/Weil/Construction/WeilOperators.lean).
 -/
 
 public section
@@ -36,8 +41,10 @@ namespace Set
 
 variable {I G : Type*} [Group I] [CommGroup G]
 
-/-- A point `y` lies in at most `#φ⁻¹(K⁻¹ * K)` of the translates `φ i * K`. -/
-@[to_additive /-- A point `y` lies in at most `#φ⁻¹(-K + K)` of the translates `φ i + K`. -/]
+/-- A point {lean}`y` lies in at most $`\#\varphi^{-1}(K^{-1} \cdot K)` of the translates
+$`\varphi(i) \cdot K`. -/
+@[to_additive /-- A point {lean}`y` lies in at most $`\#\varphi^{-1}(-K + K)` of the translates
+$`\varphi i + K`. -/]
 theorem encard_setOf_div_mem_le (φ : I →* G) (K : Set G) (y : G) :
     {i : I | y / φ i ∈ K}.encard ≤ (φ ⁻¹' (K⁻¹ * K)).encard := by
   obtain h_empty | ⟨i₀, hi₀⟩ := {i : I | y / φ i ∈ K}.eq_empty_or_nonempty

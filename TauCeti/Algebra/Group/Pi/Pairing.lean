@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of pairings over a finite product
 
-Let `ι` be a finite type and let `e i : M i →+ N i →+ P` be biadditive pairings into a common
-additive commutative monoid `P`. Their sum
+Let $`\iota` be a finite type and let $`e(i)`, an additive map from $`M(i)` to the additive maps
+from $`N(i)` to $`P`, be biadditive pairings into a common additive commutative monoid $`P`. Their
+sum
 
-`AddMonoidHom.piPairing e x y = ∑ i, e i (x i) (y i)`
+$`\operatorname{piPairing}(e, x, y) = \sum_i e(i, x(i), y(i))`
 
-is a biadditive pairing of the products `∀ i, M i` and `∀ i, N i`. If every left adjoint
-`e i : M i → (N i →+ P)` is bijective, so is the left adjoint of the sum
-(`AddMonoidHom.piPairing_bijective`): an additive map out of a finite product is the sum of its
-restrictions to the coordinates. This is how local duality at finitely many places assembles into
-duality for the product of the local cohomology groups.
+is a biadditive pairing of the products $`\prod_i M(i)` and $`\prod_i N(i)`. If every left adjoint
+$`e(i)`, viewed as a map from $`M(i)` to the additive maps from $`N(i)` to $`P`, is bijective, so is
+the left adjoint of the sum ({forward}`AddMonoidHom.piPairing_bijective`): an additive map out of a
+finite product is the sum of its restrictions to the coordinates. This is how local duality at
+finitely many places assembles into duality for the product of the local cohomology groups.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace AddMonoidHom
 variable {ι : Type*} [Fintype ι] {M N : ι → Type*} [∀ i, AddCommMonoid (M i)]
   [∀ i, AddCommMonoid (N i)] {P : Type*} [AddCommMonoid P] (e : ∀ i, M i →+ N i →+ P)
 
-/-- The sum over a finite index type of pairings `M i × N i → P`, as a pairing of the products:
-`piPairing e x y = ∑ i, e i (x i) (y i)`. -/
+/-- The sum over a finite index type of pairings $`M i \times N i \to P`, as a pairing of the
+products: $`\operatorname{piPairing}(e, x, y) = \sum_i e(i, x(i), y(i))`. -/
 def piPairing : (∀ i, M i) →+ (∀ i, N i) →+ P :=
   ∑ i, ((e i).comp (Pi.evalAddMonoidHom M i)).compl₂ (Pi.evalAddMonoidHom N i)
 

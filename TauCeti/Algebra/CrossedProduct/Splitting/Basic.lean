@@ -17,73 +17,89 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
 import Mathlib.Algebra.Central.Basic
 import Mathlib.Algebra.Central.Matrix
 import Mathlib.RingTheory.SimpleRing.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Galois `2`-cocycle of a split algebra
+# The Galois $`2`-cocycle of a split algebra
 
-Let `A` be a `K`-algebra and `L` a field equipped with a `K`-algebra structure, and suppose we are
-given descent data in the form of an `L`-algebra isomorphism `φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)`. This file
-attaches to `φ` a `2`-cocycle of `Aut_K(L)` with values in `Lˣ`, in the normalization of
-`TauCeti.TwoCocycle`.
+Let $`A` be a $`K`-algebra and $`L` a field equipped with a $`K`-algebra structure, and suppose we
+are given descent data in the form of an $`L`-algebra isomorphism
+$`\varphi : L \otimes_{K} A \simeq_{L\text{-alg}} M_n(L)`. This file attaches to $`\varphi` a
+$`2`-cocycle of $`\operatorname{Aut}_K(L)` with values in $`L^x`, in the normalization of
+{name}`TauCeti.TwoCocycle`.
 
-Each `σ : L ≃ₐ[K] L` acts on `L ⊗[K] A` by `σ ⊗ 1` and on `Mₙ(L)` entrywise, and both actions are
-`σ`-semilinear. Transporting `σ ⊗ 1` along `φ` and undoing the entrywise action gives the
-automorphism
-`splittingAut φ σ = φ ∘ (σ ⊗ 1) ∘ φ⁻¹ ∘ σ⁻¹`
-of `Mₙ(L)`, which is `L`-linear. By Skolem–Noether (`TauCeti.exists_unit_conj_of_algEquiv`) it is
-conjugation by some `g_σ ∈ GL_n(L)`, determined up to `Lˣ`. The automorphisms satisfy
-`splittingAut φ (στ) = splittingAut φ σ ∘ σ ∘ splittingAut φ τ ∘ σ⁻¹`, so `g_στ` and `g_σ · σ(g_τ)`
-induce the same conjugation and differ by a unit scalar; this scalar is the cocycle:
-`c(σ, τ) · g_σ · σ(g_τ) = g_στ`.
+Each $`\sigma : L \simeq_{K\text{-alg}} L` acts on $`L \otimes_{K} A` by $`\sigma \otimes 1` and on
+$`M_n(L)` entrywise, and both actions are $`\sigma`-semilinear. Transporting $`\sigma \otimes 1`
+along $`\varphi` and undoing the entrywise action gives the automorphism
+$`\operatorname{splittingAut}(\varphi, \sigma) = \varphi \circ (\sigma \otimes 1) \circ \varphi^{-1} \circ \sigma^{-1}`
+of $`M_n(L)`, which is $`L`-linear. By Skolem–Noether ({name}`TauCeti.exists_unit_conj_of_algEquiv`)
+it is conjugation by some $`g_{\sigma} \in \operatorname{GL}_n(L)`, determined up to $`L^x`. The
+automorphisms satisfy
+$`\operatorname{splittingAut}(\varphi, \sigma\tau) = \operatorname{splittingAut}(\varphi, \sigma) \circ \sigma \circ \operatorname{splittingAut}(\varphi, \tau) \circ \sigma^{-1}`,
+so $`g_{\sigma}\tau` and $`g_{\sigma} \cdot \sigma(g_{\tau})` induce the same conjugation and differ
+by a unit scalar; this scalar is the cocycle:
+$`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`.
 
 The construction is carried out for an arbitrary family of conjugators in
-`TauCeti.TwoCocycle.ofConjugators`, since the cocycle depends on the conjugators and not only on
-`φ`; `TauCeti.cocycleOfSplitting` is the cocycle of the conjugators chosen by
-`TauCeti.splittingConjugator`. Only the choice of conjugators, via Skolem–Noether, needs `L` to be
-a field: `splittingAut` and its lemmas are stated for a commutative semiring `L`, and
-`TauCeti.TwoCocycle.ofConjugators` for a commutative ring `L`.
+{forward}`TauCeti.TwoCocycle.ofConjugators`, since the cocycle depends on the conjugators and not
+only on $`\varphi`; {forward}`TauCeti.cocycleOfSplitting` is the cocycle of the conjugators chosen
+by {forward}`TauCeti.splittingConjugator`. Only the choice of conjugators, via Skolem–Noether, needs
+$`L` to be a field: {forward (full := TauCeti.splittingAut)}`splittingAut` and its lemmas are stated
+for a commutative semiring $`L`, and {forward}`TauCeti.TwoCocycle.ofConjugators` for a commutative
+ring $`L`.
 
 Up to coboundaries the cocycle depends on neither choice. Two families of conjugators for the same
-`φ` differ by unit scalars, and their cocycles by the coboundary of those scalars; and two
-splittings into the same `Mₙ(L)` differ, by Skolem–Noether, by an inner automorphism of `Mₙ(L)`,
+$`\varphi` differ by unit scalars, and their cocycles by the coboundary of those scalars; and two
+splittings into the same $`M_n(L)` differ, by Skolem–Noether, by an inner automorphism of $`M_n(L)`,
 which transforms the conjugators of one into conjugators of the other without changing the
 cocycle. Splittings into matrix algebras of different index types reduce to this case by
 reindexing, which does not change the cocycle either.
 
 ## Main definitions
 
-* `TauCeti.splittingAut φ σ`: the `L`-algebra automorphism `φ ∘ (σ ⊗ 1) ∘ φ⁻¹ ∘ σ⁻¹` of `Mₙ(L)`.
-* `TauCeti.splittingConjugator φ σ`: a chosen `g_σ ∈ GL_n(L)` with `splittingAut φ σ` equal to
-  conjugation by `g_σ`.
-* `TauCeti.TwoCocycle.ofConjugators φ g hg`: the `2`-cocycle of a family `g` of conjugators, the
-  unit scalars `c(σ, τ)` with `c(σ, τ) · g_σ · σ(g_τ) = g_στ`.
-* `TauCeti.cocycleOfSplitting φ`: the cocycle of the chosen conjugators.
+* $`\operatorname{splittingAut}(\varphi, \sigma)`: the $`L`-algebra automorphism
+  $`\varphi \circ (\sigma \otimes 1) \circ \varphi^{-1} \circ \sigma^{-1}` of $`M_n(L)`.
+* $`\operatorname{splittingConjugator}(\varphi, \sigma)`: a chosen
+  $`g_{\sigma} \in \operatorname{GL}_n(L)` with $`\operatorname{splittingAut}(\varphi, \sigma)`
+  equal to conjugation by $`g_{\sigma}`.
+* {forward}`TauCeti.TwoCocycle.ofConjugators` φ g hg: the $`2`-cocycle of a family $`g` of
+  conjugators, the unit scalars $`c(\sigma, \tau)` with
+  $`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`.
+* $`\operatorname{cocycleOfSplitting}(\varphi)`: the cocycle of the chosen conjugators.
 
 ## Main results
 
-* `TauCeti.splittingAut_mul`: the twisted multiplicativity of `σ ↦ splittingAut φ σ`.
-* `TauCeti.TwoCocycle.ofConjugators_toFun_eq_iff`: the value `c(σ, τ)` is the unique unit `u` with
-  `u · g_σ · σ(g_τ) = g_στ`.
-* `TauCeti.cocycleOfSplitting_toFun_eq_iff`: the same characterization of `cocycleOfSplitting φ`
-  with respect to the chosen conjugators `splittingConjugator φ σ`.
-* `TauCeti.TwoCocycle.cohomologous_ofConjugators`: two families of conjugators for the same
+* {forward}`TauCeti.splittingAut_mul`: the twisted multiplicativity of
+  $`\sigma \mapsto \operatorname{splittingAut}(\varphi, \sigma)`.
+* {forward}`TauCeti.TwoCocycle.ofConjugators_toFun_eq_iff`: the value $`c(\sigma, \tau)` is the
+  unique unit $`u` with $`u \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`.
+* {forward}`TauCeti.cocycleOfSplitting_toFun_eq_iff`: the same characterization of
+  $`\operatorname{cocycleOfSplitting}(\varphi)` with respect to the chosen conjugators
+  $`\operatorname{splittingConjugator}(\varphi, \sigma)`.
+* {forward}`TauCeti.TwoCocycle.cohomologous_ofConjugators`: two families of conjugators for the same
   splitting give cohomologous cocycles.
-* `TauCeti.cohomologous_cocycleOfSplitting`: two splittings `φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)` and
-  `φ' : L ⊗[K] A ≃ₐ[L] Mₘ(L)` give cohomologous cocycles.
+* {forward}`TauCeti.cohomologous_cocycleOfSplitting`: two splittings
+  $`\varphi : L \otimes_{K} A \simeq_{L\text{-alg}} M_n(L)` and
+  $`\varphi' : L \otimes_{K} A \simeq_{L\text{-alg}} M_m(L)` give cohomologous cocycles.
 
 ## Implementation notes
 
 The sign of the cocycle is chosen with the crossed product in mind: for the crossed product
-`A = (L, Aut_K(L), c)`, split by `a ⊗ x ↦ (v ↦ a · v · x)` into the `L`-linear endomorphisms of
-`A` as a right `L`-vector space with basis `u_σ`, the conjugators satisfy
-`c(σ, τ) · g_σ · σ(g_τ) = g_στ` for the defining cocycle `c`. The connecting map of
-`1 → Lˣ → GL_n(L) → PGL_n(L) → 1`, which reads `g_σ · σ(g_τ) = δ(σ, τ) · g_στ`, is the inverse
+$`A = (L, \operatorname{Aut}_K(L), c)`, split by
+$`a \otimes x \mapsto (v \mapsto a \cdot v \cdot x)` into the $`L`-linear endomorphisms of $`A` as a
+right $`L`-vector space with basis $`u_{\sigma}`, the conjugators satisfy
+$`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau` for the defining cocycle
+$`c`. The connecting map of
+$`1 \to L^x \to \operatorname{GL}_n(L) \to \operatorname{PGL}_n(L) \to 1`, which reads
+$`g_{\sigma} \cdot \sigma(g_{\tau}) = \delta(\sigma, \tau) \cdot g_{\sigma}\tau`, is the inverse
 cocycle and presents the opposite algebra.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), Ch. 2 and §4.4.
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), Ch. 2 and §4.4.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X.
 -/
 
 public section
@@ -103,9 +119,10 @@ section CommSemiring
 
 variable {L : Type v} [CommSemiring L] [Algebra K L]
 
-/-- The automorphism `φ ∘ (σ ⊗ 1) ∘ φ⁻¹ ∘ σ⁻¹` of `Mₙ(L)` attached to a splitting
-`φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)` and `σ : L ≃ₐ[K] L`, where `σ⁻¹` acts on matrices entrywise. The two
-semilinear twists cancel, so it is an automorphism of `L`-algebras. -/
+/-- The automorphism $`\varphi \circ (\sigma \otimes 1) \circ \varphi^{-1} \circ \sigma^{-1}` of
+$`M_n(L)` attached to a splitting $`\varphi : L \otimes_{K} A \simeq_{L\text{-alg}} M_n(L)` and
+{lean}`σ : L ≃ₐ[K] L`, where $`\sigma^{-1}` acts on matrices entrywise. The two semilinear twists
+cancel, so it is an automorphism of {lean}`L`-algebras. -/
 noncomputable def splittingAut (φ : L ⊗[K] A ≃ₐ[L] Matrix n n L) (σ : L ≃ₐ[K] L) :
     Matrix n n L ≃ₐ[L] Matrix n n L :=
   AlgEquiv.ofCommutes (e := (σ.symm.mapMatrix.trans ((φ.restrictScalars K).symm.trans
@@ -126,21 +143,23 @@ noncomputable def splittingAut (φ : L ⊗[K] A ≃ₐ[L] Matrix n n L) (σ : L 
 
 variable (φ : L ⊗[K] A ≃ₐ[L] Matrix n n L)
 
-/-- The defining formula of `splittingAut`. -/
+/-- The defining formula of {name}`splittingAut`. -/
 theorem splittingAut_apply (σ : L ≃ₐ[K] L) (m : Matrix n n L) :
     splittingAut φ σ m = φ (Algebra.TensorProduct.congr σ .refl (φ.symm (m.map σ.symm))) :=
   (rfl)
 
-/-- On an entrywise image `σ(m)`, `splittingAut φ σ` is `σ ⊗ 1` transported along `φ`. -/
+/-- On an entrywise image $`\sigma(m)`, {lean}`splittingAut φ σ` is $`\sigma \otimes 1` transported
+along {lean}`φ`. -/
 @[simp]
 theorem splittingAut_map (σ : L ≃ₐ[K] L) (m : Matrix n n L) :
     splittingAut φ σ (m.map σ) = φ (Algebra.TensorProduct.congr σ .refl (φ.symm m)) := by
   simp only [splittingAut_apply, Matrix.map_map, Function.comp_def, AlgEquiv.symm_apply_apply,
     Matrix.map_id']
 
-/-- **Twisted multiplicativity**: `splittingAut φ (στ) = splittingAut φ σ ∘ σ ∘ splittingAut φ τ ∘
-σ⁻¹`, the cocycle condition for `σ ↦ splittingAut φ σ` with values in the automorphisms of
-`Mₙ(L)`. -/
+/-- *Twisted multiplicativity*:
+$`\operatorname{splittingAut}(\varphi, \sigma\tau) = \operatorname{splittingAut}(\varphi, \sigma) \circ \sigma \circ \operatorname{splittingAut}(\varphi, \tau) \circ \sigma^{-1}`,
+the cocycle condition for $`\sigma \mapsto \operatorname{splittingAut}(\varphi, \sigma)` with values
+in the automorphisms of $`M_n(L)`. -/
 theorem splittingAut_mul (σ τ : L ≃ₐ[K] L) (m : Matrix n n L) :
     splittingAut φ (σ * τ) (m.map σ) = splittingAut φ σ ((splittingAut φ τ m).map σ) := by
   obtain ⟨m, rfl⟩ := τ.mapMatrix.surjective m
@@ -154,7 +173,7 @@ theorem splittingAut_mul (σ τ : L ≃ₐ[K] L) (m : Matrix n n L) :
   rw [hm, splittingAut_map, AlgEquiv.mapMatrix_apply, splittingAut_map, splittingAut_map,
     AlgEquiv.symm_apply_apply, ht]
 
-/-- Reindexing a splitting along `e : m ≃ n` reindexes its automorphisms. -/
+/-- Reindexing a splitting along $`e : m \simeq n` reindexes its automorphisms. -/
 private theorem splittingAut_trans_reindex {m : Type*} [Fintype m] [DecidableEq m]
     (ψ : L ⊗[K] A ≃ₐ[L] Matrix m m L) (e : m ≃ n) (σ : L ≃ₐ[K] L) (x : Matrix n n L) :
     splittingAut (ψ.trans (reindexAlgEquiv L L e)) σ x =
@@ -171,8 +190,9 @@ section CommRing
 
 variable {L : Type v} [CommRing L] [Algebra K L] (φ : L ⊗[K] A ≃ₐ[L] Matrix n n L)
 
-/-- For a family `g` of conjugators for `φ`, `g_στ` is a unit scalar times `g_σ · σ(g_τ)`, because
-both conjugate like `splittingAut φ (στ)`. -/
+/-- For a family {lean}`g` of conjugators for {lean}`φ`, $`g_{\sigma}\tau` is a unit scalar times
+$`g_{\sigma} \cdot \sigma(g_{\tau})`, because both conjugate like
+$`\operatorname{splittingAut}(\varphi, \sigma\tau)`. -/
 private theorem exists_scalar_mul_eq (g : (L ≃ₐ[K] L) → GL n L)
     (hg : ∀ σ m, (g σ : Matrix n n L) * m * ((g σ)⁻¹ : GL n L) = splittingAut φ σ m)
     (σ τ : L ≃ₐ[K] L) :
@@ -186,8 +206,9 @@ private theorem exists_scalar_mul_eq (g : (L ≃ₐ[K] L) → GL n L)
   rw [hg, AlgEquiv.mapMatrix_apply, splittingAut_mul, ← hg, ← hg]
   simp only [Matrix.map_mul, _root_.mul_inv_rev, Units.val_mul, ← map_inv, hcoe, mul_assoc]
 
-/-- Changing the splitting by an inner automorphism: if `φ' = h · φ · h⁻¹`, then for conjugators
-`g_σ` of `φ` the matrices `h · g_σ · σ(h)⁻¹` are conjugators of `φ'`. -/
+/-- Changing the splitting by an inner automorphism: if $`\varphi' = h \cdot \varphi \cdot h^{-1}`,
+then for conjugators $`g_{\sigma}` of {lean}`φ` the matrices
+$`h \cdot g_{\sigma} \cdot \sigma(h)^{-1}` are conjugators of {lean}`φ'`. -/
 private theorem conj_mul_mul_inv_eq_splittingAut {φ φ' : L ⊗[K] A ≃ₐ[L] Matrix n n L} (h : GL n L)
     (hh : ∀ x, φ' x = h * φ x * ((h⁻¹ : GL n L) : Matrix n n L)) (g : (L ≃ₐ[K] L) → GL n L)
     (hg : ∀ σ m, (g σ : Matrix n n L) * m * ((g σ)⁻¹ : GL n L) = splittingAut φ σ m)
@@ -211,10 +232,12 @@ private theorem conj_mul_mul_inv_eq_splittingAut {φ φ' : L ⊗[K] A ≃ₐ[L] 
 
 variable [Nonempty n]
 
-/-- The **`2`-cocycle of a family of conjugators** for a splitting `φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)`:
-given `g_σ ∈ GL_n(L)` with `splittingAut φ σ` equal to conjugation by `g_σ` for every `σ`, the
-value `c(σ, τ)` is the unit scalar with `c(σ, τ) · g_σ · σ(g_τ) = g_στ`, characterized by
-`TauCeti.TwoCocycle.ofConjugators_toFun_eq_iff`. -/
+/-- The *$`2`-cocycle of a family of conjugators* for a splitting
+$`\varphi : L \otimes_{K} A \simeq_{L\text{-alg}} M_n(L)`: given
+$`g_{\sigma} \in \operatorname{GL}_n(L)` with $`\operatorname{splittingAut}(\varphi, \sigma)` equal
+to conjugation by $`g_{\sigma}` for every $`\sigma`, the value $`c(\sigma, \tau)` is the unit scalar
+with $`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`, characterized by
+{forward}`TauCeti.TwoCocycle.ofConjugators_toFun_eq_iff`. -/
 noncomputable def TwoCocycle.ofConjugators (g : (L ≃ₐ[K] L) → GL n L)
     (hg : ∀ σ m, (g σ : Matrix n n L) * m * ((g σ)⁻¹ : GL n L) = splittingAut φ σ m) :
     TwoCocycle K L where
@@ -245,8 +268,8 @@ noncomputable def TwoCocycle.ofConjugators (g : (L ≃ₐ[K] L) → GL n L)
           ← mul_assoc (g σ), ← GeneralLinearGroup.scalar_commute]
         simp only [mul_assoc]
 
-/-- The defining property of `TwoCocycle.ofConjugators`:
-`c(σ, τ) · g_σ · σ(g_τ) = g_στ`. -/
+/-- The defining property of {name}`TwoCocycle.ofConjugators`:
+$`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`. -/
 @[simp]
 theorem TwoCocycle.scalar_ofConjugators_mul (g : (L ≃ₐ[K] L) → GL n L)
     (hg : ∀ σ m, (g σ : Matrix n n L) * m * ((g σ)⁻¹ : GL n L) = splittingAut φ σ m)
@@ -255,8 +278,8 @@ theorem TwoCocycle.scalar_ofConjugators_mul (g : (L ≃ₐ[K] L) → GL n L)
       g (σ * τ) :=
   (exists_scalar_mul_eq φ g hg σ τ).choose_spec
 
-/-- **Characterization of the cocycle of a conjugator family**: `c(σ, τ)` is the unique unit `u`
-with `u · g_σ · σ(g_τ) = g_στ`. -/
+/-- *Characterization of the cocycle of a conjugator family*: $`c(\sigma, \tau)` is the unique unit
+{lean}`u` with $`u \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`. -/
 theorem TwoCocycle.ofConjugators_toFun_eq_iff (g : (L ≃ₐ[K] L) → GL n L)
     (hg : ∀ σ m, (g σ : Matrix n n L) * m * ((g σ)⁻¹ : GL n L) = splittingAut φ σ m)
     (σ τ : L ≃ₐ[K] L) (u : Lˣ) :
@@ -265,9 +288,10 @@ theorem TwoCocycle.ofConjugators_toFun_eq_iff (g : (L ≃ₐ[K] L) → GL n L)
   refine ⟨fun h ↦ h ▸ scalar_ofConjugators_mul φ g hg σ τ, fun h ↦ scalar_injective (n := n) ?_⟩
   exact mul_right_cancel ((scalar_ofConjugators_mul φ g hg σ τ).trans h.symm)
 
-/-- **The cocycle does not depend on the choice of conjugators**, up to coboundaries: two families
-`g` and `g'` of conjugators for the same splitting `φ` differ by unit scalars `b(σ)`, with
-`g'_σ = b(σ) · g_σ`, and their cocycles differ by the coboundary of `b⁻¹`. -/
+/-- *The cocycle does not depend on the choice of conjugators*, up to coboundaries: two families
+{lean}`g` and {lean}`g'` of conjugators for the same splitting {lean}`φ` differ by unit scalars
+$`b(\sigma)`, with $`g'_{\sigma} = b(\sigma) \cdot g_{\sigma}`, and their cocycles differ by the
+coboundary of $`b^{-1}`. -/
 theorem TwoCocycle.cohomologous_ofConjugators (g g' : (L ≃ₐ[K] L) → GL n L)
     (hg : ∀ σ m, (g σ : Matrix n n L) * m * ((g σ)⁻¹ : GL n L) = splittingAut φ σ m)
     (hg' : ∀ σ m, (g' σ : Matrix n n L) * m * ((g' σ)⁻¹ : GL n L) = splittingAut φ σ m) :
@@ -294,19 +318,21 @@ section Field
 
 variable {L : Type v} [Field L] [Algebra K L] (φ : L ⊗[K] A ≃ₐ[L] Matrix n n L) [Nonempty n]
 
-/-- By Skolem–Noether, each `splittingAut φ σ` is conjugation by an invertible matrix. -/
+/-- By Skolem–Noether, each {lean}`splittingAut φ σ` is conjugation by an invertible matrix. -/
 private theorem exists_mul_mul_inv_eq_splittingAut (σ : L ≃ₐ[K] L) :
     ∃ g : GL n L, ∀ m, (g : Matrix n n L) * m * ((g⁻¹ : GL n L) : Matrix n n L) =
       splittingAut φ σ m :=
   (exists_unit_conj_of_algEquiv L (splittingAut φ σ)).imp fun _ hg m ↦ (hg m).symm
 
-/-- A chosen conjugator `g_σ ∈ GL_n(L)` for `splittingAut φ σ`, so that `splittingAut φ σ` is
-`m ↦ g_σ * m * g_σ⁻¹`. It is determined by `φ` and `σ` only up to a unit scalar. -/
+/-- A chosen conjugator $`g_{\sigma} \in \operatorname{GL}_n(L)` for {lean}`splittingAut φ σ`, so
+that {lean}`splittingAut φ σ` is $`m \mapsto g_{\sigma} \cdot m \cdot g_{\sigma}^{-1}`. It is
+determined by {lean}`φ` and {lean}`σ` only up to a unit scalar. -/
 noncomputable def splittingConjugator (σ : L ≃ₐ[K] L) : GL n L :=
   (exists_mul_mul_inv_eq_splittingAut φ σ).choose
 
-/-- `splittingAut φ σ` is conjugation by `splittingConjugator φ σ`. It is stated with the matrix
-inverse `(↑g_σ)⁻¹`, the simp normal form of `↑(g_σ⁻¹)` under `Matrix.coe_units_inv`. -/
+/-- {lean}`splittingAut φ σ` is conjugation by {lean}`splittingConjugator φ σ`. It is stated with
+the matrix inverse $`(\uparrow g_{\sigma})^{-1}`, the simp normal form of
+$`\uparrow(g_{\sigma}^{-1})` under {name}`Matrix.coe_units_inv`. -/
 @[simp]
 theorem splittingConjugator_mul_mul_inv (σ : L ≃ₐ[K] L) (m : Matrix n n L) :
     (splittingConjugator φ σ : Matrix n n L) * m * (splittingConjugator φ σ : Matrix n n L)⁻¹ =
@@ -314,16 +340,18 @@ theorem splittingConjugator_mul_mul_inv (σ : L ≃ₐ[K] L) (m : Matrix n n L) 
   rw [← Matrix.coe_units_inv]
   exact (exists_mul_mul_inv_eq_splittingAut φ σ).choose_spec m
 
-/-- The **cocycle of a split algebra with chosen descent data**: for a splitting
-`φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)` with `n` nonempty, the `2`-cocycle of the conjugators
-`splittingConjugator φ σ`, that is, the unit scalars `c(σ, τ)` with
-`c(σ, τ) · g_σ · σ(g_τ) = g_στ`. -/
+/-- The *cocycle of a split algebra with chosen descent data*: for a splitting
+$`\varphi : L \otimes_{K} A \simeq_{L\text{-alg}} M_n(L)` with {lean}`n` nonempty, the $`2`-cocycle
+of the conjugators $`\operatorname{splittingConjugator}(\varphi, \sigma)`, that is, the unit scalars
+$`c(\sigma, \tau)` with $`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`.
+-/
 noncomputable def cocycleOfSplitting : TwoCocycle K L :=
   TwoCocycle.ofConjugators φ (splittingConjugator φ) fun σ m ↦ by
     rw [Matrix.coe_units_inv, splittingConjugator_mul_mul_inv]
 
-/-- The defining property of `cocycleOfSplitting`: with `g_σ = splittingConjugator φ σ`,
-`c(σ, τ) · g_σ · σ(g_τ) = g_στ`. -/
+/-- The defining property of {name}`cocycleOfSplitting`: with
+$`g_{\sigma} = \operatorname{splittingConjugator}(\varphi, \sigma)`,
+$`c(\sigma, \tau) \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`. -/
 @[simp]
 theorem scalar_cocycleOfSplitting_mul (σ τ : L ≃ₐ[K] L) :
     scalar n ((cocycleOfSplitting φ).toFun σ τ) *
@@ -331,15 +359,16 @@ theorem scalar_cocycleOfSplitting_mul (σ τ : L ≃ₐ[K] L) :
       splittingConjugator φ (σ * τ) :=
   TwoCocycle.scalar_ofConjugators_mul φ _ _ σ τ
 
-/-- **Characterization of the cocycle of a split algebra**: with `g_σ = splittingConjugator φ σ`,
-`c(σ, τ)` is the unique unit `u` with `u · g_σ · σ(g_τ) = g_στ`. -/
+/-- *Characterization of the cocycle of a split algebra*: with
+$`g_{\sigma} = \operatorname{splittingConjugator}(\varphi, \sigma)`, $`c(\sigma, \tau)` is the
+unique unit {lean}`u` with $`u \cdot g_{\sigma} \cdot \sigma(g_{\tau}) = g_{\sigma}\tau`. -/
 theorem cocycleOfSplitting_toFun_eq_iff (σ τ : L ≃ₐ[K] L) (u : Lˣ) :
     (cocycleOfSplitting φ).toFun σ τ = u ↔
       scalar n u * (splittingConjugator φ σ * map (σ : L →+* L) (splittingConjugator φ τ)) =
         splittingConjugator φ (σ * τ) :=
   TwoCocycle.ofConjugators_toFun_eq_iff φ _ _ σ τ u
 
-/-- Two splittings into the same matrix algebra `Mₙ(L)` give cohomologous cocycles. -/
+/-- Two splittings into the same matrix algebra $`M_n(L)` give cohomologous cocycles. -/
 private theorem cohomologous_cocycleOfSplitting_of_matrix_eq
     (φ' : L ⊗[K] A ≃ₐ[L] Matrix n n L) :
     (cocycleOfSplitting φ).Cohomologous (cocycleOfSplitting φ') := by
@@ -364,8 +393,8 @@ private theorem cohomologous_cocycleOfSplitting_of_matrix_eq
   rw [← heq]
   exact TwoCocycle.cohomologous_ofConjugators φ' g _ hg _
 
-/-- Reindexing a splitting along `e : m ≃ n` does not change its cocycle up to coboundaries: the
-reindexed conjugators have the same cocycle. -/
+/-- Reindexing a splitting along $`e : m \simeq n` does not change its cocycle up to coboundaries:
+the reindexed conjugators have the same cocycle. -/
 private theorem cohomologous_cocycleOfSplitting_trans_reindex {m : Type*} [Fintype m]
     [DecidableEq m] [Nonempty m] (ψ : L ⊗[K] A ≃ₐ[L] Matrix m m L) (e : m ≃ n) :
     (cocycleOfSplitting (ψ.trans (reindexAlgEquiv L L e))).Cohomologous
@@ -392,10 +421,11 @@ private theorem cohomologous_cocycleOfSplitting_trans_reindex {m : Type*} [Finty
   rw [← heq]
   exact TwoCocycle.cohomologous_ofConjugators _ _ g _ hg
 
-/-- **The cocycle of a split algebra does not depend on the splitting**, up to coboundaries: two
-`L`-algebra isomorphisms `φ : L ⊗[K] A ≃ₐ[L] Mₙ(L)` and `φ' : L ⊗[K] A ≃ₐ[L] Mₘ(L)` give
-cohomologous cocycles. The index types `n` and `m` have the same cardinality, since `Mₙ(L)` and
-`Mₘ(L)` are isomorphic, so `φ'` is reduced to a splitting into `Mₙ(L)` by reindexing. -/
+/-- *The cocycle of a split algebra does not depend on the splitting*, up to coboundaries: two
+{lean}`L`-algebra isomorphisms $`\varphi : L \otimes_{K} A \simeq_{L\text{-alg}} M_n(L)` and
+$`\varphi' : L \otimes_{K} A \simeq_{L\text{-alg}} M_m(L)` give cohomologous cocycles. The index
+types {lean}`n` and {lean}`m` have the same cardinality, since $`M_n(L)` and $`M_m(L)` are
+isomorphic, so {lean}`φ'` is reduced to a splitting into $`M_n(L)` by reindexing. -/
 theorem cohomologous_cocycleOfSplitting {m : Type*} [Fintype m] [DecidableEq m] [Nonempty m]
     (φ' : L ⊗[K] A ≃ₐ[L] Matrix m m L) :
     (cocycleOfSplitting φ).Cohomologous (cocycleOfSplitting φ') := by

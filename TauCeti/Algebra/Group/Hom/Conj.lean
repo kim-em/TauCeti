@@ -9,32 +9,37 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.Order.Setoid.Basic
 import Mathlib.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of multiplicative homomorphisms
 
-Two multiplicative homomorphisms `φ, ψ : G →* H` into a group `H` are conjugate when they differ by
-an inner automorphism of `H`, that is, when there is `c : H` with `c * φ a * c⁻¹ = ψ a` for all
-`a : G`. In algebraic topology, when `Y` is path connected and aspherical, free homotopy classes of
-maps `X → Y` from a path-connected CW complex correspond to equivalence classes under this setoid on
-`π₁(X, x₀) →* π₁(Y, y₀)`.
+Two multiplicative homomorphisms $`\varphi, \psi` from $`G` to $`H` into a group $`H` are conjugate
+when they differ by an inner automorphism of $`H`, that is, when there is $`c : H` with
+$`c \cdot \varphi(a) \cdot c^{-1} = \psi(a)` for all $`a : G`. In algebraic topology, when $`Y` is
+path connected and aspherical, free homotopy classes of maps $`X \to Y` from a path-connected CW
+complex correspond to equivalence classes under this setoid on the homomorphisms from
+$`\pi_1(X, x_0)` to $`\pi_1(Y, y_0)`.
 
 ## Main definitions
 
-* `TauCeti.monoidHomConjSetoid`: the equivalence relation on `G →* H` identifying homomorphisms
-  conjugate by an element of `H`, with `TauCeti.monoidHomConjSetoid_iff`.
-* `MonoidHom.conj`: the conjugate `g ↦ P * r g * P⁻¹` of a homomorphism `r : G →* M` into a
-  monoid by a unit `P : Mˣ`, as for `MulAut.conj`, with `MonoidHom.conj_apply` and
-  `MonoidHom.conj_inv_apply`.
+* {forward}`TauCeti.monoidHomConjSetoid`: the equivalence relation on the homomorphisms from $`G` to
+  $`H` identifying homomorphisms conjugate by an element of $`H`, with
+  {forward}`TauCeti.monoidHomConjSetoid_iff`.
+* {forward}`MonoidHom.conj`: the conjugate $`g \mapsto P \cdot r(g) \cdot P^{-1}` of a homomorphism
+  $`r` from $`G` to $`M` into a monoid by a unit $`P : M^x`, as for {name}`MulAut.conj`, with
+  {forward}`MonoidHom.conj_apply` and {forward}`MonoidHom.conj_inv_apply`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Conjugacy of multiplicative homomorphisms** by inner automorphisms of the target group: two
-homomorphisms `φ, ψ : G →* H` are related when there exists `c : H` with `c * φ a * c⁻¹ = ψ a`
-for every `a : G`. -/
+/-- *Conjugacy of multiplicative homomorphisms* by inner automorphisms of the target group: two
+homomorphisms $`\varphi, \psi` from $`G` to $`H` are related when there exists $`c : H` with
+$`c \cdot \varphi(a) \cdot c^{-1} = \psi(a)` for every $`a : G`. -/
 def monoidHomConjSetoid (G H : Type*) [MulOne G] [Group H] : Setoid (G →* H) where
   r φ ψ := ∃ c : H, ∀ a : G, c * φ a * c⁻¹ = ψ a
   iseqv :=
@@ -45,7 +50,7 @@ def monoidHomConjSetoid (G H : Type*) [MulOne G] [Group H] : Setoid (G →* H) w
       trans := fun ⟨c₁, hc₁⟩ ⟨c₂, hc₂⟩ ↦ ⟨c₂ * c₁, fun a ↦ by
         simp [mul_assoc, ← hc₁ a, ← hc₂ a]⟩ }
 
-/-- Two homomorphisms are related by `TauCeti.monoidHomConjSetoid` exactly when they differ by
+/-- Two homomorphisms are related by {name}`TauCeti.monoidHomConjSetoid` exactly when they differ by
 pointwise conjugation with a single element of the target group. -/
 theorem monoidHomConjSetoid_iff {G H : Type*} [MulOne G] [Group H] {φ ψ : G →* H} :
     monoidHomConjSetoid G H φ ψ ↔ ∃ c : H, ∀ a : G, c * φ a * c⁻¹ = ψ a :=
@@ -55,8 +60,9 @@ end TauCeti
 
 namespace MonoidHom
 
-/-- The conjugate `g ↦ P * r g * P⁻¹` of a monoid homomorphism `r` by a unit `P`, in the order of
-`MulAut.conj`: the composition of `r` with the action of `ConjAct.toConjAct P`. -/
+/-- The conjugate $`g \mapsto P \cdot r(g) \cdot P^{-1}` of a monoid homomorphism {lean}`r` by a
+unit {lean}`P`, in the order of {name}`MulAut.conj`: the composition of {lean}`r` with the action of
+{lean}`ConjAct.toConjAct P`. -/
 def conj {G M : Type*} [Monoid G] [Monoid M] (r : G →* M) (P : Mˣ) : G →* M :=
   (MulDistribMulAction.toMonoidHom M (ConjAct.toConjAct P)).comp r
 
@@ -64,7 +70,7 @@ def conj {G M : Type*} [Monoid G] [Monoid M] (r : G →* M) (P : Mˣ) : G →* M
     r.conj P g = P.val * r g * (P⁻¹).val := by
   simp [conj, ConjAct.units_smul_def]
 
-/-- Conjugating by `P⁻¹` gives `g ↦ P⁻¹ * r g * P`. -/
+/-- Conjugating by $`P^{-1}` gives {lean}`fun g => ((P⁻¹ : Mˣ) : M) * r g * (P : M)`. -/
 theorem conj_inv_apply {G M : Type*} [Monoid G] [Monoid M] (r : G →* M) (P : Mˣ) (g : G) :
     r.conj P⁻¹ g = (P⁻¹).val * r g * P.val := by
   rw [conj_apply, inv_inv]

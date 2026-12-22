@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Lattice
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite subcomodules
@@ -26,40 +29,44 @@ about finite-dimensional subcomodules through the same generic API.
 
 For the elementwise result, the carrier is the span of the finitely many coefficients
 occurring when the element's coaction is expanded in coordinates of the coalgebra. These
-coordinates come from a splitting of `Finsupp.linearCombination R id : (C →₀ R) → C`, which
-exists exactly when `C` is projective; a basis of a free coalgebra is a special case. The
-counit shows that the original element lies in this span, and coordinate slices of
-coassociativity show that the span is stable under the coaction.
+coordinates come from a splitting of the map $`(C \to_0 R) \to C` given by
+{name}`Finsupp.linearCombination` of the identity, which exists exactly when $`C` is projective;
+a basis of a free coalgebra is a special case. The counit shows that the original element lies
+in this span, and coordinate slices of coassociativity show that the span is stable under the
+coaction.
 
 No flatness or noetherian hypothesis is needed.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.exists_finite_subcomodule_mem`: every element belongs to a
+* {forward}`TauCeti.Subcomodule.exists_finite_subcomodule_mem`: every element belongs to a
   subcomodule whose underlying module is finite.
-* `TauCeti.Subcomodule.directedOn_finiteSubcomodules`: finite subcomodules form a
+* {forward}`TauCeti.Subcomodule.directedOn_finiteSubcomodules`: finite subcomodules form a
   directed family.
-* `TauCeti.Subcomodule.sSup_finiteSubcomodules_eq_top`: for a projective coefficient coalgebra,
-  the finite subcomodules have supremum `⊤`.
-* `TauCeti.Subcomodule.exists_finite_le_of_mem`: every element of a subcomodule belongs to a
-  finite subcomodule contained in it.
-* `TauCeti.Subcomodule.exists_finite_subcomodule_subset_range`: for a projective coefficient
-  coalgebra, finitely many elements of a scalar extension `A ⊗[R] M` lie in the scalar extension
-  of one finite subcomodule.
-* `TauCeti.Subcomodule.finite_of_isAtom`: for a projective coefficient coalgebra, simple
+* {forward}`TauCeti.Subcomodule.sSup_finiteSubcomodules_eq_top`: for a projective coefficient
+  coalgebra, the finite subcomodules have supremum $`\top`.
+* {forward}`TauCeti.Subcomodule.exists_finite_le_of_mem`: every element of a subcomodule belongs to
+  a finite subcomodule contained in it.
+* {forward}`TauCeti.Subcomodule.exists_finite_subcomodule_subset_range`: for a projective
+  coefficient coalgebra, finitely many elements of a scalar extension $`A \otimes_{R} M` lie in the
+  scalar extension of one finite subcomodule.
+* {forward}`TauCeti.Subcomodule.finite_of_isAtom`: for a projective coefficient coalgebra, simple
   subcomodules are finite.
-* `TauCeti.Subcomodule.instIsAtomic`: over a field every nonzero subcomodule contains a simple
-  subcomodule.
-* `TauCeti.Comodule.finite_of_isSimpleOrder`: for a projective coefficient coalgebra, every simple
-  comodule is finitely generated.
+* {forward}`TauCeti.Subcomodule.instIsAtomic`: over a field every nonzero subcomodule contains a
+  simple subcomodule.
+* {forward}`TauCeti.Comodule.finite_of_isSimpleOrder`: for a projective coefficient coalgebra, every
+  simple comodule is finitely generated.
 
 ## References
 
-The directed-union theorem sequence from `nonempty_finiteSubcomodules` through
-`iUnion_finiteSubcomodules_eq_univ_of_exists_mem` is adapted from the corresponding
-subcoalgebra development in `TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite`.
+The directed-union theorem sequence from
+{forward (full := TauCeti.Subcomodule.nonempty_finiteSubcomodules)}`nonempty_finiteSubcomodules`
+through
+{forward (full := TauCeti.Subcomodule.iUnion_finiteSubcomodules_eq_univ_of_exists_mem)}`iUnion_finiteSubcomodules_eq_univ_of_exists_mem`
+is adapted from the corresponding subcoalgebra development in
+{module -checked}`TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite`.
 
-See Sweedler, *Hopf Algebras*, Chapter 2.
+See Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -79,9 +86,9 @@ variable [CommSemiring R]
 variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- **Coassociativity, read off in coordinates.** If `coact m` is a finite sum of tensors whose
-left factors lie in `N`, then the component of `coact m` selected by any functional on `C` has
-coaction landing again in `N ⊗[R] C`.
+/-- *Coassociativity, read off in coordinates.* If $`\operatorname{coact}(m)` is a finite sum of
+tensors whose left factors lie in {lean}`N`, then the component of $`\operatorname{coact}(m)`
+selected by any functional on {lean}`C` has coaction landing again in $`N \otimes_{R} C`.
 
 The submodule is otherwise arbitrary: containing the left factors is the only property used. -/
 private theorem coact_coactComponent_mem_range {m : M} {N : Submodule R M} {s : Finset C}
@@ -94,8 +101,9 @@ private theorem coact_coactComponent_mem_range {m : M} {N : Submodule R M} {s : 
   exact Submodule.sum_mem _ fun c hc ↦
     ⟨(⟨a c, ha c hc⟩ : N) ⊗ₜ[R] (LinearMap.tensorComponent f ∘ₗ Coalgebra.comul) c, rfl⟩
 
-/-- **The counit identity, read off in coordinates.** If `coact m` is a finite sum of tensors whose
-left factors lie in `N`, then applying the counit shows that `m` lies in `N`. -/
+/-- *The counit identity, read off in coordinates.* If $`\operatorname{coact}(m)` is a finite sum of
+tensors whose left factors lie in {lean}`N`, then applying the counit shows that {lean}`m` lies in
+{lean}`N`. -/
 private theorem mem_of_coact_eq_sum {m : M} {N : Submodule R M} {s : Finset C} {a : C → M}
     (hm : Comodule.coact (R := R) (C := C) (M := M) m = ∑ c ∈ s, a c ⊗ₜ[R] c)
     (ha : ∀ c ∈ s, a c ∈ N) : m ∈ N := by
@@ -157,7 +165,7 @@ theorem exists_finite_subcomodule_mem [Module.Projective R C] (m : M) :
     exact Module.Finite.span_of_finite R a.finite_range
   · exact mem_ofSubmodule.mpr (mem_of_coact_eq_sum hrepr fun c _ ↦ ha_mem c)
 
-/-- The set of subcomodules that are finitely generated as `R`-modules. -/
+/-- The set of subcomodules that are finitely generated as {lean}`R`-modules. -/
 def finiteSubcomodules : Set (Subcomodule R C M) :=
   {N | Module.Finite R N.toSubmodule}
 
@@ -264,7 +272,7 @@ theorem exists_finite_subcomodule_of_fg [Module.Projective R C] (P : Submodule R
     ∃ N : Subcomodule R C M, Module.Finite R N.toSubmodule ∧ P ≤ N.toSubmodule :=
   exists_finite_subcomodule_of_fg_of_exists_mem exists_finite_subcomodule_mem P hP
 
-/-- If the coefficient coalgebra is projective, the finite subcomodules have supremum `⊤`. -/
+/-- If the coefficient coalgebra is projective, the finite subcomodules have supremum $`\top`. -/
 @[simp]
 theorem sSup_finiteSubcomodules_eq_top [Module.Projective R C] :
     sSup (finiteSubcomodules (R := R) (C := C) (M := M)) = ⊤ :=
@@ -279,8 +287,8 @@ theorem iUnion_finiteSubcomodules_eq_univ [Module.Projective R C] :
   simpa only [Set.iUnion_coe_set, mem_finiteSubcomodules] using
     iUnion_finiteSubcomodules_eq_univ_of_exists_mem exists_finite_subcomodule_mem
 
-/-- If the coefficient coalgebra is projective, every element of a subcomodule `Q` belongs to a
-finite subcomodule contained in `Q`. -/
+/-- If the coefficient coalgebra is projective, every element of a subcomodule {lean}`Q` belongs to
+a finite subcomodule contained in {lean}`Q`. -/
 theorem exists_finite_le_of_mem [Module.Projective R C] {Q : Subcomodule R C M} {m : M}
     (hm : m ∈ Q) : ∃ N : Subcomodule R C M, N ≤ Q ∧ Module.Finite R N.toSubmodule ∧ m ∈ N := by
   -- Find a finite subcomodule of the comodule `Q` containing `m` and include it back into `M`.
@@ -297,8 +305,8 @@ theorem finite_of_isAtom [Module.Projective R C] {S : Subcomodule R C M} (hS : I
   rw [← (hS.le_iff.mp hFS).resolve_left (ne_bot_iff.mpr ⟨v, hvF, hv0⟩)]
   exact hF
 
-/-- Over a projective coalgebra, finitely many elements of a scalar extension `A ⊗[R] M` lie in
-the scalar extension of one finite subcomodule. -/
+/-- Over a projective coalgebra, finitely many elements of a scalar extension $`A \otimes_{R} M` lie
+in the scalar extension of one finite subcomodule. -/
 theorem exists_finite_subcomodule_subset_range [Module.Projective R C]
     {A : Type x} [CommSemiring A] [Algebra R A] (s : Set (A ⊗[R] M)) (hs : s.Finite) :
     ∃ N : Subcomodule R C M, Module.Finite R N.toSubmodule ∧
@@ -321,7 +329,7 @@ variable {k : Type u} [Field k]
 variable {C : Type v} [AddCommGroup C] [Module k C] [Coalgebra k C]
 variable {M : Type w} [AddCommGroup M] [Module k M] [Comodule k C M]
 
-/-- **Every nonzero subcomodule over a field contains a simple subcomodule.** -/
+/-- *Every nonzero subcomodule over a field contains a simple subcomodule.* -/
 instance instIsAtomic : IsAtomic (Subcomodule k C M) := by
   -- A nonzero finite-dimensional subcomodule of minimal dimension inside `b` is simple.
   refine ⟨fun b ↦ or_iff_not_imp_left.mpr fun hb ↦ ?_⟩
@@ -341,8 +349,8 @@ end Subcomodule
 
 namespace Comodule
 
-/-- If the coefficient coalgebra is projective over `R`, every simple right comodule is finitely
-generated over `R`. -/
+/-- If the coefficient coalgebra is projective over {lean}`R`, every simple right comodule is
+finitely generated over {lean}`R`. -/
 theorem finite_of_isSimpleOrder {R : Type u} {C : Type v} {M : Type w} [CommSemiring R]
     [AddCommMonoid C] [Module R C] [Coalgebra R C] [Module.Projective R C]
     [AddCommMonoid M] [Module R M] [Comodule R C M] [IsSimpleOrder (Subcomodule R C M)] :

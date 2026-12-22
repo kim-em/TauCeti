@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness through the projection and inclusion of a product
 
-For linear maps `f : M → A` and `g : A → N`, the sequence
+For linear maps $`f : M \to A` and $`g : A \to N`, the sequence
 
-`A --inr ∘ g--> M × N --f ∘ fst--> A`
+{forward_lean}`A --inr ∘ g--> M × N --f ∘ fst--> A`
 
-is exact exactly when `f` is injective and `g` is surjective
-(`LinearMap.exact_inr_comp_comp_fst_iff`). This is the exactness, at the even place, of the
-two-periodic complex folded from a complex `M --f--> A --g--> N` of length two.
+is exact exactly when $`f` is injective and $`g` is surjective
+({forward}`LinearMap.exact_inr_comp_comp_fst_iff`). This is the exactness, at the even place, of the
+two-periodic complex folded from a complex $`M --f-\to A --g-\to N` of length two.
 
-A complex `M₀ --f--> M₁ --g--> M₂ --h--> M₃` of length three folds into the two-periodic sequence
+A complex $`M_0 --f-\to M_1 --g-\to M_2 --h-\to M_3` of length three folds into the two-periodic
+sequence
 
-`M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂ --f × h--> M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂`.
+{forward_lean}`M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂ --f × h--> M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂`.
 
-It is exact at `M₀ × M₂` exactly when `f` is injective and `M₁ --g--> M₂ --h--> M₃` is exact
-(`LinearMap.exact_inr_comp_comp_fst_prodMap_iff`), and at `M₁ × M₃` exactly when
-`M₀ --f--> M₁ --g--> M₂` is exact and `h` is surjective
-(`LinearMap.exact_prodMap_inr_comp_comp_fst_iff`). So the folded sequence is exact at both places
-exactly when `0 → M₀ → M₁ → M₂ → M₃ → 0` is exact.
+It is exact at $`M_0 \times M_2` exactly when $`f` is injective and $`M_1 --g-\to M_2 --h-\to M_3`
+is exact ({forward}`LinearMap.exact_inr_comp_comp_fst_prodMap_iff`), and at $`M_1 \times M_3`
+exactly when $`M_0 --f-\to M_1 --g-\to M_2` is exact and $`h` is surjective
+({forward}`LinearMap.exact_prodMap_inr_comp_comp_fst_iff`). So the folded sequence is exact at both
+places exactly when $`0 \to M_0 \to M_1 \to M_2 \to M_3 \to 0` is exact.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace LinearMap
 variable {R M N A : Type*} [Semiring R] [AddCommGroup M] [AddCommMonoid N] [AddCommMonoid A]
   [Module R M] [Module R N] [Module R A]
 
-/-- The sequence `A --inr ∘ g--> M × N --f ∘ fst--> A` is exact exactly when `f` is injective and
-`g` is surjective. -/
+/-- The sequence {lean}`A --inr ∘ g--> M × N --f ∘ fst--> A` is exact exactly when {lean}`f` is
+injective and {lean}`g` is surjective. -/
 theorem exact_inr_comp_comp_fst_iff (f : M →ₗ[R] A) (g : A →ₗ[R] N) :
     Function.Exact (inr R M N ∘ₗ g) (f ∘ₗ fst R M N) ↔
       Function.Injective f ∧ Function.Surjective g := by
@@ -57,8 +61,8 @@ section LengthThree
 variable {M₁ M₂ M₃ : Type*} [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
   [Module R M₁] [Module R M₂] [Module R M₃]
 
-/-- The sequence `M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂ --f × h--> M₁ × M₃` is exact exactly when `f`
-is injective and `M₁ --g--> M₂ --h--> M₃` is exact. -/
+/-- The sequence {lean}`M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂ --f × h--> M₁ × M₃` is exact exactly when
+{lean}`f` is injective and $`M_1 --g-\to M_2 --h-\to M_3` is exact. -/
 theorem exact_inr_comp_comp_fst_prodMap_iff {M₀ : Type*} [AddCommGroup M₀] [Module R M₀]
     (f : M₀ →ₗ[R] M₁) (g : M₁ →ₗ[R] M₂) (h : M₂ →ₗ[R] M₃) :
     Function.Exact (inr R M₀ M₂ ∘ₗ g ∘ₗ fst R M₁ M₃) (f.prodMap h) ↔
@@ -77,8 +81,8 @@ theorem exact_inr_comp_comp_fst_prodMap_iff {M₀ : Type*} [AddCommGroup M₀] [
   · rintro ⟨z, rfl⟩
     simpa using (hgh (g z.1)).2 ⟨z.1, rfl⟩
 
-/-- The sequence `M₀ × M₂ --f × h--> M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂` is exact exactly when
-`M₀ --f--> M₁ --g--> M₂` is exact and `h` is surjective. -/
+/-- The sequence {lean}`M₀ × M₂ --f × h--> M₁ × M₃ --inr ∘ g ∘ fst--> M₀ × M₂` is exact exactly when
+$`M_0 --f-\to M_1 --g-\to M_2` is exact and {lean}`h` is surjective. -/
 theorem exact_prodMap_inr_comp_comp_fst_iff {M₀ : Type*} [AddCommMonoid M₀] [Module R M₀]
     (f : M₀ →ₗ[R] M₁) (g : M₁ →ₗ[R] M₂) (h : M₂ →ₗ[R] M₃) :
     Function.Exact (f.prodMap h) (inr R M₀ M₂ ∘ₗ g ∘ₗ fst R M₁ M₃) ↔

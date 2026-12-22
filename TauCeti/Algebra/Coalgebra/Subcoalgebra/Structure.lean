@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Coalgebra.Hom
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
+set_option doc.verso true
+
 /-!
 # Coalgebra structures on flat subcoalgebras
 
@@ -18,12 +20,14 @@ coalgebra: flatness makes the inclusion of its tensor square injective. The indu
 is supplied as a definition, with formulas relating its operations to those of the ambient
 coalgebra. This construction supplies the coalgebra underlying a flat Hopf subalgebra.
 
-For `D : TauCeti.Subcoalgebra R C`, the induced coalgebra has carrier `D.toSubmodule`;
-use `D.coalgebra` for the structure and `D.comul_apply` and `D.counit_apply` for its operations.
+For $`D` a {name}`TauCeti.Subcoalgebra` of $`C` over $`R`, the induced coalgebra has carrier
+{name}`TauCeti.Subcoalgebra.toSubmodule` of $`D`; use {forward}`TauCeti.Subcoalgebra.coalgebra` of
+$`D` for the structure and {forward}`TauCeti.Subcoalgebra.comul_apply` of $`D` and
+{forward}`TauCeti.Subcoalgebra.counit_apply` of $`D` for its operations.
 
 ## References
 
-* M. E. Sweedler, *Hopf Algebras* (1969), Chapter 2.
+* M. E. Sweedler, _Hopf Algebras_ (1969), Chapter 2.
 -/
 
 public section

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution algebras with coefficients in an ideal
 
-Let `C` be a coalgebra over `R` and `I` an ideal of a commutative `R`-algebra `B`. A linear map
-`f : C → B` has values in `I` exactly when its reduction modulo `I` vanishes
-(`Ideal.Quotient.convPostcomp_mkₐ_eq_zero_iff`), and then its `n`-th convolution power has values
-in `I ^ n` (`LinearMap.convPow_apply_mem_ideal_pow`). So a linear map with values in a nilpotent
-ideal is nilpotent for convolution (`WithConv.isNilpotent_of_forall_mem`). If a family of ideals
-intersects in `0`, a linear map is determined by its reductions modulo the members of the family
-(`WithConv.eq_of_forall_convPostcomp_mkₐ_eq`); for the ideals `(t ^ M)` of a power series ring this
-is how identities in the convolution algebra are checked on the finite jet levels.
+Let $`C` be a coalgebra over $`R` and $`I` an ideal of a commutative $`R`-algebra $`B`. A linear map
+$`f : C \to B` has values in $`I` exactly when its reduction modulo $`I` vanishes
+({forward}`Ideal.Quotient.convPostcomp_mkₐ_eq_zero_iff`), and then its $`n`-th convolution power has
+values in $`I^n` ({forward}`LinearMap.convPow_apply_mem_ideal_pow`). So a linear map with values in
+a nilpotent ideal is nilpotent for convolution ({forward}`WithConv.isNilpotent_of_forall_mem`). If a
+family of ideals intersects in $`0`, a linear map is determined by its reductions modulo the members
+of the family ({forward}`WithConv.eq_of_forall_convPostcomp_mkₐ_eq`); for the ideals $`(t^M)` of a
+power series ring this is how identities in the convolution algebra are checked on the finite jet
+levels.
 -/
 
 public section
@@ -30,7 +34,7 @@ variable {R C B : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalge
 
 namespace Ideal.Quotient
 
-/-- A linear map is killed by reduction modulo `I` exactly when it has values in `I`. -/
+/-- A linear map is killed by reduction modulo {lean}`I` exactly when it has values in {lean}`I`. -/
 theorem convPostcomp_mkₐ_eq_zero_iff {I : Ideal B} {f : WithConv (C →ₗ[R] B)} :
     (Ideal.Quotient.mkₐ R I).convPostcomp f = 0 ↔ ∀ c, f.ofConv c ∈ I := by
   refine ⟨fun hf c => ?_, fun hf => ?_⟩
@@ -42,8 +46,8 @@ end Ideal.Quotient
 
 namespace LinearMap
 
-/-- The `n`-th convolution power of a linear map with values in an ideal `I` has values in
-`I ^ n`. -/
+/-- The {lean}`n`-th convolution power of a linear map with values in an ideal {lean}`I` has values
+in $`I^n`. -/
 theorem convPow_apply_mem_ideal_pow {I : Ideal B} {f : WithConv (C →ₗ[R] B)}
     (hf : ∀ c, f.ofConv c ∈ I) (n : ℕ) (c : C) : (f ^ n).ofConv c ∈ I ^ n := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -62,7 +66,7 @@ theorem isNilpotent_of_forall_mem {I : Ideal B} (hI : IsNilpotent I) {f : WithCo
   refine ⟨n, ofConv_injective (LinearMap.ext fun c => ?_)⟩
   simpa [hn] using LinearMap.convPow_apply_mem_ideal_pow hf n c
 
-/-- If a family of ideals intersects in `0`, a linear map is determined by its reductions modulo
+/-- If a family of ideals intersects in $`0`, a linear map is determined by its reductions modulo
 the members of the family. -/
 theorem eq_of_forall_convPostcomp_mkₐ_eq {ι : Sort*} {I : ι → Ideal B} (hI : ⨅ i, I i = ⊥)
     {f f' : WithConv (C →ₗ[R] B)}

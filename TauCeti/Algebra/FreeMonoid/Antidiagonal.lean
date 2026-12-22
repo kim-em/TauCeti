@@ -12,11 +12,13 @@ public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.List.TakeDrop
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite factorizations of a word
 
-A word of length `n` has `n + 1` factorizations into a prefix and a suffix, including the
-empty prefix and empty suffix. This gives `FreeMonoid` a `Finset.HasMulAntidiagonal`
+A word of length $`n` has $`n + 1` factorizations into a prefix and a suffix, including the
+empty prefix and empty suffix. This gives {name}`FreeMonoid` a {name}`Finset.HasMulAntidiagonal`
 instance, allowing concatenation convolution to be expressed by finite sums.
 -/
 

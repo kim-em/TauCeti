@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted norms of elements with commuting iterates
 
-Let `τ : M →* M` be an endomorphism of a monoid and write `N_n(δ) = δ * τ δ * ⋯ * τ^(n - 1) δ`
-for the twisted norm `MonoidHom.twistedNorm τ n δ`. This file records what commutation between
-the iterates `τ^i δ` gives.
+Let $`\tau`, a monoid homomorphism from $`M` to $`M`, be an endomorphism of a monoid and write
+$`N_n(\delta) = \delta * \tau(\delta) * \cdots * \tau^{n - 1}(\delta)` for the twisted norm
+{forward_lean}`MonoidHom.twistedNorm τ n δ`. This file records what commutation between the iterates
+$`\tau^i \delta` gives.
 
 ## Main results
 
-* `MonoidHom.commute_twistedNorm_right`: an element commuting with `τ^i δ` for all `i < n`
-  commutes with `N_n(δ)`.
-* `MonoidHom.twistedNorm_mul_of_commute`: `N_n(δ * ε) = N_n(δ) * N_n(ε)` when `τ^i δ` commutes
-  with `τ^j ε` for all `j < i < n`.
-* `MonoidHom.apply_twistedNorm_eq_self`: `τ` fixes `N_n(δ)` when `τ^n δ = δ` and `δ` commutes
-  with its iterates `τ^i δ`, `i < n`.
+* {forward}`MonoidHom.commute_twistedNorm_right`: an element commuting with $`\tau^i \delta` for all
+  $`i < n` commutes with $`N_n(\delta)`.
+* {forward}`MonoidHom.twistedNorm_mul_of_commute`:
+  $`N_n(\delta \cdot \varepsilon) = N_n(\delta) \cdot N_n(\varepsilon)` when $`\tau^i \delta`
+  commutes with $`\tau^j \varepsilon` for all $`j < i < n`.
+* {forward}`MonoidHom.apply_twistedNorm_eq_self`: $`\tau` fixes $`N_n(\delta)` when
+  $`\tau^n \delta = \delta` and $`\delta` commutes with its iterates $`\tau^i \delta`, $`i < n`.
 
 The last statement is how fixed points of an endomorphism are produced from an orbit of pairwise
 commuting subgroups: the twisted norm of an element of one of them, taken over the length of the
@@ -34,8 +39,8 @@ namespace MonoidHom
 
 variable {M : Type*} [Monoid M]
 
-/-- An element commuting with the iterates `τ^i δ`, `i < n`, commutes with the twisted norm
-`N_n(δ)`. -/
+/-- An element commuting with the iterates $`\tau^i \delta`, $`i < n`, commutes with the twisted
+norm $`N_n(\delta)`. -/
 theorem commute_twistedNorm_right (τ : M →* M) {n : ℕ} {x δ : M}
     (h : ∀ i < n, Commute x ((⇑τ)^[i] δ)) : Commute x (τ.twistedNorm n δ) := by
   rw [twistedNorm_eq_list_prod_iterate]
@@ -44,7 +49,8 @@ theorem commute_twistedNorm_right (τ : M →* M) {n : ℕ} {x δ : M}
   exact h i (List.mem_range.mp hi)
 
 /-- The twisted norm is multiplicative on a pair of elements whose iterates commute:
-`N_n(δ * ε) = N_n(δ) * N_n(ε)` when `τ^i δ` commutes with `τ^j ε` for all `j < i < n`. -/
+$`N_n(\delta \cdot \varepsilon) = N_n(\delta) \cdot N_n(\varepsilon)` when $`\tau^i \delta` commutes
+with $`\tau^j \varepsilon` for all $`j < i < n`. -/
 theorem twistedNorm_mul_of_commute (τ : M →* M) {n : ℕ} {δ ε : M}
     (h : ∀ i < n, ∀ j < i, Commute ((⇑τ)^[i] δ) ((⇑τ)^[j] ε)) :
     τ.twistedNorm n (δ * ε) = τ.twistedNorm n δ * τ.twistedNorm n ε := by
@@ -60,8 +66,8 @@ theorem twistedNorm_mul_of_commute (τ : M →* M) {n : ℕ} {δ ε : M}
       ih fun i hi j hj => h i (Nat.lt_succ_of_lt hi) j hj, map_mul, mul_assoc δ, mul_assoc δ,
       ← mul_assoc ε, hε.eq, mul_assoc]
 
-/-- If `τ^n δ = δ` and `δ` commutes with its iterates `τ^i δ` for `i < n`, then `τ` fixes the
-twisted norm `N_n(δ)`. -/
+/-- If $`\tau^n \delta = \delta` and {lean}`δ` commutes with its iterates $`\tau^i \delta` for
+$`i < n`, then {lean}`τ` fixes the twisted norm $`N_n(\delta)`. -/
 theorem apply_twistedNorm_eq_self (τ : M →* M) {n : ℕ} {δ : M} (hδ : (⇑τ)^[n] δ = δ)
     (hcomm : ∀ i < n, Commute δ ((⇑τ)^[i] δ)) :
     τ (τ.twistedNorm n δ) = τ.twistedNorm n δ := by

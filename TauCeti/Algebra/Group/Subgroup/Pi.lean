@@ -11,43 +11,52 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Algebra.Group.Subgroup.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups of a product of groups
 
-For a family of subgroups `H : ∀ i, Subgroup (G i)`, Mathlib defines `Subgroup.pi Set.univ H` as
-the subgroup of `∀ i, G i` whose `i`-th coordinate lies in `H i`, and `Equiv.Set.univPi` identifies
-its underlying set with `∀ i, H i`. This file upgrades that equivalence to the group isomorphism
-`Subgroup.piEquiv` (and additive group isomorphism `AddSubgroup.piEquiv`), the dependent-product
-analogue of `Subgroup.prodEquiv`, and deduces over a finite index type that `Subgroup.pi Set.univ H`
-has order `∏ i, #(H i)` (`Subgroup.card_pi`; compare Mathlib's `Subgroup.index_pi` for the index of
-a family of subgroups of a single group).
+For a family of subgroups $`H : \forall i, \operatorname{Subgroup}(G(i))`, Mathlib defines
+$`\operatorname{Subgroup.pi}(\operatorname{Set.univ}, H)` as the subgroup of $`\forall i, G(i)`
+whose $`i`-th coordinate lies in $`H(i)`, and {name}`Equiv.Set.univPi` identifies its underlying
+set with $`\forall i, H(i)`. This file upgrades that equivalence to the group isomorphism
+{forward}`Subgroup.piEquiv` (and additive group isomorphism {forward}`AddSubgroup.piEquiv`), the
+dependent-product analogue of {name}`Subgroup.prodEquiv`, and deduces over a finite index type that
+$`\operatorname{Subgroup.pi}(\operatorname{Set.univ}, H)` has order $`\prod_i \#(H(i))`
+({forward}`Subgroup.card_pi`; compare Mathlib's
+{name (scope := "Mathlib.GroupTheory.Index")}`Subgroup.index_pi` for the index of a family of
+subgroups of a single group).
 
 Commuting an element of a normal subgroup with a tuple supported at one coordinate produces
 an element of the subgroup supported at that coordinate.
 
 ## Main definitions and results
 
-* `Subgroup.Normal.commutator_map_eval_le_comap_mulSingle` lifts commutators of a projection
-  to elements of the normal subgroup supported at that coordinate.
+* {forward}`Subgroup.Normal.commutator_map_eval_le_comap_mulSingle` lifts commutators of a
+  projection to elements of the normal subgroup supported at that coordinate.
 
-* `Subgroup.piEquiv`, `AddSubgroup.piEquiv`: `Subgroup.pi Set.univ H ≃* ∀ i, H i` and
-  `AddSubgroup.pi Set.univ H ≃+ ∀ i, H i`.
-* `Subgroup.coe_piEquiv_apply`, `Subgroup.coe_piEquiv_symm_apply` (and additive forms):
-  characteristic `simp` lemmas for evaluating `piEquiv` and its inverse.
-* `TauCeti.subgroup_pi_subgroupOf_pi`, `TauCeti.addSubgroup_pi_addSubgroupOf_pi`:
-  restriction to a product subgroup is coordinatewise under `piEquiv`.
-* `Subgroup.card_pi`, `AddSubgroup.card_pi`:
-  `Nat.card (Subgroup.pi Set.univ H) = ∏ i, Nat.card (H i)`.
-* `Set.subgroup_pi_univ_eq_pi`, `Set.addSubgroup_pi_univ_eq_pi`: if `H i = ⊤` for all `i ∉ I`,
-  then `Subgroup.pi Set.univ H = Subgroup.pi I H`.
-* `Subgroup.comap_pi_sup_zpowers`: adjoining an element can enlarge a single coordinate of
+* {forward}`Subgroup.piEquiv`, {forward}`AddSubgroup.piEquiv`:
+  $`\operatorname{Subgroup.pi}(\operatorname{Set.univ}, H) \simeq_{*} \forall i, H(i)` and
+  $`\operatorname{AddSubgroup.pi}(\operatorname{Set.univ}, H) \simeq_{+} \forall i, H(i)`.
+* {forward}`Subgroup.coe_piEquiv_apply`, {forward}`Subgroup.coe_piEquiv_symm_apply` (and additive
+  forms): characteristic {tactic}`simp` lemmas for evaluating {forward}`Subgroup.piEquiv` and its
+  inverse.
+* {forward}`TauCeti.subgroup_pi_subgroupOf_pi`, {forward}`TauCeti.addSubgroup_pi_addSubgroupOf_pi`:
+  restriction to a product subgroup is coordinatewise under {forward}`Subgroup.piEquiv`.
+* {forward}`Subgroup.card_pi`, {forward}`AddSubgroup.card_pi`:
+  $`\operatorname{Nat.card}(\operatorname{Subgroup.pi}(\operatorname{Set.univ}, H)) = \prod_i \operatorname{Nat.card}(H(i))`.
+* {forward}`Set.subgroup_pi_univ_eq_pi`, {forward}`Set.addSubgroup_pi_univ_eq_pi`: if $`H i = \top`
+  for all $`i \notin I`, then
+  $`\operatorname{Subgroup.pi}(\operatorname{Set.univ}, H) = \operatorname{Subgroup.pi}(I, H)`.
+* {forward}`Subgroup.comap_pi_sup_zpowers`: adjoining an element can enlarge a single coordinate of
   a product subgroup pulled back along a homomorphism, even if the map is not surjective.
-* `Subgroup.pi_inf`, `Subgroup.pi_sup`: products of subgroups commute with intersections, and with
-  joins when one family is normal.
-* `Subgroup.map_piMap_pi`, `MonoidHom.ker_piMap`, `MonoidHom.range_piMap` (and additive forms):
-  images, kernels and ranges under a product of homomorphisms `MonoidHom.piMap` are computed
-  coordinatewise.
+* {forward}`Subgroup.pi_inf`, {forward}`Subgroup.pi_sup`: products of subgroups commute with
+  intersections, and with joins when one family is normal.
+* {forward}`Subgroup.map_piMap_pi`, {forward}`MonoidHom.ker_piMap`, {forward}`MonoidHom.range_piMap`
+  (and additive forms): images, kernels and ranges under a product of homomorphisms
+  {name}`MonoidHom.piMap` are computed coordinatewise.
 -/
 
 public section
@@ -58,8 +67,8 @@ section PiEquiv
 
 variable {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)]
 
-/-- The product subgroup `Subgroup.pi Set.univ H` is isomorphic to the dependent product
-`∀ i, H i`, the `Pi` analogue of `Subgroup.prodEquiv`. -/
+/-- The product subgroup {lean}`Subgroup.pi Set.univ H` is isomorphic to the dependent product
+{lean}`∀ i, H i`, the Pi analogue of {name}`Subgroup.prodEquiv`. -/
 @[to_additive
 /-- The product additive subgroup `AddSubgroup.pi Set.univ H` is isomorphic to the dependent
 product `∀ i, H i`, the `Pi` analogue of `AddSubgroup.prodEquiv`. -/]
@@ -67,14 +76,15 @@ def piEquiv (H : ∀ i, Subgroup (G i)) : Subgroup.pi Set.univ H ≃* ∀ i, H i
   { Equiv.Set.univPi fun i ↦ (H i : Set (G i)) with
     map_mul' := fun _ _ ↦ rfl }
 
-/-- The `i`-th coordinate of `Subgroup.piEquiv H x` coerces to `(x : ∀ i, G i) i`. -/
+/-- The {lean}`i`-th coordinate of {lean}`Subgroup.piEquiv H x` coerces to {lean}`(x : ∀ i, G i) i`.
+-/
 @[to_additive (attr := simp)
 /-- The `i`-th coordinate of `AddSubgroup.piEquiv H x` coerces to `(x : ∀ i, G i) i`. -/]
 theorem coe_piEquiv_apply (H : ∀ i, Subgroup (G i)) (x : Subgroup.pi Set.univ H) (i : ι) :
     (piEquiv H x i : G i) = (x : ∀ i, G i) i :=
   (rfl)
 
-/-- `(Subgroup.piEquiv H).symm x` coerces to the function `fun i ↦ (x i : G i)`. -/
+/-- {lean}`(Subgroup.piEquiv H).symm x` coerces to the function {lean}`fun i ↦ (x i : G i)`. -/
 @[to_additive (attr := simp)
 /-- `(AddSubgroup.piEquiv H).symm x` coerces to the function `fun i ↦ (x i : G i)`. -/]
 theorem coe_piEquiv_symm_apply (H : ∀ i, Subgroup (G i)) (x : ∀ i, H i) :
@@ -135,9 +145,9 @@ theorem map_piMap_pi (φ : ∀ i, f i →* g i) (H : ∀ i, Subgroup (f i)) :
 
 end PiMap
 
-/-- Adjoining `z` to the inverse image of a product of subgroups enlarges only `H i` if
-`ρ z j` belongs to `H j` at every index `j ≠ i` and `ρ z i` normalizes `H i`.
-No surjectivity of `ρ` is needed. -/
+/-- Adjoining {lean}`z` to the inverse image of a product of subgroups enlarges only {lean}`H i` if
+$`\rho z j` belongs to $`H j` at every index $`j \ne i` and {lean}`ρ z i` normalizes {lean}`H i`.
+No surjectivity of {lean}`ρ` is needed. -/
 theorem comap_pi_sup_zpowers {G I : Type*} [Group G] [DecidableEq I]
     {A : I → Type*} [∀ j, Group (A j)] (H : ∀ j, Subgroup (A j))
     (ρ : G →* ∀ j, A j) (i : I) (z : G)
@@ -199,8 +209,8 @@ end MonoidHom
 
 namespace TauCeti
 
-/-- Under `Subgroup.piEquiv K`, restriction of `Subgroup.pi s H` to the product of the `K i`
-is the product of the coordinatewise restrictions of `H i` to `K i` on `s`. -/
+/-- Under {lean}`Subgroup.piEquiv K`, restriction of {lean}`Subgroup.pi s H` to the product of the
+$`K(i)` is the product of the coordinatewise restrictions of $`H(i)` to $`K(i)` on {lean}`s`. -/
 @[to_additive
 /-- Under `AddSubgroup.piEquiv K`, restriction of `AddSubgroup.pi s H` to the product of the `K i`
 is the product of the coordinatewise restrictions of `H i` to `K i` on `s`. -/]
@@ -216,7 +226,8 @@ end TauCeti
 
 namespace Set
 
-/-- If `H i = ⊤` for all `i ∉ I`, then `Subgroup.pi Set.univ H = Subgroup.pi I H`. -/
+/-- If $`H i = \top` for all $`i \notin I`, then {lean}`Subgroup.pi Set.univ H = Subgroup.pi I H`.
+-/
 @[to_additive
 /-- If `H i = ⊤` for all `i ∉ I`, then `AddSubgroup.pi Set.univ H = AddSubgroup.pi I H`. -/]
 theorem subgroup_pi_univ_eq_pi {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)]

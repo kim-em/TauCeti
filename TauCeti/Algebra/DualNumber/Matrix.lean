@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal matrices over the dual numbers
 
-A matrix over `R` becomes infinitesimal over the dual numbers `TrivSqZeroExt R R` when its
-entries are multiplied by `ε`, that is, mapped entrywise by `TrivSqZeroExt.inr`. Products of two
-such matrices vanish, so a product of matrices `1 + ε M_a` is `1 + ε ∑ M_a`, and `1 + ε M` acts on
-a dual vector `u + ε u'` as `u + ε (M u + u')`. These are the computations behind reading off a
-differential from an evaluation at dual numbers.
+A matrix over $`R` becomes infinitesimal over the dual numbers {forward_lean}`TrivSqZeroExt R R`
+when its entries are multiplied by $`\varepsilon`, that is, mapped entrywise by
+{name}`TrivSqZeroExt.inr`. Products of two such matrices vanish, so a product of matrices
+$`1 + \varepsilon M_a` is $`1 + \varepsilon \sum_a M_a`, and $`1 + \varepsilon M` acts on a dual
+vector $`u + \varepsilon u'` as $`u + \varepsilon (M u + u')`. These are the computations behind
+reading off a differential from an evaluation at dual numbers.
 -/
 
 public section
@@ -34,7 +38,8 @@ theorem map_inr_mul_map_inr [Fintype m] (M : Matrix l m R) (N : Matrix m n R) :
   ext i j : 1
   simp [Matrix.mul_apply, inr_mul_inr]
 
-/-- The matrix `1 + ε M` acts on the dual vector `u + ε u'` as `u + ε (M u + u')`. -/
+/-- The matrix $`1 + \varepsilon M` acts on the dual vector $`u + \varepsilon u'` as
+$`u + \varepsilon (M u + u')`. -/
 theorem one_add_map_inr_mulVec [Fintype n] [DecidableEq n] (M : Matrix n n R) (u u' : n → R) :
     (1 + M.map (inr : R → TrivSqZeroExt R R)) *ᵥ (fun i ↦ inl (u i) + inr (u' i)) =
       fun i ↦ inl (u i) + inr ((M *ᵥ u + u') i) := by
@@ -47,8 +52,8 @@ end Matrix
 
 namespace List
 
-/-- A product of matrices `1 + ε M_a` is `1 + ε ∑ M_a`, since products of infinitesimal matrices
-vanish. -/
+/-- A product of matrices $`1 + \varepsilon M_a` is $`1 + \varepsilon \sum_a M_a`, since products of
+infinitesimal matrices vanish. -/
 theorem prod_map_one_add_map_inr {α n : Type*} [Fintype n] [DecidableEq n] (l : List α)
     (M : α → Matrix n n R) :
     (l.map fun a ↦ 1 + (M a).map (inr : R → TrivSqZeroExt R R)).prod =

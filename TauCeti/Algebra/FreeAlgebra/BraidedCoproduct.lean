@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Grading
 import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Primitive
 import TauCeti.RingTheory.GradedAlgebra.Generators
 
+set_option doc.verso true
+
 /-!
 # The braided coproduct of a free algebra
 

@@ -10,15 +10,19 @@ public import Mathlib.Algebra.Group.Action.Prod
 public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted conjugation
 
-A group endomorphism `F` defines a left action by `y • δ = y * δ * (F y)⁻¹`.
-This is the pullback of the commuting actions by left and right multiplication.
-Acting by the inverse gives `MonoidHom.twistedConjugate`, with formula `y⁻¹ * δ * F y`.
-Its interaction with multiplication of the conjugating element on either side, and with
-homomorphisms intertwining two endomorphisms, is recorded here.
+A group endomorphism $`F` defines a left action by
+$`y \bullet \delta = y \cdot \delta \cdot F(y)^{-1}`. This is the pullback of the commuting actions
+by left and right multiplication. Acting by the inverse gives {forward}`MonoidHom.twistedConjugate`,
+with formula $`y^{-1} \cdot \delta \cdot F(y)`. Its interaction with multiplication of the
+conjugating element on either side, and with homomorphisms intertwining two endomorphisms, is
+recorded here.
 -/
 
 public section
@@ -27,32 +31,33 @@ namespace MonoidHom
 
 variable {G : Type*} [Group G]
 
-/-- The left twisted conjugation action `y • δ = y * δ * (F y)⁻¹`. Acting by `y⁻¹`
-gives the convention `y⁻¹ * δ * F y` for twisted conjugacy. -/
+/-- The left twisted conjugation action $`y \bullet \delta = y \cdot \delta \cdot F(y)^{-1}`. Acting
+by $`y^{-1}` gives the convention $`y^{-1} \cdot \delta \cdot F(y)` for twisted conjugacy. -/
 @[instance_reducible] def twistedConjAction (F : G →* G) : MulAction G G :=
   letI := MulAction.prodOfSMulCommClass G Gᵐᵒᵖ G
   MulAction.compHom G ((MonoidHom.id G).prod ((MulEquiv.inv' G).toMonoidHom.comp F))
 
-/-- The pointwise formula for twisted conjugation. Install the `SMul` field locally to use
-`•` for this action rather than for the default action by multiplication. -/
+/-- The pointwise formula for twisted conjugation. Install the {name}`SMul` field locally to use
+$`\bullet` for this action rather than for the default action by multiplication. -/
 @[simp] theorem twistedConjAction_smul (F : G →* G) (y δ : G) :
     letI := F.twistedConjAction.toSMul
     y • δ = y * δ * (F y)⁻¹ :=
   (mul_assoc _ _ _).symm
 
-/-- Membership in the stabilizer of `b` under twisted conjugation, the `F`-centralizer of `b`,
-is the equation `j * b * (F j)⁻¹ = b`. -/
+/-- Membership in the stabilizer of {lean}`b` under twisted conjugation, the {lean}`F`-centralizer
+of {lean}`b`, is the equation {lean}`j * b * (F j)⁻¹ = b`. -/
 theorem mem_stabilizer_twistedConjAction_iff (F : G →* G) (b j : G) :
     j ∈ @MulAction.stabilizer G G _ F.twistedConjAction b ↔ j * b * (F j)⁻¹ = b := by
   let := F.twistedConjAction
   rw [MulAction.mem_stabilizer_iff, twistedConjAction_smul]
 
-/-- The twisted conjugate of `b` by `g`: the `σ`-twisted action of `g⁻¹` on `b`. -/
+/-- The twisted conjugate of {lean}`b` by {lean}`g`: the {lean}`σ`-twisted action of $`g^{-1}` on
+{lean}`b`. -/
 def twistedConjugate (σ : G →* G) (b g : G) : G :=
   letI := σ.twistedConjAction.toSMul
   g⁻¹ • b
 
-/-- For the endomorphism `σ`, the twisted conjugate is `g⁻¹ * b * σ g`. -/
+/-- For the endomorphism {lean}`σ`, the twisted conjugate is {lean}`g⁻¹ * b * σ g`. -/
 @[simp] theorem twistedConjugate_apply (σ : G →* G) (b g : G) :
     σ.twistedConjugate b g = g⁻¹ * b * σ g := by
   rw [twistedConjugate, twistedConjAction_smul, map_inv, inv_inv]
@@ -63,14 +68,14 @@ theorem twistedConjugate_mul (σ : G →* G) (b g i : G) :
     σ.twistedConjugate b (g * i) = i⁻¹ * σ.twistedConjugate b g * σ i := by
   simp only [twistedConjugate_apply, mul_inv_rev, map_mul, mul_assoc]
 
-/-- Left multiplication of the conjugating element by `h` is compensated by replacing `b`
-with its `σ`-conjugate `h * b * (σ h)⁻¹`. -/
+/-- Left multiplication of the conjugating element by {lean}`h` is compensated by replacing
+{lean}`b` with its {lean}`σ`-conjugate {lean}`h * b * (σ h)⁻¹`. -/
 theorem twistedConjugate_mul_left (σ : G →* G) (b h g : G) :
     σ.twistedConjugate (h * b * (σ h)⁻¹) (h * g) = σ.twistedConjugate b g := by
   simp only [twistedConjugate_apply, mul_inv_rev, map_mul, mul_assoc, inv_mul_cancel_left]
 
-/-- A homomorphism intertwining `σ` with `τ` carries `σ`-twisted conjugates to
-`τ`-twisted conjugates. -/
+/-- A homomorphism intertwining {lean}`σ` with {lean}`τ` carries {lean}`σ`-twisted conjugates to
+{lean}`τ`-twisted conjugates. -/
 theorem map_twistedConjugate {G' : Type*} [Group G'] {σ : G →* G} {τ : G' →* G'}
     (κ : G →* G') (hκ : κ.comp σ = τ.comp κ) (b g : G) :
     κ (σ.twistedConjugate b g) = τ.twistedConjugate (κ b) (κ g) := by

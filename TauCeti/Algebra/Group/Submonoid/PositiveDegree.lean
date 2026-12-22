@@ -10,6 +10,8 @@ import TauCeti.Data.Finsupp.Weight
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Positive integral degrees on finitely generated additive monoids
 

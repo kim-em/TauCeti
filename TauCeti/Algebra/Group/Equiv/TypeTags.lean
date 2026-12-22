@@ -7,22 +7,28 @@ module
 
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.Data.Finset.NoncommProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# One-point families in `Multiplicative (ι → M)`
+# One-point families in $`\operatorname{Multiplicative}(\iota \to M)`
 
-Mathlib's `MulEquiv.funMultiplicative ι M : Multiplicative (ι → M) ≃* (ι → Multiplicative M)`
+Mathlib's
+{forward_lean}`(MulEquiv.funMultiplicative ι M : Multiplicative (ι → M) ≃* (ι → Multiplicative M))`
 regroups a multiplicatively written family of additive elements as a family of multiplicative
-elements. It sends the additive one-point family `Pi.single i r` to the multiplicative one-point
-family `Pi.mulSingle i (ofAdd r)`. Transporting `MonoidHom.pi_ext` along it, a monoid homomorphism
-out of `Multiplicative (ι → M)`, into any monoid, is determined by its values on the one-point
-families `ofAdd (Pi.single i r)`.
+elements. It sends the additive one-point family {forward_lean}`(Pi.single i r : ι → M)` to the
+multiplicative one-point family
+{forward_lean (ns := Multiplicative)}`(Pi.mulSingle i (ofAdd r) : ι → Multiplicative M)`.
+Transporting {name}`MonoidHom.pi_ext` along it, a monoid homomorphism out of
+{forward_lean}`Multiplicative (ι → M)`, into any monoid, is determined by its values on the
+one-point families {forward_lean (ns := Multiplicative)}`ofAdd (Pi.single i r : ι → M)`.
 
 ## Main results
 
-* `MulEquiv.funMultiplicative_ofAdd_single`: the image of an additive one-point family.
-* `MonoidHom.ext_ofAdd_single`: homomorphisms out of `Multiplicative (ι → M)` agreeing on
-  one-point families are equal.
+* {forward}`MulEquiv.funMultiplicative_ofAdd_single`: the image of an additive one-point family.
+* {forward}`MonoidHom.ext_ofAdd_single`: homomorphisms out of
+  {forward_lean}`Multiplicative (ι → M)` agreeing on one-point families are equal.
 -/
 
 public section
@@ -31,8 +37,9 @@ open Multiplicative (ofAdd toAdd)
 
 variable {ι M : Type*} [DecidableEq ι] [AddMonoid M]
 
-/-- `MulEquiv.funMultiplicative` sends the additive one-point family `Pi.single i r` to the
-multiplicative one-point family `Pi.mulSingle i (ofAdd r)`. -/
+/-- {name}`MulEquiv.funMultiplicative` sends the additive one-point family
+{lean}`(Pi.single i r : ι → M)` to the multiplicative one-point family
+{lean}`(Pi.mulSingle i (ofAdd r) : ι → Multiplicative M)`. -/
 theorem MulEquiv.funMultiplicative_ofAdd_single (i : ι) (r : M) :
     MulEquiv.funMultiplicative ι M (ofAdd (Pi.single i r)) = Pi.mulSingle i (ofAdd r) := by
   funext j
@@ -40,8 +47,9 @@ theorem MulEquiv.funMultiplicative_ofAdd_single (i : ι) (r : M) :
   · simp
   · simp [h]
 
-/-- Monoid homomorphisms out of `Multiplicative (ι → M)` agree when they agree on every one-point
-family `ofAdd (Pi.single i r)`. The target need not be commutative. -/
+/-- Monoid homomorphisms out of {lean}`Multiplicative (ι → M)` agree when they agree on every
+one-point family {forward_lean (ns := Multiplicative)}`ofAdd (Pi.single i r : ι → M)`. The target
+need not be commutative. -/
 theorem MonoidHom.ext_ofAdd_single [Finite ι] {N : Type*} [Monoid N]
     {f g : Multiplicative (ι → M) →* N}
     (h : ∀ i r, f (ofAdd (Pi.single i r)) = g (ofAdd (Pi.single i r))) : f = g := by

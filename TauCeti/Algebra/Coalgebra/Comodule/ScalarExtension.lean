@@ -12,30 +12,34 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
 
 import Mathlib.CategoryTheory.EqToHom
 import TauCeti.LinearAlgebra.LinearMap.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of comodules
 
-Let `C` be a coalgebra over a commutative semiring `R`, and let `A` be an
-`R`-algebra. This file constructs scalar extension of the underlying-module functor on all
+Let $`C` be a coalgebra over a commutative semiring $`R`, and let $`A` be an
+$`R`-algebra. This file constructs scalar extension of the underlying-module functor on all
 comodules:
 
-```text
+```
 ComoduleCat R C ⥤ SemimoduleCat A,      M ↦ A ⊗[R] M.
 ```
 
-When `A` is commutative, scalar extension also extends the coefficient coalgebra and retains
-the coaction, giving a functor to `ComoduleCat A (A ⊗[R] C)`. It uses the unbundled
-construction from `TauCeti.Algebra.Coalgebra.Comodule.BaseChange`.
+When $`A` is commutative, scalar extension also extends the coefficient coalgebra and retains the
+coaction, giving a functor to $`\operatorname{ComoduleCat}(A, A \otimes_R C)`. It uses the unbundled
+construction from {module}`TauCeti.Algebra.Coalgebra.Comodule.BaseChange`.
 
 No finiteness or bialgebra structure is needed for either construction.
 
 ## Main declarations
 
-* `TauCeti.ComoduleCat.scalarExtensionFunctor`: scalar extension of underlying semimodules.
-* `TauCeti.ComoduleCat.baseChange`: scalar extension of comodules and their coefficient coalgebra.
-* `TauCeti.ComoduleCat.faithful_baseChange`: scalar extension along a faithfully flat algebra is a
-  faithful functor.
+* {forward}`TauCeti.ComoduleCat.scalarExtensionFunctor`: scalar extension of underlying semimodules.
+* {forward}`TauCeti.ComoduleCat.baseChange`: scalar extension of comodules and their coefficient
+  coalgebra.
+* {forward}`TauCeti.ComoduleCat.faithful_baseChange`: scalar extension along a faithfully flat
+  algebra is a faithful functor.
 -/
 
 public section
@@ -75,7 +79,7 @@ noncomputable def scalarExtensionFunctor :
       g.toLinearMap.baseChange A ∘ₗ f.toLinearMap.baseChange A
     exact LinearMap.baseChange_comp f.toLinearMap g.toLinearMap
 
-/-- Scalar extension sends `M` to the semimodule `A ⊗[R] M`. -/
+/-- Scalar extension sends {lean}`M` to the semimodule $`A \otimes_{R} M`. -/
 @[simp]
 theorem scalarExtensionFunctor_obj (M : ComoduleCat.{u, v, w} R C) :
     (scalarExtensionFunctor R C A).obj M = SemimoduleCat.of A (A ⊗[R] M) :=

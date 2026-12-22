@@ -6,23 +6,30 @@ Authors: Codex
 module
 
 public import Mathlib.Algebra.DirectSum.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps prescribed on homogeneous pieces
 
-Linear maps `𝒰 i →ₗ[R] M` prescribed on the pieces of an internal direct-sum decomposition
-of `U` extend uniquely to a linear map `U →ₗ[R] M`. The extension is the sum of the
-prescribed values on the homogeneous components of its input, which is a finite sum.
-Likewise, two bilinear maps out of decomposed modules agree as soon as they agree on pairs of
-homogeneous elements (`DirectSum.decompose_lhom_ext₂`).
+Linear maps from $`\mathcal{U}(i)` to $`M` over $`R` prescribed on the pieces of an internal
+direct-sum decomposition of $`U` extend uniquely to a linear map from $`U` to $`M` over $`R`. The
+extension is the sum of the prescribed values on the homogeneous components of its input, which is a
+finite sum. Likewise, two bilinear maps out of decomposed modules agree as soon as they agree on
+pairs of homogeneous elements ({forward}`DirectSum.decompose_lhom_ext₂`).
 
 ## Main definitions
 
-* `DirectSum.homogeneousExtend`: the extension of maps prescribed on all homogeneous pieces.
+* {forward}`DirectSum.homogeneousExtend`: the extension of maps prescribed on all homogeneous
+  pieces.
 
-Adapted from `Mei/Algebra/DirectSum/Map.lean` in
+Adapted from [Mei/Algebra/DirectSum/Map.lean][Map] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/DirectSum/Map.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

@@ -9,19 +9,27 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Algebra.RingQuot
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Algebra.MonoidAlgebra.FreeGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic presentation of the GL double affine Hecke algebra
 
-`TauCeti.DoubleAffineHeckeAlgebra k q t n` has `n + 1` Laurent generators, `n` finite
-Hecke generators and a rotation `π`. The Laurent generators have no determinant constraint.
-We use the GL version of the double affine relations (cf. I. G. Macdonald, *Affine Hecke
-Algebras and Orthogonal Polynomials*, §§3.4–3.5, 4.7). The finite generators satisfy
-`(Tᵢ - t)(Tᵢ + 1) = 0`, and rotation takes the last coordinate to `q⁻¹` times the first.
+{forward}`TauCeti.DoubleAffineHeckeAlgebra` $`k`, $`q`, $`t`, $`n` has $`n + 1` Laurent generators,
+$`n` finite Hecke generators and a rotation
+{forward (full := TauCeti.DoubleAffineHeckeAlgebra.CyclicData.π)}`π`. The Laurent generators have no
+determinant constraint. We use the GL version of the double affine relations (cf. I. G. Macdonald,
+*Affine Hecke Algebras and Orthogonal Polynomials*, §§3.4–3.5, 4.7). The finite generators satisfy
+$`(T_i - t)(T_i + 1) = 0`, and rotation takes the last coordinate to $`q^{-1}` times the first.
 
-Use `DoubleAffineHeckeAlgebra.lift` to extend a `CyclicData` family of units satisfying the
-relations to an algebra map. This construction follows `TauCeti.TypeAHeckeAlgebra.lift`.
-To prove two maps equal, use `DoubleAffineHeckeAlgebra.hom_ext` to check just `X`, `T` and `π`;
+Use {forward (full := TauCeti.DoubleAffineHeckeAlgebra.lift)}`DoubleAffineHeckeAlgebra.lift` to
+extend a {forward (full := TauCeti.DoubleAffineHeckeAlgebra.CyclicData)}`CyclicData` family of units
+satisfying the relations to an algebra map. This construction follows
+{name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Finite")}`TauCeti.TypeAHeckeAlgebra.lift`. To
+prove two maps equal, use
+{forward (full := TauCeti.DoubleAffineHeckeAlgebra.hom_ext)}`DoubleAffineHeckeAlgebra.hom_ext` to
+check just $`X`, $`T` and {forward (full := TauCeti.DoubleAffineHeckeAlgebra.CyclicData.π)}`π`;
 their inverses need not be checked separately.
 -/
 
@@ -35,15 +43,16 @@ variable (k : Type*) [CommRing k] (q t : kˣ) (n : ℕ)
 
 namespace DoubleAffineHeckeAlgebra
 
-/-- The cyclic GL presentation in a `k`-algebra `A`, with indices starting at zero.
-Conjugation relations are written with the rotation moved to the right. When `n = 1`,
-`wrap_T` asserts commutation with `π²`, not triviality of the sole Hecke generator.
-When `n = 0`, only the quantum torus relation `π X₀ = q⁻¹ X₀ π` remains. -/
+/-- The cyclic GL presentation in a {lean}`k`-algebra {lean}`A`, with indices starting at zero.
+Conjugation relations are written with the rotation moved to the right. When $`n = 1`,
+{name (full := TauCeti.DoubleAffineHeckeAlgebra.CyclicData.wrap_T)}`wrap_T` asserts commutation with
+$`\pi^2`, not triviality of the sole Hecke generator. When $`n = 0`, only the quantum torus relation
+$`\pi X_0 = q^{-1} X_0 \pi` remains. -/
 @[ext]
 structure CyclicData (k A : Type*) [CommRing k] [Semiring A] [Algebra k A] (q t : kˣ) (n : ℕ) where
   /-- Laurent coordinates. -/
   X : Fin (n + 1) → Aˣ
-  /-- Finite Hecke generators, in the normalization `T = vU` when `t = v²`. -/
+  /-- Finite Hecke generators, in the normalization $`T = vU` when $`t = v^2`. -/
   T : Fin n → Aˣ
   /-- Cyclic rotation. -/
   π : Aˣ
@@ -61,7 +70,7 @@ structure CyclicData (k A : Type*) [CommRing k] [Semiring A] [Algebra k A] (q t 
   cross_distant : ∀ i j, j ≠ i.castSucc → j ≠ i.succ → Commute (T i) (X j)
   /-- Rotation advances each nonfinal coordinate. -/
   cyclic_X : ∀ i : Fin n, π * X i.castSucc = X i.succ * π
-  /-- Passing the last coordinate contributes `q⁻¹`. -/
+  /-- Passing the last coordinate contributes $`q^{-1}`. -/
   wrap_X : (π : A) * X (Fin.last n) = algebraMap k A (↑q⁻¹ : k) * X 0 * π
   /-- Rotation advances each nonfinal finite generator. -/
   cyclic_T : ∀ i j, i.val + 1 = j.val → π * T i = T j * π
@@ -107,8 +116,8 @@ private inductive Rel : Words k n → Words k n → Prop
 
 end DoubleAffineHeckeAlgebra
 
-/-- The double affine Hecke algebra of `GL (n + 1)` with rotation parameter `q` and
-finite Hecke parameter `t`, given by the cyclic presentation. -/
+/-- The double affine Hecke algebra of $`\operatorname{GL} (n + 1)` with rotation parameter
+{lean}`q` and finite Hecke parameter {lean}`t`, given by the cyclic presentation. -/
 def DoubleAffineHeckeAlgebra : Type _ := RingQuot (DoubleAffineHeckeAlgebra.Rel k q t n)
 
 @[no_expose] instance : Ring (DoubleAffineHeckeAlgebra k q t n) :=
@@ -121,8 +130,8 @@ namespace DoubleAffineHeckeAlgebra
 
 variable {k q t n} {A : Type*} [Semiring A] [Algebra k A]
 
-/-- The quadratic relation expresses the inverse Hecke generator in terms of `T` and scalars.
-Use this rewrite explicitly so that `simp` can still cancel inverse pairs. -/
+/-- The quadratic relation expresses the inverse Hecke generator in terms of $`T` and scalars.
+Use this rewrite explicitly so that {tactic}`simp` can still cancel inverse pairs. -/
 theorem CyclicData.val_inv_T {B : Type*} [Ring B] [Algebra k B]
     (d : CyclicData k B q t n) (i : Fin n) :
     ↑(d.T i)⁻¹ = algebraMap k B (↑t⁻¹ : k) * (↑(d.T i) - algebraMap k B ((t : k) - 1)) := by
@@ -221,7 +230,7 @@ theorem CyclicData.mem_generatorSet_iff {x : A} : x ∈ d.generatorSet ↔
     ∃ u ∈ Set.range d.X ∪ Set.range d.T ∪ {d.π}, x = ↑u ∨ x = ↑u⁻¹ := (Iff.rfl)
 
 /-- The canonical units and their inverses generate the double affine Hecke algebra.
-Use `Algebra.adjoin_induction` with this equality to reason about arbitrary elements. -/
+Use {name}`Algebra.adjoin_induction` with this equality to reason about arbitrary elements. -/
 theorem adjoin_generatorSet : Algebra.adjoin k (generators q t n).generatorSet = ⊤ := by
   let p : Words k n →ₐ[k] DoubleAffineHeckeAlgebra k q t n := RingQuot.mkAlgHom k (Rel k q t n)
   let f := ((p : Words k n →* DoubleAffineHeckeAlgebra k q t n).comp

@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Coalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcoalgebras
 
-This file defines subcoalgebras of a coalgebra as submodules whose elements have
-comultiplication in the tensor square of the submodule. It is deliberately a lightweight
-predicate-style API: over a general commutative semiring, the map `D ⊗ D → C ⊗ C` need not be
-known injective, so the induced coalgebra structure on `D` is not registered here (see
-`TauCeti.Algebra.Coalgebra.Subcoalgebra.Structure` for the flat case). Since the definition only
-involves the comultiplication, it is stated for a `CoalgebraStruct`. Finitely generated
-subcoalgebras can be expressed with `Module.Finite R D.toSubmodule`.
+This file defines subcoalgebras of a coalgebra as submodules whose elements have comultiplication in
+the tensor square of the submodule. It is deliberately a lightweight predicate-style API: over a
+general commutative semiring, the map $`D \otimes D \to C \otimes C` need not be known injective, so
+the induced coalgebra structure on $`D` is not registered here (see
+{module -checked}`TauCeti.Algebra.Coalgebra.Subcoalgebra.Structure` for the flat case). Since the
+definition only involves the comultiplication, it is stated for a {name}`CoalgebraStruct`. Finitely
+generated subcoalgebras can be expressed with {name}`Module.Finite` over $`R` of the submodule
+{forward}`TauCeti.Subcoalgebra.toSubmodule` of $`D`.
 
 ## Main definitions
 
-* `TauCeti.Subcoalgebra`: a submodule stable under comultiplication.
-* `TauCeti.Subcoalgebra.toSubmodule`: the underlying submodule.
-* `TauCeti.Subcoalgebra.ofSubmodule`: the subcoalgebra given by a stable submodule.
-* `⊤` and `⊥`: the full and zero subcoalgebras.
+* {forward}`TauCeti.Subcoalgebra`: a submodule stable under comultiplication.
+* {forward}`TauCeti.Subcoalgebra.toSubmodule`: the underlying submodule.
+* {forward}`TauCeti.Subcoalgebra.ofSubmodule`: the subcoalgebra given by a stable submodule.
+* $`\top` and $`\bot`: the full and zero subcoalgebras.
 
 ## References
 
-This follows the standard coalgebra definition: a subcoalgebra `D ≤ C` satisfies
-`Δ(D) ⊆ D ⊗ D`. See Sweedler, *Hopf Algebras*, Chapter 2.
+This follows the standard coalgebra definition: a subcoalgebra $`D \le C` satisfies
+$`\Delta(D) \subseteq D \otimes D`. See Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -42,11 +46,12 @@ universe u v
 variable (R : Type u) (C : Type v)
 variable [CommSemiring R] [AddCommMonoid C] [Module R C] [CoalgebraStruct R C]
 
-/-- A subcoalgebra of an `R`-coalgebra `C`. Only the comultiplication of `C` is used, so `C`
-need only carry a `CoalgebraStruct`.
+/-- A subcoalgebra of an {lean}`R`-coalgebra {lean}`C`. Only the comultiplication of {lean}`C` is
+used, so {lean}`C` need only carry a {name}`CoalgebraStruct`.
 
-It is an `R`-submodule `carrier` such that the comultiplication of every element of
-`carrier` lies in the range of `carrier ⊗ carrier → C ⊗ C`. -/
+It is an {lean}`R`-submodule {forward (full := TauCeti.Subcoalgebra.carrier)}`carrier` such that the
+comultiplication of every element of {forward (full := TauCeti.Subcoalgebra.carrier)}`carrier` lies
+in the range of $`\operatorname{carrier} \otimes \operatorname{carrier} \to C \otimes C`. -/
 structure Subcoalgebra where
   /-- The underlying submodule of a subcoalgebra. -/
   carrier : Submodule R C

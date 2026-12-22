@@ -7,60 +7,69 @@ module
 
 public import Mathlib.Algebra.DirectSum.Ring
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dependent products over finite sets in graded commutative monoids
 
-For a graded monoid `A : ι → Type*`, Mathlib's `List.dProd` multiplies a list of homogeneous
-elements `fA a : A (fι a)` in the given order, landing in degree `l.dProdIndex fι`. When the
-multiplication is commutative (`GradedMonoid.GCommMonoid A`), the order no longer matters, and
-the product can be taken over a finite set: `Finset.dProd s fι fA : A (∑ a ∈ s, fι a)`. This is
-the form in which a product over an unordered finite index type is stated, for instance the cup
-product of a family of cohomology classes indexed by the double cosets `V \ G / U`.
+For a graded monoid $`A : \iota \to \operatorname{Type}^*`, Mathlib's {name}`List.dProd` multiplies
+a list of homogeneous elements $`fA(a) : A(f\iota(a))` in the given order, landing in degree
+$`\operatorname{dProdIndex}(l, f\iota)`. When the multiplication is commutative
+({name}`GradedMonoid.GCommMonoid` on $`A`), the order no longer matters, and the product can be
+taken over a finite set $`s`: {forward}`Finset.dProd` gives
+$`\operatorname{Finset.dProd}(s, f\iota, fA) : A(\sum_{a \in s} f\iota(a))`. This is the form in
+which a product over an unordered finite index type is stated, for instance the cup product of a
+family of cohomology classes indexed by the double cosets $`V \backslash G / U`.
 
-The degree `∑ a ∈ s, fι a` is not definitionally the degree of the product computed in the
-commutative monoid `GradedMonoid A`, so `Finset.dProd` is defined through a cast. It is
-characterized by `GradedMonoid.mk_finset_dProd`, which identifies it with the product
-`∏ a ∈ s, GradedMonoid.mk (fι a) (fA a)` in `GradedMonoid A`, and `Finset.eq_dProd_iff` lets an
-element of `A (∑ a ∈ s, fι a)` be recognized as the product by that equation, so the cast never has
-to be unfolded.
+The degree $`\sum_{a \in s} f\iota(a)` is not definitionally the degree of the product computed in
+the commutative monoid {forward_lean}`GradedMonoid A`, so {forward}`Finset.dProd` is defined through
+a cast. It is characterized by {forward}`GradedMonoid.mk_finset_dProd`, which identifies it with the
+product $`\prod_{a \in s} \operatorname{mk}(f\iota(a), fA(a))` of the elements built by
+{name}`GradedMonoid.mk`, in {forward_lean}`GradedMonoid A`, and
+{forward}`Finset.eq_dProd_iff` lets an element of $`A(\sum_{a \in s} f\iota(a))` be recognized as
+the product by that equation, so the cast never has to be unfolded.
 
-For a graded monoid given by a family of subobjects `𝒜 : ι → S`, Mathlib's
-`SetLike.list_prod_ofFn_mem_graded` places an ordered product of homogeneous elements in the piece
-of the total degree. Its form for the first `n` entries of a natural-indexed family, with the
-total degree written as a sum over `Finset.range n`, is `SetLike.list_prod_ofFn_val_mem_graded`.
-Its form for a family indexed by a multiplicative monoid, closed under multiplication and with `1`
-in degree `1`, is `SetLike.list_prod_ofFn_mem_of_mul_mem`.
-For a family indexed by a multiplicative monoid and closed under multiplication, but without `1`
-in degree `1`, an ordered product of homogeneous elements behind a homogeneous first factor is
-homogeneous of the product of the degrees (`SetLike.mul_list_prod_ofFn_mem_of_mul_mem`).
+For a graded monoid given by a family of subobjects $`\mathcal{A} : \iota \to S`, Mathlib's
+{name}`SetLike.list_prod_ofFn_mem_graded` places an ordered product of homogeneous elements in the
+piece of the total degree. Its form for the first $`n` entries of a natural-indexed family, with the
+total degree written as a sum over {forward_lean}`Finset.range n`, is
+{forward}`SetLike.list_prod_ofFn_val_mem_graded`. Its form for a family indexed by a multiplicative
+monoid, closed under multiplication and with $`1` in degree $`1`, is
+{forward}`SetLike.list_prod_ofFn_mem_of_mul_mem`. For a family indexed by a multiplicative monoid
+and closed under multiplication, but without $`1` in degree $`1`, an ordered product of homogeneous
+elements behind a homogeneous first factor is homogeneous of the product of the degrees
+({forward}`SetLike.mul_list_prod_ofFn_mem_of_mul_mem`).
 
 ## Main definitions
 
-* `Finset.dProd`: the dependent product over a finite set of homogeneous elements of a graded
-  commutative monoid.
+* {forward}`Finset.dProd`: the dependent product over a finite set of homogeneous elements of a
+  graded commutative monoid.
 
 ## Main results
 
-* `GradedMonoid.fst_prod`: the degree of a finite product is the sum of the degrees.
-* `GradedMonoid.mk_finset_dProd`: the characteristic equation of `Finset.dProd`.
-* `Finset.eq_dProd_iff`: an element is the dependent product exactly when it satisfies that
+* {forward}`GradedMonoid.fst_prod`: the degree of a finite product is the sum of the degrees.
+* {forward}`GradedMonoid.mk_finset_dProd`: the characteristic equation of {forward}`Finset.dProd`.
+* {forward}`Finset.eq_dProd_iff`: an element is the dependent product exactly when it satisfies that
   equation.
-* `Finset.map_dProd`: degree-preserving maps respecting the unit and the multiplication commute
-  with dependent products.
-* `DirectSum.of_finset_dProd`: in the direct sum, the dependent product is the ordinary product.
-* `SetLike.list_prod_ofFn_val_mem_graded`: for a graded monoid given by a family of subobjects, the
-  ordered product of the first `n` entries of a natural-indexed family of homogeneous elements is
-  homogeneous of the total degree.
-* `SetLike.list_prod_ofFn_mem_of_mul_mem`: for a family of subobjects indexed by a multiplicative
-  monoid, closed under multiplication and with `1` in degree `1`, the ordered product of
-  homogeneous elements is homogeneous of the ordered product of their degrees.
-* `SetLike.mul_list_prod_ofFn_mem_of_mul_mem`: for a family of subobjects indexed by a
-  multiplicative monoid and closed under multiplication, `b₀ * b₁ ⋯ bₙ` is homogeneous of the
-  product of the degrees.
-* `SetLike.pow_mul_mem_graded` raises degree `p` to `q ≥ p` by a power without assuming `1 ∈ A 0`.
-* `SetLike.GradedMonoid.comp`: a graded monoid pulled back along a homomorphism of the index monoids
-  is a graded monoid.
+* {forward}`Finset.map_dProd`: degree-preserving maps respecting the unit and the multiplication
+  commute with dependent products.
+* {forward}`DirectSum.of_finset_dProd`: in the direct sum, the dependent product is the ordinary
+  product.
+* {forward}`SetLike.list_prod_ofFn_val_mem_graded`: for a graded monoid given by a family of
+  subobjects, the ordered product of the first $`n` entries of a natural-indexed family of
+  homogeneous elements is homogeneous of the total degree.
+* {forward}`SetLike.list_prod_ofFn_mem_of_mul_mem`: for a family of subobjects indexed by a
+  multiplicative monoid, closed under multiplication and with $`1` in degree $`1`, the ordered
+  product of homogeneous elements is homogeneous of the ordered product of their degrees.
+* {forward}`SetLike.mul_list_prod_ofFn_mem_of_mul_mem`: for a family of subobjects indexed by a
+  multiplicative monoid and closed under multiplication, $`b_0 \cdot b_1 \cdots b_n` is homogeneous
+  of the product of the degrees.
+* {forward}`SetLike.pow_mul_mem_graded` raises degree $`p` to $`q \ge p` by a power without assuming
+  $`1 \in A 0`.
+* {forward}`SetLike.GradedMonoid.comp`: a graded monoid pulled back along a homomorphism of the
+  index monoids is a graded monoid.
 -/
 
 public section
@@ -77,15 +86,17 @@ theorem GradedMonoid.fst_prod (s : Finset α) (f : α → GradedMonoid A) :
     (∏ a ∈ s, f a).fst = ∑ a ∈ s, (f a).fst := by
   induction s using Finset.cons_induction <;> simp [*]
 
-/-- The **dependent product** over a finite set `s` of homogeneous elements `fA a : A (fι a)` of a
-graded commutative monoid, an element of degree `∑ a ∈ s, fι a`. This is the unordered counterpart
-of `List.dProd`; it is characterized by `GradedMonoid.mk_finset_dProd`. -/
+/-- The *dependent product* over a finite set {lean}`s` of homogeneous elements
+$`fA(a) : A(f\iota(a))` of a graded commutative monoid, an element of degree {lean}`∑ a ∈ s, fι a`.
+This is the unordered counterpart of {name}`List.dProd`; it is characterized by
+{forward}`GradedMonoid.mk_finset_dProd`.
+-/
 def Finset.dProd (s : Finset α) (fι : α → ι) (fA : ∀ a, A (fι a)) : A (∑ a ∈ s, fι a) :=
   cast (congrArg A (GradedMonoid.fst_prod s fun a ↦ GradedMonoid.mk (fι a) (fA a)))
     (∏ a ∈ s, GradedMonoid.mk (fι a) (fA a)).snd
 
-/-- **The characteristic equation of `Finset.dProd`**: as an element of `GradedMonoid A`, the
-dependent product is the product of the homogeneous factors. -/
+/-- *The characteristic equation of {name}`Finset.dProd`*: as an element of {lean}`GradedMonoid A`,
+the dependent product is the product of the homogeneous factors. -/
 theorem GradedMonoid.mk_finset_dProd (s : Finset α) (fι : α → ι) (fA : ∀ a, A (fι a)) :
     mk _ (s.dProd fι fA) = ∏ a ∈ s, mk (fι a) (fA a) :=
   -- the one place the cast in the definition is unfolded
@@ -94,8 +105,8 @@ theorem GradedMonoid.mk_finset_dProd (s : Finset α) (fι : α → ι) (fA : ∀
 
 namespace Finset
 
-/-- An element of degree `∑ a ∈ s, fι a` is the dependent product exactly when, as an element of
-`GradedMonoid A`, it is the product of the homogeneous factors. -/
+/-- An element of degree {lean}`∑ a ∈ s, fι a` is the dependent product exactly when, as an element
+of {lean}`GradedMonoid A`, it is the product of the homogeneous factors. -/
 theorem eq_dProd_iff {s : Finset α} {fι : α → ι} {fA : ∀ a, A (fι a)}
     {x : A (∑ a ∈ s, fι a)} :
     x = s.dProd fι fA ↔ GradedMonoid.mk _ x = ∏ a ∈ s, GradedMonoid.mk (fι a) (fA a) := by
@@ -134,8 +145,8 @@ theorem DirectSum.of_finset_dProd [DecidableEq ι] [AddCommMonoid ι] [∀ i, Ad
       map_mul' := fun x y ↦ (of_mul_of x.snd y.snd).symm }
   exact (congrArg Φ (GradedMonoid.mk_finset_dProd s fι fA)).trans (map_prod Φ _ s)
 
-/-- The product of the first `n` entries of a natural-indexed family of homogeneous elements is
-homogeneous of the sum of their degrees. -/
+/-- The product of the first {lean}`n` entries of a natural-indexed family of homogeneous elements
+is homogeneous of the sum of their degrees. -/
 theorem SetLike.list_prod_ofFn_val_mem_graded {S M : Type*} [AddCommMonoid ι] [Monoid M]
     [SetLike S M] (𝒜 : ι → S) [SetLike.GradedMonoid 𝒜] {n : ℕ} (b : ℕ → M) (e : ℕ → ι)
     (hb : ∀ i < n, b i ∈ 𝒜 (e i)) :
@@ -144,9 +155,10 @@ theorem SetLike.list_prod_ofFn_val_mem_graded {S M : Type*} [AddCommMonoid ι] [
     fun j ↦ hb j j.isLt
   rwa [List.sum_ofFn, Fin.sum_univ_eq_sum_range (fun i ↦ e i)] at h
 
-/-- For a family of subobjects `𝒜` indexed by a multiplicative monoid, closed under multiplication
-and with `1 ∈ 𝒜 1`, the ordered product of elements `bᵢ ∈ 𝒜 kᵢ` lies in `𝒜 (k₀ ⋯ kₙ₋₁)`. This is
-`SetLike.list_prod_ofFn_mem_graded` for the grading of `M` by `Additive ι`. -/
+/-- For a family of subobjects {lean}`𝒜` indexed by a multiplicative monoid, closed under
+multiplication and with {lean}`1 ∈ 𝒜 1`, the ordered product of elements $`b_i \in \mathcal{A} k_i`
+lies in $`\mathcal{A} (k_0 \cdots k_{n-1})`. This is {name}`SetLike.list_prod_ofFn_mem_graded` for
+the grading of {lean}`M` by {lean}`Additive ι`. -/
 theorem SetLike.list_prod_ofFn_mem_of_mul_mem {S M : Type*} [Monoid ι] [Monoid M] [SetLike S M]
     (𝒜 : ι → S) (hone : 1 ∈ 𝒜 1)
     (hmul : ∀ {i j : ι} {a b : M}, a ∈ 𝒜 i → b ∈ 𝒜 j → a * b ∈ 𝒜 (i * j)) {n : ℕ}
@@ -160,9 +172,10 @@ theorem SetLike.list_prod_ofFn_mem_of_mul_mem {S M : Type*} [Monoid ι] [Monoid 
     (fun i ↦ Additive.ofMul (k i)) b hb
   simpa only [toMul_list_sum, List.map_ofFn, Function.comp_def, toMul_ofMul] using h
 
-/-- For a family of subobjects `𝒜` indexed by a multiplicative monoid and closed under
-multiplication, `b₀ * b₁ ⋯ bₙ` lies in `𝒜 (h * k₁ ⋯ kₙ)` for `b₀ ∈ 𝒜 h` and `bᵢ ∈ 𝒜 kᵢ`. Unlike
-`SetLike.list_prod_ofFn_mem_of_mul_mem`, this does not need `1 ∈ 𝒜 1`. -/
+/-- For a family of subobjects {lean}`𝒜` indexed by a multiplicative monoid and closed under
+multiplication, $`b_0 \cdot b_1 \cdots b_n` lies in $`\mathcal{A}(h \cdot k_1 \cdots k_n)` for
+{lean}`b₀ ∈ 𝒜 h` and $`b_i \in \mathcal{A} k_i`. Unlike
+{name}`SetLike.list_prod_ofFn_mem_of_mul_mem`, this does not need {lean}`1 ∈ 𝒜 1`. -/
 theorem SetLike.mul_list_prod_ofFn_mem_of_mul_mem {S M : Type*} [Monoid ι] [Monoid M]
     [SetLike S M] (𝒜 : ι → S)
     (hmul : ∀ {i j : ι} {a b : M}, a ∈ 𝒜 i → b ∈ 𝒜 j → a * b ∈ 𝒜 (i * j)) {n : ℕ}
@@ -174,8 +187,8 @@ theorem SetLike.mul_list_prod_ofFn_mem_of_mul_mem {S M : Type*} [Monoid ι] [Mon
     simp only [List.ofFn_succ, List.prod_cons, ← mul_assoc]
     exact ih (fun i ↦ hb i.succ) (hmul hb₀ (hb 0))
 
-/-- For `a` of degree one and `p ≤ q`, left multiplication by `a ^ (q - p)` takes degree `p`
-to degree `q`. -/
+/-- For {lean}`a` of degree one and $`p \le q`, left multiplication by $`a^{q - p}` takes degree
+{lean}`p` to degree {lean}`q`. -/
 theorem SetLike.pow_mul_mem_graded {R S : Type*} [Monoid R] [SetLike S R] {A : ℕ → S}
     [SetLike.GradedMul A] {p q : ℕ} {a x : R} (ha : a ∈ A 1) (h : p ≤ q) (hx : x ∈ A p) :
     a ^ (q - p) * x ∈ A q := by
@@ -194,9 +207,9 @@ theorem SetLike.GradedMonoid.monotone_of_one_mem_one {S M : Type*} [Monoid M]
   monotone_int_of_le_succ fun p ↦ le_iff_mem_imp_mem.mpr fun b hb ↦ by
     simpa only [mul_one] using SetLike.mul_mem_graded hb h1
 
-/-- **A graded monoid pulled back along a homomorphism of the index monoids is a graded monoid**:
-for an additive homomorphism `e` from `ι'` to `ι`, the family `𝒜 ∘ e` has `1` in degree `0` and
-multiplies degrees `i` and `j` into degree `i + j`. -/
+/-- *A graded monoid pulled back along a homomorphism of the index monoids is a graded monoid*: for
+an additive homomorphism {lean}`e` from {lean}`ι'` to {lean}`ι`, the family $`\mathcal{A} \circ e`
+has $`1` in degree $`0` and multiplies degrees $`i` and $`j` into degree $`i + j`. -/
 theorem SetLike.GradedMonoid.comp {ι' S M F : Type*} [AddMonoid ι] [AddMonoid ι'] [Monoid M]
     [SetLike S M] (𝒜 : ι → S) [SetLike.GradedMonoid 𝒜] [FunLike F ι' ι] [AddMonoidHomClass F ι' ι]
     (e : F) : SetLike.GradedMonoid (𝒜 ∘ e) where

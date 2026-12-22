@@ -16,55 +16,63 @@ import Mathlib.Algebra.Order.Sub.Prod
 import Mathlib.Data.Int.Interval
 import Mathlib.LinearAlgebra.FreeModule.PID
 import TauCeti.LinearAlgebra.Basis.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of preimages and saturations of additive submonoids
 
 This file establishes two forms of Gordan's lemma for finitely generated additive submonoids:
 
-* **Preimages under homomorphisms**: the preimage of a finitely generated additive submonoid under a
+* *Preimages under homomorphisms*: the preimage of a finitely generated additive submonoid under a
   homomorphism from a finitely generated commutative monoid is finitely generated, provided the
-  target is cancellative (`AddSubmonoid.FG.comap`). For instance, since the nonnegative integer
-  vectors form a finitely generated submonoid of `ℤⁿ`, finitely many integral linear inequalities
-  on a finitely generated abelian group cut out a finitely generated additive submonoid. The proof
-  uses Mathlib's `AddSubmonoid.fg_iff_exists_fin_addMonoidHom` to parametrize both monoids by finite
-  products of naturals, and `AddSubmonoid.fg_eqLocusM` to impose equality of their images (the
-  slack-variable form of Gordan's lemma).
-* **Bounded shifts and saturations**: for any finitely generated submonoid `T ≤ S.powSaturation`,
-  finitely many elements of `T` represent every element of `T` up to a factor in `S`
-  (`Submonoid.FG.exists_finset_subset_forall_exists_mul`). For a finitely generated submonoid `S` of
-  a free abelian group `L`, Euclidean division of natural generator coefficients bounds
-  representatives of `S.nsmulSaturation` modulo `S` inside a finite coordinate box over the basis
-  support of the generators, yielding a finite set `F ⊆ S.nsmulSaturation` with
-  `S.nsmulSaturation = F + S` (`AddSubmonoid.FG.exists_finset_subset_nsmulSaturation_add`).
-  Consequently `S.nsmulSaturation` is finitely generated (`AddSubmonoid.FG.nsmulSaturation`), and
-  for any finitely generated submonoid `S` of an arbitrary abelian group `G`, pulling back along a
-  finite free presentation `(Fin n → ℤ) →+ G` shows that its saturation inside
-  `AddSubgroup.closure (S : Set G)` is finitely generated
-  (`AddSubmonoid.FG.nsmulSaturation_inf_closure`).
+  target is cancellative ({forward}`AddSubmonoid.FG.comap`). For instance, since the nonnegative
+  integer vectors form a finitely generated submonoid of $`\mathbb{Z}^n`, finitely many integral
+  linear inequalities on a finitely generated abelian group cut out a finitely generated additive
+  submonoid. The proof uses Mathlib's {name}`AddSubmonoid.fg_iff_exists_fin_addMonoidHom` to
+  parametrize both monoids by finite products of naturals, and {name}`AddSubmonoid.fg_eqLocusM` to
+  impose equality of their images (the slack-variable form of Gordan's lemma).
+* *Bounded shifts and saturations*: for any finitely generated submonoid $`T \le` the
+  {name}`Submonoid.powSaturation` of $`S`, finitely many elements of $`T` represent every element of
+  $`T` up to a factor in $`S` ({forward}`Submonoid.FG.exists_finset_subset_forall_exists_mul`). For
+  a finitely generated submonoid $`S` of a free abelian group $`L`, Euclidean division of natural
+  generator coefficients bounds representatives of $`\operatorname{nsmulSaturation}(S)` modulo $`S`
+  inside a finite coordinate box over the basis support of the generators, yielding a finite set
+  $`F \subseteq` the {name}`AddSubmonoid.nsmulSaturation` of $`S` with
+  $`\operatorname{nsmulSaturation}(S) = F + S`
+  ({forward}`AddSubmonoid.FG.exists_finset_subset_nsmulSaturation_add`). Consequently the
+  {name}`AddSubmonoid.nsmulSaturation` of $`S` is finitely generated
+  ({forward}`AddSubmonoid.FG.nsmulSaturation`), and for any finitely generated submonoid $`S` of an
+  arbitrary abelian group $`G`, pulling back along a finite free presentation from $`\mathbb{Z}^n`
+  to $`G`, given as an additive monoid homomorphism shows that its saturation inside the
+  {name}`AddSubgroup.closure` of $`S` in $`G` is finitely generated
+  ({forward}`AddSubmonoid.FG.nsmulSaturation_inf_closure`).
 
 ## Main results
 
-* `AddSubmonoid.FG.comap`: preimages of finitely generated additive submonoids are finitely
+* {forward}`AddSubmonoid.FG.comap`: preimages of finitely generated additive submonoids are finitely
   generated when the source monoid is finitely generated and the target is cancellative.
-* `Submonoid.exists_finset_inclusion_mul` and `AddSubmonoid.exists_finset_inclusion_add`:
-  restricting an ambient finite translate covering of `T` over `S ≤ T` to the subtype `T`.
-* `Submonoid.FG.exists_finset_subset_forall_exists_mul` and
-  `AddSubmonoid.FG.exists_finset_subset_forall_exists_add`: finite set of remainders for
-  `T ≤ S.powSaturation` when `T` is finitely generated.
-* `AddSubmonoid.FG.exists_finset_subset_nsmulSaturation_add` and
-  `AddSubmonoid.FG.exists_finset_subset_nsmulSaturation_inf_closure_add`: bounded-shift covering of
-  saturations over `S`.
-* `AddSubmonoid.FG.nsmulSaturation` and `AddSubmonoid.FG.nsmulSaturation_inf_closure`: Gordan's
-  finiteness theorem for saturations.
+* {forward}`Submonoid.exists_finset_inclusion_mul` and
+  {forward}`AddSubmonoid.exists_finset_inclusion_add`: restricting an ambient finite translate
+  covering of $`T` over $`S \le T` to the subtype $`T`.
+* {forward}`Submonoid.FG.exists_finset_subset_forall_exists_mul` and
+  {forward}`AddSubmonoid.FG.exists_finset_subset_forall_exists_add`: finite set of remainders for
+  $`T \le` the {name}`Submonoid.powSaturation` of $`S` when $`T` is finitely generated.
+* {forward}`AddSubmonoid.FG.exists_finset_subset_nsmulSaturation_add` and
+  {forward}`AddSubmonoid.FG.exists_finset_subset_nsmulSaturation_inf_closure_add`: bounded-shift
+  covering of saturations over $`S`.
+* {forward}`AddSubmonoid.FG.nsmulSaturation` and
+  {forward}`AddSubmonoid.FG.nsmulSaturation_inf_closure`: Gordan's finiteness theorem for
+  saturations.
 
 ## References
 
-* W. Bruns and J. Gubeladze, *Polytopes, Rings, and K-Theory*, Chapter 2, affine monoids and
+* W. Bruns and J. Gubeladze, _Polytopes, Rings, and K-Theory_, Chapter 2, affine monoids and
   Gordan's lemma.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Proposition 6.1.2.
-* W. Fulton, *Introduction to Toric Varieties*, §1.2, Proposition 1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.2, Proposition 1.2.17.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Proposition 6.1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §1.2, Proposition 1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.2, Proposition 1.2.17.
 -/
 
 public section
@@ -91,8 +99,9 @@ theorem AddSubmonoid.FG.comap {M G : Type*} [AddCommMonoid M] [AddCommMonoid G]
 
 namespace Submonoid
 
-/-- Given submonoids `S ≤ T` of `M`, an ambient covering of `T` by finitely many left translates
-of `S` restricts to a finite covering of the subtype `T` along `Submonoid.inclusion hST`. -/
+/-- Given submonoids $`S \le T` of {lean}`M`, an ambient covering of {lean}`T` by finitely many left
+translates of {lean}`S` restricts to a finite covering of the subtype {lean}`T` along
+{lean}`Submonoid.inclusion hST`. -/
 @[to_additive
 /-- Given additive submonoids `S ≤ T` of `M`, an ambient covering of `T` by finitely many shifts
 of `S` restricts to a finite covering of the subtype `T` along `AddSubmonoid.inclusion hST`. -/]
@@ -105,11 +114,12 @@ theorem exists_finset_inclusion_mul {M : Type*} [MulOneClass M] {S T : Submonoid
   obtain ⟨z, hz, s, hs, hxz⟩ := hF_mul x.val x.property
   exact ⟨⟨z, hF_sub hz⟩, Finset.mem_subtype.mpr hz, ⟨s, hs⟩, Subtype.ext hxz⟩
 
-/-- If `T` is a finitely generated submonoid contained in `S.powSaturation`, there is a finite
-subset `F ⊆ T` such that every element of `T` factors as `z * y` with `z ∈ F` and `y ∈ S`. -/
-@[to_additive /-- If `T` is a finitely generated additive submonoid contained in
-`S.nsmulSaturation`, there is a finite subset `F ⊆ T` such that every element of `T` decomposes as
-`z + y` with `z ∈ F` and `y ∈ S`. -/]
+/-- If {lean}`T` is a finitely generated submonoid contained in {lean}`S.powSaturation`, there is a
+finite subset $`F \subseteq T` such that every element of {lean}`T` factors as $`z \cdot y` with
+$`z \in F` and $`y \in S`. -/
+@[to_additive /-- If {lean}`T` is a finitely generated additive submonoid contained in
+{lean}`S.nsmulSaturation`, there is a finite subset $`F \subseteq T` such that every element of
+{lean}`T` decomposes as $`z + y` with $`z \in F` and $`y \in S`. -/]
 theorem FG.exists_finset_subset_forall_exists_mul {M : Type*} [CommMonoid M]
     {S T : Submonoid M} (hT : T.FG) (hTS : T ≤ S.powSaturation) :
     ∃ F : Finset M, (F : Set M) ⊆ T ∧ ∀ x ∈ T, ∃ z ∈ F, ∃ y ∈ S, x = z * y := by
@@ -140,9 +150,10 @@ section AmbientLattice
 
 variable {L : Type*} [AddCommGroup L] [Module.Free ℤ L]
 
-/-- **Bounded shifts for submonoid saturation.** If `S` is a finitely generated submonoid of a
-free abelian group `L`, there is a finite subset `F ⊆ S.nsmulSaturation` such that every element of
-`S.nsmulSaturation` is of the form `z + s` with `z ∈ F` and `s ∈ S`. -/
+/-- *Bounded shifts for submonoid saturation.* If {lean}`S` is a finitely generated submonoid of a
+free abelian group {lean}`L`, there is a finite subset $`F \subseteq` the
+{name}`AddSubmonoid.nsmulSaturation` of $`S` such that every element of {lean}`S.nsmulSaturation` is
+of the form $`z + s` with $`z \in F` and $`s \in S`. -/
 theorem FG.exists_finset_subset_nsmulSaturation_add {S : AddSubmonoid L} (hS : S.FG) :
     ∃ F : Finset L, (F : Set L) ⊆ S.nsmulSaturation ∧
       ∀ x ∈ S.nsmulSaturation, ∃ z ∈ F, ∃ s ∈ S, x = z + s := by
@@ -190,8 +201,8 @@ theorem FG.exists_finset_subset_nsmulSaturation_add {S : AddSubmonoid L} (hS : S
   exact ⟨z, (Set.Finite.mem_toFinset hfin).mpr ⟨hz_sat, hz_bound⟩,
     s, hg ▸ ⟨q, rfl⟩, (sub_add_cancel x s).symm⟩
 
-/-- **Gordan's lemma for submonoid saturation.** In a free abelian group `L`, the saturation of any
-finitely generated additive submonoid `S` is finitely generated. -/
+/-- *Gordan's lemma for submonoid saturation.* In a free abelian group {lean}`L`, the saturation of
+any finitely generated additive submonoid {lean}`S` is finitely generated. -/
 theorem FG.nsmulSaturation {S : AddSubmonoid L} (hS : S.FG) : S.nsmulSaturation.FG := by
   classical
   obtain ⟨F, hF_sub, hF_add⟩ := hS.exists_finset_subset_nsmulSaturation_add
@@ -209,8 +220,8 @@ section GeneratedGroup
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- In any abelian group `G`, the saturation of a finitely generated submonoid `S` inside
-`AddSubgroup.closure (S : Set G)` is finitely generated. -/
+/-- In any abelian group {lean}`G`, the saturation of a finitely generated submonoid {lean}`S`
+inside {lean}`AddSubgroup.closure (S : Set G)` is finitely generated. -/
 theorem FG.nsmulSaturation_inf_closure {S : AddSubmonoid G} (hS : S.FG) :
     (S.nsmulSaturation ⊓ (AddSubgroup.closure (S : Set G)).toAddSubmonoid).FG := by
   obtain ⟨n, π, hπ⟩ := AddSubgroup.fg_iff_exists_fin_addMonoidHom.mp hS.addSubgroupClosure
@@ -220,14 +231,14 @@ theorem FG.nsmulSaturation_inf_closure {S : AddSubmonoid G} (hS : S.FG) :
   have hfg := ((hS.comap π).nsmulSaturation).map π
   rwa [S.nsmulSaturation_comap π, map_comap_eq, hrange] at hfg
 
-/-- In any abelian group `G`, the saturation of the pullback of a finitely generated submonoid `S`
-to `AddSubgroup.closure (S : Set G)` is finitely generated. -/
+/-- In any abelian group {lean}`G`, the saturation of the pullback of a finitely generated submonoid
+{lean}`S` to {lean}`AddSubgroup.closure (S : Set G)` is finitely generated. -/
 theorem FG.nsmulSaturation_comap_subtype_closure {S : AddSubmonoid G} (hS : S.FG) :
     (S.comap (AddSubgroup.closure (S : Set G)).subtype).nsmulSaturation.FG :=
   (isAddFG_congr S.nsmulSaturationInfClosureEquiv).mp hS.nsmulSaturation_inf_closure
 
-/-- In any abelian group `G`, the saturation of a finitely generated submonoid `S` inside
-`AddSubgroup.closure (S : Set G)` is covered by finitely many shifts of `S`. -/
+/-- In any abelian group {lean}`G`, the saturation of a finitely generated submonoid {lean}`S`
+inside {lean}`AddSubgroup.closure (S : Set G)` is covered by finitely many shifts of {lean}`S`. -/
 theorem FG.exists_finset_subset_nsmulSaturation_inf_closure_add {S : AddSubmonoid G} (hS : S.FG) :
     ∃ F : Finset G,
       (F : Set G) ⊆ S.nsmulSaturation ⊓ (AddSubgroup.closure (S : Set G)).toAddSubmonoid ∧

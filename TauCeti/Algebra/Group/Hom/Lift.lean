@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Data.Set.Operations
 
+set_option doc.verso true
+
 /-!
 # Lifting homomorphisms through injections and surjections
 

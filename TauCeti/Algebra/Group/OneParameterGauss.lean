@@ -9,52 +9,58 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing triangular factorizations of additive one-parameter maps
 
-Let `x, y : Multiplicative A →* G` be additive one-parameter subgroups of a group `G` over a ring
-`A`, and let `t : M →* G` be a homomorphism from a group `M`. In opposite-root Gauss
-factorizations of Chevalley and reductive groups, one multiplication order expresses a product at
-negated parameters `(-r, -s)` in opposite triangular form
+Let $`x, y` (monoid homomorphisms from {name}`Multiplicative` $`A` to $`G`) be additive
+one-parameter subgroups of a group $`G` over a ring $`A`, and let $`t` (a monoid homomorphism to
+$`G`) be a homomorphism from a group $`M`. In opposite-root Gauss factorizations of Chevalley and
+reductive groups, one multiplication order expresses a product at negated parameters $`(-r, -s)` in
+opposite triangular form
 
-```text
+```
 x(-r) y(-s) = y(-s v) t(m) x(-r v),
 ```
 
-for instance with `v = u⁻¹` when `u = 1 + r s` or `u = 1 - r s` is a unit of `A`. Taking group
-inverses reverses the three-factor product, negates each additive parameter back to `+`, and
-inverts the middle factor `t(m)` to `t(m⁻¹)`, yielding the companion factorization in the opposite
-multiplication order:
+for instance with $`v = u^{-1}` when $`u = 1 + r s` or $`u = 1 - r s` is a unit of $`A`. Taking
+group inverses reverses the three-factor product, negates each additive parameter back to $`+`, and
+inverts the middle factor $`t(m)` to $`t(m^{-1})`, yielding the companion factorization in the
+opposite multiplication order:
 
-```text
+```
 y(s) x(r) = x(r v) t(m⁻¹) y(s v).
 ```
 
-Keeping `v : A` and `m : M` arbitrary avoids assuming commutativity of `A` or fixing a sign
-convention on `1 ± r s`, and applies uniformly whether `t` is a single coroot cocharacter
-`Aˣ →* G` or a full split-torus homomorphism `(κ → Aˣ) →* G`.
+Keeping $`v : A` and $`m : M` arbitrary avoids assuming commutativity of $`A` or fixing a sign
+convention on $`1 \pm r s`, and applies uniformly whether $`t` is a single coroot cocharacter
+(a monoid homomorphism from $`A^\times` to $`G`) or a full split-torus homomorphism
+$`(\kappa \to A^\times) \to^{*} G`.
 
 ## Main results
 
-* `TauCeti.map_ofAdd_mul_map_ofAdd_eq_of_map_ofAdd_neg_mul_map_ofAdd_neg_eq`: group inversion
-  turns a triangular factorization of `x(-r) y(-s)` into the opposite-order factorization of
-  `y(s) x(r)` with inverted middle factor.
+* {forward}`TauCeti.map_ofAdd_mul_map_ofAdd_eq_of_map_ofAdd_neg_mul_map_ofAdd_neg_eq`: group
+  inversion turns a triangular factorization of $`x(-r)\, y(-s)` into the opposite-order
+  factorization of $`y(s)\, x(r)` with inverted middle factor.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 3, Lemmas 19--20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Reversing a triangular factorization of additive one-parameter homomorphisms.** Given
-`x, y : Multiplicative A →* G` and `t : M →* G`, inverting a factorization
-`x(-r) y(-s) = y(-s v) t(m) x(-r v)` yields `y(s) x(r) = x(r v) t(m⁻¹) y(s v)`. -/
+/-- *Reversing a triangular factorization of additive one-parameter homomorphisms.* Given $`x, y`
+(monoid homomorphisms from {name}`Multiplicative` $`A` to $`G`) and {lean}`t : M →* G`, inverting a
+factorization $`x(-r)\, y(-s) = y(-s v)\, t(m)\, x(-r v)` yields
+$`y(s) x(r) = x(r v) t(m^{-1}) y(s v)`. -/
 theorem map_ofAdd_mul_map_ofAdd_eq_of_map_ofAdd_neg_mul_map_ofAdd_neg_eq {A M G : Type*}
     [Ring A] [Group M] [Group G] {x y : Multiplicative A →* G} {t : M →* G} {r s v : A} {m : M}
     (h : x (Multiplicative.ofAdd (-r)) * y (Multiplicative.ofAdd (-s)) =

@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Opposite
 
+set_option doc.verso true
+
 /-!
 # Compatible actions of a monoid and its opposite
 
-For a right action of `M` on `X`, the scalar tower law determines the left scalar
-multiplication by `M`. Both give the same result on every element of `X`.
+For a right action of $`M` on $`X`, the scalar tower law determines the left scalar
+multiplication by $`M`. Both give the same result on every element of $`X`.
 -/
 
 public section

@@ -7,13 +7,15 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Integer
 
+set_option doc.verso true
+
 /-!
 # Clearing denominators of rational characters
 
-A rational-valued additive character on a finite product of copies of `ℤ` becomes
+A rational-valued additive character on a finite product of copies of $`\mathbb{Z}` becomes
 integer valued after multiplication by a positive natural number. This supplies a
 discrete grading from a rational one while preserving its strict inequalities.
-The common denominator is obtained from Mathlib's `Matrix.den` and `Matrix.num`.
+The common denominator is obtained from Mathlib's {name}`Matrix.den` and {name}`Matrix.num`.
 -/
 
 public section

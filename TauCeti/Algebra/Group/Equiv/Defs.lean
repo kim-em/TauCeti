@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Equiv.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative and additive equivalences
 
-`MulEquiv.bijectiveEquiv` and `AddEquiv.bijectiveEquiv` identify bijective homomorphisms
-with the corresponding equivalences, as `Equiv.bijectiveEquiv` does for functions.
+{forward}`MulEquiv.bijectiveEquiv` and {forward}`AddEquiv.bijectiveEquiv` identify bijective
+homomorphisms with the corresponding equivalences, as {name}`Equiv.bijectiveEquiv` does for
+functions.
 
-`MulEquiv.cast h : M i ≃* M j` transports an element along an equality `h : i = j` of indices.
-Like `cast`, it leaves the element unchanged up to heterogeneous equality
-(`MulEquiv.cast_heq`, with additive version `AddEquiv.cast_heq`), so two transports are
-heterogeneously equal exactly when the transported elements are (`MulEquiv.cast_heq_cast_iff`).
+{forward}`MulEquiv.cast` applied to $`h`, a multiplicative isomorphism $`M(i) \simeq_{*} M(j)`,
+transports an element along an equality $`h : i = j` of indices. Like {name}`cast`, it leaves the
+element unchanged up to heterogeneous equality ({forward}`MulEquiv.cast_heq`, with additive version
+{forward}`AddEquiv.cast_heq`), so two transports are heterogeneously equal exactly when the
+transported elements are ({forward}`MulEquiv.cast_heq_cast_iff`).
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Actions
 
+set_option doc.verso true
+
 /-!
 # Actions of nested subgroups
 

@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
 public import TauCeti.Algebra.Group.AutomorphyFactor.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right automorphy cocycles and inverse coefficient descent
 
-For a right action of `G` on `X`, a right cocycle with values in `H` satisfies
-`J(g h, x) = J(g, x) J(h, x g)`. We use the existing type
-`AutomorphyFactor Gᵐᵒᵖ X Hᵐᵒᵖ`: reversing both products gives precisely this law,
-without a second cocycle structure. Its values in `H` are accessed by `rightValue`.
+For a right action of $`G` on $`X`, a right cocycle with values in $`H` satisfies
+$`J(g h, x) = J(g, x) J(h, x g)`. We use the existing type
+$`\operatorname{AutomorphyFactor}(G^{\mathrm{mop}}, X, H^{\mathrm{mop}})`: reversing both products
+gives precisely this law, without a second cocycle structure. Its values in $`H` are accessed by
+{forward (full := TauCeti.AutomorphicBundles.AutomorphyFactor.rightValue)}`rightValue`.
 
-For a left action, the associated right action is `x g = g⁻¹ • x`. Inverting the
-left factor as well gives `J(g, x) = K(g⁻¹, x)⁻¹`. The equivalence `rightEquiv`
-implements this conversion for left and right actions related by this identity.
+For a left action, the associated right action is $`x g = g^{-1} \cdot x`. Inverting the left factor
+as well gives $`J(g, x) = K(g^{-1}, x)^{-1}`. The equivalence
+{forward (full := TauCeti.AutomorphicBundles.AutomorphyFactor.rightEquiv)}`rightEquiv` implements
+this conversion for left and right actions related by this identity.
 
-Sections transform by `f(x g) = J(g, x)⁻¹ • f(x)`. They are the existing section
-submodule after mapping coefficients by inversion from `Hᵐᵒᵖ` to `H`.
-A frame change `b` gives `J'(g, x) = b(x)⁻¹ J(g, x) b(x g)` and
-`f'(x) = b(x)⁻¹ • f(x)`. These formulas hold for noncommutative coefficient groups.
+Sections transform by $`f(x g) = J(g, x)^{-1} \cdot f(x)`. They are the existing section
+submodule after mapping coefficients by inversion from $`H^{mop}` to $`H`.
+A frame change $`b` gives $`J'(g, x) = b(x)^{-1} J(g, x) b(x g)` and
+$`f'(x) = b(x)^{-1} \cdot f(x)`. These formulas hold for noncommutative coefficient groups.
 
 ## References
 
 * C. Birkbeck, B. Heuer, C. Williams, *Overconvergent Hilbert modular forms via
   perfectoid modular varieties*, Ann. Inst. Fourier 73 (2023), Definition 6.5.
-* G. Boxer, V. Pilloni, *Higher Coleman theory*, §6.3.1.
+* G. Boxer, V. Pilloni, _Higher Coleman theory_, §6.3.1.
 -/
 
 public section
@@ -42,7 +47,7 @@ section RightValues
 
 variable {G X H : Type*} [Monoid G] [MulAction Gᵐᵒᵖ X] [Monoid H]
 
-/-- The value in `H` of a right cocycle, represented by a factor with both
+/-- The value in {lean}`H` of a right cocycle, represented by a factor with both
 acting and coefficient monoids opposite. -/
 def rightValue (J : AutomorphyFactor Gᵐᵒᵖ X Hᵐᵒᵖ) (g : G) (x : X) : H :=
   unop (J (op g) x)
@@ -108,7 +113,7 @@ section RightFrame
 variable {G X H : Type*} [Monoid G] [MulAction Gᵐᵒᵖ X] [Group H]
 
 /-- The existing change of frame, on opposite coefficients, is the right gauge
-`b(x)⁻¹ J(g, x) b(x g)`. -/
+$`b(x)^{-1} J(g, x) b(x g)`. -/
 @[simp]
 theorem rightValue_changeFrame (J : AutomorphyFactor Gᵐᵒᵖ X Hᵐᵒᵖ)
     (b : X → H) (g : G) (x : X) :
@@ -194,7 +199,7 @@ section FrameConversion
 
 variable {G X H : Type*} [DivisionMonoid G] [MulAction G X] [MulAction Gᵐᵒᵖ X] [Group H]
 
-/-- Converting a left frame change by `b` gives the right frame change by `b⁻¹`. -/
+/-- Converting a left frame change by {lean}`b` gives the right frame change by $`b^{-1}`. -/
 @[simp]
 theorem toRight_changeFrame (K : AutomorphyFactor G X H)
     (hX : ∀ (g : G) (x : X), op g • x = g⁻¹ • x) (b : X → H) :
@@ -244,7 +249,7 @@ variable {G X H R V : Type*} [Monoid G] [MulAction Gᵐᵒᵖ X] [Group H]
   [Semiring R] [AddCommMonoid V] [Module R V] [DistribMulAction H V]
   [SMulCommClass H R V]
 
-/-- A right change of frame identifies section modules by multiplying by `b⁻¹`. -/
+/-- A right change of frame identifies section modules by multiplying by $`b^{-1}`. -/
 def rightChangeFrameSectionsEquiv (J : AutomorphyFactor Gᵐᵒᵖ X Hᵐᵒᵖ) (b : X → H) :
     J.rightSections R V ≃ₗ[R] (J.changeFrame (op ∘ b)).rightSections R V :=
   ((J.map (MulEquiv.inv' H).symm.toMonoidHom).changeFrameSectionsEquiv (b⁻¹)).trans

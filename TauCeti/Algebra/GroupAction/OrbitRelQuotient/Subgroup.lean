@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit space of a subgroup over the orbit space of the group
 
-For a subgroup `K` of a group `G` acting on `X`, every `K`-orbit lies in a `G`-orbit, so the
-inequality of orbit relations `MulAction.orbitRel_subgroup_le` gives a projection
-`Setoid.map_of_le : X ⧸ K → X ⧸ G`. This file identifies it with the map of orbit spaces
-`MulActionHom.orbitRelQuotientMap` induced by the identity of `X`, which is equivariant along the
-inclusion `K → G`, so that general results about induced maps of orbit spaces apply to it.
+For a subgroup $`K` of a group $`G` acting on $`X`, every $`K`-orbit lies in a $`G`-orbit, so the
+inequality of orbit relations {name}`MulAction.orbitRel_subgroup_le` gives a projection
+{name}`Setoid.map_of_le`$`\colon X / K \to X / G`. This file identifies it with the map of orbit
+spaces {name}`MulActionHom.orbitRelQuotientMap` induced by the identity of $`X`, which is
+equivariant along the inclusion $`K \to G`, so that general results about induced maps of orbit
+spaces apply to it.
 
 ## Main declarations
 
-* `Setoid.map_of_le_orbitRel_subgroup_le`: the projection `X ⧸ K → X ⧸ G` is the map of orbit
-  spaces induced by the identity of `X`.
+* {forward}`Setoid.map_of_le_orbitRel_subgroup_le`: the projection $`X / K \to X / G` is the map of
+  orbit spaces induced by the identity of $`X`.
 -/
 
 public section
 
 namespace Setoid
 
-/-- For a subgroup `K` of `G`, the projection `X ⧸ K → X ⧸ G` given by the inequality of orbit
-relations is the map of orbit spaces induced by the identity of `X`, equivariant along the
-inclusion `K → G`. -/
-@[to_additive /-- For an additive subgroup `K` of `G`, the projection `X ⧸ K → X ⧸ G` given by
-the inequality of orbit relations is the map of orbit spaces induced by the identity of `X`,
-equivariant along the inclusion `K → G`. -/]
+/-- For a subgroup {lean}`K` of {lean}`G`, the projection $`X / K \to X / G` given by the inequality
+of orbit relations is the map of orbit spaces induced by the identity of {lean}`X`, equivariant
+along the inclusion $`K \to G`. -/
+@[to_additive /-- For an additive subgroup {lean}`K` of {lean}`G`, the projection $`X / K \to X / G`
+given by the inequality of orbit relations is the map of orbit spaces induced by the identity of
+{lean}`X`, equivariant along the inclusion $`K \to G`. -/]
 theorem map_of_le_orbitRel_subgroup_le {G X : Type*} [Group G] [MulAction G X]
     (K : Subgroup G) :
     map_of_le (MulAction.orbitRel_subgroup_le (α := X) K) =

@@ -8,43 +8,48 @@ module
 public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Subgroup.Actions
 import Mathlib.Basic.IsEmpty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful actions
 
-Three facts on faithful actions (`FaithfulSMul`). A type on which a type with at least two
+Three facts on faithful actions ({name}`FaithfulSMul`). A type on which a type with at least two
 elements acts faithfully is not empty. A subgroup of a subgroup that acts faithfully acts
-faithfully. In any semigroup `R` whose left regular action on itself is faithful
-(`FaithfulSMul R R`), a left identity exists if and only if a two-sided identity exists.
+faithfully. In any semigroup $`R` whose left regular action on itself is faithful
+({name}`FaithfulSMul` $`R` $`R`), a left identity exists if and only if a two-sided identity exists.
 
 ## Main results
 
-* `FaithfulSMul.nonempty`: a type with at least two elements acts faithfully only on nonempty
-  types.
-* `FaithfulSMul.subsingleton`: a type acting faithfully on a type with at most one element has at
-  most one element.
-* `Subgroup.faithfulSMul_of_le`: a subgroup contained in a subgroup that acts faithfully acts
-  faithfully. For a subgroup of a group that acts faithfully, Mathlib has an instance.
-* `FaithfulSMul.exists_left_identity_iff`: in a semigroup with `FaithfulSMul R R`, a left identity
-  exists if and only if a two-sided identity exists.
+* {forward}`FaithfulSMul.nonempty`: a type with at least two elements acts faithfully only on
+  nonempty types.
+* {forward}`FaithfulSMul.subsingleton`: a type acting faithfully on a type with at most one element
+  has at most one element.
+* {forward}`Subgroup.faithfulSMul_of_le`: a subgroup contained in a subgroup that acts faithfully
+  acts faithfully. For a subgroup of a group that acts faithfully, Mathlib has an instance.
+* {forward}`FaithfulSMul.exists_left_identity_iff`: in a semigroup with {name}`FaithfulSMul` $`R`
+  $`R`, a left identity exists if and only if a two-sided identity exists.
 -/
 
 public section
 
 namespace FaithfulSMul
 
-/-- If a type `M` with at least two elements acts faithfully on `α`, then `α` is not empty: on the
-empty type any two elements of `M` act in the same way. -/
-@[to_additive /-- If a type `M` with at least two elements acts faithfully on `α` by an additive
-action, then `α` is not empty: on the empty type any two elements of `M` act in the same way. -/]
+/-- If a type {lean}`M` with at least two elements acts faithfully on {lean}`α`, then {lean}`α` is
+not empty: on the empty type any two elements of {lean}`M` act in the same way. -/
+@[to_additive /-- If a type {lean}`M` with at least two elements acts faithfully on {lean}`α` by an
+additive action, then {lean}`α` is not empty: on the empty type any two elements of {lean}`M` act in
+the same way. -/]
 theorem nonempty (M α : Type*) [SMul M α] [Nontrivial M] [FaithfulSMul M α] : Nonempty α := by
   obtain ⟨m, n, hmn⟩ := exists_pair_ne M
   exact not_isEmpty_iff.mp fun _ ↦ hmn (eq_of_smul_eq_smul (α := α) isEmptyElim)
 
-/-- A type `M` acting faithfully on a type `α` with at most one element has at most one element:
-any two elements of `M` act in the same way on `α`. -/
-@[to_additive /-- A type `M` acting faithfully by an additive action on a type `α` with at most
-one element has at most one element: any two elements of `M` act in the same way on `α`. -/]
+/-- A type {lean}`M` acting faithfully on a type {lean}`α` with at most one element has at most one
+element: any two elements of {lean}`M` act in the same way on {lean}`α`. -/
+@[to_additive /-- A type {lean}`M` acting faithfully by an additive action on a type {lean}`α` with
+at most one element has at most one element: any two elements of {lean}`M` act in the same way on
+{lean}`α`. -/]
 theorem subsingleton (M α : Type*) [SMul M α] [Subsingleton α] [FaithfulSMul M α] :
     Subsingleton M :=
   ⟨fun _ _ ↦ eq_of_smul_eq_smul fun _ : α ↦ Subsingleton.elim _ _⟩
@@ -59,10 +64,11 @@ theorem exists_left_identity_iff {R : Type*} [Semigroup R] [FaithfulSMul R R] :
 
 end FaithfulSMul
 
-/-- Let a group `G` act on `α`. A subgroup contained in a subgroup that acts faithfully on `α`
-acts faithfully on `α`. For the case where `G` itself acts faithfully, Mathlib has an instance. -/
-@[to_additive /-- Let an additive group `G` act on `α`. An additive subgroup contained in an
-additive subgroup that acts faithfully on `α` acts faithfully on `α`. -/]
+/-- Let a group {lean}`G` act on {lean}`α`. A subgroup contained in a subgroup that acts faithfully
+on {lean}`α` acts faithfully on {lean}`α`. For the case where {lean}`G` itself acts faithfully,
+Mathlib has an instance. -/
+@[to_additive /-- Let an additive group {lean}`G` act on {lean}`α`. An additive subgroup contained
+in an additive subgroup that acts faithfully on {lean}`α` acts faithfully on {lean}`α`. -/]
 theorem Subgroup.faithfulSMul_of_le {G α : Type*} [Group G] [MulAction G α] {H K : Subgroup G}
     (h : H ≤ K) [FaithfulSMul K α] : FaithfulSMul H α where
   eq_of_smul_eq_smul {h₁ h₂} hh := by

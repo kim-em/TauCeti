@@ -10,12 +10,15 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Set.Finite.Basic
 import TauCeti.Algebra.Ring.Powers
 
+set_option doc.verso true
+
 /-!
 # Powers of a character with infinite range
 
-The natural powers `χ ^ n` of a monoid homomorphism `χ : G →* K` into a commutative semiring with
-cancellation away from zero (`IsCancelMulZero`) are pairwise distinct whenever `χ` has infinite
-range. This supplies families of distinct characters for Dedekind independence.
+The natural powers $`\chi^n` of a monoid homomorphism $`\chi` from $`G` to $`K` ({name}`MonoidHom`)
+into a commutative semiring with cancellation away from zero ({name}`IsCancelMulZero`) are pairwise
+distinct whenever $`\chi` has infinite range. This supplies families of distinct characters for
+Dedekind independence.
 -/
 
 public section

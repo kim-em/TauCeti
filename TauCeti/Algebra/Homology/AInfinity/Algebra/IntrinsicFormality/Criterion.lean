@@ -8,56 +8,62 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Limit
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.IntrinsicFormality
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Obstruction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kadeishvili's intrinsic formality criterion
 
-Let `ℋ` be a graded algebra, presented as a minimal `A∞` algebra without operations above arity
-two.  Its Hochschild differential raises the arity of a cochain concentrated in one arity by one
-(`TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj`), so its Hochschild cohomology
-is bigraded by arity and internal degree.  An arity-`n` cochain of suspended degree one, the degree
-of the Taylor component of an operation `mₙ`, has internal degree `2 - n`.  The bigraded piece
-`HH^{n, 2 - n}(H, H)` vanishes when every Hochschild cocycle of `ℋ` of suspended degree one
-concentrated on the words of length `n` is the Hochschild differential of a cochain of suspended
-degree zero concentrated on the words of length `n - 1`.
+Let $`\mathcal{H}` be a graded algebra, presented as a minimal $`A_\infty` algebra without
+operations above arity two. Its Hochschild differential raises the arity of a cochain concentrated
+in one arity by one ({name}`TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj`), so
+its Hochschild cohomology is bigraded by arity and internal degree. An arity-$`n` cochain of
+suspended degree one, the degree of the Taylor component of an operation $`m_n`, has internal degree
+$`2 - n`. The bigraded piece $`\operatorname{HH}^{n, 2 - n}(H, H)` vanishes when every Hochschild
+cocycle of $`\mathcal{H}` of suspended degree one concentrated on the words of length $`n` is the
+Hochschild differential of a cochain of suspended degree zero concentrated on the words of length
+$`n - 1`.
 
-**Kadeishvili's criterion.**  If `HH^{n, 2 - n}(H, H)` vanishes for every `n ≥ 3`, then every
-minimal `A∞` structure on `H` with the grading and the binary operation of `ℋ` is `A∞` isomorphic
-to `ℋ`, over any commutative ring
-(`TauCeti.AInfinityAlgebra.IsMinimal.exists_isIso_of_forall_hochschildVanishesAt`).  Over a
-field `ℋ` is therefore intrinsically formal
-(`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt`): every
-`A∞` algebra whose cohomology algebra is isomorphic to `ℋ` is formal.  The criterion is sufficient,
-not necessary.
+*Kadeishvili's criterion.* If $`\operatorname{HH}^{n, 2 - n}(H, H)` vanishes for every $`n \ge 3`,
+then every minimal $`A_\infty` structure on $`H` with the grading and the binary operation of
+$`\mathcal{H}` is $`A_\infty` isomorphic to $`\mathcal{H}`, over any commutative ring
+({forward}`TauCeti.AInfinityAlgebra.IsMinimal.exists_isIso_of_forall_hochschildVanishesAt`). Over a
+field $`\mathcal{H}` is therefore intrinsically formal
+({forward}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt`): every
+$`A_\infty` algebra whose cohomology algebra is isomorphic to $`\mathcal{H}` is formal. The
+criterion is sufficient, not necessary.
 
-The proof kills the higher operations one arity at a time.  If a minimal structure `𝒜` agrees with
-`ℋ` on the words of length at most `n ≥ 2`, its obstruction in arity `n + 1` is a Hochschild
-cocycle of `ℋ` (`TauCeti.AInfinityAlgebra.hochschildDifferential_obstruction`).  By hypothesis it
-bounds a cochain of arity `n`, and the gauge transformation of `𝒜` by the negative of that cochain
-agrees with `ℋ` on the words of length at most `n + 1`
-(`TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential`).  The gauge
-morphism is the identity on the words of length less than `n`, so the composites of the successive
-gauge morphisms stabilise, and their limit (`TauCeti.AInfinityHom.limit`) is an `A∞` isomorphism
-from `ℋ` to the original structure.
+The proof kills the higher operations one arity at a time. If a minimal structure $`\mathcal{A}`
+agrees with $`\mathcal{H}` on the words of length at most $`n \ge 2`, its obstruction in arity
+$`n + 1` is a Hochschild cocycle of $`\mathcal{H}`
+({name}`TauCeti.AInfinityAlgebra.hochschildDifferential_obstruction`). By hypothesis it bounds a
+cochain of arity $`n`, and the gauge transformation of $`\mathcal{A}` by the negative of that
+cochain agrees with $`\mathcal{H}` on the words of length at most $`n + 1`
+({name}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential`). The
+gauge morphism is the identity on the words of length less than $`n`, so the composites of the
+successive gauge morphisms stabilise, and their limit ({name}`TauCeti.AInfinityHom.limit`) is an
+$`A_\infty` isomorphism from $`\mathcal{H}` to the original structure.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.HochschildVanishesAt`: the vanishing of the bigraded Hochschild
-  cohomology `HH^{n, 2 - n}(H, H)`, stated on cochains.
+* {forward}`TauCeti.AInfinityAlgebra.HochschildVanishesAt`: the vanishing of the bigraded Hochschild
+  cohomology $`\operatorname{HH}^{n, 2 - n}(H, H)`, stated on cochains.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.IsMinimal.exists_isIso_of_forall_hochschildVanishesAt`: if
-  `HH^{n, 2 - n}(H, H) = 0` for every `n ≥ 3`, every minimal `A∞` structure with the grading and the
-  binary operation of `ℋ` is `A∞` isomorphic to `ℋ`.
-* `TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt`: over a
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.exists_isIso_of_forall_hochschildVanishesAt`: if
+  $`\operatorname{HH}^{n, 2 - n}(H, H) = 0` for every $`n \ge 3`, every minimal $`A_\infty`
+  structure with the grading and the binary operation of $`\mathcal{H}` is $`A_\infty` isomorphic to
+  $`\mathcal{H}`.
+* {forward}`TauCeti.AInfinityAlgebra.isIntrinsicallyFormal_of_forall_hochschildVanishesAt`: over a
   field, such a graded algebra is intrinsically formal.
 
 ## References
 
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
 -/
 
 public section
@@ -76,15 +82,16 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   {ℋ ℬ : AInfinityAlgebra R A}
 
 variable (ℋ) in
-/-- The bigraded Hochschild cohomology `HH^{n, 2 - n}(H, H)` of `ℋ` vanishes: every Hochschild
-cocycle of `ℋ` of suspended degree one concentrated on the words of length `n` is the Hochschild
-differential of a cochain of suspended degree zero concentrated on the words of length `n - 1`.
-This is the obstruction group for killing the operation of arity `n`.
+/-- The bigraded Hochschild cohomology $`\operatorname{HH}^{n, 2 - n}(H, H)` of {lean}`ℋ` vanishes:
+every Hochschild cocycle of {lean}`ℋ` of suspended degree one concentrated on the words of length
+{lean}`n` is the Hochschild differential of a cochain of suspended degree zero concentrated on the
+words of length $`n - 1`. This is the obstruction group for killing the operation of arity
+{lean}`n`.
 
-The reading as bigraded Hochschild cohomology presumes that `ℋ` is a graded algebra (minimal, with
-no operations above arity two): only then does the Hochschild differential raise the arity by
-exactly one, so that arity and internal degree bigrade the complex.  The definition itself makes
-sense for any `A∞` algebra. -/
+The reading as bigraded Hochschild cohomology presumes that {lean}`ℋ` is a graded algebra (minimal,
+with no operations above arity two): only then does the Hochschild differential raise the arity by
+exactly one, so that arity and internal degree bigrade the complex. The definition itself makes
+sense for any $`A_\infty` algebra. -/
 def HochschildVanishesAt (n : {n : ℕ // 1 < n}) : Prop :=
   ∀ F : ReducedTensorWords R A →ₗ[R] A,
     LinearMap.IsHomogeneous F (gradedPiece (ℋ.grading.shift 1)) (ℋ.grading.shift 1).piece 1 →
@@ -94,7 +101,7 @@ def HochschildVanishesAt (n : {n : ℕ // 1 < n}) : Prop :=
         (ℋ.grading.shift 1).piece 0 ∧
       φ ∘ₗ lengthProj R A ⟨n.val - 1, by omega⟩ = φ ∧ ℋ.hochschildDifferential 0 φ = F
 
-/-- Unfolding `HochschildVanishesAt`. -/
+/-- Unfolding {name}`HochschildVanishesAt`. -/
 theorem hochschildVanishesAt_iff {n : {n : ℕ // 1 < n}} :
     ℋ.HochschildVanishesAt n ↔ ∀ F : ReducedTensorWords R A →ₗ[R] A,
       LinearMap.IsHomogeneous F (gradedPiece (ℋ.grading.shift 1)) (ℋ.grading.shift 1).piece 1 →
@@ -105,23 +112,23 @@ theorem hochschildVanishesAt_iff {n : {n : ℕ // 1 < n}} :
         φ ∘ₗ lengthProj R A ⟨n.val - 1, by omega⟩ = φ ∧ ℋ.hochschildDifferential 0 φ = F :=
   Iff.rfl
 
-/-- A stage of the killing procedure: a minimal `A∞` structure with the grading of `ℋ` whose
-Taylor map agrees with that of `ℋ` on the words of length at most `N`, with an `A∞` morphism to
-`ℬ` whose linear part is the identity. -/
+/-- A stage of the killing procedure: a minimal $`A_\infty` structure with the grading of {lean}`ℋ`
+whose Taylor map agrees with that of {lean}`ℋ` on the words of length at most {lean}`N`, with an
+$`A_\infty` morphism to {lean}`ℬ` whose linear part is the identity. -/
 private structure KillingStage (ℋ ℬ : AInfinityAlgebra R A) (N : ℕ) where
-  /-- The current `A∞` structure. -/
+  /-- The current $`A_\infty` structure. -/
   alg : AInfinityAlgebra R A
   grading_eq : alg.grading = ℋ.grading
   isMinimal : alg.IsMinimal
   taylor_eq : ∀ z ∈ filtration R A N, alg.taylor z = ℋ.taylor z
-  /-- The comparison morphism to `ℬ`. -/
+  /-- The comparison morphism to {lean}`ℬ`. -/
   hom : AInfinityHom alg ℬ
   linearPart_hom : hom.linearPart = LinearMap.id
 
-/-- **The killing step.**  If the bigraded Hochschild cohomology of `ℋ` vanishes in arity `k + 3`,
-a stage agreeing with `ℋ` on the words of length at most `k + 2` is followed by one agreeing with
-`ℋ` on the words of length at most `k + 3`, whose comparison morphism has the same Taylor
-components on the words of length at most `k + 1`. -/
+/-- *The killing step.* If the bigraded Hochschild cohomology of {lean}`ℋ` vanishes in arity
+$`k + 3`, a stage agreeing with {lean}`ℋ` on the words of length at most $`k + 2` is followed by one
+agreeing with {lean}`ℋ` on the words of length at most $`k + 3`, whose comparison morphism has the
+same Taylor components on the words of length at most $`k + 1`. -/
 private theorem exists_killingStage_succ (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 ≤ n → ℋ.m n = 0)
     {k : ℕ}
     (hHH : ℋ.HochschildVanishesAt ⟨k + 3, by omega⟩)
@@ -157,8 +164,8 @@ private theorem exists_killingStage_succ (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 �
     coalgHom_letter_add_apply_eq_self_of_mem_filtration hφe hz]
 
 variable (ℋ ℬ) in
-/-- The successive stages of the killing procedure, starting from a stage agreeing with `ℋ` on the
-words of length at most two. -/
+/-- The successive stages of the killing procedure, starting from a stage agreeing with {lean}`ℋ` on
+the words of length at most two. -/
 private noncomputable def killingStage (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 ≤ n → ℋ.m n = 0)
     (hHH : ∀ n (hn : 3 ≤ n), ℋ.HochschildVanishesAt ⟨n, by omega⟩)
     (s₀ : KillingStage ℋ ℬ 2) : (k : ℕ) → KillingStage ℋ ℬ (k + 2)
@@ -166,12 +173,13 @@ private noncomputable def killingStage (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 ≤
   | k + 1 => Classical.choose (exists_killingStage_succ hℋ hm (hHH (k + 3) (by omega))
       (killingStage hℋ hm hHH s₀ k))
 
-/-- **Kadeishvili's intrinsic formality criterion**, over any commutative ring.  Let `ℋ` be a
-graded algebra, presented as a minimal `A∞` algebra without operations above arity two, and
-suppose that `HH^{n, 2 - n}(H, H) = 0` for every `n ≥ 3`: every Hochschild cocycle of `ℋ` of
-suspended degree one concentrated on the words of length `n` is the Hochschild differential of a
-cochain of suspended degree zero concentrated on the words of length `n - 1`.  Then every minimal
-`A∞` structure `ℬ` with the grading and the binary operation of `ℋ` is `A∞` isomorphic to `ℋ`. -/
+/-- *Kadeishvili's intrinsic formality criterion*, over any commutative ring. Let {lean}`ℋ` be a
+graded algebra, presented as a minimal $`A_\infty` algebra without operations above arity two, and
+suppose that $`\operatorname{HH}^{n, 2 - n}(H, H) = 0` for every $`n \ge 3`: every Hochschild
+cocycle of {lean}`ℋ` of suspended degree one concentrated on the words of length $`n` is the
+Hochschild differential of a cochain of suspended degree zero concentrated on the words of length
+$`n - 1`. Then every minimal $`A_\infty` structure {lean}`ℬ` with the grading and the binary
+operation of {lean}`ℋ` is $`A_\infty` isomorphic to {lean}`ℋ`. -/
 theorem IsMinimal.exists_isIso_of_forall_hochschildVanishesAt (hℬ : ℬ.IsMinimal)
     (hℋ : ℋ.IsMinimal) (hm : ∀ n, 3 ≤ n → ℋ.m n = 0) (hG : ℬ.grading = ℋ.grading)
     (h₂ : ℬ.m 2 = ℋ.m 2)
@@ -203,11 +211,11 @@ section Field
 variable {K : Type uK} {A : Type uA} [Field K] [AddCommGroup A] [Module K A]
   {ℋ : AInfinityAlgebra K A}
 
-/-- **Kadeishvili's intrinsic formality criterion.**  Over a field, a graded algebra `ℋ`, presented
-as a minimal `A∞` algebra without operations above arity two, is intrinsically formal when
-`HH^{n, 2 - n}(H, H) = 0` for every `n ≥ 3`: every Hochschild cocycle of `ℋ` of suspended degree
-one concentrated on the words of length `n` is the Hochschild differential of a cochain of
-suspended degree zero concentrated on the words of length `n - 1`. -/
+/-- *Kadeishvili's intrinsic formality criterion.* Over a field, a graded algebra {lean}`ℋ`,
+presented as a minimal $`A_\infty` algebra without operations above arity two, is intrinsically
+formal when $`\operatorname{HH}^{n, 2 - n}(H, H) = 0` for every $`n \ge 3`: every Hochschild cocycle
+of {lean}`ℋ` of suspended degree one concentrated on the words of length $`n` is the Hochschild
+differential of a cochain of suspended degree zero concentrated on the words of length $`n - 1`. -/
 theorem isIntrinsicallyFormal_of_forall_hochschildVanishesAt (hℋ : ℋ.IsMinimal)
     (hm : ∀ n, 3 ≤ n → ℋ.m n = 0)
     (hHH : ∀ n (hn : 3 ≤ n), ℋ.HochschildVanishesAt ⟨n, by omega⟩) :

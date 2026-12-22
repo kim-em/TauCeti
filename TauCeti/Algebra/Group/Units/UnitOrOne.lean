@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Commute.Units
 public import Mathlib.Algebra.Group.Units.Hom
 
+set_option doc.verso true
+
 /-!
 # The unit associated to an element, with identity as default
 
@@ -23,7 +25,7 @@ namespace Units
 
 variable {M N : Type*} [Monoid M] [Monoid N]
 
-/-- The unit corresponding to `a`, or the identity if `a` is not a unit. -/
+/-- The unit corresponding to {lean}`a`, or the identity if {lean}`a` is not a unit. -/
 noncomputable def unitOrOne (a : M) : Mˣ := by
   classical
   exact if h : IsUnit a then h.unit else 1

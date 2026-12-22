@@ -10,39 +10,42 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.Module.GradedModule.Coarsen
 public import TauCeti.Algebra.TrivSqZeroExt.Grading
 public import TauCeti.LinearAlgebra.Graded.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-two grading on the dual numbers
 
 This file gives the dual numbers their standard nonnegative grading: scalars have degree zero and
-the infinitesimal generator has degree two. Thus only degrees zero and two are nonzero. The
-grading is internal to `DualNumber R`, so the graded algebra supplied here compares directly with
-the usual ungraded dual-number algebra.
+the infinitesimal generator has degree two. Thus only degrees zero and two are nonzero. The grading
+is internal to {forward_lean}`DualNumber R`, so the graded algebra supplied here compares directly
+with the usual ungraded dual-number algebra.
 
 ## Main definitions
 
-* `TauCeti.dualNumberGrade`: the degree pieces of the dual numbers.
-* `TauCeti.dualNumberGradedAlgebra`: the corresponding graded-algebra structure.
-* `TauCeti.dualNumberIntegerGrade` and `TauCeti.dualNumberIntegerGradedAlgebra`: the same grading
-  extended by zero to integer degrees, the indexing in which internal shifts of graded modules
-  are stated.
+* {forward}`TauCeti.dualNumberGrade`: the degree pieces of the dual numbers.
+* {forward}`TauCeti.dualNumberGradedAlgebra`: the corresponding graded-algebra structure.
+* {forward}`TauCeti.dualNumberIntegerGrade` and {forward}`TauCeti.dualNumberIntegerGradedAlgebra`:
+  the same grading extended by zero to integer degrees, the indexing in which internal shifts of
+  graded modules are stated.
 
 ## Main results
 
-* `TauCeti.isInternal_dualNumberGrade`: the dual numbers are the internal direct sum of their
-  scalar and infinitesimal pieces.
-* `TauCeti.dualNumberGrade_zero_eq_ker_snd` and
-  `TauCeti.dualNumberGrade_two_eq_ker_fst`: the two nonzero pieces in coordinates.
-* `TauCeti.dualNumberGrade_eq_bot`: every degree other than zero and two vanishes.
-* `TauCeti.dualNumberGradeZeroEquiv` and `TauCeti.dualNumberGradeTwoEquiv`:
+* {forward}`TauCeti.isInternal_dualNumberGrade`: the dual numbers are the internal direct sum of
+  their scalar and infinitesimal pieces.
+* {forward}`TauCeti.dualNumberGrade_zero_eq_ker_snd` and
+  {forward}`TauCeti.dualNumberGrade_two_eq_ker_fst`: the two nonzero pieces in coordinates.
+* {forward}`TauCeti.dualNumberGrade_eq_bot`: every degree other than zero and two vanishes.
+* {forward}`TauCeti.dualNumberGradeZeroEquiv` and {forward}`TauCeti.dualNumberGradeTwoEquiv`:
   the two nonzero pieces are linearly equivalent to the base ring.
-* `TauCeti.dualNumberIntegerGrade_zero_eq_span_one`: in the integer grading, degree zero is the
-  line through `1`.
+* {forward}`TauCeti.dualNumberIntegerGrade_zero_eq_span_one`: in the integer grading, degree zero is
+  the line through $`1`.
 
 ## Implementation notes
 
-In this grading the dual numbers `R[ε]` model the ring `R[x]/(x²)` with `deg x = 2`, which is the
-zigzag algebra of a single vertex with no edges.
+In this grading the dual numbers $`R[\varepsilon]` model the ring $`R[x]/(x^2)` with $`\deg x = 2`,
+which is the zigzag algebra of a single vertex with no edges.
 -/
 
 public section
@@ -53,8 +56,8 @@ universe u
 
 variable (R : Type u) [CommSemiring R]
 
-/-- The standard nonnegative grading on the dual numbers: degree zero consists of scalars,
-degree two consists of scalar multiples of `DualNumber.eps`, and every other degree is zero. -/
+/-- The standard nonnegative grading on the dual numbers: degree zero consists of scalars, degree
+two consists of scalar multiples of {name}`DualNumber.eps`, and every other degree is zero. -/
 noncomputable def dualNumberGrade (n : ℕ) : Submodule R (DualNumber R) :=
   if n = 0 then LinearMap.ker (TrivSqZeroExt.sndHom R R)
   else if n = 2 then LinearMap.ker (TrivSqZeroExt.fstHom R R R).toLinearMap
@@ -279,8 +282,8 @@ theorem isInternal_dualNumberGrade : DirectSum.IsInternal (dualNumberGrade R) :=
   letI := DualNumberGrading.decomposition R
   DirectSum.Decomposition.isInternal _
 
-/-- The standard degree-two grading makes `DualNumber R` a graded algebra. This is a definition
-rather than a global instance so callers choose when to install it locally. -/
+/-- The standard degree-two grading makes {lean}`DualNumber R` a graded algebra. This is a
+definition rather than a global instance so callers choose when to install it locally. -/
 @[instance_reducible]
 noncomputable def dualNumberGradedAlgebra : GradedAlgebra (dualNumberGrade R) := by
   letI := dualNumberGradedMonoid R
@@ -293,7 +296,8 @@ This is the indexing used by internal shifts of graded modules. -/
 noncomputable def dualNumberIntegerGrade (d : ℤ) : Submodule R (DualNumber R) :=
   Graded.extendByZero (dualNumberGrade R) d
 
-/-- In a natural degree `n`, the integer grading is the degree-`n` piece of the standard grading. -/
+/-- In a natural degree {lean}`n`, the integer grading is the degree-{lean}`n` piece of the standard
+grading. -/
 @[simp]
 theorem dualNumberIntegerGrade_ofNat (n : ℕ) :
     dualNumberIntegerGrade R n = dualNumberGrade R n :=
@@ -316,9 +320,9 @@ theorem eps_mem_dualNumberIntegerGrade_two :
     DualNumber.eps ∈ dualNumberIntegerGrade R 2 := by
   simpa using dualNumberIntegerGrade_ofNat R 2 ▸ eps_mem_dualNumberGrade_two R
 
-/-- **Integer degree zero is the line through `1`**: it is degree zero of
-`TauCeti.trivSqZeroExtGrading`, the line through `1` by
-`TauCeti.trivSqZeroExtGrading_zero_eq_span_one`. -/
+/-- *Integer degree zero is the line through $`1`*: it is degree zero of
+{name}`TauCeti.trivSqZeroExtGrading`, the line through $`1` by
+{name}`TauCeti.trivSqZeroExtGrading_zero_eq_span_one`. -/
 theorem dualNumberIntegerGrade_zero_eq_span_one :
     dualNumberIntegerGrade R 0 = R ∙ (1 : DualNumber R) := by
   rw [← trivSqZeroExtGrading_zero_eq_span_one]
@@ -326,8 +330,9 @@ theorem dualNumberIntegerGrade_zero_eq_span_one :
   rw [← Nat.cast_zero, dualNumberIntegerGrade_ofNat, mem_dualNumberGrade_zero, Nat.cast_zero,
     mem_trivSqZeroExtGrading_zero_iff]
 
-/-- The dual numbers are integer graded, with `ε` in degree two and zero pieces in negative
-degrees. This is a definition rather than a global instance, like `dualNumberGradedAlgebra`. -/
+/-- The dual numbers are integer graded, with $`\varepsilon` in degree two and zero pieces in
+negative degrees. This is a definition rather than a global instance, like
+{name}`dualNumberGradedAlgebra`. -/
 @[instance_reducible]
 noncomputable def dualNumberIntegerGradedAlgebra : GradedAlgebra (dualNumberIntegerGrade R) :=
   let _ := dualNumberGradedAlgebra R
@@ -353,21 +358,21 @@ theorem fst_eq_zero_of_mem_dualNumberIntegerGrade {p : ℤ} (hp : 0 < p) {y : Du
   · rw [dualNumberGrade_eq_bot R (by omega) h2, Submodule.mem_bot] at hy
     rw [hy, TrivSqZeroExt.fst_zero]
 
-/-- The integer grading of the dual numbers is concentrated in even degrees (`0` and `2`). -/
+/-- The integer grading of the dual numbers is concentrated in even degrees ($`0` and $`2`). -/
 @[simp]
 theorem parityGrading_dualNumberIntegerGrade_one :
     parityGrading (dualNumberIntegerGrade R) 1 = ⊥ :=
   parityGrading_one_eq_bot_iff.mpr fun _ => dualNumberIntegerGrade_eq_bot R (by omega) (by omega)
 
-/-- `TauCeti.dualNumberIntegerGrade` packaged as an `InternalGrading`. -/
+/-- {name}`TauCeti.dualNumberIntegerGrade` packaged as an {name}`InternalGrading`. -/
 noncomputable def dualNumberIntegerInternalGrading : InternalGrading R (DualNumber R) ℤ where
   piece := dualNumberIntegerGrade R
   isInternal := by
     let _ := dualNumberIntegerGradedAlgebra R
     exact DirectSum.Decomposition.isInternal (dualNumberIntegerGrade R)
 
-/-- The homogeneous pieces of `TauCeti.dualNumberIntegerInternalGrading` are
-`TauCeti.dualNumberIntegerGrade`. -/
+/-- The homogeneous pieces of {name}`TauCeti.dualNumberIntegerInternalGrading` are
+{name}`TauCeti.dualNumberIntegerGrade`. -/
 @[simp]
 theorem dualNumberIntegerInternalGrading_piece :
     (dualNumberIntegerInternalGrading R).piece = dualNumberIntegerGrade R :=

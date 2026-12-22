@@ -10,6 +10,8 @@ public import TauCeti.Algebra.FreeAlgebra
 
 import TauCeti.RingTheory.GradedAlgebra.Generators
 
+set_option doc.verso true
+
 /-!
 # The constant term of a graded free algebra
 

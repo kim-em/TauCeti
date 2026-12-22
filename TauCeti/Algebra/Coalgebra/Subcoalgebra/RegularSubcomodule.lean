@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcoalgebras as subcomodules of the regular comodule
@@ -19,17 +22,18 @@ generated subcomodule of the regular comodule containing it.
 
 ## Main declarations
 
-* `TauCeti.Subcoalgebra.toRegularSubcomodule`: a subcoalgebra as a subcomodule of the regular
-  comodule.
-* `TauCeti.Subcoalgebra.toRegularSubcomoduleOrderEmbedding`: the construction is order
+* {forward}`TauCeti.Subcoalgebra.toRegularSubcomodule`: a subcoalgebra as a subcomodule of the
+  regular comodule.
+* {forward}`TauCeti.Subcoalgebra.toRegularSubcomoduleOrderEmbedding`: the construction is order
   reflecting.
-* Compatibility with `⊥`, `⊤`, binary joins, arbitrary joins, and finite generation.
+* Compatibility with {name}`Bot.bot`, {name}`Top.top`, binary joins, arbitrary joins, and finite
+  generation.
 
 ## References
 
-This follows immediately from the standard definitions: if `Δ(D) ⊆ D ⊗ D`, then certainly
-`Δ(D) ⊆ D ⊗ C`, so `D` is a subcomodule of the regular comodule. The definitions of
-subcoalgebra and subcomodule follow Sweedler, *Hopf Algebras*, Chapter 2.
+This follows immediately from the standard definitions: if $`\Delta(D) \subseteq D \otimes D`, then
+certainly $`\Delta(D) \subseteq D \otimes C`, so $`D` is a subcomodule of the regular comodule. The
+definitions of subcoalgebra and subcomodule follow Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -49,8 +53,8 @@ open Comodule
 
 /-- A subcoalgebra as a subcomodule of the regular right comodule.
 
-The underlying submodule is unchanged; the map `D ⊗ D → C ⊗ C` factors through
-`D ⊗ C → C ⊗ C` by including the second tensor factor. -/
+The underlying submodule is unchanged; the map $`D \otimes D \to C \otimes C` factors through
+$`D \otimes C \to C \otimes C` by including the second tensor factor. -/
 @[expose] def toRegularSubcomodule (D : Subcoalgebra R C) : Subcomodule R C C where
   carrier := D.toSubmodule
   coact_mem' := by
@@ -93,7 +97,7 @@ theorem toRegularSubcomodule_mono {D E : Subcoalgebra R C} (hDE : D ≤ E) :
       exact mem_toRegularSubcomodule.2 (h (mem_toRegularSubcomodule.1 hc))
 
 /-- Applying the order embedding from subcoalgebras to regular subcomodules gives
-`toRegularSubcomodule`. -/
+{name}`toRegularSubcomodule`. -/
 @[simp]
 theorem toRegularSubcomoduleOrderEmbedding_apply (D : Subcoalgebra R C) :
     toRegularSubcomoduleOrderEmbedding (R := R) (C := C) D = D.toRegularSubcomodule :=

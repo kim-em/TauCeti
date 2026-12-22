@@ -15,31 +15,34 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summation by parts against a geometric sequence
 
-In a division ring `𝕜` with a geometric ratio `z ≠ 1`, each power `z ^ j` is the forward difference
-`z ^ (j + 1) / (z - 1) - z ^ j / (z - 1)`. Pairing this telescoping identity with a sequence of
-scalars `f : ℕ → R` acting on `𝕜` rewrites `∑_{j=m}^{n-1} f(j) • z^j` into boundary terms at `n`
-and `m` plus the sum weighted by the forward differences `f(j) - f(j + 1)`, providing the algebraic
-step behind summation-by-parts bounds and asymptotic expansions for oscillatory and alternating
-partial sums.
+In a division ring $`\mathbb{k}` with a geometric ratio $`z \ne 1`, each power $`z^j` is the forward
+difference $`z^{j + 1} / (z - 1) - z^j / (z - 1)`. Pairing this telescoping identity with a sequence
+of scalars $`f : \mathbb{N} \to R` acting on $`\mathbb{k}` rewrites
+$`\sum_{j=m}^{n-1} f(j) \cdot z^j` into boundary terms at $`n` and $`m` plus the sum weighted by the
+forward differences $`f(j) - f(j + 1)`, providing the algebraic step behind summation-by-parts
+bounds and asymptotic expansions for oscillatory and alternating partial sums.
 
-The file also telescopes the centred geometric sum `∑_{j=-n}^{n} z^j` over a symmetric integer
-interval, the form in which a root string `∑_{j=-n}^{n} e^{j α}` is evaluated at a character.
+The file also telescopes the centred geometric sum $`\sum_{j=-n}^n z^j` over a symmetric integer
+interval, the form in which a root string $`\sum_{j=-n}^n e^{j \alpha}` is evaluated at a character.
 
 ## Main results
 
-* `TauCeti.one_sub_mul_sum_Icc_zpow`: `(1 - z) ∑_{j=-n}^{n} z^j = z^{-n} - z^{n+1}` for `z ≠ 0`.
-* `TauCeti.sum_Ico_smul_pow_eq`: for `z ≠ 1` and `m ≤ n`,
-  `∑ j ∈ Ico m n, f j • z ^ j = f n • (z ^ n / (z - 1)) - f m • (z ^ m / (z - 1))
-    + ∑ j ∈ Ico m n, (f j - f (j + 1)) • (z ^ (j + 1) / (z - 1))`.
+* {forward}`TauCeti.one_sub_mul_sum_Icc_zpow`: $`(1 - z) \sum_{j=-n}^n z^j = z^{-n} - z^{n+1}` for
+  $`z \ne 0`.
+* {forward}`TauCeti.sum_Ico_smul_pow_eq`: for $`z \ne 1` and $`m \le n`,
+  $`\sum_{j=m}^{n-1} f(j) \bullet z^j = f(n) \bullet \frac{z^n}{z - 1} - f(m) \bullet \frac{z^m}{z - 1} + \sum_{j=m}^{n-1} (f(j) - f(j + 1)) \bullet \frac{z^{j+1}}{z - 1}`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(ii), formula 2.10.14.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4.
+* NIST _Digital Library of Mathematical Functions_, §2.10(ii), formula 2.10.14.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4.
 -/
 
 public section
@@ -48,10 +51,10 @@ open Finset
 
 namespace TauCeti
 
-/-- **Exact summation by parts against a geometric sequence.** For a module action of a ring `R`
-on a division ring `𝕜`, `z ≠ 1`, and `m ≤ n`,
-`∑_{j=m}^{n-1} f(j) • z^j = f(n) • (z^n / (z - 1)) - f(m) • (z^m / (z - 1))
-  + ∑_{j=m}^{n-1} (f(j) - f(j + 1)) • (z^{j+1} / (z - 1))`. -/
+/-- *Exact summation by parts against a geometric sequence.* For a module action of a ring {lean}`R`
+on a division ring {lean}`𝕜`, $`z \ne 1`, and $`m \le n`,
+$`\sum_{j=m}^{n-1} f(j) \bullet z^j = f(n) \bullet (z^n / (z - 1)) - f(m) \bullet (z^m / (z - 1)) + \sum_{j=m}^{n-1} (f(j) - f(j + 1)) \bullet (z^{j+1} / (z - 1))`.
+-/
 theorem sum_Ico_smul_pow_eq {R 𝕜 : Type*} [Ring R] [DivisionRing 𝕜] [Module R 𝕜]
     (f : ℕ → R) {z : 𝕜} (hz : z ≠ 1) {m n : ℕ} (hmn : m ≤ n) :
     ∑ j ∈ Ico m n, f j • z ^ j =
@@ -72,8 +75,8 @@ theorem sum_Ico_smul_pow_eq {R 𝕜 : Type*} [Ring R] [DivisionRing 𝕜] [Modul
     rw [sum_Ico_succ_top hmk, sum_Ico_succ_top hmk, ih, hterm]
     abel
 
-/-- **The centred geometric sum telescopes**: for `z ≠ 0` in a division ring,
-`(1 - z) ∑_{j=-n}^{n} z^j = z^{-n} - z^{n+1}`. -/
+/-- *The centred geometric sum telescopes*: for $`z \ne 0` in a division ring,
+$`(1 - z) \sum_{j=-n}^n z^j = z^{-n} - z^{n+1}`. -/
 theorem one_sub_mul_sum_Icc_zpow {𝕜 : Type*} [DivisionRing 𝕜] {z : 𝕜} (hz : z ≠ 0) (n : ℕ) :
     (1 - z) * ∑ j ∈ Icc (-(n : ℤ)) n, z ^ j = z ^ (-(n : ℤ)) - z ^ (n + 1) := by
   -- Reindex `j = -n + k` with `k = 0, …, 2 n`.

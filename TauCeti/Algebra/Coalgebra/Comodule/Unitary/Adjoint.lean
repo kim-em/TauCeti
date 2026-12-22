@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Unitary.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Adjoints of intertwiners of unitary comodules
 
@@ -18,11 +20,11 @@ reversing composition. Only a star algebra with a coalgebra structure is needed:
 positivity or norm on the coefficient algebra is assumed.
 
 The proof uses coefficient matrices in orthonormal bases: taking conjugate transposes of
-`V T = T U` and multiplying by the unitary matrices gives `U T* = T* V`.
+$`V T = T U` and multiplying by the unitary matrices gives $`U T^* = T^* V`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
   Section 1.3, for unitary corepresentations and their intertwiners.
 -/
 

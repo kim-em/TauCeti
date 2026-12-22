@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import TauCeti.Analysis.InnerProductSpace.LinearIsometry.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomodules of finite unitary comodules
@@ -19,7 +22,7 @@ A subcomodule of a finite-dimensional unitary Hopf comodule inherits unitarity, 
 orthogonal complement is again a subcomodule. Consequently finite unitary comodules are
 completely reducible. These are the splitting results used to decompose finite unitary
 coefficient spaces into irreducibles, without any norm on the coefficient Hopf algebra.
-`Module.Basis.isCompletelyReducible_of_coefficientMatrix_mem_unitary` also gives complete
+{forward}`Module.Basis.isCompletelyReducible_of_coefficientMatrix_mem_unitary` also gives complete
 reducibility from a unitary coefficient matrix in an algebraic basis, without requiring a
 preassigned norm or inner product on the comodule.
 
@@ -28,7 +31,7 @@ provided by the antipode, so it is unitary even over a noncommutative coefficien
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
   Section 1.3.
 -/
 

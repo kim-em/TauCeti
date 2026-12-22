@@ -9,23 +9,26 @@ public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations of the values of additive characters
 
 The values of an additive character of a finite additive group are roots of unity, so every
-valuation of the coefficients takes the value `1` on them.
+valuation of the coefficients takes the value $`1` on them.
 
 ## Main results
 
-* `Valuation.map_addChar_eq_one`: the values of an additive character of a finite group have
-  valuation `1` for every valuation of the coefficients.
+* {forward}`Valuation.map_addChar_eq_one`: the values of an additive character of a finite group
+  have valuation $`1` for every valuation of the coefficients.
 -/
 
 public section
 
 /-- The values of an additive character of a finite additive group are roots of unity, so they
-have valuation `1` for every valuation of the coefficients. -/
+have valuation $`1` for every valuation of the coefficients. -/
 theorem Valuation.map_addChar_eq_one {A R Γ₀ : Type*} [AddGroup A] [Finite A] [Ring R]
     [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀) (ψ : AddChar A R) (a : A) :
     v (ψ a) = 1 := by

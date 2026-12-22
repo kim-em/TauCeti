@@ -9,67 +9,79 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Submodule.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphy factors
 
-Let a monoid `G` act on the left on a set `X`, and let `H` be a monoid. An *automorphy factor*
-`J : AutomorphyFactor G X H` is a function `J : G → X → H` with
+Let a monoid $`G` act on the left on a set $`X`, and let $`H` be a monoid. An _automorphy factor_
+$`J : \operatorname{AutomorphyFactor}(G, X, H)` is a function $`J : G \to X \to H` with
 
-* `J 1 x = 1` (normalization), and
-* `J (g * h) x = J g (h • x) * J h x` (the cocycle law, with the base point shifted to `h • x` in
-  the first factor).
+* $`J(1, x) = 1` (normalization), and
+* $`J(g \cdot h, x) = J(g, h \cdot x) \cdot J(h, x)` (the cocycle law, with the base point shifted
+  to $`h \cdot x` in the first factor).
 
-When `H` acts on a coefficient `V`, a *section* of `J` is a function `f : X → V` with the
-transformation law `f (g • x) = J g x • f x`; the cocycle law is exactly what applying this law
-twice requires. The typical coefficient group is `H = V ≃ₗ[R] V`, acting on `V` by evaluation, whose
-product is composition, so that the cocycle law reads `J (g * h) x = J g (h • x) ∘ J h x`. The
-scalar factors of classical modular forms take values in `H = ℂˣ` acting on `V = ℂ`, for example
-`J g τ = (c τ + d) ^ k` for `g = [a, b; c, d]` in `SL(2, ℤ)` acting on the upper half-plane.
+When $`H` acts on a coefficient $`V`, a _section_ of $`J` is a function $`f : X \to V` with the
+transformation law $`f (g \cdot x) = J g x \cdot f x`; the cocycle law is exactly what applying this
+law twice requires. The typical coefficient group is $`H`, the group of $`R`-linear automorphisms of
+$`V`, acting on $`V` by evaluation, whose product is composition, so that the cocycle law reads
+$`J(g \cdot h, x) = J(g, h \cdot x) \circ J(h, x)`. The scalar factors of classical modular forms
+take values in $`H = \mathbb{C}^x` acting on $`V = \mathbb{C}`, for example
+$`J g \tau = (c \tau + d)^k` for $`g = [a, b; c, d]` in $`\operatorname{SL}(2, \mathbb{Z})` acting
+on the upper half-plane.
 
-A frame change by `u : X → H` replaces `J` by `J' g x = u (g • x) * J g x * (u x)⁻¹`
-(`AutomorphyFactor.changeFrame`). It is an action of the group `X → H` on automorphy factors, and
-`f ↦ (x ↦ u x • f x)` identifies the sections of `J` with those of `J'`
-(`AutomorphyFactor.changeFrameSectionsEquiv`). Factors with values in a commutative monoid
-(respectively group) form a commutative monoid (respectively group) under pointwise
-multiplication; for scalar factors this is the addition of weights.
+A frame change by $`u : X \to H` replaces $`J` by
+$`J'(g, x) = u(g \cdot x) \cdot J(g, x) \cdot u(x)^{-1}`
+({forward (full := TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrame)}`AutomorphyFactor.changeFrame`).
+It is an action of the group $`X \to H` on automorphy factors, and
+$`f \mapsto (x \mapsto u x \cdot f x)` identifies the sections of $`J` with those of $`J'`
+({forward (full := TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrameSectionsEquiv)}`AutomorphyFactor.changeFrameSectionsEquiv`).
+Factors with values in a commutative monoid (respectively group) form a commutative monoid
+(respectively group) under pointwise multiplication; for scalar factors this is the addition of
+weights.
 
 Conversely, a scalar transformation law detects the cocycle law at every point where the section
-does not vanish (`TauCeti.AutomorphicBundles.cocycle_at_of_automorphy_of_ne_zero`), so a nowhere
-vanishing scalar section determines an automorphy factor (`AutomorphyFactor.ofNeZero`). At a zero of
-the section nothing can be deduced: the zero function satisfies the transformation law for every
-function `J`.
+does not vanish ({forward}`TauCeti.AutomorphicBundles.cocycle_at_of_automorphy_of_ne_zero`), so a
+nowhere vanishing scalar section determines an automorphy factor
+({forward (full := TauCeti.AutomorphicBundles.AutomorphyFactor.ofNeZero)}`AutomorphyFactor.ofNeZero`).
+At a zero of the section nothing can be deduced: the zero function satisfies the transformation law
+for every function $`J`.
 
 ## Main declarations
 
-* `TauCeti.AutomorphicBundles.AutomorphyFactor`: normalized functional automorphy factors.
-* `TauCeti.AutomorphicBundles.AutomorphyFactor.sections`: the module of sections of a factor.
-* `TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrame`: gauge change by a frame `u : X → H`.
-* `TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrameSectionsEquiv`: the induced isomorphism
-  of section modules.
-* `TauCeti.AutomorphicBundles.AutomorphyFactor.map_mul_inv_rev`: the cocycle law of the right base
-  action `x ↦ g⁻¹ • x`.
-* `TauCeti.AutomorphicBundles.cocycle_at_of_automorphy_of_ne_zero`: a scalar transformation law
-  forces the cocycle law where the section is nonzero.
+* {forward}`TauCeti.AutomorphicBundles.AutomorphyFactor`: normalized functional automorphy factors.
+* {forward}`TauCeti.AutomorphicBundles.AutomorphyFactor.sections`: the module of sections of a
+  factor.
+* {forward}`TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrame`: gauge change by a frame
+  $`u : X \to H`.
+* {forward}`TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrameSectionsEquiv`: the induced
+  isomorphism of section modules.
+* {forward}`TauCeti.AutomorphicBundles.AutomorphyFactor.map_mul_inv_rev`: the cocycle law of the
+  right base action $`x \mapsto g^{-1} \cdot x`.
+* {forward}`TauCeti.AutomorphicBundles.cocycle_at_of_automorphy_of_ne_zero`: a scalar transformation
+  law forces the cocycle law where the section is nonzero.
 
 ## References
 
-* Kai-Wen Lan, *An example-based introduction to Shimura varieties*, §4.2.7, pp. 49–50. The scalar
+* Kai-Wen Lan, _An example-based introduction to Shimura varieties_, §4.2.7, pp. 49–50. The scalar
   cocycle printed on p. 49 omits the shift of the base point in its first factor; the law here is
   the one forced by the transformation law, and agrees with Mathlib's
-  `UpperHalfPlane.denom_cocycle`.
-* J. S. Milne, *Canonical models of (mixed) Shimura varieties and automorphic vector bundles*,
-  in *Automorphic forms, Shimura varieties, and L-functions I*, 1990, III §2.
+  {name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction")}`UpperHalfPlane.denom_cocycle`.
+* J. S. Milne, _Canonical models of (mixed) Shimura varieties and automorphic vector bundles_,
+  in _Automorphic forms, Shimura varieties, and L-functions I_, 1990, III §2.
 -/
 
 public section
 
 namespace TauCeti.AutomorphicBundles
 
-/-- A normalized automorphy factor for a left action of `G` on `X` with values in a monoid `H`: a
-function `J : G → X → H` with `J 1 x = 1` and `J (g * h) x = J g (h • x) * J h x`. -/
+/-- A normalized automorphy factor for a left action of {lean}`G` on {lean}`X` with values in a
+monoid {lean}`H`: a function $`J : G \to X \to H` with $`J(1, x) = 1` and
+$`J(g \cdot h, x) = J(g, h \cdot x) \cdot J(h, x)`. -/
 structure AutomorphyFactor (G X H : Type*) [Monoid G] [MulAction G X] [Monoid H] where
-  /-- The value `J g x` of the factor at `g : G` and `x : X`. -/
+  /-- The value $`J(g, x)` of the factor at $`g : G` and $`x : X`. -/
   toFun : G → X → H
   map_one' : ∀ x, toFun 1 x = 1
   map_mul' : ∀ g h x, toFun (g * h) x = toFun g (h • x) * toFun h x
@@ -90,7 +102,7 @@ theorem toFun_eq_coe (J : AutomorphyFactor G X H) : J.toFun = ⇑J := rfl
 @[simp]
 theorem coe_mk (f : G → X → H) (h₁ h₂) : ⇑(⟨f, h₁, h₂⟩ : AutomorphyFactor G X H) = f := rfl
 
-/-- Two automorphy factors with the same value at every `g` and `x` are equal. -/
+/-- Two automorphy factors with the same value at every $`g` and $`x` are equal. -/
 @[ext]
 theorem ext {J J' : AutomorphyFactor G X H} (h : ∀ g x, J g x = J' g x) : J = J' :=
   DFunLike.coe_injective <| funext fun g ↦ funext (h g)
@@ -113,7 +125,7 @@ def ofMonoidHom (ρ : G →* H) : AutomorphyFactor G X H where
 @[simp] theorem ofMonoidHom_apply (ρ : G →* H) (g : G) (x : X) :
     (ofMonoidHom ρ : AutomorphyFactor G X H) g x = ρ g := (rfl)
 
-/-- The trivial automorphy factor, with every value `1`. -/
+/-- The trivial automorphy factor, with every value $`1`. -/
 instance : One (AutomorphyFactor G X H) :=
   ⟨⟨fun _ _ ↦ 1, fun _ ↦ rfl, fun _ _ _ ↦ (mul_one 1).symm⟩⟩
 
@@ -133,8 +145,8 @@ section InverseBase
 
 variable {G X H : Type*} [Group G] [MulAction G X] [Monoid H]
 
-/-- The cocycle law of the right base action `x ↦ g⁻¹ • x`: the right factor `(x, g) ↦ J g⁻¹ x`
-satisfies `J (g * h)⁻¹ x = J h⁻¹ (g⁻¹ • x) * J g⁻¹ x`. -/
+/-- The cocycle law of the right base action $`x \mapsto g^{-1} \cdot x`: the right factor
+$`(x, g) \mapsto J g^{-1} x` satisfies {lean}`J (g * h)⁻¹ x = J h⁻¹ (g⁻¹ • x) * J g⁻¹ x`. -/
 theorem map_mul_inv_rev (J : AutomorphyFactor G X H) (g h : G) (x : X) :
     J (g * h)⁻¹ x = J h⁻¹ (g⁻¹ • x) * J g⁻¹ x := by
   rw [mul_inv_rev, AutomorphyFactor.map_mul]
@@ -145,8 +157,8 @@ section GroupValued
 
 variable {G X H : Type*} [Group G] [MulAction G X] [DivisionMonoid H]
 
-/-- The value of an automorphy factor at `g⁻¹` and the translated point `g • x` is the inverse of
-its value at `g` and `x`. -/
+/-- The value of an automorphy factor at $`g^{-1}` and the translated point $`g \cdot x` is the
+inverse of its value at {lean}`g` and {lean}`x`. -/
 @[simp]
 theorem map_inv_smul (J : AutomorphyFactor G X H) (g : G) (x : X) :
     J g⁻¹ (g • x) = (J g x)⁻¹ := by
@@ -243,8 +255,8 @@ section ChangeFrame
 
 variable {G X H : Type*} [Monoid G] [MulAction G X] [Group H]
 
-/-- The automorphy factor `J' g x = u (g • x) * J g x * (u x)⁻¹` obtained from `J` by the change of
-frame `u : X → H`. -/
+/-- The automorphy factor $`J'(g, x) = u(g \cdot x) \cdot J(g, x) \cdot u(x)^{-1}` obtained from
+{lean}`J` by the change of frame $`u : X \to H`. -/
 def changeFrame (J : AutomorphyFactor G X H) (u : X → H) : AutomorphyFactor G X H where
   toFun g x := u (g • x) * J g x * (u x)⁻¹
   map_one' x := by simp
@@ -259,7 +271,8 @@ theorem changeFrame_apply (J : AutomorphyFactor G X H) (u : X → H) (g : G) (x 
 theorem changeFrame_one (J : AutomorphyFactor G X H) : J.changeFrame 1 = J := by
   ext; simp
 
-/-- Changing frame first by `u` and then by `v` is changing frame by `x ↦ v x * u x`. -/
+/-- Changing frame first by {lean}`u` and then by {lean}`v` is changing frame by
+{lean}`fun x => v x * u x`. -/
 @[simp]
 theorem changeFrame_changeFrame (J : AutomorphyFactor G X H) (u v : X → H) :
     (J.changeFrame u).changeFrame v = J.changeFrame (v * u) := by
@@ -275,8 +288,9 @@ variable {G X H : Type*} [Monoid G] [MulAction G X] [Monoid H]
   (R V : Type*) [Semiring R] [AddCommMonoid V] [Module R V] [DistribMulAction H V]
   [SMulCommClass H R V]
 
-/-- The `R`-module of sections of an automorphy factor `J` with coefficients in `V`: the functions
-`f : X → V` with `f (g • x) = J g x • f x` for all `g` and `x`. -/
+/-- The {lean}`R`-module of sections of an automorphy factor {lean}`J` with coefficients in
+{lean}`V`: the functions $`f : X \to V` with $`f (g \cdot x) = J g x \cdot f x` for all $`g` and
+$`x`. -/
 def sections (J : AutomorphyFactor G X H) : Submodule R (X → V) where
   carrier := {f | ∀ g x, f (g • x) = J g x • f x}
   add_mem' hf hf' g x := by simp [hf g x, hf' g x, smul_add]
@@ -289,7 +303,7 @@ variable {R V}
 theorem mem_sections_iff {J : AutomorphyFactor G X H} {f : X → V} :
     f ∈ J.sections R V ↔ ∀ g x, f (g • x) = J g x • f x := Iff.rfl
 
-/-- The sections of the trivial automorphy factor are the `G`-invariant functions. -/
+/-- The sections of the trivial automorphy factor are the {lean}`G`-invariant functions. -/
 theorem mem_sections_one_iff {f : X → V} :
     f ∈ (1 : AutomorphyFactor G X H).sections R V ↔ ∀ (g : G) x, f (g • x) = f x := by
   simp
@@ -302,15 +316,15 @@ variable {G X H : Type*} [Monoid G] [MulAction G X] [Group H]
   {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V] [DistribMulAction H V]
   [SMulCommClass H R V]
 
-/-- Multiplying a function by a frame `u` turns the sections of `J` exactly into the sections of the
-frame change of `J` by `u`. -/
+/-- Multiplying a function by a frame {lean}`u` turns the sections of {lean}`J` exactly into the
+sections of the frame change of {lean}`J` by {lean}`u`. -/
 theorem smul_mem_sections_changeFrame_iff (J : AutomorphyFactor G X H) (u : X → H) {f : X → V} :
     (fun x ↦ u x • f x) ∈ (J.changeFrame u).sections R V ↔ f ∈ J.sections R V := by
   simp only [mem_sections_iff, changeFrame_apply, mul_smul, inv_smul_smul]
   exact forall₂_congr fun g x ↦ (MulAction.injective (u (g • x))).eq_iff
 
-/-- The isomorphism `f ↦ (x ↦ u x • f x)` from the sections of `J` to the sections of its frame
-change by `u`. -/
+/-- The isomorphism $`f \mapsto (x \mapsto u x \cdot f x)` from the sections of {lean}`J` to the
+sections of its frame change by {lean}`u`. -/
 def changeFrameSectionsEquiv (J : AutomorphyFactor G X H) (u : X → H) :
     J.sections R V ≃ₗ[R] (J.changeFrame u).sections R V where
   toFun f := ⟨fun x ↦ u x • f.val x, (smul_mem_sections_changeFrame_iff J u).2 f.property⟩
@@ -341,23 +355,24 @@ section Scalar
 
 variable {G X K : Type*} [Monoid G] [MulAction G X] [MonoidWithZero K]
 
-/-- If a scalar function `f` satisfies the transformation law `f (g • x) = J g x * f x`, then `J` is
-normalized at every point where `f` does not vanish. -/
+/-- If a scalar function {lean}`f` satisfies the transformation law
+$`f(g \cdot x) = J(g, x) \cdot f(x)`, then {lean}`J` is normalized at every point where {lean}`f`
+does not vanish. -/
 theorem one_at_of_automorphy_of_ne_zero [IsRightCancelMulZero K] {J : G → X → K} {f : X → K}
     (hf : ∀ g x, f (g • x) = J g x * f x) {x : X} (hx : f x ≠ 0) : J 1 x = 1 := by
   refine mul_right_cancel₀ hx ?_
   rw [one_mul, ← hf, one_smul]
 
-/-- If a scalar function `f` satisfies the transformation law `f (g • x) = J g x * f x`, then `J`
-satisfies the shifted cocycle law at every point where `f` does not vanish. -/
+/-- If a scalar function {lean}`f` satisfies the transformation law {lean}`f (g • x) = J g x * f x`,
+then {lean}`J` satisfies the shifted cocycle law at every point where {lean}`f` does not vanish. -/
 theorem cocycle_at_of_automorphy_of_ne_zero [IsRightCancelMulZero K] {J : G → X → K} {f : X → K}
     (hf : ∀ g x, f (g • x) = J g x * f x) {x : X} (hx : f x ≠ 0) (g h : G) :
     J (g * h) x = J g (h • x) * J h x := by
   refine mul_right_cancel₀ hx ?_
   rw [← hf, mul_smul, hf, hf, mul_assoc]
 
-/-- The automorphy factor determined by a nowhere vanishing scalar section `f` of a function
-`J : G → X → K`. -/
+/-- The automorphy factor determined by a nowhere vanishing scalar section {lean}`f` of a function
+$`J : G \to X \to K`. -/
 def AutomorphyFactor.ofNeZero [IsRightCancelMulZero K] (J : G → X → K) (f : X → K)
     (hf : ∀ g x, f (g • x) = J g x * f x) (hf₀ : ∀ x, f x ≠ 0) : AutomorphyFactor G X K where
   toFun := J

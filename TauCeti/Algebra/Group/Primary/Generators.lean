@@ -10,29 +10,32 @@ public import TauCeti.Algebra.Group.Primary.Decomposition
 public import TauCeti.GroupTheory.Rank
 import TauCeti.Algebra.Group.Primary.Basic
 import TauCeti.Algebra.Group.Primary.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator number of a finite abelian group
 
-The least number of generators of a finite abelian group, Nikulin's length `l(A)`, is the maximum
+The least number of generators of a finite abelian group, Nikulin's length $`l(A)`, is the maximum
 of the least numbers for its prime-primary components. We use the canonical primary decomposition
-and state the result both for Mathlib's `Submodule.spanFinrank` over `ℤ` and for Mathlib's
-`AddGroup.rank`, which agree by `AddGroup.rank_eq_spanFinrank`. A primary component therefore
-never needs more generators than the group, and the generator rank of a `p`-primary component is
-additive on binary products (`AddGroup.rank_primaryComponent_prod`).
-The maximum is taken over the prime divisors of the group order; for the trivial group the
-prime-divisor set is empty and the maximum is zero.
+and state the result both for Mathlib's {name}`Submodule.spanFinrank` over $`\mathbb{Z}` and for
+Mathlib's {name}`AddGroup.rank`, which agree by {name}`AddGroup.rank_eq_spanFinrank`. A primary
+component therefore never needs more generators than the group, and the generator rank of a
+$`p`-primary component is additive on binary products
+({forward}`AddGroup.rank_primaryComponent_prod`). The maximum is taken over the prime divisors of
+the group order; for the trivial group the prime-divisor set is empty and the maximum is zero.
 
 ## Main statements
 
-* `TauCeti.AddCommGroup.spanFinrank_eq_sup_primaryComponents`
-* `AddGroup.rank_eq_sup_primaryComponents`
-* `AddGroup.rank_primaryComponent_le`
-* `AddGroup.rank_primaryComponent_prod`
+* {forward}`TauCeti.AddCommGroup.spanFinrank_eq_sup_primaryComponents`
+* {forward}`AddGroup.rank_eq_sup_primaryComponents`
+* {forward}`AddGroup.rank_primaryComponent_le`
+* {forward}`AddGroup.rank_primaryComponent_prod`
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
 -/
 
 public section
@@ -65,9 +68,9 @@ end TauCeti.AddCommGroup
 
 namespace AddGroup
 
-/-- **Nikulin's length is local.** The least number of generators `AddGroup.rank A` of a finite
-abelian group, Nikulin's `l(A)`, is the maximum of the least numbers of generators of its
-prime-primary components over the prime divisors of `|A|`. -/
+/-- *Nikulin's length is local.* The least number of generators {lean}`AddGroup.rank A` of a finite
+abelian group, Nikulin's $`l(A)`, is the maximum of the least numbers of generators of its
+prime-primary components over the prime divisors of $`|A|`. -/
 theorem rank_eq_sup_primaryComponents (A : Type*) [AddCommGroup A] [Finite A] :
     AddGroup.rank A =
       (Nat.card A).primeFactors.sup (fun p ↦
@@ -92,8 +95,8 @@ theorem rank_primaryComponent_le (A : Type*) [AddCommGroup A] [Finite A] {p : �
           Nat.factorization_eq_zero_of_not_dvd h, pow_zero])).1
     simp [AddGroup.rank_eq_zero]
 
-/-- On any binary product of finite abelian groups, the generator rank of the `p`-primary component
-is additive for prime `p`. -/
+/-- On any binary product of finite abelian groups, the generator rank of the {lean}`p`-primary
+component is additive for prime {lean}`p`. -/
 theorem rank_primaryComponent_prod (A B : Type*) [AddCommGroup A] [AddCommGroup B]
     [Finite A] [Finite B] {p : ℕ} (hp : p.Prime) :
     AddGroup.rank (AddCommGroup.primaryComponent (A × B) p) =

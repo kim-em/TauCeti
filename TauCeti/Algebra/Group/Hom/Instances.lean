@@ -9,27 +9,34 @@ public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.Algebra.Group.Hom.Instances
 public import TauCeti.Algebra.Group.Hom.Lift
 import Mathlib.Algebra.Group.Pi.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport and flipping of homomorphisms
 
-For a homomorphism `f : M →* N` and a commutative monoid `P`, Mathlib's `MonoidHom.compHom' f` is
-precomposition with `f`, as a homomorphism `(N →* P) →* M →* P`. This file records that it is
-bijective as soon as `f` is: `Hom(-, P)` takes isomorphisms to isomorphisms. The bundled form of
-this fact is Mathlib's `MulEquiv.monoidHomCongrLeft`; the statement here is the one to use when
-the isomorphism is given as a homomorphism known to be bijective, and the precomposition map is
-the unbundled `compHom'`.
+For a homomorphism $`f` from $`M` to $`N` and a commutative monoid $`P`, Mathlib's
+{name}`MonoidHom.compHom'` applied to $`f` is precomposition with $`f`, as a homomorphism from
+$`\operatorname{Hom}(N, P)` to $`\operatorname{Hom}(M, P)`. This file records that it is bijective
+as soon as $`f` is: $`\operatorname{Hom}(-, P)` takes isomorphisms to isomorphisms. The bundled form
+of this fact is Mathlib's {name}`MulEquiv.monoidHomCongrLeft`; the statement here is the one to use
+when the isomorphism is given as a homomorphism known to be bijective, and the precomposition map is
+the unbundled {name}`MonoidHom.compHom'`.
 
-Dually, for `f : N →* P` between commutative monoids, `MonoidHom.compHom f` is postcomposition with
-`f`, as a homomorphism `(M →* N) →* M →* P`. It is bijective as soon as `f` is injective and its
-range contains every `n`-th root of unity of `P`, provided every element of `M` satisfies
-`a ^ n = 1`: a homomorphism out of `M` takes values in the `n`-th roots of unity, so `Hom(M, -)`
-sees such an `f` as an isomorphism. This is the form in which an injection of coefficient groups
-whose image is the `n`-torsion induces bijections on duals.
+Dually, for $`f` from $`N` to $`P` between commutative monoids, {name}`MonoidHom.compHom` applied
+to $`f` is postcomposition with $`f`, as a homomorphism from $`\operatorname{Hom}(M, N)` to
+$`\operatorname{Hom}(M, P)`. It is bijective as soon as $`f` is injective and its range contains
+every $`n`-th root of unity of $`P`, provided every element of $`M` satisfies $`a^n = 1`: a
+homomorphism out of $`M` takes values in the $`n`-th roots of unity, so
+$`\operatorname{Hom}(M, -)` sees such an $`f` as an isomorphism. This is the form in which an
+injection of coefficient groups whose image is the $`n`-torsion induces bijections on duals.
 
-Homomorphisms into a torsion-free commutative monoid form a torsion-free monoid, as they embed
-into the torsion-free monoid of all functions. With `TauCeti.IsAddTorsionFree.to_twoUniqueSums`
-this gives unique sums on a character lattice `N →+ ℤ`, as used for monoid algebras of characters.
+Homomorphisms into a torsion-free commutative monoid form a torsion-free monoid, as they embed into
+the torsion-free monoid of all functions. With
+{name (scope := "TauCeti.Algebra.Group.UniqueProds.TorsionFree")}`TauCeti.IsAddTorsionFree.to_twoUniqueSums`
+this gives unique sums on a character lattice $`\operatorname{Hom}(N, \mathbb{Z})` of additive
+homomorphisms, as used for monoid algebras of characters.
 
 The same transport principle applies to biadditive pairings: bijective changes of both variables
 and of the target preserve bijectivity of the curried homomorphism.
@@ -37,22 +44,23 @@ Flipping a biadditive pairing also preserves equivariance under a common scalar 
 
 ## Main results
 
-* `MonoidHom.compHom'_bijective`, `AddMonoidHom.compHom'_bijective`: precomposition with a bijective
-  homomorphism is bijective on homomorphisms into a commutative monoid.
-* `MonoidHom.compHom_bijective_of_forall_pow_eq_one`,
-  `AddMonoidHom.compHom_bijective_of_forall_nsmul_eq_zero`: postcomposition with an injective
-  homomorphism onto the `n`-th roots of unity is bijective on homomorphisms out of a monoid killed
-  by `n`.
-* `MonoidHom.compHom_bijective`, `AddMonoidHom.compHom_bijective`: postcomposition with a bijective
-  homomorphism is bijective on homomorphisms out of any unital magma.
-* `AddMonoidHom.bijective_of_bijective_pairing`: bijectivity of a curried biadditive pairing is
-  preserved by bijective changes of variables and target.
-* `MonoidHom.instIsMulTorsionFree`, `AddMonoidHom.instIsAddTorsionFree`: homomorphisms into a
-  torsion-free commutative monoid form a torsion-free monoid.
-* `AddMonoidHom.flip_map_smul`: flipping a biadditive pairing preserves equivariance.
-* `TauCeti.forall_eq_zero_and_exists_eq_of_bijective_of_addEquiv`: a pairing that reads, through
-  additive equivalences, as a bijective curried homomorphism separates the points of its second
-  argument, and every homomorphism out of its first argument is pairing with some point.
+* {forward}`MonoidHom.compHom'_bijective`, {forward}`AddMonoidHom.compHom'_bijective`:
+  precomposition with a bijective homomorphism is bijective on homomorphisms into a commutative
+  monoid.
+* {forward}`MonoidHom.compHom_bijective_of_forall_pow_eq_one`,
+  {forward}`AddMonoidHom.compHom_bijective_of_forall_nsmul_eq_zero`: postcomposition with an
+  injective homomorphism onto the $`n`-th roots of unity is bijective on homomorphisms out of a
+  monoid killed by $`n`.
+* {forward}`MonoidHom.compHom_bijective`, {forward}`AddMonoidHom.compHom_bijective`: postcomposition
+  with a bijective homomorphism is bijective on homomorphisms out of any unital magma.
+* {forward}`AddMonoidHom.bijective_of_bijective_pairing`: bijectivity of a curried biadditive
+  pairing is preserved by bijective changes of variables and target.
+* {forward}`MonoidHom.instIsMulTorsionFree`, {forward}`AddMonoidHom.instIsAddTorsionFree`:
+  homomorphisms into a torsion-free commutative monoid form a torsion-free monoid.
+* {forward}`AddMonoidHom.flip_map_smul`: flipping a biadditive pairing preserves equivariance.
+* {forward}`TauCeti.forall_eq_zero_and_exists_eq_of_bijective_of_addEquiv`: a pairing that reads,
+  through additive equivalences, as a bijective curried homomorphism separates the points of its
+  second argument, and every homomorphism out of its first argument is pairing with some point.
 -/
 
 public section
@@ -62,23 +70,23 @@ namespace TauCeti
 variable {M N P : Type*} [MulOneClass M] [MulOneClass N] [CommMonoid P]
 
 /-- Precomposition with a bijective homomorphism is bijective on homomorphisms into a commutative
-monoid: `Hom(-, P)` takes isomorphisms to isomorphisms. The inverse is precomposition with the
-inverse bijection. -/
-@[to_additive /-- Precomposition with a bijective homomorphism is bijective on homomorphisms into
-a commutative additive monoid: `Hom(-, P)` takes isomorphisms to isomorphisms. The inverse is
-precomposition with the inverse bijection. -/]
+monoid: $`\operatorname{Hom}(-, P)` takes isomorphisms to isomorphisms. The inverse is
+precomposition with the inverse bijection. -/
+@[to_additive /-- Precomposition with a bijective homomorphism is bijective on homomorphisms into a
+commutative additive monoid: $`\operatorname{Hom}(-, P)` takes isomorphisms to isomorphisms. The
+inverse is precomposition with the inverse bijection. -/]
 theorem _root_.MonoidHom.compHom'_bijective {f : M →* N} (hf : Function.Bijective f) :
     Function.Bijective (MonoidHom.compHom' f : (N →* P) →* M →* P) := by
   convert (MulEquiv.ofBijective f hf).symm.monoidHomCongrLeft.bijective using 1
   ext φ m
   simp
 
-/-- Postcomposition with a bijective homomorphism `f : N →* P` is bijective on homomorphisms out
-of any unital magma: `Hom(M, -)` takes isomorphisms to isomorphisms. The bundled form is Mathlib's
-`MulEquiv.monoidHomCongrRight`. -/
-@[to_additive /-- Postcomposition with a bijective homomorphism `f : N →+ P` is bijective on
-homomorphisms out of any additive unital magma: `Hom(M, -)` takes isomorphisms to isomorphisms.
-The bundled form is Mathlib's `AddEquiv.addMonoidHomCongrRight`. -/]
+/-- Postcomposition with a bijective homomorphism {lean}`f : N →* P` is bijective on homomorphisms
+out of any unital magma: $`\operatorname{Hom}(M, -)` takes isomorphisms to isomorphisms. The bundled
+form is Mathlib's {name}`MulEquiv.monoidHomCongrRight`. -/
+@[to_additive /-- Postcomposition with a bijective homomorphism {lean}`f : N →+ P` is bijective on
+homomorphisms out of any additive unital magma: $`\operatorname{Hom}(M, -)` takes isomorphisms to
+isomorphisms. The bundled form is Mathlib's {name}`AddEquiv.addMonoidHomCongrRight`. -/]
 theorem _root_.MonoidHom.compHom_bijective {M N P : Type*} [MulOneClass M] [CommMonoid N]
     [CommMonoid P] {f : N →* P} (hf : Function.Bijective f) :
     Function.Bijective (MonoidHom.compHom f : (M →* N) →* M →* P) := by
@@ -108,9 +116,10 @@ theorem _root_.AddMonoidHom.bijective_of_bijective_pairing
   exact (AddMonoidHom.compHom_bijective hZ).comp
     ((AddMonoidHom.compHom'_bijective hY).comp (hP.comp hX))
 
-/-- A pairing `pair : X → Y → Z` that reads, through additive equivalences `eX` and `eY`, as a
-bijective curried homomorphism `α : Y₀ → (X₀ →+ Z)` separates the points of its second argument,
-and every homomorphism `X →+ Z` is pairing with some point of `Y`. -/
+/-- A pairing {lean}`pair : X → Y → Z` that reads, through additive equivalences {lean}`eX` and
+{lean}`eY`, as a bijective curried homomorphism {lean}`α : Y₀ → (X₀ →+ Z)` separates the points of
+its second argument, and every homomorphism {lean}`X →+ Z` is pairing with some point of {lean}`Y`.
+-/
 theorem forall_eq_zero_and_exists_eq_of_bijective_of_addEquiv {X Y X₀ Y₀ Z : Type*}
     [AddZeroClass X] [AddZeroClass Y] [AddZeroClass X₀] [AddZeroClass Y₀] [AddCommMonoid Z]
     (pair : X → Y → Z) (eX : X₀ ≃+ X) (eY : Y₀ ≃+ Y) (α : Y₀ →+ X₀ →+ Z)
@@ -127,14 +136,16 @@ theorem forall_eq_zero_and_exists_eq_of_bijective_of_addEquiv {X Y X₀ Y₀ Z :
     refine ⟨eY y, fun x => ?_⟩
     rw [← eX.apply_symm_apply x, h, hy, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom]
 
-/-- Postcomposition with an injective homomorphism `f : N →* P` is bijective on homomorphisms out
-of a monoid `M` all of whose elements satisfy `a ^ n = 1`, provided the range of `f` contains every
-`n`-th root of unity of `P`: every homomorphism `M →* P` takes values in the `n`-th roots of unity,
-hence in the range of `f`, and so lifts uniquely through `f`. -/
-@[to_additive /-- Postcomposition with an injective homomorphism `f : N →+ P` is bijective on
-homomorphisms out of an additive monoid `M` all of whose elements satisfy `n • a = 0`, provided the
-range of `f` contains every element of `P` killed by `n`: every homomorphism `M →+ P` takes values
-in the `n`-torsion, hence in the range of `f`, and so lifts uniquely through `f`. -/]
+/-- Postcomposition with an injective homomorphism {lean}`f : N →* P` is bijective on homomorphisms
+out of a monoid {lean}`M` all of whose elements satisfy $`a^n = 1`, provided the range of {lean}`f`
+contains every {lean}`n`-th root of unity of {lean}`P`: every homomorphism {lean}`M →* P` takes
+values in the {lean}`n`-th roots of unity, hence in the range of {lean}`f`, and so lifts uniquely
+through {lean}`f`. -/
+@[to_additive /-- Postcomposition with an injective homomorphism {lean}`f : N →+ P` is bijective on
+homomorphisms out of an additive monoid {lean}`M` all of whose elements satisfy $`n \cdot a = 0`,
+provided the range of {lean}`f` contains every element of {lean}`P` killed by {lean}`n`: every
+homomorphism {lean}`M →+ P` takes values in the {lean}`n`-torsion, hence in the range of {lean}`f`,
+and so lifts uniquely through {lean}`f`. -/]
 theorem _root_.MonoidHom.compHom_bijective_of_forall_pow_eq_one {M N P : Type*} [Monoid M]
     [CommMonoid N] [CommMonoid P] {f : N →* P} (hf : Function.Injective f) {n : ℕ}
     (hM : ∀ a : M, a ^ n = 1) (hf' : ∀ y : P, y ^ n = 1 → ∃ x, f x = y) :

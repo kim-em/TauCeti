@@ -11,6 +11,9 @@ public import TauCeti.Analysis.InnerProductSpace.Orthonormal.ChangeBasis
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import Mathlib.RingTheory.HopfAlgebra.Convolution
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional unitary comodules
@@ -20,25 +23,26 @@ coefficient matrix in an orthonormal basis is unitary. The coefficient algebra m
 noncommutative; matrix star is conjugate transpose, not entrywise star. No norm or positivity
 on the coefficient algebra is required.
 
-`OrthonormalBasis.coefficientMatrix_eq_conjTranspose_mul` gives the change-of-basis formula,
-including bases with different finite index types. Consequently
-`OrthonormalBasis.isUnitary_comodule_iff` tests unitarity in any orthonormal basis,
-independently of the arbitrary standard basis used in the definition. For Hopf algebras,
-unitarity is equivalent to the antipode acting on coefficients by transposed star, the explicit
-right dual comodule in the dual basis has coefficient matrix given by the entrywise star
-(`TauCeti.Comodule.coefficientMatrix_dualBasis_of_mem_unitary` and
-`TauCeti.Comodule.IsUnitary.coefficientMatrix_dualBasis`), and any matrix `G` satisfying
-`(u.map star)ᴴ * G * u.map star = G` for a unitary coefficient matrix `u` has `Gᵀ` intertwining
-`u` with its double antipode `(u.map S).map S`.
+{forward}`OrthonormalBasis.coefficientMatrix_eq_conjTranspose_mul` gives the change-of-basis
+formula, including bases with different finite index types. Consequently
+{forward}`OrthonormalBasis.isUnitary_comodule_iff` tests unitarity in any orthonormal basis,
+independently of the arbitrary standard basis used in the definition. For Hopf algebras, unitarity
+is equivalent to the antipode acting on coefficients by transposed star, the explicit right dual
+comodule in the dual basis has coefficient matrix given by the entrywise star
+({forward}`TauCeti.Comodule.coefficientMatrix_dualBasis_of_mem_unitary` and
+{forward}`TauCeti.Comodule.IsUnitary.coefficientMatrix_dualBasis`), and any matrix $`G` satisfying
+$`(\operatorname{map}(\star, u))^{\mathsf{H}} \, G \, \operatorname{map}(\star, u) = G` for a
+unitary coefficient matrix $`u` has $`G^T` intertwining $`u` with its double antipode
+$`\operatorname{map}(S, \operatorname{map}(S, u))`.
 
-These algebraic unitary objects—and the set `TauCeti.unitaryCoefficientSet` of matrix entries of
-unitary `Fin n × Fin n` coefficient matrices over `ℂ`
-(`Module.Basis.coefficientMatrix_mem_unitaryCoefficientSet`)—are the finite coefficient objects
-used in unitarization and reconstruction of compact quantum groups.
+These algebraic unitary objects—and the set {forward}`TauCeti.unitaryCoefficientSet` of matrix
+entries of unitary {forward_lean}`Fin n × Fin n` coefficient matrices over $`\mathbb{C}`
+({forward}`Module.Basis.coefficientMatrix_mem_unitaryCoefficientSet`)—are the finite coefficient
+objects used in unitarization and reconstruction of compact quantum groups.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
   Section 1.3, for unitary corepresentations.
 -/
 
@@ -94,7 +98,7 @@ namespace TauCeti.Comodule
 
 /-- A native finite-dimensional comodule on an inner product space is unitary if its
 coefficient matrix in an orthonormal basis is unitary. By
-`OrthonormalBasis.isUnitary_comodule_iff`, the choice of
+{forward}`OrthonormalBasis.isUnitary_comodule_iff`, the choice of
 orthonormal basis does not matter. -/
 def IsUnitary (𝕜 A M : Type*) [RCLike 𝕜] [Semiring A] [StarRing A]
     [Algebra 𝕜 A] [Coalgebra 𝕜 A]
@@ -129,15 +133,15 @@ end Coalgebra
 namespace TauCeti
 
 /-- The set of matrix entries of all finite-dimensional unitary matrix corepresentations on
-`Fin n → ℂ` of a complex star coalgebra `A`. -/
+{forward_lean}`Fin n → ℂ` of a complex star coalgebra {lean}`A`. -/
 noncomputable def unitaryCoefficientSet.{u} (A : Type u) [Semiring A] [Algebra ℂ A] [Coalgebra ℂ A]
     [StarRing A] : Set A :=
   {a : A | ∃ (n : ℕ) (ρ : Comodule ℂ A (Fin n → ℂ)), letI := ρ
     let U := coefficientMatrix (C := A) (Pi.basisFun ℂ (Fin n))
     U ∈ unitary (Matrix (Fin n) (Fin n) A) ∧ ∃ i j, a = U i j}
 
-/-- Membership in `unitaryCoefficientSet A` unfolds to being an entry of a unitary `Fin n × Fin n`
-coefficient matrix. -/
+/-- Membership in {lean}`unitaryCoefficientSet A` unfolds to being an entry of a unitary
+{forward_lean}`Fin n × Fin n` coefficient matrix. -/
 theorem mem_unitaryCoefficientSet_iff.{u} {A : Type u} [Semiring A] [Algebra ℂ A] [Coalgebra ℂ A]
     [StarRing A] {a : A} : a ∈ unitaryCoefficientSet A ↔ ∃ (n : ℕ) (ρ : Comodule ℂ A (Fin n → ℂ)),
       letI := ρ
@@ -147,7 +151,7 @@ theorem mem_unitaryCoefficientSet_iff.{u} {A : Type u} [Semiring A] [Algebra ℂ
 end TauCeti
 
 /-- Every entry of a unitary coefficient matrix in a finite basis belongs to
-`unitaryCoefficientSet A`. -/
+{lean}`unitaryCoefficientSet A`. -/
 theorem Module.Basis.coefficientMatrix_mem_unitaryCoefficientSet {A M ι : Type*} [Semiring A]
     [Algebra ℂ A] [Coalgebra ℂ A] [StarRing A] [AddCommMonoid M] [Module ℂ M] [Comodule ℂ A M]
     [Fintype ι] [DecidableEq ι] (b : Basis ι ℂ M)
@@ -202,8 +206,9 @@ variable {R A M ι : Type*} [CommSemiring R] [Semiring A] [StarRing A]
 
 attribute [local instance] Comodule.dual
 
-/-- When `b` has unitary coefficient matrix `u`, the dual basis `b.dualBasis` of the explicit right
-dual comodule has coefficient matrix `u.map star`, the entrywise star (conjugate matrix). -/
+/-- When {lean}`b` has unitary coefficient matrix $`u`, the dual basis {lean}`b.dualBasis` of the
+explicit right dual comodule has coefficient matrix $`\operatorname{map}(\star, u)`, the entrywise
+star (conjugate matrix). -/
 theorem coefficientMatrix_dualBasis_of_mem_unitary (b : Basis ι R M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
     coefficientMatrix (C := A) b.dualBasis = (coefficientMatrix (C := A) b).map star := by
@@ -260,8 +265,9 @@ theorem IsUnitary.antipode_coefficientMatrix (h : IsUnitary 𝕜 A M)
   exact congrFun (congrFun (b.isUnitary_comodule_iff_map_antipode_eq_conjTranspose.mp h) i) j
 
 attribute [local instance] Comodule.dual in
-/-- For a finite-dimensional unitary comodule in an orthonormal basis `b`, the dual basis
-`b.toBasis.dualBasis` has coefficient matrix `(coefficientMatrix b.toBasis).map star`. -/
+/-- For a finite-dimensional unitary comodule in an orthonormal basis {lean}`b`, the dual basis
+{lean}`b.toBasis.dualBasis` has coefficient matrix
+{lean}`(coefficientMatrix (C := A) b.toBasis).map star`. -/
 theorem IsUnitary.coefficientMatrix_dualBasis [DecidableEq ι] (hM : IsUnitary 𝕜 A M)
     (b : OrthonormalBasis ι 𝕜 M) :
     coefficientMatrix (C := A) b.toBasis.dualBasis =
@@ -272,8 +278,9 @@ end TauCeti.Comodule
 
 namespace Module.Basis
 
-/-- If the coefficient matrix `u` of `b` is unitary and `(u.map star)ᴴ * G * u.map star = G`, then
-`Gᵀ` intertwines `u` with its double antipode `(u.map S).map S`. -/
+/-- If the coefficient matrix $`u` of {lean}`b` is unitary and
+$`(\operatorname{map}(\star, u))^{\mathsf{H}} \, G \, \operatorname{map}(\star, u) = G`, then $`G^T`
+intertwines $`u` with its double antipode $`\operatorname{map}(S, \operatorname{map}(S, u))`. -/
 theorem map_antipode_map_antipode_mul_transpose_of_conjTranspose_map_star_mul_mul_eq
     {R A M ι : Type*} [CommSemiring R] [Semiring A] [StarRing A] [HopfAlgebra R A]
     [AddCommMonoid M] [Module R M] [Comodule R A M] [Fintype ι] [DecidableEq ι]

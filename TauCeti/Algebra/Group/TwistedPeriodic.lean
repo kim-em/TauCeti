@@ -11,32 +11,38 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.NeZero
 public import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Algebra.Order.Ring.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilateral sequences that are periodic up to an automorphism
 
-For an additive automorphism `θ` of `W` and `d : ℕ`, the bilateral sequences `x : ℤ → W`
-with `θ (x (i + d)) = x i` form an additive submonoid `θ.twistedPeriodic d`. This is the
-recurrence `θ (x_i) = x_{i - d}` after the shift `i ↦ i + d`. For `d ≠ 0`, evaluation at the
-indices `0, …, d - 1` is an additive equivalence from this submonoid to `Fin d → W`.
-The inverse is explicit: `x (k * d + j) = θ⁻ᵏ (a j)` for all `k : ℤ`. Mathlib writes the group
-`AddAut W` of additive automorphisms additively, so the power `θ⁻ᵏ` is the multiple `-k • θ`.
-The equivalence is natural for additive maps that intertwine the automorphisms.
+For an additive automorphism $`\theta` of $`W` and $`d : \mathbb{N}`, the bilateral sequences
+$`x : \mathbb{Z} \to W` with $`\theta (x (i + d)) = x i` form an additive submonoid
+$`\theta.\operatorname{twistedPeriodic}(d)`. This is the recurrence $`\theta (x_i) = x_{i - d}`
+after the shift $`i \mapsto i + d`. For $`d \ne 0`, evaluation at the indices $`0, \ldots, d - 1` is
+an additive equivalence from this submonoid to {forward_lean}`Fin d → W`. The inverse is explicit:
+$`x(k \cdot d + j) = \theta^{-k}(a(j))` for all $`k : \mathbb{Z}`. Mathlib writes the group
+{name}`AddAut` $`W` of additive automorphisms additively, so the power $`\theta^{-k}` is the
+multiple $`-k \cdot \theta`. The equivalence is natural for additive maps that intertwine the
+automorphisms.
 
 ## Main results
 
-* `AddEquiv.twistedPeriodic`: the additive submonoid of sequences with
-  `θ (x (i + d)) = x i`.
-* `AddEquiv.apply_mul_add_of_mem_twistedPeriodic`: the values of such a sequence along a residue
-  class.
-* `AddEquiv.twistedPeriodicEquiv`: evaluation at `0, …, d - 1` as an additive equivalence.
-* `AddEquiv.twistedPeriodicEquiv_symm_apply_mul_add`: the explicit values of the inverse.
-* `AddEquiv.twistedPeriodicEquiv_symm_comp`: the inverse commutes with additive maps that
+* {forward}`AddEquiv.twistedPeriodic`: the additive submonoid of sequences with
+  $`\theta (x (i + d)) = x i`.
+* {forward}`AddEquiv.apply_mul_add_of_mem_twistedPeriodic`: the values of such a sequence along a
+  residue class.
+* {forward}`AddEquiv.twistedPeriodicEquiv`: evaluation at $`0, \ldots, d - 1` as an additive
+  equivalence.
+* {forward}`AddEquiv.twistedPeriodicEquiv_symm_apply_mul_add`: the explicit values of the inverse.
+* {forward}`AddEquiv.twistedPeriodicEquiv_symm_comp`: the inverse commutes with additive maps that
   intertwine the automorphisms.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), proof of Proposition II.2.5.
 -/
 
@@ -46,7 +52,8 @@ namespace AddEquiv
 
 variable {W W' : Type*} [AddZeroClass W] [AddZeroClass W']
 
-/-- The bilateral sequences `x : ℤ → W` with `θ (x (i + d)) = x i` for all `i`. -/
+/-- The bilateral sequences $`x : \mathbb{Z} \to W` with $`\theta (x (i + d)) = x i` for all $`i`.
+-/
 def twistedPeriodic (θ : W ≃+ W) (d : ℕ) : AddSubmonoid (ℤ → W) where
   carrier := {x | ∀ i, θ (x (i + d)) = x i}
   zero_mem' := by simp
@@ -54,7 +61,7 @@ def twistedPeriodic (θ : W ≃+ W) (d : ℕ) : AddSubmonoid (ℤ → W) where
     intro x y hx hy i
     simp only [Pi.add_apply, map_add, hx i, hy i]
 
-/-- Membership in `θ.twistedPeriodic d` is the recurrence `θ (x (i + d)) = x i`. -/
+/-- Membership in {lean}`θ.twistedPeriodic d` is the recurrence $`\theta (x (i + d)) = x i`. -/
 @[simp]
 theorem mem_twistedPeriodic_iff {θ : W ≃+ W} {d : ℕ} {x : ℤ → W} :
     x ∈ θ.twistedPeriodic d ↔ ∀ i, θ (x (i + d)) = x i :=
@@ -68,8 +75,9 @@ private theorem apply_neg_add_one_zsmul_apply (θ : W ≃+ W) (k : ℤ) (w : W) 
     omega
   rw [h, AddAut.add_apply]
 
-/-- A sequence with `θ (x (i + d)) = x i` is determined along each residue class modulo `d`:
-its term of index `k * d + j` is the image of `x j` under the `(-k)`-th power of `θ`. -/
+/-- A sequence with $`\theta (x (i + d)) = x i` is determined along each residue class modulo
+{lean}`d`: its term of index $`k \cdot d + j` is the image of {lean}`x j` under the $`(-k)`-th power
+of {lean}`θ`. -/
 theorem apply_mul_add_of_mem_twistedPeriodic {θ : W ≃+ W} {d : ℕ} {x : ℤ → W}
     (hx : x ∈ θ.twistedPeriodic d) (k j : ℤ) :
     x (k * d + j) = (-k • θ : AddAut W) (x j) := by
@@ -85,7 +93,7 @@ theorem apply_mul_add_of_mem_twistedPeriodic {θ : W ≃+ W} {d : ℕ} {x : ℤ 
     rw [sub_add_cancel] at h₁ h₂
     rw [← h₁, ih, h₂]
 
-/-- The extension of `a : Fin d → W` along the residue classes modulo `d`. -/
+/-- The extension of {lean}`a : Fin d → W` along the residue classes modulo {lean}`d`. -/
 private def extend (θ : W ≃+ W) (d : ℕ) [NeZero d] (a : Fin d → W) (n : ℤ) : W :=
   (-(Int.divModEquiv d n).1 • θ : AddAut W) (a (Int.divModEquiv d n).2)
 
@@ -99,8 +107,8 @@ private theorem extend_mem_twistedPeriodic (θ : W ≃+ W) (d : ℕ) [NeZero d] 
     exact congrArg (· + (d : ℤ)) hn.symm
   simp only [extend, h, apply_neg_add_one_zsmul_apply]
 
-/-- **Evaluation at `0, …, d - 1`.** For `d ≠ 0`, a sequence with `θ (x (i + d)) = x i` is
-determined by its first `d` terms, and every `d` initial terms occur. -/
+/-- *Evaluation at $`0, \ldots, d - 1`.* For $`d \ne 0`, a sequence with $`\theta (x (i + d)) = x i`
+is determined by its first {lean}`d` terms, and every {lean}`d` initial terms occur. -/
 def twistedPeriodicEquiv (θ : W ≃+ W) (d : ℕ) [NeZero d] :
     θ.twistedPeriodic d ≃+ (Fin d → W) where
   toFun x j := x.val ((j : ℕ) : ℤ)
@@ -120,27 +128,27 @@ def twistedPeriodicEquiv (θ : W ≃+ W) (d : ℕ) [NeZero d] :
 
 variable {θ : W ≃+ W} {d : ℕ} [NeZero d]
 
-/-- The equivalence reads off the first `d` terms of a sequence. -/
+/-- The equivalence reads off the first {lean}`d` terms of a sequence. -/
 @[simp]
 theorem twistedPeriodicEquiv_apply (x : θ.twistedPeriodic d) (j : Fin d) :
     θ.twistedPeriodicEquiv d x j = x.val ((j : ℕ) : ℤ) := (rfl)
 
-/-- The extension of an initial vector has that vector as its first `d` terms. -/
+/-- The extension of an initial vector has that vector as its first {lean}`d` terms. -/
 @[simp]
 theorem twistedPeriodicEquiv_symm_apply_coe (a : Fin d → W) (j : Fin d) :
     ((θ.twistedPeriodicEquiv d).symm a).val ((j : ℕ) : ℤ) = a j :=
   congrFun ((θ.twistedPeriodicEquiv d).apply_symm_apply a) j
 
-/-- **The extension along each residue class, including negative indices.** The term of
-index `k * d + j` is the image of `a j` under the `(-k)`-th power of `θ`. -/
+/-- *The extension along each residue class, including negative indices.* The term of
+index $`k \cdot d + j` is the image of {lean}`a j` under the $`(-k)`-th power of {lean}`θ`. -/
 theorem twistedPeriodicEquiv_symm_apply_mul_add (a : Fin d → W) (k : ℤ) (j : Fin d) :
     ((θ.twistedPeriodicEquiv d).symm a).val (k * d + ((j : ℕ) : ℤ)) =
       (-k • θ : AddAut W) (a j) := by
   rw [apply_mul_add_of_mem_twistedPeriodic ((θ.twistedPeriodicEquiv d).symm a).property,
     twistedPeriodicEquiv_symm_apply_coe]
 
-/-- **Naturality.** An additive map `f` with `f (θ w) = θ' (f w)` carries the extension of
-an initial vector `a` to the extension of `f ∘ a`. -/
+/-- *Naturality.* An additive map {lean}`f` with {lean}`∀ w, f (θ w) = θ' (f w)` carries the
+extension of an initial vector {lean}`a` to the extension of $`f \circ a`. -/
 theorem twistedPeriodicEquiv_symm_comp {θ' : W' ≃+ W'} (f : W →+ W')
     (hf : ∀ w, f (θ w) = θ' (f w)) (a : Fin d → W) (n : ℤ) :
     ((θ'.twistedPeriodicEquiv d).symm fun j ↦ f (a j)).val n =

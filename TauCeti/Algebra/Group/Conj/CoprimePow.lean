@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.Algebra.Group.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponent congruence and coprime powers of conjugacy classes
 
-Powers of conjugacy classes depend only on the exponent modulo `Monoid.exponent M`.
+Powers of conjugacy classes depend only on the exponent modulo {name}`Monoid.exponent` of $`M`.
 
-If `n` is coprime to the exponent of a monoid `M`, then `g ↦ g ^ n` has an inverse of the same
-form, since `n` is invertible modulo the exponent (`Monoid.exists_forall_pow_mul_eq_self`). Hence
-powering by `n` permutes the conjugacy classes of `M`. In a group this permutation also fixes the
-class sizes.
+If $`n` is coprime to the exponent of a monoid $`M`, then $`g \mapsto g^n` has an inverse of the
+same form, since $`n` is invertible modulo the exponent
+({name}`Monoid.exists_forall_pow_mul_eq_self`). Hence powering by $`n` permutes the conjugacy
+classes of $`M`. In a group this permutation also fixes the class sizes.
 
 These are the class permutations through which the Galois group of a cyclotomic field acts on the
-columns of a character table: see J.-P. Serre, *Linear Representations of Finite Groups*, §12.4.
+columns of a character table: see J.-P. Serre, _Linear Representations of Finite Groups_, §12.4.
 
 ## Main statements
 
-* `ConjClasses.pow_eq_pow_of_modEq`: congruent exponents modulo `Monoid.exponent M`
-  give the same power of a conjugacy class.
-* `ConjClasses.powEquiv`: the permutation `C ↦ C ^ n` of the conjugacy classes.
-* `ConjClasses.powEquiv_one`: this permutation fixes the class of the identity.
-* `ConjClasses.card_carrier_pow`: a power coprime to the exponent preserves class sizes.
+* {forward}`ConjClasses.pow_eq_pow_of_modEq`: congruent exponents modulo {name}`Monoid.exponent` of
+  $`M` give the same power of a conjugacy class.
+* {forward}`ConjClasses.powEquiv`: the permutation $`C \mapsto C^n` of the conjugacy classes.
+* {forward}`ConjClasses.powEquiv_one`: this permutation fixes the class of the identity.
+* {forward}`ConjClasses.card_carrier_pow`: a power coprime to the exponent preserves class sizes.
 -/
 
 public section
@@ -45,7 +48,8 @@ theorem pow_eq_pow_of_modEq (C : ConjClasses M) {a b : ℕ}
   simpa only [mk_pow] using congrArg ConjClasses.mk
     (_root_.pow_eq_pow_of_modEq h (Monoid.pow_exponent_eq_one g))
 
-/-- **Powering by `n` permutes the conjugacy classes** when `n` is coprime to the exponent. -/
+/-- *Powering by {lean}`n` permutes the conjugacy classes* when {lean}`n` is coprime to the
+exponent. -/
 noncomputable def powEquiv (hn : (Monoid.exponent M).Coprime n) :
     ConjClasses M ≃ ConjClasses M :=
   have hm := (Monoid.exists_forall_pow_mul_eq_self hn).choose_spec
@@ -58,13 +62,13 @@ noncomputable def powEquiv (hn : (Monoid.exponent M).Coprime n) :
       obtain ⟨g, rfl⟩ := ConjClasses.exists_rep C
       simp only [mk_pow, ← _root_.pow_mul, mul_comm _ n, hm] }
 
-/-- The permutation `ConjClasses.powEquiv` is powering by `n`. -/
+/-- The permutation {name}`ConjClasses.powEquiv` is powering by {lean}`n`. -/
 @[simp]
 theorem powEquiv_apply (hn : (Monoid.exponent M).Coprime n) (C : ConjClasses M) :
     powEquiv hn C = C ^ n :=
   (rfl)
 
-/-- The permutation `ConjClasses.powEquiv` fixes the class of the identity. -/
+/-- The permutation {name}`ConjClasses.powEquiv` fixes the class of the identity. -/
 theorem powEquiv_one (hn : (Monoid.exponent M).Coprime n) :
     powEquiv hn (1 : ConjClasses M) = 1 := by
   rw [powEquiv_apply, one_eq_mk_one, mk_pow, one_pow]

@@ -12,22 +12,25 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Vector
 import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of a comodule
 
-Let `M` be a comodule over a coalgebra `C` over a commutative semiring. For a group-like element
-`c` of `C`, its weight space is the submodule of vectors whose coaction is `m ↦ m ⊗ c`. This
-file packages that submodule and its elementary functorial API. Over a domain, when `C` is
-projective and `M` is torsion-free, it proves that the weight spaces belonging to distinct
-group-like elements are independent. Consequently a Noetherian comodule has only finitely many
-nonzero weight spaces.
+Let $`M` be a comodule over a coalgebra $`C` over a commutative semiring. For a group-like element
+$`c` of $`C`, its weight space is the submodule of vectors whose coaction is
+$`m \mapsto m \otimes c`. This file packages that submodule and its elementary functorial API. Over
+a domain, when $`C` is projective and $`M` is torsion-free, it proves that the weight spaces
+belonging to distinct group-like elements are independent. Consequently a Noetherian comodule has
+only finitely many nonzero weight spaces.
 
-The independence proof reads a coaction through all linear functionals on `C`. The `c`-weight
+The independence proof reads a coaction through all linear functionals on $`C`. The $`c`-weight
 space is the joint eigenspace of the component endomorphisms
-`Comodule.coactComponent φ`, with eigenvalue function `φ ↦ φ c`. Linear functionals separate
-points when `C` is projective, so distinct group-like elements give distinct joint eigenvalue
-functions.
+{name (full := TauCeti.Comodule.coactComponent)}`Comodule.coactComponent` $`\varphi`, with
+eigenvalue function $`\varphi \mapsto \varphi c`. Linear functionals separate points when $`C` is
+projective, so distinct group-like elements give distinct joint eigenvalue functions.
 
 Unlike the weight decomposition for a monoid algebra, these weight spaces need not span an
 arbitrary comodule. Their finite nonzero support can be used to define permutation actions on
@@ -35,24 +38,25 @@ weights in Lie--Kolchin arguments.
 
 ## Main declarations
 
-* `GroupLike.weightSpace`: the weight space belonging to a group-like element.
-* `GroupLike.weightSubcomodule`: the weight space as a subcomodule.
-* `TauCeti.Subcomodule.existsUnique_le_groupLikeWeightSpace_of_finrank_eq_one`: a line
+* {forward}`GroupLike.weightSpace`: the weight space belonging to a group-like element.
+* {forward}`GroupLike.weightSubcomodule`: the weight space as a subcomodule.
+* {forward}`TauCeti.Subcomodule.existsUnique_le_groupLikeWeightSpace_of_finrank_eq_one`: a line
   subcomodule lies in the weight space of a unique group-like element.
-* `TauCeti.Comodule.iSupIndep_groupLikeWeightSpace`: distinct group-like weight spaces are
+* {forward}`TauCeti.Comodule.iSupIndep_groupLikeWeightSpace`: distinct group-like weight spaces are
   independent.
-* `TauCeti.Comodule.finite_setOf_groupLikeWeightSpace_ne_bot`: a Noetherian comodule has only
-  finitely many nonzero group-like weight spaces.
-* `TauCeti.Comodule.NonzeroGroupLikeWeight`: the group-like elements with nonzero weight space.
-* `TauCeti.Comodule.natCard_nonzeroGroupLikeWeights_le_finrank`: the number of nonzero weight
-  spaces is at most the dimension of the comodule.
-* `TauCeti.Comodule.hasNonzeroWeightVector_iff_exists_groupLikeWeightSpace_ne_bot`: nonzero weight
-  vectors are exactly nontrivial group-like weight spaces.
+* {forward}`TauCeti.Comodule.finite_setOf_groupLikeWeightSpace_ne_bot`: a Noetherian comodule has
+  only finitely many nonzero group-like weight spaces.
+* {forward}`TauCeti.Comodule.NonzeroGroupLikeWeight`: the group-like elements with nonzero weight
+  space.
+* {forward}`TauCeti.Comodule.natCard_nonzeroGroupLikeWeights_le_finrank`: the number of nonzero
+  weight spaces is at most the dimension of the comodule.
+* {forward}`TauCeti.Comodule.hasNonzeroWeightVector_iff_exists_groupLikeWeightSpace_ne_bot`: nonzero
+  weight vectors are exactly nontrivial group-like weight spaces.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Theorem 6.3.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Theorem 6.3.1.
 -/
 
 public section
@@ -72,8 +76,8 @@ variable [AddCommMonoid N] [Module R N] [TauCeti.Comodule R C N]
 
 namespace GroupLike
 
-/-- The weight space of a group-like element `c` consists of the vectors with coaction
-`m ↦ m ⊗ c`. -/
+/-- The weight space of a group-like element {lean}`c` consists of the vectors with coaction
+$`m \mapsto m \otimes c`. -/
 def weightSpace (c : GroupLike R C) : Submodule R M :=
   LinearMap.eqLocus (TauCeti.Comodule.coact (R := R) (C := C) (M := M))
     ((TensorProduct.mk R M C).flip c.val)
@@ -167,7 +171,7 @@ variable {R : Type u} {C : Type v} {M : Type w}
 variable [CommSemiring R] [Semiring C] [Bialgebra R C]
 variable [AddCommMonoid M] [Module R M] [TauCeti.Comodule R C M]
 
-/-- Over a bialgebra, the weight subcomodule of the group-like element `1` is the fixed
+/-- Over a bialgebra, the weight subcomodule of the group-like element $`1` is the fixed
 subcomodule. -/
 theorem weightSubcomodule_one :
     weightSubcomodule (M := M) (1 : GroupLike R C) = TauCeti.Comodule.fixedSubcomodule R C M :=
@@ -189,8 +193,8 @@ variable [CommSemiring k] [AddCommMonoid C] [Module k C] [Coalgebra k C]
 variable [Module.Projective k C]
 variable [AddCommMonoid M] [Module k M] [Comodule k C M]
 
-/-- A vector has weight `c` exactly when every component of its coaction has eigenvalue obtained
-by evaluating the component functional at `c`. -/
+/-- A vector has weight {lean}`c` exactly when every component of its coaction has eigenvalue
+obtained by evaluating the component functional at {lean}`c`. -/
 theorem mem_groupLikeWeightSpace_iff_forall_coactComponent_eq_smul
     {c : GroupLike k C} {m : M} :
     m ∈ _root_.GroupLike.weightSpace (M := M) c ↔

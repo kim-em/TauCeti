@@ -6,73 +6,96 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triple Massey products of A-infinity algebras
 
-Let `x`, `y`, `z` be cohomology classes of an `A∞` algebra with `x y = 0` and `y z = 0`.  Choose
-cycles `a`, `b`, `c` representing them and cochains `u`, `v` with `m₁ u = m₂ (a, b)` and
-`m₁ v = m₂ (b, c)`; such a choice is a *defining system*.  The cochain
+Let $`x`, $`y`, $`z` be cohomology classes of an $`A_\infty` algebra with $`x y = 0` and $`y z = 0`. Choose
+cycles {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.b)}`b`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.c)}`c` representing them and
+cochains {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` with
+$`m_1 u = m_2 (a, b)` and $`m_1 v = m_2 (b, c)`; such a choice is a _defining system_. The cochain
 
-`m₂ (u, c) - m₂ (τ a, v) + m₃ (a, b, c)`,
+$`m_2 (u, c) - m_2 (\tau a, v) + m_3 (a, b, c)`,
 
-with `τ` the degree-one Koszul twist (the sign `(-1)^{|a|}` on homogeneous `a`), is a cycle by
-the Leibniz rule and the arity-three Stasheff identity.  The **triple Massey product**
-`⟨x, y, z⟩` is the set of the classes of these cycles over all defining systems.
+with $`\tau` the degree-one Koszul twist (the sign $`(-1)^{|a|}` on homogeneous
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`), is a cycle by the
+Leibniz rule and the arity-three Stasheff identity. The *triple Massey product*
+$`\langle x, y, z\rangle` is the set of the classes of these cycles over all defining systems.
 
-The Massey product is a set, not an element: it is nonempty exactly when `x y = 0` and
-`y z = 0`, and then it is a coset of the **indeterminacy** `τx · H + H · z`.  Both inclusions
-are proved here.  Adding an element of the indeterminacy amounts to changing `u` and `v` by
-cycles.  Conversely, two defining systems are connected by changing the representatives `a`, `b`,
-`c` one at a time, each change altering the cycle by a boundary, followed by changing `u` and `v`
-by cycles.  On a homogeneous class `x` the twist is a sign, so the indeterminacy is the classical
-`x · H + H · z`.
+The Massey product is a set, not an element: it is nonempty exactly when $`x y = 0` and $`y z = 0`,
+and then it is a coset of the *indeterminacy* $`\tau x \cdot H + H \cdot z`. Both inclusions are proved here.
+Adding an element of the indeterminacy amounts to changing
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` by cycles. Conversely,
+two defining systems are connected by changing the representatives
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.b)}`b`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.c)}`c` one at a time, each
+change altering the cycle by a boundary, followed by changing
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` by cycles. On a
+homogeneous class $`x` the twist is a sign, so the indeterminacy is the classical
+$`x \cdot H + H \cdot z`.
 
-For classes of degrees `p`, `q`, `r`, May's triple Massey product only uses homogeneous defining
-systems, with `u`, `v` of degrees `p + q - 1`, `q + r - 1`.  Their values are exactly the elements
-of `⟨x, y, z⟩` of degree `p + q + r - 1`, and they form a coset of the classical indeterminacy
-`x · H^{q + r - 1} + H^{p + q - 1} · z`.  The other homogeneous components of elements of
-`⟨x, y, z⟩` come from changing `u` and `v` by cycles of other degrees, so they lie in the
-indeterminacy.  For a DG algebra (`m₃ = 0`) the values of homogeneous defining systems are May's
-triple Massey product up to the sign `(-1)^{|y|+1}`; the ternary operation corrects the cochain
-for the failure of `m₂` to be associative.  Over a field, the ternary operation of the minimal
-model on cohomology selects an element of `⟨x, y, z⟩`, on homogeneous classes the value of a
-homogeneous defining system; that comparison lives in
-`TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Massey`.
+For classes of degrees $`p`, $`q`, $`r`, May's triple Massey product only uses homogeneous defining
+systems, with {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` of degrees
+$`p + q - 1`, $`q + r - 1`. Their values are exactly the elements of $`\langle x, y, z\rangle` of
+degree $`p + q + r - 1`, and they form a coset of the classical indeterminacy
+$`x \cdot H^{q + r - 1} + H^{p + q - 1} \cdot z`. The other homogeneous components of elements of
+$`\langle x, y, z\rangle` come from changing
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` by cycles of other
+degrees, so they lie in the indeterminacy. For a DG algebra ($`m_3 = 0`) the values of homogeneous
+defining systems are May's triple Massey product up to the sign $`(-1)^{|y|+1}`; the ternary
+operation corrects the cochain for the failure of $`m_2` to be associative. Over a field, the
+ternary operation of the minimal model on cohomology selects an element of
+$`\langle x, y, z\rangle`, on homogeneous classes the value of a homogeneous defining system; that
+comparison lives in {module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Massey`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem`: a defining system for `⟨x, y, z⟩`.
-* `TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.cycle`: its Massey cycle.
-* `TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.value`: the class of its Massey cycle.
-* `TauCeti.AInfinityAlgebra.tripleMasseyProduct`: the triple Massey product `⟨x, y, z⟩`.
-* `TauCeti.AInfinityAlgebra.tripleMasseyIndeterminacy`: the indeterminacy `τx · H + H · z`.
-* `TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.IsHomogeneous`: a defining system of May's
-  triple Massey product of classes of degrees `p`, `q`, `r`.
+* {forward}`TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem`: a defining system for
+  $`\langle x, y, z\rangle`.
+* {forward}`TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.cycle`: its Massey cycle.
+* {forward}`TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.value`: the class of its Massey
+  cycle.
+* {forward}`TauCeti.AInfinityAlgebra.tripleMasseyProduct`: the triple Massey product
+  $`\langle x, y, z\rangle`.
+* {forward}`TauCeti.AInfinityAlgebra.tripleMasseyIndeterminacy`: the indeterminacy $`\tau x \cdot H + H \cdot z`.
+* {forward}`TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.IsHomogeneous`: a defining system of
+  May's triple Massey product of classes of degrees $`p`, $`q`, $`r`.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.tripleMasseyProduct_nonempty_iff`: the Massey product is defined
-  exactly when `x y = 0` and `y z = 0`.
-* `TauCeti.AInfinityAlgebra.add_mem_tripleMasseyProduct`: the Massey product is stable under
-  adding its indeterminacy.
-* `TauCeti.AInfinityAlgebra.sub_mem_tripleMasseyIndeterminacy`: two elements of the Massey product
-  differ by an element of the indeterminacy.
-* `TauCeti.AInfinityAlgebra.mem_tripleMasseyProduct_iff_sub_mem`: the Massey product is a coset of
-  the indeterminacy.
-* `TauCeti.AInfinityAlgebra.tripleMasseyIndeterminacy_eq_of_mem_piece`: on a homogeneous class the
-  indeterminacy is `x · H + H · z`.
-* `TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_iff`: for homogeneous classes, the values
-  of homogeneous defining systems are the elements of `⟨x, y, z⟩` of degree `p + q + r - 1`.
-* `TauCeti.AInfinityAlgebra.mem_tripleMasseyIndeterminacy_and_mem_piece_iff`: the degree-`n` part
-  of the indeterminacy is `x · H^{n - p} + H^{n - r} · z`.
-* `TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_iff_sub_mem`: May's triple Massey product
-  is a coset of `x · H^{q + r - 1} + H^{p + q - 1} · z`.
+* {forward}`TauCeti.AInfinityAlgebra.tripleMasseyProduct_nonempty_iff`: the Massey product is
+  defined exactly when $`x y = 0` and $`y z = 0`.
+* {forward}`TauCeti.AInfinityAlgebra.add_mem_tripleMasseyProduct`: the Massey product is stable
+  under adding its indeterminacy.
+* {forward}`TauCeti.AInfinityAlgebra.sub_mem_tripleMasseyIndeterminacy`: two elements of the Massey
+  product differ by an element of the indeterminacy.
+* {forward}`TauCeti.AInfinityAlgebra.mem_tripleMasseyProduct_iff_sub_mem`: the Massey product is a
+  coset of the indeterminacy.
+* {forward}`TauCeti.AInfinityAlgebra.tripleMasseyIndeterminacy_eq_of_mem_piece`: on a homogeneous
+  class the indeterminacy is $`x \cdot H + H \cdot z`.
+* {forward}`TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_iff`: for homogeneous classes,
+  the values of homogeneous defining systems are the elements of $`\langle x, y, z\rangle` of degree
+  $`p + q + r - 1`.
+* {forward}`TauCeti.AInfinityAlgebra.mem_tripleMasseyIndeterminacy_and_mem_piece_iff`: the
+  degree-$`n` part of the indeterminacy is $`x \cdot H^{n - p} + H^{n - r} \cdot z`.
+* {forward}`TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_iff_sub_mem`: May's triple Massey
+  product is a coset of $`x \cdot H^{q + r - 1} + H^{p + q - 1} \cdot z`.
 
 ## References
 
-* J. P. May, *Matric Massey products*, J. Algebra 12 (1969), 533--568, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.3.
+* J. P. May, _Matric Massey products_, J. Algebra 12 (1969), 533--568, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.3.
 -/
 
 public section
@@ -86,42 +109,52 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-! ### Defining systems -/
 
-/-- A **defining system** for the triple Massey product `⟨x, y, z⟩`: cycles `a`, `b`, `c`
-representing `x`, `y`, `z`, together with cochains `u` and `v` bounding the products of adjacent
-representatives, `m₁ u = m₂ (a, b)` and `m₁ v = m₂ (b, c)`. -/
+/-- A *defining system* for the triple Massey product $`\langle x, y, z\rangle`: cycles
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.b)}`b`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.c)}`c` representing {lean}`x`,
+{lean}`y`, {lean}`z`, together with cochains
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` bounding the products
+of adjacent representatives, $`m_1 u = m_2 (a, b)` and $`m_1 v = m_2 (b, c)`. -/
 structure TripleMasseyDefiningSystem (x y z : 𝒜.Cohomology) where
-  /-- The representative of `x`. -/
+  /-- The representative of {lean}`x`. -/
   a : A
-  /-- The representative of `y`. -/
+  /-- The representative of {lean}`y`. -/
   b : A
-  /-- The representative of `z`. -/
+  /-- The representative of {lean}`z`. -/
   c : A
-  /-- The cochain bounding `m₂ (a, b)`. -/
+  /-- The cochain bounding $`m_2 (a, b)`. -/
   u : A
-  /-- The cochain bounding `m₂ (b, c)`. -/
+  /-- The cochain bounding $`m_2 (b, c)`. -/
   v : A
-  /-- The representative of `x` is a cycle. -/
+  /-- The representative of {lean}`x` is a cycle. -/
   a_mem_cycles : a ∈ 𝒜.cycles
-  /-- The representative of `y` is a cycle. -/
+  /-- The representative of {lean}`y` is a cycle. -/
   b_mem_cycles : b ∈ 𝒜.cycles
-  /-- The representative of `z` is a cycle. -/
+  /-- The representative of {lean}`z` is a cycle. -/
   c_mem_cycles : c ∈ 𝒜.cycles
-  /-- The cycle `a` represents `x`. -/
+  /-- The cycle {name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a` represents
+  {lean}`x`. -/
   cohomologyClass_a : 𝒜.cohomologyClass a_mem_cycles = x
-  /-- The cycle `b` represents `y`. -/
+  /-- The cycle {name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.b)}`b` represents
+  {lean}`y`. -/
   cohomologyClass_b : 𝒜.cohomologyClass b_mem_cycles = y
-  /-- The cycle `c` represents `z`. -/
+  /-- The cycle {name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.c)}`c` represents
+  {lean}`z`. -/
   cohomologyClass_c : 𝒜.cohomologyClass c_mem_cycles = z
-  /-- The cochain `u` bounds `m₂ (a, b)`. -/
+  /-- The cochain {name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` bounds
+  $`m_2 (a, b)`. -/
   m_one_u : 𝒜.m 1 ![u] = 𝒜.m 2 ![a, b]
-  /-- The cochain `v` bounds `m₂ (b, c)`. -/
+  /-- The cochain {name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` bounds
+  $`m_2 (b, c)`. -/
   m_one_v : 𝒜.m 1 ![v] = 𝒜.m 2 ![b, c]
 
 namespace TripleMasseyDefiningSystem
 
 variable {𝒜} {x y z : 𝒜.Cohomology} (S : 𝒜.TripleMasseyDefiningSystem x y z)
 
-/-- The **Massey cycle** `m₂ (u, c) - m₂ (τ a, v) + m₃ (a, b, c)` of a defining system, with `τ`
+/-- The *Massey cycle* $`m_2 (u, c) - m_2 (\tau a, v) + m_3 (a, b, c)` of a defining system, with $`\tau`
 the degree-one Koszul twist. -/
 noncomputable def cycle : A :=
   𝒜.m 2 ![S.u, S.c] - 𝒜.m 2 ![𝒜.grading.koszulTwist 1 S.a, S.v] + 𝒜.m 3 ![S.a, S.b, S.c]
@@ -155,20 +188,20 @@ end TripleMasseyDefiningSystem
 
 /-! ### The triple Massey product and its indeterminacy -/
 
-/-- The **triple Massey product** `⟨x, y, z⟩`: the set of classes of the Massey cycles of all
-defining systems. -/
+/-- The *triple Massey product* $`\langle x, y, z\rangle`: the set of classes of the Massey cycles
+of all defining systems. -/
 noncomputable def tripleMasseyProduct (x y z : 𝒜.Cohomology) : Set 𝒜.Cohomology :=
   Set.range (TripleMasseyDefiningSystem.value (𝒜 := 𝒜) (x := x) (y := y) (z := z))
 
-/-- The **indeterminacy** `τx · H + H · z` of the triple Massey product `⟨x, y, z⟩`, with `τ` the
-degree-one Koszul twist. -/
+/-- The *indeterminacy* $`\tau x \cdot H + H \cdot z` of the triple Massey product $`\langle x, y, z\rangle`,
+with $`\tau` the degree-one Koszul twist. -/
 noncomputable def tripleMasseyIndeterminacy (x z : 𝒜.Cohomology) : Submodule R 𝒜.Cohomology :=
   LinearMap.range (LinearMap.mulLeft R (𝒜.cohomologyGrading.koszulTwist 1 x)) ⊔
     LinearMap.range (LinearMap.mulRight R z)
 
 variable {𝒜} {x y z : 𝒜.Cohomology}
 
-/-- An element of `⟨x, y, z⟩` is the value of some defining system. -/
+/-- An element of $`\langle x, y, z\rangle` is the value of some defining system. -/
 theorem mem_tripleMasseyProduct {w : 𝒜.Cohomology} :
     w ∈ 𝒜.tripleMasseyProduct x y z ↔
       ∃ S : 𝒜.TripleMasseyDefiningSystem x y z, S.value = w :=
@@ -179,14 +212,14 @@ theorem TripleMasseyDefiningSystem.value_mem (S : 𝒜.TripleMasseyDefiningSyste
     S.value ∈ 𝒜.tripleMasseyProduct x y z :=
   ⟨S, rfl⟩
 
-/-- The elements of the indeterminacy are the sums `τx * s + t * z`. -/
+/-- The elements of the indeterminacy are the sums $`\tau x \cdot s + t \cdot z`. -/
 theorem mem_tripleMasseyIndeterminacy {w : 𝒜.Cohomology} :
     w ∈ 𝒜.tripleMasseyIndeterminacy x z ↔
       ∃ s t : 𝒜.Cohomology, 𝒜.cohomologyGrading.koszulTwist 1 x * s + t * z = w := by
   simp [tripleMasseyIndeterminacy, Submodule.mem_sup]
 
-/-- On a homogeneous class `x` the Koszul twist is a sign, so the indeterminacy of `⟨x, y, z⟩` is
-the classical `x · H + H · z`. -/
+/-- On a homogeneous class {lean}`x` the Koszul twist is a sign, so the indeterminacy of
+$`\langle x, y, z\rangle` is the classical $`x \cdot H + H \cdot z`. -/
 theorem tripleMasseyIndeterminacy_eq_of_mem_piece {p : ℤ}
     (hx : x ∈ 𝒜.cohomologyGrading.piece p) :
     𝒜.tripleMasseyIndeterminacy x z =
@@ -205,7 +238,7 @@ theorem tripleMasseyIndeterminacy_eq_of_mem_piece {p : ℤ}
 
 /-! ### Definedness -/
 
-/-- A defining system for `⟨x, y, z⟩` exists exactly when `x y = 0` and `y z = 0`. -/
+/-- A defining system for $`\langle x, y, z\rangle` exists exactly when $`x y = 0` and $`y z = 0`. -/
 theorem nonempty_tripleMasseyDefiningSystem_iff :
     Nonempty (𝒜.TripleMasseyDefiningSystem x y z) ↔ x * y = 0 ∧ y * z = 0 := by
   constructor
@@ -224,7 +257,8 @@ theorem nonempty_tripleMasseyDefiningSystem_iff :
     obtain ⟨v, hv⟩ := hyz
     exact ⟨⟨a, b, c, u, v, ha, hb, hc, rfl, rfl, rfl, hu, hv⟩⟩
 
-/-- The triple Massey product `⟨x, y, z⟩` is nonempty exactly when `x y = 0` and `y z = 0`. -/
+/-- The triple Massey product $`\langle x, y, z\rangle` is nonempty exactly when $`x y = 0` and
+$`y z = 0`. -/
 theorem tripleMasseyProduct_nonempty_iff :
     (𝒜.tripleMasseyProduct x y z).Nonempty ↔ x * y = 0 ∧ y * z = 0 := by
   rw [tripleMasseyProduct, Set.range_nonempty_iff_nonempty,
@@ -232,8 +266,10 @@ theorem tripleMasseyProduct_nonempty_iff :
 
 /-! ### The indeterminacy -/
 
-/-- **The Massey product is stable under its indeterminacy**: changing the bounding cochains `u`
-and `v` of a defining system by cycles adds an element of `τx · H + H · z` to its value. -/
+/-- *The Massey product is stable under its indeterminacy*: changing the bounding cochains
+{name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
+{name (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` of a defining system by
+cycles adds an element of $`\tau x \cdot H + H \cdot z` to its value. -/
 theorem add_mem_tripleMasseyProduct {w i : 𝒜.Cohomology} (hw : w ∈ 𝒜.tripleMasseyProduct x y z)
     (hi : i ∈ 𝒜.tripleMasseyIndeterminacy x z) : w + i ∈ 𝒜.tripleMasseyProduct x y z := by
   obtain ⟨S, rfl⟩ := hw
@@ -275,9 +311,9 @@ namespace TripleMasseyDefiningSystem
 
 variable (S : 𝒜.TripleMasseyDefiningSystem x y z)
 
-/-- Changing the representative of `x` by a boundary does not change the value of a defining
-system: if `a' = a + m₁ α`, then replacing `u` by `u + m₂ (α, b)` changes the Massey cycle by the
-boundary of `m₂ (τα, v) - m₃ (α, b, c)`. -/
+/-- Changing the representative of {lean}`x` by a boundary does not change the value of a defining
+system: if $`a' = a + m_1 \alpha`, then replacing {name}`u` by $`u + m_2 (\alpha, b)` changes the
+Massey cycle by the boundary of $`m_2 (\tau \alpha, v) - m_3 (\alpha, b, c)`. -/
 private theorem exists_a_eq {a' : A} (ha' : a' ∈ 𝒜.cycles) (hx : 𝒜.cohomologyClass ha' = x) :
     ∃ T : 𝒜.TripleMasseyDefiningSystem x y z,
       T.a = a' ∧ T.b = S.b ∧ T.c = S.c ∧ T.value = S.value := by
@@ -308,9 +344,9 @@ private theorem exists_a_eq {a' : A} (ha' : a' ∈ 𝒜.cycles) (hx : 𝒜.cohom
   simp only [← mul_apply, map_add, map_neg, LinearMap.add_apply, LinearMap.neg_apply]
   abel
 
-/-- Changing the representative of `y` by a boundary does not change the value of a defining
-system: if `b' = b + m₁ β`, then replacing `u` by `u + m₂ (τa, β)` and `v` by `v + m₂ (β, c)`
-changes the Massey cycle by the boundary of `-m₃ (τa, β, c)`. -/
+/-- Changing the representative of {lean}`y` by a boundary does not change the value of a defining
+system: if $`b' = b + m_1 \beta`, then replacing {name}`u` by $`u + m_2 (\tau a, \beta)` and {name}`v` by
+$`v + m_2 (\beta, c)` changes the Massey cycle by the boundary of $`-m_3 (\tau a, \beta, c)`. -/
 private theorem exists_b_eq {b' : A} (hb' : b' ∈ 𝒜.cycles) (hy : 𝒜.cohomologyClass hb' = y) :
     ∃ T : 𝒜.TripleMasseyDefiningSystem x y z,
       T.a = S.a ∧ T.b = b' ∧ T.c = S.c ∧ T.value = S.value := by
@@ -345,9 +381,9 @@ private theorem exists_b_eq {b' : A} (hb' : b' ∈ 𝒜.cycles) (hy : 𝒜.cohom
   simp only [← mul_apply, map_add, LinearMap.add_apply]
   abel
 
-/-- Changing the representative of `z` by a boundary does not change the value of a defining
-system: if `c' = c + m₁ γ`, then replacing `v` by `v + m₂ (τb, γ)` changes the Massey cycle by the
-boundary of `m₂ (τu, γ) - m₃ (τa, τb, γ)`. -/
+/-- Changing the representative of {lean}`z` by a boundary does not change the value of a defining
+system: if $`c' = c + m_1 \gamma`, then replacing {name}`v` by $`v + m_2 (\tau b, \gamma)` changes the Massey
+cycle by the boundary of $`m_2 (\tau u, \gamma) - m_3 (\tau a, \tau b, \gamma)`. -/
 private theorem exists_c_eq {c' : A} (hc' : c' ∈ 𝒜.cycles) (hz : 𝒜.cohomologyClass hc' = z) :
     ∃ T : 𝒜.TripleMasseyDefiningSystem x y z,
       T.a = S.a ∧ T.b = S.b ∧ T.c = c' ∧ T.value = S.value := by
@@ -378,8 +414,8 @@ private theorem exists_c_eq {c' : A} (hc' : c' ∈ 𝒜.cycles) (hz : 𝒜.cohom
   simp only [← mul_apply, map_add, map_neg, LinearMap.neg_apply]
   abel
 
-/-- Two defining systems with the same representatives `a`, `b`, `c` have values differing by an
-element of the indeterminacy: their bounding cochains differ by cycles. -/
+/-- Two defining systems with the same representatives {name}`a`, {name}`b`, {name}`c` have values
+differing by an element of the indeterminacy: their bounding cochains differ by cycles. -/
 private theorem value_sub_value_mem (S' : 𝒜.TripleMasseyDefiningSystem x y z) (ha : S'.a = S.a)
     (hb : S'.b = S.b) (hc : S'.c = S.c) :
     S'.value - S.value ∈ 𝒜.tripleMasseyIndeterminacy x z := by
@@ -406,7 +442,7 @@ private theorem value_sub_value_mem (S' : 𝒜.TripleMasseyDefiningSystem x y z)
 
 end TripleMasseyDefiningSystem
 
-/-- **Two elements of the Massey product differ by an element of the indeterminacy.** -/
+/-- *Two elements of the Massey product differ by an element of the indeterminacy.* -/
 theorem sub_mem_tripleMasseyIndeterminacy {w w' : 𝒜.Cohomology}
     (hw : w ∈ 𝒜.tripleMasseyProduct x y z) (hw' : w' ∈ 𝒜.tripleMasseyProduct x y z) :
     w' - w ∈ 𝒜.tripleMasseyIndeterminacy x z := by
@@ -421,8 +457,9 @@ theorem sub_mem_tripleMasseyIndeterminacy {w w' : 𝒜.Cohomology}
   exact T₃.value_sub_value_mem S' (by rw [ha₃, ha₂, ha₁]) (by rw [hb₃, hb₂])
     (by rw [hc₃])
 
-/-- **The triple Massey product is a coset of its indeterminacy**: given one element `w` of
-`⟨x, y, z⟩`, an element `w'` lies in `⟨x, y, z⟩` exactly when `w' - w` lies in `τx · H + H · z`. -/
+/-- *The triple Massey product is a coset of its indeterminacy*: given one element {lean}`w` of
+$`\langle x, y, z\rangle`, an element {lean}`w'` lies in $`\langle x, y, z\rangle` exactly when
+$`w' - w` lies in $`\tau x \cdot H + H \cdot z`. -/
 theorem mem_tripleMasseyProduct_iff_sub_mem {w w' : 𝒜.Cohomology}
     (hw : w ∈ 𝒜.tripleMasseyProduct x y z) :
     w' ∈ 𝒜.tripleMasseyProduct x y z ↔ w' - w ∈ 𝒜.tripleMasseyIndeterminacy x z :=
@@ -431,32 +468,41 @@ theorem mem_tripleMasseyProduct_iff_sub_mem {w w' : 𝒜.Cohomology}
 
 /-! ### Homogeneous defining systems
 
-For classes of degrees `p`, `q`, `r`, May's triple Massey product only uses homogeneous defining
-systems: `a`, `b`, `c` of degrees `p`, `q`, `r` and `u`, `v` of degrees `p + q - 1`, `q + r - 1`.
-Their values form the degree-`(p + q + r - 1)` part of `⟨x, y, z⟩`, which is a coset of the
-degree-`(p + q + r - 1)` part `x · H^{q + r - 1} + H^{p + q - 1} · z` of the indeterminacy.  The
-rest of `⟨x, y, z⟩` comes from changing `u` and `v` by cycles of other degrees. -/
+For classes of degrees $`p`, $`q`, $`r`, May's triple Massey product only uses homogeneous defining
+systems: {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.b)}`b`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.c)}`c` of degrees $`p`, $`q`,
+$`r` and {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u`,
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` of degrees
+$`p + q - 1`, $`q + r - 1`. Their values form the degree-$`(p + q + r - 1)` part of
+$`\langle x, y, z\rangle`, which is a coset of the degree-$`(p + q + r - 1)` part
+$`x \cdot H^{q + r - 1} + H^{p + q - 1} \cdot z` of the indeterminacy. The rest of
+$`\langle x, y, z\rangle` comes from changing
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
+{forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` by cycles of other
+degrees. -/
 
 namespace TripleMasseyDefiningSystem
 
-/-- A defining system is **homogeneous of degrees `p`, `q`, `r`** when `a`, `b`, `c` have degrees
-`p`, `q`, `r` and the bounding cochains `u`, `v` have degrees `p + q - 1`, `q + r - 1`. -/
+/-- A defining system is *homogeneous of degrees {lean}`p`, {lean}`q`, {lean}`r`* when {name}`a`,
+{name}`b`, {name}`c` have degrees {lean}`p`, {lean}`q`, {lean}`r` and the bounding cochains
+{name}`u`, {name}`v` have degrees $`p + q - 1`, $`q + r - 1`. -/
 structure IsHomogeneous (S : 𝒜.TripleMasseyDefiningSystem x y z) (p q r : ℤ) : Prop where
-  /-- The representative of `x` has degree `p`. -/
+  /-- The representative of {lean}`x` has degree {lean}`p`. -/
   a_mem : S.a ∈ 𝒜.grading.piece p
-  /-- The representative of `y` has degree `q`. -/
+  /-- The representative of {lean}`y` has degree {lean}`q`. -/
   b_mem : S.b ∈ 𝒜.grading.piece q
-  /-- The representative of `z` has degree `r`. -/
+  /-- The representative of {lean}`z` has degree {lean}`r`. -/
   c_mem : S.c ∈ 𝒜.grading.piece r
-  /-- The cochain bounding `m₂ (a, b)` has degree `p + q - 1`. -/
+  /-- The cochain bounding $`m_2 (a, b)` has degree $`p + q - 1`. -/
   u_mem : S.u ∈ 𝒜.grading.piece (p + q - 1)
-  /-- The cochain bounding `m₂ (b, c)` has degree `q + r - 1`. -/
+  /-- The cochain bounding $`m_2 (b, c)` has degree $`q + r - 1`. -/
   v_mem : S.v ∈ 𝒜.grading.piece (q + r - 1)
 
 variable {S : 𝒜.TripleMasseyDefiningSystem x y z} {p q r : ℤ}
 
-/-- The Massey cycle of a defining system homogeneous of degrees `p`, `q`, `r` has degree
-`p + q + r - 1`. -/
+/-- The Massey cycle of a defining system homogeneous of degrees {lean}`p`, {lean}`q`, {lean}`r` has
+degree $`p + q + r - 1`. -/
 theorem IsHomogeneous.cycle_mem_piece (hS : S.IsHomogeneous p q r) :
     S.cycle ∈ 𝒜.grading.piece (p + q + r - 1) := by
   have h₁ := 𝒜.mul_mem_piece hS.u_mem hS.c_mem
@@ -466,16 +512,16 @@ theorem IsHomogeneous.cycle_mem_piece (hS : S.IsHomogeneous p q r) :
   rw [mul_apply, show p + (q + r - 1) = p + q + r - 1 by ring] at h₂
   exact add_mem (sub_mem h₁ h₂) (𝒜.m_three_mem_piece hS.a_mem hS.b_mem hS.c_mem)
 
-/-- The value of a defining system homogeneous of degrees `p`, `q`, `r` has degree
-`p + q + r - 1`. -/
+/-- The value of a defining system homogeneous of degrees {lean}`p`, {lean}`q`, {lean}`r` has degree
+$`p + q + r - 1`. -/
 theorem IsHomogeneous.value_mem_piece (hS : S.IsHomogeneous p q r) :
     S.value ∈ 𝒜.cohomologyGrading.piece (p + q + r - 1) :=
   𝒜.cohomologyClass_mem_cohomologyGrading_piece _ hS.cycle_mem_piece
 
 open _root_.DirectSum in
-/-- Projecting the bounding cochains `u`, `v` of a defining system to the degrees `p + q - 1`,
-`q + r - 1` projects the Massey cycle to degree `p + q + r - 1`, when `a`, `b`, `c` are
-homogeneous of degrees `p`, `q`, `r`. -/
+/-- Projecting the bounding cochains {name}`u`, {name}`v` of a defining system to the degrees
+$`p + q - 1`, $`q + r - 1` projects the Massey cycle to degree $`p + q + r - 1`, when {name}`a`,
+{name}`b`, {name}`c` are homogeneous of degrees {lean}`p`, {lean}`q`, {lean}`r`. -/
 theorem cycle_projection (T : 𝒜.TripleMasseyDefiningSystem x y z) {p q r : ℤ}
     (ha : T.a ∈ 𝒜.grading.piece p) (hb : T.b ∈ 𝒜.grading.piece q)
     (hc : T.c ∈ 𝒜.grading.piece r) :
@@ -509,9 +555,10 @@ theorem cycle_projection (T : 𝒜.TripleMasseyDefiningSystem x y z) {p q r : �
 end TripleMasseyDefiningSystem
 
 open _root_.DirectSum in
-/-- **May's triple Massey product is the homogeneous part of `⟨x, y, z⟩`**: for classes of degrees
-`p`, `q`, `r`, the values of the defining systems homogeneous of degrees `p`, `q`, `r` are exactly
-the elements of `⟨x, y, z⟩` of degree `p + q + r - 1`. -/
+/-- *May's triple Massey product is the homogeneous part of $`\langle x, y, z\rangle`*: for classes
+of degrees {lean}`p`, {lean}`q`, {lean}`r`, the values of the defining systems homogeneous of
+degrees {lean}`p`, {lean}`q`, {lean}`r` are exactly the elements of $`\langle x, y, z\rangle` of
+degree $`p + q + r - 1`. -/
 theorem exists_isHomogeneous_value_eq_iff {p q r : ℤ} (hx : x ∈ 𝒜.cohomologyGrading.piece p)
     (hy : y ∈ 𝒜.cohomologyGrading.piece q) (hz : z ∈ 𝒜.cohomologyGrading.piece r)
     {w : 𝒜.Cohomology} :
@@ -559,8 +606,8 @@ theorem exists_isHomogeneous_value_eq_iff {p q r : ℤ} (hx : x ∈ 𝒜.cohomol
     _ = T.value := decompose_of_mem_same _ hw
 
 open _root_.DirectSum in
-/-- For classes `x`, `z` of degrees `p`, `r`, the degree-`n` part of the indeterminacy is the
-classical `x · H^{n - p} + H^{n - r} · z`. -/
+/-- For classes {lean}`x`, {lean}`z` of degrees {lean}`p`, {lean}`r`, the degree-{lean}`n` part of
+the indeterminacy is the classical $`x \cdot H^{n - p} + H^{n - r} \cdot z`. -/
 theorem mem_tripleMasseyIndeterminacy_and_mem_piece_iff {p r n : ℤ}
     (hx : x ∈ 𝒜.cohomologyGrading.piece p) (hz : z ∈ 𝒜.cohomologyGrading.piece r)
     {w : 𝒜.Cohomology} :
@@ -595,10 +642,10 @@ theorem mem_tripleMasseyIndeterminacy_and_mem_piece_iff {p r n : ℤ}
     · simpa using SetLike.GradedMul.mul_mem hx hs
     · simpa using SetLike.GradedMul.mul_mem ht hz
 
-/-- **May's triple Massey product is a coset of the classical indeterminacy**: for classes of
-degrees `p`, `q`, `r` and a value `w` of a homogeneous defining system, `w'` is the value of a
-homogeneous defining system exactly when `w' - w` lies in
-`x · H^{q + r - 1} + H^{p + q - 1} · z`. -/
+/-- *May's triple Massey product is a coset of the classical indeterminacy*: for classes of degrees
+{lean}`p`, {lean}`q`, {lean}`r` and a value {lean}`w` of a homogeneous defining system, {lean}`w'`
+is the value of a homogeneous defining system exactly when $`w' - w` lies in
+$`x \cdot H^{q + r - 1} + H^{p + q - 1} \cdot z`. -/
 theorem exists_isHomogeneous_value_eq_iff_sub_mem {p q r : ℤ} {w w' : 𝒜.Cohomology}
     (hw : ∃ S : 𝒜.TripleMasseyDefiningSystem x y z, S.IsHomogeneous p q r ∧ S.value = w) :
     (∃ S : 𝒜.TripleMasseyDefiningSystem x y z, S.IsHomogeneous p q r ∧ S.value = w') ↔

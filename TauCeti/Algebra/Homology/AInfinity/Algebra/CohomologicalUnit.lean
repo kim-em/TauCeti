@@ -8,9 +8,12 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.BarDifferential
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Minimal
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cohomological units for `A∞` algebras
+# Cohomological units for $`A_\infty` algebras
 
 A cohomological unit is a degree-zero cycle whose left and right binary products act as the
 identity modulo boundaries.  Unlike a strict unit, its unit equations therefore hold only after
@@ -18,31 +21,32 @@ passing to the cohomology of the unary operation, and it places no restriction o
 operations containing its chosen representative.
 
 The characteristic API for a cohomological unit is stated both in terms of explicit boundaries and
-as the two unit laws for the product `AInfinityAlgebra.cohomologyMul` on the total cohomology
-module.  In particular, any two representatives of a cohomological unit determine the same class,
-every strict unit supplies a cohomological one, cohomological unitality is invariant under `A∞`
-quasi-isomorphism, and on a minimal `A∞` algebra a cohomological unit is already a strict
-two-sided unit for `m₂`.
+as the two unit laws for the product
+{name (full := TauCeti.AInfinityAlgebra.cohomologyMul)}`AInfinityAlgebra.cohomologyMul` on the total
+cohomology module. In particular, any two representatives of a cohomological unit determine the same
+class, every strict unit supplies a cohomological one, cohomological unitality is invariant under
+$`A_\infty` quasi-isomorphism, and on a minimal $`A_\infty` algebra a cohomological unit is already
+a strict two-sided unit for $`m_2`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.CohomologicalUnit`: a representative of a two-sided unit in
+* {forward}`TauCeti.AInfinityAlgebra.CohomologicalUnit`: a representative of a two-sided unit in
   cohomology.
-* `TauCeti.AInfinityAlgebra.CohomologicallyUnital`: existence of such a representative.
+* {forward}`TauCeti.AInfinityAlgebra.CohomologicallyUnital`: existence of such a representative.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.IsQuasiIso.cohomologicalUnit` and
-  `TauCeti.AInfinityHom.IsQuasiIso.cohomologicallyUnital_iff`: invariance of cohomological units
-  and cohomological unitality along `A∞` quasi-isomorphisms.
-* `TauCeti.AInfinityAlgebra.IsMinimal.cohomologicalUnit_iff` and
-  `TauCeti.AInfinityAlgebra.IsMinimal.cohomologicalUnit_of_m_two_eq`: on a minimal `A∞` algebra,
-  cohomological units are degree-zero two-sided units for `m₂` and depend only on the grading and
-  `m₂`.
+* {forward}`TauCeti.AInfinityHom.IsQuasiIso.cohomologicalUnit` and
+  {forward}`TauCeti.AInfinityHom.IsQuasiIso.cohomologicallyUnital_iff`: invariance of cohomological
+  units and cohomological unitality along $`A_\infty` quasi-isomorphisms.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.cohomologicalUnit_iff` and
+  {forward}`TauCeti.AInfinityAlgebra.IsMinimal.cohomologicalUnit_of_m_two_eq`: on a minimal
+  $`A_\infty` algebra, cohomological units are degree-zero two-sided units for $`m_2` and depend
+  only on the grading and $`m_2`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1, 3.3, and 3.6.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1, 3.3, and 3.6.
 -/
 
 public section
@@ -57,11 +61,11 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-! ### Cohomological units -/
 
-/-- A chain representative of a unit on the cohomology of an `A∞` algebra.
+/-- A chain representative of a unit on the cohomology of an $`A_\infty` algebra.
 
 The representative is a degree-zero cycle.  Its binary products with every cycle differ from that
 cycle by an explicit unary boundary, on both the left and the right.  These equations neither
-select a strict chain-level unit nor constrain higher operations on tuples containing `e`. -/
+select a strict chain-level unit nor constrain higher operations on tuples containing {lean}`e`. -/
 structure CohomologicalUnit (𝒜 : AInfinityAlgebra R A) (e : A) : Prop where
   /-- The representative has cohomological degree zero. -/
   degree_zero : e ∈ 𝒜.grading.piece 0
@@ -72,12 +76,12 @@ structure CohomologicalUnit (𝒜 : AInfinityAlgebra R A) (e : A) : Prop where
   /-- Right multiplication by the representative is the identity modulo boundaries. -/
   right_unit : ∀ x : A, x ∈ 𝒜.cycles → 𝒜.m 2 ![x, e] - x ∈ 𝒜.boundaries
 
-/-- An `A∞` algebra is cohomologically unital when it admits a cohomological-unit
+/-- An $`A_\infty` algebra is cohomologically unital when it admits a cohomological-unit
 representative. -/
 def CohomologicallyUnital (𝒜 : AInfinityAlgebra R A) : Prop :=
   ∃ e : A, 𝒜.CohomologicalUnit e
 
-/-- Unfolding `CohomologicallyUnital`: existence of a cohomological-unit representative. -/
+/-- Unfolding {name}`CohomologicallyUnital`: existence of a cohomological-unit representative. -/
 theorem cohomologicallyUnital_def (𝒜 : AInfinityAlgebra R A) :
     𝒜.CohomologicallyUnital ↔ ∃ e : A, 𝒜.CohomologicalUnit e :=
   Iff.rfl
@@ -90,7 +94,7 @@ variable {𝒜 : AInfinityAlgebra R A} {e e' : A}
 theorem cohomologicallyUnital (h : 𝒜.CohomologicalUnit e) : 𝒜.CohomologicallyUnital :=
   ⟨e, h⟩
 
-/-- A cohomological-unit representative has degree `-1` in the suspended grading. -/
+/-- A cohomological-unit representative has degree $`-1` in the suspended grading. -/
 theorem mem_shift_one_piece (h : 𝒜.CohomologicalUnit e) : e ∈ (𝒜.grading.shift 1).piece (-1) :=
   𝒜.grading.mem_shift_piece_neg_of_mem_zero 1 h.degree_zero
 
@@ -130,7 +134,7 @@ theorem cohomologyClass_eq (h : 𝒜.CohomologicalUnit e) (h' : 𝒜.Cohomologic
     𝒜.cohomologyClass h.cycle = 𝒜.cohomologyClass h'.cycle :=
   (𝒜.cohomologyClass_eq_iff _ _).mpr (h.sub_mem_boundaries h')
 
-/-- A degree-zero cycle whose cohomology class is a two-sided unit for `cohomologyMul` is a
+/-- A degree-zero cycle whose cohomology class is a two-sided unit for {name}`cohomologyMul` is a
 cohomological unit. -/
 theorem of_cohomologyMul (hdeg : e ∈ 𝒜.grading.piece 0) (hcyc : e ∈ 𝒜.cycles)
     (hl : ∀ c : 𝒜.Cohomology, 𝒜.cohomologyMul (𝒜.cohomologyClass hcyc) c = c)
@@ -166,32 +170,32 @@ theorem cohomologicalUnit (h : 𝒜.StrictUnit e) : 𝒜.CohomologicalUnit e whe
   left_unit x _ := by simp only [h.binary_left, sub_self, Submodule.zero_mem]
   right_unit x _ := by simp only [h.binary_right, sub_self, Submodule.zero_mem]
 
-/-- An `A∞` algebra with a strict unit is cohomologically unital. -/
+/-- An $`A_\infty` algebra with a strict unit is cohomologically unital. -/
 theorem cohomologicallyUnital (h : 𝒜.StrictUnit e) : 𝒜.CohomologicallyUnital :=
   ⟨e, h.cohomologicalUnit⟩
 
 end StrictUnit
 
-/-! ### Cohomological units on minimal `A∞` algebras -/
+/-! ### Cohomological units on minimal $`A_\infty` algebras -/
 
 section Minimal
 
 variable {𝒜 : AInfinityAlgebra R A} {e : A}
 
-/-- On a minimal `A∞` algebra, a cohomological unit is a strict left unit for `m₂`. -/
+/-- On a minimal $`A_\infty` algebra, a cohomological unit is a strict left unit for $`m_2`. -/
 theorem IsMinimal.cohomologicalUnit_binary_left (h𝒜 : 𝒜.IsMinimal) (he : 𝒜.CohomologicalUnit e)
     (x : A) : 𝒜.m 2 ![e, x] = x := by
   have h := he.left_unit x (h𝒜.mem_cycles x)
   rwa [(isMinimal_iff_boundaries_eq_bot 𝒜).mp h𝒜, Submodule.mem_bot, sub_eq_zero] at h
 
-/-- On a minimal `A∞` algebra, a cohomological unit is a strict right unit for `m₂`. -/
+/-- On a minimal $`A_\infty` algebra, a cohomological unit is a strict right unit for $`m_2`. -/
 theorem IsMinimal.cohomologicalUnit_binary_right (h𝒜 : 𝒜.IsMinimal) (he : 𝒜.CohomologicalUnit e)
     (x : A) : 𝒜.m 2 ![x, e] = x := by
   have h := he.right_unit x (h𝒜.mem_cycles x)
   rwa [(isMinimal_iff_boundaries_eq_bot 𝒜).mp h𝒜, Submodule.mem_bot, sub_eq_zero] at h
 
-/-- On a minimal `A∞` algebra, `e` is a cohomological unit iff it has degree zero and is a
-two-sided unit for `m₂`. -/
+/-- On a minimal $`A_\infty` algebra, {lean}`e` is a cohomological unit iff it has degree zero and
+is a two-sided unit for $`m_2`. -/
 theorem IsMinimal.cohomologicalUnit_iff (h𝒜 : 𝒜.IsMinimal) :
     𝒜.CohomologicalUnit e ↔
       e ∈ 𝒜.grading.piece 0 ∧ (∀ x, 𝒜.m 2 ![e, x] = x) ∧ (∀ x, 𝒜.m 2 ![x, e] = x) :=
@@ -201,22 +205,25 @@ theorem IsMinimal.cohomologicalUnit_iff (h𝒜 : 𝒜.IsMinimal) :
     fun x _ ↦ by rw [hl, sub_self]; exact Submodule.zero_mem _,
     fun x _ ↦ by rw [hr, sub_self]; exact Submodule.zero_mem _⟩⟩
 
-/-- On a minimal `A∞` algebra with cohomological unit `e`, `𝒜.taylor` sends `[e, y]` to `y`. -/
+/-- On a minimal $`A_\infty` algebra with cohomological unit {lean}`e`, {lean}`𝒜.taylor` sends
+$`[e, y]` to {lean}`y`. -/
 theorem IsMinimal.taylor_of_two_cohomologicalUnit_left (h𝒜 : 𝒜.IsMinimal)
     (he : 𝒜.CohomologicalUnit e) (y : A) :
     𝒜.taylor (ReducedTensorWords.of R A (2 : ℕ+) (PiTensorProduct.tprod R ![e, y])) = y := by
   rw [taylor_of_two, 𝒜.grading.koszulTwist_apply_of_mem_zero he.degree_zero,
     h𝒜.cohomologicalUnit_binary_left he]
 
-/-- On a minimal `A∞` algebra with cohomological unit `e`, `𝒜.taylor` sends `[y, e]` to
-`𝒜.grading.koszulTwist 1 y`. -/
+/-- On a minimal $`A_\infty` algebra with cohomological unit {lean}`e`, {lean}`𝒜.taylor` sends
+$`[y, e]` to {lean}`𝒜.grading.koszulTwist 1 y`. -/
 theorem IsMinimal.taylor_of_two_cohomologicalUnit_right (h𝒜 : 𝒜.IsMinimal)
     (he : 𝒜.CohomologicalUnit e) (y : A) :
     𝒜.taylor (ReducedTensorWords.of R A (2 : ℕ+) (PiTensorProduct.tprod R ![y, e])) =
       𝒜.grading.koszulTwist 1 y := by
   rw [taylor_of_two, h𝒜.cohomologicalUnit_binary_right he]
 
-/-- If `0` is a cohomological unit of a minimal `A∞` algebra, then `0` is already a strict unit. -/
+/-- If $`0` is a cohomological unit of a minimal $`A_\infty` algebra, then $`0` is already a strict
+unit.
+-/
 theorem IsMinimal.strictUnit_zero_of_cohomologicalUnit_zero (h𝒜 : 𝒜.IsMinimal)
     (he : 𝒜.CohomologicalUnit 0) : 𝒜.StrictUnit 0 := by
   have hall : ∀ x : A, x = 0 := fun x ↦ by
@@ -224,7 +231,8 @@ theorem IsMinimal.strictUnit_zero_of_cohomologicalUnit_zero (h𝒜 : 𝒜.IsMini
   exact ⟨Submodule.zero_mem _, fun x ↦ by rw [hall x, hall (𝒜.m 2 _)],
     fun x ↦ by rw [hall x, hall (𝒜.m 2 _)], fun _ _ _ _ ↦ hall _⟩
 
-/-- Minimal `A∞` structures with the same grading and `m 2` have the same cohomological units. -/
+/-- Minimal $`A_\infty` structures with the same grading and $`m_2` have the same cohomological
+units. -/
 theorem IsMinimal.cohomologicalUnit_of_m_two_eq {𝒜' : AInfinityAlgebra R A} (h𝒜 : 𝒜.IsMinimal)
     (h𝒜' : 𝒜'.IsMinimal) (hG : 𝒜'.grading = 𝒜.grading) (hm2 : 𝒜'.m 2 = 𝒜.m 2)
     (he : 𝒜.CohomologicalUnit e) : 𝒜'.CohomologicalUnit e :=
@@ -232,8 +240,8 @@ theorem IsMinimal.cohomologicalUnit_of_m_two_eq {𝒜' : AInfinityAlgebra R A} (
     fun x ↦ by rw [hm2, h𝒜.cohomologicalUnit_binary_left he],
     fun x ↦ by rw [hm2, h𝒜.cohomologicalUnit_binary_right he]⟩
 
-/-- Minimal `A∞` structures with the same grading whose Taylor maps agree on `filtration R A n`
-for some `2 ≤ n` have the same cohomological units. -/
+/-- Minimal $`A_\infty` structures with the same grading whose Taylor maps agree on
+$`\operatorname{filtration}(R, A, n)` for some $`2 \le n` have the same cohomological units. -/
 theorem IsMinimal.cohomologicalUnit_of_taylor_eq {𝒜' : AInfinityAlgebra R A} (h𝒜 : 𝒜.IsMinimal)
     (h𝒜' : 𝒜'.IsMinimal) (hG : 𝒜'.grading = 𝒜.grading) {n : ℕ} (hn : 2 ≤ n)
     (htay : ∀ z ∈ ReducedTensorWords.filtration R A n, 𝒜'.taylor z = 𝒜.taylor z)
@@ -244,7 +252,7 @@ end Minimal
 
 end AInfinityAlgebra
 
-/-! ### Invariance under `A∞` quasi-isomorphism -/
+/-! ### Invariance under $`A_\infty` quasi-isomorphism -/
 
 namespace AInfinityHom
 
@@ -260,7 +268,8 @@ private theorem cohomologyMap_cohomologyMul (f : AInfinityHom 𝒜 ℬ) (a b : �
   rw [← AInfinityAlgebra.cohomology_mul_eq_cohomologyMul, map_mul,
     AInfinityAlgebra.cohomology_mul_eq_cohomologyMul]
 
-/-- The linear part of an `A∞` quasi-isomorphism preserves cohomological-unit representatives. -/
+/-- The linear part of an $`A_\infty` quasi-isomorphism preserves cohomological-unit
+representatives. -/
 theorem IsQuasiIso.cohomologicalUnit {f : AInfinityHom 𝒜 ℬ} (hf : f.IsQuasiIso) {e : A}
     (he : 𝒜.CohomologicalUnit e) : ℬ.CohomologicalUnit (f.linearPart e) :=
   AInfinityAlgebra.CohomologicalUnit.of_cohomologyMul (f.linearPart_mem he.degree_zero)
@@ -274,8 +283,8 @@ theorem IsQuasiIso.cohomologicalUnit {f : AInfinityHom 𝒜 ℬ} (hf : f.IsQuasi
       rw [← f.cohomologyMap_cohomologyClass he.cycle, ← cohomologyMap_cohomologyMul,
         he.cohomologyMul_cohomologyClass_right])
 
-/-- Along an `A∞` quasi-isomorphism, a degree-zero cycle `e` is a cohomological unit iff
-`f.linearPart e` is a cohomological unit. -/
+/-- Along an $`A_\infty` quasi-isomorphism, a degree-zero cycle {lean}`e` is a cohomological unit
+iff {lean}`f.linearPart e` is a cohomological unit. -/
 theorem IsQuasiIso.cohomologicalUnit_iff {f : AInfinityHom 𝒜 ℬ} (hf : f.IsQuasiIso) {e : A}
     (hdeg : e ∈ 𝒜.grading.piece 0) (hcyc : e ∈ 𝒜.cycles) :
     ℬ.CohomologicalUnit (f.linearPart e) ↔ 𝒜.CohomologicalUnit e := by
@@ -287,7 +296,8 @@ theorem IsQuasiIso.cohomologicalUnit_iff {f : AInfinityHom 𝒜 ℬ} (hf : f.IsQ
   · rw [cohomologyMap_cohomologyMul, f.cohomologyMap_cohomologyClass hcyc,
       he'.cohomologyMul_cohomologyClass_right]
 
-/-- Cohomological unitality is invariant under `A∞` quasi-isomorphism over any commutative ring. -/
+/-- Cohomological unitality is invariant under $`A_\infty` quasi-isomorphism over any commutative
+ring. -/
 theorem IsQuasiIso.cohomologicallyUnital_iff {f : AInfinityHom 𝒜 ℬ} (hf : f.IsQuasiIso) :
     𝒜.CohomologicallyUnital ↔ ℬ.CohomologicallyUnital := by
   rw [𝒜.cohomologicallyUnital_def, ℬ.cohomologicallyUnital_def]

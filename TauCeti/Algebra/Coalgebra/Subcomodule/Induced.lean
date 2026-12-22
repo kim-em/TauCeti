@@ -8,33 +8,36 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.OfInjective
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced comodule on a subcomodule
 
-This file equips a subcomodule with its inherited right-comodule structure.  The definition is
-made under the flatness hypothesis on the coalgebra: flatness makes
-`N ⊗ C → M ⊗ C` injective for the subtype map of a subcomodule `N ≤ M`, so the ambient
-coaction has a unique lift to `N ⊗ C`.
+This file equips a subcomodule with its inherited right-comodule structure. The definition is made
+under the flatness hypothesis on the coalgebra: flatness makes $`N \otimes C \to M \otimes C`
+injective for the subtype map of a subcomodule $`N \le M`, so the ambient coaction has a unique lift
+to $`N \otimes C`.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.inducedCoact`: the coaction on the subtype of a subcomodule.
-* `TauCeti.Subcomodule.instComodule`: the induced right-comodule structure.
-* `TauCeti.Subcomodule.coact_coe_eq_tmul_one`: a fixed vector of a subcomodule is fixed in the
-  ambient comodule.
-* `TauCeti.Subcomodule.subtype`: the inclusion as a comodule morphism, which is injective by
-  `TauCeti.Subcomodule.subtype_injective`.
-* `TauCeti.Subcomodule.inclusion`: the comodule morphism between nested subcomodules.
-* `TauCeti.Comodule.Hom.codRestrict`: a comodule morphism corestricted to a
+* {forward}`TauCeti.Subcomodule.inducedCoact`: the coaction on the subtype of a subcomodule.
+* {forward}`TauCeti.Subcomodule.instComodule`: the induced right-comodule structure.
+* {forward}`TauCeti.Subcomodule.coact_coe_eq_tmul_one`: a fixed vector of a subcomodule is fixed in
+  the ambient comodule.
+* {forward}`TauCeti.Subcomodule.subtype`: the inclusion as a comodule morphism, which is injective
+  by {forward}`TauCeti.Subcomodule.subtype_injective`.
+* {forward}`TauCeti.Subcomodule.inclusion`: the comodule morphism between nested subcomodules.
+* {forward}`TauCeti.Comodule.Hom.codRestrict`: a comodule morphism corestricted to a
   subcomodule containing its image.
 
 ## References
 
-This is the standard inherited comodule structure on a subcomodule; see Sweedler,
-*Hopf Algebras*, Chapter 2.  The formalization uses Mathlib's
-`LinearMap.codRestrictOfInjective` and flatness preservation of injective maps under tensor
-product; the comodule laws are inherited along the inclusion by `TauCeti.Comodule.ofInjective`.
+This is the standard inherited comodule structure on a subcomodule; see Sweedler, _Hopf Algebras_,
+Chapter 2. The formalization uses Mathlib's {name}`LinearMap.codRestrictOfInjective` and flatness
+preservation of injective maps under tensor product; the comodule laws are inherited along the
+inclusion by {name}`TauCeti.Comodule.ofInjective`.
 -/
 
 public section
@@ -61,7 +64,7 @@ private theorem subtype_rTensor_injective :
 
 omit [Module.Flat R C] in
 /-- The ambient coaction of an element of a subcomodule lies in the range of the tensored
-inclusion `N ⊗ C → M ⊗ C`. -/
+inclusion $`N \otimes C \to M \otimes C`. -/
 private theorem coact_mem_range (n : N) :
     ((Comodule.coact (R := R) (C := C) (M := M)).comp (SMulMemClass.subtype N)) n ∈
       LinearMap.range ((SMulMemClass.subtype N).rTensor C) := by
@@ -70,13 +73,13 @@ private theorem coact_mem_range (n : N) :
 
 /-- The coaction induced on the subtype of a subcomodule.
 
-It is the unique lift of the ambient coaction along `N ⊗ C → M ⊗ C`. -/
+It is the unique lift of the ambient coaction along $`N \otimes C \to M \otimes C`. -/
 noncomputable def inducedCoact : N →ₗ[R] N ⊗[R] C :=
   LinearMap.codRestrictOfInjective
     ((Comodule.coact (R := R) (C := C) (M := M)).comp (SMulMemClass.subtype N))
     ((SMulMemClass.subtype N).rTensor C) (subtype_rTensor_injective N) (coact_mem_range N)
 
-/-- The induced coaction, included back into `M ⊗ C`, is the ambient coaction. -/
+/-- The induced coaction, included back into $`M \otimes C`, is the ambient coaction. -/
 @[simp]
 theorem subtype_rTensor_inducedCoact (n : N) :
     (SMulMemClass.subtype N).rTensor C (N.inducedCoact n) =
@@ -98,20 +101,20 @@ noncomputable instance instComodule : Comodule R C N :=
     (Module.Flat.rTensor_preserves_injective_linearMap _ Subtype.val_injective)
     (subtype_rTensor_comp_inducedCoact N)
 
-/-- The inherited coaction on a subcomodule is `Subcomodule.inducedCoact`. -/
+/-- The inherited coaction on a subcomodule is {name}`Subcomodule.inducedCoact`. -/
 @[simp]
 theorem induced_coact :
     Comodule.coact (R := R) (C := C) (M := N) = N.inducedCoact :=
   Comodule.ofInjective_coact ..
 
-/-- The inherited coaction, included back into `M ⊗ C`, is the ambient coaction. -/
+/-- The inherited coaction, included back into $`M \otimes C`, is the ambient coaction. -/
 theorem subtype_rTensor_coact (n : N) :
     (SMulMemClass.subtype N).rTensor C (Comodule.coact (R := R) (C := C) (M := N) n) =
       Comodule.coact (R := R) (C := C) (M := M) n := by
   rw [induced_coact, subtype_rTensor_inducedCoact]
 
-/-- A vector of a subcomodule whose inherited coaction is `v ↦ v ⊗ 1` is fixed by the ambient
-coaction too. -/
+/-- A vector of a subcomodule whose inherited coaction is $`v \mapsto v \otimes 1` is fixed by the
+ambient coaction too. -/
 theorem coact_coe_eq_tmul_one [One C] {n : N}
     (hn : Comodule.coact (R := R) (C := C) (M := N) n = n ⊗ₜ[R] (1 : C)) :
     Comodule.coact (R := R) (C := C) (M := M) (n : M) = (n : M) ⊗ₜ[R] (1 : C) := by

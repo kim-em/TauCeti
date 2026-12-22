@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Group.AddSubgroup.RationalSpan
 public import TauCeti.Geometry.Convex.Cone.Alternative
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive weights orthogonal to integer subgroups
 
-A subgroup of `ι → ℤ` contains no nonzero nonnegative vector exactly when it is orthogonal to a
-vector of strictly positive integer weights. This is the integer-lattice form of Stiemke's theorem.
+A subgroup of $`\iota \to \mathbb{Z}` contains no nonzero nonnegative vector exactly when it is
+orthogonal to a vector of strictly positive integer weights. This is the integer-lattice form of
+Stiemke's theorem.
 
-For a pointed Heegaard diagram, `ι` indexes its regions, and `P` is the subgroup of periodic
-domains. Weak admissibility, for all `Spin^c` structures at once, says every nonzero periodic
-domain has positive and negative multiplicities. Since `P` is closed under negation, this is the
-condition below. The weights give positive target areas for the regions, with zero signed area
-for every periodic domain. Applying the result to diagrams requires a separate construction of
+For a pointed Heegaard diagram, $`\iota` indexes its regions, and $`P` is the subgroup of periodic
+domains. Weak admissibility, for all $`\operatorname{Spin}^c` structures at once, says every nonzero
+periodic domain has positive and negative multiplicities. Since $`P` is closed under negation, this
+is the condition below. The weights give positive target areas for the regions, with zero signed
+area for every periodic domain. Applying the result to diagrams requires a separate construction of
 their periodic-domain subgroup.
 
 ## Main results
 
-* `AddSubgroup.exists_pos_dotProduct_eq_zero_iff`.
-* `AddSubgroup.exists_pos_sum_mul_intCast_eq_zero_iff`: the same with weights in an ordered
+* {forward}`AddSubgroup.exists_pos_dotProduct_eq_zero_iff`.
+* {forward}`AddSubgroup.exists_pos_sum_mul_intCast_eq_zero_iff`: the same with weights in an ordered
   field.
-* `TauCeti.sum_mul_intCast_eq_of_sub_mem`: weights orthogonal to a subgroup of `ι → ℤ` pair
-  equally with all vectors of a coset.
+* {forward}`TauCeti.sum_mul_intCast_eq_of_sub_mem`: weights orthogonal to a subgroup of
+  $`\iota \to \mathbb{Z}` pair equally with all vectors of a coset.
 
 ## Reference
 
@@ -42,12 +46,12 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- A subgroup `P` of `ι → ℤ` contains no nonzero nonnegative vector exactly when some vector of
-strictly positive integer weights is orthogonal to all of `P`.
+/-- A subgroup {lean}`P` of $`\iota \to \mathbb{Z}` contains no nonzero nonnegative vector exactly
+when some vector of strictly positive integer weights is orthogonal to all of {lean}`P`.
 
 For the group of periodic domains of a pointed Heegaard diagram, the weights are the areas of the
 regions for an area form in which every periodic domain has signed area zero; compare
-Ozsváth–Szabó, *Holomorphic disks and topological invariants for closed three-manifolds*,
+Ozsváth–Szabó, _Holomorphic disks and topological invariants for closed three-manifolds_,
 Lemma 4.12. -/
 theorem _root_.AddSubgroup.exists_pos_dotProduct_eq_zero_iff [Fintype ι] (P : AddSubgroup (ι → ℤ)) :
     (∃ c : ι → ℤ, (∀ i, 0 < c i) ∧ ∀ p ∈ P, c ⬝ᵥ p = 0) ↔ ∀ p ∈ P, 0 ≤ p → p = 0 := by
@@ -89,8 +93,9 @@ theorem _root_.AddSubgroup.exists_pos_dotProduct_eq_zero_iff [Fintype ι] (P : A
       rw [hcp, mul_zero] at this
       exact_mod_cast this
 
-/-- A subgroup `P` of `ι → ℤ` contains no nonzero nonnegative vector exactly when some vector of
-strictly positive weights in an ordered field `K` is orthogonal to all of `P`. -/
+/-- A subgroup {lean}`P` of $`\iota \to \mathbb{Z}` contains no nonzero nonnegative vector exactly
+when some vector of strictly positive weights in an ordered field {lean}`K` is orthogonal to all of
+{lean}`P`. -/
 theorem _root_.AddSubgroup.exists_pos_sum_mul_intCast_eq_zero_iff [Fintype ι] {K : Type*}
     [Field K] [LinearOrder K] [IsStrictOrderedRing K] (P : AddSubgroup (ι → ℤ)) :
     (∃ w : ι → K, (∀ i, 0 < w i) ∧ ∀ p ∈ P, ∑ i, w i * p i = 0) ↔
@@ -104,8 +109,8 @@ theorem _root_.AddSubgroup.exists_pos_sum_mul_intCast_eq_zero_iff [Fintype ι] {
     refine ⟨fun i => c i, fun i => Int.cast_pos.2 (hc i), fun p hp => ?_⟩
     simpa [dotProduct] using congrArg (Int.cast : ℤ → K) (hcP p hp)
 
-/-- Weights `w` orthogonal to every element of a subgroup `P` of `ι → ℤ` pair equally with any two
-vectors that differ by an element of `P`. -/
+/-- Weights {lean}`w` orthogonal to every element of a subgroup {lean}`P` of $`\iota \to \mathbb{Z}`
+pair equally with any two vectors that differ by an element of {lean}`P`. -/
 theorem sum_mul_intCast_eq_of_sub_mem [Fintype ι] {R : Type*} [CommRing R]
     {P : AddSubgroup (ι → ℤ)} {w : ι → R} (hw : ∀ p ∈ P, ∑ i, w i * p i = 0) {v v' : ι → ℤ}
     (h : v' - v ∈ P) : ∑ i, w i * v' i = ∑ i, w i * v i := by

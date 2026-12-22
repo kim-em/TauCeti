@@ -6,49 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of A-infinity algebras
 
-A morphism of `A∞` algebras is an *isomorphism* when it has a two-sided inverse `A∞` morphism.
-This happens exactly when its linear part `f₁` is bijective.  Indeed the bar map of an `A∞`
-morphism is a coalgebra morphism of reduced tensor coalgebras whose arity-one component is `f₁`,
-so it is bijective as soon as `f₁` is (see
-`TauCeti.ReducedTensorWords.IsCoalgHom.bijective_of_letter_comp_comp_ofLetter_bijective`), and
-its inverse is again a degree-zero coalgebra morphism intertwining the bar differentials.  The
-inverse `A∞` morphism `TauCeti.AInfinityHom.inverse` is that inverse bar map; its linear part is
-the inverse of `f₁`.
+A morphism of $`A_\infty` algebras is an _isomorphism_ when it has a two-sided inverse $`A_\infty`
+morphism. This happens exactly when its linear part $`f_1` is bijective. Indeed the bar map of an
+$`A_\infty` morphism is a coalgebra morphism of reduced tensor coalgebras whose arity-one component
+is $`f_1`, so it is bijective as soon as $`f_1` is (see
+{name}`TauCeti.ReducedTensorWords.IsCoalgHom.bijective_of_letter_comp_comp_ofLetter_bijective`), and
+its inverse is again a degree-zero coalgebra morphism intertwining the bar differentials. The
+inverse $`A_\infty` morphism {forward}`TauCeti.AInfinityHom.inverse` is that inverse bar map; its
+linear part is the inverse of $`f_1`.
 
-Every isomorphism is a quasi-isomorphism.  Between minimal algebras the converse holds, see
-`TauCeti.Algebra.Homology.AInfinity.Algebra.Minimal`: a quasi-isomorphism between minimal
-algebras is an `A∞` isomorphism.  This is one ingredient of the uniqueness clause of Kadeishvili's
-theorem; the other is a quasi-isomorphism between a minimal algebra and the minimal model.
-`TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Cohomology` builds one for any minimal
-algebra equipped with a quasi-isomorphism to or from the original algebra, by composing with the
-projection onto, or the inclusion of, the transferred structure.
+Every isomorphism is a quasi-isomorphism. Between minimal algebras the converse holds, see
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Minimal`: a quasi-isomorphism between
+minimal algebras is an $`A_\infty` isomorphism. This is one ingredient of the uniqueness clause of
+Kadeishvili's theorem; the other is a quasi-isomorphism between a minimal algebra and the minimal
+model. {module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Cohomology` builds one
+for any minimal algebra equipped with a quasi-isomorphism to or from the original algebra, by
+composing with the projection onto, or the inclusion of, the transferred structure.
 
 ## Main definitions
 
-* `TauCeti.AInfinityHom.inverse`: the inverse of an `A∞` morphism with bijective linear part.
-* `TauCeti.AInfinityHom.IsIso`: an `A∞` morphism with a two-sided inverse.
+* {forward}`TauCeti.AInfinityHom.inverse`: the inverse of an $`A_\infty` morphism with bijective
+  linear part.
+* {forward}`TauCeti.AInfinityHom.IsIso`: an $`A_\infty` morphism with a two-sided inverse.
 
 ## Main results
 
-* `TauCeti.AInfinityHom.inverse_comp_cancel` and `TauCeti.AInfinityHom.comp_inverse_cancel`: the
-  inverse is a two-sided inverse, and `TauCeti.AInfinityHom.linearPart_inverse`: its linear part is
-  the inverse linear equivalence.
-* `TauCeti.AInfinityHom.eq_inverse_of_comp_eq_id_left` and
-  `TauCeti.AInfinityHom.eq_inverse_of_comp_eq_id_right`: any one-sided inverse is the inverse; hence
-  the normal forms `TauCeti.AInfinityHom.inverse_id`, `TauCeti.AInfinityHom.inverse_inverse` and
-  `TauCeti.AInfinityHom.inverse_comp`.
-* `TauCeti.AInfinityHom.isIso_iff_linearPart_bijective`: an `A∞` morphism is an isomorphism exactly
-  when its linear part is bijective.
-* `TauCeti.AInfinityHom.IsIso.isQuasiIso`: an isomorphism is a quasi-isomorphism.
+* {forward}`TauCeti.AInfinityHom.inverse_comp_cancel` and
+  {forward}`TauCeti.AInfinityHom.comp_inverse_cancel`: the inverse is a two-sided inverse, and
+  {forward}`TauCeti.AInfinityHom.linearPart_inverse`: its linear part is the inverse linear
+  equivalence.
+* {forward}`TauCeti.AInfinityHom.eq_inverse_of_comp_eq_id_left` and
+  {forward}`TauCeti.AInfinityHom.eq_inverse_of_comp_eq_id_right`: any one-sided inverse is the
+  inverse; hence the normal forms {forward}`TauCeti.AInfinityHom.inverse_id`,
+  {forward}`TauCeti.AInfinityHom.inverse_inverse` and {forward}`TauCeti.AInfinityHom.inverse_comp`.
+* {forward}`TauCeti.AInfinityHom.isIso_iff_linearPart_bijective`: an $`A_\infty` morphism is an
+  isomorphism exactly when its linear part is bijective.
+* {forward}`TauCeti.AInfinityHom.IsIso.isQuasiIso`: an isomorphism is a quasi-isomorphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.4.
-* K. Lefèvre-Hasegawa, *Sur les A∞-catégories*, Chapter 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
+* K. Lefèvre-Hasegawa, _Sur les A∞-catégories_, Chapter 1.
 -/
 
 public section
@@ -66,14 +71,14 @@ variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} {CC : AInfinity
 
 /-! ### The inverse of a morphism with bijective linear part -/
 
-/-- The bar map of an `A∞` morphism with bijective linear part is bijective. -/
+/-- The bar map of an $`A_\infty` morphism with bijective linear part is bijective. -/
 theorem barMap_bijective_of_linearPart_bijective (f : AInfinityHom AA BB)
     (hf : Function.Bijective f.linearPart) : Function.Bijective f.barMap :=
   f.isCoalgHom_barMap.bijective_of_letter_comp_comp_ofLetter_bijective
     (by rwa [letter_comp_barMap_comp_ofLetter])
 
-/-- The bar map of an `A∞` morphism with bijective linear part, as a linear equivalence of reduced
-bar constructions. -/
+/-- The bar map of an $`A_\infty` morphism with bijective linear part, as a linear equivalence of
+reduced bar constructions. -/
 noncomputable def barEquiv (f : AInfinityHom AA BB) (hf : Function.Bijective f.linearPart) :
     ReducedTensorWords R A ≃ₗ[R] ReducedTensorWords R B :=
   LinearEquiv.ofBijective f.barMap (f.barMap_bijective_of_linearPart_bijective hf)
@@ -86,8 +91,8 @@ theorem coe_barEquiv (f : AInfinityHom AA BB) (hf : Function.Bijective f.linearP
     (f.barEquiv hf).toLinearMap = f.barMap :=
   LinearMap.ext (f.barEquiv_apply hf)
 
-/-- The inverse of an `A∞` morphism with bijective linear part: its bar map is the inverse of the
-bar map, which is again a degree-zero coalgebra morphism intertwining the bar differentials. -/
+/-- The inverse of an $`A_\infty` morphism with bijective linear part: its bar map is the inverse of
+the bar map, which is again a degree-zero coalgebra morphism intertwining the bar differentials. -/
 noncomputable def inverse (f : AInfinityHom AA BB) (hf : Function.Bijective f.linearPart) :
     AInfinityHom BB AA where
   barMap := (f.barEquiv hf).symm.toLinearMap
@@ -159,13 +164,13 @@ theorem linearPart_inverse_bijective (f : AInfinityHom AA BB)
 
 /-! ### Uniqueness and normal forms of the inverse -/
 
-/-- A left inverse of an `A∞` morphism with bijective linear part is its inverse. -/
+/-- A left inverse of an $`A_\infty` morphism with bijective linear part is its inverse. -/
 theorem eq_inverse_of_comp_eq_id_left {f : AInfinityHom AA BB} {g : AInfinityHom BB AA}
     (hf : Function.Bijective f.linearPart) (h : g.comp f = AInfinityHom.id AA) :
     g = f.inverse hf := by
   rw [← comp_id g, ← comp_inverse_cancel f hf, ← comp_assoc, h, id_comp]
 
-/-- A right inverse of an `A∞` morphism with bijective linear part is its inverse. -/
+/-- A right inverse of an $`A_\infty` morphism with bijective linear part is its inverse. -/
 theorem eq_inverse_of_comp_eq_id_right {f : AInfinityHom AA BB} {g : AInfinityHom BB AA}
     (hf : Function.Bijective f.linearPart) (h : f.comp g = AInfinityHom.id BB) :
     g = f.inverse hf := by
@@ -196,24 +201,25 @@ theorem inverse_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB)
 
 /-! ### Isomorphisms -/
 
-/-- An `A∞` morphism is an **isomorphism** when it has a two-sided inverse `A∞` morphism. -/
+/-- An $`A_\infty` morphism is an *isomorphism* when it has a two-sided inverse $`A_\infty`
+morphism. -/
 def IsIso (f : AInfinityHom AA BB) : Prop :=
   ∃ g : AInfinityHom BB AA, g.comp f = AInfinityHom.id AA ∧ f.comp g = AInfinityHom.id BB
 
 -- The body of `IsIso` is not exposed, so later modules can neither destructure an `IsIso`
 -- hypothesis nor build one by anonymous constructor; this restatement is their access to it.
-/-- An `A∞` morphism is an isomorphism exactly when it has a two-sided inverse. -/
+/-- An $`A_\infty` morphism is an isomorphism exactly when it has a two-sided inverse. -/
 theorem isIso_def (f : AInfinityHom AA BB) :
     f.IsIso ↔ ∃ g : AInfinityHom BB AA, g.comp f = AInfinityHom.id AA ∧
       f.comp g = AInfinityHom.id BB :=
   Iff.rfl
 
-/-- The identity `A∞` morphism is an isomorphism. -/
+/-- The identity $`A_\infty` morphism is an isomorphism. -/
 @[simp]
 theorem isIso_id (AA : AInfinityAlgebra R A) : (AInfinityHom.id AA).IsIso :=
   ⟨AInfinityHom.id AA, comp_id _, comp_id _⟩
 
-/-- Isomorphisms of `A∞` algebras are closed under composition. -/
+/-- Isomorphisms of $`A_\infty` algebras are closed under composition. -/
 theorem IsIso.comp {g : AInfinityHom BB CC} {f : AInfinityHom AA BB} (hg : g.IsIso)
     (hf : f.IsIso) : (g.comp f).IsIso := by
   obtain ⟨g', hg₁, hg₂⟩ := hg
@@ -222,12 +228,12 @@ theorem IsIso.comp {g : AInfinityHom BB CC} {f : AInfinityHom AA BB} (hg : g.IsI
   · rw [comp_assoc, ← comp_assoc g', hg₁, id_comp, hf₁]
   · rw [comp_assoc, ← comp_assoc f, hf₂, id_comp, hg₂]
 
-/-- An `A∞` morphism with bijective linear part is an isomorphism. -/
+/-- An $`A_\infty` morphism with bijective linear part is an isomorphism. -/
 theorem isIso_of_linearPart_bijective (f : AInfinityHom AA BB)
     (hf : Function.Bijective f.linearPart) : f.IsIso :=
   ⟨f.inverse hf, f.inverse_comp_cancel hf, f.comp_inverse_cancel hf⟩
 
-/-- The inverse of an `A∞` morphism with bijective linear part is an isomorphism. -/
+/-- The inverse of an $`A_\infty` morphism with bijective linear part is an isomorphism. -/
 theorem isIso_inverse (f : AInfinityHom AA BB) (hf : Function.Bijective f.linearPart) :
     (f.inverse hf).IsIso :=
   ⟨f, f.comp_inverse_cancel hf, f.inverse_comp_cancel hf⟩
@@ -240,12 +246,12 @@ theorem IsIso.linearPart_bijective {f : AInfinityHom AA BB} (h : f.IsIso) :
   · rw [← LinearMap.comp_apply, ← linearPart_comp, hg₁, linearPart_id, LinearMap.id_apply]
   · rw [← LinearMap.comp_apply, ← linearPart_comp, hg₂, linearPart_id, LinearMap.id_apply]
 
-/-- An `A∞` morphism is an isomorphism exactly when its linear part is bijective. -/
+/-- An $`A_\infty` morphism is an isomorphism exactly when its linear part is bijective. -/
 theorem isIso_iff_linearPart_bijective (f : AInfinityHom AA BB) :
     f.IsIso ↔ Function.Bijective f.linearPart :=
   ⟨IsIso.linearPart_bijective, f.isIso_of_linearPart_bijective⟩
 
-/-- An isomorphism of `A∞` algebras is a quasi-isomorphism. -/
+/-- An isomorphism of $`A_\infty` algebras is a quasi-isomorphism. -/
 theorem IsIso.isQuasiIso {f : AInfinityHom AA BB} (h : f.IsIso) : f.IsQuasiIso := by
   obtain ⟨g, hg₁, hg₂⟩ := h
   rw [isQuasiIso_def]

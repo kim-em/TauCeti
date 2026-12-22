@@ -9,54 +9,62 @@ public import Mathlib.Algebra.Group.Action.Equidecomp
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Data.Set.Lattice.Disjoint
 public import Mathlib.SetTheory.Cardinal.SchroederBernstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equidecomposability of sets
 
-Let `G` act on `X`. Two sets `A B : Set X` are *equidecomposable*, `TauCeti.Equidecomposable G A B`,
-when some `Equidecomp X G` (a partial bijection that moves each point of its source by one of
-finitely many elements of `G`) has source `A` and target `B`. Equivalently, `A` can be cut into
-finitely many pieces which, each moved by a single element of `G`, reassemble into `B`. The set `A`
-is *equidecomposable with a subset of* `B`, `TauCeti.EquidecomposableLE G A B`, when it is
-equidecomposable with some `B' ⊆ B`.
+Let $`G` act on $`X`. Two sets $`A, B \subseteq X` are _equidecomposable_,
+{forward}`TauCeti.Equidecomposable` for $`G`, $`A` and $`B`, when some {name}`Equidecomp` for $`X`
+and $`G` (a partial bijection that moves each point of its source by one of finitely many elements
+of $`G`) has source $`A` and target $`B`. Equivalently, $`A` can be cut into finitely many pieces
+which, each moved by a single element of $`G`, reassemble into $`B`. The set $`A` is
+_equidecomposable with a subset of_ $`B`, {forward}`TauCeti.EquidecomposableLE` for $`G`, $`A` and
+$`B`, when it is equidecomposable with some $`B' \subseteq B`.
 
 This file shows that equidecomposability is an equivalence relation stable under restriction to
 subsets, finite disjoint unions, single translations, equivariant bijections and changes of the
-acting group that do not change the action, and that `EquidecomposableLE G` is a preorder. The main
-result is the Schröder–Bernstein theorem for equidecompositions (`EquidecomposableLE.antisymm`):
-if each of `A` and `B` is equidecomposable with a subset of the other, then `A` and `B` are
+acting group that do not change the action, and that {forward}`TauCeti.EquidecomposableLE` for $`G`
+is a preorder. The main result is the Schröder–Bernstein theorem for equidecompositions
+({forward (full := TauCeti.EquidecomposableLE.antisymm)}`EquidecomposableLE.antisymm`): if each of
+$`A` and $`B` is equidecomposable with a subset of the other, then $`A` and $`B` are
 equidecomposable. It follows from Mathlib's Schröder–Bernstein theorem for injections preserving a
-relation (`Function.Embedding.schroeder_bernstein_of_rel`), so the resulting equidecomposition uses
-only the finitely many group elements of the first given equidecomposition together with the
-inverses of those of the second.
-These are the basic tools for paradoxical decompositions, for instance in Tarski's characterization
-of amenable groups.
+relation ({name}`Function.Embedding.schroeder_bernstein_of_rel`), so the resulting equidecomposition
+uses only the finitely many group elements of the first given equidecomposition together with the
+inverses of those of the second. These are the basic tools for paradoxical decompositions, for
+instance in Tarski's characterization of amenable groups.
 
 ## Main definitions
 
-* `Equidecomp.disjointUnion`: the union of two equidecompositions with disjoint sources and
+* {forward}`Equidecomp.disjointUnion`: the union of two equidecompositions with disjoint sources and
   disjoint targets.
-* `TauCeti.Equidecomposable G A B`: `A` and `B` are equidecomposable using `G`.
-* `TauCeti.EquidecomposableLE G A B`: `A` is equidecomposable with a subset of `B`.
+* {forward}`TauCeti.Equidecomposable` for $`G`, $`A` and $`B`: $`A` and $`B` are equidecomposable
+  using $`G`.
+* {forward}`TauCeti.EquidecomposableLE` for $`G`, $`A` and $`B`: $`A` is equidecomposable with a
+  subset of $`B`.
 
 ## Main results
 
-* `TauCeti.Equidecomposable.equivalence`: equidecomposability is an equivalence relation.
-* `Equidecomp.IsDecompOn.equidecomposable_image`: a map injective on `A` that moves each point of
-  `A` by one of finitely many group elements makes `A` equidecomposable with its image.
-* `TauCeti.Equidecomposable.biUnion_finset`: finite disjoint unions of equidecomposable families
-  are equidecomposable.
-* `TauCeti.Equidecomposable.exists_subset_and_sdiff`: restricting an equidecomposition to a subset
-  `A' ⊆ A` splits both `A' ∼ B'` and `A \ A' ∼ B \ B'` off it.
-* `TauCeti.EquidecomposableLE.antisymm`: the Schröder–Bernstein theorem for equidecompositions.
-* `TauCeti.equidecomposable_iff_equidecomposableLE`: equidecomposability is the equivalence
-  relation induced by the preorder `EquidecomposableLE G`.
+* {forward}`TauCeti.Equidecomposable.equivalence`: equidecomposability is an equivalence relation.
+* {forward}`Equidecomp.IsDecompOn.equidecomposable_image`: a map injective on $`A` that moves each
+  point of $`A` by one of finitely many group elements makes $`A` equidecomposable with its image.
+* {forward}`TauCeti.Equidecomposable.biUnion_finset`: finite disjoint unions of equidecomposable
+  families are equidecomposable.
+* {forward}`TauCeti.Equidecomposable.exists_subset_and_sdiff`: restricting an equidecomposition to a
+  subset $`A' \subseteq A` splits both $`A' \sim B'` and $`A \setminus A' \sim B \setminus B'` off
+  it.
+* {forward}`TauCeti.EquidecomposableLE.antisymm`: the Schröder–Bernstein theorem for
+  equidecompositions.
+* {forward}`TauCeti.equidecomposable_iff_equidecomposableLE`: equidecomposability is the equivalence
+  relation induced by the preorder {forward}`TauCeti.EquidecomposableLE` for $`G`.
 
 ## References
 
-* G. Tomkowicz, S. Wagon, *The Banach–Tarski Paradox*, 2nd ed., Chapter 3, for the
+* G. Tomkowicz, S. Wagon, _The Banach–Tarski Paradox_, 2nd ed., Chapter 3, for the
   Banach–Schröder–Bernstein theorem and its proof.
-* A. Garrido, *An introduction to amenable groups*, §1.
+* A. Garrido, _An introduction to amenable groups_, §1.
 -/
 
 public section
@@ -72,7 +80,7 @@ section SMul
 variable [SMul G X]
 
 /-- The union of two equidecompositions with disjoint sources and disjoint targets: it acts as
-`f` on `f.source` and as `f'` on `f'.source`. -/
+{lean}`f` on {lean}`f.source` and as {lean}`f'` on {lean}`f'.source`. -/
 def disjointUnion (f f' : Equidecomp X G) (hs : Disjoint f.source f'.source)
     (ht : Disjoint f.target f'.target) [∀ x, Decidable (x ∈ f.source)]
     [∀ y, Decidable (y ∈ f.target)] : Equidecomp X G where
@@ -122,27 +130,29 @@ section SMul
 variable [SMul G X]
 
 variable (G) in
-/-- Two sets `A B : Set X` are *equidecomposable* using `G` when some equidecomposition has source
-`A` and target `B`: `A` can be cut into finitely many pieces which, each moved by a single element
-of `G`, reassemble into `B`. -/
+/-- Two sets $`A, B \subseteq X` are _equidecomposable_ using {lean}`G` when some equidecomposition
+has source {lean}`A` and target {lean}`B`: {lean}`A` can be cut into finitely many pieces which,
+each moved by a single element of {lean}`G`, reassemble into {lean}`B`. -/
 def Equidecomposable (A B : Set X) : Prop :=
   ∃ f : Equidecomp X G, f.source = A ∧ f.target = B
 
 variable (G) in
-/-- A set `A` is *equidecomposable with a subset of* `B` using `G`. For a monoid action this is a
-preorder, and for a group action its induced equivalence relation is `Equidecomposable G`
-(`equidecomposable_iff_equidecomposableLE`). -/
+/-- A set {lean}`A` is _equidecomposable with a subset of_ {lean}`B` using {lean}`G`. For a monoid
+action this is a preorder, and for a group action its induced equivalence relation is
+{name}`Equidecomposable` for $`G` ({forward}`equidecomposable_iff_equidecomposableLE`). -/
 def EquidecomposableLE (A B : Set X) : Prop :=
   ∃ B' ⊆ B, Equidecomposable G A B'
 
 variable {A A' B B' : Set X}
 
-/-- Unfolds `Equidecomposable`: some equidecomposition has source `A` and target `B`. -/
+/-- Unfolds {name}`Equidecomposable`: some equidecomposition has source {lean}`A` and target
+{lean}`B`. -/
 theorem equidecomposable_iff :
     Equidecomposable G A B ↔ ∃ f : Equidecomp X G, f.source = A ∧ f.target = B :=
   Iff.rfl
 
-/-- Unfolds `EquidecomposableLE`: `A` is equidecomposable with some subset of `B`. -/
+/-- Unfolds {name}`EquidecomposableLE`: {lean}`A` is equidecomposable with some subset of {lean}`B`.
+-/
 theorem equidecomposableLE_iff :
     EquidecomposableLE G A B ↔ ∃ B' ⊆ B, Equidecomposable G A B' :=
   Iff.rfl
@@ -162,8 +172,8 @@ theorem _root_.Equidecomp.equidecomposable_image (f : Equidecomp X G) (hA : A �
 theorem equidecomposable_empty : Equidecomposable G (∅ : Set X) ∅ :=
   ⟨⟨(PartialEquiv.refl X).restr ∅, ∅, fun _ ha => by simp at ha⟩, by simp, by simp⟩
 
-/-- A map that is injective on `A` and moves each point of `A` by one of finitely many elements
-of `G` makes `A` equidecomposable with its image. -/
+/-- A map that is injective on {lean}`A` and moves each point of {lean}`A` by one of finitely many
+elements of {lean}`G` makes {lean}`A` equidecomposable with its image. -/
 theorem _root_.Equidecomp.IsDecompOn.equidecomposable_image {f : X → X} {S : Finset G}
     (hfS : Equidecomp.IsDecompOn f A S) (hf : InjOn f A) : Equidecomposable G A (f '' A) := by
   obtain hX | hX := isEmpty_or_nonempty X
@@ -175,8 +185,9 @@ theorem Equidecomposable.nonempty_iff (h : Equidecomposable G A B) : A.Nonempty 
   obtain ⟨f, rfl, rfl⟩ := h
   rw [← f.image_source_eq_target, image_nonempty]
 
-/-- Restricting an equidecomposition of `A` with `B` to `A' ⊆ A` makes `A'` equidecomposable with
-some `B' ⊆ B`, and the remaining pieces `A \ A'` and `B \ B'` equidecomposable too. -/
+/-- Restricting an equidecomposition of {lean}`A` with {lean}`B` to $`A' \subseteq A` makes
+{lean}`A'` equidecomposable with some $`B' \subseteq B`, and the remaining pieces {lean}`A \ A'` and
+$`B \setminus B'` equidecomposable too. -/
 theorem Equidecomposable.exists_subset_and_sdiff (h : Equidecomposable G A B) (hA' : A' ⊆ A) :
     ∃ B' ⊆ B, Equidecomposable G A' B' ∧ Equidecomposable G (A \ A') (B \ B') := by
   obtain ⟨f, rfl, rfl⟩ := h
@@ -184,13 +195,15 @@ theorem Equidecomposable.exists_subset_and_sdiff (h : Equidecomposable G A B) (h
   have := f.equidecomposable_image (A := f.source \ A') sdiff_subset
   rwa [f.injOn.image_sdiff_subset hA', f.image_source_eq_target] at this
 
-/-- A subset of a set equidecomposable with `B` is equidecomposable with a subset of `B`. -/
+/-- A subset of a set equidecomposable with {lean}`B` is equidecomposable with a subset of
+{lean}`B`. -/
 theorem Equidecomposable.equidecomposableLE_of_subset (h : Equidecomposable G A B)
     (hA' : A' ⊆ A) : EquidecomposableLE G A' B :=
   let ⟨B', hB', h', _⟩ := h.exists_subset_and_sdiff hA'
   ⟨B', hB', h'⟩
 
-/-- If `A` is equidecomposable with `B`, then `A` is equidecomposable with a subset of `B`. -/
+/-- If {lean}`A` is equidecomposable with {lean}`B`, then {lean}`A` is equidecomposable with a
+subset of {lean}`B`. -/
 theorem Equidecomposable.equidecomposableLE (h : Equidecomposable G A B) :
     EquidecomposableLE G A B :=
   ⟨B, subset_rfl, h⟩
@@ -223,8 +236,8 @@ theorem Equidecomposable.biUnion_finset {ι : Type*} {s : Finset ι} {A B : ι �
     · exact disjoint_iUnion₂_right.2 fun j hj => hA.2 j hj (hne j hj)
     · exact disjoint_iUnion₂_right.2 fun j hj => hB.2 j hj (hne j hj)
 
-/-- An equidecomposition using `G` is one using `H` when each element of `G` acts as some element
-of `H` does. -/
+/-- An equidecomposition using {lean}`G` is one using {lean}`H` when each element of {lean}`G` acts
+as some element of {lean}`H` does. -/
 theorem Equidecomposable.of_smul_eq [SMul H X] (φ : G → H)
     (hφ : ∀ (g : G) (x : X), φ g • x = g • x) (h : Equidecomposable G A B) :
     Equidecomposable H A B := by
@@ -235,15 +248,17 @@ theorem Equidecomposable.of_smul_eq [SMul H X] (φ : G → H)
   exact ⟨φ g, Finset.mem_image_of_mem φ hg, by rw [hφ]; exact hga⟩
 
 /-- Equidecomposability does not depend on the acting group, only on the transformations through
-which it acts: a surjection `φ : G → H` with `φ g • x = g • x` identifies equidecomposability using
-`G` and using `H`. This applies in particular to a group isomorphism. -/
+which it acts: a surjection $`\varphi : G \to H` with $`\varphi g \cdot x = g \cdot x` identifies
+equidecomposability using {lean}`G` and using {lean}`H`. This applies in particular to a group
+isomorphism. -/
 theorem equidecomposable_iff_of_surjective [SMul H X] {φ : G → H} (hφs : Surjective φ)
     (hφ : ∀ (g : G) (x : X), φ g • x = g • x) :
     Equidecomposable G A B ↔ Equidecomposable H A B :=
   ⟨Equidecomposable.of_smul_eq φ hφ, Equidecomposable.of_smul_eq (fun h => (hφs h).choose)
     fun h x => by rw [← hφ, (hφs h).choose_spec]⟩
 
-/-- An equivariant bijection `e : X ≃ Y` carries equidecomposable sets to equidecomposable sets. -/
+/-- An equivariant bijection $`e : X \simeq Y` carries equidecomposable sets to equidecomposable
+sets. -/
 theorem Equidecomposable.image_equiv [SMul G Y] (e : X ≃ Y)
     (he : ∀ (g : G) (x : X), e (g • x) = g • e x) (h : Equidecomposable G A B) :
     Equidecomposable G (e '' A) (e '' B) := by
@@ -285,7 +300,7 @@ theorem Equidecomposable.trans (h₁ : Equidecomposable G A B) (h₂ : Equidecom
   · simpa [hf'] using f.toPartialEquiv.mapsTo.subset_preimage
   · simpa [← hf'] using f'.toPartialEquiv.mapsTo_symm.subset_preimage
 
-/-- A subset of `B` is equidecomposable with a subset of `B`. -/
+/-- A subset of {lean}`B` is equidecomposable with a subset of {lean}`B`. -/
 theorem equidecomposableLE_of_subset (h : A ⊆ B) : EquidecomposableLE G A B :=
   ⟨A, h, .refl A⟩
 
@@ -324,7 +339,7 @@ theorem equidecomposable_comm : Equidecomposable G A B ↔ Equidecomposable G B 
   ⟨Equidecomposable.symm, Equidecomposable.symm⟩
 
 variable (G X) in
-/-- Equidecomposability is an equivalence relation on `Set X`. -/
+/-- Equidecomposability is an equivalence relation on {lean}`Set X`. -/
 theorem Equidecomposable.equivalence : Equivalence (Equidecomposable G (X := X)) :=
   ⟨Equidecomposable.refl, Equidecomposable.symm, Equidecomposable.trans⟩
 
@@ -336,8 +351,8 @@ theorem equidecomposable_smul_set (g : G) (A : Set X) : Equidecomposable G A (g 
   · ext x
     simp [mem_smul_set_iff_inv_smul_mem]
 
-/-- **Schröder–Bernstein theorem for equidecompositions.** If each of `A` and `B` is
-equidecomposable with a subset of the other, then `A` and `B` are equidecomposable. -/
+/-- *Schröder–Bernstein theorem for equidecompositions.* If each of {lean}`A` and {lean}`B` is
+equidecomposable with a subset of the other, then {lean}`A` and {lean}`B` are equidecomposable. -/
 theorem EquidecomposableLE.antisymm (hAB : EquidecomposableLE G A B)
     (hBA : EquidecomposableLE G B A) : Equidecomposable G A B := by
   classical
@@ -368,7 +383,7 @@ theorem EquidecomposableLE.antisymm (hAB : EquidecomposableLE G A B)
   exact ⟨k, hk, (dite_eq_left_of_eq_true (eq_true ha)).trans e⟩
 
 /-- Equidecomposability is the equivalence relation induced by the preorder
-`EquidecomposableLE G`. -/
+{forward}`TauCeti.EquidecomposableLE` for $`G`. -/
 theorem equidecomposable_iff_equidecomposableLE :
     Equidecomposable G A B ↔ EquidecomposableLE G A B ∧ EquidecomposableLE G B A :=
   ⟨fun h => ⟨h.equidecomposableLE, h.symm.equidecomposableLE⟩, fun h => h.1.antisymm h.2⟩

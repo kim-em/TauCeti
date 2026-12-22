@@ -10,29 +10,32 @@ public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Algebra.Group.Commute.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting with nonzero powers, and distinct powers along homomorphisms
 
-In a monoid with unique roots, a unit commutes with a nonzero natural power of `x` exactly when
-it commutes with `x`. In a group with unique roots, the same holds for nonzero integer powers.
+In a monoid with unique roots, a unit commutes with a nonzero natural power of $`x` exactly when
+it commutes with $`x`. In a group with unique roots, the same holds for nonzero integer powers.
 
-`Group.isUnit` is registered as a simp lemma, so that `simp` discharges the unit hypothesis of
-the natural-power lemmas in a group.
+{name}`Group.isUnit` is registered as a simp lemma, so that {tactic}`simp` discharges the unit
+hypothesis of the natural-power lemmas in a group.
 
 The natural powers of an element whose image under a homomorphism into a torsion-free cancellative
 monoid is nontrivial are pairwise distinct. This is the pullback of Mathlib's
-`IsMulTorsionFree.pow_right_injective` along the homomorphism.
+{name}`IsMulTorsionFree.pow_right_injective` along the homomorphism.
 
 ## Main results
 
-* `Commute.pow_right_iff`, `Commute.zpow_left_iff`: with unique roots, commuting with a nonzero
-  power of `x` is the same as commuting with `x`.
-* `MonoidHom.pow_right_injective_of_map_ne_one` and its additive form
-  `AddMonoidHom.nsmul_left_injective_of_map_ne_zero`: if `f a ≠ 1` with torsion-free target, then
-  `n ↦ a ^ n` is injective.
-* `Function.Injective.of_comp_eq_nsmul`: transfer injectivity when `v (a x) = n • l x` with
-  `n ≠ 0`, `l` injective, and unique division on the codomain.
+* {forward}`Commute.pow_right_iff`, {forward}`Commute.zpow_left_iff`: with unique roots, commuting
+  with a nonzero power of $`x` is the same as commuting with $`x`.
+* {forward}`MonoidHom.pow_right_injective_of_map_ne_one` and its additive form
+  {forward}`AddMonoidHom.nsmul_left_injective_of_map_ne_zero`: if $`f a \ne 1` with torsion-free
+  target, then $`n \mapsto a^n` is injective.
+* {forward}`Function.Injective.of_comp_eq_nsmul`: transfer injectivity when
+  $`v(a(x)) = n \bullet l(x)` with $`n \ne 0`, $`l` injective, and unique division on the codomain.
 -/
 
 public section
@@ -45,8 +48,8 @@ section Monoid
 
 variable {M : Type*} [Monoid M] [HasUniqueRoots M] {x y : M}
 
-/-- In a monoid with unique roots, a unit commutes with a nonzero natural power of `x`
-exactly when it commutes with `x`. -/
+/-- In a monoid with unique roots, a unit commutes with a nonzero natural power of {lean}`x`
+exactly when it commutes with {lean}`x`. -/
 @[simp]
 theorem pow_right_iff {n : ℕ} (hn : n ≠ 0) (hy : IsUnit y) :
     Commute y (x ^ n) ↔ Commute y x := by
@@ -54,8 +57,8 @@ theorem pow_right_iff {n : ℕ} (hn : n ≠ 0) (hy : IsUnit y) :
   rw [u.commute_iff_mul_inv_cancel, u.commute_iff_mul_inv_cancel, ← u.conj_pow,
     (pow_left_injective hn).eq_iff]
 
-/-- In a monoid with unique roots, a unit commutes with a nonzero natural power of `x`
-exactly when it commutes with `x`. -/
+/-- In a monoid with unique roots, a unit commutes with a nonzero natural power of {lean}`x`
+exactly when it commutes with {lean}`x`. -/
 @[simp]
 theorem pow_left_iff {n : ℕ} (hn : n ≠ 0) (hy : IsUnit y) :
     Commute (x ^ n) y ↔ Commute x y :=
@@ -67,14 +70,14 @@ section Group
 
 variable {G : Type*} [Group G] [HasUniqueRoots G] {x y : G}
 
-/-- In a group with unique roots, an element commutes with a nonzero integer power of `x`
-exactly when it commutes with `x`. -/
+/-- In a group with unique roots, an element commutes with a nonzero integer power of {lean}`x`
+exactly when it commutes with {lean}`x`. -/
 @[simp]
 theorem zpow_left_iff {n : ℤ} (hn : n ≠ 0) : Commute (x ^ n) y ↔ Commute x y :=
   ⟨fun h ↦ h.of_zpow_left hn, fun h ↦ h.zpow_left n⟩
 
-/-- In a group with unique roots, an element commutes with a nonzero integer power of `x`
-exactly when it commutes with `x`. -/
+/-- In a group with unique roots, an element commutes with a nonzero integer power of {lean}`x`
+exactly when it commutes with {lean}`x`. -/
 @[simp]
 theorem zpow_right_iff {n : ℤ} (hn : n ≠ 0) : Commute y (x ^ n) ↔ Commute y x :=
   ⟨fun h ↦ h.of_zpow_right hn, fun h ↦ h.zpow_right n⟩
@@ -83,19 +86,19 @@ end Group
 
 end Commute
 
-/-- If a homomorphism into a torsion-free cancellative monoid sends `a` to a nontrivial element,
-then the natural powers of `a` are pairwise distinct. -/
+/-- If a homomorphism into a torsion-free cancellative monoid sends {lean}`a` to a nontrivial
+element, then the natural powers of {lean}`a` are pairwise distinct. -/
 @[to_additive nsmul_left_injective_of_map_ne_zero /-- If an additive homomorphism into a
-torsion-free cancellative additive monoid sends `a` to a nonzero element, then the natural
-multiples of `a` are pairwise distinct. -/]
+torsion-free cancellative additive monoid sends {lean}`a` to a nonzero element, then the natural
+multiples of {lean}`a` are pairwise distinct. -/]
 theorem MonoidHom.pow_right_injective_of_map_ne_one {M G : Type*} [Monoid M] [CancelMonoid G]
     [IsMulTorsionFree G] (f : M →* G) {a : M} (ha : f a ≠ 1) :
     Function.Injective fun n : ℕ => a ^ n :=
   .of_comp (f := f) <| by
     simpa only [Function.comp_def, map_pow] using IsMulTorsionFree.pow_right_injective ha
 
-/-- If `v (a x) = n • l x` for all `x` with `n ≠ 0`, `l` injective, and the codomain has unique
-division, then `a` is injective. -/
+/-- If $`v(a(x)) = n \bullet l(x)` for all $`x` with $`n \ne 0`, {lean}`l` injective, and the
+codomain has unique division, then {lean}`a` is injective. -/
 lemma Function.Injective.of_comp_eq_nsmul {A B C : Type*} [AddMonoid C] [HasUniqueDiv C]
     {a : A → B} {v : B → C} {l : A → C} {n : ℕ} (hn : n ≠ 0) (h : ∀ x, v (a x) = n • l x)
     (hl : Function.Injective l) : Function.Injective a :=

@@ -11,19 +11,22 @@ import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Generators of products of groups of coprime orders
 
-For abelian groups of pairwise coprime orders (`Nat.card`, which is `0` for an infinite group),
-coordinatewise generating families of a common length generate their product. Chinese remainder
-coefficients recover each single-coordinate generator from the corresponding tuple. Consequently,
-the least number of generators of the product is the maximum of the least numbers for its factors.
-If one factor is infinite, coprimality forces all the others to be trivial, and the statements
-reduce to that factor.
+For abelian groups of pairwise coprime orders ({name}`Nat.card`, which is $`0` for an infinite
+group), coordinatewise generating families of a common length generate their product. Chinese
+remainder coefficients recover each single-coordinate generator from the corresponding tuple.
+Consequently, the least number of generators of the product is the maximum of the least numbers for
+its factors. If one factor is infinite, coprimality forces all the others to be trivial, and the
+statements reduce to that factor.
 
-The generator number is Mathlib's `Submodule.spanFinrank` over `ℤ`, the least number of generators
-of a finitely generated group. By Mathlib's convention it is `0` for a group that is not finitely
-generated, so for such factors the generator-number statement holds by that convention only.
+The generator number is Mathlib's {name}`Submodule.spanFinrank` over $`\mathbb{Z}`, the least number
+of generators of a finitely generated group. By Mathlib's convention it is $`0` for a group that is
+not finitely generated, so for such factors the generator-number statement holds by that convention
+only.
 -/
 
 public section
@@ -105,11 +108,12 @@ theorem span_range_pi_eq_top_of_coprime_card [Finite ι]
   rw [← Finset.univ_sum_single x]
   exact S.sum_mem (fun i _ ↦ hall i (x i))
 
-/-- For abelian groups of pairwise coprime orders, the least number of generators
-of their product is the maximum of the least numbers for the factors, over the finite index type
-`ι`. The empty product has generator number zero. Here `spanFinrank` is Mathlib's: it is the least
-number of generators for a finitely generated group and `0` otherwise (for instance for an infinite
-factor that is not finitely generated, which forces all other factors to be trivial). -/
+/-- For abelian groups of pairwise coprime orders, the least number of generators of their product
+is the maximum of the least numbers for the factors, over the finite index type {lean}`ι`. The empty
+product has generator number zero. Here {name (full := Submodule.spanFinrank)}`spanFinrank` is
+Mathlib's: it is the least number of generators for a finitely generated group and $`0` otherwise
+(for instance for an infinite factor that is not finitely generated, which forces all other factors
+to be trivial). -/
 theorem spanFinrank_pi_eq_sup_of_coprime_card
     (hcop : Pairwise fun i j ↦ (Nat.card (M i)).Coprime (Nat.card (M j))) :
     (⊤ : Submodule ℤ (∀ i, M i)).spanFinrank =

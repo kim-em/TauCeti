@@ -7,17 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections along complementary subcomodules
 
 Complementary subcomodules determine a projection of the ambient comodule onto either
-complement. This file equips the underlying `Submodule.projection` with the proof that it
+complement. This file equips the underlying {name}`Submodule.projection` with the proof that it
 commutes with the coaction.
 
 ## Main declarations
 
-* `TauCeti.Subcomodule.projection`: the comodule projection onto a subcomodule along a
+* {forward}`TauCeti.Subcomodule.projection`: the comodule projection onto a subcomodule along a
   complementary subcomodule.
 -/
 
@@ -35,8 +38,8 @@ variable {R : Type u} {C : Type v} {V : Type w}
 variable [CommRing R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommGroup V] [Module R V] [Comodule R C V]
 
-/-- The projection onto a subcomodule `W` along a complementary subcomodule `Q`, as a comodule
-endomorphism. Its underlying linear map is `Submodule.projection`. -/
+/-- The projection onto a subcomodule {lean}`W` along a complementary subcomodule {lean}`Q`, as a
+comodule endomorphism. Its underlying linear map is {name}`Submodule.projection`. -/
 noncomputable def projection (W Q : Subcomodule R C V)
     (h : IsCompl W.toSubmodule Q.toSubmodule) : Comodule.Hom R C V V where
   toLinearMap := W.toSubmodule.projection Q.toSubmodule h
@@ -59,27 +62,27 @@ noncomputable def projection (W Q : Subcomodule R C V)
       Submodule.projection_apply_of_mem_left h hw, Submodule.projection_apply_of_mem_right h hq,
       map_zero, add_zero]
 
-/-- The underlying linear map of `TauCeti.Subcomodule.projection` is the linear projection
-`Submodule.projection`. -/
+/-- The underlying linear map of {name}`TauCeti.Subcomodule.projection` is the linear projection
+{name}`Submodule.projection`. -/
 @[simp]
 theorem projection_toLinearMap (W Q : Subcomodule R C V)
     (h : IsCompl W.toSubmodule Q.toSubmodule) :
     (projection W Q h).toLinearMap = W.toSubmodule.projection Q.toSubmodule h :=
   (rfl)
 
-/-- The projection onto `W` along `Q` takes values in `W`. -/
+/-- The projection onto {lean}`W` along {lean}`Q` takes values in {lean}`W`. -/
 @[simp]
 theorem projection_apply_mem {W Q : Subcomodule R C V}
     (h : IsCompl W.toSubmodule Q.toSubmodule) (v : V) : projection W Q h v ∈ W :=
   Submodule.projection_apply_mem h v
 
-/-- The projection onto `W` along `Q` fixes `W` pointwise. -/
+/-- The projection onto {lean}`W` along {lean}`Q` fixes {lean}`W` pointwise. -/
 @[simp]
 theorem projection_apply_of_mem_left {W Q : Subcomodule R C V}
     (h : IsCompl W.toSubmodule Q.toSubmodule) {v : V} (hv : v ∈ W) : projection W Q h v = v :=
   Submodule.projection_apply_of_mem_left h hv
 
-/-- The projection onto `W` along `Q` vanishes on `Q`. -/
+/-- The projection onto {lean}`W` along {lean}`Q` vanishes on {lean}`Q`. -/
 @[simp]
 theorem projection_apply_of_mem_right {W Q : Subcomodule R C V}
     (h : IsCompl W.toSubmodule Q.toSubmodule) {v : V} (hv : v ∈ Q) : projection W Q h v = 0 :=

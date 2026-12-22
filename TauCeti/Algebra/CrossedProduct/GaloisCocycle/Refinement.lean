@@ -9,6 +9,8 @@ public import TauCeti.Algebra.CrossedProduct.GaloisCocycle.BrauerClass
 public import TauCeti.Algebra.CrossedProduct.Inflation
 import TauCeti.Algebra.CrossedProduct.Comap
 
+set_option doc.verso true
+
 /-!
 # Galois cocycles over fields containing a prescribed subextension
 
@@ -26,8 +28,8 @@ original cocycle's field, provides the refinement.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §5.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §4.4.
+* J.-P. Serre, _Local Fields_, Chapter X, §5.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §4.4.
 -/
 
 public section
@@ -72,9 +74,10 @@ open TauCeti
 
 variable {K : Type u} [Field K]
 
-/-- Every Brauer class is represented by a finite Galois cocycle over a field containing
-any prescribed finite subextension of the separable closure. In particular, for a finite
-separable extension embedded by `σ`, one may take the prescribed field to be `σ.fieldRange`. -/
+/-- Every Brauer class is represented by a finite Galois cocycle over a field containing any
+prescribed finite subextension of the separable closure. In particular, for a finite separable
+extension embedded by $`\sigma`, one may take the prescribed field to be
+$`\operatorname{fieldRange}(\sigma)`. -/
 theorem exists_galoisCocycle_brauerClass_eq_with_le
     (x : BrauerGroup K)
     (S : IntermediateField K (SeparableClosure K)) [FiniteDimensional K S]

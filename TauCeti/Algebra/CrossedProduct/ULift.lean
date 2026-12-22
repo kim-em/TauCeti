@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Algebra.ULift
 public import TauCeti.Algebra.CrossedProduct.RingCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed products under simultaneous universe lifting
@@ -16,9 +19,13 @@ product of the lifted cocycle is isomorphic to the actual universe lift of the o
 crossed product. The coefficient and basis formulas specify this transport independently
 of any comparison with cohomology.
 
-No finiteness or Galois hypothesis is needed. Use `TauCeti.CrossedProduct.uliftEquiv` to
-transport between these algebras. Its `uliftEquiv_inc` and `uliftEquiv_basis` lemmas describe
-coefficients and basis elements, and `repr_uliftEquiv` computes the coordinates of any element.
+No finiteness or Galois hypothesis is needed. Use {forward}`TauCeti.CrossedProduct.uliftEquiv` to
+transport between these algebras. Its
+{forward (full := TauCeti.CrossedProduct.uliftEquiv_inc)}`uliftEquiv_inc` and
+{forward (full := TauCeti.CrossedProduct.uliftEquiv_basis)}`uliftEquiv_basis` lemmas describe
+coefficients and basis elements, and
+{forward (full := TauCeti.CrossedProduct.repr_uliftEquiv)}`repr_uliftEquiv` computes the coordinates
+of any element.
 -/
 
 public noncomputable section

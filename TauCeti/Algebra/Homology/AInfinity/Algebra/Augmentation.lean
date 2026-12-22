@@ -8,38 +8,42 @@ module
 import TauCeti.Algebra.Module.GradedModule.Quotient
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.DG
 public import TauCeti.Algebra.Homology.DG.Algebra.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Augmented `A∞` algebras
+# Augmented $`A_\infty` algebras
 
-An augmentation of a strictly unital `A∞` algebra is a strict `A∞` map to the ground ring in
-degree zero.  Concretely, it is a degree-zero linear functional which sends the strict unit to
-one, intertwines the binary operation with multiplication, and annihilates every operation of
+An augmentation of a strictly unital $`A_\infty` algebra is a strict $`A_\infty` map to the ground
+ring in degree zero. Concretely, it is a degree-zero linear functional which sends the strict unit
+to one, intertwines the binary operation with multiplication, and annihilates every operation of
 arity other than two.
 
 The kernel of the augmentation is the reduced augmentation ideal.  It inherits the grading and
 all the operations, and the strict unit splits the underlying module into its scalar and
 reduced parts.  This is the input used to form reduced bar constructions without unit-containing
 tensor words.  Every augmentation of a differential graded algebra induces an augmentation of its
-underlying `A∞` algebra (`TauCeti.DGAlgAugmentation.toAInfinityAugmentation`).
+underlying $`A_\infty` algebra ({forward}`TauCeti.DGAlgAugmentation.toAInfinityAugmentation`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.Augmentation`: an augmentation together with its strict unit.
-* `TauCeti.AInfinityAlgebra.Augmentation.augmentationIdeal`: the reduced augmentation ideal.
-* `TauCeti.AInfinityAlgebra.Augmentation.reducedGrading`: its inherited internal grading.
-* `TauCeti.AInfinityAlgebra.Augmentation.reducedOperation`: the operations restricted to the
-  augmentation ideal.
-* `TauCeti.AInfinityAlgebra.Augmentation.reducedAlgebra`: the induced `A∞` algebra on the
-  augmentation ideal.
-* `TauCeti.AInfinityAlgebra.Augmentation.splitLinearEquiv`: the canonical splitting into scalar
-  and reduced parts.
-* `TauCeti.DGAlgAugmentation.toAInfinityAugmentation`: the `A∞` augmentation induced by a DG
-  algebra augmentation.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation`: an augmentation together with its strict unit.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.augmentationIdeal`: the reduced augmentation
+  ideal.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.reducedGrading`: its inherited internal grading.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.reducedOperation`: the operations restricted to
+  the augmentation ideal.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.reducedAlgebra`: the induced $`A_\infty` algebra
+  on the augmentation ideal.
+* {forward}`TauCeti.AInfinityAlgebra.Augmentation.splitLinearEquiv`: the canonical splitting into
+  scalar and reduced parts.
+* {forward}`TauCeti.DGAlgAugmentation.toAInfinityAugmentation`: the $`A_\infty` augmentation induced
+  by a DG algebra augmentation.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -52,11 +56,11 @@ namespace AInfinityAlgebra
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- An augmentation of an uncurved `A∞` algebra over its ground ring.
+/-- An augmentation of an uncurved $`A_\infty` algebra over its ground ring.
 
 The bundled element is a strict unit.  The linear map is homogeneous of degree zero, where the
 target ring is concentrated in degree zero, and its operation equations say precisely that it is
-a strict `A∞` map to that ground ring. -/
+a strict $`A_\infty` map to that ground ring. -/
 structure Augmentation (𝒜 : AInfinityAlgebra R A) where
   /-- The strict unit selected by the augmented structure. -/
   unit : A
@@ -163,7 +167,8 @@ theorem reducedGrading_piece (ε : 𝒜.Augmentation) (p : ℤ) :
     ε.reducedGrading.piece p = (𝒜.grading.piece p).comap ε.augmentationIdeal.subtype :=
   𝒜.grading.submodule_piece _ _ p
 
-/-- Every `A∞` operation preserves the reduced augmentation ideal when all its inputs lie there. -/
+/-- Every $`A_\infty` operation preserves the reduced augmentation ideal when all its inputs lie
+there. -/
 theorem m_mem_augmentationIdeal (ε : 𝒜.Augmentation) (n : ℕ)
     (x : Fin n → ε.augmentationIdeal) :
     𝒜.m n (fun i ↦ (x i : A)) ∈ ε.augmentationIdeal := by
@@ -183,7 +188,7 @@ theorem m_mem_augmentationIdeal (ε : 𝒜.Augmentation) (n : ℕ)
         _ = 0 := by rw [h0, h1, zero_mul]
     · exact ε.map_m_of_ne_two n (Nat.pos_of_ne_zero hn0) hn _
 
-/-- The arity-`n` operation restricted to the reduced augmentation ideal. -/
+/-- The arity-{lean}`n` operation restricted to the reduced augmentation ideal. -/
 noncomputable def reducedOperation (ε : 𝒜.Augmentation) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ ε.augmentationIdeal) ε.augmentationIdeal :=
   ((𝒜.m n).compLinearMap fun _ ↦ ε.augmentationIdeal.subtype).codRestrict
@@ -334,27 +339,27 @@ private theorem stasheff_reducedOperation (ε : 𝒜.Augmentation) (n : ℕ)
   change ε.augmentationIdeal.subtype (x i) ∈ 𝒜.grading.piece (d i)
   simpa only [reducedGrading_piece, Submodule.mem_comap] using hx i hi
 
-/-- The `A∞` algebra induced on the reduced augmentation ideal. -/
+/-- The $`A_\infty` algebra induced on the reduced augmentation ideal. -/
 noncomputable def reducedAlgebra (ε : 𝒜.Augmentation) :
     AInfinityAlgebra R ε.augmentationIdeal :=
   AInfinityAlgebra.ofStasheff ε.reducedGrading ε.reducedOperation ε.reducedOperation_zero
     ε.isHomogeneous_reducedOperation ε.reducedTaylor ε.reducedTaylor_isSuspension
     fun n _ ↦ ε.stasheff_reducedOperation n
 
-/-- The grading of the reduced `A∞` algebra is the inherited grading. -/
+/-- The grading of the reduced $`A_\infty` algebra is the inherited grading. -/
 @[simp]
 theorem reducedAlgebra_grading (ε : 𝒜.Augmentation) :
     ε.reducedAlgebra.grading = ε.reducedGrading := by
   rw [reducedAlgebra, AInfinityAlgebra.ofStasheff_grading]
 
-/-- The operations of the reduced `A∞` algebra are the restricted operations. -/
+/-- The operations of the reduced $`A_\infty` algebra are the restricted operations. -/
 @[simp]
 theorem reducedAlgebra_m (ε : 𝒜.Augmentation) :
     ε.reducedAlgebra.m = ε.reducedOperation := by
   rw [reducedAlgebra, AInfinityAlgebra.ofStasheff_m]
 
-/-- The Taylor map of the reduced `A∞` algebra includes reduced tensor words, applies the ambient
-Taylor map, and projects to the reduced part. -/
+/-- The Taylor map of the reduced $`A_\infty` algebra includes reduced tensor words, applies the
+ambient Taylor map, and projects to the reduced part. -/
 @[simp]
 theorem reducedAlgebra_taylor (ε : 𝒜.Augmentation) :
     ε.reducedAlgebra.taylor = ε.reducedPart ∘ₗ 𝒜.taylor ∘ₗ
@@ -382,7 +387,7 @@ theorem map_koszulTwist (ε : 𝒜.Augmentation) (q : ℤ) (x : A) :
     ε (𝒜.grading.koszulTwist q x) = ε x :=
   𝒜.grading.map_koszulTwist_of_map_eq_zero ε.toLinearMap.toAddMonoidHom ε.map_of_mem_ne_zero q x
 
-/-- The canonical linear splitting of an augmented `A∞` algebra into its scalar and reduced
+/-- The canonical linear splitting of an augmented $`A_\infty` algebra into its scalar and reduced
 parts. -/
 noncomputable def splitLinearEquiv (ε : 𝒜.Augmentation) :
     A ≃ₗ[R] R × ε.augmentationIdeal :=
@@ -437,7 +442,7 @@ theorem reducedPart_m_one (ε : 𝒜.Augmentation) (x : A) :
     rwa [map_add, map_smul, ε.isStrictUnit.differential_eq_zero, smul_zero, add_zero] at h
   rw [← differential_apply, hd, differential_apply, ← coe_reducedOperation_one, ε.reducedPart_coe]
 
-/-- The reduced-part projection intertwines the differential with that of the reduced `A∞`
+/-- The reduced-part projection intertwines the differential with that of the reduced $`A_\infty`
 algebra. -/
 theorem reducedPart_differential (ε : 𝒜.Augmentation) (x : A) :
     ε.reducedPart (𝒜.differential x) = ε.reducedAlgebra.differential (ε.reducedPart x) := by
@@ -452,7 +457,8 @@ namespace DGAlgAugmentation
 variable {R : Type uR} {D : Type uA} [CommRing R] [Ring D] [Algebra R D]
   {𝒟 : ℤ → Submodule R D} [GradedAlgebra 𝒟] {dD : D →ₗ[R] D} {hD : IsDGAlgebra 𝒟 dD}
 
-/-- An augmentation of a DG algebra induces an augmentation of its underlying `A∞` algebra. -/
+/-- An augmentation of a DG algebra induces an augmentation of its underlying $`A_\infty` algebra.
+-/
 noncomputable def toAInfinityAugmentation (e : DGAlgAugmentation hD) :
     hD.toIsNonUnitalDGAlgebra.toAInfinityAlgebra.Augmentation where
   unit := 1

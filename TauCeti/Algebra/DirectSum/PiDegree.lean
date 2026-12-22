@@ -8,29 +8,33 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading a product of modules by a degree on its index set
 
-Let `V i` be modules indexed by `i : ι`, and `d : ι → κ` a degree function. The families
-`x : ∀ i, V i` supported on the fibre `d⁻¹ {k}` form a submodule `TauCeti.piDegreePiece R V d k`.
-When `d` takes finitely many values, every family is the sum of its restrictions to the fibres,
-so these submodules form an internal direct sum (`TauCeti.isInternal_piDegreePiece`). For any
-decomposition, the part of degree `k` of a family keeps its values at the indices of degree `k`
-and replaces the other values by zero (`TauCeti.coe_decompose_piDegreePiece_apply`).
+Let $`V(i)` be modules indexed by $`i : \iota`, and $`d : \iota \to \kappa` a degree function. The
+families $`x \in \prod_{i} V(i)` supported on the fibre $`d^{-1}(\{k\})` form a submodule
+{forward}`TauCeti.piDegreePiece` applied to $`R`, $`V`, $`d` and $`k`. When $`d` takes finitely many
+values, every family is the sum of its restrictions to the fibres, so these submodules form an
+internal direct sum ({forward}`TauCeti.isInternal_piDegreePiece`). For any decomposition, the part
+of degree $`k` of a family keeps its values at the indices of degree $`k` and replaces the other
+values by zero ({forward}`TauCeti.coe_decompose_piDegreePiece_apply`).
 
 The chains of a Morse complex, families indexed by the critical points and graded by Morse index,
 are the motivating example.
 
 ## Main definitions and results
 
-* `TauCeti.piDegreePiece`: the families supported on the indices of a given degree.
-* `TauCeti.bijective_restrict_piMap_piDegreePiece_iff`: linear maps applied index by index are
-  bijective on the piece of degree `k` exactly when they are bijective at the indices of degree
-  `k`.
-* `TauCeti.isInternal_piDegreePiece`: for a degree function with finite range, these pieces form
-  an internal direct sum.
-* `TauCeti.coe_decompose_piDegreePiece_apply`: the coordinates of the parts of a family.
+* {forward}`TauCeti.piDegreePiece`: the families supported on the indices of a given degree.
+* {forward}`TauCeti.bijective_restrict_piMap_piDegreePiece_iff`: linear maps applied index by index
+  are bijective on the piece of degree $`k` exactly when they are bijective at the indices of degree
+  $`k`.
+* {forward}`TauCeti.isInternal_piDegreePiece`: for a degree function with finite range, these pieces
+  form an internal direct sum.
+* {forward}`TauCeti.coe_decompose_piDegreePiece_apply`: the coordinates of the parts of a family.
 -/
 
 public section
@@ -43,17 +47,18 @@ variable {R ι κ : Type*} [Semiring R] {V : ι → Type*} [∀ i, AddCommMonoid
   [∀ i, Module R (V i)]
 
 variable (R V) in
-/-- The families `x : ∀ i, V i` supported on the indices `i` of degree `d i = k`. -/
+/-- The families $`x \in \prod_{i} V(i)` supported on the indices $`i` of degree $`d(i) = k`. -/
 def piDegreePiece (d : ι → κ) (k : κ) : Submodule R (∀ i, V i) :=
   Submodule.pi {i | d i ≠ k} fun _ ↦ ⊥
 
-/-- A family lies in the piece of degree `k` exactly when it vanishes at every index whose degree
-is not `k`. -/
+/-- A family lies in the piece of degree {lean}`k` exactly when it vanishes at every index whose
+degree is not {lean}`k`. -/
 theorem mem_piDegreePiece_iff {d : ι → κ} {k : κ} {x : ∀ i, V i} :
     x ∈ piDegreePiece R V d k ↔ ∀ i, d i ≠ k → x i = 0 := by
   simp only [piDegreePiece, Submodule.mem_pi, Set.mem_ofPred_eq, Submodule.mem_bot]
 
-/-- A family supported at the single index `i` lies in the piece of the degree of `i`. -/
+/-- A family supported at the single index {lean}`i` lies in the piece of the degree of {lean}`i`.
+-/
 theorem single_mem_piDegreePiece [DecidableEq ι] (d : ι → κ) (i : ι) (v : V i) :
     Pi.single i v ∈ piDegreePiece R V d (d i) :=
   mem_piDegreePiece_iff.2 fun _ hj ↦ Pi.single_eq_of_ne (fun hji ↦ hj (congrArg d hji)) v
@@ -68,9 +73,9 @@ theorem piMap_mem_piDegreePiece (g : ∀ i, V i →ₗ[R] W i) {d : ι → κ} {
   mem_piDegreePiece_iff.2 fun i hi ↦ by
     rw [LinearMap.coe_piMap, Pi.map_apply, mem_piDegreePiece_iff.1 hx i hi, map_zero]
 
-/-- **Applying linear maps index by index is bijective on the piece of degree `k`** exactly when
-the maps at the indices of degree `k` are bijective: a family supported at a single index of degree
-`k` is an arbitrary element of the module at that index. -/
+/-- *Applying linear maps index by index is bijective on the piece of degree {lean}`k`* exactly when
+the maps at the indices of degree {lean}`k` are bijective: a family supported at a single index of
+degree {lean}`k` is an arbitrary element of the module at that index. -/
 theorem bijective_restrict_piMap_piDegreePiece_iff (g : ∀ i, V i →ₗ[R] W i) {d : ι → κ}
     {k : κ} :
     Function.Bijective ((LinearMap.piMap g).restrict (p := piDegreePiece R V d k)
@@ -107,7 +112,8 @@ end PiMap
 
 variable [DecidableEq κ]
 
-/-- The restriction of a family to the indices of degree `k`, for `k` in a finite set `s`. -/
+/-- The restriction of a family to the indices of degree $`k`, for $`k` in a finite set {lean}`s`.
+-/
 private noncomputable def piDegreeDecompose (d : ι → κ) (s : Finset κ) :
     (∀ i, V i) →ₗ[R] ⨁ k, piDegreePiece R V d k :=
   DFinsupp.lmk s ∘ₗ LinearMap.pi fun k ↦
@@ -133,8 +139,8 @@ private theorem coe_piDegreeDecompose_apply {d : ι → κ} {s : Finset κ} (hs 
     · exact absurd (h ▸ hs i) hk
     · rfl
 
-/-- **A degree function with finite range grades a product of modules.** The families supported
-on the fibres of `d` form an internal direct sum. -/
+/-- *A degree function with finite range grades a product of modules.* The families supported
+on the fibres of {lean}`d` form an internal direct sum. -/
 theorem isInternal_piDegreePiece {d : ι → κ} (hd : (Set.range d).Finite) :
     DirectSum.IsInternal (piDegreePiece R V d) := by
   classical
@@ -166,9 +172,9 @@ theorem isInternal_piDegreePiece {d : ι → κ} (hd : (Set.range d).Finite) :
   let := DirectSum.Decomposition.ofLinearMap _ _ h₁ h₂
   exact DirectSum.Decomposition.isInternal _
 
-/-- **The parts of a family.** For any decomposition of a product of modules into the pieces of a
-degree function, the part of degree `k` of a family keeps its value at an index of degree `k` and
-replaces the other values by zero. -/
+/-- *The parts of a family.* For any decomposition of a product of modules into the pieces of a
+degree function, the part of degree {lean}`k` of a family keeps its value at an index of degree
+{lean}`k` and replaces the other values by zero. -/
 @[simp]
 theorem coe_decompose_piDegreePiece_apply {d : ι → κ}
     [DirectSum.Decomposition (piDegreePiece R V d)] (x : ∀ i, V i) (k : κ) (i : ι) :

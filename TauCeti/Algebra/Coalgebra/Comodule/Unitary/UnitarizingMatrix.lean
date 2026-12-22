@@ -13,46 +13,62 @@ import TauCeti.Algebra.Coalgebra.Comodule.Schur
 import TauCeti.Algebra.Coalgebra.Subcomodule.Dual
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized unitarizing matrix
 
-Let `M` be a right comodule over a complex Hopf algebra `A` with a star structure and a finite
-basis `b`. Given a linear functional `h : A →ₗ[ℂ] ℂ`, the Haar Gram matrix
-`G = haarGramMatrix h b.dualBasis` of the explicit dual comodule `M*` satisfies `wᴴ G w = G` when
-`h` is right invariant (for a Hopf star algebra), and is positive definite when `h` is strictly
-positive. Rescaling `G` by `√(re (Tr G⁻¹) / re (Tr G))` produces the normalized unitarizing matrix
-`Ft` (`TauCeti.Comodule.unitarizingMatrix`), which satisfies:
+Let $`M` be a right comodule over a complex Hopf algebra $`A` with a star structure and a finite
+basis $`b`. Given a linear functional $`h`, a $`\mathbb{C}`-linear map from $`A` to $`\mathbb{C}`,
+the Haar Gram matrix $`G = \operatorname{haarGramMatrix}(h, \operatorname{dualBasis}(b))` of the
+explicit dual comodule $`M^*` satisfies $`w^{\mathsf{H}} G w = G` when $`h` is right invariant (for
+a Hopf star algebra), and is positive definite when $`h` is strictly positive. Rescaling $`G` by
+$`\sqrt{\operatorname{re}(\operatorname{Tr} G^{-1}) / \operatorname{re}(\operatorname{Tr} G)}`
+produces the normalized unitarizing matrix $`\mathit{Ft}`
+({forward}`TauCeti.Comodule.unitarizingMatrix`), which satisfies:
 
-* when `h` commutes with `star`, `Ft` is Hermitian (`isHermitian_unitarizingMatrix`) and satisfies
-  `Tr Ft = Tr Ft⁻¹` (`trace_unitarizingMatrix_eq_trace_inv`);
-* when `h` is strictly positive, `Ft` is positive definite (`posDef_unitarizingMatrix`);
-* when `h` is right invariant, `wᴴ Ft w = Ft` (`conjTranspose_dualBasis_mul_unitarizingMatrix_mul`)
-  and `w Ft⁻¹ wᴴ = Ft⁻¹` (`dualBasis_mul_unitarizingMatrix_inv_mul_conjTranspose`);
-* when `M` is simple and `h` is strictly positive and right invariant, `Ft` is uniquely determined
-  among positive definite matrices by `Tr F = Tr F⁻¹` and `wᴴ F w = F`
-  (`eq_unitarizingMatrix_of_posDef`).
+* when $`h` commutes with {name}`star`, $`\mathit{Ft}` is Hermitian
+  ({forward (full := TauCeti.Comodule.isHermitian_unitarizingMatrix)}`isHermitian_unitarizingMatrix`)
+  and satisfies $`\operatorname{Tr} \mathit{Ft} = \operatorname{Tr} \mathit{Ft}^{-1}`
+  ({forward (full := TauCeti.Comodule.trace_unitarizingMatrix_eq_trace_inv)}`trace_unitarizingMatrix_eq_trace_inv`);
+* when $`h` is strictly positive, $`\mathit{Ft}` is positive definite
+  ({forward (full := TauCeti.Comodule.posDef_unitarizingMatrix)}`posDef_unitarizingMatrix`);
+* when $`h` is right invariant, $`w^{\mathsf{H}} \mathit{Ft}\, w = \mathit{Ft}`
+  ({forward (full := TauCeti.Comodule.conjTranspose_dualBasis_mul_unitarizingMatrix_mul)}`conjTranspose_dualBasis_mul_unitarizingMatrix_mul`)
+  and $`w\, \mathit{Ft}^{-1} w^{\mathsf{H}} = \mathit{Ft}^{-1}`
+  ({forward (full := TauCeti.Comodule.dualBasis_mul_unitarizingMatrix_inv_mul_conjTranspose)}`dualBasis_mul_unitarizingMatrix_inv_mul_conjTranspose`);
+* when $`M` is simple and $`h` is strictly positive and right invariant, $`\mathit{Ft}` is uniquely
+  determined among positive definite matrices by $`\operatorname{Tr} F = \operatorname{Tr} F^{-1}`
+  and $`w^{\mathsf{H}} F w = F`
+  ({forward (full := TauCeti.Comodule.eq_unitarizingMatrix_of_posDef)}`eq_unitarizingMatrix_of_posDef`).
 
 ## Main declarations
 
-* `TauCeti.Comodule.unitarizingMatrix`: the normalized unitarizing matrix `Ft` of a finite basis.
-* `TauCeti.Comodule.isHermitian_unitarizingMatrix`,
-  `TauCeti.Comodule.trace_unitarizingMatrix_eq_trace_inv`, and
-  `TauCeti.Comodule.posDef_unitarizingMatrix`: Hermiticity, trace normalization `Tr Ft = Tr Ft⁻¹`,
-  and positive definiteness.
-* `TauCeti.Comodule.conjTranspose_dualBasis_mul_unitarizingMatrix_mul` and
-  `TauCeti.Comodule.conjTranspose_map_star_mul_unitarizingMatrix_mul`: Haar invariance
-  `wᴴ Ft w = Ft` (and `(u.map star)ᴴ Ft (u.map star) = Ft` when `u` is unitary).
-* `TauCeti.Comodule.eq_unitarizingMatrix_of_posDef`: uniqueness of `Ft` on a simple comodule.
-* `TauCeti.AlgebraicHaar.posDef_unitarizingMatrix`,
-  `TauCeti.AlgebraicHaar.trace_unitarizingMatrix_eq_trace_inv`, and
-  `TauCeti.AlgebraicHaar.unitarizingMatrix_of_subsingleton`: specializations to `AlgebraicHaar A`.
+* {forward}`TauCeti.Comodule.unitarizingMatrix`: the normalized unitarizing matrix $`\mathit{Ft}` of
+  a finite basis.
+* {forward}`TauCeti.Comodule.isHermitian_unitarizingMatrix`,
+  {forward}`TauCeti.Comodule.trace_unitarizingMatrix_eq_trace_inv`, and
+  {forward}`TauCeti.Comodule.posDef_unitarizingMatrix`: Hermiticity, trace normalization
+  $`\operatorname{Tr} \mathit{Ft} = \operatorname{Tr} \mathit{Ft}^{-1}`, and positive definiteness.
+* {forward}`TauCeti.Comodule.conjTranspose_dualBasis_mul_unitarizingMatrix_mul` and
+  {forward}`TauCeti.Comodule.conjTranspose_map_star_mul_unitarizingMatrix_mul`: Haar invariance
+  $`w^{\mathsf{H}} \mathit{Ft}\, w = \mathit{Ft}` (and
+  $`(\operatorname{map}(u, \operatorname{star}))^{\mathsf{H}}\, \mathit{Ft}\, \operatorname{map}(u, \operatorname{star}) = \mathit{Ft}`
+  when $`u` is unitary).
+* {forward}`TauCeti.Comodule.eq_unitarizingMatrix_of_posDef`: uniqueness of $`\mathit{Ft}` on a
+  simple comodule.
+* {forward}`TauCeti.AlgebraicHaar.posDef_unitarizingMatrix`,
+  {forward}`TauCeti.AlgebraicHaar.trace_unitarizingMatrix_eq_trace_inv`, and
+  {forward}`TauCeti.AlgebraicHaar.unitarizingMatrix_of_subsingleton`: specializations to
+  {name}`TauCeti.AlgebraicHaar` on $`A`.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Proposition 3.2.9 and
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Proposition 3.2.9 and
   Theorem 5.4.1.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Theorem 1.4.2 and Step 1 of Theorem 1.6.6.
 -/
 
@@ -68,20 +84,25 @@ section UnitarizingMatrix
 variable {A M ι : Type*} [Ring A] [StarRing A] [HopfAlgebra ℂ A]
   [AddCommGroup M] [Module ℂ M] [Comodule ℂ A M] [Fintype ι] [DecidableEq ι]
 
-/-- The normalized unitarizing matrix `Ft` of a finite basis `b` with respect to `h : A →ₗ[ℂ] ℂ`.
+/-- The normalized unitarizing matrix $`\mathit{Ft}` of a finite basis {lean}`b` with respect to
+{lean}`h : A →ₗ[ℂ] ℂ`.
 
-Writing `G` for the Haar Gram matrix of the explicit dual comodule `M*` in `b.dualBasis`, `Ft` is
-`√(re (Tr G⁻¹) / re (Tr G)) • G`. When `h` is right invariant, `Ft` satisfies `wᴴ Ft w = Ft` for
-the dual-basis coefficient matrix `w`; when `h` commutes with `star`, `Ft` is Hermitian with
-`Tr Ft = Tr Ft⁻¹`; when `h` is strictly positive, `Ft` is positive definite, so a strictly positive
-right invariant integral yields a matrix `Ft` that unitarizes the dual corepresentation. -/
+Writing $`G` for the Haar Gram matrix of the explicit dual comodule $`M^*` in {lean}`b.dualBasis`,
+$`\mathit{Ft}` is
+$`\sqrt{\operatorname{re}(\operatorname{Tr} G^{-1}) / \operatorname{re}(\operatorname{Tr} G)} \cdot G`.
+When {lean}`h` is right invariant, $`\mathit{Ft}` satisfies
+$`w^{\mathsf{H}} \mathit{Ft}\, w = \mathit{Ft}` for the dual-basis coefficient matrix $`w`; when
+{lean}`h` commutes with {name}`star`, $`\mathit{Ft}` is Hermitian with
+$`\operatorname{Tr} \mathit{Ft} = \operatorname{Tr} \mathit{Ft}^{-1}`; when {lean}`h` is strictly
+positive, $`\mathit{Ft}` is positive definite, so a strictly positive right invariant integral
+yields a matrix $`\mathit{Ft}` that unitarizes the dual corepresentation. -/
 noncomputable def unitarizingMatrix (h : A →ₗ[ℂ] ℂ) (b : Basis ι ℂ M) : Matrix ι ι ℂ :=
   letI : Module.Finite ℂ M := Module.Finite.of_basis b
   letI := dual (R := ℂ) (H := A) (M := M)
   let G := haarGramMatrix h b.dualBasis
   Real.sqrt ((G⁻¹.trace).re / (G.trace).re) • G
 
-/-- Unfold `unitarizingMatrix` as a nonnegative-real multiple of the dual-basis Haar Gram
+/-- Unfold {name}`unitarizingMatrix` as a nonnegative-real multiple of the dual-basis Haar Gram
 matrix. -/
 theorem unitarizingMatrix_eq_smul_haarGramMatrix [Module.Finite ℂ M]
     (h : A →ₗ[ℂ] ℂ) (b : Basis ι ℂ M) :
@@ -91,8 +112,8 @@ theorem unitarizingMatrix_eq_smul_haarGramMatrix [Module.Finite ℂ M]
         ((haarGramMatrix h b.dualBasis).trace).re) • haarGramMatrix h b.dualBasis :=
   (rfl)
 
-/-- When `b` has unitary coefficient matrix `u`, the Haar Gram matrix of `b.dualBasis` has entries
-`G j l = h (∑ i, u i j * star (u i l))`. -/
+/-- When {lean}`b` has unitary coefficient matrix $`u`, the Haar Gram matrix of {lean}`b.dualBasis`
+has entries $`G(j, l) = h\left(\sum_i u(i, j) \cdot \operatorname{star}(u(i, l))\right)`. -/
 theorem haarGramMatrix_dualBasis_apply_of_mem_unitary [Module.Finite ℂ M] (h : A →ₗ[ℂ] ℂ)
     (b : Basis ι ℂ M) (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) (j l : ι) :
     letI := dual (R := ℂ) (H := A) (M := M)
@@ -101,7 +122,7 @@ theorem haarGramMatrix_dualBasis_apply_of_mem_unitary [Module.Finite ℂ M] (h :
   let _ := dual (R := ℂ) (H := A) (M := M)
   simp [haarGramMatrix_apply, coefficientMatrix_dualBasis_of_mem_unitary b hu]
 
-/-- Scaling `h` by a positive real constant leaves `unitarizingMatrix` unchanged. -/
+/-- Scaling {lean}`h` by a positive real constant leaves {name}`unitarizingMatrix` unchanged. -/
 theorem unitarizingMatrix_smul (h : A →ₗ[ℂ] ℂ) {c : ℝ} (hc : 0 < c) (b : Basis ι ℂ M) :
     unitarizingMatrix (c • h) b = unitarizingMatrix h b := by
   let _ : Module.Finite ℂ M := Module.Finite.of_basis b
@@ -132,8 +153,8 @@ theorem isHermitian_unitarizingMatrix {h : A →ₗ[ℂ] ℂ} (hstar : ∀ a, h 
   refine (IsHermitian.ext fun j l ↦ ?_).smul (IsSelfAdjoint.all _)
   simp [haarGramMatrix_apply, ← hstar, star_sum]
 
-/-- For any star-preserving functional `h`, the unitarizing matrix satisfies
-`Tr Ft = Tr Ft⁻¹`. -/
+/-- For any star-preserving functional {lean}`h`, the unitarizing matrix satisfies
+$`\operatorname{Tr} \mathit{Ft} = \operatorname{Tr} \mathit{Ft}^{-1}`. -/
 theorem trace_unitarizingMatrix_eq_trace_inv {h : A →ₗ[ℂ] ℂ}
     (hstar : ∀ a, h (star a) = star (h a)) (b : Basis ι ℂ M) :
     (unitarizingMatrix h b).trace = (unitarizingMatrix h b)⁻¹.trace := by
@@ -165,7 +186,9 @@ section StrictlyPositive
 
 variable [StarModule ℂ A] {h : A →ₗ[ℂ] ℂ}
 
-/-- For a strictly positive functional `h`, the unitarizing matrix `Ft` is positive definite. -/
+/-- For a strictly positive functional {lean}`h`, the unitarizing matrix $`\mathit{Ft}` is positive
+definite.
+-/
 theorem posDef_unitarizingMatrix (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a)) (b : Basis ι ℂ M) :
     (unitarizingMatrix h b).PosDef := by
   let _ : Module.Finite ℂ M := Module.Finite.of_basis b
@@ -178,7 +201,7 @@ theorem posDef_unitarizingMatrix (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a)) 
       (div_pos (Complex.pos_iff.mp hG.inv.trace_pos).1 (Complex.pos_iff.mp hG.trace_pos).1))
 
 /-- On a basis indexed by a subsingleton type (such as a one-dimensional comodule), the normalized
-unitarizing matrix of any strictly positive functional is `1`. -/
+unitarizing matrix of any strictly positive functional is $`1`. -/
 @[simp]
 theorem unitarizingMatrix_of_subsingleton [Subsingleton ι]
     (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a)) (b : Basis ι ℂ M) :
@@ -215,8 +238,9 @@ section StarCoalgebra
 
 variable [StarModule ℂ A] [StarCoalgebra ℂ A] {h : A →ₗ[ℂ] ℂ}
 
-/-- Right Haar invariance of the unitarizing matrix on the dual basis: `wᴴ Ft w = Ft` for
-`w = coefficientMatrix b.dualBasis`. -/
+/-- Right Haar invariance of the unitarizing matrix on the dual basis:
+$`w^{\mathsf{H}} \mathit{Ft}\, w = \mathit{Ft}` for $`w` = {name}`coefficientMatrix` of
+{lean}`b.dualBasis`. -/
 theorem conjTranspose_dualBasis_mul_unitarizingMatrix_mul [Module.Finite ℂ M]
     (hh : h.IsRightInvariantIntegral) (b : Basis ι ℂ M) :
     letI := dual (R := ℂ) (H := A) (M := M)
@@ -236,8 +260,10 @@ theorem conjTranspose_dualBasis_mul_unitarizingMatrix_mul [Module.Finite ℂ M]
   rw [hmap, Matrix.mul_smul, Matrix.smul_mul,
     conjTranspose_coefficientMatrix_mul_haarGramMatrix_mul hh b.dualBasis]
 
-/-- For a basis `b` with unitary coefficient matrix `u`, right invariance of `h` gives the
-conjugate unitarizing equation `(u.map star)ᴴ * Ft * (u.map star) = Ft`. -/
+/-- For a basis {lean}`b` with unitary coefficient matrix $`u`, right invariance of {lean}`h` gives
+the conjugate unitarizing equation
+$`(\operatorname{map}(u, \operatorname{star}))^{\mathsf{H}} \cdot \mathit{Ft} \cdot \operatorname{map}(u, \operatorname{star}) = \mathit{Ft}`.
+-/
 theorem conjTranspose_map_star_mul_unitarizingMatrix_mul
     (hh : h.IsRightInvariantIntegral) (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
@@ -250,7 +276,9 @@ theorem conjTranspose_map_star_mul_unitarizingMatrix_mul
   rw [← coefficientMatrix_dualBasis_of_mem_unitary b hu]
   exact conjTranspose_dualBasis_mul_unitarizingMatrix_mul hh b
 
-/-- Inverted dual-basis invariance: `w * Ft⁻¹ * wᴴ = Ft⁻¹` for any right invariant integral `h`. -/
+/-- Inverted dual-basis invariance:
+$`w \cdot \mathit{Ft}^{-1} \cdot w^{\mathsf{H}} = \mathit{Ft}^{-1}` for any right invariant integral
+{lean}`h`. -/
 theorem dualBasis_mul_unitarizingMatrix_inv_mul_conjTranspose [Module.Finite ℂ M]
     (hh : h.IsRightInvariantIntegral) (b : Basis ι ℂ M) :
     letI := dual (R := ℂ) (H := A) (M := M)
@@ -263,8 +291,9 @@ theorem dualBasis_mul_unitarizingMatrix_inv_mul_conjTranspose [Module.Finite ℂ
     (coefficientMatrix_mul_map_antipode b.dualBasis)
     (conjTranspose_dualBasis_mul_unitarizingMatrix_mul hh b)
 
-/-- For a basis `b` with unitary coefficient matrix `u`, inverted conjugate invariance gives
-`(u.map star) * Ft⁻¹ * (u.map star)ᴴ = Ft⁻¹` for any right invariant integral `h`. -/
+/-- For a basis {lean}`b` with unitary coefficient matrix $`u`, inverted conjugate invariance gives
+$`\operatorname{map}(u, \operatorname{star}) \cdot \mathit{Ft}^{-1} \cdot (\operatorname{map}(u, \operatorname{star}))^{\mathsf{H}} = \mathit{Ft}^{-1}`
+for any right invariant integral {lean}`h`. -/
 theorem map_star_mul_unitarizingMatrix_inv_mul_conjTranspose
     (hh : h.IsRightInvariantIntegral) (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
@@ -277,8 +306,9 @@ theorem map_star_mul_unitarizingMatrix_inv_mul_conjTranspose
   rw [← coefficientMatrix_dualBasis_of_mem_unitary b hu]
   exact dualBasis_mul_unitarizingMatrix_inv_mul_conjTranspose hh b
 
-/-- Schur-scalar step: on a simple comodule `M`, any matrix `F` satisfying `wᴴ F w = F` for
-`w = coefficientMatrix b.dualBasis` is a complex scalar multiple of `unitarizingMatrix h b`. -/
+/-- Schur-scalar step: on a simple comodule {lean}`M`, any matrix {lean}`F` satisfying
+$`w^{\mathsf{H}} F w = F` for $`w` = {name}`coefficientMatrix` of {lean}`b.dualBasis` is a complex
+scalar multiple of {lean}`unitarizingMatrix h b`. -/
 private theorem exists_eq_smul_unitarizingMatrix [Module.Finite ℂ M]
     [IsSimpleOrder (Subcomodule ℂ A M)]
     (hh : h.IsRightInvariantIntegral) (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a))
@@ -309,10 +339,10 @@ private theorem exists_eq_smul_unitarizingMatrix [Module.Finite ℂ M]
     F = Ft * (Ft⁻¹ * F) := by rw [← Matrix.mul_assoc, mul_nonsing_inv Ft hFtdet, Matrix.one_mul]
     _ = c • Ft := by rw [hFtF, Matrix.mul_smul, Matrix.mul_one]
 
-/-- **Uniqueness of the normalized unitarizing matrix.** On a simple comodule `M`, if `h` is a
-strictly positive right invariant integral, then `unitarizingMatrix h b` is the unique positive
-definite matrix `F` satisfying `Tr F = Tr F⁻¹` and `wᴴ F w = F` for
-`w = coefficientMatrix b.dualBasis`. -/
+/-- *Uniqueness of the normalized unitarizing matrix.* On a simple comodule {lean}`M`, if {lean}`h`
+is a strictly positive right invariant integral, then {lean}`unitarizingMatrix h b` is the unique
+positive definite matrix {lean}`F` satisfying $`\operatorname{Tr} F = \operatorname{Tr} F^{-1}` and
+$`w^{\mathsf{H}} F w = F` for $`w` = {name}`coefficientMatrix` of {lean}`b.dualBasis`. -/
 theorem eq_unitarizingMatrix_of_posDef [Module.Finite ℂ M]
     [IsSimpleOrder (Subcomodule ℂ A M)]
     (hh : h.IsRightInvariantIntegral) (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a))
@@ -331,8 +361,9 @@ theorem eq_unitarizingMatrix_of_posDef [Module.Finite ℂ M]
   exact hF.eq_of_eq_smul_of_trace_eq_trace_inv (posDef_unitarizingMatrix hpos b) hFc htr
     (trace_unitarizingMatrix_eq_trace_inv (StarPositiveFunctional.mk h hnonneg).map_star b)
 
-/-- Uniqueness of `unitarizingMatrix` phrased directly in terms of
-`(u.map star)ᴴ F (u.map star) = F` when `b` has unitary coefficient matrix `u`. -/
+/-- Uniqueness of {name}`unitarizingMatrix` phrased directly in terms of
+$`(\operatorname{map}(u, \operatorname{star}))^{\mathsf{H}}\, F\, \operatorname{map}(u, \operatorname{star}) = F`
+when {lean}`b` has unitary coefficient matrix $`u`. -/
 theorem eq_unitarizingMatrix_of_map_star [IsSimpleOrder (Subcomodule ℂ A M)]
     (hh : h.IsRightInvariantIntegral) (hpos : ∀ a, a ≠ 0 → 0 < h (star a * a))
     (b : Basis ι ℂ M) (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A))
@@ -358,18 +389,20 @@ open TauCeti.Comodule
 variable {A M ι : Type*} [Ring A] [StarRing A] [HopfAlgebra ℂ A] [StarModule ℂ A]
   [AddCommGroup M] [Module ℂ M] [Comodule ℂ A M] [Fintype ι] [DecidableEq ι]
 
-/-- For `h : AlgebraicHaar A`, the unitarizing matrix of any finite basis is positive definite. -/
+/-- For {lean}`h : AlgebraicHaar A`, the unitarizing matrix of any finite basis is positive
+definite. -/
 theorem posDef_unitarizingMatrix (h : AlgebraicHaar A) (b : Basis ι ℂ M) :
     (unitarizingMatrix h.toLinearMap b).PosDef :=
   Comodule.posDef_unitarizingMatrix (fun _ ↦ h.map_star_mul_self_pos) b
 
-/-- For `h : AlgebraicHaar A`, the unitarizing matrix satisfies `Tr Ft = Tr Ft⁻¹`. -/
+/-- For {lean}`h : AlgebraicHaar A`, the unitarizing matrix satisfies
+$`\operatorname{Tr} \mathit{Ft} = \operatorname{Tr} \mathit{Ft}^{-1}`. -/
 theorem trace_unitarizingMatrix_eq_trace_inv (h : AlgebraicHaar A) (b : Basis ι ℂ M) :
     (unitarizingMatrix h.toLinearMap b).trace = (unitarizingMatrix h.toLinearMap b)⁻¹.trace :=
   Comodule.trace_unitarizingMatrix_eq_trace_inv h.map_star b
 
 /-- On a basis indexed by a subsingleton type (such as a one-dimensional comodule), the
-unitarizing matrix with respect to `h : AlgebraicHaar A` is `1`. -/
+unitarizing matrix with respect to {lean}`h : AlgebraicHaar A` is $`1`. -/
 @[simp]
 theorem unitarizingMatrix_of_subsingleton [Subsingleton ι] (h : AlgebraicHaar A)
     (b : Basis ι ℂ M) :
