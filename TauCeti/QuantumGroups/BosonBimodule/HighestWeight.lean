@@ -15,11 +15,12 @@ Let `c` be a primitive vector of weight `m` in the half algebra `f`, for a simpl
 `V(λ)` have weight `m + l - 2s`, and `Eᵢ w_(s+1)` is an explicit multiple of `w_s`. This file
 computes the component of `w_s` killed by `Eᵢ`,
 `y_s = ∑_j C_j Fᵢ^(j) w_(s-j)` with `C_0 = 1`,
-and shows that for `s ≤ l` and `n ≤ m + l - 2s` the vectors `Fᵢ^(n) y_s` and `Fᵢ^(n) w_s` differ by
-a combination of the vectors `Fᵢ^(n+j) w_(s-j)`, `j > 0`, with coefficients in the maximal ideal of
-a local ring that contains the parameter `p = qᵢ⁻¹`.
+and shows that for `s ≤ m`, `s ≤ l` and `n ≤ m + l - 2s` the vectors `Fᵢ^(n) y_s` and `Fᵢ^(n) w_s`
+differ by a combination of the vectors `Fᵢ^(n+j) w_(s-j)`, `j > 0`, with coefficients in the maximal
+ideal of a local ring, if this ideal contains the parameter `p = qᵢ⁻¹ ≠ 0`.
 
-The statements are about two operators `E`, `F` and a sequence of vectors with these relations.
+The statements are about two operators `E`, `F` and a sequence of vectors with these relations. That
+the vectors `κ_s(c) u` of `V(λ)` satisfy the relations is not proved in this file.
 
 ## Main results
 

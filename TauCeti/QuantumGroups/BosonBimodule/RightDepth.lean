@@ -10,17 +10,19 @@ public import TauCeti.QuantumGroups.BosonBimodule.Loop
 /-!
 # Classes in the image of a power of a right raising operator
 
-Let `S` be a `TauCeti.BosonSystem` whose parameters lie in the maximal ideal of a local ring `A`.
-A class `x` of degree `β` is *right deep* of order `N` at the index `i` if it is congruent to
-`Fᵢ'^N d` for a class `d`. In Kashiwara's notation this says `εᵢ*(x) ≥ N`. For the half algebra and
-a dominant weight `λ`, the classes that are right deep of order `⟨λ, hᵢ⟩ + 1` at some `i` are those
-sent to zero in the crystal of `V(λ)`.
+Let `S` be a `TauCeti.BosonSystem` whose parameters lie in the maximal ideal of a local ring `A`. A
+class `x` of degree `β` is *right deep* of order `N` at the index `i` if it is congruent to
+`Fᵢ'^N d` for a class `d`. In Kashiwara's notation this says `εᵢ*(x) ≥ N`. The notion is motivated
+by Kashiwara's theorem, which is not proved in this file, that for the half algebra and a dominant
+weight `λ` the classes that are right deep of order `⟨λ, hᵢ⟩ + 1` at some `i` are those sent to zero
+in the crystal of `V(λ)`.
 
 ## Main results
 
 * `TauCeti.BosonSystem.IsRightDeep.raise`: the raising operators on the left preserve right deep
   classes.
-* `TauCeti.BosonSystem.isRightDeep_of_sub_stringVec_mem`: the depth of the class of a string vector.
+* `TauCeti.BosonSystem.isRightDeep_of_sub_stringVec_mem`: a lower bound for the depth of the class
+  of a string vector.
 -/
 
 public section

@@ -36,6 +36,8 @@ and `A` need not be a discrete valuation ring. The statements take the hypothesi
 * `TauCeti.image_mkQ_range_halfCrystalBasis`: `B(∞)` is the set of classes of the vectors
   `F_(i₁) ⋯ F_(iₙ) 1`.
 * `TauCeti.exists_halfKashiwaraF_halfCrystalBasis_sub_mem`: the operators `Fᵢ` map `B(∞)` to itself.
+* `TauCeti.halfCrystalBasis_eq_one_iff`: `1` is the only element of `B(∞)` that every `Eᵢ` sends to
+  zero.
 * `TauCeti.halfPairing_mem_range`: the form is integral on `L(∞)`.
 * `TauCeti.halfPairing_halfCrystalBasis_self_sub_one_mem` and
   `TauCeti.halfPairing_halfCrystalBasis_mem`: the elements of `B(∞)` are orthonormal
@@ -217,6 +219,22 @@ theorem exists_halfKashiwaraF_halfCrystalBasis_sub_mem (i : ι) (b : Σ β, (�
   refine ⟨⟨_, c⟩, rfl, ?_⟩
   rw [← span_range_halfCrystalBasis hgen A hA]
   exact BosonSystem.smul_lattice_le (S := 𝒮) _ _ _ _ _ _ _ hc
+
+/-- **The element `1` is the only element of `B(∞)` that every `Eᵢ` sends to zero**: a member of
+`halfCrystalBasis` is `1` if and only if every `Eᵢ` maps it into `𝔪 L(∞)`. -/
+theorem halfCrystalBasis_eq_one_iff (b : Σ β, (𝒮).ClassIndex A β) :
+    halfCrystalBasis hgen A hA b = 1 ↔ ∀ i, halfKashiwaraE (hgen i) (halfCrystalBasis hgen A hA b) ∈
+      maximalIdeal A • halfCrystalLattice hgen A := by
+  rw [← span_range_halfCrystalBasis hgen A hA]
+  exact BosonSystem.basis_eq_u_iff (S := 𝒮) (fun i => inv_ne_zero (hgen i).ne_zero) hA
+    (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q))
+    (halfGradedPiece_le_span_isWord hgen) (DirectSum.Decomposition.isInternal 𝒜) b
+
+/-- The element `1` is a member of `halfCrystalBasis`. -/
+theorem one_mem_range_halfCrystalBasis : 1 ∈ Set.range (halfCrystalBasis hgen A hA) :=
+  BosonSystem.u_mem_range_basis (S := 𝒮) (fun i => inv_ne_zero (hgen i).ne_zero) hA
+    (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q))
+    (halfGradedPiece_le_span_isWord hgen) (DirectSum.Decomposition.isInternal 𝒜)
 
 /-- The members of `halfCrystalBasis` have norm one modulo the maximal ideal. -/
 theorem halfPairing_halfCrystalBasis_self_sub_one_mem (b : Σ β, (𝒮).ClassIndex A β) :

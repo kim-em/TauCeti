@@ -266,6 +266,33 @@ theorem lower_basis_mem_or_exists_sub_mem (i : I) (n : Σ β, S.ClassIndex A β)
     · obtain ⟨c, hc⟩ := exists_sub_rep_mem h2
       exact Or.inr ⟨⟨_, c⟩, by rwa [basis_apply _ _ _ _ _ _ ⟨_, c⟩], h1⟩
 
+/-- The generator is a member of the basis. -/
+theorem u_mem_range_basis : S.u ∈ Set.range (basis A h0 hpA hφ hu hspan hint) :=
+  let c : S.ClassIndex A 0 := Quotient.mk (S.wordSetoid A 0) ⟨S.u, IsWord.nil⟩
+  ⟨⟨0, c⟩, (isWord_basis h0 hpA hφ hu hspan hint ⟨0, c⟩).eq_u⟩
+
+/-- **The generator is the only member of the basis that is killed by every lowering operator**
+modulo the maximal ideal. -/
+theorem basis_eq_u_iff (n : Σ β, S.ClassIndex A β) :
+    basis A h0 hpA hφ hu hspan hint n = S.u ↔ ∀ i, S.E i (basis A h0 hpA hφ hu hspan hint n) ∈
+      maximalIdeal A • Submodule.span A (Set.range (basis A h0 hpA hφ hu hspan hint)) := by
+  have hn := isWord_basis h0 hpA hφ hu hspan hint n
+  constructor
+  · intro h i
+    rw [h, lower_eq_zero_of_apply_eq_zero (β := 0) rfl IsWord.nil.mem_piece]
+    exact zero_mem _
+  · intro h
+    have hu0 : S.u ≠ 0 := by rintro h; simp [h] at hu
+    have h1 : n.1 = 0 := by
+      refine eq_zero_of_forall_lower_mem h0 hpA hu0 (hn.mem_classes (A := A)) fun i γ hγ => ?_
+      rcases (isLoopStep h0 hpA n.1).lower_classes hγ hn.mem_classes with h2 | ⟨h2, -⟩
+      · exact h2
+      · obtain ⟨m, hm, -⟩ := existsUnique_sub_basis_mem h0 hpA hφ hu hspan hint h2
+        exact absurd (by simpa [-basis_apply] using sub_mem (h i) hm)
+          (notMem_smul_span_range_basis (basis A h0 hpA hφ hu hspan hint) m)
+    rw [h1] at hn
+    exact hn.eq_u
+
 /-- The members of the basis have norm one modulo the maximal ideal. -/
 theorem apply_basis_self_sub_one_mem (n : Σ β, S.ClassIndex A β) :
     φ (basis A h0 hpA hφ hu hspan hint n) (basis A h0 hpA hφ hu hspan hint n) - 1 ∈

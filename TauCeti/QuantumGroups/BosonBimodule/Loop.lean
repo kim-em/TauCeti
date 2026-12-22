@@ -10,11 +10,11 @@ public import TauCeti.QuantumGroups.BosonBimodule.System
 /-!
 # The crystal lattice of a two-sided boson system
 
-Let `S` be a `TauCeti.BosonSystem` and let `A` be a local ring whose maximal ideal has the
-parameters of `S` in its image. This file proves, by one induction on the degree, that the lattices
-spanned by words in the raising operators and the classes of these words behave like Kashiwara's
-`(L(∞), B(∞))`. The induction hypothesis `TauCeti.BosonSystem.IsLoopStep` in degree `β` has four
-parts:
+Let `S` be a `TauCeti.BosonSystem` with nonzero parameters and let `A` be a local ring whose maximal
+ideal has these parameters in its image. This file proves, by one induction on the degree, that the
+lattices spanned by words in the raising operators and the classes of these words behave like
+Kashiwara's `(L(∞), B(∞))`. The induction hypothesis `TauCeti.BosonSystem.IsLoopStep` in degree `β`
+has four parts:
 
 1. the lattices and classes built from the left and from the right raising operators agree;
 2. the lowering operators of both sides preserve the lattices;

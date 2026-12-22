@@ -11,11 +11,11 @@ public import Mathlib.RingTheory.Nakayama
 /-!
 # The lattice of a primitive vector and Kashiwara's operators on its two sides
 
-A primitive vector `c` of a two-sided boson action generates the vectors `stringVec c n s`, the
-left divided powers of `κ_s`. Over a local ring `A` whose maximal ideal has the parameter in its
-image, their `A`-span in one degree is `TauCeti.BosonBimodule.stringLattice`. This file shows that
-the span is the same for the left and for the right strings, and computes the raising and lowering
-operators of both sides on it modulo the maximal ideal.
+A primitive vector `c` of a two-sided boson action generates the vectors `stringVec c n s`, the left
+divided powers of `κ_s`. If the parameter is nonzero, then over a local ring `A` whose maximal ideal
+has it in its image, their `A`-span in one degree is `TauCeti.BosonBimodule.stringLattice`. This
+file shows that the span is the same for the left and for the right strings, and computes the
+raising and lowering operators of both sides on it modulo the maximal ideal.
 
 ## Main definitions
 

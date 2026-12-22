@@ -11,9 +11,9 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 /-!
 # The two string bases of a primitive vector agree modulo the maximal ideal
 
-Let `M` be a `TauCeti.BosonBimodule` with parameter `p` on a `K`-vector space `V`, and let `c` be a
-primitive vector of weight `m` with `κ_(m+1) = 0`. The vectors `l^(n-s) κ_s` for `s ≤ min n m` are
-the *left strings* of `c` in degree `n`. Exchanging the two sides gives the *right strings*
+Let `M` be a `TauCeti.BosonBimodule` with parameter `p ≠ 0` on a `K`-vector space `V`, and let `c`
+be a primitive vector of weight `m` with `κ_(m+1) = 0`. The vectors `l^(n-s) κ_s` for `s ≤ min n m`
+are the *left strings* of `c` in degree `n`. Exchanging the two sides gives the *right strings*
 `r^(n-t) κ*_t`. This file compares the two families when `p` lies in the maximal ideal of a local
 ring `A` mapping to `K`: the coordinates of `r^(b) κ*_t` in the left strings lie in the image of
 `A`, and modulo the maximal ideal `r^(b) κ*_t` is the single left string with `s = min b (m - t)`.

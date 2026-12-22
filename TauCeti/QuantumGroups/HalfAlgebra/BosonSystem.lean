@@ -300,7 +300,8 @@ theorem halfBoson_dividedLeft {i : ι} (hi : IsGenericQuantumParameter (q ^ D.sy
   have h : ((halfBoson (D := D) (q := q) i).mulLeft ^ n) x = θ i ^ n * x := by
     change (LinearMap.mulLeft K (θ i) ^ n) x = _
     rw [LinearMap.pow_mulLeft, LinearMap.mulLeft_apply]
-  rw [BosonBimodule.dividedLeft_eq hi.inv, h, quantumFactorial_inv, quantumDividedPower_def, smul_mul_assoc]
+  rw [BosonBimodule.dividedLeft_eq hi.inv, h, quantumFactorial_inv, quantumDividedPower_def,
+    smul_mul_assoc]
 
 theorem halfBoson_flip_dividedLeft {i : ι} (hi : IsGenericQuantumParameter (q ^ D.symmetrizer i))
     (n : ℕ) (x : H) : (halfBoson i).flip.dividedLeft n x =
@@ -308,7 +309,8 @@ theorem halfBoson_flip_dividedLeft {i : ι} (hi : IsGenericQuantumParameter (q ^
   have h : ((halfBoson (D := D) (q := q) i).flip.mulLeft ^ n) x = x * θ i ^ n := by
     change (LinearMap.mulRight K (θ i) ^ n) x = _
     rw [LinearMap.pow_mulRight, LinearMap.mulRight_apply]
-  rw [BosonBimodule.dividedLeft_eq hi.inv, h, quantumFactorial_inv, quantumDividedPower_def, mul_smul_comm]
+  rw [BosonBimodule.dividedLeft_eq hi.inv, h, quantumFactorial_inv, quantumDividedPower_def,
+    mul_smul_comm]
 
 theorem isStringOperators_halfBoson {i : ι} (hi : IsGenericQuantumParameter (q ^ D.symmetrizer i)) :
     (halfBoson i).IsStringOperators (halfKashiwaraF hi) (halfKashiwaraE hi) where
