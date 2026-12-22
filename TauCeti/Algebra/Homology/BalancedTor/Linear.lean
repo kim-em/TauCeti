@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Algebra.Homology.BalancedTor.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `R`-linear comparison of `Tor` over a ring with `Tor` over a linear category
+# $`R`-linear comparison of $`\operatorname{Tor}` over a ring with $`\operatorname{Tor}` over a
+linear category
 
-Let `A` be an algebra over a commutative ring `R` and `C` an essentially small `R`-linear
-preadditive category. Suppose that a functor `F` from right `A`-modules to right `C`-modules and a
-functor `V` from left `A`-modules to left `C`-modules, the latter preserving homology and projective
-objects (for instance an equivalence), carry the balanced tensor product over `A` to the `R`-linear
-coend tensor product over `C`, as `R`-modules and naturally in both modules. Deriving this
-comparison in the left module identifies `Tor_n^A(M, N)` with the `R`-linear
-`ModCat.linearTor R n (F M) (V N)`, as `R`-modules and naturally in both modules
-(`TauCeti.balancedTorLinearIsoOfFunctorLinearIso`).
+Let $`A` be an algebra over a commutative ring $`R` and $`C` an essentially small $`R`-linear
+preadditive category. Suppose that a functor $`F` from right $`A`-modules to right $`C`-modules and
+a functor $`V` from left $`A`-modules to left $`C`-modules, the latter preserving homology and
+projective objects (for instance an equivalence), carry the balanced tensor product over $`A` to the
+$`R`-linear coend tensor product over $`C`, as $`R`-modules and naturally in both modules. Deriving
+this comparison in the left module identifies $`\operatorname{Tor}_n^A(M, N)` with the $`R`-linear
+$`\operatorname{Tor}` {name (full := TauCeti.ModCat.linearTor)}`ModCat.linearTor` of $`F(M)` and
+$`V(N)` in degree $`n`, as $`R`-modules and naturally in both modules
+({forward}`TauCeti.balancedTorLinearIsoOfFunctorLinearIso`).
 
-This is the `R`-linear counterpart of `TauCeti.balancedTorForgetIsoOfFunctorForgetIso`, which
-compares the underlying abelian groups with `ModCat.tor`.
+This is the $`R`-linear counterpart of {name}`TauCeti.balancedTorForgetIsoOfFunctorForgetIso`, which
+compares the underlying abelian groups with {name (full := TauCeti.ModCat.tor)}`ModCat.tor`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 2.7.2, p. 58, where
-  `Tor_n^R(A, B)` for a right `R`-module `A` and a left `R`-module `B` is `L_n(A ⊗_R -)(B)`.
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §11, pp. 50–52, for modules and
+* C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 2.7.2, p. 58, where
+  $`\operatorname{Tor}_n^R(A, B)` for a right $`R`-module $`A` and a left $`R`-module $`B` is
+  $`L_n(A \otimes_R -)(B)`.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §11, pp. 50–52, for modules and
   tensor products over a linear category over a commutative ring.
 -/
 
@@ -46,8 +52,9 @@ variable {R : Type t} [CommRing R] {A : Type u} [Ring A] [Algebra R A] [Small.{v
   {F : ModuleCat.{v} Aᵐᵒᵖ ⥤ ModCat.{v} Cᵒᵖ} {V : ModuleCat.{v} A ⥤ ModCat.{v} C} [V.Additive]
   [V.PreservesHomology] [V.PreservesProjectiveObjects]
 
-/-- The left derived functor of the comparison of tensor products at a right module `M`, followed
-by `leftDerivedPrecompIso` for `V`. -/
+/-- The left derived functor of the comparison of tensor products at a right module {lean}`M`,
+followed by {name (full := CategoryTheory.Functor.leftDerivedPrecompIso)}`leftDerivedPrecompIso` for
+{lean}`V`. -/
 private def balancedTorLinearIsoApp
     (e : BalancedTensorProduct.functor.{v} R A ≅
       F ⋙ ModCat.linearTensor R ⋙ (Functor.whiskeringLeft _ _ _).obj V) (n : ℕ)
@@ -91,12 +98,16 @@ private theorem balancedTorLinearIsoApp_naturality
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) key).trans (Category.assoc _ _ _).symm)))
 
 variable (R A) in
-/-- **`R`-linear `Tor` along a comparison of tensor products.** Let `C` be an essentially small
-`R`-linear preadditive category, `F` a functor from right `A`-modules to right `C`-modules, and `V`
-a functor from left `A`-modules to left `C`-modules preserving homology and projective objects (for
-instance an equivalence). An identification `e` of the `R`-modules `M ⊗_A N` with the `R`-linear
-coend tensor products `F M ⊗_C V N`, natural in both modules, induces one of the `R`-modules
-`Tor_n^A(M, N)` with `ModCat.linearTor R n (F M) (V N)`, naturally in both modules. -/
+/-- *{lean}`R`-linear $`\operatorname{Tor}` along a comparison of tensor products.* Let {lean}`C` be
+an essentially small {lean}`R`-linear preadditive category, {lean}`F` a functor from right
+{lean}`A`-modules to right {lean}`C`-modules, and {lean}`V` a functor from left {lean}`A`-modules to
+left {lean}`C`-modules preserving homology and projective objects (for instance an equivalence). An
+identification {lean}`e` of the {lean}`R`-modules $`M \otimes_A N` with the {lean}`R`-linear coend
+tensor products $`F(M) \otimes_C V(N)`, natural in both modules, induces one of the
+{lean}`R`-modules $`\operatorname{Tor}_n^A(M, N)` with the value of
+{name (full := TauCeti.ModCat.linearTor)}`ModCat.linearTor` at {lean}`R`, {lean}`n`, $`F(M)` and
+$`V(N)`, naturally in both modules.
+-/
 def balancedTorLinearIsoOfFunctorLinearIso
     (e : BalancedTensorProduct.functor.{v} R A ≅
       F ⋙ ModCat.linearTensor R ⋙ (Functor.whiskeringLeft _ _ _).obj V) (n : ℕ) :
@@ -111,9 +122,10 @@ def balancedTorLinearIsoOfFunctorLinearIso
       congr 2
       simp
 
-/-- The component of `balancedTorLinearIsoOfFunctorLinearIso` at a right module `M` is the left
-derived functor of the comparison of tensor products at `M`, followed by `leftDerivedPrecompIso`
-for `V`. -/
+/-- The component of {name}`balancedTorLinearIsoOfFunctorLinearIso` at a right module {lean}`M` is
+the left derived functor of the comparison of tensor products at {lean}`M`, followed by
+{name (full := CategoryTheory.Functor.leftDerivedPrecompIso)}`leftDerivedPrecompIso` for {lean}`V`.
+-/
 theorem balancedTorLinearIsoOfFunctorLinearIso_hom_app
     (e : BalancedTensorProduct.functor.{v} R A ≅
       F ⋙ ModCat.linearTensor R ⋙ (Functor.whiskeringLeft _ _ _).obj V) (n : ℕ)

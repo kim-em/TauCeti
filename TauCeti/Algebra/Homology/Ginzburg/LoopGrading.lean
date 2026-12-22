@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Ginzburg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop-count grading of the two-dimensional Ginzburg path algebra
 
-The Ginzburg quiver of a quiver `Q` consists of the doubled arrows and one additional loop `t_i`
-at every vertex.  Its cohomological grading gives doubled arrows degree `0` and the loops degree
-`-1`.  This file introduces the companion natural-number weight
-`TauCeti.ginzburgLoopCount`, which gives the same arrows weights `0` and `1` respectively.
+The Ginzburg quiver of a quiver $`Q` consists of the doubled arrows and one additional loop $`t_i`
+at every vertex. Its cohomological grading gives doubled arrows degree $`0` and the loops degree
+$`-1`. This file introduces the companion natural-number weight
+{forward}`TauCeti.ginzburgLoopCount`, which gives the same arrows weights $`0` and $`1`
+respectively.
 
 The two path weights contain exactly the same information: the cohomological degree of a path is
-the negative of its loop count.  Consequently the cohomological degree `-n` piece is literally the
-loop-count degree `n` piece, not merely isomorphic to it, and every positive cohomological piece
+the negative of its loop count.  Consequently the cohomological degree $`-n` piece is literally the
+loop-count degree $`n` piece, not merely isomorphic to it, and every positive cohomological piece
 vanishes.  In particular, degree zero is spanned precisely by paths containing no adjoined loop.
 This is the path decomposition needed to identify the zeroth cohomology of the two-dimensional
 Ginzburg DG algebra with the additive preprojective algebra. The image of
-`TauCeti.ginzburgMap` is exactly cohomological degree zero, and
-`TauCeti.ginzburgRetraction` kills adjoined loops and inverts that map on degree zero.
+{name}`TauCeti.ginzburgMap` is exactly cohomological degree zero, and
+{forward}`TauCeti.ginzburgRetraction` kills adjoined loops and inverts that map on degree zero.
 
 ## Main results
 
-* `Quiver.Path.addWeight_ginzburgTwoDegree_eq_neg_addWeight_ginzburgLoopCount`: the two weights
-  of a Ginzburg path differ by sign.
-* `TauCeti.gradeBy_ginzburgTwoDegree_neg_eq_gradeBy_ginzburgLoopCount`: the degree `-n`
-  cohomological piece is the piece containing exactly `n` adjoined loops.
-* `TauCeti.gradeBy_ginzburgTwoDegree_eq_bot_of_pos`: positive cohomological pieces vanish.
-* `TauCeti.ginzburgRetraction`: the retraction onto the doubled path algebra.
-* `TauCeti.mem_gradeBy_ginzburgTwoDegree_zero_iff`: degree zero is the image of the doubled path
-  algebra.
+* {forward}`Quiver.Path.addWeight_ginzburgTwoDegree_eq_neg_addWeight_ginzburgLoopCount`: the two
+  weights of a Ginzburg path differ by sign.
+* {forward}`TauCeti.gradeBy_ginzburgTwoDegree_neg_eq_gradeBy_ginzburgLoopCount`: the degree $`-n`
+  cohomological piece is the piece containing exactly $`n` adjoined loops.
+* {forward}`TauCeti.gradeBy_ginzburgTwoDegree_eq_bot_of_pos`: positive cohomological pieces vanish.
+* {forward}`TauCeti.ginzburgRetraction`: the retraction onto the doubled path algebra.
+* {forward}`TauCeti.mem_gradeBy_ginzburgTwoDegree_zero_iff`: degree zero is the image of the doubled
+  path algebra.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.5.
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, Section 4.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.5.
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, Section 4.
 -/
 
 public section
@@ -52,7 +56,7 @@ universe u v w
 variable {Q : Type u} [Quiver.{v} Q]
 
 /-- The number of adjoined Ginzburg loops contributed by an arrow.  A doubled arrow contributes
-zero and a loop `t_i` contributes one. -/
+zero and a loop $`t_i` contributes one. -/
 def ginzburgLoopCount : ∀ {i j : GinzburgQuiver Q}, (i ⟶ j) → ℕ
   | _, _, .double _ => 0
   | _, _, .loop _ => 1
@@ -89,7 +93,8 @@ theorem _root_.Quiver.Path.addWeight_ginzburgTwoDegree_eq_neg_addWeight_ginzburg
       push_cast
       omega
 
-/-- A Ginzburg path has cohomological degree `-n` exactly when it contains `n` adjoined loops. -/
+/-- A Ginzburg path has cohomological degree $`-n` exactly when it contains {lean}`n` adjoined
+loops. -/
 @[simp]
 theorem _root_.Quiver.Path.addWeight_ginzburgTwoDegree_eq_neg_iff {i j : GinzburgQuiver Q}
     (p : Path i j) (n : ℕ) :
@@ -111,8 +116,8 @@ theorem _root_.Quiver.Path.addWeight_ginzburgTwoDegree_nonpos {i j : GinzburgQui
   rw [p.addWeight_ginzburgTwoDegree_eq_neg_addWeight_ginzburgLoopCount]
   exact neg_nonpos.mpr (Int.natCast_nonneg _)
 
-/-- The loop count pulled back along `TauCeti.ginzburgOf` is the constant weight `0`.  This is
-`TauCeti.ginzburgLoopCount_double` for an arrow of `Quiver.Symmetrify Q`, whose type is
+/-- The loop count pulled back along {name}`TauCeti.ginzburgOf` is the constant weight $`0`. This is
+{name}`TauCeti.ginzburgLoopCount_double` for an arrow of {lean}`Quiver.Symmetrify Q`, whose type is
 definitionally the sum type but does not match it syntactically. -/
 private theorem ginzburgLoopCount_ginzburgOf_map {a b : Symmetrify Q} (e : a ⟶ b) :
     ginzburgLoopCount (ginzburgOf.map e) = 0 :=
@@ -130,8 +135,8 @@ section Pieces
 
 variable (k : Type w) [Semiring k]
 
-/-- The cohomological degree `-n` part of the Ginzburg path algebra is exactly its loop-count
-degree `n` part. -/
+/-- The cohomological degree $`-n` part of the Ginzburg path algebra is exactly its loop-count
+degree {lean}`n` part. -/
 theorem gradeBy_ginzburgTwoDegree_neg_eq_gradeBy_ginzburgLoopCount (n : ℕ) :
     gradeBy (Q := GinzburgQuiver Q) k ginzburgTwoDegree (-(n : ℤ)) =
       gradeBy (Q := GinzburgQuiver Q) k ginzburgLoopCount n := by
@@ -297,9 +302,10 @@ private theorem ginzburgRetractPath_hone :
     (one_def (k := k) (Q := Symmetrify Q)).symm
 
 /-- The algebra homomorphism from the Ginzburg path algebra to the doubled path algebra which fixes
-the vertex idempotents and the doubled arrows and kills every adjoined loop `t_i`.  It follows the
-construction of `TauCeti.PathAlgebra.symmetrifyRetraction`: a Ginzburg path goes to itself when it
-uses no loop, and to zero otherwise. -/
+the vertex idempotents and the doubled arrows and kills every adjoined loop $`t_i`. It follows the
+construction of
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.Symmetrify")}`TauCeti.PathAlgebra.symmetrifyRetraction`:
+a Ginzburg path goes to itself when it uses no loop, and to zero otherwise. -/
 noncomputable def ginzburgRetraction :
     pathAlgebra k (GinzburgQuiver Q) →ₐ[k] pathAlgebra k (Symmetrify Q) :=
   liftAlgHom k (fun x => ginzburgRetractPath k x.2.2) (ginzburgRetractPath_comp k)
@@ -324,7 +330,7 @@ theorem ginzburgRetraction_ofArrow_loop (i : Q) :
     ginzburgRetraction k (ofArrow (GinzburgHom.loop i)) = 0 :=
   ginzburgRetraction_ofArrow k _
 
-/-- **The retraction is a left inverse of the inclusion** of the doubled path algebra. -/
+/-- *The retraction is a left inverse of the inclusion* of the doubled path algebra. -/
 @[simp]
 theorem ginzburgRetraction_comp_ginzburgMap :
     (ginzburgRetraction k).comp (ginzburgMap k) = AlgHom.id k (pathAlgebra k (Symmetrify Q)) :=
@@ -394,7 +400,7 @@ private theorem ginzburgMap_ginzburgRetractPath {a b : GinzburgQuiver Q} (p : Pa
     exact (congrArg (· * _) (ginzburgMap_ginzburgRetractArrow k e hp.2)).trans
       (ofArrow_mul_ofPath e p)
 
-/-- **The retraction is a right inverse of the inclusion on cohomological degree `0`.** -/
+/-- *The retraction is a right inverse of the inclusion on cohomological degree $`0`.* -/
 theorem ginzburgMap_ginzburgRetraction_of_mem {x : pathAlgebra k (GinzburgQuiver Q)}
     (hx : x ∈ gradeBy k ginzburgTwoDegree 0) :
     ginzburgMap k (ginzburgRetraction k x) = x := by
@@ -409,8 +415,8 @@ theorem ginzburgMap_ginzburgRetraction_of_mem {x : pathAlgebra k (GinzburgQuiver
   | add y z _ _ hy hz => rw [map_add, map_add, hy, hz]
   | smul c y _ hy => rw [map_smul, map_smul, hy]
 
-/-- **Cohomological degree `0` of the Ginzburg path algebra is the doubled path algebra**: an
-element has degree `0` exactly when it is the image of an element of the doubled path algebra. -/
+/-- *Cohomological degree $`0` of the Ginzburg path algebra is the doubled path algebra*: an
+element has degree $`0` exactly when it is the image of an element of the doubled path algebra. -/
 theorem mem_gradeBy_ginzburgTwoDegree_zero_iff {x : pathAlgebra k (GinzburgQuiver Q)} :
     x ∈ gradeBy k ginzburgTwoDegree 0 ↔ ∃ y, ginzburgMap k y = x :=
   ⟨fun hx => ⟨_, ginzburgMap_ginzburgRetraction_of_mem k hx⟩,

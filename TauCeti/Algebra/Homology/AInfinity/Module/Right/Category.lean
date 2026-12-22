@@ -7,21 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of right A-infinity modules
 
-`AInfinityRightModuleCat AA` bundles right `A∞` modules over a fixed algebra `AA`.
-Its morphisms are the existing bar-comodule morphisms `AInfinityRightModuleHom`, and
-composition is composition of bar maps. This is the category before taking homotopy classes
-or inverting quasi-isomorphisms. Its differential graded enrichment is constructed in
-`TauCeti.Algebra.Homology.AInfinity.Module.Right.DGCategory`.
+{forward}`TauCeti.AInfinityRightModuleCat` $`AA` bundles right $`A_\infty` modules over a fixed
+algebra $`AA`. Its morphisms are the existing bar-comodule morphisms
+{name}`TauCeti.AInfinityRightModuleHom`, and composition is composition of bar maps. This is the
+category before taking homotopy classes or inverting quasi-isomorphisms. Its differential graded
+enrichment is constructed in
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Module.Right.DGCategory`.
 
-The constructor `of` is an abbreviation so that its carrier is the supplied module type.
+The constructor {forward (full := TauCeti.AInfinityRightModuleCat.of)}`of` is an abbreviation so
+that its carrier is the supplied module type.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -35,13 +40,13 @@ universe uR uA uM
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- A bundled right `A∞` module over `AA`. -/
+/-- A bundled right $`A_\infty` module over {lean}`AA`. -/
 structure AInfinityRightModuleCat (AA : AInfinityAlgebra R A) where
   /-- The underlying module carrier. -/
   carrier : Type uM
   [addCommGroup : AddCommGroup carrier]
   [moduleBase : Module R carrier]
-  /-- The right `A∞` module structure on the carrier. -/
+  /-- The right $`A_\infty` module structure on the carrier. -/
   str : AInfinityRightModule AA carrier
 
 namespace AInfinityRightModuleCat
@@ -52,7 +57,7 @@ variable {AA : AInfinityAlgebra R A}
 
 instance : CoeSort (AInfinityRightModuleCat.{uR, uA, uM} AA) (Type uM) := ⟨carrier⟩
 
-/-- Bundle a right `A∞` module with its existing module structures. -/
+/-- Bundle a right $`A_\infty` module with its existing module structures. -/
 abbrev of {M : Type uM} [AddCommGroup M] [Module R M] (MM : AInfinityRightModule AA M) :
     AInfinityRightModuleCat AA where
   carrier := M

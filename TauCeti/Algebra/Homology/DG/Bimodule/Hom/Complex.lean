@@ -9,21 +9,23 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Complex
 public import TauCeti.Algebra.Module.GradedModule.KoszulTwist.Algebra
 
+set_option doc.verso true
+
 /-!
 # The Hom complex of differential graded bimodules
 
-For DG `(A, B)`-bimodules, a degree-`p` cochain is a homogeneous right `B`-linear map
-satisfying `f(a • x) = (-1)^(p*r) • (a • f(x))` for `a` of degree `r`. Its differential
-is `δ(f) = dN ∘ f - (-1)^p • f ∘ dM`. This differential preserves signed left linearity,
-giving a subcomplex of the Hom complex of right DG `B`-modules.
+For DG $`(A, B)`-bimodules, a degree-$`p` cochain is a homogeneous right $`B`-linear map satisfying
+$`f(a \cdot x) = (-1)^{p\cdot r} \cdot (a \cdot f(x))` for $`a` of degree $`r`. Its differential is
+$`\delta(f) = d_N \circ f - (-1)^p \cdot f \circ d_M`. This differential preserves signed left
+linearity, giving a subcomplex of the Hom complex of right DG $`B`-modules.
 
-The closed degree-zero cochains are linearly identified with `DGBimoduleHom`: in degree zero,
-the signed left-action law is ordinary left linearity, and closedness is compatibility with
-the module differentials.
+The closed degree-zero cochains are linearly identified with {name}`TauCeti.DGBimoduleHom`: in
+degree zero, the signed left-action law is ordinary left linearity, and closedness is compatibility
+with the module differentials.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1.2, 2.1 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 1.2, 2.1 and 6.1.
 -/
 
 public section
@@ -52,8 +54,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition ℬ).opposite.piece 𝒩]
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
 
-/-- Homogeneous right-linear cochains with signed left linearity. For a degree-`p` map,
-left multiplication by an element of degree `r` contributes the sign `(-1)^(p*r)`. -/
+/-- Homogeneous right-linear cochains with signed left linearity. For a degree-{lean}`p` map,
+left multiplication by an element of degree $`r` contributes the sign $`(-1)^{p\cdot r}`. -/
 def dgBimoduleCochains (p : ℤ) :
     Submodule R (dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p) where
   carrier := {f | ∀ {r : ℤ} {a : A}, a ∈ 𝒜 r → ∀ x : M,
@@ -97,7 +99,7 @@ omit [GradedAlgebra 𝒜] [IsScalarTower R A M]
   [SMulCommClass A Bᵐᵒᵖ M] [SMulCommClass A Bᵐᵒᵖ N]
   [DirectSum.Decomposition ℳ] [DirectSum.Decomposition 𝒩]
   [SetLike.GradedSMul 𝒜 ℳ] [SetLike.GradedSMul 𝒜 𝒩] in
-/-- A degree-`p` bimodule cochain raises degree by `p`. -/
+/-- A degree-{lean}`p` bimodule cochain raises degree by {lean}`p`. -/
 theorem map_mem {p q : ℤ}
     (f : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := ℳ) (𝒩 := 𝒩) p)
     {x : M} (hx : x ∈ ℳ q) : f.val.val x ∈ 𝒩 (q + p) :=
@@ -117,9 +119,9 @@ theorem map_smul_left {p r : ℤ}
 omit [IsScalarTower R A M] [SMulCommClass A Bᵐᵒᵖ M] [SMulCommClass A Bᵐᵒᵖ N]
   [DirectSum.Decomposition ℳ] [DirectSum.Decomposition 𝒩]
   [SetLike.GradedSMul 𝒜 ℳ] [SetLike.GradedSMul 𝒜 𝒩] in
-/-- A degree-`p` cochain intertwines the left action with the action twisted by the Koszul
-automorphism `a ↦ (-1)^(p*r) a` on elements `a` of degree `r`, for every, possibly inhomogeneous,
-algebra element. -/
+/-- A degree-{lean}`p` cochain intertwines the left action with the action twisted by the Koszul
+automorphism $`a \mapsto (-1)^{p\cdot r} a` on elements {lean}`a` of degree $`r`, for every,
+possibly inhomogeneous, algebra element. -/
 theorem map_smul_left_eq_koszulTwistAlgEquiv_smul {p : ℤ}
     (f : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := ℳ) (𝒩 := 𝒩) p) (a : A) (x : M) :
     f.val.val (a • x) = InternalGrading.koszulTwistAlgEquiv 𝒜 p a • f.val.val x := by
@@ -161,7 +163,7 @@ private theorem differential_mem (p : ℤ)
     show p * r + r = (p + 1) * r by ring]
   abel
 
-/-- The restriction of the graded commutator `δ(f) = dN ∘ f - (-1)^p • f ∘ dM`
+/-- The restriction of the graded commutator $`\delta(f) = d_N \circ f - (-1)^p \cdot f \circ d_M`
 to homogeneous signed bimodule maps. -/
 def differential (p : ℤ) :
     dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := ℳ) (𝒩 := 𝒩) p →ₗ[R]
@@ -203,7 +205,7 @@ theorem differential_comp_self (p : ℤ) :
 
 end dgBimoduleCochains
 
-/-- The Hom cochain complex of DG `(A, B)`-bimodules, over their commutative ground ring. -/
+/-- The Hom cochain complex of DG $`(A, B)`-bimodules, over their commutative ground ring. -/
 -- Expose the body so its component carriers compute to the bimodule cochain modules.
 @[expose]
 def dgBimoduleHomComplex (hM : IsDGBimodule hA hB ℳ dM)
@@ -213,7 +215,7 @@ def dgBimoduleHomComplex (hM : IsDGBimodule hA hB ℳ dM)
     (fun p ↦ ModuleCat.ofHom (dgBimoduleCochains.differential (hM := hM) (hN := hN) p))
     (fun p ↦ ModuleCat.hom_ext <| dgBimoduleCochains.differential_comp_self p)
 
-/-- The degree-`p` term consists of homogeneous signed bimodule maps. -/
+/-- The degree-{lean}`p` term consists of homogeneous signed bimodule maps. -/
 @[simp]
 theorem dgBimoduleHomComplex_X (hM : IsDGBimodule hA hB ℳ dM)
     (hN : IsDGBimodule hA hB 𝒩 dN) (p : ℤ) :
@@ -240,7 +242,7 @@ theorem dgBimoduleHomComplex_d_apply (hM : IsDGBimodule hA hB ℳ dM)
   exact LinearMap.congr_fun (ModuleCat.hom_ofHom _) f
 
 /-- Closed degree-zero cochains are linearly identified with DG bimodule morphisms.
-Both directions preserve the underlying map `M → N`. -/
+Both directions preserve the underlying map $`M \to N`. -/
 def dgBimoduleHomLinearEquivZeroCocycles (hM : IsDGBimodule hA hB ℳ dM)
     (hN : IsDGBimodule hA hB 𝒩 dN) :
     DGBimoduleHom hM hN ≃ₗ[R] LinearMap.ker

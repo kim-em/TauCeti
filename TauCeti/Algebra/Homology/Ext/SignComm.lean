@@ -8,36 +8,50 @@ module
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.Algebra.Homology.Ext.Total
 import TauCeti.Algebra.Homology.Ext.Anticomm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sign commutation for `Ext` connecting classes of a short exact sequence of functors
+# Sign commutation for $`\operatorname{Ext}` connecting classes of a short exact sequence of
+functors
 
-Combining dimension-shifting induction (`CategoryTheory.Abelian.Ext.induction_of_enoughInjectives`
-and `CategoryTheory.Abelian.Ext.induction_of_enoughProjectives`) with 3 × 3 anticommutativity
-(`CategoryTheory.ShortComplex.ShortExact.extClass_anticomm`) gives the sign commutation rule for
-an objectwise short exact sequence of functors `S : ShortComplex (𝒜 ⥤ ℬ)` (with `S.X₁`, `S.X₃`
-exact): for `x ∈ Extᵃ(X, Y)`, `S.X₃(x)` followed by `(hS Y).extClass` equals `(-1)^a` times
-`(hS X).extClass` followed by `S.X₁(x)`, both in `Ext` and in `TotalExt`.
+Combining dimension-shifting induction
+({name}`CategoryTheory.Abelian.Ext.induction_of_enoughInjectives` and
+{name}`CategoryTheory.Abelian.Ext.induction_of_enoughProjectives`) with 3 × 3 anticommutativity
+({name}`CategoryTheory.ShortComplex.ShortExact.extClass_anticomm`) gives the sign commutation rule
+for an objectwise short exact sequence of functors `S : ShortComplex (𝒜 ⥤ ℬ)` (with
+{name}`CategoryTheory.ShortComplex.X₁` of $`S`, {name}`CategoryTheory.ShortComplex.X₃` of $`S`
+exact): for $`x \in \operatorname{Ext}^a(X, Y)`, the image of $`x` under
+{name}`CategoryTheory.ShortComplex.X₃` of $`S` followed by
+{name}`CategoryTheory.ShortComplex.ShortExact.extClass` of $`hS(Y)` equals $`(-1)^a` times
+{name}`CategoryTheory.ShortComplex.ShortExact.extClass` of $`hS(X)` followed by the image of $`x`
+under {name}`CategoryTheory.ShortComplex.X₁` of $`S`, both in $`\operatorname{Ext}` and in
+{name}`CategoryTheory.Abelian.TotalExt`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.Ext.extClass_sign_comm_mk₀`: degree-zero base case for `Ext.mk₀ f`.
-* `CategoryTheory.Abelian.Ext.extClass_sign_comm_of_enoughInjectives`,
-  `CategoryTheory.Abelian.Ext.extClass_sign_comm_of_enoughProjectives`: sign commutation in `Ext`.
-* `CategoryTheory.Abelian.TotalExt.extClass_sign_comm_of_ext`,
-  `CategoryTheory.Abelian.TotalExt.extClass_sign_comm_of_enoughInjectives`,
-  `CategoryTheory.Abelian.TotalExt.extClass_sign_comm_of_enoughProjectives`: corresponding sign
-  commutation formulas in `TotalExt`.
-* `CategoryTheory.Abelian.TotalExt.comp_degreeTwo_comm`: naturality of a degree-two `Ext` family
-  factored through two objectwise short exact sequences of functors and a natural transformation
-  with respect to `TotalExt` classes from `𝒜` mapped along `F₄` and `G`.
+* {forward}`CategoryTheory.Abelian.Ext.extClass_sign_comm_mk₀`: degree-zero base case for
+  {name}`CategoryTheory.Abelian.Ext.mk₀` applied to $`f`.
+* {forward}`CategoryTheory.Abelian.Ext.extClass_sign_comm_of_enoughInjectives`,
+  {forward}`CategoryTheory.Abelian.Ext.extClass_sign_comm_of_enoughProjectives`: sign commutation in
+  $`\operatorname{Ext}`.
+* {forward}`CategoryTheory.Abelian.TotalExt.extClass_sign_comm_of_ext`,
+  {forward}`CategoryTheory.Abelian.TotalExt.extClass_sign_comm_of_enoughInjectives`,
+  {forward}`CategoryTheory.Abelian.TotalExt.extClass_sign_comm_of_enoughProjectives`: corresponding
+  sign commutation formulas in {name}`CategoryTheory.Abelian.TotalExt`.
+* {forward}`CategoryTheory.Abelian.TotalExt.comp_degreeTwo_comm`: naturality of a degree-two
+  $`\operatorname{Ext}` family factored through two objectwise short exact sequences of functors and
+  a natural transformation with respect to {name}`CategoryTheory.Abelian.TotalExt` classes from
+  $`\mathcal{A}` mapped along $`F_4` and $`G`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), files `src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean`
-(`TotalH.extClass_sign_comm`) and `src/Lib/Cohomology/TorsionTheories.lean`
-(degree-two sign-cancellation step of `New.Variety.exists_isTensorClass`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), files src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean (the source's
+sign-commutation lemma for TotalH) and src/Lib/Cohomology/TorsionTheories.lean (degree-two
+sign-cancellation step of
+{name (scope := "TauCeti.CategoryTheory.Abelian.FunctorCohomology.Tensor.Class")}`New.Variety.exists_isTensorClass`).
 -/
 
 public section
@@ -55,16 +69,17 @@ variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [Abelian 𝒜] [HasExt.{w} �
   [S.X₃.Additive] [PreservesFiniteLimits S.X₃] [PreservesFiniteColimits S.X₃]
   (hS : ∀ K : 𝒜, (S.map ((evaluation 𝒜 ℬ).obj K)).ShortExact)
 
-/-- Degree-zero sign commutation: naturality of the connecting classes `(hS _).extClass` along a
-morphism `f : X ⟶ Y`. -/
+/-- Degree-zero sign commutation: naturality of the connecting classes {lean}`(hS _).extClass` along
+a morphism $`f : X \longrightarrow Y`. -/
 theorem Ext.extClass_sign_comm_mk₀ {X Y : 𝒜} (f : X ⟶ Y) :
     ((Ext.mk₀ f).mapExactFunctor S.X₃).comp (hS Y).extClass (zero_add 1) =
       (hS X).extClass.comp ((Ext.mk₀ f).mapExactFunctor S.X₁) (add_zero 1) := by
   rw [Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_mk₀]
   exact ((hS X).extClass_naturality (hS Y) (S.mapNatTrans ((evaluation 𝒜 ℬ).map f))).symm
 
-/-- Sign commutation of `Extᵃ` classes with the `Ext¹` connecting classes of an objectwise short
-exact sequence of functors `S`, assuming `𝒜` has enough injectives. -/
+/-- Sign commutation of $`\operatorname{Ext}^a` classes with the $`\operatorname{Ext}^1` connecting
+classes of an objectwise short exact sequence of functors {lean}`S`, assuming {lean}`𝒜` has enough
+injectives. -/
 theorem Ext.extClass_sign_comm_of_enoughInjectives [EnoughInjectives 𝒜]
     {X Y : 𝒜} {a : ℕ} (x : Ext.{w} X Y a) :
     (x.mapExactFunctor S.X₃).comp (hS Y).extClass rfl =
@@ -91,8 +106,9 @@ theorem Ext.extClass_sign_comm_of_enoughInjectives [EnoughInjectives 𝒜]
           rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass,
             Ext.comp_assoc _ _ _ (add_comm 1 n) rfl (by omega)]
 
-/-- Dual sign commutation of `Extᵃ` classes with the `Ext¹` connecting classes of an objectwise
-short exact sequence of functors `S`, assuming `𝒜` has enough projectives. -/
+/-- Dual sign commutation of $`\operatorname{Ext}^a` classes with the $`\operatorname{Ext}^1`
+connecting classes of an objectwise short exact sequence of functors {lean}`S`, assuming {lean}`𝒜`
+has enough projectives. -/
 theorem Ext.extClass_sign_comm_of_enoughProjectives [EnoughProjectives 𝒜]
     {X Y : 𝒜} {a : ℕ} (x : Ext.{w} X Y a) :
     (x.mapExactFunctor S.X₃).comp (hS Y).extClass rfl =
@@ -118,7 +134,8 @@ theorem Ext.extClass_sign_comm_of_enoughProjectives [EnoughProjectives 𝒜]
           rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass,
             Ext.comp_assoc _ _ _ rfl (add_comm 1 n) (by omega)]
 
-/-- Transport a homogeneous `Ext` sign commutation identity for `x` to `TotalExt`. -/
+/-- Transport a homogeneous {name}`Ext` sign commutation identity for {lean}`x` to {name}`TotalExt`.
+-/
 theorem TotalExt.extClass_sign_comm_of_ext {X Y : 𝒜} {a : ℕ} (x : Ext.{w} X Y a)
     (hx : (x.mapExactFunctor S.X₃).comp (hS Y).extClass rfl =
       (-1 : ℤ) ^ a • (hS X).extClass.comp (x.mapExactFunctor S.X₁) (add_comm 1 a)) :
@@ -129,7 +146,7 @@ theorem TotalExt.extClass_sign_comm_of_ext {X Y : 𝒜} {a : ℕ} (x : Ext.{w} X
   rw [TotalExt.map_of, TotalExt.map_of, TotalExt.comp_of_of _ _ rfl,
     TotalExt.comp_of_of _ _ (add_comm 1 a), hx, map_zsmul]
 
-/-- Sign commutation in `TotalExt` for `S`, assuming `𝒜` has enough injectives. -/
+/-- Sign commutation in {name}`TotalExt` for {lean}`S`, assuming {lean}`𝒜` has enough injectives. -/
 theorem TotalExt.extClass_sign_comm_of_enoughInjectives [EnoughInjectives 𝒜]
     {X Y : 𝒜} {a : ℕ} (x : Ext.{w} X Y a) :
     TotalExt.comp (TotalExt.map S.X₃ (DirectSum.of _ a x)) (DirectSum.of _ 1 (hS Y).extClass) =
@@ -137,7 +154,8 @@ theorem TotalExt.extClass_sign_comm_of_enoughInjectives [EnoughInjectives 𝒜]
         (TotalExt.map S.X₁ (DirectSum.of _ a x)) :=
   TotalExt.extClass_sign_comm_of_ext S hS x (Ext.extClass_sign_comm_of_enoughInjectives S hS x)
 
-/-- Dual sign commutation in `TotalExt` for `S`, assuming `𝒜` has enough projectives. -/
+/-- Dual sign commutation in {name}`TotalExt` for {lean}`S`, assuming {lean}`𝒜` has enough
+projectives. -/
 theorem TotalExt.extClass_sign_comm_of_enoughProjectives [EnoughProjectives 𝒜]
     {X Y : 𝒜} {a : ℕ} (x : Ext.{w} X Y a) :
     TotalExt.comp (TotalExt.map S.X₃ (DirectSum.of _ a x)) (DirectSum.of _ 1 (hS Y).extClass) =
@@ -145,11 +163,11 @@ theorem TotalExt.extClass_sign_comm_of_enoughProjectives [EnoughProjectives 𝒜
         (TotalExt.map S.X₁ (DirectSum.of _ a x)) :=
   TotalExt.extClass_sign_comm_of_ext S hS x (Ext.extClass_sign_comm_of_enoughProjectives S hS x)
 
-/-- For `y : TotalExt X Y`, the degree-two family `ξ Z : Ext (F₄.obj Z) (G.obj Z) 2` factored
-through two objectwise short exact sequences of functors and a natural transformation `u : F₀ ⟶ G`
-satisfies `TotalExt.comp (TotalExt.map F₄ y) (DirectSum.of _ 2 (ξ Y)) =
-TotalExt.comp (DirectSum.of _ 2 (ξ X)) (TotalExt.map G y)`, i.e. it is natural with respect to
-`TotalExt` classes from `𝒜` mapped along `F₄` and `G`. -/
+/-- For {lean}`y : TotalExt X Y`, the degree-two family
+$`\xi(Z) \in \operatorname{Ext}^2(F_4(Z), G(Z))` factored through two objectwise short exact
+sequences of functors and a natural transformation $`u : F_0 \longrightarrow G` satisfies
+`TotalExt.comp (TotalExt.map F₄ y) (DirectSum.of _ 2 (ξ Y)) = TotalExt.comp (DirectSum.of _ 2 (ξ X)) (TotalExt.map G y)`,
+i.e. it is natural with respect to `TotalExt` classes from `𝒜` mapped along `F₄` and `G`. -/
 theorem TotalExt.comp_degreeTwo_comm [EnoughInjectives 𝒜]
     {F₀ F₁ F₂ F₃ F₄ G : 𝒜 ⥤ ℬ} [F₀.Additive] [PreservesFiniteLimits F₀] [PreservesFiniteColimits F₀]
     [F₂.Additive] [PreservesFiniteLimits F₂] [PreservesFiniteColimits F₂]

@@ -6,71 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Twisted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strictly unital morphisms and homotopies of ungraded `A∞` bimodules
+# Strictly unital morphisms and homotopies of ungraded $`A_\infty` bimodules
 
-A morphism `f` of ungraded `A∞` bimodules `_B M_A → _B M'_A`
-(`TauCeti.UngradedAInfinityBimoduleHom`) is **strictly unital** for families `ιB` of elements of
-`B` and `ιA` of elements of `A`, typically their idempotents, when every component `f_{i,1,j}` with
-`i + j ≥ 1` vanishes as soon as one of its algebra inputs is a unit
-(`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital`); likewise for a homotopy
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital`). These are the morphisms and
-homotopies of type `AA` bimodules of bordered Heegaard Floer homology. The identity is strictly
+A morphism $`f` of ungraded $`A_\infty` bimodules $`{}_B M_A \to {}_B M'_A`
+({name}`TauCeti.UngradedAInfinityBimoduleHom`) is *strictly unital* for families $`\iota_B` of
+elements of $`B` and $`\iota_A` of elements of $`A`, typically their idempotents, when every
+component $`f_{i,1,j}` with $`i + j \ge 1` vanishes as soon as one of its algebra inputs is a unit
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital`); likewise for a homotopy
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital`). These are the morphisms
+and homotopies of type AA bimodules of bordered Heegaard Floer homology. The identity is strictly
 unital, and so is a composite of strictly unital morphisms.
 
-**Right units and components.** Let `M` and `M'` be strictly unital bimodules
-(`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital`) over a ring of characteristic two, and let
-the unit `ιA t` be a cycle. For a strictly unital morphism `f`, the relation of `f` with the right
-inputs `a₁, …, aₙ, ιA t` has only two terms in which `ιA t` is not among the inputs of a component
-or an operation with at least two algebra inputs, so
+*Right units and components.* Let $`M` and $`M'` be strictly unital bimodules
+({name}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital`) over a ring of characteristic two, and
+let the unit $`\iota_A(t)` be a cycle. For a strictly unital morphism $`f`, the relation of $`f`
+with the right inputs $`a_1, \ldots, a_n, \iota_A(t)` has only two terms in which $`\iota_A(t)` is
+not among the inputs of a component or an operation with at least two algebra inputs, so
 
-* `m'_{0,1,1}(f_{i,1,0}(b, m), ιA t) = f_{i,1,0}(b, m_{0,1,1}(m, ιA t))`
-  (`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map_zero`);
-* `m'_{0,1,1}(f_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t) = f_{i,1,n+1}(b, m, a₁, …, aₙ₊₁ ιA t)`
-  (`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map`).
+* $`m'_{0,1,1}(f_{i,1,0}(b, m), \iota_A(t)) = f_{i,1,0}(b, m_{0,1,1}(m, \iota_A(t)))`
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map_zero`);
+* $`m'_{0,1,1}(f_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t)) = f_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1} \iota_A(t))`
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map`).
 
 The same holds for a strictly unital homotopy between strictly unital morphisms, whose relation has
-the components of the two morphisms, which vanish on `ιA t`, on its right-hand side. Twisting by a
-matrix `β` of coefficients whose column `z` has the right unit `ιA t`, the `z`-component of a
-twisted component of the morphism of matrix bimodules is then fixed by `m'_{0,1,1}(·, ιA t)`
-whenever that of its argument is fixed by `m_{0,1,1}(·, ιA t)`
-(`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`
-and its homotopy analogue). This is what makes the maps of type `AA` box tensor products induced
-by `f` and by a homotopy preserve the box tensor products over the idempotents, as the analogous
+the components of the two morphisms, which vanish on $`\iota_A(t)`, on its right-hand side. Twisting
+by a matrix $`\beta` of coefficients whose column $`z` has the right unit $`\iota_A(t)`, the
+$`z`-component of a twisted component of the morphism of matrix bimodules is then fixed by
+$`m'_{0,1,1}(\cdot, \iota_A(t))` whenever that of its argument is fixed by
+$`m_{0,1,1}(\cdot, \iota_A(t))`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`
+and its homotopy analogue). This is what makes the maps of type AA box tensor products induced by
+$`f` and by a homotopy preserve the box tensor products over the idempotents, as the analogous
 statement
-`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_matrix_twistedLeftAct_apply`
+{name}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_matrix_twistedLeftAct_apply`
 does for the operations.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital`: strictly unital morphisms.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital`: strictly unital homotopies.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital`: strictly unital morphisms.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital`: strictly unital
+  homotopies.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityBimoduleHom.isStrictlyUnital_id`,
-  `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.comp`: the identity and composites.
-* `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.matrix`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.matrix`: the morphisms and
-  homotopies of matrix bimodules, for the diagonal matrices of units.
-* `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map_zero`,
-  `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map`: a right unit commutes
-  with the components of a strictly unital morphism, and their homotopy analogues
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.act_zero_one_map_zero` and
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.act_zero_one_map`.
-* `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`
-  and its analogue `Homotopy.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply` for
-  homotopies, in the same namespace: twisting preserves the summands of the right units.
-* `TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.twistedLeftMap_eq_zero`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.twistedLeftMap_eq_zero`:
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.isStrictlyUnital_id`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.comp`: the identity and
+  composites.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.matrix`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.matrix`: the morphisms
+  and homotopies of matrix bimodules, for the diagonal matrices of units.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map_zero`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_map`: a right unit
+  commutes with the components of a strictly unital morphism, and their homotopy analogues
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.act_zero_one_map_zero`
+  and {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.act_zero_one_map`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`
+  and its analogue
+  {forward (full := TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply)}`Homotopy.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`
+  for homotopies, in the same namespace: twisting preserves the summands of the right units.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.twistedLeftMap_eq_zero`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsStrictlyUnital.twistedLeftMap_eq_zero`:
   twisted components vanish on a left unit.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
-  (strictly unital type `AA` bimodules, their morphisms and homotopies).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
+  (strictly unital type AA bimodules, their morphisms and homotopies).
 -/
 
 public section
@@ -95,15 +102,15 @@ variable {F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
 
 /-- A family vanishing on every right unit vanishes in particular on the right units of its
 components with at least two algebra inputs, the form taken by the family lemmas such as
-`ungradedBimoduleComp_snoc`. -/
+{name}`ungradedBimoduleComp_snoc`. -/
 private theorem family_eq_zero_of_right_of_two_le
     (hF : ∀ i j (b : Fin i → B) (a : Fin j → A) (l : Fin j) (t : T), a l = ιA t → F i j b a = 0) :
     ∀ i j (b : Fin i → B) (a : Fin j → A) (l : Fin j) (t : T), 2 ≤ i + j → a l = ιA t →
       F i j b a = 0 :=
   fun _ _ _ _ l t _ => hF _ _ _ _ l t
 
-/-- **A right unit commutes with the components without right inputs of a family** whose relation
-with the single right input `ιA t` vanishes and which vanishes on right units, for strictly unital
+/-- *A right unit commutes with the components without right inputs of a family* whose relation with
+the single right input {lean}`ιA t` vanishes and which vanishes on right units, for strictly unital
 bimodules over a ring of characteristic two. -/
 private theorem act_zero_one_family_zero [CharP R 2] (hMm : Mm.IsStrictlyUnital ιB ιA)
     (hMm' : Mm'.IsStrictlyUnital ιB ιA)
@@ -127,11 +134,11 @@ private theorem act_zero_one_family_zero [CharP R 2] (hMm : Mm.IsStrictlyUnital 
   simp only [add_zero, zero_add, LinearMap.zero_apply, map_zero] at hrel
   exact ((add_eq_zero_iff_eq_of_charTwo R).1 hrel).symm
 
-/-- **A right unit acting on the output of a component of a family** whose relation with the right
-inputs `a₁, …, aₙ₊₁, ιA t` vanishes and which vanishes on right units, for strictly unital bimodules
-over a ring of characteristic two: of the relation, only the terms
-`m'_{0,1,1}(F_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t)` and `F_{i,1,n+1}(b, m, a₁, …, aₙ₊₁ ιA t)`
-remain. -/
+/-- *A right unit acting on the output of a component of a family* whose relation with the right
+inputs $`a_1, \ldots, a_{n+1}, \iota_A(t)` vanishes and which vanishes on right units, for strictly
+unital bimodules over a ring of characteristic two: of the relation, only the terms
+$`m'_{0,1,1}(F_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t))` and
+$`F_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1} \iota_A(t))` remain. -/
 private theorem act_zero_one_family [CharP R 2] (hMm : Mm.IsStrictlyUnital ιB ιA)
     (hMm' : Mm'.IsStrictlyUnital ιB ιA)
     (hF : ∀ i j (b : Fin i → B) (a : Fin j → A) (l : Fin j) (t : T), a l = ιA t → F i j b a = 0)
@@ -163,10 +170,11 @@ namespace UngradedAInfinityBimoduleHom
 
 section Morphism
 
-/-- A morphism of ungraded `A∞` bimodules is **strictly unital** for families `ιB` of elements of
-`B` and `ιA` of elements of `A`, typically their idempotents, when every component `f_{i,1,j}`
-vanishes as soon as one of its left inputs is some `ιB s` or one of its right inputs is some
-`ιA t`. The component `f_{0,1,0}` has no algebra input and is not constrained. -/
+/-- A morphism of ungraded $`A_\infty` bimodules is *strictly unital* for families {lean}`ιB` of
+elements of {lean}`B` and {lean}`ιA` of elements of {lean}`A`, typically their idempotents, when
+every component $`f_{i,1,j}` vanishes as soon as one of its left inputs is some $`\iota_B(s)` or one
+of its right inputs is some $`\iota_A(t)`. The component $`f_{0,1,0}` has no algebra input and is
+not constrained. -/
 def IsStrictlyUnital (f : UngradedAInfinityBimoduleHom Mm Mm') (ιB : S → B) (ιA : T → A) :
     Prop :=
   ∀ i j (b : Fin i → B) (a : Fin j → A),
@@ -197,7 +205,7 @@ theorem isStrictlyUnital_id [CharP R 2] : (id Mm).IsStrictlyUnital ιB ιA := by
   rintro i j b a (⟨l, -, -⟩ | ⟨l, -, -⟩) <;>
     simp [id_map_eq_zero (show i + j ≠ 0 by have := l.isLt; omega)]
 
-/-- **A composite of strictly unital morphisms is strictly unital**: each composite term has the
+/-- *A composite of strictly unital morphisms is strictly unital*: each composite term has the
 unit among the algebra inputs of one of the two factors. -/
 theorem IsStrictlyUnital.comp [CharP R 2] {M'' : Type*} [AddCommGroup M''] [Module R M'']
     {Mm'' : UngradedAInfinityBimodule dB dA M''} {g : UngradedAInfinityBimoduleHom Mm' Mm''}
@@ -219,7 +227,7 @@ theorem IsStrictlyUnital.comp [CharP R 2] {M'' : Type*} [AddCommGroup M''] [Modu
       rw [hg.map_eq_zero_of_right (l := ⟨l - q, by omega⟩) (t := t) _
         (by rw [← hl]; congr 1; ext; simp; omega), LinearMap.zero_apply]
 
-/-- **The morphism of matrix bimodules of a strictly unital morphism is strictly unital**, for the
+/-- *The morphism of matrix bimodules of a strictly unital morphism is strictly unital*, for the
 same units on the left and the diagonal matrices of units on the right. -/
 theorem IsStrictlyUnital.matrix (hf : f.IsStrictlyUnital ιB ιA) (X : Type*) [Fintype X]
     [DecidableEq X] :
@@ -231,9 +239,10 @@ theorem IsStrictlyUnital.matrix (hf : f.IsStrictlyUnital ιB ιA) (X : Type*) [F
 variable [CharP R 2] (hMm : Mm.IsStrictlyUnital ιB ιA) (hMm' : Mm'.IsStrictlyUnital ιB ιA)
 include hMm hMm'
 
-/-- **A right unit commutes with the components without right inputs of a strictly unital
-morphism.** For strictly unital bimodules over a ring of characteristic two and a cycle `ιA t`,
-`m'_{0,1,1}(f_{i,1,0}(b₁, …, bᵢ, m), ιA t) = f_{i,1,0}(b₁, …, bᵢ, m_{0,1,1}(m, ιA t))`. -/
+/-- *A right unit commutes with the components without right inputs of a strictly unital morphism.*
+For strictly unital bimodules over a ring of characteristic two and a cycle {lean}`ιA t`,
+$`m'_{0,1,1}(f_{i,1,0}(b_1, \ldots, b_i, m), \iota_A(t)) = f_{i,1,0}(b_1, \ldots, b_i, m_{0,1,1}(m, \iota_A(t)))`.
+-/
 theorem IsStrictlyUnital.act_zero_one_map_zero (hf : f.IsStrictlyUnital ιB ιA) {t : T}
     (ht : dA (ιA t) = 0) {i : ℕ} (b : Fin i → B) (a : Fin 0 → A) (m : M) :
     Mm'.act 0 1 Fin.elim0 (fun _ => ιA t) (f.map i 0 b a m) =
@@ -241,9 +250,10 @@ theorem IsStrictlyUnital.act_zero_one_map_zero (hf : f.IsStrictlyUnital ιB ιA)
   act_zero_one_family_zero hMm hMm' (fun _ _ b _ _ _ hl => hf.map_eq_zero_of_right b hl) ht b a m
     (f.relationLHS_eq_zero i 1 b _ m)
 
-/-- **A right unit acting on the output of a component of a strictly unital morphism.** For
-strictly unital bimodules over a ring of characteristic two and a cycle `ιA t`,
-`m'_{0,1,1}(f_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t) = f_{i,1,n+1}(b, m, a₁, …, aₙ₊₁ ιA t)`. -/
+/-- *A right unit acting on the output of a component of a strictly unital morphism.* For strictly
+unital bimodules over a ring of characteristic two and a cycle {lean}`ιA t`,
+$`m'_{0,1,1}(f_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t)) = f_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1} \iota_A(t))`.
+-/
 theorem IsStrictlyUnital.act_zero_one_map (hf : f.IsStrictlyUnital ιB ιA) {t : T}
     (ht : dA (ιA t) = 0) {i n : ℕ} (b : Fin i → B) (a : Fin (n + 1) → A) (m : M) :
     Mm'.act 0 1 Fin.elim0 (fun _ => ιA t) (f.map i (n + 1) b a m) =
@@ -251,11 +261,12 @@ theorem IsStrictlyUnital.act_zero_one_map (hf : f.IsStrictlyUnital ιB ιA) {t :
   act_zero_one_family hMm hMm' (fun _ _ b _ _ _ hl => hf.map_eq_zero_of_right b hl) ht b a m
     (f.relationLHS_eq_zero i (n + 2) b _ m)
 
-/-- **Twisting a strictly unital morphism preserves the summands of the right units.** For strictly
-unital bimodules over a ring of characteristic two, let the unit `ιA t` be a cycle and a right unit
-for the column `z` of the matrix `β`, `β y z * ιA t = β y z`. If `m_{0,1,1}(φ z, ιA t) = φ z`, then
-the `z`-component of every twisted component `f^β_{i+1}(b, φ)` of the morphism of matrix bimodules
-is fixed by `m'_{0,1,1}(·, ιA t)`. -/
+/-- *Twisting a strictly unital morphism preserves the summands of the right units.* For strictly
+unital bimodules over a ring of characteristic two, let the unit {lean}`ιA t` be a cycle and a right
+unit for the column {lean}`z` of the matrix {lean}`β`, {lean}`∀ y, β y z * ιA t = β y z`. If
+$`m_{0,1,1}(\varphi(z), \iota_A(t)) = \varphi(z)`, then the {lean}`z`-component of every twisted
+component $`f^{\beta}_{i+1}(b, \varphi)` of the morphism of matrix bimodules is fixed by
+$`m'_{0,1,1}(\cdot, \iota_A(t))`. -/
 theorem IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply (hf : f.IsStrictlyUnital ιB ιA)
     (X : Type*) [Fintype X] [DecidableEq X] {t : T} (ht : dA (ιA t) = 0) {β : Matrix X X A}
     {z : X} (hβ : ∀ y, β y z * ιA t = β y z) {i : ℕ} (b : Fin i → B) {φ : X → M}
@@ -269,9 +280,9 @@ theorem IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply (hf : f.IsStri
 
 end Morphism
 
-/-- **Twisted components of a strictly unital morphism vanish on a left unit.** If `f` is strictly
-unital, the twisted component `f^β_{i+1}` vanishes as soon as one of its left inputs is some
-`ιB s`. -/
+/-- *Twisted components of a strictly unital morphism vanish on a left unit.* If {lean}`f` is
+strictly unital, the twisted component $`f^{\beta}_{i+1}` vanishes as soon as one of its left inputs
+is some {lean}`ιB s`. -/
 theorem IsStrictlyUnital.twistedLeftMap_eq_zero {f : UngradedAInfinityBimoduleHom Mm Mm'}
     (hf : f.IsStrictlyUnital ιB ιA) (β : A) {i : ℕ} {b : Fin i → B} {l : Fin i} {s : S}
     (hl : b l = ιB s) : f.twistedLeftMap β i b = 0 := by
@@ -285,9 +296,9 @@ namespace Homotopy
 
 variable {f g : UngradedAInfinityBimoduleHom Mm Mm'}
 
-/-- A homotopy between morphisms of ungraded `A∞` bimodules is **strictly unital** for families
-`ιB` and `ιA` when every component `h_{i,1,j}` vanishes as soon as one of its left inputs is some
-`ιB s` or one of its right inputs is some `ιA t`. -/
+/-- A homotopy between morphisms of ungraded $`A_\infty` bimodules is *strictly unital* for families
+{lean}`ιB` and {lean}`ιA` when every component $`h_{i,1,j}` vanishes as soon as one of its left
+inputs is some $`\iota_B(s)` or one of its right inputs is some $`\iota_A(t)`. -/
 def IsStrictlyUnital (H : Homotopy f g) (ιB : S → B) (ιA : T → A) : Prop :=
   ∀ i j (b : Fin i → B) (a : Fin j → A),
     ((∃ l s, b l = ιB s) ∨ ∃ l t, a l = ιA t) → H.map i j b a = 0
@@ -311,7 +322,7 @@ theorem IsStrictlyUnital.map_eq_zero_of_right (hH : H.IsStrictlyUnital ιB ιA) 
     (b : Fin i → B) {a : Fin j → A} {l : Fin j} {t : T} (hl : a l = ιA t) : H.map i j b a = 0 :=
   hH i j b a (Or.inr ⟨l, t, hl⟩)
 
-/-- **The homotopy of matrix bimodules of a strictly unital homotopy is strictly unital**, for the
+/-- *The homotopy of matrix bimodules of a strictly unital homotopy is strictly unital*, for the
 same units on the left and the diagonal matrices of units on the right. -/
 theorem IsStrictlyUnital.matrix (hH : H.IsStrictlyUnital ιB ιA) (X : Type*) [Fintype X]
     [DecidableEq X] :
@@ -320,7 +331,7 @@ theorem IsStrictlyUnital.matrix (hH : H.IsStrictlyUnital ιB ιA) (X : Type*) [F
     rw [Homotopy.matrix_map]
     exact ungradedMatrixAct_compMultilinearMap_apply_eq_zero X (hH i j b) hbG
 
-/-- **Twisted components of a strictly unital homotopy vanish on a left unit.** -/
+/-- *Twisted components of a strictly unital homotopy vanish on a left unit.* -/
 theorem IsStrictlyUnital.twistedLeftMap_eq_zero (hH : H.IsStrictlyUnital ιB ιA) (β : A) {i : ℕ}
     {b : Fin i → B} {l : Fin i} {s : S} (hl : b l = ιB s) : H.twistedLeftMap β i b = 0 := by
   rw [twistedLeftMap_def]
@@ -340,9 +351,9 @@ private theorem relation_eq_zero_of_right {i j : ℕ} (b : Fin i → B) {a : Fin
 variable [CharP R 2] (hMm : Mm.IsStrictlyUnital ιB ιA) (hMm' : Mm'.IsStrictlyUnital ιB ιA)
 include hMm hMm'
 
-/-- **A right unit commutes with the components without right inputs of a strictly unital
-homotopy** between strictly unital morphisms, for strictly unital bimodules over a ring of
-characteristic two and a cycle `ιA t`. -/
+/-- *A right unit commutes with the components without right inputs of a strictly unital
+homotopy* between strictly unital morphisms, for strictly unital bimodules over a ring of
+characteristic two and a cycle {lean}`ιA t`. -/
 theorem IsStrictlyUnital.act_zero_one_map_zero (hH : H.IsStrictlyUnital ιB ιA) {t : T}
     (ht : dA (ιA t) = 0) {i : ℕ} (b : Fin i → B) (a : Fin 0 → A) (m : M) :
     Mm'.act 0 1 Fin.elim0 (fun _ => ιA t) (H.map i 0 b a m) =
@@ -350,10 +361,11 @@ theorem IsStrictlyUnital.act_zero_one_map_zero (hH : H.IsStrictlyUnital ιB ιA)
   act_zero_one_family_zero hMm hMm' (fun _ _ b _ _ _ hl => hH.map_eq_zero_of_right b hl) ht b a m
     (relation_eq_zero_of_right hf hg b (l := 0) (t := t) rfl m)
 
-/-- **A right unit acting on the output of a component of a strictly unital homotopy** between
+/-- *A right unit acting on the output of a component of a strictly unital homotopy* between
 strictly unital morphisms, for strictly unital bimodules over a ring of characteristic two and a
-cycle `ιA t`:
-`m'_{0,1,1}(h_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t) = h_{i,1,n+1}(b, m, a₁, …, aₙ₊₁ ιA t)`. -/
+cycle {lean}`ιA t`:
+$`m'_{0,1,1}(h_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t)) = h_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1} \iota_A(t))`.
+-/
 theorem IsStrictlyUnital.act_zero_one_map (hH : H.IsStrictlyUnital ιB ιA) {t : T}
     (ht : dA (ιA t) = 0) {i n : ℕ} (b : Fin i → B) (a : Fin (n + 1) → A) (m : M) :
     Mm'.act 0 1 Fin.elim0 (fun _ => ιA t) (H.map i (n + 1) b a m) =
@@ -361,12 +373,12 @@ theorem IsStrictlyUnital.act_zero_one_map (hH : H.IsStrictlyUnital ιB ιA) {t :
   act_zero_one_family hMm hMm' (fun _ _ b _ _ _ hl => hH.map_eq_zero_of_right b hl) ht b a m
     (relation_eq_zero_of_right hf hg b (l := Fin.last (n + 1)) (t := t) (by simp) m)
 
-/-- **Twisting a strictly unital homotopy preserves the summands of the right units.** Under the
+/-- *Twisting a strictly unital homotopy preserves the summands of the right units.* Under the
 hypotheses of
-`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`,
-for a strictly unital homotopy between strictly unital morphisms, the `z`-component of every
-twisted component `h^β_{i+1}(b, φ)` of the homotopy of matrix bimodules is fixed by
-`m'_{0,1,1}(·, ιA t)`. -/
+{name}`TauCeti.UngradedAInfinityBimoduleHom.IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply`,
+for a strictly unital homotopy between strictly unital morphisms, the {lean}`z`-component of every
+twisted component $`h^{\beta}_{i+1}(b, \varphi)` of the homotopy of matrix bimodules is fixed by
+$`m'_{0,1,1}(\cdot, \iota_A(t))`. -/
 theorem IsStrictlyUnital.act_zero_one_matrix_twistedLeftMap_apply (hH : H.IsStrictlyUnital ιB ιA)
     (X : Type*) [Fintype X] [DecidableEq X] {t : T} (ht : dA (ιA t) = 0) {β : Matrix X X A}
     {z : X} (hβ : ∀ y, β y z * ιA t = β y z) {i : ℕ} (b : Fin i → B) {φ : X → M}

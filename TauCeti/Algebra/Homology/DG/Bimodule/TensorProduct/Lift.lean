@@ -6,36 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of a tensor product of DG bimodules
 
-For a DG `(A, B)`-bimodule `M`, a DG `(B, C)`-bimodule `N` and a DG `(A, C)`-bimodule `P`, a
-ground-ring bilinear map `φ : M × N → P` induces a morphism of DG bimodules
-`M ⊗_B N ⟶ P`, `m ⊗ n ↦ φ m n`, once it is
+For a DG $`(A, B)`-bimodule $`M`, a DG $`(B, C)`-bimodule $`N` and a DG $`(A, C)`-bimodule $`P`, a
+ground-ring bilinear map $`\varphi : M \times N \to P` induces a morphism of DG bimodules
+$`M \otimes_B N \to P`, $`m \otimes n \mapsto \varphi m n`, once it is
 
-* balanced over `B`: `φ (m b) n = φ m (b n)`;
-* equivariant for the outer actions: `φ (a m) n = a φ m n` and `φ m (n c) = (φ m n) c`;
-* of degree zero: `φ` sends `M^p × N^q` to `P^{p + q}`;
-* a derivation: `d (φ m n) = φ (d m) n + (-1)^p φ m (d n)` for `m` of degree `p`.
+* balanced over $`B`: $`\varphi(m b, n) = \varphi(m, b n)`;
+* equivariant for the outer actions: $`\varphi(a m, n) = a \varphi(m, n)` and
+  $`\varphi(m, n c) = \varphi(m, n) c`;
+* of degree zero: $`\varphi` sends $`M^p \times N^q` to $`P^{p + q}`;
+* a derivation: $`d (\varphi m n) = \varphi (d m) n + (-1)^p \varphi m (d n)` for $`m` of degree
+  $`p`.
 
 This is the universal property of the ordinary balanced tensor product, in the category of DG
 bimodules; the induced morphism is unique, since morphisms out of a tensor product are
-determined by their values on pure tensors (`TauCeti.DGBimoduleCat.tensorObj_hom_ext`).
+determined by their values on pure tensors ({name}`TauCeti.DGBimoduleCat.tensorObj_hom_ext`).
 The target carrier may live in an independent universe; the construction returns a
-`DGBimoduleHom`, which is a categorical morphism when the carrier universes agree.
+{name}`TauCeti.DGBimoduleHom`, which is a categorical morphism when the carrier universes agree.
 
 ## Main definitions
 
-* `TauCeti.DGBimoduleCat.tensorLift`: the morphism `M ⊗_B N ⟶ P` induced by `φ`.
+* {forward}`TauCeti.DGBimoduleCat.tensorLift`: the morphism $`M \otimes_B N \to P` induced by
+  $`\varphi`.
 
 ## Main results
 
-* `TauCeti.DGBimoduleCat.tensorLift_tmul`: the induced morphism sends `m ⊗ n` to `φ m n`.
+* {forward}`TauCeti.DGBimoduleCat.tensorLift_tmul`: the induced morphism sends $`m \otimes n` to
+  $`\varphi m n`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -66,9 +73,9 @@ attribute [local instance] tensorGradedOuterLeft tensorGradedOuterRight
 variable {M : DGBimoduleCat.{uR, uA, uB, uM} hA hB} {N : DGBimoduleCat.{uR, uB, uC, uN} hB hC}
   {P : DGBimoduleCat.{uR, uA, uC, uP} hA hC}
 
-/-- **The morphism of DG bimodules out of a tensor product** induced by a balanced, outer
+/-- *The morphism of DG bimodules out of a tensor product* induced by a balanced, outer
 equivariant bilinear map of degree zero that is a derivation for the differentials:
-`m ⊗ n ↦ φ m n`. -/
+$`m \otimes n \mapsto \varphi m n`. -/
 def tensorLift (φ : M →ₗ[R] N →ₗ[R] P)
     (hφ : ∀ (b : B) (m : M) (n : N), φ (op b • m) n = φ m (b • n))
     (hφA : ∀ (a : A) (m : M) (n : N), φ (a • m) n = a • φ m n)

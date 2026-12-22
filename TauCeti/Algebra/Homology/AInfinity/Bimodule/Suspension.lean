@@ -11,21 +11,24 @@ public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.Algebra.Ring.NegOnePow
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Two-sided unsuspension of graded operations
 
-A linear map on `(A^⊗i ⊗ M) ⊗ B^⊗j` becomes a module-first curried operation by twisting
-each input by its number of successors in the physical order `A, M, B`. The construction
-allows an arbitrary target module and arbitrary suspended degree, so the same evaluation,
-recovery, sign and degree formulas apply to bimodule operations and morphisms.
+A linear map on $`(A^{\otimes i} \otimes M) \otimes B^{\otimes j}` becomes a module-first curried
+operation by twisting each input by its number of successors in the physical order $`A, M, B`. The
+construction allows an arbitrary target module and arbitrary suspended degree, so the same
+evaluation, recovery, sign and degree formulas apply to bimodule operations and morphisms.
 
-This follows the Koszul convention of `AInfinityRightModule.unsuspend`, keeping the two
-algebra carriers separate rather than transporting heterogeneous finite tuples.
+This follows the Koszul convention of
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Suspension")}`AInfinityRightModule.unsuspend`,
+keeping the two algebra carriers separate rather than transporting heterogeneous finite tuples.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3--5.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3--5.
 -/
 
 public section
@@ -119,8 +122,8 @@ theorem apply_tmul_tprod_of_mem (GA : InternalGrading R A ℤ) (GM : InternalGra
   congr 1
   ring
 
-/-- If a map raises the total shifted input degree by `q`, its two-sided unsuspension
-subtracts the number `i + j + 1` of inputs from that degree, in the unshifted source gradings. -/
+/-- If a map raises the total shifted input degree by {lean}`q`, its two-sided unsuspension
+subtracts the number $`i + j + 1` of inputs from that degree, in the unshifted source gradings. -/
 theorem unsuspend_mem_piece (GA : InternalGrading R A ℤ) (GM : InternalGrading R M ℤ)
     (GB : InternalGrading R B ℤ) {GN : InternalGrading R N ℤ} (i j : ℕ)
     {F : (TensorPower R i A ⊗[R] M) ⊗[R] TensorPower R j B →ₗ[R] N} (q : ℤ)

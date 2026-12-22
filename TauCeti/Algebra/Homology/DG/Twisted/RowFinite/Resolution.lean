@@ -7,67 +7,77 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.Tower
 public import TauCeti.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semi-free resolutions of differential graded left modules
 
-Every differential graded left module `N` over a differential graded algebra `A` has a
-**semi-free resolution**: a row-finite twisted module `K_m = P →₀ A` whose row relation is
-well-founded, with a surjective chain map `ε : K_m → N` that is a quasi-isomorphism. This file
-constructs one, `TauCeti.semifreeResolution`, by attaching free generators along cycles.
+Every differential graded left module $`N` over a differential graded algebra $`A` has a *semi-free
+resolution*: a row-finite twisted module $`K_m`, the finitely supported functions from $`P` to $`A`
+whose row relation is well-founded, with a surjective chain map $`\varepsilon : K_m \to N` that is a
+quasi-isomorphism. This file constructs one, {forward}`TauCeti.semifreeResolution`, by attaching
+free generators along cycles.
 
-Start with no generators. At each stage, with free module `K` and chain map `ε : K → N`,
-attach one free generator `e` for every homogeneous **relative cycle** `(c, w)` of `ε`: a cycle
-`c` of `K` of total degree `n + 1` and an element `w ∈ N` of degree `n` with `ε c = dN w`. The
-generator `e` has degree `n` and differential `c`, and is sent to `w`; this is a chain map
-because `ε c = dN w`. The resolution is the union of the stages. Its generators are the pairs
-`(k, (c, w))` of a stage `k` and a relative cycle of that stage; the row of a generator only
-involves generators of earlier stages, so the row relation is well-founded. The stages and their
-union are the tower of cell attachments `TauCeti.RowFiniteAugmentedModule.tower`, whose step
-attaches all the homogeneous relative cycles of the current stage.
+Start with no generators. At each stage, with free module $`K` and chain map
+$`\varepsilon : K \to N`, attach one free generator $`e` for every homogeneous *relative cycle*
+$`(c, w)` of $`\varepsilon`: a cycle $`c` of $`K` of total degree $`n + 1` and an element $`w \in N`
+of degree $`n` with $`\varepsilon(c) = \operatorname{dN}(w)`. The generator $`e` has degree $`n` and
+differential $`c`, and is sent to $`w`; this is a chain map because
+$`\varepsilon(c) = \operatorname{dN}(w)`. The resolution is the union of the stages. Its generators
+are the pairs $`(k, (c, w))` of a stage $`k` and a relative cycle of that stage; the row of a
+generator only involves generators of earlier stages, so the row relation is well-founded. The
+stages and their union are the tower of cell attachments
+{name}`TauCeti.RowFiniteAugmentedModule.tower`, whose step attaches all the homogeneous relative
+cycles of the current stage.
 
 The construction has a single characteristic property
-(`TauCeti.exists_semifreeResolution_m_eq`): every homogeneous relative cycle `(c, w)` of the
-union is the row and the image of a generator, since `c` already lives in some stage. Everything
-else follows:
+({forward}`TauCeti.exists_semifreeResolution_m_eq`): every homogeneous relative cycle $`(c, w)` of
+the union is the row and the image of a generator, since $`c` already lives in some stage.
+Everything else follows:
 
-* the relative cycles of `ε` are relative boundaries, so `ε` is a quasi-isomorphism
-  (`TauCeti.exists_rowFiniteTwistedDifferential_semifreeResolution_eq`);
-* `ε` is onto (`TauCeti.linearCombination_semifreeResolutionAugmentation_surjective`): a
-  homogeneous `y` is the image of a generator attached along the generator sent to `dN y`.
+* the relative cycles of $`\varepsilon` are relative boundaries, so $`\varepsilon` is a
+  quasi-isomorphism ({forward}`TauCeti.exists_rowFiniteTwistedDifferential_semifreeResolution_eq`);
+* $`\varepsilon` is onto
+  ({forward}`TauCeti.linearCombination_semifreeResolutionAugmentation_surjective`): a homogeneous
+  $`y` is the image of a generator attached along the generator sent to $`\operatorname{dN}(y)`.
 
-The lifting theorems of `TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Lifting` apply to this
-resolution: it is K-projective, and it is homologous to every other semi-free resolution of `N`
-(`TauCeti.exists_rowFiniteHomologous_homotopy`). So
-for a DG right module `M`, the twisted complex `M ⊗_A K_m`
-(`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplex`), the model of the derived tensor
-product `M ⊗^L_A N`, exists for every `N` and does not depend, up to homotopy equivalence, on the
-semi-free resolution used, among resolutions whose generators share a universe (any resolution can
-be moved to a higher universe with `TauCeti.RowFiniteHomologous.reindex`).
+The lifting theorems of {module -checked}`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Lifting`
+apply to this resolution: it is K-projective, and it is homologous to every other semi-free
+resolution of $`N`
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Lifting")}`TauCeti.exists_rowFiniteHomologous_homotopy`).
+So for a DG right module $`M`, the twisted complex $`M \otimes_A K_m`
+({name}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplex`), the model of the derived
+tensor product $`M \otimes^L_A N`, exists for every $`N` and does not depend, up to homotopy
+equivalence, on the semi-free resolution used, among resolutions whose generators share a universe
+(any resolution can be moved to a higher universe with
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Equivalence")}`TauCeti.RowFiniteHomologous.reindex`).
 
 ## Main definitions
 
-* `TauCeti.semifreeResolutionGenerator`: the generators, with their indices
-  `TauCeti.semifreeResolutionIndex`.
-* `TauCeti.semifreeResolution`: the twisting cocycle of the resolution.
-* `TauCeti.semifreeResolutionAugmentation`: the images of the generators in `N`.
+* {forward}`TauCeti.semifreeResolutionGenerator`: the generators, with their indices
+  {forward}`TauCeti.semifreeResolutionIndex`.
+* {forward}`TauCeti.semifreeResolution`: the twisting cocycle of the resolution.
+* {forward}`TauCeti.semifreeResolutionAugmentation`: the images of the generators in $`N`.
 
 ## Main results
 
-* `TauCeti.wellFounded_mem_support_semifreeResolution`: the resolution is semi-free.
-* `TauCeti.linearCombination_semifreeResolutionAugmentation_m`: the augmentation is a chain map.
-* `TauCeti.exists_semifreeResolution_m_eq`: every homogeneous relative cycle of the augmentation
-  is the row and the image of a generator.
-* `TauCeti.exists_rowFiniteTwistedDifferential_semifreeResolution_eq`: the relative cycles of the
-  augmentation are relative boundaries.
-* `TauCeti.linearCombination_semifreeResolutionAugmentation_surjective`: the augmentation is
-  onto.
+* {forward}`TauCeti.wellFounded_mem_support_semifreeResolution`: the resolution is semi-free.
+* {forward}`TauCeti.linearCombination_semifreeResolutionAugmentation_m`: the augmentation is a chain
+  map.
+* {forward}`TauCeti.exists_semifreeResolution_m_eq`: every homogeneous relative cycle of the
+  augmentation is the row and the image of a generator.
+* {forward}`TauCeti.exists_rowFiniteTwistedDifferential_semifreeResolution_eq`: the relative cycles
+  of the augmentation are relative boundaries.
+* {forward}`TauCeti.linearCombination_semifreeResolutionAugmentation_surjective`: the augmentation
+  is onto.
 
 ## References
 
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational Homotopy Theory*, Graduate Texts in Mathematics
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational Homotopy Theory_, Graduate Texts in Mathematics
   205, Springer, 2001, Section 6, Proposition 6.6.
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), Section 3.
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), Section 3.
 -/
 
 public noncomputable section
@@ -85,27 +95,30 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
 
 /-! ### The stages of the construction -/
 
-/-- A homogeneous relative cycle `(c, w)` of the chain map of a stage: a cycle `c` of total degree
-`n + 1` and an element `w` of degree `n` with `ε c = dN w`. -/
+/-- A homogeneous relative cycle $`(c, w)` of the chain map of a stage: a cycle $`c` of total degree
+$`n + 1` and an element $`w` of degree $`n` with $`\varepsilon(c) = \operatorname{dN}(w)`. -/
 private structure ResolutionCycle
     (S : RowFiniteAugmentedModule.{uR, uA, uN, max uA uN} 𝒜 d 𝒩 dN) where
-  /-- The degree of `w`. -/
+  /-- The degree of $`w`. -/
   n : ℤ
   /-- The cycle of the free module. -/
   c : S.P →₀ A
-  /-- The element of `N` bounding the image of `c`. -/
+  /-- The element of {lean}`N` bounding the image of {name (full := TauCeti.ResolutionCycle.c)}`c`.
+-/
   w : N
-  /-- `c` has total degree `n + 1`. -/
+  /-- {name (full := TauCeti.ResolutionCycle.c)}`c` has total degree $`n + 1`. -/
   c_mem : c ∈ rowFiniteTotalGrading 𝒜 S.ind (n + 1)
-  /-- `w` has degree `n`. -/
+  /-- {name (full := TauCeti.ResolutionCycle.w)}`w` has degree
+  {name (full := TauCeti.ResolutionCycle.n)}`n`. -/
   w_mem : w ∈ 𝒩 n
-  /-- `c` is a cycle. -/
+  /-- {name (full := TauCeti.ResolutionCycle.c)}`c` is a cycle. -/
   c_cycle : rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) S.m.m c = 0
-  /-- `w` bounds the image of `c`. -/
+  /-- {name (full := TauCeti.ResolutionCycle.w)}`w` bounds the image of
+  {name (full := TauCeti.ResolutionCycle.c)}`c`. -/
   ε_c : linearCombination A S.g c = dN w
 
 /-- The step of the construction: one free generator is attached along every homogeneous relative
-cycle, with differential its cycle and image its element of `N`. -/
+cycle, with differential its cycle and image its element of {lean}`N`. -/
 private def resolutionStep (_ : ℕ) (S : RowFiniteAugmentedModule.{uR, uA, uN, max uA uN} 𝒜 d 𝒩 dN) :
     S.Attachment fun t : ResolutionCycle 𝒜 d 𝒩 dN S ↦ -t.n where
   a t := t.c
@@ -125,25 +138,28 @@ private abbrev resolutionStage (k : ℕ) :
 
 /-! ### The resolution -/
 
-/-- The generators of the semi-free resolution: a generator is a stage `k` together with a
+/-- The generators of the semi-free resolution: a generator is a stage $`k` together with a
 homogeneous relative cycle of the chain map of that stage, along which it is attached. -/
 def semifreeResolutionGenerator : Type (max uA uN) :=
   Σ k, ResolutionCycle 𝒜 d 𝒩 dN (resolutionStage 𝒜 d 𝒩 dN k)
 
 /-- The index of a generator of the semi-free resolution: the generator attached along a relative
-cycle `(c, w)` with `w` of degree `n` has index `-n`, so that it lies in degree `n`. -/
+cycle $`(c, w)` with {name (full := TauCeti.ResolutionCycle.w)}`w` of degree
+{name (full := TauCeti.ResolutionCycle.n)}`n` has index $`-n`, so that it lies in degree
+{name (full := TauCeti.ResolutionCycle.n)}`n`. -/
 def semifreeResolutionIndex (x : semifreeResolutionGenerator 𝒜 d 𝒩 dN) : ℤ :=
   -x.2.n
 
-/-- **The semi-free resolution** of `N`: the twisting cocycle on the generators of all stages, in
-which the generator attached along a relative cycle `(c, w)` has row `c`. -/
+/-- *The semi-free resolution* of {lean}`N`: the twisting cocycle on the generators of all stages,
+in which the generator attached along a relative cycle $`(c, w)` has row
+{name (full := TauCeti.ResolutionCycle.c)}`c`. -/
 def semifreeResolution :
     RowFiniteTwistingCocycle 𝒜 d (semifreeResolutionGenerator 𝒜 d 𝒩 dN)
       (semifreeResolutionIndex 𝒜 d 𝒩 dN) :=
   RowFiniteAugmentedModule.towerCocycle (resolutionStep 𝒜 d 𝒩 dN)
 
 /-- The augmentation of the semi-free resolution: the generator attached along a relative cycle
-`(c, w)` is sent to `w`. -/
+$`(c, w)` is sent to {name (full := TauCeti.ResolutionCycle.w)}`w`. -/
 def semifreeResolutionAugmentation : semifreeResolutionGenerator 𝒜 d 𝒩 dN → N :=
   RowFiniteAugmentedModule.towerAugmentation (resolutionStep 𝒜 d 𝒩 dN)
 
@@ -151,18 +167,18 @@ variable {𝒜 d 𝒩 dN}
 
 /-! ### The characteristic property and its consequences -/
 
-/-- **The resolution is semi-free**: the row of a generator only involves generators attached at
-earlier stages, so the relation `y ∈ (m x).support` is well-founded. -/
+/-- *The resolution is semi-free*: the row of a generator only involves generators attached at
+earlier stages, so the relation $`y \in \operatorname{support}(m(x))` is well-founded. -/
 theorem wellFounded_mem_support_semifreeResolution :
     WellFounded fun y x ↦ y ∈ ((semifreeResolution 𝒜 d 𝒩 dN).m x).support :=
   RowFiniteAugmentedModule.wellFounded_mem_support_towerCocycle (resolutionStep 𝒜 d 𝒩 dN)
 
-/-- The augmentation preserves degrees: a generator of index `i` is sent to degree `-i`. -/
+/-- The augmentation preserves degrees: a generator of index $`i` is sent to degree $`-i`. -/
 theorem semifreeResolutionAugmentation_mem (x : semifreeResolutionGenerator 𝒜 d 𝒩 dN) :
     semifreeResolutionAugmentation 𝒜 d 𝒩 dN x ∈ 𝒩 (-semifreeResolutionIndex 𝒜 d 𝒩 dN x) :=
   RowFiniteAugmentedModule.towerAugmentation_mem (resolutionStep 𝒜 d 𝒩 dN) x
 
-/-- **The augmentation is a chain map**, on the generators: the image of the row of a generator
+/-- *The augmentation is a chain map*, on the generators: the image of the row of a generator
 is the differential of its image. -/
 theorem linearCombination_semifreeResolutionAugmentation_m
     (x : semifreeResolutionGenerator 𝒜 d 𝒩 dN) :
@@ -170,9 +186,10 @@ theorem linearCombination_semifreeResolutionAugmentation_m
       ((semifreeResolution 𝒜 d 𝒩 dN).m x) = dN (semifreeResolutionAugmentation 𝒜 d 𝒩 dN x) :=
   RowFiniteAugmentedModule.linearCombination_towerAugmentation_m (resolutionStep 𝒜 d 𝒩 dN) x
 
-/-- **The characteristic property of the resolution**: every homogeneous relative cycle of the
-augmentation, a cycle `c` of total degree `n + 1` and an element `w` of degree `n` with
-`ε c = dN w`, is the row and the image of a generator, of index `-n`. -/
+/-- *The characteristic property of the resolution*: every homogeneous relative cycle of the
+augmentation, a cycle {lean}`c` of total degree $`n + 1` and an element {lean}`w` of degree
+{lean}`n` with $`\varepsilon(c) = \operatorname{dN}(w)`, is the row and the image of a generator, of
+index $`-n`. -/
 theorem exists_semifreeResolution_m_eq {n : ℤ} {c : semifreeResolutionGenerator 𝒜 d 𝒩 dN →₀ A}
     {w : N} (hc : c ∈ rowFiniteTotalGrading 𝒜 (semifreeResolutionIndex 𝒜 d 𝒩 dN) (n + 1))
     (hw : w ∈ 𝒩 n)
@@ -200,9 +217,10 @@ theorem exists_semifreeResolution_m_eq {n : ℤ} {c : semifreeResolutionGenerato
 variable [IsScalarTower R A N] [SetLike.GradedSMul 𝒜 𝒩] [DirectSum.Decomposition 𝒩]
   {hA : IsDGAlgebra 𝒜 d}
 
-/-- **The augmentation is a quasi-isomorphism**: every relative cycle `(c, w)`, with `D c = 0`
-and `ε c = dN w`, is a relative boundary `(D u, ε u + dN v)`. For a homogeneous relative cycle,
-`u` is the generator attached along it and `v = 0`. -/
+/-- *The augmentation is a quasi-isomorphism*: every relative cycle $`(c, w)`, with $`D(c) = 0` and
+$`\varepsilon(c) = \operatorname{dN}(w)`, is a relative boundary
+$`(D(u), \varepsilon(u) + \operatorname{dN}(v))`. For a homogeneous relative cycle, $`u` is the
+generator attached along it and $`v = 0`. -/
 theorem exists_rowFiniteTwistedDifferential_semifreeResolution_eq (hN : IsDGLeftModule hA 𝒩 dN)
     (c : semifreeResolutionGenerator 𝒜 d 𝒩 dN →₀ A) (w : N)
     (hc : rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) (semifreeResolution 𝒜 d 𝒩 dN).m c = 0)
@@ -218,8 +236,9 @@ theorem exists_rowFiniteTwistedDifferential_semifreeResolution_eq (hN : IsDGLeft
   exact ⟨single x 1, 0, by rw [(semifreeResolution 𝒜 d 𝒩 dN).differential_single_one hA, hxc],
     by simp [hxw]⟩
 
-/-- **The augmentation is onto.** A homogeneous `y` of degree `n` is the image of the generator
-attached along `(e, y)`, where `e` is the generator attached along `(0, dN y)`. -/
+/-- *The augmentation is onto.* A homogeneous $`y` of degree
+{name (full := TauCeti.ResolutionCycle.n)}`n` is the image of the generator attached along
+$`(e, y)`, where $`e` is the generator attached along $`(0, \operatorname{dN}(y))`. -/
 theorem linearCombination_semifreeResolutionAugmentation_surjective
     (hN : IsDGLeftModule hA 𝒩 dN) :
     Function.Surjective (linearCombination A (semifreeResolutionAugmentation 𝒜 d 𝒩 dN)) := by

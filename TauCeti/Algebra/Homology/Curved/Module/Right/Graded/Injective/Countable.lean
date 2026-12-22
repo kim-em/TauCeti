@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Injective.Model
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Resolution.SumTotal
 
+set_option doc.verso true
+
 /-!
 # The graded-injective model of the coderived category
 
@@ -16,19 +18,21 @@ graded-injective objects if each countable direct sum of injective graded right 
 finite injective dimension. The bound may depend on the family. In particular, this gives
 Positselski's Theorem 7.9(a) under his uniform bound, translated to right modules.
 
-For a curved module `M`, the coaugmentation into the direct-sum totalization of
-`RightResolution.ofGradedInjective M` has coacyclic cone. The shifted terms of the resolution
-are still graded-injective, so the sum hypothesis applies to the underlying graded module
-of the totalization. Now `exists_gradedInjective_absolutelyAcyclic_trW` supplies the second
-map in a replacement `M ⟶ Tot ⟶ I`. Its cone is absolutely acyclic, hence coacyclic.
-This gives essential surjectivity, while full faithfulness follows from right orthogonality.
+For a curved module $`M`, the coaugmentation into the direct-sum totalization of its resolution
+{name (full := TauCeti.CurvedDGRightModuleCat.RightResolution.ofGradedInjective)}`RightResolution.ofGradedInjective`
+has coacyclic cone. The shifted terms of the resolution are still graded-injective, so the sum
+hypothesis applies to the underlying graded module of the totalization. Now
+{name (full := TauCeti.CurvedDGRightModuleCat.exists_gradedInjective_absolutelyAcyclic_trW)}`exists_gradedInjective_absolutelyAcyclic_trW`
+supplies the second map in a replacement $`M \longrightarrow \operatorname{Tot} \longrightarrow I`.
+Its cone is absolutely acyclic, hence coacyclic. This gives essential surjectivity, while full
+faithfulness follows from right orthogonality.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond.
-  Math. Soc. **55** (2023), 1553–1640, §7.6, Theorem 7.9(a).
-* `TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Countable` for the dual
-  construction using product totalizations.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond.
+  Math. Soc. *55* (2023), 1553–1640, §7.6, Theorem 7.9(a).
+* {module -checked}`TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Countable` for
+  the dual construction using product totalizations.
 -/
 
 public section
@@ -49,7 +53,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 
 variable (𝒜) in
 /-- Each countable direct sum of injective graded right modules has finite injective dimension.
-We index sequences by `ULift ℕ` to take the coproduct in the module universe. -/
+We index sequences by {lean}`ULift ℕ` to take the coproduct in the module universe. -/
 def HasFiniteInjectiveDimensionOfCountableCoproductsOfInjective : Prop :=
   ∀ (J : ULift.{u} ℕ →
       GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece),
@@ -111,7 +115,7 @@ theorem exists_gradedInjective_coacyclic_cone
 namespace CoderivedCategory
 
 variable (R h) in
-/-- **Positselski's Theorem 7.9(a)** for right modules. If countable coproducts of injective
+/-- *Positselski's Theorem 7.9(a)* for right modules. If countable coproducts of injective
 graded right modules have finite injective dimension, the coderived localization restricts to
 an equivalence on the full subcategory of graded-injective modules. -/
 theorem isEquivalence_ι_comp_Q_of_hasFiniteInjectiveDimensionOfCountableCoproductsOfInjective
@@ -144,7 +148,7 @@ theorem
   (rfl)
 
 variable (R h) in
-/-- **Positselski's Theorem 7.9(a)** for right modules under the uniform bound `(*)` on
+/-- *Positselski's Theorem 7.9(a)* for right modules under the uniform bound $`(*)` on
 the injective dimension of countable coproducts of injective graded right modules. -/
 theorem isEquivalence_ι_comp_Q_of_hasInjectiveDimensionLE_countableCoproductsOfInjective
     (e : ℕ) (he : ∀ (ι : Type u) [Countable ι]

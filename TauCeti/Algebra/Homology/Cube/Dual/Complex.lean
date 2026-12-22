@@ -9,39 +9,46 @@ public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle
 public import TauCeti.Algebra.Homology.Cube.Basic
 public import TauCeti.Algebra.Homology.Cube.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The totalization of a dual cube is a dual complex
 
-Let `F` be a cube of `R`-modules indexed by a finite linearly ordered type `ι`, and let `C` be its
-signed totalization `F.cubeComplex`. The totalization of the dual cube `F.dualCube` is the dual
-complex of `C`: the cochain complex `Hom(C, R)` of `R`-linear maps into `R` placed in degree `0`,
-which is Mathlib's Hom complex `linearHomComplex R C R[0]`. Its degree-`i` term is identified with
-`Hom(C⁻ⁱ, R)` by `CochainComplex.HomComplex.Cochain.toSingleLinearEquiv`, and its differential is
-`f ↦ (-1)^(i+1) f ∘ d_C` there.
+Let $`F` be a cube of $`R`-modules indexed by a finite linearly ordered type $`\iota`, and let $`C`
+be its signed totalization {name}`CategoryTheory.Functor.cubeComplex` of $`F`. The totalization of
+the dual cube {name}`CategoryTheory.Functor.dualCube` of $`F` is the dual complex of $`C`: the
+cochain complex $`\operatorname{Hom}(C, R)` of $`R`-linear maps into $`R` placed in degree $`0`,
+which is Mathlib's Hom complex $`\operatorname{linearHomComplex}(R, C, R[0])`. Its degree-$`i` term
+is identified with $`\operatorname{Hom}(C^{-i}, R)` by
+{name}`CochainComplex.HomComplex.Cochain.toSingleLinearEquiv`, and its differential is
+$`f \mapsto (-1)^{i+1} f \circ d_C` there.
 
-Complementation reverses the height of a vertex, so both complexes are shifted: for integers `a`
-and `b` with `a + b = #ι`, the shift `⟦b⟧` of the totalization of the dual cube is compared with
-the dual of the shift `C⟦a⟧`. Normalized complexes are shifts of this kind, with `a` and `b` the
-normalization shifts of a complex and of its dual. The vertex `S` of the dual cube is the dual of
-the vertex `Sᶜ` of `F`, and the comparison `CategoryTheory.Functor.dualCubeComplexIso` is this
-identification on every vertex, multiplied by the sign `Finset.dualCubeSign S a`. The sign is
-needed because the cube sign of an edge of the dual cube counts the elements of `S` below the
-inserted index, whereas the transposed edge of `F` carries the sign counting the elements of `Sᶜ`
-below it; the shifts contribute the signs `(-1)^a` and `(-1)^b` of their differentials.
+Complementation reverses the height of a vertex, so both complexes are shifted: for integers $`a`
+and $`b` with $`a + b = \#\iota`, the shift {forward_lean}`⟦b⟧` of the totalization of the dual cube
+is compared with the dual of the shift $`C[a]`. Normalized complexes are shifts of this kind, with
+$`a` and $`b` the normalization shifts of a complex and of its dual. The vertex $`S` of the dual
+cube is the dual of the vertex $`S^c` of $`F`, and the comparison
+{forward}`CategoryTheory.Functor.dualCubeComplexIso` is this identification on every vertex,
+multiplied by the sign {name}`Finset.dualCubeSign` of $`S` and $`a`. The sign is needed because the
+cube sign of an edge of the dual cube counts the elements of $`S` below the inserted index, whereas
+the transposed edge of $`F` carries the sign counting the elements of $`S^c` below it; the shifts
+contribute the signs $`(-1)^a` and $`(-1)^b` of their differentials.
 
 ## Main definitions
 
-* `Finset.dualCubeSign S a`: the vertex sign of the comparison, characterized by
-  `Finset.dualCubeSign_empty` and `Finset.dualCubeSign_insert`.
-* `CategoryTheory.Functor.dualCubeComplexIso F hab`: the isomorphism from the shifted
-  totalization of the dual cube to the dual complex of the shifted totalization of `F`, given
-  on vertices by `Functor.dualCubeComplexIso_hom_f_apply` and
-  `Functor.dualCubeComplexIso_inv_f_apply`.
+* {name}`Finset.dualCubeSign` of $`S` and $`a`: the vertex sign of the comparison, characterized by
+  {forward}`Finset.dualCubeSign_empty` and {forward}`Finset.dualCubeSign_insert`.
+* $`\operatorname{dualCubeComplexIso}(F, hab)`: the isomorphism from the shifted totalization of the
+  dual cube to the dual complex of the shifted totalization of $`F`, given on vertices by
+  {forward (full := CategoryTheory.Functor.dualCubeComplexIso_hom_f_apply)}`Functor.dualCubeComplexIso_hom_f_apply`
+  and
+  {forward (full := CategoryTheory.Functor.dualCubeComplexIso_inv_f_apply)}`Functor.dualCubeComplexIso_inv_f_apply`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §7.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §7.
 -/
 
 public section
@@ -56,19 +63,19 @@ variable {ι : Type w} [Fintype ι] [LinearOrder ι]
 
 namespace Finset
 
-/-- The sign of the vertex `S` in the comparison of the totalization of a dual cube with the dual
-of the totalization of a cube shifted by `a`: `(-1)` to the power
-`∑_{x ∈ S} #{y < x} + (#S + 1 choose 2) + a #S`. -/
+/-- The sign of the vertex {lean}`S` in the comparison of the totalization of a dual cube with the
+dual of the totalization of a cube shifted by {lean}`a`: $`(-1)` to the power
+$`\sum_{x \in S} \#\{y < x\} + \binom{\#S + 1}{2} + a\,\#S`. -/
 def dualCubeSign (S : Finset ι) (a : ℤ) : ℤˣ :=
   ((∑ x ∈ S, #{y | y < x} : ℕ) + ((#S + 1).choose 2 : ℕ) + a * #S : ℤ).negOnePow
 
-/-- The empty vertex has sign `1`. -/
+/-- The empty vertex has sign $`1`. -/
 @[simp]
 theorem dualCubeSign_empty (a : ℤ) : (∅ : Finset ι).dualCubeSign a = 1 := by
   simp [dualCubeSign]
 
-/-- Inserting a new index `c` into a vertex of height `#S` multiplies the sign by `(-1)` to the
-power `#S + 1 + a + #{y < c}`. -/
+/-- Inserting a new index {lean}`c` into a vertex of height {lean}`#S` multiplies the sign by
+$`(-1)` to the power $`\#S + 1 + a + \#\{y < c\}`. -/
 theorem dualCubeSign_insert {S : Finset ι} {c : ι} (hc : c ∉ S) (a : ℤ) :
     (insert c S).dualCubeSign a =
       ((#S : ℤ) + 1 + a + #{y | y < c}).negOnePow * S.dualCubeSign a := by
@@ -92,7 +99,8 @@ private lemma cubeComplexπ_map_congr {r : ℤ} {V W : {S : Finset ι // (#S : �
   subst h
   rfl
 
-/-- The cube differential out of a vertex, into the term of any height `r'` with `r + 1 = r'`. -/
+/-- The cube differential out of a vertex, into the term of any height {lean}`r'` with
+$`r + 1 = r'`. -/
 private lemma ι_cubeComplex_d' {r r' : ℤ} (h : r + 1 = r') (S : {S : Finset ι // (#S : ℤ) = r}) :
     F.cubeComplexι S ≫ F.cubeComplex.d r r' =
       ∑ c : (S.valᶜ : Finset ι), ((-1 : ℤ) ^ #{y ∈ S.val | y < c.val}) •
@@ -102,7 +110,8 @@ private lemma ι_cubeComplex_d' {r r' : ℤ} (h : r + 1 = r') (S : {S : Finset �
   subst h
   exact F.ι_cubeComplex_d S
 
-/-- The cube differential into a vertex, out of the term of any height `r` with `r + 1 = r'`. -/
+/-- The cube differential into a vertex, out of the term of any height {lean}`r` with $`r + 1 = r'`.
+-/
 private lemma cubeComplex_d_π' {r r' : ℤ} (h : r + 1 = r') (T : {T : Finset ι // (#T : ℤ) = r'}) :
     F.cubeComplex.d r r' ≫ F.cubeComplexπ T =
       ∑ c : T.val, ((-1 : ℤ) ^ #{y ∈ T.val.erase c.val | y < c.val}) •
@@ -115,14 +124,14 @@ private lemma cubeComplex_d_π' {r r' : ℤ} (h : r + 1 = r') (T : {T : Finset �
 variable {a b : ℤ} (hab : a + b = Fintype.card ι)
 
 include hab in
-/-- The complement of a vertex of height `i + b` has height `-i + a`. -/
+/-- The complement of a vertex of height $`i + b` has height $`-i + a`. -/
 private lemma card_compl_eq {i : ℤ} {S : Finset ι} (hS : (#S : ℤ) = i + b) :
     (#Sᶜ : ℤ) = -i + a := by
   have := card_compl_add_card S
   omega
 
-/-- The vertex `S` of the comparison: a linear form `φ` on `F(Sᶜ)` goes to the signed cochain
-`C⁻ⁱ⁺ᵃ ⟶ F(Sᶜ) ⟶ R`. -/
+/-- The vertex {lean}`S` of the comparison: a linear form $`\varphi` on $`F(S^c)` goes to the signed
+cochain $`C^{-i+a} \longrightarrow F(S^c) \longrightarrow R`. -/
 private def homVertex (i : ℤ) (S : {S : Finset ι // (#S : ℤ) = i + b}) :
     F.dualCube.obj S.val ⟶ ModuleCat.of R (Cochain (F.cubeComplex⟦a⟧)
       ((singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)) i) :=
@@ -138,8 +147,8 @@ private def homVertex (i : ℤ) (S : {S : Finset ι // (#S : ℤ) = i + b}) :
           Linear.comp_smul, Cochain.toSingleMk_smul]
         exact smul_comm _ _ _ }
 
-/-- The vertex `S` of the inverse comparison: a cochain `f : C⁻ⁱ⁺ᵃ ⟶ R` goes to the signed linear
-form `F(Sᶜ) ⟶ C⁻ⁱ⁺ᵃ ⟶ R`. -/
+/-- The vertex {lean}`S` of the inverse comparison: a cochain $`f : C^{-i+a} \longrightarrow R` goes
+to the signed linear form $`F(S^c) \longrightarrow C^{-i+a} \longrightarrow R`. -/
 private def invVertex (i : ℤ) (S : {S : Finset ι // (#S : ℤ) = i + b}) :
     ModuleCat.of R (Cochain (F.cubeComplex⟦a⟧)
       ((singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)) i) ⟶ F.dualCube.obj S.val :=
@@ -169,7 +178,7 @@ private lemma invVertex_apply (i : ℤ) (S : {S : Finset ι // (#S : ℤ) = i + 
         Cochain.toSingleEquiv (neg_add_cancel i) f).hom :=
   rfl
 
-/-- The complement bijection between the vertices of height `i + b` and of height `-i + a`. -/
+/-- The complement bijection between the vertices of height $`i + b` and of height $`-i + a`. -/
 private def complEquiv (i : ℤ) :
     {S : Finset ι // (#S : ℤ) = i + b} ≃ {T : Finset ι // (#T : ℤ) = -i + a} where
   toFun S := ⟨S.valᶜ, card_compl_eq hab S.property⟩
@@ -177,7 +186,7 @@ private def complEquiv (i : ℤ) :
   left_inv S := Subtype.ext (compl_compl S.val)
   right_inv T := Subtype.ext (compl_compl T.val)
 
-/-- The comparison in degree `i`. -/
+/-- The comparison in degree {lean}`i`. -/
 private def dualCubeComplexXIso (i : ℤ) :
     (F.dualCube.cubeComplex⟦b⟧).X i ≅ (linearHomComplex R (F.cubeComplex⟦a⟧)
       ((singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))).X i where
@@ -237,8 +246,8 @@ private def dualCubeComplexXIso (i : ℤ) :
       (fun T ↦ F.cubeComplexπ T ≫ F.cubeComplexι T) (fun _ ↦ rfl), F.cubeComplex_total,
       Category.id_comp]
 
-/-- Along an edge `S ⟶ insert c S` of the dual cube, the vertex signs, the shifts and the
-cube signs of the edge and of its transpose in `F` match. -/
+/-- Along an edge {lean}`S ⟶ insert c S` of the dual cube, the vertex signs, the shifts and the
+cube signs of the edge and of its transpose in $`F` match. -/
 private lemma dualCubeSign_edge {i : ℤ} {S : Finset ι} (hS : (#S : ℤ) = i + b) {c : ι}
     (hc : c ∉ S) :
     S.dualCubeSign a * (i + 1).negOnePow * a.negOnePow *
@@ -293,12 +302,13 @@ private lemma dualCubeComplexXIso_comm (i : ℤ) :
   dsimp only
   rw [ModuleCat.hom_ofHom, hm, ← mul_assoc, ← mul_assoc, hs]
 
-/-- **The totalization of a dual cube is a dual complex.** For integers `a` and `b` with
-`a + b = #ι`, the shift by `b` of the totalization of the dual cube `F.dualCube` is isomorphic to
-the dual `Hom(C⟦a⟧, R)` of the shift by `a` of the totalization `C` of `F`. On the vertex `S` of
-height `i + b` it sends a linear form on `F(Sᶜ)` to its composite with the projection of `C⁻ⁱ⁺ᵃ`
-onto `F(Sᶜ)`, multiplied by `Finset.dualCubeSign S a`
-(`CategoryTheory.Functor.dualCubeComplexIso_hom_f_apply`). -/
+/-- *The totalization of a dual cube is a dual complex.* For integers {lean}`a` and {lean}`b` with
+{forward_lean}`a + b = #ι`, the shift by {lean}`b` of the totalization of the dual cube
+{lean}`F.dualCube` is isomorphic to the dual $`\operatorname{Hom}(C[a], R)` of the shift by
+{lean}`a` of the totalization $`C` of {lean}`F`. On the vertex $`S` of height $`i + b` it sends a
+linear form on $`F(S^c)` to its composite with the projection of $`C^{-i+a}` onto $`F(S^c)`,
+multiplied by {name}`Finset.dualCubeSign` of $`S` and $`a`
+({forward}`CategoryTheory.Functor.dualCubeComplexIso_hom_f_apply`). -/
 def dualCubeComplexIso :
     F.dualCube.cubeComplex⟦b⟧ ≅ linearHomComplex R (F.cubeComplex⟦a⟧)
       ((singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)) :=
@@ -306,8 +316,9 @@ def dualCubeComplexIso :
     rintro i _ rfl
     exact dualCubeComplexXIso_comm F hab i)
 
-/-- The comparison sends a linear form `φ` on the vertex `F(Sᶜ)` to the cochain
-`C⁻ⁱ⁺ᵃ ⟶ F(Sᶜ) ⟶ R` of degree `i`, multiplied by the sign of `S`. -/
+/-- The comparison sends a linear form {lean}`φ` on the vertex $`F(S^c)` to the cochain
+$`C^{-i+a} \longrightarrow F(S^c) \longrightarrow R` of degree {lean}`i`, multiplied by the sign of
+{lean}`S`. -/
 theorem dualCubeComplexIso_hom_f_apply (i : ℤ) (S : {S : Finset ι // (#S : ℤ) = i + b})
     (φ : Module.Dual R (F.obj S.valᶜ)) :
     ((F.dualCubeComplexIso hab).hom.f i).hom ((F.dualCube.cubeComplexι S).hom φ) =
@@ -317,8 +328,9 @@ theorem dualCubeComplexIso_hom_f_apply (i : ℤ) (S : {S : Finset ι // (#S : �
           ModuleCat.ofHom φ) (neg_add_cancel i) :=
   congrArg (fun g ↦ g.hom φ) (F.dualCube.ι_cubeComplexDesc (homVertex F hab i) S)
 
-/-- The inverse comparison sends a cochain `f : C⁻ⁱ⁺ᵃ ⟶ R` of degree `i` to the linear form
-`F(Sᶜ) ⟶ C⁻ⁱ⁺ᵃ ⟶ R` on each vertex `S`, multiplied by the sign of `S`. -/
+/-- The inverse comparison sends a cochain $`f : C^{-i+a} \longrightarrow R` of degree {lean}`i` to
+the linear form $`F(S^c) \longrightarrow C^{-i+a} \longrightarrow R` on each vertex {lean}`S`,
+multiplied by the sign of {lean}`S`. -/
 theorem dualCubeComplexIso_inv_f_apply (i : ℤ) (S : {S : Finset ι // (#S : ℤ) = i + b})
     (f : Cochain (F.cubeComplex⟦a⟧)
       ((singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)) i) :

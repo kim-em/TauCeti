@@ -15,52 +15,65 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Limit
 import TauCeti.Algebra.Homology.AInfinity.Algebra.Limit
 import TauCeti.Algebra.Homology.AInfinity.Algebra.Strictification.UnitKilling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unit strictification for `A∞` algebras
+# Unit strictification for $`A_\infty` algebras
 
-Every strict unit of an `A∞` algebra is a cohomological unit, and cohomological unitality is
-invariant under `A∞` quasi-isomorphism. Over a field, every cohomologically unital `A∞` algebra
-is quasi-isomorphic to a strictly unital minimal `A∞` algebra on its cohomology.
+Every strict unit of an $`A_\infty` algebra is a cohomological unit, and cohomological unitality is
+invariant under $`A_\infty` quasi-isomorphism. Over a field, every cohomologically unital
+$`A_\infty` algebra is quasi-isomorphic to a strictly unital minimal $`A_\infty` algebra on its
+cohomology.
 
-1. **Minimal unit strictification along a degree-zero retraction**
-   (`IsMinimal.exists_strictUnit_isIso_of_mem_dualPiece`), over any commutative ring `R`. Given a
-   minimal `A∞` algebra `𝒜`, a cohomological unit `e`, and `π ∈ 𝒜.grading.dualPiece 0` with
-   `π e = 1`, iterating `IsMinimal.exists_killsUnitUpTo_isIso_of_mem_dualPiece` and passing to
-   `AInfinityAlgebra.limit` and `AInfinityHom.limit` yields a minimal `A∞` structure `𝒜'` with the
-   same grading and `m₂` for which `e` is a strict unit, and an `A∞` isomorphism `f : 𝒜' ⟶ 𝒜` with
-   `f₁ = id`.
-2. **Passage to a field and homological transfer** (`IsMinimal.exists_strictUnit_isIso` and
-   `CohomologicalUnit.exists_strictUnit_minimalModel`). Over a field `K`, if `e = 0` on a minimal
-   algebra then `0` is already a strict unit
-   (`IsMinimal.strictUnit_zero_of_cohomologicalUnit_zero`); if `e ≠ 0`,
-   `Module.Projective.exists_dual_eq_one` on the degree-zero piece supplies `π`. Strictifying
-   `𝒜.minimalModel` on `H*(𝒜)` then produces a strictly unital minimal model `ℋ` with
-   quasi-isomorphisms `i : ℋ ⟶ 𝒜` and `p : 𝒜 ⟶ ℋ` satisfying `p ∘ i = id`.
+1. *Minimal unit strictification along a degree-zero retraction*
+   ({forward (full := TauCeti.AInfinityAlgebra.IsMinimal.exists_strictUnit_isIso_of_mem_dualPiece)}`IsMinimal.exists_strictUnit_isIso_of_mem_dualPiece`),
+   over any commutative ring $`R`. Given a minimal $`A_\infty` algebra $`\mathcal{A}`, a
+   cohomological unit $`e`, and $`\pi` in the degree-zero dual piece of the grading of
+   $`\mathcal{A}` with $`\pi e = 1`, iterating
+   {name (full := TauCeti.AInfinityAlgebra.IsMinimal.exists_killsUnitUpTo_isIso_of_mem_dualPiece)}`IsMinimal.exists_killsUnitUpTo_isIso_of_mem_dualPiece`
+   and passing to {name (full := TauCeti.AInfinityAlgebra.limit)}`AInfinityAlgebra.limit` and
+   {name (full := TauCeti.AInfinityHom.limit)}`AInfinityHom.limit` yields a minimal $`A_\infty`
+   structure $`\mathcal{A}'` with the same grading and $`m_2` for which $`e` is a strict unit, and
+   an $`A_\infty` isomorphism $`f : \mathcal{A}' \longrightarrow \mathcal{A}` with $`f_1 = id`.
+2. *Passage to a field and homological transfer*
+   ({forward (full := TauCeti.AInfinityAlgebra.IsMinimal.exists_strictUnit_isIso)}`IsMinimal.exists_strictUnit_isIso`
+   and
+   {forward (full := TauCeti.AInfinityAlgebra.CohomologicalUnit.exists_strictUnit_minimalModel)}`CohomologicalUnit.exists_strictUnit_minimalModel`).
+   Over a field $`K`, if $`e = 0` on a minimal algebra then $`0` is already a strict unit
+   ({name (full := TauCeti.AInfinityAlgebra.IsMinimal.strictUnit_zero_of_cohomologicalUnit_zero)}`IsMinimal.strictUnit_zero_of_cohomologicalUnit_zero`);
+   if $`e \ne 0`, {name}`Module.Projective.exists_dual_eq_one` on the degree-zero piece supplies
+   $`\pi`. Strictifying the minimal model of $`\mathcal{A}` on $`H\cdot(\mathcal{A})` then produces
+   a strictly unital minimal model $`\mathcal{H}` with quasi-isomorphisms
+   $`i : \mathcal{H} \longrightarrow \mathcal{A}` and $`p : \mathcal{A} \longrightarrow \mathcal{H}`
+   satisfying $`p \circ i = id`.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.IsMinimal.strictUnit_iff_taylor_of_tprod_eq_zero`: on a minimal `A∞`
-  algebra, strict units are cohomological units killed by `taylor` in arities `k ≠ 2`.
-* `TauCeti.AInfinityAlgebra.IsMinimal.exists_strictUnit_isIso_of_mem_dualPiece` and
-  `TauCeti.AInfinityAlgebra.IsMinimal.exists_strictUnit_isIso`: minimal unit strictification.
-* `TauCeti.AInfinityAlgebra.CohomologicalUnit.exists_strictUnit_minimalModel`: unit strictification
-  on cohomology.
-* `TauCeti.AInfinityAlgebra.cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso` and
-  `TauCeti.AInfinityAlgebra.cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso_to`: equivalence
-  of cohomological unitality with existence of a quasi-isomorphism from or to a strictly unital
-  `A∞` algebra.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.strictUnit_iff_taylor_of_tprod_eq_zero`: on a minimal
+  $`A_\infty` algebra, strict units are cohomological units killed by
+  {name}`TauCeti.AInfinityAlgebra.taylor` in arities $`k \ne 2`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.exists_strictUnit_isIso_of_mem_dualPiece` and
+  {forward}`TauCeti.AInfinityAlgebra.IsMinimal.exists_strictUnit_isIso`: minimal unit
+  strictification.
+* {forward}`TauCeti.AInfinityAlgebra.CohomologicalUnit.exists_strictUnit_minimalModel`: unit
+  strictification on cohomology.
+* {forward}`TauCeti.AInfinityAlgebra.cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso` and
+  {forward}`TauCeti.AInfinityAlgebra.cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso_to`:
+  equivalence of cohomological unitality with existence of a quasi-isomorphism from or to a strictly
+  unital $`A_\infty` algebra.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. 3 (2001),
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. 3 (2001),
   1--35, Sections 3.1, 3.3, and 3.6.
-* K. Lefèvre-Hasegawa, *Sur les `A∞`-catégories*, Ph.D. thesis, Université Paris 7 (2003),
+* K. Lefèvre-Hasegawa, _Sur les $`A_\infty`-catégories_, Ph.D. thesis, Université Paris 7 (2003),
   Theorem 3.2.1.1 and Corollary 3.2.1.2. The theorem credits A. Lazarev and P. Seidel with
   independent proofs of strictification for minimal algebras.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Proposition 2.4, cites
+* B. Keller, _A-infinity algebras, modules and functor categories_, Proposition 2.4, cites
   Lefèvre-Hasegawa, §3.2.1.
-* P. Seidel, *Fukaya Categories and Picard--Lefschetz Theory* (2008), Chapter I, Section 2.
+* P. Seidel, _Fukaya Categories and Picard--Lefschetz Theory_ (2008), Chapter I, Section 2.
 -/
 
 public section
@@ -77,8 +90,8 @@ section CommRing
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- On a minimal `A∞` algebra, a cohomological unit `e` is a strict unit as soon as `𝒜.taylor`
-vanishes on every pure tensor word of length `k ≠ 2` containing `e`. -/
+/-- On a minimal $`A_\infty` algebra, a cohomological unit {lean}`e` is a strict unit as soon as
+{lean}`𝒜.taylor` vanishes on every pure tensor word of length $`k \ne 2` containing {lean}`e`. -/
 theorem IsMinimal.strictUnit_of_taylor_of_tprod_eq_zero {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} (he : 𝒜.CohomologicalUnit e)
     (h : ∀ (k : {k : ℕ // 0 < k}), k.val ≠ 2 → ∀ x : Fin k.val → A,
@@ -94,8 +107,8 @@ theorem IsMinimal.strictUnit_of_taylor_of_tprod_eq_zero {𝒜 : AInfinityAlgebra
     rw [𝒜.m_apply_eq_taylor_of_tprod_koszulTwist hn0]
     exact h ⟨n, hn0⟩ hn _ ⟨i, by rw [hi, 𝒜.grading.koszulTwist_apply_of_mem_zero he.degree_zero]⟩
 
-/-- On a minimal `A∞` algebra, `e` is a strict unit iff it is a cohomological unit and `𝒜.taylor`
-vanishes on pure tensor words of length `k ≠ 2` containing `e`. -/
+/-- On a minimal $`A_\infty` algebra, {lean}`e` is a strict unit iff it is a cohomological unit and
+{lean}`𝒜.taylor` vanishes on pure tensor words of length $`k \ne 2` containing {lean}`e`. -/
 theorem IsMinimal.strictUnit_iff_taylor_of_tprod_eq_zero {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} :
     𝒜.StrictUnit e ↔ 𝒜.CohomologicalUnit e ∧
@@ -152,10 +165,12 @@ private theorem strictificationStage_succ_spec {𝒜 : AInfinityAlgebra R A} (h�
   exact Classical.choose_spec
     (exists_strictificationStage_succ h𝒜 he hπ hπe (strictificationStage h𝒜 he hπ hπe m))
 
-/-- **Minimal unit strictification along a degree-zero retraction.** Given a minimal `A∞` algebra
-`𝒜` over `R`, a cohomological unit `e`, and `π ∈ 𝒜.grading.dualPiece 0` with `π e = 1`, there exist
-a minimal `A∞` structure `𝒜'` with the same grading and `m 2` for which `e` is a strict unit, and
-an `A∞` isomorphism `f : 𝒜' ⟶ 𝒜` with `f.linearPart = id`. -/
+/-- *Minimal unit strictification along a degree-zero retraction.* Given a minimal $`A_\infty`
+algebra {lean}`𝒜` over {lean}`R`, a cohomological unit {lean}`e`, and
+{lean}`π ∈ 𝒜.grading.dualPiece 0` with {lean}`π e = 1`, there exist a minimal $`A_\infty` structure
+$`\mathcal{A}'` with the same grading and {lean}`𝒜.m 2` for which {lean}`e` is a strict unit, and an
+$`A_\infty` isomorphism $`f : \mathcal{A}' \longrightarrow \mathcal{A}` with
+$`f_1 = \operatorname{id}`. -/
 theorem IsMinimal.exists_strictUnit_isIso_of_mem_dualPiece {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} (he : 𝒜.CohomologicalUnit e) {π : Module.Dual R A}
     (hπ : π ∈ 𝒜.grading.dualPiece 0) (hπe : π e = 1) :
@@ -196,9 +211,10 @@ section Field
 
 variable {K : Type uK} {A : Type uA} [Field K] [AddCommGroup A] [Module K A]
 
-/-- **Minimal unit strictification over a field.** Every minimal `A∞` algebra `𝒜` over `K` with a
-cohomological unit `e` is `A∞` isomorphic, with identity linear part, to a minimal `A∞` structure
-`𝒜'` with the same grading and `m 2` for which `e` is a strict unit. -/
+/-- *Minimal unit strictification over a field.* Every minimal $`A_\infty` algebra {lean}`𝒜` over
+{lean}`K` with a cohomological unit {lean}`e` is $`A_\infty` isomorphic, with identity linear part,
+to a minimal $`A_\infty` structure $`\mathcal{A}'` with the same grading and {lean}`𝒜.m 2` for which
+{lean}`e` is a strict unit. -/
 theorem IsMinimal.exists_strictUnit_isIso {𝒜 : AInfinityAlgebra K A} (h𝒜 : 𝒜.IsMinimal) {e : A}
     (he : 𝒜.CohomologicalUnit e) :
     ∃ (𝒜' : AInfinityAlgebra K A) (f : AInfinityHom 𝒜' 𝒜),
@@ -215,8 +231,9 @@ theorem IsMinimal.exists_strictUnit_isIso {𝒜 : AInfinityAlgebra K A} (h𝒜 :
     exact h𝒜.exists_strictUnit_isIso_of_mem_dualPiece he π.property
       ((𝒜.grading.dualPieceEquiv_symm_apply_coe 0 φ₀ ⟨e, he₀⟩).trans hφ₀)
 
-/-- Every minimal cohomologically unital `A∞` algebra over a field is `A∞` isomorphic, with identity
-linear part, to a strictly unital minimal `A∞` structure with the same grading and `m 2`. -/
+/-- Every minimal cohomologically unital $`A_\infty` algebra over a field is $`A_\infty` isomorphic,
+with identity linear part, to a strictly unital minimal $`A_\infty` structure with the same grading
+and {lean}`𝒜.m 2`. -/
 theorem IsMinimal.exists_strictUnit_isIso_of_cohomologicallyUnital {𝒜 : AInfinityAlgebra K A}
     (h𝒜 : 𝒜.IsMinimal) (hu : 𝒜.CohomologicallyUnital) :
     ∃ (e : A) (𝒜' : AInfinityAlgebra K A) (f : AInfinityHom 𝒜' 𝒜),
@@ -226,10 +243,13 @@ theorem IsMinimal.exists_strictUnit_isIso_of_cohomologicallyUnital {𝒜 : AInfi
   let ⟨𝒜', f, h⟩ := h𝒜.exists_strictUnit_isIso he
   ⟨e, 𝒜', f, h⟩
 
-/-- **Unit strictification on cohomology.** For an `A∞` algebra `𝒜` over a field `K` with a
-cohomological unit `e`, `𝒜.Cohomology` carries a minimal `A∞` structure `ℋ` with the cohomology
-grading and product, strict unit `𝒜.cohomologyClass he.cycle`, and `A∞` quasi-isomorphisms
-`i : ℋ ⟶ 𝒜` and `p : 𝒜 ⟶ ℋ` satisfying `p.comp i = id` and `p.linearPart e = [e]`. -/
+/-- *Unit strictification on cohomology.* For an $`A_\infty` algebra {lean}`𝒜` over a field
+{lean}`K` with a cohomological unit {lean}`e`, {lean}`𝒜.Cohomology` carries a minimal $`A_\infty`
+structure $`\mathcal{H}` with the cohomology grading and product, strict unit
+{lean}`𝒜.cohomologyClass he.cycle`, and $`A_\infty` quasi-isomorphisms
+$`i : \mathcal{H} \longrightarrow \mathcal{A}` and $`p : \mathcal{A} \longrightarrow \mathcal{H}`
+satisfying $`p \circ i = \operatorname{id}` and {name}`TauCeti.AInfinityHom.linearPart` of $`p`
+sending $`e` to its class $`[e]`. -/
 theorem CohomologicalUnit.exists_strictUnit_minimalModel {𝒜 : AInfinityAlgebra K A} {e : A}
     (he : 𝒜.CohomologicalUnit e) :
     ∃ (ℋ : AInfinityAlgebra K 𝒜.Cohomology) (i : AInfinityHom ℋ 𝒜) (p : AInfinityHom 𝒜 ℋ),
@@ -257,8 +277,8 @@ theorem CohomologicalUnit.exists_strictUnit_minimalModel {𝒜 : AInfinityAlgebr
       g.inverse_comp_cancel hg_bij]
   · rw [AInfinityHom.linearPart_comp, hg_inv_lin, LinearMap.id_comp, hp_e]
 
-/-- Every cohomologically unital `A∞` algebra over a field admits a strictly unital minimal model on
-its cohomology, equipped with section-retraction `A∞` quasi-isomorphisms. -/
+/-- Every cohomologically unital $`A_\infty` algebra over a field admits a strictly unital minimal
+model on its cohomology, equipped with section-retraction $`A_\infty` quasi-isomorphisms. -/
 theorem CohomologicallyUnital.exists_strictUnit_minimalModel {𝒜 : AInfinityAlgebra K A}
     (hu : 𝒜.CohomologicallyUnital) :
     ∃ (u : 𝒜.Cohomology) (ℋ : AInfinityAlgebra K 𝒜.Cohomology)
@@ -270,8 +290,8 @@ theorem CohomologicallyUnital.exists_strictUnit_minimalModel {𝒜 : AInfinityAl
   let ⟨ℋ, i, p, hG, hmin, hm2, hstr, hi, hp, hpi, _⟩ := he.exists_strictUnit_minimalModel
   ⟨_, ℋ, i, p, hG, hmin, hm2, hstr, hi, hp, hpi⟩
 
-/-- Over a field, an `A∞` algebra is cohomologically unital iff it receives an `A∞`
-quasi-isomorphism from a strictly unital `A∞` algebra (in the same carrier universe). -/
+/-- Over a field, an $`A_\infty` algebra is cohomologically unital iff it receives an $`A_\infty`
+quasi-isomorphism from a strictly unital $`A_\infty` algebra (in the same carrier universe). -/
 theorem cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso (𝒜 : AInfinityAlgebra K A) :
     𝒜.CohomologicallyUnital ↔
       ∃ (B : Type uA) (_ : AddCommGroup B) (_ : Module K B) (ℬ : AInfinityAlgebra K B)
@@ -281,8 +301,8 @@ theorem cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso (𝒜 : AInfinity
   obtain ⟨u, ℋ, i, _, _, _, _, hstr, hi, _, _⟩ := hu.exists_strictUnit_minimalModel
   exact ⟨𝒜.Cohomology, inferInstance, inferInstance, ℋ, u, i, hstr, hi⟩
 
-/-- Over a field, an `A∞` algebra is cohomologically unital iff it admits an `A∞` quasi-isomorphism
-to a strictly unital `A∞` algebra (in the same carrier universe). -/
+/-- Over a field, an $`A_\infty` algebra is cohomologically unital iff it admits an $`A_\infty`
+quasi-isomorphism to a strictly unital $`A_\infty` algebra (in the same carrier universe). -/
 theorem cohomologicallyUnital_iff_exists_strictUnit_isQuasiIso_to (𝒜 : AInfinityAlgebra K A) :
     𝒜.CohomologicallyUnital ↔
       ∃ (B : Type uA) (_ : AddCommGroup B) (_ : Module K B) (ℬ : AInfinityAlgebra K B)

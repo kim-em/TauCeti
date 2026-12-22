@@ -13,8 +13,8 @@ set_option doc.verso true
 /-!
 # Triple Massey products of A-infinity algebras
 
-Let $`x`, $`y`, $`z` be cohomology classes of an $`A_\infty` algebra with $`x y = 0` and $`y z = 0`. Choose
-cycles {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`,
+Let $`x`, $`y`, $`z` be cohomology classes of an $`A_\infty` algebra with $`x y = 0` and $`y z = 0`.
+Choose cycles {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.a)}`a`,
 {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.b)}`b`,
 {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.c)}`c` representing them and
 cochains {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u`,
@@ -29,8 +29,8 @@ Leibniz rule and the arity-three Stasheff identity. The *triple Massey product*
 $`\langle x, y, z\rangle` is the set of the classes of these cycles over all defining systems.
 
 The Massey product is a set, not an element: it is nonempty exactly when $`x y = 0` and $`y z = 0`,
-and then it is a coset of the *indeterminacy* $`\tau x \cdot H + H \cdot z`. Both inclusions are proved here.
-Adding an element of the indeterminacy amounts to changing
+and then it is a coset of the *indeterminacy* $`\tau x \cdot H + H \cdot z`. Both inclusions are
+proved here. Adding an element of the indeterminacy amounts to changing
 {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.u)}`u` and
 {forward (full := TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.v)}`v` by cycles. Conversely,
 two defining systems are connected by changing the representatives
@@ -68,7 +68,8 @@ comparison lives in {module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra
   cycle.
 * {forward}`TauCeti.AInfinityAlgebra.tripleMasseyProduct`: the triple Massey product
   $`\langle x, y, z\rangle`.
-* {forward}`TauCeti.AInfinityAlgebra.tripleMasseyIndeterminacy`: the indeterminacy $`\tau x \cdot H + H \cdot z`.
+* {forward}`TauCeti.AInfinityAlgebra.tripleMasseyIndeterminacy`: the indeterminacy
+  $`\tau x \cdot H + H \cdot z`.
 * {forward}`TauCeti.AInfinityAlgebra.TripleMasseyDefiningSystem.IsHomogeneous`: a defining system of
   May's triple Massey product of classes of degrees $`p`, $`q`, $`r`.
 
@@ -154,8 +155,8 @@ namespace TripleMasseyDefiningSystem
 
 variable {𝒜} {x y z : 𝒜.Cohomology} (S : 𝒜.TripleMasseyDefiningSystem x y z)
 
-/-- The *Massey cycle* $`m_2 (u, c) - m_2 (\tau a, v) + m_3 (a, b, c)` of a defining system, with $`\tau`
-the degree-one Koszul twist. -/
+/-- The *Massey cycle* $`m_2 (u, c) - m_2 (\tau a, v) + m_3 (a, b, c)` of a defining system, with
+$`\tau` the degree-one Koszul twist. -/
 noncomputable def cycle : A :=
   𝒜.m 2 ![S.u, S.c] - 𝒜.m 2 ![𝒜.grading.koszulTwist 1 S.a, S.v] + 𝒜.m 3 ![S.a, S.b, S.c]
 
@@ -193,8 +194,8 @@ of all defining systems. -/
 noncomputable def tripleMasseyProduct (x y z : 𝒜.Cohomology) : Set 𝒜.Cohomology :=
   Set.range (TripleMasseyDefiningSystem.value (𝒜 := 𝒜) (x := x) (y := y) (z := z))
 
-/-- The *indeterminacy* $`\tau x \cdot H + H \cdot z` of the triple Massey product $`\langle x, y, z\rangle`,
-with $`\tau` the degree-one Koszul twist. -/
+/-- The *indeterminacy* $`\tau x \cdot H + H \cdot z` of the triple Massey product
+$`\langle x, y, z\rangle`, with $`\tau` the degree-one Koszul twist. -/
 noncomputable def tripleMasseyIndeterminacy (x z : 𝒜.Cohomology) : Submodule R 𝒜.Cohomology :=
   LinearMap.range (LinearMap.mulLeft R (𝒜.cohomologyGrading.koszulTwist 1 x)) ⊔
     LinearMap.range (LinearMap.mulRight R z)
@@ -238,7 +239,8 @@ theorem tripleMasseyIndeterminacy_eq_of_mem_piece {p : ℤ}
 
 /-! ### Definedness -/
 
-/-- A defining system for $`\langle x, y, z\rangle` exists exactly when $`x y = 0` and $`y z = 0`. -/
+/-- A defining system for $`\langle x, y, z\rangle` exists exactly when $`x y = 0` and $`y z = 0`.
+-/
 theorem nonempty_tripleMasseyDefiningSystem_iff :
     Nonempty (𝒜.TripleMasseyDefiningSystem x y z) ↔ x * y = 0 ∧ y * z = 0 := by
   constructor
@@ -345,8 +347,9 @@ private theorem exists_a_eq {a' : A} (ha' : a' ∈ 𝒜.cycles) (hx : 𝒜.cohom
   abel
 
 /-- Changing the representative of {lean}`y` by a boundary does not change the value of a defining
-system: if $`b' = b + m_1 \beta`, then replacing {name}`u` by $`u + m_2 (\tau a, \beta)` and {name}`v` by
-$`v + m_2 (\beta, c)` changes the Massey cycle by the boundary of $`-m_3 (\tau a, \beta, c)`. -/
+system: if $`b' = b + m_1 \beta`, then replacing {name}`u` by $`u + m_2 (\tau a, \beta)` and
+{name}`v` by $`v + m_2 (\beta, c)` changes the Massey cycle by the boundary of
+$`-m_3 (\tau a, \beta, c)`. -/
 private theorem exists_b_eq {b' : A} (hb' : b' ∈ 𝒜.cycles) (hy : 𝒜.cohomologyClass hb' = y) :
     ∃ T : 𝒜.TripleMasseyDefiningSystem x y z,
       T.a = S.a ∧ T.b = b' ∧ T.c = S.c ∧ T.value = S.value := by
@@ -382,8 +385,8 @@ private theorem exists_b_eq {b' : A} (hb' : b' ∈ 𝒜.cycles) (hy : 𝒜.cohom
   abel
 
 /-- Changing the representative of {lean}`z` by a boundary does not change the value of a defining
-system: if $`c' = c + m_1 \gamma`, then replacing {name}`v` by $`v + m_2 (\tau b, \gamma)` changes the Massey
-cycle by the boundary of $`m_2 (\tau u, \gamma) - m_3 (\tau a, \tau b, \gamma)`. -/
+system: if $`c' = c + m_1 \gamma`, then replacing {name}`v` by $`v + m_2 (\tau b, \gamma)` changes
+the Massey cycle by the boundary of $`m_2 (\tau u, \gamma) - m_3 (\tau a, \tau b, \gamma)`. -/
 private theorem exists_c_eq {c' : A} (hc' : c' ∈ 𝒜.cycles) (hz : 𝒜.cohomologyClass hc' = z) :
     ∃ T : 𝒜.TripleMasseyDefiningSystem x y z,
       T.a = S.a ∧ T.b = S.b ∧ T.c = c' ∧ T.value = S.value := by

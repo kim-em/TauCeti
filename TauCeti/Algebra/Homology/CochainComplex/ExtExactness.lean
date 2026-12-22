@@ -9,18 +9,20 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 import Mathlib.Algebra.Category.Grp.Zero
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # A cohomology vanishing criterion for nonnegative complexes
 
-If a cochain complex is exact before degree `i`, the quotient of its term in degree `i` by
-the incoming boundaries has a resolution by the first `i + 1` terms. The covariant long exact
-sequence of `Ext` transfers vanishing in one degree along this resolution. Applying it with
-the cohomology in degree `i` as the source kills the inclusion of this cohomology into that
+If a cochain complex is exact before degree $`i`, the quotient of its term in degree $`i` by the
+incoming boundaries has a resolution by the first $`i + 1` terms. The covariant long exact sequence
+of $`\operatorname{Ext}` transfers vanishing in one degree along this resolution. Applying it with
+the cohomology in degree $`i` as the source kills the inclusion of this cohomology into that
 quotient. This gives a criterion for exactness through a specified degree.
 
 ## References
 
-* M. Hoshino, *On dominant dimension of Noetherian rings*, Osaka J. Math. 26 (1989), 275–280,
+* M. Hoshino, _On dominant dimension of Noetherian rings_, Osaka J. Math. 26 (1989), 275–280,
   Lemma 2.1 and the proof of the main theorem on p. 277.
 -/
 
@@ -34,8 +36,9 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- If `K` is exact below `i`, then vanishing of `Ext^(m + i - j)(X, K^j)` for all
-`j ≤ i` implies vanishing of `Ext^m(X, K.opcycles i)`. -/
+/-- If {lean}`K` is exact below {lean}`i`, then vanishing of
+$`\operatorname{Ext}^{m + i - j}(X, K^j)` for all $`j \le i` implies vanishing of
+{lean}`Ext.{w} X (K.opcycles i) m`. -/
 theorem subsingleton_ext_opcycles (K : CochainComplex C ℕ) (X : C) (i m : ℕ)
     (hK : ∀ j < i, K.ExactAt j)
     (h : ∀ j ≤ i, Subsingleton (Ext.{w} X (K.X j) (m + i - j))) :
@@ -61,9 +64,10 @@ theorem subsingleton_ext_opcycles (K : CochainComplex C ℕ) (X : C) (i m : ℕ)
           (AddCommGrpCat.isZero_iff_subsingleton.mpr hterm)
           (AddCommGrpCat.isZero_iff_subsingleton.mpr hprev))
 
-/-- A nonnegative cochain complex is exact through degree `n` if, for every `i ≤ n`, its
-`i`-th cohomology has vanishing `Ext^(i - j)` into the term in degree `j` for all `j ≤ i`.
-In particular the hypothesis at `j = i` is the vanishing of `Hom(H^i, K^i)`. -/
+/-- A nonnegative cochain complex is exact through degree {lean}`n` if, for every $`i \le n`, its
+{lean}`i`-th cohomology has vanishing $`\operatorname{Ext}^{i - j}` into the term in degree $`j` for
+all $`j \le i`. In particular the hypothesis at $`j = i` is the vanishing of
+$`\operatorname{Hom}(H^i, K^i)`. -/
 theorem exactAt_of_subsingleton_ext_homology (K : CochainComplex C ℕ) {n : ℕ}
     (h : ∀ i ≤ n, ∀ j ≤ i, Subsingleton (Ext.{w} (K.homology i) (K.X j) (i - j))) :
     ∀ i ≤ n, K.ExactAt i := by

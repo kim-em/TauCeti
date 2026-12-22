@@ -7,73 +7,79 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import TauCeti.Algebra.Homology.DieudonneComplex.Strict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict completion of a saturated Dieudonné complex
 
-Let `M` be a saturated Dieudonné complex, with finite Verschiebung quotients
-`W_r(M) = M / (im Vʳ + im d Vʳ)`, completion `W(M) = lim_r W_r(M)`, projections
-`π_r : W(M) ⟶ W_r(M)` and canonical map `ρ_M : M ⟶ W(M)`. This file shows that `W(M)` is a
-strict Dieudonné complex and that `ρ_M` is the universal map from `M` to a strict Dieudonné
-complex (Bhatt–Lurie–Mathew, §§2.6–2.7):
+Let $`M` be a saturated Dieudonné complex, with finite Verschiebung quotients
+$`W_r(M) = M / (im V^r + im d V^r)`, completion $`W(M) = \lim_r W_r(M)`, projections
+$`\pi_r : W(M) \longrightarrow W_r(M)` and canonical map $`\rho_M : M \longrightarrow W(M)`. This
+file shows that $`W(M)` is a strict Dieudonné complex and that $`\rho_M` is the universal map from
+$`M` to a strict Dieudonné complex (Bhatt–Lurie–Mathew, §§2.6–2.7):
 
-* `W(M)` is saturated, and its Verschiebung is the limit of the Verschiebung maps
-  `V : W_r(M) → W_{r+1}(M)` (Proposition 2.6.5, for the tower `(W_r(M))_r`). If `p • x = 0` then
-  every term of `x` is killed by `p`, hence by the restriction; if `d x = p • z` then every term
-  `x_r` is `F y_{r+1}`, and the classes `R y_{r+2}` form a compatible family mapping to `x`.
-* The kernel of `π_r : W(M)ⁿ → W_r(M)ⁿ` is the Verschiebung filtration `Nʳ W(M)ⁿ` of `W(M)`
-  (Proposition 2.9.1, for the tower `(W_r(M))_r`). A compatible family `x` with `x_r = 0` is
-  written as `Vʳ y + d Vʳ z` by choosing the terms of `y` and `z` inductively, correcting at each
-  level by an element of `N^{k+r} M`.
-* Consequently `W_r(ρ_M) : W_r(M) ⟶ W_r(W(M))` is an isomorphism for every `r` (Proposition
-  2.7.5) and `W(M)` is strict (Corollary 2.7.6).
-* Every morphism `f : M ⟶ N` to a strict Dieudonné complex factors uniquely through `ρ_M`
-  (Proposition 2.7.7): the factorization is `ρ_N⁻¹ ∘ W(f)`, and it is unique because a morphism
-  out of `W(M)` is determined modulo `Nʳ N` by its values on `ρ_M(M)`, as
-  `W(M)ⁿ = ρ_M(Mⁿ) + ker π_r`.
-  So the strict completion is left adjoint to the inclusion of strict Dieudonné complexes into
-  saturated ones (Corollary 2.7.8).
+* $`W(M)` is saturated, and its Verschiebung is the limit of the Verschiebung maps
+  $`V : W_r(M) \to W_{r+1}(M)` (Proposition 2.6.5, for the tower $`(W_r(M))_r`). If $`p \cdot x = 0`
+  then every term of $`x` is killed by $`p`, hence by the restriction; if $`d x = p \cdot z` then
+  every term $`x_r` is $`F y_{r+1}`, and the classes $`R y_{r+2}` form a compatible family mapping
+  to $`x`.
+* The kernel of $`\pi_r : W(M)^n \to W_r(M)^n` is the Verschiebung filtration $`N^r W(M)^n` of
+  $`W(M)` (Proposition 2.9.1, for the tower $`(W_r(M))_r`). A compatible family $`x` with $`x_r = 0`
+  is written as $`V^r y + d V^r z` by choosing the terms of $`y` and $`z` inductively, correcting at
+  each level by an element of $`N^{k+r} M`.
+* Consequently $`W_r(\rho_M) : W_r(M) \longrightarrow W_r(W(M))` is an isomorphism for every $`r`
+  (Proposition 2.7.5) and $`W(M)` is strict (Corollary 2.7.6).
+* Every morphism $`f : M \longrightarrow N` to a strict Dieudonné complex factors uniquely through
+  $`\rho_M` (Proposition 2.7.7): the factorization is $`\rho_N^{-1} \circ W(f)`, and it is unique
+  because a morphism out of $`W(M)` is determined modulo $`N^r N` by its values on $`\rho_M(M)`, as
+  $`W(M)^n = \rho_M(M^n) + \ker \pi_r`. So the strict completion is left adjoint to the inclusion of
+  strict Dieudonné complexes into saturated ones (Corollary 2.7.8).
 
 ## Main definitions
 
-* `TauCeti.DieudonneComplex.IsSaturated.completionDesc`: the factorization
-  `W(M) ⟶ N` of a morphism `f : M ⟶ N` to a strict Dieudonné complex.
-* `TauCeti.DieudonneComplex.IsSaturated.completionHomEquiv`: for `N` strict, precomposition with
-  `ρ_M` is a bijection `(W(M) ⟶ N) ≃ (M ⟶ N)`.
-* `TauCeti.DieudonneComplex.strictCompletion`: the strict completion functor from saturated to
-  strict Dieudonné complexes.
-* `TauCeti.DieudonneComplex.strictCompletionAdjunction`: the strict completion is left adjoint
-  to the inclusion of strict Dieudonné complexes into saturated ones.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionDesc`: the factorization
+  $`W(M) \longrightarrow N` of a morphism $`f : M \longrightarrow N` to a strict Dieudonné complex.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionHomEquiv`: for $`N` strict,
+  precomposition with $`\rho_M` is a bijection
+  $`(W(M) \longrightarrow N) \simeq (M \longrightarrow N)`.
+* {forward}`TauCeti.DieudonneComplex.strictCompletion`: the strict completion functor from saturated
+  to strict Dieudonné complexes.
+* {forward}`TauCeti.DieudonneComplex.strictCompletionAdjunction`: the strict completion is left
+  adjoint to the inclusion of strict Dieudonné complexes into saturated ones.
 
 ## Main results
 
-* `TauCeti.DieudonneComplex.IsSaturated.isSaturated_completion`: `W(M)` is saturated.
-* `TauCeti.DieudonneComplex.IsSaturated.isSaturated_completion_V`: its Verschiebung is
-  `TauCeti.DieudonneComplex.IsSaturated.completionV`.
-* `TauCeti.DieudonneComplex.IsSaturated.ker_completionEval_f`: the kernel of `π_r` in degree `n`
-  is `Nʳ W(M)ⁿ`.
-* `TauCeti.DieudonneComplex.IsSaturated.exists_sub_toCompletion_mem`: every element of `W(M)ⁿ` is
-  congruent to an element of `ρ_M(Mⁿ)` modulo `Nʳ W(M)ⁿ`.
-* `TauCeti.DieudonneComplex.IsSaturated.isIso_verschiebungQuotientMap_toCompletion`:
-  `W_r(ρ_M) : W_r(M) ⟶ W_r(W(M))` is an isomorphism.
-* `TauCeti.DieudonneComplex.IsSaturated.isStrict_completion`: `W(M)` is strict.
-* `TauCeti.DieudonneComplex.IsSaturated.toCompletion_comp_completionDesc` and
-  `TauCeti.DieudonneComplex.IsSaturated.completion_hom_ext_of_isStrict`: the universal property
-  of `ρ_M` among morphisms to strict Dieudonné complexes.
-* `TauCeti.DieudonneComplex.strictCompletionAdjunction_unit_app_hom` and
-  `TauCeti.DieudonneComplex.strictCompletionAdjunction_counit_app_hom`: the unit of the adjunction
-  is `ρ_M`, and its counit is the factorization of the identity through `ρ_N`.
-* `TauCeti.DieudonneComplex.IsSaturated.comp_toCompletion_eq_of_toCompletion_comp_eq`: for a
-  saturated `N`, morphisms `W(M) ⟶ N` agreeing on `ρ_M(M)` agree after `ρ_N`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isSaturated_completion`: $`W(M)` is saturated.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isSaturated_completion_V`: its Verschiebung is
+  {name}`TauCeti.DieudonneComplex.IsSaturated.completionV`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.ker_completionEval_f`: the kernel of $`\pi_r` in
+  degree $`n` is $`N^r W(M)^n`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.exists_sub_toCompletion_mem`: every element of
+  $`W(M)^n` is congruent to an element of $`\rho_M(M^n)` modulo $`N^r W(M)^n`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isIso_verschiebungQuotientMap_toCompletion`:
+  $`W_r(\rho_M) : W_r(M) \longrightarrow W_r(W(M))` is an isomorphism.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isStrict_completion`: $`W(M)` is strict.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.toCompletion_comp_completionDesc` and
+  {forward}`TauCeti.DieudonneComplex.IsSaturated.completion_hom_ext_of_isStrict`: the universal
+  property of $`\rho_M` among morphisms to strict Dieudonné complexes.
+* {forward}`TauCeti.DieudonneComplex.strictCompletionAdjunction_unit_app_hom` and
+  {forward}`TauCeti.DieudonneComplex.strictCompletionAdjunction_counit_app_hom`: the unit of the
+  adjunction is $`\rho_M`, and its counit is the factorization of the identity through $`\rho_N`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.comp_toCompletion_eq_of_toCompletion_comp_eq`: for
+  a saturated $`N`, morphisms $`W(M) \longrightarrow N` agreeing on $`\rho_M(M)` agree after
+  $`\rho_N`.
 
 ## Implementation notes
 
-The body of `TauCeti.DieudonneComplex.strictCompletion` is exposed so that
-`(strictCompletion p).obj M` unfolds to `W(M)`, which the statements about the adjunction need.
+The body of {forward}`TauCeti.DieudonneComplex.strictCompletion` is exposed so that
+{forward_lean (ns := TauCeti.DieudonneComplex.IsSaturated)}`(strictCompletion p).obj M` unfolds to
+$`W(M)`, which the statements about the adjunction need.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Propositions 2.6.5, 2.7.5, 2.7.7 and 2.9.1, Corollaries 2.7.6 and 2.7.8.
 -/
 
@@ -95,8 +101,8 @@ section Saturated
 
 include hM
 
-/-- An element of `W(M)` killed by `p` is zero: each of its terms is killed by `p`, hence by the
-restriction, whose kernel is the `p`-torsion. -/
+/-- An element of $`W(M)` killed by {lean}`p` is zero: each of its terms is killed by {lean}`p`,
+hence by the restriction, whose kernel is the {lean}`p`-torsion. -/
 private lemma completion_eq_zero_of_smul_eq_zero {n : ℤ} {x : hM.completion.X n}
     (hx : p • x = 0) : x = 0 :=
   hM.completion_ext fun r ↦ by
@@ -104,7 +110,7 @@ private lemma completion_eq_zero_of_smul_eq_zero {n : ℤ} {x : hM.completion.X 
       (hM.verschiebungQuotientRestriction_f_apply_eq_zero_iff).2
         (by rw [← map_nsmul, hx, map_zero]), map_zero]
 
-/-- The completion `W(M)` of a saturated Dieudonné complex is saturated (Bhatt–Lurie–Mathew,
+/-- The completion $`W(M)` of a saturated Dieudonné complex is saturated (Bhatt–Lurie–Mathew,
 Proposition 2.6.5). -/
 theorem isSaturated_completion : hM.completion.IsSaturated where
   isSMulRegular n x y hxy := sub_eq_zero.1 <| hM.completion_eq_zero_of_smul_eq_zero <| by
@@ -135,8 +141,8 @@ theorem isSaturated_completion : hM.completion.IsSaturated where
     · exact hM.completion_ext fun r ↦ by
         rw [completionEval_f_completion_F_apply, completionEval_f_completionMk, hFy]
 
-/-- The Verschiebung of the saturated complex `W(M)` is the limit
-`TauCeti.DieudonneComplex.IsSaturated.completionV` of the Verschiebung maps of the finite
+/-- The Verschiebung of the saturated complex $`W(M)` is the limit
+{name}`TauCeti.DieudonneComplex.IsSaturated.completionV` of the Verschiebung maps of the finite
 quotients. -/
 @[simp]
 lemma isSaturated_completion_V (n : ℤ) : hM.isSaturated_completion.V n = hM.completionV n :=
@@ -149,7 +155,7 @@ section Kernel
 
 include hM
 
-/-- `π_r (Vʳ x) = 0` on `W(M)`. -/
+/-- $`\pi_r(V^r(x)) = 0` on $`W(M)`. -/
 private lemma completionEval_f_completionV_iterate_apply_self (r : ℕ) {n : ℤ}
     (x : hM.completion.X n) :
     ((hM.completionEval r).f n).hom ((⇑(hM.completionV n).hom)^[r] x) = 0 := by
@@ -157,7 +163,7 @@ private lemma completionEval_f_completionV_iterate_apply_self (r : ℕ) {n : ℤ
   | zero => exact Subsingleton.elim _ _
   | succ r ih => rw [Function.iterate_succ_apply', completionEval_f_completionV_apply, ih, map_zero]
 
-/-- If `π_k y` is the class of `a`, then `π_{k+r} (Vʳ y)` is the class of `Vʳ a`. -/
+/-- If $`\pi_k y` is the class of {lean}`a`, then $`\pi_{k+r} (V^r y)` is the class of $`V^r a`. -/
 private lemma completionEval_f_completionV_iterate_apply {k : ℕ} {n : ℤ}
     {y : hM.completion.X n} {a : M.X n}
     (h : ((hM.completionEval k).f n).hom y = ((hM.toVerschiebungQuotient k).f n).hom a) (r : ℕ) :
@@ -169,7 +175,7 @@ private lemma completionEval_f_completionV_iterate_apply {k : ℕ} {n : ℤ}
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← Nat.add_assoc,
       completionEval_f_completionV_apply, ih, verschiebungQuotientV_apply]
 
-/-- Two elements of `W(M)ⁿ` with the same image in `W_{k+r}(M)ⁿ` for every `k` are equal. -/
+/-- Two elements of $`W(M)^n` with the same image in $`W_{k+r}(M)^n` for every $`k` are equal. -/
 private lemma completion_ext_add (r : ℕ) {n : ℤ} {x y : hM.completion.X n}
     (h : ∀ k, ((hM.completionEval (k + r)).f n).hom x =
       ((hM.completionEval (k + r)).f n).hom y) : x = y := by
@@ -181,9 +187,10 @@ private lemma completion_ext_add (r : ℕ) {n : ℤ} {x y : hM.completion.X n}
       ← hM.verschiebungQuotientRestriction_f_completionEval_f_apply (k + r) y]
     exact congrArg _ (h k)
 
-/-- One step of the inductive construction behind `ker_completionEval_f`: if `m (k + r)` is
-congruent to `Vʳ a + d Vʳ b` modulo `N^{k+r} Mⁿ`, then `m (k + 1 + r)` is congruent to
-`Vʳ a' + d Vʳ b'` modulo `N^{k+1+r} Mⁿ` for some `a' ≡ a` and `b' ≡ b` modulo `Nᵏ`. -/
+/-- One step of the inductive construction behind {forward}`ker_completionEval_f`: if
+{lean}`m (k + r)` is congruent to $`V^r a + d V^r b` modulo $`N^{k+r} M^n`, then
+{lean}`m (k + 1 + r)` is congruent to $`V^r a' + d V^r b'` modulo $`N^{k+1+r} M^n` for some
+$`a' \equiv a` and $`b' \equiv b` modulo $`N^k`. -/
 private lemma exists_V_iterate_add_d_V_iterate_succ {r k : ℕ} {n : ℤ} {m : ℕ → M.X n}
     (hm : ∀ s, m (s + 1) - m s ∈ hM.verschiebungFiltration s n) (a : M.X n) (b : M.X (n - 1))
     (h : m (k + r) - ((⇑(hM.V n).hom)^[r] a + (M.d (n - 1) n).hom ((⇑(hM.V (n - 1)).hom)^[r] b))
@@ -209,9 +216,9 @@ private lemma exists_V_iterate_add_d_V_iterate_succ {r k : ℕ} {n : ℤ} {m : �
     ← Function.iterate_add_apply, Nat.add_comm r k, map_add, ← huv]
   abel
 
-/-- If `m : ℕ → Mⁿ` is Cauchy for the Verschiebung filtration and `m r ∈ Nʳ Mⁿ`, then there are
-sequences `a` in `Mⁿ` and `b` in `Mⁿ⁻¹`, Cauchy for the Verschiebung filtration, with
-`m (k + r) ≡ Vʳ (a k) + d Vʳ (b k)` modulo `N^{k+r} Mⁿ` for every `k`. -/
+/-- If $`m : \mathbb{N} \to M^n` is Cauchy for the Verschiebung filtration and $`m r \in N^r M^n`,
+then there are sequences $`a` in $`M^n` and $`b` in $`M^{n-1}`, Cauchy for the Verschiebung
+filtration, with $`m(k + r) \equiv V^r(a(k)) + d V^r(b(k))` modulo $`N^{k+r} M^n` for every $`k`. -/
 private lemma exists_V_iterate_add_d_V_iterate (r : ℕ) {n : ℤ} {m : ℕ → M.X n}
     (hm : ∀ s, m (s + 1) - m s ∈ hM.verschiebungFiltration s n)
     (hr : m r ∈ hM.verschiebungFiltration r n) :
@@ -237,8 +244,8 @@ private lemma exists_V_iterate_add_d_V_iterate (r : ℕ) {n : ℤ} {m : ℕ → 
   exact ⟨fun k ↦ (ab k).1, fun k ↦ (ab k).2, fun k ↦ ha' k _ _ (hab k),
     fun k ↦ hb' k _ _ (hab k), hab⟩
 
-/-- An element of `W(M)ⁿ` whose `r`-th term vanishes lies in `Nʳ W(M)ⁿ` (Bhatt–Lurie–Mathew,
-Proposition 2.9.1, for the tower `(W_r(M))_r`). -/
+/-- An element of $`W(M)^n` whose {lean}`r`-th term vanishes lies in $`N^r W(M)^n`
+(Bhatt–Lurie–Mathew, Proposition 2.9.1, for the tower $`(W_r(M))_r`). -/
 private lemma mem_verschiebungFiltration_of_completionEval_f_apply_eq_zero {r : ℕ} {n : ℤ}
     {x : hM.completion.X n} (hx : ((hM.completionEval r).f n).hom x = 0) :
     x ∈ hM.isSaturated_completion.verschiebungFiltration r n := by
@@ -268,7 +275,7 @@ private lemma mem_verschiebungFiltration_of_completionEval_f_apply_eq_zero {r : 
     toVerschiebungQuotient_f_apply_eq_iff, ← neg_mem_iff, neg_sub]
   exact hab k
 
-/-- The `r`-th term of `x ∈ W(M)ⁿ` vanishes iff `x ∈ Nʳ W(M)ⁿ`. -/
+/-- The {lean}`r`-th term of $`x \in W(M)^n` vanishes iff $`x \in N^r W(M)^n`. -/
 @[simp]
 lemma completionEval_f_apply_eq_zero_iff {r : ℕ} {n : ℤ} {x : hM.completion.X n} :
     ((hM.completionEval r).f n).hom x = 0 ↔
@@ -280,21 +287,21 @@ lemma completionEval_f_apply_eq_zero_iff {r : ℕ} {n : ℤ} {x : hM.completion.
     completionEval_f_completion_d_apply, completionEval_f_completionV_iterate_apply_self,
     completionEval_f_completionV_iterate_apply_self, map_zero, add_zero]
 
-/-- The kernel of the projection `π_r : W(M)ⁿ → W_r(M)ⁿ` is the Verschiebung filtration
-`Nʳ W(M)ⁿ`. -/
+/-- The kernel of the projection $`\pi_r : W(M)^n \to W_r(M)^n` is the Verschiebung filtration
+$`N^r W(M)^n`. -/
 lemma ker_completionEval_f (r : ℕ) (n : ℤ) :
     ((hM.completionEval r).f n).hom.ker = hM.isSaturated_completion.verschiebungFiltration r n :=
   AddSubgroup.ext fun _ ↦ hM.completionEval_f_apply_eq_zero_iff
 
-/-- Two elements of `W(M)ⁿ` have the same `r`-th term iff their difference lies in
-`Nʳ W(M)ⁿ`. -/
+/-- Two elements of $`W(M)^n` have the same {lean}`r`-th term iff their difference lies in
+$`N^r W(M)^n`. -/
 lemma completionEval_f_apply_eq_iff {r : ℕ} {n : ℤ} {x y : hM.completion.X n} :
     ((hM.completionEval r).f n).hom x = ((hM.completionEval r).f n).hom y ↔
       x - y ∈ hM.isSaturated_completion.verschiebungFiltration r n := by
   rw [← sub_eq_zero, ← map_sub, completionEval_f_apply_eq_zero_iff]
 
-/-- Every `x ∈ W(M)ⁿ` is congruent to an element `ρ_M m` modulo `Nʳ W(M)ⁿ`, that is,
-`W(M)ⁿ = ρ_M(Mⁿ) + ker π_r`. -/
+/-- Every $`x \in W(M)^n` is congruent to an element $`\rho_M m` modulo $`N^r W(M)^n`, that is,
+$`W(M)^n = \rho_M(M^n) + \ker \pi_r`. -/
 lemma exists_sub_toCompletion_mem (r : ℕ) {n : ℤ} (x : hM.completion.X n) :
     ∃ m : M.X n, x - (hM.toCompletion.hom.f n).hom m ∈
       hM.isSaturated_completion.verschiebungFiltration r n := by
@@ -302,7 +309,7 @@ lemma exists_sub_toCompletion_mem (r : ℕ) {n : ℤ} (x : hM.completion.X n) :
     hM.toVerschiebungQuotient_f_surjective r n (((hM.completionEval r).f n).hom x)
   exact ⟨m, hM.completionEval_f_apply_eq_iff.1 (by rw [completionEval_f_toCompletion_f_apply, hm])⟩
 
-/-- The map `W_r(ρ_M) : W_r(M) ⟶ W_r(W(M))` induced by `ρ_M` is an isomorphism
+/-- The map $`W_r(\rho_M) : W_r(M) \longrightarrow W_r(W(M))` induced by $`\rho_M` is an isomorphism
 (Bhatt–Lurie–Mathew, Proposition 2.7.5). -/
 instance isIso_verschiebungQuotientMap_toCompletion (r : ℕ) :
     IsIso (hM.verschiebungQuotientMap hM.isSaturated_completion hM.toCompletion r) := by
@@ -323,7 +330,7 @@ instance isIso_verschiebungQuotientMap_toCompletion (r : ℕ) :
         exact hm⟩
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- The completion `W(M)` of a saturated Dieudonné complex is strict (Bhatt–Lurie–Mathew,
+/-- The completion $`W(M)` of a saturated Dieudonné complex is strict (Bhatt–Lurie–Mathew,
 Corollary 2.7.6). -/
 theorem isStrict_completion : hM.completion.IsStrict := by
   refine (hM.isSaturated_completion.isStrict_iff_separated_complete).2 fun n ↦
@@ -345,8 +352,8 @@ variable {N' : DieudonneComplex.{u} p}
 
 include hM
 
-/-- A morphism `W(M) ⟶ N'` to a saturated Dieudonné complex is determined, modulo `Nʳ N'`, by its
-composite with `ρ_M`. -/
+/-- A morphism $`W(M) \longrightarrow N'` to a saturated Dieudonné complex is determined, modulo
+$`N^r N'`, by its composite with $`\rho_M`. -/
 private lemma toVerschiebungQuotient_eq_of_toCompletion_comp_eq (hN' : N'.IsSaturated)
     {g g' : hM.completion ⟶ N'} (h : hM.toCompletion ≫ g = hM.toCompletion ≫ g') (r : ℕ)
     {n : ℤ} (x : hM.completion.X n) :
@@ -362,8 +369,8 @@ private lemma toVerschiebungQuotient_eq_of_toCompletion_comp_eq (hN' : N'.IsSatu
     exact hM.isSaturated_completion.map_mem_verschiebungFiltration hN' g hm
   rw [hg g, hg g', h]
 
-/-- Two morphisms `g, g' : W(M) ⟶ N'` to a saturated Dieudonné complex that agree on `ρ_M(M)`
-agree after composition with `ρ_{N'} : N' ⟶ W(N')`. -/
+/-- Two morphisms $`g, g' : W(M) \longrightarrow N'` to a saturated Dieudonné complex that agree on
+$`\rho_M(M)` agree after composition with $`\rho_{N'} : N' \longrightarrow W(N')`. -/
 lemma comp_toCompletion_eq_of_toCompletion_comp_eq (hN' : N'.IsSaturated)
     {g g' : hM.completion ⟶ N'} (h : hM.toCompletion ≫ g = hM.toCompletion ≫ g') :
     g ≫ hN'.toCompletion = g' ≫ hN'.toCompletion :=
@@ -371,36 +378,37 @@ lemma comp_toCompletion_eq_of_toCompletion_comp_eq (hN' : N'.IsSaturated)
     ext n x
     simpa using hM.toVerschiebungQuotient_eq_of_toCompletion_comp_eq hN' h r x
 
-/-- Morphisms from `W(M)` to a strict Dieudonné complex are determined by their composites with
-`ρ_M : M ⟶ W(M)`. -/
+/-- Morphisms from $`W(M)` to a strict Dieudonné complex are determined by their composites with
+$`\rho_M : M \longrightarrow W(M)`. -/
 lemma completion_hom_ext_of_isStrict (hN : N.IsStrict) {g g' : hM.completion ⟶ N}
     (h : hM.toCompletion ≫ g = hM.toCompletion ≫ g') : g = g' := by
   have := hN.isIso_toCompletion
   exact (cancel_mono hN.isSaturated.toCompletion).1
     (hM.comp_toCompletion_eq_of_toCompletion_comp_eq hN.isSaturated h)
 
-/-- The morphism `W(M) ⟶ N` through which a morphism `f : M ⟶ N` to a strict Dieudonné complex
-factors: `ρ_N⁻¹ ∘ W(f)`. -/
+/-- The morphism $`W(M) \longrightarrow N` through which a morphism $`f : M \longrightarrow N` to a
+strict Dieudonné complex factors: $`\rho_N^{-1} \circ W(f)`. -/
 noncomputable def completionDesc (hN : N.IsStrict) (f : M ⟶ N) : hM.completion ⟶ N :=
   haveI := hN.isIso_toCompletion
   hM.completionMap hN.isSaturated f ≫ inv hN.isSaturated.toCompletion
 
-/-- `completionDesc hN f ∘ ρ_M = f` (Bhatt–Lurie–Mathew, Proposition 2.7.7). -/
+/-- $`\operatorname{completionDesc}(hN, f) \circ \rho_M = f` (Bhatt–Lurie–Mathew, Proposition
+2.7.7). -/
 @[reassoc (attr := simp)]
 lemma toCompletion_comp_completionDesc (hN : N.IsStrict) (f : M ⟶ N) :
     hM.toCompletion ≫ hM.completionDesc hN f = f := by
   have := hN.isIso_toCompletion
   simp [completionDesc]
 
-/-- A morphism `g : W(M) ⟶ N` to a strict Dieudonné complex is the factorization of
-`ρ_M ≫ g`. -/
+/-- A morphism $`g : W(M) \longrightarrow N` to a strict Dieudonné complex is the factorization of
+$`\rho_M \gg g`. -/
 lemma completionDesc_toCompletion_comp (hN : N.IsStrict) (g : hM.completion ⟶ N) :
     hM.completionDesc hN (hM.toCompletion ≫ g) = g :=
   hM.completion_hom_ext_of_isStrict hN (hM.toCompletion_comp_completionDesc hN _)
 
-/-- For a strict Dieudonné complex `N`, precomposition with `ρ_M` is a bijection
-`(W(M) ⟶ N) ≃ (M ⟶ N)`: `ρ_M` is the universal morphism from `M` to a strict Dieudonné
-complex. -/
+/-- For a strict Dieudonné complex {lean}`N`, precomposition with $`\rho_M` is a bijection
+$`(W(M) \longrightarrow N) \simeq (M \longrightarrow N)`: $`\rho_M` is the universal morphism from
+{lean}`M` to a strict Dieudonné complex. -/
 noncomputable def completionHomEquiv (hN : N.IsStrict) : (hM.completion ⟶ N) ≃ (M ⟶ N) where
   toFun g := hM.toCompletion ≫ g
   invFun f := hM.completionDesc hN f
@@ -425,7 +433,7 @@ section Adjunction
 
 variable (p)
 
-/-- The strict completion functor `M ↦ W(M)` from saturated to strict Dieudonné complexes. -/
+/-- The strict completion functor $`M \mapsto W(M)` from saturated to strict Dieudonné complexes. -/
 @[expose, simps! obj_obj map_hom]
 noncomputable def strictCompletion : Saturated.{u} p ⥤ Strict.{u} p where
   obj M := ⟨M.property.completion, M.property.isStrict_completion⟩
@@ -439,7 +447,7 @@ noncomputable def strictCompletion : Saturated.{u} p ⥤ Strict.{u} p where
 
 /-- The strict completion is left adjoint to the inclusion of strict Dieudonné complexes into
 saturated ones (Bhatt–Lurie–Mathew, Corollary 2.7.8): the hom-set bijection is
-`TauCeti.DieudonneComplex.IsSaturated.completionHomEquiv`, precomposition with `ρ_M`. -/
+{name}`TauCeti.DieudonneComplex.IsSaturated.completionHomEquiv`, precomposition with $`\rho_M`. -/
 noncomputable def strictCompletionAdjunction : strictCompletion p ⊣ strictToSaturated p :=
   Adjunction.mkOfHomEquiv
     { homEquiv M N :=
@@ -469,7 +477,8 @@ noncomputable def strictCompletionAdjunction : strictCompletion p ⊣ strictToSa
 
 variable {p}
 
-/-- The unit of the strict completion adjunction at `M` is `ρ_M : M ⟶ W(M)`. -/
+/-- The unit of the strict completion adjunction at {lean}`M` is $`\rho_M : M \longrightarrow W(M)`.
+-/
 @[simp]
 lemma strictCompletionAdjunction_unit_app_hom (M : Saturated.{u} p) :
     ((strictCompletionAdjunction p).unit.app M).hom = M.property.toCompletion := by
@@ -479,8 +488,8 @@ lemma strictCompletionAdjunction_unit_app_hom (M : Saturated.{u} p) :
   -- `W(M)` by the exposed definition of `strictCompletion`.
   exact (M.property.completionHomEquiv_apply _ _).trans (Category.comp_id _)
 
-/-- The counit of the strict completion adjunction at a strict `N` is the factorization
-`W(N) ⟶ N` of the identity through `ρ_N`, that is, `ρ_N⁻¹`. -/
+/-- The counit of the strict completion adjunction at a strict {lean}`N` is the factorization
+$`W(N) \longrightarrow N` of the identity through $`\rho_N`, that is, $`\rho_N^{-1}`. -/
 @[simp]
 lemma strictCompletionAdjunction_counit_app_hom (N : Strict.{u} p) :
     ((strictCompletionAdjunction p).counit.app N).hom =

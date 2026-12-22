@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics of shifted cochain complexes
 
-The term of the shifted cochain complex `K⟦a⟧` in degree `i` is the term of `K` in degree `i + a`,
-so shifting by `a` moves every term across `a` degrees and multiplies the Euler characteristic of
-the terms by `(-1) ^ a`. This is the bookkeeping needed when a complex is built in one grading and
-normalized by a shift, as for the normalized Khovanov complex.
+The term of the shifted cochain complex $`K⟦a⟧` in degree $`i` is the term of $`K` in degree
+$`i + a`, so shifting by $`a` moves every term across $`a` degrees and multiplies the Euler
+characteristic of the terms by $`(-1)^a`. This is the bookkeeping needed when a complex is built in
+one grading and normalized by a shift, as for the normalized Khovanov complex.
 
-The identity holds for Mathlib's `finsum`-based definition without any finiteness hypothesis:
-reindexing preserves the support of the summand, and multiplication by the unit `(-1) ^ a` of `ℤ`
-does not change it either.
+The identity holds for Mathlib's {name}`finsum`-based definition without any finiteness hypothesis:
+reindexing preserves the support of the summand, and multiplication by the unit $`(-1)^a` of
+$`\mathbb{Z}` does not change it either.
 
 ## Main results
 
-* `CochainComplex.eulerChar_shift`: `χ(K⟦a⟧) = (-1) ^ a χ(K)`.
+* {forward}`CochainComplex.eulerChar_shift`: $`\chi(K⟦a⟧) = (-1)^a \chi(K)`.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace CochainComplex
 
 variable {R : Type u} [Ring R]
 
-/-- Shifting a cochain complex of modules by `a` multiplies the Euler characteristic of its terms
-by `(-1) ^ a`. -/
+/-- Shifting a cochain complex of modules by {lean}`a` multiplies the Euler characteristic of its
+terms by $`(-1)^a`. -/
 @[simp]
 theorem eulerChar_shift (K : CochainComplex (ModuleCat.{v} R) ℤ) (a : ℤ) :
     (K⟦a⟧).eulerChar = a.negOnePow * K.eulerChar := by

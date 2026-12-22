@@ -9,34 +9,39 @@ public import TauCeti.Algebra.Homology.Curved.Algebra.Opposite
 public import TauCeti.Algebra.Homology.Curved.Module.Defs
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Defs
 public import TauCeti.Algebra.Module.GradedModule.LeftToRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curved left modules as right modules over the graded opposite
 
-A graded left module over an internally graded algebra `A` is a right module over the
-Koszul-signed graded opposite of `A`, with `x * op a = (-1) ^ (|a| * |x|) • (a • x)`
-(`TauCeti.GradedOpposite.leftToRightModule`). For a curved differential graded algebra
-`(A, d, w)` the graded opposite is a curved differential graded algebra of curvature `-op w`
-(`TauCeti.IsCurvedDGAlgebra.gradedOpposite`). This file proves that the curved differential
-graded left modules over `A` are exactly the curved differential graded right modules over this
-graded opposite, on the same graded module and with the same differential.
+A graded left module over an internally graded algebra $`A` is a right module over the Koszul-signed
+graded opposite of $`A`, with $`x \cdot op a = (-1)^{|a| \cdot |x|} \cdot (a \cdot x)`
+({name}`TauCeti.GradedOpposite.leftToRightModule`). For a curved differential graded algebra
+$`(A, d, w)` the graded opposite is a curved differential graded algebra of curvature
+$`-\operatorname{op} w` ({name}`TauCeti.IsCurvedDGAlgebra.gradedOpposite`). This file proves that
+the curved differential graded left modules over $`A` are exactly the curved differential graded
+right modules over this graded opposite, on the same graded module and with the same differential.
 
 The curvature is even, so it acts through the graded opposite without a Koszul sign, and the
-right-module square `dM (dM x) = x * (-op w)` over the opposite reads `dM (dM x) = -(w • x)`.
-Thus a left module does not satisfy the right-module square `w • x`: the sign is the one recorded
-in `TauCeti.IsCurvedDGLeftModule`.
+right-module square $`\operatorname{dM}(\operatorname{dM}(x)) = x \cdot (-\operatorname{op} w)` over
+the opposite reads $`\operatorname{dM}(\operatorname{dM}(x)) = -(w \cdot x)`. Thus a left module
+does not satisfy the right-module square $`w \cdot x`: the sign is the one recorded in
+{name}`TauCeti.IsCurvedDGLeftModule`.
 
 ## Main results
 
-* `TauCeti.isCurvedDGLeftModule_iff_gradedOppositeRight`: a differential makes a graded left
-  module a curved differential graded left module exactly when it makes it a curved differential
-  graded right module over the graded opposite.
-* `TauCeti.IsCurvedDGLeftModule.gradedOppositeRight`: the forward direction, for dot notation.
+* {forward}`TauCeti.isCurvedDGLeftModule_iff_gradedOppositeRight`: a differential makes a graded
+  left module a curved differential graded left module exactly when it makes it a curved
+  differential graded right module over the graded opposite.
+* {forward}`TauCeti.IsCurvedDGLeftModule.gradedOppositeRight`: the forward direction, for dot
+  notation.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
-* B. Keller, *Deriving DG categories*, Section 1, for the Koszul-signed opposite.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
+* B. Keller, _Deriving DG categories_, Section 1, for the Koszul-signed opposite.
 -/
 
 public section
@@ -55,8 +60,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   {d : A →ₗ[R] A} {w : A} {h : IsCurvedDGAlgebra G.piece d w} {dM : M →ₗ[R] M}
 
 omit [IsScalarTower R A M] in
-/-- The curvature `-op w` of the graded opposite acts on a module element by minus the original
-left action of `w`: the curvature has even degree, so no Koszul sign appears. -/
+/-- The curvature $`-\operatorname{op} w` of the graded opposite acts on a module element by minus
+the original left action of {lean}`w`: the curvature has even degree, so no Koszul sign appears. -/
 private theorem leftToRight_neg_op_curvature_smul (h : IsCurvedDGAlgebra G.piece d w) (x : M) :
     letI : Module (GradedOpposite G)ᵐᵒᵖ M := leftToRightModule G H
     MulOpposite.op (-op G w) • x = -(w • x) := by
@@ -64,11 +69,12 @@ private theorem leftToRight_neg_op_curvature_smul (h : IsCurvedDGAlgebra G.piece
   rw [MulOpposite.op_neg, neg_smul,
     leftToRight_smul_of_mem_of_even G H h.curvature_mem even_two x]
 
-/-- **Curved left modules through the graded opposite.** A differential `dM` makes the graded
-left module `M` a curved differential graded left module over `(A, d, w)` exactly when it makes
-`M`, with the transported action `GradedOpposite.leftToRightModule`, a curved differential graded
-right module over the graded opposite, of curvature `-op w`. The right-module square
-`dM (dM x) = x * (-op w)` over the opposite is the left-module square `dM (dM x) = -(w • x)`. -/
+/-- *Curved left modules through the graded opposite.* A differential {lean}`dM` makes the graded
+left module {lean}`M` a curved differential graded left module over $`(A, d, w)` exactly when it
+makes {lean}`M`, with the transported action {name}`GradedOpposite.leftToRightModule`, a curved
+differential graded right module over the graded opposite, of curvature $`-\operatorname{op} w`. The
+right-module square $`\operatorname{dM}(\operatorname{dM}(x)) = x \cdot (-\operatorname{op} w)` over
+the opposite is the left-module square $`\operatorname{dM}(\operatorname{dM}(x)) = -(w \cdot x)`. -/
 theorem isCurvedDGLeftModule_iff_gradedOppositeRight :
     IsCurvedDGLeftModule h H.piece dM ↔
       @IsCurvedDGRightModule R (GradedOpposite G) M _ _ _ _ _
@@ -91,9 +97,9 @@ theorem isCurvedDGLeftModule_iff_gradedOppositeRight :
     exact ⟨hhom, (leftToRight_leibniz_iff G H h.map_mem fun hx ↦ hhom.map_mem hx).1 hleib,
       fun x ↦ by rw [hsq, leftToRight_neg_op_curvature_smul h x]⟩
 
-/-- A curved differential graded left module over `(A, d, w)` is a curved differential graded
-right module over the Koszul-signed graded opposite, of curvature `-op w`, with action
-`GradedOpposite.leftToRightModule`. -/
+/-- A curved differential graded left module over $`(A, d, w)` is a curved differential graded right
+module over the Koszul-signed graded opposite, of curvature $`-\operatorname{op} w`, with action
+{name}`GradedOpposite.leftToRightModule`. -/
 theorem IsCurvedDGLeftModule.gradedOppositeRight (hM : IsCurvedDGLeftModule h H.piece dM) :
     @IsCurvedDGRightModule R (GradedOpposite G) M _ _ _ _ _
       (leftToRightModule G H) (grading G).piece inferInstance _ _

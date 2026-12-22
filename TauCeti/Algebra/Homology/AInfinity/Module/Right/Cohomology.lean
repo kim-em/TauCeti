@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Components
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of a right A-infinity module
 
-The unary operation of a right `A∞` module squares to zero.  This file packages its cycles,
+The unary operation of a right $`A_\infty` module squares to zero.  This file packages its cycles,
 boundaries, and total cohomology as modules over the ground ring.  The quotient interface is
 stated using cycle representatives so morphisms can descend their linear parts without exposing
 the implementation of the quotient.
@@ -22,18 +25,19 @@ arity-two identity will subsequently equip it with a right action of the cohomol
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.differential`: the unary module operation as a linear map.
-* `TauCeti.AInfinityRightModule.cochainComplex`: the underlying cochain complex of the module.
-* `TauCeti.AInfinityRightModule.cycles` and `TauCeti.AInfinityRightModule.boundaries`: its kernel
-  and range.
-* `TauCeti.AInfinityRightModule.Cohomology`: unary cycles modulo unary boundaries.
-* `TauCeti.AInfinityRightModule.cohomologyClass`: the class represented by a cycle.
-* `TauCeti.AInfinityRightModule.cohomologyEquivHomology`: the cohomology is the homology
-  `ker m₁ ⧸ im m₁` of the unary operation as a square-zero endomorphism.
+* {forward}`TauCeti.AInfinityRightModule.differential`: the unary module operation as a linear map.
+* {forward}`TauCeti.AInfinityRightModule.cochainComplex`: the underlying cochain complex of the
+  module.
+* {forward}`TauCeti.AInfinityRightModule.cycles` and
+  {forward}`TauCeti.AInfinityRightModule.boundaries`: its kernel and range.
+* {forward}`TauCeti.AInfinityRightModule.Cohomology`: unary cycles modulo unary boundaries.
+* {forward}`TauCeti.AInfinityRightModule.cohomologyClass`: the class represented by a cycle.
+* {forward}`TauCeti.AInfinityRightModule.cohomologyEquivHomology`: the cohomology is the homology
+  $`\ker m_1 / im m_1` of the unary operation as a square-zero endomorphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -51,7 +55,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 namespace AInfinityRightModule
 
-/-- The differential of a right `A∞` module, namely its unary operation. -/
+/-- The differential of a right $`A_\infty` module, namely its unary operation. -/
 noncomputable def differential (MM : AInfinityRightModule AA M) : M →ₗ[R] M :=
   MM.taylor ∘ₗ (TensorProduct.mk R M (TensorWords R A)).flip 1
 
@@ -62,7 +66,7 @@ theorem differential_apply (MM : AInfinityRightModule AA M) (x : M) :
   rw [differential, LinearMap.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply,
     MM.taylor_tmul_one]
 
-/-- The unary operation of a right `A∞` module squares to zero. -/
+/-- The unary operation of a right $`A_\infty` module squares to zero. -/
 @[simp]
 theorem differential_comp_self_eq_zero (MM : AInfinityRightModule AA M) :
     MM.differential ∘ₗ MM.differential = 0 := by
@@ -75,24 +79,24 @@ theorem taylor_tmul_one_eq_differential (MM : AInfinityRightModule AA M) (x : M)
     MM.taylor (x ⊗ₜ[R] (1 : TensorWords R A)) = MM.differential x := by
   rw [differential_apply, taylor_tmul_one]
 
-/-- The differential of a right `A∞` module raises the degree by one. -/
+/-- The differential of a right $`A_\infty` module raises the degree by one. -/
 theorem differential_mem_piece (MM : AInfinityRightModule AA M) {p : ℤ} {x : M}
     (hx : x ∈ MM.grading.piece p) : MM.differential x ∈ MM.grading.piece (p + 1) := by
   rw [differential_apply]
   simpa using MM.m_mem_piece 0 hx (fun i ↦ i.elim0) (fun i ↦ i.elim0) (fun i ↦ i.elim0)
 
-/-- The differential of a right `A∞` module is homogeneous of degree one. -/
+/-- The differential of a right $`A_\infty` module is homogeneous of degree one. -/
 theorem isHomogeneous_differential (MM : AInfinityRightModule AA M) :
     LinearMap.IsHomogeneous MM.differential MM.grading.piece MM.grading.piece 1 :=
   LinearMap.isHomogeneous_def.2 fun _ _ hx ↦ MM.differential_mem_piece hx
 
-/-- The underlying cochain complex of a right `A∞` module: its degree-`p` term is the degree-`p`
-part of the module and its differential is the unary operation. -/
+/-- The underlying cochain complex of a right $`A_\infty` module: its degree-$`p` term is the
+degree-$`p` part of the module and its differential is the unary operation. -/
 abbrev cochainComplex (MM : AInfinityRightModule AA M) : CochainComplex (ModuleCat R) ℤ :=
   gradedCochainComplex MM.grading.piece MM.differential MM.isHomogeneous_differential
     fun _ x ↦ LinearMap.congr_fun MM.differential_comp_self_eq_zero x
 
-/-- The cycles of a right `A∞` module are the kernel of its unary operation. -/
+/-- The cycles of a right $`A_\infty` module are the kernel of its unary operation. -/
 def cycles (MM : AInfinityRightModule AA M) : Submodule R M :=
   LinearMap.ker MM.differential
 
@@ -106,7 +110,7 @@ theorem mem_cycles (MM : AInfinityRightModule AA M) {x : M} :
     x ∈ MM.cycles ↔ MM.differential x = 0 := by
   rw [cycles, LinearMap.mem_ker]
 
-/-- The boundaries of a right `A∞` module are the range of its unary operation. -/
+/-- The boundaries of a right $`A_\infty` module are the range of its unary operation. -/
 def boundaries (MM : AInfinityRightModule AA M) : Submodule R M :=
   LinearMap.range MM.differential
 
@@ -150,14 +154,15 @@ theorem m_one_mem_cycles (MM : AInfinityRightModule AA M) (x : M) :
 def boundariesInCycles (MM : AInfinityRightModule AA M) : Submodule R MM.cycles :=
   MM.boundaries.submoduleOf MM.cycles
 
-/-- A cycle lies in `boundariesInCycles` exactly when its underlying element is a boundary. -/
+/-- A cycle lies in {name}`boundariesInCycles` exactly when its underlying element is a boundary. -/
 @[simp]
 theorem mem_boundariesInCycles (MM : AInfinityRightModule AA M) {x : MM.cycles} :
     x ∈ MM.boundariesInCycles ↔ (x : M) ∈ MM.boundaries := by
   rw [boundariesInCycles, Submodule.submoduleOf, Submodule.mem_comap]
   rfl
 
-/-- The total cohomology module of a right `A∞` module: unary cycles modulo unary boundaries. -/
+/-- The total cohomology module of a right $`A_\infty` module: unary cycles modulo unary boundaries.
+-/
 abbrev Cohomology (MM : AInfinityRightModule AA M) := MM.cycles ⧸ MM.boundariesInCycles
 
 /-- The linear quotient map from cycles to module cohomology. -/
@@ -226,8 +231,8 @@ theorem cohomologyClass_m_one_eq_zero (MM : AInfinityRightModule AA M) (x : M) :
 
 /-! ### Comparison with the homology of the unary operation -/
 
-/-- The cohomology of a right `A∞` module is the homology `ker m₁ ⧸ im m₁` of its unary operation,
-viewed as a square-zero linear endomorphism (`LinearMap.homology`). -/
+/-- The cohomology of a right $`A_\infty` module is the homology $`\ker m_1 / im m_1` of its unary
+operation, viewed as a square-zero linear endomorphism ({name}`LinearMap.homology`). -/
 def cohomologyEquivHomology (MM : AInfinityRightModule AA M) :
     MM.Cohomology ≃ₗ[R] MM.differential.homology MM.differential_comp_self_eq_zero :=
   Submodule.Quotient.equiv _ _ (LinearEquiv.ofEq _ _ MM.cycles_def) <| by
@@ -249,7 +254,7 @@ theorem cohomologyEquivHomology_cohomologyClass (MM : AInfinityRightModule AA M)
     Submodule.mapQ_apply, LinearMap.homologyπ_apply]
   exact congrArg _ (Subtype.ext (LinearEquiv.coe_ofEq_apply _ _))
 
-/-- The inverse comparison sends the homology class of a cycle of `m₁` to its cohomology class. -/
+/-- The inverse comparison sends the homology class of a cycle of $`m_1` to its cohomology class. -/
 theorem cohomologyEquivHomology_symm_homologyπ (MM : AInfinityRightModule AA M)
     (z : LinearMap.ker MM.differential) :
     MM.cohomologyEquivHomology.symm

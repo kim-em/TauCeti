@@ -8,29 +8,37 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Homotopy
 public import TauCeti.Algebra.Homology.ModuleCat.Subobject
 public import Mathlib.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homologous twisting cocycles give homotopy equivalent twisted complexes
 
 This file bundles the continuation maps and the chain homotopies of
-`TauCeti.Algebra.Homology.DG.Twisted.Continuation` and
-`TauCeti.Algebra.Homology.DG.Twisted.Homotopy` as morphisms and homotopies of the cochain
-complexes `TwistingCocycle.twistedCochainComplex`, and deduces that homologous twisting cocycles
-(the source's §1.4, Definitions 1.10 and 1.11) give homotopy equivalent twisted complexes.
+{module}`TauCeti.Algebra.Homology.DG.Twisted.Continuation` and
+{module}`TauCeti.Algebra.Homology.DG.Twisted.Homotopy` as morphisms and homotopies of the cochain
+complexes
+{name (full := TauCeti.TwistingCocycle.twistedCochainComplex)}`TwistingCocycle.twistedCochainComplex`,
+and deduces that homologous twisting cocycles (the source's §1.4, Definitions 1.10 and 1.11) give
+homotopy equivalent twisted complexes.
 
-Fix a differential graded algebra `(𝒜, d)`, a differential graded right module `(ℳ, dM)` and
-twisting cocycles `mP` on `(P, ind)` and `mQ` on `(Q, indQ)`.
+Fix a differential graded algebra $`(\mathcal{A}, d)`, a differential graded right module
+$`(\mathcal{M}, dM)` and twisting cocycles $`mP` on $`(P, \mathit{ind})` and $`mQ` on
+$`(Q, \mathit{indQ})`.
 
 ## Main definitions
 
-* `TauCeti.ContinuationCocycle.continuationHom ν hM`: the continuation map of a continuation
-  cocycle `ν : mP → mQ` as a morphism of cochain complexes.
-* `TauCeti.ParametrizedCocycle.homotopy η hM`: the homotopy between the morphisms of two
-  continuation cocycles induced by a parametrized cocycle `η`.
-* `TauCeti.Homologous h mP mQ`: continuation cocycles `ν : mP → mQ`, `ν' : mQ → mP` whose two
-  composites are joined to the Kronecker cocycles by parametrized cocycles.
-* `TauCeti.Homologous.homotopyEquiv`: the homotopy equivalence of the twisted complexes of any
-  differential graded right module induced by homologous twisting cocycles.
+* {forward}`TauCeti.ContinuationCocycle.continuationHom` applied to $`\nu` and $`hM`: the
+  continuation map of a continuation cocycle $`\nu : mP \to mQ` as a morphism of cochain
+  complexes.
+* {forward}`TauCeti.ParametrizedCocycle.homotopy` applied to $`\eta` and $`hM`: the homotopy
+  between the morphisms of two continuation cocycles induced by a parametrized cocycle $`\eta`.
+* {forward}`TauCeti.Homologous` applied to $`h`, $`mP` and $`mQ`: continuation cocycles
+  $`\nu : mP \to mQ`, $`\nu' : mQ \to mP` whose two composites are joined to the Kronecker cocycles
+  by parametrized cocycles.
+* {forward}`TauCeti.Homologous.homotopyEquiv`: the homotopy equivalence of the twisted complexes of
+  any differential graded right module induced by homologous twisting cocycles.
 
 ## References
 
@@ -63,9 +71,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 section Components
 
 variable (mP mQ) in
-/-- A linear map `Φ : (P → M) → (Q → M)` which sends total degree `i` into total degree `j`, as a
-morphism between the degree-`i` term of the twisted complex of `mP` and the degree-`j` term of
-the twisted complex of `mQ`. -/
+/-- A linear map $`\Phi : (P \to M) \to (Q \to M)` which sends total degree {lean}`i` into total
+degree {lean}`j`, as a morphism between the degree-{lean}`i` term of the twisted complex of
+{lean}`mP` and the degree-{lean}`j` term of the twisted complex of {lean}`mQ`. -/
 noncomputable def termHom (hM : IsDGRightModule h ℳ dM) (Φ : (P → M) →ₗ[R] (Q → M)) (i j : ℤ)
     (hΦ : ∀ f ∈ twistedTotalGrading ℳ ind i, Φ f ∈ twistedTotalGrading ℳ indQ j) :
     (mP.twistedCochainComplex dM hM).X i ⟶ (mQ.twistedCochainComplex dM hM).X j :=
@@ -99,7 +107,7 @@ end Components
 
 namespace ContinuationCocycle
 
-/-- The continuation map of a continuation cocycle `ν : mP → mQ`, as a morphism of cochain
+/-- The continuation map of a continuation cocycle $`\nu : mP \to mQ`, as a morphism of cochain
 complexes between the twisted complexes of a differential graded right module. -/
 noncomputable def continuationHom (ν : ContinuationCocycle mP mQ) (hM : IsDGRightModule h ℳ dM) :
     mP.twistedCochainComplex dM hM ⟶ mQ.twistedCochainComplex dM hM where
@@ -121,8 +129,8 @@ theorem continuationHom_f_apply (ν : ContinuationCocycle mP mQ) (hM : IsDGRight
         (twistedCochainComplexXEquiv mP.mem_graded mP.twisting hM n x : P → M) :=
   termHom_apply mP mQ hM _ n n _ x
 
-/-- **A continuation cocycle into generators of strictly larger index induces the zero continuation
-map**, over an algebra concentrated in degrees `≤ 0`. -/
+/-- *A continuation cocycle into generators of strictly larger index induces the zero continuation
+map*, over an algebra concentrated in degrees $`\le 0`. -/
 theorem continuationHom_eq_zero_of_forall_lt (ν : ContinuationCocycle mP mQ)
     (hM : IsDGRightModule h ℳ dM) (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) (hind : ∀ x y, ind x < indQ y) :
     ν.continuationHom hM = 0 := by
@@ -180,8 +188,9 @@ namespace ParametrizedCocycle
 
 variable {ν₀ ν₁ : ContinuationCocycle mP mQ}
 
-/-- A parametrized cocycle `η` between continuation cocycles `ν₀` and `ν₁` is a homotopy between
-their morphisms of twisted complexes, whose component `X i ⟶ X (i - 1)` is the homotopy map. -/
+/-- A parametrized cocycle {lean}`η` between continuation cocycles {lean}`ν₀` and {lean}`ν₁` is a
+homotopy between their morphisms of twisted complexes, whose component
+$`X i \longrightarrow X (i - 1)` is the homotopy map. -/
 noncomputable def homotopy (η : ParametrizedCocycle ν₀ ν₁) (hM : IsDGRightModule h ℳ dM) :
     Homotopy (ν₁.continuationHom hM) (ν₀.continuationHom hM) where
   hom i j :=
@@ -207,8 +216,8 @@ noncomputable def homotopy (η : ParametrizedCocycle ν₀ ν₁) (hM : IsDGRigh
       ContinuationCocycle.continuationHom_f_apply]
     exact (sub_eq_iff_eq_add.mp (η.homotopyMap_twistedDifferential hM _)).trans (by abel)
 
-/-- The component `X (j + 1) ⟶ X j` of the homotopy of a parametrized cocycle is its homotopy
-map. -/
+/-- The component $`X (j + 1) \longrightarrow X j` of the homotopy of a parametrized cocycle is its
+homotopy map. -/
 @[simp]
 theorem homotopy_hom_apply (η : ParametrizedCocycle ν₀ ν₁) (hM : IsDGRightModule h ℳ dM) (j : ℤ)
     (x : (mP.twistedCochainComplex dM hM).X (j + 1)) :
@@ -227,27 +236,27 @@ end ParametrizedCocycle
 
 /-! ### Homologous twisting cocycles -/
 
-/-- Two twisting cocycles `mP` and `mQ` are **homologous** when there are continuation cocycles
-`ν : mP → mQ` and `ν' : mQ → mP` whose two composites are joined to the Kronecker cocycles by
-parametrized cocycles. -/
+/-- Two twisting cocycles {lean}`mP` and {lean}`mQ` are *homologous* when there are continuation
+cocycles $`\nu : mP \to mQ` and $`\nu' : mQ \to mP` whose two composites are joined to the Kronecker
+cocycles by parametrized cocycles. -/
 structure Homologous [DecidableEq P] [DecidableEq Q] (h : IsDGAlgebra 𝒜 d)
     (mP : TwistingCocycle 𝒜 d P ind) (mQ : TwistingCocycle 𝒜 d Q indQ) where
-  /-- The continuation cocycle from `mP` to `mQ`. -/
+  /-- The continuation cocycle from {lean}`mP` to {lean}`mQ`. -/
   ν : ContinuationCocycle mP mQ
-  /-- The continuation cocycle from `mQ` to `mP`. -/
+  /-- The continuation cocycle from {lean}`mQ` to {lean}`mP`. -/
   ν' : ContinuationCocycle mQ mP
-  /-- The composite `ν ν'` is homotopic to the Kronecker cocycle of `mP`. -/
+  /-- The composite $`\nu \nu'` is homotopic to the Kronecker cocycle of {lean}`mP`. -/
   homP : ParametrizedCocycle (ContinuationCocycle.refl h.map_one_eq_zero mP) (ν.comp h ν')
-  /-- The composite `ν' ν` is homotopic to the Kronecker cocycle of `mQ`. -/
+  /-- The composite $`\nu' \nu` is homotopic to the Kronecker cocycle of {lean}`mQ`. -/
   homQ : ParametrizedCocycle (ContinuationCocycle.refl h.map_one_eq_zero mQ) (ν'.comp h ν)
 
 namespace Homologous
 
 variable [DecidableEq P] [DecidableEq Q]
 
-/-- **Homologous twisting cocycles give homotopy equivalent twisted complexes**: for every
-differential graded right module `(ℳ, dM)`, the twisted complexes of `mP` and `mQ` are
-homotopy equivalent. -/
+/-- *Homologous twisting cocycles give homotopy equivalent twisted complexes*: for every
+differential graded right module {lean}`(ℳ, dM)`, the twisted complexes of {lean}`mP` and {lean}`mQ`
+are homotopy equivalent. -/
 noncomputable def homotopyEquiv (H : Homologous h mP mQ) (hM : IsDGRightModule h ℳ dM) :
     HomotopyEquiv (mP.twistedCochainComplex dM hM) (mQ.twistedCochainComplex dM hM) where
   hom := H.ν.continuationHom hM

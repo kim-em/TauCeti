@@ -8,13 +8,17 @@ module
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.LinearAlgebra.Exact
 
+set_option doc.verso true
+
 /-!
 # Low-degree finiteness and the Ext dimension difference
 
-For a short exact sequence `0 → A → B → Q → 0`, finiteness of `Extⁿ(P,Q)` and vanishing of
-`Extⁿ⁺¹(P,Q)` make finiteness of `Extⁿ⁺¹(P,A)` equivalent to finiteness of `Extⁿ⁺¹(P,B)`.
-In degrees zero and one, the dimension difference `dim Hom - dim Ext¹` is additive when
-`Ext¹(P,Q)` vanishes. No finiteness or vanishing in degree two or above is required.
+For a short exact sequence $`0 \to A \to B \to Q \to 0`, finiteness of $`\operatorname{Ext}^n(P,Q)`
+and vanishing of $`\operatorname{Ext}^{n+1}(P,Q)` make finiteness of
+$`\operatorname{Ext}^{n+1}(P,A)` equivalent to finiteness of $`\operatorname{Ext}^{n+1}(P,B)`. In
+degrees zero and one, the dimension difference
+$`\dim \operatorname{Hom} - \dim \operatorname{Ext}^1` is additive when $`\operatorname{Ext}^1(P,Q)`
+vanishes. No finiteness or vanishing in degree two or above is required.
 
 This is the algebraic input for the point-twist induction in analytic Riemann–Roch: Q is a
 skyscraper sheaf, its H⁰ is one-dimensional and its H¹ vanishes. It does not prove analytic
@@ -22,8 +26,8 @@ cohomology finiteness; that argument must first establish finiteness for the str
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §16.
-* C. Weibel, *An Introduction to Homological Algebra*, §§2.4–2.7.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §16.
+* C. Weibel, _An Introduction to Homological Algebra_, §§2.4–2.7.
 -/
 
 public noncomputable section

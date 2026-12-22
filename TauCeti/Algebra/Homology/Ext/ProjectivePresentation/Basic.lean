@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Ext.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing Yoneda products with projective presentations
 
-A chain of length `n` records the first `n` projective presentations of an object `X`,
-ending at a specified syzygy `U`. No projectivity of `U` is required. In an abelian
-category, pushing the spliced extension forward along a map `U ⟶ Y` gives a class
-in `Ext X Y n`. When the last projective admits only the zero map to `Y`, this gives
-a linear equivalence. For two representatives in successive chains,
-`boundary_comp_of_ladder` computes their product by lifting the first map and then
-applying the second one.
+A chain of length $`n` records the first $`n` projective presentations of an object $`X`, ending at
+a specified syzygy $`U`. No projectivity of $`U` is required. In an abelian category, pushing the
+spliced extension forward along a map $`U \longrightarrow Y` gives a class in
+$`\operatorname{Ext}(X, Y, n)`. When the last projective admits only the zero map to $`Y`, this
+gives a linear equivalence. For two representatives in successive chains,
+{forward (full := TauCeti.ProjectivePresentationChain.boundary_comp_of_ladder)}`boundary_comp_of_ladder`
+computes their product by lifting the first map and then applying the second one.
 
 Adapted from an earlier unpublished formalization by The Tau Ceti contributors.
-We iterate the dimension shift of `TauCeti.precomp_extClass_bijective` using the
-Yoneda composition convention of Mathlib's `CategoryTheory.Abelian.Ext.comp`.
+We iterate the dimension shift of {name}`TauCeti.precomp_extClass_bijective` using the
+Yoneda composition convention of Mathlib's {name}`CategoryTheory.Abelian.Ext.comp`.
 -/
 
 public noncomputable section
@@ -148,7 +151,7 @@ theorem boundary_comp_of_ladder (T : ProjectivePresentationChain C p X U)
   rw [B'.boundary_def, T.boundary_comp_of_naturality L.naturality,
     boundary_def, extension_append, Ext.comp_assoc_of_third_deg_zero]
 
-/-- Composition with a chain of length `n` implements dimension shifting in every
+/-- Composition with a chain of length {lean}`n` implements dimension shifting in every
 strictly positive degree. -/
 theorem precomp_extension_bijective (T : ProjectivePresentationChain C n X U)
     (Y : C) (m r : ℕ) (h : n + (m + 1) = r) :

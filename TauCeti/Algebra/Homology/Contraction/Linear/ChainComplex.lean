@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.Contraction.Linear.GaussianElimination
 public import TauCeti.Algebra.Homology.ModuleCat.FinsuppChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded contractions as homotopy equivalences of chain complexes
 
-A graded free differential module `(ι →₀ R, d)`, whose differential lowers the degree of the
-generators by one, is a chain complex (`LinearMap.finsuppChainComplex`). A contraction whose
+A graded free differential module $`(\iota \to_0 R, d)`, whose differential lowers the degree of the
+generators by one, is a chain complex ({name}`LinearMap.finsuppChainComplex`). A contraction whose
 inclusion and projection preserve degrees and whose homotopy raises degrees by one is then a
 homotopy equivalence of chain complexes
-(`TauCeti.LinearContraction.finsuppChainComplexHomotopyEquiv`), with the projection as its chain
-map and the inclusion as its homotopy inverse.
+({forward}`TauCeti.LinearContraction.finsuppChainComplexHomotopyEquiv`), with the projection as its
+chain map and the inclusion as its homotopy inverse.
 
-In particular, Gaussian elimination of a pair of distinct generators `x, y` joined by a unit
-coefficient, which forces `deg x = deg y + 1` over a nontrivial ring, is a homotopy equivalence of
-chain complexes (`LinearMap.gaussianEliminationHomotopyEquiv`), so it preserves homology in each
-degree, and not only the total homology computed by `TauCeti.LinearContraction.homologyEquiv`. This
-is the graded form of the algebraic model of a birth or death of a pair of critical points.
+In particular, Gaussian elimination of a pair of distinct generators $`x, y` joined by a unit
+coefficient, which forces $`\deg x = \deg y + 1` over a nontrivial ring, is a homotopy equivalence
+of chain complexes ({forward}`LinearMap.gaussianEliminationHomotopyEquiv`), so it preserves homology
+in each degree, and not only the total homology computed by
+{name (scope := "TauCeti.Algebra.Homology.Contraction.Linear.Homology.Equiv")}`TauCeti.LinearContraction.homologyEquiv`.
+This is the graded form of the algebraic model of a birth or death of a pair of critical points.
 
 ## Main definitions
 
-* `TauCeti.LinearContraction.finsuppChainComplexHomotopyEquiv`: the homotopy equivalence of a
-  graded contraction.
-* `LinearMap.gaussianEliminationHomotopyEquiv`: the homotopy equivalence of Gaussian elimination.
+* {forward}`TauCeti.LinearContraction.finsuppChainComplexHomotopyEquiv`: the homotopy equivalence of
+  a graded contraction.
+* {forward}`LinearMap.gaussianEliminationHomotopyEquiv`: the homotopy equivalence of Gaussian
+  elimination.
 
 ## References
 
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   Lemma 4.2 (Gaussian elimination).
 -/
 
@@ -54,10 +59,10 @@ variable {R : Type u} {ι κ : Type v} {A : Type w} [Ring R] [AddRightCancelSemi
   {hdκ : ∀ i j a, dκ (Finsupp.single i a) j ≠ 0 → degκ i = degκ j + 1} {hdκ' : dκ ∘ₗ dκ = 0}
 
 variable (hdι hdι' hdκ hdκ') in
-/-- **A graded contraction is a homotopy equivalence of chain complexes.** If the inclusion and
-the projection of a contraction of `(ι →₀ R, dι)` onto `(κ →₀ R, dκ)` preserve the degrees of the
-generators and its homotopy raises them by one, then the projection is a homotopy equivalence from
-the chain complex of `dι` to that of `dκ`, with homotopy inverse the inclusion. -/
+/-- *A graded contraction is a homotopy equivalence of chain complexes.* If the inclusion and the
+projection of a contraction of {lean}`(ι →₀ R, dι)` onto {lean}`(κ →₀ R, dκ)` preserve the degrees
+of the generators and its homotopy raises them by one, then the projection is a homotopy equivalence
+from the chain complex of {lean}`dι` to that of {lean}`dκ`, with homotopy inverse the inclusion. -/
 noncomputable def finsuppChainComplexHomotopyEquiv (c : LinearContraction dι dκ)
     (hincl : ∀ i j a, c.incl (Finsupp.single i a) j ≠ 0 → degι j = degκ i)
     (hproj : ∀ i j a, c.proj (Finsupp.single i a) j ≠ 0 → degκ j = degι i)
@@ -120,7 +125,8 @@ variable (hdeg : ∀ i j a, d (Finsupp.single i a) j ≠ 0 → deg i = deg j + 1
   (hne : x ≠ y) (hu : IsUnit (d (Finsupp.single x 1) y))
 
 include hdeg hu in
-/-- Over a nontrivial ring, the unit coefficient `⟨d x, y⟩` forces `deg x = deg y + 1`. -/
+/-- Over a nontrivial ring, the unit coefficient $`\langle d x, y\rangle` forces
+{lean}`deg x = deg y + 1`. -/
 private theorem deg_eq_add_one_of_isUnit [Nontrivial R] : deg x = deg y + 1 :=
   hdeg x y 1 hu.ne_zero
 
@@ -163,12 +169,12 @@ private theorem gaussianEliminationContraction_homotopy_degree {i j : ι} {a : R
   exact deg_eq_add_one_of_isUnit hdeg hu
 
 variable (d x y) in
-/-- **Gaussian elimination is a homotopy equivalence of chain complexes.** If `d` squares to zero
-and lowers the degree of the generators by one, and `x ≠ y` are generators joined by a unit
-coefficient `⟨d x, y⟩` (which forces `deg x = deg y + 1` over a nontrivial ring), then the chain
-complex of `d` is homotopy equivalent to the chain complex of the reduced differential on the
-remaining generators, by the projection of Gaussian elimination. In particular their homologies
-agree in each degree. -/
+/-- *Gaussian elimination is a homotopy equivalence of chain complexes.* If {lean}`d` squares to
+zero and lowers the degree of the generators by one, and $`x \ne y` are generators joined by a unit
+coefficient $`\langle d x, y\rangle` (which forces {lean}`deg x = deg y + 1` over a nontrivial
+ring), then the chain complex of {lean}`d` is homotopy equivalent to the chain complex of the
+reduced differential on the remaining generators, by the projection of Gaussian elimination. In
+particular their homologies agree in each degree. -/
 noncomputable def gaussianEliminationHomotopyEquiv :
     HomotopyEquiv (finsuppChainComplex d deg hdeg hd)
       (finsuppChainComplex (d.gaussianElimination x y) (fun i ↦ deg i)

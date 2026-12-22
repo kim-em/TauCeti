@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.GradedFunLike
 public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of differential graded right modules
 
-A morphism of differential graded right modules is an `Aᵐᵒᵖ`-linear map which preserves every
+A morphism of differential graded right modules is an $`A^{mop}`-linear map which preserves every
 homogeneous degree and commutes with the differentials.  This file bundles these maps and supplies
 their pointwise module structure, extensionality, identity, and composition API. They form the
 degree-zero closed maps which later enter the morphism complexes and DG category of right modules.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleHom`: a degree-zero right-module map commuting with the differentials.
-* `TauCeti.DGRightModuleHom.id` and `TauCeti.DGRightModuleHom.comp`: identity and composition.
+* {forward}`TauCeti.DGRightModuleHom`: a degree-zero right-module map commuting with the
+  differentials.
+* {forward}`TauCeti.DGRightModuleHom.id` and {forward}`TauCeti.DGRightModuleHom.comp`: identity and
+  composition.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
 -/
 
 public section

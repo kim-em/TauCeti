@@ -11,17 +11,20 @@ public import Mathlib.RingTheory.LocalRing.Defs
 public import TauCeti.Algebra.Homology.DerivedCategory.CoefficientBiduality.Basic
 
 import TauCeti.Algebra.Module.Injective.Reflexive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived biduality over self-injective Artinian local rings
 
 Over a self-injective commutative Artinian local ring, the derived biduality map is invertible
 exactly for objects with finitely generated cohomology in every degree, by
-`TauCeti.isIso_derivedCoefficientBidual_app_iff_finite`.
+{forward}`TauCeti.isIso_derivedCoefficientBidual_app_iff_finite`.
 
 ## References
 
-* D. Hansen, T. Kaletha and J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
+* D. Hansen, T. Kaletha and J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
   Forum Math. Pi 10 (2022), Lemma B.1.2(1), for truncated discrete valuation rings.
 -/
 

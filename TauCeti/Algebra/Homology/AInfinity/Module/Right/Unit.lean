@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Free
 
+set_option doc.verso true
+
 /-!
 # Strict units for right A-infinity modules
 
-A strict unit of a right `A∞` module is a strict unit of its algebra which acts as the identity
-through the binary module operation and annihilates every higher module operation containing it.
-The module input occupies the first slot, so the vanishing condition concerns only the algebra
-inputs. The unary differential remains unrestricted.
+A strict unit of a right $`A_\infty` module is a strict unit of its algebra which acts as the
+identity through the binary module operation and annihilates every higher module operation
+containing it. The module input occupies the first slot, so the vanishing condition concerns only
+the algebra inputs. The unary differential remains unrestricted.
 
-The regular right module of a strictly unital `A∞` algebra is strictly unital. This supplies the
-unit law needed for representable modules and their Yoneda evaluation.
+The regular right module of a strictly unital $`A_\infty` algebra is strictly unital. This supplies
+the unit law needed for representable modules and their Yoneda evaluation.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 4.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 4.1.
 -/
 
 public section
@@ -36,9 +38,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [CommRing R] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M]
   {AA : AInfinityAlgebra R A}
 
-/-- A **strict unit** for a right `A∞` module. The algebra element `e` is a strict unit of `AA`,
-acts as the identity by the binary module operation, and makes all module operations of arity at
-least three vanish when it occurs among the algebra inputs. -/
+/-- A *strict unit* for a right $`A_\infty` module. The algebra element {lean}`e` is a strict unit
+of {lean}`AA`, acts as the identity by the binary module operation, and makes all module operations
+of arity at least three vanish when it occurs among the algebra inputs. -/
 structure StrictUnit (MM : AInfinityRightModule AA M) (e : A) : Prop where
   /-- The chosen element is a strict unit of the acting algebra. -/
   algebraUnit : AA.StrictUnit e
@@ -69,7 +71,7 @@ namespace AInfinityAlgebra
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   {AA : AInfinityAlgebra R A} {e : A}
 
-/-- The regular right module of a strictly unital `A∞` algebra is strictly unital. -/
+/-- The regular right module of a strictly unital $`A_\infty` algebra is strictly unital. -/
 theorem StrictUnit.toRightModule (he : AA.StrictUnit e) :
     AA.toRightModule.StrictUnit e where
   algebraUnit := he

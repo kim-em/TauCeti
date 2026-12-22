@@ -10,29 +10,36 @@ public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biproducts of homological complexes and their homology
 
 Homological complexes over a category with finite biproducts have finite biproducts
-(`HomologicalComplex.instHasFiniteBiproducts`), computed degreewise since evaluation preserves
-limits. Homology commutes with binary biproducts: `Hᵢ(A ⊞ B) ≅ Hᵢ(A) ⊞ Hᵢ(B)`
-(`HomologicalComplex.homologyBiprodIso`). Hence a biproduct `A ⊞ B` of homological complexes is
-exact in a degree, or acyclic, exactly when both of its summands are, and the maps induced on
-homology by morphisms into and out of `A ⊞ B` can be read off from their components.
+({forward}`HomologicalComplex.instHasFiniteBiproducts`), computed degreewise since evaluation
+preserves limits. Homology commutes with binary biproducts:
+$`H_i(A \boxplus B) \cong H_i(A) \boxplus H_i(B)` ({forward}`HomologicalComplex.homologyBiprodIso`).
+Hence a biproduct $`A \boxplus B` of homological complexes is exact in a degree, or acyclic, exactly
+when both of its summands are, and the maps induced on homology by morphisms into and out of
+$`A \boxplus B` can be read off from their components.
 
 ## Main results
 
-* `HomologicalComplex.exactAt_biprod_iff`, `HomologicalComplex.acyclic_biprod_iff`: `A ⊞ B` is
-  exact in a degree, or acyclic, if and only if `A` and `B` both are.
-* `HomologicalComplex.mono_biprod_lift_homologyMap_iff`,
-  `HomologicalComplex.epi_biprod_desc_homologyMap_iff`: the map `Hᵢ(X) ⟶ Hᵢ(A) ⊞ Hᵢ(B)` induced
-  by `(f₁, f₂)` is mono, and the map `Hᵢ(A) ⊞ Hᵢ(B) ⟶ Hᵢ(Z)` induced by `g₁ + g₂` is epi, exactly
-  when the map induced on `Hᵢ(A ⊞ B)` is.
-* `HomologicalComplex.quasiIso_biprod_map`, `HomologicalComplex.quasiIso_biprod_map_iff`:
-  `biprod.map g₁ g₂` is a quasi-isomorphism if and only if `g₁` and `g₂` both are.
-* `HomologicalComplex.quasiIso_of_isColimit_cofan`: a map of finite coproducts which restricts to
-  quasi-isomorphisms on the summands is a quasi-isomorphism.
+* {forward}`HomologicalComplex.exactAt_biprod_iff`,
+  {forward}`HomologicalComplex.acyclic_biprod_iff`: $`A \boxplus B` is exact in a degree, or
+  acyclic, if and only if $`A` and $`B` both are.
+* {forward}`HomologicalComplex.mono_biprod_lift_homologyMap_iff`,
+  {forward}`HomologicalComplex.epi_biprod_desc_homologyMap_iff`: the map
+  $`H_i(X) \to H_i(A) \boxplus H_i(B)` induced by $`(f_1, f_2)` is mono, and the map
+  $`H_i(A) \boxplus H_i(B) \to H_i(Z)` induced by $`g_1 + g_2` is epi, exactly when the map induced
+  on $`H_i(A \boxplus B)` is.
+* {forward}`HomologicalComplex.quasiIso_biprod_map`,
+  {forward}`HomologicalComplex.quasiIso_biprod_map_iff`: {name}`CategoryTheory.Limits.biprod.map`
+  applied to g₁ and g₂ is a quasi-isomorphism if and only if $`g_1` and $`g_2` both are.
+* {forward}`HomologicalComplex.quasiIso_of_isColimit_cofan`: a map of finite coproducts which
+  restricts to quasi-isomorphisms on the summands is a quasi-isomorphism.
 -/
 
 public section
@@ -52,19 +59,21 @@ instance instHasFiniteBiproducts {C ι : Type*} [Category* C] [Preadditive C]
 variable {C ι : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
   [CategoryWithHomology C] {c : ComplexShape ι} (A B : HomologicalComplex C c)
 
-/-- The binary biproduct `A ⊞ B` is exact in degree `i` if and only if `A` and `B` both are. -/
+/-- The binary biproduct {lean}`A ⊞ B` is exact in degree {lean}`i` if and only if {lean}`A` and
+{lean}`B` both are. -/
 @[simp]
 lemma exactAt_biprod_iff (i : ι) : (A ⊞ B).ExactAt i ↔ A.ExactAt i ∧ B.ExactAt i := by
   rw [exactAt_iff_isZero_homology, exactAt_iff_isZero_homology, exactAt_iff_isZero_homology,
     ← biprod_isZero_iff]
   exact ((homologyFunctor C c i).mapBiprod A B).isZero_iff
 
-/-- The binary biproduct `A ⊞ B` is acyclic if and only if `A` and `B` both are. -/
+/-- The binary biproduct {lean}`A ⊞ B` is acyclic if and only if {lean}`A` and {lean}`B` both are.
+-/
 @[simp]
 lemma acyclic_biprod_iff : (A ⊞ B).Acyclic ↔ A.Acyclic ∧ B.Acyclic := by
   simp only [Acyclic, exactAt_biprod_iff, forall_and]
 
-/-- Homology commutes with the binary biproduct `A ⊞ B`. -/
+/-- Homology commutes with the binary biproduct {lean}`A ⊞ B`. -/
 noncomputable abbrev homologyBiprodIso (i : ι) :
     (A ⊞ B).homology i ≅ A.homology i ⊞ B.homology i :=
   (homologyFunctor C c i).mapBiprod A B
@@ -74,7 +83,8 @@ section
 variable {A B} {X Z : HomologicalComplex C c} {f₁ : X ⟶ A} {f₂ : X ⟶ B} {g₁ : A ⟶ Z}
   {g₂ : B ⟶ Z}
 
-/-- The maps induced on homology by the components of `X ⟶ A ⊞ B ⟶ Z` compose to zero. -/
+/-- The maps induced on homology by the components of $`X \to A \boxplus B \to Z` compose to zero.
+-/
 @[reassoc]
 lemma biprod_lift_homologyMap_comp_desc_homologyMap
     (w : biprod.lift f₁ f₂ ≫ biprod.desc g₁ g₂ = 0) (i : ι) :
@@ -83,15 +93,15 @@ lemma biprod_lift_homologyMap_comp_desc_homologyMap
   rw [biprod.lift_desc, ← homologyMap_comp, ← homologyMap_comp, ← homologyMap_add,
     ← biprod.lift_desc, w, homologyMap_zero]
 
-/-- Under `Hᵢ(A ⊞ B) ≅ Hᵢ(A) ⊞ Hᵢ(B)`, the map induced by `biprod.lift f₁ f₂` becomes the lift of
-the maps induced by `f₁` and `f₂`. -/
+/-- Under $`H_i(A \boxplus B) \cong H_i(A) \boxplus H_i(B)`, the map induced by
+{lean}`biprod.lift f₁ f₂` becomes the lift of the maps induced by {lean}`f₁` and {lean}`f₂`. -/
 lemma homologyMap_biprod_lift_comp_homologyBiprodIso_hom (i : ι) :
     homologyMap (biprod.lift f₁ f₂) i ≫ (homologyBiprodIso A B i).hom =
       biprod.lift (homologyMap f₁ i) (homologyMap f₂ i) :=
   biprod.map_lift_mapBiprod (homologyFunctor C c i) _ _ _ _
 
-/-- Under `Hᵢ(A ⊞ B) ≅ Hᵢ(A) ⊞ Hᵢ(B)`, the map induced by `biprod.desc g₁ g₂` becomes the
-descent of the maps induced by `g₁` and `g₂`. -/
+/-- Under $`H_i(A \boxplus B) \cong H_i(A) \boxplus H_i(B)`, the map induced by
+{lean}`biprod.desc g₁ g₂` becomes the descent of the maps induced by {lean}`g₁` and {lean}`g₂`. -/
 @[reassoc]
 lemma homologyBiprodIso_hom_comp_biprod_desc_homologyMap (i : ι) :
     (homologyBiprodIso A B i).hom ≫
@@ -99,22 +109,22 @@ lemma homologyBiprodIso_hom_comp_biprod_desc_homologyMap (i : ι) :
       homologyMap (biprod.desc g₁ g₂) i :=
   biprod.mapBiprod_hom_desc (homologyFunctor C c i) _ _ _ _
 
-/-- The map `Hᵢ(X) ⟶ Hᵢ(A) ⊞ Hᵢ(B)` induced by `(f₁, f₂)` is a monomorphism if and only if the
-map induced by `biprod.lift f₁ f₂` is. -/
+/-- The map $`H_i(X) \to H_i(A) \boxplus H_i(B)` induced by $`(f_1, f_2)` is a monomorphism if and
+only if the map induced by {lean}`biprod.lift f₁ f₂` is. -/
 lemma mono_biprod_lift_homologyMap_iff (i : ι) :
     Mono (biprod.lift (homologyMap f₁ i) (homologyMap f₂ i)) ↔
       Mono (homologyMap (biprod.lift f₁ f₂) i) := by
   rw [← homologyMap_biprod_lift_comp_homologyBiprodIso_hom, mono_comp_iff_of_mono]
 
-/-- The map `Hᵢ(A) ⊞ Hᵢ(B) ⟶ Hᵢ(Z)` induced by `g₁ + g₂` is an epimorphism if and only if the
-map induced by `biprod.desc g₁ g₂` is. -/
+/-- The map $`H_i(A) \boxplus H_i(B) \to H_i(Z)` induced by $`g_1 + g_2` is an epimorphism if and
+only if the map induced by {lean}`biprod.desc g₁ g₂` is. -/
 lemma epi_biprod_desc_homologyMap_iff (i : ι) :
     Epi (biprod.desc (homologyMap g₁ i) (homologyMap g₂ i)) ↔
       Epi (homologyMap (biprod.desc g₁ g₂) i) := by
   rw [← homologyBiprodIso_hom_comp_biprod_desc_homologyMap, epi_comp_iff_of_epi]
 
-/-- Under `Hᵢ(A ⊞ B) ≅ Hᵢ(A) ⊞ Hᵢ(B)`, the map induced by `biprod.map g₁ g₂` becomes the biproduct
-of the maps induced by `g₁` and `g₂`. -/
+/-- Under $`H_i(A \boxplus B) \cong H_i(A) \boxplus H_i(B)`, the map induced by
+{lean}`biprod.map g₁ g₂` becomes the biproduct of the maps induced by {lean}`g₁` and {lean}`g₂`. -/
 @[reassoc]
 lemma homologyMap_biprod_map_comp_homologyBiprodIso_hom {A' B' : HomologicalComplex C c}
     (g₁ : A ⟶ A') (g₂ : B ⟶ B') (i : ι) :
@@ -142,8 +152,8 @@ instance quasiIso_biprod_map {A' B' : HomologicalComplex C c} (g₁ : A ⟶ A') 
     (biprod.mapIso (asIso (homologyMap g₁ i)) (asIso (homologyMap g₂ i))).isIso_hom
   infer_instance
 
-/-- A map of biproducts `biprod.map g₁ g₂` is a quasi-isomorphism if and only if `g₁` and `g₂`
-both are: each of them is a retract of it. -/
+/-- A map of biproducts {lean}`biprod.map g₁ g₂` is a quasi-isomorphism if and only if {lean}`g₁`
+and {lean}`g₂` both are: each of them is a retract of it. -/
 lemma quasiIso_biprod_map_iff {A' B' : HomologicalComplex C c} (g₁ : A ⟶ A') (g₂ : B ⟶ B') :
     QuasiIso (biprod.map g₁ g₂) ↔ QuasiIso g₁ ∧ QuasiIso g₂ :=
   ⟨fun _ ↦ ⟨quasiIso_of_retractArrow (f' := biprod.map g₁ g₂)
@@ -163,10 +173,10 @@ section FiniteCoproduct
 variable {C ι J : Type*} [Category* C] [Preadditive C] [CategoryWithHomology C]
   {c : ComplexShape ι} [Finite J] {K L : J → HomologicalComplex C c}
 
-/-- **A map of finite coproducts of quasi-isomorphisms is a quasi-isomorphism.** If `φ` is a map
+/-- *A map of finite coproducts of quasi-isomorphisms is a quasi-isomorphism.* If {lean}`φ` is a map
 between colimit cofans of two finite families of homological complexes which restricts on the
-summands to quasi-isomorphisms `f j`, then `φ` is a quasi-isomorphism: homology is additive, so it
-preserves finite coproducts. -/
+summands to quasi-isomorphisms $`f(j)`, then {lean}`φ` is a quasi-isomorphism: homology is additive,
+so it preserves finite coproducts. -/
 lemma quasiIso_of_isColimit_cofan {cK : Cofan K} {cL : Cofan L} (hK : IsColimit cK)
     (hL : IsColimit cL) (f : ∀ j, K j ⟶ L j) [∀ j, QuasiIso (f j)] (φ : cK.pt ⟶ cL.pt)
     (hφ : ∀ j, cK.inj j ≫ φ = f j ≫ cL.inj j) : QuasiIso φ := by

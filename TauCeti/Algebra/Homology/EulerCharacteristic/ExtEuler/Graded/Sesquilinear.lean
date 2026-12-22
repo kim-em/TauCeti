@@ -11,42 +11,47 @@ public import TauCeti.CategoryTheory.Exact.Graded.FullSubcategory
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.LaurentSpecialization
 public import Mathlib.LinearAlgebra.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The q-Euler form on graded Grothendieck groups
 
-Let `P` and `Q` be extension-closed, shift-stable full subcategories of a graded abelian category.
-The preliminary exact-`K₀` descent `TauCeti.gradedExtEulerPairing` makes the graded Ext-Euler
-characteristic biadditive on their induced exact Grothendieck groups.  The shift identities say
-that the shift acts on this pairing by `q⁻¹` in the first variable and by `q` in the second.
-Consequently the pairing upgrades to a map on Laurent-module Grothendieck groups which is
-semilinear for the involution `q ↦ q⁻¹` in the first variable and linear in the second.
+Let $`P` and $`Q` be extension-closed, shift-stable full subcategories of a graded abelian category.
+The preliminary exact-$`K_0` descent {name}`TauCeti.gradedExtEulerPairing` makes the graded
+Ext-Euler characteristic biadditive on their induced exact Grothendieck groups. The shift identities
+say that the shift acts on this pairing by $`q^{-1}` in the first variable and by $`q` in the
+second. Consequently the pairing upgrades to a map on Laurent-module Grothendieck groups which is
+semilinear for the involution $`q \mapsto q^{-1}` in the first variable and linear in the second.
 
-The two subcategories are allowed to differ: neither symmetry nor Hermitian symmetry is assumed.
-The coefficient involution is Mathlib's `LaurentPolynomial.invert`, and the handedness is fixed by
-the convention `[M{1}] = q[M]` on `TauCeti.LaurentK0`.
+The two subcategories are allowed to differ: neither symmetry nor Hermitian symmetry is assumed. The
+coefficient involution is Mathlib's {name}`LaurentPolynomial.invert`, and the handedness is fixed by
+the convention $`[M\{1\}] = q[M]` on {name}`TauCeti.LaurentK0`.
 
 ## Main definitions
 
-* `TauCeti.gradedExtEulerSesquilinear`: the q-Euler form on the Laurent-module Grothendieck
-  groups of `P` and `Q`.
-* `TauCeti.gradedExtEulerSpecialized`: its specialization at `q = ε` for a unit `ε : ℤˣ`, that is
-  at `q = 1` or `q = -1`, a `ℤ`-bilinear form on specialized graded Grothendieck groups.
+* {forward}`TauCeti.gradedExtEulerSesquilinear`: the q-Euler form on the Laurent-module Grothendieck
+  groups of $`P` and $`Q`.
+* {forward}`TauCeti.gradedExtEulerSpecialized`: its specialization at $`q = \varepsilon` for a unit
+  $`\varepsilon : \mathbb{Z}^x`, that is at $`q = 1` or $`q = -1`, a $`\mathbb{Z}`-bilinear form on
+  specialized graded Grothendieck groups.
 
 ## Main results
 
-* `TauCeti.gradedExtEulerSesquilinear_of_of`: evaluation on two object classes.
-* `TauCeti.gradedExtEulerSesquilinear_T_smul_left` and
-  `TauCeti.gradedExtEulerSesquilinear_T_smul_right`: the shift normalizations in both variables.
-* `TauCeti.gradedExtEulerSesquilinear_unique`: the form is determined by its values on object
-  classes.
-* `TauCeti.gradedExtEulerSpecialized_mk_of_mk_of`: the specialized form on two object classes is
-  the graded Ext-Euler characteristic evaluated at `q = ε`.
+* {forward}`TauCeti.gradedExtEulerSesquilinear_of_of`: evaluation on two object classes.
+* {forward}`TauCeti.gradedExtEulerSesquilinear_T_smul_left` and
+  {forward}`TauCeti.gradedExtEulerSesquilinear_T_smul_right`: the shift normalizations in both
+  variables.
+* {forward}`TauCeti.gradedExtEulerSesquilinear_unique`: the form is determined by its values on
+  object classes.
+* {forward}`TauCeti.gradedExtEulerSpecialized_mk_of_mk_of`: the specialized form on two object
+  classes is the graded Ext-Euler characteristic evaluated at $`q = \varepsilon`.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Sections 1.2, 2.2 and 3.1.
+  Combinatorial Theory, Series A* *185* (2022), Sections 1.2, 2.2 and 3.1.
 -/
 
 public section
@@ -109,8 +114,8 @@ private theorem isConflationExact_id_fullSubcategory {R : ObjectProperty C} [R.C
     rw [ExactStructure.fullSubcategory_conflation_iff, S.map_id]
     simpa only [GradedExactStructure.abelian_toExactStructure] using hS
 
-/-- The preliminary exact-`K₀` pairing `gradedExtEulerPairing`, read on the Grothendieck groups of
-the graded full-subcategory exact structures. -/
+/-- The preliminary exact-$`K_0` pairing {name}`gradedExtEulerPairing`, read on the Grothendieck
+groups of the graded full-subcategory exact structures. -/
 private noncomputable def gradedExtEulerPairingOnGradedSubcategories
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
     (hQ : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed Q)
@@ -287,8 +292,8 @@ private theorem gradedExtEulerPairing_shiftSourceZPow
     _ = LaurentPolynomial.invert (T n) * b x y := rfl
     _ = T (-n) * b x y := by rw [LaurentPolynomial.invert_T]
 
-/-- **The q-Euler form on graded Grothendieck groups.**  It is semilinear in the first variable
-for the Laurent involution `q ↦ q⁻¹` and linear in the second variable.  Its value on object
+/-- *The q-Euler form on graded Grothendieck groups.* It is semilinear in the first variable for the
+Laurent involution $`q \mapsto q^{-1}` and linear in the second variable. Its value on object
 classes is the graded Ext-Euler characteristic.
 
 The source and target properties may differ; no symmetry hypothesis is imposed. -/
@@ -364,7 +369,8 @@ theorem gradedExtEulerSesquilinear_of_of
     AddEquiv.symm_apply_apply, AddEquiv.symm_apply_apply]
   exact gradedExtEulerPairingOnGradedSubcategories_of_of hP hQ hPshift hQshift h X Y
 
-/-- Shifting the first graded Grothendieck class by `n` multiplies the q-Euler form by `q⁻ⁿ`. -/
+/-- Shifting the first graded Grothendieck class by {lean}`n` multiplies the q-Euler form by
+$`q^{-n}`. -/
 @[simp]
 theorem gradedExtEulerSesquilinear_T_smul_left
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
@@ -386,7 +392,8 @@ theorem gradedExtEulerSesquilinear_T_smul_left
       gradedExtEulerSesquilinear hP hQ hPshift hQshift h x) y = _
   rw [LaurentPolynomial.invert_T, LinearMap.smul_apply, smul_eq_mul]
 
-/-- Shifting the second graded Grothendieck class by `n` multiplies the q-Euler form by `qⁿ`. -/
+/-- Shifting the second graded Grothendieck class by {lean}`n` multiplies the q-Euler form by
+$`q^n`. -/
 theorem gradedExtEulerSesquilinear_T_smul_right
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
     (hQ : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed Q)
@@ -436,10 +443,12 @@ theorem gradedExtEulerSesquilinear_unique
     ⟨(LaurentK0.ofExactK0 EP).symm x, by simp⟩
   exact DFunLike.congr_fun houter z
 
-/-- **The q-Euler form specialized at `q = ε`**, for a unit `ε : ℤˣ`, that is at `q = 1` or
-`q = -1`.  It is the `ℤ`-bilinear form on the specializations of the Laurent-module Grothendieck
-groups of `P` and `Q` obtained from `TauCeti.gradedExtEulerSesquilinear` by evaluating at `ε`;
-since `ε⁻¹ = ε` over `ℤ`, both arguments are specialized at the same unit. -/
+/-- *The q-Euler form specialized at $`q = \varepsilon`*, for a unit $`\varepsilon : \mathbb{Z}^x`,
+that is at $`q = 1` or $`q = -1`. It is the $`\mathbb{Z}`-bilinear form on the specializations of
+the Laurent-module Grothendieck groups of {lean}`P` and {lean}`Q` obtained from
+{name}`TauCeti.gradedExtEulerSesquilinear` by evaluating at {lean}`ε`; since
+$`\varepsilon^{-1} = \varepsilon` over $`\mathbb{Z}`, both arguments are specialized at the same
+unit. -/
 noncomputable def gradedExtEulerSpecialized
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
     (hQ : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed Q)
@@ -453,7 +462,7 @@ noncomputable def gradedExtEulerSpecialized
   (gradedExtEulerSesquilinear hP hQ hPshift hQshift h).laurentSpecialize (Int.units_inv_eq_self ε)
 
 /-- The specialized q-Euler form on two specialized object classes is the graded Ext-Euler
-characteristic evaluated at `q = ε`. -/
+characteristic evaluated at $`q = \varepsilon`. -/
 @[simp]
 theorem gradedExtEulerSpecialized_mk_of_mk_of
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)

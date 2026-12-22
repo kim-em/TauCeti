@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Homology.Curved.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.Curved.Algebra.ConnectionChange.Basic
 
+set_option doc.verso true
+
 /-!
 # Strict curved morphisms under simultaneous connection changes
 
-If `f : (A, dA, wA) → (B, dB, wB)` is strict and `a ∈ A¹`, the same algebra map is strict
-after changing the source connection by `a` and the target connection by `f a`.
-It intertwines `dA + [a, -]` and `dB + [f a, -]`, and carries
-`wA - dA a - a²` to `wB - dB (f a) - (f a)²`.
+If $`f : (A, d_A, w_A) \to (B, d_B, w_B)` is strict and $`a \in A^1`, the same algebra map is strict
+after changing the source connection by $`a` and the target connection by $`f(a)`.
+It intertwines $`d_A + [a, -]` and $`d_B + [f(a), -]`, and carries
+$`w_A - d_A(a) - a^2` to $`w_B - d_B(f(a)) - f(a)^2`.
 
 Thus simultaneous connection change respects identities and composition of strict morphisms.
 This does not turn a connection change into a strict map from an algebra to its twist:
@@ -22,7 +24,7 @@ both endpoints of the given strict map are changed.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
   We store the negative of his curvature, so the curvature change has two minus signs.
 -/
 

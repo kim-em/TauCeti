@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.ModelCategory.KInjective.Resolution
 public import Mathlib.CategoryTheory.Localization.LocallySmall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small morphism types in unbounded derived categories
@@ -20,17 +23,18 @@ passing to the derived category: the fully faithful K-injective replacement func
 its morphism types into those of the homotopy category. That category is locally small
 because its morphisms are quotients of morphisms of complexes.
 
-`CategoryTheory.IsGrothendieckAbelian.hasDerivedCategory` chooses the small-Hom derived
-category using Mathlib's `MorphismProperty.hasLocalizationOfLocallySmall`. In particular,
-derived categories of module sheaves can use the universe of the site and coefficients,
-rather than the larger universe of the category of sheaves. This choice does not change
-which maps are inverted: `DerivedCategory.Q` is still the localization at all
+{forward}`CategoryTheory.IsGrothendieckAbelian.hasDerivedCategory` chooses the small-Hom derived
+category using Mathlib's
+{name (full := CategoryTheory.MorphismProperty.hasLocalizationOfLocallySmall)}`MorphismProperty.hasLocalizationOfLocallySmall`.
+In particular, derived categories of module sheaves can use the universe of the site and
+coefficients, rather than the larger universe of the category of sheaves. This choice does not
+change which maps are inverted: {name}`DerivedCategory.Q` is still the localization at all
 quasi-isomorphisms, without any boundedness assumption.
 
 ## References
 
-* M. Hovey, *Model category structures on chain complexes of sheaves*, Theorem 2.2.
-* J. Lurie, *Higher Algebra*, §1.3.5.
+* M. Hovey, _Model category structures on chain complexes of sheaves_, Theorem 2.2.
+* J. Lurie, _Higher Algebra_, §1.3.5.
 -/
 
 public section

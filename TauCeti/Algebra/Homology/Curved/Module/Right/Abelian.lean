@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Kernel
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Cokernel
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Biproduct
 public import Mathlib.CategoryTheory.Preadditive.LeftExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed category of curved right modules is abelian
@@ -20,16 +23,21 @@ category. This characterizes the abelian structure on the closed category of cur
 
 The graded forgetful functor preserves finite limits and colimits. Short exactness of a short
 complex of closed morphisms is therefore equivalent to injectivity, surjectivity, and exactness of
-the underlying right-linear maps (`shortExact_iff`), a closed morphism with bijective underlying
-map is an isomorphism (`isIso_of_bijective`), and the kernel of an epimorphism yields a
-short exact sequence (`shortExact_kernelι`), as does the cokernel of a monomorphism
-(`shortExact_cokernelπ`). This ambient abelian category and its forgetful
-functor support the graded-split exact structure on curved modules.
+the underlying right-linear maps
+({forward (full := TauCeti.CurvedDGRightModuleCat.shortExact_iff)}`shortExact_iff`), a closed
+morphism with bijective underlying map is an isomorphism
+({forward (full := TauCeti.CurvedDGRightModuleCat.isIso_of_bijective)}`isIso_of_bijective`), and the
+kernel of an epimorphism yields a short exact sequence
+({forward (full := TauCeti.CurvedDGRightModuleCat.shortExact_kernelι)}`shortExact_kernelι`), as does
+the cokernel of a monomorphism
+({forward (full := TauCeti.CurvedDGRightModuleCat.shortExact_cokernelπ)}`shortExact_cokernelπ`).
+This ambient abelian category and its forgetful functor support the graded-split exact structure on
+curved modules.
 
 ## References
 
-* The Tau Ceti contributors, `TauCeti.Algebra.Category.GradedModuleCat.Abelian`.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
+* The Tau Ceti contributors, {module}`TauCeti.Algebra.Category.GradedModuleCat.Abelian`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
 -/
 
 public section
@@ -99,8 +107,8 @@ theorem isIso_of_bijective {M N : CurvedDGRightModuleCat.{u, u, u} h}
     (GradedModuleCat.isIso_iff_bijective _).2 (by rwa [forgetDifferential_map_hom])
   isIso_of_reflects_iso f (forgetDifferential (h := h))
 
-/-- For an epimorphism `g` in the closed category of curved right modules, the short complex
-`kernelObj g ⟶ Q ⟶ M` is short exact. -/
+/-- For an epimorphism {lean}`g` in the closed category of curved right modules, the short complex
+$`\operatorname{kernelObj}(g) \longrightarrow Q \longrightarrow M` is short exact. -/
 theorem shortExact_kernelι {Q M : CurvedDGRightModuleCat.{u, u, u} h}
     (g : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) Q ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M) [Epi g] :
@@ -111,8 +119,8 @@ theorem shortExact_kernelι {Q M : CurvedDGRightModuleCat.{u, u, u} h}
     (IsLimit.equivIsoLimit e).symm (kernelIsLimit g)
   exact { exact := ShortComplex.exact_of_f_is_kernel _ hlim }
 
-/-- For a monomorphism `f` in the closed category of curved right modules, the short complex
-`K ⟶ Q ⟶ cokernelObj f` is short exact. -/
+/-- For a monomorphism {lean}`f` in the closed category of curved right modules, the short complex
+$`K \longrightarrow Q \longrightarrow \operatorname{cokernelObj}(f)` is short exact. -/
 theorem shortExact_cokernelπ {K Q : CurvedDGRightModuleCat.{u, u, u} h}
     (f : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) K ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) Q) [Mono f] :

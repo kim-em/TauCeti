@@ -7,29 +7,38 @@ module
 
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free cochain complex on a family of objects
 
-For a family of objects `T : ℤ → C`, the free cochain complex `CochainComplex.free T` has
-`T n ⊞ T (n - 1)` in degree `n`, and its differential sends the summand `T n` of degree `n`
-identically to the summand `T n` of degree `n + 1`. It is the sum over `n` of the complexes
-`T n --𝟙--> T n` in degrees `n` and `n + 1`, whose terms are finite biproducts.
+For a family of objects $`T : \mathbb{Z} \to C`, the free cochain complex
+{forward}`CochainComplex.free` $`T` has $`T(n) \boxplus T(n - 1)` in degree $`n`, and its
+differential sends the summand $`T(n)` of degree $`n` identically to the summand $`T(n)` of degree
+$`n + 1`. It is the sum over $`n` of the complexes $`T(n) \xrightarrow{\mathbb{1}} T(n)` in degrees
+$`n` and $`n + 1`, whose terms are finite biproducts.
 
-A morphism from `CochainComplex.free T` to a complex `K` is the same as a family of morphisms
-`T n ⟶ K.X n` (`CochainComplex.free.desc`, `CochainComplex.free.ι_desc_f` and
-`CochainComplex.free.hom_ext`), which is the universal property of a left adjoint to forgetting
-the differential. It thus provides complexes with prescribed terms mapping to a given complex,
-for instance to lift degreewise generators of a complex along an epimorphism.
+A morphism from {forward}`CochainComplex.free` $`T` to a complex $`K` is the same as a family of
+morphisms from $`T(n)` to the term {name}`HomologicalComplex.X` of $`K` in degree $`n`
+({forward}`CochainComplex.free.desc`, {forward}`CochainComplex.free.ι_desc_f` and
+{forward}`CochainComplex.free.hom_ext`), which is the universal property of a left adjoint to
+forgetting the differential. It thus provides complexes with prescribed terms mapping to a given
+complex, for instance to lift degreewise generators of a complex along an epimorphism.
 
 ## Main definitions
 
-* `CochainComplex.free T`: the free cochain complex on `T`.
-* `CochainComplex.free.ι T n : T n ⟶ (free T).X n`: the inclusion of the generators of degree `n`.
-* `CochainComplex.free.desc g : free T ⟶ K`: the morphism induced by `g n : T n ⟶ K.X n`.
+* {forward}`CochainComplex.free` $`T`: the free cochain complex on $`T`.
+* {forward}`CochainComplex.free.ι` $`T` $`n`, a morphism from $`T(n)` to the term
+  {name}`HomologicalComplex.X` of {forward}`CochainComplex.free` $`T` in degree $`n`: the inclusion
+  of the generators of degree $`n`.
+* {forward}`CochainComplex.free.desc` $`g`, a morphism from {forward}`CochainComplex.free` $`T` to
+  $`K`: the morphism induced by $`g(n)` from $`T(n)` to the term {name}`HomologicalComplex.X` of
+  $`K` in degree $`n`.
 
-The differential on the generators is computed by `CochainComplex.free.ι_d` and
-`CochainComplex.free.ι_d_of_add_one_eq`.
+The differential on the generators is computed by {forward}`CochainComplex.free.ι_d` and
+{forward}`CochainComplex.free.ι_d_of_add_one_eq`.
 -/
 
 public section
@@ -40,9 +49,9 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasBinaryBiproducts C] (T : ℤ → C)
 
-/-- The free cochain complex on a family of objects `T : ℤ → C`: its term in degree `n` is
-`T n ⊞ T (n - 1)`, and the differential maps the summand `T n` of degree `n` identically to the
-summand `T n` of degree `n + 1`. -/
+/-- The free cochain complex on a family of objects $`T : \mathbb{Z} \to C`: its term in degree $`n`
+is $`T(n) \boxplus T(n - 1)`, and the differential maps the summand $`T(n)` of degree $`n`
+identically to the summand $`T(n)` of degree $`n + 1`. -/
 noncomputable def free : CochainComplex C ℤ where
   X n := T n ⊞ T (n - 1)
   d i j := if h : i + 1 = j then
@@ -57,13 +66,14 @@ lemma free_X (n : ℤ) : (free T).X n = (T n ⊞ T (n - 1)) := (rfl)
 
 namespace free
 
-/-- The inclusion of the generators `T n` into the degree `n` term of `CochainComplex.free T`. -/
+/-- The inclusion of the generators {lean}`T n` into the degree {lean}`n` term of
+{lean}`CochainComplex.free T`. -/
 noncomputable def ι (n : ℤ) : T n ⟶ (free T).X n := biprod.inl
 
 variable {T}
 
-/-- The differential of the free complex sends the generators `T i` of degree `i` identically to
-the second summand `T (j - 1)` of the term of degree `j = i + 1`. -/
+/-- The differential of the free complex sends the generators {lean}`T i` of degree {lean}`i`
+identically to the second summand {lean}`T (j - 1)` of the term of degree $`j = i + 1`. -/
 lemma ι_d_of_add_one_eq {i j : ℤ} (hij : i + 1 = j) :
     ι T i ≫ (free T).d i j =
       eqToHom (congrArg T (by omega)) ≫ biprod.inr ≫ eqToHom (free_X T j).symm := by
@@ -71,15 +81,15 @@ lemma ι_d_of_add_one_eq {i j : ℤ} (hij : i + 1 = j) :
   rw [dite_eq_left hij]
   simp
 
-/-- The image of the generators of degree `n - 1` under the differential is the second summand
-`T (n - 1)` of the term of degree `n`. -/
+/-- The image of the generators of degree $`n - 1` under the differential is the second summand
+{lean}`T (n - 1)` of the term of degree {lean}`n`. -/
 @[reassoc (attr := simp)]
 lemma ι_d (n : ℤ) :
     ι T (n - 1) ≫ (free T).d (n - 1) n = biprod.inr ≫ eqToHom (free_X T n).symm := by
   simp [ι_d_of_add_one_eq (sub_add_cancel n 1)]
 
-/-- The term of degree `n` of the free complex is generated by `T n` and by the image of
-`T (n - 1)` under the differential. -/
+/-- The term of degree {lean}`n` of the free complex is generated by {lean}`T n` and by the image of
+{lean}`T (n - 1)` under the differential. -/
 lemma X_hom_ext {n : ℤ} {Z : C} {f g : (free T).X n ⟶ Z} (h₁ : ι T n ≫ f = ι T n ≫ g)
     (h₂ : ι T (n - 1) ≫ (free T).d (n - 1) n ≫ f = ι T (n - 1) ≫ (free T).d (n - 1) n ≫ g) :
     f = g := by
@@ -90,8 +100,9 @@ lemma X_hom_ext {n : ℤ} {Z : C} {f g : (free T).X n ⟶ Z} (h₁ : ι T n ≫ 
 
 variable {K : CochainComplex C ℤ}
 
-/-- The morphism from the free complex `CochainComplex.free T` to `K` given by morphisms
-`g n : T n ⟶ K.X n` on the generators. -/
+/-- The morphism from the free complex {lean}`CochainComplex.free T` to {lean}`K` given by morphisms
+$`g(n)` from $`T(n)` to the term {name}`HomologicalComplex.X` of $`K` in degree $`n` on the
+generators. -/
 noncomputable def desc (g : ∀ n, T n ⟶ K.X n) : free T ⟶ K where
   f n := biprod.desc (g n) (g (n - 1) ≫ K.d (n - 1) n)
   comm' i j hij := by

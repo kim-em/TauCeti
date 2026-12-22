@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cones of squares of quasi-isomorphisms
 
 A square of quasi-isomorphisms of cochain complexes in an abelian category, commuting up to a
 homotopy, induces a quasi-isomorphism of mapping cones
-(`CochainComplex.mappingCone.quasiIso_mapOfHomotopy`); in particular so does a commutative square
-(`CochainComplex.mappingCone.quasiIso_map`). This is the five lemma for the morphism of
-distinguished triangles in the derived category induced by the square.
+({forward}`CochainComplex.mappingCone.quasiIso_mapOfHomotopy`); in particular so does a commutative
+square ({forward}`CochainComplex.mappingCone.quasiIso_map`). This is the five lemma for the morphism
+of distinguished triangles in the derived category induced by the square.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace CochainComplex.mappingCone
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- **Five lemma for mapping cones.** The map of mapping cones induced by a square of
-quasi-isomorphisms that commutes up to a homotopy `H` is a quasi-isomorphism: in the derived
+/-- *Five lemma for mapping cones.* The map of mapping cones induced by a square of
+quasi-isomorphisms that commutes up to a homotopy {lean}`H` is a quasi-isomorphism: in the derived
 category it is the third component of a morphism of distinguished triangles whose first two
 components are isomorphisms. -/
 instance quasiIso_mapOfHomotopy {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} {φ₁ : K₁ ⟶ L₁}

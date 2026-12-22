@@ -9,67 +9,70 @@ public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Iso
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Minimal.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Transfer
 public import TauCeti.Algebra.Homology.Contraction.Linear.Homology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal models of right A-infinity modules
 
-Let `M` be a right `A∞` module over an `A∞` algebra `A` over a field.  Its unary operation `m₁` is
-a square-zero endomorphism of degree one, and the graded vector space `M` contracts onto the
-homology `H = ker m₁ ⧸ im m₁` with zero differential
-(`TauCeti.InternalGrading.homologyContraction`).  Homological transfer of right `A∞` modules
-(`TauCeti.AInfinityRightModule.transfer`) along this contraction puts a right `A∞` module structure
-over the same algebra `A` on `H`, the **minimal model** `TauCeti.AInfinityRightModule.minimalModel`,
-whose unary operation vanishes.  It comes with two quasi-isomorphisms of right `A∞` modules,
-`TauCeti.AInfinityRightModule.minimalModelInclusion` from the minimal model to `M` and
-`TauCeti.AInfinityRightModule.minimalModelProjection` from `M` to the minimal model, the second a
-left inverse of the first.  The linear part of the inclusion sends each homology class to a cycle
-representing it, and the linear part of the projection sends each cycle to its class, so both
+Let $`M` be a right $`A_\infty` module over an $`A_\infty` algebra $`A` over a field. Its unary
+operation $`m_1` is a square-zero endomorphism of degree one, and the graded vector space $`M`
+contracts onto the homology $`H = \ker m_1 / im m_1` with zero differential
+({name}`TauCeti.InternalGrading.homologyContraction`). Homological transfer of right $`A_\infty`
+modules ({name}`TauCeti.AInfinityRightModule.transfer`) along this contraction puts a right
+$`A_\infty` module structure over the same algebra $`A` on $`H`, the *minimal model*
+{forward}`TauCeti.AInfinityRightModule.minimalModel`, whose unary operation vanishes. It comes with
+two quasi-isomorphisms of right $`A_\infty` modules,
+{forward}`TauCeti.AInfinityRightModule.minimalModelInclusion` from the minimal model to $`M` and
+{forward}`TauCeti.AInfinityRightModule.minimalModelProjection` from $`M` to the minimal model, the
+second a left inverse of the first. The linear part of the inclusion sends each homology class to a
+cycle representing it, and the linear part of the projection sends each cycle to its class, so both
 induce the identity on cohomology.
 
-This is the module version of Kadeishvili's theorem: over a field, every right `A∞` module is
-quasi-isomorphic to a minimal one on its cohomology.  The algebra is not replaced: the minimal
-model is a module over `A` itself, with all of its higher operations transferred from those of
-`M`.  The minimal model is unique up to isomorphism: composing with the projection onto, or the
-inclusion of, the minimal model turns a quasi-isomorphism into `M` from a minimal module, or out of
-`M` to a minimal module, into an isomorphism of right `A∞` modules.  The isomorphism depends on
-the chosen quasi-isomorphism and is not canonical.  It comes from the fact that a
-quasi-isomorphism between minimal modules is an isomorphism
-(`TauCeti.AInfinityRightModuleHom.IsQuasiIso.isIso`, in
-`TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Iso`).
+This is the module version of Kadeishvili's theorem: over a field, every right $`A_\infty` module is
+quasi-isomorphic to a minimal one on its cohomology. The algebra is not replaced: the minimal model
+is a module over $`A` itself, with all of its higher operations transferred from those of $`M`. The
+minimal model is unique up to isomorphism: composing with the projection onto, or the inclusion of,
+the minimal model turns a quasi-isomorphism into $`M` from a minimal module, or out of $`M` to a
+minimal module, into an isomorphism of right $`A_\infty` modules. The isomorphism depends on the
+chosen quasi-isomorphism and is not canonical. It comes from the fact that a quasi-isomorphism
+between minimal modules is an isomorphism ({name}`TauCeti.AInfinityRightModuleHom.IsQuasiIso.isIso`,
+in {module}`TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Iso`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.minimalModel`: the transferred right `A∞` module structure on the
-  homology of the unary operation.
-* `TauCeti.AInfinityRightModule.minimalModelInclusion`: the quasi-isomorphism from the minimal
-  model to the module.
-* `TauCeti.AInfinityRightModule.minimalModelProjection`: the quasi-isomorphism from the module to
-  its minimal model.
+* {forward}`TauCeti.AInfinityRightModule.minimalModel`: the transferred right $`A_\infty` module
+  structure on the homology of the unary operation.
+* {forward}`TauCeti.AInfinityRightModule.minimalModelInclusion`: the quasi-isomorphism from the
+  minimal model to the module.
+* {forward}`TauCeti.AInfinityRightModule.minimalModelProjection`: the quasi-isomorphism from the
+  module to its minimal model.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModule.isMinimal_minimalModel`: the minimal model is minimal, that is,
-  it has zero unary operation.
-* `TauCeti.AInfinityRightModule.isQuasiIso_minimalModelInclusion` and
-  `TauCeti.AInfinityRightModule.isQuasiIso_minimalModelProjection`: both morphisms are
+* {forward}`TauCeti.AInfinityRightModule.isMinimal_minimalModel`: the minimal model is minimal, that
+  is, it has zero unary operation.
+* {forward}`TauCeti.AInfinityRightModule.isQuasiIso_minimalModelInclusion` and
+  {forward}`TauCeti.AInfinityRightModule.isQuasiIso_minimalModelProjection`: both morphisms are
   quasi-isomorphisms.
-* `TauCeti.AInfinityRightModule.minimalModelProjection_comp_minimalModelInclusion`: the projection
-  is a left inverse of the inclusion.
-* `TauCeti.AInfinityRightModule.homologyπ_linearPart_minimalModelInclusion` and
-  `TauCeti.AInfinityRightModule.linearPart_minimalModelProjection_of_mem_ker`: the inclusion
-  chooses representatives of homology classes and the projection takes classes of cycles.
-* `TauCeti.AInfinityRightModule.cohomologyEquivHomology_cohomologyMap_minimalModelInclusion` and
-  `TauCeti.AInfinityRightModule.cohomologyMap_minimalModelProjection_cohomologyClass`: both
-  morphisms induce the identity on cohomology.
-* `TauCeti.AInfinityRightModule.isIso_minimalModelProjection_comp` and
-  `TauCeti.AInfinityRightModule.isIso_comp_minimalModelInclusion`: **uniqueness of the minimal
-  model**; a quasi-isomorphism from or to a minimal module, composed with the projection onto or
-  the inclusion of the minimal model, is an isomorphism of right `A∞` modules.
+* {forward}`TauCeti.AInfinityRightModule.minimalModelProjection_comp_minimalModelInclusion`: the
+  projection is a left inverse of the inclusion.
+* {forward}`TauCeti.AInfinityRightModule.homologyπ_linearPart_minimalModelInclusion` and
+  {forward}`TauCeti.AInfinityRightModule.linearPart_minimalModelProjection_of_mem_ker`: the
+  inclusion chooses representatives of homology classes and the projection takes classes of cycles.
+* {forward}`TauCeti.AInfinityRightModule.cohomologyEquivHomology_cohomologyMap_minimalModelInclusion`
+  and {forward}`TauCeti.AInfinityRightModule.cohomologyMap_minimalModelProjection_cohomologyClass`:
+  both morphisms induce the identity on cohomology.
+* {forward}`TauCeti.AInfinityRightModule.isIso_minimalModelProjection_comp` and
+  {forward}`TauCeti.AInfinityRightModule.isIso_comp_minimalModelInclusion`: *uniqueness of the
+  minimal model*; a quasi-isomorphism from or to a minimal module, composed with the projection onto
+  or the inclusion of the minimal model, is an isomorphism of right $`A_\infty` modules.
 
 ## References
 
-* T. Kadeishvili, *The algebraic structure in the homology of an `A(∞)`-algebra*.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 4.
+* T. Kadeishvili, _The algebraic structure in the homology of an $`A(\infty)`-algebra_.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 4.
 -/
 
 public section
@@ -85,9 +88,10 @@ namespace AInfinityRightModule
 variable {K : Type uK} {A : Type uA} {M : Type uM} [Field K] [AddCommGroup A] [Module K A]
   [AddCommGroup M] [Module K M] {AA : AInfinityAlgebra K A} (MM : AInfinityRightModule AA M)
 
-/-- The **minimal model** of a right `A∞` module over a field: the right `A∞` module over the same
-algebra on the homology `ker m₁ ⧸ im m₁` of its unary operation, transferred along the contraction
-of the module onto this homology.  Its unary operation vanishes (`differential_minimalModel`). -/
+/-- The *minimal model* of a right $`A_\infty` module over a field: the right $`A_\infty` module
+over the same algebra on the homology $`\ker m_1 / im m_1` of its unary operation, transferred along
+the contraction of the module onto this homology. Its unary operation vanishes
+({forward}`differential_minimalModel`). -/
 noncomputable def minimalModel :
     AInfinityRightModule AA (MM.differential.homology MM.differential_comp_self_eq_zero) :=
   MM.transfer (MM.grading.homologyContraction MM.isHomogeneous_differential
@@ -144,9 +148,9 @@ theorem homologyπ_linearPart_minimalModelInclusion
   simp only [linearPart_minimalModelInclusion]
   exact InternalGrading.homologyπ_homologyContraction_incl ..
 
-/-- The inclusion of the minimal model induces the identity on cohomology: under the
-identification of module cohomology with the homology of `m₁`, the class of an element `y` of the
-minimal model goes to `y`. -/
+/-- The inclusion of the minimal model induces the identity on cohomology: under the identification
+of module cohomology with the homology of $`m_1`, the class of an element {lean}`y` of the minimal
+model goes to {lean}`y`. -/
 theorem cohomologyEquivHomology_cohomologyMap_minimalModelInclusion
     (y : MM.differential.homology MM.differential_comp_self_eq_zero) :
     MM.cohomologyEquivHomology (MM.minimalModelInclusion.cohomologyMap
@@ -190,8 +194,8 @@ theorem minimalModelProjection_comp_minimalModelInclusion :
       AInfinityRightModuleHom.id MM.minimalModel :=
   transferProjection_comp_transferInclusion ..
 
-/-- The projection onto the minimal model induces the identity on cohomology: the class of a
-cycle `x` goes to the class of the homology class of `x`, viewed as an element of the minimal
+/-- The projection onto the minimal model induces the identity on cohomology: the class of a cycle
+{lean}`x` goes to the class of the homology class of {lean}`x`, viewed as an element of the minimal
 model. -/
 theorem cohomologyMap_minimalModelProjection_cohomologyClass {x : M} (hx : x ∈ MM.cycles) :
     MM.minimalModelProjection.cohomologyMap (MM.cohomologyClass hx) =
@@ -212,18 +216,18 @@ section Uniqueness
 
 variable {N : Type uN} [AddCommGroup N] [Module K N] {NN : AInfinityRightModule AA N}
 
-/-- **Uniqueness of the minimal model**, for a quasi-isomorphism into `M`: if `f` is a
-quasi-isomorphism from a minimal module to `M`, then `f` followed by the projection onto the
-minimal model is an isomorphism of right `A∞` modules. -/
+/-- *Uniqueness of the minimal model*, for a quasi-isomorphism into {lean}`M`: if {lean}`f` is a
+quasi-isomorphism from a minimal module to {lean}`M`, then {lean}`f` followed by the projection onto
+the minimal model is an isomorphism of right $`A_\infty` modules. -/
 theorem isIso_minimalModelProjection_comp (hN : NN.IsMinimal)
     {f : AInfinityRightModuleHom NN MM} (hf : f.IsQuasiIso) :
     (MM.minimalModelProjection.comp f).IsIso :=
   (MM.isQuasiIso_minimalModelProjection.comp hf).isIso ((isMinimal_def _).1 hN)
     MM.differential_minimalModel
 
-/-- **Uniqueness of the minimal model**, for a quasi-isomorphism out of `M`: if `g` is a
-quasi-isomorphism from `M` to a minimal module, then the inclusion of the minimal model followed
-by `g` is an isomorphism of right `A∞` modules. -/
+/-- *Uniqueness of the minimal model*, for a quasi-isomorphism out of {lean}`M`: if {lean}`g` is a
+quasi-isomorphism from {lean}`M` to a minimal module, then the inclusion of the minimal model
+followed by {lean}`g` is an isomorphism of right $`A_\infty` modules. -/
 theorem isIso_comp_minimalModelInclusion (hN : NN.IsMinimal)
     {g : AInfinityRightModuleHom MM NN} (hg : g.IsQuasiIso) :
     (g.comp MM.minimalModelInclusion).IsIso :=

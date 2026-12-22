@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Module.Defs
 public import TauCeti.Algebra.Module.GradedModule.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential graded right modules
@@ -14,11 +17,12 @@ public import TauCeti.Algebra.Module.GradedModule.Opposite
 A differential graded right module over an internally graded differential graded algebra has a
 degree-one, square-zero differential satisfying
 
-`dM (x * a) = dM x * a + (-1) ^ |x| * (x * d a)`
+$`\mathrm{dM}(x \cdot a) = \mathrm{dM}(x) \cdot a + (-1)^{|x|} (x \cdot d(a))`
 
-for homogeneous `x`.  In Lean a right `A`-module is represented as a left module over `Aᵐᵒᵖ`, so
-the action `x * a` is written `MulOpposite.op a • x`.  The source grading on `Aᵐᵒᵖ` is obtained by
-transporting the grading of `A` along `MulOpposite.op`; no sign is inserted into the action itself.
+for homogeneous $`x`. In Lean a right $`A`-module is represented as a left module over $`A^{mop}`,
+so the action $`x \cdot a` is written $`\operatorname{op}(a) \bullet x`. The source grading on
+$`A^{mop}` is obtained by transporting the grading of $`A` along {name}`MulOpposite.op`; no sign is
+inserted into the action itself.
 
 The homogeneous Leibniz rule extends to useful statements on arbitrary elements.  In particular,
 cycles act on cycles, cycles of the algebra preserve module boundaries, and differentials in the
@@ -27,34 +31,34 @@ a right DG module into a right module over the cohomology algebra.
 
 ## Main definitions
 
-* `TauCeti.IsDGRightModule`: the differential graded right-module axioms on an internally graded
-  module over a differential graded algebra.
+* {forward}`TauCeti.IsDGRightModule`: the differential graded right-module axioms on an internally
+  graded module over a differential graded algebra.
 
 ## Main results
 
-* `TauCeti.IsDGRightModule.exists_mem_and_map_eq_of_mem_range`: a homogeneous boundary is the
-  boundary of a homogeneous element.
-* `TauCeti.IsDGRightModule.range_le_ker`: the boundaries are cycles.
-* `TauCeti.IsDGRightModule.leibniz_of_map_eq_zero`: the Leibniz rule against an algebra cycle,
-  without a homogeneity assumption on the module element.
-* `TauCeti.IsDGRightModule.op_smul_mem_range_of_map_eq_zero`: an algebra cycle preserves module
-  boundaries.
-* `TauCeti.IsDGRightModule.op_map_smul_mem_range_of_map_eq_zero`: the differential of an algebra
-  element acts by a boundary on a module cycle.
-* `TauCeti.IsDGRightModule.koszulTwist_map`: the differential commutes with the Koszul twist of
-  parameter `n` up to the sign `(-1) ^ n`.
-* `TauCeti.IsDGRightModule.map_koszulTwist_one`,
-  `TauCeti.IsDGRightModule.map_koszulTwist_eq_zero`: the differential anticommutes with the Koszul
-  twist of parameter `1`, and the Koszul twist of a cycle is a cycle.
-* `TauCeti.isDGRightModule_zero`: a graded right module with zero differential is a DG right
-  module over a graded algebra with zero differential.
-* `TauCeti.IsDGAlgebra.isDGRightModule`: a differential graded algebra is a differential graded
-  right module over itself, the free rank-one right module.
+* {forward}`TauCeti.IsDGRightModule.exists_mem_and_map_eq_of_mem_range`: a homogeneous boundary is
+  the boundary of a homogeneous element.
+* {forward}`TauCeti.IsDGRightModule.range_le_ker`: the boundaries are cycles.
+* {forward}`TauCeti.IsDGRightModule.leibniz_of_map_eq_zero`: the Leibniz rule against an algebra
+  cycle, without a homogeneity assumption on the module element.
+* {forward}`TauCeti.IsDGRightModule.op_smul_mem_range_of_map_eq_zero`: an algebra cycle preserves
+  module boundaries.
+* {forward}`TauCeti.IsDGRightModule.op_map_smul_mem_range_of_map_eq_zero`: the differential of an
+  algebra element acts by a boundary on a module cycle.
+* {forward}`TauCeti.IsDGRightModule.koszulTwist_map`: the differential commutes with the Koszul
+  twist of parameter $`n` up to the sign $`(-1)^n`.
+* {forward}`TauCeti.IsDGRightModule.map_koszulTwist_one`,
+  {forward}`TauCeti.IsDGRightModule.map_koszulTwist_eq_zero`: the differential anticommutes with the
+  Koszul twist of parameter $`1`, and the Koszul twist of a cycle is a cycle.
+* {forward}`TauCeti.isDGRightModule_zero`: a graded right module with zero differential is a DG
+  right module over a graded algebra with zero differential.
+* {forward}`TauCeti.IsDGAlgebra.isDGRightModule`: a differential graded algebra is a differential
+  graded right module over itself, the free rank-one right module.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -70,9 +74,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M] [IsScalarTower R Aᵐᵒᵖ M]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A}
 
-/-- A **differential graded right module** over the differential graded algebra `(𝒜, d)`.  The
-right action by `a : A` is written `op a • x`.  The differential raises degree by one, squares to
-zero, and obeys the right graded Leibniz rule on homogeneous module elements. -/
+/-- A *differential graded right module* over the differential graded algebra $`(\mathcal{A}, d)`.
+The right action by $`a : A` is written $`op a \cdot x`. The differential raises degree by one,
+squares to zero, and obeys the right graded Leibniz rule on homogeneous module elements. -/
 structure IsDGRightModule [IsScalarTower R Aᵐᵒᵖ M]
     (h : IsDGAlgebra 𝒜 d) (ℳ : ℤ → Submodule R M)
     [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
@@ -82,7 +86,7 @@ structure IsDGRightModule [IsScalarTower R Aᵐᵒᵖ M]
   isHomogeneous : LinearMap.IsHomogeneous dM ℳ ℳ 1
   /-- The differential squares to zero. -/
   sq_zero (x : M) : dM (dM x) = 0
-  /-- The graded right Leibniz rule for a module element of degree `q`. -/
+  /-- The graded right Leibniz rule for a module element of degree {lean}`q`. -/
   leibniz : ∀ {q : ℤ} {x : M}, x ∈ ℳ q → ∀ a : A,
     dM (op a • x) = op a • dM x + q.negOnePow • (op (d a) • x)
 
@@ -110,8 +114,8 @@ theorem decompose_mem_range (hM : IsDGRightModule h ℳ dM) {x : M}
   rw [sub_add_cancel q (1 : ℤ)] at key
   exact key
 
-/-- A homogeneous boundary of degree `q` is the boundary of an element of degree `q - 1`: the
-component of degree `q - 1` of any preimage. -/
+/-- A homogeneous boundary of degree {lean}`q` is the boundary of an element of degree $`q - 1`: the
+component of degree $`q - 1` of any preimage. -/
 theorem exists_mem_and_map_eq_of_mem_range (hM : IsDGRightModule h ℳ dM) {q : ℤ} {x : M}
     (hx : x ∈ ℳ q) (hx' : x ∈ LinearMap.range dM) : ∃ y ∈ ℳ (q - 1), dM y = x := by
   obtain ⟨y, rfl⟩ := hx'
@@ -174,22 +178,24 @@ theorem op_map_smul_mem_range_of_map_eq_zero (hM : IsDGRightModule h ℳ dM) (a 
   rw [hcycle, smul_zero, sub_zero] at key
   exact key
 
-/-- The differential has degree one for the pieces of the grading `ofDecomposition ℳ`. -/
+/-- The differential has degree one for the pieces of the grading
+$`\operatorname{ofDecomposition}(\mathcal{M})`. -/
 theorem isHomogeneous_ofDecomposition (hM : IsDGRightModule h ℳ dM) :
     LinearMap.IsHomogeneous dM (InternalGrading.ofDecomposition ℳ).piece
       (InternalGrading.ofDecomposition ℳ).piece 1 := by
   rw [InternalGrading.ofDecomposition_piece]
   exact hM.isHomogeneous
 
-/-- **The differential commutes with the Koszul twist** `x ↦ (-1) ^ (n |x|) x` up to the sign
-`(-1) ^ n`, since it has degree one. -/
+/-- *The differential commutes with the Koszul twist* $`x \mapsto (-1)^{n |x|} x` up to the sign
+$`(-1)^n`, since it has degree one. -/
 theorem koszulTwist_map (hM : IsDGRightModule h ℳ dM) (n : ℤ) (x : M) :
     (InternalGrading.ofDecomposition ℳ).koszulTwist n (dM x) =
       n.negOnePow • dM ((InternalGrading.ofDecomposition ℳ).koszulTwist n x) := by
   rw [hM.isHomogeneous_ofDecomposition.koszulTwist_apply n x, mul_one, Units.smul_def,
     Int.cast_smul_eq_zsmul]
 
-/-- **The differential anticommutes with the Koszul twist** `x ↦ (-1) ^ |x| x` of parameter `1`. -/
+/-- *The differential anticommutes with the Koszul twist* $`x \mapsto (-1)^{|x|} x` of parameter
+$`1`. -/
 theorem map_koszulTwist_one (hM : IsDGRightModule h ℳ dM) (x : M) :
     dM ((InternalGrading.ofDecomposition ℳ).koszulTwist 1 x) =
       -(InternalGrading.ofDecomposition ℳ).koszulTwist 1 (dM x) := by
@@ -210,8 +216,9 @@ theorem op_smul_koszulTwist_map_eq_neg (hM : IsDGRightModule h ℳ dM) {a : A} (
   rw [hM.koszulTwist_map 1 x, hM.leibniz_of_map_eq_zero _ ha]
   simp
 
-/-- **The right action of a boundary is null-homotopic.** Acting by `d a` is `dM K + K dM` for
-the homotopy `K x = (-1) ^ |x| x · a`, the right action of `a` after the Koszul twist. -/
+/-- *The right action of a boundary is null-homotopic.* Acting by {lean}`d a` is
+$`\mathrm{dM}\, K + K\, \mathrm{dM}` for the homotopy $`K(x) = (-1)^{|x|} x \cdot a`, the right
+action of {lean}`a` after the Koszul twist. -/
 theorem op_map_smul_eq_add (hM : IsDGRightModule h ℳ dM) (a : A) (x : M) :
     op (d a) • x =
       dM (op a • (InternalGrading.ofDecomposition ℳ).koszulTwist 1 x) +
@@ -232,8 +239,8 @@ theorem op_map_smul_eq_add (hM : IsDGRightModule h ℳ dM) (a : A) (x : M) :
 
 end IsDGRightModule
 
-/-- A differential graded algebra is a differential graded right module over itself, the **free
-rank-one** right module.  Its Leibniz rule is the algebra Leibniz rule, whose sign is carried by
+/-- A differential graded algebra is a differential graded right module over itself, the *free
+rank-one* right module.  Its Leibniz rule is the algebra Leibniz rule, whose sign is carried by
 the module element because that is the left-hand factor of the product. -/
 theorem IsDGAlgebra.isDGRightModule (h : IsDGAlgebra 𝒜 d) : IsDGRightModule h 𝒜 d where
   isHomogeneous := LinearMap.isHomogeneous_def.mpr fun _ _ ha ↦ h.map_mem ha

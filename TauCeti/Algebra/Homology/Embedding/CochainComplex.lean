@@ -7,54 +7,64 @@ module
 
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded cochain complexes and their canonical truncations
 
-Mathlib records the boundedness of a cochain complex indexed by `ℤ` in the classes
-`CochainComplex.IsStrictlyGE` and `CochainComplex.IsStrictlyLE`, and converts them into vanishing
-statements one strict inequality at a time. An argument that runs over the degrees of a bounded
-complex instead wants the two bounds packaged as a single finite interval `Finset.Icc a b`, so
-that membership in the summation range is the only case distinction left.
+Mathlib records the boundedness of a cochain complex indexed by $`\mathbb{Z}` in the classes
+{name}`CochainComplex.IsStrictlyGE` and {name}`CochainComplex.IsStrictlyLE`, and converts them into
+vanishing statements one strict inequality at a time. An argument that runs over the degrees of a
+bounded complex instead wants the two bounds packaged as a single finite interval
+{forward_lean}`Finset.Icc (a : ℤ) b`, so that membership in the summation range is the only case
+distinction left.
 
-This file records the resulting two statements: outside `Finset.Icc a b`, the terms of a strictly
-bounded complex vanish, while its cohomology vanishes under the corresponding cohomological
-bounds. They are the finiteness input to alternating-sum (Euler characteristic) computations over
-a bounded complex. It also records that a strict upper bound passes along a morphism which is an
-epimorphism in each degree, and that the canonical truncation `K.truncGE a` keeps an upper bound
-of `K`. It describes the canonical truncation `τ_{≤ n} K` of a complex strictly bounded below by
-`n`, and the cokernel sequence `K.shortComplexTruncLE n` of the inclusion `K.truncLE n ⟶ K`: the
-inclusion is a quasi-isomorphism when `K` is exact in degrees `> n`, and the cokernel is exact in
-degrees at most `n` and keeps the strict bounds of `K`. The canonical maps between lower
-truncations at different bounds are `CochainComplex.truncGETransition`. In the lowest degree `n`
-of a complex strictly bounded below by `n`, the cohomology is the kernel of the differential.
+This file records the resulting two statements: outside {forward_lean}`Finset.Icc (a : ℤ) b`, the
+terms of a strictly bounded complex vanish, while its cohomology vanishes under the corresponding
+cohomological bounds. They are the finiteness input to alternating-sum (Euler characteristic)
+computations over a bounded complex. It also records that a strict upper bound passes along a
+morphism which is an epimorphism in each degree, and that the canonical truncation
+{name}`CochainComplex.truncGE` of $`K` at $`a` keeps an upper bound of $`K`. It describes the
+canonical truncation $`\tau_{\le n} K` of a complex strictly bounded below by $`n`, and the cokernel
+sequence {name}`CochainComplex.shortComplexTruncLE` (at $`K` and $`n`) of the inclusion
+$`\tau^{\le n} K \to K`: the inclusion is a
+quasi-isomorphism when $`K` is exact in degrees $`> n`, and the cokernel is exact in degrees at most
+$`n` and keeps the strict bounds of $`K`. The canonical maps between lower truncations at different
+bounds are {forward}`CochainComplex.truncGETransition`. In the lowest degree $`n` of a complex
+strictly bounded below by $`n`, the cohomology is the kernel of the differential.
 
 ## Main results
 
-* `CochainComplex.isZero_X_of_notMem_Icc`: the terms vanish outside the bounding interval.
-* `CochainComplex.isZero_homology_of_notMem_Icc`: the cohomology vanishes outside the
+* {forward}`CochainComplex.isZero_X_of_notMem_Icc`: the terms vanish outside the bounding interval.
+* {forward}`CochainComplex.isZero_homology_of_notMem_Icc`: the cohomology vanishes outside the
   bounding interval.
-* `CochainComplex.isStrictlyLE_of_epi`: a strict upper bound passes along a morphism which is an
-  epimorphism in each degree.
-* `CochainComplex.isStrictlyLE_truncGE`: the truncation `K.truncGE a` is strictly bounded above
-  by any strict upper bound of `K`.
-* `CochainComplex.isZero_truncLE_X_of_ne`, `CochainComplex.truncLEXIsoHomology`: if `K` is
-  strictly bounded below by `n`, then `K.truncLE n` is concentrated in degree `n`, where it is
-  the cohomology `K.homology n`, naturally in `K`.
-* `CochainComplex.truncGETruncLEXIsoHomologyNatIso`: for any complex `K`, the degree `n` term of
-  `τ^{≤ n} τ^{≥ n} K` is the cohomology `K.homology n`, naturally in `K`;
-  `CochainComplex.truncGETruncLEXIsoHomologyNatIso_hom_app_homologyMap_πTruncGE` describes its
-  components.
-* `CochainComplex.isGE_shortComplexTruncLE_X₃`,
-  `CochainComplex.isStrictlyGE_shortComplexTruncLE_X₃`: the cokernel of `K.truncLE n ⟶ K` is
-  exact in degrees at most `n` and keeps the strict lower bounds of `K`.
-* `CochainComplex.quasiIso_shortComplexTruncLE_f`,
-  `CochainComplex.isStrictlyLE_shortComplexTruncLE_X₃`: the inclusion `K.truncLE n ⟶ K` is a
-  quasi-isomorphism when `K` is exact in degrees `> n`, and its cokernel keeps the strict upper
-  bounds of `K`.
-* `CochainComplex.truncGETransition`: canonical maps between lower truncations at different bounds.
-* `CochainComplex.homologyIsoKernel`: the cohomology of a complex strictly bounded below by `n`
-  in degree `n` is the kernel of its differential out of degree `n`.
+* {forward}`CochainComplex.isStrictlyLE_of_epi`: a strict upper bound passes along a morphism which
+  is an epimorphism in each degree.
+* {forward}`CochainComplex.isStrictlyLE_truncGE`: the truncation {name}`CochainComplex.truncGE` of
+  $`K` at $`a` is strictly bounded above by any strict upper bound of $`K`.
+* {forward}`CochainComplex.isZero_truncLE_X_of_ne`, {forward}`CochainComplex.truncLEXIsoHomology`:
+  if $`K` is strictly bounded below by $`n`, then {name}`CochainComplex.truncLE` of $`K` at $`n` is
+  concentrated in degree $`n`, where it is the cohomology {name}`HomologicalComplex.homology` of
+  $`K` in degree $`n`, naturally in $`K`.
+* {forward}`CochainComplex.truncGETruncLEXIsoHomologyNatIso`: for any complex $`K`, the degree $`n`
+  term of $`\tau^{\le n} \tau^{\ge n} K` is the cohomology {name}`HomologicalComplex.homology` of
+  $`K` in degree $`n`, naturally in $`K`;
+  {forward}`CochainComplex.truncGETruncLEXIsoHomologyNatIso_hom_app_homologyMap_πTruncGE` describes
+  its components.
+* {forward}`CochainComplex.isGE_shortComplexTruncLE_X₃`,
+  {forward}`CochainComplex.isStrictlyGE_shortComplexTruncLE_X₃`: the cokernel of
+  $`\tau^{\le n} K \to K` is exact in degrees at most $`n` and keeps the strict lower bounds of
+  $`K`.
+* {forward}`CochainComplex.quasiIso_shortComplexTruncLE_f`,
+  {forward}`CochainComplex.isStrictlyLE_shortComplexTruncLE_X₃`: the inclusion
+  $`\tau^{\le n} K \to K` is a quasi-isomorphism when $`K` is exact in degrees $`> n`, and its
+  cokernel keeps the strict upper bounds of $`K`.
+* {forward}`CochainComplex.truncGETransition`: canonical maps between lower truncations at different
+  bounds.
+* {forward}`CochainComplex.homologyIsoKernel`: the cohomology of a complex strictly bounded below by
+  $`n` in degree $`n` is the kernel of its differential out of degree $`n`.
 -/
 
 public section
@@ -82,14 +92,14 @@ theorem isZero_homology_of_notMem_Icc (K : CochainComplex A ℤ) (a b : ℤ) [K.
   exacts [K.isZero_of_isGE a n h, K.isZero_of_isLE b n h]
 
 /-- A cochain complex receiving a morphism that is an epimorphism in each degree from a complex
-strictly bounded above by `n` is strictly bounded above by `n`. -/
+strictly bounded above by {lean}`n` is strictly bounded above by {lean}`n`. -/
 theorem isStrictlyLE_of_epi {K L : CochainComplex A ℤ} (f : K ⟶ L) [∀ i, Epi (f.f i)] (n : ℤ)
     [K.IsStrictlyLE n] : L.IsStrictlyLE n :=
   (L.isStrictlyLE_iff n).2 fun i hi ↦ (K.isZero_of_isStrictlyLE n i hi).of_epi (f.f i)
 
-/-- The canonical truncation `K.truncGE a` of a complex strictly bounded above by `b` is still
-strictly bounded above by `b`: its terms are those of `K` in degrees `> a`, a quotient of `K.X a`
-in degree `a`, and zero below. -/
+/-- The canonical truncation {lean}`K.truncGE a` of a complex strictly bounded above by {lean}`b` is
+still strictly bounded above by {lean}`b`: its terms are those of {lean}`K` in degrees $`> a`, a
+quotient of {lean}`K.X a` in degree {lean}`a`, and zero below. -/
 instance isStrictlyLE_truncGE [HasZeroObject A] (K : CochainComplex A ℤ) [∀ i, K.HasHomology i]
     (a b : ℤ) [K.IsStrictlyLE b] : (K.truncGE a).IsStrictlyLE b := by
   rw [isStrictlyLE_iff]
@@ -105,16 +115,16 @@ section HomologyIsoKernel
 variable (K : CochainComplex A ℤ) (n : ℤ) [K.IsStrictlyGE n] [K.HasHomology n]
   [HasKernel (K.d n (n + 1))]
 
-/-- The cohomology in degree `n` of a cochain complex strictly bounded below by `n` is the kernel
-of its differential `K.d n (n + 1)`, as no differential enters degree `n`. -/
+/-- The cohomology in degree {lean}`n` of a cochain complex strictly bounded below by {lean}`n` is
+the kernel of its differential {lean}`K.d n (n + 1)`, as no differential enters degree {lean}`n`. -/
 noncomputable def homologyIsoKernel : K.homology n ≅ kernel (K.d n (n + 1)) :=
   (K.isoHomologyπ (n - 1) n (by simp)
       ((K.isZero_of_isStrictlyGE n (n - 1) (by omega)).eq_of_src _ _)).symm ≪≫
     (K.cyclesIsKernel n (n + 1) (by simp)).conePointUniqueUpToIso
       (t := KernelFork.ofι _ (kernel.condition _)) (kernelIsKernel _)
 
-/-- Under `CochainComplex.homologyIsoKernel`, the projection of the cycles onto the cohomology in
-degree `n` is the identification of the cycles with the kernel of `K.d n (n + 1)`. -/
+/-- Under {name}`CochainComplex.homologyIsoKernel`, the projection of the cycles onto the cohomology
+in degree {lean}`n` is the identification of the cycles with the kernel of {lean}`K.d n (n + 1)`. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_comp_homologyIsoKernel_hom :
     K.homologyπ n ≫ (K.homologyIsoKernel n).hom =
@@ -132,23 +142,23 @@ section Truncation
 
 variable [HasZeroObject A] (K : CochainComplex A ℤ) [∀ i, K.HasHomology i]
 
-/-- The canonical truncation `K.truncLE n` of a complex strictly bounded below by `n` is
-concentrated in degree `n`. -/
+/-- The canonical truncation {lean}`K.truncLE n` of a complex strictly bounded below by {lean}`n` is
+concentrated in degree {lean}`n`. -/
 lemma isZero_truncLE_X_of_ne (n : ℤ) [K.IsStrictlyGE n] (i : ℤ) (hi : i ≠ n) :
     IsZero ((K.truncLE n).X i) := by
   rcases lt_or_gt_of_ne hi with hi | hi
   · exact (K.truncLE n).isZero_of_isStrictlyGE n i hi
   · exact (K.truncLE n).isZero_of_isStrictlyLE n i hi
 
-/-- The cycles of the canonical truncation `K.truncLE n` in degree `n` are its whole degree `n`
-term, since its degree `n + 1` term vanishes. -/
+/-- The cycles of the canonical truncation {lean}`K.truncLE n` in degree {lean}`n` are its whole
+degree {lean}`n` term, since its degree $`n + 1` term vanishes. -/
 instance isIso_truncLE_iCycles (n : ℤ) : IsIso ((K.truncLE n).iCycles n) :=
   (K.truncLE n).isIso_iCycles n (n + 1) (by simp)
     (((K.truncLE n).isZero_of_isStrictlyLE n (n + 1) (by omega)).eq_of_tgt _ _)
 
-/-- The degree `n` term of the canonical truncation `K.truncLE n` of a complex strictly bounded
-below by `n` is the cohomology `K.homology n`: it is concentrated in degree `n`, and the
-truncation does not change the cohomology in degree `n`. -/
+/-- The degree {lean}`n` term of the canonical truncation {lean}`K.truncLE n` of a complex strictly
+bounded below by {lean}`n` is the cohomology {lean}`K.homology n`: it is concentrated in degree
+{lean}`n`, and the truncation does not change the cohomology in degree {lean}`n`. -/
 noncomputable def truncLEXIsoHomology (n : ℤ) [K.IsStrictlyGE n] :
     (K.truncLE n).X n ≅ K.homology n :=
   have := (K.truncLE n).isIso_homologyπ (n - 1) n (by simp)
@@ -156,15 +166,15 @@ noncomputable def truncLEXIsoHomology (n : ℤ) [K.IsStrictlyGE n] :
   (asIso ((K.truncLE n).iCycles n)).symm ≪≫ asIso ((K.truncLE n).homologyπ n) ≪≫
     asIso (HomologicalComplex.homologyMap (K.ιTruncLE n) n)
 
-/-- On cycles, `CochainComplex.truncLEXIsoHomology` is the projection to cohomology followed by
-the map induced on cohomology by the truncation morphism `K.ιTruncLE n`. -/
+/-- On cycles, {name}`CochainComplex.truncLEXIsoHomology` is the projection to cohomology followed
+by the map induced on cohomology by the truncation morphism {lean}`K.ιTruncLE n`. -/
 @[reassoc (attr := simp)]
 lemma iCycles_truncLEXIsoHomology_hom (n : ℤ) [K.IsStrictlyGE n] :
     (K.truncLE n).iCycles n ≫ (K.truncLEXIsoHomology n).hom =
       (K.truncLE n).homologyπ n ≫ HomologicalComplex.homologyMap (K.ιTruncLE n) n := by
   simp [truncLEXIsoHomology]
 
-/-- The isomorphism `CochainComplex.truncLEXIsoHomology` is natural. -/
+/-- The isomorphism {name}`CochainComplex.truncLEXIsoHomology` is natural. -/
 @[reassoc]
 lemma truncLEXIsoHomology_hom_naturality {L : CochainComplex A ℤ} [∀ i, L.HasHomology i]
     (φ : K ⟶ L) (n : ℤ) [K.IsStrictlyGE n] [L.IsStrictlyGE n] :
@@ -179,10 +189,12 @@ section TruncGETruncLE
 
 variable (A) [HasZeroObject A] [CategoryWithHomology A]
 
-/-- The degree `n` term of the canonical truncation `τ^{≤ n} τ^{≥ n} K` is the cohomology
-`K.homology n`, naturally in `K`: `K.truncGE n` is strictly bounded below by `n`, so this is
-`CochainComplex.truncLEXIsoHomology` for `K.truncGE n`, followed by the inverse of the map
-induced on cohomology in degree `n` by the projection `K ⟶ K.truncGE n`. -/
+/-- The degree {lean}`n` term of the canonical truncation $`\tau^{\le n} \tau^{\ge n} K` is the
+cohomology {name}`HomologicalComplex.homology` of $`K` in degree $`n`, naturally in $`K`:
+{name}`CochainComplex.truncGE` of $`K` at $`n` is strictly bounded below by {lean}`n`, so this is
+{name}`CochainComplex.truncLEXIsoHomology` for {name}`CochainComplex.truncGE` of $`K` at $`n`,
+followed by the inverse of the map induced on cohomology in degree {lean}`n` by the projection
+$`K \to \tau^{\ge n} K`. -/
 noncomputable def truncGETruncLEXIsoHomologyNatIso (n : ℤ) :
     (ComplexShape.embeddingUpIntGE n).truncGEFunctor A ⋙
         (ComplexShape.embeddingUpIntLE n).truncLEFunctor A ⋙
@@ -203,9 +215,9 @@ noncomputable def truncGETruncLEXIsoHomologyNatIso (n : ℤ) :
       congr 1
       exact πTruncGE_naturality f n
 
-/-- Followed by the map induced on cohomology by the projection `K ⟶ K.truncGE n`, the component
-of `CochainComplex.truncGETruncLEXIsoHomologyNatIso` at `K` is
-`CochainComplex.truncLEXIsoHomology` for `K.truncGE n`. -/
+/-- Followed by the map induced on cohomology by the projection {lean}`K ⟶ K.truncGE n`, the
+component of {name}`CochainComplex.truncGETruncLEXIsoHomologyNatIso` at {lean}`K` is
+{name}`CochainComplex.truncLEXIsoHomology` for {lean}`K.truncGE n`. -/
 @[reassoc (attr := simp)]
 lemma truncGETruncLEXIsoHomologyNatIso_hom_app_homologyMap_πTruncGE (n : ℤ)
     (K : CochainComplex A ℤ) :
@@ -220,13 +232,13 @@ section Abelian
 
 variable {C : Type*} [Category* C] [Abelian C] (K : CochainComplex C ℤ)
 
-/-- The cokernel of `K.truncLE n ⟶ K` is exact in degrees at most `n`. -/
+/-- The cokernel of {lean}`K.truncLE n ⟶ K` is exact in degrees at most {lean}`n`. -/
 instance isGE_shortComplexTruncLE_X₃ (n : ℤ) : (K.shortComplexTruncLE n).X₃.IsGE (n + 1) :=
   ((ComplexShape.Embedding.embeddingUpInt_areComplementary n (n + 1) rfl).isSupportedOutside₁_iff
     _).1 (K.shortComplexTruncLE_X₃_isSupportedOutside _)
 
-/-- The cokernel of `K.truncLE n ⟶ K`, a quotient of `K` in each degree, is strictly bounded
-below by any strict lower bound of `K`. -/
+/-- The cokernel of {lean}`K.truncLE n ⟶ K`, a quotient of {lean}`K` in each degree, is strictly
+bounded below by any strict lower bound of {lean}`K`. -/
 instance isStrictlyGE_shortComplexTruncLE_X₃ (m n : ℤ) [K.IsStrictlyGE m] :
     (K.shortComplexTruncLE n).X₃.IsStrictlyGE m := by
   rw [isStrictlyGE_iff]
@@ -235,15 +247,16 @@ instance isStrictlyGE_shortComplexTruncLE_X₃ (m n : ℤ) [K.IsStrictlyGE m] :
     (HomologicalComplex.eval C (ComplexShape.up ℤ) i)).epi_g
   exact IsZero.of_epi ((K.shortComplexTruncLE n).g.f i) (K.isZero_of_isStrictlyGE m i hi)
 
-/-- The inclusion `K.truncLE n ⟶ K` of the canonical truncation, the first map of
-`K.shortComplexTruncLE n`, is a quasi-isomorphism when `K` is exact in degrees `> n`. -/
+/-- The inclusion {lean}`K.truncLE n ⟶ K` of the canonical truncation, the first map of
+{lean}`K.shortComplexTruncLE n`, is a quasi-isomorphism when {lean}`K` is exact in degrees $`> n`.
+-/
 instance quasiIso_shortComplexTruncLE_f (n : ℤ) [K.IsLE n] :
     QuasiIso (K.shortComplexTruncLE n).f := by
   dsimp [HomologicalComplex.shortComplexTruncLE]
   exact (K.quasiIso_ιTruncLE_iff n).2 inferInstance
 
-/-- The cokernel of the inclusion `K.truncLE n ⟶ K` is a quotient of `K`, so it is strictly
-bounded above by any strict upper bound of `K`. -/
+/-- The cokernel of the inclusion {lean}`K.truncLE n ⟶ K` is a quotient of {lean}`K`, so it is
+strictly bounded above by any strict upper bound of {lean}`K`. -/
 instance isStrictlyLE_shortComplexTruncLE_X₃ (n b : ℤ) [K.IsStrictlyLE b] :
     (K.shortComplexTruncLE n).X₃.IsStrictlyLE b :=
   isStrictlyLE_of_epi (K := K) (K.shortComplexTruncLE n).g b

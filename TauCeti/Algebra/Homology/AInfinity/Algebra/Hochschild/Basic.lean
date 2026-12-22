@@ -15,11 +15,11 @@ set_option doc.verso true
 # The brace equation and the Hochschild differential of an $`A_\infty` algebra
 
 The suspended Hochschild cochains of a graded module $`A` in positive arities are the linear maps
-$`T^c(sA) \longrightarrow sA` from the reduced tensor coalgebra on the suspension to the suspension. They carry the
-brace $`F\{g\}` and the Gerstenhaber bracket $`[F, g]` of
-{module}`TauCeti.LinearAlgebra.TensorCoalgebra.Brace`. An $`A_\infty` structure on $`A` is such a cochain
-$`m`, its suspended Taylor map, of degree one, and the square-zero law $`b^2 = 0` for its bar
-differential $`b` is the brace equation $`m\{m\} = 0`
+$`T^c(sA) \longrightarrow sA` from the reduced tensor coalgebra on the suspension to the suspension.
+They carry the brace $`F\{g\}` and the Gerstenhaber bracket $`[F, g]` of
+{module}`TauCeti.LinearAlgebra.TensorCoalgebra.Brace`. An $`A_\infty` structure on $`A` is such a
+cochain $`m`, its suspended Taylor map, of degree one, and the square-zero law $`b^2 = 0` for its
+bar differential $`b` is the brace equation $`m\{m\} = 0`
 ({forward (full := TauCeti.AInfinityAlgebra.brace_taylor_taylor)}`AInfinityAlgebra.brace_taylor_taylor`;
 conversely
 {name (full := TauCeti.ReducedTensorWords.gradedCoderiv_comp_self_eq_zero_iff)}`ReducedTensorWords.gradedCoderiv_comp_self_eq_zero_iff`
@@ -48,8 +48,9 @@ the coaugmented tensor coalgebra.
 * {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_hochschildDifferential`: the Hochschild
   differential squares to zero.
 * {forward}`TauCeti.AInfinityAlgebra.brace_brace_sub_brace_brace_eq_hochschildDifferential`: the
-  pre-Lie identity $`m\{\psi\}\{\psi\} - m\{\psi\{\psi\}\} = \delta\psi\{\psi\} + \psi\{\delta\psi\} - \delta(\psi\{\psi\})` for a cochain $`\psi` of degree
-  zero.
+  pre-Lie identity
+  $`m\{\psi\}\{\psi\} - m\{\psi\{\psi\}\} = \delta\psi\{\psi\} + \psi\{\delta\psi\} - \delta(\psi\{\psi\})`
+  for a cochain $`\psi` of degree zero.
 
 ## References
 
@@ -79,8 +80,8 @@ theorem brace_taylor_taylor : brace (𝒜.grading.shift 1) 𝒜.taylor 𝒜.tayl
     odd_one).1 𝒜.bar_square_zero
 
 /-- The *Hochschild differential* $`d(F) = [m, F]` of a suspended Hochschild cochain {lean}`F` of
-degree {lean}`q`: the Gerstenhaber bracket with the suspended Taylor map {name}`m` of the $`A_\infty`
-algebra. -/
+degree {lean}`q`: the Gerstenhaber bracket with the suspended Taylor map {name}`m` of the
+$`A_\infty` algebra. -/
 noncomputable def hochschildDifferential (q : ℤ) (F : ReducedTensorWords R A →ₗ[R] A) :
     ReducedTensorWords R A →ₗ[R] A :=
   gerstenhaberBracket (𝒜.grading.shift 1) 1 q 𝒜.taylor F
@@ -188,8 +189,9 @@ theorem hochschildDifferential_gerstenhaberBracket {p q : ℤ}
     leibniz_gerstenhaberBracket (𝒜.taylor_isSuspension.isHomogeneous 𝒜.m_degree) hF hG
 
 /-- The pre-Lie identity for the Taylor map and a cochain {lean}`ψ` of degree zero, in terms of the
-Hochschild differential $`\delta`: $`m\{\psi\}\{\psi\} - m\{\psi\{\psi\}\} = \delta\psi\{\psi\} + \psi\{\delta\psi\} - \delta(\psi\{\psi\})`.  This is the
-identity behind Gerstenhaber's homotopy commutativity of the cup product. -/
+Hochschild differential $`\delta`:
+$`m\{\psi\}\{\psi\} - m\{\psi\{\psi\}\} = \delta\psi\{\psi\} + \psi\{\delta\psi\} - \delta(\psi\{\psi\})`.
+This is the identity behind Gerstenhaber's homotopy commutativity of the cup product. -/
 theorem brace_brace_sub_brace_brace_eq_hochschildDifferential
     {ψ : ReducedTensorWords R A →ₗ[R] A}
     (hψ : LinearMap.IsHomogeneous ψ (gradedPiece (𝒜.grading.shift 1))

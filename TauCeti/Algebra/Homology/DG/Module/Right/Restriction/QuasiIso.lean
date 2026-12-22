@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Cohomology
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Functor
 
+set_option doc.verso true
+
 /-!
 # Quasi-isomorphisms and restriction of scalars
 
@@ -21,7 +23,7 @@ The resulting morphism of localizers is the input for restriction on derived cat
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2--3 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2--3 and 6.
 -/
 
 public section

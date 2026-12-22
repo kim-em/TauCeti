@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Category
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology
 
+set_option doc.verso true
+
 /-!
 # Strict commutative DG span formality
 
@@ -18,9 +20,9 @@ use commutative coefficient rings.
 
 ## References
 
-* P. Deligne, P. Griffiths, J. Morgan and D. Sullivan, *Real homotopy theory of Kähler manifolds*,
+* P. Deligne, P. Griffiths, J. Morgan and D. Sullivan, _Real homotopy theory of Kähler manifolds_,
   Section4, Definition.
-* K. Hess, *Rational homotopy theory: a brief introduction*, Definition2.1.
+* K. Hess, _Rational homotopy theory: a brief introduction_, Definition2.1.
 -/
 
 public section
@@ -79,7 +81,7 @@ theorem isStrictCommFormal_zero (hcomm : ∀ {p q : ℤ} {a b : A}, a ∈ 𝒜 p
 
 /-- A graded-commutative DG algebra is strict commutative span formal as soon as it admits a DG
 morphism to its cohomology with zero differential sending each cycle to its own class: the span
-is formed by the identity of `A` and this morphism. -/
+is formed by the identity of {lean}`A` and this morphism. -/
 theorem isStrictCommFormal_of_apply_eq_mk {hA : IsDGAlgebra 𝒜 dA}
     (hcomm : ∀ {p q : ℤ} {a b : A}, a ∈ 𝒜 p → b ∈ 𝒜 q → a * b = (p * q).negOnePow • (b * a))
     (ψ : DGAlgHom hA (isDGAlgebra_zero hA.cohomologyGrading))

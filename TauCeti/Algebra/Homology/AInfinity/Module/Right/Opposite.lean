@@ -9,52 +9,58 @@ public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded
 import TauCeti.Data.Fin.Rev
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Multilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Left `A∞` modules as right `A∞` modules over the opposite algebra
+# Left $`A_\infty` modules as right $`A_\infty` modules over the opposite algebra
 
-Let `(B, d)` be an algebra with a linear map `d`, thought of as an ungraded differential algebra.
-Operations `m_{n+1} : B^{⊗ n} ⊗ M → M` with the algebra inputs on the left satisfy the relations
-of a left `A∞` module over `B` when the composites
-`m_{p+1}(b₁, …, b_p, m_{n-p+1}(b_{p+1}, …, bₙ, m))`, the differential terms and the product terms
-sum to zero. Reversing the order of the algebra inputs turns them into operations
-`m_{n+1}(m, c₁, …, cₙ) = m_{n+1}(unop cₙ, …, unop c₁, m)` with inputs in the opposite algebra
-`Bᵐᵒᵖ`, and these satisfy the relations of an ungraded `A∞` right module over `Bᵐᵒᵖ` with the
-differential `op ∘ d ∘ unop` (`TauCeti.UngradedAInfinityRightModule.ofLeft`). Each kind of term of
-the relations over `Bᵐᵒᵖ` is the corresponding term over `B` on the reversed tuple; for the product
-terms, reversing the tuple reverses the products, which `unop` turns back into products in `B`.
-These comparisons hold for any families of multilinear maps read on reversed inputs
-(`TauCeti.revOpFamily`), so they apply equally to the components of morphisms of left modules
-(`TauCeti.UngradedAInfinityRightModuleHom.ofLeft`).
+Let $`(B, d)` be an algebra with a linear map $`d`, thought of as an ungraded differential algebra.
+Operations $`m_{n+1} : B^{\otimes n} \otimes M \to M` with the algebra inputs on the left satisfy
+the relations of a left $`A_\infty` module over $`B` when the composites
+$`m_{p+1}(b_1, \ldots, b_p, m_{n-p+1}(b_{p+1}, \ldots, b_n, m))`, the differential terms and the
+product terms sum to zero. Reversing the order of the algebra inputs turns them into operations
+$`m_{n+1}(m, c_1, \ldots, c_n) = m_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), m)`
+with inputs in the opposite algebra $`B^{mop}`, and these satisfy the relations of an ungraded
+$`A_\infty` right module over $`B^{mop}` with the differential
+$`\operatorname{op} \circ d \circ \operatorname{unop}`
+({forward}`TauCeti.UngradedAInfinityRightModule.ofLeft`). Each kind of term of the relations over
+$`B^{mop}` is the corresponding term over $`B` on the reversed tuple; for the product terms,
+reversing the tuple reverses the products, which {name}`MulOpposite.unop` turns back into products
+in $`B`. These comparisons hold for any families of multilinear maps read on reversed inputs
+({forward}`TauCeti.revOpFamily`), so they apply equally to the components of morphisms of left
+modules
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Opposite")}`TauCeti.UngradedAInfinityRightModuleHom.ofLeft`).
 
-This is the form in which left modules arise in bordered Floer homology: a type `AA` bimodule is
+This is the form in which left modules arise in bordered Floer homology: a type $`AA` bimodule is
 right over both of its algebras, that is left over the opposite of one of them, and its box tensor
-product with a type `D` structure is a type `A` module, right over that algebra.
+product with a type $`D` structure is a type $`A` module, right over that algebra.
 
 ## Main definitions
 
-* `TauCeti.revOpFamily`: a family of multilinear maps in inputs from `B`, read on reversed,
-  unopposed inputs from `Bᵐᵒᵖ`.
-* `TauCeti.UngradedAInfinityRightModule.ofLeft`: a left `A∞` module over `B` as a right `A∞`
-  module over `Bᵐᵒᵖ`.
+* {forward}`TauCeti.revOpFamily`: a family of multilinear maps in inputs from $`B`, read on
+  reversed, unopposed inputs from $`B^{mop}`.
+* {forward}`TauCeti.UngradedAInfinityRightModule.ofLeft`: a left $`A_\infty` module over $`B` as a
+  right $`A_\infty` module over $`B^{mop}`.
 
 ## Main results
 
-* `TauCeti.sum_comp_op`: the composite terms over `Bᵐᵒᵖ` of one family after another are those
-  over `B` on the reversed tuple, still with the first family after the second, the two families
-  exchanging which block of inputs they receive.
-* `TauCeti.ungradedStasheffComp_op`, `TauCeti.ungradedStasheffDiff_op` and
-  `TauCeti.ungradedStasheffMul_op`: the terms of the relations of a right module over `Bᵐᵒᵖ` are
-  those of a left module over `B` on the reversed tuple.
-* `TauCeti.UngradedAInfinityRightModule.ofLeft_act`: the operations of the module over `Bᵐᵒᵖ`
-  are the left operations on the reversed, unopposed inputs.
+* {forward}`TauCeti.sum_comp_op`: the composite terms over $`B^{mop}` of one family after another
+  are those over $`B` on the reversed tuple, still with the first family after the second, the two
+  families exchanging which block of inputs they receive.
+* {forward}`TauCeti.ungradedStasheffComp_op`, {forward}`TauCeti.ungradedStasheffDiff_op` and
+  {forward}`TauCeti.ungradedStasheffMul_op`: the terms of the relations of a right module over
+  $`B^{mop}` are those of a left module over $`B` on the reversed tuple.
+* {forward}`TauCeti.UngradedAInfinityRightModule.ofLeft_act`: the operations of the module over
+  $`B^{mop}` are the left operations on the reversed, unopposed inputs.
 
 ## References
 
 * R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3 (box tensor products of type `AA`
-  bimodules with type `D` structures).
+  homology*, Geom. Topol. *19* (2015), 525–724,
+  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3 (box tensor products of type $`AA`
+  bimodules with type $`D` structures).
 -/
 
 public section
@@ -72,13 +78,14 @@ section Reversal
 variable {M₁ M₂ M₃ : Type*} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
   [AddCommGroup M₃] [Module R M₃]
 
-/-- The composite terms over `Bᵐᵒᵖ` of a family `F` after a family `G` are those over `B` on the
-reversed tuple, with the order of the inputs of the two families exchanged: if `F'` and `G'` are
-`F` and `G` read on reversed, unopposed inputs, then
-`∑_k F'_{n-k}(c_{k+1}, …, cₙ)(G'_k(c₁, …, c_k)(m))` is
-`∑_p F_p(b₁, …, b_p)(G_{n-p}(b_{p+1}, …, bₙ)(m))` with `bₗ = unop c_{n+1-l}`. For `F = G` the
-operations of a module these are its composite terms, and for one of them the components of a
-morphism, the composite terms of the relations of the morphism. -/
+/-- The composite terms over $`B^{mop}` of a family {lean}`F` after a family {lean}`G` are those
+over {lean}`B` on the reversed tuple, with the order of the inputs of the two families exchanged: if
+{lean}`F'` and {lean}`G'` are {lean}`F` and {lean}`G` read on reversed, unopposed inputs, then
+$`\sum_k F'_{n-k}(c_{k+1}, \ldots, c_n)(G'_k(c_1, \ldots, c_k)(m))` is
+$`\sum_p F_p(b_1, \ldots, b_p)(G_{n-p}(b_{p+1}, \ldots, b_n)(m))` with
+$`b_l = \operatorname{unop}(c_{n+1-l})`. For $`F = G` the operations of a module these are its
+composite terms, and for one of them the components of a morphism, the composite terms of the
+relations of the morphism. -/
 theorem sum_comp_op (F : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => B) (M₂ →ₗ[R] M₃))
     (F' : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => Bᵐᵒᵖ) (M₂ →ₗ[R] M₃))
     (hF : ∀ n c, F' n c = F n fun l => unop (c (Fin.rev l)))
@@ -104,7 +111,8 @@ variable {V : Type*} [AddCommGroup V] [Module R V]
 
 include hL
 
-/-- The differential terms over `Bᵐᵒᵖ` of a family are those over `B` on the reversed tuple. -/
+/-- The differential terms over $`B^{mop}` of a family are those over {lean}`B` on the reversed
+tuple. -/
 theorem ungradedStasheffDiff_op (dB : B →ₗ[R] B) (n : ℕ) (c : Fin n → Bᵐᵒᵖ) :
     ungradedStasheffDiff L' ((opLinearEquiv R).conj dB) n c =
       ungradedStasheffDiff L dB n (fun l => unop (c (Fin.rev l))) := by
@@ -114,7 +122,7 @@ theorem ungradedStasheffDiff_op (dB : B →ₗ[R] B) (n : ℕ) (c : Fin n → B�
   simp only [Fin.rev_rev, LinearEquiv.conj_apply_apply, coe_opLinearEquiv_symm, coe_opLinearEquiv,
     unop_op]
 
-/-- The product terms over `Bᵐᵒᵖ` of a family are those over `B` on the reversed tuple. -/
+/-- The product terms over $`B^{mop}` of a family are those over {lean}`B` on the reversed tuple. -/
 theorem ungradedStasheffMul_op (n : ℕ) (c : Fin n → Bᵐᵒᵖ) :
     ungradedStasheffMul L' n c = ungradedStasheffMul L n (fun l => unop (c (Fin.rev l))) := by
   cases n with
@@ -130,8 +138,8 @@ theorem ungradedStasheffMul_op (n : ℕ) (c : Fin n → Bᵐᵒᵖ) :
 
 end Reversal
 
-/-- The composite terms of the relations of a right module over `Bᵐᵒᵖ` are those of a left
-module over `B` on the reversed tuple. -/
+/-- The composite terms of the relations of a right module over $`B^{mop}` are those of a left
+module over {lean}`B` on the reversed tuple. -/
 theorem ungradedStasheffComp_op
     (L : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => B) (M →ₗ[R] M))
     (L' : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => Bᵐᵒᵖ) (M →ₗ[R] M))
@@ -142,10 +150,12 @@ theorem ungradedStasheffComp_op
   rw [ungradedStasheffComp_def]
   exact sum_comp_op L L' hL L L' hL n c m
 
-/-- A family of multilinear maps in inputs from `B`, **read on reversed, unopposed inputs** from
-`Bᵐᵒᵖ`: `revOpFamily L n (c₁, …, cₙ) = L n (unop cₙ, …, unop c₁)`
-(`TauCeti.revOpFamily_apply`). The operations of a left module over `B` read this way are those of
-a right module over `Bᵐᵒᵖ` (`TauCeti.UngradedAInfinityRightModule.ofLeft`). -/
+/-- A family of multilinear maps in inputs from {lean}`B`, *read on reversed, unopposed inputs* from
+$`B^{mop}`:
+$`\operatorname{revOpFamily}(L, n)(c_1, \ldots, c_n) = L(n)(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1))`
+({forward}`TauCeti.revOpFamily_apply`). The operations of a left module over {lean}`B` read this way
+are those of a right module over $`B^{mop}`
+({forward}`TauCeti.UngradedAInfinityRightModule.ofLeft`). -/
 noncomputable def revOpFamily {V : Type*} [AddCommGroup V] [Module R V]
     (L : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => B) V) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => Bᵐᵒᵖ) V :=
@@ -161,11 +171,14 @@ theorem revOpFamily_apply {V : Type*} [AddCommGroup V] [Module R V]
 
 variable (L : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => B) (M →ₗ[R] M))
 
-/-- **A left `A∞` module over `B` as a right `A∞` module over `Bᵐᵒᵖ`.** If operations
-`m_{n+1} : B^{⊗ n} ⊗ M → M` satisfy the relations of a left `A∞` module over `B` (the composites
-`m_{p+1}(b₁, …, b_p, m_{n-p+1}(b_{p+1}, …, bₙ, m))`, the differential terms and the product terms
-sum to zero), then `m_{n+1}(m, c₁, …, cₙ) = m_{n+1}(unop cₙ, …, unop c₁, m)` makes `M` an `A∞` right
-module over `Bᵐᵒᵖ`, with the differential `op ∘ d ∘ unop`. -/
+/-- *A left $`A_\infty` module over {lean}`B` as a right $`A_\infty` module over $`B^{mop}`.* If
+operations $`m_{n+1} : B^{\otimes n} \otimes M \to M` satisfy the relations of a left $`A_\infty`
+module over {lean}`B` (the composites
+$`m_{p+1}(b_1, \ldots, b_p, m_{n-p+1}(b_{p+1}, \ldots, b_n, m))`, the differential terms and the
+product terms sum to zero), then
+$`m_{n+1}(m, c_1, \ldots, c_n) = m_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), m)`
+makes {lean}`M` an $`A_\infty` right module over $`B^{mop}`, with the differential
+{forward_lean}`op ∘ d ∘ unop`. -/
 noncomputable def UngradedAInfinityRightModule.ofLeft {dB : B →ₗ[R] B}
     (hstasheff : ∀ (n : ℕ) (b : Fin n → B) (m : M),
       ∑ p : Fin (n + 1), L p (fun l => b ⟨l, by omega⟩)
@@ -178,8 +191,9 @@ noncomputable def UngradedAInfinityRightModule.ofLeft {dB : B →ₗ[R] B}
       (revOpFamily_apply L), ungradedStasheffMul_op _ _ (revOpFamily_apply L)]
     exact hstasheff n (fun l => unop (c (Fin.rev l))) m
 
-/-- The operation `m_{n+1}(·, c₁, …, cₙ)` of a left module over `B` seen as a right module over
-`Bᵐᵒᵖ` is the operation `m_{n+1}(unop cₙ, …, unop c₁, ·)` of the left module. -/
+/-- The operation $`m_{n+1}(\cdot, c_1, \ldots, c_n)` of a left module over {lean}`B` seen as a
+right module over $`B^{mop}` is the operation
+$`m_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)` of the left module. -/
 @[simp]
 theorem UngradedAInfinityRightModule.ofLeft_act {dB : B →ₗ[R] B}
     (hstasheff : ∀ (n : ℕ) (b : Fin n → B) (m : M),

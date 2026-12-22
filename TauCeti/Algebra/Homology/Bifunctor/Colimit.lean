@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.Homology.Bifunctor
 public import TauCeti.Algebra.Homology.TotalComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totalization of a bifunctor and colimits in the left variable
 
-Let `F : C₁ ⥤ C₂ ⥤ D` be a bifunctor and `K₂` a homological complex in `C₂`. Totalizing `F`
-against `K₂` gives a functor `K₁ ↦ mapBifunctor K₁ K₂ F c` on complexes in `C₁`. In degree `n`
-its value is the coproduct of the objects `F(K₁ₚ, K₂_q)` over the pairs `(p, q)` lying over `n`.
+Let $`F`, a functor from $`C_1` to the functors from $`C_2` to $`D`, be a bifunctor and $`K_2` a
+homological complex in $`C_2`. Totalizing $`F` against $`K_2` gives a functor
+$`K_1 \mapsto \operatorname{mapBifunctor}(K_1, K_2, F, c)` (see
+{name}`HomologicalComplex.mapBifunctor`) on complexes in $`C_1`. In degree $`n` its value is the
+coproduct of the objects $`F(K_{1p}, {K_2}_q)` over the pairs $`(p, q)` lying over $`n`.
 
-If every functor `F(-, X₂)` preserves colimits of shape `S`, then so does this totalization
-(`HomologicalComplex.preservesColimitsOfShape_map₂HomologicalComplex_flip_obj`): the
-totalization is the total complex of the double complex `F(K₁ₚ, K₂_q)`, and totalization sends a
-cocone of double complexes which is a colimit cocone in each bidegree to a colimit cocone
-(`CategoryTheory.Limits.Cocone.isColimitTotalComplexOfEval`).
+If every functor $`F(-, X_2)` preserves colimits of shape $`S`, then so does this totalization
+({forward}`HomologicalComplex.preservesColimitsOfShape_map₂HomologicalComplex_flip_obj`): the
+totalization is the total complex of the double complex $`F(K_{1p}, {K_2}_q)`, and totalization
+sends a cocone of double complexes which is a colimit cocone in each bidegree to a colimit cocone
+({name}`CategoryTheory.Limits.Cocone.isColimitTotalComplexOfEval`).
 
-For the tensor product of complexes this says that `- ⊗ L` commutes with every colimit that
-`- ⊗ X` commutes with for the objects `X` of `C`. This is how colimits of K-flat complexes are
-shown to be K-flat.
+For the tensor product of complexes this says that $`- \otimes L` commutes with every colimit that
+$`- \otimes X` commutes with for the objects $`X` of $`C`. This is how colimits of K-flat complexes
+are shown to be K-flat.
 -/
 
 public section
@@ -43,10 +48,10 @@ variable {C₁ C₂ D I₁ I₂ J : Type*} [Category* C₁] [Category* C₂] [Ca
   {S : Type*} [Category* S] [HasColimitsOfShape S C₁]
   [∀ X₂ : C₂, PreservesColimitsOfShape S (F.flip.obj X₂)]
 
-/-- Totalizing a bifunctor `F` against a fixed right complex preserves the colimits of shape
-`S` in the left variable, provided each functor `F(-, X₂)` does: the totalization is the total
-complex of the double complex `F(K₁ₚ, K₂_q)`, whose term `(p, q)` is the image of the term `p` of
-`K₁` under `F(-, K₂_q)`. -/
+/-- Totalizing a bifunctor {lean}`F` against a fixed right complex preserves the colimits of shape
+{lean}`S` in the left variable, provided each functor $`F(-, X_2)` does: the totalization is the
+total complex of the double complex $`F(K_{1p}, {K_2}_q)`, whose term $`(p, q)` is the image of the
+term $`p` of $`K_1` under $`F(-, {K_2}_q)`. -/
 instance preservesColimitsOfShape_map₂HomologicalComplex_flip_obj
     (K₂ : HomologicalComplex C₂ c₂) :
     PreservesColimitsOfShape S ((F.map₂HomologicalComplex c₁ c₂ c).flip.obj K₂) :=

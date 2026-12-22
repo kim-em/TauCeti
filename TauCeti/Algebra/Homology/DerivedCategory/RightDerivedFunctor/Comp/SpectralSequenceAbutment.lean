@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Comp.Basic
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Comp.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abutment of the spectral sequence of a composite of right derived functors
 
-Let `F : C ⥤ D` and `G : D ⥤ E` be additive functors between abelian categories with
+Let $`F \colon C \to D` and $`G \colon D \to E` be additive functors between abelian categories with
 K-injective replacements. The spectral sequence of the composite,
-`E₂^{p,q} = RᵖG(RᵠF(X)) ⇒ H^{p+q}(RG(RF(X[0])))`
-(`CategoryTheory.Functor.rightDerivedCompSpectralSequence`), abuts to the right derived functors
-of the composite when `F` sends K-injective complexes to K-injective complexes:
-the abutment in degree `n` is `Rⁿ(F ⋙ G)(X)`, naturally in `X`
-(`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIso`). This is the abutment
-identification `CategoryTheory.Functor.rightDerivedSpectralObjectAbutmentIso` of the truncation
-spectral object for `H = H⁰ ∘ RG`, applied to the composite isomorphism
-`Rⁿ(F ⋙ G)(X) ≅ Hⁿ(RG(RF(X[0])))` (`CategoryTheory.Functor.rightDerivedCompHomologyIso`).
+$`E_2^{p,q} = R^pG(R^qF(X)) \Rightarrow H^{p+q}(RG(RF(X[0])))`
+({name}`CategoryTheory.Functor.rightDerivedCompSpectralSequence`), abuts to the right derived
+functors of the composite when $`F` sends K-injective complexes to K-injective complexes: the
+abutment in degree $`n` is $`R^n(F \ggg G)(X)`, naturally in $`X`
+({forward}`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIso`). This is the abutment
+identification {name}`CategoryTheory.Functor.rightDerivedSpectralObjectAbutmentIso` of the
+truncation spectral object for $`H = H^0 \circ RG`, applied to the composite isomorphism
+$`R^n(F \ggg G)(X) \cong H^n(RG(RF(X[0])))`
+({name}`CategoryTheory.Functor.rightDerivedCompHomologyIso`).
 
-The hypothesis holds when `F` is right adjoint to a functor preserving finite limits
-(`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction`). For the direct
-images `f_*`, `g_*` of sheaves along morphisms of sites, whose inverse images are exact, this is
-the relative Leray spectral sequence `Rᵖg_* Rᵠf_* F ⇒ R^{p+q}(g ∘ f)_* F`.
+The hypothesis holds when $`F` is right adjoint to a functor preserving finite limits
+({forward}`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction`). For the
+direct images $`f_*`, $`g_*` of sheaves along morphisms of sites, whose inverse images are exact,
+this is the relative Leray spectral sequence
+$`R^p g_* R^q f_* F \Rightarrow R^{p+q}(g \circ f)_* F`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIso`: the abutment in degree `n`
-  is `Rⁿ(F ⋙ G)(X)`, with its naturality
-  `rightDerivedCompSpectralObjectAbutmentIso_hom_naturality`.
-* `CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction`: the same for a
-  right adjoint `F` whose left adjoint preserves finite limits.
+* {forward}`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIso`: the abutment in
+  degree $`n` is $`R^n(F \ggg G)(X)`, with its naturality
+  {forward (full := CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIso_hom_naturality)}`rightDerivedCompSpectralObjectAbutmentIso_hom_naturality`.
+* {forward}`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction`: the same
+  for a right adjoint $`F` whose left adjoint preserves finite limits.
 
 ## References
 
@@ -56,11 +61,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasInjectiveResolutions C]
   {E : Type u''} [Category.{v''} E] [Abelian E] [HasDerivedCategory.{w''} E]
   (F : C ⥤ D) [F.Additive] (G : D ⥤ E) [G.Additive]
 
-/-- If `F` sends K-injective complexes to K-injective complexes, the abutment in degree `n` of
-the spectral sequence `RᵖG(RᵠF(X)) ⇒ H^{p+q}(RG(RF(X[0])))` of a composite is `Rⁿ(F ⋙ G)(X)`.
-The `n`th shift of `H⁰ ∘ RG` (for the composite shift sequence) is `RG ⋙ homologyFunctor E n`
-by definition, so the inverse of `rightDerivedCompHomologyIso` identifies it with `Rⁿ(F ⋙ G)` on
-`RF(X[0])`. -/
+/-- If {lean}`F` sends K-injective complexes to K-injective complexes, the abutment in degree
+{lean}`n` of the spectral sequence $`R^pG(R^qF(X)) \Rightarrow H^{p+q}(RG(RF(X[0])))` of a composite
+is $`R^n(F \ggg G)(X)`. The {lean}`n`th shift of $`H^0 \circ RG` (for the composite shift sequence)
+is $`RG \ggg \operatorname{homologyFunctor}(E, n)` by definition, so the inverse of
+{name}`rightDerivedCompHomologyIso` identifies it with $`R^n(F \ggg G)` on $`RF(X[0])`. -/
 noncomputable def rightDerivedCompSpectralObjectAbutmentIso
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
       CochainComplex.IsKInjective ((F.mapHomologicalComplex (.up ℤ)).obj I)) (X : C) (n : ℕ) :
@@ -68,9 +73,10 @@ noncomputable def rightDerivedCompSpectralObjectAbutmentIso
   F.rightDerivedSpectralObjectAbutmentIso (H := G.rightDerivedFunctor ⋙ homologyFunctor E 0) X n
     (F.rightDerivedCompHomologyIso G hF n).symm
 
-/-- The identification of the abutment with `Rⁿ(F ⋙ G)(X)` is the identification of the
-abutment of the truncation spectral object with `(H⁰ ∘ RG).shift n (RF(X[0]))`, which is
-`Hⁿ(RG(RF(X[0])))`, followed by the inverse of `rightDerivedCompHomologyIso`. -/
+/-- The identification of the abutment with $`R^n(F \ggg G)(X)` is the identification of the
+abutment of the truncation spectral object with the $`n`th shift of $`H^0 \circ RG` evaluated at
+$`RF(X[0])`, which is $`H^n(RG(RF(X[0])))`, followed by the inverse of
+{name}`rightDerivedCompHomologyIso`. -/
 lemma rightDerivedCompSpectralObjectAbutmentIso_hom
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
       CochainComplex.IsKInjective ((F.mapHomologicalComplex (.up ℤ)).obj I)) (X : C) (n : ℕ) :
@@ -81,7 +87,7 @@ lemma rightDerivedCompSpectralObjectAbutmentIso_hom
         (F.rightDerivedCompHomologyIso G hF n).inv.app X :=
   F.rightDerivedSpectralObjectAbutmentIso_hom X n _
 
-/-- The identification of the abutment with `Rⁿ(F ⋙ G)(X)` is natural in `X`. -/
+/-- The identification of the abutment with $`R^n(F \ggg G)(X)` is natural in {lean}`X`. -/
 @[reassoc]
 lemma rightDerivedCompSpectralObjectAbutmentIso_hom_naturality
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
@@ -96,18 +102,21 @@ lemma rightDerivedCompSpectralObjectAbutmentIso_hom_naturality
     (H := G.rightDerivedFunctor ⋙ homologyFunctor E 0) f n
     (F.rightDerivedCompHomologyIso G hF n).symm
 
-/-- If `F` is right adjoint to a functor preserving finite limits, the abutment in degree `n` of
-the spectral sequence `RᵖG(RᵠF(X)) ⇒ H^{p+q}(RG(RF(X[0])))` of a composite is `Rⁿ(F ⋙ G)(X)`.
-For direct images of sheaves this is the abutment `R^{p+q}(g ∘ f)_* F` of the relative Leray
-spectral sequence. -/
+/-- If {lean}`F` is right adjoint to a functor preserving finite limits, the abutment in degree
+{lean}`n` of the spectral sequence $`R^pG(R^qF(X)) \Rightarrow H^{p+q}(RG(RF(X[0])))` of a composite
+is $`R^n(F \ggg G)(X)`. For direct images of sheaves this is the abutment $`R^{p+q}(g \circ f)_* F`
+of the relative Leray spectral sequence. -/
 noncomputable def rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction {L : D ⥤ C}
     (adj : L ⊣ F) [PreservesFiniteLimits L] (X : C) (n : ℕ) :
     (rightDerivedCompSpectralObject F G X).abutment n ≅ ((F ⋙ G).rightDerived n).obj X :=
   F.rightDerivedCompSpectralObjectAbutmentIso G
     (fun I _ ↦ CochainComplex.isKInjective_map_of_adjunction adj I) X n
 
-/-- The abutment identification for a right adjoint `F` is
-`rightDerivedCompSpectralObjectAbutmentIso`, so its `_hom` and naturality lemmas apply to it. -/
+/-- The abutment identification for a right adjoint {lean}`F` is
+{name}`rightDerivedCompSpectralObjectAbutmentIso`, so its lemmas
+{name}`rightDerivedCompSpectralObjectAbutmentIso_hom` and
+{name}`rightDerivedCompSpectralObjectAbutmentIso_hom_naturality` apply to it.
+-/
 lemma rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction_eq {L : D ⥤ C} (adj : L ⊣ F)
     [PreservesFiniteLimits L] (X : C) (n : ℕ) :
     F.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction G adj X n =

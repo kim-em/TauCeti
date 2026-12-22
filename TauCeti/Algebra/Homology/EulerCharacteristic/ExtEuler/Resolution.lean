@@ -9,53 +9,56 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Descent
 public import TauCeti.CategoryTheory.Exact.Projective
 public import TauCeti.CategoryTheory.Exact.Resolution.HasFiniteResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ext-Euler characteristic from a finite projective resolution
 
-Let `C` be a `k`-linear abelian category. A finite projective resolution
+Let $`C` be a $`k`-linear abelian category. A finite projective resolution
 
-```text
-0 ⟶ Pₙ ⟶ ⋯ ⟶ P₁ ⟶ P₀ ⟶ X ⟶ 0
+$$`0 \longrightarrow P_n \longrightarrow \cdots \longrightarrow P_1 \longrightarrow P_0 \longrightarrow X \longrightarrow 0`
+
+computes the Ext-Euler characteristic against $`Y` as the alternating Hom dimension
+
 ```
-
-computes the Ext-Euler characteristic against `Y` as the alternating Hom dimension
-
-```text
 χ(X, Y) = ∑ i, (-1)ⁱ dimₖ Hom(Pᵢ, Y).
 ```
 
-The hypotheses are conditions on the object property `P` along which the resolution is taken:
-every object satisfying `P` is projective and has a finite-dimensional Hom space into `Y`.
-Projectivity makes the higher `Ext` groups of the resolving terms vanish, and bounds the
-projective dimension of `X` by the length of the resolution. The long exact Ext sequence then
-proves, from the far end of the resolution towards `X`, both that `(X, Y)` is Euler-admissible
-and that the displayed formula holds.
+The hypotheses are conditions on the object property $`P` along which the resolution is taken: every
+object satisfying $`P` is projective and has a finite-dimensional Hom space into $`Y`. Projectivity
+makes the higher $`\operatorname{Ext}` groups of the resolving terms vanish, and bounds the
+projective dimension of $`X` by the length of the resolution. The long exact Ext sequence then
+proves, from the far end of the resolution towards $`X`, both that $`(X, Y)` is Euler-admissible and
+that the displayed formula holds.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.FiniteResolution.homEuler`: the alternating Hom dimension of the terms
-  of a finite resolution.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.homEuler`: the alternating Hom dimension of the
+  terms of a finite resolution.
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.hasProjectiveDimensionLT`: a finite resolution by
-  projectives bounds the projective dimension of the resolved object by its length.
-* `TauCeti.ExactStructure.FiniteResolution.isExtBoundedBy`: a finite resolution by projectives
-  makes the `Ext` groups vanish from degree `r.length + 1` on.
-* `TauCeti.ExactStructure.FiniteResolution.isExtFinite`: `Ext`-finiteness propagates along a
-  finite resolution from its resolving terms to the resolved object. Together with the previous
-  result it gives `TauCeti.ExactStructure.FiniteResolution.isEulerAdmissible`.
-* `TauCeti.ExactStructure.FiniteResolution.extEuler_eq_homEuler`: the Ext-Euler characteristic of
-  a pair resolved by a Hom-finite finite projective resolution is the alternating Hom dimension of
-  that resolution.
-* `TauCeti.ExactStructure.FiniteResolution.homEuler_eq_homEuler`: any two finite resolutions of
-  `X`, along object properties consisting of projectives with finite-dimensional Hom spaces into
-  `Y`, have the same alternating Hom dimension.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.hasProjectiveDimensionLT`: a finite resolution
+  by projectives bounds the projective dimension of the resolved object by its length.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isExtBoundedBy`: a finite resolution by
+  projectives makes the $`\operatorname{Ext}` groups vanish from degree
+  $`\operatorname{length}(r) + 1` on.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isExtFinite`: $`\operatorname{Ext}`-finiteness
+  propagates along a finite resolution from its resolving terms to the resolved object. Together
+  with the previous result it gives
+  {forward}`TauCeti.ExactStructure.FiniteResolution.isEulerAdmissible`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.extEuler_eq_homEuler`: the Ext-Euler
+  characteristic of a pair resolved by a Hom-finite finite projective resolution is the alternating
+  Hom dimension of that resolution.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.homEuler_eq_homEuler`: any two finite
+  resolutions of $`X`, along object properties consisting of projectives with finite-dimensional Hom
+  spaces into $`Y`, have the same alternating Hom dimension.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7, for the long
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7, for the long
   exact Ext sequence and computation of Ext by projective resolutions.
 * Ibrahim Assem, Daniel Simson, and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras, Volume 1*, Chapter III, Proposition 3.13, for the resulting Euler-form
@@ -80,12 +83,12 @@ section HomEuler
 
 variable {E : ExactStructure C} {P : ObjectProperty C} {X Y : C}
 
-/-- The alternating Hom dimension of a finite resolution against `Y`:
-`dim Hom(P₀,Y) - dim Hom(P₁,Y) + ⋯ + (-1)ⁿ dim Hom(Pₙ,Y)`.
+/-- The alternating Hom dimension of a finite resolution against {lean}`Y`:
+$`\dim \operatorname{Hom}(P_0,Y) - \dim \operatorname{Hom}(P_1,Y) + \cdots + (-1)^n \dim \operatorname{Hom}(P_n,Y)`.
 
-As with `TauCeti.truncatedExtEuler`, this definition is total: `Module.finrank` has its usual
-zero fallback when a Hom space is not finite-dimensional. The theorems below assume Hom-finiteness,
-so every summand there is an actual dimension. -/
+As with {name}`TauCeti.truncatedExtEuler`, this definition is total: {name}`Module.finrank` has its
+usual zero fallback when a Hom space is not finite-dimensional. The theorems below assume
+Hom-finiteness, so every summand there is an actual dimension. -/
 noncomputable def homEuler (k : Type t) [Field k] [Linear k C] (Y : C) {X : C}
     (r : E.FiniteResolution P X) : ℤ :=
   r.foldAlternating fun Z _ ↦ (Module.finrank k (Z ⟶ Y) : ℤ)
@@ -121,18 +124,19 @@ section HasExt
 
 variable [HasExt.{w} C] {P : ObjectProperty C} {X Y : C}
 
-/-- The `Ext` groups out of an object with a finite projective resolution vanish from degree
-`r.length + 1` on. Only projectivity of the `P`-objects is used; no Hom-finiteness is needed. -/
+/-- The {name}`Ext` groups out of an object with a finite projective resolution vanish from degree
+{lean}`r.length + 1` on. Only projectivity of the {lean}`P`-objects is used; no Hom-finiteness is
+needed. -/
 theorem isExtBoundedBy (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hproj : P ≤ (ExactStructure.abelian C).isProjective) :
     IsExtBoundedBy.{w} X Y (r.length + 1) :=
   have := r.hasProjectiveDimensionLT hproj
   ⟨fun _ hn ↦ HasProjectiveDimensionLT.subsingleton X (r.length + 1) _ hn Y⟩
 
-/-- `Ext`-finiteness propagates along a finite resolution: if every `P`-object has
-finite-dimensional `Ext` groups into `Y`, then so does the resolved object. Projectivity plays no
-role here; the projective case is the one used by
-`TauCeti.ExactStructure.FiniteResolution.isEulerAdmissible`. -/
+/-- {name}`Ext`-finiteness propagates along a finite resolution: if every {lean}`P`-object has
+finite-dimensional {name}`Ext` groups into {lean}`Y`, then so does the resolved object. Projectivity
+plays no role here; the projective case is the one used by
+{forward}`TauCeti.ExactStructure.FiniteResolution.isEulerAdmissible`. -/
 theorem isExtFinite (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hfinite : ∀ Z, P Z → IsExtFinite.{w} k Z Y) :
     IsExtFinite.{w} k X Y := by
@@ -142,7 +146,7 @@ theorem isExtFinite (r : (ExactStructure.abelian C).FiniteResolution P X)
       exact ih.of_shortExact₃' ((ExactStructure.abelian_conflation _).mp hp) (hfinite Q hQ)
 
 /-- A finite resolution along an object property whose objects are projective and have
-finite-dimensional Hom spaces into `Y` makes the resolved pair `(X,Y)` Euler-admissible. -/
+finite-dimensional Hom spaces into {lean}`Y` makes the resolved pair $`(X,Y)` Euler-admissible. -/
 theorem isEulerAdmissible (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hproj : P ≤ (ExactStructure.abelian C).isProjective)
     (hHom : ∀ Z, P Z → FiniteDimensional k (Z ⟶ Y)) :
@@ -153,9 +157,10 @@ theorem isEulerAdmissible (r : (ExactStructure.abelian C).FiniteResolution P X)
       exact isExtFinite_of_projective k Z Y,
     (r.isExtBoundedBy (Y := Y) hproj).isExtBounded⟩
 
-/-- **Finite-projective-resolution formula for the Ext-Euler characteristic.** The value of
-`χ(X,Y)` is the alternating sum of the dimensions of `Hom(Pᵢ,Y)` along any finite `P`-resolution
-of `X`, provided the `P`-objects are projective and those Hom spaces are finite-dimensional. -/
+/-- *Finite-projective-resolution formula for the Ext-Euler characteristic.* The value of
+$`\chi(X,Y)` is the alternating sum of the dimensions of $`\operatorname{Hom}(P_i,Y)` along any
+finite {lean}`P`-resolution of {lean}`X`, provided the {lean}`P`-objects are projective and those
+Hom spaces are finite-dimensional. -/
 theorem extEuler_eq_homEuler
     (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hproj : P ≤ (ExactStructure.abelian C).isProjective)
@@ -181,8 +186,9 @@ end HasExt
 
 variable {P : ObjectProperty C} {X Y : C}
 
-/-- The alternating Hom dimension is the same along any two finite resolutions of `X` taken along
-object properties whose objects are projective and have finite-dimensional Hom spaces into `Y`. -/
+/-- The alternating Hom dimension is the same along any two finite resolutions of {lean}`X` taken
+along object properties whose objects are projective and have finite-dimensional Hom spaces into
+{lean}`Y`. -/
 theorem homEuler_eq_homEuler {P' : ObjectProperty C}
     (r : (ExactStructure.abelian C).FiniteResolution P X)
     (s : (ExactStructure.abelian C).FiniteResolution P' X)

@@ -15,17 +15,20 @@ public import TauCeti.LinearAlgebra.TensorCoalgebra.Primitives
 public import TauCeti.LinearAlgebra.TensorPower.Basic
 import TauCeti.LinearAlgebra.TensorAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Contracting the cobar construction of the cofree tensor coalgebra
 
-For a `ℤ`-graded module `(A, G)` over a commutative ring `R`, the reduced tensor coalgebra `Tᶜ(sA)`
-with reduced deconcatenation and zero differential induces `δ₀` on `Ω Tᶜ(sA)`.  We construct an
-explicit homogeneous special contraction of `(Ω⁺ Tᶜ(sA), δ₀)` onto `(A, 0)`.
+For a $`\mathbb{Z}`-graded module $`(A, G)` over a commutative ring $`R`, the reduced tensor
+coalgebra $`T^c(sA)` with reduced deconcatenation and zero differential induces $`\delta_0` on
+$`\Omega T^c(sA)`. We construct an explicit homogeneous special contraction of
+$`(\Omega^+ T^c(sA), \delta_0)` onto $`(A, 0)`.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Springer (2012), Section 2.2.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Contemp. Math. 406 (2006), §4.
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Springer (2012), Section 2.2.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Contemp. Math. 406 (2006), §4.
 -/
 
 public section
@@ -66,7 +69,7 @@ private theorem koszulTwistAlgEquiv_ι (c : RTW R A) :
   rw [InternalGrading.koszulTwistAlgEquiv_apply, koszulTwist_tensorAlgebraPiece_ι,
     koszulTwist_shift]; simp
 
-/-- `Tᶜ(sA)` with reduced deconcatenation and zero differential is a noncounital DG coalgebra. -/
+/-- $`T^c(sA)` with reduced deconcatenation and zero differential is a noncounital DG coalgebra. -/
 theorem isNonCounitalDGCoalgebra_reducedTensorWords_zero :
     IsNonCounitalDGCoalgebra (grading (G.shift 1)) (deconcatenation R A)
       (0 : Module.End R (ReducedTensorWords R A)) where
@@ -74,7 +77,8 @@ theorem isNonCounitalDGCoalgebra_reducedTensorWords_zero :
   isHomogeneous_comul := ReducedTensorWords.isHomogeneous_deconcatenation _
   map_mem _ := zero_mem _; sq_zero _ := rfl; comul_differential := by ext x; simp
 
-/-- The unperturbed cobar differential `δ₀` on `Ω Tᶜ(sA)` (zero internal differential). -/
+/-- The unperturbed cobar differential $`\delta_0` on $`\Omega T^c(sA)` (zero internal
+differential). -/
 noncomputable def cobarDeconcatDifferential :
     Module.End R (TensorAlgebra R (ReducedTensorWords R A)) :=
   cobarDifferential (grading (G.shift 1)) (deconcatenation R A) 0
@@ -99,7 +103,8 @@ theorem cobarDeconcatDifferential_mul (x y : TensorAlgebra R (ReducedTensorWords
     cobarDeconcatDifferential G ∘ₗ cobarDeconcatDifferential G = 0 := LinearMap.ext fun x ↦
   (isNonCounitalDGCoalgebra_reducedTensorWords_zero G).cobarDifferential_cobarDifferential x
 
-/-- The canonical inclusion `A →ₗ Ω Tᶜ(sA)`, sending `a` to `(-1) ^ |sa| s⁻¹ [a]`. -/
+/-- The canonical inclusion (a linear map from $`A` to $`\Omega T^c(sA)`), sending $`a` to
+$`(-1)^{|sa|} s^{-1}[a]`. -/
 noncomputable def cobarTensorIncl : A →ₗ[R] TensorAlgebra R (ReducedTensorWords R A) :=
   ι R ∘ₗ ofLetter R A ∘ₗ (G.shift 1).koszulTwist 1
 
@@ -114,7 +119,8 @@ theorem isHomogeneous_cobarTensorIncl :
     rw [shift_piece, grading_piece]; exact ReducedTensorWords.ofLetter_mem_gradedPiece
       (G.shift 1) ((G.shift 1).koszulTwist_mem_piece (by simpa [shift_piece] using ha) 1)
 
-/-- The canonical projection `Ω Tᶜ(sA) →ₗ A` onto single-letter words of tensor length one. -/
+/-- The canonical projection (a linear map from $`\Omega T^c(sA)` to $`A`) onto single-letter words
+of tensor length one. -/
 noncomputable def cobarTensorProj : TensorAlgebra R (ReducedTensorWords R A) →ₗ[R] A :=
   (G.shift 1).koszulTwist 1 ∘ₗ letter R A ∘ₗ
     (TensorPower.oneEquiv R (ReducedTensorWords R A)).toLinearMap ∘ₗ tensorPowerProjection 1
@@ -167,8 +173,8 @@ private noncomputable def cobarTensorHomotopyComp :
           (TensorPower.oneEquiv R _).toLinearMap ∘ₗ _root_.TensorPower.splitAt R _ 2 1 (by omega))
       _root_.TensorPower.toTensorAlgebra ∘ₗ _root_.TensorPower.splitAt R _ (k + 2) 2 (by omega)
 
-/-- The unperturbed contracting homotopy on `Ω Tᶜ(sA)`, joining the first two factors when the
-first is a single letter. -/
+/-- The unperturbed contracting homotopy on $`\Omega T^c(sA)`, joining the first two factors when
+the first is a single letter. -/
 noncomputable def cobarTensorHomotopy :
     Module.End R (TensorAlgebra R (ReducedTensorWords R A)) :=
   DirectSum.toModule R ℕ (TensorAlgebra R (ReducedTensorWords R A)) (cobarTensorHomotopyComp G) ∘ₗ
@@ -387,7 +393,7 @@ private theorem cobarDeconcatDifferential_homotopy_eq {z : ΩT R A}
     (fun a ↦ cobarHomotopyDefect_ι_ofLetter_mul G a _)
     (fun a w ↦ cobarHomotopyDefect_ι_prepend_mul G a w _)) (x 0)
 
-/-- The unperturbed cobar differential `δ₀` restricted to `Ω⁺ Tᶜ(sA)`. -/
+/-- The unperturbed cobar differential $`\delta_0` restricted to $`\Omega^+ T^c(sA)`. -/
 noncomputable def cobarDeconcatReducedDifferential :
     Module.End R hC.cobarAugmentation.augmentationIdeal.toSubmodule :=
   (cobarDeconcatDifferential G).restrict fun x _ ↦
@@ -402,7 +408,7 @@ noncomputable def cobarDeconcatReducedDifferential :
     hC.cobarDeconcatReducedDifferential ∘ₗ hC.cobarDeconcatReducedDifferential = 0 :=
   LinearMap.ext fun x ↦ Subtype.ext (LinearMap.congr_fun (cobarDeconcatDifferential_comp_self G) x)
 
-/-- **The unperturbed bar--cobar contraction** of `(Ω⁺ Tᶜ(sA), δ₀)` onto `(A, 0)`. -/
+/-- *The unperturbed bar--cobar contraction* of $`(\Omega^+ T^c(sA), \delta_0)` onto $`(A, 0)`. -/
 noncomputable def cobarUnperturbedContraction :
     LinearSpecialContraction hC.cobarDeconcatReducedDifferential (0 : Module.End R A) where
   incl := (cobarTensorIncl G).codRestrict _ fun _ ↦ by

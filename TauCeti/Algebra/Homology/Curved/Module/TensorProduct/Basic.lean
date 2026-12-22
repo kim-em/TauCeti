@@ -9,63 +9,69 @@ public import TauCeti.Algebra.Homology.Curved.Module.Defs
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Defs
 public import TauCeti.Algebra.Homology.DG.Module.TensorProduct.Complex
 public import TauCeti.LinearAlgebra.LinearMap.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced tensor complexes of curved DG modules
 
-Let `(A, d, w)` be a curved differential graded algebra, with its curvature stored in the
-right-module convention `d (d a) = a * w - w * a`. Let `M` be a curved right module, so
-`dM (dM m) = m * w`, and let `N` be a curved left module, so `dN (dN n) = -(w • n)`. Neither has
-cohomology in general. Their ordinary balanced tensor product `M ⊗_A N` carries the signed
-differential
+Let $`(A, d, w)` be a curved differential graded algebra, with its curvature stored in the
+right-module convention $`d(d(a)) = a \cdot w - w \cdot a`. Let $`M` be a curved right module, so
+$`\operatorname{dM}(\operatorname{dM}(m)) = m \cdot w`, and let $`N` be a curved left module, so
+$`\operatorname{dN}(\operatorname{dN}(n)) = -(w \cdot n)`. Neither has cohomology in general. Their
+ordinary balanced tensor product $`M \otimes_A N` carries the signed differential
 
-`d (m ⊗ n) = dM m ⊗ n + (-1) ^ |m| • m ⊗ dN n`,
+$`d(m \otimes n) = \operatorname{dM}(m) \otimes n + (-1)^{|m|} \cdot m \otimes \operatorname{dN}(n)`,
 
-which is balanced because `dM` and `dN` obey the graded Leibniz rules for the same algebra
-differential. The mixed terms of its square cancel, so
+which is balanced because $`\operatorname{dM}` and $`\operatorname{dN}` obey the graded Leibniz
+rules for the same algebra differential. The mixed terms of its square cancel, so
 
-`d (d (m ⊗ n)) = m * w ⊗ n - m ⊗ w • n = 0`:
+$`d(d(m \otimes n)) = m \cdot w \otimes n - m \otimes w \cdot n = 0`:
 
-the two curvature actions cancel across the balanced tensor product. Hence `M ⊗_A N` is an
+the two curvature actions cancel across the balanced tensor product. Hence $`M \otimes_A N` is an
 ordinary cochain complex of ground-ring modules. The cancellation uses both the handedness and the
 sign of the left-module curvature equation: for a left module satisfying the right-module square
-`dN (dN n) = w • n`, the square of the tensor differential would be `2 • (m ⊗ w • n)`.
+$`\operatorname{dN}(\operatorname{dN}(n)) = w \cdot n`, the square of the tensor differential would
+be $`2 \cdot (m \otimes w \cdot n)`.
 
 The differential is the Leibniz-rule tensor differential
-`TauCeti.BalancedTensorProduct.leibnizDifferential` that also underlies the tensor complex of DG
-modules. At curvature zero, for DG modules regarded as curved modules, it is the DG tensor
-differential (`TauCeti.BalancedTensorProduct.curvedDifferential_eq_differential`). The
+{name}`TauCeti.BalancedTensorProduct.leibnizDifferential` that also underlies the tensor complex of
+DG modules. At curvature zero, for DG modules regarded as curved modules, it is the DG tensor
+differential ({forward}`TauCeti.BalancedTensorProduct.curvedDifferential_eq_differential`). The
 construction is underived and needs no flatness hypothesis.
 
 Closed maps of curved modules, that is equivariant degree-zero maps commuting with the
-differentials, induce maps of balanced tensor complexes, functorially. An odd homotopy `k` in the
-right factor, an equivariant map of degree `-1` with `f₁ - f₂ = dM' ∘ k + k ∘ dM`, gives the chain
-homotopy `k ⊗ g`; no Koszul sign is needed because `k` acts on the left tensor factor.
+differentials, induce maps of balanced tensor complexes, functorially. An odd homotopy $`k` in the
+right factor, an equivariant map of degree $`-1` with
+$`f_1 - f_2 = \operatorname{dM'} \circ k + k \circ \operatorname{dM}`, gives the chain homotopy
+$`k \otimes g`; no Koszul sign is needed because $`k` acts on the left tensor factor.
 
 ## Main definitions
 
-* `TauCeti.BalancedTensorProduct.curvedDifferential`: the tensor differential of a curved right
-  and a curved left module over one curved DG algebra.
-* `TauCeti.BalancedTensorProduct.curvedCochainComplex`: their balanced tensor product, as a
+* {forward}`TauCeti.BalancedTensorProduct.curvedDifferential`: the tensor differential of a curved
+  right and a curved left module over one curved DG algebra.
+* {forward}`TauCeti.BalancedTensorProduct.curvedCochainComplex`: their balanced tensor product, as a
   cochain complex of ground-ring modules.
-* `TauCeti.BalancedTensorProduct.curvedCochainComplexMap`: the map of balanced tensor complexes
-  induced by closed maps in both factors.
-* `TauCeti.BalancedTensorProduct.curvedCochainComplexMapHomotopy`: the chain homotopy induced by
-  an odd homotopy in the right factor.
+* {forward}`TauCeti.BalancedTensorProduct.curvedCochainComplexMap`: the map of balanced tensor
+  complexes induced by closed maps in both factors.
+* {forward}`TauCeti.BalancedTensorProduct.curvedCochainComplexMapHomotopy`: the chain homotopy
+  induced by an odd homotopy in the right factor.
 
 ## Main results
 
-* `TauCeti.BalancedTensorProduct.curvedDifferential_comp_self`: the curvatures cancel, so the
-  tensor differential squares to zero.
-* `TauCeti.BalancedTensorProduct.curvedDifferential_eq_differential`: at curvature zero
+* {forward}`TauCeti.BalancedTensorProduct.curvedDifferential_comp_self`: the curvatures cancel, so
+  the tensor differential squares to zero.
+* {forward}`TauCeti.BalancedTensorProduct.curvedDifferential_eq_differential`: at curvature zero
   it is the tensor differential of DG modules.
-* `TauCeti.BalancedTensorProduct.curvedCochainComplexMap_id`,
-  `TauCeti.BalancedTensorProduct.curvedCochainComplexMap_comp`: functoriality of the induced maps.
+* {forward}`TauCeti.BalancedTensorProduct.curvedCochainComplexMap_id`,
+  {forward}`TauCeti.BalancedTensorProduct.curvedCochainComplexMap_comp`: functoriality of the
+  induced maps.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and
-  comodule-contramodule correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, for
+  comodule-contramodule correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, for
   the tensor product of a right and a left CDG-module, which is a complex. His curvature is the
   negative of the right-module curvature used here.
 -/
@@ -86,9 +92,10 @@ variable {R A M N : Type*} [CommRing R] [Ring A] [Algebra R A]
   [SetLike.GradedSMul 𝒜 𝒩]
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
 
-/-- The signed tensor differential `d (m ⊗ n) = dM m ⊗ n + (-1) ^ |m| • m ⊗ dN n` on the ordinary
-balanced tensor product of a curved right module and a curved left module over the same curved
-differential graded algebra. -/
+/-- The signed tensor differential
+$`d(m \otimes n) = \operatorname{dM}(m) \otimes n + (-1)^{|m|} \cdot m \otimes \operatorname{dN}(n)`
+on the ordinary balanced tensor product of a curved right module and a curved left module over the
+same curved differential graded algebra. -/
 noncomputable def curvedDifferential (hM : IsCurvedDGRightModule h ℳ dM)
     (hN : IsCurvedDGLeftModule h 𝒩 dN) : Module.End R (BalancedTensorProduct R A M N) :=
   leibnizDifferential hM.leibniz hN.leibniz
@@ -114,9 +121,9 @@ theorem curvedDifferential_tmul_of_mem (hM : IsCurvedDGRightModule h ℳ dM)
       tmul R A (dM m) n + (((q.negOnePow : ℤ) : R)) • tmul R A m (dN n) :=
   leibnizDifferential_tmul_of_mem hM.leibniz hN.leibniz hm n
 
-/-- **The curvatures cancel.** The tensor differential of a curved right and a curved left module
-over the same curved DG algebra squares to zero: its square sends `m ⊗ n` to
-`m * w ⊗ n - m ⊗ w • n`, which vanishes in the balanced tensor product. -/
+/-- *The curvatures cancel.* The tensor differential of a curved right and a curved left module
+over the same curved DG algebra squares to zero: its square sends $`m \otimes n` to
+$`m \cdot w \otimes n - m \otimes w \cdot n`, which vanishes in the balanced tensor product. -/
 @[simp]
 theorem curvedDifferential_comp_self (hM : IsCurvedDGRightModule h ℳ dM)
     (hN : IsCurvedDGLeftModule h 𝒩 dN) :
@@ -134,7 +141,7 @@ theorem curvedDifferential_sq_zero (hM : IsCurvedDGRightModule h ℳ dM)
     curvedDifferential hM hN (curvedDifferential hM hN z) = 0 :=
   LinearMap.congr_fun (curvedDifferential_comp_self hM hN) z
 
-/-- **Zero curvature.** For DG modules over a DG algebra, regarded as curved modules of curvature
+/-- *Zero curvature.* For DG modules over a DG algebra, regarded as curved modules of curvature
 zero, the curved tensor differential is the tensor differential of DG modules. -/
 theorem curvedDifferential_eq_differential {hDG : IsDGAlgebra 𝒜 dA}
     (hM : IsDGRightModule hDG ℳ dM) (hN : IsDGLeftModule hDG 𝒩 dN) :
@@ -157,7 +164,7 @@ theorem isHomogeneous_curvedDifferential (hM : IsCurvedDGRightModule h ℳ dM)
 
 /-- The ordinary balanced tensor product of a curved right module and a curved left module over
 the same curved DG algebra, as a cochain complex of ground-ring modules. It is a complex because
-the two curvatures cancel (`curvedDifferential_comp_self`). -/
+the two curvatures cancel ({name}`curvedDifferential_comp_self`). -/
 noncomputable def curvedCochainComplex (hM : IsCurvedDGRightModule h ℳ dM)
     (hN : IsCurvedDGLeftModule h 𝒩 dN) : CochainComplex (ModuleCat R) ℤ :=
   gradedCochainComplex
@@ -166,7 +173,7 @@ noncomputable def curvedCochainComplex (hM : IsCurvedDGRightModule h ℳ dM)
     (curvedDifferential hM hN) (isHomogeneous_curvedDifferential hM hN)
     (fun _ x ↦ curvedDifferential_sq_zero hM hN x)
 
-/-- The degree-`p` term is the degree-`p` part of the balanced tensor product. -/
+/-- The degree-{lean}`p` term is the degree-{lean}`p` part of the balanced tensor product. -/
 @[simp]
 theorem curvedCochainComplex_X (hM : IsCurvedDGRightModule h ℳ dM)
     (hN : IsCurvedDGLeftModule h 𝒩 dN) (p : ℤ) :
@@ -175,7 +182,7 @@ theorem curvedCochainComplex_X (hM : IsCurvedDGRightModule h ℳ dM)
         (InternalGrading.ofDecomposition 𝒩)).piece p) := by
   rw [curvedCochainComplex, gradedCochainComplex_X]
 
-/-- The degree-`p` differential is the restriction of the curved tensor differential,
+/-- The degree-{lean}`p` differential is the restriction of the curved tensor differential,
 transported along the canonical identifications of the complex terms. -/
 @[simp]
 theorem curvedCochainComplex_d (hM : IsCurvedDGRightModule h ℳ dM)
@@ -241,7 +248,7 @@ theorem curvedDifferential_naturality (f : M →ₗ[R] M') (g : N →ₗ[R] N')
   leibnizDifferential_naturality hM.leibniz hN.leibniz hM'.leibniz hN'.leibniz hg f hf hf₀ hfd hgd
 
 /-- Equivariant degree-zero maps of curved modules commuting with the differentials induce a map
-of balanced tensor complexes, sending `m ⊗ n` to `f m ⊗ g n`. -/
+of balanced tensor complexes, sending $`m \otimes n` to $`f m \otimes g n`. -/
 noncomputable def curvedCochainComplexMap (f : M →ₗ[R] M') (g : N →ₗ[R] N')
     (hf : ∀ (a : A) m, f (op a • m) = op a • f m) (hg : ∀ (a : A) n, g (a • n) = a • g n)
     (hf₀ : LinearMap.IsHomogeneous f ℳ ℳ' 0) (hg₀ : LinearMap.IsHomogeneous g 𝒩 𝒩' 0)
@@ -330,10 +337,10 @@ theorem curvedCochainComplexMap_comp :
 
 end Composition
 
-/-- **Homotopy invariance in the right factor.** If closed maps `f₁, f₂` of curved right modules
-satisfy `f₁ = dM' ∘ k + k ∘ dM + f₂` for an equivariant map `k` of degree `-1`, then tensoring
-with a closed map `g` of curved left modules gives homotopic maps of balanced tensor complexes;
-the homotopy is `k ⊗ g`. -/
+/-- *Homotopy invariance in the right factor.* If closed maps $`f_1, f_2` of curved right modules
+satisfy {lean}`f₁ = dM' ∘ k + k ∘ dM + f₂` for an equivariant map {lean}`k` of degree $`-1`, then
+tensoring with a closed map {lean}`g` of curved left modules gives homotopic maps of balanced tensor
+complexes; the homotopy is $`k \otimes g`. -/
 noncomputable def curvedCochainComplexMapHomotopy {f₁ f₂ k : M →ₗ[R] M'}
     (hf₁ : ∀ (a : A) m, f₁ (op a • m) = op a • f₁ m)
     (hf₂ : ∀ (a : A) m, f₂ (op a • m) = op a • f₂ m)
@@ -350,7 +357,7 @@ noncomputable def curvedCochainComplexMapHomotopy {f₁ f₂ k : M →ₗ[R] M'}
       hN.leibniz hM'.leibniz hN'.leibniz hg hf₁ hf₂ hk hk₁ hfk hgd) x
 
 /-- In the canonical identifications of the complex terms with their degree pieces, the
-components of the homotopy induced by `k` act by the balanced tensor map `k ⊗ g`. -/
+components of the homotopy induced by {lean}`k` act by the balanced tensor map $`k \otimes g`. -/
 theorem curvedCochainComplexMapHomotopy_hom_apply {f₁ f₂ k : M →ₗ[R] M'}
     (hf₁ : ∀ (a : A) m, f₁ (op a • m) = op a • f₁ m)
     (hf₂ : ∀ (a : A) m, f₂ (op a • m) = op a • f₂ m)

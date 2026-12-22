@@ -7,31 +7,36 @@ module
 
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology sequence of a restricted short exact sequence
 
-Let `e : c.Embedding c'` be an embedding of complex shapes and `S` a short exact sequence of
-complexes of shape `c'` in an abelian category. Restricting `S` along `e` gives a short exact
-sequence of complexes of shape `c` (`CategoryTheory.ShortComplex.ShortExact.restriction`), since in
-each degree it is the short complex of `S` in the corresponding degree. Mathlib identifies the
-homology of a restricted complex in degree `j` with the homology of the original complex in degree
-`e.f j` (`HomologicalComplex.restrictionHomologyIso`). This file shows that the connecting maps of
-the two homology sequences correspond under these identifications
-(`CategoryTheory.ShortComplex.ShortExact.restriction_δ_comp_restrictionHomologyIso_hom`).
+Let $`e`, a {name}`ComplexShape.Embedding` from $`c` to $`c'`, be an embedding of complex shapes and
+$`S` a short exact sequence of complexes of shape $`c'` in an abelian category. Restricting $`S`
+along $`e` gives a short exact sequence of complexes of shape $`c`
+({forward}`CategoryTheory.ShortComplex.ShortExact.restriction`), since in each degree it is the
+short complex of $`S` in the corresponding degree. Mathlib identifies the homology of a restricted
+complex in degree $`j` with the homology of the original complex in degree $`f(j)`, where $`f` is
+the index map {name}`ComplexShape.Embedding.f` of $`e`
+({name}`HomologicalComplex.restrictionHomologyIso`). This file shows that the connecting maps of the
+two homology sequences correspond under these identifications
+({forward}`CategoryTheory.ShortComplex.ShortExact.restriction_δ_comp_restrictionHomologyIso_hom`).
 
-This is what allows a connecting map computed on a complex reindexed along an embedding, such as
-a chain complex regraded as a cochain complex along `n ↦ -n`, to be compared with the connecting
-map of the original complex. It is the restriction counterpart of
-`CategoryTheory.ShortComplex.ShortExact.extend_δ_comp_extendHomologyIso_hom`.
+This is what allows a connecting map computed on a complex reindexed along an embedding, such as a
+chain complex regraded as a cochain complex along $`n \mapsto -n`, to be compared with the
+connecting map of the original complex. It is the restriction counterpart of
+{name (scope := "TauCeti.Algebra.Homology.Embedding.ExtendHomology.Sequence")}`CategoryTheory.ShortComplex.ShortExact.extend_δ_comp_extendHomologyIso_hom`.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.restriction`: restricting a short exact sequence of
-  complexes along an embedding of complex shapes gives a short exact sequence.
-* `CategoryTheory.ShortComplex.ShortExact.restriction_δ_comp_restrictionHomologyIso_hom`: the
-  connecting maps of a short exact sequence and of its restriction correspond under
-  `HomologicalComplex.restrictionHomologyIso`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.restriction`: restricting a short exact sequence
+  of complexes along an embedding of complex shapes gives a short exact sequence.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.restriction_δ_comp_restrictionHomologyIso_hom`:
+  the connecting maps of a short exact sequence and of its restriction correspond under
+  {name}`HomologicalComplex.restrictionHomologyIso`.
 -/
 
 public section
@@ -55,8 +60,8 @@ lemma restriction (hS : S.ShortExact) (e : c.Embedding c') [e.IsRelIff] :
 
 variable (hS : S.ShortExact) (e : c.Embedding c') [e.IsRelIff]
 
-/-- The morphism from the snake-lemma input of the restriction of `S` to that of `S`, given by the
-identifications of the homology, opcycles and cycles of a restricted complex. -/
+/-- The morphism from the snake-lemma input of the restriction of {lean}`S` to that of {lean}`S`,
+given by the identifications of the homology, opcycles and cycles of a restricted complex. -/
 private noncomputable def restrictionSnakeInputHom (i₀ i j k : ι) (hij : c.Rel i j)
     (h₀ : c.prev i = i₀) (hk : c.next j = k) {i₀' i' j' k' : ι'} (h₀' : e.f i₀ = i₀')
     (hi' : e.f i = i') (hj' : e.f j = j') (hk' : e.f k = k') (h₀'' : c'.prev i' = i₀')
@@ -99,12 +104,13 @@ private noncomputable def restrictionSnakeInputHom (i₀ i j k : ι) (hij : c.Re
       exact restrictionOpcyclesIso_hom_opcyclesToCycles _ e i₀ i j k h₀ hk h₀' hi' hj' hk' h₀'' hk''
   comm₂₃ := by ext <;> exact (homologyπ_restrictionHomologyIso_hom ..).symm
 
-/-- **The connecting maps of a restricted short exact sequence.** Under the identifications
-`HomologicalComplex.restrictionHomologyIso` of the homology of the restricted complexes with the
-homology of the original ones, the connecting map of the restriction of `S` along `e` in degrees
-`i ⟶ j` is the connecting map of `S` in degrees `e.f i ⟶ e.f j`. The neighbouring indices used by
-the identifications are given by equations, for flexibility: the successor `j₃` of `i` and the
-predecessor `i₁` of `j` need not be syntactically `j` and `i`. -/
+/-- *The connecting maps of a restricted short exact sequence.* Under the identifications
+{name}`HomologicalComplex.restrictionHomologyIso` of the homology of the restricted complexes with
+the homology of the original ones, the connecting map of the restriction of {lean}`S` along
+{lean}`e` in degrees $`i \longrightarrow j` is the connecting map of {lean}`S` in degrees
+{lean}`e.f i` $`\longrightarrow` {lean}`e.f j`. The neighbouring indices used by the identifications
+are given by equations, for flexibility: the successor {lean}`j₃` of {lean}`i` and the predecessor
+{lean}`i₁` of {lean}`j` need not be syntactically {lean}`j` and {lean}`i`. -/
 @[reassoc]
 lemma restriction_δ_comp_restrictionHomologyIso_hom (i₀ i j₃ i₁ j k : ι) (hij : c.Rel i j)
     (h₀ : c.prev i = i₀) (h₃ : c.next i = j₃) (h₁ : c.prev j = i₁) (hk : c.next j = k)

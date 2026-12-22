@@ -10,49 +10,54 @@ public import Mathlib.CategoryTheory.Iso
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Category
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Cohomology
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.CofreeHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of right A-infinity modules
 
-A morphism of right `A∞` modules over a fixed algebra is an *isomorphism* when it has a two-sided
-inverse morphism.  This happens exactly when its linear part `f₁` is bijective.  Indeed the bar
-map of a module morphism is a morphism of cofree comodules `sM ⊗ Tᶜ(sA) ⟶ sN ⊗ Tᶜ(sA)` which is
-`f₁ ⊗ 1` up to a map shortening the algebra words, so it is bijective as soon as `f₁` is (see
-`TauCeti.Comodule.Hom.bijective_of_apply_tmul_one`).  Its inverse is again a degree-zero
+A morphism of right $`A_\infty` modules over a fixed algebra is an _isomorphism_ when it has a
+two-sided inverse morphism. This happens exactly when its linear part $`f_1` is bijective. Indeed
+the bar map of a module morphism is a morphism of cofree comodules
+$`sM \otimes T^c(sA) \longrightarrow sN \otimes T^c(sA)` which is $`f_1 \otimes 1` up to a map
+shortening the algebra words, so it is bijective as soon as $`f_1` is (see
+{name}`TauCeti.Comodule.Hom.bijective_of_apply_tmul_one`). Its inverse is again a degree-zero
 comodule morphism intertwining the bar differentials; this is the inverse module morphism
-`TauCeti.AInfinityRightModuleHom.inverse`, whose linear part is the inverse of `f₁`.
+{forward}`TauCeti.AInfinityRightModuleHom.inverse`, whose linear part is the inverse of $`f_1`.
 
 Every isomorphism is a quasi-isomorphism.  Between modules with vanishing unary operation, the
 converse holds: their cohomology is the module itself, so a quasi-isomorphism has bijective
-linear part.  This is the step needed to compare two minimal models of the same right `A∞`
+linear part.  This is the step needed to compare two minimal models of the same right $`A_\infty`
 module: a quasi-isomorphism between them is an isomorphism.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModuleHom.barEquiv`: the bar map of a module morphism with bijective
-  linear part, as a linear equivalence.
-* `TauCeti.AInfinityRightModuleHom.inverse`: the inverse of a module morphism with bijective
-  linear part.
-* `TauCeti.AInfinityRightModuleHom.IsIso`: a module morphism with a two-sided inverse.
+* {forward}`TauCeti.AInfinityRightModuleHom.barEquiv`: the bar map of a module morphism with
+  bijective linear part, as a linear equivalence.
+* {forward}`TauCeti.AInfinityRightModuleHom.inverse`: the inverse of a module morphism with
+  bijective linear part.
+* {forward}`TauCeti.AInfinityRightModuleHom.IsIso`: a module morphism with a two-sided inverse.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModuleHom.inverse_comp_cancel` and
-  `TauCeti.AInfinityRightModuleHom.comp_inverse_cancel`: the inverse is a two-sided inverse, and
-  `TauCeti.AInfinityRightModuleHom.linearPart_inverse`: its linear part is the inverse linear
-  equivalence.
-* `TauCeti.AInfinityRightModuleHom.isIso_iff_linearPart_bijective`: a module morphism is an
+* {forward}`TauCeti.AInfinityRightModuleHom.inverse_comp_cancel` and
+  {forward}`TauCeti.AInfinityRightModuleHom.comp_inverse_cancel`: the inverse is a two-sided
+  inverse, and {forward}`TauCeti.AInfinityRightModuleHom.linearPart_inverse`: its linear part is the
+  inverse linear equivalence.
+* {forward}`TauCeti.AInfinityRightModuleHom.isIso_iff_linearPart_bijective`: a module morphism is an
   isomorphism exactly when its linear part is bijective.
-* `TauCeti.AInfinityRightModuleHom.IsIso.isQuasiIso`: an isomorphism is a quasi-isomorphism.
-* `TauCeti.AInfinityRightModuleHom.isQuasiIso_iff_isIso`: between modules with vanishing unary
-  operation, quasi-isomorphisms are exactly the isomorphisms.
-* `TauCeti.AInfinityRightModuleCat.isIso_iff_linearPart_bijective`: the same criterion for
-  isomorphisms in the category of right `A∞` modules.
+* {forward}`TauCeti.AInfinityRightModuleHom.IsIso.isQuasiIso`: an isomorphism is a
+  quasi-isomorphism.
+* {forward}`TauCeti.AInfinityRightModuleHom.isQuasiIso_iff_isIso`: between modules with vanishing
+  unary operation, quasi-isomorphisms are exactly the isomorphisms.
+* {forward}`TauCeti.AInfinityRightModuleCat.isIso_iff_linearPart_bijective`: the same criterion for
+  isomorphisms in the category of right $`A_\infty` modules.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* K. Lefèvre-Hasegawa, *Sur les A∞-catégories*, thèse de doctorat, Université Paris 7 (2003),
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* K. Lefèvre-Hasegawa, _Sur les A∞-catégories_, thèse de doctorat, Université Paris 7 (2003),
   Chapter 2.
 -/
 
@@ -91,19 +96,19 @@ noncomputable def barEquiv (f : AInfinityRightModuleHom MM NN)
     (M ⊗[R] TensorWords R A) ≃ₗ[R] (N ⊗[R] TensorWords R A) :=
   LinearEquiv.ofBijective f.barMap (f.barMap_bijective_of_linearPart_bijective hf)
 
-/-- The linear equivalence `barEquiv f hf` applies the bar map of `f`. -/
+/-- The linear equivalence {lean}`barEquiv f hf` applies the bar map of {lean}`f`. -/
 @[simp]
 theorem barEquiv_apply (f : AInfinityRightModuleHom MM NN) (hf : Function.Bijective f.linearPart)
     (z : M ⊗[R] TensorWords R A) : f.barEquiv hf z = f.barHom z := (rfl)
 
-/-- The inverse of `barEquiv f hf` undoes the bar map of `f`. -/
+/-- The inverse of {lean}`barEquiv f hf` undoes the bar map of {lean}`f`. -/
 @[simp]
 theorem barEquiv_symm_barMap (f : AInfinityRightModuleHom MM NN)
     (hf : Function.Bijective f.linearPart) (z : M ⊗[R] TensorWords R A) :
     (f.barEquiv hf).symm (f.barHom z) = z := by
   rw [← barEquiv_apply f hf, LinearEquiv.symm_apply_apply]
 
-/-- The bar map of `f` undoes the inverse of `barEquiv f hf`. -/
+/-- The bar map of {lean}`f` undoes the inverse of {lean}`barEquiv f hf`. -/
 @[simp]
 theorem barMap_barEquiv_symm (f : AInfinityRightModuleHom MM NN)
     (hf : Function.Bijective f.linearPart) (w : N ⊗[R] TensorWords R A) :
@@ -210,7 +215,7 @@ theorem inverse_comp (g : AInfinityRightModuleHom NN PP) (f : AInfinityRightModu
 
 /-! ### Isomorphisms -/
 
-/-- A morphism of right `A∞` modules is an **isomorphism** when it has a two-sided inverse
+/-- A morphism of right $`A_\infty` modules is an *isomorphism* when it has a two-sided inverse
 module morphism. -/
 def IsIso (f : AInfinityRightModuleHom MM NN) : Prop :=
   ∃ g : AInfinityRightModuleHom NN MM, g.comp f = AInfinityRightModuleHom.id MM ∧
@@ -229,7 +234,7 @@ theorem isIso_def (f : AInfinityRightModuleHom MM NN) :
 theorem isIso_id (MM : AInfinityRightModule AA M) : (AInfinityRightModuleHom.id MM).IsIso :=
   ⟨AInfinityRightModuleHom.id MM, comp_id _, comp_id _⟩
 
-/-- Isomorphisms of right `A∞` modules are closed under composition. -/
+/-- Isomorphisms of right $`A_\infty` modules are closed under composition. -/
 theorem IsIso.comp {g : AInfinityRightModuleHom NN PP} {f : AInfinityRightModuleHom MM NN}
     (hg : g.IsIso) (hf : f.IsIso) : (g.comp f).IsIso := by
   obtain ⟨g', hg₁, hg₂⟩ := hg
@@ -261,7 +266,7 @@ theorem isIso_iff_linearPart_bijective (f : AInfinityRightModuleHom MM NN) :
     f.IsIso ↔ Function.Bijective f.linearPart :=
   ⟨IsIso.linearPart_bijective, f.isIso_of_linearPart_bijective⟩
 
-/-- An isomorphism of right `A∞` modules is a quasi-isomorphism. -/
+/-- An isomorphism of right $`A_\infty` modules is a quasi-isomorphism. -/
 theorem IsIso.isQuasiIso {f : AInfinityRightModuleHom MM NN} (h : f.IsIso) : f.IsQuasiIso := by
   obtain ⟨g, hg₁, hg₂⟩ := h
   rw [isQuasiIso_def]
@@ -271,7 +276,7 @@ theorem IsIso.isQuasiIso {f : AInfinityRightModuleHom MM NN} (h : f.IsIso) : f.I
 
 /-! ### Modules with vanishing unary operation -/
 
-/-- Between right `A∞` modules with vanishing unary operation, a module morphism is a
+/-- Between right $`A_\infty` modules with vanishing unary operation, a module morphism is a
 quasi-isomorphism exactly when its linear part is bijective. -/
 theorem isQuasiIso_iff_linearPart_bijective (hM : MM.differential = 0)
     (hN : NN.differential = 0) (f : AInfinityRightModuleHom MM NN) :
@@ -297,13 +302,13 @@ theorem isQuasiIso_iff_linearPart_bijective (hM : MM.differential = 0)
     obtain ⟨x, rfl⟩ := hs y
     exact ⟨x, hcM x, (hbN _).2 (sub_self _)⟩
 
-/-- Between right `A∞` modules with vanishing unary operation, quasi-isomorphisms are exactly the
-isomorphisms. -/
+/-- Between right $`A_\infty` modules with vanishing unary operation, quasi-isomorphisms are exactly
+the isomorphisms. -/
 theorem isQuasiIso_iff_isIso (hM : MM.differential = 0) (hN : NN.differential = 0)
     (f : AInfinityRightModuleHom MM NN) : f.IsQuasiIso ↔ f.IsIso := by
   rw [isQuasiIso_iff_linearPart_bijective hM hN, isIso_iff_linearPart_bijective]
 
-/-- A quasi-isomorphism between right `A∞` modules with vanishing unary operation is an
+/-- A quasi-isomorphism between right $`A_\infty` modules with vanishing unary operation is an
 isomorphism. -/
 theorem IsQuasiIso.isIso (hM : MM.differential = 0) (hN : NN.differential = 0)
     {f : AInfinityRightModuleHom MM NN} (hf : f.IsQuasiIso) : f.IsIso :=
@@ -315,8 +320,8 @@ namespace AInfinityRightModuleCat
 
 variable {M N : AInfinityRightModuleCat.{uR, uA, uM} AA}
 
-/-- A morphism in the category of right `A∞` modules is an isomorphism exactly when its linear
-part is bijective. -/
+/-- A morphism in the category of right $`A_\infty` modules is an isomorphism exactly when its
+linear part is bijective. -/
 theorem isIso_iff_linearPart_bijective (f : M ⟶ N) :
     CategoryTheory.IsIso f ↔ Function.Bijective (AInfinityRightModuleHom.linearPart f) := by
   rw [← AInfinityRightModuleHom.isIso_iff_linearPart_bijective,

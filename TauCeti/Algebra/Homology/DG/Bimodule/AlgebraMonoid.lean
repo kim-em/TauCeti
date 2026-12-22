@@ -10,25 +10,27 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.OfHom
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Basic
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Monoidal
 
+set_option doc.verso true
+
 /-!
 # DG algebras as monoids in bimodules over their base
 
-A DG algebra map `f : A → B` makes `B` a monoid in DG `(A,A)`-bimodules: both actions
-are multiplication through `f`, the unit is `f`, and multiplication is the balanced product.
-The given grading and differential on `B` are retained. This lets universal properties stated
-for monoid objects accept native DG algebra targets. No centrality of the image of `A`,
+A DG algebra map $`f : A \to B` makes $`B` a monoid in DG $`(A,A)`-bimodules: both actions
+are multiplication through $`f`, the unit is $`f`, and multiplication is the balanced product.
+The given grading and differential on $`B` are retained. This lets universal properties stated
+for monoid objects accept native DG algebra targets. No centrality of the image of $`A`,
 flatness, or field hypothesis is needed.
 
 The carrier reuses the right restriction-of-scalars wrapper. Its left action is also restricted
-through `f`. Open the scope `TauCeti.DGAlgHom` to use the additional left-action instances on
+through $`f`. Open the scope {name}`TauCeti.DGAlgHom` to use the additional left-action instances on
 this wrapper, including when forming balanced pure tensors of its elements.
 Tensor products and the monoidal coherence maps are the existing balanced DG bimodule
 constructions; no derived or completed tensor product is asserted.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4.
 -/
 
 public section
@@ -112,7 +114,7 @@ theorem isDGBimodule_algebraBimodule : IsDGBimodule hA hA Γ D where
             (f.isDGBimodule.leibniz ha (Bimodule.of f.toGradedAlgHom.toAlgHom x.val)) }
   leibniz_right := (hB.isDGRightModule.restrictScalars f).leibniz
 
-/-- A DG algebra under `A` as an `(A,A)`-DG bimodule, with both actions through its base map.
+/-- A DG algebra under {lean}`A` as an $`(A,A)`-DG bimodule, with both actions through its base map.
 The abbreviation retains the restriction-of-scalars carrier and its evaluation interface. -/
 abbrev algebraBimodule : DGBimoduleCat.{uR, u, u, u} hA hA :=
   DGBimoduleCat.of (isDGBimodule_algebraBimodule f)
@@ -250,8 +252,8 @@ private theorem algebraBimoduleUnit_apply (a : DGBimoduleCat.tensorUnit.{u} hA) 
 
 open scoped MonObj
 
-/-- A DG algebra under `A` is a monoid object in DG `(A,A)`-bimodules.
-The monoidal category uses carriers in the universe of `A`. -/
+/-- A DG algebra under {lean}`A` is a monoid object in DG $`(A,A)`-bimodules.
+The monoidal category uses carriers in the universe of {lean}`A`. -/
 @[no_expose]
 instance algebraBimoduleMonObj : MonObj f.algebraBimodule where
   one := algebraBimoduleUnit f

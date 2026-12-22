@@ -11,89 +11,97 @@ public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Hom
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectedUnion
 public import TauCeti.Algebra.Homology.DG.Twisted.Functor
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct limits along continuation maps as functors of the coefficients
 
-Let `S` be a continuation system over a preorder `ι` (`TauCeti.ContinuationSystem`): twisting
-cocycles `m i` on finite sets of generators, connected by continuation cocycles which compose up
-to homotopy. For a DG right module `M` the cohomology of the twisted complexes `M ⊗ ⟨P i⟩` forms a
-functor on `ι` (`TauCeti.ContinuationSystem.homologyFunctor`), and its colimit is the direct limit
-of the system, the algebraic shape of symplectic homology with DG coefficients.
+Let $`S` be a continuation system over a preorder $`\iota` ({name}`TauCeti.ContinuationSystem`):
+twisting cocycles $`m i` on finite sets of generators, connected by continuation cocycles which
+compose up to homotopy. For a DG right module $`M` the cohomology of the twisted complexes
+$`M \otimes \langle P i\rangle` forms a functor on $`\iota`
+({name}`TauCeti.ContinuationSystem.homologyFunctor`), and its colimit is the direct limit of the
+system, the algebraic shape of symplectic homology with DG coefficients.
 
-This file makes the direct limit a functor of the coefficient module. A morphism `f : M ⟶ N` of DG
-right modules, applied to every coefficient, commutes with the continuation maps, so it induces a
-natural transformation of the cohomology functors
-(`TauCeti.ContinuationSystem.homologyFunctorMap`); this makes the cohomology functors a functor of
-the coefficients (`TauCeti.ContinuationSystem.coefficientHomologyFunctor`), and their colimit the
-**direct-limit functor** `M ↦ colim_i H^n(M ⊗ ⟨P i⟩)`
-(`TauCeti.ContinuationSystem.directLimitFunctor`).
+This file makes the direct limit a functor of the coefficient module. A morphism
+$`f : M \longrightarrow N` of DG right modules, applied to every coefficient, commutes with the
+continuation maps, so it induces a natural transformation of the cohomology functors
+({forward}`TauCeti.ContinuationSystem.homologyFunctorMap`); this makes the cohomology functors a
+functor of the coefficients ({forward}`TauCeti.ContinuationSystem.coefficientHomologyFunctor`), and
+their colimit the *direct-limit functor*
+$`M \mapsto \operatorname{colim}_i H^n(M \otimes \langle P i\rangle)`
+({forward}`TauCeti.ContinuationSystem.directLimitFunctor`).
 
-A morphism `φ : S ⟶ S'` of continuation systems (`TauCeti.ContinuationSystem.Hom`) induces, for
-each DG right module `M`, a map of the direct limits
-`colim_i H^n(M ⊗ ⟨P i⟩) ⟶ colim_i H^n(M ⊗ ⟨P' i⟩)`
-(`colimMap (TauCeti.ContinuationSystem.Hom.homologyMap φ hM n)`). These maps are natural in the
-coefficients, since applying a morphism `f : M ⟶ N` to the coefficients of a twisted complex
-commutes with every continuation map
-(`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexMap`). So `φ` induces natural
-transformations of the cohomology functors and of the direct-limit functors
-(`TauCeti.ContinuationSystem.Hom.coefficientHomologyNatTrans`,
-`TauCeti.ContinuationSystem.Hom.directLimitNatTrans`), functorially in `φ`.
+A morphism $`\varphi : S \longrightarrow S'` of continuation systems
+({name}`TauCeti.ContinuationSystem.Hom`) induces, for each DG right module $`M`, a map of the direct
+limits
+$`\operatorname{colim}_i H^n(M \otimes \langle P i\rangle) \longrightarrow \operatorname{colim}_i H^n(M \otimes \langle P' i\rangle)`
+(the map {name}`CategoryTheory.Limits.colimMap` of the degree-$`n` maps
+{name}`TauCeti.ContinuationSystem.homologyMap` induced by $`\varphi`). These maps are natural in
+the coefficients, since applying a morphism $`f : M \longrightarrow N` to the coefficients of a
+twisted complex commutes with every continuation map
+({name}`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexMap`). So $`\varphi`
+induces natural transformations of the cohomology functors and of the direct-limit functors
+({forward}`TauCeti.ContinuationSystem.Hom.coefficientHomologyNatTrans`,
+{forward}`TauCeti.ContinuationSystem.Hom.directLimitNatTrans`), functorially in $`\varphi`.
 
-The direct limit commutes with directed unions of coefficient modules. Let `M` be the directed
-union of injective morphisms `j k : N k ⟶ M`: every finite set of elements of `M` lies in the image
-of one `j k`. The cohomology of the twisted complex of `M` is then the directed union of that of
-the `N k` (`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq`,
-`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq_zero`). Over a filtered
-`ι`, colimits of modules commute with these unions too:
+The direct limit commutes with directed unions of coefficient modules. Let $`M` be the directed
+union of injective morphisms $`j k : N k \longrightarrow M`: every finite set of elements of $`M`
+lies in the image of one $`j k`. The cohomology of the twisted complex of $`M` is then the directed
+union of that of the $`N k`
+({name}`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq`,
+{name}`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq_zero`). Over a
+filtered $`\iota`, colimits of modules commute with these unions too:
 
-* every element of the direct limit for `M` comes from the direct limit for some `N k`
-  (`TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq`);
-* an element of the direct limit for `N k` which vanishes in the direct limit for `M` already
-  vanishes in the direct limit for some `N k'` with `k ≤ k'`
-  (`TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq_zero`).
+* every element of the direct limit for $`M` comes from the direct limit for some $`N k`
+  ({forward}`TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq`);
+* an element of the direct limit for $`N k` which vanishes in the direct limit for $`M` already
+  vanishes in the direct limit for some $`N k'` with $`k \le k'`
+  ({forward}`TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq_zero`).
 
 Over a DG algebra concentrated in nonpositive cohomological degrees, such as the chains on Moore
-loops, the canonical truncations `τ^{≤ k} M` (`TauCeti.DGRightModuleCat.truncLE`) are such a
-directed union, and each has cohomology bounded above, that is, homology bounded below. Hence a
-natural transformation between the direct-limit functors of two continuation systems which is an
+loops, the canonical truncations $`\tau^{\le k} M` ({name}`TauCeti.DGRightModuleCat.truncLE`) are
+such a directed union, and each has cohomology bounded above, that is, homology bounded below. Hence
+a natural transformation between the direct-limit functors of two continuation systems which is an
 isomorphism on every DG right module with cohomology bounded above is an isomorphism on every DG
-right module (`TauCeti.ContinuationSystem.isIso_app_of_forall_cohomologyGrading_eq_bot`).
+right module ({forward}`TauCeti.ContinuationSystem.isIso_app_of_forall_cohomologyGrading_eq_bot`).
 
-Barraud, Damian, Humilière and Oancea prove their Viterbo isomorphism with DG coefficients
-(Theorem K) through convergent index spectral sequences for coefficients with homology bounded
-below, and pass to arbitrary DG local systems in their Corollary 4.17 through the good truncations,
-which have homology bounded below. This file supplies that passage for comparisons whose two sides
-are direct-limit functors of continuation systems over the same DG algebra. A comparison whose
-sides are not of this form, such as one with the Morse side over the finite approximations `𝓛ʳQ`,
+Barraud, Damian, Humilière and Oancea prove their Viterbo isomorphism with DG coefficients (Theorem
+K) through convergent index spectral sequences for coefficients with homology bounded below, and
+pass to arbitrary DG local systems in their Corollary 4.17 through the good truncations, which have
+homology bounded below. This file supplies that passage for comparisons whose two sides are
+direct-limit functors of continuation systems over the same DG algebra. A comparison whose sides are
+not of this form, such as one with the Morse side over the finite approximations $`\mathcal{L}^rQ`,
 which changes the algebra by restriction of scalars, needs the abstract
-`TauCeti.DGRightModuleCat.isIso_app_of_forall_cohomologyGrading_eq_bot` instead, with the
+{name}`TauCeti.DGRightModuleCat.isIso_app_of_forall_cohomologyGrading_eq_bot` instead, with the
 exhaustion conditions proved for that side.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.homologyFunctorMap`: the natural transformation of cohomology
+* {forward}`TauCeti.ContinuationSystem.homologyFunctorMap`: the natural transformation of cohomology
   functors induced by a morphism of coefficients.
-* `TauCeti.ContinuationSystem.coefficientHomologyFunctor`: the cohomology functors of a
+* {forward}`TauCeti.ContinuationSystem.coefficientHomologyFunctor`: the cohomology functors of a
   continuation system as a functor of the coefficients.
-* `TauCeti.ContinuationSystem.directLimitFunctor`: the direct limit as a functor of the
+* {forward}`TauCeti.ContinuationSystem.directLimitFunctor`: the direct limit as a functor of the
   coefficients.
-* `TauCeti.ContinuationSystem.Hom.coefficientHomologyNatTrans`,
-  `TauCeti.ContinuationSystem.Hom.directLimitNatTrans`: the maps of cohomology functors and of
-  direct limits of a morphism of continuation systems, natural in the coefficients.
+* {forward}`TauCeti.ContinuationSystem.Hom.coefficientHomologyNatTrans`,
+  {forward}`TauCeti.ContinuationSystem.Hom.directLimitNatTrans`: the maps of cohomology functors and
+  of direct limits of a morphism of continuation systems, natural in the coefficients.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.Hom.homologyMap_comp_homologyFunctorMap`: the maps of cohomology
-  functors of a morphism of continuation systems commute with morphisms of coefficients.
-* `TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq`,
-  `TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq_zero`: the direct limit along a
-  continuation system over a filtered preorder of a directed union of coefficient modules is the
-  directed union of the direct limits for the pieces.
-* `TauCeti.ContinuationSystem.isIso_app_of_forall_cohomologyGrading_eq_bot`: a natural
+* {forward}`TauCeti.ContinuationSystem.Hom.homologyMap_comp_homologyFunctorMap`: the maps of
+  cohomology functors of a morphism of continuation systems commute with morphisms of coefficients.
+* {forward}`TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq`,
+  {forward}`TauCeti.ContinuationSystem.exists_directLimitFunctor_map_eq_zero`: the direct limit
+  along a continuation system over a filtered preorder of a directed union of coefficient modules is
+  the directed union of the direct limits for the pieces.
+* {forward}`TauCeti.ContinuationSystem.isIso_app_of_forall_cohomologyGrading_eq_bot`: a natural
   transformation between the direct-limit functors of two continuation systems extends from
   coefficients with cohomology bounded above to arbitrary coefficients.
-* `TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_forall_cohomologyGrading_eq_bot`:
+* {forward}`TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_forall_cohomologyGrading_eq_bot`:
   the same for the maps of direct limits induced by a morphism of continuation systems.
 
 ## References
@@ -119,10 +127,10 @@ namespace ContinuationSystem
 
 variable {ι : Type w} [Preorder ι] (S : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι)
 
-/-- **The maps of cohomology functors induced by the coefficients.** A morphism `f : M ⟶ N` of DG
-right modules, applied to every coefficient of the twisted complexes of a continuation system,
-commutes with the continuation maps, so it is a natural transformation between the cohomology
-functors with coefficients in `M` and in `N`. -/
+/-- *The maps of cohomology functors induced by the coefficients.* A morphism
+$`f : M \longrightarrow N` of DG right modules, applied to every coefficient of the twisted
+complexes of a continuation system, commutes with the continuation maps, so it is a natural
+transformation between the cohomology functors with coefficients in {lean}`M` and in {lean}`N`. -/
 noncomputable def homologyFunctorMap {M N : DGRightModuleCat.{uR, uA, uM} h} (f : M ⟶ N) (n : ℤ) :
     S.homologyFunctor M.isDGRightModule n ⟶ S.homologyFunctor N.isDGRightModule n where
   app i := HomologicalComplex.homologyMap (((S.m i).twistedCochainComplexFunctor h).map f) n
@@ -159,9 +167,9 @@ theorem homologyFunctorMap_comp {M N L : DGRightModuleCat.{uR, uA, uM} h} (f : M
     HomologicalComplex.homologyMap_comp, NatTrans.comp_app]
   rfl
 
-/-- **The cohomology functors of a continuation system as a functor of the coefficients**:
-`M ↦ (i ↦ H^n(M ⊗ ⟨P i⟩))`. The body is exposed: its objects are the cohomology functors, which the
-statements about its maps need to unfold. -/
+/-- *The cohomology functors of a continuation system as a functor of the coefficients*:
+$`M \mapsto (i \mapsto H^n(M \otimes \langle P i\rangle))`. The body is exposed: its objects are the
+cohomology functors, which the statements about its maps need to unfold. -/
 @[expose]
 noncomputable def coefficientHomologyFunctor (n : ℤ) :
     DGRightModuleCat.{uR, uA, uM} h ⥤ ι ⥤ ModuleCat.{max uP uM} R where
@@ -182,9 +190,10 @@ theorem coefficientHomologyFunctor_map (n : ℤ) {M N : DGRightModuleCat.{uR, uA
 
 variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 
-/-- **The direct limit of a continuation system as a functor of the coefficients**:
-`M ↦ colim_i H^n(M ⊗ ⟨P i⟩)`, the colimit of the cohomology functor with coefficients in `M`. The
-body is exposed: its objects are colimits, which the statements about its maps need to unfold. -/
+/-- *The direct limit of a continuation system as a functor of the coefficients*:
+$`M \mapsto \operatorname{colim}_i H^n(M \otimes \langle P i\rangle)`, the colimit of the cohomology
+functor with coefficients in $`M`. The body is exposed: its objects are colimits, which the
+statements about its maps need to unfold. -/
 @[expose]
 noncomputable def directLimitFunctor (n : ℤ) :
     DGRightModuleCat.{uR, uA, uM} h ⥤ ModuleCat.{max uP uM} R :=
@@ -201,9 +210,9 @@ theorem directLimitFunctor_map (n : ℤ) {M N : DGRightModuleCat.{uR, uA, uM} h}
   (rfl)
 
 /-- The direct limit of a morphism of coefficients is induced by the maps of cohomology at each
-stage: Mathlib's `colimit.ι_map`, read through `directLimitFunctor`. The colimit instances are
-hypotheses: instance search for the colimits of `ModuleCat.{max uP uM} R` gets stuck on universe
-constraints, so callers supply them by hand. -/
+stage: Mathlib's {name}`colimit.ι_map`, read through {name}`directLimitFunctor`. The colimit
+instances are hypotheses: instance search for the colimits of {lean}`ModuleCat.{max uP uM} R` gets
+stuck on universe constraints, so callers supply them by hand. -/
 @[reassoc]
 theorem ι_directLimitFunctor_map (n : ℤ) {M N : DGRightModuleCat.{uR, uA, uM} h} (f : M ⟶ N)
     (i : ι) [HasColimit ((S.coefficientHomologyFunctor n).obj M)]
@@ -213,9 +222,10 @@ theorem ι_directLimitFunctor_map (n : ℤ) {M N : DGRightModuleCat.{uR, uA, uM}
   colimit.ι_map (S.homologyFunctorMap f n) i
 
 /-- The direct limit of a morphism of coefficients is induced by the maps of cohomology at each
-stage, on elements: Mathlib's `colimit.ι_map_apply`, read through `directLimitFunctor`. The colimit
-instances are hypotheses: instance search for the colimits of `ModuleCat.{max uP uM} R` gets stuck
-on universe constraints, so callers supply them by hand. -/
+stage, on elements: Mathlib's {name}`colimit.ι_map_apply`, read through {name}`directLimitFunctor`.
+The colimit instances are hypotheses: instance search for the colimits of
+{lean}`ModuleCat.{max uP uM} R` gets stuck on universe constraints, so callers supply them by hand.
+-/
 theorem directLimitFunctor_map_ι_apply (n : ℤ) {M N : DGRightModuleCat.{uR, uA, uM} h}
     (f : M ⟶ N) (i : ι) [HasColimit ((S.coefficientHomologyFunctor n).obj M)]
     [HasColimit ((S.coefficientHomologyFunctor n).obj N)]
@@ -235,10 +245,10 @@ variable [PreservesColimitsOfShape ι (forget (ModuleCat.{max uP uM} R))]
   (hN : ∀ s : Finset M, ∃ k, ∀ x ∈ s, x ∈ Set.range (j k))
 
 include hj hN in
-/-- **Every element of the direct limit for a directed union comes from a piece.** Let `M` be the
-directed union of injective morphisms `j k : N k ⟶ M` of DG right modules. Then every element of
-the direct limit `colim_i H^n(M ⊗ ⟨P i⟩)` is the image of an element of the direct limit for some
-`N k`. -/
+/-- *Every element of the direct limit for a directed union comes from a piece.* Let {lean}`M` be
+the directed union of injective morphisms $`j k : N k \longrightarrow M` of DG right modules. Then
+every element of the direct limit $`\operatorname{colim}_i H^n(M \otimes \langle P i\rangle)` is the
+image of an element of the direct limit for some $`N k`. -/
 theorem exists_directLimitFunctor_map_eq (n : ℤ) (x : (S.directLimitFunctor n).obj M) :
     ∃ k, ∃ y : (S.directLimitFunctor n).obj (N k), (S.directLimitFunctor n).map (j k) y = x := by
   -- Instance search for the colimits of `ModuleCat.{max uP uM} R` gets stuck on universe
@@ -253,13 +263,14 @@ theorem exists_directLimitFunctor_map_eq (n : ℤ) (x : (S.directLimitFunctor n)
     S.directLimitFunctor_map_ι_apply n (j k) i y⟩
 
 include hj hN in
-/-- **An element of the direct limit for a piece which dies in a directed union dies in a later
-piece.** Let `M` be the directed union of injective morphisms `j k : N k ⟶ M` of DG right
-modules, indexed by a directed preorder and compatible with morphisms `t : N k ⟶ N k'` for
-`k ≤ k'`, and let the continuation system be indexed by a filtered preorder. If an element of the
-direct limit for `N k` maps to zero in the direct limit for `M`, then it maps to zero in the direct
-limit for some `N k'` with `k ≤ k'`: it vanishes in the cohomology of some stage `i'` of the
-system, and there in the cohomology of some `N k' ⊗ ⟨P i'⟩`. -/
+/-- *An element of the direct limit for a piece which dies in a directed union dies in a later
+piece.* Let {lean}`M` be the directed union of injective morphisms {lean}`j k : N k ⟶ M` of DG right
+modules, indexed by a directed preorder and compatible with morphisms
+$`t : N k \longrightarrow N k'` for $`k \le k'`, and let the continuation system be indexed by a
+filtered preorder. If an element of the direct limit for {lean}`N k` maps to zero in the direct
+limit for {lean}`M`, then it maps to zero in the direct limit for some $`N k'` with $`k \le k'`: it
+vanishes in the cohomology of some stage $`i'` of the system, and there in the cohomology of some
+$`N k' \otimes \langle P i'\rangle`. -/
 theorem exists_directLimitFunctor_map_eq_zero [IsFiltered ι] [Preorder κ] [IsDirectedOrder κ]
     (t : ∀ ⦃k k'⦄, k ≤ k' → (N k ⟶ N k')) (ht : ∀ ⦃k k'⦄ (hkk' : k ≤ k'), t hkk' ≫ j k' = j k)
     {n : ℤ} {k : κ} (y : (S.directLimitFunctor n).obj (N k))
@@ -308,9 +319,9 @@ theorem exists_directLimitFunctor_map_ιTruncLE_eq (n : ℤ) {M : DGRightModuleC
     (M.exists_forall_mem_range_ιTruncLE (h𝒜 := h𝒜)) n x
 
 include h𝒜 in
-/-- An element of the direct limit for a canonical truncation `τ^{≤ k} M` of a DG right module
-over a nonpositively graded DG algebra which vanishes in the direct limit for `M` already vanishes
-in the direct limit for some `τ^{≤ k'} M` with `k ≤ k'`. -/
+/-- An element of the direct limit for a canonical truncation $`\tau^{\le k} M` of a DG right module
+over a nonpositively graded DG algebra which vanishes in the direct limit for {lean}`M` already
+vanishes in the direct limit for some $`\tau^{\le k'} M` with $`k \le k'`. -/
 theorem exists_directLimitFunctor_map_truncLEInclusion_eq_zero [IsFiltered ι] {n : ℤ}
     {M : DGRightModuleCat.{uR, uA, uM} h} {k : ℤ}
     (y : (S.directLimitFunctor n).obj (M.truncLE h𝒜 k))
@@ -322,17 +333,18 @@ theorem exists_directLimitFunctor_map_truncLEInclusion_eq_zero [IsFiltered ι] {
     y hy
 
 include h𝒜 in
-/-- **Comparisons of direct limits extend from bounded-below to arbitrary coefficients.** Over a DG
-algebra concentrated in nonpositive cohomological degrees, let `S` and `S'` be continuation systems,
-`S'` over a filtered preorder, and let `α` be a natural transformation between their direct-limit
-functors in degrees `n` and `n'`. If `α` is an isomorphism on every DG right module whose
-cohomology vanishes above some degree, then it is an isomorphism on every DG right module.
+/-- *Comparisons of direct limits extend from bounded-below to arbitrary coefficients.* Over a DG
+algebra concentrated in nonpositive cohomological degrees, let {lean}`S` and {lean}`S'` be
+continuation systems, {lean}`S'` over a filtered preorder, and let {lean}`α` be a natural
+transformation between their direct-limit functors in degrees {lean}`n` and {lean}`n'`. If {lean}`α`
+is an isomorphism on every DG right module whose cohomology vanishes above some degree, then it is
+an isomorphism on every DG right module.
 
 This is the passage from DG local systems with homology bounded below to all DG local systems in
 Corollary 4.17 of Barraud, Damian, Humilière and Oancea, for comparisons both of whose sides are
-direct-limit functors of continuation systems over `𝒜`. It does not apply to sides of another
-form, such as the Morse side over the finite approximations `𝓛ʳQ`; for those, use
-`TauCeti.DGRightModuleCat.isIso_app_of_forall_cohomologyGrading_eq_bot` directly. -/
+direct-limit functors of continuation systems over {lean}`𝒜`. It does not apply to sides of another
+form, such as the Morse side over the finite approximations $`\mathcal{L}^rQ`; for those, use
+{name}`TauCeti.DGRightModuleCat.isIso_app_of_forall_cohomologyGrading_eq_bot` directly. -/
 theorem isIso_app_of_forall_cohomologyGrading_eq_bot {ι' : Type w'} [Preorder ι']
     [IsFiltered ι'] (S' : ContinuationSystem.{w', uR, uA, uP} 𝒜 d h ι')
     [HasColimitsOfShape ι' (ModuleCat.{max uP uM} R)]
@@ -358,9 +370,10 @@ namespace ContinuationSystem.Hom
 variable {ι : Type w} [Preorder ι] {S S' S'' : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι}
   (φ : S ⟶ S')
 
-/-- **The maps induced by a morphism of continuation systems are natural in the coefficients**: for
-a morphism `f : M ⟶ N` of DG right modules, the maps of cohomology functors induced by `φ` with
-coefficients in `M` and in `N` commute with the maps induced by `f`. -/
+/-- *The maps induced by a morphism of continuation systems are natural in the coefficients*: for a
+morphism $`f : M \longrightarrow N` of DG right modules, the maps of cohomology functors induced by
+{lean}`φ` with coefficients in {lean}`M` and in {lean}`N` commute with the maps induced by
+{lean}`f`. -/
 @[reassoc]
 theorem homologyMap_comp_homologyFunctorMap {M N : DGRightModuleCat.{uR, uA, uM} h} (f : M ⟶ N)
     (n : ℤ) :
@@ -377,9 +390,11 @@ theorem homologyMap_comp_homologyFunctorMap {M N : DGRightModuleCat.{uR, uA, uM}
     (ContinuationCocycle.continuationHom_twistedCochainComplexMap M.isDGRightModule
       N.isDGRightModule (φ.σ i) f))).trans (HomologicalComplex.homologyMap_comp _ _ n)
 
-/-- **The maps of cohomology functors of a morphism of continuation systems, as a natural
-transformation of functors of the coefficients**: at a DG right module `M`, the natural
-transformation `homologyMap φ` from `i ↦ H^n(M ⊗ ⟨P i⟩)` to `i ↦ H^n(M ⊗ ⟨P' i⟩)`. -/
+/-- *The maps of cohomology functors of a morphism of continuation systems, as a natural
+transformation of functors of the coefficients*: at a DG right module $`M`, the natural
+transformation $`\operatorname{homologyMap}(\varphi)` from
+$`i \mapsto H^n(M \otimes \langle P i\rangle)` to $`i \mapsto H^n(M \otimes \langle P' i\rangle)`.
+-/
 noncomputable def coefficientHomologyNatTrans (n : ℤ) :
     S.coefficientHomologyFunctor.{w, uR, uA, uM} n ⟶ S'.coefficientHomologyFunctor n where
   app M := homologyMap φ M.isDGRightModule n
@@ -417,9 +432,10 @@ variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 -- into `ModuleCat` here, and its universe constraints get stuck instead of failing.
 attribute [local instance high] HasColimitsOfShape.has_colimit
 
-/-- **The maps of direct limits of a morphism of continuation systems, as a natural transformation
-of functors of the coefficients**: at a DG right module `M`, the map
-`colim_i H^n(M ⊗ ⟨P i⟩) ⟶ colim_i H^n(M ⊗ ⟨P' i⟩)` induced by `φ`. -/
+/-- *The maps of direct limits of a morphism of continuation systems, as a natural transformation of
+functors of the coefficients*: at a DG right module $`M`, the map
+$`\operatorname{colim}_i H^n(M \otimes \langle P i\rangle) \longrightarrow \operatorname{colim}_i H^n(M \otimes \langle P' i\rangle)`
+induced by {lean}`φ`. -/
 noncomputable def directLimitNatTrans (n : ℤ) :
     S.directLimitFunctor.{w, uR, uA, uM} n ⟶ S'.directLimitFunctor n :=
   Functor.whiskerRight (φ.coefficientHomologyNatTrans n) colim
@@ -447,11 +463,11 @@ theorem directLimitNatTrans_comp (ψ : S' ⟶ S'') (n : ℤ) :
   rw [directLimitNatTrans, coefficientHomologyNatTrans_comp, Functor.whiskerRight_comp]
   rfl
 
-/-- **The maps of direct limits of a morphism of continuation systems extend from bounded-below to
-arbitrary coefficients.** Over a filtered preorder and a DG algebra concentrated in nonpositive
-cohomological degrees, if `φ : S ⟶ S'` induces an isomorphism of the direct limits of cohomology
-for every DG right module whose cohomology vanishes above some degree, then it does so for every DG
-right module. -/
+/-- *The maps of direct limits of a morphism of continuation systems extend from bounded-below to
+arbitrary coefficients.* Over a filtered preorder and a DG algebra concentrated in nonpositive
+cohomological degrees, if $`\varphi : S \longrightarrow S'` induces an isomorphism of the direct
+limits of cohomology for every DG right module whose cohomology vanishes above some degree, then it
+does so for every DG right module. -/
 theorem isIso_colimMap_homologyMap_of_forall_cohomologyGrading_eq_bot [IsFiltered ι]
     [PreservesColimitsOfShape ι (forget (ModuleCat.{max uP uM} R))]
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) {n : ℤ}

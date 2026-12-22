@@ -8,58 +8,62 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Multilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Moving strict units through the inputs of an `A∞` module
+# Moving strict units through the inputs of an $`A_\infty` module
 
-Let `M` be an ungraded `A∞` right module over a differential algebra `(A, d)`, over a ring of
-characteristic two, strictly unital for a family `ι` of cycles of `A`
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital`): its operations `m_{n+1}`, `n ≥ 2`,
-vanish on every tuple containing some `ι s`. Then a unit `ι s` can be moved along the inputs of an
-operation. In the relation of the module with `ι s` among the inputs, every composite and
-differential term vanishes when `ι s` is neither the first nor the last input
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.ungradedStasheffComp_eq_zero`,
-`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.ungradedStasheffDiff_eq_zero`), as does
-every product term away from `ι s`
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_eq_zero`): each keeps
-`ι s` among the inputs of an operation of arity at least three. So the two products of `ι s` with
-its neighbours agree
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_castSucc_castSucc`). This
-extends the case of a unit after the last input
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act`) to the other positions:
+Let $`M` be an ungraded $`A_\infty` right module over a differential algebra $`(A, d)`, over a ring
+of characteristic two, strictly unital for a family $`\iota` of cycles of $`A`
+({name}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital`): its operations $`m_{n+1}`,
+$`n \ge 2`, vanish on every tuple containing some $`\iota s`. Then a unit $`\iota s` can be moved
+along the inputs of an operation. In the relation of the module with $`\iota s` among the inputs,
+every composite and differential term vanishes when $`\iota s` is neither the first nor the last
+input
+({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.ungradedStasheffComp_eq_zero`,
+{forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.ungradedStasheffDiff_eq_zero`), as
+does every product term away from $`\iota s`
+({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_eq_zero`): each
+keeps $`\iota s` among the inputs of an operation of arity at least three. So the two products of
+$`\iota s` with its neighbours agree
+({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_castSucc_castSucc`).
+This extends the case of a unit after the last input
+({name}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act`) to the other positions:
 
 * a unit before the first input moves onto the module element,
-  `m_{n+2}(m₂(m, ι s), a₁, …) = m_{n+2}(m, ι s a₁, …)`
-  (`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_act_one`);
+  $`m_{n+2}(m_2(m, \iota s), a_1, \ldots) = m_{n+2}(m, \iota s a_1, \ldots)`
+  ({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_act_one`);
 * a unit between two inputs moves from one to the other,
-  `m(m, …, aᵢ ι s, aᵢ₊₁, …) = m(m, …, aᵢ, ι s aᵢ₊₁, …)`
-  (`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_update_castSucc_mul`).
+  $`m(m, \ldots, a_i \iota s, a_{i+1}, \ldots) = m(m, \ldots, a_i, \iota s a_{i+1}, \ldots)`
+  ({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_update_castSucc_mul`).
 
 So the operations of a strictly unital module are balanced over its units, as maps out of
-`M ⊗_I A ⊗_I ⋯ ⊗_I A` over the ring `I` of idempotents are. In particular, when
-`m₂(m, ι (u 0)) = m` and `bₗ * ι (u (l + 1)) = bₗ` for each `l`, units on the left of the inputs
-are absorbed:
-`m(m, ι (u 0) b₀, …, ι (u n) bₙ) = m(m, b₀, …, bₙ)`
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_unit_mul`). This is how the box tensor
-product of a strictly unital module with the identity type `DA` bimodule is identified with the
-module.
+$`M \otimes_I A \otimes_I \cdots \otimes_I A` over the ring $`I` of idempotents are. In particular,
+when $`m_2(m, \iota (u 0)) = m` and $`b_l \cdot \iota(u(l + 1)) = b_l` for each $`l`, units on the
+left of the inputs are absorbed:
+$`m(m, \iota(u(0)) b_0, \ldots, \iota(u(n)) b_n) = m(m, b_0, \ldots, b_n)`
+({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_unit_mul`). This is how the box
+tensor product of a strictly unital module with the identity type $`\mathit{DA}` bimodule is
+identified with the module.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_castSucc_castSucc`: the
-  products of a unit with its two neighbours give the same operation.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_act_one`: moving a unit off the first
-  input.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_update_castSucc_mul`: moving a unit
-  between adjacent inputs.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_unit_mul`: units on the left of the
-  inputs are absorbed.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_castSucc_castSucc`:
+  the products of a unit with its two neighbours give the same operation.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_act_one`: moving a unit off
+  the first input.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_update_castSucc_mul`: moving a
+  unit between adjacent inputs.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_unit_mul`: units on the left
+  of the inputs are absorbed.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2
-  (strictly unital `A∞` modules over an algebra with idempotents).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2
+  (strictly unital $`A_\infty` modules over an algebra with idempotents).
 -/
 
 public section
@@ -73,9 +77,9 @@ variable {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [M
 
 /-! ### Terms of the relations with a unit among the inputs -/
 
-/-- The differential terms of the relation of length `n ≥ 2` vanish on inputs containing a cycle
-`ι s`: the term differentiating `ι s` vanishes, and every other one keeps `ι s` among the inputs
-of an operation of arity at least three. -/
+/-- The differential terms of the relation of length $`n \ge 2` vanish on inputs containing a cycle
+{lean}`ι s`: the term differentiating {lean}`ι s` vanishes, and every other one keeps {lean}`ι s`
+among the inputs of an operation of arity at least three. -/
 theorem IsStrictlyUnital.ungradedStasheffDiff_eq_zero (hMm : Mm.IsStrictlyUnital ι) {s : S}
     (hs : d (ι s) = 0) {n : ℕ} (hn : 2 ≤ n) {b : Fin n → A} {q : Fin n} (hq : b q = ι s)
     (m : M) : ungradedStasheffDiff Mm.act d n b m = 0 := by
@@ -86,8 +90,9 @@ theorem IsStrictlyUnital.ungradedStasheffDiff_eq_zero (hMm : Mm.IsStrictlyUnital
   · rw [hMm.act_eq_zero hn (i := q) (s := s) (by rw [Function.update_of_ne hl.symm, hq]),
       LinearMap.zero_apply]
 
-/-- The composite terms of the relation vanish on inputs with a unit `ι s` neither first nor last:
-each composite term has `ι s` among the inputs of an operation of arity at least three. -/
+/-- The composite terms of the relation vanish on inputs with a unit {lean}`ι s` neither first nor
+last: each composite term has {lean}`ι s` among the inputs of an operation of arity at least three.
+-/
 theorem IsStrictlyUnital.ungradedStasheffComp_eq_zero (hMm : Mm.IsStrictlyUnital ι) {s : S}
     {n : ℕ} {b : Fin n → A} {q : Fin n} (hq0 : 0 < (q : ℕ)) (hqn : (q : ℕ) + 1 < n)
     (hq : b q = ι s) (m : M) : ungradedStasheffComp Mm.act n b m = 0 := by
@@ -102,7 +107,7 @@ theorem IsStrictlyUnital.ungradedStasheffComp_eq_zero (hMm : Mm.IsStrictlyUnital
       LinearMap.zero_apply, map_zero]
 
 /-- A product term of the relation vanishes when the two contracted inputs are away from a unit
-`ι s`: the unit stays among the inputs of an operation of arity at least three. -/
+{lean}`ι s`: the unit stays among the inputs of an operation of arity at least three. -/
 theorem IsStrictlyUnital.act_contractNth_eq_zero (hMm : Mm.IsStrictlyUnital ι) {s : S} {n : ℕ}
     (hn : 2 ≤ n) {b : Fin (n + 1) → A} {q : Fin (n + 1)} (hq : b q = ι s) {l : Fin n}
     (hl : (l : ℕ) + 1 < q ∨ (q : ℕ) < l) : Mm.act n (Fin.contractNth l.castSucc (· * ·) b) = 0 := by
@@ -114,10 +119,11 @@ theorem IsStrictlyUnital.act_contractNth_eq_zero (hMm : Mm.IsStrictlyUnital ι) 
     rw [Fin.contractNth_apply_of_lt _ _ _ _ (by simp only [Fin.val_castSucc]; omega), ← hq]
     rfl
 
-/-- **The two products with a unit agree.** If the input at position `p + 1` of `b₀, …, bₙ₊₂` is
-a cycle `ι s`, neither first nor last, the product terms contracting it with its left and with its
-right neighbour agree: these are the only terms of the relation of length `n + 3` without `ι s`
-among the inputs of an operation of arity at least three. -/
+/-- *The two products with a unit agree.* If the input at position $`p + 1` of
+$`b_0, \ldots, b_{n+2}` is a cycle {lean}`ι s`, neither first nor last, the product terms
+contracting it with its left and with its right neighbour agree: these are the only terms of the
+relation of length $`n + 3` without {lean}`ι s` among the inputs of an operation of arity at least
+three. -/
 theorem IsStrictlyUnital.act_contractNth_castSucc_castSucc [CharP R 2]
     (hMm : Mm.IsStrictlyUnital ι) {s : S} (hs : d (ι s) = 0) {n : ℕ} (b : Fin (n + 3) → A)
     (p : Fin (n + 1)) (hp : b p.succ.castSucc = ι s) (m : M) :
@@ -136,11 +142,11 @@ theorem IsStrictlyUnital.act_contractNth_castSucc_castSucc [CharP R 2]
 
 /-! ### Moving units -/
 
-/-- **Moving a unit off the first input.** For a strictly unital module over a ring of
-characteristic two, with `d (ι s) = 0`,
-`m_{n+2}(m₂(m, ι s), a₁, …, aₙ₊₁) = m_{n+2}(m, ι s a₁, a₂, …, aₙ₊₁)`. This is the relation of length
-`n + 2` with inputs `ι s, a₁, …, aₙ₊₁`: every other term has `ι s` among the inputs of an operation
-of arity at least three. -/
+/-- *Moving a unit off the first input.* For a strictly unital module over a ring of characteristic
+two, with {lean}`d (ι s) = 0`,
+$`m_{n+2}(m_2(m, \iota s), a_1, \ldots, a_{n+1}) = m_{n+2}(m, \iota s a_1, a_2, \ldots, a_{n+1})`.
+This is the relation of length $`n + 2` with inputs $`\iota s, a_1, \ldots, a_{n+1}`: every other
+term has {lean}`ι s` among the inputs of an operation of arity at least three. -/
 theorem IsStrictlyUnital.act_act_one [CharP R 2] (hMm : Mm.IsStrictlyUnital ι) {s : S}
     (hs : d (ι s) = 0) {n : ℕ} (a : Fin (n + 1) → A) (m : M) :
     Mm.act (n + 1) a (Mm.act 1 (fun _ => ι s) m) =
@@ -183,12 +189,13 @@ theorem IsStrictlyUnital.act_act_one [CharP R 2] (hMm : Mm.IsStrictlyUnital ι) 
   rw [hcomp, hMm.ungradedStasheffDiff_eq_zero hs (by omega) hb0, hmul, add_zero] at h
   exact (add_eq_zero_iff_eq_of_charTwo R).mp h
 
-/-- **Moving a unit between adjacent inputs.** For a strictly unital module over a ring of
-characteristic two, with `d (ι s) = 0`, the unit `ι s` may be moved from the right of an input
-`aᵢ` to the left of the next one:
-`m(m, a₁, …, aᵢ ι s, aᵢ₊₁, …, aₙ₊₂) = m(m, a₁, …, aᵢ, ι s aᵢ₊₁, …, aₙ₊₂)`. These are the two
-product terms with `ι s` inserted between `aᵢ` and `aᵢ₊₁`
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_castSucc_castSucc`). -/
+/-- *Moving a unit between adjacent inputs.* For a strictly unital module over a ring of
+characteristic two, with {lean}`d (ι s) = 0`, the unit {lean}`ι s` may be moved from the right of an
+input $`a_i` to the left of the next one:
+$`m(m, a_1, \ldots, a_i \iota s, a_{i+1}, \ldots, a_{n+2}) = m(m, a_1, \ldots, a_i, \iota s a_{i+1}, \ldots, a_{n+2})`.
+These are the two product terms with {lean}`ι s` inserted between $`a_i` and $`a_{i+1}`
+({name}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_contractNth_castSucc_castSucc`).
+-/
 theorem IsStrictlyUnital.act_update_castSucc_mul [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     {s : S} (hs : d (ι s) = 0) {n : ℕ} (a : Fin (n + 2) → A) (i : Fin (n + 1)) (m : M) :
     Mm.act (n + 2) (Function.update a i.castSucc (a i.castSucc * ι s)) m =
@@ -201,11 +208,11 @@ theorem IsStrictlyUnital.act_update_castSucc_mul [CharP R 2] (hMm : Mm.IsStrictl
     Fin.contractNth_castSucc_eq_update_removeNth_succ] at h
   simpa using h
 
-/-- **Units on the left of the inputs are absorbed.** For a strictly unital module over a ring of
-characteristic two, whose units `ι s` are cycles, if `m₂(m, ι (u 0)) = m` and
-`bₗ * ι (u (l + 1)) = bₗ` for each `l`, then
-`m_{n+2}(m, ι (u 0) b₀, ι (u 1) b₁, …, ι (u n) bₙ) = m_{n+2}(m, b₀, …, bₙ)`: each `ι (u (l + 1))`
-moves onto the previous input, and `ι (u 0)` onto `m`. -/
+/-- *Units on the left of the inputs are absorbed.* For a strictly unital module over a ring of
+characteristic two, whose units $`\iota s` are cycles, if $`m_2(m, \iota (u 0)) = m` and
+$`b_l \cdot \iota(u(l + 1)) = b_l` for each $`l`, then
+$`m_{n+2}(m, \iota(u(0)) b_0, \iota(u(1)) b_1, \ldots, \iota(u(n)) b_n) = m_{n+2}(m, b_0, \ldots, b_n)`:
+each $`\iota (u (l + 1))` moves onto the previous input, and {lean}`ι (u 0)` onto {lean}`m`. -/
 theorem IsStrictlyUnital.act_unit_mul [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     (hs : ∀ s, d (ι s) = 0) {n : ℕ} (u : Fin (n + 1) → S) (b : Fin (n + 1) → A)
     (hb : ∀ l : Fin n, b l.castSucc * ι (u l.succ) = b l.castSucc) {m : M}

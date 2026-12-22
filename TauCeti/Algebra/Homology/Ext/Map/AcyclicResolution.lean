@@ -8,22 +8,27 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapAdjunction
 public import TauCeti.Algebra.Homology.Ext.AcyclicResolution
 public import TauCeti.Algebra.Homology.ShortComplex.PreservesHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact functors and classes of cocycles of resolutions
 
-Let `F ⟶ K` be a resolution in an abelian category `C` and `G : C ⥤ D` an exact functor. Then
-`G` applied to `K` is a resolution of `G(F)`, and `G` sends the class
-`CochainComplex.extMk` in `Extⁿ(P, F)` of a cocycle `f : P ⟶ Kⁿ` to the class in
-`Extⁿ(G(P), G(F))` of the cocycle `G(f)` of `G(K)`
-(`CochainComplex.mapExactFunctor_extMk`). The classes of the truncated resolutions
-correspond through the identification `CategoryTheory.ShortComplex.mapCyclesIso` of the cycles
-`G(Zⁿ) ≅ Zⁿ(G(K))` (`CochainComplex.mapExactFunctor_resolutionExtClass`). For an adjunction
-`L ⊣ G` of exact functors, the induced equivalence of `Ext` groups sends the class of a cocycle
-`f : L(P) ⟶ Kⁿ` to the class of its adjoint cocycle (`CochainComplex.extEquiv_extMk`).
+Let $`F \longrightarrow K` be a resolution in an abelian category $`C` and
+$`G : C \longrightarrow D` an exact functor. Then $`G` applied to $`K` is a resolution of $`G(F)`,
+and $`G` sends the class {name}`CochainComplex.extMk` in $`\operatorname{Ext}^n(P, F)` of a cocycle
+$`f : P \longrightarrow K^n` to the class in $`\operatorname{Ext}^n(G(P), G(F))` of the cocycle
+$`G(f)` of $`G(K)` ({forward}`CochainComplex.mapExactFunctor_extMk`). The classes of the truncated
+resolutions correspond through the identification {name}`CategoryTheory.ShortComplex.mapCyclesIso`
+of the cycles $`G(Z^n) \cong Z^n(G(K))`
+({forward}`CochainComplex.mapExactFunctor_resolutionExtClass`). For an adjunction $`L \dashv G` of
+exact functors, the induced equivalence of $`\operatorname{Ext}` groups sends the class of a cocycle
+$`f : L(P) \longrightarrow K^n` to the class of its adjoint cocycle
+({forward}`CochainComplex.extEquiv_extMk`).
 
-The resolution hypotheses on `G(K)` are supplied by `CochainComplex.map_augmentation_comp_d`,
-`CochainComplex.map_augmentation_exact` and `CochainComplex.map_exactAt_succ`.
+The resolution hypotheses on $`G(K)` are supplied by {name}`CochainComplex.map_augmentation_comp_d`,
+{name}`CochainComplex.map_augmentation_exact` and {name}`CochainComplex.map_exactAt_succ`.
 -/
 
 public section
@@ -44,7 +49,8 @@ variable {C : Type*} [Category* C] [Abelian C] {D : Type*} [Category* D] [Abelia
   (hGK : ∀ j, ((G.mapHomologicalComplex _).obj K).ExactAt (j + 1))
 
 include hι' hK hGι' hGK in
-/-- An exact functor sends the class of the truncated resolution `F ⟶ K⁰ ⟶ ⋯ ⟶ Kⁿ ⟶ Zⁿ⁺¹` to the
+/-- An exact functor sends the class of the truncated resolution
+$`F \longrightarrow K^0 \longrightarrow \cdots \longrightarrow K^n \longrightarrow Z^{n+1}` to the
 class of the truncated resolution of its image, through the identification of cycles. -/
 lemma mapExactFunctor_resolutionExtClass (n : ℕ) :
     (K.resolutionExtClass ι hι hι' hK n).mapExactFunctor G =
@@ -83,9 +89,10 @@ lemma mapExactFunctor_resolutionExtClass (n : ℕ) :
     exact Ext.comp_assoc _ _ _ _ _ (by omega)
 
 include hι' hK hGι' hGK in
-/-- **Exact functors preserve classes of cocycles.** An exact functor `G` sends the class in
-`Extⁿ(P, F)` of a cocycle `f : P ⟶ Kⁿ` of a resolution `F ⟶ K` to the class of the cocycle
-`G(f)` of the resolution `G(F) ⟶ G(K)`. -/
+/-- *Exact functors preserve classes of cocycles.* An exact functor {lean}`G` sends the class in
+$`\operatorname{Ext}^n(P, F)` of a cocycle $`f : P \longrightarrow K^n` of a resolution
+$`F \longrightarrow K` to the class of the cocycle $`G(f)` of the resolution
+$`G(F) \longrightarrow G(K)`. -/
 theorem mapExactFunctor_extMk {P : C} {n : ℕ} (f : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0) :
     (K.extMk ι hι hι' hK f hf).mapExactFunctor G =
       extMk (K := (G.mapHomologicalComplex _).obj K) (G.map ι) hGι hGι' hGK (G.map f)
@@ -108,8 +115,9 @@ variable {G} (L : D ⥤ C) [L.Additive] [PreservesFiniteLimits L] [PreservesFini
   (adj : L ⊣ G)
 
 include hι' hK in
-/-- An adjunction `L ⊣ G` of exact functors sends the class in `Extⁿ(L(P), F)` of a cocycle
-`f : L(P) ⟶ Kⁿ` to the class in `Extⁿ(P, G(F))` of the adjoint cocycle of `G(K)`. -/
+/-- An adjunction {lean}`L ⊣ G` of exact functors sends the class in
+$`\operatorname{Ext}^n(L(P), F)` of a cocycle $`f : L(P) \longrightarrow K^n` to the class in
+$`\operatorname{Ext}^n(P, G(F))` of the adjoint cocycle of $`G(K)`. -/
 theorem extEquiv_extMk {P : D} {n : ℕ} (f : L.obj P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0) :
     adj.extEquiv (K.extMk ι hι hι' hK f hf) =
       extMk (K := (G.mapHomologicalComplex _).obj K) (G.map ι) (map_augmentation_comp_d G hι)

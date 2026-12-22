@@ -8,23 +8,29 @@ module
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 public import TauCeti.Algebra.Homology.Embedding.MapExtend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors applied to complexes extended by zero
 
-Let `e : c.Embedding c'` be an embedding of complex shapes and `F : C ⥤ D` a functor preserving
-zero morphisms between categories with zero objects. Applying `F` termwise to the extension
-`K.extend e` of a complex `K` gives the extension of `F(K)`: in the degrees of the image of `e`
-both complexes have the terms of `F(K)`, and in the other degrees both are zero. This is
-`CategoryTheory.Functor.mapHomologicalComplexExtendIso`, a natural isomorphism
-`e.extendFunctor C ⋙ F.mapHomologicalComplex c' ≅ F.mapHomologicalComplex c ⋙ e.extendFunctor D`
-whose components are the isomorphisms `HomologicalComplex.mapExtendIso`.
-For an additive functor it descends to homotopy categories
-(`CategoryTheory.Functor.mapHomotopyCategoryExtendIso`).
+Let $`e`, a term of {name}`ComplexShape.Embedding` from $`c` to $`c'`, be an embedding of complex
+shapes and $`F \colon C \to D` a functor preserving zero morphisms between categories with zero
+objects. Applying $`F` termwise to the extension $`\operatorname{extend}(K, e)` of a complex $`K`
+gives the extension of $`F(K)`: in the degrees of the image of $`e` both complexes have the terms
+of $`F(K)`, and in the other degrees both are zero. This is
+{forward}`CategoryTheory.Functor.mapHomologicalComplexExtendIso`, a natural isomorphism
+{name}`ComplexShape.Embedding.extendFunctor` (for $`e` and $`C`) followed by
+{name}`CategoryTheory.Functor.mapHomologicalComplex` (for $`F` and $`c'`), isomorphic to
+{name}`CategoryTheory.Functor.mapHomologicalComplex` (for $`F` and $`c`) followed by
+{name}`ComplexShape.Embedding.extendFunctor` (for $`e` and $`D`) whose components are the
+isomorphisms {name}`HomologicalComplex.mapExtendIso`. For an additive functor it descends to
+homotopy categories ({forward}`CategoryTheory.Functor.mapHomotopyCategoryExtendIso`).
 
-For instance, an injective resolution indexed by `ℕ` becomes a complex indexed by `ℤ` by
-extension along `ComplexShape.embeddingUpNat`, and these isomorphisms say that applying a functor
-commutes with this reindexing.
+For instance, an injective resolution indexed by $`\mathbb{N}` becomes a complex indexed by
+$`\mathbb{Z}` by extension along {name}`ComplexShape.embeddingUpNat`, and these isomorphisms say
+that applying a functor commutes with this reindexing.
 -/
 
 public section
@@ -43,8 +49,8 @@ section ZeroMorphisms
 variable [HasZeroMorphisms C] [HasZeroObject C] [HasZeroMorphisms D] [HasZeroObject D]
   (F : C ⥤ D) [F.PreservesZeroMorphisms] (e : c.Embedding c')
 
-/-- Applying `F` to extensions of complexes gives the extensions of `F` applied to them,
-naturally. Its components are `HomologicalComplex.mapExtendIso`. -/
+/-- Applying {lean}`F` to extensions of complexes gives the extensions of {lean}`F` applied to them,
+naturally. Its components are {name}`HomologicalComplex.mapExtendIso`. -/
 def mapHomologicalComplexExtendIso :
     e.extendFunctor C ⋙ F.mapHomologicalComplex c' ≅
       F.mapHomologicalComplex c ⋙ e.extendFunctor D :=
@@ -61,7 +67,7 @@ end ZeroMorphisms
 variable [Preadditive C] [HasZeroObject C] [Preadditive D] [HasZeroObject D] (F : C ⥤ D)
   [F.Additive] (e : c.Embedding c') [e.IsRelIff]
 
-/-- Applying an additive functor `F` commutes with extension along `e` on homotopy
+/-- Applying an additive functor {lean}`F` commutes with extension along {lean}`e` on homotopy
 categories. -/
 def mapHomotopyCategoryExtendIso :
     e.extendHomotopyFunctor C ⋙ F.mapHomotopyCategory c' ≅

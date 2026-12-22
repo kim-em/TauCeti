@@ -10,58 +10,67 @@ public import Mathlib.LinearAlgebra.Span.Basic
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
 import Mathlib.Tactic.Abel
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian elimination in a free differential module
 
-Let `d` be a square-zero endomorphism of the free module `ι →₀ R` over a ring `R`, and let
-`x ≠ y` be two generators such that the coefficient `u = ⟨d x, y⟩` of `y` in `d x` is a unit.
-Then the pair `x, y` can be cancelled: `d` contracts onto the free module on the remaining
-generators `{x, y}ᶜ`, with the reduced differential
+Let $`d` be a square-zero endomorphism of the free module $`\iota \to_0 R` over a ring $`R`, and let
+$`x \ne y` be two generators such that the coefficient $`u = \langle d x, y\rangle` of $`y` in
+$`d x` is a unit. Then the pair $`x, y` can be cancelled: $`d` contracts onto the free module on the
+remaining generators $`\{x, y\}^c`, with the reduced differential
 
-`d' w = d w - ⟨d w, y⟩ u⁻¹ d x`
+$`d' w = d w - \langle d w, y\rangle u^{-1} d x`
 
-restricted to `{x, y}ᶜ` (`LinearMap.gaussianElimination`). In matrix form, the coefficient of `j`
-in `d' i` is the Schur complement `⟨d i, j⟩ - ⟨d i, y⟩ u⁻¹ ⟨d x, j⟩`
-(`LinearMap.gaussianElimination_single_apply`).
+restricted to $`\{x, y\}^c` ({forward}`LinearMap.gaussianElimination`). In matrix form, the
+coefficient of $`j` in $`d' i` is the Schur complement
+$`\langle d i, j\rangle - \langle d i, y\rangle u^{-1} \langle d x, j\rangle`
+({forward}`LinearMap.gaussianElimination_single_apply`).
 
-The contraction (`LinearMap.gaussianEliminationContraction`) is a special one, with homotopy
-`h z = ⟨z, y⟩ u⁻¹ x` (`LinearMap.gaussianEliminationHomotopy`). It satisfies `h² = 0` because
-`x ≠ y`, and `h d h = h` because `u` is invertible. With `d² = 0` this makes `d h + h d` an
-idempotent commuting with `d`, the projection onto the span of `x` and `d x` along the chains `z`
-with `⟨z, y⟩ = ⟨d z, y⟩ = 0`. Writing `ψ = 1 - (d h + h d)` for the complementary idempotent, the
-inclusion of the contraction is `ψ` on the generators other than `x` and `y`, and its projection is
-`ψ` followed by restriction to these generators. In particular `d'` squares to zero
-(`LinearMap.gaussianElimination_comp_self`), and its homology is that of `d`
-(`TauCeti.LinearContraction.homologyEquiv` in
-`TauCeti.Algebra.Homology.Contraction.Linear.Homology.Equiv`).
+The contraction ({forward}`LinearMap.gaussianEliminationContraction`) is a special one, with
+homotopy $`h z = \langle z, y\rangle u^{-1} x` ({forward}`LinearMap.gaussianEliminationHomotopy`).
+It satisfies $`h^2 = 0` because $`x \ne y`, and $`h d h = h` because $`u` is invertible. With
+$`d^2 = 0` this makes $`d h + h d` an idempotent commuting with $`d`, the projection onto the span
+of $`x` and $`d x` along the chains $`z` with $`\langle z, y\rangle = \langle d z, y\rangle = 0`.
+Writing $`\psi = 1 - (d h + h d)` for the complementary idempotent, the inclusion of the contraction
+is $`\psi` on the generators other than $`x` and $`y`, and its projection is $`\psi` followed by
+restriction to these generators. In particular $`d'` squares to zero
+({forward}`LinearMap.gaussianElimination_comp_self`), and its homology is that of $`d`
+({name (scope := "TauCeti.Algebra.Homology.Contraction.Linear.Homology.Equiv")}`TauCeti.LinearContraction.homologyEquiv`
+in {module -checked}`TauCeti.Algebra.Homology.Contraction.Linear.Homology.Equiv`).
 
 This is the algebraic model of how a based complex changes when a pair of generators joined by an
 invertible coefficient is born or dies, as at a birth–death point of a generic one-parameter family
 of Morse functions, whose two critical points of adjacent index are joined by a single trajectory.
-Only the coefficients of `d` enter: if `d` lowers a degree on the generators by a fixed amount, so
-does `d'` (`LinearMap.eq_add_of_gaussianElimination_single_apply_ne_zero`). This construction
-produces the contraction over any ring without a grading. For a based homological complex over a
-commutative ring, `HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible` computes the
-reduced differential as a Schur complement. The two-periodic torsion identities are in
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation`.
+Only the coefficients of $`d` enter: if $`d` lowers a degree on the generators by a fixed amount, so
+does $`d'` ({forward}`LinearMap.eq_add_of_gaussianElimination_single_apply_ne_zero`). This
+construction produces the contraction over any ring without a grading. For a based homological
+complex over a commutative ring,
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Cancellation")}`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible`
+computes the reduced differential as a Schur complement. The two-periodic torsion identities are in
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation`.
 
 ## Main definitions
 
-* `LinearMap.gaussianEliminationHomotopy`: the homotopy `z ↦ ⟨z, y⟩ u⁻¹ x`.
-* `LinearMap.gaussianElimination`: the reduced differential on the free module on `{x, y}ᶜ`.
-* `LinearMap.gaussianEliminationContraction`: the special contraction of `d` onto it.
+* {forward}`LinearMap.gaussianEliminationHomotopy`: the homotopy
+  $`z \mapsto \langle z, y\rangle u^{-1} x`.
+* {forward}`LinearMap.gaussianElimination`: the reduced differential on the free module on
+  $`\{x, y\}^c`.
+* {forward}`LinearMap.gaussianEliminationContraction`: the special contraction of $`d` onto it.
 
 ## Main results
 
-* `LinearMap.gaussianElimination_single_apply`: its coefficients are the Schur complements of `u`.
-* `LinearMap.gaussianElimination_comp_self`: it squares to zero.
-* `LinearMap.eq_add_of_gaussianElimination_single_apply_ne_zero`: it lowers a degree on the
-  generators when `d` does.
+* {forward}`LinearMap.gaussianElimination_single_apply`: its coefficients are the Schur complements
+  of $`u`.
+* {forward}`LinearMap.gaussianElimination_comp_self`: it squares to zero.
+* {forward}`LinearMap.eq_add_of_gaussianElimination_single_apply_ne_zero`: it lowers a degree on the
+  generators when $`d` does.
 
 ## References
 
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   Lemma 4.2 (Gaussian elimination).
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*, Publ. Math. IHÉS 39 (1970), for births and deaths of critical
@@ -77,28 +86,31 @@ namespace LinearMap
 
 variable {R ι : Type*} [Ring R] (d : Module.End R (ι →₀ R)) (x y : ι)
 
-/-- The homotopy `z ↦ ⟨z, y⟩ u⁻¹ x` of Gaussian elimination, where `u = ⟨d x, y⟩`. -/
+/-- The homotopy $`z \mapsto \langle z, y\rangle u^{-1} x` of Gaussian elimination, where
+$`u = \langle d x, y\rangle`. -/
 noncomputable def gaussianEliminationHomotopy : Module.End R (ι →₀ R) :=
   (toSpanSingleton R R (d (Finsupp.single x 1) y)⁻¹ʳ ∘ₗ
     FunLike.evalLinearMap R (ι →₀ R) y).smulRight (Finsupp.single x 1)
 
-/-- The **reduced differential** of Gaussian elimination at the pair `x, y`: on the free module
-on the generators other than `x` and `y`, it is `w ↦ d w - ⟨d w, y⟩ u⁻¹ d x`, where
-`u = ⟨d x, y⟩`, restricted to these generators. -/
+/-- The *reduced differential* of Gaussian elimination at the pair $`x, y`: on the free module on
+the generators other than {lean}`x` and {lean}`y`, it is
+$`w \mapsto d w - \langle d w, y\rangle u^{-1} d x`, where $`u = \langle d x, y\rangle`, restricted
+to these generators. -/
 noncomputable def gaussianElimination : Module.End R (({x, y}ᶜ : Set ι) →₀ R) :=
   lsubtypeDomain _ ∘ₗ (d - d ∘ₗ d.gaussianEliminationHomotopy x y ∘ₗ d) ∘ₗ
     lmapDomain R R ((↑) : ({x, y}ᶜ : Set ι) → ι)
 
 variable {d x y}
 
-/-- The homotopy of Gaussian elimination sends `z` to `⟨z, y⟩ u⁻¹ x`, where `u = ⟨d x, y⟩`. -/
+/-- The homotopy of Gaussian elimination sends {lean}`z` to $`\langle z, y\rangle u^{-1} x`, where
+$`u = \langle d x, y\rangle`. -/
 @[simp]
 theorem gaussianEliminationHomotopy_apply (z : ι →₀ R) :
     d.gaussianEliminationHomotopy x y z =
       (z y * (d (Finsupp.single x 1) y)⁻¹ʳ) • Finsupp.single x 1 := by
   simp [gaussianEliminationHomotopy]
 
-/-- The coefficient of a generator `j` in the reduced differential of a chain `w`. -/
+/-- The coefficient of a generator {lean}`j` in the reduced differential of a chain {lean}`w`. -/
 theorem gaussianElimination_apply (w : ({x, y}ᶜ : Set ι) →₀ R) (j : ({x, y}ᶜ : Set ι)) :
     d.gaussianElimination x y w j =
       d (w.mapDomain (↑)) j -
@@ -107,8 +119,9 @@ theorem gaussianElimination_apply (w : ({x, y}ᶜ : Set ι) →₀ R) (j : ({x, 
     lsubtypeDomain_apply, subtypeDomain_apply, sub_apply,
     gaussianEliminationHomotopy_apply, map_smul, smul_apply, smul_eq_mul, mul_assoc]
 
-/-- The coefficients of the reduced differential are the **Schur complements**
-`⟨d i, j⟩ - ⟨d i, y⟩ u⁻¹ ⟨d x, j⟩` of `u = ⟨d x, y⟩`. -/
+/-- The coefficients of the reduced differential are the *Schur complements*
+$`\langle d i, j\rangle - \langle d i, y\rangle u^{-1} \langle d x, j\rangle` of
+$`u = \langle d x, y\rangle`. -/
 @[simp]
 theorem gaussianElimination_single_apply (i j : ({x, y}ᶜ : Set ι)) (a : R) :
     d.gaussianElimination x y (Finsupp.single i a) j =
@@ -116,17 +129,18 @@ theorem gaussianElimination_single_apply (i j : ({x, y}ᶜ : Set ι)) (a : R) :
         d (Finsupp.single i a) y * (d (Finsupp.single x 1) y)⁻¹ʳ * d (Finsupp.single x 1) j := by
   rw [gaussianElimination_apply, mapDomain_single]
 
-/-- A coefficient `⟨d' i, j⟩` of the reduced differential vanishes when `⟨d i, j⟩` does and the
-path from `i` to `j` through the cancelled pair is broken. -/
+/-- A coefficient $`\langle d' i, j\rangle` of the reduced differential vanishes when
+$`\langle d i, j\rangle` does and the path from {lean}`i` to {lean}`j` through the cancelled pair is
+broken. -/
 theorem gaussianElimination_single_apply_eq_zero {i j : ({x, y}ᶜ : Set ι)} {a : R}
     (hij : d (Finsupp.single i a) j = 0)
     (hy : d (Finsupp.single i a) y = 0 ∨ d (Finsupp.single x 1) j = 0) :
     d.gaussianElimination x y (Finsupp.single i a) j = 0 := by
   rcases hy with hy | hy <;> simp [hij, hy]
 
-/-- If every nonzero coefficient `⟨d i, j⟩` has `deg i = deg j + k`, so that `d` lowers the
-degree `deg` by `k`, and the cancelled pair is joined by a nonzero coefficient, then the reduced
-differential also lowers `deg` by `k`. -/
+/-- If every nonzero coefficient $`\langle d i, j\rangle` has {lean}`deg i = deg j + k`, so that
+{lean}`d` lowers the degree {lean}`deg` by {lean}`k`, and the cancelled pair is joined by a nonzero
+coefficient, then the reduced differential also lowers {lean}`deg` by {lean}`k`. -/
 theorem eq_add_of_gaussianElimination_single_apply_ne_zero {G : Type*} [Add G] {deg : ι → G}
     {k : G} (hdeg : ∀ i j a, d (Finsupp.single i a) j ≠ 0 → deg i = deg j + k)
     (hu : d (Finsupp.single x 1) y ≠ 0) {i j : ({x, y}ᶜ : Set ι)} {a : R}
@@ -144,7 +158,7 @@ theorem eq_add_of_gaussianElimination_single_apply_ne_zero {G : Type*} [Add G] {
 section Contraction
 
 variable (d x y) in
-/-- The complementary idempotent `1 - (d h + h d)` of Gaussian elimination. -/
+/-- The complementary idempotent $`1 - (d h + h d)` of Gaussian elimination. -/
 private noncomputable def complement : Module.End R (ι →₀ R) :=
   LinearMap.id - (d ∘ₗ d.gaussianEliminationHomotopy x y + d.gaussianEliminationHomotopy x y ∘ₗ d)
 
@@ -228,9 +242,10 @@ private theorem complement_mapDomain_subtypeDomain_complement (z : ι →₀ R) 
     map_sub, complement_complement hd hxy hu, complement_single_left hxy hu, sub_zero]
 
 variable (d x y) in
-/-- **Gaussian elimination.** If `d` squares to zero and the coefficient `⟨d x, y⟩` is a unit for
-generators `x ≠ y`, then `d` contracts onto its reduced differential on the free module on the
-remaining generators, by a special contraction with homotopy `z ↦ ⟨z, y⟩ ⟨d x, y⟩⁻¹ x`. -/
+/-- *Gaussian elimination.* If {lean}`d` squares to zero and the coefficient
+$`\langle d x, y\rangle` is a unit for generators $`x \ne y`, then {lean}`d` contracts onto its
+reduced differential on the free module on the remaining generators, by a special contraction with
+homotopy $`z \mapsto \langle z, y\rangle \langle d x, y\rangle^{-1} x`. -/
 noncomputable def gaussianEliminationContraction :
     TauCeti.LinearSpecialContraction d (d.gaussianElimination x y) where
   incl := complement d x y ∘ₗ lmapDomain R R (↑)
@@ -269,15 +284,16 @@ noncomputable def gaussianEliminationContraction :
     refine LinearMap.ext fun z ↦ ?_
     simp only [LinearMap.comp_apply, LinearMap.zero_apply, homotopy_homotopy hxy]
 
-/-- The homotopy of Gaussian elimination is `z ↦ ⟨z, y⟩ u⁻¹ x`, where `u = ⟨d x, y⟩`. -/
+/-- The homotopy of Gaussian elimination is $`z \mapsto \langle z, y\rangle u^{-1} x`, where
+$`u = \langle d x, y\rangle`. -/
 @[simp]
 theorem gaussianEliminationContraction_homotopy :
     (d.gaussianEliminationContraction x y hd hxy hu).homotopy =
       d.gaussianEliminationHomotopy x y :=
   (rfl)
 
-/-- The inclusion of Gaussian elimination corrects a chain `w` on the remaining generators by a
-multiple of `x`, so that the coefficient of `y` in its boundary vanishes. -/
+/-- The inclusion of Gaussian elimination corrects a chain {lean}`w` on the remaining generators by
+a multiple of {lean}`x`, so that the coefficient of {lean}`y` in its boundary vanishes. -/
 @[simp]
 theorem gaussianEliminationContraction_incl_apply (w : ({x, y}ᶜ : Set ι) →₀ R) :
     (d.gaussianEliminationContraction x y hd hxy hu).incl w =
@@ -286,8 +302,8 @@ theorem gaussianEliminationContraction_incl_apply (w : ({x, y}ᶜ : Set ι) →�
   simp only [gaussianEliminationContraction, LinearMap.comp_apply, lmapDomain_apply]
   rw [complement_apply, homotopy_mapDomain, map_zero, sub_zero, gaussianEliminationHomotopy_apply]
 
-/-- The projection of Gaussian elimination removes from a chain `z` the multiple of `d x`
-cancelling its coefficient of `y`, and restricts to the remaining generators. -/
+/-- The projection of Gaussian elimination removes from a chain {lean}`z` the multiple of $`d x`
+cancelling its coefficient of {lean}`y`, and restricts to the remaining generators. -/
 @[simp]
 theorem gaussianEliminationContraction_proj_apply (z : ι →₀ R) :
     (d.gaussianEliminationContraction x y hd hxy hu).proj z =

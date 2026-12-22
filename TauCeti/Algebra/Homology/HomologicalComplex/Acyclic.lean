@@ -10,26 +10,31 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors preserving acyclicity of complexes in an adapted class
 
-Let `F : C ⥤ D` be an additive functor between abelian categories and `P` a class of objects of
-`C`, closed under isomorphisms, such that in a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` with `A`
-and `B` in `P` also `C` lies in `P`, and `F` sends such a sequence to a short exact sequence. Then
-`F` sends acyclic complexes `0 ⟶ Q⁰ ⟶ Q¹ ⟶ ⋯` with terms in `P` to acyclic complexes
-(`HomologicalComplex.Acyclic.map_of_shortExact`), and likewise acyclic complexes indexed by `ℤ`
-with terms in `P` which vanish below some degree
-(`HomologicalComplex.Acyclic.map_of_shortExact_of_isStrictlyGE`). The cycles `Zⁿ` lie in `P` by
-induction, using the short exact sequences `0 ⟶ Zⁿ ⟶ Qⁿ ⟶ Zⁿ⁺¹ ⟶ 0`, and `F` keeps these exact;
-this gives exactness of `F(Q)` degree by degree
-(`HomologicalComplex.mapHomologicalComplex_obj_exactAt_of_exact_map`).
+Let $`F \colon C \longrightarrow D` be an additive functor between abelian categories and $`P` a
+class of objects of $`C`, closed under isomorphisms, such that in a short exact sequence
+$`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0` with $`A` and $`B` in
+$`P` also $`C` lies in $`P`, and $`F` sends such a sequence to a short exact sequence. Then $`F`
+sends acyclic complexes $`0 \longrightarrow Q^0 \longrightarrow Q^1 \longrightarrow \cdots` with
+terms in $`P` to acyclic complexes ({forward}`HomologicalComplex.Acyclic.map_of_shortExact`), and
+likewise acyclic complexes indexed by $`\mathbb{Z}` with terms in $`P` which vanish below some
+degree ({forward}`HomologicalComplex.Acyclic.map_of_shortExact_of_isStrictlyGE`). The cycles $`Z^n`
+lie in $`P` by induction, using the short exact sequences
+$`0 \longrightarrow Z^n \longrightarrow Q^n \longrightarrow Z^{n+1} \longrightarrow 0`, and $`F`
+keeps these exact; this gives exactness of $`F(Q)` degree by degree
+({forward}`HomologicalComplex.mapHomologicalComplex_obj_exactAt_of_exact_map`).
 
 ## References
 
 * The Stacks Project, Derived Categories, Lemma 13.15.6 (tag 05T8).
-* M. Kashiwara, P. Schapira, *Categories and Sheaves*, Grundlehren 332, Springer, 2006,
-  Definition 13.3.4, where such classes are called `F`-injective.
+* M. Kashiwara, P. Schapira, _Categories and Sheaves_, Grundlehren 332, Springer, 2006,
+  Definition 13.3.4, where such classes are called $`F`-injective.
 -/
 
 public section
@@ -45,9 +50,11 @@ namespace HomologicalComplex
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   (F : C ⥤ D) [F.Additive]
 
-/-- Let `i ⟶ j ⟶ k` be consecutive degrees of a complex `Q`, with cycles `Zⱼ` and `Zₖ`. If `F`
-keeps the cycle sequence `Zⱼ ⟶ Qⱼ ⟶ Zₖ` exact, sends `Qᵢ ⟶ Zⱼ` to an epimorphism and `Zₖ ⟶ Qₖ` to
-a monomorphism, then `F(Q)` is exact in degree `j`. -/
+/-- Let $`i \longrightarrow j \longrightarrow k` be consecutive degrees of a complex {lean}`Q`, with
+cycles $`Z_j` and $`Z_k`. If {lean}`F` keeps the cycle sequence
+$`Z_j \longrightarrow Q_j \longrightarrow Z_k` exact, sends $`Q_i \longrightarrow Z_j` to an
+epimorphism and $`Z_k \longrightarrow Q_k` to a monomorphism, then $`F(Q)` is exact in degree
+{lean}`j`. -/
 theorem mapHomologicalComplex_obj_exactAt_of_exact_map {ι : Type*} {c : ComplexShape ι}
     (Q : HomologicalComplex C c) {i j k : ι} (hi : c.prev j = i) (hk : c.next j = k)
     [Epi (F.map (Q.toCycles i j))] [Mono (F.map (Q.iCycles k))]
@@ -87,8 +94,9 @@ section Nat
 
 variable {Q : CochainComplex C ℕ}
 
-/-- The sequence `Zⁿ ⟶ Qⁿ ⟶ Zⁿ⁺¹` of the cycles of `Q`, which is
-`HomologicalComplex.cyclesShortComplex` spelled out so that its terms can be computed. -/
+/-- The sequence $`Z^n \longrightarrow Q^n \longrightarrow Z^{n+1}` of the cycles of {lean}`Q`,
+which is {name}`HomologicalComplex.cyclesShortComplex` spelled out so that its terms can be
+computed. -/
 private abbrev cyclesSequence (Q : CochainComplex C ℕ) (n : ℕ) : ShortComplex C :=
   ShortComplex.mk (Q.iCycles n) (Q.toCycles n (n + 1)) (Q.iCycles_toCycles n (n + 1))
 
@@ -120,9 +128,10 @@ private lemma epi_map_toCycles (hQ : Q.Acyclic) (hQP : ∀ n, P (Q.X n)) (n : �
   · exact (shortExact_map_cyclesSequence F P hP hF hQ hQP n).epi_g
 
 include hP hF in
-/-- **`F` preserves acyclicity of complexes in an adapted class.** Let `P` be a class of objects
-closed under isomorphisms and under cokernels of monomorphisms, on whose short exact sequences
-`F` is exact. Then `F` sends every acyclic complex `0 ⟶ Q⁰ ⟶ Q¹ ⟶ ⋯` with terms in `P` to an
+/-- *{lean}`F` preserves acyclicity of complexes in an adapted class.* Let {lean}`P` be a class of
+objects closed under isomorphisms and under cokernels of monomorphisms, on whose short exact
+sequences {lean}`F` is exact. Then {lean}`F` sends every acyclic complex
+$`0 \longrightarrow Q^0 \longrightarrow Q^1 \longrightarrow \cdots` with terms in {lean}`P` to an
 acyclic complex. -/
 theorem map_of_shortExact (hQ : Q.Acyclic) (hQP : ∀ n, P (Q.X n)) :
     ((F.mapHomologicalComplex _).obj Q).Acyclic := by
@@ -152,8 +161,8 @@ section Int
 variable {K : CochainComplex C ℤ}
 
 include hP in
-/-- In an acyclic complex `K` which vanishes below degree `b` and has terms in `P`, all cycles lie
-in `P`. -/
+/-- In an acyclic complex {lean}`K` which vanishes below degree {lean}`b` and has terms in
+{lean}`P`, all cycles lie in {lean}`P`. -/
 private lemma prop_cycles_of_isStrictlyGE (b : ℤ) [K.IsStrictlyGE b] (hK : K.Acyclic)
     (hKP : ∀ n, P (K.X n)) (n : ℤ) : P (K.cycles n) := by
   -- up to degree `b`, the cycles vanish, as `Kⁿ⁻¹ = 0` maps onto `Zⁿ` by exactness
@@ -172,10 +181,10 @@ private lemma prop_cycles_of_isStrictlyGE (b : ℤ) [K.IsStrictlyGE b] (hK : K.A
       exact hP _ (K.shortExact_mk_iCycles_toCycles _ _ (by simp) (hK _)) (ih (by lia)) (hKP _)
 
 include hP hF in
-/-- **`F` preserves acyclicity of bounded below complexes in an adapted class.** Let `P` be a class
-of objects closed under isomorphisms and under cokernels of monomorphisms, on whose short exact
-sequences `F` is exact. Then `F` sends every acyclic complex `K` with terms in `P` which vanishes
-below some degree `b` to an acyclic complex. -/
+/-- *{lean}`F` preserves acyclicity of bounded below complexes in an adapted class.* Let {lean}`P`
+be a class of objects closed under isomorphisms and under cokernels of monomorphisms, on whose short
+exact sequences {lean}`F` is exact. Then {lean}`F` sends every acyclic complex {lean}`K` with terms
+in {lean}`P` which vanishes below some degree {lean}`b` to an acyclic complex. -/
 theorem map_of_shortExact_of_isStrictlyGE (b : ℤ) [K.IsStrictlyGE b] (hK : K.Acyclic)
     (hKP : ∀ n, P (K.X n)) : ((F.mapHomologicalComplex _).obj K).Acyclic := by
   intro n

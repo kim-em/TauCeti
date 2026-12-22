@@ -9,28 +9,34 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.Category
 public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Composition
 public import TauCeti.CategoryTheory.DG.HomComplexData
 public import TauCeti.CategoryTheory.DG.HomotopyCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded category of DG bimodules
 
-DG `(A, B)`-bimodules form a category enriched in cochain complexes. Its homogeneous morphisms
-are right-linear cochains with signed left linearity, and its differential is the graded
-commutator with the module differentials. Composition in Mathlib's enriched factor order is
-`(-1)^(p*q) • (g ∘ f)`. The existing `DGCategoryData.ofKeller` supplies this sign conversion
-and the enriched associativity and unit laws.
+DG $`(A, B)`-bimodules form a category enriched in cochain complexes. Its homogeneous morphisms are
+right-linear cochains with signed left linearity, and its differential is the graded commutator with
+the module differentials. Composition in Mathlib's enriched factor order is
+$`(-1)^{p\cdot q} \cdot (g \circ f)`. The existing
+{name (full := TauCeti.DGCategoryData.ofKeller)}`DGCategoryData.ofKeller` supplies this sign
+conversion and the enriched associativity and unit laws.
 
 The closed degree-zero morphisms are exactly the ordinary DG bimodule maps, compatibly with
-identities and composition. The construction follows `DGRightModuleCat.homComplexData` and
-its closed-morphism comparison, using the signed bimodule subcomplex instead.
+identities and composition. The construction follows
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Right.DGCategory")}`DGRightModuleCat.homComplexData`
+and its closed-morphism comparison, using the signed bimodule subcomplex instead.
 
 As for the right-module enrichment, the ground ring, algebras, and carriers share one universe
-because `DGCategory` fixes the universe of its Hom complexes to that of the ground ring. The
-ordinary linear category of bimodules allows independent universes.
+because {forward_lean (ns := TauCeti.DGBimoduleCat)}`DGCategory` fixes the universe of its Hom
+complexes to that of the ground ring. The ordinary linear category of bimodules allows independent
+universes.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -50,10 +56,10 @@ namespace DGBimoduleCat
 
 /-! ### The explicit Hom-complex data -/
 
-/-- The explicit Hom-complex data of the DG category of bimodules over `hA` and `hB`:
-the Hom complex from `M` to `N` is `TauCeti.dgBimoduleHomComplex`, composition of homogeneous
-cochains is composition of the underlying maps, in Keller's order, and the identity is the
-identity cochain. -/
+/-- The explicit Hom-complex data of the DG category of bimodules over {lean}`hA` and {lean}`hB`:
+the Hom complex from $`M` to $`N` is {name}`TauCeti.dgBimoduleHomComplex`, composition of
+homogeneous cochains is composition of the underlying maps, in Keller's order, and the identity is
+the identity cochain. -/
 noncomputable def homComplexData : DGCategoryData R (DGBimoduleCat.{u, u, u, u} hA hB) :=
   DGCategoryData.ofKeller
     (fun M N => dgBimoduleHomComplex M.isDGBimodule N.isDGBimodule)
@@ -85,7 +91,8 @@ theorem homComplexData_hom :
 
 /-! ### The differential graded category -/
 
-/-- The differential graded category of differential graded bimodules over `hA` and `hB`. -/
+/-- The differential graded category of differential graded bimodules over {lean}`hA` and
+{lean}`hB`. -/
 noncomputable instance instDGCategory : DGCategory R (DGBimoduleCat.{u, u, u, u} hA hB) :=
   (homComplexData (hA := hA) (hB := hB)).toDGCategory
 
@@ -104,7 +111,7 @@ noncomputable def dgHomLinearEquivCochains (n : ℤ) :
   (eqToIso (congrArg (fun K : CochainComplex (ModuleCat R) ℤ => K.X n)
     (dgHomComplex_eq M N))).toLinearEquiv
 
-/-- The identification with cochains acts by transport along the equality of the degree-`n`
+/-- The identification with cochains acts by transport along the equality of the degree-{lean}`n`
 terms of the Hom complexes. -/
 theorem dgHomLinearEquivCochains_apply (n : ℤ) (f : DGHom R n M N) :
     dgHomLinearEquivCochains M N n f =
@@ -202,7 +209,7 @@ theorem dgCycles_eq :
   rw [mem_dgCycles, Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap,
     ← dgDifferential_eq, LinearEquiv.map_eq_zero_iff]
 
-/-- **Morphisms of differential graded bimodules are the closed degree-zero morphisms** of the
+/-- *Morphisms of differential graded bimodules are the closed degree-zero morphisms* of the
 differential graded category of bimodules. -/
 noncomputable def homLinearEquivDGCycles : (M ⟶ N) ≃ₗ[R] dgCycles R M N :=
   ((dgBimoduleHomLinearEquivZeroCocycles M.isDGBimodule N.isDGBimodule).trans

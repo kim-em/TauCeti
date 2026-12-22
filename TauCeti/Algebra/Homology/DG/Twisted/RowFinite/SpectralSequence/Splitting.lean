@@ -10,48 +10,56 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Splitting
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first page of a row-finite index spectral sequence
 
-Let `m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators `P`,
-and let `ℳ` be a DG right module. The graded piece of index `p` of the index filtration of the
-row-finite twisted complex is the complex `TauCeti.rowFiniteIndexGradedPieceComplex` of
-finite-support families of coefficients on the generators of index `p`, with the coefficient
-differential `dM` in each coordinate. This file splits its cohomology as a direct sum, over the
-generators of index `p`, of copies of the cohomology of `ℳ` shifted by `p`
-(`TauCeti.shiftedModuleComplex hM p`, whose degree-`n` term is `ℳ (n + p)`).
+Let $`m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators $`P`,
+and let $`\mathcal{M}` be a DG right module. The graded piece of index $`p` of the index filtration
+of the row-finite twisted complex is the complex {name}`TauCeti.rowFiniteIndexGradedPieceComplex` of
+finite-support families of coefficients on the generators of index $`p`, with the coefficient
+differential $`dM` in each coordinate. This file splits its cohomology as a direct sum, over the
+generators of index $`p`, of copies of the cohomology of $`\mathcal{M}` shifted by $`p`
+({name}`TauCeti.shiftedModuleComplex` of $`hM` and $`p`, whose degree-$`n` term is
+$`\mathcal{M} (n + p)`).
 
-The finite construction (`TauCeti.indexGradedPieceHomologyIso`) splits the cohomology as a
+The finite construction ({name}`TauCeti.indexGradedPieceHomologyIso`) splits the cohomology as a
 product, through the evaluations at the generators. For infinitely many generators the
 finite-support families form a direct sum, not a product, so the splitting goes through the
-insertions at the generators (`TauCeti.rowFiniteIndexGradedPieceSingle`) instead. They exhibit
-the graded piece as a coproduct of copies of the shifted module complex, degreewise
-(`TauCeti.isColimitRowFiniteIndexGradedPieceCofanX`) and hence as complexes
-(`TauCeti.isColimitRowFiniteIndexGradedPieceCofan`). Coproducts of modules are exact, so
+insertions at the generators ({forward}`TauCeti.rowFiniteIndexGradedPieceSingle`) instead. They
+exhibit the graded piece as a coproduct of copies of the shifted module complex, degreewise
+({forward}`TauCeti.isColimitRowFiniteIndexGradedPieceCofanX`) and hence as complexes
+({forward}`TauCeti.isColimitRowFiniteIndexGradedPieceCofan`). Coproducts of modules are exact, so
 cohomology commutes with them
-(`TauCeti.homologicalComplexHomologyFunctor_preservesColimitsOfShape`).
+({name}`TauCeti.homologicalComplexHomologyFunctor_preservesColimitsOfShape`).
 
 Combined with the identification of the first page of the index spectral sequence with the
 cohomology of the graded pieces
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`), the object at `(p, q)`
-of the first page is the direct sum, over the generators of index `q + 1`, of copies of the
-cohomology of `ℳ` in degree `p + 2 q + 1`
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoSigma`).
+({name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`), the object at
+$`(p, q)` of the first page is the direct sum, over the generators of index $`q + 1`, of copies of
+the cohomology of $`\mathcal{M}` in degree $`p + 2 q + 1`
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoSigma`).
 
 ## Main definitions
 
-* `TauCeti.rowFiniteIndexGradedPieceSingle hM ind x`: the insertion at a generator `x` of index
-  `p`, as a morphism of complexes from `shiftedModuleComplex hM p` to the graded piece.
-* `TauCeti.rowFiniteIndexGradedPieceEval hM ind x`: the evaluation at a generator `x` of index
-  `p`, as a morphism of complexes from the graded piece to `shiftedModuleComplex hM p`; it is an
-  isomorphism when `x` is the only generator of index `p`
-  (`TauCeti.isIso_rowFiniteIndexGradedPieceEval`).
-* `TauCeti.rowFiniteIndexGradedPieceHomologyIso`: the cohomology of the graded piece of index `p`
-  is the coproduct over the generators of index `p` of the cohomology of
-  `shiftedModuleComplex hM p`.
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoSigma`: the first page of
-  the row-finite index spectral sequence as a direct sum of copies of the cohomology of `ℳ`.
+* {forward}`TauCeti.rowFiniteIndexGradedPieceSingle` of $`hM`, $`ind` and $`x`: the insertion at a
+  generator $`x` of index $`p`, as a morphism of complexes from
+  {name (full := TauCeti.shiftedModuleComplex)}`shiftedModuleComplex` of $`hM` and $`p` to the
+  graded piece.
+* {forward}`TauCeti.rowFiniteIndexGradedPieceEval` of $`hM`, $`ind` and $`x`: the evaluation at a
+  generator $`x` of index $`p`, as a morphism of complexes from the graded piece to
+  {name (full := TauCeti.shiftedModuleComplex)}`shiftedModuleComplex` of $`hM` and $`p`; it is an
+  isomorphism when $`x` is the only generator of index $`p`
+  ({forward}`TauCeti.isIso_rowFiniteIndexGradedPieceEval`).
+* {forward}`TauCeti.rowFiniteIndexGradedPieceHomologyIso`: the cohomology of the graded piece of
+  index $`p` is the coproduct over the generators of index $`p` of the cohomology of
+  {name (full := TauCeti.shiftedModuleComplex)}`shiftedModuleComplex` of $`hM` and $`p`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoSigma`: the first
+  page of the row-finite index spectral sequence as a direct sum of copies of the cohomology of
+  $`\mathcal{M}`.
 
 ## References
 
@@ -80,7 +88,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
 
 /-! ### Insertion at a generator -/
 
-/-- The value at a generator of index `p` of a family of total degree `n` lies in `ℳ (n + p)`. -/
+/-- The value at a generator of index {lean}`p` of a family of total degree {lean}`n` lies in
+{lean}`ℳ (n + p)`. -/
 theorem rowFiniteIndexGradedPieceComplexXEquiv_apply_mem (n : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM p).X n) (x : {x // ind x = p}) :
     (rowFiniteIndexGradedPieceComplexXEquiv hM p n f : {x // ind x = p} →₀ M) x ∈ ℳ (n + p) := by
@@ -88,8 +97,8 @@ theorem rowFiniteIndexGradedPieceComplexXEquiv_apply_mem (n : ℤ)
     (rowFiniteIndexGradedPieceComplexXEquiv hM p n f).property x
   rwa [x.property] at hf
 
-/-- The insertion at a generator `x` of index `p`, from `ℳ (n + p)` to the degree-`n` term of the
-graded piece of index `p`. -/
+/-- The insertion at a generator {lean}`x` of index {lean}`p`, from {lean}`ℳ (n + p)` to the
+degree-{lean}`n` term of the graded piece of index {lean}`p`. -/
 noncomputable def rowFiniteIndexGradedPieceSingleX (x : {x // ind x = p}) (n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n →ₗ[R]
       (rowFiniteIndexGradedPieceComplex ind hM p).X n :=
@@ -102,7 +111,7 @@ noncomputable def rowFiniteIndexGradedPieceSingleX (x : {x // ind x = p}) (n : �
         · simp [Finsupp.single_eq_of_ne hy]) ∘ₗ
     (shiftedModuleComplexXEquiv hM p n).toLinearMap
 
-/-- `rowFiniteIndexGradedPieceSingleX` inserts an element at `x`. -/
+/-- {name}`rowFiniteIndexGradedPieceSingleX` inserts an element at {lean}`x`. -/
 @[simp]
 theorem rowFiniteIndexGradedPieceComplexXEquiv_rowFiniteIndexGradedPieceSingleX
     (x : {x // ind x = p}) (n : ℤ)
@@ -115,8 +124,8 @@ theorem rowFiniteIndexGradedPieceComplexXEquiv_rowFiniteIndexGradedPieceSingleX
   -- The remaining equation holds by unfolding the corestriction of the codomain.
   rfl
 
-/-- **The insertion at a generator** `x` of index `p`, as a morphism of complexes from
-`shiftedModuleComplex hM p` to the graded piece of index `p`. -/
+/-- *The insertion at a generator* {lean}`x` of index {lean}`p`, as a morphism of complexes from
+{lean}`shiftedModuleComplex hM p` to the graded piece of index {lean}`p`. -/
 noncomputable def rowFiniteIndexGradedPieceSingle (x : {x // ind x = p}) :
     shiftedModuleComplex.{uR, uA, uM, uP} hM p ⟶ rowFiniteIndexGradedPieceComplex ind hM p where
   f n := ModuleCat.ofHom (rowFiniteIndexGradedPieceSingleX hM ind x n)
@@ -131,7 +140,7 @@ noncomputable def rowFiniteIndexGradedPieceSingle (x : {x // ind x = p}) :
       shiftedModuleComplexXEquiv_d,
       Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single]
 
-/-- `rowFiniteIndexGradedPieceSingle` inserts an element at `x`. -/
+/-- {name}`rowFiniteIndexGradedPieceSingle` inserts an element at {lean}`x`. -/
 @[simp]
 theorem rowFiniteIndexGradedPieceComplexXEquiv_rowFiniteIndexGradedPieceSingle_f
     (x : {x // ind x = p}) (n : ℤ)
@@ -168,8 +177,8 @@ theorem rowFiniteIndexGradedPieceComplex_hom_ext_X {n : ℤ} {N : ModuleCat.{max
 
 /-! ### Evaluation at a generator -/
 
-/-- The evaluation at a generator `x` of index `p`, from the degree-`n` term of the graded piece
-of index `p` to `ℳ (n + p)`. -/
+/-- The evaluation at a generator {lean}`x` of index {lean}`p`, from the degree-{lean}`n` term of
+the graded piece of index {lean}`p` to {lean}`ℳ (n + p)`. -/
 noncomputable def rowFiniteIndexGradedPieceEvalX (x : {x // ind x = p}) (n : ℤ) :
     (rowFiniteIndexGradedPieceComplex ind hM p).X n →ₗ[R]
       (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n :=
@@ -179,7 +188,7 @@ noncomputable def rowFiniteIndexGradedPieceEvalX (x : {x // ind x = p}) (n : ℤ
         (rowFiniteIndexGradedPieceComplexXEquiv hM p n).toLinearMap).codRestrict (ℳ (n + p))
       fun f ↦ rowFiniteIndexGradedPieceComplexXEquiv_apply_mem hM ind n f x
 
-/-- `rowFiniteIndexGradedPieceEvalX` evaluates the underlying family at `x`. -/
+/-- {name}`rowFiniteIndexGradedPieceEvalX` evaluates the underlying family at {lean}`x`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_rowFiniteIndexGradedPieceEvalX (x : {x // ind x = p}) (n : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM p).X n) :
@@ -189,8 +198,8 @@ theorem shiftedModuleComplexXEquiv_rowFiniteIndexGradedPieceEvalX (x : {x // ind
     Function.comp_apply, LinearEquiv.apply_symm_apply]
   exact LinearMap.codRestrict_apply _ _ f
 
-/-- **The evaluation at a generator** `x` of index `p`, as a morphism of complexes from the
-graded piece of index `p` to `shiftedModuleComplex hM p`. -/
+/-- *The evaluation at a generator* {lean}`x` of index {lean}`p`, as a morphism of complexes from
+the graded piece of index {lean}`p` to {lean}`shiftedModuleComplex hM p`. -/
 noncomputable def rowFiniteIndexGradedPieceEval (x : {x // ind x = p}) :
     rowFiniteIndexGradedPieceComplex ind hM p ⟶ shiftedModuleComplex.{uR, uA, uM, uP} hM p where
   f n := ModuleCat.ofHom (rowFiniteIndexGradedPieceEvalX hM ind x n)
@@ -204,7 +213,7 @@ noncomputable def rowFiniteIndexGradedPieceEval (x : {x // ind x = p}) :
       rowFiniteIndexGradedPieceComplexXEquiv_d, Finsupp.mapRange.linearMap_apply,
       Finsupp.mapRange_apply]
 
-/-- `rowFiniteIndexGradedPieceEval` evaluates the underlying family at `x`. -/
+/-- {name}`rowFiniteIndexGradedPieceEval` evaluates the underlying family at {lean}`x`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_rowFiniteIndexGradedPieceEval_f (x : {x // ind x = p})
     (n : ℤ) (f : (rowFiniteIndexGradedPieceComplex ind hM p).X n) :
@@ -213,7 +222,7 @@ theorem shiftedModuleComplexXEquiv_rowFiniteIndexGradedPieceEval_f (x : {x // in
       (rowFiniteIndexGradedPieceComplexXEquiv hM p n f : {x // ind x = p} →₀ M) x :=
   shiftedModuleComplexXEquiv_rowFiniteIndexGradedPieceEvalX hM ind x n f
 
-/-- At the only generator of index `p`, the evaluation is an isomorphism of complexes, with
+/-- At the only generator of index {lean}`p`, the evaluation is an isomorphism of complexes, with
 inverse the insertion: a family on a single generator is its value there. -/
 theorem isIso_rowFiniteIndexGradedPieceEval (x : {x // ind x = p})
     (hx : ∀ y : {x // ind x = p}, y = x) : IsIso (rowFiniteIndexGradedPieceEval hM ind x) := by
@@ -229,8 +238,8 @@ theorem isIso_rowFiniteIndexGradedPieceEval (x : {x // ind x = p})
       (shiftedModuleComplexXEquiv hM p n).injective (Subtype.ext ?_))
     simp
 
-/-- When `x` is the only generator of index `p`, the evaluation at `x` is injective on the
-cohomology of the graded piece of index `p`. -/
+/-- When {lean}`x` is the only generator of index {lean}`p`, the evaluation at {lean}`x` is
+injective on the cohomology of the graded piece of index {lean}`p`. -/
 theorem injective_homologyMap_rowFiniteIndexGradedPieceEval (x : {x // ind x = p})
     (hx : ∀ y : {x // ind x = p}, y = x) (n : ℤ) :
     Function.Injective
@@ -241,9 +250,9 @@ theorem injective_homologyMap_rowFiniteIndexGradedPieceEval (x : {x // ind x = p
 
 /-! ### The graded piece as a coproduct -/
 
-/-- The insertions at the generators of index `p` exhibit the degree-`n` term of the graded
-piece of index `p` as a coproduct of copies of `ℳ (n + p)`: a family of maps out of the copies
-is summed over the finite support of a family of coefficients. -/
+/-- The insertions at the generators of index {lean}`p` exhibit the degree-{lean}`n` term of the
+graded piece of index {lean}`p` as a coproduct of copies of {lean}`ℳ (n + p)`: a family of maps out
+of the copies is summed over the finite support of a family of coefficients. -/
 noncomputable def isColimitRowFiniteIndexGradedPieceCofanX (n : ℤ) :
     IsColimit (Cofan.mk ((rowFiniteIndexGradedPieceComplex ind hM p).X n)
       fun x : {x // ind x = p} ↦ (rowFiniteIndexGradedPieceSingle hM ind x).f n) :=
@@ -260,15 +269,15 @@ noncomputable def isColimitRowFiniteIndexGradedPieceCofanX (n : ℤ) :
       (hφ x).trans (ModuleCat.hom_ext (LinearMap.ext fun α ↦ by
         simp [rowFiniteIndexGradedPieceComplexXEquiv_rowFiniteIndexGradedPieceSingle_f])).symm
 
-/-- The graded piece of index `p`, as a cofan of copies of `shiftedModuleComplex hM p` with the
-insertions at the generators of index `p`. -/
+/-- The graded piece of index {lean}`p`, as a cofan of copies of {lean}`shiftedModuleComplex hM p`
+with the insertions at the generators of index {lean}`p`. -/
 noncomputable abbrev rowFiniteIndexGradedPieceCofan :
     Cofan fun _ : {x // ind x = p} ↦ shiftedModuleComplex.{uR, uA, uM, uP} hM p :=
   Cofan.mk (rowFiniteIndexGradedPieceComplex ind hM p) (rowFiniteIndexGradedPieceSingle hM ind)
 
-/-- **The graded piece is a coproduct.** The complex of finite-support families of coefficients
-on the generators of index `p` is the coproduct, over these generators, of copies of
-`shiftedModuleComplex hM p`, with the insertions at the generators. -/
+/-- *The graded piece is a coproduct.* The complex of finite-support families of coefficients
+on the generators of index {lean}`p` is the coproduct, over these generators, of copies of
+{lean}`shiftedModuleComplex hM p`, with the insertions at the generators. -/
 noncomputable def isColimitRowFiniteIndexGradedPieceCofan :
     IsColimit (rowFiniteIndexGradedPieceCofan hM ind (p := p)) :=
   HomologicalComplex.isColimitOfEval _ _ fun n ↦
@@ -277,10 +286,10 @@ noncomputable def isColimitRowFiniteIndexGradedPieceCofan :
 
 /-! ### The cohomology of a graded piece -/
 
-/-- The insertions at the generators of index `p` exhibit the cohomology of the graded piece of
-index `p` as a coproduct of copies of the cohomology of `shiftedModuleComplex hM p`: cohomology
-commutes with the coproduct `isColimitRowFiniteIndexGradedPieceCofan`, since coproducts of modules
-are exact. -/
+/-- The insertions at the generators of index {lean}`p` exhibit the cohomology of the graded piece
+of index {lean}`p` as a coproduct of copies of the cohomology of {lean}`shiftedModuleComplex hM p`:
+cohomology commutes with the coproduct {name}`isColimitRowFiniteIndexGradedPieceCofan`, since
+coproducts of modules are exact. -/
 noncomputable def isColimitRowFiniteIndexGradedPieceHomologyCofan (n : ℤ) :
     IsColimit (Cofan.mk ((rowFiniteIndexGradedPieceComplex ind hM p).homology n)
       fun x : {x // ind x = p} ↦
@@ -288,18 +297,19 @@ noncomputable def isColimitRowFiniteIndexGradedPieceHomologyCofan (n : ℤ) :
   isColimitCofanMkObjOfIsColimit (HomologicalComplex.homologyFunctor _ _ n) _ _
     (isColimitRowFiniteIndexGradedPieceCofan hM ind)
 
-/-- **The cohomology of a graded piece of the row-finite index filtration**: the cohomology of
-the complex of finite-support families of coefficients on the generators of index `p`, in degree
-`n`, is the coproduct over these generators of the cohomology of `shiftedModuleComplex hM p` in
-degree `n`, that is of `ℳ` in degree `n + p`, through the insertions at the generators. -/
+/-- *The cohomology of a graded piece of the row-finite index filtration*: the cohomology of the
+complex of finite-support families of coefficients on the generators of index {lean}`p`, in degree
+{lean}`n`, is the coproduct over these generators of the cohomology of
+{lean}`shiftedModuleComplex hM p` in degree {lean}`n`, that is of {lean}`ℳ` in degree $`n + p`,
+through the insertions at the generators. -/
 noncomputable def rowFiniteIndexGradedPieceHomologyIso (n : ℤ) :
     (rowFiniteIndexGradedPieceComplex ind hM p).homology n ≅
       ∐ fun _ : {x // ind x = p} ↦ (shiftedModuleComplex.{uR, uA, uM, uP} hM p).homology n :=
   (IsColimit.coconePointUniqueUpToIso (colimit.isColimit _)
     (isColimitRowFiniteIndexGradedPieceHomologyCofan hM ind n)).symm
 
-/-- The inverse of `rowFiniteIndexGradedPieceHomologyIso` is, on the summand of a generator `x`,
-the map in cohomology of the insertion at `x`. -/
+/-- The inverse of {name}`rowFiniteIndexGradedPieceHomologyIso` is, on the summand of a generator
+{lean}`x`, the map in cohomology of the insertion at {lean}`x`. -/
 @[reassoc (attr := simp)]
 theorem ι_rowFiniteIndexGradedPieceHomologyIso_inv (n : ℤ) (x : {x // ind x = p}) :
     Sigma.ι (fun _ : {x // ind x = p} ↦ (shiftedModuleComplex.{uR, uA, uM, uP} hM p).homology n) x ≫
@@ -308,8 +318,8 @@ theorem ι_rowFiniteIndexGradedPieceHomologyIso_inv (n : ℤ) (x : {x // ind x =
   IsColimit.comp_coconePointUniqueUpToIso_hom _
     (isColimitRowFiniteIndexGradedPieceHomologyCofan hM ind n) (Discrete.mk x)
 
-/-- On the summand of a generator `x`, `rowFiniteIndexGradedPieceHomologyIso` inverts the map in
-cohomology of the insertion at `x`. -/
+/-- On the summand of a generator {lean}`x`, {name}`rowFiniteIndexGradedPieceHomologyIso` inverts
+the map in cohomology of the insertion at {lean}`x`. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_rowFiniteIndexGradedPieceSingle_comp_rowFiniteIndexGradedPieceHomologyIso_hom
     (n : ℤ) (x : {x // ind x = p}) :
@@ -326,10 +336,11 @@ namespace RowFiniteTwistingCocycle
 
 variable {ind} (m : RowFiniteTwistingCocycle 𝒜 dA P ind) (hm : ∀ x y, ind x ≤ ind y → m.m x y = 0)
 
-/-- **The first page of the row-finite index spectral sequence as a direct sum.** Its object at
-`(p, q)`, on page `2` in Mathlib's numbering, is the coproduct over the generators of index
-`q + 1` of the cohomology in degree `p + q` of `shiftedModuleComplex hM (q + 1)`, that is of
-copies of the cohomology of `ℳ` in degree `p + 2 q + 1`. -/
+/-- *The first page of the row-finite index spectral sequence as a direct sum.* Its object at
+$`(p, q)`, on page $`2` in Mathlib's numbering, is the coproduct over the generators of index
+$`q + 1` of the cohomology in degree $`p + q` of
+{name (full := TauCeti.shiftedModuleComplex)}`shiftedModuleComplex` of $`hM` and $`q + 1`, that is
+of copies of the cohomology of {lean}`ℳ` in degree $`p + 2 q + 1`. -/
 noncomputable def indexSpectralSequenceFirstPageXIsoSigma (pq : ℤ × ℤ) :
     ((m.indexSpectralSequence hM hm).page 2).X pq ≅
       ∐ fun _ : {x // ind x = pq.2 + 1} ↦

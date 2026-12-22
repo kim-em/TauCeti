@@ -12,74 +12,82 @@ public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Unit
 import TauCeti.Algebra.CharP.NegOnePow
 import TauCeti.LinearAlgebra.Multilinear.Flip
 import TauCeti.LinearAlgebra.Multilinear.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forgetting the grading of an `A∞` module in characteristic two
+# Forgetting the grading of an $`A_\infty` module in characteristic two
 
-Tau Ceti's right `A∞` modules (`TauCeti.AInfinityRightModule`) are `ℤ`-graded, with operations
-`m_{n+1}` of degree `1 - n` and Koszul signs in their Stasheff relations. Bordered Heegaard Floer
-homology works instead over `𝔽₂` with algebras which carry no `ℤ`-grading, and its type `A`
-modules are the ungraded `A∞` modules `TauCeti.UngradedAInfinityRightModule`, whose relations
-have no signs. This file compares the two: over a ring of characteristic two, a `ℤ`-graded right
-`A∞` module over a nonunital DG algebra `(A, d)` is an ungraded `A∞` module over `(A, d)` with the
-same operations (`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule`), the
-differential `d` being an ungraded differential by
-`TauCeti.IsNonUnitalDGAlgebra.isUngradedDGAlgebra`. So every `ℤ`-graded module over a `ℤ`-graded
-DG algebra over `𝔽₂` is a module of the ungraded theory, and the box tensor products and twisted
-differentials of `TauCeti.LowDimTopology.Bordered.TypeA.Basic` apply to it. Conversely, an ungraded
-module whose operations are homogeneous of the right degrees for a `ℤ`-grading is a `ℤ`-graded
-module (`TauCeti.Algebra.Homology.AInfinity.Module.Right.OfUngraded`).
+Tau Ceti's right $`A_\infty` modules ({name}`TauCeti.AInfinityRightModule`) are
+$`\mathbb{Z}`-graded, with operations $`m_{n+1}` of degree $`1 - n` and Koszul signs in their
+Stasheff relations. Bordered Heegaard Floer homology works instead over $`\mathbb{F}_2` with
+algebras which carry no $`\mathbb{Z}`-grading, and its type $`A` modules are the ungraded
+$`A_\infty` modules {name}`TauCeti.UngradedAInfinityRightModule`, whose relations have no signs.
+This file compares the two: over a ring of characteristic two, a $`\mathbb{Z}`-graded right
+$`A_\infty` module over a nonunital DG algebra $`(A, d)` is an ungraded $`A_\infty` module over
+$`(A, d)` with the same operations
+({forward}`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule`), the differential $`d`
+being an ungraded differential by {name}`TauCeti.IsNonUnitalDGAlgebra.isUngradedDGAlgebra`. So every
+$`\mathbb{Z}`-graded module over a $`\mathbb{Z}`-graded DG algebra over $`\mathbb{F}_2` is a module
+of the ungraded theory, and the box tensor products and twisted differentials of
+{module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.Basic` apply to it. Conversely, an ungraded
+module whose operations are homogeneous of the right degrees for a $`\mathbb{Z}`-grading is a
+$`\mathbb{Z}`-graded module
+({module -checked}`TauCeti.Algebra.Homology.AInfinity.Module.Right.OfUngraded`).
 
-The comparison is the unsuspended module Stasheff equation `TauCeti.AInfinityRightModule.stasheff`.
-Its signs are powers of `-1`, hence `1` in characteristic two, and over a DG algebra only the
-unary and binary operations of the algebra are nonzero. The terms in which an operation of the
-algebra of arity `s` collapses a block of inputs are therefore the differential terms for `s = 1`
-and the product terms for `s = 2`
-(`TauCeti.IsNonUnitalDGAlgebra.sum_range_sum_Icc_evalNat_replaceBlock_m`, which applies to any
-family of multilinear maps indexed by their number of inputs), and the composite terms are those
-of the ungraded relation
-(`TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff`). The graded equation holds on
-homogeneous inputs only, but the ungraded relation is multilinear in the algebra inputs and linear
-in the module input, so it holds everywhere, since homogeneous elements span
-(`MultilinearMap.eq_zero_of_forall_evalNat_apply_eq_zero`). The same two steps forget the grading of
-morphisms, in `TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.ForgetGrading`.
+The comparison is the unsuspended module Stasheff equation
+{name}`TauCeti.AInfinityRightModule.stasheff`. Its signs are powers of $`-1`, hence $`1` in
+characteristic two, and over a DG algebra only the unary and binary operations of the algebra are
+nonzero. The terms in which an operation of the algebra of arity $`s` collapses a block of inputs
+are therefore the differential terms for $`s = 1` and the product terms for $`s = 2`
+({forward}`TauCeti.IsNonUnitalDGAlgebra.sum_range_sum_Icc_evalNat_replaceBlock_m`, which applies to
+any family of multilinear maps indexed by their number of inputs), and the composite terms are those
+of the ungraded relation ({forward}`TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff`).
+The graded equation holds on homogeneous inputs only, but the ungraded relation is multilinear in
+the algebra inputs and linear in the module input, so it holds everywhere, since homogeneous
+elements span ({name}`MultilinearMap.eq_zero_of_forall_evalNat_apply_eq_zero`). The same two steps
+forget the grading of morphisms, in
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.ForgetGrading`.
 
 Forgetting the grading preserves strict units
-(`TauCeti.AInfinityRightModule.StrictUnit.isStrictlyUnital_toUngradedAInfinityRightModule`), and
-sends the regular module of a DG algebra to the differential module of the algebra over itself
-(`TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityRightModule_toRightModule`): its operations are
-the differential and the right multiplication.
+({forward}`TauCeti.AInfinityRightModule.StrictUnit.isStrictlyUnital_toUngradedAInfinityRightModule`),
+and sends the regular module of a DG algebra to the differential module of the algebra over itself
+({forward}`TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityRightModule_toRightModule`): its
+operations are the differential and the right multiplication.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.ungradedAct`: the operations `m_{n+1}` of a right `A∞` module as
-  multilinear maps in the algebra inputs with values in the endomorphisms of the module.
-* `TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule`: in characteristic two, a right
-  `A∞` module over a nonunital DG algebra as an ungraded `A∞` module.
+* {forward}`TauCeti.AInfinityRightModule.ungradedAct`: the operations $`m_{n+1}` of a right
+  $`A_\infty` module as multilinear maps in the algebra inputs with values in the endomorphisms of
+  the module.
+* {forward}`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule`: in characteristic two, a
+  right $`A_\infty` module over a nonunital DG algebra as an ungraded $`A_\infty` module.
 
 ## Main results
 
-* `TauCeti.IsNonUnitalDGAlgebra.sum_range_sum_Icc_evalNat_replaceBlock_m`: the terms in which the
-  operations of a DG algebra collapse a block of inputs are the differential and product terms.
-* `TauCeti.IsNonUnitalDGAlgebra.apply_coaugmentedBarDifferential_of_tprod_of_charTwo`: in
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.sum_range_sum_Icc_evalNat_replaceBlock_m`: the terms in
+  which the operations of a DG algebra collapse a block of inputs are the differential and product
+  terms.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.apply_coaugmentedBarDifferential_of_tprod_of_charTwo`: in
   characteristic two, the bar differential of a DG algebra on a pure word is the sum of the words
   with one letter replaced by its differential and of the words with two adjacent letters replaced
   by their product.
-* `TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff_of_apply_eq` and
-  `TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff`: in characteristic two, the
-  unsuspended module Stasheff expression over a DG algebra is the ungraded `A∞` relation.
-* `TauCeti.AInfinityRightModule.StrictUnit.isStrictlyUnital_toUngradedAInfinityRightModule`: a
-  strict unit of the graded module makes the ungraded module strictly unital.
-* `TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityRightModule_toRightModule`: the regular module
-  of a DG algebra forgets to the algebra as a differential module over itself.
+* {forward}`TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff_of_apply_eq` and
+  {forward}`TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff`: in characteristic two,
+  the unsuspended module Stasheff expression over a DG algebra is the ungraded $`A_\infty` relation.
+* {forward}`TauCeti.AInfinityRightModule.StrictUnit.isStrictlyUnital_toUngradedAInfinityRightModule`:
+  a strict unit of the graded module makes the ungraded module strictly unital.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityRightModule_toRightModule`: the regular
+  module of a DG algebra forgets to the algebra as a differential module over itself.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Section 2.1 (`A∞` modules over `𝔽₂`, with and without gradings).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Section 4 (`A∞` modules and their sign conventions).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  Section 2.1 ($`A_\infty` modules over $`\mathbb{F}_2`, with and without gradings).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Section 4 ($`A_\infty` modules and their sign conventions).
 -/
 
 public section
@@ -99,10 +107,10 @@ section UngradedAct
 
 variable {AA : AInfinityAlgebra R A} (MM : AInfinityRightModule AA M)
 
-/-- The operation `m_{n+1}` of a right `A∞` module, with its `n` algebra inputs first: a
-multilinear map in the algebra inputs with values in the linear endomorphisms of the module. This
-is the form of the operations of an ungraded `A∞` module
-(`TauCeti.UngradedAInfinityRightModule`). -/
+/-- The operation $`m_{n+1}` of a right $`A_\infty` module, with its {lean}`n` algebra inputs first:
+a multilinear map in the algebra inputs with values in the linear endomorphisms of the module. This
+is the form of the operations of an ungraded $`A_\infty` module
+({name}`TauCeti.UngradedAInfinityRightModule`). -/
 noncomputable def ungradedAct (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M) :=
   (MM.m (n + 1)).flipMultilinear
@@ -130,7 +138,8 @@ private theorem evalNat_congr_arity {k k' : ℕ} (hk : k = k') (b : ℕ → A) :
   subst hk
   rfl
 
-/-- Collapsing the input at position `p` with the differential replaces it by its differential. -/
+/-- Collapsing the input at position {lean}`p` with the differential replaces it by its
+differential. -/
 private theorem evalNat_replaceBlock_m_one {n : ℕ} (p : Fin n) (b : ℕ → A) :
     evalNat (g (p + 1 + (n - p - 1)))
         (replaceBlock b p 1 (evalNat (h.toAInfinityAlgebra.m 1) fun j ↦ b (p + j))) =
@@ -142,8 +151,8 @@ private theorem evalNat_replaceBlock_m_one {n : ℕ} (p : Fin n) (b : ℕ → A)
   funext i
   simp only [Function.update_apply, Fin.ext_iff]
 
-/-- Collapsing the inputs at positions `p` and `p + 1` with the product replaces them by their
-product. -/
+/-- Collapsing the inputs at positions {lean}`p` and $`p + 1` with the product replaces them by
+their product. -/
 private theorem evalNat_replaceBlock_m_two {n : ℕ} (p : Fin n) (b : ℕ → A) :
     evalNat (g (p + 1 + (n + 1 - p - 2)))
         (replaceBlock b p 2 (evalNat (h.toAInfinityAlgebra.m 2) fun j ↦ b (p + j))) =
@@ -162,15 +171,15 @@ private theorem evalNat_replaceBlock_m_two {n : ℕ} (p : Fin n) (b : ℕ → A)
       replaceBlock_of_gt _ _ _ _ (by simpa using hgt), Fin.val_succ]
     congr 1
 
-/-- Collapsing a block of `s ≥ 3` inputs gives zero: the DG algebra has no such operation. -/
+/-- Collapsing a block of $`s \ge 3` inputs gives zero: the DG algebra has no such operation. -/
 private theorem evalNat_replaceBlock_m_of_three_le {n p s : ℕ} (hs : 3 ≤ s) (b : ℕ → A) :
     evalNat (g (p + 1 + (n - p - s)))
         (replaceBlock b p s (evalNat (h.toAInfinityAlgebra.m s) fun j ↦ b (p + j))) = 0 := by
   rw [h.toAInfinityAlgebra_m_of_three_le hs, evalNat_def, evalNat_def]
   exact (g (p + 1 + (n - p - s))).map_coord_zero ⟨p, by omega⟩ (by simp)
 
-/-- The collapses of the block starting at position `p`: by the differential, and by the product
-when there is an input after position `p`. -/
+/-- The collapses of the block starting at position {lean}`p`: by the differential, and by the
+product when there is an input after position {lean}`p`. -/
 private theorem sum_Icc_evalNat_replaceBlock_m {n : ℕ} (p : Fin n) (b : ℕ → A) :
     ∑ s ∈ Icc 1 (n - p), evalNat (g (p + 1 + (n - p - s)))
         (replaceBlock b p s (evalNat (h.toAInfinityAlgebra.m s) fun j ↦ b (p + j))) =
@@ -189,13 +198,13 @@ private theorem sum_Icc_evalNat_replaceBlock_m {n : ℕ} (p : Fin n) (b : ℕ �
     · exact absurd (Finset.mem_Icc.2 ⟨by norm_num, by omega⟩) h2
   · rw [show n - p = 1 by omega, Finset.Icc_self, Finset.sum_singleton, add_zero]
 
-/-- **Collapsing blocks with the operations of a DG algebra.** For a family `g` of multilinear
-maps indexed by their number of inputs, the sum over the blocks of the inputs `b 0, …, b (n - 1)`
-of `g` evaluated after an operation `m s` of the `A∞` algebra of a nonunital DG algebra `(A, d)`
-collapses the block is the sum of the differential terms `TauCeti.ungradedStasheffDiff` and of the
-product terms `TauCeti.ungradedStasheffMul` of `g`: the operations `m s`, `s ≥ 3`, vanish. These
-are the terms of the unsuspended Stasheff expressions of modules and of their morphisms in which
-the algebra acts. -/
+/-- *Collapsing blocks with the operations of a DG algebra.* For a family {lean}`g` of multilinear
+maps indexed by their number of inputs, the sum over the blocks of the inputs
+$`b 0, \ldots, b (n - 1)` of {lean}`g` evaluated after an operation $`m(s)` of the $`A_\infty`
+algebra of a nonunital DG algebra $`(A, d)` collapses the block is the sum of the differential terms
+{name}`TauCeti.ungradedStasheffDiff` and of the product terms {name}`TauCeti.ungradedStasheffMul` of
+{lean}`g`: the operations $`m(s)`, $`s \ge 3`, vanish. These are the terms of the unsuspended
+Stasheff expressions of modules and of their morphisms in which the algebra acts. -/
 theorem sum_range_sum_Icc_evalNat_replaceBlock_m (n : ℕ) (b : ℕ → A) :
     ∑ p ∈ range n, ∑ s ∈ Icc 1 (n - p), evalNat (g (p + 1 + (n - p - s)))
         (replaceBlock b p s (evalNat (h.toAInfinityAlgebra.m s) fun j ↦ b (p + j))) =
@@ -215,7 +224,7 @@ theorem sum_range_sum_Icc_evalNat_replaceBlock_m (n : ℕ) (b : ℕ → A) :
       exact Finset.sum_congr rfl fun p _ => h.evalNat_replaceBlock_m_two g p b
 
 /-- A term of the bar differential collapsing a block of a pure word, in characteristic two: the
-word in which the block is replaced by the value of the operation `m s` on it. -/
+word in which the block is replaced by the value of the operation $`m(s)` on it. -/
 private theorem apply_reducedInclusion_splice_of_charTwo [CharP R 2]
     (Φ : TensorWords R A →ₗ[R] V) {n p s : ℕ} (hs : 0 < s) (hps : p + s ≤ n) (a : ℕ → A) :
     Φ (TensorWords.reducedInclusion R A (ReducedTensorWords.splice R
@@ -232,12 +241,13 @@ private theorem apply_reducedInclusion_splice_of_charTwo [CharP R 2]
   simp only [InternalGrading.koszulTwist_eq_id_of_charTwo, LinearMap.id_apply, evalNat_def,
     LinearMap.compMultilinearMap_apply]
 
-/-- **The bar differential of a DG algebra on a pure word, in characteristic two.** Over a ring of
-characteristic two, the bar differential of the `A∞` algebra of a nonunital DG algebra `(A, d)`
-sends the word `a₀ ⊗ ⋯ ⊗ aₙ₋₁` to the sum of the words in which one letter `aₗ` is replaced by
-`d aₗ` and of the words in which two adjacent letters `aₗ, aₗ₊₁` are replaced by `aₗ aₗ₊₁`: the
-differential terms `TauCeti.ungradedStasheffDiff` and the product terms
-`TauCeti.ungradedStasheffMul` of the family of words, read through any linear map `Φ`. -/
+/-- *The bar differential of a DG algebra on a pure word, in characteristic two.* Over a ring of
+characteristic two, the bar differential of the $`A_\infty` algebra of a nonunital DG algebra
+$`(A, d)` sends the word $`a_0 \otimes \cdots \otimes a_{n-1}` to the sum of the words in which one
+letter $`a_l` is replaced by $`d a_l` and of the words in which two adjacent letters $`a_l, a_{l+1}`
+are replaced by $`a_l a_{l+1}`: the differential terms {name}`TauCeti.ungradedStasheffDiff` and the
+product terms {name}`TauCeti.ungradedStasheffMul` of the family of words, read through any linear
+map {lean}`Φ`. -/
 theorem apply_coaugmentedBarDifferential_of_tprod_of_charTwo [CharP R 2]
     (Φ : TensorWords R A →ₗ[R] V) (n : ℕ) (a : ℕ → A) :
     Φ (h.toAInfinityAlgebra.coaugmentedBarDifferential
@@ -269,14 +279,14 @@ variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Deco
   {d : A →ₗ[R] A} {h : IsNonUnitalDGAlgebra 𝒜 d} (MM : AInfinityRightModule h.toAInfinityAlgebra M)
 
 variable (h) in
-/-- **The Stasheff expression of a family of operations over a DG algebra in characteristic two.**
-Over a ring of characteristic two, the unsuspended module Stasheff expression of arity `n + 1`
-(`TauCeti.AInfinityRightModule.stasheffSum`) of a family of operations `m` over a nonunital DG
-algebra `(A, d)` is the ungraded `A∞` relation of length `n` of the family `act` with
-`act k a x = m (k + 1) x a`, for every module input `x` and algebra inputs `b 0, …, b (n - 1)`
-and whatever degrees are supplied: its signs are `1`, its composite terms are the composite terms
-of the ungraded relation, and the algebra operations collapsing a block are the differential and
-the product. -/
+/-- *The Stasheff expression of a family of operations over a DG algebra in characteristic two.*
+Over a ring of characteristic two, the unsuspended module Stasheff expression of arity $`n + 1`
+({name}`TauCeti.AInfinityRightModule.stasheffSum`) of a family of operations {name}`m` over a
+nonunital DG algebra $`(A, d)` is the ungraded $`A_\infty` relation of length {lean}`n` of the
+family {lean}`act` with $`\operatorname{act}(k, a, x) = m(k + 1, x, a)`, for every module input
+{lean}`x` and algebra inputs $`b 0, \ldots, b (n - 1)` and whatever degrees are supplied: its signs
+are $`1`, its composite terms are the composite terms of the ungraded relation, and the algebra
+operations collapsing a block are the differential and the product. -/
 theorem stasheffSum_eq_ungradedStasheff_of_apply_eq [CharP R 2]
     {m : (n : ℕ) → M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin (n - 1) ↦ A) M}
     {act : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M)}
@@ -301,11 +311,12 @@ theorem stasheffSum_eq_ungradedStasheff_of_apply_eq [CharP R 2]
       ungradedStasheffDiff_apply_eq_of_apply_eq _ _ fun k a => hact k a x,
       ungradedStasheffMul_apply_eq_of_apply_eq _ _ fun k a => hact k a x]
 
-/-- **The Stasheff relations of a right `A∞` module over a DG algebra in characteristic two.**
-Over a ring of characteristic two, the unsuspended module Stasheff expression of arity `n + 1`
-(`TauCeti.AInfinityRightModule.stasheffSum`) of a right `A∞` module over a nonunital DG algebra
-`(A, d)` is the ungraded `A∞` relation of length `n` of its operations, for every module input `x`
-and algebra inputs `b 0, …, b (n - 1)` and whatever degrees are supplied. -/
+/-- *The Stasheff relations of a right $`A_\infty` module over a DG algebra in characteristic two.*
+Over a ring of characteristic two, the unsuspended module Stasheff expression of arity $`n + 1`
+({name}`TauCeti.AInfinityRightModule.stasheffSum`) of a right $`A_\infty` module over a nonunital DG
+algebra $`(A, d)` is the ungraded $`A_\infty` relation of length {lean}`n` of its operations, for
+every module input {lean}`x` and algebra inputs $`b 0, \ldots, b (n - 1)` and whatever degrees are
+supplied. -/
 theorem stasheffSum_eq_ungradedStasheff [CharP R 2] (n : ℕ) (x : M) (e : ℤ) (deg : ℕ → ℤ)
     (b : ℕ → A) :
     stasheffSum h.toAInfinityAlgebra MM.m x e deg b n =
@@ -316,13 +327,15 @@ theorem stasheffSum_eq_ungradedStasheff [CharP R 2] (n : ℕ) (x : M) (e : ℤ) 
 
 /-! ### The ungraded module -/
 
-/-- **Forgetting the grading of a right `A∞` module in characteristic two.** Over a ring of
-characteristic two, a `ℤ`-graded right `A∞` module over a nonunital DG algebra `(A, d)` is an
-ungraded `A∞` module over `(A, d)` with the same operations: `m_{n+1}(x, a₁, …, aₙ)` is
-`MM.m (n + 1) x a` (`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule_act`). Its
-relations are the unsuspended module Stasheff equations, whose signs disappear in characteristic two
-(`TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff`); they hold on homogeneous inputs,
-hence on all inputs by multilinearity. -/
+/-- *Forgetting the grading of a right $`A_\infty` module in characteristic two.* Over a ring of
+characteristic two, a $`\mathbb{Z}`-graded right $`A_\infty` module over a nonunital DG algebra
+$`(A, d)` is an ungraded $`A_\infty` module over $`(A, d)` with the same operations:
+$`m_{n+1}(x, a_1, \ldots, a_n)` is {lean}`fun (n : ℕ) (x : M) (a : Fin n → A) => MM.m (n + 1) x a`
+applied to $`n`, $`x` and $`a`
+({forward}`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule_act`). Its relations are the
+unsuspended module Stasheff equations, whose signs disappear in characteristic two
+({name}`TauCeti.AInfinityRightModule.stasheffSum_eq_ungradedStasheff`); they hold on homogeneous
+inputs, hence on all inputs by multilinearity. -/
 noncomputable def toUngradedAInfinityRightModule [CharP R 2] :
     UngradedAInfinityRightModule d M where
   act := MM.ungradedAct
@@ -345,7 +358,7 @@ noncomputable def toUngradedAInfinityRightModule [CharP R 2] :
       h.mem_toAInfinityAlgebra_grading_piece.2 (hb i hi)
     rwa [stasheffSum_eq_ungradedStasheff, ← hΦa, ← evalNat_def] at hst
 
-/-- The operation `m_{n+1}` of the ungraded module is the operation `m_{n+1}` of the graded
+/-- The operation $`m_{n+1}` of the ungraded module is the operation $`m_{n+1}` of the graded
 module. -/
 @[simp]
 theorem toUngradedAInfinityRightModule_act [CharP R 2] (n : ℕ) (a : Fin n → A) (x : M) :
@@ -353,9 +366,9 @@ theorem toUngradedAInfinityRightModule_act [CharP R 2] (n : ℕ) (a : Fin n → 
   MM.ungradedAct_apply n a x
 
 variable {MM} in
-/-- **Forgetting the grading preserves strict units.** If `e` is a strict unit of a right `A∞`
-module over a DG algebra, the ungraded module is strictly unital for `e`: its operations `m_{n+1}`,
-`n ≥ 2`, vanish when one of the algebra inputs is `e`. -/
+/-- *Forgetting the grading preserves strict units.* If {lean}`e` is a strict unit of a right
+$`A_\infty` module over a DG algebra, the ungraded module is strictly unital for {lean}`e`: its
+operations $`m_{n+1}`, $`n \ge 2`, vanish when one of the algebra inputs is {lean}`e`. -/
 theorem StrictUnit.isStrictlyUnital_toUngradedAInfinityRightModule [CharP R 2] {e : A}
     (he : MM.StrictUnit e) :
     (MM.toUngradedAInfinityRightModule).IsStrictlyUnital fun _ : Unit => e :=
@@ -373,10 +386,10 @@ namespace IsNonUnitalDGAlgebra
 variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Decomposition 𝒜]
   {d : A →ₗ[R] A}
 
-/-- **The regular module of a DG algebra forgets to the algebra as a differential module over
-itself.** In characteristic two, the ungraded module of the regular right `A∞` module of a
-nonunital DG algebra `(A, d)` is `A` with `m₁ = d`, `m₂(x, a) = x * a` and no higher operations:
-the differential module of the ungraded DG algebra `(A, d)` over itself. -/
+/-- *The regular module of a DG algebra forgets to the algebra as a differential module over
+itself.* In characteristic two, the ungraded module of the regular right $`A_\infty` module of a
+nonunital DG algebra $`(A, d)` is {lean}`A` with $`m_1 = d`, $`m_2(x, a) = x \cdot a` and no higher
+operations: the differential module of the ungraded DG algebra $`(A, d)` over itself. -/
 theorem toUngradedAInfinityRightModule_toRightModule [CharP R 2] (h : IsNonUnitalDGAlgebra 𝒜 d) :
     h.toAInfinityAlgebra.toRightModule.toUngradedAInfinityRightModule =
       h.isUngradedDGAlgebra.isUngradedDGRightModule.toUngradedAInfinityRightModule := by

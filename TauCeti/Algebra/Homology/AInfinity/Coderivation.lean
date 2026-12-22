@@ -10,44 +10,49 @@ public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.OddSquare
 public import TauCeti.LinearAlgebra.TensorCoalgebra.TaylorComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stasheff identities from a bar coderivation
 
 This file identifies the Stasheff identities with the Taylor components of the square of the
-corresponding degree-one coderivation of the reduced tensor coalgebra.  The predicate
-`TauCeti.AInfinity.IsSuspension` records the commuting suspension square on homogeneous pure
-tensors.  If `F` is the resulting Taylor map and
-`b = ReducedTensorWords.gradedCoderiv (G.shift 1) F 1`, then the arity-`n` Taylor component of
-`b ∘ b` is exactly the suspended Stasheff sum.  Consequently `b ∘ b = 0` is equivalent to
-all unsuspended Stasheff identities.
+corresponding degree-one coderivation of the reduced tensor coalgebra. The predicate
+{forward}`TauCeti.AInfinity.IsSuspension` records the commuting suspension square on homogeneous
+pure tensors. If $`F` is the resulting Taylor map and $`b` the coderivation
+{name}`TauCeti.ReducedTensorWords.gradedCoderiv` of degree $`1` built from $`F` for the grading $`G`
+shifted by $`1`, then the arity-$`n` Taylor component of $`b \circ b` is exactly the suspended
+Stasheff sum. Consequently $`b \circ b = 0` is equivalent to all unsuspended Stasheff identities.
 
 The arities one through four are also stated explicitly.  Together they pin the cohomological
-Getzler--Jones/Keller convention: the Leibniz sign in arity two is `(-1)^|a|`, arity three has
+Getzler--Jones/Keller convention: the Leibniz sign in arity two is $`(-1)^{|a|}`, arity three has
 ordinary associativity when the higher operations vanish, and arity four is then zero.
 
 ## Main results
 
-* `TauCeti.AInfinity.IsSuspension`: compatibility between a Taylor map and unsuspended operations
-  on homogeneous tensors.
-* `TauCeti.AInfinity.suspensionTaylor`: the Taylor map suspending a family of operations, which
-  realizes `IsSuspension` for every family (`TauCeti.AInfinity.isSuspension_suspensionTaylor`).
-* `TauCeti.AInfinity.desuspension`: the operations suspended by a Taylor map, of the degrees of
-  `A∞` operations when the Taylor map has degree one
-  (`TauCeti.AInfinity.isHomogeneous_desuspension`).
-* `TauCeti.AInfinity.IsSuspension.taylorComponent_comp_self_apply`: the arity component of the
-  coderivation square is the suspended Stasheff sum.
-* `TauCeti.AInfinity.IsSuspension.comp_self_eq_zero_iff_forall_stasheffSum_eq_zero`:
+* {forward}`TauCeti.AInfinity.IsSuspension`: compatibility between a Taylor map and unsuspended
+  operations on homogeneous tensors.
+* {forward}`TauCeti.AInfinity.suspensionTaylor`: the Taylor map suspending a family of operations,
+  which realizes {forward (full := TauCeti.AInfinity.IsSuspension)}`IsSuspension` for every family
+  ({forward}`TauCeti.AInfinity.isSuspension_suspensionTaylor`).
+* {forward}`TauCeti.AInfinity.desuspension`: the operations suspended by a Taylor map, of the
+  degrees of $`A_\infty` operations when the Taylor map has degree one
+  ({forward}`TauCeti.AInfinity.isHomogeneous_desuspension`).
+* {forward}`TauCeti.AInfinity.IsSuspension.taylorComponent_comp_self_apply`: the arity component of
+  the coderivation square is the suspended Stasheff sum.
+* {forward}`TauCeti.AInfinity.IsSuspension.comp_self_eq_zero_iff_forall_stasheffSum_eq_zero`:
   a degree-one bar coderivation squares to zero exactly when all Stasheff identities hold on
   homogeneous inputs.
-* `TauCeti.AInfinity.IsSuspension.taylorComponent_comp_self_one_eq_zero_iff` through
-  `taylorComponent_comp_self_four_eq_zero_iff`: the vanishing criteria for the first four
-  components, with the Stasheff identities written out verbatim.
+* {forward}`TauCeti.AInfinity.IsSuspension.taylorComponent_comp_self_one_eq_zero_iff` through
+  {forward (full := TauCeti.AInfinity.IsSuspension.taylorComponent_comp_self_four_eq_zero_iff)}`taylorComponent_comp_self_four_eq_zero_iff`:
+  the vanishing criteria for the first four components, with the Stasheff identities written out
+  verbatim.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -63,10 +68,10 @@ namespace AInfinity
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- A Taylor map `F : Tᶜ(A) ⟶ A` is the suspension of operations `mₙ` when, on every
-homogeneous pure tensor, it is obtained from `mₙ` by the Koszul sign of the tensor power of the
-degree-`-1` suspension.  The grading is the unsuspended grading; the associated coderivation is
-built using `G.shift 1`.
+/-- A Taylor map $`F : T^c(A) \longrightarrow A` is the suspension of operations $`m_n` when, on
+every homogeneous pure tensor, it is obtained from $`m_n` by the Koszul sign of the tensor power of
+the degree-$`-1` suspension. The grading is the unsuspended grading; the associated coderivation is
+built using {lean}`G.shift 1`.
 
 The relation is required only on homogeneous inputs.  Requiring it on arbitrary inputs with an
 arbitrarily supplied degree family would be inconsistent, since the suspension sign depends on
@@ -79,9 +84,9 @@ def IsSuspension (G : InternalGrading R A ℤ) (F : ReducedTensorWords R A →�
           (PiTensorProduct.tprod R fun i : Fin n ↦ x i)) =
         evalNat (MultilinearMap.suspend d (m n)) x
 
-/-- The defining condition for a Taylor map to be the suspension of a family of operations, as
-a reusable `Iff`: this exposes the body of the predicate to consumers in other modules, for which
-the definition's body is not exposed. -/
+/-- The defining condition for a Taylor map to be the suspension of a family of operations, as a
+reusable {name}`Iff`: this exposes the body of the predicate to consumers in other modules, for
+which the definition's body is not exposed. -/
 theorem isSuspension_def (G : InternalGrading R A ℤ) (F : ReducedTensorWords R A →ₗ[R] A)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A) :
     IsSuspension G F m ↔
@@ -92,9 +97,10 @@ theorem isSuspension_def (G : InternalGrading R A ℤ) (F : ReducedTensorWords R
             evalNat (MultilinearMap.suspend d (m n)) x :=
   Iff.rfl
 
-/-- The Taylor map suspending a family of operations.  On a word of length `n` it evaluates `m n`
-after twisting the `i`-th letter by the Koszul twist of parameter `n - 1 - i`; on homogeneous
-letters these twists multiply to the suspension sign `(-1) ^ suspExp n d`. -/
+/-- The Taylor map suspending a family of operations. On a word of length $`n` it evaluates $`m(n)`
+after twisting the $`i`-th letter by the Koszul twist of parameter $`n - 1 - i`; on homogeneous
+letters these twists multiply to the suspension sign $`(-1)` raised to {name}`suspExp` of $`n` and
+$`d`. -/
 noncomputable def suspensionTaylor (G : InternalGrading R A ℤ)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A) :
     ReducedTensorWords R A →ₗ[R] A :=
@@ -111,7 +117,8 @@ theorem suspensionTaylor_of_tprod (G : InternalGrading R A ℤ)
   rw [suspensionTaylor, ReducedTensorWords.toModule_of, PiTensorProduct.lift.tprod,
     MultilinearMap.compLinearMap_apply]
 
-/-- `suspensionTaylor G m` is a Taylor map suspending `m`, so every family of operations has one. -/
+/-- {lean}`suspensionTaylor G m` is a Taylor map suspending {lean}`m`, so every family of operations
+has one. -/
 theorem isSuspension_suspensionTaylor (G : InternalGrading R A ℤ)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A) :
     IsSuspension G (suspensionTaylor G m) m := by
@@ -148,7 +155,7 @@ theorem IsSuspension.taylor_eq {G : InternalGrading R A ℤ}
     simpa only [LinearMap.comp_apply, x, Fin.isLt, dite_true] using hleft.trans hright.symm
   exact LinearMap.congr_fun hn (PiTensorProduct.tprod R z)
 
-/-- A Taylor map related by suspension to operations of degree `2 - n` has degree one from tensor
+/-- A Taylor map related by suspension to operations of degree $`2 - n` has degree one from tensor
 words in the suspended grading to suspended letters.  This is the homogeneity input that makes the
 square of its bar coderivation an ordinary coderivation. -/
 theorem IsSuspension.isHomogeneous {G : InternalGrading R A ℤ}
@@ -192,12 +199,13 @@ theorem IsSuspension.isHomogeneous {G : InternalGrading R A ℤ}
     rw [map_smul]
     exact Submodule.smul_mem _ _ ihu
 
-/-- The **desuspension** of a Taylor map `F : Tᶜ(sA) ⟶ sA`: the operations whose suspension it is.
-In positive arity `n` it evaluates `F` on words of length `n` after twisting the `i`-th letter by
-the Koszul twist of parameter `n - 1 - i`, which undoes the suspension sign; in arity zero it is
-zero.  Suspending a desuspended Taylor map recovers that Taylor map
-(`suspensionTaylor_desuspension`); conversely, operations with zero arity-zero term are recovered
-by desuspending any Taylor map that suspends them (`IsSuspension.eq_desuspension`). -/
+/-- The *desuspension* of a Taylor map $`F : T^c(sA) \to sA`: the operations whose suspension it is.
+In positive arity {lean}`n` it evaluates {lean}`F` on words of length {lean}`n` after twisting the
+$`i`-th letter by the Koszul twist of parameter $`n - 1 - i`, which undoes the suspension sign; in
+arity zero it is zero. Suspending a desuspended Taylor map recovers that Taylor map
+({forward}`suspensionTaylor_desuspension`); conversely, operations with zero arity-zero term are
+recovered by desuspending any Taylor map that suspends them
+({forward}`IsSuspension.eq_desuspension`). -/
 noncomputable def desuspension (G : InternalGrading R A ℤ) (F : ReducedTensorWords R A →ₗ[R] A)
     (n : ℕ) : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A :=
   if hn : 0 < n then
@@ -239,8 +247,8 @@ theorem isSuspension_desuspension (G : InternalGrading R A ℤ) (F : ReducedTens
     isSuspension_suspensionTaylor G (desuspension G F)
 
 /-- Operations without an arity-zero term are the desuspension of any Taylor map suspending them;
-together with `isSuspension_desuspension`, the uncurved operations and their Taylor maps determine
-each other. -/
+together with {name}`isSuspension_desuspension`, the uncurved operations and their Taylor maps
+determine each other. -/
 theorem IsSuspension.eq_desuspension {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
     {m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A}
@@ -257,8 +265,8 @@ theorem IsSuspension.eq_desuspension {G : InternalGrading R A ℤ}
       LinearMap.id_apply]
 
 /-- The desuspension of a Taylor map of degree one for the suspended grading has, in each
-arity `n`, the degree `2 - n` of an `A∞` operation.  This is the converse of
-`IsSuspension.isHomogeneous`. -/
+arity {lean}`n`, the degree $`2 - n` of an $`A_\infty` operation.  This is the converse of
+{name}`IsSuspension.isHomogeneous`. -/
 theorem isHomogeneous_desuspension {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
     (hF : LinearMap.IsHomogeneous F (ReducedTensorWords.gradedPiece (G.shift 1))
@@ -282,9 +290,9 @@ theorem isHomogeneous_desuspension {G : InternalGrading R A ℤ}
     ring
   rwa [hdeg] at h
 
-/-- The arity-`n` Taylor component of the square of the suspended bar coderivation is the
-suspended Stasheff sum.  The input elements are recorded with their unsuspended degrees `d`; they
-therefore have degrees `d i - 1` for the shifted grading used by the coderivation. -/
+/-- The arity-{lean}`n` Taylor component of the square of the suspended bar coderivation is the
+suspended Stasheff sum. The input elements are recorded with their unsuspended degrees {lean}`d`;
+they therefore have degrees $`d(i) - 1` for the shifted grading used by the coderivation. -/
 theorem IsSuspension.taylorComponent_comp_self_apply {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
     {m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A}
@@ -390,7 +398,7 @@ theorem IsSuspension.taylorComponent_comp_self_eq_zero_iff {G : InternalGrading 
 
 /-! ### The first four components -/
 
-/-- The arity-one component of `b ∘ b` vanishes exactly when `m₁ m₁ = 0`. -/
+/-- The arity-one component of $`b \circ b` vanishes exactly when $`m_1 m_1 = 0`. -/
 theorem IsSuspension.taylorComponent_comp_self_one_eq_zero_iff {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
     {m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A}
@@ -409,8 +417,8 @@ theorem IsSuspension.taylorComponent_comp_self_one_eq_zero_iff {G : InternalGrad
       exact hx),
     stasheffSum_one]
 
-/-- The arity-two component of `b ∘ b` is zero exactly when `m₁` obeys the graded Leibniz
-rule for `m₂`, with sign `(-1)^(d 0)` on the second differentiated input. -/
+/-- The arity-two component of $`b \circ b` is zero exactly when $`m_1` obeys the graded Leibniz
+rule for $`m_2`, with sign $`(-1)^{d 0}` on the second differentiated input. -/
 theorem IsSuspension.taylorComponent_comp_self_two_eq_zero_iff {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
     {m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A}
@@ -426,7 +434,7 @@ theorem IsSuspension.taylorComponent_comp_self_two_eq_zero_iff {G : InternalGrad
   rw [hFm.taylorComponent_comp_self_eq_zero_iff hm (by omega) d x hx,
     stasheffSum_two_eq_zero_iff]
 
-/-- The arity-three component of `b ∘ b` is zero exactly when the displayed arity-three
+/-- The arity-three component of $`b \circ b` is zero exactly when the displayed arity-three
 Stasheff expression vanishes, including the two degree-dependent Koszul factors. -/
 theorem IsSuspension.taylorComponent_comp_self_three_eq_zero_iff {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
@@ -446,7 +454,7 @@ theorem IsSuspension.taylorComponent_comp_self_three_eq_zero_iff {G : InternalGr
   rw [hFm.taylorComponent_comp_self_eq_zero_iff hm (by omega) d x hx,
     stasheffSum_three]
 
-/-- The arity-four component of `b ∘ b` is zero exactly when the displayed arity-four
+/-- The arity-four component of $`b \circ b` is zero exactly when the displayed arity-four
 Stasheff expression vanishes, with all four unary-insertion signs explicit. -/
 theorem IsSuspension.taylorComponent_comp_self_four_eq_zero_iff {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
@@ -473,7 +481,7 @@ theorem IsSuspension.taylorComponent_comp_self_four_eq_zero_iff {G : InternalGra
 /-- The suspended bar coderivation squares to zero exactly when the unsuspended operations obey
 every Stasheff identity on homogeneous inputs.  Since an internal grading decomposes every
 element into a finite sum of homogeneous elements, testing those inputs detects the whole linear
-map `b ∘ b`, not merely its restriction to homogeneous words. -/
+map $`b \circ b`, not merely its restriction to homogeneous words. -/
 theorem IsSuspension.comp_self_eq_zero_iff_forall_stasheffSum_eq_zero {G : InternalGrading R A ℤ}
     {F : ReducedTensorWords R A →ₗ[R] A}
     {m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A}

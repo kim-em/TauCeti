@@ -8,23 +8,27 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Suspension
 
+set_option doc.verso true
+
 /-!
 # Components of A-infinity bimodule morphisms
 
-A morphism of `(A, B)` bimodules has a suspended component on
-`(sA)^⊗i ⊗ sM ⊗ (sB)^⊗j` of degree zero. Its unsuspended component has degree
-`-i-j`. The indices count algebra inputs, so `(0, 0)` is the unary component.
-We expose the components in both conventions, recover the Taylor map from them,
-and prove that either family determines the morphism.
+A morphism of $`(A, B)` bimodules has a suspended component on
+$`(sA)^{\otimes i} \otimes sM \otimes (sB)^{\otimes j}` of degree zero. Its unsuspended component
+has degree $`-i-j`. The indices count algebra inputs, so $`(0, 0)` is the unary component. We expose
+the components in both conventions, recover the Taylor map from them, and prove that either family
+determines the morphism.
 
-Unsuspension reuses `AInfinityBimodule.unsuspend`. Inputs are curried with the module
-variable first, but the Koszul signs use the physical order `A, …, A, M, B, …, B`.
-The formulas here allow bimodule morphism equations to be expressed without bar words.
+Unsuspension reuses
+{name (full := TauCeti.AInfinityBimodule.unsuspend)}`AInfinityBimodule.unsuspend`. Inputs are
+curried with the module variable first, but the Koszul signs use the physical order
+$`A, \ldots, A, M, B, \ldots, B`. The formulas here allow bimodule morphism equations to be
+expressed without bar words.
 
 ## References
 
-* V. Lyubashenko and O. Manzyuk, *A-infinity-bimodules and Serre A-infinity-functors*.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* V. Lyubashenko and O. Manzyuk, _A-infinity-bimodules and Serre A-infinity-functors_.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM} {N : Type uN}
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
   {MM : AInfinityBimodule AA BB M} {NN : AInfinityBimodule AA BB N}
 
-/-- The suspended component with `i` left and `j` right algebra inputs. -/
+/-- The suspended component with {lean}`i` left and {lean}`j` right algebra inputs. -/
 noncomputable def suspendedComponent (f : AInfinityBimoduleHom MM NN) (i j : ℕ) :
     (TensorPower R i A ⊗[R] M) ⊗[R] TensorPower R j B →ₗ[R] N :=
   f.taylor ∘ₗ TensorProduct.map ((TensorWords.of R A i).rTensor M)
@@ -84,7 +88,7 @@ theorem ext_suspendedComponent {f g : AInfinityBimoduleHom MM NN}
       LinearMap.congr_fun (h i j) ((PiTensorProduct.tprod R a ⊗ₜ x) ⊗ₜ
         PiTensorProduct.tprod R b)
 
-/-- The unsuspended component of degree `-i-j`, curried with the module variable first. -/
+/-- The unsuspended component of degree $`-i-j`, curried with the module variable first. -/
 noncomputable def component (f : AInfinityBimoduleHom MM NN) (i j : ℕ) :
     M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin i ↦ A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j ↦ B) N) :=
@@ -118,7 +122,7 @@ theorem taylor_tmul_of_tprod (f : AInfinityBimoduleHom MM NN) (i j : ℕ) (x : M
           (fun k ↦ BB.grading.koszulTwist ((j : ℤ) - 1 - k) (b k)) := by
   rw [← suspendedComponent_tmul, suspendedComponent_tmul_tprod]
 
-/-- The unsuspended component has degree `-i-j` in the original gradings. -/
+/-- The unsuspended component has degree $`-i-j` in the original gradings. -/
 theorem component_mem_piece (f : AInfinityBimoduleHom MM NN) (i j : ℕ)
     {x : M} {p : ℤ} (hx : x ∈ MM.grading.piece p)
     (a : Fin i → A) (d : Fin i → ℤ) (ha : ∀ k, a k ∈ AA.grading.piece (d k))
@@ -133,7 +137,7 @@ theorem component_mem_piece (f : AInfinityBimoduleHom MM NN) (i j : ℕ)
   rw [component_apply]
   convert h using 1; congr 1; ring
 
-/-- On homogeneous inputs, the suspension sign counts successors in the order `A, M, B`. -/
+/-- On homogeneous inputs, the suspension sign counts successors in the order $`A, M, B`. -/
 theorem suspendedComponent_tmul_tprod_of_mem (f : AInfinityBimoduleHom MM NN) (i j : ℕ)
     {x : M} {p : ℤ} (hx : x ∈ MM.grading.piece p)
     (a : Fin i → A) (d : Fin i → ℤ) (ha : ∀ k, a k ∈ AA.grading.piece (d k))

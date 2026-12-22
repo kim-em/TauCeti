@@ -8,20 +8,25 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Complex
 public import TauCeti.Algebra.Homology.DG.Module.Right.Composition
 
+set_option doc.verso true
+
 /-!
 # Composition of homogeneous DG bimodule maps
 
 Signed left-linear, right-linear homogeneous cochains are closed under composition. Their
-composition is the existing right-module composition, restricted to signed left-linear maps.
-The signs multiply to the sign of the sum of the degrees. The differential satisfies Keller's
-Leibniz rule `δ(g ∘ f) = δ(g) ∘ f + (-1)^|g| g ∘ δ(f)`, and the identity cochain is closed.
-These operations give the Hom complexes of DG bimodules their associative, unital composition.
+composition is the existing right-module composition, restricted to signed left-linear maps. The
+signs multiply to the sign of the sum of the degrees. The differential satisfies Keller's Leibniz
+rule $`\delta(g \circ f) = \delta(g) \circ f + (-1)^{|g|} g \circ \delta(f)`, and the identity
+cochain is closed. These operations give the Hom complexes of DG bimodules their associative, unital
+composition.
 
-The construction uses `dgRightModuleCochains.comp` and its differential and identity laws.
+The construction uses
+{name (full := TauCeti.dgRightModuleCochains.comp)}`dgRightModuleCochains.comp` and its differential
+and identity laws.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section

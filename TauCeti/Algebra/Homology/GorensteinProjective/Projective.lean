@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.GorensteinProjective.Presentation
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Projective
 
+set_option doc.verso true
+
 /-!
 # Projective kernels of extensions of Gorenstein-projective modules
 
@@ -18,12 +20,12 @@ the Gorenstein-projective exact category. Maps into projectives therefore extend
 exact sequences with Gorenstein-projective quotient.
 
 No noetherian or self-injectivity hypothesis is required, and the ring and module universes are
-independent. Taking the ring to be `Rᵐᵒᵖ` gives the result for right `R`-modules.
+independent. Taking the ring to be $`R^{mop}` gives the result for right $`R`-modules.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, Section 10.2.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, Section 10.2.
 -/
 
 public section

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.Homology.Ext.Basic
 
+set_option doc.verso true
+
 /-!
 # Ext from a coproduct
 
-In an abelian category with enough injectives, `Extⁿ` from a coproduct is the product of the
-`Extⁿ` from its summands, in every degree `n`. The comparison
-`CategoryTheory.Abelian.Ext.coproductAddEquiv` is restriction along the coproduct inclusions;
-no finiteness of the index set or exactness of coproducts is required, because the argument
-shifts dimension in the second variable. In degree zero this is the universal property of the
-coproduct. In degree one every class is the image of a morphism to the cokernel `Q` of an
-embedding `Y ⟶ I` into an injective object, and two such morphisms give the same class exactly
-when they differ by a morphism factoring through `I`; both conditions are checked on the summands.
-In degree `n + 2`
-the connecting map `Extⁿ⁺¹(-, Q) ⟶ Extⁿ⁺²(-, Y)` is bijective, naturally in the first variable.
+In an abelian category with enough injectives, $`\operatorname{Ext}^n` from a coproduct is the
+product of the $`\operatorname{Ext}^n` from its summands, in every degree $`n`. The comparison
+{forward}`CategoryTheory.Abelian.Ext.coproductAddEquiv` is restriction along the coproduct
+inclusions; no finiteness of the index set or exactness of coproducts is required, because the
+argument shifts dimension in the second variable. In degree zero this is the universal property
+of the coproduct. In degree one every class is the image of a morphism to the cokernel $`Q` of an
+embedding $`Y \to I` into an injective object, and two such morphisms give the same class exactly
+when they differ by a morphism factoring through $`I`; both conditions are checked on the summands.
+In degree $`n + 2` the connecting map
+$`\operatorname{Ext}^{n+1}(-, Q) \to \operatorname{Ext}^{n+2}(-, Y)` is bijective, naturally in
+the first variable.
 
 This permits extension descent to be checked on summands of a presenting coproduct, for
 example on the cyclic quotients presenting an ideal-power torsion module, and it computes the
@@ -27,21 +30,22 @@ cohomology of a disjoint union of functors as the product of the cohomology grou
 
 ## Main declarations
 
-* `CategoryTheory.Abelian.Ext.coproductAddEquiv`: `Extⁿ(∐ Xᵢ, Y) ≃+ ∀ i, Extⁿ(Xᵢ, Y)`.
-* `CategoryTheory.Abelian.Ext.coproductAddEquiv_apply` and
-  `CategoryTheory.Abelian.Ext.mk₀_comp_coproductAddEquiv_symm`: the equivalence is restriction
-  along the inclusions.
+* {forward}`CategoryTheory.Abelian.Ext.coproductAddEquiv`:
+  $`\operatorname{Ext}^n(\coprod_i X_i, Y) \simeq_{+} \prod_i \operatorname{Ext}^n(X_i, Y)`.
+* {forward}`CategoryTheory.Abelian.Ext.coproductAddEquiv_apply` and
+  {forward}`CategoryTheory.Abelian.Ext.mk₀_comp_coproductAddEquiv_symm`: the equivalence is
+  restriction along the inclusions.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 2.6.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 2.6.
 * The Stacks Project, Lemma 15.91.8 (05EG), for the cyclic-quotient reduction in formal glueing.
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/General/Algebra/LongExactSequences.lean` (declaration `New.Variety.H.sigma_bijective`,
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/General/Algebra/LongExactSequences.lean (the declaration there for
   the case of free abelian functors on a disjoint union, proved by dimension shifting in the
   second variable); Apache 2.0, Copyright 2026 Anthropic, PBC. The extension of
-  `CategoryTheory.Abelian.Ext.coproductAddEquiv` to every degree is adapted from it and stated for
-  an arbitrary abelian category with enough injectives.
+  {forward}`CategoryTheory.Abelian.Ext.coproductAddEquiv` to every degree is adapted from it and
+  stated for an arbitrary abelian category with enough injectives.
 -/
 
 public section
@@ -55,7 +59,7 @@ namespace CategoryTheory.Abelian.Ext
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   {J : Type t} {X : J → C} {c : Cofan X}
 
-/-- Restriction along the inclusions of a cofan, in degree `n`. -/
+/-- Restriction along the inclusions of a cofan, in degree {lean}`n`. -/
 private noncomputable def restrict (c : Cofan X) (Y : C) (n : ℕ) :
     Ext.{w} c.pt Y n →+ ∀ i, Ext.{w} (X i) Y n :=
   AddMonoidHom.pi fun i ↦ (mk₀ (c.inj i)).precomp Y (zero_add n)
@@ -80,8 +84,9 @@ private lemma bijective_restrict_zero (hc : IsColimit c) (Y : C) :
 
 variable [EnoughInjectives C]
 
-/-- In degree one, a class is a morphism to the cokernel of an embedding `Y ⟶ I` into an injective
-object, up to the morphisms which factor through `I`; both conditions are checked on summands. -/
+/-- In degree one, a class is a morphism to the cokernel of an embedding $`Y \longrightarrow I` into
+an injective object, up to the morphisms which factor through $`I`; both conditions are checked on
+summands. -/
 private lemma bijective_restrict_one (hc : IsColimit c) (Y : C) :
     Function.Bijective (restrict c Y 1) := by
   -- A single injective copresentation computes every component and the coproduct at once.
@@ -104,8 +109,9 @@ private lemma bijective_restrict_one (hc : IsColimit c) (Y : C) :
     ext i
     simpa [restrict_apply] using ha i
 
-/-- In degree `n + 2`, the connecting map of an embedding `Y ⟶ I` into an injective object, with
-cokernel `I ⟶ Q`, identifies `Extⁿ⁺¹(-, Q)` with `Extⁿ⁺²(-, Y)`, compatibly with restriction. -/
+/-- In degree $`n + 2`, the connecting map of an embedding $`Y \longrightarrow I` into an injective
+object, with cokernel $`I \longrightarrow Q`, identifies $`\operatorname{Ext}^{n+1}(-, Q)` with
+$`\operatorname{Ext}^{n+2}(-, Y)`, compatibly with restriction. -/
 private lemma bijective_restrict_succ_succ (Y : C) (n : ℕ)
     (h : Function.Bijective (restrict c (TauCeti.injectiveCokernelSequence Y).X₃ (n + 1))) :
     Function.Bijective (restrict c Y (n + 2)) := by
@@ -128,8 +134,9 @@ private lemma bijective_restrict (hc : IsColimit c) (n : ℕ) :
   | one => exact bijective_restrict_one hc
   | more n _ ih => exact fun Y ↦ bijective_restrict_succ_succ Y n (ih _)
 
-/-- `Extⁿ` from a coproduct is the product of the `Extⁿ` from its summands, by restriction along
-the coproduct inclusions. This holds in every degree and for arbitrary index sets. -/
+/-- $`\operatorname{Ext}^n` from a coproduct is the product of the $`\operatorname{Ext}^n` from its
+summands, by restriction along the coproduct inclusions. This holds in every degree and for
+arbitrary index sets. -/
 noncomputable def coproductAddEquiv (hc : IsColimit c) (Y : C) (n : ℕ) :
     Ext.{w} c.pt Y n ≃+ ∀ i, Ext.{w} (X i) Y n :=
   AddEquiv.ofBijective (restrict c Y n) (bijective_restrict hc n Y)

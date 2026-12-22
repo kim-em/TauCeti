@@ -7,57 +7,63 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.AdamsCompletion
 public import TauCeti.Algebra.Homology.Ginzburg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed two-dimensional Ginzburg differential graded algebra
 
-Let `Q` be a finite quiver and `Π₂(Q)` its non-completed two-dimensional Ginzburg differential
+Let $`Q` be a finite quiver and $`\Pi_2(Q)` its non-completed two-dimensional Ginzburg differential
 graded algebra, the path algebra of the Ginzburg quiver with the differential
-`TauCeti.ginzburgTwoDifferential` (`TauCeti.isDGAlgebra_ginzburgTwoDifferential`).  Besides its
-cohomological grading it carries the Adams grading `TauCeti.ginzburgTwoAdamsDegree`, in which the
-doubled arrows have degree `1` and the adjoined loops degree `2`, and the differential has bidegree
-`(1, 0)`.
+{name}`TauCeti.ginzburgTwoDifferential` ({name}`TauCeti.isDGAlgebra_ginzburgTwoDifferential`).
+Besides its cohomological grading it carries the Adams grading
+{name}`TauCeti.ginzburgTwoAdamsDegree`, in which the doubled arrows have degree $`1` and the
+adjoined loops degree $`2`, and the differential has bidegree $`(1, 0)`.
 
-The **completed two-dimensional Ginzburg algebra** `Π̂₂(Q)` is the length-adic completion of
-`Π₂(Q)` along this Adams grading, taken in the category of graded modules: in each cohomological
+The *completed two-dimensional Ginzburg algebra* $`\hat{\Pi}_2(Q)` is the length-adic completion of
+$`\Pi_2(Q)` along this Adams grading, taken in the category of graded modules: in each cohomological
 degree, the finite sums of paths are replaced by formal series of paths of unbounded Adams degree.
-It is the Adams completion `TauCeti.adamsCompletion` of `Π₂(Q)`, a subalgebra of the formal power
-series over the Ginzburg path algebra whose coefficient of index `n` is Adams-homogeneous of degree
-`n`, with the coefficientwise differential.  The two gradings of the Ginzburg path algebra are
-compatible because every path is homogeneous for both at once.
+It is the Adams completion {name}`TauCeti.adamsCompletion` of $`\Pi_2(Q)`, a subalgebra of the
+formal power series over the Ginzburg path algebra whose coefficient of index $`n` is
+Adams-homogeneous of degree $`n`, with the coefficientwise differential. The two gradings of the
+Ginzburg path algebra are compatible because every path is homogeneous for both at once.
 
-The comparison morphism `TauCeti.ginzburgTwoToCompleted` from `Π₂(Q)` to `Π̂₂(Q)` is an injective
-morphism of differential graded algebras whose image consists of the series with finitely many
-nonzero coefficients.  The ordinary and the completed algebra are distinct objects and are not
-interchanged: which of the two a derived Koszul duality statement produces depends on whether the
-Adams grading is retained or forgotten.
+The comparison morphism {forward}`TauCeti.ginzburgTwoToCompleted` from $`\Pi_2(Q)` to
+$`\hat{\Pi}_2(Q)` is an injective morphism of differential graded algebras whose image consists of
+the series with finitely many nonzero coefficients. The ordinary and the completed algebra are
+distinct objects and are not interchanged: which of the two a derived Koszul duality statement
+produces depends on whether the Adams grading is retained or forgotten.
 
 ## Main definitions
 
-* `TauCeti.completedGinzburgTwo`: **the completed two-dimensional Ginzburg algebra** `Π̂₂(Q)`.
-* `TauCeti.completedGinzburgTwoGrading` and `TauCeti.completedGinzburgTwoDifferential`: its
-  cohomological grading and its differential.
-* `TauCeti.ginzburgTwoToCompleted`: the comparison morphism of differential graded algebras
-  `Π₂(Q) → Π̂₂(Q)`.
+* {forward}`TauCeti.completedGinzburgTwo`: *the completed two-dimensional Ginzburg algebra*
+  $`\hat{\Pi}_2(Q)`.
+* {forward}`TauCeti.completedGinzburgTwoGrading` and
+  {forward}`TauCeti.completedGinzburgTwoDifferential`: its cohomological grading and its
+  differential.
+* {forward}`TauCeti.ginzburgTwoToCompleted`: the comparison morphism of differential graded algebras
+  $`\Pi_2(Q) \to \hat{\Pi}_2(Q)`.
 
 ## Main results
 
-* `TauCeti.isHomogeneous_gradeBy_ginzburgTwoAdamsDegree` and
-  `TauCeti.isHomogeneous_gradeBy_ginzburgTwoDegree`: the cohomological and Adams gradings of the
-  Ginzburg path algebra are compatible.
-* `TauCeti.isDGAlgebra_completedGinzburgTwoDifferential`: **`Π̂₂(Q)` is a differential graded
-  algebra.**
-* `TauCeti.mem_completedGinzburgTwo_iff`: its elements are the series of Adams-homogeneous
+* {forward}`TauCeti.isHomogeneous_gradeBy_ginzburgTwoAdamsDegree` and
+  {forward}`TauCeti.isHomogeneous_gradeBy_ginzburgTwoDegree`: the cohomological and Adams gradings
+  of the Ginzburg path algebra are compatible.
+* {forward}`TauCeti.isDGAlgebra_completedGinzburgTwoDifferential`: *$`\hat{\Pi}_2(Q)` is a
+  differential graded algebra.*
+* {forward}`TauCeti.mem_completedGinzburgTwo_iff`: its elements are the series of Adams-homogeneous
   coefficients with uniformly bounded cohomological degree.
-* `TauCeti.ginzburgTwoToCompleted_injective` and `TauCeti.mem_range_ginzburgTwoToCompleted_iff`:
-  **`Π₂(Q)` is the finite-support part of `Π̂₂(Q)`.**
-* `TauCeti.completedGinzburgTwoDifferential_ginzburgTwoToCompleted_loop`: in the completion the
-  differential of the adjoined loop `t_i` is still the local preprojective relator `ρ_i`.
+* {forward}`TauCeti.ginzburgTwoToCompleted_injective` and
+  {forward}`TauCeti.mem_range_ginzburgTwoToCompleted_iff`: *$`\Pi_2(Q)` is the finite-support part
+  of $`\hat{\Pi}_2(Q)`.*
+* {forward}`TauCeti.completedGinzburgTwoDifferential_ginzburgTwoToCompleted_loop`: in the completion
+  the differential of the adjoined loop $`t_i` is still the local preprojective relator $`\rho_i`.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6, for the completed Ginzburg algebra.
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, Section 4, for the completed
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6, for the completed Ginzburg algebra.
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, Section 4, for the completed
   and the non-completed two-dimensional Ginzburg algebra.
 -/
 
@@ -97,10 +103,10 @@ theorem isHomogeneous_gradeBy_ginzburgTwoDegree (n : ℕ) :
 
 variable (Q)
 
-/-- **The completed two-dimensional Ginzburg algebra** `Π̂₂(Q)`: the length-adic completion of
-`Π₂(Q)` along its Adams grading, in each cohomological degree.  Its elements are the formal power
-series over the Ginzburg path algebra whose coefficient of index `n` is a combination of paths of
-Adams degree `n`, with uniformly bounded cohomological degree. -/
+/-- *The completed two-dimensional Ginzburg algebra* $`\hat{\Pi}_2(Q)`: the length-adic completion
+of $`\Pi_2(Q)` along its Adams grading, in each cohomological degree. Its elements are the formal
+power series over the Ginzburg path algebra whose coefficient of index $`n` is a combination of
+paths of Adams degree $`n`, with uniformly bounded cohomological degree. -/
 noncomputable abbrev completedGinzburgTwo :
     Subalgebra k (PowerSeries (pathAlgebra k (GinzburgQuiver Q))) :=
   adamsCompletion (gradeBy k (ginzburgTwoAdamsDegree (Q := Q)))
@@ -111,8 +117,8 @@ noncomputable abbrev completedGinzburgTwoGrading : ℤ → Submodule k (complete
   adamsCompletionGrading (gradeBy k (ginzburgTwoAdamsDegree (Q := Q)))
     (gradeBy k (ginzburgTwoDegree (Q := Q)))
 
-/-- **The elements of `Π̂₂(Q)`** are the power series whose coefficient of index `n` is a
-combination of paths of Adams degree `n`, and whose cohomological components vanish outside a
+/-- *The elements of $`\hat{\Pi}_2(Q)`* are the power series whose coefficient of index $`n` is a
+combination of paths of Adams degree $`n`, and whose cohomological components vanish outside a
 finite set of degrees. -/
 theorem mem_completedGinzburgTwo_iff {f : PowerSeries (pathAlgebra k (GinzburgQuiver Q))} :
     f ∈ completedGinzburgTwo k Q ↔
@@ -136,15 +142,16 @@ noncomputable abbrev completedGinzburgTwoDifferential :
     (gradeBy k (ginzburgTwoDegree (Q := Q))) (isDGAlgebra_ginzburgTwoDifferential k)
     fun _ _ hx => ginzburgTwoDifferential_mem_gradeBy_ginzburgTwoAdamsDegree k hx
 
-/-- **The completed two-dimensional Ginzburg differential graded algebra** `Π̂₂(Q)`. -/
+/-- *The completed two-dimensional Ginzburg differential graded algebra* $`\hat{\Pi}_2(Q)`. -/
 theorem isDGAlgebra_completedGinzburgTwoDifferential :
     IsDGAlgebra (completedGinzburgTwoGrading k Q) (completedGinzburgTwoDifferential k Q) :=
   isDGAlgebra_adamsCompletionDifferential _ _ _ _
 
 /-! ### The comparison morphism -/
 
-/-- **The comparison morphism `Π₂(Q) → Π̂₂(Q)`** of differential graded algebras, sending an
-element of the Ginzburg path algebra to the series of its Adams-homogeneous components. -/
+/-- *The comparison morphism $`\Pi_2(Q) \to \hat{\Pi}_2(Q)`* of differential graded algebras,
+sending an element of the Ginzburg path algebra to the series of its Adams-homogeneous components.
+-/
 noncomputable def ginzburgTwoToCompleted :
     DGAlgHom (isDGAlgebra_ginzburgTwoDifferential k (Q := Q))
       (isDGAlgebra_completedGinzburgTwoDifferential k Q) :=
@@ -157,27 +164,28 @@ theorem coe_ginzburgTwoToCompleted_apply (x : pathAlgebra k (GinzburgQuiver Q)) 
       gradedComponentSeries (gradeBy k (ginzburgTwoAdamsDegree (Q := Q))) x :=
   coe_toAdamsCompletion_apply _ _ _ _ _ x
 
-/-- The coefficient of index `n` of the image of an element of `Π₂(Q)` is its component of Adams
-degree `n`. -/
+/-- The coefficient of index {lean}`n` of the image of an element of $`\Pi_2(Q)` is its component of
+Adams degree {lean}`n`. -/
 theorem coeff_ginzburgTwoToCompleted (x : pathAlgebra k (GinzburgQuiver Q)) (n : ℕ) :
     coeff n (ginzburgTwoToCompleted k Q x : PowerSeries (pathAlgebra k (GinzburgQuiver Q))) =
       (decompose (gradeBy k ginzburgTwoAdamsDegree) x n : pathAlgebra k (GinzburgQuiver Q)) := by
   rw [coe_ginzburgTwoToCompleted_apply, coeff_gradedComponentSeries]
 
-/-- **`Π₂(Q)` embeds in `Π̂₂(Q)`.** -/
+/-- *$`\Pi_2(Q)` embeds in $`\hat{\Pi}_2(Q)`.* -/
 theorem ginzburgTwoToCompleted_injective : Function.Injective (ginzburgTwoToCompleted k Q) :=
   toAdamsCompletion_injective _ _ _ _ _
 
-/-- **`Π₂(Q)` is the finite-support part of `Π̂₂(Q)`**: an element of the completion comes from
-the non-completed algebra exactly when only finitely many of its coefficients are nonzero. -/
+/-- *$`\Pi_2(Q)` is the finite-support part of $`\hat{\Pi}_2(Q)`*: an element of the completion
+comes from the non-completed algebra exactly when only finitely many of its coefficients are
+nonzero. -/
 theorem mem_range_ginzburgTwoToCompleted_iff {f : completedGinzburgTwo k Q} :
     f ∈ Set.range (ginzburgTwoToCompleted k Q) ↔
       (Function.support fun n =>
         coeff n (f : PowerSeries (pathAlgebra k (GinzburgQuiver Q)))).Finite :=
   mem_range_toAdamsCompletion_iff _ _ _ _ _
 
-/-- **In the completion, the differential of the adjoined loop `t_i` is the local preprojective
-relator `ρ_i`**, the defining equation of the two-dimensional Ginzburg differential. -/
+/-- *In the completion, the differential of the adjoined loop $`t_i` is the local preprojective
+relator $`\rho_i`*, the defining equation of the two-dimensional Ginzburg differential. -/
 theorem completedGinzburgTwoDifferential_ginzburgTwoToCompleted_loop (i : Q) :
     completedGinzburgTwoDifferential k Q
         (ginzburgTwoToCompleted k Q (ofArrow (GinzburgHom.loop i))) =

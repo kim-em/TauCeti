@@ -9,50 +9,56 @@ public import Mathlib.Algebra.Module.TransferInstance
 public import TauCeti.Algebra.Homology.DG.Bimodule.Defs
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Complex
 public import TauCeti.Algebra.Homology.DG.Module.Right.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal Hom of differential graded modules
 
-Let `M` be a differential graded `(A, B)`-bimodule and `N` a differential graded right
-`B`-module.  The **internal Hom** `Hom_B(M, N)` consists of the finite sums of homogeneous
-right `B`-module maps `M ⟶ N`; its degree-`p` piece is the module of right `B`-module maps
-raising degree by `p`, the degree-`p` term of the Hom complex.  The left `A`-action on `M`
-makes it a right `A`-module,
+Let $`M` be a differential graded $`(A, B)`-bimodule and $`N` a differential graded right
+$`B`-module. The *internal Hom* $`\operatorname{Hom}_B(M, N)` consists of the finite sums of
+homogeneous right $`B`-module maps $`M \longrightarrow N`; its degree-$`p` piece is the module of
+right $`B`-module maps raising degree by $`p`, the degree-$`p` term of the Hom complex. The left
+$`A`-action on $`M` makes it a right $`A`-module,
 
-`(f · a)(x) = f (a x)`,
+$`(f \cdot a)(x) = f(a(x))`,
 
-and the graded commutator `δ f = d_N ∘ f - (-1) ^ p f ∘ d_M` on maps of degree `p` makes it a
-differential graded right `A`-module.  No sign enters the action, because in `f (a x)` the
-scalar `a` is moved past neither `f` nor `x`.  The Leibniz rule
-`δ (f · a) = δ f · a + (-1) ^ |f| f · d a` comes from the left Leibniz rule of `M`.
+and the graded commutator $`\delta f = d_N \circ f - (-1)^p f \circ d_M` on maps of degree $`p`
+makes it a differential graded right $`A`-module. No sign enters the action, because in $`f(a x)`
+the scalar $`a` is moved past neither $`f` nor $`x`. The Leibniz rule
+$`\delta(f \cdot a) = \delta f \cdot a + (-1)^{|f|} f \cdot d a` comes from the left Leibniz rule of
+$`M`.
 
-The internal Hom is the right adjoint of tensoring with `M`; this file constructs the internal Hom
-and its DG right module structure, not the adjunction.  The regular bimodule represents the
-identity: evaluation at the unit is a bijective morphism of DG right modules `Hom_B(B, N) ⟶ N`.
+The internal Hom is the right adjoint of tensoring with $`M`; this file constructs the internal Hom
+and its DG right module structure, not the adjunction. The regular bimodule represents the identity:
+evaluation at the unit is a bijective morphism of DG right modules
+$`\operatorname{Hom}_B(B, N) \longrightarrow N`.
 
 ## Main definitions
 
-* `TauCeti.DGRightModule.InternalHom`: the carrier of the internal Hom, the finite sums of
-  homogeneous right-module maps, with its right action of `A`.
-* `TauCeti.DGRightModule.InternalHom.grading`: its grading by the degree of a map.
-* `TauCeti.DGRightModule.InternalHom.differential`: the graded commutator with the two module
-  differentials.
-* `TauCeti.DGRightModule.InternalHom.evalOne`: evaluation at the unit, from the internal Hom out
-  of the regular bimodule.
-* `TauCeti.DGRightModule.InternalHom.rightMul`: right multiplication by an element of `N`, the
-  inverse of evaluation at the unit.
+* {forward}`TauCeti.DGRightModule.InternalHom`: the carrier of the internal Hom, the finite sums of
+  homogeneous right-module maps, with its right action of $`A`.
+* {forward}`TauCeti.DGRightModule.InternalHom.grading`: its grading by the degree of a map.
+* {forward}`TauCeti.DGRightModule.InternalHom.differential`: the graded commutator with the two
+  module differentials.
+* {forward}`TauCeti.DGRightModule.InternalHom.evalOne`: evaluation at the unit, from the internal
+  Hom out of the regular bimodule.
+* {forward}`TauCeti.DGRightModule.InternalHom.rightMul`: right multiplication by an element of $`N`,
+  the inverse of evaluation at the unit.
 
 ## Main results
 
-* `TauCeti.DGRightModule.InternalHom.isInternal_grading`: every element of the internal Hom is
-  uniquely a finite sum of homogeneous maps.
-* `TauCeti.IsDGBimodule.internalHom`: the internal Hom out of a DG `(A, B)`-bimodule into a DG
-  right `B`-module is a DG right `A`-module.
-* `TauCeti.DGRightModule.InternalHom.evalOne_bijective`: `Hom_B(B, N) ⟶ N` is bijective.
+* {forward}`TauCeti.DGRightModule.InternalHom.isInternal_grading`: every element of the internal Hom
+  is uniquely a finite sum of homogeneous maps.
+* {forward}`TauCeti.IsDGBimodule.internalHom`: the internal Hom out of a DG $`(A, B)`-bimodule into
+  a DG right $`B`-module is a DG right $`A`-module.
+* {forward}`TauCeti.DGRightModule.InternalHom.evalOne_bijective`:
+  $`\operatorname{Hom}_B(B, N) \longrightarrow N` is bijective.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1.1, 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 1.1, 2 and 6.1.
 -/
 
 public section
@@ -73,8 +79,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM} {N : Type uN}
   {𝒜 : ℤ → Submodule R A} {ℳ : ℤ → Submodule R M} [SetLike.GradedSMul 𝒜 ℳ]
   {𝒩 : ℤ → Submodule R N}
 
-/-- Precomposing a right-module map of degree `p` with the action of an element of degree `q`
-gives a right-module map of degree `q + p`. -/
+/-- Precomposing a right-module map of degree {lean}`p` with the action of an element of degree
+{lean}`q` gives a right-module map of degree $`q + p`. -/
 theorem comp_toLinearMap_mem_dgRightModuleCochains {p q : ℤ} {f : M →ₗ[Bᵐᵒᵖ] N}
     (hf : f ∈ dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p) {a : A}
     (ha : a ∈ 𝒜 q) :
@@ -88,7 +94,7 @@ theorem comp_toLinearMap_mem_dgRightModuleCochains {p q : ℤ} {f : M →ₗ[B�
 variable (𝒜) [DirectSum.Decomposition 𝒜] in
 include 𝒜 in
 /-- Precomposing a finite sum of homogeneous right-module maps with the action of an element of
-`A` gives a finite sum of homogeneous right-module maps. -/
+{lean}`A` gives a finite sum of homogeneous right-module maps. -/
 theorem comp_toLinearMap_mem_iSup_dgRightModuleCochains {f : M →ₗ[Bᵐᵒᵖ] N}
     (hf : f ∈ ⨆ p, dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p) (a : A) :
     f ∘ₗ DistribSMul.toLinearMap Bᵐᵒᵖ M a ∈
@@ -114,13 +120,13 @@ end Precomposition
 
 namespace DGRightModule
 
-/-- The carrier of the **internal Hom** `Hom_B(M, N)`: the finite sums of homogeneous right
-`B`-module maps `M ⟶ N`, the sum over all degrees `p` of the right-module maps raising degree by
-`p`.
+/-- The carrier of the *internal Hom* $`\operatorname{Hom}_B(M, N)`: the finite sums of homogeneous
+right {lean}`B`-module maps $`M \longrightarrow N`, the sum over all degrees $`p` of the
+right-module maps raising degree by $`p`.
 
-The grading `_𝒜` of the algebra acting on `M` from the left does not enter the elements.  It
-records that algebra, so that the right action of `A` defined by `(f · a)(x) = f (a x)` is an
-instance on the carrier. -/
+The grading {lean}`_𝒜` of the algebra acting on {lean}`M` from the left does not enter the elements.
+It records that algebra, so that the right action of {lean}`A` defined by
+$`(f \cdot a)(x) = f(a(x))` is an instance on the carrier. -/
 structure InternalHom {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
     (_𝒜 : ℤ → Submodule R A) (B : Type uB) [Ring B] [Algebra R B]
     {M : Type uM} {N : Type uN}
@@ -149,7 +155,7 @@ instance : Module R (InternalHom 𝒜 B ℳ 𝒩) :=
   AddEquiv.module R
     { toFun := val, invFun := mk, left_inv _ := rfl, right_inv _ := rfl, map_add' _ _ := rfl }
 
-/-- The underlying right-module map, as an `R`-linear map out of the internal Hom. -/
+/-- The underlying right-module map, as an {lean}`R`-linear map out of the internal Hom. -/
 def coeLM : InternalHom 𝒜 B ℳ 𝒩 →ₗ[R] M →ₗ[Bᵐᵒᵖ] N where
   toFun f := f.val
   map_add' _ _ := rfl
@@ -206,8 +212,8 @@ instance : LinearMapClass (InternalHom 𝒜 B ℳ 𝒩) Bᵐᵒᵖ M N where
 /-! ### The grading -/
 
 variable (𝒜 B ℳ 𝒩) in
-/-- The **grading of the internal Hom**: its degree-`p` piece consists of the right-module maps
-raising degree by `p`. -/
+/-- The *grading of the internal Hom*: its degree-{lean}`p` piece consists of the right-module maps
+raising degree by {lean}`p`. -/
 def grading (p : ℤ) : Submodule R (InternalHom 𝒜 B ℳ 𝒩) :=
   (dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p).comap coeLM
 
@@ -217,14 +223,14 @@ theorem mem_grading_iff {p : ℤ} {f : InternalHom 𝒜 B ℳ 𝒩} :
       coeLM f ∈ dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p :=
   Iff.rfl
 
-/-- An element of degree `p` of the internal Hom sends elements of degree `q` to elements of degree
-`q + p`. -/
+/-- An element of degree {lean}`p` of the internal Hom sends elements of degree {lean}`q` to
+elements of degree $`q + p`. -/
 theorem map_mem_of_mem_grading {p q : ℤ} {f : InternalHom 𝒜 B ℳ 𝒩} (hf : f ∈ grading 𝒜 B ℳ 𝒩 p)
     {x : M} (hx : x ∈ ℳ q) : f x ∈ 𝒩 (q + p) :=
   (dgRightModuleCochains.mem_iff.1 (mem_grading_iff.1 hf)).map_mem hx
 
 variable (𝒜) in
-/-- A right-module map of degree `p`, as an element of the internal Hom. -/
+/-- A right-module map of degree {lean}`p`, as an element of the internal Hom. -/
 def ofCochains (p : ℤ) :
     dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p →ₗ[R] InternalHom 𝒜 B ℳ 𝒩 where
   toFun f := ⟨⟨f.val, Submodule.mem_iSup_of_mem p f.property⟩⟩
@@ -241,14 +247,15 @@ theorem coeLM_ofCochains (p : ℤ)
     (f : dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p) :
     coeLM (ofCochains 𝒜 p f) = f := (rfl)
 
-/-- A right-module map of degree `p` lies in the degree-`p` piece of the internal Hom. -/
+/-- A right-module map of degree {lean}`p` lies in the degree-{lean}`p` piece of the internal Hom.
+-/
 theorem ofCochains_mem_grading (p : ℤ)
     (f : dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p) :
     ofCochains 𝒜 p f ∈ grading 𝒜 B ℳ 𝒩 p :=
   f.property
 
-/-- The elements of degree `p` of the internal Hom are exactly the right-module maps of degree
-`p`. -/
+/-- The elements of degree {lean}`p` of the internal Hom are exactly the right-module maps of degree
+{lean}`p`. -/
 theorem mem_grading_iff_exists {p : ℤ} {f : InternalHom 𝒜 B ℳ 𝒩} :
     f ∈ grading 𝒜 B ℳ 𝒩 p ↔ ∃ g, ofCochains 𝒜 p g = f :=
   ⟨fun hf ↦ ⟨⟨coeLM f, hf⟩, coeLM_injective rfl⟩, fun ⟨g, hg⟩ ↦ hg ▸ ofCochains_mem_grading p g⟩
@@ -288,9 +295,9 @@ variable {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ] {dB : B →ₗ[R] B} 
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
 
 variable (𝒜) in
-/-- The **differential of the internal Hom**: on a right-module map `f` of degree `p` it is the
-graded commutator `d_N ∘ f - (-1) ^ p f ∘ d_M`, the differential of the Hom complex, and it is
-extended additively to finite sums of homogeneous maps. -/
+/-- The *differential of the internal Hom*: on a right-module map $`f` of degree $`p` it is the
+graded commutator $`d_N \circ f - (-1)^p f \circ d_M`, the differential of the Hom complex, and it
+is extended additively to finite sums of homogeneous maps. -/
 noncomputable def differential (hM : IsDGRightModule hB ℳ dM) (hN : IsDGRightModule hB 𝒩 dN) :
     InternalHom 𝒜 B ℳ 𝒩 →ₗ[R] InternalHom 𝒜 B ℳ 𝒩 :=
   (DirectSum.toModule R ℤ _ fun p ↦
@@ -300,8 +307,8 @@ noncomputable def differential (hM : IsDGRightModule hB ℳ dM) (hN : IsDGRightM
 
 variable (hM : IsDGRightModule hB ℳ dM) (hN : IsDGRightModule hB 𝒩 dN)
 
-/-- On a right-module map of degree `p`, the differential of the internal Hom is the differential
-of the Hom complex. -/
+/-- On a right-module map of degree {lean}`p`, the differential of the internal Hom is the
+differential of the Hom complex. -/
 @[simp]
 theorem differential_ofCochains (p : ℤ)
     (f : dgRightModuleCochains (R := R) (A := B) (ℳ := ℳ) (ℳN := 𝒩) p) :
@@ -316,8 +323,8 @@ theorem differential_ofCochains (p : ℤ)
   rw [differential, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h, DirectSum.toModule_lof,
     LinearMap.comp_apply, LinearMap.comp_apply, hf]
 
-/-- The differential of the internal Hom on a homogeneous map `f` of degree `p` is the graded
-commutator `d_N ∘ f - (-1) ^ p f ∘ d_M`. -/
+/-- The differential of the internal Hom on a homogeneous map {lean}`f` of degree {lean}`p` is the
+graded commutator $`d_N \circ f - (-1)^p f \circ d_M`. -/
 theorem differential_apply_of_mem {p : ℤ} {f : InternalHom 𝒜 B ℳ 𝒩}
     (hf : f ∈ grading 𝒜 B ℳ 𝒩 p) (x : M) :
     differential 𝒜 hM hN f x = dN (f x) - p.negOnePow • f (dM x) := by
@@ -347,19 +354,20 @@ theorem differential_sq_zero (f : InternalHom 𝒜 B ℳ 𝒩) :
 
 end Differential
 
-/-! ### The right action of the algebra acting on the left of `M` -/
+/-! ### The right action of the algebra acting on the left of $`M` -/
 
 section Action
 
 variable [Module A M] [SMulCommClass A Bᵐᵒᵖ M] [DirectSum.Decomposition 𝒜]
   [SetLike.GradedSMul 𝒜 ℳ]
 
-/-- The right action of `A` on the internal Hom, `(f · a)(x) = f (a x)`. -/
+/-- The right action of {lean}`A` on the internal Hom, $`(f \cdot a)(x) = f(a(x))`. -/
 instance : SMul Aᵐᵒᵖ (InternalHom 𝒜 B ℳ 𝒩) where
   smul a f := ⟨⟨(f.val : M →ₗ[Bᵐᵒᵖ] N) ∘ₗ DistribSMul.toLinearMap Bᵐᵒᵖ M a.unop,
     comp_toLinearMap_mem_iSup_dgRightModuleCochains 𝒜 f.val.property a.unop⟩⟩
 
-/-- The right action of `A` on the internal Hom precomposes with the left action on `M`. -/
+/-- The right action of {lean}`A` on the internal Hom precomposes with the left action on {lean}`M`.
+-/
 @[simp]
 theorem op_smul_apply (a : Aᵐᵒᵖ) (f : InternalHom 𝒜 B ℳ 𝒩) (x : M) :
     (a • f) x = f (a.unop • x) := (rfl)
@@ -377,8 +385,8 @@ instance [IsScalarTower R A M] : IsScalarTower R Aᵐᵒᵖ (InternalHom 𝒜 B 
     simp only [op_smul_apply, smul_apply, unop_smul, smul_assoc]
     exact (coeLM f).map_smul_of_tower r _
 
-/-- The right action of `A` adds degrees: a homogeneous map of degree `p` acted on by an element of
-degree `q` has degree `q + p`. -/
+/-- The right action of {lean}`A` adds degrees: a homogeneous map of degree {lean}`p` acted on by an
+element of degree {lean}`q` has degree $`q + p`. -/
 theorem op_smul_mem_grading {p q : ℤ} {a : A} (ha : a ∈ 𝒜 q) {f : InternalHom 𝒜 B ℳ 𝒩}
     (hf : f ∈ grading 𝒜 B ℳ 𝒩 p) : op a • f ∈ grading 𝒜 B ℳ 𝒩 (q + p) :=
   comp_toLinearMap_mem_dgRightModuleCochains (mem_grading_iff.1 hf) ha
@@ -412,10 +420,10 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM} {N : Type uN}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition ℬ).opposite.piece 𝒩]
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
 
-/-- **The internal Hom is a differential graded right module.**  For a DG `(A, B)`-bimodule `M`
-and a DG right `B`-module `N`, the finite sums of homogeneous right `B`-module maps `M ⟶ N`, with
-the action `(f · a)(x) = f (a x)` and the graded commutator `d_N ∘ f - (-1) ^ |f| f ∘ d_M`, form a
-DG right `A`-module. -/
+/-- *The internal Hom is a differential graded right module.* For a DG $`(A, B)`-bimodule {lean}`M`
+and a DG right {lean}`B`-module {lean}`N`, the finite sums of homogeneous right {lean}`B`-module
+maps $`M \longrightarrow N`, with the action $`(f \cdot a)(x) = f(a(x))` and the graded commutator
+$`d_N \circ f - (-1)^{|f|} f \circ d_M`, form a DG right {lean}`A`-module. -/
 theorem internalHom (hM : IsDGBimodule hA hB ℳ dM) (hN : IsDGRightModule hB 𝒩 dN) :
     IsDGRightModule hA (InternalHom.grading 𝒜 B ℳ 𝒩)
       (InternalHom.differential 𝒜 hM.isDGRightModule hN) where
@@ -452,16 +460,16 @@ variable {R : Type uR} {B : Type uB} {N : Type uN} [CommRing R] [Ring B] [Algebr
   {dN : N →ₗ[R] N}
 
 variable (ℬ 𝒩) in
-/-- **Right multiplication** `b ↦ n b` by an element `n` of `N`, as an element of the internal Hom
-out of the regular bimodule.  On each homogeneous component of `n` it is the inverse of the
-degreewise Yoneda lemma `TauCeti.dgYonedaCochainEquiv`, and it is inverse to evaluation at the
-unit. -/
+/-- *Right multiplication* $`b \mapsto n b` by an element $`n` of {lean}`N`, as an element of the
+internal Hom out of the regular bimodule. On each homogeneous component of $`n` it is the inverse of
+the degreewise Yoneda lemma {name}`TauCeti.dgYonedaCochainEquiv`, and it is inverse to evaluation at
+the unit. -/
 noncomputable def rightMul : N →ₗ[R] InternalHom ℬ B ℬ 𝒩 :=
   DirectSum.toModule R ℤ _ (fun q ↦ ofCochains ℬ q ∘ₗ
     (dgYonedaCochainEquiv (𝒜 := ℬ) (ℳ := 𝒩) q).symm.toLinearMap) ∘ₗ
     (decomposeLinearEquiv 𝒩).toLinearMap
 
-/-- On an element of degree `q`, right multiplication is the inverse of the degreewise Yoneda
+/-- On an element of degree {lean}`q`, right multiplication is the inverse of the degreewise Yoneda
 lemma. -/
 theorem rightMul_coe {q : ℤ} (n : 𝒩 q) :
     rightMul ℬ 𝒩 (n : N) = ofCochains ℬ q ((dgYonedaCochainEquiv (𝒜 := ℬ) (ℳ := 𝒩) q).symm n) := by
@@ -477,8 +485,8 @@ theorem rightMul_apply (n : N) (b : B) : rightMul ℬ 𝒩 n b = op b • n := b
 
 variable (hN : IsDGRightModule hB 𝒩 dN)
 
-/-- **Evaluation at the unit**, from the internal Hom out of the regular bimodule `B` to `N`, as a
-morphism of DG right `B`-modules. -/
+/-- *Evaluation at the unit*, from the internal Hom out of the regular bimodule {lean}`B` to
+{lean}`N`, as a morphism of DG right {lean}`B`-modules. -/
 def evalOne : DGRightModuleHom (hB.isDGBimodule.internalHom hN) hN where
   toFun f := f 1
   map_add' f g := add_apply f g 1
@@ -514,8 +522,9 @@ theorem rightMul_evalOne (f : InternalHom ℬ B ℬ 𝒩) : rightMul ℬ 𝒩 (e
       LinearEquiv.symm_apply_apply]
   | add f g hf hg => rw [map_add, map_add, hf, hg]
 
-/-- **The regular bimodule represents the identity**: evaluation at the unit is a bijection
-`Hom_B(B, N) ⟶ N`, with inverse `rightMul` sending `n` to right multiplication `b ↦ n b`. -/
+/-- *The regular bimodule represents the identity*: evaluation at the unit is a bijection
+$`\operatorname{Hom}_B(B, N) \longrightarrow N`, with inverse {name}`rightMul` sending $`n` to right
+multiplication $`b \mapsto n b`. -/
 theorem evalOne_bijective : Function.Bijective (evalOne hN) :=
   ⟨Function.LeftInverse.injective (g := rightMul ℬ 𝒩) (rightMul_evalOne hN),
     Function.RightInverse.surjective (evalOne_rightMul hN)⟩

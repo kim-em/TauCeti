@@ -8,71 +8,92 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Comparison
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Injective.Model
 public import TauCeti.CategoryTheory.Abelian.Injective.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coincidence of curved acyclic classes in finite graded global dimension
 
-Let `(A, d, w)` be a curved differential graded algebra in the right-module convention over a
-commutative ring `R`, in the common universe `R, A : Type u` with curved module carriers in
-`Type u`. In general the absolutely acyclic class `absolutelyAcyclic R h` is strictly smaller than
-the coacyclic and contraacyclic classes, and no comparison connects `coacyclic R h` with
-`contraacyclic R h`.
+Let $`(A, d, w)` be a curved differential graded algebra in the right-module convention over a
+commutative ring $`R`, in the common universe $`R` and $`A` in {forward_lean}`Type u` with curved
+module carriers in {forward_lean}`Type u`. In general the absolutely acyclic class
+$`\operatorname{absolutelyAcyclic}(R, h)` is strictly smaller than the coacyclic and contraacyclic
+classes, and no comparison connects $`\operatorname{coacyclic}(R, h)` with
+$`\operatorname{contraacyclic}(R, h)`.
 
-This file proves **Positselski's Theorem 7.8(a)** for curved right modules in this common-universe
-setting: when the category `GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece`
-of graded right `A`-modules has finite global dimension (every graded right module has projective
-dimension `< d`, or equivalently injective dimension `< d`, which for `d = n + 1` is
-`HasProjectiveDimensionLE _ n` / `HasInjectiveDimensionLE _ n`), the three acyclic classes of the
-second kind coincide and the canonical comparison triangle functors
-`AbsoluteDerivedCategory.toCoderived` and `AbsoluteDerivedCategory.toContraderived` are
-equivalences of categories.
+This file proves *Positselski's Theorem 7.8(a)* for curved right modules in this common-universe
+setting: when the category {name (full := TauCeti.GradedModuleCat)}`GradedModuleCat` (in universe
+$`u`) of graded right $`A`-modules, graded by the
+{name (full := TauCeti.InternalGrading.piece)}`piece`s of the
+{name (full := TauCeti.InternalGrading.opposite)}`opposite` of the grading
+{name (full := TauCeti.InternalGrading.ofDecomposition)}`InternalGrading.ofDecomposition`
+$`\mathcal{A}`, has finite global dimension (every graded right module has projective dimension
+$`< d`, or equivalently injective dimension $`< d`, which for $`d = n + 1` is projective
+dimension $`\le n` / injective dimension $`\le n`), the three acyclic classes of the second kind
+coincide and the canonical comparison triangle functors
+{name (full := TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.toCoderived)}`AbsoluteDerivedCategory.toCoderived`
+and
+{name (full := TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.toContraderived)}`AbsoluteDerivedCategory.toContraderived`
+are equivalences of categories.
 
 The argument proceeds in two steps:
 
-1. **Object-by-object comparison on both sides.** Any curved right module `M` admits an
-   epimorphism `Q ⟶ M` in the closed category from a contractible graded-projective module
-   `Q = freeObj h P`. Using two-out-of-three (`prop_X₁_of_shortExact` and
-   `prop_X₃_of_shortExact`), dimension shifting, and orthogonality at dimension `< 1`
-   (`contraacyclic_le_rightOrthogonal_gradedProjective`), every contraacyclic module of finite
-   graded projective dimension lies in `absolutelyAcyclic R h`. Dually, a coacyclic module `X` of
-   finite graded injective dimension has a graded-injective replacement `X ⟶ I` with absolutely
-   acyclic cone (`exists_gradedInjective_absolutelyAcyclic_trW`). Then `I` is coacyclic, hence zero
-   by `coacyclic_le_leftOrthogonal_gradedInjective`, so `X` lies in `absolutelyAcyclic R h`.
-2. **Global coincidence and closure properties.** Under a uniform graded injective-dimension bound
-   `< n`, every coacyclic module is absolutely acyclic by Step 1, giving
-   `absolutelyAcyclic R h = coacyclic R h`. Upgrading a uniform projective-dimension bound `< n` to
-   a uniform injective-dimension bound via
-   `TauCeti.hasInjectiveDimensionLT_of_forall_hasProjectiveDimensionLT` yields the same equality
-   on the projective side, from which closure of `absolutelyAcyclic R h` under arbitrary coproducts
-   indexed by `Type u` follows directly because `coacyclic R h` is localizing.
+1. *Object-by-object comparison on both sides.* Any curved right module $`M` admits an epimorphism
+   $`Q \longrightarrow M` in the closed category from a contractible graded-projective module
+   $`Q = \operatorname{freeObj}(h, P)`. Using two-out-of-three
+   ({name (full := TauCeti.CurvedDGRightModuleCat.prop_X₁_of_shortExact)}`prop_X₁_of_shortExact` and
+   {name (full := TauCeti.CurvedDGRightModuleCat.prop_X₃_of_shortExact)}`prop_X₃_of_shortExact`),
+   dimension shifting, and orthogonality at dimension $`< 1`
+   ({name (full := TauCeti.CurvedDGRightModuleCat.contraacyclic_le_rightOrthogonal_gradedProjective)}`contraacyclic_le_rightOrthogonal_gradedProjective`),
+   every contraacyclic module of finite graded projective dimension lies in
+   $`\operatorname{absolutelyAcyclic}(R, h)`. Dually, a coacyclic module $`X` of finite graded
+   injective dimension has a graded-injective replacement $`X \longrightarrow I` with absolutely
+   acyclic cone
+   ({name (full := TauCeti.CurvedDGRightModuleCat.exists_gradedInjective_absolutelyAcyclic_trW)}`exists_gradedInjective_absolutelyAcyclic_trW`).
+   Then $`I` is coacyclic, hence zero by
+   {name (full := TauCeti.CurvedDGRightModuleCat.coacyclic_le_leftOrthogonal_gradedInjective)}`coacyclic_le_leftOrthogonal_gradedInjective`,
+   so $`X` lies in $`\operatorname{absolutelyAcyclic}(R, h)`.
+2. *Global coincidence and closure properties.* Under a uniform graded injective-dimension bound
+   $`< n`, every coacyclic module is absolutely acyclic by Step 1, giving
+   $`\operatorname{absolutelyAcyclic}(R, h) = \operatorname{coacyclic}(R, h)`. Upgrading a uniform
+   projective-dimension bound $`< n` to a uniform injective-dimension bound via
+   {name}`TauCeti.hasInjectiveDimensionLT_of_forall_hasProjectiveDimensionLT` yields the same
+   equality on the projective side, from which closure of $`\operatorname{absolutelyAcyclic}(R, h)`
+   under arbitrary coproducts indexed by {forward_lean}`Type u` follows directly because
+   $`\operatorname{coacyclic}(R, h)` is localizing.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_of_contraacyclic_of_hasProjectiveDimensionLT`:
-  a contraacyclic curved right module whose underlying graded module has finite projective
-  dimension is absolutely acyclic.
-* `TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_of_coacyclic_of_hasInjectiveDimensionLT`:
+* {forward}`TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_of_contraacyclic_of_hasProjectiveDimensionLT`:
+  a contraacyclic curved right module whose underlying graded module has finite projective dimension
+  is absolutely acyclic.
+* {forward}`TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_of_coacyclic_of_hasInjectiveDimensionLT`:
   a coacyclic curved right module whose underlying graded module has finite injective dimension is
   absolutely acyclic.
-* `isClosedUnderColimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT` and
-  `isClosedUnderLimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT`:
-  under a uniform graded projective-dimension bound, `absolutelyAcyclic R h` is closed under
-  coproducts and products indexed by `Type u`.
-* `TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_eq_contraacyclic_of_hasProjectiveDimensionLT`,
-  `TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_eq_coacyclic_of_hasProjectiveDimensionLT`,
-  `TauCeti.CurvedDGRightModuleCat.coacyclic_eq_contraacyclic_of_hasProjectiveDimensionLT`, and
-  `TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_eq_coacyclic_of_hasInjectiveDimensionLT`:
+* {forward (full := TauCeti.CurvedDGRightModuleCat.isClosedUnderColimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT)}`isClosedUnderColimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT`
+  and
+  {forward (full := TauCeti.CurvedDGRightModuleCat.isClosedUnderLimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT)}`isClosedUnderLimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT`:
+  under a uniform graded projective-dimension bound, $`\operatorname{absolutelyAcyclic}(R, h)` is
+  closed under coproducts and products indexed by {forward_lean}`Type u`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_eq_contraacyclic_of_hasProjectiveDimensionLT`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_eq_coacyclic_of_hasProjectiveDimensionLT`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.coacyclic_eq_contraacyclic_of_hasProjectiveDimensionLT`,
+  and
+  {forward}`TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_eq_coacyclic_of_hasInjectiveDimensionLT`:
   coincidence of the three acyclic classes of the second kind.
-* `AbsoluteDerivedCategory.isEquivalence_toCoderived_of_hasProjectiveDimensionLT` and
-  `AbsoluteDerivedCategory.isEquivalence_toContraderived_of_hasProjectiveDimensionLT`:
-  the comparison triangle functors `D_abs → D_co` and `D_abs → D_ctr` are equivalences.
+* {forward (full := TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.isEquivalence_toCoderived_of_hasProjectiveDimensionLT)}`AbsoluteDerivedCategory.isEquivalence_toCoderived_of_hasProjectiveDimensionLT`
+  and
+  {forward (full := TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.isEquivalence_toContraderived_of_hasProjectiveDimensionLT)}`AbsoluteDerivedCategory.isEquivalence_toContraderived_of_hasProjectiveDimensionLT`:
+  the comparison triangle functors $`D_{\mathrm{abs}} \to D_{\mathrm{co}}` and
+  $`D_{\mathrm{abs}} \to D_{\mathrm{ctr}}` are equivalences.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.6, Theorem.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6, Theorem 7.8(a).
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.6, Theorem.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6, Theorem 7.8(a).
 -/
 
 public section
@@ -94,7 +115,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 /-! ### Finite-length contractible resolutions -/
 
 /-- Auxiliary predicate expressing that a curved right module admits a closed resolution of length
-`m` by contractible curved right modules. -/
+$`m` by contractible curved right modules. -/
 private def HasContractibleResolution : ℕ → CurvedDGRightModuleCat.{u, u, u} h → Prop
   | 0, M => IsZero (DGHomotopyCategory.of R M)
   | m + 1, M =>
@@ -191,7 +212,7 @@ theorem contraacyclic_of_coacyclic_of_hasInjectiveDimensionLT (n : ℕ)
 
 /-! ### Positselski's Theorem 7.8(a): finite graded global dimension -/
 
-/-- Under a uniform graded injective-dimension bound `< n`, the absolutely acyclic and coacyclic
+/-- Under a uniform graded injective-dimension bound $`< n`, the absolutely acyclic and coacyclic
 classes of curved right modules coincide. -/
 theorem absolutelyAcyclic_eq_coacyclic_of_hasInjectiveDimensionLT (n : ℕ)
     (hn : ∀ V : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece,
@@ -208,8 +229,8 @@ variable (n : ℕ)
     HasProjectiveDimensionLT V n)
 include hn
 
-/-- **Positselski's Theorem 7.8(a) (contraacyclic vs. absolutely acyclic).** Under a uniform
-graded projective-dimension bound `< n`, the absolutely acyclic and contraacyclic classes of
+/-- *Positselski's Theorem 7.8(a) (contraacyclic vs. absolutely acyclic).* Under a uniform
+graded projective-dimension bound $`< n`, the absolutely acyclic and contraacyclic classes of
 curved right modules coincide. -/
 theorem absolutelyAcyclic_eq_contraacyclic_of_hasProjectiveDimensionLT :
     absolutelyAcyclic R h = contraacyclic R h :=
@@ -217,48 +238,48 @@ theorem absolutelyAcyclic_eq_contraacyclic_of_hasProjectiveDimensionLT :
     have := hn (toGradedModuleCat X.underlying)
     absolutelyAcyclic_of_contraacyclic_of_hasProjectiveDimensionLT n hX
 
-/-- **Positselski's Theorem 7.8(a) (coacyclic vs. absolutely acyclic).** Under a uniform graded
-projective-dimension bound `< n`, the absolutely acyclic and coacyclic classes of curved right
+/-- *Positselski's Theorem 7.8(a) (coacyclic vs. absolutely acyclic).* Under a uniform graded
+projective-dimension bound $`< n`, the absolutely acyclic and coacyclic classes of curved right
 modules coincide. -/
 theorem absolutelyAcyclic_eq_coacyclic_of_hasProjectiveDimensionLT :
     absolutelyAcyclic R h = coacyclic R h :=
   absolutelyAcyclic_eq_coacyclic_of_hasInjectiveDimensionLT (R := R) (h := h) n
     (hasInjectiveDimensionLT_of_forall_hasProjectiveDimensionLT hn)
 
-/-- Under a uniform graded projective-dimension bound `< n`, the absolutely acyclic class is closed
-under coproducts indexed by `Type u`. -/
+/-- Under a uniform graded projective-dimension bound $`< n`, the absolutely acyclic class is closed
+under coproducts indexed by {lean}`Type u`. -/
 theorem isClosedUnderColimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT
     (J : Type u) :
     (absolutelyAcyclic R h).IsClosedUnderColimitsOfShape (Discrete J) := by
   rw [absolutelyAcyclic_eq_coacyclic_of_hasProjectiveDimensionLT (R := R) (h := h) n hn]
   infer_instance
 
-/-- **Positselski's Theorem 7.8(a) (coacyclic vs. contraacyclic).** Under a uniform graded
-projective-dimension bound `< n`, the coacyclic and contraacyclic classes of curved right modules
+/-- *Positselski's Theorem 7.8(a) (coacyclic vs. contraacyclic).* Under a uniform graded
+projective-dimension bound $`< n`, the coacyclic and contraacyclic classes of curved right modules
 coincide. -/
 theorem coacyclic_eq_contraacyclic_of_hasProjectiveDimensionLT :
     coacyclic R h = contraacyclic R h :=
   (absolutelyAcyclic_eq_coacyclic_of_hasProjectiveDimensionLT (R := R) (h := h) n hn).symm.trans
     (absolutelyAcyclic_eq_contraacyclic_of_hasProjectiveDimensionLT (R := R) (h := h) n hn)
 
-/-- Under a uniform graded projective-dimension bound `< n`, the absolutely acyclic class is also
-closed under products indexed by `Type u`. -/
+/-- Under a uniform graded projective-dimension bound $`< n`, the absolutely acyclic class is also
+closed under products indexed by {lean}`Type u`. -/
 theorem isClosedUnderLimitsOfShape_discrete_absolutelyAcyclic_of_hasProjectiveDimensionLT
     (J : Type u) :
     (absolutelyAcyclic R h).IsClosedUnderLimitsOfShape (Discrete J) := by
   rw [absolutelyAcyclic_eq_contraacyclic_of_hasProjectiveDimensionLT (R := R) (h := h) n hn]
   infer_instance
 
-/-- **Positselski's Theorem 7.8(a) (coderived equivalence).** Under a uniform graded
-projective-dimension bound `< n`, the canonical comparison triangle functor from the absolute
+/-- *Positselski's Theorem 7.8(a) (coderived equivalence).* Under a uniform graded
+projective-dimension bound $`< n`, the canonical comparison triangle functor from the absolute
 derived category to the coderived category is an equivalence of categories. -/
 theorem AbsoluteDerivedCategory.isEquivalence_toCoderived_of_hasProjectiveDimensionLT :
     (AbsoluteDerivedCategory.toCoderived R h).IsEquivalence :=
   (isEquivalence_toCoderived_iff R h).2
     (absolutelyAcyclic_eq_coacyclic_of_hasProjectiveDimensionLT (R := R) (h := h) n hn)
 
-/-- **Positselski's Theorem 7.8(a) (contraderived equivalence).** Under a uniform graded
-projective-dimension bound `< n`, the canonical comparison triangle functor from the absolute
+/-- *Positselski's Theorem 7.8(a) (contraderived equivalence).* Under a uniform graded
+projective-dimension bound $`< n`, the canonical comparison triangle functor from the absolute
 derived category to the contraderived category is an equivalence of categories. -/
 theorem AbsoluteDerivedCategory.isEquivalence_toContraderived_of_hasProjectiveDimensionLT :
     (AbsoluteDerivedCategory.toContraderived R h).IsEquivalence :=

@@ -9,123 +9,140 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Opposite
 public import TauCeti.Algebra.Homology.DG.Twisted.Complex
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
 public import TauCeti.Algebra.Homology.DG.Module.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes of twisting, continuation and parametrized cocycles
 
-Let `m` be a twisting cocycle on the generators `P`, graded by `ind`, with values in a
-differential graded algebra `(A, d)`. Its **transpose** `mᵀ`
-(`TauCeti.TwistingCocycle.transpose`) is the matrix
+Let $`m` be a twisting cocycle on the generators $`P`, graded by $`\operatorname{ind}`, with values
+in a differential graded algebra $`(A, d)`. Its *transpose* $`m^T`
+({forward}`TauCeti.TwistingCocycle.transpose`) is the matrix
 
-`mᵀ y x = -(-1) ^ (k choose 2) • op (m x y)`,  `k = ind x - ind y`,
+$`m^T(y, x) = -(-1)^{\binom{k}{2}} \cdot \operatorname{op}(m(x, y))`,
+$`k = \operatorname{ind}(x) - \operatorname{ind}(y)`,
 
-with values in the Koszul-signed graded opposite `Aᵒᵖ` of `A`
-(`TauCeti.GradedOpposite`), on the same generators graded by `-ind`. It is again a twisting
-cocycle: the degree of `op (m x y)` is that of `m x y`, which is the degree the reversed grading
-asks of the entry `mᵀ y x`, and the matrix is one-sided for `-ind` because `m` is for `ind`.
-The twisting equation for `mᵀ y x` is that of `m x y` read in `Aᵒᵖ`, in which
-`op (m z y) * op (m x z)` is `op (m x z * m z y)` up to the Koszul sign of the two degrees. The
-sign `-(-1) ^ (k choose 2)` is what makes the signs of the two twisting equations agree: since
-`(a + b choose 2) = (a choose 2) + (b choose 2) + a * b`, it absorbs the Koszul sign and turns the
-sign `(-1) ^ (ind x - ind z)` of the twisting equation of `m` into the sign
-`(-1) ^ (ind z - ind y)` of that of `mᵀ`. Without it, the summands through `z` of the two sides
-would differ by `(-1) ^ (1 + a * b)` for `a = ind x - ind z` and `b = ind z - ind y`.
+with values in the Koszul-signed graded opposite $`A^{\mathrm{op}}` of $`A`
+({name}`TauCeti.GradedOpposite`), on the same generators graded by $`-\operatorname{ind}`. It is
+again a twisting cocycle: the degree of $`\operatorname{op}(m(x, y))` is that of $`m(x, y)`, which
+is the degree the reversed grading asks of the entry $`m^T y x`, and the matrix is one-sided for
+$`-\operatorname{ind}` because $`m` is for $`\operatorname{ind}`. The twisting equation for
+$`m^T y x` is that of $`m(x, y)` read in $`A^{\mathrm{op}}`, in which
+$`\operatorname{op}(m(z, y)) \cdot \operatorname{op}(m(x, z))` is
+$`\operatorname{op}(m(x, z) \cdot m(z, y))` up to the Koszul sign of the two degrees. The sign
+$`-(-1)^{\binom{k}{2}}` is what makes the signs of the two twisting equations agree: since
+$`\binom{a + b}{2} = \binom{a}{2} + \binom{b}{2} + a \cdot b`, it absorbs the Koszul sign and turns
+the sign $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` of the twisting equation of $`m`
+into the sign $`(-1)^{\operatorname{ind}(z) - \operatorname{ind}(y)}` of that of $`m^T`. Without it,
+the summands through $`z` of the two sides would differ by $`(-1)^{1 + a \cdot b}` for
+$`a = \operatorname{ind}(x) - \operatorname{ind}(z)` and
+$`b = \operatorname{ind}(z) - \operatorname{ind}(y)`.
 
-A differential graded left module `M` over `A` is a differential graded right module over `Aᵒᵖ`
-(`TauCeti.IsDGLeftModule.gradedOppositeRight`), so the twisted differential of `mᵀ`
-(`TauCeti.twistedDifferential`) acts on `P → M`, with the generator `y` in degree `ind y`. On a
-homogeneous elementary tensor `α ⊗ y`, with `α` of degree `q`, it is
+A differential graded left module $`M` over $`A` is a differential graded right module over
+$`A^{\mathrm{op}}` ({name}`TauCeti.IsDGLeftModule.gradedOppositeRight`), so the twisted differential
+of $`m^T` ({name}`TauCeti.twistedDifferential`) acts on $`P \to M`, with the generator $`y` in
+degree $`\operatorname{ind}(y)`. On a homogeneous elementary tensor $`\alpha \otimes y`, with
+$`\alpha` of degree $`q`, it is
 
-`δ (α ⊗ y) = d α ⊗ y - Σ_x (-1) ^ ((k choose 2) + q * k) • (m x y • α) ⊗ x`,  `k = ind x - ind y`
+$`\delta(\alpha \otimes y) = d(\alpha) \otimes y - \sum_x (-1)^{\binom{k}{2} + q \cdot k} \cdot (m(x, y) \cdot \alpha) \otimes x`,
+$`k = \operatorname{ind}(x) - \operatorname{ind}(y)`
 
-(`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`): the entries of `m` act on
-the left, and the differential runs against the arrows of `m`, from `y` to every `x` whose
-coefficient `m x y` is nonzero, raising the index. This is the cochain complex of `m` with
-coefficients in a left module. In Morse theory, where `m x y` is the evaluation of the space of
-trajectories from `x` down to `y`, it is the Morse coboundary with differential graded
+({forward}`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`): the entries of $`m`
+act on the left, and the differential runs against the arrows of $`m`, from $`y` to every $`x` whose
+coefficient $`m(x, y)` is nonzero, raising the index. This is the cochain complex of $`m` with
+coefficients in a left module. In Morse theory, where $`m(x, y)` is the evaluation of the space of
+trajectories from $`x` down to $`y`, it is the Morse coboundary with differential graded
 coefficients, the cochain side of Poincaré duality; for coefficients in degree zero it is the
 transpose of the Morse boundary, up to the signs above.
 
-The matrix `-mᵀ` also appears, with values in `A` itself, as the twisting matrix
-`TauCeti.TwistingCocycle.twistMatrix` of a one-sided twisted object over the one-object
-differential graded category of `A`, whose composition is the Koszul-signed opposite product. The
-transpose here is instead a twisting cocycle in its own right, so the twisted complexes and their
-API apply to it.
+The matrix $`-m^T` also appears, with values in $`A` itself, as the twisting matrix
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.TwistedObject")}`TauCeti.TwistingCocycle.twistMatrix`
+of a one-sided twisted object over the one-object differential graded category of $`A`, whose
+composition is the Koszul-signed opposite product. The transpose here is instead a twisting cocycle
+in its own right, so the twisted complexes and their API apply to it.
 
-Transposition is natural in the algebra (`TauCeti.TwistingCocycle.transpose_map`): it commutes
-with the image of a twisting cocycle under a morphism of differential graded algebras and the
-induced morphism of graded opposites.
+Transposition is natural in the algebra ({forward}`TauCeti.TwistingCocycle.transpose_map`): it
+commutes with the image of a twisting cocycle under a morphism of differential graded algebras and
+the induced morphism of graded opposites.
 
 Continuation cocycles and their homotopies transpose as well, against their direction. For a
-continuation cocycle `ν : mP → mQ` (`TauCeti.ContinuationCocycle`) the matrix
+continuation cocycle $`\nu : mP \to mQ` ({name}`TauCeti.ContinuationCocycle`) the matrix
 
-`νᵀ y x = (-1) ^ (k choose 2) • op (ν x y)`,  `k = ind x - indQ y`,
+$`\nu^T(y, x) = (-1)^{\binom{k}{2}} \cdot \operatorname{op}(\nu(x, y))`,
+$`k = \operatorname{ind}(x) - \operatorname{indQ}(y)`,
 
-is a continuation cocycle `mQᵀ → mPᵀ` (`TauCeti.ContinuationCocycle.transpose`), and for a
-parametrized cocycle `η` from `ν₀` to `ν₁` (`TauCeti.ParametrizedCocycle`) the matrix with the same
-sign is a parametrized cocycle from `ν₀ᵀ` to `ν₁ᵀ` (`TauCeti.ParametrizedCocycle.transpose`). The
-sign carries no extra `-1`, unlike that of `mᵀ`: a twisting cocycle raises the twisted degree by
-one, a continuation cocycle preserves it, and a parametrized cocycle lowers it by one, and with the
-same quadratic sign `(-1) ^ (k choose 2)` the three equations transpose to the equations of the
-same kind. Transposition fixes the Kronecker cocycles and reverses composition,
-`(ν₁ ν₂)ᵀ = ν₂ᵀ ν₁ᵀ` (`TauCeti.ContinuationCocycle.transpose_refl`,
-`TauCeti.ContinuationCocycle.transpose_comp`), commutes with reversing and composing
+is a continuation cocycle $`mQ^T \to mP^T` ({forward}`TauCeti.ContinuationCocycle.transpose`), and
+for a parametrized cocycle $`\eta` from $`\nu_0` to $`\nu_1` ({name}`TauCeti.ParametrizedCocycle`)
+the matrix with the same sign is a parametrized cocycle from $`\nu_0^T` to $`\nu_1^T`
+({forward}`TauCeti.ParametrizedCocycle.transpose`). The sign carries no extra $`-1`, unlike that of
+$`m^T`: a twisting cocycle raises the twisted degree by one, a continuation cocycle preserves it,
+and a parametrized cocycle lowers it by one, and with the same quadratic sign $`(-1)^{\binom{k}{2}}`
+the three equations transpose to the equations of the same kind. Transposition fixes the Kronecker
+cocycles and reverses composition, $`(\nu_1 \nu_2)^T = \nu_2^T \nu_1^T`
+({forward}`TauCeti.ContinuationCocycle.transpose_refl`,
+{forward}`TauCeti.ContinuationCocycle.transpose_comp`), commutes with reversing and composing
 parametrized cocycles, and exchanges composing them on the right and on the left with continuation
 cocycles.
 
-With coefficients in a left module, the continuation map of `νᵀ` sends `α ⊗ y`, with `α` of
-degree `q`, to `Σ_x (-1) ^ ((k choose 2) + q * k) • (ν x y • α) ⊗ x`
-(`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`), and the homotopy map of
-`ηᵀ` has the same form (`TauCeti.ParametrizedCocycle.homotopyMap_transpose_single_apply`). This is
-the cochain side of the functoriality of twisted complexes: where the continuation map of a
-direct map `f : X → Y` of Morse complexes is the pushforward `f_*` on homology with differential
-graded coefficients, the continuation map of its transpose is the pullback `f^*` on the cochains
-with coefficients in a left module. This cochain pullback is the one from which the Umkehr map
-`f_! = D_X ∘ f^* ∘ D_Y⁻¹` of Barraud–Damian–Humilière–Oancea is built through Poincaré duality.
-Since `η` transposes to a parametrized cocycle, homotopic continuation cocycles have chain
-homotopic transposed continuation maps
-(`TauCeti.ParametrizedCocycle.homotopyMap_twistedDifferential` applied to `ηᵀ`).
+With coefficients in a left module, the continuation map of $`\nu^T` sends $`\alpha \otimes y`, with
+$`\alpha` of degree $`q`, to
+$`\sum_x (-1)^{\binom{k}{2} + q \cdot k} \cdot (\nu(x, y) \cdot \alpha) \otimes x`
+({forward}`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`), and the homotopy
+map of $`\eta^T` has the same form
+({forward}`TauCeti.ParametrizedCocycle.homotopyMap_transpose_single_apply`). This is the cochain
+side of the functoriality of twisted complexes: where the continuation map of a direct map
+$`f : X \to Y` of Morse complexes is the pushforward $`f_*` on homology with differential graded
+coefficients, the continuation map of its transpose is the pullback $`f^*` on the cochains with
+coefficients in a left module. This cochain pullback is the one from which the Umkehr map
+$`f_! = D_X \circ f^* \circ D_Y^{-1}` of Barraud–Damian–Humilière–Oancea is built through Poincaré
+duality. Since $`\eta` transposes to a parametrized cocycle, homotopic continuation cocycles have
+chain homotopic transposed continuation maps
+({name}`TauCeti.ParametrizedCocycle.homotopyMap_twistedDifferential` applied to $`\eta^T`).
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.transpose`: the transpose `mᵀ` over the graded opposite, on the
-  reversed grading.
-* `TauCeti.ContinuationCocycle.transpose`: the transpose `νᵀ : mQᵀ → mPᵀ` of a continuation
-  cocycle `ν : mP → mQ`.
-* `TauCeti.ParametrizedCocycle.transpose`: the transpose of a parametrized cocycle, between the
-  transposed continuation cocycles.
+* {forward}`TauCeti.TwistingCocycle.transpose`: the transpose $`m^T` over the graded opposite, on
+  the reversed grading.
+* {forward}`TauCeti.ContinuationCocycle.transpose`: the transpose $`\nu^T : mQ^T \to mP^T` of a
+  continuation cocycle $`\nu : mP \to mQ`.
+* {forward}`TauCeti.ParametrizedCocycle.transpose`: the transpose of a parametrized cocycle, between
+  the transposed continuation cocycles.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.transpose_m`: the entries of the transpose.
-* `TauCeti.TwistingCocycle.unop_unop_transpose_transpose_m`: transposing twice returns the original
-  entries.
-* `TauCeti.TwistingCocycle.transpose_map`: transposition commutes with morphisms of differential
-  graded algebras.
-* `TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`: the twisted differential of
-  the transpose with coefficients in a left module, on homogeneous elementary tensors.
-* `TauCeti.ContinuationCocycle.transpose_refl`, `TauCeti.ContinuationCocycle.transpose_comp`:
-  transposition fixes the Kronecker cocycles and reverses composition.
-* `TauCeti.ContinuationCocycle.unop_unop_transpose_transpose_ν`,
-  `TauCeti.ParametrizedCocycle.unop_unop_transpose_transpose_h`: transposing a continuation or
-  parametrized cocycle twice returns the original entries.
-* `TauCeti.ContinuationCocycle.transpose_map_ν`, `TauCeti.ParametrizedCocycle.transpose_map_h`:
-  transposition of continuation and parametrized cocycles commutes with morphisms of differential
-  graded algebras.
-* `TauCeti.ParametrizedCocycle.transpose_symm`, `TauCeti.ParametrizedCocycle.transpose_trans`:
-  transposition commutes with reversing and composing parametrized cocycles.
-* `TauCeti.ParametrizedCocycle.transpose_compRight_h`,
-  `TauCeti.ParametrizedCocycle.transpose_compLeft_h`: transposition exchanges composing a
+* {forward}`TauCeti.TwistingCocycle.transpose_m`: the entries of the transpose.
+* {forward}`TauCeti.TwistingCocycle.unop_unop_transpose_transpose_m`: transposing twice returns the
+  original entries.
+* {forward}`TauCeti.TwistingCocycle.transpose_map`: transposition commutes with morphisms of
+  differential graded algebras.
+* {forward}`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`: the twisted
+  differential of the transpose with coefficients in a left module, on homogeneous elementary
+  tensors.
+* {forward}`TauCeti.ContinuationCocycle.transpose_refl`,
+  {forward}`TauCeti.ContinuationCocycle.transpose_comp`: transposition fixes the Kronecker cocycles
+  and reverses composition.
+* {forward}`TauCeti.ContinuationCocycle.unop_unop_transpose_transpose_ν`,
+  {forward}`TauCeti.ParametrizedCocycle.unop_unop_transpose_transpose_h`: transposing a continuation
+  or parametrized cocycle twice returns the original entries.
+* {forward}`TauCeti.ContinuationCocycle.transpose_map_ν`,
+  {forward}`TauCeti.ParametrizedCocycle.transpose_map_h`: transposition of continuation and
+  parametrized cocycles commutes with morphisms of differential graded algebras.
+* {forward}`TauCeti.ParametrizedCocycle.transpose_symm`,
+  {forward}`TauCeti.ParametrizedCocycle.transpose_trans`: transposition commutes with reversing and
+  composing parametrized cocycles.
+* {forward}`TauCeti.ParametrizedCocycle.transpose_compRight_h`,
+  {forward}`TauCeti.ParametrizedCocycle.transpose_compLeft_h`: transposition exchanges composing a
   parametrized cocycle on the right and on the left with a continuation cocycle.
-* `TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`,
-  `TauCeti.ParametrizedCocycle.homotopyMap_transpose_single_apply`: the continuation and homotopy
-  maps of transposes with coefficients in a left module, on homogeneous elementary tensors.
+* {forward}`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`,
+  {forward}`TauCeti.ParametrizedCocycle.homotopyMap_transpose_single_apply`: the continuation and
+  homotopy maps of transposes with coefficients in a left module, on homogeneous elementary tensors.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the graded
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the graded
   opposite.
 -/
 
@@ -142,11 +159,13 @@ open GradedOpposite InternalGrading
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {G : InternalGrading R A ℤ}
 
-/-- **The transpose of a product.** For an entry `a` from `i` to `j` and an entry `b` from `j` to
-`k`, of degrees `j - i + c` and `k - j + e`, the transpose sign of `i - k` times `op (a * b)` is the
-product of the transposed factors in reverse order, up to `(-1) ^ (c e + c (j - k) + e (i - j))`.
-Since `(u + v choose 2) = (u choose 2) + (v choose 2) + u v`, the transpose signs absorb the Koszul
-sign of `op b * op a`, up to the degree offsets `c` and `e`. -/
+/-- *The transpose of a product.* For an entry {lean}`a` from {lean}`i` to {lean}`j` and an entry
+{lean}`b` from {lean}`j` to {lean}`k`, of degrees $`j - i + c` and $`k - j + e`, the transpose sign
+of $`i - k` times $`\operatorname{op} (a \cdot b)` is the product of the transposed factors in
+reverse order, up to $`(-1)^{c e + c (j - k) + e (i - j)}`. Since
+$`\binom{u + v}{2} = \binom{u}{2} + \binom{v}{2} + u v`, the transpose signs absorb the Koszul sign
+of $`\operatorname{op} b \cdot \operatorname{op} a`, up to the degree offsets {lean}`c` and
+{lean}`e`. -/
 private theorem transposeSign_smul_op_mul [GradedAlgebra G.piece] {i j k c e : ℤ} {a b : A}
     (ha : a ∈ G.piece (j - i + c)) (hb : b ∈ G.piece (k - j + e)) :
     (quadraticExponent (i - k)).negOnePow • op G (a * b) =
@@ -169,10 +188,11 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {G : InternalGrading R A ℤ} [GradedAlgebra G.piece] {d : A →ₗ[R] A}
   {P : Type uP} [Fintype P] {ind : P → ℤ}
 
-/-- **The transpose of a twisting cocycle.** For a twisting cocycle `m` on `P` graded by `ind`,
-with values in `A`, the matrix `mᵀ y x = -(-1) ^ ((ind x - ind y) choose 2) • op (m x y)`, with
-values in the Koszul-signed graded opposite of `A` and its unchanged differential, is a twisting
-cocycle on `P` graded by `-ind`. -/
+/-- *The transpose of a twisting cocycle.* For a twisting cocycle {name}`m` on {lean}`P` graded by
+{lean}`ind`, with values in {lean}`A`, the matrix
+$`m^T(y, x) = -(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(y)}{2}} \cdot \operatorname{op}(m(x, y))`,
+with values in the Koszul-signed graded opposite of {lean}`A` and its unchanged differential, is a
+twisting cocycle on {lean}`P` graded by {lean}`-ind`. -/
 noncomputable def transpose (m : TwistingCocycle G.piece d P ind) :
     TwistingCocycle (grading G).piece (GradedOpposite.differential G d) P (fun x ↦ -ind x) where
   m y x := -((quadraticExponent (ind x - ind y)).negOnePow • op G (m.m x y))
@@ -211,9 +231,9 @@ section Map
 variable {B : Type uB} [Ring B] [Algebra R B] {G' : InternalGrading R B ℤ} [GradedAlgebra G'.piece]
   {d' : B →ₗ[R] B} {hA : IsDGAlgebra G.piece d} {hB : IsDGAlgebra G'.piece d'}
 
-/-- **Transposition is natural** in the algebra: transposing the image of a twisting cocycle under
-a morphism `f` of differential graded algebras gives the image of the transpose under the induced
-morphism `f.gradedOpposite` of graded opposites. -/
+/-- *Transposition is natural* in the algebra: transposing the image of a twisting cocycle under a
+morphism {lean}`f` of differential graded algebras gives the image of the transpose under the
+induced morphism {lean}`f.gradedOpposite` of graded opposites. -/
 theorem transpose_map (f : DGAlgHom hA hB) (m : TwistingCocycle G.piece d P ind) :
     (m.map f).transpose = m.transpose.map f.gradedOpposite := by
   refine TwistingCocycle.ext fun y x ↦ ?_
@@ -227,12 +247,14 @@ section LeftModule
 variable {M : Type uM} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   {H : InternalGrading R M ℤ} [SetLike.GradedSMul G.piece H.piece]
 
-/-- **The twisted differential of the transpose, with coefficients in a left module.** A graded
-left `A`-module `M` is a right module over the graded opposite of `A`
-(`TauCeti.GradedOpposite.leftToRightModule`). For the transpose of a twisting cocycle `m`, the
-twisted differential of a homogeneous elementary tensor `α ⊗ y`, with `α` of degree `q`, has
-`x`-component `(d α ⊗ y)_x - (-1) ^ ((k choose 2) + q * k) • (m x y • α)` for
-`k = ind x - ind y`: the entry `m x y` of `m` acts on `α` on the left. -/
+/-- *The twisted differential of the transpose, with coefficients in a left module.* A graded left
+{lean}`A`-module {lean}`M` is a right module over the graded opposite of {lean}`A`
+({name}`TauCeti.GradedOpposite.leftToRightModule`). For the transpose of a twisting cocycle
+{name}`m`, the twisted differential of a homogeneous elementary tensor $`\alpha \otimes y`, with
+{lean}`α` of degree {lean}`q`, has {lean}`x`-component
+$`(d(\alpha) \otimes y)_x - (-1)^{\binom{k}{2} + q \cdot k} \cdot (m(x, y) \cdot \alpha)` for
+$`k = \operatorname{ind}(x) - \operatorname{ind}(y)`: the entry $`m(x, y)` of {name}`m` acts on
+{lean}`α` on the left. -/
 theorem twistedDifferential_transpose_single_apply [DecidableEq P]
     (m : TwistingCocycle G.piece d P ind) (dM : M →ₗ[R] M) (y x : P) {q : ℤ} {α : M}
     (hα : α ∈ H.piece q) :
@@ -265,9 +287,11 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {P : Type uP} [Fintype P] {ind : P → ℤ} {Q : Type uQ} [Fintype Q] {indQ : Q → ℤ}
   {mP : TwistingCocycle G.piece d P ind} {mQ : TwistingCocycle G.piece d Q indQ}
 
-/-- **The transpose of a continuation cocycle.** For a continuation cocycle `ν` from `mP` to `mQ`,
-the matrix `νᵀ y x = (-1) ^ ((ind x - indQ y) choose 2) • op (ν x y)`, with values in the
-Koszul-signed graded opposite of `A`, is a continuation cocycle from `mQᵀ` to `mPᵀ`. -/
+/-- *The transpose of a continuation cocycle.* For a continuation cocycle {name}`ν` from {lean}`mP`
+to {lean}`mQ`, the matrix
+$`\nu^T(y, x) = (-1)^{\binom{\operatorname{ind}(x) - \operatorname{indQ}(y)}{2}} \cdot \operatorname{op}(\nu(x, y))`,
+with values in the Koszul-signed graded opposite of {lean}`A`, is a continuation cocycle from
+$`mQ^T` to $`mP^T`. -/
 noncomputable def transpose (ν : ContinuationCocycle mP mQ) :
     ContinuationCocycle mQ.transpose mP.transpose where
   ν y x := (quadraticExponent (ind x - indQ y)).negOnePow • op G (ν.ν x y)
@@ -308,8 +332,8 @@ theorem transpose_zero : (0 : ContinuationCocycle mP mQ).transpose = 0 := by
   refine ext fun y x ↦ ?_
   simp [op_zero]
 
-/-- The transpose of the Kronecker continuation cocycle of `m` is the Kronecker continuation
-cocycle of the transpose of `m`. -/
+/-- The transpose of the Kronecker continuation cocycle of {lean}`m` is the Kronecker continuation
+cocycle of the transpose of {lean}`m`. -/
 @[simp]
 theorem transpose_refl [DecidableEq P] (hd : d 1 = 0) (m : TwistingCocycle G.piece d P ind) :
     (refl hd m).transpose =
@@ -321,8 +345,9 @@ theorem transpose_refl [DecidableEq P] (hd : d 1 = 0) (m : TwistingCocycle G.pie
     simp [op_one]
   · simp [hxy, Ne.symm hxy, op_zero]
 
-/-- **Transposition reverses composition**: the transpose of the composite of `ν₁ : mP → mQ` and
-`ν₂ : mQ → mS` is the composite of `ν₂ᵀ : mSᵀ → mQᵀ` and `ν₁ᵀ : mQᵀ → mPᵀ`. -/
+/-- *Transposition reverses composition*: the transpose of the composite of
+{lean}`(ν₁ : ContinuationCocycle mP mQ)` and {lean}`(ν₂ : ContinuationCocycle mQ mS)` is the
+composite of $`\nu_2^T : mS^T \to mQ^T` and $`\nu_1^T : mQ^T \to mP^T`. -/
 @[simp]
 theorem transpose_comp {S : Type uS} [Fintype S] {indS : S → ℤ}
     {mS : TwistingCocycle G.piece d S indS} (h : IsDGAlgebra G.piece d)
@@ -341,9 +366,9 @@ section Map
 variable {B : Type uB} [Ring B] [Algebra R B] {G' : InternalGrading R B ℤ} [GradedAlgebra G'.piece]
   {d' : B →ₗ[R] B} {hA : IsDGAlgebra G.piece d} {hB : IsDGAlgebra G'.piece d'}
 
-/-- **Transposition of continuation cocycles is natural** in the algebra: the entries of the
-transpose of the image of `ν` under a morphism `f` of differential graded algebras are the images
-of the entries of the transpose of `ν` under the induced morphism `f.gradedOpposite`. -/
+/-- *Transposition of continuation cocycles is natural* in the algebra: the entries of the transpose
+of the image of {name}`ν` under a morphism {lean}`f` of differential graded algebras are the images
+of the entries of the transpose of {name}`ν` under the induced morphism {lean}`f.gradedOpposite`. -/
 theorem transpose_map_ν (f : DGAlgHom hA hB) (ν : ContinuationCocycle mP mQ) (y : Q) (x : P) :
     (ν.map f).transpose.ν y x = f.gradedOpposite (ν.transpose.ν y x) := by
   rw [transpose_ν, map_ν, transpose_ν, map_zsmul_unit, DGAlgHom.gradedOpposite_apply, unop_op]
@@ -355,12 +380,14 @@ section LeftModule
 variable {M : Type uM} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   {H : InternalGrading R M ℤ} [SetLike.GradedSMul G.piece H.piece]
 
-/-- **The continuation map of the transpose, with coefficients in a left module.** A graded left
-`A`-module `M` is a right module over the graded opposite of `A`
-(`TauCeti.GradedOpposite.leftToRightModule`). The transpose of a continuation cocycle
-`ν : mP → mQ` sends a homogeneous elementary tensor `α ⊗ y`, with `α` of degree `q`, to the sum
-over `x` of `(-1) ^ ((k choose 2) + q * k) • (ν x y • α) ⊗ x` for `k = ind x - indQ y`: the
-entry `ν x y` acts on `α` on the left, against the direction of `ν`. -/
+/-- *The continuation map of the transpose, with coefficients in a left module.* A graded left
+{lean}`A`-module {lean}`M` is a right module over the graded opposite of {lean}`A`
+({name}`TauCeti.GradedOpposite.leftToRightModule`). The transpose of a continuation cocycle
+$`\nu : mP \to mQ` sends a homogeneous elementary tensor $`\alpha \otimes y`, with {lean}`α` of
+degree {lean}`q`, to the sum over {lean}`x` of
+$`(-1)^{\binom{k}{2} + q \cdot k} \cdot (\nu(x, y) \cdot \alpha) \otimes x` for
+$`k = \operatorname{ind}(x) - \operatorname{indQ}(y)`: the entry $`\nu x y` acts on {lean}`α` on the
+left, against the direction of {name}`ν`. -/
 theorem continuationMap_transpose_single_apply [DecidableEq Q] (ν : ContinuationCocycle mP mQ)
     (y : Q) {q : ℤ} {α : M} (hα : α ∈ H.piece q) (x : P) :
     letI := leftToRightModule G H
@@ -388,9 +415,10 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {mP : TwistingCocycle G.piece d P ind} {mQ : TwistingCocycle G.piece d Q indQ}
   {ν₀ ν₁ ν₂ : ContinuationCocycle mP mQ}
 
-/-- **The transpose of a parametrized cocycle.** For a parametrized cocycle `η` from `ν₀` to `ν₁`,
-the matrix `ηᵀ y x = (-1) ^ ((ind x - indQ y) choose 2) • op (η x y)` is a parametrized cocycle
-from `ν₀ᵀ` to `ν₁ᵀ`. -/
+/-- *The transpose of a parametrized cocycle.* For a parametrized cocycle {lean}`η` from {lean}`ν₀`
+to {lean}`ν₁`, the matrix
+$`\eta^T(y, x) = (-1)^{\binom{\operatorname{ind}(x) - \operatorname{indQ}(y)}{2}} \cdot \operatorname{op}(\eta(x, y))`
+is a parametrized cocycle from $`\nu_0^T` to $`\nu_1^T`. -/
 noncomputable def transpose (η : ParametrizedCocycle ν₀ ν₁) :
     ParametrizedCocycle ν₀.transpose ν₁.transpose where
   h y x := (quadraticExponent (ind x - indQ y)).negOnePow • op G (η.h x y)
@@ -460,10 +488,11 @@ variable {S : Type uS} [Fintype S] {indS : S → ℤ} {mS : TwistingCocycle G.pi
   {T : Type uT} [Fintype T] {indT : T → ℤ} {mT : TwistingCocycle G.piece d T indT}
   (hA : IsDGAlgebra G.piece d)
 
-/-- **Transposition turns composing on the right into composing on the left**: for
-`μ : mQ → mS`, the transpose of `η μ` has the entries of `τ(μᵀ) ηᵀ`. The two are parametrized
-cocycles between `(ν₀ μ)ᵀ` and `(ν₁ μ)ᵀ` and between `μᵀ ν₀ᵀ` and `μᵀ ν₁ᵀ`, which agree by
-`TauCeti.ContinuationCocycle.transpose_comp`. -/
+/-- *Transposition turns composing on the right into composing on the left*: for
+{lean}`(μ : ContinuationCocycle mQ mS)`, the transpose of $`\eta \mu` has the entries of
+$`\tau(\mu^T) \eta^T`. The two are parametrized cocycles between $`(\nu_0 \mu)^T` and
+$`(\nu_1 \mu)^T` and between $`\mu^T \nu_0^T` and $`\mu^T \nu_1^T`, which agree by
+{name}`TauCeti.ContinuationCocycle.transpose_comp`. -/
 theorem transpose_compRight_h (η : ParametrizedCocycle ν₀ ν₁) (μ : ContinuationCocycle mQ mS)
     (y : S) (x : P) :
     (η.compRight hA μ).transpose.h y x =
@@ -478,10 +507,11 @@ theorem transpose_compRight_h (η : ParametrizedCocycle ν₀ ν₁) (μ : Conti
   congr 2
   ring
 
-/-- **Transposition turns composing on the left into composing on the right**: for
-`μ : mT → mP`, the transpose of `τ(μ) η` has the entries of `ηᵀ μᵀ`. The two are parametrized
-cocycles between `(μ ν₀)ᵀ` and `(μ ν₁)ᵀ` and between `ν₀ᵀ μᵀ` and `ν₁ᵀ μᵀ`, which agree by
-`TauCeti.ContinuationCocycle.transpose_comp`. -/
+/-- *Transposition turns composing on the left into composing on the right*: for
+{lean}`(μ : ContinuationCocycle mT mP)`, the transpose of $`\tau(\mu) \eta` has the entries of
+$`\eta^T \mu^T`. The two are parametrized cocycles between $`(\mu \nu_0)^T` and $`(\mu \nu_1)^T` and
+between $`\nu_0^T \mu^T` and $`\nu_1^T \mu^T`, which agree by
+{name}`TauCeti.ContinuationCocycle.transpose_comp`. -/
 theorem transpose_compLeft_h (η : ParametrizedCocycle ν₀ ν₁) (μ : ContinuationCocycle mT mP)
     (y : Q) (x : T) :
     (η.compLeft hA μ).transpose.h y x =
@@ -503,9 +533,9 @@ section Map
 variable {B : Type uB} [Ring B] [Algebra R B] {G' : InternalGrading R B ℤ} [GradedAlgebra G'.piece]
   {d' : B →ₗ[R] B} {hA : IsDGAlgebra G.piece d} {hB : IsDGAlgebra G'.piece d'}
 
-/-- **Transposition of parametrized cocycles is natural** in the algebra: the entries of the
-transpose of the image of `η` under a morphism `f` of differential graded algebras are the images
-of the entries of the transpose of `η` under the induced morphism `f.gradedOpposite`. -/
+/-- *Transposition of parametrized cocycles is natural* in the algebra: the entries of the transpose
+of the image of {lean}`η` under a morphism {lean}`f` of differential graded algebras are the images
+of the entries of the transpose of {lean}`η` under the induced morphism {lean}`f.gradedOpposite`. -/
 theorem transpose_map_h (f : DGAlgHom hA hB) (η : ParametrizedCocycle ν₀ ν₁) (y : Q) (x : P) :
     (η.map f).transpose.h y x = f.gradedOpposite (η.transpose.h y x) := by
   rw [transpose_h, map_h, transpose_h, map_zsmul_unit, DGAlgHom.gradedOpposite_apply, unop_op]
@@ -517,13 +547,14 @@ section LeftModule
 variable {M : Type uM} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   {H : InternalGrading R M ℤ} [SetLike.GradedSMul G.piece H.piece]
 
-/-- **The homotopy map of the transpose, with coefficients in a left module.** For a parametrized
-cocycle `η` and a homogeneous elementary tensor `α ⊗ y`, with `α` of degree `q`, the homotopy map
-of `ηᵀ` has `x`-component `(-1) ^ ((k choose 2) + q * k) • (η x y • α)` for
-`k = ind x - indQ y`. The sign is that of the continuation map of a transpose
-(`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`): the Koszul sign `(-1) ^ q`
-of the homotopy map and the sign `(-1) ^ (q * (-k - 1))` of the left action of `η x y`, of degree
-`-k - 1`, multiply to `(-1) ^ (q * k)`. -/
+/-- *The homotopy map of the transpose, with coefficients in a left module.* For a parametrized
+cocycle {lean}`η` and a homogeneous elementary tensor $`\alpha \otimes y`, with {lean}`α` of degree
+{lean}`q`, the homotopy map of $`\eta^T` has {lean}`x`-component
+$`(-1)^{\binom{k}{2} + q \cdot k} \cdot (\eta(x, y) \cdot \alpha)` for
+$`k = \operatorname{ind}(x) - \operatorname{indQ}(y)`. The sign is that of the continuation map of a
+transpose ({name}`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`): the Koszul
+sign $`(-1)^q` of the homotopy map and the sign $`(-1)^{q \cdot (-k - 1)}` of the left action of
+$`\eta x y`, of degree $`-k - 1`, multiply to $`(-1)^{q \cdot k}`. -/
 theorem homotopyMap_transpose_single_apply [DecidableEq Q] (η : ParametrizedCocycle ν₀ ν₁)
     (y : Q) {q : ℤ} {α : M} (hα : α ∈ H.piece q) (x : P) :
     letI := leftToRightModule G H

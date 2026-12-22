@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
 public import TauCeti.Algebra.Homology.Ext.Biproduct
 
+set_option doc.verso true
+
 /-!
 # Finite sums and the graded Ext-Euler characteristic
 
@@ -23,9 +25,9 @@ bound on the category, is assumed.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7, for the
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7, for the
   additivity of Ext in both variables.
-* Zsuzsanna Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 2.2, for
+* Zsuzsanna Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 2.2, for
   the graded Euler form and its target-shift convention.
 -/
 

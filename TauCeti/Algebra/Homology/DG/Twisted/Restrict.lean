@@ -11,59 +11,69 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Algebra.Order.Monoid.Defs
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes on subsets of generators, and action windows
 
-Let `m` be a twisting cocycle on a finite set `P` of generators. For a set `S ⊆ P` of generators
-through which no product `m x y * m y z` with `x, z ∈ S` passes outside `S`, the entries of `m`
-between generators of `S` form a twisting cocycle on `S` (`TauCeti.TwistingCocycle.restrict`).
-This holds in particular when the twisted differential never leaves `S`, `m x y = 0` for `x ∈ S`
-and `y ∉ S`; then `S` spans a subcomplex, and its complement a quotient complex.
+Let $`m` be a twisting cocycle on a finite set $`P` of generators. For a set $`S \subseteq P` of
+generators through which no product $`m(x, y) \cdot m(y, z)` with $`x, z \in S` passes outside $`S`,
+the entries of $`m` between generators of $`S` form a twisting cocycle on $`S`
+({forward}`TauCeti.TwistingCocycle.restrict`). This holds in particular when the twisted
+differential never leaves $`S`, $`m(x, y) = 0` for $`x \in S` and $`y \notin S`; then $`S` spans a
+subcomplex, and its complement a quotient complex.
 
 * The inclusion of the subcomplex, extension by zero, is the continuation map of the Kronecker
-  entries `S × P → A` (`TauCeti.ContinuationCocycle.ofRestrict`).
+  entries $`S \times P \to A` ({forward}`TauCeti.ContinuationCocycle.ofRestrict`).
 * The projection onto the quotient, restriction of functions, is the continuation map of the
-  Kronecker entries `P × T → A` for the complement `T` (`TauCeti.ContinuationCocycle.toRestrict`).
+  Kronecker entries $`P \times T \to A` for the complement $`T`
+  ({forward}`TauCeti.ContinuationCocycle.toRestrict`).
 * Together they form a short exact sequence of twisted cochain complexes
-  (`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`).
-* A continuation cocycle `ν : mP → mQ` restricts to sets of generators under the analogous
-  condition (`TauCeti.ContinuationCocycle.restrict`). If `ν` does not leave the subcomplexes,
-  `ν x y = 0` for `x ∈ S` and `y ∉ S'`, it restricts to a continuation cocycle between them
-  (`TauCeti.ContinuationCocycle.restrictSubcomplex`), and its continuation morphism carries the
-  subcomplex of `S` into the subcomplex of `S'`
-  (`TauCeti.ContinuationCocycle.ofRestrict_continuationHom_comp`).
-* Dually, if `ν` never enters `T'` from outside `T`, it restricts to a continuation cocycle between
-  the quotient complexes (`TauCeti.ContinuationCocycle.restrictQuotient`), and the projections
-  commute with the continuation morphisms
-  (`TauCeti.ContinuationCocycle.toRestrict_continuationHom_comp`).
+  ({forward}`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`).
+* A continuation cocycle $`\nu : mP \to mQ` restricts to sets of generators under the analogous
+  condition ({forward}`TauCeti.ContinuationCocycle.restrict`). If $`\nu` does not leave the
+  subcomplexes, $`\nu x y = 0` for $`x \in S` and $`y \notin S'`, it restricts to a continuation
+  cocycle between them ({forward}`TauCeti.ContinuationCocycle.restrictSubcomplex`), and its
+  continuation morphism carries the subcomplex of $`S` into the subcomplex of $`S'`
+  ({forward}`TauCeti.ContinuationCocycle.ofRestrict_continuationHom_comp`).
+* Dually, if $`\nu` never enters $`T'` from outside $`T`, it restricts to a continuation cocycle
+  between the quotient complexes ({forward}`TauCeti.ContinuationCocycle.restrictQuotient`), and the
+  projections commute with the continuation morphisms
+  ({forward}`TauCeti.ContinuationCocycle.toRestrict_continuationHom_comp`).
 * Restriction is functorial: it sends the Kronecker cocycle to the Kronecker cocycle
-  (`TauCeti.ContinuationCocycle.restrict_refl`) and composites to composites
-  (`TauCeti.ContinuationCocycle.restrict_comp`), in particular for subcomplexes and quotients.
+  ({forward}`TauCeti.ContinuationCocycle.restrict_refl`) and composites to composites
+  ({forward}`TauCeti.ContinuationCocycle.restrict_comp`), in particular for subcomplexes and
+  quotients.
 * A parametrized cocycle between continuation cocycles restricts in the same way
-  (`TauCeti.ParametrizedCocycle.restrict`, `TauCeti.ParametrizedCocycle.restrictSubcomplex`,
-  `TauCeti.ParametrizedCocycle.restrictQuotient`).
+  ({forward}`TauCeti.ParametrizedCocycle.restrict`,
+  {forward}`TauCeti.ParametrizedCocycle.restrictSubcomplex`,
+  {forward}`TauCeti.ParametrizedCocycle.restrictQuotient`).
 
-In Floer theory the generators carry an action `act : P → ℝ`, and the twisted differential does
-not raise it: `m x y = 0` whenever `act x < act y`. The statements below allow actions in any
-linearly ordered additive group. Every action window `{x | act x ∈ I}`, for an order-connected
-`I`, carries the restricted cocycle (`TauCeti.TwistingCocycle.mul_eq_zero_of_ordConnected`). The
-generators of action `< a` span a subcomplex, and the twisted complex is an extension of the
-twisted complex of the generators of action `≥ a` by it
-(`TauCeti.TwistingCocycle.actionShortComplex_shortExact`): this is the action filtration and its
-short exact sequences, the algebraic input of the long exact sequence of Proposition 3.45 of the
-reference. A continuation cocycle which raises the action by at most `δ`, `ν x y = 0` whenever
-`act x + δ < act' y`, restricts from the generators of action `< a` to those of action `< a + δ`
-(`TauCeti.ContinuationCocycle.actionSublevel`), the algebraic part of the filtration estimate of
-Proposition 3.22 of the reference; for `δ = 0` it preserves the action filtration. It also
-restricts from the generators of action `≥ a` to those of action `≥ a + δ`
-(`TauCeti.ContinuationCocycle.actionSuperlevel`), and a parametrized cocycle which raises the
-action by at most `δ` restricts to both (`TauCeti.ParametrizedCocycle.actionSublevel`,
-`TauCeti.ParametrizedCocycle.actionSuperlevel`). Such bounds add under composition
-(`TauCeti.ContinuationCocycle.comp_ν_eq_zero_of_add_lt`), and the action sublevels and
-superlevels of a composite at levels `a` and `a + δ₁ + δ₂` are the composites of those at levels
-`a` and `a + δ₁` (`TauCeti.ContinuationCocycle.actionSublevel_comp`,
-`TauCeti.ContinuationCocycle.actionSuperlevel_comp`).
+In Floer theory the generators carry an action $`\operatorname{act} : P \to \mathbb{R}`, and the
+twisted differential does not raise it: $`m(x, y) = 0` whenever
+$`\operatorname{act}(x) < \operatorname{act}(y)`. The statements below allow actions in any linearly
+ordered additive group. Every action window $`\{x \mid \operatorname{act}(x) \in I\}`, for an
+order-connected $`I`, carries the restricted cocycle
+({forward}`TauCeti.TwistingCocycle.mul_eq_zero_of_ordConnected`). The generators of action $`< a`
+span a subcomplex, and the twisted complex is an extension of the twisted complex of the generators
+of action $`\ge a` by it ({forward}`TauCeti.TwistingCocycle.actionShortComplex_shortExact`): this is
+the action filtration and its short exact sequences, the algebraic input of the long exact sequence
+of Proposition 3.45 of the reference. A continuation cocycle which raises the action by at most
+$`\delta`, $`\nu x y = 0` whenever $`\operatorname{act}(x) + \delta < \operatorname{act}'(y)`,
+restricts from the generators of action $`< a` to those of action $`< a + \delta`
+({forward}`TauCeti.ContinuationCocycle.actionSublevel`), the algebraic part of the filtration
+estimate of Proposition 3.22 of the reference; for $`\delta = 0` it preserves the action filtration.
+It also restricts from the generators of action $`\ge a` to those of action $`\ge a + \delta`
+({forward}`TauCeti.ContinuationCocycle.actionSuperlevel`), and a parametrized cocycle which raises
+the action by at most $`\delta` restricts to both
+({forward}`TauCeti.ParametrizedCocycle.actionSublevel`,
+{forward}`TauCeti.ParametrizedCocycle.actionSuperlevel`). Such bounds add under composition
+({name}`TauCeti.ContinuationCocycle.comp_ν_eq_zero_of_add_lt`), and the action sublevels and
+superlevels of a composite at levels $`a` and $`a + \delta_1 + \delta_2` are the composites of those
+at levels $`a` and $`a + \delta_1` ({forward}`TauCeti.ContinuationCocycle.actionSublevel_comp`,
+{forward}`TauCeti.ContinuationCocycle.actionSuperlevel_comp`).
 
 ## References
 
@@ -80,8 +90,8 @@ namespace TauCeti
 
 universe uR uA uM uP
 
-/-- If `f` vanishes from `S` to outside `S'`, it vanishes from outside the complement `T` of `S`
-to the complement `T'` of `S'`. -/
+/-- If {lean}`f` vanishes from {lean}`S` to outside {lean}`S'`, it vanishes from outside the
+complement {lean}`T` of {lean}`S` to the complement {lean}`T'` of {lean}`S'`. -/
 theorem apply_eq_zero_of_compl {P Q X : Type*} [Zero X] {f : P → Q → X} {S T : Set P}
     {S' T' : Set Q} (hf : ∀ x y, x ∈ S → y ∉ S' → f x y = 0) (hST : ∀ x, x ∈ T ↔ x ∉ S)
     (hST' : ∀ x, x ∈ T' ↔ x ∉ S') : ∀ x y, x ∉ T → y ∈ T' → f x y = 0 :=
@@ -99,9 +109,9 @@ namespace TwistingCocycle
 
 variable (m : TwistingCocycle 𝒜 d P ind)
 
-/-- The **restriction of a twisting cocycle** to a set `S` of generators through which no
-product `m x y * m y z`, with `x, z ∈ S`, passes outside `S`: its entries are those of `m` between
-generators of `S`. -/
+/-- The *restriction of a twisting cocycle* to a set {lean}`S` of generators through which no
+product $`m(x, y) \cdot m(y, z)`, with $`x, z \in S`, passes outside {lean}`S`: its entries are
+those of {name}`m` between generators of {lean}`S`. -/
 def restrict (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y z, x ∈ S → z ∈ S → y ∉ S → m.m x y * m.m y z = 0) :
     TwistingCocycle 𝒜 d S fun x ↦ ind x where
@@ -130,8 +140,8 @@ theorem mul_eq_zero_of_forall_eq_zero' {T : Set P} (hT : ∀ x y, x ∉ T → y 
     ∀ x y z, x ∈ T → z ∈ T → y ∉ T → m.m x y * m.m y z = 0 :=
   fun _ y z _ hz hy ↦ by rw [hT y z hy hz, mul_zero]
 
-/-- If the twisted differential never leaves `S`, it never enters the complement `T` of `S` from
-outside. -/
+/-- If the twisted differential never leaves {lean}`S`, it never enters the complement {lean}`T` of
+{lean}`S` from outside. -/
 theorem forall_eq_zero_of_compl {S T : Set P} (hS : ∀ x y, x ∈ S → y ∉ S → m.m x y = 0)
     (hST : ∀ x, x ∈ T ↔ x ∉ S) : ∀ x y, x ∉ T → y ∈ T → m.m x y = 0 :=
   apply_eq_zero_of_compl hS hST hST
@@ -142,10 +152,10 @@ namespace ContinuationCocycle
 
 variable [GradedAlgebra 𝒜] [DecidableEq P] (m : TwistingCocycle 𝒜 d P ind) (hd : d 1 = 0)
 
-/-- The **inclusion of the subcomplex** spanned by a set `S` of generators which the twisted
-differential never leaves: the Kronecker entries from `S` to `P`, a continuation cocycle from the
-restriction of `m` to `S` to `m`. Its continuation map is extension by zero
-(`TauCeti.ContinuationCocycle.continuationMap_ofRestrict_apply`). -/
+/-- The *inclusion of the subcomplex* spanned by a set {lean}`S` of generators which the twisted
+differential never leaves: the Kronecker entries from {lean}`S` to {lean}`P`, a continuation cocycle
+from the restriction of {lean}`m` to {lean}`S` to {lean}`m`. Its continuation map is extension by
+zero ({forward}`TauCeti.ContinuationCocycle.continuationMap_ofRestrict_apply`). -/
 def ofRestrict (S : Set P) [DecidablePred (· ∈ S)] (hS : ∀ x y, x ∈ S → y ∉ S → m.m x y = 0) :
     ContinuationCocycle (m.restrict S (m.mul_eq_zero_of_forall_eq_zero hS)) m where
   ν x y := (1 : Matrix P P A) x y
@@ -163,10 +173,11 @@ theorem ofRestrict_ν (S : Set P) [DecidablePred (· ∈ S)]
     (ofRestrict m hd S hS).ν x y = (1 : Matrix P P A) x y :=
   (rfl)
 
-/-- The **projection onto the quotient complex** spanned by a set `T` of generators which the
-twisted differential never enters from outside: the Kronecker entries from `P` to `T`, a
-continuation cocycle from `m` to its restriction to `T`. Its continuation map is restriction of
-functions (`TauCeti.ContinuationCocycle.continuationMap_toRestrict_apply`). -/
+/-- The *projection onto the quotient complex* spanned by a set {lean}`T` of generators which the
+twisted differential never enters from outside: the Kronecker entries from {lean}`P` to {lean}`T`, a
+continuation cocycle from {lean}`m` to its restriction to {lean}`T`. Its continuation map is
+restriction of functions ({forward}`TauCeti.ContinuationCocycle.continuationMap_toRestrict_apply`).
+-/
 def toRestrict (T : Set P) [DecidablePred (· ∈ T)] (hT : ∀ x y, x ∉ T → y ∈ T → m.m x y = 0) :
     ContinuationCocycle m (m.restrict T (m.mul_eq_zero_of_forall_eq_zero' hT)) where
   ν x y := (1 : Matrix P P A) x y
@@ -187,10 +198,11 @@ theorem toRestrict_ν (T : Set P) [DecidablePred (· ∈ T)]
 variable {mP : TwistingCocycle 𝒜 d P ind} {mQ : TwistingCocycle 𝒜 d Q indQ}
 
 omit [GradedAlgebra 𝒜] [DecidableEq P] in
-/-- The **restriction of a continuation cocycle** `ν : mP → mQ` to sets `S ⊆ P` and `S' ⊆ Q`
-of generators, provided that no product in the continuation equation between generators of `S`
-and `S'` passes outside them: its entries are those of `ν` from `S` to `S'`, a continuation
-cocycle between the restrictions of `mP` and `mQ`. -/
+/-- The *restriction of a continuation cocycle* $`\nu : mP \to mQ` to sets $`S \subseteq P` and
+$`S' \subseteq Q` of generators, provided that no product in the continuation equation between
+generators of {lean}`S` and {lean}`S'` passes outside them: its entries are those of {name}`ν` from
+{lean}`S` to {lean}`S'`, a continuation cocycle between the restrictions of {lean}`mP` and
+{lean}`mQ`. -/
 def restrict (ν : ContinuationCocycle mP mQ) (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y z, x ∈ S → z ∈ S → y ∉ S → mP.m x y * mP.m y z = 0)
     (S' : Set Q) [DecidablePred (· ∈ S')]
@@ -220,11 +232,12 @@ theorem restrict_ν (ν : ContinuationCocycle mP mQ) (S : Set P) [DecidablePred 
   (rfl)
 
 omit [GradedAlgebra 𝒜] [DecidableEq P] in
-/-- The **restriction of a continuation cocycle to quotient complexes.** For sets `T ⊆ P` and
-`T' ⊆ Q` of generators which the twisted differentials never enter from outside, and a
-continuation cocycle `ν : mP → mQ` which never enters `T'` from outside `T`, `ν x y = 0` for
-`x ∉ T` and `y ∈ T'`, the entries of `ν` from `T` to `T'` form a continuation cocycle between the
-restrictions of `mP` and `mQ` to `T` and `T'`. -/
+/-- The *restriction of a continuation cocycle to quotient complexes.* For sets $`T \subseteq P` and
+$`T' \subseteq Q` of generators which the twisted differentials never enter from outside, and a
+continuation cocycle $`\nu : mP \to mQ` which never enters {lean}`T'` from outside {lean}`T`,
+$`\nu x y = 0` for $`x \notin T` and $`y \in T'`, the entries of {name}`ν` from {lean}`T` to
+{lean}`T'` form a continuation cocycle between the restrictions of {lean}`mP` and {lean}`mQ` to
+{lean}`T` and {lean}`T'`. -/
 def restrictQuotient (ν : ContinuationCocycle mP mQ) (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → mP.m x y = 0) (T' : Set Q) [DecidablePred (· ∈ T')]
     (hT' : ∀ x y, x ∉ T' → y ∈ T' → mQ.m x y = 0)
@@ -244,8 +257,8 @@ theorem restrictQuotient_ν (ν : ContinuationCocycle mP mQ) (T : Set P) [Decida
   (rfl)
 
 omit [GradedAlgebra 𝒜] [DecidableEq P] in
-/-- If `ν` never leaves the subcomplexes of `S` and `S'`, it never enters their complements `T` and
-`T'` from outside. -/
+/-- If {name}`ν` never leaves the subcomplexes of {lean}`S` and {lean}`S'`, it never enters their
+complements {lean}`T` and {lean}`T'` from outside. -/
 theorem forall_eq_zero_of_compl (ν : ContinuationCocycle mP mQ) {S T : Set P} {S' T' : Set Q}
     (hν : ∀ x y, x ∈ S → y ∉ S' → ν.ν x y = 0) (hST : ∀ x, x ∈ T ↔ x ∉ S)
     (hST' : ∀ x, x ∈ T' ↔ x ∉ S') : ∀ x y, x ∉ T → y ∈ T' → ν.ν x y = 0 :=
@@ -267,7 +280,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 namespace ContinuationCocycle
 
-/-- The continuation map of `TauCeti.ContinuationCocycle.ofRestrict` is extension by zero. -/
+/-- The continuation map of {name}`TauCeti.ContinuationCocycle.ofRestrict` is extension by zero. -/
 @[simp]
 theorem continuationMap_ofRestrict_apply (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y, x ∈ S → y ∉ S → m.m x y = 0) (f : S → M) (y : P) :
@@ -281,7 +294,7 @@ theorem continuationMap_ofRestrict_apply (S : Set P) [DecidablePred (· ∈ S)]
     rw [ofRestrict_ν, Matrix.one_apply_ne fun h ↦ hy (by rw [← h]; exact x.property), op_zero,
         zero_smul]
 
-/-- The continuation map of `TauCeti.ContinuationCocycle.toRestrict` is restriction of
+/-- The continuation map of {name}`TauCeti.ContinuationCocycle.toRestrict` is restriction of
 functions. -/
 @[simp]
 theorem continuationMap_toRestrict_apply (T : Set P) [DecidablePred (· ∈ T)]
@@ -310,9 +323,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 namespace TwistingCocycle
 
-/-- In each degree, the projection onto the quotient complex of a set `T` of generators which the
-twisted differential never enters from outside is surjective: a function on `T` extends by zero to
-`P`, in the same total degree. -/
+/-- In each degree, the projection onto the quotient complex of a set {lean}`T` of generators which
+the twisted differential never enters from outside is surjective: a function on {lean}`T` extends by
+zero to {lean}`P`, in the same total degree. -/
 theorem surjective_toRestrict_continuationHom_f (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → m.m x y = 0) (n : ℤ) :
     Function.Surjective
@@ -330,8 +343,8 @@ variable (S T : Set P) [DecidablePred (· ∈ S)] [DecidablePred (· ∈ T)]
 
 include hS hST
 
-/-- The composite of the inclusion of the subcomplex of `S` and the projection onto the
-quotient complex of its complement `T` vanishes. -/
+/-- The composite of the inclusion of the subcomplex of {lean}`S` and the projection onto the
+quotient complex of its complement {lean}`T` vanishes. -/
 theorem ofRestrict_continuationHom_comp_toRestrict_continuationHom :
     (ContinuationCocycle.ofRestrict m h.map_one_eq_zero S hS).continuationHom hM ≫
       (ContinuationCocycle.toRestrict m h.map_one_eq_zero T
@@ -342,10 +355,10 @@ theorem ofRestrict_continuationHom_comp_toRestrict_continuationHom :
   funext y
   simp [(hST y).1 y.property]
 
-/-- **The short complex of a subcomplex and its quotient.** For a set `S` of generators which
-the twisted differential never leaves, with complement `T`, the inclusion of the twisted complex
-on `S` (extension by zero) followed by the projection onto the twisted complex on `T`
-(restriction of functions). -/
+/-- *The short complex of a subcomplex and its quotient.* For a set {lean}`S` of generators which
+the twisted differential never leaves, with complement {lean}`T`, the inclusion of the twisted
+complex on {lean}`S` (extension by zero) followed by the projection onto the twisted complex on
+{lean}`T` (restriction of functions). -/
 @[expose]
 noncomputable def restrictShortComplex :
     ShortComplex (CochainComplex (ModuleCat.{max uP uM} R) ℤ) :=
@@ -369,16 +382,16 @@ theorem restrictShortComplex_X₃ :
         (m.forall_eq_zero_of_compl hS hST))).twistedCochainComplex dM hM :=
   (rfl)
 
-/-- The first map of `TauCeti.TwistingCocycle.restrictShortComplex` is the inclusion of the
-subcomplex of `S`. -/
+/-- The first map of {name}`TauCeti.TwistingCocycle.restrictShortComplex` is the inclusion of the
+subcomplex of {lean}`S`. -/
 @[simp]
 theorem restrictShortComplex_f :
     (m.restrictShortComplex hM S T hS hST).f =
       (ContinuationCocycle.ofRestrict m h.map_one_eq_zero S hS).continuationHom hM :=
   (rfl)
 
-/-- The second map of `TauCeti.TwistingCocycle.restrictShortComplex` is the projection onto the
-quotient complex of `T`. -/
+/-- The second map of {name}`TauCeti.TwistingCocycle.restrictShortComplex` is the projection onto
+the quotient complex of {lean}`T`. -/
 @[simp]
 theorem restrictShortComplex_g :
     (m.restrictShortComplex hM S T hS hST).g =
@@ -400,8 +413,8 @@ theorem injective_ofRestrict_continuationHom_f (n : ℤ) :
     hM n).injective (Subtype.ext (funext fun x ↦ ?_))
   simpa [x.property] using congrFun hfg' x
 
-/-- In each degree, an element whose restriction to `T` vanishes is the extension by zero of its
-restriction to `S`. -/
+/-- In each degree, an element whose restriction to {lean}`T` vanishes is the extension by zero of
+its restriction to {lean}`S`. -/
 theorem exists_ofRestrict_continuationHom_f_eq (n : ℤ)
     (g : (m.twistedCochainComplex dM hM).X n)
     (hg : ((ContinuationCocycle.toRestrict m h.map_one_eq_zero T
@@ -422,10 +435,10 @@ theorem exists_ofRestrict_continuationHom_f_eq (n : ℤ)
   · simp
   · simpa using (congrFun hg' ⟨y, (hST y).2 hy⟩).symm
 
-/-- **A subcomplex and its quotient form a short exact sequence.** For a set `S` of generators
-which the twisted differential never leaves, with complement `T`, the twisted complex on `S`, the
-twisted complex on `P` and the twisted complex on `T` form a short exact sequence of cochain
-complexes. -/
+/-- *A subcomplex and its quotient form a short exact sequence.* For a set {lean}`S` of generators
+which the twisted differential never leaves, with complement {lean}`T`, the twisted complex on
+{lean}`S`, the twisted complex on {lean}`P` and the twisted complex on {lean}`T` form a short exact
+sequence of cochain complexes. -/
 theorem restrictShortComplex_shortExact :
     (m.restrictShortComplex hM S T hS hST).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦
@@ -459,9 +472,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 namespace ContinuationCocycle
 
 omit [DecidableEq P] [DecidableEq Q] [GradedAlgebra 𝒜] in
-/-- The restriction of a continuation cocycle `ν : mP → mQ` to the subcomplexes of sets `S ⊆ P`
-and `S' ⊆ Q` of generators which the twisted differentials never leave, when `ν` never leaves
-them either: `ν x y = 0` for `x ∈ S` and `y ∉ S'`. -/
+/-- The restriction of a continuation cocycle $`\nu : mP \to mQ` to the subcomplexes of sets
+$`S \subseteq P` and $`S' \subseteq Q` of generators which the twisted differentials never leave,
+when {name}`ν` never leaves them either: $`\nu x y = 0` for $`x \in S` and $`y \notin S'`. -/
 def restrictSubcomplex : ContinuationCocycle (mP.restrict S (mP.mul_eq_zero_of_forall_eq_zero hS))
     (mQ.restrict S' (mQ.mul_eq_zero_of_forall_eq_zero hS')) :=
   ν.restrict S _ S' _ (fun x z _ hx hz _ ↦ by rw [hS x z hx hz, zero_mul])
@@ -473,9 +486,9 @@ theorem restrictSubcomplex_ν (x : S) (y : S') :
     (ν.restrictSubcomplex S hS S' hS' hν).ν x y = ν.ν x y :=
   (rfl)
 
-/-- **Continuation maps preserve subcomplexes they never leave.** If `ν x y = 0` for `x ∈ S` and
-`y ∉ S'`, the inclusion of the subcomplex of `S` followed by `ν` is the restriction of `ν`
-followed by the inclusion of the subcomplex of `S'`. -/
+/-- *Continuation maps preserve subcomplexes they never leave.* If $`\nu x y = 0` for $`x \in S` and
+$`y \notin S'`, the inclusion of the subcomplex of {lean}`S` followed by {name}`ν` is the
+restriction of {name}`ν` followed by the inclusion of the subcomplex of {lean}`S'`. -/
 theorem ofRestrict_comp :
     (ofRestrict mP h.map_one_eq_zero S hS).comp h ν =
       (ν.restrictSubcomplex S hS S' hS' hν).comp h (ofRestrict mQ h.map_one_eq_zero S' hS') := by
@@ -488,9 +501,10 @@ theorem ofRestrict_comp :
       rw [hν x z x.property hz, zero_mul]]
   simp [Matrix.one_apply]
 
-/-- **Continuation maps commute with the projections onto quotient complexes.** If `ν` never
-enters `T'` from outside `T`, the projection onto the quotient complex of `T` followed by the
-restriction of `ν` is `ν` followed by the projection onto the quotient complex of `T'`. -/
+/-- *Continuation maps commute with the projections onto quotient complexes.* If {name}`ν` never
+enters {lean}`T'` from outside {lean}`T`, the projection onto the quotient complex of {lean}`T`
+followed by the restriction of {name}`ν` is {name}`ν` followed by the projection onto the quotient
+complex of {lean}`T'`. -/
 theorem toRestrict_comp (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → mP.m x y = 0) (T' : Set Q) [DecidablePred (· ∈ T')]
     (hT' : ∀ x y, x ∉ T' → y ∈ T' → mQ.m x y = 0)
@@ -514,9 +528,10 @@ variable {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ] {dM : M →ₗ[R] M}
   (hM : IsDGRightModule h ℳ dM)
 
-/-- **The continuation morphism carries the subcomplex of `S` into the subcomplex of `S'`**, when
-`ν x y = 0` for `x ∈ S` and `y ∉ S'`: the square of twisted cochain complexes formed by the two
-inclusions, the continuation morphism of `ν` and that of its restriction commutes. -/
+/-- *The continuation morphism carries the subcomplex of {lean}`S` into the subcomplex of
+{lean}`S'`*, when $`\nu x y = 0` for $`x \in S` and $`y \notin S'`: the square of twisted cochain
+complexes formed by the two inclusions, the continuation morphism of {name}`ν` and that of its
+restriction commutes. -/
 @[reassoc]
 theorem ofRestrict_continuationHom_comp :
     (ofRestrict mP h.map_one_eq_zero S hS).continuationHom hM ≫ ν.continuationHom hM =
@@ -524,9 +539,10 @@ theorem ofRestrict_continuationHom_comp :
         (ofRestrict mQ h.map_one_eq_zero S' hS').continuationHom hM := by
   rw [← continuationHom_comp, ← continuationHom_comp, ofRestrict_comp h ν S hS S' hS' hν]
 
-/-- **The continuation morphism commutes with the projections onto quotient complexes**, when `ν`
-never enters `T'` from outside `T`: the square of twisted cochain complexes formed by the two
-projections, the continuation morphism of `ν` and that of its restriction commutes. -/
+/-- *The continuation morphism commutes with the projections onto quotient complexes*, when
+{name}`ν` never enters {lean}`T'` from outside {lean}`T`: the square of twisted cochain complexes
+formed by the two projections, the continuation morphism of {name}`ν` and that of its restriction
+commutes. -/
 @[reassoc]
 theorem toRestrict_continuationHom_comp (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → mP.m x y = 0) (T' : Set Q) [DecidablePred (· ∈ T')]
@@ -583,8 +599,9 @@ theorem restrictQuotient_refl [DecidableEq P] (hd : d 1 = 0) (T : Set P) [Decida
 
 variable (h : IsDGAlgebra 𝒜 d)
 
-/-- **Restriction is functorial**: if no product `ν₁ x z * ν₂ z y` with `x ∈ S₁` and `y ∈ S₃`
-passes outside `S₂`, the restriction of the composite is the composite of the restrictions. -/
+/-- *Restriction is functorial*: if no product $`\nu_1(x, z) \cdot \nu_2(z, y)` with $`x \in S_1`
+and $`y \in S_3` passes outside {lean}`S₂`, the restriction of the composite is the composite of the
+restrictions. -/
 theorem restrict_comp (ν₁ : ContinuationCocycle mP mQ) (ν₂ : ContinuationCocycle mQ mW)
     (S₁ : Set P) [DecidablePred (· ∈ S₁)]
     (hS₁ : ∀ x y z, x ∈ S₁ → z ∈ S₁ → y ∉ S₁ → mP.m x y * mP.m y z = 0)
@@ -606,8 +623,9 @@ theorem restrict_comp (ν₁ : ContinuationCocycle mP mQ) (ν₂ : ContinuationC
   -- The intermediate generators outside `S₂` contribute nothing.
   exact Finset.sum_congr_set S₂ _ _ (fun _ _ ↦ rfl) fun z hz ↦ hν x z y x.property hz y.property
 
-/-- If `ν₁` never leaves the subcomplexes of `S₁` and `S₂` and `ν₂` those of `S₂` and `S₃`, then
-their composite never leaves the subcomplexes of `S₁` and `S₃`. -/
+/-- If {lean}`ν₁` never leaves the subcomplexes of {lean}`S₁` and {lean}`S₂` and {lean}`ν₂` those of
+{lean}`S₂` and {lean}`S₃`, then their composite never leaves the subcomplexes of {lean}`S₁` and
+{lean}`S₃`. -/
 theorem comp_ν_eq_zero_of_forall_eq_zero (ν₁ : ContinuationCocycle mP mQ)
     (ν₂ : ContinuationCocycle mQ mW) {S₁ : Set P} {S₂ : Set Q} {S₃ : Set W}
     (hν₁ : ∀ x y, x ∈ S₁ → y ∉ S₂ → ν₁.ν x y = 0) (hν₂ : ∀ x y, x ∈ S₂ → y ∉ S₃ → ν₂.ν x y = 0) :
@@ -619,7 +637,7 @@ theorem comp_ν_eq_zero_of_forall_eq_zero (ν₁ : ContinuationCocycle mP mQ)
   · simp [hν₂ z y hz hy]
   · simp [hν₁ x z hx hz]
 
-/-- **Restriction to subcomplexes is functorial**: the restriction of a composite is the composite
+/-- *Restriction to subcomplexes is functorial*: the restriction of a composite is the composite
 of the restrictions. -/
 theorem restrictSubcomplex_comp (ν₁ : ContinuationCocycle mP mQ) (ν₂ : ContinuationCocycle mQ mW)
     (S₁ : Set P) [DecidablePred (· ∈ S₁)] (hS₁ : ∀ x y, x ∈ S₁ → y ∉ S₁ → mP.m x y = 0)
@@ -634,7 +652,7 @@ theorem restrictSubcomplex_comp (ν₁ : ContinuationCocycle mP mQ) (ν₂ : Con
   restrict_comp h ν₁ ν₂ S₁ _ S₂ _ S₃ _ _ _ _ _ _ _ fun x z _ hx hz _ ↦ by
     rw [hν₁ x z hx hz, zero_mul]
 
-/-- **Restriction to quotient complexes is functorial**: the restriction of a composite is the
+/-- *Restriction to quotient complexes is functorial*: the restriction of a composite is the
 composite of the restrictions. -/
 theorem restrictQuotient_comp (ν₁ : ContinuationCocycle mP mQ) (ν₂ : ContinuationCocycle mQ mW)
     (T₁ : Set P) [DecidablePred (· ∈ T₁)] (hT₁ : ∀ x y, x ∉ T₁ → y ∈ T₁ → mP.m x y = 0)
@@ -667,10 +685,11 @@ namespace ParametrizedCocycle
 
 variable {ν₀ ν₁ : ContinuationCocycle mP mQ}
 
-/-- The **restriction of a parametrized cocycle** `η` between `ν₀` and `ν₁` to sets `S ⊆ P` and
-`S' ⊆ Q` of generators, provided that no product in the parametrized equation between generators
-of `S` and `S'` passes outside them: its entries are those of `η` from `S` to `S'`, a parametrized
-cocycle between the restrictions of `ν₀` and `ν₁`. -/
+/-- The *restriction of a parametrized cocycle* {lean}`η` between {lean}`ν₀` and {lean}`ν₁` to sets
+$`S \subseteq P` and $`S' \subseteq Q` of generators, provided that no product in the parametrized
+equation between generators of {lean}`S` and {lean}`S'` passes outside them: its entries are those
+of {lean}`η` from {lean}`S` to {lean}`S'`, a parametrized cocycle between the restrictions of
+{lean}`ν₀` and {lean}`ν₁`. -/
 def restrict (η : ParametrizedCocycle ν₀ ν₁) (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y z, x ∈ S → z ∈ S → y ∉ S → mP.m x y * mP.m y z = 0)
     (S' : Set Q) [DecidablePred (· ∈ S')]
@@ -709,10 +728,10 @@ theorem restrict_h (η : ParametrizedCocycle ν₀ ν₁) (S : Set P) [Decidable
     (η.restrict S hS S' hS' h₀₁ h₀₂ h₁₁ h₁₂ hη₁ hη₂).h x y = η.h x y :=
   (rfl)
 
-/-- The **restriction of a parametrized cocycle to subcomplexes.** If the parametrized cocycle `η`
-between `ν₀` and `ν₁` never leaves the subcomplexes of `S` and `S'`, `η.h x y = 0` for `x ∈ S` and
-`y ∉ S'`, its entries between them form a parametrized cocycle between the restrictions of `ν₀`
-and `ν₁`. -/
+/-- The *restriction of a parametrized cocycle to subcomplexes.* If the parametrized cocycle
+{lean}`η` between {lean}`ν₀` and {lean}`ν₁` never leaves the subcomplexes of {lean}`S` and
+{lean}`S'`, {lean}`η.h` vanishes at $`(x, y)` for $`x \in S` and $`y \notin S'`, its entries between
+them form a parametrized cocycle between the restrictions of {lean}`ν₀` and {lean}`ν₁`. -/
 def restrictSubcomplex (η : ParametrizedCocycle ν₀ ν₁) (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y, x ∈ S → y ∉ S → mP.m x y = 0) (S' : Set Q) [DecidablePred (· ∈ S')]
     (hS' : ∀ x y, x ∈ S' → y ∉ S' → mQ.m x y = 0) (hν₀ : ∀ x y, x ∈ S → y ∉ S' → ν₀.ν x y = 0)
@@ -730,10 +749,10 @@ theorem restrictSubcomplex_h (η : ParametrizedCocycle ν₀ ν₁) (S : Set P) 
     (x : S) (y : S') : (η.restrictSubcomplex S hS S' hS' hν₀ hν₁ hη).h x y = η.h x y :=
   (rfl)
 
-/-- The **restriction of a parametrized cocycle to quotient complexes.** If the parametrized
-cocycle `η` between `ν₀` and `ν₁` never enters `T'` from outside `T`, `η.h x y = 0` for `x ∉ T`
-and `y ∈ T'`, its entries between them form a parametrized cocycle between the restrictions of
-`ν₀` and `ν₁`. -/
+/-- The *restriction of a parametrized cocycle to quotient complexes.* If the parametrized cocycle
+{lean}`η` between {lean}`ν₀` and {lean}`ν₁` never enters {lean}`T'` from outside {lean}`T`,
+{lean}`η.h` vanishes at $`(x, y)` for $`x \notin T` and $`y \in T'`, its entries between them form a
+parametrized cocycle between the restrictions of {lean}`ν₀` and {lean}`ν₁`. -/
 def restrictQuotient (η : ParametrizedCocycle ν₀ ν₁) (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → mP.m x y = 0) (T' : Set Q) [DecidablePred (· ∈ T')]
     (hT' : ∀ x y, x ∉ T' → y ∈ T' → mQ.m x y = 0) (hν₀ : ∀ x y, x ∉ T → y ∈ T' → ν₀.ν x y = 0)
@@ -769,10 +788,10 @@ variable [LinearOrder Γ] (m : TwistingCocycle 𝒜 d P ind) {act : P → Γ}
   (hm : ∀ x y, act x < act y → m.m x y = 0)
 include hm
 
-/-- **Action windows.** If the twisted differential does not raise the action, `m x y = 0`
-whenever `act x < act y`, then the generators whose action lies in an order-connected set `I`
-can be restricted to: a product `m x y * m y z` with `x` and `z` in the window and `y` outside it
-vanishes. -/
+/-- *Action windows.* If the twisted differential does not raise the action, $`m(x, y) = 0` whenever
+{lean}`act x < act y`, then the generators whose action lies in an order-connected set {lean}`I` can
+be restricted to: a product $`m(x, y) \cdot m(y, z)` with {lean}`x` and {lean}`z` in the window and
+{lean}`y` outside it vanishes. -/
 theorem mul_eq_zero_of_ordConnected {I : Set Γ} (hI : I.OrdConnected) :
     ∀ x y z, x ∈ {x | act x ∈ I} → z ∈ {x | act x ∈ I} → y ∉ {x | act x ∈ I} →
       m.m x y * m.m y z = 0 := by
@@ -784,13 +803,13 @@ theorem mul_eq_zero_of_ordConnected {I : Set Γ} (hI : I.OrdConnected) :
   exact absurd (hI.out hz hx ⟨not_lt.1 hyz, not_lt.1 hxy⟩) hy
 
 /-- If the twisted differential does not raise the action, it never leaves the generators of
-action `< a`. -/
+action $`< a`. -/
 theorem m_eq_zero_of_mem_setOf_lt {a : Γ} :
     ∀ x y, x ∈ {x | act x < a} → y ∉ {x | act x < a} → m.m x y = 0 :=
   fun x y hx hy ↦ hm x y (lt_of_lt_of_le hx (not_lt.1 hy))
 
 /-- If the twisted differential does not raise the action, it never enters the generators of
-action `≥ a` from outside. -/
+action $`\ge a` from outside. -/
 theorem m_eq_zero_of_notMem_setOf_le {a : Γ} :
     ∀ x y, x ∉ {x | a ≤ act x} → y ∈ {x | a ≤ act x} → m.m x y = 0 :=
   fun x y hx hy ↦ m.m_eq_zero_of_mem_setOf_lt hm x y (not_le.1 hx) (not_lt.2 hy)
@@ -803,8 +822,8 @@ variable [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ] {actP : P �
   {X : Type*} [Zero X] {f : P → Q → X} {δ : Γ}
 
 omit [Fintype P] [Fintype Q] in
-/-- If `f x y = 0` whenever `actP x + δ < actQ y`, then `f` vanishes from the generators of
-action `< a` to those of action `≥ a + δ`. -/
+/-- If {lean}`f x y = 0` whenever {lean}`actP x + δ < actQ y`, then {lean}`f` vanishes from the
+generators of action $`< a` to those of action $`\ge a + \delta`. -/
 theorem apply_eq_zero_of_mem_setOf_lt (hf : ∀ x y, actP x + δ < actQ y → f x y = 0) {a : Γ} :
     ∀ x y, x ∈ {x | actP x < a} → y ∉ {x | actQ x < a + δ} → f x y = 0 :=
   fun x y hx hy ↦ hf x y <| by
@@ -812,8 +831,8 @@ theorem apply_eq_zero_of_mem_setOf_lt (hf : ∀ x y, actP x + δ < actQ y → f 
       _ ≤ actQ y := not_lt.1 hy
 
 omit [Fintype P] [Fintype Q] in
-/-- If `f x y = 0` whenever `actP x + δ < actQ y`, then `f` vanishes from outside the generators
-of action `≥ a` to those of action `≥ a + δ`. -/
+/-- If {lean}`f x y = 0` whenever {lean}`actP x + δ < actQ y`, then {lean}`f` vanishes from outside
+the generators of action $`\ge a` to those of action $`\ge a + \delta`. -/
 theorem apply_eq_zero_of_notMem_setOf_le (hf : ∀ x y, actP x + δ < actQ y → f x y = 0)
     {a : Γ} : ∀ x y, x ∉ {x | a ≤ actP x} → y ∈ {x | a + δ ≤ actQ x} → f x y = 0 :=
   fun x y hx hy ↦ apply_eq_zero_of_mem_setOf_lt hf x y (not_le.1 hx) (not_lt.2 hy)
@@ -826,15 +845,15 @@ variable [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
   {mP : TwistingCocycle 𝒜 d P ind} {mQ : TwistingCocycle 𝒜 d Q indQ}
   {mS : TwistingCocycle 𝒜 d S indS} {actP : P → Γ} {actQ : Q → Γ} {actS : S → Γ}
 
-/-- If the continuation cocycle `ν` raises the action by at most `δ`, it never leaves the
-generators of action `< a + δ` from those of action `< a`. -/
+/-- If the continuation cocycle {name}`ν` raises the action by at most {lean}`δ`, it never leaves
+the generators of action $`< a + \delta` from those of action $`< a`. -/
 theorem ν_eq_zero_of_mem_setOf_lt (ν : ContinuationCocycle mP mQ) {δ : Γ}
     (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0) {a : Γ} :
     ∀ x y, x ∈ {x | actP x < a} → y ∉ {x | actQ x < a + δ} → ν.ν x y = 0 :=
   apply_eq_zero_of_mem_setOf_lt hν
 
-/-- If the continuation cocycle `ν` raises the action by at most `δ`, it never enters the
-generators of action `≥ a + δ` from outside those of action `≥ a`. -/
+/-- If the continuation cocycle {name}`ν` raises the action by at most {lean}`δ`, it never enters
+the generators of action $`\ge a + \delta` from outside those of action $`\ge a`. -/
 theorem ν_eq_zero_of_notMem_setOf_le (ν : ContinuationCocycle mP mQ) {δ : Γ}
     (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0) {a : Γ} :
     ∀ x y, x ∉ {x | a ≤ actP x} → y ∈ {x | a + δ ≤ actQ x} → ν.ν x y = 0 :=
@@ -844,14 +863,15 @@ variable (ν : ContinuationCocycle mP mQ) (hmP : ∀ x y, actP x < actP y → mP
   (hmQ : ∀ x y, actQ x < actQ y → mQ.m x y = 0) {δ : Γ}
   (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0) (a : Γ)
 
-/-- **The action filtration estimate of a continuation map.** If the twisted differentials of
-`mP` and `mQ` do not raise the actions `actP` and `actQ`, and the continuation cocycle `ν`
-raises the action by at most `δ`, `ν x y = 0` whenever `actP x + δ < actQ y`, then `ν` restricts
-to a continuation cocycle from the generators of action `< a` to those of action `< a + δ`. It is
-a `TauCeti.ContinuationCocycle.restrictSubcomplex`
-(`TauCeti.ContinuationCocycle.actionSublevel_eq_restrictSubcomplex`), so by
-`TauCeti.ContinuationCocycle.ofRestrict_continuationHom_comp` the continuation morphism of `ν`
-carries the first subcomplex into the second. -/
+/-- *The action filtration estimate of a continuation map.* If the twisted differentials of
+{lean}`mP` and {lean}`mQ` do not raise the actions {lean}`actP` and {lean}`actQ`, and the
+continuation cocycle {name}`ν` raises the action by at most {lean}`δ`, $`\nu x y = 0` whenever
+$`\operatorname{actP}(x) + \delta < \operatorname{actQ}(y)`, then {name}`ν` restricts to a
+continuation cocycle from the generators of action $`< a` to those of action $`< a + \delta`. It is
+a {name}`TauCeti.ContinuationCocycle.restrictSubcomplex`
+({forward}`TauCeti.ContinuationCocycle.actionSublevel_eq_restrictSubcomplex`), so by
+{name}`TauCeti.ContinuationCocycle.ofRestrict_continuationHom_comp` the continuation morphism of
+{name}`ν` carries the first subcomplex into the second. -/
 def actionSublevel :
     ContinuationCocycle
       (mP.restrict {x | actP x < a}
@@ -866,8 +886,8 @@ theorem actionSublevel_ν (x : {x | actP x < a}) (y : {x | actQ x < a + δ}) :
     (ν.actionSublevel hmP hmQ hν a).ν x y = ν.ν x y :=
   (rfl)
 
-/-- The action sublevel of `ν` is its restriction to the subcomplexes of generators of action
-`< a` and `< a + δ`. -/
+/-- The action sublevel of {name}`ν` is its restriction to the subcomplexes of generators of action
+$`< a` and $`< a + \delta`. -/
 theorem actionSublevel_eq_restrictSubcomplex :
     ν.actionSublevel hmP hmQ hν a =
       ν.restrictSubcomplex {x | actP x < a} (mP.m_eq_zero_of_mem_setOf_lt hmP)
@@ -875,12 +895,12 @@ theorem actionSublevel_eq_restrictSubcomplex :
         (ν.ν_eq_zero_of_mem_setOf_lt hν) :=
   (rfl)
 
-/-- **The action superlevel of a continuation map.** If the twisted differentials of `mP` and `mQ`
-do not raise the actions and the continuation cocycle `ν` raises the action by at most `δ`, then
-`ν` restricts to a continuation cocycle from the quotient complex of the generators of action
-`≥ a` to that of the generators of action `≥ a + δ`. It is a
-`TauCeti.ContinuationCocycle.restrictQuotient`
-(`TauCeti.ContinuationCocycle.actionSuperlevel_eq_restrictQuotient`). -/
+/-- *The action superlevel of a continuation map.* If the twisted differentials of {lean}`mP` and
+{lean}`mQ` do not raise the actions and the continuation cocycle {name}`ν` raises the action by at
+most {lean}`δ`, then {name}`ν` restricts to a continuation cocycle from the quotient complex of the
+generators of action $`\ge a` to that of the generators of action $`\ge a + \delta`. It is a
+{name}`TauCeti.ContinuationCocycle.restrictQuotient`
+({forward}`TauCeti.ContinuationCocycle.actionSuperlevel_eq_restrictQuotient`). -/
 def actionSuperlevel :
     ContinuationCocycle
       (mP.restrict {x | a ≤ actP x}
@@ -895,8 +915,8 @@ theorem actionSuperlevel_ν (x : {x | a ≤ actP x}) (y : {x | a + δ ≤ actQ x
     (ν.actionSuperlevel hmP hmQ hν a).ν x y = ν.ν x y :=
   (rfl)
 
-/-- The action superlevel of `ν` is its restriction to the quotient complexes of generators of
-action `≥ a` and `≥ a + δ`. -/
+/-- The action superlevel of {name}`ν` is its restriction to the quotient complexes of generators of
+action $`\ge a` and $`\ge a + \delta`. -/
 theorem actionSuperlevel_eq_restrictQuotient :
     ν.actionSuperlevel hmP hmQ hν a =
       ν.restrictQuotient {x | a ≤ actP x} (mP.m_eq_zero_of_notMem_setOf_le hmP)
@@ -904,9 +924,10 @@ theorem actionSuperlevel_eq_restrictQuotient :
         (ν.ν_eq_zero_of_notMem_setOf_le hν) :=
   (rfl)
 
-/-- **Action sublevels compose.** If `ν` raises the action by at most `δ` and `ν₂` by at most
-`δ₂`, the action sublevel of `ν` at level `a` followed by that of `ν₂` at level `a + δ` is the
-restriction of their composite to the generators of action `< a` and `< a + δ + δ₂`. -/
+/-- *Action sublevels compose.* If {name}`ν` raises the action by at most {lean}`δ` and {lean}`ν₂`
+by at most {lean}`δ₂`, the action sublevel of {name}`ν` at level {lean}`a` followed by that of
+{lean}`ν₂` at level $`a + \delta` is the restriction of their composite to the generators of action
+$`< a` and $`< a + \delta + \delta_2`. -/
 theorem actionSublevel_comp [GradedAlgebra 𝒜] (h : IsDGAlgebra 𝒜 d)
     (ν₂ : ContinuationCocycle mQ mS) (hmS : ∀ x y, actS x < actS y → mS.m x y = 0) {δ₂ : Γ}
     (hν₂ : ∀ x y, actQ x + δ₂ < actS y → ν₂.ν x y = 0)
@@ -918,9 +939,10 @@ theorem actionSublevel_comp [GradedAlgebra 𝒜] (h : IsDGAlgebra 𝒜 d)
   (restrictSubcomplex_comp h ν ν₂ _ _ _ _ _ _ (ν.ν_eq_zero_of_mem_setOf_lt hν)
     (ν₂.ν_eq_zero_of_mem_setOf_lt hν₂) hνν₂).symm
 
-/-- **Action superlevels compose.** If `ν` raises the action by at most `δ` and `ν₂` by at most
-`δ₂`, the action superlevel of `ν` at level `a` followed by that of `ν₂` at level `a + δ` is the
-restriction of their composite to the generators of action `≥ a` and `≥ a + δ + δ₂`. -/
+/-- *Action superlevels compose.* If {name}`ν` raises the action by at most {lean}`δ` and {lean}`ν₂`
+by at most {lean}`δ₂`, the action superlevel of {name}`ν` at level {lean}`a` followed by that of
+{lean}`ν₂` at level $`a + \delta` is the restriction of their composite to the generators of action
+$`\ge a` and $`\ge a + \delta + \delta_2`. -/
 theorem actionSuperlevel_comp [GradedAlgebra 𝒜] (h : IsDGAlgebra 𝒜 d)
     (ν₂ : ContinuationCocycle mQ mS) (hmS : ∀ x y, actS x < actS y → mS.m x y = 0) {δ₂ : Γ}
     (hν₂ : ∀ x y, actQ x + δ₂ < actS y → ν₂.ν x y = 0)
@@ -944,8 +966,9 @@ variable [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
   (hν₁ : ∀ x y, actP x + δ < actQ y → ν₁.ν x y = 0) (η : ParametrizedCocycle ν₀ ν₁)
   (hη : ∀ x y, actP x + δ < actQ y → η.h x y = 0) (a : Γ)
 
-/-- The restriction of a parametrized cocycle which raises the action by at most `δ` to the
-generators of action `< a` and `< a + δ`, a parametrized cocycle between the action sublevels. -/
+/-- The restriction of a parametrized cocycle which raises the action by at most {lean}`δ` to the
+generators of action $`< a` and $`< a + \delta`, a parametrized cocycle between the action
+sublevels. -/
 def actionSublevel :
     ParametrizedCocycle (ν₀.actionSublevel hmP hmQ hν₀ a) (ν₁.actionSublevel hmP hmQ hν₁ a) :=
   η.restrictSubcomplex _ _ _ _ _ _ (apply_eq_zero_of_mem_setOf_lt hη)
@@ -955,8 +978,8 @@ theorem actionSublevel_h (x : {x | actP x < a}) (y : {x | actQ x < a + δ}) :
     (η.actionSublevel hmP hmQ hν₀ hν₁ hη a).h x y = η.h x y :=
   (rfl)
 
-/-- The restriction of a parametrized cocycle which raises the action by at most `δ` to the
-generators of action `≥ a` and `≥ a + δ`, a parametrized cocycle between the action
+/-- The restriction of a parametrized cocycle which raises the action by at most {lean}`δ` to the
+generators of action $`\ge a` and $`\ge a + \delta`, a parametrized cocycle between the action
 superlevels. -/
 def actionSuperlevel :
     ParametrizedCocycle (ν₀.actionSuperlevel hmP hmQ hν₀ a)
@@ -987,9 +1010,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 namespace TwistingCocycle
 
-/-- **The action short complex.** If the twisted differential does not raise the action, the
-inclusion of the twisted complex on the generators of action `< a` followed by the projection
-onto the twisted complex on the generators of action `≥ a`. -/
+/-- *The action short complex.* If the twisted differential does not raise the action, the
+inclusion of the twisted complex on the generators of action $`< a` followed by the projection
+onto the twisted complex on the generators of action $`\ge a`. -/
 @[expose]
 noncomputable def actionShortComplex :
     ShortComplex (CochainComplex (ModuleCat.{max uP uM} R) ℤ) :=
@@ -1003,9 +1026,9 @@ theorem actionShortComplex_def :
         fun _ ↦ not_lt.symm :=
   (rfl)
 
-/-- **The action filtration gives a short exact sequence.** If the twisted differential does not
-raise the action, the twisted complexes on the generators of action `< a`, on all generators and
-on the generators of action `≥ a` form a short exact sequence. -/
+/-- *The action filtration gives a short exact sequence.* If the twisted differential does not
+raise the action, the twisted complexes on the generators of action $`< a`, on all generators and
+on the generators of action $`\ge a` form a short exact sequence. -/
 theorem actionShortComplex_shortExact : (m.actionShortComplex hm hM a).ShortExact :=
   m.restrictShortComplex_shortExact hM _ _ _ _
 

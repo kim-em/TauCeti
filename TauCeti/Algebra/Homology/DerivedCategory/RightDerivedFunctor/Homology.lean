@@ -11,29 +11,35 @@ public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Basic
 public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 public import TauCeti.CategoryTheory.Abelian.Injective.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of unbounded right derived functors of objects
 
-Let `F : C ⥤ D` be an additive functor between abelian categories, where `C` has injective
-resolutions of objects and K-injective replacements of unbounded complexes. For an object `X` of
-`C`, the K-injective replacement of `X[0]` is an injective resolution of `X`, viewed as a complex
-indexed by `ℤ` (`TauCeti.singleFunctorCompKInjectiveReplacementIso`). Consequently the cohomology
-sheaves of the unbounded right derived functor `F.rightDerivedFunctor` on `X[0]` are the classical
-right derived functors `RⁿF` of Mathlib's `CategoryTheory.Functor.rightDerived`, naturally in `X`:
-`Hⁿ(RF(X[0])) ≅ RⁿF(X)` for every `n : ℕ` (`CategoryTheory.Functor.rightDerivedFunctorHomologyIso`).
+Let $`F \colon C \to D` be an additive functor between abelian categories, where $`C` has injective
+resolutions of objects and K-injective replacements of unbounded complexes. For an object $`X` of
+$`C`, the K-injective replacement of $`X[0]` is an injective resolution of $`X`, viewed as a complex
+indexed by $`\mathbb{Z}` ({forward}`TauCeti.singleFunctorCompKInjectiveReplacementIso`).
+Consequently the cohomology sheaves of the unbounded right derived functor
+{name}`CategoryTheory.Functor.rightDerivedFunctor` of $`F` on $`X[0]` are the classical right
+derived functors $`R^nF` of Mathlib's {name}`CategoryTheory.Functor.rightDerived`, naturally in
+$`X`: $`H^n(RF(X[0])) \cong R^nF(X)` for every $`n : \mathbb{N}`
+({forward}`CategoryTheory.Functor.rightDerivedFunctorHomologyIso`).
 
-The comparison goes through Mathlib's `CategoryTheory.InjectiveResolution.cochainComplex`, the
-extension by zero of an injective resolution along `ComplexShape.embeddingUpNat`, with its
-quasi-isomorphism `CategoryTheory.InjectiveResolution.ι'` from `X[0]`
-(`CategoryTheory.Functor.rightDerivedFunctorHomologyIso_hom_app`). In degree `0`, Mathlib's
-canonical map `F(X) ⟶ R⁰F(X)` is the map induced on `H⁰` by the comparison `F(X)[0] ⟶ RF(X[0])`
-(`toRightDerivedZero_app_eq_homologyFunctor_map_rightDerivedFunctorSingleUnit`).
+The comparison goes through Mathlib's {name}`CategoryTheory.InjectiveResolution.cochainComplex`, the
+extension by zero of an injective resolution along {name}`ComplexShape.embeddingUpNat`, with its
+quasi-isomorphism {name}`CategoryTheory.InjectiveResolution.ι'` from $`X[0]`
+({forward}`CategoryTheory.Functor.rightDerivedFunctorHomologyIso_hom_app`). In degree $`0`,
+Mathlib's canonical map $`F(X) \longrightarrow R^0F(X)` is the map induced on $`H^0` by the
+comparison $`F(X)[0] \longrightarrow RF(X[0])`
+({forward (full := CategoryTheory.Functor.toRightDerivedZero_app_eq_homologyFunctor_map_rightDerivedFunctorSingleUnit)}`toRightDerivedZero_app_eq_homologyFunctor_map_rightDerivedFunctorSingleUnit`).
 
 ## References
 
 * [Stacks Project, Lemma 13.31.7 (Tag 070K)](https://stacks.math.columbia.edu/tag/070K): a right
-  derived functor computed by K-injective complexes takes the value `F(I)` on a K-injective `I`.
+  derived functor computed by K-injective complexes takes the value $`F(I)` on a K-injective $`I`.
 -/
 
 public section
@@ -48,8 +54,9 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasInjectiveResolutions C]
 
 namespace TauCeti
 
-/-- The quasi-isomorphisms `X[0] ⟶ I` into injective resolutions, extended by zero to complexes
-indexed by `ℤ`, as a natural transformation of functors to the homotopy category. -/
+/-- The quasi-isomorphisms $`X[0] \longrightarrow I` into injective resolutions, extended by zero to
+complexes indexed by $`\mathbb{Z}`, as a natural transformation of functors to the homotopy
+category. -/
 def singleToInjectiveResolutions :
     CochainComplex.singleFunctor C 0 ⋙ HomotopyCategory.quotient C (.up ℤ) ⟶
       injectiveResolutions C ⋙ ComplexShape.embeddingUpNat.extendHomotopyFunctor C where
@@ -78,7 +85,7 @@ instance (X : C) : CochainComplex.IsKInjective
 
 variable [HasDerivedCategory.{w} C]
 
-/-- The maps `X[0] ⟶ I` into injective resolutions are quasi-isomorphisms. -/
+/-- The maps $`X[0] \longrightarrow I` into injective resolutions are quasi-isomorphisms. -/
 instance (X : C) : IsIso (Qh.map ((singleToInjectiveResolutions (C := C)).app X)) :=
   (isIso_Qh_map_iff _).2 ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2
     (inferInstanceAs (QuasiIso (injectiveResolution X).ι')))
@@ -89,9 +96,9 @@ instance : IsIso (whiskerRight (singleToInjectiveResolutions (C := C)) Qh) :=
   NatIso.isIso_of_isIso_app _
 
 variable (C) in
-/-- In the derived category, an object `X` placed in degree `0` is identified with its injective
-resolution, extended by zero to a complex indexed by `ℤ`, naturally in `X`, through the
-quasi-isomorphism `X[0] ⟶ I`. -/
+/-- In the derived category, an object $`X` placed in degree $`0` is identified with its injective
+resolution, extended by zero to a complex indexed by $`\mathbb{Z}`, naturally in $`X`, through the
+quasi-isomorphism $`X[0] \longrightarrow I`. -/
 def singleFunctorIsoInjectiveResolutionsCompQh :
     singleFunctor C 0 ≅
       (injectiveResolutions C ⋙ ComplexShape.embeddingUpNat.extendHomotopyFunctor C) ⋙ Qh :=
@@ -116,9 +123,9 @@ instance : IsIso (whiskerLeft
   NatIso.isIso_of_isIso_app _
 
 variable (C) in
-/-- The K-injective replacement of an object `X` placed in degree `0` is an injective resolution of
-`X`, extended by zero to a complex indexed by `ℤ`: this holds naturally in `X`, in the homotopy
-category. -/
+/-- The K-injective replacement of an object $`X` placed in degree $`0` is an injective resolution
+of $`X`, extended by zero to a complex indexed by $`\mathbb{Z}`: this holds naturally in $`X`, in
+the homotopy category. -/
 def singleFunctorCompKInjectiveReplacementIso :
     singleFunctor C 0 ⋙ kInjectiveReplacement C ≅
       injectiveResolutions C ⋙ ComplexShape.embeddingUpNat.extendHomotopyFunctor C :=
@@ -134,9 +141,9 @@ section
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
   (F : C ⥤ D) [F.Additive]
 
-/-- The cohomology in the derived category of `F` applied to the injective resolution of `X`,
-extended by zero to a complex indexed by `ℤ`, is the classical right derived functor `RⁿF(X)`,
-naturally in `X`. -/
+/-- The cohomology in the derived category of {lean}`F` applied to the injective resolution of $`X`,
+extended by zero to a complex indexed by $`\mathbb{Z}`, is the classical right derived functor
+$`R^nF(X)`, naturally in $`X`. -/
 def extendInjectiveResolutionsHomologyIso (n : ℕ) :
     injectiveResolutions C ⋙ ComplexShape.embeddingUpNat.extendHomotopyFunctor C ⋙
       F.mapHomotopyCategory _ ⋙ Qh ⋙ homologyFunctor D n ≅ F.rightDerived n :=
@@ -148,9 +155,9 @@ def extendInjectiveResolutionsHomologyIso (n : ℕ) :
         isoWhiskerLeft (F.mapHomotopyCategory _)
           (ComplexShape.embeddingUpNat.extendHomotopyFunctorCompHomologyFunctorIso D (j := n) rfl))
 
-/-- The identification of `Hⁿ(F(I))` with `RⁿF(X)` is the composite of the comparisons of
+/-- The identification of $`H^n(F(I))` with $`R^nF(X)` is the composite of the comparisons of
 cohomology in the derived category, in the homotopy category and along the extension of complexes
-indexed by `ℕ` to complexes indexed by `ℤ`. -/
+indexed by $`\mathbb{N}` to complexes indexed by $`\mathbb{Z}`. -/
 lemma extendInjectiveResolutionsHomologyIso_hom_app (n : ℕ) (X : C) :
     (F.extendInjectiveResolutionsHomologyIso n).hom.app X =
       (homologyFunctorFactorsh D n).hom.app _ ≫
@@ -169,7 +176,7 @@ variable [HasDerivedCategory.{w} C] [TauCeti.HasKInjectiveResolutions C]
   (F : C ⥤ D) [F.Additive]
 
 /-- The total right derived functor of an additive functor sends an object placed in degree
-zero to a complex in `D^{≥0}`: its cohomology vanishes in negative degrees. -/
+zero to a complex in $`D^{\ge0}`: its cohomology vanishes in negative degrees. -/
 lemma isGE_rightDerivedFunctor_obj_singleFunctor_obj (X : C) :
     (F.rightDerivedFunctor.obj ((singleFunctor C 0).obj X)).IsGE 0 := by
   let I := (injectiveResolution X).cochainComplex
@@ -179,8 +186,8 @@ lemma isGE_rightDerivedFunctor_obj_singleFunctor_obj (X : C) :
   exact TStructure.t.isGE_of_iso
     (F.rightDerivedFunctor.mapIso e ≪≫ F.rightDerivedFunctorObjIso I).symm 0
 
-/-- The cohomology of the unbounded right derived functor `RF` on an object `X` placed in degree
-`0` is the classical right derived functor: `Hⁿ(RF(X[0])) ≅ RⁿF(X)`, naturally in `X`. -/
+/-- The cohomology of the unbounded right derived functor $`RF` on an object $`X` placed in degree
+$`0` is the classical right derived functor: $`H^n(RF(X[0])) \cong R^nF(X)`, naturally in $`X`. -/
 def rightDerivedFunctorHomologyIso (n : ℕ) :
     singleFunctor C 0 ⋙ F.rightDerivedFunctor ⋙ homologyFunctor D n ≅ F.rightDerived n :=
   isoWhiskerLeft (singleFunctor C 0)
@@ -189,11 +196,11 @@ def rightDerivedFunctorHomologyIso (n : ℕ) :
       (F.mapHomotopyCategory _ ⋙ Qh ⋙ homologyFunctor D n) ≪≫
     F.extendInjectiveResolutionsHomologyIso n
 
-/-- The identification `Hⁿ(RF(X[0])) ≅ RⁿF(X)` is the map induced on `Hⁿ` by the identification
-of the K-injective replacement of `X[0]` with the injective resolution of `X`
-(`TauCeti.singleFunctorCompKInjectiveReplacementIso`), followed by the comparisons of cohomology
-in the derived category, in the homotopy category and along the extension of complexes indexed
-by `ℕ` to complexes indexed by `ℤ`. -/
+/-- The identification $`H^n(RF(X[0])) \cong R^nF(X)` is the map induced on $`H^n` by the
+identification of the K-injective replacement of $`X[0]` with the injective resolution of {lean}`X`
+({name}`TauCeti.singleFunctorCompKInjectiveReplacementIso`), followed by the comparisons of
+cohomology in the derived category, in the homotopy category and along the extension of complexes
+indexed by $`\mathbb{N}` to complexes indexed by $`\mathbb{Z}`. -/
 lemma rightDerivedFunctorHomologyIso_hom_app (n : ℕ) (X : C) :
     (F.rightDerivedFunctorHomologyIso n).hom.app X =
       (homologyFunctor D n).map
@@ -215,9 +222,9 @@ lemma rightDerivedFunctorHomologyIso_hom_app (n : ℕ) (X : C) :
   -- by definition of whiskering and of `Functor.comp`.
   rfl
 
-/-- The comparison `F(X)[0] ⟶ RF(X[0])`, followed by `RF` applied to the quasi-isomorphism
-`X[0] ⟶ I` into the injective resolution of `X`, is `F` applied to that quasi-isomorphism followed
-by the comparison `F(I) ⟶ RF(I)`. -/
+/-- The comparison $`F(X)[0] \longrightarrow RF(X[0])`, followed by $`RF` applied to the
+quasi-isomorphism $`X[0] \longrightarrow I` into the injective resolution of {lean}`X`, is {lean}`F`
+applied to that quasi-isomorphism followed by the comparison $`F(I) \longrightarrow RF(I)`. -/
 private lemma rightDerivedFunctorSingleUnit_app_comp_map_ι' (X : C) :
     (F.rightDerivedFunctorSingleUnit 0).app X ≫
       F.rightDerivedFunctor.map ((singleFunctorIsoCompQ C 0).hom.app X ≫
@@ -239,9 +246,10 @@ private lemma rightDerivedFunctorSingleUnit_app_comp_map_ι' (X : C) :
   rw [← h, Functor.map_comp, Functor.map_comp, Category.assoc]
   simp only [mapHomotopyCategory_map]
 
-/-- Through the identification of the K-injective replacement of `X[0]` with the injective
-resolution `I` of `X`, the map induced on `H⁰` by the comparison `F(X)[0] ⟶ RF(X[0])` is induced
-by `F` applied to the quasi-isomorphism `X[0] ⟶ I`. -/
+/-- Through the identification of the K-injective replacement of $`X[0]` with the injective
+resolution $`I` of {lean}`X`, the map induced on $`H^0` by the comparison
+$`F(X)[0] \longrightarrow RF(X[0])` is induced by {lean}`F` applied to the quasi-isomorphism
+$`X[0] \longrightarrow I`. -/
 private lemma homologyFunctor_map_rightDerivedFunctorSingleUnit_app_comp (X : C) :
     (homologyFunctor D 0).map ((F.rightDerivedFunctorSingleUnit 0).app X) ≫
       (homologyFunctor D 0).map
@@ -305,9 +313,10 @@ private lemma homologyFunctor_map_rightDerivedFunctorSingleUnit_app_comp (X : C)
   -- remaining intermediate object with the class of `I.cochainComplex`.
   rfl
 
-/-- Mathlib's canonical map `F(X) ⟶ R⁰F(X)` (`CategoryTheory.Functor.toRightDerivedZero`) is the
-map induced on `H⁰` by the comparison `F(X)[0] ⟶ RF(X[0])`, read through the identifications
-`H⁰(F(X)[0]) ≅ F(X)` and `H⁰(RF(X[0])) ≅ R⁰F(X)` (`rightDerivedFunctorHomologyIso`). -/
+/-- Mathlib's canonical map $`F(X) \longrightarrow R^0F(X)`
+({name}`CategoryTheory.Functor.toRightDerivedZero`) is the map induced on $`H^0` by the comparison
+$`F(X)[0] \longrightarrow RF(X[0])`, read through the identifications $`H^0(F(X)[0]) \cong F(X)` and
+$`H^0(RF(X[0])) \cong R^0F(X)` ({name}`rightDerivedFunctorHomologyIso`). -/
 theorem toRightDerivedZero_app_eq_homologyFunctor_map_rightDerivedFunctorSingleUnit (X : C) :
     F.toRightDerivedZero.app X =
       (singleFunctorCompHomologyFunctorIso D 0).inv.app (F.obj X) ≫

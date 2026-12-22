@@ -16,64 +16,68 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Gauge transformations of `A∞` structures
+# Gauge transformations of $`A_\infty` structures
 
-An `A∞` structure on a graded module $`A` is a degree-one square-zero coderivation $`b` of the
-reduced bar construction `Tᶜ(sA)`. Conjugating it by a degree-zero coalgebra automorphism $`F` of
-`Tᶜ(sA)` gives another one, $`F^{-1} \circ b \circ F`, and $`F` becomes an `A∞` isomorphism from the
-new structure to the old. More generally, an isomorphism of reduced bar constructions
-`e : Tᶜ(sA) ≃ Tᶜ(sB)` pulls an `A∞` structure on $`B` back to one on $`A`
-({forward}`TauCeti.AInfinityAlgebra.comapBarEquiv`).
+An $`A_\infty` structure on a graded module $`A` is a degree-one square-zero coderivation $`b` of
+the reduced bar construction $`T^c(sA)`. Conjugating it by a degree-zero coalgebra automorphism $`F`
+of $`T^c(sA)` gives another one, $`F^{-1} \circ b \circ F`, and $`F` becomes an $`A_\infty`
+isomorphism from the new structure to the old. More generally, an isomorphism of reduced bar
+constructions $`e : T^c(sA) \simeq T^c(sB)` pulls an $`A_\infty` structure on $`B` back to one on
+$`A` ({forward}`TauCeti.AInfinityAlgebra.comapBarEquiv`).
 
 A *gauge transformation* uses the coalgebra automorphism whose Taylor components are those of the
 identity perturbed by a degree-zero suspended Hochschild cochain $`\varphi` without unary component
 ({forward}`TauCeti.AInfinityAlgebra.gauge`). If $`\varphi` vanishes on the words of length at most
 $`e`, the new Taylor map $`m'` differs from the old one $`m` on the words of length at most
-`2 e + 1` only through the Hochschild differential `δφ = [m, φ]`:
+$`2 e + 1` only through the Hochschild differential $`\delta\varphi = [m, \varphi]`:
 
 ```
 m' = m + δφ - φ{δφ}   on words of length at most 2 e + 1,
 m' = m + δφ           on words of length at most 2 e.
 ```
 
-For a minimal `A∞` algebra the correction `φ{δφ}` vanishes, $`m'` agrees with $`m` on the words of
-length at most $`e + 1`, and `m' = m + δφ` on the words of length at most `2 e + 1`. This is the
-inductive step of Kadeishvili's obstruction theory: if the operations $`m_3, \ldots, m_{n-1}` of a
-minimal `A∞` algebra vanish and $`m_n` is a Hochschild coboundary `-δφ` for a cochain $`\varphi` of
-arity $`n - 1`, then the gauge transformation by $`\varphi` keeps $`m_3, \ldots, m_{n-1}` zero and
-kills $`m_n`, and it is `A∞` isomorphic to the original algebra through a morphism whose linear part
-is the identity.
+For a minimal $`A_\infty` algebra the correction $`\varphi\{\delta\varphi\}` vanishes, $`m'` agrees
+with $`m` on the words of length at most $`e + 1`, and $`m' = m + \delta\varphi` on the words of
+length at most $`2 e + 1`. This is the inductive step of Kadeishvili's obstruction theory: if the
+operations $`m_3, \ldots, m_{n-1}` of a minimal $`A_\infty` algebra vanish and $`m_n` is a
+Hochschild coboundary $`-\delta\varphi` for a cochain $`\varphi` of arity $`n - 1`, then the gauge
+transformation by $`\varphi` keeps $`m_3, \ldots, m_{n-1}` zero and kills $`m_n`, and it is
+$`A_\infty` isomorphic to the original algebra through a morphism whose linear part is the identity.
 
 Over a $`\mathbb{Q}`-algebra a degree-zero Hochschild *cocycle* $`\varphi` without unary component
-also integrates to an `A∞` automorphism of the structure itself
-({forward}`TauCeti.AInfinityAlgebra.expHom`). Since `δφ = [m, φ]` is the letter component of the
-commutator of the bar differential $`b` with the coderivation $`D` of $`\varphi`, the cocycle
-condition says that $`b` and $`D` commute, so $`b` commutes with the exponential
-`exp D = ∑ Dʳ / r!`, which is a coalgebra automorphism fixing every letter
-({name}`TauCeti.ReducedTensorWords.expCoderiv`). Its Taylor map is `letter + φ` on the words on
-which $`D \circ D` vanishes.
+also integrates to an $`A_\infty` automorphism of the structure itself
+({forward}`TauCeti.AInfinityAlgebra.expHom`). Since $`\delta\varphi = [m, \varphi]` is the letter
+component of the commutator of the bar differential $`b` with the coderivation $`D` of $`\varphi`,
+the cocycle condition says that $`b` and $`D` commute, so $`b` commutes with the exponential
+$`\exp D = \sum D^r / r!`, which is a coalgebra automorphism fixing every letter
+({name}`TauCeti.ReducedTensorWords.expCoderiv`). Its Taylor map is
+{forward_lean (ns := TauCeti.ReducedTensorWords)}`letter + φ` on the words on which $`D \circ D`
+vanishes.
 
 ## Main definitions
 
-* {forward}`TauCeti.AInfinityAlgebra.comapBarEquiv`: the `A∞` structure pulled back along a
+* {forward}`TauCeti.AInfinityAlgebra.comapBarEquiv`: the $`A_\infty` structure pulled back along a
   degree-zero isomorphism of reduced bar constructions, and
-  {forward}`TauCeti.AInfinityAlgebra.comapBarEquivHom` the resulting `A∞` isomorphism.
-* {forward}`TauCeti.AInfinityAlgebra.gauge`: the gauge transformation of an `A∞` structure by a
-  degree-zero cochain without unary component, and {forward}`TauCeti.AInfinityAlgebra.gaugeHom` the
-  `A∞` isomorphism to the original structure, with linear part the identity.
-* {forward}`TauCeti.AInfinityAlgebra.expHom`: over a $`\mathbb{Q}`-algebra, the `A∞` automorphism
-  whose bar map is the exponential of the coderivation of a degree-zero Hochschild cocycle without
-  unary component.
+  {forward}`TauCeti.AInfinityAlgebra.comapBarEquivHom` the resulting $`A_\infty` isomorphism.
+* {forward}`TauCeti.AInfinityAlgebra.gauge`: the gauge transformation of an $`A_\infty` structure by
+  a degree-zero cochain without unary component, and {forward}`TauCeti.AInfinityAlgebra.gaugeHom`
+  the $`A_\infty` isomorphism to the original structure, with linear part the identity.
+* {forward}`TauCeti.AInfinityAlgebra.expHom`: over a $`\mathbb{Q}`-algebra, the $`A_\infty`
+  automorphism whose bar map is the exponential of the coderivation of a degree-zero Hochschild
+  cocycle without unary component.
 
 ## Main results
 
 * {forward}`TauCeti.AInfinityAlgebra.isIso_comapBarEquivHom` and
-  {forward}`TauCeti.AInfinityAlgebra.isIso_gaugeHom`: both morphisms are `A∞` isomorphisms.
+  {forward}`TauCeti.AInfinityAlgebra.isIso_gaugeHom`: both morphisms are $`A_\infty` isomorphisms.
 * {forward}`TauCeti.AInfinityHom.taylor_eq_taylor_comp_coalgHom_sub_brace`: the morphism equation of
-  an `A∞` morphism with Taylor map `letter + ψ`, in the form `m_𝒜 = m_ℋ ∘ F - ψ{m_𝒜}`, and
+  an $`A_\infty` morphism with Taylor map
+  {forward_lean (ns := TauCeti.ReducedTensorWords)}`letter + ψ`, in the form
+  $`m_{\mathcal{A}} = m_{\mathcal{H}} \circ F - \psi\{m_{\mathcal{A}}\}`, and
   {forward}`TauCeti.AInfinityHom.taylor_sub_taylor_apply_eq_hochschildDifferential`: to first order,
-  `m_𝒜 - m_ℋ = δψ` on short words.
-* {forward}`TauCeti.AInfinityAlgebra.taylor_gauge`: the recursive formula `m' = m ∘ F - φ{m'}`.
+  $`m_{\mathcal{A}} - m_{\mathcal{H}} = \delta\psi` on short words.
+* {forward}`TauCeti.AInfinityAlgebra.taylor_gauge`: the recursive formula
+  $`m' = m \circ F - \varphi\{m'\}`.
 * {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_apply_eq_zero_of_mem_filtration`: the
   Hochschild differential of a cochain vanishing on the words of length at most $`e` vanishes on
   them; for a minimal algebra it vanishes on the words of length at most $`e + 1`
@@ -84,17 +88,17 @@ which $`D \circ D` vanishes.
 * {forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_of_mem_filtration`,
   {forward}`TauCeti.AInfinityAlgebra.IsMinimal.m_gauge_of_le` and
   {forward}`TauCeti.AInfinityAlgebra.IsMinimal.isMinimal_gauge`: for a minimal algebra, the gauge
-  transformation adds `δφ` on the words of length at most `2 e + 1`, keeps the operations of
-  arity at most $`e + 1`, and is minimal.
+  transformation adds $`\delta\varphi` on the words of length at most $`2 e + 1`, keeps the
+  operations of arity at most $`e + 1`, and is minimal.
 * {forward}`TauCeti.AInfinityAlgebra.commute_barDifferential_coderiv`: the coderivation of a
   degree-zero Hochschild cocycle commutes with the bar differential, and
-  {forward}`TauCeti.AInfinityAlgebra.isIso_expHom`: its exponential is an `A∞` automorphism.
+  {forward}`TauCeti.AInfinityAlgebra.isIso_expHom`: its exponential is an $`A_\infty` automorphism.
 * {forward}`TauCeti.AInfinityAlgebra.taylor_expHom_apply_of_mem_filtration`: if the cocycle
   $`\varphi` vanishes on the words of length at most $`e`, the Taylor map of its exponential is
-  `letter + φ` on the words of length at most `2 e`, and
-  {forward}`TauCeti.AInfinityAlgebra.taylor_expHom_comp_apply_of_mem_filtration`: following a
-  morphism with linear part the identity by the exponential of $`\varphi` adds $`\varphi` to its
-  Taylor map on the words of length at most $`e + 1`.
+  {forward_lean (ns := TauCeti.ReducedTensorWords)}`letter + φ` on the words of length at most
+  $`2 e`, and {forward}`TauCeti.AInfinityAlgebra.taylor_expHom_comp_apply_of_mem_filtration`:
+  following a morphism with linear part the identity by the exponential of $`\varphi` adds
+  $`\varphi` to its Taylor map on the words of length at most $`e + 1`.
 
 ## References
 
@@ -119,8 +123,8 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   {𝒜 ℋ : AInfinityAlgebra R A}
 
 /-- If {lean}`ψ` vanishes on the words of length at most {lean}`e` and {lean}`𝒜` agrees with
-{lean}`ℋ` on the words of length at most {lean}`k`, then `ψ{m_𝒜}` agrees with `ψ{m_ℋ}` on the words
-of length at most $`e + k`. -/
+{lean}`ℋ` on the words of length at most {lean}`k`, then $`\psi\{m_{\mathcal{A}}\}` agrees with
+$`\psi\{m_{\mathcal{H}}\}` on the words of length at most $`e + k`. -/
 theorem brace_taylor_apply_eq_of_mem_filtration {ψ : ReducedTensorWords R A →ₗ[R] A}
     {e k : ℕ} (hψ : ∀ z ∈ filtration R A e, ψ z = 0)
     (h : ∀ z ∈ filtration R A k, 𝒜.taylor z = ℋ.taylor z) {z : ReducedTensorWords R A}
@@ -141,9 +145,10 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   {𝒜 ℋ : AInfinityAlgebra R A}
 
 /-- *The morphism equation in gauge form.* Let $`f : \mathcal{A} \longrightarrow \mathcal{H}` be an
-`A∞` morphism between structures with the same grading, with Taylor map {forward_lean}`letter + ψ`.
-Then the Taylor map of {lean}`𝒜` satisfies `m_𝒜 = m_ℋ ∘ F - ψ{m_𝒜}`, for $`F` the coalgebra map with
-Taylor components {forward_lean}`letter + ψ`. -/
+$`A_\infty` morphism between structures with the same grading, with Taylor map
+{forward_lean}`letter + ψ`. Then the Taylor map of {lean}`𝒜` satisfies
+$`m_{\mathcal{A}} = m_{\mathcal{H}} \circ F - \psi\{m_{\mathcal{A}}\}`, for $`F` the coalgebra map
+with Taylor components {forward_lean}`letter + ψ`. -/
 theorem taylor_eq_taylor_comp_coalgHom_sub_brace (f : AInfinityHom 𝒜 ℋ)
     (hG : 𝒜.grading = ℋ.grading) {ψ : ReducedTensorWords R A →ₗ[R] A}
     (hf : f.taylor = letter R A + ψ) :
@@ -155,12 +160,13 @@ theorem taylor_eq_taylor_comp_coalgHom_sub_brace (f : AInfinityHom 𝒜 ℋ)
   rw [h, brace_def, add_sub_cancel_right]
 
 /-- *The morphism equation to first order.* Let $`f : \mathcal{A} \longrightarrow \mathcal{H}` be an
-`A∞` morphism between structures with the same grading whose Taylor map is {name}`letter` on the
-words of length at most {lean}`e`, and let {lean}`𝒜` agree with {lean}`ℋ` on the words of length at
-most {lean}`j`. Then on the words of length at most {lean}`k`, for $`k \le 2 e + 1` and
+$`A_\infty` morphism between structures with the same grading whose Taylor map is {name}`letter` on
+the words of length at most {lean}`e`, and let {lean}`𝒜` agree with {lean}`ℋ` on the words of length
+at most {lean}`j`. Then on the words of length at most {lean}`k`, for $`k \le 2 e + 1` and
 $`k \le e + j`, the difference $`m_{\mathcal{A}} - m_{\mathcal{H}}` is the Hochschild differential
-of `ψ = f.taylor - letter`: there the morphism equation `m_𝒜 = m_ℋ ∘ F - ψ{m_𝒜}` involves $`\psi`
-only once. -/
+of $`\psi` = {lean}`f.taylor - letter R A`: there the morphism equation
+$`m_{\mathcal{A}} = m_{\mathcal{H}} \circ F - \psi\{m_{\mathcal{A}}\}` involves $`\psi` only once.
+-/
 theorem taylor_sub_taylor_apply_eq_hochschildDifferential (f : AInfinityHom 𝒜 ℋ)
     (hG : 𝒜.grading = ℋ.grading) {e j k : ℕ} (hk : k ≤ 2 * e + 1) (hkj : k ≤ e + j)
     (hf : ∀ z ∈ filtration R A e, f.taylor z = letter R A z)
@@ -178,7 +184,7 @@ theorem taylor_sub_taylor_apply_eq_hochschildDifferential (f : AInfinityHom 𝒜
   rw [AInfinityAlgebra.hochschildDifferential_zero_apply, key]
   abel
 
-/-- The Taylor map of an `A∞` morphism between structures with the same grading differs from
+/-- The Taylor map of an $`A_\infty` morphism between structures with the same grading differs from
 {name}`letter` by a cochain of degree zero. -/
 theorem isHomogeneous_taylor_sub_letter (f : AInfinityHom 𝒜 ℋ)
     (hG : 𝒜.grading = ℋ.grading) :
@@ -236,8 +242,8 @@ private theorem gradedCoderiv_letter_comp_symm_comp_barDifferential_comp :
     (isGradedCoderivation_symm_comp_barDifferential_comp ℬ G e he he₀)
     (letter_comp_gradedCoderiv _ _ _)
 
-/-- The `A∞` structure on {lean}`A` pulled back from {lean}`ℬ` along a degree-zero isomorphism
-`e : Tᶜ(sA) ≃ Tᶜ(sB)` of reduced bar constructions: its bar differential is
+/-- The $`A_\infty` structure on {lean}`A` pulled back from {lean}`ℬ` along a degree-zero
+isomorphism $`e : T^c(sA) \simeq T^c(sB)` of reduced bar constructions: its bar differential is
 $`e^{-1} \circ b \circ e`, for the bar differential $`b` of {lean}`ℬ`. -/
 noncomputable def comapBarEquiv : AInfinityAlgebra R A :=
   ofTaylor G (letter R A ∘ₗ e.symm.toLinearMap ∘ₗ ℬ.barDifferential ∘ₗ e.toLinearMap)
@@ -267,8 +273,8 @@ theorem barDifferential_comapBarEquiv :
   rw [barDifferential_def, comapBarEquiv_grading, taylor_comapBarEquiv,
     gradedCoderiv_letter_comp_symm_comp_barDifferential_comp ℬ G e he he₀]
 
-/-- The isomorphism of bar constructions along which an `A∞` structure is pulled back, as an
-`A∞` morphism from the pulled-back structure. -/
+/-- The isomorphism of bar constructions along which an $`A_\infty` structure is pulled back, as an
+$`A_\infty` morphism from the pulled-back structure. -/
 noncomputable def comapBarEquivHom : AInfinityHom (ℬ.comapBarEquiv G e he he₀) ℬ where
   barMap := e.toLinearMap
   isCoalgHom_barMap := he
@@ -284,7 +290,7 @@ noncomputable def comapBarEquivHom : AInfinityHom (ℬ.comapBarEquiv G e he he�
 theorem barMap_comapBarEquivHom :
     (ℬ.comapBarEquivHom G e he he₀).barMap = e.toLinearMap := (rfl)
 
-/-- The pulled-back structure is `A∞` isomorphic to the original one. -/
+/-- The pulled-back structure is $`A_\infty` isomorphic to the original one. -/
 theorem isIso_comapBarEquivHom : (ℬ.comapBarEquivHom G e he he₀).IsIso := by
   refine AInfinityHom.isIso_of_linearPart_bijective _ ?_
   have h : (ℬ.comapBarEquivHom G e he he₀).linearPart =
@@ -330,8 +336,8 @@ private theorem coe_gaugeBarEquiv :
   LinearMap.ext fun _ ↦ LinearEquiv.ofBijective_apply _ _
 
 /-- The *gauge transformation* of {lean}`𝒜` by a degree-zero suspended cochain {lean}`φ` without
-unary component: the `A∞` structure pulled back along the coalgebra automorphism $`F` of `Tᶜ(sA)`
-with Taylor components {forward_lean}`letter + φ`, whose bar differential is
+unary component: the $`A_\infty` structure pulled back along the coalgebra automorphism $`F` of
+$`T^c(sA)` with Taylor components {forward_lean}`letter + φ`, whose bar differential is
 $`F^{-1} \circ b \circ F`. -/
 noncomputable def gauge : AInfinityAlgebra R A :=
   𝒜.comapBarEquiv 𝒜.grading (gaugeBarEquiv φ hφ₁)
@@ -342,7 +348,7 @@ noncomputable def gauge : AInfinityAlgebra R A :=
 theorem gauge_grading : (𝒜.gauge φ hφ hφ₁).grading = 𝒜.grading := by
   rw [gauge, comapBarEquiv_grading]
 
-/-- The coalgebra automorphism defining a gauge transformation, as an `A∞` morphism from the
+/-- The coalgebra automorphism defining a gauge transformation, as an $`A_\infty` morphism from the
 gauge-transformed structure to the original one. -/
 noncomputable def gaugeHom : AInfinityHom (𝒜.gauge φ hφ hφ₁) 𝒜 :=
   𝒜.comapBarEquivHom _ _ _ _
@@ -366,12 +372,12 @@ theorem linearPart_gaugeHom : (𝒜.gaugeHom φ hφ hφ₁).linearPart = LinearM
   rw [AInfinityHom.linearPart_apply, taylor_gaugeHom, LinearMap.add_apply, letter_ofLetter, ha,
     add_zero, LinearMap.id_apply]
 
-/-- *A gauge transformation is `A∞` isomorphic to the original structure.* -/
+/-- *A gauge transformation is $`A_\infty` isomorphic to the original structure.* -/
 theorem isIso_gaugeHom : (𝒜.gaugeHom φ hφ hφ₁).IsIso :=
   𝒜.isIso_comapBarEquivHom _ _ _ _
 
-/-- The Taylor map $`m'` of a gauge transformation satisfies `m' = m ∘ F - φ{m'}`, for {name}`m` the
-Taylor map of {lean}`𝒜` and $`F` the coalgebra automorphism with Taylor components
+/-- The Taylor map $`m'` of a gauge transformation satisfies $`m' = m \circ F - \varphi\{m'\}`, for
+{name}`m` the Taylor map of {lean}`𝒜` and $`F` the coalgebra automorphism with Taylor components
 {forward_lean}`letter + φ`. -/
 theorem taylor_gauge :
     (𝒜.gauge φ hφ hφ₁).taylor =
@@ -395,8 +401,8 @@ theorem hochschildDifferential_apply_eq_zero_of_mem_filtration (q : ℤ) {e : �
     brace_apply_eq_zero_of_mem_filtration _ _ hφe (apply_eq_zero_of_mem_filtration_zero R A _)
       (by rwa [add_zero]), smul_zero, sub_zero]
 
-/-- On the words of length at most `2 e + 1`, the difference $`h = m' - m` of the Taylor maps
-satisfies `h = δφ - φ{h}`. -/
+/-- On the words of length at most $`2 e + 1`, the difference $`h = m' - m` of the Taylor maps
+satisfies $`h = \delta\varphi - \varphi\{h\}`. -/
 private theorem taylor_gauge_sub_apply {e : ℕ} (hφe : ∀ z ∈ filtration R A e, φ z = 0)
     {z : ReducedTensorWords R A} (hz : z ∈ filtration R A (2 * e + 1)) :
     (𝒜.gauge φ hφ hφ₁).taylor z - 𝒜.taylor z =
@@ -423,9 +429,9 @@ private theorem taylor_gauge_apply_of_mem_filtration_self {e : ℕ}
       (by rwa [add_zero]), sub_zero, sub_eq_zero] at h
   exact h
 
-/-- *The gauge transformation on words of length at most `2 e`.* If {lean}`φ` vanishes on the words
-of length at most {lean}`e`, the gauge transformation adds the Hochschild differential `δφ = [m, φ]`
-to the Taylor map on the words of length at most `2 e`. -/
+/-- *The gauge transformation on words of length at most $`2 e`.* If {lean}`φ` vanishes on the words
+of length at most {lean}`e`, the gauge transformation adds the Hochschild differential
+$`\delta\varphi = [m, \varphi]` to the Taylor map on the words of length at most $`2 e`. -/
 theorem taylor_gauge_apply_of_mem_filtration_two_mul {e : ℕ}
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A (2 * e)) :
@@ -438,7 +444,7 @@ theorem taylor_gauge_apply_of_mem_filtration_two_mul {e : ℕ}
       (by rwa [← two_mul]), sub_zero, sub_eq_iff_eq_add'] at h
   exact h
 
-/-- The gauge transformation on words of length at most `2 e + 1`, for $`e \ge 1`. -/
+/-- The gauge transformation on words of length at most $`2 e + 1`, for $`e \ge 1`. -/
 private theorem taylor_gauge_apply_of_mem_filtration_two_mul_add_one_of_one_le {e : ℕ}
     (he : 1 ≤ e)
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {z : ReducedTensorWords R A}
@@ -465,10 +471,10 @@ private theorem taylor_gauge_apply_of_mem_filtration_two_mul_add_one_of_one_le {
   rw [h]
   abel
 
-/-- *The gauge transformation on words of length at most `2 e + 1`.*  If {lean}`φ` vanishes on the
+/-- *The gauge transformation on words of length at most $`2 e + 1`.* If {lean}`φ` vanishes on the
 words of length at most {lean}`e`, the gauge transformation changes the Taylor map {name}`m` to
-`m + δφ - φ{δφ}` on the words of length at most `2 e + 1`, where `δφ = [m, φ]` is the Hochschild
-differential. -/
+$`m + \delta\varphi - \varphi\{\delta\varphi\}` on the words of length at most $`2 e + 1`, where
+$`\delta\varphi = [m, \varphi]` is the Hochschild differential. -/
 theorem taylor_gauge_apply_of_mem_filtration_two_mul_add_one {e : ℕ}
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A (2 * e + 1)) :
@@ -484,13 +490,13 @@ theorem taylor_gauge_apply_of_mem_filtration_two_mul_add_one {e : ℕ}
 
 /-! ### Gauge transformations of minimal algebras -/
 
-/-- The Taylor map of a minimal `A∞` algebra vanishes on single letters. -/
+/-- The Taylor map of a minimal $`A_\infty` algebra vanishes on single letters. -/
 theorem IsMinimal.taylor_apply_eq_zero_of_mem_filtration_one (h𝒜 : 𝒜.IsMinimal) :
     ∀ z ∈ filtration R A 1, 𝒜.taylor z = 0 :=
   apply_eq_zero_of_mem_filtration_one R A (𝒜.taylor_comp_ofLetter.trans ((isMinimal_def 𝒜).1 h𝒜))
 
-/-- For a minimal `A∞` algebra, the Hochschild differential of a cochain vanishing on the words of
-length at most {lean}`e` vanishes on the words of length at most $`e + 1`. -/
+/-- For a minimal $`A_\infty` algebra, the Hochschild differential of a cochain vanishing on the
+words of length at most {lean}`e` vanishes on the words of length at most $`e + 1`. -/
 theorem IsMinimal.hochschildDifferential_apply_eq_zero_of_mem_filtration_add_one
     (h𝒜 : 𝒜.IsMinimal) (q : ℤ) {e : ℕ} (hφe : ∀ z ∈ filtration R A e, φ z = 0)
     {z : ReducedTensorWords R A} (hz : z ∈ filtration R A (e + 1)) :
@@ -503,7 +509,7 @@ theorem IsMinimal.hochschildDifferential_apply_eq_zero_of_mem_filtration_add_one
 
 /-- *The gauge transformation of a minimal algebra.* If {lean}`𝒜` is minimal and {lean}`φ` vanishes
 on the words of length at most {lean}`e`, the gauge transformation adds the Hochschild differential
-`δφ = [m, φ]` to the Taylor map on the words of length at most `2 e + 1`. -/
+$`\delta\varphi = [m, \varphi]` to the Taylor map on the words of length at most $`2 e + 1`. -/
 theorem IsMinimal.taylor_gauge_apply_of_mem_filtration (h𝒜 : 𝒜.IsMinimal) {e : ℕ}
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A (2 * e + 1)) :
@@ -513,23 +519,23 @@ theorem IsMinimal.taylor_gauge_apply_of_mem_filtration (h𝒜 : 𝒜.IsMinimal) 
       (fun w hw ↦ h𝒜.hochschildDifferential_apply_eq_zero_of_mem_filtration_add_one 0 hφe hw)
       (by rwa [← add_assoc, ← two_mul]), sub_zero]
 
-/-- For a minimal `A∞` algebra, a gauge transformation by a cochain vanishing on the words of length
-at most {lean}`e` does not change the Taylor map on the words of length at most $`e + 1`. -/
+/-- For a minimal $`A_\infty` algebra, a gauge transformation by a cochain vanishing on the words of
+length at most {lean}`e` does not change the Taylor map on the words of length at most $`e + 1`. -/
 theorem IsMinimal.taylor_gauge_apply_of_mem_filtration_add_one (h𝒜 : 𝒜.IsMinimal) {e : ℕ}
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A (e + 1)) : (𝒜.gauge φ hφ hφ₁).taylor z = 𝒜.taylor z := by
   rw [h𝒜.taylor_gauge_apply_of_mem_filtration hφ hφ₁ hφe (filtration_monotone R A (by omega) hz),
     h𝒜.hochschildDifferential_apply_eq_zero_of_mem_filtration_add_one 0 hφe hz, add_zero]
 
-/-- For a minimal `A∞` algebra, a gauge transformation by a cochain vanishing on the words of length
-at most {lean}`e` does not change the operations of arity at most $`e + 1`. -/
+/-- For a minimal $`A_\infty` algebra, a gauge transformation by a cochain vanishing on the words of
+length at most {lean}`e` does not change the operations of arity at most $`e + 1`. -/
 theorem IsMinimal.m_gauge_of_le (h𝒜 : 𝒜.IsMinimal) {e : ℕ}
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {n : ℕ} (hn : n ≤ e + 1) :
     (𝒜.gauge φ hφ hφ₁).m n = 𝒜.m n :=
   m_eq_of_taylor_eq_on_filtration (gauge_grading 𝒜 φ hφ hφ₁) hn
     fun _ hz ↦ h𝒜.taylor_gauge_apply_of_mem_filtration_add_one hφ hφ₁ hφe hz
 
-/-- *A gauge transformation of a minimal `A∞` algebra is minimal.* -/
+/-- *A gauge transformation of a minimal $`A_\infty` algebra is minimal.* -/
 theorem IsMinimal.isMinimal_gauge (h𝒜 : 𝒜.IsMinimal) : (𝒜.gauge φ hφ hφ₁).IsMinimal := by
   rw [isMinimal_iff_m_one_eq_zero]
   intro x
@@ -550,16 +556,16 @@ omit [Algebra ℚ R] in
 include hφ hδ in
 /-- *The coderivation of a Hochschild cocycle commutes with the bar differential*: for a degree-zero
 cochain {lean}`φ`, the commutator of the bar differential with the coderivation of {lean}`φ` is the
-coderivation of `δφ = [m, φ]`. -/
+coderivation of $`\delta\varphi = [m, \varphi]`. -/
 theorem commute_barDifferential_coderiv : Commute 𝒜.barDifferential (coderiv R φ) := by
   have h := 𝒜.gradedCoderiv_hochschildDifferential hφ
   rw [hδ, gradedCoderiv_zero_left, gradedCoderiv_zero, negOnePowCast_zero, one_smul, eq_comm] at h
   exact sub_eq_zero.1 h
 
-/-- *The exponential of a Hochschild cocycle*: over a $`\mathbb{Q}`-algebra, the `A∞` endomorphism
-of {lean}`𝒜` whose bar map is the exponential `exp D = ∑ Dʳ / r!` of the coderivation $`D` of a
-degree-zero Hochschild cocycle {lean}`φ` without unary component. It is an automorphism with linear
-part the identity ({forward}`TauCeti.AInfinityAlgebra.isIso_expHom`). -/
+/-- *The exponential of a Hochschild cocycle*: over a $`\mathbb{Q}`-algebra, the $`A_\infty`
+endomorphism of {lean}`𝒜` whose bar map is the exponential $`\exp D = \sum D^r / r!` of the
+coderivation $`D` of a degree-zero Hochschild cocycle {lean}`φ` without unary component. It is an
+automorphism with linear part the identity ({forward}`TauCeti.AInfinityAlgebra.isIso_expHom`). -/
 noncomputable def expHom : AInfinityHom 𝒜 𝒜 where
   barMap := expCoderiv R φ
   isCoalgHom_barMap := isCoalgHom_expCoderiv hφ₁
@@ -577,7 +583,7 @@ theorem linearPart_expHom : (𝒜.expHom hφ hφ₁ hδ).linearPart = LinearMap.
     expCoderiv_comp_ofLetter hφ₁]
   exact LinearMap.ext fun a ↦ by rw [LinearMap.comp_apply, letter_ofLetter, LinearMap.id_apply]
 
-/-- *The exponential of a Hochschild cocycle is an `A∞` automorphism.* -/
+/-- *The exponential of a Hochschild cocycle is an $`A_\infty` automorphism.* -/
 theorem isIso_expHom : (𝒜.expHom hφ hφ₁ hδ).IsIso :=
   AInfinityHom.isIso_of_linearPart_bijective _ <| by
     rw [linearPart_expHom]
@@ -585,7 +591,7 @@ theorem isIso_expHom : (𝒜.expHom hφ hφ₁ hδ).IsIso :=
 
 variable {𝒜} in
 /-- *The exponential of a Hochschild cocycle to first order.* If the cocycle {lean}`φ` vanishes on
-the words of length at most {lean}`e`, then on the words of length at most `2 e` the Taylor map of
+the words of length at most {lean}`e`, then on the words of length at most $`2 e` the Taylor map of
 the exponential {lean}`𝒜.expHom` of {lean}`φ` is {forward_lean}`letter + φ`. -/
 theorem taylor_expHom_apply_of_mem_filtration {e : ℕ} (hφe : ∀ z ∈ filtration R A e, φ z = 0)
     {z : ReducedTensorWords R A} (hz : z ∈ filtration R A (2 * e)) :
@@ -598,10 +604,10 @@ theorem taylor_expHom_apply_of_mem_filtration {e : ℕ} (hφe : ∀ z ∈ filtra
 
 variable {𝒜} in
 /-- *Following a morphism by the exponential of a Hochschild cocycle, to first order.* Let
-$`f : \mathcal{B} \longrightarrow \mathcal{A}` be an `A∞` morphism with linear part the identity,
-and let the cocycle {lean}`φ` vanish on the words of length at most {lean}`e`. Then on the words of
-length at most $`e + 1` the Taylor map of {lean}`f` followed by the exponential {lean}`𝒜.expHom` of
-{lean}`φ` is {lean}`f.taylor + φ`. -/
+$`f : \mathcal{B} \longrightarrow \mathcal{A}` be an $`A_\infty` morphism with linear part the
+identity, and let the cocycle {lean}`φ` vanish on the words of length at most {lean}`e`. Then on the
+words of length at most $`e + 1` the Taylor map of {lean}`f` followed by the exponential
+{lean}`𝒜.expHom` of {lean}`φ` is {lean}`f.taylor + φ`. -/
 theorem taylor_expHom_comp_apply_of_mem_filtration {ℬ : AInfinityAlgebra R A} {e : ℕ}
     (f : AInfinityHom ℬ 𝒜) (hf : f.linearPart = LinearMap.id)
     (hφe : ∀ z ∈ filtration R A e, φ z = 0) {z : ReducedTensorWords R A}

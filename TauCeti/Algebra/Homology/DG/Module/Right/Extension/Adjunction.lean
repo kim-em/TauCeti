@@ -8,36 +8,43 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Extension.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars is left adjoint to restriction of scalars
 
-For a morphism `f : A ⟶ B` of differential graded algebras, a right DG `A`-module `M` and a
-right DG `B`-module `P`, morphisms of right DG `B`-modules `M ⊗_A B ⟶ P` correspond to
-morphisms of right DG `A`-modules `M ⟶ f^* P`.  A morphism `g` out of the extension is sent to
-`m ↦ g(m ⊗ 1)`, and a morphism `φ` into the restriction is sent to `m ⊗ b ↦ φ(m) b`.
-Both directions preserve degrees and differentials, so this is a bijection of DG module
-morphisms, natural in `M` and `P`.
+For a morphism $`f : A \longrightarrow B` of differential graded algebras, a right DG $`A`-module
+$`M` and a right DG $`B`-module $`P`, morphisms of right DG $`B`-modules
+$`M \otimes_A B \longrightarrow P` correspond to morphisms of right DG $`A`-modules
+$`M \longrightarrow f^* P`. A morphism $`g` out of the extension is sent to
+$`m \mapsto g(m \otimes 1)`, and a morphism $`\varphi` into the restriction is sent to
+$`m \otimes b \mapsto \varphi(m) b`. Both directions preserve degrees and differentials, so this is
+a bijection of DG module morphisms, natural in $`M` and $`P`.
 
-On the bundled categories of right DG modules, extension of scalars is therefore a functor,
-left adjoint to the restriction functor `TauCeti.DGRightModuleCat.restrictScalars f`.  The
-construction follows Mathlib's `ModuleCat.extendRestrictScalarsAdj`, with the additional
-grading and differential conditions of DG modules.  Both functors are underived.
+On the bundled categories of right DG modules, extension of scalars is therefore a functor, left
+adjoint to the restriction functor {name}`TauCeti.DGRightModuleCat.restrictScalars` along $`f`. The
+construction follows Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendRestrictScalarsAdj`,
+with the additional grading and differential conditions of DG modules. Both functors are underived.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleHom.toRestrictScalars`: the morphism `m ↦ g(m ⊗ 1)` into the
-  restriction attached to a morphism `g` out of the extension.
-* `TauCeti.DGRightModuleHom.fromExtendScalars`: the morphism `m ⊗ b ↦ φ(m) b` out of the
-  extension attached to a morphism `φ` into the restriction.
-* `TauCeti.DGRightModuleHom.extendRestrictScalarsEquiv`: the resulting `R`-linear bijection.
-* `TauCeti.DGRightModuleCat.extendScalars`: extension of scalars as a functor.
-* `TauCeti.DGRightModuleCat.extendRestrictScalarsAdj`: extension of scalars is left adjoint to
-  restriction of scalars.
+* {forward}`TauCeti.DGRightModuleHom.toRestrictScalars`: the morphism $`m \mapsto g(m \otimes 1)`
+  into the restriction attached to a morphism $`g` out of the extension.
+* {forward}`TauCeti.DGRightModuleHom.fromExtendScalars`: the morphism
+  $`m \otimes b \mapsto \varphi(m) b` out of the extension attached to a morphism $`\varphi` into
+  the restriction.
+* {forward}`TauCeti.DGRightModuleHom.extendRestrictScalarsEquiv`: the resulting $`R`-linear
+  bijection.
+* {forward}`TauCeti.DGRightModuleCat.extendScalars`: extension of scalars as a functor.
+* {forward}`TauCeti.DGRightModuleCat.extendRestrictScalarsAdj`: extension of scalars is left adjoint
+  to restriction of scalars.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.
 -/
 
 public section
@@ -72,8 +79,9 @@ variable {M : Type uM} {N : Type uN} {P : Type uP}
 
 variable (f : DGAlgHom hA hB)
 
-/-- The morphism `m ↦ g(m ⊗ 1)` of right DG `A`-modules `M ⟶ f^* P` attached to a morphism
-`g : M ⊗_A B ⟶ P` of right DG `B`-modules. -/
+/-- The morphism $`m \mapsto g(m \otimes 1)` of right DG {lean}`A`-modules
+$`M \longrightarrow f^* P` attached to a morphism $`g : M \otimes_A B \longrightarrow P` of right DG
+{lean}`B`-modules. -/
 noncomputable def toRestrictScalars (g : DGRightModuleHom (hM.extendScalars f) hP) :
     DGRightModuleHom hM (hP.restrictScalars f) where
   toFun m := DGRightModule.RestrictScalars.mk
@@ -106,15 +114,15 @@ noncomputable def toRestrictScalars (g : DGRightModuleHom (hM.extendScalars f) h
     simp only [LinearMap.coe_mk, AddHom.coe_mk, IsDGRightModule.val_restrictScalarsDifferential]
     rw [g.map_d, IsDGRightModule.extendScalarsDifferential_tmul_one]
 
-/-- The morphism into the restriction evaluates the original morphism on `m ⊗ 1`. -/
+/-- The morphism into the restriction evaluates the original morphism on $`m \otimes 1`. -/
 @[simp]
 theorem val_toRestrictScalars (g : DGRightModuleHom (hM.extendScalars f) hP) (m : M) :
     (g.toRestrictScalars f m).val =
       g (BalancedTensorProduct.tmul R A m (Bimodule.of f.toGradedAlgHom.toAlgHom 1)) := by
   rfl
 
-/-- The right action `(y, b) ↦ y b` of `B` on `P`, as an `R`-bilinear map out of `P` and the
-codomain bimodule. -/
+/-- The right action $`(y, b) \mapsto y b` of {lean}`B` on {lean}`P`, as an {lean}`R`-bilinear map
+out of {lean}`P` and the codomain bimodule. -/
 private noncomputable def actRight : P →ₗ[R] (Bimodule f.toGradedAlgHom.toAlgHom) →ₗ[R] P :=
   ((Algebra.lsmul R R P).toLinearMap ∘ₗ (MulOpposite.opLinearEquiv R).toLinearMap ∘ₗ
     ((Bimodule.of f.toGradedAlgHom.toAlgHom).symm).toLinearMap).flip
@@ -123,8 +131,9 @@ private theorem actRight_apply (y : P) (x : Bimodule f.toGradedAlgHom.toAlgHom) 
     actRight f y x = op ((Bimodule.of f.toGradedAlgHom.toAlgHom).symm x) • y := by
   simp [actRight]
 
-/-- The morphism `m ⊗ b ↦ φ(m) b` of right DG `B`-modules `M ⊗_A B ⟶ P` attached to a morphism
-`φ : M ⟶ f^* P` of right DG `A`-modules. -/
+/-- The morphism $`m \otimes b \mapsto \varphi(m) b` of right DG {lean}`B`-modules
+$`M \otimes_A B \longrightarrow P` attached to a morphism $`\varphi : M \longrightarrow f^* P` of
+right DG {lean}`A`-modules. -/
 noncomputable def fromExtendScalars (hP : IsDGRightModule hB ℳP dP)
     (φ : DGRightModuleHom hM (hP.restrictScalars f)) :
     DGRightModuleHom (hM.extendScalars f) hP :=
@@ -183,7 +192,7 @@ noncomputable def fromExtendScalars (hP : IsDGRightModule hB ℳP dP)
             Units.smul_def]
       exact LinearMap.congr_fun key z }
 
-/-- The morphism out of the extension sends `m ⊗ b` to `φ(m) b`. -/
+/-- The morphism out of the extension sends $`m \otimes b` to $`\varphi(m) b`. -/
 @[simp]
 theorem fromExtendScalars_tmul (φ : DGRightModuleHom hM (hP.restrictScalars f)) (m : M)
     (x : Bimodule f.toGradedAlgHom.toAlgHom) :
@@ -215,9 +224,10 @@ theorem toRestrictScalars_comp {Q : Type*} [AddCommGroup Q] [Module R Q] [Module
   ext m
   simp
 
-/-- **The extension–restriction bijection.**  Morphisms of right DG `B`-modules
-`M ⊗_A B ⟶ P` correspond to morphisms of right DG `A`-modules `M ⟶ f^* P`, by restricting
-along `m ↦ m ⊗ 1`.  The correspondence is `R`-linear. -/
+/-- *The extension–restriction bijection.* Morphisms of right DG {lean}`B`-modules
+$`M \otimes_A B \longrightarrow P` correspond to morphisms of right DG {lean}`A`-modules
+$`M \longrightarrow f^* P`, by restricting along $`m \mapsto m \otimes 1`. The correspondence is
+{lean}`R`-linear. -/
 noncomputable def extendRestrictScalarsEquiv (hM : IsDGRightModule hA ℳ dM)
     (hP : IsDGRightModule hB ℳP dP) :
     DGRightModuleHom (hM.extendScalars f) hP ≃ₗ[R]
@@ -256,14 +266,15 @@ end DGRightModuleHom
 
 namespace DGRightModuleCat
 
-/-- **Extension of scalars** along a DG algebra morphism `f : A ⟶ B`, as a functor from right
-DG `A`-modules to right DG `B`-modules: `M ↦ M ⊗_A B` and `g ↦ g ⊗ 1`. -/
+/-- *Extension of scalars* along a DG algebra morphism $`f : A \longrightarrow B`, as a functor from
+right DG {lean}`A`-modules to right DG {lean}`B`-modules: $`M \mapsto M \otimes_A B` and
+$`g \mapsto g \otimes 1`. -/
 noncomputable def extendScalars (f : DGAlgHom hA hB) :
     DGRightModuleCat.{uR, uA, max uB uM} hA ⥤ DGRightModuleCat.{uR, uB, max uB uM} hB :=
   (tensorBimoduleFunctor (hB := hA) (hC := hB)).flip.obj
     (DGBimoduleCat.of f.isDGBimodule)
 
-/-- The underlying `R`-module of a bundled extension is the balanced tensor product. -/
+/-- The underlying {lean}`R`-module of a bundled extension is the balanced tensor product. -/
 noncomputable def extendScalarsEquiv (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uA, max uB uM} hA) :
     (extendScalars f).obj M ≃ₗ[R] DGRightModule.ExtendScalars f M :=
@@ -322,8 +333,8 @@ instance (f : DGAlgHom hA hB) : (extendScalars.{uR, uA, uB, uM} f).Linear R wher
   map_smul _ _ := tensorBimoduleMap_smul_left _ _ _
 
 /-- The bundled extended object is the object obtained by bundling the unbundled balanced tensor
-product. This is the identity isomorphism; it is named because `extendScalars` is not exposed, so
-the identification is only visible inside this module. -/
+product. This is the identity isomorphism; it is named because {name}`extendScalars` is not exposed,
+so the identification is only visible inside this module. -/
 private noncomputable def extendScalarsObjIso (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uA, max uB uM} hA) :
     (extendScalars f).obj M ≅ of (M.isDGRightModule.extendScalars f) :=
@@ -365,8 +376,8 @@ private noncomputable def extendRestrictScalarsHomEquiv (f : DGAlgHom hA hB)
       P.isDGRightModule).toEquiv.trans <|
       (Iso.refl M).homCongr (restrictScalarsObjIso f P).symm
 
-/-- The transported bijection sends a morphism `g` out of the bundled extension to its
-restriction along `m ↦ m ⊗ 1`. -/
+/-- The transported bijection sends a morphism {lean}`g` out of the bundled extension to its
+restriction along $`m \mapsto m \otimes 1`. -/
 private theorem extendRestrictScalarsHomEquiv_apply (f : DGAlgHom hA hB)
     {M : DGRightModuleCat.{uR, uA, max uB uM} hA} {P : DGRightModuleCat.{uR, uB, max uB uM} hB}
     (g : (extendScalars f).obj M ⟶ P) :
@@ -381,8 +392,8 @@ private theorem extendRestrictScalarsHomEquiv_apply (f : DGAlgHom hA hB)
   -- lemma up to instance unfolding rather than by syntactic rewriting.
   exact congrArg (· ≫ _) (DGRightModuleHom.extendRestrictScalarsEquiv_apply f _)
 
-/-- The inverse transported bijection sends a morphism `φ` into the bundled restriction to
-`m ⊗ b ↦ φ(m) b`. -/
+/-- The inverse transported bijection sends a morphism {lean}`φ` into the bundled restriction to
+$`m \otimes b \mapsto \varphi(m) b`. -/
 private theorem extendRestrictScalarsHomEquiv_symm_apply (f : DGAlgHom hA hB)
     {M : DGRightModuleCat.{uR, uA, max uB uM} hA} {P : DGRightModuleCat.{uR, uB, max uB uM} hB}
     (φ : M ⟶ (restrictScalars f).obj P) :
@@ -398,7 +409,7 @@ private theorem extendRestrictScalarsHomEquiv_symm_apply (f : DGAlgHom hA hB)
   -- lemma up to instance unfolding rather than by syntactic rewriting.
   exact congrArg _ (DGRightModuleHom.extendRestrictScalarsEquiv_symm_apply f _)
 
-/-- **Extension of scalars is left adjoint to restriction of scalars** along a DG algebra
+/-- *Extension of scalars is left adjoint to restriction of scalars* along a DG algebra
 morphism. -/
 noncomputable def extendRestrictScalarsAdj (f : DGAlgHom hA hB) :
     extendScalars.{uR, uA, uB, uM} f ⊣ restrictScalars.{uR, uA, uB, max uB uM} f :=
@@ -419,7 +430,7 @@ noncomputable def extendRestrictScalarsAdj (f : DGAlgHom hA hB) :
         simp only [comp_eq_comp] at hn
         rw [← hn] }
 
-/-- Pointwise, the adjunction sends `g` to evaluation on `m ⊗ 1`. -/
+/-- Pointwise, the adjunction sends {lean}`g` to evaluation on $`m \otimes 1`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_homEquiv_apply_apply (f : DGAlgHom hA hB)
     {M : DGRightModuleCat.{uR, uA, max uB uM} hA}
@@ -433,7 +444,7 @@ theorem extendRestrictScalarsAdj_homEquiv_apply_apply (f : DGAlgHom hA hB)
     restrictScalarsObjIso_inv_apply, LinearEquiv.apply_symm_apply]
   rw [DGRightModuleHom.val_toRestrictScalars, comp_apply, extendScalarsObjIso_inv_apply]
 
-/-- Pointwise, the inverse adjunction bijection sends `m ⊗ b` to `φ(m)b`. -/
+/-- Pointwise, the inverse adjunction bijection sends $`m \otimes b` to $`\varphi(m)b`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_homEquiv_symm_apply_tmul (f : DGAlgHom hA hB)
     {M : DGRightModuleCat.{uR, uA, max uB uM} hA}
@@ -449,7 +460,7 @@ theorem extendRestrictScalarsAdj_homEquiv_symm_apply_tmul (f : DGAlgHom hA hB)
   rw [DGRightModuleHom.fromExtendScalars_tmul, comp_apply,
     restrictScalarsObjIso_hom_apply]
 
-/-- The unit of the extension–restriction adjunction sends `m` to `m ⊗ 1`. -/
+/-- The unit of the extension–restriction adjunction sends {lean}`m` to $`m \otimes 1`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_unit_app_apply (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uA, max uB uM} hA) (m : M) :
@@ -466,7 +477,7 @@ theorem extendRestrictScalarsAdj_unit_app_apply (f : DGAlgHom hA hB)
   rw [hmap, id_apply] at h
   simp only [h, LinearEquiv.apply_symm_apply]
 
-/-- The counit of the extension–restriction adjunction sends `m ⊗ b` to `mb`. -/
+/-- The counit of the extension–restriction adjunction sends $`m \otimes b` to $`mb`. -/
 @[simp]
 theorem extendRestrictScalarsAdj_counit_app_apply_tmul (f : DGAlgHom hA hB)
     (P : DGRightModuleCat.{uR, uB, max uB uM} hB)

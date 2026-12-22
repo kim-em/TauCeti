@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Algebra.Defs
 public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curved differential graded right modules
@@ -14,15 +17,16 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
 A curved differential graded right module over a curved differential graded algebra has a
 degree-one differential satisfying the graded Leibniz rule
 
-`dM (x * a) = dM x * a + (-1) ^ |x| * (x * d a)`
+$`\operatorname{dM}(x \cdot a) = \operatorname{dM}(x) \cdot a + (-1)^{|x|} (x \cdot d(a))`
 
-and the curvature equation `dM (dM x) = x * w`.  The latter replaces the square-zero axiom of an
-ordinary differential graded module.  The algebra curvature convention
-`d (d a) = a * w - w * a` is exactly the one compatible with this right-module equation.
+and the curvature equation $`\operatorname{dM}(\operatorname{dM}(x)) = x \cdot w`. The latter
+replaces the square-zero axiom of an ordinary differential graded module. The algebra curvature
+convention $`d(d(a)) = a \cdot w - w \cdot a` is exactly the one compatible with this right-module
+equation.
 
-In Lean, a right `A`-module is represented as a left module over `Aᵐᵒᵖ`, so `x * a` is written
-`MulOpposite.op a • x`.  The grading on `Aᵐᵒᵖ` is transported from the internal grading of `A`;
-the module action itself has no extra sign.
+In Lean, a right $`A`-module is represented as a left module over $`A^{mop}`, so $`x \cdot a` is
+written {name}`MulOpposite.op`$`(a) \bullet x`. The grading on $`A^{mop}` is transported from the
+internal grading of $`A`; the module action itself has no extra sign.
 
 Unlike ordinary differential graded modules, curved modules do not generally have cohomology:
 the image of their differential need not lie in its kernel.  The zero-curvature comparison below
@@ -30,28 +34,28 @@ therefore returns the existing ordinary DG-module structure before any cohomolog
 
 ## Main definitions
 
-* `TauCeti.IsCurvedDGRightModule`: the curved differential graded right-module axioms.
-* `TauCeti.CurvedDGRightModuleCat`: bundled curved differential graded right modules, the objects
-  of the differential graded category of curved modules.
+* {forward}`TauCeti.IsCurvedDGRightModule`: the curved differential graded right-module axioms.
+* {forward}`TauCeti.CurvedDGRightModuleCat`: bundled curved differential graded right modules, the
+  objects of the differential graded category of curved modules.
 
 ## Main results
 
-* `TauCeti.IsCurvedDGRightModule.map_decompose`: the differential commutes with homogeneous
+* {forward}`TauCeti.IsCurvedDGRightModule.map_decompose`: the differential commutes with homogeneous
   projections up to its degree-one shift.
-* `TauCeti.IsCurvedDGRightModule.leibniz_koszulTwist`: the global right Leibniz rule on arbitrary
-  elements using `koszulTwist 1`.
-* `TauCeti.IsCurvedDGRightModule.leibniz_of_map_eq_zero`: cycles of the algebra act compatibly
-  with the module differential, without a homogeneity assumption on the module element.
-* `TauCeti.IsCurvedDGRightModule.toIsDGRightModule_of_curvature_eq_zero`: zero curvature turns a
-  curved right module into an ordinary differential graded right module.
-* `TauCeti.isCurvedDGRightModule_zero_iff`: the curved and ordinary notions agree at curvature
-  zero.
-* `TauCeti.CurvedDGRightModuleCat.differential_smul`: bundled convenience form of the global right
-  Leibniz rule.
+* {forward}`TauCeti.IsCurvedDGRightModule.leibniz_koszulTwist`: the global right Leibniz rule on
+  arbitrary elements using $`\operatorname{koszulTwist}(1)`.
+* {forward}`TauCeti.IsCurvedDGRightModule.leibniz_of_map_eq_zero`: cycles of the algebra act
+  compatibly with the module differential, without a homogeneity assumption on the module element.
+* {forward}`TauCeti.IsCurvedDGRightModule.toIsDGRightModule_of_curvature_eq_zero`: zero curvature
+  turns a curved right module into an ordinary differential graded right module.
+* {forward}`TauCeti.isCurvedDGRightModule_zero_iff`: the curved and ordinary notions agree at
+  curvature zero.
+* {forward}`TauCeti.CurvedDGRightModuleCat.differential_smul`: bundled convenience form of the
+  global right Leibniz rule.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
   His curvature is the negative of the right-module curvature used here.
 -/
 
@@ -68,9 +72,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M] [IsScalarTower R Aᵐᵒᵖ M]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
 
-/-- A **curved differential graded right module** over the curved differential graded algebra
-`(𝒜, d, w)`.  Its differential raises degree by one, obeys the right graded Leibniz rule, and
-squares to right multiplication by the curvature. -/
+/-- A *curved differential graded right module* over the curved differential graded algebra
+$`(\mathcal{A}, d, w)`. Its differential raises degree by one, obeys the right graded Leibniz rule,
+and squares to right multiplication by the curvature. -/
 structure IsCurvedDGRightModule [IsScalarTower R Aᵐᵒᵖ M]
     (h : IsCurvedDGAlgebra 𝒜 d w) (ℳ : ℤ → Submodule R M)
     [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
@@ -78,7 +82,7 @@ structure IsCurvedDGRightModule [IsScalarTower R Aᵐᵒᵖ M]
     (dM : M →ₗ[R] M) : Prop where
   /-- The differential raises degree by one. -/
   isHomogeneous : LinearMap.IsHomogeneous dM ℳ ℳ 1
-  /-- The graded right Leibniz rule for a module element of degree `q`. -/
+  /-- The graded right Leibniz rule for a module element of degree {lean}`q`. -/
   leibniz : ∀ {q : ℤ} {x : M}, x ∈ ℳ q → ∀ a : A,
     dM (op a • x) = op a • dM x + q.negOnePow • (op (d a) • x)
   /-- The differential squares to right multiplication by the curvature. -/
@@ -100,7 +104,7 @@ theorem map_decompose (hM : IsCurvedDGRightModule h ℳ dM) (q : ℤ) (x : M) :
     (fun _ _ hy ↦ hM.isHomogeneous.map_mem hy) q x
 
 /-- The global right Leibniz rule on a curved differential graded right module, expressed on
-arbitrary elements using `koszulTwist 1`. -/
+arbitrary elements using $`\operatorname{koszulTwist}(1)`. -/
 theorem leibniz_koszulTwist (hM : IsCurvedDGRightModule h ℳ dM) (a : Aᵐᵒᵖ) (m : M) :
     dM (a • m) =
       a • dM m + op (d a.unop) • (InternalGrading.ofDecomposition ℳ).koszulTwist 1 m := by
@@ -149,7 +153,7 @@ theorem IsDGRightModule.isCurvedDGRightModule_zero
   leibniz := hM.leibniz
   sq_eq x := by rw [hM.sq_zero, op_zero, zero_smul]
 
-/-- **Zero curvature.** Curved differential graded right modules over an algebra of curvature
+/-- *Zero curvature.* Curved differential graded right modules over an algebra of curvature
 zero are exactly ordinary differential graded right modules. -/
 theorem isCurvedDGRightModule_zero_iff :
     IsCurvedDGRightModule hDG.isCurvedDGAlgebra_zero ℳ dM ↔ IsDGRightModule hDG ℳ dM := by
@@ -161,7 +165,7 @@ theorem isCurvedDGRightModule_zero_iff :
 /-! ### Bundled curved modules -/
 
 /-- A bundled curved differential graded right module over the curved differential graded
-algebra `h`. -/
+algebra {lean}`h`. -/
 structure CurvedDGRightModuleCat (h : IsCurvedDGAlgebra 𝒜 d w) where
   /-- The underlying module. -/
   carrier : Type uM
@@ -192,7 +196,7 @@ abbrev of (hM : IsCurvedDGRightModule h ℳ dM) : CurvedDGRightModuleCat h where
   isCurvedDGRightModule := hM
 
 /-- The global right Leibniz rule on a curved differential graded right module, expressed on
-arbitrary elements using `koszulTwist 1`. -/
+arbitrary elements using $`\operatorname{koszulTwist}(1)`. -/
 theorem differential_smul (M : CurvedDGRightModuleCat.{uR, uA, uM} h) (a : Aᵐᵒᵖ) (m : M) :
     M.differential (a • m) =
       a • M.differential m +

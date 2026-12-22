@@ -8,41 +8,50 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.LeftModule
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Coefficients
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted complex as a tensor product
 
-The twisted complex `ℳ ⊗ ⟨P⟩` of `TauCeti.Algebra.Homology.DG.Twisted.Complex` is the module
-`P → M` with the twisted differential.  This file identifies it with the balanced tensor product
-`M ⊗_A K_m` of the differential graded right module `(ℳ, dM)` with the complex
-`K_m = (P → A, twistedDifferential m 𝒜 dA)` of free left modules of
-`TauCeti.Algebra.Homology.DG.Twisted.LeftModule`, carrying the tensor differential
-`d (α ⊗ k) = dM α ⊗ k + (-1) ^ |α| α ⊗ d k` of
-`TauCeti.Algebra.Homology.DG.Module.TensorProduct.Differential`.
+The twisted complex $`\mathcal{M} \otimes \langle P\rangle` of
+{module}`TauCeti.Algebra.Homology.DG.Twisted.Complex` is the module $`P \to M` with the twisted
+differential. This file identifies it with the balanced tensor product $`M \otimes_A K_m` of the
+differential graded right module $`(\mathcal{M}, dM)` with the complex
+$`K_m = (P \to A, \operatorname{twistedDifferential}(m, \mathcal{A}, dA))` of free left modules of
+{module}`TauCeti.Algebra.Homology.DG.Twisted.LeftModule`, carrying the tensor differential
+$`d(\alpha \otimes k) = dM(\alpha) \otimes k + (-1)^{|\alpha|} \alpha \otimes d(k)` of
+{module}`TauCeti.Algebra.Homology.DG.Module.TensorProduct.Differential`.
 
-The identification is `TauCeti.BalancedTensorProduct.piRight`, `α ⊗ g ↦ fun y ↦ α · g y`.  It
-intertwines the two differentials (`piRight_differential`) and carries the total degree of the
-tensor product onto the total grading of `P → M` (`map_grading_piece_eq_twistedTotalGrading`).
-So the twisted differential is the tensor differential of `ℳ` with `K_m`, read through the
-identification `M ⊗_A (P → A) ≅ (P → M)`: this is the sense in which the twisted complex of a
-right module is `𝓕 ⊗_A K_m`.
+The identification is {name}`TauCeti.BalancedTensorProduct.piRight`,
+$`\alpha \otimes g \mapsto (y \mapsto \alpha \cdot g(y))`. It intertwines the two differentials
+({forward (full := TauCeti.BalancedTensorProduct.piRight_differential)}`piRight_differential`) and
+carries the total degree of the tensor product onto the total grading of $`P \to M`
+({forward (full := TauCeti.BalancedTensorProduct.map_grading_piece_eq_twistedTotalGrading)}`map_grading_piece_eq_twistedTotalGrading`).
+So the twisted differential is the tensor differential of $`\mathcal{M}` with $`K_m`, read through
+the identification $`M \otimes_A (P \to A) \simeq (P \to M)`: this is the sense in which the twisted
+complex of a right module is $`\mathcal{F} \otimes_A K_m`.
 
 ## Main results
 
-* `TauCeti.BalancedTensorProduct.piRight_differential`: `piRight` intertwines the tensor
-  differential of `ℳ ⊗_A K_m` with the twisted differential on `P → M`, for any matrix `m` for
-  which `K_m` is a differential graded left module; for a twisting cocycle `m`, apply it to
-  `m.isDGLeftModule_twistedDifferential`.
-* `TauCeti.BalancedTensorProduct.piRight_mem_twistedTotalGrading`,
-  `TauCeti.BalancedTensorProduct.piRight_symm_mem_grading`,
-  `TauCeti.BalancedTensorProduct.map_grading_piece_eq_twistedTotalGrading`: `piRight` carries the
-  degree-`n` piece of the tensor product onto the total-degree-`n` piece of `P → M`.
+* {forward}`TauCeti.BalancedTensorProduct.piRight_differential`:
+  {forward_lean (ns := TauCeti.BalancedTensorProduct)}`piRight` intertwines the tensor differential
+  of $`\mathcal{M} \otimes_A K_m` with the twisted differential on $`P \to M`, for any matrix $`m`
+  for which $`K_m` is a differential graded left module; for a twisting cocycle $`m`, apply it to
+  {name (scope := "TauCeti.Algebra.Homology.DG.Twisted.LeftModule")}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`
+  of $`m`.
+* {forward}`TauCeti.BalancedTensorProduct.piRight_mem_twistedTotalGrading`,
+  {forward}`TauCeti.BalancedTensorProduct.piRight_symm_mem_grading`,
+  {forward}`TauCeti.BalancedTensorProduct.map_grading_piece_eq_twistedTotalGrading`:
+  {forward_lean (ns := TauCeti.BalancedTensorProduct)}`piRight` carries the degree-$`n` piece of the
+  tensor product onto the total-degree-$`n` piece of $`P \to M`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -65,10 +74,11 @@ namespace BalancedTensorProduct
 
 variable [Fintype P] {dA : A →ₗ[R] A} {hA : IsDGAlgebra 𝒜 dA} {dM : M →ₗ[R] M}
   (m : P → P → A) in
-/-- **The twisted differential is the tensor differential of `ℳ` with `K_m`**: under
-`α ⊗ g ↦ fun y ↦ α · g y`, the differential of the balanced tensor product of the right module
-`(ℳ, dM)` with the complex `K_m = (P → A, twistedDifferential m 𝒜 dA)` of free left modules is the
-twisted differential of `m` on `P → M`. -/
+/-- *The twisted differential is the tensor differential of {lean}`ℳ` with $`K_m`*: under
+$`\alpha \otimes g \mapsto (y \mapsto \alpha \cdot g(y))`, the differential of the balanced tensor
+product of the right module {lean}`(ℳ, dM)` with the complex
+$`K_m = (P \to A, \operatorname{twistedDifferential}(m, \mathcal{A}, dA))` of free left modules is
+the twisted differential of {lean}`m` on $`P \to M`. -/
 @[simp]
 theorem piRight_differential (hM : IsDGRightModule hA ℳ dM)
     (hK : IsDGLeftModule hA (twistedTotalGrading 𝒜 ind) (twistedDifferential m 𝒜 dA))
@@ -129,7 +139,8 @@ local notation "finiteTensorEquiv" =>
   congr (LinearEquiv.refl R M) (Finsupp.linearEquivFunOnFinite R A P)
     (by intros; rfl) (by intros; rfl)
 
-/-- `piRight` carries a tensor of total degree `n` to a function of total degree `n`. -/
+/-- {name}`piRight` carries a tensor of total degree {lean}`n` to a function of total degree
+{lean}`n`. -/
 theorem piRight_mem_twistedTotalGrading {n : ℤ} {z : BalancedTensorProduct R A M (P → A)}
     (hz : z ∈ (twistedGrading).piece n) :
     piRight R A M P z ∈ twistedTotalGrading ℳ ind n := by
@@ -151,8 +162,8 @@ theorem piRight_mem_twistedTotalGrading {n : ℤ} {z : BalancedTensorProduct R A
     (mem_rowFiniteTotalGrading_iff_twistedTotalGrading ℳ ind n _).mp
       (finsuppScalarRight_mem_rowFiniteTotalGrading hz')
 
-/-- The inverse of `piRight` carries a function of total degree `n` to a tensor of total
-degree `n`. -/
+/-- The inverse of {name}`piRight` carries a function of total degree {lean}`n` to a tensor of total
+degree {lean}`n`. -/
 theorem piRight_symm_mem_grading {n : ℤ} {f : P → M} (hf : f ∈ twistedTotalGrading ℳ ind n) :
     (piRight R A M P).symm f ∈ (twistedGrading).piece n := by
   have hf' : (Finsupp.linearEquivFunOnFinite R M P).symm f ∈
@@ -175,7 +186,9 @@ theorem piRight_symm_mem_grading {n : ℤ} {f : P → M} (hf : f ∈ twistedTota
     LinearEquiv.trans_apply,
     LinearEquiv.symm_symm, LinearEquiv.coe_toLinearMap] using h
 
-/-- **`piRight` carries the total degree of `M ⊗_A K_m` onto the total grading of `P → M`.** -/
+/-- *{name}`piRight` carries the total degree of $`M \otimes_A K_m` onto the total grading of
+$`P \to M`.*
+-/
 theorem map_grading_piece_eq_twistedTotalGrading (n : ℤ) :
     ((twistedGrading).piece n).map (piRight R A M P).toLinearMap =
       twistedTotalGrading ℳ ind n := by

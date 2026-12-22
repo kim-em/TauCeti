@@ -10,18 +10,23 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.SingleHomology
 
+set_option doc.verso true
+
 /-!
 # Cycles and augmented resolutions of diagrams of complexes
 
-For a diagram `K : D ⥤ HomologicalComplex A c`, the cycles in degree `i` form a diagram in `A`.
-Their inclusions and the differentials corestricted to cycles are natural transformations,
-forming the short complex `Zⁱ(K) ⟶ Kⁱ ⟶ Zʲ(K)`. At any object where `K` is exact in degree `j`,
-this sequence is short exact if `c.Rel i j`.
+For a diagram $`K`, a functor from $`D` to {name}`HomologicalComplex` over $`A` with shape $`c`, the
+cycles in degree $`i` form a diagram in $`A`. Their inclusions and the differentials corestricted to
+cycles are natural transformations, forming the short complex
+$`Z^i(K) \longrightarrow K^i \longrightarrow Z^j(K)`. At any object where $`K` is exact in degree
+$`j`, this sequence is short exact if {name}`ComplexShape.Rel` of $`c` holds for $`i` and $`j`.
 
-An augmentation `ε : P ⋙ CochainComplex.single₀ A ⟶ K` gives the short complex
-`P ⟶ K⁰ ⟶ Z¹(K)`. It is short exact at any object where `ε` is a quasi-isomorphism in degrees
-zero and one. These sequences split an augmented resolution into short exact sequences, allowing
-objectwise dimension shifting without imposing exactness at every object of the diagram.
+An augmentation $`\varepsilon`, a natural transformation from $`P` composed with
+{name}`CochainComplex.single₀` for $`A` to $`K`, gives the short complex
+$`P \longrightarrow K^0 \longrightarrow Z^1(K)`. It is short exact at any object where
+$`\varepsilon` is a quasi-isomorphism in degrees zero and one. These sequences split an augmented
+resolution into short exact sequences, allowing objectwise dimension shifting without imposing
+exactness at every object of the diagram.
 -/
 
 public section
@@ -38,7 +43,8 @@ variable {D A : Type*} [Category* D] [Category* A] [HasZeroMorphisms A]
   [CategoryWithHomology A] {ι : Type*} {c : ComplexShape ι}
   (K : D ⥤ HomologicalComplex A c)
 
-/-- The natural inclusion of the diagram of degree-`i` cycles into the degree-`i` terms. -/
+/-- The natural inclusion of the diagram of degree-{lean}`i` cycles into the degree-{lean}`i` terms.
+-/
 def iCycles (i : ι) : K ⋙ HomologicalComplex.cyclesFunctor A c i ⟶
     K ⋙ HomologicalComplex.eval A c i where
   app Y := (K.obj Y).iCycles i
@@ -47,7 +53,8 @@ def iCycles (i : ι) : K ⋙ HomologicalComplex.cyclesFunctor A c i ⟶
 @[simp]
 lemma iCycles_app (i : ι) (Y : D) : (K.iCycles i).app Y = (K.obj Y).iCycles i := (rfl)
 
-/-- The differential from degree `i` corestricted to the diagram of degree-`j` cycles. -/
+/-- The differential from degree {lean}`i` corestricted to the diagram of degree-{lean}`j` cycles.
+-/
 def toCycles (i j : ι) : K ⋙ HomologicalComplex.eval A c i ⟶
     K ⋙ HomologicalComplex.cyclesFunctor A c j where
   app Y := (K.obj Y).toCycles i j
@@ -57,7 +64,8 @@ def toCycles (i j : ι) : K ⋙ HomologicalComplex.eval A c i ⟶
 lemma toCycles_app (i j : ι) (Y : D) :
     (K.toCycles i j).app Y = (K.obj Y).toCycles i j := (rfl)
 
-/-- The short complex `Zⁱ(K) ⟶ Kⁱ ⟶ Zʲ(K)` of diagrams of cycles and terms. -/
+/-- The short complex $`Z^i(K) \longrightarrow K^i \longrightarrow Z^j(K)` of diagrams of cycles and
+terms. -/
 def cyclesShortComplex (i j : ι) : ShortComplex (D ⥤ A) :=
   ShortComplex.mk (K.iCycles i) (K.toCycles i j) <|
     NatTrans.ext <| funext fun Y ↦ (K.obj Y).iCycles_toCycles i j
@@ -125,7 +133,7 @@ variable {D A : Type*} [Category* D] [Category* A] [HasZeroMorphisms A]
   [HasZeroObject A] {P : D ⥤ A} {K : D ⥤ CochainComplex A ℕ}
   (ε : P ⋙ CochainComplex.single₀ A ⟶ K)
 
-/-- The degree-zero component of an augmentation, as a morphism of diagrams in `A`. -/
+/-- The degree-zero component of an augmentation, as a morphism of diagrams in {lean}`A`. -/
 def augmentationι : P ⟶ K ⋙ HomologicalComplex.eval A _ 0 :=
   (Functor.rightUnitor P).inv ≫
     Functor.whiskerLeft P (HomologicalComplex.singleCompEvalIsoSelf A (ComplexShape.up ℕ) 0).inv ≫
@@ -140,7 +148,8 @@ lemma augmentationι_app (Y : D) :
 
 variable [CategoryWithHomology A]
 
-/-- The short complex `P ⟶ K⁰ ⟶ Z¹(K)` cut out by an augmented diagram of cochain complexes. -/
+/-- The short complex $`P \longrightarrow K^0 \longrightarrow Z^1(K)` cut out by an augmented
+diagram of cochain complexes. -/
 def augmentationShortComplex : ShortComplex (D ⥤ A) :=
   ShortComplex.mk ε.augmentationι (K.toCycles 0 1) <|
     NatTrans.ext <| funext fun Y ↦ by

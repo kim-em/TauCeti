@@ -9,54 +9,61 @@ public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Ungraded
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Opposite
 import TauCeti.Data.Fin.Rev
 import TauCeti.LinearAlgebra.Multilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The opposite of an ungraded `A∞` bimodule
+# The opposite of an ungraded $`A_\infty` bimodule
 
-Let `_B M_A` be an ungraded `A∞` bimodule (`TauCeti.UngradedAInfinityBimodule`), with operations
-`m_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M`. Exchanging the two sides and reversing the order of the
-inputs on each side gives operations
+Let $`{}_B M_A` be an ungraded $`A_\infty` bimodule ({name}`TauCeti.UngradedAInfinityBimodule`),
+with operations $`m_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M`. Exchanging the
+two sides and reversing the order of the inputs on each side gives operations
 
-`m^op_{j,1,i}(c₁, …, cⱼ, m, e₁, …, eᵢ) = m_{i,1,j}(unop eᵢ, …, unop e₁, m, unop cⱼ, …, unop c₁)`
+$`m^{op}_{j,1,i}(c_1, \ldots, c_j, m, e_1, \ldots, e_i) = m_{i,1,j}(\operatorname{unop}(e_i), \ldots, \operatorname{unop}(e_1), m, \operatorname{unop}(c_j), \ldots, \operatorname{unop}(c_1))`
 
-with left inputs `cₗ ∈ Aᵐᵒᵖ` and right inputs `eₗ ∈ Bᵐᵒᵖ`, and these make `M` an `A∞` bimodule
-`_{Aᵐᵒᵖ} M_{Bᵐᵒᵖ}` over the opposite algebras, with the differentials `op ∘ dA ∘ unop` and
-`op ∘ dB ∘ unop` (`TauCeti.UngradedAInfinityBimodule.op`). Each kind of term of the relation
-of `m^op` with `j` left and `i` right inputs is a term of the relation of `M` with `i` left and `j`
-right inputs on the reversed tuples. The differential and product terms in the left inputs of
-`m^op` are those in the right inputs of `M`, and conversely, by the comparisons of
-`TauCeti.Algebra.Homology.AInfinity.Module.Right.Opposite` for families of multilinear maps read on
-reversed inputs. The composite terms correspond by exchanging the two cut points: the term of
-`m^op` cutting the left inputs after `p` and the right inputs after `q` is the term of `M` cutting
-the left inputs after `i - q` and the right inputs after `j - p`
-(`TauCeti.UngradedAInfinityBimodule.ungradedBimoduleComp_op`).
+with left inputs $`c_l \in A^{mop}` and right inputs $`e_l \in B^{mop}`, and these make $`M` an
+$`A_\infty` bimodule $`{}_{A^{mop}} M_{B^{mop}}` over the opposite algebras, with the differentials
+$`\operatorname{op} \circ dA \circ \operatorname{unop}` and
+$`\operatorname{op} \circ dB \circ \operatorname{unop}`
+({forward}`TauCeti.UngradedAInfinityBimodule.op`). Each kind of term of the relation of $`m^{op}`
+with $`j` left and $`i` right inputs is a term of the relation of $`M` with $`i` left and $`j` right
+inputs on the reversed tuples. The differential and product terms in the left inputs of $`m^{op}`
+are those in the right inputs of $`M`, and conversely, by the comparisons of
+{module}`TauCeti.Algebra.Homology.AInfinity.Module.Right.Opposite` for families of multilinear maps
+read on reversed inputs. The composite terms correspond by exchanging the two cut points: the term
+of $`m^{op}` cutting the left inputs after $`p` and the right inputs after $`q` is the term of $`M`
+cutting the left inputs after $`i - q` and the right inputs after $`j - p`
+({forward}`TauCeti.UngradedAInfinityBimodule.ungradedBimoduleComp_op`).
 
-A type `AA` bimodule of bordered Floer homology is right over the algebras of both of its
-boundary components. In the convention of `TauCeti.UngradedAInfinityBimodule` one of them acts on
-the left through its opposite, and the box tensor product with a type `D` structure
-(`TauCeti.TypeDStructure.typeAABoxModule`) pairs the right side. The opposite bimodule exchanges
-the roles of the two boundary components, so that the same construction pairs the other side; this
-is how both box tensor products of a type `AA` bimodule with type `D` structures are formed, and
-compared, in `TauCeti.LowDimTopology.Bordered.TypeAA.Associativity`.
+A type AA bimodule of bordered Floer homology is right over the algebras of both of its boundary
+components. In the convention of {name}`TauCeti.UngradedAInfinityBimodule` one of them acts on the
+left through its opposite, and the box tensor product with a type $`D` structure
+({name (scope := "TauCeti.LowDimTopology.Bordered.TypeAA.BoxTypeD")}`TauCeti.TypeDStructure.typeAABoxModule`)
+pairs the right side. The opposite bimodule exchanges the roles of the two boundary components, so
+that the same construction pairs the other side; this is how both box tensor products of a type AA
+bimodule with type $`D` structures are formed, and compared, in
+{module -checked}`TauCeti.LowDimTopology.Bordered.TypeAA.Associativity`.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityBimodule.op`: the opposite bimodule `_{Aᵐᵒᵖ} M_{Bᵐᵒᵖ}`.
+* {forward}`TauCeti.UngradedAInfinityBimodule.op`: the opposite bimodule
+  $`{}_{A^{mop}} M_{B^{mop}}`.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityBimodule.ungradedBimoduleComp_op`: the composite terms of two
+* {forward}`TauCeti.UngradedAInfinityBimodule.ungradedBimoduleComp_op`: the composite terms of two
   families read on exchanged, reversed inputs are the composite terms of the families.
-* `TauCeti.UngradedAInfinityBimodule.op_act`: the operations of the opposite bimodule.
-* `TauCeti.UngradedAInfinityBimodule.op_act_eq_zero`: the opposite bimodule has no
-  operation with `j` left and `i` right inputs when `M` has none with `i` left and `j` right
-  inputs, so it is bounded on one side when `M` is bounded on the other.
+* {forward}`TauCeti.UngradedAInfinityBimodule.op_act`: the operations of the opposite bimodule.
+* {forward}`TauCeti.UngradedAInfinityBimodule.op_act_eq_zero`: the opposite bimodule has no
+  operation with $`j` left and $`i` right inputs when $`M` has none with $`i` left and $`j` right
+  inputs, so it is bounded on one side when $`M` is bounded on the other.
 
 ## References
 
 * R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type `AA` bimodules and their
+  homology*, Geom. Topol. *19* (2015), 525–724,
+  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type AA bimodules and their
   structure equations).
 -/
 
@@ -75,13 +82,15 @@ section Comp
 
 variable {M' N : Type*} [AddCommGroup M'] [Module R M'] [AddCommGroup N] [Module R N]
 
-/-- **The composite terms of families read on exchanged, reversed inputs.** Let `φ'` and `ψ'` be
-the families `φ` and `ψ` with their two sides exchanged and read on reversed, unopposed inputs,
-`φ'_{j,i}(c, e) = φ_{i,j}(unop eᵢ, …, unop e₁; unop cⱼ, …, unop c₁)`. Then the composite terms of
-`φ'` after `ψ'` with `j` left and `i` right inputs are those of `φ` after `ψ` with `i` left and
-`j` right inputs on the reversed tuples. The term of `φ'` cutting the left inputs after `p` and the
-right inputs after `q` is the term of `φ` cutting the left inputs after `i - q` and the right
-inputs after `j - p`. For `φ = ψ` the operations of a bimodule these are the composite terms of
+/-- *The composite terms of families read on exchanged, reversed inputs.* Let {lean}`φ'` and
+{lean}`ψ'` be the families {lean}`φ` and {lean}`ψ` with their two sides exchanged and read on
+reversed, unopposed inputs,
+$`\varphi'_{j,i}(c, e) = \varphi_{i,j}(\operatorname{unop}(e_i), \ldots, \operatorname{unop}(e_1); \operatorname{unop}(c_j), \ldots, \operatorname{unop}(c_1))`.
+Then the composite terms of {lean}`φ'` after {lean}`ψ'` with {lean}`j` left and {lean}`i` right
+inputs are those of {lean}`φ` after {lean}`ψ` with {lean}`i` left and {lean}`j` right inputs on the
+reversed tuples. The term of {lean}`φ'` cutting the left inputs after $`p` and the right inputs
+after $`q` is the term of {lean}`φ` cutting the left inputs after $`i - q` and the right inputs
+after $`j - p`. For $`\varphi = \psi` the operations of a bimodule these are the composite terms of
 its opposite bimodule. -/
 theorem ungradedBimoduleComp_op
     (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -119,9 +128,10 @@ end Comp
 
 variable {dB : B →ₗ[R] B} {dA : A →ₗ[R] A} (Mm : UngradedAInfinityBimodule dB dA M)
 
-/-- The relations of operations read from those of `M` on exchanged, reversed inputs: each term of
-the relation with `j` left and `i` right inputs is a term of the relation of `M` with `i` left and
-`j` right inputs, the terms in the left inputs becoming those in the right inputs and conversely. -/
+/-- The relations of operations read from those of {lean}`M` on exchanged, reversed inputs: each
+term of the relation with {lean}`j` left and {lean}`i` right inputs is a term of the relation of
+{lean}`M` with {lean}`i` left and {lean}`j` right inputs, the terms in the left inputs becoming
+those in the right inputs and conversely. -/
 private theorem stasheff_of_act_eq
     (act : (j i : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin j => Aᵐᵒᵖ)
       (MultilinearMap (RingHom.id R) (fun _ : Fin i => Bᵐᵒᵖ) (M →ₗ[R] M)))
@@ -148,10 +158,11 @@ private theorem stasheff_of_act_eq
   convert Mm.stasheff i j b a m using 1
   abel
 
-/-- **The opposite bimodule.** An ungraded `A∞` bimodule `_B M_A` is an ungraded `A∞` bimodule
-`_{Aᵐᵒᵖ} M_{Bᵐᵒᵖ}`, with the differentials `op ∘ dA ∘ unop` and `op ∘ dB ∘ unop`, through the
-operations
-`m^op_{j,1,i}(c₁, …, cⱼ, m, e₁, …, eᵢ) = m_{i,1,j}(unop eᵢ, …, unop e₁, m, unop cⱼ, …, unop c₁)`:
+/-- *The opposite bimodule.* An ungraded $`A_\infty` bimodule $`{}_B M_A` is an ungraded $`A_\infty`
+bimodule $`{}_{A^{mop}} M_{B^{mop}}`, with the differentials
+$`\operatorname{op} \circ dA \circ \operatorname{unop}` and
+$`\operatorname{op} \circ dB \circ \operatorname{unop}`, through the operations
+$`m^{op}_{j,1,i}(c_1, \ldots, c_j, m, e_1, \ldots, e_i) = m_{i,1,j}(\operatorname{unop}(e_i), \ldots, \operatorname{unop}(e_1), m, \operatorname{unop}(c_j), \ldots, \operatorname{unop}(c_1))`:
 the two sides are exchanged and the inputs on each side reversed. -/
 noncomputable def op :
     UngradedAInfinityBimodule ((opLinearEquiv R).conj dA) ((opLinearEquiv R).conj dB) M where
@@ -174,16 +185,18 @@ noncomputable def op :
           MultilinearMap.coe_mk, smul_apply] }
   stasheff := Mm.stasheff_of_act_eq _ fun _ _ _ _ => rfl
 
-/-- The operation `m^op_{j,1,i}(c₁, …, cⱼ, ·, e₁, …, eᵢ)` of the opposite bimodule is the operation
-`m_{i,1,j}(unop eᵢ, …, unop e₁, ·, unop cⱼ, …, unop c₁)` of `M`. -/
+/-- The operation $`m^{op}_{j,1,i}(c_1, \ldots, c_j, \cdot, e_1, \ldots, e_i)` of the opposite
+bimodule is the operation
+$`m_{i,1,j}(\operatorname{unop}(e_i), \ldots, \operatorname{unop}(e_1), \cdot, \operatorname{unop}(c_j), \ldots, \operatorname{unop}(c_1))`
+of {lean}`M`. -/
 @[simp]
 theorem op_act (j i : ℕ) (c : Fin j → Aᵐᵒᵖ) (e : Fin i → Bᵐᵒᵖ) :
     Mm.op.act j i c e =
       Mm.act i j (fun l => unop (e (Fin.rev l))) (fun l => unop (c (Fin.rev l))) :=
   (rfl)
 
-/-- The opposite bimodule has no operation with `j` left and `i` right inputs when `M` has none
-with `i` left and `j` right inputs. -/
+/-- The opposite bimodule has no operation with {lean}`j` left and {lean}`i` right inputs when
+{lean}`M` has none with {lean}`i` left and {lean}`j` right inputs. -/
 theorem op_act_eq_zero {i j : ℕ} (h : Mm.act i j = 0) : Mm.op.act j i = 0 := by
   ext c e m
   simp [h]

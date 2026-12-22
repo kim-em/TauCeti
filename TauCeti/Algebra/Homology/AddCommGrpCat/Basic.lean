@@ -10,24 +10,30 @@ public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological complexes of abelian groups
 
-Elementwise API for homological complexes in `AddCommGrpCat`: the square of the differential
-vanishes on elements (`HomologicalComplex.addCommGrpCat_d_comp_d_apply`). This is the
-`AddCommGrpCat` counterpart of `HomologicalComplex.d_comp_d_apply` for complexes of modules.
+Elementwise API for homological complexes in {name}`AddCommGrpCat`: the square of the differential
+vanishes on elements ({forward}`HomologicalComplex.addCommGrpCat_d_comp_d_apply`). This is the
+{name}`AddCommGrpCat` counterpart of
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Basic")}`HomologicalComplex.d_comp_d_apply` for
+complexes of modules.
 
 The cycles and homology of such a complex are described on elements as well: the inclusion of the
 cycles is injective, an element killed by the differential is a cycle
-(`HomologicalComplex.addCommGrpCat_exists_iCycles_eq`), the class map onto the homology is
+({forward}`HomologicalComplex.addCommGrpCat_exists_iCycles_eq`), the class map onto the homology is
 surjective and commutes with homology maps
-(`HomologicalComplex.addCommGrpCat_homologyMap_homologyπ_apply`), and a cycle has zero class
-exactly when it is a boundary (`HomologicalComplex.addCommGrpCat_homologyπ_eq_zero_iff`). The
-connecting map of a short exact sequence of complexes of abelian groups is computed on cycles
-(`CategoryTheory.ShortComplex.ShortExact.addCommGrpCat_δ_homologyπ`). These are the
-`AddCommGrpCat` counterparts of the corresponding lemmas for complexes of modules in
-`TauCeti.Algebra.Homology.ModuleCat.Basic`.
+({forward}`HomologicalComplex.addCommGrpCat_homologyMap_homologyπ_apply`), and a cycle has zero
+class exactly when it is a boundary
+({forward}`HomologicalComplex.addCommGrpCat_homologyπ_eq_zero_iff`). The connecting map of a short
+exact sequence of complexes of abelian groups is computed on cycles
+({forward}`CategoryTheory.ShortComplex.ShortExact.addCommGrpCat_δ_homologyπ`). These are the
+{name}`AddCommGrpCat` counterparts of the corresponding lemmas for complexes of modules in
+{module -checked}`TauCeti.Algebra.Homology.ModuleCat.Basic`.
 -/
 
 public section
@@ -49,33 +55,33 @@ section Homology
 
 variable {ι : Type*} {c : ComplexShape ι} (K : HomologicalComplex AddCommGrpCat c) (n : ι)
 
-/-- The inclusion of the degree-`n` cycles of a complex of abelian groups into its degree-`n` term
-is injective. -/
+/-- The inclusion of the degree-{lean}`n` cycles of a complex of abelian groups into its
+degree-{lean}`n` term is injective. -/
 lemma addCommGrpCat_iCycles_injective : Function.Injective (K.iCycles n).hom :=
   (AddCommGrpCat.mono_iff_injective _).1 inferInstance
 
 variable {n} in
-/-- In a complex of abelian groups, an element of degree `n` killed by the differential to degree
-`c.next n` is the underlying element of a cycle. -/
+/-- In a complex of abelian groups, an element of degree {lean}`n` killed by the differential to
+degree {lean}`c.next n` is the underlying element of a cycle. -/
 lemma addCommGrpCat_exists_iCycles_eq {m : ι} (hm : c.next n = m) (x : K.X n)
     (hx : (K.d n m).hom x = 0) : ∃ z : K.cycles n, (K.iCycles n).hom z = x :=
   (ShortComplex.ab_exact_iff _).1 ((ShortComplex.mk _ _ (K.iCycles_d n m)).exact_of_f_is_kernel
     (K.cyclesIsKernel n m hm)) x hx
 
-/-- The class map from the degree-`n` cycles of a complex of abelian groups onto its degree-`n`
-homology is surjective. -/
+/-- The class map from the degree-{lean}`n` cycles of a complex of abelian groups onto its
+degree-{lean}`n` homology is surjective. -/
 lemma addCommGrpCat_homologyπ_surjective : Function.Surjective (K.homologyπ n).hom :=
   (AddCommGrpCat.epi_iff_surjective _).1 inferInstance
 
-/-- The differential out of degree `n` of a complex of abelian groups kills every cycle of
-degree `n`, on elements. -/
+/-- The differential out of degree {lean}`n` of a complex of abelian groups kills every cycle of
+degree {lean}`n`, on elements. -/
 @[simp]
 lemma addCommGrpCat_d_iCycles_apply (m : ι) (z : K.cycles n) :
     (K.d n m).hom ((K.iCycles n).hom z) = 0 := by
   rw [← AddCommGrpCat.comp_apply, K.iCycles_d, AddCommGrpCat.zero_apply]
 
-/-- The underlying element of the cycle `K.toCycles m n y` is the boundary `K.d m n y`, on
-elements of complexes of abelian groups. -/
+/-- The underlying element of the cycle {lean}`K.toCycles m n y` is the boundary {lean}`K.d m n y`,
+on elements of complexes of abelian groups. -/
 @[simp]
 lemma addCommGrpCat_iCycles_toCycles_apply (m : ι) (y : K.X m) :
     (K.iCycles n).hom ((K.toCycles m n).hom y) = (K.d m n).hom y := by
@@ -99,8 +105,8 @@ lemma addCommGrpCat_homologyMap_homologyπ_apply {L : HomologicalComplex AddComm
   rw [← AddCommGrpCat.comp_apply, homologyπ_naturality, AddCommGrpCat.comp_apply]
 
 variable {n} in
-/-- A degree-`n` cycle of a complex of abelian groups has zero homology class exactly when it is a
-boundary, the image of an element of the term of degree `c.prev n`. -/
+/-- A degree-{lean}`n` cycle of a complex of abelian groups has zero homology class exactly when it
+is a boundary, the image of an element of the term of degree {lean}`c.prev n`. -/
 lemma addCommGrpCat_homologyπ_eq_zero_iff {m : ι} (hm : c.prev n = m) (z : K.cycles n) :
     (K.homologyπ n).hom z = 0 ↔ ∃ y : K.X m, (K.d m n).hom y = (K.iCycles n).hom z := by
   have hS := ShortComplex.exact_of_g_is_cokernel
@@ -123,10 +129,11 @@ namespace CategoryTheory.ShortComplex.ShortExact
 variable {ι : Type*} {c : ComplexShape ι}
   {S : ShortComplex (HomologicalComplex AddCommGrpCat.{u} c)} (hS : S.ShortExact)
 
-/-- **The connecting map of a short exact sequence of complexes of abelian groups, on classes.**
-Let `z₃` be a cycle of `S.X₃` in degree `i`, `x₂` an element of `S.X₂` in degree `i` lifting it,
-and `z₁` a cycle of `S.X₁` in degree `j` whose image in `S.X₂` is the differential of `x₂`. Then
-the connecting map sends the class of `z₃` to the class of `z₁`. -/
+/-- *The connecting map of a short exact sequence of complexes of abelian groups, on classes.* Let
+{lean}`z₃` be a cycle of {lean}`S.X₃` in degree {lean}`i`, {lean}`x₂` an element of {lean}`S.X₂` in
+degree {lean}`i` lifting it, and {lean}`z₁` a cycle of {lean}`S.X₁` in degree {lean}`j` whose image
+in {lean}`S.X₂` is the differential of {lean}`x₂`. Then the connecting map sends the class of
+{lean}`z₃` to the class of {lean}`z₁`. -/
 theorem addCommGrpCat_δ_homologyπ (i j : ι) (hij : c.Rel i j) (z₃ : S.X₃.cycles i)
     (x₂ : S.X₂.X i) (hx₂ : (S.g.f i).hom x₂ = (S.X₃.iCycles i).hom z₃) (z₁ : S.X₁.cycles j)
     (hz₁ : (S.f.f j).hom ((S.X₁.iCycles j).hom z₁) = (S.X₂.d i j).hom x₂) :

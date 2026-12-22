@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.CategoryTheory.Linear.HomCokernel.Basic
 
+set_option doc.verso true
+
 /-!
 # Computing Ext¹ from an injective copresentation
 
-For a short exact sequence `S : 0 → M → I₀ → I₁ → 0` with `I₀` injective, the Hom cokernel
-`Hom(X, I₁) / im(Hom(X, I₀))` computes `Ext¹(X, M)`. A map to `I₁` represents the pullback
-of the copresentation along that map. This is the covariant counterpart of
-`TauCeti.homCokernelEquivExt`.
+For a short exact sequence $`S : 0 \to M \to I_0 \to I_1 \to 0` with $`I_0` injective, the Hom
+cokernel $`\operatorname{Hom}(X, I_1) / im(\operatorname{Hom}(X, I_0))` computes
+$`\operatorname{Ext}^1(X, M)`. A map to $`I_1` represents the pullback of the copresentation along
+that map. This is the covariant counterpart of
+{name (scope := "TauCeti.Algebra.Homology.Ext.Presentation")}`TauCeti.homCokernelEquivExt`.
 -/
 
 public section
@@ -28,7 +31,8 @@ universe u v w t
 variable (R : Type t) [Ring R] {C : Type u} [Category.{v} C] [Abelian C] [Linear R C]
   [HasExt.{w} C] {S : ShortComplex C} (hS : S.ShortExact) (X : C)
 
-/-- The Hom connecting map into `Ext¹(X, S.X₁)` pulls back the extension class of `S`. -/
+/-- The Hom connecting map into $`\operatorname{Ext}^1(X, X_1)`, where $`X_1` is {lean}`S.X₁` pulls
+back the extension class of {lean}`S`. -/
 noncomputable def covariantHomBoundary : (X ⟶ S.X₃) →ₗ[R] Ext.{w} X S.X₁ 1 where
   toFun f := (Ext.mk₀ f).comp hS.extClass (zero_add 1)
   map_add' := by simp [Ext.mk₀_add]
@@ -40,7 +44,8 @@ theorem covariantHomBoundary_apply (f : X ⟶ S.X₃) :
     covariantHomBoundary R hS X f = (Ext.mk₀ f).comp hS.extClass (zero_add 1) :=
   (rfl)
 
-/-- The maps in the kernel of the Hom connecting map are exactly the maps lifting to `S.X₂`. -/
+/-- The maps in the kernel of the Hom connecting map are exactly the maps lifting to {lean}`S.X₂`.
+-/
 theorem ker_covariantHomBoundary :
     (covariantHomBoundary R hS X).ker = (Linear.rightComp R X S.g).range := by
   ext f
@@ -51,7 +56,7 @@ theorem covariantHomBoundary_surjective [Injective S.X₂] :
     Function.Surjective (covariantHomBoundary R hS X) := fun e ↦ by
   simpa using hS.exists_mk₀_comp_extClass_eq e
 
-/-- The Hom cokernel of an injective copresentation computes `Ext¹`. -/
+/-- The Hom cokernel of an injective copresentation computes $`\operatorname{Ext}^1`. -/
 noncomputable def covariantHomCokernelEquivExt [Injective S.X₂] :
     CovariantHomCokernel R S.g X ≃ₗ[R] Ext.{w} X S.X₁ 1 :=
   (Submodule.quotEquivOfEq _ _ (ker_covariantHomBoundary R hS X).symm).trans
@@ -72,7 +77,7 @@ theorem covariantHomCokernelEquivExt_symm_mk₀_comp [Injective S.X₂] (f : X �
         ((Ext.mk₀ f).comp hS.extClass (zero_add 1)) = Submodule.Quotient.mk f := by
   rw [← covariantHomCokernelEquivExt_mk R hS X, LinearEquiv.symm_apply_apply]
 
-/-- The Hom-cokernel computation of `Ext¹` is natural in the source object. -/
+/-- The Hom-cokernel computation of $`\operatorname{Ext}^1` is natural in the source object. -/
 @[simp]
 theorem covariantHomCokernelEquivExt_naturality [Injective S.X₂] {X' : C} (g : X' ⟶ X)
     (x : CovariantHomCokernel R S.g X) :

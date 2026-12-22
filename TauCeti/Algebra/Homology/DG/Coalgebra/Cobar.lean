@@ -8,57 +8,65 @@ module
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Defs
 public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.LinearAlgebra.TensorAlgebra.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cobar construction of a differential graded coalgebra
 
-Let `(C, Δ, d)` be a noncounital differential graded coalgebra, for instance the coaugmentation
-coideal `ker ε` of a coaugmented differential graded coalgebra `R ⊕ ker ε` with its reduced
-coproduct.  Its **cobar construction** is the tensor algebra
+Let $`(C, \Delta, d)` be a noncounital differential graded coalgebra, for instance the
+coaugmentation coideal $`\ker \varepsilon` of a coaugmented differential graded coalgebra
+$`R \oplus \ker \varepsilon` with its reduced coproduct. Its *cobar construction* is the tensor
+algebra
 
-`Ω C = T(s⁻¹ C)`
+$`\Omega C = T(s^{-1} C)`
 
-on the desuspension of `C`, graded by input degree, where `s⁻¹ c` has degree `|c| + 1`.  The
-underlying algebra is `TensorAlgebra R C`, whose generator `ι c` stands for `s⁻¹ c`; the
-desuspension is recorded only in the grading `TauCeti.tensorAlgebraPiece (G.shift (-1))`.  Its
-differential is the odd derivation (`TauCeti.tensorAlgebraDerivation`) with the values
+on the desuspension of $`C`, graded by input degree, where $`s^{-1} c` has degree $`|c| + 1`. The
+underlying algebra is the tensor algebra {name}`TensorAlgebra` of $`C` over $`R`, whose generator
+$`\iota c` stands for $`s^{-1} c`; the desuspension is recorded only in the grading
+$`\operatorname{tensorAlgebraPiece}(\operatorname{shift}(G, -1))`. Its differential is the odd
+derivation ({name}`TauCeti.tensorAlgebraDerivation`) with the values
 
-`d_Ω (s⁻¹ c) = -s⁻¹ (d c) + ∑ (-1) ^ |c'| s⁻¹ c' * s⁻¹ c''`   for `Δ c = ∑ c' ⊗ c''`
+$`d_{\Omega}(s^{-1} c) = -s^{-1}(d(c)) + \sum (-1)^{|c'|} s^{-1} c' \cdot s^{-1} c''` for
+$`\Delta c = \sum c' \otimes c''`
 
-on generators.  The first term is the internal differential of the desuspension, and the second is
-the coproduct followed by `s⁻¹ ⊗ s⁻¹`, whose Koszul sign is `(-1) ^ |c'|` because `s⁻¹` has
-degree one; on generators it reads `ι (τ c') * ι c''` for the Koszul twist `τ` of `C`.
+on generators. The first term is the internal differential of the desuspension, and the second is
+the coproduct followed by $`s^{-1} \otimes s^{-1}`, whose Koszul sign is $`(-1)^{|c'|}` because
+$`s^{-1}` has degree one; on generators it reads $`\iota(\tau(c')) \cdot \iota(c'')` for the Koszul
+twist $`\tau` of $`C`.
 
 The differential squares to zero
-(`TauCeti.IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential`).  Since `d_Ω` is a derivation
-for which `d_Ω ∘ d_Ω` is an unsigned derivation, it is enough to check this on a generator
-`s⁻¹ c`.  There the terms quadratic in generators cancel because `d` is a
-coderivation and anticommutes with `τ`, the terms cubic in generators cancel by coassociativity,
-and the remaining term is `s⁻¹ (d (d c)) = 0`.
+({forward}`TauCeti.IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential`). Since $`d_{\Omega}` is
+a derivation for which $`d_{\Omega} \circ d_{\Omega}` is an unsigned derivation, it is enough to
+check this on a generator $`s^{-1} c`. There the terms quadratic in generators cancel because $`d`
+is a coderivation and anticommutes with $`\tau`, the terms cubic in generators cancel by
+coassociativity, and the remaining term is $`s^{-1}(d(d(c))) = 0`.
 
 ## Main definitions
 
-* `TauCeti.cobarDifferential`: the differential of the cobar construction on `TensorAlgebra R C`.
+* {forward}`TauCeti.cobarDifferential`: the differential of the cobar construction on
+  the tensor algebra {name}`TensorAlgebra` of $`C` over $`R`.
 
 ## Main results
 
-* `TauCeti.cobarDifferential_ι`: the differential on generators.
-* `TauCeti.cobarDifferential_algebraMap` and `TauCeti.cobarDifferential_one`: the differential
-  annihilates scalars.
-* `TauCeti.cobarDifferential_mul`: the graded Leibniz rule.
-* `TauCeti.IsNonCounitalDGCoalgebra.cobarDifferential_cobarDifferential`: the differential squares
-  to zero.
-* `TauCeti.IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential`: **the cobar construction of
-  a noncounital differential graded coalgebra is a differential graded algebra**.
+* {forward}`TauCeti.cobarDifferential_ι`: the differential on generators.
+* {forward}`TauCeti.cobarDifferential_algebraMap` and {forward}`TauCeti.cobarDifferential_one`: the
+  differential annihilates scalars.
+* {forward}`TauCeti.cobarDifferential_mul`: the graded Leibniz rule.
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.cobarDifferential_cobarDifferential`: the differential
+  squares to zero.
+* {forward}`TauCeti.IsNonCounitalDGCoalgebra.isDGAlgebra_cobarDifferential`: *the cobar construction
+  of a noncounital differential graded coalgebra is a differential graded algebra*.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Grundlehren der mathematischen Wissenschaften
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Grundlehren der mathematischen Wissenschaften
   346, Springer (2012), Section 2.2, for the cobar construction of a coaugmented differential
   graded coalgebra.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Contemporary Mathematics 406
+* B. Keller, _A-infinity algebras, modules and functor categories_, Contemporary Mathematics 406
   (2006), Section 4, for the bar--cobar adjunction and the enveloping differential graded algebra
-  `Ω B A` of an `A∞` algebra.
+  $`\Omega B A` of an $`A_\infty` algebra.
 -/
 
 public section
@@ -72,8 +80,8 @@ universe uR uC
 variable {R : Type uR} {C : Type uC} [CommRing R] [AddCommGroup C] [Module R C]
   (G : InternalGrading R C ℤ) (Δ : C →ₗ[R] C ⊗[R] C) (d : C →ₗ[R] C)
 
-/-- The quadratic part `c' ⊗ c'' ↦ s⁻¹ c' * s⁻¹ c''` of the cobar differential, with the Koszul
-sign `(-1) ^ |c'|` of `s⁻¹ ⊗ s⁻¹`. -/
+/-- The quadratic part $`c' \otimes c'' \mapsto s^{-1} c' \cdot s^{-1} c''` of the cobar
+differential, with the Koszul sign $`(-1)^{|c'|}` of $`s^{-1} \otimes s^{-1}`. -/
 private noncomputable def cobarQuadratic : C ⊗[R] C →ₗ[R] TensorAlgebra R C :=
   LinearMap.mul' R (TensorAlgebra R C) ∘ₗ TensorProduct.map (ι R ∘ₗ G.koszulTwist 1) (ι R)
 
@@ -81,8 +89,10 @@ private theorem cobarQuadratic_tmul (a b : C) :
     cobarQuadratic G (a ⊗ₜ b) = ι R (G.koszulTwist 1 a) * ι R b := by
   simp [cobarQuadratic]
 
-/-- The product `ι a * s⁻¹ (b ⊗ c) ↦ s⁻¹ a * (s⁻¹ b * s⁻¹ c)` of three generators, with the Koszul
-twist on the middle one; it is the common value of the two cubic terms of `d_Ω (d_Ω (s⁻¹ c))`. -/
+/-- The product
+$`\iota a \cdot s^{-1}(b \otimes c) \mapsto s^{-1} a \cdot (s^{-1} b \cdot s^{-1} c)` of three
+generators, with the Koszul twist on the middle one; it is the common value of the two cubic terms
+of $`d_{\Omega}(d_{\Omega}(s^{-1} c))`. -/
 private noncomputable def cobarCubic : C ⊗[R] (C ⊗[R] C) →ₗ[R] TensorAlgebra R C :=
   LinearMap.mul' R (TensorAlgebra R C) ∘ₗ TensorProduct.map (ι R) (cobarQuadratic G)
 
@@ -90,18 +100,20 @@ private theorem cobarCubic_tmul (a : C) (w : C ⊗[R] C) :
     cobarCubic G (a ⊗ₜ w) = ι R a * cobarQuadratic G w := by
   simp [cobarCubic]
 
-/-- The values `-s⁻¹ (d c) + (s⁻¹ ⊗ s⁻¹) (Δ c)` of the cobar differential on generators. -/
+/-- The values $`-s^{-1}(d(c)) + (s^{-1} \otimes s^{-1})(\Delta(c))` of the cobar differential on
+generators. -/
 private noncomputable def cobarGenerator : C →ₗ[R] TensorAlgebra R C :=
   cobarQuadratic G ∘ₗ Δ - ι R ∘ₗ d
 
 private theorem cobarGenerator_apply (c : C) :
     cobarGenerator G Δ d c = cobarQuadratic G (Δ c) - ι R (d c) := (rfl)
 
-/-- The **differential of the cobar construction** `Ω C = T(s⁻¹ C)` of a noncounital differential
-graded coalgebra `(C, Δ, d)`: the odd derivation of the tensor algebra on `C`, graded by
-`tensorAlgebraPiece (G.shift (-1))` so that the generator `ι c = s⁻¹ c` has degree `|c| + 1`,
-which sends `s⁻¹ c` to `-s⁻¹ (d c) + ∑ (-1) ^ |c'| s⁻¹ c' * s⁻¹ c''` for `Δ c = ∑ c' ⊗ c''`
-(`cobarDifferential_ι`). -/
+/-- The *differential of the cobar construction* $`\Omega C = T(s^{-1} C)` of a noncounital
+differential graded coalgebra $`(C, \Delta, d)`: the odd derivation of the tensor algebra on
+{lean}`C`, graded by {lean}`tensorAlgebraPiece (G.shift (-1))` so that the generator
+$`\iota c = s^{-1} c` has degree $`|c| + 1`, which sends $`s^{-1} c` to
+$`-s^{-1}(d(c)) + \sum (-1)^{|c'|} s^{-1} c' \cdot s^{-1} c''` for $`\Delta c = \sum c' \otimes c''`
+({forward}`cobarDifferential_ι`). -/
 noncomputable def cobarDifferential : TensorAlgebra R C →ₗ[R] TensorAlgebra R C :=
   tensorAlgebraDerivation (G.shift (-1)) (cobarGenerator G Δ d)
 
@@ -109,8 +121,8 @@ private theorem cobarDifferential_ι_eq (c : C) :
     cobarDifferential G Δ d (ι R c) = cobarQuadratic G (Δ c) - ι R (d c) := by
   rw [cobarDifferential, tensorAlgebraDerivation_ι, cobarGenerator_apply]
 
-/-- The cobar differential on a generator `s⁻¹ c`: the desuspended coproduct, with the Koszul twist
-of the first tensor factor, minus the desuspended differential. -/
+/-- The cobar differential on a generator $`s^{-1} c`: the desuspended coproduct, with the Koszul
+twist of the first tensor factor, minus the desuspended differential. -/
 @[simp]
 theorem cobarDifferential_ι (c : C) :
     cobarDifferential G Δ d (ι R c) =
@@ -129,15 +141,16 @@ theorem cobarDifferential_algebraMap (r : R) :
 theorem cobarDifferential_one : cobarDifferential G Δ d 1 = 0 :=
   tensorAlgebraDerivation_one _ _
 
-/-- The **graded Leibniz rule** of the cobar differential, for a left factor of degree `p` in the
-cobar grading. -/
+/-- The *graded Leibniz rule* of the cobar differential, for a left factor of degree {lean}`p` in
+the cobar grading. -/
 theorem cobarDifferential_mul {p : ℤ} {x : TensorAlgebra R C}
     (hx : x ∈ tensorAlgebraPiece (G.shift (-1)) p) (y : TensorAlgebra R C) :
     cobarDifferential G Δ d (x * y) =
       cobarDifferential G Δ d x * y + p.negOnePow • (x * cobarDifferential G Δ d y) :=
   tensorAlgebraDerivation_mul_of_mem _ _ hx y
 
-/-- The graded Leibniz rule for `cobarDifferential`, expressed globally via the Koszul twist. -/
+/-- The graded Leibniz rule for {name}`cobarDifferential`, expressed globally via the Koszul twist.
+-/
 theorem cobarDifferential_mul_koszulTwist (x y : TensorAlgebra R C) :
     cobarDifferential G Δ d (x * y) =
       cobarDifferential G Δ d x * y +
@@ -170,9 +183,10 @@ private theorem cobarGenerator_mem {p : ℤ} {c : C} (hc : c ∈ (G.shift (-1)).
       (ι_mem_tensorAlgebraPiece _ hb')
   · simpa [add_assoc] using h.map_mem hc
 
-/-- The cobar differential of a desuspended coproduct, before the coproduct is substituted:
-on any `w = ∑ a ⊗ b`, the terms of `d_Ω (s⁻¹ a * s⁻¹ b)` quadratic in generators combine with the
-desuspension of `(d ⊗ 1 + τ ⊗ d) w` to leave only the two cubic terms. -/
+/-- The cobar differential of a desuspended coproduct, before the coproduct is substituted: on any
+$`w = \sum a \otimes b`, the terms of $`d_{\Omega}(s^{-1}(a) \cdot s^{-1}(b))` quadratic in
+generators combine with the desuspension of $`(d \otimes 1 + \tau \otimes d) w` to leave only the
+two cubic terms. -/
 private theorem cobarDifferential_comp_cobarQuadratic :
     cobarDifferential G Δ d ∘ₗ cobarQuadratic G -
         cobarQuadratic G ∘ₗ (d.rTensor C + TensorProduct.map (G.koszulTwist 1) d) =
@@ -200,7 +214,7 @@ private theorem cobarDifferential_comp_cobarQuadratic :
     h.koszulTwist_differential, ← hΔ, sub_mul, mul_sub, neg_mul]
   abel
 
-/-- **The cobar differential squares to zero on generators.** -/
+/-- *The cobar differential squares to zero on generators.* -/
 theorem cobarDifferential_cobarDifferential_ι (c : C) :
     cobarDifferential G Δ d (cobarDifferential G Δ d (ι R c)) = 0 := by
   have hq := LinearMap.congr_fun (cobarDifferential_comp_cobarQuadratic h) (Δ c)
@@ -210,15 +224,15 @@ theorem cobarDifferential_cobarDifferential_ι (c : C) :
   rw [cobarDifferential_ι_eq, map_sub, hq, cobarDifferential_ι_eq, h.sq_zero, map_zero, sub_zero,
     h.comul_differential_apply, LinearMap.add_apply, sub_self]
 
-/-- **The cobar differential squares to zero.** -/
+/-- *The cobar differential squares to zero.* -/
 theorem cobarDifferential_cobarDifferential (x : TensorAlgebra R C) :
     cobarDifferential G Δ d (cobarDifferential G Δ d x) = 0 :=
   tensorAlgebraDerivation_tensorAlgebraDerivation (cobarGenerator_mem h)
     (fun c ↦ by simpa [cobarDifferential] using h.cobarDifferential_cobarDifferential_ι c) x
 
-/-- **The cobar construction is a differential graded algebra**: the tensor algebra on a
-noncounital differential graded coalgebra `C`, graded so that the generator `s⁻¹ c` has degree
-`|c| + 1`, with the cobar differential. -/
+/-- *The cobar construction is a differential graded algebra*: the tensor algebra on a noncounital
+differential graded coalgebra {lean}`C`, graded so that the generator $`s^{-1} c` has degree
+$`|c| + 1`, with the cobar differential. -/
 theorem isDGAlgebra_cobarDifferential :
     IsDGAlgebra (tensorAlgebraPiece (G.shift (-1))) (cobarDifferential G Δ d) :=
   isDGAlgebra_tensorAlgebraDerivation (cobarGenerator_mem h)

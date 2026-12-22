@@ -7,57 +7,63 @@ module
 
 public import TauCeti.Algebra.Category.GradedVectorSpace.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.ForgetGrading.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The q-Euler form of graded vector spaces
 
-Let `k` be a field, and let `TauCeti.GradedVectorSpace k` be the category of `ℤ`-graded
-vector spaces with its grading shift `(V{1})ᵢ = V_{i-1}`, from
-`TauCeti.Algebra.Category.GradedVectorSpace.Basic`.
+Let $`k` be a field, and let {name}`TauCeti.GradedVectorSpace` $`k` be the category of
+$`\mathbb{Z}`-graded vector spaces with its grading shift $`(V\{1\})_i = V_{i-1}`, from
+{module}`TauCeti.Algebra.Category.GradedVectorSpace.Basic`.
 
-The one-dimensional space `M = k` placed in degree `0` is the smallest nontrivial test of the
-q-Euler formalism: it is projective, it is not isomorphic to any of its shifts `M{j}` with
-`j ≠ 0`, its degree-zero endomorphisms are one-dimensional, and it has no higher `Ext`. Hence
+The one-dimensional space $`M = k` placed in degree $`0` is the smallest nontrivial test of the
+q-Euler formalism: it is projective, it is not isomorphic to any of its shifts $`M\{j\}` with
+$`j \ne 0`, its degree-zero endomorphisms are one-dimensional, and it has no higher
+$`\operatorname{Ext}`. Hence
 
-```text
+```
 χ_q(M, M) = 1,    χ_q(M, M{1}) = q = q χ_q(M, M),    χ_q(M{1}, M) = q⁻¹ = q⁻¹ χ_q(M, M).
 ```
 
-At `q = 1` the three values agree, while at `q = -1` a single shift changes the sign.
+At $`q = 1` the three values agree, while at $`q = -1` a single shift changes the sign.
 
-Forgetting the grading is the functor `U` taking the direct sum `⨁ᵢ Vᵢ` of the pieces; it is
-invariant under the shift, `{1} ⋙ U ≅ U`, and `U M ≅ k`. In every cohomological degree the
-bigraded `Ext` groups of `(M, M)` assemble into the ungraded `Ext` groups of `(U M, U M)` in
-`ModuleCat k`; this is checked directly, by computing both sides, and it identifies the value of
-`χ_q(M, M)` at `q = 1` with the ordinary Ext-Euler characteristic `χ(U M, U M) = 1`.
+Forgetting the grading is the functor $`U` taking the direct sum $`\bigoplus_i V_i` of the pieces;
+it is invariant under the shift, $`U \circ \{1\} \cong U`, and $`U M \cong k`. In every
+cohomological degree the bigraded $`\operatorname{Ext}` groups of $`(M, M)` assemble into the
+ungraded $`\operatorname{Ext}` groups of $`(U M, U M)` in {name}`ModuleCat` $`k`; this is checked
+directly, by computing both sides, and it identifies the value of $`\chi_q(M, M)` at $`q = 1` with
+the ordinary Ext-Euler characteristic $`\chi(U M, U M) = 1`.
 
 ## Main results
 
-* `TauCeti.GradedVectorSpace.gradedExtEuler_unit`: `χ_q(M, M) = 1`.
-* `TauCeti.GradedVectorSpace.gradedExtEuler_unit_shiftTarget` and
-  `TauCeti.GradedVectorSpace.gradedExtEuler_unit_shiftSource`: `χ_q(M, M{1}) = q` and
-  `χ_q(M{1}, M) = q⁻¹`.
-* `TauCeti.GradedVectorSpace.laurentEval_gradedExtEuler_unit_shiftTarget` and
-  `TauCeti.GradedVectorSpace.laurentEval_gradedExtEuler_unit_shiftSource`: their values at
-  `q = ε` for `ε = ±1`; in particular
-  `TauCeti.GradedVectorSpace.laurentEval_neg_one_gradedExtEuler_unit_shiftTarget`: at `q = -1`,
-  `χ_q(M, M{1})` is the negative of `χ_q(M, M)`.
-* `TauCeti.GradedVectorSpace.isGradedExtComparison_unit`: the bigraded `Ext` groups of `(M, M)`
-  assemble into the `Ext` groups of the underlying ungraded pair `(U M, U M)` in `ModuleCat k`.
-* `TauCeti.GradedVectorSpace.laurentEval_one_gradedExtEuler_unit`: `χ_q(M, M)` at `q = 1` is the
-  ordinary Ext-Euler characteristic of `(U M, U M)`.
-* `TauCeti.GradedVectorSpace.extEuler_moduleCat_field_self`: the ordinary Ext-Euler characteristic
-  `χ(k, k)` in `ModuleCat k` is `1`.
+* {forward}`TauCeti.GradedVectorSpace.gradedExtEuler_unit`: $`\chi_q(M, M) = 1`.
+* {forward}`TauCeti.GradedVectorSpace.gradedExtEuler_unit_shiftTarget` and
+  {forward}`TauCeti.GradedVectorSpace.gradedExtEuler_unit_shiftSource`: $`\chi_q(M, M\{1\}) = q` and
+  $`\chi_q(M\{1\}, M) = q^{-1}`.
+* {forward}`TauCeti.GradedVectorSpace.laurentEval_gradedExtEuler_unit_shiftTarget` and
+  {forward}`TauCeti.GradedVectorSpace.laurentEval_gradedExtEuler_unit_shiftSource`: their values at
+  $`q = \varepsilon` for $`\varepsilon = \pm1`; in particular
+  {forward}`TauCeti.GradedVectorSpace.laurentEval_neg_one_gradedExtEuler_unit_shiftTarget`: at
+  $`q = -1`, $`\chi_q(M, M\{1\})` is the negative of $`\chi_q(M, M)`.
+* {forward}`TauCeti.GradedVectorSpace.isGradedExtComparison_unit`: the bigraded
+  $`\operatorname{Ext}` groups of $`(M, M)` assemble into the $`\operatorname{Ext}` groups of the
+  underlying ungraded pair $`(U M, U M)` in {name}`ModuleCat` $`k`.
+* {forward}`TauCeti.GradedVectorSpace.laurentEval_one_gradedExtEuler_unit`: $`\chi_q(M, M)` at
+  $`q = 1` is the ordinary Ext-Euler characteristic of $`(U M, U M)`.
+* {forward}`TauCeti.GradedVectorSpace.extEuler_moduleCat_field_self`: the ordinary Ext-Euler
+  characteristic $`\chi(k, k)` in {name}`ModuleCat` $`k` is $`1`.
 
 ## Implementation notes
 
-The results hold for every choice of `HasExt` instances on the two categories: `Ext` groups are
-only used through their dimensions.
+The results hold for every choice of {name}`CategoryTheory.HasExt` instances on the two categories:
+$`\operatorname{Ext}` groups are only used through their dimensions.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for graded Grothendieck groups, the
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for graded Grothendieck groups, the
   q-Euler form and its shift conventions.
 -/
 
@@ -73,7 +79,7 @@ variable (k : Type u) [Field k]
 
 namespace GradedVectorSpace
 
-/-- The graded morphism spaces `Hom(M, M{j})` have finite Laurent support. -/
+/-- The graded morphism spaces $`\operatorname{Hom}(M, M\{j\})` have finite Laurent support. -/
 theorem hasFiniteLaurentSupport_hom_unit :
     HasFiniteLaurentSupport k fun j ↦ unit k ⟶ ((shift k) ^ j).functor.obj (unit k) := by
   refine HasFiniteLaurentSupport.of_finset (fun j ↦ ?_) {0} fun j hj ↦ ?_
@@ -85,19 +91,19 @@ theorem hasFiniteLaurentSupport_hom_unit :
       (Finset.notMem_singleton.1 hj)))
     exact φ.toEquiv.subsingleton
 
-/-! ### The q-Euler characteristic of `M = unit k` -/
+/-! ### The q-Euler characteristic of $`M` = {lean}`unit k` -/
 
 section GradedExtEuler
 
 variable [HasExt.{w} (GradedVectorSpace k)]
 
-/-- The pair `(M, M)` is graded Euler-admissible: `M` is projective and its graded morphism spaces
+/-- The pair $`(M, M)` is graded Euler-admissible: $`M` is projective and its graded morphism spaces
 have finite Laurent support. -/
 theorem isGradedEulerAdmissible_unit :
     IsGradedEulerAdmissible.{w} k (shift k) (unit k) (unit k) :=
   isGradedEulerAdmissible_of_projective k (shift k) _ _ (hasFiniteLaurentSupport_hom_unit k)
 
-/-- **`χ_q(M, M) = 1`**: the only surviving bigraded `Ext` group of `(M, M)` is the
+/-- *$`\chi_q(M, M) = 1`*: the only surviving bigraded {name}`Ext` group of $`(M, M)` is the
 one-dimensional space of degree-zero endomorphisms. -/
 @[simp]
 theorem gradedExtEuler_unit :
@@ -107,10 +113,11 @@ theorem gradedExtEuler_unit :
   rw [coeff_targetShiftGradedDimension, finrank_hom_unit_shift_pow, T_apply]
   simp
 
-/-- **`χ_q(M, M{1}) = q`**, that is, `q · χ_q(M, M)`: the q-Euler form is q-linear in its second
-argument. This holds for any admissibility witness, e.g.
-`(isGradedEulerAdmissible_unit k).shiftTarget`; the shifted target is written as
-`shiftFunctor _ 1`, the `simp`-normal form of `(shift k).functor`. -/
+/-- *$`\chi_q(M, M\{1\}) = q`*, that is, $`q \cdot \chi_q(M, M)`: the q-Euler form is q-linear in
+its second argument. This holds for any admissibility witness, e.g.
+{lean}`(isGradedEulerAdmissible_unit k).shiftTarget`; the shifted target is written as
+{lean}`shiftFunctor (GradedVectorSpace k) (1 : ℤ)`, the {tactic}`simp`-normal form of
+{lean}`(shift k).functor`. -/
 @[simp]
 theorem gradedExtEuler_unit_shiftTarget (h : IsGradedEulerAdmissible.{w} k (shift k) (unit k)
     ((shiftFunctor (GradedVectorSpace k) (1 : ℤ)).obj (unit k))) :
@@ -119,10 +126,11 @@ theorem gradedExtEuler_unit_shiftTarget (h : IsGradedEulerAdmissible.{w} k (shif
   exact (gradedExtEuler_shiftTarget (isGradedEulerAdmissible_unit.{w} k)).trans <| by
     rw [gradedExtEuler_unit, mul_one]
 
-/-- **`χ_q(M{1}, M) = q⁻¹`**, that is, `q⁻¹ · χ_q(M, M)`: the q-Euler form is q-antilinear in its
-first argument. This holds for any admissibility witness, e.g.
-`(isGradedEulerAdmissible_unit k).shiftSource`; the shifted source is written as
-`shiftFunctor _ 1`, the `simp`-normal form of `(shift k).functor`. -/
+/-- *$`\chi_q(M\{1\}, M) = q^{-1}`*, that is, $`q^{-1} \cdot \chi_q(M, M)`: the q-Euler form is
+q-antilinear in its first argument. This holds for any admissibility witness, e.g.
+{lean}`(isGradedEulerAdmissible_unit k).shiftSource`; the shifted source is written as
+{lean}`shiftFunctor (GradedVectorSpace k) (1 : ℤ)`, the {tactic}`simp`-normal form of
+{lean}`(shift k).functor`. -/
 @[simp]
 theorem gradedExtEuler_unit_shiftSource (h : IsGradedEulerAdmissible.{w} k (shift k)
     ((shiftFunctor (GradedVectorSpace k) (1 : ℤ)).obj (unit k)) (unit k)) :
@@ -131,20 +139,22 @@ theorem gradedExtEuler_unit_shiftSource (h : IsGradedEulerAdmissible.{w} k (shif
   exact (gradedExtEuler_shiftSource (isGradedEulerAdmissible_unit.{w} k)).trans <| by
     rw [gradedExtEuler_unit, mul_one]
 
-/-- At `q = ε` for a unit `ε : ℤˣ`, the value `χ_q(M, M{1})` becomes `ε`. -/
+/-- At $`q = \varepsilon` for a unit $`\varepsilon : \mathbb{Z}^x`, the value $`\chi_q(M, M\{1\})`
+becomes {lean}`ε`. -/
 theorem laurentEval_gradedExtEuler_unit_shiftTarget (ε : ℤˣ) :
     laurentEval ε (gradedExtEuler k (shift k) (isGradedEulerAdmissible_unit.{w} k).shiftTarget) =
       ε := by
   simp
 
-/-- At `q = ε` for a unit `ε : ℤˣ`, the value `χ_q(M{1}, M)` becomes `ε⁻¹`. -/
+/-- At $`q = \varepsilon` for a unit $`\varepsilon : \mathbb{Z}^x`, the value $`\chi_q(M\{1\}, M)`
+becomes $`\varepsilon^{-1}`. -/
 theorem laurentEval_gradedExtEuler_unit_shiftSource (ε : ℤˣ) :
     laurentEval ε (gradedExtEuler k (shift k) (isGradedEulerAdmissible_unit.{w} k).shiftSource) =
       ((ε⁻¹ : ℤˣ) : ℤ) := by
   simp
 
-/-- **At `q = -1` a single shift changes the sign**: `χ_q(M, M{1})` specializes to the negative of
-the specialization of `χ_q(M, M)`. -/
+/-- *At $`q = -1` a single shift changes the sign*: $`\chi_q(M, M\{1\})` specializes to the negative
+of the specialization of $`\chi_q(M, M)`. -/
 theorem laurentEval_neg_one_gradedExtEuler_unit_shiftTarget :
     laurentEval (-1 : ℤˣ)
         (gradedExtEuler k (shift k) (isGradedEulerAdmissible_unit.{w} k).shiftTarget) =
@@ -154,14 +164,14 @@ theorem laurentEval_neg_one_gradedExtEuler_unit_shiftTarget :
 
 end GradedExtEuler
 
-/-! ### Comparison with the underlying ungraded pair `(U M, U M)` -/
+/-! ### Comparison with the underlying ungraded pair $`(U M, U M)` -/
 
 section Comparison
 
 variable [HasExt.{w'} (ModuleCat.{u} k)]
 
-/-- **The ungraded Ext-Euler characteristic `χ(k, k) = 1`** in `ModuleCat k`, for any
-admissibility witness: `k` is projective with one-dimensional endomorphisms. -/
+/-- *The ungraded Ext-Euler characteristic $`\chi(k, k) = 1`* in {lean}`ModuleCat k`, for any
+admissibility witness: {lean}`k` is projective with one-dimensional endomorphisms. -/
 @[simp]
 theorem extEuler_moduleCat_field_self
     (h : IsEulerAdmissible.{w'} k (ModuleCat.of k k) (ModuleCat.of k k)) :
@@ -173,9 +183,10 @@ theorem extEuler_moduleCat_field_self
 
 variable [HasExt.{w} (GradedVectorSpace k)]
 
-/-- **The graded `Ext` groups of `(M, M)` assemble into the ungraded ones of `(U M, U M)`**: in
-each cohomological degree `n`, `⨁ j, Extⁿ(M, M{j}) ≅ Extⁿ_k(U M, U M)`. Both sides are computed:
-they are one-dimensional for `n = 0` and zero otherwise. -/
+/-- *The graded {name}`Ext` groups of $`(M, M)` assemble into the ungraded ones of $`(U M, U M)`*:
+in each cohomological degree $`n`,
+$`\bigoplus_j \operatorname{Ext}^n(M, M\{j\}) \cong \operatorname{Ext}^n_k(U M, U M)`. Both sides
+are computed: they are one-dimensional for $`n = 0` and zero otherwise. -/
 theorem isGradedExtComparison_unit :
     IsGradedExtComparison.{w, w'} k (shift k) (unit k) (unit k)
       ((GradedObject.total ℤ (ModuleCat.{u} k)).obj (unit k))
@@ -226,8 +237,8 @@ theorem isGradedExtComparison_unit :
         (Nat.le_add_left 1 m)
     rw [Module.finrank_zero_of_subsingleton, Module.finrank_zero_of_subsingleton]
 
-/-- **At `q = 1` the q-Euler characteristic of `(M, M)` is the ordinary Ext-Euler characteristic of
-the underlying ungraded pair `(U M, U M)`**, as it must be after forgetting the grading. -/
+/-- *At $`q = 1` the q-Euler characteristic of $`(M, M)` is the ordinary Ext-Euler characteristic of
+the underlying ungraded pair $`(U M, U M)`*, as it must be after forgetting the grading. -/
 theorem laurentEval_one_gradedExtEuler_unit :
     laurentEval (1 : ℤˣ) (gradedExtEuler k (shift k) (isGradedEulerAdmissible_unit.{w} k)) =
       extEuler.{w'} k ((isGradedExtComparison_unit.{w, w'} k).isEulerAdmissible

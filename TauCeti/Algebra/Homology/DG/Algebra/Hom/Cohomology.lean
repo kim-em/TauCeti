@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Cohomology
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the cohomology algebra
@@ -23,44 +26,44 @@ representative.
 
 Functoriality is what makes cohomology a usable invariant: it is the source of the notion of a
 quasi-isomorphism, a morphism inducing an isomorphism on cohomology, and it is the shadow on
-cohomology of the comparison between differential graded algebras and `A∞` algebras.
+cohomology of the comparison between differential graded algebras and $`A_\infty` algebras.
 
 ## Main definitions
 
-* `TauCeti.DGAlgHom.cyclesMap`: the induced graded algebra homomorphism on cycles.
-* `TauCeti.DGAlgHom.cohomologyMap`: the induced graded algebra homomorphism on cohomology.
-* `TauCeti.DGAlgHom.cohomologyDGAlgHom`: the cohomology map bundled as a morphism of
+* {forward}`TauCeti.DGAlgHom.cyclesMap`: the induced graded algebra homomorphism on cycles.
+* {forward}`TauCeti.DGAlgHom.cohomologyMap`: the induced graded algebra homomorphism on cohomology.
+* {forward}`TauCeti.DGAlgHom.cohomologyDGAlgHom`: the cohomology map bundled as a morphism of
   zero-differential DG algebras.
-* `TauCeti.dgAlgHomCohomologyOfZero`: the DG morphism from a zero-differential algebra to its
-  cohomology.
+* {forward}`TauCeti.dgAlgHomCohomologyOfZero`: the DG morphism from a zero-differential algebra to
+  its cohomology.
 
 ## Main results
 
-* `TauCeti.DGAlgHom.bijective_cohomologyMap_of_bijective`: a bijective DG morphism induces a
-  bijective cohomology map.
-* `TauCeti.bijective_cohomologyMap_dgAlgHomCohomologyOfZero`: the canonical morphism from a
+* {forward}`TauCeti.DGAlgHom.bijective_cohomologyMap_of_bijective`: a bijective DG morphism induces
+  a bijective cohomology map.
+* {forward}`TauCeti.bijective_cohomologyMap_dgAlgHomCohomologyOfZero`: the canonical morphism from a
   zero-differential algebra to its cohomology induces a bijective cohomology map.
-* `TauCeti.DGAlgHom.bijective_cohomologyMap_of_apply_eq_mk`: a DG morphism from `A` to its
+* {forward}`TauCeti.DGAlgHom.bijective_cohomologyMap_of_apply_eq_mk`: a DG morphism from $`A` to its
   cohomology with zero differential sending each cycle to its class is a quasi-isomorphism.
 
-* `TauCeti.DGAlgHom.cohomologyMap_mk`: the cohomology map sends the class of a cycle to the class
-  of its image.
-* `TauCeti.DGAlgHom.cohomologyMap_id` and `TauCeti.DGAlgHom.cohomologyMap_comp`: passage to
-  cohomology preserves identities and composition.
-* `TauCeti.DGAlgHom.bijective_cohomologyMap_iff_forall_cycles`: the quasi-isomorphism condition
-  expressed directly on cycles and boundaries.
-* `TauCeti.DGAlgHom.exists_d_eq_and_apply_eq` and `TauCeti.DGAlgHom.exists_mem_d_eq_and_apply_eq`:
-  along a surjective quasi-isomorphism `f`, a cycle `z` whose image is the boundary of `c` is the
-  boundary of a preimage of `c`; this is the obstruction step of the lifting lemma for Sullivan
-  algebras.
-* `TauCeti.DGAlgHom.cohomologyMap_eq_iff` and `TauCeti.DGAlgHom.cohomologyMap_eq_of_homotopy`: two
-  morphisms agree on cohomology when they differ by boundaries on cycles, in particular when they
-  are chain homotopic.
+* {forward}`TauCeti.DGAlgHom.cohomologyMap_mk`: the cohomology map sends the class of a cycle to the
+  class of its image.
+* {forward}`TauCeti.DGAlgHom.cohomologyMap_id` and {forward}`TauCeti.DGAlgHom.cohomologyMap_comp`:
+  passage to cohomology preserves identities and composition.
+* {forward}`TauCeti.DGAlgHom.bijective_cohomologyMap_iff_forall_cycles`: the quasi-isomorphism
+  condition expressed directly on cycles and boundaries.
+* {forward}`TauCeti.DGAlgHom.exists_d_eq_and_apply_eq` and
+  {forward}`TauCeti.DGAlgHom.exists_mem_d_eq_and_apply_eq`: along a surjective quasi-isomorphism
+  $`f`, a cycle $`z` whose image is the boundary of $`c` is the boundary of a preimage of $`c`; this
+  is the obstruction step of the lifting lemma for Sullivan algebras.
+* {forward}`TauCeti.DGAlgHom.cohomologyMap_eq_iff` and
+  {forward}`TauCeti.DGAlgHom.cohomologyMap_eq_of_homotopy`: two morphisms agree on cohomology when
+  they differ by boundaries on cycles, in particular when they are chain homotopic.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -247,10 +250,10 @@ theorem bijective_cohomologyMap_of_bijective (f : DGAlgHom hA hB)
     rw [← f.map_d]
     exact hb
 
-/-- **Lifting a cell along a surjective quasi-isomorphism.** Let `f : A → B` be a surjective
-morphism of differential graded algebras inducing a bijection on cohomology. If `z` is a cycle of
-`A` and `c ∈ B` satisfies `dB c = f z`, then `z = dA a` for some `a` with `f a = c`. For `c = 0`
-this says that the kernel of `f` is acyclic. -/
+/-- *Lifting a cell along a surjective quasi-isomorphism.* Let $`f : A \to B` be a surjective
+morphism of differential graded algebras inducing a bijection on cohomology. If {lean}`z` is a cycle
+of {lean}`A` and $`c \in B` satisfies {lean}`dB c = f z`, then $`z = \operatorname{dA}(a)` for some
+$`a` with $`f(a) = c`. For $`c = 0` this says that the kernel of {lean}`f` is acyclic. -/
 theorem exists_d_eq_and_apply_eq (f : DGAlgHom hA hB) (hf : Function.Surjective f)
     (hfc : Function.Bijective f.cohomologyMap) {z : A} (hz : dA z = 0) {c : B}
     (hc : dB c = f z) : ∃ a, dA a = z ∧ f a = c := by
@@ -270,10 +273,11 @@ theorem exists_d_eq_and_apply_eq (f : DGAlgHom hA hB) (hf : Function.Surjective 
   · rw [map_add, map_sub, map_add, ← f.map_d, hb]
     abel
 
-/-- **Lifting a homogeneous cell along a surjective quasi-isomorphism.** Let `f : A → B` be a
-surjective morphism of differential graded algebras inducing a bijection on cohomology. If `z` is
-a cycle of `A` of degree `p + 1` and `c ∈ B` of degree `p` satisfies `dB c = f z`, then
-`z = dA a` for some `a` of degree `p` with `f a = c`. -/
+/-- *Lifting a homogeneous cell along a surjective quasi-isomorphism.* Let $`f : A \to B` be a
+surjective morphism of differential graded algebras inducing a bijection on cohomology. If {lean}`z`
+is a cycle of {lean}`A` of degree $`p + 1` and $`c \in B` of degree {lean}`p` satisfies
+{lean}`dB c = f z`, then $`z = \operatorname{dA}(a)` for some $`a` of degree {lean}`p` with
+$`f(a) = c`. -/
 theorem exists_mem_d_eq_and_apply_eq (f : DGAlgHom hA hB) (hf : Function.Surjective f)
     (hfc : Function.Bijective f.cohomologyMap) {p : ℤ} {z : A} (hzp : z ∈ 𝒜 (p + 1))
     (hz : dA z = 0) {c : B} (hcp : c ∈ ℬ p) (hc : dB c = f z) :
@@ -292,8 +296,8 @@ theorem cohomologyMap_eq_iff (f g : DGAlgHom hA hB) :
     hB.quotientMk_eq_zero_iff, hB.mem_boundaries, Subalgebra.coe_sub, cyclesMap_apply_coe,
     Subtype.forall]
 
-/-- **Homotopy invariance.** Chain homotopic DG algebra morphisms induce the same map on
-cohomology: if `f - g = d s + s d` for a linear map `s : A → B`, then `f` and `g` agree on
+/-- *Homotopy invariance.* Chain homotopic DG algebra morphisms induce the same map on cohomology:
+if $`f - g = d s + s d` for a linear map $`s : A \to B`, then {lean}`f` and {lean}`g` agree on
 cohomology. -/
 theorem cohomologyMap_eq_of_homotopy (f g : DGAlgHom hA hB) (s : A →ₗ[R] B)
     (hs : ∀ a, f a - g a = dB (s a) + s (dA a)) : f.cohomologyMap = g.cohomologyMap :=
@@ -338,7 +342,7 @@ theorem bijective_cohomologyMap_dgAlgHomCohomologyOfZero :
   exact (algEquivCohomologyOfZero 𝒜).bijective
 
 variable {hA : IsDGAlgebra 𝒜 dA} in
-/-- A DG morphism from `A` to its cohomology algebra with zero differential which sends every
+/-- A DG morphism from {lean}`A` to its cohomology algebra with zero differential which sends every
 cycle to its own cohomology class induces a bijection on cohomology. -/
 theorem DGAlgHom.bijective_cohomologyMap_of_apply_eq_mk
     (ψ : DGAlgHom hA (isDGAlgebra_zero hA.cohomologyGrading))

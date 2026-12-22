@@ -10,18 +10,24 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Basic
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived adjunction for an exact left adjoint
 
-The derived-category functor of an exact left adjoint is left adjoint to the total right
-derived functor of its right adjoint (`Adjunction.mapDerivedCategoryAdjunction`). It is
-obtained from the adjunction on homotopy categories `Adjunction.mapHomotopyCategory` by
-Mathlib's `CategoryTheory.Adjunction.derived`; its unit and counit are characterized on objects
-of the homotopy category. It is compatible with the shifts
-(`Adjunction.mapDerivedCategoryAdjunction_commShift`), and the counit transposes the comparison
-`R(X)[n] ⟶ RR(X[n])` to the counit of `L ⊣ R` placed in degree `n`
-(`Adjunction.mapDerivedCategory_map_rightDerivedFunctorSingleUnit_app_comp_counit_app`).
+The derived-category functor of an exact left adjoint is left adjoint to the total right derived
+functor of its right adjoint
+({forward (full := CategoryTheory.Adjunction.mapDerivedCategoryAdjunction)}`Adjunction.mapDerivedCategoryAdjunction`).
+It is obtained from the adjunction on homotopy categories
+{name (full := CategoryTheory.Adjunction.mapHomotopyCategory)}`Adjunction.mapHomotopyCategory` by
+Mathlib's {name}`CategoryTheory.Adjunction.derived`; its unit and counit are characterized on
+objects of the homotopy category. It is compatible with the shifts
+({forward (full := CategoryTheory.Adjunction.mapDerivedCategoryAdjunction_commShift)}`Adjunction.mapDerivedCategoryAdjunction_commShift`),
+and the counit transposes the comparison $`R(X)[n] \longrightarrow RR(X[n])` to the counit of
+$`L \dashv R` placed in degree $`n`
+({forward (full := CategoryTheory.Adjunction.mapDerivedCategory_map_rightDerivedFunctorSingleUnit_app_comp_counit_app)}`Adjunction.mapDerivedCategory_map_rightDerivedFunctorSingleUnit_app_comp_counit_app`).
 -/
 
 public section
@@ -115,8 +121,9 @@ instance mapDerivedCategoryAdjunction_commShift :
   have := Localization.essSurj (Qh (C := C)) (HomotopyCategory.quasiIso C (.up ℤ))
   exact TauCeti.natTrans_commShift_of_whiskerLeft (Qh (C := C))
 
-/-- The counit of the derived adjunction transposes the comparison `R(X)[n] ⟶ RR(X[n])` to the
-counit `L(R(X)) ⟶ X` placed in degree `n`. -/
+/-- The counit of the derived adjunction transposes the comparison
+$`R(X)[n] \longrightarrow RR(X[n])` to the counit $`L(R(X)) \longrightarrow X` placed in degree
+{lean}`n`. -/
 @[reassoc]
 lemma mapDerivedCategory_map_rightDerivedFunctorSingleUnit_app_comp_counit_app (n : ℤ) (X : D) :
     letI := a.isLeftAdjoint

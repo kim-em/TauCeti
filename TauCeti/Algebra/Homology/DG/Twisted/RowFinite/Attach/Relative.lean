@@ -8,70 +8,78 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.QuasiIso
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semi-free models along a filtration, relative to a base model
 
-Let `M` be a differential graded left module over a DG algebra `A`, filtered by an increasing
-sequence of homogeneous `A`-submodules `N 0 ≤ N 1 ≤ ⋯`, and let `g : K_{m₀} → M` be a base model
-of `N 0`: a map from the free module of a twisting cocycle `m₀` on base generators `P`, landing in
-`N 0`, whose relative cycles with target in `N 0` are relative boundaries. Let `G` be a graded set
-of cells with a stage `st : G → ℕ`, and prescribed elements `c₀ x ∈ N (n + 1)` with
-`d (c₀ x) ∈ N n` for the cells `x` of stage `n`. Suppose that, for the free module on the cells of
-stage `n` with its coefficient differential, every relative cycle of `c₀` with target in
-`N (n + 1)` modulo `N n` is a relative boundary there, the elementwise hypothesis of
-`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`; when the `N n` are stable
-under the differential, this says that `c₀` is a quasi-isomorphism onto `N (n + 1)` modulo `N n`.
-This is the situation of the chains on the based path space of a relative CW complex, filtered by
-the preimages of the skeleta, with one generator for each cell outside the base.
+Let $`M` be a differential graded left module over a DG algebra $`A`, filtered by an increasing
+sequence of homogeneous $`A`-submodules $`N 0 \le N 1 \le \cdots`, and let $`g : K_{m_0} \to M` be a
+base model of $`N(0)`: a map from the free module of a twisting cocycle $`m_0` on base generators
+$`P`, landing in $`N(0)`, whose relative cycles with target in $`N(0)` are relative boundaries. Let
+$`G` be a graded set of cells with a stage $`st : G \to \mathbb{N}`, and prescribed elements
+$`c_0 x \in N (n + 1)` with $`d(c_0(x)) \in N(n)` for the cells $`x` of stage $`n`. Suppose that,
+for the free module on the cells of stage $`n` with its coefficient differential, every relative
+cycle of $`c_0` with target in $`N(n + 1)` modulo $`N(n)` is a relative boundary there, the
+elementwise hypothesis of {name}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`;
+when the $`N(n)` are stable under the differential, this says that $`c_0` is a quasi-isomorphism
+onto $`N(n + 1)` modulo $`N(n)`. This is the situation of the chains on the based path space of a
+relative CW complex, filtered by the preimages of the skeleta, with one generator for each cell
+outside the base.
 
-This file attaches the cells one stage at a time, keeping the base rows `m₀`, and passes to the
-union. The result (`TauCeti.exists_rowFiniteTwistingCocycle_sum_of_forall_exists`) is a row-finite
-twisting cocycle `m` on `P ⊕ G` extending `m₀`, whose rows of cells strictly lower the stage of
-the cells, together with images `c x ≡ c₀ x` modulo `N (st x)`, such that `Sum.elim g c : K_m → M`
-commutes with the differentials and:
+This file attaches the cells one stage at a time, keeping the base rows $`m_0`, and passes to the
+union. The result ({forward}`TauCeti.exists_rowFiniteTwistingCocycle_sum_of_forall_exists`) is a
+row-finite twisting cocycle $`m` on $`P \oplus G` extending $`m_0`, whose rows of cells strictly
+lower the stage of the cells, together with images $`c x \equiv c_0 x` modulo
+$`N(\operatorname{st}(x))`, such that {name}`Sum.elim` of $`g` and $`c`, a map $`K_m \to M` commutes
+with the differentials and:
 
-* for every `n`, every relative cycle of its restriction to the base and the cells of stage `< n`
-  with target in `N n` is a relative boundary with target in `N n`, the elementwise form used by
-  `TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`;
-* every relative cycle of `Sum.elim g c` with target in the union `⨆ n, N n` is a relative
-  boundary with target in the union.
+* for every $`n`, every relative cycle of its restriction to the base and the cells of stage $`< n`
+  with target in $`N(n)` is a relative boundary with target in $`N(n)`, the elementwise form used by
+  {name}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`;
+* every relative cycle of {forward_lean}`Sum.elim g c` with target in the union $`\sup_n N(n)` is a
+  relative boundary with target in the union.
 
-The absolute case, over the empty base with `N 0` acyclic, is
-`TauCeti.exists_semifreeModel_of_filtration` (`RowFinite/Attach/Filtration.lean`), derived from
-this one. In general the base generators keep their prescribed rows `m₀`, which need not lower
-any stage.
+The absolute case, over the empty base with $`N(0)` acyclic, is
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.Filtration")}`TauCeti.exists_semifreeModel_of_filtration`
+({module -checked}`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.Filtration`), derived from
+this one. In general the base generators keep their prescribed rows $`m_0`, which need not lower any
+stage.
 
-These elementwise statements do not require the `N n` to be stable under the differential. When
-they are, so that the `N n` and their union are subcomplexes, a relative cycle being a relative
+These elementwise statements do not require the $`N(n)` to be stable under the differential. When
+they are, so that the $`N(n)` and their union are subcomplexes, a relative cycle being a relative
 boundary is the acyclicity of the mapping cone, and the two statements say that the restriction of
-the model is a quasi-isomorphism onto each `N n`, and that the model is one onto `⨆ n, N n`,
-hence onto `M` when the filtration is exhaustive. The same reading applies to the hypotheses: the
-base model is a quasi-isomorphism onto `N 0`, and the quasi-isomorphisms of the stages are
+the model is a quasi-isomorphism onto each $`N(n)`, and that the model is one onto $`\sup_n N(n)`,
+hence onto $`M` when the filtration is exhaustive. The same reading applies to the hypotheses: the
+base model is a quasi-isomorphism onto $`N(0)`, and the quasi-isomorphisms of the stages are
 elementwise. No finiteness is assumed on the cells of a stage: the union is a direct sum of
 finite-support vectors, and a relative cycle of the union already lives at a finite stage of both
 the cells and the filtration.
 
-The inductive step is `TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`, applied
-to the base together with the cells of stages `< n`, restricted to these generators by
-`TauCeti.RowFiniteTwistingCocycle.ofComapDomain`, and the new cells of stage `n`. The successive
-models are chosen to agree on the earlier cells, so they assemble to a single model on `P ⊕ G`.
+The inductive step is {name}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`,
+applied to the base together with the cells of stages $`< n`, restricted to these generators by
+{name}`TauCeti.RowFiniteTwistingCocycle.ofComapDomain`, and the new cells of stage $`n`. The
+successive models are chosen to agree on the earlier cells, so they assemble to a single model on
+$`P \oplus G`.
 
 ## Main results
 
-* `TauCeti.exists_rowFiniteTwistingCocycle_sum_of_forall_exists`: the semi-free extension of a
-  base model built along the filtration, whose relative cycles with target in each stage, or in
-  the union, are relative boundaries there; when the `N n` are stable under the differential,
-  this makes it a quasi-isomorphism onto each stage and onto the union.
-* `TauCeti.exists_rowFiniteTwistedDifferential_eq_of_forall_mem_supported`: relative boundaries
-  with target in the stages of a filtration, from the generators of rank `< k`, give relative
-  boundaries with target in the union.
-* `TauCeti.wellFounded_mem_support_sum`: the extension of a semi-free base model is semi-free.
+* {forward}`TauCeti.exists_rowFiniteTwistingCocycle_sum_of_forall_exists`: the semi-free extension
+  of a base model built along the filtration, whose relative cycles with target in each stage, or in
+  the union, are relative boundaries there; when the $`N(n)` are stable under the differential, this
+  makes it a quasi-isomorphism onto each stage and onto the union.
+* {forward}`TauCeti.exists_rowFiniteTwistedDifferential_eq_of_forall_mem_supported`: relative
+  boundaries with target in the stages of a filtration, from the generators of rank $`< k`, give
+  relative boundaries with target in the union.
+* {forward}`TauCeti.wellFounded_mem_support_sum`: the extension of a semi-free base model is
+  semi-free.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational Homotopy Theory*, Graduate Texts in Mathematics
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational Homotopy Theory_, Graduate Texts in Mathematics
   205, Springer, 2001, Section 6 (semifree modules).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4.
@@ -92,13 +100,13 @@ variable {R : Type uR} {A : Type uA} {G : Type uG} {P : Type uP}
   {ℳ : ℤ → Submodule R M} [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ]
   {dM : M →ₗ[R] M} {h : IsDGAlgebra 𝒜 d}
 
-/-- The rows on `P ⊕ G` of the base rows `m₀`, relabelled along `Sum.inl`, and of the rows `m` of
-the cells. -/
+/-- The rows on $`P \oplus G` of the base rows {lean}`m₀`, relabelled along {name}`Sum.inl`, and of
+the rows {lean}`m` of the cells. -/
 private noncomputable def fullRows (m₀ : RowFiniteTwistingCocycle 𝒜 d P indP)
     (m : G → P ⊕ G →₀ A) : P ⊕ G → P ⊕ G →₀ A :=
   Sum.elim (fun p ↦ mapDomain Sum.inl (m₀.m p)) m
 
-/-- The base generators together with the cells of stage `< n`. -/
+/-- The base generators together with the cells of stage $`< n`. -/
 private def below (P : Type uP) (st : G → ℕ) (n : ℕ) : Set (P ⊕ G) :=
   {z | Sum.elim (fun _ ↦ True) (fun x ↦ st x < n) z}
 
@@ -110,7 +118,7 @@ variable {st : G → ℕ} {n : ℕ}
 private theorem inl_mem_below (p : P) : (Sum.inl p : P ⊕ G) ∈ below P st n :=
   trivial
 
-/-- A cell lies below stage `n` when its stage is `< n`. -/
+/-- A cell lies below stage {lean}`n` when its stage is $`< n`. -/
 private theorem inr_mem_below {x : G} : (Sum.inr x : P ⊕ G) ∈ below P st n ↔ st x < n :=
   Iff.rfl
 
@@ -119,7 +127,7 @@ private theorem below_mono {k : ℕ} (hnk : n ≤ k) : below P st n ⊆ below P 
   rintro (p | x) hx
   exacts [inl_mem_below p, inr_mem_below.2 (lt_of_lt_of_le (inr_mem_below.1 hx) hnk)]
 
-/-- A vector is supported below stage `n` when every cell in its support has stage `< n`. -/
+/-- A vector is supported below stage {lean}`n` when every cell in its support has stage $`< n`. -/
 private theorem subset_below_iff {f : P ⊕ G →₀ A} :
     ↑f.support ⊆ below P st n ↔ ∀ x, Sum.inr x ∈ f.support → st x < n :=
   ⟨fun hf x hx ↦ inr_mem_below.1 (hf hx), fun hf z hz ↦ by
@@ -133,7 +141,7 @@ section Base
 variable (m₀ : RowFiniteTwistingCocycle 𝒜 d P indP) (m : G → P ⊕ G →₀ A)
 
 omit [GradedAlgebra 𝒜] in
-/-- The base rows keep their degrees on `P ⊕ G`. -/
+/-- The base rows keep their degrees on $`P \oplus G`. -/
 private theorem fullRows_inl_mem_graded (p : P) (z : P ⊕ G) :
     fullRows m₀ m (Sum.inl p) z ∈ 𝒜 (Sum.elim indP ind z - indP p + 1) := by
   rcases z with q | y
@@ -144,8 +152,8 @@ private theorem fullRows_inl_mem_graded (p : P) (z : P ⊕ G) :
     rw [mapDomain_of_notMem_range _ _ (by rintro ⟨q, ⟨⟩⟩)]
     exact zero_mem _
 
-/-- Relabelling along `Sum.inl` intertwines the differential of `m₀` with that of the full
-rows. -/
+/-- Relabelling along {name}`Sum.inl` intertwines the differential of {lean}`m₀` with that of the
+full rows. -/
 private theorem rowFiniteTwistedDifferential_fullRows_mapDomain_inl (u : P →₀ A) :
     rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) (fullRows m₀ m) (mapDomain Sum.inl u) =
       mapDomain Sum.inl (rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) m₀.m u) :=
@@ -159,7 +167,7 @@ private theorem rowFiniteTwistedDifferential_fullRows_inl (p : P) :
     m₀.differential_row p, mapDomain_zero]
 
 omit [GradedAlgebra 𝒜] [IsScalarTower R A M] in
-/-- The images `Sum.elim g c` commute with the differentials on the base generators. -/
+/-- The images {lean}`Sum.elim g c` commute with the differentials on the base generators. -/
 private theorem linearCombination_fullRows_inl {g : P → M}
     (hg : ∀ p, linearCombination A g (m₀.m p) = dM (g p)) (c : G → M) (p : P) :
     linearCombination A (Sum.elim g c) (fullRows m₀ m (Sum.inl p)) = dM (g p) := by
@@ -168,11 +176,12 @@ private theorem linearCombination_fullRows_inl {g : P → M}
 end Base
 
 omit [IsScalarTower R A M] in
-/-- **Relative boundaries below the stages of a filtration assemble.** Let the generators carry a
-rank `r` in `ℕ`, and let `F` be an increasing sequence of submodules of `M`. If for every `k` the
-map `g`, restricted to the generators of rank `< k`, has relative cycles with target in `F k` that
-are relative boundaries with target in `F k`, then every relative cycle of `g` with target in
-`⨆ k, F k` is a relative boundary with target in `⨆ k, F k`. -/
+/-- *Relative boundaries below the stages of a filtration assemble.* Let the generators carry a rank
+{lean}`r` in $`\mathbb{N}`, and let {lean}`F` be an increasing sequence of submodules of {lean}`M`.
+If for every $`k` the map {lean}`g`, restricted to the generators of rank $`< k`, has relative
+cycles with target in $`F(k)` that are relative boundaries with target in $`F(k)`, then every
+relative cycle of {lean}`g` with target in {lean}`⨆ k, F k` is a relative boundary with target in
+{lean}`⨆ k, F k`. -/
 theorem exists_rowFiniteTwistedDifferential_eq_of_forall_mem_supported (m : P → P →₀ A)
     {g : P → M} (r : P → ℕ) {F : ℕ → Submodule A M} (hF : Monotone F)
     (hK : ∀ (k : ℕ) (f : P →₀ A) (w : M), f ∈ supported A A {y | r y < k} →
@@ -196,10 +205,10 @@ theorem exists_rowFiniteTwistedDifferential_eq_of_forall_mem_supported (m : P �
 variable (st : G → ℕ) (N : ℕ → Submodule A M) (c₀ : G → M)
   (m₀ : RowFiniteTwistingCocycle 𝒜 d P indP) (g : P → M)
 
-/-- The invariants of a single cell `x` of a semi-free model along the filtration `N`, relative to
-the base model `(m₀, g)`: its row `m x`, on `P ⊕ G`, lowers the stage of the cells and has the
-degrees and twisting equation of a cocycle, and its image `c x` is congruent to `c₀ x` and commutes
-with the differentials. -/
+/-- The invariants of a single cell {lean}`x` of a semi-free model along the filtration {lean}`N`,
+relative to the base model $`(m_0, g)`: its row {lean}`m x`, on $`P \oplus G`, lowers the stage of
+the cells and has the degrees and twisting equation of a cocycle, and its image {lean}`c x` is
+congruent to {lean}`c₀ x` and commutes with the differentials. -/
 private structure IsCell (m : G → P ⊕ G →₀ A) (c : G → M) (x : G) : Prop where
   lt : ∀ y, Sum.inr y ∈ (m x).support → st y < st x
   mem_graded : ∀ z, m x z ∈ 𝒜 (Sum.elim indP ind z - ind x + 1)
@@ -209,11 +218,11 @@ private structure IsCell (m : G → P ⊕ G →₀ A) (c : G → M) (x : G) : Pr
   sub_mem : c x - c₀ x ∈ N (st x)
   hom : linearCombination A (Sum.elim g c) (m x) = dM (c x)
 
-/-- The first `n` stages of a semi-free model along the filtration `N`, relative to the base
-model `(m₀, g)`: rows `m x`, on `P ⊕ G`, and images `c x` of the cells `x` of stage `< n`, each
-satisfying the invariants of `IsCell`, with every relative cycle of the restriction to the base
-and these cells with target in `N n` a relative boundary with target in `N n`. The values on
-cells of stage `≥ n` are irrelevant. -/
+/-- The first {lean}`n` stages of a semi-free model along the filtration {lean}`N`, relative to the
+base model $`(m_0, g)`: rows $`m(x)`, on $`P \oplus G`, and images $`c(x)` of the cells $`x` of
+stage $`< n`, each satisfying the invariants of {name}`IsCell`, with every relative cycle of the
+restriction to the base and these cells with target in {lean}`N n` a relative boundary with target
+in {lean}`N n`. The values on cells of stage $`\ge n` are irrelevant. -/
 private structure IsStage (n : ℕ) (m : G → P ⊕ G →₀ A) (c : G → M) : Prop where
   cell : ∀ x, st x < n → IsCell (ind := ind) (ℳ := ℳ) (dM := dM) st N c₀ m₀ g m c x
   exists_eq : ∀ (f : P ⊕ G →₀ A) (w : M), ↑f.support ⊆ below P st n →
@@ -225,8 +234,8 @@ private structure IsStage (n : ℕ) (m : G → P ⊕ G →₀ A) (c : G → M) :
 
 variable {st N c₀ m₀ g}
 
-/-- On vectors supported below stage `k`, the full rows only matter on the cells of stage
-`< k`. -/
+/-- On vectors supported below stage {lean}`k`, the full rows only matter on the cells of stage
+$`< k`. -/
 private theorem rowFiniteTwistedDifferential_fullRows_congr {k : ℕ} {m m' : G → P ⊕ G →₀ A}
     (hm : ∀ x, st x < k → m' x = m x) {f : P ⊕ G →₀ A} (hf : ↑f.support ⊆ below P st k) :
     rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) (fullRows m₀ m') f =
@@ -235,7 +244,8 @@ private theorem rowFiniteTwistedDifferential_fullRows_congr {k : ℕ} {m m' : G 
   rcases z with p | x
   exacts [rfl, hm x (inr_mem_below.1 (hf hz))]
 
-/-- On vectors supported below stage `k`, the images only matter on the cells of stage `< k`. -/
+/-- On vectors supported below stage {lean}`k`, the images only matter on the cells of stage $`< k`.
+-/
 private theorem linearCombination_sumElim_congr {k : ℕ} {c c' : G → M}
     (hc : ∀ x, st x < k → c' x = c x) {f : P ⊕ G →₀ A} (hf : ↑f.support ⊆ below P st k) :
     linearCombination A (Sum.elim g c') f = linearCombination A (Sum.elim g c) f := by
@@ -244,8 +254,8 @@ private theorem linearCombination_sumElim_congr {k : ℕ} {c c' : G → M}
   exacts [rfl, hc x (inr_mem_below.1 (hf hz))]
 
 omit [IsScalarTower R A M] [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ] in
-/-- The invariants of a cell of stage `< k` only see the rows and images of the cells of stage
-`< k`. -/
+/-- The invariants of a cell of stage $`< k` only see the rows and images of the cells of stage
+$`< k`. -/
 private theorem IsCell.congr {k : ℕ} {m m' : G → P ⊕ G →₀ A} {c c' : G → M} {x : G}
     (hcx : IsCell (ind := ind) (ℳ := ℳ) (dM := dM) st N c₀ m₀ g m c x) (hx : st x < k)
     (hm : ∀ y, st y < k → m' y = m y) (hc : ∀ y, st y < k → c' y = c y) :
@@ -269,14 +279,14 @@ private theorem IsCell.congr {k : ℕ} {m m' : G → P ⊕ G →₀ A} {c c' : G
     exact hcx.hom
 
 omit [IsScalarTower R A M] [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ] in
-/-- The rows of the cells of stage `< n` only involve the base and the cells of stage `< n`. -/
+/-- The rows of the cells of stage $`< n` only involve the base and the cells of stage $`< n`. -/
 private theorem IsStage.support_subset {n : ℕ} {m : G → P ⊕ G →₀ A} {c : G → M}
     (hs : IsStage (ind := ind) (ℳ := ℳ) (dM := dM) st N c₀ m₀ g n m c) {x : G} (hx : st x < n) :
     ↑(m x).support ⊆ below P st n :=
   subset_below_iff.2 fun y hy ↦ ((hs.cell x hx).lt y hy).trans hx
 
 omit [IsScalarTower R A M] [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ] in
-/-- The first `n` stages only see the rows and images of the cells of stage `< n`. -/
+/-- The first {lean}`n` stages only see the rows and images of the cells of stage $`< n`. -/
 private theorem IsStage.congr {n : ℕ} {m m' : G → P ⊕ G →₀ A} {c c' : G → M}
     (hs : IsStage (ind := ind) (ℳ := ℳ) (dM := dM) st N c₀ m₀ g n m c)
     (hm : ∀ x, st x < n → m' x = m x) (hc : ∀ x, st x < n → c' x = c x) :
@@ -289,8 +299,8 @@ private theorem IsStage.congr {n : ℕ} {m m' : G → P ⊕ G →₀ A} {c c' : 
     by rwa [linearCombination_sumElim_congr hc hf']⟩
 
 omit [IsScalarTower R A M] [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ] in
-/-- No cell has stage `< 0`, so the base model, whose relative cycles with target in `N 0` are
-relative boundaries, is the zeroth stage. -/
+/-- No cell has stage $`< 0`, so the base model, whose relative cycles with target in {lean}`N 0`
+are relative boundaries, is the zeroth stage. -/
 private theorem isStage_zero
     (hK : ∀ (u : P →₀ A) (w : M), rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) m₀.m u = 0 →
       linearCombination A g u = dM w → w ∈ N 0 → ∃ (u' : P →₀ A) (w' : M), w' ∈ N 0 ∧
@@ -308,9 +318,9 @@ private theorem isStage_zero
     Sum.inl_injective (rowFiniteTwistedDifferential_fullRows_mapDomain_inl m₀ 0)
     (fun _ ↦ rfl) (N 0 : Set M)).1 hK
 
-/-- **One more stage of cells.** The first `n` stages of a semi-free model extend to the first
-`n + 1`, without changing the rows and images of the cells of stage `< n`, by attaching the cells
-of stage `n` (`RowFiniteTwistingCocycle.exists_attach_of_forall_exists`). -/
+/-- *One more stage of cells.* The first {lean}`n` stages of a semi-free model extend to the first
+$`n + 1`, without changing the rows and images of the cells of stage $`< n`, by attaching the cells
+of stage {lean}`n` ({name}`RowFiniteTwistingCocycle.exists_attach_of_forall_exists`). -/
 private theorem IsStage.exists_succ (hM : IsDGLeftModule h ℳ dM) (hN : Monotone N)
     {n : ℕ} (hNn : (N n).IsHomogeneous ℳ) (hgN : ∀ p, g p ∈ N 0)
     (hgdeg : ∀ p, g p ∈ ℳ (-indP p)) (hg : ∀ p, linearCombination A g (m₀.m p) = dM (g p))
@@ -462,30 +472,33 @@ private theorem IsStage.exists_succ (hM : IsDGLeftModule h ℳ dM) (hN : Monoton
     exact (forall_exists_rowFiniteTwistedDifferential_eq_iff_of_mapDomain φ hφ hDφ hcφ
       (N (n + 1) : Set M)).1 hext
 
-/-- **A semi-free model along a filtration, relative to a base model.** Let `M` be a DG left
-module, filtered by homogeneous submodules `N 0 ≤ N 1 ≤ ⋯`, and let `g : K_{m₀} → M` be a base
-model of `N 0`: it sends each base generator `p` into `N 0` in degree `-indP p`, commutes with the
-differentials, and every relative cycle of `g` with target in `N 0` is a relative boundary with
-target in `N 0`. Let the cells `G` carry a stage `st : G → ℕ`, with elements `c₀ x ∈ N (n + 1)`
-of degree `-ind x` and `d (c₀ x) ∈ N n` for the cells `x` of stage `n`. Suppose that, for the free
-module on the cells of stage `n` with its coefficient differential, every relative cycle of `c₀`
-with target in `N (n + 1)` modulo `N n` is a relative boundary there, the elementwise hypothesis of
-`RowFiniteTwistingCocycle.exists_attach_of_forall_exists`; when the `N n` are stable under `dM`,
-this says that `c₀` is a quasi-isomorphism onto `N (n + 1)` modulo `N n`.
+/-- *A semi-free model along a filtration, relative to a base model.* Let {lean}`M` be a DG left
+module, filtered by homogeneous submodules $`N 0 \le N 1 \le \cdots`, and let $`g : K_{m_0} \to M`
+be a base model of {lean}`N 0`: it sends each base generator $`p` into {lean}`N 0` in degree
+$`-\operatorname{indP}(p)`, commutes with the differentials, and every relative cycle of {lean}`g`
+with target in {lean}`N 0` is a relative boundary with target in {lean}`N 0`. Let the cells
+{lean}`G` carry a stage $`st : G \to \mathbb{N}`, with elements $`c_0 x \in N (n + 1)` of degree
+$`-\operatorname{ind}(x)` and $`d(c_0(x)) \in N(n)` for the cells $`x` of stage $`n`. Suppose that,
+for the free module on the cells of stage $`n` with its coefficient differential, every relative
+cycle of {lean}`c₀` with target in $`N(n + 1)` modulo $`N(n)` is a relative boundary there, the
+elementwise hypothesis of {name}`RowFiniteTwistingCocycle.exists_attach_of_forall_exists`; when the
+$`N(n)` are stable under {lean}`dM`, this says that {lean}`c₀` is a quasi-isomorphism onto
+$`N(n + 1)` modulo $`N(n)`.
 
-Then there are a row-finite twisting cocycle `m` on `P ⊕ G` extending `m₀`, whose rows of cells
-strictly lower the stage of the cells, and images `c x ≡ c₀ x` modulo `N (st x)`, of degree
-`-ind x` and in `N (st x + 1)`, such that `Sum.elim g c : K_m → M` commutes with the differentials
-and:
+Then there are a row-finite twisting cocycle $`m` on $`P \oplus G` extending {lean}`m₀`, whose rows
+of cells strictly lower the stage of the cells, and images $`c x \equiv c_0 x` modulo
+$`N(\operatorname{st}(x))`, of degree $`-\operatorname{ind}(x)` and in
+$`N(\operatorname{st}(x) + 1)`, such that {name}`Sum.elim` of $`g` and $`c`, a map $`K_m \to M`
+commutes with the differentials and:
 
-* for every `n`, every relative cycle of `Sum.elim g c` on the base and the cells of stage `< n`
-  with target in `N n` is a relative boundary there, with target in `N n`;
-* every relative cycle of `Sum.elim g c` with target in `⨆ n, N n` is a relative boundary with
-  target in `⨆ n, N n`.
+* for every $`n`, every relative cycle of {forward_lean}`Sum.elim g c` on the base and the cells of
+  stage $`< n` with target in $`N(n)` is a relative boundary there, with target in $`N(n)`;
+* every relative cycle of {forward_lean}`Sum.elim g c` with target in {lean}`⨆ n, N n` is a relative
+  boundary with target in {lean}`⨆ n, N n`.
 
-No stability of the `N n` under `dM` is needed. When the `N n` are subcomplexes, these say that
-the restriction of `Sum.elim g c` is a quasi-isomorphism onto `N n` and that `Sum.elim g c` is one
-onto the union. -/
+No stability of the $`N(n)` under {lean}`dM` is needed. When the $`N(n)` are subcomplexes, these say
+that the restriction of {forward_lean}`Sum.elim g c` is a quasi-isomorphism onto $`N(n)` and that
+{forward_lean}`Sum.elim g c` is one onto the union. -/
 theorem exists_rowFiniteTwistingCocycle_sum_of_forall_exists (hM : IsDGLeftModule h ℳ dM)
     (m₀ : RowFiniteTwistingCocycle 𝒜 d P indP) (st : G → ℕ) {N : ℕ → Submodule A M}
     (hN : Monotone N) (hNh : ∀ n, (N n).IsHomogeneous ℳ) {g : P → M} (hgN : ∀ p, g p ∈ N 0)
@@ -582,12 +595,12 @@ theorem exists_rowFiniteTwistingCocycle_sum_of_forall_exists (hM : IsDGLeftModul
       (subset_below_iff.2 fun x hx ↦ (mem_supported A f).1 hf hx) hDf hfw hw
     exact ⟨f', w', hw', hDf', hfw'⟩
 
-/-- **The extension of a semi-free base model is semi-free.** Let `m` be rows on `P ⊕ G` whose
-rows of the base generators are the rows `m₀` relabelled along `Sum.inl`, and whose rows of the
-cells only involve base generators and cells of lower stage, as for the model of
-`TauCeti.exists_rowFiniteTwistingCocycle_sum_of_forall_exists`. If the row relation of `m₀` is
-well-founded, so is the row relation of `m`: it lies in the lexicographic order of the sum, with
-the base generators first and the cells ordered by stage. -/
+/-- *The extension of a semi-free base model is semi-free.* Let {lean}`m` be rows on $`P \oplus G`
+whose rows of the base generators are the rows {lean}`m₀` relabelled along {name}`Sum.inl`, and
+whose rows of the cells only involve base generators and cells of lower stage, as for the model of
+{name}`TauCeti.exists_rowFiniteTwistingCocycle_sum_of_forall_exists`. If the row relation of
+{lean}`m₀` is well-founded, so is the row relation of {lean}`m`: it lies in the lexicographic order
+of the sum, with the base generators first and the cells ordered by stage. -/
 theorem wellFounded_mem_support_sum {m₀ : P → P →₀ A}
     (hm₀ : WellFounded fun y x ↦ y ∈ (m₀ x).support) (st : G → ℕ) {m : P ⊕ G → P ⊕ G →₀ A}
     (hm : ∀ p, m (.inl p) = mapDomain Sum.inl (m₀ p))

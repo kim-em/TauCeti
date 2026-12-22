@@ -10,92 +10,100 @@ public import TauCeti.Algebra.Homology.AInfinity.Bimodule.OfUngraded
 import TauCeti.Algebra.BigOperators.Fin.SplitAt
 import TauCeti.Algebra.CharP.NegOnePow
 import TauCeti.Algebra.CharP.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integer gradings of morphisms and homotopies of ungraded `A∞` bimodules in characteristic two
+# Integer gradings of morphisms and homotopies of ungraded $`A_\infty` bimodules in characteristic
+two
 
-Over a ring of characteristic two, a morphism of `ℤ`-graded `A∞` bimodules over nonunital DG
-algebras `(A, dA)` on the left and `(B, dB)` on the right forgets to a morphism of the ungraded
-bimodules, a morphism of type `AA` bimodules, with the same components
-(`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`). This file constructs the
-converse, as `TauCeti.UngradedAInfinityBimodule.toAInfinityBimodule` does for bimodules.
+Over a ring of characteristic two, a morphism of $`\mathbb{Z}`-graded $`A_\infty` bimodules over
+nonunital DG algebras $`(A, d_A)` on the left and $`(B, d_B)` on the right forgets to a morphism of
+the ungraded bimodules, a morphism of type AA bimodules, with the same components
+({name}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`). This file constructs the
+converse, as {name}`TauCeti.UngradedAInfinityBimodule.toAInfinityBimodule` does for bimodules.
 
-A morphism `f` of ungraded `A∞` bimodules is **integer graded** by integer gradings `ℳ` and `ℳ'`
-of its source and target over gradings `𝒜` of `A` and `ℬ` of `B`
-(`TauCeti.UngradedAInfinityBimoduleHom.IsIntGraded`) when its component `f_{i,1,j}` has
-cohomological degree `-i - j`: for `aₖ` of degrees `dₖ`, `x` of degree `p` and `bₖ` of degrees
-`eₖ`, `f_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` has degree
-`d₁ + ⋯ + dᵢ + p + e₁ + ⋯ + eⱼ - i - j`. These are the degrees of the components of a morphism
-of `ℤ`-graded bimodules
-(`TauCeti.AInfinityBimoduleHom.isIntGraded_toUngradedAInfinityBimoduleHom`). The identity is
-integer graded, and so are composites of integer graded morphisms.
+A morphism $`f` of ungraded $`A_\infty` bimodules is *integer graded* by integer gradings
+$`\mathcal{M}` and $`\mathcal{M}'` of its source and target over gradings $`\mathcal{A}` of $`A` and
+$`\mathcal{B}` of $`B` ({forward}`TauCeti.UngradedAInfinityBimoduleHom.IsIntGraded`) when its
+component $`f_{i,1,j}` has cohomological degree $`-i - j`: for $`a_k` of degrees $`d_k`, $`x` of
+degree $`p` and $`b_k` of degrees $`e_k`, $`f_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` has
+degree $`d_1 + \cdots + d_i + p + e_1 + \cdots + e_j - i - j`. These are the degrees of the
+components of a morphism of $`\mathbb{Z}`-graded bimodules
+({forward}`TauCeti.AInfinityBimoduleHom.isIntGraded_toUngradedAInfinityBimoduleHom`). The identity
+is integer graded, and so are composites of integer graded morphisms.
 
-When the source and target are integer graded by internal gradings `G` and `G'`, an integer graded
-morphism is a morphism of the `ℤ`-graded bimodules
-(`TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom`) with the same components
-(`TauCeti.UngradedAInfinityBimoduleHom.component_toAInfinityBimoduleHom`). It is built from its
-Taylor map (`TauCeti.AInfinityBimoduleHom.ofTaylor`), the component `f_{i,1,j}` on the summand
-`A^{⊗ i} ⊗ M ⊗ B^{⊗ j}` of the bar bicomodule
-(`TauCeti.AInfinityBimodule.taylorOfMultilinear`). The integer grading says that this map has
+When the source and target are integer graded by internal gradings $`G` and $`G'`, an integer graded
+morphism is a morphism of the $`\mathbb{Z}`-graded bimodules
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom`) with the same components
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.component_toAInfinityBimoduleHom`). It is built from
+its Taylor map ({name}`TauCeti.AInfinityBimoduleHom.ofTaylor`), the component $`f_{i,1,j}` on the
+summand $`A^{\otimes i} \otimes M \otimes B^{\otimes j}` of the bar bicomodule
+({name}`TauCeti.AInfinityBimodule.taylorOfMultilinear`). The integer grading says that this map has
 degree zero in the suspended gradings, and in characteristic two the suspended component equation
-`NN.taylor ∘ bicofreeLift φ = φ ∘ MM.barDifferential` is, on pure words, the relation of `f`: the
-bicofree lift deconcatenates both words, giving the composite terms of the operations of the
-target after `f`, and the bar differential of the source gives the composite terms of `f` after
-its operations together with the differential and product terms in the left and right inputs
-(`TauCeti.AInfinityBimodule.apply_barDifferential_tmul_of_tprod_of_charTwo`). The construction
+$`\operatorname{taylor}(NN) \circ \operatorname{bicofreeLift}(\varphi) = \varphi \circ \operatorname{barDifferential}(MM)`
+is, on pure words, the relation of $`f`: the bicofree lift deconcatenates both words, giving the
+composite terms of the operations of the target after $`f`, and the bar differential of the source
+gives the composite terms of $`f` after its operations together with the differential and product
+terms in the left and right inputs
+({name}`TauCeti.AInfinityBimodule.apply_barDifferential_tmul_of_tprod_of_charTwo`). The construction
 preserves identities and composites.
 
 Homotopies are treated in the same way. A homotopy between morphisms of ungraded bimodules is
-integer graded (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsIntGraded`) when its component
-`h_{i,1,j}` has degree `-i - j - 1`, as the components of a homotopy of morphisms of `ℤ`-graded
-bimodules do (`TauCeti.AInfinityBimoduleHom.Homotopy.isIntGraded_toUngradedHomotopy`). An integer
-graded homotopy between integer graded morphisms is a homotopy between the graded morphisms
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy`), built from its Taylor map by
-`TauCeti.AInfinityBimoduleHom.Homotopy.ofTaylor`, with the same components, compatibly with the
-zero homotopy, reversal and concatenation. In characteristic two the Koszul twist with which an odd
-map passes the left inputs is the identity, so the bar map of the homotopy is the bicofree lift of
-its Taylor map, and on pure words the suspended homotopy equation is the relation of the homotopy.
+integer graded ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsIntGraded`) when its
+component $`h_{i,1,j}` has degree $`-i - j - 1`, as the components of a homotopy of morphisms of
+$`\mathbb{Z}`-graded bimodules do
+({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.isIntGraded_toUngradedHomotopy`). An integer graded
+homotopy between integer graded morphisms is a homotopy between the graded morphisms
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy`), built from its Taylor
+map by {name}`TauCeti.AInfinityBimoduleHom.Homotopy.ofTaylor`, with the same components, compatibly
+with the zero homotopy, reversal and concatenation. In characteristic two the Koszul twist with
+which an odd map passes the left inputs is the identity, so the bar map of the homotopy is the
+bicofree lift of its Taylor map, and on pure words the suspended homotopy equation is the relation
+of the homotopy.
 
-This is the comparison of the morphisms of type `AA` bimodules of bordered Floer theory, and of
-their homotopies, with those of Tau Ceti's general theory, the two-sided counterpart of
-`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom` and
-`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy`.
+This is the comparison of the morphisms of type AA bimodules of bordered Floer theory, and of their
+homotopies, with those of Tau Ceti's general theory, the two-sided counterpart of
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.OfUngraded")}`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom`
+and
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.OfUngraded")}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy`.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityBimoduleHom.IsIntGraded`: the component `f_{i,1,j}` of a morphism of
-  ungraded `A∞` bimodules has cohomological degree `-i - j`.
-* `TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom`: in characteristic two, an integer
-  graded morphism of integer graded bimodules, as a morphism of `ℤ`-graded `A∞` bimodules.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsIntGraded`: the component `h_{i,1,j}` of a
-  homotopy of ungraded morphisms has cohomological degree `-i - j - 1`.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy`: in characteristic two, an
-  integer graded homotopy as a homotopy of morphisms of `ℤ`-graded bimodules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.IsIntGraded`: the component $`f_{i,1,j}` of a
+  morphism of ungraded $`A_\infty` bimodules has cohomological degree $`-i - j`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom`: in characteristic two, an
+  integer graded morphism of integer graded bimodules, as a morphism of $`\mathbb{Z}`-graded
+  $`A_\infty` bimodules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.IsIntGraded`: the component $`h_{i,1,j}`
+  of a homotopy of ungraded morphisms has cohomological degree $`-i - j - 1`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy`: in characteristic two,
+  an integer graded homotopy as a homotopy of morphisms of $`\mathbb{Z}`-graded bimodules.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityBimoduleHom.component_toAInfinityBimoduleHom`: the components of the
-  graded morphism are those of the ungraded morphism.
-* `TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom_id` and
-  `TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom_comp`: the construction preserves
-  identities and composites.
-* `TauCeti.AInfinityBimoduleHom.isIntGraded_toUngradedAInfinityBimoduleHom`: the components of a
-  morphism of `ℤ`-graded bimodules are integer graded.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.component_toGradedHomotopy`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy_refl`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy_symm`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy_trans` and
-  `TauCeti.AInfinityBimoduleHom.Homotopy.isIntGraded_toUngradedHomotopy`: the same for
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.component_toAInfinityBimoduleHom`: the components
+  of the graded morphism are those of the ungraded morphism.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom_id` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.toAInfinityBimoduleHom_comp`: the construction
+  preserves identities and composites.
+* {forward}`TauCeti.AInfinityBimoduleHom.isIntGraded_toUngradedAInfinityBimoduleHom`: the components
+  of a morphism of $`\mathbb{Z}`-graded bimodules are integer graded.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.component_toGradedHomotopy`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy_refl`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy_symm`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toGradedHomotopy_trans` and
+  {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.isIntGraded_toUngradedHomotopy`: the same for
   homotopies, whose zero homotopy, reversal and concatenation are preserved.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type `AA` bimodules over `𝔽₂`, their
-  morphisms and homotopies, with and without gradings).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Sections 4–5 (morphisms of `ℤ`-graded `A∞` modules and bimodules).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type
+  AA bimodules over $`\mathbb{F}_2`, their morphisms and homotopies, with and without gradings).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Sections 4–5 (morphisms of $`\mathbb{Z}`-graded $`A_\infty` modules and bimodules).
 -/
 
 public section
@@ -118,12 +126,15 @@ section IsIntGraded
 variable {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {Mm : UngradedAInfinityBimodule dA dB M}
   {Mm' : UngradedAInfinityBimodule dA dB N} {Mm'' : UngradedAInfinityBimodule dA dB P}
 
-/-- A morphism of ungraded `A∞` bimodules, left over `A` and right over `B`, is **integer graded**
-by `ℳ` and `ℳ'` over the gradings `𝒜` of `A` and `ℬ` of `B` when its component `f_{i,1,j}` has
-cohomological degree `-i - j`: for left inputs `aₖ` of degrees `dₖ`, `x` of degree `p` and right
-inputs `bₖ` of degrees `eₖ`, `f_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` has degree
-`d₁ + ⋯ + dᵢ + p + e₁ + ⋯ + eⱼ - i - j`. So `f_{0,1,0}` preserves the degree. This is the
-two-sided counterpart of `TauCeti.UngradedAInfinityRightModuleHom.IsIntGraded`. -/
+/-- A morphism of ungraded $`A_\infty` bimodules, left over {lean}`A` and right over {lean}`B`, is
+*integer graded* by {lean}`ℳ` and {lean}`ℳ'` over the gradings {lean}`𝒜` of {lean}`A` and {lean}`ℬ`
+of {lean}`B` when its component $`f_{i,1,j}` has cohomological degree $`-i - j`: for left inputs
+$`a_k` of degrees $`d_k`, $`x` of degree $`p` and right inputs $`b_k` of degrees $`e_k`,
+$`f_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` has degree
+$`d_1 + \cdots + d_i + p + e_1 + \cdots + e_j - i - j`. So $`f_{0,1,0}` preserves the degree. This
+is the two-sided counterpart of
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.OfUngraded")}`TauCeti.UngradedAInfinityRightModuleHom.IsIntGraded`.
+-/
 def IsIntGraded (f : UngradedAInfinityBimoduleHom Mm Mm') (𝒜 : ℤ → Submodule R A)
     (ℬ : ℤ → Submodule R B) (ℳ : ℤ → Submodule R M) (ℳ' : ℤ → Submodule R N) : Prop :=
   ∀ (i j : ℕ) (d : Fin i → ℤ) (a : Fin i → A) (p : ℤ) (x : M) (e : Fin j → ℤ) (b : Fin j → B),
@@ -141,15 +152,15 @@ theorem isIntGraded_iff : f.IsIntGraded 𝒜 ℬ ℳ ℳ' ↔
         f.map i j a b x ∈ ℳ' ((∑ k, d k) + p + (∑ k, e k) - i - j) :=
   Iff.rfl
 
-/-- The component `f_{i,1,j}` of an integer graded morphism has degree `-i - j`. -/
+/-- The component $`f_{i,1,j}` of an integer graded morphism has degree $`-i - j`. -/
 theorem IsIntGraded.map_mem (hf : f.IsIntGraded 𝒜 ℬ ℳ ℳ') {i j : ℕ} {d : Fin i → ℤ}
     {a : Fin i → A} {p : ℤ} {x : M} {e : Fin j → ℤ} {b : Fin j → B} (ha : ∀ k, a k ∈ 𝒜 (d k))
     (hx : x ∈ ℳ p) (hb : ∀ k, b k ∈ ℬ (e k)) :
     f.map i j a b x ∈ ℳ' ((∑ k, d k) + p + (∑ k, e k) - i - j) :=
   hf i j d a p x e b ha hx hb
 
-/-- An integer grading over gradings `𝒜` and `ℬ` of the algebras is an integer grading over any
-smaller gradings `𝒜'` and `ℬ'`. -/
+/-- An integer grading over gradings {lean}`𝒜` and {lean}`ℬ` of the algebras is an integer grading
+over any smaller gradings {lean}`𝒜'` and {lean}`ℬ'`. -/
 theorem IsIntGraded.of_le {𝒜' : ℤ → Submodule R A} {ℬ' : ℤ → Submodule R B}
     (hf : f.IsIntGraded 𝒜 ℬ ℳ ℳ') (h𝒜 : ∀ k, 𝒜' k ≤ 𝒜 k) (hℬ : ∀ k, ℬ' k ≤ ℬ k) :
     f.IsIntGraded 𝒜' ℬ' ℳ ℳ' :=
@@ -165,10 +176,10 @@ theorem isIntGraded_id [CharP R 2] : (id Mm).IsIntGraded 𝒜 ℬ ℳ ℳ := by
     exact zero_mem _
 
 /-- The composite of integer graded morphisms is integer graded: the component
-`(g ∘ f)_{i,1,j}` is a sum of terms
-`g_{r,1,j-s}(a₁, …, a_r, f_{i-r,1,s}(a_{r+1}, …, aᵢ, x, b₁, …, b_s), b_{s+1}, …, bⱼ)`. When
-`aₖ`, `x` and `bₖ` have degrees `dₖ`, `p` and `eₖ`, each such term has degree
-`d₁ + ⋯ + dᵢ + p + e₁ + ⋯ + eⱼ - i - j`, independently of `r` and `s`. -/
+$`(g \circ f)_{i,1,j}` is a sum of terms
+$`g_{r,1,j-s}(a_1, \ldots, a_r, f_{i-r,1,s}(a_{r+1}, \ldots, a_i, x, b_1, \ldots, b_s), b_{s+1}, \ldots, b_j)`.
+When $`a_k`, {lean}`x` and $`b_k` have degrees $`d_k`, {lean}`p` and $`e_k`, each such term has
+degree $`d_1 + \cdots + d_i + p + e_1 + \cdots + e_j - i - j`, independently of $`r` and $`s`. -/
 theorem IsIntGraded.comp [CharP R 2] (hg : g.IsIntGraded 𝒜 ℬ ℳ' ℳ'')
     (hf : f.IsIntGraded 𝒜 ℬ ℳ ℳ') : (g.comp f).IsIntGraded 𝒜 ℬ ℳ ℳ'' := by
   intro i j d a p x e b ha hx hb
@@ -190,7 +201,7 @@ theorem IsIntGraded.comp [CharP R 2] (hg : g.IsIntGraded 𝒜 ℬ ℳ' ℳ'')
 
 end IsIntGraded
 
-/-! ### The morphism of `ℤ`-graded bimodules -/
+/-! ### The morphism of $`\mathbb{Z}`-graded bimodules -/
 
 section ToAInfinityBimoduleHom
 
@@ -204,9 +215,9 @@ variable [CharP R 2] (h𝒜 : IsNonUnitalDGAlgebra 𝒜 dA) (hℬ : IsNonUnitalD
   (hG : Mm.IsIntGraded 𝒜 ℬ G.piece) (hG' : Mm'.IsIntGraded 𝒜 ℬ G'.piece)
   (hG'' : Mm''.IsIntGraded 𝒜 ℬ G''.piece)
 
-/-- The Taylor map of a family `F` of components whose component `F_{i,1,j}` has degree
-`-i - j + q` has degree `q` in the suspended gradings. Morphisms have `q = 0`, and homotopies
-`q = -1`. -/
+/-- The Taylor map of a family {lean}`F` of components whose component $`F_{i,1,j}` has degree
+$`-i - j + q` has degree {lean}`q` in the suspended gradings. Morphisms have $`q = 0`, and
+homotopies $`q = -1`. -/
 private theorem isHomogeneous_taylorOfMultilinear
     (F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (M →ₗ[R] N))) (q : ℤ)
@@ -232,8 +243,8 @@ private theorem isHomogeneous_taylorOfMultilinear
   convert h using 2
   ring
 
-/-- The suspended component equation of the Taylor map of a morphism `f` of ungraded bimodules, in
-characteristic two: on pure words it is the relation of `f`. -/
+/-- The suspended component equation of the Taylor map of a morphism {lean}`f` of ungraded
+bimodules, in characteristic two: on pure words it is the relation of {lean}`f`. -/
 private theorem taylor_comp_bicofreeLift (f : UngradedAInfinityBimoduleHom Mm Mm') :
     (Mm'.toAInfinityBimodule h𝒜 hℬ G' hG').taylor ∘ₗ
         (Comodule.bicofreeLift (AInfinityBimodule.taylorOfMultilinear f.map)).toLinearMap =
@@ -257,13 +268,14 @@ private theorem taylor_comp_bicofreeLift (f : UngradedAInfinityBimoduleHom Mm Mm
     rw [← sub_eq_zero, sub_eq_add_neg, neg_eq_self_of_charTwo R, ← f.stasheff i j a b x]
     abel
 
-/-- **An integer graded morphism of integer graded bimodules is a morphism of `ℤ`-graded
-bimodules, in characteristic two.** Over a ring of characteristic two, let `Mm` and `Mm'` be
-ungraded `A∞` bimodules over nonunital DG algebras `(A, dA)` and `(B, dB)`, integer graded by the
-pieces of internal gradings `G` and `G'`, and `f` a morphism between them whose component
-`f_{i,1,j}` has degree `-i - j`. Then `f` is a morphism of the `ℤ`-graded `A∞` bimodules
-`TauCeti.UngradedAInfinityBimodule.toAInfinityBimodule` with the same components
-(`TauCeti.UngradedAInfinityBimoduleHom.component_toAInfinityBimoduleHom`). -/
+/-- *An integer graded morphism of integer graded bimodules is a morphism of $`\mathbb{Z}`-graded
+bimodules, in characteristic two.* Over a ring of characteristic two, let {lean}`Mm` and {lean}`Mm'`
+be ungraded $`A_\infty` bimodules over nonunital DG algebras {lean}`(A, dA)` and {lean}`(B, dB)`,
+integer graded by the pieces of internal gradings {lean}`G` and {lean}`G'`, and {lean}`f` a morphism
+between them whose component $`f_{i,1,j}` has degree $`-i - j`. Then {lean}`f` is a morphism of the
+$`\mathbb{Z}`-graded $`A_\infty` bimodules
+{name}`TauCeti.UngradedAInfinityBimodule.toAInfinityBimodule` with the same components
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.component_toAInfinityBimoduleHom`). -/
 noncomputable def toAInfinityBimoduleHom (f : UngradedAInfinityBimoduleHom Mm Mm')
     (hf : f.IsIntGraded 𝒜 ℬ G.piece G'.piece) :
     AInfinityBimoduleHom (Mm.toAInfinityBimodule h𝒜 hℬ G hG)
@@ -275,8 +287,8 @@ noncomputable def toAInfinityBimoduleHom (f : UngradedAInfinityBimoduleHom Mm Mm
 
 variable {h𝒜 hℬ hG hG'}
 
-/-- The Taylor map of the graded morphism built from an integer graded morphism `f` is the
-component `f_{i,1,j}` on the summand `A^{⊗ i} ⊗ M ⊗ B^{⊗ j}`. -/
+/-- The Taylor map of the graded morphism built from an integer graded morphism {lean}`f` is the
+component $`f_{i,1,j}` on the summand $`A^{\otimes i} \otimes M \otimes B^{\otimes j}`. -/
 @[simp]
 theorem taylor_toAInfinityBimoduleHom (f : UngradedAInfinityBimoduleHom Mm Mm')
     (hf : f.IsIntGraded 𝒜 ℬ G.piece G'.piece) :
@@ -284,8 +296,8 @@ theorem taylor_toAInfinityBimoduleHom (f : UngradedAInfinityBimoduleHom Mm Mm')
       AInfinityBimodule.taylorOfMultilinear f.map :=
   AInfinityBimoduleHom.taylor_ofTaylor ..
 
-/-- The component of the graded morphism built from an integer graded morphism `f`, with `i` left
-and `j` right inputs, is the component `f_{i,1,j}`. -/
+/-- The component of the graded morphism built from an integer graded morphism {lean}`f`, with
+{lean}`i` left and {lean}`j` right inputs, is the component $`f_{i,1,j}`. -/
 @[simp]
 theorem component_toAInfinityBimoduleHom (f : UngradedAInfinityBimoduleHom Mm Mm')
     (hf : f.IsIntGraded 𝒜 ℬ G.piece G'.piece) (i j : ℕ) (x : M) (a : Fin i → A)
@@ -295,7 +307,7 @@ theorem component_toAInfinityBimoduleHom (f : UngradedAInfinityBimoduleHom Mm Mm
     ← AInfinityBimoduleHom.taylor_tmul_of_tprod_of_charTwo, taylor_toAInfinityBimoduleHom,
     AInfinityBimodule.taylorOfMultilinear_tmul_of_tprod]
 
-/-- **The construction preserves identities.** -/
+/-- *The construction preserves identities.* -/
 @[simp]
 theorem toAInfinityBimoduleHom_id :
     (id Mm).toAInfinityBimoduleHom h𝒜 hℬ hG hG isIntGraded_id =
@@ -311,7 +323,7 @@ theorem toAInfinityBimoduleHom_id :
   · rw [id_map_eq_zero h, AInfinityBimoduleHom.component_id_of_pos _ (by omega)]
     simp
 
-/-- **The construction preserves composites.** -/
+/-- *The construction preserves composites.* -/
 theorem toAInfinityBimoduleHom_comp (g : UngradedAInfinityBimoduleHom Mm' Mm'')
     (f : UngradedAInfinityBimoduleHom Mm Mm') (hg : g.IsIntGraded 𝒜 ℬ G'.piece G''.piece)
     (hf : f.IsIntGraded 𝒜 ℬ G.piece G'.piece) :
@@ -339,13 +351,15 @@ variable {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {Mm : UngradedAInfinityBimodu
   {H : Homotopy f g} {𝒜 : ℤ → Submodule R A} {ℬ : ℤ → Submodule R B} {ℳ : ℤ → Submodule R M}
   {ℳ' : ℤ → Submodule R N}
 
-/-- A homotopy between morphisms of ungraded `A∞` bimodules, left over `A` and right over `B`, is
-**integer graded** by `ℳ` and `ℳ'` over the gradings `𝒜` of `A` and `ℬ` of `B` when its component
-`h_{i,1,j}` has cohomological degree `-i - j - 1`, one below the components of integer graded
-morphisms: for left inputs `aₖ` of degrees `dₖ`, `x` of degree `p` and right inputs `bₖ` of
-degrees `eₖ`, `h_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` has degree
-`d₁ + ⋯ + dᵢ + p + e₁ + ⋯ + eⱼ - i - j - 1`. This is the two-sided counterpart of
-`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsIntGraded`. -/
+/-- A homotopy between morphisms of ungraded $`A_\infty` bimodules, left over {lean}`A` and right
+over {lean}`B`, is *integer graded* by {lean}`ℳ` and {lean}`ℳ'` over the gradings {lean}`𝒜` of
+{lean}`A` and {lean}`ℬ` of {lean}`B` when its component $`h_{i,1,j}` has cohomological degree
+$`-i - j - 1`, one below the components of integer graded morphisms: for left inputs $`a_k` of
+degrees $`d_k`, $`x` of degree $`p` and right inputs $`b_k` of degrees $`e_k`,
+$`h_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` has degree
+$`d_1 + \cdots + d_i + p + e_1 + \cdots + e_j - i - j - 1`. This is the two-sided counterpart of
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.OfUngraded")}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsIntGraded`.
+-/
 def IsIntGraded (H : Homotopy f g) (𝒜 : ℤ → Submodule R A) (ℬ : ℤ → Submodule R B)
     (ℳ : ℤ → Submodule R M) (ℳ' : ℤ → Submodule R N) : Prop :=
   ∀ (i j : ℕ) (d : Fin i → ℤ) (a : Fin i → A) (p : ℤ) (x : M) (e : Fin j → ℤ) (b : Fin j → B),
@@ -359,15 +373,15 @@ theorem isIntGraded_iff : H.IsIntGraded 𝒜 ℬ ℳ ℳ' ↔
         H.map i j a b x ∈ ℳ' ((∑ k, d k) + p + (∑ k, e k) - i - j - 1) :=
   Iff.rfl
 
-/-- The component `h_{i,1,j}` of an integer graded homotopy has degree `-i - j - 1`. -/
+/-- The component $`h_{i,1,j}` of an integer graded homotopy has degree $`-i - j - 1`. -/
 theorem IsIntGraded.map_mem (hH : H.IsIntGraded 𝒜 ℬ ℳ ℳ') {i j : ℕ} {d : Fin i → ℤ}
     {a : Fin i → A} {p : ℤ} {x : M} {e : Fin j → ℤ} {b : Fin j → B} (ha : ∀ k, a k ∈ 𝒜 (d k))
     (hx : x ∈ ℳ p) (hb : ∀ k, b k ∈ ℬ (e k)) :
     H.map i j a b x ∈ ℳ' ((∑ k, d k) + p + (∑ k, e k) - i - j - 1) :=
   hH i j d a p x e b ha hx hb
 
-/-- An integer grading over gradings `𝒜` and `ℬ` of the algebras is an integer grading over any
-smaller gradings `𝒜'` and `ℬ'`. -/
+/-- An integer grading over gradings {lean}`𝒜` and {lean}`ℬ` of the algebras is an integer grading
+over any smaller gradings {lean}`𝒜'` and {lean}`ℬ'`. -/
 theorem IsIntGraded.of_le {𝒜' : ℤ → Submodule R A} {ℬ' : ℤ → Submodule R B}
     (hH : H.IsIntGraded 𝒜 ℬ ℳ ℳ') (h𝒜 : ∀ k, 𝒜' k ≤ 𝒜 k) (hℬ : ∀ k, ℬ' k ≤ ℬ k) :
     H.IsIntGraded 𝒜' ℬ' ℳ ℳ' :=
@@ -406,9 +420,10 @@ variable [CharP R 2] (h𝒜 : IsNonUnitalDGAlgebra 𝒜 dA) (hℬ : IsNonUnitalD
   (hG' : Mm'.IsIntGraded 𝒜 ℬ G'.piece) (hf : f.IsIntGraded 𝒜 ℬ G.piece G'.piece)
   (hg : g.IsIntGraded 𝒜 ℬ G.piece G'.piece)
 
-/-- The suspended homotopy equation of the Taylor map of a homotopy `H` of ungraded bimodules, in
-characteristic two: the Koszul twist of an odd map is the identity, so the bar map of `H` is the
-bicofree lift of its Taylor map, and on pure words the equation is the relation of `H`. -/
+/-- The suspended homotopy equation of the Taylor map of a homotopy {lean}`H` of ungraded bimodules,
+in characteristic two: the Koszul twist of an odd map is the identity, so the bar map of {lean}`H`
+is the bicofree lift of its Taylor map, and on pure words the equation is the relation of {lean}`H`.
+-/
 private theorem taylor_sub_taylor (H : Homotopy f g) :
     (f.toAInfinityBimoduleHom h𝒜 hℬ hG hG' hf).taylor -
         (g.toAInfinityBimoduleHom h𝒜 hℬ hG hG' hg).taylor =
@@ -449,14 +464,16 @@ private theorem taylor_sub_taylor (H : Homotopy f g) :
   rw [sub_eq_add_neg, neg_eq_self_of_charTwo R, ← H.stasheff i j a b x]
   abel
 
-/-- **An integer graded homotopy is a homotopy of the graded morphisms, in characteristic two.**
-Over a ring of characteristic two, let `f` and `g` be integer graded morphisms between ungraded
-`A∞` bimodules over nonunital DG algebras `(A, dA)` and `(B, dB)`, integer graded by the pieces of
-internal gradings `G` and `G'`, and `H` a homotopy between them whose component `h_{i,1,j}` has
-degree `-i - j - 1`. Then `H` is a homotopy between the morphisms `f.toAInfinityBimoduleHom` and
-`g.toAInfinityBimoduleHom` of `ℤ`-graded `A∞` bimodules, with the same components
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.component_toGradedHomotopy`). This is the converse
-of `TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`. -/
+/-- *An integer graded homotopy is a homotopy of the graded morphisms, in characteristic two.* Over
+a ring of characteristic two, let {lean}`f` and {lean}`g` be integer graded morphisms between
+ungraded $`A_\infty` bimodules over nonunital DG algebras {lean}`(A, dA)` and {lean}`(B, dB)`,
+integer graded by the pieces of internal gradings {lean}`G` and {lean}`G'`, and {lean}`H` a homotopy
+between them whose component $`h_{i,1,j}` has degree $`-i - j - 1`. Then {lean}`H` is a homotopy
+between the morphisms {lean}`f.toAInfinityBimoduleHom h𝒜 hℬ hG hG' hf` and
+{lean}`g.toAInfinityBimoduleHom h𝒜 hℬ hG hG' hg` of $`\mathbb{Z}`-graded $`A_\infty` bimodules, with
+the same components
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.component_toGradedHomotopy`). This is the
+converse of {name}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`. -/
 noncomputable def toGradedHomotopy (H : Homotopy f g)
     (hH : H.IsIntGraded 𝒜 ℬ G.piece G'.piece) :
     AInfinityBimoduleHom.Homotopy (f.toAInfinityBimoduleHom h𝒜 hℬ hG hG' hf)
@@ -469,16 +486,16 @@ noncomputable def toGradedHomotopy (H : Homotopy f g)
 
 variable {h𝒜 hℬ hG hG' hf hg}
 
-/-- The Taylor map of the graded homotopy built from an integer graded homotopy `H` is the
-component `h_{i,1,j}` on the summand `A^{⊗ i} ⊗ M ⊗ B^{⊗ j}`. -/
+/-- The Taylor map of the graded homotopy built from an integer graded homotopy {lean}`H` is the
+component $`h_{i,1,j}` on the summand $`A^{\otimes i} \otimes M \otimes B^{\otimes j}`. -/
 @[simp]
 theorem taylor_toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 ℬ G.piece G'.piece) :
     (H.toGradedHomotopy h𝒜 hℬ hG hG' hf hg hH).taylor =
       AInfinityBimodule.taylorOfMultilinear H.map :=
   AInfinityBimoduleHom.Homotopy.taylor_ofTaylor ..
 
-/-- The component of the graded homotopy built from an integer graded homotopy `H`, with `i` left
-and `j` right inputs, is the component `h_{i,1,j}`. -/
+/-- The component of the graded homotopy built from an integer graded homotopy {lean}`H`, with
+{lean}`i` left and {lean}`j` right inputs, is the component $`h_{i,1,j}`. -/
 @[simp]
 theorem component_toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 ℬ G.piece G'.piece)
     (i j : ℕ) (x : M) (a : Fin i → A) (b : Fin j → B) :
@@ -487,7 +504,7 @@ theorem component_toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 �
     ← AInfinityBimoduleHom.Homotopy.taylor_tmul_of_tprod_of_charTwo, taylor_toGradedHomotopy,
     AInfinityBimodule.taylorOfMultilinear_tmul_of_tprod]
 
-/-- **The construction sends the zero homotopy to the zero homotopy.** -/
+/-- *The construction sends the zero homotopy to the zero homotopy.* -/
 @[simp]
 theorem toGradedHomotopy_refl :
     (refl f).toGradedHomotopy h𝒜 hℬ hG hG' hf hf isIntGraded_refl =
@@ -496,7 +513,7 @@ theorem toGradedHomotopy_refl :
   ext x a b
   simp
 
-/-- **The construction preserves reversal of homotopies.** In characteristic two the reversed
+/-- *The construction preserves reversal of homotopies.* In characteristic two the reversed
 graded homotopy, with negated components, has the same components. -/
 @[simp]
 theorem toGradedHomotopy_symm (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 ℬ G.piece G'.piece) :
@@ -506,7 +523,7 @@ theorem toGradedHomotopy_symm (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 ℬ G.
   ext x a b
   simp [symm_map, neg_eq_self_of_charTwo R]
 
-/-- **The construction preserves concatenation of homotopies.** -/
+/-- *The construction preserves concatenation of homotopies.* -/
 @[simp]
 theorem toGradedHomotopy_trans {k : UngradedAInfinityBimoduleHom Mm Mm'}
     (hk : k.IsIntGraded 𝒜 ℬ G.piece G'.piece) (H : Homotopy f g) (H' : Homotopy g k)
@@ -533,10 +550,10 @@ variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Deco
   {MM : AInfinityBimodule h𝒜.toAInfinityAlgebra hℬ.toAInfinityAlgebra M}
   {NN : AInfinityBimodule h𝒜.toAInfinityAlgebra hℬ.toAInfinityAlgebra N}
 
-/-- **The components of a morphism of `ℤ`-graded bimodules are integer graded.** In
-characteristic two, the ungraded morphism of a morphism of `ℤ`-graded `A∞` bimodules over
-nonunital DG algebras is integer graded by the gradings of the bimodules: `f_{i,1,j}` has
-cohomological degree `-i - j`. -/
+/-- *The components of a morphism of $`\mathbb{Z}`-graded bimodules are integer graded.* In
+characteristic two, the ungraded morphism of a morphism of $`\mathbb{Z}`-graded $`A_\infty`
+bimodules over nonunital DG algebras is integer graded by the gradings of the bimodules:
+$`f_{i,1,j}` has cohomological degree $`-i - j`. -/
 theorem isIntGraded_toUngradedAInfinityBimoduleHom (f : AInfinityBimoduleHom MM NN) :
     f.toUngradedAInfinityBimoduleHom.IsIntGraded 𝒜 ℬ MM.grading.piece NN.grading.piece := by
   intro i j d a p x e b ha hx hb
@@ -544,10 +561,10 @@ theorem isIntGraded_toUngradedAInfinityBimoduleHom (f : AInfinityBimoduleHom MM 
   exact f.component_mem_piece i j hx a d (fun k ↦ h𝒜.mem_toAInfinityAlgebra_grading_piece.2 (ha k))
     b e fun k ↦ hℬ.mem_toAInfinityAlgebra_grading_piece.2 (hb k)
 
-/-- **The components of a homotopy of morphisms of `ℤ`-graded bimodules are integer graded.** In
-characteristic two, the ungraded homotopy of a homotopy of morphisms of `ℤ`-graded `A∞` bimodules
-over nonunital DG algebras is integer graded by the gradings of the bimodules: `h_{i,1,j}` has
-cohomological degree `-i - j - 1`. -/
+/-- *The components of a homotopy of morphisms of $`\mathbb{Z}`-graded bimodules are integer
+graded.* In characteristic two, the ungraded homotopy of a homotopy of morphisms of
+$`\mathbb{Z}`-graded $`A_\infty` bimodules over nonunital DG algebras is integer graded by the
+gradings of the bimodules: $`h_{i,1,j}` has cohomological degree $`-i - j - 1`. -/
 theorem Homotopy.isIntGraded_toUngradedHomotopy {f g : AInfinityBimoduleHom MM NN}
     (H : Homotopy f g) :
     H.toUngradedHomotopy.IsIntGraded 𝒜 ℬ MM.grading.piece NN.grading.piece := by

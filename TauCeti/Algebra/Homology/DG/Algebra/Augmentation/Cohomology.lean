@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Augmentation
 public import TauCeti.Algebra.Homology.DG.Module.Right.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit class of an augmented differential graded algebra
 
-Let `A` be a differential graded algebra over a nontrivial commutative ring `R` with an
-augmentation `ε : A → R`. The unit `1` of `A` is a cycle of degree `0`, and it is not a boundary:
-`ε` vanishes on boundaries and takes the value `1` on the unit. So the class of the unit in the
-cohomology of `A`, as a right DG module over itself, is nonzero
-(`TauCeti.DGAlgAugmentation.quotientMk_one_ne_zero`), and the cohomology of `A` in degree `0` is
-nontrivial (`TauCeti.DGAlgAugmentation.nontrivial_cohomologyGrading_zero`). For the chains on a
-loop space this is the nonvanishing of the homology in degree `0`, detected by the class of the
-constant loop.
+Let $`A` be a differential graded algebra over a nontrivial commutative ring $`R` with an
+augmentation $`\varepsilon : A \to R`. The unit $`1` of $`A` is a cycle of degree $`0`, and it is
+not a boundary: $`\varepsilon` vanishes on boundaries and takes the value $`1` on the unit. So the
+class of the unit in the cohomology of $`A`, as a right DG module over itself, is nonzero
+({forward}`TauCeti.DGAlgAugmentation.quotientMk_one_ne_zero`), and the cohomology of $`A` in degree
+$`0` is nontrivial ({forward}`TauCeti.DGAlgAugmentation.nontrivial_cohomologyGrading_zero`). For the
+chains on a loop space this is the nonvanishing of the homology in degree $`0`, detected by the
+class of the constant loop.
 
 ## Main results
 
-* `TauCeti.DGAlgAugmentation.quotientMk_one_ne_zero`: the class of the unit is nonzero.
-* `TauCeti.DGAlgAugmentation.nontrivial_cohomologyGrading_zero`: `H⁰(A)` is nontrivial.
+* {forward}`TauCeti.DGAlgAugmentation.quotientMk_one_ne_zero`: the class of the unit is nonzero.
+* {forward}`TauCeti.DGAlgAugmentation.nontrivial_cohomologyGrading_zero`: $`H^0(A)` is nontrivial.
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 include e
 
-/-- **The class of the unit of an augmented DG algebra is nonzero**: over a nontrivial ring the
+/-- *The class of the unit of an augmented DG algebra is nonzero*: over a nontrivial ring the
 unit is a cycle that is not a boundary, since the augmentation vanishes on boundaries. -/
 theorem quotientMk_one_ne_zero [Nontrivial R] :
     (Submodule.Quotient.mk
@@ -50,7 +53,7 @@ theorem quotientMk_one_ne_zero [Nontrivial R] :
   rw [e.map_d, map_one] at h₁
   exact zero_ne_one h₁
 
-/-- **The cohomology of an augmented DG algebra in degree `0` is nontrivial** over a nontrivial
+/-- *The cohomology of an augmented DG algebra in degree $`0` is nontrivial* over a nontrivial
 ring: it contains the nonzero class of the unit. -/
 theorem nontrivial_cohomologyGrading_zero [Nontrivial R] :
     Nontrivial (h.isDGRightModule.cohomologyGrading 0) :=

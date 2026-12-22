@@ -8,83 +8,90 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Composition
 public import TauCeti.CategoryTheory.DG.ClosedCategory
 public import TauCeti.CategoryTheory.DG.HomComplexData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded category of curved differential graded right modules
 
-The right modules over a curved differential graded algebra `(A, d, w)` form a differential
-graded category.  The Hom complex from `M` to `N` is `TauCeti.curvedDGRightModuleHomComplex`,
-whose degree-`p` cochains are the right-module maps raising internal degree by `p`, with the
-graded commutator `f ↦ dN ∘ f - (-1) ^ p f ∘ dM` as differential; composition of homogeneous
-cochains is composition of the underlying maps.  An individual curved module has no cohomology in
+The right modules over a curved differential graded algebra $`(A, d, w)` form a differential graded
+category. The Hom complex from $`M` to $`N` is {name}`TauCeti.curvedDGRightModuleHomComplex`, whose
+degree-$`p` cochains are the right-module maps raising internal degree by $`p`, with the graded
+commutator $`f \mapsto d_N \circ f - (-1)^p f \circ d_M` as differential; composition of homogeneous
+cochains is composition of the underlying maps. An individual curved module has no cohomology in
 general, since its differential squares to the curvature action rather than to zero, but the Hom
-differential squares to zero because source and target have the *same* curvature, and the graded
-Leibniz rule for composition holds verbatim.  This file installs the differential
-graded structure on the bundled curved right modules `TauCeti.CurvedDGRightModuleCat` through the
-explicit Hom-complex data of `TauCeti/CategoryTheory/DG/HomComplexData.lean`, and identifies its
-calculus with the cochain calculus: the differential is the graded commutator with the module
-differentials, the identity is the identity cochain, and composition in Mathlib's enriched factor
-order is composition of cochains twisted by the Koszul sign `(-1) ^ (p * q)`.
+differential squares to zero because source and target have the _same_ curvature, and the graded
+Leibniz rule for composition holds verbatim. This file installs the differential graded structure on
+the bundled curved right modules {name}`TauCeti.CurvedDGRightModuleCat` through the explicit
+Hom-complex data of {module}`TauCeti.CategoryTheory.DG.HomComplexData`, and identifies its calculus
+with the cochain calculus: the differential is the graded commutator with the module differentials,
+the identity is the identity cochain, and composition in Mathlib's enriched factor order is
+composition of cochains twisted by the Koszul sign $`(-1)^{p \cdot q}`.
 
-The generic constructions on a differential graded category then supply the closed morphisms and
-the homotopy category of curved modules.  The closed degree-zero morphisms `TauCeti.dgCycles`
-are the right-module maps commuting with the differentials; they are the morphisms of the
-**closed degree-zero category**, Mathlib's underlying category `CategoryTheory.ForgetEnrichment`
-of the enrichment, and this file identifies those morphisms with the zero-cocycles of the curved
-Hom complex.  The degree-zero boundaries `TauCeti.dgBoundaries` are the maps `dN ∘ k + k ∘ dM`
-for an **odd homotopy** `k`, a right-module map of degree `-1`: this is the degree `-1` case of
-the graded commutator, whose Koszul sign `(-1) ^ (-1) = -1` turns the subtraction into an
-addition.  The **curved homotopy category** is
-`TauCeti.DGHomotopyCategory R (CurvedDGRightModuleCat h)`: it has the curved modules as objects
-and homotopy classes of closed degree-zero morphisms as morphisms, two closed morphisms being
-identified exactly when their difference is the boundary of an odd homotopy.  No homology enters:
-a curved module has no cohomology in general, and the homotopy category is the quotient by
-boundaries alone.
+The generic constructions on a differential graded category then supply the closed morphisms and the
+homotopy category of curved modules. The closed degree-zero morphisms {name}`TauCeti.dgCycles` are
+the right-module maps commuting with the differentials; they are the morphisms of the *closed
+degree-zero category*, Mathlib's underlying category {name}`CategoryTheory.ForgetEnrichment` of the
+enrichment, and this file identifies those morphisms with the zero-cocycles of the curved Hom
+complex. The degree-zero boundaries {name}`TauCeti.dgBoundaries` are the maps
+$`d_N \circ k + k \circ d_M` for an *odd homotopy* $`k`, a right-module map of degree $`-1`: this is
+the degree $`-1` case of the graded commutator, whose Koszul sign $`(-1)^{-1} = -1` turns the
+subtraction into an addition. The *curved homotopy category* is {name}`TauCeti.DGHomotopyCategory`
+over $`R` of {name (full := TauCeti.CurvedDGRightModuleCat)}`CurvedDGRightModuleCat` applied to
+$`h`: it has the curved modules as objects and homotopy classes of closed degree-zero morphisms as
+morphisms, two closed morphisms being identified exactly when their difference is the boundary of an
+odd homotopy. No homology enters: a curved module has no cohomology in general, and the homotopy
+category is the quotient by boundaries alone.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.homComplexData`: the Hom complexes, composition, and identities
-  of curved differential graded right modules as explicit Hom-complex data.
-* `TauCeti.CurvedDGRightModuleCat.instDGCategory`: the differential graded category of curved
-  differential graded right modules.
-* `TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`: the explicit identification of
+* {forward}`TauCeti.CurvedDGRightModuleCat.homComplexData`: the Hom complexes, composition, and
+  identities of curved differential graded right modules as explicit Hom-complex data.
+* {forward}`TauCeti.CurvedDGRightModuleCat.instDGCategory`: the differential graded category of
+  curved differential graded right modules.
+* {forward}`TauCeti.CurvedDGRightModuleCat.dgHomLinearEquivCochains`: the explicit identification of
   homogeneous morphisms with right-module cochains.
-* `TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles`: morphisms of the closed
+* {forward}`TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles`: morphisms of the closed
   degree-zero category of curved right modules are the zero-cocycles of the curved Hom complex.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.dgDifferential_eq`, `TauCeti.CurvedDGRightModuleCat.dgId_eq`
-  and `TauCeti.CurvedDGRightModuleCat.dgComp_eq`: the differential graded calculus of the
+* {forward}`TauCeti.CurvedDGRightModuleCat.dgDifferential_eq`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.dgId_eq` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.dgComp_eq`: the differential graded calculus of the
   category is the cochain calculus, with the Koszul sign in composition.
-* `TauCeti.CurvedDGRightModuleCat.mem_dgCycles_iff`: the closed degree-zero morphisms are the
-  maps commuting with the module differentials.
-* `TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles_id` and
-  `TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles_comp`: the identification of
+* {forward}`TauCeti.CurvedDGRightModuleCat.mem_dgCycles_iff`: the closed degree-zero morphisms are
+  the maps commuting with the module differentials.
+* {forward}`TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles_id` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.dgClosedHomEquivZeroCocycles_comp`: the identification of
   closed morphisms with zero-cocycles is functorial.
-* `TauCeti.CurvedDGRightModuleCat.mem_dgBoundaries_iff`: the degree-zero boundaries are the
-  boundaries `dN ∘ k + k ∘ dM` of odd homotopies.
-* `TauCeti.CurvedDGRightModuleCat.homOf_eq_iff_exists_homotopy`: two closed morphisms agree in the
-  curved homotopy category exactly when they are homotopic through an odd homotopy.
+* {forward}`TauCeti.CurvedDGRightModuleCat.mem_dgBoundaries_iff`: the degree-zero boundaries are the
+  boundaries $`d_N \circ k + k \circ d_M` of odd homotopies.
+* {forward}`TauCeti.CurvedDGRightModuleCat.homOf_eq_iff_exists_homotopy`: two closed morphisms agree
+  in the curved homotopy category exactly when they are homotopic through an odd homotopy.
 
 ## Implementation notes
 
 This module is closely adapted, declaration by declaration, from the uncurved construction in
-`TauCeti/Algebra/Homology/DG/Module/Right/DGCategory.lean`: the curved Hom complex and its
-differential replace the ordinary ones, and the closed degree-zero category is Mathlib's
+{module -checked}`TauCeti.Algebra.Homology.DG.Module.Right.DGCategory`: the curved Hom complex and
+its differential replace the ordinary ones, and the closed degree-zero category is Mathlib's
 underlying category of the enrichment rather than an independently defined linear category.
 
-As for `TauCeti.DGRightModuleCat`, the enrichment fixes the universe of the ground ring while the
-Hom complexes live in the universe of the modules, so the differential graded structure lives on
-`CurvedDGRightModuleCat.{u, u, u} h`: ground ring, algebra, and modules share one universe.
+As for
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Right.Category")}`TauCeti.DGRightModuleCat`, the
+enrichment fixes the universe of the ground ring while the Hom complexes live in the universe of the
+modules, so the differential graded structure lives on
+{name (full := TauCeti.CurvedDGRightModuleCat)}`CurvedDGRightModuleCat` applied to $`h`, with all
+three universe parameters equal to $`u`: ground ring, algebra, and modules share one universe.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
   correspondence*, Section 3.1, for curved DG modules and their homotopy category.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
   His curvature is the negative of the right-module curvature used here.
-* B. Keller, *Deriving DG categories*, Sections 1 and 2, for the differential graded category of
+* B. Keller, _Deriving DG categories_, Sections 1 and 2, for the differential graded category of
   modules.
 -/
 
@@ -104,10 +111,10 @@ namespace CurvedDGRightModuleCat
 
 /-! ### The explicit Hom-complex data -/
 
-/-- The explicit Hom-complex data of the differential graded category of curved right modules
-over `h`: the Hom complex from `M` to `N` is `TauCeti.curvedDGRightModuleHomComplex`, composition
-of homogeneous cochains is composition of the underlying maps, in Keller's order, and the
-identity is the identity cochain. -/
+/-- The explicit Hom-complex data of the differential graded category of curved right modules over
+{lean}`h`: the Hom complex from $`M` to $`N` is {name}`TauCeti.curvedDGRightModuleHomComplex`,
+composition of homogeneous cochains is composition of the underlying maps, in Keller's order, and
+the identity is the identity cochain. -/
 noncomputable def homComplexData : DGCategoryData R (CurvedDGRightModuleCat.{u, u, u} h) :=
   DGCategoryData.ofKeller
     (fun M N => curvedDGRightModuleHomComplex M.isCurvedDGRightModule N.isCurvedDGRightModule)
@@ -139,7 +146,7 @@ theorem homComplexData_hom :
 
 /-! ### The differential graded category -/
 
-/-- The differential graded category of curved differential graded right modules over `h`. -/
+/-- The differential graded category of curved differential graded right modules over {lean}`h`. -/
 noncomputable instance instDGCategory : DGCategory R (CurvedDGRightModuleCat.{u, u, u} h) :=
   (homComplexData (h := h)).toDGCategory
 
@@ -159,7 +166,7 @@ noncomputable def dgHomLinearEquivCochains (n : ℤ) :
   (eqToIso (congrArg (fun K : CochainComplex (ModuleCat R) ℤ => K.X n)
     (dgHomComplex_eq M N))).toLinearEquiv
 
-/-- The identification with cochains acts by transport along the equality of the degree-`n`
+/-- The identification with cochains acts by transport along the equality of the degree-{lean}`n`
 terms of the Hom complexes. -/
 theorem dgHomLinearEquivCochains_apply (n : ℤ) (f : DGHom R n M N) :
     dgHomLinearEquivCochains M N n f =
@@ -261,10 +268,10 @@ theorem mem_dgCycles_iff (f : DGHom R 0 M N) :
   rw [dgCycles_eq, Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap,
     dgRightModuleCochains.curvedDifferential_zero_eq_zero_iff]
 
-/-- **Morphisms of the closed degree-zero category of curved right modules are the zero-cocycles
-of the curved Hom complex.**  The closed degree-zero category is Mathlib's underlying category
-`CategoryTheory.ForgetEnrichment` of the differential graded enrichment, whose morphisms are the
-closed degree-zero morphisms `TauCeti.dgCycles`. -/
+/-- *Morphisms of the closed degree-zero category of curved right modules are the zero-cocycles of
+the curved Hom complex.* The closed degree-zero category is Mathlib's underlying category
+{name}`CategoryTheory.ForgetEnrichment` of the differential graded enrichment, whose morphisms are
+the closed degree-zero morphisms {name}`TauCeti.dgCycles`. -/
 noncomputable def dgClosedHomEquivZeroCocycles :
     (ForgetEnrichment.of (CochainComplex (ModuleCat.{u} R) ℤ) M ⟶
         ForgetEnrichment.of (CochainComplex (ModuleCat.{u} R) ℤ) N) ≃
@@ -342,8 +349,8 @@ variable (M N)
 /-! ### Odd homotopies and the curved homotopy category -/
 
 /-- A degree-zero morphism of the differential graded category of curved right modules is a
-boundary exactly when its underlying map is the boundary `dN ∘ k + k ∘ dM` of an **odd
-homotopy** `k`, a right-module map lowering the internal degree by one. -/
+boundary exactly when its underlying map is the boundary $`d_N \circ k + k \circ d_M` of an *odd
+homotopy* $`k`, a right-module map lowering the internal degree by one. -/
 theorem mem_dgBoundaries_iff (f : DGHom R 0 M N) :
     f ∈ dgBoundaries R M N ↔
       ∃ k : dgRightModuleCochains (R := R) (A := A) (ℳ := M.grading) (ℳN := N.grading) (-1),
@@ -369,9 +376,10 @@ theorem mem_dgBoundaries_iff (f : DGHom R 0 M N) :
     rw [hk x]
     exact hd
 
-/-- **The curved homotopy category.** Two closed degree-zero morphisms of curved right modules
-represent the same morphism of the homotopy category `TauCeti.DGHomotopyCategory` exactly when
-they are homotopic: their difference is the boundary `dN ∘ k + k ∘ dM` of an odd homotopy `k`. -/
+/-- *The curved homotopy category.* Two closed degree-zero morphisms of curved right modules
+represent the same morphism of the homotopy category {name}`TauCeti.DGHomotopyCategory` exactly when
+they are homotopic: their difference is the boundary $`d_N \circ k + k \circ d_M` of an odd homotopy
+$`k`. -/
 theorem homOf_eq_iff_exists_homotopy {f g : DGHom R 0 M N}
     (hf : f ∈ dgCycles R M N) (hg : g ∈ dgCycles R M N) :
     DGHomotopyCategory.homOf R f hf = DGHomotopyCategory.homOf R g hg ↔

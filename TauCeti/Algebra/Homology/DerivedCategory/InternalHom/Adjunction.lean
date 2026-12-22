@@ -11,65 +11,74 @@ public import TauCeti.Algebra.Homology.DerivedCategory.InternalHom.Basic
 public import TauCeti.Algebra.Homology.InternalHomComplex.Adjunction
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.DerivabilityStructure
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived tensor–internal Hom adjunction
 
-Let `C` be a closed braided monoidal abelian category with countable products, in which every
+Let $`C` be a closed braided monoidal abelian category with countable products, in which every
 unbounded complex has a K-injective replacement and K-flat complexes form a left derivability
-structure; for instance the category of `𝒪_X`-modules on a scheme `X`. Assume moreover that `C`
-has a separating family of objects `G` for which `- ⊗ G` preserves acyclic complexes. Then for
-every left derived bifunctor `T` of the totalized tensor product of complexes (for instance
-`TauCeti.derivedTensor C`) and every `L` in `D(C)`, the functor `K ↦ T(L, K) = L ⊗^L K` is left
-adjoint to the derived internal Hom `M ↦ R𝓗om(L, M)` of `TauCeti.derivedInternalHom`:
+structure; for instance the category of $`\mathcal{O}_X`-modules on a scheme $`X`. Assume moreover
+that $`C` has a separating family of objects $`G` for which $`- \otimes G` preserves acyclic
+complexes. Then for every left derived bifunctor $`T` of the totalized tensor product of complexes
+(for instance {name}`TauCeti.derivedTensor` applied to $`C`) and every $`L` in $`D(C)`, the functor
+$`K \mapsto T(L, K) = L \otimes^L K` is left adjoint to the derived internal Hom
+$`M \mapsto R\mathcal{H}om(L, M)` of {name}`TauCeti.derivedInternalHom`:
 
-`Hom_{D(C)}(L ⊗^L K, M) ≃ Hom_{D(C)}(K, R𝓗om(L, M))`
+$`\operatorname{Hom}_{D(C)}(L \otimes^L K, M) \simeq \operatorname{Hom}_{D(C)}(K, R\mathcal{H}om(L, M))`
 
-naturally in `K` and `M` (`TauCeti.derivedTensorInternalHomAdj`). No boundedness is assumed.
-Applied to `L = 𝟙_ C` in degree `0`, the derived left unitor gives `R𝓗om(𝟙_ C, M) ≅ M`
-(`TauCeti.derivedInternalHomSingleUnitIso`).
+naturally in $`K` and $`M` ({forward}`TauCeti.derivedTensorInternalHomAdj`). No boundedness is
+assumed. Applied to $`L = 𝟙_C` in degree $`0`, the derived left unitor gives
+$`R\mathcal{H}om(\mathbb{1}_C, M) \cong M` ({forward}`TauCeti.derivedInternalHomSingleUnitIso`).
 
-The construction follows the Stacks Project and `TauCeti.derivedTensorHomAdj` for modules.
-Represent `L` by a K-flat complex `P`. Currying is an adjunction `P ⊗ - ⊣ 𝓗om^•(P, -)` on the
-homotopy category of complexes (`TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction`).
-Composing it with the adjunction `DerivedCategory.Qh ⊣ TauCeti.kInjectiveReplacement` gives an
-adjunction between the homotopy category and `D(C)`. Since `P` is K-flat, `P ⊗ -` computes
-`T(P, -)` (`TauCeti.qhCompObjIsoOfIsKFlat`), and since `𝓗om^•(P, I)` is K-injective for
-K-injective `I` (`TauCeti.isKInjective_internalHomComplex`), the right adjoint takes values in
-the image of the fully faithful functor `TauCeti.kInjectiveReplacement`. Restricting along that
-functor gives the model adjunction `TauCeti.derivedTensorInternalHomAdjOfIsKFlat`. Finally, when
-`P` maps quasi-isomorphically to the K-injective replacement of `L`, precomposition identifies
-`𝓗om^•(P, I)` with `R𝓗om(L, -)` (`TauCeti.derivedInternalHomObjIsoOfQuasiIso`); this is where the
-separating family is used (`TauCeti.quasiIso_internalHomComplexPrecomp`).
+The construction follows the Stacks Project and
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.KFlat.DerivedTensorHom")}`TauCeti.derivedTensorHomAdj`
+for modules. Represent $`L` by a K-flat complex $`P`. Currying is an adjunction
+$`P \otimes - \dashv \mathcal{H}om^\bullet(P, -)` on the homotopy category of complexes
+({name}`TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction`). Composing it with the adjunction
+{name}`DerivedCategory.Qh` $`\dashv` {name}`TauCeti.kInjectiveReplacement` gives an adjunction
+between the homotopy category and $`D(C)`. Since $`P` is K-flat, $`P \otimes -` computes $`T(P, -)`
+({name}`TauCeti.qhCompObjIsoOfIsKFlat`), and since $`\mathcal{H}om^\bullet(P, I)` is K-injective for
+K-injective $`I` ({name}`TauCeti.isKInjective_internalHomComplex`), the right adjoint takes values
+in the image of the fully faithful functor {name}`TauCeti.kInjectiveReplacement`. Restricting along
+that functor gives the model adjunction {forward}`TauCeti.derivedTensorInternalHomAdjOfIsKFlat`.
+Finally, when $`P` maps quasi-isomorphically to the K-injective replacement of $`L`, precomposition
+identifies $`\mathcal{H}om^\bullet(P, I)` with $`R\mathcal{H}om(L, -)`
+({name}`TauCeti.derivedInternalHomObjIsoOfQuasiIso`); this is where the separating family is used
+({name}`TauCeti.quasiIso_internalHomComplexPrecomp`).
 
 ## Main definitions
 
-* `TauCeti.derivedTensorInternalHomAdjOfIsKFlat`: for a K-flat complex `P`, the adjunction between
-  `T(P, -)` and the internal Hom complex out of `P` into K-injective replacements.
-* `TauCeti.derivedTensorInternalHomAdjOfQuasiIso`: the derived tensor–internal Hom adjunction
-  `T(L, -) ⊣ R𝓗om(L, -)` built from a given K-flat complex with a quasi-isomorphism to the
-  K-injective replacement of `L`.
-* `TauCeti.derivedTensorInternalHomAdj`: the derived tensor–internal Hom adjunction
-  `T(L, -) ⊣ R𝓗om(L, -)`, built from a chosen such model.
-* `TauCeti.derivedInternalHomSingleUnitIso`: `R𝓗om(𝟙_ C[0], -)` is the identity functor.
+* {forward}`TauCeti.derivedTensorInternalHomAdjOfIsKFlat`: for a K-flat complex $`P`, the adjunction
+  between $`T(P, -)` and the internal Hom complex out of $`P` into K-injective replacements.
+* {forward}`TauCeti.derivedTensorInternalHomAdjOfQuasiIso`: the derived tensor–internal Hom
+  adjunction $`T(L, -) \dashv R\mathcal{H}om(L, -)` built from a given K-flat complex with a
+  quasi-isomorphism to the K-injective replacement of $`L`.
+* {forward}`TauCeti.derivedTensorInternalHomAdj`: the derived tensor–internal Hom adjunction
+  $`T(L, -) \dashv R\mathcal{H}om(L, -)`, built from a chosen such model.
+* {forward}`TauCeti.derivedInternalHomSingleUnitIso`: $`R\mathcal{H}om(\mathbb{1}_C[0], -)` is the
+  identity functor.
 
 ## Main results
 
-* `TauCeti.exists_derivedTensorInternalHomAdj_eq`: `TauCeti.derivedTensorInternalHomAdj` is
-  `TauCeti.derivedTensorInternalHomAdjOfQuasiIso` for some K-flat model.
-* `TauCeti.derivedInternalHomSingleUnitIso_hom_app` and
-  `TauCeti.derivedInternalHomSingleUnitIso_inv_app`: the components of
-  `TauCeti.derivedInternalHomSingleUnitIso`, in terms of the counit and unit of
-  `TauCeti.derivedTensorInternalHomAdj` and the derived left unitor.
-* `TauCeti.derivedTensorInternalHomAdjOfIsKFlat_homEquiv` and
-  `TauCeti.derivedTensorInternalHomAdjOfQuasiIso_homEquiv`: the bijections of these adjunctions, in
-  terms of currying on homotopy categories.
+* {forward}`TauCeti.exists_derivedTensorInternalHomAdj_eq`:
+  {forward}`TauCeti.derivedTensorInternalHomAdj` is
+  {forward}`TauCeti.derivedTensorInternalHomAdjOfQuasiIso` for some K-flat model.
+* {forward}`TauCeti.derivedInternalHomSingleUnitIso_hom_app` and
+  {forward}`TauCeti.derivedInternalHomSingleUnitIso_inv_app`: the components of
+  {forward}`TauCeti.derivedInternalHomSingleUnitIso`, in terms of the counit and unit of
+  {forward}`TauCeti.derivedTensorInternalHomAdj` and the derived left unitor.
+* {forward}`TauCeti.derivedTensorInternalHomAdjOfIsKFlat_homEquiv` and
+  {forward}`TauCeti.derivedTensorInternalHomAdjOfQuasiIso_homEquiv`: the bijections of these
+  adjunctions, in terms of currying on homotopy categories.
 
 ## References
 
 * [Stacks Project, Lemma 20.42.1 (08DI)](https://stacks.math.columbia.edu/tag/08DI) and
   [Stacks Project, Section 21.35 (08J7)](https://stacks.math.columbia.edu/tag/08J7).
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 -/
 
 public section
@@ -105,9 +114,9 @@ variable (T : DerivedCategory C ⥤ DerivedCategory C ⥤ DerivedCategory C)
 
 include α
 
-/-- **Tensor–internal Hom adjunction on K-flat models.** For a K-flat complex `P`, the derived
-tensor product `T(P, -)` is left adjoint to the functor sending `M` to the internal Hom complex out
-of `P` into the K-injective replacement of `M`. -/
+/-- *Tensor–internal Hom adjunction on K-flat models.* For a K-flat complex {lean}`P`, the derived
+tensor product $`T(P, -)` is left adjoint to the functor sending $`M` to the internal Hom complex
+out of {lean}`P` into the K-injective replacement of $`M`. -/
 def derivedTensorInternalHomAdjOfIsKFlat (P : CochainComplex C ℤ) [P.IsKFlat] :
     T.obj (Q.obj P) ⊣ kInjectiveReplacement C ⋙
       (internalHomComplexHomotopyFunctor C).obj (op ((HomotopyCategory.quotient _ _).obj P)) ⋙
@@ -127,11 +136,11 @@ def derivedTensorInternalHomAdjOfIsKFlat (P : CochainComplex C ℤ) [P.IsKFlat] 
           (isKInjective_internalHomComplex P ((kInjectiveReplacement _).obj M).as))))
       (fun _ ↦ (kInjectiveReplacementAdjunction _).unit.naturality _))
 
-/-- Under the fully faithful functor `kInjectiveReplacement`, the bijection of
-`derivedTensorInternalHomAdjOfIsKFlat` is currying on homotopy categories
-(`tensorLeftInternalHomComplexHomotopyAdjunction`) composed with the adjunction
-`Qh ⊣ kInjectiveReplacement`, after identifying `T(P, X)` with the tensor product of `P` with the
-K-injective replacement of `X` (`qhCompObjIsoOfIsKFlat`). -/
+/-- Under the fully faithful functor {name}`kInjectiveReplacement`, the bijection of
+{name}`derivedTensorInternalHomAdjOfIsKFlat` is currying on homotopy categories
+({name}`tensorLeftInternalHomComplexHomotopyAdjunction`) composed with the adjunction {name}`Qh`
+$`\dashv` {name}`kInjectiveReplacement`, after identifying $`T(P, X)` with the tensor product of
+{lean}`P` with the K-injective replacement of {lean}`X` ({name}`qhCompObjIsoOfIsKFlat`). -/
 lemma derivedTensorInternalHomAdjOfIsKFlat_homEquiv (P : CochainComplex C ℤ) [P.IsKFlat]
     (X Y : DerivedCategory C) (f : (T.obj (Q.obj P)).obj X ⟶ Y) :
     (kInjectiveReplacement _).map ((derivedTensorInternalHomAdjOfIsKFlat T α P).homEquiv X Y f) =
@@ -166,13 +175,14 @@ variable (T : DerivedCategory C ⥤ DerivedCategory C ⥤ DerivedCategory C)
 
 include α
 
-/-- **The derived tensor–internal Hom adjunction on a K-flat model.** Let `C` have a separating
-family of objects `G` for which `- ⊗ G` preserves acyclic complexes. For every left derived
-bifunctor `T` of the tensor product of complexes, every `L` in `D(C)` and every K-flat complex `P`
-with a quasi-isomorphism `p` to the K-injective replacement of `L`, the functor `K ↦ T(L, K)` is
-left adjoint to the derived internal Hom `M ↦ R𝓗om(L, M)`. It is
-`derivedTensorInternalHomAdjOfIsKFlat` transported along the identification of `Q.obj P` with `L`
-and along `derivedInternalHomObjIsoOfQuasiIso`. -/
+/-- *The derived tensor–internal Hom adjunction on a K-flat model.* Let {lean}`C` have a separating
+family of objects $`G` for which $`- \otimes G` preserves acyclic complexes. For every left derived
+bifunctor {lean}`T` of the tensor product of complexes, every {lean}`L` in $`D(C)` and every K-flat
+complex {lean}`P` with a quasi-isomorphism {lean}`p` to the K-injective replacement of {lean}`L`,
+the functor $`K \mapsto T(L, K)` is left adjoint to the derived internal Hom
+$`M \mapsto R\mathcal{H}om(L, M)`. It is {name}`derivedTensorInternalHomAdjOfIsKFlat` transported
+along the identification of {lean}`Q.obj P` with {lean}`L` and along
+{name}`derivedInternalHomObjIsoOfQuasiIso`. -/
 def derivedTensorInternalHomAdjOfQuasiIso (L : DerivedCategory C) {P : CochainComplex C ℤ}
     [P.IsKFlat] (p : P ⟶ ((kInjectiveReplacement C).obj L).as) [QuasiIso p] :
     T.obj L ⊣ (derivedInternalHom C).obj (op L) :=
@@ -181,9 +191,9 @@ def derivedTensorInternalHomAdjOfQuasiIso (L : DerivedCategory C) {P : CochainCo
       (quotientCompQhIso C).app _ ≪≫ (asIso (Q.map p)).symm)).symm).ofNatIsoRight
     (derivedInternalHomObjIsoOfQuasiIso hS hSacyclic L p).symm
 
-/-- The bijection of `derivedTensorInternalHomAdjOfQuasiIso` is that of
-`derivedTensorInternalHomAdjOfIsKFlat`, conjugated by the identification of `Q.obj P` with `L` and
-by `derivedInternalHomObjIsoOfQuasiIso`. -/
+/-- The bijection of {name}`derivedTensorInternalHomAdjOfQuasiIso` is that of
+{name}`derivedTensorInternalHomAdjOfIsKFlat`, conjugated by the identification of {lean}`Q.obj P`
+with {lean}`L` and by {name}`derivedInternalHomObjIsoOfQuasiIso`. -/
 lemma derivedTensorInternalHomAdjOfQuasiIso_homEquiv (L : DerivedCategory C)
     {P : CochainComplex C ℤ} [P.IsKFlat] (p : P ⟶ ((kInjectiveReplacement C).obj L).as)
     [QuasiIso p] (X Y : DerivedCategory C) (f : (T.obj L).obj X ⟶ Y) :
@@ -195,13 +205,14 @@ lemma derivedTensorInternalHomAdjOfQuasiIso_homEquiv (L : DerivedCategory C)
   simp [derivedTensorInternalHomAdjOfQuasiIso, Adjunction.homEquiv_ofNatIsoLeft_apply,
     Adjunction.homEquiv_ofNatIsoRight_apply]
 
-/-- **The derived tensor–internal Hom adjunction.** Let `C` have a separating family of objects
-`G` for which `- ⊗ G` preserves acyclic complexes. For every left derived bifunctor `T` of the
-tensor product of complexes and every `L` in `D(C)`, the functor `K ↦ T(L, K) = L ⊗^L K` is left
-adjoint to the derived internal Hom `M ↦ R𝓗om(L, M)`, so that
-`Hom(L ⊗^L K, M) ≃ Hom(K, R𝓗om(L, M))` naturally in `K` and `M`. It is
-`derivedTensorInternalHomAdjOfQuasiIso` for a chosen K-flat complex with a quasi-isomorphism to
-the K-injective replacement of `L`. -/
+/-- *The derived tensor–internal Hom adjunction.* Let {lean}`C` have a separating family of objects
+$`G` for which $`- \otimes G` preserves acyclic complexes. For every left derived bifunctor
+{lean}`T` of the tensor product of complexes and every {lean}`L` in $`D(C)`, the functor
+$`K \mapsto T(L, K) = L \otimes^L K` is left adjoint to the derived internal Hom
+$`M \mapsto R\mathcal{H}om(L, M)`, so that
+$`\operatorname{Hom}(L \otimes^L K, M) \simeq \operatorname{Hom}(K, R\mathcal{H}om(L, M))` naturally
+in $`K` and $`M`. It is {name}`derivedTensorInternalHomAdjOfQuasiIso` for a chosen K-flat complex
+with a quasi-isomorphism to the K-injective replacement of {lean}`L`. -/
 def derivedTensorInternalHomAdj (L : DerivedCategory C) :
     T.obj L ⊣ (derivedInternalHom C).obj (op L) :=
   let h := exists_quasiIso_isKFlat_of_hasLeftResolutions ((kInjectiveReplacement C).obj L).as
@@ -209,9 +220,10 @@ def derivedTensorInternalHomAdj (L : DerivedCategory C) :
   have : QuasiIso h.choose_spec.choose := h.choose_spec.choose_spec.1
   derivedTensorInternalHomAdjOfQuasiIso hS hSacyclic T α L h.choose_spec.choose
 
-/-- The adjunction `derivedTensorInternalHomAdj` is `derivedTensorInternalHomAdjOfQuasiIso` for
-some K-flat complex `P` with a quasi-isomorphism `p` to the K-injective replacement of `L`, so its
-bijection is described by `derivedTensorInternalHomAdjOfQuasiIso_homEquiv`. -/
+/-- The adjunction {name}`derivedTensorInternalHomAdj` is
+{name}`derivedTensorInternalHomAdjOfQuasiIso` for some K-flat complex $`P` with a quasi-isomorphism
+$`p` to the K-injective replacement of {lean}`L`, so its bijection is described by
+{name}`derivedTensorInternalHomAdjOfQuasiIso_homEquiv`. -/
 lemma exists_derivedTensorInternalHomAdj_eq (L : DerivedCategory C) :
     ∃ (P : CochainComplex C ℤ) (_ : P.IsKFlat)
       (p : P ⟶ ((kInjectiveReplacement C).obj L).as) (_ : QuasiIso p),
@@ -222,10 +234,11 @@ lemma exists_derivedTensorInternalHomAdj_eq (L : DerivedCategory C) :
 end Separating
 
 variable (C) in
-/-- Let `C` have a separating family of objects `G` for which `- ⊗ G` preserves acyclic
-complexes. The derived internal Hom `R𝓗om(𝟙_ C[0], -)` out of the unit placed in degree `0` is
-the identity functor: both are right adjoint to `𝟙_ C[0] ⊗^L - ≅ 𝟭`
-(`derivedTensorInternalHomAdj`, `derivedTensorLeftUnitor`). -/
+/-- Let {lean}`C` have a separating family of objects $`G` for which $`- \otimes G` preserves
+acyclic complexes. The derived internal Hom $`R\mathcal{H}om(\mathbb{1}_C[0], -)` out of the unit
+placed in degree $`0` is the identity functor: both are right adjoint to
+$`\mathbb{1}_C[0] \otimes^L - \cong \mathbf{1}` ({name}`derivedTensorInternalHomAdj`,
+{name}`derivedTensorLeftUnitor`). -/
 def derivedInternalHomSingleUnitIso {S : ObjectProperty C} (hS : S.IsSeparating)
     (hSacyclic : ∀ G, S G → ∀ X : CochainComplex C ℤ, X.Acyclic →
       (((tensorRight G).mapHomologicalComplex _).obj X).Acyclic) :
@@ -233,9 +246,9 @@ def derivedInternalHomSingleUnitIso {S : ObjectProperty C} (hS : S.IsSeparating)
   ((derivedTensorInternalHomAdj hS hSacyclic (derivedTensor C) (derivedTensorCounit C)
     _).ofNatIsoLeft (derivedTensorLeftUnitor C)).rightAdjointUniq Adjunction.id
 
-/-- The component of `derivedInternalHomSingleUnitIso` at `M` is the counit of the derived
-tensor–internal Hom adjunction for `𝟙_ C[0]` at `M`, precomposed with the inverse of the derived
-left unitor `derivedTensorLeftUnitor`. -/
+/-- The component of {name}`derivedInternalHomSingleUnitIso` at {lean}`M` is the counit of the
+derived tensor–internal Hom adjunction for $`𝟙_C[0]` at {lean}`M`, precomposed with the inverse of
+the derived left unitor {name}`derivedTensorLeftUnitor`. -/
 lemma derivedInternalHomSingleUnitIso_hom_app {S : ObjectProperty C} (hS : S.IsSeparating)
     (hSacyclic : ∀ G, S G → ∀ X : CochainComplex C ℤ, X.Acyclic →
       (((tensorRight G).mapHomologicalComplex _).obj X).Acyclic) (M : DerivedCategory C) :
@@ -247,9 +260,10 @@ lemma derivedInternalHomSingleUnitIso_hom_app {S : ObjectProperty C} (hS : S.IsS
     ((derivedTensorInternalHomAdj hS hSacyclic (derivedTensor C) (derivedTensorCounit C)
       _).ofNatIsoLeft (derivedTensorLeftUnitor C)) Adjunction.id M
 
-/-- The inverse of `derivedInternalHomSingleUnitIso` at `M` is the unit of the derived
-tensor–internal Hom adjunction for `𝟙_ C[0]` at `M`, followed by `R𝓗om(𝟙_ C[0], -)` applied to
-the derived left unitor `derivedTensorLeftUnitor`. -/
+/-- The inverse of {name}`derivedInternalHomSingleUnitIso` at {lean}`M` is the unit of the derived
+tensor–internal Hom adjunction for $`𝟙_C[0]` at {lean}`M`, followed by
+$`R\mathcal{H}om(\mathbb{1}_C[0], -)` applied to the derived left unitor
+{name}`derivedTensorLeftUnitor`. -/
 lemma derivedInternalHomSingleUnitIso_inv_app {S : ObjectProperty C} (hS : S.IsSeparating)
     (hSacyclic : ∀ G, S G → ∀ X : CochainComplex C ℤ, X.Acyclic →
       (((tensorRight G).mapHomologicalComplex _).obj X).Acyclic) (M : DerivedCategory C) :

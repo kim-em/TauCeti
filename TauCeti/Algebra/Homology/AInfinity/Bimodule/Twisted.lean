@@ -9,104 +9,111 @@ public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Ungraded
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Opposite
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting the right action of an ungraded `A∞` bimodule
+# Twisting the right action of an ungraded $`A_\infty` bimodule
 
-Let `_B M_A` be an ungraded `A∞` bimodule (`TauCeti.UngradedAInfinityBimodule`), with operations
-`m_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M`, and let `β ∈ A` be a Maurer–Cartan element,
-`d β + β * β = 0`. Feeding `β` into every right input and summing over the number of right inputs
-gives operations with left inputs only,
+Let $`{}_B M_A` be an ungraded $`A_\infty` bimodule ({name}`TauCeti.UngradedAInfinityBimodule`),
+with operations $`m_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M`, and let
+$`\beta \in A` be a Maurer–Cartan element, $`d(\beta) + \beta \cdot \beta = 0`. Feeding $`\beta`
+into every right input and summing over the number of right inputs gives operations with left inputs
+only,
 
-`m^β_{i+1}(b₁, …, bᵢ, m) = ∑ₙ m_{i,1,n}(b₁, …, bᵢ, m, β, …, β)`
+$`m^{\beta}_{i+1}(b_1, \ldots, b_i, m) = \sum_n m_{i,1,n}(b_1, \ldots, b_i, m, \beta, \ldots, \beta)`
 
-(`TauCeti.UngradedAInfinityBimodule.twistedLeftAct`), and these satisfy the `A∞` relations of a
-left module over `B`. Summed over the number of right inputs, the relations of `M` with right
-inputs `β, …, β` keep their composite terms and their differential and product terms in the left
-inputs; their terms in the right inputs combine into insertions of the curvature
-`d β + β * β = 0`. The sum is infinite in general, and the construction needs a boundedness
-hypothesis: the operations vanish from some number of right inputs on, for each number of left
-inputs, on the tuples of elements of a set containing `β` and `d β`. For an element `β` that is
-not a Maurer–Cartan element, the same computation expresses the relations of the twisted operations
-through the insertions of its curvature
-(`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff_add_sum_eq_zero`).
+({forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct`), and these satisfy the $`A_\infty`
+relations of a left module over $`B`. Summed over the number of right inputs, the relations of $`M`
+with right inputs $`\beta, \ldots, \beta` keep their composite terms and their differential and
+product terms in the left inputs; their terms in the right inputs combine into insertions of the
+curvature $`d(\beta) + \beta \cdot \beta = 0`. The sum is infinite in general, and the construction
+needs a boundedness hypothesis: the operations vanish from some number of right inputs on, for each
+number of left inputs, on the tuples of elements of a set containing $`\beta` and $`d \beta`. For an
+element $`\beta` that is not a Maurer–Cartan element, the same computation expresses the relations
+of the twisted operations through the insertions of its curvature
+({forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff_add_sum_eq_zero`).
 
-A left `A∞` module over `B` is a right `A∞` module over the opposite algebra `Bᵐᵒᵖ`, with the order
-of the algebra inputs reversed and the differential `op ∘ d ∘ unop`
-(`TauCeti.UngradedAInfinityRightModule.ofLeft`). In this form the twisted operations are an
-ungraded `A∞` right module over `Bᵐᵒᵖ` (`TauCeti.UngradedAInfinityBimodule.twistedLeftModule`).
-This is the form in which a type `AA` bimodule is paired with a type `D` structure in bordered
-Floer homology: a type `AA` bimodule over `(A(Z₁), A(Z₂))` is right over both algebras, that is
-left over `A(Z₁)ᵐᵒᵖ`, and its box tensor product with a type `D` structure over `A(Z₂)` is a type
-`A` module over `A(Z₁)`.
+A left $`A_\infty` module over $`B` is a right $`A_\infty` module over the opposite algebra
+$`B^{mop}`, with the order of the algebra inputs reversed and the differential
+$`\operatorname{op} \circ d \circ \operatorname{unop}`
+({name}`TauCeti.UngradedAInfinityRightModule.ofLeft`). In this form the twisted operations are an
+ungraded $`A_\infty` right module over $`B^{mop}`
+({forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftModule`). This is the form in which a type
+$`AA` bimodule is paired with a type $`D` structure in bordered Floer homology: a type $`AA`
+bimodule over $`(A(Z_1), A(Z_2))` is right over both algebras, that is left over $`A(Z_1)^{mop}`,
+and its box tensor product with a type $`D` structure over $`A(Z_2)` is a type $`A` module over
+$`A(Z_1)`.
 
-For the box tensor product, the twisting element is the coefficient matrix of a type `D`
-structure in the matrix algebra `Matrix X X A`, and the bimodule is the matrix bimodule of row
-vectors `X → M` (`TauCeti.UngradedAInfinityBimodule.matrix`).
+For the box tensor product, the twisting element is the coefficient matrix of a type $`D` structure
+in the matrix algebra {forward_lean}`Matrix X X A`, and the bimodule is the matrix bimodule of row
+vectors $`X \to M` ({name}`TauCeti.UngradedAInfinityBimodule.matrix`).
 
-**Morphisms and homotopies.** Twisting applies in the same way to a morphism `f` of bimodules from
-`M` to `M'` (`TauCeti.UngradedAInfinityBimoduleHom`):
-`f^β_{i+1}(b₁, …, bᵢ, m) = ∑ₙ f_{i,1,n}(b₁, …, bᵢ, m, β, …, β)`
-(`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap`). Summed over the number of right inputs,
-the relations of `f` with right inputs `β, …, β` are the relations of a morphism of left modules
-between the twisted bimodules (`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff`), so
-`f^β` is a morphism of the twisted modules over `Bᵐᵒᵖ`
-(`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom`), the identity twists to the
+*Morphisms and homotopies.* Twisting applies in the same way to a morphism $`f` of bimodules from
+$`M` to $`M'` ({name}`TauCeti.UngradedAInfinityBimoduleHom`):
+$`f^{\beta}_{i+1}(b_1, \ldots, b_i, m) = \sum_n f_{i,1,n}(b_1, \ldots, b_i, m, \beta, \ldots, \beta)`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap`). Summed over the number of right
+inputs, the relations of $`f` with right inputs $`\beta, \ldots, \beta` are the relations of a
+morphism of left modules between the twisted bimodules
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff`), so $`f^{\beta}` is a
+morphism of the twisted modules over $`B^{mop}`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom`), the identity twists to the
 identity, and a composite twists to the composite of the twisted morphisms
-(`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom_comp`). A homotopy `H` between `f`
-and `g` twists to a homotopy between `f^β` and `g^β`
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftModuleHomotopy`). Each needs the
-boundedness hypothesis for `f`, `g` and `H` as well as for the bimodules. The composite terms,
-the terms in the left inputs and the terms in the right inputs of these sums are computed once,
-for arbitrary families of multilinear maps, and serve the operations, morphisms and homotopies
-alike.
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom_comp`). A homotopy $`H` between
+$`f` and $`g` twists to a homotopy between $`f^{\beta}` and $`g^{\beta}`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftModuleHomotopy`). Each needs the
+boundedness hypothesis for $`f`, $`g` and $`H` as well as for the bimodules. The composite terms,
+the terms in the left inputs and the terms in the right inputs of these sums are computed once, for
+arbitrary families of multilinear maps, and serve the operations, morphisms and homotopies alike.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftAct`: the operations twisted by `β`.
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftModule`: under the boundedness hypothesis, the
-  twisted operations as an `A∞` right module over `Bᵐᵒᵖ`.
-* `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap`: the components of a morphism twisted by
-  `β`.
-* `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom`: under the boundedness hypotheses,
-  the morphism of twisted modules over `Bᵐᵒᵖ`.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftMap` and
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftModuleHomotopy`: the components of a
-  homotopy twisted by `β`, and the homotopy of morphisms of twisted modules.
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct`: the operations twisted by $`\beta`.
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftModule`: under the boundedness hypothesis,
+  the twisted operations as an $`A_\infty` right module over $`B^{mop}`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap`: the components of a morphism
+  twisted by $`\beta`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom`: under the boundedness
+  hypotheses, the morphism of twisted modules over $`B^{mop}`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftMap` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftModuleHomotopy`: the components
+  of a homotopy twisted by $`\beta`, and the homotopy of morphisms of twisted modules.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftAct_apply_eq_sum`: the twisted operations as
-  finite sums.
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff_add_sum_eq_zero`: for any `β`, the
-  relations of the twisted operations plus the insertions of the curvature `d β + β * β` sum to
-  zero.
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff`: the twisted operations satisfy the
-  `A∞` relations of a left module.
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftModule_act`: the operations of the module over
-  `Bᵐᵒᵖ` are the twisted operations on the reversed, unopposed inputs.
-* `TauCeti.UngradedAInfinityBimodule.twistedLeftAct_zero`: with no left input, the twisted
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_apply_eq_sum`: the twisted operations
+  as finite sums.
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff_add_sum_eq_zero`: for any
+  $`\beta`, the relations of the twisted operations plus the insertions of the curvature
+  $`d(\beta) + \beta \cdot \beta` sum to zero.
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff`: the twisted operations
+  satisfy the $`A_\infty` relations of a left module.
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftModule_act`: the operations of the module
+  over $`B^{mop}` are the twisted operations on the reversed, unopposed inputs.
+* {forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_zero`: with no left input, the twisted
   operation is the twisted differential of the underlying right module.
-* `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff` and
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftMap_stasheff`: twisted morphisms and
-  homotopies satisfy the relations of morphisms and homotopies of left modules.
-* `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom_id`: the identity twists to the
-  identity.
-* `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_comp` and
-  `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom_comp`: twisting commutes with
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftMap_stasheff`: twisted
+  morphisms and homotopies satisfy the relations of morphisms and homotopies of left modules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom_id`: the identity twists to
+  the identity.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_comp` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom_comp`: twisting commutes with
   composition.
-* `TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.twistedLeftAct_eq_zero`: for a strictly
-  unital bimodule, the twisted operations with at least two left inputs vanish on a left unit.
-* `TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_matrix_twistedLeftAct_apply`:
+* {forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.twistedLeftAct_eq_zero`: for a
+  strictly unital bimodule, the twisted operations with at least two left inputs vanish on a left
+  unit.
+* {forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_matrix_twistedLeftAct_apply`:
   twisting the matrix bimodule of a strictly unital bimodule preserves the summands of the right
   units.
 
 ## References
 
 * R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (morphisms and homotopies of type `AA`
-  bimodules) and §2.3 (box tensor products of type `AA` bimodules with type `D` structures, and
+  homology*, Geom. Topol. *19* (2015), 525–724,
+  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (morphisms and homotopies of type $`AA`
+  bimodules) and §2.3 (box tensor products of type $`AA` bimodules with type $`D` structures, and
   their boundedness hypotheses).
 -/
 
@@ -129,11 +136,12 @@ section Twisted
 
 variable (β : A)
 
-/-- The operations of `M` **twisted by `β`** on the right,
-`m^β_{i+1}(b₁, …, bᵢ, m) = ∑ₙ m_{i,1,n}(b₁, …, bᵢ, m, β, …, β)`, as a multilinear map in the
-left inputs. It is a finite sum when `m_{i,1,n}(·, ·, β, …, β)` vanishes for large `n`
-(`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_eq_sum`); otherwise this `finsum` is `0` by
-convention. -/
+/-- The operations of {lean}`M` *twisted by {lean}`β`* on the right,
+$`m^{\beta}_{i+1}(b_1, \ldots, b_i, m) = \sum_n m_{i,1,n}(b_1, \ldots, b_i, m, \beta, \ldots, \beta)`,
+as a multilinear map in the left inputs. It is a finite sum when
+$`m_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for large $`n`
+({forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_eq_sum`); otherwise this {name}`finsum`
+is $`0` by convention. -/
 noncomputable def twistedLeftAct (i : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => B) (M →ₗ[R] M) :=
   ∑ᶠ n, ungradedBimoduleLeftFamily Mm.act n (fun _ => β) i
@@ -142,8 +150,8 @@ theorem twistedLeftAct_def (i : ℕ) :
     Mm.twistedLeftAct β i = ∑ᶠ n, ungradedBimoduleLeftFamily Mm.act n (fun _ => β) i :=
   (rfl)
 
-/-- A family of multilinear maps with right inputs `β, …, β`, summed over the number of right
-inputs, is a finite sum when it vanishes from `K` right inputs on. -/
+/-- A family of multilinear maps with right inputs $`\beta, \ldots, \beta`, summed over the number
+of right inputs, is a finite sum when it vanishes from {lean}`K` right inputs on. -/
 private theorem finsum_leftFamily_eq_sum {P Q : Type*} [AddCommGroup P] [Module R P]
     [AddCommGroup Q] [Module R Q]
     (act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -158,15 +166,15 @@ private theorem finsum_leftFamily_eq_sum {P Q : Type*} [AddCommGroup P] [Module 
   exact hn (MultilinearMap.ext fun b => by
     rw [ungradedBimoduleLeftFamily_apply, h n (not_lt.mp hKn) b, _root_.zero_apply])
 
-/-- When `m_{i,1,n}(·, ·, β, …, β)` vanishes for `n ≥ K`, the twisted operation `m^β_{i+1}` is the
-sum of the operations with fewer than `K` right inputs. -/
+/-- When $`m_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`, the twisted
+operation $`m^{\beta}_{i+1}` is the sum of the operations with fewer than {lean}`K` right inputs. -/
 theorem twistedLeftAct_eq_sum {i K : ℕ}
     (h : ∀ n, K ≤ n → ∀ b : Fin i → B, Mm.act i n b (fun _ => β) = 0) :
     Mm.twistedLeftAct β i = ∑ n ∈ range K, ungradedBimoduleLeftFamily Mm.act n (fun _ => β) i :=
   finsum_leftFamily_eq_sum β Mm.act h
 
-/-- When `m_{i,1,n}(·, ·, β, …, β)` vanishes for `n ≥ K`,
-`m^β_{i+1}(b, m) = ∑_{n < K} m_{i,1,n}(b, m, β, …, β)`. -/
+/-- When $`m_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`,
+$`m^{\beta}_{i+1}(b, m) = \sum_{n < K} m_{i,1,n}(b, m, \beta, \ldots, \beta)`. -/
 theorem twistedLeftAct_apply_eq_sum {i K : ℕ}
     (h : ∀ n, K ≤ n → ∀ b : Fin i → B, Mm.act i n b (fun _ => β) = 0) (b : Fin i → B) (m : M) :
     Mm.twistedLeftAct β i b m = ∑ n ∈ range K, Mm.act i n b (fun _ => β) m := by
@@ -176,18 +184,19 @@ theorem twistedLeftAct_apply_eq_sum {i K : ℕ}
 variable {β}
 
 /-! The relations of the twisted operations, and of twisted morphisms and homotopies, are the
-relations of the untwisted families with right inputs `β, …, β`, summed over the number of right
-inputs. The following lemmas compute each kind of term of these sums for arbitrary families, given
-the finite sums `T` that the twisted families reduce to. -/
+relations of the untwisted families with right inputs $`\beta, \ldots, \beta`, summed over the
+number of right inputs. The following lemmas compute each kind of term of these sums for arbitrary
+families, given the finite sums $`T` that the twisted families reduce to. -/
 
 section Families
 
 variable {P Q V : Type*} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
   [AddCommGroup V] [Module R V]
 
-/-- The composite terms of a family `φ` after a family `ψ` with right inputs `β, …, β`, summed over
-at most `2 K` right inputs, are the composites of their twisted families `Tφ` and `Tψ`, when the
-families vanish from `K` right inputs `β` on. -/
+/-- The composite terms of a family {lean}`φ` after a family {lean}`ψ` with right inputs
+$`\beta, \ldots, \beta`, summed over at most {lean}`2 * K` right inputs, are the composites of their
+twisted families {lean}`Tφ` and {lean}`Tψ`, when the families vanish from {lean}`K` right inputs
+{lean}`β` on. -/
 private theorem sum_ungradedBimoduleComp_const
     (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (Q →ₗ[R] V)))
@@ -221,8 +230,9 @@ private theorem sum_ungradedBimoduleComp_const
     hTψ (i - p) (by omega), hTφ p (by omega)]
   simp only [_root_.sum_apply, LinearMap.sum_apply, ungradedBimoduleLeftFamily_apply, map_sum, hf]
 
-/-- The differential terms in the left inputs of a family with right inputs `β, …, β`, summed over
-fewer than `N₀` right inputs, are those of its twisted family `T`, when `T` is that sum. -/
+/-- The differential terms in the left inputs of a family with right inputs $`\beta, \ldots, \beta`,
+summed over fewer than {lean}`N₀` right inputs, are those of its twisted family {lean}`T`, when
+{lean}`T` is that sum. -/
 private theorem sum_stasheffDiff_left_const
     (act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (P →ₗ[R] Q)))
@@ -234,8 +244,9 @@ private theorem sum_stasheffDiff_left_const
   simp only [ungradedStasheffDiff_apply, hT, _root_.sum_apply, LinearMap.sum_apply]
   rw [sum_comm]
 
-/-- The product terms in the left inputs of a family with right inputs `β, …, β`, summed over fewer
-than `N₀` right inputs, are those of its twisted family `T`, when `T` is that sum. -/
+/-- The product terms in the left inputs of a family with right inputs $`\beta, \ldots, \beta`,
+summed over fewer than {lean}`N₀` right inputs, are those of its twisted family {lean}`T`, when
+{lean}`T` is that sum. -/
 private theorem sum_stasheffMul_left_const
     (act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (P →ₗ[R] Q)))
@@ -251,10 +262,11 @@ private theorem sum_stasheffMul_left_const
       LinearMap.sum_apply]
     rw [sum_comm]
 
-/-- The terms in the right inputs of the relations of a family with right inputs `β, …, β`, summed
-over at most `N₀` right inputs, are the insertions of the curvature `d β + β * β` into fewer than
-`N₀` right inputs, when the family vanishes with `N₀` right inputs: the differential terms with `n`
-right inputs and the product terms with `n + 1` right inputs combine into these insertions. -/
+/-- The terms in the right inputs of the relations of a family with right inputs
+$`\beta, \ldots, \beta`, summed over at most {lean}`N₀` right inputs, are the insertions of the
+curvature $`d(\beta) + \beta \cdot \beta` into fewer than {lean}`N₀` right inputs, when the family
+vanishes with {lean}`N₀` right inputs: the differential terms with $`n` right inputs and the product
+terms with $`n + 1` right inputs combine into these insertions. -/
 private theorem sum_stasheff_right_const_eq_sum
     (g : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (P →ₗ[R] Q)) {N₀ : ℕ}
     (hlast : ∀ l : Fin N₀, g N₀ (Function.update (fun _ => β) l (dA β)) = 0) (m : P) :
@@ -269,9 +281,10 @@ private theorem sum_stasheff_right_const_eq_sum
   refine sum_congr rfl fun N _ => sum_congr rfl fun l _ => ?_
   rw [← LinearMap.add_apply, ← MultilinearMap.map_update_add]
 
-/-- The terms in the right inputs of the relations of a family with right inputs `β, …, β`, summed
-over at most `N₀` right inputs, vanish when `β` is a Maurer–Cartan element and the family vanishes
-with `N₀` right inputs: the curvature `d β + β * β` they insert is `0`. -/
+/-- The terms in the right inputs of the relations of a family with right inputs
+$`\beta, \ldots, \beta`, summed over at most {lean}`N₀` right inputs, vanish when {lean}`β` is a
+Maurer–Cartan element and the family vanishes with {lean}`N₀` right inputs: the curvature
+$`d(\beta) + \beta \cdot \beta` they insert is $`0`. -/
 private theorem sum_stasheff_right_const (hβ : dA β + β * β = 0)
     (g : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (P →ₗ[R] Q)) {N₀ : ℕ}
     (hlast : ∀ l : Fin N₀, g N₀ (Function.update (fun _ => β) l (dA β)) = 0) (m : P) :
@@ -283,14 +296,15 @@ private theorem sum_stasheff_right_const (hβ : dA β + β * β = 0)
 end Families
 
 variable (β) in
-/-- **The relations of the twisted operations plus the insertions of the curvature sum to zero.**
-Let `β ∈ A` be any element, and suppose that the operations `m_{p,1,n}` with `p ≤ i` left inputs
-vanish for `n ≥ K` on every tuple of elements of a set `U` containing `β`, `d β` and the curvature
-`d β + β * β`. Then the left-hand side of the relation of length `i` of a left `A∞` module for the
-twisted operations `m^β`, plus the sum over `n < K` and the `n` slots of
-`m_{i,1,n}(b₁, …, bᵢ, m, β, …, β, d β + β * β, β, …, β)`, the curvature inserted once, is zero. When
-`β` is a Maurer–Cartan element these insertions vanish
-(`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff`). -/
+/-- *The relations of the twisted operations plus the insertions of the curvature sum to zero.* Let
+$`\beta \in A` be any element, and suppose that the operations $`m_{p,1,n}` with $`p \le i` left
+inputs vanish for $`n \ge K` on every tuple of elements of a set {lean}`U` containing {lean}`β`,
+$`d \beta` and the curvature $`d(\beta) + \beta \cdot \beta`. Then the left-hand side of the
+relation of length {lean}`i` of a left $`A_\infty` module for the twisted operations $`m^{\beta}`,
+plus the sum over $`n < K` and the $`n` slots of
+$`m_{i,1,n}(b_1, \ldots, b_i, m, \beta, \ldots, \beta, d(\beta) + \beta \cdot \beta, \beta, \ldots, \beta)`,
+the curvature inserted once, is zero. When {lean}`β` is a Maurer–Cartan element these insertions
+vanish ({forward}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff`). -/
 theorem twistedLeftAct_stasheff_add_sum_eq_zero {U : Set A} (hβU : β ∈ U) (hdβU : dA β ∈ U)
     (hcU : dA β + β * β ∈ U) {i K : ℕ}
     (hU : ∀ p ≤ i, ∀ n, K ≤ n → ∀ (b : Fin p → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -330,11 +344,12 @@ theorem twistedLeftAct_stasheff_add_sum_eq_zero {U : Set A} (hβU : β ∈ U) (h
   rwa [hK] at h
 
 variable (β) in
-/-- **The twisted operations satisfy the `A∞` relations of a left module.** Let `β` be a
-Maurer–Cartan element, `d β + β * β = 0`, and suppose that for each number `i` of left inputs the
-operations `m_{i,1,n}` vanish for all large `n` on every tuple of elements of a set `U` containing
-`β` and `d β`. Then the twisted operations `m^β` satisfy the relations of a left `A∞` module over
-`B`: the composites `m^β_{p+1}(b₁, …, b_p, m^β_{i-p+1}(b_{p+1}, …, bᵢ, m))`, the differential
+/-- *The twisted operations satisfy the $`A_\infty` relations of a left module.* Let {lean}`β` be a
+Maurer–Cartan element, $`d(\beta) + \beta \cdot \beta = 0`, and suppose that for each number
+{lean}`i` of left inputs the operations $`m_{i,1,n}` vanish for all large $`n` on every tuple of
+elements of a set {lean}`U` containing {lean}`β` and $`d \beta`. Then the twisted operations
+$`m^{\beta}` satisfy the relations of a left $`A_\infty` module over {lean}`B`: the composites
+$`m^{\beta}_{p+1}(b_1, \ldots, b_p, m^{\beta}_{i-p+1}(b_{p+1}, \ldots, b_i, m))`, the differential
 terms and the product terms in the left inputs sum to zero. -/
 theorem twistedLeftAct_stasheff (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U)
     (hdβU : dA β ∈ U)
@@ -361,13 +376,15 @@ theorem twistedLeftAct_stasheff (hβ : dA β + β * β = 0) {U : Set A} (hβU : 
     add_zero] using h
 
 variable (β) in
-/-- **The bimodule twisted by a Maurer–Cartan element, as a module over the opposite algebra.**
-Let `β` be a Maurer–Cartan element, `d β + β * β = 0`, and suppose that for each number `i` of
-left inputs the operations `m_{i,1,n}` vanish for all large `n` on every tuple of elements of a set
-`U` containing `β` and `d β`. Then the twisted operations `m^β`, which are the operations of a left
-`A∞` module over `B` (`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff`), make `M` an
-`A∞` right module over `Bᵐᵒᵖ`: `m_{n+1}(m, c₁, …, cₙ) = m^β_{n+1}(unop cₙ, …, unop c₁, m)`, over
-the differential `op ∘ d ∘ unop` of `Bᵐᵒᵖ`. -/
+/-- *The bimodule twisted by a Maurer–Cartan element, as a module over the opposite algebra.* Let
+{lean}`β` be a Maurer–Cartan element, $`d(\beta) + \beta \cdot \beta = 0`, and suppose that for each
+number $`i` of left inputs the operations $`m_{i,1,n}` vanish for all large $`n` on every tuple of
+elements of a set {lean}`U` containing {lean}`β` and $`d \beta`. Then the twisted operations
+$`m^{\beta}`, which are the operations of a left $`A_\infty` module over {lean}`B`
+({name}`TauCeti.UngradedAInfinityBimodule.twistedLeftAct_stasheff`), make {lean}`M` an $`A_\infty`
+right module over $`B^{mop}`:
+$`m_{n+1}(m, c_1, \ldots, c_n) = m^{\beta}_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), m)`,
+over the differential {forward_lean}`op ∘ d ∘ unop` of $`B^{mop}`. -/
 noncomputable def twistedLeftModule (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U)
     (hdβU : dA β ∈ U)
     (hU : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -376,8 +393,9 @@ noncomputable def twistedLeftModule (hβ : dA β + β * β = 0) {U : Set A} (hβ
   UngradedAInfinityRightModule.ofLeft (Mm.twistedLeftAct β)
     (Mm.twistedLeftAct_stasheff β hβ hβU hdβU hU)
 
-/-- The operation `m_{n+1}(·, c₁, …, cₙ)` of the twisted module over `Bᵐᵒᵖ` is the twisted
-operation `m^β_{n+1}(unop cₙ, …, unop c₁, ·)`. -/
+/-- The operation $`m_{n+1}(\cdot, c_1, \ldots, c_n)` of the twisted module over $`B^{mop}` is the
+twisted operation
+$`m^{\beta}_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)`. -/
 @[simp]
 theorem twistedLeftModule_act (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U)
     (hdβU : dA β ∈ U)
@@ -388,9 +406,9 @@ theorem twistedLeftModule_act (hβ : dA β + β * β = 0) {U : Set A} (hβU : β
   rw [twistedLeftModule, UngradedAInfinityRightModule.ofLeft_act]
 
 variable (β) in
-/-- **Forgetting the left action.** With no left input, the twisted operation `m^β_1` is the
-twisted differential of the underlying right module, `∑ₙ m_{0,1,n}(m, β, …, β)`. No finiteness is
-needed: the two sides are the same sum, finite or not. -/
+/-- *Forgetting the left action.* With no left input, the twisted operation $`m^{\beta}_1` is the
+twisted differential of the underlying right module, $`\sum_n m_{0,1,n}(m, \beta, \ldots, \beta)`.
+No finiteness is needed: the two sides are the same sum, finite or not. -/
 @[simp]
 theorem twistedLeftAct_zero (b : Fin 0 → B) :
     Mm.twistedLeftAct β 0 b = Mm.toRightModule.twistedDifferential β := by
@@ -415,8 +433,8 @@ section StrictUnit
 
 variable {S T : Type*} {ιB : S → B} {ιA : T → A} {Mm}
 
-/-- The twisted components `∑ₙ F_{i,1,n}(b, ·, β, …, β)` of a family `F` vanish on left inputs `b`
-on which all its components vanish. -/
+/-- The twisted components $`\sum_n F_{i,1,n}(b, \cdot, \beta, \ldots, \beta)` of a family {lean}`F`
+vanish on left inputs {lean}`b` on which all its components vanish. -/
 theorem finsum_leftFamily_apply_eq_zero {N : Type*} [AddCommGroup N] [Module R N]
     {F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] N))}
@@ -428,9 +446,9 @@ theorem finsum_leftFamily_apply_eq_zero {N : Type*} [AddCommGroup N] [Module R N
     exact sum_eq_zero fun n _ => by rw [ungradedBimoduleLeftFamily_apply, hF]
   · rw [finsum_of_infinite_support hfin, _root_.zero_apply]
 
-/-- **Twisted operations of a strictly unital bimodule vanish on a left unit.** If `M` is strictly
-unital, the twisted operation `m^β_{i+1}` with `i ≥ 2` vanishes as soon as one of its left inputs
-is some `ιB s`. -/
+/-- *Twisted operations of a strictly unital bimodule vanish on a left unit.* If {lean}`M` is
+strictly unital, the twisted operation $`m^{\beta}_{i+1}` with $`i \ge 2` vanishes as soon as one of
+its left inputs is some {lean}`ιB s`. -/
 theorem IsStrictlyUnital.twistedLeftAct_eq_zero (hMm : Mm.IsStrictlyUnital ιB ιA) (β : A) {i : ℕ}
     (hi : 2 ≤ i) {b : Fin i → B} {l : Fin i} {s : S} (hl : b l = ιB s) :
     Mm.twistedLeftAct β i b = 0 := by
@@ -440,14 +458,15 @@ theorem IsStrictlyUnital.twistedLeftAct_eq_zero (hMm : Mm.IsStrictlyUnital ιB �
 
 variable (X : Type*) [Fintype X] [DecidableEq X]
 
-/-- **Twisting path sums preserves the summands of the right units.** Let `F` be a family of
-components from `M` to a bimodule `M'` with which the right unit `ιA t` commutes as with the
-operations of a strictly unital bimodule
-(`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act_zero`,
-`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act`), and `Fm` its family of
-path sums over `X`. If `ιA t` is a right unit for the column `z` of the matrix `β` and
-`m_{0,1,1}(φ z, ιA t) = φ z`, then the `z`-component of `∑ₙ Fm_{i,1,n}(b, φ, β, …, β)` is fixed by
-`m'_{0,1,1}(·, ιA t)`. -/
+/-- *Twisting path sums preserves the summands of the right units.* Let {lean}`F` be a family of
+components from {lean}`M` to a bimodule {lean}`M'` with which the right unit {lean}`ιA t` commutes
+as with the operations of a strictly unital bimodule
+({name}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act_zero`,
+{name}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act`), and {lean}`Fm` its
+family of path sums over {lean}`X`. If {lean}`ιA t` is a right unit for the column {lean}`z` of the
+matrix {lean}`β` and $`m_{0,1,1}(\varphi(z), \iota_A(t)) = \varphi(z)`, then the {lean}`z`-component
+of $`\sum_n Fm_{i,1,n}(b, \varphi, \beta, \ldots, \beta)` is fixed by
+$`m'_{0,1,1}(\cdot, \iota_A(t))`. -/
 theorem act_zero_one_finsum_leftFamily_matrix_apply {M' : Type*} [AddCommGroup M']
     [Module R M'] {Mm' : UngradedAInfinityBimodule dB dA M'}
     {F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -489,11 +508,12 @@ theorem act_zero_one_finsum_leftFamily_matrix_apply {M' : Type*} [AddCommGroup M
   · rw [finsum_of_infinite_support hfin, _root_.zero_apply, LinearMap.zero_apply, Pi.zero_apply,
       map_zero]
 
-/-- **Twisting the matrix bimodule preserves the summands of the right units.** For a strictly
-unital bimodule over a ring of characteristic two, let the unit `ιA t` be a cycle and a right unit
-for the column `z` of the matrix `β`, `β y z * ιA t = β y z`. If `m_{0,1,1}(φ z, ιA t) = φ z`, then
-also the `z`-component of every twisted operation `m^β_{i+1}(b, φ)` of the matrix bimodule is fixed
-by `m_{0,1,1}(·, ιA t)`. -/
+/-- *Twisting the matrix bimodule preserves the summands of the right units.* For a strictly unital
+bimodule over a ring of characteristic two, let the unit {lean}`ιA t` be a cycle and a right unit
+for the column {lean}`z` of the matrix {lean}`β`, {lean}`∀ y, β y z * ιA t = β y z`. If
+$`m_{0,1,1}(\varphi(z), \iota_A(t)) = \varphi(z)`, then also the {lean}`z`-component of every
+twisted operation $`m^{\beta}_{i+1}(b, \varphi)` of the matrix bimodule is fixed by
+$`m_{0,1,1}(\cdot, \iota_A(t))`. -/
 theorem IsStrictlyUnital.act_zero_one_matrix_twistedLeftAct_apply [CharP R 2]
     (hMm : Mm.IsStrictlyUnital ιB ιA) {t : T} (ht : dA (ιA t) = 0) {β : Matrix X X A} {z : X}
     (hβ : ∀ y, β y z * ιA t = β y z) {i : ℕ} (b : Fin i → B) {φ : X → M}
@@ -519,11 +539,13 @@ variable {M' : Type*} [AddCommGroup M'] [Module R M'] {dB : B →ₗ[R] B} {dA :
   {Mm : UngradedAInfinityBimodule dB dA M} {Mm' : UngradedAInfinityBimodule dB dA M'}
   (β : A)
 
-/-- The components of a morphism `f` of bimodules from `M` to `M'` **twisted by `β`** on the
-right, `f^β_{i+1}(b₁, …, bᵢ, m) = ∑ₙ f_{i,1,n}(b₁, …, bᵢ, m, β, …, β)`, as a multilinear map in
-the left inputs. It is a finite sum when `f_{i,1,n}(·, ·, β, …, β)` vanishes for large `n`
-(`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_eq_sum`); otherwise this `finsum` is `0` by
-convention. -/
+/-- The components of a morphism {lean}`f` of bimodules from {lean}`M` to {lean}`M'` *twisted by
+{lean}`β`* on the right,
+$`f^{\beta}_{i+1}(b_1, \ldots, b_i, m) = \sum_n f_{i,1,n}(b_1, \ldots, b_i, m, \beta, \ldots, \beta)`,
+as a multilinear map in the left inputs. It is a finite sum when
+$`f_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for large $`n`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_eq_sum`); otherwise this
+{name}`finsum` is $`0` by convention. -/
 noncomputable def twistedLeftMap (f : UngradedAInfinityBimoduleHom Mm Mm') (i : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => B) (M →ₗ[R] M') :=
   ∑ᶠ n, ungradedBimoduleLeftFamily f.map n (fun _ => β) i
@@ -532,15 +554,15 @@ theorem twistedLeftMap_def (f : UngradedAInfinityBimoduleHom Mm Mm') (i : ℕ) :
     f.twistedLeftMap β i = ∑ᶠ n, ungradedBimoduleLeftFamily f.map n (fun _ => β) i :=
   (rfl)
 
-/-- When `f_{i,1,n}(·, ·, β, …, β)` vanishes for `n ≥ K`, the twisted component `f^β_{i+1}` is the
-sum of the components with fewer than `K` right inputs. -/
+/-- When $`f_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`, the twisted
+component $`f^{\beta}_{i+1}` is the sum of the components with fewer than {lean}`K` right inputs. -/
 theorem twistedLeftMap_eq_sum (f : UngradedAInfinityBimoduleHom Mm Mm') {i K : ℕ}
     (h : ∀ n, K ≤ n → ∀ b : Fin i → B, f.map i n b (fun _ => β) = 0) :
     f.twistedLeftMap β i = ∑ n ∈ range K, ungradedBimoduleLeftFamily f.map n (fun _ => β) i :=
   finsum_leftFamily_eq_sum β f.map h
 
-/-- When `f_{i,1,n}(·, ·, β, …, β)` vanishes for `n ≥ K`,
-`f^β_{i+1}(b, m) = ∑_{n < K} f_{i,1,n}(b, m, β, …, β)`. -/
+/-- When $`f_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`,
+$`f^{\beta}_{i+1}(b, m) = \sum_{n < K} f_{i,1,n}(b, m, \beta, \ldots, \beta)`. -/
 theorem twistedLeftMap_apply_eq_sum (f : UngradedAInfinityBimoduleHom Mm Mm') {i K : ℕ}
     (h : ∀ n, K ≤ n → ∀ b : Fin i → B, f.map i n b (fun _ => β) = 0) (b : Fin i → B) (m : M) :
     f.twistedLeftMap β i b m = ∑ n ∈ range K, f.map i n b (fun _ => β) m := by
@@ -549,11 +571,11 @@ theorem twistedLeftMap_apply_eq_sum (f : UngradedAInfinityBimoduleHom Mm Mm') {i
 
 variable {β}
 
-/-- Summed over at most `2 K` right inputs `β`, the left-hand sides of the relations of a family
-`F` of components from `M` to `M'` are the left-hand sides of the relations of a morphism of left
-modules for the twisted operations and the twisted family `T`, when `β` is a Maurer–Cartan element,
-the operations and `F` vanish from `K` right inputs in `U` on, and `T` is the corresponding finite
-sum. -/
+/-- Summed over at most {lean}`2 * K` right inputs {lean}`β`, the left-hand sides of the relations
+of a family {lean}`F` of components from {lean}`M` to {lean}`M'` are the left-hand sides of the
+relations of a morphism of left modules for the twisted operations and the twisted family {lean}`T`,
+when {lean}`β` is a Maurer–Cartan element, the operations and {lean}`F` vanish from {lean}`K` right
+inputs in {lean}`U` on, and {lean}`T` is the corresponding finite sum. -/
 private theorem sum_relation_const (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U)
     (hdβU : dA β ∈ U)
     (F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -599,8 +621,9 @@ private theorem sum_relation_const (hβ : dA β + β * β = 0) {U : Set A} (hβU
       · rwa [Function.update_self]
       · rwa [Function.update_of_ne ht]), add_zero]
 
-/-- One bound for the number of right inputs from `U` at which the operations of `M` and `M'` and
-the components of `F` vanish, uniform in the number `p ≤ i` of left inputs. -/
+/-- One bound for the number of right inputs from {lean}`U` at which the operations of {lean}`M` and
+{lean}`M'` and the components of {lean}`F` vanish, uniform in the number $`p \le i` of left inputs.
+-/
 private theorem exists_forall_le_eq_zero₃ {U : Set A}
     (hU : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
       Mm.act i n b u = 0)
@@ -625,14 +648,15 @@ private theorem exists_forall_le_eq_zero₃ {U : Set A}
     fun p hp n hn => h₃ p hp n (by omega)⟩
 
 variable (β) in
-/-- **Twisted morphisms satisfy the relations of morphisms of left modules.** Let `β` be a
-Maurer–Cartan element, `d β + β * β = 0`, and suppose that for each number of left inputs the
-operations of `M` and `M'` and the components of a morphism `f` vanish for all large numbers of
-right inputs from a set `U` containing `β` and `d β`. Then the twisted components `f^β` satisfy the
-relations of a morphism of left `A∞` modules over `B` from `M` to `M'` with their twisted
-operations: the composites `f^β_{p+1}(b₁, …, b_p, m^β_{i-p+1}(b_{p+1}, …, bᵢ, m))` and
-`m'^β_{p+1}(b₁, …, b_p, f^β_{i-p+1}(b_{p+1}, …, bᵢ, m))`, the differential terms and the product
-terms in the left inputs sum to zero. -/
+/-- *Twisted morphisms satisfy the relations of morphisms of left modules.* Let {lean}`β` be a
+Maurer–Cartan element, $`d(\beta) + \beta \cdot \beta = 0`, and suppose that for each number of left
+inputs the operations of {lean}`M` and {lean}`M'` and the components of a morphism {lean}`f` vanish
+for all large numbers of right inputs from a set {lean}`U` containing {lean}`β` and $`d \beta`. Then
+the twisted components $`f^{\beta}` satisfy the relations of a morphism of left $`A_\infty` modules
+over {lean}`B` from {lean}`M` to {lean}`M'` with their twisted operations: the composites
+$`f^{\beta}_{p+1}(b_1, \ldots, b_p, m^{\beta}_{i-p+1}(b_{p+1}, \ldots, b_i, m))` and
+$`m'^{\beta}_{p+1}(b_1, \ldots, b_p, f^{\beta}_{i-p+1}(b_{p+1}, \ldots, b_i, m))`, the differential
+terms and the product terms in the left inputs sum to zero. -/
 theorem twistedLeftMap_stasheff (f : UngradedAInfinityBimoduleHom Mm Mm')
     (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U) (hdβU : dA β ∈ U)
     (hU : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -654,11 +678,13 @@ theorem twistedLeftMap_stasheff (f : UngradedAInfinityBimoduleHom Mm Mm')
   exact sum_eq_zero fun N _ => f.stasheff i N b (fun _ => β) m
 
 variable (β) in
-/-- **The morphism of twisted modules.** Under the hypotheses of
-`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff`, a morphism `f` of bimodules from `M`
-to `M'` twisted by the Maurer–Cartan element `β` is a morphism of `A∞` right modules over `Bᵐᵒᵖ`
-between the bimodules twisted by `β` (`TauCeti.UngradedAInfinityBimodule.twistedLeftModule`), with
-`f_{n+1}(m, c₁, …, cₙ) = f^β_{n+1}(unop cₙ, …, unop c₁, m)`. -/
+/-- *The morphism of twisted modules.* Under the hypotheses of
+{name}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff`, a morphism {lean}`f` of
+bimodules from {lean}`M` to {lean}`M'` twisted by the Maurer–Cartan element {lean}`β` is a morphism
+of $`A_\infty` right modules over $`B^{mop}` between the bimodules twisted by {lean}`β`
+({name}`TauCeti.UngradedAInfinityBimodule.twistedLeftModule`), with
+$`f_{n+1}(m, c_1, \ldots, c_n) = f^{\beta}_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), m)`.
+-/
 noncomputable def twistedLeftModuleHom (f : UngradedAInfinityBimoduleHom Mm Mm')
     (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U) (hdβU : dA β ∈ U)
     (hU : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -673,8 +699,9 @@ noncomputable def twistedLeftModuleHom (f : UngradedAInfinityBimoduleHom Mm Mm')
     (Mm'.twistedLeftModule_act hβ hβU hdβU hU') (f.twistedLeftMap β)
     (f.twistedLeftMap_stasheff β hβ hβU hdβU hU hU' hUf)
 
-/-- The component `f_{n+1}(·, c₁, …, cₙ)` of the morphism of twisted modules over `Bᵐᵒᵖ` is the
-twisted component `f^β_{n+1}(unop cₙ, …, unop c₁, ·)`. -/
+/-- The component $`f_{n+1}(\cdot, c_1, \ldots, c_n)` of the morphism of twisted modules over
+$`B^{mop}` is the twisted component
+$`f^{\beta}_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)`. -/
 @[simp]
 theorem twistedLeftModuleHom_map (f : UngradedAInfinityBimoduleHom Mm Mm')
     (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U) (hdβU : dA β ∈ U)
@@ -702,7 +729,7 @@ theorem twistedLeftMap_id_add_one [CharP R 2] (β : A) (i : ℕ) :
   rw [(id Mm).twistedLeftMap_eq_sum β (K := 0) fun n _ b' => by
     rw [id_map_add_one, zero_apply, zero_apply], sum_range_zero]
 
-/-- **The identity morphism twists to the identity.** -/
+/-- *The identity morphism twists to the identity.* -/
 @[simp]
 theorem twistedLeftModuleHom_id [CharP R 2] (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U)
     (hdβU : dA β ∈ U)
@@ -724,14 +751,15 @@ section Comp
 variable {M'' : Type*} [AddCommGroup M''] [Module R M'']
   {Mm'' : UngradedAInfinityBimodule dB dA M''}
 
-/-- **Twisting commutes with composition.** Over a ring of characteristic two, let `f` and `g` be
-morphisms of bimodules from `M` to `M'` and from `M'` to `M''`, whose components vanish for all
-large numbers of right inputs, for each number of left inputs, on every tuple of elements of a set
-`U` containing `β`. Then the twisted components of the composite are the composites of the twisted
-components,
-`(g ∘ f)^β_{i+1}(b, m) = ∑_p g^β_{p+1}(b₁, …, b_p, f^β_{i-p+1}(b_{p+1}, …, bᵢ, m))`: splitting the
-right inputs `β, …, β` of `g ∘ f` between `f` and `g` sums over the numbers of right inputs of each
-separately. No Maurer–Cartan condition on `β` is needed. -/
+/-- *Twisting commutes with composition.* Over a ring of characteristic two, let {lean}`f` and
+{lean}`g` be morphisms of bimodules from {lean}`M` to {lean}`M'` and from {lean}`M'` to {lean}`M''`,
+whose components vanish for all large numbers of right inputs, for each number of left inputs, on
+every tuple of elements of a set {lean}`U` containing {lean}`β`. Then the twisted components of the
+composite are the composites of the twisted components,
+$`(g \circ f)^{\beta}_{i+1}(b, m) = \sum_p g^{\beta}_{p+1}(b_1, \ldots, b_p, f^{\beta}_{i-p+1}(b_{p+1}, \ldots, b_i, m))`:
+splitting the right inputs $`\beta, \ldots, \beta` of $`g \circ f` between {lean}`f` and {lean}`g`
+sums over the numbers of right inputs of each separately. No Maurer–Cartan condition on {lean}`β` is
+needed. -/
 theorem twistedLeftMap_comp [CharP R 2] (g : UngradedAInfinityBimoduleHom Mm' Mm'')
     (f : UngradedAInfinityBimoduleHom Mm Mm') {U : Set A} (hβU : β ∈ U)
     (hUf : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -763,11 +791,11 @@ theorem twistedLeftMap_comp [CharP R 2] (g : UngradedAInfinityBimoduleHom Mm' Mm
     (fun p hp => g.twistedLeftMap_eq_sum β fun n hn b' => hg p hp n hn b')
     (fun p hp => f.twistedLeftMap_eq_sum β fun n hn b' => hf p hp n hn b') b m
 
-/-- **The morphism of twisted modules of a composite is the composite.** Under the hypotheses of
-`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom` for `f` and `g`, the morphism of
-twisted modules over `Bᵐᵒᵖ` of `g ∘ f` is the composite of those of `g` and `f`. The boundedness
-hypothesis for `g ∘ f` follows from those for `f` and `g`
-(`TauCeti.UngradedAInfinityBimoduleHom.exists_comp_map_apply_eq_zero`). -/
+/-- *The morphism of twisted modules of a composite is the composite.* Under the hypotheses of
+{name}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom` for {lean}`f` and {lean}`g`, the
+morphism of twisted modules over $`B^{mop}` of $`g \circ f` is the composite of those of {lean}`g`
+and {lean}`f`. The boundedness hypothesis for $`g \circ f` follows from those for {lean}`f` and
+{lean}`g` ({name}`TauCeti.UngradedAInfinityBimoduleHom.exists_comp_map_apply_eq_zero`). -/
 theorem twistedLeftModuleHom_comp [CharP R 2] (g : UngradedAInfinityBimoduleHom Mm' Mm'')
     (f : UngradedAInfinityBimoduleHom Mm Mm') (hβ : dA β + β * β = 0) {U : Set A} (hβU : β ∈ U)
     (hdβU : dA β ∈ U)
@@ -798,9 +826,10 @@ namespace Homotopy
 variable {f g : UngradedAInfinityBimoduleHom Mm Mm'}
 
 variable (β) in
-/-- The components of a homotopy `H` of bimodule morphisms **twisted by `β`** on the right,
-`h^β_{i+1}(b₁, …, bᵢ, m) = ∑ₙ h_{i,1,n}(b₁, …, bᵢ, m, β, …, β)`, as a multilinear map in the left
-inputs; `0` by convention when this sum is infinite. -/
+/-- The components of a homotopy {lean}`H` of bimodule morphisms *twisted by {lean}`β`* on the
+right,
+$`h^{\beta}_{i+1}(b_1, \ldots, b_i, m) = \sum_n h_{i,1,n}(b_1, \ldots, b_i, m, \beta, \ldots, \beta)`,
+as a multilinear map in the left inputs; $`0` by convention when this sum is infinite. -/
 noncomputable def twistedLeftMap (H : Homotopy f g) (i : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => B) (M →ₗ[R] M') :=
   ∑ᶠ n, ungradedBimoduleLeftFamily H.map n (fun _ => β) i
@@ -811,16 +840,16 @@ theorem twistedLeftMap_def (H : Homotopy f g) (i : ℕ) :
   (rfl)
 
 variable (β) in
-/-- When `h_{i,1,n}(·, ·, β, …, β)` vanishes for `n ≥ K`, the twisted component `h^β_{i+1}` is the
-sum of the components with fewer than `K` right inputs. -/
+/-- When $`h_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`, the twisted
+component $`h^{\beta}_{i+1}` is the sum of the components with fewer than {lean}`K` right inputs. -/
 theorem twistedLeftMap_eq_sum (H : Homotopy f g) {i K : ℕ}
     (h : ∀ n, K ≤ n → ∀ b : Fin i → B, H.map i n b (fun _ => β) = 0) :
     H.twistedLeftMap β i = ∑ n ∈ range K, ungradedBimoduleLeftFamily H.map n (fun _ => β) i :=
   finsum_leftFamily_eq_sum β H.map h
 
 variable (β) in
-/-- When `h_{i,1,n}(·, ·, β, …, β)` vanishes for `n ≥ K`,
-`h^β_{i+1}(b, m) = ∑_{n < K} h_{i,1,n}(b, m, β, …, β)`. -/
+/-- When $`h_{i,1,n}(\cdot, \cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`,
+$`h^{\beta}_{i+1}(b, m) = \sum_{n < K} h_{i,1,n}(b, m, \beta, \ldots, \beta)`. -/
 theorem twistedLeftMap_apply_eq_sum (H : Homotopy f g) {i K : ℕ}
     (h : ∀ n, K ≤ n → ∀ b : Fin i → B, H.map i n b (fun _ => β) = 0) (b : Fin i → B) (m : M) :
     H.twistedLeftMap β i b m = ∑ n ∈ range K, H.map i n b (fun _ => β) m := by
@@ -828,10 +857,10 @@ theorem twistedLeftMap_apply_eq_sum (H : Homotopy f g) {i K : ℕ}
   simp only [ungradedBimoduleLeftFamily_apply]
 
 variable (β) in
-/-- **Twisted homotopies satisfy the relations of homotopies of morphisms of left modules.** Under
-the hypotheses of `TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff` for `f`, `g` and
-the components of a homotopy `H` between them, the relations of a morphism of left modules for the
-twisted components `h^β` sum to `f^β_{i+1} + g^β_{i+1}`. -/
+/-- *Twisted homotopies satisfy the relations of homotopies of morphisms of left modules.* Under the
+hypotheses of {name}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftMap_stasheff` for {lean}`f`,
+{lean}`g` and the components of a homotopy {lean}`H` between them, the relations of a morphism of
+left modules for the twisted components $`h^{\beta}` sum to $`f^{\beta}_{i+1} + g^{\beta}_{i+1}`. -/
 theorem twistedLeftMap_stasheff (H : Homotopy f g) (hβ : dA β + β * β = 0) {U : Set A}
     (hβU : β ∈ U) (hdβU : dA β ∈ U)
     (hU : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -865,12 +894,13 @@ theorem twistedLeftMap_stasheff (H : Homotopy f g) (hβ : dA β + β * β = 0) {
       hKg n (by omega) b' _ fun _ => hβU]
 
 variable (β) in
-/-- **The homotopy of twisted modules.** Under the hypotheses of
-`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftMap_stasheff`, a homotopy `H` between
-morphisms `f` and `g` of bimodules twisted by the Maurer–Cartan element `β` is a homotopy between
-the morphisms of twisted modules over `Bᵐᵒᵖ`
-(`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom`) of `f` and `g`, with
-`h_{n+1}(m, c₁, …, cₙ) = h^β_{n+1}(unop cₙ, …, unop c₁, m)`. -/
+/-- *The homotopy of twisted modules.* Under the hypotheses of
+{name}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.twistedLeftMap_stasheff`, a homotopy {lean}`H`
+between morphisms {lean}`f` and {lean}`g` of bimodules twisted by the Maurer–Cartan element
+{lean}`β` is a homotopy between the morphisms of twisted modules over $`B^{mop}`
+({name}`TauCeti.UngradedAInfinityBimoduleHom.twistedLeftModuleHom`) of {lean}`f` and {lean}`g`, with
+$`h_{n+1}(m, c_1, \ldots, c_n) = h^{\beta}_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), m)`.
+-/
 noncomputable def twistedLeftModuleHomotopy (H : Homotopy f g) (hβ : dA β + β * β = 0)
     {U : Set A} (hβU : β ∈ U) (hdβU : dA β ∈ U)
     (hU : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
@@ -891,8 +921,9 @@ noncomputable def twistedLeftModuleHomotopy (H : Homotopy f g) (hβ : dA β + β
     (g.twistedLeftModuleHom_map hβ hβU hdβU hU hU' hUg) (H.twistedLeftMap β)
     (H.twistedLeftMap_stasheff β hβ hβU hdβU hU hU' hUf hUg hUH)
 
-/-- The component `h_{n+1}(·, c₁, …, cₙ)` of the homotopy of twisted modules over `Bᵐᵒᵖ` is the
-twisted component `h^β_{n+1}(unop cₙ, …, unop c₁, ·)`. -/
+/-- The component $`h_{n+1}(\cdot, c_1, \ldots, c_n)` of the homotopy of twisted modules over
+$`B^{mop}` is the twisted component
+$`h^{\beta}_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)`. -/
 @[simp]
 theorem twistedLeftModuleHomotopy_map (H : Homotopy f g) (hβ : dA β + β * β = 0)
     {U : Set A} (hβU : β ∈ U) (hdβU : dA β ∈ U)

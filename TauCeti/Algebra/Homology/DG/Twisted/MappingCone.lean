@@ -9,58 +9,74 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Block
 public import TauCeti.Algebra.Homology.DG.Twisted.Equivalence
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted complex of the cone of a continuation cocycle is a mapping cone
 
-Let `ν` be a continuation cocycle from a twisting cocycle `mP` on `(P, ind)` to a twisting cocycle
-`mQ` on `(Q, indQ)`, without entries strictly increasing the index, and let
-`ν.cone = [[mP, (-1) ^ ind x • ν], [0, mQ]]` be the block-triangular twisting cocycle on `P ⊕ Q`,
-graded by `ind x + 1` on `P` and `indQ y` on `Q` (`TauCeti.ContinuationCocycle.cone`). For a
-differential graded right module `(ℳ, dM)`, this file identifies the twisted complex `ℳ ⊗ ⟨P ⊕ Q⟩`
-of `ν.cone` with the mapping cone (`CochainComplex.mappingCone`) of the continuation map
-`Ψ : ℳ ⊗ ⟨P⟩ ⟶ ℳ ⊗ ⟨Q⟩` of `ν` (`TauCeti.ContinuationCocycle.continuationHom`)
-(`TauCeti.ContinuationCocycle.coneTwistedCochainComplexIso`).
+Let $`\nu` be a continuation cocycle from a twisting cocycle $`\mathit{mP}` on
+$`(P, \operatorname{ind})` to a twisting cocycle $`\mathit{mQ}` on $`(Q, \operatorname{indQ})`,
+without entries strictly increasing the index, and let
+$`\operatorname{cone}(\nu) = \begin{pmatrix} \mathit{mP} & (-1)^{\operatorname{ind}(x)} \cdot \nu \\ 0 & \mathit{mQ} \end{pmatrix}`
+be the block-triangular twisting cocycle on $`P \oplus Q`, graded by $`\operatorname{ind}(x) + 1` on
+$`P` and $`\operatorname{indQ}(y)` on $`Q` ({name}`TauCeti.ContinuationCocycle.cone`). For a
+differential graded right module $`(\mathcal{M}, \mathit{dM})`, this file identifies the twisted
+complex $`\mathcal{M} \otimes \langle P \oplus Q\rangle` of $`\operatorname{cone}(\nu)` with the
+mapping cone ({name}`CochainComplex.mappingCone`) of the continuation map
+$`\Psi : \mathcal{M} \otimes \langle P\rangle \longrightarrow \mathcal{M} \otimes \langle Q\rangle`
+of $`\nu` ({name}`TauCeti.ContinuationCocycle.continuationHom`)
+({forward}`TauCeti.ContinuationCocycle.coneTwistedCochainComplexIso`).
 
-In total degree `n`, a family `f : P ⊕ Q → M` has `f (inl x)` of degree `n + 1 + ind x` and
-`f (inr y)` of degree `n + indQ y`, so it is a pair of an element of degree `n + 1` of `ℳ ⊗ ⟨P⟩`
-and an element of degree `n` of `ℳ ⊗ ⟨Q⟩`, as in the degree-`n` term of the mapping cone. The
-twisted differential of the cone is block-triangular: on the `P`-part it is the twisted
-differential `D_P` of `mP`, and its `Q`-part is `D_Q (f ∘ inr) + (-1) ^ (n + 1) • Ψ (f ∘ inl)`,
-the Koszul sign of `f (inl x)` and the sign `(-1) ^ ind x` of the row combining to
-`(-1) ^ (n + 1)` (`TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inl`,
-`TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inr`, in
-`TauCeti.Algebra.Homology.DG.Twisted.Block`). The mapping cone has differential
-`(a, b) ↦ (-D_P a, Ψ a + D_Q b)`, so the identification multiplies the `P`-part in degree `n`
-by `(-1) ^ (n + 1)` and keeps the `Q`-part.
+In total degree $`n`, a family $`f : P \oplus Q \to M` has $`f(\operatorname{inl}(x))` of degree
+$`n + 1 + \operatorname{ind}(x)` and $`f(\operatorname{inr}(y))` of degree
+$`n + \operatorname{indQ}(y)`, so it is a pair of an element of degree $`n + 1` of
+$`\mathcal{M} \otimes \langle P\rangle` and an element of degree $`n` of
+$`\mathcal{M} \otimes \langle Q\rangle`, as in the degree-$`n` term of the mapping cone. The twisted
+differential of the cone is block-triangular: on the $`P`-part it is the twisted differential $`D_P`
+of $`\mathit{mP}`, and its $`Q`-part is
+$`D_Q(f \circ \operatorname{inr}) + (-1)^{n + 1} \cdot \Psi(f \circ \operatorname{inl})`, the Koszul
+sign of $`f(\operatorname{inl}(x))` and the sign $`(-1)^{\operatorname{ind}(x)}` of the row
+combining to $`(-1)^{n + 1}`
+({name}`TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inl`,
+{name}`TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inr`, in
+{module}`TauCeti.Algebra.Homology.DG.Twisted.Block`). The mapping cone has differential
+$`(a, b) \mapsto (-D_P a, \Psi a + D_Q b)`, so the identification multiplies the $`P`-part in degree
+$`n` by $`(-1)^{n + 1}` and keeps the $`Q`-part.
 
-Hence the continuation map of `ν` is a quasi-isomorphism exactly when the twisted complex of
-`ν.cone` is acyclic (`TauCeti.ContinuationCocycle.quasiIso_continuationHom_iff_acyclic`). In the
-same way, for a block-triangular twisting cocycle `m` on `P ⊕ Q`, which is the cone of its
-off-diagonal block (`TauCeti.TwistingCocycle.cone_blockContinuation`), the continuation map of
-that block is a quasi-isomorphism exactly when the twisted complex of `m` is acyclic
-(`TauCeti.TwistingCocycle.quasiIso_blockContinuation_continuationHom_iff_acyclic`). This is the
-form in which the twisting cocycle of a homotopy of Morse functions on a slab presents its
-continuation map (see `TauCeti.Algebra.Homology.DG.Twisted.Block`): the continuation map is a
-quasi-isomorphism exactly when the twisted complex of the slab is acyclic.
+Hence the continuation map of $`\nu` is a quasi-isomorphism exactly when the twisted complex of
+$`\operatorname{cone}(\nu)` is acyclic
+({forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_iff_acyclic`). In the same way, for
+a block-triangular twisting cocycle $`m` on $`P \oplus Q`, which is the cone of its off-diagonal
+block ({name}`TauCeti.TwistingCocycle.cone_blockContinuation`), the continuation map of that block
+is a quasi-isomorphism exactly when the twisted complex of $`m` is acyclic
+({forward}`TauCeti.TwistingCocycle.quasiIso_blockContinuation_continuationHom_iff_acyclic`). This is
+the form in which the twisting cocycle of a homotopy of Morse functions on a slab presents its
+continuation map (see {module}`TauCeti.Algebra.Homology.DG.Twisted.Block`): the continuation map is
+a quasi-isomorphism exactly when the twisted complex of the slab is acyclic.
 
 ## Main definitions
 
-* `TauCeti.ContinuationCocycle.coneTwistedCochainComplexIso`: the isomorphism between the twisted
-  complex of `ν.cone` and the mapping cone of the continuation map of `ν`.
+* {forward}`TauCeti.ContinuationCocycle.coneTwistedCochainComplexIso`: the isomorphism between the
+  twisted complex of $`\operatorname{cone}(\nu)` and the mapping cone of the continuation map of
+  $`\nu`.
 
 ## Main results
 
-* `ContinuationCocycle.twistedCochainComplexXEquiv_fst_v_coneTwistedCochainComplexIso_hom_f_apply`,
-  `ContinuationCocycle.twistedCochainComplexXEquiv_snd_v_coneTwistedCochainComplexIso_hom_f_apply`:
-  the two components of the isomorphism, `f ↦ ((-1) ^ (n + 1) • f ∘ inl, f ∘ inr)` in degree `n`.
-* `ContinuationCocycle.twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inl_v_apply`,
-  `ContinuationCocycle.twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inr_f_apply`:
+* {forward (full := TauCeti.ContinuationCocycle.twistedCochainComplexXEquiv_fst_v_coneTwistedCochainComplexIso_hom_f_apply)}`ContinuationCocycle.twistedCochainComplexXEquiv_fst_v_coneTwistedCochainComplexIso_hom_f_apply`,
+  {forward (full := TauCeti.ContinuationCocycle.twistedCochainComplexXEquiv_snd_v_coneTwistedCochainComplexIso_hom_f_apply)}`ContinuationCocycle.twistedCochainComplexXEquiv_snd_v_coneTwistedCochainComplexIso_hom_f_apply`:
+  the two components of the isomorphism,
+  $`f \mapsto ((-1)^{n + 1} \cdot f \circ \operatorname{inl}, f \circ \operatorname{inr})` in degree
+  $`n`.
+* {forward (full := TauCeti.ContinuationCocycle.twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inl_v_apply)}`ContinuationCocycle.twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inl_v_apply`,
+  {forward (full := TauCeti.ContinuationCocycle.twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inr_f_apply)}`ContinuationCocycle.twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inr_f_apply`:
   its inverse on the two summands of the mapping cone, extension by zero with the same signs.
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom_iff_acyclic`: the continuation map of `ν`
-  is a quasi-isomorphism if and only if the twisted complex of `ν.cone` is acyclic.
-* `TauCeti.TwistingCocycle.quasiIso_blockContinuation_continuationHom_iff_acyclic`: the same for
-  the off-diagonal block of a block-triangular twisting cocycle.
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_iff_acyclic`: the continuation map
+  of $`\nu` is a quasi-isomorphism if and only if the twisted complex of $`\operatorname{cone}(\nu)`
+  is acyclic.
+* {forward}`TauCeti.TwistingCocycle.quasiIso_blockContinuation_continuationHom_iff_acyclic`: the
+  same for the off-diagonal block of a block-triangular twisting cocycle.
 
 ## References
 
@@ -135,22 +151,22 @@ private theorem ofInr_mem {n : ℤ} {g : Q → M} (hg : g ∈ twistedTotalGradin
     | .inl x => by simp
     | .inr y => by simpa using mem_twistedTotalGrading_iff.1 hg y
 
-/-- The `P`-part of the cone, with the sign `(-1) ^ (n + 1)`. -/
+/-- The {lean}`P`-part of the cone, with the sign $`(-1)^{n + 1}`. -/
 private noncomputable def toP (n : ℤ) :
     ((ν.cone hν).twistedCochainComplex dM hM).X n ⟶ (mP.twistedCochainComplex dM hM).X (n + 1) :=
   termHom (ν.cone hν) mP hM _ n (n + 1) fun _ ↦ sumInl_mem
 
-/-- The `Q`-part of the cone. -/
+/-- The {lean}`Q`-part of the cone. -/
 private noncomputable def toQ (n : ℤ) :
     ((ν.cone hν).twistedCochainComplex dM hM).X n ⟶ (mQ.twistedCochainComplex dM hM).X n :=
   termHom (ν.cone hν) mQ hM _ n n fun _ ↦ sumInr_mem
 
-/-- The inclusion of the `P`-part of the cone, with the sign `(-1) ^ (n + 1)`. -/
+/-- The inclusion of the {lean}`P`-part of the cone, with the sign $`(-1)^{n + 1}`. -/
 private noncomputable def ofP (n : ℤ) :
     (mP.twistedCochainComplex dM hM).X (n + 1) ⟶ ((ν.cone hν).twistedCochainComplex dM hM).X n :=
   termHom mP (ν.cone hν) hM _ (n + 1) n fun _ ↦ ofInl_mem
 
-/-- The inclusion of the `Q`-part of the cone. -/
+/-- The inclusion of the {lean}`Q`-part of the cone. -/
 private noncomputable def ofQ (n : ℤ) :
     (mQ.twistedCochainComplex dM hM).X n ⟶ ((ν.cone hν).twistedCochainComplex dM hM).X n :=
   termHom mQ (ν.cone hν) hM _ n n fun _ ↦ ofInr_mem
@@ -185,7 +201,7 @@ private theorem toP_ofP_add_toQ_ofQ (n : ℤ) :
     funext z
     cases z <;> simp [toP, ofP, toQ, ofQ]
 
-/-- The degree-`n` identification of the twisted complex of the cone with the mapping cone. -/
+/-- The degree-{lean}`n` identification of the twisted complex of the cone with the mapping cone. -/
 private noncomputable def coneXIso (n : ℤ) :
     ((ν.cone hν).twistedCochainComplex dM hM).X n ≅ (mappingCone (ν.continuationHom hM)).X n where
   hom := toP ν hν hM n ≫ (mappingCone.inl _).v (n + 1) n (by lia) +
@@ -259,12 +275,15 @@ section Iso
 
 variable (hM : IsDGRightModule h ℳ dM)
 
-/-- **The twisted complex of the cone of a continuation cocycle is the mapping cone of its
-continuation map.** For a continuation cocycle `ν : mP → mQ` without entries strictly increasing
-the index and a differential graded right module `(ℳ, dM)`, the twisted complex `ℳ ⊗ ⟨P ⊕ Q⟩` of
-the block-triangular cocycle `ν.cone` is isomorphic to the mapping cone of the continuation map
-`ℳ ⊗ ⟨P⟩ ⟶ ℳ ⊗ ⟨Q⟩` of `ν`. In degree `n` it sends `f : P ⊕ Q → M` to
-`((-1) ^ (n + 1) • f ∘ inl, f ∘ inr)`. -/
+/-- *The twisted complex of the cone of a continuation cocycle is the mapping cone of its
+continuation map.* For a continuation cocycle $`\nu : \mathit{mP} \to \mathit{mQ}` without entries
+strictly increasing the index and a differential graded right module {lean}`(ℳ, dM)`, the twisted
+complex $`\mathcal{M} \otimes \langle P \oplus Q\rangle` of the block-triangular cocycle
+{lean}`ν.cone` is isomorphic to the mapping cone of the continuation map
+$`\mathcal{M} \otimes \langle P\rangle \longrightarrow \mathcal{M} \otimes \langle Q\rangle` of
+{name}`ν`. In degree $`n` it sends $`f : P \oplus Q \to M` to
+$`((-1)^{n + 1} \cdot f \circ \operatorname{inl}, f \circ \operatorname{inr})`.
+-/
 noncomputable def coneTwistedCochainComplexIso :
     (ν.cone hν).twistedCochainComplex dM hM ≅ mappingCone (ν.continuationHom hM) :=
   HomologicalComplex.Hom.isoOfComponents (coneXIso ν hν hM) fun i j hij ↦ by
@@ -275,8 +294,8 @@ noncomputable def coneTwistedCochainComplexIso :
     · rw [Category.assoc, mappingCone.d_snd_v _ i (i + 1) rfl]
       simp [coneXIso, d_toQ_assoc]
 
-/-- The `P`-component of the isomorphism with the mapping cone in degree `n` multiplies the
-`P`-part of a family by `(-1) ^ (n + 1)`. -/
+/-- The {lean}`P`-component of the isomorphism with the mapping cone in degree {lean}`n` multiplies
+the {lean}`P`-part of a family by $`(-1)^{n + 1}`. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_fst_v_coneTwistedCochainComplexIso_hom_f_apply (n : ℤ)
     (x : ((ν.cone hν).twistedCochainComplex dM hM).X n) :
@@ -292,7 +311,8 @@ theorem twistedCochainComplexXEquiv_fst_v_coneTwistedCochainComplexIso_hom_f_app
   funext p
   simp [toP]
 
-/-- The `Q`-component of the isomorphism with the mapping cone is the `Q`-part of a family. -/
+/-- The {lean}`Q`-component of the isomorphism with the mapping cone is the {lean}`Q`-part of a
+family. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_snd_v_coneTwistedCochainComplexIso_hom_f_apply (n : ℤ)
     (x : ((ν.cone hν).twistedCochainComplex dM hM).X n) :
@@ -308,8 +328,9 @@ theorem twistedCochainComplexXEquiv_snd_v_coneTwistedCochainComplexIso_hom_f_app
   funext q
   simp [toQ]
 
-/-- The inverse of the isomorphism with the mapping cone sends an element `a` of degree `n + 1`
-of `ℳ ⊗ ⟨P⟩` to the family `(-1) ^ (n + 1) • a` on `P`, extended by zero on `Q`. -/
+/-- The inverse of the isomorphism with the mapping cone sends an element {lean}`a` of degree
+$`n + 1` of $`\mathcal{M} \otimes \langle P\rangle` to the family $`(-1)^{n + 1} \cdot a` on
+{lean}`P`, extended by zero on {lean}`Q`. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inl_v_apply (n : ℤ)
     (a : (mP.twistedCochainComplex dM hM).X (n + 1)) :
@@ -325,8 +346,9 @@ theorem twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inl_v_app
   funext z
   cases z <;> simp [ofP]
 
-/-- The inverse of the isomorphism with the mapping cone sends an element `b` of degree `n` of
-`ℳ ⊗ ⟨Q⟩` to the family `b` on `Q`, extended by zero on `P`. -/
+/-- The inverse of the isomorphism with the mapping cone sends an element {lean}`b` of degree
+{lean}`n` of $`\mathcal{M} \otimes \langle Q\rangle` to the family {lean}`b` on {lean}`Q`, extended
+by zero on {lean}`P`. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inr_f_apply (n : ℤ)
     (b : (mQ.twistedCochainComplex dM hM).X n) :
@@ -341,8 +363,8 @@ theorem twistedCochainComplexXEquiv_coneTwistedCochainComplexIso_inv_f_inr_f_app
   funext z
   cases z <;> simp [ofQ]
 
-/-- **The continuation map of `ν` is a quasi-isomorphism exactly when the twisted complex of
-`ν.cone` is acyclic.** -/
+/-- *The continuation map of {name}`ν` is a quasi-isomorphism exactly when the twisted complex of
+{lean}`ν.cone` is acyclic.* -/
 theorem quasiIso_continuationHom_iff_acyclic :
     QuasiIso (ν.continuationHom hM) ↔ ((ν.cone hν).twistedCochainComplex dM hM).Acyclic := by
   rw [quasiIso_iff_acyclic_mappingCone]
@@ -355,8 +377,8 @@ end ContinuationCocycle
 
 namespace TwistingCocycle
 
-/-- **The off-diagonal block of a block-triangular twisting cocycle `m` on `P ⊕ Q` induces a
-quasi-isomorphism exactly when the twisted complex of `m` is acyclic.** -/
+/-- *The off-diagonal block of a block-triangular twisting cocycle {name}`m` on $`P \oplus Q`
+induces a quasi-isomorphism exactly when the twisted complex of {name}`m` is acyclic.* -/
 theorem quasiIso_blockContinuation_continuationHom_iff_acyclic
     (m : TwistingCocycle 𝒜 d (P ⊕ Q) (Sum.elim (fun x ↦ ind x + 1) indQ))
     (hm : ∀ x y, m.m (.inr y) (.inl x) = 0) (hM : IsDGRightModule h ℳ dM) :

@@ -8,73 +8,86 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler-admissible pairs and the Ext-Euler characteristic
 
-Let `C` be a `k`-linear abelian category with `Ext` groups. The **Ext-Euler characteristic** of a
-pair of objects is the alternating sum
+Let $`C` be a $`k`-linear abelian category with $`\operatorname{Ext}` groups. The *Ext-Euler
+characteristic* of a pair of objects is the alternating sum
 
-```text
+```
 χ(X, Y) = ∑ n, (-1)ⁿ dim_k Extⁿ(X, Y).
 ```
 
-This is a number only under two genuinely separate finiteness hypotheses: every `Extⁿ(X, Y)` must
-be a finite-dimensional `k`-vector space, and `Extⁿ(X, Y)` must vanish for all large `n`. Neither
-implies the other — over the dual numbers `k[ε]/(ε²)` the simple module `S` has
-`Extⁿ(S, S) ≅ k` for every `n`, so the first holds and the second fails, while an
-infinite-dimensional vector space is `Ext`-bounded but not `Ext`-finite against itself — and
-a definition that totalizes the sum would return a junk value in exactly the first
-situation. This file therefore keeps
-the two conditions apart, as `IsExtFinite` and `IsExtBounded`, packages them as
-`IsEulerAdmissible`, and defines the Euler characteristic only from a witness of both.
+This is a number only under two genuinely separate finiteness hypotheses: every
+$`\operatorname{Ext}^n(X, Y)` must be a finite-dimensional $`k`-vector space, and
+$`\operatorname{Ext}^n(X, Y)` must vanish for all large $`n`. Neither implies the other — over the
+dual numbers $`k[\varepsilon]/(\varepsilon^2)` the simple module $`S` has
+$`\operatorname{Ext}^n(S, S) \cong k` for every $`n`, so the first holds and the second fails, while
+an infinite-dimensional vector space is $`\operatorname{Ext}`-bounded but not
+$`\operatorname{Ext}`-finite against itself — and a definition that totalizes the sum would return a
+junk value in exactly the first situation. This file therefore keeps the two conditions apart, as
+{forward (full := TauCeti.IsExtFinite)}`IsExtFinite` and
+{forward (full := TauCeti.IsExtBounded)}`IsExtBounded`, packages them as
+{forward (full := TauCeti.IsEulerAdmissible)}`IsEulerAdmissible`, and defines the Euler
+characteristic only from a witness of both.
 
 The value is defined by truncating the sum to the degrees below an explicit bound
-(`truncatedExtEuler`); the whole content of `extEuler_eq` is that every bound beyond which the
-`Ext` groups vanish gives the same answer.
+({forward (full := TauCeti.truncatedExtEuler)}`truncatedExtEuler`); the whole content of
+{forward (full := TauCeti.extEuler_eq)}`extEuler_eq` is that every bound beyond which the
+$`\operatorname{Ext}` groups vanish gives the same answer.
 
 ## Main definitions
 
-* `TauCeti.IsExtFinite`: every `Extⁿ(X, Y)` is a finite-dimensional `k`-vector space.
-* `TauCeti.IsExtBoundedBy` and `TauCeti.IsExtBounded`: `Extⁿ(X, Y)` vanishes for `n` at least a
-  given bound, resp. for all large `n`.
-* `TauCeti.IsEulerAdmissible`: the conjunction of the two, the hypothesis under which the
-  Ext-Euler characteristic of the pair `(X, Y)` exists.
-* `TauCeti.IsExtBoundedOn` and `TauCeti.IsEulerAdmissibleOn`: respectively, uniform boundedness
-  and pointwise Euler-admissibility for a pair of object properties; the latter is the hypothesis
-  of the descent to Grothendieck groups, `TauCeti.extEulerPairing`.
-* `TauCeti.truncatedExtEuler` and `TauCeti.extEuler`: the truncated alternating sum, and the
-  Ext-Euler characteristic of an Euler-admissible pair.
+* {forward}`TauCeti.IsExtFinite`: every $`\operatorname{Ext}^n(X, Y)` is a finite-dimensional
+  $`k`-vector space.
+* {forward}`TauCeti.IsExtBoundedBy` and {forward}`TauCeti.IsExtBounded`:
+  $`\operatorname{Ext}^n(X, Y)` vanishes for $`n` at least a given bound, resp. for all large $`n`.
+* {forward}`TauCeti.IsEulerAdmissible`: the conjunction of the two, the hypothesis under which the
+  Ext-Euler characteristic of the pair $`(X, Y)` exists.
+* {forward}`TauCeti.IsExtBoundedOn` and {forward}`TauCeti.IsEulerAdmissibleOn`: respectively,
+  uniform boundedness and pointwise Euler-admissibility for a pair of object properties; the latter
+  is the hypothesis of the descent to Grothendieck groups,
+  {name (scope := "TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Descent")}`TauCeti.extEulerPairing`.
+* {forward}`TauCeti.truncatedExtEuler` and {forward}`TauCeti.extEuler`: the truncated alternating
+  sum, and the Ext-Euler characteristic of an Euler-admissible pair.
 
 ## Main results
 
-* `TauCeti.extEuler_eq`: the Ext-Euler characteristic is the alternating sum truncated at *any*
-  bound beyond which the `Ext` groups vanish.
-* `TauCeti.IsEulerAdmissible.congr` and `TauCeti.extEuler_congr`: degreewise linear equivalences
-  of `Ext` preserve the hypothesis and the value.
-* `TauCeti.IsEulerAdmissible.of_iso` and `TauCeti.extEuler_of_iso`: isomorphism invariance of the
-  hypothesis and of the value.
-* `TauCeti.IsEulerAdmissible.of_shortExact₂` and
-  `TauCeti.IsEulerAdmissible.of_shortExact₂'`: Euler-admissibility is closed under extensions in
-  either variable, and `TauCeti.IsEulerAdmissible.biprod`,
-  `TauCeti.IsEulerAdmissible.biprod'` under binary direct sums; the empty direct sum is covered by
-  `TauCeti.IsEulerAdmissible.of_isZero_left` and `TauCeti.IsEulerAdmissible.of_isZero_right`.
-* `TauCeti.IsExtFinite.of_shortExact₃'`: `Ext`-finiteness also passes from the subobject and the
-  middle object of a short exact sequence to its quotient, in the first variable.
-* `TauCeti.IsExtFinite.finiteDimensional_hom`: Hom-finiteness is the degree-zero consequence of
-  `Ext`-finiteness, and is kept as a separate predicate.
-* `TauCeti.extEuler_projective`: **projective evaluation**, `χ(P, Y) = dim_k Hom(P, Y)`.
+* {forward}`TauCeti.extEuler_eq`: the Ext-Euler characteristic is the alternating sum truncated at
+  _any_ bound beyond which the $`\operatorname{Ext}` groups vanish.
+* {forward}`TauCeti.IsEulerAdmissible.congr` and {forward}`TauCeti.extEuler_congr`: degreewise
+  linear equivalences of $`\operatorname{Ext}` preserve the hypothesis and the value.
+* {forward}`TauCeti.IsEulerAdmissible.of_iso` and {forward}`TauCeti.extEuler_of_iso`: isomorphism
+  invariance of the hypothesis and of the value.
+* {forward}`TauCeti.IsEulerAdmissible.of_shortExact₂` and
+  {forward}`TauCeti.IsEulerAdmissible.of_shortExact₂'`: Euler-admissibility is closed under
+  extensions in either variable, and {forward}`TauCeti.IsEulerAdmissible.biprod`,
+  {forward}`TauCeti.IsEulerAdmissible.biprod'` under binary direct sums; the empty direct sum is
+  covered by {forward}`TauCeti.IsEulerAdmissible.of_isZero_left` and
+  {forward}`TauCeti.IsEulerAdmissible.of_isZero_right`.
+* {forward}`TauCeti.IsExtFinite.of_shortExact₃'`: $`\operatorname{Ext}`-finiteness also passes from
+  the subobject and the middle object of a short exact sequence to its quotient, in the first
+  variable.
+* {forward}`TauCeti.IsExtFinite.finiteDimensional_hom`: Hom-finiteness is the degree-zero
+  consequence of $`\operatorname{Ext}`-finiteness, and is kept as a separate predicate.
+* {forward}`TauCeti.extEuler_projective`: *projective evaluation*,
+  $`\chi(P, Y) = \dim_k \operatorname{Hom}(P, Y)`.
 
-Additivity of `χ` in both variables, obtained by cutting the long exact `Ext` sequences off at the
-vanishing bound, and the descent of `χ` to a biadditive pairing on Grothendieck groups are proved
-in `TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Descent`; this file supplies the
-finiteness interface they are stated over.
+Additivity of $`\chi` in both variables, obtained by cutting the long exact $`\operatorname{Ext}`
+sequences off at the vanishing bound, and the descent of $`\chi` to a biadditive pairing on
+Grothendieck groups are proved in
+{module -checked}`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Descent`; this file supplies
+the finiteness interface they are stated over.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
-  Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7 and Chapter 4, for `Ext`,
-  its long exact sequences, and projective dimension.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
+  Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7 and Chapter 4, for
+  $`\operatorname{Ext}`, its long exact sequences, and projective dimension.
 * Ibrahim Assem, Daniel Simson, and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras, Volume 1*, LMS Student Texts 65, Cambridge University Press (2006),
   Chapter III, Section 3, Proposition 3.13, for the Euler form of an algebra of finite global
@@ -94,31 +107,32 @@ variable {C : Type u} [Category.{v} C] [Abelian C] (k : Type t) [Field k] [Linea
 
 /-! ### The two finiteness conditions -/
 
-/-- Every `Extⁿ(X, Y)` is a finite-dimensional `k`-vector space. This is one of the two
-independent halves of `TauCeti.IsEulerAdmissible`; on its own it does not make the alternating
-sum of the dimensions a finite sum. -/
+/-- Every $`\operatorname{Ext}^n(X, Y)` is a finite-dimensional {lean}`k`-vector space. This is one
+of the two independent halves of {forward}`TauCeti.IsEulerAdmissible`; on its own it does not make
+the alternating sum of the dimensions a finite sum. -/
 structure IsExtFinite (X Y : C) : Prop where
-  /-- Each `Ext` group of the pair is finite-dimensional. -/
+  /-- Each {name}`Ext` group of the pair is finite-dimensional. -/
   finiteDimensional (n : ℕ) : FiniteDimensional k (Ext.{w} X Y n)
 
-/-- `Extⁿ(X, Y)` vanishes in every degree `n ≥ N`. -/
+/-- $`\operatorname{Ext}^n(X, Y)` vanishes in every degree $`n \ge N`. -/
 structure IsExtBoundedBy (X Y : C) (N : ℕ) : Prop where
-  /-- The `Ext` groups of the pair vanish from degree `N` on. -/
+  /-- The {name}`Ext` groups of the pair vanish from degree {lean}`N` on. -/
   subsingleton ⦃n : ℕ⦄ (hn : N ≤ n) : Subsingleton (Ext.{w} X Y n)
 
-/-- `Extⁿ(X, Y)` vanishes for all large `n`. This is the other half of
-`TauCeti.IsEulerAdmissible`, and the one that makes the Ext-Euler characteristic a finite sum. -/
+/-- $`\operatorname{Ext}^n(X, Y)` vanishes for all large $`n`. This is the other half of
+{forward}`TauCeti.IsEulerAdmissible`, and the one that makes the Ext-Euler characteristic a finite
+sum. -/
 structure IsExtBounded (X Y : C) : Prop where
-  /-- Some degree bounds the `Ext`-support of the pair. -/
+  /-- Some degree bounds the {name}`Ext`-support of the pair. -/
   exists_bound : ∃ N, IsExtBoundedBy.{w} X Y N
 
-/-- A pair `(X, Y)` is **Euler-admissible** when all of its `Ext` groups are finite-dimensional
+/-- A pair $`(X, Y)` is *Euler-admissible* when all of its {name}`Ext` groups are finite-dimensional
 and all but finitely many of them vanish. This is exactly the hypothesis under which the
-alternating sum `∑ n, (-1)ⁿ dim_k Extⁿ(X, Y)` is a well-defined integer. -/
+alternating sum $`\sum_n (-1)^n \dim_k \operatorname{Ext}^n(X, Y)` is a well-defined integer. -/
 structure IsEulerAdmissible (X Y : C) : Prop where
-  /-- All `Ext` groups of the pair are finite-dimensional. -/
+  /-- All {name}`Ext` groups of the pair are finite-dimensional. -/
   isExtFinite : IsExtFinite.{w} k X Y
-  /-- All but finitely many `Ext` groups of the pair vanish. -/
+  /-- All but finitely many {name}`Ext` groups of the pair vanish. -/
   isExtBounded : IsExtBounded.{w} X Y
 
 /-! ### Elementary consequences and monotonicity -/
@@ -132,21 +146,21 @@ theorem mono {X Y : C} {N M : ℕ} (h : IsExtBoundedBy.{w} X Y N) (hNM : N ≤ M
     IsExtBoundedBy.{w} X Y M :=
   ⟨fun _ hn ↦ h.subsingleton (hNM.trans hn)⟩
 
-/-- An explicit vanishing bound witnesses eventual `Ext`-vanishing. -/
+/-- An explicit vanishing bound witnesses eventual {name}`Ext`-vanishing. -/
 theorem isExtBounded {X Y : C} {N : ℕ} (h : IsExtBoundedBy.{w} X Y N) : IsExtBounded.{w} X Y :=
   ⟨N, h⟩
 
 end IsExtBoundedBy
 
-/-- Finitely many pairs with eventually vanishing `Ext` have a common vanishing bound. -/
+/-- Finitely many pairs with eventually vanishing {name}`Ext` have a common vanishing bound. -/
 theorem exists_forall_isExtBoundedBy {ι : Type*} [Finite ι] {X Y : ι → C}
     (h : ∀ i, IsExtBounded.{w} (X i) (Y i)) : ∃ N, ∀ i, IsExtBoundedBy.{w} (X i) (Y i) N := by
   choose N hN using fun i ↦ (h i).exists_bound
   obtain ⟨M, hM⟩ := (Set.finite_range N).bddAbove
   exact ⟨M, fun i ↦ (hN i).mono (hM ⟨i, rfl⟩)⟩
 
-/-- Hom-finiteness is the degree-zero part of `Ext`-finiteness, and is kept as a separate, weaker
-predicate: it says nothing about the higher `Ext` groups. -/
+/-- Hom-finiteness is the degree-zero part of {name}`Ext`-finiteness, and is kept as a separate,
+weaker predicate: it says nothing about the higher {name}`Ext` groups. -/
 theorem IsExtFinite.finiteDimensional_hom {X Y : C} (h : IsExtFinite.{w} k X Y) :
     FiniteDimensional k (X ⟶ Y) :=
   haveI := h.finiteDimensional 0
@@ -156,20 +170,21 @@ variable (k)
 
 /-! ### Versions for a pair of object properties -/
 
-/-- A **uniform** `Ext`-vanishing bound for a pair of object properties: `Extⁿ(X, Y) = 0` in every
-degree `n ≥ N`, for all `X` satisfying `P` and all `Y` satisfying `Q`. For a category of modules
-over a `k`-algebra of finite global dimension this is the bound supplied by that dimension, and it
-is a strictly stronger hypothesis than pointwise `Ext`-boundedness. -/
+/-- A *uniform* {name}`Ext`-vanishing bound for a pair of object properties:
+$`\operatorname{Ext}^n(X, Y) = 0` in every degree $`n \ge N`, for all $`X` satisfying {lean}`P` and
+all $`Y` satisfying {lean}`Q`. For a category of modules over a $`k`-algebra of finite global
+dimension this is the bound supplied by that dimension, and it is a strictly stronger hypothesis
+than pointwise {name}`Ext`-boundedness. -/
 structure IsExtBoundedOn (P Q : ObjectProperty C) (N : ℕ) : Prop where
-  /-- The bound `N` works for every pair of objects drawn from `P` and `Q`. -/
+  /-- The bound {lean}`N` works for every pair of objects drawn from {lean}`P` and {lean}`Q`. -/
   isExtBoundedBy ⦃X Y : C⦄ (hX : P X) (hY : Q Y) : IsExtBoundedBy.{w} X Y N
 
-/-- Every pair of objects drawn from `P` and `Q` is Euler-admissible, with a bound that may depend
-on the pair. This is the hypothesis under which the Ext-Euler characteristic descends to a pairing
-between the Grothendieck groups of the two subcategories. A shared bound is the separate, stronger
-predicate `TauCeti.IsExtBoundedOn`. -/
+/-- Every pair of objects drawn from {lean}`P` and {lean}`Q` is Euler-admissible, with a bound that
+may depend on the pair. This is the hypothesis under which the Ext-Euler characteristic descends to
+a pairing between the Grothendieck groups of the two subcategories. A shared bound is the separate,
+stronger predicate {name}`TauCeti.IsExtBoundedOn`. -/
 structure IsEulerAdmissibleOn (P Q : ObjectProperty C) : Prop where
-  /-- Each pair of objects drawn from `P` and `Q` is Euler-admissible. -/
+  /-- Each pair of objects drawn from {lean}`P` and {lean}`Q` is Euler-admissible. -/
   isEulerAdmissible ⦃X Y : C⦄ (hX : P X) (hY : Q Y) : IsEulerAdmissible.{w} k X Y
 
 variable {k}
@@ -193,7 +208,7 @@ theorem IsEulerAdmissibleOn.mono {P P' Q Q' : ObjectProperty C}
     IsEulerAdmissibleOn.{w} k P' Q' :=
   ⟨fun _ _ hX hY ↦ h.isEulerAdmissible (hP _ hX) (hQ _ hY)⟩
 
-/-- A uniform bound and pointwise `Ext`-finiteness give Euler-admissibility on the pair. -/
+/-- A uniform bound and pointwise {name}`Ext`-finiteness give Euler-admissibility on the pair. -/
 theorem IsExtBoundedOn.isEulerAdmissibleOn {P Q : ObjectProperty C} {N : ℕ}
     (h : IsExtBoundedOn.{w} P Q N)
     (hfin : ∀ ⦃X Y : C⦄, P X → Q Y → IsExtFinite.{w} k X Y) :
@@ -204,17 +219,19 @@ theorem IsExtBoundedOn.isEulerAdmissibleOn {P Q : ObjectProperty C} {N : ℕ}
 
 variable (k)
 
-/-- The raw alternating sum `∑_{n < N} (-1)ⁿ * Module.finrank k Extⁿ(X, Y)` over the cohomological
-degrees below `N`. This definition takes no admissibility witness: a summand is the dimension of
-the corresponding `Ext` group only where that group is finite-dimensional, `Module.finrank`
-returning its `0` fallback elsewhere. Truncating at an explicit bound is what keeps the sum finite;
-`TauCeti.extEuler` is the version that supplies both a `TauCeti.IsExtFinite` witness, making every
-summand a genuine dimension, and a vanishing bound for `N`. -/
+/-- The raw alternating sum
+$`\sum_{n < N} (-1)^n \operatorname{finrank}_k \operatorname{Ext}^n(X, Y)` over the cohomological
+degrees below {lean}`N`. This definition takes no admissibility witness: a summand is the dimension
+of the corresponding {name}`Ext` group only where that group is finite-dimensional,
+{name}`Module.finrank` returning its $`0` fallback elsewhere. Truncating at an explicit bound is
+what keeps the sum finite; {forward}`TauCeti.extEuler` is the version that supplies both a
+{name}`TauCeti.IsExtFinite` witness, making every summand a genuine dimension, and a vanishing bound
+for {lean}`N`. -/
 noncomputable def truncatedExtEuler (X Y : C) (N : ℕ) : ℤ :=
   ∑ n ∈ Finset.range N, (-1) ^ n * (Module.finrank k (Ext.{w} X Y n) : ℤ)
 
-/-- The truncated Ext-Euler characteristic is the alternating sum of the `Ext` dimensions below
-`N`. -/
+/-- The truncated Ext-Euler characteristic is the alternating sum of the {name}`Ext` dimensions
+below {lean}`N`. -/
 theorem truncatedExtEuler_def (X Y : C) (N : ℕ) :
     truncatedExtEuler.{w} k X Y N =
       ∑ n ∈ Finset.range N, (-1) ^ n * (Module.finrank k (Ext.{w} X Y n) : ℤ) := by
@@ -225,27 +242,27 @@ theorem truncatedExtEuler_def (X Y : C) (N : ℕ) :
 theorem truncatedExtEuler_zero (X Y : C) : truncatedExtEuler.{w} k X Y 0 = 0 :=
   Finset.sum_empty
 
-/-- Raising the truncation bound by one adds the signed dimension of the next `Ext` group. -/
+/-- Raising the truncation bound by one adds the signed dimension of the next {name}`Ext` group. -/
 theorem truncatedExtEuler_succ (X Y : C) (N : ℕ) :
     truncatedExtEuler.{w} k X Y (N + 1) =
       truncatedExtEuler.{w} k X Y N + (-1) ^ N * (Module.finrank k (Ext.{w} X Y N) : ℤ) :=
   Finset.sum_range_succ _ N
 
-/-- Raising the truncation bound past a degree from which the `Ext` groups vanish does not change
-the alternating sum. -/
+/-- Raising the truncation bound past a degree from which the {name}`Ext` groups vanish does not
+change the alternating sum. -/
 theorem truncatedExtEuler_eq_of_le {X Y : C} {N M : ℕ} (h : IsExtBoundedBy.{w} X Y N)
     (hNM : N ≤ M) : truncatedExtEuler.{w} k X Y M = truncatedExtEuler.{w} k X Y N := by
   refine (Finset.sum_subset (Finset.range_subset_range.2 hNM) fun n _ hn ↦ ?_).symm
   have := h.subsingleton (by simpa using hn)
   simp [Module.finrank_zero_of_subsingleton]
 
-/-- **The Ext-Euler characteristic** `χ(X, Y) = ∑ n, (-1)ⁿ dim_k Extⁿ(X, Y)` of an
-Euler-admissible pair. The choice of vanishing bound made here is removed at once by
-`TauCeti.extEuler_eq`, so no result depends on it. -/
+/-- *The Ext-Euler characteristic* $`\chi(X, Y) = \sum_n (-1)^n \dim_k \operatorname{Ext}^n(X, Y)`
+of an Euler-admissible pair. The choice of vanishing bound made here is removed at once by
+{forward}`TauCeti.extEuler_eq`, so no result depends on it. -/
 noncomputable def extEuler {X Y : C} (h : IsEulerAdmissible.{w} k X Y) : ℤ :=
   truncatedExtEuler.{w} k X Y h.isExtBounded.exists_bound.choose
 
-/-- **Every** degree from which the `Ext` groups of the pair vanish computes its Ext-Euler
+/-- *Every* degree from which the {name}`Ext` groups of the pair vanish computes its Ext-Euler
 characteristic. -/
 theorem extEuler_eq {X Y : C} (h : IsEulerAdmissible.{w} k X Y) {N : ℕ}
     (hN : IsExtBoundedBy.{w} X Y N) : extEuler.{w} k h = truncatedExtEuler.{w} k X Y N := by
@@ -256,7 +273,7 @@ theorem extEuler_eq {X Y : C} (h : IsEulerAdmissible.{w} k X Y) {N : ℕ}
         (le_max_left _ N)).symm.trans
       (truncatedExtEuler_eq_of_le k hN (le_max_right _ N)))
 
-/-- The Ext-Euler characteristic of a pair with no `Ext` at all is zero. -/
+/-- The Ext-Euler characteristic of a pair with no {name}`Ext` at all is zero. -/
 theorem extEuler_eq_zero_of_isExtBoundedBy_zero {X Y : C} (h : IsEulerAdmissible.{w} k X Y)
     (h₀ : IsExtBoundedBy.{w} X Y 0) : extEuler.{w} k h = 0 := by
   rw [extEuler_eq k h h₀, truncatedExtEuler_zero]
@@ -269,22 +286,22 @@ variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [HasExt.{w'} D
   {X Y : C} {X' Y' : D}
 
 variable {k} in
-/-- `Ext`-finiteness transports along degreewise linear equivalences of `Ext` groups, including
-between pairs in different categories. -/
+/-- {name}`Ext`-finiteness transports along degreewise linear equivalences of {name}`Ext` groups,
+including between pairs in different categories. -/
 theorem IsExtFinite.congr (h : IsExtFinite.{w} k X Y)
     (e : ∀ n, Ext.{w} X Y n ≃ₗ[k] Ext.{w'} X' Y' n) : IsExtFinite.{w'} k X' Y' :=
   ⟨fun n ↦ haveI := h.finiteDimensional n
     Module.Finite.equiv (e n)⟩
 
-/-- A vanishing bound transports along bijections of the `Ext` groups from that degree on,
+/-- A vanishing bound transports along bijections of the {name}`Ext` groups from that degree on,
 including between pairs in different categories. -/
 theorem IsExtBoundedBy.congr {N : ℕ} (h : IsExtBoundedBy.{w} X Y N)
     (e : ∀ ⦃n⦄, N ≤ n → Ext.{w} X Y n ≃ Ext.{w'} X' Y' n) : IsExtBoundedBy.{w'} X' Y' N :=
   ⟨fun _ hn ↦ haveI := h.subsingleton hn
     (e hn).symm.subsingleton⟩
 
-/-- Eventual `Ext`-vanishing transports along bijections of `Ext` groups in all large degrees,
-including between pairs in different categories. -/
+/-- Eventual {name}`Ext`-vanishing transports along bijections of {name}`Ext` groups in all large
+degrees, including between pairs in different categories. -/
 theorem IsExtBounded.congr (h : IsExtBounded.{w} X Y)
     (e : ∀ᶠ n in Filter.atTop, Nonempty (Ext.{w} X Y n ≃ Ext.{w'} X' Y' n)) :
     IsExtBounded.{w'} X' Y' := by
@@ -294,13 +311,13 @@ theorem IsExtBounded.congr (h : IsExtBounded.{w} X Y)
     Classical.choice (hM n ((le_max_right N M).trans hn))).isExtBounded
 
 variable {k} in
-/-- Euler-admissibility transports along degreewise linear equivalences of `Ext` groups,
+/-- Euler-admissibility transports along degreewise linear equivalences of {name}`Ext` groups,
 including between pairs in different categories. -/
 theorem IsEulerAdmissible.congr (h : IsEulerAdmissible.{w} k X Y)
     (e : ∀ n, Ext.{w} X Y n ≃ₗ[k] Ext.{w'} X' Y' n) : IsEulerAdmissible.{w'} k X' Y' :=
   ⟨h.isExtFinite.congr e, h.isExtBounded.congr (.of_forall fun n ↦ ⟨(e n).toEquiv⟩)⟩
 
-/-- Degreewise linear equivalences of `Ext` groups preserve the Ext-Euler characteristic,
+/-- Degreewise linear equivalences of {name}`Ext` groups preserve the Ext-Euler characteristic,
 including when the pairs lie in different categories. -/
 theorem extEuler_congr (e : ∀ n, Ext.{w} X Y n ≃ₗ[k] Ext.{w'} X' Y' n)
     (h : IsEulerAdmissible.{w} k X Y) :
@@ -313,7 +330,7 @@ end congr
 
 variable {k} {X X' Y Y' : C}
 
-/-- `Ext`-finiteness only depends on the isomorphism classes of the two objects. -/
+/-- {name}`Ext`-finiteness only depends on the isomorphism classes of the two objects. -/
 theorem IsExtFinite.of_iso (h : IsExtFinite.{w} k X Y) (e : X ≅ X') (f : Y ≅ Y') :
     IsExtFinite.{w} k X' Y' :=
   h.congr (extLinearEquivOfIso k e f)
@@ -323,7 +340,7 @@ theorem IsExtBoundedBy.of_iso {N : ℕ} (h : IsExtBoundedBy.{w} X Y N) (e : X �
     IsExtBoundedBy.{w} X' Y' N :=
   h.congr fun n _ ↦ (extAddEquivOfIso e f n).toEquiv
 
-/-- Eventual `Ext`-vanishing only depends on the isomorphism classes of the two objects. -/
+/-- Eventual {name}`Ext`-vanishing only depends on the isomorphism classes of the two objects. -/
 theorem IsExtBounded.of_iso (h : IsExtBounded.{w} X Y) (e : X ≅ X') (f : Y ≅ Y') :
     IsExtBounded.{w} X' Y' :=
   h.congr (.of_forall fun n ↦ ⟨(extAddEquivOfIso e f n).toEquiv⟩)
@@ -343,23 +360,24 @@ theorem extEuler_of_iso (h : IsEulerAdmissible.{w} k X Y)
 
 variable {S : ShortComplex C}
 
-/-- **Extension closure in the second variable** for `Ext`-finiteness. -/
+/-- *Extension closure in the second variable* for {name}`Ext`-finiteness. -/
 theorem IsExtFinite.of_shortExact₂ (hS : S.ShortExact) {X : C} (h₁ : IsExtFinite.{w} k X S.X₁)
     (h₃ : IsExtFinite.{w} k X S.X₃) : IsExtFinite.{w} k X S.X₂ :=
   ⟨fun n ↦ haveI := h₁.finiteDimensional n
     haveI := h₃.finiteDimensional n
     (exact_postcompOfLinear k hS X n).moduleFinite⟩
 
-/-- **Extension closure in the first variable** for `Ext`-finiteness. -/
+/-- *Extension closure in the first variable* for {name}`Ext`-finiteness. -/
 theorem IsExtFinite.of_shortExact₂' (hS : S.ShortExact) {Y : C} (h₁ : IsExtFinite.{w} k S.X₁ Y)
     (h₃ : IsExtFinite.{w} k S.X₃ Y) : IsExtFinite.{w} k S.X₂ Y :=
   ⟨fun n ↦ haveI := h₁.finiteDimensional n
     haveI := h₃.finiteDimensional n
     (exact_precompOfLinear k hS Y n).moduleFinite⟩
 
-/-- `Ext`-finiteness passes to the quotient term of a short exact sequence, along the first
-variable: the long exact sequence exhibits `Extⁿ⁺¹(S.X₃, Y)` between `Extⁿ(S.X₁, Y)` and
-`Extⁿ⁺¹(S.X₂, Y)`, and its degree-zero group is a subspace of `Hom(S.X₂, Y)`. -/
+/-- {name}`Ext`-finiteness passes to the quotient term of a short exact sequence, along the first
+variable: the long exact sequence exhibits $`\operatorname{Ext}^{n+1}(S.X_3, Y)` between
+$`\operatorname{Ext}^{n}(S.X_1, Y)` and $`\operatorname{Ext}^{n+1}(S.X_2, Y)`, and its degree-zero
+group is a subspace of $`\operatorname{Hom}(S.X_2, Y)`. -/
 theorem IsExtFinite.of_shortExact₃' (hS : S.ShortExact) {Y : C} (h₁ : IsExtFinite.{w} k S.X₁ Y)
     (h₂ : IsExtFinite.{w} k S.X₂ Y) : IsExtFinite.{w} k S.X₃ Y := by
   refine ⟨fun n ↦ ?_⟩
@@ -375,8 +393,8 @@ theorem IsExtFinite.of_shortExact₃' (hS : S.ShortExact) {Y : C} (h₁ : IsExtF
       have := h₂.finiteDimensional (n + 1)
       exact (exact_precompOfLinear₃ k hS Y n (n + 1) (Nat.one_add n)).moduleFinite
 
-/-- **Extension closure in the second variable** for eventual `Ext`-vanishing: the middle term of
-a short exact sequence inherits the larger of the two outer bounds. -/
+/-- *Extension closure in the second variable* for eventual {name}`Ext`-vanishing: the middle term
+of a short exact sequence inherits the larger of the two outer bounds. -/
 theorem IsExtBoundedBy.of_shortExact₂ (hS : S.ShortExact) {X : C} {N₁ N₃ : ℕ}
     (h₁ : IsExtBoundedBy.{w} X S.X₁ N₁) (h₃ : IsExtBoundedBy.{w} X S.X₃ N₃) :
     IsExtBoundedBy.{w} X S.X₂ (max N₁ N₃) :=
@@ -384,7 +402,7 @@ theorem IsExtBoundedBy.of_shortExact₂ (hS : S.ShortExact) {X : C} {N₁ N₃ :
     haveI := h₃.subsingleton ((le_max_right N₁ N₃).trans hn)
     subsingleton_of_exact (exact_postcomp hS X n)⟩
 
-/-- **Extension closure in the first variable** for eventual `Ext`-vanishing. -/
+/-- *Extension closure in the first variable* for eventual {name}`Ext`-vanishing. -/
 theorem IsExtBoundedBy.of_shortExact₂' (hS : S.ShortExact) {Y : C} {N₁ N₃ : ℕ}
     (h₁ : IsExtBoundedBy.{w} S.X₁ Y N₁) (h₃ : IsExtBoundedBy.{w} S.X₃ Y N₃) :
     IsExtBoundedBy.{w} S.X₂ Y (max N₁ N₃) :=
@@ -392,7 +410,7 @@ theorem IsExtBoundedBy.of_shortExact₂' (hS : S.ShortExact) {Y : C} {N₁ N₃ 
     haveI := h₃.subsingleton ((le_max_right N₁ N₃).trans hn)
     subsingleton_of_exact (exact_precomp hS Y n)⟩
 
-/-- **Euler-admissibility is closed under extensions in the second variable.** -/
+/-- *Euler-admissibility is closed under extensions in the second variable.* -/
 theorem IsEulerAdmissible.of_shortExact₂ (hS : S.ShortExact) {X : C}
     (h₁ : IsEulerAdmissible.{w} k X S.X₁) (h₃ : IsEulerAdmissible.{w} k X S.X₃) :
     IsEulerAdmissible.{w} k X S.X₂ := by
@@ -401,7 +419,7 @@ theorem IsEulerAdmissible.of_shortExact₂ (hS : S.ShortExact) {X : C}
   exact ⟨h₁.isExtFinite.of_shortExact₂ hS h₃.isExtFinite,
     (hN₁.of_shortExact₂ hS hN₃).isExtBounded⟩
 
-/-- **Euler-admissibility is closed under extensions in the first variable.** -/
+/-- *Euler-admissibility is closed under extensions in the first variable.* -/
 theorem IsEulerAdmissible.of_shortExact₂' (hS : S.ShortExact) {Y : C}
     (h₁ : IsEulerAdmissible.{w} k S.X₁ Y) (h₃ : IsEulerAdmissible.{w} k S.X₃ Y) :
     IsEulerAdmissible.{w} k S.X₂ Y := by
@@ -411,7 +429,7 @@ theorem IsEulerAdmissible.of_shortExact₂' (hS : S.ShortExact) {Y : C}
     (hN₁.of_shortExact₂' hS hN₃).isExtBounded⟩
 
 /-- Euler-admissibility is closed under binary direct sums in the second variable, because
-`Y₁ ⟶ Y₁ ⊞ Y₂ ⟶ Y₂` is short exact. -/
+$`Y_1 \to Y_1 \oplus Y_2 \to Y_2` is short exact. -/
 theorem IsEulerAdmissible.biprod {X Y₁ Y₂ : C} (h₁ : IsEulerAdmissible.{w} k X Y₁)
     (h₂ : IsEulerAdmissible.{w} k X Y₂) : IsEulerAdmissible.{w} k X (Y₁ ⊞ Y₂) :=
   IsEulerAdmissible.of_shortExact₂ (ShortComplex.Splitting.ofHasBinaryBiproduct Y₁ Y₂).shortExact
@@ -425,9 +443,9 @@ theorem IsEulerAdmissible.biprod' {X₁ X₂ Y : C} (h₁ : IsEulerAdmissible.{w
 
 variable (k)
 
-/-- A zero object is Euler-admissible against every object: all of its `Ext` groups vanish. This
-is the empty case of `TauCeti.IsEulerAdmissible.biprod'`, the direct sum of no objects being a
-zero object. -/
+/-- A zero object is Euler-admissible against every object: all of its {name}`Ext` groups vanish.
+This is the empty case of {name}`TauCeti.IsEulerAdmissible.biprod'`, the direct sum of no objects
+being a zero object. -/
 theorem IsEulerAdmissible.of_isZero_left {X Y : C} (hX : IsZero X) :
     IsEulerAdmissible.{w} k X Y := by
   have hb : IsExtBoundedBy.{w} X Y 0 := ⟨fun n _ ↦ subsingleton_ext_of_isZero_left hX Y n⟩
@@ -436,7 +454,7 @@ theorem IsEulerAdmissible.of_isZero_left {X Y : C} (hX : IsZero X) :
   infer_instance
 
 /-- Every object is Euler-admissible against a zero object. This is the empty case of
-`TauCeti.IsEulerAdmissible.biprod`. -/
+{name}`TauCeti.IsEulerAdmissible.biprod`. -/
 theorem IsEulerAdmissible.of_isZero_right {X Y : C} (hY : IsZero Y) :
     IsEulerAdmissible.{w} k X Y := by
   have hb : IsExtBoundedBy.{w} X Y 0 := ⟨fun n _ ↦ subsingleton_ext_of_isZero_right X hY n⟩
@@ -448,15 +466,16 @@ variable {k}
 
 /-! ### Projective evaluation -/
 
-/-- All `Ext` groups of positive degree out of a projective object vanish, so a pair with
-projective first entry is `Ext`-bounded by `1`. -/
+/-- All {name}`Ext` groups of positive degree out of a projective object vanish, so a pair with
+projective first entry is {name}`Ext`-bounded by $`1`. -/
 theorem isExtBoundedBy_one_of_projective (P Y : C) [Projective P] : IsExtBoundedBy.{w} P Y 1 :=
   ⟨fun n hn ↦ by
     obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
     simpa [Nat.add_comm] using Ext.subsingleton_of_projective.{w} P Y m⟩
 
-/-- If every object satisfying `P` is projective, then `1` is a uniform `Ext`-vanishing bound for
-`P` against an arbitrary `Q`. This is the degenerate case of a uniform global-dimension bound. -/
+/-- If every object satisfying {lean}`P` is projective, then $`1` is a uniform {name}`Ext`-vanishing
+bound for {lean}`P` against an arbitrary {lean}`Q`. This is the degenerate case of a uniform
+global-dimension bound. -/
 theorem isExtBoundedOn_one_of_projective {P : ObjectProperty C} (hP : ∀ X, P X → Projective X)
     (Q : ObjectProperty C) : IsExtBoundedOn.{w} P Q 1 :=
   ⟨fun X Y hX _ ↦ haveI := hP X hX
@@ -464,8 +483,8 @@ theorem isExtBoundedOn_one_of_projective {P : ObjectProperty C} (hP : ∀ X, P X
 
 variable (k)
 
-/-- A Hom-finite pair with projective first entry is `Ext`-finite: apart from the degree-zero
-group, which is the Hom space, all of its `Ext` groups vanish. -/
+/-- A Hom-finite pair with projective first entry is {name}`Ext`-finite: apart from the degree-zero
+group, which is the Hom space, all of its {name}`Ext` groups vanish. -/
 theorem isExtFinite_of_projective (P Y : C) [Projective P] [FiniteDimensional k (P ⟶ Y)] :
     IsExtFinite.{w} k P Y := by
   refine ⟨fun n ↦ ?_⟩
@@ -480,8 +499,8 @@ theorem isEulerAdmissible_of_projective (P Y : C) [Projective P] [FiniteDimensio
     IsEulerAdmissible.{w} k P Y :=
   ⟨isExtFinite_of_projective k P Y, (isExtBoundedBy_one_of_projective P Y).isExtBounded⟩
 
-/-- **Projective evaluation**: the Ext-Euler characteristic of a pair with projective first entry
-is the dimension of its Hom space, `χ(P, Y) = dim_k Hom(P, Y)`. -/
+/-- *Projective evaluation*: the Ext-Euler characteristic of a pair with projective first entry
+is the dimension of its Hom space, $`\chi(P, Y) = \dim_k \operatorname{Hom}(P, Y)`. -/
 theorem extEuler_projective {P Y : C} [Projective P]
     (h : IsEulerAdmissible.{w} k P Y) :
     extEuler.{w} k h = Module.finrank k (P ⟶ Y) := by
@@ -489,9 +508,9 @@ theorem extEuler_projective {P Y : C} [Projective P]
     truncatedExtEuler_zero, (Ext.linearEquiv₀ (R := k) (X := P) (Y := Y)).finrank_eq]
   simp
 
-/-- Hom-finite projectives are Euler-admissible against every object satisfying `Q`: this is the
-concrete source of Euler-admissibility on the projective side, and it is what makes
-`TauCeti.IsEulerAdmissibleOn` a nonempty hypothesis. -/
+/-- Hom-finite projectives are Euler-admissible against every object satisfying {lean}`Q`: this is
+the concrete source of Euler-admissibility on the projective side, and it is what makes
+{name}`TauCeti.IsEulerAdmissibleOn` a nonempty hypothesis. -/
 theorem isEulerAdmissibleOn_of_projective {P Q : ObjectProperty C} (hP : ∀ X, P X → Projective X)
     (hHom : ∀ ⦃X Y : C⦄, P X → Q Y → FiniteDimensional k (X ⟶ Y)) :
     IsEulerAdmissibleOn.{w} k P Q :=

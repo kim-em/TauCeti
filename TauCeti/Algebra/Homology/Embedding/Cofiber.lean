@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 
+set_option doc.verso true
+
 /-!
 # Extension by zero of a homotopy cofiber
 
 For an embedding into integer cochain degrees whose image is closed under predecessors,
 extension by zero takes homotopy cofibers to mapping cones. The comparison extends the right
 inclusion and its canonical null-homotopy
-`HomologicalComplex.homotopyCofiber.inrCompHomotopy`.
+{name}`HomologicalComplex.homotopyCofiber.inrCompHomotopy`.
 -/
 
 public noncomputable section

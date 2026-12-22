@@ -7,49 +7,59 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Module
 public import TauCeti.Algebra.Homology.DG.Twisted.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation cocycles through a bimodule
 
-Let `mP` be a twisting cocycle on `(P, ind)` over a differential graded algebra `(𝒜, dA)` and `mQ`
-a twisting cocycle on `(Q, indQ)` over another one, `(ℬ, dB)`. A **continuation cocycle through a
-DG `(𝒜, ℬ)`-bimodule `N`** from `mP` to `mQ` is a matrix `ν x y ∈ N` of degree `indQ y - ind x`
-with
+Let $`mP` be a twisting cocycle on $`(P, \operatorname{ind})` over a differential graded algebra
+$`(\mathcal{A}, \operatorname{dA})` and $`mQ` a twisting cocycle on $`(Q, \operatorname{indQ})` over
+another one, $`(\mathcal{B}, \operatorname{dB})`. A *continuation cocycle through a DG
+$`(\mathcal{A}, \mathcal{B})`-bimodule $`N`* from $`mP` to $`mQ` is a matrix $`\nu x y \in N` of
+degree $`\operatorname{indQ}(y) - \operatorname{ind}(x)` with
 
-`dN (ν x y) = Σ_z mP x z • ν z y + Σ_z (-1) ^ (ind x - indQ z - 1) • ν x z • mQ z y`,
+$`\operatorname{dN}(\nu(x, y)) = \sum_z mP(x, z) \cdot \nu(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \nu(x, z) \cdot mQ(z, y)`,
 
-the continuation equation of `TauCeti.ContinuationCocycle` with the products replaced by the two
-actions on `N`. For `𝒜 = ℬ = N` it is a continuation cocycle. For a DG right module `ℳ` over `𝒜`,
-such a matrix induces the map
+the continuation equation of {name}`TauCeti.ContinuationCocycle` with the products replaced by the
+two actions on $`N`. For $`\mathcal{A} = \mathcal{B} = N` it is a continuation cocycle. For a DG
+right module $`\mathcal{M}` over $`\mathcal{A}`, such a matrix induces the map
 
-`Ψ : ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩`, `Ψ (α ⊗ x) = Σ_y (α ⊗ ν x y) ⊗ y`,
+$`\Psi : \mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`,
+$`\Psi(\alpha \otimes x) = \sum_y (\alpha \otimes \nu(x, y)) \otimes y`,
 
-from the twisted complex of `ℳ` over `mP` to the twisted complex of the DG right `ℬ`-module
-`ℳ ⊗_𝒜 N` over `mQ` (`TauCeti.bimoduleContinuationMap`). It preserves the total degree and
-commutes with the twisted differentials (`TauCeti.bimoduleContinuationMap_twistedDifferential`).
+from the twisted complex of $`\mathcal{M}` over $`mP` to the twisted complex of the DG right
+$`\mathcal{B}`-module $`\mathcal{M} \otimes_{\mathcal{A}} N` over $`mQ`
+({forward}`TauCeti.bimoduleContinuationMap`). It preserves the total degree and commutes with the
+twisted differentials ({forward}`TauCeti.bimoduleContinuationMap_twistedDifferential`).
 
-This is the form continuation takes when the two twisting cocycles live over different algebras.
-For the chains `C_*(Ω_{x₀} X)` and `C_*(Ω_{x₁} X)` on the Moore loops at two points of a space, and
-the chain bimodule `C_*(P_{x₀→x₁} X)` of the Moore paths between them, the target is the twisted
-complex of the DG local system at `x₁` obtained from `ℳ` by changing the basepoint along the paths
-(`TauCeti.DGLocalSystem.basepointChange`). A homotopy between two collapse maps that send the
-critical points of a Morse function to `x₀` and to `x₁` gives such a cocycle, which compares the DG
-Morse complexes at the two basepoints.
+This is the form continuation takes when the two twisting cocycles live over different algebras. For
+the chains $`C_*(\Omega_{x_0} X)` and $`C_*(\Omega_{x_1} X)` on the Moore loops at two points of a
+space, and the chain bimodule $`C_*(P_{x_0 \to x_1} X)` of the Moore paths between them, the target
+is the twisted complex of the DG local system at $`x_1` obtained from $`\mathcal{M}` by changing the
+basepoint along the paths
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange")}`TauCeti.DGLocalSystem.basepointChange`).
+A homotopy between two collapse maps that send the critical points of a Morse function to $`x_0` and
+to $`x_1` gives such a cocycle, which compares the DG Morse complexes at the two basepoints.
 
 ## Main definitions
 
-* `TauCeti.bimoduleContinuationMap M N ν`: the map `ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩` of a matrix
-  `ν : P → Q → N`.
-* `TauCeti.BimoduleContinuationCocycle mP mQ N`: continuation cocycles through `N`.
-* `TauCeti.BimoduleContinuationCocycle.continuationHom`: the morphism of twisted complexes of a
-  continuation cocycle through `N`.
+* {forward_lean (ns := TauCeti)}`TauCeti.bimoduleContinuationMap M N ν`: the map
+  $`\mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`
+  of a matrix $`\nu : P \to Q \to N`.
+* {forward}`TauCeti.BimoduleContinuationCocycle` from $`mP` to $`mQ` through $`N`: continuation
+  cocycles through $`N`.
+* {forward}`TauCeti.BimoduleContinuationCocycle.continuationHom`: the morphism of twisted complexes
+  of a continuation cocycle through $`N`.
 
 ## Main results
 
-* `TauCeti.bimoduleContinuationMap_mem_twistedTotalGrading`: the map preserves the total degree.
-* `TauCeti.bimoduleContinuationMap_twistedDifferential`: the map is a chain map.
-* `TauCeti.BimoduleContinuationCocycle.differential_ν_eq_zero_of_eq`: without entries strictly
-  increasing the index, the entries between generators of equal index are cycles.
+* {forward}`TauCeti.bimoduleContinuationMap_mem_twistedTotalGrading`: the map preserves the total
+  degree.
+* {forward}`TauCeti.bimoduleContinuationMap_twistedDifferential`: the map is a chain map.
+* {forward}`TauCeti.BimoduleContinuationCocycle.differential_ν_eq_zero_of_eq`: without entries
+  strictly increasing the index, the entries between generators of equal index are cycles.
 
 ## References
 
@@ -82,9 +92,12 @@ section Map
 variable {M : DGRightModuleCat.{uR, uA, uM} hA} (N : DGBimoduleCat.{uR, uA, uB, uN} hA hB)
 
 variable (M) in
-/-- The map `ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩` of a matrix `ν : P → Q → N`, on the models `P → ℳ` and
-`Q → ℳ ⊗_𝒜 N`: its `y`-component is `(Ψ f) y = Σ_x f x ⊗ ν x y`, so that on an elementary tensor
-`Ψ (α ⊗ x) = Σ_y (α ⊗ ν x y) ⊗ y`, with no Koszul sign. -/
+/-- The map
+$`\mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`
+of a matrix $`\nu : P \to Q \to N`, on the models $`P \to \mathcal{M}` and
+$`Q \to \mathcal{M} \otimes_{\mathcal{A}} N`: its $`y`-component is
+$`(\Psi f) y = \Sigma_x f x \otimes \nu x y`, so that on an elementary tensor
+$`\Psi(\alpha \otimes x) = \sum_y (\alpha \otimes \nu(x, y)) \otimes y`, with no Koszul sign. -/
 noncomputable def bimoduleContinuationMap (ν : P → Q → N) :
     (P → M) →ₗ[R] (Q → tensorBimoduleObj M N) where
   toFun f y := ∑ x, tmul R A (f x) (ν x y)
@@ -101,7 +114,8 @@ theorem bimoduleContinuationMap_apply (f : P → M) (y : Q) :
     bimoduleContinuationMap M N ν f y = ∑ x, tmul R A (f x) (ν x y) :=
   (rfl)
 
-/-- The `y`-component of the map of an elementary tensor `α ⊗ x` is `α ⊗ ν x y`. -/
+/-- The {lean}`y`-component of the map of an elementary tensor $`\alpha \otimes x` is
+$`\alpha \otimes \nu x y`. -/
 @[simp]
 theorem bimoduleContinuationMap_single_apply [DecidableEq P] (x : P) (α : M) (y : Q) :
     bimoduleContinuationMap M N ν (Pi.single x α) y = tmul R A α (ν x y) := by
@@ -109,8 +123,8 @@ theorem bimoduleContinuationMap_single_apply [DecidableEq P] (x : P) (α : M) (y
     (by simp)]
   simp
 
-/-- The map of a matrix with homogeneous entries of degree `indQ y - ind x` preserves the total
-degree. -/
+/-- The map of a matrix with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x)` preserves the total degree. -/
 theorem bimoduleContinuationMap_mem_twistedTotalGrading
     (hν : ∀ x y, ν x y ∈ N.grading (indQ y - ind x)) {n : ℤ} {f : P → M}
     (hf : f ∈ twistedTotalGrading M.grading ind n) :
@@ -126,8 +140,8 @@ theorem bimoduleContinuationMap_mem_twistedTotalGrading
 
 variable [Fintype Q]
 
-/-- The chain map property of `TauCeti.bimoduleContinuationMap` on a homogeneous elementary tensor
-`α ⊗ x`. -/
+/-- The chain map property of {name}`TauCeti.bimoduleContinuationMap` on a homogeneous elementary
+tensor $`\alpha \otimes x`. -/
 private theorem bimoduleContinuationMap_twistedDifferential_single [DecidableEq P]
     (mP : P → P → A) (mQ : Q → Q → B) (hν : ∀ x y, ν x y ∈ N.grading (indQ y - ind x))
     (hc : ∀ x y, N.differential (ν x y) =
@@ -182,10 +196,13 @@ private theorem bimoduleContinuationMap_twistedDifferential_single [DecidableEq 
   rw [h₁, add_assoc, h₂, add_zero]
 
 
-/-- **The map of a matrix satisfying the continuation equation through `N` is a chain map**: for a
-matrix `ν` with homogeneous entries of degree `indQ y - ind x` which satisfies
-`dN (ν x y) = Σ_z mP x z • ν z y + Σ_z (-1) ^ (ind x - indQ z - 1) • ν x z • mQ z y`, the map
-`Ψ : ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩` satisfies `Ψ ∘ D_P = D_Q ∘ Ψ`. -/
+/-- *The map of a matrix satisfying the continuation equation through {lean}`N` is a chain map*: for
+a matrix {lean}`ν` with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x)` which satisfies
+$`\operatorname{dN}(\nu(x, y)) = \sum_z mP(x, z) \cdot \nu(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \nu(x, z) \cdot mQ(z, y)`,
+the map
+$`\Psi : \mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`
+satisfies $`\Psi \circ D_P = D_Q \circ \Psi`. -/
 theorem bimoduleContinuationMap_twistedDifferential (mP : P → P → A) (mQ : Q → Q → B)
     (hν : ∀ x y, ν x y ∈ N.grading (indQ y - ind x))
     (hc : ∀ x y, N.differential (ν x y) =
@@ -209,15 +226,16 @@ end Map
 
 variable [Fintype Q]
 
-/-- A **continuation cocycle through the DG bimodule `N`** from the twisting cocycle `mP` over
-`(𝒜, dA)` to the twisting cocycle `mQ` over `(ℬ, dB)`: a matrix `ν x y ∈ N` of degree
-`indQ y - ind x` with
-`dN (ν x y) = Σ_z mP x z • ν z y + Σ_z (-1) ^ (ind x - indQ z - 1) • ν x z • mQ z y`. -/
+/-- A *continuation cocycle through the DG bimodule {lean}`N`* from the twisting cocycle {lean}`mP`
+over {lean}`(𝒜, dA)` to the twisting cocycle {lean}`mQ` over {lean}`(ℬ, dB)`: a matrix
+$`\nu x y \in N` of degree $`\operatorname{indQ}(y) - \operatorname{ind}(x)` with
+$`\operatorname{dN}(\nu(x, y)) = \sum_z mP(x, z) \cdot \nu(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \nu(x, z) \cdot mQ(z, y)`.
+-/
 structure BimoduleContinuationCocycle (mP : TwistingCocycle 𝒜 dA P ind)
     (mQ : TwistingCocycle ℬ dB Q indQ) (N : DGBimoduleCat.{uR, uA, uB, uN} hA hB) where
   /-- The entries of the continuation cocycle. -/
   ν : P → Q → N
-  /-- The entry `ν x y` has cohomological degree `indQ y - ind x`. -/
+  /-- The entry $`\nu x y` has cohomological degree {lean}`indQ y - ind x`. -/
   mem_graded : ∀ x y, ν x y ∈ N.grading (indQ y - ind x)
   /-- The continuation equation. -/
   continuation : ∀ x y, N.differential (ν x y) =
@@ -236,10 +254,12 @@ theorem ext {ν₁ ν₂ : BimoduleContinuationCocycle mP mQ N} (h : ∀ x y, ν
   obtain rfl : ν₁ = ν₂ := funext fun x ↦ funext fun y ↦ h x y
   rfl
 
-/-- **The entries of a continuation cocycle through `N` between generators of equal index are
-cycles**, when `ν` has no entries strictly increasing the index: in the continuation equation, an
-entry `mP x z` is nonzero only for `ind z < ind x`, where `ν z y` vanishes, and an entry `mQ z y`
-only for `indQ z > indQ y`, where `ν x z` vanishes. -/
+/-- *The entries of a continuation cocycle through {lean}`N` between generators of equal index are
+cycles*, when {name}`ν` has no entries strictly increasing the index: in the continuation equation,
+an entry $`\operatorname{mP}(x, z)` is nonzero only for
+$`\operatorname{ind}(z) < \operatorname{ind}(x)`, where $`\nu z y` vanishes, and an entry
+$`\operatorname{mQ}(z, y)` only for $`\operatorname{indQ}(z) > \operatorname{indQ}(y)`, where
+$`\nu x z` vanishes. -/
 theorem differential_ν_eq_zero_of_eq (ν : BimoduleContinuationCocycle mP mQ N)
     (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0) {x : P} {y : Q} (hxy : ind x = indQ y) :
     N.differential (ν.ν x y) = 0 := by
@@ -257,9 +277,9 @@ theorem differential_ν_eq_zero_of_eq (ν : BimoduleContinuationCocycle mP mQ N)
 
 variable (M : DGRightModuleCat.{uR, uA, max uM uN} hA)
 
-/-- **The continuation map of a continuation cocycle through `N`**, as a morphism of cochain
-complexes from the twisted complex of `ℳ` over `mP` to the twisted complex of `ℳ ⊗_𝒜 N` over
-`mQ`. -/
+/-- *The continuation map of a continuation cocycle through {lean}`N`*, as a morphism of cochain
+complexes from the twisted complex of $`\mathcal{M}` over {lean}`mP` to the twisted complex of
+$`\mathcal{M} \otimes_{\mathcal{A}} N` over {lean}`mQ`. -/
 noncomputable def continuationHom (ν : BimoduleContinuationCocycle mP mQ N) :
     mP.twistedCochainComplex M.differential M.isDGRightModule ⟶
       mQ.twistedCochainComplex (tensorBimoduleObj M N).differential

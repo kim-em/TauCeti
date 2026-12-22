@@ -7,131 +7,149 @@ module
 
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical truncations of a DG right module
 
-Let `(𝒜, d)` be a differential graded algebra concentrated in nonpositive cohomological degrees,
-`𝒜 n = 0` for `n > 0`, such as the chains `C_*(Ω_b B)` on the Moore loops of a space read
-cohomologically through `C^{-n} = C_n`. For a DG right module `M` over it and an integer `m`, the
-**canonical truncation** `τ^{≤ m} M` (`TauCeti.DGRightModuleCat.truncLE`) consists of the
-elements of `M` whose homogeneous components vanish above degree `m` and whose degree-`m`
-component is a cycle: it is `M^p` in degrees `p < m`, the cycles `Z^m(M)` in degree `m` and `0`
-above. In the homological grading of chains it is the truncation `τ_{≥ k}` with `k = -m`, which
-keeps the chains of degree `> k` and the cycles of degree `k`.
+Let $`(\mathcal{A}, d)` be a differential graded algebra concentrated in nonpositive cohomological
+degrees, $`\mathcal{A} n = 0` for $`n > 0`, such as the chains $`C_*(\Omega_b B)` on the Moore loops
+of a space read cohomologically through $`C^{-n} = C_n`. For a DG right module $`M` over it and an
+integer $`m`, the *canonical truncation* $`\tau^{\le m} M`
+({forward}`TauCeti.DGRightModuleCat.truncLE`) consists of the elements of $`M` whose homogeneous
+components vanish above degree $`m` and whose degree-$`m` component is a cycle: it is $`M^p` in
+degrees $`p < m`, the cycles $`Z^m(M)` in degree $`m` and $`0` above. In the homological grading of
+chains it is the truncation $`\tau_{\ge k}` with $`k = -m`, which keeps the chains of degree $`> k`
+and the cycles of degree $`k`.
 
 As a cochain complex this is the canonical truncation of complexes (Mathlib's
-`CochainComplex.truncLE` is the corresponding construction in an abelian category). The point of
-this file is that, over a nonpositively graded algebra, it is a **sub-DG module**: acting by an
-element of negative degree lowers degrees, and an element `a` of degree `0` has `d a = 0` for
-degree reasons, so by the Leibniz rule it sends a cycle of degree `m` to a cycle of degree `m`
-(`TauCeti.DGRightModuleCat.truncLESubmodule` is a right submodule). Its inclusion
-`TauCeti.DGRightModuleCat.ιTruncLE` is a morphism of DG right modules, and
+{name (scope := "Mathlib.Algebra.Homology.Embedding.CochainComplex")}`CochainComplex.truncLE` is the
+corresponding construction in an abelian category). The point of this file is that, over a
+nonpositively graded algebra, it is a *sub-DG module*: acting by an element of negative degree
+lowers degrees, and an element $`a` of degree $`0` has $`d a = 0` for degree reasons, so by the
+Leibniz rule it sends a cycle of degree $`m` to a cycle of degree $`m`
+({forward}`TauCeti.DGRightModuleCat.truncLESubmodule` is a right submodule). Its inclusion
+{forward}`TauCeti.DGRightModuleCat.ιTruncLE` is a morphism of DG right modules, and
 
-* it is injective on cohomology (`TauCeti.DGRightModuleCat.injective_cohomologyMap_ιTruncLE`),
-  and every class of `M` of degree `p ≤ m` is the image of a class of `τ^{≤ m} M` of degree `p`
-  (`TauCeti.DGRightModuleCat.exists_cohomologyMap_ιTruncLE_eq`), so it induces
-  `H^p(τ^{≤ m} M) ≅ H^p(M)` for `p ≤ m`;
-* `τ^{≤ m} M` itself vanishes in degrees `p > m`
-  (`TauCeti.DGRightModuleCat.truncLE_grading_eq_bot`), so its cohomology vanishes there
-  (`TauCeti.DGRightModuleCat.cohomologyGrading_truncLE_eq_bot`);
-* when the cohomology of `M` vanishes above `m` the inclusion is a quasi-isomorphism
-  (`TauCeti.DGRightModuleCat.isQuasiIso_ιTruncLE`);
-* when `M` has zero differential, so does `τ^{≤ m} M`
-  (`TauCeti.DGRightModuleCat.truncLE_differential_eq_zero`), and the inclusion is bijective in
-  degrees `p ≤ m` (`TauCeti.DGRightModuleCat.bijective_toCochainMap_ιTruncLE_f`);
-* when `M` vanishes above `m`, the inclusion `τ^{≤ m} M ⟶ M` is an isomorphism
-  (`TauCeti.DGRightModuleCat.isIso_ιTruncLE_of_grading_eq_bot`).
+* it is injective on cohomology
+  ({forward}`TauCeti.DGRightModuleCat.injective_cohomologyMap_ιTruncLE`), and every class of $`M` of
+  degree $`p \le m` is the image of a class of $`\tau^{\le m} M` of degree $`p`
+  ({forward}`TauCeti.DGRightModuleCat.exists_cohomologyMap_ιTruncLE_eq`), so it induces
+  $`H^p(\tau^{\le m} M) \cong H^p(M)` for $`p \le m`;
+* $`\tau^{\le m} M` itself vanishes in degrees $`p > m`
+  ({forward}`TauCeti.DGRightModuleCat.truncLE_grading_eq_bot`), so its cohomology vanishes there
+  ({forward}`TauCeti.DGRightModuleCat.cohomologyGrading_truncLE_eq_bot`);
+* when the cohomology of $`M` vanishes above $`m` the inclusion is a quasi-isomorphism
+  ({forward}`TauCeti.DGRightModuleCat.isQuasiIso_ιTruncLE`);
+* when $`M` has zero differential, so does $`\tau^{\le m} M`
+  ({forward}`TauCeti.DGRightModuleCat.truncLE_differential_eq_zero`), and the inclusion is bijective
+  in degrees $`p \le m` ({forward}`TauCeti.DGRightModuleCat.bijective_toCochainMap_ιTruncLE_f`);
+* when $`M` vanishes above $`m`, the inclusion $`\tau^{\le m} M \longrightarrow M` is an isomorphism
+  ({forward}`TauCeti.DGRightModuleCat.isIso_ιTruncLE_of_grading_eq_bot`).
 
-The truncation is functorial: a morphism `f` restricts to `τ^{≤ m} f`
-(`TauCeti.DGRightModuleCat.truncLEMap`), so that `τ^{≤ m}` is an endofunctor
-(`TauCeti.DGRightModuleCat.truncLEFunctor`) with the inclusions as a natural transformation
-(`TauCeti.DGRightModuleCat.ιTruncLENatTrans`), and it preserves quasi-isomorphisms
-(`TauCeti.DGRightModuleCat.isQuasiIso_truncLEMap`), since `H^p(τ^{≤ m} M)` is `H^p(M)` for `p ≤ m`
-and zero above. So it can be lifted along the localization to the derived category; this is done
-in `TauCeti.Algebra.Homology.DG.Module.Right.Derived.Truncation`.
+The truncation is functorial: a morphism $`f` restricts to $`\tau^{\le m} f`
+({forward}`TauCeti.DGRightModuleCat.truncLEMap`), so that $`\tau^{\le m}` is an endofunctor
+({forward}`TauCeti.DGRightModuleCat.truncLEFunctor`) with the inclusions as a natural transformation
+({forward}`TauCeti.DGRightModuleCat.ιTruncLENatTrans`), and it preserves quasi-isomorphisms
+({forward}`TauCeti.DGRightModuleCat.isQuasiIso_truncLEMap`), since $`H^p(\tau^{\le m} M)` is
+$`H^p(M)` for $`p \le m` and zero above. So it can be lifted along the localization to the derived
+category; this is done in
+{module -checked}`TauCeti.Algebra.Homology.DG.Module.Right.Derived.Truncation`.
 
-The truncations increase with `m` (`TauCeti.DGRightModuleCat.truncLESubmodule_mono`, with the
-morphisms `TauCeti.DGRightModuleCat.truncLEInclusion` between them) and exhaust `M`
-(`TauCeti.DGRightModuleCat.iSup_truncLESubmodule`), every finite set of elements lying in one of
-them (`TauCeti.DGRightModuleCat.exists_forall_mem_truncLESubmodule`): every DG module over such an
-algebra is the directed union of sub-DG modules whose cohomology is bounded above, that is,
-homologically bounded below. This reduces statements about DG local systems with cohomology
-bounded on one side, proved through convergent spectral sequences, to arbitrary DG local systems,
-by passing to the directed colimit (`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.DirectedUnion`
-does this for twisted complexes). A natural transformation between functors of DG right modules
-that pass to this directed colimit is an isomorphism as soon as it is one on the modules with
-cohomology bounded above
-(`TauCeti.DGRightModuleCat.isIso_app_of_forall_cohomologyGrading_eq_bot`).
+The truncations increase with $`m` ({forward}`TauCeti.DGRightModuleCat.truncLESubmodule_mono`, with
+the morphisms {forward}`TauCeti.DGRightModuleCat.truncLEInclusion` between them) and exhaust $`M`
+({forward}`TauCeti.DGRightModuleCat.iSup_truncLESubmodule`), every finite set of elements lying in
+one of them ({forward}`TauCeti.DGRightModuleCat.exists_forall_mem_truncLESubmodule`): every DG
+module over such an algebra is the directed union of sub-DG modules whose cohomology is bounded
+above, that is, homologically bounded below. This reduces statements about DG local systems with
+cohomology bounded on one side, proved through convergent spectral sequences, to arbitrary DG local
+systems, by passing to the directed colimit
+({module -checked}`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.DirectedUnion` does this for
+twisted complexes). A natural transformation between functors of DG right modules that pass to this
+directed colimit is an isomorphism as soon as it is one on the modules with cohomology bounded above
+({forward}`TauCeti.DGRightModuleCat.isIso_app_of_forall_cohomologyGrading_eq_bot`).
 
-The hypothesis on `𝒜` cannot be dropped: over the graded algebra `R[t]` with `t` of degree `1`
-and zero differential, acting freely on itself, the cycle `1` of degree `0` lies in `τ^{≤ 0}`
-while `1 · t = t` has degree `1`. For the chains on Moore loops the hypothesis is
-`TauCeti.cubicalChainGrading_eq_bot`.
+The hypothesis on $`\mathcal{A}` cannot be dropped: over the graded algebra $`R[t]` with $`t` of
+degree $`1` and zero differential, acting freely on itself, the cycle $`1` of degree $`0` lies in
+$`\tau^{\le 0}` while $`1 \cdot t = t` has degree $`1`. For the chains on Moore loops the hypothesis
+is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.DGAlgebra")}`TauCeti.cubicalChainGrading_eq_bot`.
 
-The canonical truncation from the other side is a quotient. The **quotient truncation**
-`τ^{≥ m} M` (`TauCeti.DGRightModuleCat.truncGE`) is the quotient of `M` by the elements whose
-components vanish above degree `m` and whose degree-`m` component is a coboundary
-(`TauCeti.DGRightModuleCat.truncGEKer`): it is `0` in degrees `p < m`, the cokernel
-`M^m / B^m(M)` of the differential in degree `m` and `M^p` above. In the homological grading of
-chains it is the truncation `τ_{≤ k}` with `k = -m`. As a cochain complex it is the canonical
-truncation of complexes, Mathlib's `CochainComplex.truncGE` with its projection
-`CochainComplex.πTruncGE` in an abelian category. Over a nonpositively graded algebra the
-kernel is a sub-DG module, for the same reason as above: an element `a` of degree `0` is a cycle,
-so it sends a coboundary `d z` of degree `m` to the coboundary `d (z a)`. The projection
-`TauCeti.DGRightModuleCat.πTruncGE` is a morphism of DG right modules, and
+The canonical truncation from the other side is a quotient. The *quotient truncation*
+$`\tau^{\ge m} M` ({forward}`TauCeti.DGRightModuleCat.truncGE`) is the quotient of $`M` by the
+elements whose components vanish above degree $`m` and whose degree-$`m` component is a coboundary
+({forward}`TauCeti.DGRightModuleCat.truncGEKer`): it is $`0` in degrees $`p < m`, the cokernel
+$`M^m / B^m(M)` of the differential in degree $`m` and $`M^p` above. In the homological grading of
+chains it is the truncation $`\tau_{\le k}` with $`k = -m`. As a cochain complex it is the canonical
+truncation of complexes, Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.Embedding.CochainComplex")}`CochainComplex.truncGE` with
+its projection
+{name (scope := "Mathlib.Algebra.Homology.Embedding.CochainComplex")}`CochainComplex.πTruncGE` in an
+abelian category. Over a nonpositively graded algebra the kernel is a sub-DG module, for the same
+reason as above: an element $`a` of degree $`0` is a cycle, so it sends a coboundary $`d z` of
+degree $`m` to the coboundary $`d(z a)`. The projection {forward}`TauCeti.DGRightModuleCat.πTruncGE`
+is a morphism of DG right modules, and
 
-* it induces `H^p(M) ≅ H^p(τ^{≥ m} M)` for `p ≥ m`
-  (`TauCeti.DGRightModuleCat.exists_cohomologyMap_πTruncGE_eq`,
-  `TauCeti.DGRightModuleCat.cohomologyMap_πTruncGE_eq_zero_iff`);
-* `τ^{≥ m} M` vanishes in degrees `p < m` (`TauCeti.DGRightModuleCat.truncGE_grading_eq_bot`), so
-  its cohomology vanishes there (`TauCeti.DGRightModuleCat.cohomologyGrading_truncGE_eq_bot`);
-* when the cohomology of `M` vanishes below `m` the projection is a quasi-isomorphism
-  (`TauCeti.DGRightModuleCat.isQuasiIso_πTruncGE`).
+* it induces $`H^p(M) \cong H^p(\tau^{\ge m} M)` for $`p \ge m`
+  ({forward}`TauCeti.DGRightModuleCat.exists_cohomologyMap_πTruncGE_eq`,
+  {forward}`TauCeti.DGRightModuleCat.cohomologyMap_πTruncGE_eq_zero_iff`);
+* $`\tau^{\ge m} M` vanishes in degrees $`p < m`
+  ({forward}`TauCeti.DGRightModuleCat.truncGE_grading_eq_bot`), so its cohomology vanishes there
+  ({forward}`TauCeti.DGRightModuleCat.cohomologyGrading_truncGE_eq_bot`);
+* when the cohomology of $`M` vanishes below $`m` the projection is a quasi-isomorphism
+  ({forward}`TauCeti.DGRightModuleCat.isQuasiIso_πTruncGE`).
 
-So a DG module whose cohomology vanishes below `m`, that is, whose homology is bounded above, is
-quasi-isomorphic to one concentrated in degrees `≥ m`, and the twisted complexes and index spectral
-sequences with coefficients in the two agree up to quasi-isomorphism and isomorphism
-(`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`,
-`TauCeti.TwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`). Condition (B) of
-Barraud–Damian–Humilière–Oancea, Theorem 3.49(ii), bounds the homology of the coefficients from
-above; the quotient truncation replaces such coefficients by quasi-isomorphic ones that are bounded
-above at the chain level.
+So a DG module whose cohomology vanishes below $`m`, that is, whose homology is bounded above, is
+quasi-isomorphic to one concentrated in degrees $`\ge m`, and the twisted complexes and index
+spectral sequences with coefficients in the two agree up to quasi-isomorphism and isomorphism
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.Coefficients")}`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`,
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Coefficients")}`TauCeti.TwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`).
+Condition (B) of Barraud–Damian–Humilière–Oancea, Theorem 3.49(ii), bounds the homology of the
+coefficients from above; the quotient truncation replaces such coefficients by quasi-isomorphic ones
+that are bounded above at the chain level.
 
-Keeping the elements of degree `≥ m` as a submodule instead does not give a sub-DG module in
-general. The **stupid truncation**
-`σ^{≥ m} M` (`TauCeti.DGRightModuleCat.stupidTruncGESubmodule`) consists of the elements whose
-components vanish below degree `m`, the elements of homological degree at most `-m`. It is a
+Keeping the elements of degree $`\ge m` as a submodule instead does not give a sub-DG module in
+general. The *stupid truncation* $`\sigma^{\ge m} M`
+({forward}`TauCeti.DGRightModuleCat.stupidTruncGESubmodule`) consists of the elements whose
+components vanish below degree $`m`, the elements of homological degree at most $`-m`. It is a
 subcomplex, since the differential raises degrees
-(`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`), but acting by an element of
-negative degree leaves it. For the algebra acting on itself and `m ≤ 0` it is a sub-DG module
-exactly when the algebra vanishes below `m`
-(`TauCeti.DGRightModuleCat.forall_op_smul_mem_stupidTruncGESubmodule_iff`), since it contains the
-unit.
+({forward}`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`), but acting by an
+element of negative degree leaves it. For the algebra acting on itself and $`m \le 0` it is a sub-DG
+module exactly when the algebra vanishes below $`m`
+({forward}`TauCeti.DGRightModuleCat.forall_op_smul_mem_stupidTruncGESubmodule_iff`), since it
+contains the unit.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.truncLESubmodule`: the elements of `τ^{≤ m} M`, as a right submodule.
-* `TauCeti.DGRightModuleCat.truncLE`: the canonical truncation `τ^{≤ m} M` as a DG right module.
-* `TauCeti.DGRightModuleCat.ιTruncLE`: its inclusion into `M`.
-* `TauCeti.DGRightModuleCat.truncLEInclusion`: the inclusion `τ^{≤ m} M ⟶ τ^{≤ m'} M` for `m ≤ m'`.
-* `TauCeti.DGRightModuleCat.truncLEMap`, `TauCeti.DGRightModuleCat.truncLEFunctor`: the truncation
-  of a morphism, and the truncation as a functor.
-* `TauCeti.DGRightModuleCat.ιTruncLENatTrans`: the inclusions, as a natural transformation.
-* `TauCeti.DGRightModuleCat.truncGEKer`: the kernel of the quotient truncation `τ^{≥ m} M`, as a
+* {forward}`TauCeti.DGRightModuleCat.truncLESubmodule`: the elements of $`\tau^{\le m} M`, as a
   right submodule.
-* `TauCeti.DGRightModuleCat.truncGE`: the quotient truncation `τ^{≥ m} M` as a DG right module.
-* `TauCeti.DGRightModuleCat.πTruncGE`: the projection of `M` onto it.
-* `TauCeti.DGRightModuleCat.truncGEDesc`: the morphism `τ^{≥ m} M ⟶ N` induced by a morphism
-  `M ⟶ N` killing `truncGEKer`.
-* `TauCeti.DGRightModuleCat.truncGEProjection`: the projection `τ^{≥ m} M ⟶ τ^{≥ m'} M` for
-  `m ≤ m'`.
-* `TauCeti.DGRightModuleCat.stupidTruncGESubmodule`: the elements of the stupid truncation
-  `σ^{≥ m} M`, as an `R`-submodule.
+* {forward}`TauCeti.DGRightModuleCat.truncLE`: the canonical truncation $`\tau^{\le m} M` as a DG
+  right module.
+* {forward}`TauCeti.DGRightModuleCat.ιTruncLE`: its inclusion into $`M`.
+* {forward}`TauCeti.DGRightModuleCat.truncLEInclusion`: the inclusion
+  $`\tau^{\le m} M \longrightarrow \tau^{\le m'} M` for $`m \le m'`.
+* {forward}`TauCeti.DGRightModuleCat.truncLEMap`,
+  {forward}`TauCeti.DGRightModuleCat.truncLEFunctor`: the truncation of a morphism, and the
+  truncation as a functor.
+* {forward}`TauCeti.DGRightModuleCat.ιTruncLENatTrans`: the inclusions, as a natural transformation.
+* {forward}`TauCeti.DGRightModuleCat.truncGEKer`: the kernel of the quotient truncation
+  $`\tau^{\ge m} M`, as a right submodule.
+* {forward}`TauCeti.DGRightModuleCat.truncGE`: the quotient truncation $`\tau^{\ge m} M` as a DG
+  right module.
+* {forward}`TauCeti.DGRightModuleCat.πTruncGE`: the projection of $`M` onto it.
+* {forward}`TauCeti.DGRightModuleCat.truncGEDesc`: the morphism $`\tau^{\ge m} M \longrightarrow N`
+  induced by a morphism $`M \longrightarrow N` killing
+  {forward (full := TauCeti.DGRightModuleCat.truncGEKer)}`truncGEKer`.
+* {forward}`TauCeti.DGRightModuleCat.truncGEProjection`: the projection
+  $`\tau^{\ge m} M \longrightarrow \tau^{\ge m'} M` for $`m \le m'`.
+* {forward}`TauCeti.DGRightModuleCat.stupidTruncGESubmodule`: the elements of the stupid truncation
+  $`\sigma^{\ge m} M`, as an $`R`-submodule.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §1.2 (truncations).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Corollary 4.17, the proof of Theorem K and
@@ -156,9 +174,10 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
 
 section Carrier
 
-/-- The elements of `M` whose components of degree above `m` vanish and whose component of degree
-`m` lies in `S`, as an `R`-submodule. With `S` the cycles these are the elements of `τ^{≤ m} M`,
-and with `S` the coboundaries the elements killed by `τ^{≥ m} M`. -/
+/-- The elements of {lean}`M` whose components of degree above {lean}`m` vanish and whose component
+of degree {lean}`m` lies in {lean}`S`, as an {lean}`R`-submodule. With {lean}`S` the cycles these
+are the elements of $`\tau^{\le m} M`, and with {lean}`S` the coboundaries the elements killed by
+$`\tau^{\ge m} M`. -/
 private def truncCarrier (m : ℤ) (S : Submodule R M) : Submodule R M where
   carrier := {x | (∀ p, m < p → (decompose M.grading x p : M) = 0) ∧
     (decompose M.grading x m : M) ∈ S}
@@ -175,8 +194,8 @@ private def truncCarrier (m : ℤ) (S : Submodule R M) : Submodule R M where
 
 variable {M}
 
-/-- A homogeneous element of degree `p` lies in `truncCarrier M m S` exactly when it vanishes if
-`p > m` and lies in `S` if `p = m`. -/
+/-- A homogeneous element of degree {lean}`p` lies in {lean}`truncCarrier M m S` exactly when it
+vanishes if $`p > m` and lies in {lean}`S` if $`p = m`. -/
 private theorem mem_truncCarrier_iff_of_mem {m p : ℤ} {S : Submodule R M} {y : M}
     (hy : y ∈ M.grading p) : y ∈ truncCarrier M m S ↔ (m < p → y = 0) ∧ (p = m → y ∈ S) := by
   classical
@@ -197,7 +216,7 @@ private theorem mem_truncCarrier_iff_of_mem {m p : ℤ} {S : Submodule R M} {y :
         simpa [decompose_of_mem_same M.grading hy] using h₂ rfl
       · simp [decompose_of_mem_ne M.grading hy hpm]
 
-/-- `truncCarrier M m S` increases with `m`. -/
+/-- {name}`truncCarrier` applied to $`M`, $`m` and $`S` increases with $`m`. -/
 private theorem truncCarrier_mono (S : Submodule R M) : Monotone (truncCarrier M · S) := by
   intro m m' hmm' x hx
   refine ⟨fun p hp ↦ hx.1 p (lt_of_le_of_lt hmm' hp), ?_⟩
@@ -206,14 +225,14 @@ private theorem truncCarrier_mono (S : Submodule R M) : Monotone (truncCarrier M
     exact zero_mem S
   · exact hx.2
 
-/-- The homogeneous components of an element of `truncCarrier M m S` lie in it. -/
+/-- The homogeneous components of an element of {lean}`truncCarrier M m S` lie in it. -/
 private theorem decompose_mem_truncCarrier {m : ℤ} {S : Submodule R M} {x : M}
     (hx : x ∈ truncCarrier M m S) (q : ℤ) : (decompose M.grading x q : M) ∈ truncCarrier M m S := by
   rw [mem_truncCarrier_iff_of_mem (SetLike.coe_mem _)]
   exact ⟨hx.1 q, fun hq ↦ hq ▸ hx.2⟩
 
-/-- `truncCarrier M m S` is stable under the differential when `S` lies between the coboundaries
-and the cycles. -/
+/-- {lean}`truncCarrier M m S` is stable under the differential when {lean}`S` lies between the
+coboundaries and the cycles. -/
 private theorem differential_mem_truncCarrier {m : ℤ} {S : Submodule R M}
     (hBS : LinearMap.range M.differential ≤ S) (hSZ : S ≤ LinearMap.ker M.differential) {x : M}
     (hx : x ∈ truncCarrier M m S) : M.differential x ∈ truncCarrier M m S := by
@@ -229,8 +248,8 @@ private theorem differential_mem_truncCarrier {m : ℤ} {S : Submodule R M}
   · rw [hq.1 hlt, map_zero]
   · exact hSZ (hq.2 rfl)
 
-/-- `truncCarrier M m S` is stable under the right action of the algebra as soon as homogeneous
-algebra elements send its homogeneous elements into it. -/
+/-- {lean}`truncCarrier M m S` is stable under the right action of the algebra as soon as
+homogeneous algebra elements send its homogeneous elements into it. -/
 private theorem op_smul_mem_truncCarrier {m : ℤ} {S : Submodule R M}
     (hS : ∀ {e p : ℤ} {a : A} {y : M}, a ∈ 𝒜 e → y ∈ M.grading p → y ∈ truncCarrier M m S →
       op a • y ∈ truncCarrier M m S)
@@ -244,7 +263,7 @@ private theorem op_smul_mem_truncCarrier {m : ℤ} {S : Submodule R M}
   exact hS (SetLike.coe_mem _) (SetLike.coe_mem _) (decompose_mem_truncCarrier hx q)
 
 variable (M) in
-/-- `truncCarrier M m S` as a right submodule, when it is stable under the right action of
+/-- {lean}`truncCarrier M m S` as a right submodule, when it is stable under the right action of
 homogeneous algebra elements on its homogeneous elements. -/
 private def truncSubmodule (m : ℤ) (S : Submodule R M)
     (hS : ∀ {e p : ℤ} {a : A} {y : M}, a ∈ 𝒜 e → y ∈ M.grading p → y ∈ truncCarrier M m S →
@@ -264,8 +283,8 @@ private theorem op_smul_eq_zero_of_pos {e : ℤ} {a : A} (ha : a ∈ 𝒜 e) (he
   rw [h𝒜 e he, Submodule.mem_bot] at ha
   rw [ha, op_zero, zero_smul]
 
-/-- A homogeneous algebra element acting on a homogeneous element of `τ^{≤ m}` gives an element
-of `τ^{≤ m}`. -/
+/-- A homogeneous algebra element acting on a homogeneous element of $`\tau^{\le m}` gives an
+element of $`\tau^{\le m}`. -/
 private theorem op_smul_mem_truncCarrier_ker_of_mem {m e p : ℤ} {a : A} (ha : a ∈ 𝒜 e) {y : M}
     (hy : y ∈ M.grading p) (hyτ : y ∈ truncCarrier M m (LinearMap.ker M.differential)) :
     op a • y ∈ truncCarrier M m (LinearMap.ker M.differential) := by
@@ -287,46 +306,46 @@ private theorem op_smul_mem_truncCarrier_ker_of_mem {m e p : ℤ} {a : A} (ha : 
 
 end Carrier
 
-/-- The elements of the canonical truncation `τ^{≤ m} M` of a DG right module over a
-nonpositively graded DG algebra, as a right submodule: those whose components of degree above `m`
-vanish and whose component of degree `m` is a cycle. -/
+/-- The elements of the canonical truncation $`\tau^{\le m} M` of a DG right module over a
+nonpositively graded DG algebra, as a right submodule: those whose components of degree above
+{lean}`m` vanish and whose component of degree {lean}`m` is a cycle. -/
 def truncLESubmodule (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) (m : ℤ) : Submodule Aᵐᵒᵖ M :=
   truncSubmodule M m (LinearMap.ker M.differential) fun ha hy hyτ ↦
     op_smul_mem_truncCarrier_ker_of_mem h𝒜 ha hy hyτ
 
 variable {M} {h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥}
 
-/-- Membership in `τ^{≤ m} M`: the components of degree above `m` vanish and the component of
-degree `m` is a cycle. -/
+/-- Membership in $`\tau^{\le m} M`: the components of degree above {lean}`m` vanish and the
+component of degree {lean}`m` is a cycle. -/
 theorem mem_truncLESubmodule {m : ℤ} {x : M} :
     x ∈ M.truncLESubmodule h𝒜 m ↔ (∀ p, m < p → (decompose M.grading x p : M) = 0) ∧
       M.differential (decompose M.grading x m : M) = 0 :=
   Iff.rfl
 
-/-- A homogeneous element of degree `p` lies in `τ^{≤ m} M` exactly when it vanishes if `m < p`
-and is a cycle if `p = m`. -/
+/-- A homogeneous element of degree {lean}`p` lies in $`\tau^{\le m} M` exactly when it vanishes if
+$`m < p` and is a cycle if $`p = m`. -/
 theorem mem_truncLESubmodule_iff_of_mem {m p : ℤ} {y : M} (hy : y ∈ M.grading p) :
     y ∈ M.truncLESubmodule h𝒜 m ↔ (m < p → y = 0) ∧ (p = m → M.differential y = 0) :=
   mem_truncCarrier_iff_of_mem hy
 
-/-- Every homogeneous element of degree `p < m` lies in `τ^{≤ m} M`. -/
+/-- Every homogeneous element of degree $`p < m` lies in $`\tau^{\le m} M`. -/
 theorem mem_truncLESubmodule_of_lt {m p : ℤ} {y : M} (hy : y ∈ M.grading p) (hpm : p < m) :
     y ∈ M.truncLESubmodule h𝒜 m :=
   (mem_truncLESubmodule_iff_of_mem hy).2
     ⟨fun h ↦ absurd h (by omega), fun h ↦ absurd h (by omega)⟩
 
-/-- Every cycle of degree `m` lies in `τ^{≤ m} M`. -/
+/-- Every cycle of degree {lean}`m` lies in $`\tau^{\le m} M`. -/
 theorem mem_truncLESubmodule_of_differential_eq_zero {m : ℤ} {y : M} (hy : y ∈ M.grading m)
     (hdy : M.differential y = 0) : y ∈ M.truncLESubmodule h𝒜 m :=
   (mem_truncLESubmodule_iff_of_mem hy).2 ⟨fun h ↦ absurd h (lt_irrefl m), fun _ ↦ hdy⟩
 
 variable (M h𝒜) in
-/-- `τ^{≤ m} M` is homogeneous: the homogeneous components of its elements lie in it. -/
+/-- $`\tau^{\le m} M` is homogeneous: the homogeneous components of its elements lie in it. -/
 theorem isHomogeneous_truncLESubmodule (m : ℤ) :
     (M.truncLESubmodule h𝒜 m).IsHomogeneous M.grading :=
   fun q _ hx ↦ decompose_mem_truncCarrier hx q
 
-/-- The differential of an element of `τ^{≤ m} M` lies in `τ^{≤ m} M`. -/
+/-- The differential of an element of $`\tau^{\le m} M` lies in $`\tau^{\le m} M`. -/
 theorem differential_mem_truncLESubmodule {m : ℤ} {x : M} (hx : x ∈ M.truncLESubmodule h𝒜 m) :
     M.differential x ∈ M.truncLESubmodule h𝒜 m :=
   differential_mem_truncCarrier M.isDGRightModule.range_le_ker le_rfl hx
@@ -335,7 +354,7 @@ theorem differential_mem_truncLESubmodule {m : ℤ} {x : M} (hx : x ∈ M.truncL
 theorem truncLESubmodule_mono : Monotone (M.truncLESubmodule h𝒜) :=
   fun _ _ hmm' _ hx ↦ truncCarrier_mono _ hmm' hx
 
-/-- Every element of `M` lies in some truncation `τ^{≤ m} M`. -/
+/-- Every element of {lean}`M` lies in some truncation $`\tau^{\le m} M`. -/
 theorem exists_mem_truncLESubmodule (x : M) : ∃ m, x ∈ M.truncLESubmodule h𝒜 m := by
   classical
   obtain ⟨b, hb⟩ := (decompose M.grading x).support.bddAbove
@@ -345,8 +364,8 @@ theorem exists_mem_truncLESubmodule (x : M) : ∃ m, x ∈ M.truncLESubmodule h�
   exact ⟨b + 1, mem_truncLESubmodule.2
     ⟨fun p hp ↦ hzero p (by omega), by rw [hzero (b + 1) (by omega), map_zero]⟩⟩
 
-/-- Every finite set of elements of `M` lies in one truncation `τ^{≤ m} M`: the truncations form a
-directed family exhausting `M`. -/
+/-- Every finite set of elements of {lean}`M` lies in one truncation $`\tau^{\le m} M`: the
+truncations form a directed family exhausting {lean}`M`. -/
 theorem exists_forall_mem_truncLESubmodule (s : Finset M) :
     ∃ m, ∀ x ∈ s, x ∈ M.truncLESubmodule h𝒜 m := by
   classical
@@ -354,7 +373,7 @@ theorem exists_forall_mem_truncLESubmodule (s : Finset M) :
   obtain ⟨b, hb⟩ := (s.image k).bddAbove
   exact ⟨b, fun x hx ↦ truncLESubmodule_mono (hb (Finset.mem_image_of_mem k hx)) (hk x)⟩
 
-/-- **The truncations exhaust the module.** -/
+/-- *The truncations exhaust the module.* -/
 theorem iSup_truncLESubmodule : ⨆ m, M.truncLESubmodule h𝒜 m = ⊤ :=
   eq_top_iff.2 fun x _ ↦ by
     obtain ⟨m, hm⟩ := exists_mem_truncLESubmodule (h𝒜 := h𝒜) x
@@ -364,11 +383,11 @@ theorem iSup_truncLESubmodule : ⨆ m, M.truncLESubmodule h𝒜 m = ⊤ :=
 
 variable (M h𝒜)
 
-/-- The grading of `τ^{≤ m} M`, inherited from `M`. -/
+/-- The grading of $`\tau^{\le m} M`, inherited from {lean}`M`. -/
 private def truncLEGrading (m : ℤ) (p : ℤ) : Submodule R (M.truncLESubmodule h𝒜 m) :=
   (M.grading p).comap ((M.truncLESubmodule h𝒜 m).subtype.restrictScalars R)
 
-/-- The differential of `τ^{≤ m} M`, the restriction of the differential of `M`. -/
+/-- The differential of $`\tau^{\le m} M`, the restriction of the differential of {lean}`M`. -/
 private def truncLEDifferential (m : ℤ) :
     M.truncLESubmodule h𝒜 m →ₗ[R] M.truncLESubmodule h𝒜 m :=
   (M.differential.comp ((M.truncLESubmodule h𝒜 m).subtype.restrictScalars R)).codRestrict
@@ -387,9 +406,10 @@ private instance (m : ℤ) :
       (truncLEGrading M h𝒜 m) where
   smul_mem {_ _ _ _} ha hx := M.gradedSMul.smul_mem ha hx
 
-/-- **The canonical truncation** `τ^{≤ m} M` of a DG right module over a nonpositively graded DG
-algebra: the sub-DG module which is `M^p` in degrees `p < m`, the cycles of `M` in degree `m`, and
-`0` above. Its elements are those of `truncLESubmodule` through `truncLEEquiv`. -/
+/-- *The canonical truncation* $`\tau^{\le m} M` of a DG right module over a nonpositively graded DG
+algebra: the sub-DG module which is $`M^p` in degrees $`p < m`, the cycles of {lean}`M` in degree
+{lean}`m`, and $`0` above. Its elements are those of {name}`truncLESubmodule` through
+{forward}`truncLEEquiv`. -/
 noncomputable def truncLE (m : ℤ) : DGRightModuleCat.{uR, uA, uM} h where
   carrier := M.truncLESubmodule h𝒜 m
   grading := truncLEGrading M h𝒜 m
@@ -400,20 +420,21 @@ noncomputable def truncLE (m : ℤ) : DGRightModuleCat.{uR, uA, uM} h where
       sq_zero := fun x ↦ Subtype.ext (M.isDGRightModule.sq_zero x)
       leibniz := fun hx a ↦ Subtype.ext (M.isDGRightModule.leibniz hx a) }
 
-/-- The elements of `τ^{≤ m} M` are the elements of `truncLESubmodule`. Consumers use this
-equivalence rather than unfolding `truncLE`. -/
+/-- The elements of $`\tau^{\le m} M` are the elements of {name}`truncLESubmodule`. Consumers use
+this equivalence rather than unfolding {name}`truncLE`. -/
 noncomputable def truncLEEquiv (m : ℤ) : M.truncLE h𝒜 m ≃ₗ[Aᵐᵒᵖ] M.truncLESubmodule h𝒜 m :=
   LinearEquiv.refl Aᵐᵒᵖ (M.truncLESubmodule h𝒜 m)
 
 variable {M h𝒜}
 
-/-- An element of `τ^{≤ m} M` has degree `p` exactly when it has degree `p` in `M`. -/
+/-- An element of $`\tau^{\le m} M` has degree {lean}`p` exactly when it has degree {lean}`p` in
+{lean}`M`. -/
 @[simp]
 theorem mem_truncLE_grading {m p : ℤ} {x : M.truncLE h𝒜 m} :
     x ∈ (M.truncLE h𝒜 m).grading p ↔ (M.truncLEEquiv h𝒜 m x : M) ∈ M.grading p :=
   Iff.rfl
 
-/-- The differential of `τ^{≤ m} M` is the differential of `M`. -/
+/-- The differential of $`\tau^{\le m} M` is the differential of {lean}`M`. -/
 @[simp]
 theorem coe_truncLEEquiv_differential {m : ℤ} (x : M.truncLE h𝒜 m) :
     (M.truncLEEquiv h𝒜 m ((M.truncLE h𝒜 m).differential x) : M) =
@@ -422,7 +443,7 @@ theorem coe_truncLEEquiv_differential {m : ℤ} (x : M.truncLE h𝒜 m) :
 
 variable (M h𝒜)
 
-/-- The inclusion `τ^{≤ m} M ⟶ M` of the canonical truncation. -/
+/-- The inclusion $`\tau^{\le m} M \longrightarrow M` of the canonical truncation. -/
 noncomputable def ιTruncLE (m : ℤ) : M.truncLE h𝒜 m ⟶ M where
   toLinearMap := (M.truncLESubmodule h𝒜 m).subtype ∘ₗ (M.truncLEEquiv h𝒜 m).toLinearMap
   map_mem' hx := hx
@@ -440,7 +461,7 @@ theorem ιTruncLE_apply {m : ℤ} (x : M.truncLE h𝒜 m) :
 theorem ιTruncLE_injective (m : ℤ) : Function.Injective (M.ιTruncLE h𝒜 m) :=
   Subtype.val_injective.comp (M.truncLEEquiv h𝒜 m).injective
 
-/-- The image of the inclusion of `τ^{≤ m} M` is `truncLESubmodule`. -/
+/-- The image of the inclusion of $`\tau^{\le m} M` is {name}`truncLESubmodule`. -/
 @[simp]
 theorem range_ιTruncLE (m : ℤ) :
     Set.range (M.ιTruncLE h𝒜 m) = M.truncLESubmodule h𝒜 m := by
@@ -449,8 +470,9 @@ theorem range_ιTruncLE (m : ℤ) :
   rintro ⟨y, rfl⟩
   exact (M.truncLEEquiv h𝒜 m y).property
 
-/-- Every finite set of elements of `M` lies in the image of one inclusion `τ^{≤ m} M ⟶ M`: the
-inclusions of the truncations form a directed family exhausting `M`. -/
+/-- Every finite set of elements of {lean}`M` lies in the image of one inclusion
+$`\tau^{\le m} M \longrightarrow M`: the inclusions of the truncations form a directed family
+exhausting {lean}`M`. -/
 theorem exists_forall_mem_range_ιTruncLE (s : Finset M) :
     ∃ m, ∀ x ∈ s, x ∈ Set.range (M.ιTruncLE h𝒜 m) :=
   (M.exists_forall_mem_truncLESubmodule (h𝒜 := h𝒜) s).imp fun _ hk x hx ↦ by
@@ -458,7 +480,8 @@ theorem exists_forall_mem_range_ιTruncLE (s : Finset M) :
     exact hk x hx
 
 variable (M h𝒜) in
-/-- The inclusion `τ^{≤ m} M ⟶ τ^{≤ m'} M` of truncations for `m ≤ m'`. -/
+/-- The inclusion $`\tau^{\le m} M \longrightarrow \tau^{\le m'} M` of truncations for $`m \le m'`.
+-/
 noncomputable def truncLEInclusion {m m' : ℤ} (hmm' : m ≤ m') :
     M.truncLE h𝒜 m ⟶ M.truncLE h𝒜 m' where
   toLinearMap := (M.truncLEEquiv h𝒜 m').symm.toLinearMap ∘ₗ
@@ -472,7 +495,7 @@ theorem coe_truncLEEquiv_truncLEInclusion {m m' : ℤ} (hmm' : m ≤ m') (x : M.
     (M.truncLEEquiv h𝒜 m' (M.truncLEInclusion h𝒜 hmm' x) : M) = M.truncLEEquiv h𝒜 m x :=
   (rfl)
 
-/-- The inclusions of truncations are compatible with the inclusions into `M`. -/
+/-- The inclusions of truncations are compatible with the inclusions into {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem truncLEInclusion_ιTruncLE {m m' : ℤ} (hmm' : m ≤ m') :
     M.truncLEInclusion h𝒜 hmm' ≫ M.ιTruncLE h𝒜 m' = M.ιTruncLE h𝒜 m :=
@@ -492,22 +515,24 @@ theorem truncLEInclusion_comp_truncLEInclusion {m m' m'' : ℤ} (hmm' : m ≤ m'
       M.truncLEInclusion h𝒜 (hmm'.trans hm'm'') :=
   hom_ext fun _ ↦ by rw [comp_apply]; rfl
 
-/-- **The truncation `τ^{≤ m} M` vanishes above the truncation degree.** -/
+/-- *The truncation $`\tau^{\le m} M` vanishes above the truncation degree.* -/
 theorem truncLE_grading_eq_bot {m p : ℤ} (hp : m < p) : (M.truncLE h𝒜 m).grading p = ⊥ := by
   refine eq_bot_iff.2 fun x hx ↦ (Submodule.mem_bot R).2 ?_
   rw [mem_truncLE_grading] at hx
   have hx0 := ((mem_truncLESubmodule_iff_of_mem hx).1 (M.truncLEEquiv h𝒜 m x).property).1 hp
   exact (M.truncLEEquiv h𝒜 m).injective (Subtype.ext (by simpa using hx0))
 
-/-- The terms of the underlying complex of `τ^{≤ m} M` above the truncation degree are zero. -/
+/-- The terms of the underlying complex of $`\tau^{\le m} M` above the truncation degree are zero.
+-/
 theorem subsingleton_truncLE_toCochainComplex_X {m p : ℤ} (hp : m < p) :
     Subsingleton ((M.truncLE h𝒜 m).toCochainComplex.X p) :=
   subsingleton_gradedCochainComplex_X (truncLE_grading_eq_bot hp)
 
 /-! ### Cohomology of the truncation -/
 
-/-- **The truncation is injective on cohomology.** A cycle of `τ^{≤ m} M` that bounds in `M`
-already bounds in `τ^{≤ m} M`: keep the components of degree below `m` of a primitive. -/
+/-- *The truncation is injective on cohomology.* A cycle of $`\tau^{\le m} M` that bounds in
+{lean}`M` already bounds in $`\tau^{\le m} M`: keep the components of degree below {lean}`m` of a
+primitive. -/
 theorem injective_cohomologyMap_ιTruncLE (m : ℤ) :
     Function.Injective (DGRightModuleHom.cohomologyMap (M.ιTruncLE h𝒜 m)) := by
   classical
@@ -536,10 +561,10 @@ theorem injective_cohomologyMap_ιTruncLE (m : ℤ) :
     ← Finset.sum_filter_add_sum_filter_not _ (· < m)]
   rw [Finset.sum_eq_zero fun q hq ↦ hcyc q (Finset.mem_filter.1 hq).2, add_zero, map_sum]
 
-/-- **In degrees `p ≤ m` the truncation is surjective on cohomology.** Every class of degree
-`p ≤ m` of `M` is the image of a class of degree `p` of `τ^{≤ m} M`: its representing cycles lie
-in the truncation. Together with `injective_cohomologyMap_ιTruncLE` this gives
-`H^p(τ^{≤ m} M) ≅ H^p(M)` for `p ≤ m`. -/
+/-- *In degrees $`p \le m` the truncation is surjective on cohomology.* Every class of degree
+$`p \le m` of {lean}`M` is the image of a class of degree {lean}`p` of $`\tau^{\le m} M`: its
+representing cycles lie in the truncation. Together with {name}`injective_cohomologyMap_ιTruncLE`
+this gives $`H^p(\tau^{\le m} M) \cong H^p(M)` for $`p \le m`. -/
 theorem exists_cohomologyMap_ιTruncLE_eq {m p : ℤ} (hp : p ≤ m)
     {x : M.isDGRightModule.Cohomology} (hx : x ∈ M.isDGRightModule.cohomologyGrading p) :
     ∃ y ∈ (M.truncLE h𝒜 m).isDGRightModule.cohomologyGrading p,
@@ -564,14 +589,14 @@ theorem exists_cohomologyMap_ιTruncLE_eq {m p : ℤ} (hp : p ≤ m)
     exact Subtype.ext (by rw [DGRightModuleHom.cyclesMap_apply_coe, ιTruncLE_apply,
       LinearEquiv.apply_symm_apply])
 
-/-- **The cohomology of the truncation vanishes above the truncation degree.** -/
+/-- *The cohomology of the truncation vanishes above the truncation degree.* -/
 theorem cohomologyGrading_truncLE_eq_bot {m p : ℤ} (hp : m < p) :
     (M.truncLE h𝒜 m).isDGRightModule.cohomologyGrading p = ⊥ :=
   (M.truncLE h𝒜 m).isDGRightModule.cohomologyGrading_eq_bot_of_grading_eq_bot
     (truncLE_grading_eq_bot hp)
 
-/-- **The truncation is a quasi-isomorphism when the cohomology of `M` vanishes above the
-truncation degree.** -/
+/-- *The truncation is a quasi-isomorphism when the cohomology of {lean}`M` vanishes above the
+truncation degree.* -/
 theorem isQuasiIso_ιTruncLE {m : ℤ}
     (hM : ∀ p, m < p → M.isDGRightModule.cohomologyGrading p = ⊥) :
     IsQuasiIso (M.ιTruncLE h𝒜 m) := by
@@ -590,7 +615,7 @@ section Functoriality
 
 variable {N P : DGRightModuleCat.{uR, uA, uM} h}
 
-/-- A morphism of DG right modules carries `τ^{≤ m} M` into `τ^{≤ m} N`. -/
+/-- A morphism of DG right modules carries $`\tau^{\le m} M` into $`\tau^{\le m} N`. -/
 theorem map_mem_truncLESubmodule (f : M ⟶ N) {m : ℤ} {x : M}
     (hx : x ∈ M.truncLESubmodule h𝒜 m) : f x ∈ N.truncLESubmodule h𝒜 m := by
   rw [mem_truncLESubmodule] at hx ⊢
@@ -599,8 +624,9 @@ theorem map_mem_truncLESubmodule (f : M ⟶ N) {m : ℤ} {x : M}
   · rw [← map_decompose, map_d, hx.2, map_zero]
 
 variable (h𝒜) in
-/-- **The truncation of a morphism** `τ^{≤ m} f : τ^{≤ m} M ⟶ τ^{≤ m} N`, the restriction of a
-morphism of DG right modules to the canonical truncations. -/
+/-- *The truncation of a morphism*
+$`\tau^{\le m} f : \tau^{\le m} M \longrightarrow \tau^{\le m} N`, the restriction of a morphism of
+DG right modules to the canonical truncations. -/
 noncomputable def truncLEMap (f : M ⟶ N) (m : ℤ) : M.truncLE h𝒜 m ⟶ N.truncLE h𝒜 m where
   toLinearMap := (N.truncLEEquiv h𝒜 m).symm.toLinearMap ∘ₗ
     f.toLinearMap.restrict (fun _ hx ↦ map_mem_truncLESubmodule f hx) ∘ₗ
@@ -635,8 +661,8 @@ theorem truncLEMap_comp (f : M ⟶ N) (g : N ⟶ P) (m : ℤ) :
     rw [comp_apply, coe_truncLEEquiv_truncLEMap, coe_truncLEEquiv_truncLEMap,
       coe_truncLEEquiv_truncLEMap, comp_apply]
 
-/-- **The truncation preserves quasi-isomorphisms**: `H^p(τ^{≤ m} M)` is `H^p(M)` for `p ≤ m`
-and `0` above. -/
+/-- *The truncation preserves quasi-isomorphisms*: $`H^p(\tau^{\le m} M)` is $`H^p(M)` for
+$`p \le m` and $`0` above. -/
 theorem isQuasiIso_truncLEMap {f : M ⟶ N} (hf : IsQuasiIso f) (m : ℤ) :
     IsQuasiIso (truncLEMap h𝒜 f m) := by
   have hcomm (y : (M.truncLE h𝒜 m).isDGRightModule.Cohomology) :
@@ -668,7 +694,7 @@ theorem isQuasiIso_truncLEMap {f : M ⟶ N} (hf : IsQuasiIso f) (m : ℤ) :
     exact ⟨0, map_zero _⟩
 
 variable (h h𝒜) in
-/-- **The canonical truncation `τ^{≤ m}` as a functor** on DG right modules over a nonpositively
+/-- *The canonical truncation $`\tau^{\le m}` as a functor* on DG right modules over a nonpositively
 graded DG algebra. -/
 -- Exposed so that the values of the functor are the truncations by definition downstream.
 @[expose] noncomputable def truncLEFunctor (m : ℤ) :
@@ -688,7 +714,8 @@ theorem truncLEFunctor_map (f : M ⟶ N) (m : ℤ) :
   (rfl)
 
 variable (h h𝒜) in
-/-- The inclusions `τ^{≤ m} M ⟶ M` of the canonical truncations, natural in `M`. -/
+/-- The inclusions $`\tau^{\le m} M \longrightarrow M` of the canonical truncations, natural in
+$`M`. -/
 -- Exposed so that the components are the inclusions by definition downstream.
 @[expose] noncomputable def ιTruncLENatTrans (m : ℤ) : truncLEFunctor h h𝒜 m ⟶ 𝟭 _ where
   app M := M.ιTruncLE h𝒜 m
@@ -700,8 +727,8 @@ theorem ιTruncLENatTrans_app (m : ℤ) : (ιTruncLENatTrans h h𝒜 m).app M = 
 
 end Functoriality
 
-/-- **A module concentrated in degrees `≤ m` is its own truncation**: the inclusion of
-`τ^{≤ m} M` is an isomorphism. -/
+/-- *A module concentrated in degrees $`\le m` is its own truncation*: the inclusion of
+$`\tau^{\le m} M` is an isomorphism. -/
 theorem isIso_ιTruncLE_of_grading_eq_bot {m : ℤ} (hm : ∀ p, m < p → M.grading p = ⊥) :
     IsIso (M.ιTruncLE h𝒜 m) := by
   have hzero (x : M) {p : ℤ} (hp : m < p) : (decompose M.grading x p : M) = 0 :=
@@ -717,15 +744,17 @@ theorem isIso_ιTruncLE_of_grading_eq_bot {m : ℤ} (hm : ∀ p, m < p → M.gra
 
 /-! ### Truncations of modules with zero differential -/
 
-/-- The truncation `τ^{≤ m} M` of a module `M` with zero differential has zero differential. -/
+/-- The truncation $`\tau^{\le m} M` of a module {lean}`M` with zero differential has zero
+differential. -/
 theorem truncLE_differential_eq_zero (hM : M.differential = 0) (m : ℤ) :
     (M.truncLE h𝒜 m).differential = 0 :=
   LinearMap.ext fun x ↦ (M.truncLEEquiv h𝒜 m).injective <| Subtype.ext <| by
     rw [coe_truncLEEquiv_differential, LinearMap.zero_apply, map_zero, ZeroMemClass.coe_zero]
     exact LinearMap.congr_fun hM _
 
-/-- **For a module `M` with zero differential, the inclusion of `τ^{≤ m} M` is bijective in degrees
-`p ≤ m`**: every element of degree `p ≤ m` is a cycle, so it lies in the truncation. -/
+/-- *For a module {lean}`M` with zero differential, the inclusion of $`\tau^{\le m} M` is bijective
+in degrees $`p \le m`*: every element of degree $`p \le m` is a cycle, so it lies in the truncation.
+-/
 theorem bijective_toCochainMap_ιTruncLE_f (hM : M.differential = 0) {m p : ℤ} (hp : p ≤ m) :
     Function.Bijective ((toCochainMap (M.ιTruncLE h𝒜 m)).f p).hom := by
   refine ⟨fun x y hxy ↦ ?_, fun y ↦ ?_⟩
@@ -743,18 +772,19 @@ theorem bijective_toCochainMap_ιTruncLE_f (hM : M.differential = 0) {m p : ℤ}
 
 /-! ### Functors determined by the truncations -/
 
-/-- **Natural transformations which are isomorphisms on modules with cohomology bounded above are
-isomorphisms.** Let `α : F ⟶ G` be a natural transformation between functors from DG right modules
-over a nonpositively graded DG algebra to modules, which is an isomorphism on every DG right module
-whose cohomology vanishes above some degree. Let `M` be a DG right module such that every element of
-`F M` and of `G M` comes from some truncation `τ^{≤ k} M`, and every element of `G (τ^{≤ k} M)`
-vanishing in `G M` already vanishes in some `G (τ^{≤ k'} M)`. Then `α` is an isomorphism on `M`.
+/-- *Natural transformations which are isomorphisms on modules with cohomology bounded above are
+isomorphisms.* Let $`\alpha : F \longrightarrow G` be a natural transformation between functors from
+DG right modules over a nonpositively graded DG algebra to modules, which is an isomorphism on every
+DG right module whose cohomology vanishes above some degree. Let {lean}`M` be a DG right module such
+that every element of {lean}`F.obj M` and of {lean}`G.obj M` comes from some truncation
+$`\tau^{\le k} M`, and every element of $`G (\tau^{\le k} M)` vanishing in {lean}`G.obj M` already
+vanishes in some $`G (\tau^{\le k'} M)`. Then {lean}`α` is an isomorphism on {lean}`M`.
 
-The two conditions on `G` say that `G M` is the directed colimit of the `G (τ^{≤ k} M)`, the first
-condition on `F` that `F M` is a quotient of it. They hold for homology of twisted complexes and
-its direct limits along continuation maps, since the truncations exhaust `M`. This is how a
-comparison proved for coefficients with homology bounded below, through convergent spectral
-sequences, extends to arbitrary coefficients. -/
+The two conditions on {lean}`G` say that {lean}`G.obj M` is the directed colimit of the
+$`G (\tau^{\le k} M)`, the first condition on {lean}`F` that {lean}`F.obj M` is a quotient of it.
+They hold for homology of twisted complexes and its direct limits along continuation maps, since the
+truncations exhaust {lean}`M`. This is how a comparison proved for coefficients with homology
+bounded below, through convergent spectral sequences, extends to arbitrary coefficients. -/
 theorem isIso_app_of_forall_cohomologyGrading_eq_bot {R' : Type*} [Ring R']
     {F G : DGRightModuleCat.{uR, uA, uM} h ⥤ ModuleCat.{v} R'} (α : F ⟶ G)
     (hα : ∀ N : DGRightModuleCat.{uR, uA, uM} h,
@@ -785,8 +815,8 @@ theorem isIso_app_of_forall_cohomologyGrading_eq_bot {R' : Type*} [Ring R']
 
 section TruncGE
 
-/-- A homogeneous algebra element acting on a homogeneous element killed by `τ^{≥ m}` gives an
-element killed by `τ^{≥ m}`. -/
+/-- A homogeneous algebra element acting on a homogeneous element killed by $`\tau^{\ge m}` gives an
+element killed by $`\tau^{\ge m}`. -/
 private theorem op_smul_mem_truncCarrier_range_of_mem (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
     {m e p : ℤ} {a : A} (ha : a ∈ 𝒜 e) {y : M} (hy : y ∈ M.grading p)
     (hyK : y ∈ truncCarrier M m (LinearMap.range M.differential)) :
@@ -808,44 +838,44 @@ private theorem op_smul_mem_truncCarrier_range_of_mem (h𝒜 : ∀ n, 0 < n → 
     (h.map_eq_zero_of_mem_of_eq_bot ha (h𝒜 _ one_pos))⟩
 
 variable (M) in
-/-- The kernel of the quotient truncation `τ^{≥ m} M` of a DG right module over a nonpositively
-graded DG algebra, as a right submodule: the elements whose components of degree above `m` vanish
-and whose component of degree `m` is a coboundary. It is `M^p` in degrees `p < m`, the coboundaries
-`B^m(M)` in degree `m` and `0` above. -/
+/-- The kernel of the quotient truncation $`\tau^{\ge m} M` of a DG right module over a
+nonpositively graded DG algebra, as a right submodule: the elements whose components of degree above
+{lean}`m` vanish and whose component of degree {lean}`m` is a coboundary. It is $`M^p` in degrees
+$`p < m`, the coboundaries $`B^m(M)` in degree {lean}`m` and $`0` above. -/
 def truncGEKer (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) (m : ℤ) : Submodule Aᵐᵒᵖ M :=
   truncSubmodule M m (LinearMap.range M.differential) fun ha hy hyK ↦
     op_smul_mem_truncCarrier_range_of_mem h𝒜 ha hy hyK
 
-/-- Membership in the kernel of `τ^{≥ m} M`: the components of degree above `m` vanish and the
-component of degree `m` is a coboundary. -/
+/-- Membership in the kernel of $`\tau^{\ge m} M`: the components of degree above {lean}`m` vanish
+and the component of degree {lean}`m` is a coboundary. -/
 theorem mem_truncGEKer {m : ℤ} {x : M} :
     x ∈ M.truncGEKer h𝒜 m ↔ (∀ p, m < p → (decompose M.grading x p : M) = 0) ∧
       (decompose M.grading x m : M) ∈ LinearMap.range M.differential :=
   Iff.rfl
 
-/-- A homogeneous element of degree `p` lies in the kernel of `τ^{≥ m} M` exactly when it vanishes
-if `m < p` and is a coboundary if `p = m`. -/
+/-- A homogeneous element of degree {lean}`p` lies in the kernel of $`\tau^{\ge m} M` exactly when
+it vanishes if $`m < p` and is a coboundary if $`p = m`. -/
 theorem mem_truncGEKer_iff_of_mem {m p : ℤ} {y : M} (hy : y ∈ M.grading p) :
     y ∈ M.truncGEKer h𝒜 m ↔ (m < p → y = 0) ∧ (p = m → y ∈ LinearMap.range M.differential) :=
   mem_truncCarrier_iff_of_mem hy
 
-/-- Every homogeneous element of degree `p < m` lies in the kernel of `τ^{≥ m} M`. -/
+/-- Every homogeneous element of degree $`p < m` lies in the kernel of $`\tau^{\ge m} M`. -/
 theorem mem_truncGEKer_of_lt {m p : ℤ} {y : M} (hy : y ∈ M.grading p) (hpm : p < m) :
     y ∈ M.truncGEKer h𝒜 m :=
   (mem_truncGEKer_iff_of_mem hy).2 ⟨fun h ↦ absurd h (by omega), fun h ↦ absurd h (by omega)⟩
 
-/-- Every coboundary of degree `m` lies in the kernel of `τ^{≥ m} M`. -/
+/-- Every coboundary of degree {lean}`m` lies in the kernel of $`\tau^{\ge m} M`. -/
 theorem mem_truncGEKer_of_mem_range {m : ℤ} {y : M} (hy : y ∈ M.grading m)
     (hdy : y ∈ LinearMap.range M.differential) : y ∈ M.truncGEKer h𝒜 m :=
   (mem_truncGEKer_iff_of_mem hy).2 ⟨fun h ↦ absurd h (lt_irrefl m), fun _ ↦ hdy⟩
 
 variable (M h𝒜) in
-/-- The kernel of `τ^{≥ m} M` is homogeneous: the homogeneous components of its elements lie in
-it. -/
+/-- The kernel of $`\tau^{\ge m} M` is homogeneous: the homogeneous components of its elements lie
+in it. -/
 theorem isHomogeneous_truncGEKer (m : ℤ) : (M.truncGEKer h𝒜 m).IsHomogeneous M.grading :=
   fun q _ hx ↦ decompose_mem_truncCarrier hx q
 
-/-- The differential of an element of the kernel of `τ^{≥ m} M` lies in it. -/
+/-- The differential of an element of the kernel of $`\tau^{\ge m} M` lies in it. -/
 theorem differential_mem_truncGEKer {m : ℤ} {x : M} (hx : x ∈ M.truncGEKer h𝒜 m) :
     M.differential x ∈ M.truncGEKer h𝒜 m :=
   differential_mem_truncCarrier le_rfl M.isDGRightModule.range_le_ker hx
@@ -854,10 +884,10 @@ theorem differential_mem_truncGEKer {m : ℤ} {x : M} (hx : x ∈ M.truncGEKer h
 theorem truncGEKer_mono : Monotone (M.truncGEKer h𝒜) :=
   fun _ _ hmm' _ hx ↦ truncCarrier_mono _ hmm' hx
 
-/-- **A cycle in the kernel of `τ^{≥ m} M` is the differential of an element of the kernel**, when
-the cohomology of `M` vanishes below `m`: its components of degree below `m` are cycles, hence
-coboundaries of elements of degree below `m - 1`, and its component of degree `m` is a coboundary
-of an element of degree `m - 1`. -/
+/-- *A cycle in the kernel of $`\tau^{\ge m} M` is the differential of an element of the kernel*,
+when the cohomology of {lean}`M` vanishes below {lean}`m`: its components of degree below {lean}`m`
+are cycles, hence coboundaries of elements of degree below $`m - 1`, and its component of degree
+{lean}`m` is a coboundary of an element of degree $`m - 1`. -/
 theorem exists_mem_truncGEKer_differential_eq {m : ℤ}
     (hM : ∀ p < m, M.isDGRightModule.cohomologyGrading p = ⊥) {x : M}
     (hx : x ∈ M.truncGEKer h𝒜 m) (hdx : M.differential x = 0) :
@@ -886,20 +916,20 @@ theorem exists_mem_truncGEKer_differential_eq {m : ℤ}
 
 variable (M h𝒜)
 
-/-- The kernel of `τ^{≥ m} M` is homogeneous for the internal grading of `M`. -/
+/-- The kernel of $`\tau^{\ge m} M` is homogeneous for the internal grading of {lean}`M`. -/
 private theorem isHomogeneous_ofDecomposition_truncGEKer (m : ℤ) :
     DirectSum.SetLike.IsHomogeneous (InternalGrading.ofDecomposition M.grading).piece
       (M.truncGEKer h𝒜 m) := fun q x hx ↦ by
   rw [InternalGrading.coe_decompose_ofDecomposition_piece_apply]
   exact M.isHomogeneous_truncGEKer h𝒜 m q hx
 
-/-- The grading of `τ^{≥ m} M`: the image of the grading of `M` in the quotient. -/
+/-- The grading of $`\tau^{\ge m} M`: the image of the grading of {lean}`M` in the quotient. -/
 private noncomputable def truncGEInternalGrading (m : ℤ) :
     InternalGrading R (M ⧸ M.truncGEKer h𝒜 m) ℤ :=
   (InternalGrading.ofDecomposition M.grading).quotient (M.truncGEKer h𝒜 m)
     (isHomogeneous_ofDecomposition_truncGEKer M h𝒜 m)
 
-/-- The differential of `τ^{≥ m} M`, induced by the differential of `M`. -/
+/-- The differential of $`\tau^{\ge m} M`, induced by the differential of {lean}`M`. -/
 private noncomputable def truncGEDifferential (m : ℤ) :
     M ⧸ M.truncGEKer h𝒜 m →ₗ[R] M ⧸ M.truncGEKer h𝒜 m :=
   (Submodule.Quotient.restrictScalarsEquiv R (M.truncGEKer h𝒜 m)).conj
@@ -931,10 +961,10 @@ private instance (m : ℤ) :
     rw [← Submodule.Quotient.mk_smul]
     exact mk_mem_truncGEInternalGrading_piece M h𝒜 (M.gradedSMul.smul_mem ha hx)
 
-/-- **The quotient truncation** `τ^{≥ m} M` of a DG right module over a nonpositively graded DG
-algebra: the quotient DG module which is `0` in degrees `p < m`, the cokernel `M^m / B^m(M)` of the
-differential in degree `m`, and `M^p` above. Its elements are the images of the elements of `M`
-under `πTruncGE`. -/
+/-- *The quotient truncation* $`\tau^{\ge m} M` of a DG right module over a nonpositively graded DG
+algebra: the quotient DG module which is $`0` in degrees $`p < m`, the cokernel $`M^m / B^m(M)` of
+the differential in degree {lean}`m`, and $`M^p` above. Its elements are the images of the elements
+of {lean}`M` under {forward}`πTruncGE`. -/
 noncomputable def truncGE (m : ℤ) : DGRightModuleCat.{uR, uA, uM} h where
   carrier := M ⧸ M.truncGEKer h𝒜 m
   grading := (truncGEInternalGrading M h𝒜 m).piece
@@ -955,8 +985,9 @@ noncomputable def truncGE (m : ℤ) : DGRightModuleCat.{uR, uA, uM} h where
           M.isDGRightModule.leibniz hx a]
         simp [Units.smul_def] }
 
-/-- The elements of `τ^{≥ m} M` are the classes of elements of `M` modulo `truncGEKer`. Consumers
-use `πTruncGE` and its lemmas rather than this equivalence or the definition of `truncGE`. -/
+/-- The elements of $`\tau^{\ge m} M` are the classes of elements of {lean}`M` modulo
+{name}`truncGEKer`. Consumers use {forward}`πTruncGE` and its lemmas rather than this equivalence or
+the definition of {name}`truncGE`. -/
 private noncomputable def truncGEEquiv (m : ℤ) :
     M.truncGE h𝒜 m ≃ₗ[Aᵐᵒᵖ] M ⧸ M.truncGEKer h𝒜 m :=
   LinearEquiv.refl Aᵐᵒᵖ (M ⧸ M.truncGEKer h𝒜 m)
@@ -966,7 +997,7 @@ private theorem mem_truncGE_grading_iff_truncGEEquiv {m p : ℤ} {y : M.truncGE 
       truncGEEquiv M h𝒜 m y ∈ (truncGEInternalGrading M h𝒜 m).piece p :=
   Iff.rfl
 
-/-- The projection `M ⟶ τ^{≥ m} M` onto the quotient truncation. -/
+/-- The projection $`M \longrightarrow \tau^{\ge m} M` onto the quotient truncation. -/
 noncomputable def πTruncGE (m : ℤ) : M ⟶ M.truncGE h𝒜 m where
   toLinearMap := (truncGEEquiv M h𝒜 m).symm.toLinearMap ∘ₗ (M.truncGEKer h𝒜 m).mkQ
   map_mem' hx := mk_mem_truncGEInternalGrading_piece M h𝒜 hx
@@ -984,15 +1015,15 @@ theorem πTruncGE_surjective (m : ℤ) : Function.Surjective (M.πTruncGE h𝒜 
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ (truncGEEquiv M h𝒜 m y)
   exact ⟨x, (truncGEEquiv M h𝒜 m).injective (by rw [truncGEEquiv_πTruncGE, hx])⟩
 
-/-- **The kernel of the projection `M ⟶ τ^{≥ m} M` is `truncGEKer`.** -/
+/-- *The kernel of the projection $`M \longrightarrow \tau^{\ge m} M` is {name}`truncGEKer`.* -/
 @[simp]
 theorem πTruncGE_eq_zero_iff {m : ℤ} {x : M} :
     M.πTruncGE h𝒜 m x = 0 ↔ x ∈ M.truncGEKer h𝒜 m := by
   rw [← (truncGEEquiv M h𝒜 m).map_eq_zero_iff, truncGEEquiv_πTruncGE,
     Submodule.Quotient.mk_eq_zero]
 
-/-- An element of `τ^{≥ m} M` has degree `p` exactly when it is the image of an element of `M` of
-degree `p`. -/
+/-- An element of $`\tau^{\ge m} M` has degree {lean}`p` exactly when it is the image of an element
+of {lean}`M` of degree {lean}`p`. -/
 theorem mem_truncGE_grading_iff {m p : ℤ} {y : M.truncGE h𝒜 m} :
     y ∈ (M.truncGE h𝒜 m).grading p ↔ ∃ x ∈ M.grading p, M.πTruncGE h𝒜 m x = y := by
   rw [mem_truncGE_grading_iff_truncGEEquiv, mem_truncGEInternalGrading_piece_iff]
@@ -1008,7 +1039,7 @@ theorem decompose_πTruncGE {m : ℤ} (x : M) (p : ℤ) :
     (M.πTruncGE h𝒜 m).toLinearMap.toAddMonoidHom id Function.injective_id
     (fun _ _ hx ↦ (M.πTruncGE h𝒜 m).map_mem' hx) p x).symm
 
-/-- Two morphisms out of `τ^{≥ m} M` agree when they agree on the image of `M`. -/
+/-- Two morphisms out of $`\tau^{\ge m} M` agree when they agree on the image of {lean}`M`. -/
 @[ext]
 theorem truncGE_hom_ext {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ}
     {f g : M.truncGE h𝒜 m ⟶ N} (hfg : M.πTruncGE h𝒜 m ≫ f = M.πTruncGE h𝒜 m ≫ g) : f = g :=
@@ -1016,7 +1047,8 @@ theorem truncGE_hom_ext {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ}
     obtain ⟨x, rfl⟩ := πTruncGE_surjective m y
     rw [← comp_apply, hfg, comp_apply]
 
-/-- The linear map underlying `truncGEDesc` sends the image of an element of `M` to its image. -/
+/-- The linear map underlying {forward}`truncGEDesc` sends the image of an element of {lean}`M` to
+its image. -/
 private theorem liftQ_comp_truncGEEquiv_πTruncGE {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ}
     (f : M ⟶ N) (hf : ∀ x ∈ M.truncGEKer h𝒜 m, f x = 0) (x : M) :
     ((M.truncGEKer h𝒜 m).liftQ f.toLinearMap (fun x hx ↦ LinearMap.mem_ker.2 (hf x hx)) ∘ₗ
@@ -1025,8 +1057,8 @@ private theorem liftQ_comp_truncGEEquiv_πTruncGE {N : DGRightModuleCat.{uR, uA,
     Submodule.liftQ_apply]
 
 variable (M h𝒜) in
-/-- The morphism `τ^{≥ m} M ⟶ N` induced by a morphism `M ⟶ N` which kills the kernel of the
-quotient truncation. -/
+/-- The morphism $`\tau^{\ge m} M \longrightarrow N` induced by a morphism $`M \longrightarrow N`
+which kills the kernel of the quotient truncation. -/
 noncomputable def truncGEDesc {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ} (f : M ⟶ N)
     (hf : ∀ x ∈ M.truncGEKer h𝒜 m, f x = 0) : M.truncGE h𝒜 m ⟶ N where
   toLinearMap :=
@@ -1041,45 +1073,49 @@ noncomputable def truncGEDesc {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ} (f
     rw [map_d, liftQ_comp_truncGEEquiv_πTruncGE f hf, liftQ_comp_truncGEEquiv_πTruncGE f hf]
     exact f.map_d' x
 
-/-- The morphism induced on `τ^{≥ m} M` sends the image of an element of `M` to its image. -/
+/-- The morphism induced on $`\tau^{\ge m} M` sends the image of an element of {lean}`M` to its
+image. -/
 @[simp]
 theorem truncGEDesc_πTruncGE {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ} (f : M ⟶ N)
     (hf : ∀ x ∈ M.truncGEKer h𝒜 m, f x = 0) (x : M) :
     M.truncGEDesc h𝒜 f hf (M.πTruncGE h𝒜 m x) = f x :=
   liftQ_comp_truncGEEquiv_πTruncGE f hf x
 
-/-- **The universal property of the quotient truncation**: the morphism induced on `τ^{≥ m} M`
-composes with the projection `M ⟶ τ^{≥ m} M` to the original morphism. -/
+/-- *The universal property of the quotient truncation*: the morphism induced on $`\tau^{\ge m} M`
+composes with the projection $`M \longrightarrow \tau^{\ge m} M` to the original morphism. -/
 @[reassoc (attr := simp)]
 theorem πTruncGE_truncGEDesc {N : DGRightModuleCat.{uR, uA, uM} h} {m : ℤ} (f : M ⟶ N)
     (hf : ∀ x ∈ M.truncGEKer h𝒜 m, f x = 0) :
     M.πTruncGE h𝒜 m ≫ M.truncGEDesc h𝒜 f hf = f :=
   hom_ext fun x ↦ by rw [comp_apply, truncGEDesc_πTruncGE]
 
-/-- **The quotient truncation `τ^{≥ m} M` vanishes below the truncation degree.** -/
+/-- *The quotient truncation $`\tau^{\ge m} M` vanishes below the truncation degree.* -/
 theorem truncGE_grading_eq_bot {m p : ℤ} (hp : p < m) : (M.truncGE h𝒜 m).grading p = ⊥ := by
   refine eq_bot_iff.2 fun y hy ↦ (Submodule.mem_bot R).2 ?_
   obtain ⟨x, hx, rfl⟩ := mem_truncGE_grading_iff.1 hy
   exact πTruncGE_eq_zero_iff.2 (mem_truncGEKer_of_lt hx hp)
 
-/-- The terms of the underlying complex of `τ^{≥ m} M` below the truncation degree are zero. -/
+/-- The terms of the underlying complex of $`\tau^{\ge m} M` below the truncation degree are zero.
+-/
 theorem subsingleton_truncGE_toCochainComplex_X {m p : ℤ} (hp : p < m) :
     Subsingleton ((M.truncGE h𝒜 m).toCochainComplex.X p) :=
   subsingleton_gradedCochainComplex_X (truncGE_grading_eq_bot hp)
 
 variable (M h𝒜) in
-/-- The projection `τ^{≥ m} M ⟶ τ^{≥ m'} M` of quotient truncations for `m ≤ m'`. -/
+/-- The projection $`\tau^{\ge m} M \longrightarrow \tau^{\ge m'} M` of quotient truncations for
+$`m \le m'`. -/
 noncomputable def truncGEProjection {m m' : ℤ} (hmm' : m ≤ m') :
     M.truncGE h𝒜 m ⟶ M.truncGE h𝒜 m' :=
   M.truncGEDesc h𝒜 (M.πTruncGE h𝒜 m') fun _ hx ↦ πTruncGE_eq_zero_iff.2 (truncGEKer_mono hmm' hx)
 
-/-- The projection of quotient truncations sends the image of an element of `M` to its image. -/
+/-- The projection of quotient truncations sends the image of an element of {lean}`M` to its image.
+-/
 @[simp]
 theorem truncGEProjection_πTruncGE {m m' : ℤ} (hmm' : m ≤ m') (x : M) :
     M.truncGEProjection h𝒜 hmm' (M.πTruncGE h𝒜 m x) = M.πTruncGE h𝒜 m' x :=
   truncGEDesc_πTruncGE _ _ x
 
-/-- The projections of quotient truncations are compatible with the projections from `M`. -/
+/-- The projections of quotient truncations are compatible with the projections from {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem πTruncGE_truncGEProjection {m m' : ℤ} (hmm' : m ≤ m') :
     M.πTruncGE h𝒜 m ≫ M.truncGEProjection h𝒜 hmm' = M.πTruncGE h𝒜 m' :=
@@ -1102,15 +1138,15 @@ theorem truncGEProjection_comp_truncGEProjection {m m' m'' : ℤ} (hmm' : m ≤ 
 
 /-! ### Cohomology of the quotient truncation -/
 
-/-- **The cohomology of the quotient truncation vanishes below the truncation degree.** -/
+/-- *The cohomology of the quotient truncation vanishes below the truncation degree.* -/
 theorem cohomologyGrading_truncGE_eq_bot {m p : ℤ} (hp : p < m) :
     (M.truncGE h𝒜 m).isDGRightModule.cohomologyGrading p = ⊥ :=
   (M.truncGE h𝒜 m).isDGRightModule.cohomologyGrading_eq_bot_of_grading_eq_bot
     (truncGE_grading_eq_bot hp)
 
-/-- **In degrees `p ≥ m` the projection onto the quotient truncation is surjective on
-cohomology.** A representative in `M` of a cycle of `τ^{≥ m} M` of degree `p ≥ m` is a cycle,
-since its differential has degree `p + 1 > m` and lies in `truncGEKer`. -/
+/-- *In degrees $`p \ge m` the projection onto the quotient truncation is surjective on cohomology.*
+A representative in {lean}`M` of a cycle of $`\tau^{\ge m} M` of degree $`p \ge m` is a cycle, since
+its differential has degree $`p + 1 > m` and lies in {name}`truncGEKer`. -/
 theorem exists_cohomologyMap_πTruncGE_eq {m p : ℤ} (hp : m ≤ p)
     {x : (M.truncGE h𝒜 m).isDGRightModule.Cohomology}
     (hx : x ∈ (M.truncGE h𝒜 m).isDGRightModule.cohomologyGrading p) :
@@ -1129,10 +1165,11 @@ theorem exists_cohomologyMap_πTruncGE_eq {m p : ℤ} (hp : m ≤ p)
   rw [DGRightModuleHom.cohomologyMap_mk]
   exact congrArg _ (Subtype.ext (by rw [DGRightModuleHom.cyclesMap_apply_coe]; exact hwz))
 
-/-- **In degrees `p ≥ m` the projection onto the quotient truncation is injective on
-cohomology.** A cycle of `M` of degree `p ≥ m` whose image in `τ^{≥ m} M` bounds differs from a
-coboundary by an element of `truncGEKer` of degree `p`, which is a coboundary. Together with
-`exists_cohomologyMap_πTruncGE_eq` this gives `H^p(M) ≅ H^p(τ^{≥ m} M)` for `p ≥ m`. -/
+/-- *In degrees $`p \ge m` the projection onto the quotient truncation is injective on cohomology.*
+A cycle of {lean}`M` of degree $`p \ge m` whose image in $`\tau^{\ge m} M` bounds differs from a
+coboundary by an element of {name}`truncGEKer` of degree {lean}`p`, which is a coboundary. Together
+with {name}`exists_cohomologyMap_πTruncGE_eq` this gives $`H^p(M) \cong H^p(\tau^{\ge m} M)` for
+$`p \ge m`. -/
 theorem cohomologyMap_πTruncGE_eq_zero_iff {m p : ℤ} (hp : m ≤ p)
     {x : M.isDGRightModule.Cohomology} (hx : x ∈ M.isDGRightModule.cohomologyGrading p) :
     DGRightModuleHom.cohomologyMap (M.πTruncGE h𝒜 m) x = 0 ↔ x = 0 := by
@@ -1166,8 +1203,8 @@ theorem cohomologyMap_πTruncGE_eq_zero_iff {m p : ℤ} (hp : m ≤ p)
   obtain ⟨u, hu⟩ := hmem
   exact ⟨u + decompose M.grading y (p - 1), by rw [map_add, hu, sub_add_cancel]⟩
 
-/-- **The projection onto the quotient truncation is a quasi-isomorphism when the cohomology of `M`
-vanishes below the truncation degree.** -/
+/-- *The projection onto the quotient truncation is a quasi-isomorphism when the cohomology of
+{lean}`M` vanishes below the truncation degree.* -/
 theorem isQuasiIso_πTruncGE {m : ℤ}
     (hM : ∀ p < m, M.isDGRightModule.cohomologyGrading p = ⊥) :
     IsQuasiIso (M.πTruncGE h𝒜 m) := by
@@ -1189,44 +1226,46 @@ end TruncGE
 section StupidTrunc
 
 variable (M) in
-/-- The **stupid truncation** `σ^{≥ m} M` of a DG right module, as an `R`-submodule: the elements
-whose homogeneous components vanish in every degree below `m`. In the homological grading of
-chains, with `m = -k`, these are the elements of degree at most `k`. It is a subcomplex
-(`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`), but in general not a sub-DG
-module (`TauCeti.DGRightModuleCat.forall_op_smul_mem_stupidTruncGESubmodule_iff`). -/
+/-- The *stupid truncation* $`\sigma^{\ge m} M` of a DG right module, as an {lean}`R`-submodule: the
+elements whose homogeneous components vanish in every degree below {lean}`m`. In the homological
+grading of chains, with $`m = -k`, these are the elements of degree at most $`k`. It is a subcomplex
+({forward}`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`), but in general not a
+sub-DG module ({forward}`TauCeti.DGRightModuleCat.forall_op_smul_mem_stupidTruncGESubmodule_iff`).
+-/
 def stupidTruncGESubmodule (m : ℤ) : Submodule R M where
   carrier := {x | ∀ p < m, (decompose M.grading x p : M) = 0}
   add_mem' {x y} hx hy p hp := by simp [decompose_add, hx p hp, hy p hp]
   zero_mem' := by simp
   smul_mem' r x hx p hp := by simp [decompose_smul, DirectSum.smul_apply, hx p hp]
 
-/-- Membership in `σ^{≥ m} M`: the components of degree below `m` vanish. -/
+/-- Membership in $`\sigma^{\ge m} M`: the components of degree below {lean}`m` vanish. -/
 theorem mem_stupidTruncGESubmodule {m : ℤ} {x : M} :
     x ∈ M.stupidTruncGESubmodule m ↔ ∀ p < m, (decompose M.grading x p : M) = 0 :=
   Iff.rfl
 
-/-- A homogeneous element of degree at least `m` lies in the stupid truncation `σ^{≥ m} M`. -/
+/-- A homogeneous element of degree at least {lean}`m` lies in the stupid truncation
+$`\sigma^{\ge m} M`. -/
 theorem mem_stupidTruncGESubmodule_of_le {m p : ℤ} {x : M} (hx : x ∈ M.grading p)
     (hmp : m ≤ p) : x ∈ M.stupidTruncGESubmodule m := fun _ _ ↦
   decompose_of_mem_ne M.grading hx (by omega)
 
-/-- **The stupid truncation is a subcomplex**: the differential raises degrees, so it preserves the
-elements with no components below `m`. -/
+/-- *The stupid truncation is a subcomplex*: the differential raises degrees, so it preserves the
+elements with no components below {lean}`m`. -/
 theorem differential_mem_stupidTruncGESubmodule {m : ℤ} {x : M}
     (hx : x ∈ M.stupidTruncGESubmodule m) : M.differential x ∈ M.stupidTruncGESubmodule m := by
   intro p hp
   rw [← sub_add_cancel p 1, ← M.isDGRightModule.map_decompose, hx (p - 1) (by omega), map_zero]
 
 variable (h) in
-/-- **The stupid truncation of the free module of rank one is a sub-DG module only when it is
-everything.** For a DG algebra `A` acting on itself by right multiplication and `m ≤ 0`, the stupid
-truncation `σ^{≥ m} A` is stable under the right action exactly when `A` vanishes in every degree
-below `m`. It contains the unit, of degree `0`, whose product with an element of degree `p < m` is
-that element.
+/-- *The stupid truncation of the free module of rank one is a sub-DG module only when it is
+everything.* For a DG algebra {lean}`A` acting on itself by right multiplication and $`m \le 0`, the
+stupid truncation $`\sigma^{\ge m} A` is stable under the right action exactly when {lean}`A`
+vanishes in every degree below {lean}`m`. It contains the unit, of degree $`0`, whose product with
+an element of degree $`p < m` is that element.
 
-So, unlike the canonical truncation (`TauCeti.DGRightModuleCat.truncLESubmodule`), the stupid
-truncation is not a sub-DG module of an algebra that does not vanish below `m`, such as the chains
-on the Moore loops of a sphere. -/
+So, unlike the canonical truncation ({name}`TauCeti.DGRightModuleCat.truncLESubmodule`), the stupid
+truncation is not a sub-DG module of an algebra that does not vanish below {lean}`m`, such as the
+chains on the Moore loops of a sphere. -/
 theorem forall_op_smul_mem_stupidTruncGESubmodule_iff {m : ℤ} (hm : m ≤ 0) :
     (∀ (a : A) (x : DGRightModuleCat.of h.isDGRightModule),
       x ∈ (DGRightModuleCat.of h.isDGRightModule).stupidTruncGESubmodule m →

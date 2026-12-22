@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Acyclic
 public import TauCeti.Algebra.Homology.Curved.Module.Right.ZeroCurvature
 public import TauCeti.Algebra.Homology.DG.Module.Right.Cohomology
 
+set_option doc.verso true
+
 /-!
 # Ordinary cohomology of totalizations at zero curvature
 
@@ -24,8 +26,8 @@ comes specifically from the curvature-zero specialization.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond.
-  Math. Soc. **55** (2023), 1553–1640, Section 7.6 and Theorem 7.8(b).
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond.
+  Math. Soc. *55* (2023), 1553–1640, Section 7.6 and Theorem 7.8(b).
 -/
 
 public section

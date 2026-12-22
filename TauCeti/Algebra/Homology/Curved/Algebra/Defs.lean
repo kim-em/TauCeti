@@ -8,53 +8,58 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curved differential graded algebras
 
-A curved differential graded algebra over a commutative ring `R` is an internally `ℤ`-graded
-`R`-algebra `A` together with an `R`-linear map `d` of degree `+1` satisfying the graded Leibniz
-rule, and a *curvature* `w ∈ A²` which measures the failure of `d` to square to zero:
+A curved differential graded algebra over a commutative ring $`R` is an internally
+$`\mathbb{Z}`-graded $`R`-algebra $`A` together with an $`R`-linear map $`d` of degree $`+1`
+satisfying the graded Leibniz rule, and a _curvature_ $`w \in A^2` which measures the failure of
+$`d` to square to zero:
 
-`d (d a) = a * w - w * a` and `d w = 0`.
+$`d(d(a)) = a \cdot w - w \cdot a` and $`d(w) = 0`.
 
-The square of `d` is thus the commutator with the curvature, with the sign fixed by the
-**right-module convention**: a right curved module `M` over `A` has `d (d m) = m • w`. The
+The square of $`d` is thus the commutator with the curvature, with the sign fixed by the
+*right-module convention*: a right curved module $`M` over $`A` has $`d(d(m)) = m \cdot w`. The
 commutator equation is what makes this square compatible with the graded Leibniz rule
-`d (m • a) = d m • a + (-1) ^ |m| • (m • d a)`: applying `d` twice to `m • a` gives
-`d (d m) • a + m • d (d a) = m • (w * a) + m • d (d a)`, and this is `(m • a) • w` in every
-right module (equivalently, for `m = 1` in `M = A`) exactly when `d (d a) = a * w - w * a`.
-Positselski's curvature element `h` satisfies `d (d a) = h * a - a * h`; in his convention our
-curvature is `w = -h`. This sign is load-bearing: storing `h` while using the right-module square
-`m • w` is inconsistent.
+$`d(m \cdot a) = d(m) \cdot a + (-1)^{|m|} \cdot (m \cdot d(a))`: applying $`d` twice to
+$`m \cdot a` gives $`d(d(m)) \cdot a + m \cdot d(d(a)) = m \cdot (w \cdot a) + m \cdot d(d(a))`, and
+this is $`(m \cdot a) \cdot w` in every right module (equivalently, for $`m = 1` in $`M = A`)
+exactly when $`d(d(a)) = a \cdot w - w \cdot a`. Positselski's curvature element $`h` satisfies
+$`d(d(a)) = h \cdot a - a \cdot h`; in his convention our curvature is $`w = -h`. This sign is
+load-bearing: storing $`h` while using the right-module square $`m \cdot w` is inconsistent.
 
 The curvature is not assumed central. If it is, or more generally if it commutes with every
-element, then `d` squares to zero and `A` is an ordinary differential graded algebra. Conversely
+element, then $`d` squares to zero and $`A` is an ordinary differential graded algebra. Conversely
 a differential graded algebra is a curved one with curvature zero.
 
 ## Main definitions
 
-* `TauCeti.IsCurvedDGAlgebra 𝒜 d w`: the curved differential graded algebra axioms on an
-  internally `ℤ`-graded unital `R`-algebra, an `R`-linear endomorphism of its carrier, and a
-  curvature element.
+* {forward}`TauCeti.IsCurvedDGAlgebra` 𝒜 d w: the curved differential graded algebra axioms on an
+  internally $`\mathbb{Z}`-graded unital $`R`-algebra, an $`R`-linear endomorphism of its carrier,
+  and a curvature element.
 
 ## Main results
 
-* `TauCeti.IsCurvedDGAlgebra.sq_eq_neg_lie`: the square of the differential is the commutator
-  with `-w`, the graded-commutator form in Positselski's normalization.
-* `TauCeti.IsCurvedDGAlgebra.map_one_eq_zero` and `TauCeti.IsCurvedDGAlgebra.map_algebraMap`: the
-  differential annihilates the unit and the image of the ground ring.
-* `TauCeti.IsCurvedDGAlgebra.toIsDGAlgebra_of_mem_center`: a central curvature gives an ordinary
-  differential graded algebra.
-* `TauCeti.isCurvedDGAlgebra_zero_iff`: curved differential graded algebras of curvature zero
-  are exactly the differential graded algebras.
+* {forward}`TauCeti.IsCurvedDGAlgebra.sq_eq_neg_lie`: the square of the differential is the
+  commutator with $`-w`, the graded-commutator form in Positselski's normalization.
+* {forward}`TauCeti.IsCurvedDGAlgebra.map_one_eq_zero` and
+  {forward}`TauCeti.IsCurvedDGAlgebra.map_algebraMap`: the differential annihilates the unit and the
+  image of the ground ring.
+* {forward}`TauCeti.IsCurvedDGAlgebra.toIsDGAlgebra_of_mem_center`: a central curvature gives an
+  ordinary differential graded algebra.
+* {forward}`TauCeti.isCurvedDGAlgebra_zero_iff`: curved differential graded algebras of curvature
+  zero are exactly the differential graded algebras.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2, for
-  curved DG algebras. His curvature `h` is the negative of the curvature `w` stored here.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the Leibniz sign
-  convention `d (a * b) = d a * b + (-1) ^ |a| * (a * d b)`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2, for
+  curved DG algebras. His curvature $`h` is the negative of the curvature $`w` stored here.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the Leibniz sign
+  convention $`d(a \cdot b) = d(a) \cdot b + (-1)^{|a|} \cdot (a \cdot d(b))`.
 -/
 
 public section
@@ -65,16 +70,17 @@ namespace TauCeti
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- A **curved differential graded algebra**: an internally `ℤ`-graded `R`-algebra `𝒜` on a
-carrier `A`, an `R`-linear map `d` which raises degree by one and satisfies the graded Leibniz rule
-on a homogeneous left factor, and a curvature `w` of degree two killed by `d` such that
-`d (d a) = a * w - w * a`. The sign `(-1) ^ p` is `Int.negOnePow p`, acting through the units of
-`ℤ`. The commutator sign is the right-module convention: Positselski's curvature is `-w`. -/
+/-- A *curved differential graded algebra*: an internally $`\mathbb{Z}`-graded {lean}`R`-algebra
+{lean}`𝒜` on a carrier {lean}`A`, an {lean}`R`-linear map {lean}`d` which raises degree by one and
+satisfies the graded Leibniz rule on a homogeneous left factor, and a curvature {lean}`w` of degree
+two killed by {lean}`d` such that $`d(d(a)) = a \cdot w - w \cdot a`. The sign $`(-1)^p` is
+{forward_lean}`Int.negOnePow p`, acting through the units of $`\mathbb{Z}`. The commutator sign is
+the right-module convention: Positselski's curvature is $`-w`. -/
 structure IsCurvedDGAlgebra (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (d : A →ₗ[R] A) (w : A) :
     Prop where
   /-- The differential raises the degree by one. -/
   map_mem : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → d a ∈ 𝒜 (p + 1)
-  /-- The graded Leibniz rule for a left factor of degree `p`. -/
+  /-- The graded Leibniz rule for a left factor of degree {lean}`p`. -/
   leibniz : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → ∀ b : A,
     d (a * b) = d a * b + p.negOnePow • (a * d b)
   /-- The curvature has degree two. -/
@@ -108,7 +114,7 @@ theorem map_mul_curvature (h : IsCurvedDGAlgebra 𝒜 d w) (a : A) : d (a * w) =
   h.leibniz_of_map_eq_zero a h.map_curvature
 
 /-- The differential of a curved differential graded algebra annihilates the unit: the Leibniz
-rule for `1 * 1` reads `d 1 = d 1 + d 1`. -/
+rule for $`1 \cdot 1` reads {lean}`d 1 = d 1 + d 1`. -/
 theorem map_one_eq_zero (h : IsCurvedDGAlgebra 𝒜 d w) : d 1 = 0 :=
   map_one_eq_zero_of_leibniz 𝒜 h.leibniz
 
@@ -117,9 +123,9 @@ ring. -/
 theorem map_algebraMap (h : IsCurvedDGAlgebra 𝒜 d w) (r : R) : d (algebraMap R A r) = 0 :=
   map_algebraMap_of_leibniz 𝒜 h.leibniz r
 
-/-- **The graded-commutator form of the curvature equation.** The square of the differential is
-the commutator `⁅-w, a⁆ = -w * a - a * -w` with the negative of the curvature. Since the curvature
-has even degree, this ordinary commutator is also the graded commutator, and `-w` is the curvature
+/-- *The graded-commutator form of the curvature equation.* The square of the differential is the
+commutator {lean}`⁅-w, a⁆ = -w * a - a * -w` with the negative of the curvature. Since the curvature
+has even degree, this ordinary commutator is also the graded commutator, and $`-w` is the curvature
 in Positselski's convention. -/
 theorem sq_eq_neg_lie (h : IsCurvedDGAlgebra 𝒜 d w) (a : A) : d (d a) = ⁅-w, a⁆ := by
   rw [h.sq_eq, Ring.lie_def, neg_mul, mul_neg, sub_neg_eq_add, neg_add_eq_sub]
@@ -130,7 +136,7 @@ theorem sq_eq_zero_of_commute (h : IsCurvedDGAlgebra 𝒜 d w) {a : A} (ha : Com
     d (d a) = 0 := by
   rw [h.sq_eq, ha.eq, sub_self]
 
-/-- **Central curvature.** A curved differential graded algebra whose curvature is central is an
+/-- *Central curvature.* A curved differential graded algebra whose curvature is central is an
 ordinary differential graded algebra: the commutator with the curvature vanishes, so the
 differential squares to zero. -/
 theorem toIsDGAlgebra_of_mem_center (h : IsCurvedDGAlgebra 𝒜 d w) (hw : w ∈ Set.center A) :
@@ -155,7 +161,7 @@ theorem IsDGAlgebra.isCurvedDGAlgebra_zero (h : IsDGAlgebra 𝒜 d) :
   sq_eq a := by rw [h.sq_zero, mul_zero, zero_mul, sub_zero]
   map_curvature := map_zero d
 
-/-- **Zero curvature.** The curved differential graded algebras of curvature zero are exactly the
+/-- *Zero curvature.* The curved differential graded algebras of curvature zero are exactly the
 differential graded algebras. -/
 theorem isCurvedDGAlgebra_zero_iff : IsCurvedDGAlgebra 𝒜 d 0 ↔ IsDGAlgebra 𝒜 d :=
   ⟨fun h ↦ h.toIsDGAlgebra_of_curvature_eq_zero rfl, fun h ↦ h.isCurvedDGAlgebra_zero⟩

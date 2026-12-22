@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Algebra.Module.Projective
 public import TauCeti.Algebra.Homology.DG.Twisted.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A contracting homotopy from acyclicity away from the minimum
 
-Let `A` be an algebra over a commutative ring `R` with an augmentation `ε : A → R`, let `P` be a
-finite set graded by `ind`, and let `a : P → P → A` be a matrix with entries only from a generator
-to one of index one less. With coefficients in `A` itself, trivially graded and with zero
-differential, the twisted differential of `a` is `(D v) y = Σ_x v x * a x y` on `P → A`. Say that
-it is *acyclic away from* a generator `q` of minimal index if every cycle `v` whose coefficient at
-`q` has augmentation zero is a boundary.
+Let $`A` be an algebra over a commutative ring $`R` with an augmentation $`\varepsilon : A \to R`,
+let $`P` be a finite set graded by $`\operatorname{ind}`, and let $`a : P \to P \to A` be a matrix
+with entries only from a generator to one of index one less. With coefficients in $`A` itself,
+trivially graded and with zero differential, the twisted differential of $`a` is
+$`(D(v))(y) = \Sigma_x(v, x) \cdot a(x, y)` on $`P \to A`. Say that it is _acyclic away from_ a
+generator $`q` of minimal index if every cycle $`v` whose coefficient at $`q` has augmentation zero
+is a boundary.
 
-When `A` is projective as an `R`-module, as a group algebra is, and `a` squares to zero and has
-entries of augmentation zero into `q`, acyclicity away from `q` gives a contraction of `P → A` onto
-the generator `q`: an `R`-linear map `h` raising the index by one with
-`D h + h D = id - ε(· q) e_q` (`TauCeti.exists_twistedDifferential_homotopy_of_acyclic`). It is
-built index by index, lifting the obstruction through the differential by projectivity
-(`Module.projective_lifting_property`). It is only `R`-linear, not `A`-linear.
+When $`A` is projective as an $`R`-module, as a group algebra is, and $`a` squares to zero and has
+entries of augmentation zero into $`q`, acyclicity away from $`q` gives a contraction of $`P \to A`
+onto the generator $`q`: an $`R`-linear map $`h` raising the index by one with
+$`D h + h D = id - \varepsilon(\cdot q) e_q`
+({forward}`TauCeti.exists_twistedDifferential_homotopy_of_acyclic`). It is built index by index,
+lifting the obstruction through the differential by projectivity
+({name}`Module.projective_lifting_property`). It is only $`R`-linear, not $`A`-linear.
 
 ## Main results
 
-* `TauCeti.exists_twistedDifferential_homotopy_of_acyclic`: a complex over an `R`-projective
-  algebra that is acyclic away from a generator of minimal index contracts onto it.
+* {forward}`TauCeti.exists_twistedDifferential_homotopy_of_acyclic`: a complex over an
+  $`R`-projective algebra that is acyclic away from a generator of minimal index contracts onto it.
 
 ## References
 
@@ -44,7 +49,7 @@ namespace TauCeti
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {P : Type*} [Fintype P]
 
-/-- The projection of `P → A` onto the families supported in index `k`. -/
+/-- The projection of $`P \to A` onto the families supported in index {lean}`k`. -/
 private def indexProj (ind : P → ℤ) (k : ℤ) : (P → A) →ₗ[R] (P → A) :=
   LinearMap.pi fun x ↦ if ind x = k then LinearMap.proj x else 0
 
@@ -78,7 +83,7 @@ private theorem sum_indexProj (ind : P → ℤ) (v : P → A) :
 variable {ind : P → ℤ} {a : P → P → A}
 
 /-- The twisted differential of a matrix with entries only from a generator to one of index one
-less maps families of index `k` to families of index `k - 1`. -/
+less maps families of index {lean}`k` to families of index $`k - 1`. -/
 private theorem twistedDifferential_indexProj (hgr : ∀ x y, ind y + 1 ≠ ind x → a x y = 0) (k : ℤ)
     (v : P → A) :
     twistedDifferential a (trivialGrading R A) 0 (indexProj (R := R) ind k v) =
@@ -107,8 +112,8 @@ private theorem indexProj_eq_zero_of_lt {q : P} (hq : ∀ x, ind q ≤ ind x) {k
 
 variable [DecidableEq P]
 
-/-- `h` raises the index by one, and satisfies `D h + h D = id - ε(· q) e_q` on the families of
-every index below `n`. -/
+/-- {lean}`h` raises the index by one, and satisfies $`D h + h D = id - \varepsilon(\cdot q) e_q` on
+the families of every index below {lean}`n`. -/
 private def IsPartialHomotopy (ε : A →ₐ[R] R) (ind : P → ℤ) (a : P → P → A) (q : P)
     (h : (P → A) →ₗ[R] (P → A)) (n : ℤ) : Prop :=
   (∀ k v, indexProj (R := R) ind (k + 1) (h (indexProj (R := R) ind k v)) =
@@ -126,8 +131,9 @@ private theorem IsPartialHomotopy.apply_indexProj_apply_eq_zero {ε : A →ₐ[R
   · rw [indexProj_eq_zero_of_lt hq (by omega), map_zero, Pi.zero_apply]
   · rfl
 
-/-- The obstruction to extending a partial homotopy to index `n` is a boundary: on families of
-index `n`, `id - h D - ε(· q) e_q` takes values that are cycles of augmentation zero at `q`. -/
+/-- The obstruction to extending a partial homotopy to index {lean}`n` is a boundary: on families of
+index {lean}`n`, $`id - h D - \varepsilon(\cdot q) e_q` takes values that are cycles of augmentation
+zero at {lean}`q`. -/
 private theorem IsPartialHomotopy.exists_twistedDifferential_eq {ε : A →ₐ[R] R}
     (hgr : ∀ x y, ind y + 1 ≠ ind x → a x y = 0) (hsq : ∀ x z, ∑ y, a x y * a y z = 0) {q : P}
     (hq : ∀ x, ind q ≤ ind x) (hm : ∀ x, ε (a x q) = 0)
@@ -155,8 +161,8 @@ private theorem IsPartialHomotopy.exists_twistedDifferential_eq {ε : A →ₐ[R
       hh.apply_indexProj_apply_eq_zero hq]
     simp
 
-/-- Replacing `h` on index `n` by a lift `l` of the obstruction, cut down to index `n + 1`, extends
-the partial homotopy to index `n`. -/
+/-- Replacing {lean}`h` on index {lean}`n` by a lift {lean}`l` of the obstruction, cut down to index
+$`n + 1`, extends the partial homotopy to index {lean}`n`. -/
 private theorem IsPartialHomotopy.succ {ε : A →ₐ[R] R} (hgr : ∀ x y, ind y + 1 ≠ ind x → a x y = 0)
     {q : P} {h : (P → A) →ₗ[R] (P → A)} {n : ℤ} (hh : IsPartialHomotopy ε ind a q h n)
     (l : (P → A) →ₗ[R] (P → A))
@@ -198,13 +204,15 @@ private theorem IsPartialHomotopy.succ {ε : A →ₐ[R] R} (hgr : ∀ x y, ind 
         hne (j - 1) _ (by omega)]
       abel
 
-/-- **A contracting homotopy from acyclicity away from the minimum.** Let `A` be an `R`-algebra,
-projective as an `R`-module, with an augmentation `ε`, and `a` a matrix on a finite set `P` graded
-by `ind`, with entries only from a generator to one of index one less and squaring to zero. Let `q`
-be a generator of minimal index, at which every entry `a x q` has augmentation zero, and suppose
-that the twisted differential `D` of `a` on `P → A` is acyclic away from `q`: every cycle whose
-coefficient at `q` has augmentation zero is a boundary. Then `P → A` contracts onto `q`: there is
-an `R`-linear map `h`, raising the index by one, with `D h + h D = id - ε(· q) e_q`. -/
+/-- *A contracting homotopy from acyclicity away from the minimum.* Let {lean}`A` be an
+{lean}`R`-algebra, projective as an {lean}`R`-module, with an augmentation {lean}`ε`, and {lean}`a`
+a matrix on a finite set {lean}`P` graded by {lean}`ind`, with entries only from a generator to one
+of index one less and squaring to zero. Let {lean}`q` be a generator of minimal index, at which
+every entry $`a(x, q)` has augmentation zero, and suppose that the twisted differential $`D` of
+{lean}`a` on $`P \to A` is acyclic away from {lean}`q`: every cycle whose coefficient at {lean}`q`
+has augmentation zero is a boundary. Then $`P \to A` contracts onto {lean}`q`: there is an
+{lean}`R`-linear map $`h`, raising the index by one, with
+$`D h + h D = id - \varepsilon(\cdot q) e_q`. -/
 theorem exists_twistedDifferential_homotopy_of_acyclic [Module.Projective R A] (ε : A →ₐ[R] R)
     (hgr : ∀ x y, ind y + 1 ≠ ind x → a x y = 0) (hsq : ∀ x z, ∑ y, a x y * a y z = 0) {q : P}
     (hq : ∀ x, ind q ≤ ind x) (hm : ∀ x, ε (a x q) = 0)

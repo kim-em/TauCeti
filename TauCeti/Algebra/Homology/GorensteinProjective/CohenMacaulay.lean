@@ -8,22 +8,31 @@ module
 public import TauCeti.Algebra.Homology.GorensteinProjective.Presentation
 public import TauCeti.RingTheory.CohenMacaulay.Ring
 import Mathlib.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth and Cohen–Macaulayness of Gorenstein-projective modules
 
-Over a commutative local ring `R`, inducting along projective copresentations
-(`TauCeti.IsGorensteinProjective.exists_projectiveCopresentation`) gives `depth R ≤ depth M` for
-every Gorenstein-projective `R`-module `M` without Noetherian hypotheses (`depth_self_le_depth`).
-Over a Cohen–Macaulay local ring `R`, every Gorenstein-projective `R`-module satisfies
-`ringKrullDim R ≤ depth M` (`ringKrullDim_le_depth`), is Cohen–Macaulay (`isCohenMacaulay`), and has
-`depth M = ringKrullDim R` when nontrivial (`depth_eq_ringKrullDim`).
+Over a commutative local ring $`R`, inducting along projective copresentations
+({name}`TauCeti.IsGorensteinProjective.exists_projectiveCopresentation`) gives
+$`\operatorname{depth}(R) \le \operatorname{depth}(M)` for every Gorenstein-projective $`R`-module
+$`M` without Noetherian hypotheses
+({forward (full := TauCeti.IsGorensteinProjective.depth_self_le_depth)}`depth_self_le_depth`). Over
+a Cohen–Macaulay local ring $`R`, every Gorenstein-projective $`R`-module satisfies
+$`\operatorname{ringKrullDim}(R) \le \operatorname{depth}(M)`
+({forward (full := TauCeti.IsGorensteinProjective.ringKrullDim_le_depth)}`ringKrullDim_le_depth`),
+is Cohen–Macaulay
+({forward (full := TauCeti.IsGorensteinProjective.isCohenMacaulay)}`isCohenMacaulay`), and has
+$`\operatorname{depth}(M) = \operatorname{ringKrullDim}(R)` when nontrivial
+({forward (full := TauCeti.IsGorensteinProjective.depth_eq_ringKrullDim)}`depth_eq_ringKrullDim`).
 
 ## References
 
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, AMS (2021), Lemma 4.2.2.
-* E. E. Enochs and O. M. G. Jenda, *Relative Homological Algebra*, Theorem 10.2.14.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Section 3.3.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, AMS (2021), Lemma 4.2.2.
+* E. E. Enochs and O. M. G. Jenda, _Relative Homological Algebra_, Theorem 10.2.14.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Section 3.3.
 -/
 
 public section
@@ -38,8 +47,8 @@ section LocalRing
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [Small.{v} R]
 
-/-- Over a commutative local ring `R`, every Gorenstein-projective module `M` satisfies
-`depth R ≤ depth M`. -/
+/-- Over a commutative local ring {lean}`R`, every Gorenstein-projective module {lean}`M` satisfies
+$`\operatorname{depth}(R) \le \operatorname{depth}(M)`. -/
 theorem depth_self_le_depth {M : ModuleCat.{v} R} (hM : IsGorensteinProjective R M) :
     IsLocalRing.depth (ModuleCat.of R R) ≤ IsLocalRing.depth M := by
   have bound (k : ℕ) (hk : (k : ℕ∞) ≤ IsLocalRing.depth (ModuleCat.of R R)) :
@@ -74,23 +83,24 @@ section CohenMacaulay
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [Ring.IsCohenMacaulay R] [Small.{v} R]
 
-/-- Over a Cohen–Macaulay local ring `R`, every Gorenstein-projective module `M` satisfies
-`ringKrullDim R ≤ depth M`. -/
+/-- Over a Cohen–Macaulay local ring {lean}`R`, every Gorenstein-projective module {lean}`M`
+satisfies $`\operatorname{ringKrullDim}(R) \le \operatorname{depth}(M)`. -/
 theorem ringKrullDim_le_depth {M : ModuleCat.{v} R} (hM : IsGorensteinProjective R M) :
     ringKrullDim R ≤ (IsLocalRing.depth M : WithBot ℕ∞) := by
   have hCM : Module.IsCohenMacaulay R R := Ring.isCohenMacaulay_iff_of_isLocalRing.mp inferInstance
   rw [← Module.supportDim_self_eq_ringKrullDim, ← hCM.depth_eq]
   exact WithBot.coe_le_coe.mpr hM.depth_self_le_depth
 
-/-- Over a Cohen–Macaulay local ring `R`, every nontrivial Gorenstein-projective module `M` has
-depth equal to `ringKrullDim R`. -/
+/-- Over a Cohen–Macaulay local ring {lean}`R`, every nontrivial Gorenstein-projective module
+{lean}`M` has depth equal to {lean}`ringKrullDim R`. -/
 theorem depth_eq_ringKrullDim {M : ModuleCat.{v} R} (hM : IsGorensteinProjective R M)
     [Nontrivial M] : (IsLocalRing.depth M : WithBot ℕ∞) = ringKrullDim R := by
   have := hM.finite
   exact le_antisymm (IsLocalRing.depth_le_supportDim.trans (Module.supportDim_le_ringKrullDim R M))
     hM.ringKrullDim_le_depth
 
-/-- Over a Cohen–Macaulay local ring `R`, every Gorenstein-projective module is Cohen–Macaulay. -/
+/-- Over a Cohen–Macaulay local ring {lean}`R`, every Gorenstein-projective module is
+Cohen–Macaulay. -/
 theorem isCohenMacaulay {M : ModuleCat.{v} R} (hM : IsGorensteinProjective R M) :
     Module.IsCohenMacaulay R M := by
   cases subsingleton_or_nontrivial M

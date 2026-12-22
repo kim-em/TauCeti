@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Curved.Duplex
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
+set_option doc.verso true
+
 /-!
 # The Hom complex of two curved duplexes
 
@@ -17,7 +19,7 @@ differentials. The curvature terms cancel in its square. Degree-zero cycles are 
 even morphisms of duplexes, and degree-zero boundaries are their null-homotopic morphisms.
 
 The sign convention follows Frenkel, Khovanov, and Schiffmann, *Homological realization of
-Nakajima varieties and Weyl group actions*, Compositio Mathematica **141** (2005),
+Nakajima varieties and Weyl group actions*, Compositio Mathematica *141* (2005),
 Sections 2–3.
 -/
 

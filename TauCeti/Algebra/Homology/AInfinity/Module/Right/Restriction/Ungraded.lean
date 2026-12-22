@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction of ungraded `A∞` right modules along algebra homomorphisms
+# Restriction of ungraded $`A_\infty` right modules along algebra homomorphisms
 
-Let `e : A →ₐ[R] A'` be a homomorphism of algebras intertwining linear maps `d` on `A` and `d'` on
-`A'`, `d' ∘ e = e ∘ d`, as for a homomorphism of ungraded differential algebras. An ungraded `A∞`
-right module `M` over `(A', d')` (`TauCeti.UngradedAInfinityRightModule`) restricts to an ungraded
-`A∞` right module over `(A, d)` with the operations `m_{n+1}(m, e a₁, …, e aₙ)`
-(`TauCeti.UngradedAInfinityRightModule.restrictScalars`). Its relation of length `n` on
-`a₁, …, aₙ` is the relation of `M` on `e a₁, …, e aₙ`: `e` carries the inputs `d aₗ` of the
-differential terms to `d' (e aₗ)` and the products `aₗ aₗ₊₁` of the product terms to
-`e aₗ e aₗ₊₁`.
+Let $`e` (an $`R`-algebra homomorphism from $`A` to $`A'`) be a homomorphism of algebras
+intertwining linear maps $`d` on $`A` and $`d'` on $`A'`, $`d' \circ e = e \circ d`, as for a
+homomorphism of ungraded differential algebras. An ungraded $`A_\infty` right module $`M` over
+$`(A', d')` ({name}`TauCeti.UngradedAInfinityRightModule`) restricts to an ungraded $`A_\infty`
+right module over $`(A, d)` with the operations $`m_{n+1}(m, e a_1, \ldots, e a_n)`
+({forward}`TauCeti.UngradedAInfinityRightModule.restrictScalars`). Its relation of length $`n` on
+$`a_1, \ldots, a_n` is the relation of $`M` on $`e a_1, \ldots, e a_n`: $`e` carries the inputs
+$`d a_l` of the differential terms to $`d'(e(a_l))` and the products $`a_l a_{l+1}` of the product
+terms to $`e a_l e a_{l+1}`.
 
-This is the ungraded counterpart of the restriction of graded `A∞` right modules along `A∞`
-morphisms (`TauCeti.AInfinityRightModule.restrictScalars`), for a strict morphism. It is used to
-read a right module over the double opposite `Aᵐᵒᵖᵐᵒᵖ` as a right module over `A`, through
-`AlgEquiv.opOp`.
+This is the ungraded counterpart of the restriction of graded $`A_\infty` right modules along
+$`A_\infty` morphisms
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Restriction.Basic")}`TauCeti.AInfinityRightModule.restrictScalars`),
+for a strict morphism. It is used to read a right module over the double opposite $`A^{mopmop}` as a
+right module over $`A`, through {name}`AlgEquiv.opOp`.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityRightModule.restrictScalars`: the restriction of an ungraded `A∞`
-  right module along an algebra homomorphism intertwining the differentials.
+* {forward}`TauCeti.UngradedAInfinityRightModule.restrictScalars`: the restriction of an ungraded
+  $`A_\infty` right module along an algebra homomorphism intertwining the differentials.
 -/
 
 public section
@@ -42,9 +47,10 @@ variable {R A A' M : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring A'] [Algeb
   [AddCommGroup M] [Module R M] {d : A →ₗ[R] A} {d' : A' →ₗ[R] A'}
   (Mm : UngradedAInfinityRightModule d' M) (e : A →ₐ[R] A')
 
-/-- **Restriction of scalars.** An ungraded `A∞` right module `M` over `(A', d')` is an ungraded
-`A∞` right module over `(A, d)` with the operations `m_{n+1}(m, e a₁, …, e aₙ)`, for an algebra
-homomorphism `e : A →ₐ[R] A'` with `d' ∘ e = e ∘ d`. -/
+/-- *Restriction of scalars.* An ungraded $`A_\infty` right module {lean}`M` over $`(A', d')` is an
+ungraded $`A_\infty` right module over $`(A, d)` with the operations
+$`m_{n+1}(m, e a_1, \ldots, e a_n)`, for an algebra homomorphism {lean}`e : A →ₐ[R] A'` with
+$`d' \circ e = e \circ d`. -/
 noncomputable def restrictScalars (he : ∀ a, d' (e a) = e (d a)) :
     UngradedAInfinityRightModule d M where
   act n := (Mm.act n).compLinearMap fun _ => e.toLinearMap
@@ -72,8 +78,8 @@ noncomputable def restrictScalars (he : ∀ a, d' (e a) = e (d a)) :
     rw [hcomp, hdiff, hmul]
     exact Mm.stasheff n (e ∘ a) m
 
-/-- The operation `m_{n+1}(·, a₁, …, aₙ)` of the restriction is the operation
-`m_{n+1}(·, e a₁, …, e aₙ)` of `M`. -/
+/-- The operation $`m_{n+1}(\cdot, a_1, \ldots, a_n)` of the restriction is the operation
+$`m_{n+1}(\cdot, e a_1, \ldots, e a_n)` of {lean}`M`. -/
 @[simp]
 theorem restrictScalars_act (he : ∀ a, d' (e a) = e (d a)) (n : ℕ) (a : Fin n → A) :
     (Mm.restrictScalars e he).act n a = Mm.act n fun l => e (a l) :=

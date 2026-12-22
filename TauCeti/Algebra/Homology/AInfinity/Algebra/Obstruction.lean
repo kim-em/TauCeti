@@ -6,77 +6,84 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Obstructions to removing the higher operations of a minimal `A∞` algebra
+# Obstructions to removing the higher operations of a minimal $`A_\infty` algebra
 
-Let `m_𝒜` and `m_ℋ` be the suspended Taylor maps of two `A∞` structures `𝒜` and `ℋ` on the same
-graded module.  Their difference `D = m_𝒜 - m_ℋ` satisfies the Maurer--Cartan equation
+Let $`m_{\mathcal{A}}` and $`m_{\mathcal{H}}` be the suspended Taylor maps of two $`A_\infty`
+structures $`\mathcal{A}` and $`\mathcal{H}` on the same graded module. Their difference
+$`D = m_{\mathcal{A}} - m_{\mathcal{H}}` satisfies the Maurer--Cartan equation
 
-`[m_ℋ, D] + D{D} = 0`
+$`[m_{\mathcal{H}}, D] + D\{D\} = 0`
 
-of the Hochschild complex of `ℋ`, because both structures satisfy the brace equation
-(`TauCeti.AInfinityAlgebra.hochschildDifferential_taylor_sub_taylor`).  No division is involved,
-so this holds over every commutative ring.  Consequently, if `𝒜` and `ℋ` agree on the words of
-length at most `e`, the Hochschild differential `[m_ℋ, D]` vanishes on the words of length at most
-`2 e`.
+of the Hochschild complex of $`\mathcal{H}`, because both structures satisfy the brace equation
+({forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_taylor_sub_taylor`). No division is
+involved, so this holds over every commutative ring. Consequently, if $`\mathcal{A}` and
+$`\mathcal{H}` agree on the words of length at most $`e`, the Hochschild differential
+$`[m_{\mathcal{H}}, D]` vanishes on the words of length at most $`2 e`.
 
-This is the cocycle half of Kadeishvili's obstruction theory.  Let `ℋ` be a graded algebra,
-presented as a minimal `A∞` algebra without operations above arity two, and let `𝒜` be a minimal
-`A∞` structure with the same grading whose Taylor map agrees with that of `ℋ` on the words of
-length at most `n`, for some `n ≥ 2`; equivalently `𝒜` has the binary operation of `ℋ` and
-`m₃ = ⋯ = mₙ = 0`.  The **obstruction** `𝒜.obstruction ℋ ⟨n + 1, _⟩`, the component of `D` on the
-words of length `n + 1`, is then a Hochschild cocycle of `ℋ` of degree one
-(`TauCeti.AInfinityAlgebra.hochschildDifferential_obstruction`).  In unsuspended terms it is the
-operation `mₙ₊₁` of `𝒜`, of internal degree `1 - n`; the classical obstruction class in
-`HH^{n+1, 1-n}(H, H)` is its cohomology class.  This file works with the cocycle itself.
+This is the cocycle half of Kadeishvili's obstruction theory. Let $`\mathcal{H}` be a graded
+algebra, presented as a minimal $`A_\infty` algebra without operations above arity two, and let
+$`\mathcal{A}` be a minimal $`A_\infty` structure with the same grading whose Taylor map agrees with
+that of $`\mathcal{H}` on the words of length at most $`n`, for some $`n \ge 2`; equivalently
+$`\mathcal{A}` has the binary operation of $`\mathcal{H}` and $`m_3 = \cdots = m_n = 0`. The
+*obstruction* $`\operatorname{obstruction}(\mathcal{A}, \mathcal{H}, n + 1)`, the component of $`D`
+on the words of length $`n + 1`, is then a Hochschild cocycle of $`\mathcal{H}` of degree one
+({forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_obstruction`). In unsuspended terms it is
+the operation $`m_{n+1}` of $`\mathcal{A}`, of internal degree $`1 - n`; the classical obstruction
+class in $`HH^{n+1, 1-n}(H, H)` is its cohomology class. This file works with the cocycle itself.
 
-The other half is the killing step.  If the obstruction is a coboundary, `[m_ℋ, φ] = -D` on the
-words of length at most `n + 1` for a degree-zero cochain `φ` vanishing on the words of length less
-than `n`, then the gauge
-transformation of `𝒜` by `φ` agrees with `ℋ` on the words of length at most `n + 1`
-(`TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential`): the gauge
-transformation adds `[m_𝒜, φ]` to the Taylor map, and `[m_𝒜, φ]` agrees with `[m_ℋ, φ]` there
-(`TauCeti.AInfinityAlgebra.hochschildDifferential_eq_add_gerstenhaberBracket`).
+The other half is the killing step. If the obstruction is a coboundary,
+$`[m_{\mathcal{H}}, \varphi] = -D` on the words of length at most $`n + 1` for a degree-zero cochain
+$`\varphi` vanishing on the words of length less than $`n`, then the gauge transformation of
+$`\mathcal{A}` by $`\varphi` agrees with $`\mathcal{H}` on the words of length at most $`n + 1`
+({forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential`): the
+gauge transformation adds $`[m_{\mathcal{A}}, \varphi]` to the Taylor map, and
+$`[m_{\mathcal{A}}, \varphi]` agrees with $`[m_{\mathcal{H}}, \varphi]` there
+({forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_eq_add_gerstenhaberBracket`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.obstruction`: the component on the words of a fixed length of the
-  difference of the Taylor maps of two `A∞` structures.
+* {forward}`TauCeti.AInfinityAlgebra.obstruction`: the component on the words of a fixed length of
+  the difference of the Taylor maps of two $`A_\infty` structures.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.taylor_apply_eq_of_forall_m_eq`: two `A∞` structures with the same
-  grading and the same operations of arity at most `n` have the same Taylor map on the words of
-  length at most `n`.
-* `TauCeti.AInfinityAlgebra.obstruction_eq_zero_of_m_eq`: the obstruction in arity `n`
-  vanishes when the operations of arity `n` agree.
-* `TauCeti.AInfinityAlgebra.hochschildDifferential_taylor_sub_taylor`: the Maurer--Cartan
-  equation `[m_ℋ, D] = -D{D}` for the difference of two `A∞` structures.
-* `TauCeti.AInfinityAlgebra.hochschildDifferential_eq_add_gerstenhaberBracket`: the Hochschild
-  differentials of two `A∞` structures differ by the bracket with `D`.
-* `TauCeti.AInfinityAlgebra.IsMinimal.taylor_comp_lengthProj_two`: a graded algebra has its
+* {forward}`TauCeti.AInfinityAlgebra.taylor_apply_eq_of_forall_m_eq`: two $`A_\infty` structures
+  with the same grading and the same operations of arity at most $`n` have the same Taylor map on
+  the words of length at most $`n`.
+* {forward}`TauCeti.AInfinityAlgebra.obstruction_eq_zero_of_m_eq`: the obstruction in arity $`n`
+  vanishes when the operations of arity $`n` agree.
+* {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_taylor_sub_taylor`: the Maurer--Cartan
+  equation $`[m_{\mathcal{H}}, D] = -D\{D\}` for the difference of two $`A_\infty` structures.
+* {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_eq_add_gerstenhaberBracket`: the
+  Hochschild differentials of two $`A_\infty` structures differ by the bracket with $`D`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_comp_lengthProj_two`: a graded algebra has its
   Taylor map concentrated on the words of length two.
-* `TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj`: the Hochschild differential
-  of a graded algebra raises the arity of a cochain concentrated in one arity by one.
-* `TauCeti.AInfinityAlgebra.hochschildDifferential_obstruction`: the first obstruction to the
-  formality of a minimal `A∞` structure on a graded algebra is a Hochschild cocycle.
-* `TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj_eq`: the Hochschild
-  differential of a graded algebra takes the component of length `n + 1` of a cochain to the
-  component of length `n + 2` of its differential.
-* `TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj_eq_obstruction`: if `m_𝒜 - m_ℋ`
-  is the degree-zero Hochschild differential of `χ` on the words of length `n + 2`, the
-  obstruction in arity `n + 2` is the differential of the component of `χ` of length `n + 1`.
-* `TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential`: a gauge
-  transformation by a cochain bounding the obstruction removes it.
+* {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj`: the Hochschild
+  differential of a graded algebra raises the arity of a cochain concentrated in one arity by one.
+* {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_obstruction`: the first obstruction to
+  the formality of a minimal $`A_\infty` structure on a graded algebra is a Hochschild cocycle.
+* {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj_eq`: the Hochschild
+  differential of a graded algebra takes the component of length $`n + 1` of a cochain to the
+  component of length $`n + 2` of its differential.
+* {forward}`TauCeti.AInfinityAlgebra.hochschildDifferential_comp_lengthProj_eq_obstruction`: if
+  $`m_{\mathcal{A}} - m_{\mathcal{H}}` is the degree-zero Hochschild differential of $`\chi` on the
+  words of length $`n + 2`, the obstruction in arity $`n + 2` is the differential of the component
+  of $`\chi` of length $`n + 1`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential`: a
+  gauge transformation by a cochain bounding the obstruction removes it.
 
 ## References
 
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27, for the obstruction method.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2,
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2,
   for braces and the Hochschild differential.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
 -/
 
 public section
@@ -92,10 +99,10 @@ open ReducedTensorWords
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   {𝒜 ℋ : AInfinityAlgebra R A}
 
-/-! ### The difference of two `A∞` structures -/
+/-! ### The difference of two $`A_\infty` structures -/
 
-/-- Two `A∞` structures with the same grading whose operations of positive arity at most `n` agree
-have Taylor maps agreeing on the words of length at most `n`. -/
+/-- Two $`A_\infty` structures with the same grading whose operations of positive arity at most
+{lean}`n` agree have Taylor maps agreeing on the words of length at most {lean}`n`. -/
 theorem taylor_apply_eq_of_forall_m_eq (hG : 𝒜.grading = ℋ.grading) {n : ℕ}
     (hm : ∀ k, 0 < k → k ≤ n → 𝒜.m k = ℋ.m k) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A n) :
@@ -110,9 +117,10 @@ theorem taylor_apply_eq_of_forall_m_eq (hG : 𝒜.grading = ℋ.grading) {n : �
     | add u v hu hv => rw [map_add, map_add, map_add, hu, hv]
   exact h hz
 
-/-- **The difference of two `A∞` structures is a Maurer--Cartan element** of the Hochschild
-complex: for `A∞` structures `𝒜` and `ℋ` on the same graded module, the difference
-`D = m_𝒜 - m_ℋ` of their suspended Taylor maps satisfies `[m_ℋ, D] = -D{D}`. -/
+/-- *The difference of two $`A_\infty` structures is a Maurer--Cartan element* of the Hochschild
+complex: for $`A_\infty` structures {lean}`𝒜` and {lean}`ℋ` on the same graded module, the
+difference $`D = m_{\mathcal{A}} - m_{\mathcal{H}}` of their suspended Taylor maps satisfies
+$`[m_{\mathcal{H}}, D] = -D\{D\}`. -/
 theorem hochschildDifferential_taylor_sub_taylor (hG : 𝒜.grading = ℋ.grading) :
     ℋ.hochschildDifferential 1 (𝒜.taylor - ℋ.taylor) =
       -brace (ℋ.grading.shift 1) (𝒜.taylor - ℋ.taylor) (𝒜.taylor - ℋ.taylor) 1 := by
@@ -124,8 +132,9 @@ theorem hochschildDifferential_taylor_sub_taylor (hG : 𝒜.grading = ℋ.gradin
     neg_one_smul, sub_neg_eq_add]
   exact eq_neg_of_add_eq_zero_left ((add_assoc _ _ _).trans h)
 
-/-- If two `A∞` structures agree on the words of length at most `e`, the Hochschild differential
-of the difference of their Taylor maps vanishes on the words of length at most `2 e`. -/
+/-- If two $`A_\infty` structures agree on the words of length at most {lean}`e`, the Hochschild
+differential of the difference of their Taylor maps vanishes on the words of length at most $`2 e`.
+-/
 theorem hochschildDifferential_taylor_sub_taylor_apply_eq_zero (hG : 𝒜.grading = ℋ.grading)
     {e : ℕ} (h : ∀ z ∈ filtration R A e, 𝒜.taylor z = ℋ.taylor z) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A (2 * e)) :
@@ -135,9 +144,9 @@ theorem hochschildDifferential_taylor_sub_taylor_apply_eq_zero (hG : 𝒜.gradin
   rw [hochschildDifferential_taylor_sub_taylor hG, LinearMap.neg_apply,
     brace_apply_eq_zero_of_mem_filtration _ _ hD hD (by rwa [← two_mul]), neg_zero]
 
-/-- The Hochschild differentials of two `A∞` structures on the same graded module differ by the
-Gerstenhaber bracket with the difference of their Taylor maps:
-`[m_𝒜, F] = [m_ℋ, F] + [m_𝒜 - m_ℋ, F]`. -/
+/-- The Hochschild differentials of two $`A_\infty` structures on the same graded module differ by
+the Gerstenhaber bracket with the difference of their Taylor maps:
+$`[m_{\mathcal{A}}, F] = [m_{\mathcal{H}}, F] + [m_{\mathcal{A}} - m_{\mathcal{H}}, F]`. -/
 theorem hochschildDifferential_eq_add_gerstenhaberBracket (hG : 𝒜.grading = ℋ.grading) (q : ℤ)
     (F : ReducedTensorWords R A →ₗ[R] A) :
     𝒜.hochschildDifferential q F = ℋ.hochschildDifferential q F +
@@ -148,20 +157,21 @@ theorem hochschildDifferential_eq_add_gerstenhaberBracket (hG : 𝒜.grading = �
 /-! ### The obstruction cochain -/
 
 variable (𝒜 ℋ) in
-/-- The **obstruction cochain** of `𝒜` relative to `ℋ` in arity `n`: the component on the words of
-length `n` of the difference `m_𝒜 - m_ℋ` of the suspended Taylor maps. -/
+/-- The *obstruction cochain* of {lean}`𝒜` relative to {lean}`ℋ` in arity {lean}`n`: the component
+on the words of length {lean}`n` of the difference $`m_{\mathcal{A}} - m_{\mathcal{H}}` of the
+suspended Taylor maps. -/
 noncomputable def obstruction (n : {n : ℕ // 0 < n}) : ReducedTensorWords R A →ₗ[R] A :=
   (𝒜.taylor - ℋ.taylor) ∘ₗ lengthProj R A n
 
 variable (𝒜 ℋ) in
 /-- Unfold the obstruction cochain as the difference of the Taylor maps after the projection onto
-the words of length `n`. -/
+the words of length {lean}`n`. -/
 theorem obstruction_def (n : {n : ℕ // 0 < n}) :
     𝒜.obstruction ℋ n = (𝒜.taylor - ℋ.taylor) ∘ₗ lengthProj R A n :=
   (rfl)
 
 variable (𝒜 ℋ) in
-/-- The obstruction cochain in arity `n` is concentrated on the words of length `n`. -/
+/-- The obstruction cochain in arity {lean}`n` is concentrated on the words of length {lean}`n`. -/
 @[simp]
 theorem obstruction_comp_lengthProj (n : {n : ℕ // 0 < n}) :
     𝒜.obstruction ℋ n ∘ₗ lengthProj R A n = 𝒜.obstruction ℋ n :=
@@ -178,8 +188,8 @@ theorem isHomogeneous_obstruction (hG : 𝒜.grading = ℋ.grading) (n : {n : �
     (h𝒜.sub (ℋ.taylor_isSuspension.isHomogeneous ℋ.m_degree)).comp
       (isHomogeneous_lengthProj (ℋ.grading.shift 1) n)
 
-/-- If `𝒜` and `ℋ` agree on the words of length at most `n`, the obstruction in arity `n + 1` is
-the difference of their Taylor maps on the words of length at most `n + 1`. -/
+/-- If {lean}`𝒜` and {lean}`ℋ` agree on the words of length at most {lean}`n`, the obstruction in
+arity $`n + 1` is the difference of their Taylor maps on the words of length at most $`n + 1`. -/
 theorem obstruction_apply_of_mem_filtration {n : ℕ}
     (h : ∀ z ∈ filtration R A n, 𝒜.taylor z = ℋ.taylor z) {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A (n + 1)) :
@@ -188,8 +198,8 @@ theorem obstruction_apply_of_mem_filtration {n : ℕ}
     apply_lengthProj_of_mem_filtration R A (fun w hw ↦ by
       rw [LinearMap.sub_apply, h w hw, sub_self]) hz, LinearMap.sub_apply]
 
-/-- If two `A∞` structures with the same grading have the same operation of arity `n`, the
-obstruction in arity `n` vanishes. -/
+/-- If two $`A_\infty` structures with the same grading have the same operation of arity {lean}`n`,
+the obstruction in arity {lean}`n` vanishes. -/
 theorem obstruction_eq_zero_of_m_eq (hG : 𝒜.grading = ℋ.grading)
     {n : {n : ℕ // 0 < n}} (hm : 𝒜.m n.val = ℋ.m n.val) :
     𝒜.obstruction ℋ n = 0 := by
@@ -205,7 +215,7 @@ theorem obstruction_eq_zero_of_m_eq (hG : 𝒜.grading = ℋ.grading)
 
 /-! ### The obstruction is a Hochschild cocycle -/
 
-/-- The Taylor map of a minimal `A∞` algebra without operations above arity two, that is of a
+/-- The Taylor map of a minimal $`A_\infty` algebra without operations above arity two, that is of a
 graded algebra, is concentrated on the words of length two. -/
 theorem IsMinimal.taylor_comp_lengthProj_two (hℋ : ℋ.IsMinimal) (hm : ∀ k, 3 ≤ k → ℋ.m k = 0) :
     ℋ.taylor ∘ₗ lengthProj R A ⟨2, two_pos⟩ = ℋ.taylor := by
@@ -222,9 +232,10 @@ theorem IsMinimal.taylor_comp_lengthProj_two (hℋ : ℋ.IsMinimal) (hm : ∀ k,
   · exact (LinearMap.congr_fun (ℋ.taylor_comp_of_eq_zero_of_m_eq_zero ⟨k, hk⟩
       (hm k (by omega))) (PiTensorProduct.tprod R x)).symm
 
-/-- **The Hochschild differential of a graded algebra raises arity by one.**  If the Taylor map of
-`ℋ` is concentrated on the words of length two, the Hochschild differential of `ℋ` sends a cochain
-concentrated on the words of length `n + 1` to one concentrated on the words of length `n + 2`. -/
+/-- *The Hochschild differential of a graded algebra raises arity by one.* If the Taylor map of
+{lean}`ℋ` is concentrated on the words of length two, the Hochschild differential of {lean}`ℋ` sends
+a cochain concentrated on the words of length $`n + 1` to one concentrated on the words of length
+$`n + 2`. -/
 theorem hochschildDifferential_comp_lengthProj
     (ht : ℋ.taylor ∘ₗ lengthProj R A ⟨2, two_pos⟩ = ℋ.taylor) (q : ℤ) {n : ℕ}
     {F : ReducedTensorWords R A →ₗ[R] A} (hF : F ∘ₗ lengthProj R A ⟨n + 1, n.succ_pos⟩ = F) :
@@ -238,9 +249,9 @@ theorem hochschildDifferential_comp_lengthProj
     LinearMap.smul_comp, LinearMap.comp_assoc, ← h₁, ← h₂]
   simp only [← LinearMap.comp_assoc, ht, hF]
 
-/-- For a graded algebra `ℋ`, the Hochschild differential of a cochain without component of
-length `n + 1` vanishes on the words of length `n + 2`: the differential of the component of
-length `j + 1` is concentrated on the words of length `j + 2`. -/
+/-- For a graded algebra {lean}`ℋ`, the Hochschild differential of a cochain without component of
+length $`n + 1` vanishes on the words of length $`n + 2`: the differential of the component of
+length $`j + 1` is concentrated on the words of length $`j + 2`. -/
 private theorem hochschildDifferential_apply_lengthProj_eq_zero
     (ht : ℋ.taylor ∘ₗ lengthProj R A ⟨2, two_pos⟩ = ℋ.taylor) (q : ℤ) {n : ℕ}
     {ψ : ReducedTensorWords R A →ₗ[R] A} (hψ : ψ ∘ₗ lengthProj R A ⟨n + 1, n.succ_pos⟩ = 0)
@@ -285,10 +296,10 @@ private theorem hochschildDifferential_apply_lengthProj_eq_zero
     · rw [LinearMap.sub_apply, LinearMap.comp_apply, apply_lengthProj_of_mem_filtration R A hψj hw,
         sub_self]
 
-/-- **The Hochschild differential of a graded algebra shifts lengths by one.**  If the Taylor map of
-`ℋ` is concentrated on the words of length two, the Hochschild differential of the component of
-length `n + 1` of a cochain `χ` is the component of length `n + 2` of the Hochschild differential
-of `χ`. -/
+/-- *The Hochschild differential of a graded algebra shifts lengths by one.* If the Taylor map of
+{lean}`ℋ` is concentrated on the words of length two, the Hochschild differential of the component
+of length $`n + 1` of a cochain {lean}`χ` is the component of length $`n + 2` of the Hochschild
+differential of {lean}`χ`. -/
 theorem hochschildDifferential_comp_lengthProj_eq
     (ht : ℋ.taylor ∘ₗ lengthProj R A ⟨2, two_pos⟩ = ℋ.taylor) (q : ℤ) (n : ℕ)
     (χ : ReducedTensorWords R A →ₗ[R] A) :
@@ -308,11 +319,11 @@ theorem hochschildDifferential_comp_lengthProj_eq
     LinearMap.comp_apply, hsplit, LinearMap.add_apply,
     hochschildDifferential_apply_lengthProj_eq_zero ht q hd z, zero_add]
 
-/-- **The obstruction is a Hochschild cocycle.**  Let `ℋ` be a graded algebra, presented as a
-minimal `A∞` algebra without operations above arity two, and let `𝒜` be an `A∞` structure with the
-same grading whose Taylor map agrees with that of `ℋ` on the words of length at most `n`, for some
-`n ≥ 2`.  Then the obstruction of `𝒜` in arity `n + 1`, the operation `mₙ₊₁` of `𝒜`, is a
-Hochschild cocycle of `ℋ`. -/
+/-- *The obstruction is a Hochschild cocycle.* Let {lean}`ℋ` be a graded algebra, presented as a
+minimal $`A_\infty` algebra without operations above arity two, and let {lean}`𝒜` be an $`A_\infty`
+structure with the same grading whose Taylor map agrees with that of {lean}`ℋ` on the words of
+length at most {lean}`n`, for some $`n \ge 2`. Then the obstruction of {lean}`𝒜` in arity $`n + 1`,
+the operation $`m_{n+1}` of {lean}`𝒜`, is a Hochschild cocycle of {lean}`ℋ`. -/
 theorem hochschildDifferential_obstruction (hℋ : ℋ.IsMinimal) (hm : ∀ k, 3 ≤ k → ℋ.m k = 0)
     (hG : 𝒜.grading = ℋ.grading) {n : ℕ} (hn : 2 ≤ n)
     (h : ∀ z ∈ filtration R A n, 𝒜.taylor z = ℋ.taylor z) :
@@ -327,9 +338,10 @@ theorem hochschildDifferential_obstruction (hℋ : ℋ.IsMinimal) (hm : ∀ k, 3
 
 /-! ### The obstruction as a coboundary -/
 
-/-- Let `ℋ` be a graded algebra and `χ` a cochain whose degree-zero Hochschild differential is
-`m_𝒜 - m_ℋ` on the words of length `n + 2`.  Then the obstruction of `𝒜` relative to `ℋ` in arity
-`n + 2` is the degree-zero Hochschild differential of the component of `χ` of length `n + 1`. -/
+/-- Let {lean}`ℋ` be a graded algebra and {lean}`χ` a cochain whose degree-zero Hochschild
+differential is $`m_{\mathcal{A}} - m_{\mathcal{H}}` on the words of length $`n + 2`. Then the
+obstruction of {lean}`𝒜` relative to {lean}`ℋ` in arity $`n + 2` is the degree-zero Hochschild
+differential of the component of {lean}`χ` of length $`n + 1`. -/
 theorem hochschildDifferential_comp_lengthProj_eq_obstruction (hℋ : ℋ.IsMinimal)
     (hm : ∀ k, 3 ≤ k → ℋ.m k = 0) {n : ℕ} {χ : ReducedTensorWords R A →ₗ[R] A}
     (hχ : ∀ z, 𝒜.taylor (lengthProj R A ⟨n + 2, by omega⟩ z) -
@@ -344,12 +356,13 @@ theorem hochschildDifferential_comp_lengthProj_eq_obstruction (hℋ : ℋ.IsMini
 
 /-! ### Removing the obstruction by a gauge transformation -/
 
-/-- **A gauge transformation removes a bounded obstruction.**  Let `𝒜` be a minimal `A∞`
-structure whose Taylor map agrees with that of `ℋ`, which has the same grading, on the words of
-length at most `e + 1`.  Let `φ` be a degree-zero cochain vanishing on the words
-of length at most `e` whose Hochschild differential for `ℋ` is `m_ℋ - m_𝒜` on the words of length
-at most `e + 2`.  Then the gauge transformation of `𝒜` by `φ` agrees with `ℋ` on the words of
-length at most `e + 2`. -/
+/-- *A gauge transformation removes a bounded obstruction.* Let {lean}`𝒜` be a minimal $`A_\infty`
+structure whose Taylor map agrees with that of {lean}`ℋ`, which has the same grading, on the words
+of length at most $`e + 1`. Let {lean}`φ` be a degree-zero cochain vanishing on the words of length
+at most {lean}`e` whose Hochschild differential for {lean}`ℋ` is
+$`m_{\mathcal{H}} - m_{\mathcal{A}}` on the words of length at most $`e + 2`. Then the gauge
+transformation of {lean}`𝒜` by {lean}`φ` agrees with {lean}`ℋ` on the words of length at most
+$`e + 2`. -/
 theorem IsMinimal.taylor_gauge_apply_eq_of_hochschildDifferential (h𝒜 : 𝒜.IsMinimal)
     (hG : 𝒜.grading = ℋ.grading) {φ : ReducedTensorWords R A →ₗ[R] A}
     (hφ : LinearMap.IsHomogeneous φ (gradedPiece (𝒜.grading.shift 1)) (𝒜.grading.shift 1).piece 0)

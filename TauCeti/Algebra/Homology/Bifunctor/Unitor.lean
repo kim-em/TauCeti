@@ -7,23 +7,30 @@ module
 
 public import TauCeti.Algebra.Homology.Bifunctor.Single
 public import TauCeti.Algebra.Homology.Bifunctor.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left unitor of a bifunctor on complexes
 
-Let `F : C ⥤ D ⥤ D` be a bifunctor and `X` an object of `C` with `e : F.obj X ≅ 𝟭 D`. Then the
-complex `X[0]` acts as the identity through the totalized bifunctor: for every complex shape `c`
-with tensor signs (`ComplexShape.TensorSigns`) and every complex `K`, there is an isomorphism
-`mapBifunctor X[0] K F c ≅ K`, natural in `K`.
+Let $`F : C \to D \to D` be a bifunctor and $`X` an object of $`C` with
+$`e : F(X) \cong \mathbf{1}_D`. Then the complex $`X[0]` acts as the identity through the totalized
+bifunctor: for every complex shape $`c` with tensor signs ({name}`ComplexShape.TensorSigns`) and
+every complex $`K`, there is an isomorphism $`\operatorname{mapBifunctor}(X[0], K, F, c) \cong K`,
+natural in $`K`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.mapBifunctorLeftUnitor`: the isomorphism `mapBifunctor X[0] K F c ≅ K`
-  attached to `e : F.obj X ≅ 𝟭 D`.
+* {forward}`CategoryTheory.Functor.mapBifunctorLeftUnitor`: the isomorphism
+  $`\operatorname{mapBifunctor}(X[0], K, F, c) \cong K` attached to $`e : F(X) \cong \mathbf{1}_D`.
 
-This adapts Mathlib's `CategoryTheory.GradedObject.mapBifunctorLeftUnitor` and the left unitor
-`HomologicalComplex.leftUnitor` of the monoidal structure on homological complexes, both due to
-Joël Riou, from tensor products to arbitrary bifunctors on complexes.
+This adapts Mathlib's
+{name (scope := "Mathlib.CategoryTheory.GradedObject.Unitor")}`CategoryTheory.GradedObject.mapBifunctorLeftUnitor`
+and the left unitor
+{name (scope := "Mathlib.Algebra.Homology.Monoidal")}`HomologicalComplex.leftUnitor` of the monoidal
+structure on homological complexes, both due to Joël Riou, from tensor products to arbitrary
+bifunctors on complexes.
 -/
 
 public section
@@ -44,7 +51,8 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
 open HomologicalComplex
 
-/-- The term of degree `j` of `mapBifunctor X[0] K F c` is `K.X j`, given `e : F.obj X ≅ 𝟭 D`. -/
+/-- The term of degree {lean}`j` of $`\operatorname{mapBifunctor}(X[0], K, F, c)` is {lean}`K.X j`,
+given {lean}`e : F.obj X ≅ 𝟭 D`. -/
 private def mapBifunctorLeftUnitorX (K : HomologicalComplex D c)
     [HasMapBifunctor ((single C c 0).obj X) K F c] (j : I) :
     (mapBifunctor ((single C c 0).obj X) K F c).X j ≅ K.X j :=
@@ -77,8 +85,8 @@ private lemma mapBifunctorLeftUnitorX_inv_comm (K : HomologicalComplex D c)
     rw [← NatTrans.naturality_assoc, ← e.inv.naturality_assoc, Functor.id_map]
   · simp only [shape _ _ _ hjj', comp_zero, zero_comp]
 
-/-- The left unitor `mapBifunctor X[0] K F c ≅ K` attached to an isomorphism
-`e : F.obj X ≅ 𝟭 D`. -/
+/-- The left unitor $`\operatorname{mapBifunctor}(X[0], K, F, c) \cong K` attached to an isomorphism
+{lean}`e : F.obj X ≅ 𝟭 D`. -/
 def mapBifunctorLeftUnitor (K : HomologicalComplex D c)
     [HasMapBifunctor ((single C c 0).obj X) K F c] :
     mapBifunctor ((single C c 0).obj X) K F c ≅ K :=

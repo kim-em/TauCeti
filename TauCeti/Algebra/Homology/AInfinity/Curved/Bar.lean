@@ -9,70 +9,75 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.CoaugmentedBar
 public import TauCeti.Algebra.Homology.AInfinity.Curved.Algebra
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Insertion
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.OddSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bar coderivation of a curved `A∞` algebra
+# The bar coderivation of a curved $`A_\infty` algebra
 
-The operations `mₙ`, `n ≥ 0`, of a curved `A∞` algebra `A`, suspended, are the Taylor components
-of a single degree-one coderivation `D` of the coaugmented tensor coalgebra `Tᶜ(sA)`, the
-coderivation `TauCeti.TensorWords.gradedCoderiv` with that Taylor map, constant coefficient
-included. On a word `D` is the bar coderivation of the operations of positive arity, extended by
-zero on the empty word, plus the insertion of the curvature `m₀` once into every gap of the word,
-with the Koszul sign of the letters it passes. In particular `D` sends the empty word to the
-one-letter word `m₀`, so unlike the bar differential of an uncurved `A∞` algebra
-(`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential`) it does not annihilate the empty word, and
-it is not the extension of a coderivation of the reduced tensor coalgebra.
+The operations $`m_n`, $`n \ge 0`, of a curved $`A_\infty` algebra $`A`, suspended, are the Taylor
+components of a single degree-one coderivation $`D` of the coaugmented tensor coalgebra $`T^c(sA)`,
+the coderivation {name}`TauCeti.TensorWords.gradedCoderiv` with that Taylor map, constant
+coefficient included. On a word $`D` is the bar coderivation of the operations of positive arity,
+extended by zero on the empty word, plus the insertion of the curvature $`m_0` once into every gap
+of the word, with the Koszul sign of the letters it passes. In particular $`D` sends the empty word
+to the one-letter word $`m_0`, so unlike the bar differential of an uncurved $`A_\infty` algebra
+({name}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential`) it does not annihilate the empty word,
+and it is not the extension of a coderivation of the reduced tensor coalgebra.
 
-The main result is that **`D` squares to zero exactly when the curved Stasheff identities hold**
-(`TauCeti.AInfinity.curvedBarDifferential_comp_self_eq_zero_iff`). The proof does not expand the
-square on every word: `D` anticommutes with the Koszul twist, so `D ∘ D` is a coderivation
-(`TauCeti.TensorWords.IsGradedCoderivation.comp_self`), determined by its letter component. On the
-word `x₁ ⋯ xₙ` of homogeneous letters that component is the suspended curved Stasheff sum of
-arity `n`: the bar coderivation of the operations of positive arity contributes the terms of
-positive inner arity, and the insertions of the curvature the terms of inner arity zero. On the
-empty word it is `m₁(m₀)`.
+The main result is that *$`D` squares to zero exactly when the curved Stasheff identities hold*
+({forward}`TauCeti.AInfinity.curvedBarDifferential_comp_self_eq_zero_iff`). The proof does not
+expand the square on every word: $`D` anticommutes with the Koszul twist, so $`D \circ D` is a
+coderivation ({name}`TauCeti.TensorWords.IsGradedCoderivation.comp_self`), determined by its letter
+component. On the word $`x_1 \cdots x_n` of homogeneous letters that component is the suspended
+curved Stasheff sum of arity $`n`: the bar coderivation of the operations of positive arity
+contributes the terms of positive inner arity, and the insertions of the curvature the terms of
+inner arity zero. On the empty word it is $`m_1(m_0)`.
 
-So the curved Stasheff identities of a family of operations of degree `2 - n` say exactly that its
+So the curved Stasheff identities of a family of operations of degree $`2 - n` say exactly that its
 bar coderivation, whose value on the empty word is the curvature, squares to zero
-(`TauCeti.CurvedAInfinityAlgebra.barDifferential_sq` and
-`TauCeti.CurvedAInfinityAlgebra.ofBarDifferential`). For curvature zero the bar coderivation is the
-bar differential of the uncurved algebra
-(`TauCeti.AInfinityAlgebra.barDifferential_toCurvedAInfinityAlgebra`). Here the tensor coalgebra
-is the algebraic direct sum of the tensor powers, so every word is finite and every sum above is
-finite; no completion is needed to state or prove the equivalence.
+({forward}`TauCeti.CurvedAInfinityAlgebra.barDifferential_sq` and
+{forward}`TauCeti.CurvedAInfinityAlgebra.ofBarDifferential`). For curvature zero the bar
+coderivation is the bar differential of the uncurved algebra
+({forward}`TauCeti.AInfinityAlgebra.barDifferential_toCurvedAInfinityAlgebra`). Here the tensor
+coalgebra is the algebraic direct sum of the tensor powers, so every word is finite and every sum
+above is finite; no completion is needed to state or prove the equivalence.
 
 ## Main definitions
 
-* `TauCeti.AInfinity.curvedBarDifferential`: the coderivation of the coaugmented tensor coalgebra
-  whose Taylor components are the suspensions of a family of operations, the nullary one
+* {forward}`TauCeti.AInfinity.curvedBarDifferential`: the coderivation of the coaugmented tensor
+  coalgebra whose Taylor components are the suspensions of a family of operations, the nullary one
   included.
-* `TauCeti.CurvedAInfinityAlgebra.barDifferential`: the bar coderivation of a curved `A∞` algebra.
-* `TauCeti.CurvedAInfinityAlgebra.ofBarDifferential`: a curved `A∞` algebra from operations whose
-  bar coderivation squares to zero.
+* {forward}`TauCeti.CurvedAInfinityAlgebra.barDifferential`: the bar coderivation of a curved
+  $`A_\infty` algebra.
+* {forward}`TauCeti.CurvedAInfinityAlgebra.ofBarDifferential`: a curved $`A_\infty` algebra from
+  operations whose bar coderivation squares to zero.
 
 ## Main results
 
-* `TauCeti.AInfinity.isGradedCoderivation_curvedBarDifferential` and
-  `TauCeti.AInfinity.isHomogeneous_curvedBarDifferential`: it is a graded coderivation of degree
-  one.
-* `TauCeti.AInfinity.letter_reducedProjection_curvedBarDifferential`: the letter component of the
-  coderivation is the suspended Taylor map plus the curvature on the empty word.
-* `TauCeti.AInfinity.letter_reducedProjection_curvedBarDifferential_comp_self_of_tprod`: the letter
-  component of its square on a word of homogeneous letters is the suspended curved Stasheff sum.
-* `TauCeti.AInfinity.curvedBarDifferential_comp_self_eq_zero_iff`: the coderivation squares to
-  zero exactly when the curved Stasheff identities hold on homogeneous inputs.
-* `TauCeti.CurvedAInfinityAlgebra.barDifferential_sq`: the bar coderivation of a curved `A∞`
-  algebra squares to zero.
-* `TauCeti.AInfinityAlgebra.barDifferential_toCurvedAInfinityAlgebra`: for an uncurved `A∞`
-  algebra it is the coaugmented bar differential.
+* {forward}`TauCeti.AInfinity.isGradedCoderivation_curvedBarDifferential` and
+  {forward}`TauCeti.AInfinity.isHomogeneous_curvedBarDifferential`: it is a graded coderivation of
+  degree one.
+* {forward}`TauCeti.AInfinity.letter_reducedProjection_curvedBarDifferential`: the letter component
+  of the coderivation is the suspended Taylor map plus the curvature on the empty word.
+* {forward}`TauCeti.AInfinity.letter_reducedProjection_curvedBarDifferential_comp_self_of_tprod`:
+  the letter component of its square on a word of homogeneous letters is the suspended curved
+  Stasheff sum.
+* {forward}`TauCeti.AInfinity.curvedBarDifferential_comp_self_eq_zero_iff`: the coderivation squares
+  to zero exactly when the curved Stasheff identities hold on homogeneous inputs.
+* {forward}`TauCeti.CurvedAInfinityAlgebra.barDifferential_sq`: the bar coderivation of a curved
+  $`A_\infty` algebra squares to zero.
+* {forward}`TauCeti.AInfinityAlgebra.barDifferential_toCurvedAInfinityAlgebra`: for an uncurved
+  $`A_\infty` algebra it is the coaugmented bar differential.
 
 ## References
 
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
   obstruction, Part I*, AMS/IP Studies in Advanced Mathematics 46.1, 2009, Section 3.2, for curved
-  (filtered) `A∞` algebras as coderivations of the tensor coalgebra.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+  (filtered) $`A_\infty` algebras as coderivations of the tensor coalgebra.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -89,10 +94,10 @@ open TensorWords
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- The **curved bar coderivation** of a family of operations `mₙ`, `n ≥ 0`, on an internally
-graded module `A`: the graded coderivation of the coaugmented tensor coalgebra of the suspension
-`sA` whose Taylor map is the suspension of the operations of positive arity on the words of
-positive length and the curvature `m₀` on the empty word. -/
+/-- The *curved bar coderivation* of a family of operations $`m_n`, $`n \ge 0`, on an internally
+graded module {lean}`A`: the graded coderivation of the coaugmented tensor coalgebra of the
+suspension $`sA` whose Taylor map is the suspension of the operations of positive arity on the words
+of positive length and the curvature $`m_0` on the empty word. -/
 noncomputable def curvedBarDifferential (G : InternalGrading R A ℤ)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A) :
     TensorWords R A →ₗ[R] TensorWords R A :=
@@ -134,7 +139,7 @@ theorem isGradedCoderivation_curvedBarDifferential :
     IsGradedCoderivation (G.shift 1) 1 (curvedBarDifferential G m) :=
   isGradedCoderivation_gradedCoderiv _ _ 1
 
-/-- **The Taylor map of the curved bar coderivation**: its letter component is the suspended
+/-- *The Taylor map of the curved bar coderivation*: its letter component is the suspended
 Taylor map of the operations of positive arity, plus the curvature on the empty word. -/
 @[simp]
 theorem letter_reducedProjection_curvedBarDifferential (w : TensorWords R A) :
@@ -145,7 +150,7 @@ theorem letter_reducedProjection_curvedBarDifferential (w : TensorWords R A) :
 
 variable {G m}
 
-/-- The curvature `m₀` of operations of degree `2 - n` has degree two, that is degree one in the
+/-- The curvature $`m_0` of operations of degree $`2 - n` has degree two, that is degree one in the
 suspended grading. -/
 private theorem curvature_mem_shift_piece
     (hm : ∀ n, MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece (2 - n)) :
@@ -153,7 +158,7 @@ private theorem curvature_mem_shift_piece
   simpa [InternalGrading.shift_piece, one_add_one_eq_two] using
     (hm 0).map_mem (fun i ↦ i.elim0) ![] fun i ↦ i.elim0
 
-/-- For operations of degree `2 - n`, the curved bar coderivation raises the total degree of the
+/-- For operations of degree $`2 - n`, the curved bar coderivation raises the total degree of the
 suspended words by one. -/
 theorem isHomogeneous_curvedBarDifferential
     (hm : ∀ n, MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece (2 - n)) :
@@ -172,7 +177,7 @@ theorem isHomogeneous_curvedBarDifferential
     · simp [counit_eq_zero_of_mem_gradedPiece _ hw hp]
   exact isHomogeneous_gradedCoderiv _ _ 1 1 (hsusp.add hcurv)
 
-/-- **The curved bar coderivation is odd**: for operations of degree `2 - n`, it anticommutes with
+/-- *The curved bar coderivation is odd*: for operations of degree $`2 - n`, it anticommutes with
 the letterwise Koszul twist of the suspended grading. -/
 theorem map_koszulTwist_curvedBarDifferential
     (hm : ∀ n, MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece (2 - n))
@@ -200,7 +205,7 @@ private theorem suspensionTaylor_gradedCoderiv_reducedProjection_of_tprod
     ← LinearMap.comp_apply (ReducedTensorWords.letter R A),
     ReducedTensorWords.letter_comp_gradedCoderiv]
 
-/-- Twisting the letters before position `r` of a homogeneous word with an inserted letter
+/-- Twisting the letters before position {lean}`r` of a homogeneous word with an inserted letter
 multiplies each of them by its suspended Koszul sign. -/
 private theorem replaceBlock_twist_eq_smul {n r : ℕ} (hr : r ≤ n) (d : ℕ → ℤ) (x : ℕ → A)
     (hx : ∀ i < n, x i ∈ G.piece (d i)) (c : A) (i : Fin (n + 1)) :
@@ -257,10 +262,10 @@ private theorem suspensionTaylor_reducedProjection_twistedInsert_of_tprod
     MultilinearMap.evalNat_def]
   exact congrArg (m 0) (Subsingleton.elim _ _)
 
-/-- **The square of the curved bar coderivation computes the curved Stasheff sums.** On the word
-of the first `n` letters of a family `x` of homogeneous elements, the letter component of the
-square of the curved bar coderivation is the suspended curved Stasheff sum of arity `n`. For
-`n = 0` this is `m₁(m₀)`. -/
+/-- *The square of the curved bar coderivation computes the curved Stasheff sums.* On the word of
+the first {lean}`n` letters of a family {lean}`x` of homogeneous elements, the letter component of
+the square of the curved bar coderivation is the suspended curved Stasheff sum of arity {lean}`n`.
+For $`n = 0` this is $`m_1(m_0)`. -/
 theorem letter_reducedProjection_curvedBarDifferential_comp_self_of_tprod
     (hm : ∀ n, MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece (2 - n))
     (n : ℕ) (d : ℕ → ℤ) (x : ℕ → A) (hx : ∀ i < n, x i ∈ G.piece (d i)) :
@@ -276,9 +281,9 @@ theorem letter_reducedProjection_curvedBarDifferential_comp_self_of_tprod
   -- The counit kills the values of a coderivation, so only the Taylor map of the square remains.
   simp [curvedBarDifferential_eq_add]
 
-/-- **A curved `A∞` structure is a square-zero coderivation.** For operations of degree `2 - n`,
-the curved bar coderivation squares to zero exactly when the curved Stasheff identities hold on
-homogeneous inputs, in every arity, the arity zero included. -/
+/-- *A curved $`A_\infty` structure is a square-zero coderivation.* For operations of degree
+$`2 - n`, the curved bar coderivation squares to zero exactly when the curved Stasheff identities
+hold on homogeneous inputs, in every arity, the arity zero included. -/
 theorem curvedBarDifferential_comp_self_eq_zero_iff
     (hm : ∀ n, MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece (2 - n)) :
     curvedBarDifferential G m ∘ₗ curvedBarDifferential G m = 0 ↔
@@ -309,7 +314,7 @@ theorem curvedBarDifferential_comp_self_eq_zero_iff
 
 end AInfinity
 
-/-! ### The bar coderivation of a curved `A∞` algebra -/
+/-! ### The bar coderivation of a curved $`A_\infty` algebra -/
 
 namespace CurvedAInfinityAlgebra
 
@@ -318,13 +323,13 @@ open TensorWords
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   (𝒜 : CurvedAInfinityAlgebra R A)
 
-/-- The **bar coderivation** of a curved `A∞` algebra: the coderivation of the coaugmented tensor
-coalgebra of its suspension whose Taylor components are its suspended operations, the curvature
-included. -/
+/-- The *bar coderivation* of a curved $`A_\infty` algebra: the coderivation of the coaugmented
+tensor coalgebra of its suspension whose Taylor components are its suspended operations, the
+curvature included. -/
 noncomputable def barDifferential : TensorWords R A →ₗ[R] TensorWords R A :=
   AInfinity.curvedBarDifferential 𝒜.grading 𝒜.m
 
-/-- The bar coderivation of a curved `A∞` algebra is the curved bar coderivation of its
+/-- The bar coderivation of a curved $`A_\infty` algebra is the curved bar coderivation of its
 operations. -/
 theorem barDifferential_def :
     𝒜.barDifferential = AInfinity.curvedBarDifferential 𝒜.grading 𝒜.m :=
@@ -363,13 +368,13 @@ theorem map_koszulTwist_barDifferential (w : TensorWords R A) :
       -𝒜.barDifferential (map ((𝒜.grading.shift 1).koszulTwist 1) w) :=
   AInfinity.map_koszulTwist_curvedBarDifferential 𝒜.m_degree w
 
-/-- **The bar coderivation of a curved `A∞` algebra squares to zero.** -/
+/-- *The bar coderivation of a curved $`A_\infty` algebra squares to zero.* -/
 @[simp]
 theorem barDifferential_sq : 𝒜.barDifferential ∘ₗ 𝒜.barDifferential = 0 :=
   (AInfinity.curvedBarDifferential_comp_self_eq_zero_iff 𝒜.m_degree).2 𝒜.stasheff
 
-/-- The curved `A∞` algebra of operations of degree `2 - n` whose curved bar coderivation squares
-to zero. -/
+/-- The curved $`A_\infty` algebra of operations of degree $`2 - n` whose curved bar coderivation
+squares to zero. -/
 def ofBarDifferential (G : InternalGrading R A ℤ)
     (m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A)
     (hm : ∀ n, MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece (2 - n))
@@ -392,7 +397,7 @@ theorem ofBarDifferential_m (G : InternalGrading R A ℤ)
     (ofBarDifferential G m hm hsq).m = m :=
   (rfl)
 
-/-- The bar coderivation of the curved `A∞` algebra constructed from a square-zero curved bar
+/-- The bar coderivation of the curved $`A_\infty` algebra constructed from a square-zero curved bar
 coderivation is that coderivation. -/
 @[simp]
 theorem barDifferential_ofBarDifferential (G : InternalGrading R A ℤ)
@@ -400,8 +405,8 @@ theorem barDifferential_ofBarDifferential (G : InternalGrading R A ℤ)
     (ofBarDifferential G m hm hsq).barDifferential = AInfinity.curvedBarDifferential G m :=
   (rfl)
 
-/-- A curved `A∞` algebra is recovered from its operations and the vanishing of the square of its
-bar coderivation. -/
+/-- A curved $`A_\infty` algebra is recovered from its operations and the vanishing of the square of
+its bar coderivation. -/
 @[simp]
 theorem ofBarDifferential_self (hsq) : ofBarDifferential 𝒜.grading 𝒜.m 𝒜.m_degree hsq = 𝒜 :=
   ext rfl rfl
@@ -412,8 +417,8 @@ namespace AInfinityAlgebra
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- **The bar coderivation of an uncurved `A∞` algebra, regarded as a curved one, is its
-coaugmented bar differential.** -/
+/-- *The bar coderivation of an uncurved $`A_\infty` algebra, regarded as a curved one, is its
+coaugmented bar differential.* -/
 @[simp]
 theorem barDifferential_toCurvedAInfinityAlgebra (𝒜 : AInfinityAlgebra R A) :
     𝒜.toCurvedAInfinityAlgebra.barDifferential = 𝒜.coaugmentedBarDifferential := by

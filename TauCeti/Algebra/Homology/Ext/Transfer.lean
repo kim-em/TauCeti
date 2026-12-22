@@ -11,39 +11,51 @@ public import Mathlib.Algebra.Group.Torsion
 public import TauCeti.Algebra.Homology.Ext.Total
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.Algebra.Module.Torsion.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Endomorphism actions and transfer injectivity for `Ext` and `TotalExt`
+# Endomorphism actions and transfer injectivity for $`\operatorname{Ext}` and
+{name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt`
 
-In an abelian category `C` with `HasExt.{w} C`, pulling back Mathlib's `End Y`-action along a ring
-homomorphism `ρ : k →+* End Y` from a characteristic-zero division semiring `k` (via
-`HasUniqueDiv.of_ringHom`) shows that `Extⁿ(X, Y)` and `TotalExt X Y` have unique division.
-Combined with additivity of `Ext.mk₀`, we obtain transfer injectivity on `Ext` and `TotalExt`:
-if `ν ≫ α = n • l`, precomposition by `l` is injective, and `n • ·` is injective on `Extᵐ(N, F)`
-(resp. `TotalExt N F`) — for instance when `n ≠ 0` under unique division from an endomorphism
-action on `F` — then precomposition by `α` is injective.
+In an abelian category $`C` with {name (full := CategoryTheory.HasExt)}`HasExt` (at universe $`w`)
+for $`C`, pulling back Mathlib's $`\operatorname{End} Y`-action along a ring homomorphism
+$`\rho : k \to \operatorname{End} Y` from a characteristic-zero division semiring $`k` (via
+{name}`HasUniqueDiv.of_ringHom`) shows that $`\operatorname{Ext}^n(X, Y)` and
+$`\operatorname{TotalExt}(X, Y)` have unique division. Combined with additivity of
+{name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀`, we obtain transfer injectivity on
+$`\operatorname{Ext}` and {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt`: if
+$`\nu \gg \alpha = n \cdot l`, precomposition by $`l` is injective, and $`n \cdot \cdot` is
+injective on $`\operatorname{Ext}^m(N, F)` (resp.
+{name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt` of $`N` and $`F`) — for instance when
+$`n \ne 0` under unique division from an endomorphism action on $`F` — then precomposition by
+$`\alpha` is injective.
 
 ## Main results
 
-* `CategoryTheory.Abelian.Ext.hasUniqueDiv_of_endHom`,
-  `CategoryTheory.Abelian.TotalExt.hasUniqueDiv_of_endHom`: unique division of `Ext` and `TotalExt`
-  when a characteristic-zero division semiring acts on the target.
-* `CategoryTheory.Abelian.Ext.precomp_mk₀_precomp_mk₀_of_comp_eq_nsmul`: the identity
-  `ν* ∘ α* = n • l*` behind the transfer argument on `Ext`.
-* `CategoryTheory.Abelian.Ext.precomp_mk₀_injective_of_comp_eq_nsmul`,
-  `CategoryTheory.Abelian.Ext.precomp_mk₀_injective_of_comp_eq_nsmul_of_endHom`,
-  `CategoryTheory.Abelian.TotalExt.mk₀_comp_injective_of_comp_eq_nsmul`: transfer injectivity on
-  `Ext` and `TotalExt`.
+* {forward}`CategoryTheory.Abelian.Ext.hasUniqueDiv_of_endHom`,
+  {forward}`CategoryTheory.Abelian.TotalExt.hasUniqueDiv_of_endHom`: unique division of
+  $`\operatorname{Ext}` and {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt` when a
+  characteristic-zero division semiring acts on the target.
+* {forward}`CategoryTheory.Abelian.Ext.precomp_mk₀_precomp_mk₀_of_comp_eq_nsmul`: the identity
+  $`\nu^* \circ \alpha^* = n \cdot l^*` behind the transfer argument on $`\operatorname{Ext}`.
+* {forward}`CategoryTheory.Abelian.Ext.precomp_mk₀_injective_of_comp_eq_nsmul`,
+  {forward}`CategoryTheory.Abelian.Ext.precomp_mk₀_injective_of_comp_eq_nsmul_of_endHom`,
+  {forward}`CategoryTheory.Abelian.TotalExt.mk₀_comp_injective_of_comp_eq_nsmul`: transfer
+  injectivity on $`\operatorname{Ext}` and
+  {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Ch. 3.
-* `grh-lean` (https://github.com/lsernau/grh-lean, commit
-  `cf8d57980d503952316f62ee86a46790e7d60e8c`; Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/Cohomology/PointClass/ProjectiveSpace.lean`
-  (`New.Variety.injective_H_map_of_comp_eq_nsmul`) and `src/Lib/Cohomology/Hodge/CupProduct.lean`
-  (`New.Variety.TotalH.smul_eq_comp`, `New.Variety.TotalH.comp_smul`).
+* [grh-lean](https://github.com/lsernau/grh-lean) (commit cf8d57980d503952316f62ee86a46790e7d60e8c;
+  Apache 2.0, Copyright 2026 Anthropic, PBC), files
+  src/Lib/Cohomology/PointClass/ProjectiveSpace.lean (the source's transfer injectivity lemma for
+  maps on H) and src/Lib/Cohomology/Hodge/CupProduct.lean (the source's lemma expressing scalar
+  multiplication on TotalH as a composition, the source's lemma on composition with a scalar
+  multiple in TotalH).
 -/
 
 public section
@@ -57,13 +69,14 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 namespace Ext
 variable {X Y N' N Q F : C}
 
-/-- If a characteristic-zero division semiring acts on `Y`, then `Extⁿ(X, Y)` has unique
-division. -/
+/-- If a characteristic-zero division semiring acts on {lean}`Y`, then $`\operatorname{Ext}^n(X, Y)`
+has unique division. -/
 lemma hasUniqueDiv_of_endHom {k : Type*} [DivisionSemiring k] [CharZero k]
     (ρ : k →+* End Y) (n : ℕ) : HasUniqueDiv (Ext.{w} X Y n) :=
   HasUniqueDiv.of_ringHom (R := End Y) ρ
 
-/-- If `ν ≫ α = n • l`, precomposing with `α` then `ν` equals `n` times precomposing with `l`. -/
+/-- If $`\nu \gg \alpha = n \cdot l`, precomposing with {lean}`α` then {lean}`ν` equals {lean}`n`
+times precomposing with {lean}`l`. -/
 lemma precomp_mk₀_precomp_mk₀_of_comp_eq_nsmul {α : N' ⟶ N} {ν : Q ⟶ N'} {l : Q ⟶ N} {n : ℕ}
     (h_comp : ν ≫ α = n • l) (m : ℕ) (x : Ext.{w} N F m) :
     (Ext.mk₀ ν).precomp F (zero_add m) ((Ext.mk₀ α).precomp F (zero_add m) x) =
@@ -74,9 +87,10 @@ lemma precomp_mk₀_precomp_mk₀_of_comp_eq_nsmul {α : N' ⟶ N} {ν : Q ⟶ N
   rw [h, Ext.mk₀_nsmul]
   exact Ext.nsmul_comp n (Ext.mk₀ l) x (zero_add m)
 
-/-- Transfer injectivity for contravariant `Ext`: if `ν ≫ α = n • l`, precomposition with `l`
-is injective on `Extᵐ(-, F)`, and `n • ·` is injective on `Extᵐ(N, F)`, then precomposition with
-`α` is injective on `Extᵐ(-, F)`. -/
+/-- Transfer injectivity for contravariant {name}`Ext`: if $`\nu \gg \alpha = n \cdot l`,
+precomposition with {lean}`l` is injective on $`\operatorname{Ext}^m(-, F)`, and $`n \cdot \cdot` is
+injective on $`\operatorname{Ext}^m(N, F)`, then precomposition with {lean}`α` is injective on
+$`\operatorname{Ext}^m(-, F)`. -/
 lemma precomp_mk₀_injective_of_comp_eq_nsmul {α : N' ⟶ N} {ν : Q ⟶ N'} {l : Q ⟶ N} {n m : ℕ}
     (h_comp : ν ≫ α = n • l)
     (hl : Function.Injective ((Ext.mk₀ l).precomp F (zero_add m)))
@@ -90,7 +104,7 @@ lemma precomp_mk₀_injective_of_comp_eq_nsmul {α : N' ⟶ N} {ν : Q ⟶ N'} {
       (map_nsmul ((Ext.mk₀ l).precomp F (zero_add m)) n x).symm
   exact Function.Injective.of_comp (hcomp ▸ hl.comp hn)
 
-/-- Transfer injectivity when a characteristic-zero division semiring acts on `F`. -/
+/-- Transfer injectivity when a characteristic-zero division semiring acts on {lean}`F`. -/
 lemma precomp_mk₀_injective_of_comp_eq_nsmul_of_endHom {k : Type*} [DivisionSemiring k] [CharZero k]
     (ρ : k →+* End F) {α : N' ⟶ N} {ν : Q ⟶ N'} {l : Q ⟶ N} {n m : ℕ}
     (hn : n ≠ 0) (h_comp : ν ≫ α = n • l)
@@ -105,15 +119,16 @@ namespace TotalExt
 
 variable {X Y : C}
 
-/-- If a characteristic-zero division semiring acts on `Y`, then `TotalExt X Y` has unique
-division. -/
+/-- If a characteristic-zero division semiring acts on {lean}`Y`, then {lean}`TotalExt X Y` has
+unique division. -/
 lemma hasUniqueDiv_of_endHom {k : Type*} [DivisionSemiring k] [CharZero k]
     (ρ : k →+* End Y) : HasUniqueDiv (TotalExt.{w} X Y) :=
   HasUniqueDiv.of_ringHom (R := End Y) ρ
 
-/-- Transfer injectivity for contravariant `TotalExt`: if `ν ≫ α = n • l`, precomposition with `l`
-is injective on `TotalExt - F`, and `n • ·` is injective on `TotalExt N F`, then precomposition
-with `α` is injective on `TotalExt - F`. -/
+/-- Transfer injectivity for contravariant {name}`TotalExt`: if $`\nu \gg \alpha = n \cdot l`,
+precomposition with {lean}`l` is injective on {name}`TotalExt`$`(-,` {lean}`F`$`)`, and
+$`n \cdot \cdot` is injective on {lean}`TotalExt N F`, then precomposition with {lean}`α` is
+injective on {name}`TotalExt`$`(-,` {lean}`F`$`)`. -/
 lemma mk₀_comp_injective_of_comp_eq_nsmul {Q N' N F : C} {α : N' ⟶ N} {ν : Q ⟶ N'} {l : Q ⟶ N}
     {n : ℕ} (h_comp : ν ≫ α = n • l)
     (hl : Function.Injective (TotalExt.comp (Z := F) (TotalExt.mk₀.{w} l)))

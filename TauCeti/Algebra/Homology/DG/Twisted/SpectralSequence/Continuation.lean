@@ -10,50 +10,60 @@ public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence
 public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Homotopy
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps and the index spectral sequence
 
-Let `ν` be a continuation cocycle from a twisting cocycle `mP` on `(P, ind)` to a twisting cocycle
-`mQ` on `(Q, indQ)`.  Its continuation map `ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨Q⟩` sends `α ⊗ x` to
-`Σ_y (α · ν x y) ⊗ y`, so it preserves the index filtrations `F_p = ⊕_{ind x ≤ p} ℳ ⊗ ⟨x⟩` as
-soon as `ν x y = 0` whenever `ind x < indQ y`.  This holds automatically when the algebra is
-concentrated in cohomological degrees `≤ 0`, since `ν x y` has degree `indQ y - ind x`
-(`ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`); this is the situation of the cubical chains
-on a loop space.
+Let $`\nu` be a continuation cocycle from a twisting cocycle $`\mathit{mP}` on
+$`(P, \operatorname{ind})` to a twisting cocycle $`\mathit{mQ}` on $`(Q, \operatorname{indQ})`. Its
+continuation map $`\mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle Q\rangle`
+sends $`\alpha \otimes x` to $`\sum_y (\alpha \cdot \nu(x, y)) \otimes y`, so it preserves the index
+filtrations $`F_p = \bigoplus_{\operatorname{ind}(x) \le p} \mathcal{M} \otimes \langle x\rangle` as
+soon as $`\nu x y = 0` whenever $`\operatorname{ind}(x) < \operatorname{indQ}(y)`. This holds
+automatically when the algebra is concentrated in cohomological degrees $`\le 0`, since $`\nu x y`
+has degree $`\operatorname{indQ}(y) - \operatorname{ind}(x)`
+({name (full := TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos)}`ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`);
+this is the situation of the cubical chains on a loop space.
 
 The continuation map is then a morphism of filtered complexes, and so induces a morphism of the
-index spectral sequences (`TauCeti.TwistingCocycle.indexSpectralSequence`), compatibly with the
-Kronecker cocycle and with composition of continuation cocycles.
+index spectral sequences ({name}`TauCeti.TwistingCocycle.indexSpectralSequence`), compatibly with
+the Kronecker cocycle and with composition of continuation cocycles.
 
-Continuation cocycles joined by a parametrized cocycle `η` give chain homotopic continuation maps
-(`TauCeti.ParametrizedCocycle.homotopy`). The entry `η.h x y` has degree `indQ y - ind x - 1`, so
-over an algebra concentrated in degrees `≤ 0` it vanishes as soon as `ind x + 1 < indQ y`
-(`TauCeti.ParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`). The homotopy then raises the
-index filtration by at most one (`TauCeti.ParametrizedCocycle.isFiltered_homotopy`), like a cellular
-homotopy, which carries the `p`-skeleton into the `(p + 1)`-skeleton. Such a homotopy does not
-change the induced maps of spectral sequences from the second page `E₂` on, page `3` in Mathlib's
-numbering (`CochainComplex.spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy`), so the
-two continuation cocycles induce the same maps there
-(`TauCeti.ParametrizedCocycle.indexSpectralSequenceMap_hom_eq`). On the first page they may differ.
+Continuation cocycles joined by a parametrized cocycle $`\eta` give chain homotopic continuation
+maps ({name}`TauCeti.ParametrizedCocycle.homotopy`). The entry $`h(x, y)` of $`\eta` has degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1`, so over an algebra concentrated in degrees
+$`\le 0` it vanishes as soon as $`\operatorname{ind}(x) + 1 < \operatorname{indQ}(y)`
+({name}`TauCeti.ParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`). The homotopy then raises
+the index filtration by at most one ({forward}`TauCeti.ParametrizedCocycle.isFiltered_homotopy`),
+like a cellular homotopy, which carries the $`p`-skeleton into the $`(p + 1)`-skeleton. Such a
+homotopy does not change the induced maps of spectral sequences from the second page $`E_2` on, page
+$`3` in Mathlib's numbering
+({name}`CochainComplex.spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy`), so the two
+continuation cocycles induce the same maps there
+({forward}`TauCeti.ParametrizedCocycle.indexSpectralSequenceMap_hom_eq`). On the first page they may
+differ.
 
 ## Main definitions
 
-* `TauCeti.ContinuationCocycle.indexFiltrationMap`: the morphism of filtered complexes induced by
-  a continuation cocycle.
-* `TauCeti.ContinuationCocycle.indexSpectralSequenceMap`: the induced morphism of index spectral
-  sequences.
+* {forward}`TauCeti.ContinuationCocycle.indexFiltrationMap`: the morphism of filtered complexes
+  induced by a continuation cocycle.
+* {forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap`: the induced morphism of index
+  spectral sequences.
 
 ## Main results
 
-* `TauCeti.ContinuationCocycle.indexFiltrationMap_refl`, `indexFiltrationMap_comp`: functoriality at
-  the level of filtered complexes.
-* `TauCeti.ContinuationCocycle.indexSpectralSequenceMap_refl`,
-  `TauCeti.ContinuationCocycle.indexSpectralSequenceMap_comp`: functoriality.
-* `TauCeti.ParametrizedCocycle.isFiltered_homotopy`: the homotopy of a parametrized cocycle without
-  entries raising the index by more than one raises the index filtration by at most one.
-* `TauCeti.ParametrizedCocycle.indexSpectralSequenceMap_hom_eq`: continuation cocycles joined by
-  such a parametrized cocycle induce the same morphisms on the pages `r ≥ 3`.
+* {forward}`TauCeti.ContinuationCocycle.indexFiltrationMap_refl`,
+  {forward (full := TauCeti.ContinuationCocycle.indexFiltrationMap_comp)}`indexFiltrationMap_comp`:
+  functoriality at the level of filtered complexes.
+* {forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_refl`,
+  {forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_comp`: functoriality.
+* {forward}`TauCeti.ParametrizedCocycle.isFiltered_homotopy`: the homotopy of a parametrized cocycle
+  without entries raising the index by more than one raises the index filtration by at most one.
+* {forward}`TauCeti.ParametrizedCocycle.indexSpectralSequenceMap_hom_eq`: continuation cocycles
+  joined by such a parametrized cocycle induce the same morphisms on the pages $`r \ge 3`.
 
 ## References
 
@@ -85,7 +95,7 @@ variable (hM : IsDGRightModule h ℳ dM)
 
 namespace ContinuationCocycle
 
-/-- **The morphism of filtered complexes of a continuation cocycle**: for a continuation cocycle
+/-- *The morphism of filtered complexes of a continuation cocycle*: for a continuation cocycle
 with no entries strictly increasing the index, the continuation map as a morphism between the
 functors of the index filtrations. -/
 noncomputable def indexFiltrationMap (ν : ContinuationCocycle mP mQ)
@@ -97,14 +107,15 @@ noncomputable def indexFiltrationMap (ν : ContinuationCocycle mP mQ)
   CochainComplex.filtrationFunctorMap _ _ (ν.continuationHom hM)
     (ν.factors_twistedIndexSubobject hM hν)
 
-/-- `indexFiltrationMap` is the morphism of filtration functors induced by the continuation map. -/
+/-- {name}`indexFiltrationMap` is the morphism of filtration functors induced by the continuation
+map. -/
 theorem indexFiltrationMap_eq (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0) :
     ν.indexFiltrationMap hM hν = CochainComplex.filtrationFunctorMap _ _ (ν.continuationHom hM)
       (ν.factors_twistedIndexSubobject hM hν) :=
   (rfl)
 
-/-- The components of `indexFiltrationMap` are restrictions of the continuation map. -/
+/-- The components of {name}`indexFiltrationMap` are restrictions of the continuation map. -/
 @[reassoc (attr := simp)]
 theorem indexFiltrationMap_app_comp (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0) (a : EInt) :
@@ -138,7 +149,7 @@ theorem indexFiltrationMap_comp (ν₁ : ContinuationCocycle mP mQ)
       (ν₂.factors_twistedIndexSubobject hM hν₂)]
   rfl
 
-/-- **The morphism of index spectral sequences of a continuation cocycle** with no entries
+/-- *The morphism of index spectral sequences of a continuation cocycle* with no entries
 strictly increasing the index: the morphism of spectral sequences induced by its morphism of
 filtered complexes. -/
 noncomputable def indexSpectralSequenceMap (ν : ContinuationCocycle mP mQ)
@@ -147,7 +158,8 @@ noncomputable def indexSpectralSequenceMap (ν : ContinuationCocycle mP mQ)
   Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
     (CochainComplex.spectralObjectMap (ν.indexFiltrationMap hM hν))
 
-/-- `indexSpectralSequenceMap` is the morphism of spectral sequences of `indexFiltrationMap`. -/
+/-- {name}`indexSpectralSequenceMap` is the morphism of spectral sequences of
+{name}`indexFiltrationMap`. -/
 theorem indexSpectralSequenceMap_eq (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0) :
     ν.indexSpectralSequenceMap hM hν =
@@ -182,9 +194,9 @@ namespace ParametrizedCocycle
 
 variable {ν₀ ν₁ : ContinuationCocycle mP mQ}
 
-/-- **The homotopy of a parametrized cocycle raises the index filtration by at most one** when the
-parametrized cocycle has no entries raising the index by more than one: it sends the piece `F_n`
-of the index filtration into the piece `F_(n + 1)`. -/
+/-- *The homotopy of a parametrized cocycle raises the index filtration by at most one* when the
+parametrized cocycle has no entries raising the index by more than one: it sends the piece $`F_n`
+of the index filtration into the piece $`F_{n + 1}`. -/
 theorem isFiltered_homotopy (η : ParametrizedCocycle ν₀ ν₁)
     (hη : ∀ x y, ind x + 1 < indQ y → η.h x y = 0) :
     (η.homotopy hM).IsFiltered (mP.twistedIndexSubobject hM)
@@ -200,11 +212,11 @@ theorem isFiltered_homotopy (η : ParametrizedCocycle ν₀ ν₁)
         ((mP.mem_range_twistedIndexSubobject_arrow_f_iff hM n _ _).1 ⟨x, rfl⟩)))
   · exact ⟨0, by rw [η.homotopy_hom_eq_zero hM hij, comp_zero, zero_comp]⟩
 
-/-- **Homotopic continuation cocycles induce the same maps of index spectral sequences from the
-second page on.** If the parametrized cocycle `η` joining `ν₀` to `ν₁` has no entries raising the
-index by more than one, as over an algebra concentrated in degrees `≤ 0`
-(`TauCeti.ParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`), then `ν₀` and `ν₁` induce the
-same morphism on every page `r ≥ 3`, that is from `E₂` on. -/
+/-- *Homotopic continuation cocycles induce the same maps of index spectral sequences from the
+second page on.* If the parametrized cocycle {lean}`η` joining {lean}`ν₀` to {lean}`ν₁` has no
+entries raising the index by more than one, as over an algebra concentrated in degrees $`\le 0`
+({name}`TauCeti.ParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`), then {lean}`ν₀` and
+{lean}`ν₁` induce the same morphism on every page $`r \ge 3`, that is from $`E_2` on. -/
 theorem indexSpectralSequenceMap_hom_eq (η : ParametrizedCocycle ν₀ ν₁)
     (hν₀ : ∀ x y, ind x < indQ y → ν₀.ν x y = 0) (hν₁ : ∀ x y, ind x < indQ y → ν₁.ν x y = 0)
     (hη : ∀ x y, ind x + 1 < indQ y → η.h x y = 0) (r : ℤ) (hr : 3 ≤ r) :

@@ -7,21 +7,27 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact triangles in triangulated subcategories of the derived category
 
-A short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` in an abelian category gives a distinguished
-triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` of single complexes in the derived category (Mathlib's
-`CategoryTheory.ShortComplex.ShortExact.singleTriangle`). For a triangulated subcategory `P` of
-the derived category containing every object placed in degree `0`, such as the bounded or the
-bounded below derived category, this triangle lifts to `P`
-(`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle`), where it is still distinguished
-(`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle_distinguished`) and natural in
-morphisms of short exact sequences
-(`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle.map`).
-Functors defined only on `P`, such as Mathlib's bounded below right derived functors
-`CategoryTheory.Functor.rightDerivedFunctorPlus`, can therefore be applied to it.
+A short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` in an abelian
+category gives a distinguished triangle
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]` of single complexes in the
+derived category (Mathlib's {name}`CategoryTheory.ShortComplex.ShortExact.singleTriangle`). For a
+triangulated subcategory $`P` of the derived category containing every object placed in degree $`0`,
+such as the bounded or the bounded below derived category, this triangle lifts to $`P`
+({forward}`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle`), where it is still
+distinguished ({forward}`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle_distinguished`)
+and natural in morphisms of short exact sequences
+({forward}`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle.map`). Functors defined only on
+$`P`, such as Mathlib's bounded below right derived functors
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus")}`CategoryTheory.Functor.rightDerivedFunctorPlus`,
+can therefore be applied to it.
 -/
 
 @[expose] public section
@@ -37,10 +43,10 @@ namespace CategoryTheory.ShortComplex.ShortExact
 variable (P : ObjectProperty (DerivedCategory A)) [P.IsTriangulated]
   (hP : ∀ X, P ((DerivedCategory.singleFunctor A 0).obj X)) {S : ShortComplex A}
 
-/-- The triangle of single objects associated with a short exact sequence, lifted to a
-triangulated subcategory `P` of the derived category containing the objects placed in degree `0`.
-Its connecting morphism is the unique lift of the connecting morphism
-`CategoryTheory.ShortComplex.ShortExact.singleδ` of the derived single triangle. -/
+/-- The triangle of single objects associated with a short exact sequence, lifted to a triangulated
+subcategory {lean}`P` of the derived category containing the objects placed in degree $`0`. Its
+connecting morphism is the unique lift of the connecting morphism
+{name}`CategoryTheory.ShortComplex.ShortExact.singleδ` of the derived single triangle. -/
 @[implicit_reducible, simps! obj₁ obj₂ obj₃ mor₁ mor₂ mor₃]
 noncomputable def liftSingleTriangle (hS : S.ShortExact) : Triangle P.FullSubcategory :=
   Triangle.mk ((P.lift (DerivedCategory.singleFunctor A 0) hP).map S.f)

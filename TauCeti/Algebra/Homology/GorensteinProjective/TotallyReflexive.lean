@@ -11,63 +11,74 @@ public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Category.ModuleCat.Ext.Extension
 public import TauCeti.LinearAlgebra.Dual.Reflexive
 public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally reflexive modules
 
-Let `A` be a ring. A finitely generated left `A`-module `M` is **totally reflexive** when
-evaluation `M ⟶ M**` is bijective and `Ext^i(M, A) = 0` and `Ext^i(M*, A) = 0` for all `i > 0`.
-Here `M* = Hom_A(M, A)` is a right `A`-module, that is, an `Aᵐᵒᵖ`-module, and `M**` is its
-`A`-valued dual (`TauCeti.opDualEval`). Following Auslander and Bridger, over a left and right
-noetherian ring these are exactly the Gorenstein-projective modules.
+Let $`A` be a ring. A finitely generated left $`A`-module $`M` is *totally reflexive* when
+evaluation $`M \longrightarrow M\cdot\cdot` is bijective and $`\operatorname{Ext}^i(M, A) = 0` and
+$`\operatorname{Ext}^i(M^*, A) = 0` for all $`i > 0`. Here $`M^* = \operatorname{Hom}_A(M, A)` is a
+right $`A`-module, that is, an $`A^{mop}`-module, and $`M\cdot\cdot` is its $`A`-valued dual
+({name}`TauCeti.opDualEval`). Following Auslander and Bridger, over a left and right noetherian ring
+these are exactly the Gorenstein-projective modules.
 
-**Gorenstein-projective modules are totally reflexive**, over any ring. Let `P` be a complete
-resolution of `M`.
+*Gorenstein-projective modules are totally reflexive*, over any ring. Let $`P` be a complete
+resolution of $`M`.
 
-* Every module of cycles `Zᵐ` of `P` is reflexive: it is the kernel of `Pᵐ ⟶ Pᵐ⁺¹`, every
-  functional on it extends to `Pᵐ`, and finitely generated projective modules are reflexive
-  (`TauCeti.opDualEval_bijective_of_exact`).
-* `Ext^{>0}(M, A) = 0` is `TauCeti.IsGorensteinProjective.ext_eq_zero`.
-* Dualizing `0 ⟶ Zᵐ ⟶ Pᵐ ⟶ Zᵐ⁺¹ ⟶ 0` gives a short exact sequence
-  `0 ⟶ (Zᵐ⁺¹)* ⟶ (Pᵐ)* ⟶ (Zᵐ)* ⟶ 0` of right modules with projective middle term. A functional on
-  `(Zᵐ⁺¹)*` is evaluation at some `z ∈ Zᵐ⁺¹` by reflexivity, so it extends to `(Pᵐ)*` as
-  evaluation at a preimage of `z`. Hence `Ext¹((Zᵐ)*, A) = 0`, and dimension shifting gives
-  `Ext^{>0}((Zᵐ)*, A) = 0` for every `m`.
+* Every module of cycles $`Z^m` of $`P` is reflexive: it is the kernel of
+  $`P^m \longrightarrow P^{m+1}`, every functional on it extends to $`P^m`, and finitely generated
+  projective modules are reflexive ({name}`TauCeti.opDualEval_bijective_of_exact`).
+* $`\operatorname{Ext}^{>0}(M, A) = 0` is {name}`TauCeti.IsGorensteinProjective.ext_eq_zero`.
+* Dualizing $`0 \longrightarrow Z^m \longrightarrow P^m \longrightarrow Z^{m+1} \longrightarrow 0`
+  gives a short exact sequence
+  $`0 \longrightarrow (Z^{m+1})^* \longrightarrow (P^m)^* \longrightarrow (Z^m)^* \longrightarrow 0`
+  of right modules with projective middle term. A functional on $`(Z^{m+1})^*` is evaluation at some
+  $`z \in Z^{m+1}` by reflexivity, so it extends to $`(P^m)^*` as evaluation at a preimage of $`z`.
+  Hence $`\operatorname{Ext}^1((Z^m)^*, A) = 0`, and dimension shifting gives
+  $`\operatorname{Ext}^{>0}((Z^m)^*, A) = 0` for every $`m`.
 
-**Totally reflexive modules are Gorenstein-projective** over a left and right noetherian ring.
+*Totally reflexive modules are Gorenstein-projective* over a left and right noetherian ring.
 A complete resolution is spliced from syzygies and cosyzygies
-(`TauCeti.isGorensteinProjective_of_isCompleteResolutionStep`).
+({name}`TauCeti.isGorensteinProjective_of_isCompleteResolutionStep`).
 
-* Syzygies, using that `A` is left noetherian: a finitely generated module `X` with
-  `Ext^{>0}(X, A) = 0` is a quotient `0 ⟶ X' ⟶ Aⁿ ⟶ X ⟶ 0` with `X'` of the same kind.
-* Cosyzygies, using that `A` is right noetherian: for `M` totally reflexive, `M*` is finitely
-  generated, and generators `φ₁, …, φₖ` give `j = (φᵢ) : M ⟶ Aᵏ`. Its dual `(Aᵏ)* ⟶ M*` is
-  surjective, so `j` is injective as `M` is reflexive, and its cokernel `M'` is totally reflexive:
-  the dual sequence `0 ⟶ M'* ⟶ (Aᵏ)* ⟶ M* ⟶ 0` is exact, `Ext` shifts along both sequences, and
-  `M'` is reflexive by `TauCeti.opDualEval_bijective_of_exact_of_surjective`, using
-  `Ext¹(M*, A) = 0`.
+* Syzygies, using that $`A` is left noetherian: a finitely generated module $`X` with
+  $`\operatorname{Ext}^{>0}(X, A) = 0` is a quotient
+  $`0 \longrightarrow X' \longrightarrow A^n \longrightarrow X \longrightarrow 0` with $`X'` of the
+  same kind.
+* Cosyzygies, using that $`A` is right noetherian: for $`M` totally reflexive, $`M^*` is finitely
+  generated, and generators $`\varphi_1, \ldots, \varphi_k` give
+  $`j = (\varphi_i) : M \longrightarrow A^k`. Its dual $`(A^k)^* \longrightarrow M^*` is surjective,
+  so $`j` is injective as $`M` is reflexive, and its cokernel $`M'` is totally reflexive: the dual
+  sequence $`0 \longrightarrow M'^* \longrightarrow (A^k)^* \longrightarrow M^* \longrightarrow 0`
+  is exact, $`\operatorname{Ext}` shifts along both sequences, and $`M'` is reflexive by
+  {name}`TauCeti.opDualEval_bijective_of_exact_of_surjective`, using
+  $`\operatorname{Ext}^1(M^*, A) = 0`.
 
 ## Main definitions
 
-* `TauCeti.IsTotallyReflexive`: totally reflexive modules.
+* {forward}`TauCeti.IsTotallyReflexive`: totally reflexive modules.
 
 ## Main results
 
-* `TauCeti.IsGorensteinProjective.isTotallyReflexive`: Gorenstein-projective modules are totally
-  reflexive.
-* `TauCeti.IsTotallyReflexive.isGorensteinProjective`: over a left and right noetherian ring,
-  totally reflexive modules are Gorenstein-projective.
-* `TauCeti.isTotallyReflexive_iff_isGorensteinProjective`: the two notions agree over a left and
-  right noetherian ring.
+* {forward}`TauCeti.IsGorensteinProjective.isTotallyReflexive`: Gorenstein-projective modules are
+  totally reflexive.
+* {forward}`TauCeti.IsTotallyReflexive.isGorensteinProjective`: over a left and right noetherian
+  ring, totally reflexive modules are Gorenstein-projective.
+* {forward}`TauCeti.isTotallyReflexive_iff_isGorensteinProjective`: the two notions agree over a
+  left and right noetherian ring.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969),
-  Proposition (3.8): condition (c) there, `M` reflexive with `Ext^i(M, R) = Ext^i(M*, R) = 0` for
-  `i > 0`, characterizes the modules of Gorenstein dimension zero.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Proposition
+  (3.8): condition (c) there, $`M` reflexive with
+  $`\operatorname{Ext}^i(M, R) = \operatorname{Ext}^i(M^*, R) = 0` for $`i > 0`, characterizes the
+  modules of Gorenstein dimension zero.
 * L. L. Avramov, A. Martsinkovsky, *Absolute, relative, and Tate cohomology of modules of finite
   Gorenstein dimension*, Proc. London Math. Soc. (3) 85 (2002), 393–440: §2, p. 398, for the
-  name "totally reflexive" over a left and right noetherian ring, and Theorem 3.1 with `g = 0`,
+  name "totally reflexive" over a left and right noetherian ring, and Theorem 3.1 with $`g = 0`,
   (i) ⇔ (iv), for the equivalence with having a complete resolution.
 -/
 
@@ -81,17 +92,18 @@ namespace TauCeti
 
 variable (A : Type u) [Ring A]
 
-/-- A finitely generated left `A`-module `M` is **totally reflexive** when evaluation into its
-double dual is bijective and `Ext^{n+1}(M, A) = 0` and `Ext^{n+1}(M*, A) = 0` for every `n`, where
-`M*` is the right module `Hom_A(M, A)`. -/
+/-- A finitely generated left {lean}`A`-module {lean}`M` is *totally reflexive* when evaluation into
+its double dual is bijective and $`\operatorname{Ext}^{n+1}(M, A) = 0` and
+$`\operatorname{Ext}^{n+1}(M^*, A) = 0` for every $`n`, where $`M^*` is the right module
+$`\operatorname{Hom}_A(M, A)`. -/
 structure IsTotallyReflexive (M : ModuleCat.{u} A) : Prop where
   /-- A totally reflexive module is finitely generated. -/
   finite : Module.Finite A M
-  /-- Evaluation `M ⟶ M**` is bijective. -/
+  /-- Evaluation $`M \longrightarrow M\cdot\cdot` is bijective. -/
   bijective_opDualEval : Function.Bijective (opDualEval A M)
-  /-- `Ext^{n+1}(M, A) = 0`. -/
+  /-- $`\operatorname{Ext}^{n+1}(M, A) = 0`. -/
   ext_eq_zero (n : ℕ) (e : Ext.{u} M (ModuleCat.of A A) (n + 1)) : e = 0
-  /-- `Ext^{n+1}(M*, A) = 0`. -/
+  /-- $`\operatorname{Ext}^{n+1}(M^*, A) = 0`. -/
   ext_dual_eq_zero (n : ℕ)
     (e : Ext.{u} (ModuleCat.of Aᵐᵒᵖ (Module.Dual A M)) (ModuleCat.of Aᵐᵒᵖ A) (n + 1)) : e = 0
 
@@ -128,9 +140,11 @@ private theorem bijective_opDualEval (m : ℤ) {N : ModuleCat.{u} A} (e : N ≅ 
   simp only [LinearMap.lcomp_apply', LinearMap.comp_apply, ModuleCat.hom_comp, this]
   simp
 
-/-- The duals of the cycles of a totally acyclic complex have no higher extensions by `A`: the
-dual sequences `0 ⟶ (Zᵏ⁺¹)* ⟶ (Pᵏ)* ⟶ (Zᵏ)* ⟶ 0` form a chain, and a functional on `(Zᵏ⁺¹)*` is
-evaluation at some `z ∈ Zᵏ⁺¹`, the image of some `p ∈ Pᵏ`, so evaluation at `p` extends it. -/
+/-- The duals of the cycles of a totally acyclic complex have no higher extensions by {lean}`A`: the
+dual sequences
+$`0 \longrightarrow (Z^{k+1})^* \longrightarrow (P^k)^* \longrightarrow (Z^k)^* \longrightarrow 0`
+form a chain, and a functional on $`(Z^{k+1})^*` is evaluation at some $`z \in Z^{k+1}`, the image
+of some $`p \in P^k`, so evaluation at $`p` extends it. -/
 private theorem ext_dual_cycles_eq_zero (n : ℕ) (m : ℤ)
     (e : Ext.{u} (ModuleCat.of Aᵐᵒᵖ (Module.Dual A (P.cycles m))) (ModuleCat.of Aᵐᵒᵖ A) (n + 1)) :
     e = 0 := by
@@ -171,7 +185,7 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- **Gorenstein-projective modules are totally reflexive**, over any ring. -/
+/-- *Gorenstein-projective modules are totally reflexive*, over any ring. -/
 theorem IsGorensteinProjective.isTotallyReflexive {M : ModuleCat.{u} A}
     (hM : IsGorensteinProjective A M) : IsTotallyReflexive A M := by
   obtain ⟨P, hP, ⟨i⟩⟩ := (isGorensteinProjective_iff M).1 hM
@@ -188,12 +202,14 @@ namespace TauCeti
 variable {A : Type u} [Ring A]
 
 variable (A) in
-/-- The finitely generated modules `X` with `Ext^{n+1}(X, A) = 0` for all `n`. -/
+/-- The finitely generated modules $`X` with $`\operatorname{Ext}^{n+1}(X, A) = 0` for all $`n`. -/
 private def extOrthogonal : ObjectProperty (ModuleCat.{u} A) := fun X ↦
   Module.Finite A X ∧ ∀ (n : ℕ) (e : Ext.{u} X (ModuleCat.of A A) (n + 1)), e = 0
 
-/-- Over a left noetherian ring, a finitely generated module without higher extensions by `A` is
-the last term of a sequence `0 ⟶ X' ⟶ Aⁿ ⟶ X ⟶ 0` with `X'` of the same kind. -/
+/-- Over a left noetherian ring, a finitely generated module without higher extensions by {lean}`A`
+is the last term of a sequence
+$`0 \longrightarrow X' \longrightarrow A^n \longrightarrow X \longrightarrow 0` with $`X'` of the
+same kind. -/
 private theorem exists_syzygy [IsNoetherianRing A] (X : ModuleCat.{u} A)
     (hX : extOrthogonal A X) : ∃ S : ShortComplex (ModuleCat.{u} A),
       S.IsCompleteResolutionStep ∧ extOrthogonal A S.X₁ ∧ Nonempty (S.X₃ ≅ X) := by
@@ -208,9 +224,9 @@ private theorem exists_syzygy [IsNoetherianRing A] (X : ModuleCat.{u} A)
     ⟨inferInstanceAs (Module.Finite A (LinearMap.ker π)),
       fun n ↦ hS.ext_X₁_eq_zero_of_ext_X₃_eq_zero (hX.2 (n + 1))⟩, ⟨Iso.refl _⟩⟩
 
-/-- Over a right noetherian ring, a totally reflexive module `M` is the first term of a sequence
-`0 ⟶ M ⟶ Aᵏ ⟶ M' ⟶ 0` with `M'` totally reflexive: the map to `Aᵏ` is given by generators of
-`M*`. -/
+/-- Over a right noetherian ring, a totally reflexive module {lean}`M` is the first term of a
+sequence $`0 \longrightarrow M \longrightarrow A^k \longrightarrow M' \longrightarrow 0` with $`M'`
+totally reflexive: the map to $`A^k` is given by generators of $`M^*`. -/
 private theorem exists_cosyzygy [IsNoetherianRing Aᵐᵒᵖ] (M : ModuleCat.{u} A)
     (hM : IsTotallyReflexive A M) : ∃ S : ShortComplex (ModuleCat.{u} A),
       S.IsCompleteResolutionStep ∧ IsTotallyReflexive A S.X₃ ∧ Nonempty (S.X₁ ≅ M) := by
@@ -250,14 +266,14 @@ private theorem exists_cosyzygy [IsNoetherianRing Aᵐᵒᵖ] (M : ModuleCat.{u}
     | zero => exact hS.moduleCat_ext_eq_zero_of_exists_comp_eq hj
     | succ n => exact hS.ext_X₃_eq_zero_of_ext_X₁_eq_zero (hM.ext_eq_zero n)
 
-/-- **Totally reflexive modules are Gorenstein-projective** over a left and right noetherian
+/-- *Totally reflexive modules are Gorenstein-projective* over a left and right noetherian
 ring. -/
 theorem IsTotallyReflexive.isGorensteinProjective [IsNoetherianRing A] [IsNoetherianRing Aᵐᵒᵖ]
     {M : ModuleCat.{u} A} (hM : IsTotallyReflexive A M) : IsGorensteinProjective A M :=
   isGorensteinProjective_of_isCompleteResolutionStep (extOrthogonal A) (IsTotallyReflexive A)
     (fun _ hX ↦ ⟨hX.finite, hX.ext_eq_zero⟩) exists_syzygy exists_cosyzygy hM
 
-/-- **Auslander–Bridger**: over a left and right noetherian ring, a module is totally reflexive if
+/-- *Auslander–Bridger*: over a left and right noetherian ring, a module is totally reflexive if
 and only if it is Gorenstein-projective. -/
 theorem isTotallyReflexive_iff_isGorensteinProjective [IsNoetherianRing A]
     [IsNoetherianRing Aᵐᵒᵖ] (M : ModuleCat.{u} A) :

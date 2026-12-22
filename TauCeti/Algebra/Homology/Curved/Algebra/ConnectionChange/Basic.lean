@@ -8,45 +8,49 @@ module
 public import Mathlib.Tactic.NoncommRing
 public import TauCeti.Algebra.Homology.Curved.Algebra.Defs
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of connection for curved differential graded algebras
 
-Let `(A, d, w)` be a curved differential graded algebra and let `a ∈ A¹`. Adding the graded
-commutator with `a` to the differential,
+Let $`(A, d, w)` be a curved differential graded algebra and let $`a \in A^1`. Adding the graded
+commutator with $`a` to the differential,
 
-`d^a b = d b + a * b - (-1) ^ |b| • (b * a),`
+$`d^a(b) = d(b) + a b - (-1)^{|b|} \cdot (b a)`,
 
-gives a new degree-one derivation, and `(A, d^a, w^a)` is again a curved differential graded
+gives a new degree-one derivation, and $`(A, d^a, w^a)` is again a curved differential graded
 algebra with the changed curvature
 
-`w^a = w - d a - a * a.`
+$`w^a = w - d(a) - a a`.
 
 This is the algebraic form of changing a connection by a one-form: the curvature changes by the
 covariant derivative and the square of the connection form. Applied to an ordinary differential
-graded algebra, it produces a curved one of curvature `-(d a + a * a)`, which need not vanish.
+graded algebra, it produces a curved one of curvature $`-(d(a) + a \cdot a)`, which need not vanish.
 Twisting by a connection form is not a strict morphism of curved differential graded
-algebras; strict morphisms preserve both `d` and `w`.
+algebras; strict morphisms preserve both $`d` and $`w`.
 
 ## Main definitions
 
-* `TauCeti.oddInnerDerivation 𝒜 a`: the graded commutator `b ↦ a * b - (-1) ^ |b| • (b * a)`
-  with an element `a` of odd degree.
-* `TauCeti.connectionChange 𝒜 d a`: the differential `d + [a, -]` twisted by the connection form
-  `a`.
+* {forward}`TauCeti.oddInnerDerivation` applied to 𝒜 and $`a`: the graded commutator
+  $`b \mapsto a b - (-1)^{|b|} \cdot (b a)` with an element $`a` of odd degree.
+* {forward}`TauCeti.connectionChange` applied to 𝒜, $`d` and $`a`: the differential $`d + [a, -]`
+  twisted by the connection form $`a`.
 
 ## Main results
 
-* `TauCeti.IsCurvedDGAlgebra.connectionChange`: for `a ∈ A¹`, the twisted differential `d^a`
-  and the curvature `w - d a - a * a` form a curved differential graded algebra.
-* `TauCeti.IsDGAlgebra.connectionChange`: twisting a differential graded algebra gives a curved
-  one of curvature `-(d a + a * a)`.
+* {forward}`TauCeti.IsCurvedDGAlgebra.connectionChange`: for $`a \in A^1`, the twisted differential
+  $`d^a` and the curvature $`w - d(a) - a \cdot a` form a curved differential graded algebra.
+* {forward}`TauCeti.IsDGAlgebra.connectionChange`: twisting a differential graded algebra gives a
+  curved one of curvature $`-(d(a) + a \cdot a)`.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2, for
-  the change-of-connection formula; the sign of the curvature follows the right-module convention
-  `d (d a) = a * w - w * a` of `TauCeti.IsCurvedDGAlgebra`, so it is the negative of his.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2, for the
+  change-of-connection formula; the sign of the curvature follows the right-module convention
+  $`d(d(a)) = a \cdot w - w \cdot a` of {name}`TauCeti.IsCurvedDGAlgebra`, so it is the negative of
+  his.
 -/
 
 public section
@@ -62,15 +66,16 @@ section Decomposition
 /-!
 ### The twisted differential
 
-The twisted differential only uses the homogeneous decomposition of `A`, through the Koszul sign
-of `TauCeti.InternalGrading.koszulTwist`; the graded multiplication enters only in the
+The twisted differential only uses the homogeneous decomposition of $`A`, through the Koszul sign
+of {name}`TauCeti.InternalGrading.koszulTwist`; the graded multiplication enters only in the
 change-of-connection theorems below.
 -/
 
 variable (𝒜 : ℤ → Submodule R A) [DirectSum.Decomposition 𝒜]
 
-/-- The graded commutator with an element `a` of odd degree: on a homogeneous element `b`,
-`a * b - (-1) ^ |b| • (b * a)`. For `a` of degree one this is the inner derivation by `a`. -/
+/-- The graded commutator with an element {lean}`a` of odd degree: on a homogeneous element $`b`,
+$`a b - (-1)^{|b|} \cdot (b a)`. For {lean}`a` of degree one this is the inner derivation by
+{lean}`a`. -/
 noncomputable def oddInnerDerivation (a : A) : A →ₗ[R] A :=
   LinearMap.mulLeft R a -
     (LinearMap.mulRight R a).comp ((InternalGrading.ofDecomposition 𝒜).koszulTwist 1)
@@ -84,8 +89,8 @@ theorem oddInnerDerivation_apply_of_mem {p : ℤ} {b : A} (hb : b ∈ 𝒜 p) (a
     InternalGrading.koszulTwist_apply_of_mem _ hb', LinearMap.mulLeft_apply,
     LinearMap.mulRight_apply, one_mul, Int.cast_smul_eq_zsmul, smul_mul_assoc, Units.smul_def]
 
-/-- The differential twisted by a connection form `a`: `d + [a, -]`, where `[a, -]` is the graded
-commutator with `a`. -/
+/-- The differential twisted by a connection form {lean}`a`: $`d + [a, -]`, where $`[a, -]` is the
+graded commutator with {lean}`a`. -/
 noncomputable def connectionChange (d : A →ₗ[R] A) (a : A) : A →ₗ[R] A :=
   d + oddInnerDerivation 𝒜 a
 
@@ -103,7 +108,7 @@ end Decomposition
 
 variable {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
 
-/-- The graded Leibniz rule for the twisted differential `d + [a, -]`. -/
+/-- The graded Leibniz rule for the twisted differential $`d + [a, -]`. -/
 private theorem connectionChange_leibniz (h : IsCurvedDGAlgebra 𝒜 d w) (a : A) {q : ℤ} {b : A}
     (hb : b ∈ 𝒜 q) (c : A) :
     connectionChange 𝒜 d a (b * c) =
@@ -150,8 +155,8 @@ private theorem connectionChange_sq_eq (h : IsCurvedDGAlgebra 𝒜 d w) {a : A} 
     rw [map_add, map_add, hb, hb', add_mul, mul_add]
     abel
 
-/-- **Change of connection.** Twisting the differential of a curved differential graded algebra
-by a connection form `a` of degree one changes the curvature to `w - d a - a * a`. -/
+/-- *Change of connection.* Twisting the differential of a curved differential graded algebra
+by a connection form {lean}`a` of degree one changes the curvature to {lean}`w - d a - a * a`. -/
 theorem IsCurvedDGAlgebra.connectionChange (h : IsCurvedDGAlgebra 𝒜 d w) {a : A}
     (ha : a ∈ 𝒜 1) : IsCurvedDGAlgebra 𝒜 (connectionChange 𝒜 d a) (w - d a - a * a) where
   map_mem {p b} hb := by
@@ -172,8 +177,8 @@ theorem IsCurvedDGAlgebra.connectionChange (h : IsCurvedDGAlgebra 𝒜 d w) {a :
       h.leibniz ha a, Int.negOnePow_one, Units.neg_smul, one_smul]
     noncomm_ring
 
-/-- Twisting the differential of a differential graded algebra by a connection form `a` of degree
-one gives a curved differential graded algebra of curvature `-(d a + a * a)`. -/
+/-- Twisting the differential of a differential graded algebra by a connection form {lean}`a` of
+degree one gives a curved differential graded algebra of curvature {lean}`-(d a + a * a)`. -/
 theorem IsDGAlgebra.connectionChange (h : IsDGAlgebra 𝒜 d) {a : A} (ha : a ∈ 𝒜 1) :
     IsCurvedDGAlgebra 𝒜 (connectionChange 𝒜 d a) (-(d a + a * a)) := by
   have := h.isCurvedDGAlgebra_zero.connectionChange ha

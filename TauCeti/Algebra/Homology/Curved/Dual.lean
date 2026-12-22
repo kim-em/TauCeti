@@ -7,65 +7,85 @@ module
 
 public import TauCeti.Algebra.Category.FGModuleCat.Dual
 public import TauCeti.Algebra.Homology.Curved.Duplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for curved duplexes
 
-Let `X` be a curved duplex of curvature `w` in `FGModuleCat S` whose two components are
-projective modules, and let `Xᵛ` be its algebraic dual, with components `X₀ᵛ` and `X₁ᵛ`. The
-duality used throughout the theory of matrix factorizations crosses the two differentials and
+Let $`X` be a curved duplex of curvature $`w` in {name}`FGModuleCat` over $`S` whose two components
+are projective modules, and let $`X^v` be its algebraic dual, with components $`X_0^v` and $`X_1^v`.
+The duality used throughout the theory of matrix factorizations crosses the two differentials and
 puts the single minus sign on the second one:
 ```
 (Pᵛ)₀ = P₀ᵛ                     (Pᵛ)₁ = P₁ᵛ
 d₀ᵛ = (d₁)ᵗ : P₀ᵛ ⟶ P₁ᵛ         d₁ᵛ = -(d₀)ᵗ : P₁ᵛ ⟶ P₀ᵛ .
 ```
-The two composites `d₀ᵛ ≫ d₁ᵛ` and `d₁ᵛ ≫ d₀ᵛ` are then both multiplication by `-w`, so duality
-is a passage from curvature `w` to curvature `-w`. Transposition reverses composition, which is
-why the differentials are crossed, and the sign is what compensates: a crossed pair of
-transposes is the transpose of the original composite, and the minus sign turns `w` into `-w`.
+The two composites $`d_0^v \gg d_1^v` and $`d_1^v \gg d_0^v` are then both multiplication by $`-w`,
+so duality is a passage from curvature $`w` to curvature $`-w`. Transposition reverses composition,
+which is why the differentials are crossed, and the sign is what compensates: a crossed pair of
+transposes is the transpose of the original composite, and the minus sign turns $`w` into $`-w`.
 
-Duality is contravariant, and this file records it as such: `CurvedDuplex.dualMap` sends a
-morphism to a morphism from the dual of its target to the dual of its source, and reverses
-identity and composition. Crossing the differentials twice therefore lands back at the original
-curvature, with the negated double transposes as the differentials of a double dual, and the two
-evaluations identify a double dual with the original duplex.
+Duality is contravariant, and this file records it as such:
+{forward (full := TauCeti.CurvedDuplex.dualMap)}`CurvedDuplex.dualMap` sends a morphism to a
+morphism from the dual of its target to the dual of its source, and reverses identity and
+composition. Crossing the differentials twice therefore lands back at the original curvature, with
+the negated double transposes as the differentials of a double dual, and the two evaluations
+identify a double dual with the original duplex.
 
 The two differential equations of the dual are the crossed-transpose computations
-`FGModuleCat.negDualMap_comp_dualMap` and `FGModuleCat.dualMap_negDualMap`, the two placements of
-the minus sign between the crossed transposes, and the two differential equations of the double
-dual are its one-dual-further version `FGModuleCat.negDualMap_dualMap_comp_negDualMap_dualMap`.
-Those three statements quantify over a curved pair of morphisms of `FGModuleCat`, so the curvature
-is part of their hypothesis, and the only places they are used are the differential equations of
-the duals defined below. They are proved here, in the `FGModuleCat` namespace their statements
-belong to and beside those constructions, rather than in the module-duality file, which knows
-nothing about curvature.
+{forward}`FGModuleCat.negDualMap_comp_dualMap` and {forward}`FGModuleCat.dualMap_negDualMap`, the
+two placements of the minus sign between the crossed transposes, and the two differential equations
+of the double dual are its one-dual-further version
+{forward}`FGModuleCat.negDualMap_dualMap_comp_negDualMap_dualMap`. Those three statements quantify
+over a curved pair of morphisms of {name}`FGModuleCat`, so the curvature is part of their
+hypothesis, and the only places they are used are the differential equations of the duals defined
+below. They are proved here, in the {name}`FGModuleCat` namespace their statements belong to and
+beside those constructions, rather than in the module-duality file, which knows nothing about
+curvature.
 
 ## Main definitions
 
-* `CurvedDuplex.dual`: the dual of a curved duplex with projective components, of curvature `-w`.
-* `CurvedDuplex.dualMap`: the dual of a morphism of curved duplexes, contravariantly.
-* `CurvedDuplex.doubleDual`, `CurvedDuplex.doubleDualIso`: the double dual, of the original
-  curvature, and its isomorphism with the original duplex.
+* {forward (full := TauCeti.CurvedDuplex.dual)}`CurvedDuplex.dual`: the dual of a curved duplex with
+  projective components, of curvature $`-w`.
+* {forward (full := TauCeti.CurvedDuplex.dualMap)}`CurvedDuplex.dualMap`: the dual of a morphism of
+  curved duplexes, contravariantly.
+* {forward (full := TauCeti.CurvedDuplex.doubleDual)}`CurvedDuplex.doubleDual`,
+  {forward (full := TauCeti.CurvedDuplex.doubleDualIso)}`CurvedDuplex.doubleDualIso`: the double
+  dual, of the original curvature, and its isomorphism with the original duplex.
 
 ## Main results
 
-* `CurvedDuplex.dual_d₀`, `CurvedDuplex.dual_d₁`: the crossed transposed differentials.
-* `CurvedDuplex.dualMap_f₀`, `CurvedDuplex.dualMap_f₁`: the components of a dual morphism are the
-  transposes of the components; `CurvedDuplex.dualMap` itself is not exposed.
-* `CurvedDuplex.dualMap_id`, `CurvedDuplex.dualMap_comp`, `CurvedDuplex.dualMap_zero`,
-  `CurvedDuplex.dualMap_add`: the dual of a morphism reverses identity and composition and is
-  additive, which is what makes duality contravariant.
-* `FGModuleCat.negDualMap_comp_dualMap`, `FGModuleCat.dualMap_negDualMap`: the composite of the
-  crossed transposes of a curved pair of morphisms, with the single minus sign on either of them,
-  is multiplication by `-w` on the dual. These are the two differential equations of
-  `CurvedDuplex.dual`.
-* `FGModuleCat.negDualMap_dualMap_comp_negDualMap_dualMap`: the same computation one dual further,
-  for the two negated double transposes, which is the original curvature again. This is what makes
-  the two differential equations of `CurvedDuplex.doubleDual` hold.
-* `CurvedDuplex.doubleDual_d₀`, `CurvedDuplex.doubleDual_d₁`: the negated double transposes.
-* `CurvedDuplex.doubleDualIso`, `CurvedDuplex.doubleDualIso_f₀`, `CurvedDuplex.doubleDualIso_f₁`:
-  a double dual is isomorphic to the original curved duplex, by the evaluation pairing with the
-  single minus sign on the even component.
+* {forward (full := TauCeti.CurvedDuplex.dual_d₀)}`CurvedDuplex.dual_d₀`,
+  {forward (full := TauCeti.CurvedDuplex.dual_d₁)}`CurvedDuplex.dual_d₁`: the crossed transposed
+  differentials.
+* {forward (full := TauCeti.CurvedDuplex.dualMap_f₀)}`CurvedDuplex.dualMap_f₀`,
+  {forward (full := TauCeti.CurvedDuplex.dualMap_f₁)}`CurvedDuplex.dualMap_f₁`: the components of a
+  dual morphism are the transposes of the components;
+  {forward (full := TauCeti.CurvedDuplex.dualMap)}`CurvedDuplex.dualMap` itself is not exposed.
+* {forward (full := TauCeti.CurvedDuplex.dualMap_id)}`CurvedDuplex.dualMap_id`,
+  {forward (full := TauCeti.CurvedDuplex.dualMap_comp)}`CurvedDuplex.dualMap_comp`,
+  {forward (full := TauCeti.CurvedDuplex.dualMap_zero)}`CurvedDuplex.dualMap_zero`,
+  {forward (full := TauCeti.CurvedDuplex.dualMap_add)}`CurvedDuplex.dualMap_add`: the dual of a
+  morphism reverses identity and composition and is additive, which is what makes duality
+  contravariant.
+* {forward}`FGModuleCat.negDualMap_comp_dualMap`, {forward}`FGModuleCat.dualMap_negDualMap`: the
+  composite of the crossed transposes of a curved pair of morphisms, with the single minus sign on
+  either of them, is multiplication by $`-w` on the dual. These are the two differential equations
+  of {forward (full := TauCeti.CurvedDuplex.dual)}`CurvedDuplex.dual`.
+* {forward}`FGModuleCat.negDualMap_dualMap_comp_negDualMap_dualMap`: the same computation one dual
+  further, for the two negated double transposes, which is the original curvature again. This is
+  what makes the two differential equations of
+  {forward (full := TauCeti.CurvedDuplex.doubleDual)}`CurvedDuplex.doubleDual` hold.
+* {forward (full := TauCeti.CurvedDuplex.doubleDual_d₀)}`CurvedDuplex.doubleDual_d₀`,
+  {forward (full := TauCeti.CurvedDuplex.doubleDual_d₁)}`CurvedDuplex.doubleDual_d₁`: the negated
+  double transposes.
+* {forward (full := TauCeti.CurvedDuplex.doubleDualIso)}`CurvedDuplex.doubleDualIso`,
+  {forward (full := TauCeti.CurvedDuplex.doubleDualIso_f₀)}`CurvedDuplex.doubleDualIso_f₀`,
+  {forward (full := TauCeti.CurvedDuplex.doubleDualIso_f₁)}`CurvedDuplex.doubleDualIso_f₁`: a double
+  dual is isomorphic to the original curved duplex, by the evaluation pairing with the single minus
+  sign on the even component.
 -/
 
 public section
@@ -77,20 +97,22 @@ open CategoryTheory Category Preadditive Module
 /-! ### Crossed-transpose curvature equations
 
 The three statements below are the differential equations of the duals defined in this file, and
-they are proved here rather than in `TauCeti.Algebra.Category.FGModuleCat.Dual`: each of them
-quantifies over a *curved pair* of morphisms, so the curvature is part of its hypothesis, and the
-only places they are used are the `d₀_comp_d₁` and `d₁_comp_d₀` fields of the duals below. They
-are stated in the `FGModuleCat` namespace, which is the namespace their statements belong to. -/
+they are proved here rather than in {module}`TauCeti.Algebra.Category.FGModuleCat.Dual`: each of
+them quantifies over a _curved pair_ of morphisms, so the curvature is part of its hypothesis, and
+the only places they are used are the {name (full := TauCeti.CurvedDuplex.d₀_comp_d₁)}`d₀_comp_d₁`
+and {name (full := TauCeti.CurvedDuplex.d₁_comp_d₀)}`d₁_comp_d₀` fields of the duals below. They are
+stated in the {name}`FGModuleCat` namespace, which is the namespace their statements belong to. -/
 
 namespace FGModuleCat
 
 variable (R : Type u) [CommRing R]
 
-/-- For a curved pair of maps `f` and `g` with `f ≫ g = w • 𝟙`, the composite of the negated
-transpose of `g` with the transpose of `f` is multiplication by `-w` on the dual. This is one of
-the two differential equations of a dual of curvature `-w`, the one in which the minus sign sits
-on the left-hand factor of the composite; `FGModuleCat.dualMap_negDualMap` is the same
-calculation with the minus sign on the right-hand factor. -/
+/-- For a curved pair of maps {lean}`f` and {lean}`g` with $`f \gg g = w \cdot 𝟙`, the composite of
+the negated transpose of {lean}`g` with the transpose of {lean}`f` is multiplication by $`-w` on the
+dual. This is one of the two differential equations of a dual of curvature $`-w`, the one in which
+the minus sign sits on the left-hand factor of the composite;
+{forward}`FGModuleCat.dualMap_negDualMap` is the same calculation with the minus sign on the
+right-hand factor. -/
 theorem negDualMap_comp_dualMap {M N : FGModuleCat.{u} R} [Module.Projective R M]
     [Module.Projective R N] (w : R) (f : M ⟶ N) (g : N ⟶ M) (h : f ≫ g = w • 𝟙 M) :
     ((-dualMap g) ≫ dualMap f) = -w • 𝟙 (dual R M) := by
@@ -103,19 +125,19 @@ theorem negDualMap_comp_dualMap {M N : FGModuleCat.{u} R} [Module.Projective R M
     _ = -(w • 𝟙 (dual R M)) := by rw [dualMap_id]
     _ = -w • 𝟙 (dual R M) := by rw [neg_smul]
 
-/-- The other placement of the minus sign: for a curved pair of maps `f` and `g` with
-`f ≫ g = w • 𝟙`, the composite of the transpose of `g` with the negated transpose of `f` is
-multiplication by `-w` on the dual. This is the other of the two differential equations of a
-dual of curvature `-w`, the one in which the minus sign sits on the right-hand factor of the
-composite. It is `FGModuleCat.negDualMap_comp_dualMap` read the other way round, since negating
-either factor of a composite negates the composite. -/
+/-- The other placement of the minus sign: for a curved pair of maps {lean}`f` and {lean}`g` with
+$`f \gg g = w \cdot 𝟙`, the composite of the transpose of {lean}`g` with the negated transpose of
+{lean}`f` is multiplication by $`-w` on the dual. This is the other of the two differential
+equations of a dual of curvature $`-w`, the one in which the minus sign sits on the right-hand
+factor of the composite. It is {name}`FGModuleCat.negDualMap_comp_dualMap` read the other way round,
+since negating either factor of a composite negates the composite. -/
 theorem dualMap_negDualMap {M N : FGModuleCat.{u} R} [Module.Projective R M]
     [Module.Projective R N] (w : R) (f : M ⟶ N) (g : N ⟶ M) (h : f ≫ g = w • 𝟙 M) :
     (dualMap g ≫ (-dualMap f)) = -w • 𝟙 (dual R M) := by
   rw [comp_neg, ← neg_comp, negDualMap_comp_dualMap (R := R) w f g h]
 
 /-- The same computation one dual further: the composite of the two negated double transposes of
-a curved pair of maps is multiplication by the original `w` on the double dual. This is the
+a curved pair of maps is multiplication by the original {lean}`w` on the double dual. This is the
 computation behind the two differential equations of a double dual, and the reason a double dual
 has the same curvature as its source. -/
 theorem negDualMap_dualMap_comp_negDualMap_dualMap {M N : FGModuleCat.{u} R}
@@ -161,19 +183,19 @@ abbrev dual (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S X.X₀
 @[simp] theorem dual_X₁ (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S X.X₀]
     [Module.Projective S X.X₁] : X.dual.X₁ = FGModuleCat.dual S X.X₁ := rfl
 
-/-- The even differential of a dual is the transpose of the *odd* differential of the original.
+/-- The even differential of a dual is the transpose of the _odd_ differential of the original.
 The differentials are crossed because transposition reverses composition, so that the two
 composites of the dual are the transposes of the two composites of the original. -/
 @[simp] theorem dual_d₀ (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S X.X₀]
     [Module.Projective S X.X₁] : X.dual.d₀ = FGModuleCat.dualMap X.d₁ := rfl
 
 /-- The odd differential of a dual is the negated transpose of the even differential of the
-original. The single minus sign is what turns a curvature `w` into a curvature `-w`. -/
+original. The single minus sign is what turns a curvature {lean}`w` into a curvature $`-w`. -/
 @[simp] theorem dual_d₁ (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S X.X₀]
     [Module.Projective S X.X₁] : X.dual.d₁ = -FGModuleCat.dualMap X.d₀ := rfl
 
 /-- The dual of a morphism of curved duplexes is a morphism from the dual of the target to the
-dual of the source, with transposed components. The two commutativity conditions of `f` enter
+dual of the source, with transposed components. The two commutativity conditions of {lean}`f` enter
 with the two differentials exchanged, which is what the crossed transposes need. -/
 def dualMap {X Y : CurvedDuplex (FGModuleCat.{u} S) w} [Module.Projective S X.X₀]
     [Module.Projective S X.X₁] [Module.Projective S Y.X₀] [Module.Projective S Y.X₁] (f : X ⟶ Y) :
@@ -242,11 +264,11 @@ theorem dualMap_nullHomotopicMap {X Y : CurvedDuplex (FGModuleCat.{u} S) w}
         (-FGModuleCat.dualMap h₁) (FGModuleCat.dualMap h₀) := by
   apply hom_ext <;> simp [add_comm]
 
-/-- The double dual of a curved duplex is a curved duplex of the *same* curvature: each of its
-differentials is the negated double transpose of the corresponding differential of the original,
-and the two minus signs cancel when the differentials are composed, so the composite is
-multiplication by `w` again. The evaluation pairing with the single minus sign on the even
-component identifies it with the original duplex, as `CurvedDuplex.doubleDualIso` records. -/
+/-- The double dual of a curved duplex is a curved duplex of the _same_ curvature: each of its
+differentials is the negated double transpose of the corresponding differential of the original, and
+the two minus signs cancel when the differentials are composed, so the composite is multiplication
+by {lean}`w` again. The evaluation pairing with the single minus sign on the even component
+identifies it with the original duplex, as {forward}`CurvedDuplex.doubleDualIso` records. -/
 abbrev doubleDual (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S X.X₀]
     [Module.Projective S X.X₁] : CurvedDuplex (FGModuleCat.{u} S) w where
   X₀ := FGModuleCat.dual S (FGModuleCat.dual S X.X₀)
@@ -270,7 +292,7 @@ abbrev doubleDual (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S 
 
 /-- The even differential of a double dual is the negated double transpose of the even
 differential of the original. Crossing twice no longer swaps the two components, and the two
-minus signs cancel when the differentials are composed, so the curvature is `w` again. -/
+minus signs cancel when the differentials are composed, so the curvature is {lean}`w` again. -/
 @[simp] theorem doubleDual_d₀ (X : CurvedDuplex (FGModuleCat.{u} S) w) [Module.Projective S X.X₀]
     [Module.Projective S X.X₁] :
     (X.doubleDual).d₀ = -FGModuleCat.dualMap (FGModuleCat.dualMap X.d₀) := rfl

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 public import Mathlib.Algebra.Homology.Single
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping restricted homological complexes
@@ -17,16 +20,17 @@ restricting it. This transports mapped or forgotten complexes through shape rein
 results about a restricted complex to be compared with the corresponding restriction of the
 mapped complex.
 
-It also restricts single complexes: an object placed in a degree `e.f i` of the image of the
-embedding restricts to the same object placed in degree `i`.
+It also restricts single complexes: an object placed in a degree $`e.f(i)` of the image of the
+embedding restricts to the same object placed in degree $`i`.
 
 ## Main results
 
-* `ComplexShape.Embedding.mapRestrictionIso`: mapping homological complexes commutes with
+* {forward}`ComplexShape.Embedding.mapRestrictionIso`: mapping homological complexes commutes with
   restriction along a shape embedding.
-* `HomologicalComplex.restrictionSingleIso`: the restriction of the single complex `X[i']` along
-  an embedding `e` with `e.f i = i'` is the single complex `X[i]`. This is the restriction
-  counterpart of Mathlib's `HomologicalComplex.extendSingleIso`.
+* {forward}`HomologicalComplex.restrictionSingleIso`: the restriction of the single complex $`X[i']`
+  along an embedding $`e` with {name}`ComplexShape.Embedding.f` of $`e` sending $`i` to $`i'` is the
+  single complex $`X[i]`. This is the restriction counterpart of Mathlib's
+  {name (scope := "Mathlib.Algebra.Homology.Embedding.Extend")}`HomologicalComplex.extendSingleIso`.
 -/
 
 public section
@@ -50,7 +54,7 @@ noncomputable def mapRestrictionIso
     change 𝟙 _ ≫ F.map (K.d (e.f i) (e.f j)) = F.map (K.d (e.f i) (e.f j)) ≫ 𝟙 _
     simp)
 
-/-- The forward component of `mapRestrictionIso` is the identity. -/
+/-- The forward component of {name}`mapRestrictionIso` is the identity. -/
 @[simp]
 theorem mapRestrictionIso_hom_f
     {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
@@ -61,7 +65,7 @@ theorem mapRestrictionIso_hom_f
   rw [mapRestrictionIso]
   rfl
 
-/-- The inverse component of `mapRestrictionIso` is the identity. -/
+/-- The inverse component of {name}`mapRestrictionIso` is the identity. -/
 @[simp]
 theorem mapRestrictionIso_inv_f
     {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
@@ -83,9 +87,9 @@ variable {C ι ι' : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
   (e : c.Embedding c') [e.IsRelIff]
   (X : C) (i : ι) (i' : ι') (h : e.f i = i')
 
-/-- The restriction of the single complex `X[i']` along an embedding `e` with `e.f i = i'` is the
-single complex `X[i]`: since `e.f` is injective, both complexes have `X` in degree `i`, zero
-objects elsewhere and zero differentials. -/
+/-- The restriction of the single complex $`X[i']` along an embedding {lean}`e` with
+{lean}`e.f i = i'` is the single complex $`X[i]`: since {lean}`e.f` is injective, both complexes
+have {name}`X` in degree {lean}`i`, zero objects elsewhere and zero differentials. -/
 noncomputable def restrictionSingleIso :
     ((single C c' i').obj X).restriction e ≅ (single C c i).obj X :=
   Hom.isoOfComponents
@@ -96,8 +100,8 @@ noncomputable def restrictionSingleIso :
         (isZero_single_obj_X c i X k hk))
     (fun _ _ _ ↦ by simp)
 
-/-- In degree `i`, `HomologicalComplex.restrictionSingleIso` is the identification of both terms
-with `X`. -/
+/-- In degree {lean}`i`, {name}`HomologicalComplex.restrictionSingleIso` is the identification of
+both terms with {name}`X`. -/
 @[simp]
 lemma restrictionSingleIso_hom_f :
     (restrictionSingleIso e X i i' h).hom.f i =
@@ -105,8 +109,8 @@ lemma restrictionSingleIso_hom_f :
   rw [restrictionSingleIso, Hom.isoOfComponents_hom_f, dite_eq_left rfl, Iso.trans_hom,
     Iso.symm_hom, singleObjXSelf]
 
-/-- In degree `i`, the inverse of `HomologicalComplex.restrictionSingleIso` is the identification
-of both terms with `X`. -/
+/-- In degree {lean}`i`, the inverse of {name}`HomologicalComplex.restrictionSingleIso` is the
+identification of both terms with {name}`X`. -/
 @[simp]
 lemma restrictionSingleIso_inv_f :
     (restrictionSingleIso e X i i' h).inv.f i =

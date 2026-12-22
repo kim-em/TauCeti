@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Poinc
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.DualNumbers
 public import Mathlib.RingTheory.PowerSeries.WellKnown
 
+set_option doc.verso true
+
 /-!
 # An Ext Poincaré series with infinite cohomological support
 
-For the residue field `S` of the dual numbers with the nilpotent generator in degree two,
-`Ext^{n,j}(S,S)` has dimension one at `j = 2n` and zero elsewhere. Its full Poincaré series is
-therefore the geometric series `∑ n ≥ 0, q²ⁿ tⁿ`, characterized by multiplication with
-`1 - q²t`. Every cohomological coefficient is nonzero, and this series is not a polynomial.
+For the residue field $`S` of the dual numbers with the nilpotent generator in degree two,
+$`\operatorname{Ext}^{n,j}(S,S)` has dimension one at $`j = 2n` and zero elsewhere. Its full
+Poincaré series is therefore the geometric series $`\sum_{n \ge 0} q^{2n} t^n`, characterized by
+multiplication with $`1 - q^2t`. Every cohomological coefficient is nonzero, and this series is not
+a polynomial.
 
 The computation reuses the existing graded dual-number Ext dimensions and Mathlib's geometric
-power-series identity through `PowerSeries.rescale`. This example has slope two rather than
+power-series identity through {name}`PowerSeries.rescale`. This example has slope two rather than
 diagonal support; it defines neither an Euler pairing nor a Koszul Cartan identity.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 2.5 and Chapter 4,
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 2.5 and Chapter 4,
   for the periodic resolution of the residue field of the dual numbers.
 -/
 
@@ -40,7 +43,7 @@ attribute [local instance] dualNumberIntegerGradedAlgebra
 variable (k : Type u) [Field k] [HasExt.{w} (GradedModuleCat.{u} (dualNumberIntegerGrade k))]
 
 /-- Every cohomological coefficient of the dual-number residue field's full Poincaré series
-is the nonzero Laurent monomial `q²ⁿ`. -/
+is the nonzero Laurent monomial $`q^{2n}`. -/
 theorem coeff_bigradedExtPoincarePowerSeries_dualNumberGradedResidue (n : ℕ) :
     PowerSeries.coeff n
       (bigradedExtPoincarePowerSeries k (GradedModuleCat.shift (dualNumberIntegerGrade k))
@@ -51,7 +54,7 @@ theorem coeff_bigradedExtPoincarePowerSeries_dualNumberGradedResidue (n : ℕ) :
   split_ifs <;> simp_all
 
 /-- The full dual-number Poincaré series is the geometric series obtained by rescaling the
-cohomological variable by `q²`. -/
+cohomological variable by $`q^2`. -/
 theorem bigradedExtPoincarePowerSeries_dualNumberGradedResidue_eq_rescale :
     bigradedExtPoincarePowerSeries k (GradedModuleCat.shift (dualNumberIntegerGrade k))
       (isGradedExtInternallyFinite_dualNumberGradedResidue.{w} k) =
@@ -61,7 +64,7 @@ theorem bigradedExtPoincarePowerSeries_dualNumberGradedResidue_eq_rescale :
   rw [coeff_bigradedExtPoincarePowerSeries_dualNumberGradedResidue]
   simp [T_pow, mul_comm]
 
-/-- The full series satisfies the geometric-series identity `P(t,q) (1 - q²t) = 1`.
+/-- The full series satisfies the geometric-series identity $`P(t,q) (1 - q^2t) = 1`.
 The identity uses formal power-series multiplication, whose coefficients are finite sums. -/
 theorem bigradedExtPoincarePowerSeries_dualNumberGradedResidue_mul_one_sub :
     bigradedExtPoincarePowerSeries k (GradedModuleCat.shift (dualNumberIntegerGrade k))

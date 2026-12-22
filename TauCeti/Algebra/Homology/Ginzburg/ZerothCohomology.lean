@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Cohomology
 public import TauCeti.Algebra.Homology.Ginzburg.LoopGrading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zeroth cohomology of the two-dimensional Ginzburg algebra
 
-Let `Q` be a finite quiver and `Π₂(Q)` its non-completed two-dimensional Ginzburg differential
-graded algebra (`TauCeti.isDGAlgebra_ginzburgTwoDifferential`).  This file proves
+Let $`Q` be a finite quiver and $`\Pi_2(Q)` its non-completed two-dimensional Ginzburg differential
+graded algebra ({name}`TauCeti.isDGAlgebra_ginzburgTwoDifferential`).  This file proves
 
-```text
+```
 H⁰(Π₂(Q)) ≅ Π_k(Q),
 ```
 
-the zeroth cohomology algebra of `Π₂(Q)` is the additive preprojective algebra of `Q`, over every
-commutative ring `k`.
+the zeroth cohomology algebra of $`\Pi_2(Q)` is the additive preprojective algebra of $`Q`, over
+every commutative ring $`k`.
 
-The inclusion of the doubled path algebra gives a map `Π_k(Q) → H(Π₂(Q))`.  Killing adjoined loops
-gives a map in the other direction, from cohomology to `Π_k(Q)`.  These maps identify `Π_k(Q)` with
-the degree-zero cohomology.  The path-algebra retraction and its degree-zero characterization are
-available in `TauCeti.Algebra.Homology.Ginzburg.LoopGrading`.
+The inclusion of the doubled path algebra gives a map $`\Pi_k(Q) \to H(\Pi_2(Q))`. Killing adjoined
+loops gives a map in the other direction, from cohomology to $`\Pi_k(Q)`. These maps identify
+$`\Pi_k(Q)` with the degree-zero cohomology. The path-algebra retraction and its degree-zero
+characterization are available in {module}`TauCeti.Algebra.Homology.Ginzburg.LoopGrading`.
 
 ## Main definitions
 
-* `TauCeti.preprojectiveToGinzburgTwoCohomology`: the algebra homomorphism `Π_k(Q) → H(Π₂(Q))`.
-* `TauCeti.ginzburgTwoCohomologyToPreprojective`: the algebra homomorphism `H(Π₂(Q)) → Π_k(Q)`.
-* `TauCeti.preprojectiveEquivGinzburgTwoCohomologyZero`: **the isomorphism
-  `Π_k(Q) ≃ H⁰(Π₂(Q))`**.
+* {forward}`TauCeti.preprojectiveToGinzburgTwoCohomology`: the algebra homomorphism
+  $`\Pi_k(Q) \to H(\Pi_2(Q))`.
+* {forward}`TauCeti.ginzburgTwoCohomologyToPreprojective`: the algebra homomorphism
+  $`H(\Pi_2(Q)) \to \Pi_k(Q)`.
+* {forward}`TauCeti.preprojectiveEquivGinzburgTwoCohomologyZero`: *the isomorphism
+  $`\Pi_k(Q) \simeq H^0(\Pi_2(Q))`*.
 
 ## Main results
 
-* `TauCeti.preprojectiveMk_ginzburgRetraction_ginzburgTwoDifferential`: every boundary of
-  `Π₂(Q)` vanishes in `Π_k(Q)` once the loops are killed.
-* `TauCeti.ginzburgTwoCohomologyToPreprojective_preprojectiveToGinzburgTwoCohomology`: the two maps
-  compose to the identity of `Π_k(Q)`.
-* `TauCeti.mem_range_preprojectiveToGinzburgTwoCohomology_iff`: the image of `Π_k(Q)` is the
-  degree-zero cohomology.
+* {forward}`TauCeti.preprojectiveMk_ginzburgRetraction_ginzburgTwoDifferential`: every boundary of
+  $`\Pi_2(Q)` vanishes in $`\Pi_k(Q)` once the loops are killed.
+* {forward}`TauCeti.ginzburgTwoCohomologyToPreprojective_preprojectiveToGinzburgTwoCohomology`: the
+  two maps compose to the identity of $`\Pi_k(Q)`.
+* {forward}`TauCeti.mem_range_preprojectiveToGinzburgTwoCohomology_iff`: the image of $`\Pi_k(Q)` is
+  the degree-zero cohomology.
 
 ## References
 
-* V. Ginzburg, *Calabi--Yau algebras*, Section 4.2.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.5.
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, Section 4.
+* V. Ginzburg, _Calabi--Yau algebras_, Section 4.2.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.5.
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, Section 4.
 -/
 
 public section
@@ -66,8 +71,8 @@ section Boundaries
 variable (k : Type w) {Q : Type u} [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
-/-- The prescribed differential of every Ginzburg arrow vanishes in `Π_k(Q)` once the loops are
-killed: it is zero on a doubled arrow and the relator `ρ_i` on the loop `t_i`. -/
+/-- The prescribed differential of every Ginzburg arrow vanishes in $`\Pi_k(Q)` once the loops are
+killed: it is zero on a doubled arrow and the relator $`\rho_i` on the loop $`t_i`. -/
 private theorem preprojectiveMk_ginzburgRetraction_ginzburgTwoArrowRelator
     {i j : Q} (e : GinzburgHom Q i j) :
     preprojectiveMk k Q (ginzburgRetraction k (ginzburgTwoArrowRelator k e)) = 0 := by
@@ -77,7 +82,7 @@ private theorem preprojectiveMk_ginzburgRetraction_ginzburgTwoArrowRelator
     rw [ginzburgTwoArrowRelator_loop, ginzburgRetraction_ginzburgMap,
       preprojectiveMk_localPreprojectiveRelator]
 
-/-- **Every boundary of `Π₂(Q)` vanishes in `Π_k(Q)` once the loops are killed.** -/
+/-- *Every boundary of $`\Pi_2(Q)` vanishes in $`\Pi_k(Q)` once the loops are killed.* -/
 theorem preprojectiveMk_ginzburgRetraction_ginzburgTwoDifferential
     (x : pathAlgebra k (GinzburgQuiver Q)) :
     preprojectiveMk k Q (ginzburgRetraction k (ginzburgTwoDifferential k x)) = 0 := by
@@ -109,15 +114,15 @@ variable (k : Type w) (Q : Type u) [CommRing k] [Quiver.{v} Q] [Fintype Q]
   [∀ i j : Q, Fintype (i ⟶ j)]
 
 /-- The inclusion of the doubled path algebra as an algebra homomorphism into the cycles of
-`Π₂(Q)`, every doubled path being a cycle. -/
+$`\Pi_2(Q)`, every doubled path being a cycle. -/
 private noncomputable def ginzburgMapCycles :
     pathAlgebra k (Symmetrify Q) →ₐ[k] (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).cycles :=
   (ginzburgMap k).codRestrict _ fun x =>
     (isDGAlgebra_ginzburgTwoDifferential k).mem_cycles.mpr (ginzburgTwoDifferential_ginzburgMap k x)
 
-/-- The algebra homomorphism `Π_k(Q) → H(Π₂(Q))` sending the class of a doubled path to the
-cohomology class of the same path, a cycle of `Π₂(Q)`.  It is well defined because the relator
-`ρ_i` is the boundary `d t_i`. -/
+/-- The algebra homomorphism $`\Pi_k(Q) \to H(\Pi_2(Q))` sending the class of a doubled path to the
+cohomology class of the same path, a cycle of $`\Pi_2(Q)`.  It is well defined because the relator
+$`\rho_i` is the boundary $`d t_i`. -/
 noncomputable def preprojectiveToGinzburgTwoCohomology :
     preprojectiveAlgebra k Q →ₐ[k] (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).Cohomology :=
   preprojectiveLiftOfForallLocalPreprojectiveRelator
@@ -127,8 +132,8 @@ noncomputable def preprojectiveToGinzburgTwoCohomology :
           (ofArrow (GinzburgHom.loop v))]
       exact congrArg _ (Subtype.ext (ginzburgTwoDifferential_ofArrow_loop k v).symm)
 
-/-- The map `Π_k(Q) → H(Π₂(Q))` sends the class of a doubled element to the cohomology class of
-its image in the Ginzburg path algebra. -/
+/-- The map $`\Pi_k(Q) \to H(\Pi_2(Q))` sends the class of a doubled element to the cohomology class
+of its image in the Ginzburg path algebra. -/
 @[simp]
 theorem preprojectiveToGinzburgTwoCohomology_preprojectiveMk (x : pathAlgebra k (Symmetrify Q)) :
     preprojectiveToGinzburgTwoCohomology k Q (preprojectiveMk k Q x) =
@@ -141,9 +146,9 @@ theorem preprojectiveToGinzburgTwoCohomology_preprojectiveMk (x : pathAlgebra k 
     Ideal.Quotient.mkₐ_eq_mk]
   exact congrArg _ (Subtype.ext (AlgHom.coe_codRestrict _ _ _ x))
 
-/-- The algebra homomorphism `H(Π₂(Q)) → Π_k(Q)` sending the class of a cycle to the class of the
-doubled element obtained by killing its adjoined loops.  It is well defined by
-`TauCeti.preprojectiveMk_ginzburgRetraction_ginzburgTwoDifferential`. -/
+/-- The algebra homomorphism $`H(\Pi_2(Q)) \to \Pi_k(Q)` sending the class of a cycle to the class
+of the doubled element obtained by killing its adjoined loops. It is well defined by
+{name}`TauCeti.preprojectiveMk_ginzburgRetraction_ginzburgTwoDifferential`. -/
 noncomputable def ginzburgTwoCohomologyToPreprojective :
     (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).Cohomology →ₐ[k] preprojectiveAlgebra k Q :=
   Ideal.Quotient.liftₐ _
@@ -154,8 +159,8 @@ noncomputable def ginzburgTwoCohomologyToPreprojective :
     rw [AlgHom.comp_apply, AlgHom.comp_apply, Subalgebra.coe_val, ← ha]
     exact preprojectiveMk_ginzburgRetraction_ginzburgTwoDifferential k a
 
-/-- The map `H(Π₂(Q)) → Π_k(Q)` sends the class of a cycle to the class of the doubled element
-obtained by killing its loops. -/
+/-- The map $`H(\Pi_2(Q)) \to \Pi_k(Q)` sends the class of a cycle to the class of the doubled
+element obtained by killing its loops. -/
 @[simp]
 theorem ginzburgTwoCohomologyToPreprojective_mk
     (z : (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).cycles) :
@@ -164,8 +169,8 @@ theorem ginzburgTwoCohomologyToPreprojective_mk
       preprojectiveMk k Q (ginzburgRetraction k z) :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- **`Π_k(Q)` is a retract of `H(Π₂(Q))`**: killing the loops undoes the map
-`Π_k(Q) → H(Π₂(Q))`. -/
+/-- *$`\Pi_k(Q)` is a retract of $`H(\Pi_2(Q))`*: killing the loops undoes the map
+$`\Pi_k(Q) \to H(\Pi_2(Q))`. -/
 @[simp]
 theorem ginzburgTwoCohomologyToPreprojective_preprojectiveToGinzburgTwoCohomology
     (x : preprojectiveAlgebra k Q) :
@@ -174,13 +179,13 @@ theorem ginzburgTwoCohomologyToPreprojective_preprojectiveToGinzburgTwoCohomolog
   rw [preprojectiveToGinzburgTwoCohomology_preprojectiveMk,
     ginzburgTwoCohomologyToPreprojective_mk, ginzburgRetraction_ginzburgMap]
 
-/-- The map `Π_k(Q) → H(Π₂(Q))` is injective. -/
+/-- The map $`\Pi_k(Q) \to H(\Pi_2(Q))` is injective. -/
 theorem preprojectiveToGinzburgTwoCohomology_injective :
     Function.Injective (preprojectiveToGinzburgTwoCohomology k Q) :=
   Function.LeftInverse.injective
     (ginzburgTwoCohomologyToPreprojective_preprojectiveToGinzburgTwoCohomology k Q)
 
-/-- **The image of `Π_k(Q)` in `H(Π₂(Q))` is the degree-zero cohomology.** -/
+/-- *The image of $`\Pi_k(Q)` in $`H(\Pi_2(Q))` is the degree-zero cohomology.* -/
 theorem mem_range_preprojectiveToGinzburgTwoCohomology_iff
     {x : (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).Cohomology} :
     x ∈ (preprojectiveToGinzburgTwoCohomology k Q).range ↔
@@ -196,9 +201,9 @@ theorem mem_range_preprojectiveToGinzburgTwoCohomology_iff
     rw [preprojectiveToGinzburgTwoCohomology_preprojectiveMk]
     exact congrArg _ (Subtype.ext (ginzburgMap_ginzburgRetraction_of_mem k hz))
 
-/-- **The zeroth cohomology of the two-dimensional Ginzburg algebra is the preprojective algebra**:
-`Π_k(Q) ≃ H⁰(Π₂(Q))` as `k`-algebras, the class of a doubled path going to the cohomology class of
-the same path. -/
+/-- *The zeroth cohomology of the two-dimensional Ginzburg algebra is the preprojective algebra*:
+$`\Pi_k(Q) \simeq H^0(\Pi_2(Q))` as {lean}`k`-algebras, the class of a doubled path going to the
+cohomology class of the same path. -/
 noncomputable def preprojectiveEquivGinzburgTwoCohomologyZero :
     preprojectiveAlgebra k Q ≃ₐ[k]
       (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).cohomologyGrading 0 :=
@@ -217,8 +222,8 @@ noncomputable def preprojectiveEquivGinzburgTwoCohomologyZero :
               z.property)
         exact ⟨x, Subtype.ext hx⟩⟩
 
-/-- The isomorphism `Π_k(Q) ≃ H⁰(Π₂(Q))` agrees with `TauCeti.preprojectiveToGinzburgTwoCohomology`
-after forgetting the degree. -/
+/-- The isomorphism $`\Pi_k(Q) \simeq H^0(\Pi_2(Q))` agrees with
+{name}`TauCeti.preprojectiveToGinzburgTwoCohomology` after forgetting the degree. -/
 @[simp]
 theorem coe_preprojectiveEquivGinzburgTwoCohomologyZero_apply (x : preprojectiveAlgebra k Q) :
     (preprojectiveEquivGinzburgTwoCohomologyZero k Q x :
@@ -230,8 +235,8 @@ theorem coe_preprojectiveEquivGinzburgTwoCohomologyZero_apply (x : preprojective
   unfold preprojectiveEquivGinzburgTwoCohomologyZero
   rfl
 
-/-- The inverse of `Π_k(Q) ≃ H⁰(Π₂(Q))` is
-`TauCeti.ginzburgTwoCohomologyToPreprojective` on degree-zero classes. -/
+/-- The inverse of $`\Pi_k(Q) \simeq H^0(\Pi_2(Q))` is
+{name}`TauCeti.ginzburgTwoCohomologyToPreprojective` on degree-zero classes. -/
 @[simp]
 theorem preprojectiveEquivGinzburgTwoCohomologyZero_symm_apply
     (z : (isDGAlgebra_ginzburgTwoDifferential (Q := Q) k).cohomologyGrading 0) :

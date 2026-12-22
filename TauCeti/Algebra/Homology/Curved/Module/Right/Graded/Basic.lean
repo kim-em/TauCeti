@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Shift
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 
+set_option doc.verso true
+
 /-!
 # Forgetting the differential of curved right modules
 
 The underlying graded right module is an object of the existing graded module category over
 the opposite algebra. Forgetting the differential of a closed map gives a faithful additive
-linear functor which reflects isomorphisms. Cohomological shift by `n` corresponds to grading
-shift by `-n`, since both
-replace the degree-`p` piece by the degree-`(p + n)` piece.
+linear functor which reflects isomorphisms. Cohomological shift by $`n` corresponds to grading
+shift by $`-n`, since both
+replace the degree-$`p` piece by the degree-$`(p + n)` piece.
 
 This functor detects the graded splittings used in the Frobenius exact structure on curved
 right modules. A graded splitting need not commute with the differentials.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
-* The Tau Ceti contributors, `TauCeti.Algebra.Category.GradedModuleCat.Abelian`: the reflection
-  of isomorphisms proof adapts the corresponding forgetful-functor proof.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Category.GradedModuleCat.Abelian`:
+  the reflection of isomorphisms proof adapts the corresponding forgetful-functor proof.
 -/
 
 public section
@@ -56,13 +58,14 @@ theorem toGradedModuleCat_piece (M : CurvedDGRightModuleCat.{uR, uA, uM} h) (p :
     (toGradedModuleCat M).grading.piece p = M.grading p :=
   congrFun (InternalGrading.ofDecomposition_piece M.grading) p
 
-/-- The internal grading of `toGradedModuleCat M` is `InternalGrading.ofDecomposition M.grading`. -/
+/-- The internal grading of {lean}`toGradedModuleCat M` is
+{lean}`InternalGrading.ofDecomposition M.grading`. -/
 theorem toGradedModuleCat_grading (M : CurvedDGRightModuleCat.{uR, uA, uM} h) :
     (toGradedModuleCat M).grading = InternalGrading.ofDecomposition M.grading :=
   (rfl)
 
-/-- A right-linear map is homogeneous of degree `p` for the underlying graded modules exactly when
-it is a cochain of degree `p` between the curved modules. -/
+/-- A right-linear map is homogeneous of degree {lean}`p` for the underlying graded modules exactly
+when it is a cochain of degree {lean}`p` between the curved modules. -/
 theorem isHomogeneous_toGradedModuleCat_iff
     {M : CurvedDGRightModuleCat.{uR, uA, uM} h}
     {N : CurvedDGRightModuleCat.{uR, uA, uN} h} {p : ℤ} (f : M →ₗ[Aᵐᵒᵖ] N) :
@@ -72,7 +75,7 @@ theorem isHomogeneous_toGradedModuleCat_iff
   simp only [dgRightModuleCochains.mem_iff, LinearMap.isHomogeneous_def, toGradedModuleCat_piece,
     LinearMap.restrictScalars_apply]
 
-/-- A degree-`p` cochain is a degree-zero map into the grading shift by `-p`. -/
+/-- A degree-{lean}`p` cochain is a degree-zero map into the grading shift by $`-p`. -/
 theorem mem_dgRightModuleCochains_iff_isHomogeneous_shiftObj
     {M : CurvedDGRightModuleCat.{uR, uA, uM} h}
     {N : CurvedDGRightModuleCat.{uR, uA, uN} h} {p : ℤ} (a : M →ₗ[Aᵐᵒᵖ] N) :
@@ -204,7 +207,8 @@ instance : (forgetDifferential (h := h)).Additive where
 instance : (forgetDifferential (h := h)).Linear R where
   map_smul {_ _} f r := GradedModuleCat.hom_ext (closedHom_smul r f)
 
-/-- After forgetting the differential, cohomological shift by `n` is grading shift by `-n`. -/
+/-- After forgetting the differential, cohomological shift by {lean}`n` is grading shift by $`-n`.
+-/
 noncomputable def closedShiftFunctorCompForgetDifferentialIso (n : ℤ) :
     closedShiftFunctor (h := h) n ⋙ forgetDifferential ≅
       forgetDifferential ⋙ GradedModuleCat.shiftFunctor (-n) :=

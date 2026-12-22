@@ -8,45 +8,53 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Homology
 public import TauCeti.Algebra.Homology.DG.Twisted.BimoduleContinuation.Basic
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.TopColumn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component at a generator of top index under a continuation map through a bimodule
 
-Let `ν` be a continuation cocycle through a DG `(𝒜, ℬ)`-bimodule `N`
-(`TauCeti.BimoduleContinuationCocycle`) from a twisting cocycle `mP` over `𝒜` to a twisting
-cocycle `mQ` over `ℬ`, whose generators all have index at most `q + 1`. For a DG right module `ℳ`
-over `𝒜`, its continuation map goes from the twisted complex `ℳ ⊗ ⟨P⟩` to the twisted complex
-`(ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩`, so the coefficients change. This file computes the component at a generator of
-top index (`TauCeti.TwistingCocycle.topComponentCohomology`) of the image of a class.
+Let $`\nu` be a continuation cocycle through a DG $`(\mathcal{A}, \mathcal{B})`-bimodule $`N`
+({name}`TauCeti.BimoduleContinuationCocycle`) from a twisting cocycle $`m_P` over $`\mathcal{A}` to
+a twisting cocycle $`m_Q` over $`\mathcal{B}`, whose generators all have index at most $`q + 1`. For
+a DG right module $`\mathcal{M}` over $`\mathcal{A}`, its continuation map goes from the twisted
+complex $`\mathcal{M} \otimes \langle P\rangle` to the twisted complex
+$`(\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q\rangle`, so the coefficients change. This
+file computes the component at a generator of top index
+({name}`TauCeti.TwistingCocycle.topComponentCohomology`) of the image of a class.
 
-Suppose that `ν` has no entries strictly increasing the index, as every continuation cocycle
-through a bimodule concentrated in cohomological degrees `≤ 0` between twisting cocycles on the
+Suppose that $`\nu` has no entries strictly increasing the index, as every continuation cocycle
+through a bimodule concentrated in cohomological degrees $`\le 0` between twisting cocycles on the
 same generators with the same index does
-(`TauCeti.BimoduleContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`). Then the entries of `ν` between
-generators of equal index are cycles of `N`
-(`TauCeti.BimoduleContinuationCocycle.differential_ν_eq_zero_of_eq`), so that tensoring with such
-an entry, `m ↦ m ⊗ ν x y`, induces a map `H(ℳ) → H(ℳ ⊗_𝒜 N)` on cohomology, read on the homology
-of the differentials (`TauCeti.BalancedTensorProduct.mk_flip_comp_differential`,
-`LinearMap.homologyMap`). The component at a generator `y` of top index of the image of a class is
-the sum, over the generators `x` of top index, of its component at `x` tensored with `ν x y`
-(`cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom`, in the namespace
-`TauCeti.BimoduleContinuationCocycle`): the entries from generators of lower index raise the index
-and vanish. When a single generator `x` has a nonzero entry into `y`, the component at `y` is the
-component at `x` tensored with `ν x y`
-(`cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne`, in
-the namespace `TauCeti.BimoduleContinuationCocycle`). For the chain bimodule of Moore paths and the
-point chain `[δ]` of a Moore path `δ`, the map induced by `m ↦ m ⊗ [δ]` is the change of basepoint
-isomorphism `TauCeti.tensorPathChainPointCohomologyEquiv`.
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.BimoduleContinuation.QuasiIso")}`TauCeti.BimoduleContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`).
+Then the entries of $`\nu` between generators of equal index are cycles of $`N`
+({name}`TauCeti.BimoduleContinuationCocycle.differential_ν_eq_zero_of_eq`), so that tensoring with
+such an entry, $`m \mapsto m \otimes \nu x y`, induces a map
+$`H(\mathcal{M}) \to H(\mathcal{M} \otimes_{\mathcal{A}} N)` on cohomology, read on the homology of
+the differentials ({name}`TauCeti.BalancedTensorProduct.mk_flip_comp_differential`,
+{name}`LinearMap.homologyMap`). The component at a generator $`y` of top index of the image of a
+class is the sum, over the generators $`x` of top index, of its component at $`x` tensored with
+$`\nu x y`
+({forward (full := TauCeti.BimoduleContinuationCocycle.cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom)}`cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom`,
+in the namespace {name}`TauCeti.BimoduleContinuationCocycle`): the entries from generators of lower
+index raise the index and vanish. When a single generator $`x` has a nonzero entry into $`y`, the
+component at $`y` is the component at $`x` tensored with $`\nu x y`
+({forward (full := TauCeti.BimoduleContinuationCocycle.cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne)}`cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne`,
+in the namespace {name}`TauCeti.BimoduleContinuationCocycle`). For the chain bimodule of Moore paths
+and the point chain $`[\delta]` of a Moore path $`\delta`, the map induced by
+$`m \mapsto m \otimes [\delta]` is the change of basepoint isomorphism
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Monodromy")}`TauCeti.tensorPathChainPointCohomologyEquiv`.
 
 ## Main results
 
-In the namespace `TauCeti.BimoduleContinuationCocycle`:
+In the namespace {name}`TauCeti.BimoduleContinuationCocycle`:
 
-* `cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom`: under a
-  continuation map through `N`, the components at the generators of top index transform by
+* {forward (full := TauCeti.BimoduleContinuationCocycle.cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom)}`cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom`:
+  under a continuation map through $`N`, the components at the generators of top index transform by
   tensoring with the entries between them.
-* `cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne`: the
-  component at `y` when a single generator has a nonzero entry into `y`.
+* {forward (full := TauCeti.BimoduleContinuationCocycle.cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne)}`cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne`:
+  the component at $`y` when a single generator has a nonzero entry into $`y`.
 
 ## References
 
@@ -84,14 +92,14 @@ variable {q : ℤ} (hq : ∀ x, ind x ≤ q + 1)
   (M : DGRightModuleCat.{uR, uA, max uM uN} hA)
 
 include hq hν in
-/-- **The component at a generator of top index under a continuation map through `N`.** Let `ν`
-be a continuation cocycle through `N` with no entries strictly increasing the index, between
-twisting cocycles whose generators have index at most `q + 1`. Then the component at a generator
-`y` of top index of the image of a class under the continuation map, in `H(ℳ ⊗_𝒜 N)`, is the sum,
-over the generators `x` of top index, of its component at `x` tensored with the cycle `ν x y`.
-Both sides are read in the homology of the differentials
-(`TauCeti.IsDGRightModule.cohomologyEquivHomology`), since `m ↦ m ⊗ ν x y` is only linear over
-the ground ring. -/
+/-- *The component at a generator of top index under a continuation map through {lean}`N`.* Let
+{name}`ν` be a continuation cocycle through {lean}`N` with no entries strictly increasing the index,
+between twisting cocycles whose generators have index at most $`q + 1`. Then the component at a
+generator {lean}`y` of top index of the image of a class under the continuation map, in
+$`H(\mathcal{M} \otimes_{\mathcal{A}} N)`, is the sum, over the generators $`x` of top index, of its
+component at $`x` tensored with the cycle $`\nu x y`. Both sides are read in the homology of the
+differentials ({name}`TauCeti.IsDGRightModule.cohomologyEquivHomology`), since
+$`m \mapsto m \otimes \nu x y` is only linear over the ground ring. -/
 theorem cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom
     (y : {y // indQ y = q + 1}) {k : ℤ}
     (α : (mP.twistedCochainComplex M.differential M.isDGRightModule).homology k) :
@@ -126,10 +134,11 @@ theorem cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationH
     tmul_zero]
 
 include hq hν in
-/-- **The component at a generator of top index under a continuation map through `N`, from a
-single generator.** If `x` is the only generator of top index of `mP` with a nonzero entry
-`ν x y`, the component at `y` of the image of a class under the continuation map is its component
-at `x` tensored with the cycle `ν x y`, read in the homology of the differentials. -/
+/-- *The component at a generator of top index under a continuation map through {lean}`N`, from a
+single generator.* If {lean}`x` is the only generator of top index of {lean}`mP` with a nonzero
+entry $`\nu x y`, the component at {lean}`y` of the image of a class under the continuation map is
+its component at {lean}`x` tensored with the cycle $`\nu x y`, read in the homology of the
+differentials. -/
 theorem cohomologyEquivHomology_topComponentCohomology_homologyMap_continuationHom_of_forall_ne
     (x : {x // ind x = q + 1}) (y : {y // indQ y = q + 1})
     (hx : ∀ x' : {x // ind x = q + 1}, x' ≠ x → ν.ν x' y = 0) {k : ℤ}

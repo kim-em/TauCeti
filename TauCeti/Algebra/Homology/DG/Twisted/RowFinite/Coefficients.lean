@@ -11,48 +11,52 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Finsupp
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-finite twisted complexes with DG coefficients
 
-A row-finite twisting cocycle on an arbitrary graded basis `P` gives a twisted complex
-with coefficients in any DG right module `M`. Its underlying module is `P →₀ M`, not
-the unrestricted product. The differential is transported from `M ⊗_A K_m`, using the
-free left DG module `K_m` and the balanced tensor differential. Thus square-zero follows
-from the tensor construction, rather than a second Maurer–Cartan sign calculation.
-A morphism of DG right modules, applied to every coefficient, commutes with these differentials
-and so gives a morphism of twisted complexes
-(`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexMap`); it is a quasi-isomorphism
-exactly when every relative cycle of coefficient vectors is a relative boundary. When the
-morphism is injective, so is its coefficient map
-(`TauCeti.RowFiniteTwistingCocycle.injective_coefficientCochainComplexMap_f`), and its image
-consists of the coefficient vectors whose coefficients all lie in the image of the morphism
-(`TauCeti.RowFiniteTwistingCocycle.exists_coefficientCochainComplexMap_f_eq`).
+A row-finite twisting cocycle on an arbitrary graded basis $`P` gives a twisted complex with
+coefficients in any DG right module $`M`. Its underlying module is the finitely supported functions
+from $`P` to $`M`, not the unrestricted product. The differential is transported from
+$`M \otimes_A K_m`, using the free left DG module $`K_m` and the balanced tensor differential. Thus
+square-zero follows from the tensor construction, rather than a second Maurer–Cartan sign
+calculation. A morphism of DG right modules, applied to every coefficient, commutes with these
+differentials and so gives a morphism of twisted complexes
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexMap`); it is a
+quasi-isomorphism exactly when every relative cycle of coefficient vectors is a relative boundary.
+When the morphism is injective, so is its coefficient map
+({forward}`TauCeti.RowFiniteTwistingCocycle.injective_coefficientCochainComplexMap_f`), and its
+image consists of the coefficient vectors whose coefficients all lie in the image of the morphism
+({forward}`TauCeti.RowFiniteTwistingCocycle.exists_coefficientCochainComplexMap_f_eq`).
 
 The characteristic formula on a homogeneous elementary vector is
-`D(single x α) = single x (dM α) + (-1)^|α| ∑_y single y (α · m x y)`,
-where the sum is over the finite support of the row. The tensor identification preserves
-total degree. For finite `P`, the finite-support/function equivalence recovers the existing
-finite twisted differential with the same right action and Koszul sign. With the algebra itself
-as coefficients, acting by right multiplication, the twisted complex is the free module `K_m`
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_isDGRightModule`).
-When the rows at the generators of a set `s` are carried by `s`, the coefficient vectors carried
-by `s` form a subcomplex
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_mem_supported`).
+$`D(\operatorname{single}(x, \alpha)) = \operatorname{single}(x, dM(\alpha)) + (-1)^{|\alpha|} \sum_y \operatorname{single}(y, \alpha \cdot m(x, y))`,
+where the sum is over the finite support of the row. The tensor identification preserves total
+degree. For finite $`P`, the finite-support/function equivalence recovers the existing finite
+twisted differential with the same right action and Koszul sign. With the algebra itself as
+coefficients, acting by right multiplication, the twisted complex is the free module $`K_m`
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_isDGRightModule`). When the rows
+at the generators of a set $`s` are carried by $`s`, the coefficient vectors carried by $`s` form a
+subcomplex ({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_mem_supported`).
 
 These are ordinary tensor products; no semi-free filtration, resolution or derived
 comparison is asserted.
 
-The coefficient complex is assembled by `gradedCochainComplex`. Its terms are identified with
-the total-degree pieces by `RowFiniteTwistingCocycle.coefficientCochainComplexXEquiv`, and
-degree-preserving maps and degree `-1` homotopies of coefficient vectors which are compatible
+The coefficient complex is assembled by
+{name (full := TauCeti.gradedCochainComplex)}`gradedCochainComplex`. Its terms are identified with
+the total-degree pieces by
+{forward (full := TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexXEquiv)}`RowFiniteTwistingCocycle.coefficientCochainComplexXEquiv`,
+and degree-preserving maps and degree $`-1` homotopies of coefficient vectors which are compatible
 with the coefficient differentials induce morphisms and homotopies of coefficient complexes.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public noncomputable section
@@ -107,7 +111,8 @@ theorem finsuppScalarRight_symm_mem_grading {n : ℤ} {f : P →₀ M}
       single_one_mem_rowFiniteTotalGrading 𝒜 ind x)
   simpa only [add_neg_cancel_right] using this
 
-/-- The tensor grading is exactly the finite-support total grading under `finsuppScalarRight`. -/
+/-- The tensor grading is exactly the finite-support total grading under {name}`finsuppScalarRight`.
+-/
 theorem map_grading_piece_eq_rowFiniteTotalGrading (n : ℤ) :
     ((coefficientGrading).piece n).map (finsuppScalarRight R A M P).toLinearMap =
       rowFiniteTotalGrading ℳ ind n := by
@@ -129,7 +134,7 @@ variable {dA : A →ₗ[R] A} {hA : IsDGAlgebra 𝒜 dA} {dM : M →ₗ[R] M}
   (m : RowFiniteTwistingCocycle 𝒜 dA P ind) (hM : IsDGRightModule hA ℳ dM)
 
 /-- The row-finite twisted differential with right-module coefficients, transported from
-`M ⊗_A K_m` onto finite-support coefficient vectors. -/
+$`M \otimes_A K_m` onto finite-support coefficient vectors. -/
 def coefficientDifferential : (P →₀ M) →ₗ[R] (P →₀ M) :=
   (finsuppScalarRight R A M P).toLinearMap ∘ₗ
     differential hM (m.isDGLeftModule_rowFiniteTwistedDifferential hA) ∘ₗ
@@ -157,10 +162,10 @@ theorem coefficientDifferential_single (x : P) {q : ℤ} {α : M} (hα : α ∈ 
   rw [negOnePow_smul_eq_negOnePowCast_smul (R := R), negOnePowCast_eq_intCast]
   simp
 
-/-- **With coefficients in the algebra itself, the twisted complex is the free module `K_m`.** For
-`A` acting on itself by right multiplication (`TauCeti.IsDGAlgebra.isDGRightModule`), the
-coefficient differential is the differential of the free left module `K_m = P →₀ A`,
-`D(single x a) = single x (d a) + (-1)^|a| a • m x`. -/
+/-- *With coefficients in the algebra itself, the twisted complex is the free module $`K_m`.* For
+{lean}`A` acting on itself by right multiplication ({name}`TauCeti.IsDGAlgebra.isDGRightModule`),
+the coefficient differential is the differential of the free left module $`K_m` = {lean}`P →₀ A`,
+$`D(\operatorname{single}(x, a)) = \operatorname{single}(x, d(a)) + (-1)^{|a|} a \bullet m(x)`. -/
 theorem coefficientDifferential_isDGRightModule :
     m.coefficientDifferential hA.isDGRightModule =
       rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := dA) m.m := by
@@ -175,8 +180,9 @@ theorem coefficientDifferential_isDGRightModule :
     simp [Finsupp.smul_single]
   | add a a' ha ha' => rw [Finsupp.single_add, map_add, map_add, ha, ha']
 
-/-- On an elementary vector at `x`, the twisting part of the differential is carried by the
-generators occurring in the row of `x`: it vanishes at every `z` with `m x z = 0`. -/
+/-- On an elementary vector at {lean}`x`, the twisting part of the differential is carried by the
+generators occurring in the row of {lean}`x`: it vanishes at every {lean}`z` with
+{lean}`m.m x z = 0`. -/
 theorem coefficientDifferential_single_sub_apply_of_m_eq_zero (x : P) (α : M) {z : P}
     (hz : m.m x z = 0) :
     (m.coefficientDifferential hM (Finsupp.single x α) - Finsupp.single x (dM α)) z = 0 := by
@@ -192,16 +198,17 @@ theorem coefficientDifferential_single_sub_apply_of_m_eq_zero (x : P) (α : M) {
     rw [Finsupp.single_add, map_add, map_add, Finsupp.single_add, add_sub_add_comm,
       _root_.add_apply, hα, hβ, add_zero]
 
-/-- At a generator `x` whose row vanishes, the coefficient differential of an elementary vector at
-`x` is the differential of the module applied to its coefficient. -/
+/-- At a generator {lean}`x` whose row vanishes, the coefficient differential of an elementary
+vector at {lean}`x` is the differential of the module applied to its coefficient. -/
 theorem coefficientDifferential_single_of_forall_m_eq_zero (x : P) (α : M)
     (hx : ∀ z, m.m x z = 0) :
     m.coefficientDifferential hM (Finsupp.single x α) = Finsupp.single x (dM α) :=
   sub_eq_zero.1 <| Finsupp.ext fun z ↦
     m.coefficientDifferential_single_sub_apply_of_m_eq_zero hM x α (hx z)
 
-/-- At a generator `x` occurring in the row of no generator that carries `f`, the coefficient
-differential of `f` is the differential of the module applied to the coefficient of `x`. -/
+/-- At a generator {lean}`x` occurring in the row of no generator that carries {lean}`f`, the
+coefficient differential of {lean}`f` is the differential of the module applied to the coefficient
+of {lean}`x`. -/
 theorem coefficientDifferential_apply_of_forall_m_eq_zero {f : P →₀ M} {x : P}
     (hx : ∀ y, f y ≠ 0 → m.m y x = 0) :
     m.coefficientDifferential hM f x = dM (f x) := by
@@ -218,9 +225,9 @@ theorem coefficientDifferential_apply_of_forall_m_eq_zero {f : P →₀ M} {x : 
   · rfl
   · rw [not_not.mp h, map_zero]
 
-/-- If the rows at the generators of `s` are carried by `s`, the coefficient differential sends
-coefficient vectors carried by `s` to coefficient vectors carried by `s`. So the coefficient
-vectors carried by `s` form a subcomplex. -/
+/-- If the rows at the generators of {lean}`s` are carried by {lean}`s`, the coefficient
+differential sends coefficient vectors carried by {lean}`s` to coefficient vectors carried by
+{lean}`s`. So the coefficient vectors carried by {lean}`s` form a subcomplex. -/
 theorem coefficientDifferential_mem_supported {s : Set P}
     (hs : ∀ x ∈ s, m.m x ∈ Finsupp.supported A A s) {f : P →₀ M}
     (hf : f ∈ Finsupp.supported M R s) :
@@ -343,7 +350,7 @@ def coefficientCochainComplexMap (f : DGRightModuleHom hM hN) :
     fun _ g ↦ m.coefficientDifferential_mapRange hM hN f g
 
 /-- In the identifications of the complex terms with the total-degree pieces, the coefficient map
-applies `f` to every coefficient. -/
+applies {lean}`f` to every coefficient. -/
 @[simp]
 theorem coefficientCochainComplexMap_f_apply (f : DGRightModuleHom hM hN) (n : ℤ)
     (g : rowFiniteTotalGrading ℳ ind n) :
@@ -394,9 +401,10 @@ theorem homologyMap_coefficientCochainComplexMap_comp {Q : Type uM} [AddCommGrou
         HomologicalComplex.homologyMap (m.coefficientCochainComplexMap hN hQ g) i := by
   rw [coefficientCochainComplexMap_comp, HomologicalComplex.homologyMap_comp]
 
-/-- **Quasi-isomorphisms of coefficient maps, on elements.** The coefficient map of `f` is a
-quasi-isomorphism exactly when every relative cycle `(g, k)` of coefficient vectors, with
-`D g = 0` and `f g = D k`, is a relative boundary `(D u, f u + D v)` in the matching degrees. -/
+/-- *Quasi-isomorphisms of coefficient maps, on elements.* The coefficient map of {lean}`f` is a
+quasi-isomorphism exactly when every relative cycle $`(g, k)` of coefficient vectors, with
+$`D(g) = 0` and $`f(g) = D(k)`, is a relative boundary $`(D(u), f(u) + D(v))` in the matching
+degrees. -/
 theorem quasiIso_coefficientCochainComplexMap_iff (f : DGRightModuleHom hM hN) :
     QuasiIso (m.coefficientCochainComplexMap hM hN f) ↔
       ∀ n (g : P →₀ M) (k : P →₀ N), g ∈ rowFiniteTotalGrading ℳ ind (n + 1) →
@@ -412,12 +420,12 @@ theorem quasiIso_coefficientCochainComplexMap_iff (f : DGRightModuleHom hM hN) :
 end CoefficientMap
 
 /-- Identify a term of the coefficient complex with the finite-support vectors of total
-degree `n`. -/
+degree {lean}`n`. -/
 def coefficientCochainComplexXEquiv (n : ℤ) :
     (m.coefficientCochainComplex hM).X n ≃ₗ[R] rowFiniteTotalGrading ℳ ind n :=
   gradedCochainComplexXEquiv n
 
-/-- Under `coefficientCochainComplexXEquiv`, the complex differential is the coefficient
+/-- Under {name}`coefficientCochainComplexXEquiv`, the complex differential is the coefficient
 differential. -/
 theorem coefficientCochainComplexXEquiv_d (n : ℤ) (x : (m.coefficientCochainComplex hM).X n) :
     (m.coefficientCochainComplexXEquiv hM (n + 1)
@@ -425,23 +433,23 @@ theorem coefficientCochainComplexXEquiv_d (n : ℤ) (x : (m.coefficientCochainCo
       m.coefficientDifferential hM (m.coefficientCochainComplexXEquiv hM n x) :=
   gradedCochainComplexXEquiv_d n x
 
-/-- Under `coefficientCochainComplexXEquiv`, `x` is a cocycle of the coefficient complex exactly
-when its coefficient vector is a cycle of the coefficient differential. -/
+/-- Under {name}`coefficientCochainComplexXEquiv`, {lean}`x` is a cocycle of the coefficient complex
+exactly when its coefficient vector is a cycle of the coefficient differential. -/
 theorem coefficientCochainComplex_d_eq_zero_iff {p q : ℤ} (hpq : p + 1 = q)
     (x : (m.coefficientCochainComplex hM).X p) :
     ((m.coefficientCochainComplex hM).d p q).hom x = 0 ↔
       m.coefficientDifferential hM (m.coefficientCochainComplexXEquiv hM p x) = 0 :=
   gradedCochainComplex_d_eq_zero_iff hpq x
 
-/-- The component of total degree `q + 1` of a coefficient boundary `D v` is the coefficient
-boundary of the component of total degree `q` of `v`. -/
+/-- The component of total degree $`q + 1` of a coefficient boundary $`D(v)` is the coefficient
+boundary of the component of total degree {lean}`q` of {lean}`v`. -/
 theorem coefficientDifferential_decompose (v : P →₀ M) (q : ℤ) :
     m.coefficientDifferential hM (decompose (rowFiniteTotalGrading ℳ ind) v q) =
       decompose (rowFiniteTotalGrading ℳ ind) (m.coefficientDifferential hM v) (q + 1) :=
   (m.isHomogeneous_coefficientDifferential hM).map_decompose q v
 
-/-- A term `x` of degree `q` of the coefficient complex is a boundary as soon as its coefficient
-vector is a coefficient boundary `D v` of any vector `v`, homogeneous or not. -/
+/-- A term {lean}`x` of degree {lean}`q` of the coefficient complex is a boundary as soon as its
+coefficient vector is a coefficient boundary $`D(v)` of any vector {lean}`v`, homogeneous or not. -/
 theorem mem_range_coefficientCochainComplex_d_of_coefficientDifferential_eq {p q : ℤ}
     (hpq : p + 1 = q) (x : (m.coefficientCochainComplex hM).X q) {v : P →₀ M}
     (hv : m.coefficientDifferential hM v = m.coefficientCochainComplexXEquiv hM q x) :
@@ -455,8 +463,8 @@ variable {N : Type uM} [AddCommGroup N] [Module R N] [Module Aᵐᵒᵖ N] [IsSc
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece 𝒩]
   {dN : N →ₗ[R] N} (hN : IsDGRightModule hA 𝒩 dN)
 
-/-- Under `coefficientCochainComplexXEquiv`, the components of the coefficient map of a morphism of
-DG right modules apply the morphism to every coefficient. -/
+/-- Under {name}`coefficientCochainComplexXEquiv`, the components of the coefficient map of a
+morphism of DG right modules apply the morphism to every coefficient. -/
 @[simp]
 theorem coefficientCochainComplexXEquiv_coefficientCochainComplexMap_f_apply
     (f : DGRightModuleHom hM hN) (n : ℤ) (x : (m.coefficientCochainComplex hM).X n) :
@@ -477,9 +485,10 @@ theorem injective_coefficientCochainComplexMap_f {f : DGRightModuleHom hM hN}
   apply Finsupp.mapRange_injective _ (map_zero f) hf
   simpa using congrArg (fun z ↦ (m.coefficientCochainComplexXEquiv hN n z : P →₀ N)) hxy
 
-/-- **Lifting coefficient vectors along an injective morphism.** A coefficient vector whose
-coefficients on its support lie in the image of an injective morphism `f` of DG right modules is
-the image of a coefficient vector of the same total degree under the coefficient map of `f`. -/
+/-- *Lifting coefficient vectors along an injective morphism.* A coefficient vector whose
+coefficients on its support lie in the image of an injective morphism {lean}`f` of DG right modules
+is the image of a coefficient vector of the same total degree under the coefficient map of
+{lean}`f`. -/
 theorem exists_coefficientCochainComplexMap_f_eq {f : DGRightModuleHom hM hN}
     (hf : Function.Injective f) {n : ℤ} (x : (m.coefficientCochainComplex hN).X n)
     (hx : ∀ z ∈ (m.coefficientCochainComplexXEquiv hN n x : P →₀ N).support,
@@ -504,7 +513,7 @@ theorem exists_coefficientCochainComplexMap_f_eq {f : DGRightModuleHom hM hN}
 
 end CoefficientMap
 
-/-- For finite `P`, the finite-support/function equivalence intertwines the coefficient
+/-- For finite {lean}`P`, the finite-support/function equivalence intertwines the coefficient
 differential with the original finite twisted differential. -/
 theorem linearEquivFunOnFinite_coefficientDifferential [Fintype P] (f : P →₀ M) :
     Finsupp.linearEquivFunOnFinite R M P (m.coefficientDifferential hM f) =
@@ -558,8 +567,8 @@ theorem coefficientCochainComplex_hom_ext
         mQ.coefficientCochainComplexXEquiv hM n ((ψ.f n).hom x)) : φ = ψ :=
   gradedCochainComplex_hom_ext h
 
-/-- A linear map `H` of degree `-1` with `Φ = D ∘ H + H ∘ D + Ψ` is a homotopy between the
-morphisms of coefficient complexes of `Φ` and `Ψ`. -/
+/-- A linear map {lean}`H` of degree $`-1` with $`\Phi = D \circ H + H \circ D + \Psi` is a homotopy
+between the morphisms of coefficient complexes of {lean}`Φ` and {lean}`Ψ`. -/
 def coefficientCochainComplexHomotopy {Φ Ψ : (P →₀ M) →ₗ[R] (Q →₀ M)}
     (hΦ : LinearMap.IsHomogeneous Φ (rowFiniteTotalGrading ℳ ind) (rowFiniteTotalGrading ℳ indQ) 0)
     (hΨ : LinearMap.IsHomogeneous Ψ (rowFiniteTotalGrading ℳ ind) (rowFiniteTotalGrading ℳ indQ) 0)
@@ -574,7 +583,7 @@ def coefficientCochainComplexHomotopy {Φ Ψ : (P →₀ M) →ₗ[R] (Q →₀ 
   gradedCochainComplexHomotopy hΦ hΨ (fun _ x ↦ LinearMap.congr_fun hcommΦ x)
     (fun _ x ↦ LinearMap.congr_fun hcommΨ x) H hH fun _ x ↦ LinearMap.congr_fun hΦΨ x
 
-/-- The components of the homotopy of a linear map `H` are `H`. -/
+/-- The components of the homotopy of a linear map {lean}`H` are {lean}`H`. -/
 theorem coefficientCochainComplexXEquiv_coefficientCochainComplexHomotopy_hom_apply
     {Φ Ψ : (P →₀ M) →ₗ[R] (Q →₀ M)}
     (hΦ : LinearMap.IsHomogeneous Φ (rowFiniteTotalGrading ℳ ind) (rowFiniteTotalGrading ℳ indQ) 0)

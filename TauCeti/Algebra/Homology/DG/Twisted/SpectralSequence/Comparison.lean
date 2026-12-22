@@ -8,43 +8,49 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.SecondPageMap
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Comparison
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for continuation maps
 
-Let `ν` be a continuation cocycle from a twisting cocycle `mP` on a finite graded set `(P, ind)`
-to a twisting cocycle `mQ` on a finite graded set `(Q, indQ)`, with no entries strictly increasing
-the index, as for every continuation cocycle over an algebra concentrated in cohomological degrees
-`≤ 0` (`TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`). Its continuation map
-`ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨Q⟩` preserves the index filtrations, which are finite since the generators are,
-so the comparison theorem for filtered complexes applies to it: if the induced morphism of index
-spectral sequences is an isomorphism on some page, the continuation map is a quasi-isomorphism
-(`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`). No
-hypothesis on the DG module `ℳ` is needed.
+Let $`\nu` be a continuation cocycle from a twisting cocycle $`\mathit{mP}` on a finite graded set
+$`(P, \operatorname{ind})` to a twisting cocycle $`\mathit{mQ}` on a finite graded set
+$`(Q, \operatorname{indQ})`, with no entries strictly increasing the index, as for every
+continuation cocycle over an algebra concentrated in cohomological degrees $`\le 0`
+({name}`TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`). Its continuation map
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle Q\rangle` preserves the index
+filtrations, which are finite since the generators are, so the comparison theorem for filtered
+complexes applies to it: if the induced morphism of index spectral sequences is an isomorphism on
+some page, the continuation map is a quasi-isomorphism
+({forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`).
+No hypothesis on the DG module $`\mathcal{M}` is needed.
 
 On the second page the morphism of index spectral sequences is the map induced on homology by the
-classical continuation maps between the classical complexes with coefficients in the cohomology
-of `ℳ` (`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`).
+classical continuation maps between the classical complexes with coefficients in the cohomology of
+$`\mathcal{M}`
+({name}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`).
 So the continuation map is a quasi-isomorphism as soon as the classical continuation map is one in
 every coefficient degree
-(`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexClassicalMap`), for
-instance when it is so on the complexes of families in `H^k(ℳ)`
-(`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexCohomologyMap`). This is
-how a chain map between twisted complexes given by a continuation cocycle, such as the map
+({forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexClassicalMap`), for
+instance when it is so on the complexes of families in $`H^k(\mathcal{M})`
+({forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexCohomologyMap`).
+This is how a chain map between twisted complexes given by a continuation cocycle, such as the map
 comparing the DG Floer complex of a cotangent bundle with the DG Morse complex of its free loop
 space, is shown to be a quasi-isomorphism from its effect on classical complexes with local
 coefficients.
 
 ## Main results
 
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`: a
-  continuation map inducing an isomorphism of index spectral sequences on some page is a
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`:
+  a continuation map inducing an isomorphism of index spectral sequences on some page is a
   quasi-isomorphism.
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexClassicalMap`: a
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexClassicalMap`: a
   continuation map whose classical continuation maps are quasi-isomorphisms is a
   quasi-isomorphism.
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexCohomologyMap`: the same,
-  for the classical continuation maps on families in the cohomology of the coefficients.
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_quasiIso_indexCohomologyMap`:
+  the same, for the classical continuation maps on families in the cohomology of the coefficients.
 
 ## References
 
@@ -52,7 +58,7 @@ coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 3.38 and Theorem 3.39.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3 and Section 4.2.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Comparison Theorem 5.2.12.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Comparison Theorem 5.2.12.
 -/
 
 public section
@@ -76,9 +82,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   (hM : IsDGRightModule h ℳ dM) {ν : ContinuationCocycle mP mQ}
   (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0)
 
-/-- **The comparison theorem for continuation maps.** If the morphism of index spectral sequences
+/-- *The comparison theorem for continuation maps.* If the morphism of index spectral sequences
 induced by a continuation cocycle with no entries strictly increasing the index is an isomorphism
-on every object of some page `r ≥ 2`, then its continuation map is a quasi-isomorphism. -/
+on every object of some page $`r \ge 2`, then its continuation map is a quasi-isomorphism. -/
 theorem quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap (r : ℤ) (hr : 2 ≤ r)
     (hiso : ∀ pq, IsIso (((ν.indexSpectralSequenceMap hM hν).hom r hr).f pq)) :
     QuasiIso (ν.continuationHom hM) := by
@@ -94,7 +100,7 @@ theorem quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap (r : ℤ) (hr
     (mP.twistedIndexSubobject_eq_top hM fun x ↦ hb (.inl x))
     (mQ.twistedIndexSubobject_eq_top hM fun y ↦ hb (.inr y)) r hr hiso
 
-/-- **A continuation map is a quasi-isomorphism if its classical continuation maps are.** If the
+/-- *A continuation map is a quasi-isomorphism if its classical continuation maps are.* If the
 classical continuation map of a continuation cocycle with no entries strictly increasing the index
 is a quasi-isomorphism in every coefficient degree, then its continuation map is a
 quasi-isomorphism: the morphism of index spectral sequences is then an isomorphism on the second
@@ -112,10 +118,10 @@ theorem quasiIso_continuationHom_of_quasiIso_indexClassicalMap
   rw [e]
   infer_instance
 
-/-- **A continuation map is a quasi-isomorphism if its classical continuation maps on cohomology
-are.** If the classical continuation map on the complexes of families in the cohomology `H^k(ℳ)`
-of the coefficients is a quasi-isomorphism for every `k`, then the continuation map is a
-quasi-isomorphism. -/
+/-- *A continuation map is a quasi-isomorphism if its classical continuation maps on cohomology
+are.* If the classical continuation map on the complexes of families in the cohomology
+$`H^k(\mathcal{M})` of the coefficients is a quasi-isomorphism for every $`k`, then the continuation
+map is a quasi-isomorphism. -/
 theorem quasiIso_continuationHom_of_quasiIso_indexCohomologyMap
     (hcl : ∀ k, QuasiIso (indexCohomologyMap hM hν k)) : QuasiIso (ν.continuationHom hM) :=
   quasiIso_continuationHom_of_quasiIso_indexClassicalMap hM hν fun k ↦ by

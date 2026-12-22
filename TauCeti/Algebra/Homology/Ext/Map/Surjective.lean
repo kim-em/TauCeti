@@ -8,23 +8,25 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import TauCeti.Algebra.Homology.Ext.Realization
 
+set_option doc.verso true
+
 /-!
 # Reconstructing short exact sequences from an Ext comparison
 
-For an exact functor `F` out of an abelian category with enough projectives, surjectivity
-on `Ext¹(X, Y)` reconstructs every short exact sequence with endpoints `F(Y)` and `F(X)`
-as the image of a short exact sequence with
-endpoints `Y` and `X`. The comparison is an isomorphism on the middle terms and the
-identity on both endpoints, so it preserves the given inclusion and projection.
+For an exact functor $`F` out of an abelian category with enough projectives, surjectivity on
+$`\operatorname{Ext}^1(X, Y)` reconstructs every short exact sequence with endpoints $`F(Y)` and
+$`F(X)` as the image of a short exact sequence with endpoints $`Y` and $`X`. The comparison is an
+isomorphism on the middle terms and the identity on both endpoints, so it preserves the given
+inclusion and projection.
 
 This converts descent of extension classes into descent of actual extensions, as needed
 when reconstructing modules from a formal neighbourhood and its open complement.
-No fullness, faithfulness, or preservation of projective objects is required of `F`.
+No fullness, faithfulness, or preservation of projective objects is required of $`F`.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 3.4,
-  classification of extensions by `Ext¹`.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 3.4,
+  classification of extensions by $`\operatorname{Ext}^1`.
 * [The Stacks Project, Proposition 15.91.16](https://stacks.math.columbia.edu/tag/05ER),
   the step reconstructing an extension from the degree-one comparison of Lemma 15.91.8.
 -/

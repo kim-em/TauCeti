@@ -9,59 +9,71 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Complex
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Cohomology
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of a graded piece of the index filtration
 
-The `p`-th graded piece `⊕_{ind x = p} ℳ ⊗ ⟨x⟩` of the index filtration of a twisted complex is
-the twisted complex of the zero cocycle on the generators of index `p`
-(`TauCeti.indexGradedPieceComplex`). It carries the differential `dM` on every component, so its
-cohomology splits as a product over the generators of index `p` of the cohomology of `ℳ`, shifted
-by `p`: in total degree `n`, the component of a generator `x` lies in `ℳ (n + p)`.
+The $`p`-th graded piece
+$`\bigoplus_{\operatorname{ind}(x) = p} \mathcal{M} \otimes \langle x \rangle` of the index
+filtration of a twisted complex is the twisted complex of the zero cocycle on the generators of
+index $`p` ({forward}`TauCeti.indexGradedPieceComplex`). It carries the differential $`d_M` on every
+component, so its cohomology splits as a product over the generators of index $`p` of the cohomology
+of $`\mathcal{M}`, shifted by $`p`: in total degree $`n`, the component of a generator $`x` lies in
+$`\mathcal{M} (n + p)`.
 
-The shifted complex is `TauCeti.shiftedModuleComplex hM p`, whose degree-`n` term is `ℳ (n + p)`,
-lifted to the universe of the twisted complex.  The splitting is assembled from the chain maps
-evaluating a family at a generator (`TauCeti.indexGradedPieceEval`) and inserting an element at a
-generator (`TauCeti.indexGradedPieceSingle`), which are inverse to each other up to the sum over
-the generators.
+The shifted complex is {forward}`TauCeti.shiftedModuleComplex` applied to hM and $`p`, whose
+degree-$`n` term is $`\mathcal{M} (n + p)`, lifted to the universe of the twisted complex. The
+splitting is assembled from the chain maps evaluating a family at a generator
+({forward}`TauCeti.indexGradedPieceEval`) and inserting an element at a generator
+({forward}`TauCeti.indexGradedPieceSingle`), which are inverse to each other up to the sum over the
+generators.
 
-The cohomology of `shiftedModuleComplex hM p` in degree `n` is the piece `H^{n + p}(ℳ)` of the
-intrinsic cohomology `H(ℳ)` (`TauCeti.shiftedModuleComplexHomologyEquiv`), the class of a cycle
-going to its class in `H(ℳ)`. Both are the quotient of the homogeneous cycles of degree `n + p` by
-those that are boundaries; a homogeneous cycle that is the differential of some element is the
-differential of the homogeneous component of that element one degree lower.
+The cohomology of {forward}`TauCeti.shiftedModuleComplex` applied to hM and $`p` in degree $`n` is
+the piece $`H^{n + p}(\mathcal{M})` of the intrinsic cohomology $`H(\mathcal{M})`
+({forward}`TauCeti.shiftedModuleComplexHomologyEquiv`), the class of a cycle going to its class in
+$`H(\mathcal{M})`. Both are the quotient of the homogeneous cycles of degree $`n + p` by those that
+are boundaries; a homogeneous cycle that is the differential of some element is the differential of
+the homogeneous component of that element one degree lower.
 
-A morphism `f : ℳ → 𝒩` of DG right modules, restricted to the pieces `ℳ (n + p) → 𝒩 (n + p)`, is a
-morphism of shifted complexes (`TauCeti.shiftedModuleComplexMap`), functorial in `f`. Under the
-identifications above it induces on cohomology the map `H^{n + p}(ℳ) → H^{n + p}(𝒩)` of `f`
-(`TauCeti.shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap`).
+A morphism $`f : \mathcal{M} \to \mathcal{N}` of DG right modules, restricted to the pieces
+$`\mathcal{M} (n + p) \to \mathcal{N} (n + p)`, is a morphism of shifted complexes
+({forward}`TauCeti.shiftedModuleComplexMap`), functorial in $`f`. Under the identifications above it
+induces on cohomology the map $`H^{n + p}(\mathcal{M}) \to H^{n + p}(\mathcal{N})` of $`f`
+({forward}`TauCeti.shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap`).
 
 ## Main definitions
 
-* `TauCeti.shiftedModuleComplex hM p`: the complex `ℳ`, reindexed so that its degree-`n` term is
-  `ℳ (n + p)`.
-* `TauCeti.indexGradedPieceComplex hM ind p`: the twisted complex of the zero cocycle on the
-  generators of index `p`.
-* `TauCeti.indexGradedPieceHomologyIso`: the cohomology of the `p`-th graded piece is the product
-  over the generators of index `p` of the cohomology of `shiftedModuleComplex hM p`.
-* `TauCeti.shiftedModuleComplexHomologyEquiv`: the cohomology of `shiftedModuleComplex hM p` in
-  degree `n` is `H^{n + p}(ℳ)`.
-* `TauCeti.shiftedModuleComplexMap`: the morphism of shifted module complexes induced by a
+* {forward}`TauCeti.shiftedModuleComplex` applied to hM and $`p`: the complex $`\mathcal{M}`,
+  reindexed so that its degree-$`n` term is $`\mathcal{M} (n + p)`.
+* {forward}`TauCeti.indexGradedPieceComplex` applied to hM, ind and $`p`: the twisted complex of the
+  zero cocycle on the generators of index $`p`.
+* {forward}`TauCeti.indexGradedPieceHomologyIso`: the cohomology of the $`p`-th graded piece is the
+  product over the generators of index $`p` of the cohomology of
+  {forward}`TauCeti.shiftedModuleComplex` applied to hM and $`p`.
+* {forward}`TauCeti.shiftedModuleComplexHomologyEquiv`: the cohomology of
+  {forward}`TauCeti.shiftedModuleComplex` applied to hM and $`p` in degree $`n` is
+  $`H^{n + p}(\mathcal{M})`.
+* {forward}`TauCeti.shiftedModuleComplexMap`: the morphism of shifted module complexes induced by a
   morphism of DG right modules.
 
 ## Main results
 
-* `TauCeti.isIso_indexGradedPieceEval`: at the only generator of index `p`, the evaluation is an
-  isomorphism of complexes, with inverse the insertion.
-* `TauCeti.shiftedModuleComplexHomologyEquiv_homologyπ`: the identification sends the class of a
-  cycle to its class in `H(ℳ)`, and `TauCeti.shiftedModuleComplexHomologyEquiv_symm_mk`: its
-  inverse sends the class of a homogeneous cycle of `ℳ` to the class of the corresponding cycle.
-* `TauCeti.isZero_shiftedModuleComplex_homology_iff`: the cohomology of the shifted complex
-  vanishes in degree `n` exactly when `H^{n + p}(ℳ)` does.
-* `TauCeti.isZero_indexGradedPieceComplex_homology`: the cohomology of the `p`-th graded piece
-  vanishes in degree `n` when `H^{n + p}(ℳ)` does.
-* `TauCeti.shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap`: on
-  cohomology, `shiftedModuleComplexMap` is the map induced by the morphism of DG right modules.
+* {forward}`TauCeti.isIso_indexGradedPieceEval`: at the only generator of index $`p`, the evaluation
+  is an isomorphism of complexes, with inverse the insertion.
+* {forward}`TauCeti.shiftedModuleComplexHomologyEquiv_homologyπ`: the identification sends the class
+  of a cycle to its class in $`H(\mathcal{M})`, and
+  {forward}`TauCeti.shiftedModuleComplexHomologyEquiv_symm_mk`: its inverse sends the class of a
+  homogeneous cycle of $`\mathcal{M}` to the class of the corresponding cycle.
+* {forward}`TauCeti.isZero_shiftedModuleComplex_homology_iff`: the cohomology of the shifted complex
+  vanishes in degree $`n` exactly when $`H^{n + p}(\mathcal{M})` does.
+* {forward}`TauCeti.isZero_indexGradedPieceComplex_homology`: the cohomology of the $`p`-th graded
+  piece vanishes in degree $`n` when $`H^{n + p}(\mathcal{M})` does.
+* {forward}`TauCeti.shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap`: on
+  cohomology, {forward (full := TauCeti.shiftedModuleComplexMap)}`shiftedModuleComplexMap` is the
+  map induced by the morphism of DG right modules.
 
 ## References
 
@@ -89,19 +101,19 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   (hM : IsDGRightModule h ℳ dM)
 
-/-- The complex of a differential graded right module, reindexed so that its degree-`n` term is
-`ℳ (n + p)`, and lifted to a universe containing `uP`. -/
+/-- The complex of a differential graded right module, reindexed so that its degree-$`n` term is
+$`\mathcal{M} (n + p)`, and lifted to a universe containing $`\mathrm{uP}`. -/
 noncomputable def shiftedModuleComplex (p : ℤ) : CochainComplex (ModuleCat.{max uM uP} R) ℤ :=
   gradedCochainComplexLift.{uR, uM, uP} (fun n ↦ ℳ (n + p)) dM
     (hM.isHomogeneous.reindex p) fun _ x ↦ hM.sq_zero x
 
-/-- The degree-`n` term of `shiftedModuleComplex hM p` is `ℳ (n + p)`. -/
+/-- The degree-{lean}`n` term of {lean}`shiftedModuleComplex hM p` is {lean}`ℳ (n + p)`. -/
 noncomputable def shiftedModuleComplexXEquiv (p n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n ≃ₗ[R] ℳ (n + p) :=
   (eqToIso (gradedCochainComplexLift_X n)).toLinearEquiv.trans ULift.moduleEquiv
 
 omit [SMulCommClass R Aᵐᵒᵖ M] in
-/-- The differential of `shiftedModuleComplex hM p` is `dM`. -/
+/-- The differential of {lean}`shiftedModuleComplex hM p` is {lean}`dM`. -/
 theorem shiftedModuleComplexXEquiv_d (p n : ℤ)
     (x : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n) :
     (shiftedModuleComplexXEquiv hM p (n + 1)
@@ -119,15 +131,15 @@ theorem shiftedModuleComplexXEquiv_d (p n : ℤ)
   exact key
 
 omit [SMulCommClass R Aᵐᵒᵖ M] in
-/-- The value of an element of degree `n` of `shiftedModuleComplex hM p` lies in `ℳ j` for every
-`j = n + p`. -/
+/-- The value of an element of degree {lean}`n` of {lean}`shiftedModuleComplex hM p` lies in
+{lean}`ℳ j` for every $`j = n + p`. -/
 theorem shiftedModuleComplexXEquiv_mem {p n j : ℤ} (hj : j = n + p)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n) :
     (shiftedModuleComplexXEquiv hM p n α : M) ∈ ℳ j :=
   hj ▸ (shiftedModuleComplexXEquiv hM p n α).property
 
 omit [SMulCommClass R Aᵐᵒᵖ M] in
-/-- Transport along an equality of degrees does not change the underlying element of `ℳ`. -/
+/-- Transport along an equality of degrees does not change the underlying element of {lean}`ℳ`. -/
 theorem shiftedModuleComplexXEquiv_XIsoOfEq_hom (p i j : ℤ) (hij : i = j)
     (z : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X i) :
     (shiftedModuleComplexXEquiv hM p j
@@ -137,7 +149,7 @@ theorem shiftedModuleComplexXEquiv_XIsoOfEq_hom (p i j : ℤ) (hij : i = j)
   rfl
 
 omit [SMulCommClass R Aᵐᵒᵖ M] in
-/-- A cycle of `shiftedModuleComplex hM p` is a cycle of `ℳ`. -/
+/-- A cycle of {lean}`shiftedModuleComplex hM p` is a cycle of {lean}`ℳ`. -/
 theorem shiftedModuleComplexXEquiv_d_eq_zero_iff (p n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n) :
     ((shiftedModuleComplex.{uR, uA, uM, uP} hM p).d n (n + 1)).hom α = 0 ↔
@@ -147,8 +159,8 @@ theorem shiftedModuleComplexXEquiv_d_eq_zero_iff (p n : ℤ)
     (shiftedModuleComplexXEquiv hM p (n + 1)).injective.eq_iff]
 
 omit [SMulCommClass R Aᵐᵒᵖ M] in
-/-- The class of an element of `shiftedModuleComplex hM p` whose value is `dM` of a value of the
-previous degree vanishes. -/
+/-- The class of an element of {lean}`shiftedModuleComplex hM p` whose value is {lean}`dM` of a
+value of the previous degree vanishes. -/
 theorem shiftedModuleComplex_homologyπ_eq_zero (p n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n)
     (hα : ((shiftedModuleComplex.{uR, uA, uM, uP} hM p).d n (n + 1)).hom α = 0)
@@ -169,20 +181,22 @@ theorem shiftedModuleComplex_homologyπ_eq_zero (p n : ℤ)
 
 variable (ind : P → ℤ) (p : ℤ)
 
-/-- The twisted complex of the zero cocycle on the generators of index `p`, that is
-`⊕_{ind x = p} ℳ ⊗ ⟨x⟩` with the differential `dM` applied to every component. It is the graded
-piece `F_p / F_{p-1}` of the index filtration. -/
+/-- The twisted complex of the zero cocycle on the generators of index {lean}`p`, that is
+$`\bigoplus_{\operatorname{ind}(x) = p} \mathcal{M} \otimes \langle x \rangle` with the differential
+{lean}`dM` applied to every component. It is the graded piece $`F_p / F_{p-1}` of the index
+filtration. -/
 noncomputable abbrev indexGradedPieceComplex : CochainComplex (ModuleCat.{max uP uM} R) ℤ :=
   (0 : TwistingCocycle 𝒜 d {x : P // ind x = p} fun x ↦ ind x).twistedCochainComplex dM hM
 
-/-- The degree-`n` term of `indexGradedPieceComplex hM ind p` is the module of families of total
-degree `n` indexed by the generators of index `p`. -/
+/-- The degree-{lean}`n` term of {lean}`indexGradedPieceComplex hM ind p` is the module of families
+of total degree {lean}`n` indexed by the generators of index {lean}`p`. -/
 noncomputable abbrev indexGradedPieceComplexXEquiv (n : ℤ) :
     (indexGradedPieceComplex hM ind p).X n ≃ₗ[R]
       twistedTotalGrading ℳ (fun x : {x : P // ind x = p} ↦ ind x) n :=
   twistedCochainComplexXEquiv (TwistingCocycle.mem_graded 0) (TwistingCocycle.twisting 0) hM n
 
-/-- The differential of `indexGradedPieceComplex hM ind p` is `dM`, applied to every component. -/
+/-- The differential of {lean}`indexGradedPieceComplex hM ind p` is {lean}`dM`, applied to every
+component. -/
 theorem indexGradedPieceComplexXEquiv_d (n : ℤ) (f : (indexGradedPieceComplex hM ind p).X n)
     (x : {x : P // ind x = p}) :
     (indexGradedPieceComplexXEquiv hM ind p (n + 1)
@@ -193,8 +207,8 @@ theorem indexGradedPieceComplexXEquiv_d (n : ℤ) (f : (indexGradedPieceComplex 
 
 variable {p}
 
-/-- The evaluation at a generator `x` of index `p`, from the degree-`n` term of the `p`-th graded
-piece to `ℳ (n + p)`. -/
+/-- The evaluation at a generator {lean}`x` of index {lean}`p`, from the degree-{lean}`n` term of
+the {lean}`p`-th graded piece to {lean}`ℳ (n + p)`. -/
 noncomputable def indexGradedPieceEvalX (x : {x : P // ind x = p}) (n : ℤ) :
     (indexGradedPieceComplex hM ind p).X n →ₗ[R]
       (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n :=
@@ -206,7 +220,7 @@ noncomputable def indexGradedPieceEvalX (x : {x : P // ind x = p}) (n : ℤ) :
       rwa [x.property] at hf) ∘ₗ
     (indexGradedPieceComplexXEquiv hM ind p n).toLinearMap
 
-/-- `indexGradedPieceEvalX` evaluates the underlying family at `x`. -/
+/-- {name}`indexGradedPieceEvalX` evaluates the underlying family at {lean}`x`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_indexGradedPieceEvalX (x : {x : P // ind x = p}) (n : ℤ)
     (f : (indexGradedPieceComplex hM ind p).X n) :
@@ -217,8 +231,8 @@ theorem shiftedModuleComplexXEquiv_indexGradedPieceEvalX (x : {x : P // ind x = 
   -- The remaining equation holds by unfolding the corestriction of the codomain.
   rfl
 
-/-- **The evaluation at a generator** `x` of index `p`, as a morphism of complexes from the `p`-th
-graded piece to `shiftedModuleComplex hM p`. -/
+/-- *The evaluation at a generator* {lean}`x` of index {lean}`p`, as a morphism of complexes from
+the {lean}`p`-th graded piece to {lean}`shiftedModuleComplex hM p`. -/
 noncomputable def indexGradedPieceEval (x : {x : P // ind x = p}) :
     indexGradedPieceComplex hM ind p ⟶ shiftedModuleComplex.{uR, uA, uM, uP} hM p where
   f n := ModuleCat.ofHom (indexGradedPieceEvalX hM ind x n)
@@ -230,7 +244,7 @@ noncomputable def indexGradedPieceEval (x : {x : P // ind x = p}) :
     rw [shiftedModuleComplexXEquiv_d, shiftedModuleComplexXEquiv_indexGradedPieceEvalX,
       shiftedModuleComplexXEquiv_indexGradedPieceEvalX, indexGradedPieceComplexXEquiv_d]
 
-/-- `indexGradedPieceEval` evaluates the underlying family at `x`. -/
+/-- {name}`indexGradedPieceEval` evaluates the underlying family at {lean}`x`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_indexGradedPieceEval_f (x : {x : P // ind x = p}) (n : ℤ)
     (f : (indexGradedPieceComplex hM ind p).X n) :
@@ -240,8 +254,8 @@ theorem shiftedModuleComplexXEquiv_indexGradedPieceEval_f (x : {x : P // ind x =
 
 variable [DecidableEq P]
 
-/-- The insertion at a generator `x` of index `p`, from `ℳ (n + p)` to the degree-`n` term of the
-`p`-th graded piece. -/
+/-- The insertion at a generator {lean}`x` of index {lean}`p`, from {lean}`ℳ (n + p)` to the
+degree-{lean}`n` term of the {lean}`p`-th graded piece. -/
 noncomputable def indexGradedPieceSingleX (x : {x : P // ind x = p}) (n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n →ₗ[R]
       (indexGradedPieceComplex hM ind p).X n :=
@@ -254,7 +268,7 @@ noncomputable def indexGradedPieceSingleX (x : {x : P // ind x = p}) (n : ℤ) :
       · simp [hy]) ∘ₗ
     (shiftedModuleComplexXEquiv hM p n).toLinearMap
 
-/-- `indexGradedPieceSingleX` inserts an element at `x`. -/
+/-- {name}`indexGradedPieceSingleX` inserts an element at {lean}`x`. -/
 @[simp]
 theorem indexGradedPieceComplexXEquiv_indexGradedPieceSingleX (x : {x : P // ind x = p}) (n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n) :
@@ -265,8 +279,8 @@ theorem indexGradedPieceComplexXEquiv_indexGradedPieceSingleX (x : {x : P // ind
   -- The remaining equation holds by unfolding the corestriction of the codomain.
   rfl
 
-/-- **The insertion at a generator** `x` of index `p`, as a morphism of complexes from
-`shiftedModuleComplex hM p` to the `p`-th graded piece. -/
+/-- *The insertion at a generator* {lean}`x` of index {lean}`p`, as a morphism of complexes from
+{lean}`shiftedModuleComplex hM p` to the {lean}`p`-th graded piece. -/
 noncomputable def indexGradedPieceSingle (x : {x : P // ind x = p}) :
     shiftedModuleComplex.{uR, uA, uM, uP} hM p ⟶ indexGradedPieceComplex hM ind p where
   f n := ModuleCat.ofHom (indexGradedPieceSingleX hM ind x n)
@@ -283,7 +297,7 @@ noncomputable def indexGradedPieceSingle (x : {x : P // ind x = p}) :
       simp
     · simp [hy]
 
-/-- `indexGradedPieceSingle` inserts an element at `x`. -/
+/-- {name}`indexGradedPieceSingle` inserts an element at {lean}`x`. -/
 @[simp]
 theorem indexGradedPieceComplexXEquiv_indexGradedPieceSingle_f (x : {x : P // ind x = p})
     (n : ℤ) (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n) :
@@ -292,7 +306,8 @@ theorem indexGradedPieceComplexXEquiv_indexGradedPieceSingle_f (x : {x : P // in
       Pi.single x (shiftedModuleComplexXEquiv hM p n α : M) :=
   indexGradedPieceComplexXEquiv_indexGradedPieceSingleX hM ind x n α
 
-/-- Inserting at `x` and evaluating at `y` is the identity when `x = y` and zero otherwise. -/
+/-- Inserting at {lean}`x` and evaluating at {lean}`y` is the identity when $`x = y` and zero
+otherwise. -/
 @[reassoc (attr := simp)]
 theorem indexGradedPieceSingle_comp_eval (x y : {x : P // ind x = p}) :
     indexGradedPieceSingle hM ind x ≫ indexGradedPieceEval hM ind y =
@@ -307,8 +322,8 @@ theorem indexGradedPieceSingle_comp_eval (x y : {x : P // ind x = p}) :
     simp
   · simp [Ne.symm hxy]
 
-/-- The sum over the generators of index `p` of evaluating and inserting is the identity of the
-`p`-th graded piece. -/
+/-- The sum over the generators of index {lean}`p` of evaluating and inserting is the identity of
+the {lean}`p`-th graded piece. -/
 @[simp]
 theorem sum_indexGradedPieceEval_comp_single :
     ∑ x : {x : P // ind x = p}, indexGradedPieceEval hM ind x ≫ indexGradedPieceSingle hM ind x =
@@ -326,8 +341,8 @@ theorem sum_indexGradedPieceEval_comp_single :
   rw [Finset.sum_eq_single y (fun x _ hx ↦ ite_eq_right fun h : y = x ↦ absurd h.symm hx)
     (fun h ↦ absurd (Finset.mem_univ _) h), ite_eq_left rfl]
 
-/-- When `x` is the only generator of index `p`, evaluating and inserting at `x` is the identity
-of the `p`-th graded piece. -/
+/-- When {lean}`x` is the only generator of index {lean}`p`, evaluating and inserting at {lean}`x`
+is the identity of the {lean}`p`-th graded piece. -/
 theorem indexGradedPieceEval_comp_single_of_forall_eq (x : {x : P // ind x = p})
     (hx : ∀ y : {x : P // ind x = p}, y = x) :
     indexGradedPieceEval hM ind x ≫ indexGradedPieceSingle hM ind x =
@@ -336,8 +351,8 @@ theorem indexGradedPieceEval_comp_single_of_forall_eq (x : {x : P // ind x = p})
   rw [← sum_indexGradedPieceEval_comp_single, Fintype.sum_subsingleton _ x]
 
 omit [DecidableEq P] in
-/-- When `x` is the only generator of index `p`, the evaluation at `x` is an isomorphism of
-complexes, with inverse the insertion at `x`. -/
+/-- When {lean}`x` is the only generator of index {lean}`p`, the evaluation at {lean}`x` is an
+isomorphism of complexes, with inverse the insertion at {lean}`x`. -/
 theorem isIso_indexGradedPieceEval (x : {x : P // ind x = p})
     (hx : ∀ y : {x : P // ind x = p}, y = x) : IsIso (indexGradedPieceEval hM ind x) := by
   classical
@@ -345,8 +360,8 @@ theorem isIso_indexGradedPieceEval (x : {x : P // ind x = p})
     by simp⟩
 
 omit [DecidableEq P] in
-/-- When `x` is the only generator of index `p`, the evaluation at `x` is injective on the
-cohomology of the `p`-th graded piece. -/
+/-- When {lean}`x` is the only generator of index {lean}`p`, the evaluation at {lean}`x` is
+injective on the cohomology of the {lean}`p`-th graded piece. -/
 theorem injective_homologyMap_indexGradedPieceEval (x : {x : P // ind x = p})
     (hx : ∀ y : {x : P // ind x = p}, y = x) (n : ℤ) :
     Function.Injective (HomologicalComplex.homologyMap (indexGradedPieceEval hM ind x) n).hom := by
@@ -354,10 +369,11 @@ theorem injective_homologyMap_indexGradedPieceEval (x : {x : P // ind x = p})
   exact (asIso (HomologicalComplex.homologyMap (indexGradedPieceEval hM ind x) n)).toLinearEquiv
     |>.injective
 
-/-- **The cohomology of a graded piece of the index filtration**: the cohomology of
-`⊕_{ind x = p} ℳ ⊗ ⟨x⟩` in total degree `n` is the product over the generators `x` of index `p`
-of the cohomology of `shiftedModuleComplex hM p` in degree `n`, that is of `ℳ` in degree
-`n + p`, through the evaluations and insertions at the generators. -/
+/-- *The cohomology of a graded piece of the index filtration*: the cohomology of
+$`\bigoplus_{\operatorname{ind}(x) = p} \mathcal{M} \otimes \langle x \rangle` in total degree
+{lean}`n` is the product over the generators $`x` of index {lean}`p` of the cohomology of
+{lean}`shiftedModuleComplex hM p` in degree {lean}`n`, that is of {lean}`ℳ` in degree $`n + p`,
+through the evaluations and insertions at the generators. -/
 noncomputable def indexGradedPieceHomologyIso (n : ℤ) :
     (indexGradedPieceComplex hM ind p).homology n ≅
       ∏ᶜ fun _ : {x : P // ind x = p} ↦ (shiftedModuleComplex.{uR, uA, uM, uP} hM p).homology n
@@ -382,15 +398,15 @@ noncomputable def indexGradedPieceHomologyIso (n : ℤ) :
       ite_eq_left rfl, HomologicalComplex.homologyMap_id, Category.comp_id]
     rw [ite_eq_right hx, HomologicalComplex.homologyMap_zero, comp_zero]
 
-/-- The component at a generator `x` of `indexGradedPieceHomologyIso` is the map in cohomology of
-the evaluation at `x`. -/
+/-- The component at a generator {lean}`x` of {name}`indexGradedPieceHomologyIso` is the map in
+cohomology of the evaluation at {lean}`x`. -/
 @[reassoc (attr := simp)]
 theorem indexGradedPieceHomologyIso_hom_π (n : ℤ) (x : {x : P // ind x = p}) :
     (indexGradedPieceHomologyIso hM ind n).hom ≫ Pi.π _ x =
       HomologicalComplex.homologyMap (indexGradedPieceEval hM ind x) n :=
   limit.lift_π _ _
 
-/-- The inverse of `indexGradedPieceHomologyIso` is the sum of the maps in cohomology of the
+/-- The inverse of {name}`indexGradedPieceHomologyIso` is the sum of the maps in cohomology of the
 insertions at the generators. -/
 theorem indexGradedPieceHomologyIso_inv (n : ℤ) :
     (indexGradedPieceHomologyIso hM ind (p := p) n).inv = ∑ x : {x : P // ind x = p},
@@ -410,7 +426,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   (hM : IsDGRightModule h ℳ dM)
 
-/-- The value in `ℳ` of a cycle of `shiftedModuleComplex hM p` is a cycle of `ℳ`. -/
+/-- The value in {lean}`ℳ` of a cycle of {lean}`shiftedModuleComplex hM p` is a cycle of {lean}`ℳ`.
+-/
 private theorem dM_shiftedModuleComplexXEquiv_iCycles (p n : ℤ)
     (z : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).cycles n) :
     dM (shiftedModuleComplexXEquiv hM p n
@@ -418,8 +435,8 @@ private theorem dM_shiftedModuleComplexXEquiv_iCycles (p n : ℤ)
   (shiftedModuleComplexXEquiv_d_eq_zero_iff hM p n _).1
     ((shiftedModuleComplex.{uR, uA, uM, uP} hM p).moduleCat_d_iCycles_apply n (n + 1) z)
 
-/-- The class in `H^{n + p}(ℳ)` of the value in `ℳ` of a cycle of `shiftedModuleComplex hM p` of
-degree `n`. -/
+/-- The class in $`H^{n + p}(\mathcal{M})` of the value in {lean}`ℳ` of a cycle of
+{lean}`shiftedModuleComplex hM p` of degree {lean}`n`. -/
 private noncomputable def cyclesToCohomologyGrading (p n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).cycles n →ₗ[R] hM.cohomologyGrading (n + p) where
   toFun z := ⟨Submodule.Quotient.mk ⟨shiftedModuleComplexXEquiv hM p n
@@ -460,8 +477,8 @@ private theorem cyclesToCohomologyGrading_surjective (p n : ℤ) :
   ext
   simp [α]
 
-/-- A cycle of `shiftedModuleComplex hM p` has zero class exactly when its value in `ℳ` is a
-boundary: a homogeneous boundary is the differential of an element one degree lower. -/
+/-- A cycle of {lean}`shiftedModuleComplex hM p` has zero class exactly when its value in {lean}`ℳ`
+is a boundary: a homogeneous boundary is the differential of an element one degree lower. -/
 private theorem ker_homologyπ_shiftedModuleComplex (p n : ℤ) :
     LinearMap.ker ((shiftedModuleComplex.{uR, uA, uM, uP} hM p).homologyπ n).hom =
       LinearMap.ker (cyclesToCohomologyGrading.{uR, uA, uM, uP} hM p n) := by
@@ -494,10 +511,10 @@ private theorem ker_homologyπ_shiftedModuleComplex (p n : ℤ) :
     rw [hdeg]
     exact DirectSum.decompose_of_mem_same ℳ (shiftedModuleComplexXEquiv hM p n _).property
 
-/-- **The cohomology of the shifted complex of a DG module is its intrinsic cohomology**: the
-cohomology of `shiftedModuleComplex hM p` in degree `n` is the piece `H^{n + p}(ℳ)` of the
-cohomology `H(ℳ)`, the class of a cycle going to its class in `H(ℳ)`
-(`shiftedModuleComplexHomologyEquiv_homologyπ`). -/
+/-- *The cohomology of the shifted complex of a DG module is its intrinsic cohomology*: the
+cohomology of {lean}`shiftedModuleComplex hM p` in degree {lean}`n` is the piece
+$`H^{n + p}(\mathcal{M})` of the cohomology $`H(\mathcal{M})`, the class of a cycle going to its
+class in $`H(\mathcal{M})` ({forward}`shiftedModuleComplexHomologyEquiv_homologyπ`). -/
 noncomputable def shiftedModuleComplexHomologyEquiv (p n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).homology n ≃ₗ[R]
       hM.cohomologyGrading (n + p) :=
@@ -516,8 +533,9 @@ private theorem shiftedModuleComplexHomologyEquiv_homologyπ_apply (p n : ℤ)
     (LinearEquiv.symm_apply_eq _).2 (LinearMap.quotKerEquivOfSurjective_apply_mk _ _ z).symm,
     Submodule.quotEquivOfEq_mk, LinearMap.quotKerEquivOfSurjective_apply_mk]
 
-/-- The identification of `shiftedModuleComplexHomologyEquiv` sends the class of a cycle `α` of
-`shiftedModuleComplex hM p` to the class in `H(ℳ)` of its value in `ℳ`. -/
+/-- The identification of {name}`shiftedModuleComplexHomologyEquiv` sends the class of a cycle
+{lean}`α` of {lean}`shiftedModuleComplex hM p` to the class in $`H(\mathcal{M})` of its value in
+{lean}`ℳ`. -/
 @[simp]
 theorem shiftedModuleComplexHomologyEquiv_homologyπ (p n m : ℤ)
     (hm : (ComplexShape.up ℤ).next n = m) (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n)
@@ -532,9 +550,9 @@ theorem shiftedModuleComplexHomologyEquiv_homologyπ (p n m : ℤ)
   rw [shiftedModuleComplexHomologyEquiv_homologyπ_apply, cyclesToCohomologyGrading_apply]
   simp only [HomologicalComplex.iCycles_moduleCatCyclesMk]
 
-/-- The inverse of the identification of `shiftedModuleComplexHomologyEquiv` sends the class in
-`H^{n + p}(ℳ)` of a cycle `z` of `ℳ` of degree `n + p` to the class of the corresponding cycle of
-`shiftedModuleComplex hM p`. -/
+/-- The inverse of the identification of {name}`shiftedModuleComplexHomologyEquiv` sends the class
+in $`H^{n + p}(\mathcal{M})` of a cycle {lean}`z` of {lean}`ℳ` of degree $`n + p` to the class of
+the corresponding cycle of {lean}`shiftedModuleComplex hM p`. -/
 @[simp]
 theorem shiftedModuleComplexHomologyEquiv_symm_mk (p n : ℤ) (z : hM.cycles)
     (hz : (z : M) ∈ ℳ (n + p)) :
@@ -550,18 +568,20 @@ theorem shiftedModuleComplexHomologyEquiv_symm_mk (p n : ℤ) (z : hM.cycles)
   rw [shiftedModuleComplexHomologyEquiv_homologyπ]
   exact congrArg Submodule.Quotient.mk (Subtype.ext (by simp))
 
-/-- The cohomology of `shiftedModuleComplex hM p` vanishes in degree `n` exactly when the piece
-`H^{n + p}(ℳ)` of the cohomology of `ℳ` does. -/
+/-- The cohomology of {lean}`shiftedModuleComplex hM p` vanishes in degree {lean}`n` exactly when
+the piece $`H^{n + p}(\mathcal{M})` of the cohomology of {lean}`ℳ` does. -/
 theorem isZero_shiftedModuleComplex_homology_iff (p n : ℤ) :
     IsZero ((shiftedModuleComplex.{uR, uA, uM, uP} hM p).homology n) ↔
       hM.cohomologyGrading (n + p) = ⊥ := by
   rw [ModuleCat.isZero_iff_subsingleton, ← Submodule.subsingleton_iff_eq_bot]
   exact (shiftedModuleComplexHomologyEquiv.{uR, uA, uM, uP} hM p n).toEquiv.subsingleton_congr
 
-/-- **The cohomology of a graded piece of the index filtration vanishes where that of `ℳ` does.**
-If the piece `H^{n + p}(ℳ)` of the cohomology of `ℳ` vanishes, then the `p`-th graded piece
-`⊕_{ind x = p} ℳ ⊗ ⟨x⟩` has no cohomology in degree `n`, since that cohomology is a product of
-copies of `H^{n + p}(ℳ)` (`TauCeti.indexGradedPieceHomologyIso`). -/
+/-- *The cohomology of a graded piece of the index filtration vanishes where that of {lean}`ℳ`
+does.* If the piece $`H^{n + p}(\mathcal{M})` of the cohomology of {lean}`ℳ` vanishes, then the
+{lean}`p`-th graded piece
+$`\bigoplus_{\operatorname{ind}(x) = p} \mathcal{M} \otimes \langle x \rangle` has no cohomology in
+degree {lean}`n`, since that cohomology is a product of copies of $`H^{n + p}(\mathcal{M})`
+({name}`TauCeti.indexGradedPieceHomologyIso`). -/
 theorem isZero_indexGradedPieceComplex_homology {P : Type uP} [Fintype P]
     [SMulCommClass R Aᵐᵒᵖ M] (ind : P → ℤ) {p n : ℤ} (hH : hM.cohomologyGrading (n + p) = ⊥) :
     IsZero ((indexGradedPieceComplex hM ind p).homology n) := by
@@ -571,9 +591,10 @@ theorem isZero_indexGradedPieceComplex_homology {P : Type uP} [Fintype P]
   exact Pi.hom_ext _ _ fun _ ↦
     ((isZero_shiftedModuleComplex_homology_iff.{uR, uA, uM, uP} hM p n).2 hH).eq_of_tgt _ _
 
-/-- `shiftedModuleComplexHomologyEquiv` in degree `k - p`: the cohomology of
-`shiftedModuleComplex hM p` in degree `k - p` is the piece `H^k(ℳ)` of the cohomology of `ℳ`.
-This is the form in which the terms of the classical complex of a twisting cocycle are read. -/
+/-- {name}`shiftedModuleComplexHomologyEquiv` in degree $`k - p`: the cohomology of
+{lean}`shiftedModuleComplex hM p` in degree $`k - p` is the piece $`H^k(\mathcal{M})` of the
+cohomology of {lean}`ℳ`. This is the form in which the terms of the classical complex of a twisting
+cocycle are read. -/
 noncomputable def shiftedModuleComplexHomologySubEquiv (p k : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).homology (k - p) ≃ₗ[R] hM.cohomologyGrading k :=
   shiftedModuleComplexHomologyEquiv.{uR, uA, uM, uP} hM p (k - p) ≪≫ₗ
@@ -605,8 +626,8 @@ variable {R : Type uR} {A : Type uA} {M N K : Type uM}
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N} {dK : K →ₗ[R] K}
   (hM : IsDGRightModule h ℳ dM) (hN : IsDGRightModule h 𝒩 dN) (hK : IsDGRightModule h 𝒦 dK)
 
-/-- The restriction `ℳ (n + p) → 𝒩 (n + p)` of a morphism of DG right modules, on the degree-`n`
-terms of the shifted module complexes. -/
+/-- The restriction {lean}`ℳ (n + p) → 𝒩 (n + p)` of a morphism of DG right modules, on the
+degree-{lean}`n` terms of the shifted module complexes. -/
 private noncomputable def shiftedModuleComplexMapX (f : DGRightModuleHom hM hN) (p n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n →ₗ[R]
       (shiftedModuleComplex.{uR, uA, uM, uP} hN p).X n :=
@@ -624,11 +645,13 @@ private theorem shiftedModuleComplexXEquiv_shiftedModuleComplexMapX (f : DGRight
     LinearMap.comp_apply, LinearMap.restrictScalars_apply, Submodule.subtype_apply,
     DGRightModuleHom.coe_toLinearMap]
 
-/-- **The morphism of shifted module complexes of a morphism of DG coefficients**: a morphism
-`f : ℳ → 𝒩` of DG right modules, restricted to the pieces `ℳ (n + p) → 𝒩 (n + p)`, as a morphism
-from `shiftedModuleComplex hM p` to `shiftedModuleComplex hN p`. On the summands of the first page
-of the index spectral sequence it induces the morphism of index spectral sequences of `f`
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_two_f_comp`). -/
+/-- *The morphism of shifted module complexes of a morphism of DG coefficients*: a morphism
+$`f : \mathcal{M} \to \mathcal{N}` of DG right modules, restricted to the pieces
+$`\mathcal{M} (n + p) \to \mathcal{N} (n + p)`, as a morphism from {lean}`shiftedModuleComplex hM p`
+to {lean}`shiftedModuleComplex hN p`. On the summands of the first page of the index spectral
+sequence it induces the morphism of index spectral sequences of {lean}`f`
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.Coefficients")}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_two_f_comp`).
+-/
 noncomputable def shiftedModuleComplexMap (f : DGRightModuleHom hM hN) (p : ℤ) :
     shiftedModuleComplex.{uR, uA, uM, uP} hM p ⟶ shiftedModuleComplex.{uR, uA, uM, uP} hN p where
   f n := ModuleCat.ofHom (shiftedModuleComplexMapX hM hN f p n)
@@ -641,7 +664,7 @@ noncomputable def shiftedModuleComplexMap (f : DGRightModuleHom hM hN) (p : ℤ)
       shiftedModuleComplexXEquiv_d, shiftedModuleComplexXEquiv_shiftedModuleComplexMapX]
     exact f.map_d' _
 
-/-- `shiftedModuleComplexMap` applies `f` to the underlying elements of `ℳ`. -/
+/-- {name}`shiftedModuleComplexMap` applies {lean}`f` to the underlying elements of {lean}`ℳ`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_shiftedModuleComplexMap_f (f : DGRightModuleHom hM hN)
     (p n : ℤ) (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM p).X n) :
@@ -667,10 +690,11 @@ theorem shiftedModuleComplexMap_comp (f : DGRightModuleHom hM hN) (g : DGRightMo
   exact (shiftedModuleComplexXEquiv hK p n).injective
     (Subtype.ext (by simp [DGRightModuleHom.comp_apply]))
 
-/-- **The coefficient map on the cohomology of the shifted complexes is the map on cohomology**:
-under the identifications `shiftedModuleComplexHomologyEquiv` of the cohomology of the shifted
-complexes with `H^{n + p}(ℳ)` and `H^{n + p}(𝒩)`, the map induced by `shiftedModuleComplexMap` is
-the map `f.cohomologyGradingMap (n + p)` induced by `f` on cohomology. -/
+/-- *The coefficient map on the cohomology of the shifted complexes is the map on cohomology*: under
+the identifications {name}`shiftedModuleComplexHomologyEquiv` of the cohomology of the shifted
+complexes with $`H^{n + p}(\mathcal{M})` and $`H^{n + p}(\mathcal{N})`, the map induced by
+{name}`shiftedModuleComplexMap` is the map {lean}`f.cohomologyGradingMap (n + p)` induced by
+{lean}`f` on cohomology. -/
 @[simp]
 theorem shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap
     (f : DGRightModuleHom hM hN) (p n : ℤ)
@@ -689,8 +713,9 @@ theorem shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap
   ext
   rw [shiftedModuleComplexXEquiv_shiftedModuleComplexMap_f, DGRightModuleHom.cyclesMap_apply_coe]
 
-/-- `shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap` in degree `k - p`, for
-the identifications `shiftedModuleComplexHomologySubEquiv` with `H^k(ℳ)` and `H^k(𝒩)`. -/
+/-- {name}`shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMap` in degree
+$`k - p`, for the identifications {name}`shiftedModuleComplexHomologySubEquiv` with
+$`H^k(\mathcal{M})` and $`H^k(\mathcal{N})`. -/
 @[simp]
 theorem shiftedModuleComplexHomologySubEquiv_homologyMap_shiftedModuleComplexMap
     (f : DGRightModuleHom hM hN) (p k : ℤ)

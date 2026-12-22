@@ -15,41 +15,43 @@ set_option doc.verso true
 /-!
 # The complex of reduced transformations between A-infinity morphisms
 
-Let $`f g : A \longrightarrow B` be morphisms of `A∞` algebras, with bar maps $`F` and $`G` between
-the reduced bar constructions `Tᶜ(sA)` and `Tᶜ(sB)`. Following Lyubashenko, a _transformation_ of
-degree $`p` from $`f` to $`g` is an $`(F, G)`-coderivation of degree $`p` between the coaugmented
-bar constructions, whose Taylor components $`r_n : A^{\otimes n} \longrightarrow B` have degree
-$`p - n + 1` and include a nullary component $`r_0`, an element of $`B` of degree $`p + 1`. This
-file treats only the _reduced_ transformations, those with $`r_0 = 0`. They are exactly the
-$`(F, G)`-coderivations between the reduced bar constructions: linear maps `D : Tᶜ(sA) ⟶ Tᶜ(sB)`
-raising the suspended total degree by $`p` and satisfying
+Let $`f g : A \longrightarrow B` be morphisms of $`A_\infty` algebras, with bar maps $`F` and $`G`
+between the reduced bar constructions $`T^c(sA)` and $`T^c(sB)`. Following Lyubashenko, a
+_transformation_ of degree $`p` from $`f` to $`g` is an $`(F, G)`-coderivation of degree $`p`
+between the coaugmented bar constructions, whose Taylor components
+$`r_n : A^{\otimes n} \longrightarrow B` have degree $`p - n + 1` and include a nullary component
+$`r_0`, an element of $`B` of degree $`p + 1`. This file treats only the _reduced_ transformations,
+those with $`r_0 = 0`. They are exactly the $`(F, G)`-coderivations between the reduced bar
+constructions: linear maps $`D : T^c(sA) \longrightarrow T^c(sB)` raising the suspended total degree
+by $`p` and satisfying
 
 $`\Delta \circ D = (D \otimes G) \circ \Delta + (F \otimes D) \circ (\tau \otimes 1) \circ \Delta`,
 
-with $`\tau` the letterwise Koszul twist of parameter $`p` of `Tᶜ(sA)`. Such a map is determined by
-its suspended Taylor components $`\pi \circ D`, the components $`D_n` for $`n \ge 1`. The
+with $`\tau` the letterwise Koszul twist of parameter $`p` of $`T^c(sA)`. Such a map is determined
+by its suspended Taylor components $`\pi \circ D`, the components $`D_n` for $`n \ge 1`. The
 differential of a reduced transformation is its graded commutator with the bar differentials,
 
-`δD = b_B ∘ D - (-1)^p D ∘ b_A`,
+$`\delta D = b_B \circ D - (-1)^p D \circ b_A`,
 
 which is again a reduced transformation, of degree $`p + 1`, because $`F` and $`G` intertwine the
 bar differentials; $`\delta^2 = 0` because $`b_A^2 = 0` and $`b_B^2 = 0`. These reduced
 transformations and their differential form the cochain complex of $`R`-modules
-`AInfinityHom.reducedTransformationComplex f g`. Since the `A∞` structures are uncurved and the
-morphisms have no nullary components, the nullary component of the differential of a transformation
-only involves $`r_0`, so the reduced transformations form a subcomplex of the one-object case of
-Lyubashenko's complex of `A∞` transformations between `A∞` functors. The full complex, with nullary
-components, and the composition of transformations, which makes the `A∞` category of `A∞` functors,
-are not constructed here. The sign of the differential is that of the morphism complexes of right
-`A∞` modules, `TauCeti.AInfinityRightModule.homDifferential`.
+{forward}`TauCeti.AInfinityHom.reducedTransformationComplex` of $`f` and $`g`. Since the $`A_\infty`
+structures are uncurved and the morphisms have no nullary components, the nullary component of the
+differential of a transformation only involves $`r_0`, so the reduced transformations form a
+subcomplex of the one-object case of Lyubashenko's complex of $`A_\infty` transformations between
+$`A_\infty` functors. The full complex, with nullary components, and the composition of
+transformations, which makes the $`A_\infty` category of $`A_\infty` functors, are not constructed
+here. The sign of the differential is that of the morphism complexes of right $`A_\infty` modules,
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Complex")}`TauCeti.AInfinityRightModule.homDifferential`.
 
 The existing notions sit inside this complex. The difference $`F - G` of the bar maps is a closed
 reduced transformation of degree zero, and a homotopy from $`f` to $`g` in the sense of Keller,
 which has no nullary component, is exactly a reduced transformation of degree $`-1` whose
 differential is $`F - G`; so $`f` and $`g` are homotopic exactly when $`F - G` is a coboundary in
-this complex. Composing with an `A∞` morphism on either side maps reduced transformations to reduced
-transformations and commutes with the differential, extending the composition of homotopies with
-morphisms.
+this complex. Composing with an $`A_\infty` morphism on either side maps reduced transformations to
+reduced transformations and commutes with the differential, extending the composition of homotopies
+with morphisms.
 
 ## Main definitions
 
@@ -64,7 +66,7 @@ morphisms.
   transformations from $`f` to $`g`.
 * {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.compRight` and
   {forward}`TauCeti.AInfinityHom.reducedTransformationCochains.compLeft`: composition of reduced
-  transformations with an `A∞` morphism after or before them.
+  transformations with an $`A_\infty` morphism after or before them.
 * {forward}`TauCeti.AInfinityHom.Homotopy.equivCochains`: homotopies from $`f` to $`g` are the
   reduced transformations of degree $`-1` bounding $`F - G`.
 
@@ -87,9 +89,9 @@ morphisms.
 
 ## References
 
-* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
-  (2003), Sections 1--2, for `A∞` transformations as coderivations along a pair of `A∞` functors
-  and their differential.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5 (2003),
+  Sections 1--2, for $`A_\infty` transformations as coderivations along a pair of $`A_\infty`
+  functors and their differential.
 * B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.7, for homotopies.
 -/
 
@@ -112,10 +114,10 @@ namespace AInfinityHom
 
 variable (f g : AInfinityHom AA BB)
 
-/-- The reduced transformations of degree {lean}`p` from the `A∞` morphism {lean}`f` to the `A∞`
-morphism {lean}`g`, the transformations with vanishing nullary component: the linear maps of reduced
-bar constructions of degree {lean}`p` for the suspended gradings which are coderivations along the
-bar maps of {lean}`f` and {lean}`g` with twist parameter {lean}`p`. -/
+/-- The reduced transformations of degree {lean}`p` from the $`A_\infty` morphism {lean}`f` to the
+$`A_\infty` morphism {lean}`g`, the transformations with vanishing nullary component: the linear
+maps of reduced bar constructions of degree {lean}`p` for the suspended gradings which are
+coderivations along the bar maps of {lean}`f` and {lean}`g` with twist parameter {lean}`p`. -/
 def reducedTransformationCochains (p : ℤ) :
     Submodule R (ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B) where
   carrier := {D |
@@ -290,7 +292,8 @@ theorem reducedTransformationDifferential_comp_reducedTransformationDifferential
   LinearMap.ext (reducedTransformationDifferential_reducedTransformationDifferential p)
 
 /-- The Taylor components of the differential of a transformation: the letter component of
-$`b_B \circ D - (-1)^p D \circ b_A` is `taylor_B ∘ D - (-1)^p taylor(D) ∘ b_A`. -/
+$`b_B \circ D - (-1)^p D \circ b_A` is
+$`\operatorname{taylor}_B \circ D - (-1)^p \operatorname{taylor}(D) \circ b_A`. -/
 theorem reducedTransformationCochains.taylor_reducedTransformationDifferential {p : ℤ}
     (D : reducedTransformationCochains f g p) :
     taylor (reducedTransformationDifferential f g p D) =
@@ -326,10 +329,10 @@ theorem coe_reducedTransformationDifferential_neg_one (H : reducedTransformation
 
 variable (f g)
 
-/-- The complex of reduced transformations from the `A∞` morphism {lean}`f` to the `A∞` morphism
-{lean}`g`, the subcomplex of transformations with vanishing nullary component. Its degree-$`p` term
-is the module of reduced transformations of degree $`p`, and its differential is the graded
-commutator with the bar differentials. -/
+/-- The complex of reduced transformations from the $`A_\infty` morphism {lean}`f` to the
+$`A_\infty` morphism {lean}`g`, the subcomplex of transformations with vanishing nullary component.
+Its degree-$`p` term is the module of reduced transformations of degree $`p`, and its differential
+is the graded commutator with the bar differentials. -/
 @[expose]
 noncomputable def reducedTransformationComplex : CochainComplex (ModuleCat R) ℤ :=
   CochainComplex.of (fun p ↦ ModuleCat.of R (reducedTransformationCochains f g p))
@@ -354,14 +357,14 @@ theorem reducedTransformationComplex_d (p : ℤ) :
 
 /-! ### Morphisms and homotopies -/
 
-/-- The difference of the bar maps of two `A∞` morphisms is a transformation of degree zero
+/-- The difference of the bar maps of two $`A_\infty` morphisms is a transformation of degree zero
 between them. -/
 theorem barMap_sub_barMap_mem_reducedTransformationCochains :
     f.barMap - g.barMap ∈ reducedTransformationCochains f g 0 :=
   ⟨f.isCoalgHom_barMap.isGradedCoderivationAlong_sub g.isCoalgHom_barMap,
     f.isHomogeneous_barMap.sub g.isHomogeneous_barMap⟩
 
-/-- The difference of the bar maps of two `A∞` morphisms is a closed transformation of degree
+/-- The difference of the bar maps of two $`A_\infty` morphisms is a closed transformation of degree
 zero. -/
 @[simp]
 theorem reducedTransformationDifferential_barMap_sub_barMap :
@@ -426,7 +429,7 @@ namespace reducedTransformationCochains
 
 variable {f g} {p : ℤ}
 
-/-- A transformation from {lean}`f` to {lean}`g` followed by an `A∞` morphism {lean}`k`: a
+/-- A transformation from {lean}`f` to {lean}`g` followed by an $`A_\infty` morphism {lean}`k`: a
 transformation of the same degree from $`k \circ f` to $`k \circ g`. -/
 def compRight (k : AInfinityHom BB CC) (p : ℤ) :
     reducedTransformationCochains f g p →ₗ[R]
@@ -451,7 +454,7 @@ theorem taylor_compRight (k : AInfinityHom BB CC) (D : reducedTransformationCoch
       k.taylor ∘ₗ (D : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B) := by
   simp only [taylor_def, coe_compRight, AInfinityHom.taylor_def, LinearMap.comp_assoc]
 
-/-- An `A∞` morphism {lean}`k` followed by a transformation from {lean}`f` to {lean}`g`: a
+/-- An $`A_\infty` morphism {lean}`k` followed by a transformation from {lean}`f` to {lean}`g`: a
 transformation of the same degree from $`f \circ k` to $`g \circ k`. -/
 def compLeft (k : AInfinityHom CC AA) (p : ℤ) :
     reducedTransformationCochains f g p →ₗ[R]
@@ -505,16 +508,16 @@ theorem reducedTransformationDifferential_compLeft (k : AInfinityHom CC AA) {p :
 
 namespace Homotopy
 
-/-- The transformation of a homotopy followed by an `A∞` morphism is the transformation of the
-homotopy followed by that morphism. -/
+/-- The transformation of a homotopy followed by an $`A_\infty` morphism is the transformation of
+the homotopy followed by that morphism. -/
 @[simp]
 theorem equivCochains_compRight (h : Homotopy f g) (k : AInfinityHom BB CC) :
     (equivCochains (h.compRight k) : reducedTransformationCochains (k.comp f) (k.comp g) (-1)) =
       reducedTransformationCochains.compRight k (-1) (equivCochains h) :=
   Subtype.ext (barHomotopy_compRight h k)
 
-/-- The transformation of an `A∞` morphism followed by a homotopy is that morphism followed by
-the transformation of the homotopy. -/
+/-- The transformation of an $`A_\infty` morphism followed by a homotopy is that morphism followed
+by the transformation of the homotopy. -/
 @[simp]
 theorem equivCochains_compLeft (h : Homotopy f g) (k : AInfinityHom CC AA) :
     (equivCochains (h.compLeft k) : reducedTransformationCochains (f.comp k) (g.comp k) (-1)) =

@@ -9,58 +9,67 @@ public import Mathlib.CategoryTheory.Abelian.Injective.Dimension
 public import TauCeti.Algebra.Category.GradedModuleCat.Coinduced
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Free
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Injective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinduced curved right modules from graded right modules
 
-Dual to the free curved module functor `G⁺`, every graded right module $N$ over a curved
-differential graded algebra $(A, d, w)$ gives rise to a coinduced curved right module $G^- N$.
-Up to swapping the two summands of $N \oplus N$, $G^- N$ coincides with
-`freeObj h (N.shiftObj (-1))` ($G^+(N\{-1\})$): over the ground ring its underlying module is
-$N \oplus N$, graded with degree-$p$ piece $N_p \oplus N_{p + 1}$, its twisted right $A$-action is
-$$(x, y) \cdot a = (x \cdot a,\ y \cdot a + (-1)^{|x|} x \cdot d a),$$ and its curved
-differential is $D_-(x, y) = (y, x \cdot w)$.
+Dual to the free curved module functor $`G^+`, every graded right module $`N` over a curved
+differential graded algebra $`(A, d, w)` gives rise to a coinduced curved right module $`G^- N`. Up
+to swapping the two summands of $`N \oplus N`, $`G^- N` coincides with
+$`\operatorname{freeObj}(h, N\{-1\})` ($`G^+(N\{-1\})`): over the ground ring its underlying module
+is $`N \oplus N`, graded with degree-$`p` piece $`N_p \oplus N_{p + 1}`, its twisted right
+$`A`-action is
+$$`(x, y) \cdot a = (x \cdot a,\ y \cdot a + (-1)^{|x|} x \cdot d a),` and its curved
+differential is $`D_-(x, y) = (y, x \cdot w)`.
 
 Coinduction is right adjoint to forgetting the differential from curved right modules with closed
-degree-zero morphisms to graded right modules, via $m \mapsto (f(m), f(d_M m))$. Every $G^- N$ is
-contractible in the curved homotopy category (`isZero_homotopy_coinducedObj`, via
-`isZero_homotopy_freeObj h (N.shiftObj (-1))`) and sits in a graded short exact sequence
-$0 \longrightarrow N\{-1\} \longrightarrow G^- N \longrightarrow N \longrightarrow 0$. Thus $G^- I$
-is graded-injective when $I$ is injective, giving closed monomorphisms into contractible
-graded-injectives. Their cokernels shift graded injective dimension down: if the source has
-graded injective dimension `< m + 2`, the cokernel has graded injective dimension `< m + 1`.
+degree-zero morphisms to graded right modules, via $`m \mapsto (f(m), f(d_M m))`. Every $`G^- N` is
+contractible in the curved homotopy category
+({forward (full := TauCeti.CurvedDGRightModuleCat.isZero_homotopy_coinducedObj)}`isZero_homotopy_coinducedObj`,
+via $`\operatorname{isZero\_homotopy\_freeObj}(h, N\{-1\})`) and sits in a graded short exact
+sequence $`0 \longrightarrow N\{-1\} \longrightarrow G^- N \longrightarrow N \longrightarrow 0`.
+Thus $`G^- I` is graded-injective when $`I` is injective, giving closed monomorphisms into
+contractible graded-injectives. Their cokernels shift graded injective dimension down: if the source
+has graded injective dimension $`< m + 2`, the cokernel has graded injective dimension $`< m + 1`.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.coinducedObj` and `TauCeti.CurvedDGRightModuleCat.coinducedEquiv`:
-  the coinduced curved right module $G^- N$ and its carrier equivalence with $N \times N$.
-* `TauCeti.CurvedDGRightModuleCat.coinducedInr` and
-  `TauCeti.CurvedDGRightModuleCat.coinducedFst`: the graded inclusion
-  $N\{-1\} \longrightarrow U(G^- N)$ and projection $U(G^- N) \longrightarrow N$.
-* `TauCeti.CurvedDGRightModuleCat.coinduced`, `TauCeti.CurvedDGRightModuleCat.coinducedIso`,
-  `TauCeti.CurvedDGRightModuleCat.coinducedLift`, and
-  `TauCeti.CurvedDGRightModuleCat.forgetDifferentialCoinducedAdj`: the right-adjoint functor,
-  its comparison isomorphism with `shiftFunctor (-1) ⋙ freeFunctor`, adjunct closed morphism, and
+* {forward}`TauCeti.CurvedDGRightModuleCat.coinducedObj` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.coinducedEquiv`: the coinduced curved right module
+  $`G^- N` and its carrier equivalence with $`N \times N`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.coinducedInr` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.coinducedFst`: the graded inclusion
+  $`N\{-1\} \longrightarrow U(G^- N)` and projection $`U(G^- N) \longrightarrow N`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.coinduced`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.coinducedIso`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.coinducedLift`, and
+  {forward}`TauCeti.CurvedDGRightModuleCat.forgetDifferentialCoinducedAdj`: the right-adjoint
+  functor, its comparison isomorphism with
+  $`\operatorname{shiftFunctor}(-1) \ggg \operatorname{freeFunctor}`, adjunct closed morphism, and
   adjunction with forgetting the differential.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.shortExact_coinducedInr_coinducedFst`: the graded short exact
-  sequence $0 \longrightarrow N\{-1\} \longrightarrow G^- N \longrightarrow N \longrightarrow 0$.
-* `TauCeti.CurvedDGRightModuleCat.isZero_homotopy_coinducedObj` and
-  `TauCeti.CurvedDGRightModuleCat.exists_mono_to_coinducedObj_injective`: contractibility of $G^- N$
-  and closed monomorphisms into contractible graded-injective curved modules.
-* `TauCeti.CurvedDGRightModuleCat.exists_mono_contractible_gradedInjective`: every curved right
-  module embeds by a closed monomorphism into a contractible graded-injective curved module.
-* `TauCeti.CurvedDGRightModuleCat.exists_shortExact_contractible_of_hasInjectiveDimensionLT`:
+* {forward}`TauCeti.CurvedDGRightModuleCat.shortExact_coinducedInr_coinducedFst`: the graded short
+  exact sequence
+  $`0 \longrightarrow N\{-1\} \longrightarrow G^- N \longrightarrow N \longrightarrow 0`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.isZero_homotopy_coinducedObj` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.exists_mono_to_coinducedObj_injective`: contractibility
+  of $`G^- N` and closed monomorphisms into contractible graded-injective curved modules.
+* {forward}`TauCeti.CurvedDGRightModuleCat.exists_mono_contractible_gradedInjective`: every curved
+  right module embeds by a closed monomorphism into a contractible graded-injective curved module.
+* {forward}`TauCeti.CurvedDGRightModuleCat.exists_shortExact_contractible_of_hasInjectiveDimensionLT`:
   dimension shifting of graded injective dimension along such a monomorphism.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.6.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6, Lemma 7.7.
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.6.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6, Lemma 7.7.
 -/
 
 public section
@@ -76,16 +85,17 @@ open CategoryTheory MulOpposite
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
 
-/-- The **coinduced curved right module** `G⁻ N` associated to a graded right module `N`, realized
-internally as `freeObj h (N.shiftObj (-1))`. Over `R` its carrier is `N × N` with degree-`p`
-piece `N_p × N_{p + 1}`, twisted right action `(x, y) · a = (x · a, y · a + (-1)^{|x|} x · d a)`,
-and differential `(x, y) ↦ (y, x · w)`. -/
+/-- The *coinduced curved right module* $`G^- N` associated to a graded right module {lean}`N`,
+realized internally as {lean}`freeObj h (N.shiftObj (-1))`. Over {lean}`R` its carrier is
+$`N \times N` with degree-$`p` piece $`N_p \times N_{p + 1}`, twisted right action
+$`(x, y) \cdot a = (x \cdot a, y \cdot a + (-1)^{|x|} x \cdot d a)`, and differential
+$`(x, y) \mapsto (y, x \cdot w)`. -/
 noncomputable def coinducedObj (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     CurvedDGRightModuleCat.{uR, uA, uN} h :=
   freeObj h (N.shiftObj (-1))
 
-/-- The canonical graded right-linear inclusion `N{-1} ⟶ U(G⁻ N)`. -/
+/-- The canonical graded right-linear inclusion $`N\{-1\} \longrightarrow U(G^- N)`. -/
 noncomputable def coinducedInr (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     N.shiftObj (-1) ⟶ toGradedModuleCat (coinducedObj h N) :=
@@ -103,13 +113,15 @@ private theorem hom_shiftObjNegOneOneIso_hom
   rw [shiftObjNegOneOneIso, Iso.app_hom]
   exact GradedModuleCat.hom_shiftFunctorEquivalence_counitIso_hom_app _ 1 N
 
-/-- The natural graded right-module projection `U(G⁻ N) ⟶ N` sending `(x, y)` to `x`. -/
+/-- The natural graded right-module projection $`U(G^- N) \longrightarrow N` sending $`(x, y)` to
+$`x`. -/
 noncomputable def coinducedFst (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     toGradedModuleCat (coinducedObj h N) ⟶ N :=
   freeProj h (N.shiftObj (-1)) ≫ (shiftObjNegOneOneIso N).hom
 
-/-- The `R`-linear equivalence identifying the carrier of `coinducedObj h N` with `N × N`. -/
+/-- The {lean}`R`-linear equivalence identifying the carrier of {lean}`coinducedObj h N` with
+$`N \times N`. -/
 noncomputable def coinducedEquiv (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     coinducedObj h N ≃ₗ[R] N × N :=
@@ -154,7 +166,7 @@ private theorem mem_coinducedObj_grading_eq_free (h : IsCurvedDGAlgebra 𝒜 d w
         (freeEquiv h (N.shiftObj (-1)) z).2 ∈ (N.shiftObj (-1)).grading.piece (p - 1) :=
   mem_freeObj_grading_iff h (N.shiftObj (-1))
 
-/-- Elements of `coinducedObj h N` are determined by their two components in `N × N`. -/
+/-- Elements of {lean}`coinducedObj h N` are determined by their two components in $`N \times N`. -/
 @[ext]
 theorem coinducedObj_ext {h : IsCurvedDGAlgebra 𝒜 d w}
     {N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
@@ -162,21 +174,21 @@ theorem coinducedObj_ext {h : IsCurvedDGAlgebra 𝒜 d w}
     (h₂ : (coinducedEquiv h N z₁).2 = (coinducedEquiv h N z₂).2) : z₁ = z₂ :=
   (coinducedEquiv h N).injective (Prod.ext h₁ h₂)
 
-/-- The graded projection `coinducedFst` extracts the first component in `N × N`. -/
+/-- The graded projection {name}`coinducedFst` extracts the first component in $`N \times N`. -/
 @[simp]
 theorem coinducedFst_apply (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece)
     (z : coinducedObj h N) : (coinducedFst h N).hom z = (coinducedEquiv h N z).1 := by
   rw [coinducedFst_eq_freeEquiv_snd, coinducedEquiv_eq_swap, Prod.fst_swap]
 
-/-- Evaluating `coinducedEquiv` on the inclusion `coinducedInr h N` gives `(0, y)`. -/
+/-- Evaluating {name}`coinducedEquiv` on the inclusion {lean}`coinducedInr h N` gives $`(0, y)`. -/
 @[simp]
 theorem coinducedEquiv_coinducedInr (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) (y : N) :
     coinducedEquiv h N ((coinducedInr h N).hom y) = (0, y) := by
   rw [coinducedEquiv_eq_swap, coinducedInr_hom_apply, freeEquiv_freeι, Prod.swap_prod_mk]
 
-/-- The curved differential on `coinducedObj h N` sends `(x, y)` to `(y, x · w)`. -/
+/-- The curved differential on {lean}`coinducedObj h N` sends $`(x, y)` to $`(y, x \cdot w)`. -/
 @[simp]
 theorem coinducedEquiv_differential (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece)
@@ -192,7 +204,8 @@ private theorem coinducedEquiv_snd (h : IsCurvedDGAlgebra 𝒜 d w)
     (coinducedEquiv h N z).2 = (coinducedFst h N).hom ((coinducedObj h N).differential z) := by
   rw [coinducedFst_apply, coinducedEquiv_differential]
 
-/-- An element of `coinducedObj h N` has degree `p` iff its components lie in `N_p` and `N_{p + 1}`.
+/-- An element of {lean}`coinducedObj h N` has degree {lean}`p` iff its components lie in $`N_p` and
+$`N_{p + 1}`.
 -/
 @[simp]
 theorem mem_coinducedObj_grading_iff {h : IsCurvedDGAlgebra 𝒜 d w}
@@ -205,7 +218,8 @@ theorem mem_coinducedObj_grading_iff {h : IsCurvedDGAlgebra 𝒜 d w}
     Prod.fst_swap, Prod.snd_swap]
   simp [sub_neg_eq_add, sub_add_cancel, and_comm]
 
-/-- Scalar multiplication by `a : Aᵐᵒᵖ` on `coinducedObj h N`, expressed in `N × N`. -/
+/-- Scalar multiplication by $`a : A^{mop}` on {lean}`coinducedObj h N`, expressed in $`N \times N`.
+-/
 @[simp]
 theorem coinducedEquiv_smul (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece)
@@ -223,7 +237,7 @@ theorem coinducedEquiv_smul (h : IsCurvedDGAlgebra 𝒜 d w)
 
 /-! ### Graded short exact sequence and injectivity -/
 
-/-- The graded inclusion of `N{-1}` into `G⁻ N` followed by `coinducedFst` vanishes. -/
+/-- The graded inclusion of $`N\{-1\}` into $`G^- N` followed by {name}`coinducedFst` vanishes. -/
 @[reassoc (attr := simp)]
 theorem coinducedInr_comp_coinducedFst (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
@@ -232,8 +246,9 @@ theorem coinducedInr_comp_coinducedFst (h : IsCurvedDGAlgebra 𝒜 d w)
     rw [GradedModuleCat.hom_comp, LinearMap.comp_apply, coinducedFst_apply,
       coinducedEquiv_coinducedInr, GradedModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- After forgetting the differential, `G⁻ N` sits in a short exact sequence
-`0 ⟶ N{-1} ⟶ U(G⁻ N) ⟶ N ⟶ 0` of graded right modules. -/
+/-- After forgetting the differential, $`G^- N` sits in a short exact sequence
+$`0 \longrightarrow N\{-1\} \longrightarrow U(G^- N) \longrightarrow N \longrightarrow 0` of graded
+right modules. -/
 theorem shortExact_coinducedInr_coinducedFst (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     (ShortComplex.mk (coinducedInr h N) (coinducedFst h N)
@@ -246,7 +261,7 @@ theorem shortExact_coinducedInr_coinducedFst (h : IsCurvedDGAlgebra 𝒜 d w)
       (by simp [coinducedInr, coinducedObj]) (by simp [coinducedFst, coinducedObj]))
     (freeShortExact h (N.shiftObj (-1)))
 
-/-- If `I` is an injective graded right module, `U(G⁻ I)` is injective. -/
+/-- If {lean}`I` is an injective graded right module, $`U(G^- I)` is injective. -/
 instance (h : IsCurvedDGAlgebra 𝒜 d w)
     (I : GradedModuleCat.{uN} (InternalGrading.ofDecomposition 𝒜).opposite.piece) [Injective I] :
     Injective (toGradedModuleCat (coinducedObj h I)) := by
@@ -270,18 +285,19 @@ attribute [local implicit_reducible] ForgetEnrichment dgClosedToHomotopy
 variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
 
-/-- Every coinduced curved right module `coinducedObj h N` is contractible in the curved
+/-- Every coinduced curved right module {lean}`coinducedObj h N` is contractible in the curved
 homotopy category. -/
 theorem isZero_homotopy_coinducedObj (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     IsZero (DGHomotopyCategory.of R (coinducedObj h N)) :=
   isZero_homotopy_freeObj h (N.shiftObj (-1))
 
-/-- Sealed morphism action of `coinduced`, equal to `(coinduced h).map f`
-(`TauCeti.CurvedDGRightModuleCat.coinduced_map`) and sending `(x, y)` to `(f x, f y)` under
-`coinducedEquiv` (`TauCeti.CurvedDGRightModuleCat.coinducedEquiv_closedHom_coinduced_map_apply`).
-Required as a public unexposed helper so `@[expose] def coinduced` matches `forgetDifferential`
-while keeping `coinducedObj` sealed. -/
+/-- Sealed morphism action of {forward}`coinduced`, equal to {lean}`(coinduced h).map f`
+({forward}`TauCeti.CurvedDGRightModuleCat.coinduced_map`) and sending $`(x, y)` to $`(f(x), f(y))`
+under {name}`coinducedEquiv`
+({forward}`TauCeti.CurvedDGRightModuleCat.coinducedEquiv_closedHom_coinduced_map_apply`). Required
+as a public unexposed helper so that {forward}`coinduced`, marked {attr}`@[expose]`, matches
+{name}`forgetDifferential` while keeping {name}`coinducedObj` sealed. -/
 noncomputable def coinducedMap (h : IsCurvedDGAlgebra 𝒜 d w)
     {N₁ N₂ : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
     (f : N₁ ⟶ N₂) :
@@ -289,12 +305,12 @@ noncomputable def coinducedMap (h : IsCurvedDGAlgebra 𝒜 d w)
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (coinducedObj h N₂) :=
   (freeFunctor (h := h)).map ((GradedModuleCat.shiftFunctor (-1)).map f)
 
-/-- The **coinduction functor** `N ↦ G⁻ N` from graded right modules to curved right modules with
-closed degree-zero morphisms; on morphisms `(coinduced h).map f` sends `(x, y)` to `(f x, f y)`
-under `coinducedEquiv` (see
-`TauCeti.CurvedDGRightModuleCat.coinducedEquiv_closedHom_coinduced_map_apply`). Its object map
-computes during type inference, matching `forgetDifferential`, while `coinducedObj` remains
-sealed. -/
+/-- The *coinduction functor* $`N \mapsto G^- N` from graded right modules to curved right modules
+with closed degree-zero morphisms; on morphisms $`\operatorname{coinduced}(h)(f)` sends $`(x, y)` to
+$`(f(x), f(y))` under {name}`coinducedEquiv` (see
+{forward}`TauCeti.CurvedDGRightModuleCat.coinducedEquiv_closedHom_coinduced_map_apply`). Its object
+map computes during type inference, matching {name}`forgetDifferential`, while {name}`coinducedObj`
+remains sealed. -/
 @[expose, implicit_reducible]
 noncomputable def coinduced (h : IsCurvedDGAlgebra 𝒜 d w) :
     GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece ⥤
@@ -310,14 +326,14 @@ noncomputable def coinduced (h : IsCurvedDGAlgebra 𝒜 d w) :
       ((GradedModuleCat.shiftFunctor (-1)).map_comp f g)).trans
       ((freeFunctor (h := h)).map_comp _ _)
 
-/-- The coinduction functor sends a graded right module `N` to `coinducedObj h N`. -/
+/-- The coinduction functor sends a graded right module {lean}`N` to {lean}`coinducedObj h N`. -/
 @[simp]
 theorem coinduced_obj (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
     (coinduced h).obj N = ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (coinducedObj h N) :=
   (rfl)
 
-/-- Action of `coinduced` on morphisms via `coinducedMap`. -/
+/-- Action of {name}`coinduced` on morphisms via {name}`coinducedMap`. -/
 theorem coinduced_map (h : IsCurvedDGAlgebra 𝒜 d w)
     {N₁ N₂ : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
     (f : N₁ ⟶ N₂) :
@@ -325,7 +341,8 @@ theorem coinduced_map (h : IsCurvedDGAlgebra 𝒜 d w)
   (rfl)
 
 /-- Comparison isomorphism identifying the sealed coinduction functor with
-`GradedModuleCat.shiftFunctor (-1) ⋙ freeFunctor`. -/
+{lean}`(GradedModuleCat.shiftFunctor (-1) ⋙ freeFunctor : _ ⥤ ForgetEnrichment (CochainComplex (ModuleCat R) ℤ) (CurvedDGRightModuleCat.{u, u, u} h))`.
+-/
 noncomputable def coinducedIso (h : IsCurvedDGAlgebra 𝒜 d w) :
     coinduced h ≅ GradedModuleCat.shiftFunctor (-1) ⋙ freeFunctor :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun f ↦ by
@@ -339,8 +356,8 @@ instance (h : IsCurvedDGAlgebra 𝒜 d w) : (coinduced h).Additive :=
 instance (h : IsCurvedDGAlgebra 𝒜 d w) : (coinduced h).Linear R :=
   Functor.linear_of_iso R (coinducedIso h).symm
 
-/-- Under `coinducedIso`, the carrier pair `(x, y)` in `coinducedObj h N` swaps to `(y, x)` in
-`freeObj h (N.shiftObj (-1))`. -/
+/-- Under {name}`coinducedIso`, the carrier pair $`(x, y)` in {lean}`coinducedObj h N` swaps to
+$`(y, x)` in {lean}`freeObj h (N.shiftObj (-1))`. -/
 theorem freeEquiv_closedHom_coinducedIso_hom_app (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece)
     (z : coinducedObj h N) :
@@ -350,8 +367,8 @@ theorem freeEquiv_closedHom_coinducedIso_hom_app (h : IsCurvedDGAlgebra 𝒜 d w
     LinearMap.congr_fun (closedHom_id _) z
   rw [hid, coinducedEquiv_eq_swap, Prod.swap_swap]
 
-/-- Under `(coinducedIso h).inv`, the carrier pair `(y, x)` in `freeObj h (N.shiftObj (-1))`
-swaps to `(x, y)` in `coinducedObj h N`. -/
+/-- Under {lean}`(coinducedIso h).inv`, the carrier pair $`(y, x)` in
+{lean}`freeObj h (N.shiftObj (-1))` swaps to $`(x, y)` in {lean}`coinducedObj h N`. -/
 theorem coinducedEquiv_closedHom_coinducedIso_inv_app (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece)
     (z : freeObj h (N.shiftObj (-1))) :
@@ -370,7 +387,8 @@ private theorem freeEquiv_coinducedObj_closedHom_map_apply (h : IsCurvedDGAlgebr
         ((GradedModuleCat.shiftFunctor (-1)).map f).hom (freeEquiv h (N₁.shiftObj (-1)) z).2) :=
   freeEquiv_closedHom_freeFunctor_map_apply ((GradedModuleCat.shiftFunctor (-1)).map f) z
 
-/-- On underlying pairs in `N × N`, `(coinduced h).map f` applies `f` componentwise. -/
+/-- On underlying pairs in $`N \times N`, {lean}`(coinduced h).map f` applies {lean}`f`
+componentwise. -/
 @[simp]
 theorem coinducedEquiv_closedHom_coinduced_map_apply (h : IsCurvedDGAlgebra 𝒜 d w)
     {N₁ N₂ : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
@@ -380,8 +398,8 @@ theorem coinducedEquiv_closedHom_coinduced_map_apply (h : IsCurvedDGAlgebra 𝒜
   rw [coinducedEquiv_eq_swap, freeEquiv_coinducedObj_closedHom_map_apply, coinducedEquiv_eq_swap,
     Prod.swap_prod_mk, Prod.fst_swap, Prod.snd_swap, GradedModuleCat.hom_shiftFunctor_map]
 
-/-- The closed morphism `M ⟶ G⁻ N` adjunct to a morphism `f : U(M) ⟶ N` of graded right modules,
-sending `m` to `(f m, f (d_M m))`. -/
+/-- The closed morphism $`M \longrightarrow G^- N` adjunct to a morphism
+$`f : U(M) \longrightarrow N` of graded right modules, sending $`m` to $`(f(m), f(d_M m))`. -/
 noncomputable def coinducedLift {h : IsCurvedDGAlgebra 𝒜 d w}
     {M : CurvedDGRightModuleCat.{u, u, u} h}
     {N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
@@ -408,7 +426,8 @@ noncomputable def coinducedLift {h : IsCurvedDGAlgebra 𝒜 d w}
     (fun m ↦ (coinducedEquiv h N).injective <| by
       simp [M.isCurvedDGRightModule.sq_eq, f.hom.map_smul])
 
-/-- Evaluating the adjunct closed morphism `coinducedLift f` sends `m` to `(f m, f (d_M m))`. -/
+/-- Evaluating the adjunct closed morphism {lean}`coinducedLift f` sends {lean}`m` to
+$`(f(m), f(d_M m))`. -/
 @[simp]
 theorem coinducedEquiv_closedHom_coinducedLift_apply {h : IsCurvedDGAlgebra 𝒜 d w}
     {M : CurvedDGRightModuleCat.{u, u, u} h}
@@ -417,7 +436,8 @@ theorem coinducedEquiv_closedHom_coinducedLift_apply {h : IsCurvedDGAlgebra 𝒜
     coinducedEquiv h N (closedHom (coinducedLift f) m) = (f.hom m, f.hom (M.differential m)) := by
   rw [coinducedLift, closedHom_closedHomOf]; exact (coinducedEquiv h N).apply_symm_apply _
 
-/-- Following `(forgetDifferential).map (coinducedLift f)` with `coinducedFst` recovers `f`. -/
+/-- Following {lean}`(forgetDifferential).map (coinducedLift f)` with {name}`coinducedFst` recovers
+{lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem forgetDifferential_map_coinducedLift_comp_coinducedFst {h : IsCurvedDGAlgebra 𝒜 d w}
     {M : CurvedDGRightModuleCat.{u, u, u} h}
@@ -429,7 +449,8 @@ theorem forgetDifferential_map_coinducedLift_comp_coinducedFst {h : IsCurvedDGAl
     coinducedFst_apply]
   exact congrArg Prod.fst (coinducedEquiv_closedHom_coinducedLift_apply f m)
 
-/-- Forming `coinducedLift` from the projection of `g : M ⟶ G⁻ N` along `coinducedFst` recovers `g`.
+/-- Forming {name}`coinducedLift` from the projection of $`g : M \longrightarrow G^- N` along
+{name}`coinducedFst` recovers {lean}`g`.
 -/
 @[simp]
 theorem coinducedLift_forgetDifferential_map_comp_coinducedFst {h : IsCurvedDGAlgebra 𝒜 d w}
@@ -446,7 +467,8 @@ theorem coinducedLift_forgetDifferential_map_comp_coinducedFst {h : IsCurvedDGAl
   dsimp only at hd
   exact Prod.ext (coinducedFst_apply h N _) ((coinducedFst_apply h N _).trans hd.symm)
 
-/-- Forgetting the differential on curved right modules is left adjoint to coinduction `N ↦ G⁻ N`.
+/-- Forgetting the differential on curved right modules is left adjoint to coinduction
+$`N \mapsto G^- N`.
 -/
 noncomputable def forgetDifferentialCoinducedAdj (h : IsCurvedDGAlgebra 𝒜 d w) :
     forgetDifferential (h := h) ⊣ coinduced h :=
@@ -474,7 +496,7 @@ instance (h : IsCurvedDGAlgebra 𝒜 d w) : (forgetDifferential (h := h)).IsLeft
 instance (h : IsCurvedDGAlgebra 𝒜 d w) : (coinduced h).IsRightAdjoint :=
   (forgetDifferentialCoinducedAdj h).isRightAdjoint
 
-/-- The forward adjunct of `forgetDifferentialCoinducedAdj` is `coinducedLift`. -/
+/-- The forward adjunct of {name}`forgetDifferentialCoinducedAdj` is {name}`coinducedLift`. -/
 @[simp]
 theorem forgetDifferentialCoinducedAdj_homEquiv_apply (h : IsCurvedDGAlgebra 𝒜 d w)
     (M : CurvedDGRightModuleCat.{u, u, u} h)
@@ -484,7 +506,8 @@ theorem forgetDifferentialCoinducedAdj_homEquiv_apply (h : IsCurvedDGAlgebra �
       (ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M) N f = coinducedLift f := by
   rw [forgetDifferentialCoinducedAdj, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk]
 
-/-- The reverse adjunct of `forgetDifferentialCoinducedAdj` projects along `coinducedFst`. -/
+/-- The reverse adjunct of {name}`forgetDifferentialCoinducedAdj` projects along
+{name}`coinducedFst`. -/
 @[simp]
 theorem forgetDifferentialCoinducedAdj_homEquiv_symm_apply (h : IsCurvedDGAlgebra 𝒜 d w)
     (M : ForgetEnrichment (CochainComplex (ModuleCat R) ℤ) (CurvedDGRightModuleCat.{u, u, u} h))
@@ -494,8 +517,8 @@ theorem forgetDifferentialCoinducedAdj_homEquiv_symm_apply (h : IsCurvedDGAlgebr
       (forgetDifferential (h := h)).map g ≫ coinducedFst h N := by
   rw [forgetDifferentialCoinducedAdj, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_symm_mk]
 
-/-- The unit of `forgetDifferentialCoinducedAdj` at `M` is
-`coinducedLift (𝟙 (toGradedModuleCat M))`. -/
+/-- The unit of {name}`forgetDifferentialCoinducedAdj` at {lean}`M` is
+{lean}`coinducedLift (𝟙 (toGradedModuleCat M))`. -/
 @[simp]
 theorem forgetDifferentialCoinducedAdj_unit_app_of (h : IsCurvedDGAlgebra 𝒜 d w)
     (M : CurvedDGRightModuleCat.{u, u, u} h) :
@@ -508,7 +531,8 @@ theorem forgetDifferentialCoinducedAdj_unit_app_of (h : IsCurvedDGAlgebra 𝒜 d
   -- rewrite the subterm.
   dsimp only [forgetDifferential, ForgetEnrichment.to, ForgetEnrichment.of]
 
-/-- The counit of `forgetDifferentialCoinducedAdj` at `N` is `coinducedFst h N`. -/
+/-- The counit of {name}`forgetDifferentialCoinducedAdj` at {lean}`N` is {lean}`coinducedFst h N`.
+-/
 @[simp]
 theorem forgetDifferentialCoinducedAdj_counit_app (h : IsCurvedDGAlgebra 𝒜 d w)
     (N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece) :
@@ -517,15 +541,15 @@ theorem forgetDifferentialCoinducedAdj_counit_app (h : IsCurvedDGAlgebra 𝒜 d 
     CategoryTheory.Functor.map_id]
   exact Category.id_comp _
 
-/-- For an injective graded right module `I`, `G⁻ I` is graded-injective. -/
+/-- For an injective graded right module {lean}`I`, $`G^- I` is graded-injective. -/
 theorem gradedInjective_coinducedObj (h : IsCurvedDGAlgebra 𝒜 d w)
     (I : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece) [Injective I] :
     gradedInjective R h (DGHomotopyCategory.of R (coinducedObj h I)) := by
   rw [gradedInjective_iff, DGHomotopyCategory.underlying_of]
   infer_instance
 
-/-- Every curved right module `M` admits a closed monomorphism into `G⁻ I` for some injective
-graded right module `I`. -/
+/-- Every curved right module {lean}`M` admits a closed monomorphism into $`G^- I` for some
+injective graded right module $`I`. -/
 theorem exists_mono_to_coinducedObj_injective {h : IsCurvedDGAlgebra 𝒜 d w}
     (M : CurvedDGRightModuleCat.{u, u, u} h) :
     ∃ (I : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece)
@@ -536,8 +560,8 @@ theorem exists_mono_to_coinducedObj_injective {h : IsCurvedDGAlgebra 𝒜 d w}
   exact ⟨I.J, inferInstance, (forgetDifferentialCoinducedAdj h).homEquiv
     (ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M) I.J I.f, inferInstance⟩
 
-/-- Every curved right module `M` admits a closed monomorphism into a curved right module that is
-graded-injective and zero in the curved homotopy category. -/
+/-- Every curved right module {lean}`M` admits a closed monomorphism into a curved right module that
+is graded-injective and zero in the curved homotopy category. -/
 theorem exists_mono_contractible_gradedInjective {h : IsCurvedDGAlgebra 𝒜 d w}
     (M : CurvedDGRightModuleCat.{u, u, u} h) :
     ∃ (J : CurvedDGRightModuleCat.{u, u, u} h)
@@ -547,11 +571,11 @@ theorem exists_mono_contractible_gradedInjective {h : IsCurvedDGAlgebra 𝒜 d w
   obtain ⟨I, _, f, _⟩ := exists_mono_to_coinducedObj_injective (R := R) M
   exact ⟨coinducedObj h I, f, inferInstance, inferInstance, isZero_homotopy_coinducedObj h I⟩
 
-/-- **Dimension shifting along a monomorphism into a contractible graded-injective module.** If
-the underlying graded module of a curved right module `M` has injective dimension `< m + 2`, then
-`M` is the kernel of a short exact sequence `M ⟶ J ⟶ C` of curved modules whose middle term `J` is
-zero in the curved homotopy category and graded-injective, and whose cokernel `C` has underlying
-graded module of injective dimension `< m + 1`. -/
+/-- *Dimension shifting along a monomorphism into a contractible graded-injective module.* If the
+underlying graded module of a curved right module {lean}`M` has injective dimension $`< m + 2`, then
+{lean}`M` is the kernel of a short exact sequence $`M \longrightarrow J \longrightarrow C` of curved
+modules whose middle term $`J` is zero in the curved homotopy category and graded-injective, and
+whose cokernel $`C` has underlying graded module of injective dimension $`< m + 1`. -/
 theorem exists_shortExact_contractible_of_hasInjectiveDimensionLT {h : IsCurvedDGAlgebra 𝒜 d w}
     {m : ℕ} (M : CurvedDGRightModuleCat.{u, u, u} h)
     (hM : HasInjectiveDimensionLT (toGradedModuleCat M) (m + 2)) :

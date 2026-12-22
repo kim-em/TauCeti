@@ -7,69 +7,76 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps between acyclic augmented complexes
 
-Let `M` and `N` be `R`-modules with differentials `dM` and `dN` and augmentations
-`εM : M → R` and `εN : N → R`, such that `εN` vanishes on boundaries, and let `f : M → N` commute
-with the differentials and the augmentations. Suppose both augmented complexes are acyclic: a
-cycle of augmentation zero is a boundary. Suppose also that `M` has a cycle `s` of augmentation
-`1`. Then every relative cycle `(u, w)` of `f`, with `dM u = 0` and `f u = dN w`, is a relative
-boundary `(dM u', f u' + dN w')` (`TauCeti.exists_differential_eq_and_add_eq_of_augmentation`).
-When `f` is a degree-zero map of differential graded modules this is the acyclicity of the mapping
-cone of `f`, written on elements, so it says that `f` is a quasi-isomorphism (compare
-`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`): two resolutions of `R` that are
-compatible over `R` are quasi-isomorphic.
+Let $`M` and $`N` be $`R`-modules with differentials $`\operatorname{dM}` and $`\operatorname{dN}`
+and augmentations $`\varepsilon_M : M \to R` and $`\varepsilon_N : N \to R`, such that
+$`\varepsilon_N` vanishes on boundaries, and let $`f : M \to N` commute with the differentials and
+the augmentations. Suppose both augmented complexes are acyclic: a cycle of augmentation zero is a
+boundary. Suppose also that $`M` has a cycle $`s` of augmentation $`1`. Then every relative cycle
+$`(u, w)` of $`f`, with $`\operatorname{dM}(u) = 0` and $`f(u) = \operatorname{dN}(w)`, is a
+relative boundary $`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))`
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_augmentation`). When $`f` is a degree-zero
+map of differential graded modules this is the acyclicity of the mapping cone of $`f`, written on
+elements, so it says that $`f` is a quasi-isomorphism (compare
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso")}`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`):
+two resolutions of $`R` that are compatible over $`R` are quasi-isomorphic.
 
-The proof is a chase on elements. The cycle `u` has augmentation `εN (dN w) = 0`, so it is a
-boundary `dM v`. Then `z = w - f v` is a cycle, and `z - f (εN z • s)` is a cycle of augmentation
-zero, hence a boundary `dN w'`, and `u' = v + εN z • s` works.
+The proof is a chase on elements. The cycle $`u` has augmentation
+$`\varepsilon_N(\operatorname{dN}(w)) = 0`, so it is a boundary $`\operatorname{dM}(v)`. Then
+$`z = w - f(v)` is a cycle, and $`z - f(\varepsilon_N(z) \cdot s)` is a cycle of augmentation zero,
+hence a boundary $`\operatorname{dN}(w')`, and $`u' = v + \varepsilon_N(z) \cdot s` works.
 
 No grading and no square-zero condition is needed, so the statement is about bare linear maps. It
 is the form in which Brown's semi-free resolution of a CW complex is compared with the chains on
 its based path space, both being resolutions of the ground ring over the chains on the loop space.
 
 The same element form of quasi-isomorphisms is stable under composition
-(`TauCeti.exists_differential_eq_and_comp_add_eq`): if the relative cycles of `g : K → M` and of
-`f : M → N` are relative boundaries, so are those of `f ∘ g`. This is how a resolution compared
-quasi-isomorphically with the chains on the based path space becomes, through the augmentation of
-those chains, a resolution of the ground ring. It also cancels
-(`TauCeti.exists_differential_eq_and_add_eq_of_comp`): if the relative cycles of `g` and of
-`f ∘ g` are relative boundaries, so are those of `f`. This is the two-out-of-three property of
-quasi-isomorphisms that lets a map be compared with a known quasi-isomorphism through a
+({forward}`TauCeti.exists_differential_eq_and_comp_add_eq`): if the relative cycles of
+$`g : K \to M` and of $`f : M \to N` are relative boundaries, so are those of $`f \circ g`. This is
+how a resolution compared quasi-isomorphically with the chains on the based path space becomes,
+through the augmentation of those chains, a resolution of the ground ring. It also cancels
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_comp`): if the relative cycles of $`g` and
+of $`f \circ g` are relative boundaries, so are those of $`f`. This is the two-out-of-three property
+of quasi-isomorphisms that lets a map be compared with a known quasi-isomorphism through a
 quasi-isomorphism into its source. It cancels on the right as well
-(`TauCeti.exists_differential_eq_and_add_eq_of_comp_right`): if the relative cycles of `f` and of
-`f ∘ g` are relative boundaries, so are those of `g`. This is how a map into the chains on a based
-path space is a quasi-isomorphism as soon as its augmentation is one, the path space being
-contractible.
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_comp_right`): if the relative cycles of $`f`
+and of $`f \circ g` are relative boundaries, so are those of $`g`. This is how a map into the chains
+on a based path space is a quasi-isomorphism as soon as its augmentation is one, the path space
+being contractible.
 
 The element form only depends on the chain homotopy class of a map
-(`TauCeti.exists_differential_eq_and_add_eq_of_homotopy`): if `f₁ - f₂ = dN k + k dM` and the
-relative cycles of `f₂` are relative boundaries, so are those of `f₁`. A map with a homotopy
-inverse has relative cycles that are relative boundaries
-(`TauCeti.exists_differential_eq_and_add_eq_of_homotopyInverse`), the element form of the fact
-that a homotopy equivalence is a quasi-isomorphism.
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_homotopy`): if
+$`f_1 - f_2 = \operatorname{dN} \circ k + k \circ \operatorname{dM}` and the relative cycles of
+$`f_2` are relative boundaries, so are those of $`f_1`. A map with a homotopy inverse has relative
+cycles that are relative boundaries
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_homotopyInverse`), the element form of the
+fact that a homotopy equivalence is a quasi-isomorphism.
 
 ## Main results
 
-* `TauCeti.exists_differential_eq_and_add_eq_of_augmentation`: a map compatible with the
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_augmentation`: a map compatible with the
   differentials and the augmentations between two acyclic augmented complexes has relative cycles
   that are relative boundaries.
-* `TauCeti.exists_differential_eq_and_comp_add_eq`: if the relative cycles of two composable maps
-  of complexes are relative boundaries, so are those of their composite.
-* `TauCeti.exists_differential_eq_and_add_eq_of_comp`: if the relative cycles of `g` and of
-  `f ∘ g` are relative boundaries, so are those of `f`.
-* `TauCeti.exists_differential_eq_and_add_eq_of_comp_right`: if the relative cycles of `f` and of
-  `f ∘ g` are relative boundaries, so are those of `g`.
-* `TauCeti.exists_differential_eq_and_add_eq_of_homotopy`: chain homotopic maps have the same
-  property.
-* `TauCeti.exists_differential_eq_and_add_eq_of_homotopyInverse`: a map with a homotopy inverse
-  has relative cycles that are relative boundaries.
+* {forward}`TauCeti.exists_differential_eq_and_comp_add_eq`: if the relative cycles of two
+  composable maps of complexes are relative boundaries, so are those of their composite.
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_comp`: if the relative cycles of $`g` and
+  of $`f \circ g` are relative boundaries, so are those of $`f`.
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_comp_right`: if the relative cycles of $`f`
+  and of $`f \circ g` are relative boundaries, so are those of $`g`.
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_homotopy`: chain homotopic maps have the
+  same property.
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_homotopyInverse`: a map with a homotopy
+  inverse has relative cycles that are relative boundaries.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -78,11 +85,12 @@ namespace TauCeti
 
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **A comparison of acyclic augmented complexes is a quasi-isomorphism.** Let
-`f : M → N` commute with the differentials `dM` and `dN` and with the augmentations `εM` and `εN`,
-where `εN` vanishes on boundaries, and let `s` be a cycle of `M` of augmentation `1`. If in both
-`M` and `N` a cycle of augmentation zero is a boundary, then every relative cycle `(u, w)` of `f`,
-with `dM u = 0` and `f u = dN w`, is a relative boundary `(dM u', f u' + dN w')`. -/
+/-- *A comparison of acyclic augmented complexes is a quasi-isomorphism.* Let $`f : M \to N` commute
+with the differentials {lean}`dM` and {lean}`dN` and with the augmentations {lean}`εM` and
+{lean}`εN`, where {lean}`εN` vanishes on boundaries, and let {lean}`s` be a cycle of {lean}`M` of
+augmentation $`1`. If in both {lean}`M` and {lean}`N` a cycle of augmentation zero is a boundary,
+then every relative cycle $`(u, w)` of {lean}`f`, with {lean}`dM u = 0` and {lean}`f u = dN w`, is a
+relative boundary $`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))`. -/
 theorem exists_differential_eq_and_add_eq_of_augmentation {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
     {f : M →ₗ[R] N} {εM : M →ₗ[R] R} {εN : N →ₗ[R] R} (hf : ∀ x, f (dM x) = dN (f x))
     (hεf : ∀ x, εN (f x) = εM x) (hεN : ∀ x, εN (dN x) = 0) {s : M} (hs : dM s = 0)
@@ -104,10 +112,11 @@ theorem exists_differential_eq_and_add_eq_of_augmentation {dM : M →ₗ[R] M} {
     abel
 
 
-/-- **Relative cycles compose.** Let `g : K → M` and `f : M → N` commute with the differentials.
-If every relative cycle of `g` and every relative cycle of `f` is a relative boundary, then so is
-every relative cycle `(u, w)` of `f ∘ g`, with `dK u = 0` and `f (g u) = dN w`: when `g` and `f`
-are quasi-isomorphisms, so is their composite. -/
+/-- *Relative cycles compose.* Let $`g : K \to M` and $`f : M \to N` commute with the differentials.
+If every relative cycle of {lean}`g` and every relative cycle of {lean}`f` is a relative boundary,
+then so is every relative cycle $`(u, w)` of $`f \circ g`, with {lean}`dK u = 0` and
+{lean}`f (g u) = dN w`: when {lean}`g` and {lean}`f` are quasi-isomorphisms, so is their composite.
+-/
 theorem exists_differential_eq_and_comp_add_eq {K : Type*} [AddCommGroup K] [Module R K]
     {dK : K →ₗ[R] K} {dM : M →ₗ[R] M} {dN : N →ₗ[R] N} {g : K →ₗ[R] M} {f : M →ₗ[R] N}
     (hg : ∀ x, g (dK x) = dM (g x)) (hf : ∀ x, f (dM x) = dN (f x))
@@ -122,10 +131,10 @@ theorem exists_differential_eq_and_comp_add_eq {K : Type*} [AddCommGroup K] [Mod
   refine ⟨u', f v' + v, hu', ?_⟩
   rw [map_add, ← hf, ← add_assoc, ← map_add, hv', hv]
 
-/-- **Relative cycles cancel.** Let `g : K → M` and `f : M → N` commute with the differentials.
-If every relative cycle of `g` and every relative cycle of `f ∘ g` is a relative boundary, then so
-is every relative cycle `(u, w)` of `f`, with `dM u = 0` and `f u = dN w`: when `g` and `f ∘ g` are
-quasi-isomorphisms, so is `f`. -/
+/-- *Relative cycles cancel.* Let $`g : K \to M` and $`f : M \to N` commute with the differentials.
+If every relative cycle of {lean}`g` and every relative cycle of $`f \circ g` is a relative
+boundary, then so is every relative cycle $`(u, w)` of {lean}`f`, with {lean}`dM u = 0` and
+{lean}`f u = dN w`: when {lean}`g` and $`f \circ g` are quasi-isomorphisms, so is {lean}`f`. -/
 theorem exists_differential_eq_and_add_eq_of_comp {K : Type*} [AddCommGroup K] [Module R K]
     {dK : K →ₗ[R] K} {dM : M →ₗ[R] M} {dN : N →ₗ[R] N} {g : K →ₗ[R] M} {f : M →ₗ[R] N}
     (hg : ∀ x, g (dK x) = dM (g x)) (hf : ∀ x, f (dM x) = dN (f x))
@@ -142,10 +151,10 @@ theorem exists_differential_eq_and_add_eq_of_comp {K : Type*} [AddCommGroup K] [
   · rw [map_add, ← hg, hv', hy]
   · rw [map_add, add_right_comm, hy', sub_add_cancel]
 
-/-- **Relative cycles cancel on the right.** Let `g : K → M` and `f : M → N` commute with the
-differentials. If every relative cycle of `f` and every relative cycle of `f ∘ g` is a relative
-boundary, then so is every relative cycle `(u, w)` of `g`, with `dK u = 0` and `g u = dM w`: when
-`f` and `f ∘ g` are quasi-isomorphisms, so is `g`. -/
+/-- *Relative cycles cancel on the right.* Let $`g : K \to M` and $`f : M \to N` commute with the
+differentials. If every relative cycle of {lean}`f` and every relative cycle of $`f \circ g` is a
+relative boundary, then so is every relative cycle $`(u, w)` of {lean}`g`, with {lean}`dK u = 0` and
+{lean}`g u = dM w`: when {lean}`f` and $`f \circ g` are quasi-isomorphisms, so is {lean}`g`. -/
 theorem exists_differential_eq_and_add_eq_of_comp_right {K : Type*} [AddCommGroup K]
     [Module R K] {dK : K →ₗ[R] K} {dM : M →ₗ[R] M} {dN : N →ₗ[R] N} {g : K →ₗ[R] M}
     {f : M →ₗ[R] N} (hg : ∀ x, g (dK x) = dM (g x)) (hf : ∀ x, f (dM x) = dN (f x))
@@ -160,9 +169,10 @@ theorem exists_differential_eq_and_add_eq_of_comp_right {K : Type*} [AddCommGrou
     (by rw [map_sub, ← hv, add_sub_cancel_left])
   exact ⟨u', w', hu', by rw [hw', add_sub_cancel]⟩
 
-/-- **Relative cycles only depend on the homotopy class.** Let `f₁, f₂ : M → N` be chain
-homotopic, `f₁ x - f₂ x = dN (k x) + k (dM x)`. If every relative cycle of `f₂` is a relative
-boundary, then so is every relative cycle `(u, w)` of `f₁`, with `dM u = 0` and `f₁ u = dN w`. -/
+/-- *Relative cycles only depend on the homotopy class.* Let $`f_1, f_2 : M \to N` be chain
+homotopic, $`f_1(x) - f_2(x) = \operatorname{dN}(k(x)) + k(\operatorname{dM}(x))`. If every relative
+cycle of {lean}`f₂` is a relative boundary, then so is every relative cycle $`(u, w)` of {lean}`f₁`,
+with {lean}`dM u = 0` and {lean}`f₁ u = dN w`. -/
 theorem exists_differential_eq_and_add_eq_of_homotopy {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
     {f₁ f₂ k : M →ₗ[R] N} (hk : ∀ x, f₁ x - f₂ x = dN (k x) + k (dM x))
     (hf₂ : ∀ u w, dM u = 0 → f₂ u = dN w → ∃ u' w', dM u' = u ∧ f₂ u' + dN w' = w)
@@ -179,11 +189,12 @@ theorem exists_differential_eq_and_add_eq_of_homotopy {dM : M →ₗ[R] M} {dN :
   rw [e', map_sub, hw'']
   abel
 
-/-- **A map with a homotopy inverse has relative cycles that are relative boundaries.** Let
-`g : K → M` and `g' : M → K` commute with the differentials, with `g' ∘ g` and `g ∘ g'` chain
-homotopic to the identities through `h` and `h'`. Then every relative cycle `(u, w)` of `g`, with
-`dK u = 0` and `g u = dM w`, is a relative boundary `(dK u', g u' + dM w')`: a homotopy
-equivalence is a quasi-isomorphism. -/
+/-- *A map with a homotopy inverse has relative cycles that are relative boundaries.* Let
+$`g : K \to M` and $`g' : M \to K` commute with the differentials, with $`g' \circ g` and
+$`g \circ g'` chain homotopic to the identities through {lean}`h` and {lean}`h'`. Then every
+relative cycle $`(u, w)` of {lean}`g`, with {lean}`dK u = 0` and {lean}`g u = dM w`, is a relative
+boundary $`(\operatorname{dK}(u'), g(u') + \operatorname{dM}(w'))`: a homotopy equivalence is a
+quasi-isomorphism. -/
 theorem exists_differential_eq_and_add_eq_of_homotopyInverse {K : Type*} [AddCommGroup K]
     [Module R K] {dK : K →ₗ[R] K} {dM : M →ₗ[R] M} {g : K →ₗ[R] M} {g' : M →ₗ[R] K}
     {h : K →ₗ[R] K} {h' : M →ₗ[R] M} (hg : ∀ x, g (dK x) = dM (g x))

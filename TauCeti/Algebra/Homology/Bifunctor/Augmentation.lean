@@ -9,13 +9,15 @@ public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import TauCeti.Algebra.Homology.TotalComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Augmenting the total complex of a bifunctor
 
 An augmentation of a nonnegative chain complex in the first variable of a bifunctor induces
 an augmentation of the total complex. It is a quasi-isomorphism if it is a quasi-isomorphism
 after applying the bifunctor with each term of the second complex fixed. This is the row
-comparison in Weibel's *An Introduction to Homological Algebra*, Theorem 2.7.2 and Lemma 2.7.3.
+comparison in Weibel's _An Introduction to Homological Algebra_, Theorem 2.7.2 and Lemma 2.7.3.
 -/
 
 public section
@@ -50,7 +52,7 @@ def mapBifunctorAugmentation :
     mapBifunctor P Q T (.down ℕ) ⟶ ((T.obj X).mapHomologicalComplex (.down ℕ)).obj Q :=
   HomologicalComplex₂.totalAugmentation _ _ (mapBifunctor_augmentation_condition T π Q)
 
-/-- On the summand of bidegree `(0,q)`, the total augmentation is induced by the original
+/-- On the summand of bidegree $`(0,q)`, the total augmentation is induced by the original
 augmentation in degree zero. -/
 @[reassoc (attr := simp)]
 theorem ι_mapBifunctorAugmentation_f_zero (q : ℕ) :
@@ -100,7 +102,7 @@ variable {A B D : Type*} [Category A] [HasZeroMorphisms A] [HasZeroObject A]
   (Q : ChainComplex B ℕ)
 
 /-- If the augmentation is a quasi-isomorphism on every row, its total augmentation is a
-quasi-isomorphism. The row at `q` is obtained by applying `T.flip.obj (Q.X q)`. -/
+quasi-isomorphism. The row at $`q` is obtained by applying $`T^{\mathrm{flip}}(Q_q)`. -/
 theorem quasiIso_mapBifunctorAugmentation
     (hπ : ∀ q, QuasiIso (((T.flip.obj (Q.X q)).mapHomologicalComplex (.down ℕ)).map π)) :
     QuasiIso (mapBifunctorAugmentation T π Q) := by

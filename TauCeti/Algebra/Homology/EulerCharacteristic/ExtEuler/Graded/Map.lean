@@ -6,66 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Sesquilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the q-Euler form under graded exact functors
 
-Let `C` and `D` be `k`-linear abelian categories with grading shifts `e` and `e'`, and let
-`F : C ⥤ D` be an exact `k`-linear functor together with an isomorphism
-`σ : e ⋙ F ≅ F ⋙ e'` commuting it with the shifts. Then `F` commutes with every internal shift,
-`F(Y{j}) ≅ (F Y){j}` (`CategoryTheory.Equivalence.powCommIso`), so it induces `k`-linear maps of
-bigraded `Ext` groups (`CategoryTheory.Functor.mapGradedExtLinearMap`)
+Let $`C` and $`D` be $`k`-linear abelian categories with grading shifts $`e` and $`e'`, and let
+$`F \colon C \to D` be an exact $`k`-linear functor together with an isomorphism
+$`\sigma \colon e \ggg F \cong F \ggg e'` commuting it with the shifts. Then $`F` commutes with
+every internal shift, $`F(Y\{j\}) \cong (F(Y))\{j\}`
+({name}`CategoryTheory.Equivalence.powCommIso`), so it induces $`k`-linear maps of bigraded
+$`\operatorname{Ext}` groups ({forward}`CategoryTheory.Functor.mapGradedExtLinearMap`)
 
-```text
+```
 Ext^{n,j}(X, Y) = Extⁿ(X, Y{j}) ⟶ Extⁿ(F X, F(Y{j})) ≅ Extⁿ(F X, (F Y){j}) = Ext^{n,j}(F X, F Y).
 ```
 
-The first map is Mathlib's `CategoryTheory.Functor.mapExtAddHom`, and the hypotheses below are
-stated in terms of it alone; `σ` only identifies its target. This file proves that the two
-finiteness conditions behind the q-Euler characteristic are carried along `F`, respectively
+The first map is Mathlib's {name}`CategoryTheory.Functor.mapExtAddHom`, and the hypotheses below are
+stated in terms of it alone; $`\sigma` only identifies its target. This file proves that the two
+finiteness conditions behind the q-Euler characteristic are carried along $`F`, respectively
 reflected by it, under surjectivity, respectively injectivity, of these maps, and that when they
 are bijective
 
-```text
+```
 χ_q(F X, F Y) = χ_q(X, Y).
 ```
 
-At the level of graded Grothendieck groups, if `F` carries the extension-closed, shift-stable
-properties `P` and `Q` of `C` into such properties `P'` and `Q'` of `D`, its restrictions induce
-`ℤ[q,q⁻¹]`-linear maps of graded `K₀`. If moreover `F` is bijective on the bigraded `Ext` groups
-of every pair of objects in `P × Q`, these maps intertwine the two q-Euler forms
-(`TauCeti.gradedExtEulerSesquilinear_map_map`). This is the graded counterpart of
-`TauCeti.extEulerPairing_map_map`.
+At the level of graded Grothendieck groups, if $`F` carries the extension-closed, shift-stable
+properties $`P` and $`Q` of $`C` into such properties $`P'` and $`Q'` of $`D`, its restrictions
+induce $`\mathbb{Z}[q,q^{-1}]`-linear maps of graded $`K_0`. If moreover $`F` is bijective on the
+bigraded $`\operatorname{Ext}` groups of every pair of objects in $`P \times Q`, these maps
+intertwine the two q-Euler forms ({forward}`TauCeti.gradedExtEulerSesquilinear_map_map`). This is
+the graded counterpart of
+{name (scope := "TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Map")}`TauCeti.extEulerPairing_map_map`.
 
 The bijectivity hypothesis holds for the forward functor of an additive equivalence
-(`CategoryTheory.Equivalence.mapExtAddHom_bijective`), so the q-Euler characteristic is invariant
-under shift-compatible equivalences (`TauCeti.gradedExtEuler_map_equivalence`). For a fully
-faithful exact functor out of a category with enough projectives which preserves projective
-objects it is Mathlib's `CategoryTheory.Functor.mapExt_bijective_of_preservesProjectiveObjects`.
+({name}`CategoryTheory.Equivalence.mapExtAddHom_bijective`), so the q-Euler characteristic is
+invariant under shift-compatible equivalences ({forward}`TauCeti.gradedExtEuler_map_equivalence`).
+For a fully faithful exact functor out of a category with enough projectives which preserves
+projective objects it is Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective")}`CategoryTheory.Functor.mapExt_bijective_of_preservesProjectiveObjects`.
 
 ## Main results
 
-* `CategoryTheory.Functor.mapGradedExtLinearMap`: the map `Ext^{n,j}(X, Y) → Ext^{n,j}(F X, F Y)`,
-  injective, respectively surjective, exactly when `F.mapExtAddHom` is
-  (`CategoryTheory.Functor.mapGradedExtLinearMap_injective_iff`,
-  `CategoryTheory.Functor.mapGradedExtLinearMap_surjective_iff`).
-* `TauCeti.IsGradedEulerAdmissible.map` and `TauCeti.IsGradedEulerAdmissible.of_map`: graded
-  Euler-admissibility is carried along `F`, respectively reflected by it, under surjectivity,
-  respectively injectivity, of the maps on `Ext`; `TauCeti.IsGradedEulerAdmissibleOn.of_map` is the
-  version for object properties.
-* `TauCeti.gradedExtEuler_map`: `χ_q(F X, F Y) = χ_q(X, Y)` when `F` is bijective on `Ext`.
-* `TauCeti.gradedExtEuler_map_equivalence`: the same for a shift-compatible equivalence, with no
-  further hypothesis.
-* `TauCeti.gradedExtEulerSesquilinear_map_map`: the maps of graded `K₀` induced by a graded
-  exact functor which is bijective on the bigraded `Ext` groups of every pair in `P × Q`
-  intertwine the q-Euler forms.
+* {forward}`CategoryTheory.Functor.mapGradedExtLinearMap`: the map
+  $`\operatorname{Ext}^{n,j}(X, Y) \to \operatorname{Ext}^{n,j}(F X, F Y)`, injective, respectively
+  surjective, exactly when {name}`CategoryTheory.Functor.mapExtAddHom` of $`F` is
+  ({forward}`CategoryTheory.Functor.mapGradedExtLinearMap_injective_iff`,
+  {forward}`CategoryTheory.Functor.mapGradedExtLinearMap_surjective_iff`).
+* {forward}`TauCeti.IsGradedEulerAdmissible.map` and
+  {forward}`TauCeti.IsGradedEulerAdmissible.of_map`: graded Euler-admissibility is carried along
+  $`F`, respectively reflected by it, under surjectivity, respectively injectivity, of the maps on
+  $`\operatorname{Ext}`; {forward}`TauCeti.IsGradedEulerAdmissibleOn.of_map` is the version for
+  object properties.
+* {forward}`TauCeti.gradedExtEuler_map`: $`\chi_q(F X, F Y) = \chi_q(X, Y)` when $`F` is bijective
+  on $`\operatorname{Ext}`.
+* {forward}`TauCeti.gradedExtEuler_map_equivalence`: the same for a shift-compatible equivalence,
+  with no further hypothesis.
+* {forward}`TauCeti.gradedExtEulerSesquilinear_map_map`: the maps of graded $`K_0` induced by a
+  graded exact functor which is bijective on the bigraded $`\operatorname{Ext}` groups of every pair
+  in $`P \times Q` intertwine the q-Euler forms.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for the bigraded Ext-Euler form.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
-  Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7, for `Ext`.
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for the bigraded Ext-Euler form.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
+  Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7, for $`\operatorname{Ext}`.
 -/
 
 public section
@@ -83,16 +92,16 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} 
   (σ : e.functor ⋙ F ≅ F ⋙ e'.functor) {X Y : C}
 
 variable (k) in
-/-- **The map of bigraded `Ext` induced by a shift-compatible exact functor.** The `k`-linear map
-`Ext^{n,j}(X, Y) → Ext^{n,j}(F X, F Y)`: apply `F`, then identify `F(Y{j})` with `(F Y){j}`
-through the powers of `σ`. -/
+/-- *The map of bigraded {name}`Ext` induced by a shift-compatible exact functor.* The
+{lean}`k`-linear map $`\operatorname{Ext}^{n,j}(X, Y) \to \operatorname{Ext}^{n,j}(F X, F Y)`: apply
+{lean}`F`, then identify $`F(Y\{j\})` with $`(F(Y))\{j\}` through the powers of {lean}`σ`. -/
 noncomputable def _root_.CategoryTheory.Functor.mapGradedExtLinearMap (X Y : C) (n : ℕ) (j : ℤ) :
     GradedExt.{w} e X Y n j →ₗ[k] GradedExt.{w'} e' (F.obj X) (F.obj Y) n j :=
   (extLinearEquivOfIso k (Iso.refl _) ((e.powCommIso σ j).app Y) n).toLinearMap ∘ₗ
     F.mapExtLinearMap k X ((e ^ j).functor.obj Y) n
 
-/-- `F.mapGradedExtLinearMap k σ` applies `F` to a class, then composes with the component at `Y`
-of the `j`-th power of `σ`. -/
+/-- {lean}`F.mapGradedExtLinearMap k σ` applies {lean}`F` to a class, then composes with the
+component at {lean}`Y` of the {lean}`j`-th power of {lean}`σ`. -/
 @[simp]
 theorem _root_.CategoryTheory.Functor.mapGradedExtLinearMap_apply (n : ℕ) (j : ℤ)
     (α : GradedExt.{w} e X Y n j) :
@@ -100,31 +109,32 @@ theorem _root_.CategoryTheory.Functor.mapGradedExtLinearMap_apply (n : ℕ) (j :
       extAddEquivOfIso (Iso.refl _) ((e.powCommIso σ j).app Y) n (α.mapExactFunctor F) := by
   simp [Functor.mapGradedExtLinearMap, extLinearEquivOfIso_apply, Functor.mapExtLinearMap_apply]
 
-/-- The additive identification `Extⁿ(F X, F(Y{j})) ≃ Ext^{n,j}(F X, F Y)` through the powers of
-`σ`. -/
+/-- The additive identification
+$`\operatorname{Ext}^n(F(X), F(Y\{j\})) \simeq \operatorname{Ext}^{n,j}(F(X), F(Y))` through the
+powers of {lean}`σ`. -/
 private noncomputable def shiftCommExtEquiv (X Y : C) (n : ℕ) (j : ℤ) :
     Ext.{w'} (F.obj X) (F.obj ((e ^ j).functor.obj Y)) n ≃+
       GradedExt.{w'} e' (F.obj X) (F.obj Y) n j :=
   extAddEquivOfIso (Iso.refl _) ((e.powCommIso σ j).app Y) n
 
-/-- `F.mapGradedExtLinearMap k σ` is `F.mapExtAddHom` followed by the identification
-`shiftCommExtEquiv`. -/
+/-- {lean}`F.mapGradedExtLinearMap k σ` is {lean}`F.mapExtAddHom` followed by the identification
+{name}`shiftCommExtEquiv`. -/
 private theorem coe_mapGradedExtLinearMap (n : ℕ) (j : ℤ) :
     ⇑(F.mapGradedExtLinearMap k σ X Y n j) =
       shiftCommExtEquiv F σ X Y n j ∘ F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n := by
   ext
   simp [shiftCommExtEquiv]
 
-/-- The map of bigraded `Ext` induced by `F` is injective exactly when `F` is injective on the
-underlying `Ext` group. -/
+/-- The map of bigraded {name}`Ext` induced by {lean}`F` is injective exactly when {lean}`F` is
+injective on the underlying {name}`Ext` group. -/
 theorem _root_.CategoryTheory.Functor.mapGradedExtLinearMap_injective_iff {n : ℕ} {j : ℤ} :
     Function.Injective (F.mapGradedExtLinearMap k σ X Y n j) ↔
       Function.Injective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n) := by
   rw [coe_mapGradedExtLinearMap]
   exact EquivLike.comp_injective _ _
 
-/-- The map of bigraded `Ext` induced by `F` is surjective exactly when `F` is surjective on the
-underlying `Ext` group. -/
+/-- The map of bigraded {name}`Ext` induced by {lean}`F` is surjective exactly when {lean}`F` is
+surjective on the underlying {name}`Ext` group. -/
 theorem _root_.CategoryTheory.Functor.mapGradedExtLinearMap_surjective_iff {n : ℕ} {j : ℤ} :
     Function.Surjective (F.mapGradedExtLinearMap k σ X Y n j) ↔
       Function.Surjective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n) := by
@@ -137,8 +147,8 @@ section Admissible
 
 include σ
 
-/-- Finite internal support of bigraded `Ext` is reflected by a shift-compatible exact functor
-which is injective on `Ext`. -/
+/-- Finite internal support of bigraded {name}`Ext` is reflected by a shift-compatible exact functor
+which is injective on {name}`Ext`. -/
 theorem IsGradedExtInternallyFinite.of_map
     (h : IsGradedExtInternallyFinite.{w'} k e' (F.obj X) (F.obj Y))
     (hF : ∀ n (j : ℤ),
@@ -147,8 +157,8 @@ theorem IsGradedExtInternallyFinite.of_map
   ⟨fun n ↦ (h.finiteLaurentSupport n).of_injective (F.mapGradedExtLinearMap k σ X Y n)
     fun j ↦ (F.mapGradedExtLinearMap_injective_iff σ).2 (hF n j)⟩
 
-/-- Finite internal support of bigraded `Ext` is carried along a shift-compatible exact functor
-which is surjective on `Ext`. -/
+/-- Finite internal support of bigraded {name}`Ext` is carried along a shift-compatible exact
+functor which is surjective on {name}`Ext`. -/
 theorem IsGradedExtInternallyFinite.map (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (hF : ∀ n (j : ℤ),
       Function.Surjective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n)) :
@@ -156,8 +166,8 @@ theorem IsGradedExtInternallyFinite.map (h : IsGradedExtInternallyFinite.{w} k e
   ⟨fun n ↦ (h.finiteLaurentSupport n).of_surjective (F.mapGradedExtLinearMap k σ X Y n)
     fun j ↦ (F.mapGradedExtLinearMap_surjective_iff σ).2 (hF n j)⟩
 
-/-- A cohomological vanishing bound for bigraded `Ext` is reflected by a shift-compatible exact
-functor which is injective on `Ext` from that degree on. -/
+/-- A cohomological vanishing bound for bigraded {name}`Ext` is reflected by a shift-compatible
+exact functor which is injective on {name}`Ext` from that degree on. -/
 theorem IsGradedExtBoundedBy.of_map {N : ℕ}
     (h : IsGradedExtBoundedBy.{w'} e' (F.obj X) (F.obj Y) N)
     (hF : ∀ ⦃n⦄, N ≤ n → ∀ j : ℤ,
@@ -167,8 +177,8 @@ theorem IsGradedExtBoundedBy.of_map {N : ℕ}
     haveI := (shiftCommExtEquiv F σ X Y n j).toEquiv.subsingleton
     (hF hn j).subsingleton⟩
 
-/-- A cohomological vanishing bound for bigraded `Ext` is carried along a shift-compatible exact
-functor which is surjective on `Ext` from that degree on. -/
+/-- A cohomological vanishing bound for bigraded {name}`Ext` is carried along a shift-compatible
+exact functor which is surjective on {name}`Ext` from that degree on. -/
 theorem IsGradedExtBoundedBy.map {N : ℕ} (h : IsGradedExtBoundedBy.{w} e X Y N)
     (hF : ∀ ⦃n⦄, N ≤ n → ∀ j : ℤ,
       Function.Surjective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n)) :
@@ -177,8 +187,8 @@ theorem IsGradedExtBoundedBy.map {N : ℕ} (h : IsGradedExtBoundedBy.{w} e X Y N
     haveI := (hF hn j).subsingleton
     (shiftCommExtEquiv F σ X Y n j).symm.toEquiv.subsingleton⟩
 
-/-- Eventual vanishing of bigraded `Ext` is reflected by a shift-compatible exact functor which
-is injective on `Ext` in all large cohomological degrees. -/
+/-- Eventual vanishing of bigraded {name}`Ext` is reflected by a shift-compatible exact functor
+which is injective on {name}`Ext` in all large cohomological degrees. -/
 theorem IsGradedExtBounded.of_map (h : IsGradedExtBounded.{w'} e' (F.obj X) (F.obj Y))
     (hF : ∀ᶠ n in Filter.atTop, ∀ j : ℤ,
       Function.Injective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n)) :
@@ -188,8 +198,8 @@ theorem IsGradedExtBounded.of_map (h : IsGradedExtBounded.{w'} e' (F.obj X) (F.o
   exact ((hN.mono (le_max_left N M)).of_map F σ fun n hn ↦
     hM n ((le_max_right N M).trans hn)).isGradedExtBounded
 
-/-- Eventual vanishing of bigraded `Ext` is carried along a shift-compatible exact functor which
-is surjective on `Ext` in all large cohomological degrees. -/
+/-- Eventual vanishing of bigraded {name}`Ext` is carried along a shift-compatible exact functor
+which is surjective on {name}`Ext` in all large cohomological degrees. -/
 theorem IsGradedExtBounded.map (h : IsGradedExtBounded.{w} e X Y)
     (hF : ∀ᶠ n in Filter.atTop, ∀ j : ℤ,
       Function.Surjective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n)) :
@@ -200,7 +210,7 @@ theorem IsGradedExtBounded.map (h : IsGradedExtBounded.{w} e X Y)
     hM n ((le_max_right N M).trans hn)).isGradedExtBounded
 
 /-- Graded Euler-admissibility is reflected by a shift-compatible exact functor which is injective
-on `Ext`. -/
+on {name}`Ext`. -/
 theorem IsGradedEulerAdmissible.of_map
     (h : IsGradedEulerAdmissible.{w'} k e' (F.obj X) (F.obj Y))
     (hF : ∀ n (j : ℤ),
@@ -209,7 +219,7 @@ theorem IsGradedEulerAdmissible.of_map
   ⟨h.internallyFinite.of_map F σ hF, h.bounded.of_map F σ (.of_forall hF)⟩
 
 /-- Graded Euler-admissibility is carried along a shift-compatible exact functor which is
-surjective on `Ext`. -/
+surjective on {name}`Ext`. -/
 theorem IsGradedEulerAdmissible.map (h : IsGradedEulerAdmissible.{w} k e X Y)
     (hF : ∀ n (j : ℤ),
       Function.Surjective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n)) :
@@ -217,7 +227,7 @@ theorem IsGradedEulerAdmissible.map (h : IsGradedEulerAdmissible.{w} k e X Y)
   ⟨h.internallyFinite.map F σ hF, h.bounded.map F σ (.of_forall hF)⟩
 
 /-- Graded Euler-admissibility on a pair of object properties is reflected by a shift-compatible
-exact functor carrying them into graded Euler-admissible properties and injective on the `Ext`
+exact functor carrying them into graded Euler-admissible properties and injective on the {name}`Ext`
 groups between them. -/
 theorem IsGradedEulerAdmissibleOn.of_map {P Q : ObjectProperty C} {P' Q' : ObjectProperty D}
     (h : IsGradedEulerAdmissibleOn.{w'} (k := k) (e := e') P' Q')
@@ -231,8 +241,8 @@ end Admissible
 
 /-! ### Naturality of the q-Euler characteristic -/
 
-/-- **Naturality of the q-Euler characteristic**: a shift-compatible exact functor which is
-bijective on `Ext` preserves it, `χ_q(F X, F Y) = χ_q(X, Y)`. -/
+/-- *Naturality of the q-Euler characteristic*: a shift-compatible exact functor which is
+bijective on {name}`Ext` preserves it, $`\chi_q(F X, F Y) = \chi_q(X, Y)`. -/
 theorem gradedExtEuler_map
     (hF : ∀ n (j : ℤ),
       Function.Bijective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n))
@@ -243,8 +253,8 @@ theorem gradedExtEuler_map
       (F.mapGradedExtLinearMap_surjective_iff σ).2 (hF n j).2⟩) h
 
 omit [F.Additive] [F.Linear k] [PreservesFiniteLimits F] [PreservesFiniteColimits F] in
-/-- **Invariance of the q-Euler characteristic under graded equivalences**: a `k`-linear
-equivalence commuting with the grading shifts preserves it, `χ_q(G X, G Y) = χ_q(X, Y)`. -/
+/-- *Invariance of the q-Euler characteristic under graded equivalences*: a {lean}`k`-linear
+equivalence commuting with the grading shifts preserves it, $`\chi_q(G X, G Y) = \chi_q(X, Y)`. -/
 theorem gradedExtEuler_map_equivalence (G : C ≌ D) [G.functor.Additive]
     [G.functor.Linear k] (σ : e.functor ⋙ G.functor ≅ G.functor ⋙ e'.functor)
     (h : IsGradedEulerAdmissible.{w} k e X Y) :
@@ -267,14 +277,15 @@ variable {P Q : ObjectProperty C} [LocallySmall.{w} C]
   [Q'.ContainsZero] [Q'.IsClosedUnderBinaryProducts]
   [e.functor.Additive] [e.functor.Linear k] [e'.functor.Additive] [e'.functor.Linear k]
 
-/-- **Naturality of the q-Euler form.** Let the exact functor `F`, commuting with the grading
-shifts through `σ`, carry the extension-closed, shift-stable properties `P` and `Q` of `C` into
-such properties `P'` and `Q'` of `D`, and let `F` be bijective on the bigraded `Ext` groups of
-every pair in `P × Q`. Then the `ℤ[q,q⁻¹]`-linear maps of graded `K₀` induced by the restrictions
-of `F` to the full subcategories intertwine the two q-Euler forms.
+/-- *Naturality of the q-Euler form.* Let the exact functor {lean}`F`, commuting with the grading
+shifts through {lean}`σ`, carry the extension-closed, shift-stable properties {lean}`P` and
+{lean}`Q` of {lean}`C` into such properties {lean}`P'` and {lean}`Q'` of {lean}`D`, and let
+{lean}`F` be bijective on the bigraded {name}`Ext` groups of every pair in $`P \times Q`. Then the
+$`\mathbb{Z}[q,q^{-1}]`-linear maps of graded $`K_0` induced by the restrictions of {lean}`F` to the
+full subcategories intertwine the two q-Euler forms.
 
-The admissibility witness on `C` is obtained from `h'` by
-`TauCeti.IsGradedEulerAdmissibleOn.of_map`. -/
+The admissibility witness on {lean}`C` is obtained from {lean}`h'` by
+{name}`TauCeti.IsGradedEulerAdmissibleOn.of_map`. -/
 theorem gradedExtEulerSesquilinear_map_map
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
     (hQ : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed Q)

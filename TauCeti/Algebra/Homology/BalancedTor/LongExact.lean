@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Algebra.Homology.BalancedTor.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.LongExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dimension shifting for `Tor` over a ring
+# Dimension shifting for $`\operatorname{Tor}` over a ring
 
-Let `0 → N₁ → N₂ → N₃ → 0` be a short exact sequence of left modules over a ring `A` and `M` a
-right `A`-module. If `Tor_{n+1}^A(M, N₂)` vanishes and `Tor_n^A(M, N₁ → N₂)` is zero, then the
-connecting map of the long exact sequence of `Tor` in the left module identifies the underlying
-abelian groups of `Tor_{n+1}^A(M, N₃)` and `Tor_n^A(M, N₁)`
-(`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso`, whose underlying map is described by
-`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso_hom`). When `N₂` is projective, both
-hypotheses hold in every degree `n ≥ 1`, so `Tor` can be computed one step at a time along a
-periodic resolution, as over the dual numbers `k[ε] = k[x] ⧸ (x²)`.
+Let $`0 \to N_1 \to N_2 \to N_3 \to 0` be a short exact sequence of left modules over a ring $`A`
+and $`M` a right $`A`-module. If $`\operatorname{Tor}_{n+1}^A(M, N_2)` vanishes and
+$`\operatorname{Tor}_n^A(M, N_1 \to N_2)` is zero, then the connecting map of the long exact
+sequence of $`\operatorname{Tor}` in the left module identifies the underlying abelian groups of
+$`\operatorname{Tor}_{n+1}^A(M, N_3)` and $`\operatorname{Tor}_n^A(M, N_1)`
+({forward}`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso`, whose underlying map is
+described by {forward}`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso_hom`). When $`N_2`
+is projective, both hypotheses hold in every degree $`n \ge 1`, so $`\operatorname{Tor}` can be
+computed one step at a time along a periodic resolution, as over the dual numbers
+$`k[\varepsilon] = k[x] / (x^2)`.
 
 The connecting map is the one of the corresponding long exact sequence for modules over a
-preadditive category (`CategoryTheory.ShortComplex.ShortExact.torConnectingObj`, an isomorphism by
-`CategoryTheory.ShortComplex.ShortExact.isIso_torConnectingObj`), transported along the
-comparison `TauCeti.balancedTorForgetIso` of `BalancedTor` with `TauCeti.ModCat.tor` over
-`SingleObj Aᵐᵒᵖ`, which identifies the underlying abelian groups.
+preadditive category ({name}`CategoryTheory.ShortComplex.ShortExact.torConnectingObj`, an
+isomorphism by {name}`CategoryTheory.ShortComplex.ShortExact.isIso_torConnectingObj`), transported
+along the comparison {name}`TauCeti.balancedTorForgetIso` of {name}`TauCeti.BalancedTor` with
+{name}`TauCeti.ModCat.tor` over
+{forward_lean (ns := CategoryTheory.ShortComplex.ShortExact)}`SingleObj Aᵐᵒᵖ`, which identifies the
+underlying abelian groups.
 -/
 
 public section
@@ -42,8 +49,9 @@ open TauCeti
 variable {R : Type t} [CommRing R] {A : Type u} [Ring A] [Algebra R A] [Small.{v} A]
   {S : ShortComplex (ModuleCat.{v} A)}
 
-/-- Under the hypotheses of `balancedTorSuccIso`, the connecting map of `Tor` for the image of `S`
-in modules over `SingleObj Aᵐᵒᵖ` is an isomorphism. -/
+/-- Under the hypotheses of {forward}`balancedTorSuccIso`, the connecting map of
+$`\operatorname{Tor}` for the image of {lean}`S` in modules over {lean}`SingleObj Aᵐᵒᵖ` is an
+isomorphism. -/
 private theorem isIso_torConnectingObj_map (hS : S.ShortExact) (M : ModuleCat.{v} Aᵐᵒᵖ) (n : ℕ)
     (h₂ : IsZero (((BalancedTor R A (n + 1)).obj M).obj S.X₂))
     (hf : ((BalancedTor R A n).obj M).map S.f = 0) :
@@ -60,12 +68,15 @@ private theorem isIso_torConnectingObj_map (hS : S.ShortExact) (M : ModuleCat.{v
       Functor.map_zero, zero_comp, comp_zero]
   exact (hS.map_of_exact V).isIso_torConnectingObj G n h₂' hf'
 
-/-- **Dimension shifting for `Tor` over a ring.** For a short exact sequence `S` of left modules,
-if `Tor_{n+1}^A(M, S.X₂)` vanishes and `Tor_n^A(M, S.f)` is zero, then the connecting map of the
-long exact sequence of `Tor` in the left module is an isomorphism of the underlying abelian groups
-of `Tor_{n+1}^A(M, S.X₃)` and `Tor_n^A(M, S.X₁)`. The connecting map is the one for modules over
-`SingleObj Aᵐᵒᵖ`, read through the comparison `TauCeti.balancedTorForgetIso`
-(`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso_hom`). -/
+/-- *Dimension shifting for $`\operatorname{Tor}` over a ring.* For a short exact sequence {lean}`S`
+of left modules, if $`\operatorname{Tor}_{n+1}^A(M, X_2)` (with $`X_2` = {lean}`S.X₂`) vanishes and
+$`\operatorname{Tor}_n^A(M, f)` (with $`f` = {lean}`S.f`) is zero, then the connecting map of the
+long exact sequence of $`\operatorname{Tor}` in the left module is an isomorphism of the underlying
+abelian groups of $`\operatorname{Tor}_{n+1}^A(M, X_3)` (with $`X_3` = {lean}`S.X₃`) and
+$`\operatorname{Tor}_n^A(M, X_1)` (with $`X_1` = {lean}`S.X₁`). The connecting map is the one for
+modules over {lean}`SingleObj Aᵐᵒᵖ`, read through the comparison
+{name}`TauCeti.balancedTorForgetIso`
+({forward}`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso_hom`). -/
 def balancedTorSuccIso (hS : S.ShortExact) (M : ModuleCat.{v} Aᵐᵒᵖ) (n : ℕ)
     (h₂ : IsZero (((BalancedTor R A (n + 1)).obj M).obj S.X₂))
     (hf : ((BalancedTor R A n).obj M).map S.f = 0) :
@@ -77,8 +88,9 @@ def balancedTorSuccIso (hS : S.ShortExact) (M : ModuleCat.{v} Aᵐᵒᵖ) (n : �
       ((moduleCatMulOppositeEquivModCatOp.{v} A).functor.obj M) n) ≪≫
     (((balancedTorForgetIso R A n).app M).app S.X₁).symm
 
-/-- The isomorphism `balancedTorSuccIso` is the connecting map of `Tor` over `SingleObj Aᵐᵒᵖ`,
-conjugated by the comparisons `TauCeti.balancedTorForgetIso` in degrees `n + 1` and `n`. -/
+/-- The isomorphism {name}`balancedTorSuccIso` is the connecting map of $`\operatorname{Tor}` over
+{lean}`SingleObj Aᵐᵒᵖ`, conjugated by the comparisons {name}`TauCeti.balancedTorForgetIso` in
+degrees $`n + 1` and {lean}`n`. -/
 theorem balancedTorSuccIso_hom (hS : S.ShortExact) (M : ModuleCat.{v} Aᵐᵒᵖ) (n : ℕ)
     (h₂ : IsZero (((BalancedTor R A (n + 1)).obj M).obj S.X₂))
     (hf : ((BalancedTor R A n).obj M).map S.f = 0) :

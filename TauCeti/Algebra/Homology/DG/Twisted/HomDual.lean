@@ -8,69 +8,77 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Complex
 public import TauCeti.Algebra.Homology.DG.Twisted.LeftModule
 public import TauCeti.Algebra.Homology.DG.Twisted.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cochains out of `K_m` are the transposed twisted complex
+# Cochains out of $`K_m` are the transposed twisted complex
 
-Let `m` be a twisting cocycle on the generators `P`, graded by `ind`, with values in a
-differential graded algebra `(A, d)`, and let `K_m` be the semi-free left module `P → A` with
-`x` in degree `-ind x` and differential `d x = Σ_y m x y · y`
-(`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`). For a differential graded left
-module `M` over `A`, the Hom complex `Hom_A(K_m, M)` of left-module maps is the complex of
-cochains on `m` with coefficients in `M`: it is isomorphic to the twisted complex of the transpose
-`mᵀ` (`TauCeti.TwistingCocycle.transpose`) with coefficients in `M`
-(`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`). In Morse theory, where `m` is the
-Barraud–Cornea cocycle, `K_m` with coefficients in a right module `𝓕` is the complex of DG Morse
-chains `C_*(X; 𝓕)`, and this identifies the transposed twisted complex with the Hom-dual DG Morse
-cochains `Hom_A(K_m, 𝓖)` with coefficients in a left module `𝓖`, the cochain side of Poincaré
-duality with DG coefficients.
+Let $`m` be a twisting cocycle on the generators $`P`, graded by $`\operatorname{ind}`, with values
+in a differential graded algebra $`(A, d)`, and let $`K_m` be the semi-free left module $`P \to A`
+with $`x` in degree $`-\operatorname{ind}(x)` and differential $`d x = \Sigma_y m x y \cdot y`
+({name}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`). For a differential graded left
+module $`M` over $`A`, the Hom complex $`\operatorname{Hom}_A(K_m, M)` of left-module maps is the
+complex of cochains on $`m` with coefficients in $`M`: it is isomorphic to the twisted complex of
+the transpose $`m^T` ({name}`TauCeti.TwistingCocycle.transpose`) with coefficients in $`M`
+({forward}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`). In Morse theory, where $`m` is the
+Barraud–Cornea cocycle, $`K_m` with coefficients in a right module $`\mathcal{F}` is the complex of
+DG Morse chains $`C_*(X; \mathcal{F})`, and this identifies the transposed twisted complex with the
+Hom-dual DG Morse cochains $`\operatorname{Hom}_A(K_m, \mathcal{G})` with coefficients in a left
+module $`\mathcal{G}`, the cochain side of Poincaré duality with DG coefficients.
 
-Left modules over `A` are right modules over the Koszul-signed graded opposite of `A`
-(`TauCeti.IsDGLeftModule.gradedOppositeRight`), and the Hom complex is that of these right modules
-(`TauCeti.dgRightModuleHomComplex`). A degree-`n` cochain `φ` is determined by its values
-`φ(x) ∈ M_{n - ind x}` on the generators, and it acts on an elementary tensor `a ⊗ x`, with `a` of
-degree `p`, by `φ(a ⊗ x) = (-1) ^ (p * n) • a • φ(x)`: moving `φ` of degree `n` past `a` costs the
-Koszul sign. The isomorphism sends `φ` to the function `x ↦ (-1) ^ (ind x choose 2) • φ(x)`
-(`TauCeti.TwistingCocycle.homCochainsEquiv`); its inverse sends `f` to the cochain
-`k ↦ Σ_x (-1) ^ (ind x choose 2) • κ_n(k x) • f x`, where `κ_n` multiplies the degree-`p` part
-of `A` by `(-1) ^ (n * p)` (`TauCeti.InternalGrading.koszulTwist`). The sign
-`(-1) ^ (ind x choose 2)` does not depend on `n`; it matches the Koszul signs of the Hom-complex
-differential with the transpose signs `-(-1) ^ (k choose 2)` of `mᵀ`.
+Left modules over $`A` are right modules over the Koszul-signed graded opposite of $`A`
+({name}`TauCeti.IsDGLeftModule.gradedOppositeRight`), and the Hom complex is that of these right
+modules ({name}`TauCeti.dgRightModuleHomComplex`). A degree-$`n` cochain $`\varphi` is determined by
+its values $`\varphi(x) \in M_{n - \operatorname{ind}(x)}` on the generators, and it acts on an
+elementary tensor $`a \otimes x`, with $`a` of degree $`p`, by
+$`\varphi(a \otimes x) = (-1)^{p \cdot n} \cdot a \cdot \varphi(x)`: moving $`\varphi` of degree
+$`n` past $`a` costs the Koszul sign. The isomorphism sends $`\varphi` to the function
+$`x \mapsto (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \varphi(x)`
+({forward}`TauCeti.TwistingCocycle.homCochainsEquiv`); its inverse sends $`f` to the cochain
+$`k \mapsto \Sigma_x (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \kappa_n(k(x)) \cdot f(x)`, where
+$`\kappa_n` multiplies the degree-$`p` part of $`A` by $`(-1)^{n \cdot p}`
+({name}`TauCeti.InternalGrading.koszulTwist`). The sign $`(-1)^{\binom{\operatorname{ind}(x)}{2}}`
+does not depend on $`n`; it matches the Koszul signs of the Hom-complex differential with the
+transpose signs $`-(-1)^{\binom{k}{2}}` of $`m^T`.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.homCochainsEquiv`: degree-`n` cochains `K_m → M` are the elements of
-  total degree `n` of the transposed twisted complex.
-* `TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`: the Hom complex `Hom_A(K_m, M)` is the
-  twisted complex of `mᵀ` with coefficients in `M`.
+* {forward}`TauCeti.TwistingCocycle.homCochainsEquiv`: degree-$`n` cochains $`K_m \to M` are the
+  elements of total degree $`n` of the transposed twisted complex.
+* {forward}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`: the Hom complex
+  $`\operatorname{Hom}_A(K_m, M)` is the twisted complex of $`m^T` with coefficients in $`M`.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.homCochainsEquiv_apply`,
-  `TauCeti.TwistingCocycle.homCochainsEquiv_symm_apply`: the two directions of the equivalence.
-* `TauCeti.TwistingCocycle.homCochainsEquiv_differential`: the equivalence carries the Hom-complex
-  differential to the twisted differential of `mᵀ`.
-* `TauCeti.TwistingCocycle.dgRightModuleHomComplexIso_hom_f_apply`,
-  `TauCeti.TwistingCocycle.dgRightModuleHomComplexIso_inv_f_apply`: the isomorphism of complexes
-  and its inverse in each degree.
+* {forward}`TauCeti.TwistingCocycle.homCochainsEquiv_apply`,
+  {forward}`TauCeti.TwistingCocycle.homCochainsEquiv_symm_apply`: the two directions of the
+  equivalence.
+* {forward}`TauCeti.TwistingCocycle.homCochainsEquiv_differential`: the equivalence carries the
+  Hom-complex differential to the twisted differential of $`m^T`.
+* {forward}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso_hom_f_apply`,
+  {forward}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso_inv_f_apply`: the isomorphism of
+  complexes and its inverse in each degree.
 
 ## Implementation notes
 
-The graded opposite of `A` carries two decompositions of its pieces, the one of its internal
-grading and the one of its graded-algebra structure `TauCeti.GradedOpposite.instGradedAlgebra`.
-They are equal, but not reducibly, and Hom complexes and twisted complexes over the graded opposite
-use the second. `TauCeti.GradedOpposite.leftToRight_gradedSMul_gradedRing` and
-`TauCeti.IsDGLeftModule.gradedOppositeRight_gradedRing` state the graded action and the right
+The graded opposite of $`A` carries two decompositions of its pieces, the one of its internal
+grading and the one of its graded-algebra structure
+{name}`TauCeti.GradedOpposite.instGradedAlgebra`. They are equal, but not reducibly, and Hom
+complexes and twisted complexes over the graded opposite use the second.
+{name}`TauCeti.GradedOpposite.leftToRight_gradedSMul_gradedRing` and
+{name}`TauCeti.IsDGLeftModule.gradedOppositeRight_gradedRing` state the graded action and the right
 module structure of a left module for that decomposition, and
-`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential_ofDecomposition` reads `K_m` through
-`TauCeti.InternalGrading.ofDecomposition`, so that the statements here elaborate with a single
-instance throughout.
+{name}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential_ofDecomposition` reads $`K_m`
+through {name}`TauCeti.InternalGrading.ofDecomposition`, so that the statements here elaborate with
+a single instance throughout.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3 and 9.
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
 -/
 
 public section
@@ -96,14 +104,14 @@ section Finite
 
 variable [Finite P]
 
-/-- The generator `x` lies in degree `-ind x` of the internal grading of `K_m`. -/
+/-- The generator {lean}`x` lies in degree {lean}`-ind x` of the internal grading of $`K_m`. -/
 private theorem single_one_mem_ofDecomposition (x : P) :
     Pi.single x (1 : A) ∈ (ofDecomposition (twistedTotalGrading G.piece ind)).piece (-ind x) := by
   rw [ofDecomposition_piece]
   exact single_one_mem_twistedTotalGrading x
 
-/-- A degree-`n` cochain out of `K_m` acts on an elementary tensor `a ⊗ x`, with `a` of degree
-`p`, by `(-1) ^ (p * n) • a • φ(x)`. -/
+/-- A degree-{lean}`n` cochain out of $`K_m` acts on an elementary tensor $`a \otimes x`, with
+{lean}`a` of degree {lean}`p`, by $`(-1)^{p \cdot n} \cdot a \cdot \varphi(x)`. -/
 private theorem map_single_of_mem (n : ℤ)
     (φ : letI := leftToRightModule G (ofDecomposition (twistedTotalGrading G.piece ind))
       letI := leftToRightModule G H
@@ -133,8 +141,8 @@ end Finite
 
 variable [Fintype P]
 
-/-- The `R`-linear map underlying the cochain of a function `f`:
-`k ↦ Σ_x (-1) ^ (ind x choose 2) • κ_n(k x) • f x`. -/
+/-- The {lean}`R`-linear map underlying the cochain of a function {lean}`f`:
+$`k \mapsto \Sigma_x (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \kappa_n(k(x)) \cdot f(x)`. -/
 private noncomputable def toCochainLinearMap (n : ℤ) (f : P → M) : (P → A) →ₗ[R] M where
   toFun k := ∑ x, (quadraticExponent (ind x)).negOnePow • (G.koszulTwist n (k x) • f x)
   map_add' k k' := by
@@ -157,8 +165,9 @@ private theorem toCochainLinearMap_single (n : ℤ) (f : P → M) (x : P) (a : A
     rw [Pi.single_eq_of_ne hy, map_zero, zero_smul, smul_zero]) (by simp), Pi.single_eq_same]
 
 omit [DecidableEq P] in
-/-- The cochain of a function `f` of total degree `n` commutes with the right action of the graded
-opposite: on homogeneous elements both sides are `a • b • f x` up to the same Koszul sign. -/
+/-- The cochain of a function {lean}`f` of total degree {lean}`n` commutes with the right action of
+the graded opposite: on homogeneous elements both sides are $`a \cdot b \cdot f x` up to the same
+Koszul sign. -/
 private theorem toCochainLinearMap_smul (n : ℤ) {f : P → M}
     (hf : f ∈ twistedTotalGrading H.piece (fun x ↦ -ind x) n)
     (s : (GradedOpposite G)ᵐᵒᵖ) (k : P → A) :
@@ -208,7 +217,7 @@ private theorem toCochainLinearMap_smul (n : ℤ) {f : P → M}
         ring
     simpa using LinearMap.congr_fun hlin k
 
-/-- The degree-`n` cochain `K_m → M` of a function `f` of total degree `n`. -/
+/-- The degree-{lean}`n` cochain $`K_m \to M` of a function {lean}`f` of total degree {lean}`n`. -/
 private noncomputable def toCochain (n : ℤ) (f : twistedTotalGrading H.piece (fun x ↦ -ind x) n) :
     letI := leftToRightModule G (ofDecomposition (twistedTotalGrading G.piece ind))
     letI := leftToRightModule G H
@@ -238,12 +247,13 @@ private theorem toCochain_single (n : ℤ) (f : twistedTotalGrading H.piece (fun
       (quadraticExponent (ind x)).negOnePow • (G.koszulTwist n a • (f : P → M) x) :=
   toCochainLinearMap_single n (f : P → M) x a
 
-/-- **Cochains out of `K_m` are the transposed twisted complex, degreewise.** A degree-`n`
-cochain `φ : K_m → M` of left modules, read as a map of right modules over the graded opposite,
-corresponds to the function `x ↦ (-1) ^ (ind x choose 2) • φ(x)` of total degree `n` for the
-grading `-ind` of the transpose `mᵀ`. The inverse sends `f` to the cochain
-`k ↦ Σ_x (-1) ^ (ind x choose 2) • κ_n(k x) • f x`
-(`TauCeti.TwistingCocycle.homCochainsEquiv_symm_apply`). -/
+/-- *Cochains out of $`K_m` are the transposed twisted complex, degreewise.* A degree-{lean}`n`
+cochain $`\varphi : K_m \to M` of left modules, read as a map of right modules over the graded
+opposite, corresponds to the function
+$`x \mapsto (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \varphi(x)` of total degree {lean}`n` for
+the grading {lean}`-ind` of the transpose $`m^T`. The inverse sends $`f` to the cochain
+$`k \mapsto \Sigma_x (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \kappa_n(k(x)) \cdot f(x)`
+({forward}`TauCeti.TwistingCocycle.homCochainsEquiv_symm_apply`). -/
 noncomputable def homCochainsEquiv (n : ℤ) :
     letI := leftToRightModule G (ofDecomposition (twistedTotalGrading G.piece ind))
     letI := leftToRightModule G H
@@ -278,8 +288,8 @@ noncomputable def homCochainsEquiv (n : ℤ) :
       rw [toCochain_single, koszulTwist_apply_of_mem_zero G SetLike.GradedOne.one_mem, one_smul,
         smul_smul, Int.units_mul_self, one_smul] }
 
-/-- `TauCeti.TwistingCocycle.homCochainsEquiv` evaluates a cochain on the generators, with the
-sign `(-1) ^ (ind x choose 2)`. -/
+/-- {name}`TauCeti.TwistingCocycle.homCochainsEquiv` evaluates a cochain on the generators, with the
+sign $`(-1)^{\binom{\operatorname{ind}(x)}{2}}`. -/
 @[simp]
 theorem homCochainsEquiv_apply (n : ℤ)
     (φ : letI := leftToRightModule G (ofDecomposition (twistedTotalGrading G.piece ind))
@@ -293,9 +303,10 @@ theorem homCochainsEquiv_apply (n : ℤ)
       (quadraticExponent (ind x)).negOnePow • φ.val (Pi.single x 1) :=
   (rfl)
 
-/-- The inverse of `TauCeti.TwistingCocycle.homCochainsEquiv` sends a function `f` of total degree
-`n` to the cochain `k ↦ Σ_x (-1) ^ (ind x choose 2) • κ_n(k x) • f x`, where the Koszul twist
-`κ_n` multiplies the degree-`p` part of `A` by `(-1) ^ (n * p)`. -/
+/-- The inverse of {name}`TauCeti.TwistingCocycle.homCochainsEquiv` sends a function {lean}`f` of
+total degree {lean}`n` to the cochain
+$`k \mapsto \Sigma_x (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \kappa_n(k(x)) \cdot f(x)`, where
+the Koszul twist $`\kappa_n` multiplies the degree-$`p` part of {lean}`A` by $`(-1)^{n \cdot p}`. -/
 @[simp]
 theorem homCochainsEquiv_symm_apply (n : ℤ) (f : twistedTotalGrading H.piece (fun x ↦ -ind x) n)
     (k : P → A) :
@@ -305,9 +316,10 @@ theorem homCochainsEquiv_symm_apply (n : ℤ) (f : twistedTotalGrading H.piece (
       ∑ x, (quadraticExponent (ind x)).negOnePow • (G.koszulTwist n (k x) • (f : P → M) x) :=
   (rfl)
 
-/-- **`TauCeti.TwistingCocycle.homCochainsEquiv` is a chain map**: it carries the differential of
-the Hom complex `Hom_A(K_m, M)`, the graded commutator `δφ = dM ∘ φ - (-1) ^ n φ ∘ d`, to the
-twisted differential of the transpose `mᵀ` with coefficients in `M`. -/
+/-- *{name}`TauCeti.TwistingCocycle.homCochainsEquiv` is a chain map*: it carries the differential
+of the Hom complex $`\operatorname{Hom}_A(K_m, M)`, the graded commutator
+$`\delta\varphi = dM \circ \varphi - (-1)^n \varphi \circ d`, to the twisted differential of the
+transpose $`m^T` with coefficients in {lean}`M`. -/
 theorem homCochainsEquiv_differential (m : TwistingCocycle G.piece d P ind) {dM : M →ₗ[R] M}
     (hM : IsDGLeftModule hA H.piece dM) (n : ℤ)
     (φ : letI := leftToRightModule G (ofDecomposition (twistedTotalGrading G.piece ind))
@@ -368,13 +380,14 @@ section Iso
 variable [Fintype P] {M : Type (max uA uM)} [AddCommGroup M] [Module R M] [Module A M]
   [IsScalarTower R A M] {H : InternalGrading R M ℤ} [SetLike.GradedSMul G.piece H.piece]
 
-/-- **The Hom complex `Hom_A(K_m, M)` is the transposed twisted complex.** For a twisting cocycle
-`m` and a differential graded left module `M` over `A`, the Hom complex from the semi-free left
-module `K_m` to `M`, both read as right modules over the graded opposite of `A`, is isomorphic as a
-cochain complex to the twisted complex of the transpose `mᵀ` with coefficients in `M`. In degree
-`n` a cochain `φ` goes to the function `x ↦ (-1) ^ (ind x choose 2) • φ(x)`
-(`TauCeti.TwistingCocycle.homCochainsEquiv`). The universe of `M` is at least that of `A`, so that
-the two complexes have their terms in one universe. -/
+/-- *The Hom complex $`\operatorname{Hom}_A(K_m, M)` is the transposed twisted complex.* For a
+twisting cocycle {name}`m` and a differential graded left module {lean}`M` over {lean}`A`, the Hom
+complex from the semi-free left module $`K_m` to {lean}`M`, both read as right modules over the
+graded opposite of {lean}`A`, is isomorphic as a cochain complex to the twisted complex of the
+transpose $`m^T` with coefficients in {lean}`M`. In degree $`n` a cochain $`\varphi` goes to the
+function $`x \mapsto (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \varphi(x)`
+({name}`TauCeti.TwistingCocycle.homCochainsEquiv`). The universe of {lean}`M` is at least that of
+{lean}`A`, so that the two complexes have their terms in one universe. -/
 noncomputable def dgRightModuleHomComplexIso (m : TwistingCocycle G.piece d P ind)
     {dM : M →ₗ[R] M} (hM : IsDGLeftModule hA H.piece dM) :
     letI := leftToRightModule G (ofDecomposition (twistedTotalGrading G.piece ind))
@@ -422,8 +435,9 @@ noncomputable def dgRightModuleHomComplexIso (m : TwistingCocycle G.piece d P in
       LinearEquiv.apply_symm_apply]
     exact (homCochainsEquiv_differential m hM n φ).symm
 
-/-- The isomorphism `TauCeti.TwistingCocycle.dgRightModuleHomComplexIso` sends a degree-`n`
-cochain `φ` to the function `x ↦ (-1) ^ (ind x choose 2) • φ(x)`. -/
+/-- The isomorphism {name}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso` sends a
+degree-{lean}`n` cochain {lean}`φ` to the function
+$`x \mapsto (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \varphi(x)`. -/
 @[simp↓]
 theorem dgRightModuleHomComplexIso_hom_f_apply (m : TwistingCocycle G.piece d P ind)
     {dM : M →ₗ[R] M} (hM : IsDGLeftModule hA H.piece dM) (n : ℤ)
@@ -460,9 +474,10 @@ theorem dgRightModuleHomComplexIso_hom_f_apply (m : TwistingCocycle G.piece d P 
           (homCochainsEquiv n φ)) : P → M) x = _
   rw [LinearEquiv.apply_symm_apply, homCochainsEquiv_apply]
 
-/-- The inverse of the isomorphism `TauCeti.TwistingCocycle.dgRightModuleHomComplexIso` sends a
-function `f` of total degree `n` to the cochain `k ↦ Σ_x (-1) ^ (ind x choose 2) • κ_n(k x) • f x`,
-where the Koszul twist `κ_n` multiplies the degree-`p` part of `A` by `(-1) ^ (n * p)`. -/
+/-- The inverse of the isomorphism {name}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso` sends
+a function {lean}`f` of total degree {lean}`n` to the cochain
+$`k \mapsto \Sigma_x (-1)^{\binom{\operatorname{ind}(x)}{2}} \cdot \kappa_n(k(x)) \cdot f(x)`, where
+the Koszul twist $`\kappa_n` multiplies the degree-$`p` part of {lean}`A` by $`(-1)^{n \cdot p}`. -/
 @[simp↓]
 theorem dgRightModuleHomComplexIso_inv_f_apply (m : TwistingCocycle G.piece d P ind)
     {dM : M →ₗ[R] M} (hM : IsDGLeftModule hA H.piece dM) (n : ℤ)

@@ -7,54 +7,62 @@ module
 
 public import TauCeti.Algebra.Homology.CochainComplex.NormalizedDecalage.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bockstein complex and the reduction of the normalized décalage
 
-Let `p` be a natural number and `M` a `ℤ`-graded cochain complex of abelian groups on whose terms
-multiplication by `p` is injective. The **Bockstein map** `β : Hⁿ(M / p) ⟶ Hⁿ⁺¹(M / p)` is the
-connecting map of the short exact sequence `0 ⟶ M / p ⟶ M / p² ⟶ M / p ⟶ 0`. On classes, if
-`d x = p y` in `M` then `β [x] = [y]`; since then `p d y = d d x = 0`, `y` is a cocycle of `M`,
-so `β ∘ β = 0`. The groups `Hⁿ(M / p)` with the differential `β` form the **Bockstein complex**
-`(H*(M / p), β)`.
+Let $`p` be a natural number and $`M` a $`\mathbb{Z}`-graded cochain complex of abelian groups on
+whose terms multiplication by $`p` is injective. The *Bockstein map*
+$`\beta : H^n(M / p) \longrightarrow H^{n+1}(M / p)` is the connecting map of the short exact
+sequence $`0 \longrightarrow M / p \longrightarrow M / p^2 \longrightarrow M / p \longrightarrow 0`.
+On classes, if $`d x = p y` in $`M` then $`\beta [x] = [y]`; since then $`p \, d y = d d x = 0`,
+$`y` is a cocycle of $`M`, so $`\beta \circ \beta = 0`. The groups $`H^n(M / p)` with the
+differential $`\beta` form the *Bockstein complex* $`(H\cdot(M / p), \beta)`.
 
-The normalized décalage `E_p(M)`, whose degree-`n` term is `{x ∈ Mⁿ | d x ∈ p Mⁿ⁺¹}` with
-differential `x ↦ d x / p`, recovers the Bockstein complex after reduction modulo `p`: sending `x`
-to the class of its reduction is a cochain map `E_p(M) / p ⟶ (H*(M / p), β)`, and it is a
-quasi-isomorphism, natural in `M`. So `E_p(M)`, whose terms are again `p`-torsion-free, has
-reduction modulo `p` quasi-isomorphic to the Bockstein complex of `M`.
+The normalized décalage $`E_p(M)`, whose degree-$`n` term is $`\{x \in M^n \mid d x \in p M^{n+1}\}`
+with differential $`x \mapsto d x / p`, recovers the Bockstein complex after reduction modulo $`p`:
+sending $`x` to the class of its reduction is a cochain map
+$`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)`, and it is a quasi-isomorphism, natural in
+$`M`. So $`E_p(M)`, whose terms are again $`p`-torsion-free, has reduction modulo $`p`
+quasi-isomorphic to the Bockstein complex of $`M`.
 
-This comparison is what makes décalage tractable modulo `p`. A cochain map between complexes with
-`p`-torsion-free terms that is a quasi-isomorphism modulo `p` induces an isomorphism of Bockstein
-complexes, hence remains a quasi-isomorphism modulo `p` after applying `E_p`. This is the step in
+This comparison is what makes décalage tractable modulo $`p`. A cochain map between complexes with
+$`p`-torsion-free terms that is a quasi-isomorphism modulo $`p` induces an isomorphism of Bockstein
+complexes, hence remains a quasi-isomorphism modulo $`p` after applying $`E_p`. This is the step in
 the Cartier criterion for the saturation of a Dieudonné complex (Bhatt–Lurie–Mathew, §2.4).
 
 ## Main definitions
 
-* `CochainComplex.bockstein`: the Bockstein map `β : Hⁿ(M / p) ⟶ Hⁿ⁺¹(M / p)`.
-* `CochainComplex.normalizedDecalageToCycles`: the map sending `x ∈ E_p(M)ⁿ` to the cocycle of
-  `M / p` given by its reduction.
-* `CochainComplex.bocksteinComplex`: the Bockstein complex `(H*(M / p), β)`.
-* `CochainComplex.bocksteinComplexMap`: the cochain map of Bockstein complexes induced by a cochain
-  map `M ⟶ N`.
-* `CochainComplex.toBocksteinComplex`: the cochain map `E_p(M) ⟶ (H*(M / p), β)`, `x ↦ [x]`.
-* `CochainComplex.quotSMulTopToBocksteinComplex`: the induced cochain map
-  `E_p(M) / p ⟶ (H*(M / p), β)`.
+* {forward}`CochainComplex.bockstein`: the Bockstein map
+  $`\beta : H^n(M / p) \longrightarrow H^{n+1}(M / p)`.
+* {forward}`CochainComplex.normalizedDecalageToCycles`: the map sending $`x \in E_p(M)^n` to the
+  cocycle of $`M / p` given by its reduction.
+* {forward}`CochainComplex.bocksteinComplex`: the Bockstein complex $`(H\cdot(M / p), \beta)`.
+* {forward}`CochainComplex.bocksteinComplexMap`: the cochain map of Bockstein complexes induced by a
+  cochain map $`M \longrightarrow N`.
+* {forward}`CochainComplex.toBocksteinComplex`: the cochain map
+  $`E_p(M) \longrightarrow (H\cdot(M / p), \beta)`, $`x \mapsto [x]`.
+* {forward}`CochainComplex.quotSMulTopToBocksteinComplex`: the induced cochain map
+  $`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)`.
 
 ## Main results
 
-* `CochainComplex.bockstein_homologyπ`: if `d x = p y`, then `β [x] = [y]`.
-* `CochainComplex.bockstein_comp_bockstein`: `β ∘ β = 0`.
-* `CochainComplex.homologyMap_comp_bockstein`: `β` is natural in `M`.
-* `CochainComplex.quasiIso_quotSMulTopToBocksteinComplex`: `E_p(M) / p ⟶ (H*(M / p), β)` is a
-  quasi-isomorphism.
-* `CochainComplex.quotSMulTopMap_comp_quotSMulTopToBocksteinComplex`: it is natural in `M`.
-* `CochainComplex.quasiIso_quotSMulTopMap_normalizedDecalageMap`: if `φ : M ⟶ N` is a
-  quasi-isomorphism modulo `p`, then so is `E_p(φ)`.
+* {forward}`CochainComplex.bockstein_homologyπ`: if $`d x = p y`, then $`\beta [x] = [y]`.
+* {forward}`CochainComplex.bockstein_comp_bockstein`: $`\beta \circ \beta = 0`.
+* {forward}`CochainComplex.homologyMap_comp_bockstein`: $`\beta` is natural in $`M`.
+* {forward}`CochainComplex.quasiIso_quotSMulTopToBocksteinComplex`:
+  $`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)` is a quasi-isomorphism.
+* {forward}`CochainComplex.quotSMulTopMap_comp_quotSMulTopToBocksteinComplex`: it is natural in
+  $`M`.
+* {forward}`CochainComplex.quasiIso_quotSMulTopMap_normalizedDecalageMap`: if
+  $`\varphi : M \longrightarrow N` is a quasi-isomorphism modulo $`p`, then so is $`E_p(\varphi)`.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Construction 2.4.4, Proposition 2.4.5 and Corollary 2.4.6.
 -/
 
@@ -71,15 +79,17 @@ variable {M : CochainComplex AddCommGrpCat.{u} ℤ} {p : ℕ} (hM : ∀ n, IsSMu
 section Bockstein
 
 variable (p) in
-/-- The **Bockstein map** `β : Hⁿ(M / p) ⟶ Hⁿ⁺¹(M / p)`, the connecting map of the short exact
-sequence `0 ⟶ M / p ⟶ M / p² ⟶ M / p ⟶ 0` whose maps are multiplication by `p` and the
-projection. -/
+/-- The *Bockstein map* $`\beta : H^n(M / p) \longrightarrow H^{n+1}(M / p)`, the connecting map of
+the short exact sequence
+$`0 \longrightarrow M / p \longrightarrow M / p^2 \longrightarrow M / p \longrightarrow 0` whose
+maps are multiplication by {lean}`p` and the projection. -/
 noncomputable def bockstein (n : ℤ) :
     (M.quotSMulTop p).homology n ⟶ (M.quotSMulTop p).homology (n + 1) :=
   (M.quotSMulTopShortComplex_shortExact (sq p).symm hM).δ n (n + 1) rfl
 
-/-- **The Bockstein map on classes.** If `x ∈ Mⁿ` and `y ∈ Mⁿ⁺¹` satisfy `d x = p y`, then the
-Bockstein map sends the class of the reduction of `x` to the class of the reduction of `y`. -/
+/-- *The Bockstein map on classes.* If $`x \in M^n` and $`y \in M^{n+1}` satisfy $`d x = p y`, then
+the Bockstein map sends the class of the reduction of {lean}`x` to the class of the reduction of
+{lean}`y`. -/
 lemma bockstein_homologyπ {n : ℤ} (z : (M.quotSMulTop p).cycles n) (x : M.X n)
     (hx : ((M.toQuotSMulTop p).f n).hom x = ((M.quotSMulTop p).iCycles n).hom z)
     (w : (M.quotSMulTop p).cycles (n + 1)) (y : M.X (n + 1))
@@ -96,8 +106,8 @@ lemma bockstein_homologyπ {n : ℤ} (z : (M.quotSMulTop p).cycles n) (x : M.X n
     exact h.trans (quotSMulTop_d_toQuotSMulTop_f_apply x).symm
 
 variable (p) in
-/-- An element `x` of the normalized décalage `E_p(M)ⁿ` reduces to a cocycle of `M / p`, since
-`d x ∈ p Mⁿ⁺¹`. -/
+/-- An element $`x` of the normalized décalage $`E_p(M)^n` reduces to a cocycle of $`M / p`, since
+$`d x \in p M^{n+1}`. -/
 noncomputable def normalizedDecalageToCycles (n : ℤ) :
     (M.normalizedDecalage p hM).X n ⟶ (M.quotSMulTop p).cycles n :=
   (M.quotSMulTop p).liftCycles
@@ -107,7 +117,8 @@ noncomputable def normalizedDecalageToCycles (n : ℤ) :
       obtain ⟨y, hy⟩ := (M.mem_decalageAddSubgroup_iff p).1 x.property
       simp [← hy])
 
-/-- The cocycle `normalizedDecalageToCycles p hM n x` of `M / p` is the reduction of `x`. -/
+/-- The cocycle {lean}`normalizedDecalageToCycles p hM n x` of $`M / p` is the reduction of
+{lean}`x`. -/
 @[simp]
 lemma iCycles_normalizedDecalageToCycles_apply {n : ℤ} (x : (M.normalizedDecalage p hM).X n) :
     ((M.quotSMulTop p).iCycles n).hom ((M.normalizedDecalageToCycles p hM n).hom x) =
@@ -116,7 +127,7 @@ lemma iCycles_normalizedDecalageToCycles_apply {n : ℤ} (x : (M.normalizedDecal
     liftCycles_i, AddCommGrpCat.hom_comp, AddCommGrpCat.hom_ofHom, AddMonoidHom.comp_apply,
     AddSubgroup.coe_subtype]
 
-/-- Every cocycle of `M / p` is the reduction of an element of `E_p(M)`. -/
+/-- Every cocycle of $`M / p` is the reduction of an element of $`E_p(M)`. -/
 lemma normalizedDecalageToCycles_surjective (n : ℤ) :
     Function.Surjective (M.normalizedDecalageToCycles p hM n).hom := by
   intro z
@@ -125,15 +136,15 @@ lemma normalizedDecalageToCycles_surjective (n : ℤ) :
   exact (M.quotSMulTop p).addCommGrpCat_iCycles_injective n
     ((M.iCycles_normalizedDecalageToCycles_apply hM _).trans hx)
 
-/-- The reductions modulo `p` are killed by `p`. -/
+/-- The reductions modulo {lean}`p` are killed by {lean}`p`. -/
 @[simp]
 lemma nsmul_normalizedDecalageToCycles_apply {n : ℤ} (x : (M.normalizedDecalage p hM).X n) :
     p • (M.normalizedDecalageToCycles p hM n).hom x = 0 :=
   (M.quotSMulTop p).addCommGrpCat_iCycles_injective n (by
     rw [map_nsmul, iCycles_normalizedDecalageToCycles_apply, smul_toQuotSMulTop_f_apply, map_zero])
 
-/-- **The Bockstein map on `E_p(M)`.** For `x ∈ E_p(M)ⁿ`, the Bockstein map sends the class of
-`x` modulo `p` to the class of `d x / p` modulo `p`. -/
+/-- *The Bockstein map on $`E_p(M)`.* For $`x \in E_p(M)^n`, the Bockstein map sends the class of
+{lean}`x` modulo {lean}`p` to the class of $`d x / p` modulo {lean}`p`. -/
 lemma bockstein_homologyπ_normalizedDecalageToCycles_apply {n : ℤ}
     (x : (M.normalizedDecalage p hM).X n) :
     (M.bockstein p hM n).hom (((M.quotSMulTop p).homologyπ n).hom
@@ -143,8 +154,8 @@ lemma bockstein_homologyπ_normalizedDecalageToCycles_apply {n : ℤ}
   M.bockstein_homologyπ hM _ x (M.iCycles_normalizedDecalageToCycles_apply hM x).symm _ _
     (M.iCycles_normalizedDecalageToCycles_apply hM _).symm (smul_decalageD hM n x).symm
 
-/-- **The Bockstein map squares to zero.** If `d x = p y`, then `p d y = d d x = 0`, so `y` is a
-cocycle of `M` and `β [y] = 0`. -/
+/-- *The Bockstein map squares to zero.* If $`d x = p y`, then $`p \, d y = d d x = 0`, so $`y` is a
+cocycle of {lean}`M` and $`\beta [y] = 0`. -/
 @[reassoc (attr := simp)]
 lemma bockstein_comp_bockstein (n : ℤ) :
     M.bockstein p hM n ≫ M.bockstein p hM (n + 1) = 0 := by
@@ -161,7 +172,7 @@ section Naturality
 
 variable {N : CochainComplex AddCommGrpCat.{u} ℤ} (hN : ∀ n, IsSMulRegular (N.X n) p)
 
-/-- The Bockstein map is natural in `M`. -/
+/-- The Bockstein map is natural in {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma homologyMap_comp_bockstein (φ : M ⟶ N) (n : ℤ) :
     homologyMap (quotSMulTopMap p φ) n ≫ N.bockstein p hN n =
@@ -170,7 +181,7 @@ lemma homologyMap_comp_bockstein (φ : M ⟶ N) (n : ℤ) :
     (M.quotSMulTopShortComplex_shortExact (sq p).symm hM)
     (N.quotSMulTopShortComplex_shortExact (sq p).symm hN) n (n + 1) rfl).symm
 
-/-- The reduction of elements of the normalized décalage is natural in `M`. -/
+/-- The reduction of elements of the normalized décalage is natural in {lean}`M`. -/
 @[reassoc]
 lemma normalizedDecalageToCycles_comp_cyclesMap (φ : M ⟶ N) (n : ℤ) :
     M.normalizedDecalageToCycles p hM n ≫ cyclesMap (quotSMulTopMap p φ) n =
@@ -189,7 +200,7 @@ end Bockstein
 section BocksteinComplex
 
 variable (M p) in
-/-- The **Bockstein complex** `(H*(M / p), β)`: the cohomology groups of `M / p`, with the
+/-- The *Bockstein complex* $`(H\cdot(M / p), \beta)`: the cohomology groups of $`M / p`, with the
 Bockstein map as differential. -/
 noncomputable abbrev bocksteinComplex : CochainComplex AddCommGrpCat.{u} ℤ :=
   CochainComplex.of (fun n ↦ (M.quotSMulTop p).homology n) (M.bockstein p hM)
@@ -201,8 +212,9 @@ lemma bocksteinComplex_d (n : ℤ) :
 
 variable {N : CochainComplex AddCommGrpCat.{u} ℤ} (hN : ∀ n, IsSMulRegular (N.X n) p)
 
-/-- The cochain map `(H*(M / p), β) ⟶ (H*(N / p), β)` induced by a cochain map `φ : M ⟶ N`: in
-degree `n` it is the map induced by `φ` on `Hⁿ(M / p)`. -/
+/-- The cochain map $`(H\cdot(M / p), \beta) \longrightarrow (H\cdot(N / p), \beta)` induced by a
+cochain map $`\varphi : M \longrightarrow N`: in degree $`n` it is the map induced by {lean}`φ` on
+$`H^n(M / p)`. -/
 noncomputable def bocksteinComplexMap (φ : M ⟶ N) :
     M.bocksteinComplex p hM ⟶ N.bocksteinComplex p hN :=
   CochainComplex.ofHom (fun n ↦ homologyMap (quotSMulTopMap p φ) n) fun n ↦ by
@@ -230,8 +242,9 @@ end BocksteinComplex
 
 section Comparison
 
-/-- The cochain map `E_p(M) ⟶ (H*(M / p), β)` sending `x ∈ E_p(M)ⁿ` to the class of its reduction
-in `Hⁿ(M / p)`. It is a cochain map because `β [x] = [d x / p]`. -/
+/-- The cochain map $`E_p(M) \longrightarrow (H\cdot(M / p), \beta)` sending $`x \in E_p(M)^n` to
+the class of its reduction in $`H^n(M / p)`. It is a cochain map because $`\beta [x] = [d x / p]`.
+-/
 noncomputable def toBocksteinComplex : M.normalizedDecalage p hM ⟶ M.bocksteinComplex p hM :=
   CochainComplex.ofHom
     (fun n ↦ M.normalizedDecalageToCycles p hM n ≫ (M.quotSMulTop p).homologyπ n) fun n ↦ by
@@ -246,9 +259,9 @@ lemma toBocksteinComplex_f_apply {n : ℤ} (x : (M.normalizedDecalage p hM).X n)
       ((M.quotSMulTop p).homologyπ n).hom ((M.normalizedDecalageToCycles p hM n).hom x) :=
   (rfl)
 
-/-- The cochain map `E_p(M) / p ⟶ (H*(M / p), β)` sending the class of `x ∈ E_p(M)ⁿ` to the class
-of its reduction in `Hⁿ(M / p)`. It is a quasi-isomorphism
-(`CochainComplex.quasiIso_quotSMulTopToBocksteinComplex`). -/
+/-- The cochain map $`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)` sending the class of
+$`x \in E_p(M)^n` to the class of its reduction in $`H^n(M / p)`. It is a quasi-isomorphism
+({forward}`CochainComplex.quasiIso_quotSMulTopToBocksteinComplex`). -/
 noncomputable def quotSMulTopToBocksteinComplex :
     (M.normalizedDecalage p hM).quotSMulTop p ⟶ M.bocksteinComplex p hM :=
   quotSMulTopDesc (M.toBocksteinComplex hM) fun n x ↦ by
@@ -267,26 +280,27 @@ lemma toQuotSMulTop_comp_quotSMulTopToBocksteinComplex :
       M.toBocksteinComplex hM :=
   toQuotSMulTop_comp_quotSMulTopDesc _ _
 
-/-- The element `p • w` of `E_p(M)ⁿ`, for any `w ∈ Mⁿ`. -/
+/-- The element $`p \cdot w` of $`E_p(M)^n`, for any $`w \in M^n`. -/
 private abbrev nsmulDecalage {n : ℤ} (w : M.X n) : M.decalageAddSubgroup p n :=
   ⟨p • w, M.nsmul_mem_decalageAddSubgroup p w⟩
 
-/-- The differential of `E_p(M)` sends `p • w` to `d w`. -/
+/-- The differential of $`E_p(M)` sends $`p \cdot w` to $`d w`. -/
 private lemma decalageD_nsmulDecalage {n : ℤ} (w : M.X n) :
     (decalageD hM n (nsmulDecalage w) : M.X (n + 1)) = (M.d n (n + 1)).hom w :=
   (decalageD_eq_iff hM).2 (map_nsmul _ p w).symm
 
-/-- The reduction of `p • w` is zero. -/
+/-- The reduction of $`p \cdot w` is zero. -/
 private lemma normalizedDecalageToCycles_nsmulDecalage {n : ℤ} (w : M.X n) :
     (M.normalizedDecalageToCycles p hM n).hom (nsmulDecalage w) = 0 :=
   (M.quotSMulTop p).addCommGrpCat_iCycles_injective n (by
     rw [iCycles_normalizedDecalageToCycles_apply, map_zero]
     exact (map_nsmul _ p w).trans (smul_toQuotSMulTop_f_apply w))
 
-/-- `E_p(M) / p ⟶ (H*(M / p), β)` is surjective on cohomology. A cocycle of the Bockstein complex
-is the class `[x]` of some `x ∈ E_p(M)ⁿ` with `β [x] = [d x / p] = 0`, so `d x / p = d w + p t`.
-Then `x - p w ∈ E_p(M)ⁿ` has the same reduction and `d_E (x - p w) = p t`, where `t` is a cocycle
-of `M`; so `x - p w` is a cocycle of `E_p(M) / p` lifting `[x]`. -/
+/-- $`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)` is surjective on cohomology. A cocycle of
+the Bockstein complex is the class $`[x]` of some $`x \in E_p(M)^n` with
+$`\beta [x] = [d x / p] = 0`, so $`d x / p = d w + p t`. Then $`x - p w \in E_p(M)^n` has the same
+reduction and $`d_E (x - p w) = p t`, where $`t` is a cocycle of {lean}`M`; so $`x - p w` is a
+cocycle of $`E_p(M) / p` lifting $`[x]`. -/
 private lemma surjective_homologyMap_quotSMulTopToBocksteinComplex (n : ℤ) :
     Function.Surjective (homologyMap (M.quotSMulTopToBocksteinComplex hM) n).hom := by
   set E := M.normalizedDecalage p hM
@@ -325,10 +339,11 @@ private lemma surjective_homologyMap_quotSMulTopToBocksteinComplex (n : ℤ) :
   rw [addCommGrpCat_iCycles_cyclesMap_apply, hc', quotSMulTopToBocksteinComplex_f_apply, ← hc,
     map_sub, normalizedDecalageToCycles_nsmulDecalage, sub_zero]
 
-/-- `E_p(M) / p ⟶ (H*(M / p), β)` is injective on cohomology. Let `x ∈ E_p(M)ⁿ⁺¹` represent a
-cocycle of `E_p(M) / p`, so `d x / p = p t`, whose image `[x]` is a Bockstein coboundary
-`β [u] = [d u / p]` with `u ∈ E_p(M)ⁿ`. Then `x = d u / p + d w + p s`, and `s ∈ E_p(M)ⁿ⁺¹`
-since `p d s = d x = p² t`; so `x ≡ d_E (u + p w)` modulo `p E_p(M)`. -/
+/-- $`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)` is injective on cohomology. Let
+$`x \in E_p(M)^{n+1}` represent a cocycle of $`E_p(M) / p`, so $`d x / p = p t`, whose image $`[x]`
+is a Bockstein coboundary $`\beta [u] = [d u / p]` with $`u \in E_p(M)^n`. Then
+$`x = d u / p + d w + p s`, and $`s \in E_p(M)^{n+1}` since $`p d s = d x = p^2 t`; so
+$`x \equiv d_E (u + p w)` modulo $`p E_p(M)`. -/
 private lemma injective_homologyMap_quotSMulTopToBocksteinComplex (n : ℤ) :
     Function.Injective (homologyMap (M.quotSMulTopToBocksteinComplex hM) (n + 1)).hom := by
   set E := M.normalizedDecalage p hM
@@ -372,9 +387,10 @@ private lemma injective_homologyMap_quotSMulTopToBocksteinComplex (n : ℤ) :
     decalageD_nsmulDecalage]
   abel
 
-/-- **The Bockstein comparison** (Bhatt–Lurie–Mathew, Proposition 2.4.5). For a cochain complex
-`M` with `p`-torsion-free terms, the map `E_p(M) / p ⟶ (H*(M / p), β)` sending the class of
-`x ∈ E_p(M)ⁿ` to the class of its reduction in `Hⁿ(M / p)` is a quasi-isomorphism. -/
+/-- *The Bockstein comparison* (Bhatt–Lurie–Mathew, Proposition 2.4.5). For a cochain complex
+{lean}`M` with {lean}`p`-torsion-free terms, the map
+$`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)` sending the class of $`x \in E_p(M)^n` to the
+class of its reduction in $`H^n(M / p)` is a quasi-isomorphism. -/
 instance quasiIso_quotSMulTopToBocksteinComplex :
     QuasiIso (M.quotSMulTopToBocksteinComplex hM) where
   quasiIsoAt n := by
@@ -385,7 +401,8 @@ instance quasiIso_quotSMulTopToBocksteinComplex :
 
 variable {N : CochainComplex AddCommGrpCat.{u} ℤ} (hN : ∀ n, IsSMulRegular (N.X n) p)
 
-/-- The Bockstein comparison `E_p(M) / p ⟶ (H*(M / p), β)` is natural in `M`. -/
+/-- The Bockstein comparison $`E_p(M) / p \longrightarrow (H\cdot(M / p), \beta)` is natural in
+{lean}`M`. -/
 @[reassoc]
 lemma quotSMulTopMap_comp_quotSMulTopToBocksteinComplex (φ : M ⟶ N) :
     quotSMulTopMap p (normalizedDecalageMap hM hN φ) ≫ N.quotSMulTopToBocksteinComplex hN =
@@ -401,8 +418,8 @@ lemma quotSMulTopMap_comp_quotSMulTopToBocksteinComplex (φ : M ⟶ N) :
   exact congrArg _ (ConcreteCategory.congr_hom
     (normalizedDecalageToCycles_comp_cyclesMap hM hN φ n) x).symm
 
-/-- A cochain map `φ : M ⟶ N` that induces an isomorphism `Hⁿ(M / p) ≅ Hⁿ(N / p)` in every degree
-induces an isomorphism of Bockstein complexes. -/
+/-- A cochain map $`\varphi : M \longrightarrow N` that induces an isomorphism
+$`H^n(M / p) \cong H^n(N / p)` in every degree induces an isomorphism of Bockstein complexes. -/
 instance isIso_bocksteinComplexMap (φ : M ⟶ N) [QuasiIso (quotSMulTopMap p φ)] :
     IsIso (bocksteinComplexMap hM hN φ) := by
   have (n : ℤ) : IsIso ((bocksteinComplexMap hM hN φ).f n) := by
@@ -410,10 +427,10 @@ instance isIso_bocksteinComplexMap (φ : M ⟶ N) [QuasiIso (quotSMulTopMap p φ
     infer_instance
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- **The normalized décalage preserves quasi-isomorphisms modulo `p`** (Bhatt–Lurie–Mathew,
-Corollary 2.4.6). If a cochain map `φ : M ⟶ N` between complexes with `p`-torsion-free terms
-induces a quasi-isomorphism `M / p ⟶ N / p`, then `E_p(φ)` induces a quasi-isomorphism
-`E_p(M) / p ⟶ E_p(N) / p`. -/
+/-- *The normalized décalage preserves quasi-isomorphisms modulo {lean}`p`* (Bhatt–Lurie–Mathew,
+Corollary 2.4.6). If a cochain map $`\varphi : M \longrightarrow N` between complexes with
+{lean}`p`-torsion-free terms induces a quasi-isomorphism $`M / p \longrightarrow N / p`, then
+$`E_p(\varphi)` induces a quasi-isomorphism $`E_p(M) / p \longrightarrow E_p(N) / p`. -/
 instance quasiIso_quotSMulTopMap_normalizedDecalageMap (φ : M ⟶ N)
     [QuasiIso (quotSMulTopMap p φ)] :
     QuasiIso (quotSMulTopMap p (normalizedDecalageMap hM hN φ)) := by

@@ -9,19 +9,21 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Homotopy
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick.Perturbation.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Homotopy equivalence with the transferred A-infinity structure
 
-A graded special contraction transfers an A-infinity structure together with an inclusion `I`
-and a projection `P`. Already `P I = id`; this file constructs the complementary homotopy
-`id ⇒ I P`. Its bar map is the perturbed tensor-trick homotopy `K - K X K`, and its linear
-component is the original contraction homotopy. Thus transfer gives a homotopy equivalence,
-not merely a pair of quasi-isomorphisms. The construction works over a commutative ring with
-an explicit graded contraction, without a field or splitting assumption.
+A graded special contraction transfers an A-infinity structure together with an inclusion $`I` and a
+projection $`P`. Already $`P I = \operatorname{id}`; this file constructs the complementary homotopy
+$`id \Rightarrow I P`. Its bar map is the perturbed tensor-trick homotopy $`K - K X K`, and its
+linear component is the original contraction homotopy. Thus transfer gives a homotopy equivalence,
+not merely a pair of quasi-isomorphisms. The construction works over a commutative ring with an
+explicit graded contraction, without a field or splitting assumption.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.7.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.7.
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
 -/
@@ -45,8 +47,8 @@ variable {R : Type uR} {A : Type uA} {H : Type uH} [CommRing R]
   (hproj : LinearMap.IsHomogeneous c.proj 𝒜.grading.piece GH.piece 0)
 
 /-- The homotopy from the identity of an A-infinity algebra to its transferred inclusion composed
-with its transferred projection. On bar constructions this is `K - K X K`, where `K` is the
-tensor-trick homotopy and `X` the perturbation operator. -/
+with its transferred projection. On bar constructions this is $`K - K X K`, where $`K` is the
+tensor-trick homotopy and $`X` the perturbation operator. -/
 noncomputable def transferHomotopy :
     AInfinityHom.Homotopy (AInfinityHom.id 𝒜)
       ((𝒜.transferInclusion c hh hincl hproj).comp (𝒜.transferProjection c hh hincl hproj)) where
@@ -93,7 +95,7 @@ noncomputable def transferHomotopy :
       barTensorTrick_incl, barTensorTrick_proj, barTensorTrick_homotopy,
       ← unaryBarDifferential_eq_gradedCoderiv, ← barDifferential_eq_unary_add_higher] using hc.symm
 
-/-- The bar homotopy of transfer is the perturbed tensor-trick homotopy `K - K X K`. -/
+/-- The bar homotopy of transfer is the perturbed tensor-trick homotopy $`K - K X K`. -/
 @[simp]
 theorem barHomotopy_transferHomotopy :
     (𝒜.transferHomotopy c hh hincl hproj).barHomotopy =
@@ -104,7 +106,7 @@ theorem barHomotopy_transferHomotopy :
   simp only [transferHomotopy, barTensorTrick_homotopy]
 
 /-- The Taylor components of the transfer homotopy are the letter projection of the perturbed
-tensor-trick homotopy `K - K X K`. -/
+tensor-trick homotopy $`K - K X K`. -/
 @[simp]
 theorem taylor_transferHomotopy :
     (𝒜.transferHomotopy c hh hincl hproj).taylor =

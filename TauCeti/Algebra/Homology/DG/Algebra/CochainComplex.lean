@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 
+set_option doc.verso true
+
 /-!
 # The cochain complex underlying a DG algebra
 
 The internal direct-sum grading of a DG algebra gives a cochain complex of modules: its
-term in degree `n` is the degree-`n` homogeneous submodule and its differential is the
+term in degree $`n` is the degree-$`n` homogeneous submodule and its differential is the
 restriction of the algebra differential. This connects DG algebras to Mathlib's complex
 and homology API.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -34,15 +36,16 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
 
 namespace IsDGAlgebra
 
-/-- The cochain complex underlying a DG algebra, with degree-`n` term `ULift (𝒜 n)`.
-The lift lets complexes of DG algebras in different carrier universes share a module category. -/
+/-- The cochain complex underlying a DG algebra, with degree-$`n` term
+$`\operatorname{ULift}(\mathcal{A}(n))`. The lift lets complexes of DG algebras in different carrier
+universes share a module category. -/
 noncomputable abbrev toCochainComplex (h : IsDGAlgebra 𝒜 dA) :
     CochainComplex (ModuleCat.{max uA uExtra} R) ℤ :=
   gradedCochainComplexLift.{uR, uA, uExtra} 𝒜 dA
     (LinearMap.isHomogeneous_def.mpr fun _ _ ha ↦ h.map_mem ha)
     fun _ x ↦ h.sq_zero x
 
-/-- The degree-`p` term of the cochain complex underlying a DG algebra. -/
+/-- The degree-{lean}`p` term of the cochain complex underlying a DG algebra. -/
 theorem toCochainComplex_X (h : IsDGAlgebra 𝒜 dA) (p : ℤ) :
     h.toCochainComplex.{uR, uA, uExtra}.X p = ModuleCat.of R (ULift.{uExtra} (𝒜 p)) :=
   gradedCochainComplexLift_X p

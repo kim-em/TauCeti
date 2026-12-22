@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Map
 public import TauCeti.LinearAlgebra.BilinearMap.IntLinear
 public import TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical quotients of the Ext-Euler pairing
@@ -19,45 +22,46 @@ applies the separate left and right numerical-quotient construction to it.
 The two subcategories are deliberately kept independent: the Ext-Euler pairing is generally
 nonsymmetric, so its left and right radicals can differ. The generic numerical-quotient API supplies
 the quotient maps, one-sided pairings, functoriality, and the nondegenerate pairing; this file adds
-the Ext-Euler names and the computation rules needed by its users. It also shows that the
-numerical Grothendieck groups are invariant under exact functors which are bijective on `Ext` and
-essentially surjective onto the target subcategories, even when the induced maps of exact
+the Ext-Euler names and the computation rules needed by its users. It also shows that the numerical
+Grothendieck groups are invariant under exact functors which are bijective on $`\operatorname{Ext}`
+and essentially surjective onto the target subcategories, even when the induced maps of exact
 Grothendieck groups are not injective.
 
 ## Main definitions
 
-* `TauCeti.extEulerBilinear`: the integer-bilinear form underlying the descended Ext-Euler
+* {forward}`TauCeti.extEulerBilinear`: the integer-bilinear form underlying the descended Ext-Euler
   pairing.
-* `TauCeti.ExtEulerLeftNumericalQuotient` and
-  `TauCeti.ExtEulerRightNumericalQuotient`: the two numerical Grothendieck groups.
-* `TauCeti.extEulerNumericalPairing`: the induced pairing between those two quotients.
-* `TauCeti.extEulerLeftNumericalEquiv` and `TauCeti.extEulerRightNumericalEquiv`: the
-  identifications of numerical Grothendieck groups induced by an exact functor which is bijective
-  on `Ext` and whose images exhaust the target subcategories up to isomorphism.
+* {forward}`TauCeti.ExtEulerLeftNumericalQuotient` and
+  {forward}`TauCeti.ExtEulerRightNumericalQuotient`: the two numerical Grothendieck groups.
+* {forward}`TauCeti.extEulerNumericalPairing`: the induced pairing between those two quotients.
+* {forward}`TauCeti.extEulerLeftNumericalEquiv` and {forward}`TauCeti.extEulerRightNumericalEquiv`:
+  the identifications of numerical Grothendieck groups induced by an exact functor which is
+  bijective on $`\operatorname{Ext}` and whose images exhaust the target subcategories up to
+  isomorphism.
 
 ## Main results
 
-* `TauCeti.mem_extEulerLeftRadical_iff` and
-  `TauCeti.mem_extEulerRightRadical_iff` characterize the two radicals using the Ext-Euler
+* {forward}`TauCeti.mem_extEulerLeftRadical_iff` and
+  {forward}`TauCeti.mem_extEulerRightRadical_iff` characterize the two radicals using the Ext-Euler
   pairing.
-* `TauCeti.extEulerLeftNumericalQuotientMk_injective_iff` and
-  `TauCeti.extEulerRightNumericalQuotientMk_injective_iff`: a numerical quotient map is injective
-  exactly when the Ext-Euler pairing is separating on that side, and
-  `TauCeti.extEulerLeftNumericalQuotientMk_bijective_of_isPerfPair` with its right analogue: both
-  maps are bijective when the Ext-Euler pairing is perfect.
-* `TauCeti.extEulerNumericalPairing_mk` computes the quotient pairing on representatives.
-* `TauCeti.extEulerNumericalPairing_unique` gives its universal characterization, and
-  `TauCeti.extEulerNumericalPairing_nondegenerate` records the resulting two-sided
+* {forward}`TauCeti.extEulerLeftNumericalQuotientMk_injective_iff` and
+  {forward}`TauCeti.extEulerRightNumericalQuotientMk_injective_iff`: a numerical quotient map is
+  injective exactly when the Ext-Euler pairing is separating on that side, and
+  {forward}`TauCeti.extEulerLeftNumericalQuotientMk_bijective_of_isPerfPair` with its right
+  analogue: both maps are bijective when the Ext-Euler pairing is perfect.
+* {forward}`TauCeti.extEulerNumericalPairing_mk` computes the quotient pairing on representatives.
+* {forward}`TauCeti.extEulerNumericalPairing_unique` gives its universal characterization, and
+  {forward}`TauCeti.extEulerNumericalPairing_nondegenerate` records the resulting two-sided
   nondegeneracy.
-* `TauCeti.extEulerNumericalPairing_equiv_equiv`: those identifications preserve the numerical
-  pairing.
+* {forward}`TauCeti.extEulerNumericalPairing_equiv_equiv`: those identifications preserve the
+  numerical pairing.
 
 The q-Euler counterpart is in
-`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Numerical`.
+{module -checked}`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Numerical`.
 
 ## References
 
-The Ext-Euler construction follows Weibel, *An Introduction to Homological Algebra*, Sections
+The Ext-Euler construction follows Weibel, _An Introduction to Homological Algebra_, Sections
 2.4--2.7, and its nonsymmetric numerical quotient follows Dancso--Licata, *Koszul algebras and
 flow lattices*, Section 3.1. No formalization is copied or vendored here; the two constructions
 are combined through the existing Tau Ceti APIs.
@@ -87,7 +91,7 @@ variable (hP : (ExactStructure.abelian C).IsExtensionClosed P)
   (h : IsEulerAdmissibleOn.{w} k P Q)
 
 /-- The ordinary Ext-Euler pairing on exact Grothendieck groups, regarded as a bilinear map over
-`ℤ` so that it can be fed to the numerical-quotient construction. -/
+$`\mathbb{Z}` so that it can be fed to the numerical-quotient construction. -/
 noncomputable def extEulerBilinear :
     ExactK0 ((ExactStructure.abelian C).fullSubcategory P hP) →ₗ[ℤ]
       ExactK0 ((ExactStructure.abelian C).fullSubcategory Q hQ) →ₗ[ℤ] ℤ :=
@@ -285,13 +289,13 @@ section Functoriality
 
 /-! ### Invariance under exact functors
 
-An exact functor `F : C ⥤ D` which carries `P` and `Q` into `P'` and `Q'` and is bijective on the
-`Ext` groups of every pair in `P × Q` intertwines the two Ext-Euler pairings
-(`TauCeti.extEulerPairing_map_map`). If moreover every object of `P'` and of `Q'` is isomorphic to
-the image of an object of `P`, respectively `Q`, then the induced maps of exact `K₀` are
-surjective, and the numerical Grothendieck groups on both sides are identified. The maps of exact
-`K₀` themselves need not be injective: bijectivity on `Ext` is only required between `P` and `Q`,
-so the restriction of `F` to `P` need not be fully faithful. -/
+An exact functor $`F \colon C \to D` which carries $`P` and $`Q` into $`P'` and $`Q'` and is
+bijective on the {name}`Ext` groups of every pair in $`P \times Q` intertwines the two Ext-Euler
+pairings ({name}`TauCeti.extEulerPairing_map_map`). If moreover every object of $`P'` and of $`Q'`
+is isomorphic to the image of an object of $`P`, respectively $`Q`, then the induced maps of exact
+$`K_0` are surjective, and the numerical Grothendieck groups on both sides are identified. The maps
+of exact $`K_0` themselves need not be injective: bijectivity on {name}`Ext` is only required
+between $`P` and $`Q`, so the restriction of $`F` to $`P` need not be fully faithful. -/
 
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [HasExt.{w'} D]
   [LocallySmall.{w'} D]
@@ -311,7 +315,7 @@ variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [HasExt.{w'} D
   (hF : ∀ ⦃X Y⦄, P X → Q Y → ∀ n, Function.Bijective (F.mapExtAddHom.{w, w'} X Y n))
   (hP'F : P' ≤ P.map F) (hQ'F : Q' ≤ Q.map F)
 
-/-- The `ℤ`-linear map of exact `K₀` induced by `F` on the left subcategories. -/
+/-- The $`\mathbb{Z}`-linear map of exact $`K_0` induced by {lean}`F` on the left subcategories. -/
 private noncomputable abbrev extEulerLeftK0Map :
     ExactK0 ((ExactStructure.abelian C).fullSubcategory P hP) →ₗ[ℤ]
       ExactK0 ((ExactStructure.abelian D).fullSubcategory P' hP') :=
@@ -319,7 +323,7 @@ private noncomputable abbrev extEulerLeftK0Map :
     ((ExactStructure.abelian C).isConflationExact_lift hP hP' F
       (ExactStructure.isConflationExact_abelian F) fun X ↦ hFP X.property)).toIntLinearMap
 
-/-- The `ℤ`-linear map of exact `K₀` induced by `F` on the right subcategories. -/
+/-- The $`\mathbb{Z}`-linear map of exact $`K_0` induced by {lean}`F` on the right subcategories. -/
 private noncomputable abbrev extEulerRightK0Map :
     ExactK0 ((ExactStructure.abelian C).fullSubcategory Q hQ) →ₗ[ℤ]
       ExactK0 ((ExactStructure.abelian D).fullSubcategory Q' hQ') :=
@@ -344,7 +348,7 @@ private theorem extEulerRightK0Map_surjective :
     (fun Y ↦ hFQ Y.property) hQ'F
 
 include hF in
-/-- The maps of exact `K₀` induced by `F` preserve the integer-bilinear Ext-Euler forms. -/
+/-- The maps of exact $`K_0` induced by {lean}`F` preserve the integer-bilinear Ext-Euler forms. -/
 private theorem extEulerBilinear_map_map
     (x : ExactK0 ((ExactStructure.abelian C).fullSubcategory P hP))
     (y : ExactK0 ((ExactStructure.abelian C).fullSubcategory Q hQ)) :
@@ -354,9 +358,9 @@ private theorem extEulerBilinear_map_map
   simp only [AddMonoidHom.coe_toIntLinearMap, extEulerBilinear_apply]
   exact extEulerPairing_map_map F hP hQ hP' hQ' h' hFP hFQ hF x y
 
-/-- **Invariance of the left numerical Grothendieck group.** An exact functor which is bijective
-on `Ext` between `P` and `Q`, and whose images of `P` and `Q` exhaust `P'` and `Q'` up to
-isomorphism, identifies the left Ext-Euler numerical quotients. -/
+/-- *Invariance of the left numerical Grothendieck group.* An exact functor which is bijective on
+{name}`Ext` between {lean}`P` and {lean}`Q`, and whose images of {lean}`P` and {lean}`Q` exhaust
+{lean}`P'` and {lean}`Q'` up to isomorphism, identifies the left Ext-Euler numerical quotients. -/
 noncomputable def extEulerLeftNumericalEquiv :
     ExtEulerLeftNumericalQuotient hP hQ h ≃ₗ[ℤ] ExtEulerLeftNumericalQuotient hP' hQ' h' :=
   leftNumericalEquiv (extEulerBilinear hP hQ h) (extEulerBilinear hP' hQ' h')
@@ -365,9 +369,9 @@ noncomputable def extEulerLeftNumericalEquiv :
     (extEulerRightK0Map_surjective F hQ hQ' hFQ hQ'F)
     (extEulerBilinear_map_map F hP hQ hP' hQ' h h' hFP hFQ hF)
 
-/-- **Invariance of the right numerical Grothendieck group.** An exact functor which is bijective
-on `Ext` between `P` and `Q`, and whose images of `P` and `Q` exhaust `P'` and `Q'` up to
-isomorphism, identifies the right Ext-Euler numerical quotients. -/
+/-- *Invariance of the right numerical Grothendieck group.* An exact functor which is bijective on
+{name}`Ext` between {lean}`P` and {lean}`Q`, and whose images of {lean}`P` and {lean}`Q` exhaust
+{lean}`P'` and {lean}`Q'` up to isomorphism, identifies the right Ext-Euler numerical quotients. -/
 noncomputable def extEulerRightNumericalEquiv :
     ExtEulerRightNumericalQuotient hP hQ h ≃ₗ[ℤ] ExtEulerRightNumericalQuotient hP' hQ' h' :=
   rightNumericalEquiv (extEulerBilinear hP hQ h) (extEulerBilinear hP' hQ' h')
@@ -376,8 +380,8 @@ noncomputable def extEulerRightNumericalEquiv :
     (extEulerRightK0Map_surjective F hQ hQ' hFQ hQ'F)
     (extEulerBilinear_map_map F hP hQ hP' hQ' h h' hFP hFQ hF)
 
-/-- The left numerical equivalence sends the class of `x` to the class of its image under the map
-of exact `K₀` induced by `F`. -/
+/-- The left numerical equivalence sends the class of {lean}`x` to the class of its image under the
+map of exact $`K_0` induced by {lean}`F`. -/
 @[simp]
 theorem extEulerLeftNumericalEquiv_mk
     (x : ExactK0 ((ExactStructure.abelian C).fullSubcategory P hP)) :
@@ -390,8 +394,8 @@ theorem extEulerLeftNumericalEquiv_mk
   rw [extEulerLeftNumericalEquiv, extEulerLeftNumericalQuotientMk,
     extEulerLeftNumericalQuotientMk, leftNumericalEquiv_mk, AddMonoidHom.coe_toIntLinearMap]
 
-/-- The right numerical equivalence sends the class of `y` to the class of its image under the map
-of exact `K₀` induced by `F`. -/
+/-- The right numerical equivalence sends the class of {lean}`y` to the class of its image under the
+map of exact $`K_0` induced by {lean}`F`. -/
 @[simp]
 theorem extEulerRightNumericalEquiv_mk
     (y : ExactK0 ((ExactStructure.abelian C).fullSubcategory Q hQ)) :
@@ -404,7 +408,7 @@ theorem extEulerRightNumericalEquiv_mk
   rw [extEulerRightNumericalEquiv, extEulerRightNumericalQuotientMk,
     extEulerRightNumericalQuotientMk, rightNumericalEquiv_mk, AddMonoidHom.coe_toIntLinearMap]
 
-/-- The two numerical equivalences induced by `F` preserve the Ext-Euler numerical pairing. -/
+/-- The two numerical equivalences induced by {lean}`F` preserve the Ext-Euler numerical pairing. -/
 theorem extEulerNumericalPairing_equiv_equiv
     (x : ExtEulerLeftNumericalQuotient hP hQ h) (y : ExtEulerRightNumericalQuotient hP hQ h) :
     extEulerNumericalPairing hP' hQ' h'

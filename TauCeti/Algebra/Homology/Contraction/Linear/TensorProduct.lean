@@ -8,42 +8,51 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring a contraction with a module carrying an operator
 
-Let `(i, p, h)` be a special contraction of a graded module `(M, d_M)` onto `(N, d_N)`, with `i`
-and `p` of degree zero and `h` of degree `-1`, and let `b` be any endomorphism of a module `C`.
-The tensor product of `(M, d_M)` with `(C, b)` carries the endomorphism
+Let $`(i, p, h)` be a special contraction of a graded module $`(M, d_M)` onto $`(N, d_N)`, with $`i`
+and $`p` of degree zero and $`h` of degree $`-1`, and let $`b` be any endomorphism of a module $`C`.
+The tensor product of $`(M, d_M)` with $`(C, b)` carries the endomorphism
 
-`d_M ⊗ 1 + (1 ⊗ b) ∘ (τ ⊗ 1)`,
+$`d_M \otimes 1 + (1 \otimes b) \circ (\tau \otimes 1)`,
 
-where `τ` is the Koszul twist of `M` (the sign `(-1)^{|x|}` on homogeneous `x`); when `d_M` has
-degree one and squares to zero and `b` squares to zero, this is the differential of the tensor
-product complex.  Then `(i ⊗ 1, p ⊗ 1, h ⊗ 1)` is a special contraction of `M ⊗ C` onto
-`N ⊗ C` for these endomorphisms (`TauCeti.LinearSpecialContraction.rTensor`).  The only sign to
-check is that `h`, having odd degree, anticommutes with `τ`, so the two cross terms
-`(τ h + h τ) ⊗ b` cancel.  No condition on `b` is needed.
+where $`\tau` is the Koszul twist of $`M` (the sign $`(-1)^{|x|}` on homogeneous $`x`); when $`d_M`
+has degree one and squares to zero and $`b` squares to zero, this is the differential of the tensor
+product complex. Then $`(i \otimes 1, p \otimes 1, h \otimes 1)` is a special contraction of
+$`M \otimes C` onto $`N \otimes C` for these endomorphisms
+({forward}`TauCeti.LinearSpecialContraction.rTensor`). The only sign to check is that $`h`, having
+odd degree, anticommutes with $`\tau`, so the two cross terms $`(\tau h + h \tau) \otimes b` cancel.
+No condition on $`b` is needed.
 
-On the other side, let `C` be graded with Koszul twist `τ` and let `b` have degree one.  Then
-`C ⊗ M` carries the endomorphism `b ⊗ 1 + τ ⊗ d_M`, and `(1 ⊗ i, 1 ⊗ p, τ ⊗ h)` is a special
-contraction of `C ⊗ M` onto `C ⊗ N` (`TauCeti.LinearSpecialContraction.lTensor`).  Here the sign
-sits on the homotopy, and the cross terms `(b τ + τ b) ⊗ h` cancel because `b` is odd; no
-grading on `M` is needed.
+On the other side, let $`C` be graded with Koszul twist $`\tau` and let $`b` have degree one. Then
+$`C \otimes M` carries the endomorphism $`b \otimes 1 + \tau \otimes d_M`, and
+$`(1 \otimes i, 1 \otimes p, \tau \otimes h)` is a special contraction of $`C \otimes M` onto
+$`C \otimes N` ({forward}`TauCeti.LinearSpecialContraction.lTensor`). Here the sign sits on the
+homotopy, and the cross terms $`(b \tau + \tau b) \otimes h` cancel because $`b` is odd; no grading
+on $`M` is needed.
 
-This is the input of homological transfer for right `A∞` modules, where `C` is the coaugmented
-bar construction of the algebra and `b` its bar differential: the higher module operations are
-then a perturbation of the tensored contraction.  For `A∞` bimodules the contraction is tensored
-with the bar constructions on both sides.
+This is the input of homological transfer for right $`A_\infty` modules, where $`C` is the
+coaugmented bar construction of the algebra and $`b` its bar differential: the higher module
+operations are then a perturbation of the tensored contraction. For $`A_\infty` bimodules the
+contraction is tensored with the bar constructions on both sides.
 
 ## Main definitions
 
-* `TauCeti.LinearContraction.rTensor`: the contraction `(i ⊗ 1, p ⊗ 1, h ⊗ 1)` without side
-  conditions, with homogeneity lemmas for its three maps.
-* `TauCeti.LinearSpecialContraction.rTensor`: the special contraction `(i ⊗ 1, p ⊗ 1, h ⊗ 1)`.
-* `TauCeti.LinearContraction.lTensor`: the contraction `(1 ⊗ i, 1 ⊗ p, τ ⊗ h)` without side
-  conditions, with homogeneity lemmas for its three maps.
-* `TauCeti.LinearSpecialContraction.lTensor`: the special contraction `(1 ⊗ i, 1 ⊗ p, τ ⊗ h)`.
+* {forward}`TauCeti.LinearContraction.rTensor`: the contraction
+  $`(i \otimes 1, p \otimes 1, h \otimes 1)` without side conditions, with homogeneity lemmas for
+  its three maps.
+* {forward}`TauCeti.LinearSpecialContraction.rTensor`: the special contraction
+  $`(i \otimes 1, p \otimes 1, h \otimes 1)`.
+* {forward}`TauCeti.LinearContraction.lTensor`: the contraction
+  $`(1 \otimes i, 1 \otimes p, \tau \otimes h)` without side conditions, with homogeneity lemmas for
+  its three maps.
+* {forward}`TauCeti.LinearSpecialContraction.lTensor`: the special contraction
+  $`(1 \otimes i, 1 \otimes p, \tau \otimes h)`.
 
 ## References
 
@@ -155,10 +164,11 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} {C : Type uC} [CommRing R]
   (hproj : LinearMap.IsHomogeneous c.proj GM.piece GN.piece 0)
   (b : Module.End R C)
 
-/-- **Tensoring a special contraction with a module carrying an operator.**  A special
-contraction `(i, p, h)` of `(M, d_M)` onto `(N, d_N)`, by maps of degrees `0`, `0` and `-1`,
-induces the special contraction `(i ⊗ 1, p ⊗ 1, h ⊗ 1)` of `M ⊗ C` onto `N ⊗ C` for the
-endomorphisms `d ⊗ 1 + (1 ⊗ b) ∘ (τ ⊗ 1)`, with `τ` the Koszul twists. -/
+/-- *Tensoring a special contraction with a module carrying an operator.* A special contraction
+$`(i, p, h)` of $`(M, d_M)` onto $`(N, d_N)`, by maps of degrees $`0`, $`0` and $`-1`, induces the
+special contraction $`(i \otimes 1, p \otimes 1, h \otimes 1)` of $`M \otimes C` onto $`N \otimes C`
+for the endomorphisms $`d \otimes 1 + (1 \otimes b) \circ (\tau \otimes 1)`, with $`\tau` the Koszul
+twists. -/
 noncomputable def rTensor :
     LinearSpecialContraction (dM.rTensor C + b.lTensor M ∘ₗ (GM.koszulTwist 1).rTensor C)
       (dN.rTensor C + b.lTensor N ∘ₗ (GN.koszulTwist 1).rTensor C) where
@@ -179,15 +189,15 @@ theorem toLinearContraction_rTensor :
     (c.rTensor hh hincl hproj b).toLinearContraction =
       c.toLinearContraction.rTensor GM GN b hh hincl hproj := (rfl)
 
-/-- The inclusion of the tensored contraction is `i ⊗ 1`. -/
+/-- The inclusion of the tensored contraction is $`i \otimes 1`. -/
 @[simp↓]
 theorem rTensor_incl : (c.rTensor hh hincl hproj b).incl = c.incl.rTensor C := (rfl)
 
-/-- The projection of the tensored contraction is `p ⊗ 1`. -/
+/-- The projection of the tensored contraction is $`p \otimes 1`. -/
 @[simp↓]
 theorem rTensor_proj : (c.rTensor hh hincl hproj b).proj = c.proj.rTensor C := (rfl)
 
-/-- The homotopy of the tensored contraction is `h ⊗ 1`. -/
+/-- The homotopy of the tensored contraction is $`h \otimes 1`. -/
 @[simp↓]
 theorem rTensor_homotopy : (c.rTensor hh hincl hproj b).homotopy = c.homotopy.rTensor C := (rfl)
 
@@ -204,9 +214,9 @@ variable {R : Type uR} [CommRing R]
   (hb : LinearMap.IsHomogeneous b K.piece K.piece 1) (c : LinearContraction dM dN)
 
 include hb in
-/-- Tensor a contraction on the left with a graded module carrying an operator `b` of degree one.
-The tensor endomorphisms are `b ⊗ 1 + τ ⊗ d`, with `τ` the Koszul twist of the left factor, and
-the homotopy `τ ⊗ h` carries the same sign. -/
+/-- Tensor a contraction on the left with a graded module carrying an operator {lean}`b` of degree
+one. The tensor endomorphisms are $`b \otimes 1 + \tau \otimes d`, with $`\tau` the Koszul twist of
+the left factor, and the homotopy $`\tau \otimes h` carries the same sign. -/
 noncomputable def lTensor :
     LinearContraction (b.rTensor M + TensorProduct.map (K.koszulTwist 1) dM)
       (b.rTensor N + TensorProduct.map (K.koszulTwist 1) dN) where
@@ -238,15 +248,15 @@ noncomputable def lTensor :
     rw [← TensorProduct.tmul_sub, ← hc, TensorProduct.tmul_add]
     abel
 
-/-- The inclusion of the left tensored contraction is `1 ⊗ i`. -/
+/-- The inclusion of the left tensored contraction is $`1 \otimes i`. -/
 @[simp]
 theorem lTensor_incl : (c.lTensor hb).incl = c.incl.lTensor C := (rfl)
 
-/-- The projection of the left tensored contraction is `1 ⊗ p`. -/
+/-- The projection of the left tensored contraction is $`1 \otimes p`. -/
 @[simp]
 theorem lTensor_proj : (c.lTensor hb).proj = c.proj.lTensor C := (rfl)
 
-/-- The homotopy of the left tensored contraction is `τ ⊗ h`. -/
+/-- The homotopy of the left tensored contraction is $`\tau \otimes h`. -/
 @[simp]
 theorem lTensor_homotopy :
     (c.lTensor hb).homotopy = TensorProduct.map (K.koszulTwist 1) c.homotopy := (rfl)
@@ -285,10 +295,11 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} {C : Type uC} [CommRing R]
   {K : InternalGrading R C ℤ} {b : Module.End R C}
   (hb : LinearMap.IsHomogeneous b K.piece K.piece 1)
 
-/-- **Tensoring a special contraction on the left with a complex.**  A special contraction
-`(i, p, h)` of `(M, d_M)` onto `(N, d_N)` induces the special contraction `(1 ⊗ i, 1 ⊗ p, τ ⊗ h)`
-of `C ⊗ M` onto `C ⊗ N` for the endomorphisms `b ⊗ 1 + τ ⊗ d`, where `b` has degree one and `τ`
-is the Koszul twist of `C`. -/
+/-- *Tensoring a special contraction on the left with a complex.* A special contraction $`(i, p, h)`
+of $`(M, d_M)` onto $`(N, d_N)` induces the special contraction
+$`(1 \otimes i, 1 \otimes p, \tau \otimes h)` of $`C \otimes M` onto $`C \otimes N` for the
+endomorphisms $`b \otimes 1 + \tau \otimes d`, where {lean}`b` has degree one and $`\tau` is the
+Koszul twist of {lean}`C`. -/
 noncomputable def lTensor :
     LinearSpecialContraction (b.rTensor M + TensorProduct.map (K.koszulTwist 1) dM)
       (b.rTensor N + TensorProduct.map (K.koszulTwist 1) dN) where
@@ -308,15 +319,15 @@ noncomputable def lTensor :
 theorem toLinearContraction_lTensor :
     (c.lTensor hb).toLinearContraction = c.toLinearContraction.lTensor hb := (rfl)
 
-/-- The inclusion of the left tensored contraction is `1 ⊗ i`. -/
+/-- The inclusion of the left tensored contraction is $`1 \otimes i`. -/
 @[simp↓]
 theorem lTensor_incl : (c.lTensor hb).incl = c.incl.lTensor C := (rfl)
 
-/-- The projection of the left tensored contraction is `1 ⊗ p`. -/
+/-- The projection of the left tensored contraction is $`1 \otimes p`. -/
 @[simp↓]
 theorem lTensor_proj : (c.lTensor hb).proj = c.proj.lTensor C := (rfl)
 
-/-- The homotopy of the left tensored contraction is `τ ⊗ h`. -/
+/-- The homotopy of the left tensored contraction is $`\tau \otimes h`. -/
 @[simp↓]
 theorem lTensor_homotopy :
     (c.lTensor hb).homotopy = TensorProduct.map (K.koszulTwist 1) c.homotopy := (rfl)

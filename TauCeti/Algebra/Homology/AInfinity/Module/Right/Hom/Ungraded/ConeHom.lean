@@ -6,56 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Ungraded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded mapping cones and homotopies from morphisms into mapping cones
 
-Over a ring of characteristic two, a homotopy `h` between morphisms `f` and `g` of ungraded `A∞`
-right modules from `M` to `M'` gives the morphism `(id, h)` from `M` into the mapping cone of
-`f + g` (`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`). This file proves the
-converse, for any module identified with that mapping cone: let `C` be an `A∞` module and
-`e : C ≃ M × M'` a linear equivalence carrying its operations to the block triangular form
+Over a ring of characteristic two, a homotopy $`h` between morphisms $`f` and $`g` of ungraded
+$`A_\infty` right modules from $`M` to $`M'` gives the morphism $`(\operatorname{id}, h)` from $`M`
+into the mapping cone of $`f + g`
+({name}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`). This file proves the converse,
+for any module identified with that mapping cone: let $`C` be an $`A_\infty` module and
+$`e : C \simeq M \times M'` a linear equivalence carrying its operations to the block triangular
+form
 
-`(m, m') ↦ (m_{n+1}(m, a…), m'_{n+1}(m', a…) + f_{n+1}(m, a…) + g_{n+1}(m, a…))`,
+$`(m, m') \mapsto (m_{n+1}(m, a\ldots), m'_{n+1}(m', a\ldots) + f_{n+1}(m, a\ldots) + g_{n+1}(m, a\ldots))`,
 
-and let `Φ` be a morphism from `M` to `C` whose first components, read through `e`, are those of
-the identity. Then the second components of `Φ` form a homotopy between `f` and `g`
-(`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.ofConeHom`). Its relation of length `n` is the
-second component of the relation of `Φ`, where the cone contributes `f_{n+1} + g_{n+1}` through
-the identity components.
+and let $`\Phi` be a morphism from $`M` to $`C` whose first components, read through $`e`, are those
+of the identity. Then the second components of $`\Phi` form a homotopy between $`f` and $`g`
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.ofConeHom`). Its relation of length $`n`
+is the second component of the relation of $`\Phi`, where the cone contributes $`f_{n+1} + g_{n+1}`
+through the identity components.
 
 This is how homotopies pass to constructions that are functorial in morphisms of modules: such a
-construction carries `(id, h)` to a morphism into its value on the mapping cone, and when that
-value is block triangular with off-diagonal part the sum of the images of `f` and `g`, the second
-components of the image are a homotopy between those images. The box tensor products of type `A`
-modules with type `DA` bimodules are an example
-(`TauCeti.LowDimTopology.Bordered.TypeA.BoxTypeDA.Hom`).
+construction carries $`(\operatorname{id}, h)` to a morphism into its value on the mapping cone, and
+when that value is block triangular with off-diagonal part the sum of the images of $`f` and $`g`,
+the second components of the image are a homotopy between those images. The box tensor products of
+type $`A` modules with type $`DA` bimodules are an example
+({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.BoxTypeDA.Hom`).
 
 The mapping cone of a morphism of bounded modules whose components vanish from some arity on is
-itself bounded (`TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_cone_act_eq_zero`), as
-such constructions require; so are the identity, sums and composites of bounded morphisms, and the
-morphism `(id, h)` of a homotopy whose components vanish from some arity on.
+itself bounded
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_cone_act_eq_zero`), as such
+constructions require; so are the identity, sums and composites of bounded morphisms, and the
+morphism $`(\operatorname{id}, h)` of a homotopy whose components vanish from some arity on.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.ofConeHom`: the homotopy given by a morphism
-  into a block triangular module.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.ofConeHom`: the homotopy given by a
+  morphism into a block triangular module.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_cone_act_eq_zero`: the mapping cone of
-  a bounded morphism of bounded modules is bounded.
-* `TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_add_map_eq_zero`,
-  `TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_comp_map_eq_zero` and
-  `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.exists_forall_ge_toConeHom_map_eq_zero`: the
-  sum and the composite of bounded morphisms, and the morphism `(id, h)` of a bounded homotopy, are
-  bounded.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_cone_act_eq_zero`: the mapping
+  cone of a bounded morphism of bounded modules is bounded.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_add_map_eq_zero`,
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.exists_forall_ge_comp_map_eq_zero` and
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.exists_forall_ge_toConeHom_map_eq_zero`:
+  the sum and the composite of bounded morphisms, and the morphism $`(\operatorname{id}, h)` of a
+  bounded homotopy, are bounded.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  §2.1 (morphisms of `A∞` modules over `𝔽₂` and their homotopies).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  §2.1 (morphisms of $`A_\infty` modules over $`\mathbb{F}_2` and their homotopies).
 -/
 
 public section
@@ -71,9 +77,9 @@ variable {R A M M' P : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup 
   {Mm : UngradedAInfinityRightModule d M} {Mm' : UngradedAInfinityRightModule d M'}
   {f g : UngradedAInfinityRightModuleHom Mm Mm'}
 
-/-- **The mapping cone of a bounded morphism is bounded.** If the operations of `M` and `M'` and
-the components of `f` vanish from some arity on, so do the operations of the mapping cone of `f`,
-so that it can be paired with structures needing bounded modules. -/
+/-- *The mapping cone of a bounded morphism is bounded.* If the operations of {lean}`M` and
+{lean}`M'` and the components of {lean}`f` vanish from some arity on, so do the operations of the
+mapping cone of {lean}`f`, so that it can be paired with structures needing bounded modules. -/
 theorem exists_forall_ge_cone_act_eq_zero (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0)
     (hM' : ∃ K, ∀ k, K ≤ k → Mm'.act k = 0) (hf : ∃ K, ∀ k, K ≤ k → f.map k = 0) :
     ∃ K, ∀ k, K ≤ k → f.cone.act k = 0 :=
@@ -83,18 +89,20 @@ theorem exists_forall_ge_cone_act_eq_zero (hM : ∃ K, ∀ k, K ≤ k → Mm.act
   ⟨max K (max K' L), fun k hk => f.cone_act_eq_zero (hK k (by omega)) (hK' k (by omega))
     (hL k (by omega))⟩
 
-/-- The component of `f + g` of a given arity vanishes when those of `f` and `g` do. -/
+/-- The component of $`f + g` of a given arity vanishes when those of {lean}`f` and {lean}`g` do. -/
 theorem add_map_eq_zero {n : ℕ} (hf : f.map n = 0) (hg : g.map n = 0) : (f + g).map n = 0 := by
   rw [add_map, hf, hg, add_zero]
 
-/-- If the components of `f` and of `g` vanish from some arity on, so do those of `f + g`. -/
+/-- If the components of {lean}`f` and of {lean}`g` vanish from some arity on, so do those of
+$`f + g`. -/
 theorem exists_forall_ge_add_map_eq_zero (hf : ∃ K, ∀ k, K ≤ k → f.map k = 0)
     (hg : ∃ K, ∀ k, K ≤ k → g.map k = 0) : ∃ K, ∀ k, K ≤ k → (f + g).map k = 0 :=
   let ⟨K, hK⟩ := hf
   let ⟨K', hK'⟩ := hg
   ⟨K + K', fun k hk => add_map_eq_zero (hK k (by omega)) (hK' k (by omega))⟩
 
-/-- If the components of `f` and of `g` vanish from some arity on, so do those of `g ∘ f`. -/
+/-- If the components of {lean}`f` and of {lean}`g` vanish from some arity on, so do those of
+$`g \circ f`. -/
 theorem exists_forall_ge_comp_map_eq_zero [CharP R 2] {M'' : Type*} [AddCommGroup M'']
     [Module R M''] {Mm'' : UngradedAInfinityRightModule d M''}
     {f : UngradedAInfinityRightModuleHom Mm Mm'} {g : UngradedAInfinityRightModuleHom Mm' Mm''}
@@ -110,27 +118,28 @@ theorem exists_forall_ge_id_map_eq_zero [CharP R 2] : ∃ K, ∀ k, K ≤ k → 
 
 namespace Homotopy
 
-/-- The component of the morphism `(id, H)` into the mapping cone of `f + g` with `n ≠ 0` inputs
-vanishes when the component of `H` with `n` inputs does. -/
+/-- The component of the morphism $`(\operatorname{id}, H)` into the mapping cone of $`f + g` with
+$`n \ne 0` inputs vanishes when the component of {lean}`H` with {lean}`n` inputs does. -/
 theorem toConeHom_map_eq_zero [CharP R 2] (H : Homotopy f g) {n : ℕ} (hn : n ≠ 0)
     (hH : H.map n = 0) : H.toConeHom.map n = 0 := by
   ext a m <;> simp [id_map_eq_zero hn, hH]
 
-/-- If the components of a homotopy `H` vanish from some arity on, so do those of the morphism
-`(id, H)` into the mapping cone of `f + g`. -/
+/-- If the components of a homotopy {lean}`H` vanish from some arity on, so do those of the morphism
+$`(\operatorname{id}, H)` into the mapping cone of $`f + g`. -/
 theorem exists_forall_ge_toConeHom_map_eq_zero [CharP R 2] (H : Homotopy f g)
     (hH : ∃ K, ∀ k, K ≤ k → H.map k = 0) : ∃ K, ∀ k, K ≤ k → H.toConeHom.map k = 0 :=
   let ⟨K, hK⟩ := hH
   ⟨K + 1, fun k hk => H.toConeHom_map_eq_zero (by omega) (hK k (by omega))⟩
 
-/-- **A morphism into a block triangular module gives a homotopy.** Over a ring of characteristic
-two, let `Cc` be an `A∞` module structure on `P`, and let `e : P ≃ₗ[R] M × M'` carry its operations
-to the block triangular form
-`(m, m') ↦ (m_{n+1}(m, a…), m'_{n+1}(m', a…) + f_{n+1}(m, a…) + g_{n+1}(m, a…))`. If `Φ` is a
-morphism from `M` to `Cc` whose first components through `e` are the components of the identity,
-then its second components through `e` form a homotopy between `f` and `g`. This is the converse of
-`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`, whose morphism has this form for the
-mapping cone of `f + g` and `e` the identity. -/
+/-- *A morphism into a block triangular module gives a homotopy.* Over a ring of characteristic two,
+let {lean}`Cc` be an $`A_\infty` module structure on {lean}`P`, and let {lean}`e : P ≃ₗ[R] M × M'`
+carry its operations to the block triangular form
+$`(m, m') \mapsto (m_{n+1}(m, a\ldots), m'_{n+1}(m', a\ldots) + f_{n+1}(m, a\ldots) + g_{n+1}(m, a\ldots))`.
+If {lean}`Φ` is a morphism from {lean}`M` to {lean}`Cc` whose first components through {lean}`e` are
+the components of the identity, then its second components through {lean}`e` form a homotopy between
+{lean}`f` and {lean}`g`. This is the converse of
+{name}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`, whose morphism has this form for
+the mapping cone of $`f + g` and {lean}`e` the identity. -/
 def ofConeHom [CharP R 2] (Cc : UngradedAInfinityRightModule d P) (e : P ≃ₗ[R] M × M')
     (he : ∀ n a p, e (Cc.act n a p) =
       (Mm.act n a (e p).1, Mm'.act n a (e p).2 + (f.map n a + g.map n a) (e p).1))

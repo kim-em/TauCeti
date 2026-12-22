@@ -13,65 +13,71 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Projective
 public import TauCeti.Algebra.DirectSum.Exact
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.ForgetGrading.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.ForgetGrading.ExtZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The natural comparison of graded and ungraded Ext
 
-Let `A` be a graded algebra over a field `k` and let `U` be the functor forgetting the grading of
-graded `A`-modules. Since `U` is exact and `U(Y{j})` is the underlying module of `Y`, every class
-in `Extⁿ(X, Y{j})` gives a class in `Extⁿ(U X, U Y)`. Summing over the internal degrees gives a
-`k`-linear map
+Let $`A` be a graded algebra over a field $`k` and let $`U` be the functor forgetting the grading of
+graded $`A`-modules. Since $`U` is exact and $`U(Y\{j\})` is the underlying module of $`Y`, every
+class in $`\operatorname{Ext}^n(X, Y\{j\})` gives a class in $`\operatorname{Ext}^n(U X, U Y)`.
+Summing over the internal degrees gives a $`k`-linear map
 
-```text
+```
 ⨁ j, Extⁿ(X, Y{j}) → Extⁿ(U X, U Y),
 ```
 
-`TauCeti.GradedModuleCat.gradedExtForget`. It is natural in both variables and commutes with the
-connecting maps of the long exact `Ext` sequences in both variables. In degree zero, when `𝒜` is
-a grading of `A` and `X` is finitely generated, it is the decomposition of an ungraded module map
-into its homogeneous parts, `TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv`.
+{forward}`TauCeti.GradedModuleCat.gradedExtForget`. It is natural in both variables and commutes
+with the connecting maps of the long exact $`\operatorname{Ext}` sequences in both variables. In
+degree zero, when $`\mathcal{A}` is a grading of $`A` and $`X` is finitely generated, it is the
+decomposition of an ungraded module map into its homogeneous parts,
+{name}`TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv`.
 
-If `A` is left Noetherian and `X` is finitely generated, the map is bijective in every degree.
-The proof shifts dimension along a finite graded free presentation `0 → K → F → X → 0`, whose
+If $`A` is left Noetherian and $`X` is finitely generated, the map is bijective in every degree. The
+proof shifts dimension along a finite graded free presentation $`0 \to K \to F \to X \to 0`, whose
 kernel is again finitely generated, using the five lemma on the two contravariant long exact
-`Ext` sequences. The resulting isomorphisms make `(U X, U Y)` a comparison pair in the sense of
-`TauCeti.IsGradedExtComparison`. For such a pair that is moreover graded Euler-admissible
-(`TauCeti.IsGradedEulerAdmissible`), the q-Euler characteristic therefore specializes at `q = 1`
-to the ordinary Ext-Euler characteristic.
+$`\operatorname{Ext}` sequences. The resulting isomorphisms make $`(U X, U Y)` a comparison pair in
+the sense of {name}`TauCeti.IsGradedExtComparison`. For such a pair that is moreover graded
+Euler-admissible ({name}`TauCeti.IsGradedEulerAdmissible`), the q-Euler characteristic therefore
+specializes at $`q = 1` to the ordinary Ext-Euler characteristic.
 
 ## Main definitions
 
-* `TauCeti.GradedModuleCat.gradedExtForgetComponent`: the map `Extⁿ(X, Y{j}) → Extⁿ(U X, U Y)`
-  in a single internal degree.
-* `TauCeti.GradedModuleCat.gradedExtForget`: their sum over all internal degrees.
-* `TauCeti.GradedModuleCat.gradedExtForgetEquiv`: the comparison as a linear equivalence, for a
-  finitely generated source over a left Noetherian graded algebra.
+* {forward}`TauCeti.GradedModuleCat.gradedExtForgetComponent`: the map
+  $`\operatorname{Ext}^n(X, Y\{j\}) \to \operatorname{Ext}^n(U X, U Y)` in a single internal degree.
+* {forward}`TauCeti.GradedModuleCat.gradedExtForget`: their sum over all internal degrees.
+* {forward}`TauCeti.GradedModuleCat.gradedExtForgetEquiv`: the comparison as a linear equivalence,
+  for a finitely generated source over a left Noetherian graded algebra.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.gradedExtForgetComponent_extClass_comp` and
-  `TauCeti.GradedModuleCat.gradedExtForgetComponent_comp_extClass`: compatibility with the
+* {forward}`TauCeti.GradedModuleCat.gradedExtForgetComponent_extClass_comp` and
+  {forward}`TauCeti.GradedModuleCat.gradedExtForgetComponent_comp_extClass`: compatibility with the
   connecting maps in the source and in the target.
-* `TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_precomp_mk₀`,
-  `TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_postcomp_mk₀`,
-  `TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_precomp_extClass` and
-  `TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_postcomp_extClass`: the same naturality and
-  connecting-map compatibilities for the whole direct-sum comparison.
-* `TauCeti.GradedModuleCat.gradedExtForget_zero`: in degree zero the comparison is the
+* {forward}`TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_precomp_mk₀`,
+  {forward}`TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_postcomp_mk₀`,
+  {forward}`TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_precomp_extClass` and
+  {forward}`TauCeti.GradedModuleCat.gradedExtForget_comp_lmap_postcomp_extClass`: the same
+  naturality and connecting-map compatibilities for the whole direct-sum comparison.
+* {forward}`TauCeti.GradedModuleCat.gradedExtForget_zero`: in degree zero the comparison is the
   homogeneous decomposition of module maps.
-* `TauCeti.GradedModuleCat.gradedExtForget_bijective`: the comparison is bijective for a finitely
-  generated source over a left Noetherian graded algebra.
-* `TauCeti.GradedModuleCat.isGradedExtComparison_toModuleCat`: such a pair of graded modules is a
-  graded `Ext` comparison pair with its underlying modules.
+* {forward}`TauCeti.GradedModuleCat.gradedExtForget_bijective`: the comparison is bijective for a
+  finitely generated source over a left Noetherian graded algebra.
+* {forward}`TauCeti.GradedModuleCat.isGradedExtComparison_toModuleCat`: such a pair of graded
+  modules is a graded $`\operatorname{Ext}` comparison pair with its underlying modules.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
-  1836, Springer (2004), Section 2.4, for graded `Hom` and `Ext` of a finitely generated module
-  over a Noetherian graded ring and their agreement with the ungraded groups.
-* The dimension-shifting proof of `TauCeti.GradedModuleCat.gradedExtForget_bijective` follows
-  Mathlib's `CategoryTheory.Functor.mapExt_bijective_of_preservesProjectiveObjects`
-  (`Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective`), adapted from a single fully
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics 1836,
+  Springer (2004), Section 2.4, for graded $`\operatorname{Hom}` and $`\operatorname{Ext}` of a
+  finitely generated module over a Noetherian graded ring and their agreement with the ungraded
+  groups.
+* The dimension-shifting proof of {forward}`TauCeti.GradedModuleCat.gradedExtForget_bijective`
+  follows Mathlib's
+  {name (scope := "Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective")}`CategoryTheory.Functor.mapExt_bijective_of_preservesProjectiveObjects`
+  ({module}`Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective`), adapted from a single fully
   faithful functor to a direct sum over internal degrees, and from an arbitrary projective
   presentation to a finite graded free one so that the kernel stays finitely generated.
 -/
@@ -93,17 +99,17 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
 
 variable [HasExt.{w} (GradedModuleCat.{uA} 𝒜)] [HasExt.{w'} (ModuleCat.{uA} A)]
 
-/-- The map from graded `Ext` in a single internal degree `j` to ungraded `Ext`: forget the
-grading of a class in `Extⁿ(X, Y{j})` and identify the underlying module of `Y{j}` with that
-of `Y`. -/
+/-- The map from graded {name}`Ext` in a single internal degree {lean}`j` to ungraded {name}`Ext`:
+forget the grading of a class in $`\operatorname{Ext}^n(X, Y\{j\})` and identify the underlying
+module of $`Y\{j\}` with that of {lean}`Y`. -/
 def gradedExtForgetComponent (X Y : GradedModuleCat.{uA} 𝒜) (n : ℕ) (j : ℤ) :
     GradedExt.{w} (shift 𝒜) X Y n j →ₗ[k]
       Ext.{w'} (toModuleCat.obj X) (toModuleCat.obj Y) n :=
   (Ext.mk₀ ((shiftPowCompToModuleCatIso 𝒜 j).hom.app Y)).postcompOfLinear k _ (add_zero n) ∘ₗ
     toModuleCat.mapExtLinearMap k X _ n
 
-/-- The value of `gradedExtForgetComponent`: apply the forgetful functor, then compose with the
-identification of `U(Y{j})` with `U Y`. -/
+/-- The value of {name}`gradedExtForgetComponent`: apply the forgetful functor, then compose with
+the identification of $`U(Y\{j\})` with $`U Y`. -/
 theorem gradedExtForgetComponent_apply (X Y : GradedModuleCat.{uA} 𝒜) (n : ℕ) (j : ℤ)
     (x : GradedExt.{w} (shift 𝒜) X Y n j) :
     gradedExtForgetComponent 𝒜 X Y n j x =
@@ -111,14 +117,15 @@ theorem gradedExtForgetComponent_apply (X Y : GradedModuleCat.{uA} 𝒜) (n : �
         (Ext.mk₀ ((shiftPowCompToModuleCatIso 𝒜 j).hom.app Y)) (add_zero n) := by
   simp [gradedExtForgetComponent, Functor.mapExtLinearMap_apply]
 
-/-- **The natural comparison of graded and ungraded `Ext`.** The sum over all internal degrees
-`j` of the maps `Extⁿ(X, Y{j}) → Extⁿ(X, Y)` forgetting the grading. -/
+/-- *The natural comparison of graded and ungraded {name}`Ext`.* The sum over all internal degrees
+$`j` of the maps $`\operatorname{Ext}^n(X, Y\{j\}) \to \operatorname{Ext}^n(X, Y)` forgetting the
+grading. -/
 def gradedExtForget (X Y : GradedModuleCat.{uA} 𝒜) (n : ℕ) :
     (⨁ j : ℤ, GradedExt.{w} (shift 𝒜) X Y n j) →ₗ[k]
       Ext.{w'} (toModuleCat.obj X) (toModuleCat.obj Y) n :=
   DirectSum.toModule k ℤ _ (gradedExtForgetComponent 𝒜 X Y n)
 
-/-- On a single internal degree, `gradedExtForget` is `gradedExtForgetComponent`. -/
+/-- On a single internal degree, {name}`gradedExtForget` is {name}`gradedExtForgetComponent`. -/
 @[simp]
 theorem gradedExtForget_of (X Y : GradedModuleCat.{uA} 𝒜) (n : ℕ) (j : ℤ)
     (x : GradedExt.{w} (shift 𝒜) X Y n j) :
@@ -152,10 +159,10 @@ theorem gradedExtForgetComponent_comp_mk₀ {X Y Y' : GradedModuleCat.{uA} 𝒜}
   congr 2
   exact (shiftPowCompToModuleCatIso 𝒜 j).hom.naturality g
 
-/-- **The comparison commutes with the connecting maps in the source.** For a short exact
-sequence `0 → S₁ → S₂ → S₃ → 0` of graded modules, the connecting map
-`Extⁿ(S₁, Y{j}) → Extⁿ⁺¹(S₃, Y{j})` corresponds to the connecting map of the underlying short
-exact sequence of modules. -/
+/-- *The comparison commutes with the connecting maps in the source.* For a short exact sequence
+$`0 \to S_1 \to S_2 \to S_3 \to 0` of graded modules, the connecting map
+$`\operatorname{Ext}^n(S_1, Y\{j\}) \to \operatorname{Ext}^{n+1}(S_3, Y\{j\})` corresponds to the
+connecting map of the underlying short exact sequence of modules. -/
 theorem gradedExtForgetComponent_extClass_comp {S : ShortComplex (GradedModuleCat.{uA} 𝒜)}
     (hS : S.ShortExact) (Y : GradedModuleCat.{uA} 𝒜) {n m : ℕ} (h : 1 + n = m) {j : ℤ}
     (x : GradedExt.{w} (shift 𝒜) S.X₁ Y n j) :
@@ -166,10 +173,10 @@ theorem gradedExtForgetComponent_extClass_comp {S : ShortComplex (GradedModuleCa
     Ext.mapExactFunctor_extClass]
   exact Ext.comp_assoc_of_third_deg_zero _ _ _ _
 
-/-- **The comparison commutes with the connecting maps in the target.** For a short exact
-sequence `0 → S₁ → S₂ → S₃ → 0` of graded modules, the connecting map
-`Extⁿ(X, S₃{j}) → Extⁿ⁺¹(X, S₁{j})` of the shifted sequence corresponds to the connecting map of
-the underlying short exact sequence of modules. -/
+/-- *The comparison commutes with the connecting maps in the target.* For a short exact sequence
+$`0 \to S_1 \to S_2 \to S_3 \to 0` of graded modules, the connecting map
+$`\operatorname{Ext}^n(X, S_3\{j\}) \to \operatorname{Ext}^{n+1}(X, S_1\{j\})` of the shifted
+sequence corresponds to the connecting map of the underlying short exact sequence of modules. -/
 theorem gradedExtForgetComponent_comp_extClass {S : ShortComplex (GradedModuleCat.{uA} 𝒜)}
     (hS : S.ShortExact) (X : GradedModuleCat.{uA} 𝒜) {n m : ℕ} (h : n + 1 = m) {j : ℤ}
     (x : GradedExt.{w} (shift 𝒜) X S.X₃ n j) :
@@ -264,10 +271,11 @@ theorem gradedExtForget_comp_lmap_postcomp_extClass {S : ShortComplex (GradedMod
     coe_postcompOfLinear]
   exact gradedExtForgetComponent_comp_extClass hS X rfl x
 
-/-- **Graded and ungraded `Ext` agree after summing over internal degrees.** Over a left
-Noetherian graded algebra, for a finitely generated graded module `X` and any graded module `Y`,
-the comparison `⨁ⱼ Extⁿ(X, Y{j}) → Extⁿ(X, Y)` forgetting the grading is bijective in every
-cohomological degree. -/
+/-- *Graded and ungraded {name}`Ext` agree after summing over internal degrees.* Over a left
+Noetherian graded algebra, for a finitely generated graded module {lean}`X` and any graded module
+{lean}`Y`, the comparison
+$`\bigoplus_j \operatorname{Ext}^n(X, Y\{j\}) \to \operatorname{Ext}^n(X, Y)` forgetting the grading
+is bijective in every cohomological degree. -/
 theorem gradedExtForget_bijective [GradedAlgebra 𝒜] [IsNoetherianRing A]
     (X Y : GradedModuleCat.{uA} 𝒜) [Module.Finite A X] (n : ℕ) :
     Function.Bijective (gradedExtForget 𝒜 X Y n) := by
@@ -310,9 +318,10 @@ theorem gradedExtForget_bijective [GradedAlgebra 𝒜] [IsNoetherianRing A]
       (fun x₃ ↦ Ext.contravariant_sequence_exact₃ hS' _ x₃
           (Ext.subsingleton_of_projective _ _ _ |>.elim _ _) (add_comm 1 n))
 
-/-- **The natural comparison of graded and ungraded `Ext`**, as a linear equivalence: over a
-left Noetherian graded algebra, for a finitely generated graded module `X`, the direct sum over
-all internal degrees of `Extⁿ(X, Y{j})` is `Extⁿ(X, Y)` of the underlying modules. -/
+/-- *The natural comparison of graded and ungraded {name}`Ext`*, as a linear equivalence: over a
+left Noetherian graded algebra, for a finitely generated graded module {lean}`X`, the direct sum
+over all internal degrees of $`\operatorname{Ext}^n(X, Y\{j\})` is $`\operatorname{Ext}^n(X, Y)` of
+the underlying modules. -/
 def gradedExtForgetEquiv [GradedAlgebra 𝒜] [IsNoetherianRing A]
     (X Y : GradedModuleCat.{uA} 𝒜) [Module.Finite A X] (n : ℕ) :
     (⨁ j : ℤ, GradedExt.{w} (shift 𝒜) X Y n j) ≃ₗ[k]
@@ -327,7 +336,7 @@ theorem gradedExtForgetEquiv_apply [GradedAlgebra 𝒜] [IsNoetherianRing A]
   simp [gradedExtForgetEquiv]
 
 /-- Over a left Noetherian graded algebra, a finitely generated graded module and any graded
-module form a graded `Ext` comparison pair with their underlying modules. -/
+module form a graded {name}`Ext` comparison pair with their underlying modules. -/
 theorem isGradedExtComparison_toModuleCat [GradedAlgebra 𝒜] [IsNoetherianRing A]
     (X Y : GradedModuleCat.{uA} 𝒜) [Module.Finite A X] :
     IsGradedExtComparison.{w, w'} k (shift 𝒜) X Y (toModuleCat.obj X) (toModuleCat.obj Y) :=

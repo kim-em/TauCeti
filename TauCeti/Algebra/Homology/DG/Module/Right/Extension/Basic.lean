@@ -8,33 +8,38 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.OfHom
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for differential graded right modules
 
-A morphism `f : A ⟶ B` of differential graded algebras turns every right DG `A`-module `M` into
-the right DG `B`-module `M ⊗_A B`.  Here `B` is the DG `(A, B)`-bimodule
-`TauCeti.Bimodule f.toGradedAlgHom.toAlgHom`, on which `A` acts on the left
-through `f`. The tensor product is the ordinary balanced tensor product. Its grading is
-the total grading
-`|m ⊗ b| = |m| + |b|`, its differential is
-`d(m ⊗ b) = dM(m) ⊗ b + (-1)^|m| m ⊗ dB(b)`, and `B` acts by `(m ⊗ b) b' = m ⊗ b b'`.
+A morphism $`f : A \longrightarrow B` of differential graded algebras turns every right DG
+$`A`-module $`M` into the right DG $`B`-module $`M \otimes_A B`. Here $`B` is the DG
+$`(A, B)`-bimodule {name}`TauCeti.Bimodule` of the algebra map
+{name}`GradedAlgHom.toAlgHom` of {name}`TauCeti.DGAlgHom.toGradedAlgHom` $`f`, on which $`A` acts
+on the left through $`f`. The tensor product is the ordinary balanced tensor product. Its grading
+is the total grading $`|m \otimes b| = |m| + |b|`, its differential is
+$`d(m \otimes b) = d_M(m) \otimes b + (-1)^{|m|} m \otimes d_B(b)`, and $`B` acts by
+$`(m \otimes b) b' = m \otimes b b'`.
 
-A morphism of right DG `A`-modules `g` induces the morphism `g ⊗ 1` of extensions, and this
+A morphism of right DG $`A`-modules $`g` induces the morphism $`g \otimes 1` of extensions, and this
 preserves identities and composition.  Extension of scalars is underived: no flatness or
 cofibrancy hypothesis is needed.
 
 ## Main definitions
 
-* `TauCeti.DGRightModule.ExtendScalars`: the carrier `M ⊗_A B` of the extended module.
-* `TauCeti.IsDGRightModule.extendScalarsGrading`: its total grading.
-* `TauCeti.IsDGRightModule.extendScalarsDifferential`: its tensor differential.
-* `TauCeti.IsDGRightModule.extendScalars`: the extended right DG `B`-module.
-* `TauCeti.DGRightModuleHom.extendScalars`: extension of a morphism of right DG modules.
+* {forward}`TauCeti.DGRightModule.ExtendScalars`: the carrier $`M \otimes_A B` of the extended
+  module.
+* {forward}`TauCeti.IsDGRightModule.extendScalarsGrading`: its total grading.
+* {forward}`TauCeti.IsDGRightModule.extendScalarsDifferential`: its tensor differential.
+* {forward}`TauCeti.IsDGRightModule.extendScalars`: the extended right DG $`B`-module.
+* {forward}`TauCeti.DGRightModuleHom.extendScalars`: extension of a morphism of right DG modules.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -54,9 +59,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 namespace DGRightModule
 
-/-- The carrier `M ⊗_A B` of the extension of scalars of a right `A`-module `M` along a DG
-algebra morphism `f : A ⟶ B`: the balanced tensor product of `M` with the codomain bimodule
-of `f`. -/
+/-- The carrier $`M \otimes_A B` of the extension of scalars of a right {lean}`A`-module {lean}`M`
+along a DG algebra morphism $`f : A \longrightarrow B`: the balanced tensor product of {lean}`M`
+with the codomain bimodule of {lean}`f`. -/
 abbrev ExtendScalars (f : DGAlgHom hA hB) (M : Type uM)
     [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M] : Type (max uM uB) :=
   BalancedTensorProduct R A M (Bimodule f.toGradedAlgHom.toAlgHom)
@@ -66,7 +71,7 @@ namespace ExtendScalars
 variable (f : DGAlgHom hA hB) (M : Type uM)
   [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
 
-/-- The right `B`-action on `M ⊗_A B`, by right multiplication on the second factor. -/
+/-- The right {lean}`B`-action on $`M \otimes_A B`, by right multiplication on the second factor. -/
 noncomputable instance : Module Bᵐᵒᵖ (ExtendScalars f M) :=
   BalancedTensorProduct.rightModule (k := R) (A := A) (M := M)
     (N := Bimodule f.toGradedAlgHom.toAlgHom) Bᵐᵒᵖ
@@ -90,8 +95,8 @@ variable {M : Type uM} [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
 
 variable (f : DGAlgHom hA hB)
 
-/-- The grading of the extended module `M ⊗_A B`: the total grading of the balanced tensor
-product, with `|m ⊗ b| = |m| + |b|`. -/
+/-- The grading of the extended module $`M \otimes_A B`: the total grading of the balanced tensor
+product, with $`|m \otimes b| = |m| + |b|`. -/
 noncomputable def extendScalarsGrading (q : ℤ) :
     Submodule R (DGRightModule.ExtendScalars f M) :=
   (BalancedTensorProduct.grading (𝒜 := 𝒜) (InternalGrading.ofDecomposition ℳ)
@@ -113,7 +118,7 @@ noncomputable instance : DirectSum.Decomposition (extendScalarsGrading (ℳ := �
     (BalancedTensorProduct.grading (𝒜 := 𝒜) (InternalGrading.ofDecomposition ℳ)
       (InternalGrading.ofDecomposition (DGAlgHom.bimoduleGrading f))).piece)
 
-/-- The right `B`-action on the extended module adds degrees. -/
+/-- The right {lean}`B`-action on the extended module adds degrees. -/
 instance : SetLike.GradedSMul (InternalGrading.ofDecomposition ℬ).opposite.piece
     (extendScalarsGrading (ℳ := ℳ) f) :=
   BalancedTensorProduct.gradedSMul_right (𝒜 := 𝒜) (InternalGrading.ofDecomposition ℳ)
@@ -130,7 +135,7 @@ theorem tmul_mem_extendScalarsGrading {p q : ℤ} {m : M} {x : Bimodule f.toGrad
     (by rwa [InternalGrading.ofDecomposition_piece, DGAlgHom.mem_bimoduleGrading_iff])
 
 omit [IsScalarTower R Aᵐᵒᵖ M] in
-/-- A linear map out of the extended module shifts degrees by `s` as soon as it does so on
+/-- A linear map out of the extended module shifts degrees by {lean}`s` as soon as it does so on
 homogeneous pure tensors. -/
 theorem map_mem_of_mem_extendScalarsGrading {Q : Type*} [AddCommGroup Q] [Module R Q]
     (𝓠 : ℤ → Submodule R Q) (F : DGRightModule.ExtendScalars f M →ₗ[R] Q) (s : ℤ)
@@ -145,8 +150,8 @@ theorem map_mem_of_mem_extendScalarsGrading {Q : Type*} [AddCommGroup Q] [Module
       (by rwa [InternalGrading.ofDecomposition_piece,
         DGAlgHom.mem_bimoduleGrading_iff] at hx)) hz
 
-/-- The differential of the extended module `M ⊗_A B`: the balanced tensor differential
-`d(m ⊗ b) = dM(m) ⊗ b + (-1)^|m| m ⊗ dB(b)`. -/
+/-- The differential of the extended module $`M \otimes_A B`: the balanced tensor differential
+$`d(m \otimes b) = d_M(m) \otimes b + (-1)^{|m|} m \otimes d_B(b)`. -/
 noncomputable def extendScalarsDifferential (hM : IsDGRightModule hA ℳ dM) :
     DGRightModule.ExtendScalars f M →ₗ[R] DGRightModule.ExtendScalars f M :=
   BalancedTensorProduct.differential hM
@@ -167,7 +172,8 @@ theorem extendScalarsDifferential_tmul_of_mem (hM : IsDGRightModule hA ℳ dM) {
           (DGAlgHom.bimoduleDifferential f x) :=
   BalancedTensorProduct.differential_tmul_of_mem hM _ hm x
 
-/-- The extended differential of `m ⊗ 1` is `dM(m) ⊗ 1`, since the unit of `B` is a cycle. -/
+/-- The extended differential of $`m \otimes 1` is $`\operatorname{dM}(m) \otimes 1`, since the unit
+of {lean}`B` is a cycle. -/
 @[simp]
 theorem extendScalarsDifferential_tmul_one (hM : IsDGRightModule hA ℳ dM) (m : M) :
     hM.extendScalarsDifferential f
@@ -178,8 +184,9 @@ theorem extendScalarsDifferential_tmul_one (hM : IsDGRightModule hA ℳ dM) (m :
     rw [DGAlgHom.bimoduleDifferential_bimoduleOf, hB.map_one_eq_zero, map_zero]
   simp only [h, BalancedTensorProduct.tmul_zero, add_zero]
 
-/-- **Extension of scalars.**  For a DG algebra morphism `f : A ⟶ B` and a right DG
-`A`-module `M`, the balanced tensor product `M ⊗_A B` is a right DG `B`-module. -/
+/-- *Extension of scalars.* For a DG algebra morphism $`f : A \longrightarrow B` and a right DG
+{lean}`A`-module {lean}`M`, the balanced tensor product $`M \otimes_A B` is a right DG
+{lean}`B`-module. -/
 theorem extendScalars (hM : IsDGRightModule hA ℳ dM) :
     IsDGRightModule hB (extendScalarsGrading (ℳ := ℳ) f) (hM.extendScalarsDifferential f) :=
   BalancedTensorProduct.isDGRightModule_tensorProduct hM
@@ -204,10 +211,11 @@ variable {M : Type uM} {N : Type uN} {P : Type uP}
 
 variable (f : DGAlgHom hA hB)
 
-/-- **Extension of scalars of a morphism.**  A morphism `g : M ⟶ N` of right DG `A`-modules
-induces the morphism `g ⊗ 1 : M ⊗_A B ⟶ N ⊗_A B` of right DG `B`-modules.
-The underlying balanced-tensor map allows the source and target modules to live in different
-universes; a morphism in a fixed bundled module category requires the same carrier universe. -/
+/-- *Extension of scalars of a morphism.* A morphism $`g : M \longrightarrow N` of right DG
+{lean}`A`-modules induces the morphism $`g \otimes 1 : M \otimes_A B \longrightarrow N \otimes_A B`
+of right DG {lean}`B`-modules. The underlying balanced-tensor map allows the source and target
+modules to live in different universes; a morphism in a fixed bundled module category requires the
+same carrier universe. -/
 noncomputable def extendScalars (g : DGRightModuleHom hM hN) :
     DGRightModuleHom (hM.extendScalars f) (hN.extendScalars f) where
   toLinearMap :=

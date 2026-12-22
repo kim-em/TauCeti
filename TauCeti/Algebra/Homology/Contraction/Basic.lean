@@ -7,66 +7,71 @@ module
 
 public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of cochain complexes and their normalization
 
-A *contraction* of a cochain complex `K` onto a cochain complex `L` consists of an inclusion
-`i : L ⟶ K`, a projection `p : K ⟶ L` with `p i = 1`, and a degree `-1` cochain `h` on `K` with
+A _contraction_ of a cochain complex $`K` onto a cochain complex $`L` consists of an inclusion
+$`i : L \longrightarrow K`, a projection $`p : K \longrightarrow L` with $`p i = 1`, and a degree
+$`-1` cochain $`h` on $`K` with
 
-`1 - i p = d h + h d`.
+$`1 - i p = d h + h d`.
 
-Homological perturbation theory, and in particular the tree formula for transferred `A∞`
-operations, needs a contraction which additionally satisfies the three *side conditions*
+Homological perturbation theory, and in particular the tree formula for transferred $`A_\infty`
+operations, needs a contraction which additionally satisfies the three _side conditions_
 
-`h i = 0`,   `p h = 0`,   `h h = 0`.
+$`h i = 0`,   $`p h = 0`,   $`h h = 0`.
 
-Such data is a *special* contraction, classically a strong deformation retract.  Demanding the
-side conditions of every caller would be a bad interface: they are not what a contraction is
-naturally produced with.  This file therefore takes the weaker datum as the input and proves that
-it can always be normalized.  `TauCeti.Contraction.normalize` turns an arbitrary contraction into
-a special one with the *same* `i` and `p`, changing only the homotopy.
+Such data is a _special_ contraction, classically a strong deformation retract. Demanding the side
+conditions of every caller would be a bad interface: they are not what a contraction is naturally
+produced with. This file therefore takes the weaker datum as the input and proves that it can always
+be normalized. {forward}`TauCeti.Contraction.normalize` turns an arbitrary contraction into a
+special one with the _same_ $`i` and $`p`, changing only the homotopy.
 
-The normalization is the classical two-step argument.  Write `Ψ = 1 - i p` for the complementary
-idempotent.  The first step replaces `h` by `h₁ = Ψ h Ψ`: this kills `h i` and `p h` because
-`Ψ i = 0` and `p Ψ = 0`, and it is still a contracting homotopy because `Ψ` is idempotent and is
-a chain map.  The second step replaces `h₁` by `h₂ = h₁ d h₁`.  The two annihilation conditions
-survive, and the new homotopy squares to zero: the degree `-2` cochain `h₁ h₁` is a cocycle,
-hence commutes with `d`, so `h₂ h₂` contains the factor `d (h₁ h₁) d = d d (h₁ h₁) = 0`.  That
-`h₂` is still a contracting homotopy is visible from the equivalent form
-`h₂ = h₁ - d (h₁ h₁)`, whose correction term is `δ`-closed.  The two intermediate homotopies are
-private: a consumer needs `TauCeti.Contraction.normalize` and the side conditions it carries as a
-`TauCeti.SpecialContraction`, not the stages producing it.
+The normalization is the classical two-step argument. Write $`\Psi = 1 - i p` for the complementary
+idempotent. The first step replaces $`h` by $`h_1 = \Psi h \Psi`: this kills $`h i` and $`p h`
+because $`\Psi i = 0` and $`p \Psi = 0`, and it is still a contracting homotopy because $`\Psi` is
+idempotent and is a chain map. The second step replaces $`h_1` by $`h_2 = h_1 d h_1`. The two
+annihilation conditions survive, and the new homotopy squares to zero: the degree $`-2` cochain
+$`h_1 h_1` is a cocycle, hence commutes with $`d`, so $`h_2 h_2` contains the factor
+$`d (h_1 h_1) d = d d (h_1 h_1) = 0`. That $`h_2` is still a contracting homotopy is visible from
+the equivalent form $`h_2 = h_1 - d (h_1 h_1)`, whose correction term is $`\delta`-closed. The two
+intermediate homotopies are private: a consumer needs {forward}`TauCeti.Contraction.normalize` and
+the side conditions it carries as a {forward}`TauCeti.SpecialContraction`, not the stages producing
+it.
 
-Cochains and their differential are Mathlib's `CochainComplex.HomComplex` API.  In degree `-1`
-that differential is `δ (-1) 0 h = h d + d h`, with no sign, so it is exactly the operator the
+Cochains and their differential are Mathlib's {name}`CochainComplex.HomComplex` API. In degree $`-1`
+that differential is $`\delta (-1) 0 h = h d + d h`, with no sign, so it is exactly the operator the
 contracting equation constrains.
 
 ## Main definitions
 
-* `TauCeti.Contraction`: the weak input, a contraction of `K` onto `L`.
-* `TauCeti.Contraction.idem` and `TauCeti.Contraction.idemCompl`: the idempotent `i p` cut out by
-  a contraction, and its complement `1 - i p`.
-* `TauCeti.SpecialContraction`: a contraction satisfying the three side conditions.
-* `TauCeti.Contraction.normalize`: the special contraction produced from a contraction.  Its three
-  side conditions are the `TauCeti.SpecialContraction` fields it carries.
-* `TauCeti.Contraction.homotopyEquiv`: the homotopy equivalence between `L` and `K` underlying a
-  contraction.
+* {forward}`TauCeti.Contraction`: the weak input, a contraction of $`K` onto $`L`.
+* {forward}`TauCeti.Contraction.idem` and {forward}`TauCeti.Contraction.idemCompl`: the idempotent
+  $`i p` cut out by a contraction, and its complement $`1 - i p`.
+* {forward}`TauCeti.SpecialContraction`: a contraction satisfying the three side conditions.
+* {forward}`TauCeti.Contraction.normalize`: the special contraction produced from a contraction. Its
+  three side conditions are the {forward}`TauCeti.SpecialContraction` fields it carries.
+* {forward}`TauCeti.Contraction.homotopyEquiv`: the homotopy equivalence between $`L` and $`K`
+  underlying a contraction.
 
 ## Main results
 
-* `TauCeti.Contraction.normalize_incl` and `TauCeti.Contraction.normalize_proj`: normalization
-  changes only the homotopy.
-* `TauCeti.SpecialContraction.normalize_toContraction`: normalization is a retraction, so it
-  leaves an already special contraction unchanged.
-* `TauCeti.Contraction.quasiIso_incl` and `TauCeti.Contraction.quasiIso_proj`: both structure maps
-  of a contraction are quasi-isomorphisms.
+* {forward}`TauCeti.Contraction.normalize_incl` and {forward}`TauCeti.Contraction.normalize_proj`:
+  normalization changes only the homotopy.
+* {forward}`TauCeti.SpecialContraction.normalize_toContraction`: normalization is a retraction, so
+  it leaves an already special contraction unchanged.
+* {forward}`TauCeti.Contraction.quasiIso_incl` and {forward}`TauCeti.Contraction.quasiIso_proj`:
+  both structure maps of a contraction are quasi-isomorphisms.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.3.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.3.
 -/
 
 public section
@@ -82,25 +87,26 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 -- The output degree argument of `Cochain.comp` is not always inferable from its cochain arguments.
 -- The typed proof terms below pin that index while keeping the arithmetic proof routine.
 
-/-- A **contraction** of a cochain complex `K` onto a cochain complex `L`: an inclusion `incl`,
-a projection `proj` retracting it, and a degree `-1` cochain contracting the identity of `K` onto
-the resulting idempotent.  No side conditions are imposed; `TauCeti.Contraction.normalize`
-supplies them. -/
+/-- A *contraction* of a cochain complex {lean}`K` onto a cochain complex {lean}`L`: an inclusion
+{forward (full := TauCeti.Contraction.incl)}`incl`, a projection
+{forward (full := TauCeti.Contraction.proj)}`proj` retracting it, and a degree $`-1` cochain
+contracting the identity of {lean}`K` onto the resulting idempotent. No side conditions are imposed;
+{forward}`TauCeti.Contraction.normalize` supplies them. -/
 @[ext]
 structure Contraction (K L : CochainComplex C ℤ) where
   /-- the inclusion of the retract -/
   incl : L ⟶ K
   /-- the projection onto the retract -/
   proj : K ⟶ L
-  /-- the contracting homotopy, a cochain of degree `-1` -/
+  /-- the contracting homotopy, a cochain of degree $`-1` -/
   homotopy : Cochain K K (-1)
   /-- the projection retracts the inclusion -/
   incl_comp_proj : incl ≫ proj = 𝟙 L
-  /-- `h d + d h` is the complementary idempotent `1 - i p` -/
+  /-- $`h d + d h` is the complementary idempotent $`1 - i p` -/
   δ_homotopy : δ (-1) 0 homotopy = Cochain.ofHom (𝟙 K - proj ≫ incl)
 
-/-- A **special contraction**, classically a strong deformation retract: a contraction whose
-homotopy satisfies the three side conditions `h i = 0`, `p h = 0` and `h h = 0`. -/
+/-- A *special contraction*, classically a strong deformation retract: a contraction whose
+homotopy satisfies the three side conditions $`h i = 0`, $`p h = 0` and $`h h = 0`. -/
 @[ext]
 structure SpecialContraction (K L : CochainComplex C ℤ) extends Contraction K L where
   /-- the homotopy annihilates the inclusion -/
@@ -122,10 +128,10 @@ namespace Contraction
 
 variable {K L : CochainComplex C ℤ} (c : Contraction K L)
 
-/-- The idempotent endomorphism `i p` of `K` cut out by a contraction. -/
+/-- The idempotent endomorphism $`i p` of {lean}`K` cut out by a contraction. -/
 def idem : K ⟶ K := c.proj ≫ c.incl
 
-/-- The complementary idempotent `1 - i p` of a contraction; it is the endomorphism which the
+/-- The complementary idempotent $`1 - i p` of a contraction; it is the endomorphism which the
 contracting homotopy trivializes. -/
 def idemCompl : K ⟶ K := 𝟙 K - c.idem
 
@@ -159,8 +165,9 @@ private theorem δ_homotopy_idemCompl :
 
 section Step1
 
-/-- The first normalization step, `h₁ = Ψ h Ψ` with `Ψ = 1 - i p`.  It is still a contracting
-homotopy, and it satisfies the two annihilation conditions `h₁ i = 0` and `p h₁ = 0`. -/
+/-- The first normalization step, $`h_1 = \Psi h \Psi` with $`\Psi = 1 - i p`. It is still a
+contracting homotopy, and it satisfies the two annihilation conditions $`h_1 i = 0` and
+$`p h_1 = 0`. -/
 private def homotopy₁ : Cochain K K (-1) :=
   (Cochain.ofHom c.idemCompl).comp
     (c.homotopy.comp (Cochain.ofHom c.idemCompl) (by lia : (-1 : ℤ) + 0 = -1))
@@ -218,7 +225,7 @@ end Step1
 
 section Step2
 
-/-- The square of the once-normalized homotopy, a cochain of degree `-2`.  It is a cocycle, hence
+/-- The square of the once-normalized homotopy, a cochain of degree $`-2`.  It is a cocycle, hence
 commutes with the differential, and this is what makes the second normalization step square to
 zero. -/
 private def homotopySq : Cochain K K (-2) :=
@@ -242,7 +249,7 @@ private theorem homotopySq_comp_diff :
   simpa [Int.negOnePow_even 2 even_two] using
     (δ_eq_zero_iff_comp_diff_eq_diff_comp (-2) (-1) (by lia) _).mp c.δ_homotopySq
 
-/-- The second normalization step, the classical product `h₂ = h₁ d h₁`. -/
+/-- The second normalization step, the classical product $`h_2 = h_1 d h_1`. -/
 private def homotopy₂ : Cochain K K (-1) :=
   c.homotopy₁.comp
     ((Cochain.diff K).comp c.homotopy₁ (by lia : (1 : ℤ) + (-1) = 0))
@@ -253,8 +260,8 @@ private theorem homotopy₂_def : c.homotopy₂ =
       ((Cochain.diff K).comp c.homotopy₁ (by lia : (1 : ℤ) + (-1) = 0))
       (by lia : (-1 : ℤ) + 0 = -1) := (rfl)
 
-/-- The second normalization step, written so that the correction to `h₁` is visibly a
-`δ`-cocycle multiplied by the differential. -/
+/-- The second normalization step, written so that the correction to $`h_1` is visibly a
+{name}`δ`-cocycle multiplied by the differential. -/
 private theorem homotopy₂_eq_sub :
     c.homotopy₂ =
       c.homotopy₁ -
@@ -268,7 +275,7 @@ private theorem homotopy₂_eq_sub :
     homotopySq_def]
 
 /-- The second normalization step preserves the contracting homotopy property: the correction is
-the differential composed with a cocycle, so it is annihilated by `δ`. -/
+the differential composed with a cocycle, so it is annihilated by {name}`δ`. -/
 @[simp] private theorem δ_homotopy₂ : δ (-1) 0 c.homotopy₂ = Cochain.ofHom c.idemCompl := by
   have hd : δ 1 2 (Cochain.diff K) = 0 := by simpa using (Cocycle.diff K).δ_eq_zero 2
   rw [homotopy₂_eq_sub, δ_sub,
@@ -324,9 +331,9 @@ the differential composed with a cocycle, so it is annihilated by `δ`. -/
 
 end Step2
 
-/-- **Normalization of a contraction.**  Every contraction of cochain complexes can be replaced,
+/-- *Normalization of a contraction.*  Every contraction of cochain complexes can be replaced,
 without changing its inclusion or its projection, by one satisfying the three side conditions
-`h i = 0`, `p h = 0` and `h h = 0`. -/
+$`h i = 0`, $`p h = 0` and $`h h = 0`. -/
 def normalize : SpecialContraction K L where
   incl := c.incl
   proj := c.proj
@@ -345,13 +352,13 @@ def normalize : SpecialContraction K L where
 
 section HomotopyEquivalence
 
-/-- The homotopy from the idempotent `i p` to the identity of `K` given by a contraction. -/
+/-- The homotopy from the idempotent $`i p` to the identity of {lean}`K` given by a contraction. -/
 noncomputable def homotopyIdemId : Homotopy c.idem (𝟙 K) :=
   (Cochain.equivHomotopy _ _).symm ⟨-c.homotopy, by
     rw [δ_neg, c.δ_homotopy, Cochain.ofHom_sub]
     abel⟩
 
-/-- A contraction exhibits `L` as homotopy equivalent to `K`. -/
+/-- A contraction exhibits {lean}`L` as homotopy equivalent to {lean}`K`. -/
 noncomputable def homotopyEquiv : HomotopyEquiv L K where
   hom := c.incl
   inv := c.proj
@@ -379,7 +386,7 @@ namespace SpecialContraction
 variable {K L : CochainComplex C ℤ} (s : SpecialContraction K L)
 
 /-- In a special contraction the complementary idempotent acts as the identity on the homotopy
-from the left, because `h i = 0`. -/
+from the left, because $`h i = 0`. -/
 @[simp] theorem idemCompl_comp_homotopy :
     (Cochain.ofHom s.toContraction.idemCompl).comp s.homotopy
       (by lia : (0 : ℤ) + (-1) = -1) = s.homotopy := by
@@ -389,7 +396,7 @@ from the left, because `h i = 0`. -/
     Cochain.comp_zero, sub_zero]
 
 /-- In a special contraction the complementary idempotent acts as the identity on the homotopy
-from the right, because `p h = 0`. -/
+from the right, because $`p h = 0`. -/
 @[simp] theorem homotopy_comp_idemCompl :
     s.homotopy.comp (Cochain.ofHom s.toContraction.idemCompl)
       (by lia : (-1 : ℤ) + 0 = -1) = s.homotopy := by
@@ -419,7 +426,7 @@ particular normalizing twice is the same as normalizing once. -/
   · rw [Contraction.normalize_homotopy, s.homotopy₂_eq]
 
 /-- Every cochain complex is a special contraction of itself, with zero homotopy.  This pins the
-orientation of the contracting equation: it has `1 - i p` on the right, so the identity
+orientation of the contracting equation: it has $`1 - i p` on the right, so the identity
 contraction has vanishing homotopy. -/
 def refl (K : CochainComplex C ℤ) : SpecialContraction K K where
   incl := 𝟙 K

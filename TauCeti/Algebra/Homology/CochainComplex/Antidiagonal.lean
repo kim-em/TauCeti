@@ -6,31 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.HomologicalComplex.HomologyIsoOfScMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochain and chain complexes matched in complementary degrees
 
-Let `C` be a cochain complex and `D` a chain complex, both indexed by `ℕ`, and let `n : ℕ`.
-Suppose given maps `φ i k : C.X i ⟶ D.X k` that carry the differential of `C` from degree `i` to
-degree `i + 1` to the differential of `D` from degree `k + 1` to degree `k`, and that are
-isomorphisms on the antidiagonal `i + k = n`. If moreover `C.X (n + 1)` and `D.X (n + 1)` are zero,
-then the cohomology of `C` in degree `i` is isomorphic to the homology of `D` in degree `k` whenever
-`i + k = n` (`CochainComplex.homologyIsoOfAntidiagonal`), and the isomorphism sends the class of a
-cocycle `x` to the class of the cycle `φ i k x`
-(`CochainComplex.homologyπ_comp_homologyIsoOfAntidiagonal_hom`). Only the (co)homology in degrees
-at most `n` is identified: the hypotheses say nothing about `φ` off the antidiagonal nor about the
-objects in degrees above `n + 1`. The isomorphism is the one induced on homology by the morphism
-of short complexes of differentials given by `φ` (`HomologicalComplex.homologyIsoOfScMap`).
+Let $`C` be a cochain complex and $`D` a chain complex, both indexed by $`\mathbb{N}`, and let
+$`n : \mathbb{N}`. Suppose given maps $`\varphi(i, k) : C_i \to D_k` that carry the differential of
+$`C` from degree $`i` to degree $`i + 1` to the differential of $`D` from degree $`k + 1` to degree
+$`k`, and that are isomorphisms on the antidiagonal $`i + k = n`. If moreover $`C_{n + 1}` and
+$`D_{n + 1}` are zero, then the cohomology of $`C` in degree $`i` is isomorphic to the homology of
+$`D` in degree $`k` whenever $`i + k = n` ({forward}`CochainComplex.homologyIsoOfAntidiagonal`), and
+the isomorphism sends the class of a cocycle $`x` to the class of the cycle $`\varphi i k x`
+({forward}`CochainComplex.homologyπ_comp_homologyIsoOfAntidiagonal_hom`). Only the (co)homology in
+degrees at most $`n` is identified: the hypotheses say nothing about $`\varphi` off the antidiagonal
+nor about the objects in degrees above $`n + 1`. The isomorphism is the one induced on homology by
+the morphism of short complexes of differentials given by $`\varphi`
+({name}`HomologicalComplex.homologyIsoOfScMap`).
 
-This is the homological algebra behind the Morse-theoretic proof of Poincaré duality, where `C` is
-the Morse cochain complex of a function `f` and `D` the Morse chain complex of `-f`.
+This is the homological algebra behind the Morse-theoretic proof of Poincaré duality, where $`C` is
+the Morse cochain complex of a function $`f` and $`D` the Morse chain complex of $`-f`.
 
 ## Main declarations
 
-* `CochainComplex.iCycles_comp_comp_d_of_comm`: such maps send cocycles of `C` to cycles of `D`.
-* `CochainComplex.homologyIsoOfAntidiagonal`: the cohomology of `C` in degree `i` is the homology
-  of `D` in degree `k`, for `i + k = n`.
-* `CochainComplex.homologyπ_comp_homologyIsoOfAntidiagonal_hom`: the isomorphism on classes.
+* {forward}`CochainComplex.iCycles_comp_comp_d_of_comm`: such maps send cocycles of $`C` to cycles
+  of $`D`.
+* {forward}`CochainComplex.homologyIsoOfAntidiagonal`: the cohomology of $`C` in degree $`i` is the
+  homology of $`D` in degree $`k`, for $`i + k = n`.
+* {forward}`CochainComplex.homologyπ_comp_homologyIsoOfAntidiagonal_hom`: the isomorphism on
+  classes.
 -/
 
 public section
@@ -46,9 +52,9 @@ section Cycles
 
 variable [CategoryWithHomology V]
 
-/-- Maps from a cochain complex `C` to a chain complex `D` that carry the differential of `C` from
-degree `i` to degree `i + 1` to the differential of `D` from degree `k + 1` to degree `k` send the
-cocycles of `C` to cycles of `D`. -/
+/-- Maps from a cochain complex {lean}`C` to a chain complex {lean}`D` that carry the differential
+of {lean}`C` from degree {lean}`i` to degree $`i + 1` to the differential of {lean}`D` from degree
+$`k + 1` to degree {lean}`k` send the cocycles of {lean}`C` to cycles of {lean}`D`. -/
 theorem iCycles_comp_comp_d_of_comm
     (comm : ∀ i k, C.d i (i + 1) ≫ φ (i + 1) k = φ i (k + 1) ≫ D.d (k + 1) k) (i k : ℕ) :
     (C.iCycles i ≫ φ i k) ≫ D.d k (k - 1) = 0 := by
@@ -60,9 +66,9 @@ end Cycles
 
 variable {n : ℕ}
 
-/-- The morphism of short complexes, from the differentials of `C` into and out of degree `i` to
-the differentials of `D` into and out of degree `k`, given by `φ`. At the ends `i = 0` and `k = 0`
-it uses that `D.X (n + 1)` and `C.X (n + 1)` are zero. -/
+/-- The morphism of short complexes, from the differentials of {lean}`C` into and out of degree
+{lean}`i` to the differentials of {lean}`D` into and out of degree {lean}`k`, given by {lean}`φ`. At
+the ends $`i = 0` and $`k = 0` it uses that {lean}`D.X (n + 1)` and {lean}`C.X (n + 1)` are zero. -/
 private noncomputable def scMapOfAntidiagonal
     (comm : ∀ i k, C.d i (i + 1) ≫ φ (i + 1) k = φ i (k + 1) ≫ D.d (k + 1) k)
     (hC : IsZero (C.X (n + 1))) (hD : IsZero (D.X (n + 1))) {i k : ℕ} (hik : i + k = n) :
@@ -85,8 +91,8 @@ private noncomputable def scMapOfAntidiagonal
       rw [hd, comp_zero, hC.eq_of_src (φ (i + 1) (0 - 1)) 0, comp_zero]
     · exact (comm i k).symm
 
-/-- The first component of `scMapOfAntidiagonal` is an epimorphism: at `i = 0` its target
-`D.X (n + 1)` is zero, and otherwise it is the isomorphism `φ (i - 1) (k + 1)`. -/
+/-- The first component of {name}`scMapOfAntidiagonal` is an epimorphism: at $`i = 0` its target
+{lean}`D.X (n + 1)` is zero, and otherwise it is the isomorphism {lean}`φ (i - 1) (k + 1)`. -/
 private theorem epi_scMapOfAntidiagonal_τ₁
     (comm : ∀ i k, C.d i (i + 1) ≫ φ (i + 1) k = φ i (k + 1) ≫ D.d (k + 1) k)
     (iso : ∀ i k, i + k = n → IsIso (φ i k)) (hC : IsZero (C.X (n + 1)))
@@ -99,8 +105,8 @@ private theorem epi_scMapOfAntidiagonal_τ₁
     have := iso i (k + 1) (by omega)
     exact inferInstanceAs (Epi (φ i (k + 1)))
 
-/-- The last component of `scMapOfAntidiagonal` is a monomorphism: at `k = 0` its source
-`C.X (n + 1)` is zero, and otherwise it is the isomorphism `φ (i + 1) (k - 1)`. -/
+/-- The last component of {name}`scMapOfAntidiagonal` is a monomorphism: at $`k = 0` its source
+{lean}`C.X (n + 1)` is zero, and otherwise it is the isomorphism {lean}`φ (i + 1) (k - 1)`. -/
 private theorem mono_scMapOfAntidiagonal_τ₃
     (comm : ∀ i k, C.d i (i + 1) ≫ φ (i + 1) k = φ i (k + 1) ≫ D.d (k + 1) k)
     (iso : ∀ i k, i + k = n → IsIso (φ i k)) (hC : IsZero (C.X (n + 1)))
@@ -115,12 +121,12 @@ private theorem mono_scMapOfAntidiagonal_τ₃
 
 variable [CategoryWithHomology V]
 
-/-- **Cochain and chain complexes matched in complementary degrees have the same (co)homology.**
-Let `φ i k : C.X i ⟶ D.X k` carry the differential of the cochain complex `C` from degree `i` to
-degree `i + 1` to the differential of the chain complex `D` from degree `k + 1` to degree `k`, and
-be an isomorphism when `i + k = n`. If `C.X (n + 1)` and `D.X (n + 1)` are zero, then for
-`i + k = n` the cohomology of `C` in degree `i` is isomorphic to the homology of `D` in degree
-`k`. -/
+/-- *Cochain and chain complexes matched in complementary degrees have the same (co)homology.* Let
+{lean}`φ i k : C.X i ⟶ D.X k` carry the differential of the cochain complex {lean}`C` from degree
+{lean}`i` to degree $`i + 1` to the differential of the chain complex {lean}`D` from degree $`k + 1`
+to degree {lean}`k`, and be an isomorphism when $`i + k = n`. If {lean}`C.X (n + 1)` and
+{lean}`D.X (n + 1)` are zero, then for $`i + k = n` the cohomology of {lean}`C` in degree {lean}`i`
+is isomorphic to the homology of {lean}`D` in degree {lean}`k`. -/
 noncomputable def homologyIsoOfAntidiagonal
     (comm : ∀ i k, C.d i (i + 1) ≫ φ (i + 1) k = φ i (k + 1) ≫ D.d (k + 1) k)
     (iso : ∀ i k, i + k = n → IsIso (φ i k)) (hC : IsZero (C.X (n + 1)))
@@ -132,9 +138,10 @@ noncomputable def homologyIsoOfAntidiagonal
   C.homologyIsoOfScMap D (by rcases i with _ | i <;> simp) (by simp) (by simp)
     (by rcases k with _ | k <;> simp) (scMapOfAntidiagonal C D φ comm hC hD hik)
 
-/-- **The identification of the cohomology of `C` with the homology of `D` on classes.** For
-`i + k = n`, `CochainComplex.homologyIsoOfAntidiagonal` sends the class of a cocycle `x` of `C` of
-degree `i` to the class of the cycle `φ i k x` of `D` of degree `k`. -/
+/-- *The identification of the cohomology of {lean}`C` with the homology of {lean}`D` on classes.*
+For $`i + k = n`, {name}`CochainComplex.homologyIsoOfAntidiagonal` sends the class of a cocycle $`x`
+of {lean}`C` of degree {lean}`i` to the class of the cycle $`\varphi i k x` of {lean}`D` of degree
+{lean}`k`. -/
 @[reassoc (attr := simp)]
 theorem homologyπ_comp_homologyIsoOfAntidiagonal_hom
     (comm : ∀ i k, C.d i (i + 1) ≫ φ (i + 1) k = φ i (k + 1) ≫ D.d (k + 1) k)

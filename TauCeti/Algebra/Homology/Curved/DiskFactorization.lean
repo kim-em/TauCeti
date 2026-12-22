@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Biproduct
 public import Mathlib.CategoryTheory.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null-homotopic maps factor through elementary disks
@@ -17,13 +20,15 @@ so every morphism factoring through it is null-homotopic. In particular, a contr
 is a retract of the disk sum on its two components. This gives the concrete factorization
 needed to compare the homotopy quotient with a stable quotient of a split exact category.
 
-The disk sum is functorial (`diskSumMap`), and the projection `diskSumToParityShift` from the
-disk sum onto the parity shift kills the inclusion `toDiskSum`. The resulting sequence
-`X ⟶ diskSum X ⟶ X[1]` splits in both components; it presents the stable suspension of `X` as
-its parity shift.
+The disk sum is functorial ({forward (full := TauCeti.CurvedDuplex.diskSumMap)}`diskSumMap`), and
+the projection {forward (full := TauCeti.CurvedDuplex.diskSumToParityShift)}`diskSumToParityShift`
+from the disk sum onto the parity shift kills the inclusion
+{forward (full := TauCeti.CurvedDuplex.toDiskSum)}`toDiskSum`. The resulting sequence
+$`X \longrightarrow \operatorname{diskSum}(X) \longrightarrow X[1]` splits in both components; it
+presents the stable suspension of $`X` as its parity shift.
 
 The disk construction and its role in the homotopy category follow Frenkel, Khovanov and
-Schiffmann, *Homological realization of Nakajima varieties and Weyl group actions*, Sections 2–3.
+Schiffmann, _Homological realization of Nakajima varieties and Weyl group actions_, Sections 2–3.
 -/
 
 public section
@@ -150,8 +155,10 @@ noncomputable def fromDiskSum (h₀ : X.X₀ ⟶ Y.X₁) (h₁ : X.X₁ ⟶ Y.X�
   ext <;> simp [toDiskSum, fromDiskSum, fromOddDisk, fromEvenShiftedDisk,
     toOddDisk, toEvenShiftedDisk, diskSum, biprod.lift_desc, add_comm]
 
-/-- The map from the disk sum on the components of `X` onto the parity shift of `X`. Together with
-`toDiskSum X` it forms a short complex `X ⟶ diskSum X ⟶ X[1]` which splits in both components. -/
+/-- The map from the disk sum on the components of {lean}`X` onto the parity shift of {lean}`X`.
+Together with {lean}`toDiskSum X` it forms a short complex
+$`X \longrightarrow \operatorname{diskSum}(X) \longrightarrow X[1]` which splits in both components.
+-/
 noncomputable def diskSumToParityShift (X : CurvedDuplex C w) :
     diskSum X ⟶ (parityShift C w).obj X where
   f₀ := biprod.desc (𝟙 X.X₁) (-X.d₀)

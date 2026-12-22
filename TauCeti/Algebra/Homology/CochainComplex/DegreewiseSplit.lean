@@ -6,29 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.ShortComplex.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps out of a degreewise split short complex of cochain complexes of modules
 
-Let `S` be a short complex of cochain complexes of `A`-modules, with chosen splittings of the
-degreewise short complexes `S.X₁ n ⟶ S.X₂ n ⟶ S.X₃ n`. The splittings need not commute with the
-differentials. This file records how an `A`-linear map from a term of the middle complex to an
-`A`-module `M` which kills the image of the differential restricts along the inclusion `S.f`, is
-corrected by a primitive composed with the retraction, and descends along the section to the third
-complex.
-These are the elementary steps in the proof that the dual of the middle complex is exact when
-the duals of the outer complexes are.
+Let $`S` be a short complex of cochain complexes of $`A`-modules, with chosen splittings of the
+degreewise short complexes $`X_1(n) \to X_2(n) \to X_3(n)`. The splittings need not commute with the
+differentials. This file records how an $`A`-linear map from a term of the middle complex to an
+$`A`-module $`M` which kills the image of the differential restricts along the inclusion
+{name}`CategoryTheory.ShortComplex.f` of $`S`, is corrected by a primitive composed with the
+retraction, and descends along the section to the third complex. These are the elementary steps in
+the proof that the dual of the middle complex is exact when the duals of the outer complexes are.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.comp_f_comp_d_eq_zero`: restriction to the first complex preserves
-  killing the image of the differential.
-* `CategoryTheory.ShortComplex.residual_comp_f_eq_zero`: the residual functional `φ - ψ₁ ∘ r ∘ d`
-  vanishes on the first complex.
-* `CategoryTheory.ShortComplex.residual_comp_d_eq_zero`: subtracting a functional of the form
-  `ψ₀ ∘ d` preserves killing the image of the differential.
-* `CategoryTheory.ShortComplex.comp_s_comp_d_eq_zero`: a functional vanishing on the first complex
-  and on the image of the differential descends along the section to the third complex.
+* {forward}`CategoryTheory.ShortComplex.comp_f_comp_d_eq_zero`: restriction to the first complex
+  preserves killing the image of the differential.
+* {forward}`CategoryTheory.ShortComplex.residual_comp_f_eq_zero`: the residual functional
+  $`\varphi - \psi_1 \circ r \circ d` vanishes on the first complex.
+* {forward}`CategoryTheory.ShortComplex.residual_comp_d_eq_zero`: subtracting a functional of the
+  form $`\psi_0 \circ d` preserves killing the image of the differential.
+* {forward}`CategoryTheory.ShortComplex.comp_s_comp_d_eq_zero`: a functional vanishing on the first
+  complex and on the image of the differential descends along the section to the third complex.
 -/
 
 public section
@@ -55,8 +57,8 @@ theorem comp_f_comp_d_eq_zero {i j : ℤ} {φ : S.X₂.X j →ₗ[A] M}
   simp only [LinearMap.zero_apply]
   rw [← hx, hz]
 
-/-- The residual functional `φ - ψ₁ ∘ r ∘ d` vanishes on the first complex, where `ψ₁` is a
-primitive of the restriction of `φ` to the first complex. -/
+/-- The residual functional $`\varphi - \psi_1 \circ r \circ d` vanishes on the first complex, where
+{lean}`ψ₁` is a primitive of the restriction of {lean}`φ` to the first complex. -/
 theorem residual_comp_f_eq_zero {k : ℤ}
     (s : (ShortComplex.mk (S.f.f k) (S.g.f k)
       (by rw [← HomologicalComplex.comp_f, S.zero, HomologicalComplex.zero_f])).Splitting)
@@ -76,8 +78,8 @@ theorem residual_comp_f_eq_zero {k : ℤ}
   rw [hx, hrx', hψx]
   simp
 
-/-- Subtracting a functional of the form `ψ₀ ∘ d` from one killing the image of the middle
-differential into degree `j` keeps it killing that image, as `d ∘ d = 0`. -/
+/-- Subtracting a functional of the form $`\psi_0 \circ d` from one killing the image of the middle
+differential into degree {lean}`j` keeps it killing that image, as $`d \circ d = 0`. -/
 theorem residual_comp_d_eq_zero {i j k : ℤ} {φ : S.X₂.X j →ₗ[A] M}
     (hφ : φ.comp (S.X₂.d i j).hom = 0) (ψ₀ : S.X₂.X k →ₗ[A] M) :
     (φ - ψ₀.comp (S.X₂.d j k).hom).comp (S.X₂.d i j).hom = 0 := by
@@ -90,8 +92,8 @@ theorem residual_comp_d_eq_zero {i j k : ℤ} {φ : S.X₂.X j →ₗ[A] M}
   simp
 
 /-- A functional on the middle complex that vanishes on the first complex and on the image of the
-differential into degree `j` descends along the section to a functional on the third complex that
-vanishes on the image of its differential. -/
+differential into degree {lean}`j` descends along the section to a functional on the third complex
+that vanishes on the image of its differential. -/
 theorem comp_s_comp_d_eq_zero {i j : ℤ}
     (si : (ShortComplex.mk (S.f.f i) (S.g.f i)
       (by rw [← HomologicalComplex.comp_f, S.zero, HomologicalComplex.zero_f])).Splitting)

@@ -7,50 +7,54 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of curved differential graded algebras
 
-Let `(A, d, w)` be a curved differential graded algebra over a commutative ring `R`, and let `S`
-be a commutative `R`-algebra. The base change `S ⊗[R] A`, graded by the base changes
-`S ⊗[R] Aᵖ` of the homogeneous pieces (Mathlib's `GradedAlgebra.baseChange`), with differential
-`1 ⊗ d` and curvature `1 ⊗ w`, is a curved differential graded algebra over `S`. No flatness of
-`S` is needed: every axiom is an identity between `R`-multilinear expressions in homogeneous
-elements, and these are preserved by `S ⊗[R] -`. The degree law and the graded Leibniz rule are
-transported by the lemmas shared with the base change of ordinary differential graded algebras in
-`TauCeti.Algebra.Homology.DG.Algebra.BaseChange`.
+Let $`(A, d, w)` be a curved differential graded algebra over a commutative ring $`R`, and let $`S`
+be a commutative $`R`-algebra. The base change $`S \otimes_{R} A`, graded by the base changes
+$`S \otimes_{R} A^p` of the homogeneous pieces (Mathlib's {name}`GradedAlgebra.baseChange`), with
+differential $`1 \otimes d` and curvature $`1 \otimes w`, is a curved differential graded algebra
+over $`S`. No flatness of $`S` is needed: every axiom is an identity between $`R`-multilinear
+expressions in homogeneous elements, and these are preserved by $`S \otimes_{R} -`. The degree law
+and the graded Leibniz rule are transported by the lemmas shared with the base change of ordinary
+differential graded algebras in {module}`TauCeti.Algebra.Homology.DG.Algebra.BaseChange`.
 
-Conversely, a curved differential graded `S`-algebra restricts to one over `R` with the same
+Conversely, a curved differential graded $`S`-algebra restricts to one over $`R` with the same
 differential and curvature. Base change is left adjoint to this restriction on strict curved
-morphisms: strict curved `R`-morphisms `A → B` correspond to strict curved `S`-morphisms
-`S ⊗[R] A → B`, extending the graded adjunction `GradedAlgHom.liftEquiv` of Mathlib. The unit of
-the adjunction is the inclusion `a ↦ 1 ⊗ a`. In particular base change acts on strict curved
-morphisms, functorially.
+morphisms: strict curved $`R`-morphisms $`A \to B` correspond to strict curved $`S`-morphisms
+$`S \otimes_{R} A \to B`, extending the graded adjunction {name}`GradedAlgHom.liftEquiv` of Mathlib.
+The unit of the adjunction is the inclusion $`a \mapsto 1 \otimes a`. In particular base change acts
+on strict curved morphisms, functorially.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGAlgHom.includeRight`: the strict curved morphism `a ↦ 1 ⊗ a` from `A` to its
-  base change, regarded over `R`.
-* `TauCeti.CurvedDGAlgHom.liftEquiv`: the base change–restriction adjunction on strict curved
-  morphisms.
-* `TauCeti.CurvedDGAlgHom.baseChange`: the base change `s ⊗ a ↦ s ⊗ f a` of a strict curved
-  morphism.
+* {forward}`TauCeti.CurvedDGAlgHom.includeRight`: the strict curved morphism
+  $`a \mapsto 1 \otimes a` from $`A` to its base change, regarded over $`R`.
+* {forward}`TauCeti.CurvedDGAlgHom.liftEquiv`: the base change–restriction adjunction on strict
+  curved morphisms.
+* {forward}`TauCeti.CurvedDGAlgHom.baseChange`: the base change $`s \otimes a \mapsto s \otimes f a`
+  of a strict curved morphism.
 
 ## Main results
 
-* `TauCeti.IsCurvedDGAlgebra.baseChange`: the base change of a curved differential graded
-  algebra, with differential `1 ⊗ d` and curvature `1 ⊗ w`.
-* `TauCeti.IsCurvedDGAlgebra.restrictScalars`: restriction of scalars of a curved differential
-  graded algebra.
-* `TauCeti.CurvedDGAlgHom.baseChange_ext`: strict curved morphisms out of a base change are
-  determined on the elements `1 ⊗ a`.
-* `TauCeti.CurvedDGAlgHom.baseChange_id` and `TauCeti.CurvedDGAlgHom.baseChange_comp`:
-  functoriality of base change.
+* {forward}`TauCeti.IsCurvedDGAlgebra.baseChange`: the base change of a curved differential graded
+  algebra, with differential $`1 \otimes d` and curvature $`1 \otimes w`.
+* {forward}`TauCeti.IsCurvedDGAlgebra.restrictScalars`: restriction of scalars of a curved
+  differential graded algebra.
+* {forward}`TauCeti.CurvedDGAlgHom.baseChange_ext`: strict curved morphisms out of a base change are
+  determined on the elements $`1 \otimes a`.
+* {forward}`TauCeti.CurvedDGAlgHom.baseChange_id` and
+  {forward}`TauCeti.CurvedDGAlgHom.baseChange_comp`: functoriality of base change.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2, for
-  curved DG algebras. The curvature here is the negative of his, as in `IsCurvedDGAlgebra`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2, for
+  curved DG algebras. The curvature here is the negative of his, as in
+  {name}`TauCeti.IsCurvedDGAlgebra`.
 -/
 
 public section
@@ -64,9 +68,10 @@ section BaseChange
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (S : Type*) [CommRing S] [Algebra R S]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
 
-/-- **Base change.** For a commutative `R`-algebra `S`, the base change `S ⊗[R] A` of a curved
-differential graded `R`-algebra, graded by the base changes of the homogeneous pieces, is a curved
-differential graded `S`-algebra with differential `1 ⊗ d` and curvature `1 ⊗ w`. -/
+/-- *Base change.* For a commutative {lean}`R`-algebra {lean}`S`, the base change $`S \otimes_{R} A`
+of a curved differential graded {lean}`R`-algebra, graded by the base changes of the homogeneous
+pieces, is a curved differential graded {lean}`S`-algebra with differential $`1 \otimes d` and
+curvature $`1 \otimes w`. -/
 theorem IsCurvedDGAlgebra.baseChange (h : IsCurvedDGAlgebra 𝒜 d w) :
     IsCurvedDGAlgebra (fun p ↦ (𝒜 p).baseChange S) (d.baseChange S) (1 ⊗ₜ[R] w) where
   map_mem := map_mem_baseChange_of_map_mem S h.map_mem
@@ -86,8 +91,8 @@ variable (R : Type*) {S B : Type*} [CommRing R] [CommRing S] [Algebra R S] [Ring
   [Algebra R B] [IsScalarTower R S B] {ℬ : ℤ → Submodule S B} [GradedAlgebra ℬ]
   {d : B →ₗ[S] B} {w : B}
 
-/-- **Restriction of scalars.** A curved differential graded `S`-algebra is a curved
-differential graded `R`-algebra, with the same pieces, differential and curvature. -/
+/-- *Restriction of scalars.* A curved differential graded {lean}`S`-algebra is a curved
+differential graded {lean}`R`-algebra, with the same pieces, differential and curvature. -/
 theorem IsCurvedDGAlgebra.restrictScalars (h : IsCurvedDGAlgebra ℬ d w) :
     IsCurvedDGAlgebra (ℬ · |>.restrictScalars R) (d.restrictScalars R) w where
   map_mem := h.map_mem
@@ -103,9 +108,9 @@ namespace CurvedDGAlgHom
 variable {R A B : Type*} (S : Type*) [CommRing R] [CommRing S] [Algebra R S]
   [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {dA : A →ₗ[R] A} {wA : A}
 
-/-- The inclusion `a ↦ 1 ⊗ a` of a curved differential graded `R`-algebra into its base change to
-`S`, regarded over `R`, is a strict curved morphism. It is the unit of the adjunction
-`CurvedDGAlgHom.liftEquiv`. -/
+/-- The inclusion $`a \mapsto 1 \otimes a` of a curved differential graded {lean}`R`-algebra into
+its base change to {lean}`S`, regarded over {lean}`R`, is a strict curved morphism. It is the unit
+of the adjunction {forward}`CurvedDGAlgHom.liftEquiv`. -/
 def includeRight (hA : IsCurvedDGAlgebra 𝒜 dA wA) :
     CurvedDGAlgHom hA ((hA.baseChange S).restrictScalars R) where
   toGradedAlgHom := GradedAlgHom.includeRight S 𝒜
@@ -120,9 +125,10 @@ variable {S} [Ring B] [Algebra S B] [Algebra R B] [IsScalarTower R S B]
   {ℬ : ℤ → Submodule S B} [GradedAlgebra ℬ] {dB : B →ₗ[S] B} {wB : B}
   (hA : IsCurvedDGAlgebra 𝒜 dA wA) (hB : IsCurvedDGAlgebra ℬ dB wB)
 
-/-- **The base change–restriction adjunction.** Strict curved `R`-morphisms from `A` to the
-restriction of a curved differential graded `S`-algebra `B` correspond to strict curved
-`S`-morphisms from the base change `S ⊗[R] A` to `B`, by `f ↦ (s ⊗ a ↦ s • f a)`. -/
+/-- *The base change–restriction adjunction.* Strict curved {lean}`R`-morphisms from {lean}`A` to
+the restriction of a curved differential graded {lean}`S`-algebra {lean}`B` correspond to strict
+curved {lean}`S`-morphisms from the base change $`S \otimes_{R} A` to {lean}`B`, by
+$`f \mapsto (s \otimes a \mapsto s \cdot f a)`. -/
 def liftEquiv :
     CurvedDGAlgHom hA (hB.restrictScalars R) ≃ CurvedDGAlgHom (hA.baseChange S) hB where
   toFun f :=
@@ -153,7 +159,8 @@ theorem liftEquiv_symm_apply (f : CurvedDGAlgHom (hA.baseChange S) hB) (a : A) :
 variable {hB}
 
 /-- Strict curved morphisms out of a base change are determined by their values on the elements
-`1 ⊗ a`: this is the uniqueness half of the universal property of `CurvedDGAlgHom.liftEquiv`. -/
+$`1 \otimes a`: this is the uniqueness half of the universal property of
+{name}`CurvedDGAlgHom.liftEquiv`. -/
 theorem baseChange_ext {f g : CurvedDGAlgHom (hA.baseChange S) hB}
     (h : ∀ a, f (1 ⊗ₜ[R] a) = g (1 ⊗ₜ[R] a)) : f = g :=
   (liftEquiv hA hB).symm.injective <| ext fun a ↦ by simpa using h a
@@ -161,8 +168,9 @@ theorem baseChange_ext {f g : CurvedDGAlgHom (hA.baseChange S) hB}
 variable (S) {hA} {C : Type*} [Ring C] [Algebra R C] {𝒞 : ℤ → Submodule R C} [GradedAlgebra 𝒞]
   {dC : C →ₗ[R] C} {wC : C} {hC : IsCurvedDGAlgebra 𝒞 dC wC}
 
-/-- The base change `s ⊗ a ↦ s ⊗ f a` of a strict curved morphism of curved differential graded
-`R`-algebras is a strict curved morphism of their base changes to `S`. -/
+/-- The base change $`s \otimes a \mapsto s \otimes f a` of a strict curved morphism of curved
+differential graded {lean}`R`-algebras is a strict curved morphism of their base changes to
+{lean}`S`. -/
 def baseChange (f : CurvedDGAlgHom hA hC) : CurvedDGAlgHom (hA.baseChange S) (hC.baseChange S) :=
   liftEquiv hA (hC.baseChange S) ((includeRight S hC).comp f)
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.CategoryTheory.Center.Linear
 
+set_option doc.verso true
+
 /-!
 # The action of the centre on Ext
 

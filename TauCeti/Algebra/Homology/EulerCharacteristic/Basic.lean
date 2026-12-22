@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism invariance of Euler characteristics
 
-Mathlib's `HomologicalComplex.eulerChar` and `HomologicalComplex.homologyEulerChar` are defined
-as `finsum`s of finranks.  This file records that both are invariant under isomorphisms of
-complexes of modules.
+Mathlib's {name}`HomologicalComplex.eulerChar` and {name}`HomologicalComplex.homologyEulerChar` are
+defined as {name}`finsum`s of finranks. This file records that both are invariant under isomorphisms
+of complexes of modules.
 
 ## Main results
 
-* `HomologicalComplex.eulerChar_eq_of_iso` and `HomologicalComplex.homologyEulerChar_eq_of_iso`:
-  both Euler characteristics are invariant under isomorphisms of complexes.
+* {forward}`HomologicalComplex.eulerChar_eq_of_iso` and
+  {forward}`HomologicalComplex.homologyEulerChar_eq_of_iso`: both Euler characteristics are
+  invariant under isomorphisms of complexes.
 -/
 
 public section

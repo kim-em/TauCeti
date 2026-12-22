@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.Restrict
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the action exact sequence under continuation maps
 
-Let `m` be a twisting cocycle on a finite set `P` of generators, and `S ⊆ P` a set of generators
-which the twisted differential never leaves, with complement `T`. The twisted complex of `m` is an
-extension of the twisted complex on `T` by the twisted complex on `S`
-(`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`), so it has a long exact sequence in
-cohomology. In Floer theory `S` is the set of generators of action `< a`, and this is the long exact
-sequence `H(< a) → H → H(≥ a) → H(< a)[1]` between the parts of action below and above `a`
-(`TauCeti.TwistingCocycle.actionShortComplex_shortExact`), the algebraic content of Proposition 3.45
-of the reference. This file shows that the sequence is natural for continuation maps.
+Let $`m` be a twisting cocycle on a finite set $`P` of generators, and $`S \subseteq P` a set of
+generators which the twisted differential never leaves, with complement $`T`. The twisted complex of
+$`m` is an extension of the twisted complex on $`T` by the twisted complex on $`S`
+({name}`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`), so it has a long exact sequence
+in cohomology. In Floer theory $`S` is the set of generators of action $`< a`, and this is the long
+exact sequence $`H(< a) \to H \to H(\ge a) \to H(< a)[1]` between the parts of action below and
+above $`a` ({name}`TauCeti.TwistingCocycle.actionShortComplex_shortExact`), the algebraic content of
+Proposition 3.45 of the reference. This file shows that the sequence is natural for continuation
+maps.
 
-Let `ν : mP → mQ` be a continuation cocycle which never leaves the subcomplexes, `ν x y = 0` for
-`x ∈ S` and `y ∉ S'`. Then `ν` also restricts to the quotient complexes, the twisted complexes on
-the complements `T` and `T'` (`TauCeti.ContinuationCocycle.restrictQuotient`), and the projections
-onto them commute with the continuation maps
-(`TauCeti.ContinuationCocycle.toRestrict_continuationHom_comp`). Together with the inclusions of
-the subcomplexes (`TauCeti.ContinuationCocycle.ofRestrict_continuationHom_comp`) this gives a
-morphism of short exact sequences (`TauCeti.ContinuationCocycle.restrictShortComplexMap`), so the
-connecting morphisms of the two long exact sequences commute with the maps induced by `ν`
-(`TauCeti.ContinuationCocycle.restrictShortComplexMap_δ`). These morphisms are functorial: the
-Kronecker cocycle induces the identity (`TauCeti.ContinuationCocycle.restrictShortComplexMap_refl`)
-and composites induce composites (`TauCeti.ContinuationCocycle.restrictShortComplexMap_comp`). The
-restrictions themselves, and their functoriality, are in
-`TauCeti.Algebra.Homology.DG.Twisted.Restrict`.
+Let $`\nu : mP \to mQ` be a continuation cocycle which never leaves the subcomplexes, $`\nu x y = 0`
+for $`x \in S` and $`y \notin S'`. Then $`\nu` also restricts to the quotient complexes, the twisted
+complexes on the complements $`T` and $`T'` ({name}`TauCeti.ContinuationCocycle.restrictQuotient`),
+and the projections onto them commute with the continuation maps
+({name}`TauCeti.ContinuationCocycle.toRestrict_continuationHom_comp`). Together with the inclusions
+of the subcomplexes ({name}`TauCeti.ContinuationCocycle.ofRestrict_continuationHom_comp`) this gives
+a morphism of short exact sequences
+({forward}`TauCeti.ContinuationCocycle.restrictShortComplexMap`), so the connecting morphisms of the
+two long exact sequences commute with the maps induced by $`\nu`
+({forward}`TauCeti.ContinuationCocycle.restrictShortComplexMap_δ`). These morphisms are functorial:
+the Kronecker cocycle induces the identity
+({forward}`TauCeti.ContinuationCocycle.restrictShortComplexMap_refl`) and composites induce
+composites ({forward}`TauCeti.ContinuationCocycle.restrictShortComplexMap_comp`). The restrictions
+themselves, and their functoriality, are in {module}`TauCeti.Algebra.Homology.DG.Twisted.Restrict`.
 
-For action windows: if the twisted differentials do not raise the actions and `ν` raises the action
-by at most `δ`, then `ν` maps the sequence at level `a` to the sequence at level `a + δ`
-(`TauCeti.ContinuationCocycle.actionShortComplexMap`), through its restrictions to the generators
-of action `< a` (`TauCeti.ContinuationCocycle.actionSublevel`) and of action `≥ a`
-(`TauCeti.ContinuationCocycle.actionSuperlevel`), and the connecting morphisms commute with these
-maps (`TauCeti.ContinuationCocycle.actionShortComplexMap_δ`). The morphism of a composite at
-levels `a` and `a + δ₁ + δ₂` is the composite of the morphisms at levels `a` and `a + δ₁`
-(`TauCeti.ContinuationCocycle.actionShortComplexMap_comp`). For `δ = 0`, the case of monotone
-homotopies of Hamiltonians, the long exact sequence between the zero-energy and positive-energy
-parts is therefore natural in the continuation maps along which symplectic homology is the direct
-limit over the slopes. A parametrized cocycle which raises the action by at most `δ` makes the
-maps on the parts below and above the action level homotopic
-(`TauCeti.ParametrizedCocycle.homologyMap_actionSublevel_eq`,
-`TauCeti.ParametrizedCocycle.homologyMap_actionSuperlevel_eq`).
+For action windows: if the twisted differentials do not raise the actions and $`\nu` raises the
+action by at most $`\delta`, then $`\nu` maps the sequence at level $`a` to the sequence at level
+$`a + \delta` ({forward}`TauCeti.ContinuationCocycle.actionShortComplexMap`), through its
+restrictions to the generators of action $`< a` ({name}`TauCeti.ContinuationCocycle.actionSublevel`)
+and of action $`\ge a` ({name}`TauCeti.ContinuationCocycle.actionSuperlevel`), and the connecting
+morphisms commute with these maps ({forward}`TauCeti.ContinuationCocycle.actionShortComplexMap_δ`).
+The morphism of a composite at levels $`a` and $`a + \delta_1 + \delta_2` is the composite of the
+morphisms at levels $`a` and $`a + \delta_1`
+({forward}`TauCeti.ContinuationCocycle.actionShortComplexMap_comp`). For $`\delta = 0`, the case of
+monotone homotopies of Hamiltonians, the long exact sequence between the zero-energy and
+positive-energy parts is therefore natural in the continuation maps along which symplectic homology
+is the direct limit over the slopes. A parametrized cocycle which raises the action by at most
+$`\delta` makes the maps on the parts below and above the action level homotopic
+({forward}`TauCeti.ParametrizedCocycle.homologyMap_actionSublevel_eq`,
+{forward}`TauCeti.ParametrizedCocycle.homologyMap_actionSuperlevel_eq`).
 
 ## References
 
@@ -87,10 +93,10 @@ variable (S T : Set P) [DecidablePred (· ∈ S)] [DecidablePred (· ∈ T)]
   (hS' : ∀ x y, x ∈ S' → y ∉ S' → mQ.m x y = 0) (hST' : ∀ x, x ∈ T' ↔ x ∉ S')
   (hν : ∀ x y, x ∈ S → y ∉ S' → ν.ν x y = 0)
 
-/-- **The morphism of short exact sequences of a continuation cocycle.** If `ν` never leaves the
-subcomplexes of `S` and `S'`, its restriction to them, its continuation morphism and its
+/-- *The morphism of short exact sequences of a continuation cocycle.* If {name}`ν` never leaves the
+subcomplexes of {lean}`S` and {lean}`S'`, its restriction to them, its continuation morphism and its
 restriction to the quotient complexes of their complements form a morphism from the short exact
-sequence of the subcomplex of `S` to that of the subcomplex of `S'`. -/
+sequence of the subcomplex of {lean}`S` to that of the subcomplex of {lean}`S'`. -/
 noncomputable def restrictShortComplexMap :
     mP.restrictShortComplex hM S T hS hST ⟶ mQ.restrictShortComplex hM S' T' hS' hST' where
   τ₁ := (ν.restrictSubcomplex S hS S' hS' hν).continuationHom hM
@@ -120,10 +126,10 @@ theorem restrictShortComplexMap_τ₃ :
         (ν.forall_eq_zero_of_compl hν hST hST')).continuationHom hM :=
   (rfl)
 
-/-- **The connecting morphisms are natural in the continuation cocycle.** If `ν` never leaves the
-subcomplexes of `S` and `S'`, the connecting morphisms `H^i(T) ⟶ H^(i+1)(S)` and
-`H^i(T') ⟶ H^(i+1)(S')` of the two long exact sequences commute with the maps induced by the
-restrictions of `ν`. -/
+/-- *The connecting morphisms are natural in the continuation cocycle.* If {name}`ν` never leaves
+the subcomplexes of {lean}`S` and {lean}`S'`, the connecting morphisms
+$`H^i(T) \longrightarrow H^{i+1}(S)` and $`H^i(T') \longrightarrow H^{i+1}(S')` of the two long
+exact sequences commute with the maps induced by the restrictions of {name}`ν`. -/
 @[reassoc]
 theorem restrictShortComplexMap_δ (i j : ℤ) (hij : i + 1 = j) :
     (mP.restrictShortComplex_shortExact hM S T hS hST).δ i j hij ≫
@@ -179,7 +185,7 @@ theorem restrictShortComplexMap_refl
   · exact (congrArg (continuationHom · hM) (restrictQuotient_refl _ T₁ _ _)).trans
       (continuationHom_refl hM)
 
-/-- **The morphisms of short exact sequences are functorial**: the morphism induced by a
+/-- *The morphisms of short exact sequences are functorial*: the morphism induced by a
 composite of continuation cocycles is the composite of the morphisms they induce. -/
 theorem restrictShortComplexMap_comp (ν₁ : ContinuationCocycle mP mQ)
     (ν₂ : ContinuationCocycle mQ mW) (hν₁ : ∀ x y, x ∈ S₁ → y ∉ S₂ → ν₁.ν x y = 0)
@@ -224,11 +230,11 @@ namespace ContinuationCocycle
 
 variable (ν : ContinuationCocycle mP mQ) (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0)
 
-/-- **The morphism of action exact sequences of a continuation map.** If the twisted differentials
-of `mP` and `mQ` do not raise the actions and the continuation cocycle `ν` raises the action by at
-most `δ`, then its action sublevel, its continuation morphism and its action superlevel form a
-morphism from the action short exact sequence of `mP` at level `a` to that of `mQ` at level
-`a + δ`. -/
+/-- *The morphism of action exact sequences of a continuation map.* If the twisted differentials of
+{lean}`mP` and {lean}`mQ` do not raise the actions and the continuation cocycle {name}`ν` raises the
+action by at most {lean}`δ`, then its action sublevel, its continuation morphism and its action
+superlevel form a morphism from the action short exact sequence of {lean}`mP` at level {lean}`a` to
+that of {lean}`mQ` at level $`a + \delta`. -/
 noncomputable def actionShortComplexMap :
     mP.actionShortComplex hmP hM a ⟶ mQ.actionShortComplex hmQ hM (a + δ) :=
   ν.restrictShortComplexMap h hM _ _ _ _ _ _ _ _ (ν.ν_eq_zero_of_mem_setOf_lt hν)
@@ -252,10 +258,11 @@ theorem actionShortComplexMap_τ₃ :
   rw [actionSuperlevel_eq_restrictQuotient]
   rfl
 
-/-- **The morphisms of action exact sequences compose.** If `ν` raises the action by at most `δ`
-and `ν₂` by at most `δ₂`, the morphism of `ν` from level `a` followed by that of `ν₂` from level
-`a + δ` is the morphism of short exact sequences induced by their composite, from the generators
-of action `< a` to those of action `< a + δ + δ₂`. -/
+/-- *The morphisms of action exact sequences compose.* If {name}`ν` raises the action by at most
+{lean}`δ` and {lean}`ν₂` by at most {lean}`δ₂`, the morphism of {name}`ν` from level {lean}`a`
+followed by that of {lean}`ν₂` from level $`a + \delta` is the morphism of short exact sequences
+induced by their composite, from the generators of action $`< a` to those of action
+$`< a + \delta + \delta_2`. -/
 theorem actionShortComplexMap_comp {W : Type uP} {indW : W → ℤ} [Fintype W] [DecidableEq W]
     {mW : TwistingCocycle 𝒜 d W indW} {actW : W → Γ}
     (hmW : ∀ x y, actW x < actW y → mW.m x y = 0) (ν₂ : ContinuationCocycle mQ mW) {δ₂ : Γ}
@@ -270,10 +277,11 @@ theorem actionShortComplexMap_comp {W : Type uP} {indW : W → ℤ} [Fintype W] 
   (restrictShortComplexMap_comp h hM _ _ _ _ _ _ _ _ _ _ _ _ ν ν₂ (ν.ν_eq_zero_of_mem_setOf_lt hν)
     (ν₂.ν_eq_zero_of_mem_setOf_lt hν₂) hνν₂).symm
 
-/-- **Naturality of the action long exact sequence.** If the twisted differentials do not raise
-the actions and the continuation cocycle `ν` raises the action by at most `δ`, the connecting
-morphisms `H^i(≥ a) ⟶ H^(i+1)(< a)` of `mP` and `H^i(≥ a + δ) ⟶ H^(i+1)(< a + δ)` of `mQ`
-commute with the maps induced by the action superlevel and the action sublevel of `ν`. -/
+/-- *Naturality of the action long exact sequence.* If the twisted differentials do not raise the
+actions and the continuation cocycle {name}`ν` raises the action by at most {lean}`δ`, the
+connecting morphisms $`H^i(\ge a) \longrightarrow H^{i+1}(< a)` of {lean}`mP` and
+$`H^i(\ge a + \delta) \longrightarrow H^{i+1}(< a + \delta)` of {lean}`mQ` commute with the maps
+induced by the action superlevel and the action sublevel of {name}`ν`. -/
 @[reassoc]
 theorem actionShortComplexMap_δ (i j : ℤ) (hij : i + 1 = j) :
     (mP.actionShortComplex_shortExact hmP hM a).δ i j hij ≫
@@ -295,20 +303,20 @@ variable {ν₀ ν₁ : ContinuationCocycle mP mQ}
 include η hη
 
 omit [DecidableEq P] [DecidableEq Q] in
-/-- **Homotopic continuation maps agree below the action level.** A parametrized cocycle between
-`ν₀` and `ν₁` which raises the action by at most `δ` makes their action sublevels induce the same
-map from the cohomology of the generators of action `< a` to that of the generators of action
-`< a + δ`. -/
+/-- *Homotopic continuation maps agree below the action level.* A parametrized cocycle between
+{lean}`ν₀` and {lean}`ν₁` which raises the action by at most {lean}`δ` makes their action sublevels
+induce the same map from the cohomology of the generators of action $`< a` to that of the generators
+of action $`< a + \delta`. -/
 theorem homologyMap_actionSublevel_eq (n : ℤ) :
     HomologicalComplex.homologyMap ((ν₀.actionSublevel hmP hmQ hν₀ a).continuationHom hM) n =
       HomologicalComplex.homologyMap ((ν₁.actionSublevel hmP hmQ hν₁ a).continuationHom hM) n :=
   (((η.actionSublevel hmP hmQ hν₀ hν₁ hη a).homotopy hM).homologyMap_eq n).symm
 
 omit [DecidableEq P] [DecidableEq Q] in
-/-- **Homotopic continuation maps agree above the action level.** A parametrized cocycle between
-`ν₀` and `ν₁` which raises the action by at most `δ` makes their action superlevels induce the same
-map from the cohomology of the generators of action `≥ a` to that of the generators of action
-`≥ a + δ`. -/
+/-- *Homotopic continuation maps agree above the action level.* A parametrized cocycle between
+{lean}`ν₀` and {lean}`ν₁` which raises the action by at most {lean}`δ` makes their action
+superlevels induce the same map from the cohomology of the generators of action $`\ge a` to that of
+the generators of action $`\ge a + \delta`. -/
 theorem homologyMap_actionSuperlevel_eq (n : ℤ) :
     HomologicalComplex.homologyMap ((ν₀.actionSuperlevel hmP hmQ hν₀ a).continuationHom hM) n =
       HomologicalComplex.homologyMap

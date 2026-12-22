@@ -10,54 +10,65 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ChainComplex
 public import TauCeti.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.AlternatingSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse inequalities for chain complexes of modules
 
-Let `K` be a chain complex of modules indexed by `ℕ` over a ring `k` with rank--nullity and the
-strong rank condition, such as a division ring or `ℤ`, with differentials `Kᵢ₊₁ ⟶ Kᵢ`, and write
-`cᵢ = rank Kᵢ`, `bᵢ = rank Hᵢ(K)` and `qᵢ = rank im (Kᵢ₊₁ ⟶ Kᵢ)`, with `q₋₁ = 0`.  When `Kᵢ` is
-finitely generated, rank--nullity gives `cᵢ = bᵢ + qᵢ + qᵢ₋₁`, and this file draws the three
-numerical consequences that are known as the Morse inequalities when `K` is the cellular chain
+Let $`K` be a chain complex of modules indexed by $`\mathbb{N}` over a ring $`k` with rank--nullity
+and the strong rank condition, such as a division ring or $`\mathbb{Z}`, with differentials
+$`K_{i+1} \longrightarrow K_i`, and write $`c_i = \operatorname{rank} K_i`,
+$`b_i = \operatorname{rank} H_i(K)` and
+$`q_i = \operatorname{rank} im (K_{i+1} \longrightarrow K_i)`, with $`q_{-1} = 0`. When $`K_i` is
+finitely generated, rank--nullity gives $`c_i = b_i + q_i + q_{i-1}`, and this file draws the three
+numerical consequences that are known as the Morse inequalities when $`K` is the cellular chain
 complex of a CW model of a manifold whose cells correspond to the critical points of a Morse
-function.  Since `finrank` is `0` on modules of infinite rank, each needs finitely generated
-terms.
+function. Since {name}`Module.finrank` is $`0` on modules of infinite rank, each needs finitely
+generated terms.
 
-* **Weak inequalities.**  `bᵢ ≤ cᵢ` whenever `Kᵢ` is finitely generated, which holds for any
+* *Weak inequalities.* $`b_i \le c_i` whenever $`K_i` is finitely generated, which holds for any
   homological complex and is proved with the other rank bounds for complexes of modules
-  (`HomologicalComplex.finrank_homology_le_finrank_X`).
-* **Strong inequalities.**  For every `n` such that `K₀, …, Kₙ` are finitely generated,
-  `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`
-  (`ChainComplex.sum_range_neg_one_pow_mul_finrank_homology_le`).
-* **The Morse polynomial identity.**  If `K₀, …, Kₙ` are finitely generated and `Kₙ₊₁ ⟶ Kₙ`
-  vanishes, then `∑ᵢ₌₀ⁿ cᵢ tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` in `ℕ[t]`, where `Q(t) = ∑ᵢ₌₀ⁿ⁻¹ qᵢ tⁱ`
-  records the ranks of the differentials (`ChainComplex.sum_range_monomial_finrank_X_eq`).
-  Without the vanishing hypothesis the identity holds after adding `qₙ tⁿ⁺¹` to the left side
-  (`ChainComplex.sum_range_monomial_finrank_X_add_monomial_eq`).
+  ({name (scope := "TauCeti.Algebra.Homology.ModuleCat.Finrank")}`HomologicalComplex.finrank_homology_le_finrank_X`).
+* *Strong inequalities.*  For every $`n` such that $`K_0, \ldots, K_n` are finitely generated,
+  $`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`
+  ({forward}`ChainComplex.sum_range_neg_one_pow_mul_finrank_homology_le`).
+* *The Morse polynomial identity.* If $`K_0, \ldots, K_n` are finitely generated and
+  $`K_{n+1} \longrightarrow K_n` vanishes, then
+  $`\sum_{i=0}^{n} c_i t^i = \sum_{i=0}^{n} b_i t^i + (1 + t) Q(t)` in $`\mathbb{N}[t]`, where
+  $`Q(t) = \sum_{i=0}^{n-1} q_i t^i` records the ranks of the differentials
+  ({forward}`ChainComplex.sum_range_monomial_finrank_X_eq`). Without the vanishing hypothesis the
+  identity holds after adding $`q_n t^{n+1}` to the left side
+  ({forward}`ChainComplex.sum_range_monomial_finrank_X_add_monomial_eq`).
 
 The polynomial identity implies the strong inequalities, since the alternating partial sums of
-the coefficients of `(1 + t) Q(t)` are the coefficients of `Q`, which are natural numbers.  The
+the coefficients of $`(1 + t) Q(t)` are the coefficients of $`Q`, which are natural numbers.  The
 weak inequalities and the Euler--Poincaré equality alone do not imply it: the counts
-`c = (2, 0, 0, 2)` and `b = (1, 0, 0, 1)` satisfy both, while `c₁ - c₀ < b₁ - b₀`.
+$`c = (2, 0, 0, 2)` and $`b = (1, 0, 0, 1)` satisfy both, while $`c_1 - c_0 < b_1 - b_0`.
 
 Conversely, the strong inequalities together with the Euler--Poincaré equality imply the
 polynomial identity, which is how it is obtained when no chain complex is at hand.  For sequences
-of natural numbers `b` and `c`:
+of natural numbers $`b` and $`c`:
 
-* `TauCeti.le_of_forall_sum_range_neg_one_pow_mul_le`: the strong inequalities give `b ≤ c`.
-* `TauCeti.sum_range_neg_one_pow_mul_eq_of_le_succ`: the bounds in adjacent degrees give equality
-  of the Euler sums through `n` when `c (n + 1) ≤ b (n + 1)`.
-* `TauCeti.exists_sum_range_monomial_eq_add_mul`: if the strong inequalities hold below degree
-  `n` and the Euler--Poincaré equality holds in degree `n`, then
-  `∑ᵢ₌₀ⁿ cᵢ tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` with `Q ∈ ℕ[t]`, and the coefficient of `tⁱ` in `Q`
-  is the gap `(cᵢ - cᵢ₋₁ + ⋯ ± c₀) - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)` in the `i`-th strong inequality.
-* `TauCeti.eq_of_forall_sum_range_neg_one_pow_mul_le`: **the lacunary principle.** If the strong
-  inequalities hold in every degree and no two consecutive `cᵢ` are both nonzero, then `b = c`.
+* {forward}`TauCeti.le_of_forall_sum_range_neg_one_pow_mul_le`: the strong inequalities give
+  $`b \le c`.
+* {forward}`TauCeti.sum_range_neg_one_pow_mul_eq_of_le_succ`: the bounds in adjacent degrees give
+  equality of the Euler sums through $`n` when $`c (n + 1) \le b (n + 1)`.
+* {forward}`TauCeti.exists_sum_range_monomial_eq_add_mul`: if the strong inequalities hold below
+  degree $`n` and the Euler--Poincaré equality holds in degree $`n`, then
+  $`\sum_{i=0}^{n} c_i t^i = \sum_{i=0}^{n} b_i t^i + (1 + t) Q(t)` with $`Q \in \mathbb{N}[t]`, and
+  the coefficient of $`t^i` in $`Q` is the gap
+  $`(c_i - c_{i-1} + \cdots \pm c_0) - (b_i - b_{i-1} + \cdots \pm b_0)` in the $`i`-th strong
+  inequality.
+* {forward}`TauCeti.eq_of_forall_sum_range_neg_one_pow_mul_le`: *the lacunary principle.* If the
+  strong inequalities hold in every degree and no two consecutive $`c_i` are both nonzero, then
+  $`b = c`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Section 5.
-* R. Bott, *Lectures on Morse theory, old and new*, Bulletin of the American Mathematical
+* J. Milnor, _Morse Theory_, Section 5.
+* R. Bott, _Lectures on Morse theory, old and new_, Bulletin of the American Mathematical
   Society 7 (1982), 331--358, Section 1.
 -/
 
@@ -69,17 +80,18 @@ universe u v
 
 namespace TauCeti
 
-/-- The gap `(cₘ - cₘ₋₁ + ⋯ ± c₀) - (bₘ - bₘ₋₁ + ⋯ ± b₀)` in the `m`-th strong Morse inequality
-for sequences `b` and `c` of natural numbers. -/
+/-- The gap $`(c_m - c_{m-1} + \cdots \pm c_0) - (b_m - b_{m-1} + \cdots \pm b_0)` in the
+{lean}`m`-th strong Morse inequality for sequences {lean}`b` and {lean}`c` of natural numbers. -/
 private def strongGap (b c : ℕ → ℕ) (m : ℕ) : ℤ :=
   ∑ j ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - j) * c j -
     ∑ j ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - j) * b j
 
-/-- The gap in the `0`-th strong Morse inequality is `c₀ - b₀`. -/
+/-- The gap in the $`0`-th strong Morse inequality is $`c_0 - b_0`. -/
 private theorem strongGap_zero (b c : ℕ → ℕ) : strongGap b c 0 = c 0 - b 0 := by
   simp [strongGap]
 
-/-- The gaps `sₘ` in the strong Morse inequalities satisfy `sₘ₊₁ = cₘ₊₁ - bₘ₊₁ - sₘ`. -/
+/-- The gaps $`s_m` in the strong Morse inequalities satisfy $`s_{m+1} = c_{m+1} - b_{m+1} - s_m`.
+-/
 private theorem strongGap_succ (b c : ℕ → ℕ) (m : ℕ) :
     strongGap b c (m + 1) = c (m + 1) - b (m + 1) - strongGap b c m := by
   rw [strongGap, strongGap, sum_range_succ_neg_one_pow_sub_mul,
@@ -118,13 +130,14 @@ theorem sum_range_neg_one_pow_mul_eq_of_le_succ {b c : ℕ → ℕ} {n : ℕ}
     sum_range_neg_one_pow_sub_mul] at heq
   exact (mul_left_cancel₀ (pow_ne_zero n (neg_ne_zero.2 one_ne_zero)) heq).symm
 
-/-- **The Morse polynomial identity from the strong inequalities.**  Let `b` and `c` be sequences
-of natural numbers satisfying the strong Morse inequalities
-`bₘ - bₘ₋₁ + ⋯ ± b₀ ≤ cₘ - cₘ₋₁ + ⋯ ± c₀` for `m < n` and the Euler--Poincaré equality
-`∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = ∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ`.  Then `∑ᵢ₌₀ⁿ cᵢ Xⁱ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) Q` for a polynomial
-`Q` with natural number coefficients: the coefficient of `Xⁱ` in `Q` is the gap
-`(cᵢ - cᵢ₋₁ + ⋯ ± c₀) - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)` in the `i`-th strong inequality for `i < n`, and
-zero for `i ≥ n`. -/
+/-- *The Morse polynomial identity from the strong inequalities.* Let {lean}`b` and {lean}`c` be
+sequences of natural numbers satisfying the strong Morse inequalities
+$`b_m - b_{m-1} + \cdots \pm b_0 \le c_m - c_{m-1} + \cdots \pm c_0` for $`m < n` and the
+Euler--Poincaré equality $`\sum_{i=0}^{n} (-1)^i b_i = \sum_{i=0}^{n} (-1)^i c_i`. Then
+$`\sum_{i=0}^{n} c_i X^i = \sum_{i=0}^{n} b_i X^i + (1 + X) Q` for a polynomial $`Q` with natural
+number coefficients: the coefficient of $`X^i` in $`Q` is the gap
+$`(c_i - c_{i-1} + \cdots \pm c_0) - (b_i - b_{i-1} + \cdots \pm b_0)` in the $`i`-th strong
+inequality for $`i < n`, and zero for $`i \ge n`. -/
 theorem exists_sum_range_monomial_eq_add_mul {b c : ℕ → ℕ} {n : ℕ}
     (hstrong : ∀ m < n, ∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - i) * b i ≤
       ∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - i) * c i)
@@ -166,9 +179,9 @@ theorem exists_sum_range_monomial_eq_add_mul {b c : ℕ → ℕ} {n : ℕ}
   · simp only [finsetSum_coeff, coeff_monomial_apply, Finset.sum_ite_eq, Finset.mem_range,
       hi.not_gt, ↓reduceIte]
 
-/-- **The lacunary principle.**  Let `b` and `c` be sequences of natural numbers satisfying the
-strong Morse inequalities `bₘ - bₘ₋₁ + ⋯ ± b₀ ≤ cₘ - cₘ₋₁ + ⋯ ± c₀` in every degree `m`.  If no two
-consecutive `cᵢ` are both nonzero, then `b = c`. -/
+/-- *The lacunary principle.* Let {lean}`b` and {lean}`c` be sequences of natural numbers satisfying
+the strong Morse inequalities $`b_m - b_{m-1} + \cdots \pm b_0 \le c_m - c_{m-1} + \cdots \pm c_0`
+in every degree $`m`. If no two consecutive $`c_i` are both nonzero, then $`b = c`. -/
 theorem eq_of_forall_sum_range_neg_one_pow_mul_le {b c : ℕ → ℕ}
     (hstrong : ∀ m, ∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - i) * b i ≤
       ∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - i) * c i)
@@ -204,9 +217,10 @@ namespace ChainComplex
 
 variable (K : ChainComplex (ModuleCat.{v} k) ℕ)
 
-/-- **The strong Morse inequalities.**  If the terms of `K` through degree `n` are finitely
-generated, then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`, where `bᵢ` is the rank of `Hᵢ(K)` and
-`cᵢ` that of `Kᵢ`.  The difference of the two sides is the rank of `Kₙ₊₁ ⟶ Kₙ`. -/
+/-- *The strong Morse inequalities.* If the terms of {lean}`K` through degree {lean}`n` are finitely
+generated, then $`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`, where $`b_i`
+is the rank of $`H_i(K)` and $`c_i` that of $`K_i`. The difference of the two sides is the rank of
+$`K_{n+1} \longrightarrow K_n`. -/
 theorem sum_range_neg_one_pow_mul_finrank_homology_le (n : ℕ)
     (hfinite : ∀ i ≤ n, Module.Finite k (K.X i)) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - i) * finrank k (K.homology i) ≤
@@ -219,10 +233,11 @@ theorem sum_range_neg_one_pow_mul_finrank_homology_le (n : ℕ)
   have hq : (0 : ℤ) ≤ finrank k (LinearMap.range (K.d (n + 1) n).hom) := Nat.cast_nonneg _
   linear_combination -(finrank k (LinearMap.range (K.d (n + 1) n).hom) : ℤ) * hsq + hq
 
-/-- **The truncated Morse polynomial identity.**  If the terms of `K` through degree `n` are
-finitely generated, then in `ℕ[X]`
-`∑ᵢ₌₀ⁿ cᵢ Xⁱ + qₙ Xⁿ⁺¹ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) ∑ᵢ₌₀ⁿ qᵢ Xⁱ`, where `cᵢ` is the rank of `Kᵢ`,
-`bᵢ` that of `Hᵢ(K)` and `qᵢ` the rank of `Kᵢ₊₁ ⟶ Kᵢ`. -/
+/-- *The truncated Morse polynomial identity.* If the terms of {lean}`K` through degree {lean}`n`
+are finitely generated, then in $`\mathbb{N}[X]`
+$`\sum_{i=0}^{n} c_i X^i + q_n X^{n+1} = \sum_{i=0}^{n} b_i X^i + (1 + X) \sum_{i=0}^{n} q_i X^i`,
+where $`c_i` is the rank of $`K_i`, $`b_i` that of $`H_i(K)` and $`q_i` the rank of
+$`K_{i+1} \longrightarrow K_i`. -/
 theorem sum_range_monomial_finrank_X_add_monomial_eq (n : ℕ)
     (hfinite : ∀ i ≤ n, Module.Finite k (K.X i)) :
     ∑ i ∈ Finset.range (n + 1), monomial i (finrank k (K.X i)) +
@@ -236,11 +251,12 @@ theorem sum_range_monomial_finrank_X_add_monomial_eq (n : ℕ)
       have := hfinite (i + 1) hi
       K.finrank_X_succ i
 
-/-- **The Morse polynomial identity.**  If the terms of `K` through degree `n` are finitely
-generated and the differential `Kₙ₊₁ ⟶ Kₙ` vanishes, then in `ℕ[X]`
-`∑ᵢ₌₀ⁿ cᵢ Xⁱ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) Q`, where `cᵢ` is the rank of `Kᵢ`, `bᵢ` that of
-`Hᵢ(K)`, and `Q = ∑ᵢ₌₀ⁿ⁻¹ qᵢ Xⁱ` with `qᵢ` the rank of `Kᵢ₊₁ ⟶ Kᵢ`: the coefficient of `Xⁱ` in
-`Q` is that rank for `i < n` and zero otherwise. -/
+/-- *The Morse polynomial identity.* If the terms of {lean}`K` through degree {lean}`n` are finitely
+generated and the differential $`K_{n+1} \longrightarrow K_n` vanishes, then in $`\mathbb{N}[X]`
+$`\sum_{i=0}^{n} c_i X^i = \sum_{i=0}^{n} b_i X^i + (1 + X) Q`, where $`c_i` is the rank of $`K_i`,
+$`b_i` that of $`H_i(K)`, and $`Q = \sum_{i=0}^{n-1} q_i X^i` with $`q_i` the rank of
+$`K_{i+1} \longrightarrow K_i`: the coefficient of $`X^i` in $`Q` is that rank for $`i < n` and zero
+otherwise. -/
 theorem sum_range_monomial_finrank_X_eq {n : ℕ}
     (hfinite : ∀ i ≤ n, Module.Finite k (K.X i)) (hn : K.d (n + 1) n = 0) :
     ∑ i ∈ Finset.range (n + 1), monomial i (finrank k (K.X i)) =

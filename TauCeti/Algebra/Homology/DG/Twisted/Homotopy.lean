@@ -8,45 +8,56 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Continuation
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrized cocycles and the chain homotopy between continuation maps
 
-A **parametrized cocycle** between two continuation cocycles `ν₀ ν₁ : mP → mQ` (the source's
-Definition 1.11) is a matrix `h x y ∈ 𝒜 (indQ y - ind x - 1)` with
-`d (h x y) = ν₁ x y - ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • (mP x z * h z y)
-  + Σ_z (-1) ^ (ind x - indQ z) • (h x z * mQ z y)`.
-It induces, for every differential graded right module `(ℳ, dM)`, the map
-`homotopyMap h ℳ : ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨Q⟩`, `𝔥 (α ⊗ x) = (-1) ^ |α| Σ_y (α · h x y) ⊗ y`, which lowers
-the total degree by one and is a **chain homotopy** between the two continuation maps:
-`Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺` (`homotopyMap_twistedDifferential`).  So homotopic continuation
-cocycles induce chain homotopic continuation maps.
+A *parametrized cocycle* between two continuation cocycles $`\nu_0, \nu_1 : mP \to mQ` (the source's
+Definition 1.11) is a matrix
+$`h(x, y) \in \mathcal{A}(\operatorname{indQ}(y) - \operatorname{ind}(x) - 1)` with
+$`d(h(x, y)) = \nu_1(x, y) - \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \bullet (mP(x, z) \, h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \bullet (h(x, z) \, mQ(z, y))`.
+It induces, for every differential graded right module $`(\mathcal{M}, dM)`, the map
+$`\operatorname{homotopyMap}(h, \mathcal{M}) : \mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle Q\rangle`
+({forward}`TauCeti.homotopyMap`),
+$`\mathfrak{h}(\alpha \otimes x) = (-1)^{|\alpha|} \sum_y (\alpha \cdot h(x, y)) \otimes y`, which
+lowers the total degree by one and is a *chain homotopy* between the two continuation maps:
+$`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+`
+({forward}`TauCeti.homotopyMap_twistedDifferential`). So homotopic continuation cocycles induce
+chain homotopic continuation maps.
 
-As in `TauCeti.Algebra.Homology.DG.Twisted.Continuation`, the map is defined for any matrix, the
-theorems take the degree and parametrized equations as hypotheses, and the bundled
-`ParametrizedCocycle` comes last.  The Koszul sign `(-1) ^ |α|` is the Koszul twist of parameter
-one of `TauCeti.Algebra.Homology.DG.Twisted.Complex`.
+As in {module}`TauCeti.Algebra.Homology.DG.Twisted.Continuation`, the map is defined for any matrix,
+the theorems take the degree and parametrized equations as hypotheses, and the bundled
+{forward (full := TauCeti.ParametrizedCocycle)}`ParametrizedCocycle` comes last. The Koszul sign
+$`(-1)^{|\alpha|}` is the Koszul twist of parameter one of
+{module}`TauCeti.Algebra.Homology.DG.Twisted.Complex`.
 
 ## Main definitions
 
-* `TauCeti.homotopyMap h ℳ`: the map `(P → M) →ₗ[R] (Q → M)` of a matrix `h`.
-* `TauCeti.ParametrizedCocycle ν₀ ν₁`: parametrized cocycles between continuation cocycles, and
-  `TauCeti.ParametrizedCocycle.ofEq`: the zero parametrized cocycle between equal ones.
-* `TauCeti.ParametrizedCocycle.symm`, `TauCeti.ParametrizedCocycle.trans`: parametrized cocycles
-  reverse and compose, so being joined by one is an equivalence relation.
-* `TauCeti.ParametrizedCocycle.compRight`, `TauCeti.ParametrizedCocycle.compLeft`: parametrized
-  cocycles compose with continuation cocycles on either side.
+* {forward}`TauCeti.homotopyMap` applied to $`h` and ℳ: the $`R`-linear map
+  $`(P \to M) \to (Q \to M)` of a matrix {forward (full := TauCeti.ParametrizedCocycle.h)}`h`.
+* {forward}`TauCeti.ParametrizedCocycle` between ν₀ and ν₁: parametrized cocycles between
+  continuation cocycles, and {forward}`TauCeti.ParametrizedCocycle.ofEq`: the zero parametrized
+  cocycle between equal ones.
+* {forward}`TauCeti.ParametrizedCocycle.symm`, {forward}`TauCeti.ParametrizedCocycle.trans`:
+  parametrized cocycles reverse and compose, so being joined by one is an equivalence relation.
+* {forward}`TauCeti.ParametrizedCocycle.compRight`, {forward}`TauCeti.ParametrizedCocycle.compLeft`:
+  parametrized cocycles compose with continuation cocycles on either side.
 
 ## Main results
 
-* `TauCeti.homotopyMap_mem_twistedTotalGrading`: the homotopy map lowers the total degree by one.
-* `TauCeti.parametrized_iff_map`: the parametrized equation in matrix form,
-  `d h = ν₁ - ν₀ + τ(mP) h + τ(h) mQ` with the sign twist `τ`.
-* `TauCeti.homotopyMap_twistedDifferential`: the chain homotopy identity
-  `Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺` for a differential graded right module.
-* `TauCeti.homotopyMap_mem_twistedIndexFiltration`,
-  `TauCeti.ParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`: over an algebra concentrated in
-  degrees `≤ 0`, the homotopy map raises the index filtration by at most one.
+* {forward}`TauCeti.homotopyMap_mem_twistedTotalGrading`: the homotopy map lowers the total degree
+  by one.
+* {forward}`TauCeti.parametrized_iff_map`: the parametrized equation in matrix form,
+  $`d h = \nu_1 - \nu_0 + \tau(mP) \, h + \tau(h) \, mQ` with the sign twist $`\tau`.
+* {forward}`TauCeti.homotopyMap_twistedDifferential`: the chain homotopy identity
+  $`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+` for a differential graded
+  right module.
+* {forward}`TauCeti.homotopyMap_mem_twistedIndexFiltration`,
+  {forward}`TauCeti.ParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`: over an algebra
+  concentrated in degrees $`\le 0`, the homotopy map raises the index filtration by at most one.
 
 ## References
 
@@ -70,10 +81,13 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} [CommRing R] [Semiring A]
   {P : Type uP} {Q : Type uQ} [Fintype P]
   [AddCommMonoid M] [Module R M] [Module Aᵐᵒᵖ M] [SMulCommClass R Aᵐᵒᵖ M]
 
-/-- The map `ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨Q⟩` of a matrix `h : P → Q → A` with the Koszul sign, on the models
-`P → M` and `Q → M`: its `y`-component is `(𝔥 f) y = Σ_x op (h x y) • ε (f x)`, where `ε` is the
-Koszul twist of parameter one, so that on a homogeneous elementary tensor
-`𝔥 (α ⊗ x) = (-1) ^ |α| Σ_y (α · h x y) ⊗ y` (`homotopyMap_single`). -/
+/-- The map $`\mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle Q\rangle` of a
+matrix $`h : P \to Q \to A` with the Koszul sign, on the models $`P \to M` and $`Q \to M`: its
+$`y`-component is
+$`(\mathfrak{h} f)(y) = \sum_x \operatorname{op}(h(x, y)) \bullet \varepsilon(f(x))`, where
+$`\varepsilon` is the Koszul twist of parameter one, so that on a homogeneous elementary tensor
+$`\mathfrak{h}(\alpha \otimes x) = (-1)^{|\alpha|} \sum_y (\alpha \cdot h(x, y)) \otimes y`
+({forward}`homotopyMap_single`). -/
 noncomputable def homotopyMap (h : P → Q → A) (ℳ : ℤ → Submodule R M)
     [DirectSum.Decomposition ℳ] : (P → M) →ₗ[R] (Q → M) where
   toFun f y := ∑ x, op (h x y) • (InternalGrading.ofDecomposition ℳ).koszulTwist 1 (f x)
@@ -101,8 +115,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} [CommRing R] [Semiring A]
   [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M] [SMulCommClass R Aᵐᵒᵖ M]
   (h : P → Q → A) {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ]
 
-/-- The `y`-component of the homotopy map of a homogeneous elementary tensor `α ⊗ x`, with `α` of
-degree `q`. -/
+/-- The {lean}`y`-component of the homotopy map of a homogeneous elementary tensor
+$`\alpha \otimes x`, with {lean}`α` of degree {lean}`q`. -/
 theorem homotopyMap_single_apply [DecidableEq P] (x : P) {q : ℤ} {α : M} (hα : α ∈ ℳ q) (y : Q) :
     homotopyMap h ℳ (Pi.single x α) y = q.negOnePow • (op (h x y) • α) := by
   -- The Koszul twist of parameter one acts on `α` by the `ℤˣ`-scalar `q.negOnePow`.
@@ -115,7 +129,7 @@ theorem homotopyMap_single_apply [DecidableEq P] (x : P) {q : ℤ} {α : M} (hα
     Finset.sum_ite_eq', Finset.mem_univ, ite_true, hε, smul_comm (op (h x y)) q.negOnePow]
 
 /-- The homotopy map of a homogeneous elementary tensor:
-`𝔥 (α ⊗ x) = (-1) ^ |α| Σ_y (α · h x y) ⊗ y`. -/
+$`\mathfrak{h}(\alpha \otimes x) = (-1)^{|\alpha|} \sum_y (\alpha \cdot h(x, y)) \otimes y`. -/
 theorem homotopyMap_single [Fintype Q] [DecidableEq P] [DecidableEq Q] (x : P) {q : ℤ} {α : M}
     (hα : α ∈ ℳ q) :
     homotopyMap h ℳ (Pi.single x α) = ∑ y, Pi.single y (q.negOnePow • (op (h x y) • α)) := by
@@ -139,8 +153,8 @@ variable [CommRing R] [Semiring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
 
-/-- The homotopy map of a matrix with homogeneous entries of degree `indQ y - ind x - 1` lowers
-the total degree by one. -/
+/-- The homotopy map of a matrix with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1` lowers the total degree by one. -/
 theorem homotopyMap_mem_twistedTotalGrading (hh : ∀ x y, h x y ∈ 𝒜 (indQ y - ind x - 1))
     {n : ℤ} {f : P → M} (hf : f ∈ twistedTotalGrading ℳ ind n) :
     homotopyMap h ℳ f ∈ twistedTotalGrading ℳ indQ (n - 1) := by
@@ -165,9 +179,9 @@ section Filtration
 variable [CommRing R] [Semiring A] [AddCommMonoid M] [Module R M] [Module Aᵐᵒᵖ M]
   [SMulCommClass R Aᵐᵒᵖ M] {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ]
 
-/-- The homotopy map of a matrix with no entries raising the index by more than `s` raises the
-index filtration by at most `s`: it sends families supported in indices `≤ p` to families
-supported in indices `≤ p + s`. -/
+/-- The homotopy map of a matrix with no entries raising the index by more than {lean}`s` raises the
+index filtration by at most {lean}`s`: it sends families supported in indices $`\le p` to families
+supported in indices $`\le p + s`. -/
 theorem homotopyMap_mem_twistedIndexFiltration {s : ℤ} (hh : ∀ x y, ind x + s < indQ y → h x y = 0)
     {p : ℤ} {f : P → M} (hf : f ∈ twistedIndexFiltration (R := R) ind p) :
     homotopyMap h ℳ f ∈ twistedIndexFiltration (R := R) indQ (p + s) := by
@@ -189,9 +203,10 @@ variable [CommRing R] [Ring A] [Algebra R A]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   (mP : P → P → A) (mQ : Q → Q → A) (ν₀ ν₁ : P → Q → A) (dM : M →ₗ[R] M)
 
-/-- **The chain homotopy identity**: for a matrix `h` with homogeneous entries which satisfies the
-parametrized equation between the continuation cocycles `ν₀` and `ν₁`, and a differential graded
-right module `(ℳ, dM)`, `Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺`. -/
+/-- *The chain homotopy identity*: for a matrix {lean}`h` with homogeneous entries which satisfies
+the parametrized equation between the continuation cocycles {lean}`ν₀` and {lean}`ν₁`, and a
+differential graded right module {lean}`(ℳ, dM)`,
+$`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+`. -/
 theorem homotopyMap_twistedDifferential (hh : ∀ x y, h x y ∈ 𝒜 (indQ y - ind x - 1))
     (hm : ∀ x y, mP x y ∈ 𝒜 (ind y - ind x + 1))
     (hp : ∀ x y, d (h x y) = ν₁ x y - ν₀ x y + ∑ z, (ind x - ind z).negOnePow • (mP x z * h z y) +
@@ -272,8 +287,9 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {P : Type uP} {Q : Type uQ} {ind : P → ℤ} {indQ : Q → ℤ} [Fintype P] [Fintype Q]
   {d : A →ₗ[R] A}
 
-/-- The parametrized equation, in matrix form: `d h = ν₁ - ν₀ + τ(mP) h + τ(h) mQ`, where `τ` is
-the sign twist `Matrix.signTwist`. -/
+/-- The parametrized equation, in matrix form:
+$`d h = \nu_1 - \nu_0 + \tau(mP) \, h + \tau(h) \, mQ`, where $`\tau` is the sign twist
+{name}`Matrix.signTwist`. -/
 theorem parametrized_iff_map (h ν₀ ν₁ : Matrix P Q A) (mP : Matrix P P A) (mQ : Matrix Q Q A) :
     (∀ x y, d (h x y) = ν₁ x y - ν₀ x y +
       ∑ z, (ind x - ind z).negOnePow • (mP x z * h z y) +
@@ -300,14 +316,15 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   {𝒜 : ℤ → Submodule R A} {d : A →ₗ[R] A}
   {mP : TwistingCocycle 𝒜 d P ind} {mQ : TwistingCocycle 𝒜 d Q indQ}
 
-/-- A **parametrized cocycle** between two continuation cocycles `ν₀` and `ν₁` (the source's
-Definition 1.11): a matrix `h x y ∈ 𝒜 (indQ y - ind x - 1)` with
-`d (h x y) = ν₁ x y - ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • (mP x z * h z y)
-  + Σ_z (-1) ^ (ind x - indQ z) • (h x z * mQ z y)`. -/
+/-- A *parametrized cocycle* between two continuation cocycles {lean}`ν₀` and {lean}`ν₁` (the
+source's Definition 1.11): a matrix
+$`h(x, y) \in \mathcal{A}(\operatorname{indQ}(y) - \operatorname{ind}(x) - 1)` with
+$`d(h(x, y)) = \nu_1(x, y) - \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \bullet (mP(x, z) \, h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \bullet (h(x, z) \, mQ(z, y))`.
+-/
 structure ParametrizedCocycle (ν₀ ν₁ : ContinuationCocycle mP mQ) where
   /-- The entries of the parametrized cocycle. -/
   h : P → Q → A
-  /-- The entry `h x y` has cohomological degree `indQ y - ind x - 1`. -/
+  /-- The entry $`h(x, y)` has cohomological degree {lean}`indQ y - ind x - 1`. -/
   mem_graded : ∀ x y, h x y ∈ 𝒜 (indQ y - ind x - 1)
   /-- The parametrized equation. -/
   parametrized : ∀ x y, d (h x y) = ν₁.ν x y - ν₀.ν x y +
@@ -338,8 +355,8 @@ def ofEq (hν : ν₀ = ν₁) : ParametrizedCocycle ν₀ ν₁ where
 theorem ofEq_h (hν : ν₀ = ν₁) : (ofEq hν).h = 0 :=
   (rfl)
 
-/-- Over an algebra concentrated in cohomological degrees `≤ 0`, a parametrized cocycle has no
-entries raising the index by more than one: `h x y` has degree `indQ y - ind x - 1`. -/
+/-- Over an algebra concentrated in cohomological degrees $`\le 0`, a parametrized cocycle has no
+entries raising the index by more than one: $`h(x, y)` has degree {lean}`indQ y - ind x - 1`. -/
 theorem h_eq_zero_of_add_one_lt_of_nonpos (η : ParametrizedCocycle ν₀ ν₁)
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) {x : P} {y : Q} (hxy : ind x + 1 < indQ y) : η.h x y = 0 := by
   have hη := η.mem_graded x y
@@ -368,8 +385,8 @@ variable [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   {dM : M →ₗ[R] M} {hA : IsDGAlgebra 𝒜 d}
 
-/-- **Homotopic continuation cocycles induce chain homotopic continuation maps**:
-`Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺`. -/
+/-- *Homotopic continuation cocycles induce chain homotopic continuation maps*:
+$`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+`. -/
 theorem homotopyMap_twistedDifferential (η : ParametrizedCocycle ν₀ ν₁)
     (hM : IsDGRightModule hA ℳ dM) (f : P → M) :
     continuationMap R M ν₁.ν f - continuationMap R M ν₀.ν f =
@@ -404,8 +421,8 @@ theorem map_eq (η : ParametrizedCocycle ν₀ ν₁) :
         (Matrix.of η.h).signTwist ind indQ * Matrix.of mQ.m :=
   (parametrized_iff_map _ _ _ _ _).1 η.parametrized
 
-/-- **Parametrized cocycles reverse**: the negative of a parametrized cocycle from `ν₀` to `ν₁` is
-a parametrized cocycle from `ν₁` to `ν₀`. -/
+/-- *Parametrized cocycles reverse*: the negative of a parametrized cocycle from {lean}`ν₀` to
+{lean}`ν₁` is a parametrized cocycle from {lean}`ν₁` to {lean}`ν₀`. -/
 def symm (η : ParametrizedCocycle ν₀ ν₁) : ParametrizedCocycle ν₁ ν₀ where
   h := -η.h
   mem_graded x y := neg_mem (η.mem_graded x y)
@@ -418,8 +435,8 @@ def symm (η : ParametrizedCocycle ν₀ ν₁) : ParametrizedCocycle ν₁ ν�
 theorem symm_h (η : ParametrizedCocycle ν₀ ν₁) : η.symm.h = -η.h :=
   (rfl)
 
-/-- **Parametrized cocycles compose**: the sum of parametrized cocycles from `ν₀` to `ν₁` and from
-`ν₁` to `ν₂` is a parametrized cocycle from `ν₀` to `ν₂`. -/
+/-- *Parametrized cocycles compose*: the sum of parametrized cocycles from {lean}`ν₀` to {lean}`ν₁`
+and from {lean}`ν₁` to {lean}`ν₂` is a parametrized cocycle from {lean}`ν₀` to {lean}`ν₂`. -/
 def trans (η₁ : ParametrizedCocycle ν₀ ν₁) (η₂ : ParametrizedCocycle ν₁ ν₂) :
     ParametrizedCocycle ν₀ ν₂ where
   h := η₁.h + η₂.h
@@ -436,8 +453,9 @@ theorem trans_h (η₁ : ParametrizedCocycle ν₀ ν₁) (η₂ : ParametrizedC
 
 variable [GradedAlgebra 𝒜] (hA : IsDGAlgebra 𝒜 d)
 
-/-- **Composing on the right with a continuation cocycle**: a parametrized cocycle `η` from `ν₀`
-to `ν₁` gives the parametrized cocycle `η μ` from `ν₀ μ` to `ν₁ μ`. -/
+/-- *Composing on the right with a continuation cocycle*: a parametrized cocycle {lean}`η` from
+{lean}`ν₀` to {lean}`ν₁` gives the parametrized cocycle $`\eta \mu` from $`\nu_0 \mu` to
+$`\nu_1 \mu`. -/
 def compRight (η : ParametrizedCocycle ν₀ ν₁) (μ : ContinuationCocycle mQ mS) :
     ParametrizedCocycle (ν₀.comp hA μ) (ν₁.comp hA μ) where
   h := Matrix.of η.h * Matrix.of μ.ν
@@ -467,8 +485,9 @@ theorem compRight_h (η : ParametrizedCocycle ν₀ ν₁) (μ : ContinuationCoc
     (η.compRight hA μ).h = Matrix.of η.h * Matrix.of μ.ν :=
   (rfl)
 
-/-- **Composing on the left with a continuation cocycle**: a parametrized cocycle `η` from `ν₀` to
-`ν₁` gives the parametrized cocycle `τ(μ) η` from `μ ν₀` to `μ ν₁`, where `τ` is the sign twist. -/
+/-- *Composing on the left with a continuation cocycle*: a parametrized cocycle {lean}`η` from
+{lean}`ν₀` to {lean}`ν₁` gives the parametrized cocycle $`\tau(\mu) \eta` from $`\mu \nu_0` to
+$`\mu \nu_1`, where $`\tau` is the sign twist. -/
 def compLeft (η : ParametrizedCocycle ν₀ ν₁) (μ : ContinuationCocycle mT mP) :
     ParametrizedCocycle (μ.comp hA ν₀) (μ.comp hA ν₁) where
   h := (Matrix.of μ.ν).signTwist indT ind * Matrix.of η.h

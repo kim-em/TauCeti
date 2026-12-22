@@ -9,33 +9,40 @@ public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Category
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Complex
 public import TauCeti.CategoryTheory.DG.HomComplexData
 public import TauCeti.CategoryTheory.DG.ClosedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded category of right A-infinity modules
 
-Right `A∞` modules over a fixed algebra form a DG category. Its Hom complexes are the
+Right $`A_\infty` modules over a fixed algebra form a DG category. Its Hom complexes are the
 homogeneous maps of cofree bar comodules, with differential the graded commutator with the
 module bar differentials. The existing cochain composition and Leibniz rule supply the
-enrichment through `DGCategoryData.ofKeller`.
+enrichment through {name (full := TauCeti.DGCategoryData.ofKeller)}`DGCategoryData.ofKeller`.
 
-The homogeneous calculus agrees with the cochain calculus. In Mathlib's enriched factor
-order, composition of degrees `p` and `q` is `(-1)^(p*q)` times composition of bar maps
-in reversed order. The closed degree-zero morphisms are exactly `AInfinityRightModuleHom`,
-compatibly with identities and composition. The resulting functor from bundled modules to
-Mathlib's underlying category of the enrichment is full and faithful.
+The homogeneous calculus agrees with the cochain calculus. In Mathlib's enriched factor order,
+composition of degrees $`p` and $`q` is $`(-1)^{p\cdot q}` times composition of bar maps in reversed
+order. The closed degree-zero morphisms are exactly
+{name (full := TauCeti.AInfinityRightModuleHom)}`AInfinityRightModuleHom`, compatibly with
+identities and composition. The resulting functor from bundled modules to Mathlib's underlying
+category of the enrichment is full and faithful.
 
-The functor `toClosedCategory` exposes its object map so that the types of its target
-morphisms reduce to those of the original objects of the enrichment.
+The functor {forward (full := TauCeti.AInfinityRightModuleCat.toClosedCategory)}`toClosedCategory`
+exposes its object map so that the types of its target morphisms reduce to those of the original
+objects of the enrichment.
 
-Bundling allows independent universes for the base, algebra, and modules. The DG enrichment
-uses a common universe, as required by `DGCategoryData` and its `ModuleCat R` Hom complexes.
+Bundling allows independent universes for the base, algebra, and modules. The DG enrichment uses a
+common universe, as required by
+{forward_lean (ns := TauCeti.AInfinityRightModuleCat)}`DGCategoryData` and its {name}`ModuleCat`
+over $`R` Hom complexes.
 
 The construction and transport interface follow
-`TauCeti.Algebra.Homology.DG.Module.Right.DGCategory`.
+{module -checked}`TauCeti.Algebra.Homology.DG.Module.Right.DGCategory`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -54,7 +61,7 @@ variable {R : Type u} {A : Type u} [CommRing R] [AddCommGroup A] [Module R A]
 
 namespace AInfinityRightModuleCat
 
-/-- The Hom complexes and Keller-ordered cochain composition of right `A∞` modules,
+/-- The Hom complexes and Keller-ordered cochain composition of right $`A_\infty` modules,
 converted to Mathlib's enriched factor order. -/
 noncomputable def homComplexData : DGCategoryData R (AInfinityRightModuleCat.{u, u, u} AA) :=
   DGCategoryData.ofKeller
@@ -77,7 +84,7 @@ theorem homComplexData_hom :
     (homComplexData (AA := AA)).hom M N = homComplex M.str N.str :=
   (rfl)
 
-/-- The differential graded enrichment of right `A∞` modules over `AA`. -/
+/-- The differential graded enrichment of right $`A_\infty` modules over {lean}`AA`. -/
 noncomputable instance instDGCategory : DGCategory R (AInfinityRightModuleCat.{u, u, u} AA) :=
   (homComplexData (AA := AA)).toDGCategory
 

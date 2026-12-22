@@ -15,13 +15,13 @@ set_option doc.verso true
 /-!
 # Higher Massey products of A-infinity algebras
 
-Let $`x_0, \ldots, x_{n+1}` be cohomology classes of an `A∞` algebra $`A`. A _defining system_ for
-their Massey product assigns to every proper block $`[a, a + b)` of the positions
+Let $`x_0, \ldots, x_{n+1}` be cohomology classes of an $`A_\infty` algebra $`A`. A _defining
+system_ for their Massey product assigns to every proper block $`[a, a + b)` of the positions
 $`0, \ldots, n + 1`, that is every block other than the whole interval, an entry $`e a b \in A`,
-such that the entries `e i 1` of the blocks of length one are cycles representing the classes `x i`,
-and such that on every proper block of length at least two the defining equation
+such that the entries $`e(i, 1)` of the blocks of length one are cycles representing the classes
+$`x_i`, and such that on every proper block of length at least two the defining equation
 
-`∑ b_k (e c₀ (c₁ - c₀), e c₁ (c₂ - c₁), …) = 0`
+$`\sum b_k(e(c_0, c_1 - c_0), e(c_1, c_2 - c_1), \ldots) = 0`
 
 holds, the sum running over all ways $`a = c_0 < c_1 < \cdots < c_k = a + b` of cutting the block
 into consecutive sub-blocks, with $`b_k` the suspended Taylor component of $`A` in arity $`k`. The
@@ -33,9 +33,9 @@ from the proper blocks, so that a defining system is determined by its entries o
 
 The sum over cuttings is the suspended Taylor map applied to the block word of the entries,
 {name}`TauCeti.ReducedTensorWords.blockWord`. The equations are stated with the suspended Taylor
-map, which is the stored `A∞` structure; unsuspended, the arity-$`k` term is $`m_k` with the Koszul
-twists of {name}`TauCeti.AInfinityAlgebra.taylor_of_tprod`. On a block of length two the defining
-equation reads `m₁ (e a 2) + m₂ (τ (e a 1), e (a + 1) 1) = 0`
+map, which is the stored $`A_\infty` structure; unsuspended, the arity-$`k` term is $`m_k` with the
+Koszul twists of {name}`TauCeti.AInfinityAlgebra.taylor_of_tprod`. On a block of length two the
+defining equation reads $`m_1(e(a, 2)) + m_2(\tau(e(a, 1)), e(a + 1, 1)) = 0`
 ({forward (full := TauCeti.AInfinityAlgebra.taylor_blockWord_two)}`taylor_blockWord_two`), with
 $`\tau` the degree-one Koszul twist.
 
@@ -46,7 +46,7 @@ letter given by the Massey cycle.  Since the bar differential squares to zero, t
 is a cycle ({forward}`TauCeti.AInfinityAlgebra.MasseyDefiningSystem.cycle_mem_cycles`).  No sign
 computation is needed: all signs are carried by the suspension.
 
-For two classes the Massey product is the single class `τx · y`
+For two classes the Massey product is the single class $`\tau x \cdot y`
 ({forward (full := TauCeti.AInfinityAlgebra.masseyProduct_two)}`masseyProduct_two`). For three
 classes it is the triple Massey product {name}`TauCeti.AInfinityAlgebra.tripleMasseyProduct` after
 twisting the middle class
@@ -55,12 +55,13 @@ of the middle block is the Koszul twist of the representative used there. On hom
 Koszul twists are signs, so for two and three classes the suspended convention used here agrees with
 the classical products up to sign.
 
-The higher operations of an `A∞` algebra produce defining systems. Let $`f : H \to A` be an `A∞`
-morphism and let $`y_0, \ldots, y_{n+1} \in H` be elements on whose proper blocks the suspended
-Taylor map of $`H` vanishes; in particular they are cycles. The images under the bar map of $`f` of
-the blocks of the word $`y_0 \cdots y_{n+1}` are the block words of the Taylor components of $`f` on
-these blocks, so the components on the proper blocks form a defining system for the classes of the
-`f₁ (y i)`, whose Massey cycle is cohomologous to $`f_1 (b_{n+2} (y_0, \ldots, y_{n+1}))`
+The higher operations of an $`A_\infty` algebra produce defining systems. Let $`f : H \to A` be an
+$`A_\infty` morphism and let $`y_0, \ldots, y_{n+1} \in H` be elements on whose proper blocks the
+suspended Taylor map of $`H` vanishes; in particular they are cycles. The images under the bar map
+of $`f` of the blocks of the word $`y_0 \cdots y_{n+1}` are the block words of the Taylor components
+of $`f` on these blocks, so the components on the proper blocks form a defining system for the
+classes of the $`f_1(y_i)`, whose Massey cycle is cohomologous to
+$`f_1 (b_{n+2} (y_0, \ldots, y_{n+1}))`
 ({forward}`TauCeti.AInfinityHom.cohomologyClass_mem_masseyProduct`). For the inclusion of a minimal
 model this says that the higher operations of the minimal model select elements of the higher Massey
 products; that consequence lives in
@@ -85,11 +86,11 @@ products; that consequence lives in
 * {forward}`TauCeti.AInfinityAlgebra.MasseyDefiningSystem.cycle_mem_cycles`: the Massey cycle is a
   cycle.
 * {forward}`TauCeti.AInfinityAlgebra.masseyProduct_two`: the Massey product of two classes is
-  `τx · y`.
+  $`\tau x \cdot y`.
 * {forward}`TauCeti.AInfinityAlgebra.masseyProduct_three`: the Massey product of three classes is a
   triple Massey product.
-* {forward}`TauCeti.AInfinityHom.cohomologyClass_mem_masseyProduct`: an `A∞` morphism carries the
-  higher operations on elements with vanishing lower operations into the Massey product of their
+* {forward}`TauCeti.AInfinityHom.cohomologyClass_mem_masseyProduct`: an $`A_\infty` morphism carries
+  the higher operations on elements with vanishing lower operations into the Massey product of their
   images.
 
 ## References
@@ -118,7 +119,7 @@ variable (𝒜 : AInfinityAlgebra R A)
 /-! ### The bar differential on block families -/
 
 /-- On the block word of a block of length two, the suspended Taylor map is
-`m₁ (e a 2) + m₂ (τ (e a 1), e (a + 1) 1)`, with $`\tau` the degree-one Koszul twist. -/
+$`m_1(e(a, 2)) + m_2(\tau(e(a, 1)), e(a + 1, 1))`, with $`\tau` the degree-one Koszul twist. -/
 theorem taylor_blockWord_two (e : ℕ → ℕ → A) (a : ℕ) :
     𝒜.taylor (blockWord R e a 2) =
       𝒜.m 1 ![e a 2] + 𝒜.m 2 ![𝒜.grading.koszulTwist 1 (e a 1), e (a + 1) 1] := by
@@ -182,7 +183,7 @@ variable (𝒜)
 /-- A *defining system* for the Massey product $`\langle x_0, \ldots, x_{n+1}\rangle`: an entry
 $`\operatorname{entry}(a, b)` for every proper block $`[a, a + b)` of the positions
 $`0, \ldots, n + 1`, vanishing away from those blocks, such that the entries of the blocks of length
-one are cycles representing the classes `x i`, and such that the suspended Taylor map vanishes on
+one are cycles representing the classes $`x_i`, and such that the suspended Taylor map vanishes on
 the block word of the entries of every proper block of length at least two. -/
 structure MasseyDefiningSystem {n : ℕ} (x : Fin (n + 2) → 𝒜.Cohomology) where
   /-- The entry of the block $`[a, a + b)`. -/
@@ -287,14 +288,14 @@ theorem MasseyDefiningSystem.value_mem {n : ℕ} {x : Fin (n + 2) → 𝒜.Cohom
 
 namespace MasseyDefiningSystem
 
-/-- The Massey cycle of a defining system for two classes is `m₂ (τ e₀, e₁)`, with $`e_0`, $`e_1`
-the representatives and $`\tau` the degree-one Koszul twist. -/
+/-- The Massey cycle of a defining system for two classes is $`m_2(\tau e_0, e_1)`, with $`e_0`,
+$`e_1` the representatives and $`\tau` the degree-one Koszul twist. -/
 theorem cycle_two {x : Fin 2 → 𝒜.Cohomology} (S : 𝒜.MasseyDefiningSystem x) :
     S.cycle = 𝒜.m 2 ![𝒜.grading.koszulTwist 1 (S.entry 0 1), S.entry 1 1] := by
   simp only [cycle_eq_sum, zero_add, Finset.sum_range_one, Nat.sub_zero, blockWord_one,
     prepend_ofLetter, taylor_of_two]
 
-/-- The value of a defining system for two classes {lean}`x`, $`y` is `τx · y`. -/
+/-- The value of a defining system for two classes {lean}`x`, $`y` is $`\tau x \cdot y`. -/
 theorem value_two {x : Fin 2 → 𝒜.Cohomology} (S : 𝒜.MasseyDefiningSystem x) :
     S.value = 𝒜.cohomologyGrading.koszulTwist 1 (x 0) * x 1 := by
   rw [value_def, ← S.cohomologyClass_entry 0, ← S.cohomologyClass_entry 1,
@@ -302,8 +303,8 @@ theorem value_two {x : Fin 2 → 𝒜.Cohomology} (S : 𝒜.MasseyDefiningSystem
   exact 𝒜.cohomologyClass_congr _ _ S.cycle_two
 
 /-- The Massey cycle of a defining system for three classes, with representatives $`e_0 = e 0 1`,
-$`e_1 = e 1 1`, $`e_2 = e 2 1` and bounding entries `e 0 2`, `e 1 2`:
-`m₂ (τ e₀, e 1 2) + m₃ (e₀, τ e₁, e₂) + m₂ (τ (e 0 2), e₂)`. -/
+$`e_1 = e 1 1`, $`e_2 = e 2 1` and bounding entries $`e(0, 2)`, $`e(1, 2)`:
+$`m_2(\tau e_0, e(1, 2)) + m_3(e_0, \tau e_1, e_2) + m_2(\tau(e(0, 2)), e_2)`. -/
 theorem cycle_three {x : Fin 3 → 𝒜.Cohomology} (S : 𝒜.MasseyDefiningSystem x) :
     S.cycle = 𝒜.m 2 ![𝒜.grading.koszulTwist 1 (S.entry 0 1), S.entry 1 2] +
       𝒜.m 3 ![S.entry 0 1, 𝒜.grading.koszulTwist 1 (S.entry 1 1), S.entry 2 1] +
@@ -318,8 +319,8 @@ theorem cycle_three {x : Fin 3 → 𝒜.Cohomology} (S : 𝒜.MasseyDefiningSyst
 
 end MasseyDefiningSystem
 
-/-- *The Massey product of two classes* is the single class `τx · y`, with $`\tau` the degree-one
-Koszul twist. -/
+/-- *The Massey product of two classes* is the single class $`\tau x \cdot y`, with $`\tau` the
+degree-one Koszul twist. -/
 theorem masseyProduct_two (x y : 𝒜.Cohomology) :
     𝒜.masseyProduct ![x, y] = {𝒜.cohomologyGrading.koszulTwist 1 x * y} := by
   ext w
@@ -346,8 +347,8 @@ theorem masseyProduct_two (x y : 𝒜.Cohomology) :
     exact ⟨S, S.value_two⟩
 
 /-- Every value of a defining system for $`\langle x, y, z\rangle` is the value of the triple
-defining system for {lean}`x`, `τy`, {lean}`z` with representatives `e 0 1`, $`\tau (e 1 1)`,
-`e 2 1` and bounding cochains $`\tau (e 0 2)` and `-e 1 2`. -/
+defining system for {lean}`x`, $`\tau y`, {lean}`z` with representatives $`e(0, 1)`,
+$`\tau (e 1 1)`, $`e(2, 1)` and bounding cochains $`\tau (e 0 2)` and $`-e(1, 2)`. -/
 private theorem masseyProduct_three_subset (x y z : 𝒜.Cohomology) :
     𝒜.masseyProduct ![x, y, z] ⊆
       𝒜.tripleMasseyProduct x (𝒜.cohomologyGrading.koszulTwist 1 y) z := by
@@ -384,9 +385,9 @@ private theorem masseyProduct_three_subset (x y z : 𝒜.Cohomology) :
   simp only [T, ← mul_apply, map_neg]
   abel
 
-/-- Every value of a triple defining system for {lean}`x`, `τy`, {lean}`z` is the value of the
-defining system for $`\langle x, y, z\rangle` with entries {lean}`a`, `τb`, $`c` on the blocks of
-length one and `τu`, $`-v` on the blocks of length two. -/
+/-- Every value of a triple defining system for {lean}`x`, $`\tau y`, {lean}`z` is the value of the
+defining system for $`\langle x, y, z\rangle` with entries {lean}`a`, $`\tau b`, $`c` on the blocks
+of length one and $`\tau u`, $`-v` on the blocks of length two. -/
 private theorem tripleMasseyProduct_subset_masseyProduct_three (x y z : 𝒜.Cohomology) :
     𝒜.tripleMasseyProduct x (𝒜.cohomologyGrading.koszulTwist 1 y) z ⊆
       𝒜.masseyProduct ![x, y, z] := by
@@ -437,11 +438,11 @@ private theorem tripleMasseyProduct_subset_masseyProduct_three (x y z : 𝒜.Coh
   abel
 
 /-- *The Massey product of three classes is a triple Massey product*: $`\langle x, y, z\rangle` in
-the sense of defining systems on blocks is the triple Massey product of {lean}`x`, `τy`, {lean}`z`,
-with $`\tau` the degree-one Koszul twist. The entry of the middle block is the Koszul twist of the
-middle representative of a triple defining system, and the entries `e 0 2`, `e 1 2` of the blocks of
-length two are the twist of the first bounding cochain and the negative of the second. On a
-homogeneous class {lean}`y` the twist is the sign $`(-1)^{|y|}`. -/
+the sense of defining systems on blocks is the triple Massey product of {lean}`x`, $`\tau y`,
+{lean}`z`, with $`\tau` the degree-one Koszul twist. The entry of the middle block is the Koszul
+twist of the middle representative of a triple defining system, and the entries $`e(0, 2)`,
+$`e(1, 2)` of the blocks of length two are the twist of the first bounding cochain and the negative
+of the second. On a homogeneous class {lean}`y` the twist is the sign $`(-1)^{|y|}`. -/
 theorem masseyProduct_three (x y z : 𝒜.Cohomology) :
     𝒜.masseyProduct ![x, y, z] =
       𝒜.tripleMasseyProduct x (𝒜.cohomologyGrading.koszulTwist 1 y) z :=
@@ -455,11 +456,11 @@ namespace AInfinityHom
 
 variable {ℋ : AInfinityAlgebra R H} {𝒜 : AInfinityAlgebra R A}
 
-/-- *Higher operations encode defining systems.* Let $`f : H \to A` be an `A∞` morphism and let
-$`y_0, \ldots, y_{n+1}` be elements of {lean}`H` such that the suspended Taylor map of {lean}`H`
-vanishes on every proper block $`y_a \cdots y_{a+b-1}` (in particular every `y i` is a cycle). Then
+/-- *Higher operations encode defining systems.* Let $`f : H \to A` be an $`A_\infty` morphism and
+let $`y_0, \ldots, y_{n+1}` be elements of {lean}`H` such that the suspended Taylor map of {lean}`H`
+vanishes on every proper block $`y_a \cdots y_{a+b-1}` (in particular every $`y_i` is a cycle). Then
 the class of $`f_1 (b_{n+2} (y_0, \ldots, y_{n+1}))` lies in the Massey product of the classes of
-the `f₁ (y i)`. The defining system consists of the Taylor components of {lean}`f` on the proper
+the $`f_1(y_i)`. The defining system consists of the Taylor components of {lean}`f` on the proper
 blocks of $`y_0 \cdots y_{n+1}`. -/
 theorem cohomologyClass_mem_masseyProduct (f : AInfinityHom ℋ 𝒜) {n : ℕ} {y : Fin (n + 2) → H}
     (hy : ∀ a b, 0 < b → b ≤ n + 1 → a + b ≤ n + 2 → ℋ.taylor (subword R y a b) = 0) :

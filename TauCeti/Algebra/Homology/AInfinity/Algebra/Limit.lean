@@ -12,24 +12,27 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Limits of stabilising sequences of `A∞` algebra structures
+# Limits of stabilising sequences of $`A_\infty` algebra structures
 
-Let $`\mathcal{A}_0, \mathcal{A}_1, \ldots` be `A∞` structures on $`(A, G)` whose suspended Taylor
-maps _stabilise_: for every $`n`, the Taylor maps of $`\mathcal{A}_{n+1}` and $`\mathcal{A}_n` agree
-on $`\operatorname{filtration}(R, A, n)`. There is then a unique `A∞` structure
-{forward}`TauCeti.AInfinityAlgebra.limit` on $`(A, G)` whose Taylor map agrees with `(𝒜 n).taylor`
-on $`\operatorname{filtration}(R, A, n)` for all $`n`. Its bar coderivation agrees with
-`(𝒜 n).barDifferential` on $`\operatorname{filtration}(R, A, n)`, and therefore squares to zero
-everywhere.
+Let $`\mathcal{A}_0, \mathcal{A}_1, \ldots` be $`A_\infty` structures on $`(A, G)` whose suspended
+Taylor maps _stabilise_: for every $`n`, the Taylor maps of $`\mathcal{A}_{n+1}` and
+$`\mathcal{A}_n` agree on $`\operatorname{filtration}(R, A, n)`. There is then a unique $`A_\infty`
+structure {forward}`TauCeti.AInfinityAlgebra.limit` on $`(A, G)` whose Taylor map agrees with the
+Taylor map {name (full := TauCeti.AInfinityAlgebra.taylor)}`taylor` of $`\mathcal{A}_n` on
+$`\operatorname{filtration}(R, A, n)` for all $`n`. Its bar coderivation agrees with the bar
+differential {name (full := TauCeti.AInfinityAlgebra.barDifferential)}`barDifferential` of
+$`\mathcal{A}_n` on $`\operatorname{filtration}(R, A, n)`, and therefore squares to zero everywhere.
 
-Whereas `TauCeti.AInfinityHom.limit` takes the limit of comparison morphisms toward a fixed target
-algebra, {forward}`TauCeti.AInfinityAlgebra.limit` constructs the limit `A∞` structure itself when
+Whereas
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Limit")}`TauCeti.AInfinityHom.limit`
+takes the limit of comparison morphisms toward a fixed target algebra,
+{forward}`TauCeti.AInfinityAlgebra.limit` constructs the limit $`A_\infty` structure itself when
 arity-wise gauge transformations modify higher operations inductively, as in unit strictification.
 
 ## Main definitions
 
-* {forward}`TauCeti.AInfinityAlgebra.limit`: limit of a stabilising sequence of `A∞` structures with
-  a common grading.
+* {forward}`TauCeti.AInfinityAlgebra.limit`: limit of a stabilising sequence of $`A_\infty`
+  structures with a common grading.
 
 ## Main results
 
@@ -47,7 +50,8 @@ arity-wise gauge transformations modify higher operations inductively, as in uni
 
 * T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
   cohomologies*, Trudy Tbiliss. Mat. Inst. 91 (1988), 19--27.
-* K. Lefèvre-Hasegawa, _Sur les `A∞`-catégories_, Ph.D. thesis, Université Paris 7 (2003), Ch. 3.
+* K. Lefèvre-Hasegawa, _Sur les $`A_\infty`-catégories_, Ph.D. thesis, Université Paris 7 (2003),
+  Ch. 3.
 * B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
 -/
 
@@ -103,9 +107,10 @@ private theorem gradedCoderiv_filtrationLimit_taylor_comp_self :
 
 end Stabilising
 
-/-- The *limit* of a stabilising sequence of `A∞` structures $`\mathcal{A} n` with common grading
-{lean}`G`, whose Taylor map agrees with `(𝒜 n).taylor` on $`\operatorname{filtration}(R, A, n)` for
-every $`n`. -/
+/-- The *limit* of a stabilising sequence of $`A_\infty` structures $`\mathcal{A} n` with common
+grading {lean}`G`, whose Taylor map agrees with the Taylor map
+{name (full := TauCeti.AInfinityAlgebra.taylor)}`taylor` of $`\mathcal{A}_n` on
+$`\operatorname{filtration}(R, A, n)` for every $`n`. -/
 noncomputable def limit {G : InternalGrading R A ℤ} (𝒜 : ℕ → AInfinityAlgebra R A)
     (hG : ∀ n, (𝒜 n).grading = G)
     (h𝒜 : ∀ n, ∀ z ∈ filtration R A n, (𝒜 (n + 1)).taylor z = (𝒜 n).taylor z) :
@@ -121,7 +126,7 @@ variable {G : InternalGrading R A ℤ} {𝒜 : ℕ → AInfinityAlgebra R A}
 
 include hG h𝒜
 
-/-- The limit `A∞` structure has the common grading {lean}`G`. -/
+/-- The limit $`A_\infty` structure has the common grading {lean}`G`. -/
 @[simp]
 theorem limit_grading : (limit 𝒜 hG h𝒜).grading = G := by rw [limit, ofTaylor_grading]
 
@@ -148,8 +153,9 @@ theorem m_limit_of_le {k n : ℕ} (hkn : k ≤ n) : (limit 𝒜 hG h𝒜).m k = 
 @[simp]
 theorem m_limit (n : ℕ) : (limit 𝒜 hG h𝒜).m n = (𝒜 n).m n := m_limit_of_le hG h𝒜 le_rfl
 
-/-- The limit is the unique `A∞` structure with grading {lean}`G` whose Taylor map agrees with
-`(𝒜 n).taylor` on $`\operatorname{filtration}(R, A, n)` for every $`n`. -/
+/-- The limit is the unique $`A_\infty` structure with grading {lean}`G` whose Taylor map agrees
+with the Taylor map {name (full := TauCeti.AInfinityAlgebra.taylor)}`taylor` of $`\mathcal{A}_n` on
+$`\operatorname{filtration}(R, A, n)` for every $`n`. -/
 theorem eq_limit {ℋ : AInfinityAlgebra R A} (hℋG : ℋ.grading = G)
     (hℋ : ∀ n, ∀ z ∈ filtration R A n, ℋ.taylor z = (𝒜 n).taylor z) : ℋ = limit 𝒜 hG h𝒜 := by
   have htaylor : ℋ.taylor = (limit 𝒜 hG h𝒜).taylor := LinearMap.ext fun z ↦ by

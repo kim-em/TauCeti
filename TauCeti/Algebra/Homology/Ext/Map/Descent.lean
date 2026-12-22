@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.Ext.Coproduct
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Reduction criteria for descent of extensions
 

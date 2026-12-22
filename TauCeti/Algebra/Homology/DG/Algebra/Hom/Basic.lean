@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.NonUnital
 public import TauCeti.Algebra.GradedFunLike
 public import TauCeti.RingTheory.GradedAlgebra.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of differential graded algebras
 
 A morphism of differential graded algebras is a graded algebra homomorphism that commutes with the
-differentials.  This file bundles those maps as `TauCeti.DGAlgHom` and supplies their
+differentials.  This file bundles those maps as {forward}`TauCeti.DGAlgHom` and supplies their
 extensionality, identity, and composition API; the induced maps on cycles and cohomology are built
-on top of it in `TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology`.
+on top of it in {module -checked}`TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology`.
 
 For unital DG algebras, forgetting preservation of the unit gives a nonunital DG algebra morphism.
 This forgetful operation preserves identities and composition.
@@ -25,16 +28,18 @@ differentials, since each homogeneous target element has a homogeneous preimage.
 
 ## Main definitions
 
-* `TauCeti.DGAlgHom`: a graded algebra homomorphism commuting with the differentials.
-* `TauCeti.DGAlgHom.id` and `TauCeti.DGAlgHom.comp`: the identity morphism and the composition of
-  two morphisms of differential graded algebras.
-* `TauCeti.DGAlgHom.toNonUnitalDGAlgHom`: forget that a DG algebra morphism preserves units.
-* `TauCeti.IsDGAlgebra.of_surjective`: descent of the DG laws along a surjective graded map.
+* {forward}`TauCeti.DGAlgHom`: a graded algebra homomorphism commuting with the differentials.
+* {forward}`TauCeti.DGAlgHom.id` and {forward}`TauCeti.DGAlgHom.comp`: the identity morphism and the
+  composition of two morphisms of differential graded algebras.
+* {forward}`TauCeti.DGAlgHom.toNonUnitalDGAlgHom`: forget that a DG algebra morphism preserves
+  units.
+* {forward}`TauCeti.IsDGAlgebra.of_surjective`: descent of the DG laws along a surjective graded
+  map.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section

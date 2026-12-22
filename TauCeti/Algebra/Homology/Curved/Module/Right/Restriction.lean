@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Homology.Curved.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars for curved right DG modules
 
-A strict curved algebra morphism `f : A → B` restricts a curved right `B`-module to a
-curved right `A`-module, with action `x · a = x · f(a)`. The grading and differential are
+A strict curved algebra morphism $`f : A \to B` restricts a curved right $`B`-module to a
+curved right $`A`-module, with action $`x \cdot a = x \cdot f(a)`. The grading and differential are
 unchanged. Preservation of curvature is essential: it identifies the square of the original
 differential with the new curvature action.
 
@@ -22,9 +24,9 @@ so it defines a DG functor and hence functors on closed morphisms and on homotop
 No flatness or centrality hypothesis is needed. This is the restriction operation used in
 change-of-rings adjunctions; no assertion about derived equivalences is made here.
 
-The underlying graded restriction is `TauCeti.GradedModuleCat.restrictScalarsObj`; no new
+The underlying graded restriction is {name}`TauCeti.GradedModuleCat.restrictScalarsObj`; no new
 module carrier or parallel category of curved modules is introduced. The DG functor is assembled
-with `CategoryTheory.EnrichedFunctor.ofDGMap`. Objects support independent universes; the
+with {name}`CategoryTheory.EnrichedFunctor.ofDGMap`. Objects support independent universes; the
 functors use the existing DG enrichment, where the ground ring, algebra, and modules share a
 universe.
 

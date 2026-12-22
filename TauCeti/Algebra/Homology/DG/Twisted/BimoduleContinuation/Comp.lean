@@ -11,60 +11,73 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Functor
 
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.Finset.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing continuation cocycles through bimodules
 
-Let `mP`, `mQ` and `mS` be twisting cocycles over DG algebras `𝒜`, `ℬ` and `𝒞`. A continuation
-cocycle `ν₁` from `mP` to `mQ` through a DG `(𝒜, ℬ)`-bimodule `N₁` and a continuation cocycle
-`ν₂` from `mQ` to `mS` through a DG `(ℬ, 𝒞)`-bimodule `N₂`
-(`TauCeti.BimoduleContinuationCocycle`) compose to the continuation cocycle from `mP` to `mS`
-through the DG `(𝒜, 𝒞)`-bimodule `N₁ ⊗_ℬ N₂` with entries
+Let $`mP`, $`mQ` and $`mS` be twisting cocycles over DG algebras $`\mathcal{A}`, $`\mathcal{B}` and
+$`\mathcal{C}`. A continuation cocycle $`\nu_1` from $`mP` to $`mQ` through a DG
+$`(\mathcal{A}, \mathcal{B})`-bimodule $`N_1` and a continuation cocycle $`\nu_2` from $`mQ` to
+$`mS` through a DG $`(\mathcal{B}, \mathcal{C})`-bimodule $`N_2`
+({name}`TauCeti.BimoduleContinuationCocycle`) compose to the continuation cocycle from $`mP` to
+$`mS` through the DG $`(\mathcal{A}, \mathcal{C})`-bimodule $`N_1 \otimes_{\mathcal{B}} N_2` with
+entries
 
-`(ν₁.comp ν₂) x y = Σ_z ν₁ x z ⊗ ν₂ z y`
+$`\operatorname{comp}(\nu_1, \nu_2)(x, y) = \sum_z \nu_1(x, z) \otimes \nu_2(z, y)`
 
-(`TauCeti.BimoduleContinuationCocycle.comp`), the matrix product of `ν₁` and `ν₂` with the
-products replaced by the tensor product over `ℬ`. Its continuation map is the composite of the two
-continuation maps, followed by the reassociation `(ℳ ⊗ N₁) ⊗ N₂ ≅ ℳ ⊗ (N₁ ⊗ N₂)` of the
-coefficients (`TauCeti.BimoduleContinuationCocycle.continuationHom_comp`). The entries of a
-continuation cocycle can also be pushed along a morphism of DG bimodules `g : N ⟶ N'`
-(`TauCeti.BimoduleContinuationCocycle.map`), and its continuation map is then followed by `ℳ ⊗ g`
-(`TauCeti.BimoduleContinuationCocycle.continuationHom_map`). For a pairing `μ : N₁ ⊗ N₂ ⟶ N₃`,
-the continuation map of `(ν₁.comp ν₂).map μ` is the composite of the two continuation maps followed
-by `(m ⊗ n₁) ⊗ n₂ ↦ m ⊗ μ (n₁ ⊗ n₂)`
-(`TauCeti.BimoduleContinuationCocycle.continuationHom_map_comp`). The composition is natural in the
-bimodules (`TauCeti.BimoduleContinuationCocycle.map_comp_map`) and associative up to the
-reassociation of the bimodules (`TauCeti.BimoduleContinuationCocycle.comp_assoc`).
+({forward}`TauCeti.BimoduleContinuationCocycle.comp`), the matrix product of $`\nu_1` and $`\nu_2`
+with the products replaced by the tensor product over $`\mathcal{B}`. Its continuation map is the
+composite of the two continuation maps, followed by the reassociation
+$`(\mathcal{M} \otimes N_1) \otimes N_2 \cong \mathcal{M} \otimes (N_1 \otimes N_2)` of the
+coefficients ({forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_comp`). The entries of a
+continuation cocycle can also be pushed along a morphism of DG bimodules $`g : N \longrightarrow N'`
+({forward}`TauCeti.BimoduleContinuationCocycle.map`), and its continuation map is then followed by
+$`\mathcal{M} \otimes g` ({forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_map`). For a
+pairing $`\mu : N_1 \otimes N_2 \longrightarrow N_3`, the continuation map of
+$`\operatorname{map}(\operatorname{comp}(\nu_1, \nu_2), \mu)` is the composite of the two
+continuation maps followed by $`(m \otimes n_1) \otimes n_2 \mapsto m \otimes \mu (n_1 \otimes n_2)`
+({forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_map_comp`). The composition is
+natural in the bimodules ({forward}`TauCeti.BimoduleContinuationCocycle.map_comp_map`) and
+associative up to the reassociation of the bimodules
+({forward}`TauCeti.BimoduleContinuationCocycle.comp_assoc`).
 
-For the chains `C_*(Ω_{x₀} X)`, `C_*(Ω_{x₁} X)` and `C_*(Ω_{x₂} X)` on the Moore loops at three
-points of a space, with the chain bimodules of the Moore paths between them, this is how two
-successive changes of basepoint of a twisted complex compose: the composite cocycle, pushed along
-the concatenation of Moore paths `C_*(P_{x₀→x₁} X) ⊗ C_*(P_{x₁→x₂} X) → C_*(P_{x₀→x₂} X)`, is a
-continuation cocycle through the paths from `x₀` to `x₂`, whose continuation map is the composite of
-the two changes of basepoint followed by the concatenation of path chains in the coefficients
-(`TauCeti.BimoduleContinuationCocycle.continuationHom_map_pathChainConcat_comp`, in
-`TauCeti/AlgebraicTopology/DGLocalSystem/Path/CompositeChange.lean`).
+For the chains $`C_*(\Omega_{x_0} X)`, $`C_*(\Omega_{x_1} X)` and $`C_*(\Omega_{x_2} X)` on the
+Moore loops at three points of a space, with the chain bimodules of the Moore paths between them,
+this is how two successive changes of basepoint of a twisted complex compose: the composite cocycle,
+pushed along the concatenation of Moore paths
+$`C_*(P_{x_0 \to x_1} X) \otimes C_*(P_{x_1 \to x_2} X) \to C_*(P_{x_0 \to x_2} X)`, is a
+continuation cocycle through the paths from $`x_0` to $`x_2`, whose continuation map is the
+composite of the two changes of basepoint followed by the concatenation of path chains in the
+coefficients
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.CompositeChange")}`TauCeti.BimoduleContinuationCocycle.continuationHom_map_pathChainConcat_comp`,
+in {module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.CompositeChange`).
 
 ## Main definitions
 
-* `TauCeti.BimoduleContinuationCocycle.map`: the continuation cocycle with entries pushed along a
-  morphism of DG bimodules.
-* `TauCeti.BimoduleContinuationCocycle.comp`: the composite of two continuation cocycles through
-  bimodules, through their tensor product.
+* {forward}`TauCeti.BimoduleContinuationCocycle.map`: the continuation cocycle with entries pushed
+  along a morphism of DG bimodules.
+* {forward}`TauCeti.BimoduleContinuationCocycle.comp`: the composite of two continuation cocycles
+  through bimodules, through their tensor product.
 
 ## Main results
 
-* `TauCeti.BimoduleContinuationCocycle.continuationHom_map`: the continuation map of `ν.map g` is
-  that of `ν` followed by `ℳ ⊗ g`.
-* `TauCeti.BimoduleContinuationCocycle.continuationHom_map_comp`: the continuation map of a
-  composite pushed along a pairing `μ : N₁ ⊗ N₂ ⟶ N₃` is the composite of the two continuation
-  maps followed by `(m ⊗ n₁) ⊗ n₂ ↦ m ⊗ μ (n₁ ⊗ n₂)` on the coefficients.
-* `TauCeti.BimoduleContinuationCocycle.continuationHom_comp`: the continuation map of a composite
-  is the composite of the two continuation maps followed by the reassociation
-  `(ℳ ⊗ N₁) ⊗ N₂ ≅ ℳ ⊗ (N₁ ⊗ N₂)` of the coefficients.
-* `TauCeti.BimoduleContinuationCocycle.map_comp_map`: the composition is natural in the bimodules.
-* `TauCeti.BimoduleContinuationCocycle.comp_assoc`: the composition is associative up to the
-  reassociation of the bimodules.
+* {forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_map`: the continuation map of
+  $`\operatorname{map}(\nu, g)` is that of $`\nu` followed by $`\mathcal{M} \otimes g`.
+* {forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_map_comp`: the continuation map of a
+  composite pushed along a pairing $`\mu : N_1 \otimes N_2 \longrightarrow N_3` is the composite of
+  the two continuation maps followed by
+  $`(m \otimes n_1) \otimes n_2 \mapsto m \otimes \mu (n_1 \otimes n_2)` on the coefficients.
+* {forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_comp`: the continuation map of a
+  composite is the composite of the two continuation maps followed by the reassociation
+  $`(\mathcal{M} \otimes N_1) \otimes N_2 \cong \mathcal{M} \otimes (N_1 \otimes N_2)` of the
+  coefficients.
+* {forward}`TauCeti.BimoduleContinuationCocycle.map_comp_map`: the composition is natural in the
+  bimodules.
+* {forward}`TauCeti.BimoduleContinuationCocycle.comp_assoc`: the composition is associative up to
+  the reassociation of the bimodules.
 
 ## References
 
@@ -95,11 +108,11 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
 
 namespace BimoduleContinuationCocycle
 
-/-- Morphisms into the twisted complex of a DG right module `K` agree as soon as their components
-agree as functions on the generators. Unlike
-`TauCeti.TwistingCocycle.twistedCochainComplex_hom_ext`, the components are read through the
-instances of the bundled module `K`, as in
-`TauCeti.TwistingCocycle.twistedCochainComplexFunctor`. -/
+/-- Morphisms into the twisted complex of a DG right module {lean}`K` agree as soon as their
+components agree as functions on the generators. Unlike
+{name}`TauCeti.TwistingCocycle.twistedCochainComplex_hom_ext`, the components are read through the
+instances of the bundled module {lean}`K`, as in
+{name}`TauCeti.TwistingCocycle.twistedCochainComplexFunctor`. -/
 private theorem twistedCochainComplex_hom_ext_apply {T : Type uP} [Fintype T] {indT : T → ℤ}
     {m : TwistingCocycle 𝒞 dC T indT} {K : DGRightModuleCat.{uR, uC, uK} hC}
     {X : CochainComplex (ModuleCat.{max uP uK} R) ℤ}
@@ -118,8 +131,8 @@ section Map
 variable {mP : TwistingCocycle 𝒜 dA P ind} {mQ : TwistingCocycle ℬ dB Q indQ}
   {N N' N'' : DGBimoduleCat.{uR, uA, uB, uN} hA hB}
 
-/-- The continuation cocycle through `N'` obtained from a continuation cocycle through `N` by
-applying a morphism of DG bimodules `g : N ⟶ N'` to its entries. -/
+/-- The continuation cocycle through {lean}`N'` obtained from a continuation cocycle through
+{lean}`N` by applying a morphism of DG bimodules $`g : N \longrightarrow N'` to its entries. -/
 def map (ν : BimoduleContinuationCocycle mP mQ N) (g : N ⟶ N') :
     BimoduleContinuationCocycle mP mQ N' where
   ν x y := g (ν.ν x y)
@@ -142,9 +155,10 @@ theorem map_map (ν : BimoduleContinuationCocycle mP mQ N) (g : N ⟶ N') (g' : 
     (ν.map g).map g' = ν.map (g ≫ g') :=
   ext fun _ _ ↦ (DGBimoduleCat.comp_apply _ _ _).symm
 
-/-- **The continuation map of a pushed continuation cocycle**: the continuation map of `ν.map g`
-is the continuation map of `ν` followed by the morphism of twisted complexes induced by the
-morphism `ℳ ⊗ g : ℳ ⊗ N ⟶ ℳ ⊗ N'` of coefficients. -/
+/-- *The continuation map of a pushed continuation cocycle*: the continuation map of {lean}`ν.map g`
+is the continuation map of {name}`ν` followed by the morphism of twisted complexes induced by the
+morphism $`\mathcal{M} \otimes g : \mathcal{M} \otimes N \longrightarrow \mathcal{M} \otimes N'` of
+coefficients. -/
 theorem continuationHom_map (ν : BimoduleContinuationCocycle mP mQ N) (g : N ⟶ N')
     (M : DGRightModuleCat.{uR, uA, max uM uN} hA) :
     (ν.map g).continuationHom M =
@@ -175,8 +189,9 @@ section Def
 attribute [local instance 100] leftModule rightModule leftIsScalarTower rightIsScalarTower
   outerSMulCommClass
 
-/-- The continuation equation of the matrix `Σ_z ν₁ x z ⊗ ν₂ z y`. The two sums in which `mQ`
-acts, on the right of `ν₁` and on the left of `ν₂`, cancel across the balanced tensor product. -/
+/-- The continuation equation of the matrix $`\Sigma_z \nu_1 x z \otimes \nu_2 z y`. The two sums in
+which {lean}`mQ` acts, on the right of {lean}`ν₁` and on the left of {lean}`ν₂`, cancel across the
+balanced tensor product. -/
 private theorem continuation_comp (ν₁ : BimoduleContinuationCocycle mP mQ N₁)
     (ν₂ : BimoduleContinuationCocycle mQ mS N₂) (x : P) (y : S) :
     (DGBimoduleCat.tensorObj N₁ N₂).differential
@@ -224,9 +239,10 @@ private theorem continuation_comp (ν₁ : BimoduleContinuationCocycle mP mQ N�
         rw [Int.negOnePow_eq_neg_of_odd_sub (b := indQ w - ind x) ⟨ind x - indQ w - 1, by ring⟩,
           Units.neg_smul, neg_add_cancel]
 
-/-- **The composite of two continuation cocycles through bimodules**: from continuation cocycles
-`ν₁` from `mP` to `mQ` through `N₁` and `ν₂` from `mQ` to `mS` through `N₂`, the continuation
-cocycle from `mP` to `mS` through `N₁ ⊗_ℬ N₂` with entries `Σ_z ν₁ x z ⊗ ν₂ z y`. -/
+/-- *The composite of two continuation cocycles through bimodules*: from continuation cocycles
+{lean}`ν₁` from {lean}`mP` to {lean}`mQ` through {lean}`N₁` and {lean}`ν₂` from {lean}`mQ` to
+{lean}`mS` through {lean}`N₂`, the continuation cocycle from {lean}`mP` to {lean}`mS` through
+$`N_1 \otimes_{\mathcal{B}} N_2` with entries $`\Sigma_z \nu_1 x z \otimes \nu_2 z y`. -/
 def comp (ν₁ : BimoduleContinuationCocycle mP mQ N₁) (ν₂ : BimoduleContinuationCocycle mQ mS N₂) :
     BimoduleContinuationCocycle mP mS (DGBimoduleCat.tensorObj N₁ N₂) where
   ν x y := ∑ z, tmul R B (ν₁.ν x z) (ν₂.ν z y)
@@ -237,7 +253,7 @@ def comp (ν₁ : BimoduleContinuationCocycle mP mQ N₁) (ν₂ : BimoduleConti
   continuation := continuation_comp ν₁ ν₂
 
 /-- A morphism out of a tensor product of DG bimodules is additive on finite sums of pure tensors.
-This is `map_sum`, read through the underlying modules: on a concrete tensor product, the
+This is {name}`map_sum`, read through the underlying modules: on a concrete tensor product, the
 instances found for its carrier differ from the bundled ones up to unfolding. -/
 private theorem map_sum_tmul {X : DGBimoduleCat.{uR, uA, uB, uN} hA hB}
     {Y : DGBimoduleCat.{uR, uB, uC, uN} hB hC} {Z : DGBimoduleCat.{uR, uA, uC, uN} hA hC}
@@ -258,9 +274,9 @@ theorem comp_ν (ν₁ : BimoduleContinuationCocycle mP mQ N₁)
     (ν₁.comp ν₂).ν x y = ∑ z, tmul R B (ν₁.ν x z) (ν₂.ν z y) :=
   (rfl)
 
-/-- **Composition is natural in the bimodules**: pushing the entries of `ν₁` and `ν₂` along
-morphisms `g₁` and `g₂` before composing is pushing the entries of the composite along
-`g₁ ⊗ g₂`. -/
+/-- *Composition is natural in the bimodules*: pushing the entries of {lean}`ν₁` and {lean}`ν₂`
+along morphisms {lean}`g₁` and {lean}`g₂` before composing is pushing the entries of the composite
+along $`g_1 \otimes g_2`. -/
 theorem map_comp_map {N₁' : DGBimoduleCat.{uR, uA, uB, uN} hA hB}
     {N₂' : DGBimoduleCat.{uR, uB, uC, uN} hB hC} (ν₁ : BimoduleContinuationCocycle mP mQ N₁)
     (ν₂ : BimoduleContinuationCocycle mQ mS N₂) (g₁ : N₁ ⟶ N₁') (g₂ : N₂ ⟶ N₂') :
@@ -276,8 +292,8 @@ section Assoc
 -- of `N₁ ⊗ (N₂ ⊗ N₃)`.
 attribute [local instance 100] leftModule leftIsScalarTower
 
-/-- **Composition is associative**, up to the reassociation
-`(N₁ ⊗ N₂) ⊗ N₃ ≅ N₁ ⊗ (N₂ ⊗ N₃)` of the bimodules. -/
+/-- *Composition is associative*, up to the reassociation
+$`(N_1 \otimes N_2) \otimes N_3 \cong N_1 \otimes (N_2 \otimes N_3)` of the bimodules. -/
 theorem comp_assoc {D : Type uD} [Ring D] [Algebra R D] {𝒟 : ℤ → Submodule R D}
     [GradedAlgebra 𝒟] {dD : D →ₗ[R] D} {hD : IsDGAlgebra 𝒟 dD} {T : Type uP} [Fintype T]
     {indT : T → ℤ} {mT : TwistingCocycle 𝒟 dD T indT} {N₃ : DGBimoduleCat.{uR, uC, uD, uN} hC hD}
@@ -300,10 +316,11 @@ theorem comp_assoc {D : Type uD} [Ring D] [Algebra R D] {𝒟 : ℤ → Submodul
 
 end Assoc
 
-/-- **The continuation map of a composite, pushed along a pairing**: for a morphism of DG
-bimodules `μ : N₁ ⊗ N₂ ⟶ N₃`, the continuation map of `(ν₁.comp ν₂).map μ` with coefficients in
-`ℳ` is the continuation map of `ν₁`, followed by the continuation map of `ν₂` with coefficients in
-`ℳ ⊗ N₁`, followed by the morphism `(m ⊗ n₁) ⊗ n₂ ↦ m ⊗ μ (n₁ ⊗ n₂)` of coefficients. -/
+/-- *The continuation map of a composite, pushed along a pairing*: for a morphism of DG bimodules
+$`\mu : N_1 \otimes N_2 \longrightarrow N_3`, the continuation map of {lean}`(ν₁.comp ν₂).map μ`
+with coefficients in $`\mathcal{M}` is the continuation map of {lean}`ν₁`, followed by the
+continuation map of {lean}`ν₂` with coefficients in $`\mathcal{M} \otimes N_1`, followed by the
+morphism $`(m \otimes n_1) \otimes n_2 \mapsto m \otimes \mu (n_1 \otimes n_2)` of coefficients. -/
 theorem continuationHom_map_comp (ν₁ : BimoduleContinuationCocycle mP mQ N₁)
     (ν₂ : BimoduleContinuationCocycle mQ mS N₂)
     {N₃ : DGBimoduleCat.{uR, uA, uC, uN} hA hC} (μ : DGBimoduleCat.tensorObj N₁ N₂ ⟶ N₃)
@@ -365,9 +382,10 @@ theorem continuationHom_map_comp (ν₁ : BimoduleContinuationCocycle mP mQ N₁
       (congrArg (tmul R A (g x)) (map_sum_tmul μ _ _)).trans (tmul_sum _ _ _ _ _)
   exact h
 
-/-- **The continuation map of a composite**: the continuation map of `ν₁.comp ν₂` with
-coefficients in `ℳ` is the continuation map of `ν₁`, followed by the continuation map of `ν₂` with
-coefficients in `ℳ ⊗ N₁`, followed by the reassociation `(ℳ ⊗ N₁) ⊗ N₂ ≅ ℳ ⊗ (N₁ ⊗ N₂)` of the
+/-- *The continuation map of a composite*: the continuation map of {lean}`ν₁.comp ν₂` with
+coefficients in $`\mathcal{M}` is the continuation map of {lean}`ν₁`, followed by the continuation
+map of {lean}`ν₂` with coefficients in $`\mathcal{M} \otimes N_1`, followed by the reassociation
+$`(\mathcal{M} \otimes N_1) \otimes N_2 \cong \mathcal{M} \otimes (N_1 \otimes N_2)` of the
 coefficients. -/
 theorem continuationHom_comp (ν₁ : BimoduleContinuationCocycle mP mQ N₁)
     (ν₂ : BimoduleContinuationCocycle mQ mS N₂) (M : DGRightModuleCat.{uR, uA, max uM uN} hA) :

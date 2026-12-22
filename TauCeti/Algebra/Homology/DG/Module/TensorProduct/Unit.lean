@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Module.TensorProduct.Complex
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit isomorphisms for balanced DG tensor complexes
 
 The regular DG bimodule is a unit for the ordinary balanced tensor product. The action maps
-`A ⊗_A N → N` and `M ⊗_A A → M` preserve degree and commute with differentials, so they
-identify the tensor complexes with the underlying module complexes. The inverse maps insert
-`1`, whose degree is zero and whose differential vanishes.
+$`A \otimes_A N \to N` and $`M \otimes_A A \to M` preserve degree and commute with differentials, so
+they identify the tensor complexes with the underlying module complexes. The inverse maps insert
+$`1`, whose degree is zero and whose differential vanishes.
 
 The algebra and module carriers may have independent universes. The target complex is lifted
 to the universe of the tensor product. This is only a universe lift: the forward components
-are the action maps and the inverse components are insertion of `1`. These are underived
+are the action maps and the inverse components are insertion of $`1`. These are underived
 isomorphisms and require no flatness hypothesis.
 
 ## Main definitions
 
-* `cochainComplexLid`: tensoring the regular right DG module with a left DG module returns it.
-* `cochainComplexRid`: tensoring a right DG module with the regular left module returns it.
+* {forward (full := TauCeti.BalancedTensorProduct.cochainComplexLid)}`cochainComplexLid`: tensoring
+  the regular right DG module with a left DG module returns it.
+* {forward (full := TauCeti.BalancedTensorProduct.cochainComplexRid)}`cochainComplexRid`: tensoring
+  a right DG module with the regular left module returns it.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section

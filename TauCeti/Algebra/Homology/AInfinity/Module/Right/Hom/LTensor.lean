@@ -12,65 +12,71 @@ import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Multilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending morphisms and homotopies of `A∞` modules over `A` to `A ⊗ B`
+# Extending morphisms and homotopies of $`A_\infty` modules over $`A` to $`A \otimes B`
 
-Let `(B, d_B)` be an ungraded differential algebra over a ring `R` of characteristic two. An
-ungraded `A∞` right module `M` over `(A, d)` extends to the `A∞` module `B ⊗ M` over `A ⊗ B`
-(`TauCeti.UngradedAInfinityRightModule.lTensor`). This file extends morphisms and homotopies in the
-same way: a morphism `f : M → M'` gives the morphism `B ⊗ f : B ⊗ M → B ⊗ M'`
-(`TauCeti.UngradedAInfinityRightModuleHom.lTensor`) with components
+Let $`(B, d_B)` be an ungraded differential algebra over a ring $`R` of characteristic two. An
+ungraded $`A_\infty` right module $`M` over $`(A, d)` extends to the $`A_\infty` module
+$`B \otimes M` over $`A \otimes B` ({name}`TauCeti.UngradedAInfinityRightModule.lTensor`). This file
+extends morphisms and homotopies in the same way: a morphism $`f : M \to M'` gives the morphism
+$`B \otimes f : B \otimes M \to B \otimes M'`
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor`) with components
 
-`(B ⊗ f)_{n+1}(b₀ ⊗ m, a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = b₀ b₁ ⋯ bₙ ⊗ f_{n+1}(m, a₁, …, aₙ)`,
+$`(B \otimes f)_{n+1}(b_0 \otimes m, a_1 \otimes b_1, \ldots, a_n \otimes b_n) = b_0 b_1 \cdots b_n \otimes f_{n+1}(m, a_1, \ldots, a_n)`,
 
-with no correction in arity one, and a homotopy `H` between `f` and `g` gives the homotopy
-`B ⊗ H` between `B ⊗ f` and `B ⊗ g` (`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.lTensor`),
-with components given by the same formula. The components are `B`-linear for left multiplication
-on the factor `B` (`MultilinearMap.lTensorMul_apply_smul`).
+with no correction in arity one, and a homotopy $`H` between $`f` and $`g` gives the homotopy
+$`B \otimes H` between $`B \otimes f` and $`B \otimes g`
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.lTensor`), with components given by the
+same formula. The components are $`B`-linear for left multiplication on the factor $`B`
+({name}`MultilinearMap.lTensorMul_apply_smul`).
 
-**The relations.** On pure tensors, the left-hand side of the relation of length `n` of the family
-`B ⊗ F`, for any family `F` of maps `M → M'`, is `b₀ b₁ ⋯ bₙ` tensored with that of `F`. Three
-further terms carry `d_B` and are tensored with `F_{n+1}(m, a₁, …, aₙ)`: `d_B b₀ · b₁ ⋯ bₙ` from
-`m₁` of `B ⊗ M`, `d_B (b₀ b₁ ⋯ bₙ)` from `m₁` of `B ⊗ M'`, and `b₀ · d_B (b₁ ⋯ bₙ)` from the
-differential terms. By the Leibniz rule they add up to twice `d_B (b₀ ⋯ bₙ)`, which vanishes in
-characteristic two. Since the left-hand side is multilinear in the algebra inputs and linear in
-the module input (`TauCeti.UngradedAInfinityRightModuleHom.relation`), the relation of `B ⊗ F` is
-`B ⊗` the relation of `F` (`MultilinearMap.lTensorMul`). For a morphism this is `0`, and for a
-homotopy it is `B ⊗ (f + g) = B ⊗ f + B ⊗ g`.
+*The relations.* On pure tensors, the left-hand side of the relation of length $`n` of the family
+$`B \otimes F`, for any family $`F` of maps $`M \to M'`, is $`b_0 b_1 \cdots b_n` tensored with that
+of $`F`. Three further terms carry $`d_B` and are tensored with $`F_{n+1}(m, a_1, \ldots, a_n)`:
+$`d_B b_0 \cdot b_1 \cdots b_n` from $`m_1` of $`B \otimes M`, $`d_B (b_0 b_1 \cdots b_n)` from
+$`m_1` of $`B \otimes M'`, and $`b_0 \cdot d_B (b_1 \cdots b_n)` from the differential terms. By the
+Leibniz rule they add up to twice $`d_B (b_0 \cdots b_n)`, which vanishes in characteristic two.
+Since the left-hand side is multilinear in the algebra inputs and linear in the module input
+({name}`TauCeti.UngradedAInfinityRightModuleHom.relation`), the relation of $`B \otimes F` is
+$`B \otimes` the relation of $`F` ({name}`MultilinearMap.lTensorMul`). For a morphism this is $`0`,
+and for a homotopy it is $`B \otimes (f + g) = B \otimes f + B \otimes g`.
 
-`B ⊗ −` is a functor: it preserves identities, composites and sums
-(`TauCeti.UngradedAInfinityRightModuleHom.lTensor_id`,
-`TauCeti.UngradedAInfinityRightModuleHom.lTensor_comp`,
-`TauCeti.UngradedAInfinityRightModuleHom.lTensor_add`). It preserves boundedness and strict
-unitality, the units of `A ⊗ B` being the pure tensors of units. A type `DD` structure over `A` and
-`B` is a type `D` structure over `A ⊗ B`, and its box tensor product with `B ⊗ M` realizes the
-differential `B`-module of the type `D` structure `M ⊠ N` over `B`
-(`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`). Through `B ⊗ −`, morphisms and homotopies of type
-`A` modules therefore act on these box tensor products
-(`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD.Hom`).
+$`B \otimes -` is a functor: it preserves identities, composites and sums
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor_id`,
+{forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor_comp`,
+{forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor_add`). It preserves boundedness and strict
+unitality, the units of $`A \otimes B` being the pure tensors of units. A type $`DD` structure over
+$`A` and $`B` is a type $`D` structure over $`A \otimes B`, and its box tensor product with
+$`B \otimes M` realizes the differential $`B`-module of the type $`D` structure $`M \boxtimes N`
+over $`B` ({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`). Through $`B \otimes -`,
+morphisms and homotopies of type $`A` modules therefore act on these box tensor products
+({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD.Hom`).
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityRightModuleHom.lTensor`: the morphism `B ⊗ f`.
-* `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.lTensor`: the homotopy `B ⊗ H`.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor`: the morphism $`B \otimes f`.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.lTensor`: the homotopy $`B \otimes H`.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModuleHom.lTensor_id`,
-  `TauCeti.UngradedAInfinityRightModuleHom.lTensor_comp` and
-  `TauCeti.UngradedAInfinityRightModuleHom.lTensor_add`: `B ⊗ −` preserves identities, composites
-  and sums.
-* `TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.lTensor` and
-  `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsStrictlyUnital.lTensor`: `B ⊗ −` preserves
-  strict unitality.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor_id`,
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor_comp` and
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.lTensor_add`: $`B \otimes -` preserves
+  identities, composites and sums.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.lTensor` and
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsStrictlyUnital.lTensor`:
+  $`B \otimes -` preserves strict unitality.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2
-  (morphisms and homotopies of `A∞` modules over `𝔽₂`, and type `DD` structures as type `D`
-  structures over a tensor product of algebras).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2
+  (morphisms and homotopies of $`A_\infty` modules over $`\mathbb{F}_2`, and type $`DD` structures
+  as type $`D` structures over a tensor product of algebras).
 -/
 
 public section
@@ -82,7 +88,7 @@ namespace TauCeti
 
 namespace UngradedAInfinityRightModuleHom
 
-/-! ### The relation of a family extended along `B` -/
+/-! ### The relation of a family extended along $`B` -/
 
 variable {R A M M' B : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
   [AddCommGroup M'] [Module R M'] [Ring B] [Algebra R B] {d : A →ₗ[R] A} {dB : B →ₗ[R] B}
@@ -92,8 +98,9 @@ section LTensorRelation
 
 variable [CharP R 2] (hB : IsUngradedDGAlgebra dB)
 
-/-- The composite terms with the operation of `B ⊗ M` innermost, on pure tensors: `m₁` of `B ⊗ M`
-contributes `d_B b₀ ⊗ m`, which survives when the operation of `B ⊗ M` is `m₁`, that is `k = 0`. -/
+/-- The composite terms with the operation of $`B \otimes M` innermost, on pure tensors: $`m_1` of
+$`B \otimes M` contributes $`d_B b_0 \otimes m`, which survives when the operation of $`B \otimes M`
+is $`m_1`, that is $`k = 0`. -/
 private theorem lTensorMul_lTensor_act_tmul
     (F : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M')) {n : ℕ}
     (k : Fin (n + 1)) (a : Fin n → A) (b : Fin n → B) (b₀ : B) (m : M) :
@@ -114,9 +121,9 @@ private theorem lTensorMul_lTensor_act_tmul
     rw [MultilinearMap.lTensorMul_tmul_tmul, hF, Fin.ofFn_drop_eq_drop_ofFn, h, List.drop_zero]
   · exact LinearMap.map_zero _
 
-/-- The composite terms with the operation of `B ⊗ M'` outermost, on pure tensors: `m₁` of
-`B ⊗ M'` contributes `d_B (b₀ b₁ ⋯ bₙ) ⊗ F_{n+1}(m, a…)` when it is the outer operation, that is
-`k = n`. -/
+/-- The composite terms with the operation of $`B \otimes M'` outermost, on pure tensors: $`m_1` of
+$`B \otimes M'` contributes $`d_B (b_0 b_1 \cdots b_n) \otimes F_{n+1}(m, a\ldots)` when it is the
+outer operation, that is $`k = n`. -/
 private theorem lTensor_act_lTensorMul_tmul
     (F : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M')) {n : ℕ}
     (k : Fin (n + 1)) (a : Fin n → A) (b : Fin n → B) (b₀ : B) (m : M) :
@@ -138,9 +145,10 @@ private theorem lTensor_act_lTensorMul_tmul
         Fin.ofFn_take_eq_take_ofFn (by omega) b, List.take_of_length_le (by simp [h])]
   · rfl
 
-/-- **The relation of `B ⊗ F` is `B ⊗` the relation of `F`.** On pure tensors the terms carrying
-`d_B` are `d_B b₀ · b₁ ⋯ bₙ`, `d_B (b₀ b₁ ⋯ bₙ)` and `b₀ · d_B (b₁ ⋯ bₙ)`, tensored with
-`F_{n+1}(m, a…)`, and they cancel in characteristic two by the Leibniz rule. -/
+/-- *The relation of $`B \otimes F` is $`B \otimes` the relation of {lean}`F`.* On pure tensors the
+terms carrying $`d_B` are $`d_B b_0 \cdot b_1 \cdots b_n`, $`d_B (b_0 b_1 \cdots b_n)` and
+$`b_0 \cdot d_B (b_1 \cdots b_n)`, tensored with $`F_{n+1}(m, a\ldots)`, and they cancel in
+characteristic two by the Leibniz rule. -/
 private theorem relation_lTensor
     (F : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M')) (n : ℕ) :
     relation (Mm.lTensor hB) (Mm'.lTensor hB) (fun k => (F k).lTensorMul B) n =
@@ -178,10 +186,11 @@ section Morphism
 
 variable [CharP R 2] (hB : IsUngradedDGAlgebra dB)
 
-/-- **The morphism `B ⊗ f`** of `A∞` modules over `A ⊗ B` from `B ⊗ M` to `B ⊗ M'` induced by a
-morphism `f` from `M` to `M'`, over a ring of characteristic two: its components are
-`(B ⊗ f)_{n+1}(b₀ ⊗ m, a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = b₀ b₁ ⋯ bₙ ⊗ f_{n+1}(m, a₁, …, aₙ)`
-(`MultilinearMap.lTensorMul`). -/
+/-- *The morphism $`B \otimes f`* of $`A_\infty` modules over $`A \otimes B` from $`B \otimes M` to
+$`B \otimes M'` induced by a morphism {lean}`f` from {lean}`M` to {lean}`M'`, over a ring of
+characteristic two: its components are
+$`(B \otimes f)_{n+1}(b_0 \otimes m, a_1 \otimes b_1, \ldots, a_n \otimes b_n) = b_0 b_1 \cdots b_n \otimes f_{n+1}(m, a_1, \ldots, a_n)`
+({name}`MultilinearMap.lTensorMul`). -/
 noncomputable def lTensor (f : UngradedAInfinityRightModuleHom Mm Mm') :
     UngradedAInfinityRightModuleHom (Mm.lTensor hB) (Mm'.lTensor hB) where
   map k := (f.map k).lTensorMul B
@@ -194,12 +203,12 @@ theorem lTensor_map (f : UngradedAInfinityRightModuleHom Mm Mm') (n : ℕ) :
     (f.lTensor hB).map n = (f.map n).lTensorMul B :=
   (rfl)
 
-/-- `B ⊗ f` vanishes in the arities in which `f` does. -/
+/-- $`B \otimes f` vanishes in the arities in which {lean}`f` does. -/
 theorem lTensor_map_eq_zero {f : UngradedAInfinityRightModuleHom Mm Mm'} {n : ℕ}
     (h : f.map n = 0) : (f.lTensor hB).map n = 0 := by
   rw [lTensor_map, h, MultilinearMap.lTensorMul_zero]
 
-/-- **`B ⊗ −` preserves identities.** -/
+/-- *$`B \otimes -` preserves identities.* -/
 @[simp]
 theorem lTensor_id : (id Mm).lTensor hB = id (Mm.lTensor hB) := by
   ext1
@@ -210,7 +219,7 @@ theorem lTensor_id : (id Mm).lTensor hB = id (Mm.lTensor hB) := by
     simp
   | succ n => rw [lTensor_map, id_map_add_one, id_map_add_one, MultilinearMap.lTensorMul_zero]
 
-/-- **`B ⊗ −` preserves composites.** -/
+/-- *$`B \otimes -` preserves composites.* -/
 @[simp]
 theorem lTensor_comp {M'' : Type*} [AddCommGroup M''] [Module R M'']
     {Mm'' : UngradedAInfinityRightModule d M''} (g : UngradedAInfinityRightModuleHom Mm' Mm'')
@@ -226,7 +235,7 @@ theorem lTensor_comp {M'' : Type*} [AddCommGroup M''] [Module R M'']
   rw [lTensor_map, lTensor_map, MultilinearMap.lTensorMul_tmul_tmul,
     MultilinearMap.lTensorMul_tmul_tmul, mul_assoc, hπ]
 
-/-- **`B ⊗ −` preserves sums.** -/
+/-- *$`B \otimes -` preserves sums.* -/
 @[simp]
 theorem lTensor_add (f g : UngradedAInfinityRightModuleHom Mm Mm') :
     (f + g).lTensor hB = f.lTensor hB + g.lTensor hB := by
@@ -234,7 +243,8 @@ theorem lTensor_add (f g : UngradedAInfinityRightModuleHom Mm Mm') :
   funext n
   rw [lTensor_map, add_map, add_map, MultilinearMap.lTensorMul_add, lTensor_map, lTensor_map]
 
-/-- **`B ⊗ f` is strictly unital when `f` is**, for the units `ι s ⊗ ι_B t` of `A ⊗ B`. -/
+/-- *$`B \otimes f` is strictly unital when {lean}`f` is*, for the units
+$`\iota s \otimes \iota_B t` of $`A \otimes B`. -/
 theorem IsStrictlyUnital.lTensor {S T : Type*} {ι : S → A} {ιB : T → B}
     {f : UngradedAInfinityRightModuleHom Mm Mm'} (hf : f.IsStrictlyUnital ι) :
     (f.lTensor hB).IsStrictlyUnital fun st : S × T => ι st.1 ⊗ₜ[R] ιB st.2 :=
@@ -250,9 +260,10 @@ namespace Homotopy
 
 variable [CharP R 2] (hB : IsUngradedDGAlgebra dB) {f g : UngradedAInfinityRightModuleHom Mm Mm'}
 
-/-- **The homotopy `B ⊗ H`** between `B ⊗ f` and `B ⊗ g` induced by a homotopy `H` between `f`
-and `g`, over a ring of characteristic two: its components are
-`(B ⊗ H)_{n+1}(b₀ ⊗ m, a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = b₀ b₁ ⋯ bₙ ⊗ h_{n+1}(m, a₁, …, aₙ)`. -/
+/-- *The homotopy $`B \otimes H`* between $`B \otimes f` and $`B \otimes g` induced by a homotopy
+{lean}`H` between {lean}`f` and {lean}`g`, over a ring of characteristic two: its components are
+$`(B \otimes H)_{n+1}(b_0 \otimes m, a_1 \otimes b_1, \ldots, a_n \otimes b_n) = b_0 b_1 \cdots b_n \otimes h_{n+1}(m, a_1, \ldots, a_n)`.
+-/
 noncomputable def lTensor (H : Homotopy f g) : Homotopy (f.lTensor hB) (g.lTensor hB) where
   map k := (H.map k).lTensorMul B
   stasheff n x y := (relation_apply (Mm.lTensor hB) (Mm'.lTensor hB) _ n x y).symm.trans <| by
@@ -264,12 +275,13 @@ noncomputable def lTensor (H : Homotopy f g) : Homotopy (f.lTensor hB) (g.lTenso
 theorem lTensor_map (H : Homotopy f g) (n : ℕ) : (H.lTensor hB).map n = (H.map n).lTensorMul B :=
   (rfl)
 
-/-- `B ⊗ H` vanishes in the arities in which `H` does. -/
+/-- $`B \otimes H` vanishes in the arities in which {lean}`H` does. -/
 theorem lTensor_map_eq_zero {H : Homotopy f g} {n : ℕ} (h : H.map n = 0) :
     (H.lTensor hB).map n = 0 := by
   rw [lTensor_map, h, MultilinearMap.lTensorMul_zero]
 
-/-- **`B ⊗ H` is strictly unital when `H` is**, for the units `ι s ⊗ ι_B t` of `A ⊗ B`. -/
+/-- *$`B \otimes H` is strictly unital when {lean}`H` is*, for the units
+$`\iota s \otimes \iota_B t` of $`A \otimes B`. -/
 theorem IsStrictlyUnital.lTensor {S T : Type*} {ι : S → A} {ιB : T → B} {H : Homotopy f g}
     (hH : H.IsStrictlyUnital ι) :
     (H.lTensor hB).IsStrictlyUnital fun st : S × T => ι st.1 ⊗ₜ[R] ιB st.2 :=

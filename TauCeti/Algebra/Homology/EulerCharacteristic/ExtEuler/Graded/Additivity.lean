@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Descent
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the graded Ext-Euler characteristic
 
-The graded Ext-Euler characteristic is additive on short exact sequences in either variable.
-The proof reads each Laurent coefficient as an ordinary Ext-Euler characteristic: the coefficient
-of `q^j` is the Euler characteristic against the target shifted by `-j`.  Ordinary Ext-Euler
+The graded Ext-Euler characteristic is additive on short exact sequences in either variable. The
+proof reads each Laurent coefficient as an ordinary Ext-Euler characteristic: the coefficient of
+$`q^j` is the Euler characteristic against the target shifted by $`-j`. Ordinary Ext-Euler
 additivity then applies, after mapping a short exact sequence through the grading shift when the
-sequence occurs in the second variable.  The admissibility of the middle term is supplied by the
-extension-closure results of `TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic`.
+sequence occurs in the second variable. The admissibility of the middle term is supplied by the
+extension-closure results of
+{module}`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic`.
 
 ## Main results
 
-* `TauCeti.coeff_gradedExtEuler_eq_extEuler`: a Laurent coefficient is an ordinary Ext-Euler
-  characteristic against one shifted target.
-* `TauCeti.gradedExtEuler_shortExact₂` and `TauCeti.gradedExtEuler_shortExact₁`: additivity on
-  short exact sequences in either variable.
+* {forward}`TauCeti.coeff_gradedExtEuler_eq_extEuler`: a Laurent coefficient is an ordinary
+  Ext-Euler characteristic against one shifted target.
+* {forward}`TauCeti.gradedExtEuler_shortExact₂` and {forward}`TauCeti.gradedExtEuler_shortExact₁`:
+  additivity on short exact sequences in either variable.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7, for the long
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7, for the long
   exact Ext sequences underlying ordinary Euler additivity.
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", Section 2.2, for the
   Laurent-polynomial-valued Ext-Euler form.
@@ -46,8 +50,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {k : Type t} [Field k] [Linea
 
 /-! ### Coefficients and additivity -/
 
-/-- The coefficient of `q^j` in the graded Ext-Euler characteristic is the ordinary Ext-Euler
-characteristic against the target shifted by `-j`. -/
+/-- The coefficient of $`q^j` in the graded Ext-Euler characteristic is the ordinary Ext-Euler
+characteristic against the target shifted by $`-j`. -/
 @[simp]
 theorem coeff_gradedExtEuler_eq_extEuler {X Y : C}
     (h : IsGradedEulerAdmissible.{w} k e X Y) (j : ℤ) :

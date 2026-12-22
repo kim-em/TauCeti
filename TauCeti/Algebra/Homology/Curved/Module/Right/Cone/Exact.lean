@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Basic
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Exact
 
+set_option doc.verso true
+
 /-!
 # The graded-split cone sequence
 
@@ -17,7 +19,7 @@ maps need not commute with the differentials.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
 -/
 
 public section
@@ -36,7 +38,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
   (f : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N)
 
-/-- The short complex `N → Cone(f) → M[1]` of closed cone maps. -/
+/-- The short complex $`N \to \operatorname{Cone}(f) \to M[1]` of closed cone maps. -/
 noncomputable def coneShortComplex : ShortComplex
     (ForgetEnrichment (CochainComplex (ModuleCat R) ℤ) (CurvedDGRightModuleCat.{u, u, u} h)) :=
   ShortComplex.mk (coneInclusion f) (coneProjection f) (coneInclusion_comp_coneProjection f)

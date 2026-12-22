@@ -13,38 +13,47 @@ public import Mathlib.RingTheory.Flat.Basic
 import TauCeti.Algebra.Exact.LongSequence
 import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.Logic.Function.BijectiveUpTo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flat base change of `Ext`-groups along actions on the target
+# Flat base change of $`\operatorname{Ext}`-groups along actions on the target
 
-Let `C` be an abelian category, `A ⟶ B` a flat map of commutative rings, `F` an object of `C`
-with an action `ρ : A →+* End F` of `A`, and `G` an object with an action `σ : B →+* End G` of
-`B`, together with a morphism `η : F ⟶ G` intertwining the two actions. For every object `P`
-the groups `Ext P F n` and `Ext P G n` are modules over `A` and `B`
-(`TauCeti.Abelian.ExtWithAction`), and there is a `B`-linear base change map
+Let $`C` be an abelian category, $`A \longrightarrow B` a flat map of commutative rings, $`F` an
+object of $`C` with an action $`\rho`, a ring homomorphism from $`A` to $`\operatorname{End}(F)`, of
+$`A`, and $`G` an object with an action $`\sigma`, a ring homomorphism from $`B` to
+$`\operatorname{End}(G)`, of $`B`, together with a morphism $`\eta : F \longrightarrow G`
+intertwining the two actions. For every object $`P` the groups $`\operatorname{Ext}(P, F, n)` and
+$`\operatorname{Ext}(P, G, n)` are modules over $`A` and $`B`
+({forward}`TauCeti.Abelian.ExtWithAction`), and there is a $`B`-linear base change map
 ```
   B ⊗[A] Ext P F n ⟶ Ext P G n,   b ⊗ x ↦ b • η_* x
 ```
-(`TauCeti.Abelian.ExtWithAction.baseChange`). We show that the class of objects `P` for
+({forward}`TauCeti.Abelian.ExtWithAction.baseChange`). We show that the class of objects $`P` for
 which these maps are bijective in all degrees is closed under isomorphisms, binary biproducts and
-cokernels of monomorphisms between its members. The last point is the five lemma applied to the
-long exact sequences of `Ext`-groups, the first of which stays exact after `B ⊗[A] -` since `B`
-is flat over `A`.
+cokernels of monomorphisms between its members. The last point is the five lemma applied to the long
+exact sequences of $`\operatorname{Ext}`-groups, the first of which stays exact after
+$`B \otimes_{A} -` since $`B` is flat over $`A`.
 
-This is the algebraic core of flat base change for the cohomology of quasi-coherent modules,
-where `P` runs through the free abelian sheaves `ℤ_U` on opens `U` and a short exact sequence
-`0 ⟶ ℤ_{U ∩ V} ⟶ ℤ_U ⊕ ℤ_V ⟶ ℤ_{U ∪ V} ⟶ 0` gives the Mayer–Vietoris sequence.
+This is the algebraic core of flat base change for the cohomology of quasi-coherent modules, where
+$`P` runs through the free abelian sheaves $`\mathbb{Z}_U` on opens $`U` and a short exact sequence
+$`0 \longrightarrow \mathbb{Z}_{U \cap V} \longrightarrow \mathbb{Z}_U \oplus \mathbb{Z}_V \longrightarrow \mathbb{Z}_{U \cup V} \longrightarrow 0`
+gives the Mayer–Vietoris sequence.
 
 ## Main statements
 
-- `TauCeti.Abelian.ExtWithAction.bijective_X₃_of_shortExact`,
-  `TauCeti.Abelian.ExtWithAction.bijective_X₂_of_shortExact`,
-  `TauCeti.Abelian.ExtWithAction.bijective_X₁_of_shortExact`: two-out-of-three on short exact
-  sequences for any family of additive maps `M ⊗[A] ExtWithAction ρ P n →+ ExtWithAction σ P n`
-  commuting with `precompLinearMap`, with `M` flat over `A`.
-- `TauCeti.Abelian.ExtWithAction.bijective_baseChange_of_iso`,
-  `TauCeti.Abelian.ExtWithAction.bijective_baseChange_biprod`,
-  `TauCeti.Abelian.ExtWithAction.bijective_baseChange_of_shortExact`: the closure
+- {forward}`TauCeti.Abelian.ExtWithAction.bijective_X₃_of_shortExact`,
+  {forward}`TauCeti.Abelian.ExtWithAction.bijective_X₂_of_shortExact`,
+  {forward}`TauCeti.Abelian.ExtWithAction.bijective_X₁_of_shortExact`: two-out-of-three on short
+  exact sequences for any family of additive maps from
+  $`M \otimes_{A} \operatorname{ExtWithAction}(\rho, P, n)` to
+  $`\operatorname{ExtWithAction}(\sigma, P, n)` commuting with
+  {forward (full := TauCeti.Abelian.ExtWithAction.precompLinearMap)}`precompLinearMap`, with $`M`
+  flat over $`A`.
+- {forward}`TauCeti.Abelian.ExtWithAction.bijective_baseChange_of_iso`,
+  {forward}`TauCeti.Abelian.ExtWithAction.bijective_baseChange_biprod`,
+  {forward}`TauCeti.Abelian.ExtWithAction.bijective_baseChange_of_shortExact`: the closure
   properties of the objects for which the base change maps are bijective.
 -/
 
@@ -62,8 +71,8 @@ section Action
 
 variable {A : Type*} [Semiring A] {F : C} (ρ : A →+* End F)
 
-/-- `Ext P F n` with the action of `A` induced by an action `ρ : A →+* End F` of `A` on `F`,
-`a • x = ρ(a)_* x`. -/
+/-- {lean}`Ext P F n` with the action of {lean}`A` induced by an action $`\rho`, a ring homomorphism
+from $`A` to $`\operatorname{End}(F)`, of {lean}`A` on {lean}`F`, $`a \cdot x = \rho(a)_* x`. -/
 -- Expose the synonym so its inherited additive and scalar instances share the Ext carrier.
 @[expose]
 def ExtWithAction (_ρ : A →+* End F) (P : C) (n : ℕ) : Type w := Ext P F n
@@ -73,15 +82,15 @@ namespace ExtWithAction
 noncomputable instance (P : C) (n : ℕ) : AddCommGroup (ExtWithAction ρ P n) :=
   inferInstanceAs (AddCommGroup (Ext P F n))
 
-/-- The action of `A` on `Ext P F n` pulled back along `ρ` from Mathlib's action
-`CategoryTheory.Abelian.Ext.moduleEndRight` of `End F` by postcomposition. -/
+/-- The action of {lean}`A` on {lean}`Ext P F n` pulled back along {lean}`ρ` from Mathlib's action
+{name}`CategoryTheory.Abelian.Ext.moduleEndRight` of {lean}`End F` by postcomposition. -/
 noncomputable instance (P : C) (n : ℕ) : Module A (ExtWithAction ρ P n) :=
   Module.compHom (Ext P F n) ρ
 
-/-- The identification of `ExtWithAction ρ P n` with `Ext P F n`. -/
+/-- The identification of {lean}`ExtWithAction ρ P n` with {lean}`Ext P F n`. -/
 noncomputable def toExt {P : C} {n : ℕ} : ExtWithAction ρ P n ≃+ Ext P F n := AddEquiv.refl _
 
-/-- The identification with `Ext P F n` does not change the underlying class. -/
+/-- The identification with {lean}`Ext P F n` does not change the underlying class. -/
 lemma toExt_apply {P : C} {n : ℕ} (x : ExtWithAction ρ P n) : toExt ρ x = x :=
   (rfl)
 
@@ -90,7 +99,7 @@ lemma toExt_smul {P : C} {n : ℕ} (a : A) (x : ExtWithAction ρ P n) :
     toExt ρ (a • x) = (toExt ρ x).comp (mk₀ (ρ a).asHom) (add_zero n) :=
   smul_end_def (ρ a) (toExt ρ x)
 
-/-- Scalar multiplication on a class coming from an `Ext` group is postcomposition with
+/-- Scalar multiplication on a class coming from an {name}`Ext` group is postcomposition with
 the scalar endomorphism on the coefficients. -/
 @[simp]
 lemma smul_toExt_symm {P : C} {n : ℕ} (a : A) (y : Ext P F n) :
@@ -98,7 +107,7 @@ lemma smul_toExt_symm {P : C} {n : ℕ} (a : A) (y : Ext P F n) :
   apply (toExt ρ).injective
   rw [toExt_smul, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply]
 
-/-- Precomposition with `α : Ext P P' m` is `A`-linear. -/
+/-- Precomposition with {lean}`α : Ext P P' m` is {lean}`A`-linear. -/
 noncomputable def precompLinearMap {P P' : C} {m : ℕ} (α : Ext P P' m) {n n' : ℕ} (h : m + n = n') :
     ExtWithAction ρ P' n →ₗ[A] ExtWithAction ρ P n' where
   toFun x := (toExt ρ).symm (α.comp (toExt ρ x) h)
@@ -118,8 +127,8 @@ lemma precompLinearMap_mk₀_id {P : C} (n : ℕ) :
   apply (toExt ρ).injective
   rw [toExt_precompLinearMap, mk₀_id_comp, LinearMap.id_apply]
 
-/-- Precomposition reverses composition: precomposing with `α.comp β` is precomposing with `β`,
-then with `α`. -/
+/-- Precomposition reverses composition: precomposing with {lean}`α.comp β` is precomposing with
+{lean}`β`, then with {lean}`α`. -/
 lemma precompLinearMap_comp {P P' P'' : C} {a b c : ℕ} (α : Ext P P' a) (β : Ext P' P'' b)
     (h : a + b = c) {n n' n'' : ℕ} (h₁ : b + n = n') (h₂ : a + n' = n'') (h₃ : c + n = n'') :
     precompLinearMap ρ (α.comp β h) h₃ =
@@ -129,7 +138,7 @@ lemma precompLinearMap_comp {P P' P'' : C} {a b c : ℕ} (α : Ext P P' a) (β :
   rw [LinearMap.comp_apply, toExt_precompLinearMap, toExt_precompLinearMap, toExt_precompLinearMap]
   exact comp_assoc α β (toExt ρ x) h h₁ (by omega)
 
-/-- Precomposing with `f ≫ g` is precomposing with `g`, then with `f`. -/
+/-- Precomposing with $`f \gg g` is precomposing with {lean}`g`, then with {lean}`f`. -/
 lemma precompLinearMap_mk₀_comp {P P' P'' : C} (f : P ⟶ P') (g : P' ⟶ P'') (n : ℕ) :
     precompLinearMap ρ (mk₀ (f ≫ g)) (zero_add n) =
       (precompLinearMap ρ (mk₀ f) (zero_add n)).comp
@@ -137,7 +146,7 @@ lemma precompLinearMap_mk₀_comp {P P' P'' : C} (f : P ⟶ P') (g : P' ⟶ P'')
   rw [← mk₀_comp_mk₀]
   exact precompLinearMap_comp ρ _ _ _ _ _ _
 
-/-- Precomposition with an isomorphism, as an `A`-linear equivalence. -/
+/-- Precomposition with an isomorphism, as an {lean}`A`-linear equivalence. -/
 noncomputable def precompLinearEquiv {P P' : C} (e : P ≅ P') (n : ℕ) :
     ExtWithAction ρ P' n ≃ₗ[A] ExtWithAction ρ P n :=
   LinearEquiv.ofLinearMap (precompLinearMap ρ (mk₀ e.hom) (zero_add n))
@@ -156,8 +165,8 @@ lemma toExt_precompLinearEquiv_symm {P P' : C} (e : P ≅ P') (n : ℕ) (x : Ext
       (mk₀ e.inv).comp (toExt ρ x) (zero_add n) :=
   (rfl)
 
-/-- Exactness of the rows of the long exact sequence of `Ext`-groups, in the form needed for the
-five lemma. -/
+/-- Exactness of the rows of the long exact sequence of {name}`Ext`-groups, in the form needed for
+the five lemma. -/
 lemma exact_precompLinearMap_mk₀_g_f {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
     Function.Exact (precompLinearMap ρ (mk₀ S.g) (zero_add n))
       (precompLinearMap ρ (mk₀ S.f) (zero_add n)) :=
@@ -187,8 +196,8 @@ variable {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B] {F G : C}
   (ρ : A →+* End F) (σ : B →+* End G) (η : F ⟶ G)
   (hη : ∀ a, (ρ a).asHom ≫ η = η ≫ (σ (algebraMap A B a)).asHom)
 
-/-- Base change of target actions on `Ext`: the linear extension of postcomposition with `η`.
-On pure tensors it sends `b ⊗ x` to `b • η_* x`. -/
+/-- Base change of target actions on {name}`Ext`: the linear extension of postcomposition with
+{lean}`η`. On pure tensors it sends $`b \otimes x` to $`b \cdot \eta_* x`. -/
 noncomputable def baseChange (P : C) (n : ℕ) :
     B ⊗[A] ExtWithAction ρ P n →ₗ[B] ExtWithAction σ P n := by
   letI : Module A (ExtWithAction σ P n) := Module.compHom _ (algebraMap A B)
@@ -297,9 +306,10 @@ variable {A B : Type*} [CommRing A] [Semiring B] (M : Type*) [AddCommGroup M] [M
 
 include hφ
 
-/-- **Two out of three (right term)** for a family of maps
-`M ⊗[A] ExtWithAction ρ P n →+ ExtWithAction σ P n` commuting with `precompLinearMap`, with `M`
-flat over `A`. -/
+/-- *Two out of three (right term)* for a family of maps from
+$`M \otimes_{A} \operatorname{ExtWithAction}(\rho, P, n)` to
+$`\operatorname{ExtWithAction}(\sigma, P, n)` commuting with {name}`precompLinearMap`, with
+{lean}`M` flat over {lean}`A`. -/
 lemma bijective_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : ∀ n, Function.Bijective (φ S.X₁ n)) (h₂ : ∀ n, Function.Bijective (φ S.X₂ n)) (n : ℕ) :
     Function.Bijective (φ S.X₃ n) := by
@@ -327,8 +337,8 @@ lemma bijective_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
       (hg₃ := exact_precompLinearMap_mk₀_g_f σ hS (n + 1))
       (hi₁ := (h₂ n).surjective) (hi₂ := h₁ n) (hi₄ := h₂ (n + 1)) (hi₅ := (h₁ (n + 1)).injective)
 
-/-- The long exact sequence in `M ⊗[A] ExtWithAction ρ` induced by a short exact sequence `hS`
-for a flat `A`-module `M`. -/
+/-- The long exact sequence in $`M \otimes_{A} \operatorname{ExtWithAction}(\rho)` induced by a
+short exact sequence {lean}`hS` for a flat $`A`-module $`M`. -/
 private noncomputable def longExactSeq_lTensor {A' : Type*} [CommRing A'] (M' : Type*)
     [AddCommGroup M'] [Module A' M'] [Module.Flat A' M'] {F' : C} (ρ' : A' →+* End F')
     {S : ShortComplex C} (hS : S.ShortExact) : TauCeti.LongExactSeq where
@@ -344,10 +354,11 @@ private noncomputable def longExactSeq_lTensor {A' : Type*} [CommRing A'] (M' : 
   injective_f := have := hS.epi_g
     Module.Flat.lTensor_preserves_injective_linearMap _ (precomp_mk₀_injective_of_epi F' S.g)
 
-/-- **Stepwise four-lemma (right term)** for a family of maps
-`M ⊗[A] ExtWithAction ρ P n →+ ExtWithAction σ P n` commuting with `precompLinearMap`, with `M`
-flat over `A`: `r + 1` conditions of `BijectiveUpTo` on `S.X₂` and `r` on `S.X₁` yield `r + 1`
-conditions on `S.X₃`. -/
+/-- *Stepwise four-lemma (right term)* for a family of maps from
+$`M \otimes_{A} \operatorname{ExtWithAction}(\rho, P, n)` to
+$`\operatorname{ExtWithAction}(\sigma, P, n)` commuting with {name}`precompLinearMap`, with
+{lean}`M` flat over {lean}`A`: $`r + 1` conditions of {name}`BijectiveUpTo` on {lean}`S.X₂` and
+{lean}`r` on {lean}`S.X₁` yield $`r + 1` conditions on {lean}`S.X₃`. -/
 lemma bijectiveUpTo_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact) {r : ℕ}
     (h₂ : TauCeti.BijectiveUpTo (fun n ↦ (φ S.X₂ n : _ → _)) (r + 1))
     (h₁ : TauCeti.BijectiveUpTo (fun n ↦ (φ S.X₁ n : _ → _)) r) :
@@ -359,9 +370,10 @@ lemma bijectiveUpTo_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact) 
       comm_delta_apply := fun n x ↦ DFunLike.congr_fun (hφ hS.extClass (add_comm 1 n)) x }
     (r := r + 1) h₂ h₁
 
-/-- **Two out of three (middle term)** for a family of maps
-`M ⊗[A] ExtWithAction ρ P n →+ ExtWithAction σ P n` commuting with `precompLinearMap`, with `M`
-flat over `A`. -/
+/-- *Two out of three (middle term)* for a family of maps from
+$`M \otimes_{A} \operatorname{ExtWithAction}(\rho, P, n)` to
+$`\operatorname{ExtWithAction}(\sigma, P, n)` commuting with {name}`precompLinearMap`, with
+{lean}`M` flat over {lean}`A`. -/
 lemma bijective_X₂_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : ∀ n, Function.Bijective (φ S.X₁ n)) (h₃ : ∀ n, Function.Bijective (φ S.X₃ n)) (n : ℕ) :
     Function.Bijective (φ S.X₂ n) := by
@@ -401,9 +413,10 @@ lemma bijective_X₂_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
       (hi₁ := (h₁ n).surjective) (hi₂ := h₃ (n + 1)) (hi₄ := h₁ (n + 1))
       (hi₅ := (h₃ (n + 2)).injective)
 
-/-- **Two out of three (left term)** for a family of maps
-`M ⊗[A] ExtWithAction ρ P n →+ ExtWithAction σ P n` commuting with `precompLinearMap`, with `M`
-flat over `A`. -/
+/-- *Two out of three (left term)* for a family of maps from
+$`M \otimes_{A} \operatorname{ExtWithAction}(\rho, P, n)` to
+$`\operatorname{ExtWithAction}(\sigma, P, n)` commuting with {name}`precompLinearMap`, with
+{lean}`M` flat over {lean}`A`. -/
 lemma bijective_X₁_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₂ : ∀ n, Function.Bijective (φ S.X₂ n)) (h₃ : ∀ n, Function.Bijective (φ S.X₃ n)) (n : ℕ) :
     Function.Bijective (φ S.X₁ n) :=
@@ -428,10 +441,11 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {F G : C}
   (hη : ∀ a, (ρ a).asHom ≫ η = η ≫ (σ (algebraMap A B a)).asHom)
   [Module.Flat A B]
 
-/-- **Two out of three for base change.** Let `0 ⟶ P₁ ⟶ P₂ ⟶ P₃ ⟶ 0` be short exact. If the
-base change maps of `P₁` and `P₂` are bijective in all degrees, then so are those of `P₃`: this is
-the five lemma for the long exact sequences of `Ext`-groups, the first one tensored with the flat
-`A`-module `B`. -/
+/-- *Two out of three for base change.* Let
+$`0 \longrightarrow P_1 \longrightarrow P_2 \longrightarrow P_3 \longrightarrow 0` be short exact.
+If the base change maps of $`P_1` and $`P_2` are bijective in all degrees, then so are those of
+$`P_3`: this is the five lemma for the long exact sequences of {name}`Ext`-groups, the first one
+tensored with the flat {lean}`A`-module {lean}`B`. -/
 lemma bijective_baseChange_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : ∀ n, Function.Bijective (baseChange ρ σ η hη S.X₁ n))
     (h₂ : ∀ n, Function.Bijective (baseChange ρ σ η hη S.X₂ n)) (n : ℕ) :

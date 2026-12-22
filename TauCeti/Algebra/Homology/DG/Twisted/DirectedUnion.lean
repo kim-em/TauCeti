@@ -8,27 +8,34 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 public import TauCeti.Algebra.Homology.DG.Twisted.Coefficients
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes of directed unions of DG modules
 
-Let `m` be a twisting cocycle on a finite graded set `P`, so that every DG right module `M` has the
-twisted complex `M ⊗ ⟨P⟩` (`TauCeti.TwistingCocycle.twistedCochainComplex`). Let `M` be the
-directed union of injective morphisms `j k : N k ⟶ M` of DG right modules: every finite set of
-elements of `M` lies in the image of one `j k`. An element of a twisted complex has finitely many
-coefficients, so the twisted complex of `M` is the directed union of those of the `N k`, and
-homology commutes with directed unions (`HomologicalComplex.exists_homologyMap_eq_of_injective`,
-`HomologicalComplex.exists_homologyMap_eq_zero_of_injective`):
+Let $`m` be a twisting cocycle on a finite graded set $`P`, so that every DG right module $`M` has
+the twisted complex $`M \otimes \langle P\rangle`
+({name}`TauCeti.TwistingCocycle.twistedCochainComplex`). Let $`M` be the directed union of injective
+morphisms $`j k : N k \longrightarrow M` of DG right modules: every finite set of elements of $`M`
+lies in the image of one $`j_k`. An element of a twisted complex has finitely many coefficients, so
+the twisted complex of $`M` is the directed union of those of the $`N_k`, and homology commutes with
+directed unions ({name}`HomologicalComplex.exists_homologyMap_eq_of_injective`,
+{name}`HomologicalComplex.exists_homologyMap_eq_zero_of_injective`):
 
-* every cohomology class of `M ⊗ ⟨P⟩` comes from some `N k ⊗ ⟨P⟩`
-  (`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq`);
-* a cohomology class of `N k ⊗ ⟨P⟩` which vanishes in `M ⊗ ⟨P⟩` already vanishes in some
-  `N k' ⊗ ⟨P⟩` with `k ≤ k'`
-  (`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq_zero`).
+* every cohomology class of $`M \otimes \langle P\rangle` comes from some
+  $`N k \otimes \langle P\rangle`
+  ({forward}`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq`);
+* a cohomology class of $`N k \otimes \langle P\rangle` which vanishes in
+  $`M \otimes \langle P\rangle` already vanishes in some $`N k' \otimes \langle P\rangle` with
+  $`k \le k'`
+  ({forward}`TauCeti.TwistingCocycle.exists_homologyMap_twistedCochainComplexMap_eq_zero`).
 
-`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.DirectedUnion` treats the row-finite twisted
-complexes in the same way, and `TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Coefficients`
-passes these statements to direct limits along continuation maps.
+{module -checked}`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.DirectedUnion` treats the row-finite
+twisted complexes in the same way, and
+{module -checked}`TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Coefficients` passes these
+statements to direct limits along continuation maps.
 
 ## References
 
@@ -68,9 +75,10 @@ private theorem exists_twistedCochainComplexMap_f_eq_of_directed (n : ℤ)
     hk _ (Finset.mem_image_of_mem g (Finset.mem_univ p))⟩
 
 include hj hN in
-/-- **Every cohomology class of the twisted complex of a directed union comes from a piece.** Let
-`M` be the directed union of injective morphisms `j k : N k ⟶ M` of DG right modules. Then every
-cohomology class of the twisted complex `M ⊗ ⟨P⟩` is the image of a class of some `N k ⊗ ⟨P⟩`. -/
+/-- *Every cohomology class of the twisted complex of a directed union comes from a piece.* Let
+{lean}`M` be the directed union of injective morphisms $`j k : N k \longrightarrow M` of DG right
+modules. Then every cohomology class of the twisted complex $`M \otimes \langle P\rangle` is the
+image of a class of some $`N k \otimes \langle P\rangle`. -/
 theorem exists_homologyMap_twistedCochainComplexMap_eq (n : ℤ)
     (z : (m.twistedCochainComplex M.differential M.isDGRightModule).homology n) :
     ∃ k, ∃ y : (m.twistedCochainComplex (N k).differential (N k).isDGRightModule).homology n,
@@ -81,11 +89,12 @@ theorem exists_homologyMap_twistedCochainComplexMap_eq (n : ℤ)
     (m.exists_twistedCochainComplexMap_f_eq_of_directed hj hN n) z
 
 include hj hN in
-/-- **A cohomology class of a piece which dies in a directed union dies in a later piece.** Let
-`M` be the directed union of injective morphisms `j k : N k ⟶ M` of DG right modules, indexed by a
-directed preorder and compatible with morphisms `t : N k ⟶ N k'` for `k ≤ k'`. If a cohomology
-class of the twisted complex `N k ⊗ ⟨P⟩` maps to zero in `M ⊗ ⟨P⟩`, then it maps to zero in some
-`N k' ⊗ ⟨P⟩` with `k ≤ k'`. -/
+/-- *A cohomology class of a piece which dies in a directed union dies in a later piece.* Let
+{lean}`M` be the directed union of injective morphisms {lean}`j k : N k ⟶ M` of DG right modules,
+indexed by a directed preorder and compatible with morphisms $`t : N k \longrightarrow N k'` for
+$`k \le k'`. If a cohomology class of the twisted complex $`N k \otimes \langle P\rangle` maps to
+zero in $`M \otimes \langle P\rangle`, then it maps to zero in some $`N k' \otimes \langle P\rangle`
+with $`k \le k'`. -/
 theorem exists_homologyMap_twistedCochainComplexMap_eq_zero [Preorder κ] [IsDirectedOrder κ]
     (t : ∀ ⦃k k'⦄, k ≤ k' → (N k ⟶ N k')) (ht : ∀ ⦃k k'⦄ (hkk' : k ≤ k'), t hkk' ≫ j k' = j k)
     {n : ℤ} {k : κ}

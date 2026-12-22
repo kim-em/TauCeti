@@ -9,10 +9,12 @@ public import TauCeti.RingTheory.GradedAlgebra.Prod
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso true
+
 /-!
 # Coordinatewise products of differential graded algebras
 
-The product pieces and coordinatewise differential give a DG algebra on `A × B`.
+The product pieces and coordinatewise differential give a DG algebra on $`A \times B`.
 Its projections and the pairing of two DG algebra maps are DG algebra maps, with the
 usual projection formulas.
 -/

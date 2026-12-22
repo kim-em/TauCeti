@@ -19,25 +19,28 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Data.Fintype.Order
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index filtration of a twisted complex
 
-The index filtration `F_p` consists of functions supported on generators of index at most `p`.
+The index filtration $`F_p` consists of functions supported on generators of index at most $`p`.
 For a finite generator set it is bounded below, exhaustive, and increasing. One-sidedness of the
 cocycle ensures that the twisted differential preserves it: the coefficient differential keeps
 the generator index, and every twisting term strictly lowers it.
 
-Intersecting `F_p` with the total grading gives an actual cochain complex, with inclusion maps
-between its stages. The quotient `F_p / F_{p-1}` is identified with the copies of the coefficient
-module indexed by generators of index exactly `p`. Under this identification its induced
+Intersecting $`F_p` with the total grading gives an actual cochain complex, with inclusion maps
+between its stages. The quotient $`F_p / F_{p-1}` is identified with the copies of the coefficient
+module indexed by generators of index exactly $`p`. Under this identification its induced
 differential acts coordinatewise by the coefficient differential. These are the filtered-complex
 and associated-graded inputs to the spectral sequence of a twisted complex. Restriction to the
 generators of a fixed index gives a short exact sequence of the filtration stages and the
 zero-cocycle complex, with the restriction map as cokernel of the stage inclusion. For
 coefficients concentrated in degree zero, extension by zero identifies the families on the
 generators of one index with the chains of the corresponding total degree
-(`TauCeti.indexExtendEquivTwistedTotalGrading`).
+({forward}`TauCeti.indexExtendEquivTwistedTotalGrading`).
 
 ## References
 
@@ -60,7 +63,7 @@ section IndexFiltration
 variable {R : Type uR} {M : Type uM} {P : Type uP}
   [Semiring R] [AddCommMonoid M] [Module R M] (ind : P → ℤ)
 
-/-- The stage of the index filtration supported on generators of index at most `p`. -/
+/-- The stage of the index filtration supported on generators of index at most {lean}`p`. -/
 def twistedIndexFiltration (p : ℤ) : Submodule R (P → M) :=
   Submodule.pi {x | p < ind x} fun _ ↦ ⊥
 
@@ -74,7 +77,7 @@ theorem twistedIndexFiltration_mono : Monotone (twistedIndexFiltration (R := R) 
   fun _ _ hp _ hf ↦ (mem_twistedIndexFiltration_iff (R := R) ind).mpr fun x hx ↦
     (mem_twistedIndexFiltration_iff (R := R) ind).mp hf x (lt_of_le_of_lt hp hx)
 
-/-- Above every generator index the filtration stage is all of `P → M`. -/
+/-- Above every generator index the filtration stage is all of $`P \to M`. -/
 theorem twistedIndexFiltration_eq_top {p : ℤ} (hp : ∀ x, ind x ≤ p) :
     twistedIndexFiltration (R := R) (M := M) ind p = ⊤ := by
   ext f
@@ -115,7 +118,7 @@ variable {R : Type uR} {M : Type uM} {P : Type uP}
   [Semiring R] [AddCommMonoid M] [Module R M]
   {ℳ : ℤ → Submodule R M} {ind : P → ℤ}
 
-/-- The degree-`n` part of `F_p`, in the total grading of the twisted complex. -/
+/-- The degree-{lean}`n` part of $`F_p`, in the total grading of the twisted complex. -/
 def twistedIndexGrading (ℳ : ℤ → Submodule R M) (ind : P → ℤ) (p n : ℤ) :
     Submodule R (P → M) :=
   twistedIndexFiltration ind p ⊓ twistedTotalGrading ℳ ind n
@@ -145,19 +148,20 @@ section IndexExtend
 variable (R : Type uR) (M : Type uM) {P : Type uP} [Semiring R] [AddCommMonoid M] [Module R M]
   (ind : P → ℤ) (p : ℤ)
 
-/-- The extension by zero of a family indexed by the generators of index `p` to all generators. -/
+/-- The extension by zero of a family indexed by the generators of index {lean}`p` to all
+generators. -/
 noncomputable def indexExtend : ({x : P // ind x = p} → M) →ₗ[R] (P → M) :=
   Function.ExtendByZero.linearMap R M (Subtype.val : {x : P // ind x = p} → P)
 
 variable {R M ind p}
 
-/-- The extension by zero takes the given value at a generator of index `p`. -/
+/-- The extension by zero takes the given value at a generator of index {lean}`p`. -/
 @[simp]
 theorem indexExtend_apply_of_eq (f : {x : P // ind x = p} → M) {x : P} (hx : ind x = p) :
     indexExtend R M ind p f x = f ⟨x, hx⟩ :=
   Subtype.val_injective.extend_apply f 0 ⟨x, hx⟩
 
-/-- The extension by zero vanishes at a generator of index different from `p`. -/
+/-- The extension by zero vanishes at a generator of index different from {lean}`p`. -/
 @[simp]
 theorem indexExtend_apply_of_ne (f : {x : P // ind x = p} → M) {x : P} (hx : ind x ≠ p) :
     indexExtend R M ind p f x = 0 :=
@@ -172,7 +176,7 @@ theorem funLeft_indexExtend (f : {x : P // ind x = p} → M) :
   exact Function.ExtendByZero.funLeft_linearMap R Subtype.val_injective f
 
 /-- A sum over all generators of terms that vanish where the family vanishes only sees the
-generators of index `p` when the family is extended by zero from them. -/
+generators of index {lean}`p` when the family is extended by zero from them. -/
 theorem sum_indexExtend [Fintype P] {N : Type*} [AddCommMonoid N] (F : P → M → N)
     (hF : ∀ x, F x 0 = 0) (f : {x : P // ind x = p} → M) :
     ∑ x, F x (indexExtend R M ind p f x) = ∑ x : {x : P // ind x = p}, F x (f x) := by
@@ -181,14 +185,14 @@ theorem sum_indexExtend [Fintype P] {N : Type*} [AddCommMonoid N] (F : P → M �
       fun x ↦ by rw [indexExtend_apply_of_ne f x.property, hF], add_zero]
   exact Finset.sum_congr rfl fun x _ ↦ by rw [indexExtend_apply_of_eq f x.property]
 
-/-- A family extended by zero from the generators of index `p` lies in the `p`-th piece of the
-index filtration. -/
+/-- A family extended by zero from the generators of index {lean}`p` lies in the {lean}`p`-th piece
+of the index filtration. -/
 theorem indexExtend_mem_twistedIndexFiltration (f : {x : P // ind x = p} → M) :
     indexExtend R M ind p f ∈ twistedIndexFiltration (R := R) ind p :=
   (mem_twistedIndexFiltration_iff _).2 fun _ hx ↦ indexExtend_apply_of_ne f hx.ne'
 
-/-- A family of total degree `n` on the generators of index `p`, extended by zero, has total
-degree `n`. -/
+/-- A family of total degree {lean}`n` on the generators of index {lean}`p`, extended by zero, has
+total degree {lean}`n`. -/
 theorem indexExtend_mem_twistedTotalGrading {ℳ : ℤ → Submodule R M} {n : ℤ}
     {f : {x : P // ind x = p} → M}
     (hf : f ∈ twistedTotalGrading ℳ (fun x : {x : P // ind x = p} ↦ ind x) n) :
@@ -198,11 +202,11 @@ theorem indexExtend_mem_twistedTotalGrading {ℳ : ℤ → Submodule R M} {n : �
   unfold indexExtend
   exact extendByZero_mem_twistedTotalGrading (S := {x | ind x = p}) hf
 
-/-- **Families on the generators of one index as chains of one total degree.** For coefficients
-concentrated in degree zero, the chains of total degree `n` for the grading `ind'` are the
-families supported on the generators sitting in degree `n`. When these are the generators of
-index `p` for `ind`, extension by zero identifies the families indexed by them with the chains of
-total degree `n`; the inverse restricts a chain to them. -/
+/-- *Families on the generators of one index as chains of one total degree.* For coefficients
+concentrated in degree zero, the chains of total degree {lean}`n` for the grading {lean}`ind'` are
+the families supported on the generators sitting in degree {lean}`n`. When these are the generators
+of index {lean}`p` for {lean}`ind`, extension by zero identifies the families indexed by them with
+the chains of total degree {lean}`n`; the inverse restricts a chain to them. -/
 noncomputable def indexExtendEquivTwistedTotalGrading {ind' : P → ℤ} {n : ℤ}
     (h : ∀ x, ind x = p ↔ n + ind' x = 0) :
     ({x : P // ind x = p} → M) ≃ₗ[R] twistedTotalGrading (trivialGrading R M) ind' n :=
@@ -224,16 +228,16 @@ noncomputable def indexExtendEquivTwistedTotalGrading {ind' : P → ℤ} {n : �
         · exact hg.symm)
     (LinearMap.ext fun g ↦ funLeft_indexExtend (R := R) g)
 
-/-- The identification of the families on the generators of index `p` with the chains of total
-degree `n` is extension by zero. -/
+/-- The identification of the families on the generators of index {lean}`p` with the chains of total
+degree {lean}`n` is extension by zero. -/
 @[simp]
 theorem coe_indexExtendEquivTwistedTotalGrading_apply {ind' : P → ℤ} {n : ℤ}
     (h : ∀ x, ind x = p ↔ n + ind' x = 0) (g : {x : P // ind x = p} → M) :
     (indexExtendEquivTwistedTotalGrading (R := R) h g : P → M) = indexExtend R M ind p g :=
   (rfl)
 
-/-- The inverse of the identification of the families on the generators of index `p` with the
-chains of total degree `n` restricts a chain to the generators of index `p`. -/
+/-- The inverse of the identification of the families on the generators of index {lean}`p` with the
+chains of total degree {lean}`n` restricts a chain to the generators of index {lean}`p`. -/
 @[simp]
 theorem indexExtendEquivTwistedTotalGrading_symm_apply {ind' : P → ℤ} {n : ℤ}
     (h : ∀ x, ind x = p ↔ n + ind' x = 0)
@@ -254,7 +258,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
 include hm
 
 omit [SMulCommClass R Aᵐᵒᵖ M] in
-/-- Every twisting contribution from `F_p` vanishes at a generator of index at least `p`. -/
+/-- Every twisting contribution from $`F_p` vanishes at a generator of index at least {lean}`p`. -/
 theorem twistingSum_eq_zero_of_mem_twistedIndexFiltration {p : ℤ} {f : P → M}
     (hf : f ∈ twistedIndexFiltration (R := R) (M := M) ind p)
     {y : P} (hy : p ≤ ind y) :
@@ -279,7 +283,7 @@ theorem twistedDifferential_mem_twistedIndexFiltration {p : ℤ} {f : P → M}
     twistingSum_eq_zero_of_mem_twistedIndexFiltration m hm hf hy.le,
     (mem_twistedIndexFiltration_iff (R := R) ind).mp hf y hy, map_zero, zero_add]
 
-/-- At every index at least `p`, the differential of an element of `F_p` is its coefficient
+/-- At every index at least {lean}`p`, the differential of an element of $`F_p` is its coefficient
 differential. Every twisting contribution has strictly smaller generator index. -/
 theorem twistedDifferential_apply_of_mem_twistedIndexFiltration
     {p : ℤ} {f : P → M} (hf : f ∈ twistedIndexFiltration (R := R) (M := M) ind p)
@@ -287,7 +291,7 @@ theorem twistedDifferential_apply_of_mem_twistedIndexFiltration
   rw [twistedDifferential_apply,
     twistingSum_eq_zero_of_mem_twistedIndexFiltration m hm hf hy, add_zero]
 
-/-- Restriction to generators of index `p` intertwines the differential on `F_p` with the
+/-- Restriction to generators of index {lean}`p` intertwines the differential on $`F_p` with the
 coefficient differential, which is the twisted differential of the zero cocycle. -/
 theorem twistedDifferential_funLeft_val {p : ℤ} {f : P → M}
     (hf : ∀ x, p < ind x → f x = 0) :
@@ -310,9 +314,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
   (m : P → P → A) (hm : ∀ x y, ind x ≤ ind y → m x y = 0) (dM : M →ₗ[R] M)
 
 include hm in
-/-- Just below the top index `q + 1` of a vector `f` of total degree `n`, the twisted differential
-at `y` is the coefficient differential of `f y` plus twisting terms involving only the generators
-of index `q + 1`, with the Koszul sign of their degree `n + (q + 1)` in `ℳ`. -/
+/-- Just below the top index $`q + 1` of a vector {lean}`f` of total degree {lean}`n`, the twisted
+differential at {lean}`y` is the coefficient differential of {lean}`f y` plus twisting terms
+involving only the generators of index $`q + 1`, with the Koszul sign of their degree $`n + (q + 1)`
+in {lean}`ℳ`. -/
 theorem twistedDifferential_apply_eq_add_sum_of_forall_lt_eq_zero {n q : ℤ} {f : P → M}
     (hfn : f ∈ twistedTotalGrading ℳ ind n) (hf : ∀ x, q + 1 < ind x → f x = 0) {y : P}
     (hy : ind y = q) :
@@ -335,7 +340,7 @@ section AssociatedGraded
 variable {R : Type uR} {M : Type uM} {P : Type uP}
   [Ring R] [AddCommGroup M] [Module R M] (ind : P → ℤ) (p : ℤ)
 
-/-- The preceding filtration stage as a submodule of `F_p`. -/
+/-- The preceding filtration stage as a submodule of $`F_p`. -/
 def twistedIndexLower :
     Submodule R (twistedIndexFiltration (R := R) (M := M) ind p) :=
   (twistedIndexFiltration (R := R) (M := M) ind (p - 1)).comap
@@ -347,7 +352,7 @@ theorem mem_twistedIndexLower_iff
     f ∈ twistedIndexLower (R := R) (M := M) ind p ↔ ∀ x, p - 1 < ind x → f.val x = 0 := by
   simp [twistedIndexLower]
 
-/-- Projection from `F_p` to the generators of index exactly `p`. -/
+/-- Projection from $`F_p` to the generators of index exactly {lean}`p`. -/
 def twistedIndexProjection :
     twistedIndexFiltration (R := R) (M := M) ind p →ₗ[R] ({x : P // ind x = p} → M) :=
   (LinearMap.funLeft R M Subtype.val).comp (twistedIndexFiltration (R := R) (M := M) ind p).subtype
@@ -358,7 +363,7 @@ theorem twistedIndexProjection_apply
     twistedIndexProjection (R := R) (M := M) ind p f x = f.val x.val :=
   (rfl)
 
-/-- The kernel of projection to index `p` is exactly `F_{p-1}` inside `F_p`. -/
+/-- The kernel of projection to index {lean}`p` is exactly $`F_{p-1}` inside $`F_p`. -/
 theorem ker_twistedIndexProjection :
     LinearMap.ker (twistedIndexProjection (R := R) (M := M) ind p) =
       twistedIndexLower (R := R) (M := M) ind p := by
@@ -373,7 +378,7 @@ theorem ker_twistedIndexProjection :
     funext x
     exact hf x.val (by have := x.property; omega)
 
-/-- Every family on the generators of index `p` is the projection of an element of `F_p`. -/
+/-- Every family on the generators of index {lean}`p` is the projection of an element of $`F_p`. -/
 theorem twistedIndexProjection_surjective :
     Function.Surjective (twistedIndexProjection (R := R) (M := M) ind p) := by
   classical
@@ -385,8 +390,8 @@ theorem twistedIndexProjection_surjective :
   · funext x
     simp [x.property]
 
-/-- The associated graded module `F_p / F_{p-1}` is the family of coefficient modules on
-exactly the generators of index `p`. -/
+/-- The associated graded module $`F_p / F_{p-1}` is the family of coefficient modules on
+exactly the generators of index {lean}`p`. -/
 noncomputable def twistedIndexGradedEquiv :
     (twistedIndexFiltration (R := R) (M := M) ind p ⧸
       twistedIndexLower (R := R) (M := M) ind p) ≃ₗ[R]
@@ -414,7 +419,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
   (m : P → P → A) (hm : ∀ x y, ind x ≤ ind y → m x y = 0)
   (dM : M →ₗ[R] M) (p : ℤ)
 
-/-- The restriction of the twisted differential to `F_p`. -/
+/-- The restriction of the twisted differential to $`F_p`. -/
 noncomputable def twistedIndexDifferential :
     twistedIndexFiltration (R := R) (M := M) ind p →ₗ[R]
       twistedIndexFiltration (R := R) (M := M) ind p :=
@@ -439,7 +444,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
   (m : P → P → A) (hm : ∀ x y, ind x ≤ ind y → m x y = 0)
   (dM : M →ₗ[R] M) (p : ℤ)
 
-/-- The differential induced on `F_p / F_{p-1}` by the twisted differential. -/
+/-- The differential induced on $`F_p / F_{p-1}` by the twisted differential. -/
 noncomputable def twistedIndexGradedDifferential :
     (twistedIndexFiltration (R := R) (M := M) ind p ⧸
       twistedIndexLower (R := R) (M := M) ind p) →ₗ[R]
@@ -453,7 +458,8 @@ noncomputable def twistedIndexGradedDifferential :
         (twistedDifferential_mem_twistedIndexFiltration m hm dM
           ((mem_twistedIndexFiltration_iff (R := R) ind).mpr hf))
 
-/-- The quotient differential sends the class of `f` to the class of its twisted differential. -/
+/-- The quotient differential sends the class of {lean}`f` to the class of its twisted differential.
+-/
 @[simp]
 theorem twistedIndexGradedDifferential_mk
     (f : twistedIndexFiltration (R := R) (M := M) ind p) :
@@ -462,7 +468,7 @@ theorem twistedIndexGradedDifferential_mk
   rw [twistedIndexGradedDifferential, Submodule.mapQ_apply]
 
 /-- Under the associated graded equivalence, the induced differential is the coefficient
-differential on each generator of index exactly `p`. -/
+differential on each generator of index exactly {lean}`p`. -/
 @[simp]
 theorem twistedIndexGradedEquiv_d
     (f : twistedIndexFiltration (R := R) (M := M) ind p ⧸
@@ -504,7 +510,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
   (m : TwistingCocycle 𝒜 d P ind) {dM : M →ₗ[R] M} (hM : IsDGRightModule h ℳ dM)
 
 omit [IsScalarTower R Aᵐᵒᵖ M] in
-/-- The twisted differential carries the degree-`n` part of `F_p` into degree `n+1` in `F_p`. -/
+/-- The twisted differential carries the degree-{lean}`n` part of $`F_p` into degree $`n+1` in
+$`F_p`. -/
 theorem TwistingCocycle.twistedDifferential_mem_twistedIndexGrading
     (hdM : LinearMap.IsHomogeneous dM ℳ ℳ 1) {p n : ℤ} {f : P → M}
     (hf : f ∈ twistedIndexGrading ℳ ind p n) :
@@ -512,7 +519,7 @@ theorem TwistingCocycle.twistedDifferential_mem_twistedIndexGrading
   ⟨twistedDifferential_mem_twistedIndexFiltration m.m m.one_sided dM hf.1,
     m.twistedDifferential_mem_twistedTotalGrading dM hdM hf.2⟩
 
-/-- The `p`th stage of the index filtration as a cochain complex of modules. -/
+/-- The {lean}`p`th stage of the index filtration as a cochain complex of modules. -/
 noncomputable def TwistingCocycle.twistedIndexCochainComplex (p : ℤ) :
     CochainComplex (ModuleCat.{max uP uM} R) ℤ :=
   gradedCochainComplex (twistedIndexGrading ℳ ind p) (twistedDifferential m.m ℳ dM)
@@ -555,7 +562,7 @@ theorem TwistingCocycle.twistedIndexCochainComplexMap_apply {p q : ℤ} (hpq : p
       m.twistedIndexCochainComplexXEquiv hM p n f := by
   exact gradedCochainComplexInclusion_apply (fun _ ↦ twistedIndexGrading_mono hpq) n f
 
-/-- The inclusion `F_p ⟶ F_q` is injective in each degree. -/
+/-- The inclusion $`F_p \longrightarrow F_q` is injective in each degree. -/
 theorem TwistingCocycle.injective_twistedIndexCochainComplexMap_f {p q : ℤ} (hpq : p ≤ q) (n : ℤ) :
     Function.Injective ((m.twistedIndexCochainComplexMap hM hpq).f n) :=
   injective_gradedCochainComplexInclusion_f _ n
@@ -612,8 +619,8 @@ theorem TwistingCocycle.twistedIndexSubobject_eq_mk (p : ℤ) :
     m.twistedIndexSubobject hM p = Subobject.mk (m.twistedIndexCochainComplexι hM p) := by
   rfl
 
-/-- In degree `n`, the `p`-th filtration stage consists of the homogeneous families vanishing
-on generators of index greater than `p`. -/
+/-- In degree {lean}`n`, the {lean}`p`-th filtration stage consists of the homogeneous families
+vanishing on generators of index greater than {lean}`p`. -/
 theorem TwistingCocycle.mem_range_twistedIndexSubobject_arrow_f_iff (p n : ℤ)
     (f : (m.twistedCochainComplex dM hM).X n) :
     f ∈ LinearMap.range ((m.twistedIndexSubobject hM p).arrow.f n).hom ↔
@@ -673,9 +680,10 @@ theorem TwistingCocycle.twistedIndexSubobject_eq_bot {p : ℤ} (hp : ∀ x, p < 
   exact (mem_twistedIndexFiltration_iff (R := R) ind).mp
     (m.twistedIndexCochainComplexXEquiv hM p n f).property.1 x (hp x)
 
-/-- For coefficients concentrated in cohomological degrees `≥ k₀`, the stage `F_p` of the index
-filtration vanishes in each degree `k` with `k + p < k₀`: the component of an element of degree `k`
-at a generator `x` lies in `ℳ (k + ind x)`, and it vanishes unless `ind x ≤ p`. -/
+/-- For coefficients concentrated in cohomological degrees $`\ge k_0`, the stage $`F_p` of the index
+filtration vanishes in each degree {lean}`k` with $`k + p < k_0`: the component of an element of
+degree {lean}`k` at a generator $`x` lies in $`\mathcal{M}(k + \operatorname{ind}(x))`, and it
+vanishes unless $`\operatorname{ind}(x) \le p`. -/
 theorem TwistingCocycle.isZero_twistedIndexCochainComplex_X {k₀ : ℤ}
     (hℳ : ∀ k, k < k₀ → ℳ k = ⊥) {p k : ℤ} (hpk : k + p < k₀) :
     IsZero ((m.twistedIndexCochainComplex hM p).X k) := by
@@ -691,8 +699,8 @@ theorem TwistingCocycle.isZero_twistedIndexCochainComplex_X {k₀ : ℤ}
     rw [hℳ _ (by omega), Submodule.mem_bot] at hfx hgx
     rw [hfx, hgx]
 
-/-- For coefficients concentrated in cohomological degrees `≥ k₀`, the subobject `F_p` of the
-index filtration vanishes in each degree `k` with `k + p < k₀`. -/
+/-- For coefficients concentrated in cohomological degrees $`\ge k_0`, the subobject $`F_p` of the
+index filtration vanishes in each degree {lean}`k` with $`k + p < k_0`. -/
 theorem TwistingCocycle.isZero_twistedIndexSubobject_X {k₀ : ℤ} (hℳ : ∀ k, k < k₀ → ℳ k = ⊥)
     {p k : ℤ} (hpk : k + p < k₀) :
     IsZero ((m.twistedIndexSubobject hM p : CochainComplex (ModuleCat.{max uP uM} R) ℤ).X k) := by
@@ -708,7 +716,7 @@ theorem TwistingCocycle.twistedIndexSubobject_bounded :
   exact ⟨a - 1, b, m.twistedIndexSubobject_eq_bot hM
     (fun x ↦ lt_of_lt_of_le (by omega) (ha x)), m.twistedIndexSubobject_eq_top hM hb⟩
 
-/-- **The index filtration is exhaustive**: every element of the twisted complex lies in some
+/-- *The index filtration is exhaustive*: every element of the twisted complex lies in some
 stage. -/
 theorem TwistingCocycle.exists_mem_range_twistedIndexSubobject_arrow_f (n : ℤ)
     (f : (m.twistedCochainComplex dM hM).X n) :
@@ -723,8 +731,9 @@ variable (dM)
 
 /-! ### The graded pieces of the index filtration -/
 
-/-- The restriction `F_p ⟶ ℳ ⊗ ⟨P_p⟩` from the `p`th step of the index filtration to the twisted
-complex of the zero cocycle on the generators `P_p` of index `p`. -/
+/-- The restriction $`F_p \longrightarrow \mathcal{M} \otimes \langle P_p\rangle` from the
+{lean}`p`th step of the index filtration to the twisted complex of the zero cocycle on the
+generators $`P_p` of index {lean}`p`. -/
 noncomputable def twistedIndexCochainComplexProj (p : ℤ) :
     m.twistedIndexCochainComplex hM p ⟶
       (0 : TwistingCocycle 𝒜 d {x // ind x = p} fun x ↦ ind x).twistedCochainComplex dM hM where
@@ -767,8 +776,9 @@ theorem twistedIndexMap_comp_proj (p : ℤ) :
   simpa using (mem_twistedIndexGrading_iff.mp
     (m.twistedIndexCochainComplexXEquiv hM p n f).property).1 x (x.property.symm ▸ lt_add_one p)
 
-/-- The short complex `F_p ⟶ F_{p+1} ⟶ ℳ ⊗ ⟨P_{p+1}⟩` of the index filtration, whose second map
-restricts to the generators of index `p + 1`. -/
+/-- The short complex
+$`F_p \longrightarrow F_{p+1} \longrightarrow \mathcal{M} \otimes \langle P_{p+1}\rangle` of the
+index filtration, whose second map restricts to the generators of index $`p + 1`. -/
 noncomputable def twistedIndexShortComplex (p : ℤ) :
     ShortComplex (CochainComplex (ModuleCat.{max uP uM} R) ℤ) :=
   ShortComplex.mk (m.twistedIndexCochainComplexMap hM (Int.le_add_one le_rfl))
@@ -791,16 +801,17 @@ theorem twistedIndexShortComplex_X₃ (p : ℤ) :
       (0 : TwistingCocycle 𝒜 d {x // ind x = p + 1} fun x ↦ ind x).twistedCochainComplex dM hM := by
   rw [twistedIndexShortComplex]
 
-/-- `twistedIndexShortComplex` is the short complex of the inclusion `F_p ⟶ F_{p+1}` and the
-restriction to the generators of index `p + 1`. Its body is not exposed, so other modules need
-this lemma. -/
+/-- {name}`twistedIndexShortComplex` is the short complex of the inclusion
+$`F_p \longrightarrow F_{p+1}` and the restriction to the generators of index $`p + 1`. Its body is
+not exposed, so other modules need this lemma. -/
 theorem twistedIndexShortComplex_def (p : ℤ) :
     m.twistedIndexShortComplex dM hM p =
       ShortComplex.mk (m.twistedIndexCochainComplexMap hM (Int.le_add_one le_rfl))
         (m.twistedIndexCochainComplexProj dM hM (p + 1)) (m.twistedIndexMap_comp_proj dM hM p) :=
   (rfl)
 
-/-- The first map in `twistedIndexShortComplex` is the inclusion `F_p ⟶ F_{p+1}`. -/
+/-- The first map in {name}`twistedIndexShortComplex` is the inclusion
+$`F_p \longrightarrow F_{p+1}`. -/
 @[simp]
 theorem twistedIndexShortComplex_f (p : ℤ) :
     HEq (m.twistedIndexShortComplex dM hM p).f
@@ -809,8 +820,8 @@ theorem twistedIndexShortComplex_f (p : ℤ) :
   unfold twistedIndexShortComplex
   rfl
 
-/-- The second map in `twistedIndexShortComplex` is restriction to the generators of index
-`p + 1`. -/
+/-- The second map in {name}`twistedIndexShortComplex` is restriction to the generators of index
+$`p + 1`. -/
 @[simp]
 theorem twistedIndexShortComplex_g (p : ℤ) :
     HEq (m.twistedIndexShortComplex dM hM p).g
@@ -818,8 +829,9 @@ theorem twistedIndexShortComplex_g (p : ℤ) :
   unfold twistedIndexShortComplex
   rfl
 
-/-- The restriction `F_p ⟶ ℳ ⊗ ⟨P_p⟩` is surjective in each degree: a function on the generators
-of index `p` extends by zero to a function supported on the generators of index at most `p`. -/
+/-- The restriction $`F_p \longrightarrow \mathcal{M} \otimes \langle P_p\rangle` is surjective in
+each degree: a function on the generators of index {lean}`p` extends by zero to a function supported
+on the generators of index at most {lean}`p`. -/
 theorem surjective_twistedIndexCochainComplexProj_f (p n : ℤ) :
     Function.Surjective ((m.twistedIndexCochainComplexProj dM hM p).f n) := by
   intro g
@@ -840,8 +852,8 @@ theorem surjective_twistedIndexCochainComplexProj_f (p n : ℤ) :
   funext y
   simp [y.property]
 
-/-- An element of `F_{p+1}` whose restriction to the generators of index `p + 1` vanishes comes
-from `F_p`. -/
+/-- An element of $`F_{p+1}` whose restriction to the generators of index $`p + 1` vanishes comes
+from $`F_p`. -/
 theorem exists_twistedIndexCochainComplexMap_f_eq (p n : ℤ)
     (g : (m.twistedIndexCochainComplex hM (p + 1)).X n)
     (hg : ((m.twistedIndexCochainComplexProj dM hM (p + 1)).f n) g = 0) :
@@ -864,9 +876,10 @@ theorem exists_twistedIndexCochainComplexMap_f_eq (p n : ℤ)
       ⟨(mem_twistedIndexFiltration_iff ind).mp hfil, hmem.2⟩
   exact LinearMap.mem_range.mp ((mem_range_gradedCochainComplexInclusion_f_iff _ n g).mpr hp)
 
-/-- **The graded pieces of the index filtration.** The sequence
-`F_p ⟶ F_{p+1} ⟶ ℳ ⊗ ⟨P_{p+1}⟩` is short exact: the quotient `F_{p+1} / F_p` is the twisted complex
-of the zero cocycle on the generators of index `p + 1`. -/
+/-- *The graded pieces of the index filtration.* The sequence
+$`F_p \longrightarrow F_{p+1} \longrightarrow \mathcal{M} \otimes \langle P_{p+1}\rangle` is short
+exact: the quotient $`F_{p+1} / F_p` is the twisted complex of the zero cocycle on the generators of
+index $`p + 1`. -/
 theorem twistedIndexShortComplex_shortExact (p : ℤ) :
     (m.twistedIndexShortComplex dM hM p).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦
@@ -878,8 +891,8 @@ theorem twistedIndexShortComplex_shortExact (p : ℤ) :
       ((ModuleCat.epi_iff_surjective _).mpr
         (m.surjective_twistedIndexCochainComplexProj_f dM hM (p + 1) n))
 
-/-- Restriction to the generators of index `p + 1` is a cokernel of the inclusion
-`F_p ⟶ F_{p+1}`. -/
+/-- Restriction to the generators of index $`p + 1` is a cokernel of the inclusion
+$`F_p \longrightarrow F_{p+1}`. -/
 noncomputable def twistedIndexCochainComplexProjIsCokernel (p : ℤ) :
     IsColimit (CokernelCofork.ofπ (m.twistedIndexCochainComplexProj dM hM (p + 1))
       (m.twistedIndexMap_comp_proj dM hM p)) :=

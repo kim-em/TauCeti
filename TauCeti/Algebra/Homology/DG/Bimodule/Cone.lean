@@ -10,14 +10,17 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.Shift
 import TauCeti.Algebra.Homology.SquareZero.Quotient
 public import TauCeti.Algebra.Module.GradedModule.Prod
 
+set_option doc.verso true
+
 /-!
 # Mapping cones of DG bimodule morphisms
 
-Combining `LinearMap.mappingCone` and `DGBimoduleCat.shift`, the cone of a closed
-degree-zero map `f : M ⟶ N` has graded carrier
-`M[1] × N`, with differential `(x, y) ↦ (-d x, f x + d y)`. The shift twists the
-left action by the Koszul sign. For a short exact sequence of DG bimodules the
-cone of the first map augments by a quasi-isomorphism to the last term.
+Combining {name}`LinearMap.mappingCone` and
+{name (full := TauCeti.DGBimoduleCat.shift)}`DGBimoduleCat.shift`, the cone of a closed degree-zero
+map $`f : M \longrightarrow N` has graded carrier $`M[1] \times N`, with differential
+$`(x, y) \mapsto (-d x, f x + d y)`. The shift twists the left action by the Koszul sign. For a
+short exact sequence of DG bimodules the cone of the first map augments by a quasi-isomorphism to
+the last term.
 -/
 
 public section
@@ -172,7 +175,7 @@ theorem coneInclusion_apply (f : M ⟶ N) (z : N) : coneInclusion f z = (0, z) :
   (rfl)
 
 /-- Construct a map out of the cone from a closed map on the target and a degree-zero
-bimodule map on the shifted source whose differential defect is the composite through `f`. -/
+bimodule map on the shifted source whose differential defect is the composite through {lean}`f`. -/
 noncomputable def coneDescOf (f : M ⟶ N) (g : N ⟶ P) (s : M.shift 1 →ₗ[Bᵐᵒᵖ] P)
     (hgrade : ∀ {q : ℤ} {x : M.shift 1}, x ∈ (M.shift 1).grading q → s x ∈ P.grading q)
     (hleft : ∀ (a : A) (x : M.shift 1), s (a • x) = a • s x)
@@ -210,7 +213,7 @@ theorem cone_hom_ext {f : M ⟶ N} {g h : cone f ⟶ P}
   rw [hz, map_add, map_add, h₁, h₂]
 
 /-- The map from the cone induced by a morphism on the target that kills the image
-of the source. It sends `(x, y)` to `g y`. -/
+of the source. It sends $`(x, y)` to $`g(y)`. -/
 noncomputable def coneDesc (f : M ⟶ N) (g : N ⟶ P) (h : f ≫ g = 0) :
     cone f ⟶ P :=
   coneDescOf f g 0 (fun {q} {_} _ ↦ (P.grading q).zero_mem) (by simp) fun x ↦ by
@@ -232,7 +235,7 @@ theorem coneInclusion_comp_coneDesc (f : M ⟶ N) (g : N ⟶ P) (h : f ≫ g = 0
   rw [comp_apply, coneInclusion_apply, coneDesc_apply]
 
 /-- In a short exact sequence the cone augments quasi-isomorphically to the last term.
-This is `LinearMap.mappingConeProjectionHomologyEquiv` in the shifted carrier coordinates. -/
+This is {name}`LinearMap.mappingConeProjectionHomologyEquiv` in the shifted carrier coordinates. -/
 theorem isQuasiIso_forgetToRightModuleCat_map_coneDesc (f : M ⟶ N) (g : N ⟶ P)
     (hf : Function.Injective f) (hg : Function.Surjective g) (hexact : Function.Exact f g) :
     DGRightModuleCat.IsQuasiIso

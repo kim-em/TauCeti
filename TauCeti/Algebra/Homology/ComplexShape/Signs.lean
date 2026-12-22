@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.ComplexShapeSigns
 public import Mathlib.Algebra.Homology.HasNoLoop
 public import Mathlib.CategoryTheory.GradedObject.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computations for additive total-complex shapes
@@ -17,36 +20,39 @@ This characteristic equation is independent of the category or bifunctor
 used to form a total complex. Tensor signs change sign along every relation, so a complex shape
 with tensor signs has no loops.
 
-Mathlib supplies tensor signs for `ComplexShape.down ℕ` and `ComplexShape.up ℤ`; the instance
-`ComplexShape.instTensorSignsDownInt` supplies the sign `ε p = (-1)^p` on `ComplexShape.down ℤ`, so
-that chain complexes indexed by `ℤ`, such as Floer complexes graded by an index, have tensor
-products with the Koszul differential `d (x ⊗ y) = d x ⊗ y + (-1)^p x ⊗ d y`. The instance
-`ComplexShape.instTotalComplexShapeSymmetryDownInt` adds the Koszul sign `(-1)^(p q)` relating the
-total complexes of a bicomplex indexed by `ℤ` and of its flip (`ComplexShape.σ_down_ℤ`), the
-chain-complex counterpart of Mathlib's instance for `ComplexShape.up ℤ`, whose sign is
-`ComplexShape.σ_up_ℤ`; it gives the signed interchange of the factors of tensor products of such
-chain complexes. The signs on
-`ComplexShape.down ℤ` and on `ComplexShape.up ℤ` are symmetric in the two factors
-(`TotalComplexShapeSymmetrySymmetry`).
+Mathlib supplies tensor signs for {lean}`ComplexShape.down ℕ` and {lean}`ComplexShape.up ℤ`; the
+instance {forward}`ComplexShape.instTensorSignsDownInt` supplies the sign $`\varepsilon p = (-1)^p`
+on {lean}`ComplexShape.down ℤ`, so that chain complexes indexed by $`\mathbb{Z}`, such as Floer
+complexes graded by an index, have tensor products with the Koszul differential
+$`d (x \otimes y) = d x \otimes y + (-1)^p x \otimes d y`. The instance
+{forward}`ComplexShape.instTotalComplexShapeSymmetryDownInt` adds the Koszul sign $`(-1)^{p q}`
+relating the total complexes of a bicomplex indexed by $`\mathbb{Z}` and of its flip
+({forward}`ComplexShape.σ_down_ℤ`), the chain-complex counterpart of Mathlib's instance for
+{lean}`ComplexShape.up ℤ`, whose sign is {forward}`ComplexShape.σ_up_ℤ`; it gives the signed
+interchange of the factors of tensor products of such chain complexes. The signs on
+{lean}`ComplexShape.down ℤ` and on {lean}`ComplexShape.up ℤ` are symmetric in the two factors
+({name}`TotalComplexShapeSymmetrySymmetry`).
 
-The instance `HomologicalComplex₂.totalComplexShapeSymmetryDownNat` identifies the total
-complexes of a first-quadrant bicomplex and of its flip by the Koszul sign `(-1)^(p*q)` in
-bidegree `(p, q)`. It is the natural-number analogue of Mathlib's `TotalComplexShapeSymmetry`
-instance for cochain complexes indexed by `ℤ`, and adapts its sign calculation
-(`ComplexShape.σ_down_ℕ`). These signs are also symmetric in the two factors.
+The instance {forward}`HomologicalComplex₂.totalComplexShapeSymmetryDownNat` identifies the total
+complexes of a first-quadrant bicomplex and of its flip by the Koszul sign $`(-1)^{p\cdot q}` in
+bidegree $`(p, q)`. It is the natural-number analogue of Mathlib's {name}`TotalComplexShapeSymmetry`
+instance for cochain complexes indexed by $`\mathbb{Z}`, and adapts its sign calculation
+({forward}`ComplexShape.σ_down_ℕ`). These signs are also symmetric in the two factors.
 
-Tensor signs on a complex shape `c` are also tensor signs on the opposite shape `c.symm`, with the
-same signs, and a `TotalComplexShapeSymmetry c c c` gives one for `c.symm` with the same signs
-`σ`. Bicomplexes with values in an opposite category have the opposite shapes, so these instances
-equip them with total complexes and their symmetries.
+Tensor signs on a complex shape $`c` are also tensor signs on the opposite shape
+{name}`ComplexShape.symm` of $`c`, with the same signs, and a {name}`TotalComplexShapeSymmetry` for
+$`c, c, c` gives one for {name}`ComplexShape.symm` of $`c` with the same signs $`\sigma`.
+Bicomplexes with values in an opposite category have the opposite shapes, so these instances equip
+them with total complexes and their symmetries.
 
-The shape `ComplexShape.up ℕ` of cochain complexes indexed by `ℕ` is the opposite of
-`ComplexShape.down ℕ`, so the instances `HomologicalComplex₂.tensorSignsUpNat` and
-`HomologicalComplex₂.totalComplexShapeSymmetryUpNat` are those of `ComplexShape.down ℕ`
-transported to it: the sign `(-1)ⁿ` in degree `n` (`ComplexShape.ε_up_ℕ`) and the Koszul sign
-`(-1)^(p*q)` in bidegree `(p, q)` (`ComplexShape.σ_up_ℕ`). They give first-quadrant bicomplexes
-with cohomological differentials total complexes indexed by `ℕ`, and identify them with the total
-complexes of their flips.
+The shape {lean}`ComplexShape.up ℕ` of cochain complexes indexed by $`\mathbb{N}` is the opposite of
+{lean}`ComplexShape.down ℕ`, so the instances {forward}`HomologicalComplex₂.tensorSignsUpNat` and
+{forward}`HomologicalComplex₂.totalComplexShapeSymmetryUpNat` are those of
+{lean}`ComplexShape.down ℕ` transported to it: the sign $`(-1)^n` in degree $`n`
+({forward}`ComplexShape.ε_up_ℕ`) and the Koszul sign $`(-1)^{p\cdot q}` in bidegree $`(p, q)`
+({forward}`ComplexShape.σ_up_ℕ`). They give first-quadrant bicomplexes with cohomological
+differentials total complexes indexed by $`\mathbb{N}`, and identify them with the total complexes
+of their flips.
 -/
 
 public section
@@ -60,8 +66,8 @@ theorem π_eq_add {I : Type*} [AddMonoid I] (c : ComplexShape I) [c.TensorSigns]
   -- This is the index component of the additive total-complex-shape instance.
   rfl
 
-/-- Chain complexes indexed by `ℤ` carry the tensor signs `ε p = (-1)^p`, as cochain complexes
-indexed by `ℤ` do in Mathlib. -/
+/-- Chain complexes indexed by $`\mathbb{Z}` carry the tensor signs $`\varepsilon p = (-1)^p`, as
+cochain complexes indexed by $`\mathbb{Z}` do in Mathlib. -/
 instance instTensorSignsDownInt : TensorSigns (ComplexShape.down ℤ) where
   ε' :=
     { toFun n := n.toAdd.negOnePow
@@ -79,9 +85,9 @@ instance instTensorSignsDownInt : TensorSigns (ComplexShape.down ℤ) where
 @[simp]
 theorem ε_down_ℤ (n : ℤ) : (ComplexShape.down ℤ).ε n = n.negOnePow := rfl
 
-/-- The total complexes of a bicomplex of chain complexes indexed by `ℤ` and of its flip are
-identified by the Koszul sign `(-1)^(p q)` in bidegree `(p, q)` (`ComplexShape.σ_down_ℤ`), as for
-cochain complexes indexed by `ℤ` in Mathlib. -/
+/-- The total complexes of a bicomplex of chain complexes indexed by $`\mathbb{Z}` and of its flip
+are identified by the Koszul sign $`(-1)^{p q}` in bidegree $`(p, q)`
+({forward}`ComplexShape.σ_down_ℤ`), as for cochain complexes indexed by $`\mathbb{Z}` in Mathlib. -/
 instance instTotalComplexShapeSymmetryDownInt :
     TotalComplexShapeSymmetry (down ℤ) (down ℤ) (down ℤ) where
   symm p q := add_comm q p
@@ -95,20 +101,21 @@ instance instTotalComplexShapeSymmetryDownInt :
     simp only [ε₁_def, ε₂_def, ε_down_ℤ, one_mul, mul_add, mul_one, Int.negOnePow_add, mul_assoc,
       Int.units_mul_self]
 
-/-- The Koszul symmetry sign on `ComplexShape.down ℤ` in bidegree `(p, q)` is `(-1)^(p q)`. -/
+/-- The Koszul symmetry sign on {lean}`ComplexShape.down ℤ` in bidegree $`(p, q)` is $`(-1)^{p q}`.
+-/
 @[simp]
 theorem σ_down_ℤ (p q : ℤ) : σ (down ℤ) (down ℤ) (down ℤ) p q = (p * q).negOnePow := rfl
 
-/-- The Koszul symmetry signs on `ComplexShape.down ℤ` are symmetric in the two factors. -/
+/-- The Koszul symmetry signs on {lean}`ComplexShape.down ℤ` are symmetric in the two factors. -/
 instance : TotalComplexShapeSymmetrySymmetry (down ℤ) (down ℤ) (down ℤ) where
   σ_symm p q := by rw [σ_down_ℤ, σ_down_ℤ, mul_comm]
 
-/-- The Koszul symmetry sign of Mathlib's instance on `ComplexShape.up ℤ` in bidegree `(p, q)` is
-`(-1)^(p q)`. -/
+/-- The Koszul symmetry sign of Mathlib's instance on {lean}`ComplexShape.up ℤ` in bidegree
+$`(p, q)` is $`(-1)^{p q}`. -/
 @[simp]
 theorem σ_up_ℤ (p q : ℤ) : σ (up ℤ) (up ℤ) (up ℤ) p q = (p * q).negOnePow := rfl
 
-/-- The Koszul symmetry signs on `ComplexShape.up ℤ` are symmetric in the two factors. -/
+/-- The Koszul symmetry signs on {lean}`ComplexShape.up ℤ` are symmetric in the two factors. -/
 instance : TotalComplexShapeSymmetrySymmetry (up ℤ) (up ℤ) (up ℤ) where
   σ_symm p q := by rw [σ_up_ℤ, σ_up_ℤ, mul_comm]
 
@@ -132,8 +139,8 @@ instance tensorSignsSymm : c.symm.TensorSigns where
 @[simp]
 lemma ε_symm (p : I) : c.symm.ε p = c.ε p := rfl
 
-/-- A symmetry of the total complex shape `c, c, c` is also one of `c.symm, c.symm, c.symm`,
-with the same signs. -/
+/-- A symmetry of the total complex shape $`c, c, c` is also one of {lean}`c.symm`, {lean}`c.symm`,
+{lean}`c.symm`, with the same signs. -/
 instance totalComplexShapeSymmetrySymm [TotalComplexShapeSymmetry c c c] :
     TotalComplexShapeSymmetry c.symm c.symm c.symm where
   symm p q := π_symm c c c p q
@@ -159,7 +166,7 @@ end ComplexShape
 namespace HomologicalComplex₂
 
 /-- The total complexes of a first-quadrant bicomplex and its flip are identified by the Koszul
-sign `(-1)^(p*q)` on the term in bidegree `(p, q)`. -/
+sign $`(-1)^{p\cdot q}` on the term in bidegree $`(p, q)`. -/
 instance totalComplexShapeSymmetryDownNat :
     TotalComplexShapeSymmetry (ComplexShape.down ℕ) (ComplexShape.down ℕ)
       (ComplexShape.down ℕ) where
@@ -175,66 +182,67 @@ instance totalComplexShapeSymmetryDownNat :
     dsimp
     rw [one_mul, Nat.mul_add, Nat.mul_one, pow_add, mul_assoc, Int.units_mul_self, mul_one]
 
-/-- The Koszul symmetry sign on `ComplexShape.down ℕ` in bidegree `(p, q)` is `(-1)^(p q)`. -/
+/-- The Koszul symmetry sign on {lean}`ComplexShape.down ℕ` in bidegree $`(p, q)` is $`(-1)^{p q}`.
+-/
 @[simp]
 theorem _root_.ComplexShape.σ_down_ℕ (p q : ℕ) :
     ComplexShape.σ (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ) p q =
       (-1 : ℤˣ) ^ (p * q) :=
   rfl
 
-/-- As an integer, the Koszul symmetry sign on `ComplexShape.down ℕ` in bidegree `(p, q)` is
-`(-1)^(p * q)`. -/
+/-- As an integer, the Koszul symmetry sign on {lean}`ComplexShape.down ℕ` in bidegree $`(p, q)` is
+$`(-1)^{p \cdot q}`. -/
 theorem _root_.ComplexShape.val_σ_down_ℕ (p q : ℕ) :
     (ComplexShape.σ (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ) p q : ℤ) =
       (-1 : ℤ) ^ (p * q) := by
   simp
 
-/-- The Koszul symmetry signs on `ComplexShape.down ℕ` are symmetric in the two factors. -/
+/-- The Koszul symmetry signs on {lean}`ComplexShape.down ℕ` are symmetric in the two factors. -/
 instance : TotalComplexShapeSymmetrySymmetry (ComplexShape.down ℕ) (ComplexShape.down ℕ)
     (ComplexShape.down ℕ) where
   σ_symm p q := by rw [ComplexShape.σ_down_ℕ, ComplexShape.σ_down_ℕ, Nat.mul_comm]
 
-/-- The tensor signs of cochain complexes indexed by `ℕ`: those of the opposite shape
-`ComplexShape.down ℕ`, the sign of degree `n` being `(-1)ⁿ` (`ComplexShape.ε_up_ℕ`). They make the
-total complex of a first-quadrant bicomplex with cohomological differentials a cochain complex
-indexed by `ℕ`. -/
+/-- The tensor signs of cochain complexes indexed by $`\mathbb{N}`: those of the opposite shape
+{lean}`ComplexShape.down ℕ`, the sign of degree $`n` being $`(-1)^n`
+({forward}`ComplexShape.ε_up_ℕ`). They make the total complex of a first-quadrant bicomplex with
+cohomological differentials a cochain complex indexed by $`\mathbb{N}`. -/
 instance tensorSignsUpNat : (ComplexShape.up ℕ).TensorSigns :=
   inferInstanceAs (ComplexShape.down ℕ).symm.TensorSigns
 
-/-- The degree map `ComplexShape.π` for first-quadrant cochain bicomplexes is addition,
-so its fibers are finite by finiteness of the additive antidiagonals of `ℕ`. -/
+/-- The degree map {name}`ComplexShape.π` for first-quadrant cochain bicomplexes is addition,
+so its fibers are finite by finiteness of the additive antidiagonals of $`\mathbb{N}`. -/
 instance _root_.TauCeti.finite_preimage_complexShapeπ_up_nat (n : ℕ) :
     Finite (ComplexShape.π (.up ℕ) (.up ℕ) (.up ℕ) ⁻¹' {n}) :=
   inferInstanceAs (Finite ((fun i : ℕ × ℕ ↦ i.1 + i.2) ⁻¹' {n}))
 
-/-- The sign of `ComplexShape.up ℕ` in degree `n` is `(-1)ⁿ`. -/
+/-- The sign of {lean}`ComplexShape.up ℕ` in degree {lean}`n` is $`(-1)^n`. -/
 @[simp]
 theorem _root_.ComplexShape.ε_up_ℕ (n : ℕ) : (ComplexShape.up ℕ).ε n = (-1 : ℤˣ) ^ n :=
   rfl
 
 /-- The total complexes of a first-quadrant bicomplex with cohomological differentials and of its
-flip are identified by the Koszul sign `(-1)^(p*q)` on the term in bidegree `(p, q)`, as for the
-opposite shape `ComplexShape.down ℕ`. -/
+flip are identified by the Koszul sign $`(-1)^{p\cdot q}` on the term in bidegree $`(p, q)`, as for
+the opposite shape {lean}`ComplexShape.down ℕ`. -/
 instance totalComplexShapeSymmetryUpNat :
     TotalComplexShapeSymmetry (ComplexShape.up ℕ) (ComplexShape.up ℕ) (ComplexShape.up ℕ) :=
   inferInstanceAs <| TotalComplexShapeSymmetry (ComplexShape.down ℕ).symm
     (ComplexShape.down ℕ).symm (ComplexShape.down ℕ).symm
 
-/-- The Koszul symmetry sign on `ComplexShape.up ℕ` in bidegree `(p, q)` is `(-1)^(p q)`. -/
+/-- The Koszul symmetry sign on {lean}`ComplexShape.up ℕ` in bidegree $`(p, q)` is $`(-1)^{p q}`. -/
 @[simp]
 theorem _root_.ComplexShape.σ_up_ℕ (p q : ℕ) :
     ComplexShape.σ (ComplexShape.up ℕ) (ComplexShape.up ℕ) (ComplexShape.up ℕ) p q =
       (-1 : ℤˣ) ^ (p * q) :=
   rfl
 
-/-- As an integer, the Koszul symmetry sign on `ComplexShape.up ℕ` in bidegree `(p, q)` is
-`(-1)^(p * q)`. -/
+/-- As an integer, the Koszul symmetry sign on {lean}`ComplexShape.up ℕ` in bidegree $`(p, q)` is
+$`(-1)^{p \cdot q}`. -/
 theorem _root_.ComplexShape.val_σ_up_ℕ (p q : ℕ) :
     (ComplexShape.σ (ComplexShape.up ℕ) (ComplexShape.up ℕ) (ComplexShape.up ℕ) p q : ℤ) =
       (-1 : ℤ) ^ (p * q) := by
   simp
 
-/-- The Koszul symmetry signs on `ComplexShape.up ℕ` are symmetric in the two factors. -/
+/-- The Koszul symmetry signs on {lean}`ComplexShape.up ℕ` are symmetric in the two factors. -/
 instance : TotalComplexShapeSymmetrySymmetry (ComplexShape.up ℕ) (ComplexShape.up ℕ)
     (ComplexShape.up ℕ) where
   σ_symm p q := by rw [ComplexShape.σ_up_ℕ, ComplexShape.σ_up_ℕ, Nat.mul_comm]

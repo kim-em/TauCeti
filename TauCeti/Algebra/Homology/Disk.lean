@@ -8,27 +8,31 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disk complex of an object
 
-For an object `Q` of a category with zero morphisms and a zero object, the **disk** of `Q` is the
-cochain complex `Q --𝟙--> Q` concentrated in degrees `-1` and `0`. It is acyclic, its terms are
-projective when `Q` is, and its cycles in degree `0` are `Q`; so it is a complete resolution of a
+For an object $`Q` of a category with zero morphisms and a zero object, the *disk* of $`Q` is the
+cochain complex $`Q --𝟙-\to Q` concentrated in degrees $`-1` and $`0`. It is acyclic, its terms are
+projective when $`Q` is, and its cycles in degree $`0` are $`Q`; so it is a complete resolution of a
 projective object.
 
 ## Main definitions
 
-* `CochainComplex.disk Q`: the complex `Q --𝟙--> Q` in degrees `-1` and `0`, with its terms
-  `CochainComplex.diskXIso₀` and `CochainComplex.diskXIso₁` and differential
-  `CochainComplex.disk_d`.
-* `CochainComplex.diskCyclesIso Q`: the cycles of the disk in degree `0` are `Q`.
+* {forward}`CochainComplex.disk` $`Q`: the complex $`Q --𝟙-\to Q` in degrees $`-1` and $`0`, with
+  its terms {forward}`CochainComplex.diskXIso₀` and {forward}`CochainComplex.diskXIso₁` and
+  differential {forward}`CochainComplex.disk_d`.
+* {forward}`CochainComplex.diskCyclesIso` $`Q`: the cycles of the disk in degree $`0` are $`Q`.
 
 ## Main results
 
-* `CochainComplex.projective_disk_X`: the terms of the disk of a projective object are projective.
-* `CochainComplex.acyclic_double_id`: the complex `X --𝟙--> X` in any two consecutive degrees is
-  acyclic; in particular the disk is acyclic (`CochainComplex.acyclic_disk`).
+* {forward}`CochainComplex.projective_disk_X`: the terms of the disk of a projective object are
+  projective.
+* {forward}`CochainComplex.acyclic_double_id`: the complex $`X --𝟙-\to X` in any two consecutive
+  degrees is acyclic; in particular the disk is acyclic ({forward}`CochainComplex.acyclic_disk`).
 -/
 
 public section
@@ -41,36 +45,36 @@ namespace CochainComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C] (Q : C)
 
-/-- The relation `-1 → 0` in the shape of cochain complexes. -/
+/-- The relation $`-1 \to 0` in the shape of cochain complexes. -/
 private lemma up_rel_neg_one_zero : (ComplexShape.up ℤ).Rel (-1) 0 := by simp
 
-/-- The **disk** of `Q`: the complex `Q --𝟙--> Q` concentrated in degrees `-1` and `0`. -/
+/-- The *disk* of {lean}`Q`: the complex $`Q --𝟙-\to Q` concentrated in degrees $`-1` and $`0`. -/
 noncomputable def disk : CochainComplex C ℤ :=
   HomologicalComplex.double (𝟙 Q) up_rel_neg_one_zero
 
-/-- The term of the disk in degree `-1` is `Q`. -/
+/-- The term of the disk in degree $`-1` is {lean}`Q`. -/
 noncomputable def diskXIso₀ : (disk Q).X (-1) ≅ Q :=
   HomologicalComplex.doubleXIso₀ (𝟙 Q) up_rel_neg_one_zero
 
-/-- The term of the disk in degree `0` is `Q`. -/
+/-- The term of the disk in degree $`0` is {lean}`Q`. -/
 noncomputable def diskXIso₁ : (disk Q).X 0 ≅ Q :=
   HomologicalComplex.doubleXIso₁ (𝟙 Q) up_rel_neg_one_zero (by decide)
 
-/-- The differential of the disk from degree `-1` to degree `0` is the identity of `Q`. -/
+/-- The differential of the disk from degree $`-1` to degree $`0` is the identity of {lean}`Q`. -/
 lemma disk_d : (disk Q).d (-1) 0 = (diskXIso₀ Q).hom ≫ (diskXIso₁ Q).inv :=
   (HomologicalComplex.double_d (𝟙 Q) up_rel_neg_one_zero (by decide)).trans
     (by rw [Category.id_comp]; rfl)
 
-/-- The differential of the disk from degree `-1` to degree `0` is an isomorphism. -/
+/-- The differential of the disk from degree $`-1` to degree $`0` is an isomorphism. -/
 instance isIso_disk_d : IsIso ((disk Q).d (-1) 0) := by
   rw [disk_d]
   infer_instance
 
-/-- The differentials of the disk out of degrees other than `-1` vanish. -/
+/-- The differentials of the disk out of degrees other than $`-1` vanish. -/
 lemma disk_d_eq_zero (j k : ℤ) (hj : j ≠ -1) : (disk Q).d j k = 0 :=
   HomologicalComplex.double_d_eq_zero₀ _ _ _ _ hj
 
-/-- The terms of the disk outside degrees `-1` and `0` are zero. -/
+/-- The terms of the disk outside degrees $`-1` and $`0` are zero. -/
 lemma isZero_disk_X (n : ℤ) (h₀ : n ≠ -1) (h₁ : n ≠ 0) : IsZero ((disk Q).X n) :=
   HomologicalComplex.isZero_double_X _ _ _ h₀ h₁
 
@@ -84,7 +88,7 @@ lemma projective_disk_X [Projective Q] (n : ℤ) : Projective ((disk Q).X n) := 
     exact Projective.of_iso (diskXIso₁ Q).symm inferInstance
   exact (isZero_disk_X Q n h₀ h₁).projective
 
-/-- The cycles of the disk in degree `0` are `Q`. -/
+/-- The cycles of the disk in degree $`0` are {lean}`Q`. -/
 noncomputable def diskCyclesIso [(disk Q).HasHomology 0] : (disk Q).cycles 0 ≅ Q :=
   (disk Q).iCyclesIso 0 1 (by simp) (disk_d_eq_zero Q _ _ (by decide)) ≪≫ diskXIso₁ Q
 
@@ -94,7 +98,7 @@ namespace CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (Q : C)
 
-/-- The complex `X --𝟙--> X` concentrated in two consecutive degrees is acyclic. -/
+/-- The complex $`X --𝟙-\to X` concentrated in two consecutive degrees is acyclic. -/
 lemma acyclic_double_id (X : C) {i₀ i₁ : ℤ} (h : (ComplexShape.up ℤ).Rel i₀ i₁) :
     (HomologicalComplex.double (𝟙 X) h).Acyclic :=
   HomologicalComplex.acyclic_double_of_isIso _ h (by simp at h; omega)

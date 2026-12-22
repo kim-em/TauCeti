@@ -13,10 +13,12 @@ public import TauCeti.Algebra.DirectSum.Ring
 import TauCeti.Algebra.Exact.Triangle
 import TauCeti.Algebra.Homology.Ext.Basic
 
+set_option doc.verso true
+
 /-!
 # Total Ext groups and the Yoneda product
 
-For objects `X` and `Y` of an abelian category, the *total Ext group*
+For objects `X` and `Y` of an abelian category, the _total Ext group_
 `CategoryTheory.Abelian.TotalExt X Y` is the direct sum `⨁ n, Extⁿ(X, Y)`. The Yoneda composition
 of homogeneous classes extends biadditively to a product
 `TotalExt X Y →+ TotalExt Y Z →+ TotalExt X Z` (`CategoryTheory.Abelian.TotalExt.comp`), written in
@@ -51,7 +53,7 @@ their classes is natural (`CategoryTheory.Abelian.TotalExt.comp_extClass_comp_ex
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
   `src/Lib/Cohomology/Hodge/CupProduct.lean` (declarations `New.Variety.TotalH`,
   `New.Variety.TotalH.comp`, `New.Variety.TotalH.comp_assoc`, `New.Variety.TotalH.map`,
   `New.Variety.TotalH.map_comp`, `New.Variety.TotalH.naturality`,
@@ -65,7 +67,7 @@ their classes is natural (`CategoryTheory.Abelian.TotalExt.comp_extClass_comp_ex
   proof, in
   `src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean` of the same repository (Apache 2.0,
   Copyright 2026 Anthropic, PBC).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Section 3.4 (Yoneda Ext and its products).
 -/
 
@@ -79,7 +81,7 @@ namespace CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- The total Ext group `⨁ n, Extⁿ(X, Y)`. -/
+/-- The total Ext group $`\bigoplus n, \operatorname{Ext}^n(X, Y)`. -/
 abbrev TotalExt (X Y : C) : Type w := ⨁ n : ℕ, Ext.{w} X Y n
 
 namespace TotalExt
@@ -87,7 +89,9 @@ namespace TotalExt
 variable {X Y Z T : C}
 
 /-- The Yoneda product of total Ext groups, in diagram order: the biadditive extension of the
-compositions `Extᵃ(X, Y) × Extᵇ(Y, Z) ⟶ Extᵃ⁺ᵇ(X, Z)`. -/
+compositions
+$`\operatorname{Ext}^a(X, Y) \times \operatorname{Ext}^b(Y, Z) \longrightarrow \operatorname{Ext}^{a+b}(X, Z)`.
+-/
 noncomputable def comp : TotalExt X Y →+ TotalExt Y Z →+ TotalExt X Z :=
   toAddMonoid fun a ↦ (toAddMonoid fun b ↦
     ((Ext.bilinearComp X Y Z a b (a + b) rfl).compr₂
@@ -126,7 +130,7 @@ noncomputable abbrev mk₀ (f : X ⟶ Y) : TotalExt X Y := of _ 0 (Ext.mk₀ f)
 lemma mk₀_comp_mk₀ (f : X ⟶ Y) (g : Y ⟶ Z) : comp (mk₀ f) (mk₀ g) = mk₀ (f ≫ g) := by
   simp
 
-/-- `TotalExt.mk₀` respects `ℕ`-scalar multiplication. -/
+/-- {name}`TotalExt.mk₀` respects $`\mathbb{N}`-scalar multiplication. -/
 @[simp]
 lemma mk₀_nsmul (n : ℕ) (f : X ⟶ Y) : mk₀.{w} (n • f) = n • mk₀.{w} f := by
   rw [mk₀, Ext.mk₀_nsmul, map_nsmul]
@@ -155,31 +159,34 @@ lemma mk₀_comp (f : X ⟶ Y) (x : TotalExt Y Z) :
   | add x x' hx hx' => simp_all
   | of a x => simp
 
-/-- If `X` is a zero object, then `TotalExt X Y` is a subsingleton. -/
+/-- If {lean}`X` is a zero object, then {lean}`TotalExt X Y` is a subsingleton. -/
 theorem subsingleton_of_isZero_left (hX : IsZero X) : Subsingleton (TotalExt.{w} X Y) := by
   have := TauCeti.subsingleton_ext_of_isZero_left.{w} hX Y
   infer_instance
 
-/-- As a function, left multiplication by `mk₀ f` equals `DirectSum.map` of precomposition. -/
+/-- As a function, left multiplication by {lean}`mk₀ f` equals {name}`DirectSum.map` of
+precomposition. -/
 lemma coe_mk₀_comp (f : X ⟶ Y) :
     ⇑(comp (Z := Z) (mk₀ f)) = ⇑(DirectSum.map fun n ↦ (Ext.mk₀ f).precomp Z (zero_add n)) :=
   funext (mk₀_comp f)
 
-/-- Left multiplication by `TotalExt.mk₀ f` is surjective on `TotalExt (-, Z)` if and only if
-precomposition with `Ext.mk₀ f` is surjective on `Extⁿ(-, Z)` in every degree `n`. -/
+/-- Left multiplication by {lean}`TotalExt.mk₀ f` is surjective on $`\operatorname{TotalExt}(-, Z)`
+if and only if precomposition with {lean}`Ext.mk₀ f` is surjective on $`\operatorname{Ext}^n(-, Z)`
+in every degree $`n`. -/
 lemma mk₀_comp_surjective_iff (f : X ⟶ Y) :
     Function.Surjective (comp (Z := Z) (mk₀ f)) ↔
       ∀ n : ℕ, Function.Surjective ((Ext.mk₀ f).precomp Z (zero_add n)) := by
   rw [coe_mk₀_comp, DirectSum.map_surjective]
 
-/-- If `r • 𝟙 Y = 0`, then `r` annihilates `TotalExt X Y` for every `X`. -/
+/-- If $`r \cdot 𝟙 Y = 0`, then {lean}`r` annihilates {lean}`TotalExt X Y` for every {lean}`X`. -/
 theorem smul_eq_zero_of_smul_id_eq_zero {R : Type*} [Ring R] [Linear R C] {r : R}
     (hY : r • 𝟙 Y = 0) (y : TotalExt.{w} X Y) : r • y = 0 := by
   ext n
   simp only [DirectSum.smul_apply, DirectSum.zero_apply]
   exact Ext.smul_eq_zero_of_smul_id_eq_zero hY (y n)
 
-/-- If `ℓ • 𝟙 Y = 0`, then `ℓ` annihilates `TotalExt X Y` for every `X`. -/
+/-- If $`\mathcal{l} \cdot 𝟙 Y = 0`, then {lean}`ℓ` annihilates {lean}`TotalExt X Y` for every
+{lean}`X`. -/
 theorem nsmul_eq_zero_of_nsmul_id_eq_zero {ℓ : ℕ} (hY : ℓ • 𝟙 Y = 0)
     (y : TotalExt.{w} X Y) : ℓ • y = 0 := by
   ext n
@@ -188,8 +195,8 @@ theorem nsmul_eq_zero_of_nsmul_id_eq_zero {ℓ : ℕ} (hY : ℓ • 𝟙 Y = 0)
 
 /-! ### Projective source -/
 
-/-- When `X` is projective, `TotalExt X Y` is concentrated in degree zero and is canonically
-isomorphic to `X ⟶ Y` via `TotalExt.mk₀`. -/
+/-- When {lean}`X` is projective, {lean}`TotalExt X Y` is concentrated in degree zero and is
+canonically isomorphic to $`X \longrightarrow Y` via {name}`TotalExt.mk₀`. -/
 noncomputable def addEquivOfProjective [Projective X] : (X ⟶ Y) ≃+ TotalExt.{w} X Y where
   toFun := mk₀
   invFun x := Ext.addEquiv₀ (x 0)
@@ -203,19 +210,20 @@ noncomputable def addEquivOfProjective [Projective X] : (X ⟶ Y) ≃+ TotalExt.
       exact (Ext.eq_zero_of_projective (x (n + 1))).symm
   map_add' f g := by simp [mk₀, Ext.mk₀_add]
 
-/-- `TotalExt.addEquivOfProjective` sends a morphism `f` to `TotalExt.mk₀ f`. -/
+/-- {name}`TotalExt.addEquivOfProjective` sends a morphism {lean}`f` to {lean}`TotalExt.mk₀ f`. -/
 @[simp]
 lemma addEquivOfProjective_apply [Projective X] (f : X ⟶ Y) :
     addEquivOfProjective f = mk₀ f := by
   rfl
 
-/-- The inverse of `TotalExt.addEquivOfProjective` evaluates the degree-zero component via
-`Ext.addEquiv₀`. -/
+/-- The inverse of {name}`TotalExt.addEquivOfProjective` evaluates the degree-zero component via
+{name}`Ext.addEquiv₀`. -/
 lemma addEquivOfProjective_symm_apply [Projective X] (x : TotalExt.{w} X Y) :
     addEquivOfProjective.symm x = Ext.addEquiv₀ (x 0) := by
   rfl
 
-/-- The inverse of `TotalExt.addEquivOfProjective` sends `TotalExt.mk₀ f` back to `f`. -/
+/-- The inverse of {name}`TotalExt.addEquivOfProjective` sends {lean}`TotalExt.mk₀ f` back to
+{lean}`f`. -/
 @[simp]
 lemma addEquivOfProjective_symm_mk₀ [Projective X] (f : X ⟶ Y) :
     addEquivOfProjective.symm (mk₀ f) = f :=
@@ -227,8 +235,8 @@ namespace Ext
 
 variable {X Y Z : C}
 
-/-- `GradedMonoid.mk` of a Yoneda composite `a.comp b hc` is independent of the chosen target
-degree equality `hc : i + j = c`. -/
+/-- {name}`GradedMonoid.mk` of a Yoneda composite {lean}`a.comp b hc` is independent of the chosen
+target degree equality {lean}`hc : i + j = c`. -/
 theorem gradedMonoid_mk_comp_eq {i j c c' : ℕ} (a : Ext.{w} X Y i) (b : Ext.{w} Y Z j)
     (hc : i + j = c) (hc' : i + j = c') :
     GradedMonoid.mk (A := fun n : ℕ ↦ Ext.{w} X Z n) c (a.comp b hc) =
@@ -236,8 +244,9 @@ theorem gradedMonoid_mk_comp_eq {i j c c' : ℕ} (a : Ext.{w} X Y i) (b : Ext.{w
   subst hc hc'
   rfl
 
-/-- The graded ring structure on `fun n : ℕ ↦ Ext.{w} X X n` under Yoneda composition, inducing
-the Yoneda `Ring` structure on `TotalExt.{w} X X` via `DirectSum.ring`. -/
+/-- The graded ring structure on {lean}`fun n : ℕ ↦ Ext.{w} X X n` under Yoneda composition,
+inducing the Yoneda {name}`Ring` structure on {lean}`TotalExt.{w} X X` via {name}`DirectSum.ring`.
+-/
 noncomputable instance gRing : DirectSum.GRing (fun n : ℕ ↦ Ext.{w} X X n) :=
   TauCeti.DirectSum.gRingOfMul
     (fun a b ↦ Ext.bilinearComp X X X a b _ rfl) (Ext.mk₀ (𝟙 X))
@@ -253,20 +262,20 @@ noncomputable instance gRing : DirectSum.GRing (fun n : ℕ ↦ Ext.{w} X X n) :
       exact (gradedMonoid_mk_comp_eq (a.comp b rfl) c rfl (add_assoc i j k)).trans
         (congrArg (GradedMonoid.mk _) (Ext.comp_assoc a b c rfl rfl (add_assoc i j k))))
 
-/-- The graded multiplication of `Ext.gRing` is Yoneda composition `Ext.comp`. -/
+/-- The graded multiplication of {name}`Ext.gRing` is Yoneda composition {name}`Ext.comp`. -/
 @[simp]
 theorem gRing_gMul {i j : ℕ} (a : Ext.{w} X X i) (b : Ext.{w} X X j) :
     GradedMonoid.GMul.mul (A := fun n : ℕ ↦ Ext.{w} X X n) a b = a.comp b rfl :=
   (TauCeti.DirectSum.gRingOfMul_gMul a b).trans (Ext.bilinearComp_apply_apply ..)
 
-/-- The graded multiplicative identity of `Ext.gRing` is `Ext.mk₀ (𝟙 X)`. -/
+/-- The graded multiplicative identity of {name}`Ext.gRing` is {lean}`Ext.mk₀ (𝟙 X)`. -/
 @[simp]
 theorem gRing_gOne :
     GradedMonoid.GOne.one (A := fun n : ℕ ↦ Ext.{w} X X n) = Ext.mk₀ (𝟙 X) :=
   TauCeti.DirectSum.gRingOfMul_gOne
 
-/-- The zeroth graded power in `Ext.gRing` is `Ext.mk₀ (𝟙 X)` (as graded monoid elements,
-accounting for `0 • i = 0`). -/
+/-- The zeroth graded power in {name}`Ext.gRing` is {lean}`Ext.mk₀ (𝟙 X)` (as graded monoid
+elements, accounting for $`0 \cdot i = 0`). -/
 theorem gRing_gnpow_zero {i : ℕ} (a : Ext.{w} X X i) :
     GradedMonoid.mk (A := fun n : ℕ ↦ Ext.{w} X X n) (0 • i)
         (GradedMonoid.GMonoid.gnpow 0 a) =
@@ -274,8 +283,8 @@ theorem gRing_gnpow_zero {i : ℕ} (a : Ext.{w} X X i) :
   (GradedMonoid.GMonoid.gnpow_zero' (GradedMonoid.mk (A := fun n : ℕ ↦ Ext.{w} X X n) i a)).trans
     (congrArg (GradedMonoid.mk 0) gRing_gOne)
 
-/-- The `(n + 1)`-st graded power in `Ext.gRing` is Yoneda composition of the `n`-th graded
-power with `a`. -/
+/-- The $`(n + 1)`-st graded power in {name}`Ext.gRing` is Yoneda composition of the {lean}`n`-th
+graded power with {lean}`a`. -/
 @[simp]
 theorem gRing_gnpow_succ (n : ℕ) {i : ℕ} (a : Ext.{w} X X i) :
     GradedMonoid.GMonoid.gnpow (A := fun n : ℕ ↦ Ext.{w} X X n) (n + 1) a =
@@ -299,7 +308,7 @@ namespace TotalExt
 
 variable {X Y Z T : C}
 
-/-- Multiplication in `TotalExt.{w} X X` is Yoneda composition `TotalExt.comp`. -/
+/-- Multiplication in {lean}`TotalExt.{w} X X` is Yoneda composition {name}`TotalExt.comp`. -/
 theorem mul_eq_comp (x y : TotalExt.{w} X X) : x * y = comp x y := by
   induction x using DirectSum.induction_on with
   | zero => simp
@@ -311,13 +320,14 @@ theorem mul_eq_comp (x y : TotalExt.{w} X X) : x * y = comp x y := by
     | of b y =>
       rw [DirectSum.of_mul_of, Ext.gRing_gMul, comp_of_of x y rfl]
 
-/-- The multiplicative identity in `TotalExt.{w} X X` is `mk₀ (𝟙 X)`. -/
+/-- The multiplicative identity in {lean}`TotalExt.{w} X X` is {lean}`mk₀ (𝟙 X)`. -/
 theorem one_eq_mk₀_id : (1 : TotalExt.{w} X X) = mk₀ (𝟙 X) := by
   rw [DirectSum.one_def, Ext.gRing_gOne]
 
-/-- The degree-zero inclusion `(End X)ᵐᵒᵖ →+* TotalExt.{w} X X` sending `op f` to `mk₀ f.asHom`.
-The opposite ring appears because `TotalExt.comp` composes in diagram order whereas multiplication
-in `End X` composes in functional order. -/
+/-- The degree-zero inclusion {lean}`(End X)ᵐᵒᵖ →+* TotalExt.{w} X X` sending $`\operatorname{op} f`
+to {name}`TotalExt.mk₀` of {name}`End.asHom` $`f`. The opposite ring appears because
+{name}`TotalExt.comp` composes in diagram order whereas multiplication in {lean}`End X` composes in
+functional order. -/
 noncomputable def mk₀RingHom (X : C) : (End X)ᵐᵒᵖ →+* TotalExt.{w} X X where
   toFun f := mk₀ f.unop.asHom
   map_one' := by simp [one_eq_mk₀_id]
@@ -341,7 +351,7 @@ source and of the target may live in different universes. -/
 noncomputable def map : TotalExt.{w} X Y →+ TotalExt.{w'} (G.obj X) (G.obj Y) :=
   DirectSum.map (G.mapExtAddHom X Y)
 
-/-- On homogeneous classes `map G` is the image of the class under `G`. -/
+/-- On homogeneous classes {lean}`map G` is the image of the class under {lean}`G`. -/
 @[simp]
 lemma map_of {a : ℕ} (x : Ext.{w} X Y a) : map G (of _ a x) = of _ a (x.mapExactFunctor G) := by
   simp [map]
@@ -350,8 +360,8 @@ lemma map_of {a : ℕ} (x : Ext.{w} X Y a) : map G (of _ a x) = of _ a (x.mapExa
 lemma map_mk₀ (f : X ⟶ Y) : map G (mk₀ f) = mk₀ (G.map f) := by
   simp [Ext.mapExactFunctor_mk₀]
 
-/-- `TotalExt.map G` carries the degree-`1` extension class of a short exact sequence `hS` to the
-extension class of `hS.map_of_exact G`. -/
+/-- {lean}`TotalExt.map G` carries the degree-$`1` extension class of a short exact sequence
+{lean}`hS` to the extension class of {lean}`hS.map_of_exact G`. -/
 lemma map_of_extClass {S : ShortComplex C} (hS : S.ShortExact) :
     map.{w, w'} G (of _ 1 hS.extClass) = of _ 1 (hS.map_of_exact G).extClass := by
   -- `ShortComplex.map_X₃` and `ShortComplex.map_X₁` are definitionally `G.obj S.X₃` and
@@ -371,8 +381,8 @@ lemma map_comp (x : TotalExt X Y) (y : TotalExt Y Z) :
     | add y y' hy hy' => simp_all
     | of b y => simp [Ext.mapExactFunctor_comp]
 
-/-- An exact functor `G : C ⥤ D` induces a ring homomorphism on Yoneda endomorphism rings
-`TotalExt.{w} X X →+* TotalExt.{w'} (G.obj X) (G.obj X)`. -/
+/-- An exact functor {lean}`G : C ⥤ D` induces a ring homomorphism on Yoneda endomorphism rings
+{lean}`TotalExt.{w} X X →+* TotalExt.{w'} (G.obj X) (G.obj X)`. -/
 noncomputable def mapRingHom (X : C) :
     TotalExt.{w} X X →+* TotalExt.{w'} (G.obj X) (G.obj X) where
   toFun := map G
@@ -384,25 +394,25 @@ noncomputable def mapRingHom (X : C) :
 @[simp]
 theorem mapRingHom_apply (x : TotalExt.{w} X X) : mapRingHom G X x = map G x := by rfl
 
-/-- An exact functor preserves the multiplicative identity in `TotalExt.{w} X X`. -/
+/-- An exact functor preserves the multiplicative identity in {lean}`TotalExt.{w} X X`. -/
 @[simp]
 theorem map_one : map G (1 : TotalExt.{w} X X) = 1 :=
   _root_.map_one (mapRingHom G X)
 
-/-- An exact functor preserves multiplication in `TotalExt.{w} X X`. -/
+/-- An exact functor preserves multiplication in {lean}`TotalExt.{w} X X`. -/
 @[simp]
 theorem map_mul (x y : TotalExt.{w} X X) : map G (x * y) = map G x * map G y :=
   _root_.map_mul (mapRingHom G X) x y
 
-/-- An exact functor preserves Yoneda powers in `TotalExt.{w} X X`. -/
+/-- An exact functor preserves Yoneda powers in {lean}`TotalExt.{w} X X`. -/
 @[simp]
 theorem map_pow (x : TotalExt.{w} X X) (n : ℕ) : map G (x ^ n) = map G x ^ n :=
   _root_.map_pow (mapRingHom G X) x n
 
-/-- The identity functor acts trivially on total Ext groups. Not a `simp` lemma, unlike
-Mathlib's `Ext.id_mapExactFunctor`: `TotalExt.map` is a bundled additive map, so `simp` first
-rewrites the type of the coercion through `Functor.id_obj`, and the simpNF linter rejects the
-left-hand side. -/
+/-- The identity functor acts trivially on total Ext groups. Not a {tactic}`simp` lemma, unlike
+Mathlib's {name}`Ext.id_mapExactFunctor`: {name}`TotalExt.map` is a bundled additive map, so
+{tactic}`simp` first rewrites the type of the coercion through {name}`Functor.id_obj`, and the
+simpNF linter rejects the left-hand side. -/
 lemma map_id (x : TotalExt X Y) : map (𝟭 C) x = x := by
   induction x using DirectSum.induction_on with
   | zero => simp
@@ -420,8 +430,8 @@ lemma map_map (G' : D ⥤ E) [G'.Additive] [PreservesFiniteLimits G'] [Preserves
   | add x x' hx hx' => simp_all
   | of a x => simp [Ext.comp_mapExactFunctor]
 
-/-- Naturality in the functor: for a natural transformation `τ : G ⟶ G'` of exact functors,
-pushing `G x` forward along `τ` equals pulling `G' x` back along `τ`. -/
+/-- Naturality in the functor: for a natural transformation $`\tau : G \longrightarrow G'` of exact
+functors, pushing $`G(x)` forward along {lean}`τ` equals pulling $`G'(x)` back along {lean}`τ`. -/
 lemma comp_map_mk₀ {G' : C ⥤ D} [G'.Additive] [PreservesFiniteLimits G']
     [PreservesFiniteColimits G'] (τ : G ⟶ G') (x : TotalExt X Y) :
     comp (map G x) (mk₀ (τ.app Y)) = comp (mk₀ (τ.app X)) (map G' x) := by
@@ -438,8 +448,9 @@ section Triangle
 
 variable {M N F G : C}
 
-/-- The degree-`m` component of a product `comp (of e ξ) y` with a homogeneous class on the left
-is the composite of `ξ` with the degree-`n` component of `y`, where `e + n = m`. -/
+/-- The degree-{lean}`m` component of a product {lean}`comp (of _ e ξ) y` with a homogeneous class
+on the left is the composite of {lean}`ξ` with the degree-{lean}`n` component of {lean}`y`, where
+$`e + n = m`. -/
 lemma comp_of_apply {e n m : ℕ} (ξ : Ext.{w} G M e) (y : TotalExt M F) (h : e + n = m) :
     comp (of _ e ξ) y m = ξ.comp (y n) h := by
   classical
@@ -454,10 +465,12 @@ lemma comp_of_apply {e n m : ℕ} (ξ : Ext.{w} G M e) (y : TotalExt M F) (h : e
     · rw [of_eq_of_ne _ _ _ (show m ≠ e + i by lia), of_eq_of_ne _ _ _ (Ne.symm hi),
         Ext.comp_zero]
 
-/-- Exactness of products with homogeneous classes is tested degree by degree. Let `ξ` be a class
-in `Extᵉ(M, N)` and `ζ` a class in `Extᵇ(G, M)` with `ζ · ξ = 0`, and suppose that every
-homogeneous class `y` in `Ext(M, F)` with `ζ · y = 0` is zero or of the form `ξ · x`. Then the
-product with `ξ` followed by the product with `ζ` is exact at `TotalExt M F`. -/
+/-- Exactness of products with homogeneous classes is tested degree by degree. Let {lean}`ξ` be a
+class in $`\operatorname{Ext}^e(M, N)` and {lean}`ζ` a class in $`\operatorname{Ext}^b(G, M)` with
+$`\zeta \cdot \xi = 0`, and suppose that every homogeneous class {lean}`y` in
+$`\operatorname{Ext}(M, F)` with $`\zeta \cdot y = 0` is zero or of the form $`\xi \cdot x`. Then
+the product with {lean}`ξ` followed by the product with {lean}`ζ` is exact at {lean}`TotalExt M F`.
+-/
 lemma exact_comp_of_of {e b : ℕ} {ξ : Ext.{w} M N e} {ζ : Ext.{w} G M b}
     (hξζ : ζ.comp ξ rfl = 0)
     (hker : ∀ (n m : ℕ) (hm : b + n = m) (y : Ext.{w} M F n), ζ.comp y hm = 0 →
@@ -475,10 +488,12 @@ lemma exact_comp_of_of {e b : ℕ} {ξ : Ext.{w} M N e} {ζ : Ext.{w} G M b}
 variable {S : ShortComplex C} (hS : S.ShortExact) (Y : C)
 include hS
 
-/-- **The exact triangle.** For a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` with extension class
-`e ∈ Ext¹(X₃, X₁)`, the sequence
-`TotalExt X₃ Y ⟶ TotalExt X₂ Y ⟶ TotalExt X₁ Y ⟶ TotalExt X₃ Y` of the pull-backs along `X₂ ⟶ X₃`
-and `X₁ ⟶ X₂` and of the product with `e` is exact at each of its three places. -/
+/-- *The exact triangle.* For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` with extension
+class $`e \in \operatorname{Ext}^1(X_3, X_1)`, the sequence
+$`\operatorname{TotalExt}(X_3, Y) \longrightarrow \operatorname{TotalExt}(X_2, Y) \longrightarrow \operatorname{TotalExt}(X_1, Y) \longrightarrow \operatorname{TotalExt}(X_3, Y)`
+of the pull-backs along $`X_2 \longrightarrow X_3` and $`X_1 \longrightarrow X_2` and of the product
+with $`e` is exact at each of its three places. -/
 theorem exact_triangle :
     Function.Exact (comp (Z := Y) (mk₀ S.g)) (comp (mk₀ S.f)) ∧
     Function.Exact (comp (Z := Y) (mk₀ S.f)) (comp (of _ 1 hS.extClass)) ∧
@@ -501,9 +516,10 @@ theorem exact_triangle :
 
 end Triangle
 
-/-- If two short exact sequences `0 → I → W → B → 0` and `0 → K → P → I → 0` meet at `I` and
-precomposition with `g₂ ≫ f₁ : P ⟶ W` is bijective on `TotalExt (-, F)`, then precomposition with
-the Yoneda product of their connecting classes is bijective on `TotalExt (-, F)`. -/
+/-- If two short exact sequences $`0 \to I \to W \to B \to 0` and $`0 \to K \to P \to I \to 0` meet
+at {lean}`I` and precomposition with $`g_2 \gg f_1 : P \longrightarrow W` is bijective on
+$`\operatorname{TotalExt}(-, F)`, then precomposition with the Yoneda product of their connecting
+classes is bijective on $`\operatorname{TotalExt}(-, F)`. -/
 theorem bijective_comp_extClass_comp_extClass {ℬ : Type*} [Category* ℬ] [Abelian ℬ]
     [HasExt.{w} ℬ] {K P I W B F : ℬ} {f₁ : I ⟶ W} {g₁ : W ⟶ B} {w₁ : f₁ ≫ g₁ = 0}
     (hS₁ : (ShortComplex.mk f₁ g₁ w₁).ShortExact) {f₂ : K ⟶ P} {g₂ : P ⟶ I} {w₂ : f₂ ≫ g₂ = 0}
@@ -520,11 +536,11 @@ theorem bijective_comp_extClass_comp_extClass {ℬ : Type*} [Category* ℬ] [Abe
   have h_tri := Function.Exact.bijective_of_two_triangles h₁ h₂ h₃ h₄ h₅ h₆ h_fac
   simpa only [AddMonoidHom.coe_comp, Function.comp_def, ← TotalExt.comp_assoc] using h_tri
 
-/-- Functorial form of `TotalExt.bijective_comp_extClass_comp_extClass`: for two short exact
-sequences `0 → I → W → B → 0` and `0 → K → P → I → 0` in `𝒜` and an exact functor `Φ : 𝒜 ⥤ ℬ`,
-if precomposition with `Φ.map (g₂ ≫ f₁)` is bijective on `TotalExt (-, F)`, then precomposition
-with `TotalExt.map Φ` of the product of their connecting classes is bijective on
-`TotalExt (-, F)`. -/
+/-- Functorial form of {name}`TotalExt.bijective_comp_extClass_comp_extClass`: for two short exact
+sequences $`0 \to I \to W \to B \to 0` and $`0 \to K \to P \to I \to 0` in {lean}`𝒜` and an exact
+functor {lean}`Φ : 𝒜 ⥤ ℬ`, if precomposition with {lean}`Φ.map (g₂ ≫ f₁)` is bijective on
+$`\operatorname{TotalExt}(-, F)`, then precomposition with {lean}`TotalExt.map Φ` of the product of
+their connecting classes is bijective on $`\operatorname{TotalExt}(-, F)`. -/
 theorem bijective_comp_map_extClass_comp_extClass {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜]
     [HasExt.{w} 𝒜] {ℬ : Type*} [Category* ℬ] [Abelian ℬ] [HasExt.{w'} ℬ] {K P I W B : 𝒜}
     {f₁ : I ⟶ W} {g₁ : W ⟶ B} {w₁ : f₁ ≫ g₁ = 0}
@@ -539,10 +555,11 @@ theorem bijective_comp_map_extClass_comp_extClass {𝒜 : Type*} [Category* 𝒜
   exact bijective_comp_extClass_comp_extClass (hS₁.map_of_exact Φ) (hS₂.map_of_exact Φ)
     (by rwa [← Φ.map_comp])
 
-/-- Let `0 → I → W → B → 0` and `0 → K → P → I → 0` be short exact, mapped by `φ₁` to a short exact
-`S` and by `φ₂` to a short exact `T`, where `φ₂` lies over `φ₁.τ₁ ≫ n` on `I`. Then the product of
-their extension classes, followed by `φ₂.τ₁`, is `φ₁.τ₃` followed by the extension class of `S`
-times that of `T` pulled back along `n`. -/
+/-- Let $`0 \to I \to W \to B \to 0` and $`0 \to K \to P \to I \to 0` be short exact, mapped by
+{lean}`φ₁` to a short exact {lean}`S` and by {lean}`φ₂` to a short exact {lean}`T`, where {lean}`φ₂`
+lies over {lean}`φ₁.τ₁ ≫ n` on {lean}`I`. Then the product of their extension classes, followed by
+{lean}`φ₂.τ₁`, is {lean}`φ₁.τ₃` followed by the extension class of {lean}`S` times that of {lean}`T`
+pulled back along {lean}`n`. -/
 theorem comp_extClass_comp_extClass_mk₀ {S T : ShortComplex C} (hS : S.ShortExact)
     (hT : T.ShortExact) {K P I W B : C} {f₁ : I ⟶ W} {g₁ : W ⟶ B} {w₁ : f₁ ≫ g₁ = 0}
     (h₁ : (ShortComplex.mk f₁ g₁ w₁).ShortExact) {f₂ : K ⟶ P} {g₂ : P ⟶ I} {w₂ : f₂ ≫ g₂ = 0}

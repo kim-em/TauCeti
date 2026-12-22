@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+set_option doc.verso true
+
 /-!
 # Supported summands of a bifunctor totalization
 

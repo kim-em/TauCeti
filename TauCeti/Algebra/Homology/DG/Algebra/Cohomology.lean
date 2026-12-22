@@ -12,59 +12,62 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Homology.DG.Module.Defs
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 public import TauCeti.RingTheory.GradedAlgebra.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology algebra of a differential graded algebra
 
-Let `d` be a differential on an internally `ℤ`-graded `R`-algebra `𝒜` on a carrier `A`, in the
-sense of `TauCeti.IsDGAlgebra`.  Its **cycles** are the kernel of `d` and its **boundaries** are the
-image of `d`.  This file shows that the cycles form a subalgebra of `A`, that the boundaries form a
-two-sided ideal of that subalgebra, and that the resulting quotient `R`-algebra -- the **cohomology
-algebra** `H(A)` -- inherits a `ℤ`-grading whose degree-`p` piece is the module of classes of
-homogeneous cycles of degree `p`.
+Let $`d` be a differential on an internally $`\mathbb{Z}`-graded $`R`-algebra $`\mathcal{A}` on a
+carrier $`A`, in the sense of {name}`TauCeti.IsDGAlgebra`. Its *cycles* are the kernel of $`d` and
+its *boundaries* are the image of $`d`. This file shows that the cycles form a subalgebra of $`A`,
+that the boundaries form a two-sided ideal of that subalgebra, and that the resulting quotient
+$`R`-algebra -- the *cohomology algebra* $`H(A)` -- inherits a $`\mathbb{Z}`-grading whose
+degree-$`p` piece is the module of classes of homogeneous cycles of degree $`p`.
 
 Two features of the graded Leibniz rule drive everything.  First, its sign depends only on the
 degree of the left factor, so a product with a cycle on the right is differentiated without any
 sign; this makes the cycles closed under multiplication and makes a boundary times a cycle a
 boundary.  Second, the differential is homogeneous, so it commutes with the projections of the
-grading up to a shift of one.  Consequently the degree-`p` component of a boundary `d a` is
-`d (a_{p-1})`, again a boundary, which is exactly the statement that the boundaries are a
-homogeneous ideal -- the input to the independence half of the decomposition of `H(A)`.
+grading up to a shift of one.  Consequently the degree-$`p` component of a boundary $`d(a)` is
+$`d (a_{p-1})`, again a boundary, which is exactly the statement that the boundaries are a
+homogeneous ideal -- the input to the independence half of the decomposition of $`H(A)`.
 
-Because `A` is not assumed commutative, the boundaries are recorded as a `TwoSidedIdeal` of the
-cycles; its underlying ideal is two-sided, so the cohomology algebra uses Mathlib's
-`Ideal.Quotient`.
+Because $`A` is not assumed commutative, the boundaries are recorded as a {name}`TwoSidedIdeal` of
+the cycles; its underlying ideal is two-sided, so the cohomology algebra uses Mathlib's
+{name}`Ideal.Quotient.ring` quotient.
 
 ## Main definitions
 
-* `TauCeti.IsDGAlgebra.cycles`: the kernel of the differential, as a subalgebra.
-* `TauCeti.IsDGAlgebra.cyclesDeg`: the homogeneous cycles of a fixed degree.
-* `TauCeti.IsDGAlgebra.boundaries`: the image of the differential, as a two-sided ideal of the
-  cycles.
-* `TauCeti.IsDGAlgebra.Cohomology`: the cohomology algebra, implemented by Mathlib's quotient of
-  the cycles by the underlying ideal of boundaries.
-* `TauCeti.IsDGAlgebra.cohomologyGrading`: the grading of the cohomology algebra by the classes of
-  homogeneous cycles.
-* `TauCeti.algEquivCohomologyOfZero`: a graded algebra with zero differential is its own
+* {forward}`TauCeti.IsDGAlgebra.cycles`: the kernel of the differential, as a subalgebra.
+* {forward}`TauCeti.IsDGAlgebra.cyclesDeg`: the homogeneous cycles of a fixed degree.
+* {forward}`TauCeti.IsDGAlgebra.boundaries`: the image of the differential, as a two-sided ideal of
+  the cycles.
+* {forward}`TauCeti.IsDGAlgebra.Cohomology`: the cohomology algebra, implemented by Mathlib's
+  quotient of the cycles by the underlying ideal of boundaries.
+* {forward}`TauCeti.IsDGAlgebra.cohomologyGrading`: the grading of the cohomology algebra by the
+  classes of homogeneous cycles.
+* {forward}`TauCeti.algEquivCohomologyOfZero`: a graded algebra with zero differential is its own
   cohomology.
 
 ## Main results
 
-* `TauCeti.IsDGAlgebra.iSup_cyclesDeg_eq_top`: every cycle is a sum of homogeneous ones.
-* `TauCeti.IsDGAlgebra.instGradedAlgebraCohomologyGrading`: **the cohomology of a differential
-  graded algebra is a graded algebra.**
-* `TauCeti.map_algEquivCohomologyOfZero_eq_cohomologyGrading`: the identification of a graded
-  algebra carrying the zero differential with its own cohomology matches the two gradings
+* {forward}`TauCeti.IsDGAlgebra.iSup_cyclesDeg_eq_top`: every cycle is a sum of homogeneous ones.
+* {forward}`TauCeti.IsDGAlgebra.instGradedAlgebraCohomologyGrading`: *the cohomology of a
+  differential graded algebra is a graded algebra.*
+* {forward}`TauCeti.map_algEquivCohomologyOfZero_eq_cohomologyGrading`: the identification of a
+  graded algebra carrying the zero differential with its own cohomology matches the two gradings
   degreewise.
 
-The induced grading reuses `TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece` from
-`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient`, whose construction follows Mathlib PR
-[#36501](https://github.com/leanprover-community/mathlib4/pull/36501) by Antoine Chambert-Loir.
+The induced grading reuses {name}`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece` from
+{module}`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient`, whose construction follows Mathlib
+PR [#36501](https://github.com/leanprover-community/mathlib4/pull/36501) by Antoine Chambert-Loir.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -78,7 +81,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 namespace IsDGAlgebra
 
-/-- The **cycles** of a differential graded algebra: the kernel of the differential.  It is a
+/-- The *cycles* of a differential graded algebra: the kernel of the differential.  It is a
 subalgebra because the differential annihilates the image of the ground ring and, by the Leibniz
 rule applied componentwise, a product of cycles is a cycle. -/
 def cycles (h : IsDGAlgebra 𝒜 d) : Subalgebra R A :=
@@ -94,8 +97,8 @@ lemma mem_cycles (h : IsDGAlgebra 𝒜 d) {a : A} : a ∈ h.cycles ↔ d a = 0 :
 theorem map_mem_cycles (h : IsDGAlgebra 𝒜 d) (a : A) : d a ∈ h.cycles :=
   h.sq_zero a
 
-/-- The degree-`p` homogeneous cycles, as a submodule of the algebra of cycles: the grading
-`Subalgebra.grading` induced on the cycles by the ambient grading. -/
+/-- The degree-{lean}`p` homogeneous cycles, as a submodule of the algebra of cycles: the grading
+{name}`Subalgebra.grading` induced on the cycles by the ambient grading. -/
 @[expose] def cyclesDeg (h : IsDGAlgebra 𝒜 d) (p : ℤ) : Submodule R h.cycles :=
   h.cycles.grading 𝒜 p
 
@@ -130,7 +133,7 @@ theorem iSupIndep_cyclesDeg (h : IsDGAlgebra 𝒜 d) : iSupIndep h.cyclesDeg :=
 theorem isInternal_cyclesDeg (h : IsDGAlgebra 𝒜 d) : DirectSum.IsInternal h.cyclesDeg :=
   DirectSum.Decomposition.isInternal h.cyclesDeg
 
-/-- The **boundaries** of a differential graded algebra: the image of the differential, viewed
+/-- The *boundaries* of a differential graded algebra: the image of the differential, viewed
 inside the cycles.  It is a two-sided ideal there: a cycle times a boundary is a boundary by the
 Leibniz rule read backwards, and a boundary times a cycle is the differential of the same
 product. -/
@@ -167,7 +170,7 @@ theorem map_mem_boundaries (h : IsDGAlgebra 𝒜 d) (a : A) :
     (⟨d a, h.map_mem_cycles a⟩ : h.cycles) ∈ h.boundaries :=
   h.mem_boundaries.mpr ⟨a, rfl⟩
 
-/-- The **cohomology algebra** `H(A)` of a differential graded algebra: the cycles modulo the
+/-- The *cohomology algebra* $`H(A)` of a differential graded algebra: the cycles modulo the
 underlying ideal of boundaries. -/
 abbrev Cohomology (h : IsDGAlgebra 𝒜 d) := h.cycles ⧸ h.boundaries.asIdeal
 
@@ -188,13 +191,14 @@ theorem isHomogeneous_boundaries (h : IsDGAlgebra 𝒜 d) :
   rw [h.coe_decompose_cyclesDeg]
   simpa only [GradedRing.proj_apply] using h.isDGLeftModule.decompose_mem_range hz p
 
-/-- The grading of the cohomology algebra: the degree-`p` piece consists of the classes of the
-homogeneous cycles of degree `p`. -/
+/-- The grading of the cohomology algebra: the degree-{lean}`p` piece consists of the classes of the
+homogeneous cycles of degree {lean}`p`. -/
 noncomputable abbrev cohomologyGrading (h : IsDGAlgebra 𝒜 d) (p : ℤ) :
     Submodule R h.Cohomology :=
   GradedAlgebra.quotientPiece h.cyclesDeg h.boundaries.asIdeal p
 
-/-- A class has degree `p` exactly when it has a homogeneous cycle representative of degree `p`. -/
+/-- A class has degree {lean}`p` exactly when it has a homogeneous cycle representative of degree
+{lean}`p`. -/
 lemma mem_cohomologyGrading (h : IsDGAlgebra 𝒜 d) {p : ℤ} {x : h.Cohomology} :
     x ∈ h.cohomologyGrading p ↔
       ∃ z : h.cycles, (z : A) ∈ 𝒜 p ∧ Ideal.Quotient.mk h.boundaries.asIdeal z = x :=
@@ -214,7 +218,7 @@ theorem quotientMk_map_eq_zero (h : IsDGAlgebra 𝒜 d) (a : A) :
         (⟨d a, h.map_mem_cycles a⟩ : h.cycles) = 0 :=
   h.quotientMk_eq_zero_iff.mpr (h.map_mem_boundaries a)
 
-/-- **The cohomology of a differential graded algebra is a graded algebra.**  This is the generic
+/-- *The cohomology of a differential graded algebra is a graded algebra.*  This is the generic
 grading on a quotient by a homogeneous ideal. -/
 noncomputable instance instGradedAlgebraCohomologyGrading (h : IsDGAlgebra 𝒜 d) :
     GradedAlgebra h.cohomologyGrading :=
@@ -240,10 +244,10 @@ theorem boundaries_isDGAlgebra_zero : (isDGAlgebra_zero 𝒜).boundaries = ⊥ :
       Submodule.mem_bot]
     exact ⟨fun hz => Subtype.ext (by simpa using hz), fun hz => by simp [hz]⟩
 
-/-- **A graded algebra with zero differential is its own cohomology.**  Every element is a cycle by
-`TauCeti.cycles_isDGAlgebra_zero` and the only boundary is zero, so passing to cohomology changes
-nothing.  That this identification is one of *graded* algebras is
-`TauCeti.map_algEquivCohomologyOfZero_eq_cohomologyGrading`. -/
+/-- *A graded algebra with zero differential is its own cohomology.* Every element is a cycle by
+{name}`TauCeti.cycles_isDGAlgebra_zero` and the only boundary is zero, so passing to cohomology
+changes nothing. That this identification is one of _graded_ algebras is
+{forward}`TauCeti.map_algEquivCohomologyOfZero_eq_cohomologyGrading`. -/
 noncomputable def algEquivCohomologyOfZero : A ≃ₐ[R] (isDGAlgebra_zero 𝒜).Cohomology :=
   (Subalgebra.topEquiv.symm.trans
       (Subalgebra.equivOfEq _ _ (cycles_isDGAlgebra_zero 𝒜).symm)).trans
@@ -273,7 +277,8 @@ theorem algEquivCohomologyOfZero_apply (a : A) :
     hbot, Ideal.quotientEquivAlgOfEq_mk]
 
 /-- The identification of a graded algebra with zero differential with its own cohomology respects
-the gradings: it carries the degree-`p` piece of `𝒜` onto the degree-`p` piece of the cohomology. -/
+the gradings: it carries the degree-{lean}`p` piece of {lean}`𝒜` onto the degree-{lean}`p` piece of
+the cohomology. -/
 theorem map_algEquivCohomologyOfZero_eq_cohomologyGrading (p : ℤ) :
     (𝒜 p).map (algEquivCohomologyOfZero 𝒜).toLinearMap =
       (isDGAlgebra_zero 𝒜).cohomologyGrading p := by

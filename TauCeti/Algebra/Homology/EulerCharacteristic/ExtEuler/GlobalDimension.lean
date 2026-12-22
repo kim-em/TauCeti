@@ -9,22 +9,24 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.ModuleResolu
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ProjectiveDimension
 public import TauCeti.RingTheory.GlobalDimension
 
+set_option doc.verso true
+
 /-!
 # Global dimension and uniform Ext-Euler bounds
 
-Over a left Noetherian ring, global dimension at most `n` is equivalent to vanishing of
-`Ext` in degrees at least `n + 1` between finitely generated modules. Thus the uniform
-bound used for Euler pairings agrees with the usual homological dimension, rather than
+Over a left Noetherian ring, global dimension at most $`n` is equivalent to vanishing of
+$`\operatorname{Ext}` in degrees at least $`n + 1` between finitely generated modules. Thus the
+uniform bound used for Euler pairings agrees with the usual homological dimension, rather than
 merely bounding Ext within a smaller test category.
 
 For a finite-dimensional algebra over a field, such a global-dimension bound also supplies
 Euler-admissibility. Finite-dimensionality and eventual vanishing remain separate inputs:
 the former comes from the finite projective resolution and finite Hom spaces, while the
-latter has the single bound `n + 1` for every pair.
+latter has the single bound $`n + 1` for every pair.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7 and Chapter 4.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7 and Chapter 4.
 * Stacks Project, Lemma 10.109.12 (065T), for detection of global dimension on finite modules.
 -/
 

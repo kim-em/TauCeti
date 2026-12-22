@@ -10,30 +10,34 @@ public import TauCeti.Algebra.Homology.DerivedCategory.KInjective
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.Homology.HomotopyCategory.Coproduct
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts in the derived category
 
-Let `C` be an abelian category with K-injective resolutions, for instance a Grothendieck abelian
+Let $`C` be an abelian category with K-injective resolutions, for instance a Grothendieck abelian
 category such as the category of sheaves of modules on a ringed site.
 
-The derived category `D(C)` is a reflective subcategory of the homotopy category, via the
-K-injective replacement functor `TauCeti.kInjectiveReplacement`, and the homotopy category has the
-coproducts of `C` (`TauCeti.Algebra.Homology.HomotopyCategory.Coproduct`). Hence `D(C)` has all
-coproducts which exist in `C`, and the localization functor
-`DerivedCategory.Q : CochainComplex C ℤ ⥤ DerivedCategory C` preserves them: a coproduct in `D(C)`
-is represented by the degreewise coproduct of complexes. When these coproducts are exact in `C`,
-the homology functors `DerivedCategory.homologyFunctor C n` preserve them as well.
+The derived category $`D(C)` is a reflective subcategory of the homotopy category, via the
+K-injective replacement functor {name}`TauCeti.kInjectiveReplacement`, and the homotopy category has
+the coproducts of $`C` ({module}`TauCeti.Algebra.Homology.HomotopyCategory.Coproduct`). Hence
+$`D(C)` has all coproducts which exist in $`C`, and the localization functor
+{name}`DerivedCategory.Q`, from $`\mathbb{Z}`-indexed cochain complexes in $`C` to $`D(C)`,
+preserves them: a coproduct in $`D(C)` is represented by the degreewise coproduct of complexes.
+When these coproducts are exact in $`C`, the homology functors
+{name}`DerivedCategory.homologyFunctor` applied to $`C` and $`n` preserve them as well.
 
-Further, let `N` be an object of the derived category and `(Xᵢ)` a family of objects of `C` with a
-coproduct `∐ Xᵢ`. If every map from each `Xᵢ` placed in degree `n` to `N` vanishes, then so does
-every map from `∐ Xᵢ` placed in degree `n`
-(`DerivedCategory.singleFunctor_hom_eq_zero_of_isColimit`). No exactness of coproducts in `C` is
-assumed. Represent `N` by a K-injective complex `L`. Maps from `X` placed in degree `n` to `L` in
-the derived category are homotopy classes of chain maps, that is, maps `X ⟶ Lⁿ` killed by the
-differential, modulo those factoring through the differential `Lⁿ⁻¹ ⟶ Lⁿ`
-(`CochainComplex.nonempty_homotopy_zero_iff_of_single`). A factorization through the differential
-can be chosen on each summand and glued along the coproduct.
+Further, let $`N` be an object of the derived category and $`(X_i)` a family of objects of $`C` with
+a coproduct $`\coprod_i X_i`. If every map from each $`X_i` placed in degree $`n` to $`N`
+vanishes, then so does every map from $`\coprod_i X_i` placed in degree $`n`
+({forward}`DerivedCategory.singleFunctor_hom_eq_zero_of_isColimit`). No exactness of coproducts in
+$`C` is assumed. Represent $`N` by a K-injective complex $`L`. Maps from $`X` placed in degree $`n`
+to $`L` in the derived category are homotopy classes of chain maps, that is, maps
+$`X \longrightarrow L^n` killed by the differential, modulo those factoring through the differential
+$`L^{n-1} \longrightarrow L^n` ({name}`CochainComplex.nonempty_homotopy_zero_iff_of_single`). A
+factorization through the differential can be chosen on each summand and glued along the coproduct.
 -/
 
 public section
@@ -66,7 +70,7 @@ instance : PreservesColimitsOfShape (Discrete J) (Q : CochainComplex C ℤ ⥤ D
   have := (TauCeti.kInjectiveReplacementAdjunction C).leftAdjoint_preservesColimits
   preservesColimitsOfShape_of_natIso (quotientCompQhIso C)
 
-/-- When coproducts are exact in `C`, the homology functors of the derived category preserve
+/-- When coproducts are exact in {lean}`C`, the homology functors of the derived category preserve
 coproducts. -/
 instance [HasExactColimitsOfShape (Discrete J) C] (n : ℤ) :
     PreservesColimitsOfShape (Discrete J) (homologyFunctor C n) where
@@ -84,8 +88,8 @@ instance [HasExactColimitsOfShape (Discrete J) C] (n : ℤ) :
 end
 
 open CochainComplex in
-/-- If every map from each `Xᵢ` placed in degree `n` to `N` vanishes, then so does every map from
-their coproduct placed in degree `n`. -/
+/-- If every map from each $`X_i` placed in degree {lean}`n` to {lean}`N` vanishes, then so does
+every map from their coproduct placed in degree {lean}`n`. -/
 lemma singleFunctor_hom_eq_zero_of_isColimit {ι : Type*} {X : ι → C} {c : Cofan X}
     (hc : IsColimit c) {n : ℤ} {N : DerivedCategory C}
     (h : ∀ i (φ : (singleFunctor C n).obj (X i) ⟶ N), φ = 0)

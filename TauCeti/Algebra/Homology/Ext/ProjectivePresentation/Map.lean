@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Homology.Ext.ProjectivePresentation.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 
+set_option doc.verso true
+
 /-!
 # Transport of Yoneda representatives along exact functors
 
 An exact functor preserving projectives sends a chain of projective presentations to
 a chain of the same length. Applying the functor to the last syzygy map computes
 the image of the represented extension under Mathlib's
-`CategoryTheory.Abelian.Ext.mapExactFunctor`. This includes internal shifts of graded modules.
+{name}`CategoryTheory.Abelian.Ext.mapExactFunctor`. This includes internal shifts of graded modules.
 
 Adapted from an earlier unpublished formalization by The Tau Ceti contributors.
 -/

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.Algebra.Category.GradedModuleCat.HomLaurentSupport
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-zero graded Ext after forgetting the grading
@@ -19,14 +22,14 @@ sum of its homogeneous parts.
 
 ## Main results
 
-* `TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv`: the direct sum of degree-zero graded Ext
-  groups is canonically equivalent to ungraded degree-zero Ext.
-* `TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv_of`: on a single internal degree, the
+* {forward}`TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv`: the direct sum of degree-zero graded
+  Ext groups is canonically equivalent to ungraded degree-zero Ext.
+* {forward}`TauCeti.GradedModuleCat.gradedExtZeroForgetEquiv_of`: on a single internal degree, the
   equivalence forgets the grading of the corresponding graded map.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for homogeneous
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for homogeneous
   decomposition of maps between graded modules.
 -/
 
@@ -46,8 +49,8 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   (𝒜 : ℤ → Submodule k A) [GradedAlgebra 𝒜]
   [HasExt.{w} (GradedModuleCat.{uA} 𝒜)] [HasExt.{w'} (ModuleCat.{uA} A)]
 
-/-- Regard an `A`-linear map between graded modules as a morphism of the underlying module
-objects. The two induced `k`-actions agree by the scalar-tower law. -/
+/-- Regard an {lean}`A`-linear map between graded modules as a morphism of the underlying module
+objects. The two induced {lean}`k`-actions agree by the scalar-tower law. -/
 private def linearMapForgetEquiv (X Y : GradedModuleCat.{uA} 𝒜) :
     (X →ₗ[A] Y) ≃ₗ[k] (toModuleCat.obj X ⟶ toModuleCat.obj Y) where
   toFun := ModuleCat.ofHom
@@ -60,7 +63,7 @@ private def linearMapForgetEquiv (X Y : GradedModuleCat.{uA} 𝒜) :
     ext x
     exact (algebraMap_smul A c (f x)).symm
 
-/-- **Degree-zero graded Ext assembles canonically into ungraded degree-zero Ext.** The
+/-- *Degree-zero graded Ext assembles canonically into ungraded degree-zero Ext.* The
 equivalence decomposes an ungraded module map into its finitely many homogeneous parts. -/
 def gradedExtZeroForgetEquiv (X Y : GradedModuleCat.{uA} 𝒜) [Module.Finite A X] :
     (⨁ j : ℤ, GradedExt.{w} (shift 𝒜) X Y 0 j) ≃ₗ[k]
@@ -70,8 +73,8 @@ def gradedExtZeroForgetEquiv (X Y : GradedModuleCat.{uA} 𝒜) [Module.Finite A 
     ((homShiftDirectSumEquiv X Y).trans
       ((linearMapForgetEquiv 𝒜 X Y).trans Ext.linearEquiv₀.symm))
 
-/-- On a single internal degree, `gradedExtZeroForgetEquiv` forgets the grading of the graded map
-represented by a degree-zero Ext class. -/
+/-- On a single internal degree, {name}`gradedExtZeroForgetEquiv` forgets the grading of the graded
+map represented by a degree-zero Ext class. -/
 @[simp]
 theorem gradedExtZeroForgetEquiv_of (X Y : GradedModuleCat.{uA} 𝒜) [Module.Finite A X] (j : ℤ)
     (e : GradedExt.{w} (shift 𝒜) X Y 0 j) :

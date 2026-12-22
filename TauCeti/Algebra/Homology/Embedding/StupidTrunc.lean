@@ -12,79 +12,90 @@ public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import TauCeti.Algebra.Homology.Embedding.Extend
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brutal truncations of cochain complexes
 
-For a cochain complex `K` over a category with zero morphisms and a zero object, the brutal
-truncation `K.stupidTrunc (ComplexShape.embeddingUpIntLE n)` keeps the terms of `K` in degrees
-`≤ n` and replaces the others by zero. The differentials of `K` go up in degree, so this truncation
-is a quotient complex of `K`: Mathlib's projection
-`K.πStupidTrunc (ComplexShape.embeddingUpIntLE n)` is an isomorphism in every degree `≤ n` and
-zero in every degree `> n`. The projection of an extended complex `K.extend e` onto its brutal
-truncation is the extension of the identification of `K` with the restriction of `K.extend e`
-(`HomologicalComplex.πStupidTrunc_extend`). For any embedding, a term of a brutal truncation
-vanishes where the term of the complex does (`HomologicalComplex.isZero_stupidTrunc_X_of_isZero`),
-and more generally
-any property of objects invariant under isomorphism and true for zero objects passes from a term
-of the complex to that of the truncation (`HomologicalComplex.prop_stupidTrunc_X`). For a complex
-of complexes, such as a double complex, the truncation keeps the inner complexes exact
-(`HomologicalComplex.acyclic_stupidTrunc_X`) and vanishes in each bidegree where the complex of
-complexes does (`HomologicalComplex.isZero_stupidTrunc_X_X`). The brutal truncations in degrees
-`≥ n` and `≤ n` of a complex vanishing outside `[a, b]` vanish outside `[n, b]` and `[a, n]`
-(`CochainComplex.isZero_stupidTrunc_embeddingUpIntGE_X_of_isZero`,
-`CochainComplex.isZero_stupidTrunc_embeddingUpIntLE_X_of_isZero`).
+For a cochain complex $`K` over a category with zero morphisms and a zero object, the brutal
+truncation {name}`HomologicalComplex.stupidTrunc` of $`K` along
+{name}`ComplexShape.embeddingUpIntLE` $`n` keeps the terms of $`K` in degrees $`\le n` and replaces
+the others by zero. The differentials of $`K` go up in degree, so this truncation is a quotient
+complex of $`K`: Mathlib's projection {name}`HomologicalComplex.πStupidTrunc` of $`K` along
+{name}`ComplexShape.embeddingUpIntLE` $`n` is an isomorphism in every degree $`\le n` and zero in
+every degree $`> n`. The projection of an extended complex {name}`HomologicalComplex.extend` of $`K`
+along $`e` onto its brutal truncation is the extension of the identification of $`K` with the
+restriction of that extended complex ({forward}`HomologicalComplex.πStupidTrunc_extend`). For any
+embedding, a term of a brutal truncation vanishes where the term of the complex does
+({forward}`HomologicalComplex.isZero_stupidTrunc_X_of_isZero`), and more generally any property of
+objects invariant under isomorphism and true for zero objects passes from a term of the complex to
+that of the truncation ({forward}`HomologicalComplex.prop_stupidTrunc_X`). For a complex of
+complexes, such as a double complex, the truncation keeps the inner complexes exact
+({forward}`HomologicalComplex.acyclic_stupidTrunc_X`) and vanishes in each bidegree where the
+complex of complexes does ({forward}`HomologicalComplex.isZero_stupidTrunc_X_X`). The brutal
+truncations in degrees $`\ge n` and $`\le n` of a complex vanishing outside $`[a, b]` vanish outside
+$`[n, b]` and $`[a, n]` ({forward}`CochainComplex.isZero_stupidTrunc_embeddingUpIntGE_X_of_isZero`,
+{forward}`CochainComplex.isZero_stupidTrunc_embeddingUpIntLE_X_of_isZero`).
 
-When `K` vanishes in degrees `> n + 1`, its top term `K.X (n + 1)` placed in degree `n + 1` is a
-subcomplex, and the two maps form the short complex `CochainComplex.topShortComplex K n`
+When $`K` vanishes in degrees $`> n + 1`, its top term {name}`HomologicalComplex.X` of $`K` at
+$`n + 1` placed in degree $`n + 1` is a subcomplex, and the two maps form the short complex
+{forward}`CochainComplex.topShortComplex` of $`K` and $`n`
 
-```text
+```
 K.X (n + 1)[-(n + 1)] ⟶ K ⟶ K.stupidTrunc (embeddingUpIntLE n),
 ```
 
 which, in the preadditive setting, is split in each degree
-(`CochainComplex.topShortComplexSplitting`). Degreewise split short exact sequences of complexes
-give distinguished triangles in the homotopy category, so this is the step of an induction on the
-length of a bounded complex: it expresses a bounded complex as an extension of a shorter one by a
-complex concentrated in a single degree.
+({forward}`CochainComplex.topShortComplexSplitting`). Degreewise split short exact sequences of
+complexes give distinguished triangles in the homotopy category, so this is the step of an induction
+on the length of a bounded complex: it expresses a bounded complex as an extension of a shorter one
+by a complex concentrated in a single degree.
 
-For any `n`, the inclusion of the brutal truncation `σ^{≥ n + 1} K` in the degrees `> n` and the
-projection onto `σ^{≤ n} K` form the short complex `CochainComplex.stupidTruncShortComplex K n`
+For any $`n`, the inclusion of the brutal truncation $`\sigma^{\ge n + 1} K` in the degrees $`> n`
+and the projection onto $`\sigma^{\le n} K` form the short complex
+{forward}`CochainComplex.stupidTruncShortComplex` of $`K` and $`n`
 
-```text
+```
 σ^{≥ n + 1} K ⟶ K ⟶ σ^{≤ n} K,
 ```
 
-which is split in each degree (`CochainComplex.stupidTruncShortComplexSplitting`). For a complex of
-complexes, a double complex, it splits off the columns `> n`, which is how the total complex of a
-double complex is filtered by its columns.
-For a diagram `G` of cochain complexes, these short complexes form a short complex of diagrams
-`CategoryTheory.Functor.stupidTruncShortComplex G n`, whose maps are Mathlib's natural
-transformations `ComplexShape.Embedding.ιStupidTruncNatTrans` and
-`ComplexShape.Embedding.πStupidTruncNatTrans`.
+which is split in each degree ({forward}`CochainComplex.stupidTruncShortComplexSplitting`). For a
+complex of complexes, a double complex, it splits off the columns $`> n`, which is how the total
+complex of a double complex is filtered by its columns. For a diagram $`G` of cochain complexes,
+these short complexes form a short complex of diagrams
+{forward}`CategoryTheory.Functor.stupidTruncShortComplex` of $`G` and $`n`, whose maps are Mathlib's
+natural transformations {name}`ComplexShape.Embedding.ιStupidTruncNatTrans` and
+{name}`ComplexShape.Embedding.πStupidTruncNatTrans`.
 
-When `C` has equalizers, the kernel of `K ⟶ σ^{≤ n} K` is the brutal truncation `σ^{≥ n + 1} K`,
-the subcomplex of the terms of `K` in degrees `> n`. These subcomplexes exhaust `K`: the
-sequence `σ^{≥ 0} K ⟶ σ^{≥ -1} K ⟶ σ^{≥ -2} K ⟶ ⋯` has colimit `K`, because in each degree its
-inclusions into `K` are eventually isomorphisms. This writes a complex which is bounded above as a
-sequential colimit of bounded complexes.
+When $`C` has equalizers, the kernel of $`K \longrightarrow \sigma^{\le n} K` is the brutal
+truncation $`\sigma^{\ge n + 1} K`, the subcomplex of the terms of $`K` in degrees $`> n`. These
+subcomplexes exhaust $`K`: the sequence
+$`\sigma^{\ge 0} K \longrightarrow \sigma^{\ge -1} K \longrightarrow \sigma^{\ge -2} K \longrightarrow \cdots`
+has colimit $`K`, because in each degree its inclusions into $`K` are eventually isomorphisms. This
+writes a complex which is bounded above as a sequential colimit of bounded complexes.
 
 ## Main definitions
 
-* `CochainComplex.ιTop K n`: the inclusion of the top term of a complex vanishing in degrees
-  `> n`.
-* `CochainComplex.topShortComplex K n` and `CochainComplex.topShortComplexSplitting K n`: the
-  degreewise split short complex splitting off the top term.
-* `CochainComplex.stupidTruncShortComplex K n` and
-  `CochainComplex.stupidTruncShortComplexSplitting K n`: the degreewise split short complex
-  `σ^{≥ n + 1} K ⟶ K ⟶ σ^{≤ n} K`.
-* `CategoryTheory.Functor.stupidTruncShortComplex G n`: the short complex
-  `σ^{≥ n + 1} G ⟶ G ⟶ σ^{≤ n} G` of a diagram `G` of cochain complexes.
-* `CochainComplex.stupidTruncGESequence K`: the sequence of brutal truncations `σ^{≥ -m} K`,
-  realized as the kernels of the projections `K ⟶ σ^{≤ -m-1} K`, and
-  `CochainComplex.stupidTruncGESequenceMap φ`, the morphism of these sequences induced by a
-  morphism of complexes `φ`.
-* `CochainComplex.isColimitStupidTruncGESequenceCocone K`: `K` is the colimit of this sequence.
+* {forward}`CochainComplex.ιTop` of $`K` and $`n`: the inclusion of the top term of a complex
+  vanishing in degrees $`> n`.
+* {forward}`CochainComplex.topShortComplex` and {forward}`CochainComplex.topShortComplexSplitting`
+  of $`K` and $`n`: the degreewise split short complex splitting off the top term.
+* {forward}`CochainComplex.stupidTruncShortComplex` and
+  {forward}`CochainComplex.stupidTruncShortComplexSplitting` of $`K` and $`n`: the degreewise split
+  short complex
+  $`\sigma^{\ge n + 1} K \longrightarrow K \longrightarrow \sigma^{\le n} K`.
+* {forward}`CategoryTheory.Functor.stupidTruncShortComplex` of $`G` and $`n`: the short complex
+  $`\sigma^{\ge n + 1} G \longrightarrow G \longrightarrow \sigma^{\le n} G` of a diagram $`G` of
+  cochain complexes.
+* {forward}`CochainComplex.stupidTruncGESequence` of $`K`: the sequence of brutal truncations
+  $`\sigma^{\ge -m} K`, realized as the kernels of the projections
+  $`K \longrightarrow \sigma^{\le -m-1} K`, and
+  {forward}`CochainComplex.stupidTruncGESequenceMap` of $`\varphi`, the morphism of these
+  sequences induced by a morphism of complexes $`\varphi`.
+* {forward}`CochainComplex.isColimitStupidTruncGESequenceCocone` of $`K`: $`K` is the colimit of
+  this sequence.
 -/
 
 public section
@@ -137,10 +148,10 @@ namespace HomologicalComplex
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroObject C] [HasZeroMorphisms C]
 
-/-- **The brutal truncation of an extended complex.** The projection of `K.extend e` onto its
-brutal truncation `((K.extend e).restriction e).extend e` is the extension along `e` of the
-identification of `K` with the restriction of `K.extend e`
-(`ComplexShape.Embedding.extendFunctorCompRestrictionFunctorIso`). -/
+/-- *The brutal truncation of an extended complex.* The projection of {lean}`K.extend e` onto its
+brutal truncation {lean}`((K.extend e).restriction e).extend e` is the extension along {lean}`e` of
+the identification of {lean}`K` with the restriction of {lean}`K.extend e`
+({name}`ComplexShape.Embedding.extendFunctorCompRestrictionFunctorIso`). -/
 theorem πStupidTrunc_extend (K : HomologicalComplex C c) (e : c.Embedding c') [e.IsTruncLE] :
     (K.extend e).πStupidTrunc e =
       extendMap ((e.extendFunctorCompRestrictionFunctorIso C).inv.app K) e := by
@@ -188,7 +199,7 @@ lemma πStupidTruncLE_f {i : ℤ} (hi : i ≤ n) :
     (by simp [Int.natAbs_of_nonneg (sub_nonneg.mpr hi)])]
   exact (K.stupidTruncXIso_embeddingUpIntLE_inv n hi).symm
 
-/-- The brutal truncation in degrees `≤ n` vanishes in degrees `> n`. -/
+/-- The brutal truncation in degrees $`\le n` vanishes in degrees $`> n`. -/
 lemma isZero_stupidTrunc_embeddingUpIntLE_X {i : ℤ} (hi : n < i) :
     IsZero ((K.stupidTrunc (ComplexShape.embeddingUpIntLE n)).X i) :=
   K.isZero_stupidTrunc_X _ i ((ComplexShape.notMem_range_embeddingUpIntLE_iff n i).2 hi)
@@ -199,13 +210,13 @@ lemma πStupidTruncLE_f_of_lt {i : ℤ} (hi : n < i) :
     (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n)).f i = 0 :=
   (K.isZero_stupidTrunc_embeddingUpIntLE_X n hi).eq_of_tgt _ _
 
-/-- The brutal truncation in degrees `≥ n` vanishes in degrees `< n`. -/
+/-- The brutal truncation in degrees $`\ge n` vanishes in degrees $`< n`. -/
 lemma isZero_stupidTrunc_embeddingUpIntGE_X {i : ℤ} (hi : i < n) :
     IsZero ((K.stupidTrunc (ComplexShape.embeddingUpIntGE n)).X i) :=
   K.isZero_stupidTrunc_X _ i ((ComplexShape.notMem_range_embeddingUpIntGE_iff n i).2 hi)
 
-/-- If `K` vanishes in degrees `> b`, its brutal truncation in degrees `≥ n` vanishes outside
-`[n, b]`. -/
+/-- If {lean}`K` vanishes in degrees $`> b`, its brutal truncation in degrees $`\ge n` vanishes
+outside $`[n, b]`. -/
 lemma isZero_stupidTrunc_embeddingUpIntGE_X_of_isZero (b : ℤ)
     (hK : ∀ p, b < p → IsZero (K.X p)) {i : ℤ} (hi : i < n ∨ b < i) :
     IsZero ((K.stupidTrunc (ComplexShape.embeddingUpIntGE n)).X i) := by
@@ -213,8 +224,8 @@ lemma isZero_stupidTrunc_embeddingUpIntGE_X_of_isZero (b : ℤ)
   · exact K.isZero_stupidTrunc_embeddingUpIntGE_X n hi
   · exact K.isZero_stupidTrunc_X_of_isZero _ (hK i hi)
 
-/-- If `K` vanishes in degrees `< a`, its brutal truncation in degrees `≤ n` vanishes outside
-`[a, n]`. -/
+/-- If {lean}`K` vanishes in degrees $`< a`, its brutal truncation in degrees $`\le n` vanishes
+outside $`[a, n]`. -/
 lemma isZero_stupidTrunc_embeddingUpIntLE_X_of_isZero (a : ℤ)
     (hK : ∀ p, p < a → IsZero (K.X p)) {i : ℤ} (hi : i < a ∨ n < i) :
     IsZero ((K.stupidTrunc (ComplexShape.embeddingUpIntLE n)).X i) := by
@@ -222,8 +233,8 @@ lemma isZero_stupidTrunc_embeddingUpIntLE_X_of_isZero (a : ℤ)
   · exact K.isZero_stupidTrunc_X_of_isZero _ (hK i hi)
   · exact K.isZero_stupidTrunc_embeddingUpIntLE_X n hi
 
-/-- The inclusion of the brutal truncation in degrees `≥ n + 1` followed by the projection onto
-the brutal truncation in degrees `≤ n` is zero. -/
+/-- The inclusion of the brutal truncation in degrees $`\ge n + 1` followed by the projection onto
+the brutal truncation in degrees $`\le n` is zero. -/
 @[reassoc (attr := simp)]
 lemma ιStupidTruncGE_comp_πStupidTruncLE :
     K.ιStupidTrunc (ComplexShape.embeddingUpIntGE (n + 1)) ≫
@@ -233,8 +244,9 @@ lemma ιStupidTruncGE_comp_πStupidTruncLE :
   · exact (K.isZero_stupidTrunc_embeddingUpIntGE_X (n + 1) (by omega)).eq_of_src _ _
   · exact (K.isZero_stupidTrunc_embeddingUpIntLE_X n (by omega)).eq_of_tgt _ _
 
-/-- The short complex `σ^{≥ n + 1} K ⟶ K ⟶ σ^{≤ n} K` formed by the inclusion of the brutal
-truncation in degrees `> n` and the projection onto the brutal truncation in degrees `≤ n`. -/
+/-- The short complex $`\sigma^{\ge n + 1} K \longrightarrow K \longrightarrow \sigma^{\le n} K`
+formed by the inclusion of the brutal truncation in degrees $`> n` and the projection onto the
+brutal truncation in degrees $`\le n`. -/
 noncomputable abbrev stupidTruncShortComplex : ShortComplex (CochainComplex C ℤ) :=
   ShortComplex.mk _ _ (K.ιStupidTruncGE_comp_πStupidTruncLE n)
 
@@ -242,8 +254,8 @@ section Top
 
 variable [K.IsStrictlyLE n]
 
-/-- The inclusion of the top term `K.X n`, placed in degree `n`, into a cochain complex `K`
-vanishing in degrees `> n`. -/
+/-- The inclusion of the top term {lean}`K.X n`, placed in degree {lean}`n`, into a cochain complex
+{lean}`K` vanishing in degrees $`> n`. -/
 noncomputable def ιTop : (single C (.up ℤ) n).obj (K.X n) ⟶ K :=
   mkHomFromSingle (𝟙 _) fun k hk ↦
     (K.isZero_of_isStrictlyLE n k (by simp at hk; omega)).eq_of_tgt _ _
@@ -275,9 +287,9 @@ lemma ιTop_comp_πStupidTruncLE :
     exact (K.isZero_stupidTrunc_embeddingUpIntLE_X n (by omega)).eq_of_tgt _ _
   · exact (isZero_single_obj_X (.up ℤ) _ _ _ hi).eq_of_src _ _
 
-/-- The short complex splitting off the top term of a cochain complex `K` vanishing in degrees
-`> n + 1`: the top term in degree `n + 1`, then `K`, then the brutal truncation of `K` in degrees
-`≤ n`. -/
+/-- The short complex splitting off the top term of a cochain complex {lean}`K` vanishing in degrees
+$`> n + 1`: the top term in degree $`n + 1`, then {lean}`K`, then the brutal truncation of {lean}`K`
+in degrees $`\le n`. -/
 noncomputable def topShortComplex : ShortComplex (CochainComplex C ℤ) :=
   ShortComplex.mk (K.ιTop (n + 1)) (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))
     (K.ιTop_comp_πStupidTruncLE n)
@@ -291,7 +303,7 @@ lemma topShortComplex_eq :
   simp [topShortComplex]
 
 /-- The first term of the short complex splitting off the top term is the top term placed in
-degree `n + 1`. -/
+degree $`n + 1`. -/
 @[simp]
 lemma topShortComplex_X₁ :
     (K.topShortComplex n).X₁ = (single C (.up ℤ) (n + 1)).obj (K.X (n + 1)) := by
@@ -303,7 +315,7 @@ lemma topShortComplex_X₂ : (K.topShortComplex n).X₂ = K := by
   simp [topShortComplex]
 
 /-- The last term of the short complex splitting off the top term is the brutal truncation in
-degrees `≤ n`. -/
+degrees $`\le n`. -/
 @[simp]
 lemma topShortComplex_X₃ :
     (K.topShortComplex n).X₃ = K.stupidTrunc (ComplexShape.embeddingUpIntLE n) := by
@@ -328,7 +340,7 @@ section Kernel
 
 variable [HasEqualizers C]
 
-/-- The kernel of `K ⟶ σ^{≤ n} K` vanishes in degrees `≤ n`. -/
+/-- The kernel of $`K \longrightarrow \sigma^{\le n} K` vanishes in degrees $`\le n`. -/
 lemma isZero_kernel_πStupidTruncLE_X {i : ℤ} (hi : i ≤ n) :
     IsZero ((kernel (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))).X i) :=
   have : IsIso ((eval C (.up ℤ) i).map (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))) :=
@@ -337,19 +349,22 @@ lemma isZero_kernel_πStupidTruncLE_X {i : ℤ} (hi : i ≤ n) :
   KernelFork.IsLimit.isZero_of_mono
     (KernelFork.mapIsLimit _ (kernelIsKernel _) (eval C (.up ℤ) i))
 
-/-- In degrees `≤ n`, the inclusion of the kernel of `K ⟶ σ^{≤ n} K` vanishes. -/
+/-- In degrees $`\le n`, the inclusion of the kernel of $`K \longrightarrow \sigma^{\le n} K`
+vanishes. -/
 @[simp]
 lemma kernel_ι_πStupidTruncLE_f_eq_zero {i : ℤ} (hi : i ≤ n) :
     (kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))).f i = 0 :=
   (K.isZero_kernel_πStupidTruncLE_X n hi).eq_of_src _ _
 
-/-- In degrees `> n`, the kernel of `K ⟶ σ^{≤ n} K` is the term of `K`. -/
+/-- In degrees $`> n`, the kernel of $`K \longrightarrow \sigma^{\le n} K` is the term of {lean}`K`.
+-/
 lemma isIso_kernel_ι_πStupidTruncLE_f {i : ℤ} (hi : n < i) :
     IsIso ((kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))).f i) :=
   KernelFork.IsLimit.isIso_ι _ (KernelFork.mapIsLimit _ (kernelIsKernel _) (eval C (.up ℤ) i))
     (K.πStupidTruncLE_f_of_lt n hi)
 
-/-- The kernel of `K ⟶ σ^{≤ n} K` is a subcomplex of `K`, so it vanishes wherever `K` does. -/
+/-- The kernel of $`K \longrightarrow \sigma^{\le n} K` is a subcomplex of {lean}`K`, so it vanishes
+wherever {lean}`K` does. -/
 instance (b : ℤ) [K.IsStrictlyLE b] : CochainComplex.IsStrictlyLE
     (kernel (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))) b :=
   (isStrictlyLE_iff _ _).2 fun i hi ↦ by
@@ -359,8 +374,10 @@ instance (b : ℤ) [K.IsStrictlyLE b] : CochainComplex.IsStrictlyLE
       ← cancel_mono ((kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE n))).f i)]
     exact (K.isZero_of_isStrictlyLE b i hi).eq_of_tgt _ _
 
-/-- The sequence `σ^{≥ 0} K ⟶ σ^{≥ -1} K ⟶ ⋯` of brutal truncations of `K`. Its `m`-th term is
-the kernel of `K ⟶ σ^{≤ -m-1} K`, the subcomplex of the terms of `K` in degrees `≥ -m`. -/
+/-- The sequence $`\sigma^{\ge 0} K \longrightarrow \sigma^{\ge -1} K \longrightarrow \cdots` of
+brutal truncations of {lean}`K`. Its $`m`-th term is the kernel of
+$`K \longrightarrow \sigma^{\le -m-1} K`, the subcomplex of the terms of {lean}`K` in degrees
+$`\ge -m`. -/
 @[simps obj]
 noncomputable abbrev stupidTruncGESequence : ℕ ⥤ CochainComplex C ℤ where
   obj m := kernel (K.πStupidTrunc (ComplexShape.embeddingUpIntLE (-(m : ℤ) - 1)))
@@ -377,7 +394,7 @@ noncomputable abbrev stupidTruncGESequence : ℕ ⥤ CochainComplex C ℤ where
     rw [← cancel_mono (kernel.ι _), kernel.lift_ι, Category.assoc, kernel.lift_ι, kernel.lift_ι]
 
 /-- The transition maps of the sequence of brutal truncations are compatible with the
-inclusions into `K`. -/
+inclusions into {lean}`K`. -/
 @[reassoc]
 lemma stupidTruncGESequence_map_comp_ι {m m' : ℕ} (φ : m ⟶ m') :
     K.stupidTruncGESequence.map φ ≫
@@ -385,7 +402,8 @@ lemma stupidTruncGESequence_map_comp_ι {m m' : ℕ} (φ : m ⟶ m') :
       kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE (-(m : ℤ) - 1))) :=
   kernel.lift_ι _ _ _
 
-/-- The inclusions `σ^{≥ -m} K ⟶ K` form a cocone over the sequence of brutal truncations. -/
+/-- The inclusions $`\sigma^{\ge -m} K \longrightarrow K` form a cocone over the sequence of brutal
+truncations. -/
 @[simps pt]
 noncomputable abbrev stupidTruncGESequenceCocone : Cocone K.stupidTruncGESequence where
   pt := K
@@ -394,15 +412,16 @@ noncomputable abbrev stupidTruncGESequenceCocone : Cocone K.stupidTruncGESequenc
         kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE (-(m : ℤ) - 1)))
       naturality _ _ φ := (K.stupidTruncGESequence_map_comp_ι φ).trans (Category.comp_id _).symm }
 
-/-- The legs of the cocone of brutal truncations are the inclusions into `K`. -/
+/-- The legs of the cocone of brutal truncations are the inclusions into {lean}`K`. -/
 @[simp]
 lemma stupidTruncGESequenceCocone_ι_app (m : ℕ) :
     K.stupidTruncGESequenceCocone.ι.app m =
       kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE (-(m : ℤ) - 1))) := (rfl)
 
 variable {K} in
-/-- The morphism of sequences of brutal truncations `σ^{≥ -m} K ⟶ σ^{≥ -m} L` induced by a
-morphism `φ : K ⟶ L` of cochain complexes: in degrees `≥ -m` it is `φ`. -/
+/-- The morphism of sequences of brutal truncations
+$`\sigma^{\ge -m} K \longrightarrow \sigma^{\ge -m} L` induced by a morphism
+$`\varphi : K \longrightarrow L` of cochain complexes: in degrees $`\ge -m` it is {lean}`φ`. -/
 noncomputable def stupidTruncGESequenceMap {L : CochainComplex C ℤ} (φ : K ⟶ L) :
     K.stupidTruncGESequence ⟶ L.stupidTruncGESequence where
   app m := kernel.map _ _ φ (stupidTruncMap φ _) (πStupidTrunc_naturality φ _)
@@ -411,8 +430,8 @@ noncomputable def stupidTruncGESequenceMap {L : CochainComplex C ℤ} (φ : K �
     simp
 
 variable {K} in
-/-- The morphism of sequences of brutal truncations induced by `φ` is compatible with the
-inclusions into `K` and `L`. -/
+/-- The morphism of sequences of brutal truncations induced by {lean}`φ` is compatible with the
+inclusions into {lean}`K` and {lean}`L`. -/
 @[reassoc (attr := simp)]
 lemma stupidTruncGESequenceMap_app_comp_ι {L : CochainComplex C ℤ} (φ : K ⟶ L) (m : ℕ) :
     (stupidTruncGESequenceMap φ).app m ≫
@@ -434,8 +453,8 @@ lemma stupidTruncGESequenceMap_comp {L M : CochainComplex C ℤ} (φ : K ⟶ L) 
   rw [← cancel_mono (kernel.ι _)]
   simp
 
-/-- A cochain complex is the colimit of its brutal truncations `σ^{≥ -m} K`: in degree `i` the
-inclusions are isomorphisms as soon as `-m ≤ i`. -/
+/-- A cochain complex is the colimit of its brutal truncations $`\sigma^{\ge -m} K`: in degree $`i`
+the inclusions are isomorphisms as soon as $`-m \le i`. -/
 noncomputable def isColimitStupidTruncGESequenceCocone :
     IsColimit K.stupidTruncGESequenceCocone :=
   isColimitOfEval _ _ fun i ↦ by
@@ -467,9 +486,9 @@ section Preadditive
 
 variable [Preadditive C] [HasZeroObject C] (K : CochainComplex C ℤ) (n : ℤ)
 
-/-- The short complex `σ^{≥ n + 1} K ⟶ K ⟶ σ^{≤ n} K` is split in each degree: in degrees `> n`
-its first map is an isomorphism and its third term vanishes, and in degrees `≤ n` its first term
-vanishes and its second map is an isomorphism. -/
+/-- The short complex $`\sigma^{\ge n + 1} K \longrightarrow K \longrightarrow \sigma^{\le n} K` is
+split in each degree: in degrees $`> n` its first map is an isomorphism and its third term vanishes,
+and in degrees $`\le n` its first term vanishes and its second map is an isomorphism. -/
 noncomputable def stupidTruncShortComplexSplitting (i : ℤ) :
     ((K.stupidTruncShortComplex n).map (eval C _ i)).Splitting := by
   by_cases hi : n < i
@@ -482,7 +501,7 @@ noncomputable def stupidTruncShortComplexSplitting (i : ℤ) :
 
 variable [K.IsStrictlyLE (n + 1)]
 
-/-- The short complex splitting off the top term is split in each degree: in degree `n + 1` its
+/-- The short complex splitting off the top term is split in each degree: in degree $`n + 1` its
 first map is an isomorphism and its third term vanishes, and in every other degree its first term
 vanishes and its second map is an isomorphism. -/
 noncomputable def topShortComplexSplitting (i : ℤ) :
@@ -512,9 +531,10 @@ namespace CategoryTheory.Functor
 variable {J C : Type*} [Category* J] [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
   (G : J ⥤ CochainComplex C ℤ) (n : ℤ)
 
-/-- The short complex `σ^{≥ n + 1} G ⟶ G ⟶ σ^{≤ n} G` of brutal truncations of a diagram `G` of
-cochain complexes, whose value at each `j` is `CochainComplex.stupidTruncShortComplex (G.obj j) n`
-(`CategoryTheory.Functor.stupidTruncShortComplex_map_evaluation`). -/
+/-- The short complex $`\sigma^{\ge n + 1} G \longrightarrow G \longrightarrow \sigma^{\le n} G` of
+brutal truncations of a diagram {lean}`G` of cochain complexes, whose value at each $`j` is
+{lean}`fun j => CochainComplex.stupidTruncShortComplex (G.obj j) n`
+({forward}`CategoryTheory.Functor.stupidTruncShortComplex_map_evaluation`). -/
 @[expose, simps]
 noncomputable def stupidTruncShortComplex : ShortComplex (J ⥤ CochainComplex C ℤ) where
   X₁ := G ⋙ (ComplexShape.embeddingUpIntGE (n + 1)).stupidTruncFunctor C
@@ -527,8 +547,8 @@ noncomputable def stupidTruncShortComplex : ShortComplex (J ⥤ CochainComplex C
     ext j : 2
     exact (G.obj j).ιStupidTruncGE_comp_πStupidTruncLE n
 
-/-- The value of the short complex of brutal truncations of a diagram `G` at `j` is the short
-complex of brutal truncations of `G.obj j`. -/
+/-- The value of the short complex of brutal truncations of a diagram {lean}`G` at {lean}`j` is the
+short complex of brutal truncations of {lean}`G.obj j`. -/
 theorem stupidTruncShortComplex_map_evaluation (j : J) :
     (G.stupidTruncShortComplex n).map ((evaluation J _).obj j) =
       (G.obj j).stupidTruncShortComplex n :=

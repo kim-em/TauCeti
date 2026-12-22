@@ -11,87 +11,95 @@ public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Ungraded
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.ForgetGrading
 import TauCeti.Algebra.CharP.NegOnePow
 import TauCeti.LinearAlgebra.Multilinear.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forgetting the grading of an `A∞` bimodule in characteristic two
+# Forgetting the grading of an $`A_\infty` bimodule in characteristic two
 
-Tau Ceti's `A∞` bimodules (`TauCeti.AInfinityBimodule`) are `ℤ`-graded, stored as square-zero
-coderivations of the cofree bar bicomodule `Tᶜ(sA) ⊗ sM ⊗ Tᶜ(sB)` with Koszul signs. Bordered
-Heegaard Floer homology works instead over `𝔽₂` with algebras which carry no `ℤ`-grading, and its
-type `AA` bimodules are the ungraded `A∞` bimodules `TauCeti.UngradedAInfinityBimodule`, whose
-relations have no signs. This file compares the two: over a ring of characteristic two, a
-`ℤ`-graded `A∞` bimodule over nonunital DG algebras `(A, dA)` and `(B, dB)` is an ungraded `A∞`
-bimodule over `(A, dA)` and `(B, dB)` with the same operations
-(`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`). This is the two-sided counterpart of
-`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule`.
+Tau Ceti's $`A_\infty` bimodules ({name}`TauCeti.AInfinityBimodule`) are $`\mathbb{Z}`-graded,
+stored as square-zero coderivations of the cofree bar bicomodule
+$`T^c(sA) \otimes sM \otimes T^c(sB)` with Koszul signs. Bordered Heegaard Floer homology works
+instead over $`\mathbb{F}_2` with algebras which carry no $`\mathbb{Z}`-grading, and its type
+$`\mathit{AA}` bimodules are the ungraded $`A_\infty` bimodules
+{name}`TauCeti.UngradedAInfinityBimodule`, whose relations have no signs. This file compares the
+two: over a ring of characteristic two, a $`\mathbb{Z}`-graded $`A_\infty` bimodule over nonunital
+DG algebras $`(A, dA)` and $`(B, dB)` is an ungraded $`A_\infty` bimodule over $`(A, dA)` and
+$`(B, dB)` with the same operations
+({forward}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`). This is the two-sided
+counterpart of {name}`TauCeti.AInfinityRightModule.toUngradedAInfinityRightModule`.
 
 The comparison reads the square-zero law of the bar differential on pure words. In characteristic
-two every Koszul twist is the identity (`TauCeti.InternalGrading.koszulTwist_eq_id_of_charTwo`), so
-the suspended operations are the unsuspended ones, and no homogeneity of the inputs is needed.
+two every Koszul twist is the identity
+({name}`TauCeti.InternalGrading.koszulTwist_eq_id_of_charTwo`), so the suspended operations are the
+unsuspended ones, and no homogeneity of the inputs is needed.
 
-* The Taylor map composed with the coderivation it generates, on `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ`
-  (`TauCeti.AInfinityBimodule.gradedCoderiv_tmul_subword`,
-  `TauCeti.AInfinityBimodule.leftTaylor_tmul_subword`), splits into the composite terms, which
-  are those of the ungraded relation (`TauCeti.ungradedBimoduleComp_eq_sum_sum_subword`), and the
-  terms in which the bar differential of `A` acts on the left word or the bar differential of `B`
-  acts on the right word.
+* The Taylor map composed with the coderivation it generates, on
+  $`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j`
+  ({name}`TauCeti.AInfinityBimodule.gradedCoderiv_tmul_subword`,
+  {name}`TauCeti.AInfinityBimodule.leftTaylor_tmul_subword`), splits into the composite terms, which
+  are those of the ungraded relation ({forward}`TauCeti.ungradedBimoduleComp_eq_sum_sum_subword`),
+  and the terms in which the bar differential of $`A` acts on the left word or the bar differential
+  of $`B` acts on the right word.
 * Over a DG algebra the bar differential of a pure word replaces one letter by its differential or
   two adjacent letters by their product
-  (`TauCeti.IsNonUnitalDGAlgebra.apply_coaugmentedBarDifferential_of_tprod_of_charTwo`): these are
-  the differential and product terms of the ungraded relation
-  (`TauCeti.IsNonUnitalDGAlgebra.sum_apply_counit_smul_tmul_subword_of_charTwo` and
-  `TauCeti.IsNonUnitalDGAlgebra.apply_tmul_coaugmentedBarDifferential_subword_of_charTwo`).
+  ({name}`TauCeti.IsNonUnitalDGAlgebra.apply_coaugmentedBarDifferential_of_tprod_of_charTwo`): these
+  are the differential and product terms of the ungraded relation
+  ({forward}`TauCeti.IsNonUnitalDGAlgebra.sum_apply_counit_smul_tmul_subword_of_charTwo` and
+  {forward}`TauCeti.IsNonUnitalDGAlgebra.apply_tmul_coaugmentedBarDifferential_subword_of_charTwo`).
 
 These three readings on pure words hold for any linear maps out of the bar bicomodule which agree on
-pure words with given families of multilinear maps. Together they read the coderivation generated
-by any Taylor map on pure words through any such map
-(`TauCeti.AInfinityBimodule.apply_gradedCoderiv_tmul_of_tprod_of_charTwo`), and in particular the
-bar differential of the bimodule
-(`TauCeti.AInfinityBimodule.apply_barDifferential_tmul_of_tprod_of_charTwo`); the converse
-construction of a `ℤ`-graded bimodule from an integer graded ungraded one rests on the first
-(`TauCeti.Algebra.Homology.AInfinity.Bimodule.OfUngraded`). Morphisms of
+pure words with given families of multilinear maps. Together they read the coderivation generated by
+any Taylor map on pure words through any such map
+({forward}`TauCeti.AInfinityBimodule.apply_gradedCoderiv_tmul_of_tprod_of_charTwo`), and in
+particular the bar differential of the bimodule
+({forward}`TauCeti.AInfinityBimodule.apply_barDifferential_tmul_of_tprod_of_charTwo`); the converse
+construction of a $`\mathbb{Z}`-graded bimodule from an integer graded ungraded one rests on the
+first ({module -checked}`TauCeti.Algebra.Homology.AInfinity.Bimodule.OfUngraded`). Morphisms of
 bimodules and their homotopies forget their gradings in the same way
-(`TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.ForgetGrading`).
+({module -checked}`TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.ForgetGrading`).
 
-The diagonal bimodule of a DG algebra forgets to the identity type `AA` bimodule
-(`TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityBimodule_toBimodule`).
+The diagonal bimodule of a DG algebra forgets to the identity type $`\mathit{AA}` bimodule
+({forward}`TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityBimodule_toBimodule`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityBimodule.ungradedAct`: the operations `m_{i,1,j}` of an `A∞` bimodule as
-  multilinear maps in the left and in the right inputs with values in the endomorphisms of the
-  bimodule.
-* `TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`: in characteristic two, an `A∞` bimodule
-  over nonunital DG algebras as an ungraded `A∞` bimodule.
+* {forward}`TauCeti.AInfinityBimodule.ungradedAct`: the operations $`m_{i,1,j}` of an $`A_\infty`
+  bimodule as multilinear maps in the left and in the right inputs with values in the endomorphisms
+  of the bimodule.
+* {forward}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`: in characteristic two, an
+  $`A_\infty` bimodule over nonunital DG algebras as an ungraded $`A_\infty` bimodule.
 
 ## Main results
 
-* `TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule_act`: the operations of the ungraded
-  bimodule are those of the graded bimodule.
-* `TauCeti.AInfinityBimodule.taylor_tmul_of_tprod_of_charTwo`: in characteristic two, the Taylor map
-  on pure words is the unsuspended operation.
-* `TauCeti.ungradedBimoduleComp_eq_sum_sum_subword`: the composite terms of two families are a
-  composite of linear maps on the bar bicomodules read on pure words.
-* `TauCeti.IsNonUnitalDGAlgebra.sum_apply_counit_smul_tmul_subword_of_charTwo` and
-  `TauCeti.IsNonUnitalDGAlgebra.apply_tmul_coaugmentedBarDifferential_subword_of_charTwo`: the bar
-  differentials of DG algebras on pure words give the differential and product terms.
-* `TauCeti.AInfinityBimodule.apply_gradedCoderiv_tmul_of_tprod_of_charTwo`: a linear map given on
-  pure words by a family, applied after the coderivation generated by a Taylor map given on pure
-  words by a family `ψ`, gives the composite terms of the family after `ψ` and its differential and
+* {forward}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule_act`: the operations of the
+  ungraded bimodule are those of the graded bimodule.
+* {forward}`TauCeti.AInfinityBimodule.taylor_tmul_of_tprod_of_charTwo`: in characteristic two, the
+  Taylor map on pure words is the unsuspended operation.
+* {forward}`TauCeti.ungradedBimoduleComp_eq_sum_sum_subword`: the composite terms of two families
+  are a composite of linear maps on the bar bicomodules read on pure words.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.sum_apply_counit_smul_tmul_subword_of_charTwo` and
+  {forward}`TauCeti.IsNonUnitalDGAlgebra.apply_tmul_coaugmentedBarDifferential_subword_of_charTwo`:
+  the bar differentials of DG algebras on pure words give the differential and product terms.
+* {forward}`TauCeti.AInfinityBimodule.apply_gradedCoderiv_tmul_of_tprod_of_charTwo`: a linear map
+  given on pure words by a family, applied after the coderivation generated by a Taylor map given on
+  pure words by a family $`\psi`, gives the composite terms of the family after $`\psi` and its
+  differential and product terms.
+* {forward}`TauCeti.AInfinityBimodule.apply_barDifferential_tmul_of_tprod_of_charTwo`: a linear map
+  given on pure words by a family, applied after the bar differential of a bimodule over DG
+  algebras, gives the composite terms of the family after the operations and its differential and
   product terms.
-* `TauCeti.AInfinityBimodule.apply_barDifferential_tmul_of_tprod_of_charTwo`: a linear map given on
-  pure words by a family, applied after the bar differential of a bimodule over DG algebras, gives
-  the composite terms of the family after the operations and its differential and product terms.
-* `TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityBimodule_toBimodule`: the diagonal bimodule of
-  a DG algebra forgets to the algebra as a differential bimodule over itself.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.toUngradedAInfinityBimodule_toBimodule`: the diagonal
+  bimodule of a DG algebra forgets to the algebra as a differential bimodule over itself.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type `AA` bimodules over `𝔽₂`).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Sections 4–5 (`A∞` modules and bimodules and their bar constructions).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type
+  $`\mathit{AA}` bimodules over $`\mathbb{F}_2`).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Sections 4–5 ($`A_\infty` modules and bimodules and their bar constructions).
 -/
 
 public section
@@ -112,10 +120,11 @@ section UngradedAct
 variable [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} (MM : AInfinityBimodule AA BB M)
 
-/-- The operation `m_{i,1,j}` of an `A∞` bimodule, with its `i` left inputs first and its `j`
-right inputs second: a multilinear map in the left inputs with values in the multilinear maps in
-the right inputs with values in the linear endomorphisms of the bimodule. This is the form of the
-operations of an ungraded `A∞` bimodule (`TauCeti.UngradedAInfinityBimodule`). -/
+/-- The operation $`m_{i,1,j}` of an $`A_\infty` bimodule, with its {lean}`i` left inputs first and
+its {lean}`j` right inputs second: a multilinear map in the left inputs with values in the
+multilinear maps in the right inputs with values in the linear endomorphisms of the bimodule. This
+is the form of the operations of an ungraded $`A_\infty` bimodule
+({name}`TauCeti.UngradedAInfinityBimodule`). -/
 noncomputable def ungradedAct (i j : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (M →ₗ[R] M)) :=
@@ -126,7 +135,7 @@ theorem ungradedAct_apply (i j : ℕ) (a : Fin i → A) (b : Fin j → B) (x : M
     MM.ungradedAct i j a b x = MM.m i j x a b :=
   (MM.m i j).flipMultilinear₂_apply_apply_apply a b x
 
-/-- In characteristic two, the Taylor map on pure words is the operation `m_{i,1,j}`: the Koszul
+/-- In characteristic two, the Taylor map on pure words is the operation $`m_{i,1,j}`: the Koszul
 twists of the suspension are the identity. -/
 theorem taylor_tmul_of_tprod_of_charTwo [CharP R 2] (i j : ℕ) (a : Fin i → A) (x : M)
     (b : Fin j → B) :
@@ -149,11 +158,13 @@ section PureWords
 
 variable {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
-/-- **The composite terms on pure words.** Let `T₁` and `T₂` be linear maps out of bar bicomodules
-which on pure words `a₁ ⋯ aᵢ ⊗ y ⊗ b₁ ⋯ bⱼ` are the families `φ` and `ψ`. Then the composite terms
-`TauCeti.ungradedBimoduleComp φ ψ` are `T₁` applied after `T₂` along the deconcatenations of the
-left and right words of `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ`, `T₂` taking the inner blocks. Without signs, this
-is how the composite terms of an ungraded relation arise from a composite of bar maps. -/
+/-- *The composite terms on pure words.* Let {lean}`T₁` and {lean}`T₂` be linear maps out of bar
+bicomodules which on pure words $`a_1 \cdots a_i \otimes y \otimes b_1 \cdots b_j` are the families
+{lean}`φ` and {lean}`ψ`. Then the composite terms {lean}`TauCeti.ungradedBimoduleComp φ ψ` are
+{lean}`T₁` applied after {lean}`T₂` along the deconcatenations of the left and right words of
+$`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j`, {lean}`T₂` taking the inner blocks. Without
+signs, this is how the composite terms of an ungraded relation arise from a composite of bar maps.
+-/
 theorem ungradedBimoduleComp_eq_sum_sum_subword
     {φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (N →ₗ[R] P))}
@@ -197,12 +208,14 @@ variable {N : Type*} [AddCommGroup N] [Module R N]
     (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (M →ₗ[R] N))}
   {T : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B →ₗ[R] N}
 
-/-- **The bar differential of the left DG algebra on pure words**, in characteristic two. Let `T` be
-a linear map out of the bar bicomodule which on pure words `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` is the family
-`F`. Apply the bar differential of `A` to the left word of `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` after removing a
-prefix of the right word by the counit: only the empty prefix survives, and the result read through
-`T` is the sum of the differential and product terms of the ungraded relations in the left inputs,
-those of the family `TauCeti.ungradedBimoduleLeftFamily F j b`. -/
+/-- *The bar differential of the left DG algebra on pure words*, in characteristic two. Let
+{lean}`T` be a linear map out of the bar bicomodule which on pure words
+$`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j` is the family {lean}`F`. Apply the bar
+differential of {lean}`A` to the left word of $`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j`
+after removing a prefix of the right word by the counit: only the empty prefix survives, and the
+result read through {lean}`T` is the sum of the differential and product terms of the ungraded
+relations in the left inputs, those of the family {lean}`TauCeti.ungradedBimoduleLeftFamily F j b`.
+-/
 theorem sum_apply_counit_smul_tmul_subword_of_charTwo [CharP R 2]
     (hA : IsNonUnitalDGAlgebra 𝒜 dA)
     (hT : ∀ i j (a : Fin i → A) (b : Fin j → B) (x : M),
@@ -238,11 +251,12 @@ theorem sum_apply_counit_smul_tmul_subword_of_charTwo [CharP R 2]
   · exact (ungradedStasheffDiff_apply_eq_of_apply_eq _ _ hF _ _ _).symm
   · exact (ungradedStasheffMul_apply_eq_of_apply_eq _ _ hF _ _).symm
 
-/-- **The bar differential of the right DG algebra on pure words**, in characteristic two. Let `T`
-be a linear map out of the bar bicomodule which on pure words `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` is the family
-`F`. Apply the bar differential of `B` to the right word of `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ`: read through
-`T`, the result is the sum of the differential and product terms of the ungraded relations in the
-right inputs, those of the family `n ↦ F i n a`. -/
+/-- *The bar differential of the right DG algebra on pure words*, in characteristic two. Let
+{lean}`T` be a linear map out of the bar bicomodule which on pure words
+$`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j` is the family {lean}`F`. Apply the bar
+differential of {lean}`B` to the right word of $`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j`:
+read through {lean}`T`, the result is the sum of the differential and product terms of the ungraded
+relations in the right inputs, those of the family $`n \mapsto F i n a`. -/
 theorem apply_tmul_coaugmentedBarDifferential_subword_of_charTwo [CharP R 2]
     (hB : IsNonUnitalDGAlgebra ℬ dB)
     (hT : ∀ i j (a : Fin i → A) (b : Fin j → B) (x : M),
@@ -283,12 +297,13 @@ variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Deco
   {dB : B →ₗ[R] B} {hB : IsNonUnitalDGAlgebra ℬ dB}
   (MM : AInfinityBimodule hA.toAInfinityAlgebra hB.toAInfinityAlgebra M)
 
-/-- **The coderivation generated by a Taylor map on pure words**, in characteristic two. Let `S`
-be a Taylor map on the bar bicomodule of `M` over DG algebras which on pure words is the family
-`ψ`, and `T` a linear map out of the bar bicomodule which on pure words is the family `F`. Read
-through `T`, the coderivation generated by `S` on `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` is the sum of the
-composite terms of `F` after `ψ` and the differential and product terms of `F` in the left and in
-the right inputs. No homogeneity of `S` is needed. -/
+/-- *The coderivation generated by a Taylor map on pure words*, in characteristic two. Let {lean}`S`
+be a Taylor map on the bar bicomodule of {lean}`M` over DG algebras which on pure words is the
+family {lean}`ψ`, and {lean}`T` a linear map out of the bar bicomodule which on pure words is the
+family {lean}`F`. Read through {lean}`T`, the coderivation generated by {lean}`S` on
+$`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j` is the sum of the composite terms of {lean}`F`
+after {lean}`ψ` and the differential and product terms of {lean}`F` in the left and in the right
+inputs. No homogeneity of {lean}`S` is needed. -/
 theorem apply_gradedCoderiv_tmul_of_tprod_of_charTwo [CharP R 2] (G : InternalGrading R M ℤ)
     {N : Type*} [AddCommGroup N] [Module R N]
     {F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
@@ -329,11 +344,12 @@ theorem apply_gradedCoderiv_tmul_of_tprod_of_charTwo [CharP R 2] (G : InternalGr
     hB.apply_tmul_coaugmentedBarDifferential_subword_of_charTwo hT]
   abel
 
-/-- **The bar differential of an `A∞` bimodule over DG algebras on pure words**, in characteristic
-two. Let `T` be a linear map out of the bar bicomodule of `M` which on pure words
-`a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` is the family `F`. Read through `T`, the bar differential of `MM` on
-`a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` is the sum of the composite terms of `F` after the operations of `MM` and
-the differential and product terms of `F` in the left and in the right inputs. -/
+/-- *The bar differential of an $`A_\infty` bimodule over DG algebras on pure words*, in
+characteristic two. Let {lean}`T` be a linear map out of the bar bicomodule of {lean}`M` which on
+pure words $`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j` is the family {lean}`F`. Read through
+{lean}`T`, the bar differential of {lean}`MM` on $`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j`
+is the sum of the composite terms of {lean}`F` after the operations of {lean}`MM` and the
+differential and product terms of {lean}`F` in the left and in the right inputs. -/
 theorem apply_barDifferential_tmul_of_tprod_of_charTwo [CharP R 2] {N : Type*} [AddCommGroup N]
     [Module R N] {F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (M →ₗ[R] N))}
@@ -353,9 +369,9 @@ theorem apply_barDifferential_tmul_of_tprod_of_charTwo [CharP R 2] {N : Type*} [
   exact apply_gradedCoderiv_tmul_of_tprod_of_charTwo MM.grading hT
     (fun i j a b x ↦ MM.taylor_tmul_of_tprod_of_charTwo i j a x b) i j a b x
 
-/-- In characteristic two, the operations of an `A∞` bimodule over DG algebras satisfy the ungraded
-`A∞` bimodule relation: it is the Taylor component of the square of the bar differential on a pure
-word. -/
+/-- In characteristic two, the operations of an $`A_\infty` bimodule over DG algebras satisfy the
+ungraded $`A_\infty` bimodule relation: it is the Taylor component of the square of the bar
+differential on a pure word. -/
 private theorem stasheff_ungradedAct [CharP R 2] (i j : ℕ) (a : Fin i → A) (b : Fin j → B)
     (x : M) :
     ungradedBimoduleComp MM.ungradedAct MM.ungradedAct i j a b x +
@@ -371,20 +387,21 @@ private theorem stasheff_ungradedAct [CharP R 2] (i j : ℕ) (a : Fin i → A) (
 
 /-! ### The ungraded bimodule -/
 
-/-- **Forgetting the grading of an `A∞` bimodule in characteristic two.** Over a ring of
-characteristic two, a `ℤ`-graded `A∞` bimodule over nonunital DG algebras `(A, dA)` on the left and
-`(B, dB)` on the right is an ungraded `A∞` bimodule over `(A, dA)` and `(B, dB)` with the same
-operations: `m_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` is `MM.m i j x a b`
-(`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule_act`). Its relations are the components of
-the square-zero law of the bimodule bar differential: in characteristic two the Koszul twists of
-the suspension are the identity, so on pure words the Taylor map is the operation `m_{i,1,j}`, and
-the bar differentials of the DG algebras replace a letter by its differential or two adjacent
-letters by their product. No homogeneity is needed. -/
+/-- *Forgetting the grading of an $`A_\infty` bimodule in characteristic two.* Over a ring of
+characteristic two, a $`\mathbb{Z}`-graded $`A_\infty` bimodule over nonunital DG algebras
+{lean}`(A, dA)` on the left and {lean}`(B, dB)` on the right is an ungraded $`A_\infty` bimodule
+over {lean}`(A, dA)` and {lean}`(B, dB)` with the same operations:
+$`m_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` is {lean}`MM.m` applied to $`i`, $`j`, $`x`,
+$`a` and $`b` ({forward}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule_act`). Its relations
+are the components of the square-zero law of the bimodule bar differential: in characteristic two
+the Koszul twists of the suspension are the identity, so on pure words the Taylor map is the
+operation $`m_{i,1,j}`, and the bar differentials of the DG algebras replace a letter by its
+differential or two adjacent letters by their product. No homogeneity is needed. -/
 noncomputable def toUngradedAInfinityBimodule [CharP R 2] : UngradedAInfinityBimodule dA dB M where
   act := MM.ungradedAct
   stasheff := MM.stasheff_ungradedAct
 
-/-- The operation `m_{i,1,j}` of the ungraded bimodule is the operation `m_{i,1,j}` of the graded
+/-- The operation $`m_{i,1,j}` of the ungraded bimodule is the operation $`m_{i,1,j}` of the graded
 bimodule. -/
 @[simp]
 theorem toUngradedAInfinityBimodule_act [CharP R 2] (i j : ℕ) (a : Fin i → A) (b : Fin j → B)
@@ -392,7 +409,7 @@ theorem toUngradedAInfinityBimodule_act [CharP R 2] (i j : ℕ) (a : Fin i → A
   MM.ungradedAct_apply i j a b x
 
 /-- The operations of the ungraded bimodule are the operations
-`TauCeti.AInfinityBimodule.ungradedAct` of the graded bimodule, as multilinear maps. -/
+{name}`TauCeti.AInfinityBimodule.ungradedAct` of the graded bimodule, as multilinear maps. -/
 theorem toUngradedAInfinityBimodule_act_eq [CharP R 2] :
     MM.toUngradedAInfinityBimodule.act = MM.ungradedAct :=
   (rfl)
@@ -408,10 +425,11 @@ namespace IsNonUnitalDGAlgebra
 variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Decomposition 𝒜]
   {d : A →ₗ[R] A}
 
-/-- **The diagonal bimodule of a DG algebra forgets to the identity type `AA` bimodule.** In
-characteristic two, the ungraded bimodule of the diagonal `A∞` bimodule of a nonunital DG algebra
-`(A, d)` is `A` with `m_{0,1,0} = d`, `m_{1,1,0}(a, x) = a * x`, `m_{0,1,1}(x, b) = x * b` and no
-other operations: the differential bimodule of the ungraded DG algebra `(A, d)` over itself. -/
+/-- *The diagonal bimodule of a DG algebra forgets to the identity type $`\mathit{AA}` bimodule.* In
+characteristic two, the ungraded bimodule of the diagonal $`A_\infty` bimodule of a nonunital DG
+algebra $`(A, d)` is {lean}`A` with $`m_{0,1,0} = d`, $`m_{1,1,0}(a, x) = a \cdot x`,
+$`m_{0,1,1}(x, b) = x \cdot b` and no other operations: the differential bimodule of the ungraded DG
+algebra $`(A, d)` over itself. -/
 theorem toUngradedAInfinityBimodule_toBimodule [CharP R 2] (h : IsNonUnitalDGAlgebra 𝒜 d) :
     h.toAInfinityAlgebra.toBimodule.toUngradedAInfinityBimodule =
       h.isUngradedDGAlgebra.toUngradedAInfinityBimodule := by

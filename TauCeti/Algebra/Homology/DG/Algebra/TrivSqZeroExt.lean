@@ -8,39 +8,44 @@ module
 public import Mathlib.RingTheory.Derivation.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.Augmentation
 public import TauCeti.Algebra.TrivSqZeroExt.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded algebra of a derivation
 
-For a commutative `S`-algebra `R`, a symmetric `R`-module `M` and an `S`-linear derivation
-`D : R → M`, the trivial square-zero extension `R ⊕ M` (Mathlib's `TrivSqZeroExt R M`), with `R` in
-degree `0` and `M` in degree `1`, is a differential graded algebra for the differential
-`(r, m) ↦ (0, D r)`; the grading is `TauCeti.trivSqZeroExtGrading`
-(`TauCeti.Algebra.TrivSqZeroExt.Grading`).  It is the two-term complex `R → M` made
-multiplicative: the Leibniz rule for `d` is exactly the Leibniz rule for `D`, and `M · M = 0`
-makes it graded-commutative.
+For a commutative $`S`-algebra $`R`, a symmetric $`R`-module $`M` and an $`S`-linear derivation
+$`D : R \to M`, the trivial square-zero extension $`R \oplus M` (Mathlib's
+{forward_lean}`TrivSqZeroExt R M`), with $`R` in degree $`0` and $`M` in degree $`1`, is a
+differential graded algebra for the differential $`(r, m) \mapsto (0, D r)`; the grading is
+{name}`TauCeti.trivSqZeroExtGrading` ({module}`TauCeti.Algebra.TrivSqZeroExt.Grading`). It is the
+two-term complex $`R \to M` made multiplicative: the Leibniz rule for $`d` is exactly the Leibniz
+rule for $`D`, and $`M \cdot M = 0` makes it graded-commutative.
 
-Its cohomology is `ker D` in degree `0` and `coker D` in degree `1`.  This file records the
-consequence used for interval objects: the unit `S → R ⊕ M` is a quasi-isomorphism exactly when
-`S → R` is injective, `ker D` consists of scalars and `D` is surjective, and then so is every
-augmentation `R ⊕ M → S`.  The basic example is the polynomial interval `Λ(t, dt)` of rational
-homotopy theory, where `R = M = K[t]` and `D` is differentiation
-(`TauCeti.AlgebraicTopology.RationalHomotopy.Polynomial.Interval`).
+Its cohomology is $`\ker D` in degree $`0` and $`\operatorname{coker}(D)` in degree $`1`. This file
+records the consequence used for interval objects: the unit $`S \to R \oplus M` is a
+quasi-isomorphism exactly when $`S \to R` is injective, $`\ker D` consists of scalars and $`D` is
+surjective, and then so is every augmentation $`R \oplus M \to S`. The basic example is the
+polynomial interval $`\Lambda(t, dt)` of rational homotopy theory, where $`R = M = K[t]` and $`D` is
+differentiation ({module -checked}`TauCeti.AlgebraicTopology.RationalHomotopy.Polynomial.Interval`).
 
 ## Main definitions
 
-* `Derivation.trivSqZeroExtDifferential`: the differential `(r, m) ↦ (0, D r)` of a derivation.
-* `Derivation.trivSqZeroExtAugmentation`: the augmentation `(r, m) ↦ φ r` of a character
-  `φ : R → S`.
+* {forward}`Derivation.trivSqZeroExtDifferential`: the differential $`(r, m) \mapsto (0, D r)` of a
+  derivation.
+* {forward}`Derivation.trivSqZeroExtAugmentation`: the augmentation $`(r, m) \mapsto \varphi r` of a
+  character $`\varphi : R \to S`.
 
 ## Main results
 
-* `Derivation.isDGAlgebra_trivSqZeroExtDifferential`: `R ⊕ M` is a differential graded algebra.
-* `Derivation.trivSqZeroExtUnitHom_cohomologyMap_bijective_iff`: the unit `S → R ⊕ M` is a
-  quasi-isomorphism exactly when `S → R` is injective and `D` is surjective with kernel the
-  scalars.
-* `Derivation.trivSqZeroExtAugmentation_cohomologyMap_bijective_iff`: the same criterion for
-  every augmentation.
+* {forward}`Derivation.isDGAlgebra_trivSqZeroExtDifferential`: $`R \oplus M` is a differential
+  graded algebra.
+* {forward}`Derivation.trivSqZeroExtUnitHom_cohomologyMap_bijective_iff`: the unit
+  $`S \to R \oplus M` is a quasi-isomorphism exactly when $`S \to R` is injective and $`D` is
+  surjective with kernel the scalars.
+* {forward}`Derivation.trivSqZeroExtAugmentation_cohomologyMap_bijective_iff`: the same criterion
+  for every augmentation.
 -/
 
 public section
@@ -57,8 +62,8 @@ variable {S R M : Type*} [CommRing S] [CommRing R] [AddCommGroup M] [Algebra S R
   [Module S M] [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M] [IsScalarTower S R M]
   [IsScalarTower S Rᵐᵒᵖ M] (D : Derivation S R M)
 
-/-- The differential `(r, m) ↦ (0, D r)` on the trivial square-zero extension `R ⊕ M` defined by a
-derivation `D : R → M`. -/
+/-- The differential $`(r, m) \mapsto (0, D r)` on the trivial square-zero extension $`R \oplus M`
+defined by a derivation $`D : R \to M`. -/
 def trivSqZeroExtDifferential : tsze R M →ₗ[S] tsze R M where
   toFun x := inr (D x.fst)
   map_add' x y := by simp
@@ -70,9 +75,9 @@ theorem trivSqZeroExtDifferential_apply (x : tsze R M) :
     D.trivSqZeroExtDifferential x = inr (D x.fst) :=
   (rfl)
 
-/-- The trivial square-zero extension `R ⊕ M`, with `R` in degree `0` and `M` in degree `1`, is a
-differential graded algebra for the differential `(r, m) ↦ (0, D r)` of a derivation
-`D : R → M`. -/
+/-- The trivial square-zero extension $`R \oplus M`, with {lean}`R` in degree $`0` and {lean}`M` in
+degree $`1`, is a differential graded algebra for the differential $`(r, m) \mapsto (0, D r)` of a
+derivation $`D : R \to M`. -/
 theorem isDGAlgebra_trivSqZeroExtDifferential :
     IsDGAlgebra (trivSqZeroExtGrading S R M) D.trivSqZeroExtDifferential where
   map_mem {p} x hx := by
@@ -88,8 +93,8 @@ theorem isDGAlgebra_trivSqZeroExtDifferential :
       ext <;> simp [hx₂, mul_comm, add_comm]
     · ext <;> simp [fst_eq_zero_of_mem_trivSqZeroExtGrading hx hp, Units.smul_def]
 
-/-- The augmentation `(r, m) ↦ φ r` of the differential graded algebra `R ⊕ M` of a derivation,
-defined by an `S`-algebra map `φ : R → S`. -/
+/-- The augmentation $`(r, m) \mapsto \varphi r` of the differential graded algebra $`R \oplus M` of
+a derivation, defined by an {lean}`S`-algebra map $`\varphi : R \to S`. -/
 def trivSqZeroExtAugmentation (φ : R →ₐ[S] S) :
     DGAlgAugmentation D.isDGAlgebra_trivSqZeroExtDifferential where
   toGradedAlgHom :=
@@ -106,8 +111,8 @@ theorem trivSqZeroExtAugmentation_apply (φ : R →ₐ[S] S) (x : tsze R M) :
     D.trivSqZeroExtAugmentation φ x = φ x.fst :=
   (rfl)
 
-/-- The unit morphism sends the class of a scalar `s` to the class of a cycle `z` exactly when
-`algebraMap s - z` is a boundary `(0, D r)`. -/
+/-- The unit morphism sends the class of a scalar {lean}`s` to the class of a cycle {lean}`z`
+exactly when $`\operatorname{algebraMap}(s) - z` is a boundary $`(0, D(r))`. -/
 private theorem cohomologyMap_unitHom_mk_eq_iff (s : S)
     (z : D.isDGAlgebra_trivSqZeroExtDifferential.cycles) :
     D.isDGAlgebra_trivSqZeroExtDifferential.unitHom.cohomologyMap
@@ -119,9 +124,10 @@ private theorem cohomologyMap_unitHom_mk_eq_iff (s : S)
     DGAlgHom.cyclesMap_apply_coe, IsDGAlgebra.unitHom_apply, algebraMap_eq_inl']
   exact ⟨fun ⟨y, hy⟩ ↦ ⟨y.fst, hy⟩, fun ⟨r, hr⟩ ↦ ⟨inl r, hr⟩⟩
 
-/-- The unit `S → R ⊕ M` of the differential graded algebra of a derivation `D : R → M` is a
-quasi-isomorphism exactly when `S → R` is injective, every `r` with `D r = 0` is a scalar, and `D`
-is surjective: the cohomology of `R ⊕ M` is `ker D` in degree `0` and `coker D` in degree `1`. -/
+/-- The unit $`S \to R \oplus M` of the differential graded algebra of a derivation $`D : R \to M`
+is a quasi-isomorphism exactly when $`S \to R` is injective, every $`r` with $`D(r) = 0` is a
+scalar, and {lean}`D` is surjective: the cohomology of $`R \oplus M` is $`\ker D` in degree $`0` and
+$`\operatorname{coker}(D)` in degree $`1`. -/
 theorem trivSqZeroExtUnitHom_cohomologyMap_bijective_iff :
     Function.Bijective D.isDGAlgebra_trivSqZeroExtDifferential.unitHom.cohomologyMap ↔
       Function.Injective (algebraMap S R) ∧ (∀ r, D r = 0 → ∃ s, algebraMap S R s = r) ∧
@@ -164,9 +170,9 @@ theorem trivSqZeroExtUnitHom_cohomologyMap_bijective_iff :
       refine ⟨_, (D.cohomologyMap_unitHom_mk_eq_iff s z).mpr ⟨-r, TrivSqZeroExt.ext ?_ ?_⟩⟩ <;>
         simp [hs, hr]
 
-/-- An augmentation of the differential graded algebra `R ⊕ M` of a derivation `D : R → M` is a
-quasi-isomorphism exactly when `S → R` is injective, every `r` with `D r = 0` is a scalar, and `D`
-is surjective. -/
+/-- An augmentation of the differential graded algebra $`R \oplus M` of a derivation $`D : R \to M`
+is a quasi-isomorphism exactly when $`S \to R` is injective, every $`r` with $`D(r) = 0` is a
+scalar, and {lean}`D` is surjective. -/
 theorem trivSqZeroExtAugmentation_cohomologyMap_bijective_iff (φ : R →ₐ[S] S) :
     Function.Bijective (D.trivSqZeroExtAugmentation φ).cohomologyMap ↔
       Function.Injective (algebraMap S R) ∧ (∀ r, D r = 0 → ∃ s, algebraMap S R s = r) ∧

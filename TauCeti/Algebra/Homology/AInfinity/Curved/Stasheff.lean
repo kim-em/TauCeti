@@ -8,71 +8,77 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Stasheff
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curved Stasheff identities
 
-A curved `A∞` algebra has operations `mₙ : A^{⊗ n} ⟶ A` of degree `2 - n` for every `n ≥ 0`,
-including a nullary operation, the *curvature* `m₀ ∈ A²`. Its Stasheff identities are those of
-`TauCeti/Algebra/Homology/AInfinity/Stasheff.lean` with the inner arity `s = 0` allowed: for every
-`n ≥ 0`,
+A curved $`A_\infty` algebra has operations $`m_n : A^{\otimes n} \longrightarrow A` of degree
+$`2 - n` for every $`n \ge 0`, including a nullary operation, the _curvature_ $`m_0 \in A^2`. Its
+Stasheff identities are those of {module}`TauCeti.Algebra.Homology.AInfinity.Stasheff` with the
+inner arity $`s = 0` allowed: for every $`n \ge 0`,
 
-```text
+```
 ∑_{n = r + s + t, s ≥ 0} (-1) ^ (r + s * t) m_{r + 1 + t} (1^{⊗ r} ⊗ m_s ⊗ 1^{⊗ t}) = 0.  (CSIₙ)
 ```
 
-The term with `s = 0` inserts the curvature between the `r`-th and `(r + 1)`-th inputs, with the
-sign `(-1) ^ r`, because the curvature has even degree. The identity in arity zero is
-`m₁(m₀) = 0`, and the identity in arity one is
+The term with $`s = 0` inserts the curvature between the $`r`-th and $`(r + 1)`-th inputs, with the
+sign $`(-1)^r`, because the curvature has even degree. The identity in arity zero is
+$`m_1(m_0) = 0`, and the identity in arity one is
 
-```text
+```
 m₁(m₁(a)) + m₂(m₀, a) - m₂(a, m₀) = 0,
 ```
 
-so `m₁` squares to the commutator with the curvature in the right-module convention. The
-identities of arity `n` involving the curvature have outer arity `n + 1`, so they disappear when
-`m₀ = 0`, recovering the uncurved Stasheff identities, and also when `m_{n + 1} = 0`.
+so $`m_1` squares to the commutator with the curvature in the right-module convention. The
+identities of arity $`n` involving the curvature have outer arity $`n + 1`, so they disappear when
+$`m_0 = 0`, recovering the uncurved Stasheff identities, and also when $`m_{n + 1} = 0`.
 
-Each term is the existing `TauCeti.AInfinity.stasheffTerm` at inner arity `s = 0`, and the sign
-comparison `TauCeti.AInfinity.suspendedStasheffTerm_eq_smul` with the suspended encoding holds for
-every inner arity. So the curved identities are equivalently stated in the suspended (bar)
+Each term is the existing {name}`TauCeti.AInfinity.stasheffTerm` at inner arity $`s = 0`, and the
+sign comparison {name}`TauCeti.AInfinity.suspendedStasheffTerm_eq_smul` with the suspended encoding
+holds for every inner arity. So the curved identities are equivalently stated in the suspended (bar)
 encoding, where no structural coefficient appears.
 
 ## Main definitions
 
-* `TauCeti.AInfinity.curvedStasheffSum`: the left-hand side of `(CSIₙ)`.
-* `TauCeti.AInfinity.curvatureInsertionSum`: the curvature insertions
-  `(-1) ^ r m_{n + 1}(x₀, …, x_{r - 1}, c r, x_r, …, x_{n - 1})` of a family `c` of elements that
-  may depend on the position, as in an `A∞` category, where each object has its own curvature.
-* `TauCeti.AInfinity.curvedSuspendedStasheffSum`: the same sum in the suspended encoding.
+* {forward}`TauCeti.AInfinity.curvedStasheffSum`: the left-hand side of $`(\mathrm{CSI}_n)`.
+* {forward}`TauCeti.AInfinity.curvatureInsertionSum`: the curvature insertions
+  $`(-1)^r m_{n + 1}(x_0, \ldots, x_{r - 1}, c r, x_r, \ldots, x_{n - 1})` of a family $`c` of
+  elements that may depend on the position, as in an $`A_\infty` category, where each object has its
+  own curvature.
+* {forward}`TauCeti.AInfinity.curvedSuspendedStasheffSum`: the same sum in the suspended encoding.
 
 ## Main results
 
-* `TauCeti.AInfinity.curvedStasheffSum_eq_stasheffSum_add`: the curved sum is the uncurved sum
-  plus the curvature insertions `(-1) ^ r m_{n + 1}(x₀, …, x_{r - 1}, m₀, x_r, …, x_{n - 1})`,
-  which are `TauCeti.AInfinity.curvatureInsertionSum` of the constant family `m₀`
-  (`TauCeti.AInfinity.sum_stasheffTerm_inner_zero`).
-* `TauCeti.AInfinity.stasheffSum_congr_of_pos`: the uncurved Stasheff sum does not read the
+* {forward}`TauCeti.AInfinity.curvedStasheffSum_eq_stasheffSum_add`: the curved sum is the uncurved
+  sum plus the curvature insertions
+  $`(-1)^r m_{n + 1}(x_0, \ldots, x_{r - 1}, m_0, x_r, \ldots, x_{n - 1})`, which are
+  {forward}`TauCeti.AInfinity.curvatureInsertionSum` of the constant family $`m_0`
+  ({forward}`TauCeti.AInfinity.sum_stasheffTerm_inner_zero`).
+* {forward}`TauCeti.AInfinity.stasheffSum_congr_of_pos`: the uncurved Stasheff sum does not read the
   nullary operation.
-* `TauCeti.AInfinity.curvedStasheffSum_eq_stasheffSum_of_m_zero_eq_zero` and
-  `TauCeti.AInfinity.curvedStasheffSum_eq_stasheffSum_of_m_succ_eq_zero`: the curved sum is the
-  uncurved one when the curvature vanishes, or when the operation of arity `n + 1` vanishes.
-* `TauCeti.AInfinity.curvedStasheffSum_zero` and `TauCeti.AInfinity.curvedStasheffSum_one`: the
-  identities in arities zero and one, written out, and
-  `TauCeti.AInfinity.curvatureInsertionSum_zero` and `TauCeti.AInfinity.curvatureInsertionSum_one`:
-  the curvature insertions in arities zero and one.
-* `TauCeti.AInfinity.curvedSuspendedStasheffSum_eq_suspendedStasheffSum_add`: the same
+* {forward}`TauCeti.AInfinity.curvedStasheffSum_eq_stasheffSum_of_m_zero_eq_zero` and
+  {forward}`TauCeti.AInfinity.curvedStasheffSum_eq_stasheffSum_of_m_succ_eq_zero`: the curved sum is
+  the uncurved one when the curvature vanishes, or when the operation of arity $`n + 1` vanishes.
+* {forward}`TauCeti.AInfinity.curvedStasheffSum_zero` and
+  {forward}`TauCeti.AInfinity.curvedStasheffSum_one`: the identities in arities zero and one,
+  written out, and {forward}`TauCeti.AInfinity.curvatureInsertionSum_zero` and
+  {forward}`TauCeti.AInfinity.curvatureInsertionSum_one`: the curvature insertions in arities zero
+  and one.
+* {forward}`TauCeti.AInfinity.curvedSuspendedStasheffSum_eq_suspendedStasheffSum_add`: the same
   decomposition in the suspended encoding.
-* `TauCeti.AInfinity.curvedSuspendedStasheffSum_eq_zero_iff`: the suspended curved identity holds
-  exactly when the unsuspended one does.
+* {forward}`TauCeti.AInfinity.curvedSuspendedStasheffSum_eq_zero_iff`: the suspended curved identity
+  holds exactly when the unsuspended one does.
 
 ## References
 
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
   obstruction, Part I*, AMS/IP Studies in Advanced Mathematics 46.1, 2009, Section 3.2, for curved
-  (filtered) `A∞` algebras.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the coefficient
-  `(-1) ^ (r + s * t)`.
+  (filtered) $`A_\infty` algebras.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the coefficient
+  $`(-1)^{r + s \cdot t}`.
 -/
 
 public section
@@ -90,8 +96,8 @@ section CurvedStasheff
 variable [Ring R] [AddCommMonoid A] [Module R A]
 variable (m : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) A) (d : ℕ → ℤ) (x : ℕ → A)
 
-/-- The term of a Stasheff identity with inner arity zero inserts the curvature `m₀` at position
-`p`, with the sign `(-1) ^ p`. -/
+/-- The term of a Stasheff identity with inner arity zero inserts the curvature $`m_0` at position
+{lean}`p`, with the sign $`(-1)^p`. -/
 theorem stasheffTerm_inner_zero (p t : ℕ) :
     stasheffTerm m d x p 0 t =
       negOnePowCast R (p : ℤ) • evalNat (m (p + 1 + t)) (replaceBlock x p 0 (m 0 ![])) := by
@@ -100,9 +106,9 @@ theorem stasheffTerm_inner_zero (p t : ℕ) :
     exact congrArg (m 0) (funext fun i ↦ i.elim0)
   rw [stasheffTerm_of_even m d x Even.zero, h₀]
 
-/-- The left-hand side `(CSIₙ)` of the arity-`n` curved Stasheff identity: the sum of
-`TauCeti.AInfinity.stasheffTerm` over all decompositions `n = p + s + t`, including the inner
-arity `s = 0`. -/
+/-- The left-hand side $`(\mathrm{CSI}_n)` of the arity-{lean}`n` curved Stasheff identity: the sum
+of {name}`TauCeti.AInfinity.stasheffTerm` over all decompositions $`n = p + s + t`, including the
+inner arity $`s = 0`. -/
 def curvedStasheffSum (n : ℕ) : A :=
   ∑ p ∈ Finset.range (n + 1), ∑ s ∈ Finset.range (n - p + 1), stasheffTerm m d x p s (n - p - s)
 
@@ -111,7 +117,7 @@ theorem curvedStasheffSum_def (n : ℕ) : curvedStasheffSum m d x n =
     ∑ p ∈ Finset.range (n + 1),
       ∑ s ∈ Finset.range (n - p + 1), stasheffTerm m d x p s (n - p - s) := (rfl)
 
-/-- **The curved Stasheff sum is the uncurved one plus the curvature insertions.** -/
+/-- *The curved Stasheff sum is the uncurved one plus the curvature insertions.* -/
 theorem curvedStasheffSum_eq_stasheffSum_add (n : ℕ) :
     curvedStasheffSum m d x n =
       stasheffSum m d x n + ∑ p ∈ Finset.range (n + 1), stasheffTerm m d x p 0 (n - p) := by
@@ -120,12 +126,13 @@ theorem curvedStasheffSum_eq_stasheffSum_add (n : ℕ) :
   rw [Nat.range_succ_eq_Icc_zero, ← Finset.insert_Icc_add_one_left_eq_Icc (Nat.zero_le _),
     Finset.sum_insert (by simp), add_comm, Nat.sub_zero, zero_add]
 
-/-- The **curvature insertions** of arity `n`: the sum over the positions `p ≤ n` of
-`(-1) ^ p m_{n + 1}(x₀, …, x_{p - 1}, c p, x_p, …, x_{n - 1})`, where the inserted element `c p`
-may depend on the position. With `c p = m₀` for every `p` these are the terms of inner arity zero
-of the curved Stasheff identity (`TauCeti.AInfinity.sum_stasheffTerm_inner_zero`). In an `A∞`
-category, the curvature inserted at position `p` is that of the object between the inputs
-`x_{p - 1}` and `x_p`. -/
+/-- The *curvature insertions* of arity {lean}`n`: the sum over the positions $`p \le n` of
+$`(-1)^p m_{n + 1}(x_0, \ldots, x_{p - 1}, c p, x_p, \ldots, x_{n - 1})`, where the inserted element
+$`c(p)` may depend on the position. With $`c p = m_0` for every $`p` these are the terms of inner
+arity zero of the curved Stasheff identity
+({forward}`TauCeti.AInfinity.sum_stasheffTerm_inner_zero`). In an $`A_\infty` category, the
+curvature inserted at position $`p` is that of the object between the inputs $`x_{p - 1}` and
+$`x_p`. -/
 def curvatureInsertionSum (c : ℕ → A) (n : ℕ) : A :=
   ∑ p ∈ Finset.range (n + 1),
     negOnePowCast R (p : ℤ) • evalNat (m (n + 1)) (replaceBlock x p 0 (c p))
@@ -136,7 +143,7 @@ theorem curvatureInsertionSum_def (c : ℕ → A) (n : ℕ) : curvatureInsertion
       negOnePowCast R (p : ℤ) • evalNat (m (n + 1)) (replaceBlock x p 0 (c p)) := (rfl)
 
 /-- The terms of inner arity zero of the curved Stasheff identity are the curvature insertions of
-the constant family `m₀`. -/
+the constant family $`m_0`. -/
 theorem sum_stasheffTerm_inner_zero (n : ℕ) :
     ∑ p ∈ Finset.range (n + 1), stasheffTerm m d x p 0 (n - p) =
       curvatureInsertionSum m x (fun _ ↦ m 0 ![]) n := by
@@ -173,14 +180,15 @@ theorem stasheffSum_congr_of_pos
   rw [Finset.mem_Icc] at hs
   rw [stasheffTerm_def, stasheffTerm_def, h s (by omega), h (p + 1 + (n - p - s)) (by omega)]
 
-/-- The curvature insertions of arity `n` only read the operation of arity `n + 1`. -/
+/-- The curvature insertions of arity {lean}`n` only read the operation of arity $`n + 1`. -/
 theorem curvatureInsertionSum_congr
     {m' : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) A} {n : ℕ}
     (h : m (n + 1) = m' (n + 1)) (c : ℕ → A) :
     curvatureInsertionSum m x c n = curvatureInsertionSum m' x c n := by
   rw [curvatureInsertionSum_def, curvatureInsertionSum_def, h]
 
-/-- The arity-`n` curved Stasheff sum only reads the first `n` supplied degrees and inputs. -/
+/-- The arity-{lean}`n` curved Stasheff sum only reads the first {lean}`n` supplied degrees and
+inputs. -/
 theorem curvedStasheffSum_congr {e : ℕ → ℤ} {y : ℕ → A} (n : ℕ)
     (hd : ∀ i < n, d i = e i) (hx : ∀ i < n, x i = y i) :
     curvedStasheffSum m d x n = curvedStasheffSum m e y n := by
@@ -189,14 +197,14 @@ theorem curvedStasheffSum_congr {e : ℕ → ℤ} {y : ℕ → A} (n : ℕ)
   rw [Finset.mem_range] at hp hs
   exact stasheffTerm_congr m d x _ _ _ (fun i hi ↦ hd i (by omega)) fun i hi ↦ hx i (by omega)
 
-/-- **Without curvature the curved Stasheff sum is the uncurved one.** -/
+/-- *Without curvature the curved Stasheff sum is the uncurved one.* -/
 theorem curvedStasheffSum_eq_stasheffSum_of_m_zero_eq_zero (h : m 0 = 0) (n : ℕ) :
     curvedStasheffSum m d x n = stasheffSum m d x n := by
   rw [curvedStasheffSum_eq_stasheffSum_add,
     Finset.sum_eq_zero fun p _ ↦ stasheffTerm_eq_zero_of_inner_eq_zero m d x h, add_zero]
 
-/-- The curvature insertions of arity `n` have outer arity `n + 1`, so they disappear when that
-operation vanishes. -/
+/-- The curvature insertions of arity {lean}`n` have outer arity $`n + 1`, so they disappear when
+that operation vanishes. -/
 theorem curvedStasheffSum_eq_stasheffSum_of_m_succ_eq_zero {n : ℕ} (h : m (n + 1) = 0) :
     curvedStasheffSum m d x n = stasheffSum m d x n := by
   rw [curvedStasheffSum_eq_stasheffSum_add, Finset.sum_eq_zero fun p hp ↦ ?_, add_zero]
@@ -204,12 +212,12 @@ theorem curvedStasheffSum_eq_stasheffSum_of_m_succ_eq_zero {n : ℕ} (h : m (n +
   rw [Finset.mem_range] at hp
   rwa [show p + 1 + (n - p) = n + 1 by omega]
 
-/-- **The arity-zero curved identity** is `m₁(m₀) = 0`. -/
+/-- *The arity-zero curved identity* is $`m_1(m_0) = 0`. -/
 @[simp]
 theorem curvedStasheffSum_zero : curvedStasheffSum m d x 0 = m 1 ![m 0 ![]] := by
   simp [curvedStasheffSum_eq_stasheffSum_add, stasheffTerm_inner_zero]
 
-/-- **Naturality of the curved Stasheff sums.** A linear map which intertwines two families of
+/-- *Naturality of the curved Stasheff sums.* A linear map which intertwines two families of
 operations, including their curvatures, intertwines their curved Stasheff sums. -/
 theorem map_curvedStasheffSum {B : Type*} [AddCommMonoid B] [Module R B] (f : A →ₗ[R] B)
     (m' : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ B) B)
@@ -218,8 +226,8 @@ theorem map_curvedStasheffSum {B : Type*} [AddCommMonoid B] [Module R B] (f : A 
   simp only [curvedStasheffSum_def, stasheffTerm_def, _root_.map_sum, map_smul, evalNat_def, hf,
     apply_replaceBlock f]
 
-/-- **Naturality of the curvature insertions.** A linear map which intertwines two families of
-operations sends the curvature insertions of a family `c` to those of its image. -/
+/-- *Naturality of the curvature insertions.* A linear map which intertwines two families of
+operations sends the curvature insertions of a family {lean}`c` to those of its image. -/
 theorem map_curvatureInsertionSum {B : Type*} [AddCommMonoid B] [Module R B] (f : A →ₗ[R] B)
     (m' : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ B) B)
     (hf : ∀ (k : ℕ) (y : Fin k → A), f (m k y) = m' k fun i ↦ f (y i)) (c : ℕ → A) (n : ℕ) :
@@ -235,13 +243,13 @@ section CurvedStasheffGroup
 variable [Ring R] [AddCommGroup A] [Module R A]
 variable (m : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) A) (d : ℕ → ℤ) (x : ℕ → A)
 
-/-- **The arity-one curved identity** is `m₁(m₁(a)) + m₂(m₀, a) - m₂(a, m₀)`. -/
+/-- *The arity-one curved identity* is $`m_1(m_1(a)) + m_2(m_0, a) - m_2(a, m_0)`. -/
 theorem curvedStasheffSum_one :
     curvedStasheffSum m d x 1 = m 1 ![m 1 ![x 0]] + m 2 ![m 0 ![], x 0] - m 2 ![x 0, m 0 ![]] := by
   simp [curvedStasheffSum_eq_stasheffSum_add, stasheffSum_one, stasheffTerm_inner_zero,
     Finset.sum_range_succ, sub_eq_add_neg, add_assoc]
 
-/-- The curvature insertions of arity one are `m₂(c₀, x₀) - m₂(x₀, c₁)`. -/
+/-- The curvature insertions of arity one are $`m_2(c_0, x_0) - m_2(x_0, c_1)`. -/
 theorem curvatureInsertionSum_one (c : ℕ → A) :
     curvatureInsertionSum m x c 1 = m 2 ![c 0, x 0] - m 2 ![x 0, c 1] := by
   rw [curvatureInsertionSum_def, Finset.sum_range_succ, Finset.sum_range_one, evalNat_def,
@@ -265,9 +273,9 @@ section CurvedSuspendedStasheff
 variable [CommRing R] [AddCommMonoid A] [Module R A]
 variable (m : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) A) (d : ℕ → ℤ) (x : ℕ → A)
 
-/-- The left-hand side of the arity-`n` curved Stasheff identity in the suspended encoding: the sum
-of `TauCeti.AInfinity.suspendedStasheffTerm` over all decompositions `n = p + s + t`, including the
-inner arity `s = 0`, with no structural coefficient. -/
+/-- The left-hand side of the arity-{lean}`n` curved Stasheff identity in the suspended encoding:
+the sum of {name}`TauCeti.AInfinity.suspendedStasheffTerm` over all decompositions $`n = p + s + t`,
+including the inner arity $`s = 0`, with no structural coefficient. -/
 def curvedSuspendedStasheffSum (n : ℕ) : A :=
   ∑ p ∈ Finset.range (n + 1),
     ∑ s ∈ Finset.range (n - p + 1), suspendedStasheffTerm m d x p s (n - p - s)
@@ -277,8 +285,8 @@ theorem curvedSuspendedStasheffSum_def (n : ℕ) : curvedSuspendedStasheffSum m 
     ∑ p ∈ Finset.range (n + 1),
       ∑ s ∈ Finset.range (n - p + 1), suspendedStasheffTerm m d x p s (n - p - s) := (rfl)
 
-/-- **The suspended curved Stasheff sum is the suspended uncurved one plus the suspended curvature
-insertions**, its terms of inner arity zero. -/
+/-- *The suspended curved Stasheff sum is the suspended uncurved one plus the suspended curvature
+insertions*, its terms of inner arity zero. -/
 theorem curvedSuspendedStasheffSum_eq_suspendedStasheffSum_add (n : ℕ) :
     curvedSuspendedStasheffSum m d x n =
       suspendedStasheffSum m d x n +
@@ -288,7 +296,7 @@ theorem curvedSuspendedStasheffSum_eq_suspendedStasheffSum_add (n : ℕ) :
   rw [Nat.range_succ_eq_Icc_zero, ← Finset.insert_Icc_add_one_left_eq_Icc (Nat.zero_le _),
     Finset.sum_insert (by simp), add_comm, Nat.sub_zero, zero_add]
 
-/-- **The suspended and unsuspended curved Stasheff sums agree up to a global sign**, the
+/-- *The suspended and unsuspended curved Stasheff sums agree up to a global sign*, the
 suspension sign of the whole arity. -/
 @[simp]
 theorem curvedSuspendedStasheffSum_eq_smul (n : ℕ) :
@@ -301,7 +309,7 @@ theorem curvedSuspendedStasheffSum_eq_smul (n : ℕ) :
   rw [Finset.mem_range] at hp hs
   rw [suspendedStasheffTerm_eq_smul, show p + s + (n - p - s) = n by omega]
 
-/-- **The suspended curved Stasheff identity holds exactly when the unsuspended one does.** -/
+/-- *The suspended curved Stasheff identity holds exactly when the unsuspended one does.* -/
 theorem curvedSuspendedStasheffSum_eq_zero_iff (n : ℕ) :
     curvedSuspendedStasheffSum m d x n = 0 ↔ curvedStasheffSum m d x n = 0 := by
   rw [curvedSuspendedStasheffSum_eq_smul, negOnePowCast_smul_eq_zero_iff]

@@ -9,41 +9,46 @@ public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import TauCeti.Algebra.Homology.EssentiallySmall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-injective replacements in the derived category
 
-Let `C` be an abelian category. A K-injective replacement of a cochain complex `K` is a
-quasi-isomorphism `K ⟶ I` into a K-injective complex. Such replacements are unique up to
-homotopy equivalence (`CochainComplex.IsKInjective.exists_homotopyEquiv`), and the comparison
-map is unique up to homotopy (`CochainComplex.IsKInjective.nonempty_homotopy_of_comp`).
+Let $`C` be an abelian category. A K-injective replacement of a cochain complex $`K` is a
+quasi-isomorphism $`K \longrightarrow I` into a K-injective complex. Such replacements are unique up
+to homotopy equivalence ({forward}`CochainComplex.IsKInjective.exists_homotopyEquiv`), and the
+comparison map is unique up to homotopy
+({forward}`CochainComplex.IsKInjective.nonempty_homotopy_of_comp`).
 
 When every complex, bounded or not, has a K-injective replacement
-(`TauCeti.HasKInjectiveResolutions`), the replacements assemble into a functor
-`TauCeti.kInjectiveReplacement C : DerivedCategory C ⥤ HomotopyCategory C (.up ℤ)`. It is right
-adjoint to the localization functor `DerivedCategory.Qh`
-(`TauCeti.kInjectiveReplacementAdjunction`) and fully faithful, its values are K-injective, its
-essential image consists exactly of the K-injective complexes, and the unit `K ⟶ I(K)` of the
-adjunction is a quasi-isomorphism, natural in `K` up to homotopy. As a right adjoint of the
-triangulated functor `DerivedCategory.Qh`, it commutes with shifts and is triangulated. Thus
-morphisms into an object of the derived category are computed as homotopy classes of chain maps
-into its replacement, which is how unbounded right derived functors and derived `Hom` are
-constructed.
+({forward}`TauCeti.HasKInjectiveResolutions`), the replacements assemble into a functor
+{forward}`TauCeti.kInjectiveReplacement` $`C` from {name}`DerivedCategory` $`C` to
+{name}`HomotopyCategory` $`C` for the shape {lean}`ComplexShape.up ℤ`. It is right adjoint to the
+localization functor {name}`DerivedCategory.Qh` ({forward}`TauCeti.kInjectiveReplacementAdjunction`)
+and fully faithful, its values are K-injective, its essential image consists exactly of the
+K-injective complexes, and the unit $`K \longrightarrow I(K)` of the adjunction is a
+quasi-isomorphism, natural in $`K` up to homotopy. As a right adjoint of the triangulated functor
+{name}`DerivedCategory.Qh`, it commutes with shifts and is triangulated. Thus morphisms into an
+object of the derived category are computed as homotopy classes of chain maps into its replacement,
+which is how unbounded right derived functors and derived $`\operatorname{Hom}` are constructed.
 
-Since K-injective replacement is faithful, local smallness of `C` implies local smallness of
-any choice of its derived category (`DerivedCategory.locallySmall_of_hasKInjectiveResolutions`).
-The smallness universe can be smaller than the morphism universe of that choice.
+Since K-injective replacement is faithful, local smallness of $`C` implies local smallness of any
+choice of its derived category
+({forward}`DerivedCategory.locallySmall_of_hasKInjectiveResolutions`). The smallness universe can be
+smaller than the morphism universe of that choice.
 
-The adjunction is built from Mathlib's `CochainComplex.IsKInjective.Qh_map_bijective`: maps in
+The adjunction is built from Mathlib's {name}`CochainComplex.IsKInjective.Qh_map_bijective`: maps in
 the homotopy category into a K-injective complex are the maps in the derived category. In terms of
 chain maps, every map in the derived category into a K-injective complex comes from a chain map
-(`CochainComplex.IsKInjective.Q_map_surjective`), and a chain map into a K-injective complex
-vanishes in the derived category exactly when it is null-homotopic
-(`CochainComplex.IsKInjective.Q_map_eq_zero_iff`).
+({forward}`CochainComplex.IsKInjective.Q_map_surjective`), and a chain map into a K-injective
+complex vanishes in the derived category exactly when it is null-homotopic
+({forward}`CochainComplex.IsKInjective.Q_map_eq_zero_iff`).
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154,
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154,
   §1.
 -/
 
@@ -81,9 +86,10 @@ theorem nonempty_homotopy_of_comp {K K' I : CochainComplex C ℤ} [I.IsKInjectiv
   rw [← cancel_epi (Qh.map ((HomotopyCategory.quotient _ _).map f))]
   simp only [← Functor.map_comp, HomotopyCategory.eq_of_homotopy _ _ h]
 
-/-- K-injective replacements are unique up to homotopy equivalence: if `f₁ : K ⟶ I₁` and
-`f₂ : K ⟶ I₂` are quasi-isomorphisms into K-injective complexes, there is a homotopy equivalence
-`I₁ ≃ I₂` whose composition with `f₁` is homotopic to `f₂`. -/
+/-- K-injective replacements are unique up to homotopy equivalence: if
+$`f_1 : K \longrightarrow I_1` and $`f_2 : K \longrightarrow I_2` are quasi-isomorphisms into
+K-injective complexes, there is a homotopy equivalence $`I_1 \simeq I_2` whose composition with
+{lean}`f₁` is homotopic to {lean}`f₂`. -/
 theorem exists_homotopyEquiv {K I₁ I₂ : CochainComplex C ℤ} [I₁.IsKInjective] [I₂.IsKInjective]
     (f₁ : K ⟶ I₁) (f₂ : K ⟶ I₂) [QuasiIso f₁] [QuasiIso f₂] :
     ∃ e : HomotopyEquiv I₁ I₂, Nonempty (Homotopy (f₁ ≫ e.hom) f₂) := by
@@ -143,7 +149,7 @@ variable [HasKInjectiveResolutions C] [HasDerivedCategory.{w} C]
 
 namespace KInjectiveReplacement
 
-/-- The chosen K-injective replacement of a complex representing an object of `D(C)`. -/
+/-- The chosen K-injective replacement of a complex representing an object of $`D(C)`. -/
 private def complex (X : DerivedCategory C) : CochainComplex C ℤ :=
   (HasKInjectiveResolutions.exists_quasiIso_isKInjective (Q.objPreimage X)).choose
 
@@ -164,7 +170,8 @@ private def iso (X : DerivedCategory C) :
     Qh.obj ((HomotopyCategory.quotient _ _).obj (complex X)) ≅ X :=
   (quotientCompQhIso C).app _ ≪≫ (asIso (Q.map (ι X))).symm ≪≫ Q.objObjPreimageIso X
 
-/-- Maps in the derived category into `X` are homotopy classes of maps into its replacement. -/
+/-- Maps in the derived category into {lean}`X` are homotopy classes of maps into its replacement.
+-/
 private def homEquiv (Y : HomotopyCategory C (.up ℤ)) (X : DerivedCategory C) :
     (Qh.obj Y ⟶ X) ≃ (Y ⟶ (HomotopyCategory.quotient _ _).obj (complex X)) :=
   ((Iso.refl _).homCongr (iso X).symm).trans
@@ -192,7 +199,7 @@ end KInjectiveReplacement
 open KInjectiveReplacement
 
 variable (C) in
-/-- The K-injective replacement functor `D(C) ⥤ K(C)`. It sends an object of the derived category
+/-- The K-injective replacement functor $`D(C) \to K(C)`. It sends an object of the derived category
 to a K-injective complex representing it, viewed in the homotopy category. On morphisms it uses
 that maps in the derived category into a K-injective complex are homotopy classes of chain
 maps. -/
@@ -201,11 +208,12 @@ def kInjectiveReplacement : DerivedCategory C ⥤ HomotopyCategory C (.up ℤ) :
 
 variable (C) in
 /-- The K-injective replacement functor is right adjoint to the localization functor
-`DerivedCategory.Qh : K(C) ⥤ D(C)`. -/
+{name}`DerivedCategory.Qh` $`: K(C) \to D(C)`. -/
 def kInjectiveReplacementAdjunction : Qh ⊣ kInjectiveReplacement C :=
   Adjunction.adjunctionOfEquivRight homEquiv homEquiv_naturality
 
-/-- The K-injective replacement functor sends `X` to its chosen replacement `complex X`. -/
+/-- The K-injective replacement functor sends {lean}`X` to its chosen replacement {lean}`complex X`.
+-/
 private theorem kInjectiveReplacement_obj (X : DerivedCategory C) :
     (kInjectiveReplacement C).obj X = (HomotopyCategory.quotient _ _).obj (complex X) :=
   rfl
@@ -238,14 +246,14 @@ instance : (kInjectiveReplacement C).Full :=
 instance : (kInjectiveReplacement C).Faithful :=
   (fullyFaithfulKInjectiveReplacement C).faithful
 
-/-- The unit `K ⟶ I(K)` of the adjunction, from a complex to the K-injective replacement of its
-image in the derived category, is a quasi-isomorphism. -/
+/-- The unit $`K \longrightarrow I(K)` of the adjunction, from a complex to the K-injective
+replacement of its image in the derived category, is a quasi-isomorphism. -/
 theorem quasiIso_kInjectiveReplacementAdjunction_unit_app (K : HomotopyCategory C (.up ℤ)) :
     HomotopyCategory.quasiIso C _ ((kInjectiveReplacementAdjunction C).unit.app K) :=
   (isIso_Qh_map_iff _).1 inferInstance
 
-/-- A chain map `K ⟶ I(K)` representing the unit of the adjunction is a quasi-isomorphism of
-complexes into the K-injective replacement of `K`. -/
+/-- A chain map $`K \longrightarrow I(K)` representing the unit of the adjunction is a
+quasi-isomorphism of complexes into the K-injective replacement of {lean}`K`. -/
 theorem quasiIso_of_quotient_map_eq_kInjectiveReplacementAdjunction_unit_app
     {K : CochainComplex C ℤ}
     (f : K ⟶ ((kInjectiveReplacement C).obj (Qh.obj ((HomotopyCategory.quotient _ _).obj K))).as)
@@ -268,14 +276,16 @@ theorem mem_essImage_kInjectiveReplacement_iff (K : HomotopyCategory C (.up ℤ)
   rw [← hf]
   exact (HomotopyCategory.isoOfHomotopyEquiv e).isIso_hom
 
-/-- The unit `K ⟶ I(K)` of the adjunction is an isomorphism when `K` is already K-injective. -/
+/-- The unit $`K \longrightarrow I(K)` of the adjunction is an isomorphism when {lean}`K` is already
+K-injective. -/
 instance (K : HomotopyCategory C (.up ℤ)) [CochainComplex.IsKInjective K.as] :
     IsIso ((kInjectiveReplacementAdjunction C).unit.app K) :=
   (kInjectiveReplacementAdjunction C).isIso_unit_app_iff_mem_essImage.2
     ((mem_essImage_kInjectiveReplacement_iff K).2 inferInstance)
 
-/-- The K-injective replacement functor commutes with shifts: this is the structure induced by
-the adjunction `DerivedCategory.Qh ⊣ kInjectiveReplacement C` from that of `DerivedCategory.Qh`. -/
+/-- The K-injective replacement functor commutes with shifts: this is the structure induced by the
+adjunction {lean}`DerivedCategory.Qh ⊣ kInjectiveReplacement C` from that of
+{name}`DerivedCategory.Qh`. -/
 noncomputable instance : (kInjectiveReplacement C).CommShift ℤ :=
   (kInjectiveReplacementAdjunction C).rightAdjointCommShift ℤ
 

@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.HomComplex
 public import TauCeti.Algebra.Homology.DG.Module.Right.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition in curved differential graded right-module Hom complexes
 
 Homogeneous right-module cochains between curved differential graded right modules are the same
-cochains as in the uncurved case, so `TauCeti.dgRightModuleCochains.comp` and
-`TauCeti.dgRightModuleCochains.id` compose them and supply the identity cochain.  The curved Hom
-differential is the graded commutator with the module differentials, so it obeys the graded
+cochains as in the uncurved case, so {name}`TauCeti.dgRightModuleCochains.comp` and
+{name}`TauCeti.dgRightModuleCochains.id` compose them and supply the identity cochain. The curved
+Hom differential is the graded commutator with the module differentials, so it obeys the graded
 Leibniz rule
 
-`\delta(g \circ f) = \delta(g) \circ f + (-1)^p g \circ \delta(f)`
+$`\delta(g \circ f) = \delta(g) \circ f + (-1)^p g \circ \delta(f)`
 
-for `g` of degree `p`, and the identity cochain is closed.  Neither statement sees the curvature:
+for $`g` of degree $`p`, and the identity cochain is closed.  Neither statement sees the curvature:
 both are instances of the corresponding rules for the graded commutator.  They are the algebraic
 input for the differential graded category of curved right modules.
 
 ## Main results
 
-* `TauCeti.dgRightModuleCochains.curvedDifferential_comp`: the graded Leibniz rule for
+* {forward}`TauCeti.dgRightModuleCochains.curvedDifferential_comp`: the graded Leibniz rule for
   composition of cochains between curved modules.
-* `TauCeti.dgRightModuleCochains.curvedDifferential_id`: the identity cochain of a curved module
-  is closed.
+* {forward}`TauCeti.dgRightModuleCochains.curvedDifferential_id`: the identity cochain of a curved
+  module is closed.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
   correspondence*, Section 3.1.
-* B. Keller, *Deriving DG categories*, Section 2, for the uncurved Leibniz rule.
+* B. Keller, _Deriving DG categories_, Section 2, for the uncurved Leibniz rule.
 -/
 
 public section

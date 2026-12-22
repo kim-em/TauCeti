@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Cobar
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting cochains and the cobar universal property
 
-A twisting cochain from a noncounital DG coalgebra `C` to a (possibly nonunital) DG algebra `A`
-is a linear map `τ : C → A` of degree one satisfying
+A twisting cochain from a noncounital DG coalgebra $`C` to a (possibly nonunital) DG algebra $`A`
+is a linear map $`\tau : C \to A` of degree one satisfying
 
-`d_A τ + τ d_C + μ (τ ⊗ τ) Δ = 0`,
+$`d_A \tau + \tau d_C + \mu (\tau \otimes \tau) \Delta = 0`,
 
 where the tensor product of the two degree-one maps contributes the sign
-`(-1) ^ |c'|` on a coproduct term `c' ⊗ c''`. The equation makes sense over any
+$`(-1)^{|c'|}` on a coproduct term $`c' \otimes c''`. The equation makes sense over any
 commutative ring; it involves no division or infinite sum.
 
-When `A` is unital, the cobar universal property identifies these cochains with DG algebra maps
-`ΩC → A`. With the differential of `cobarDifferential`, the universal twisting cochain is **minus**
-the inclusion of desuspended generators. Thus a twisting cochain `τ` extends uniquely to
-the DG algebra map taking `s⁻¹ c` to `-τ c`. We prove the full chain-map equation on the
-tensor algebra, not just its restriction to generators, along with naturality in both the
-target DG algebra and the source coalgebra (`IsNonCounitalDGCoalgebra.cobarMap`). No
-conilpotence hypothesis is needed for this direction of the bar--cobar adjunction.
+When $`A` is unital, the cobar universal property identifies these cochains with DG algebra maps
+$`\Omega C \to A`. With the differential of
+{name (full := TauCeti.cobarDifferential)}`cobarDifferential`, the universal twisting cochain is
+*minus* the inclusion of desuspended generators. Thus a twisting cochain $`\tau` extends uniquely to
+the DG algebra map taking $`s^{-1} c` to $`-\tau c`. We prove the full chain-map equation on the
+tensor algebra, not just its restriction to generators, along with naturality in both the target DG
+algebra and the source coalgebra
+({forward (full := TauCeti.IsNonCounitalDGCoalgebra.cobarMap)}`IsNonCounitalDGCoalgebra.cobarMap`).
+No conilpotence hypothesis is needed for this direction of the bar--cobar adjunction.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Section 2.2, for twisting morphisms
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Section 2.2, for twisting morphisms
   and the cobar universal property (here written with cohomological degree-one cochains).
-* B. Keller, *A-infinity algebras, modules and functor categories*, Section 4.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Section 4.
 -/
 
 public section
@@ -158,7 +163,7 @@ theorem map_cobarDifferential_iff (φ : tensorAlgebraPiece (G.shift (-1)) →ₐ
   ⟨fun h _ ↦ h _, fun h _ ↦ hC.isDGAlgebra_cobarDifferential.map_d_eq_of_mem_adjoin hA φ
     (Set.forall_mem_range.mpr h) (adjoin_range_ι (R := R) (M := C) ▸ Algebra.mem_top)⟩
 
-/-- The unique graded algebra extension of `-τ` is a DG algebra map when `τ` is a twisting
+/-- The unique graded algebra extension of $`-\tau` is a DG algebra map when {lean}`τ` is a twisting
 cochain. -/
 noncomputable def cobarLift (τ : C →ₗ[R] A) (hτ : IsTwistingCochain G Δ dC 𝒜 dA τ) :
     DGAlgHom hC.isDGAlgebra_cobarDifferential hA where
@@ -213,9 +218,9 @@ theorem isTwistingCochain_restrict (φ : DGAlgHom hC.isDGAlgebra_cobarDifferenti
     simp only [LinearMap.neg_apply, LinearMap.comp_apply, LinearMap.coe_ofClass, map_neg]
     grind
 
-/-- The **cobar universal property**: DG algebra maps `ΩC → A` correspond bijectively to
-cohomological twisting cochains `C → A`. The forward map is negative restriction to
-desuspended generators, and the inverse is the tensor-algebra extension of `-τ`. -/
+/-- The *cobar universal property*: DG algebra maps $`\Omega C \to A` correspond bijectively to
+cohomological twisting cochains $`C \to A`. The forward map is negative restriction to
+desuspended generators, and the inverse is the tensor-algebra extension of $`-\tau`. -/
 noncomputable def cobarTwistingCochainEquiv :
     DGAlgHom hC.isDGAlgebra_cobarDifferential hA ≃
       {τ : C →ₗ[R] A // IsTwistingCochain G Δ dC 𝒜 dA τ} where
@@ -277,7 +282,7 @@ variable {D : Type uD} {E : Type uE} [AddCommGroup D] [Module R D] [AddCommGroup
   {GE : InternalGrading R E ℤ} {ΔE : E →ₗ[R] E ⊗[R] E} {dE : E →ₗ[R] E}
 
 /-- A degree-zero linear map intertwining coproducts and differentials induces a DG algebra
-morphism between cobar constructions, sending `ι x` to `ι (f x)`. -/
+morphism between cobar constructions, sending $`\iota x` to $`\iota(f(x))`. -/
 noncomputable def cobarMap (hD : IsNonCounitalDGCoalgebra GD ΔD dD)
     (hC : IsNonCounitalDGCoalgebra G Δ dC) (f : D →ₗ[R] C)
     (hf_hom : LinearMap.IsHomogeneous f GD.piece G.piece 0)
@@ -286,20 +291,20 @@ noncomputable def cobarMap (hD : IsNonCounitalDGCoalgebra GD ΔD dD)
   hD.cobarLift hC.isDGAlgebra_cobarDifferential ((-ι R) ∘ₗ f)
     (hC.isTwistingCochain_neg_ι.comap hf_hom hf_comul hf_d)
 
-/-- `cobarMap` sends a desuspended generator `ι x` to `ι (f x)`. -/
+/-- {name}`cobarMap` sends a desuspended generator $`\iota x` to {lean}`ι R (f x)`. -/
 @[simp] theorem cobarMap_ι (hD : IsNonCounitalDGCoalgebra GD ΔD dD)
     (hC : IsNonCounitalDGCoalgebra G Δ dC) (f : D →ₗ[R] C)
     (hf_hom : LinearMap.IsHomogeneous f GD.piece G.piece 0)
     (hf_comul : Δ ∘ₗ f = TensorProduct.map f f ∘ₗ ΔD) (hf_d : dC ∘ₗ f = f ∘ₗ dD) (x : D) :
     hD.cobarMap hC f hf_hom hf_comul hf_d (ι R x) = ι R (f x) := by simp [cobarMap]
 
-/-- The identity coalgebra morphism induces the identity DG algebra morphism on `ΩC`. -/
+/-- The identity coalgebra morphism induces the identity DG algebra morphism on $`\Omega C`. -/
 @[simp] theorem cobarMap_id :
     hC.cobarMap hC LinearMap.id (LinearMap.isHomogeneous_id _) (by simp) (by simp) =
       DGAlgHom.id hC.isDGAlgebra_cobarDifferential :=
   hC.cobarHom_ext _ fun _ ↦ by simp
 
-/-- `cobarMap` preserves composition of coalgebra morphisms. -/
+/-- {name}`cobarMap` preserves composition of coalgebra morphisms. -/
 @[simp] theorem cobarMap_comp_cobarMap (hE : IsNonCounitalDGCoalgebra GE ΔE dE)
     (hD : IsNonCounitalDGCoalgebra GD ΔD dD) (hC : IsNonCounitalDGCoalgebra G Δ dC)
     (f : D →ₗ[R] C) (hf_hom : LinearMap.IsHomogeneous f GD.piece G.piece 0)
@@ -313,7 +318,7 @@ noncomputable def cobarMap (hD : IsNonCounitalDGCoalgebra GD ΔD dD)
         (by rw [← LinearMap.comp_assoc, hf_d, LinearMap.comp_assoc, hg_d, LinearMap.comp_assoc]) :=
   hE.cobarHom_ext _ fun _ ↦ by simp
 
-/-- Extending a pulled-back twisting cochain factors through `cobarMap`. -/
+/-- Extending a pulled-back twisting cochain factors through {name}`cobarMap`. -/
 theorem cobarLift_comap (hD : IsNonCounitalDGCoalgebra GD ΔD dD) (τ : C →ₗ[R] A)
     (hτ : IsTwistingCochain G Δ dC 𝒜 dA τ) (f : D →ₗ[R] C)
     (hf_hom : LinearMap.IsHomogeneous f GD.piece G.piece 0)

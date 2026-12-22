@@ -7,49 +7,65 @@ module
 
 public import TauCeti.Algebra.Homology.Cube.Basic
 public import TauCeti.Data.Finset.Inversions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reordering the indices of a cube complex
 
-The signed totalization `CategoryTheory.Functor.cubeComplex` of a commutative cube
-`F : Finset ι ⥤ C` depends on the chosen linear order of `ι` through its edge signs
-`(-1) ^ #{b ∈ S | b < a}`. This file shows that the totalizations for two orders are isomorphic
-cochain complexes, the isomorphism acting on each vertex `S` by the sign of the permutation of `S`
-comparing the two orders.
+The signed totalization {name}`CategoryTheory.Functor.cubeComplex` of a commutative cube a functor
+$`F` from {name}`Finset` $`\iota` to $`C` depends on the chosen linear order of $`\iota` through its
+edge signs $`(-1)^{\#\{b \in S \mid b < a\}}`. This file shows that the totalizations for two orders
+are isomorphic cochain complexes, the isomorphism acting on each vertex $`S` by the sign of the
+permutation of $`S` comparing the two orders.
 
-More generally, let `e : ι ≃ κ` be an equivalence of finite linearly ordered types, not
-necessarily monotone, and let `G : Finset κ ⥤ C` be a cube with vertex isomorphisms
-`α S : F(S) ≅ G(e(S))` commuting with the edge maps. Then
-`CategoryTheory.Functor.cubeComplexReindexIso F e α hα : F.cubeComplex ≅ G.cubeComplex` acts on
-the vertex `F(S)` by `(-1) ^ #(S.inversions e) • α S`, where `S.inversions e` is the finite set of
-pairs `a < b` in `S` with `e b < e a`. Taking for `κ` a type synonym of `ι` with a second linear
-order and for `e` the identity map, or for `G` the cube `F` read through a permutation of its
-indices, gives the reordering isomorphism. In a cube of resolutions of a link diagram, `ι` is the
-ordered set of crossings and this is the change of crossing order.
+More generally, let $`e : \iota \simeq \kappa` be an equivalence of finite linearly ordered types,
+not necessarily monotone, and let a functor $`G` from {name}`Finset` $`\kappa` to $`C` be a cube
+with vertex isomorphisms $`\alpha S : F(S) \cong G(e(S))` commuting with the edge maps. Then the
+cochain isomorphism
+{forward (full := CategoryTheory.Functor.cubeComplexReindexIso)}`Functor.cubeComplexReindexIso`
+from the cube complex of $`F` to that of $`G`, built from $`F`, $`e`, $`\alpha` and a proof
+$`h_\alpha` of this compatibility, acts on the vertex $`F(S)` by
+$`(-1)^{\#\operatorname{inversions}(S, e)} \cdot \alpha S`, where
+{name}`Finset.inversions` of $`S` along $`e` is the finite set of pairs $`a < b` in $`S` with
+$`e(b) < e(a)`. Taking for $`\kappa` a type synonym of $`\iota` with a second linear order and for
+$`e` the identity map, or for $`G` the cube $`F` read through a permutation of its indices, gives
+the reordering isomorphism. In a cube of resolutions of a link diagram, $`\iota` is the ordered set
+of crossings and this is the change of crossing order.
 
 The isomorphism is the identity for the identity reindexing
-(`Functor.cubeComplexReindexIso_refl`) and is compatible with composition
-(`Functor.cubeComplexReindexIso_trans`), because inversion signs are multiplicative.
+({forward (full := CategoryTheory.Functor.cubeComplexReindexIso_refl)}`Functor.cubeComplexReindexIso_refl`)
+and is compatible with composition
+({forward (full := CategoryTheory.Functor.cubeComplexReindexIso_trans)}`Functor.cubeComplexReindexIso_trans`),
+because inversion signs are multiplicative.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.IsCubeReindexCompatible F G e α`: the vertex isomorphisms `α` commute
-  with the edge maps. It holds for the identity reindexing (`IsCubeReindexCompatible.refl`) and
-  is preserved by composition (`IsCubeReindexCompatible.trans`).
-* `CategoryTheory.Functor.cubeComplexReindexIso F e α hα`: the cochain isomorphism between the
-  cube complexes of two cubes related by a reindexing `e : ι ≃ κ`, characterised on vertices by
-  `Functor.ι_cubeComplexReindexIso_hom_f` and `Functor.ι_cubeComplexReindexIso_inv_f`.
+* {forward (full := CategoryTheory.Functor.IsCubeReindexCompatible)}`Functor.IsCubeReindexCompatible`
+  (for $`F`, $`G`, $`e` and $`\alpha`): the vertex isomorphisms $`\alpha`
+  commute with the edge maps. It holds for the identity reindexing
+  ({forward (full := CategoryTheory.Functor.IsCubeReindexCompatible.refl)}`IsCubeReindexCompatible.refl`)
+  and is preserved by composition
+  ({forward (full := CategoryTheory.Functor.IsCubeReindexCompatible.trans)}`IsCubeReindexCompatible.trans`).
+* {forward (full := CategoryTheory.Functor.cubeComplexReindexIso)}`Functor.cubeComplexReindexIso`
+  (for $`F`, $`e`, $`\alpha` and $`h_\alpha`): the cochain isomorphism between the cube
+  complexes of two cubes related by a reindexing $`e : \iota \simeq \kappa`, characterised on
+  vertices by
+  {forward (full := CategoryTheory.Functor.ι_cubeComplexReindexIso_hom_f)}`Functor.ι_cubeComplexReindexIso_hom_f`
+  and
+  {forward (full := CategoryTheory.Functor.ι_cubeComplexReindexIso_inv_f)}`Functor.ι_cubeComplexReindexIso_inv_f`.
 
 ## Main results
 
-* `Functor.cubeComplexReindexIso_refl`: the reindexing isomorphism along the identity is the
-  identity.
-* `Functor.cubeComplexReindexIso_trans`: the reindexing isomorphism along a composite is the
-  composite of the reindexing isomorphisms.
+* {forward (full := CategoryTheory.Functor.cubeComplexReindexIso_refl)}`Functor.cubeComplexReindexIso_refl`:
+  the reindexing isomorphism along the identity is the identity.
+* {forward (full := CategoryTheory.Functor.cubeComplexReindexIso_trans)}`Functor.cubeComplexReindexIso_trans`:
+  the reindexing isomorphism along a composite is the composite of the reindexing isomorphisms.
 
 ## References
 
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), §2.
 -/
 
@@ -66,8 +82,9 @@ namespace CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] {ι : Type w} [LinearOrder ι] {κ : Type w'} [LinearOrder κ]
   {μ : Type w''} [LinearOrder μ]
 
-/-- The vertex isomorphisms `α S : F(S) ≅ G(e(S))` of a reindexing `e : ι ≃ κ` commute with the
-edge maps `F(S) ⟶ F(S ∪ {a})` and `G(e(S)) ⟶ G(e(S) ∪ {e a})`. -/
+/-- The vertex isomorphisms $`\alpha S : F(S) \cong G(e(S))` of a reindexing
+$`e : \iota \simeq \kappa` commute with the edge maps $`F(S) \to F(S \cup \{a\})` and
+$`G(e(S)) \to G(e(S) \cup \{e(a)\})`. -/
 def IsCubeReindexCompatible (F : Finset ι ⥤ C) (G : Finset κ ⥤ C) (e : ι ≃ κ)
     (α : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e.toEmbedding)) : Prop :=
   ∀ (S : Finset ι) (a : ι), a ∉ S →
@@ -75,8 +92,8 @@ def IsCubeReindexCompatible (F : Finset ι ⥤ C) (G : Finset κ ⥤ C) (e : ι 
       (α S).hom ≫ G.map (homOfLE (map_subset_map.2 (S.subset_insert a)))
 
 omit [LinearOrder κ] in
-/-- Unfolding `Functor.IsCubeReindexCompatible`: the vertex isomorphisms commute with every edge
-map `F(S) ⟶ F(S ∪ {a})` with `a ∉ S`. -/
+/-- Unfolding {name}`Functor.IsCubeReindexCompatible`: the vertex isomorphisms commute with every
+edge map $`F(S) \to F(S \cup \{a\})` with $`a \notin S`. -/
 theorem isCubeReindexCompatible_iff {F : Finset ι ⥤ C} {G : Finset κ ⥤ C} {e : ι ≃ κ}
     {α : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e.toEmbedding)} :
     IsCubeReindexCompatible F G e α ↔ ∀ (S : Finset ι) (a : ι), a ∉ S →
@@ -87,8 +104,8 @@ theorem isCubeReindexCompatible_iff {F : Finset ι ⥤ C} {G : Finset κ ⥤ C} 
 namespace IsCubeReindexCompatible
 
 omit [LinearOrder κ] in
-/-- The edge compatibility, for an edge `S ⟶ T` whose target is only propositionally
-`insert a S`. -/
+/-- The edge compatibility, for an edge $`S \longrightarrow T` whose target is only propositionally
+{lean}`insert a S`. -/
 private lemma map_comp_hom {F : Finset ι ⥤ C} {G : Finset κ ⥤ C} {e : ι ≃ κ}
     {α : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e.toEmbedding)}
     (hα : IsCubeReindexCompatible F G e α) {S T : Finset ι} {a : ι} (ha : a ∉ S)
@@ -97,7 +114,8 @@ private lemma map_comp_hom {F : Finset ι ⥤ C} {G : Finset κ ⥤ C} {e : ι �
   subst hT
   exact hα S a ha
 
-/-- The identifications `F(S) = F(S.map id)` are compatible with the edge maps. -/
+/-- The identifications $`F(S) = F(\operatorname{map}_{\mathrm{id}}(S))` are compatible with the
+edge maps. -/
 theorem refl (F : Finset ι ⥤ C) :
     IsCubeReindexCompatible F F (Equiv.refl ι) fun S ↦ eqToIso (congrArg F.obj (by simp)) := by
   intro S a _
@@ -106,8 +124,9 @@ theorem refl (F : Finset ι ⥤ C) :
   exact congrArg F.map (Subsingleton.elim _ _)
 
 omit [LinearOrder μ] in
-/-- The composites `α₂ (e₁(S)) ∘ α₁ S`, followed by the identification `e₂(e₁(S)) = (e₂ ∘ e₁)(S)`,
-are compatible with the edge maps when `α₁` and `α₂` are. -/
+/-- The composites $`\alpha_2 (e_1(S)) \circ \alpha_1 S`, followed by the identification
+$`e_2(e_1(S)) = (e_2 \circ e_1)(S)`, are compatible with the edge maps when {lean}`α₁` and
+{lean}`α₂` are. -/
 theorem trans {F : Finset ι ⥤ C} {G : Finset κ ⥤ C} {H : Finset μ ⥤ C} {e₁ : ι ≃ κ}
     {e₂ : κ ≃ μ} {α₁ : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e₁.toEmbedding)}
     {α₂ : ∀ S : Finset κ, G.obj S ≅ H.obj (S.map e₂.toEmbedding)}
@@ -142,18 +161,18 @@ private lemma map_comp_cubeComplexι_congr (G : Finset κ ⥤ C) {r : ℤ} {S T 
 variable (F : Finset ι ⥤ C) {G : Finset κ ⥤ C} (e : ι ≃ κ)
   (α : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e.toEmbedding))
 
-/-- The vertex `e(S)` of the same height as the vertex `S`. -/
+/-- The vertex $`e(S)` of the same height as the vertex {lean}`S`. -/
 private abbrev mapVertex {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
     {T : Finset κ // (#T : ℤ) = r} :=
   ⟨S.val.map e.toEmbedding, by rw [card_map]; exact S.property⟩
 
-/-- The degree `r` part of `Functor.cubeComplexReindexIso`: the vertex `F(S)` is sent to the
-vertex `G(e(S))` by `α S`, with the inversion sign of `e` on `S`. -/
+/-- The degree {lean}`r` part of {forward}`Functor.cubeComplexReindexIso`: the vertex $`F(S)` is
+sent to the vertex $`G(e(S))` by $`\alpha S`, with the inversion sign of {lean}`e` on $`S`. -/
 private def cubeComplexReindexXHom (r : ℤ) : F.cubeComplex.X r ⟶ G.cubeComplex.X r :=
   F.cubeComplexDesc fun S ↦
     (-1 : ℤ) ^ #(S.val.inversions e) • (α S.val).hom ≫ G.cubeComplexι (mapVertex e S)
 
-/-- The inverse of `cubeComplexReindexXHom`. -/
+/-- The inverse of {name}`cubeComplexReindexXHom`. -/
 private def cubeComplexReindexXInv (r : ℤ) : G.cubeComplex.X r ⟶ F.cubeComplex.X r :=
   F.cubeComplexLift fun S ↦
     (-1 : ℤ) ^ #(S.val.inversions e) • (G.cubeComplexπ (mapVertex e S) ≫ (α S.val).inv)
@@ -178,7 +197,7 @@ private lemma ι_cubeComplexReindexXInv {r : ℤ} (S : {S : Finset ι // (#S : �
       h (Subtype.ext (by simpa using congrArg Subtype.val h'))
     simp [h, h']
 
-/-- The degreewise isomorphism underlying `Functor.cubeComplexReindexIso`. -/
+/-- The degreewise isomorphism underlying {forward}`Functor.cubeComplexReindexIso`. -/
 private def cubeComplexReindexXIso (r : ℤ) : F.cubeComplex.X r ≅ G.cubeComplex.X r where
   hom := F.cubeComplexReindexXHom e α r
   inv := F.cubeComplexReindexXInv e α r
@@ -194,7 +213,7 @@ private def cubeComplexReindexXIso (r : ℤ) : F.cubeComplex.X r ≅ G.cubeCompl
       Preadditive.zsmul_comp, Preadditive.comp_zsmul, smul_smul, ← mul_pow]
 
 variable {F e α} in
-/-- The degreewise isomorphisms `cubeComplexReindexXIso` commute with the differentials. -/
+/-- The degreewise isomorphisms {name}`cubeComplexReindexXIso` commute with the differentials. -/
 private lemma cubeComplexReindexXIso_hom_comp_d (hα : IsCubeReindexCompatible F G e α) (r : ℤ) :
     F.cubeComplexReindexXHom e α r ≫ G.cubeComplex.d r (r + 1) =
       F.cubeComplex.d r (r + 1) ≫ F.cubeComplexReindexXHom e α (r + 1) := by
@@ -213,11 +232,13 @@ private lemma cubeComplexReindexXIso_hom_comp_d (hα : IsCubeReindexCompatible F
     simpa [mul_comm] using neg_one_pow_card_inversions_insert (R := ℤ) e.injective ha
   · exact congrArg _ (map_comp_cubeComplexι_congr G _ _ (by simp) _ _)
 
-/-- **Reordering the indices of a cube complex.** For an equivalence `e : ι ≃ κ` of finite
-linearly ordered types and vertex isomorphisms `α S : F(S) ≅ G(e(S))` commuting with the edge
-maps, the cube complexes of `F` and `G` are isomorphic. On the vertex `F(S)` the isomorphism is
-`α S` multiplied by the inversion sign `(-1) ^ #(S.inversions e)` of `e` on `S`
-(`Functor.ι_cubeComplexReindexIso_hom_f`); these signs absorb the change in the edge signs. -/
+/-- *Reordering the indices of a cube complex.* For an equivalence $`e : \iota \simeq \kappa` of
+finite linearly ordered types and vertex isomorphisms $`\alpha S : F(S) \cong G(e(S))` commuting
+with the edge maps, the cube complexes of {lean}`F` and {lean}`G` are isomorphic. On the vertex
+$`F(S)` the isomorphism is $`\alpha S` multiplied by the inversion sign
+$`(-1)^{\#\operatorname{inversions}(S, e)}` of {lean}`e` on $`S`
+({forward}`Functor.ι_cubeComplexReindexIso_hom_f`); these signs absorb the change in the edge signs.
+-/
 def cubeComplexReindexIso (hα : IsCubeReindexCompatible F G e α) :
     F.cubeComplex ≅ G.cubeComplex :=
   HomologicalComplex.Hom.isoOfComponents (F.cubeComplexReindexXIso e α) <| by
@@ -226,8 +247,8 @@ def cubeComplexReindexIso (hα : IsCubeReindexCompatible F G e α) :
 
 variable (hα : IsCubeReindexCompatible F G e α)
 
-/-- The reindexing isomorphism sends the vertex `F(S)` to the vertex `G(e(S))` by `α S`, with the
-inversion sign of `e` on `S`. -/
+/-- The reindexing isomorphism sends the vertex $`F(S)` to the vertex $`G(e(S))` by {lean}`α S`,
+with the inversion sign of {lean}`e` on {lean}`S`. -/
 @[reassoc (attr := simp)]
 lemma ι_cubeComplexReindexIso_hom_f {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
     F.cubeComplexι S ≫ (F.cubeComplexReindexIso e α hα).hom.f r =
@@ -235,8 +256,8 @@ lemma ι_cubeComplexReindexIso_hom_f {r : ℤ} (S : {S : Finset ι // (#S : ℤ)
         G.cubeComplexι ⟨S.val.map e.toEmbedding, by rw [card_map]; exact S.property⟩ :=
   F.ι_cubeComplexReindexXHom e α S
 
-/-- The inverse of the reindexing isomorphism sends the vertex `G(e(S))` to the vertex `F(S)` by
-the inverse of `α S`, with the inversion sign of `e` on `S`. -/
+/-- The inverse of the reindexing isomorphism sends the vertex $`G(e(S))` to the vertex $`F(S)` by
+the inverse of {lean}`α S`, with the inversion sign of {lean}`e` on {lean}`S`. -/
 @[reassoc (attr := simp)]
 lemma ι_cubeComplexReindexIso_inv_f {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
     G.cubeComplexι ⟨S.val.map e.toEmbedding, by rw [card_map]; exact S.property⟩ ≫
@@ -244,8 +265,8 @@ lemma ι_cubeComplexReindexIso_inv_f {r : ℤ} (S : {S : Finset ι // (#S : ℤ)
       (-1 : ℤ) ^ #(S.val.inversions e) • (α S.val).inv ≫ F.cubeComplexι S :=
   F.ι_cubeComplexReindexXInv e α S
 
-/-- Reindexing along the identity, with the identifications `F(S) = F(S.map id)`, is the
-identity of the cube complex. -/
+/-- Reindexing along the identity, with the identifications
+$`F(S) = F(\operatorname{map}_{\mathrm{id}}(S))`, is the identity of the cube complex. -/
 @[simp]
 lemma cubeComplexReindexIso_refl :
     F.cubeComplexReindexIso (Equiv.refl ι) (fun S ↦ eqToIso (congrArg F.obj (by simp)))
@@ -254,10 +275,11 @@ lemma cubeComplexReindexIso_refl :
   refine F.cubeComplex_hom_ext fun S ↦ ?_
   rw [ι_cubeComplexReindexIso_hom_f, eqToIso.hom, eqToHom_comp_cubeComplexι] <;> simp
 
-/-- Reindexing along a composite `e₂ ∘ e₁` is the composite of the reindexings along `e₁` and
-`e₂`. The vertex isomorphisms along `e₂ ∘ e₁` are the composites `α₂ (e₁(S)) ∘ α₁ S`, followed by
-the identification `e₂(e₁(S)) = (e₂ ∘ e₁)(S)`; their compatibility with the edge maps is
-`Functor.IsCubeReindexCompatible.trans`. -/
+/-- Reindexing along a composite $`e_2 \circ e_1` is the composite of the reindexings along
+{lean}`e₁` and {lean}`e₂`. The vertex isomorphisms along $`e_2 \circ e_1` are the composites
+$`\alpha_2 (e_1(S)) \circ \alpha_1 S`, followed by the identification
+$`e_2(e_1(S)) = (e_2 \circ e_1)(S)`; their compatibility with the edge maps is
+{name}`Functor.IsCubeReindexCompatible.trans`. -/
 lemma cubeComplexReindexIso_trans {H : Finset μ ⥤ C} (e₁ : ι ≃ κ) (e₂ : κ ≃ μ)
     (α₁ : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e₁.toEmbedding))
     (α₂ : ∀ S : Finset κ, G.obj S ≅ H.obj (S.map e₂.toEmbedding))
@@ -275,16 +297,16 @@ lemma cubeComplexReindexIso_trans {H : Finset μ ⥤ C} (e₁ : ι ≃ κ) (e₂
     smul_smul, eqToIso.hom, Equiv.coe_trans]
   rw [eqToHom_comp_cubeComplexι H (by simp [map_map]), hsign]
 
-/-- `Functor.cubeComplexReindexIso_refl` for a reindexing `e'` which is only propositionally the
-identity. -/
+/-- {name}`Functor.cubeComplexReindexIso_refl` for a reindexing {lean}`e'` which is only
+propositionally the identity. -/
 lemma cubeComplexReindexIso_refl_of_eq {e' : ι ≃ ι} (he : e' = Equiv.refl ι)
     (h : IsCubeReindexCompatible F F e' fun S ↦ eqToIso (congrArg F.obj (by simp [he]))) :
     F.cubeComplexReindexIso e' _ h = Iso.refl F.cubeComplex := by
   subst he
   exact F.cubeComplexReindexIso_refl
 
-/-- `Functor.cubeComplexReindexIso_trans` for a reindexing `e'` which is only propositionally the
-composite `e₂ ∘ e₁`. -/
+/-- {name}`Functor.cubeComplexReindexIso_trans` for a reindexing {lean}`e'` which is only
+propositionally the composite $`e_2 \circ e_1`. -/
 lemma cubeComplexReindexIso_trans_of_eq {H : Finset μ ⥤ C} (e₁ : ι ≃ κ) (e₂ : κ ≃ μ)
     {e' : ι ≃ μ} (he : e' = e₁.trans e₂)
     (α₁ : ∀ S : Finset ι, F.obj S ≅ G.obj (S.map e₁.toEmbedding))

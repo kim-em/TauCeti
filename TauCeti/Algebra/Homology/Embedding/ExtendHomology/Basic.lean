@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opcycles and extension by zero
 
 The opcycles isomorphism of an extended complex is natural in chain maps and compatible with
-`HomologicalComplex.opcyclesToCycles`. These identities require homology only in the degrees
+{name}`HomologicalComplex.opcyclesToCycles`. These identities require homology only in the degrees
 involved, in a category with zero morphisms and a zero object. An extended chain map is an
 epimorphism (or a monomorphism) in homology in a degree of the image exactly when the original map
-is, the counterpart of Mathlib's `HomologicalComplex.quasiIsoAt_extendMap_iff`. Outside the image,
-an extended complex has zero homology, so every extended chain map is an isomorphism in homology
-there. In a degree of the image, taking homology commutes with extension, naturally, both for
-complexes (`ComplexShape.Embedding.extendFunctorCompHomologyFunctorIso`) and on homotopy
-categories (`ComplexShape.Embedding.extendHomotopyFunctorCompHomologyFunctorIso`).
+is, the counterpart of Mathlib's {name}`HomologicalComplex.quasiIsoAt_extendMap_iff`. Outside the
+image, an extended complex has zero homology, so every extended chain map is an isomorphism in
+homology there. In a degree of the image, taking homology commutes with extension, naturally, both
+for complexes ({forward}`ComplexShape.Embedding.extendFunctorCompHomologyFunctorIso`) and on
+homotopy categories ({forward}`ComplexShape.Embedding.extendHomotopyFunctorCompHomologyFunctorIso`).
 
 Adapted from [TauCetiProject/TauCeti#10141](https://github.com/TauCetiProject/TauCeti/pull/10141).
 -/
@@ -47,7 +50,7 @@ lemma extendOpcyclesIso_hom_naturality {j : ι} {j' : ι'} (hj' : e.f j = j')
 
 variable (K) in
 /-- The identifications of the opcycles and cycles of an extended complex are compatible with the
-maps `opcyclesToCycles`. -/
+maps {name}`opcyclesToCycles`. -/
 -- The left-hand side does not determine the source index `i` for the simplifier.
 @[reassoc]
 lemma opcyclesToCycles_extendCyclesIso_hom {i j : ι} {i' j' : ι'} (hi' : e.f i = i')
@@ -59,8 +62,9 @@ lemma opcyclesToCycles_extendCyclesIso_hom {i j : ι} {i' j' : ι'} (hi' : e.f i
     K.extend_d_eq e hi' hj']
 
 variable {e} in
-/-- In a degree `j'` in the image of `e`, the map induced in homology by the extension of `φ` is an
-epimorphism exactly when the map induced by `φ` is in the corresponding degree `j`. -/
+/-- In a degree {lean}`j'` in the image of {lean}`e`, the map induced in homology by the extension
+of {lean}`φ` is an epimorphism exactly when the map induced by {lean}`φ` is in the corresponding
+degree {lean}`j`. -/
 lemma epi_homologyMap_extendMap_iff {j : ι} {j' : ι'} (hj' : e.f j = j')
     [K.HasHomology j] [L.HasHomology j] [(K.extend e).HasHomology j']
     [(L.extend e).HasHomology j'] :
@@ -69,8 +73,9 @@ lemma epi_homologyMap_extendMap_iff {j : ι} {j' : ι'} (hj' : e.f j = j')
     (Arrow.isoMk (K.extendHomologyIso e hj') (L.extendHomologyIso e hj'))
 
 variable {e} in
-/-- In a degree `j'` in the image of `e`, the map induced in homology by the extension of `φ` is a
-monomorphism exactly when the map induced by `φ` is in the corresponding degree `j`. -/
+/-- In a degree {lean}`j'` in the image of {lean}`e`, the map induced in homology by the extension
+of {lean}`φ` is a monomorphism exactly when the map induced by {lean}`φ` is in the corresponding
+degree {lean}`j`. -/
 lemma mono_homologyMap_extendMap_iff {j : ι} {j' : ι'} (hj' : e.f j = j')
     [K.HasHomology j] [L.HasHomology j] [(K.extend e).HasHomology j']
     [(L.extend e).HasHomology j'] :
@@ -79,8 +84,8 @@ lemma mono_homologyMap_extendMap_iff {j : ι} {j' : ι'} (hj' : e.f j = j')
     (Arrow.isoMk (K.extendHomologyIso e hj') (L.extendHomologyIso e hj'))
 
 variable {e} in
-/-- In a degree `j'` outside the image of `e`, the map induced in homology by the extension of `φ`
-is an isomorphism, between zero objects. -/
+/-- In a degree {lean}`j'` outside the image of {lean}`e`, the map induced in homology by the
+extension of {lean}`φ` is an isomorphism, between zero objects. -/
 lemma isIso_homologyMap_extendMap_of_forall_ne {j' : ι'} (hj' : ∀ j, e.f j ≠ j')
     [(K.extend e).HasHomology j'] [(L.extend e).HasHomology j'] :
     IsIso (homologyMap (extendMap φ e) j') :=
@@ -100,8 +105,8 @@ section
 
 variable [HasZeroMorphisms C] [HasZeroObject C] [CategoryWithHomology C]
 
-/-- In a degree `j'` of the image of `e`, the homology of the extension of a complex along `e` is
-naturally the homology of the complex in the corresponding degree `j`. -/
+/-- In a degree {lean}`j'` of the image of {lean}`e`, the homology of the extension of a complex
+along {lean}`e` is naturally the homology of the complex in the corresponding degree {lean}`j`. -/
 noncomputable def extendFunctorCompHomologyFunctorIso {j : ι} {j' : ι'} (hj' : e.f j = j') :
     e.extendFunctor C ⋙ homologyFunctor C c' j' ≅ homologyFunctor C c j :=
   NatIso.ofComponents (fun K ↦ K.extendHomologyIso e hj')
@@ -117,8 +122,8 @@ end
 
 variable [Preadditive C] [HasZeroObject C] [CategoryWithHomology C] [e.IsRelIff]
 
-/-- In a degree `j'` of the image of `e`, the homology of the extension along `e` is naturally the
-homology in the corresponding degree `j`, on homotopy categories. -/
+/-- In a degree {lean}`j'` of the image of {lean}`e`, the homology of the extension along {lean}`e`
+is naturally the homology in the corresponding degree {lean}`j`, on homotopy categories. -/
 noncomputable def extendHomotopyFunctorCompHomologyFunctorIso {j : ι} {j' : ι'}
     (hj' : e.f j = j') :
     e.extendHomotopyFunctor C ⋙ HomotopyCategory.homologyFunctor C c' j' ≅

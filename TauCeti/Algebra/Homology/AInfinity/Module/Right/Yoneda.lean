@@ -13,53 +13,61 @@ public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Complex
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Concat
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Yoneda lemma for right A-infinity modules
 
-Let `A` be an `A∞` algebra with a strict unit `e`, and let `M` be a right `A∞` module over `A` on
-which `e` is a right unit for the binary operation, `m₂(x, e) = x`.  The free module of rank one
-`A` represents the underlying complex of `M`: evaluation at `e` is a homotopy equivalence from the
-morphism complex `Hom(A, M)` to the underlying complex `(M, m₁)` of `M`.  This is the `A∞`
-counterpart of the differential graded Yoneda lemma, where the corresponding map is an isomorphism;
-for `A∞` modules only a homotopy equivalence survives, because a morphism out of `A` has higher
-components which are not determined by its value at `e`.
+Let $`A` be an $`A_\infty` algebra with a strict unit $`e`, and let $`M` be a right $`A_\infty`
+module over $`A` on which $`e` is a right unit for the binary operation, $`m_2(x, e) = x`. The free
+module of rank one $`A` represents the underlying complex of $`M`: evaluation at $`e` is a homotopy
+equivalence from the morphism complex $`\operatorname{Hom}(A, M)` to the underlying complex
+$`(M, m_1)` of $`M`. This is the $`A_\infty` counterpart of the differential graded Yoneda lemma,
+where the corresponding map is an isomorphism; for $`A_\infty` modules only a homotopy equivalence
+survives, because a morphism out of $`A` has higher components which are not determined by its value
+at $`e`.
 
-All constructions are made on the cofree bar comodules `sA ⊗ Tᶜ(sA)` and `sM ⊗ Tᶜ(sA)`, through
-`TauCeti.TensorWords.tmulConcat`, which sends `y ⊗ w` to `x ⊗ y w`.
+All constructions are made on the cofree bar comodules $`sA \otimes T^c(sA)` and
+$`sM \otimes T^c(sA)`, through {name}`TauCeti.TensorWords.tmulConcat`, which sends $`y \otimes w` to
+$`x \otimes y w`.
 
-* Evaluation at `e`, `TauCeti.AInfinityRightModule.evalUnit`, applies the Taylor map of a cochain
-  to the one-letter word `e`.  It commutes with the differentials as soon as `m₁(e) = 0`.
-* The Yoneda cochain `TauCeti.AInfinityRightModule.yonedaCochain` of `x` has Taylor map
-  `y ⊗ w ↦ b^M(x ⊗ y w)`, that is `(a₁, …, aₙ) ↦ m_{n+1}(x, a₁, …, aₙ)` up to the suspension
-  signs.  By the module Stasheff identities, the assignment `x ↦ yonedaCochain x` commutes with
-  the differentials, which makes it the map of complexes `TauCeti.AInfinityRightModule.yoneda`;
-  evaluating the Yoneda cochain of `x` at `e` returns `m₂(x, e) = x`.
-* Prepending `e` is a contracting homotopy of the bar complex of the free module of rank one
-  (`TauCeti.AInfinityAlgebra.barDifferential_toRightModule_comp_tmulConcat_add`), because `e` is a
-  strict unit.  Precomposing with it gives the homotopy
-  `TauCeti.AInfinityRightModule.yonedaHomotopy` between the identity of `Hom(A, M)` and the
-  composite of evaluation with the Yoneda cochains.
+* Evaluation at $`e`, {forward}`TauCeti.AInfinityRightModule.evalUnit`, applies the Taylor map of a
+  cochain to the one-letter word $`e`. It commutes with the differentials as soon as $`m_1(e) = 0`.
+* The Yoneda cochain {forward}`TauCeti.AInfinityRightModule.yonedaCochain` of $`x` has Taylor map
+  $`y \otimes w \mapsto b^M(x \otimes y w)`, that is
+  $`(a_1, \ldots, a_n) \mapsto m_{n+1}(x, a_1, \ldots, a_n)` up to the suspension signs. By the
+  module Stasheff identities, the assignment $`x \mapsto \operatorname{yonedaCochain}(x)` commutes
+  with the differentials, which makes it the map of complexes
+  {forward}`TauCeti.AInfinityRightModule.yoneda`; evaluating the Yoneda cochain of $`x` at $`e`
+  returns $`m_2(x, e) = x`.
+* Prepending $`e` is a contracting homotopy of the bar complex of the free module of rank one
+  ({forward}`TauCeti.AInfinityAlgebra.barDifferential_toRightModule_comp_tmulConcat_add`), because
+  $`e` is a strict unit. Precomposing with it gives the homotopy
+  {forward}`TauCeti.AInfinityRightModule.yonedaHomotopy` between the identity of
+  $`\operatorname{Hom}(A, M)` and the composite of evaluation with the Yoneda cochains.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.yonedaEval`: evaluation at a degree-zero cycle, such as the unit,
-  as a map of cochain complexes.
-* `TauCeti.AInfinityRightModule.yoneda`: the Yoneda cochains, a map of cochain complexes.
-* `TauCeti.AInfinityRightModule.homotopyYonedaEvalCompYoneda`: the homotopy from the identity of
-  the morphism complex to evaluation followed by the Yoneda cochains.
-* `TauCeti.AInfinityRightModule.yonedaHomotopyEquiv`: the Yoneda lemma, a homotopy equivalence.
+* {forward}`TauCeti.AInfinityRightModule.yonedaEval`: evaluation at a degree-zero cycle, such as the
+  unit, as a map of cochain complexes.
+* {forward}`TauCeti.AInfinityRightModule.yoneda`: the Yoneda cochains, a map of cochain complexes.
+* {forward}`TauCeti.AInfinityRightModule.homotopyYonedaEvalCompYoneda`: the homotopy from the
+  identity of the morphism complex to evaluation followed by the Yoneda cochains.
+* {forward}`TauCeti.AInfinityRightModule.yonedaHomotopyEquiv`: the Yoneda lemma, a homotopy
+  equivalence.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModule.evalUnit_homDifferential`,
-  `TauCeti.AInfinityRightModule.homDifferential_yonedaCochains`: both maps commute with the
+* {forward}`TauCeti.AInfinityRightModule.evalUnit_homDifferential`,
+  {forward}`TauCeti.AInfinityRightModule.homDifferential_yonedaCochains`: both maps commute with the
   differentials.
-* `TauCeti.AInfinityRightModule.evalUnit_yonedaCochain`: evaluating the Yoneda cochain of `x` at
-  `e` gives `m₂(x, e)`, so evaluation is a left inverse of the Yoneda cochains.
-* `TauCeti.AInfinityRightModule.homDifferential_yonedaHomotopy_add`: the homotopy identity
-  `δ K F + K δ F = F - Y (F e)`.
-* `TauCeti.AInfinityRightModule.quasiIso_yonedaEval`: evaluation at the unit is a
+* {forward}`TauCeti.AInfinityRightModule.evalUnit_yonedaCochain`: evaluating the Yoneda cochain of
+  $`x` at $`e` gives $`m_2(x, e)`, so evaluation is a left inverse of the Yoneda cochains.
+* {forward}`TauCeti.AInfinityRightModule.homDifferential_yonedaHomotopy_add`: the homotopy identity
+  $`\delta K F + K \delta F = F - Y(F(e))`.
+* {forward}`TauCeti.AInfinityRightModule.quasiIso_yonedaEval`: evaluation at the unit is a
   quasi-isomorphism.
 
 ## Implementation notes
@@ -67,13 +75,13 @@ All constructions are made on the cofree bar comodules `sA ⊗ Tᶜ(sA)` and `sM
 The cochain-level constructions allow the ground ring, the algebra and the module to live in
 different universes.  The complex-level statements compare the morphism complex, whose terms live
 in the universe of linear maps between the bar comodules, with the underlying complex of the
-module; they put all three in one universe `u`, as the differential graded category of right
-`A∞` modules does.
+module; they put all three in one universe $`u`, as the differential graded category of right
+$`A_\infty` modules does.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Chapter I (the Yoneda embedding).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Chapter I (the Yoneda embedding).
 -/
 
 public section
@@ -97,9 +105,9 @@ namespace AInfinityRightModule
 variable {AA : AInfinityAlgebra R A} {M : Type uM} [AddCommGroup M] [Module R M]
   (MM : AInfinityRightModule AA M)
 
-/-- The bar differential of a module after concatenation behind `x`: the cut before the first
-letter applies the differential to `x`, the other cuts give the cofree lift of the Taylor map, and
-the algebra bar differential acts on the concatenated word with the Koszul sign of `x`. -/
+/-- The bar differential of a module after concatenation behind {lean}`x`: the cut before the first
+letter applies the differential to {lean}`x`, the other cuts give the cofree lift of the Taylor map,
+and the algebra bar differential acts on the concatenated word with the Koszul sign of {lean}`x`. -/
 theorem barDifferential_comp_tmulConcat (x : M) :
     MM.barDifferential ∘ₗ tmulConcat R A M x =
       tmulConcat R A M (MM.differential x) +
@@ -158,7 +166,7 @@ theorem taylor_toRightModule_comp_tmulConcat (he : AA.StrictUnit e) :
     exact he.higher _ (by simp) _ ⟨0, by simp [hte]⟩
 
 /-- Prepending a strict unit is a contracting homotopy of the cofree bar comodule of the free
-module of rank one: `b ∘ h + h ∘ b = 1` for `h (y ⊗ w) = e ⊗ y w`. -/
+module of rank one: $`b \circ h + h \circ b = 1` for $`h (y \otimes w) = e \otimes y w`. -/
 theorem barDifferential_toRightModule_comp_tmulConcat_add (he : AA.StrictUnit e) :
     AA.toRightModule.barDifferential ∘ₗ tmulConcat R A A e +
       tmulConcat R A A e ∘ₗ AA.toRightModule.barDifferential = LinearMap.id := by
@@ -181,8 +189,8 @@ namespace AInfinityRightModule
 variable {AA : AInfinityAlgebra R A} {M : Type uM} [AddCommGroup M] [Module R M]
   (MM : AInfinityRightModule AA M) {e : A}
 
-/-- Concatenation behind a module element of degree `p` has degree `p - 1` between the cofree bar
-comodules of the free module of rank one and of `MM`. -/
+/-- Concatenation behind a module element of degree {lean}`p` has degree $`p - 1` between the cofree
+bar comodules of the free module of rank one and of {lean}`MM`. -/
 private theorem isHomogeneous_tmulConcat_barGrading {p : ℤ} {x : M} (hx : x ∈ MM.grading.piece p) :
     LinearMap.IsHomogeneous (tmulConcat R A M x)
       (barGrading AA AA.toRightModule.grading).piece (barGrading AA MM.grading).piece (p - 1) := by
@@ -198,10 +206,10 @@ private theorem isHomogeneous_tmulConcat_barGrading {p : ℤ} {x : M} (hx : x �
   rw [hA, hG]
   exact TensorWords.isHomogeneous_tmulConcat (AA.grading.shift 1) (MM.grading.shift 1) hx'
 
-/-- The Yoneda cochain of `x`: the cochain out of the free module of rank one whose Taylor map
-sends `y ⊗ w` to the module Taylor map of `x ⊗ y w`, after the degree-one Koszul twist of `x`.
-On unsuspended operations it is `(a₁, …, aₙ) ↦ m_{n+1}(x, a₁, …, aₙ)` up to the suspension
-signs. -/
+/-- The Yoneda cochain of $`x`: the cochain out of the free module of rank one whose Taylor map
+sends $`y \otimes w` to the module Taylor map of $`x \otimes y w`, after the degree-one Koszul twist
+of $`x`. On unsuspended operations it is $`(a_1, \ldots, a_n) \mapsto m_{n+1}(x, a_1, \ldots, a_n)`
+up to the suspension signs. -/
 noncomputable def yonedaCochain :
     M →ₗ[R] A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A where
   toFun x := (Comodule.Hom.cofreeLift (C := TensorWords R A)
@@ -213,14 +221,14 @@ noncomputable def yonedaCochain :
     simp only [map_smul, LinearMap.comp_smul, Comodule.Hom.cofreeLift_toLinearMap,
       LinearMap.rTensor_smul, LinearMap.smul_comp, RingHom.id_apply]
 
-/-- The Yoneda cochain of `x` is the cofree lift of the module Taylor map after concatenation
-behind the Koszul twist of `x`. -/
+/-- The Yoneda cochain of {lean}`x` is the cofree lift of the module Taylor map after concatenation
+behind the Koszul twist of {lean}`x`. -/
 theorem yonedaCochain_apply (x : M) :
     MM.yonedaCochain x = (Comodule.Hom.cofreeLift (C := TensorWords R A)
       (MM.taylor ∘ₗ tmulConcat R A M (MM.grading.koszulTwist 1 x))).toLinearMap :=
   (rfl)
 
-/-- The Yoneda cochain of an element of degree `p` is a cochain of degree `p`. -/
+/-- The Yoneda cochain of an element of degree {lean}`p` is a cochain of degree {lean}`p`. -/
 theorem yonedaCochain_mem_homCochains {p : ℤ} {x : M} (hx : x ∈ MM.grading.piece p) :
     MM.yonedaCochain x ∈ homCochains AA.toRightModule MM p := by
   refine cofreeLift_mem_homCochains ?_
@@ -228,7 +236,7 @@ theorem yonedaCochain_mem_homCochains {p : ℤ} {x : M} (hx : x ∈ MM.grading.p
     (MM.isHomogeneous_tmulConcat_barGrading (MM.grading.koszulTwist_mem_piece hx 1))
   rwa [sub_add_cancel] at h
 
-/-- The Yoneda cochains of the elements of degree `p`. -/
+/-- The Yoneda cochains of the elements of degree {lean}`p`. -/
 noncomputable def yonedaCochains (p : ℤ) :
     MM.grading.piece p →ₗ[R] homCochains AA.toRightModule MM p where
   toFun x := ⟨MM.yonedaCochain x, MM.yonedaCochain_mem_homCochains x.property⟩
@@ -244,18 +252,18 @@ theorem coe_yonedaCochains {p : ℤ} (x : MM.grading.piece p) :
 
 variable {MM} in
 /-- Evaluation of a cochain at the unit: the Taylor map of the cochain at the one-letter word
-`e`. -/
+{lean}`e`. -/
 noncomputable def evalUnit (e : A) :
     (A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) →ₗ[R] M :=
   Comodule.cofreeCounit R (TensorWords R A) M ∘ₗ LinearMap.applyₗ (e ⊗ₜ[R] (1 : TensorWords R A))
 
-/-- Evaluation at `e` applies the cochain to `e ⊗ 1` and then the counit. -/
+/-- Evaluation at {lean}`e` applies the cochain to $`e \otimes 1` and then the counit. -/
 theorem evalUnit_apply (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) :
     evalUnit e F = Comodule.cofreeCounit R (TensorWords R A) M (F (e ⊗ₜ[R] 1)) :=
   (rfl)
 
-/-- A cochain out of the free module of rank one sends `e ⊗ 1` to its value at the unit, followed
-by the empty word. -/
+/-- A cochain out of the free module of rank one sends $`e \otimes 1` to its value at the unit,
+followed by the empty word. -/
 theorem homCochains.apply_tmul_one {p : ℤ} (F : homCochains AA.toRightModule MM p) :
     (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) (e ⊗ₜ[R] 1) =
       evalUnit e (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) ⊗ₜ[R] 1 := by
@@ -264,7 +272,8 @@ theorem homCochains.apply_tmul_one {p : ℤ} (F : homCochains AA.toRightModule M
     comul_eq_deconcatenation, deconcatenation_one, TensorProduct.assoc_symm_tmul,
     LinearMap.rTensor_tmul, evalUnit_apply, LinearMap.comp_apply]
 
-/-- Evaluation at a unit of degree zero sends cochains of degree `p` to elements of degree `p`. -/
+/-- Evaluation at a unit of degree zero sends cochains of degree {lean}`p` to elements of degree
+{lean}`p`. -/
 theorem evalUnit_mem_piece (he : e ∈ AA.grading.piece 0) {p : ℤ}
     {F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A}
     (hF : F ∈ homCochains AA.toRightModule MM p) : evalUnit e F ∈ MM.grading.piece p := by
@@ -281,8 +290,9 @@ theorem evalUnit_mem_piece (he : e ∈ AA.grading.piece 0) {p : ℤ}
   rw [add_zero, InternalGrading.shift_piece, neg_add_cancel_comm] at h
   exact h
 
-/-- Evaluation at a cycle `e` commutes with the differentials: the module bar differential of
-`F (e ⊗ 1)` is its unary part, and the bar differential of the free module kills `e ⊗ 1`. -/
+/-- Evaluation at a cycle {lean}`e` commutes with the differentials: the module bar differential of
+$`F (e \otimes 1)` is its unary part, and the bar differential of the free module kills
+$`e \otimes 1`. -/
 theorem evalUnit_homDifferential (he : AA.differential e = 0) {p : ℤ}
     (F : homCochains AA.toRightModule MM p) :
     evalUnit e (homDifferential AA.toRightModule MM p F :
@@ -296,7 +306,8 @@ theorem evalUnit_homDifferential (he : AA.differential e = 0) {p : ℤ}
     barDifferential_tmul_one, taylor_tmul_one_eq_differential]
   simp
 
-/-- Evaluating the Yoneda cochain of `x` at `e` gives the binary module operation `m₂(x, e)`. -/
+/-- Evaluating the Yoneda cochain of {lean}`x` at {lean}`e` gives the binary module operation
+$`m_2(x, e)`. -/
 theorem evalUnit_yonedaCochain (x : M) : evalUnit e (MM.yonedaCochain x) = MM.m 2 x ![e] := by
   have h := LinearMap.congr_fun (Comodule.Hom.cofreeCounit_comp_cofreeLift
     (C := TensorWords R A) (MM.taylor ∘ₗ tmulConcat R A M (MM.grading.koszulTwist 1 x)))
@@ -310,9 +321,9 @@ theorem evalUnit_yonedaCochain (x : M) : evalUnit e (MM.yonedaCochain x) = MM.m 
     rw [Fin.fin_one_eq_zero i]
     simp
 
-/-- For `z` of degree `p`, the cofree lift of the Taylor map after concatenation behind `z` is the
-graded commutator of concatenation behind `z` with the bar differentials, corrected by
-concatenation behind `d z`. -/
+/-- For {lean}`z` of degree {lean}`p`, the cofree lift of the Taylor map after concatenation behind
+{lean}`z` is the graded commutator of concatenation behind {lean}`z` with the bar differentials,
+corrected by concatenation behind $`d(z)`. -/
 private theorem cofreeLift_taylor_comp_tmulConcat_eq {p : ℤ} {z : M}
     (hz : z ∈ MM.grading.piece p) :
     (Comodule.Hom.cofreeLift (C := TensorWords R A)
@@ -326,7 +337,8 @@ private theorem cofreeLift_taylor_comp_tmulConcat_eq {p : ℤ} {z : M}
     LinearMap.smul_comp]
   abel
 
-/-- On an element of degree `q`, the Koszul twist in the Yoneda cochain is the sign `(-1)^q`. -/
+/-- On an element of degree {lean}`q`, the Koszul twist in the Yoneda cochain is the sign $`(-1)^q`.
+-/
 private theorem yonedaCochain_eq_smul {q : ℤ} {y : M} (hy : y ∈ MM.grading.piece q) :
     MM.yonedaCochain y = ((q.negOnePow : ℤ) : R) • (Comodule.Hom.cofreeLift (C := TensorWords R A)
       (MM.taylor ∘ₗ tmulConcat R A M y)).toLinearMap := by
@@ -334,8 +346,8 @@ private theorem yonedaCochain_eq_smul {q : ℤ} {y : M} (hy : y ∈ MM.grading.p
     LinearMap.comp_smul, Comodule.Hom.cofreeLift_toLinearMap, Comodule.Hom.cofreeLift_toLinearMap,
     LinearMap.rTensor_smul, LinearMap.smul_comp]
 
-/-- The Yoneda cochains form a chain map: the differential of the Yoneda cochain of `x` is the
-Yoneda cochain of the differential of `x`. -/
+/-- The Yoneda cochains form a chain map: the differential of the Yoneda cochain of {lean}`x` is the
+Yoneda cochain of the differential of {lean}`x`. -/
 theorem homDifferential_yonedaCochains {p : ℤ} (x : MM.grading.piece p) :
     homDifferential AA.toRightModule MM p (MM.yonedaCochains p x) =
       MM.yonedaCochains (p + 1) ⟨MM.differential x, MM.differential_mem_piece x.property⟩ := by
@@ -362,7 +374,7 @@ theorem homDifferential_yonedaCochains {p : ℤ} (x : MM.grading.piece p) :
   abel
 
 variable {MM} in
-/-- Evaluation at a unit of degree zero on the cochains of degree `p`. -/
+/-- Evaluation at a unit of degree zero on the cochains of degree {lean}`p`. -/
 noncomputable def evalUnitCochains (he : e ∈ AA.grading.piece 0) (p : ℤ) :
     homCochains AA.toRightModule MM p →ₗ[R] MM.grading.piece p where
   toFun F := ⟨evalUnit e (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A),
@@ -378,9 +390,9 @@ theorem coe_evalUnitCochains (he : e ∈ AA.grading.piece 0) {p : ℤ}
       evalUnit e (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) :=
   (rfl)
 
-/-- A cochain out of the free module of rank one after prepending `e`: the cut before the
-first letter gives concatenation behind the value of the cochain at `e`, and the other cuts give
-the cofree lift of the Taylor map after prepending `e`. -/
+/-- A cochain out of the free module of rank one after prepending {lean}`e`: the cut before the
+first letter gives concatenation behind the value of the cochain at {lean}`e`, and the other cuts
+give the cofree lift of the Taylor map after prepending {lean}`e`. -/
 private theorem homCochains.comp_tmulConcat {p : ℤ} (F : homCochains AA.toRightModule MM p) :
     (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) ∘ₗ tmulConcat R A A e =
       tmulConcat R A M (evalUnit e (F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A)) +
@@ -392,9 +404,9 @@ private theorem homCochains.comp_tmulConcat {p : ℤ} (F : homCochains AA.toRigh
   rw [cofreeLift_comp_tmulConcat, evalUnit_apply, LinearMap.comp_apply]
 
 variable {MM} in
-/-- The contracting homotopy of the Yoneda lemma, from cochains of degree `p` to cochains of degree
-`q = p - 1`: up to the sign `(-1)^p`, the cofree lift of the Taylor map of a cochain after
-prepending the unit `e`. -/
+/-- The contracting homotopy of the Yoneda lemma, from cochains of degree {lean}`p` to cochains of
+degree $`q = p - 1`: up to the sign $`(-1)^p`, the cofree lift of the Taylor map of a cochain after
+prepending the unit {lean}`e`. -/
 noncomputable def yonedaHomotopy (he : e ∈ AA.grading.piece 0) {p q : ℤ} (hpq : q + 1 = p) :
     homCochains AA.toRightModule MM p →ₗ[R] homCochains AA.toRightModule MM q where
   toFun F := ⟨((p.negOnePow : ℤ) : R) • (Comodule.Hom.cofreeLift (C := TensorWords R A)
@@ -423,7 +435,7 @@ noncomputable def yonedaHomotopy (he : e ∈ AA.grading.piece 0) {p q : ℤ} (hp
       Comodule.Hom.cofreeLift_toLinearMap, LinearMap.rTensor_smul, RingHom.id_apply,
       smul_comm r]
 
-/-- The homotopy is `(-1)^p` times the cofree lift of the Taylor map after prepending `e`. -/
+/-- The homotopy is $`(-1)^p` times the cofree lift of the Taylor map after prepending {lean}`e`. -/
 theorem coe_yonedaHomotopy (he : e ∈ AA.grading.piece 0) {p q : ℤ} (hpq : q + 1 = p)
     (F : homCochains AA.toRightModule MM p) :
     (yonedaHomotopy he hpq F : A ⊗[R] TensorWords R A →ₗ[R] M ⊗[R] TensorWords R A) =
@@ -433,9 +445,9 @@ theorem coe_yonedaHomotopy (he : e ∈ AA.grading.piece 0) {p q : ℤ} (hpq : q 
           tmulConcat R A A e)).toLinearMap :=
   (rfl)
 
-/-- **The homotopy of the Yoneda lemma.**  For a strict unit `e`, the composite of evaluation at
-`e` with the Yoneda cochains is homotopic to the identity of the morphism complex out of the free
-module of rank one: `δ K F + K δ F = F - Y (F e)`. -/
+/-- *The homotopy of the Yoneda lemma.* For a strict unit {lean}`e`, the composite of evaluation at
+{lean}`e` with the Yoneda cochains is homotopic to the identity of the morphism complex out of the
+free module of rank one: $`\delta K F + K \delta F = F - Y(F(e))`. -/
 theorem homDifferential_yonedaHomotopy_add (he : AA.StrictUnit e) {p q : ℤ} (hpq : q + 1 = p)
     (F : homCochains AA.toRightModule MM p) :
     (homDifferential AA.toRightModule MM q (yonedaHomotopy he.degree_zero hpq F) :
@@ -481,7 +493,7 @@ variable {R A M : Type u} [CommRing R] [AddCommGroup A] [Module R A] [AddCommGro
   {AA : AInfinityAlgebra R A}
   (MM : AInfinityRightModule AA M) {e : A}
 
-/-- Evaluation at a cycle `e` of degree zero, as a map of cochain complexes from the morphism
+/-- Evaluation at a cycle {lean}`e` of degree zero, as a map of cochain complexes from the morphism
 complex out of the free module of rank one to the underlying complex of the module. -/
 noncomputable def yonedaEval (he : e ∈ AA.grading.piece 0) (hde : AA.differential e = 0) :
     homComplex AA.toRightModule MM ⟶ MM.cochainComplex where
@@ -498,7 +510,7 @@ noncomputable def yonedaEval (he : e ∈ AA.grading.piece 0) (hde : AA.different
       LinearEquiv.apply_symm_apply, coe_evalUnitCochains, homComplexXEquiv_d]
     exact (evalUnit_homDifferential MM hde _).symm
 
-/-- In degree `p`, the evaluation map of complexes is evaluation at the unit. -/
+/-- In degree {lean}`p`, the evaluation map of complexes is evaluation at the unit. -/
 @[simp]
 theorem gradedCochainComplexXEquiv_yonedaEval_f (he : e ∈ AA.grading.piece 0)
     (hde : AA.differential e = 0) (p : ℤ) (F : (homComplex AA.toRightModule MM).X p) :
@@ -524,15 +536,15 @@ noncomputable def yoneda : MM.cochainComplex ⟶ homComplex AA.toRightModule MM 
       LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, homComplexXEquiv_d, hd]
     exact homDifferential_yonedaCochains MM _
 
-/-- In degree `p`, the Yoneda map of complexes is the degree-`p` Yoneda cochains. -/
+/-- In degree {lean}`p`, the Yoneda map of complexes is the degree-{lean}`p` Yoneda cochains. -/
 @[simp]
 theorem homComplexXEquiv_yoneda_f (p : ℤ) (x : MM.cochainComplex.X p) :
     homComplexXEquiv AA.toRightModule MM p (MM.yoneda.f p x) =
       MM.yonedaCochains p (gradedCochainComplexXEquiv p x) := by
   simp [yoneda]
 
-/-- If a degree-zero cycle `e` is a right unit for the binary module operation, evaluation at `e`
-is a left inverse of the Yoneda cochains. -/
+/-- If a degree-zero cycle {lean}`e` is a right unit for the binary module operation, evaluation at
+{lean}`e` is a left inverse of the Yoneda cochains. -/
 theorem yoneda_comp_yonedaEval (he : e ∈ AA.grading.piece 0) (hde : AA.differential e = 0)
     (hM : ∀ x, MM.m 2 x ![e] = x) : MM.yoneda ≫ MM.yonedaEval he hde = 𝟙 MM.cochainComplex := by
   ext p : 1
@@ -572,10 +584,10 @@ noncomputable def homotopyYonedaEvalCompYoneda (he : AA.StrictUnit e) :
     rw [eq_sub_iff_add_eq] at h
     exact h.symm.trans (by abel)
 
-/-- **The Yoneda lemma for right `A∞` modules.**  Over an `A∞` algebra with a strict unit `e`,
-for a module on which `e` is a right unit for the binary operation, evaluation at `e` is a
-homotopy equivalence from the morphism complex out of the free module of rank one to the
-underlying complex of the module, with homotopy inverse the Yoneda cochains. -/
+/-- *The Yoneda lemma for right $`A_\infty` modules.* Over an $`A_\infty` algebra with a strict unit
+{lean}`e`, for a module on which {lean}`e` is a right unit for the binary operation, evaluation at
+{lean}`e` is a homotopy equivalence from the morphism complex out of the free module of rank one to
+the underlying complex of the module, with homotopy inverse the Yoneda cochains. -/
 noncomputable def yonedaHomotopyEquiv (he : AA.StrictUnit e) (hM : ∀ x, MM.m 2 x ![e] = x) :
     HomotopyEquiv (homComplex AA.toRightModule MM) MM.cochainComplex where
   hom := MM.yonedaEval he.degree_zero he.differential_eq_zero
@@ -584,9 +596,9 @@ noncomputable def yonedaHomotopyEquiv (he : AA.StrictUnit e) (hM : ∀ x, MM.m 2
   homotopyInvHomId :=
     Homotopy.ofEq (MM.yoneda_comp_yonedaEval he.degree_zero he.differential_eq_zero hM)
 
-/-- Evaluation at a strict unit `e` is a quasi-isomorphism from the morphism complex out of the
-free module of rank one to the underlying complex of a module on which `e` is a right unit for the
-binary operation. -/
+/-- Evaluation at a strict unit {lean}`e` is a quasi-isomorphism from the morphism complex out of
+the free module of rank one to the underlying complex of a module on which {lean}`e` is a right unit
+for the binary operation. -/
 theorem quasiIso_yonedaEval (he : AA.StrictUnit e) (hM : ∀ x, MM.m 2 x ![e] = x) :
     QuasiIso (MM.yonedaEval he.degree_zero he.differential_eq_zero) :=
   (MM.yonedaHomotopyEquiv he hM).quasiIso_hom

@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.Homotopy
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting cocycles along a morphism of DG algebras
 
-The image of a twisting cocycle under a morphism `f : (𝒜, dA) → (ℬ, dB)` of differential graded
-algebras is a twisting cocycle (`TauCeti.TwistingCocycle.map`): `f` preserves degrees, commutes
-with the differentials and is multiplicative, so it carries the twisting equation over.
+The image of a twisting cocycle under a morphism
+$`f : (\mathcal{A}, \mathit{dA}) \to (\mathcal{B}, \mathit{dB})` of differential graded algebras is
+a twisting cocycle ({forward}`TauCeti.TwistingCocycle.map`): $`f` preserves degrees, commutes with
+the differentials and is multiplicative, so it carries the twisting equation over.
 
-For a differential graded right `ℬ`-module `(ℳ, dM)` and its restriction of scalars `f^* ℳ`, the
-twisted complex of `f^* ℳ` with a cocycle `m` is the twisted complex of `ℳ` with the cocycle
-`f ∘ m`: on underlying elements the two twisted differentials coincide
-(`TauCeti.val_twistedDifferential_restrictScalars`), so the identity of the underlying modules is
-an isomorphism of twisted cochain complexes
-(`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsIso`).  This is the algebraic part
-of the twist of a twisted complex by a rank-one local system, the source's
-Proposition `prop:FotimesL-mL`.
+For a differential graded right $`\mathcal{B}`-module $`(\mathcal{M}, \mathit{dM})` and its
+restriction of scalars $`f^* \mathcal{M}`, the twisted complex of $`f^* \mathcal{M}` with a cocycle
+$`m` is the twisted complex of $`\mathcal{M}` with the cocycle $`f \circ m`: on underlying elements
+the two twisted differentials coincide ({forward}`TauCeti.val_twistedDifferential_restrictScalars`),
+so the identity of the underlying modules is an isomorphism of twisted cochain complexes
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsIso`). This is the algebraic
+part of the twist of a twisted complex by a rank-one local system, the source's Proposition
+prop:FotimesL-mL.
 
-The same applies to the data comparing twisting cocycles. The image under `f` of a continuation
-cocycle `ν : mP → mQ` is a continuation cocycle `f ∘ mP → f ∘ mQ`
-(`TauCeti.ContinuationCocycle.map`), and the image of a parametrized cocycle is a parametrized
-cocycle between the images (`TauCeti.ParametrizedCocycle.map`).
+The same applies to the data comparing twisting cocycles. The image under $`f` of a continuation
+cocycle $`\nu : \mathit{mP} \to \mathit{mQ}` is a continuation cocycle
+$`f \circ \mathit{mP} \to f \circ \mathit{mQ}` ({forward}`TauCeti.ContinuationCocycle.map`), and the
+image of a parametrized cocycle is a parametrized cocycle between the images
+({forward}`TauCeti.ParametrizedCocycle.map`).
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.map`: the image of a twisting cocycle under a DG algebra morphism.
-* `TauCeti.ContinuationCocycle.map`, `TauCeti.ParametrizedCocycle.map`: the images of
-  continuation cocycles and parametrized cocycles.
-* `TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsIso`: the isomorphism between the
-  twisted complex of a restricted module and the twisted complex of the image cocycle.
+* {forward}`TauCeti.TwistingCocycle.map`: the image of a twisting cocycle under a DG algebra
+  morphism.
+* {forward}`TauCeti.ContinuationCocycle.map`, {forward}`TauCeti.ParametrizedCocycle.map`: the images
+  of continuation cocycles and parametrized cocycles.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsIso`: the isomorphism
+  between the twisted complex of a restricted module and the twisted complex of the image cocycle.
 
 ## References
 
@@ -66,7 +72,7 @@ namespace TwistingCocycle
 
 variable [Fintype P]
 
-/-- The **image of a twisting cocycle** under a morphism of differential graded algebras. -/
+/-- The *image of a twisting cocycle* under a morphism of differential graded algebras. -/
 def map (f : DGAlgHom hA hB) (m : TwistingCocycle 𝒜 dA P ind) :
     TwistingCocycle ℬ dB P ind where
   m x y := f (m.m x y)
@@ -107,8 +113,9 @@ namespace ContinuationCocycle
 variable {Q : Type uQ} {indQ : Q → ℤ} [Fintype P] [Fintype Q]
   {mP : TwistingCocycle 𝒜 dA P ind} {mQ : TwistingCocycle 𝒜 dA Q indQ}
 
-/-- The **image of a continuation cocycle** `ν : mP → mQ` under a morphism `f` of differential
-graded algebras, a continuation cocycle `f ∘ mP → f ∘ mQ`. -/
+/-- The *image of a continuation cocycle* $`\nu : \mathit{mP} \to \mathit{mQ}` under a morphism
+{lean}`f` of differential graded algebras, a continuation cocycle
+$`f \circ \mathit{mP} \to f \circ \mathit{mQ}`. -/
 def map (f : DGAlgHom hA hB) (ν : ContinuationCocycle mP mQ) :
     ContinuationCocycle (mP.map f) (mQ.map f) where
   ν x y := f (ν.ν x y)
@@ -152,8 +159,9 @@ variable {Q : Type uQ} {indQ : Q → ℤ} [Fintype P] [Fintype Q]
   {mP : TwistingCocycle 𝒜 dA P ind} {mQ : TwistingCocycle 𝒜 dA Q indQ}
   {ν₀ ν₁ : ContinuationCocycle mP mQ}
 
-/-- The **image of a parametrized cocycle** between `ν₀` and `ν₁` under a morphism `f` of
-differential graded algebras, a parametrized cocycle between the images of `ν₀` and `ν₁`. -/
+/-- The *image of a parametrized cocycle* between {lean}`ν₀` and {lean}`ν₁` under a morphism
+{lean}`f` of differential graded algebras, a parametrized cocycle between the images of {lean}`ν₀`
+and {lean}`ν₁`. -/
 def map (f : DGAlgHom hA hB) (η : ParametrizedCocycle ν₀ ν₁) :
     ParametrizedCocycle (ν₀.map f) (ν₁.map f) where
   h x y := f (η.h x y)
@@ -175,7 +183,7 @@ section Restrict
 variable {M : Type uM} [AddCommGroup M] [Module R M]
   {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ] (f : DGAlgHom hA hB)
 
-/-- The identification of `P → f^* M` with `P → M` matches the total gradings. -/
+/-- The identification of $`P \to f^* M` with $`P \to M` matches the total gradings. -/
 theorem map_twistedTotalGrading_restrictScalarsPiEquiv (n : ℤ) :
     (twistedTotalGrading (IsDGRightModule.restrictScalarsGrading (ℳ := ℳ) f) ind n).map
         (restrictScalarsPiEquiv (M := M) (P := P) f :
@@ -190,8 +198,8 @@ theorem map_twistedTotalGrading_restrictScalarsPiEquiv (n : ℤ) :
 
 variable [Fintype P] [Module Bᵐᵒᵖ M] [IsScalarTower R Bᵐᵒᵖ M] {dM : M →ₗ[R] M} (m : P → P → A)
 
-/-- On underlying elements, the twisted differential of a restricted module with the matrix `m` is
-the twisted differential of the original module with the matrix `f ∘ m`. -/
+/-- On underlying elements, the twisted differential of a restricted module with the matrix
+{lean}`m` is the twisted differential of the original module with the matrix $`f \circ m`. -/
 theorem val_twistedDifferential_restrictScalars (g : P → DGRightModule.RestrictScalars f M)
     (y : P) :
     (twistedDifferential m (IsDGRightModule.restrictScalarsGrading (ℳ := ℳ) f)
@@ -210,7 +218,7 @@ namespace TwistingCocycle
 variable [SetLike.GradedSMul (InternalGrading.ofDecomposition ℬ).opposite.piece ℳ]
   (m : TwistingCocycle 𝒜 dA P ind) (hM : IsDGRightModule hB ℳ dM)
 
-/-- The degree-`n` part of the identification of the two twisted complexes. -/
+/-- The degree-{lean}`n` part of the identification of the two twisted complexes. -/
 noncomputable def twistedCochainComplexRestrictScalarsXEquiv (n : ℤ) :
     (m.twistedCochainComplex (IsDGRightModule.restrictScalarsDifferential (dM := dM) f)
       (hM.restrictScalars f)).X n ≃ₗ[R]
@@ -220,7 +228,7 @@ noncomputable def twistedCochainComplexRestrictScalarsXEquiv (n : ℤ) :
       (map_twistedTotalGrading_restrictScalarsPiEquiv f n)).trans
       (twistedCochainComplexXEquiv (m.map f).mem_graded (m.map f).twisting hM n).symm
 
-/-- The degree-`n` identification is the identity of the underlying elements. -/
+/-- The degree-{lean}`n` identification is the identity of the underlying elements. -/
 theorem twistedCochainComplexXEquiv_restrictScalarsXEquiv (n : ℤ)
     (g : (m.twistedCochainComplex (IsDGRightModule.restrictScalarsDifferential (dM := dM) f)
       (hM.restrictScalars f)).X n) :
@@ -230,8 +238,8 @@ theorem twistedCochainComplexXEquiv_restrictScalarsXEquiv (n : ℤ)
         (twistedCochainComplexXEquiv m.mem_graded m.twisting (hM.restrictScalars f) n g) := by
   simp [twistedCochainComplexRestrictScalarsXEquiv]
 
-/-- **The twisted complex of a restricted module** with the cocycle `m` is isomorphic to the
-twisted complex of the original module with the image cocycle `f ∘ m`, through the identity of
+/-- *The twisted complex of a restricted module* with the cocycle {name}`m` is isomorphic to the
+twisted complex of the original module with the image cocycle $`f \circ m`, through the identity of
 the underlying modules. -/
 noncomputable def twistedCochainComplexRestrictScalarsIso :
     m.twistedCochainComplex (IsDGRightModule.restrictScalarsDifferential (dM := dM) f)

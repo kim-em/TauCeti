@@ -7,19 +7,26 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import TauCeti.Algebra.Homology.DerivedCategory.SingleTriangle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact triangles in the bounded below derived category
 
-A short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` in an abelian category gives a distinguished
-triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` of single complexes in the derived category (Mathlib's
-`CategoryTheory.ShortComplex.ShortExact.singleTriangle`). Its objects are bounded below, so it
-lifts to the bounded below derived category `DerivedCategory.Plus`
-(`CategoryTheory.ShortComplex.ShortExact.plusSingleTriangle`, an instance of
-`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle`), where it is still distinguished
-(`CategoryTheory.ShortComplex.ShortExact.plusSingleTriangle_distinguished`). Functors defined only
-on the bounded below derived category, such as Mathlib's right derived functors
-`CategoryTheory.Functor.rightDerivedFunctorPlus`, can therefore be applied to it.
+A short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` in an abelian
+category gives a distinguished triangle
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]` of single complexes in the
+derived category (Mathlib's {name}`CategoryTheory.ShortComplex.ShortExact.singleTriangle`). Its
+objects are bounded below, so it lifts to the bounded below derived category
+{name}`DerivedCategory.Plus` ({forward}`CategoryTheory.ShortComplex.ShortExact.plusSingleTriangle`,
+an instance of {name}`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle`), where it is still
+distinguished ({forward}`CategoryTheory.ShortComplex.ShortExact.plusSingleTriangle_distinguished`).
+Functors defined only on the bounded below derived category, such as Mathlib's right derived
+functors
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus")}`CategoryTheory.Functor.rightDerivedFunctorPlus`,
+can therefore be applied to it.
 -/
 
 @[expose] public section
@@ -34,8 +41,8 @@ namespace CategoryTheory.ShortComplex.ShortExact
 
 variable {S : ShortComplex A}
 
-/-- The triangle of bounded below single objects associated with a short exact sequence: the
-lift `CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle` of the derived single triangle to
+/-- The triangle of bounded below single objects associated with a short exact sequence: the lift
+{name}`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle` of the derived single triangle to
 the bounded below derived category. -/
 noncomputable abbrev plusSingleTriangle (hS : S.ShortExact) : Triangle (DerivedCategory.Plus A) :=
   hS.liftSingleTriangle _ (fun _ ↦ ⟨0, inferInstance⟩)

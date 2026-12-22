@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
 public import TauCeti.LinearAlgebra.Pi.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of special contractions
 
-A family of special contractions `c i` of `(M i, dM i)` onto `(N i, dN i)` gives a special
-contraction of the product `(∀ i, M i)`, with the coordinatewise differential
-`LinearMap.piMap dM`, onto `(∀ i, N i)` with `LinearMap.piMap dN`: its inclusion, projection and
-homotopy act coordinatewise (`TauCeti.LinearSpecialContraction.pi`).
+A family of special contractions $`c(i)` of $`(M(i), \operatorname{dM}(i))` onto
+$`(N(i), \operatorname{dN}(i))` gives a special contraction of the product $`(\forall i, M(i))`,
+with the coordinatewise differential {name}`LinearMap.piMap` $`\operatorname{dM}`, onto
+$`(\forall i, N(i))` with {name}`LinearMap.piMap` $`\operatorname{dN}`: its inclusion, projection
+and homotopy act coordinatewise ({forward}`TauCeti.LinearSpecialContraction.pi`).
 
-Over a finite index set this is the *diagonal* contraction of a direct sum of complexes: its
-inclusion and projection intertwine the coordinate idempotents `single i ∘ proj i` of the two
-products, and its homotopy commutes with them
-(`TauCeti.LinearSpecialContraction.pi_incl_comp_single_comp_proj`,
-`TauCeti.LinearSpecialContraction.single_comp_proj_comp_pi_proj`,
-`TauCeti.LinearSpecialContraction.commute_single_comp_proj_pi_homotopy`). These are the hypotheses
-under which the perturbation lemma for strictly triangular perturbations
-(`TauCeti.Algebra.Homology.Contraction.Perturbation.Triangular`) transfers the arrows between the
-summands of a direct sum of complexes to the contracted summands.
+Over a finite index set this is the _diagonal_ contraction of a direct sum of complexes: its
+inclusion and projection intertwine the coordinate idempotents {name}`LinearMap.single` $`i`
+composed with {name}`LinearMap.proj` $`i` of the two products, and its homotopy commutes with them
+({forward}`TauCeti.LinearSpecialContraction.pi_incl_comp_single_comp_proj`,
+{forward}`TauCeti.LinearSpecialContraction.single_comp_proj_comp_pi_proj`,
+{forward}`TauCeti.LinearSpecialContraction.commute_single_comp_proj_pi_homotopy`). These are the
+hypotheses under which the perturbation lemma for strictly triangular perturbations
+({module -checked}`TauCeti.Algebra.Homology.Contraction.Perturbation.Triangular`) transfers the
+arrows between the summands of a direct sum of complexes to the contracted summands.
 
 ## Main definitions
 
-* `TauCeti.LinearSpecialContraction.pi`: the product of a family of special contractions.
+* {forward}`TauCeti.LinearSpecialContraction.pi`: the product of a family of special contractions.
 
 ## Main results
 
-* `TauCeti.LinearSpecialContraction.pi_incl_comp_single_comp_proj`,
-  `TauCeti.LinearSpecialContraction.single_comp_proj_comp_pi_proj`,
-  `TauCeti.LinearSpecialContraction.commute_single_comp_proj_pi_homotopy`: the product contraction
-  is diagonal with respect to the coordinate idempotents.
+* {forward}`TauCeti.LinearSpecialContraction.pi_incl_comp_single_comp_proj`,
+  {forward}`TauCeti.LinearSpecialContraction.single_comp_proj_comp_pi_proj`,
+  {forward}`TauCeti.LinearSpecialContraction.commute_single_comp_proj_pi_homotopy`: the product
+  contraction is diagonal with respect to the coordinate idempotents.
 -/
 
 public section
@@ -49,9 +53,10 @@ variable {R : Type*} [Semiring R] {ι : Type*} {M N : ι → Type*} [∀ i, AddC
   {dM : ∀ i, Module.End R (M i)} {dN : ∀ i, Module.End R (N i)}
   (c : ∀ i, LinearSpecialContraction (dM i) (dN i))
 
-/-- **The product of special contractions.** Special contractions `c i` of `(M i, dM i)` onto
-`(N i, dN i)` give a special contraction of `(∀ i, M i)`, with the coordinatewise differential,
-onto `(∀ i, N i)`, whose inclusion, projection and homotopy act coordinatewise. -/
+/-- *The product of special contractions.* Special contractions $`c(i)` of
+$`(M(i), \operatorname{dM}(i))` onto $`(N(i), \operatorname{dN}(i))` give a special contraction of
+{lean}`(∀ i, M i)`, with the coordinatewise differential, onto {lean}`(∀ i, N i)`, whose inclusion,
+projection and homotopy act coordinatewise. -/
 def pi : LinearSpecialContraction (piMap dM) (piMap dN) where
   incl := piMap fun i ↦ (c i).incl
   proj := piMap fun i ↦ (c i).proj

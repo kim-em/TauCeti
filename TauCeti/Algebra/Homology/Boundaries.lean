@@ -7,27 +7,35 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential onto the boundaries
 
-Let `K` be a homological complex.  Write `Zⱼ` for its cycles in degree `j`, `Hⱼ` for its homology
-and `Bⱼ = ker (Zⱼ ⟶ Hⱼ)` for its boundaries, the kernel of the projection of the cycles onto the
-homology.  The differential `Kᵢ ⟶ Kⱼ` corestricts to a morphism `K.toBoundaries i j : Kᵢ ⟶ Bⱼ`;
-this needs only zero morphisms and the existence of `Hⱼ` and `Bⱼ`.  In an abelian category, for a
-relation `i → j` of the shape it is the cokernel of the inclusion `Zᵢ ⟶ Kᵢ` of the cycles
-(`HomologicalComplex.toBoundariesIsCokernel`), so that `0 ⟶ Zᵢ ⟶ Kᵢ ⟶ Bⱼ ⟶ 0` is short exact.
+Let $`K` be a homological complex. Write $`Z_j` for its cycles in degree $`j`, $`H_j` for its
+homology and $`B_j = \ker (Z_j \longrightarrow H_j)` for its boundaries, the kernel of the
+projection of the cycles onto the homology. The differential $`K_i \longrightarrow K_j` corestricts
+to a morphism $`K.\operatorname{toBoundaries}(i, j) : K_i \longrightarrow B_j`; this needs only zero
+morphisms and the existence of $`H_j` and $`B_j`. In an abelian category, for a relation $`i \to j`
+of the shape it is the cokernel of the inclusion $`Z_i \longrightarrow K_i` of the cycles
+({forward}`HomologicalComplex.toBoundariesIsCokernel`), so that
+$`0 \longrightarrow Z_i \longrightarrow K_i \longrightarrow B_j \longrightarrow 0` is short exact.
 
-Together with `0 ⟶ Bⱼ ⟶ Zⱼ ⟶ Hⱼ ⟶ 0`, this is the decomposition of a complex into cycles,
-boundaries and homology, used for splitting complexes and for the universal coefficient sequence.
+Together with $`0 \longrightarrow B_j \longrightarrow Z_j \longrightarrow H_j \longrightarrow 0`,
+this is the decomposition of a complex into cycles, boundaries and homology, used for splitting
+complexes and for the universal coefficient sequence.
 
 ## Main declarations
 
-* `HomologicalComplex.toBoundaries`: the corestriction `Kᵢ ⟶ Bⱼ` of the differential.
-* `HomologicalComplex.epi_toBoundaries`: it is an epimorphism for a relation `i → j`.
-* `HomologicalComplex.toBoundariesIsCokernel`: it is then the cokernel of `Zᵢ ⟶ Kᵢ`.
-* `HomologicalComplex.ExactAt.isIso_kernel_ι_homologyπ`: at a degree where `K` is exact, the
-  boundaries are all of the cycles.
+* {forward}`HomologicalComplex.toBoundaries`: the corestriction $`K_i \longrightarrow B_j` of the
+  differential.
+* {forward}`HomologicalComplex.epi_toBoundaries`: it is an epimorphism for a relation $`i \to j`.
+* {forward}`HomologicalComplex.toBoundariesIsCokernel`: it is then the cokernel of
+  $`Z_i \longrightarrow K_i`.
+* {forward}`HomologicalComplex.ExactAt.isIso_kernel_ι_homologyπ`: at a degree where $`K` is exact,
+  the boundaries are all of the cycles.
 -/
 
 public section
@@ -44,7 +52,8 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C] (K : HomologicalComplex C c)
 
-/-- The corestriction `Kᵢ ⟶ Bⱼ` of the differential to the boundaries `Bⱼ = ker (Zⱼ ⟶ Hⱼ)`. -/
+/-- The corestriction $`K_i \longrightarrow B_j` of the differential to the boundaries
+$`B_j = \ker (Z_j \longrightarrow H_j)`. -/
 def toBoundaries (i j : ι) [K.HasHomology j] [HasKernel (K.homologyπ j)] :
     K.X i ⟶ kernel (K.homologyπ j) :=
   kernel.lift _ (K.toCycles i j) (K.toCycles_comp_homologyπ i j)
@@ -72,8 +81,8 @@ lemma d_toBoundaries (h i j : ι) [K.HasHomology j] [HasKernel (K.homologyπ j)]
 
 variable {K}
 
-/-- At a degree where a complex is exact, the boundaries `Bⱼ = ker (Zⱼ ⟶ Hⱼ)` are all of the
-cycles. -/
+/-- At a degree where a complex is exact, the boundaries $`B_j = \ker (Z_j \longrightarrow H_j)` are
+all of the cycles. -/
 lemma ExactAt.isIso_kernel_ι_homologyπ {j : ι} [K.HasHomology j] [HasKernel (K.homologyπ j)]
     (hj : K.ExactAt j) : IsIso (kernel.ι (K.homologyπ j)) :=
   kernel.ι_of_zero (hj.isZero_homology.eq_of_tgt _ _)
@@ -82,16 +91,17 @@ end HasZeroMorphisms
 
 variable [Abelian C] (K : HomologicalComplex C c)
 
-/-- For a relation `i → j` of the shape, the corestriction `Kᵢ ⟶ Bⱼ` of the differential is an
-epimorphism, because the homology `Hⱼ` is the cokernel of `Kᵢ ⟶ Zⱼ`. -/
+/-- For a relation $`i \to j` of the shape, the corestriction $`K_i \longrightarrow B_j` of the
+differential is an epimorphism, because the homology $`H_j` is the cokernel of
+$`K_i \longrightarrow Z_j`. -/
 lemma epi_toBoundaries {i j : ι} (hij : c.Rel i j) : Epi (K.toBoundaries i j) :=
   (ShortComplex.exact_of_g_is_cokernel
     (ShortComplex.mk (K.toCycles i j) (K.homologyπ j) (K.toCycles_comp_homologyπ i j))
     (K.homologyIsCokernel i j (c.prev_eq' hij))).epi_kernelLift
 
-/-- For a relation `i → j` of the shape, the corestriction `Kᵢ ⟶ Bⱼ` of the differential is the
-cokernel of the inclusion `Zᵢ ⟶ Kᵢ` of the cycles: it is an epimorphism whose kernel is `Zᵢ`, the
-kernel of the differential. -/
+/-- For a relation $`i \to j` of the shape, the corestriction $`K_i \longrightarrow B_j` of the
+differential is the cokernel of the inclusion $`Z_i \longrightarrow K_i` of the cycles: it is an
+epimorphism whose kernel is $`Z_i`, the kernel of the differential. -/
 def toBoundariesIsCokernel {i j : ι} (hij : c.Rel i j) :
     IsColimit (CokernelCofork.ofπ (K.toBoundaries i j) (K.iCycles_toBoundaries i j)) :=
   have := K.epi_toBoundaries hij

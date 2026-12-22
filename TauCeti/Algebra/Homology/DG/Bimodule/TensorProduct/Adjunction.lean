@@ -8,31 +8,34 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import TauCeti.Algebra.Homology.DG.Bimodule.InternalHom.Functor
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor--Hom adjunction for differential graded modules
 
-For a differential graded `(A, B)`-bimodule `M`, ordinary balanced tensor product with `M`
-is left adjoint to the internal Hom out of `M`:
+For a differential graded $`(A, B)`-bimodule $`M`, ordinary balanced tensor product with $`M`
+is left adjoint to the internal Hom out of $`M`:
 
-`Hom_B(L ⊗_A M, N) ≃ Hom_A(L, Hom_B(M, N))`.
+$`\operatorname{Hom}_B(L \otimes_A M, N) \simeq \operatorname{Hom}_A(L, \operatorname{Hom}_B(M, N))`.
 
-The equivalence sends a morphism `f` to `l ↦ (m ↦ f(l ⊗ m))`.  Its inverse evaluates a
-morphism `g` on pure tensors by `l ⊗ m ↦ g(l)(m)`.  The total grading and the Koszul
-differentials on the tensor product and internal Hom make both maps morphisms of DG right
-modules.  No flatness hypothesis is needed because this is the underived adjunction.
+The equivalence sends a morphism $`f` to $`l \mapsto (m \mapsto f(l \otimes m))`. Its inverse
+evaluates a morphism $`g` on pure tensors by $`l \otimes m \mapsto g(l)(m)`. The total grading and
+the Koszul differentials on the tensor product and internal Hom make both maps morphisms of DG right
+modules. No flatness hypothesis is needed because this is the underived adjunction.
 
 The three carriers are kept in a common universe, so the internal Hom remains in that universe and
 the two functors form an adjoint pair between the chosen categories of small DG modules.
 
 ## Main definitions
 
-* `TauCeti.DGBimoduleCat.tensorHomEquiv`: the tensor--Hom equivalence on morphisms.
-* `TauCeti.DGBimoduleCat.tensorInternalHomAdjunction`: the resulting adjunction.
+* {forward}`TauCeti.DGBimoduleCat.tensorHomEquiv`: the tensor--Hom equivalence on morphisms.
+* {forward}`TauCeti.DGBimoduleCat.tensorInternalHomAdjunction`: the resulting adjunction.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -278,8 +281,8 @@ end TensorHom
 
 open TensorHom
 
-/-- **The tensor--Hom equivalence** for DG modules.  A morphism
-`L ⊗_A M ⟶ N` corresponds to the morphism `L ⟶ Hom_B(M, N)` obtained by currying. -/
+/-- *The tensor--Hom equivalence* for DG modules. A morphism $`L \otimes_A M \longrightarrow N`
+corresponds to the morphism $`L \longrightarrow \operatorname{Hom}_B(M, N)` obtained by currying. -/
 def tensorHomEquiv (L : DGRightModuleCat.{uR, uA, u} hA)
     (N : DGRightModuleCat.{uR, uB, u} hB) :
     (DGRightModuleCat.tensorBimoduleObj L M ⟶ N) ≃ (L ⟶ M.internalHomObj N) where
@@ -296,8 +299,8 @@ def tensorHomEquiv (L : DGRightModuleCat.{uR, uA, u} hA)
     intro m
     rw [curry_apply, uncurry_tmul]
 
-/-- The tensor--Hom equivalence evaluates a curried morphism on `l` and `m` by applying the
-original morphism to `l ⊗ m`. -/
+/-- The tensor--Hom equivalence evaluates a curried morphism on {lean}`l` and {lean}`m` by applying
+the original morphism to $`l \otimes m`. -/
 @[simp]
 theorem tensorHomEquiv_apply_apply
     (f : DGRightModuleCat.tensorBimoduleObj L M ⟶ N) (l : L) (m : M) :
@@ -336,7 +339,7 @@ theorem tensorHomEquiv_naturality_right
     DGRightModuleCat.comp_apply, DGBimoduleCat.internalHom_map_apply,
     tensorHomEquiv_apply_apply]
 
-/-- **Tensoring with a DG bimodule is left adjoint to its internal Hom functor.** -/
+/-- *Tensoring with a DG bimodule is left adjoint to its internal Hom functor.* -/
 def tensorInternalHomAdjunction :
     DGRightModuleCat.tensorBimoduleFunctor.flip.obj M ⊣ M.internalHom :=
   Adjunction.mkOfHomEquiv
@@ -354,14 +357,14 @@ def tensorInternalHomAdjunction :
           DGRightModuleCat.comp_apply]
       homEquiv_naturality_right := tensorHomEquiv_naturality_right (M := M) }
 
-/-- The hom-set equivalence of the tensor--internal-Hom adjunction is `tensorHomEquiv`. -/
+/-- The hom-set equivalence of the tensor--internal-Hom adjunction is {name}`tensorHomEquiv`. -/
 @[simp]
 theorem tensorInternalHomAdjunction_homEquiv
     (L : DGRightModuleCat.{uR, uA, u} hA) (N : DGRightModuleCat.{uR, uB, u} hB) :
     (tensorInternalHomAdjunction (M := M)).homEquiv L N = tensorHomEquiv (M := M) L N := by
   rw [tensorInternalHomAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
 
-/-- The unit of the tensor--internal-Hom adjunction sends `l` to `m ↦ l ⊗ m`. -/
+/-- The unit of the tensor--internal-Hom adjunction sends {lean}`l` to $`m \mapsto l \otimes m`. -/
 -- Evaluate before `simp` unfolds the functor composites in the coercion's type.
 @[simp↓]
 theorem tensorInternalHomAdjunction_unit_app_apply_apply

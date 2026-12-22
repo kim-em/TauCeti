@@ -7,35 +7,51 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.CategoryTheory.Abelian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Anticommutativity of `Ext¹` connecting classes in a 3 × 3 diagram
+# Anticommutativity of $`\operatorname{Ext}^1` connecting classes in a 3 × 3 diagram
 
-In an abelian category `ℬ` with `[HasExt ℬ]`, a 3 × 3 diagram `D : ShortComplex (ShortComplex ℬ)`
-with short exact rows and short exact outer columns has two ways to compose `Ext¹` connecting
-classes from `D.X₃.X₃` to `D.X₁.X₁` in `Ext²`. This file proves that those two composites differ
-by a sign, and derives the functorial form for an objectwise short exact sequence of functors
-`S : ShortComplex (𝒜 ⥤ ℬ)` applied to a short exact sequence `T : ShortComplex 𝒜`.
+In an abelian category $`\mathcal{B}` with an instance {name}`CategoryTheory.HasExt` on
+$`\mathcal{B}`, a 3 × 3 diagram $`D`, a {name}`CategoryTheory.ShortComplex` of
+{name}`CategoryTheory.ShortComplex`s in $`\mathcal{B}` with short exact rows and short exact outer
+columns has two ways to compose $`\operatorname{Ext}^1` connecting classes from the object $`X_3` of
+the row $`X_3` of $`D` to the object $`X_1` of the row $`X_1` of $`D` in $`\operatorname{Ext}^2`.
+This file proves that those two composites differ by a sign, and derives the functorial form for an
+objectwise short exact sequence $`S` of functors from $`\mathcal{A}` to $`\mathcal{B}` (a
+{name}`CategoryTheory.ShortComplex` in the functor category) applied to a short exact sequence
+$`T`, a {name}`CategoryTheory.ShortComplex` in $`\mathcal{A}`.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.exists_cokernel_map_extClass`: given a short exact
-  sequence `S` and a commutative square from `S.f` to a monomorphism `α`, there is a morphism
-  `c : S.X₃ ⟶ cokernel α` comparing `S.extClass` with the extension class of
-  `0 → A → B → cokernel α → 0`.
-* `CategoryTheory.ShortComplex.extClass_anticomm`: for a 3 × 3 diagram
-  `D : ShortComplex (ShortComplex ℬ)` with short exact rows `hrow₁`, `hrow₂`, `hrow₃` and short
-  exact outer columns `hcol₁`, `hcol₃`, the two diagrammatic composites in `Ext²` satisfy
-  `hcol₃.extClass.comp hrow₁.extClass rfl = -(hrow₃.extClass.comp hcol₁.extClass rfl)`.
-* `CategoryTheory.ShortComplex.ShortExact.extClass_anticomm`: specialization to the 3 × 3 diagram
-  obtained by applying an objectwise short exact sequence of functors `S : ShortComplex (𝒜 ⥤ ℬ)`
-  (with `S.X₁`, `S.X₃` exact) to a short exact sequence `T : ShortComplex 𝒜`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.exists_cokernel_map_extClass`: given a short
+  exact sequence $`S` and a commutative square from the map {name}`CategoryTheory.ShortComplex.f` of
+  $`S` to a monomorphism $`\alpha`, there is a morphism $`c` from the third object $`X_3` of $`S` to
+  $`\operatorname{cokernel}(\alpha)` comparing
+  {name}`CategoryTheory.ShortComplex.ShortExact.extClass` of $`S` with the extension class of
+  $`0 \to A \to B \to \operatorname{cokernel}(\alpha) \to 0`.
+* {forward}`CategoryTheory.ShortComplex.extClass_anticomm`: for a 3 × 3 diagram $`D`, a
+  {name}`CategoryTheory.ShortComplex` of {name}`CategoryTheory.ShortComplex`s in $`\mathcal{B}` with
+  short exact rows $`\mathit{hrow}_1`, $`\mathit{hrow}_2`, $`\mathit{hrow}_3` and short exact outer
+  columns $`\mathit{hcol}_1`, $`\mathit{hcol}_3`, the two diagrammatic composites in
+  $`\operatorname{Ext}^2` satisfy the extension class of $`\mathit{hcol}_3` composed (via
+  {name}`CategoryTheory.Abelian.Ext.comp`) with that of $`\mathit{hrow}_1` is the negative of the
+  extension class of $`\mathit{hrow}_3` composed with that of $`\mathit{hcol}_1`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.extClass_anticomm`: specialization to the 3 × 3
+  diagram obtained by applying an objectwise short exact sequence of functors $`S` from
+  $`\mathcal{A}` to $`\mathcal{B}` (with the functor {name}`CategoryTheory.ShortComplex.X₁` of
+  $`S`, the functor {name}`CategoryTheory.ShortComplex.X₃` of $`S` exact) to a short exact sequence
+  $`T`, a
+  {name}`CategoryTheory.ShortComplex` in $`\mathcal{A}`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean`
-(`exists_cokernel_map_extClass`, `extClass_anticomm`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), file src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean
+({forward (full := CategoryTheory.ShortComplex.ShortExact.exists_cokernel_map_extClass)}`exists_cokernel_map_extClass`,
+{forward (full := CategoryTheory.ShortComplex.extClass_anticomm)}`extClass_anticomm`).
 -/
 
 public section
@@ -51,10 +67,12 @@ section Diagram
 
 variable {ℬ : Type u₂} [Category.{v₂} ℬ] [Abelian ℬ] [HasExt.{w} ℬ]
 
-/-- Given a short exact sequence `S`, a monomorphism `α : A ⟶ B`, and morphisms `a : S.X₁ ⟶ A` and
-`b : S.X₂ ⟶ B` with `a ≫ α = S.f ≫ b`, there is a morphism `c : S.X₃ ⟶ cokernel α` commuting with
-the quotient maps such that `S.extClass` composed with `mk₀ a` equals `mk₀ c` composed with the
-extension class of `0 → A → B → cokernel α → 0`. -/
+/-- Given a short exact sequence {lean}`S`, a monomorphism $`\alpha : A \longrightarrow B`, and
+morphisms {lean}`a : S.X₁ ⟶ A` and {lean}`b : S.X₂ ⟶ B` with {lean}`a ≫ α = S.f ≫ b`, there is a
+morphism $`c` from the third object $`X_3` of $`S` to $`\operatorname{cokernel}(\alpha)` commuting
+with the quotient maps such that {name}`CategoryTheory.ShortComplex.ShortExact.extClass` of $`S`
+composed with {lean}`mk₀ a` equals $`mk_0 c` composed with the extension class of
+$`0 \to A \to B \to \operatorname{cokernel}(\alpha) \to 0`. -/
 theorem ShortExact.exists_cokernel_map_extClass {S : ShortComplex ℬ} (hS : S.ShortExact)
     {A B : ℬ} (α : A ⟶ B) [Mono α] (a : S.X₁ ⟶ A) (b : S.X₂ ⟶ B)
     (h_square : a ≫ α = S.f ≫ b) :
@@ -67,9 +85,9 @@ theorem ShortExact.exists_cokernel_map_extClass {S : ShortComplex ℬ} (hS : S.S
     (by rw [← reassoc_of% h_square, cokernel.condition, Limits.comp_zero])
   exact ⟨c, hc, hS.extClass_naturality ⟨exact_cokernel α⟩ ⟨a, b, c, h_square, hc.symm⟩⟩
 
-/-- In a 3 × 3 diagram `D : ShortComplex (ShortComplex ℬ)` whose three rows and two outer columns
-are short exact, the two composites of `Ext¹` connecting classes from `D.X₃.X₃` to `D.X₁.X₁` in
-`Ext²` differ by a sign. -/
+/-- In a 3 × 3 diagram {lean}`D : ShortComplex (ShortComplex ℬ)` whose three rows and two outer
+columns are short exact, the two composites of $`\operatorname{Ext}^1` connecting classes from
+{lean}`D.X₃.X₃` to {lean}`D.X₁.X₁` in $`\operatorname{Ext}^2` differ by a sign. -/
 theorem extClass_anticomm (D : ShortComplex (ShortComplex ℬ))
     (hrow₁ : D.X₁.ShortExact) (hrow₂ : D.X₂.ShortExact) (hrow₃ : D.X₃.ShortExact)
     (hcol₁ : (D.map π₁).ShortExact) (hcol₃ : (D.map π₃).ShortExact) :
@@ -119,9 +137,9 @@ section Functor
 variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [Abelian 𝒜]
   {ℬ : Type u₂} [Category.{v₂} ℬ] [Abelian ℬ] [HasExt.{w} ℬ]
 
-/-- Specialization of `ShortComplex.extClass_anticomm` to the 3 × 3 diagram obtained by applying
-an objectwise short exact sequence of functors `S : ShortComplex (𝒜 ⥤ ℬ)` (with `S.X₁`, `S.X₃`
-exact) to a short exact sequence `T : ShortComplex 𝒜`. -/
+/-- Specialization of {name}`ShortComplex.extClass_anticomm` to the 3 × 3 diagram obtained by
+applying an objectwise short exact sequence of functors {lean}`S : ShortComplex (𝒜 ⥤ ℬ)` (with
+{lean}`S.X₁`, {lean}`S.X₃` exact) to a short exact sequence {lean}`T : ShortComplex 𝒜`. -/
 theorem ShortExact.extClass_anticomm {T : ShortComplex 𝒜} (hT : T.ShortExact)
     (S : ShortComplex (𝒜 ⥤ ℬ))
     [PreservesFiniteLimits S.X₁] [PreservesFiniteColimits S.X₁]

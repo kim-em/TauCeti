@@ -9,60 +9,66 @@ public import TauCeti.Algebra.Homology.CochainComplex.DirectSum
 public import TauCeti.Algebra.Homology.DG.Module.Right.SingleObj
 public import TauCeti.Algebra.Module.GradedModule.GradedObject
 public import TauCeti.CategoryTheory.DG.CochainComplex.HomotopyCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right DG modules are equivalent to DG modules over the one-object DG category
 
-`TauCeti.DGRightModuleCat.singleObjFunctor` sends a right DG module over a DG algebra
-`h : IsDGAlgebra 𝒜 d` to a DG functor `(DGSingleObj h)ᵒᵖ ⥤ C(R)`, and it is fully faithful.  This
-file proves that it is essentially surjective, hence an equivalence of categories: a DG module
-over the one-object DG category is the same thing as a right DG module over the algebra.
+{name}`TauCeti.DGRightModuleCat.singleObjFunctor` sends a right DG module over a DG algebra $`h` of
+type {name}`TauCeti.IsDGAlgebra` $`\mathcal{A}` $`d` to a DG functor
+$`\operatorname{DGSingleObj}(h)^{\mathrm{op}} \to C(R)`, and it is fully faithful. This file proves
+that it is essentially surjective, hence an equivalence of categories: a DG module over the
+one-object DG category is the same thing as a right DG module over the algebra.
 
-Given a DG functor `F`, write `X` for the complex `F(⋆)` of its unique object.  The right DG module
-`TauCeti.DGRightModuleCat.ofDGFunctor F` has as underlying graded module the external direct sum
-`⨁ p, X^p`, with its canonical internal grading, and as differential the differential of `X`
-(`CochainComplex.directSumDifferential`).  A homogeneous element `a` of degree `n` of the
-algebra acts on an element `x` of degree `p` by removing the Koszul sign of the signed right
-action of `TauCeti.DGRightModuleCat.toDGFunctor`:
+Given a DG functor $`F`, write $`X` for the complex $`F(\star)` of its unique object. The right DG
+module {forward}`TauCeti.DGRightModuleCat.ofDGFunctor` applied to $`F` has as underlying graded
+module the external direct sum $`\bigoplus p, X^p`, with its canonical internal grading, and as
+differential the differential of $`X` ({name}`CochainComplex.directSumDifferential`). A homogeneous
+element $`a` of degree $`n` of the algebra acts on an element $`x` of degree $`p` by removing the
+Koszul sign of the signed right action of {name}`TauCeti.DGRightModuleCat.toDGFunctor`:
 
-`x · a = (-1) ^ (n * p) • F(a)(x)`.
+$`x \cdot a = (-1)^{n \cdot p} \cdot F(a)(x)`.
 
-The DG functor laws of `F` give the right-module laws: preservation of identities gives
-`x · 1 = x`, preservation of composition gives `x · (a * b) = (x · a) · b`, and commutation with
-the differentials of the Hom complexes gives the right Leibniz rule.  The signs `(-1) ^ (n * p)`
-then cancel against those of the signed action, so that the DG module of `ofDGFunctor F` is
-isomorphic to `F` (`TauCeti.DGRightModuleCat.toDGFunctorOfDGFunctorIso`), with components the
-identification of `X^p` with its copy in the direct sum.
+The DG functor laws of $`F` give the right-module laws: preservation of identities gives
+$`x \cdot 1 = x`, preservation of composition gives $`x \cdot (a \cdot b) = (x \cdot a) \cdot b`,
+and commutation with the differentials of the Hom complexes gives the right Leibniz rule. The signs
+$`(-1)^{n \cdot p}` then cancel against those of the signed action, so that the DG module of
+{forward_lean (ns := TauCeti.DGRightModuleCat)}`ofDGFunctor F` is isomorphic to $`F`
+({forward}`TauCeti.DGRightModuleCat.toDGFunctorOfDGFunctorIso`), with components the identification
+of $`X^p` with its copy in the direct sum.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.ofDGFunctor`: the right DG module of a DG module over the one-object
-  DG category, with `TauCeti.DGRightModuleCat.ofDGFunctorIncl` the inclusions of the terms of the
-  complex.
-* `TauCeti.DGRightModuleCat.toDGFunctorOfDGFunctorIso`: its DG module is isomorphic to the
+* {forward}`TauCeti.DGRightModuleCat.ofDGFunctor`: the right DG module of a DG module over the
+  one-object DG category, with {forward}`TauCeti.DGRightModuleCat.ofDGFunctorIncl` the inclusions of
+  the terms of the complex.
+* {forward}`TauCeti.DGRightModuleCat.toDGFunctorOfDGFunctorIso`: its DG module is isomorphic to the
   original DG functor.
 
 ## Main results
 
-* `TauCeti.DGRightModuleCat.op_smul_ofDGFunctorIncl`,
-  `TauCeti.DGRightModuleCat.differential_ofDGFunctorIncl` and
-  `TauCeti.DGRightModuleCat.mem_ofDGFunctor_grading_iff`: the action, differential and grading of
-  `ofDGFunctor F` on the terms of the complex.
-* `TauCeti.DGRightModuleCat.ofDGFunctorIncl_toDGFunctorOfDGFunctorIso_hom_v_apply`: the
+* {forward}`TauCeti.DGRightModuleCat.op_smul_ofDGFunctorIncl`,
+  {forward}`TauCeti.DGRightModuleCat.differential_ofDGFunctorIncl` and
+  {forward}`TauCeti.DGRightModuleCat.mem_ofDGFunctor_grading_iff`: the action, differential and
+  grading of {forward_lean (ns := TauCeti.DGRightModuleCat)}`ofDGFunctor F` on the terms of the
+  complex.
+* {forward}`TauCeti.DGRightModuleCat.ofDGFunctorIncl_toDGFunctorOfDGFunctorIso_hom_v_apply`: the
   components of the isomorphism.
-* `TauCeti.DGRightModuleCat.singleObjFunctor` is essentially surjective, hence an equivalence
-  of categories (`Functor.IsEquivalence`).
+* {name}`TauCeti.DGRightModuleCat.singleObjFunctor` is essentially surjective, hence an equivalence
+  of categories ({name (full := CategoryTheory.Functor.IsEquivalence)}`Functor.IsEquivalence`).
 
 ## Implementation notes
 
 The right action is assembled from the actions of homogeneous elements as a ring homomorphism
-`Aᵐᵒᵖ →+* Module.End R (⨁ p, X^p)`.  The algebra, the ground ring and the modules share one
-universe, as for `TauCeti.DGRightModuleCat.singleObjFunctor`.
+$`A^{\mathrm{op}} \to_{+*} \operatorname{End}_R(\bigoplus p, X^p)`.  The algebra, the ground
+ring and the modules share one universe, as for {name}`TauCeti.DGRightModuleCat.singleObjFunctor`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -86,8 +92,8 @@ variable (F : DGFunctor R (DGSingleObj h)ᵒᵖ (CochainComplex (ModuleCat.{u} R
 private abbrev cx : CochainComplex (ModuleCat.{u} R) ℤ :=
   F.toEnrichedFunctor.obj (Opposite.op (DGSingleObj.star h))
 
-/-- The action of a homogeneous element of degree `n`: the image under `F` of the corresponding
-morphism of the one-object DG category. -/
+/-- The action of a homogeneous element of degree {lean}`n`: the image under {lean}`F` of the
+corresponding morphism of the one-object DG category. -/
 private noncomputable def action (n : ℤ) : 𝒜 n →ₗ[R] Cochain (cx F) (cx F) n :=
   F.toEnrichedFunctor.dgMap n (X := Opposite.op (DGSingleObj.star h))
       (Y := Opposite.op (DGSingleObj.star h)) ∘ₗ
@@ -115,7 +121,7 @@ private theorem action_one (e : 𝒜 0) (he : (e : A) = 1) :
     exact (DGSingleObj.dgHomEquiv_dgId _).symm
   rw [action_apply, hid, EnrichedFunctor.dgMap_dgId, dgId_linearHomComplex]
 
-/-- The action of `d a` is the differential of the action of `a`. -/
+/-- The action of {lean}`d a` is the differential of the action of {lean}`a`. -/
 private theorem action_d {n : ℤ} (a : 𝒜 n) (a' : 𝒜 (n + 1)) (ha : (a' : A) = d a) :
     action F (n + 1) a' = δ n (n + 1) (action F n a) := by
   have hd : (DGSingleObj.dgHomEquiv (DGSingleObj.star h) (DGSingleObj.star h) (n + 1)).symm a' =
@@ -130,8 +136,8 @@ private theorem action_d {n : ℤ} (a : 𝒜 n) (a' : 𝒜 (n + 1)) (ha : (a' : 
   rw [action_apply, action_apply, hd, EnrichedFunctor.dgMap_dgDifferential,
     dgDifferential_linearHomComplex]
 
-/-- The action of a product is the composite of the actions, first that of `a` and then that of
-`b`, up to the Koszul sign `(-1) ^ (p * q)`. -/
+/-- The action of a product is the composite of the actions, first that of {lean}`a` and then that
+of {lean}`b`, up to the Koszul sign $`(-1)^{p \cdot q}`. -/
 private theorem action_mul {p q n : ℤ} (a : 𝒜 p) (b : 𝒜 q) (c : 𝒜 n) (hc : (c : A) = a * b)
     (hpq : p + q = n) :
     action F n c = (p * q).negOnePow • (action F p a).comp (action F q b) hpq := by
@@ -154,8 +160,8 @@ private theorem action_mul {p q n : ℤ} (a : 𝒜 p) (b : 𝒜 q) (c : 𝒜 n) 
 /-- The external direct sum of the terms of the complex of the unique object. -/
 private abbrev Total : Type u := (cx F).directSumModule
 
-/-- The action of a homogeneous element `a` of degree `n` on the total module: on an element `x`
-of degree `p` it is `(-1) ^ (n * p) • F(a)(x)`. -/
+/-- The action of a homogeneous element $`a` of degree {lean}`n` on the total module: on an element
+$`x` of degree $`p` it is $`(-1)^{n \cdot p} \cdot F(a)(x)`. -/
 private noncomputable def actHom (n : ℤ) : 𝒜 n →ₗ[R] Module.End R (Total F) where
   toFun a := DirectSum.toModule R ℤ _ fun p ↦
     (n * p).negOnePow • (lof R ℤ (fun q ↦ (cx F).X q) (p + n) ∘ₗ
@@ -196,7 +202,8 @@ private theorem actAll_one : actAll F 1 = 1 := by
     action_one F _ rfl]
   simp
 
-/-- The action is anti-multiplicative: acting by `b * a` is acting by `b` and then by `a`. -/
+/-- The action is anti-multiplicative: acting by $`b \cdot a` is acting by {lean}`b` and then by
+{lean}`a`. -/
 private theorem actAll_mul (a b : A) : actAll F (b * a) = actAll F a * actAll F b := by
   induction a using DirectSum.Decomposition.inductionOn 𝒜 with
   | zero => simp
@@ -256,15 +263,15 @@ private instance :
     rw [← op_unop a, op_smul_eq, actAll_lof F (q := n +ᵥ p) (by rw [vadd_eq_add, add_comm]) ha]
     exact zsmul_mem (InternalGrading.lof_mem_ofGradedObject_piece R _ _ _) _
 
-/-- The sign by which the Leibniz rule of `ofDGFunctor F` differs from the commutation of `F`
-with the differentials, on the term `F(d a)(x)`. -/
+/-- The sign by which the Leibniz rule of {forward_lean}`ofDGFunctor F` differs from the commutation
+of $`F` with the differentials, on the term $`F(d(a))(x)`. -/
 private theorem negOnePow_mul_negOnePow_add_one_mul (n q : ℤ) :
     (q.negOnePow : ℤ) * ((n + 1) * q).negOnePow = (n * q).negOnePow := by
   rw [← Units.val_mul, ← Int.negOnePow_add]
   exact congrArg Units.val ((Int.negOnePow_eq_iff _ _).2 ⟨q, by ring⟩)
 
-/-- The sign by which the Leibniz rule of `ofDGFunctor F` differs from the commutation of `F`
-with the differentials, on the term `F(a)(d x)`. -/
+/-- The sign by which the Leibniz rule of {forward_lean}`ofDGFunctor F` differs from the commutation
+of $`F` with the differentials, on the term $`F(a)(d(x))`. -/
 private theorem negOnePow_mul_negOnePow_add_one_mul_negOnePow_add_one (n q : ℤ) :
     (q.negOnePow : ℤ) * (((n + 1) * q).negOnePow * (n + 1).negOnePow) =
       -(n * (q + 1)).negOnePow := by
@@ -301,25 +308,25 @@ private theorem isDGRightModule_total :
 
 /-! ### The right DG module and its DG module -/
 
-/-- The **right DG module of a DG module over the one-object DG category**.  For a DG functor `F`
-whose unique object goes to the complex `X`, the underlying graded module is the external direct
-sum `⨁ p, X^p` and the differential is that of `X`; a homogeneous element `a` of degree `n` acts on
-an element `x` of degree `p` by `(-1) ^ (n * p) • F(a)(x)`. -/
+/-- The *right DG module of a DG module over the one-object DG category*. For a DG functor {lean}`F`
+whose unique object goes to the complex $`X`, the underlying graded module is the external direct
+sum $`\bigoplus p, X^p` and the differential is that of $`X`; a homogeneous element $`a` of degree
+$`n` acts on an element $`x` of degree $`p` by $`(-1)^{n \cdot p} \cdot F(a)(x)`. -/
 noncomputable def ofDGFunctor : DGRightModuleCat.{u, u, u} h :=
   DGRightModuleCat.of (isDGRightModule_total F)
 
-/-- The inclusion of the term `X^p` of the complex `X` of the unique object into the underlying
-module `⨁ p, X^p` of `ofDGFunctor F`. -/
+/-- The inclusion of the term $`X^p` of the complex $`X` of the unique object into the underlying
+module $`\bigoplus p, X^p` of {lean}`ofDGFunctor F`. -/
 noncomputable def ofDGFunctorIncl (p : ℤ) :
     (F.toEnrichedFunctor.obj (Opposite.op (DGSingleObj.star h))).X p →ₗ[R] ofDGFunctor F :=
   lof R ℤ (fun q ↦ (cx F).X q) p
 
-/-- The inclusion of `X^p` into `ofDGFunctor F` is injective. -/
+/-- The inclusion of $`X^p` into {lean}`ofDGFunctor F` is injective. -/
 theorem ofDGFunctorIncl_injective (p : ℤ) : Function.Injective (ofDGFunctorIncl F p) :=
   DirectSum.of_injective (β := fun q ↦ (cx F).X q) p
 
-/-- A homogeneous element `a` of degree `n` acts on the copy of `x ∈ X^p` in `ofDGFunctor F` by
-`(-1) ^ (n * p) • F(a)(x)`. -/
+/-- A homogeneous element {lean}`a` of degree {lean}`n` acts on the copy of $`x \in X^p` in
+{lean}`ofDGFunctor F` by $`(-1)^{n \cdot p} \cdot F(a)(x)`. -/
 theorem op_smul_ofDGFunctorIncl {n p q : ℤ} (hpq : p + n = q) (a : 𝒜 n)
     (x : (F.toEnrichedFunctor.obj (Opposite.op (DGSingleObj.star h))).X p) :
     op (a : A) • ofDGFunctorIncl F p x =
@@ -330,8 +337,8 @@ theorem op_smul_ofDGFunctorIncl {n p q : ℤ} (hpq : p + n = q) (a : 𝒜 n)
             p q hpq).hom x) :=
   op_smul_lof F hpq a x
 
-/-- The differential of `ofDGFunctor F` is the differential of the complex of the unique object
-on each of its terms. -/
+/-- The differential of {lean}`ofDGFunctor F` is the differential of the complex of the unique
+object on each of its terms. -/
 @[simp]
 theorem differential_ofDGFunctorIncl (p : ℤ)
     (x : (F.toEnrichedFunctor.obj (Opposite.op (DGSingleObj.star h))).X p) :
@@ -340,13 +347,13 @@ theorem differential_ofDGFunctorIncl (p : ℤ)
         (((F.toEnrichedFunctor.obj (Opposite.op (DGSingleObj.star h))).d p (p + 1)).hom x) :=
   (cx F).directSumDifferential_lof p x
 
-/-- The elements of degree `p` of `ofDGFunctor F` are those of the copy of `X^p`. -/
+/-- The elements of degree {lean}`p` of {lean}`ofDGFunctor F` are those of the copy of $`X^p`. -/
 theorem mem_ofDGFunctor_grading_iff {p : ℤ} {y : ofDGFunctor F} :
     y ∈ (ofDGFunctor F).grading p ↔ ∃ x, ofDGFunctorIncl F p x = y :=
   InternalGrading.mem_ofGradedObject_piece_iff R _
 
-/-- The identification of the degree-`p` term of the underlying complex of `ofDGFunctor F`, the
-copy of `X^p` in the direct sum, with `X^p`. -/
+/-- The identification of the degree-{lean}`p` term of the underlying complex of
+{lean}`ofDGFunctor F`, the copy of $`X^p` in the direct sum, with $`X^p`. -/
 private noncomputable def componentEquiv (p : ℤ) :
     (ofDGFunctor F).toCochainComplex.X p ≃ₗ[R] (cx F).X p :=
   (gradedCochainComplexXEquiv p).trans
@@ -357,8 +364,8 @@ private theorem ofDGFunctorIncl_componentEquiv (p : ℤ)
     ofDGFunctorIncl F p (componentEquiv F p x) = gradedCochainComplexXEquiv p x :=
   InternalGrading.ofGradedObjectToGradedObjectIso_hom_apply R (cx F).X p _
 
-/-- The degreewise identification of the underlying complex of `ofDGFunctor F` with the complex
-of the unique object. -/
+/-- The degreewise identification of the underlying complex of {lean}`ofDGFunctor F` with the
+complex of the unique object. -/
 private noncomputable def complexIso : (ofDGFunctor F).toCochainComplex ≅ cx F :=
   HomologicalComplex.Hom.isoOfComponents (fun p ↦ (componentEquiv F p).toModuleIso) (by
     rintro p _ rfl
@@ -374,8 +381,8 @@ private theorem ofDGFunctorIncl_complexIso_hom_f (p : ℤ)
     ofDGFunctorIncl F p (((complexIso F).hom.f p).hom x) = gradedCochainComplexXEquiv p x :=
   ofDGFunctorIncl_componentEquiv F p x
 
-/-- The identification of complexes intertwines the action of `F` with the signed right action of
-`ofDGFunctor F`. -/
+/-- The identification of complexes intertwines the action of {lean}`F` with the signed right action
+of {lean}`ofDGFunctor F`. -/
 private theorem complexIso_hom_f_naturality {n : ℤ}
     (f : DGHom R n (Opposite.op (DGSingleObj.star h)) (Opposite.op (DGSingleObj.star h)))
     (p q : ℤ) (hpq : p + n = q) :
@@ -389,8 +396,8 @@ private theorem complexIso_hom_f_naturality {n : ℤ}
     ← ofDGFunctorIncl_complexIso_hom_f, op_smul_ofDGFunctorIncl F hpq, LinearEquiv.symm_apply_apply,
     smul_smul, Int.units_mul_self, one_smul]
 
-/-- `complexIso_hom_f_naturality`, with the identification of complexes written as a closed
-degree-zero morphism, as in the naturality condition of `DGFunctor.isoOfComponents`. -/
+/-- {name}`complexIso_hom_f_naturality`, with the identification of complexes written as a closed
+degree-zero morphism, as in the naturality condition of {name}`DGFunctor.isoOfComponents`. -/
 private theorem complexIso_hom_naturality {n : ℤ}
     (f : DGHom R n (Opposite.op (DGSingleObj.star h)) (Opposite.op (DGSingleObj.star h)))
     (p q : ℤ) (hpq : p + n = q) :
@@ -403,7 +410,7 @@ private theorem complexIso_hom_naturality {n : ℤ}
   rw [dgClosedHom_cochainComplexToDGClosed_map_v, dgClosedHom_cochainComplexToDGClosed_map_v]
   exact complexIso_hom_f_naturality F f p q hpq
 
-/-- The naturality condition of `DGFunctor.isoOfComponents` for the identification of
+/-- The naturality condition of {name}`DGFunctor.isoOfComponents` for the identification of
 complexes. -/
 private theorem toDGFunctorOfDGFunctorIso_naturality {X Y : (DGSingleObj h)ᵒᵖ} (n : ℤ)
     (f : DGHom R n X Y) :
@@ -420,8 +427,8 @@ private theorem toDGFunctorOfDGFunctorIso_naturality {X Y : (DGSingleObj h)ᵒ�
   rw [mul_zero, zero_mul, Int.negOnePow_zero, one_smul, one_smul, Functor.mapIso_hom]
   exact complexIso_hom_naturality F f p q hpq
 
-/-- The **DG module of `ofDGFunctor F` is `F`**, with components the identifications of the
-homogeneous pieces of the direct sum with the terms of the complex of the unique object. -/
+/-- The *DG module of {lean}`ofDGFunctor F` is {lean}`F`*, with components the identifications of
+the homogeneous pieces of the direct sum with the terms of the complex of the unique object. -/
 noncomputable def toDGFunctorOfDGFunctorIso : (ofDGFunctor F).toDGFunctor ≅ F :=
   DGFunctor.isoOfComponents (F := (ofDGFunctor F).toDGFunctor.toEnrichedFunctor)
     (G := F.toEnrichedFunctor)
@@ -442,8 +449,8 @@ private theorem dgApp_toDGFunctorOfDGFunctorIso_hom_v (p : ℤ) :
   rw [dgApp_toDGFunctorOfDGFunctorIso_hom, Functor.mapIso_hom]
   exact dgClosedHom_cochainComplexToDGClosed_map_v R _ p
 
-/-- The component of `toDGFunctorOfDGFunctorIso F` in degree `p` sends the copy in
-`ofDGFunctor F` of an element of `X^p` to that element. -/
+/-- The component of {lean}`toDGFunctorOfDGFunctorIso F` in degree {lean}`p` sends the copy in
+{lean}`ofDGFunctor F` of an element of $`X^p` to that element. -/
 theorem ofDGFunctorIncl_toDGFunctorOfDGFunctorIso_hom_v_apply (p : ℤ)
     (y : (ofDGFunctor F).toCochainComplex.X p) :
     ofDGFunctorIncl F p
@@ -455,13 +462,13 @@ theorem ofDGFunctorIncl_toDGFunctorOfDGFunctorIso_hom_v_apply (p : ℤ)
       gradedCochainComplexXEquiv p y := by
   rw [dgApp_toDGFunctorOfDGFunctorIso_hom_v, ofDGFunctorIncl_complexIso_hom_f]
 
-/-- **Every DG module over the one-object DG category comes from a right DG module.** -/
+/-- *Every DG module over the one-object DG category comes from a right DG module.* -/
 instance : (singleObjFunctor (h := h)).EssSurj where
   mem_essImage F :=
     ⟨ofDGFunctor F, ⟨eqToIso (singleObjFunctor_obj _) ≪≫ toDGFunctorOfDGFunctorIso F⟩⟩
 
-/-- **Right DG modules over a DG algebra are equivalent to DG modules over its one-object DG
-category.** -/
+/-- *Right DG modules over a DG algebra are equivalent to DG modules over its one-object DG
+category.* -/
 instance : (singleObjFunctor (h := h)).IsEquivalence where
 
 end DGRightModuleCat

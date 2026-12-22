@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas on cochain complexes
 
-Equality lemmas for cochain complexes constructed via `CochainComplex.of`.
+Equality lemmas for cochain complexes constructed via {name}`CochainComplex.of`.
 
 ## Main results
 
-* `CochainComplex.of_eq`: two cochain complexes built with `CochainComplex.of` over the same
-  index type are equal when their degreewise objects are equal and their consecutive differentials
-  are heterogeneously equal.
+* {forward}`CochainComplex.of_eq`: two cochain complexes built with {name}`CochainComplex.of` over
+  the same index type are equal when their degreewise objects are equal and their consecutive
+  differentials are heterogeneously equal.
 -/
 
 public section
@@ -25,7 +28,7 @@ namespace CochainComplex
 
 open CategoryTheory
 
-/-- Two cochain complexes constructed with `CochainComplex.of` are equal when their degreewise
+/-- Two cochain complexes constructed with {name}`CochainComplex.of` are equal when their degreewise
 objects are equal and their consecutive differentials are heterogeneously equal. -/
 theorem of_eq {V : Type*} [Category* V] [Limits.HasZeroMorphisms V]
     {α : Type*} [AddRightCancelSemigroup α] [One α] [DecidableEq α]

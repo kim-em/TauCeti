@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Coinduced
 public import TauCeti.CategoryTheory.Triangulated.Orthogonal.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded-injective replacements of curved modules
 
-Let `(A, d, w)` be a right-convention curved DG algebra. Positselski's graded-injective model of
+Let $`(A, d, w)` be a right-convention curved DG algebra. Positselski's graded-injective model of
 the coderived category (Theorem 7.9(a)) says that, under a bound on the injective dimensions of
 countable direct sums of injective graded modules, the curved modules whose underlying graded
 module is injective compute the coderived category. Its proof has two steps: a coproduct
@@ -20,45 +23,49 @@ underlying graded module has finite injective dimension, and a finite coresoluti
 the latter by a graded-injective module. This file proves the second step, and the resulting
 model theorem when every graded right module has finite injective dimension.
 
-**Finite injective dimension.** If the underlying graded module of `X` has injective dimension
-`< n`, there is a morphism `s : X ⟶ I` in the curved homotopy category with `I` graded-injective
-and absolutely acyclic cone (`exists_gradedInjective_absolutelyAcyclic_trW`). The proof is by
-induction on `n ≥ 1`. For `n = 1` the module `X` is already graded-injective and `s` is the
-identity. For `n ≥ 2`, choose a monomorphism `X ⟶ J` into a contractible graded-injective module,
-with cokernel `C` (`exists_shortExact_contractible_of_hasInjectiveDimensionLT`). The underlying
-graded module of `C` has injective dimension `< n - 1`, and since `J` is zero in the homotopy
-category, the totalization of `X ⟶ J ⟶ C` provides a morphism `X[1] ⟶ C` with absolutely acyclic
-cone (`exists_absolutelyAcyclic_trW_of_shortExact_of_isZero`). Replacing `C` by induction and
-shifting back by `-1` gives `s`.
+*Finite injective dimension.* If the underlying graded module of $`X` has injective dimension
+$`< n`, there is a morphism $`s : X \longrightarrow I` in the curved homotopy category with $`I`
+graded-injective and absolutely acyclic cone
+({forward (full := TauCeti.CurvedDGRightModuleCat.exists_gradedInjective_absolutelyAcyclic_trW)}`exists_gradedInjective_absolutelyAcyclic_trW`).
+The proof is by induction on $`n \ge 1`. For $`n = 1` the module $`X` is already graded-injective
+and $`s` is the identity. For $`n \ge 2`, choose a monomorphism $`X \longrightarrow J` into a
+contractible graded-injective module, with cokernel $`C`
+({name (full := TauCeti.CurvedDGRightModuleCat.exists_shortExact_contractible_of_hasInjectiveDimensionLT)}`exists_shortExact_contractible_of_hasInjectiveDimensionLT`).
+The underlying graded module of $`C` has injective dimension $`< n - 1`, and since $`J` is zero in
+the homotopy category, the totalization of $`X \longrightarrow J \longrightarrow C` provides a
+morphism $`X[1] \longrightarrow C` with absolutely acyclic cone
+({name (full := TauCeti.CurvedDGRightModuleCat.exists_absolutelyAcyclic_trW_of_shortExact_of_isZero)}`exists_absolutelyAcyclic_trW_of_shortExact_of_isZero`).
+Replacing $`C` by induction and shifting back by $`-1` gives $`s`.
 
-**The model theorem.** Graded-injective modules are right orthogonal to the coacyclic ones, so the
-localization `Q_co` to the coderived category is fully faithful on them, with no hypothesis on
-`A`. When every graded right module has finite injective dimension, for instance when the graded
-right global dimension is finite, every curved module has a graded-injective replacement, so
-`Q_co` restricts to an equivalence from the full subcategory of graded-injective modules of the
-curved homotopy category onto the coderived category
-(`CoderivedCategory.gradedInjectiveEquivalence`). No coproduct totalization is needed in this
-case. Under Positselski's condition `(*)` alone, a curved module need not have finite graded
-injective dimension, and the first step is still required.
+*The model theorem.* Graded-injective modules are right orthogonal to the coacyclic ones, so the
+localization $`Q_{\mathrm{co}}` to the coderived category is fully faithful on them, with no
+hypothesis on $`A`. When every graded right module has finite injective dimension, for instance when
+the graded right global dimension is finite, every curved module has a graded-injective replacement,
+so $`Q_{\mathrm{co}}` restricts to an equivalence from the full subcategory of graded-injective
+modules of the curved homotopy category onto the coderived category
+({forward (full := TauCeti.CurvedDGRightModuleCat.CoderivedCategory.gradedInjectiveEquivalence)}`CoderivedCategory.gradedInjectiveEquivalence`).
+No coproduct totalization is needed in this case. Under Positselski's condition $`(*)` alone, a
+curved module need not have finite graded injective dimension, and the first step is still required.
 
 Both the replacement induction and the equivalence construction are formal duals of the
-graded-projective model in `TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Model`.
+graded-projective model in
+{module -checked}`TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Model`.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.exists_gradedInjective_absolutelyAcyclic_trW`: a curved module
-  whose underlying graded module has finite injective dimension admits a morphism with absolutely
-  acyclic cone to a graded-injective module.
-* `TauCeti.CurvedDGRightModuleCat.CoderivedCategory.isEquivalence_ι_comp_Q`: if every graded
-  right module has finite injective dimension, graded-injective modules compute the coderived
+* {forward}`TauCeti.CurvedDGRightModuleCat.exists_gradedInjective_absolutelyAcyclic_trW`: a curved
+  module whose underlying graded module has finite injective dimension admits a morphism with
+  absolutely acyclic cone to a graded-injective module.
+* {forward}`TauCeti.CurvedDGRightModuleCat.CoderivedCategory.isEquivalence_ι_comp_Q`: if every
+  graded right module has finite injective dimension, graded-injective modules compute the coderived
   category.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6 and Theorem 7.9(a).
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6 and Theorem 7.9(a).
 -/
 
 public section
@@ -79,7 +86,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 
 /-! ### Graded-injective replacements in finite injective dimension -/
 
-/-- A curved module whose underlying graded module has injective dimension `< m + 1` admits a
+/-- A curved module whose underlying graded module has injective dimension $`< m + 1` admits a
 morphism with absolutely acyclic cone to a graded-injective module. -/
 private theorem exists_gradedInjective_absolutelyAcyclic_trW_of_succ :
     ∀ (m : ℕ) (M : CurvedDGRightModuleCat.{u, u, u} h),
@@ -103,9 +110,9 @@ private theorem exists_gradedInjective_absolutelyAcyclic_trW_of_succ :
       MorphismProperty.comp_mem _ _ _ (ObjectProperty.trW_of_isIso _ _)
         ((MorphismProperty.comp_mem _ _ _ ht hs).shift (-1))⟩
 
-/-- **Graded-injective replacement.** If the underlying graded module of a curved module `X` has
-finite injective dimension, there is a morphism `X ⟶ I` in the curved homotopy category to a
-graded-injective module `I` whose cone is absolutely acyclic. -/
+/-- *Graded-injective replacement.* If the underlying graded module of a curved module {lean}`X` has
+finite injective dimension, there is a morphism $`X \longrightarrow I` in the curved homotopy
+category to a graded-injective module $`I` whose cone is absolutely acyclic. -/
 theorem exists_gradedInjective_absolutelyAcyclic_trW (n : ℕ)
     (X : DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h))
     [HasInjectiveDimensionLT (toGradedModuleCat X.underlying) n] :
@@ -137,7 +144,7 @@ variable
     ∃ n, HasInjectiveDimensionLT V n)
 include hn
 
-/-- **The graded-injective model in finite injective dimension.** If every graded right module
+/-- *The graded-injective model in finite injective dimension.* If every graded right module
 has finite injective dimension, the localization to the coderived category restricts to an
 equivalence on the full subcategory of graded-injective curved modules. -/
 theorem isEquivalence_ι_comp_Q : ((gradedInjective R h).ι ⋙ Q R h).IsEquivalence :=
@@ -156,7 +163,7 @@ noncomputable def gradedInjectiveEquivalence :
   have := isEquivalence_ι_comp_Q (R := R) (h := h) hn
   ((gradedInjective R h).ι ⋙ Q R h).asEquivalence
 
-/-- The functor of `gradedInjectiveEquivalence` is the localization functor. -/
+/-- The functor of {name}`gradedInjectiveEquivalence` is the localization functor. -/
 @[simp]
 theorem gradedInjectiveEquivalence_functor :
     (gradedInjectiveEquivalence R h hn).functor = (gradedInjective R h).ι ⋙ Q R h :=

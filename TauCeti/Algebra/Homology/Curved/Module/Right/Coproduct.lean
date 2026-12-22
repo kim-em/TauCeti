@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Abelian
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Homotopy
 public import TauCeti.Algebra.Module.GradedModule.DirectSum
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of curved differential graded right modules
@@ -22,39 +25,43 @@ The quotient functor to the curved homotopy category carries this coproduct to a
 morphism out of the direct sum in the homotopy category lifts to a closed morphism by fullness of
 the quotient functor. For uniqueness, odd homotopies chosen on the summands glue, through the
 direct-sum universal property, to an odd homotopy on the direct sum. Hence the curved homotopy
-category has all coproducts indexed by `Type u`. These are the coproducts under which the
-coacyclic objects of the second kind are closed.
+category has all coproducts indexed by {forward_lean}`Type u`. These are the coproducts under which
+the coacyclic objects of the second kind are closed.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.directSum`: the direct sum of a family of curved right modules.
-* `TauCeti.CurvedDGRightModuleCat.closedDirectSumCofan`: the cofan of closed summand inclusions.
-* `TauCeti.CurvedDGRightModuleCat.closedDirectSumMap`: the summandwise closed morphism between
-  direct sums.
-* `TauCeti.CurvedDGRightModuleCat.homotopyDirectSumCofan`: its image in the curved homotopy
+* {forward}`TauCeti.CurvedDGRightModuleCat.directSum`: the direct sum of a family of curved right
+  modules.
+* {forward}`TauCeti.CurvedDGRightModuleCat.closedDirectSumCofan`: the cofan of closed summand
+  inclusions.
+* {forward}`TauCeti.CurvedDGRightModuleCat.closedDirectSumMap`: the summandwise closed morphism
+  between direct sums.
+* {forward}`TauCeti.CurvedDGRightModuleCat.homotopyDirectSumCofan`: its image in the curved homotopy
   category.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.closedDirectSumCofanIsColimit`: the direct sum is a coproduct
-  in the closed degree-zero category.
-* `TauCeti.CurvedDGRightModuleCat.shortExact_closedDirectSumMap`: direct sums of closed short exact
-  sequences are short exact.
-* `TauCeti.CurvedDGRightModuleCat.dgClosedToHomotopy_map_directSum_ext`: closed maps out of a
-  direct sum are homotopic as soon as their restrictions to all summands are.
-* `TauCeti.CurvedDGRightModuleCat.isZero_homotopy_directSum`: the direct sum of a family of
+* {forward}`TauCeti.CurvedDGRightModuleCat.closedDirectSumCofanIsColimit`: the direct sum is a
+  coproduct in the closed degree-zero category.
+* {forward}`TauCeti.CurvedDGRightModuleCat.shortExact_closedDirectSumMap`: direct sums of closed
+  short exact sequences are short exact.
+* {forward}`TauCeti.CurvedDGRightModuleCat.dgClosedToHomotopy_map_directSum_ext`: closed maps out of
+  a direct sum are homotopic as soon as their restrictions to all summands are.
+* {forward}`TauCeti.CurvedDGRightModuleCat.isZero_homotopy_directSum`: the direct sum of a family of
   contractible curved right modules is contractible.
-* `TauCeti.CurvedDGRightModuleCat.homotopyDirectSumCofanIsColimit`: the direct sum is a coproduct
-  in the curved homotopy category.
-* The `HasCoproducts` instances on the closed and homotopy categories, and the preservation of
-  all coproducts indexed by `Type u` by the quotient functor.
+* {forward}`TauCeti.CurvedDGRightModuleCat.homotopyDirectSumCofanIsColimit`: the direct sum is a
+  coproduct in the curved homotopy category.
+* The {name (full := CategoryTheory.Limits.HasCoproducts)}`HasCoproducts` instances on the closed
+  and homotopy categories, and the preservation of all coproducts indexed by {forward_lean}`Type u`
+  by the quotient functor.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6.
-* The Tau Ceti contributors, `TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic`: the
-  direct-sum universal property follows the corresponding construction for graded modules.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6.
+* The Tau Ceti contributors,
+  {module -checked}`TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic`: the direct-sum
+  universal property follows the corresponding construction for graded modules.
 -/
 
 public section
@@ -127,9 +134,9 @@ theorem directSum_differential :
     (directSum M).differential = DirectSum.lmap fun j ↦ (M j).differential :=
   (rfl)
 
-/-- Each component of the direct-sum differential is the differential of that summand. The
-coercion to functions is written out because the carrier of `directSum M` is not syntactically a
-function type; it is the one `DirectSum.ext` produces. -/
+/-- Each component of the direct-sum differential is the differential of that summand. The coercion
+to functions is written out because the carrier of {lean}`directSum M` is not syntactically a
+function type; it is the one {name}`DirectSum.ext` produces. -/
 @[simp]
 theorem directSum_differential_apply (x : ⨁ j, M j) (j : J) :
     DFunLike.coe (F := Π₀ j, M j) ((directSum M).differential x) j = (M j).differential (x j) :=
@@ -168,8 +175,8 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 
 section Closed
 
-/-- The direct-sum universal map of a family of maps changing degree by `q` changes degree by
-`q`. -/
+/-- The direct-sum universal map of a family of maps changing degree by {lean}`q` changes degree by
+{lean}`q`. -/
 private theorem toModule_mem_grading [DecidableEq J] {N : CurvedDGRightModuleCat.{u, u, u} h}
     (φ : ∀ j, M j →ₗ[Aᵐᵒᵖ] N) {q : ℤ}
     (hφ : ∀ j p (x : M j), x ∈ (M j).grading p → φ j x ∈ N.grading (p + q))
@@ -294,8 +301,8 @@ noncomputable def closedDirectSumMap {K : J → CurvedDGRightModuleCat.{u, u, u}
   closedDirectSumDesc fun j ↦ f j ≫ closedDirectSumι M j
 
 variable {M} in
-/-- Restricting `closedDirectSumMap` to a summand applies that summand's closed morphism followed
-by the target summand inclusion. -/
+/-- Restricting {name}`closedDirectSumMap` to a summand applies that summand's closed morphism
+followed by the target summand inclusion. -/
 @[reassoc (attr := simp)]
 theorem closedDirectSumι_map {K : J → CurvedDGRightModuleCat.{u, u, u} h}
     (f : ∀ j, ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (K j) ⟶
@@ -331,8 +338,8 @@ theorem closedDirectSumMap_zero {K : J → CurvedDGRightModuleCat.{u, u, u} h} :
   closedDirectSum_hom_ext K fun j ↦ by simp
 
 variable {M} in
-/-- Evaluating `closedDirectSumMap` on a summand element applies that summand's closed morphism
-and includes the result in the target summand. -/
+/-- Evaluating {name}`closedDirectSumMap` on a summand element applies that summand's closed
+morphism and includes the result in the target summand. -/
 @[simp]
 theorem closedHom_closedDirectSumMap_of [DecidableEq J]
     {K : J → CurvedDGRightModuleCat.{u, u, u} h}
@@ -345,7 +352,7 @@ theorem closedHom_closedDirectSumMap_of [DecidableEq J]
     DirectSum.lof_eq_of Aᵐᵒᵖ] using hι
 
 variable {M} in
-/-- The underlying right-linear map of `closedDirectSumMap` is `DirectSum.lmap` of the
+/-- The underlying right-linear map of {name}`closedDirectSumMap` is {name}`DirectSum.lmap` of the
 summandwise closed morphisms. -/
 theorem closedHom_closedDirectSumMap {K : J → CurvedDGRightModuleCat.{u, u, u} h}
     (f : ∀ j, ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (K j) ⟶
@@ -357,7 +364,7 @@ theorem closedHom_closedDirectSumMap {K : J → CurvedDGRightModuleCat.{u, u, u}
     closedHom_closedDirectSumMap_of, DirectSum.lmap_of]
 
 variable {M} in
-/-- Each coordinate of `closedDirectSumMap` applies that summand's closed morphism. -/
+/-- Each coordinate of {name}`closedDirectSumMap` applies that summand's closed morphism. -/
 @[simp]
 theorem closedHom_closedDirectSumMap_apply {K : J → CurvedDGRightModuleCat.{u, u, u} h}
     (f : ∀ j, ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (K j) ⟶
@@ -467,7 +474,7 @@ instance : PreservesColimit
     ((isColimitMapCoconeCofanMkEquiv _ _ _).symm (homotopyDirectSumCofanIsColimit M))
 
 /-- The quotient functor to the curved homotopy category preserves all coproducts indexed by
-`J`. -/
+{lean}`J`. -/
 instance : PreservesColimitsOfShape (Discrete J)
     (dgClosedToHomotopy R (C := CurvedDGRightModuleCat.{u, u, u} h)) :=
   ⟨fun {F} ↦ preservesColimit_of_iso_diagram (K₁ := Discrete.functor fun j ↦

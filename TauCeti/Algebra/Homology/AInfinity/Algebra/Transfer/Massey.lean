@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Massey.Higher
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The higher operations of the minimal model and Massey products
 
-Over a field, let `i`, `p`, `h` be the inclusion, projection and homotopy of the contraction of
-an `A∞` algebra onto its cohomology, and let `m₃^H` be the ternary operation of the transferred
-minimal model.  If `x y = 0` and `y z = 0`, the cochains `u = h m₂ (i x, i y)` and
-`v = h m₂ (i y, i z)` bound the products of the representatives, since `m₁ h = 1 - i p` on cycles
-and `p` sends a cycle to its class.  So `(i x, i y, i z, u, v)` is a defining system for
-`⟨x, y, z⟩`, and the Kontsevich--Soibelman/Merkulov formula for `m₃^H` is exactly the projection of
-its Massey cycle.  Hence `m₃^H (x, y, z)` is an element of the triple Massey product, which is
-therefore the coset of `m₃^H (x, y, z)` by the indeterminacy `τx · H + H · z`.  For classes of
-degrees `p`, `q`, `r`, `m₃^H (x, y, z)` has degree `p + q + r - 1`, so it is the value of a
-homogeneous defining system, and May's triple Massey product is its coset by
-`x · H^{q + r - 1} + H^{p + q - 1} · z`.
+Over a field, let $`i`, $`p`, $`h` be the inclusion, projection and homotopy of the contraction of
+an $`A_\infty` algebra onto its cohomology, and let $`m_3^H` be the ternary operation of the
+transferred minimal model. If $`x y = 0` and $`y z = 0`, the cochains $`u = h(m_2(i(x), i(y)))` and
+$`v = h(m_2(i(y), i(z)))` bound the products of the representatives, since $`m_1 h = 1 - i p` on
+cycles and $`p` sends a cycle to its class. So $`(i(x), i(y), i(z), u, v)` is a defining system for
+$`\langle x, y, z\rangle`, and the Kontsevich--Soibelman/Merkulov formula for $`m_3^H` is exactly
+the projection of its Massey cycle. Hence $`m_3^H (x, y, z)` is an element of the triple Massey
+product, which is therefore the coset of $`m_3^H (x, y, z)` by the indeterminacy
+$`\tau x \cdot H + H \cdot z`. For classes of degrees $`p`, $`q`, $`r`, $`m_3^H (x, y, z)` has
+degree $`p + q + r - 1`, so it is the value of a homogeneous defining system, and May's triple
+Massey product is its coset by $`x \cdot H^{q + r - 1} + H^{p + q - 1} \cdot z`.
 
 The element selected depends on the chosen contraction; only its coset is intrinsic.  The minimal
 model therefore refines, but does not replace, the multivalued Massey product.
 
-The same holds in every arity.  If the suspended Taylor map of the minimal model vanishes on every
-proper block `x_a ⋯ x_{a+b-1}` of length at least two of the classes `x₀, …, x_{n+1}`, then its
-value on the whole word, which is `m_{n+2}` with the Koszul twists of
-`TauCeti.AInfinityAlgebra.taylor_of_tprod`, lies in the higher Massey product
-`⟨x₀, …, x_{n+1}⟩` of `TauCeti.Algebra.Homology.AInfinity.Algebra.Massey.Higher`.  The defining
-system consists of the Taylor components of the inclusion of the minimal model on the proper
-blocks.
+The same holds in every arity. If the suspended Taylor map of the minimal model vanishes on every
+proper block $`x_a \cdots x_{a+b-1}` of length at least two of the classes $`x_0, \ldots, x_{n+1}`,
+then its value on the whole word, which is $`m_{n+2}` with the Koszul twists of
+{name}`TauCeti.AInfinityAlgebra.taylor_of_tprod`, lies in the higher Massey product
+$`\langle x_0, \ldots, x_{n+1}\rangle` of
+{module}`TauCeti.Algebra.Homology.AInfinity.Algebra.Massey.Higher`. The defining system consists of
+the Taylor components of the inclusion of the minimal model on the proper blocks.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.minimalModel_m_three_mem_tripleMasseyProduct`: the ternary operation of
-  the minimal model lies in the triple Massey product.
-* `TauCeti.AInfinityAlgebra.mem_tripleMasseyProduct_iff_sub_minimalModel_m_three_mem`: the triple
-  Massey product is the coset of the ternary operation of the minimal model by the indeterminacy.
-* `TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_minimalModel_m_three`: for homogeneous
-  classes, the ternary operation of the minimal model is the value of a homogeneous defining system.
-* `TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_iff_sub_minimalModel_m_three`: May's
-  triple Massey product is the coset of the ternary operation of the minimal model by the classical
+* {forward}`TauCeti.AInfinityAlgebra.minimalModel_m_three_mem_tripleMasseyProduct`: the ternary
+  operation of the minimal model lies in the triple Massey product.
+* {forward}`TauCeti.AInfinityAlgebra.mem_tripleMasseyProduct_iff_sub_minimalModel_m_three_mem`: the
+  triple Massey product is the coset of the ternary operation of the minimal model by the
   indeterminacy.
-* `TauCeti.AInfinityAlgebra.minimalModel_taylor_subword_mem_masseyProduct`: the higher operations
-  of the minimal model lie in the higher Massey products, once the lower operations vanish on the
-  proper blocks.
+* {forward}`TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_minimalModel_m_three`: for
+  homogeneous classes, the ternary operation of the minimal model is the value of a homogeneous
+  defining system.
+* {forward}`TauCeti.AInfinityAlgebra.exists_isHomogeneous_value_eq_iff_sub_minimalModel_m_three`:
+  May's triple Massey product is the coset of the ternary operation of the minimal model by the
+  classical indeterminacy.
+* {forward}`TauCeti.AInfinityAlgebra.minimalModel_taylor_subword_mem_masseyProduct`: the higher
+  operations of the minimal model lie in the higher Massey products, once the lower operations
+  vanish on the proper blocks.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.3.
-* D.-M. Lu, J. H. Palmieri, Q.-S. Wu, J. J. Zhang, *A-infinity structure on Ext-algebras*,
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.3.
+* D.-M. Lu, J. H. Palmieri, Q.-S. Wu, J. J. Zhang, _A-infinity structure on Ext-algebras_,
   J. Pure Appl. Algebra 213 (2009), Theorem 3.1.
 -/
 
@@ -65,9 +70,10 @@ universe uK uA
 variable {K : Type uK} {A : Type uA} [Field K] [AddCommGroup A] [Module K A]
   (𝒜 : AInfinityAlgebra K A)
 
-/-- **The ternary operation of the minimal model lies in the triple Massey product.**  If
-`x y = 0` and `y z = 0`, then `m₃^H (x, y, z)` is the value of the defining system formed by the
-chosen representatives `i x`, `i y`, `i z` and the cochains `h m₂ (i x, i y)`, `h m₂ (i y, i z)`. -/
+/-- *The ternary operation of the minimal model lies in the triple Massey product.* If $`x y = 0`
+and $`y z = 0`, then $`m_3^H (x, y, z)` is the value of the defining system formed by the chosen
+representatives $`i(x)`, $`i(y)`, $`i(z)` and the cochains $`h(m_2(i(x), i(y)))`,
+$`h(m_2(i(y), i(z)))`. -/
 theorem minimalModel_m_three_mem_tripleMasseyProduct {x y z : 𝒜.Cohomology} (hxy : x * y = 0)
     (hyz : y * z = 0) : 𝒜.minimalModel.m 3 ![x, y, z] ∈ 𝒜.tripleMasseyProduct x y z := by
   have hi := 𝒜.cohomologyContraction_incl_mem_cycles
@@ -102,18 +108,19 @@ theorem minimalModel_m_three_mem_tripleMasseyProduct {x y z : 𝒜.Cohomology} (
   simp only [S, map_add, map_sub]
   abel
 
-/-- **The triple Massey product is a coset of the minimal-model ternary operation**: if `x y = 0`
-and `y z = 0`, then `w` lies in `⟨x, y, z⟩` exactly when `w - m₃^H (x, y, z)` lies in the
-indeterminacy `τx · H + H · z`. -/
+/-- *The triple Massey product is a coset of the minimal-model ternary operation*: if $`x y = 0` and
+$`y z = 0`, then {lean}`w` lies in $`\langle x, y, z\rangle` exactly when $`w - m_3^H (x, y, z)`
+lies in the indeterminacy $`\tau x \cdot H + H \cdot z`. -/
 theorem mem_tripleMasseyProduct_iff_sub_minimalModel_m_three_mem {x y z w : 𝒜.Cohomology}
     (hxy : x * y = 0) (hyz : y * z = 0) :
     w ∈ 𝒜.tripleMasseyProduct x y z ↔
       w - 𝒜.minimalModel.m 3 ![x, y, z] ∈ 𝒜.tripleMasseyIndeterminacy x z :=
   mem_tripleMasseyProduct_iff_sub_mem (𝒜.minimalModel_m_three_mem_tripleMasseyProduct hxy hyz)
 
-/-- **For homogeneous classes, `m₃^H` selects an element of May's triple Massey product.**  If `x`,
-`y`, `z` have degrees `p`, `q`, `r`, with `x y = 0` and `y z = 0`, then `m₃^H (x, y, z)` is the
-value of a defining system homogeneous of degrees `p`, `q`, `r`. -/
+/-- *For homogeneous classes, $`m_3^H` selects an element of May's triple Massey product.* If
+{lean}`x`, {lean}`y`, {lean}`z` have degrees {lean}`p`, {lean}`q`, {lean}`r`, with $`x y = 0` and
+$`y z = 0`, then $`m_3^H (x, y, z)` is the value of a defining system homogeneous of degrees
+{lean}`p`, {lean}`q`, {lean}`r`. -/
 theorem exists_isHomogeneous_value_eq_minimalModel_m_three {x y z : 𝒜.Cohomology} {p q r : ℤ}
     (hx : x ∈ 𝒜.cohomologyGrading.piece p) (hy : y ∈ 𝒜.cohomologyGrading.piece q)
     (hz : z ∈ 𝒜.cohomologyGrading.piece r) (hxy : x * y = 0) (hyz : y * z = 0) :
@@ -125,10 +132,11 @@ theorem exists_isHomogeneous_value_eq_minimalModel_m_three {x y z : 𝒜.Cohomol
   rw [← minimalModel_grading] at hx hy hz ⊢
   exact 𝒜.minimalModel.m_three_mem_piece hx hy hz
 
-/-- **May's triple Massey product is the coset of `m₃^H` by the classical indeterminacy**: for
-classes `x`, `y`, `z` of degrees `p`, `q`, `r` with `x y = 0` and `y z = 0`, `w` is the value of a
-defining system homogeneous of degrees `p`, `q`, `r` exactly when `w - m₃^H (x, y, z)` lies in
-`x · H^{q + r - 1} + H^{p + q - 1} · z`. -/
+/-- *May's triple Massey product is the coset of $`m_3^H` by the classical indeterminacy*: for
+classes {lean}`x`, {lean}`y`, {lean}`z` of degrees {lean}`p`, {lean}`q`, {lean}`r` with $`x y = 0`
+and $`y z = 0`, {lean}`w` is the value of a defining system homogeneous of degrees {lean}`p`,
+{lean}`q`, {lean}`r` exactly when $`w - m_3^H (x, y, z)` lies in
+$`x \cdot H^{q + r - 1} + H^{p + q - 1} \cdot z`. -/
 theorem exists_isHomogeneous_value_eq_iff_sub_minimalModel_m_three {x y z w : 𝒜.Cohomology}
     {p q r : ℤ} (hx : x ∈ 𝒜.cohomologyGrading.piece p) (hy : y ∈ 𝒜.cohomologyGrading.piece q)
     (hz : z ∈ 𝒜.cohomologyGrading.piece r) (hxy : x * y = 0) (hyz : y * z = 0) :
@@ -138,10 +146,10 @@ theorem exists_isHomogeneous_value_eq_iff_sub_minimalModel_m_three {x y z w : �
   exists_isHomogeneous_value_eq_iff_sub_mem
     (𝒜.exists_isHomogeneous_value_eq_minimalModel_m_three hx hy hz hxy hyz)
 
-/-- **The higher operations of the minimal model select elements of higher Massey products.**
-If the suspended Taylor map of the minimal model vanishes on every proper block of length at least
-two of the classes `x₀, …, x_{n+1}`, then its value on the whole word `x₀ ⋯ x_{n+1}` lies in the
-Massey product `⟨x₀, …, x_{n+1}⟩`. -/
+/-- *The higher operations of the minimal model select elements of higher Massey products.* If the
+suspended Taylor map of the minimal model vanishes on every proper block of length at least two of
+the classes $`x_0, \ldots, x_{n+1}`, then its value on the whole word $`x_0 \cdots x_{n+1}` lies in
+the Massey product $`\langle x_0, \ldots, x_{n+1}\rangle`. -/
 theorem minimalModel_taylor_subword_mem_masseyProduct {n : ℕ} {x : Fin (n + 2) → 𝒜.Cohomology}
     (hx : ∀ a b, 2 ≤ b → b ≤ n + 1 → a + b ≤ n + 2 →
       𝒜.minimalModel.taylor (ReducedTensorWords.subword K x a b) = 0) :

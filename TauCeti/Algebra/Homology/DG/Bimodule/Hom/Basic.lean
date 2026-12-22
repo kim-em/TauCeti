@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.Defs
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Morphisms of differential graded bimodules
 
@@ -19,7 +21,7 @@ actions, giving the maps needed for functorial tensor composition of bimodules.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -71,7 +73,7 @@ theorem mem_dgBimoduleHomSubmodule (hM : IsDGBimodule hA hB ℳ dM)
     f ∈ dgBimoduleHomSubmodule hM hN ↔ ∀ a : A, ∀ x : M, f (a • x) = a • f x :=
   (Iff.rfl)
 
-/-- A degree-zero closed morphism of DG `(A, B)`-bimodules. -/
+/-- A degree-zero closed morphism of DG $`(A, B)`-bimodules. -/
 abbrev DGBimoduleHom (hM : IsDGBimodule hA hB ℳ dM) (hN : IsDGBimodule hA hB 𝒩 dN) :=
   ↥(dgBimoduleHomSubmodule hM hN)
 

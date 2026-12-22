@@ -7,44 +7,52 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import TauCeti.Algebra.Homology.CochainComplex.NormalizedDecalage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dieudonné complexes
 
-A *Dieudonné complex* (Bhatt–Lurie–Mathew) for a natural number `p` (in practice a prime) is a
-`ℤ`-graded cochain complex of abelian groups `(M, d)` together with a map of graded abelian groups
-`F : M → M`, the Frobenius, satisfying `d (F x) = p • F (d x)`. A morphism of Dieudonné complexes
-is a cochain map commuting with the Frobenius.
+A _Dieudonné complex_ (Bhatt–Lurie–Mathew) for a natural number $`p` (in practice a prime) is a
+$`\mathbb{Z}`-graded cochain complex of abelian groups $`(M, d)` together with a map of graded
+abelian groups $`F : M \to M`, the Frobenius, satisfying $`d(F(x)) = p \cdot F(d(x))`. A morphism of
+Dieudonné complexes is a cochain map commuting with the Frobenius.
 
-When the terms of `M` are `p`-torsion-free, a Frobenius is the same thing as a cochain map
-`M ⟶ E_p(M)` into the normalized décalage, `x ↦ F x`: the relation `d (F x) = p • F (d x)` says
-exactly that `F x` lies in `E_p(M)` and that `F` commutes with `d` and `d_E = d / p`. In the
-coordinates of Bhatt–Lurie–Mathew this is the map `α_F : M → η_p M`, `x ↦ pⁿ F x` in degree `n`.
+When the terms of $`M` are $`p`-torsion-free, a Frobenius is the same thing as a cochain map
+$`M \longrightarrow E_p(M)` into the normalized décalage, $`x \mapsto F x`: the relation
+$`d(F(x)) = p \cdot F(d(x))` says exactly that
+{forward_lean (ns := TauCeti.DieudonneComplex.Hom)}`F x` lies in $`E_p(M)` and that
+{forward (full := TauCeti.DieudonneComplex.F)}`F` commutes with $`d` and $`d_E = d / p`. In the
+coordinates of Bhatt–Lurie–Mathew this is the map $`\alpha_F : M \to \eta_p M`, $`x \mapsto p^n F x`
+in degree $`n`.
 
 Dieudonné complexes are the starting point of the construction of the de Rham–Witt complex as the
 strict completion of the saturation of a Dieudonné complex.
 
 ## Main definitions
 
-* `TauCeti.DieudonneComplex p`: a Dieudonné complex.
-* `TauCeti.DieudonneComplex.Hom`: morphisms of Dieudonné complexes; these form a category.
-* `TauCeti.DieudonneComplex.forget`: the forgetful functor to cochain complexes.
-* `TauCeti.DieudonneComplex.toNormalizedDecalage`: the cochain map `α_F : M ⟶ E_p(M)`.
-* `TauCeti.DieudonneComplex.ofNormalizedDecalage`: the Dieudonné complex with Frobenius given by
-  a cochain map `M ⟶ E_p(M)`.
+* {forward_lean}`TauCeti.DieudonneComplex p`: a Dieudonné complex.
+* {forward}`TauCeti.DieudonneComplex.Hom`: morphisms of Dieudonné complexes; these form a category.
+* {forward}`TauCeti.DieudonneComplex.forget`: the forgetful functor to cochain complexes.
+* {forward}`TauCeti.DieudonneComplex.toNormalizedDecalage`: the cochain map
+  $`\alpha_F : M \longrightarrow E_p(M)`.
+* {forward}`TauCeti.DieudonneComplex.ofNormalizedDecalage`: the Dieudonné complex with Frobenius
+  given by a cochain map $`M \longrightarrow E_p(M)`.
 
 ## Main results
 
-* `TauCeti.DieudonneComplex.isIso_iff_bijective`: a morphism of Dieudonné complexes is an
+* {forward}`TauCeti.DieudonneComplex.isIso_iff_bijective`: a morphism of Dieudonné complexes is an
   isomorphism iff it is bijective in every degree.
-* `TauCeti.DieudonneComplex.toNormalizedDecalage_ofNormalizedDecalage` and
-  `TauCeti.DieudonneComplex.ofNormalizedDecalage_toNormalizedDecalage`: on `p`-torsion-free
-  complexes, Frobenius structures and cochain maps into the normalized décalage correspond.
-* `TauCeti.DieudonneComplex.toNormalizedDecalage_naturality`: `α_F` is natural.
+* {forward}`TauCeti.DieudonneComplex.toNormalizedDecalage_ofNormalizedDecalage` and
+  {forward}`TauCeti.DieudonneComplex.ofNormalizedDecalage_toNormalizedDecalage`: on
+  $`p`-torsion-free complexes, Frobenius structures and cochain maps into the normalized décalage
+  correspond.
+* {forward}`TauCeti.DieudonneComplex.toNormalizedDecalage_naturality`: $`\alpha_F` is natural.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Definition 2.1.1, Construction 2.1.3 and Remark 2.1.4.
 -/
 
@@ -56,13 +64,13 @@ universe u
 
 namespace TauCeti
 
-/-- A Dieudonné complex: a `ℤ`-graded cochain complex of abelian groups `M` with a map of graded
-abelian groups `F : M → M`, the Frobenius, such that `d (F x) = p • F (d x)`. -/
+/-- A Dieudonné complex: a $`\mathbb{Z}`-graded cochain complex of abelian groups $`M` with a map of
+graded abelian groups $`F : M \to M`, the Frobenius, such that $`d(F(x)) = p \cdot F(d(x))`. -/
 structure DieudonneComplex (p : ℕ) extends
     toCochainComplex : CochainComplex AddCommGrpCat.{u} ℤ where
   /-- The Frobenius, a map of graded abelian groups. -/
   F (n : ℤ) : X n ⟶ X n
-  /-- The Frobenius relation `d F = p F d`. -/
+  /-- The Frobenius relation $`d F = p F d`. -/
   d_F (n : ℤ) (x : X n) :
     (d n (n + 1)).hom ((F n).hom x) = p • (F (n + 1)).hom ((d n (n + 1)).hom x)
 
@@ -74,14 +82,14 @@ section Basic
 
 variable (M : DieudonneComplex.{u} p)
 
-/-- The Frobenius relation `d F = p F d` for the differential between any two degrees. -/
+/-- The Frobenius relation $`d F = p F d` for the differential between any two degrees. -/
 lemma d_F_apply (i j : ℤ) (x : M.X i) :
     (M.d i j).hom ((M.F i).hom x) = p • (M.F j).hom ((M.d i j).hom x) := by
   obtain rfl | h := eq_or_ne (i + 1) j
   · exact M.d_F i x
   · simp [M.shape i j h]
 
-/-- The iterated Frobenius relation `d Fʳ = pʳ Fʳ d`. -/
+/-- The iterated Frobenius relation $`d F^r = p^r F^r d`. -/
 lemma d_F_iterate_apply (n : ℤ) (r : ℕ) (x : M.X n) :
     (M.d n (n + 1)).hom ((⇑(M.F n).hom)^[r] x) =
       p ^ r • (⇑(M.F (n + 1)).hom)^[r] ((M.d n (n + 1)).hom x) := by
@@ -154,20 +162,20 @@ section Decalage
 
 open CochainComplex
 
-/-- The Frobenius of a Dieudonné complex takes values in the normalized décalage `E_p(M)`. -/
+/-- The Frobenius of a Dieudonné complex takes values in the normalized décalage $`E_p(M)`. -/
 lemma F_mem_decalageAddSubgroup (M : DieudonneComplex.{u} p) (n : ℤ) (x : M.X n) :
     (M.F n).hom x ∈ decalageAddSubgroup M.toCochainComplex p n :=
   (mem_decalageAddSubgroup_iff _ _).2 ⟨_, (M.d_F n x).symm⟩
 
 variable (M) (hM : ∀ n, IsSMulRegular (M.X n) p)
 
-/-- The degree-`n` component of `toNormalizedDecalage`. -/
+/-- The degree-{lean}`n` component of {forward}`toNormalizedDecalage`. -/
 private noncomputable def toNormalizedDecalageF (n : ℤ) :
     M.X n ⟶ (normalizedDecalage M.toCochainComplex p hM).X n :=
   AddCommGrpCat.ofHom ((M.F n).hom.codRestrict _ (M.F_mem_decalageAddSubgroup n))
 
-/-- The Frobenius of a `p`-torsion-free Dieudonné complex as a cochain map `α_F : M ⟶ E_p(M)`
-into the normalized décalage, `x ↦ F x`. -/
+/-- The Frobenius of a {lean}`p`-torsion-free Dieudonné complex as a cochain map
+$`\alpha_F : M \longrightarrow E_p(M)` into the normalized décalage, $`x \mapsto F x`. -/
 noncomputable def toNormalizedDecalage :
     M.toCochainComplex ⟶ normalizedDecalage M.toCochainComplex p hM :=
   CochainComplex.ofHom (toNormalizedDecalageF M hM) fun n ↦ by
@@ -181,8 +189,9 @@ lemma toNormalizedDecalage_f_apply (n : ℤ) (x : M.X n) :
     Subtype.val (((M.toNormalizedDecalage hM).f n).hom x) = (M.F n).hom x :=
   (rfl)
 
-/-- The Dieudonné complex structure on a `p`-torsion-free cochain complex `K` whose Frobenius is
-given by a cochain map `α : K ⟶ E_p(K)` into the normalized décalage. -/
+/-- The Dieudonné complex structure on a {lean}`p`-torsion-free cochain complex {lean}`K` whose
+Frobenius is given by a cochain map $`\alpha : K \longrightarrow E_p(K)` into the normalized
+décalage. -/
 @[expose, simps toCochainComplex]
 noncomputable def ofNormalizedDecalage (K : CochainComplex AddCommGrpCat.{u} ℤ)
     (hK : ∀ n, IsSMulRegular (K.X n) p) (α : K ⟶ K.normalizedDecalage p hK) :
@@ -200,8 +209,8 @@ lemma ofNormalizedDecalage_F_apply (K : CochainComplex AddCommGrpCat.{u} ℤ)
     ((ofNormalizedDecalage K hK α).F n).hom x = Subtype.val ((α.f n).hom x) :=
   rfl
 
-/-- The cochain map into the normalized décalage of the Dieudonné complex defined by `α` is
-`α`. -/
+/-- The cochain map into the normalized décalage of the Dieudonné complex defined by {lean}`α` is
+{lean}`α`. -/
 @[simp]
 lemma toNormalizedDecalage_ofNormalizedDecalage (K : CochainComplex AddCommGrpCat.{u} ℤ)
     (hK : ∀ n, IsSMulRegular (K.X n) p) (α : K ⟶ K.normalizedDecalage p hK) :
@@ -209,14 +218,14 @@ lemma toNormalizedDecalage_ofNormalizedDecalage (K : CochainComplex AddCommGrpCa
   ext n x
   exact (toNormalizedDecalage_f_apply _ hK n x).trans (ofNormalizedDecalage_F_apply K hK α n x)
 
-/-- The Dieudonné complex defined by the cochain map `α_F` is the original one. -/
+/-- The Dieudonné complex defined by the cochain map $`\alpha_F` is the original one. -/
 @[simp]
 lemma ofNormalizedDecalage_toNormalizedDecalage :
     ofNormalizedDecalage M.toCochainComplex hM (M.toNormalizedDecalage hM) = M := by
   obtain ⟨K, F, d_F⟩ := M
   congr
 
-/-- `α_F` is natural in morphisms of `p`-torsion-free Dieudonné complexes. -/
+/-- $`\alpha_F` is natural in morphisms of {lean}`p`-torsion-free Dieudonné complexes. -/
 @[reassoc]
 lemma toNormalizedDecalage_naturality (hN : ∀ n, IsSMulRegular (N.X n) p) (f : M ⟶ N) :
     M.toNormalizedDecalage hM ≫ normalizedDecalageMap hM hN f.hom =

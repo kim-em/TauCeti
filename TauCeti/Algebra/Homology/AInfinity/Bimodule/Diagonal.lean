@@ -7,46 +7,50 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Taylor
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Concat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An `A∞` algebra as a bimodule over itself
+# An $`A_\infty` algebra as a bimodule over itself
 
-An `A∞` algebra `A` is an `(A, A)` `A∞` bimodule over itself, the diagonal bimodule, whose
-operations are those of the algebra: on suspended letters,
-`b_{i,j}(a₁ ⋯ aᵢ ⊗ x ⊗ c₁ ⋯ cⱼ) = b_{i+1+j}(a₁ ⋯ aᵢ x c₁ ⋯ cⱼ)`.  Hochschild cochains with
-coefficients in it compute the Hochschild cohomology of `A`, and smoothness of `A` is perfection
-of this bimodule.
+An $`A_\infty` algebra $`A` is an $`(A, A)` $`A_\infty` bimodule over itself, the diagonal bimodule,
+whose operations are those of the algebra: on suspended letters,
+$`b_{i,j}(a_1 \cdots a_i \otimes x \otimes c_1 \cdots c_j) = b_{i+1+j}(a_1 \cdots a_i x c_1 \cdots c_j)`.
+Hochschild cochains with coefficients in it compute the Hochschild cohomology of $`A`, and
+smoothness of $`A` is perfection of this bimodule.
 
-The construction is made on the suspended bar side.  Concatenation around a letter,
-`w ⊗ x ⊗ v ↦ w x v` (`TauCeti.TensorWords.concatLetter`), maps the cofree bar bicomodule
-`Tᶜ(sA) ⊗ sA ⊗ Tᶜ(sA)` to the reduced bar construction `ReducedTensorWords R A`.  The Taylor map
-of the bimodule is the Taylor map of the algebra read through concatenation.  Concatenation then
-carries the bicomodule coderivation this Taylor map generates to the bar differential of `A`
-(`TauCeti.AInfinityAlgebra.concatLetter_comp_barDifferential_toBimodule`), so the bimodule
+The construction is made on the suspended bar side. Concatenation around a letter,
+$`w \otimes x \otimes v \mapsto w x v` ({name}`TauCeti.TensorWords.concatLetter`), maps the cofree
+bar bicomodule $`T^c(sA) \otimes sA \otimes T^c(sA)` to the reduced bar construction
+{name}`TauCeti.ReducedTensorWords` $`R` $`A`. The Taylor map of the bimodule is the Taylor map of
+the algebra read through concatenation. Concatenation then carries the bicomodule coderivation this
+Taylor map generates to the bar differential of $`A`
+({forward}`TauCeti.AInfinityAlgebra.concatLetter_comp_barDifferential_toBimodule`), so the bimodule
 square-zero law is the square-zero law of the algebra.
 
 This is the two-sided counterpart of the free right module
-`TauCeti.AInfinityAlgebra.toRightModule` (`TauCeti.Algebra.Homology.AInfinity.Module.Right.Free`):
-the construction adapts its argument, which reads the module Taylor map through concatenation and
-identifies the resulting coderivation with the bar differential of `A`, from one-sided to
-two-sided concatenation.
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Free")}`TauCeti.AInfinityAlgebra.toRightModule`
+({module -checked}`TauCeti.Algebra.Homology.AInfinity.Module.Right.Free`): the construction adapts
+its argument, which reads the module Taylor map through concatenation and identifies the resulting
+coderivation with the bar differential of $`A`, from one-sided to two-sided concatenation.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.toBimodule`: an `A∞` algebra as a bimodule over itself.
+* {forward}`TauCeti.AInfinityAlgebra.toBimodule`: an $`A_\infty` algebra as a bimodule over itself.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.concatLetter_comp_barDifferential_toBimodule`: concatenation
+* {forward}`TauCeti.AInfinityAlgebra.concatLetter_comp_barDifferential_toBimodule`: concatenation
   intertwines the bimodule bar differential with the algebra bar differential.
-* `TauCeti.AInfinityAlgebra.toBimodule_taylor_of_tprod`: the suspended bimodule operation
-  `b_{i,j}` is the suspended algebra operation `b_{i+1+j}`.
+* {forward}`TauCeti.AInfinityAlgebra.toBimodule_taylor_of_tprod`: the suspended bimodule operation
+  $`b_{i,j}` is the suspended algebra operation $`b_{i+1+j}`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 4--5.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* V. Lyubashenko and O. Manzyuk, *A-infinity-bimodules and Serre A-infinity-functors*.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 4--5.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* V. Lyubashenko and O. Manzyuk, _A-infinity-bimodules and Serre A-infinity-functors_.
 -/
 
 public section
@@ -65,15 +69,16 @@ open TensorWords InternalGrading Finset
 
 variable (AA : AInfinityAlgebra R A)
 
-/-- The collapse of the block of length `d` at relative position `p` in the block of length `b`
-at `a`, with the letters before it twisted: a summand of the bar differential of that block. -/
+/-- The collapse of the block of length {lean}`d` at relative position {lean}`p` in the block of
+length {lean}`b` at {lean}`a`, with the letters before it twisted: a summand of the bar differential
+of that block. -/
 private noncomputable abbrev barSummand {N : ℕ} (z : Fin N → A) (a b p d : ℕ) :
     ReducedTensorWords R A :=
   ReducedTensorWords.splice R ((AA.grading.shift 1).twistedTuple 1 z a p) a b p d
     (AA.taylor (ReducedTensorWords.subword R z (a + p) d))
 
 /-- A term of the bimodule coderivation whose collapsed block contains the letter at position
-`a + l` becomes, after concatenation, the collapse of that block of the concatenated word. -/
+$`a + l` becomes, after concatenation, the collapse of that block of the concatenated word. -/
 private theorem concatLetter_tmul_taylor_subword {N : ℕ} (z : Fin N → A) {a l n j k : ℕ}
     (h : a + l + 1 + n ≤ N) (hj : j ≤ l) (hk : k ≤ n) :
     concatLetter R A ((subword R ((AA.grading.shift 1).twistedTuple 1 z a j) a j ⊗ₜ
@@ -94,7 +99,7 @@ private theorem concatLetter_tmul_taylor_subword {N : ℕ} (z : Fin N → A) {a 
 
 /-- The terms of the bimodule coderivation in which the bar differential acts on the left word
 occur only when the right word is not cut.  After concatenation they are the collapses of the
-blocks of the concatenated word that end before the letter at position `a + l`. -/
+blocks of the concatenated word that end before the letter at position $`a + l`. -/
 private theorem sum_concatLetter_counit_smul_tmul {N : ℕ} (z : Fin N → A) {a l n : ℕ}
     (h : a + l + 1 + n ≤ N) :
     ∑ k ∈ range (n + 1), concatLetter R A
@@ -124,7 +129,7 @@ private theorem sum_concatLetter_counit_smul_tmul {N : ℕ} (z : Fin N → A) {a
 
 /-- The term of the bimodule coderivation in which the bar differential acts on the right word,
 with the twist of the left word and the letter, becomes after concatenation the collapses of the
-blocks of the concatenated word that start after the letter at position `a + l`. -/
+blocks of the concatenated word that start after the letter at position $`a + l`. -/
 private theorem concatLetter_tmul_coaugmentedBarDifferential_subword {N : ℕ} (z : Fin N → A)
     {a l n : ℕ} (h : a + l + 1 + n ≤ N) :
     concatLetter R A ((subword R ((AA.grading.shift 1).twistedTuple 1 z a l) a l ⊗ₜ
@@ -203,8 +208,8 @@ private theorem concatLetter_comp_gradedCoderiv :
   rw [hw, hv, hx, concatLetter_gradedCoderiv_subword AA z (by omega),
     concatLetter_subword (R := R) z (by omega)]
 
-/-- The Taylor map of the algebra, read on `Tᶜ(sA) ⊗ sA ⊗ Tᶜ(sA)` through concatenation, has
-degree one. -/
+/-- The Taylor map of the algebra, read on $`T^c(sA) \otimes sA \otimes T^c(sA)` through
+concatenation, has degree one. -/
 private theorem isHomogeneous_taylor_comp_concatLetter :
     LinearMap.IsHomogeneous (AA.taylor ∘ₗ concatLetter R A)
       (AInfinityBimodule.barGrading AA AA AA.grading).piece (AA.grading.shift 1).piece 1 := by
@@ -212,9 +217,10 @@ private theorem isHomogeneous_taylor_comp_concatLetter :
   simpa only [zero_add] using (AA.taylor_isSuspension.isHomogeneous AA.m_degree).comp
     (isHomogeneous_concatLetter (AA.grading.shift 1))
 
-/-- An `A∞` algebra as an `(A, A)` `A∞` bimodule over itself, the diagonal bimodule.  Its Taylor
-map evaluates the Taylor map of the algebra on the concatenated word `a₁ ⋯ aᵢ x b₁ ⋯ bⱼ`, so that
-its operations `b_{i,j}` are the operations `b_{i+1+j}` of the algebra. -/
+/-- An $`A_\infty` algebra as an $`(A, A)` $`A_\infty` bimodule over itself, the diagonal bimodule.
+Its Taylor map evaluates the Taylor map of the algebra on the concatenated word
+$`a_1 \cdots a_i x b_1 \cdots b_j`, so that its operations $`b_{i,j}` are the operations
+$`b_{i+1+j}` of the algebra. -/
 noncomputable def toBimodule : AInfinityBimodule AA AA A :=
   AInfinityBimodule.ofTaylor AA.grading (AA.taylor ∘ₗ concatLetter R A)
     (isHomogeneous_taylor_comp_concatLetter AA) (by
@@ -233,14 +239,14 @@ concatenation. -/
 theorem toBimodule_taylor : AA.toBimodule.taylor = AA.taylor ∘ₗ concatLetter R A :=
   AInfinityBimodule.ofTaylor_taylor _ _ _ _
 
-/-- The Taylor map of the diagonal bimodule on `w ⊗ x ⊗ v` is the Taylor map of the algebra on
-the word `w x v`. -/
+/-- The Taylor map of the diagonal bimodule on $`w \otimes x \otimes v` is the Taylor map of the
+algebra on the word $`w x v`. -/
 theorem toBimodule_taylor_tmul (w : TensorWords R A) (x : A) (v : TensorWords R A) :
     AA.toBimodule.taylor ((w ⊗ₜ x) ⊗ₜ v) = AA.taylor (concatLetter R A ((w ⊗ₜ x) ⊗ₜ v)) := by
   rw [toBimodule_taylor, LinearMap.comp_apply]
 
-/-- The suspended operation `b_{i,j}` of the diagonal bimodule is the suspended operation
-`b_{i+1+j}` of the algebra on the concatenated letters. -/
+/-- The suspended operation $`b_{i,j}` of the diagonal bimodule is the suspended operation
+$`b_{i+1+j}` of the algebra on the concatenated letters. -/
 theorem toBimodule_taylor_of_tprod {i j : ℕ} (a : Fin i → A) (x : A) (b : Fin j → A) :
     AA.toBimodule.taylor ((of R A i (PiTensorProduct.tprod R a) ⊗ₜ x) ⊗ₜ
         of R A j (PiTensorProduct.tprod R b)) =
@@ -250,7 +256,7 @@ theorem toBimodule_taylor_of_tprod {i j : ℕ} (a : Fin i → A) (x : A) (b : Fi
 
 /-- Concatenation intertwines the bar differential of the diagonal bimodule with the bar
 differential of the algebra: it is a chain map from the cofree bar bicomodule
-`Tᶜ(sA) ⊗ sA ⊗ Tᶜ(sA)` to the reduced bar construction. -/
+$`T^c(sA) \otimes sA \otimes T^c(sA)` to the reduced bar construction. -/
 theorem concatLetter_comp_barDifferential_toBimodule :
     concatLetter R A ∘ₗ AA.toBimodule.barDifferential =
       AA.barDifferential ∘ₗ concatLetter R A := by

@@ -9,41 +9,48 @@ public import TauCeti.Algebra.Homology.Curved.Duplex
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and colimits of curved duplexes
 
 Limits and colimits of curved duplexes are computed componentwise. If a diagram
-`F : J ⥤ CurvedDuplex C w` has a limit after evaluation at both components, then the two
-componentwise limits, with the differentials induced by those of the duplexes in the diagram,
-form a curved duplex of curvature `w`, and this is a limit of `F` preserved by both evaluation
-functors. The same holds for colimits.
+$`F \colon J \to \operatorname{CurvedDuplex}(C, w)` (a functor) has a limit after evaluation at both
+components, then the two componentwise limits, with the differentials induced by those of the
+duplexes in the diagram, form a curved duplex of curvature $`w`, and this is a limit of $`F`
+preserved by both evaluation functors. The same holds for colimits.
 
 The curvature equations of the componentwise limit hold because the curvature acts through the
-linear structure, hence commutes with the limit projections. No limits are assumed in `C`; this is
-what lets an exact structure on `C` induce a componentwise exact structure on curved duplexes,
+linear structure, hence commutes with the limit projections. No limits are assumed in $`C`; this is
+what lets an exact structure on $`C` induce a componentwise exact structure on curved duplexes,
 whose kernels, cokernels, pushouts and pullbacks exist only for the diagrams the axioms need.
 
-The construction follows Joël Riou's `Mathlib.Algebra.Homology.HomologicalComplexLimits` for
-homological complexes.
+The construction follows Joël Riou's
+{module -checked}`Mathlib.Algebra.Homology.HomologicalComplexLimits` for homological complexes.
 
 ## Main definitions
 
-* `TauCeti.CurvedDuplex.d₀NatTrans` and `TauCeti.CurvedDuplex.d₁NatTrans`: the differentials as
-  natural transformations between the evaluation functors.
-* `TauCeti.CurvedDuplex.isLimitOfEval` and `TauCeti.CurvedDuplex.isColimitOfEval`: a cone
-  (resp. cocone) whose evaluations at both components are limits (resp. colimits) is a limit
+* {forward}`TauCeti.CurvedDuplex.d₀NatTrans` and {forward}`TauCeti.CurvedDuplex.d₁NatTrans`: the
+  differentials as natural transformations between the evaluation functors.
+* {forward}`TauCeti.CurvedDuplex.isLimitOfEval` and {forward}`TauCeti.CurvedDuplex.isColimitOfEval`:
+  a cone (resp. cocone) whose evaluations at both components are limits (resp. colimits) is a limit
   (resp. colimit).
-* `TauCeti.CurvedDuplex.coneOfHasLimitEval` and `TauCeti.CurvedDuplex.coconeOfHasColimitEval`:
-  the componentwise limit cone and colimit cocone.
+* {forward}`TauCeti.CurvedDuplex.coneOfHasLimitEval` and
+  {forward}`TauCeti.CurvedDuplex.coconeOfHasColimitEval`: the componentwise limit cone and colimit
+  cocone.
 
 ## Main results
 
-* The instances `HasLimit F` and `HasColimit F` when the evaluated diagrams have limits
-  (resp. colimits), with `PreservesLimit F (eval₀ C w)` and its variants for the other
-  evaluation functor and for colimits.
-* `TauCeti.CurvedDuplex.hasColimit_span_comp_eval₀` and
-  `TauCeti.CurvedDuplex.hasLimit_cospan_comp_eval₀`, with their odd variants: a span (resp.
+* The instances {name (full := CategoryTheory.Limits.HasLimit)}`HasLimit` $`F` and
+  {name (full := CategoryTheory.Limits.HasColimit)}`HasColimit` $`F` when the evaluated diagrams
+  have limits (resp. colimits), with
+  {name (full := CategoryTheory.Limits.PreservesLimit)}`PreservesLimit` $`F` along
+  {name}`TauCeti.CurvedDuplex.eval₀` $`C` $`w` and its variants for the other evaluation functor and
+  for colimits.
+* {forward}`TauCeti.CurvedDuplex.hasColimit_span_comp_eval₀` and
+  {forward}`TauCeti.CurvedDuplex.hasLimit_cospan_comp_eval₀`, with their odd variants: a span (resp.
   cospan) of curved duplexes with a pushout (resp. pullback) in a component has a colimit
   (resp. limit) after evaluation at that component.
 -/
@@ -72,7 +79,7 @@ def d₀NatTrans : eval₀ C w ⟶ eval₁ C w where
   app X := X.d₀
   naturality _ _ f := f.comm₀
 
-/-- The components of `d₀NatTrans` are the even differentials. -/
+/-- The components of {name}`d₀NatTrans` are the even differentials. -/
 @[simp]
 theorem d₀NatTrans_app (X : CurvedDuplex C w) : (d₀NatTrans C w).app X = X.d₀ := (rfl)
 
@@ -83,7 +90,7 @@ def d₁NatTrans : eval₁ C w ⟶ eval₀ C w where
   app X := X.d₁
   naturality _ _ f := f.comm₁
 
-/-- The components of `d₁NatTrans` are the odd differentials. -/
+/-- The components of {name}`d₁NatTrans` are the odd differentials. -/
 @[simp]
 theorem d₁NatTrans_app (X : CurvedDuplex C w) : (d₁NatTrans C w).app X = X.d₁ := (rfl)
 

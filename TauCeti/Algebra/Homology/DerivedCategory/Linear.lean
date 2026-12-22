@@ -9,20 +9,22 @@ public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.DerivedCategory.Linear
 import TauCeti.Algebra.Homology.HomotopyCategory.Linear
 
+set_option doc.verso true
+
 /-!
 # Homology on the derived category is linear
 
-For an `R`-linear abelian category `C`, Mathlib makes the derived category `D(C)` an `R`-linear
-category. Taking cohomology in a fixed degree is then an `R`-linear functor `D(C) ⥤ C`. In
-particular, multiplication by a scalar `r` on an object `M` of `D(C)` induces multiplication by `r`
-on every cohomology object `Hⁿ(M)`.
+For an $`R`-linear abelian category $`C`, Mathlib makes the derived category $`D(C)` an $`R`-linear
+category. Taking cohomology in a fixed degree is then an $`R`-linear functor $`D(C) \to C`. In
+particular, multiplication by a scalar $`r` on an object $`M` of $`D(C)` induces multiplication by
+$`r` on every cohomology object $`H^n(M)`.
 
 ## Implementation notes
 
-Cohomology on `D(C)` is induced by cohomology on the homotopy category
-(`DerivedCategory.homologyFunctorFactorsh`), which is `R`-linear, and a functor out of a
+Cohomology on $`D(C)` is induced by cohomology on the homotopy category
+({name}`DerivedCategory.homologyFunctorFactorsh`), which is $`R`-linear, and a functor out of a
 localization is linear as soon as its composite with the localization functor is
-(`CategoryTheory.Localization.functor_linear_iff`).
+({name}`CategoryTheory.Localization.functor_linear_iff`).
 -/
 
 public section

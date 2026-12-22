@@ -12,30 +12,37 @@ public import TauCeti.Algebra.Homology.DerivedCategory.MappingCone
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 public import TauCeti.CategoryTheory.Triangulated.HomologyShortExactSequence
 import TauCeti.CategoryTheory.Triangulated.TStructure.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived fixed points of an endomorphism
 
-An algebra for the identity endofunctor on cochain complexes is a complex `M` with an
-endomorphism `φ`. Its derived fixed points are the mapping cocone of `φ - 1`, viewed in
-the derived category. For a semilinear Frobenius, this construction is applied after
-restriction to a ring of Frobenius-fixed scalars; subtraction of the identity is linear
-over those scalars, but generally not over the original coefficient ring.
+An algebra for the identity endofunctor on cochain complexes is a complex $`M` with an endomorphism
+$`\varphi`. Its derived fixed points are the mapping cocone of $`\varphi - 1`, viewed in the derived
+category. For a semilinear Frobenius, this construction is applied after restriction to a ring of
+Frobenius-fixed scalars; subtraction of the identity is linear over those scalars, but generally not
+over the original coefficient ring.
 
-The construction is functorial in strictly commuting maps. Its distinguished triangle
-gives the long exact cohomology sequence and bounds its amplitude. In particular a
-complex concentrated in degree zero can have fixed-point cohomology in degree one.
-The kernel/cokernel sequence and its vanishing isomorphisms are the general triangle API:
-`Triangle.homologyShortExactSequence`, applied to the fixed-point triangle and
-`DerivedCategory.homologyFunctor C 0`, and `Triangle.homologyIsoKernel` and
-`Triangle.homologyIsoCokernel`. The functor `TauCeti.fixedPointsTriangleFunctor` gives the map of
-fixed-point triangles and hence the map of short exact sequences.
-No enhancement or category of homotopy-coherent endomorphisms is constructed here.
+The construction is functorial in strictly commuting maps. Its distinguished triangle gives the long
+exact cohomology sequence and bounds its amplitude. In particular a complex concentrated in degree
+zero can have fixed-point cohomology in degree one. The kernel/cokernel sequence and its vanishing
+isomorphisms are the general triangle API:
+{name (full := CategoryTheory.Pretriangulated.Triangle.homologyShortExactSequence)}`Triangle.homologyShortExactSequence`,
+applied to the fixed-point triangle and {name}`DerivedCategory.homologyFunctor` of $`C` in degree
+$`0`, and
+{name (full := CategoryTheory.Pretriangulated.Triangle.homologyIsoKernel)}`Triangle.homologyIsoKernel`
+and
+{name (full := CategoryTheory.Pretriangulated.Triangle.homologyIsoCokernel)}`Triangle.homologyIsoCokernel`.
+The functor {forward}`TauCeti.fixedPointsTriangleFunctor` gives the map of fixed-point triangles and
+hence the map of short exact sequences. No enhancement or category of homotopy-coherent
+endomorphisms is constructed here.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, §9, Lemma 9.2.
-* B. Bhatt and J. Lurie, *Absolute prismatic cohomology*, Example 8.1.3.
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, §9, Lemma 9.2.
+* B. Bhatt and J. Lurie, _Absolute prismatic cohomology_, Example 8.1.3.
 -/
 
 public section
@@ -57,7 +64,7 @@ variable [Preadditive C]
 
 -- The endpoint types of the characteristic equations for fixed-point maps require
 -- the object parts of the difference and the fixed-point functors to reduce.
-/-- The natural endomorphism `φ - 1` of the forgetful functor on complexes with an
+/-- The natural endomorphism $`\varphi - 1` of the forgetful functor on complexes with an
 endomorphism. This is formed in the category of the fixed scalars. -/
 @[expose]
 def fixedPointsDifference :
@@ -79,8 +86,8 @@ lemma fixedPointsDifference_app (M : Endofunctor.Algebra (𝟭 (CochainComplex C
 
 variable [HasBinaryBiproducts C]
 
-/-- The cochain model for derived fixed points: the mapping cone of `φ - 1`, shifted
-by `-1`. Morphisms are induced by the same equivariant map on both cone terms. -/
+/-- The cochain model for derived fixed points: the mapping cone of $`\varphi - 1`, shifted
+by $`-1`. Morphisms are induced by the same equivariant map on both cone terms. -/
 @[expose, implicit_reducible]
 def fixedPointsComplexFunctor :
     Endofunctor.Algebra (𝟭 (CochainComplex C ℤ)) ⥤ CochainComplex C ℤ :=
@@ -197,7 +204,7 @@ end Preadditive
 
 variable [Abelian C] [HasDerivedCategory.{w} C]
 
-/-- The derived fixed points `fib(φ - 1)`. -/
+/-- The derived fixed points $`\operatorname{fib}(\varphi - 1)`. -/
 abbrev fixedPoints (M : Algebra (𝟭 (CochainComplex C ℤ))) : DerivedCategory C :=
   fixedPointsFunctor.obj M
 
@@ -215,7 +222,7 @@ def fixedPointsι (M : Algebra (𝟭 (CochainComplex C ℤ))) :
 lemma fixedPointsι_eq (M : Algebra (𝟭 (CochainComplex C ℤ))) :
     M.fixedPointsι = DerivedCategory.Q.map (fixedPointsComplexι.app M) := (rfl)
 
-/-- The fixed-point fibre triangle, with second map `φ - 1`. -/
+/-- The fixed-point fibre triangle, with second map $`\varphi - 1`. -/
 @[expose, implicit_reducible]
 def fixedPointsTriangle (M : Algebra (𝟭 (CochainComplex C ℤ))) :
     Triangle (DerivedCategory C) :=
@@ -300,7 +307,7 @@ instance isIso_fixedPointsFunctor_map {M N : Algebra (𝟭 (CochainComplex C ℤ
   exact inferInstanceAs (IsIso (DerivedCategory.Q.map
     (CochainComplex.mappingCocone.map φ ψ f.f f.f h)))
 
-/-- Derived fixed points vanish precisely when `φ - 1` is a quasi-isomorphism. -/
+/-- Derived fixed points vanish precisely when $`\varphi - 1` is a quasi-isomorphism. -/
 theorem isZero_fixedPoints_iff (M : Algebra (𝟭 (CochainComplex C ℤ))) :
     IsZero M.fixedPoints ↔ QuasiIso (id (α := M.a ⟶ M.a) M.str - 𝟙 M.a) := by
   rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
@@ -328,7 +335,7 @@ theorem isLE_fixedPoints (M : Algebra (𝟭 (CochainComplex C ℤ))) (b : ℤ)
   · simpa using (inferInstance : (DerivedCategory.Q.obj M.a).IsLE b)
 
 /-! The identity on an object in degree zero has that object as its degree-one
-fixed-point cohomology. In particular this applies to a nonzero `𝔽_p`-module. -/
+fixed-point cohomology. In particular this applies to a nonzero $`\mathbb{F}_p`-module. -/
 
 example (X : C) :
     let M : Algebra (𝟭 (CochainComplex C ℤ)) :=

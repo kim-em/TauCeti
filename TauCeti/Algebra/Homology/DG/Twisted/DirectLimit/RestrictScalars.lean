@@ -7,45 +7,52 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Coefficients
 public import TauCeti.Algebra.Homology.DG.Twisted.RestrictedCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct limits of continuation systems with restricted coefficients
 
-Let `S` be a continuation system (`TauCeti.ContinuationSystem`) over a DG algebra `A`, and let
-`f : A → B` be a morphism of DG algebras. A DG right module `M` over `B` restricts to a module
-`f^* M` over `A` (`TauCeti.DGRightModuleCat.restrictScalars`), and the image `S.map f` of the
-system is a continuation system over `B`, with the images of its twisting and continuation
-cocycles. At each stage, the twisted complex of `m i` with coefficients in `f^* M` is the twisted
-complex of `f ∘ m i` with coefficients in `M`
-(`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`), and these identifications
-commute with the continuation maps
-(`TauCeti.ContinuationCocycle.continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_hom`).
+Let $`S` be a continuation system ({name}`TauCeti.ContinuationSystem`) over a DG algebra $`A`, and
+let $`f : A \to B` be a morphism of DG algebras. A DG right module $`M` over $`B` restricts to a
+module $`f^* M` over $`A` ({name}`TauCeti.DGRightModuleCat.restrictScalars`), and the image
+{name}`TauCeti.ContinuationSystem.map` applied to $`S` and $`f` of the system is a continuation
+system over $`B`, with the images of its twisting and continuation cocycles. At each stage, the
+twisted complex of $`m(i)` with coefficients in $`f^* M` is the twisted complex of $`f \circ m i`
+with coefficients in $`M`
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`), and these
+identifications commute with the continuation maps
+({name}`TauCeti.ContinuationCocycle.continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_hom`).
 
-So the cohomology functor of `S` with coefficients in `f^* M` is the cohomology functor of `S.map f`
-with coefficients in `M` (`TauCeti.ContinuationSystem.homologyFunctorRestrictScalarsIso`),
-naturally in `M` (`TauCeti.ContinuationSystem.coefficientHomologyFunctorRestrictScalarsIso`), and
-the direct limits agree as functors of the coefficients:
+So the cohomology functor of $`S` with coefficients in $`f^* M` is the cohomology functor of
+{name}`TauCeti.ContinuationSystem.map` applied to $`S` and $`f` with coefficients in $`M`
+({forward}`TauCeti.ContinuationSystem.homologyFunctorRestrictScalarsIso`), naturally in $`M`
+({forward}`TauCeti.ContinuationSystem.coefficientHomologyFunctorRestrictScalarsIso`), and the direct
+limits agree as functors of the coefficients:
 
-`colim_i H^n(f^* M ⊗ ⟨P i⟩) ≅ colim_i H^n(M ⊗ ⟨P i⟩, f ∘ m i)`
+$`\operatorname{colim}_i H^n(f^* M \otimes \langle P(i) \rangle) \cong \operatorname{colim}_i H^n(M \otimes \langle P(i) \rangle, f \circ m(i))`
 
-(`TauCeti.ContinuationSystem.directLimitFunctorRestrictScalarsIso`).
+({forward}`TauCeti.ContinuationSystem.directLimitFunctorRestrictScalarsIso`).
 
-Pulled-back DG local systems are restrictions of scalars along the morphisms of loop-chain
-algebras induced by maps of spaces (`TauCeti.DGLocalSystem.pullback`). So when `S` is a system of
-Floer complexes of Hamiltonians of increasing slopes, whose direct limit is symplectic homology
-with DG coefficients, this identifies the direct limit with coefficients in a pulled-back DG local
-system `Π^* 𝓕` with the direct limit of the pushed-forward cocycles with coefficients in `𝓕`.
-A separate comparison for classical local systems, through the truncation to the group ring, is
-`TauCeti.ContinuationSystem.homologyFunctorClassicalIso`.
+Pulled-back DG local systems are restrictions of scalars along the morphisms of loop-chain algebras
+induced by maps of spaces
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Basic")}`TauCeti.DGLocalSystem.pullback`).
+So when $`S` is a system of Floer complexes of Hamiltonians of increasing slopes, whose direct limit
+is symplectic homology with DG coefficients, this identifies the direct limit with coefficients in a
+pulled-back DG local system $`\Pi^* \mathcal{F}` with the direct limit of the pushed-forward
+cocycles with coefficients in $`\mathcal{F}`. A separate comparison for classical local systems,
+through the truncation to the group ring, is
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Classical.DirectLimit")}`TauCeti.ContinuationSystem.homologyFunctorClassicalIso`.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.homologyFunctorRestrictScalarsIso`: the cohomology functor with
-  coefficients `f^* M` is that of the image system with coefficients `M`.
-* `TauCeti.ContinuationSystem.coefficientHomologyFunctorRestrictScalarsIso`: the same, naturally
-  in `M`.
-* `TauCeti.ContinuationSystem.directLimitFunctorRestrictScalarsIso`: the direct limits, naturally
-  in `M`.
+* {forward}`TauCeti.ContinuationSystem.homologyFunctorRestrictScalarsIso`: the cohomology functor
+  with coefficients $`f^* M` is that of the image system with coefficients $`M`.
+* {forward}`TauCeti.ContinuationSystem.coefficientHomologyFunctorRestrictScalarsIso`: the same,
+  naturally in $`M`.
+* {forward}`TauCeti.ContinuationSystem.directLimitFunctorRestrictScalarsIso`: the direct limits,
+  naturally in $`M`.
 
 ## References
 
@@ -74,10 +81,12 @@ namespace ContinuationSystem
 variable {ι : Type w} [Preorder ι] (S : ContinuationSystem.{w, uR, uA, uP} 𝒜 dA hA ι)
   (f : DGAlgHom hA hB)
 
-/-- **The cohomology of a continuation system with restricted coefficients**: for a morphism `f` of
-DG algebras and a DG right module `M` over its target, the cohomology functor of `S` with
-coefficients in `f^* M` is the cohomology functor of the image system `S.map f` with coefficients
-in `M`, through the identifications `twistedCochainComplexRestrictScalarsObjIso` at each stage. -/
+/-- *The cohomology of a continuation system with restricted coefficients*: for a morphism {lean}`f`
+of DG algebras and a DG right module {lean}`M` over its target, the cohomology functor of {lean}`S`
+with coefficients in $`f^* M` is the cohomology functor of the image system {lean}`S.map f` with
+coefficients in {lean}`M`, through the identifications
+{name (full := TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso)}`twistedCochainComplexRestrictScalarsObjIso`
+at each stage. -/
 noncomputable def homologyFunctorRestrictScalarsIso (M : DGRightModuleCat.{uR, uB, uM} hB)
     (n : ℤ) :
     S.homologyFunctor ((DGRightModuleCat.restrictScalars f).obj M).isDGRightModule n ≅
@@ -109,10 +118,10 @@ theorem homologyFunctorRestrictScalarsIso_inv_app (M : DGRightModuleCat.{uR, uB,
         n :=
   (rfl)
 
-/-- **The cohomology functors with restricted coefficients, naturally in the module**: the
-isomorphisms `homologyFunctorRestrictScalarsIso` form a natural isomorphism between the cohomology
-functors of `S` as a functor of the restricted coefficients `f^* M` and those of `S.map f` as a
-functor of `M`. -/
+/-- *The cohomology functors with restricted coefficients, naturally in the module*: the
+isomorphisms {name}`homologyFunctorRestrictScalarsIso` form a natural isomorphism between the
+cohomology functors of {lean}`S` as a functor of the restricted coefficients $`f^* M` and those of
+{lean}`S.map f` as a functor of $`M`. -/
 noncomputable def coefficientHomologyFunctorRestrictScalarsIso (n : ℤ) :
     DGRightModuleCat.restrictScalars.{uR, uA, uB, uM} f ⋙ S.coefficientHomologyFunctor n ≅
       (S.map f).coefficientHomologyFunctor n :=
@@ -146,9 +155,9 @@ theorem coefficientHomologyFunctorRestrictScalarsIso_inv_app (n : ℤ)
 
 variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 
-/-- **The direct limit with restricted coefficients**: the direct limit of `S` with coefficients
-in `f^* M` is the direct limit of the image system `S.map f` with coefficients in `M`, naturally
-in `M`. -/
+/-- *The direct limit with restricted coefficients*: the direct limit of {lean}`S` with coefficients
+in $`f^* M` is the direct limit of the image system {lean}`S.map f` with coefficients in $`M`,
+naturally in $`M`. -/
 noncomputable def directLimitFunctorRestrictScalarsIso (n : ℤ) :
     DGRightModuleCat.restrictScalars.{uR, uA, uB, uM} f ⋙ S.directLimitFunctor n ≅
       (S.map f).directLimitFunctor n :=
@@ -169,8 +178,8 @@ theorem directLimitFunctorRestrictScalarsIso_inv_app (n : ℤ)
   (rfl)
 
 /-- The isomorphism of direct limits is induced by the identifications at each stage. The colimit
-instances are hypotheses: instance search for the colimits of `ModuleCat.{max uP uM} R` gets stuck
-on universe constraints, so callers supply them by hand. -/
+instances are hypotheses: instance search for the colimits of {lean}`ModuleCat.{max uP uM} R` gets
+stuck on universe constraints, so callers supply them by hand. -/
 @[reassoc]
 theorem ι_directLimitFunctorRestrictScalarsIso_hom_app (n : ℤ)
     (M : DGRightModuleCat.{uR, uB, uM} hB) (i : ι)

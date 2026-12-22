@@ -9,21 +9,23 @@ public import TauCeti.Algebra.Homology.Contraction.TensorTrick.Perturbation.Basi
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoalgHom
 import TauCeti.LinearAlgebra.TensorProduct.PerturbedCoLeibniz
 
+set_option doc.verso true
+
 /-!
 # The perturbed tensor-trick homotopy
 
 The coalgebra perturbation lemma preserves not only the inclusion and projection, but also the
-coderivation identity of the homotopy. If `i'`, `p'`, `h'` are the perturbed tensor-trick maps,
-then `h'` is an odd coderivation along `id` and `i' p'`. This supplies the bar homotopy needed to
-compare an A-infinity algebra with its transferred structure.
+coderivation identity of the homotopy. If $`i'`, $`p'`, $`h'` are the perturbed tensor-trick maps,
+then $`h'` is an odd coderivation along {name}`id` and $`i' p'`. This supplies the bar homotopy
+needed to compare an A-infinity algebra with its transferred structure.
 
-The perturbation need not lower tensor length here: invertibility of `1 + δ h` suffices.
+The perturbation need not lower tensor length here: invertibility of $`1 + \delta h` suffices.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* J. Huebschmann and T. Kadeishvili, *Small models for chain algebras*, Mathematische Zeitschrift
+* J. Huebschmann and T. Kadeishvili, _Small models for chain algebras_, Mathematische Zeitschrift
   207 (1991), 245--280.
 -/
 
@@ -51,7 +53,7 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} [CommRing R]
       gradedCoderiv G (dM ∘ₗ letter R M) 1 ∘ₗ gradedCoderiv G (dM ∘ₗ letter R M) 1)
   (hU : IsUnit (1 + δ * (c.reducedTensorWords G H hdM hh hincl hproj).homotopy))
 
-/-- The perturbed tensor-trick homotopy is an odd coderivation along `id` and the perturbed
+/-- The perturbed tensor-trick homotopy is an odd coderivation along {name}`id` and the perturbed
 inclusion followed by the perturbed projection. No length-lowering hypothesis is needed. -/
 theorem isGradedCoderivationAlong_reducedTensorWords_perturb_homotopy
     (hδ : IsGradedCoderivation G 1 δ) :

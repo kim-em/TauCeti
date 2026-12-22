@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Cone.Basic
 public import TauCeti.Algebra.Homology.Curved.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinguished mapping-cone triangles of curved duplexes
 
-The concrete mapping cone realizes the triangulation of the homotopy category of curved
-duplexes obtained from the componentwise split Frobenius structure. For every closed even map
-`f : X ⟶ Y`, the triangle `X ⟶ Y ⟶ cone(f) ⟶ X⟦1⟧` is distinguished. Conversely, every
-distinguished triangle is isomorphic to such a cone triangle.
+The concrete mapping cone realizes the triangulation of the homotopy category of curved duplexes
+obtained from the componentwise split Frobenius structure. For every closed even map
+$`f : X \longrightarrow Y`, the triangle
+$`X \longrightarrow Y \longrightarrow \operatorname{cone}(f) \longrightarrow X⟦1⟧` is distinguished.
+Conversely, every distinguished triangle is isomorphic to such a cone triangle.
 
-The last map is **minus** the canonical projection to the parity shift, followed by its
-identification with the shift by `1`. This is the same sign as Mathlib's
-`CochainComplex.mappingCone.triangle`: the cone differential has lower-left block `f`.
+The last map is *minus* the canonical projection to the parity shift, followed by its identification
+with the shift by $`1`. This is the same sign as Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated")}`CochainComplex.mappingCone.triangle`:
+the cone differential has lower-left block $`f`.
 
 ## Main results
 
-* `HomotopyCategory.coneTriangle_distinguished`: concrete cone triangles are distinguished.
-* `HomotopyCategory.mem_distTriang_iff_nonempty_iso_coneTriangle`: cone triangles, up to
-  isomorphism, exhaust the distinguished triangles.
+* {forward (full := TauCeti.CurvedDuplex.HomotopyCategory.coneTriangle_distinguished)}`HomotopyCategory.coneTriangle_distinguished`:
+  concrete cone triangles are distinguished.
+* {forward (full := TauCeti.CurvedDuplex.HomotopyCategory.mem_distTriang_iff_nonempty_iso_coneTriangle)}`HomotopyCategory.mem_distTriang_iff_nonempty_iso_coneTriangle`:
+  cone triangles, up to isomorphism, exhaust the distinguished triangles.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and Weyl
-  group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3.
+  group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3.
 -/
 
 public section
@@ -101,7 +107,7 @@ private theorem coneSequence_conflation (f : X ⟶ Y) :
 namespace HomotopyCategory
 
 /-- The mapping-cone triangle of a closed even morphism, with last map minus the projection to
-the parity shift, identified with the shift by `1` in the homotopy category. -/
+the parity shift, identified with the shift by $`1` in the homotopy category. -/
 -- Exposed because the object formulas determine the types of its three morphisms.
 @[expose, implicit_reducible]
 noncomputable def coneTriangle (f : X ⟶ Y) : Triangle (HomotopyCategory C w) :=

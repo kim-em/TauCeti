@@ -10,50 +10,54 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
 public import TauCeti.Algebra.Module.GradedModule.Homology
 public import TauCeti.LinearAlgebra.Graded.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting a graded complex over a division ring onto its homology
 
-Let `d` be a square-zero endomorphism of degree one of an internally `ℤ`-graded vector space `M`
-over a division ring, for instance a field.  Then `(M, d)` contracts onto its homology
-`H = ker d ⧸ im d` (`LinearMap.homology`), with zero differential and the induced grading
-`TauCeti.InternalGrading.homology`: there is a special contraction whose inclusion and projection
-have degree zero and whose homotopy has degree `-1`
-(`TauCeti.InternalGrading.homologyContraction`).
+Let $`d` be a square-zero endomorphism of degree one of an internally $`\mathbb{Z}`-graded vector
+space $`M` over a division ring, for instance a field. Then $`(M, d)` contracts onto its homology
+$`H = \ker d / im d` ({name}`LinearMap.homology`), with zero differential and the induced grading
+{name}`TauCeti.InternalGrading.homology`: there is a special contraction whose inclusion and
+projection have degree zero and whose homotopy has degree $`-1`
+({forward}`TauCeti.InternalGrading.homologyContraction`).
 
 The construction chooses two homogeneous splittings, which exist because every module over a
-division ring is projective (`LinearMap.IsHomogeneous.exists_rightInverse`): a section `s`
-of degree `-1` of the corestriction `M ⟶ im d` of `d`, and a section of degree zero of the
-quotient map `ker d ⟶ H`, choosing cycle representatives.  The endomorphism `q = 1 - s d` projects
-onto the cycles.  The inclusion `i` sends a class to its chosen representative, the projection `p`
-sends `x` to the class of the cycle `q x`, and the homotopy is `h x = s (q x - i (p x))`, which
-makes sense because the cycle `q x - i (p x)` has zero class and is therefore a boundary.
+division ring is projective ({name}`LinearMap.IsHomogeneous.exists_rightInverse`): a section $`s` of
+degree $`-1` of the corestriction $`M \longrightarrow im d` of $`d`, and a section of degree zero of
+the quotient map $`\ker d \longrightarrow H`, choosing cycle representatives. The endomorphism
+$`q = 1 - s d` projects onto the cycles. The inclusion $`i` sends a class to its chosen
+representative, the projection $`p` sends $`x` to the class of the cycle $`q(x)`, and the homotopy
+is $`h(x) = s(q(x) - i(p(x)))`, which makes sense because the cycle $`q(x) - i(p(x))` has zero class
+and is therefore a boundary.
 
-This is the input of homological transfer over a field: an `A∞` structure, or an `A∞` module
-structure, whose unary operation is `d` transfers along this contraction to a minimal one on the
-homology, which is Kadeishvili's theorem.
+This is the input of homological transfer over a field: an $`A_\infty` structure, or an $`A_\infty`
+module structure, whose unary operation is $`d` transfers along this contraction to a minimal one on
+the homology, which is Kadeishvili's theorem.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.homologyContraction`: the special contraction of `(M, d)` onto its
-  homology with zero differential.
+* {forward}`TauCeti.InternalGrading.homologyContraction`: the special contraction of $`(M, d)` onto
+  its homology with zero differential.
 
 ## Main results
 
-* `TauCeti.InternalGrading.homologyContraction_incl_mem_ker` and
-  `TauCeti.InternalGrading.homologyπ_homologyContraction_incl`: the inclusion chooses a cycle
-  representing the given homology class.
-* `TauCeti.InternalGrading.homologyContraction_proj_of_mem_ker`: the projection sends a cycle to
-  its homology class.
-* `TauCeti.InternalGrading.isHomogeneous_homologyContraction_incl`,
-  `TauCeti.InternalGrading.isHomogeneous_homologyContraction_proj` and
-  `TauCeti.InternalGrading.isHomogeneous_homologyContraction_homotopy`: the inclusion and
-  projection have degree zero and the homotopy has degree `-1`.
+* {forward}`TauCeti.InternalGrading.homologyContraction_incl_mem_ker` and
+  {forward}`TauCeti.InternalGrading.homologyπ_homologyContraction_incl`: the inclusion chooses a
+  cycle representing the given homology class.
+* {forward}`TauCeti.InternalGrading.homologyContraction_proj_of_mem_ker`: the projection sends a
+  cycle to its homology class.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_homologyContraction_incl`,
+  {forward}`TauCeti.InternalGrading.isHomogeneous_homologyContraction_proj` and
+  {forward}`TauCeti.InternalGrading.isHomogeneous_homologyContraction_homotopy`: the inclusion and
+  projection have degree zero and the homotopy has degree $`-1`.
 
 ## References
 
-* T. Kadeishvili, *The algebraic structure in the homology of an `A(∞)`-algebra*.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.3.
+* T. Kadeishvili, _The algebraic structure in the homology of an $`A(\infty)`-algebra_.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.3.
 -/
 
 public section
@@ -70,11 +74,11 @@ variable {K : Type uK} {M : Type uM} [DivisionRing K] [AddCommGroup M] [Module K
 
 /-! ### A homogeneous section of the differential onto its image -/
 
-/-- The grading of the image of `d` by its homogeneous elements. -/
+/-- The grading of the image of {lean}`d` by its homogeneous elements. -/
 private noncomputable def rangeGrading : InternalGrading K (range d) ℤ :=
   G.submodule (range d) hhom.isHomogeneous_range
 
-/-- A homogeneous section of degree `-1` of the corestriction of `d` to its image. -/
+/-- A homogeneous section of degree $`-1` of the corestriction of {lean}`d` to its image. -/
 private noncomputable def rangeSection : range d →ₗ[K] M :=
   Classical.choose ((G.isHomogeneous_rangeRestrict hhom).exists_rightInverse
     d.surjective_rangeRestrict)
@@ -94,14 +98,14 @@ private theorem rangeRestrict_rangeSection (b : range d) :
     d.rangeRestrict (G.rangeSection hhom b) = b :=
   LinearMap.congr_fun (G.rangeRestrict_comp_rangeSection hhom) b
 
-/-- The section is a preimage under `d`. -/
+/-- The section is a preimage under {lean}`d`. -/
 private theorem apply_rangeSection (b : range d) : d (G.rangeSection hhom b) = b :=
   congrArg Subtype.val (G.rangeRestrict_rangeSection hhom b)
 
 private theorem coe_rangeRestrict (x : M) : (d.rangeRestrict x : M) = d x :=
   rfl
 
-/-- A cycle has zero image in the image of `d`. -/
+/-- A cycle has zero image in the image of {lean}`d`. -/
 private theorem rangeRestrict_eq_zero_of_mem_ker {x : M} (hx : x ∈ LinearMap.ker d) :
     d.rangeRestrict x = 0 :=
   Subtype.ext hx
@@ -138,7 +142,7 @@ private theorem cycleProjection_mem_ker (x : M) :
     x - G.rangeSection hhom (d.rangeRestrict x) ∈ LinearMap.ker d := by
   rw [LinearMap.mem_ker, map_sub, apply_rangeSection, coe_rangeRestrict, sub_self]
 
-/-- The projection `q = 1 - s d` onto the cycles. -/
+/-- The projection $`q = 1 - s d` onto the cycles. -/
 private noncomputable def cycleProjection : M →ₗ[K] LinearMap.ker d :=
   (LinearMap.id - G.rangeSection hhom ∘ₗ d.rangeRestrict).codRestrict (LinearMap.ker d)
     (G.cycleProjection_mem_ker hhom)
@@ -165,7 +169,7 @@ private theorem isHomogeneous_cycleProjection :
       simpa only [add_neg_cancel_right] using (G.isHomogeneous_rangeSection hhom).map_mem
         ((G.isHomogeneous_rangeRestrict hhom).map_mem hx)
 
-/-- The projection: the class of the cycle `q x`. -/
+/-- The projection: the class of the cycle $`q(x)`. -/
 private noncomputable def proj : M →ₗ[K] d.homology hd :=
   d.homologyπ hd ∘ₗ G.cycleProjection hhom
 
@@ -192,7 +196,7 @@ private theorem proj_apply_apply (x : M) : G.proj hhom hd (d x) = 0 := by
 private theorem proj_rangeSection (b : range d) : G.proj hhom hd (G.rangeSection hhom b) = 0 := by
   rw [proj_apply, cycleProjection_rangeSection, map_zero]
 
-/-- The cycle `q x - i (p x)` is a boundary, since its class vanishes. -/
+/-- The cycle $`q(x) - i(p(x))` is a boundary, since its class vanishes. -/
 private theorem cycleProjection_sub_incl_proj_mem_range (x : M) :
     (G.cycleProjection hhom x : M) - G.incl hhom hd (G.proj hhom hd x) ∈ range d := by
   have h := (d.homologyπ_eq_zero_iff hd
@@ -201,7 +205,7 @@ private theorem cycleProjection_sub_incl_proj_mem_range (x : M) :
   rw [incl_apply]
   simpa only [Submodule.coe_sub] using h
 
-/-- The boundary `q x - i (p x)`. -/
+/-- The boundary $`q(x) - i(p(x))`. -/
 private noncomputable def residual : M →ₗ[K] range d :=
   ((LinearMap.ker d).subtype ∘ₗ G.cycleProjection hhom -
       G.incl hhom hd ∘ₗ G.proj hhom hd).codRestrict (range d)
@@ -228,7 +232,7 @@ private theorem residual_rangeSection (b : range d) :
   rw [coe_residual, cycleProjection_rangeSection, proj_rangeSection, map_zero, sub_zero,
     ZeroMemClass.coe_zero, ZeroMemClass.coe_zero]
 
-/-- The homotopy `h x = s (q x - i (p x))`. -/
+/-- The homotopy $`h(x) = s(q(x) - i(p(x)))`. -/
 private noncomputable def homotopy : Module.End K M :=
   G.rangeSection hhom ∘ₗ G.residual hhom hd
 
@@ -242,13 +246,14 @@ private theorem homotopy_rangeSection (b : range d) :
 
 /-! ### The contraction -/
 
-/-- Over a division ring, a graded vector space with a square-zero differential `d` of degree one
-**contracts onto its homology** `ker d ⧸ im d` with zero differential.  The inclusion chooses
-homogeneous cycle representatives, the projection takes the class of the cycle `x - s (d x)` for
-a homogeneous section `s` of `d` onto its image, and the homotopy is `s` applied to the boundary
-`x - s (d x) - i (p x)`.  The inclusion and projection have degree zero and the homotopy has
-degree `-1` (`isHomogeneous_homologyContraction_incl`, `isHomogeneous_homologyContraction_proj`,
-`isHomogeneous_homologyContraction_homotopy`). -/
+/-- Over a division ring, a graded vector space with a square-zero differential {lean}`d` of degree
+one *contracts onto its homology* $`\ker d / im d` with zero differential. The inclusion chooses
+homogeneous cycle representatives, the projection takes the class of the cycle $`x - s(d(x))` for a
+homogeneous section $`s` of {lean}`d` onto its image, and the homotopy is $`s` applied to the
+boundary $`x - s(d(x)) - i(p(x))`. The inclusion and projection have degree zero and the homotopy
+has degree $`-1` ({forward}`isHomogeneous_homologyContraction_incl`,
+{forward}`isHomogeneous_homologyContraction_proj`,
+{forward}`isHomogeneous_homologyContraction_homotopy`). -/
 noncomputable def homologyContraction :
     LinearSpecialContraction d (0 : Module.End K (d.homology hd)) where
   incl := G.incl hhom hd
@@ -328,7 +333,7 @@ theorem isHomogeneous_homologyContraction_proj :
   rw [homologyContraction_proj]
   exact G.isHomogeneous_proj hhom hd
 
-/-- The homotopy of the homology contraction has degree `-1`. -/
+/-- The homotopy of the homology contraction has degree $`-1`. -/
 theorem isHomogeneous_homologyContraction_homotopy :
     LinearMap.IsHomogeneous (G.homologyContraction hhom hd).homotopy G.piece G.piece
       (-1) :=

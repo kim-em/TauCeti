@@ -9,23 +9,25 @@ public import Mathlib.Algebra.Homology.Embedding.Extend
 public import TauCeti.Algebra.Homology.CochainComplex.ScaleDifferential
 public import TauCeti.Algebra.Ring.NegOnePow
 
+set_option doc.verso true
+
 /-!
 # Alternating differentials and the cap-product grading
 
-For an integer-graded cochain complex, multiplying the differential out of degree `k` by
-`(-1)^(k+1)` gives an isomorphic complex, an instance of `CochainComplex.scaleDifferential`.
-The comparison multiplies degree `k` by `(-1)^(k(k+1)/2)`, also in negative degrees. It is
+For an integer-graded cochain complex, multiplying the differential out of degree $`k` by
+$`(-1)^{k+1}` gives an isomorphic complex, an instance of {name}`CochainComplex.scaleDifferential`.
+The comparison multiplies degree $`k` by $`(-1)^{k(k+1)/2}`, also in negative degrees. It is
 natural in cochain maps, so it can be applied to inverse systems without changing their
 transition maps.
 
-In particular, extend a nonnegative chain complex by zero using the degree map `j ↦ m-j`.
+In particular, extend a nonnegative chain complex by zero using the degree map $`j \mapsto m-j`.
 The resulting signed differential is the one for cap product with a fundamental cycle in the
 front-face/back-face convention. The comparison here transports homological algebra between
 signed and unsigned complexes; it does not insert a sign into the cap-product map itself.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the cap-product boundary identity.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the cap-product boundary identity.
 -/
 
 public section
@@ -36,14 +38,14 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- Multiply the differential out of integer degree `k` by `(-1)^(k+1)`, leaving the
+/-- Multiply the differential out of integer degree $`k` by $`(-1)^{k+1}`, leaving the
 objects unchanged. It is an abbreviation, so that the API of
-`CochainComplex.scaleDifferential` applies to it. -/
+{name}`CochainComplex.scaleDifferential` applies to it. -/
 abbrev alternatingDifferential (K : CochainComplex C ℤ) : CochainComplex C ℤ :=
   K.scaleDifferential fun i ↦ (i + 1).negOnePow
 
-/-- The alternating-differential comparison has degree-`k` component
-`(-1)^(k(k+1)/2)`. No boundedness assumption is needed. -/
+/-- The alternating-differential comparison has degree-$`k` component
+$`(-1)^{k(k+1)/2}`. No boundedness assumption is needed. -/
 def alternatingDifferentialIso (K : CochainComplex C ℤ) : K ≅ K.alternatingDifferential :=
   (K.scaleDifferentialIso _ (fun k ↦ (k * (k + 1) / 2).negOnePow)
     Int.negOnePow_mul_succ_div_two_succ_mul).symm
@@ -86,8 +88,8 @@ open CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
 
-/-- Extend nonnegative chains by zero along `j ↦ m-j`, then give the resulting integer
-cochain complex differential `(-1)^(k+1) ∂` in degree `k`. The functor body is exposed to
+/-- Extend nonnegative chains by zero along $`j \mapsto m-j`, then give the resulting integer
+cochain complex differential $`(-1)^{k+1} \partial` in degree $`k`. The functor body is exposed to
 identify the object types in its map and comparison formulas. -/
 @[expose]
 noncomputable def extendIntLEAlternatingDifferentialFunctor (m : ℤ) :
@@ -108,7 +110,7 @@ theorem extendIntLEAlternatingDifferentialFunctor_map (m : ℤ) {K L : ChainComp
       (fun i ↦ (i + 1).negOnePow) := (rfl)
 
 /-- Natural comparison from the unsigned zero extension to its alternating differential.
-It multiplies degree `k` by `(-1)^(k(k+1)/2)` under the canonical object identifications. -/
+It multiplies degree $`k` by $`(-1)^{k(k+1)/2}` under the canonical object identifications. -/
 noncomputable def extendIntLEAlternatingDifferentialNatIso (m : ℤ) :
     (ComplexShape.embeddingUpIntLE m).extendFunctor C ≅
       extendIntLEAlternatingDifferentialFunctor (C := C) m :=

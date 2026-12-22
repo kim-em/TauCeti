@@ -11,45 +11,50 @@ public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.TopColumn
 
 import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 import TauCeti.Algebra.MonoidAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct limits of continuation systems whose indices escape downwards
 
-Let `(𝒜, d)` be a differential graded algebra concentrated in cohomological degrees `≤ 0` and
-`(ℳ, dM)` a differential graded right module over it. A continuation system
-(`TauCeti.ContinuationSystem`) whose indices escape upwards has vanishing direct limit, for every
-coefficient module (`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor`), because
-continuation maps never raise the index. This file shows that indices escaping downwards do not
-have the same effect, even though the direct limit of the classical homology, which is the second
-page of the colimit spectral sequence, still vanishes.
+Let $`(\mathcal{A}, d)` be a differential graded algebra concentrated in cohomological degrees
+$`\le 0` and $`(\mathcal{M}, d_M)` a differential graded right module over it. A continuation system
+({name}`TauCeti.ContinuationSystem`) whose indices escape upwards has vanishing direct limit, for
+every coefficient module ({name}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor`),
+because continuation maps never raise the index. This file shows that indices escaping downwards do
+not have the same effect, even though the direct limit of the classical homology, which is the
+second page of the colimit spectral sequence, still vanishes.
 
-Let `u ∈ 𝒜⁻¹` be a cycle. The **system of powers** of `u` (`TauCeti.ContinuationSystem.powers`)
-is the continuation system over `ℕ` with a single generator of index `-k` at the stage `k`, the
-zero twisting cocycle at every stage, and the continuation cocycle `u ^ (l - k)` from the stage `k`
-to the stage `l ≥ k`. The cohomology of the stage `k` in total degree `n` is `H^{n - k}(ℳ)`, and
-the transition maps are right multiplication by the powers of `u`. So:
+Let $`u \in \mathcal{A}^{-1}` be a cycle. The *system of powers* of $`u`
+({forward}`TauCeti.ContinuationSystem.powers`) is the continuation system over $`\mathbb{N}` with a
+single generator of index $`-k` at the stage $`k`, the zero twisting cocycle at every stage, and the
+continuation cocycle $`u^{l - k}` from the stage $`k` to the stage $`l \ge k`. The cohomology of the
+stage $`k` in total degree $`n` is $`H^{n - k}(\mathcal{M})`, and the transition maps are right
+multiplication by the powers of $`u`. So:
 
 * its classical continuation maps vanish, because consecutive stages share no index; hence the
   direct limit of its classical homology vanishes
-  (`TauCeti.ContinuationSystem.isZero_of_isColimit_indexClassicalHomologyFunctor_powers`), and so
-  does every term of its colimit spectral sequence from `E₂` on
-  (`TauCeti.ContinuationSystem.isZero_colimit_indexSpectralSequenceFunctor_page_X_powers`);
-* if `α` is a homogeneous cycle of `ℳ` such that no `α · uʲ` is a boundary, the class of `α` at
-  the stage `k` survives in the direct limit, which is therefore nonzero
-  (`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers`).
+  ({forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_indexClassicalHomologyFunctor_powers`),
+  and so does every term of its colimit spectral sequence from $`E_2` on
+  ({forward}`TauCeti.ContinuationSystem.isZero_colimit_indexSpectralSequenceFunctor_page_X_powers`);
+* if $`\alpha` is a homogeneous cycle of $`\mathcal{M}` such that no $`\alpha \cdot u^j` is a
+  boundary, the class of $`\alpha` at the stage $`k` survives in the direct limit, which is
+  therefore nonzero
+  ({forward}`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers`).
 
-The polynomial algebra `R[u]`, with `u` in degree `-1` and zero differential, acting on itself,
+The polynomial algebra $`R[u]`, with $`u` in degree $`-1` and zero differential, acting on itself,
 realizes the second case in every total degree
-(`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra`).
+({forward}`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra`).
 Its cohomology vanishes in positive degrees
-(`TauCeti.cohomologyGrading_addMonoidAlgebra_eq_bot_of_pos`): in homological grading its homology
-is bounded below. So a continuation system whose coefficients have homology bounded below, and
-whose classical direct limit vanishes in every degree, can still have a nonzero direct limit.
+({forward}`TauCeti.cohomologyGrading_addMonoidAlgebra_eq_bot_of_pos`): in homological grading its
+homology is bounded below. So a continuation system whose coefficients have homology bounded below,
+and whose classical direct limit vanishes in every degree, can still have a nonzero direct limit.
 
 This bears on the convergence of the spectral sequence of symplectic homology with DG coefficients
 (Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea) under its condition (A): the homology of the
 coefficients is bounded below, and the classical symplectic homology with coefficients in each
-`H_q` is bounded below uniformly in `q`. For the system of powers of `u` in `R[u]` both hold and
+$`H_q` is bounded below uniformly in $`q`. For the system of powers of $`u` in $`R[u]` both hold and
 the second page of the colimit spectral sequence is zero, yet the direct limit is not. The index
 filtration of the colimit is exhaustive but not bounded below, and its spectral sequence does not
 converge. So convergence under condition (A) needs an input beyond the algebra of continuation
@@ -57,24 +62,26 @@ systems and bounds on their direct limits, such as bounds on the individual comp
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.powersCocycle`: the continuation cocycle `u ^ (l - k)`.
-* `TauCeti.ContinuationSystem.powers`: the system of powers of a cycle `u` of degree `-1`.
+* {forward}`TauCeti.ContinuationSystem.powersCocycle`: the continuation cocycle $`u^{l - k}`.
+* {forward}`TauCeti.ContinuationSystem.powers`: the system of powers of a cycle $`u` of degree
+  $`-1`.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.isZero_of_isColimit_indexClassicalHomologyFunctor_powers`,
-  `TauCeti.ContinuationSystem.isZero_colimit_indexSpectralSequenceFunctor_page_X_powers`: the
-  direct limit of the classical homology and the colimit spectral sequence from `E₂` on vanish.
-* `TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers`: the direct limit is
-  nonzero as soon as some cycle survives multiplication by every power of `u`.
-* `TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra`:
-  for `R[u]` acting on itself, the direct limit is nonzero in every degree.
+* {forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_indexClassicalHomologyFunctor_powers`,
+  {forward}`TauCeti.ContinuationSystem.isZero_colimit_indexSpectralSequenceFunctor_page_X_powers`:
+  the direct limit of the classical homology and the colimit spectral sequence from $`E_2` on
+  vanish.
+* {forward}`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers`: the direct
+  limit is nonzero as soon as some cycle survives multiplication by every power of $`u`.
+* {forward}`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra`:
+  for $`R[u]` acting on itself, the direct limit is nonzero in every degree.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.7, Theorem 3.49.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994, §5.5
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §5.5
   (convergence of the spectral sequence of a filtration that is not bounded below).
 -/
 
@@ -99,10 +106,10 @@ namespace ContinuationSystem
 section Powers
 
 include h hu hdu in
-/-- The **continuation cocycle of the system of powers** from the stage `k` to the stage `l ≥ k`:
-the single entry `u ^ (l - k)`, of degree `k - l`, between the zero twisting cocycles on one
-generator of index `-k` and one of index `-l`. It satisfies the continuation equation because `u`
-is a cycle and the twisting cocycles vanish. -/
+/-- The *continuation cocycle of the system of powers* from the stage {lean}`k` to the stage
+$`l \ge k`: the single entry $`u^{l - k}`, of degree $`k - l`, between the zero twisting cocycles on
+one generator of index $`-k` and one of index $`-l`. It satisfies the continuation equation because
+{lean}`u` is a cycle and the twisting cocycles vanish. -/
 def powersCocycle {k l : ℕ} (hkl : k ≤ l) :
     ContinuationCocycle (0 : TwistingCocycle 𝒜 d PUnit.{uP + 1} fun _ ↦ -(k : ℤ))
       (0 : TwistingCocycle 𝒜 d PUnit.{uP + 1} fun _ ↦ -(l : ℤ)) where
@@ -121,12 +128,12 @@ theorem powersCocycle_ν {k l : ℕ} (hkl : k ≤ l) (x y : PUnit.{uP + 1}) :
     (powersCocycle.{uR, uA, uP} h hu hdu hkl).ν x y = u ^ (l - k) :=
   (rfl)
 
-/-- The **system of powers** of a cycle `u` of degree `-1`: the continuation system over `ℕ` with a
-single generator of index `-k` at the stage `k`, the zero twisting cocycle at every stage, and the
-continuation cocycle `u ^ (l - k)` from the stage `k` to the stage `l ≥ k`
-(`powersCocycle`). These compose strictly, `u ^ (l - k) * u ^ (m - l) = u ^ (m - k)`, and the
-cocycle from a stage to itself is `u ^ 0 = 1`, the Kronecker cocycle. Its indices escape
-downwards. -/
+/-- The *system of powers* of a cycle {lean}`u` of degree $`-1`: the continuation system over
+$`\mathbb{N}` with a single generator of index $`-k` at the stage $`k`, the zero twisting cocycle at
+every stage, and the continuation cocycle $`u^{l - k}` from the stage $`k` to the stage $`l \ge k`
+({name}`powersCocycle`). These compose strictly, $`u^{l - k} \cdot u^{m - l} = u^{m - k}`, and the
+cocycle from a stage to itself is $`u^0 = 1`, the Kronecker cocycle. Its indices escape downwards.
+-/
 def powers : ContinuationSystem.{0, uR, uA, uP} 𝒜 d h ℕ where
   P _ := PUnit.{uP + 1}
   ind k _ := -(k : ℤ)
@@ -172,7 +179,7 @@ theorem powers_ind_ne (k : ℕ) (x : (powers.{uR, uA, uP} h hu hdu).P k)
 
 variable (hM : IsDGRightModule h ℳ dM) (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
 
-/-- **The classical direct limit of the system of powers vanishes**: consecutive stages share no
+/-- *The classical direct limit of the system of powers vanishes*: consecutive stages share no
 index, so the classical continuation maps vanish, and every colimit of the classical homology of
 the system of powers is zero, in every bidegree. -/
 theorem isZero_of_isColimit_indexClassicalHomologyFunctor_powers (k q : ℤ)
@@ -181,8 +188,8 @@ theorem isZero_of_isColimit_indexClassicalHomologyFunctor_powers (k q : ℤ)
   (powers h hu hdu).isZero_of_isColimit_indexClassicalHomologyFunctor hM h𝒜
     (fun i ↦ ⟨i + 1, Nat.le_succ i, powers_ind_ne h hu hdu i⟩) k q hc
 
-/-- **The colimit spectral sequence of the system of powers vanishes from `E₂` on**: every term of
-every page from the second (page `3` in Mathlib's numbering) of the colimit of its index spectral
+/-- *The colimit spectral sequence of the system of powers vanishes from $`E_2` on*: every term of
+every page from the second (page $`3` in Mathlib's numbering) of the colimit of its index spectral
 sequences is zero. -/
 theorem isZero_colimit_indexSpectralSequenceFunctor_page_X_powers
     [HasColimitsOfShape ℕ (ModuleCat.{max uP uM} R)]
@@ -194,8 +201,8 @@ theorem isZero_colimit_indexSpectralSequenceFunctor_page_X_powers
 
 /-! ### The direct limit need not vanish -/
 
-/-- The cycle of the stage `k` of the system of powers in total degree `n` whose single
-coefficient is the cycle `α` of `ℳ`. -/
+/-- The cycle of the stage {lean}`k` of the system of powers in total degree {lean}`n` whose single
+coefficient is the cycle {lean}`α` of {lean}`ℳ`. -/
 private noncomputable def powersChain {n : ℤ} {k : ℕ} {α : M} (hα : α ∈ ℳ (n - k)) :
     (((powers.{uR, uA, uP} h hu hdu).m k).twistedCochainComplex dM hM).X n :=
   (twistedCochainComplexXEquiv ((powers h hu hdu).m k).mem_graded
@@ -217,17 +224,17 @@ private theorem d_powersChain {n : ℤ} {k : ℕ} {α : M} (hα : α ∈ ℳ (n 
   funext y
   simp [hdα]
 
-/-- The class at the stage `k` of the system of powers, in total degree `n`, of the cycle `α` of
-`ℳ`. -/
+/-- The class at the stage {lean}`k` of the system of powers, in total degree {lean}`n`, of the
+cycle {lean}`α` of {lean}`ℳ`. -/
 private noncomputable def powersClass {n : ℤ} {k : ℕ} {α : M} (hα : α ∈ ℳ (n - k))
     (hdα : dM α = 0) : ((powers.{uR, uA, uP} h hu hdu).homologyFunctor hM n).obj k :=
   (((powers h hu hdu).m k).twistedCochainComplex dM hM).homologyπ n
     ((((powers h hu hdu).m k).twistedCochainComplex dM hM).moduleCatCyclesMk
       (powersChain h hu hdu hM hα) (n + 1) (by simp) (d_powersChain h hu hdu hM hα hdα))
 
-/-- No transition map of the system of powers kills the class of a cycle `α` none of whose products
-`α · uʲ` is a boundary: at the stage `l`, the component of its image at the generator is the class
-of `α · u ^ (l - k)` in `H(ℳ)`. -/
+/-- No transition map of the system of powers kills the class of a cycle {lean}`α` none of whose
+products $`\alpha \cdot u^j` is a boundary: at the stage {lean}`l`, the component of its image at
+the generator is the class of $`\alpha \cdot u^{l - k}` in $`H(\mathcal{M})`. -/
 private theorem homologyFunctor_map_powersClass_ne_zero {n : ℤ} {k l : ℕ} {α : M}
     (hα : α ∈ ℳ (n - k)) (hdα : dM α = 0)
     (hαu : ∀ j : ℕ, op (u ^ j) • α ∉ LinearMap.range dM) (g : k ⟶ l) :
@@ -252,11 +259,12 @@ private theorem homologyFunctor_map_powersClass_ne_zero {n : ℤ} {k l : ℕ} {�
   simp [ContinuationCocycle.continuationHom_f_apply, twistedCochainComplexXEquiv_powersChain,
     continuationMap_apply]
 
-/-- **The direct limit of the system of powers need not vanish.** Let `α ∈ ℳ^{n - k}` be a cycle
-such that no `α · uʲ` is a boundary. Then the class of `α` at the stage `k` survives every
-transition map, so every colimit of the cohomology of the system of powers in total degree `n` is
-nonzero. The direct limit of the classical homology vanishes nevertheless
-(`isZero_of_isColimit_indexClassicalHomologyFunctor_powers`). -/
+/-- *The direct limit of the system of powers need not vanish.* Let
+$`\alpha \in \mathcal{M}^{n - k}` be a cycle such that no $`\alpha \cdot u^j` is a boundary. Then
+the class of {lean}`α` at the stage {lean}`k` survives every transition map, so every colimit of the
+cohomology of the system of powers in total degree {lean}`n` is nonzero. The direct limit of the
+classical homology vanishes nevertheless
+({name}`isZero_of_isColimit_indexClassicalHomologyFunctor_powers`). -/
 theorem not_isZero_of_isColimit_homologyFunctor_powers
     [PreservesColimitsOfShape ℕ (forget (ModuleCat.{max uP uM} R))] {n : ℤ} {k : ℕ} {α : M}
     (hα : α ∈ ℳ (n - k)) (hdα : dM α = 0) (hαu : ∀ j : ℕ, op (u ^ j) • α ∉ LinearMap.range dM)
@@ -275,7 +283,7 @@ end Powers
 
 end ContinuationSystem
 
-/-! ### The polynomial algebra `R[u]` acting on itself -/
+/-! ### The polynomial algebra $`R[u]` acting on itself -/
 
 section AddMonoidAlgebra
 
@@ -286,8 +294,8 @@ degree `-1`, so that `uʲ` has degree `-j`. -/
 local notation "𝒰" =>
   AddMonoidAlgebra.gradeBy R (DFunLike.coe (-(Nat.castAddMonoidHom ℤ) : ℕ →+ ℤ))
 
-/-- **The cohomology of `R[u]` vanishes in positive degrees**: with zero differential the
-cohomology of `R[u]` acting on itself is `R[u]` itself, concentrated in degrees `≤ 0`. In
+/-- *The cohomology of $`R[u]` vanishes in positive degrees*: with zero differential the
+cohomology of $`R[u]` acting on itself is $`R[u]` itself, concentrated in degrees $`\le 0`. In
 homological grading, the homology of these coefficients is bounded below, as in condition (A) of
 Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea. -/
 theorem cohomologyGrading_addMonoidAlgebra_eq_bot_of_pos {p : ℤ} (hp : 0 < p) :
@@ -300,15 +308,16 @@ theorem cohomologyGrading_addMonoidAlgebra_eq_bot_of_pos {p : ℤ} (hp : 0 < p) 
   rw [hbot, Submodule.mem_bot] at hz
   rw [show z = 0 from Subtype.ext hz, Submodule.Quotient.mk_zero]
 
-/-- **The direct limit of the system of powers of `u` in `R[u]` is nonzero in every degree.** Let
-`R` be a nontrivial commutative ring and `R[u] = R[ℕ]` the polynomial algebra with `u` in degree
-`-1` and zero differential, acting on itself. Every colimit of the cohomology of the system of
-powers of `u` is nonzero, in every total degree `n`: the class of `u^{k - n}` at the stage
-`k = max n 0` survives, because no `u^{k - n + j}` is zero. Yet the cohomology of the coefficients
-vanishes in positive degrees (`cohomologyGrading_addMonoidAlgebra_eq_bot_of_pos`) and the direct
-limit of the classical homology vanishes in every bidegree
-(`ContinuationSystem.isZero_of_isColimit_indexClassicalHomologyFunctor_powers`, since `R[u]` is
-concentrated in degrees `≤ 0` by `AddMonoidAlgebra.gradeBy_eq_bot`). -/
+/-- *The direct limit of the system of powers of $`u` in $`R[u]` is nonzero in every degree.* Let
+{lean}`R` be a nontrivial commutative ring and $`R[u] = R[\mathbb{N}]` the polynomial algebra with
+$`u` in degree $`-1` and zero differential, acting on itself. Every colimit of the cohomology of the
+system of powers of $`u` is nonzero, in every total degree {lean}`n`: the class of $`u^{k - n}` at
+the stage {forward_lean}`k = max n 0` survives, because no $`u^{k - n + j}` is zero. Yet the
+cohomology of the coefficients vanishes in positive degrees
+({name}`cohomologyGrading_addMonoidAlgebra_eq_bot_of_pos`) and the direct limit of the classical
+homology vanishes in every bidegree
+({name}`ContinuationSystem.isZero_of_isColimit_indexClassicalHomologyFunctor_powers`, since $`R[u]`
+is concentrated in degrees $`\le 0` by {name}`AddMonoidAlgebra.gradeBy_eq_bot`). -/
 theorem ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra
     [Nontrivial R] (n : ℤ)
     {c : Cocone ((powers.{uR, uR, uR} (isDGAlgebra_zero 𝒰)

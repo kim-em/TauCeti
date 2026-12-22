@@ -13,131 +13,142 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.Homology.AInfinity.Module.Right.Block
 import TauCeti.LinearAlgebra.Multilinear.Comp.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morphisms of ungraded `A∞` bimodules
+# Morphisms of ungraded $`A_\infty` bimodules
 
-Let `M` and `M'` be ungraded `A∞` bimodules (`TauCeti.UngradedAInfinityBimodule`), left over an
-algebra `B` with a linear map `dB` and right over an algebra `A` with a linear map `dA`, with
-operations `m_{i,1,j}` and `m'_{i,1,j}`. A **morphism** `f : M → M'` is a family of maps
-`f_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M'`, here `map i j`, satisfying for all `b₁, …, bᵢ`, `m` and
-`a₁, …, aⱼ` the relation
+Let $`M` and $`M'` be ungraded $`A_\infty` bimodules ({name}`TauCeti.UngradedAInfinityBimodule`),
+left over an algebra $`B` with a linear map $`dB` and right over an algebra $`A` with a linear map
+$`dA`, with operations $`m_{i,1,j}` and $`m'_{i,1,j}`. A *morphism* $`f : M \to M'` is a family of
+maps $`f_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M'`, here
+{forward}`TauCeti.UngradedAInfinityBimoduleHom.map` at $`i` and $`j`, satisfying for all
+$`b_1, \ldots, b_i`, $`m` and $`a_1, \ldots, a_j` the relation
 
-`∑ f_{p,1,j-q}(b₁, …, b_p, m_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`
-`  + ∑ m'_{p,1,j-q}(b₁, …, b_p, f_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`
-`  + ∑_l f_{i,1,j}(…, dB b_l, …) + ∑_l f_{i-1,1,j}(…, b_l b_{l+1}, …)`
-`  + ∑_l f_{i,1,j}(…, dA a_l, …) + ∑_l f_{i,1,j-1}(…, a_l a_{l+1}, …) = 0`
+$`\sum f_{p,1,j-q}(b_1, \ldots, b_p, m_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`
+$`+ \sum m'_{p,1,j-q}(b_1, \ldots, b_p, f_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`
+$`+ \sum_l f_{i,1,j}(\ldots, dB(b_l), \ldots) + \sum_l f_{i-1,1,j}(\ldots, b_l b_{l+1}, \ldots)`
+$`+ \sum_l f_{i,1,j}(\ldots, dA(a_l), \ldots) + \sum_l f_{i,1,j-1}(\ldots, a_l a_{l+1}, \ldots) = 0`
 
-(`TauCeti.UngradedAInfinityBimoduleHom`), the first two sums running over `p ≤ i` and `q ≤ j`.
-Over a ring of characteristic two these are the relations of an `A∞` bimodule morphism, every
-Koszul sign being `1`: they are the morphisms of type `AA` bimodules of bordered Heegaard Floer
-homology (Lipshitz, Ozsváth and Thurston, *Bimodules in bordered Heegaard Floer homology*, §2.2).
-Their relation with no algebra inputs says that `f_{0,1,0}` is a chain map for `m_{0,1,0}` and
-`m'_{0,1,0}`. The composite terms are `TauCeti.ungradedBimoduleComp`, and the differential and
-product terms are those of `TauCeti.ungradedStasheffDiff` and `TauCeti.ungradedStasheffMul` for
-the family in the left inputs (`TauCeti.ungradedBimoduleLeftFamily`) and in the right inputs, as
-for the bimodules themselves. Over DG algebras in characteristic two, morphisms of Tau Ceti's
-`ℤ`-graded `A∞` bimodules forget to morphisms of this kind
-(`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`).
+({forward}`TauCeti.UngradedAInfinityBimoduleHom`), the first two sums running over $`p \le i` and
+$`q \le j`. Over a ring of characteristic two these are the relations of an $`A_\infty` bimodule
+morphism, every Koszul sign being $`1`: they are the morphisms of type $`AA` bimodules of bordered
+Heegaard Floer homology (Lipshitz, Ozsváth and Thurston, _Bimodules in bordered Heegaard Floer
+homology_, §2.2). Their relation with no algebra inputs says that $`f_{0,1,0}` is a chain map for
+$`m_{0,1,0}` and $`m'_{0,1,0}`. The composite terms are {name}`TauCeti.ungradedBimoduleComp`, and
+the differential and product terms are those of {name}`TauCeti.ungradedStasheffDiff` and
+{name}`TauCeti.ungradedStasheffMul` for the family in the left inputs
+({name}`TauCeti.ungradedBimoduleLeftFamily`) and in the right inputs, as for the bimodules
+themselves. Over DG algebras in characteristic two, morphisms of Tau Ceti's $`\mathbb{Z}`-graded
+$`A_\infty` bimodules forget to morphisms of this kind
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.ForgetGrading")}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`).
 
-* **Strict morphisms.** Over a ring of characteristic two, a linear map `L` commuting with all the
-  operations is a morphism with `f_{0,1,0} = L` and all other components zero
-  (`TauCeti.UngradedAInfinityBimoduleHom.ofLinearMap`). This gives the identity morphism
-  (`TauCeti.UngradedAInfinityBimoduleHom.id`).
-* **Forgetting the left action.** The components with no left input, `f_{0,1,j}`, form a morphism
-  of the underlying right modules (`TauCeti.UngradedAInfinityBimodule.toRightModule`), the relations
-  with no left input being those of a morphism of right modules
-  (`TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom`). It sends strict morphisms to strict
-  morphisms and the identity to the identity. Through it, the morphisms of type `A` modules and
-  the maps they induce on box tensor products (`TauCeti.LowDimTopology.Bordered.TypeA.Hom`) apply
-  to bimodule morphisms with their left actions forgotten.
-* **Homotopies.** A homotopy between morphisms `f` and `g` is a family `h_{i,1,j}` whose morphism
-  relations sum to `f_{i,1,j} + g_{i,1,j}` instead of `0`
-  (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`): in characteristic two, the relation
-  `f - g = ∂h` of a homotopy of `A∞` bimodule morphisms. Homotopy is symmetric, and over a ring of
-  characteristic two also reflexive and transitive. The components with no left input form a
-  homotopy of the morphisms of the underlying right modules
-  (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toRightModuleHomotopy`).
-  Over DG algebras in characteristic two, homotopies of Tau Ceti's `ℤ`-graded `A∞` bimodule
+* *Strict morphisms.* Over a ring of characteristic two, a linear map $`L` commuting with all the
+  operations is a morphism with $`f_{0,1,0} = L` and all other components zero
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.ofLinearMap`). This gives the identity morphism
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.id`).
+* *Forgetting the left action.* The components with no left input, $`f_{0,1,j}`, form a morphism of
+  the underlying right modules ({name}`TauCeti.UngradedAInfinityBimodule.toRightModule`), the
+  relations with no left input being those of a morphism of right modules
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom`). It sends strict morphisms to
+  strict morphisms and the identity to the identity. Through it, the morphisms of type $`A` modules
+  and the maps they induce on box tensor products
+  ({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.Hom`) apply to bimodule morphisms with
+  their left actions forgotten.
+* *Homotopies.* A homotopy between morphisms $`f` and $`g` is a family $`h_{i,1,j}` whose morphism
+  relations sum to $`f_{i,1,j} + g_{i,1,j}` instead of $`0`
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`): in characteristic two, the relation
+  $`f - g = \partial h` of a homotopy of $`A_\infty` bimodule morphisms. Homotopy is symmetric, and
+  over a ring of characteristic two also reflexive and transitive. The components with no left input
+  form a homotopy of the morphisms of the underlying right modules
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toRightModuleHomotopy`). Over DG algebras
+  in characteristic two, homotopies of Tau Ceti's $`\mathbb{Z}`-graded $`A_\infty` bimodule
   morphisms forget to homotopies of this kind
-  (`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`).
-* **Matrices.** For a finite type `X`, the path sums `TauCeti.ungradedMatrixAct` of the components
-  of `f` form a morphism of the matrix bimodules of row vectors `X → M` and `X → M'` over `B` and
-  `Matrix X X A` (`TauCeti.UngradedAInfinityBimoduleHom.matrix`), its relations being those of `f`
-  along each path; the identity goes to the identity, and homotopies go to homotopies
-  (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.matrix`, with components
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.matrix_map_apply`). Twisted by the coefficient
-  matrix of a type `D` structure, these give the morphisms of box tensor products of type `AA`
-  bimodules with type `D` structures.
-* **Composition.** Over a ring of characteristic two, the composite `g ∘ f` has components
-  `(g ∘ f)_{i,1,j}(b₁, …, bᵢ, m, a₁, …, aⱼ) = ∑ g_{p,1,j-q}(b₁, …, b_p,`
-  `f_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`, the composite terms of `g` after
-  `f` (`TauCeti.UngradedAInfinityBimoduleHom.comp`). Its relation with `N` left and `T` right
-  inputs is the sum of the relations of `f` with `N - u` left and `v` right inputs followed by
-  `g`, and of the relations of `g` with `u` left and `T - v` right inputs following `f`: the terms
-  with an operation of `M'` between `f` and `g` occur in both and cancel. Composition is
-  associative and unital, sends strict morphisms to the strict morphism of the composite linear
-  map, and commutes with forgetting the left action. The relations are checked on inputs written as
-  blocks of two sequences (`TauCeti.seqBlock`), as for right modules.
-* **Composites of homotopies with morphisms.** Over a ring of characteristic two, a homotopy `H`
-  between `f` and `g` gives a homotopy between `l ∘ f` and `l ∘ g`
-  (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight`) and one between `f ∘ l` and `g ∘ l`
-  (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft`), whose components are the composite
-  terms of `l` after `H` and of `H` after `l`. Both rest on one identity for arbitrary families of
-  components: the relation of the composite terms of `φ` after `ψ` is the sum of the relations of
-  `ψ` followed by `φ` and of those of `φ` following `ψ`. For a composite of morphisms both vanish;
-  for a composite of a homotopy with a morphism, the defects `f + g` of `H` give the components of
-  the two composites. These operations commute with reversal and concatenation of homotopies and
-  send the zero homotopy to the zero homotopy.
+  ({name (scope := "TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.ForgetGrading")}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`).
+* *Matrices.* For a finite type $`X`, the path sums {name}`TauCeti.ungradedMatrixAct` of the
+  components of $`f` form a morphism of the matrix bimodules of row vectors $`X \to M` and
+  $`X \to M'` over $`B` and {forward_lean}`Matrix X X A`
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.matrix`), its relations being those of $`f` along
+  each path; the identity goes to the identity, and homotopies go to homotopies
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.matrix`, with components
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.matrix_map_apply`). Twisted by the
+  coefficient matrix of a type $`D` structure, these give the morphisms of box tensor products of
+  type $`AA` bimodules with type $`D` structures.
+* *Composition.* Over a ring of characteristic two, the composite $`g \circ f` has components
+  $`(g \circ f)_{i,1,j}(b_1, \ldots, b_i, m, a_1, \ldots, a_j) = \sum g_{p,1,j-q}(b_1, \ldots, b_p,`
+  $`f_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`, the composite
+  terms of $`g` after $`f` ({forward}`TauCeti.UngradedAInfinityBimoduleHom.comp`). Its relation with
+  $`N` left and $`T` right inputs is the sum of the relations of $`f` with $`N - u` left and $`v`
+  right inputs followed by $`g`, and of the relations of $`g` with $`u` left and $`T - v` right
+  inputs following $`f`: the terms with an operation of $`M'` between $`f` and $`g` occur in both
+  and cancel. Composition is associative and unital, sends strict morphisms to the strict morphism
+  of the composite linear map, and commutes with forgetting the left action. The relations are
+  checked on inputs written as blocks of two sequences ({name}`TauCeti.seqBlock`), as for right
+  modules.
+* *Composites of homotopies with morphisms.* Over a ring of characteristic two, a homotopy $`H`
+  between $`f` and $`g` gives a homotopy between $`l \circ f` and $`l \circ g`
+  ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight`) and one between $`f \circ l`
+  and $`g \circ l` ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft`), whose
+  components are the composite terms of $`l` after $`H` and of $`H` after $`l`. Both rest on one
+  identity for arbitrary families of components: the relation of the composite terms of $`\varphi`
+  after $`\psi` is the sum of the relations of $`\psi` followed by $`\varphi` and of those of
+  $`\varphi` following $`\psi`. For a composite of morphisms both vanish; for a composite of a
+  homotopy with a morphism, the defects $`f + g` of $`H` give the components of the two composites.
+  These operations commute with reversal and concatenation of homotopies and send the zero homotopy
+  to the zero homotopy.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityBimoduleHom`: a morphism of ungraded `A∞` bimodules.
-* `TauCeti.UngradedAInfinityBimoduleHom.ofLinearMap`: the strict morphism of a linear map
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom`: a morphism of ungraded $`A_\infty` bimodules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.ofLinearMap`: the strict morphism of a linear map
   commuting with the operations.
-* `TauCeti.UngradedAInfinityBimoduleHom.id`: the identity morphism.
-* `TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom`: the morphism of the underlying right
-  modules.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy`: a homotopy between morphisms, with
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.refl`, `symm` and `trans`.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toRightModuleHomotopy`: the homotopy of the
-  underlying right modules.
-* `TauCeti.UngradedAInfinityBimoduleHom.matrix` and
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.matrix`: the morphism and the homotopy of matrix
-  bimodules.
-* `TauCeti.UngradedAInfinityBimoduleHom.comp`: the composite of two morphisms.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft`: a homotopy postcomposed and
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.id`: the identity morphism.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom`: the morphism of the underlying
+  right modules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`: a homotopy between morphisms, with
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.refl`, {name}`symm` and
+  {forward (full := TauCeti.UngradedAInfinityBimoduleHom.Homotopy.trans)}`trans`.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.toRightModuleHomotopy`: the homotopy of
+  the underlying right modules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.matrix` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.matrix`: the morphism and the homotopy of
+  matrix bimodules.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.comp`: the composite of two morphisms.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft`: a homotopy postcomposed and
   precomposed with a morphism.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityBimoduleHom.comp_map_apply`: the components of a composite.
-* `TauCeti.UngradedAInfinityBimoduleHom.comp_map_apply_eq_zero`: a composite of morphisms
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.comp_map_apply`: the components of a composite.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.comp_map_apply_eq_zero`: a composite of morphisms
   vanishing from some numbers of right inputs on, on the tuples of elements of a set, vanishes from
-  the sum of these numbers on. `TauCeti.UngradedAInfinityBimoduleHom.exists_comp_map_apply_eq_zero`
-  and `TauCeti.UngradedAInfinityBimoduleHom.exists_comp_map_eq_zero` give the resulting bounds for
-  each number of left inputs.
-* `TauCeti.UngradedAInfinityBimoduleHom.comp_id`, `TauCeti.UngradedAInfinityBimoduleHom.id_comp`
-  and `TauCeti.UngradedAInfinityBimoduleHom.comp_assoc`: composition is unital and associative.
-* `TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom_comp` and
-  `TauCeti.UngradedAInfinityBimoduleHom.matrix_comp`: forgetting the left action and passing to
-  matrix bimodules preserve composition.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight_map_apply`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft_map_apply`: the components of composites
-  of homotopies with morphisms.
-* `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.trans_compRight`,
-  `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.trans_compLeft`: these composites commute with
-  concatenation of homotopies.
+  the sum of these numbers on.
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.exists_comp_map_apply_eq_zero` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.exists_comp_map_eq_zero` give the resulting bounds
+  for each number of left inputs.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.comp_id`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.id_comp` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.comp_assoc`: composition is unital and associative.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom_comp` and
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.matrix_comp`: forgetting the left action and
+  passing to matrix bimodules preserve composition.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight_map_apply`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft_map_apply`: the components of
+  composites of homotopies with morphisms.
+* {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.trans_compRight`,
+  {forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.trans_compLeft`: these composites commute
+  with concatenation of homotopies.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type `AA` bimodules over `𝔽₂` and
-  their morphisms).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Section 4 (morphisms of `A∞` modules).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type
+  $`AA` bimodules over $`\mathbb{F}_2` and their morphisms).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Section 4 (morphisms of $`A_\infty` modules).
 -/
 
 public section
@@ -150,20 +161,21 @@ variable {R A B M M' : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Alge
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] {dB : B →ₗ[R] B}
   {dA : A →ₗ[R] A}
 
-/-- A **morphism of ungraded `A∞` bimodules** from `M` to `M'`, both left over `B` and right over
-`A`: a morphism of type `AA` bimodules. The component `map i j` is
-`f_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M'`, and the components satisfy the relation with `i` left and
-`j` right inputs: the composite terms `TauCeti.ungradedBimoduleComp` of `f` after the operations of
-`M` and of the operations of `M'` after `f`, the differential and product terms of `f` in the left
-inputs, and those in the right inputs sum to zero. As for `TauCeti.UngradedAInfinityBimodule`, no
-sign appears: over a ring of characteristic two these are the relations of an `A∞` morphism. -/
+/-- A *morphism of ungraded $`A_\infty` bimodules* from {lean}`M` to {lean}`M'`, both left over
+{lean}`B` and right over {lean}`A`: a morphism of type $`AA` bimodules. The component
+{forward_lean}`map i j` is $`f_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M'`, and
+the components satisfy the relation with $`i` left and $`j` right inputs: the composite terms
+{name}`TauCeti.ungradedBimoduleComp` of $`f` after the operations of {lean}`M` and of the operations
+of {lean}`M'` after $`f`, the differential and product terms of $`f` in the left inputs, and those
+in the right inputs sum to zero. As for {name}`TauCeti.UngradedAInfinityBimodule`, no sign appears:
+over a ring of characteristic two these are the relations of an $`A_\infty` morphism. -/
 @[ext]
 structure UngradedAInfinityBimoduleHom (Mm : UngradedAInfinityBimodule dB dA M)
     (Mm' : UngradedAInfinityBimodule dB dA M') where
-  /-- The component `f_{i,1,j}`, with `i` left and `j` right inputs. -/
+  /-- The component $`f_{i,1,j}`, with {lean}`i` left and {lean}`j` right inputs. -/
   map : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
     (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M'))
-  /-- The relation with `i` left and `j` right inputs. -/
+  /-- The relation with {lean}`i` left and {lean}`j` right inputs. -/
   stasheff (i j : ℕ) (b : Fin i → B) (a : Fin j → A) (m : M) :
     ungradedBimoduleComp map Mm.act i j b a m + ungradedBimoduleComp Mm'.act map i j b a m +
         ungradedStasheffDiff (ungradedBimoduleLeftFamily map j a) dB i b m +
@@ -177,7 +189,7 @@ variable {Mm : UngradedAInfinityBimodule dB dA M} {Mm' : UngradedAInfinityBimodu
 
 /-! ### Strict morphisms -/
 
-/-- The components of a strict morphism: `f_{0,1,0} = L` and all other components zero. -/
+/-- The components of a strict morphism: $`f_{0,1,0} = L` and all other components zero. -/
 private noncomputable def strictMap (L : M →ₗ[R] M') :
     (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M'))
@@ -202,7 +214,7 @@ private theorem strictMap_apply_eq_zero (L : M →ₗ[R] M') {i j : ℕ} (h : i 
   rw [strictMap_eq_zero L h, zero_apply, zero_apply, LinearMap.zero_apply]
 
 /-- Composing a family of maps after a strict morphism leaves only the map with all the inputs,
-applied after `L`. -/
+applied after {lean}`L`. -/
 private theorem ungradedBimoduleComp_strictMap_right {N : Type*} [AddCommGroup N] [Module R N]
     (L : M →ₗ[R] M')
     (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -220,7 +232,7 @@ private theorem ungradedBimoduleComp_strictMap_right {N : Type*} [AddCommGroup N
   rfl
 
 /-- Composing a strict morphism after a family of maps leaves only the map with all the inputs,
-followed by `L`. -/
+followed by {lean}`L`. -/
 private theorem ungradedBimoduleComp_strictMap_left {N : Type*} [AddCommGroup N] [Module R N]
     (L : M' →ₗ[R] N)
     (ψ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -269,9 +281,9 @@ private theorem strictMap_diff_mul (L : M →ₗ[R] M') (i j : ℕ) (b : Fin i �
   rw [hdB, hdA, hmB, hmA, add_zero, add_zero, add_zero]
 
 variable (Mm Mm') in
-/-- A **strict morphism**: over a ring of characteristic two, a linear map `L` commuting with all
-the operations, `L (m_{i,1,j}(b…, m, a…)) = m'_{i,1,j}(b…, L m, a…)`, is a morphism with
-`f_{0,1,0} = L` and all other components zero. -/
+/-- A *strict morphism*: over a ring of characteristic two, a linear map {lean}`L` commuting with
+all the operations, $`L (m_{i,1,j}(b\ldots, m, a\ldots)) = m'_{i,1,j}(b\ldots, L m, a\ldots)`, is a
+morphism with $`f_{0,1,0} = L` and all other components zero. -/
 noncomputable def ofLinearMap [CharP R 2] (L : M →ₗ[R] M')
     (hL : ∀ i j b a m, L (Mm.act i j b a m) = Mm'.act i j b a (L m)) :
     UngradedAInfinityBimoduleHom Mm Mm' where
@@ -281,7 +293,7 @@ noncomputable def ofLinearMap [CharP R 2] (L : M →ₗ[R] M')
       add_self_eq_zero_of_charTwo R, zero_add]
     exact strictMap_diff_mul L i j b a m
 
-/-- The component `f_{0,1,0}` of a strict morphism is the linear map. -/
+/-- The component $`f_{0,1,0}` of a strict morphism is the linear map. -/
 @[simp]
 theorem ofLinearMap_map_zero_zero [CharP R 2] (L : M →ₗ[R] M')
     (hL : ∀ i j b a m, L (Mm.act i j b a m) = Mm'.act i j b a (L m)) (b : Fin 0 → B)
@@ -309,8 +321,8 @@ theorem ofLinearMap_map_eq_zero [CharP R 2] (L : M →ₗ[R] M')
   strictMap_eq_zero L h
 
 variable (Mm) in
-/-- The **identity morphism** of an `A∞` bimodule, over a ring of characteristic two:
-`f_{0,1,0} = id` and all other components zero. -/
+/-- The *identity morphism* of an $`A_\infty` bimodule, over a ring of characteristic two:
+$`f_{0,1,0} = id` and all other components zero. -/
 noncomputable def id [CharP R 2] : UngradedAInfinityBimoduleHom Mm Mm :=
   ofLinearMap Mm Mm LinearMap.id fun _ _ _ _ _ => rfl
 
@@ -340,10 +352,10 @@ theorem id_map_eq_zero [CharP R 2] {i j : ℕ} (h : i + j ≠ 0) : (id Mm).map i
 
 /-! ### Forgetting the left action -/
 
-/-- The **morphism of the underlying right modules**: the components `f_{0,1,j}` with no left input
-form a morphism from the right module of `M` to that of `M'`
-(`TauCeti.UngradedAInfinityBimodule.toRightModule`). The relations with no left input are those of
-a morphism of right modules, the terms in the left inputs being empty sums. -/
+/-- The *morphism of the underlying right modules*: the components $`f_{0,1,j}` with no left input
+form a morphism from the right module of {lean}`M` to that of {lean}`M'`
+({name}`TauCeti.UngradedAInfinityBimodule.toRightModule`). The relations with no left input are
+those of a morphism of right modules, the terms in the left inputs being empty sums. -/
 noncomputable def toRightModuleHom (f : UngradedAInfinityBimoduleHom Mm Mm') :
     UngradedAInfinityRightModuleHom Mm.toRightModule Mm'.toRightModule where
   map n := f.map 0 n Fin.elim0
@@ -388,8 +400,8 @@ theorem toRightModuleHom_id [CharP R 2] :
 /-! ### Homotopies -/
 
 variable (Mm Mm') in
-/-- The left-hand side of the relation with `i` left and `j` right inputs for a family of
-components `F`, as in the field `TauCeti.UngradedAInfinityBimoduleHom.stasheff`. -/
+/-- The left-hand side of the relation with {lean}`i` left and {lean}`j` right inputs for a family
+of components {lean}`F`, as in the field {name}`TauCeti.UngradedAInfinityBimoduleHom.stasheff`. -/
 noncomputable def relationLHS
     (F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M')))
@@ -400,7 +412,7 @@ noncomputable def relationLHS
     ungradedStasheffDiff (fun n => F i n b) dA j a m +
     ungradedStasheffMul (fun n => F i n b) j a m
 
-/-- The definition of `relationLHS`, for unfolding it outside this file. -/
+/-- The definition of {name}`relationLHS`, for unfolding it outside this file. -/
 theorem relationLHS_def
     (F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M')))
@@ -413,14 +425,14 @@ theorem relationLHS_def
         ungradedStasheffMul (fun n => F i n b) j a m :=
   (rfl)
 
-/-- The relation of a morphism, through `relationLHS`, which is by definition the left-hand side of
-the field `TauCeti.UngradedAInfinityBimoduleHom.stasheff`. -/
+/-- The relation of a morphism, through {name}`relationLHS`, which is by definition the left-hand
+side of the field {name}`TauCeti.UngradedAInfinityBimoduleHom.stasheff`. -/
 theorem relationLHS_eq_zero (f : UngradedAInfinityBimoduleHom Mm Mm') (i j : ℕ)
     (b : Fin i → B) (a : Fin j → A) (m : M) : relationLHS Mm Mm' f.map i j b a m = 0 :=
   f.stasheff i j b a m
 
 /-- Every term of the relations is additive in the components, so the left-hand side of a
-relation for `F + G` is the sum of those for `F` and `G`. -/
+relation for $`F + G` is the sum of those for {lean}`F` and {lean}`G`. -/
 private theorem relationLHS_add
     (F G : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M')))
@@ -436,25 +448,27 @@ private theorem relationLHS_add
     ungradedBimoduleComp_def, _root_.add_apply, LinearMap.add_apply, map_add, sum_add_distrib]
   abel
 
-/-- A **homotopy** between morphisms `f` and `g` of ungraded `A∞` bimodules from `M` to `M'`: a
-family of maps `h_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M'`, here `map i j`, whose morphism relation
-with `i` left and `j` right inputs sums to `f_{i,1,j} + g_{i,1,j}` instead of `0`:
+/-- A *homotopy* between morphisms {lean}`f` and {lean}`g` of ungraded $`A_\infty` bimodules from
+{lean}`M` to {lean}`M'`: a family of maps
+$`h_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M'`, here
+{forward_lean (ns := TauCeti)}`map i j`, whose morphism relation with $`i` left and $`j` right
+inputs sums to $`f_{i,1,j} + g_{i,1,j}` instead of $`0`:
 
-`∑ h_{p,1,j-q}(b₁, …, b_p, m_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`
-`  + ∑ m'_{p,1,j-q}(b₁, …, b_p, h_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`
-`  + ∑_l h_{i,1,j}(…, dB b_l, …) + ∑_l h_{i-1,1,j}(…, b_l b_{l+1}, …)`
-`  + ∑_l h_{i,1,j}(…, dA a_l, …) + ∑_l h_{i,1,j-1}(…, a_l a_{l+1}, …)`
-`  = f_{i,1,j}(b…, m, a…) + g_{i,1,j}(b…, m, a…)`.
+$`\sum h_{p,1,j-q}(b_1, \ldots, b_p, m_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`
+$`+ \sum m'_{p,1,j-q}(b_1, \ldots, b_p, h_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`
+$`+ \sum_l h_{i,1,j}(\ldots, dB(b_l), \ldots) + \sum_l h_{i-1,1,j}(\ldots, b_l b_{l+1}, \ldots)`
+$`+ \sum_l h_{i,1,j}(\ldots, dA(a_l), \ldots) + \sum_l h_{i,1,j-1}(\ldots, a_l a_{l+1}, \ldots)`
+$`= f_{i,1,j}(b\ldots, m, a\ldots) + g_{i,1,j}(b\ldots, m, a\ldots)`.
 
-Over a ring of characteristic two this is the relation `f - g = ∂h` of a homotopy of `A∞`
-bimodule morphisms, every sign being `1`. Its relation with no algebra inputs says that `h_{0,1,0}`
-is a chain homotopy between `f_{0,1,0}` and `g_{0,1,0}`. -/
+Over a ring of characteristic two this is the relation $`f - g = \partial h` of a homotopy of
+$`A_\infty` bimodule morphisms, every sign being $`1`. Its relation with no algebra inputs says that
+$`h_{0,1,0}` is a chain homotopy between $`f_{0,1,0}` and $`g_{0,1,0}`. -/
 @[ext]
 structure Homotopy (f g : UngradedAInfinityBimoduleHom Mm Mm') where
-  /-- The component `h_{i,1,j}`, with `i` left and `j` right inputs. -/
+  /-- The component $`h_{i,1,j}`, with {lean}`i` left and {lean}`j` right inputs. -/
   map : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
     (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M'))
-  /-- The homotopy relation with `i` left and `j` right inputs. -/
+  /-- The homotopy relation with {lean}`i` left and {lean}`j` right inputs. -/
   stasheff (i j : ℕ) (b : Fin i → B) (a : Fin j → A) (m : M) :
     ungradedBimoduleComp map Mm.act i j b a m + ungradedBimoduleComp Mm'.act map i j b a m +
         ungradedStasheffDiff (ungradedBimoduleLeftFamily map j a) dB i b m +
@@ -467,8 +481,8 @@ namespace Homotopy
 
 variable {f g k : UngradedAInfinityBimoduleHom Mm Mm'}
 
-/-- The homotopy relation, through `relationLHS`, which is by definition the left-hand side of the
-field `TauCeti.UngradedAInfinityBimoduleHom.Homotopy.stasheff`. -/
+/-- The homotopy relation, through {name}`relationLHS`, which is by definition the left-hand side of
+the field {name}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.stasheff`. -/
 theorem relationLHS_eq (H : Homotopy f g) (i j : ℕ) (b : Fin i → B) (a : Fin j → A)
     (m : M) : relationLHS Mm Mm' H.map i j b a m = f.map i j b a m + g.map i j b a m :=
   H.stasheff i j b a m
@@ -491,8 +505,8 @@ def refl [CharP R 2] (f : UngradedAInfinityBimoduleHom Mm Mm') : Homotopy f f wh
 theorem refl_map [CharP R 2] (i j : ℕ) : (refl f).map i j = 0 :=
   (rfl)
 
-/-- A homotopy between `f` and `g` is a homotopy between `g` and `f`, since its defect
-`f_{i,1,j} + g_{i,1,j}` is symmetric. -/
+/-- A homotopy between {lean}`f` and {lean}`g` is a homotopy between {lean}`g` and {lean}`f`, since
+its defect $`f_{i,1,j} + g_{i,1,j}` is symmetric. -/
 def symm (H : Homotopy f g) : Homotopy g f where
   map := H.map
   stasheff i j b a m := by rw [H.stasheff, add_comm]
@@ -501,8 +515,9 @@ def symm (H : Homotopy f g) : Homotopy g f where
 theorem symm_map (H : Homotopy f g) : H.symm.map = H.map :=
   (rfl)
 
-/-- The sum of homotopies between `f` and `g` and between `g` and `k` is a homotopy between `f`
-and `k`, over a ring of characteristic two: its defect is `(f + g) + (g + k) = f + k`. -/
+/-- The sum of homotopies between {lean}`f` and {lean}`g` and between {lean}`g` and {lean}`k` is a
+homotopy between {lean}`f` and {lean}`k`, over a ring of characteristic two: its defect is
+$`(f + g) + (g + k) = f + k`. -/
 def trans [CharP R 2] (H : Homotopy f g) (H' : Homotopy g k) : Homotopy f k where
   map i j := H.map i j + H'.map i j
   -- The field `stasheff` of the sum is by definition `relationLHS` of its components.
@@ -515,10 +530,11 @@ theorem trans_map [CharP R 2] (H : Homotopy f g) (H' : Homotopy g k) (i j : ℕ)
     (H.trans H').map i j = H.map i j + H'.map i j :=
   (rfl)
 
-/-- The **homotopy of the underlying right modules**: the components `h_{0,1,j}` with no left
-input form a homotopy between the morphisms of right modules of `f` and `g`
-(`TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom`). The relations with no left input are
-those of a homotopy of morphisms of right modules, the terms in the left inputs being empty sums. -/
+/-- The *homotopy of the underlying right modules*: the components $`h_{0,1,j}` with no left input
+form a homotopy between the morphisms of right modules of {lean}`f` and {lean}`g`
+({name}`TauCeti.UngradedAInfinityBimoduleHom.toRightModuleHom`). The relations with no left input
+are those of a homotopy of morphisms of right modules, the terms in the left inputs being empty
+sums. -/
 noncomputable def toRightModuleHomotopy (H : Homotopy f g) :
     UngradedAInfinityRightModuleHom.Homotopy f.toRightModuleHom g.toRightModuleHom where
   map n := H.map 0 n Fin.elim0
@@ -565,8 +581,8 @@ section Matrix
 
 variable (X : Type*) [Fintype X] [DecidableEq X]
 
-/-- The left-hand side of the relations of the path sums of a family of components is the sum,
-over the paths `x₀ → ⋯ → xⱼ = z`, of the left-hand sides of the relations of the family. -/
+/-- The left-hand side of the relations of the path sums of a family of components is the sum, over
+the paths $`x_0 \to \cdots \to x_j = z`, of the left-hand sides of the relations of the family. -/
 private theorem relationLHS_ungradedMatrixAct
     (F : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M')))
@@ -588,12 +604,15 @@ private theorem relationLHS_ungradedMatrixAct
   refine sum_congr rfl fun x _ => ?_
   split_ifs <;> simp
 
-/-- The **morphism of matrix bimodules** of a morphism `f` of `A∞` bimodules from `M` to `M'`: on
-the row vectors `X → M`, the component `f_{i,1,j}(b, φ, G₁, …, Gⱼ)` has `z`-component the sum,
-over the paths `x₀ → ⋯ → xⱼ = z` in `X`, of `f_{i,1,j}(b, φ x₀, G₁ x₀ x₁, …, Gⱼ xⱼ₋₁ xⱼ)`
-(`TauCeti.UngradedAInfinityBimoduleHom.matrix_map_apply`). It is a morphism between the matrix
-bimodules over `B` and `Matrix X X A` (`TauCeti.UngradedAInfinityBimodule.matrix`), its relations
-being those of `f` along each path. -/
+/-- The *morphism of matrix bimodules* of a morphism {lean}`f` of $`A_\infty` bimodules from
+{lean}`M` to {lean}`M'`: on the row vectors $`X \to M`, the component
+$`f_{i,1,j}(b, \varphi, G_1, \ldots, G_j)` has $`z`-component the sum, over the paths
+$`x_0 \to \cdots \to x_j = z` in {lean}`X`, of
+$`f_{i,1,j}(b, \varphi x_0, G_1 x_0 x_1, \ldots, G_j x_{j-1} x_j)`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.matrix_map_apply`). It is a morphism between the
+matrix bimodules over {lean}`B` and {lean}`Matrix X X A`
+({name}`TauCeti.UngradedAInfinityBimodule.matrix`), its relations being those of {lean}`f` along
+each path. -/
 noncomputable def matrix (f : UngradedAInfinityBimoduleHom Mm Mm') :
     UngradedAInfinityBimoduleHom (Mm.matrix X) (Mm'.matrix X) where
   map i j := (ungradedMatrixAct X j).compMultilinearMap (f.map i j)
@@ -606,8 +625,9 @@ theorem matrix_map (f : UngradedAInfinityBimoduleHom Mm Mm') (i j : ℕ) :
     (f.matrix X).map i j = (ungradedMatrixAct X j).compMultilinearMap (f.map i j) :=
   (rfl)
 
-/-- The `z`-component of `f_{i,1,j}(b, φ, G₁, …, Gⱼ)` in the morphism of matrix bimodules is the
-sum over the paths `x₀ → ⋯ → xⱼ = z` of `f_{i,1,j}(b, φ x₀, G₁ x₀ x₁, …, Gⱼ xⱼ₋₁ xⱼ)`. -/
+/-- The {lean}`z`-component of $`f_{i,1,j}(b, \varphi, G_1, \ldots, G_j)` in the morphism of matrix
+bimodules is the sum over the paths $`x_0 \to \cdots \to x_j = z` of
+$`f_{i,1,j}(b, \varphi x_0, G_1 x_0 x_1, \ldots, G_j x_{j-1} x_j)`. -/
 theorem matrix_map_apply (f : UngradedAInfinityBimoduleHom Mm Mm') (i j : ℕ) (b : Fin i → B)
     (G : Fin j → Matrix X X A) (φ : X → M) (z : X) :
     (f.matrix X).map i j b G φ z = ∑ x : Fin (j + 1) → X,
@@ -615,7 +635,7 @@ theorem matrix_map_apply (f : UngradedAInfinityBimoduleHom Mm Mm') (i j : ℕ) (
       else 0 := by
   rw [matrix_map, LinearMap.compMultilinearMap_apply, ungradedMatrixAct_apply]
 
-/-- If the component `f_{i,1,j}` of `f` vanishes, so does that of the morphism of matrix
+/-- If the component $`f_{i,1,j}` of {lean}`f` vanishes, so does that of the morphism of matrix
 bimodules. -/
 theorem matrix_map_eq_zero_of_map_eq_zero (f : UngradedAInfinityBimoduleHom Mm Mm') {i j : ℕ}
     (h : f.map i j = 0) : (f.matrix X).map i j = 0 := by
@@ -635,9 +655,9 @@ theorem matrix_id [CharP R 2] : (id Mm).matrix X = id (Mm.matrix X) := by
     · simp
   · simp
 
-/-- The **homotopy of matrix bimodules** of a homotopy `H` between morphisms `f` and `g`: its
-components are the path sums of those of `H`, and it is a homotopy between the morphisms of
-matrix bimodules of `f` and `g`. -/
+/-- The *homotopy of matrix bimodules* of a homotopy {lean}`H` between morphisms {lean}`f` and
+{lean}`g`: its components are the path sums of those of {lean}`H`, and it is a homotopy between the
+morphisms of matrix bimodules of {lean}`f` and {lean}`g`. -/
 noncomputable def Homotopy.matrix {f g : UngradedAInfinityBimoduleHom Mm Mm'} (H : Homotopy f g) :
     Homotopy (f.matrix X) (g.matrix X) where
   map i j := (ungradedMatrixAct X j).compMultilinearMap (H.map i j)
@@ -655,8 +675,9 @@ theorem Homotopy.matrix_map {f g : UngradedAInfinityBimoduleHom Mm Mm'} (H : Hom
     (i j : ℕ) : (H.matrix X).map i j = (ungradedMatrixAct X j).compMultilinearMap (H.map i j) :=
   (rfl)
 
-/-- The `z`-component of `h_{i,1,j}(b, φ, G₁, …, Gⱼ)` in the homotopy of matrix bimodules is the
-sum over the paths `x₀ → ⋯ → xⱼ = z` of `h_{i,1,j}(b, φ x₀, G₁ x₀ x₁, …, Gⱼ xⱼ₋₁ xⱼ)`. -/
+/-- The {lean}`z`-component of $`h_{i,1,j}(b, \varphi, G_1, \ldots, G_j)` in the homotopy of matrix
+bimodules is the sum over the paths $`x_0 \to \cdots \to x_j = z` of
+$`h_{i,1,j}(b, \varphi x_0, G_1 x_0 x_1, \ldots, G_j x_{j-1} x_j)`. -/
 theorem Homotopy.matrix_map_apply {f g : UngradedAInfinityBimoduleHom Mm Mm'} (H : Homotopy f g)
     (i j : ℕ) (b : Fin i → B) (G : Fin j → Matrix X X A) (φ : X → M) (z : X) :
     (H.matrix X).map i j b G φ z = ∑ x : Fin (j + 1) → X,
@@ -664,7 +685,7 @@ theorem Homotopy.matrix_map_apply {f g : UngradedAInfinityBimoduleHom Mm Mm'} (H
       else 0 := by
   rw [Homotopy.matrix_map, LinearMap.compMultilinearMap_apply, ungradedMatrixAct_apply]
 
-/-- If the component `h_{i,1,j}` of `H` vanishes, so does that of the homotopy of matrix
+/-- If the component $`h_{i,1,j}` of {lean}`H` vanishes, so does that of the homotopy of matrix
 bimodules. -/
 theorem Homotopy.matrix_map_eq_zero_of_map_eq_zero {f g : UngradedAInfinityBimoduleHom Mm Mm'}
     (H : Homotopy f g) {i j : ℕ} (h : H.map i j = 0) : (H.matrix X).map i j = 0 := by
@@ -676,15 +697,15 @@ end Matrix
 
 section Comp
 
-/-! The relations of a composite are checked on inputs written as blocks `bᵢ, …, bᵢ₊ₛ₋₁` and
-`aₖ, …, aₖ₊ₜ₋₁` of two sequences `b : ℕ → B` and `a : ℕ → A` (`TauCeti.seqBlock`). Splitting the
-inputs on either side then only moves the endpoints of blocks, and the arities of the components
-become natural numbers on which no tuple depends. -/
+/-! The relations of a composite are checked on inputs written as blocks $`b_i, \ldots, b_{i+s-1}`
+and $`a_k, \ldots, a_{k+t-1}` of two sequences $`b : \mathbb{N} \to B` and $`a : \mathbb{N} \to A`
+({name}`TauCeti.seqBlock`). Splitting the inputs on either side then only moves the endpoints of
+blocks, and the arities of the components become natural numbers on which no tuple depends. -/
 
 variable {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
-/-- The component `φ_{s,1,t}` of a family on the block of length `s` of `b` starting at `bᵢ` and the
-block of length `t` of `a` starting at `aₖ`. -/
+/-- The component $`\varphi_{s,1,t}` of a family on the block of length {lean}`s` of {lean}`b`
+starting at $`b_i` and the block of length {lean}`t` of {lean}`a` starting at $`a_k`. -/
 private def blockOp
     (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] N)))
@@ -715,10 +736,11 @@ private theorem ungradedBimoduleComp_seqBlock
       seqBlock a k q := funext fun l => by simp
   rw [h₁, h₂, h₃, h₄, blockOp, blockOp]
 
-/-- **Regrouping three nested components.** The sum over the ways of applying `χ`, then `ψ` and
-then `φ` to blocks, written by first splitting the inputs of `χ` from those of `φ ∘ ψ`, equals the
-same sum written by first splitting the inputs of `ψ ∘ χ` from those of `φ`. This is the
-reindexing behind associativity and the relation of a composite. -/
+/-- *Regrouping three nested components.* The sum over the ways of applying {lean}`χ`, then
+{lean}`ψ` and then {lean}`φ` to blocks, written by first splitting the inputs of {lean}`χ` from
+those of $`\varphi \circ \psi`, equals the same sum written by first splitting the inputs of
+$`\psi \circ \chi` from those of {lean}`φ`. This is the reindexing behind associativity and the
+relation of a composite. -/
 private theorem sum_blockOp_blockOp_blockOp_comm {Q : Type*} [AddCommGroup Q] [Module R Q]
     (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (P →ₗ[R] Q)))
@@ -761,11 +783,12 @@ private theorem relationLHS_seqBlock
     ungradedStasheffMul_seqBlock]
   simp only [LinearMap.sum_apply, ungradedBimoduleLeftFamily_apply, ← blockOp.eq_1]
 
-/-- The composite terms of two families `φ` after `ψ`: the component with `i` left and `j` right
-inputs is the sum over the splits of the left inputs after the `p`-th and of the right inputs after
-the `q`-th of `φ_{p,1,j-q}(b₁, …, b_p, ψ_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`.
-These are the components of composites of morphisms and of composites of homotopies with
-morphisms. -/
+/-- The composite terms of two families {lean}`φ` after {lean}`ψ`: the component with {lean}`i` left
+and {lean}`j` right inputs is the sum over the splits of the left inputs after the $`p`-th and of
+the right inputs after the $`q`-th of
+$`\varphi_{p,1,j-q}(b_1, \ldots, b_p, \psi_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`.
+These are the components of composites of morphisms and of composites of homotopies with morphisms.
+-/
 private noncomputable def compMap
     (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M' →ₗ[R] M'')))
@@ -810,8 +833,8 @@ variable (φ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B
     (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M')))
   (b : ℕ → B) (a : ℕ → A) (N T : ℕ) (m : M)
 
-/-- The terms of the relation of a composite in which an operation of `M` is followed by the
-composite are those of the relations of `ψ` followed by `φ`. -/
+/-- The terms of the relation of a composite in which an operation of {lean}`M` is followed by the
+composite are those of the relations of {lean}`ψ` followed by {lean}`φ`. -/
 private theorem sum_blockOp_compMap_act :
     ∑ p ∈ range (N + 1), ∑ q ∈ range (T + 1),
         blockOp (compMap φ ψ) b 0 p a q (T - q) (blockOp Mm.act b p (N - p) a 0 q m) =
@@ -822,7 +845,7 @@ private theorem sum_blockOp_compMap_act :
   exact sum_blockOp_blockOp_blockOp_comm φ ψ Mm.act b a N T m
 
 /-- The terms of the relation of a composite in which the composite is followed by an operation
-of `M''` are those of the relations of `φ` following `ψ`. -/
+of {lean}`M''` are those of the relations of {lean}`φ` following {lean}`ψ`. -/
 private theorem sum_act_blockOp_compMap :
     ∑ p ∈ range (N + 1), ∑ q ∈ range (T + 1),
         blockOp Mm''.act b 0 p a q (T - q) (blockOp (compMap φ ψ) b p (N - p) a 0 q m) =
@@ -832,8 +855,8 @@ private theorem sum_act_blockOp_compMap :
   simp only [blockOp_compMap, zero_add, map_sum]
   exact (sum_blockOp_blockOp_blockOp_comm Mm''.act φ ψ b a N T m).symm
 
-/-- The terms with an operation of `M'` between `ψ` and `φ`, which occur both in the relations of
-`ψ` followed by `φ` and in those of `φ` following `ψ`. -/
+/-- The terms with an operation of {lean}`M'` between {lean}`ψ` and {lean}`φ`, which occur both in
+the relations of {lean}`ψ` followed by {lean}`φ` and in those of {lean}`φ` following {lean}`ψ`. -/
 private theorem sum_blockOp_act_blockOp :
     ∑ u ∈ range (N + 1), ∑ v ∈ range (T + 1), blockOp φ b 0 u a v (T - v)
         (∑ p ∈ range (N - u + 1), ∑ q ∈ range (v + 1),
@@ -844,8 +867,8 @@ private theorem sum_blockOp_act_blockOp :
   simp only [map_sum]
   exact (sum_blockOp_blockOp_blockOp_comm φ Mm'.act ψ b a N T m).symm
 
-/-- The differential terms of a composite in the left inputs split into those of `ψ` and those of
-`φ`. -/
+/-- The differential terms of a composite in the left inputs split into those of {lean}`ψ` and those
+of {lean}`φ`. -/
 private theorem sum_blockOp_compMap_update_left :
     ∑ l ∈ range N, blockOp (compMap φ ψ) (Function.update b l (dB (b l))) 0 N a 0 T m =
       ∑ u ∈ range (N + 1), ∑ v ∈ range (T + 1), blockOp φ b 0 u a v (T - v)
@@ -867,8 +890,8 @@ private theorem sum_blockOp_compMap_update_left :
   · refine sum_congr rfl fun l hl => ?_
     simp only [blockOp, seqBlock_update_of_lt (N - u) _ (mem_range.mp hl)]
 
-/-- The product terms of a composite in the left inputs split into those of `ψ` and those of
-`φ`. -/
+/-- The product terms of a composite in the left inputs split into those of {lean}`ψ` and those of
+{lean}`φ`. -/
 private theorem sum_blockOp_compMap_contract_left :
     ∑ l ∈ range (N - 1), blockOp (compMap φ ψ) (seqContract b l) 0 (N - 1) a 0 T m =
       ∑ u ∈ range (N + 1), ∑ v ∈ range (T + 1), blockOp φ b 0 u a v (T - v)
@@ -895,8 +918,8 @@ private theorem sum_blockOp_compMap_contract_left :
     · refine sum_congr rfl fun l hl => ?_
       simp only [blockOp, seqBlock_seqContract_of_lt (n - u) (mem_range.mp hl)]
 
-/-- The differential terms of a composite in the right inputs split into those of `ψ` and those
-of `φ`. -/
+/-- The differential terms of a composite in the right inputs split into those of {lean}`ψ` and
+those of {lean}`φ`. -/
 private theorem sum_blockOp_compMap_update_right :
     ∑ l ∈ range T, blockOp (compMap φ ψ) b 0 N (Function.update a l (dA (a l))) 0 T m =
       ∑ u ∈ range (N + 1), ∑ v ∈ range (T + 1), blockOp φ b 0 u a v (T - v)
@@ -916,8 +939,8 @@ private theorem sum_blockOp_compMap_update_right :
   · refine sum_congr rfl fun l _ => ?_
     simp only [blockOp, seqBlock_update_of_le _ (by omega : 0 + v ≤ v + l)]
 
-/-- The product terms of a composite in the right inputs split into those of `ψ` and those of
-`φ`. -/
+/-- The product terms of a composite in the right inputs split into those of {lean}`ψ` and those of
+{lean}`φ`. -/
 private theorem sum_blockOp_compMap_contract_right :
     ∑ l ∈ range (T - 1), blockOp (compMap φ ψ) b 0 N (seqContract a l) 0 (T - 1) m =
       ∑ u ∈ range (N + 1), ∑ v ∈ range (T + 1), blockOp φ b 0 u a v (T - v)
@@ -943,11 +966,12 @@ private theorem sum_blockOp_compMap_contract_right :
     · refine sum_congr rfl fun l _ => ?_
       simp only [blockOp, seqBlock_seqContract_of_le (by omega : 0 + q ≤ q + l)]
 
-/-- **The relation of a composite family.** On blocks, the left-hand side of the relation of
-`φ ∘ ψ` with `N` left and `T` right inputs is the sum of the left-hand sides of the relations of
-`ψ` with `N - u` left and `v` right inputs followed by `φ`, and of those of `φ` with `u` left and
-`T - v` right inputs following `ψ`, for `u ≤ N` and `v ≤ T`. The terms with an operation of `M'`
-between `ψ` and `φ` occur in both and cancel in characteristic two. -/
+/-- *The relation of a composite family.* On blocks, the left-hand side of the relation of
+$`\varphi \circ \psi` with {lean}`N` left and {lean}`T` right inputs is the sum of the left-hand
+sides of the relations of {lean}`ψ` with $`N - u` left and $`v` right inputs followed by {lean}`φ`,
+and of those of {lean}`φ` with $`u` left and $`T - v` right inputs following {lean}`ψ`, for
+$`u \le N` and $`v \le T`. The terms with an operation of {lean}`M'` between {lean}`ψ` and {lean}`φ`
+occur in both and cancel in characteristic two. -/
 private theorem relationLHS_compMap_seqBlock [CharP R 2] :
     relationLHS Mm Mm'' (compMap φ ψ) N T (seqBlock b 0 N) (seqBlock a 0 T) m =
       ∑ u ∈ range (N + 1), ∑ v ∈ range (T + 1), blockOp φ b 0 u a v (T - v)
@@ -969,9 +993,10 @@ private theorem relationLHS_compMap_seqBlock [CharP R 2] :
 
 variable (g : UngradedAInfinityBimoduleHom Mm' Mm'') (f : UngradedAInfinityBimoduleHom Mm Mm')
 
-/-- The relations of a composite: on blocks, the relation of `g ∘ f` with `N` left and `T` right
-inputs is the sum of the relations of `f` followed by `g` and of the relations of `g` following
-`f` (`relationLHS_compMap_seqBlock`), all of which vanish. -/
+/-- The relations of a composite: on blocks, the relation of $`g \circ f` with {lean}`N` left and
+{lean}`T` right inputs is the sum of the relations of {lean}`f` followed by {lean}`g` and of the
+relations of {lean}`g` following {lean}`f` ({name}`relationLHS_compMap_seqBlock`), all of which
+vanish. -/
 private theorem compMap_stasheff [CharP R 2] (N T : ℕ) (b : Fin N → B) (a : Fin T → A) (m : M) :
     relationLHS Mm Mm'' (compMap g.map f.map) N T b a m = 0 := by
   obtain ⟨b, rfl⟩ := exists_eq_seqBlock b
@@ -980,19 +1005,19 @@ private theorem compMap_stasheff [CharP R 2] (N T : ℕ) (b : Fin N → B) (a : 
       rw [relationLHS_eq_zero f, map_zero],
     sum_eq_zero fun u _ => sum_eq_zero fun v _ => relationLHS_eq_zero g _ _ _ _ _, add_zero]
 
-/-- The **composite** `g ∘ f` of morphisms of ungraded `A∞` bimodules, over a ring of
-characteristic two. Its component `(g ∘ f)_{i,1,j}(b₁, …, bᵢ, m, a₁, …, aⱼ)` is the sum over
-`p ≤ i` and `q ≤ j` of
-`g_{p,1,j-q}(b₁, …, b_p, f_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`, the composite
-terms `TauCeti.ungradedBimoduleComp` of `g` after `f`
-(`TauCeti.UngradedAInfinityBimoduleHom.comp_map_apply`). -/
+/-- The *composite* $`g \circ f` of morphisms of ungraded $`A_\infty` bimodules, over a ring of
+characteristic two. Its component $`(g \circ f)_{i,1,j}(b_1, \ldots, b_i, m, a_1, \ldots, a_j)` is
+the sum over $`p \le i` and $`q \le j` of
+$`g_{p,1,j-q}(b_1, \ldots, b_p, f_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`,
+the composite terms {name}`TauCeti.ungradedBimoduleComp` of {lean}`g` after {lean}`f`
+({forward}`TauCeti.UngradedAInfinityBimoduleHom.comp_map_apply`). -/
 noncomputable def comp [CharP R 2] (g : UngradedAInfinityBimoduleHom Mm' Mm'')
     (f : UngradedAInfinityBimoduleHom Mm Mm') : UngradedAInfinityBimoduleHom Mm Mm'' where
   map := compMap g.map f.map
   -- The field `stasheff` is by definition `relationLHS` of the components.
   stasheff := compMap_stasheff g f
 
-/-- The components of a composite are the composite terms of `g` after `f`. -/
+/-- The components of a composite are the composite terms of {lean}`g` after {lean}`f`. -/
 theorem comp_map_apply [CharP R 2] (i j : ℕ) (b : Fin i → B) (a : Fin j → A) (m : M) :
     (g.comp f).map i j b a m = ungradedBimoduleComp g.map f.map i j b a m :=
   compMap_apply g.map f.map i j b a m
@@ -1006,10 +1031,11 @@ theorem comp_map_zero_zero [CharP R 2] (b : Fin 0 → B) (a : Fin 0 → A) (m : 
   -- The empty tuples of inputs are identified by `congr!` as elements of subsingletons.
   congr!
 
-/-- If, for at most `i` left inputs, the components of `f` vanish from `K` right inputs on and those
-of `g` from `K'` right inputs on, in both cases on every tuple of elements of a set `U`, then the
-component of the composite with `i` left inputs vanishes from `K + K'` right inputs on, on every
-tuple of elements of `U`: in each composite term, `f` or `g` gets enough right inputs. -/
+/-- If, for at most {lean}`i` left inputs, the components of {lean}`f` vanish from {lean}`K` right
+inputs on and those of {lean}`g` from {lean}`K'` right inputs on, in both cases on every tuple of
+elements of a set {lean}`U`, then the component of the composite with {lean}`i` left inputs vanishes
+from $`K + K'` right inputs on, on every tuple of elements of {lean}`U`: in each composite term,
+{lean}`f` or {lean}`g` gets enough right inputs. -/
 theorem comp_map_apply_eq_zero [CharP R 2] {U : Set A} {i K K' : ℕ}
     (hf : ∀ p ≤ i, ∀ n, K ≤ n → ∀ (b : Fin p → B) (u : Fin n → A), (∀ l, u l ∈ U) →
       f.map p n b u = 0)
@@ -1024,8 +1050,9 @@ theorem comp_map_apply_eq_zero [CharP R 2] {U : Set A} {i K K' : ℕ}
   · rw [hf _ (by omega) q hq _ _ fun _ => hu _, LinearMap.zero_apply, map_zero]
   · rw [hg p (by omega) (n - q) (by omega) _ _ fun _ => hu _, LinearMap.zero_apply]
 
-/-- If, for each number of left inputs, the components of `f` and of `g` vanish from some number
-of right inputs on, on every tuple of elements of a set `U`, then so do those of the composite. -/
+/-- If, for each number of left inputs, the components of {lean}`f` and of {lean}`g` vanish from
+some number of right inputs on, on every tuple of elements of a set {lean}`U`, then so do those of
+the composite. -/
 theorem exists_comp_map_apply_eq_zero [CharP R 2] {U : Set A}
     (hf : ∀ i, ∃ K, ∀ n, K ≤ n → ∀ (b : Fin i → B) (u : Fin n → A), (∀ l, u l ∈ U) →
       f.map i n b u = 0)
@@ -1038,8 +1065,8 @@ theorem exists_comp_map_apply_eq_zero [CharP R 2] {U : Set A}
   obtain ⟨K', hK'⟩ := exists_forall_le_forall_ge_act_apply_eq_zero g.map hg i
   exact ⟨K + K', fun n hn => comp_map_apply_eq_zero g f hK hK' hn⟩
 
-/-- If, for each number of left inputs, the components of `f` and of `g` vanish from some number
-of right inputs on, then so do those of the composite. -/
+/-- If, for each number of left inputs, the components of {lean}`f` and of {lean}`g` vanish from
+some number of right inputs on, then so do those of the composite. -/
 theorem exists_comp_map_eq_zero [CharP R 2] (hf : ∀ i, ∃ K, ∀ n, K ≤ n → f.map i n = 0)
     (hg : ∀ i, ∃ K, ∀ n, K ≤ n → g.map i n = 0) (i : ℕ) :
     ∃ K, ∀ n, K ≤ n → (g.comp f).map i n = 0 := by
@@ -1103,8 +1130,8 @@ theorem comp_assoc [CharP R 2] {Q : Type*} [AddCommGroup Q] [Module R Q]
   simp only [blockOp_comp, zero_add, map_sum]
   exact sum_blockOp_blockOp_blockOp_comm h.map g.map f.map b a N T m
 
-/-- The morphism of right modules of a composite is the composite of the morphisms of right
-modules: the components with no left input of `g ∘ f` only involve those of `g` and `f`. -/
+/-- The morphism of right modules of a composite is the composite of the morphisms of right modules:
+the components with no left input of $`g \circ f` only involve those of {lean}`g` and {lean}`f`. -/
 @[simp]
 theorem toRightModuleHom_comp [CharP R 2] :
     (g.comp f).toRightModuleHom = g.toRightModuleHom.comp f.toRightModuleHom := by
@@ -1114,7 +1141,8 @@ theorem toRightModuleHom_comp [CharP R 2] :
   simp only [toRightModuleHom_map]
 
 /-- The morphism of matrix bimodules of a composite is the composite of the morphisms of matrix
-bimodules: along each path, the composite terms of `g` after `f` are those of their path sums. -/
+bimodules: along each path, the composite terms of {lean}`g` after {lean}`f` are those of their path
+sums. -/
 @[simp]
 theorem matrix_comp [CharP R 2] (X : Type*) [Fintype X] [DecidableEq X] :
     (g.comp f).matrix X = (g.matrix X).comp (f.matrix X) := by
@@ -1138,10 +1166,10 @@ namespace Homotopy
 
 variable {f g k : UngradedAInfinityBimoduleHom Mm Mm'}
 
-/-- **Postcomposing a homotopy with a morphism**, over a ring of characteristic two. A homotopy `H`
-between `f` and `g` gives a homotopy between `l ∘ f` and `l ∘ g`, with the composite terms
-`TauCeti.ungradedBimoduleComp` of `l` after `H` as components
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight_map_apply`). -/
+/-- *Postcomposing a homotopy with a morphism*, over a ring of characteristic two. A homotopy
+{lean}`H` between {lean}`f` and {lean}`g` gives a homotopy between $`l \circ f` and $`l \circ g`,
+with the composite terms {name}`TauCeti.ungradedBimoduleComp` of {lean}`l` after {lean}`H` as
+components ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compRight_map_apply`). -/
 noncomputable def compRight [CharP R 2] (H : Homotopy f g)
     (l : UngradedAInfinityBimoduleHom Mm' Mm'') : Homotopy (l.comp f) (l.comp g) where
   map := compMap l.map H.map
@@ -1165,10 +1193,10 @@ theorem compRight_map_apply [CharP R 2] (H : Homotopy f g)
     (m : M) : (H.compRight l).map i j b a m = ungradedBimoduleComp l.map H.map i j b a m :=
   compMap_apply l.map H.map i j b a m
 
-/-- **Precomposing a homotopy with a morphism**, over a ring of characteristic two. A homotopy `H`
-between `f` and `g` gives a homotopy between `f ∘ l` and `g ∘ l`, with the composite terms
-`TauCeti.ungradedBimoduleComp` of `H` after `l` as components
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft_map_apply`). -/
+/-- *Precomposing a homotopy with a morphism*, over a ring of characteristic two. A homotopy
+{lean}`H` between {lean}`f` and {lean}`g` gives a homotopy between $`f \circ l` and $`g \circ l`,
+with the composite terms {name}`TauCeti.ungradedBimoduleComp` of {lean}`H` after {lean}`l` as
+components ({forward}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy.compLeft_map_apply`). -/
 noncomputable def compLeft [CharP R 2] (H : Homotopy f g)
     (l : UngradedAInfinityBimoduleHom Ml Mm) : Homotopy (f.comp l) (g.comp l) where
   map := compMap H.map l.map

@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.Embedding.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The embedding of `ComplexShape.down ℕ` in `ComplexShape.down ℤ`
+# The embedding of {lean}`ComplexShape.down ℕ` in {lean}`ComplexShape.down ℤ`
 
-The inclusion `n ↦ (n : ℤ)` is an embedding of the complex shape `ComplexShape.down ℕ` in
-`ComplexShape.down ℤ`. Extending a chain complex indexed by `ℕ` along it gives the chain complex
-indexed by `ℤ` which agrees with it in nonnegative degrees and is zero in negative degrees.
-Mathlib's `ComplexShape.embeddingDownNat` instead sends `n` to `-n` in the cohomological shape
-`ComplexShape.up ℤ`.
+The inclusion $`n \mapsto (n : \mathbb{Z})` is an embedding of the complex shape
+{lean}`ComplexShape.down ℕ` in {lean}`ComplexShape.down ℤ`. Extending a chain complex indexed by
+$`\mathbb{N}` along it gives the chain complex indexed by $`\mathbb{Z}` which agrees with it in
+nonnegative degrees and is zero in negative degrees. Mathlib's {name}`ComplexShape.embeddingDownNat`
+instead sends $`n` to $`-n` in the cohomological shape {lean}`ComplexShape.up ℤ`.
 
 ## Main definitions
 
-* `ComplexShape.embeddingDownNatDownInt`: the embedding `n ↦ (n : ℤ)` of `ComplexShape.down ℕ` in
-  `ComplexShape.down ℤ`.
+* {forward}`ComplexShape.embeddingDownNatDownInt`: the embedding $`n \mapsto (n : \mathbb{Z})` of
+  {lean}`ComplexShape.down ℕ` in {lean}`ComplexShape.down ℤ`.
 
 ## Main results
 
-* `ComplexShape.embeddingDownNatDownInt_r_eq_none_of_neg`: no natural number maps to a negative
-  integer.
-* `HomologicalComplex.isZero_extend_embeddingDownNatDownInt_X`: in negative degrees, the extension
-  of a chain complex indexed by `ℕ` is zero.
+* {forward}`ComplexShape.embeddingDownNatDownInt_r_eq_none_of_neg`: no natural number maps to a
+  negative integer.
+* {forward}`HomologicalComplex.isZero_extend_embeddingDownNatDownInt_X`: in negative degrees, the
+  extension of a chain complex indexed by $`\mathbb{N}` is zero.
 -/
 
 public section
 
 namespace ComplexShape
 
-/-- The embedding `n ↦ (n : ℤ)` of the complex shape `ComplexShape.down ℕ` in
-`ComplexShape.down ℤ`. Its body is exposed so that the extension of a chain complex along it has
-the term of degree `n` in degree `(n : ℤ)` definitionally. -/
+/-- The embedding $`n \mapsto (n : \mathbb{Z})` of the complex shape {lean}`ComplexShape.down ℕ` in
+{lean}`ComplexShape.down ℤ`. Its body is exposed so that the extension of a chain complex along it
+has the term of degree $`n` in degree $`(n : \mathbb{Z})` definitionally. -/
 @[expose, simps]
 def embeddingDownNatDownInt : (down ℕ).Embedding (down ℤ) where
   f n := n
@@ -59,7 +62,8 @@ namespace HomologicalComplex
 
 open CategoryTheory Limits
 
-/-- In negative degrees, the extension of a chain complex indexed by `ℕ` to `ℤ` is zero. -/
+/-- In negative degrees, the extension of a chain complex indexed by $`\mathbb{N}` to $`\mathbb{Z}`
+is zero. -/
 lemma isZero_extend_embeddingDownNatDownInt_X {C : Type*} [Category* C] [HasZeroMorphisms C]
     [HasZeroObject C] (K : ChainComplex C ℕ) {n : ℤ} (hn : n < 0) :
     IsZero ((K.extend ComplexShape.embeddingDownNatDownInt).X n) :=

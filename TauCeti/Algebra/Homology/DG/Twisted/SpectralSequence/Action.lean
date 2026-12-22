@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Splitting
 public import TauCeti.Algebra.Homology.ModuleCat.Shift.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a cycle of degree zero on the cohomology of a shifted module complex
 
-A cycle `a` of degree zero of the algebra acts on a differential graded right module `ℳ` by
-`x ↦ x · a`, which commutes with the differential.  Composed with the Koszul sign, it is a
-morphism of complexes from `shiftedModuleComplex hM (q + 1)` to the shift by one of
-`shiftedModuleComplex hM q` (`TauCeti.shiftedModuleComplexAct`), hence induces a map on cohomology
-(`TauCeti.shiftedModuleComplexActHomology`), which sends the class of `α` to the class of
-`op a • ε α`, with `ε` the Koszul sign. Under the identifications
-`TauCeti.shiftedModuleComplexHomologyEquiv` of these cohomologies with the intrinsic cohomology
-`H(ℳ)`, this map is the action of the class of `a` in `H(A)`, with the sign `(-1)^j` on `H^j(ℳ)`
-(`TauCeti.shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology`).
+A cycle $`a` of degree zero of the algebra acts on a differential graded right module $`\mathcal{M}`
+by $`x \mapsto x \cdot a`, which commutes with the differential. Composed with the Koszul sign, it
+is a morphism of complexes from $`\operatorname{shiftedModuleComplex}(hM, q + 1)` to the shift by
+one of {name (full := TauCeti.shiftedModuleComplex)}`shiftedModuleComplex` applied to hM and $`q`
+({forward}`TauCeti.shiftedModuleComplexAct`), hence induces a map on cohomology
+({forward}`TauCeti.shiftedModuleComplexActHomology`), which sends the class of $`\alpha` to the
+class of $`op a \cdot \varepsilon \alpha`, with $`\varepsilon` the Koszul sign. Under the
+identifications {name}`TauCeti.shiftedModuleComplexHomologyEquiv` of these cohomologies with the
+intrinsic cohomology $`H(\mathcal{M})`, this map is the action of the class of $`a` in $`H(A)`, with
+the sign $`(-1)^j` on $`H^j(\mathcal{M})`
+({forward}`TauCeti.shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology`).
 
 ## Main definitions
 
-* `TauCeti.shiftedModuleComplexAct`: the action of a cycle of degree zero, as a morphism of
+* {forward}`TauCeti.shiftedModuleComplexAct`: the action of a cycle of degree zero, as a morphism of
   complexes.
-* `TauCeti.shiftedModuleComplexActHomology`: the induced map on cohomology.
-* `TauCeti.shiftedModuleComplexMul`: the action of a cycle of degree zero without the Koszul sign,
-  as an endomorphism of `shiftedModuleComplex hM q`.
+* {forward}`TauCeti.shiftedModuleComplexActHomology`: the induced map on cohomology.
+* {forward}`TauCeti.shiftedModuleComplexMul`: the action of a cycle of degree zero without the
+  Koszul sign, as an endomorphism of
+  {name (full := TauCeti.shiftedModuleComplex)}`shiftedModuleComplex` applied to hM and $`q`.
 
 ## Main results
 
-* `TauCeti.shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology`: the action of a
-  cycle of degree zero is the action of its class on `H(ℳ)`, up to the Koszul sign.
-* `TauCeti.shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMul`: without the
-  Koszul sign, it is the action of its class on `H(ℳ)`.
+* {forward}`TauCeti.shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology`: the action
+  of a cycle of degree zero is the action of its class on $`H(\mathcal{M})`, up to the Koszul sign.
+* {forward}`TauCeti.shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMul`: without
+  the Koszul sign, it is the action of its class on $`H(\mathcal{M})`.
 
 ## References
 
@@ -62,9 +68,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   (hM : IsDGRightModule h ℳ dM)
 
-/-- The right action of an element `a` of degree zero of the algebra, twisted by the Koszul sign,
-from the degree-`n` term of `shiftedModuleComplex hM (q + 1)` to the degree-`(n + 1)` term of
-`shiftedModuleComplex hM q`: both are the piece of `ℳ` of degree `n + q + 1`. -/
+/-- The right action of an element {lean}`a` of degree zero of the algebra, twisted by the Koszul
+sign, from the degree-{lean}`n` term of {lean}`shiftedModuleComplex hM (q + 1)` to the
+degree-$`(n + 1)` term of {lean}`shiftedModuleComplex hM q`: both are the piece of {lean}`ℳ` of
+degree $`n + q + 1`. -/
 noncomputable def shiftedModuleComplexActX {a : A} (ha : a ∈ 𝒜 0) (q n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).X n →ₗ[R]
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q).X (n + 1) :=
@@ -84,9 +91,9 @@ theorem shiftedModuleComplexXEquiv_shiftedModuleComplexActX {a : A} (ha : a ∈ 
         (shiftedModuleComplexXEquiv hM (q + 1) n α : M) := by
   simp [shiftedModuleComplexActX]
 
-/-- **The right action of a cycle of degree zero, twisted by the Koszul sign**, as a morphism of
-complexes from `shiftedModuleComplex hM (q + 1)` to the shift by one of
-`shiftedModuleComplex hM q`: it anticommutes with `dM`, as the shift requires. -/
+/-- *The right action of a cycle of degree zero, twisted by the Koszul sign*, as a morphism of
+complexes from {lean}`shiftedModuleComplex hM (q + 1)` to the shift by one of
+{lean}`shiftedModuleComplex hM q`: it anticommutes with {lean}`dM`, as the shift requires. -/
 noncomputable def shiftedModuleComplexAct {a : A} (ha : a ∈ 𝒜 0) (hda : d a = 0) (q : ℤ) :
     shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1) ⟶
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q)⟦(1 : ℤ)⟧ where
@@ -103,7 +110,8 @@ noncomputable def shiftedModuleComplexAct {a : A} (ha : a ∈ 𝒜 0) (hda : d a
     exact (hM.op_smul_koszulTwist_map_eq_neg hda (shiftedModuleComplexXEquiv hM
         (q + 1) i α).val).symm
 
-/-- The components of `shiftedModuleComplexAct` are the linear maps `shiftedModuleComplexActX`. -/
+/-- The components of {name}`shiftedModuleComplexAct` are the linear maps
+{name}`shiftedModuleComplexActX`. -/
 @[simp]
 theorem shiftedModuleComplexAct_f {a : A} (ha : a ∈ 𝒜 0) (hda : d a = 0) (q n : ℤ) :
     (shiftedModuleComplexAct hM ha hda q).f n =
@@ -111,17 +119,18 @@ theorem shiftedModuleComplexAct_f {a : A} (ha : a ∈ 𝒜 0) (hda : d a = 0) (q
   -- The components are given by this expression in the definition of the morphism.
   (rfl)
 
-/-- **The action of a cycle of degree zero on cohomology**: the map
-`H^n(shiftedModuleComplex hM (q + 1)) ⟶ H^{n + 1}(shiftedModuleComplex hM q)` induced by
-`shiftedModuleComplexAct`, both being the cohomology of `ℳ` in degree `n + q + 1`. -/
+/-- *The action of a cycle of degree zero on cohomology*: the map
+$`H^n(\operatorname{shiftedModuleComplex}(hM, q + 1)) \longrightarrow H^{n + 1}(\operatorname{shiftedModuleComplex}(hM, q))`
+induced by {name}`shiftedModuleComplexAct`, both being the cohomology of {lean}`ℳ` in degree
+$`n + q + 1`. -/
 noncomputable def shiftedModuleComplexActHomology {a : A} (ha : a ∈ 𝒜 0) (hda : d a = 0)
     (q n n' : ℤ) (hn : 1 + n = n') :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).homology n ⟶
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology n' :=
   (HomologicalComplex.homologyFunctor _ _ 0).shiftMap (shiftedModuleComplexAct hM ha hda q) n n' hn
 
-/-- The action of a cycle of degree zero on cohomology, on classes: it sends the class of `α` to
-the class of `op a • ε α`, with `ε` the Koszul sign. -/
+/-- The action of a cycle of degree zero on cohomology, on classes: it sends the class of {lean}`α`
+to the class of $`op a \cdot \varepsilon \alpha`, with $`\varepsilon` the Koszul sign. -/
 theorem shiftedModuleComplexActHomology_homologyπ {a : A} (ha : a ∈ 𝒜 0) (hda : d a = 0)
     (q n n' : ℤ) (hn : 1 + n = n') (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).X n)
     (hα : ((shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).d n (n + 1)).hom α = 0)
@@ -142,8 +151,8 @@ theorem shiftedModuleComplexActHomology_homologyπ {a : A} (ha : a ∈ 𝒜 0) (
       rw [hβ, CochainComplex.shiftFunctorObjXIso, shiftedModuleComplexXEquiv_XIsoOfEq_hom]
       exact (shiftedModuleComplexXEquiv_shiftedModuleComplexActX hM ha q n α).symm))) hβ'
 
-/-- The action of a cycle of degree zero on cohomology sends the class of `α` to the class of an
-element whose value is `op a • ε α`, with `ε` the Koszul sign. -/
+/-- The action of a cycle of degree zero on cohomology sends the class of {lean}`α` to the class of
+an element whose value is $`op a \cdot \varepsilon \alpha`, with $`\varepsilon` the Koszul sign. -/
 theorem exists_shiftedModuleComplexActHomology_homologyπ {a : A} (ha : a ∈ 𝒜 0)
     (hda : d a = 0) (q n n' : ℤ) (hn : 1 + n = n')
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).X n)
@@ -178,11 +187,12 @@ theorem exists_shiftedModuleComplexActHomology_homologyπ {a : A} (ha : a ∈ �
     exact neg_eq_zero.1 h.symm
   exact ⟨_, hβ', hβ, shiftedModuleComplexActHomology_homologyπ hM ha hda q n n' hn α hα _ hβ hβ'⟩
 
-/-- **The action of a cycle of degree zero on cohomology is the action of its class**: under the
-identifications `shiftedModuleComplexHomologyEquiv`, the map
-`shiftedModuleComplexActHomology` induced by a cycle `a` of degree zero, from the cohomology of
-`shiftedModuleComplex hM (q + 1)` in degree `n`, which is `H^{n + q + 1}(ℳ)`, is the action of
-the class of `a` in `H(A)`, multiplied by the Koszul sign `(-1)^(n + q + 1)`. -/
+/-- *The action of a cycle of degree zero on cohomology is the action of its class*: under the
+identifications {name}`shiftedModuleComplexHomologyEquiv`, the map
+{name}`shiftedModuleComplexActHomology` induced by a cycle {lean}`a` of degree zero, from the
+cohomology of {lean}`shiftedModuleComplex hM (q + 1)` in degree {lean}`n`, which is
+$`H^{n + q + 1}(\mathcal{M})`, is the action of the class of {lean}`a` in $`H(A)`, multiplied by the
+Koszul sign $`(-1)^{n + q + 1}`. -/
 @[simp]
 theorem shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology {a : A} (ha : a ∈ 𝒜 0)
     (hda : d a = 0) (q n n' : ℤ) (hn : 1 + n = n')
@@ -207,8 +217,8 @@ theorem shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology {a : A
   -- The opposite cycle `op ⟨a, _⟩` acts on `ℳ` as `op a` does, by definition of the action.
   rfl
 
-/-- The right action of an element `a` of degree zero of the algebra on the degree-`n` term of
-`shiftedModuleComplex hM q`, the piece of `ℳ` of degree `n + q`. -/
+/-- The right action of an element {lean}`a` of degree zero of the algebra on the degree-{lean}`n`
+term of {lean}`shiftedModuleComplex hM q`, the piece of {lean}`ℳ` of degree $`n + q`. -/
 noncomputable def shiftedModuleComplexMulX {a : A} (ha : a ∈ 𝒜 0) (q n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM q).X n →ₗ[R]
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q).X n :=
@@ -224,9 +234,10 @@ theorem shiftedModuleComplexXEquiv_shiftedModuleComplexMulX {a : A} (ha : a ∈ 
       op a • (shiftedModuleComplexXEquiv hM q n α : M) := by
   simp [shiftedModuleComplexMulX]
 
-/-- **The right action of a cycle of degree zero**, as an endomorphism of the complex
-`shiftedModuleComplex hM q`: it commutes with `dM` by the Leibniz rule. Unlike
-`shiftedModuleComplexAct`, it carries no Koszul sign and does not change the index `q`. -/
+/-- *The right action of a cycle of degree zero*, as an endomorphism of the complex
+{lean}`shiftedModuleComplex hM q`: it commutes with {lean}`dM` by the Leibniz rule. Unlike
+{name}`shiftedModuleComplexAct`, it carries no Koszul sign and does not change the index {lean}`q`.
+-/
 noncomputable def shiftedModuleComplexMul {a : A} (ha : a ∈ 𝒜 0) (hda : d a = 0) (q : ℤ) :
     shiftedModuleComplex.{uR, uA, uM, uP} hM q ⟶ shiftedModuleComplex.{uR, uA, uM, uP} hM q where
   f n := ModuleCat.ofHom (shiftedModuleComplexMulX hM ha q n)
@@ -239,7 +250,7 @@ noncomputable def shiftedModuleComplexMul {a : A} (ha : a ∈ 𝒜 0) (hda : d a
       shiftedModuleComplexXEquiv_d, shiftedModuleComplexXEquiv_shiftedModuleComplexMulX,
       hM.leibniz_of_map_eq_zero _ hda]
 
-/-- `shiftedModuleComplexMul` acts by `op a` on the underlying elements of `ℳ`. -/
+/-- {name}`shiftedModuleComplexMul` acts by {lean}`op a` on the underlying elements of {lean}`ℳ`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_shiftedModuleComplexMul_f {a : A} (ha : a ∈ 𝒜 0)
     (hda : d a = 0) (q n : ℤ) (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM q).X n) :
@@ -247,10 +258,11 @@ theorem shiftedModuleComplexXEquiv_shiftedModuleComplexMul_f {a : A} (ha : a ∈
       op a • (shiftedModuleComplexXEquiv hM q n α : M) :=
   shiftedModuleComplexXEquiv_shiftedModuleComplexMulX hM ha q n α
 
-/-- **The action of a cycle of degree zero without the Koszul sign is the action of its class**:
-under the identifications `shiftedModuleComplexHomologyEquiv`, the map induced on cohomology by
-`shiftedModuleComplexMul`, the right action of a cycle `a` of degree zero on
-`shiftedModuleComplex hM q`, is the action on `H^{n + q}(ℳ)` of the class of `a` in `H(A)`. -/
+/-- *The action of a cycle of degree zero without the Koszul sign is the action of its class*: under
+the identifications {name}`shiftedModuleComplexHomologyEquiv`, the map induced on cohomology by
+{name}`shiftedModuleComplexMul`, the right action of a cycle {lean}`a` of degree zero on
+{lean}`shiftedModuleComplex hM q`, is the action on $`H^{n + q}(\mathcal{M})` of the class of
+{lean}`a` in $`H(A)`. -/
 @[simp]
 theorem shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMul {a : A}
     (ha : a ∈ 𝒜 0) (hda : d a = 0) (q n : ℤ)

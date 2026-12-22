@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unsuspended components of right A-infinity module morphisms
 
-A morphism of right `A∞` modules is stored as a map of suspended bar comodules.  This file
+A morphism of right $`A_\infty` modules is stored as a map of suspended bar comodules.  This file
 unsuspends its Taylor components to maps
 
-`f_{n+1}^M : M ⊗ A^⊗n ⟶ N`
+$`f_{n+1}^M : M \otimes A^{\otimes n} \to N`
 
-of cohomological degree `-n`.  The indexing counts algebra inputs: `component 0` is the unary
-linear part.  The component is the module-first unsuspension
-`TauCeti.AInfinityRightModule.unsuspend` of the suspended Taylor component, the same one used to
-unsuspend the operations of a right `A∞` module.
+of cohomological degree $`-n`. The indexing counts algebra inputs: $`\operatorname{component}(0)` is
+the unary linear part. The component is the module-first unsuspension
+{name}`TauCeti.AInfinityRightModule.unsuspend` of the suspended Taylor component, the same one used
+to unsuspend the operations of a right $`A_\infty` module.
 
 The suspension formula makes the signs executable on homogeneous elements, while component
 extensionality lets later constructions work entirely with the unsuspended maps.  The expanded
@@ -26,20 +29,22 @@ morphism equations and composition signs can therefore be stated without exposin
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModuleHom.component`: the unsuspended component with `n` algebra inputs.
+* {forward}`TauCeti.AInfinityRightModuleHom.component`: the unsuspended component with $`n` algebra
+  inputs.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModuleHom.suspendedComponent_tmul_tprod_of_mem`: the suspension sign on
-  homogeneous inputs.
-* `TauCeti.AInfinityRightModuleHom.component_mem_piece`: the component with `n` algebra inputs
-  has degree `-n`.
-* `TauCeti.AInfinityRightModuleHom.ext_component`: unsuspended components determine a morphism.
+* {forward}`TauCeti.AInfinityRightModuleHom.suspendedComponent_tmul_tprod_of_mem`: the suspension
+  sign on homogeneous inputs.
+* {forward}`TauCeti.AInfinityRightModuleHom.component_mem_piece`: the component with $`n` algebra
+  inputs has degree $`-n`.
+* {forward}`TauCeti.AInfinityRightModuleHom.ext_component`: unsuspended components determine a
+  morphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -60,8 +65,8 @@ namespace AInfinityRightModuleHom
 
 variable {MM : AInfinityRightModule AA M} {NN : AInfinityRightModule AA N}
 
-/-- The unsuspended component with `n` algebra inputs.  It has total arity `n + 1`, with the
-module input first, and cohomological degree `-n`. -/
+/-- The unsuspended component with {lean}`n` algebra inputs.  It has total arity $`n + 1`, with the
+module input first, and cohomological degree $`-n`. -/
 noncomputable def component (f : AInfinityRightModuleHom MM NN) (n : ℕ) :
     M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) N :=
   AInfinityRightModule.unsuspend MM.grading AA.grading n (f.suspendedComponent n)
@@ -123,7 +128,7 @@ theorem component_zero_apply (f : AInfinityRightModuleHom MM NN) (x : M) (a : Fi
     LinearMap.id_apply,
     suspendedComponent_zero_tmul_tprod]
 
-/-- The component with `n` algebra inputs has cohomological degree `-n`. -/
+/-- The component with {lean}`n` algebra inputs has cohomological degree $`-n`. -/
 theorem component_mem_piece (f : AInfinityRightModuleHom MM NN) (n : ℕ)
     {x : M} {e : ℤ} (hx : x ∈ MM.grading.piece e) (a : Fin n → A) (d : Fin n → ℤ)
     (ha : ∀ i, a i ∈ AA.grading.piece (d i)) :

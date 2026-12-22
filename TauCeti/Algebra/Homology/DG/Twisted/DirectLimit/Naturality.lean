@@ -6,67 +6,74 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the long exact sequence of a subsystem
 
-A subsystem `T` of a continuation system `S` (`TauCeti.ContinuationSystem.Subsystem`) gives a long
-exact sequence of cohomology functors
-`H^n(T) ⟶ H^n(S) ⟶ H^n(S ∖ T) ⟶ H^(n+1)(T)`, which stays exact in the direct limit. In Floer
-theory `T` is the part of action below a level, and in the limit this is the tautological long
-exact sequence of symplectic homology between its low-action and high-action parts. This file shows
-that the sequence is natural in morphisms of continuation systems
-(`TauCeti.ContinuationSystem.Hom`), such as the morphism whose direct limit is the Viterbo transfer
-of an exact embedding of Liouville domains.
+A subsystem $`T` of a continuation system $`S` ({name}`TauCeti.ContinuationSystem.Subsystem`) gives
+a long exact sequence of cohomology functors
+$`H^n(T) \longrightarrow H^n(S) \longrightarrow H^n(S \setminus T) \longrightarrow H^{n+1}(T)`,
+which stays exact in the direct limit. In Floer theory $`T` is the part of action below a level, and
+in the limit this is the tautological long exact sequence of symplectic homology between its
+low-action and high-action parts. This file shows that the sequence is natural in morphisms of
+continuation systems ({name}`TauCeti.ContinuationSystem.Hom`), such as the morphism whose direct
+limit is the Viterbo transfer of an exact embedding of Liouville domains.
 
-A morphism `φ : S ⟶ S'` **maps** a subsystem `T` of `S` to a subsystem `T'` of `S'`
-(`TauCeti.ContinuationSystem.Hom.MapsTo`) when its continuation cocycles never leave the
-subcomplexes, and some choice of the parametrized cocycles making its squares commute never leaves
-them either. Then `φ` restricts to morphisms between the systems of the subcomplexes and between
-the systems of the quotient complexes (`TauCeti.ContinuationSystem.Hom.MapsTo.toSub`,
-`TauCeti.ContinuationSystem.Hom.MapsTo.toQuotient`), and the maps these three morphisms induce on
-cohomology commute with the inclusions, the projections and the connecting morphisms of the two
-long exact sequences, as natural transformations of functors on the index preorder and on the
-direct limits.
+A morphism $`\varphi : S \longrightarrow S'` *maps* a subsystem $`T` of $`S` to a subsystem $`T'` of
+$`S'` ({forward}`TauCeti.ContinuationSystem.Hom.MapsTo`) when its continuation cocycles never leave
+the subcomplexes, and some choice of the parametrized cocycles making its squares commute never
+leaves them either. Then $`\varphi` restricts to morphisms between the systems of the subcomplexes
+and between the systems of the quotient complexes
+({forward}`TauCeti.ContinuationSystem.Hom.MapsTo.toSub`,
+{forward}`TauCeti.ContinuationSystem.Hom.MapsTo.toQuotient`), and the maps these three morphisms
+induce on cohomology commute with the inclusions, the projections and the connecting morphisms of
+the two long exact sequences, as natural transformations of functors on the index preorder and on
+the direct limits.
 
 For action windows: if the actions of both systems are not raised by their differentials and
-continuation cocycles (`TauCeti.ContinuationSystem.IsActionNonincreasing`), and `φ` does not raise
-them either (`TauCeti.ContinuationSystem.Hom.IsActionNonincreasing`), then `φ` maps the action
-sublevel subsystem at each level `a` to the action sublevel subsystem at `a`
-(`TauCeti.ContinuationSystem.Hom.IsActionNonincreasing.mapsTo_sublevel`). The identity morphism and
-the reindexing morphism along an inflationary map (`TauCeti.ContinuationSystem.toComap`) do not
-raise the actions, so by `mapsTo_sublevel` the long exact sequence of action windows is compatible
-with computing the direct limit along a cofinal sequence.
+continuation cocycles ({name}`TauCeti.ContinuationSystem.IsActionNonincreasing`), and $`\varphi`
+does not raise them either ({forward}`TauCeti.ContinuationSystem.Hom.IsActionNonincreasing`), then
+$`\varphi` maps the action sublevel subsystem at each level $`a` to the action sublevel subsystem at
+$`a` ({forward}`TauCeti.ContinuationSystem.Hom.IsActionNonincreasing.mapsTo_sublevel`). The identity
+morphism and the reindexing morphism along an inflationary map
+({name}`TauCeti.ContinuationSystem.toComap`) do not raise the actions, so by
+{forward (full := TauCeti.ContinuationSystem.Hom.IsActionNonincreasing.mapsTo_sublevel)}`mapsTo_sublevel`
+the long exact sequence of action windows is compatible with computing the direct limit along a
+cofinal sequence.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.Hom.MapsTo`: a morphism of continuation systems mapping a subsystem
-  into a subsystem.
-* `TauCeti.ContinuationSystem.Hom.MapsTo.toSub`, `TauCeti.ContinuationSystem.Hom.MapsTo.toQuotient`:
-  its restrictions to the subcomplexes and to the quotient complexes.
-* `TauCeti.ContinuationSystem.Hom.IsActionNonincreasing`: a morphism which does not raise the
-  actions.
+* {forward}`TauCeti.ContinuationSystem.Hom.MapsTo`: a morphism of continuation systems mapping a
+  subsystem into a subsystem.
+* {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.toSub`,
+  {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.toQuotient`: its restrictions to the subcomplexes
+  and to the quotient complexes.
+* {forward}`TauCeti.ContinuationSystem.Hom.IsActionNonincreasing`: a morphism which does not raise
+  the actions.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.Hom.MapsTo.homologyι_comp_homologyMap`,
-  `TauCeti.ContinuationSystem.Hom.MapsTo.homologyMap_comp_homologyπ`,
-  `TauCeti.ContinuationSystem.Hom.MapsTo.homologyδ_comp_homologyMap`: the long exact sequence of a
-  subsystem is natural, as a sequence of functors on the index preorder.
-* `TauCeti.ContinuationSystem.Hom.MapsTo.colimMap_homologyι_comp_colimMap_homologyMap`,
-  `TauCeti.ContinuationSystem.Hom.MapsTo.colimMap_homologyMap_comp_colimMap_homologyπ`,
-  `TauCeti.ContinuationSystem.Hom.MapsTo.colimMap_homologyδ_comp_colimMap_homologyMap`: so is its
-  direct limit.
-* `TauCeti.ContinuationSystem.Hom.IsActionNonincreasing.mapsTo_sublevel`: a morphism which does not
-  raise the actions maps action sublevels to action sublevels.
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.isActionNonincreasing_toComap`: the reindexing
-  morphism along an inflationary map does not raise the actions.
+* {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.homologyι_comp_homologyMap`,
+  {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.homologyMap_comp_homologyπ`,
+  {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.homologyδ_comp_homologyMap`: the long exact
+  sequence of a subsystem is natural, as a sequence of functors on the index preorder.
+* {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.colimMap_homologyι_comp_colimMap_homologyMap`,
+  {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.colimMap_homologyMap_comp_colimMap_homologyπ`,
+  {forward}`TauCeti.ContinuationSystem.Hom.MapsTo.colimMap_homologyδ_comp_colimMap_homologyMap`: so
+  is its direct limit.
+* {forward}`TauCeti.ContinuationSystem.Hom.IsActionNonincreasing.mapsTo_sublevel`: a morphism which
+  does not raise the actions maps action sublevels to action sublevels.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.isActionNonincreasing_toComap`: the
+  reindexing morphism along an inflationary map does not raise the actions.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3, Propositions 3.45 and 3.46.
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   §3 and §7(7a), the tautological long exact sequence and the Viterbo transfer.
 -/
 
@@ -92,20 +99,20 @@ variable {h : IsDGAlgebra 𝒜 d} {ι : Type w} [Preorder ι]
 
 /-! ### Morphisms mapping a subsystem into a subsystem -/
 
-/-- A morphism `φ : S ⟶ S'` of continuation systems **maps** a subsystem `T` of `S` into a
-subsystem `T'` of `S'` when its continuation cocycles never leave the subcomplexes, and some choice
-of the parametrized cocycles joining the two composites in each of its squares never leaves them
-either. -/
+/-- A morphism $`\varphi : S \longrightarrow S'` of continuation systems *maps* a subsystem
+{lean}`T` of {lean}`S` into a subsystem {lean}`T'` of {lean}`S'` when its continuation cocycles
+never leave the subcomplexes, and some choice of the parametrized cocycles joining the two
+composites in each of its squares never leaves them either. -/
 structure Hom.MapsTo (φ : S ⟶ S') (T : S.Subsystem) (T' : S'.Subsystem) : Prop where
   /-- The continuation cocycles of the morphism never leave the subcomplexes. -/
   σ_eq_zero : ∀ i x y, x ∈ T.carrier i → y ∉ T'.carrier i → (φ.σ i).ν x y = 0
-  /-- Some parametrized cocycle joining the composites of `ν hij` and `σ j` and of `σ i` and
-  `ν' hij` never leaves the subcomplexes. -/
+  /-- Some parametrized cocycle joining the composites of $`\nu(\mathit{hij})` and $`\sigma j` and
+  of $`\sigma i` and $`\nu'(\mathit{hij})` never leaves the subcomplexes. -/
   exists_comm : ∀ ⦃i j : ι⦄ (hij : i ≤ j),
     ∃ η : ParametrizedCocycle ((S.ν hij).comp h (φ.σ j)) ((φ.σ i).comp h (S'.ν hij)),
       ∀ x y, x ∈ T.carrier i → y ∉ T'.carrier j → η.h x y = 0
 
-/-- **The identity morphism maps every subsystem to itself.** -/
+/-- *The identity morphism maps every subsystem to itself.* -/
 theorem Hom.mapsTo_id (T : S.Subsystem) : (𝟙 S : S ⟶ S).MapsTo T T where
   σ_eq_zero i := by
     rw [ContinuationSystem.id_σ]
@@ -124,7 +131,7 @@ theorem compl_σ_eq_zero (i : ι) :
     ∀ x y, x ∉ (T.carrier i)ᶜ → y ∈ (T'.carrier i)ᶜ → (φ.σ i).ν x y = 0 :=
   (φ.σ i).forall_eq_zero_of_compl (hφ.σ_eq_zero i) (fun _ ↦ Iff.rfl) fun _ ↦ Iff.rfl
 
-/-- The **restriction of the morphism to the subcomplexes**: the restrictions of its continuation
+/-- The *restriction of the morphism to the subcomplexes*: the restrictions of its continuation
 cocycles, a morphism between the continuation systems of the subcomplexes. -/
 def toSub : T.toSub ⟶ T'.toSub where
   σ i := (φ.σ i).restrictSubcomplex (T.carrier i) (T.m_eq_zero i) (T'.carrier i) (T'.m_eq_zero i)
@@ -150,7 +157,7 @@ theorem toSub_σ (i : ι) :
       (T'.m_eq_zero i) (hφ.σ_eq_zero i) :=
   (rfl)
 
-/-- The **restriction of the morphism to the quotient complexes**: the restrictions of its
+/-- The *restriction of the morphism to the quotient complexes*: the restrictions of its
 continuation cocycles to the complements of the subsystems, a morphism between the continuation
 systems of the quotient complexes. -/
 def toQuotient : T.toQuotient ⟶ T'.toQuotient where
@@ -183,7 +190,7 @@ theorem toQuotient_σ (i : ι) :
 
 variable (hM : IsDGRightModule h ℳ dM)
 
-/-- **The inclusions of the subcomplexes are natural**: the maps induced by `φ` and by its
+/-- *The inclusions of the subcomplexes are natural*: the maps induced by {lean}`φ` and by its
 restriction to the subcomplexes commute with the maps induced by the inclusions. -/
 @[reassoc]
 theorem homologyι_comp_homologyMap (n : ℤ) :
@@ -196,7 +203,7 @@ theorem homologyι_comp_homologyMap (n : ℤ) :
   simp only [NatTrans.comp_app, Subsystem.homologyι_app, homologyMap_app, toSub_σ]
   exact hn
 
-/-- **The projections onto the quotient complexes are natural**: the maps induced by `φ` and by
+/-- *The projections onto the quotient complexes are natural*: the maps induced by {lean}`φ` and by
 its restriction to the quotient complexes commute with the maps induced by the projections. -/
 @[reassoc]
 theorem homologyMap_comp_homologyπ (n : ℤ) :
@@ -209,9 +216,9 @@ theorem homologyMap_comp_homologyπ (n : ℤ) :
   simp only [NatTrans.comp_app, Subsystem.homologyπ_app, homologyMap_app, toQuotient_σ]
   exact hn.symm
 
-/-- **The connecting morphisms are natural**: the maps induced by the restrictions of `φ` to the
+/-- *The connecting morphisms are natural*: the maps induced by the restrictions of {lean}`φ` to the
 quotient complexes and to the subcomplexes commute with the connecting morphisms
-`H^n(S ∖ T) ⟶ H^m(T)`, for `n + 1 = m`. -/
+$`H^n(S \setminus T) \longrightarrow H^m(T)`, for $`n + 1 = m`. -/
 @[reassoc]
 theorem homologyδ_comp_homologyMap (n m : ℤ) (hnm : n + 1 = m) :
     T.homologyδ hM n m hnm ≫ homologyMap hφ.toSub hM m =
@@ -225,21 +232,21 @@ theorem homologyδ_comp_homologyMap (n m : ℤ) (hnm : n + 1 = m) :
 
 variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 
-/-- **The inclusions of the subcomplexes are natural in the direct limit.** -/
+/-- *The inclusions of the subcomplexes are natural in the direct limit.* -/
 @[reassoc]
 theorem colimMap_homologyι_comp_colimMap_homologyMap (n : ℤ) :
     colimMap (T.homologyι hM n) ≫ colimMap (homologyMap φ hM n) =
       colimMap (homologyMap hφ.toSub hM n) ≫ colimMap (T'.homologyι hM n) := by
   simp only [colimMap_eq, ← Functor.map_comp, hφ.homologyι_comp_homologyMap hM n]
 
-/-- **The projections onto the quotient complexes are natural in the direct limit.** -/
+/-- *The projections onto the quotient complexes are natural in the direct limit.* -/
 @[reassoc]
 theorem colimMap_homologyMap_comp_colimMap_homologyπ (n : ℤ) :
     colimMap (homologyMap φ hM n) ≫ colimMap (T'.homologyπ hM n) =
       colimMap (T.homologyπ hM n) ≫ colimMap (homologyMap hφ.toQuotient hM n) := by
   simp only [colimMap_eq, ← Functor.map_comp, hφ.homologyMap_comp_homologyπ hM n]
 
-/-- **The connecting morphisms are natural in the direct limit.** -/
+/-- *The connecting morphisms are natural in the direct limit.* -/
 @[reassoc]
 theorem colimMap_homologyδ_comp_colimMap_homologyMap (n m : ℤ) (hnm : n + 1 = m) :
     colimMap (T.homologyδ hM n m hnm) ≫ colimMap (homologyMap hφ.toSub hM m) =
@@ -252,23 +259,24 @@ end Hom.MapsTo
 
 variable {Γ : Type*} [LinearOrder Γ]
 
-/-- A morphism `φ : S ⟶ S'` of continuation systems **does not raise the actions**
-`act i : S.P i → Γ` and `act' i : S'.P i → Γ` when the entries of its continuation cocycles, and
-of some choice of the parametrized cocycles joining the two composites in each of its squares,
-vanish from `x` to `y` whenever `act x < act' y`. In Floer theory these are the continuation maps
+/-- A morphism $`\varphi : S \longrightarrow S'` of continuation systems *does not raise the
+actions* {lean}`(act : ∀ i, S.P i → Γ)` and {lean}`(act' : ∀ i, S'.P i → Γ)` when the entries of its
+continuation cocycles, and of some choice of the parametrized cocycles joining the two composites in
+each of its squares, vanish from $`x` to $`y` whenever
+$`\operatorname{act}(x) < \operatorname{act}'(y)`. In Floer theory these are the continuation maps
 of monotone homotopies of Hamiltonians. -/
 structure Hom.IsActionNonincreasing (φ : S ⟶ S') (act : ∀ i, S.P i → Γ)
     (act' : ∀ i, S'.P i → Γ) : Prop where
   /-- The continuation cocycles of the morphism do not raise the action. -/
   σ_eq_zero : ∀ i x y, act i x < act' i y → (φ.σ i).ν x y = 0
-  /-- Some parametrized cocycle joining the composites of `ν hij` and `σ j` and of `σ i` and
-  `ν' hij` does not raise the action. -/
+  /-- Some parametrized cocycle joining the composites of $`\nu(\mathit{hij})` and $`\sigma j` and
+  of $`\sigma i` and $`\nu'(\mathit{hij})` does not raise the action. -/
   exists_comm : ∀ ⦃i j : ι⦄ (hij : i ≤ j),
     ∃ η : ParametrizedCocycle ((S.ν hij).comp h (φ.σ j)) ((φ.σ i).comp h (S'.ν hij)),
       ∀ x y, act i x < act' j y → η.h x y = 0
 
-/-- **A morphism which does not raise the actions maps action sublevels to action sublevels**: it
-maps the generators of action `< a` of `S` into those of `S'`, throughout the systems. -/
+/-- *A morphism which does not raise the actions maps action sublevels to action sublevels*: it maps
+the generators of action $`< a` of {lean}`S` into those of {lean}`S'`, throughout the systems. -/
 theorem Hom.IsActionNonincreasing.mapsTo_sublevel {φ : S ⟶ S'} {act : ∀ i, S.P i → Γ}
     {act' : ∀ i, S'.P i → Γ} (hφ : φ.IsActionNonincreasing act act')
     (hS : S.IsActionNonincreasing act) (hS' : S'.IsActionNonincreasing act') (a : Γ) :
@@ -280,7 +288,7 @@ theorem Hom.IsActionNonincreasing.mapsTo_sublevel {φ : S ⟶ S'} {act : ∀ i, 
     simp only [IsActionNonincreasing.sublevel_carrier, Set.mem_ofPred_eq, not_lt] at hx hy
     exact hη x y (hx.trans_le hy)
 
-/-- **The identity morphism does not raise the actions.** -/
+/-- *The identity morphism does not raise the actions.* -/
 theorem Hom.isActionNonincreasing_id (act : ∀ i, S.P i → Γ) :
     (𝟙 S : S ⟶ S).IsActionNonincreasing act act where
   σ_eq_zero i x y hxy := by
@@ -294,9 +302,9 @@ namespace IsActionNonincreasing
 variable {act : ∀ i, S.P i → Γ} (hS : S.IsActionNonincreasing act)
 include hS
 
-/-- **The reindexing morphism does not raise the actions**: for an inflationary monotone map `f`,
-the continuation cocycles `ν (i ≤ f i)` from `S` to its restriction along `f` do not raise the
-actions `act i` and `act (f i)`. -/
+/-- *The reindexing morphism does not raise the actions*: for an inflationary monotone map
+{lean}`f`, the continuation cocycles $`\nu(i \le f(i))` from {lean}`S` to its restriction along
+{lean}`f` do not raise the actions $`\operatorname{act}(i)` and $`\operatorname{act}(f(i))`. -/
 theorem isActionNonincreasing_toComap (f : ι →o ι) (hf : ∀ i, i ≤ f i) :
     (S.toComap f hf).IsActionNonincreasing act fun i ↦ act (f i) where
   σ_eq_zero i := by

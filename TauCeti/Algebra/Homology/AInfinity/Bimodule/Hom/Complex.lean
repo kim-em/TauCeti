@@ -9,23 +9,26 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # The morphism complex of A-infinity bimodules
 
-A degree-`p` cochain between two bimodules over fixed algebras is a homogeneous
+A degree-$`p` cochain between two bimodules over fixed algebras is a homogeneous
 map of their two-sided bar bicomodules. It respects the right coaction and
-respects the left coaction with the Koszul twist `(-1)^(p * |w|)` on the left
-word. The differential is `δF = b_N F - (-1)^p F b_M`. The coalgebra terms
-cancel on both sides, so this is again a bicomodule cochain, of degree `p + 1`.
+respects the left coaction with the Koszul twist $`(-1)^{p \cdot |w|}` on the left
+word. The differential is $`\delta F = b_N F - (-1)^p F b_M`. The coalgebra terms
+cancel on both sides, so this is again a bicomodule cochain, of degree $`p + 1`.
 
 We construct the cochain complex, identify its zero-cocycles with bimodule
 morphisms, and supply bilinear composition with its graded Leibniz rule. These
 are the chain-level operations needed for the DG category of bimodules.
 
-The construction parallels `AInfinityRightModule.homComplex`, but retains the
-signed left coaction. The conventions follow Lyubashenko--Manzyuk,
-*A-infinity-bimodules and Serre A-infinity-functors*, and Getzler--Jones,
-*A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+The construction parallels
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Complex")}`TauCeti.AInfinityRightModule.homComplex`,
+but retains the signed left coaction. The conventions follow Lyubashenko--Manzyuk,
+_A-infinity-bimodules and Serre A-infinity-functors_, and Getzler--Jones, _A-infinity algebras and
+the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -50,8 +53,8 @@ namespace AInfinityBimodule
 
 variable (MM : AInfinityBimodule AA BB M) (NN : AInfinityBimodule AA BB N)
 
-/-- Homogeneous two-sided bar maps of degree `p`. The left coaction is twisted by
-`p`, while the right coaction is preserved without a twist. -/
+/-- Homogeneous two-sided bar maps of degree {lean}`p`. The left coaction is twisted by
+{lean}`p`, while the right coaction is preserved without a twist. -/
 noncomputable def homCochains (p : ℤ) :
     Submodule R (((TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B) →ₗ[R]
       (TensorWords R A ⊗[R] N) ⊗[R] TensorWords R B) where
@@ -102,7 +105,7 @@ theorem mem_homCochains_iff {p : ℤ} {F :
       LinearMap.IsHomogeneous F (barGrading AA BB MM.grading).piece
         (barGrading AA BB NN.grading).piece p := Iff.rfl
 
-/-- The signed extension of a Taylor map of degree `p` is a bimodule cochain. -/
+/-- The signed extension of a Taylor map of degree {lean}`p` is a bimodule cochain. -/
 theorem cofreeLift_mem_homCochains {p : ℤ}
     {φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B →ₗ[R] N}
     (hφ : LinearMap.IsHomogeneous φ (barGrading AA BB MM.grading).piece
@@ -214,7 +217,7 @@ theorem ext_taylor {F G : homCochains MM NN p} (h : taylor F = taylor G) : F = G
 
 end homCochains
 
-/-- The graded commutator with the bar differentials is a cochain of degree `p + 1`. -/
+/-- The graded commutator with the bar differentials is a cochain of degree $`p + 1`. -/
 theorem sub_negOnePow_smul_mem_homCochains {p : ℤ} (F : homCochains MM NN p) :
     NN.barDifferential ∘ₗ (F : _ →ₗ[R] _) -
       (((p.negOnePow : ℤ) : R)) • ((F : _ →ₗ[R] _) ∘ₗ MM.barDifferential) ∈
@@ -248,7 +251,7 @@ theorem sub_negOnePow_smul_mem_homCochains {p : ℤ} (F : homCochains MM NN p) :
     exact h₁.sub (h₂.smul _)
 
 variable (MM NN) in
-/-- The differential `δF = b_N F - (-1)^p F b_M` of bimodule cochains. -/
+/-- The differential $`\delta F = b_N F - (-1)^p F b_M` of bimodule cochains. -/
 noncomputable def homDifferential (p : ℤ) :
     homCochains MM NN p →ₗ[R] homCochains MM NN (p + 1) where
   toFun F := ⟨_, sub_negOnePow_smul_mem_homCochains F⟩
@@ -329,7 +332,7 @@ theorem comp_mem {p q : ℤ} (G : homCochains NN PP p) (F : homCochains MM NN q)
       InternalGrading.koszulTwist_comp]
   · simpa only [add_comm q p] using (isHomogeneous G).comp (isHomogeneous F)
 
-/-- Bilinear composition in Keller order: `G` after `F` is their composite bar map. -/
+/-- Bilinear composition in Keller order: $`G` after $`F` is their composite bar map. -/
 noncomputable def comp {p q n : ℤ} (h : p + q = n) :
     homCochains NN PP p →ₗ[R] homCochains MM NN q →ₗ[R] homCochains MM PP n :=
   LinearMap.mk₂ R (fun G F ↦ ⟨
@@ -419,12 +422,13 @@ theorem homComplex_d (p : ℤ) :
     (homComplex MM NN).d p (p + 1) = ModuleCat.ofHom (homDifferential MM NN p) := by
   apply CochainComplex.of_d
 
-/-- The degree-`p` term of the Hom complex is linearly equivalent to the cochains of degree `p`. -/
+/-- The degree-{lean}`p` term of the Hom complex is linearly equivalent to the cochains of degree
+{lean}`p`. -/
 noncomputable def homComplexXEquiv (p : ℤ) :
     (homComplex MM NN).X p ≃ₗ[R] homCochains MM NN p :=
   (eqToIso (homComplex_X MM NN p)).toLinearEquiv
 
-/-- Under `homComplexXEquiv`, the Hom complex differential is `homDifferential`. -/
+/-- Under {name}`homComplexXEquiv`, the Hom complex differential is {name}`homDifferential`. -/
 theorem homComplexXEquiv_d (p : ℤ) (F : (homComplex MM NN).X p) :
     homComplexXEquiv MM NN (p + 1) (((homComplex MM NN).d p (p + 1)).hom F) =
       homDifferential MM NN p (homComplexXEquiv MM NN p F) := by

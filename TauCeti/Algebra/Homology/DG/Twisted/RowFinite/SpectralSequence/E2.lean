@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.FirstDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of a row-finite index spectral sequence
 
-Let `m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators `P`,
-with values in a DG algebra `A`, and let `ℳ` be a DG right `A`-module. The entries `m x y`
-between generators whose indices differ by one are cycles of degree zero
-(`TauCeti.RowFiniteTwistingCocycle.m_mem_zero_of_eq_add_one`,
-`TauCeti.RowFiniteTwistingCocycle.d_m_eq_zero_of_eq_add_one`), so they act on the cohomology of
-`ℳ`. The **classical complex** in coefficient degree `k` has in degree `q` the direct sum over the
-generators of index `q` of the cohomology `H^k(ℳ)`, and as differential the matrix of these
-actions, twisted by the Koszul sign. Each row of the cocycle is finite, so the matrix sends each
-summand into finitely many summands. It squares to zero by the twisting equation at index
-difference two (`TauCeti.RowFiniteTwistingCocycle.sum_subtype_m_mul_m_of_eq_add_two`) and the
-Leibniz rule.
+Let $`m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators $`P`,
+with values in a DG algebra $`A`, and let $`\mathcal{M}` be a DG right $`A`-module. The entries
+$`m(x, y)` between generators whose indices differ by one are cycles of degree zero
+({name}`TauCeti.RowFiniteTwistingCocycle.m_mem_zero_of_eq_add_one`,
+{name}`TauCeti.RowFiniteTwistingCocycle.d_m_eq_zero_of_eq_add_one`), so they act on the cohomology
+of $`\mathcal{M}`. The *classical complex* in coefficient degree $`k` has in degree $`q` the direct
+sum over the generators of index $`q` of the cohomology $`H^k(\mathcal{M})`, and as differential the
+matrix of these actions, twisted by the Koszul sign. Each row of the cocycle is finite, so the
+matrix sends each summand into finitely many summands. It squares to zero by the twisting equation
+at index difference two ({name}`TauCeti.RowFiniteTwistingCocycle.sum_subtype_m_mul_m_of_eq_add_two`)
+and the Leibniz rule.
 
-Under the splitting of the first page of the row-finite index spectral sequence into a direct sum
-of copies of the cohomology of `ℳ` (`TauCeti.rowFiniteIndexGradedPieceHomologyIso`), the first
-differential is the classical differential
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq_comp_indexClassicalD`),
-so the second page is the cohomology of the classical complex: the `E²` term of BDHO (Ch. 3,
+Under the splitting of the first page of the row-finite index spectral sequence into a direct sum of
+copies of the cohomology of $`\mathcal{M}` ({name}`TauCeti.rowFiniteIndexGradedPieceHomologyIso`),
+the first differential is the classical differential
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq_comp_indexClassicalD`),
+so the second page is the cohomology of the classical complex: the $`E^2` term of BDHO (Ch. 3,
 §4.2), here for an arbitrary set of generators.
 
-This extends `TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIso` from finitely many
-generators, where the classical complex is a product, to row-finite cocycles, where it is a direct
-sum.
+This extends
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.E2")}`TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIso`
+from finitely many generators, where the classical complex is a product, to row-finite cocycles,
+where it is a direct sum.
 
 ## Main definitions
 
-* `TauCeti.RowFiniteTwistingCocycle.indexClassicalEntry`: the action of `m x y` on cohomology.
-* `TauCeti.RowFiniteTwistingCocycle.indexClassicalD`: the matrix of the entries.
-* `TauCeti.RowFiniteTwistingCocycle.indexClassicalComplex`: the classical complex in coefficient
-  degree `k`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexClassicalEntry`: the action of $`m(x, y)` on
+  cohomology.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexClassicalD`: the matrix of the entries.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexClassicalComplex`: the classical complex in
+  coefficient degree $`k`.
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.indexClassicalD_comp`: the classical differential squares to
-  zero.
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq_comp_indexClassicalD`:
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexClassicalD_comp`: the classical differential
+  squares to zero.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq_comp_indexClassicalD`:
   the first differential of the index spectral sequence is the classical differential.
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIso`: the second page of the
-  row-finite index spectral sequence at `(a, b)` is the homology in degree `b + 1` of the
-  classical complex in coefficient degree `a + 2 * b + 1`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIso`: the second page
+  of the row-finite index spectral sequence at $`(a, b)` is the homology in degree $`b + 1` of the
+  classical complex in coefficient degree $`a + 2 \cdot b + 1`.
 
 ## Implementation notes
 
-The pages are numbered as in Mathlib's `CochainComplex.spectralSequence`: the first page `E₁` is
-`page 2` and the second page `E₂` is `page 3`. The object at `(a, b)` of `page 2` is the
-cohomology in total degree `a + b` of the graded piece of index `b + 1`.
+The pages are numbered as in Mathlib's {name}`CochainComplex.spectralSequence`: the first page
+$`E_1` is $`\operatorname{page}(2)` and the second page $`E_2` is $`\operatorname{page}(3)`. The
+object at $`(a, b)` of $`\operatorname{page}(2)` is the cohomology in total degree $`a + b` of the
+graded piece of index $`b + 1`.
 
 ## References
 
@@ -87,9 +93,9 @@ variable {m : RowFiniteTwistingCocycle 𝒜 dA P ind} (hM : IsDGRightModule hA �
 
 /-! ### The classical complex -/
 
-/-- The entry of the classical complex in coefficient degree `k` between a generator `x` of index
-`q + 1` and a generator `y` of index `q`: the action of the cycle `m x y` of degree zero on the
-cohomology of `ℳ` in degree `k`, twisted by the Koszul sign. -/
+/-- The entry of the classical complex in coefficient degree {lean}`k` between a generator {lean}`x`
+of index $`q + 1` and a generator {lean}`y` of index {lean}`q`: the action of the cycle $`m(x, y)`
+of degree zero on the cohomology of {lean}`ℳ` in degree {lean}`k`, twisted by the Koszul sign. -/
 noncomputable def indexClassicalEntry (q : ℤ) (x : {x : P // ind x = q + 1})
     (y : {y : P // ind y = q}) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).homology (k - (q + 1)) ⟶
@@ -104,9 +110,10 @@ theorem indexClassicalEntry_def (q : ℤ) (x : {x : P // ind x = q + 1})
         (m.d_m_eq_zero_of_subtype hm x y) q (k - (q + 1)) (k - q) (by ring) :=
   (rfl)
 
-/-- **The entries of the classical differential, on classes**: the entry between generators `x` of
-index `q + 1` and `y` of index `q` sends the class of a cycle `α` of `ℳ` to the class of
-`op (m x y) • ε α`, with `ε` the Koszul sign. -/
+/-- *The entries of the classical differential, on classes*: the entry between generators {lean}`x`
+of index $`q + 1` and {lean}`y` of index {lean}`q` sends the class of a cycle {lean}`α` of {lean}`ℳ`
+to the class of $`\operatorname{op}(m(x, y)) \cdot \varepsilon(\alpha)`, with $`\varepsilon` the
+Koszul sign. -/
 theorem indexClassicalEntry_homologyπ (q : ℤ) (x : {x : P // ind x = q + 1})
     (y : {y : P // ind y = q})
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).X (k - (q + 1)))
@@ -124,9 +131,10 @@ theorem indexClassicalEntry_homologyπ (q : ℤ) (x : {x : P // ind x = q + 1})
         ((shiftedModuleComplex.{uR, uA, uM, uP} hM q).moduleCatCyclesMk β _ (by simp) hβ') :=
   shiftedModuleComplexActHomology_homologyπ hM _ _ q _ _ _ α hα β hβ hβ'
 
-/-- **Representatives for the entries of the classical differential**: the image of the class of a
-cycle `α` of `ℳ` under the entry between generators `x` of index `q + 1` and `y` of index `q` is
-the class of a cycle `β` given by `op (m x y) • ε α`, with `ε` the Koszul sign. -/
+/-- *Representatives for the entries of the classical differential*: the image of the class of a
+cycle {lean}`α` of {lean}`ℳ` under the entry between generators {lean}`x` of index $`q + 1` and
+{lean}`y` of index {lean}`q` is the class of a cycle $`\beta` given by
+$`\operatorname{op}(m(x, y)) \cdot \varepsilon(\alpha)`, with $`\varepsilon` the Koszul sign. -/
 theorem exists_indexClassicalEntry_homologyπ (q : ℤ) (x : {x : P // ind x = q + 1})
     (y : {y : P // ind y = q})
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).X (k - (q + 1)))
@@ -156,9 +164,9 @@ theorem indexClassicalEntry_eq_zero (q : ℤ) (x : {x : P // ind x = q + 1})
   refine shiftedModuleComplex_homologyπ_eq_zero hM q (k - q) β hβ' 0 ?_
   simp [hβ, hxy]
 
-/-- The differential of the classical complex in coefficient degree `k`, from the generators of
-index `q + 1` to those of index `q`: on the summand of a generator `x`, the sum of the entries
-`indexClassicalEntry` over the finitely many generators in the row of `x`. -/
+/-- The differential of the classical complex in coefficient degree {lean}`k`, from the generators
+of index $`q + 1` to those of index {lean}`q`: on the summand of a generator $`x`, the sum of the
+entries {name}`indexClassicalEntry` over the finitely many generators in the row of $`x`. -/
 noncomputable def indexClassicalD (q : ℤ) :
     (∐ fun _ : {x : P // ind x = q + 1} ↦
       (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).homology (k - (q + 1))) ⟶
@@ -169,7 +177,7 @@ noncomputable def indexClassicalD (q : ℤ) :
       Sigma.ι (fun _ : {y : P // ind y = q} ↦
         (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q)) y
 
-/-- The components of the classical differential are the entries `indexClassicalEntry`. -/
+/-- The components of the classical differential are the entries {name}`indexClassicalEntry`. -/
 @[reassoc (attr := simp)]
 theorem ι_indexClassicalD (q : ℤ) (x : {x : P // ind x = q + 1}) :
     Sigma.ι _ x ≫ indexClassicalD hM hm k q =
@@ -179,7 +187,7 @@ theorem ι_indexClassicalD (q : ℤ) (x : {x : P // ind x = q + 1}) :
   Sigma.ι_comp_desc _ _
 
 /-- The components of the classical differential, as a sum over any finite set of generators
-containing those in the row of `x`. -/
+containing those in the row of {lean}`x`. -/
 theorem ι_indexClassicalD_eq_sum (q : ℤ) (x : {x : P // ind x = q + 1})
     (T : Finset {y : P // ind y = q}) (hT : ∀ y ∉ T, m.m x y = 0) :
     Sigma.ι _ x ≫ indexClassicalD hM hm k q =
@@ -191,11 +199,12 @@ theorem ι_indexClassicalD_eq_sum (q : ℤ) (x : {x : P // ind x = q + 1})
   rw [indexClassicalEntry_eq_zero hM hm k q x y (m.m_eq_zero_of_notMem_indexRowSupport hy),
     zero_comp]
 
-/-- **The classical differential squares to zero, entrywise**: for generators `x` of index
-`q + 2` and `z` of index `q`, the sum, over a finite set of generators `y` of index `q + 1`
-containing those in the row of `x`, of the composites of the entries vanishes. On a class `[α]`,
-the sum is the class of `op (∑ y, m x y * m y z) • α`, which is `-op (d (m x z)) • α` by the
-twisting equation, a coboundary by the Leibniz rule. -/
+/-- *The classical differential squares to zero, entrywise*: for generators {lean}`x` of index
+$`q + 2` and {lean}`z` of index {lean}`q`, the sum, over a finite set of generators $`y` of index
+$`q + 1` containing those in the row of {lean}`x`, of the composites of the entries vanishes. On a
+class $`[\alpha]`, the sum is the class of
+$`\operatorname{op}\left(\sum_y m(x, y) \, m(y, z)\right) \cdot \alpha`, which is
+$`-op(d(m(x, z))) \cdot \alpha` by the twisting equation, a coboundary by the Leibniz rule. -/
 theorem sum_indexClassicalEntry_comp (q : ℤ) (x : {x : P // ind x = q + 1 + 1})
     (z : {z : P // ind z = q}) (T : Finset {y : P // ind y = q + 1})
     (hT : ∀ y ∉ T, m.m x y = 0) :
@@ -235,7 +244,7 @@ theorem sum_indexClassicalEntry_comp (q : ℤ) (x : {x : P // ind x = q + 1 + 1}
   rw [hdα₀, smul_zero, zero_add] at hl
   simp [hl, ← Units.smul_def, smul_smul]
 
-/-- **The classical differential squares to zero**, by `sum_indexClassicalEntry_comp`. -/
+/-- *The classical differential squares to zero*, by {name}`sum_indexClassicalEntry_comp`. -/
 theorem indexClassicalD_comp (q : ℤ) :
     indexClassicalD hM hm k (q + 1) ≫ indexClassicalD hM hm k q = 0 := by
   classical
@@ -259,18 +268,19 @@ theorem indexClassicalD_comp (q : ℤ) :
   rw [sum_indexClassicalEntry_comp hM hm k q x z _ fun y hy ↦ by
       simpa using m.mem_indexRowSupport_iff.not.1 hy, zero_comp]
 
-/-- **The classical complex** in coefficient degree `k`: in degree `q`, the direct sum over the
-generators of index `q` of the cohomology of `ℳ` in degree `k` (as the cohomology of
-`shiftedModuleComplex hM q` in degree `k - q`), with the differential `indexClassicalD`, the matrix
-of the actions of the entries `m x y` between generators whose indices differ by one. -/
+/-- *The classical complex* in coefficient degree {lean}`k`: in degree $`q`, the direct sum over the
+generators of index $`q` of the cohomology of {lean}`ℳ` in degree {lean}`k` (as the cohomology of
+$`\operatorname{shiftedModuleComplex}(hM, q)` in degree $`k - q`), with the differential
+{name}`indexClassicalD`, the matrix of the actions of the entries $`m(x, y)` between generators
+whose indices differ by one. -/
 noncomputable def indexClassicalComplex : ChainComplex (ModuleCat.{max uM uP} R) ℤ :=
   ChainComplex.of
     (fun q ↦ ∐ fun _ : {x : P // ind x = q} ↦
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q))
     (indexClassicalD hM hm k) (indexClassicalD_comp hM hm k)
 
-/-- The degree-`q` term of the classical complex is the direct sum over the generators of index
-`q` of the cohomology of `ℳ` in degree `k`. -/
+/-- The degree-{lean}`q` term of the classical complex is the direct sum over the generators of
+index {lean}`q` of the cohomology of {lean}`ℳ` in degree {lean}`k`. -/
 noncomputable def indexClassicalComplexXIso (q : ℤ) :
     (indexClassicalComplex hM hm k).X q ≅ ∐ fun _ : {x : P // ind x = q} ↦
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q) :=
@@ -283,10 +293,10 @@ private theorem indexClassicalComplex_d_eq (q : ℤ) :
   exact ChainComplex.of_d (fun q ↦ ∐ fun _ : {x : P // ind x = q} ↦
     (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q)) (indexClassicalD hM hm k) q
 
-/-- **The differential of the classical complex is `indexClassicalD`**, under the identification
-`indexClassicalComplexXIso` of its terms with direct sums of cohomology. (The plain equation
-`d (q + 1) q = indexClassicalD` typechecks only by unfolding the terms of `ChainComplex.of`, so
-the statement is phrased through `indexClassicalComplexXIso`.) -/
+/-- *The differential of the classical complex is {name}`indexClassicalD`*, under the identification
+{name}`indexClassicalComplexXIso` of its terms with direct sums of cohomology. (The plain equation
+$`d(q + 1, q)` = {name}`indexClassicalD` typechecks only by unfolding the terms of
+{name}`ChainComplex.of`, so the statement is phrased through {name}`indexClassicalComplexXIso`.) -/
 theorem indexClassicalComplexXIso_inv_comp_d_comp_hom (q : ℤ) :
     (indexClassicalComplexXIso hM hm k (q + 1)).inv ≫ (indexClassicalComplex hM hm k).d (q + 1) q ≫
       (indexClassicalComplexXIso hM hm k q).hom = indexClassicalD hM hm k q := by
@@ -296,12 +306,12 @@ theorem indexClassicalComplexXIso_inv_comp_d_comp_hom (q : ℤ) :
 
 /-! ### The first differential is the classical differential -/
 
-/-- **The first differential of the row-finite index spectral sequence on one generator.** Under
-the identification of the first page with the cohomology of the graded pieces, the differential
-from `pq` to `pq'`, restricted to the summand of a generator `x` of index `q + 1`, is the sum over
-the generators `y` of index `q` in the row of `x` of the action of `m x y` on the cohomology of
-`ℳ`, followed by the insertion at `y`. The indices are given with equations, as in
-`indexSpectralSequenceFirstPageXIsoOfEq`. -/
+/-- *The first differential of the row-finite index spectral sequence on one generator.* Under the
+identification of the first page with the cohomology of the graded pieces, the differential from
+{lean}`pq` to {lean}`pq'`, restricted to the summand of a generator {lean}`x` of index $`q + 1`, is
+the sum over the generators $`y` of index {lean}`q` in the row of {lean}`x` of the action of
+$`m(x, y)` on the cohomology of {lean}`ℳ`, followed by the insertion at $`y`. The indices are given
+with equations, as in {name}`indexSpectralSequenceFirstPageXIsoOfEq`. -/
 @[reassoc]
 theorem homologyMap_single_comp_page_two_d (pq pq' : ℤ × ℤ) (hpq' : pq' = (pq.1 + 2, pq.2 - 1))
     (q i₁ n n' : ℤ) (hq : q = pq.2) (hi₁ : i₁ = pq'.2) (hq' : q = pq'.2 + 1)
@@ -343,11 +353,11 @@ theorem homologyMap_single_comp_page_two_d (pq pq' : ℤ × ℤ) (hpq' : pq' = (
     m.indexGradedPieceD1X_single]
   simp only [hβeq]
 
-/-- **The first differential of the row-finite index spectral sequence is the classical
-differential**: under the identifications of the first page with the direct sums of the
-cohomology of `ℳ` (`indexSpectralSequenceFirstPageXIsoOfEq` followed by
-`rowFiniteIndexGradedPieceHomologyIso`), the differential from `pq` to `pq'` is
-`indexClassicalD`. -/
+/-- *The first differential of the row-finite index spectral sequence is the classical
+differential*: under the identifications of the first page with the direct sums of the
+cohomology of {lean}`ℳ` ({name}`indexSpectralSequenceFirstPageXIsoOfEq` followed by
+{name}`rowFiniteIndexGradedPieceHomologyIso`), the differential from {lean}`pq` to {lean}`pq'` is
+{name}`indexClassicalD`. -/
 theorem indexSpectralSequenceFirstPageXIsoOfEq_comp_indexClassicalD (pq pq' : ℤ × ℤ)
     (hpq' : pq' = (pq.1 + 2, pq.2 - 1)) (q i₁ : ℤ) (hq : q = pq.2) (hi₁ : i₁ = pq'.2)
     (hq' : q = pq'.2 + 1) (hn : k - (q + 1) = pq.1 + pq.2) (hn' : k - q = pq'.1 + pq'.2) :
@@ -384,10 +394,10 @@ private theorem secondPage_square (pq pq' : ℤ × ℤ) (hpq' : pq' = (pq.1 + 2,
     (indexSpectralSequenceFirstPageXIsoOfEq_comp_indexClassicalD hM hm k pq pq' hpq' q i₁ hq hi₁
       hq' hn hn')
 
-/-- The short complex of the first page around `(a, b)` is isomorphic to the short complex of the
-classical complex around degree `b + 1`: the isomorphism is the identification of each first-page
+/-- The short complex of the first page around $`(a, b)` is isomorphic to the short complex of the
+classical complex around degree $`b + 1`: the isomorphism is the identification of each first-page
 term with a direct sum of cohomology groups, which intertwines the differentials
-(`secondPage_square`). -/
+({name}`secondPage_square`). -/
 noncomputable def indexSecondPageShortComplexIso (a b : ℤ) :
     ((m.indexSpectralSequence hM hm).page 2).sc' (a - 2, b + 1) (a, b) (a + 2, b - 1) ≅
       (indexClassicalComplex hM hm (a + 2 * b + 1)).sc' (b + 1 + 1) (b + 1) b :=
@@ -407,9 +417,9 @@ noncomputable def indexSecondPageShortComplexIso (a b : ℤ) :
     (secondPage_square hM hm _ (a, b) (a + 2, b - 1) rfl b (b - 1) rfl rfl
       (by dsimp only; ring) (by dsimp only; ring) (by dsimp only; ring))
 
-/-- The first component of `indexSecondPageShortComplexIso`: the first-page term at
-`(a - 2, b + 1)` is identified with the direct sum of cohomology groups of `ℳ` (the term of the
-classical complex being identified by `indexClassicalComplexXIso`). -/
+/-- The first component of {name}`indexSecondPageShortComplexIso`: the first-page term at
+$`(a - 2, b + 1)` is identified with the direct sum of cohomology groups of {lean}`ℳ` (the term of
+the classical complex being identified by {name}`indexClassicalComplexXIso`). -/
 @[reassoc]
 theorem indexSecondPageShortComplexIso_hom_τ₁ (a b : ℤ) :
     (indexSecondPageShortComplexIso hM hm a b).hom.τ₁ ≫
@@ -420,9 +430,9 @@ theorem indexSecondPageShortComplexIso_hom_τ₁ (a b : ℤ) :
   -- `indexClassicalComplexXIso` is the identity, and the component of `isoMk` is the given one.
   exact Category.comp_id _
 
-/-- The second component of `indexSecondPageShortComplexIso`: the first-page term at `(a, b)` is
-identified with the direct sum of cohomology groups of `ℳ` (the term of the classical complex
-being identified by `indexClassicalComplexXIso`). -/
+/-- The second component of {name}`indexSecondPageShortComplexIso`: the first-page term at $`(a, b)`
+is identified with the direct sum of cohomology groups of {lean}`ℳ` (the term of the classical
+complex being identified by {name}`indexClassicalComplexXIso`). -/
 @[reassoc]
 theorem indexSecondPageShortComplexIso_hom_τ₂ (a b : ℤ) :
     (indexSecondPageShortComplexIso hM hm a b).hom.τ₂ ≫
@@ -433,9 +443,9 @@ theorem indexSecondPageShortComplexIso_hom_τ₂ (a b : ℤ) :
   -- `indexClassicalComplexXIso` is the identity, and the component of `isoMk` is the given one.
   exact Category.comp_id _
 
-/-- The third component of `indexSecondPageShortComplexIso`: the first-page term at
-`(a + 2, b - 1)` is identified with the direct sum of cohomology groups of `ℳ` (the term of the
-classical complex being identified by `indexClassicalComplexXIso`). -/
+/-- The third component of {name}`indexSecondPageShortComplexIso`: the first-page term at
+$`(a + 2, b - 1)` is identified with the direct sum of cohomology groups of {lean}`ℳ` (the term of
+the classical complex being identified by {name}`indexClassicalComplexXIso`). -/
 @[reassoc]
 theorem indexSecondPageShortComplexIso_hom_τ₃ (a b : ℤ) :
     (indexSecondPageShortComplexIso hM hm a b).hom.τ₃ ≫
@@ -446,12 +456,12 @@ theorem indexSecondPageShortComplexIso_hom_τ₃ (a b : ℤ) :
   -- `indexClassicalComplexXIso` is the identity, and the component of `isoMk` is the given one.
   exact Category.comp_id _
 
-/-- **The second page of the row-finite index spectral sequence is the cohomology of the
-classical complex** (BDHO, Definition 3.38 and Ch. 3 §4.2): the object at `(a, b)` of the page `3`
-of the index spectral sequence (the classical `E₂` page, in Mathlib's numbering of pages) is the
-homology in degree `b + 1` of the classical complex in coefficient degree `a + 2 * b + 1`. It is
-the homology of the first page at `(a, b)`, identified with the homology of the classical complex
-by `indexSecondPageShortComplexIso` (see `indexSpectralSequenceSecondPageXIso_eq`). -/
+/-- *The second page of the row-finite index spectral sequence is the cohomology of the classical
+complex* (BDHO, Definition 3.38 and Ch. 3 §4.2): the object at $`(a, b)` of the page $`3` of the
+index spectral sequence (the classical $`E_2` page, in Mathlib's numbering of pages) is the homology
+in degree $`b + 1` of the classical complex in coefficient degree $`a + 2 \cdot b + 1`. It is the
+homology of the first page at $`(a, b)`, identified with the homology of the classical complex by
+{name}`indexSecondPageShortComplexIso` (see {forward}`indexSpectralSequenceSecondPageXIso_eq`). -/
 noncomputable def indexSpectralSequenceSecondPageXIso (a b : ℤ) :
     ((m.indexSpectralSequence hM hm).page 3).X (a, b) ≅
       (indexClassicalComplex hM hm (a + 2 * b + 1)).homology (b + 1) :=
@@ -465,7 +475,7 @@ noncomputable def indexSpectralSequenceSecondPageXIso (a b : ℤ) :
 
 /-- The second-page isomorphism is the inverse of the identification of the second page with the
 homology of the first page, followed by the homology isomorphism of
-`indexSecondPageShortComplexIso`. -/
+{name}`indexSecondPageShortComplexIso`. -/
 theorem indexSpectralSequenceSecondPageXIso_eq (a b : ℤ) :
     indexSpectralSequenceSecondPageXIso hM hm a b =
       ((m.indexSpectralSequence hM hm).iso 2 3 (a, b)).symm ≪≫

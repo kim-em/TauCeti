@@ -8,43 +8,59 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.CohomologicalUnit
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Gauge
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Degenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stasheff identity on duplicated-unit words
 
-Let `𝒜` be a minimal `A∞` algebra with cohomological unit `e` satisfying `KillsUnitUpTo 𝒜 e (m + 2)`
-and `KillsUnitBeforeSlot 𝒜 e (m + 3) j`. Given an `(m + 3)`-tuple `w` with `w j = e`, duplicating
-`e` at `j` produces `duplicateAt e j w`, in whose Stasheff identity `0 = m(b(duplicateAt e j w))`:
+Let $`\mathcal{A}` be a minimal $`A_\infty` algebra with cohomological unit $`e` satisfying
+$`\operatorname{KillsUnitUpTo}(\mathcal{A}, e, m + 2)` and
+$`\operatorname{KillsUnitBeforeSlot}(\mathcal{A}, e, m + 3, j)`. Given an $`(m + 3)`-tuple $`w` with
+$`w(j) = e`, duplicating $`e` at $`j` produces
+{forward_lean (ns := TauCeti.AInfinityAlgebra.IsMinimal)}`duplicateAt e j w`, in whose Stasheff
+identity $`0 = m(b(\operatorname{duplicateAt}(e, j, w)))`:
 * unary and top collapses vanish by minimality, and intermediate non-binary collapses of length
-  `≤ m + 2` vanish by `KillsUnitUpTo` because a copy of `e` lies inside or survives outside;
-* binary collapses before `j - 1` vanish by `KillsUnitBeforeSlot`, while those at `j - 1` and `j`
-  cancel (`IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero`), leaving `m(w)` at `j = 0` to
-  cancel the tail `(m + 3)`-collapse `-m(w)`.
+  $`\le m + 2` vanish by {forward (full := TauCeti.AInfinityAlgebra.KillsUnitUpTo)}`KillsUnitUpTo`
+  because a copy of $`e` lies inside or survives outside;
+* binary collapses before $`j - 1` vanish by
+  {forward (full := TauCeti.AInfinityAlgebra.KillsUnitBeforeSlot)}`KillsUnitBeforeSlot`, while those
+  at $`j - 1` and $`j` cancel
+  ({forward (full := TauCeti.AInfinityAlgebra.IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero)}`IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero`),
+  leaving $`m(w)` at $`j = 0` to cancel the tail $`(m + 3)`-collapse $`-m(w)`.
 
-Only the initial `(m + 3)`-collapse and the binary collapses from `j + 1` onward survive
-(`IsMinimal.taylor_barDifferential_duplicateAt`). At `j = m + 2` this forces vanishing in the final
-slot (`IsMinimal.taylor_of_tprod_last_eq_zero`), and for `j < m + 2` it matches the unit-killing
-coboundary in `TauCeti.Algebra.Homology.AInfinity.Algebra.Strictification.UnitKilling`.
+Only the initial $`(m + 3)`-collapse and the binary collapses from $`j + 1` onward survive
+({forward (full := TauCeti.AInfinityAlgebra.IsMinimal.taylor_barDifferential_duplicateAt)}`IsMinimal.taylor_barDifferential_duplicateAt`).
+At $`j = m + 2` this forces vanishing in the final slot
+({forward (full := TauCeti.AInfinityAlgebra.IsMinimal.taylor_of_tprod_last_eq_zero)}`IsMinimal.taylor_of_tprod_last_eq_zero`),
+and for $`j < m + 2` it matches the unit-killing coboundary in
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Strictification.UnitKilling`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.KillsUnitUpTo` and `TauCeti.AInfinityAlgebra.KillsUnitBeforeSlot`:
-  arity- and slot-bounded vanishing of `𝒜.taylor` on pure tensor words containing `e`.
+* {forward}`TauCeti.AInfinityAlgebra.KillsUnitUpTo` and
+  {forward}`TauCeti.AInfinityAlgebra.KillsUnitBeforeSlot`: arity- and slot-bounded vanishing of
+  {name (full := TauCeti.AInfinityAlgebra.taylor)}`AInfinityAlgebra.taylor` on pure tensor words
+  containing $`e`.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero`: adjacent
-  binary-collapse terms of `gradedCoderiv` around an interior cohomological unit cancel.
-* `TauCeti.AInfinityAlgebra.IsMinimal.taylor_barDifferential_duplicateAt`: reduced Stasheff
-  identity on `duplicateAt e j w`.
-* `TauCeti.AInfinityAlgebra.IsMinimal.taylor_of_tprod_last_eq_zero`: automatic vanishing of `e` in
-  the final slot of arity `m + 3`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero`:
+  adjacent binary-collapse terms of
+  {name (full := TauCeti.ReducedTensorWords.gradedCoderiv)}`gradedCoderiv` around an interior
+  cohomological unit cancel.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_barDifferential_duplicateAt`: reduced Stasheff
+  identity on {forward_lean (ns := TauCeti.AInfinityAlgebra.IsMinimal)}`duplicateAt e j w`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_of_tprod_last_eq_zero`: automatic vanishing of
+  $`e` in the final slot of arity $`m + 3`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1, 3.3, and 3.6.
-* K. Lefèvre-Hasegawa, *Sur les `A∞`-catégories*, Ph.D. thesis, Université Paris 7 (2003), Ch. 3.
-* P. Seidel, *Fukaya Categories and Picard--Lefschetz Theory* (2008), Chapter I, Section 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1, 3.3, and 3.6.
+* K. Lefèvre-Hasegawa, _Sur les $`A_\infty`-catégories_, Ph.D. thesis, Université Paris 7 (2003),
+  Ch. 3.
+* P. Seidel, _Fukaya Categories and Picard--Lefschetz Theory_ (2008), Chapter I, Section 2.
 -/
 
 public section
@@ -61,54 +77,57 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-! ### Arity- and slot-bounded unit-vanishing predicates -/
 
-/-- `𝒜.taylor` vanishes on pure tensor words of length `k ≠ 2` with `k ≤ n` containing `e`. -/
+/-- {lean}`𝒜.taylor` vanishes on pure tensor words of length $`k \ne 2` with $`k \le n` containing
+{lean}`e`. -/
 def KillsUnitUpTo (𝒜 : AInfinityAlgebra R A) (e : A) (n : ℕ) : Prop :=
   ∀ (k : {k : ℕ // 0 < k}), k.val ≠ 2 → k.val ≤ n → ∀ x : Fin k.val → A,
     (∃ r, x r = e) → 𝒜.taylor (of R A k (PiTensorProduct.tprod R x)) = 0
 
-/-- Unfolding `KillsUnitUpTo`. -/
+/-- Unfolding {name}`KillsUnitUpTo`. -/
 theorem killsUnitUpTo_iff {𝒜 : AInfinityAlgebra R A} {e : A} {n : ℕ} :
     𝒜.KillsUnitUpTo e n ↔ ∀ (k : {k : ℕ // 0 < k}), k.val ≠ 2 → k.val ≤ n → ∀ x : Fin k.val → A,
       (∃ r, x r = e) → 𝒜.taylor (of R A k (PiTensorProduct.tprod R x)) = 0 := Iff.rfl
 
-/-- `KillsUnitUpTo` is antitone in the arity bound. -/
+/-- {name}`KillsUnitUpTo` is antitone in the arity bound. -/
 theorem KillsUnitUpTo.mono {𝒜 : AInfinityAlgebra R A} {e : A} {m n : ℕ}
     (h : 𝒜.KillsUnitUpTo e n) (hmn : m ≤ n) : 𝒜.KillsUnitUpTo e m :=
   fun k hk2 hkm ↦ h k hk2 (hkm.trans hmn)
 
-/-- `KillsUnitUpTo e n` transfers across `A∞` structures whose Taylor maps agree on
-`filtration n`. -/
+/-- {lean}`𝒜.KillsUnitUpTo e n` transfers across $`A_\infty` structures whose Taylor maps agree on
+{forward_lean}`filtration n`. -/
 theorem KillsUnitUpTo.of_taylor_eq {𝒜 𝒜' : AInfinityAlgebra R A} {e : A} {n : ℕ}
     (h : 𝒜.KillsUnitUpTo e n) (htay : ∀ z ∈ filtration R A n, 𝒜'.taylor z = 𝒜.taylor z) :
     𝒜'.KillsUnitUpTo e n :=
   fun k hk2 hkn x hx ↦ (htay _ (of_mem_filtration R A hkn _)).trans (h k hk2 hkn x hx)
 
-/-- Every minimal `A∞` algebra satisfies `KillsUnitUpTo e 2`, since `m₁ = 0`. -/
+/-- Every minimal $`A_\infty` algebra satisfies {lean}`𝒜.KillsUnitUpTo e 2`, since $`m_1 = 0`. -/
 theorem IsMinimal.killsUnitUpTo_two {𝒜 : AInfinityAlgebra R A} (h𝒜 : 𝒜.IsMinimal) (e : A) :
     𝒜.KillsUnitUpTo e 2 := by
   rintro ⟨kval, _⟩ hk2 hkle _ _
   obtain rfl : kval = 1 := by dsimp only at hk2 hkle; omega
   rw [taylor_of_tprod, h𝒜.m_one]
 
-/-- `𝒜.taylor` vanishes on pure tensor words of length `n` carrying `e` strictly before `r`. -/
+/-- {lean}`𝒜.taylor` vanishes on pure tensor words of length {lean}`n` carrying {lean}`e` strictly
+before {lean}`r`. -/
 def KillsUnitBeforeSlot (𝒜 : AInfinityAlgebra R A) (e : A) (n : ℕ) [NeZero n] (r : ℕ) : Prop :=
   ∀ (x : Fin n → A) (k : Fin n), k.val < r → x k = e →
     𝒜.taylor (of R A ⟨n, NeZero.pos n⟩ (PiTensorProduct.tprod R x)) = 0
 
-/-- Unfolding `KillsUnitBeforeSlot`. -/
+/-- Unfolding {name}`KillsUnitBeforeSlot`. -/
 theorem killsUnitBeforeSlot_iff {𝒜 : AInfinityAlgebra R A} {e : A} {n : ℕ} [NeZero n] {r : ℕ} :
     𝒜.KillsUnitBeforeSlot e n r ↔ ∀ (x : Fin n → A) (k : Fin n), k.val < r → x k = e →
       𝒜.taylor (of R A ⟨n, NeZero.pos n⟩ (PiTensorProduct.tprod R x)) = 0 := Iff.rfl
 
-/-- Vacuous base case `r = 0` of `KillsUnitBeforeSlot`. -/
+/-- Vacuous base case $`r = 0` of {name}`KillsUnitBeforeSlot`. -/
 theorem killsUnitBeforeSlot_zero (𝒜 : AInfinityAlgebra R A) (e : A) (n : ℕ) [NeZero n] :
     𝒜.KillsUnitBeforeSlot e n 0 := fun _ _ hk ↦ absurd hk (Nat.not_lt_zero _)
 
 /-! ### Cancellation of adjacent binary collapses around an interior unit -/
 
-/-- In a minimal `A∞` algebra with cohomological unit `e`, if an `(n + 1)`-tuple `x` of suspended
-degrees `𝒟` has `e` at an interior slot `p + 1 < n`, then the adjacent binary-collapse terms of the
-bar differential at positions `p` and `p + 1` cancel. -/
+/-- In a minimal $`A_\infty` algebra with cohomological unit {lean}`e`, if an $`(n + 1)`-tuple
+{lean}`x` of suspended degrees {lean}`𝒟` has {lean}`e` at an interior slot $`p + 1 < n`, then the
+adjacent binary-collapse terms of the bar differential at positions {lean}`p` and $`p + 1` cancel.
+-/
 theorem IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} (he : 𝒜.CohomologicalUnit e) {n p : ℕ} (hpn : p + 1 < n)
     {x : Fin (n + 1) → A} {𝒟 : Fin (n + 1) → ℤ}
@@ -129,10 +148,10 @@ theorem IsMinimal.negOnePowCast_smul_splice_two_add_succ_eq_zero {𝒜 : AInfini
   rw [hp_val, hsucc_val, splice_two_succ_eq_splice_two_pred R (Nat.succ_pos p) hpn x, splice_smul]
   simp [prefixSum_succ (by omega : p < n + 1), negOnePowCast_add, smul_smul]
 
-/-- In a minimal `A∞` algebra with cohomological unit `e`, if an `(n + 1)`-tuple `x` of suspended
-degrees `𝒟` has `e` at an interior slot `0 < i < n`, and an `R`-linear map `F` kills binary
-splices at positions `p < i - 1`, then the alternating prefix sum of `F` on binary collapses of `x`
-up to `i` vanishes. -/
+/-- In a minimal $`A_\infty` algebra with cohomological unit {lean}`e`, if an $`(n + 1)`-tuple
+{lean}`x` of suspended degrees {lean}`𝒟` has {lean}`e` at an interior slot $`0 < i < n`, and an
+{lean}`R`-linear map {lean}`F` kills binary splices at positions $`p < i - 1`, then the alternating
+prefix sum of {lean}`F` on binary collapses of {lean}`x` up to {lean}`i` vanishes. -/
 theorem IsMinimal.sum_negOnePowCast_smul_map_splice_two_eq_zero {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} (he : 𝒜.CohomologicalUnit e) {B : Type*} [AddCommMonoid B]
     [Module R B] (F : ReducedTensorWords R A →ₗ[R] B) {n i : ℕ} (hi0 : 0 < i) (hin : i < n)
@@ -154,7 +173,7 @@ theorem IsMinimal.sum_negOnePowCast_smul_map_splice_two_eq_zero {𝒜 : AInfinit
 
 /-! ### Stasheff identity on duplicated-unit words -/
 
-/-- Non-binary, non-`(m + 3)` collapses of `duplicateAt e j w` vanish. -/
+/-- Non-binary, non-$`(m + 3)` collapses of {lean}`duplicateAt e j w` vanish. -/
 private theorem taylor_splice_duplicateAt_eq_zero_of_ne {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} {m : ℕ} (hlow : 𝒜.KillsUnitUpTo e (m + 2)) (j : Fin (m + 3))
     (w : Fin (m + 3) → A) {p d : ℕ} (hd : d < m + 5) (hd2 : d ≠ 2) (hdm3 : d ≠ m + 3) :
@@ -194,7 +213,7 @@ private theorem taylor_splice_duplicateAt_eq_zero_of_ne {𝒜 : AInfinityAlgebra
     exact hlow ⟨m + 5 - d, by omega⟩ (by dsimp only; omega) (by dsimp only; omega) u
       ⟨r, hr.trans heY⟩
 
-/-- Length-`(m + 3)` collapses of `duplicateAt e j w` at `p = 0` and `p = 1`. -/
+/-- Length-$`(m + 3)` collapses of {lean}`duplicateAt e j w` at $`p = 0` and $`p = 1`. -/
 private theorem taylor_barDifferential_duplicateAt_m_add_three {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} (he : 𝒜.CohomologicalUnit e) {m : ℕ} (j : Fin (m + 3))
     (hIH : 𝒜.KillsUnitBeforeSlot e (m + 3) j.val) {w : Fin (m + 3) → A} (𝒟 : Fin (m + 3) → ℤ)
@@ -309,9 +328,10 @@ private theorem taylor_barDifferential_duplicateAt_row {𝒜 : AInfinityAlgebra 
     Finset.sum_ite_eq', Finset.mem_erase, Finset.mem_range]
   congr 1 <;> split_ifs <;> first | rfl | omega
 
-/-- **Reduced Stasheff identity on `duplicateAt e j w`**: under `KillsUnitUpTo 𝒜 e (m + 2)` and
-`KillsUnitBeforeSlot 𝒜 e (m + 3) j`, the Stasheff identity on `duplicateAt e j w` reduces to the
-initial `(m + 3)`-collapse plus the binary collapses from `j + 1` onward. -/
+/-- *Reduced Stasheff identity on {lean}`duplicateAt e j w`*: under
+{lean}`KillsUnitUpTo 𝒜 e (m + 2)` and {lean}`KillsUnitBeforeSlot 𝒜 e (m + 3) j`, the Stasheff
+identity on {lean}`duplicateAt e j w` reduces to the initial $`(m + 3)`-collapse plus the binary
+collapses from $`j + 1` onward. -/
 theorem IsMinimal.taylor_barDifferential_duplicateAt {𝒜 : AInfinityAlgebra R A} (h𝒜 : 𝒜.IsMinimal)
     {e : A} (he : 𝒜.CohomologicalUnit e) {m : ℕ} (hlow : 𝒜.KillsUnitUpTo e (m + 2))
     (j : Fin (m + 3)) (hIH : 𝒜.KillsUnitBeforeSlot e (m + 3) j.val) {w : Fin (m + 3) → A}
@@ -365,8 +385,9 @@ theorem IsMinimal.taylor_barDifferential_duplicateAt {𝒜 : AInfinityAlgebra R 
      rw [ite_eq_right hj0, ite_eq_right hj0] at hzero] <;>
     (refine Eq.trans ?_ hzero; abel)
 
-/-- Once `KillsUnitUpTo 𝒜 e (m + 2)` and `KillsUnitBeforeSlot 𝒜 e (m + 3) (m + 2)` hold on a
-minimal `A∞` algebra, the Stasheff identity forces vanishing when `e` sits at `Fin.last (m + 2)`. -/
+/-- Once {lean}`KillsUnitUpTo 𝒜 e (m + 2)` and {lean}`KillsUnitBeforeSlot 𝒜 e (m + 3) (m + 2)` hold
+on a minimal $`A_\infty` algebra, the Stasheff identity forces vanishing when {lean}`e` sits at
+{lean}`Fin.last (m + 2)`. -/
 theorem IsMinimal.taylor_of_tprod_last_eq_zero {𝒜 : AInfinityAlgebra R A} (h𝒜 : 𝒜.IsMinimal)
     {e : A} (he : 𝒜.CohomologicalUnit e) {m : ℕ} (hlow : 𝒜.KillsUnitUpTo e (m + 2))
     (hIH : 𝒜.KillsUnitBeforeSlot e (m + 3) (m + 2)) (x : Fin (m + 3) → A)

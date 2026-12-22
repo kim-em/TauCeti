@@ -6,21 +6,28 @@ Authors: The Tau Ceti contributors, Wentao Li
 module
 
 public import Mathlib.Algebra.Homology.Bifunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of bifunctor totalizations
 
 Basic functoriality and zero-preservation laws for Mathlib's bifunctor totalization
-`HomologicalComplex.mapBifunctorMap` and `CategoryTheory.Functor.map₂HomologicalComplex`.
+{name}`HomologicalComplex.mapBifunctorMap` and
+{name}`CategoryTheory.Functor.map₂HomologicalComplex`.
 
 Fixing a left complex needs totalizations only for that complex and the right arguments.
-`CategoryTheory.Functor.mapBifunctorLeft` and `CategoryTheory.Functor.mapBifunctorLeftMap` package
-this fixed-left functoriality using Mathlib's pairwise totalization. When all totalizations exist,
-`mapBifunctorLeft` agrees with the left component of Mathlib's totalized bifunctor
-`map₂HomologicalComplex`, which preserves zero morphisms in both variables.
+{forward}`CategoryTheory.Functor.mapBifunctorLeft` and
+{forward}`CategoryTheory.Functor.mapBifunctorLeftMap` package this fixed-left functoriality using
+Mathlib's pairwise totalization. When all totalizations exist,
+{forward (full := CategoryTheory.Functor.mapBifunctorLeft)}`mapBifunctorLeft` agrees with the left
+component of Mathlib's totalized bifunctor
+{name (full := CategoryTheory.Functor.map₂HomologicalComplex)}`map₂HomologicalComplex`, which
+preserves zero morphisms in both variables.
 
 All constructions use Joël Riou's Mathlib bifunctor totalization in
-`Mathlib.Algebra.Homology.Bifunctor` and `Mathlib.Algebra.Homology.TotalComplex`.
+{module}`Mathlib.Algebra.Homology.Bifunctor` and {module}`Mathlib.Algebra.Homology.TotalComplex`.
 -/
 
 public section
@@ -36,7 +43,7 @@ namespace HomologicalComplex
 
 variable {c₂ : ComplexShape I₂} (c : ComplexShape J) [DecidableEq J] [TotalComplexShape c₁ c₂ c]
 
-/-- `mapBifunctorMap` sends the pair of identities to the identity. -/
+/-- {name}`mapBifunctorMap` sends the pair of identities to the identity. -/
 @[simp]
 lemma mapBifunctorMap_id (K₁ : HomologicalComplex C₁ c₁) (K₂ : HomologicalComplex C₂ c₂)
     [HasMapBifunctor K₁ K₂ F c] :
@@ -44,7 +51,7 @@ lemma mapBifunctorMap_id (K₁ : HomologicalComplex C₁ c₁) (K₂ : Homologic
   ext
   simp
 
-/-- `mapBifunctorMap` is compatible with composition in both variables simultaneously. -/
+/-- {name}`mapBifunctorMap` is compatible with composition in both variables simultaneously. -/
 @[reassoc]
 lemma mapBifunctorMap_comp {K₁ L₁ M₁ : HomologicalComplex C₁ c₁}
     {K₂ L₂ M₂ : HomologicalComplex C₂ c₂} [HasMapBifunctor K₁ K₂ F c]
@@ -167,8 +174,10 @@ variable [∀ (K : HomologicalComplex C₁ c₁) (N : HomologicalComplex C₂ c�
 theorem mapBifunctorLeft_eq_map₂HomologicalComplex_obj (K : HomologicalComplex C₁ c₁) :
     F.mapBifunctorLeft c₂ c K = (F.map₂HomologicalComplex c₁ c₂ c).obj K := (rfl)
 
-/-- The full totalized bifunctor preserves zero morphisms in its left argument.
-In particular this supplies zero preservation for `F.map₂CochainComplex`. -/
+/-- The full totalized bifunctor preserves zero morphisms in its left argument. In particular this
+supplies zero preservation for
+{name (scope := "Mathlib.Algebra.Homology.Bifunctor")}`CategoryTheory.Functor.map₂CochainComplex` of
+$`F`. -/
 instance map₂HomologicalComplex_preservesZeroMorphisms :
     (F.map₂HomologicalComplex c₁ c₂ c).PreservesZeroMorphisms where
   map_zero K L := by
@@ -176,8 +185,9 @@ instance map₂HomologicalComplex_preservesZeroMorphisms :
     simp
 
 /-- The full totalized bifunctor preserves zero morphisms in its right argument.
-In particular this supplies zero preservation for `F.map₂CochainComplex.obj K` and
-`(F.map₂HomologicalComplex c₁ c₂ c).flip`. -/
+In particular this supplies zero preservation for the component at a complex $`K` of
+{name}`CategoryTheory.Functor.map₂CochainComplex` of $`F`, and for
+{lean}`(F.map₂HomologicalComplex c₁ c₂ c).flip`. -/
 instance map₂HomologicalComplex_obj_preservesZeroMorphisms (K : HomologicalComplex C₁ c₁) :
     ((F.map₂HomologicalComplex c₁ c₂ c).obj K).PreservesZeroMorphisms where
   map_zero N N' := by simp

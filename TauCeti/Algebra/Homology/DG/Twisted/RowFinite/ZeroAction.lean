@@ -8,69 +8,77 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Coefficients
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes whose cocycle acts by zero on the coefficients
 
-Let `m` be a row-finite twisting cocycle on generators `P` graded by `ind`, with values in a
-differential graded algebra `A`, and let `M` be a DG right module over `A` on which every entry
-`m x y` acts by zero. Then the twisting part `(-1)^|α| ∑_y α · m x y` of the twisted differential
-vanishes, and the twisted complex `M ⊗ ⟨P⟩` is the direct sum over the generators of copies of
-`M` with the differential `dM`
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_eq_mapRange_of_forall_op_smul_eq_zero`):
-in total degree `n`, the component of a generator `x` lies in `M` in degree `n + ind x`.
+Let $`m` be a row-finite twisting cocycle on generators $`P` graded by $`\operatorname{ind}`, with
+values in a differential graded algebra $`A`, and let $`M` be a DG right module over $`A` on which
+every entry $`m(x, y)` acts by zero. Then the twisting part
+$`(-1)^{|\alpha|} \sum_y \alpha \cdot m(x, y)` of the twisted differential vanishes, and the twisted
+complex $`M \otimes \langle P\rangle` is the direct sum over the generators of copies of $`M` with
+the differential $`dM`
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_eq_mapRange_of_forall_op_smul_eq_zero`):
+in total degree $`n`, the component of a generator $`x` lies in $`M` in degree
+$`n + \operatorname{ind}(x)`.
 
 For finitely many generators its cohomology is therefore the product over the generators of the
-cohomology of `M`, shifted by the indices
-(`TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero`):
+cohomology of $`M`, shifted by the indices
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero`):
 
-`Hⁿ(M ⊗ ⟨P⟩) ≅ ∏_x H^{n + ind x}(M)`.
+$`H^n(M \otimes \langle P\rangle) \cong \prod_x H^{n + \operatorname{ind}(x)}(M)`.
 
-This happens whenever `M` is acted on through an augmentation and the entries of `m` lie in the
-augmentation ideal, as for coefficients with the trivial action, or for coefficients concentrated
-in one degree and entries of nonzero degree. In homological terms, the twisted homology is then
-the homology of the classical complex of the generators with zero differential, tensored with the
-homology of the coefficients: the twisting cocycle is invisible. For a cell structure with one
-cell in each of the degrees `0` and `n` and the chains on the loop space as coefficients, this
-gives `H_*(Sⁿ) ⊗ H_*(ΩSⁿ)` in place of the homology of the path space, which is that of a point.
+This happens whenever $`M` is acted on through an augmentation and the entries of $`m` lie in the
+augmentation ideal, as for coefficients with the trivial action, or for coefficients concentrated in
+one degree and entries of nonzero degree. In homological terms, the twisted homology is then the
+homology of the classical complex of the generators with zero differential, tensored with the
+homology of the coefficients: the twisting cocycle is invisible. For a cell structure with one cell
+in each of the degrees $`0` and $`n` and the chains on the loop space as coefficients, this gives
+$`H_*(S^n) \otimes H_*(\Omega S^n)` in place of the homology of the path space, which is that of a
+point.
 
 The chain maps evaluating a coefficient vector at a generator
-(`TauCeti.RowFiniteTwistingCocycle.coefficientEval`) and inserting a coefficient at a generator
-(`TauCeti.RowFiniteTwistingCocycle.coefficientSingle`) exhibit the twisted complex as a biproduct
-(`TauCeti.RowFiniteTwistingCocycle.coefficientBicone`, a bilimit by
-`TauCeti.RowFiniteTwistingCocycle.isBilimitCoefficientBicone`), which the additive cohomology
-functor preserves. On a single generator `x` the biproduct has one summand, and the evaluation
-and the insertion at `x` are inverse isomorphisms between the twisted complex and the coefficient
-complex shifted by `ind x`
-(`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexIsoOfUnique`). The graded pieces of
-the index filtration split likewise, over the generators of a single index
-(`TauCeti.indexGradedPieceHomologyIso`, `TauCeti.rowFiniteIndexGradedPieceHomologyIso`); here the
-generators have arbitrary indices and the whole twisted complex splits, because the cocycle acts
-by zero.
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientEval`) and inserting a coefficient at a
+generator ({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientSingle`) exhibit the twisted
+complex as a biproduct ({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientBicone`, a bilimit by
+{forward}`TauCeti.RowFiniteTwistingCocycle.isBilimitCoefficientBicone`), which the additive
+cohomology functor preserves. On a single generator $`x` the biproduct has one summand, and the
+evaluation and the insertion at $`x` are inverse isomorphisms between the twisted complex and the
+coefficient complex shifted by $`\operatorname{ind}(x)`
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexIsoOfUnique`). The graded
+pieces of the index filtration split likewise, over the generators of a single index
+({name}`TauCeti.indexGradedPieceHomologyIso`,
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.Splitting")}`TauCeti.rowFiniteIndexGradedPieceHomologyIso`);
+here the generators have arbitrary indices and the whole twisted complex splits, because the cocycle
+acts by zero.
 
 ## Main definitions
 
-* `TauCeti.RowFiniteTwistingCocycle.coefficientEval`: the evaluation at a generator, a morphism of
-  complexes to `TauCeti.shiftedModuleComplex hM (ind x)`.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientSingle`: the insertion at a generator.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientBicone`: the twisted complex as the biproduct of
-  the shifted coefficients.
-* `TauCeti.RowFiniteTwistingCocycle.isBilimitCoefficientBicone`: this bicone is a bilimit.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexIsoOfUnique`: on a single generator,
-  the twisted complex is the shifted coefficient complex.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientHomologyIsoOfForallOpSmulEqZero`: the cohomology of
-  the twisted complex is the product of the shifted cohomologies of the coefficients.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero`: the same, with
-  values in the intrinsic cohomology `H^{n + ind x}(M)`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientEval`: the evaluation at a generator, a
+  morphism of complexes to the coefficient complex shifted by $`\operatorname{ind}(x)`
+  ({name}`TauCeti.shiftedModuleComplex`).
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientSingle`: the insertion at a generator.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientBicone`: the twisted complex as the
+  biproduct of the shifted coefficients.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.isBilimitCoefficientBicone`: this bicone is a bilimit.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexIsoOfUnique`: on a single
+  generator, the twisted complex is the shifted coefficient complex.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientHomologyIsoOfForallOpSmulEqZero`: the
+  cohomology of the twisted complex is the product of the shifted cohomologies of the coefficients.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero`: the
+  same, with values in the intrinsic cohomology $`H^{n + \operatorname{ind}(x)}(M)`.
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_eq_mapRange_of_forall_op_smul_eq_zero`:
-  the twisted differential is `dM` on every coefficient.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero_apply`: the
-  component at `x` of a class is the class of its evaluation at `x`.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero_symm_apply`: a
-  family of classes comes from the sum of their insertions.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_eq_mapRange_of_forall_op_smul_eq_zero`:
+  the twisted differential is $`dM` on every coefficient.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero_apply`:
+  the component at $`x` of a class is the class of its evaluation at $`x`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientHomologyEquivOfForallOpSmulEqZero_symm_apply`:
+  a family of classes comes from the sum of their insertions.
 
 ## References
 
@@ -110,7 +118,7 @@ variable {m} (hm : ∀ x y (α : M), op (m.m x y) • α = 0)
 include hm
 
 /-- If the entries of the cocycle act by zero on the coefficients, the twisted differential of an
-elementary vector `α x` is `(dM α) x`. -/
+elementary vector $`\alpha x` is $`(\operatorname{dM}(\alpha))(x)`. -/
 theorem coefficientDifferential_single_of_forall_op_smul_eq_zero (x : P) (α : M) :
     m.coefficientDifferential hM (Finsupp.single x α) = Finsupp.single x (dM α) := by
   classical
@@ -122,7 +130,7 @@ theorem coefficientDifferential_single_of_forall_op_smul_eq_zero (x : P) (α : M
   | add α β hα hβ =>
     rw [Finsupp.single_add, map_add, hα, hβ, map_add, Finsupp.single_add]
 
-/-- **The twisted differential of a cocycle acting by zero** is the differential of the
+/-- *The twisted differential of a cocycle acting by zero* is the differential of the
 coefficients, applied to every coefficient. -/
 theorem coefficientDifferential_eq_mapRange_of_forall_op_smul_eq_zero :
     m.coefficientDifferential hM = Finsupp.mapRange.linearMap dM :=
@@ -136,8 +144,8 @@ end Differential
 
 section EvalSingle
 
-/-- The evaluation at a generator `x`, from the degree-`n` term of the twisted complex to
-`ℳ (n + ind x)`. -/
+/-- The evaluation at a generator {lean}`x`, from the degree-{lean}`n` term of the twisted complex
+to {lean}`ℳ (n + ind x)`. -/
 private def coefficientEvalX (x : P) (n : ℤ) :
     (m.coefficientCochainComplex hM).X n →ₗ[R]
       (shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x)).X n :=
@@ -146,7 +154,7 @@ private def coefficientEvalX (x : P) (n : ℤ) :
         (ℳ (n + ind x)) fun f ↦ (mem_rowFiniteTotalGrading_iff _ _).1 f.property x) ∘ₗ
     (m.coefficientCochainComplexXEquiv hM n).toLinearMap
 
-/-- `coefficientEvalX` evaluates the coefficient vector at `x`. -/
+/-- {name}`coefficientEvalX` evaluates the coefficient vector at {lean}`x`. -/
 private theorem shiftedModuleComplexXEquiv_coefficientEvalX (x : P) (n : ℤ)
     (f : (m.coefficientCochainComplex hM).X n) :
     (shiftedModuleComplexXEquiv hM (ind x) n (m.coefficientEvalX hM x n f) : M) =
@@ -155,8 +163,8 @@ private theorem shiftedModuleComplexXEquiv_coefficientEvalX (x : P) (n : ℤ)
     LinearEquiv.apply_symm_apply]
   exact LinearMap.codRestrict_apply _ _ _
 
-/-- The insertion at a generator `x`, from `ℳ (n + ind x)` to the degree-`n` term of the twisted
-complex. -/
+/-- The insertion at a generator {lean}`x`, from {lean}`ℳ (n + ind x)` to the degree-{lean}`n` term
+of the twisted complex. -/
 private def coefficientSingleX (x : P) (n : ℤ) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x)).X n →ₗ[R]
       (m.coefficientCochainComplex hM).X n :=
@@ -170,7 +178,7 @@ private def coefficientSingleX (x : P) (n : ℤ) :
         · simp [hy]) ∘ₗ
     (shiftedModuleComplexXEquiv hM (ind x) n).toLinearMap
 
-/-- `coefficientSingleX` inserts an element at `x`. -/
+/-- {name}`coefficientSingleX` inserts an element at {lean}`x`. -/
 private theorem coefficientCochainComplexXEquiv_coefficientSingleX (x : P) (n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x)).X n) :
     (m.coefficientCochainComplexXEquiv hM n (m.coefficientSingleX hM x n α) : P →₀ M) =
@@ -182,8 +190,8 @@ private theorem coefficientCochainComplexXEquiv_coefficientSingleX (x : P) (n : 
 
 variable {m} (hm : ∀ x y (α : M), op (m.m x y) • α = 0)
 
-/-- **The evaluation at a generator** `x`, as a morphism of complexes from the twisted complex of a
-cocycle acting by zero to `TauCeti.shiftedModuleComplex hM (ind x)`. -/
+/-- *The evaluation at a generator* {lean}`x`, as a morphism of complexes from the twisted complex
+of a cocycle acting by zero to {lean}`TauCeti.shiftedModuleComplex hM (ind x)`. -/
 def coefficientEval (x : P) :
     m.coefficientCochainComplex hM ⟶ shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x) where
   f n := ModuleCat.ofHom (m.coefficientEvalX hM x n)
@@ -197,7 +205,7 @@ def coefficientEval (x : P) :
       coefficientDifferential_eq_mapRange_of_forall_op_smul_eq_zero hM hm,
       Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply]
 
-/-- `coefficientEval` evaluates the coefficient vector at `x`. -/
+/-- {name}`coefficientEval` evaluates the coefficient vector at {lean}`x`. -/
 @[simp]
 theorem shiftedModuleComplexXEquiv_coefficientEval_f (x : P) (n : ℤ)
     (f : (m.coefficientCochainComplex hM).X n) :
@@ -205,8 +213,9 @@ theorem shiftedModuleComplexXEquiv_coefficientEval_f (x : P) (n : ℤ)
       (m.coefficientCochainComplexXEquiv hM n f : P →₀ M) x :=
   m.shiftedModuleComplexXEquiv_coefficientEvalX hM x n f
 
-/-- **The insertion at a generator** `x`, as a morphism of complexes from
-`TauCeti.shiftedModuleComplex hM (ind x)` to the twisted complex of a cocycle acting by zero. -/
+/-- *The insertion at a generator* {lean}`x`, as a morphism of complexes from
+{lean}`TauCeti.shiftedModuleComplex hM (ind x)` to the twisted complex of a cocycle acting by zero.
+-/
 def coefficientSingle (x : P) :
     shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x) ⟶ m.coefficientCochainComplex hM where
   f n := ModuleCat.ofHom (m.coefficientSingleX hM x n)
@@ -219,7 +228,7 @@ def coefficientSingle (x : P) :
       coefficientCochainComplexXEquiv_coefficientSingleX, shiftedModuleComplexXEquiv_d,
       coefficientDifferential_single_of_forall_op_smul_eq_zero hM hm]
 
-/-- `coefficientSingle` inserts an element at `x`. -/
+/-- {name}`coefficientSingle` inserts an element at {lean}`x`. -/
 @[simp]
 theorem coefficientCochainComplexXEquiv_coefficientSingle_f (x : P) (n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x)).X n) :
@@ -227,7 +236,7 @@ theorem coefficientCochainComplexXEquiv_coefficientSingle_f (x : P) (n : ℤ)
         P →₀ M) = Finsupp.single x (shiftedModuleComplexXEquiv hM (ind x) n α : M) :=
   m.coefficientCochainComplexXEquiv_coefficientSingleX hM x n α
 
-/-- Inserting at `x` and evaluating at `x` is the identity. -/
+/-- Inserting at {lean}`x` and evaluating at {lean}`x` is the identity. -/
 @[reassoc (attr := simp)]
 theorem coefficientSingle_comp_eval_self (x : P) :
     coefficientSingle hM hm x ≫ coefficientEval hM hm x = 𝟙 _ := by
@@ -235,7 +244,7 @@ theorem coefficientSingle_comp_eval_self (x : P) :
     (shiftedModuleComplexXEquiv hM (ind x) n).injective (Subtype.ext ?_))
   simp
 
-/-- Inserting at `x` and evaluating at another generator `y` is zero. -/
+/-- Inserting at {lean}`x` and evaluating at another generator {lean}`y` is zero. -/
 theorem coefficientSingle_comp_eval_of_ne {x y : P} (hxy : x ≠ y) :
     coefficientSingle hM hm x ≫ coefficientEval hM hm y = 0 := by
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ModuleCat.hom_ext (LinearMap.ext fun α ↦
@@ -253,9 +262,9 @@ theorem sum_coefficientEval_comp_single [Fintype P] :
   ext y
   simp [HomologicalComplex.sum_f]
 
-/-- **The twisted complex on a single generator.** When there is exactly one generator `x`, the
-twisted complex of a cocycle acting by zero is the coefficient complex shifted by `ind x`: the
-evaluation and the insertion at `x` are mutually inverse. -/
+/-- *The twisted complex on a single generator.* When there is exactly one generator $`x`, the
+twisted complex of a cocycle acting by zero is the coefficient complex shifted by
+$`\operatorname{ind}(x)`: the evaluation and the insertion at $`x` are mutually inverse. -/
 def coefficientCochainComplexIsoOfUnique [Unique P] :
     m.coefficientCochainComplex hM ≅
       shiftedModuleComplex.{uR, uA, uM, uP} hM (ind default) where
@@ -291,8 +300,8 @@ include hm
 
 omit [Fintype P] in
 /-- The twisted complex of a cocycle acting by zero as a biproduct of the complexes
-`TauCeti.shiftedModuleComplex hM (ind x)`, with the evaluations as projections and the insertions
-as inclusions. -/
+{name}`TauCeti.shiftedModuleComplex` applied to $`hM` and $`\operatorname{ind}(x)`, with the
+evaluations as projections and the insertions as inclusions. -/
 @[expose, simps]
 def coefficientBicone :
     Bicone fun x : P ↦ shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x) where
@@ -305,14 +314,14 @@ def coefficientBicone :
       exact coefficientSingle_comp_eval_self hM hm x
     · exact coefficientSingle_comp_eval_of_ne hM hm hxy
 
-/-- `TauCeti.RowFiniteTwistingCocycle.coefficientBicone` is a biproduct of complexes: evaluating
-and inserting at all generators sums to the identity. -/
+/-- {name}`TauCeti.RowFiniteTwistingCocycle.coefficientBicone` is a biproduct of complexes:
+evaluating and inserting at all generators sums to the identity. -/
 def isBilimitCoefficientBicone : (coefficientBicone hM hm).IsBilimit :=
   isBilimitOfTotal _ (sum_coefficientEval_comp_single hM hm)
 
-/-- The image of `TauCeti.RowFiniteTwistingCocycle.coefficientBicone` in cohomology of degree `n`
-is a biproduct: the cohomology functor is additive, and evaluating and inserting at all generators
-sums to the identity. -/
+/-- The image of {name}`TauCeti.RowFiniteTwistingCocycle.coefficientBicone` in cohomology of degree
+{lean}`n` is a biproduct: the cohomology functor is additive, and evaluating and inserting at all
+generators sums to the identity. -/
 def isBilimitHomologyMapCoefficientBicone (n : ℤ) :
     ((HomologicalComplex.homologyFunctor (ModuleCat.{max uP uM} R) (ComplexShape.up ℤ) n).mapBicone
       (coefficientBicone hM hm)).IsBilimit :=
@@ -322,25 +331,25 @@ def isBilimitHomologyMapCoefficientBicone (n : ℤ) :
     rw [sum_coefficientEval_comp_single, CategoryTheory.Functor.map_id] at key
     exact (Finset.sum_congr rfl fun x _ ↦ (Functor.map_comp _ _ _).symm).trans key.symm
 
-/-- **The cohomology of a twisted complex whose cocycle acts by zero**: in total degree `n` it is
-the product over the generators `x` of the cohomology of `shiftedModuleComplex hM (ind x)` in
-degree `n`, that is of the coefficients in degree `n + ind x`, through the evaluations and
-insertions at the generators. -/
+/-- *The cohomology of a twisted complex whose cocycle acts by zero*: in total degree {lean}`n` it
+is the product over the generators $`x` of the cohomology of {name}`shiftedModuleComplex` applied to
+{lean}`hM` and $`\operatorname{ind}(x)` in degree {lean}`n`, that is of the coefficients in degree
+$`n + \operatorname{ind}(x)`, through the evaluations and insertions at the generators. -/
 def coefficientHomologyIsoOfForallOpSmulEqZero (n : ℤ) :
     (m.coefficientCochainComplex hM).homology n ≅
       ∏ᶜ fun x : P ↦ (shiftedModuleComplex.{uR, uA, uM, uP} hM (ind x)).homology n :=
   (isBilimitHomologyMapCoefficientBicone hM hm n).isLimit.conePointUniqueUpToIso
     (limit.isLimit _)
 
-/-- The component at a generator `x` of `coefficientHomologyIsoOfForallOpSmulEqZero` is the map in
-cohomology of the evaluation at `x`. -/
+/-- The component at a generator {lean}`x` of {name}`coefficientHomologyIsoOfForallOpSmulEqZero` is
+the map in cohomology of the evaluation at {lean}`x`. -/
 @[reassoc (attr := simp)]
 theorem coefficientHomologyIsoOfForallOpSmulEqZero_hom_π (n : ℤ) (x : P) :
     (coefficientHomologyIsoOfForallOpSmulEqZero hM hm n).hom ≫ Pi.π _ x =
       HomologicalComplex.homologyMap (coefficientEval hM hm x) n :=
   IsLimit.conePointUniqueUpToIso_hom_comp _ _ (Discrete.mk x)
 
-/-- The inverse of `coefficientHomologyIsoOfForallOpSmulEqZero` is the sum of the maps in
+/-- The inverse of {name}`coefficientHomologyIsoOfForallOpSmulEqZero` is the sum of the maps in
 cohomology of the insertions at the generators. -/
 theorem coefficientHomologyIsoOfForallOpSmulEqZero_inv (n : ℤ) :
     (coefficientHomologyIsoOfForallOpSmulEqZero hM hm n).inv = ∑ x : P,
@@ -350,16 +359,17 @@ theorem coefficientHomologyIsoOfForallOpSmulEqZero_inv (n : ℤ) :
   simp_rw [coefficientHomologyIsoOfForallOpSmulEqZero_hom_π_assoc]
   exact (IsBilimit.total (isBilimitHomologyMapCoefficientBicone hM hm n)).symm
 
-/-- **The cohomology of a twisted complex whose cocycle acts by zero**, read in the cohomology of
-the coefficients: `Hⁿ(M ⊗ ⟨P⟩) ≅ ∏_x H^{n + ind x}(M)`. -/
+/-- *The cohomology of a twisted complex whose cocycle acts by zero*, read in the cohomology of the
+coefficients: $`H^n(M \otimes \langle P\rangle) \cong \prod_x H^{n + \operatorname{ind}(x)}(M)`. -/
 def coefficientHomologyEquivOfForallOpSmulEqZero (n : ℤ) :
     (m.coefficientCochainComplex hM).homology n ≃ₗ[R]
       ((x : P) → hM.cohomologyGrading (n + ind x)) :=
   (coefficientHomologyIsoOfForallOpSmulEqZero hM hm n ≪≫ ModuleCat.piIsoPi _).toLinearEquiv ≪≫ₗ
     LinearEquiv.piCongrRight fun x ↦ shiftedModuleComplexHomologyEquiv hM (ind x) n
 
-/-- The component at a generator `x` of `coefficientHomologyEquivOfForallOpSmulEqZero` of a class
-is the class in `H^{n + ind x}(M)` of its image under the evaluation at `x`. -/
+/-- The component at a generator {lean}`x` of {name}`coefficientHomologyEquivOfForallOpSmulEqZero`
+of a class is the class in $`H^{n + \operatorname{ind}(x)}(M)` of its image under the evaluation at
+{lean}`x`. -/
 @[simp]
 theorem coefficientHomologyEquivOfForallOpSmulEqZero_apply (n : ℤ)
     (c : (m.coefficientCochainComplex hM).homology n) (x : P) :
@@ -372,8 +382,9 @@ theorem coefficientHomologyEquivOfForallOpSmulEqZero_apply (n : ℤ)
     ModuleCat.piIsoPi_hom_ker_subtype_apply, ← ConcreteCategory.comp_apply]
   simp
 
-/-- The inverse of `coefficientHomologyEquivOfForallOpSmulEqZero` sends a family of classes in
-`H^{n + ind x}(M)` to the sum of their images under the insertions at the generators `x`. -/
+/-- The inverse of {name}`coefficientHomologyEquivOfForallOpSmulEqZero` sends a family of classes in
+$`H^{n + \operatorname{ind}(x)}(M)` to the sum of their images under the insertions at the
+generators $`x`. -/
 theorem coefficientHomologyEquivOfForallOpSmulEqZero_symm_apply (n : ℤ)
     (v : (x : P) → hM.cohomologyGrading (n + ind x)) :
     (coefficientHomologyEquivOfForallOpSmulEqZero hM hm n).symm v =

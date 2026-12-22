@@ -9,10 +9,12 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Associator
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Unit
 
+set_option doc.verso true
+
 /-!
 # The monoidal category of DG bimodules
 
-DG bimodules over a fixed DG algebra form an `R`-linear monoidal category under ordinary
+DG bimodules over a fixed DG algebra form an $`R`-linear monoidal category under ordinary
 balanced tensor product. The unit is the universe-lifted regular bimodule. The associator
 and unitors are the existing DG bimodule isomorphisms, so their grading and differential
 compatibility are retained. The triangle identity is the balancing relation.
@@ -25,8 +27,8 @@ bimodules and the algebra are taken in the same universe.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4.
+* B. Keller, _Deriving DG categories_, Section 6.1.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4.
 -/
 
 public section

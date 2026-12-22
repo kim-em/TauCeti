@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.Algebra.Category.ModuleCat.FiniteLength.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform Ext bounds from simple modules
 
@@ -21,7 +23,7 @@ pointwise eventual vanishing, and requires no finiteness of the Ext groups thems
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7 and Chapter 4.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7 and Chapter 4.
 -/
 
 public section

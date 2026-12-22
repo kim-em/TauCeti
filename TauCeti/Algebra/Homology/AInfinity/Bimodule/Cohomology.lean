@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Taylor
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.Algebra.Homology.SquareZero
 
+set_option doc.verso true
+
 /-!
 # Unary cohomology of A-infinity bimodules
 
@@ -19,13 +21,13 @@ quasi-isomorphisms, independently of the higher operations.
 
 We identify the restriction of the bar differential to the two empty words with this
 unary differential, and assemble the underlying cochain complex. Total cohomology uses
-`LinearMap.homology`, including its quotient, representative and descent API, rather than
+{name}`LinearMap.homology`, including its quotient, representative and descent API, rather than
 a second implementation of cycles modulo boundaries.
 
 ## References
 
-* V. Lyubashenko and O. Manzyuk, *A-infinity-bimodules and Serre A-infinity-functors*.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 4--5.
+* V. Lyubashenko and O. Manzyuk, _A-infinity-bimodules and Serre A-infinity-functors_.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 4--5.
 -/
 
 public section
@@ -96,7 +98,7 @@ abbrev cochainComplex (MM : AInfinityBimodule AA BB M) : CochainComplex (ModuleC
     fun _ x ↦ LinearMap.congr_fun MM.differential_comp_self_eq_zero x
 
 /-- Total unary cohomology: the kernel of the unary differential modulo its image.
-Use `LinearMap.homologyπ` for classes of cycles. -/
+Use {name}`LinearMap.homologyπ` for classes of cycles. -/
 abbrev Cohomology (MM : AInfinityBimodule AA BB M) :=
   MM.differential.homology MM.differential_comp_self_eq_zero
 

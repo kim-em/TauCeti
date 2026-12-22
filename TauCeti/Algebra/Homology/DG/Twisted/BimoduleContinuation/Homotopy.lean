@@ -8,74 +8,92 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.BimoduleContinuation.Comp
 
 import TauCeti.Algebra.BigOperators.Finset.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrized cocycles through a bimodule and the chain homotopy between continuation maps
 
-Let `mP` be a twisting cocycle on `(P, ind)` over a differential graded algebra `(𝒜, dA)`, `mQ` a
-twisting cocycle on `(Q, indQ)` over `(ℬ, dB)`, and `N` a DG `(𝒜, ℬ)`-bimodule. A **parametrized
-cocycle through `N`** between two continuation cocycles `ν₀ ν₁` through `N` from `mP` to `mQ`
-(`TauCeti.BimoduleContinuationCocycle`) is a matrix `h x y ∈ N` of degree `indQ y - ind x - 1` with
+Let $`\mathit{mP}` be a twisting cocycle on $`(P, \operatorname{ind})` over a differential graded
+algebra $`(\mathcal{A}, \mathit{dA})`, $`\mathit{mQ}` a twisting cocycle on
+$`(Q, \operatorname{indQ})` over $`(\mathcal{B}, \mathit{dB})`, and $`N` a DG
+$`(\mathcal{A}, \mathcal{B})`-bimodule. A *parametrized cocycle through $`N`* between two
+continuation cocycles $`\nu_0 \nu_1` through $`N` from $`\mathit{mP}` to $`\mathit{mQ}`
+({name}`TauCeti.BimoduleContinuationCocycle`) is a matrix $`h x y \in N` of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1` with
 
-`dN (h x y) = ν₁ x y - ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • mP x z • h z y
-  + Σ_z (-1) ^ (ind x - indQ z) • h x z • mQ z y`,
+$`\mathit{dN}(h(x, y)) = \nu_1(x, y) - \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \cdot \mathit{mP}(x, z) \cdot h(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \cdot h(x, z) \cdot \mathit{mQ}(z, y)`,
 
-the parametrized equation of `TauCeti.ParametrizedCocycle` (the source's Definition 1.11) with the
-products replaced by the two actions on `N`. For `𝒜 = ℬ = N` it is a parametrized cocycle.
+the parametrized equation of {name}`TauCeti.ParametrizedCocycle` (the source's Definition 1.11) with
+the products replaced by the two actions on $`N`. For $`\mathcal{A} = \mathcal{B} = N` it is a
+parametrized cocycle.
 
-For a DG right module `ℳ` over `𝒜`, such a matrix induces the map
+For a DG right module $`\mathcal{M}` over $`\mathcal{A}`, such a matrix induces the map
 
-`𝔥 : ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩`, `𝔥 (α ⊗ x) = (-1) ^ |α| Σ_y (α ⊗ h x y) ⊗ y`
+$`\mathfrak{h} : \mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`,
+$`\mathfrak{h}(\alpha \otimes x) = (-1)^{|\alpha|} \sum_y (\alpha \otimes h(x, y)) \otimes y`
 
-(`TauCeti.bimoduleHomotopyMap`), which lowers the total degree by one and is a chain homotopy
-between the two continuation maps `Ψ⁰` and `Ψ¹` (`TauCeti.bimoduleContinuationMap`):
-`Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺` (`TauCeti.bimoduleHomotopyMap_twistedDifferential`). Bundled, a
-parametrized cocycle through `N` is a homotopy between the morphisms of twisted complexes of `ν₁`
-and `ν₀` (`TauCeti.BimoduleParametrizedCocycle.homotopy`), so homotopic continuation cocycles
-through `N` induce the same map in cohomology
-(`TauCeti.BimoduleParametrizedCocycle.homologyMap_continuationHom_eq`).
+({forward}`TauCeti.bimoduleHomotopyMap`), which lowers the total degree by one and is a chain
+homotopy between the two continuation maps $`\Psi^0` and $`\Psi^1`
+({name}`TauCeti.bimoduleContinuationMap`):
+$`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+`
+({forward}`TauCeti.bimoduleHomotopyMap_twistedDifferential`). Bundled, a parametrized cocycle
+through $`N` is a homotopy between the morphisms of twisted complexes of $`\nu_1` and $`\nu_0`
+({forward}`TauCeti.BimoduleParametrizedCocycle.homotopy`), so homotopic continuation cocycles
+through $`N` induce the same map in cohomology
+({forward}`TauCeti.BimoduleParametrizedCocycle.homologyMap_continuationHom_eq`).
 
-Parametrized cocycles through `N` reverse and compose, so being joined by one is an equivalence
-relation on continuation cocycles through `N`. They can be pushed along morphisms of DG bimodules
-(`TauCeti.BimoduleParametrizedCocycle.map`), compatibly with
-`TauCeti.BimoduleContinuationCocycle.map`, and they compose on either side with continuation
-cocycles through bimodules, compatibly with `TauCeti.BimoduleContinuationCocycle.comp`: a
-parametrized cocycle `η` from `ν₀` to `ν₁` and a continuation cocycle `μ` give the parametrized
-cocycles `Σ_z h x z ⊗ μ z y` from `ν₀.comp μ` to `ν₁.comp μ`
-(`TauCeti.BimoduleParametrizedCocycle.compRight`) and `Σ_z (-1) ^ (ind z - indT x) • μ x z ⊗ h z y`
-from `μ.comp ν₀` to `μ.comp ν₁` (`TauCeti.BimoduleParametrizedCocycle.compLeft`), the bimodule forms
-of `TauCeti.ParametrizedCocycle.compRight` and `TauCeti.ParametrizedCocycle.compLeft`.
+Parametrized cocycles through $`N` reverse and compose, so being joined by one is an equivalence
+relation on continuation cocycles through $`N`. They can be pushed along morphisms of DG bimodules
+({forward}`TauCeti.BimoduleParametrizedCocycle.map`), compatibly with
+{name}`TauCeti.BimoduleContinuationCocycle.map`, and they compose on either side with continuation
+cocycles through bimodules, compatibly with {name}`TauCeti.BimoduleContinuationCocycle.comp`: a
+parametrized cocycle $`\eta` from $`\nu_0` to $`\nu_1` and a continuation cocycle $`\mu` give the
+parametrized cocycles $`\Sigma_z h x z \otimes \mu z y` from
+{name}`TauCeti.BimoduleContinuationCocycle.comp` of ν₀ and μ to
+{name}`TauCeti.BimoduleContinuationCocycle.comp` of ν₁ and μ
+({forward}`TauCeti.BimoduleParametrizedCocycle.compRight`) and
+$`\Sigma_z (-1)^{\operatorname{ind}(z) - \operatorname{indT}(x)} \cdot \mu x z \otimes h z y` from
+{name}`TauCeti.BimoduleContinuationCocycle.comp` of μ and ν₀ to
+{name}`TauCeti.BimoduleContinuationCocycle.comp` of μ and ν₁
+({forward}`TauCeti.BimoduleParametrizedCocycle.compLeft`), the bimodule forms of
+{name}`TauCeti.ParametrizedCocycle.compRight` and {name}`TauCeti.ParametrizedCocycle.compLeft`.
 
-For the chains `C_*(Ω_{x₀} X)` and `C_*(Ω_{x₁} X)` on the Moore loops at two points of a space and
-the chain bimodule `C_*(P_{x₀→x₁} X)` of the Moore paths between them, continuation cocycles
-through `C_*(P_{x₀→x₁} X)` are the changes of basepoint of twisted complexes. This file supplies
-the comparison of two such changes: a parametrized cocycle between them gives a chain homotopy
-between the two changes of basepoint, as `TauCeti.ParametrizedCocycle.homotopy` does for
-continuation cocycles over a single algebra.
+For the chains $`C_*(\Omega_{x_0} X)` and $`C_*(\Omega_{x_1} X)` on the Moore loops at two points of
+a space and the chain bimodule $`C_*(P_{x_0 \to x_1} X)` of the Moore paths between them,
+continuation cocycles through $`C_*(P_{x_0 \to x_1} X)` are the changes of basepoint of twisted
+complexes. This file supplies the comparison of two such changes: a parametrized cocycle between
+them gives a chain homotopy between the two changes of basepoint, as
+{name}`TauCeti.ParametrizedCocycle.homotopy` does for continuation cocycles over a single algebra.
 
 ## Main definitions
 
-* `TauCeti.bimoduleHomotopyMap M N h`: the map `ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩` of a matrix
-  `h : P → Q → N`, with the Koszul sign.
-* `TauCeti.BimoduleParametrizedCocycle ν₀ ν₁`: parametrized cocycles through `N`.
-* `TauCeti.BimoduleParametrizedCocycle.ofEq`, `TauCeti.BimoduleParametrizedCocycle.symm`,
-  `TauCeti.BimoduleParametrizedCocycle.trans`: the zero parametrized cocycle between equal
+* {forward}`TauCeti.bimoduleHomotopyMap` applied to $`M`, $`N` and $`h`: the map
+  $`\mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`
+  of a matrix $`h : P \to Q \to N`, with the Koszul sign.
+* {forward}`TauCeti.BimoduleParametrizedCocycle` applied to $`\nu_0` and $`\nu_1`: parametrized
+  cocycles through $`N`.
+* {forward}`TauCeti.BimoduleParametrizedCocycle.ofEq`,
+  {forward}`TauCeti.BimoduleParametrizedCocycle.symm`,
+  {forward}`TauCeti.BimoduleParametrizedCocycle.trans`: the zero parametrized cocycle between equal
   continuation cocycles, and the reverse and composite of parametrized cocycles.
-* `TauCeti.BimoduleParametrizedCocycle.map`: the parametrized cocycle with entries pushed along a
-  morphism of DG bimodules.
-* `TauCeti.BimoduleParametrizedCocycle.compRight`, `TauCeti.BimoduleParametrizedCocycle.compLeft`:
-  parametrized cocycles composed with continuation cocycles through bimodules on either side.
-* `TauCeti.BimoduleParametrizedCocycle.homotopy`: the homotopy between the morphisms of twisted
-  complexes of two continuation cocycles through `N` induced by a parametrized cocycle.
+* {forward}`TauCeti.BimoduleParametrizedCocycle.map`: the parametrized cocycle with entries pushed
+  along a morphism of DG bimodules.
+* {forward}`TauCeti.BimoduleParametrizedCocycle.compRight`,
+  {forward}`TauCeti.BimoduleParametrizedCocycle.compLeft`: parametrized cocycles composed with
+  continuation cocycles through bimodules on either side.
+* {forward}`TauCeti.BimoduleParametrizedCocycle.homotopy`: the homotopy between the morphisms of
+  twisted complexes of two continuation cocycles through $`N` induced by a parametrized cocycle.
 
 ## Main results
 
-* `TauCeti.bimoduleHomotopyMap_mem_twistedTotalGrading`: the homotopy map lowers the total degree
-  by one.
-* `TauCeti.bimoduleHomotopyMap_twistedDifferential`: the chain homotopy identity
-  `Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺`.
-* `TauCeti.BimoduleParametrizedCocycle.homologyMap_continuationHom_eq`: homotopic continuation
-  cocycles through `N` induce the same map in cohomology.
+* {forward}`TauCeti.bimoduleHomotopyMap_mem_twistedTotalGrading`: the homotopy map lowers the total
+  degree by one.
+* {forward}`TauCeti.bimoduleHomotopyMap_twistedDifferential`: the chain homotopy identity
+  $`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+`.
+* {forward}`TauCeti.BimoduleParametrizedCocycle.homologyMap_continuationHom_eq`: homotopic
+  continuation cocycles through $`N` induce the same map in cohomology.
 
 ## References
 
@@ -108,10 +126,14 @@ section Map
 variable {M : DGRightModuleCat.{uR, uA, uM} hA} (N : DGBimoduleCat.{uR, uA, uB, uN} hA hB)
 
 variable (M) in
-/-- The map `ℳ ⊗ ⟨P⟩ → (ℳ ⊗_𝒜 N) ⊗ ⟨Q⟩` of a matrix `h : P → Q → N` with the Koszul sign, on the
-models `P → ℳ` and `Q → ℳ ⊗_𝒜 N`: its `y`-component is `(𝔥 f) y = Σ_x ε (f x) ⊗ h x y`, where `ε`
-is the Koszul twist of parameter one, so that on a homogeneous elementary tensor
-`𝔥 (α ⊗ x) = (-1) ^ |α| Σ_y (α ⊗ h x y) ⊗ y` (`TauCeti.bimoduleHomotopyMap_single_apply`). -/
+/-- The map
+$`\mathcal{M} \otimes \langle P \rangle \to (\mathcal{M} \otimes_{\mathcal{A}} N) \otimes \langle Q \rangle`
+of a matrix $`h : P \to Q \to N` with the Koszul sign, on the models $`P \to \mathcal{M}` and
+$`Q \to \mathcal{M} \otimes_{\mathcal{A}} N`: its $`y`-component is
+$`(\mathfrak{h} f)(y) = \sum_x \varepsilon(f(x)) \otimes h(x, y)`, where $`\varepsilon` is the
+Koszul twist of parameter one, so that on a homogeneous elementary tensor
+$`\mathfrak{h}(\alpha \otimes x) = (-1)^{|\alpha|} \sum_y (\alpha \otimes h(x, y)) \otimes y`
+({forward}`TauCeti.bimoduleHomotopyMap_single_apply`). -/
 noncomputable def bimoduleHomotopyMap (h : P → Q → N) :
     (P → M) →ₗ[R] (Q → tensorBimoduleObj M N) where
   toFun f y := ∑ x, tmul R A ((InternalGrading.ofDecomposition M.grading).koszulTwist 1 (f x))
@@ -130,8 +152,8 @@ theorem bimoduleHomotopyMap_apply (f : P → M) (y : Q) :
       ∑ x, tmul R A ((InternalGrading.ofDecomposition M.grading).koszulTwist 1 (f x)) (h x y) :=
   (rfl)
 
-/-- The `y`-component of the homotopy map of a homogeneous elementary tensor `α ⊗ x`, with `α` of
-degree `q`, is `(-1) ^ q (α ⊗ h x y)`. -/
+/-- The {lean}`y`-component of the homotopy map of a homogeneous elementary tensor
+$`\alpha \otimes x`, with {lean}`α` of degree {lean}`q`, is $`(-1)^q (\alpha \otimes h x y)`. -/
 theorem bimoduleHomotopyMap_single_apply [DecidableEq P] (x : P) {q : ℤ} {α : M}
     (hα : α ∈ M.grading q) (y : Q) :
     bimoduleHomotopyMap M N h (Pi.single x α) y = q.negOnePow • tmul R A α (h x y) := by
@@ -139,8 +161,8 @@ theorem bimoduleHomotopyMap_single_apply [DecidableEq P] (x : P) {q : ℤ} {α :
     (by simp), Pi.single_eq_same, koszulTwist_one_eq_negOnePow_smul (R := R) hα,
     units_smul_tmul]
 
-/-- The homotopy map of a matrix with homogeneous entries of degree `indQ y - ind x - 1` lowers the
-total degree by one. -/
+/-- The homotopy map of a matrix with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1` lowers the total degree by one. -/
 theorem bimoduleHomotopyMap_mem_twistedTotalGrading
     (hh : ∀ x y, h x y ∈ N.grading (indQ y - ind x - 1)) {n : ℤ} {f : P → M}
     (hf : f ∈ twistedTotalGrading M.grading ind n) :
@@ -161,8 +183,9 @@ theorem bimoduleHomotopyMap_mem_twistedTotalGrading
   convert this using 2
   ring
 
-/-- `𝔥 ∘ D⁺` on a homogeneous elementary tensor `α ⊗ x`, with `α` of degree `q`: the `mP` terms
-are balanced across the tensor, onto the entries of `h`. -/
+/-- $`\mathfrak{h} \circ D^+` on a homogeneous elementary tensor $`\alpha \otimes x`, with {lean}`α`
+of degree {lean}`q`: the {lean}`mP` terms are balanced across the tensor, onto the entries of
+{lean}`h`. -/
 private theorem bimoduleHomotopyMap_twistedDifferential_single_apply [DecidableEq P]
     (mP : P → P → A) (hm : ∀ x y, mP x y ∈ 𝒜 (ind y - ind x + 1)) (x : P) {q : ℤ} {α : M}
     (hα : α ∈ M.grading q) (w : Q) :
@@ -185,8 +208,9 @@ private theorem bimoduleHomotopyMap_twistedDifferential_single_apply [DecidableE
 
 variable [Fintype Q]
 
-/-- `D⁻ ∘ 𝔥` on a homogeneous elementary tensor `α ⊗ x`, with `α` of degree `q`: the Leibniz rule
-on the leading term, and the Koszul signs of the `mQ` terms collected. -/
+/-- $`D^- \circ \mathfrak{h}` on a homogeneous elementary tensor $`\alpha \otimes x`, with {lean}`α`
+of degree {lean}`q`: the Leibniz rule on the leading term, and the Koszul signs of the {lean}`mQ`
+terms collected. -/
 private theorem twistedDifferential_bimoduleHomotopyMap_single_apply [DecidableEq P]
     (mQ : Q → Q → B) (hh : ∀ x y, h x y ∈ N.grading (indQ y - ind x - 1)) (x : P) {q : ℤ}
     {α : M} (hα : α ∈ M.grading q) (w : Q) :
@@ -208,9 +232,9 @@ private theorem twistedDifferential_bimoduleHomotopyMap_single_apply [DecidableE
       (tmul_mem_tensorBimoduleObj_grading hα (hh x y))), smul_comm (op (mQ y w)),
     smul_comm (op (mQ y w)) q.negOnePow, smul_tmul_right, smul_smul, hsign, Units.neg_smul]
 
-/-- The chain homotopy identity of `TauCeti.bimoduleHomotopyMap` on a homogeneous elementary tensor
-`α ⊗ x`: the terms in `dM α` cancel, and the parametrized equation, tensored with `α`, matches the
-rest. -/
+/-- The chain homotopy identity of {name}`TauCeti.bimoduleHomotopyMap` on a homogeneous elementary
+tensor $`\alpha \otimes x`: the terms in $`\operatorname{dM}(\alpha)` cancel, and the parametrized
+equation, tensored with {lean}`α`, matches the rest. -/
 private theorem bimoduleHomotopyMap_twistedDifferential_single [DecidableEq P]
     (mP : P → P → A) (mQ : Q → Q → B) (ν₀ ν₁ : P → Q → N)
     (hh : ∀ x y, h x y ∈ N.grading (indQ y - ind x - 1))
@@ -234,9 +258,11 @@ private theorem bimoduleHomotopyMap_twistedDifferential_single [DecidableEq P]
   abel
 
 
-/-- **The chain homotopy identity**: for a matrix `h` with homogeneous entries of degree
-`indQ y - ind x - 1` which satisfies the parametrized equation through `N` between the matrices
-`ν₀` and `ν₁`, the continuation maps of `ν₀` and `ν₁` satisfy `Ψ¹ - Ψ⁰ = D⁻ ∘ 𝔥 + 𝔥 ∘ D⁺`. -/
+/-- *The chain homotopy identity*: for a matrix {lean}`h` with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1` which satisfies the parametrized equation
+through {lean}`N` between the matrices {lean}`ν₀` and {lean}`ν₁`, the continuation maps of
+{lean}`ν₀` and {lean}`ν₁` satisfy
+$`\Psi^1 - \Psi^0 = D^- \circ \mathfrak{h} + \mathfrak{h} \circ D^+`. -/
 theorem bimoduleHomotopyMap_twistedDifferential (mP : P → P → A) (mQ : Q → Q → B)
     (ν₀ ν₁ : P → Q → N) (hh : ∀ x y, h x y ∈ N.grading (indQ y - ind x - 1))
     (hm : ∀ x y, mP x y ∈ 𝒜 (ind y - ind x + 1))
@@ -264,16 +290,17 @@ end Map
 
 variable [Fintype Q]
 
-/-- A **parametrized cocycle through the DG bimodule `N`** between two continuation cocycles `ν₀`
-and `ν₁` through `N` from `mP` to `mQ`: a matrix `h x y ∈ N` of degree `indQ y - ind x - 1` with
-`dN (h x y) = ν₁ x y - ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • mP x z • h z y
-  + Σ_z (-1) ^ (ind x - indQ z) • h x z • mQ z y`. -/
+/-- A *parametrized cocycle through the DG bimodule {lean}`N`* between two continuation cocycles
+{lean}`ν₀` and {lean}`ν₁` through {lean}`N` from {lean}`mP` to {lean}`mQ`: a matrix $`h x y \in N`
+of degree $`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1` with
+$`\mathit{dN}(h(x, y)) = \nu_1(x, y) - \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \cdot \mathit{mP}(x, z) \cdot h(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \cdot h(x, z) \cdot \mathit{mQ}(z, y)`.
+-/
 structure BimoduleParametrizedCocycle {mP : TwistingCocycle 𝒜 dA P ind}
     {mQ : TwistingCocycle ℬ dB Q indQ} {N : DGBimoduleCat.{uR, uA, uB, uN} hA hB}
     (ν₀ ν₁ : BimoduleContinuationCocycle mP mQ N) where
   /-- The entries of the parametrized cocycle. -/
   h : P → Q → N
-  /-- The entry `h x y` has cohomological degree `indQ y - ind x - 1`. -/
+  /-- The entry $`h(x, y)` has cohomological degree {lean}`indQ y - ind x - 1`. -/
   mem_graded : ∀ x y, h x y ∈ N.grading (indQ y - ind x - 1)
   /-- The parametrized equation. -/
   parametrized : ∀ x y, N.differential (h x y) = ν₁.ν x y - ν₀.ν x y +
@@ -306,8 +333,8 @@ def ofEq (hν : ν₀ = ν₁) : BimoduleParametrizedCocycle ν₀ ν₁ where
 theorem ofEq_h (hν : ν₀ = ν₁) : (ofEq hν).h = 0 :=
   (rfl)
 
-/-- **Parametrized cocycles reverse**: the negative of a parametrized cocycle from `ν₀` to `ν₁` is
-a parametrized cocycle from `ν₁` to `ν₀`. -/
+/-- *Parametrized cocycles reverse*: the negative of a parametrized cocycle from {lean}`ν₀` to
+{lean}`ν₁` is a parametrized cocycle from {lean}`ν₁` to {lean}`ν₀`. -/
 def symm (η : BimoduleParametrizedCocycle ν₀ ν₁) : BimoduleParametrizedCocycle ν₁ ν₀ where
   h := -η.h
   mem_graded x y := neg_mem (η.mem_graded x y)
@@ -319,8 +346,8 @@ def symm (η : BimoduleParametrizedCocycle ν₀ ν₁) : BimoduleParametrizedCo
 theorem symm_h (η : BimoduleParametrizedCocycle ν₀ ν₁) : η.symm.h = -η.h :=
   (rfl)
 
-/-- **Parametrized cocycles compose**: the sum of parametrized cocycles from `ν₀` to `ν₁` and from
-`ν₁` to `ν₂` is a parametrized cocycle from `ν₀` to `ν₂`. -/
+/-- *Parametrized cocycles compose*: the sum of parametrized cocycles from {lean}`ν₀` to {lean}`ν₁`
+and from {lean}`ν₁` to {lean}`ν₂` is a parametrized cocycle from {lean}`ν₀` to {lean}`ν₂`. -/
 def trans (η₁ : BimoduleParametrizedCocycle ν₀ ν₁) (η₂ : BimoduleParametrizedCocycle ν₁ ν₂) :
     BimoduleParametrizedCocycle ν₀ ν₂ where
   h := η₁.h + η₂.h
@@ -335,9 +362,9 @@ theorem trans_h (η₁ : BimoduleParametrizedCocycle ν₀ ν₁) (η₂ : Bimod
     (η₁.trans η₂).h = η₁.h + η₂.h :=
   (rfl)
 
-/-- The parametrized cocycle through `N'` between the pushed continuation cocycles `ν₀.map g` and
-`ν₁.map g`, obtained from a parametrized cocycle through `N` by applying a morphism of DG bimodules
-`g : N ⟶ N'` to its entries. -/
+/-- The parametrized cocycle through {lean}`N'` between the pushed continuation cocycles
+{lean}`ν₀.map g` and {lean}`ν₁.map g`, obtained from a parametrized cocycle through {lean}`N` by
+applying a morphism of DG bimodules $`g : N \longrightarrow N'` to its entries. -/
 def map (η : BimoduleParametrizedCocycle ν₀ ν₁) (g : N ⟶ N') :
     BimoduleParametrizedCocycle (ν₀.map g) (ν₁.map g) where
   h x y := g (η.h x y)
@@ -364,7 +391,8 @@ variable {C : Type uC} [Ring C] [Algebra R C] {𝒞 : ℤ → Submodule R C} [Gr
 attribute [local instance 100] leftModule rightModule leftIsScalarTower rightIsScalarTower
   outerSMulCommClass
 
-/-- The Leibniz rule on a term `h x z ⊗ μ z y`, with the equations of `η` and `μ` substituted. -/
+/-- The Leibniz rule on a term $`h x z \otimes \mu z y`, with the equations of {lean}`η` and
+{lean}`μ` substituted. -/
 private theorem differential_tmul_h_ν (η : BimoduleParametrizedCocycle ν₀ ν₁)
     (μ : BimoduleContinuationCocycle mQ mS N₂) (x : P) (z : Q) (y : S) :
     (DGBimoduleCat.tensorObj N N₂).differential
@@ -401,8 +429,9 @@ private theorem differential_tmul_h_ν (η : BimoduleParametrizedCocycle ν₀ �
   simp only [add_tmul, sub_tmul, tmul_add, sum_tmul, tmul_sum, smul_add, Finset.smul_sum, hP, hQ,
     hS]
 
-/-- The parametrized equation of the matrix `Σ_z h x z ⊗ μ z y`. The two sums in which `mQ` acts,
-on the right of `h` and on the left of `μ`, cancel across the balanced tensor product. -/
+/-- The parametrized equation of the matrix $`\Sigma_z h x z \otimes \mu z y`. The two sums in which
+{lean}`mQ` acts, on the right of {name}`h` and on the left of {lean}`μ`, cancel across the balanced
+tensor product. -/
 private theorem parametrized_compRight (η : BimoduleParametrizedCocycle ν₀ ν₁)
     (μ : BimoduleContinuationCocycle mQ mS N₂) (x : P) (y : S) :
     (DGBimoduleCat.tensorObj N N₂).differential
@@ -436,10 +465,10 @@ private theorem parametrized_compRight (η : BimoduleParametrizedCocycle ν₀ �
   simp only [← Finset.smul_sum]
   rw [BimoduleContinuationCocycle.comp_ν, BimoduleContinuationCocycle.comp_ν]
 
-/-- **Composing on the right with a continuation cocycle**: a parametrized cocycle `η` through `N`
-from `ν₀` to `ν₁` and a continuation cocycle `μ` through `N₂` from `mQ` to `mS` give the
-parametrized cocycle through `N ⊗_ℬ N₂` from `ν₀.comp μ` to `ν₁.comp μ` with entries
-`Σ_z h x z ⊗ μ z y`. -/
+/-- *Composing on the right with a continuation cocycle*: a parametrized cocycle {lean}`η` through
+{lean}`N` from {lean}`ν₀` to {lean}`ν₁` and a continuation cocycle {lean}`μ` through {lean}`N₂` from
+{lean}`mQ` to {lean}`mS` give the parametrized cocycle through $`N \otimes_{\mathcal{B}} N_2` from
+{lean}`ν₀.comp μ` to {lean}`ν₁.comp μ` with entries $`\Sigma_z h x z \otimes \mu z y`. -/
 def compRight (η : BimoduleParametrizedCocycle ν₀ ν₁) (μ : BimoduleContinuationCocycle mQ mS N₂) :
     BimoduleParametrizedCocycle (ν₀.comp μ) (ν₁.comp μ) where
   h x y := ∑ z, tmul R B (η.h x z) (μ.ν z y)
@@ -459,8 +488,9 @@ variable {D : Type uD} [Ring D] [Algebra R D] {𝒟 : ℤ → Submodule R D} [Gr
   {dD : D →ₗ[R] D} {hD : IsDGAlgebra 𝒟 dD} {T : Type uP} {indT : T → ℤ} [Fintype T]
   {mT : TwistingCocycle 𝒟 dD T indT} {N₀ : DGBimoduleCat.{uR, uD, uA, uN} hD hA}
 
-/-- The Leibniz rule on a term `(-1) ^ (ind z - indT x) • μ x z ⊗ h z y`, with the equations of
-`μ` and `η` substituted. -/
+/-- The Leibniz rule on a term
+$`(-1)^{\operatorname{ind}(z) - \operatorname{indT}(x)} \cdot \mu x z \otimes h z y`, with the
+equations of {lean}`μ` and {lean}`η` substituted. -/
 private theorem differential_smul_tmul_ν_h (η : BimoduleParametrizedCocycle ν₀ ν₁)
     (μ : BimoduleContinuationCocycle mT mP N₀) (x : T) (z : P) (y : Q) :
     (DGBimoduleCat.tensorObj N₀ N).differential
@@ -481,9 +511,10 @@ private theorem differential_smul_tmul_ν_h (η : BimoduleParametrizedCocycle ν
   simp only [smul_add, smul_smul, Int.units_mul_self, one_smul, add_tmul, sum_tmul, tmul_add,
     tmul_sub, tmul_sum, Finset.smul_sum]
 
-/-- The parametrized equation of the matrix `Σ_z (-1) ^ (ind z - indT x) • μ x z ⊗ h z y`. The two
-sums in which `mP` acts, on the right of `μ` and on the left of `h`, cancel across the balanced
-tensor product. -/
+/-- The parametrized equation of the matrix
+$`\Sigma_z (-1)^{\operatorname{ind}(z) - \operatorname{indT}(x)} \cdot \mu x z \otimes h z y`. The
+two sums in which {lean}`mP` acts, on the right of {lean}`μ` and on the left of {name}`h`, cancel
+across the balanced tensor product. -/
 private theorem parametrized_compLeft (η : BimoduleParametrizedCocycle ν₀ ν₁)
     (μ : BimoduleContinuationCocycle mT mP N₀) (x : T) (y : Q) :
     (DGBimoduleCat.tensorObj N₀ N).differential
@@ -537,10 +568,11 @@ private theorem parametrized_compLeft (η : BimoduleParametrizedCocycle ν₀ ν
   rw [hT, hQ, hP, BimoduleContinuationCocycle.comp_ν, BimoduleContinuationCocycle.comp_ν]
   abel
 
-/-- **Composing on the left with a continuation cocycle**: a continuation cocycle `μ` through `N₀`
-from `mT` to `mP` and a parametrized cocycle `η` through `N` from `ν₀` to `ν₁` give the
-parametrized cocycle through `N₀ ⊗_𝒜 N` from `μ.comp ν₀` to `μ.comp ν₁` with entries
-`Σ_z (-1) ^ (ind z - indT x) • μ x z ⊗ h z y`. -/
+/-- *Composing on the left with a continuation cocycle*: a continuation cocycle {lean}`μ` through
+{lean}`N₀` from {lean}`mT` to {lean}`mP` and a parametrized cocycle {lean}`η` through {lean}`N` from
+{lean}`ν₀` to {lean}`ν₁` give the parametrized cocycle through $`N_0 \otimes_{\mathcal{A}} N` from
+{lean}`μ.comp ν₀` to {lean}`μ.comp ν₁` with entries
+$`\Sigma_z (-1)^{\operatorname{ind}(z) - \operatorname{indT}(x)} \cdot \mu x z \otimes h z y`. -/
 def compLeft (η : BimoduleParametrizedCocycle ν₀ ν₁) (μ : BimoduleContinuationCocycle mT mP N₀) :
     BimoduleParametrizedCocycle (μ.comp ν₀) (μ.comp ν₁) where
   h x y := ∑ z, (ind z - indT x).negOnePow • tmul R A (μ.ν x z) (η.h z y)
@@ -562,9 +594,9 @@ end Comp
 
 variable (M : DGRightModuleCat.{uR, uA, max uM uN} hA)
 
-/-- A parametrized cocycle `η` through `N` between continuation cocycles `ν₀` and `ν₁` is a
-homotopy between their morphisms of twisted complexes, whose component `X i ⟶ X (i - 1)` is the
-homotopy map of `η`. -/
+/-- A parametrized cocycle {lean}`η` through {lean}`N` between continuation cocycles {lean}`ν₀` and
+{lean}`ν₁` is a homotopy between their morphisms of twisted complexes, whose component
+$`X i \longrightarrow X (i - 1)` is the homotopy map of {lean}`η`. -/
 noncomputable def homotopy (η : BimoduleParametrizedCocycle ν₀ ν₁) :
     Homotopy (ν₁.continuationHom M) (ν₀.continuationHom M) where
   hom i j :=
@@ -598,8 +630,8 @@ noncomputable def homotopy (η : BimoduleParametrizedCocycle ν₀ ν₁) :
     exact (bimoduleHomotopyMap_twistedDifferential η.h mP.m mQ.m ν₀.ν ν₁.ν η.mem_graded
       mP.mem_graded η.parametrized _).trans (add_comm _ _)
 
-/-- The component `X (j + 1) ⟶ X j` of the homotopy of a parametrized cocycle is its homotopy
-map. -/
+/-- The component $`X (j + 1) \longrightarrow X j` of the homotopy of a parametrized cocycle is its
+homotopy map. -/
 @[simp]
 theorem homotopy_hom_apply (η : BimoduleParametrizedCocycle ν₀ ν₁) (j : ℤ)
     (x : (mP.twistedCochainComplex M.differential M.isDGRightModule).X (j + 1)) :
@@ -615,7 +647,7 @@ theorem homotopy_hom_eq_zero (η : BimoduleParametrizedCocycle ν₀ ν₁) {i j
     (η.homotopy M).hom i j = 0 := by
   simp only [homotopy, hij, dite_false]
 
-/-- **Homotopic continuation cocycles through a bimodule induce the same map in cohomology.** -/
+/-- *Homotopic continuation cocycles through a bimodule induce the same map in cohomology.* -/
 theorem homologyMap_continuationHom_eq (η : BimoduleParametrizedCocycle ν₀ ν₁) (n : ℤ) :
     HomologicalComplex.homologyMap (ν₀.continuationHom M) n =
       HomologicalComplex.homologyMap (ν₁.continuationHom M) n :=

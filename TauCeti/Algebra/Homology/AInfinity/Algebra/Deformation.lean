@@ -14,11 +14,12 @@ set_option doc.verso true
 /-!
 # Formal deformations of $`A_\infty` structures and their obstructions
 
-Let $`m` be the suspended Taylor map of an $`A_\infty` algebra $`\mathcal{A}`, a suspended Hochschild
-cochain of degree one satisfying the brace equation $`m\{m\} = 0`. Following Gerstenhaber, a formal
-deformation of $`\mathcal{A}` is a power series $`m_t = m + t \varphi_1 + t^2 \varphi_2 + \cdots` of
-suspended Hochschild cochains of degree one which again satisfies the brace equation $`m_t\{m_t\} = 0`.
-Since the brace is bilinear, the coefficient of $`t^k` in $`m_t\{m_t\}` is
+Let $`m` be the suspended Taylor map of an $`A_\infty` algebra $`\mathcal{A}`, a suspended
+Hochschild cochain of degree one satisfying the brace equation $`m\{m\} = 0`. Following
+Gerstenhaber, a formal deformation of $`\mathcal{A}` is a power series
+$`m_t = m + t \varphi_1 + t^2 \varphi_2 + \cdots` of suspended Hochschild cochains of degree one
+which again satisfies the brace equation $`m_t\{m_t\} = 0`. Since the brace is bilinear, the
+coefficient of $`t^k` in $`m_t\{m_t\}` is
 
 $`\sum_{i + j = k} \varphi_i\{\varphi_j\}`,
 ({forward (full := TauCeti.AInfinityAlgebra.deformationBrace)}`deformationBrace`)
@@ -27,10 +28,10 @@ with $`\varphi_0 = m`, so the brace equation is a sequence of equations in the c
 A family $`\varphi` is a *deformation of order $`n`*
 ({forward (full := TauCeti.AInfinityAlgebra.IsDeformationOfOrder)}`IsDeformationOfOrder`) when
 $`\varphi_0 = m`, the coefficients $`\varphi_1, \ldots, \varphi_n` have degree one, and these
-equations hold for $`k \le n`, that is $`m_t\{m_t\} = 0` modulo $`t^{n+1}`. It is a *formal deformation*
-({forward (full := TauCeti.AInfinityAlgebra.IsFormalDeformation)}`IsFormalDeformation`) when it is a
-deformation of every order. Everything is phrased with braces, without any division, so it works
-over every commutative ring.
+equations hold for $`k \le n`, that is $`m_t\{m_t\} = 0` modulo $`t^{n+1}`. It is a *formal
+deformation* ({forward (full := TauCeti.AInfinityAlgebra.IsFormalDeformation)}`IsFormalDeformation`)
+when it is a deformation of every order. Everything is phrased with braces, without any division, so
+it works over every commutative ring.
 
 The coefficient of $`t^{n+1}` splits as
 
@@ -67,8 +68,8 @@ multiplication, and the obstruction is his three-cochain.
 
 ## Main definitions
 
-* {forward}`TauCeti.AInfinityAlgebra.deformationBrace`: the coefficient $`\sum_{i + j = k} \varphi_i\{\varphi_j\}` of
-  the brace square of a power series of cochains.
+* {forward}`TauCeti.AInfinityAlgebra.deformationBrace`: the coefficient
+  $`\sum_{i + j = k} \varphi_i\{\varphi_j\}` of the brace square of a power series of cochains.
 * {forward}`TauCeti.AInfinityAlgebra.IsDeformationOfOrder`: a deformation of order $`n`.
 * {forward}`TauCeti.AInfinityAlgebra.IsFormalDeformation`: a formal deformation.
 * {forward}`TauCeti.AInfinityAlgebra.deformationObstruction`: the obstruction to extending a
@@ -113,8 +114,9 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 /-! ### The brace square of a power series of cochains -/
 
-/-- The coefficient $`\sum_{i + j = k} \varphi(i)\{\varphi(j)\}` of $`t^k` in the brace square $`m_t\{m_t\}` of the power
-series $`m_t = \sum t^i \varphi(i)` of suspended Hochschild cochains of degree one. -/
+/-- The coefficient $`\sum_{i + j = k} \varphi(i)\{\varphi(j)\}` of $`t^k` in the brace square
+$`m_t\{m_t\}` of the power series $`m_t = \sum t^i \varphi(i)` of suspended Hochschild cochains of
+degree one. -/
 noncomputable def deformationBrace (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) (k : ℕ) :
     ReducedTensorWords R A →ₗ[R] A :=
   ∑ x ∈ Finset.antidiagonal k, brace (𝒜.grading.shift 1) (φ x.1) (φ x.2) 1
@@ -149,10 +151,10 @@ theorem deformationBrace_mem_cochains {φ : ℕ → ReducedTensorWords R A →�
 
 /-! ### Deformations of finite order and formal deformations -/
 
-/-- The family {lean}`φ` is a *deformation of order {lean}`n`* of the $`A_\infty` algebra {lean}`𝒜`: the
-power series $`m_t = \sum t^i \varphi(i)` has constant term the suspended Taylor map {name}`m` of {lean}`𝒜`, its
-coefficients up to order {lean}`n` are suspended Hochschild cochains of degree one, and it satisfies
-the brace equation $`m_t\{m_t\} = 0` modulo $`t^{n+1}`. Only the coefficients
+/-- The family {lean}`φ` is a *deformation of order {lean}`n`* of the $`A_\infty` algebra {lean}`𝒜`:
+the power series $`m_t = \sum t^i \varphi(i)` has constant term the suspended Taylor map {name}`m`
+of {lean}`𝒜`, its coefficients up to order {lean}`n` are suspended Hochschild cochains of degree
+one, and it satisfies the brace equation $`m_t\{m_t\} = 0` modulo $`t^{n+1}`. Only the coefficients
 $`\varphi 0, \ldots, \varphi n` matter ({forward}`IsDeformationOfOrder.congr`). -/
 structure IsDeformationOfOrder (n : ℕ) (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) : Prop where
   /-- The constant term is the Taylor map of {lean}`𝒜`. -/
@@ -162,8 +164,9 @@ structure IsDeformationOfOrder (n : ℕ) (φ : ℕ → ReducedTensorWords R A �
   /-- The brace equation holds modulo $`t^{n+1}`. -/
   deformationBrace_eq_zero : ∀ k ≤ n, 𝒜.deformationBrace φ k = 0
 
-/-- The family {lean}`φ` is a *formal deformation* of {lean}`𝒜`: the power series $`m_t = \sum t^i \varphi(i)`
-has constant term {name}`m`, all its coefficients have degree one, and it satisfies $`m_t\{m_t\} = 0`. -/
+/-- The family {lean}`φ` is a *formal deformation* of {lean}`𝒜`: the power series
+$`m_t = \sum t^i \varphi(i)` has constant term {name}`m`, all its coefficients have degree one, and
+it satisfies $`m_t\{m_t\} = 0`. -/
 def IsFormalDeformation (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) : Prop :=
   ∀ n, 𝒜.IsDeformationOfOrder n φ
 
@@ -203,8 +206,8 @@ theorem isDeformationOfOrder_zero_iff {φ : ℕ → ReducedTensorWords R A →�
 
 variable (𝒜) in
 /-- The *obstruction* to extending a deformation of order {lean}`n` to order $`n + 1`: the
-coefficient $`\sum_{i + j = n + 1,\ 1 \le i, j \le n} \varphi(i)\{\varphi(j)\}` of $`t^{n+1}` in the brace square of the
-truncated series $`\sum_{i \le n} t^i \varphi i`. -/
+coefficient $`\sum_{i + j = n + 1,\ 1 \le i, j \le n} \varphi(i)\{\varphi(j)\}` of $`t^{n+1}` in the
+brace square of the truncated series $`\sum_{i \le n} t^i \varphi i`. -/
 noncomputable def deformationObstruction (φ : ℕ → ReducedTensorWords R A →ₗ[R] A) (n : ℕ) :
     ReducedTensorWords R A →ₗ[R] A :=
   𝒜.deformationBrace (fun i ↦ if i ≤ n then φ i else 0) (n + 1)
@@ -237,7 +240,8 @@ theorem deformationObstruction_mem_cochains {φ : ℕ → ReducedTensorWords R A
     exacts [h i hi, zero_mem _]
 
 /-- *The coefficient of $`t^{n+1}` of the brace square* is the obstruction of the truncation at
-order {lean}`n` plus the Hochschild differential $`[m, \varphi(n + 1)] = m\{\varphi(n + 1)\} + \varphi(n + 1)\{m\}`. -/
+order {lean}`n` plus the Hochschild differential
+$`[m, \varphi(n + 1)] = m\{\varphi(n + 1)\} + \varphi(n + 1)\{m\}`. -/
 theorem deformationBrace_succ {φ : ℕ → ReducedTensorWords R A →ₗ[R] A} (h₀ : φ 0 = 𝒜.taylor)
     (n : ℕ) :
     𝒜.deformationBrace φ (n + 1) =

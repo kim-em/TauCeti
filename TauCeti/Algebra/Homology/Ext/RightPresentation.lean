@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Algebra.Homology.Ext.Presentation
 public import TauCeti.CategoryTheory.Linear.HomCokernel.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext¹ from a right exact projective presentation
 
-Let `0 → K → P → M → 0` be short exact, with `P` projective, and let
-`e : X → K` be an epimorphism. Then `X → P → M → 0` is a right exact
-presentation with projective middle term. Its Hom cokernel need not be Ext¹: a representative
-must also vanish on `ker e`. `extEquivKerHomCokernelRestrict` identifies Ext¹
-with the kernel of this restriction on the Hom cokernel.
+Let $`0 \to K \to P \to M \to 0` be short exact, with $`P` projective, and let $`e : X \to K` be an
+epimorphism. Then $`X \to P \to M \to 0` is a right exact presentation with projective middle term.
+Its Hom cokernel need not be Ext¹: a representative must also vanish on $`\ker e`.
+{forward (full := TauCeti.extEquivKerHomCokernelRestrict)}`extEquivKerHomCokernelRestrict`
+identifies Ext¹ with the kernel of this restriction on the Hom cokernel.
 
 The comparison is natural in the coefficient object and computes on pushout
-extension classes. Neither projectivity of `X` nor injectivity of `X → P`
+extension classes. Neither projectivity of $`X` nor injectivity of $`X \to P`
 is required. This cocycle condition is needed when using a minimal projective
 presentation to calculate Auslander–Reiten duality.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 
-For a short exact presentation, `homCokernelEquivExt` identifies the whole Hom
-cokernel with Ext¹. For a right exact presentation, `HomCokernel.equivKerRestrict`
-identifies the Hom cokernel on the syzygy with the classes satisfying the cocycle condition.
+For a short exact presentation, {name (full := TauCeti.homCokernelEquivExt)}`homCokernelEquivExt`
+identifies the whole Hom cokernel with Ext¹. For a right exact presentation,
+{name (full := TauCeti.HomCokernel.equivKerRestrict)}`HomCokernel.equivKerRestrict` identifies the
+Hom cokernel on the syzygy with the classes satisfying the cocycle condition.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem extEquivKerHomCokernelRestrict_apply (x : Ext.{w} S.X₃ Y 1) :
   rw [extEquivKerHomCokernelRestrict, LinearEquiv.trans_apply,
     HomCokernel.equivKerRestrict_apply]
 
-/-- The inverse comparison sends a cocycle descending to `f` to its pushout extension. -/
+/-- The inverse comparison sends a cocycle descending to {lean}`f` to its pushout extension. -/
 @[simp]
 theorem extEquivKerHomCokernelRestrict_symm_mk (f : S.X₁ ⟶ Y)
     (hf : HomCokernel.restrict R (e ≫ S.f) (kernel.ι e)

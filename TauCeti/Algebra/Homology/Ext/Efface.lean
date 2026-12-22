@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 import Mathlib.Algebra.Homology.DerivedCategory.Fractions
 
+set_option doc.verso true
+
 /-!
 # Effacement of positive Ext classes
 
@@ -17,7 +19,7 @@ the class in the derived category.
 
 ## References
 
-* The Stacks Project, *Derived Categories*, Lemma 13.27.5, Tag 06XU.
+* The Stacks Project, _Derived Categories_, Lemma 13.27.5, Tag 06XU.
 -/
 
 public section

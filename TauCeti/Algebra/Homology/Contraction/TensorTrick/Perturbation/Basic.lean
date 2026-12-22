@@ -8,45 +8,48 @@ module
 public import TauCeti.Algebra.Homology.Contraction.Perturbation
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick.Filtration
 public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbing the tensor trick preserves the coalgebra structure
 
-The tensor trick (`TauCeti.LinearSpecialContraction.reducedTensorWords`) turns a special
-contraction of `(M, d)` onto `(N, d')` into a special contraction of the reduced tensor coalgebras
-`Tᶜ(M)` onto `Tᶜ(N)`, with letterwise inclusion `i` and projection `p`, and with homotopy `H`.
-Homological transfer then perturbs the letterwise differential `D` of `Tᶜ(M)` by a graded
-coderivation `δ` which lowers tensor length, such as the part of the bar differential of an `A∞`
-algebra collapsing at least two letters, and applies the basic perturbation lemma
-(`TauCeti.LinearSpecialContraction.perturb`).
+The tensor trick ({name}`TauCeti.LinearSpecialContraction.reducedTensorWords`) turns a special
+contraction of $`(M, d)` onto $`(N, d')` into a special contraction of the reduced tensor coalgebras
+$`T^c(M)` onto $`T^c(N)`, with letterwise inclusion $`i` and projection $`p`, and with homotopy
+$`H`. Homological transfer then perturbs the letterwise differential $`D` of $`T^c(M)` by a graded
+coderivation $`\delta` which lowers tensor length, such as the part of the bar differential of an
+$`A_\infty` algebra collapsing at least two letters, and applies the basic perturbation lemma
+({name}`TauCeti.LinearSpecialContraction.perturb`).
 
 This file shows that the output of the perturbation lemma is again compatible with
-deconcatenation: the perturbed inclusion `i' = i - H X i` and the perturbed projection
-`p' = p - p X H` are morphisms of reduced tensor coalgebras, and the perturbed differential
-`D' = D + p X i` of `Tᶜ(N)` is a graded coderivation.  Consequently `D'` is determined by its
-letter component, which carries the transferred operations on `N`, and `i'` and `p'` are
+deconcatenation: the perturbed inclusion $`i' = i - H X i` and the perturbed projection
+$`p' = p - p X H` are morphisms of reduced tensor coalgebras, and the perturbed differential
+$`D' = D + p X i` of $`T^c(N)` is a graded coderivation.  Consequently $`D'` is determined by its
+letter component, which carries the transferred operations on $`N`, and $`i'` and $`p'` are
 determined by their Taylor components.
 
-The key input is that `H` is a *coderivation homotopy*: with `τ` the letterwise Koszul twist,
+The key input is that $`H` is a _coderivation homotopy_: with $`\tau` the letterwise Koszul twist,
 
-`Δ H = (H ⊗ i p + τ ⊗ H) Δ`
+$`\Delta H = (H \otimes i p + \tau \otimes H) \Delta`
 
-(`TauCeti.LinearSpecialContraction.deconcatenation_comp_reducedTensorWordsHomotopy`).
+({name}`TauCeti.LinearSpecialContraction.deconcatenation_comp_reducedTensorWordsHomotopy`).
 
 ## Main results
 
-* `TauCeti.LinearSpecialContraction.isCoalgHom_reducedTensorWords_perturb_incl`: the perturbed
-  inclusion is a coalgebra morphism.
-* `TauCeti.LinearSpecialContraction.isCoalgHom_reducedTensorWords_perturb_proj`: the perturbed
-  projection is a coalgebra morphism.
-* `TauCeti.LinearSpecialContraction.isGradedCoderivation_reducedTensorWords_perturbedDifferential`:
+* {forward}`TauCeti.LinearSpecialContraction.isCoalgHom_reducedTensorWords_perturb_incl`: the
+  perturbed inclusion is a coalgebra morphism.
+* {forward}`TauCeti.LinearSpecialContraction.isCoalgHom_reducedTensorWords_perturb_proj`: the
+  perturbed projection is a coalgebra morphism.
+* {forward}`TauCeti.LinearSpecialContraction.isGradedCoderivation_reducedTensorWords_perturbedDifferential`:
   the perturbed differential is a graded coderivation.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* J. Huebschmann and T. Kadeishvili, *Small models for chain algebras*, Mathematische Zeitschrift
+* J. Huebschmann and T. Kadeishvili, _Small models for chain algebras_, Mathematische Zeitschrift
   207 (1991), 245--280.
 -/
 
@@ -68,8 +71,8 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} [CommRing R] [AddCommGroup M]
 namespace ReducedTensorWords
 
 variable (R M) in
-/-- On pairs of words, the operator lowering tensor length on one side by a perturbation `d` and
-then applying length-preserving maps is locally nilpotent. -/
+/-- On pairs of words, the operator lowering tensor length on one side by a perturbation {lean}`d`
+and then applying length-preserving maps is locally nilpotent. -/
 private theorem exists_pow_perturbationTensor_apply_eq_zero
     {f g t d : Module.End R (ReducedTensorWords R M)}
     (hf : ∀ n, Submodule.map f (filtration R M n) ≤ filtration R M n)
@@ -142,7 +145,7 @@ variable {dM : Module.End R M} {dN : Module.End R N} (c : LinearSpecialContracti
   (hU : IsUnit (1 + δ * (c.reducedTensorWords G H hdM hh hincl hproj).homotopy))
 
 include hsq hU in
-/-- The perturbed inclusion `i' = i - H X i` is the fixed point `i' = i - H δ i'`. -/
+/-- The perturbed inclusion $`i' = i - H X i` is the fixed point $`i' = i - H \delta i'`. -/
 private theorem reducedTensorWords_perturb_incl_add :
     ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).incl +
         c.reducedTensorWordsHomotopy G ∘ₗ δ ∘ₗ
@@ -158,7 +161,7 @@ private theorem reducedTensorWords_perturb_incl_add :
   abel
 
 include hsq hU in
-/-- The homotopy `h` kills the perturbed inclusion `i'`. -/
+/-- The homotopy $`h` kills the perturbed inclusion $`i'`. -/
 private theorem reducedTensorWordsHomotopy_comp_perturb_incl :
     c.reducedTensorWordsHomotopy G ∘ₗ
       ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).incl = 0 := by
@@ -173,7 +176,7 @@ private theorem reducedTensorWordsHomotopy_comp_perturb_incl :
   abel
 
 include hsq hU in
-/-- The projector `i p` followed by the perturbed inclusion `i'` is `i`. -/
+/-- The projector $`i p` followed by the perturbed inclusion $`i'` is $`i`. -/
 private theorem map_incl_comp_proj_comp_perturb_incl :
     ReducedTensorWords.map (R := R) (c.incl ∘ₗ c.proj) ∘ₗ
       ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).incl =
@@ -192,7 +195,7 @@ private theorem map_incl_comp_proj_comp_perturb_incl :
 
 include hsq hU in
 /-- Both sides of the coalgebra identity for the perturbed inclusion solve the same fixed-point
-equation `F + K F = (i ⊗ i) Δ`: this is the equation for `(i' ⊗ i') Δ`. -/
+equation $`F + K F = (i \otimes i) \Delta`: this is the equation for $`(i' \otimes i') \Delta`. -/
 private theorem map_perturb_incl_add_comp_eq :
     TensorProduct.map ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).incl
         ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).incl +
@@ -235,8 +238,8 @@ private theorem map_perturb_incl_add_comp_eq :
     TensorProduct.map_add_right]
   abel
 
-/-- The operator `1 + K` of the coalgebra perturbation lemma for the tensor trick is injective,
-since `K` is locally nilpotent when `δ` lowers tensor length. -/
+/-- The operator $`1 + K` of the coalgebra perturbation lemma for the tensor trick is injective,
+since $`K` is locally nilpotent when {lean}`δ` lowers tensor length. -/
 private theorem injective_one_add_tensor_homotopy_comp_tensor_perturbation
     (hδfil : ∀ n, Submodule.map δ (filtration R M (n + 1)) ≤ filtration R M n) :
     Function.Injective (1 + (TensorProduct.map (c.reducedTensorWordsHomotopy G)
@@ -256,12 +259,12 @@ private theorem injective_one_add_tensor_homotopy_comp_tensor_perturbation
     hδfil z
 
 include hsq hU in
-/-- **The coalgebra perturbation lemma for the tensor trick.**  Perturbing the tensor-trick
-contraction by a graded coderivation `δ` which lowers tensor length, the perturbed inclusion
-`i' = i - H X i` is again a morphism of reduced tensor coalgebras.  The unit hypothesis `hU` of
-the perturbation lemma holds automatically for such `δ`, by
-`TauCeti.ReducedTensorWords.exists_pow_comp_apply_eq_zero_of_filtration_lowering` and
-`Module.End.isUnit_one_add_of_forall_exists_pow_apply_eq_zero`. -/
+/-- *The coalgebra perturbation lemma for the tensor trick.* Perturbing the tensor-trick contraction
+by a graded coderivation {lean}`δ` which lowers tensor length, the perturbed inclusion
+$`i' = i - H X i` is again a morphism of reduced tensor coalgebras. The unit hypothesis {lean}`hU`
+of the perturbation lemma holds automatically for such {lean}`δ`, by
+{name}`TauCeti.ReducedTensorWords.exists_pow_comp_apply_eq_zero_of_filtration_lowering` and
+{name}`Module.End.isUnit_one_add_of_forall_exists_pow_apply_eq_zero`. -/
 theorem isCoalgHom_reducedTensorWords_perturb_incl (hδ : IsGradedCoderivation G 1 δ)
     (hδfil : ∀ n, Submodule.map δ (filtration R M (n + 1)) ≤ filtration R M n) :
     IsCoalgHom R ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).incl := by
@@ -310,8 +313,8 @@ theorem isCoalgHom_reducedTensorWords_perturb_incl (hδ : IsGradedCoderivation G
   simp only [LinearMap.add_apply, one_apply_eq_self, LinearMap.comp_apply, e1, e2]
 
 include hsq hU in
-/-- Both sides of the coalgebra identity for the perturbed projection become `(p ⊗ p) Δ` after
-precomposition with `1 + δ h`: this is the equation for `(p' ⊗ p') Δ`. -/
+/-- Both sides of the coalgebra identity for the perturbed projection become $`(p \otimes p) \Delta`
+after precomposition with $`1 + \delta h`: this is the equation for $`(p' \otimes p') \Delta`. -/
 private theorem map_perturb_proj_comp_deconcatenation_add_eq
     (hδ : IsGradedCoderivation G 1 δ) :
     TensorProduct.map ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).proj
@@ -368,10 +371,10 @@ private theorem map_perturb_proj_comp_deconcatenation_add_eq
   abel
 
 include hsq hU in
-/-- **The perturbed projection is a coalgebra morphism.**  Perturbing the tensor-trick
-contraction by a graded coderivation `δ`, the perturbed projection `p' = p - p X H` is again a
-morphism of reduced tensor coalgebras.  Unlike the perturbed inclusion, no filtration hypothesis on
-`δ` is needed beyond the invertibility of `1 + δ H`. -/
+/-- *The perturbed projection is a coalgebra morphism.* Perturbing the tensor-trick contraction by a
+graded coderivation {lean}`δ`, the perturbed projection $`p' = p - p X H` is again a morphism of
+reduced tensor coalgebras. Unlike the perturbed inclusion, no filtration hypothesis on {lean}`δ` is
+needed beyond the invertibility of $`1 + \delta H`. -/
 theorem isCoalgHom_reducedTensorWords_perturb_proj (hδ : IsGradedCoderivation G 1 δ) :
     IsCoalgHom R ((c.reducedTensorWords G H hdM hh hincl hproj).perturb δ hsq hU).proj := by
   -- Strategy: `Δ p'` and `(p' ⊗ p') Δ` both become `(p ⊗ p) Δ` after precomposition with the
@@ -409,8 +412,8 @@ theorem isCoalgHom_reducedTensorWords_perturb_proj (hδ : IsGradedCoderivation G
     map_add, e1, e2]
 
 include hsq hU in
-/-- The perturbed inclusion `i'` commutes with the Koszul twists: both `τ i'` and `i' τ` solve
-`F + h δ F = i τ`, and `1 + h δ` is injective. -/
+/-- The perturbed inclusion $`i'` commutes with the Koszul twists: both $`\tau i'` and $`i' \tau`
+solve $`F + h \delta F = i \tau`, and $`1 + h \delta` is injective. -/
 private theorem map_koszulTwist_comp_perturb_incl
     (hδdeg : LinearMap.IsHomogeneous δ (gradedPiece G) (gradedPiece G) 1)
     (hδfil : ∀ n, Submodule.map δ (filtration R M (n + 1)) ≤ filtration R M n) :
@@ -454,10 +457,10 @@ private theorem map_koszulTwist_comp_perturb_incl
   rw [← e3, ← e1, map_add, e4, e5, map_neg, neg_neg]
 
 include hsq in
-/-- **The perturbed tensor-trick differential is a coderivation.**  Perturbing the tensor-trick
-contraction by an odd graded coderivation `δ` which lowers tensor length, the perturbed
-differential `D' = D + p X i` of `Tᶜ(N)` is again a graded coderivation for the Koszul signs of
-the grading of `N`. -/
+/-- *The perturbed tensor-trick differential is a coderivation.*  Perturbing the tensor-trick
+contraction by an odd graded coderivation {lean}`δ` which lowers tensor length, the perturbed
+differential $`D' = D + p X i` of $`T^c(N)` is again a graded coderivation for the Koszul signs of
+the grading of {lean}`N`. -/
 theorem isGradedCoderivation_reducedTensorWords_perturbedDifferential
     (hδ : IsGradedCoderivation G 1 δ)
     (hδdeg : LinearMap.IsHomogeneous δ (gradedPiece G) (gradedPiece G) 1)

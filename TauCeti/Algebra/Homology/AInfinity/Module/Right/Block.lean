@@ -7,25 +7,31 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded
 public import TauCeti.Data.Nat.SeqBlock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The terms of ungraded `A∞` relations on blocks of a sequence
+# The terms of ungraded $`A_\infty` relations on blocks of a sequence
 
-Identities between the relations of ungraded `A∞` modules, bimodules and their morphisms split a
-tuple of inputs into consecutive pieces in many ways at once. They are easiest to check on inputs
-written as blocks `(bᵢ, …, bᵢ₊ⱼ₋₁)` of one sequence `b : ℕ → A` (`TauCeti.seqBlock b i j`): every
-tuple is such a block (`TauCeti.exists_eq_seqBlock`), splitting a block only moves the endpoints of
-blocks, and the arities of the operations become natural numbers on which no tuple depends.
+Identities between the relations of ungraded $`A_\infty` modules, bimodules and their morphisms
+split a tuple of inputs into consecutive pieces in many ways at once. They are easiest to check on
+inputs written as blocks $`(b_i, \ldots, b_{i+j-1})` of one sequence $`b : \mathbb{N} \to A`
+({forward_lean}`TauCeti.seqBlock b i j`): every tuple is such a block
+({name}`TauCeti.exists_eq_seqBlock`), splitting a block only moves the endpoints of blocks, and the
+arities of the operations become natural numbers on which no tuple depends.
 
-In this form the differential terms `TauCeti.ungradedStasheffDiff` of a relation on a block replace
-the entry `bᵢ₊ₗ` of the sequence by its differential (`TauCeti.ungradedStasheffDiff_seqBlock`), and
-the product terms `TauCeti.ungradedStasheffMul` replace two adjacent entries by their product, the
-sequence `TauCeti.seqContract b (i + l)` (`TauCeti.ungradedStasheffMul_seqBlock`).
+In this form the differential terms {name}`TauCeti.ungradedStasheffDiff` of a relation on a block
+replace the entry $`b_{i+l}` of the sequence by its differential
+({forward}`TauCeti.ungradedStasheffDiff_seqBlock`), and the product terms
+{name}`TauCeti.ungradedStasheffMul` replace two adjacent entries by their product, the sequence
+{name}`TauCeti.seqContract` of $`b` at $`i + l` ({forward}`TauCeti.ungradedStasheffMul_seqBlock`).
 
 ## Main results
 
-* `TauCeti.ungradedStasheffDiff_seqBlock` and `TauCeti.ungradedStasheffMul_seqBlock`: the
-  differential and product terms of a relation on a block.
+* {forward}`TauCeti.ungradedStasheffDiff_seqBlock` and
+  {forward}`TauCeti.ungradedStasheffMul_seqBlock`: the differential and product terms of a relation
+  on a block.
 -/
 
 public section
@@ -37,8 +43,9 @@ namespace TauCeti
 variable {R A V : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup V] [Module R V]
   (φ : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) V)
 
-/-- **The differential terms on a block**: the differential terms of the relation of length `s` on
-the block of `b` starting at `bᵢ` replace one entry `bᵢ₊ₗ` of the sequence by its differential. -/
+/-- *The differential terms on a block*: the differential terms of the relation of length {lean}`s`
+on the block of {lean}`b` starting at $`b_i` replace one entry $`b_{i+l}` of the sequence by its
+differential. -/
 theorem ungradedStasheffDiff_seqBlock (d : A →ₗ[R] A) (b : ℕ → A) (i s : ℕ) :
     ungradedStasheffDiff φ d s (seqBlock b i s) =
       ∑ l ∈ range s, φ s (seqBlock (Function.update b (i + l) (d (b (i + l)))) i s) := by
@@ -52,9 +59,9 @@ theorem ungradedStasheffDiff_seqBlock (d : A →ₗ[R] A) (b : ℕ → A) (i s :
     rw [Function.update_of_ne ht, seqBlock_apply, seqBlock_apply,
       Function.update_of_ne (by omega)]
 
-/-- **The product terms on a block**: the product terms of the relation of length `s` on the block
-of `b` starting at `bᵢ` replace two adjacent entries `bᵢ₊ₗ` and `bᵢ₊ₗ₊₁` of the sequence by their
-product, leaving a block of length `s - 1`. -/
+/-- *The product terms on a block*: the product terms of the relation of length {lean}`s` on the
+block of {lean}`b` starting at $`b_i` replace two adjacent entries $`b_{i+l}` and $`b_{i+l+1}` of
+the sequence by their product, leaving a block of length $`s - 1`. -/
 theorem ungradedStasheffMul_seqBlock (b : ℕ → A) (i s : ℕ) :
     ungradedStasheffMul φ s (seqBlock b i s) =
       ∑ l ∈ range (s - 1), φ (s - 1) (seqBlock (seqContract b (i + l)) i (s - 1)) := by

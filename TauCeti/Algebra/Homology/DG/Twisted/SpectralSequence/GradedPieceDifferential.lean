@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Splitting
 public import TauCeti.Algebra.Homology.DG.Twisted.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential between two graded pieces of the index filtration
 
-The twisted differential of a family supported on the generators of index `p` has components at
-the generators of index at most `p`: at index `p` it is `dM`, and only the twisting contribution
-strictly lowers the index, because the twisting cocycle is one-sided.  Restricting it to the
-generators of index `q` gives a map from the graded piece of index `p` to that of index `q`
-(`TauCeti.TwistingCocycle.indexGradedPieceD1X`).  For `q + 1 = p` it sends cycles to cycles: on a
-cycle of the graded piece of index `p` the component at index `p` vanishes, so the full
-differential lies in the filtration stage of index `q`.  Its component between a generator `x` of
-index `b + 1` and a generator `y` of index `b` is `α ↦ α · m x y`, up to the Koszul sign.
+The twisted differential of a family supported on the generators of index $`p` has components at the
+generators of index at most $`p`: at index $`p` it is $`dM`, and only the twisting contribution
+strictly lowers the index, because the twisting cocycle is one-sided. Restricting it to the
+generators of index $`q` gives a map from the graded piece of index $`p` to that of index $`q`
+({forward}`TauCeti.TwistingCocycle.indexGradedPieceD1X`). For $`q + 1 = p` it sends cycles to
+cycles: on a cycle of the graded piece of index $`p` the component at index $`p` vanishes, so the
+full differential lies in the filtration stage of index $`q`. Its component between a generator $`x`
+of index $`b + 1` and a generator $`y` of index $`b` is $`\alpha \mapsto \alpha \cdot m x y`, up to
+the Koszul sign.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.indexGradedPieceD1X`: the restriction of the twisted differential from
-  the graded piece of index `p` to that of index `q`.
+* {forward}`TauCeti.TwistingCocycle.indexGradedPieceD1X`: the restriction of the twisted
+  differential from the graded piece of index $`p` to that of index $`q`.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.d_indexGradedPieceD1X`: for `q + 1 = p`, it sends cycles to cycles.
-* `TauCeti.TwistingCocycle.shiftedModuleComplexXEquiv_indexGradedPieceEval_D1X_single`: its
-  entries under the splitting of `TauCeti.indexGradedPieceHomologyIso`.
+* {forward}`TauCeti.TwistingCocycle.d_indexGradedPieceD1X`: for $`q + 1 = p`, it sends cycles to
+  cycles.
+* {forward}`TauCeti.TwistingCocycle.shiftedModuleComplexXEquiv_indexGradedPieceEval_D1X_single`: its
+  entries under the splitting of {name}`TauCeti.indexGradedPieceHomologyIso`.
 
 ## References
 
@@ -58,8 +63,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   (m : TwistingCocycle 𝒜 d P ind) (hM : IsDGRightModule h ℳ dM)
 
-/-- The restriction to the generators of index `q` of the twisted differential, from the degree-`n`
-term of the graded piece of index `p` to the degree-`(n + 1)` term of that of index `q`. -/
+/-- The restriction to the generators of index {lean}`q` of the twisted differential, from the
+degree-{lean}`n` term of the graded piece of index {lean}`p` to the degree-$`(n + 1)` term of that
+of index {lean}`q`. -/
 noncomputable def indexGradedPieceD1X (q p n : ℤ) :
     (indexGradedPieceComplex hM ind p).X n →ₗ[R] (indexGradedPieceComplex hM ind q).X (n + 1) :=
   (indexGradedPieceComplexXEquiv hM ind q (n + 1)).symm.toLinearMap ∘ₗ
@@ -72,8 +78,8 @@ noncomputable def indexGradedPieceD1X (q p n : ℤ) :
       exact this) ∘ₗ
     (indexGradedPieceComplexXEquiv hM ind p n).toLinearMap
 
-/-- `indexGradedPieceD1X` restricts the twisted differential of the family extended by zero to the
-generators of index `q`. -/
+/-- {name}`indexGradedPieceD1X` restricts the twisted differential of the family extended by zero to
+the generators of index {lean}`q`. -/
 @[simp]
 theorem indexGradedPieceComplexXEquiv_indexGradedPieceD1X (q p n : ℤ)
     (f : (indexGradedPieceComplex hM ind p).X n) :
@@ -87,8 +93,8 @@ theorem indexGradedPieceComplexXEquiv_indexGradedPieceD1X (q p n : ℤ)
   -- The remaining equation holds by unfolding the corestriction of the codomain.
   rfl
 
-/-- The twisted differential of a cycle of the graded piece of index `p = q + 1`, extended by
-zero, vanishes at the generators of index greater than `q`. -/
+/-- The twisted differential of a cycle of the graded piece of index $`p = q + 1`, extended by
+zero, vanishes at the generators of index greater than {lean}`q`. -/
 theorem twistedDifferential_indexExtend_eq_zero (q p : ℤ) (hqp : q + 1 = p) (n : ℤ)
     (f : (indexGradedPieceComplex hM ind p).X n)
     (hf : ((indexGradedPieceComplex hM ind p).d n (n + 1)).hom f = 0) :
@@ -114,7 +120,7 @@ theorem twistedDifferential_indexExtend_eq_zero (q p : ℤ) (hqp : q + 1 = p) (n
     simpa [twistedDifferential_apply] using this.symm
 
 /-- The restriction of the twisted differential sends the cycles of the graded piece of index
-`p = q + 1` to cycles of the graded piece of index `q`. -/
+$`p = q + 1` to cycles of the graded piece of index {lean}`q`. -/
 theorem d_indexGradedPieceD1X (q p : ℤ) (hqp : q + 1 = p) (n : ℤ)
     (f : (indexGradedPieceComplex hM ind p).X n)
     (hf : ((indexGradedPieceComplex hM ind p).d n (n + 1)).hom f = 0) :
@@ -135,9 +141,9 @@ section Components
 
 variable [DecidableEq P] {b : ℤ} (x : {x : P // ind x = b + 1}) (y : {y : P // ind y = b})
 
-/-- **The entries of the first differential, on chains**: inserting `α` at a generator `x` of
-index `b + 1`, restricting the twisted differential to the generators of index `b` and evaluating
-at such a generator `y` gives `α · m x y`, up to the Koszul sign. -/
+/-- *The entries of the first differential, on chains*: inserting {lean}`α` at a generator {lean}`x`
+of index $`b + 1`, restricting the twisted differential to the generators of index {lean}`b` and
+evaluating at such a generator {lean}`y` gives $`\alpha \cdot m x y`, up to the Koszul sign. -/
 theorem shiftedModuleComplexXEquiv_indexGradedPieceEval_D1X_single (n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (b + 1)).X n) :
     (shiftedModuleComplexXEquiv hM b (n + 1) (((indexGradedPieceEval hM ind y).f (n + 1)).hom

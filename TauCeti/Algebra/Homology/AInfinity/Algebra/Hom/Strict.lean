@@ -14,31 +14,32 @@ set_option doc.verso true
 /-!
 # Strict morphisms of A-infinity algebras
 
-A strict morphism of uncurved nonunital $`A_\infty` algebras is a degree-zero linear map that commutes
-with every unsuspended operation.  It is the special case of an $`A_\infty` morphism whose components
-above arity one vanish.  Applying the map letterwise gives the corresponding morphism between
-reduced tensor coalgebras; the deconcatenation naturality theorem records its coalgebra equation.
+A strict morphism of uncurved nonunital $`A_\infty` algebras is a degree-zero linear map that
+commutes with every unsuspended operation. It is the special case of an $`A_\infty` morphism whose
+components above arity one vanish. Applying the map letterwise gives the corresponding morphism
+between reduced tensor coalgebras; the deconcatenation naturality theorem records its coalgebra
+equation.
 
 This file bundles strict morphisms and supplies their extensionality, identity, composition, and
-strict-unit-preservation API.  It also identifies strict morphisms with general $`A_\infty` morphisms
-whose Taylor components above arity one vanish.  The operation equations are stated both as
-multilinear-map equalities and pointwise, so later constructions can use them without unfolding
-the structure.  The components of a composite also simplify when either factor is strict: a
-strict outer factor acts by its linear part, while a strict inner factor applies its linear part
-to every input.
+strict-unit-preservation API. It also identifies strict morphisms with general $`A_\infty` morphisms
+whose Taylor components above arity one vanish. The operation equations are stated both as
+multilinear-map equalities and pointwise, so later constructions can use them without unfolding the
+structure. The components of a composite also simplify when either factor is strict: a strict outer
+factor acts by its linear part, while a strict inner factor applies its linear part to every input.
 
 ## Main definitions
 
 * {forward}`TauCeti.AInfinityStrictHom`: a strict morphism of nonunital $`A_\infty` algebras.
 * {forward}`TauCeti.AInfinityStrictHom.barMap`: its letterwise map on reduced tensor words.
-* {forward}`TauCeti.AInfinityStrictHom.toAInfinityHom`: a strict morphism as an $`A_\infty` morphism.
+* {forward}`TauCeti.AInfinityStrictHom.toAInfinityHom`: a strict morphism as an $`A_\infty`
+  morphism.
 * {forward}`TauCeti.AInfinityHom.IsStrict`: the Taylor components above arity one vanish.
 * {forward}`TauCeti.AInfinityStrictUnitalHom`: a strict morphism preserving chosen strict units.
 
 ## Main results
 
-* {forward}`TauCeti.AInfinityHom.isStrict_iff_exists_eq_toAInfinityHom`: the strict $`A_\infty` morphisms
-  are exactly the images of strict morphisms.
+* {forward}`TauCeti.AInfinityHom.isStrict_iff_exists_eq_toAInfinityHom`: the strict $`A_\infty`
+  morphisms are exactly the images of strict morphisms.
 * {forward}`TauCeti.AInfinityHom.component_comp_of_isStrict_outer` and
   {forward}`TauCeti.AInfinityHom.component_comp_of_isStrict_inner`: the component formulas for a
   composite having a strict factor.
@@ -67,9 +68,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
 
 /-- A strict morphism of uncurved nonunital $`A_\infty` algebras.
 
-The underlying linear map has degree zero and intertwines every operation {name (full := AInfinityAlgebra.m)}`m` $`n`.  In particular,
-the arity-one equation says that it is a chain map, while the arity-two equation says that it
-preserves the binary product. -/
+The underlying linear map has degree zero and intertwines every operation
+{name (full := AInfinityAlgebra.m)}`m` $`n`. In particular, the arity-one equation says that it is a
+chain map, while the arity-two equation says that it preserves the binary product. -/
 structure AInfinityStrictHom (AA : AInfinityAlgebra R A) (BB : AInfinityAlgebra R B)
     extends A →ₗ[R] B where
   /-- A strict morphism preserves the internal degree. -/
@@ -355,7 +356,8 @@ namespace AInfinityStrictHom
 
 variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} {CC : AInfinityAlgebra R C}
 
-/-- A strict morphism as an $`A_\infty` morphism: its bar map applies the morphism to every letter. -/
+/-- A strict morphism as an $`A_\infty` morphism: its bar map applies the morphism to every letter.
+-/
 noncomputable def toAInfinityHom (f : AInfinityStrictHom AA BB) : AInfinityHom AA BB where
   barMap := f.barMap
   isCoalgHom_barMap := by
@@ -375,8 +377,8 @@ theorem taylor_toAInfinityHom (f : AInfinityStrictHom AA BB) :
   rw [AInfinityHom.taylor_def, barMap_toAInfinityHom, barMap_def,
     ReducedTensorWords.letter_comp_map]
 
-/-- Composing an $`A_\infty` morphism with a strict morphism applies the strict morphism to its Taylor
-components. -/
+/-- Composing an $`A_\infty` morphism with a strict morphism applies the strict morphism to its
+Taylor components. -/
 theorem taylor_toAInfinityHom_comp (g : AInfinityStrictHom BB CC) (f : AInfinityHom AA BB) :
     (g.toAInfinityHom.comp f).taylor = g.toLinearMap ∘ₗ f.taylor := by
   rw [AInfinityHom.taylor_comp, taylor_toAInfinityHom, LinearMap.comp_assoc,

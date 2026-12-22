@@ -9,32 +9,35 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Module.TransferInstance
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for differential graded right modules
 
-A morphism `f : A ⟶ B` of differential graded algebras turns every right DG `B`-module into
-a right DG `A`-module by the action `x · a = x · f(a)`.  This file packages that construction
-without installing a global module instance depending on `f`: the carrier is the wrapper
-`TauCeti.DGRightModule.RestrictScalars f M`.
+A morphism $`f : A \longrightarrow B` of differential graded algebras turns every right DG
+$`B`-module into a right DG $`A`-module by the action $`x \cdot a = x \cdot f(a)`. This file
+packages that construction without installing a global module instance depending on $`f`: the
+carrier is the wrapper {forward}`TauCeti.DGRightModule.RestrictScalars` applied to $`f` and $`M`.
 
 Restriction preserves the underlying grading and differential.  A morphism of right DG
-`B`-modules is therefore also a morphism after restriction, and this operation preserves identity
+$`B`-modules is therefore also a morphism after restriction, and this operation preserves identity
 maps and composition.  These constructions are the underived restriction-of-scalars input for
 the DG categories of modules and their later derived functors.
 
 ## Main definitions
 
-* `TauCeti.DGRightModule.RestrictScalars`: the carrier of a module restricted along a DG algebra
-  morphism.
-* `TauCeti.IsDGRightModule.restrictScalars`: the restricted right DG module structure.
-* `TauCeti.IsDGRightModule.restrictScalarsGradingEquiv`: the restricted grading has the same
-  pieces.
-* `TauCeti.DGRightModuleHom.restrictScalars`: restriction of a right DG module morphism.
+* {forward}`TauCeti.DGRightModule.RestrictScalars`: the carrier of a module restricted along a DG
+  algebra morphism.
+* {forward}`TauCeti.IsDGRightModule.restrictScalars`: the restricted right DG module structure.
+* {forward}`TauCeti.IsDGRightModule.restrictScalarsGradingEquiv`: the restricted grading has the
+  same pieces.
+* {forward}`TauCeti.DGRightModuleHom.restrictScalars`: restriction of a right DG module morphism.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.
 -/
 
 public section
@@ -56,8 +59,8 @@ namespace DGRightModule
 
 /-- The carrier of a right module after restriction of scalars along a DG algebra morphism.
 
-The wrapper keeps the restricted `Aᵐᵒᵖ`-module instance local to the chosen morphism `f`.
-Its additive group and `R`-module structures are those of `M`. -/
+The wrapper keeps the restricted $`A^{mop}`-module instance local to the chosen morphism $`f`.
+Its additive group and {lean}`R`-module structures are those of {lean}`M`. -/
 structure RestrictScalars (_f : DGAlgHom hA hB) (M : Type uM) where
   /-- The element of the original module underlying a restricted element. -/
   val : M
@@ -98,7 +101,7 @@ instance : Module R (RestrictScalars f M) :=
     { toFun := RestrictScalars.val, invFun := RestrictScalars.mk
       left_inv _ := rfl, right_inv _ := rfl, map_add' _ _ := rfl }
 
-/-- The identity `R`-linear equivalence from a restricted module to its original carrier. -/
+/-- The identity {lean}`R`-linear equivalence from a restricted module to its original carrier. -/
 def linearEquiv : RestrictScalars f M ≃ₗ[R] M where
   toFun := RestrictScalars.val
   invFun := RestrictScalars.mk
@@ -121,7 +124,7 @@ end ModuleR
 
 variable [Module Bᵐᵒᵖ M]
 
-/-- The restricted right action: `a : A` acts through `f a : B`. -/
+/-- The restricted right action: $`a : A` acts through {lean}`fun (a : A) => (f a : B)`. -/
 instance : Module Aᵐᵒᵖ (RestrictScalars f M) :=
   letI : Module Aᵐᵒᵖ M :=
     Module.compHom M (AlgHom.op f.toGradedAlgHom.toAlgHom).toRingHom
@@ -130,11 +133,11 @@ instance : Module Aᵐᵒᵖ (RestrictScalars f M) :=
       left_inv _ := rfl, right_inv _ := rfl, map_add' _ _ := rfl }
 
 /-- On underlying elements, restricted scalar multiplication is multiplication by the image
-under `f`. -/
+under {lean}`f`. -/
 theorem val_op_smul (a : A) (x : RestrictScalars f M) :
     (op a • x).val = op (f a) • x.val := rfl
 
-/-- On underlying elements, an opposite scalar acts through its image under `f`. -/
+/-- On underlying elements, an opposite scalar acts through its image under {lean}`f`. -/
 @[simp]
 theorem val_smul_eq (a : Aᵐᵒᵖ) (x : RestrictScalars f M) :
     (a • x).val = AlgHom.op f.toGradedAlgHom.toAlgHom a • x.val := rfl
@@ -382,7 +385,7 @@ theorem gradedSMul_restrictScalarsGrading [Module Bᵐᵒᵖ M]
 
 variable {P : Type uP}
 
-/-- The identification of `P → f^* M` with `P → M`, coordinatewise. -/
+/-- The identification of $`P \to f^* M` with $`P \to M`, coordinatewise. -/
 def restrictScalarsPiEquiv :
     (P → DGRightModule.RestrictScalars f M) ≃ₗ[R] (P → M) :=
   LinearEquiv.piCongrRight fun _ ↦ DGRightModule.RestrictScalars.linearEquiv f M

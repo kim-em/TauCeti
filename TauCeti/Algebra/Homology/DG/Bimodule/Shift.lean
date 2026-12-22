@@ -10,22 +10,24 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Shift
 public import TauCeti.Algebra.Module.GradedModule.KoszulTwist.Algebra
 public import TauCeti.Algebra.Ring.NegOnePow
 
+set_option doc.verso true
+
 /-!
 # Cohomological shifts of DG bimodules
 
-The shift `M[n]` of an `(A,B)`-DG bimodule has `M[n]ᵖ = Mᵖ⁺ⁿ` and differential
-`(-1)^n dM`. Its right action is unchanged, whereas a homogeneous left scalar `a` acts by
-`(-1)^(n |a|) a`. Both signs are needed for the two Leibniz identities. These shifts supply,
+The shift $`M[n]` of an $`(A,B)`-DG bimodule has $`M[n]^p = M^{p+n}` and differential
+$`(-1)^n d_M`. Its right action is unchanged, whereas a homogeneous left scalar $`a` acts by
+$`(-1)^{n |a|} a`. Both signs are needed for the two Leibniz identities. These shifts supply,
 in particular, the shifted inverse-dualizing bimodule used as a tensor-algebra generator in
 Calabi--Yau completions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4.
 
 The grading and differential construction follows the right-module shift in
-`TauCeti.Algebra.Homology.Curved.Module.Right.Shift`; the signed left action is additional.
+{module}`TauCeti.Algebra.Homology.Curved.Module.Right.Shift`; the signed left action is additional.
 -/
 
 public section
@@ -44,7 +46,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
   {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB}
 
 /-- The cohomological shift of a DG bimodule, with the left action restricted along the
-Koszul automorphism of parameter `n`, and the original right action. -/
+Koszul automorphism of parameter {lean}`n`, and the original right action. -/
 -- The carrier must reduce to `M` to state the element-level action and differential formulas.
 @[expose, implicit_reducible]
 noncomputable def shift (M : DGBimoduleCat.{uR, uA, uB, uM} hA hB) (n : ℤ) :
@@ -106,7 +108,7 @@ noncomputable def shift (M : DGBimoduleCat.{uR, uA, uB, uM} hA hB) (n : ℤ) :
           leibniz := fun ha x ↦ hleft ha x } }
 
 /-- The underlying base module is unchanged by cohomological shift. This identification is
-not left `A`-linear in general: the left action is twisted. -/
+not left {lean}`A`-linear in general: the left action is twisted. -/
 noncomputable def shiftEquiv (M : DGBimoduleCat.{uR, uA, uB, uM} hA hB) (n : ℤ) :
     M.shift n ≃ₗ[R] M := LinearEquiv.refl R M
 
@@ -126,7 +128,8 @@ theorem shift_grading (M : DGBimoduleCat.{uR, uA, uB, uM} hA hB) (n p : ℤ) :
     (M.shift n).grading p = M.grading (p + n) := by
   simp only [shift, InternalGrading.shift_piece, InternalGrading.ofDecomposition_piece]
 
-/-- The underlying-module identification sends shifted degree `p` to original degree `p+n`. -/
+/-- The underlying-module identification sends shifted degree {lean}`p` to original degree $`p+n`.
+-/
 @[simp]
 theorem shiftEquiv_mem_grading_iff (M : DGBimoduleCat.{uR, uA, uB, uM} hA hB) (n p : ℤ)
     (x : M.shift n) : shiftEquiv M n x ∈ M.grading (p + n) ↔ x ∈ (M.shift n).grading p := by

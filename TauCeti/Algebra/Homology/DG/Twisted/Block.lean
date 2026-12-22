@@ -7,68 +7,80 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.Continuation
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-triangular twisting cocycles and continuation cocycles
 
-Let `(P, ind)` and `(Q, indQ)` be finite graded sets of generators. Grade their disjoint union by
-`ind x + 1` on `P` and `indQ y` on `Q`. A twisting cocycle `m` on `P ⊕ Q` which never goes from `Q`
-back to `P`, `m (inr y) (inl x) = 0`, is block upper triangular:
+Let $`(P, \operatorname{ind})` and $`(Q, \operatorname{indQ})` be finite graded sets of generators.
+Grade their disjoint union by $`\operatorname{ind}(x) + 1` on $`P` and $`\operatorname{indQ}(y)` on
+$`Q`. A twisting cocycle $`m` on $`P \oplus Q` which never goes from $`Q` back to $`P`,
+$`m(\operatorname{inr}(y), \operatorname{inl}(x)) = 0`, is block upper triangular:
 
-`m = [[mP, μ], [0, mQ]]`.
+$`m = \begin{pmatrix} \mathit{mP} & \mu \\ 0 & \mathit{mQ} \end{pmatrix}`.
 
-Its diagonal blocks are twisting cocycles on `(P, ind)` and on `(Q, indQ)`
-(`TauCeti.TwistingCocycle.blockLeft`, `TauCeti.TwistingCocycle.blockRight`): the shift of the
-index of `P` by one does not change the differences of indices of `P`, which are all that the
-twisting equation sees. The off-diagonal block, corrected by the sign `(-1) ^ ind x` of its row,
-`ν x y = (-1) ^ ind x • μ x y`, is a continuation cocycle from `mP` to `mQ`
-(`TauCeti.TwistingCocycle.blockContinuation`): the twisting equation of `m` at `(inl x, inr y)` is
-the continuation equation of `ν` at `(x, y)`.
+Its diagonal blocks are twisting cocycles on $`(P, \operatorname{ind})` and on
+$`(Q, \operatorname{indQ})` ({forward}`TauCeti.TwistingCocycle.blockLeft`,
+{forward}`TauCeti.TwistingCocycle.blockRight`): the shift of the index of $`P` by one does not
+change the differences of indices of $`P`, which are all that the twisting equation sees. The
+off-diagonal block, corrected by the sign $`(-1)^{\operatorname{ind}(x)}` of its row,
+$`\nu(x, y) = (-1)^{\operatorname{ind}(x)} \cdot \mu(x, y)`, is a continuation cocycle from
+$`\mathit{mP}` to $`\mathit{mQ}` ({forward}`TauCeti.TwistingCocycle.blockContinuation`): the
+twisting equation of $`m` at $`(\operatorname{inl}(x), \operatorname{inr}(y))` is the continuation
+equation of $`\nu` at $`(x, y)`.
 
-Conversely, every continuation cocycle `ν` from `mP` to `mQ` without entries strictly increasing
-the index (automatic over a cohomologically nonpositive algebra,
-`TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`) is the off-diagonal block of the
-twisting cocycle `[[mP, (-1) ^ ind x • ν], [0, mQ]]` on `P ⊕ Q`
-(`TauCeti.ContinuationCocycle.cone`), and the two constructions are inverse to each other
-(`TauCeti.ContinuationCocycle.blockLeft_cone`, `TauCeti.ContinuationCocycle.blockRight_cone`,
-`TauCeti.ContinuationCocycle.blockContinuation_cone_ν`,
-`TauCeti.TwistingCocycle.cone_blockContinuation`). So continuation cocycles are the same thing as
-block-triangular twisting cocycles on the disjoint union, with the index of the source shifted by
-one.
+Conversely, every continuation cocycle $`\nu` from $`\mathit{mP}` to $`\mathit{mQ}` without entries
+strictly increasing the index (automatic over a cohomologically nonpositive algebra,
+{name}`TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`) is the off-diagonal block of the
+twisting cocycle
+$`\begin{pmatrix} \mathit{mP} & (-1)^{\operatorname{ind}(x)} \cdot \nu \\ 0 & \mathit{mQ} \end{pmatrix}`
+on $`P \oplus Q` ({forward}`TauCeti.ContinuationCocycle.cone`), and the two constructions are
+inverse to each other ({forward}`TauCeti.ContinuationCocycle.blockLeft_cone`,
+{forward}`TauCeti.ContinuationCocycle.blockRight_cone`,
+{forward}`TauCeti.ContinuationCocycle.blockContinuation_cone_ν`,
+{forward}`TauCeti.TwistingCocycle.cone_blockContinuation`). So continuation cocycles are the same
+thing as block-triangular twisting cocycles on the disjoint union, with the index of the source
+shifted by one.
 
-This is how continuation maps arise in Morse theory. A homotopy from a Morse function `f₀` to a
-Morse function `f₁` on `M` is realized by a field on `M × ℝ` whose time component is positive in
-the slab `M × (0, 1)`; the critical points of the corresponding function on the slab are the points
-`(p, 0)` for the critical points `p` of `f₀`, of index `ind p + 1`, and `(q, 1)` for those of `f₁`,
-of index `ind q`, and no trajectory goes from the level `1` back to the level `0`. The twisting
-cocycle of the slab is block upper triangular, its diagonal blocks are the cocycles of `f₀` and
-`f₁`, and its off-diagonal block is the continuation cocycle from the one to the other. The
-twisted complex of `ν.cone` is the mapping cone of the continuation map of `ν`
-(`TauCeti.ContinuationCocycle.coneTwistedCochainComplexIso`, in
-`TauCeti.Algebra.Homology.DG.Twisted.MappingCone`).
+This is how continuation maps arise in Morse theory. A homotopy from a Morse function $`f_0` to a
+Morse function $`f_1` on $`M` is realized by a field on $`M \times \mathbb{R}` whose time component
+is positive in the slab $`M \times (0, 1)`; the critical points of the corresponding function on the
+slab are the points $`(p, 0)` for the critical points $`p` of $`f_0`, of index
+$`\operatorname{ind}(p) + 1`, and $`(q, 1)` for those of $`f_1`, of index $`\operatorname{ind}(q)`,
+and no trajectory goes from the level $`1` back to the level $`0`. The twisting cocycle of the slab
+is block upper triangular, its diagonal blocks are the cocycles of $`f_0` and $`f_1`, and its
+off-diagonal block is the continuation cocycle from the one to the other. The twisted complex of
+the cone of $`\nu` ({forward}`TauCeti.ContinuationCocycle.cone`) is the mapping cone of the
+continuation map of $`\nu`
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.MappingCone")}`TauCeti.ContinuationCocycle.coneTwistedCochainComplexIso`,
+in {module -checked}`TauCeti.Algebra.Homology.DG.Twisted.MappingCone`).
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.blockLeft`, `TauCeti.TwistingCocycle.blockRight`: the diagonal blocks
-  of a block-triangular twisting cocycle on `P ⊕ Q`.
-* `TauCeti.TwistingCocycle.blockContinuation`: its off-diagonal block, as a continuation cocycle
-  between the diagonal blocks.
-* `TauCeti.ContinuationCocycle.cone`: the block-triangular twisting cocycle on `P ⊕ Q` of a
-  continuation cocycle.
+* {forward}`TauCeti.TwistingCocycle.blockLeft`, {forward}`TauCeti.TwistingCocycle.blockRight`: the
+  diagonal blocks of a block-triangular twisting cocycle on $`P \oplus Q`.
+* {forward}`TauCeti.TwistingCocycle.blockContinuation`: its off-diagonal block, as a continuation
+  cocycle between the diagonal blocks.
+* {forward}`TauCeti.ContinuationCocycle.cone`: the block-triangular twisting cocycle on
+  $`P \oplus Q` of a continuation cocycle.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.blockContinuation_ν_eq_zero_of_lt`: the off-diagonal block has no
-  entries strictly increasing the index.
-* `TauCeti.ContinuationCocycle.blockLeft_cone`, `TauCeti.ContinuationCocycle.blockRight_cone`,
-  `TauCeti.ContinuationCocycle.blockContinuation_cone_ν`: the blocks of `ν.cone` are `mP`, `mQ`
-  and `ν`.
-* `TauCeti.TwistingCocycle.cone_blockContinuation`: a block-triangular twisting cocycle is the
-  cone of its off-diagonal block.
-* `TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inl`,
-  `TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inr`: the twisted differential of
-  `ν.cone` is block-triangular, with the twisted differentials of `mP` and `mQ` on the diagonal and
-  `(-1) ^ (n + 1)` times the continuation map of `ν` in total degree `n` off the diagonal.
+* {forward}`TauCeti.TwistingCocycle.blockContinuation_ν_eq_zero_of_lt`: the off-diagonal block has
+  no entries strictly increasing the index.
+* {forward}`TauCeti.ContinuationCocycle.blockLeft_cone`,
+  {forward}`TauCeti.ContinuationCocycle.blockRight_cone`,
+  {forward}`TauCeti.ContinuationCocycle.blockContinuation_cone_ν`: the blocks of the cone of
+  $`\nu` are $`\mathit{mP}`, $`\mathit{mQ}` and $`\nu`.
+* {forward}`TauCeti.TwistingCocycle.cone_blockContinuation`: a block-triangular twisting cocycle is
+  the cone of its off-diagonal block.
+* {forward}`TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inl`,
+  {forward}`TauCeti.ContinuationCocycle.twistedDifferential_cone_apply_inr`: the twisted
+  differential of the cone of $`\nu` is block-triangular, with the twisted differentials of
+  $`\mathit{mP}` and $`\mathit{mQ}` on the diagonal and $`(-1)^{n + 1}` times the continuation map
+  of $`\nu` in total degree $`n` off the diagonal.
 
 ## References
 
@@ -88,36 +100,37 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} {d : A →ₗ[R] A}
   {P : Type uP} {Q : Type uQ} [Fintype P] [Fintype Q] {ind : P → ℤ} {indQ : Q → ℤ}
 
-/-- The sign of a term `a * b` of the twisting equation on `P ⊕ Q` through a generator of `P`,
-multiplied by the sign of the row, is the sign of the column of `b`. -/
+/-- The sign of a term $`a \cdot b` of the twisting equation on $`P \oplus Q` through a generator of
+$`P`, multiplied by the sign of the row, is the sign of the column of {lean}`b`. -/
 private theorem negOnePow_smul_negOnePow_smul_mul_left (i j : ℤ) (a b : A) :
     i.negOnePow • (i + 1 - (j + 1)).negOnePow • (a * b) = a * j.negOnePow • b := by
   rw [mul_smul_comm, smul_smul, add_sub_add_right_eq_sub, Int.negOnePow_mul_negOnePow_sub]
 
-/-- The sign of a term `a * b` of the twisting equation on `P ⊕ Q` through a generator of `Q`,
-multiplied by the sign `(-1) ^ i` of the row, is the sign of the continuation equation applied to
-`(-1) ^ i • a`. -/
+/-- The sign of a term $`a \cdot b` of the twisting equation on $`P \oplus Q` through a generator of
+$`Q`, multiplied by the sign $`(-1)^i` of the row, is the sign of the continuation equation applied
+to $`(-1)^i \cdot a`. -/
 private theorem negOnePow_smul_negOnePow_smul_mul_right (i j : ℤ) (a b : A) :
     i.negOnePow • (i + 1 - j).negOnePow • (a * b) =
       (i - j - 1).negOnePow • (i.negOnePow • a * b) := by
   rw [Int.negOnePow_add_one_sub, smul_mul_assoc, smul_comm]
 
-/-- The sign of a term `a * (-1) ^ j • b` of the twisting equation of the cone through a generator
-of `P` is the sign `(-1) ^ i` of its row. -/
+/-- The sign of a term $`a \cdot (-1)^j \cdot b` of the twisting equation of the cone through a
+generator of $`P` is the sign $`(-1)^i` of its row. -/
 private theorem negOnePow_smul_mul_negOnePow_smul (i j : ℤ) (a b : A) :
     (i + 1 - (j + 1)).negOnePow • (a * j.negOnePow • b) = i.negOnePow • (a * b) := by
   rw [← negOnePow_smul_negOnePow_smul_mul_left i j, smul_comm, Int.negOnePow_smul_negOnePow_smul]
 
-/-- The sign of a term `(-1) ^ i • a * b` of the twisting equation of the cone through a generator
-of `Q` is the sign `(-1) ^ i` of its row times the sign of the continuation equation. -/
+/-- The sign of a term $`(-1)^i \cdot a \cdot b` of the twisting equation of the cone through a
+generator of $`Q` is the sign $`(-1)^i` of its row times the sign of the continuation equation. -/
 private theorem negOnePow_smul_negOnePow_smul_mul (i j : ℤ) (a b : A) :
     (i + 1 - j).negOnePow • (i.negOnePow • a * b) =
       i.negOnePow • (i - j - 1).negOnePow • (a * b) := by
   rw [Int.negOnePow_add_one_sub, smul_mul_assoc, smul_comm]
 
 omit [Fintype P] [Fintype Q] in
-/-- For the grading of `P ⊕ Q` by `ind x + 1` on `P` and `indQ y` on `Q`, an entry of a twisting
-cocycle from `inl x` to `inr y` has the degree `indQ y - ind x` of an entry of a continuation
+/-- For the grading of $`P \oplus Q` by {lean}`ind x + 1` on {lean}`P` and {lean}`indQ y` on
+{lean}`Q`, an entry of a twisting cocycle from {lean}`(Sum.inl x : P ⊕ Q)` to
+{lean}`(Sum.inr y : P ⊕ Q)` has the degree {lean}`indQ y - ind x` of an entry of a continuation
 cocycle. -/
 theorem sumElim_inr_sub_sumElim_inl_add_one (x : P) (y : Q) :
     Sum.elim (fun x ↦ ind x + 1) indQ (.inr y) - Sum.elim (fun x ↦ ind x + 1) indQ (.inl x) + 1 =
@@ -131,8 +144,8 @@ namespace TwistingCocycle
 variable (m : TwistingCocycle 𝒜 d (P ⊕ Q) (Sum.elim (fun x ↦ ind x + 1) indQ))
   (h : ∀ x y, m.m (.inr y) (.inl x) = 0)
 
-/-- The **upper-left block** of a twisting cocycle on `P ⊕ Q` which never goes from `Q` to `P`:
-its entries between generators of `P`, a twisting cocycle on `(P, ind)`. -/
+/-- The *upper-left block* of a twisting cocycle on $`P \oplus Q` which never goes from {lean}`Q` to
+{lean}`P`: its entries between generators of {lean}`P`, a twisting cocycle on {lean}`(P, ind)`. -/
 def blockLeft : TwistingCocycle 𝒜 d P ind where
   m x y := m.m (.inl x) (.inl y)
   mem_graded x y := by
@@ -148,8 +161,9 @@ def blockLeft : TwistingCocycle 𝒜 d P ind where
 theorem blockLeft_m (x y : P) : (m.blockLeft h).m x y = m.m (.inl x) (.inl y) :=
   (rfl)
 
-/-- The **lower-right block** of a twisting cocycle on `P ⊕ Q` which never goes from `Q` to `P`:
-its entries between generators of `Q`, a twisting cocycle on `(Q, indQ)`. -/
+/-- The *lower-right block* of a twisting cocycle on $`P \oplus Q` which never goes from {lean}`Q`
+to {lean}`P`: its entries between generators of {lean}`Q`, a twisting cocycle on {lean}`(Q, indQ)`.
+-/
 def blockRight : TwistingCocycle 𝒜 d Q indQ where
   m x y := m.m (.inr x) (.inr y)
   mem_graded x y := by simpa using m.mem_graded (.inr x) (.inr y)
@@ -163,8 +177,9 @@ def blockRight : TwistingCocycle 𝒜 d Q indQ where
 theorem blockRight_m (x y : Q) : (m.blockRight h).m x y = m.m (.inr x) (.inr y) :=
   (rfl)
 
-/-- The **off-diagonal block** of a twisting cocycle on `P ⊕ Q` which never goes from `Q` to `P`,
-with the sign `(-1) ^ ind x` of its row: `ν x y = (-1) ^ ind x • m (inl x) (inr y)`, a
+/-- The *off-diagonal block* of a twisting cocycle on $`P \oplus Q` which never goes from {lean}`Q`
+to {lean}`P`, with the sign $`(-1)^{\operatorname{ind}(x)}` of its row:
+$`\nu(x, y) = (-1)^{\operatorname{ind}(x)} \cdot m(\operatorname{inl}(x), \operatorname{inr}(y))`, a
 continuation cocycle from the upper-left block to the lower-right block. -/
 def blockContinuation : ContinuationCocycle (m.blockLeft h) (m.blockRight h) where
   ν x y := (ind x).negOnePow • m.m (.inl x) (.inr y)
@@ -184,8 +199,8 @@ theorem blockContinuation_ν (x : P) (y : Q) :
     (m.blockContinuation h).ν x y = (ind x).negOnePow • m.m (.inl x) (.inr y) :=
   (rfl)
 
-/-- The off-diagonal block has no entries strictly increasing the index: `m (inl x) (inr y)`
-vanishes when `ind x + 1 ≤ indQ y`. -/
+/-- The off-diagonal block has no entries strictly increasing the index:
+{lean}`m.m (.inl x) (.inr y)` vanishes when {lean}`ind x + 1 ≤ indQ y`. -/
 theorem blockContinuation_ν_eq_zero_of_lt {x : P} {y : Q} (hxy : ind x < indQ y) :
     (m.blockContinuation h).ν x y = 0 := by
   rw [blockContinuation_ν, m.one_sided _ _ (by simp only [Sum.elim_inl, Sum.elim_inr]; omega),
@@ -200,8 +215,10 @@ namespace ContinuationCocycle
 variable {mP : TwistingCocycle 𝒜 d P ind} {mQ : TwistingCocycle 𝒜 d Q indQ}
   (ν : ContinuationCocycle mP mQ) (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0)
 
-/-- The twisting equation of the block matrix `[[mP, (-1) ^ ind x • ν], [0, mQ]]` at
-`(inl x, inr y)`: the continuation equation of `ν`, multiplied by the sign of `x`. -/
+/-- The twisting equation of the block matrix
+$`\begin{pmatrix} \mathit{mP} & (-1)^{\operatorname{ind}(x)} \cdot \nu \\ 0 & \mathit{mQ} \end{pmatrix}`
+at $`(\operatorname{inl}(x), \operatorname{inr}(y))`: the continuation equation of {name}`ν`,
+multiplied by the sign of {lean}`x`. -/
 private theorem twisting_cone_inl_inr (x : P) (y : Q) :
     d ((ind x).negOnePow • ν.ν x y) =
       ∑ z, (ind x + 1 - (ind z + 1)).negOnePow • (mP.m x z * (ind z).negOnePow • ν.ν z y) +
@@ -209,9 +226,11 @@ private theorem twisting_cone_inl_inr (x : P) (y : Q) :
   rw [map_zsmul_unit, ν.continuation, smul_add, Finset.smul_sum, Finset.smul_sum]
   simp only [negOnePow_smul_mul_negOnePow_smul, negOnePow_smul_negOnePow_smul_mul]
 
-/-- The **block-triangular twisting cocycle of a continuation cocycle** `ν` from `mP` to `mQ`
-without entries strictly increasing the index: the matrix `[[mP, (-1) ^ ind x • ν], [0, mQ]]` on
-`P ⊕ Q`, graded by `ind x + 1` on `P` and `indQ y` on `Q`. -/
+/-- The *block-triangular twisting cocycle of a continuation cocycle* {name}`ν` from {lean}`mP` to
+{lean}`mQ` without entries strictly increasing the index: the matrix
+$`\begin{pmatrix} \mathit{mP} & (-1)^{\operatorname{ind}(x)} \cdot \nu \\ 0 & \mathit{mQ} \end{pmatrix}`
+on $`P \oplus Q`, graded by $`\operatorname{ind}(x) + 1` on {lean}`P` and $`\operatorname{indQ}(y)`
+on {lean}`Q`. -/
 def cone : TwistingCocycle 𝒜 d (P ⊕ Q) (Sum.elim (fun x ↦ ind x + 1) indQ) where
   m
     | .inl x, .inl y => mP.m x y
@@ -249,7 +268,7 @@ theorem cone_m_inl_inr (x : P) (y : Q) :
     (ν.cone hν).m (.inl x) (.inr y) = (ind x).negOnePow • ν.ν x y :=
   (rfl)
 
-/-- The cone of a continuation cocycle never goes from `Q` to `P`. -/
+/-- The cone of a continuation cocycle never goes from {lean}`Q` to {lean}`P`. -/
 @[simp]
 theorem cone_m_inr_inl (x : P) (y : Q) : (ν.cone hν).m (.inr y) (.inl x) = 0 :=
   (rfl)
@@ -258,17 +277,17 @@ theorem cone_m_inr_inl (x : P) (y : Q) : (ν.cone hν).m (.inr y) (.inl x) = 0 :
 theorem cone_m_inr_inr (x y : Q) : (ν.cone hν).m (.inr x) (.inr y) = mQ.m x y :=
   (rfl)
 
-/-- The upper-left block of the cone of `ν : mP → mQ` is `mP`. -/
+/-- The upper-left block of the cone of $`\nu : \mathit{mP} \to \mathit{mQ}` is {lean}`mP`. -/
 @[simp]
 theorem blockLeft_cone : (ν.cone hν).blockLeft (ν.cone_m_inr_inl hν) = mP :=
   TwistingCocycle.ext fun x y ↦ by simp
 
-/-- The lower-right block of the cone of `ν : mP → mQ` is `mQ`. -/
+/-- The lower-right block of the cone of $`\nu : \mathit{mP} \to \mathit{mQ}` is {lean}`mQ`. -/
 @[simp]
 theorem blockRight_cone : (ν.cone hν).blockRight (ν.cone_m_inr_inl hν) = mQ :=
   TwistingCocycle.ext fun x y ↦ by simp
 
-/-- The off-diagonal block of the cone of `ν` has the entries of `ν`. -/
+/-- The off-diagonal block of the cone of {name}`ν` has the entries of {name}`ν`. -/
 theorem blockContinuation_cone_ν (x : P) (y : Q) :
     ((ν.cone hν).blockContinuation (ν.cone_m_inr_inl hν)).ν x y = ν.ν x y := by
   simp
@@ -282,15 +301,16 @@ open MulOpposite
 variable {M : Type uM} [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M] [SMulCommClass R Aᵐᵒᵖ M]
   {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ] {dM : M →ₗ[R] M}
 
-/-- On the generators of `P`, the twisted differential of `ν.cone` is the twisted differential
-of `mP`: the cone never goes from `Q` to `P`. -/
+/-- On the generators of {lean}`P`, the twisted differential of {lean}`ν.cone` is the twisted
+differential of {lean}`mP`: the cone never goes from {lean}`Q` to {lean}`P`. -/
 theorem twistedDifferential_cone_apply_inl (f : P ⊕ Q → M) (x : P) :
     twistedDifferential (ν.cone hν).m ℳ dM f (.inl x) =
       twistedDifferential mP.m ℳ dM (fun p ↦ f (.inl p)) x := by
   simp [twistedDifferential_apply, Fintype.sum_sum_type]
 
-/-- On the generators of `Q`, the twisted differential of `ν.cone` on a family of total degree `n`
-is the twisted differential of `mQ` plus `(-1) ^ (n + 1)` times the continuation map of `ν`. -/
+/-- On the generators of {lean}`Q`, the twisted differential of {lean}`ν.cone` on a family of total
+degree {lean}`n` is the twisted differential of {lean}`mQ` plus $`(-1)^{n + 1}` times the
+continuation map of {name}`ν`. -/
 theorem twistedDifferential_cone_apply_inr {n : ℤ} {f : P ⊕ Q → M}
     (hf : f ∈ twistedTotalGrading ℳ (Sum.elim (fun x ↦ ind x + 1) indQ) n) (y : Q) :
     twistedDifferential (ν.cone hν).m ℳ dM f (.inr y) =
@@ -317,8 +337,8 @@ namespace TwistingCocycle
 variable (m : TwistingCocycle 𝒜 d (P ⊕ Q) (Sum.elim (fun x ↦ ind x + 1) indQ))
   (h : ∀ x y, m.m (.inr y) (.inl x) = 0)
 
-/-- A twisting cocycle on `P ⊕ Q` which never goes from `Q` to `P` is the cone of its
-off-diagonal block. -/
+/-- A twisting cocycle on $`P \oplus Q` which never goes from {lean}`Q` to {lean}`P` is the cone of
+its off-diagonal block. -/
 @[simp]
 theorem cone_blockContinuation :
     (m.blockContinuation h).cone (fun _ _ ↦ m.blockContinuation_ν_eq_zero_of_lt h) = m :=

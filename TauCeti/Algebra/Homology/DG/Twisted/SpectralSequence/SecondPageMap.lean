@@ -11,71 +11,76 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 
 import TauCeti.Algebra.Homology.SpectralSequence.Basic
 import TauCeti.CategoryTheory.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps on the second page of the index spectral sequence
 
-Let `ν` be a continuation cocycle from a twisting cocycle `mP` on `(P, ind)` to a twisting cocycle
-`mQ` on `(Q, indQ)`, with no entries strictly increasing the index, as for every continuation
-cocycle over an algebra concentrated in cohomological degrees `≤ 0`
-(`TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`). Its continuation map induces a morphism
-of index spectral sequences (`TauCeti.ContinuationCocycle.indexSpectralSequenceMap`). This file
-identifies this morphism on the second page with the classical continuation map.
+Let $`\nu` be a continuation cocycle from a twisting cocycle $`mP` on $`(P, \operatorname{ind})` to
+a twisting cocycle $`mQ` on $`(Q, \operatorname{indQ})`, with no entries strictly increasing the
+index, as for every continuation cocycle over an algebra concentrated in cohomological degrees
+$`\le 0` ({name}`TauCeti.ContinuationCocycle.ν_eq_zero_of_lt_of_nonpos`). Its continuation map
+induces a morphism of index spectral sequences
+({name}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap`). This file identifies this morphism
+on the second page with the classical continuation map.
 
-The entries `ν x y` between generators of the same index are cycles of degree zero
-(`TauCeti.ContinuationCocycle.d_ν_eq_zero_of_eq`), so they act on the cohomology of the DG module
-`ℳ`. The **classical continuation map** in coefficient degree `k` is the matrix of these actions,
-from the classical complex of `mP` to that of `mQ`
-(`TauCeti.ContinuationCocycle.indexClassicalMap`). It is a chain map by the continuation equation
-at index difference one (`TauCeti.ContinuationCocycle.d_ν_eq_sum_sub_sum_of_eq_add_one`): the two
-composites differ by the action of the boundary `d (ν x y)`, which vanishes on cohomology by the
-Leibniz rule.
+The entries $`\nu x y` between generators of the same index are cycles of degree zero
+({name}`TauCeti.ContinuationCocycle.d_ν_eq_zero_of_eq`), so they act on the cohomology of the DG
+module $`\mathcal{M}`. The *classical continuation map* in coefficient degree $`k` is the matrix of
+these actions, from the classical complex of $`mP` to that of $`mQ`
+({forward}`TauCeti.ContinuationCocycle.indexClassicalMap`). It is a chain map by the continuation
+equation at index difference one
+({name}`TauCeti.ContinuationCocycle.d_ν_eq_sum_sub_sum_of_eq_add_one`): the two composites differ by
+the action of the boundary $`d(\nu(x, y))`, which vanishes on cohomology by the Leibniz rule.
 
 On the first page, the morphism of spectral sequences is the map induced on the cohomology of the
-graded pieces of the index filtration. On the graded piece of index `p` the continuation map is
-that of the diagonal block of `ν` at `p` (`TauCeti.ContinuationCocycle.indexGradedPiece`), a
-continuation cocycle between zero cocycles. So under the splitting of the first page into the
-cohomology of `ℳ`, the morphism is the matrix of the actions of the entries `ν x y`
-(`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_two_f_comp`). Passing to homology, the
-morphism on the second page is the map induced by the classical continuation map on the homology
-of the classical complexes
-(`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`). This
-comparison is what is needed to identify the second page of a direct limit of index spectral
+graded pieces of the index filtration. On the graded piece of index $`p` the continuation map is
+that of the diagonal block of $`\nu` at $`p`
+({forward}`TauCeti.ContinuationCocycle.indexGradedPiece`), a continuation cocycle between zero
+cocycles. So under the splitting of the first page into the cohomology of $`\mathcal{M}`, the
+morphism is the matrix of the actions of the entries $`\nu x y`
+({forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_two_f_comp`). Passing to
+homology, the morphism on the second page is the map induced by the classical continuation map on
+the homology of the classical complexes
+({forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`).
+This comparison is what is needed to identify the second page of a direct limit of index spectral
 sequences along continuation maps.
 
-Under the identifications `TauCeti.shiftedModuleComplexHomologyEquiv` of the factors of the
-classical complexes with `H^k(ℳ)`, the entry of the classical continuation map between `x` and
-`y` is the action of the class of `ν x y` in `H⁰(A)`, with no Koszul sign
-(`TauCeti.ContinuationCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalEntry`). So on the
-complexes of families in `H^k(ℳ)` of `TauCeti.TwistingCocycle.indexCohomologyComplex` the classical
-continuation map is the matrix of these actions
-(`TauCeti.ContinuationCocycle.indexCohomologyMap`,
-`TauCeti.ContinuationCocycle.indexClassicalComplexIso_hom_comp_indexCohomologyMap`). For the chains
-on Moore loops and a DG local system `𝓕`, it is the classical continuation map with coefficients
-in the local system `H^k(𝓕)`.
+Under the identifications {name}`TauCeti.shiftedModuleComplexHomologyEquiv` of the factors of the
+classical complexes with $`H^k(\mathcal{M})`, the entry of the classical continuation map between
+$`x` and $`y` is the action of the class of $`\nu x y` in $`H^0(A)`, with no Koszul sign
+({forward}`TauCeti.ContinuationCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalEntry`). So
+on the complexes of families in $`H^k(\mathcal{M})` of
+{name}`TauCeti.TwistingCocycle.indexCohomologyComplex` the classical continuation map is the matrix
+of these actions ({forward}`TauCeti.ContinuationCocycle.indexCohomologyMap`,
+{forward}`TauCeti.ContinuationCocycle.indexClassicalComplexIso_hom_comp_indexCohomologyMap`). For
+the chains on Moore loops and a DG local system $`\mathcal{F}`, it is the classical continuation map
+with coefficients in the local system $`H^k(\mathcal{F})`.
 
 ## Main definitions
 
-* `TauCeti.ContinuationCocycle.indexClassicalEntry`: the action of an entry `ν x y` of degree zero
-  on cohomology.
-* `TauCeti.ContinuationCocycle.indexGradedPiece`: the diagonal block of `ν` at an index, a
-  continuation cocycle between zero cocycles.
-* `TauCeti.ContinuationCocycle.indexClassicalMap`: the classical continuation map between the
-  classical complexes.
-* `TauCeti.ContinuationCocycle.indexClassicalClass`: the class in `H⁰(A)` of an entry `ν x y`
-  between generators of the same index.
-* `TauCeti.ContinuationCocycle.indexCohomologyMap`: the classical continuation map between the
-  complexes of families in `H^k(ℳ)`, the matrix of the actions of these classes.
+* {forward}`TauCeti.ContinuationCocycle.indexClassicalEntry`: the action of an entry $`\nu x y` of
+  degree zero on cohomology.
+* {forward}`TauCeti.ContinuationCocycle.indexGradedPiece`: the diagonal block of $`\nu` at an index,
+  a continuation cocycle between zero cocycles.
+* {forward}`TauCeti.ContinuationCocycle.indexClassicalMap`: the classical continuation map between
+  the classical complexes.
+* {forward}`TauCeti.ContinuationCocycle.indexClassicalClass`: the class in $`H^0(A)` of an entry
+  $`\nu x y` between generators of the same index.
+* {forward}`TauCeti.ContinuationCocycle.indexCohomologyMap`: the classical continuation map between
+  the complexes of families in $`H^k(\mathcal{M})`, the matrix of the actions of these classes.
 
 ## Main results
 
-* `TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_two_f_comp`: on the first page, the
-  morphism of index spectral sequences is the matrix of the actions of the entries `ν x y`.
-* `TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`: on
-  the second page, it is the map induced on homology by the classical continuation map.
-* `TauCeti.ContinuationCocycle.indexClassicalComplexIso_hom_comp_indexCohomologyMap`: on the
-  complexes of families in `H^k(ℳ)`, the classical continuation map is the matrix of the actions of
-  the classes of the entries `ν x y`.
+* {forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_two_f_comp`: on the first page,
+  the morphism of index spectral sequences is the matrix of the actions of the entries $`\nu x y`.
+* {forward}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`:
+  on the second page, it is the map induced on homology by the classical continuation map.
+* {forward}`TauCeti.ContinuationCocycle.indexClassicalComplexIso_hom_comp_indexCohomologyMap`: on
+  the complexes of families in $`H^k(\mathcal{M})`, the classical continuation map is the matrix of
+  the actions of the classes of the entries $`\nu x y`.
 
 ## References
 
@@ -108,9 +113,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 /-! ### The classical continuation map -/
 
-/-- The entry of the classical continuation map in coefficient degree `k` between generators `x`
-and `y` of the same index `q`: the action of the cycle `ν x y` of degree zero on the cohomology of
-`ℳ` in degree `k`, as the cohomology of `shiftedModuleComplex hM q` in degree `k - q`. -/
+/-- The entry of the classical continuation map in coefficient degree {lean}`k` between generators
+{lean}`x` and {lean}`y` of the same index {lean}`q`: the action of the cycle $`\nu x y` of degree
+zero on the cohomology of {lean}`ℳ` in degree {lean}`k`, as the cohomology of
+{lean}`shiftedModuleComplex hM q` in degree $`k - q`. -/
 noncomputable def indexClassicalEntry (k q : ℤ) (x : {x : P // ind x = q})
     (y : {y : Q // indQ y = q}) :
     (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q) ⟶
@@ -126,8 +132,9 @@ theorem indexClassicalEntry_def (k q : ℤ) (x : {x : P // ind x = q})
       (ν.d_ν_eq_zero_of_eq hν (x.property.trans y.property.symm)) q) (k - q) :=
   (rfl)
 
-/-- The classical continuation map in coefficient degree `k` and degree `q`, from the generators of
-`P` of index `q` to those of `Q`: the matrix of the entries `indexClassicalEntry`. -/
+/-- The classical continuation map in coefficient degree {lean}`k` and degree {lean}`q`, from the
+generators of {lean}`P` of index {lean}`q` to those of {lean}`Q`: the matrix of the entries
+{name}`indexClassicalEntry`. -/
 noncomputable def indexClassicalHom (k q : ℤ) :
     (∏ᶜ fun _ : {x : P // ind x = q} ↦
       (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q)) ⟶
@@ -135,7 +142,7 @@ noncomputable def indexClassicalHom (k q : ℤ) :
         (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q) :=
   Pi.lift fun y ↦ ∑ x, Pi.π _ x ≫ indexClassicalEntry hM hν k q x y
 
-/-- The components of the classical continuation map are the entries `indexClassicalEntry`. -/
+/-- The components of the classical continuation map are the entries {name}`indexClassicalEntry`. -/
 @[reassoc (attr := simp)]
 theorem indexClassicalHom_π (k q : ℤ) (y : {y : Q // indQ y = q}) :
     indexClassicalHom hM hν k q ≫ Pi.π _ y = ∑ x, Pi.π _ x ≫ indexClassicalEntry hM hν k q x y :=
@@ -143,10 +150,12 @@ theorem indexClassicalHom_π (k q : ℤ) (y : {y : Q // indQ y = q}) :
 
 include hM hν in
 /-- The two composites of the classical continuation map with the classical differentials, on
-representatives: for a cycle `α₀` of `ℳ` of degree `k`, the difference of
-`∑ z, op (ν z y) • op (mP x z) • ε α₀` and `∑ z, op (mQ z y) • ε (op (ν x z) • α₀)` is
-`op (d (ν x y)) • ε α₀` by the continuation equation, which is the boundary of `op (ν x y) • α₀`
-by the Leibniz rule. -/
+representatives: for a cycle {lean}`α₀` of {lean}`ℳ` of degree {lean}`k`, the difference of
+$`\sum_z \operatorname{op}(\nu(z, y)) \cdot \operatorname{op}(mP(x, z)) \cdot \varepsilon(\alpha_0)`
+and
+$`\sum_z \operatorname{op}(mQ(z, y)) \cdot \varepsilon(\operatorname{op}(\nu(x, z)) \cdot \alpha_0)`
+is $`\operatorname{op}(d(\nu(x, y))) \cdot \varepsilon(\alpha_0)` by the continuation equation,
+which is the boundary of $`op(\nu(x, y)) \cdot \alpha_0` by the Leibniz rule. -/
 private theorem sum_op_smul_sub_sum_op_smul_eq (q : ℤ) (x : {x : P // ind x = q + 1})
     (y : {y : Q // indQ y = q}) {k : ℤ} {α₀ : M} (hα₀ : α₀ ∈ ℳ k) (hdα₀ : dM α₀ = 0) :
     ∑ z : {z : P // ind z = q}, op (ν.ν z y) • op (mP.m x z) •
@@ -175,8 +184,9 @@ private theorem sum_op_smul_sub_sum_op_smul_eq (q : ℤ) (x : {x : P // ind x = 
     InternalGrading.koszulTwist_ofDecomposition_apply_of_mem ℳ hα₀, one_mul, Units.smul_def,
     Int.cast_smul_eq_zsmul, smul_comm]
 
-/-- **The classical continuation map commutes with the classical differentials, entrywise**: for
-generators `x` of index `q + 1` and `y` of index `q`, the two composites agree. -/
+/-- *The classical continuation map commutes with the classical differentials, entrywise*: for
+generators {lean}`x` of index $`q + 1` and {lean}`y` of index {lean}`q`, the two composites agree.
+-/
 theorem sum_indexClassicalEntry_comp (k q : ℤ) (x : {x : P // ind x = q + 1})
     (y : {y : Q // indQ y = q}) :
     ∑ z : {z : P // ind z = q},
@@ -244,9 +254,10 @@ theorem indexClassicalD_comp_indexClassicalHom (k q : ℤ) :
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [← Preadditive.comp_sum, ← Preadditive.comp_sum, sum_indexClassicalEntry_comp]
 
-/-- **The classical continuation map** in coefficient degree `k`: the chain map from the classical
-complex of `mP` to that of `mQ` whose component in degree `q` is the matrix of the actions on the
-cohomology of `ℳ` of the entries `ν x y` between generators of index `q`. -/
+/-- *The classical continuation map* in coefficient degree {lean}`k`: the chain map from the
+classical complex of {lean}`mP` to that of {lean}`mQ` whose component in degree $`q` is the matrix
+of the actions on the cohomology of {lean}`ℳ` of the entries $`\nu x y` between generators of index
+$`q`. -/
 noncomputable def indexClassicalMap (k : ℤ) :
     mP.indexClassicalComplex hM k ⟶ mQ.indexClassicalComplex hM k where
   f q := (mP.indexClassicalComplexXIso hM k q).hom ≫ indexClassicalHom hM hν k q ≫
@@ -262,8 +273,8 @@ noncomputable def indexClassicalMap (k : ℤ) :
     simp only [hd, Category.assoc, Iso.inv_hom_id_assoc,
       indexClassicalD_comp_indexClassicalHom_assoc]
 
-/-- The component of the classical continuation map in degree `q` is the matrix
-`indexClassicalHom`, under the identifications of the terms of the classical complexes with
+/-- The component of the classical continuation map in degree {lean}`q` is the matrix
+{name}`indexClassicalHom`, under the identifications of the terms of the classical complexes with
 products of cohomology. -/
 @[reassoc (attr := simp)]
 theorem indexClassicalComplexXIso_inv_comp_indexClassicalMap_f (k q : ℤ) :
@@ -271,8 +282,8 @@ theorem indexClassicalComplexXIso_inv_comp_indexClassicalMap_f (k q : ℤ) :
       (mQ.indexClassicalComplexXIso hM k q).hom = indexClassicalHom hM hν k q := by
   simp [indexClassicalMap]
 
-/-- **The degree-`q` matrix of the classical continuation map is zero** when no generator of `mP`
-shares its index with a generator of `mQ`: the matrix then has no entries. -/
+/-- *The degree-{lean}`q` matrix of the classical continuation map is zero* when no generator of
+{lean}`mP` shares its index with a generator of {lean}`mQ`: the matrix then has no entries. -/
 theorem indexClassicalHom_eq_zero_of_forall_ne (hind : ∀ x y, ind x ≠ indQ y) (k q : ℤ) :
     indexClassicalHom hM hν k q = 0 := by
   refine Pi.hom_ext _ _ fun y ↦ ?_
@@ -280,8 +291,8 @@ theorem indexClassicalHom_eq_zero_of_forall_ne (hind : ∀ x y, ind x ≠ indQ y
     ⟨fun x ↦ hind x.val y.val (x.property.trans y.property.symm)⟩
   simp
 
-/-- **The classical continuation map is zero** when no generator of `mP` shares its index with a
-generator of `mQ`. -/
+/-- *The classical continuation map is zero* when no generator of {lean}`mP` shares its index with a
+generator of {lean}`mQ`. -/
 theorem indexClassicalMap_eq_zero_of_forall_ne (hind : ∀ x y, ind x ≠ indQ y) (k : ℤ) :
     indexClassicalMap hM hν k = 0 := by
   ext q : 1
@@ -290,11 +301,11 @@ theorem indexClassicalMap_eq_zero_of_forall_ne (hind : ∀ x y, ind x ≠ indQ y
     ← Iso.eq_comp_inv, zero_comp] at hq
   rw [hq, HomologicalComplex.zero_f]
 
-/-! ### The classical continuation map on families in `H^k(ℳ)` -/
+/-! ### The classical continuation map on families in $`H^k(\mathcal{M})` -/
 
 variable (h) in
-/-- The class in the cohomology `H(A)` of the entry `ν x y` between generators of the same index,
-a cycle of degree zero. -/
+/-- The class in the cohomology $`H(A)` of the entry $`\nu x y` between generators of the same
+index, a cycle of degree zero. -/
 noncomputable def indexClassicalClass {x : P} {y : Q} (hxy : ind x = indQ y) : h.Cohomology :=
   Ideal.Quotient.mk h.boundaries.asIdeal
     ⟨ν.ν x y, h.mem_cycles.mpr (ν.d_ν_eq_zero_of_eq hν hxy)⟩
@@ -306,16 +317,16 @@ theorem indexClassicalClass_def {x : P} {y : Q} (hxy : ind x = indQ y) :
   (rfl)
 
 variable (h) in
-/-- The class of an entry between generators of the same index lies in `H⁰(A)`. -/
+/-- The class of an entry between generators of the same index lies in $`H^0(A)`. -/
 theorem indexClassicalClass_mem_cohomologyGrading_zero {x : P} {y : Q} (hxy : ind x = indQ y) :
     indexClassicalClass h hν hxy ∈ h.cohomologyGrading 0 :=
   h.mem_cohomologyGrading.mpr ⟨_, ν.ν_mem_zero_of_eq hxy, rfl⟩
 
-/-- **The entries of the classical continuation map are the actions of the classes of the entries
-of the continuation cocycle**: under the identifications `shiftedModuleComplexHomologyEquiv` of
-the factors with `H^k(ℳ)`, the entry of the classical continuation map in coefficient degree `k`
-between generators `x` and `y` of index `q` is the action on `H^k(ℳ)` of the class of `ν x y` in
-`H⁰(A)`, with no sign. -/
+/-- *The entries of the classical continuation map are the actions of the classes of the entries of
+the continuation cocycle*: under the identifications {name}`shiftedModuleComplexHomologyEquiv` of
+the factors with $`H^k(\mathcal{M})`, the entry of the classical continuation map in coefficient
+degree {lean}`k` between generators {lean}`x` and {lean}`y` of index {lean}`q` is the action on
+$`H^k(\mathcal{M})` of the class of $`\nu x y` in $`H^0(A)`, with no sign. -/
 theorem shiftedModuleComplexHomologyEquiv_indexClassicalEntry (k q : ℤ)
     (x : {x : P // ind x = q}) (y : {y : Q // indQ y = q})
     (c : (shiftedModuleComplex.{uR, uA, uM, uP} hM q).homology (k - q)) :
@@ -328,8 +339,8 @@ theorem shiftedModuleComplexHomologyEquiv_indexClassicalEntry (k q : ℤ)
     shiftedModuleComplexHomologyEquiv_homologyMap_shiftedModuleComplexMul, indexClassicalClass_def]
 
 /-- The entry of the classical continuation map between generators of the same index, as an
-endomorphism of `H^k(ℳ)`: the action of the class of `ν x y` in `H⁰(A)`, which preserves the
-degree `k`. -/
+endomorphism of $`H^k(\mathcal{M})`: the action of the class of $`\nu x y` in $`H^0(A)`, which
+preserves the degree {lean}`k`. -/
 noncomputable def indexCohomologyEntry (k : ℤ) {x : P} {y : Q} (hxy : ind x = indQ y) :
     hM.cohomologyGrading k →ₗ[R] hM.cohomologyGrading k :=
   hM.cohomologyGradingAction (indexClassicalClass_mem_cohomologyGrading_zero h hν hxy) k
@@ -341,9 +352,10 @@ theorem coe_indexCohomologyEntry_apply (k : ℤ) {x : P} {y : Q} (hxy : ind x = 
       (hM.cohomologyAction (indexClassicalClass h hν hxy)).unop c :=
   hM.coe_cohomologyGradingAction_apply _ k c
 
-/-- The classical continuation map on families in `H^k(ℳ)` in degree `q`: a family `c` indexed by
-the generators of `P` of index `q` goes to the family whose component at a generator `y` of `Q` of
-index `q` is `∑ₓ indexCohomologyEntry (c x)`. -/
+/-- The classical continuation map on families in $`H^k(\mathcal{M})` in degree {lean}`q`: a family
+$`c` indexed by the generators of {lean}`P` of index {lean}`q` goes to the family whose component at
+a generator $`y` of {lean}`Q` of index {lean}`q` is the sum over $`x` of
+{name}`indexCohomologyEntry` applied to $`c(x)`. -/
 noncomputable def indexCohomologyHom (k q : ℤ) :
     ({x : P // ind x = q} → hM.cohomologyGrading k) →ₗ[R]
       ({y : Q // indQ y = q} → hM.cohomologyGrading k) :=
@@ -358,9 +370,10 @@ theorem indexCohomologyHom_apply (k q : ℤ) (c : {x : P // ind x = q} → hM.co
         (x.property.trans y.property.symm) (c x) := by
   simp [indexCohomologyHom]
 
-/-- **The classical continuation map on families in `H^k(ℳ)`**: under the identifications
-`indexClassicalComplexXIsoPi` of the terms of the classical complexes with modules of families in
-`H^k(ℳ)`, the classical continuation map is `indexCohomologyHom`. -/
+/-- *The classical continuation map on families in $`H^k(\mathcal{M})`*: under the identifications
+{name (full := TauCeti.TwistingCocycle.indexClassicalComplexXIsoPi)}`indexClassicalComplexXIsoPi` of
+the terms of the classical complexes with modules of families in $`H^k(\mathcal{M})`, the classical
+continuation map is {name}`indexCohomologyHom`. -/
 theorem indexClassicalComplexXIsoPi_hom_comp_indexCohomologyHom (k q : ℤ) :
     (mP.indexClassicalComplexXIsoPi hM k q).hom ≫ ModuleCat.ofHom (indexCohomologyHom hM hν k q) =
       (indexClassicalMap hM hν k).f q ≫ (mQ.indexClassicalComplexXIsoPi hM k q).hom := by
@@ -379,8 +392,8 @@ theorem indexClassicalComplexXIsoPi_hom_comp_indexCohomologyHom (k q : ℤ) :
   rw [mP.coe_indexClassicalComplexXIsoPi_hom_apply hM k q,
     shiftedModuleComplexHomologyEquiv_indexClassicalEntry]
 
-/-- **The classical continuation map on families in `H^k(ℳ)` commutes with the classical
-differentials.** -/
+/-- *The classical continuation map on families in $`H^k(\mathcal{M})` commutes with the classical
+differentials.* -/
 theorem indexCohomologyD_comp_indexCohomologyHom (k q : ℤ) :
     mQ.indexCohomologyD hM k q ∘ₗ indexCohomologyHom hM hν k (q + 1) =
       indexCohomologyHom hM hν k q ∘ₗ mP.indexCohomologyD hM k q := by
@@ -397,11 +410,13 @@ theorem indexCohomologyD_comp_indexCohomologyHom (k q : ℤ) :
       HomologicalComplex.Hom.comm_assoc]
   exact congrArg ModuleCat.Hom.hom h
 
-/-- **The classical continuation map on the complexes of families in `H^k(ℳ)`**: the chain map
-from `indexCohomologyComplex` of `mP` to that of `mQ` whose component in degree `q` is the matrix
-of the actions on `H^k(ℳ)` of the classes of the entries `ν x y` between generators of index `q`.
-It is the classical continuation map `indexClassicalMap` read through the isomorphisms
-`indexClassicalComplexIso` (`indexClassicalComplexIso_hom_comp_indexCohomologyMap`). -/
+/-- *The classical continuation map on the complexes of families in $`H^k(\mathcal{M})`*: the chain
+map from {name (full := TauCeti.TwistingCocycle.indexCohomologyComplex)}`indexCohomologyComplex` of
+{lean}`mP` to that of {lean}`mQ` whose component in degree $`q` is the matrix of the actions on
+$`H^k(\mathcal{M})` of the classes of the entries $`\nu x y` between generators of index $`q`. It is
+the classical continuation map {name}`indexClassicalMap` read through the isomorphisms
+{name (full := TauCeti.TwistingCocycle.indexClassicalComplexIso)}`indexClassicalComplexIso`
+({forward}`indexClassicalComplexIso_hom_comp_indexCohomologyMap`). -/
 noncomputable def indexCohomologyMap (k : ℤ) :
     mP.indexCohomologyComplex hM k ⟶ mQ.indexCohomologyComplex hM k where
   f q := ModuleCat.ofHom (indexCohomologyHom hM hν k q)
@@ -415,8 +430,9 @@ theorem indexCohomologyMap_f (k q : ℤ) :
     (indexCohomologyMap hM hν k).f q = ModuleCat.ofHom (indexCohomologyHom hM hν k q) :=
   (rfl)
 
-/-- The classical continuation map on families in `H^k(ℳ)` is the classical continuation map
-`indexClassicalMap`, through the isomorphisms `indexClassicalComplexIso`. -/
+/-- The classical continuation map on families in $`H^k(\mathcal{M})` is the classical continuation
+map {name}`indexClassicalMap`, through the isomorphisms
+{name (full := TauCeti.TwistingCocycle.indexClassicalComplexIso)}`indexClassicalComplexIso`. -/
 @[reassoc]
 theorem indexClassicalComplexIso_hom_comp_indexCohomologyMap (k : ℤ) :
     (mP.indexClassicalComplexIso hM k).hom ≫ indexCohomologyMap hM hν k =
@@ -429,9 +445,10 @@ theorem indexClassicalComplexIso_hom_comp_indexCohomologyMap (k : ℤ) :
     -- (`TwistingCocycle.indexCohomologyComplex_X`).
     exact indexClassicalComplexXIsoPi_hom_comp_indexCohomologyHom hM hν k q
 
-/-- On homology, the classical continuation map on families in `H^k(ℳ)` is the map induced by the
-classical continuation map `indexClassicalMap`, through the isomorphisms induced by
-`indexClassicalComplexIso`. -/
+/-- On homology, the classical continuation map on families in $`H^k(\mathcal{M})` is the map
+induced by the classical continuation map {name}`indexClassicalMap`, through the isomorphisms
+induced by
+{name (full := TauCeti.TwistingCocycle.indexClassicalComplexIso)}`indexClassicalComplexIso`. -/
 theorem homologyMap_indexCohomologyMap (k q : ℤ) :
     HomologicalComplex.homologyMap (indexCohomologyMap hM hν k) q =
       (HomologicalComplex.homologyMapIso (mP.indexClassicalComplexIso hM k) q).inv ≫
@@ -443,11 +460,11 @@ theorem homologyMap_indexCohomologyMap (k q : ℤ) :
 
 /-! ### The graded pieces of the index filtration -/
 
-/-- **The diagonal block of a continuation cocycle at the index `p`**: for a continuation cocycle
-with no entries strictly increasing the index, the entries between the generators of index `p`
-are cycles (`d_ν_eq_zero_of_eq`), so they form a continuation cocycle between the zero cocycles on
-these generators. Its continuation map is the map induced by `ν` on the graded pieces of index `p`
-of the index filtrations. -/
+/-- *The diagonal block of a continuation cocycle at the index {lean}`p`*: for a continuation
+cocycle with no entries strictly increasing the index, the entries between the generators of index
+{lean}`p` are cycles ({name}`d_ν_eq_zero_of_eq`), so they form a continuation cocycle between the
+zero cocycles on these generators. Its continuation map is the map induced by {name}`ν` on the
+graded pieces of index {lean}`p` of the index filtrations. -/
 def indexGradedPiece (p : ℤ) :
     ContinuationCocycle (0 : TwistingCocycle 𝒜 d {x : P // ind x = p} fun x ↦ ind x)
       (0 : TwistingCocycle 𝒜 d {y : Q // indQ y = p} fun y ↦ indQ y) where
@@ -462,9 +479,9 @@ theorem indexGradedPiece_ν (p : ℤ) (x : {x : P // ind x = p}) (y : {y : Q // 
     (indexGradedPiece hν p).ν x y = ν.ν x y :=
   (rfl)
 
-/-- On the graded pieces of index `p`, the continuation map followed by the evaluation at a
-generator `y` is the sum over the generators `x` of the evaluations at `x` followed by the action
-of `ν x y`. -/
+/-- On the graded pieces of index {lean}`p`, the continuation map followed by the evaluation at a
+generator {lean}`y` is the sum over the generators $`x` of the evaluations at $`x` followed by the
+action of $`\nu x y`. -/
 theorem indexGradedPiece_continuationHom_comp_indexGradedPieceEval (p : ℤ)
     (y : {y : Q // indQ y = p}) :
     (indexGradedPiece hν p).continuationHom hM ≫ indexGradedPieceEval hM indQ y =
@@ -480,8 +497,8 @@ theorem indexGradedPiece_continuationHom_comp_indexGradedPieceEval (p : ℤ)
     shiftedModuleComplexXEquiv_shiftedModuleComplexMul_f, continuationHom_f_apply,
     continuationMap_apply, indexGradedPiece_ν]
 
-/-- **The continuation map on the cohomology of the graded pieces** of index `p`: under the
-splittings of these cohomologies into products of the cohomology of `ℳ`, it is the classical
+/-- *The continuation map on the cohomology of the graded pieces* of index {lean}`p`: under the
+splittings of these cohomologies into products of the cohomology of {lean}`ℳ`, it is the classical
 continuation map. -/
 theorem homologyMap_continuationHom_comp_indexGradedPieceHomologyIso_hom [DecidableEq P]
     [DecidableEq Q] (k p : ℤ) :
@@ -497,10 +514,10 @@ theorem homologyMap_continuationHom_comp_indexGradedPieceHomologyIso_hom [Decida
   rw [indexGradedPieceHomologyIso_hom_π_assoc]
   exact HomologicalComplex.homologyMap_comp _ _ _
 
-/-- On the step `p` of the index filtration, the continuation map followed by the restriction to
-the generators of index `p` is the restriction followed by the continuation map of the diagonal
-block: the components from the generators of index `< p` vanish, since `ν` does not increase the
-index. -/
+/-- On the step {lean}`p` of the index filtration, the continuation map followed by the restriction
+to the generators of index {lean}`p` is the restriction followed by the continuation map of the
+diagonal block: the components from the generators of index $`< p` vanish, since {name}`ν` does not
+increase the index. -/
 private theorem indexFiltrationMap_app_comp_proj (p : ℤ) :
     (ν.indexFiltrationMap hM hν).app p ≫ (mQ.twistedIndexFiltrationFunctorObjIso dM hM p).hom ≫
         mQ.twistedIndexCochainComplexProj dM hM p =
@@ -540,8 +557,8 @@ private theorem indexFiltrationMap_app_comp_proj (p : ℤ) :
   · exact hx (by rw [hν x y (by rw [y.property]; exact hlt), MulOpposite.op_zero, zero_smul])
   · exact hx (by rw [hf x hgt, smul_zero])
 
-/-- On the graded pieces `F_p / F_q`, for `q + 1 = p`, the map induced by the continuation map is
-the continuation map of the diagonal block of `ν` at `p`. -/
+/-- On the graded pieces $`F_p / F_q`, for $`q + 1 = p`, the map induced by the continuation map is
+the continuation map of the diagonal block of {name}`ν` at {lean}`p`. -/
 private theorem cokernel_map_comp_twistedIndexCokernelIsoOfEq_hom (q p : ℤ) (hqp : q + 1 = p) :
     cokernel.map _ _ ((ν.indexFiltrationMap hM hν).app q) ((ν.indexFiltrationMap hM hν).app p)
         ((ν.indexFiltrationMap hM hν).naturality _).symm ≫
@@ -558,12 +575,14 @@ private theorem cokernel_map_comp_twistedIndexCokernelIsoOfEq_hom (q p : ℤ) (h
 
 variable [DecidableEq P] [DecidableEq Q]
 
-/-- **The morphism of index spectral sequences of a continuation cocycle on the first page**:
-under the identifications of the first pages with products of the cohomology of `ℳ`
-(`indexSpectralSequenceFirstPageXIsoOfEq` followed by `indexGradedPieceHomologyIso`), it is the
-classical continuation map `indexClassicalHom`, the matrix of the actions of the entries `ν x y`
-between generators of index `q`. The indices are given with equations, as in
-`indexSpectralSequenceFirstPageXIsoOfEq`. -/
+/-- *The morphism of index spectral sequences of a continuation cocycle on the first page*: under
+the identifications of the first pages with products of the cohomology of {lean}`ℳ`
+({name (full := TauCeti.TwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq)}`indexSpectralSequenceFirstPageXIsoOfEq`
+followed by {name}`indexGradedPieceHomologyIso`), it is the classical continuation map
+{name}`indexClassicalHom`, the matrix of the actions of the entries $`\nu x y` between generators of
+index {lean}`q`. The indices are given with equations, as in
+{name (full := TauCeti.TwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq)}`indexSpectralSequenceFirstPageXIsoOfEq`.
+-/
 theorem indexSpectralSequenceMap_hom_two_f_comp (k : ℤ) (pq : ℤ × ℤ) (i₁ q : ℤ)
     (hi₁ : i₁ = pq.2) (hq : q = pq.2 + 1) (hn : k - q = pq.1 + pq.2) :
     ((ν.indexSpectralSequenceMap hM hν).hom 2).f pq ≫
@@ -581,7 +600,8 @@ theorem indexSpectralSequenceMap_hom_two_f_comp (k : ℤ) (pq : ℤ × ℤ) (i�
 
 /-- On the short complexes of the first pages computing the second pages, the morphism of index
 spectral sequences is the classical continuation map, under the identifications
-`indexSecondPageShortComplexIso`. -/
+{name (full := TauCeti.TwistingCocycle.indexSecondPageShortComplexIso)}`indexSecondPageShortComplexIso`.
+-/
 private theorem indexSecondPageShortComplexIso_hom_naturality (a b : ℤ) :
     (HomologicalComplex.shortComplexFunctor' _ _ (a - 2, b + 1) (a, b) (a + 2, b - 1)).map
         ((ν.indexSpectralSequenceMap hM hν).hom 2) ≫
@@ -609,8 +629,10 @@ private theorem indexSecondPageShortComplexIso_hom_naturality (a b : ℤ) :
       (indexSpectralSequenceMap_hom_two_f_comp hM hν _ (a + 2, b - 1) (b - 1) b rfl
         (by dsimp only; ring) (by dsimp only; ring))
 
-/-- The map induced on the homology of the first page at `(a, b)` is that of the classical
-continuation map, under the identifications of `indexSpectralSequenceSecondPageXIso`. -/
+/-- The map induced on the homology of the first page at $`(a, b)` is that of the classical
+continuation map, under the identifications of
+{name (full := TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIso)}`indexSpectralSequenceSecondPageXIso`.
+-/
 private theorem homologyMap_indexSpectralSequenceMap_hom_two_comp (a b : ℤ) :
     HomologicalComplex.homologyMap ((ν.indexSpectralSequenceMap hM hν).hom 2) (a, b) ≫
       (((mQ.indexSpectralSequence dM hM).page 2).homologyIsoSc' (a - 2, b + 1) (a, b)
@@ -635,11 +657,13 @@ private theorem homologyMap_indexSpectralSequenceMap_hom_two_comp (a b : ℤ) :
   rw [Iso.comp_inv_eq, Category.assoc, HomologicalComplex.homologyMap_comp_homologyIsoSc'_hom,
     Iso.inv_hom_id_assoc]
 
-/-- **The morphism of index spectral sequences of a continuation cocycle on the second page is the
-classical continuation map** (BDHO, Theorem 3.39 and the proof of Theorem 3.49): under the
-identifications `indexSpectralSequenceSecondPageXIso` of the second pages with the homology of the
-classical complexes, the morphism at `(a, b)` is the map induced on homology in degree `b + 1` by
-the classical continuation map in coefficient degree `a + 2 * b + 1`. -/
+/-- *The morphism of index spectral sequences of a continuation cocycle on the second page is the
+classical continuation map* (BDHO, Theorem 3.39 and the proof of Theorem 3.49): under the
+identifications
+{name (full := TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIso)}`indexSpectralSequenceSecondPageXIso`
+of the second pages with the homology of the classical complexes, the morphism at $`(a, b)` is the
+map induced on homology in degree $`b + 1` by the classical continuation map in coefficient degree
+$`a + 2 \cdot b + 1`. -/
 theorem indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom (a b : ℤ) :
     ((ν.indexSpectralSequenceMap hM hν).hom 3).f (a, b) ≫
         (mQ.indexSpectralSequenceSecondPageXIso hM a b).hom =

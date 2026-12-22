@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Bimodule.Category
 
+set_option doc.verso true
+
 /-!
 # Ordinary bimodules in cohomological degree zero
 

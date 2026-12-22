@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Modul
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ProjectiveDimension
 public import TauCeti.RingTheory.GlobalDimension
 
+set_option doc.verso true
+
 /-!
 # Ungraded global dimension bounds graded Ext
 
@@ -24,8 +26,8 @@ internal finiteness. Neither a nonnegative grading nor a semisimple degree-zero 
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7 and Chapter 4.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7 and Chapter 4.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section

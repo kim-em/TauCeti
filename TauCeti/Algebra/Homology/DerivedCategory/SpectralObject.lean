@@ -10,44 +10,54 @@ public import TauCeti.Algebra.Homology.DerivedCategory.TStructure
 public import TauCeti.Algebra.Homology.SpectralObject.Edge
 public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 public import TauCeti.CategoryTheory.Triangulated.TStructure.SpectralObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypercohomology spectral sequence of a homological functor
 
-Let `X` be an object of the derived category `D(C)` of an abelian category, and let
-`H : D(C) ⥤ A` be a homological functor to an abelian category, with its shift sequence
-`n ↦ H.shift n`. The spectral object `(t.spectralObject X).mapHomologicalFunctor H` of the
-truncations of `X` for the canonical t-structure (see
-`TauCeti.CategoryTheory.Triangulated.TStructure.SpectralObject`) has the `E₂` spectral sequence
+Let $`X` be an object of the derived category $`D(C)` of an abelian category, and let
+$`H \colon D(C) \to A` be a homological functor to an abelian category, with its shift sequence
+$`n \mapsto` {name}`CategoryTheory.Functor.shift` of $`H` by $`n`. The spectral object of the
+truncations of $`X` for the canonical t-structure
+({name}`CategoryTheory.Triangulated.TStructure.spectralObject`), mapped under $`H` by
+{name}`CategoryTheory.Triangulated.SpectralObject.mapHomologicalFunctor` (see
+{module}`TauCeti.CategoryTheory.Triangulated.TStructure.SpectralObject`) has the $`E_2` spectral
+sequence
 
-`E₂^{p,q} = (H.shift p).obj (Hᵠ(X)[0]) ⇒ (H.shift (p + q)).obj X`,
+$`E_2^{p,q} =` the shift of $`H` by $`p` applied to $`H^q(X)[0]`, converging to the shift of $`H` by
+$`p + q` applied to $`X`,
 
-where `Hᵠ(X)[0]` is the `q`th cohomology object of `X` placed in degree `0`
-(`DerivedCategory.spectralSequenceFirstPageXIso`): the truncation `τ_{≥q} τ_{<q+1} X` is
-`Hᵠ(X)` placed in degree `q` (`DerivedCategory.truncGETruncLTIsoSingleFunctor`), which is the
-shift by `-q` of `Hᵠ(X)[0]`. For `H = Hom(Z, -)` the object `(H.shift p).obj (M[0])` is
-`Hom(Z, M[p])`, that is `Extᵖ(Z, M)` when `Z` is an object of `C` placed in degree `0`, and the
-spectral sequence is the hypercohomology spectral sequence `Extᵖ(Z, Hᵠ(X)) ⇒ Ext^{p+q}(Z, X)`.
-When `X` is `≥ 0` and `H` vanishes on the objects `≥ 1`, as for `Hom(Z, -)` with `Z` in degree
-`0`, the spectral object is first quadrant
-(`CategoryTheory.Triangulated.TStructure.isFirstQuadrant_mapHomologicalFunctor_spectralObject`), so
-that the filtration of the abutment `(H.shift n).obj X` is finite and the pages stabilize to its
-graded pieces.
+where $`H^q(X)[0]` is the $`q`th cohomology object of $`X` placed in degree $`0`
+({forward}`DerivedCategory.spectralSequenceFirstPageXIso`): the truncation
+$`\tau_{\ge q} \tau_{<q+1} X` is $`H^q(X)` placed in degree $`q`
+({name}`DerivedCategory.truncGETruncLTIsoSingleFunctor`), which is the shift by $`-q` of
+$`H^q(X)[0]`. For $`H = \operatorname{Hom}(Z, -)` the object value of the shift of $`H` by $`p` on
+$`M[0]` is $`\operatorname{Hom}(Z, M[p])`, that is $`\operatorname{Ext}^p(Z, M)` when $`Z` is an
+object of $`C` placed in degree $`0`, and the spectral sequence is the hypercohomology spectral
+sequence $`\operatorname{Ext}^p(Z, H^q(X)) \Rightarrow \operatorname{Ext}^{p+q}(Z, X)`. When $`X` is
+$`\ge 0` and $`H` vanishes on the objects $`\ge 1`, as for $`\operatorname{Hom}(Z, -)` with $`Z` in
+degree $`0`, the spectral object is first quadrant
+({name}`CategoryTheory.Triangulated.TStructure.isFirstQuadrant_mapHomologicalFunctor_spectralObject`),
+so that the filtration of the abutment value of the shift of $`H` by $`n` on $`X` is finite and the
+pages stabilize to its graded pieces.
 
 ## Main definitions and results
 
-* `DerivedCategory.spectralSequenceFirstPageXIso`: the objects of the first page, and
-  `DerivedCategory.spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom`: their
-  naturality in `X`.
-* `DerivedCategory.spectralSequenceFirstPageXIso_inv_comp_EInftyToAbutment`: for `X ≥ 0`, the
-  edge morphism `E₂^{n,0} ↠ E_∞^{n,0} ↪ (H.shift n).obj X` from the bottom row is `H.shift n`
-  applied to the map `H⁰(X)[0] ≅ τ_{≥0} τ_{<1} X ≅ τ_{<1} X ⟶ X`.
+* {forward}`DerivedCategory.spectralSequenceFirstPageXIso`: the objects of the first page, and
+  {forward}`DerivedCategory.spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom`: their
+  naturality in $`X`.
+* {forward}`DerivedCategory.spectralSequenceFirstPageXIso_inv_comp_EInftyToAbutment`: for
+  $`X \ge 0`, the edge morphism $`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \hookrightarrow` the
+  shift of $`H` by $`n` applied to $`X` from the bottom row is the shift of $`H` by $`n` applied to
+  the map $`H^0(X)[0] \cong \tau_{\ge0} \tau_{<1} X \cong \tau_{<1} X \longrightarrow X`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
-  Section 5.7, for the hypercohomology spectral sequence `(Rᵖ F)(Hᵠ(K)) ⇒ R^{p+q} F(K)`.
-* J.-L. Verdier, *Des catégories dérivées des catégories abéliennes*, Astérisque 239 (1996), II.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, Section
+  5.7, for the hypercohomology spectral sequence $`(R^p F)(H^q(K)) \Rightarrow R^{p+q} F(K)`.
+* J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_, Astérisque 239 (1996), II.4.
 -/
 
 public section
@@ -62,9 +72,10 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {A : Type*} [Category* A] [Abelian A] (H : DerivedCategory C ⥤ A) [H.IsHomological]
   [H.ShiftSequence ℤ] (X : DerivedCategory C)
 
-/-- The object at `(p, q)` on the first page (numbered `2`) of the spectral sequence of the
-truncations of `X` under a homological functor `H` is `(H.shift p).obj (Hᵠ(X)[0])`, the value of
-`H.shift p` on the `q`th cohomology of `X` placed in degree `0`. -/
+/-- The object at $`(p, q)` on the first page (numbered $`2`) of the spectral sequence of the
+truncations of {lean}`X` under a homological functor {name}`H` is
+{lean}`(H.shift p).obj ((singleFunctor C 0).obj ((homologyFunctor C q).obj X))`,
+the value of {lean}`H.shift p` on the {lean}`q`th cohomology of {lean}`X` placed in degree $`0`. -/
 noncomputable def spectralSequenceFirstPageXIso (p q : ℤ) :
     ((((TStructure.t.spectralObject X).mapHomologicalFunctor H).spectralSequence
       coreE₂Cohomological).page 2).X ⟨p, q⟩ ≅
@@ -77,9 +88,9 @@ noncomputable def spectralSequenceFirstPageXIso (p q : ℤ) :
     (H.shiftIso (-q) (p + q) p (by lia)).app _
 
 open Triangulated.TStructure in
-/-- The identification `spectralSequenceFirstPageXIso` of the first page is natural in `X`: the
-morphism of spectral sequences induced by `f : X ⟶ X'` is, at `(p, q)`, the value of `H.shift p`
-on the map `Hᵠ(f)` placed in degree `0`. -/
+/-- The identification {name}`spectralSequenceFirstPageXIso` of the first page is natural in
+{lean}`X`: the morphism of spectral sequences induced by $`f : X \longrightarrow X'` is, at
+$`(p, q)`, the value of {lean}`H.shift p` on the map $`H^q(f)` placed in degree $`0`. -/
 @[reassoc]
 lemma spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom {X X' : DerivedCategory C}
     (f : X ⟶ X') (p q : ℤ) :
@@ -99,7 +110,8 @@ lemma spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom {X X' : De
   simp only [← Functor.map_comp_assoc, truncGETruncLTIsoSingleFunctor_hom_naturality_assoc]
   simp
 
-/-- `spectralSequenceFirstPageXIso` with the total degree `p + q` replaced by any `n = p + q`. -/
+/-- {name}`spectralSequenceFirstPageXIso` with the total degree $`p + q` replaced by any
+$`n = p + q`. -/
 private lemma spectralSequenceFirstPageXIso_eq (p q n : ℤ) (hn : n = p + q) :
     spectralSequenceFirstPageXIso H X p q =
       ((TStructure.t.spectralObject X).mapHomologicalFunctor H).spectralSequenceFirstPageXIso
@@ -112,7 +124,7 @@ private lemma spectralSequenceFirstPageXIso_eq (p q n : ℤ) (hn : n = p + q) :
   rfl
 
 omit [Abelian A] [H.IsHomological] in
-/-- The shift isomorphisms by `0` used in `spectralSequenceFirstPageXIso` on the row `q = 0`
+/-- The shift isomorphisms by $`0` used in {name}`spectralSequenceFirstPageXIso` on the row $`q = 0`
 cancel. -/
 @[reassoc]
 private lemma shiftIso_inv_app_comp_map_singleFunctors_shiftIso_hom_app (B : C) (a k : ℤ)
@@ -122,11 +134,12 @@ private lemma shiftIso_inv_app_comp_map_singleFunctors_shiftIso_hom_app (B : C) 
   subst ha
   simp [Functor.shiftIso_zero, SingleFunctors.shiftIso_zero]
 
-/-- **The bottom edge morphism of the spectral sequence of the truncations.** Let `X ≥ 0`. In
-total degree `n`, the object `E₂^{n,0} = (H.shift n)(H⁰(X)[0])` of the first page maps onto the
-limit object `E_∞^{n,0}`, which embeds into the abutment `(H.shift n).obj X`, the lowest piece
-`F⁰` of its filtration being zero. This edge morphism is `H.shift n` applied to the map
-`H⁰(X)[0] ≅ τ_{≥0} τ_{<1} X ≅ τ_{<1} X ⟶ X`. -/
+/-- *The bottom edge morphism of the spectral sequence of the truncations.* Let $`X \ge 0`. In total
+degree {lean}`n`, the object $`E_2^{n,0} =` {lean}`H.shift n` applied to $`H^0(X)[0]` of the first
+page maps onto the limit object $`E_{\infty}^{n,0}`, which embeds into the abutment
+{lean}`(H.shift n).obj X`, the lowest piece $`F^0` of its filtration being zero. This edge morphism
+is {lean}`H.shift n` applied to the map
+$`H^0(X)[0] \cong \tau_{\ge0} \tau_{<1} X \cong \tau_{<1} X \longrightarrow X`. -/
 @[reassoc]
 lemma spectralSequenceFirstPageXIso_inv_comp_EInftyToAbutment [X.IsGE 0] (n : ℤ) :
     (spectralSequenceFirstPageXIso H X n 0).inv ≫

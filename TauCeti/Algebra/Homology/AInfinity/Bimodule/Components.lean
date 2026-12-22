@@ -8,28 +8,34 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Suspension
 
+set_option doc.verso true
+
 /-!
 # Operations of an A-infinity bimodule
 
-The Taylor map of an `(A, B)` `A∞` bimodule restricts to suspended operations `b i j` on
-`(sA)^⊗i ⊗ sM ⊗ (sB)^⊗j`. The corresponding unsuspended operations `m i j` have degree
-`1 - i - j`. They are curried with the module variable first, followed by the left and right
-tuples; their suspension signs use the physical input order `A, …, A, M, B, …, B`.
-Thus the left input in position `k` is twisted with parameter `i + j - k`, the module input
-with parameter `j`, and the right input in position `k` with parameter `j - 1 - k`.
+The Taylor map of an $`(A, B)` $`A_\infty` bimodule restricts to suspended operations
+{name}`TauCeti.AInfinityBimodule.b` at indices $`i` and $`j` on
+$`(sA)^{\otimes i} \otimes sM \otimes (sB)^{\otimes j}`. The corresponding unsuspended operations
+{forward}`TauCeti.AInfinityBimodule.m` at indices $`i` and $`j` have degree $`1 - i - j`. They are
+curried with the module variable first, followed by the left and right tuples; their suspension
+signs use the physical input order $`A, \ldots, A, M, B, \ldots, B`. Thus the left input in position
+$`k` is twisted with parameter $`i + j - k`, the module input with parameter $`j`, and the right
+input in position $`k` with parameter $`j - 1 - k`.
 
 The characteristic equations recover either family from the other on arbitrary inputs. Together
-with the grading, either family determines the bimodule. In particular, the indices `(0, 0)`
+with the grading, either family determines the bimodule. In particular, the indices $`(0, 0)`
 record the unary operation; there are no unused arity-zero values.
 
-The unsuspension uses Mathlib's tensor currying and `PiTensorProduct.lift`, following the Koszul
-twists used in `AInfinityRightModule.unsuspend`. The nested tensor and curried presentations
-preserve the separate input carriers without heterogeneous finite-index transports.
+The unsuspension uses Mathlib's tensor currying and {name}`PiTensorProduct.lift`, following the
+Koszul twists used in
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Suspension")}`TauCeti.AInfinityRightModule.unsuspend`.
+The nested tensor and curried presentations preserve the separate input carriers without
+heterogeneous finite-index transports.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3--5.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3--5.
 -/
 
 public section
@@ -45,7 +51,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM}
   [AddCommGroup M] [Module R M]
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
 
-/-- The suspended operation with `i` left algebra inputs and `j` right algebra inputs. -/
+/-- The suspended operation with {lean}`i` left algebra inputs and {lean}`j` right algebra inputs.
+-/
 noncomputable def b (MM : AInfinityBimodule AA BB M) (i j : ℕ) :
     (TensorPower R i A ⊗[R] M) ⊗[R] TensorPower R j B →ₗ[R] M :=
   MM.taylor ∘ₗ TensorProduct.map ((TensorWords.of R A i).rTensor M)
@@ -91,8 +98,9 @@ theorem ext_b {MM NN : AInfinityBimodule AA BB M} (hG : MM.grading = NN.grading)
     (hb : ∀ i j, MM.b i j = NN.b i j) : MM = NN :=
   ext hG (taylor_eq_taylor_iff.2 hb)
 
-/-- The unsuspended bimodule operation. Evaluation is curried as `m i j x a b`, while the
-suspension uses the input order of the left tuple, the module input, and the right tuple. -/
+/-- The unsuspended bimodule operation. Evaluation is curried as {lean}`m MM i j` applied to $`x`,
+$`a` and $`b`, while the suspension uses the input order of the left tuple, the module input, and
+the right tuple. -/
 noncomputable def m (MM : AInfinityBimodule AA BB M) (i j : ℕ) :
     M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin i ↦ A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j ↦ B) M) :=
@@ -126,7 +134,7 @@ theorem taylor_tmul_of_tprod (MM : AInfinityBimodule AA BB M) (i j : ℕ) (x : M
           (fun k ↦ BB.grading.koszulTwist ((j : ℤ) - 1 - k) (b k)) := by
   rw [taylor_tmul_of, b_tmul_tprod]
 
-/-- Unsuspended operations have degree `1 - i - j` in the original gradings. -/
+/-- Unsuspended operations have degree $`1 - i - j` in the original gradings. -/
 theorem m_mem_piece (MM : AInfinityBimodule AA BB M) (i j : ℕ)
     {x : M} {p : ℤ} (hx : x ∈ MM.grading.piece p)
     (a : Fin i → A) (d : Fin i → ℤ) (ha : ∀ k, a k ∈ AA.grading.piece (d k))
@@ -140,7 +148,7 @@ theorem m_mem_piece (MM : AInfinityBimodule AA BB M) (i j : ℕ)
   rw [m_apply]
   convert h using 1; congr 1; ring
 
-/-- On homogeneous inputs, suspension contributes the Koszul sign for the order `A, M, B`. -/
+/-- On homogeneous inputs, suspension contributes the Koszul sign for the order $`A, M, B`. -/
 theorem b_tmul_tprod_of_mem (MM : AInfinityBimodule AA BB M) (i j : ℕ)
     {x : M} {p : ℤ} (hx : x ∈ MM.grading.piece p)
     (a : Fin i → A) (d : Fin i → ℤ) (ha : ∀ k, a k ∈ AA.grading.piece (d k))

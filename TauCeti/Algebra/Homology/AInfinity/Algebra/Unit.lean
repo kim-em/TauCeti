@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Curved.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strict units for `A∞` algebras
+# Strict units for $`A_\infty` algebras
 
-This file records strict units for the uncurved `A∞` algebras of
-`TauCeti.Algebra.Homology.AInfinity.Algebra`.  A strict unit is a degree-zero cycle whose binary
-operation is a two-sided unit and whose other operations vanish whenever one input is the unit.
-The higher-operation condition is stated on arbitrary input families, so it can be used directly
-with the unsuspended operations without exposing the bar coderivation.
+This file records strict units for the uncurved $`A_\infty` algebras of
+{module}`TauCeti.Algebra.Homology.AInfinity.Algebra`. A strict unit is a degree-zero cycle whose
+binary operation is a two-sided unit and whose other operations vanish whenever one input is the
+unit. The higher-operation condition is stated on arbitrary input families, so it can be used
+directly with the unsuspended operations without exposing the bar coderivation.
 
-The strict units of `𝒜` are exactly those of `𝒜` regarded as a curved `A∞` algebra
-(`TauCeti.AInfinityAlgebra.strictUnit_toCurvedAInfinityAlgebra_iff`), and the characteristic unit
-equations and uniqueness are transferred from `TauCeti.CurvedAInfinityAlgebra.StrictUnit`.
+The strict units of $`\mathcal{A}` are exactly those of $`\mathcal{A}` regarded as a curved
+$`A_\infty` algebra ({forward}`TauCeti.AInfinityAlgebra.strictUnit_toCurvedAInfinityAlgebra_iff`),
+and the characteristic unit equations and uniqueness are transferred from
+{name}`TauCeti.CurvedAInfinityAlgebra.StrictUnit`.
 
-The uniqueness theorem and the elimination lemmas are the basic interface used by the later
-strictly unital morphism and augmentation constructions.  On the suspended Taylor map, a word
-containing the unit is killed unless it has two letters, and the unit acts on two-letter words
-by `[e, y] ↦ y` and `[y, e] ↦ (-1)^|y| y`, the sign being the degree-one Koszul twist.
+The uniqueness theorem and the elimination lemmas are the basic interface used by the later strictly
+unital morphism and augmentation constructions. On the suspended Taylor map, a word containing the
+unit is killed unless it has two letters, and the unit acts on two-letter words by
+$`[e, y] \mapsto y` and $`[y, e] \mapsto (-1)^{|y|} y`, the sign being the degree-one Koszul twist.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -41,18 +45,18 @@ namespace AInfinityAlgebra
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- A **strict unit** for an uncurved `A∞` algebra in the Keller convention.
+/-- A *strict unit* for an uncurved $`A_\infty` algebra in the Keller convention.
 
-The unit has degree zero, is closed under `m₁`, and is a two-sided unit for `m₂`.  Every operation
-of arity other than two vanishes as soon as one of its inputs is the unit.  In particular, the
-condition includes arity zero, although that case is vacuous because the input family is empty;
-curvature is already excluded by `AInfinityAlgebra.m_zero`. -/
+The unit has degree zero, is closed under $`m_1`, and is a two-sided unit for $`m_2`. Every
+operation of arity other than two vanishes as soon as one of its inputs is the unit. In particular,
+the condition includes arity zero, although that case is vacuous because the input family is empty;
+curvature is already excluded by {name}`AInfinityAlgebra.m_zero`. -/
 structure StrictUnit (𝒜 : AInfinityAlgebra R A) (e : A) : Prop where
   /-- The unit is homogeneous of degree zero. -/
   degree_zero : e ∈ 𝒜.grading.piece 0
-  /-- The unit is a left unit for `m₂`. -/
+  /-- The unit is a left unit for $`m_2`. -/
   binary_left : ∀ x, 𝒜.m 2 ![e, x] = x
-  /-- The unit is a right unit for `m₂`. -/
+  /-- The unit is a right unit for $`m_2`. -/
   binary_right : ∀ x, 𝒜.m 2 ![x, e] = x
   /-- Higher operations vanish on every tuple containing the unit. -/
   higher : ∀ (n : ℕ), n ≠ 2 → ∀ x : Fin n → A,
@@ -60,7 +64,7 @@ structure StrictUnit (𝒜 : AInfinityAlgebra R A) (e : A) : Prop where
 
 attribute [simp] StrictUnit.binary_left StrictUnit.binary_right
 
-/-- The strict units of an uncurved `A∞` algebra are those of it as a curved one. -/
+/-- The strict units of an uncurved $`A_\infty` algebra are those of it as a curved one. -/
 @[simp]
 theorem strictUnit_toCurvedAInfinityAlgebra_iff {𝒜 : AInfinityAlgebra R A} {e : A} :
     𝒜.toCurvedAInfinityAlgebra.StrictUnit e ↔ 𝒜.StrictUnit e := by
@@ -71,13 +75,14 @@ namespace StrictUnit
 
 variable {𝒜 : AInfinityAlgebra R A} {e e' : A}
 
-/-- A strict unit of `𝒜` is a strict unit of `𝒜` regarded as a curved `A∞` algebra. -/
+/-- A strict unit of {lean}`𝒜` is a strict unit of {lean}`𝒜` regarded as a curved $`A_\infty`
+algebra. -/
 theorem toCurvedAInfinityAlgebra (h : 𝒜.StrictUnit e) : 𝒜.toCurvedAInfinityAlgebra.StrictUnit e :=
   strictUnit_toCurvedAInfinityAlgebra_iff.2 h
 
 /-! ### The characteristic unit equations -/
 
-/-- A strict unit is closed under the unary `A∞` operation. -/
+/-- A strict unit is closed under the unary $`A_\infty` operation. -/
 @[simp]
 theorem unary_eq_zero (h : 𝒜.StrictUnit e) : 𝒜.m 1 ![e] = 0 := by
   simpa using h.toCurvedAInfinityAlgebra.unary_eq_zero
@@ -91,7 +96,7 @@ theorem m_eq_zero_of_eq_unit (h : 𝒜.StrictUnit e) {n : ℕ} (hn : n ≠ 2)
     (x : Fin n → A) {i : Fin n} (hi : x i = e) : 𝒜.m n x = 0 := by
   exact h.higher n hn x ⟨i, hi⟩
 
-/-- A strict unit has degree `-1` in the suspended grading. -/
+/-- A strict unit has degree $`-1` in the suspended grading. -/
 theorem mem_shift_one_piece (h : 𝒜.StrictUnit e) : e ∈ (𝒜.grading.shift 1).piece (-1) := by
   rw [InternalGrading.shift_piece, neg_add_cancel]
   exact h.degree_zero
@@ -107,14 +112,14 @@ theorem taylor_of_tprod_eq_zero (h : 𝒜.StrictUnit e) (n : {n : ℕ // 0 < n})
   rw [taylor_of_tprod]
   exact h.higher n.val hn _ ⟨i, by rw [hi, 𝒜.grading.koszulTwist_apply_of_mem_zero h.degree_zero]⟩
 
-/-- On the two-letter word `[e, y]` the suspended Taylor map returns `y`. -/
+/-- On the two-letter word $`[e, y]` the suspended Taylor map returns {lean}`y`. -/
 @[simp]
 theorem taylor_of_two_unit_left (h : 𝒜.StrictUnit e) (y : A) :
     𝒜.taylor (ReducedTensorWords.of R A (2 : ℕ+) (PiTensorProduct.tprod R ![e, y])) = y := by
   rw [taylor_of_two, 𝒜.grading.koszulTwist_apply_of_mem_zero h.degree_zero, h.binary_left]
 
-/-- On the two-letter word `[y, e]` the suspended Taylor map returns the degree-one Koszul twist
-of `y`, that is `(-1)^|y| y` for `y` of degree `|y|`. -/
+/-- On the two-letter word $`[y, e]` the suspended Taylor map returns the degree-one Koszul twist
+of {lean}`y`, that is $`(-1)^{|y|} y` for {lean}`y` of degree $`|y|`. -/
 @[simp]
 theorem taylor_of_two_unit_right (h : 𝒜.StrictUnit e) (y : A) :
     𝒜.taylor (ReducedTensorWords.of R A (2 : ℕ+) (PiTensorProduct.tprod R ![y, e])) =
@@ -123,7 +128,7 @@ theorem taylor_of_two_unit_right (h : 𝒜.StrictUnit e) (y : A) :
 
 /-! ### Uniqueness -/
 
-/-- A strict unit of an `A∞` algebra is unique. -/
+/-- A strict unit of an $`A_\infty` algebra is unique. -/
 theorem eq (h : 𝒜.StrictUnit e) (h' : 𝒜.StrictUnit e') : e = e' :=
   h.toCurvedAInfinityAlgebra.eq h'.toCurvedAInfinityAlgebra
 

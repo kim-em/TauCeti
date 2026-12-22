@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite morphisms of differential graded algebras
@@ -15,16 +18,18 @@ A DG algebra morphism induces a morphism of Koszul-signed opposite DG algebras, 
 original map on underlying elements. Preservation of degrees makes the two multiplication signs
 agree, and the unchanged opposite differential commutes with the induced map.
 
-`DGAlgHom.gradedOpposite` preserves identities and composition and is injective on morphisms.
-This supplies the functorial algebra construction needed when transporting modules and their
-restriction of scalars through graded opposites.
+{forward (full := TauCeti.DGAlgHom.gradedOpposite)}`DGAlgHom.gradedOpposite` preserves identities
+and composition and is injective on morphisms. This supplies the functorial algebra construction
+needed when transporting modules and their restriction of scalars through graded opposites.
 
-A DG algebra morphism `f : A → Bᵒᵖ` into an opposite is likewise read out of the opposites as the
-DG algebra morphism `DGAlgHom.unopGradedOpposite hB f : Aᵒᵖ → B`, `x ↦ unop (f (unop x))`: on
+A DG algebra morphism $`f : A \to B^{\mathrm{op}}` into an opposite is likewise read out of the
+opposites as the DG algebra morphism
+{forward (full := TauCeti.DGAlgHom.unopGradedOpposite)}`DGAlgHom.unopGradedOpposite`
+$`A^{\mathrm{op}} \to B`, $`x \mapsto \operatorname{unop}(f(\operatorname{unop}(x)))`: on
 homogeneous elements the Koszul signs of the two opposite products cancel.
 
-The convention follows B. Keller, *Deriving DG categories*, Section 1, and B. Keller,
-*Introduction to A-infinity algebras and modules*, Section 3.1.
+The convention follows B. Keller, _Deriving DG categories_, Section 1, and B. Keller,
+_Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -62,13 +67,14 @@ theorem gradedOpposite_apply (f : DGAlgHom hA hB) (x : GradedOpposite G) :
     f.gradedOpposite x = GradedOpposite.op H (f (GradedOpposite.unop G x)) :=
   GradedOpposite.map_apply G H f.toGradedAlgHom x
 
-/-- The opposite DG morphism sends `op a` to `op (f a)`. -/
+/-- The opposite DG morphism sends $`\operatorname{op} a` to $`\operatorname{op}(f(a))`. -/
 @[simp]
 theorem gradedOpposite_op (f : DGAlgHom hA hB) (a : A) :
     f.gradedOpposite (GradedOpposite.op G a) = GradedOpposite.op H (f a) := by
   rw [gradedOpposite_apply, GradedOpposite.unop_op]
 
-/-- Applying `unop` after the opposite DG morphism recovers the original morphism on `unop x`. -/
+/-- Applying {name (full := TauCeti.GradedOpposite.unop)}`unop` after the opposite DG morphism
+recovers the original morphism on $`\operatorname{unop}(x)`. -/
 @[simp]
 theorem unop_gradedOpposite (f : DGAlgHom hA hB) (x : GradedOpposite G) :
     GradedOpposite.unop H (f.gradedOpposite x) = f (GradedOpposite.unop G x) := by
@@ -96,10 +102,12 @@ theorem gradedOpposite_injective :
   apply GradedOpposite.map_injective G H
   simpa using congrArg toGradedAlgHom h
 
-/-- The DG algebra morphism `Aᵒᵖ → B` read out of a DG algebra morphism `f : A → Bᵒᵖ` into an
-opposite: `x` goes to `unop (f (unop x))`. On homogeneous elements of degrees `p` and `q` both
-opposite products carry the Koszul sign `(-1) ^ (p * q)`, and the two signs cancel. The DG algebra
-structure `hB` is explicit, since `f` determines it only up to proof irrelevance. -/
+/-- The DG algebra morphism $`A^{\mathrm{op}} \to B` read out of a DG algebra morphism
+$`f : A \to B^{\mathrm{op}}` into an opposite: $`x` goes to
+$`\operatorname{unop}(f(\operatorname{unop}(x)))`. On homogeneous elements of degrees $`p` and $`q`
+both opposite products carry the Koszul sign $`(-1)^{p \cdot q}`, and the two signs cancel. The DG
+algebra structure {lean}`hB` is explicit, since {lean}`f` determines it only up to proof
+irrelevance. -/
 noncomputable def unopGradedOpposite (hB : IsDGAlgebra H.piece dB)
     (f : DGAlgHom hA hB.gradedOpposite) :
     DGAlgHom hA.gradedOpposite hB where
@@ -134,12 +142,14 @@ noncomputable def unopGradedOpposite (hB : IsDGAlgebra H.piece dB)
       OneHom.coe_mk]
     rw [GradedOpposite.differential_unop, ← map_d, GradedOpposite.differential_unop]
 
-/-- The DG algebra morphism read out of the opposites acts by `unop (f (unop x))`. -/
+/-- The DG algebra morphism read out of the opposites acts by
+$`\operatorname{unop}(f(\operatorname{unop}(x)))`. -/
 theorem unopGradedOpposite_apply (f : DGAlgHom hA hB.gradedOpposite) (x : GradedOpposite G) :
     f.unopGradedOpposite hB x = GradedOpposite.unop H (f (GradedOpposite.unop G x)) :=
   (rfl)
 
-/-- The DG algebra morphism read out of the opposites sends `op a` to `unop (f a)`. -/
+/-- The DG algebra morphism read out of the opposites sends $`\operatorname{op} a` to
+$`\operatorname{unop}(f(a))`. -/
 @[simp]
 theorem unopGradedOpposite_op (f : DGAlgHom hA hB.gradedOpposite) (a : A) :
     f.unopGradedOpposite hB (GradedOpposite.op G a) = GradedOpposite.unop H (f a) := by

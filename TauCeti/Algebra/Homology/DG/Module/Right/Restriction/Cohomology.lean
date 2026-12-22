@@ -8,42 +8,46 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology
 public import TauCeti.Algebra.Homology.DG.Module.Right.Cohomology
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of a restricted differential graded right module
 
-Let `f : A ⟶ B` be a morphism of differential graded algebras and `M` a right DG `B`-module.
-Restriction of scalars along `f` keeps the underlying module and differential of `M`, so the
-restricted module has the same cycles, boundaries and cohomology: the cohomology `H(f^* M)` is
-`H(M)` as an `R`-module (`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv`). Under this
-identification, the action of `H(A)` on `H(f^* M)` is the action of `H(B)` on `H(M)` restricted
-along the induced map `H(f) : H(A) → H(B)`
-(`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv_cohomologyAction`). The identification
-preserves degrees (`TauCeti.IsDGRightModule.map_restrictScalarsCohomologyEquiv_cohomologyGrading`).
+Let $`f : A \longrightarrow B` be a morphism of differential graded algebras and $`M` a right DG
+$`B`-module. Restriction of scalars along $`f` keeps the underlying module and differential of $`M`,
+so the restricted module has the same cycles, boundaries and cohomology: the cohomology $`H(f^* M)`
+is $`H(M)` as an $`R`-module ({forward}`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv`).
+Under this identification, the action of $`H(A)` on $`H(f^* M)` is the action of $`H(B)` on $`H(M)`
+restricted along the induced map $`H(f) : H(A) \to H(B)`
+({forward}`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv_cohomologyAction`). The
+identification preserves degrees
+({forward}`TauCeti.IsDGRightModule.map_restrictScalarsCohomologyEquiv_cohomologyGrading`).
 
 This is the form in which a change of coefficients by a DG algebra morphism, such as the twist of a
 DG local system by a rank-one local system, is read off on cohomology.
 
 ## Main definitions
 
-* `TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv`: the identification
-  `H(f^* M) ≃ₗ[R] H(M)`.
-* `TauCeti.IsDGRightModule.restrictScalarsCohomologyGradingEquiv`: its restriction
-  `H^p(f^* M) ≃ₗ[R] H^p(M)` to a single degree.
+* {forward}`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv`: the identification
+  $`H(f^* M) \simeq H(M)` of $`R`-modules.
+* {forward}`TauCeti.IsDGRightModule.restrictScalarsCohomologyGradingEquiv`: its restriction
+  $`H^p(f^* M) \simeq H^p(M)` of $`R`-modules to a single degree.
 
 ## Main results
 
-* `TauCeti.IsDGRightModule.mem_restrictScalars_cycles_iff`,
-  `TauCeti.IsDGRightModule.mem_restrictScalars_boundaries_iff`: the cycles and boundaries of
-  `f^* M` are those of `M`.
-* `TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv_cohomologyAction`: the identification
-  intertwines the action of a class `c` of `H(A)` with the action of `H(f) c`.
-* `TauCeti.IsDGRightModule.map_restrictScalarsCohomologyEquiv_cohomologyGrading`: the
-  identification carries `H^p(f^* M)` onto `H^p(M)`.
+* {forward}`TauCeti.IsDGRightModule.mem_restrictScalars_cycles_iff`,
+  {forward}`TauCeti.IsDGRightModule.mem_restrictScalars_boundaries_iff`: the cycles and boundaries
+  of $`f^* M` are those of $`M`.
+* {forward}`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv_cohomologyAction`: the
+  identification intertwines the action of a class $`c` of $`H(A)` with the action of $`H(f)(c)`.
+* {forward}`TauCeti.IsDGRightModule.map_restrictScalarsCohomologyEquiv_cohomologyGrading`: the
+  identification carries $`H^p(f^* M)` onto $`H^p(M)`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.
 -/
 
 public section
@@ -100,10 +104,10 @@ private theorem map_restrictScalarsCyclesEquiv_boundaries :
     mem_restrictScalars_boundaries_iff]
   rfl
 
-/-- **Restriction of scalars does not change module cohomology**: the cohomology of a module
-restricted along a DG algebra morphism is that of the original module, as an `R`-module. A class
-is sent to the class of the same underlying cycle
-(`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv_mk`). -/
+/-- *Restriction of scalars does not change module cohomology*: the cohomology of a module
+restricted along a DG algebra morphism is that of the original module, as an {lean}`R`-module. A
+class is sent to the class of the same underlying cycle
+({forward}`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv_mk`). -/
 noncomputable def restrictScalarsCohomologyEquiv :
     (hM.restrictScalars f).Cohomology ≃ₗ[R] hM.Cohomology :=
   (Submodule.Quotient.restrictScalarsEquiv R _).symm ≪≫ₗ
@@ -126,9 +130,9 @@ theorem restrictScalarsCohomologyEquiv_symm_mk (z : hM.cycles) :
       Submodule.Quotient.mk ⟨⟨z.val⟩, (hM.mem_restrictScalars_cycles_iff f).mpr z.property⟩ :=
   (rfl)
 
-/-- **The cohomology of a restricted module is restricted along the map on cohomology**: a class
-`c` of the source algebra acts on the cohomology of the restricted module as its image under the
-cohomology map of `f` acts on the cohomology of the original module. -/
+/-- *The cohomology of a restricted module is restricted along the map on cohomology*: a class
+{lean}`c` of the source algebra acts on the cohomology of the restricted module as its image under
+the cohomology map of {lean}`f` acts on the cohomology of the original module. -/
 theorem restrictScalarsCohomologyEquiv_cohomologyAction (c : hA.Cohomology)
     (x : (hM.restrictScalars f).Cohomology) :
     hM.restrictScalarsCohomologyEquiv f (((hM.restrictScalars f).cohomologyAction c).unop x) =
@@ -143,8 +147,8 @@ theorem restrictScalarsCohomologyEquiv_cohomologyAction (c : hA.Cohomology)
     -- Cycles of the algebra act on module cycles through `Module.compHom` along the inclusion.
     simp [MulAction.compHom_smul_def]
 
-/-- The identification `H(f^* M) ≃ H(M)` preserves degrees: a class of the restricted module has
-degree `p` exactly when its image does. -/
+/-- The identification $`H(f^* M) \simeq H(M)` preserves degrees: a class of the restricted module
+has degree {lean}`p` exactly when its image does. -/
 @[simp]
 theorem restrictScalarsCohomologyEquiv_mem_cohomologyGrading_iff {p : ℤ}
     {x : (hM.restrictScalars f).Cohomology} :
@@ -160,7 +164,7 @@ theorem restrictScalarsCohomologyEquiv_mem_cohomologyGrading_iff {p : ℤ}
     rw [mem_restrictScalarsGrading_iff, DGRightModule.RestrictScalars.linearEquiv_apply] at hz
     exact ⟨_, hz, (restrictScalarsCohomologyEquiv_mk f hM z).symm⟩
 
-/-- The identification `H(f^* M) ≃ H(M)` carries `H^p(f^* M)` onto `H^p(M)`. -/
+/-- The identification $`H(f^* M) \simeq H(M)` carries $`H^p(f^* M)` onto $`H^p(M)`. -/
 @[simp]
 theorem map_restrictScalarsCohomologyEquiv_cohomologyGrading (p : ℤ) :
     ((hM.restrictScalars f).cohomologyGrading p).map
@@ -170,14 +174,14 @@ theorem map_restrictScalarsCohomologyEquiv_cohomologyGrading (p : ℤ) :
   rw [Submodule.mem_map_equiv, ← restrictScalarsCohomologyEquiv_mem_cohomologyGrading_iff,
     LinearEquiv.apply_symm_apply]
 
-/-- **Restriction of scalars does not change module cohomology in a single degree**: the
-identification `H(f^* M) ≃ H(M)` restricts to `H^p(f^* M) ≃ H^p(M)`. -/
+/-- *Restriction of scalars does not change module cohomology in a single degree*: the
+identification $`H(f^* M) \simeq H(M)` restricts to $`H^p(f^* M) \simeq H^p(M)`. -/
 noncomputable def restrictScalarsCohomologyGradingEquiv (p : ℤ) :
     (hM.restrictScalars f).cohomologyGrading p ≃ₗ[R] hM.cohomologyGrading p :=
   (hM.restrictScalarsCohomologyEquiv f).ofSubmodules _ _
     (hM.map_restrictScalarsCohomologyEquiv_cohomologyGrading f p)
 
-/-- The identification `H^p(f^* M) ≃ H^p(M)` is the restriction of `H(f^* M) ≃ H(M)`. -/
+/-- The identification $`H^p(f^* M) \simeq H^p(M)` is the restriction of $`H(f^* M) \simeq H(M)`. -/
 @[simp]
 theorem coe_restrictScalarsCohomologyGradingEquiv_apply (p : ℤ)
     (x : (hM.restrictScalars f).cohomologyGrading p) :

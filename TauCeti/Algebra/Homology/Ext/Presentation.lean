@@ -9,36 +9,41 @@ public import TauCeti.CategoryTheory.Linear.HomCokernel.Basic
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing Ext¹ from a projective presentation
 
-For a short exact sequence `S : 0 → P₁ → P₀ → M → 0` with `P₀` projective,
-`homCokernelEquivExt` identifies the explicit quotient
-`Hom(P₁, Y) / im(Hom(P₀, Y))` with `Ext¹(M, Y)`. The quotient is defined
-independently of derived categories in `TauCeti.CategoryTheory.Linear.HomCokernel.Basic`.
-The comparison is natural in `Y` and identifies the quotients obtained from any
-two projective presentations of `M`. No projectivity of `P₁` is needed to compute
-degree one.
+For a short exact sequence $`S : 0 \to P_1 \to P_0 \to M \to 0` with $`P_0` projective,
+{forward (full := TauCeti.homCokernelEquivExt)}`homCokernelEquivExt` identifies the explicit
+quotient $`\operatorname{Hom}(P_1, Y) / im(\operatorname{Hom}(P_0, Y))` with
+$`\operatorname{Ext}^1(M, Y)`. The quotient is defined independently of derived categories in
+{module}`TauCeti.CategoryTheory.Linear.HomCokernel.Basic`. The comparison is natural in $`Y` and
+identifies the quotients obtained from any two projective presentations of $`M`. No projectivity of
+$`P_1` is needed to compute degree one.
 
-Mathlib's extension class defines the connecting morphism in the contravariant
-long exact Ext sequence. For a projective middle term, this morphism is surjective
-with kernel the maps extending to that term, giving the quotient identification.
-If all restrictions vanish, the connecting map is bijective (`TauCeti.homBoundary_bijective`).
-The connecting map is also linear over the endomorphisms of `Y` (`TauCeti.homBoundaryEnd`).
-In higher degrees, composition with the extension class of such a sequence is a bijection
-`Ext^{n+1}(P₁, Y) ⟶ Ext^{n+2}(M, Y)` (`TauCeti.precomp_extClass_bijective`). Its two halves
-transfer vanishing between `Ext^{n+1}(P₁, Y)` and `Ext^{n+2}(M, Y)`
-(`CategoryTheory.ShortComplex.ShortExact.ext_X₃_eq_zero_of_ext_X₁_eq_zero` and
-`CategoryTheory.ShortComplex.ShortExact.ext_X₁_eq_zero_of_ext_X₃_eq_zero`), and
-iterating them along a chain of short exact sequences gives
-`TauCeti.ext_X₃_eq_zero_of_forall_exists_f_comp_eq`. When `P₁` is projective too, all of
-`Ext^*(M, Y)` vanishes exactly when restriction `Hom(P₀, Y) → Hom(P₁, Y)` is bijective
-(`CategoryTheory.ShortComplex.ShortExact.forall_subsingleton_ext_X₃_iff_bijective`).
+Mathlib's extension class defines the connecting morphism in the contravariant long exact Ext
+sequence. For a projective middle term, this morphism is surjective with kernel the maps extending
+to that term, giving the quotient identification. If all restrictions vanish, the connecting map is
+bijective ({forward}`TauCeti.homBoundary_bijective`). The connecting map is also linear over the
+endomorphisms of $`Y` ({forward}`TauCeti.homBoundaryEnd`). In higher degrees, composition with the
+extension class of such a sequence is a bijection
+$`\operatorname{Ext}^{n+1}(P_1, Y) \longrightarrow \operatorname{Ext}^{n+2}(M, Y)`
+({forward}`TauCeti.precomp_extClass_bijective`). Its two halves transfer vanishing between
+$`\operatorname{Ext}^{n+1}(P_1, Y)` and $`\operatorname{Ext}^{n+2}(M, Y)`
+({forward}`CategoryTheory.ShortComplex.ShortExact.ext_X₃_eq_zero_of_ext_X₁_eq_zero` and
+{forward}`CategoryTheory.ShortComplex.ShortExact.ext_X₁_eq_zero_of_ext_X₃_eq_zero`), and iterating
+them along a chain of short exact sequences gives
+{forward}`TauCeti.ext_X₃_eq_zero_of_forall_exists_f_comp_eq`. When $`P_1` is projective too, all of
+$`\operatorname{Ext}^*(M, Y)` vanishes exactly when restriction
+$`\operatorname{Hom}(P_0, Y) \to \operatorname{Hom}(P_1, Y)` is bijective
+({forward}`CategoryTheory.ShortComplex.ShortExact.forall_subsingleton_ext_X₃_iff_bijective`).
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7.
 -/
 
 public section
@@ -56,7 +61,8 @@ section Ring
 
 variable (R : Type t) [Ring R] [Linear R C] (hS : S.ShortExact) (Y : C)
 
-/-- The connecting map `Hom(S.X₁, Y) → Ext¹(S.X₃, Y)` of a short exact sequence. -/
+/-- The connecting map $`\operatorname{Hom}(X_1, Y) \to \operatorname{Ext}^1(X_3, Y)` of a short
+exact sequence. -/
 noncomputable def homBoundary : (S.X₁ ⟶ Y) →ₗ[R] Ext.{w} S.X₃ Y 1 where
   toFun f := hS.extClass.comp (Ext.mk₀ f) (add_zero 1)
   map_add' := by simp [Ext.mk₀_add]
@@ -68,7 +74,7 @@ theorem homBoundary_apply (f : S.X₁ ⟶ Y) :
     homBoundary R hS Y f = hS.extClass.comp (Ext.mk₀ f) (add_zero 1) :=
   (rfl)
 
-/-- The kernel of the connecting map consists exactly of maps extending to `S.X₂`. -/
+/-- The kernel of the connecting map consists exactly of maps extending to {lean}`S.X₂`. -/
 theorem ker_homBoundary :
     (homBoundary R hS Y).ker = (Linear.leftComp R Y S.f).range := by
   ext f
@@ -93,7 +99,7 @@ theorem homBoundary_surjective [Projective S.X₂] :
     (Ext.eq_zero_of_projective _) rfl
   exact ⟨Ext.linearEquiv₀ (R := R) f, by simpa using hf⟩
 
-/-- For a projective middle term, the boundary is bijective if every map to `Y`
+/-- For a projective middle term, the boundary is bijective if every map to {lean}`Y`
 restricts to zero on the first term. -/
 theorem homBoundary_bijective [Projective S.X₂] (h : ∀ g : S.X₂ ⟶ Y, S.f ≫ g = 0) :
     Function.Bijective (homBoundary R hS Y) := by
@@ -102,7 +108,8 @@ theorem homBoundary_bijective [Projective S.X₂] (h : ∀ g : S.X₂ ⟶ Y, S.f
   rintro _ ⟨g, rfl⟩
   exact h g
 
-/-- The Hom cokernel of a projective presentation computes `Ext¹` as an `R`-module. -/
+/-- The Hom cokernel of a projective presentation computes $`\operatorname{Ext}^1` as an
+{lean}`R`-module. -/
 noncomputable def homCokernelEquivExt [Projective S.X₂] :
     HomCokernel R S.f Y ≃ₗ[R] Ext.{w} S.X₃ Y 1 :=
   (Submodule.quotEquivOfEq _ _ (ker_homBoundary R hS Y).symm).trans
@@ -124,7 +131,7 @@ theorem homCokernelEquivExt_symm_comp_mk₀ [Projective S.X₂] (f : S.X₁ ⟶ 
 
 variable {Y}
 
-/-- The Hom-cokernel computation of `Ext¹` is natural in the target object. -/
+/-- The Hom-cokernel computation of $`\operatorname{Ext}^1` is natural in the target object. -/
 @[simp]
 theorem homCokernelEquivExt_naturality [Projective S.X₂] {Z : C} (g : Y ⟶ Z)
     (x : HomCokernel R S.f Y) :
@@ -142,7 +149,7 @@ noncomputable def homCokernelEquiv (hT : T.ShortExact) [Projective S.X₂] [Proj
   (homCokernelEquivExt R hS Y).trans <|
     (extLinearEquivOfIso R e (Iso.refl Y) 1).trans (homCokernelEquivExt R hT Y).symm
 
-/-- Comparing presentations preserves their extension classes, after transport along `e`. -/
+/-- Comparing presentations preserves their extension classes, after transport along {lean}`e`. -/
 @[simp]
 theorem homCokernelEquivExt_homCokernelEquiv (hT : T.ShortExact)
     [Projective S.X₂] [Projective T.X₂] (e : S.X₃ ≅ T.X₃) (x : HomCokernel R S.f Y) :
@@ -200,8 +207,8 @@ section End
 
 variable (hS : S.ShortExact) (Y : C)
 
-/-- The connecting map `Hom(S.X₁, Y) → Ext¹(S.X₃, Y)` of a short exact sequence is linear over
-the endomorphisms of `Y`. -/
+/-- The connecting map $`\operatorname{Hom}(X_1, Y) \to \operatorname{Ext}^1(X_3, Y)` of a short
+exact sequence is linear over the endomorphisms of {lean}`Y`. -/
 noncomputable def homBoundaryEnd : (S.X₁ ⟶ Y) →ₗ[End Y] Ext.{w} S.X₃ Y 1 where
   toFun f := hS.extClass.comp (Ext.mk₀ f) (add_zero 1)
   map_add' f g := by rw [Ext.mk₀_add, Ext.comp_add]
@@ -213,7 +220,7 @@ theorem homBoundaryEnd_apply (f : S.X₁ ⟶ Y) :
     homBoundaryEnd hS Y f = hS.extClass.comp (Ext.mk₀ f) (add_zero 1) :=
   (rfl)
 
-/-- The kernel of the connecting map consists exactly of the maps extending to `S.X₂`. -/
+/-- The kernel of the connecting map consists exactly of the maps extending to {lean}`S.X₂`. -/
 theorem exact_comp_homBoundaryEnd :
     Function.Exact (fun g : S.X₂ ⟶ Y ↦ S.f ≫ g) (homBoundaryEnd hS Y) := by
   intro f
@@ -229,9 +236,9 @@ theorem homBoundaryEnd_surjective [Projective S.X₂] :
 
 end End
 
-/-- **Dimension shifting against a projective middle term**: if `S` is short exact with `S.X₂`
-projective, composition with the extension class is a bijection
-`Ext^{n+1}(S.X₁, Y) ⟶ Ext^{n+2}(S.X₃, Y)`. -/
+/-- *Dimension shifting against a projective middle term*: if {lean}`S` is short exact with
+{lean}`S.X₂` projective, composition with the extension class is a bijection
+{lean}`Ext.{w} S.X₁ Y (n + 1) → Ext.{w} S.X₃ Y (n + 2)`. -/
 theorem precomp_extClass_bijective (hS : S.ShortExact) [Projective S.X₂] (Y : C) (n : ℕ) :
     Function.Bijective (Ext.precomp hS.extClass Y (show 1 + (n + 1) = n + 2 by lia)) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, fun e ↦ ?_⟩
@@ -249,23 +256,25 @@ open CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {S : ShortComplex C}
 
-/-- **Dimension shifting to the cokernel**: if `S` is short exact with projective middle term,
-then `Ext^{n+2}(S.X₃, Y) = 0` as soon as `Ext^{n+1}(S.X₁, Y) = 0`. -/
+/-- *Dimension shifting to the cokernel*: if {lean}`S` is short exact with projective middle term,
+then $`\operatorname{Ext}^{n+2}(X_3, Y) = 0` as soon as $`\operatorname{Ext}^{n+1}(X_1, Y) = 0`. -/
 theorem ext_X₃_eq_zero_of_ext_X₁_eq_zero (hS : S.ShortExact) [Projective S.X₂] {Y : C} {n : ℕ}
     (h : ∀ x : Ext.{w} S.X₁ Y (n + 1), x = 0) (e : Ext.{w} S.X₃ Y (n + 2)) : e = 0 := by
   obtain ⟨x, rfl⟩ := (TauCeti.precomp_extClass_bijective hS Y n).2 e
   rw [h x, map_zero]
 
-/-- **Dimension shifting to the kernel**: if `S` is short exact with projective middle term,
-then `Ext^{n+1}(S.X₁, Y) = 0` as soon as `Ext^{n+2}(S.X₃, Y) = 0`. -/
+/-- *Dimension shifting to the kernel*: if {lean}`S` is short exact with projective middle term,
+then $`\operatorname{Ext}^{n+1}(X_1, Y) = 0` as soon as $`\operatorname{Ext}^{n+2}(X_3, Y) = 0`. -/
 theorem ext_X₁_eq_zero_of_ext_X₃_eq_zero (hS : S.ShortExact) [Projective S.X₂] {Y : C} {n : ℕ}
     (h : ∀ e : Ext.{w} S.X₃ Y (n + 2), e = 0) (x : Ext.{w} S.X₁ Y (n + 1)) : x = 0 :=
   (TauCeti.precomp_extClass_bijective hS Y n).1 (by rw [h (Ext.precomp _ _ _ x), map_zero])
 
-/-- **`Ext` out of an object with a projective resolution of length one.** Let `S` be short
-exact with `S.X₁` and `S.X₂` projective. Then every `Extⁿ(S.X₃, Y)` vanishes exactly when
-restriction along `S.f` is a bijection `Hom(S.X₂, Y) → Hom(S.X₁, Y)`: its kernel is
-`Hom(S.X₃, Y)`, its cokernel is `Ext¹(S.X₃, Y)`, and `Ext^{n+2}(S.X₃, Y) = 0`. -/
+/-- *{name}`Ext` out of an object with a projective resolution of length one.* Let {lean}`S` be
+short exact with {lean}`S.X₁` and {lean}`S.X₂` projective. Then every
+$`\operatorname{Ext}^n(X_3, Y)` vanishes exactly when restriction along {lean}`S.f` is a bijection
+$`\operatorname{Hom}(X_2, Y) \to \operatorname{Hom}(X_1, Y)`: its kernel is
+$`\operatorname{Hom}(X_3, Y)`, its cokernel is $`\operatorname{Ext}^1(X_3, Y)`, and
+$`\operatorname{Ext}^{n+2}(X_3, Y) = 0`. -/
 theorem forall_subsingleton_ext_X₃_iff_bijective (hS : S.ShortExact) [Projective S.X₁]
     [Projective S.X₂] (Y : C) :
     (∀ n, Subsingleton (Ext.{w} S.X₃ Y n)) ↔ Function.Bijective fun φ : S.X₂ ⟶ Y ↦ S.f ≫ φ := by
@@ -302,11 +311,13 @@ open CategoryTheory CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- **`Ext` vanishing along a chain of short exact sequences.** Let `Sₘ`, for `m : ℤ`, be short
-exact sequences with projective middle terms, with `Sₘ.X₃ ≅ Sₘ₊₁.X₁`, such that every morphism
-`Sₘ.X₁ ⟶ Y` extends along `Sₘ.f`. Then `Ext^{n+1}(Sₘ.X₃, Y) = 0` for all `m` and `n`: in degree
-one by `CategoryTheory.ShortComplex.ShortExact.ext_eq_zero_of_exists_f_comp_eq`, and in higher
-degrees by dimension shifting along `Sₘ`. The cycles of a totally acyclic complex are the main
+/-- *{name}`Ext` vanishing along a chain of short exact sequences.* Let $`S_m`, for
+$`m : \mathbb{Z}`, be short exact sequences with projective middle terms, with
+$`X_3(S_m) \cong X_1(S_{m+1})`, such that every morphism $`X_1(S_m) \longrightarrow Y` extends along
+the first map $`f` of $`S_m`. Then $`\operatorname{Ext}^{n+1}(X_3(S_m), Y) = 0` for all {lean}`m`
+and {lean}`n`: in degree one by
+{name}`CategoryTheory.ShortComplex.ShortExact.ext_eq_zero_of_exists_f_comp_eq`, and in higher
+degrees by dimension shifting along $`S_m`. The cycles of a totally acyclic complex are the main
 example. -/
 theorem ext_X₃_eq_zero_of_forall_exists_f_comp_eq {S : ℤ → ShortComplex C}
     (hS : ∀ m, (S m).ShortExact) [∀ m, Projective (S m).X₂]

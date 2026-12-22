@@ -14,19 +14,20 @@ set_option doc.verso true
 /-!
 # Morphisms of A-infinity algebras
 
-A morphism of uncurved nonunital `A∞` algebras $`A \longrightarrow B` is a degree-zero coalgebra
-morphism `F : Tᶜ(sA) ⟶ Tᶜ(sB)` of reduced bar constructions which intertwines the bar differentials,
-$`b_B \circ F = F \circ b_A`. A coalgebra morphism of reduced tensor coalgebras is determined by its
-suspended Taylor components `Tᶜ(sA) ⟶ sB`, and every family of such components arises from exactly
-one coalgebra morphism (`LinearMap.IsConilpotent.coalgHomEquiv` for
-{forward_lean}`Δ = TauCeti.ReducedTensorWords.deconcatenation`). This coalgebra morphism is
+A morphism of uncurved nonunital $`A_\infty` algebras $`A \longrightarrow B` is a degree-zero
+coalgebra morphism $`F : T^c(sA) \longrightarrow T^c(sB)` of reduced bar constructions which
+intertwines the bar differentials, $`b_B \circ F = F \circ b_A`. A coalgebra morphism of reduced
+tensor coalgebras is determined by its suspended Taylor components $`T^c(sA) \longrightarrow sB`,
+and every family of such components arises from exactly one coalgebra morphism
+({name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.Cofree")}`LinearMap.IsConilpotent.coalgHomEquiv`
+for {forward_lean}`Δ = TauCeti.ReducedTensorWords.deconcatenation`). This coalgebra morphism is
 therefore the stored datum, and the Taylor components are derived from it.
 
 The bar-differential equation is equivalent to its projection onto single letters, the suspended
-component equation `taylor_B ∘ F = f ∘ b_A` for the Taylor components $`f` of $`F`
-({name}`TauCeti.ReducedTensorWords.IsCoalgHom.comp_eq_comp_iff_letter_comp_eq`).  Hence every
-degree-zero family of Taylor components satisfying the component equation is the family of
-exactly one `A∞` morphism, {forward}`TauCeti.AInfinityHom.ofTaylor`.
+component equation $`\operatorname{taylor}_B \circ F = f \circ b_A` for the Taylor components $`f`
+of $`F` ({name}`TauCeti.ReducedTensorWords.IsCoalgHom.comp_eq_comp_iff_letter_comp_eq`). Hence every
+degree-zero family of Taylor components satisfying the component equation is the family of exactly
+one $`A_\infty` morphism, {forward}`TauCeti.AInfinityHom.ofTaylor`.
 
 With this definition identities and composites are those of linear maps, so the category laws hold
 on the nose. The arity-one Taylor component is the linear part $`f_1 : A \longrightarrow B`: it has
@@ -34,31 +35,35 @@ degree zero and is a chain map for the unary operations.
 
 ## Main definitions
 
-* {forward}`TauCeti.AInfinityHom`: a morphism of nonunital `A∞` algebras.
+* {forward}`TauCeti.AInfinityHom`: a morphism of nonunital $`A_\infty` algebras.
 * {forward}`TauCeti.AInfinityHom.taylor`: its suspended Taylor components.
 * {forward}`TauCeti.AInfinityHom.linearPart`: its arity-one component $`f_1`.
-* {forward}`TauCeti.AInfinityHom.ofTaylor`: the `A∞` morphism with prescribed Taylor components
-  satisfying the component equation.
+* {forward}`TauCeti.AInfinityHom.ofTaylor`: the $`A_\infty` morphism with prescribed Taylor
+  components satisfying the component equation.
 * {forward}`TauCeti.AInfinityHom.id` and {forward}`TauCeti.AInfinityHom.comp`: identities and
   composition.
 
 ## Main results
 
-* {forward}`TauCeti.AInfinityHom.ext`: an `A∞` morphism is determined by its Taylor components.
+* {forward}`TauCeti.AInfinityHom.ext`: an $`A_\infty` morphism is determined by its Taylor
+  components.
 * {forward}`TauCeti.AInfinityHom.taylor_comp_barMap`: the Taylor components satisfy the suspended
   component equation, and {forward}`TauCeti.AInfinityHom.taylor_ofTaylor`: every solution of it
   arises.
 * {forward}`TauCeti.AInfinityHom.comp_assoc`, {forward}`TauCeti.AInfinityHom.comp_id`, and
   {forward}`TauCeti.AInfinityHom.id_comp`: the category laws.
 * {forward}`TauCeti.AInfinityHom.taylor_comp_apply_of_mem_filtration`: composing a morphism with
-  linear part the identity with one that is `letter` on the words of length at most $`e` adds their
-  Taylor maps, minus `letter`, on the words of length at most $`e + 1`.
+  linear part the identity with one that is
+  {name (full := TauCeti.ReducedTensorWords.letter)}`letter` on the words of length at most $`e`
+  adds their Taylor maps, minus {name (full := TauCeti.ReducedTensorWords.letter)}`letter`, on the
+  words of length at most $`e + 1`.
 * {forward}`TauCeti.AInfinityHom.linearPart_m_one`: the linear part is a chain map.
 * {forward}`TauCeti.AInfinityHom.linearPart_mem`: the linear part preserves degrees.
 * {forward}`TauCeti.AInfinityHom.barMap_apply_eq_self_of_mem_filtration` and
-  {forward}`TauCeti.AInfinityHom.taylor_comp_apply_of_mem_filtration_of_taylor_eq_letter`: an `A∞`
-  morphism whose Taylor components equal `letter` up to length $`n` acts as the identity on
-  $`\operatorname{filtration}(n)`.
+  {forward}`TauCeti.AInfinityHom.taylor_comp_apply_of_mem_filtration_of_taylor_eq_letter`: an
+  $`A_\infty` morphism whose Taylor components equal
+  {name (full := TauCeti.ReducedTensorWords.letter)}`letter` up to length $`n` acts as the identity
+  on $`\operatorname{filtration}(n)`.
 
 ## References
 
@@ -80,9 +85,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
   [AddCommGroup B] [Module R B]
   [AddCommGroup C] [Module R C]
 
-/-- A morphism of uncurved nonunital `A∞` algebras, stored as the induced morphism of reduced bar
-constructions: a coalgebra morphism of degree zero for the suspended gradings which intertwines the
-bar differentials. Its suspended Taylor components are {forward}`AInfinityHom.taylor`. -/
+/-- A morphism of uncurved nonunital $`A_\infty` algebras, stored as the induced morphism of reduced
+bar constructions: a coalgebra morphism of degree zero for the suspended gradings which intertwines
+the bar differentials. Its suspended Taylor components are {forward}`AInfinityHom.taylor`. -/
 structure AInfinityHom (AA : AInfinityAlgebra R A) (BB : AInfinityAlgebra R B) where
   /-- The induced morphism of reduced bar constructions. -/
   barMap : ReducedTensorWords R A →ₗ[R] ReducedTensorWords R B
@@ -107,15 +112,16 @@ theorem barDifferential_barMap (f : AInfinityHom AA BB) (z : ReducedTensorWords 
 
 /-! ### Taylor components -/
 
-/-- The suspended Taylor components of an `A∞` morphism: its bar map followed by the projection
-onto single letters.  On words of length $`n` this is the suspension of the component $`f_n`. -/
+/-- The suspended Taylor components of an $`A_\infty` morphism: its bar map followed by the
+projection onto single letters. On words of length $`n` this is the suspension of the component
+$`f_n`. -/
 noncomputable def taylor (f : AInfinityHom AA BB) : ReducedTensorWords R A →ₗ[R] B :=
   ReducedTensorWords.letter R B ∘ₗ f.barMap
 
 theorem taylor_def (f : AInfinityHom AA BB) :
     f.taylor = ReducedTensorWords.letter R B ∘ₗ f.barMap := (rfl)
 
-/-- The bar map of an `A∞` morphism is the Taylor expansion of its Taylor components. -/
+/-- The bar map of an $`A_\infty` morphism is the Taylor expansion of its Taylor components. -/
 theorem barMap_eq_coalgHom (f : AInfinityHom AA BB) :
     f.barMap = ReducedTensorWords.coalgHom R f.taylor :=
   f.isCoalgHom_barMap.eq_coalgHom
@@ -128,37 +134,39 @@ theorem isHomogeneous_taylor (f : AInfinityHom AA BB) :
   simpa only [add_zero] using
     (ReducedTensorWords.isHomogeneous_letter (BB.grading.shift 1)).comp f.isHomogeneous_barMap
 
-/-- `A∞` morphisms are determined by their bar maps. -/
+/-- $`A_\infty` morphisms are determined by their bar maps. -/
 theorem barMap_injective :
     Function.Injective (barMap : AInfinityHom AA BB → _) := by
   rintro ⟨F, _, _, _⟩ ⟨G, _, _, _⟩ h
   cases h
   rfl
 
-/-- `A∞` morphisms are determined by their Taylor components. -/
+/-- $`A_\infty` morphisms are determined by their Taylor components. -/
 theorem taylor_injective : Function.Injective (taylor : AInfinityHom AA BB → _) := by
   intro f g h
   apply barMap_injective
   rw [f.barMap_eq_coalgHom, g.barMap_eq_coalgHom, h]
 
-/-- Two `A∞` morphisms with the same Taylor components are equal. -/
+/-- Two $`A_\infty` morphisms with the same Taylor components are equal. -/
 @[ext]
 theorem ext {f g : AInfinityHom AA BB} (h : f.taylor = g.taylor) : f = g :=
   taylor_injective h
 
 /-! ### The component equation -/
 
-/-- The suspended component equation of an `A∞` morphism: the Taylor map of the target after the
-bar map equals the Taylor components after the bar differential of the source.  On words of length
-$`n` this is the arity-$`n` relation between the components $`f_i` and the operations $`m_j`. -/
+/-- The suspended component equation of an $`A_\infty` morphism: the Taylor map of the target after
+the bar map equals the Taylor components after the bar differential of the source. On words of
+length $`n` this is the arity-$`n` relation between the components $`f_i` and the operations $`m_j`.
+-/
 @[simp]
 theorem taylor_comp_barMap (f : AInfinityHom AA BB) :
     BB.taylor ∘ₗ f.barMap = f.taylor ∘ₗ AA.barDifferential := by
   rw [← BB.letter_comp_barDifferential, LinearMap.comp_assoc, f.barDifferential_comp_barMap,
     taylor_def, LinearMap.comp_assoc]
 
-/-- The `A∞` morphism with prescribed suspended Taylor components {lean}`f`, of degree zero and
-satisfying the suspended component equation: its bar map is the Taylor expansion of {lean}`f`. -/
+/-- The $`A_\infty` morphism with prescribed suspended Taylor components {lean}`f`, of degree zero
+and satisfying the suspended component equation: its bar map is the Taylor expansion of {lean}`f`.
+-/
 noncomputable def ofTaylor (f : ReducedTensorWords R A →ₗ[R] B)
     (hf : LinearMap.IsHomogeneous f (ReducedTensorWords.gradedPiece (AA.grading.shift 1))
       (BB.grading.shift 1).piece 0)
@@ -178,13 +186,13 @@ noncomputable def ofTaylor (f : ReducedTensorWords R A →ₗ[R] B)
 theorem barMap_ofTaylor (f : ReducedTensorWords R A →ₗ[R] B) (hf h) :
     (ofTaylor (AA := AA) (BB := BB) f hf h).barMap = ReducedTensorWords.coalgHom R f := (rfl)
 
-/-- The `A∞` morphism built from Taylor components has exactly those Taylor components. -/
+/-- The $`A_\infty` morphism built from Taylor components has exactly those Taylor components. -/
 @[simp]
 theorem taylor_ofTaylor (f : ReducedTensorWords R A →ₗ[R] B) (hf h) :
     (ofTaylor (AA := AA) (BB := BB) f hf h).taylor = f := by
   rw [taylor_def, barMap_ofTaylor, ReducedTensorWords.letter_comp_coalgHom]
 
-/-- Every `A∞` morphism is built from its own Taylor components. -/
+/-- Every $`A_\infty` morphism is built from its own Taylor components. -/
 @[simp]
 theorem ofTaylor_taylor (f : AInfinityHom AA BB) :
     ofTaylor f.taylor f.isHomogeneous_taylor
@@ -193,7 +201,7 @@ theorem ofTaylor_taylor (f : AInfinityHom AA BB) :
 
 /-! ### Identities and composition -/
 
-/-- The identity `A∞` morphism, whose bar map is the identity. -/
+/-- The identity $`A_\infty` morphism, whose bar map is the identity. -/
 protected def id (AA : AInfinityAlgebra R A) : AInfinityHom AA AA where
   barMap := LinearMap.id
   isCoalgHom_barMap := ReducedTensorWords.isCoalgHom_id A
@@ -210,7 +218,7 @@ theorem taylor_id (AA : AInfinityAlgebra R A) :
     (AInfinityHom.id AA).taylor = ReducedTensorWords.letter R A := by
   rw [taylor_def, barMap_id, LinearMap.comp_id]
 
-/-- The composite of `A∞` morphisms, whose bar map is the composite of the bar maps. -/
+/-- The composite of $`A_\infty` morphisms, whose bar map is the composite of the bar maps. -/
 def comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) : AInfinityHom AA CC where
   barMap := g.barMap ∘ₗ f.barMap
   isCoalgHom_barMap := g.isCoalgHom_barMap.comp f.isCoalgHom_barMap
@@ -231,17 +239,17 @@ theorem taylor_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) :
     (g.comp f).taylor = g.taylor ∘ₗ f.barMap := by
   rw [taylor_def, taylor_def, barMap_comp, LinearMap.comp_assoc]
 
-/-- Composing an `A∞` morphism on the right with the identity leaves it unchanged. -/
+/-- Composing an $`A_\infty` morphism on the right with the identity leaves it unchanged. -/
 @[simp]
 theorem comp_id (f : AInfinityHom AA BB) : f.comp (AInfinityHom.id AA) = f :=
   barMap_injective <| by rw [barMap_comp, barMap_id, LinearMap.comp_id]
 
-/-- Composing an `A∞` morphism on the left with the identity leaves it unchanged. -/
+/-- Composing an $`A_\infty` morphism on the left with the identity leaves it unchanged. -/
 @[simp]
 theorem id_comp (f : AInfinityHom AA BB) : (AInfinityHom.id BB).comp f = f :=
   barMap_injective <| by rw [barMap_comp, barMap_id, LinearMap.id_comp]
 
-/-- Composition of `A∞` morphisms is associative. -/
+/-- Composition of $`A_\infty` morphisms is associative. -/
 @[simp]
 theorem comp_assoc {D : Type uD} [AddCommGroup D] [Module R D] {DD : AInfinityAlgebra R D}
     (h : AInfinityHom CC DD) (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) :
@@ -250,7 +258,7 @@ theorem comp_assoc {D : Type uD} [AddCommGroup D] [Module R D] {DD : AInfinityAl
 
 /-! ### The linear part -/
 
-/-- The linear part $`f_1` of an `A∞` morphism: its Taylor component on single letters. -/
+/-- The linear part $`f_1` of an $`A_\infty` morphism: its Taylor component on single letters. -/
 noncomputable def linearPart (f : AInfinityHom AA BB) : A →ₗ[R] B :=
   f.taylor ∘ₗ ReducedTensorWords.ofLetter R A
 
@@ -258,7 +266,7 @@ noncomputable def linearPart (f : AInfinityHom AA BB) : A →ₗ[R] B :=
 theorem linearPart_apply (f : AInfinityHom AA BB) (a : A) :
     f.linearPart a = f.taylor (ReducedTensorWords.ofLetter R A a) := (rfl)
 
-/-- The linear part of an `A∞` morphism is the arity-one component of its bar map. -/
+/-- The linear part of an $`A_\infty` morphism is the arity-one component of its bar map. -/
 theorem letter_comp_barMap_comp_ofLetter (f : AInfinityHom AA BB) :
     ReducedTensorWords.letter R B ∘ₗ f.barMap ∘ₗ ReducedTensorWords.ofLetter R A =
       f.linearPart := by
@@ -273,7 +281,7 @@ theorem barMap_ofLetter (f : AInfinityHom AA BB) (a : A) :
       ReducedTensorWords.ofLetter R B (f.linearPart a) := by
   rw [f.barMap_eq_coalgHom, ReducedTensorWords.coalgHom_ofLetter, linearPart_apply]
 
-/-- The linear part of an `A∞` morphism preserves the internal degree. -/
+/-- The linear part of an $`A_\infty` morphism preserves the internal degree. -/
 theorem linearPart_mem (f : AInfinityHom AA BB) {p : ℤ} {a : A}
     (ha : a ∈ AA.grading.piece p) : f.linearPart a ∈ BB.grading.piece p := by
   have ha' : a ∈ (AA.grading.shift 1).piece (p - 1) := by
@@ -282,7 +290,7 @@ theorem linearPart_mem (f : AInfinityHom AA BB) {p : ℤ} {a : A}
     (ReducedTensorWords.ofLetter_mem_gradedPiece (AA.grading.shift 1) ha')
   rwa [add_zero, InternalGrading.shift_piece, sub_add_cancel] at h
 
-/-- The linear part of an `A∞` morphism is homogeneous of degree zero. -/
+/-- The linear part of an $`A_\infty` morphism is homogeneous of degree zero. -/
 theorem isHomogeneous_linearPart (f : AInfinityHom AA BB) :
     LinearMap.IsHomogeneous f.linearPart AA.grading.piece BB.grading.piece 0 := by
   rw [LinearMap.isHomogeneous_def]
@@ -290,7 +298,7 @@ theorem isHomogeneous_linearPart (f : AInfinityHom AA BB) :
   rw [add_zero]
   exact f.linearPart_mem ha
 
-/-- The linear part of an `A∞` morphism is a chain map for the unary operations: this is the
+/-- The linear part of an $`A_\infty` morphism is a chain map for the unary operations: this is the
 arity-one component of the bar-differential equation. -/
 theorem linearPart_m_one (f : AInfinityHom AA BB) (a : A) :
     f.linearPart (AA.m 1 ![a]) = BB.m 1 ![f.linearPart a] := by
@@ -314,11 +322,14 @@ theorem linearPart_comp (g : AInfinityHom BB CC) (f : AInfinityHom AA BB) :
   rw [LinearMap.comp_apply, linearPart_apply, taylor_comp, LinearMap.comp_apply,
     barMap_ofLetter, linearPart_apply g]
 
-/-- *Composing with a morphism that is `letter` to order {lean}`e`.* Let `f : AA ⟶ AA'` be an `A∞`
-morphism with linear part the identity and `g : AA' ⟶ AA''` one whose Taylor map is `letter` on the
-words of length at most {lean}`e`. Then on the words of length at most $`e + 1` the Taylor map of
-$`g \circ f` is `f.taylor + g.taylor - letter`: {lean}`f` moves such a word by a word of length at
-most {lean}`e`, on which {lean}`g` is `letter`. -/
+/-- *Composing with a morphism that is {name (full := TauCeti.ReducedTensorWords.letter)}`letter` to
+order {lean}`e`.* Let {lean}`(f : AInfinityHom AA AA')` be an $`A_\infty` morphism with linear part
+the identity and {lean}`(g : AInfinityHom AA' AA'')` one whose Taylor map is
+{name (full := TauCeti.ReducedTensorWords.letter)}`letter` on the words of length at most {lean}`e`.
+Then on the words of length at most $`e + 1` the Taylor map of $`g \circ f` is
+{lean}`f.taylor + g.taylor - ReducedTensorWords.letter R A`: {lean}`f` moves such a word by a word
+of length at most {lean}`e`, on which {lean}`g` is
+{name (full := TauCeti.ReducedTensorWords.letter)}`letter`. -/
 theorem taylor_comp_apply_of_mem_filtration {AA' AA'' : AInfinityAlgebra R A}
     (g : AInfinityHom AA' AA'') (f : AInfinityHom AA AA') (hf : f.linearPart = LinearMap.id)
     {e : ℕ}
@@ -332,8 +343,8 @@ theorem taylor_comp_apply_of_mem_filtration {AA' AA'' : AInfinityAlgebra R A}
     map_sub, taylor_def f, LinearMap.comp_apply]
   abel
 
-/-- An `A∞` morphism whose linear part is the identity has Taylor map `letter` on the words of
-length at most one. -/
+/-- An $`A_\infty` morphism whose linear part is the identity has Taylor map
+{name (full := TauCeti.ReducedTensorWords.letter)}`letter` on the words of length at most one. -/
 theorem taylor_apply_eq_letter_of_linearPart_eq_id {AA' : AInfinityAlgebra R A}
     {f : AInfinityHom AA AA'} (hf : f.linearPart = LinearMap.id) :
     ∀ z ∈ ReducedTensorWords.filtration R A 1, f.taylor z = ReducedTensorWords.letter R A z := by
@@ -345,8 +356,9 @@ theorem taylor_apply_eq_letter_of_linearPart_eq_id {AA' : AInfinityAlgebra R A}
   rw [← sub_eq_zero, ← LinearMap.sub_apply]
   exact ReducedTensorWords.apply_eq_zero_of_mem_filtration_one R A h z hz
 
-/-- If the Taylor components of {lean}`f` agree with `letter` on the words of length at most
-{lean}`n`, then {lean}`f.barMap` is the identity on those words. -/
+/-- If the Taylor components of {lean}`f` agree with
+{name (full := TauCeti.ReducedTensorWords.letter)}`letter` on the words of length at most {lean}`n`,
+then {lean}`f.barMap` is the identity on those words. -/
 theorem barMap_apply_eq_self_of_mem_filtration {AA' : AInfinityAlgebra R A}
     {f : AInfinityHom AA AA'} {n : ℕ}
     (hf : ∀ w ∈ ReducedTensorWords.filtration R A n,
@@ -356,8 +368,9 @@ theorem barMap_apply_eq_self_of_mem_filtration {AA' : AInfinityAlgebra R A}
   f.isCoalgHom_barMap.apply_eq_of_mem_filtration (ReducedTensorWords.isCoalgHom_id A)
     (fun w hw ↦ by rw [← LinearMap.comp_apply, ← taylor_def, hf w hw, LinearMap.id_apply]) hz
 
-/-- Composing on the right with a morphism whose Taylor components equal `letter` up to length
-{lean}`n` leaves the Taylor components unchanged on the words of length at most {lean}`n`. -/
+/-- Composing on the right with a morphism whose Taylor components equal
+{name (full := TauCeti.ReducedTensorWords.letter)}`letter` up to length {lean}`n` leaves the Taylor
+components unchanged on the words of length at most {lean}`n`. -/
 theorem taylor_comp_apply_of_mem_filtration_of_taylor_eq_letter {AA' : AInfinityAlgebra R A}
     (g : AInfinityHom AA' BB) {f : AInfinityHom AA AA'} {n : ℕ}
     (hf : ∀ w ∈ ReducedTensorWords.filtration R A n,

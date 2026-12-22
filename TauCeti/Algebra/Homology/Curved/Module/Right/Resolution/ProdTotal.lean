@@ -7,57 +7,69 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product totalizations of left resolutions of curved right modules
 
-Given a left resolution `r` of a curved differential graded right module `M` — a chain of short
-exact sequences `0 ⟶ K_{n+1} ⟶ P_n ⟶ K_n ⟶ 0` with `K_0 ≅ M` — its **product totalization**
-`Tot^Π(r)` is carried by the degreewise graded product `∏ₙ P_n[n]` with total differential
+Given a left resolution $`r` of a curved differential graded right module $`M` — a chain of short
+exact sequences
+$`0 \longrightarrow K_{n+1} \longrightarrow P_n \longrightarrow K_n \longrightarrow 0` with
+$`K_0 \cong M` — its *product totalization* $`\operatorname{Tot}^{\Pi}(r)` is carried by the
+degreewise graded product $`\prod_n P_n[n]` with total differential
 
-`(D y)_n = (-1)^n d_{P_n}(y_n) + ι_n(π_{n+1}(y_{n+1}))`,
+$`(D y)_n = (-1)^n d_{P_n}(y_n) + \iota_n(\pi_{n+1}(y_{n+1}))`,
 
-equipped with the closed augmentation `Tot^Π(r) ⟶ M` given by `π_0` on the `0`-th coordinate
-composed with `K_0 ≅ M`.
+equipped with the closed augmentation $`\operatorname{Tot}^{\Pi}(r) \longrightarrow M` given by
+$`\pi_0` on the $`0`-th coordinate composed with $`K_0 \cong M`.
 
-The main theorem is that the mapping cone of `Tot^Π(r) ⟶ M` is contraacyclic. Following
-Positselski's Milnor-tower argument, we build inductively a sequence of partial totalizations
-`G_k` with closed maps `β_k : K_k[k] ⟶ G_k` and finite truncations `F_k = cone(β_k)` linked by
-degreewise-surjective transitions `t_k : F_{k+1} ⟶ F_k`. Each transition has contractible kernel
-`cone(𝟙 (K_{k+1}[k+1]))`, so every `F_k` is contraacyclic by induction on `k`. Assembling the
-tower into the Milnor short exact sequence `0 ⟶ cone(aug) ⟶ ∏ₖ F_k ⟶ ∏ₖ F_k ⟶ 0` in the closed
-abelian category yields contraacyclicity of `cone(aug)` from closure of `contraacyclic` under
-countable products and kernels of epimorphisms.
+The main theorem is that the mapping cone of $`\operatorname{Tot}^{\Pi}(r) \longrightarrow M` is
+contraacyclic. Following Positselski's Milnor-tower argument, we build inductively a sequence of
+partial totalizations $`G_k` with closed maps $`\beta_k : K_k[k] \longrightarrow G_k` and finite
+truncations $`F_k = \operatorname{cone}(\beta_k)` linked by degreewise-surjective transitions
+$`t_k : F_{k+1} \longrightarrow F_k`. Each transition has contractible kernel
+$`\operatorname{cone}(𝟙 (K_{k+1}[k+1]))`, so every $`F_k` is contraacyclic by induction on $`k`.
+Assembling the tower into the Milnor short exact sequence
+$`0 \longrightarrow \operatorname{cone}(\operatorname{aug}) \longrightarrow \prod_k F_k \longrightarrow \prod_k F_k \longrightarrow 0`
+in the closed abelian category yields contraacyclicity of $`\operatorname{cone}(\operatorname{aug})`
+from closure of {forward_lean (ns := TauCeti.CurvedDGRightModuleCat.LeftResolution)}`contraacyclic`
+under countable products and kernels of epimorphisms.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotal`: the product totalization `Tot^Π(r)`
-  of a left resolution `r`.
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalProj`: the `n`-th coordinate
-  projection `Tot^Π(r) →ₗ[Aᵐᵒᵖ] P_n`.
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalToGradedIso`: the graded isomorphism
-  identifying `toGradedModuleCat r.prodTotal` with the degreewise graded product `∏ₙ P_n[n]`.
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalGradedProj`: the `n`-th graded
-  coordinate projection `toGradedModuleCat r.prodTotal ⟶ toGradedModuleCat ((r.term n)[n])`.
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalGradedLift`: the universal lift of a
-  family of graded maps into the shifted resolution terms `P_n[n]` to
-  `toGradedModuleCat r.prodTotal`.
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalToPiIso`: the categorical product
-  isomorphism `toGradedModuleCat r.prodTotal ≅ ∏ᶜ (fun n ↦ toGradedModuleCat ((r.term n)[n]))`.
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalAug`: the closed augmentation morphism
-  `Tot^Π(r) ⟶ M`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotal`: the product totalization
+  $`\operatorname{Tot}^{\Pi}(r)` of a left resolution $`r`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalProj`: the $`n`-th coordinate
+  projection $`\operatorname{Tot}^{\Pi}(r) \to P_n` (an $`A^{\mathrm{op}}`-linear map).
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalToGradedIso`: the graded
+  isomorphism identifying the underlying graded module (toGradedModuleCat) of
+  $`\operatorname{Tot}^{\Pi}(r)` (prodTotal) with the degreewise graded product $`\prod_n P_n[n]`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalGradedProj`: the $`n`-th graded
+  coordinate projection
+  $`\operatorname{toGradedModuleCat}(\operatorname{Tot}^{\Pi}(r)) \longrightarrow \operatorname{toGradedModuleCat}(P_n[n])`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalGradedLift`: the universal lift
+  of a family of graded maps into the shifted resolution terms $`P_n[n]` to
+  $`\operatorname{toGradedModuleCat}(\operatorname{Tot}^{\Pi}(r))`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalToPiIso`: the categorical product
+  isomorphism
+  $`\operatorname{toGradedModuleCat}(\operatorname{Tot}^{\Pi}(r)) \cong \prod_n \operatorname{toGradedModuleCat}(P_n[n])`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.prodTotalAug`: the closed augmentation
+  morphism $`\operatorname{Tot}^{\Pi}(r) \longrightarrow M`.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.LeftResolution.contraacyclic_cone_prodTotalAug`: the mapping
-  cone of the augmentation `Tot^Π(r) ⟶ M` of any left resolution is contraacyclic.
+* {forward}`TauCeti.CurvedDGRightModuleCat.LeftResolution.contraacyclic_cone_prodTotalAug`: the
+  mapping cone of the augmentation $`\operatorname{Tot}^{\Pi}(r) \longrightarrow M` of any left
+  resolution is contraacyclic.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.6.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.9, Theorem 7.9(b).
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.6.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.9, Theorem 7.9(b).
 -/
 
 public section
@@ -94,8 +106,8 @@ private theorem closedHom_mem_add_nat_succ {X Y : CurvedDGRightModuleCat.{u, u, 
   have heq : p + ((k + 1 : ℕ) : ℤ) = p + 1 + (k : ℤ) := by push_cast; omega
   exact heq ▸ closedHom_mem f hx
 
-/-- The horizontal component `(H y)_n = δ_n(y_{n+1})` of the total differential on the degreewise
-graded product `∏ₙ P_n[n]`. -/
+/-- The horizontal component $`(H y)_n = \delta_n(y_{n+1})` of the total differential on the
+degreewise graded product $`\prod_n P_n[n]`. -/
 private noncomputable def prodTotalHorizontalDiff :
     product (fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (n.down : ℤ)) →ₗ[R]
       product (fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (n.down : ℤ)) :=
@@ -162,8 +174,10 @@ private theorem prodTotal_sq_eq
   simp only [hsq, B, product_differential_apply, shift_differential_apply,
     prodTotalHorizontalDiff_apply, r.closedHom_diff_diff_apply, add_zero, add_assoc, hcancel]
 
-/-- The **product totalization** `Tot^Π(r)` of a left resolution `r`: carried by the degreewise
-graded product `∏ₙ P_n[n]` with differential `(D y)_n = (-1)^n d_{P_n}(y_n) + δ_n(y_{n+1})`. -/
+/-- The *product totalization* $`\operatorname{Tot}^{\Pi}(r)` of a left resolution {lean}`r`:
+carried by the degreewise graded product $`\prod_n P_n[n]` with differential
+$`(D y)_n = (-1)^n d_{P_n}(y_n) + \delta_n(y_{n+1})`.
+-/
 noncomputable def prodTotal : CurvedDGRightModuleCat.{u, u, u} h := by
   let B := product fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (n.down : ℤ)
   letI : DirectSum.Decomposition B.grading := B.decomposition
@@ -201,7 +215,9 @@ private theorem prodTotalEquiv_differential (y : r.prodTotal) :
         r.prodTotalHorizontalDiff (r.prodTotalEquiv y) :=
   rfl
 
-/-- The `n`-th coordinate projection `Tot^Π(r) →ₗ[Aᵐᵒᵖ] P_n` out of the product totalization. -/
+/-- The {lean}`n`-th coordinate projection $`\operatorname{Tot}^{\Pi}(r) \to P_n` (an
+$`A^{\mathrm{op}}`-linear map) out of the product totalization.
+-/
 noncomputable def prodTotalProj (n : ℕ) : r.prodTotal →ₗ[Aᵐᵒᵖ] r.term n :=
   (GradedModuleCat.productπ
     (fun k : ULift.{u} ℕ ↦ toGradedModuleCat ((r.term k.down).shift (k.down : ℤ))) ⟨n⟩).hom.comp
@@ -214,13 +230,14 @@ private theorem prodTotalProj_eq_val (n : ℕ) (y : r.prodTotal) :
     (fun k : ULift.{u} ℕ ↦ toGradedModuleCat ((r.term k.down).shift (k.down : ℤ)))
     ⟨n⟩ (r.prodTotalEquiv y)
 
-/-- Elements of `r.prodTotal` are determined by their coordinate projections. -/
+/-- Elements of {lean}`r.prodTotal` are determined by their coordinate projections. -/
 theorem prodTotal_ext {x y : r.prodTotal}
     (hxy : ∀ n : ℕ, r.prodTotalProj n x = r.prodTotalProj n y) : x = y := by
   apply r.prodTotalEquiv.injective; apply Subtype.ext; funext ⟨n⟩
   simpa only [prodTotalProj_eq_val] using hxy n
 
-/-- Homogeneity in `r.prodTotal` is checked componentwise in each shifted term `(r.term n)[n]`. -/
+/-- Homogeneity in {lean}`r.prodTotal` is checked componentwise in each shifted term
+$`P_n[n]`. -/
 @[simp]
 theorem mem_prodTotal_grading_iff (p : ℤ) (y : r.prodTotal) :
     y ∈ r.prodTotal.grading p ↔ ∀ n : ℕ, r.prodTotalProj n y ∈ (r.term n).grading (p + n) := by
@@ -228,7 +245,7 @@ theorem mem_prodTotal_grading_iff (p : ℤ) (y : r.prodTotal) :
   exact ⟨fun hy n ↦ by simpa only [shift_grading, prodTotalProj_eq_val] using hy ⟨n⟩,
     fun hy ⟨n⟩ ↦ by simpa only [shift_grading, prodTotalProj_eq_val] using hy n⟩
 
-/-- The `n`-th component of the differential on `r.prodTotal`. -/
+/-- The {lean}`n`-th component of the differential on {lean}`r.prodTotal`. -/
 @[simp]
 theorem prodTotal_differential_apply (y : r.prodTotal) (n : ℕ) :
     r.prodTotalProj n (r.prodTotal.differential y) =
@@ -244,8 +261,8 @@ private noncomputable def prodTotalToProductGradedIso :
   GradedModuleCat.isoMk r.prodTotalEquiv fun p y ↦ by
     simpa only [toGradedModuleCat_piece] using r.prodTotalEquiv_mem_iff p y
 
-/-- Forgetting the differential of `r.prodTotal` recovers the degreewise graded product
-`∏ₙ toGradedModuleCat ((r.term n)[n])`. -/
+/-- Forgetting the differential of {lean}`r.prodTotal` recovers the degreewise graded product
+$`\prod_n P_n[n]` of the underlying graded modules of the shifted terms. -/
 noncomputable def prodTotalToGradedIso :
     toGradedModuleCat r.prodTotal ≅
       GradedModuleCat.product fun n : ULift.{u} ℕ ↦
@@ -253,14 +270,14 @@ noncomputable def prodTotalToGradedIso :
   r.prodTotalToProductGradedIso ≪≫
     forgetDifferentialProductIso fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (n.down : ℤ)
 
-/-- On elements, each coordinate of `prodTotalToGradedIso.hom` is `prodTotalProj`. -/
+/-- On elements, each coordinate of {lean}`r.prodTotalToGradedIso.hom` is {name}`prodTotalProj`. -/
 @[simp]
 theorem prodTotalToGradedIso_hom_apply_val (y : toGradedModuleCat r.prodTotal) (n : ULift.{u} ℕ) :
     (r.prodTotalToGradedIso.hom.hom y).val n = r.prodTotalProj n.down y := by
   simp [prodTotalToGradedIso, prodTotalToProductGradedIso, GradedModuleCat.isoMk_hom_hom,
     prodTotalProj_eq_val]
 
-/-- On elements, `prodTotalToGradedIso.inv` has the given coordinate projections. -/
+/-- On elements, {lean}`r.prodTotalToGradedIso.inv` has the given coordinate projections. -/
 @[simp]
 theorem prodTotalToGradedIso_inv_apply (n : ℕ)
     (y : GradedModuleCat.product fun k : ULift.{u} ℕ ↦
@@ -269,23 +286,23 @@ theorem prodTotalToGradedIso_inv_apply (n : ℕ)
   simp [prodTotalToGradedIso, prodTotalToProductGradedIso, GradedModuleCat.isoMk_inv_hom,
     prodTotalProj_eq_val]
 
-/-- The `n`-th graded coordinate projection `toGradedModuleCat r.prodTotal ⟶ toGradedModuleCat
-((r.term n)[n])`. -/
+/-- The {lean}`n`-th graded coordinate projection
+{lean}`toGradedModuleCat r.prodTotal ⟶ toGradedModuleCat ((r.term n).shift (n : ℤ))`. -/
 noncomputable def prodTotalGradedProj (n : ℕ) :
     toGradedModuleCat r.prodTotal ⟶ toGradedModuleCat ((r.term n).shift (n : ℤ)) :=
   r.prodTotalToGradedIso.hom ≫
     GradedModuleCat.productπ
       (fun k : ULift.{u} ℕ ↦ toGradedModuleCat ((r.term k.down).shift (k.down : ℤ))) ⟨n⟩
 
-/-- On elements, `prodTotalGradedProj n` is `prodTotalProj n`. -/
+/-- On elements, {lean}`r.prodTotalGradedProj n` is {lean}`r.prodTotalProj n`. -/
 @[simp]
 theorem prodTotalGradedProj_apply (n : ℕ) (y : toGradedModuleCat r.prodTotal) :
     (r.prodTotalGradedProj n).hom y = r.prodTotalProj n y := by
   rw [prodTotalGradedProj, GradedModuleCat.hom_comp, LinearMap.comp_apply,
     GradedModuleCat.productπ_apply, prodTotalToGradedIso_hom_apply_val]
 
-/-- Lift a family of graded right-linear maps into the shifted resolution terms `(r.term n)[n]`
-to a graded right-linear map into `toGradedModuleCat r.prodTotal`. -/
+/-- Lift a family of graded right-linear maps into the shifted resolution terms $`P_n[n]`
+to a graded right-linear map into {lean}`toGradedModuleCat r.prodTotal`. -/
 noncomputable def prodTotalGradedLift
     {N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
     (f : ∀ n : ℕ, N ⟶ toGradedModuleCat ((r.term n).shift (n : ℤ))) :
@@ -295,7 +312,8 @@ noncomputable def prodTotalGradedLift
       (fun n ↦ f n.down) ≫
     r.prodTotalToGradedIso.inv
 
-/-- On elements, the `n`-th coordinate of `prodTotalGradedLift f` is given by `f n`. -/
+/-- On elements, the {lean}`n`-th coordinate of {lean}`r.prodTotalGradedLift f` is given by
+{lean}`f n`. -/
 @[simp]
 theorem prodTotalProj_prodTotalGradedLift_apply
     {N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
@@ -305,8 +323,8 @@ theorem prodTotalProj_prodTotalGradedLift_apply
   rw [prodTotalGradedLift, GradedModuleCat.hom_comp, LinearMap.comp_apply,
     prodTotalToGradedIso_inv_apply, GradedModuleCat.productLift_apply]
 
-/-- Composing `prodTotalGradedLift f` with `prodTotalToGradedIso.hom` recovers
-`GradedModuleCat.productLift`. -/
+/-- Composing {lean}`r.prodTotalGradedLift f` with {lean}`r.prodTotalToGradedIso.hom` recovers
+{name}`GradedModuleCat.productLift`. -/
 @[reassoc (attr := simp)]
 theorem prodTotalGradedLift_comp_prodTotalToGradedIso_hom
     {N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
@@ -317,7 +335,8 @@ theorem prodTotalGradedLift_comp_prodTotalToGradedIso_hom
         (fun n ↦ f n.down) := by
   rw [prodTotalGradedLift, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- Composing `prodTotalGradedLift f` with `prodTotalGradedProj n` recovers `f n`. -/
+/-- Composing {lean}`r.prodTotalGradedLift f` with {lean}`r.prodTotalGradedProj n` recovers
+{lean}`f n`. -/
 @[reassoc (attr := simp)]
 theorem prodTotalGradedLift_comp_prodTotalGradedProj
     {N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
@@ -326,8 +345,8 @@ theorem prodTotalGradedLift_comp_prodTotalGradedProj
   rw [prodTotalGradedProj, ← Category.assoc, prodTotalGradedLift_comp_prodTotalToGradedIso_hom,
     GradedModuleCat.productLift_π]
 
-/-- Graded morphisms into `toGradedModuleCat r.prodTotal` are determined by their compositions
-with `prodTotalGradedProj`. -/
+/-- Graded morphisms into {lean}`toGradedModuleCat r.prodTotal` are determined by their compositions
+with {name}`prodTotalGradedProj`. -/
 theorem prodTotalGraded_hom_ext
     {N : GradedModuleCat.{u} (InternalGrading.ofDecomposition 𝒜).opposite.piece}
     {f g : N ⟶ toGradedModuleCat r.prodTotal}
@@ -335,8 +354,9 @@ theorem prodTotalGraded_hom_ext
   rw [← cancel_mono r.prodTotalToGradedIso.hom]; apply GradedModuleCat.product_hom_ext
   intro ⟨n⟩; simpa only [prodTotalGradedProj, Category.assoc] using hfg n
 
-/-- The underlying graded right module of `r.prodTotal` is isomorphic to the categorical product
-`∏ᶜ (fun n : ULift ℕ ↦ toGradedModuleCat ((r.term n.down)[n.down]))`. -/
+/-- The underlying graded right module of {lean}`r.prodTotal` is isomorphic to the categorical
+product {lean}`∏ᶜ (fun n : ULift.{u} ℕ ↦ toGradedModuleCat ((r.term n.down).shift (n.down : ℤ)))`.
+-/
 noncomputable def prodTotalToPiIso :
     toGradedModuleCat r.prodTotal ≅
       ∏ᶜ fun n : ULift.{u} ℕ ↦ toGradedModuleCat ((r.term n.down).shift (n.down : ℤ)) :=
@@ -345,8 +365,9 @@ noncomputable def prodTotalToPiIso :
       ⟨GradedModuleCat.degreewiseProductFan _,
         GradedModuleCat.degreewiseProductFanIsLimit _⟩).symm
 
-/-- Composing `prodTotalToPiIso.hom` with the `n`-th categorical product projection gives the
-`n`-th degreewise product projection composed with `prodTotalToGradedIso.hom`. -/
+/-- Composing {lean}`r.prodTotalToPiIso.hom` with the {lean}`n`-th categorical product projection
+gives the {lean}`n`-th degreewise product projection composed with
+{lean}`r.prodTotalToGradedIso.hom`. -/
 @[reassoc (attr := simp)]
 theorem prodTotalToPiIso_hom_comp_π (n : ULift.{u} ℕ) :
     r.prodTotalToPiIso.hom ≫
@@ -356,8 +377,8 @@ theorem prodTotalToPiIso_hom_comp_π (n : ULift.{u} ℕ) :
   simp only [prodTotalToPiIso, Iso.trans_hom, Iso.symm_hom, Category.assoc,
     limit.isoLimitCone_inv_π, Fan.mk_π_app]
 
-/-- On elements, composing `prodTotalToPiIso.hom` with the `n`-th categorical product projection
-reads off the `n`-th coordinate of `y` via `prodTotalProj`. -/
+/-- On elements, composing {lean}`r.prodTotalToPiIso.hom` with the {lean}`n`-th categorical product
+projection reads off the {lean}`n`-th coordinate of {lean}`y` via {name}`prodTotalProj`. -/
 @[simp]
 theorem prodTotalToPiIso_hom_apply_π (n : ULift.{u} ℕ) (y : toGradedModuleCat r.prodTotal) :
     (Pi.π (fun k : ULift.{u} ℕ ↦
@@ -367,7 +388,8 @@ theorem prodTotalToPiIso_hom_apply_π (n : ULift.{u} ℕ) (y : toGradedModuleCat
   simpa only [GradedModuleCat.hom_comp, LinearMap.comp_apply, GradedModuleCat.productπ_apply,
     prodTotalToGradedIso_hom_apply_val] using h
 
-/-- The closed augmentation `r.prodTotal ⟶ r.syzygy 0`, given by `π_0` on the `0`-th factor. -/
+/-- The closed augmentation from {lean}`r.prodTotal` to {lean}`r.syzygy 0`, given by $`\pi_0` on the
+$`0`-th factor. -/
 private noncomputable def prodTotalAugZero :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.prodTotal ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.syzygy 0) :=
@@ -380,26 +402,26 @@ private noncomputable def prodTotalAugZero :
     (fun y ↦ by
       simp [differential_closedHom])
 
-/-- On elements, `prodTotalAugZero` applies `π_0` to the `0`-th coordinate. -/
+/-- On elements, {name}`prodTotalAugZero` applies $`\pi_0` to the $`0`-th coordinate. -/
 private theorem closedHom_prodTotalAugZero_apply (y : r.prodTotal) :
     closedHom r.prodTotalAugZero y = closedHom (r.π 0) (r.prodTotalProj 0 y) := by
   dsimp only [prodTotalAugZero]; rw [closedHom_closedHomOf, LinearMap.comp_apply]
 
-/-- The closed augmentation `r.prodTotal ⟶ M` of a left resolution. -/
+/-- The closed augmentation from {lean}`r.prodTotal` to {lean}`M` of a left resolution. -/
 noncomputable def prodTotalAug :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.prodTotal ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M :=
   r.prodTotalAugZero ≫ r.syzygyZeroIso.hom
 
-/-- On elements, `prodTotalAug` applies `π_0` to the `0`-th coordinate followed by
-`syzygyZeroIso.hom`. -/
+/-- On elements, {name}`prodTotalAug` applies $`\pi_0` to the $`0`-th coordinate followed by
+{lean}`r.syzygyZeroIso.hom`. -/
 @[simp]
 theorem closedHom_prodTotalAug_apply (y : r.prodTotal) :
     closedHom r.prodTotalAug y =
       closedHom r.syzygyZeroIso.hom (closedHom (r.π 0) (r.prodTotalProj 0 y)) := by
   simp [prodTotalAug, closedHom_prodTotalAugZero_apply]
 
-/-- The closed augmentation `r.prodTotal ⟶ M` is surjective on elements. -/
+/-- The closed augmentation from {lean}`r.prodTotal` to {lean}`M` is surjective on elements. -/
 theorem closedHom_prodTotalAug_surjective : Function.Surjective (closedHom r.prodTotalAug) := by
   intro m
   obtain ⟨x, hx⟩ := r.closedHom_aug_surjective m
@@ -412,16 +434,17 @@ theorem closedHom_prodTotalAug_surjective : Function.Surjective (closedHom r.pro
   rw [closedHom_prodTotalAug_apply, prodTotalProj_prodTotalGradedLift_apply]
   simpa [closedHom_closedShiftZeroIso_inv] using hx
 
-/-- The closed augmentation `r.prodTotal ⟶ M` of a left resolution is an epimorphism. -/
+/-- The closed augmentation from {lean}`r.prodTotal` to {lean}`M` of a left resolution is an
+epimorphism. -/
 instance epi_prodTotalAug : Epi r.prodTotalAug :=
   (forgetDifferential (h := h)).epi_of_epi_map
     ((GradedModuleCat.epi_iff_surjective _).2 r.closedHom_prodTotalAug_surjective)
 
-/-! ### Truncation tower and contraacyclicity of `cone prodTotalAug` -/
+/-! ### Truncation tower and contraacyclicity of {lean}`cone r.prodTotalAug` -/
 
 section MilnorTower
 
-/-- The shifted projection `π_k[k] : P_k[k] ⟶ K_k[k]` in the closed category. -/
+/-- The shifted projection $`\pi_k[k] : P_k[k] \longrightarrow K_k[k]` in the closed category. -/
 private noncomputable abbrev shiftedπ (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) ((r.term k).shift (k : ℤ)) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) ((r.syzygy k).shift (k : ℤ)) :=
@@ -467,10 +490,11 @@ private noncomputable def partialMapSucc (k : ℕ)
     (fun _ _ hx ↦ r.partialMapSuccLin_mem k β hx)
     (fun x ↦ (r.partialMapSuccLin_differential k β x).symm)
 
-/-- Recursive construction of the partial totalization `G_k` together with the connecting closed
-morphism `β_k : K_k[k] ⟶ G_k`:
-* `G_0 = K_0` with `β_0 = closedShiftZeroIso K_0`;
-* `G_{k+1} = cone(π_k[k] ≫ β_k)` with `β_{k+1}(x) = (-ι_k(x), 0)`. -/
+/-- Recursive construction of the partial totalization $`G_k` together with the connecting closed
+morphism $`\beta_k : K_k[k] \longrightarrow G_k`:
+* $`G_0 = K_0` with $`\beta_0 = \operatorname{closedShiftZeroIso}(K_0)`;
+* $`G_{k+1} = \operatorname{cone}(\pi_k[k] \gg \beta_k)` with $`\beta_{k+1}(x) = (-\iota_k(x), 0)`.
+-/
 private noncomputable def partialData :
     (k : ℕ) →
       Σ G : CurvedDGRightModuleCat.{u, u, u} h,
@@ -481,17 +505,17 @@ private noncomputable def partialData :
       let prev := partialData k
       ⟨cone (r.shiftedπ k ≫ prev.2), r.partialMapSucc k prev.2⟩
 
-/-- The `k`-th partial totalization object `G_k`. -/
+/-- The {lean}`k`-th partial totalization object $`G_k`. -/
 private noncomputable abbrev partialObj (k : ℕ) : CurvedDGRightModuleCat.{u, u, u} h :=
   (r.partialData k).fst
 
-/-- The `k`-th connecting closed morphism `β_k : K_k[k] ⟶ G_k`. -/
+/-- The {lean}`k`-th connecting closed morphism $`\beta_k : K_k[k] \longrightarrow G_k`. -/
 private noncomputable abbrev partialMap (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) ((r.syzygy k).shift (k : ℤ)) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.partialObj k) :=
   (r.partialData k).snd
 
-/-- The connecting closed morphism `π_k[k] ≫ β_k : P_k[k] ⟶ G_k`. -/
+/-- The connecting closed morphism $`\pi_k[k] \gg \beta_k : P_k[k] \longrightarrow G_k`. -/
 private noncomputable abbrev partialStep (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) ((r.term k).shift (k : ℤ)) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.partialObj k) :=
@@ -499,12 +523,12 @@ private noncomputable abbrev partialStep (k : ℕ) :
 
 private theorem partialMap_zero : r.partialMap 0 = (closedShiftZeroIso (r.syzygy 0)).hom := rfl
 
-/-- First coordinate projection `G_{k+1} →ₗ[Aᵐᵒᵖ] P_k[k]`. -/
+/-- First coordinate projection $`G_{k+1} \to P_k[k]` (an $`A^{\mathrm{op}}`-linear map). -/
 private noncomputable def partialFst (k : ℕ) :
     r.partialObj (k + 1) →ₗ[Aᵐᵒᵖ] (r.term k).shift (k : ℤ) :=
   LinearMap.fst Aᵐᵒᵖ ((r.term k).shift (k : ℤ)) (r.partialObj k)
 
-/-- Second coordinate projection `G_{k+1} →ₗ[Aᵐᵒᵖ] G_k`. -/
+/-- Second coordinate projection $`G_{k+1} \to G_k` (an $`A^{\mathrm{op}}`-linear map). -/
 private noncomputable def partialSnd (k : ℕ) :
     r.partialObj (k + 1) →ₗ[Aᵐᵒᵖ] r.partialObj k :=
   LinearMap.snd Aᵐᵒᵖ ((r.term k).shift (k : ℤ)) (r.partialObj k)
@@ -513,7 +537,7 @@ private theorem partialFst_eq (k : ℕ) (g : r.partialObj (k + 1)) : r.partialFs
 
 private theorem partialSnd_eq (k : ℕ) (g : r.partialObj (k + 1)) : r.partialSnd k g = g.2 := rfl
 
-/-- Pairing `(y, g) ∈ P_k[k] × G_k` as an element of `G_{k+1}`. -/
+/-- Pairing $`(y, g) \in P_k[k] \times G_k` as an element of $`G_{k+1}`. -/
 private noncomputable def partialMk (k : ℕ) (y : (r.term k).shift (k : ℤ)) (g : r.partialObj k) :
     r.partialObj (k + 1) :=
   (y, g)
@@ -565,11 +589,13 @@ private theorem closedHom_partialMap_succ (k : ℕ) (x : r.syzygy (k + 1)) :
     dsimp only [partialData, partialMapSucc]; exact closedHom_closedHomOf _ _ _
   exact (LinearMap.congr_fun h x).trans (r.partial_ext k rfl neg_zero)
 
-/-- The `k`-th truncation `F_k = cone(β_k)` in the Milnor tower of `cone(prodTotalAugZero)`. -/
+/-- The {lean}`k`-th truncation $`F_k = \operatorname{cone}(\beta_k)` in the Milnor tower of
+{lean}`cone r.prodTotalAugZero`. -/
 private noncomputable abbrev truncObj (k : ℕ) : CurvedDGRightModuleCat.{u, u, u} h :=
   cone (r.partialMap k)
 
-/-- The closed morphism `G_{k+1} ⟶ F_k` sending `(y_k, g_k)` to `(π_k(y_k), g_k)`. -/
+/-- The closed morphism $`G_{k+1} \longrightarrow F_k` sending $`(y_k, g_k)` to
+$`(\pi_k(y_k), g_k)`. -/
 private noncomputable def partialStepToTrunc (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.partialObj (k + 1)) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj k) :=
@@ -592,8 +618,8 @@ private theorem partialMap_comp_partialStepToTrunc (k : ℕ) :
     r.partialFst_partialMk, r.partialSnd_partialMk, r.closedHom_π_ι_apply]
   rfl
 
-/-- The transition morphism `t_k : F_{k+1} ⟶ F_k`, sending `(x_{k+1}, (y_k, g_k))` to
-`(π_k(y_k), g_k)`. -/
+/-- The transition morphism $`t_k : F_{k+1} \longrightarrow F_k`, sending $`(x_{k+1}, (y_k, g_k))`
+to $`(\pi_k(y_k), g_k)`. -/
 private noncomputable def truncTransition (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj (k + 1)) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj k) :=
@@ -606,8 +632,8 @@ private theorem closedHom_truncTransition_apply (k : ℕ) (z : r.truncObj (k + 1
   simp [truncTransition, closedHom_coneDesc, r.closedHom_partialStepToTrunc_apply]
   rfl
 
-/-- The closed inclusion `cone(𝟙 (K_{k+1}[k+1])) ⟶ F_{k+1}` identifying the kernel of
-`truncTransition k`. -/
+/-- The closed inclusion $`\operatorname{cone}(𝟙 (K_{k+1}[k+1])) \longrightarrow F_{k+1}`
+identifying the kernel of {lean}`r.truncTransition k`. -/
 private noncomputable def truncKernelMap (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ)
         (cone (𝟙 (ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ)
@@ -623,7 +649,8 @@ private theorem truncKernelMap_comp_truncTransition (k : ℕ) :
     Submodule.coe_zero, add_zero]
   exact closedHom_apply_eq_zero_of_comp_eq_zero (r.partialMap_comp_partialStepToTrunc k) x₂
 
-/-- Each transition `t_k : F_{k+1} ⟶ F_k` has contractible kernel `cone(𝟙 (K_{k+1}[k+1]))`. -/
+/-- Each transition $`t_k : F_{k+1} \longrightarrow F_k` has contractible kernel
+$`\operatorname{cone}(𝟙 (K_{k+1}[k+1]))`. -/
 private theorem truncTransition_shortExact (k : ℕ) :
     (ShortComplex.mk (r.truncKernelMap k) (r.truncTransition k)
       (r.truncKernelMap_comp_truncTransition k)).ShortExact := by
@@ -659,7 +686,7 @@ private theorem truncTransition_shortExact (k : ℕ) :
       have h0 := closedHom_apply_eq_zero_of_comp_eq_zero (r.truncKernelMap_comp_truncTransition k) u
       rwa [hu, r.closedHom_truncTransition_apply] at h0
 
-/-- Every truncation `F_k` in the Milnor tower is contraacyclic. -/
+/-- Every truncation $`F_k` in the Milnor tower is contraacyclic. -/
 private theorem contraacyclic_truncObj (k : ℕ) :
     contraacyclic R h (DGHomotopyCategory.of R (r.truncObj k)) := by
   induction k with
@@ -672,7 +699,8 @@ private theorem contraacyclic_truncObj (k : ℕ) :
       (r.truncTransition_shortExact k)
       ((contraacyclic R h).prop_of_isZero (isZero_homotopy_cone_isIso _)) ih
 
-/-- The recursive right-linear projection `cone(prodTotalAugZero) →ₗ[Aᵐᵒᵖ] G_k`. -/
+/-- The recursive right-linear projection from {lean}`cone r.prodTotalAugZero` to $`G_k` (an
+$`A^{\mathrm{op}}`-linear map). -/
 private noncomputable def coneToPartial :
     (k : ℕ) → cone r.prodTotalAugZero →ₗ[Aᵐᵒᵖ] r.partialObj k
   | 0 => LinearMap.snd Aᵐᵒᵖ r.prodTotal (r.syzygy 0)
@@ -730,8 +758,8 @@ private theorem coneToTruncLin_apply (k : ℕ) (u : cone r.prodTotalAugZero) :
     r.coneToTruncLin k u = (closedHom (r.π k) (r.prodTotalProj k u.1), r.coneToPartial k u) :=
   rfl
 
-/-- The closed projection `q_k : cone(prodTotalAugZero) ⟶ F_k`, sending `(y, z_0)` to
-`(π_k(y_k), coneToPartial k (y, z_0))`. -/
+/-- The closed projection $`q_k` from {lean}`cone r.prodTotalAugZero` to $`F_k`, sending $`(y, z_0)`
+to $`(\pi_k(y_k), \operatorname{coneToPartial}(k, (y, z_0)))`. -/
 private noncomputable def coneToTrunc (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone r.prodTotalAugZero) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj k) :=
@@ -758,7 +786,7 @@ private theorem coneToTrunc_succ_comp_transition (k : ℕ) :
   simp [closedHom_comp, r.closedHom_coneToTrunc_apply, r.closedHom_truncTransition_apply,
     r.partialFst_coneToPartial_succ, r.partialSnd_coneToPartial_succ]
 
-/-- Surjectivity of `truncTransition k` on degree-`p` homogeneous pieces. -/
+/-- Surjectivity of {lean}`r.truncTransition k` on degree-{lean}`p` homogeneous pieces. -/
 private theorem truncTransition_piece_surjective (k : ℕ) (p : ℤ)
     (w : r.truncObj k) (hw : w ∈ (r.truncObj k).grading p) :
     ∃ z : r.truncObj (k + 1), z ∈ (r.truncObj (k + 1)).grading p ∧
@@ -773,21 +801,23 @@ private theorem truncTransition_piece_surjective (k : ℕ) (p : ℤ)
   exact ⟨z, by simpa only [toGradedModuleCat_piece] using hz,
     by simpa only [g, forgetDifferential_map_hom] using hzw⟩
 
-/-- The Milnor product `∏ₖ F_k` of all truncations in the tower. -/
+/-- The Milnor product $`\prod_k F_k` of all truncations in the tower. -/
 private noncomputable abbrev truncProd : CurvedDGRightModuleCat.{u, u, u} h :=
   product fun k : ULift.{u} ℕ ↦ r.truncObj k.down
 
-/-- Coordinate evaluation `∏ₖ F_k → F_k` typed directly on the curved module carrier `F_k`. -/
+/-- Coordinate evaluation $`\prod_k F_k \to F_k` typed directly on the curved module carrier $`F_k`.
+-/
 private noncomputable def truncProdEval (k : ℕ) (x : r.truncProd) : r.truncObj k :=
   x.val ⟨k⟩
 
-/-- The closed inclusion `cone(prodTotalAugZero) ⟶ ∏ₖ F_k`. -/
+/-- The closed inclusion from {lean}`cone r.prodTotalAugZero` to $`\prod_k F_k`. -/
 private noncomputable def milnorIncl :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone r.prodTotalAugZero) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.truncProd :=
   closedProductLift (fun k : ULift.{u} ℕ ↦ r.truncObj k.down) fun k ↦ r.coneToTrunc k.down
 
-/-- The closed product–difference endomorphism `1 - s : ∏ₖ F_k ⟶ ∏ₖ F_k`. -/
+/-- The closed product–difference endomorphism $`1 - s : \prod_k F_k \longrightarrow \prod_k F_k`.
+-/
 private noncomputable def milnorDiff :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.truncProd ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.truncProd :=
@@ -801,8 +831,8 @@ private theorem milnorIncl_comp_milnorDiff : r.milnorIncl ≫ r.milnorDiff = 0 :
   simp only [milnorIncl, milnorDiff, Category.assoc, closedProductLift_π, Preadditive.comp_sub,
     closedProductLift_π_assoc, r.coneToTrunc_succ_comp_transition, sub_self, Limits.zero_comp]
 
-/-- Extracting the `P_n`-coordinates from an element of `∏ₖ F_k` produces an element of
-`r.prodTotal` with common finite degree support. -/
+/-- Extracting the $`P_n`-coordinates from an element of $`\prod_k F_k` produces an element of
+{lean}`r.prodTotal` with common finite degree support. -/
 private noncomputable def truncProdToProdTotal :
     r.truncProd →ₗ[R] r.prodTotal :=
   (r.prodTotalEquiv.symm.toLinearMap.restrictScalars R).comp
@@ -834,7 +864,7 @@ private theorem truncProdToProdTotal_apply (x : r.truncProd) (n : ℕ) :
   simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.snd_apply]
   rw [InternalGrading.productEval_apply]
 
-/-- The `R`-module tower of degree-`p` homogeneous pieces of the truncation tower. -/
+/-- The {lean}`R`-module tower of degree-{lean}`p` homogeneous pieces of the truncation tower. -/
 private noncomputable def truncPieceTower (p : ℤ) : ModuleTower.{u} R :=
   Functor.ofOpSequence
     (X := fun k ↦ ModuleCat.of R ((r.truncObj k).grading p))
@@ -928,14 +958,16 @@ private theorem exact_milnorIncl_milnorDiff :
   · rintro ⟨u, rfl⟩
     exact closedHom_apply_eq_zero_of_comp_eq_zero r.milnorIncl_comp_milnorDiff u
 
-/-- The Milnor sequence `0 ⟶ cone(prodTotalAugZero) ⟶ ∏ₖ F_k ⟶ ∏ₖ F_k ⟶ 0` is short exact
-in the closed abelian category of curved right modules. -/
+/-- The Milnor sequence
+$`0 \longrightarrow \operatorname{cone}(\operatorname{prodTotalAugZero}) \longrightarrow \prod_k F_k \longrightarrow \prod_k F_k \longrightarrow 0`
+is short exact in the closed abelian category of curved right modules. -/
 private theorem milnor_shortExact :
     (ShortComplex.mk r.milnorIncl r.milnorDiff r.milnorIncl_comp_milnorDiff).ShortExact :=
   shortExact_iff.2 ⟨r.closedHom_milnorIncl_injective, r.closedHom_milnorDiff_surjective,
     r.exact_milnorIncl_milnorDiff⟩
 
-/-- The mapping cone of `prodTotalAugZero : r.prodTotal ⟶ r.syzygy 0` is contraacyclic. -/
+/-- The mapping cone of {name}`prodTotalAugZero` from {lean}`r.prodTotal` to {lean}`r.syzygy 0` is
+contraacyclic. -/
 private theorem contraacyclic_cone_prodTotalAugZero :
     contraacyclic R h (DGHomotopyCategory.of R (cone r.prodTotalAugZero)) := by
   have hProd : contraacyclic R h (DGHomotopyCategory.of R r.truncProd) :=
@@ -947,9 +979,9 @@ private theorem contraacyclic_cone_prodTotalAugZero :
 
 end MilnorTower
 
-/-- **Contraacyclicity of the product totalization.** For any left resolution `r` of a curved
-right module `M`, the mapping cone of the closed augmentation `r.prodTotalAug : Tot^Π(r) ⟶ M`
-is contraacyclic. -/
+/-- *Contraacyclicity of the product totalization.* For any left resolution {lean}`r` of a curved
+right module {lean}`M`, the mapping cone of the closed augmentation {lean}`r.prodTotalAug` from
+$`\operatorname{Tot}^{\Pi}(r)` to {lean}`M` is contraacyclic. -/
 theorem contraacyclic_cone_prodTotalAug :
     contraacyclic R h (DGHomotopyCategory.of R (cone r.prodTotalAug)) :=
   cone_comp_mem_of_isTriangulated (contraacyclic R h) r.prodTotalAugZero r.syzygyZeroIso.hom

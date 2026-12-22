@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.AlternatingConst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contraction of the alternating constant complex in degree zero
 
-Mathlib's `ChainComplex.alternatingConstHomotopyEquiv` contracts the alternating constant complex
-on `X` onto `X` placed in degree zero. This module records its degree-zero component
-(`ChainComplex.alternatingConstHomotopyEquiv_hom_f_zero`): the identification of the two
-degree-zero terms, both of which are `X`.
+Mathlib's {name}`ChainComplex.alternatingConstHomotopyEquiv` contracts the alternating constant
+complex on $`X` onto $`X` placed in degree zero. This module records its degree-zero component
+({forward}`ChainComplex.alternatingConstHomotopyEquiv_hom_f_zero`): the identification of the two
+degree-zero terms, both of which are $`X`.
 -/
 
 public section

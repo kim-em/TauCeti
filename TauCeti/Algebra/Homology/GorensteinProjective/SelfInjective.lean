@@ -9,25 +9,27 @@ public import TauCeti.Algebra.Category.FGModuleCat.Frobenius
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Frobenius.Abelian
 public import TauCeti.Algebra.Homology.TotallyAcyclic.FGModuleCat
 
+set_option doc.verso true
+
 /-!
 # Gorenstein-projective modules over self-injective algebras
 
 Every finite-dimensional right module over a finite-dimensional algebra that is self-injective on
 both sides has a complete resolution by finite projective modules. The abelian exact structure on
-finitely generated modules is Frobenius (`FGModuleCat.abelian_isFrobenius`), so every object is a
-Gorenstein-projective object of `FGModuleCat`
-(`CategoryTheory.isGorensteinProjective_of_isFrobenius`), which is the same as a
-Gorenstein-projective module (`FGModuleCat.isGorensteinProjective_iff`).
+finitely generated modules is Frobenius ({name}`FGModuleCat.abelian_isFrobenius`), so every object
+is a Gorenstein-projective object of {name}`FGModuleCat`
+({name}`CategoryTheory.isGorensteinProjective_of_isFrobenius`), which is the same as a
+Gorenstein-projective module ({name}`FGModuleCat.isGorensteinProjective_iff`).
 
 The construction concerns finitely generated modules in the ring's universe. It does not
 assert that arbitrary modules have complete resolutions with finite terms. Right modules over
-`A` are left `Aᵐᵒᵖ`-modules. The self-injectivity hypotheses use the regular left and right
-modules of `Aᵐᵒᵖ`, as in `FGModuleCat.abelian_isFrobenius`.
+$`A` are left $`A^{mop}`-modules. The self-injectivity hypotheses use the regular left and right
+modules of $`A^{mop}`, as in {name}`FGModuleCat.abelian_isFrobenius`.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* T. Y. Lam, *Lectures on Modules and Rings*, Sections 3 and 15.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* T. Y. Lam, _Lectures on Modules and Rings_, Sections 3 and 15.
 -/
 
 public section

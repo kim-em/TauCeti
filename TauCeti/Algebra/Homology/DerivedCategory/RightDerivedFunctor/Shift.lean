@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Basic
 import Mathlib.CategoryTheory.Functor.Derived.RightDerivedCommShift
 
+set_option doc.verso true
+
 /-!
 # Shifts and the right derived functor of an exact functor
 

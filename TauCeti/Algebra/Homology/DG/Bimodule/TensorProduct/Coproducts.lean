@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.DirectSum
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Monoidal
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Tensoring on either side preserves universe-bounded coproducts of DG bimodules
 

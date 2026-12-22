@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cokernels of closed maps of curved right modules
@@ -16,17 +19,22 @@ induced differential. The image is stable under the differential because the map
 The Leibniz and curvature laws descend to the quotient, and its projection is a cokernel in
 the existing closed category.
 
-`cokernelEquiv` identifies the carrier of `cokernelObj` with the range quotient and provides its
-inherited right action. Its homogeneous elements are classes of homogeneous target elements,
-and its differential sends the class of an element to the class of its differential.
-`cokernelIsColimit` gives the universal property of the projection `cokernelπ`, and
-`forgetDifferentialCokernelIso` gives the graded comparison. These cokernels and their
-preservation are used by the graded-split exact structure.
+{forward (full := TauCeti.CurvedDGRightModuleCat.cokernelEquiv)}`cokernelEquiv` identifies the
+carrier of {forward (full := TauCeti.CurvedDGRightModuleCat.cokernelObj)}`cokernelObj` with the
+range quotient and provides its inherited right action. Its homogeneous elements are classes of
+homogeneous target elements, and its differential sends the class of an element to the class of its
+differential.
+{forward (full := TauCeti.CurvedDGRightModuleCat.cokernelIsColimit)}`cokernelIsColimit` gives the
+universal property of the projection
+{forward (full := TauCeti.CurvedDGRightModuleCat.cokernelπ)}`cokernelπ`, and
+{forward (full := TauCeti.CurvedDGRightModuleCat.forgetDifferentialCokernelIso)}`forgetDifferentialCokernelIso`
+gives the graded comparison. These cokernels and their preservation are used by the graded-split
+exact structure.
 
 ## References
 
-* The Tau Ceti contributors, `TauCeti.Algebra.Category.GradedModuleCat.Abelian`.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
+* The Tau Ceti contributors, {module}`TauCeti.Algebra.Category.GradedModuleCat.Abelian`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
 -/
 
 public section
@@ -59,7 +67,7 @@ noncomputable def cokernelDifferential : (N ⧸ LinearMap.range (closedHom f)) �
       exact (Submodule.Quotient.mk_eq_zero _).mpr ⟨M.differential y, rfl⟩)).comp
     (Submodule.Quotient.restrictScalarsEquiv R (LinearMap.range (closedHom f))).symm.toLinearMap
 
-/-- The induced differential sends the class of `x` to the class of its differential. -/
+/-- The induced differential sends the class of {lean}`x` to the class of its differential. -/
 @[simp]
 theorem cokernelDifferential_mk (x : N) :
     cokernelDifferential f (Submodule.Quotient.mk x) =
@@ -113,7 +121,7 @@ noncomputable def cokernelObj : CurvedDGRightModuleCat.{u, u, u} h := by
         N.isCurvedDGRightModule.sq_eq, Submodule.Quotient.mk_smul]
 
 /-- The cokernel carrier is the range quotient. The equivalence's linearity supplies the
-inherited right action without exposing the construction of `cokernelObj`. -/
+inherited right action without exposing the construction of {name}`cokernelObj`. -/
 noncomputable def cokernelEquiv : cokernelObj f ≃ₗ[Aᵐᵒᵖ] N ⧸ LinearMap.range (closedHom f) :=
   LinearEquiv.refl Aᵐᵒᵖ (N ⧸ LinearMap.range (closedHom f))
 

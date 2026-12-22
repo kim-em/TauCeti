@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.CoefficientBiduality.Basic
 public import TauCeti.Algebra.Module.DiscreteValuationRing.Reflexive
 
+set_option doc.verso true
+
 /-!
 # Derived biduality over truncated discrete valuation rings
 
-Over `R ⧸ 𝔪 ^ k` for a discrete valuation ring `R`, the derived biduality map is invertible
-exactly for objects with finitely generated cohomology in every degree. This combines the
-calculation of derived biduality over self-injective coefficients with the reflexivity
-criterion for modules over the truncation.
+Over $`R / \mathfrak{m}^k` for a discrete valuation ring $`R`, the derived biduality map is
+invertible exactly for objects with finitely generated cohomology in every degree. This combines the
+calculation of derived biduality over self-injective coefficients with the reflexivity criterion for
+modules over the truncation.
 
 ## References
 
-* D. Hansen, T. Kaletha and J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
+* D. Hansen, T. Kaletha and J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
   Forum Math. Pi 10 (2022), Lemma B.1.2(1).
 -/
 

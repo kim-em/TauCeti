@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Algebra.Defs
 public import TauCeti.Algebra.Homology.DG.Module.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curved differential graded left modules
 
-A curved differential graded left module over a curved differential graded algebra `(A, d, w)`
+A curved differential graded left module over a curved differential graded algebra $`(A, d, w)`
 has a degree-one differential satisfying the graded Leibniz rule
 
-`dM (a • x) = d a • x + (-1) ^ |a| • (a • dM x)`
+$`\operatorname{dM}(a \cdot x) = d(a) \cdot x + (-1)^{|a|} \cdot (a \cdot \operatorname{dM}(x))`
 
-and the curvature equation `dM (dM x) = -(w • x)`.
+and the curvature equation $`\operatorname{dM}(\operatorname{dM}(x)) = -(w \cdot x)`.
 
-The curvature `w` is stored in the right-module convention `d (d a) = a * w - w * a`, under which
-a right curved module satisfies `dM (dM x) = x * w`. A left module is the same thing as a right
-module over the Koszul-signed graded opposite, whose curvature is `-op w`; reading the
-right-module square there gives the left-module square `-(w • x)`, not `w • x`. This comparison
-is `TauCeti.isCurvedDGLeftModule_iff_gradedOppositeRight`. In Positselski's convention, with
-curvature `h = -w`, the left-module equation is his `d² (m) = h * m`.
+The curvature $`w` is stored in the right-module convention $`d(d(a)) = a \cdot w - w \cdot a`,
+under which a right curved module satisfies $`\operatorname{dM}(\operatorname{dM}(x)) = x \cdot w`.
+A left module is the same thing as a right module over the Koszul-signed graded opposite, whose
+curvature is $`-\operatorname{op} w`; reading the right-module square there gives the left-module
+square $`-(w \cdot x)`, not $`w \cdot x`. This comparison is
+{name (scope := "TauCeti.Algebra.Homology.Curved.Module.Opposite")}`TauCeti.isCurvedDGLeftModule_iff_gradedOppositeRight`.
+In Positselski's convention, with curvature $`h = -w`, the left-module equation is his
+$`d^2(m) = h \cdot m`.
 
 ## Main definitions
 
-* `TauCeti.IsCurvedDGLeftModule`: the curved differential graded left-module axioms.
+* {forward}`TauCeti.IsCurvedDGLeftModule`: the curved differential graded left-module axioms.
 
 ## Main results
 
-* `TauCeti.IsCurvedDGLeftModule.map_curvature_smul`: the curvature action commutes with the
+* {forward}`TauCeti.IsCurvedDGLeftModule.map_curvature_smul`: the curvature action commutes with the
   module differential.
-* `TauCeti.IsCurvedDGLeftModule.toIsDGLeftModule_of_curvature_eq_zero`: zero curvature turns a
-  curved left module into an ordinary differential graded left module.
-* `TauCeti.isCurvedDGLeftModule_zero_iff`: the curved and ordinary notions agree at curvature
-  zero.
+* {forward}`TauCeti.IsCurvedDGLeftModule.toIsDGLeftModule_of_curvature_eq_zero`: zero curvature
+  turns a curved left module into an ordinary differential graded left module.
+* {forward}`TauCeti.isCurvedDGLeftModule_zero_iff`: the curved and ordinary notions agree at
+  curvature zero.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
   His curvature is the negative of the right-module curvature used here.
 -/
 
@@ -57,16 +62,16 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
 
-/-- A **curved differential graded left module** over the curved differential graded algebra
-`(𝒜, d, w)`. Its differential raises degree by one, obeys the left graded Leibniz rule, and
-squares to minus left multiplication by the curvature: the curvature `w` is stored in the
+/-- A *curved differential graded left module* over the curved differential graded algebra
+$`(\mathcal{A}, d, w)`. Its differential raises degree by one, obeys the left graded Leibniz rule,
+and squares to minus left multiplication by the curvature: the curvature {lean}`w` is stored in the
 right-module convention, and the left-module square carries the opposite sign. -/
 structure IsCurvedDGLeftModule [IsScalarTower R A M] (h : IsCurvedDGAlgebra 𝒜 d w)
     (ℳ : ℤ → Submodule R M)
     [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ] (dM : M →ₗ[R] M) : Prop where
   /-- The differential raises degree by one. -/
   isHomogeneous : LinearMap.IsHomogeneous dM ℳ ℳ 1
-  /-- The graded left Leibniz rule for a scalar of degree `p`. -/
+  /-- The graded left Leibniz rule for a scalar of degree {lean}`p`. -/
   leibniz : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → ∀ x : M,
     dM (a • x) = d a • x + p.negOnePow • (a • dM x)
   /-- The differential squares to minus left multiplication by the curvature. -/
@@ -121,7 +126,7 @@ theorem IsDGLeftModule.isCurvedDGLeftModule_zero (hM : IsDGLeftModule hDG ℳ dM
   leibniz := hM.leibniz
   sq_eq x := by rw [hM.sq_zero, zero_smul, neg_zero]
 
-/-- **Zero curvature.** Curved differential graded left modules over an algebra of curvature
+/-- *Zero curvature.* Curved differential graded left modules over an algebra of curvature
 zero are exactly ordinary differential graded left modules. -/
 theorem isCurvedDGLeftModule_zero_iff :
     IsCurvedDGLeftModule hDG.isCurvedDGAlgebra_zero ℳ dM ↔ IsDGLeftModule hDG ℳ dM :=

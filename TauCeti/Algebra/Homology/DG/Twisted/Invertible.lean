@@ -9,78 +9,90 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Equivalence
 public import Mathlib.Data.Matrix.PEquiv
 import Mathlib.RingTheory.Nilpotent.Basic
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible continuation cocycles
 
-Let `(𝒜, d)` be a differential graded algebra and `ν` a continuation cocycle from a twisting
-cocycle `mP` on `(P, ind)` to a twisting cocycle `mQ` on `(Q, indQ)`
-(`TauCeti.ContinuationCocycle`). Its entries form a matrix `ν : P × Q → 𝒜`. This file shows that
-when this matrix has a two-sided inverse `μ`, the inverse is again a continuation cocycle, from
-`mQ` to `mP` (`TauCeti.ContinuationCocycle.inverse`). Its entries are automatically homogeneous
-of the right degrees (`TauCeti.ContinuationCocycle.mem_graded_of_mul_eq_one`), and it satisfies
-the continuation equation because, by the graded Leibniz rule applied to `ν μ = 1`,
-`d μ = -(-1)^{|μ|} μ (d ν) μ`.
+Let $`(\mathcal{A}, d)` be a differential graded algebra and $`\nu` a continuation cocycle from a
+twisting cocycle $`\mathit{mP}` on $`(P, \operatorname{ind})` to a twisting cocycle $`\mathit{mQ}`
+on $`(Q, \operatorname{indQ})` ({name}`TauCeti.ContinuationCocycle`). Its entries form a matrix
+$`\nu : P \times Q \to \mathcal{A}`. This file shows that when this matrix has a two-sided inverse
+$`\mu`, the inverse is again a continuation cocycle, from $`\mathit{mQ}` to $`\mathit{mP}`
+({forward}`TauCeti.ContinuationCocycle.inverse`). Its entries are automatically homogeneous of the
+right degrees ({forward}`TauCeti.ContinuationCocycle.mem_graded_of_mul_eq_one`), and it satisfies
+the continuation equation because, by the graded Leibniz rule applied to $`\nu \mu = 1`,
+$`d \mu = -(-1)^{|\mu|} \mu (d \nu) \mu`.
 
-The two composites of `ν` and its inverse are the Kronecker cocycles on the nose, so `mP` and `mQ`
-are homologous with vanishing parametrized cocycles (`TauCeti.ContinuationCocycle.homologous`),
-and the continuation maps of `ν` and its inverse are mutually inverse isomorphisms of the twisted
-complexes of every differential graded right module
-(`TauCeti.ContinuationCocycle.continuationIso`): the twisted complexes are isomorphic, not merely
-homotopy equivalent.
+The two composites of $`\nu` and its inverse are the Kronecker cocycles on the nose, so
+$`\mathit{mP}` and $`\mathit{mQ}` are homologous with vanishing parametrized cocycles
+({forward}`TauCeti.ContinuationCocycle.homologous`), and the continuation maps of $`\nu` and its
+inverse are mutually inverse isomorphisms of the twisted complexes of every differential graded
+right module ({forward}`TauCeti.ContinuationCocycle.continuationIso`): the twisted complexes are
+isomorphic, not merely homotopy equivalent.
 
-The main source of invertible continuation cocycles is unitriangularity. If `mP` and `mQ` live on
-the same generators `(P, ind)` and `ν x y` is the Kronecker symbol whenever `ind x ≤ ind y`, then
-`ν - 1` is strictly block triangular for the ranking by `ind`, hence nilpotent, and `ν` is a unit
-(`TauCeti.ContinuationCocycle.isUnit_of_eq_one_of_le`). Over an algebra concentrated in
-cohomological degrees `≤ 0`, such as the chains on a based loop space, the entries with
-`ind x < ind y` vanish for degree reasons, so it suffices that `ν` is the Kronecker symbol on
-pairs of equal index (`TauCeti.ContinuationCocycle.isUnit_of_nonpos`). This is the case of the
-continuation cocycle `1 + q_* h` comparing two representing chain systems through a homotopy `h`
+The main source of invertible continuation cocycles is unitriangularity. If $`\mathit{mP}` and
+$`\mathit{mQ}` live on the same generators $`(P, \operatorname{ind})` and $`\nu x y` is the
+Kronecker symbol whenever $`\operatorname{ind}(x) \le \operatorname{ind}(y)`, then $`\nu - 1` is
+strictly block triangular for the ranking by $`\operatorname{ind}`, hence nilpotent, and $`\nu` is a
+unit ({forward}`TauCeti.ContinuationCocycle.isUnit_of_eq_one_of_le`). Over an algebra concentrated
+in cohomological degrees $`\le 0`, such as the chains on a based loop space, the entries with
+$`\operatorname{ind}(x) < \operatorname{ind}(y)` vanish for degree reasons, so it suffices that
+$`\nu` is the Kronecker symbol on pairs of equal index
+({forward}`TauCeti.ContinuationCocycle.isUnit_of_nonpos`). This is the case of the continuation
+cocycle {forward_lean}`1 + q_* h` comparing two representing chain systems through a homotopy $`h`
 whose chains vanish on pairs of equal index.
 
-Another source is a bijection of the generators. If `e : P ≃ Q` preserves the grading and carries
-the entries of `mP` to those of `mQ`, its permutation matrix is a continuation cocycle from `mP` to
-`mQ` (`TauCeti.ContinuationCocycle.ofEquiv`), inverse to that of `e⁻¹`
-(`TauCeti.ContinuationCocycle.ofEquiv_comp_ofEquiv_symm`,
-`TauCeti.ContinuationCocycle.ofEquiv_symm_comp_ofEquiv`), and the twisted complexes
-are isomorphic by `α ⊗ x ↦ α ⊗ e x` (`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`).
-On coefficients, this isomorphism sends a family `g` on `P` to `g ∘ e⁻¹` and its inverse sends a
-family `g` on `Q` to `g ∘ e`
-(`TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_hom_f_apply`,
-`TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_inv_f_apply`).
+Another source is a bijection of the generators. If $`e : P \simeq Q` preserves the grading and
+carries the entries of $`\mathit{mP}` to those of $`\mathit{mQ}`, its permutation matrix is a
+continuation cocycle from $`\mathit{mP}` to $`\mathit{mQ}`
+({forward}`TauCeti.ContinuationCocycle.ofEquiv`), inverse to that of $`e^{-1}`
+({forward}`TauCeti.ContinuationCocycle.ofEquiv_comp_ofEquiv_symm`,
+{forward}`TauCeti.ContinuationCocycle.ofEquiv_symm_comp_ofEquiv`), and the twisted complexes are
+isomorphic by $`\alpha \otimes x \mapsto \alpha \otimes e x`
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`). On coefficients, this
+isomorphism sends a family $`g` on $`P` to $`g \circ e^{-1}` and its inverse sends a family $`g` on
+$`Q` to $`g \circ e`
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_hom_f_apply`,
+{forward}`TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_inv_f_apply`).
 For the identity bijection the permutation matrix is the identity matrix: it is the Kronecker
 continuation cocycle between two twisting cocycles that are equal, possibly only propositionally
-(`TauCeti.ContinuationCocycle.ofEq`).
+({forward}`TauCeti.ContinuationCocycle.ofEq`).
 
 ## Main definitions
 
-* `TauCeti.ContinuationCocycle.inverse ν μ`: the inverse continuation cocycle, for a two-sided
-  inverse matrix `μ`.
-* `TauCeti.ContinuationCocycle.homologous ν μ`: the resulting homology between `mP` and `mQ`.
-* `TauCeti.ContinuationCocycle.continuationIso ν μ hM`: the isomorphism of twisted complexes.
-* `TauCeti.ContinuationCocycle.continuationIsoOfIsUnit ν hν hM`: the same, for a continuation
-  cocycle on one set of generators whose matrix is a unit.
-* `TauCeti.ContinuationCocycle.ofEquiv`: the permutation-matrix continuation cocycle of a
+* {forward}`TauCeti.ContinuationCocycle.inverse` of ν and μ: the inverse continuation cocycle, for a
+  two-sided inverse matrix $`\mu`.
+* {forward}`TauCeti.ContinuationCocycle.homologous` of ν and μ: the resulting homology between
+  $`\mathit{mP}` and $`\mathit{mQ}`.
+* {forward}`TauCeti.ContinuationCocycle.continuationIso` of ν, μ and hM: the isomorphism of twisted
+  complexes.
+* {forward}`TauCeti.ContinuationCocycle.continuationIsoOfIsUnit` of ν, hν and hM: the same, for a
+  continuation cocycle on one set of generators whose matrix is a unit.
+* {forward}`TauCeti.ContinuationCocycle.ofEquiv`: the permutation-matrix continuation cocycle of a
   grading-preserving bijection of the generators matching the two twisting cocycles.
-* `TauCeti.ContinuationCocycle.ofEq`: the Kronecker continuation cocycle between equal twisting
-  cocycles.
-* `TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`: the resulting isomorphism of twisted
-  complexes, `α ⊗ x ↦ α ⊗ e x`.
+* {forward}`TauCeti.ContinuationCocycle.ofEq`: the Kronecker continuation cocycle between equal
+  twisting cocycles.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`: the resulting isomorphism of
+  twisted complexes, $`\alpha \otimes x \mapsto \alpha \otimes e x`.
 
 ## Main results
 
-* `TauCeti.ContinuationCocycle.mem_graded_of_mul_eq_one`: a two-sided inverse of the matrix of a
-  continuation cocycle has homogeneous entries of degrees `ind x - indQ y`.
-* `TauCeti.ContinuationCocycle.comp_inverse`, `TauCeti.ContinuationCocycle.inverse_comp`: the
-  composites with the inverse are the Kronecker cocycles.
-* `TauCeti.ContinuationCocycle.ofEquiv_comp_ofEquiv_symm`,
-  `TauCeti.ContinuationCocycle.ofEquiv_symm_comp_ofEquiv`: the permutation-matrix cocycles of a
-  bijection and of its inverse compose to the Kronecker cocycles.
-* `TauCeti.ContinuationCocycle.isUnit_of_eq_one_of_le`: a unitriangular continuation cocycle is
-  invertible.
-* `TauCeti.ContinuationCocycle.isUnit_of_nonpos`: over a nonpositively graded algebra, it suffices
-  that the cocycle is the Kronecker symbol on pairs of equal index.
+* {forward}`TauCeti.ContinuationCocycle.mem_graded_of_mul_eq_one`: a two-sided inverse of the matrix
+  of a continuation cocycle has homogeneous entries of degrees
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y)`.
+* {forward}`TauCeti.ContinuationCocycle.comp_inverse`,
+  {forward}`TauCeti.ContinuationCocycle.inverse_comp`: the composites with the inverse are the
+  Kronecker cocycles.
+* {forward}`TauCeti.ContinuationCocycle.ofEquiv_comp_ofEquiv_symm`,
+  {forward}`TauCeti.ContinuationCocycle.ofEquiv_symm_comp_ofEquiv`: the permutation-matrix cocycles
+  of a bijection and of its inverse compose to the Kronecker cocycles.
+* {forward}`TauCeti.ContinuationCocycle.isUnit_of_eq_one_of_le`: a unitriangular continuation
+  cocycle is invertible.
+* {forward}`TauCeti.ContinuationCocycle.isUnit_of_nonpos`: over a nonpositively graded algebra, it
+  suffices that the cocycle is the Kronecker symbol on pairs of equal index.
 
 ## References
 
@@ -113,10 +125,10 @@ namespace ContinuationCocycle
 
 variable [DecidableEq P] [DecidableEq Q]
 
-/-- **A two-sided inverse of a continuation cocycle is homogeneous**: if the matrix of
-`ν : mP → mQ` has a two-sided inverse `μ`, then `μ y x` has degree `ind x - indQ y`. The
-homogeneous components of `μ` of these degrees already form a right inverse of `ν`, so they are
-`μ` itself. -/
+/-- *A two-sided inverse of a continuation cocycle is homogeneous*: if the matrix of
+{lean}`(ν : ContinuationCocycle mP mQ)` has a two-sided inverse {lean}`μ`, then {lean}`μ y x` has
+degree {lean}`ind x - indQ y`. The homogeneous components of {lean}`μ` of these degrees already form
+a right inverse of {name}`ν`, so they are {lean}`μ` itself. -/
 theorem mem_graded_of_mul_eq_one (ν : ContinuationCocycle mP mQ) {μ : Matrix Q P A}
     (hνμ : Matrix.of ν.ν * μ = 1) (hμν : μ * Matrix.of ν.ν = 1) (y : Q) (x : P) :
     μ y x ∈ 𝒜 (ind x - indQ y) := by
@@ -146,9 +158,11 @@ theorem mem_graded_of_mul_eq_one (ν : ContinuationCocycle mP mQ) {μ : Matrix Q
   simp only [μ', Matrix.of_apply, GradedRing.proj_apply]
   exact SetLike.coe_mem _
 
-/-- The continuation equation of a two-sided inverse `μ` of `ν : mP → mQ`, in matrix form:
-`d μ = mQ μ - τ(μ) mP`. It follows from the graded Leibniz rule applied to `ν μ = 1`, which gives
-`τ(ν) (d μ) = -(d ν) μ`, and from `τ(μ) τ(ν) = 1`. -/
+/-- The continuation equation of a two-sided inverse {lean}`μ` of
+{lean}`(ν : ContinuationCocycle mP mQ)`, in matrix form:
+$`d \mu = \mathit{mQ}\, \mu - \tau(\mu)\, \mathit{mP}`. It follows from the graded Leibniz rule
+applied to $`\nu \mu = 1`, which gives $`\tau(\nu) (d \mu) = -(d \nu) \mu`, and from
+$`\tau(\mu) \tau(\nu) = 1`. -/
 private theorem map_eq_of_mul_eq_one (h : IsDGAlgebra 𝒜 d) (ν : ContinuationCocycle mP mQ)
     {μ : Matrix Q P A} (hνμ : Matrix.of ν.ν * μ = 1) (hμν : μ * Matrix.of ν.ν = 1) :
     μ.map d = Matrix.of mQ.m * μ - μ.signTwist indQ ind * Matrix.of mP.m := by
@@ -170,8 +184,9 @@ private theorem map_eq_of_mul_eq_one (h : IsDGAlgebra 𝒜 d) (ν : Continuation
     _ = Matrix.of mQ.m * μ - μ.signTwist indQ ind * Matrix.of mP.m := by
         rw [hσ, hνμ, Matrix.one_mul, Matrix.mul_one]
 
-/-- **The inverse of a continuation cocycle**: a two-sided inverse `μ` of the matrix of a
-continuation cocycle `ν : mP → mQ` is a continuation cocycle `mQ → mP`. -/
+/-- *The inverse of a continuation cocycle*: a two-sided inverse {lean}`μ` of the matrix of a
+continuation cocycle {lean}`(ν : ContinuationCocycle mP mQ)` is a continuation cocycle
+$`\mathit{mQ} \to \mathit{mP}`. -/
 def inverse (h : IsDGAlgebra 𝒜 d) (ν : ContinuationCocycle mP mQ) (μ : Matrix Q P A)
     (hνμ : Matrix.of ν.ν * μ = 1) (hμν : μ * Matrix.of ν.ν = 1) : ContinuationCocycle mQ mP where
   ν y x := μ y x
@@ -203,7 +218,7 @@ theorem inverse_comp (ν : ContinuationCocycle mP mQ) (μ : Matrix Q P A)
   rw [comp_ν, refl_ν, inverse_ν]
   exact congrFun (congrFun hμν x) y
 
-/-- **An invertible continuation cocycle makes its ends homologous**, with the inverse
+/-- *An invertible continuation cocycle makes its ends homologous*, with the inverse
 continuation cocycle and vanishing parametrized cocycles: both composites are the Kronecker
 cocycles. -/
 def homologous (h : IsDGAlgebra 𝒜 d) (ν : ContinuationCocycle mP mQ) (μ : Matrix Q P A)
@@ -225,7 +240,7 @@ theorem homologous_ν' (ν : ContinuationCocycle mP mQ) (μ : Matrix Q P A)
     (ν.homologous h μ hνμ hμν).ν' = ν.inverse h μ hνμ hμν :=
   (rfl)
 
-/-- **The continuation isomorphism**: the continuation maps of an invertible continuation cocycle
+/-- *The continuation isomorphism*: the continuation maps of an invertible continuation cocycle
 and of its inverse are mutually inverse isomorphisms between the twisted complexes of a
 differential graded right module. -/
 noncomputable def continuationIso (ν : ContinuationCocycle mP mQ) (μ : Matrix Q P A)
@@ -251,10 +266,10 @@ theorem continuationIso_inv (ν : ContinuationCocycle mP mQ) (μ : Matrix Q P A)
 /-! ### Unitriangular continuation cocycles -/
 
 omit [GradedAlgebra 𝒜] in
-/-- **A unitriangular continuation cocycle is invertible.** If `ν` is a continuation cocycle
-between twisting cocycles on the same generators `(P, ind)` which is the Kronecker symbol on the
-pairs `ind x ≤ ind y`, then `ν - 1` is strictly block triangular for the ranking by `ind`, hence
-nilpotent, and `ν` is a unit. -/
+/-- *A unitriangular continuation cocycle is invertible.* If {name}`ν` is a continuation cocycle
+between twisting cocycles on the same generators {lean}`(P, ind)` which is the Kronecker symbol on
+the pairs $`\operatorname{ind}(x) \le \operatorname{ind}(y)`, then $`\nu - 1` is strictly block
+triangular for the ranking by {lean}`ind`, hence nilpotent, and {name}`ν` is a unit. -/
 theorem isUnit_of_eq_one_of_le {m₁ m₂ : TwistingCocycle 𝒜 d P ind}
     (ν : ContinuationCocycle m₁ m₂)
     (hν : ∀ x y, ind x ≤ ind y → ν.ν x y = (1 : Matrix P P A) x y) :
@@ -265,10 +280,10 @@ theorem isUnit_of_eq_one_of_le {m₁ m₂ : TwistingCocycle 𝒜 d P ind}
   simpa using hN.isUnit_add_one
 
 omit [GradedAlgebra 𝒜] in
-/-- **A continuation cocycle over a nonpositively graded algebra is invertible when it is the
-Kronecker symbol on the pairs of equal index.** Over an algebra concentrated in cohomological
-degrees `≤ 0`, the entries `ν x y` with `ind x < ind y` vanish for degree reasons, so `ν` is
-unitriangular. -/
+/-- *A continuation cocycle over a nonpositively graded algebra is invertible when it is the
+Kronecker symbol on the pairs of equal index.* Over an algebra concentrated in cohomological degrees
+$`\le 0`, the entries $`\nu x y` with $`\operatorname{ind}(x) < \operatorname{ind}(y)` vanish for
+degree reasons, so {name}`ν` is unitriangular. -/
 theorem isUnit_of_nonpos {m₁ m₂ : TwistingCocycle 𝒜 d P ind} (ν : ContinuationCocycle m₁ m₂)
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
     (hν : ∀ x y, ind x = ind y → ν.ν x y = (1 : Matrix P P A) x y) :
@@ -276,8 +291,8 @@ theorem isUnit_of_nonpos {m₁ m₂ : TwistingCocycle 𝒜 d P ind} (ν : Contin
   refine ν.isUnit_of_eq_one_of_le fun x y hxy ↦ hxy.lt_or_eq.elim (fun hlt ↦ ?_) (hν x y)
   rw [ν.ν_eq_zero_of_lt_of_nonpos h𝒜 hlt, Matrix.one_apply_ne fun hxy' ↦ (hxy' ▸ hlt).false]
 
-/-- **The continuation isomorphism of a continuation cocycle whose matrix is a unit**, for
-twisting cocycles on the same generators: the continuation maps of `ν` and of its inverse
+/-- *The continuation isomorphism of a continuation cocycle whose matrix is a unit*, for
+twisting cocycles on the same generators: the continuation maps of {name}`ν` and of its inverse
 matrix are mutually inverse isomorphisms of twisted complexes. -/
 noncomputable def continuationIsoOfIsUnit {m₁ m₂ : TwistingCocycle 𝒜 d P ind}
     (ν : ContinuationCocycle m₁ m₂) (hν : IsUnit (Matrix.of ν.ν)) (hM : IsDGRightModule h ℳ dM) :
@@ -305,10 +320,11 @@ namespace ContinuationCocycle
 
 variable [DecidableEq Q]
 
-/-- **The continuation cocycle of a bijection of the generators.** If `e : P ≃ Q` preserves the
-grading and carries the entries of `mP` to those of `mQ`, `mQ (e x) (e y) = mP x y`, its
-permutation matrix, with entry `1` at `(x, e x)` and `0` elsewhere, is a continuation cocycle from
-`mP` to `mQ`, for a differential with `d 1 = 0`. -/
+/-- *The continuation cocycle of a bijection of the generators.* If $`e : P \simeq Q` preserves the
+grading and carries the entries of {lean}`mP` to those of {lean}`mQ`,
+$`\operatorname{mQ}(e(x), e(y)) = \operatorname{mP}(x, y)`, its permutation matrix, with entry $`1`
+at $`(x, e(x))` and $`0` elsewhere, is a continuation cocycle from {lean}`mP` to {lean}`mQ`, for a
+differential with {lean}`d 1 = 0`. -/
 def ofEquiv (hd : d 1 = 0) (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) : ContinuationCocycle mP mQ where
   ν := e.toPEquiv.toMatrix
@@ -337,8 +353,8 @@ theorem of_ofEquiv_ν (hd : d 1 = 0) (e : P ≃ Q) (hind : ∀ x, indQ (e x) = i
     Matrix.of (ofEquiv hd e hind hm).ν = e.toPEquiv.toMatrix :=
   (rfl)
 
-/-- The continuation cocycle of a bijection `e` is its permutation matrix: `1` at `(x, e x)` and
-`0` elsewhere. -/
+/-- The continuation cocycle of a bijection {lean}`e` is its permutation matrix: $`1` at
+{lean}`(x, e x)` and $`0` elsewhere. -/
 @[simp]
 theorem ofEquiv_ν (hd : d 1 = 0) (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) (x : P) (y : Q) :
@@ -347,8 +363,9 @@ theorem ofEquiv_ν (hd : d 1 = 0) (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind 
     Pi.single_apply]
 
 omit [IsScalarTower R Aᵐᵒᵖ M] in
-/-- The continuation map of the permutation matrix of a bijection `e` relabels the coefficients: a
-family `g` on `P` is sent to the family `g ∘ e⁻¹` on `Q`. -/
+/-- The continuation map of the permutation matrix of a bijection {lean}`e` relabels the
+coefficients: a family {lean}`g` on {lean}`P` is sent to the family $`g \circ e^{-1}` on {lean}`Q`.
+-/
 @[simp]
 theorem continuationMap_ofEquiv_ν (hd : d 1 = 0) (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) (g : P → M) :
@@ -361,7 +378,7 @@ theorem continuationMap_ofEquiv_ν (hd : d 1 = 0) (e : P ≃ Q) (hind : ∀ x, i
       MulOpposite.op_zero, zero_smul]
 
 /-- The continuation cocycles of a bijection and of its inverse compose to the Kronecker cocycle:
-the permutation matrix of `e⁻¹` is the inverse of that of `e`. -/
+the permutation matrix of $`e^{-1}` is the inverse of that of {lean}`e`. -/
 @[simp]
 theorem ofEquiv_comp_ofEquiv_symm [DecidableEq P] (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) (hind' : ∀ y, ind (e.symm y) = indQ y)
@@ -373,7 +390,7 @@ theorem ofEquiv_comp_ofEquiv_symm [DecidableEq P] (e : P ≃ Q) (hind : ∀ x, i
     (by simp [of_ofEquiv_ν, ← PEquiv.toMatrix_trans, ← Equiv.toPEquiv_trans])
 
 /-- The continuation cocycles of the inverse of a bijection and of the bijection compose to the
-Kronecker cocycle: the permutation matrix of `e⁻¹` is the inverse of that of `e`. -/
+Kronecker cocycle: the permutation matrix of $`e^{-1}` is the inverse of that of {lean}`e`. -/
 @[simp]
 theorem ofEquiv_symm_comp_ofEquiv [DecidableEq P] (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) (hind' : ∀ y, ind (e.symm y) = indQ y)
@@ -384,10 +401,11 @@ theorem ofEquiv_symm_comp_ofEquiv [DecidableEq P] (e : P ≃ Q) (hind : ∀ x, i
     (by simp [of_ofEquiv_ν, ← PEquiv.toMatrix_trans, ← Equiv.toPEquiv_trans])
     (by simp [of_ofEquiv_ν, ← PEquiv.toMatrix_trans, ← Equiv.toPEquiv_trans])
 
-/-- **The Kronecker continuation cocycle between equal twisting cocycles.** If `mP = m`, the
-identity matrix is a continuation cocycle from `mP` to `m`: the continuation cocycle of the
-identity bijection of the generators. This is useful when `m` is only propositionally equal to
-`mP`, such as the image of `mP` under a morphism of DG algebras equal to the identity. -/
+/-- *The Kronecker continuation cocycle between equal twisting cocycles.* If {lean}`mP = m`, the
+identity matrix is a continuation cocycle from {lean}`mP` to {lean}`m`: the continuation cocycle of
+the identity bijection of the generators. This is useful when {lean}`m` is only propositionally
+equal to {lean}`mP`, such as the image of {lean}`mP` under a morphism of DG algebras equal to the
+identity. -/
 def ofEq [DecidableEq P] (hd : d 1 = 0) {m : TwistingCocycle 𝒜 d P ind} (hm : mP = m) :
     ContinuationCocycle mP m :=
   ofEquiv hd (Equiv.refl P) (fun _ ↦ rfl) fun _ _ ↦ by subst hm; rfl
@@ -410,10 +428,11 @@ open ContinuationCocycle
 
 variable [DecidableEq P] [DecidableEq Q]
 
-/-- **The isomorphism of twisted complexes of a bijection of the generators.** If `e : P ≃ Q`
-preserves the grading and carries the entries of `mP` to those of `mQ`, the continuation maps of
-the permutation matrices of `e` and of its inverse are mutually inverse isomorphisms between the
-twisted complexes of every differential graded right module: `α ⊗ x ↦ α ⊗ e x`. -/
+/-- *The isomorphism of twisted complexes of a bijection of the generators.* If $`e : P \simeq Q`
+preserves the grading and carries the entries of {lean}`mP` to those of {lean}`mQ`, the continuation
+maps of the permutation matrices of {lean}`e` and of its inverse are mutually inverse isomorphisms
+between the twisted complexes of every differential graded right module:
+$`\alpha \otimes x \mapsto \alpha \otimes e x`. -/
 noncomputable def twistedCochainComplexIsoOfEquiv (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) (hM : IsDGRightModule h ℳ dM) :
     mP.twistedCochainComplex dM hM ≅ mQ.twistedCochainComplex dM hM :=
@@ -430,8 +449,8 @@ theorem twistedCochainComplexIsoOfEquiv_hom (e : P ≃ Q) (hind : ∀ x, indQ (e
       (ofEquiv h.map_one_eq_zero e hind hm).continuationHom hM :=
   (rfl)
 
-/-- The inverse of the isomorphism of twisted complexes of a bijection `e` of the generators is
-the continuation map of the permutation matrix of `e⁻¹`. -/
+/-- The inverse of the isomorphism of twisted complexes of a bijection {lean}`e` of the generators
+is the continuation map of the permutation matrix of $`e^{-1}`. -/
 @[simp]
 theorem twistedCochainComplexIsoOfEquiv_inv (e : P ≃ Q) (hind : ∀ x, indQ (e x) = ind x)
     (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y) (hM : IsDGRightModule h ℳ dM) :
@@ -440,8 +459,9 @@ theorem twistedCochainComplexIsoOfEquiv_inv (e : P ≃ Q) (hind : ∀ x, indQ (e
         (fun x y ↦ by rw [← hm, e.apply_symm_apply, e.apply_symm_apply])).continuationHom hM :=
   (rfl)
 
-/-- The isomorphism of twisted complexes of a bijection `e` of the generators relabels the
-coefficients: a family `g` on `P` is sent to the family `g ∘ e⁻¹` on `Q`. -/
+/-- The isomorphism of twisted complexes of a bijection {lean}`e` of the generators relabels the
+coefficients: a family {lean}`g` on {lean}`P` is sent to the family $`g \circ e^{-1}` on {lean}`Q`.
+-/
 theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_hom_f_apply (e : P ≃ Q)
     (hind : ∀ x, indQ (e x) = ind x) (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y)
     (hM : IsDGRightModule h ℳ dM) (n : ℤ) (g : (mP.twistedCochainComplex dM hM).X n) :
@@ -450,8 +470,9 @@ theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_hom_f_apply 
       (twistedCochainComplexXEquiv mP.mem_graded mP.twisting hM n g : P → M) ∘ e.symm := by
   rw [twistedCochainComplexIsoOfEquiv_hom, continuationHom_f_apply, continuationMap_ofEquiv_ν]
 
-/-- The inverse of the isomorphism of twisted complexes of a bijection `e` of the generators
-relabels the coefficients back: a family `g` on `Q` is sent to the family `g ∘ e` on `P`. -/
+/-- The inverse of the isomorphism of twisted complexes of a bijection {lean}`e` of the generators
+relabels the coefficients back: a family {lean}`g` on {lean}`Q` is sent to the family $`g \circ e`
+on {lean}`P`. -/
 theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_inv_f_apply (e : P ≃ Q)
     (hind : ∀ x, indQ (e x) = ind x) (hm : ∀ x y, mQ.m (e x) (e y) = mP.m x y)
     (hM : IsDGRightModule h ℳ dM) (n : ℤ) (g : (mQ.twistedCochainComplex dM hM).X n) :

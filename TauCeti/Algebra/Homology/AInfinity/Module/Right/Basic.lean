@@ -8,15 +8,19 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.GradedCoderivation
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.CoaugmentedBar
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right A-infinity modules: the suspended bar differential
 
-A right `A∞` module over an `A∞` algebra `A` is stored on its cofree right bar comodule
+A right $`A_\infty` module over an $`A_\infty` algebra $`A` is stored on its cofree right bar
+comodule
 
-`sM ⊗ Tᶜ(sA)`.
+$`sM \otimes T^c(sA)`.
 
-Its structure map is a degree-one square-zero coderivation over the bar differential of `A`.
+Its structure map is a degree-one square-zero coderivation over the bar differential of $`A`.
 The co-Leibniz law includes the Koszul sign obtained when the algebra bar differential crosses the
 left comodule factor.  Using the coaugmented tensor coalgebra is essential: the empty word records
 the unary module operation.
@@ -26,19 +30,19 @@ coalgebra counit after the bar differential.  It is not stored separately: coder
 fixed coalgebra operator on a cofree comodule are determined by this component, which gives the
 extensionality theorem below.  The square-zero law can likewise be checked after applying the
 counit, giving the suspended module Stasheff equation in the form
-`taylor ∘ barDifferential = 0`.
+$`\operatorname{taylor} \circ \operatorname{barDifferential} = 0`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule`: a right `A∞` module in suspended bar form.
-* `TauCeti.AInfinityRightModule.barGrading`: the total grading on `sM ⊗ Tᶜ(sA)`.
-* `TauCeti.AInfinityRightModule.taylor`: the cogenerator component of the module bar
+* {forward}`TauCeti.AInfinityRightModule`: a right $`A_\infty` module in suspended bar form.
+* {forward}`TauCeti.AInfinityRightModule.barGrading`: the total grading on $`sM \otimes T^c(sA)`.
+* {forward}`TauCeti.AInfinityRightModule.taylor`: the cogenerator component of the module bar
   differential.
-* `TauCeti.AInfinityRightModule.ofBarDifferential`: construct a module by checking the
+* {forward}`TauCeti.AInfinityRightModule.ofBarDifferential`: construct a module by checking the
   square-zero law on its Taylor component.
 
-The convention follows Getzler--Jones, *A-infinity algebras and the cyclic bar complex*,
-Sections 1--2, and Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+The convention follows Getzler--Jones, _A-infinity algebras and the cyclic bar complex_,
+Sections 1--2, and Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -54,12 +58,12 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 namespace AInfinityRightModule
 
-/-- The total suspended grading on the cofree bar comodule `sM ⊗ Tᶜ(sA)`. -/
+/-- The total suspended grading on the cofree bar comodule $`sM \otimes T^c(sA)`. -/
 noncomputable def barGrading (AA : AInfinityAlgebra R A) (G : InternalGrading R M ℤ) :
     InternalGrading R (M ⊗[R] TensorWords R A) ℤ :=
   (G.shift 1).tensorProduct (TensorWords.grading (AA.grading.shift 1))
 
-/-- The degree-`p` part of the bar-comodule grading is the total-degree part of the suspended
+/-- The degree-{lean}`p` part of the bar-comodule grading is the total-degree part of the suspended
 module grading and the suspended tensor-word grading. -/
 @[simp]
 theorem barGrading_piece (AA : AInfinityAlgebra R A) (G : InternalGrading R M ℤ) (p : ℤ) :
@@ -73,7 +77,8 @@ theorem barGrading_def (AA : AInfinityAlgebra R A) (G : InternalGrading R M ℤ)
     barGrading AA G = (G.shift 1).tensorProduct (TensorWords.grading (AA.grading.shift 1)) :=
   (rfl)
 
-/-- A homogeneous map `f` gives a map `f ⊗ 1` of the bar comodules of the same degree. -/
+/-- A homogeneous map {lean}`f` gives a map $`f \otimes 1` of the bar comodules of the same degree.
+-/
 theorem isHomogeneous_rTensor {AA : AInfinityAlgebra R A} {N : Type*} [AddCommGroup N]
     [Module R N] {G : InternalGrading R M ℤ} {G' : InternalGrading R N ℤ} {f : M →ₗ[R] N} {r : ℤ}
     (hf : LinearMap.IsHomogeneous f G.piece G'.piece r) :
@@ -87,12 +92,14 @@ end AInfinityRightModule
 
 attribute [local instance] Comodule.cofree
 
-/-- A right `A∞` module over `AA`, stored as a square-zero degree-one coderivation on the
-cofree right bar comodule `sM ⊗ Tᶜ(sA)` over the bar coderivation of `AA`.
+/-- A right $`A_\infty` module over {lean}`AA`, stored as a square-zero degree-one coderivation on
+the cofree right bar comodule $`sM \otimes T^c(sA)` over the bar coderivation of {lean}`AA`.
 
 The carrier types model suspension by shifting their internal gradings; no new carrier type is
-introduced.  Thus `barDifferential` acts on `M ⊗ Tᶜ(A)`, while `barGrading` interprets that
-carrier as `sM ⊗ Tᶜ(sA)`. -/
+introduced. Thus {forward (full := TauCeti.AInfinityRightModule.barDifferential)}`barDifferential`
+acts on $`M \otimes T^c(A)`, while
+{name (full := TauCeti.AInfinityRightModule.barGrading)}`barGrading` interprets that carrier as
+$`sM \otimes T^c(sA)`. -/
 structure AInfinityRightModule (AA : AInfinityAlgebra R A) (M : Type uM)
     [AddCommGroup M] [Module R M] where
   /-- The internal cohomological grading of the module carrier. -/
@@ -116,9 +123,9 @@ namespace AInfinityRightModule
 
 variable {AA : AInfinityAlgebra R A}
 
-/-- The Taylor map of a right `A∞` module, obtained by applying the tensor-coalgebra counit to
-the output of its bar differential.  On the summand `sM ⊗ (sA)^⊗n`, this is the suspended
-arity-`n + 1` module operation. -/
+/-- The Taylor map of a right $`A_\infty` module, obtained by applying the tensor-coalgebra counit
+to the output of its bar differential. On the summand $`sM \otimes (sA)^{\otimes n}`, this is the
+suspended arity-$`n + 1` module operation. -/
 noncomputable def taylor (MM : AInfinityRightModule AA M) :
     (M ⊗[R] TensorWords R A) →ₗ[R] M :=
   Comodule.cofreeCounit R (TensorWords R A) M ∘ₗ MM.barDifferential
@@ -129,7 +136,7 @@ theorem taylor_def (MM : AInfinityRightModule AA M) :
   (rfl)
 
 /-- Evaluating the Taylor map means applying the bar differential and then the counit projection
-`Comodule.cofreeCounit`. -/
+{name}`Comodule.cofreeCounit`. -/
 @[simp]
 theorem taylor_apply (MM : AInfinityRightModule AA M)
     (x : M ⊗[R] TensorWords R A) :
@@ -172,7 +179,7 @@ theorem barDifferential_sq_iff_taylor_comp_eq_zero (G : InternalGrading R M ℤ)
   exact hcod.square_eq_zero_iff_counit (barGrading AA G)
     AA.coaugmentedBarDifferential D hD AA.coaugmentedBarDifferential_sq
 
-/-- Construct a right `A∞` module from a homogeneous coderivation over the algebra bar
+/-- Construct a right $`A_\infty` module from a homogeneous coderivation over the algebra bar
 differential.  By cofreeness, it suffices to check the square-zero law on the Taylor component. -/
 noncomputable def ofBarDifferential (G : InternalGrading R M ℤ)
     (D : (M ⊗[R] TensorWords R A) →ₗ[R] M ⊗[R] TensorWords R A)
@@ -218,7 +225,7 @@ theorem ofBarDifferential_taylor (G : InternalGrading R M ℤ)
       Comodule.cofreeCounit R (TensorWords R A) M ∘ₗ D :=
   (rfl)
 
-/-- Right `A∞` modules on a fixed carrier are determined by their grading and Taylor map.  In
+/-- Right $`A_\infty` modules on a fixed carrier are determined by their grading and Taylor map.  In
 particular, the stored bar differential contains no data beyond its cogenerator component. -/
 @[ext]
 theorem ext {MM NN : AInfinityRightModule AA M} (hG : MM.grading = NN.grading)

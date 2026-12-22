@@ -6,64 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching free generators to a row-finite twisted module along cycles
 
-Let `m` be a row-finite twisting cocycle on a graded set of generators `(P, ind)`, with free
-differential graded left module `K_m = P →₀ A` (`TauCeti.RowFiniteTwistingCocycle`). Given a
-further graded set `(Q, indQ)` and, for each `q : Q`, a cycle `a q` of `K_m` of total degree
-`1 - indQ q`, one obtains a new free module on `P ⊕ Q` by **attaching a free generator `e_q` with
-differential `a q`**. Its rows are those of `m` on `P` and `a q` on `e_q`
-(`TauCeti.RowFiniteTwistingCocycle.attach`); the Maurer–Cartan equation for the new rows is
-exactly the cycle condition `D (a q) = 0`
-(`TauCeti.mapRange_eq_sum_iff_rowFiniteTwistedDifferential_eq_zero`). This is the algebraic
-cell attachment by which semi-free modules are built: a CW complex is built by attaching cells
-along their boundary spheres, and Brown's twisted tensor product, the semi-free resolution of the
-ground ring over the chains on a loop space, is built by attaching one free generator per cell
-along a cycle representing its attaching map. The finite coefficients of `a q` are the row of the
-new generator in the resulting twisting cocycle.
+Let $`m` be a row-finite twisting cocycle on a graded set of generators $`(P, \operatorname{ind})`,
+with free differential graded left module $`K_m = P \to_0 A`
+({name}`TauCeti.RowFiniteTwistingCocycle`). Given a further graded set $`(Q, \operatorname{indQ})`
+and, for each $`q : Q`, a cycle $`a(q)` of $`K_m` of total degree $`1 - \operatorname{indQ}(q)`, one
+obtains a new free module on $`P \oplus Q` by *attaching a free generator $`e_q` with differential
+$`a(q)`*. Its rows are those of $`m` on $`P` and $`a(q)` on $`e_q`
+({forward}`TauCeti.RowFiniteTwistingCocycle.attach`); the Maurer–Cartan equation for the new rows is
+exactly the cycle condition $`D(a(q)) = 0`
+({name}`TauCeti.mapRange_eq_sum_iff_rowFiniteTwistedDifferential_eq_zero`). This is the algebraic
+cell attachment by which semi-free modules are built: a CW complex is built by attaching cells along
+their boundary spheres, and Brown's twisted tensor product, the semi-free resolution of the ground
+ring over the chains on a loop space, is built by attaching one free generator per cell along a
+cycle representing its attaching map. The finite coefficients of $`a(q)` are the row of the new
+generator in the resulting twisting cocycle.
 
-Writing a vector of the new module as `sumElim f g`, with `f : P →₀ A` on the old generators and
-`g : Q →₀ A` on the new ones, the new differential is upper triangular
-(`TauCeti.RowFiniteTwistingCocycle.attach_differential_sumElim`):
+Writing a vector of the new module as $`\operatorname{sumElim}(f, g)`, with $`f : P \to_0 A` on the
+old generators and $`g : Q \to_0 A` on the new ones, the new differential is upper triangular
+({forward}`TauCeti.RowFiniteTwistingCocycle.attach_differential_sumElim`):
 
-`D (sumElim f g) = sumElim (D_m f + a(g)) (d g)`,
+$`D(\operatorname{sumElim}(f, g)) = \operatorname{sumElim}(D_m(f) + a(g), d(g))`,
 
-where `a(g)` is the signed substitution `TauCeti.rowFiniteSignedMap` of the rows `a` and `d g` is
-the coefficient differential. So `K_m` is a differential submodule, through relabelling along
-`Sum.inl` (`TauCeti.RowFiniteTwistingCocycle.attach_differential_mapDomain_inl`), and the
+where $`a(g)` is the signed substitution {name}`TauCeti.rowFiniteSignedMap` of the rows $`a` and
+$`d(g)` is the coefficient differential. So $`K_m` is a differential submodule, through relabelling
+along {name}`Sum.inl`
+({forward}`TauCeti.RowFiniteTwistingCocycle.attach_differential_mapDomain_inl`), and the
 differential induced on the coefficients of the new generators is the coefficient differential
-alone, that of the free module on `Q` with zero rows. Relabelling along any map compatible
-with the rows commutes with the twisted differentials
-(`TauCeti.rowFiniteTwistedDifferential_mapDomain`).
+alone, that of the free module on $`Q` with zero rows. Relabelling along any map compatible with the
+rows commutes with the twisted differentials
+({name}`TauCeti.rowFiniteTwistedDifferential_mapDomain`).
 
 Maps out of the attached module are built one cell at a time
-(`TauCeti.RowFiniteTwistingCocycle.forall_linearCombination_attach_differential_iff`): given a map
-`g` out of `K_m` to a differential graded left module commuting with the differentials, it
-extends by sending `e_q` to `c q` exactly when `d (c q) = g (a q)`, that is, when `c q` bounds
-the image of the attaching cycle. Attaching along rows that only involve generators of strictly
-smaller index preserves one-sidedness
-(`TauCeti.RowFiniteTwistingCocycle.attach_m_eq_zero_of_le`), which is what makes the index
+({forward}`TauCeti.RowFiniteTwistingCocycle.forall_linearCombination_attach_differential_iff`):
+given a map $`g` out of $`K_m` to a differential graded left module commuting with the
+differentials, it extends by sending $`e_q` to $`c(q)` exactly when $`d(c(q)) = g(a(q))`, that is,
+when $`c(q)` bounds the image of the attaching cycle. Attaching along rows that only involve
+generators of strictly smaller index preserves one-sidedness
+({forward}`TauCeti.RowFiniteTwistingCocycle.attach_m_eq_zero_of_le`), which is what makes the index
 filtration of an iterated attachment a filtration by subcomplexes.
 
 The attached module sits in a sequence
 
-`0 → K_m → K_{attach} → K_0(Q) → 0`
+$`0 \to K_m \to K_{attach} \to K_0(Q) \to 0`
 
-of differential graded left modules, where `K_0(Q)` is the free module on the new generators with
+of differential graded left modules, where $`K_0(Q)` is the free module on the new generators with
 the zero cocycle, carrying the coefficient differential alone. The inclusion
-(`TauCeti.RowFiniteTwistingCocycle.attachInclusion`) and the projection onto the new coordinates
-(`TauCeti.RowFiniteTwistingCocycle.attachProjection`) are continuation cocycles, hence chain maps;
-the inclusion is injective, its image is the kernel of the projection
-(`TauCeti.RowFiniteTwistingCocycle.exact_linearCombination_attachInclusion_attachProjection`), and
-the projection is onto. So the quotient by the old generators is a direct sum of shifted copies of
-the algebra, one for each new generator, as for the relative chains of a CW pair.
+({forward}`TauCeti.RowFiniteTwistingCocycle.attachInclusion`) and the projection onto the new
+coordinates ({forward}`TauCeti.RowFiniteTwistingCocycle.attachProjection`) are continuation
+cocycles, hence chain maps; the inclusion is injective, its image is the kernel of the projection
+({forward}`TauCeti.RowFiniteTwistingCocycle.exact_linearCombination_attachInclusion_attachProjection`),
+and the projection is onto. So the quotient by the old generators is a direct sum of shifted copies
+of the algebra, one for each new generator, as for the relative chains of a CW pair.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational Homotopy Theory*, Graduate Texts in Mathematics
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational Homotopy Theory_, Graduate Texts in Mathematics
   205, Springer, 2001, Section 6 (semifree modules).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4.
@@ -97,10 +102,11 @@ private theorem attachRows_mem_graded (ha : ∀ q y, a q y ∈ 𝒜 (ind y - ind
   · rw [mapDomain_of_notMem_range _ _ (by simp)]
     exact zero_mem _
 
-/-- **Attaching free generators along cycles.** The generators `Q` are attached to the free
-module of `m`, the generator `q` of index `indQ q` with differential the cycle `a q` of total
-degree `1 - indQ q`. The rows of the old generators are unchanged, and those of the new
-generators are the attaching cycles, both relabelled along `Sum.inl`. -/
+/-- *Attaching free generators along cycles.* The generators {lean}`Q` are attached to the free
+module of {name}`m`, the generator $`q` of index $`\operatorname{indQ}(q)` with differential the
+cycle $`a(q)` of total degree $`1 - \operatorname{indQ}(q)`. The rows of the old generators are
+unchanged, and those of the new generators are the attaching cycles, both relabelled along
+{name}`Sum.inl`. -/
 noncomputable def attach (ha : ∀ q y, a q y ∈ 𝒜 (ind y - indQ q + 1))
     (hca : ∀ q, rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) m.m (a q) = 0) :
     RowFiniteTwistingCocycle 𝒜 d (P ⊕ Q) (Sum.elim ind indQ) where
@@ -117,7 +123,7 @@ noncomputable def attach (ha : ∀ q y, a q y ∈ 𝒜 (ind y - indQ q + 1))
 variable {a} (ha : ∀ q y, a q y ∈ 𝒜 (ind y - indQ q + 1))
   (hca : ∀ q, rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) m.m (a q) = 0)
 
-/-- The row of an old generator is its row in `m`. -/
+/-- The row of an old generator is its row in {name}`m`. -/
 @[simp]
 theorem attach_m_inl (x : P) :
     (m.attach a ha hca).m (Sum.inl x) = mapDomain Sum.inl (m.m x) :=
@@ -129,8 +135,8 @@ theorem attach_m_inr (q : Q) :
     (m.attach a ha hca).m (Sum.inr q) = mapDomain Sum.inl (a q) :=
   (rfl)
 
-/-- The free module of `m` is a differential submodule of the attached module: relabelling along
-`Sum.inl` commutes with the differentials. -/
+/-- The free module of {name}`m` is a differential submodule of the attached module: relabelling
+along {name}`Sum.inl` commutes with the differentials. -/
 @[simp]
 theorem attach_differential_mapDomain_inl (f : P →₀ A) :
     rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) (m.attach a ha hca).m (mapDomain Sum.inl f) =
@@ -154,10 +160,10 @@ theorem attach_differential_mapDomain_inr (g : Q →₀ A) :
       rowFiniteSignedMap_apply, sum_single_index (by simp), mapDomain_smul]
     simp
 
-/-- **The differential of the attached module is upper triangular.** On a vector with
-coefficients `f` on the old generators and `g` on the new ones, it is the old differential of `f`
-plus the signed substitution of the attaching cycles into `g`, on the old generators, and the
-coefficient differential of `g` on the new ones. -/
+/-- *The differential of the attached module is upper triangular.* On a vector with coefficients
+{lean}`f` on the old generators and {lean}`g` on the new ones, it is the old differential of
+{lean}`f` plus the signed substitution of the attaching cycles into {lean}`g`, on the old
+generators, and the coefficient differential of {lean}`g` on the new ones. -/
 theorem attach_differential_sumElim (f : P →₀ A) (g : Q →₀ A) :
     rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) (m.attach a ha hca).m (sumElim f g) =
       sumElim (rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) m.m f +
@@ -173,7 +179,7 @@ theorem attach_differential_single_inr_one (hA : IsDGAlgebra 𝒜 d) (q : Q) :
       mapDomain Sum.inl (a q) :=
   (m.attach a ha hca).differential_single_one hA (Sum.inr q)
 
-/-- **Attaching preserves one-sidedness**: if the rows of `m` strictly lower indices and every
+/-- *Attaching preserves one-sidedness*: if the rows of {name}`m` strictly lower indices and every
 attaching cycle only involves generators of index strictly below that of the new generator, then
 the rows of the attached cocycle strictly lower indices. -/
 theorem attach_m_eq_zero_of_le (hm : ∀ x y, ind x ≤ ind y → m.m x y = 0)
@@ -206,7 +212,7 @@ section Exact
 variable (hA : IsDGAlgebra 𝒜 d)
 
 /-- The inclusion of the old free module into the attached one, as a continuation cocycle: the
-relabelling along `Sum.inl` (`TauCeti.RowFiniteContinuationCocycle.ofMapDomain`). -/
+relabelling along {name}`Sum.inl` ({name}`TauCeti.RowFiniteContinuationCocycle.ofMapDomain`). -/
 noncomputable def attachInclusion : RowFiniteContinuationCocycle m (m.attach a ha hca) :=
   .ofMapDomain Sum.inl (fun _ ↦ rfl) (m.attach_m_inl ha hca) hA
 
@@ -215,13 +221,15 @@ theorem attachInclusion_ν (x : P) :
     (m.attachInclusion ha hca hA).ν x = single (Sum.inl x) 1 :=
   RowFiniteContinuationCocycle.ofMapDomain_ν _ _ _ _ x
 
-/-- The inclusion of the old free module is `Finsupp.mapDomain Sum.inl`. -/
+/-- The inclusion of the old free module is
+{lean}`(Finsupp.mapDomain Sum.inl : (P →₀ A) → (P ⊕ Q →₀ A))`. -/
 @[simp]
 theorem linearCombination_attachInclusion (v : P →₀ A) :
     linearCombination A (m.attachInclusion ha hca hA).ν v = mapDomain Sum.inl v :=
   RowFiniteContinuationCocycle.linearCombination_ofMapDomain_ν _ _ _ _ v
 
-/-- The inclusion of the old free module is `Finsupp.mapDomain Sum.inl`, as a function. -/
+/-- The inclusion of the old free module is
+{lean}`(Finsupp.mapDomain Sum.inl : (P →₀ A) → (P ⊕ Q →₀ A))`, as a function. -/
 theorem coe_linearCombination_attachInclusion :
     ⇑(linearCombination A (m.attachInclusion ha hca hA).ν) = mapDomain Sum.inl :=
   funext (m.linearCombination_attachInclusion ha hca hA)
@@ -280,7 +288,7 @@ theorem linearCombination_attachInclusion_injective :
   rw [coe_linearCombination_attachInclusion]
   exact mapDomain_injective Sum.inl_injective
 
-/-- **Exactness of the attachment sequence.** A vector of the attached free module comes from the
+/-- *Exactness of the attachment sequence.* A vector of the attached free module comes from the
 old free module exactly when the projection onto the new generators kills it. -/
 theorem exact_linearCombination_attachInclusion_attachProjection :
     Function.Exact (linearCombination A (m.attachInclusion ha hca hA).ν)
@@ -302,10 +310,10 @@ variable {M : Type uM} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower
   {ℳ : ℤ → Submodule R M} [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition ℳ]
   {dM : M →ₗ[R] M} {h : IsDGAlgebra 𝒜 d}
 
-/-- **Extending maps over attached generators.** An `A`-linear map out of the attached module,
-given by the images `g` of the old generators and `c` of the new ones, commutes with the
-differentials exactly when the map given by `g` does on the old module and each `c q` bounds the
-image `g (a q)` of its attaching cycle. -/
+/-- *Extending maps over attached generators.* An {lean}`A`-linear map out of the attached module,
+given by the images {lean}`g` of the old generators and {lean}`c` of the new ones, commutes with the
+differentials exactly when the map given by {lean}`g` does on the old module and each $`c(q)` bounds
+the image $`g(a(q))` of its attaching cycle. -/
 theorem forall_linearCombination_attach_differential_iff (hM : IsDGLeftModule h ℳ dM)
     (g : P → M) (c : Q → M) :
     (∀ f, linearCombination A (Sum.elim g c)

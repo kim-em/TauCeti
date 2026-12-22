@@ -9,20 +9,23 @@ public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Poincare.Basic
 
+set_option doc.verso true
+
 /-!
 # The signed Poincaré polynomial of a linear resolution
 
-If `M` has a linear graded projective resolution and `N` is concentrated in internal degree
-zero, then `Extⁿ(M,N{j})` vanishes unless `j = n`. Its target-shift graded dimension is therefore
-the single monomial `dim Extⁿ(M,N{n}) q⁻ⁿ`.
+If $`M` has a linear graded projective resolution and $`N` is concentrated in internal degree zero,
+then $`\operatorname{Ext}^n(M, N\{j\})` vanishes unless $`j = n`. Its target-shift graded dimension
+is therefore the single monomial $`\dim \operatorname{Ext}^n(M, N\{n\})\, q^{-n}`.
 
-For an Euler-admissible pair and any uniform cohomological vanishing bound `b`, this gives
-`χ_q(M,N) = ∑ n < b, (-1)ⁿ dim Extⁿ(M,N{n}) q⁻ⁿ`. Equivalently, applying
-`LaurentPolynomial.invert` to `χ_q` evaluates the diagonal Ext Poincaré polynomial
-`TauCeti.diagonalExtPoincarePolynomial`, `∑ n < b, dim Extⁿ(M,N{n}) tⁿ`, at `t = -q`.
-This identifies the polynomial substitution and involution used to compare graded Cartan and
-Poincaré matrices. Finiteness and eventual vanishing are explicit hypotheses; a linear resolution
-alone does not imply them.
+For an Euler-admissible pair and any uniform cohomological vanishing bound $`b`, this gives
+$`\chi_q(M, N) = \sum_{n < b} (-1)^n \dim \operatorname{Ext}^n(M, N\{n\})\, q^{-n}`. Equivalently,
+applying {name}`LaurentPolynomial.invert` to $`\chi_q` evaluates the diagonal Ext Poincaré
+polynomial {name}`TauCeti.diagonalExtPoincarePolynomial`,
+$`\sum_{n < b} \dim \operatorname{Ext}^n(M, N\{n\})\, t^n`, at $`t = -q`. This identifies the
+polynomial substitution and involution used to compare graded Cartan and Poincaré matrices.
+Finiteness and eventual vanishing are explicit hypotheses; a linear resolution alone does not imply
+them.
 
 The statements include cohomological degree zero and do not require a nonnegative algebra
 grading, semisimplicity, or finite-dimensionality of the algebra.
@@ -73,8 +76,8 @@ theorem IsLinear.gradedExtDimension_eq (n : ℕ)
       ((GradedModuleCat.shiftPowIso 𝒜 n).app N) n).finrank_eq,
     GradedModuleCat.shiftFunctor_obj]
 
-/-- For a linear resolution and a degree-zero target, the q-Euler value is the finite
-signed diagonal Ext polynomial in `q⁻¹`. Any uniform cohomological vanishing bound may be used. -/
+/-- For a linear resolution and a degree-zero target, the q-Euler value is the finite signed
+diagonal Ext polynomial in $`q^{-1}`. Any uniform cohomological vanishing bound may be used. -/
 theorem IsLinear.gradedExtEuler_eq_sum
     (h : IsGradedEulerAdmissible.{w} k (GradedModuleCat.shift 𝒜) M N) {b : ℕ}
     (hb : IsGradedExtBoundedBy.{w} (GradedModuleCat.shift 𝒜) M N b) :
@@ -92,7 +95,7 @@ theorem IsLinear.gradedExtEuler_eq_sum
         hr.gradedExtDimension_eq hN]
   exact heq b
 
-/-- The coefficient of `q⁻ⁿ` in the q-Euler value is the signed dimension of diagonal Ext.
+/-- The coefficient of $`q^{-n}` in the q-Euler value is the signed dimension of diagonal Ext.
 No choice of truncation bound occurs in this coefficient formula. -/
 theorem IsLinear.coeff_gradedExtEuler_neg_natCast
     (h : IsGradedEulerAdmissible.{w} k (GradedModuleCat.shift 𝒜) M N) (n : ℕ) :
@@ -112,7 +115,7 @@ theorem IsLinear.coeff_gradedExtEuler_neg_natCast
     exact (hn (Finset.mem_range.mpr (by omega))).elim
 
 /-- Inverting the q-Euler value of a linearly resolved module against a degree-zero target
-is evaluation of the diagonal Ext Poincaré polynomial at `-q`. -/
+is evaluation of the diagonal Ext Poincaré polynomial at $`-q`. -/
 theorem IsLinear.invert_gradedExtEuler_eq_eval₂
     (h : IsGradedEulerAdmissible.{w} k (GradedModuleCat.shift 𝒜) M N) {b : ℕ}
     (hb : IsGradedExtBoundedBy.{w} (GradedModuleCat.shift 𝒜) M N b) :

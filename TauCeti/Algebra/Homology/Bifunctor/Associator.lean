@@ -6,19 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.BifunctorAssociator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the totalized bifunctor associator
 
-The associator `HomologicalComplex.mapBifunctorAssociator` on totalized triple complexes is
+The associator {name}`HomologicalComplex.mapBifunctorAssociator` on totalized triple complexes is
 natural in all three inputs. This comparison is needed to identify composition of the totalized
 tensor functors in the graded bimodule action.
 
-On the way, `mapBifunctor₁₂.ι_mapBifunctorMap` and `mapBifunctor₂₃.ι_mapBifunctorMap` compute
-the maps of totalized triple complexes induced by three morphisms of complexes on each summand.
+On the way,
+{forward (full := TauCeti.HomologicalComplex.mapBifunctor₁₂.ι_mapBifunctorMap)}`mapBifunctor₁₂.ι_mapBifunctorMap`
+and
+{forward (full := TauCeti.HomologicalComplex.mapBifunctor₂₃.ι_mapBifunctorMap)}`mapBifunctor₂₃.ι_mapBifunctorMap`
+compute the maps of totalized triple complexes induced by three morphisms of complexes on each
+summand.
 
-This extends Joël Riou's construction in `Mathlib.Algebra.Homology.BifunctorAssociator`,
-using `HomologicalComplex.mapBifunctorAssociator` and its summand-inclusion equations.
+This extends Joël Riou's construction in {module}`Mathlib.Algebra.Homology.BifunctorAssociator`,
+using {name}`HomologicalComplex.mapBifunctorAssociator` and its summand-inclusion equations.
 -/
 
 public section
@@ -58,8 +65,9 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
   [HasMapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄]
   [HasMapBifunctor L₁ (mapBifunctor L₂ L₃ G₂₃ c₂₃) F c₄]
 
-/-- The map on totalized triple complexes induced by `f₁`, `f₂` and `f₃`, restricted to the
-summand of `mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄` indexed by `(p, q, r)`. -/
+/-- The map on totalized triple complexes induced by {lean}`f₁`, {lean}`f₂` and {lean}`f₃`,
+restricted to the summand of {lean}`mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄` indexed by
+$`(p, q, r)`. -/
 @[reassoc (attr := simp)]
 theorem mapBifunctor₁₂.ι_mapBifunctorMap (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂) (f₃ : K₃ ⟶ L₃)
     (p : ι₁) (q : ι₂) (r : ι₃) (j : ι₄)
@@ -77,8 +85,9 @@ theorem mapBifunctor₁₂.ι_mapBifunctorMap (f₁ : K₁ ⟶ L₁) (f₂ : K�
   simp
 
 omit [DecidableEq ι₁₂] in
-/-- The map on totalized triple complexes induced by `f₁`, `f₂` and `f₃`, restricted to the
-summand of `mapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄` indexed by `(p, q, r)`. -/
+/-- The map on totalized triple complexes induced by {lean}`f₁`, {lean}`f₂` and {lean}`f₃`,
+restricted to the summand of {lean}`mapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄` indexed by
+$`(p, q, r)`. -/
 @[reassoc (attr := simp)]
 theorem mapBifunctor₂₃.ι_mapBifunctorMap (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂) (f₃ : K₃ ⟶ L₃)
     (p : ι₁) (q : ι₂) (r : ι₃) (j : ι₄)

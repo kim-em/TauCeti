@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.Restrict
 public import TauCeti.Algebra.Homology.SpectralInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral invariants of action-filtered twisted complexes
 
-Let `m` be a twisting cocycle on a finite set `P` of generators with coefficients in a DG module
-`M`, and let `act : P → ℝ` be an action on the generators. A chain of total degree `n` of the
-twisted complex `M ⊗ ⟨P⟩` is a family of coefficients indexed by `P`. The chains supported on
-the generator `x` form a submodule (`TauCeti.TwistingCocycle.generatorSubmodule`), and the
-chains supported on the generators of action `< a` are their action filtration
-`TauCeti.actionFiltration` (`TauCeti.TwistingCocycle.mem_actionFiltration_generatorSubmodule_iff`).
-The induced filtration of the homology
-(`TauCeti.TwistingCocycle.actionHomologyFiltration`) consists of the classes represented by a
-cycle supported on the generators of action `< a`, and the spectral invariant
-`ρ(σ) = TauCeti.spectralInvariant (m.actionHomologyFiltration hM act n) σ` of a class `σ` is the
-infimum of the levels `a` at which it is so represented. For the Floer complex of a Hamiltonian
-with DG coefficients, the generators are the periodic orbits with their actions, and these are
-the spectral invariants of Floer homology with DG coefficients.
+Let $`m` be a twisting cocycle on a finite set $`P` of generators with coefficients in a DG module
+$`M`, and let $`\operatorname{act} \colon P \to \mathbb{R}` be an action on the generators. A chain
+of total degree $`n` of the twisted complex $`M \otimes \langle P\rangle` is a family of
+coefficients indexed by $`P`. The chains supported on the generator $`x` form a submodule
+({forward}`TauCeti.TwistingCocycle.generatorSubmodule`), and the chains supported on the generators
+of action $`< a` are their action filtration {name}`TauCeti.actionFiltration`
+({forward}`TauCeti.TwistingCocycle.mem_actionFiltration_generatorSubmodule_iff`). The induced
+filtration of the homology ({forward}`TauCeti.TwistingCocycle.actionHomologyFiltration`) consists of
+the classes represented by a cycle supported on the generators of action $`< a`, and the spectral
+invariant
+$`\rho(\sigma) = \operatorname{spectralInvariant}(\operatorname{actionHomologyFiltration}(m, \mathit{hM}, \operatorname{act}, n), \sigma)`
+of a class $`\sigma` is the infimum of the levels $`a` at which it is so represented. For the Floer
+complex of a Hamiltonian with DG coefficients, the generators are the periodic orbits with their
+actions, and these are the spectral invariants of Floer homology with DG coefficients.
 
-* **Sublevel complexes.** If the twisted differential does not raise the action, `m x y = 0`
-  whenever `act x < act y`, the generators of action `< a` span a subcomplex, and the classes of
-  level `a` are the image of its homology
-  (`TauCeti.TwistingCocycle.actionHomologyFiltration_eq_range_homologyMap`). So
-  `ρ(σ) = inf {a | σ ∈ im (H(m|_{act < a}) → H(m))}`.
-* **Continuation maps.** A continuation cocycle `ν` which raises the action by at most `δ`,
-  `ν x y = 0` whenever `actP x + δ < actQ y`, carries the chains of level `a` to chains of level
-  `a + δ` (`TauCeti.ContinuationCocycle.map_actionFiltration_generatorSubmodule_le`), so its
-  continuation map carries the classes of level `a` to classes of level `a + δ`
-  (`TauCeti.ContinuationCocycle.map_actionHomologyFiltration_le`) and raises spectral invariants
-  by at most `δ`
-  (`TauCeti.ContinuationCocycle.spectralInvariant_homologyMap_continuationHom_le`). For `δ = 0`
-  it preserves the level of each class
-  (`TauCeti.ContinuationCocycle.map_actionHomologyFiltration_le_of_nonincreasing`) and spectral
-  invariants do not increase along it.
-* **Spectrality.** The spectral invariant of every nonzero class is the action of a generator
-  (`TauCeti.TwistingCocycle.exists_spectralInvariant_actionHomologyFiltration_eq`). In particular
-  it is finite.
+* *Sublevel complexes.* If the twisted differential does not raise the action, $`m(x, y) = 0`
+  whenever $`\operatorname{act}(x) < \operatorname{act}(y)`, the generators of action $`< a` span a
+  subcomplex, and the classes of level $`a` are the image of its homology
+  ({forward}`TauCeti.TwistingCocycle.actionHomologyFiltration_eq_range_homologyMap`). So
+  $`\rho(\sigma) = \inf \{a \mid \sigma \in \operatorname{im}(H(m|_{\operatorname{act} < a}) \to H(m))\}`.
+* *Continuation maps.* A continuation cocycle $`\nu` which raises the action by at most $`\delta`,
+  $`\nu x y = 0` whenever $`\operatorname{actP}(x) + \delta < \operatorname{actQ}(y)`, carries the
+  chains of level $`a` to chains of level $`a + \delta`
+  ({forward}`TauCeti.ContinuationCocycle.map_actionFiltration_generatorSubmodule_le`), so its
+  continuation map carries the classes of level $`a` to classes of level $`a + \delta`
+  ({forward}`TauCeti.ContinuationCocycle.map_actionHomologyFiltration_le`) and raises spectral
+  invariants by at most $`\delta`
+  ({forward}`TauCeti.ContinuationCocycle.spectralInvariant_homologyMap_continuationHom_le`). For
+  $`\delta = 0` it preserves the level of each class
+  ({forward}`TauCeti.ContinuationCocycle.map_actionHomologyFiltration_le_of_nonincreasing`) and
+  spectral invariants do not increase along it.
+* *Spectrality.* The spectral invariant of every nonzero class is the action of a generator
+  ({forward}`TauCeti.TwistingCocycle.exists_spectralInvariant_actionHomologyFiltration_eq`). In
+  particular it is finite.
 
 The last two statements hold for any action, whether or not the twisted differential lowers it:
 they concern the classes represented by cycles supported below each level. The differential
@@ -50,24 +55,26 @@ condition is what identifies these classes with the homology of the sublevel sub
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.generatorSubmodule`: the chains of the twisted complex supported on one
-  generator.
-* `TauCeti.TwistingCocycle.actionHomologyFiltration`: the action filtration of the homology of
-  the twisted complex.
+* {forward}`TauCeti.TwistingCocycle.generatorSubmodule`: the chains of the twisted complex supported
+  on one generator.
+* {forward}`TauCeti.TwistingCocycle.actionHomologyFiltration`: the action filtration of the homology
+  of the twisted complex.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.actionHomologyFiltration_eq_range_homologyMap`: the classes of level `a`
-  come from the subcomplex of the generators of action `< a`.
-* `TauCeti.ContinuationCocycle.spectralInvariant_homologyMap_continuationHom_le`: continuation maps
-  raising the action by at most `δ` raise spectral invariants by at most `δ`.
-* `TauCeti.TwistingCocycle.exists_spectralInvariant_actionHomologyFiltration_eq`: spectrality.
+* {forward}`TauCeti.TwistingCocycle.actionHomologyFiltration_eq_range_homologyMap`: the classes of
+  level $`a` come from the subcomplex of the generators of action $`< a`.
+* {forward}`TauCeti.ContinuationCocycle.spectralInvariant_homologyMap_continuationHom_le`:
+  continuation maps raising the action by at most $`\delta` raise spectral invariants by at most
+  $`\delta`.
+* {forward}`TauCeti.TwistingCocycle.exists_spectralInvariant_actionHomologyFiltration_eq`:
+  spectrality.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.1, Proposition 5.8.
-* M. Usher, *Spectral numbers in Floer theories*, Compositio Math. 144 (2008), 1581–1592.
+* M. Usher, _Spectral numbers in Floer theories_, Compositio Math. 144 (2008), 1581–1592.
 -/
 
 public section
@@ -93,8 +100,9 @@ variable (m : TwistingCocycle 𝒜 d P ind)
 
 /-! ### Chains supported on generators -/
 
-/-- The chains of total degree `n` of the twisted complex `M ⊗ ⟨P⟩` **supported on the generator
-`x`**: those whose coefficient vanishes at every other generator. -/
+/-- The chains of total degree {lean}`n` of the twisted complex $`M \otimes \langle P\rangle`
+*supported on the generator {lean}`x`*: those whose coefficient vanishes at every other generator.
+-/
 noncomputable def generatorSubmodule (n : ℤ) (x : P) :
     Submodule R ((m.twistedCochainComplex dM hM).X n) :=
   (Submodule.pi {x}ᶜ fun _ ↦ ⊥).comap ((twistedTotalGrading ℳ ind n).subtype ∘ₗ
@@ -102,7 +110,7 @@ noncomputable def generatorSubmodule (n : ℤ) (x : P) :
 
 variable {m hM}
 
-/-- A chain is supported on the generator `x` exactly when its coefficients at the other
+/-- A chain is supported on the generator {lean}`x` exactly when its coefficients at the other
 generators vanish. -/
 @[simp]
 theorem mem_generatorSubmodule_iff {n : ℤ} {x : P} {f : (m.twistedCochainComplex dM hM).X n} :
@@ -111,8 +119,8 @@ theorem mem_generatorSubmodule_iff {n : ℤ} {x : P} {f : (m.twistedCochainCompl
   simp [generatorSubmodule, Submodule.mem_pi]
 
 variable (m hM) in
-/-- **Every chain is the sum of its components at the generators**: a family of chains, the one
-at `x` supported on `x` and vanishing when the coefficient of the chain at `x` vanishes. -/
+/-- *Every chain is the sum of its components at the generators*: a family of chains, the one
+at $`x` supported on $`x` and vanishing when the coefficient of the chain at $`x` vanishes. -/
 theorem exists_sum_generatorSubmodule (n : ℤ) (f : (m.twistedCochainComplex dM hM).X n) :
     ∃ g : P → (m.twistedCochainComplex dM hM).X n, (∀ x, g x ∈ m.generatorSubmodule hM n x) ∧
       (∀ x, (twistedCochainComplexXEquiv m.mem_graded m.twisting hM n f : P → M) x = 0 →
@@ -134,8 +142,8 @@ theorem exists_sum_generatorSubmodule (n : ℤ) (f : (m.twistedCochainComplex dM
   · simp only [map_sum, LinearEquiv.apply_symm_apply, Submodule.coe_sum]
     exact (Finset.univ_sum_single (e f : P → M)).symm
 
-/-- **The chains of level `a` of the action filtration** are those supported on the generators of
-action `< a`: their coefficients vanish at the generators of action `≥ a`. -/
+/-- *The chains of level {lean}`a` of the action filtration* are those supported on the generators
+of action $`< a`: their coefficients vanish at the generators of action $`\ge a`. -/
 theorem mem_actionFiltration_generatorSubmodule_iff {act : P → ℝ} {n : ℤ} {a : ℝ}
     {f : (m.twistedCochainComplex dM hM).X n} :
     f ∈ actionFiltration (m.generatorSubmodule hM n) act a ↔
@@ -167,8 +175,8 @@ theorem iSup_generatorSubmodule_eq_top (n : ℤ) : ⨆ x, m.generatorSubmodule h
 /-! ### The action filtration of the homology -/
 
 variable (m hM) in
-/-- The **action filtration of the homology** of the twisted complex: the classes of degree `n`
-represented by a cycle supported on the generators of action `< a`. -/
+/-- The *action filtration of the homology* of the twisted complex: the classes of degree {lean}`n`
+represented by a cycle supported on the generators of action $`< a`. -/
 noncomputable def actionHomologyFiltration (act : P → ℝ) (n : ℤ) (a : ℝ) :
     Submodule R ((m.twistedCochainComplex dM hM).homology n) :=
   (m.twistedCochainComplex dM hM).moduleCatHomologyImage n
@@ -182,8 +190,8 @@ theorem actionHomologyFiltration_def {act : P → ℝ} {n : ℤ} {a : ℝ} :
         (actionFiltration (m.generatorSubmodule hM n) act a) := by
   rw [actionHomologyFiltration]
 
-/-- A class lies in the level `a` of the action filtration exactly when it is represented by a
-cycle supported on the generators of action `< a`. -/
+/-- A class lies in the level {lean}`a` of the action filtration exactly when it is represented by a
+cycle supported on the generators of action $`< a`. -/
 theorem mem_actionHomologyFiltration_iff {act : P → ℝ} {n : ℤ} {a : ℝ}
     {σ : (m.twistedCochainComplex dM hM).homology n} :
     σ ∈ m.actionHomologyFiltration hM act n a ↔
@@ -207,7 +215,7 @@ theorem actionHomologyFiltration_eq_top {act : P → ℝ} {n : ℤ} {a : ℝ} (h
   rw [actionHomologyFiltration_def, actionFiltration_eq_iSup _ _ ha,
     iSup_generatorSubmodule_eq_top, HomologicalComplex.moduleCatHomologyImage_top]
 
-/-- **Spectrality.** The spectral invariant of a nonzero class of the twisted complex, for the
+/-- *Spectrality.* The spectral invariant of a nonzero class of the twisted complex, for the
 action filtration, is the action of a generator. -/
 theorem exists_spectralInvariant_actionHomologyFiltration_eq (act : P → ℝ) {n : ℤ}
     {σ : (m.twistedCochainComplex dM hM).homology n} (hσ : σ ≠ 0) :
@@ -222,8 +230,8 @@ section Sublevel
 variable [DecidableEq P] {act : P → ℝ} (hm : ∀ x y, act x < act y → m.m x y = 0)
 include hm
 
-/-- If the twisted differential does not raise the action, the chains of level `a` are the image
-of the subcomplex spanned by the generators of action `< a`. -/
+/-- If the twisted differential does not raise the action, the chains of level {lean}`a` are the
+image of the subcomplex spanned by the generators of action $`< a`. -/
 theorem range_ofRestrict_continuationHom_f (n : ℤ) (a : ℝ) :
     LinearMap.range (((ContinuationCocycle.ofRestrict m h.map_one_eq_zero {x | act x < a}
         (m.m_eq_zero_of_mem_setOf_lt hm)).continuationHom hM).f n).hom =
@@ -244,9 +252,9 @@ theorem range_ofRestrict_continuationHom_f (n : ℤ) (a : ℝ) :
       ContinuationCocycle.continuationMap_toRestrict_apply]
     simpa using hf y y.property
 
-/-- **The action filtration through sublevel subcomplexes.** If the twisted differential does not
-raise the action, the classes of level `a` are the image of the homology of the subcomplex
-spanned by the generators of action `< a`. -/
+/-- *The action filtration through sublevel subcomplexes.* If the twisted differential does not
+raise the action, the classes of level {lean}`a` are the image of the homology of the subcomplex
+spanned by the generators of action $`< a`. -/
 theorem actionHomologyFiltration_eq_range_homologyMap (n : ℤ) (a : ℝ) :
     m.actionHomologyFiltration hM act n a =
       LinearMap.range (HomologicalComplex.homologyMap
@@ -267,9 +275,10 @@ namespace ContinuationCocycle
 variable {mP : TwistingCocycle 𝒜 d P ind} {mQ : TwistingCocycle 𝒜 d Q indQ}
   {actP : P → ℝ} {actQ : Q → ℝ} {δ : ℝ}
 
-/-- **The filtration estimate of a continuation map.** A continuation cocycle which raises the
-action by at most `δ`, `ν x y = 0` whenever `actP x + δ < actQ y`, carries the chains supported on
-the generators of action `< a` to chains supported on the generators of action `< a + δ`. -/
+/-- *The filtration estimate of a continuation map.* A continuation cocycle which raises the action
+by at most {lean}`δ`, $`\nu x y = 0` whenever
+$`\operatorname{actP}(x) + \delta < \operatorname{actQ}(y)`, carries the chains supported on the
+generators of action $`< a` to chains supported on the generators of action $`< a + \delta`. -/
 theorem map_actionFiltration_generatorSubmodule_le (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0) (n : ℤ) (a : ℝ) :
     (actionFiltration (mP.generatorSubmodule hM n) actP a).map ((ν.continuationHom hM).f n).hom ≤
@@ -284,9 +293,9 @@ theorem map_actionFiltration_generatorSubmodule_le (ν : ContinuationCocycle mP 
   · rw [hf x hx, smul_zero]
   · rw [hν x y (by linarith [not_le.1 hx]), MulOpposite.op_zero, zero_smul]
 
-/-- A continuation cocycle which raises the action by at most `δ`, `ν x y = 0` whenever
-`actP x + δ < actQ y`, carries the classes of level `a` of the action filtration of the homology to
-classes of level `a + δ`. -/
+/-- A continuation cocycle which raises the action by at most {lean}`δ`, $`\nu x y = 0` whenever
+$`\operatorname{actP}(x) + \delta < \operatorname{actQ}(y)`, carries the classes of level {lean}`a`
+of the action filtration of the homology to classes of level $`a + \delta`. -/
 theorem map_actionHomologyFiltration_le (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0) (n : ℤ) (a : ℝ) :
     (mP.actionHomologyFiltration hM actP n a).map
@@ -295,9 +304,9 @@ theorem map_actionHomologyFiltration_le (ν : ContinuationCocycle mP mQ)
   HomologicalComplex.map_moduleCatHomologyImage_le _
     (ν.map_actionFiltration_generatorSubmodule_le hM hν n a)
 
-/-- A continuation cocycle which does not raise the action, `ν x y = 0` whenever
-`actP x < actQ y`, carries the classes of level `a` of the action filtration of the homology to
-classes of level `a`. -/
+/-- A continuation cocycle which does not raise the action, $`\nu x y = 0` whenever
+$`\operatorname{actP}(x) < \operatorname{actQ}(y)`, carries the classes of level {lean}`a` of the
+action filtration of the homology to classes of level {lean}`a`. -/
 theorem map_actionHomologyFiltration_le_of_nonincreasing (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, actP x < actQ y → ν.ν x y = 0) (n : ℤ) (a : ℝ) :
     (mP.actionHomologyFiltration hM actP n a).map
@@ -306,9 +315,10 @@ theorem map_actionHomologyFiltration_le_of_nonincreasing (ν : ContinuationCocyc
   simpa using ν.map_actionHomologyFiltration_le hM (δ := 0)
     (fun x y hxy ↦ hν x y (by simpa using hxy)) n a
 
-/-- **Continuation maps and spectral invariants.** A continuation cocycle which raises the action
-by at most `δ`, `ν x y = 0` whenever `actP x + δ < actQ y`, raises the spectral invariants of the
-action filtrations by at most `δ`: `ρ(Ψ_ν σ) ≤ ρ(σ) + δ`. -/
+/-- *Continuation maps and spectral invariants.* A continuation cocycle which raises the action by
+at most {lean}`δ`, $`\nu x y = 0` whenever
+$`\operatorname{actP}(x) + \delta < \operatorname{actQ}(y)`, raises the spectral invariants of the
+action filtrations by at most {lean}`δ`: $`\rho(\Psi_{\nu} \sigma) \le \rho(\sigma) + \delta`. -/
 theorem spectralInvariant_homologyMap_continuationHom_le (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, actP x + δ < actQ y → ν.ν x y = 0) {n : ℤ}
     (σ : (mP.twistedCochainComplex dM hM).homology n) :

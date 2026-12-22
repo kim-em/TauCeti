@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Algebra.Bigraded.PowerSeries
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Poincare.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler formal power series of unbounded bigraded Ext
 
-For an internally finite pair `(X, Y)` in a `k`-linear abelian category equipped with a shift
-autoequivalence `e`, `TauCeti.bigradedExtPoincarePowerSeries` packages all dimensions
-`dim_k Extⁿ(X, Y{j})` into a formal power series over `ℤ[q,q⁻¹]`, with no uniform cohomological
-vanishing bound.
+For an internally finite pair $`(X, Y)` in a $`k`-linear abelian category equipped with a shift
+autoequivalence $`e`, {name}`TauCeti.bigradedExtPoincarePowerSeries` packages all dimensions
+$`\dim_k \operatorname{Ext}^n(X, Y\{j\})` into a formal power series over $`\mathbb{Z}[q,q^{-1}]`,
+with no uniform cohomological vanishing bound.
 
-This file identifies the two specializations from `TauCeti.Algebra.Bigraded.PowerSeries` on that
-series:
+This file identifies the two specializations from {module}`TauCeti.Algebra.Bigraded.PowerSeries` on
+that series:
 
-* When negative internal shifts have no Ext and each nonnegative internal shift `(X, Y{a})` is
-  Ext-bounded (with a bound allowed to grow with `a`), the bigraded Poincaré power series satisfies
-  `TauCeti.Bigraded.HasEulerPowerSeries`, and the `a`-th coefficient of its Alexander-graded Euler
-  power series is the ordinary Ext-Euler characteristic `χ(X, Y{a})`.
-* Its Maslov-graded Euler power series has `n`-th coefficient
-  `(-1)ⁿ dim_k (⨁ j, Extⁿ(X, Y{j}))`, specializing on diagonally supported Ext to the signed
-  diagonal Ext formal power series `∑ n, (-1)ⁿ dim_k Extⁿ(X, Y{n}) tⁿ`.
-* When Ext vanishes strictly below the diagonal (`j < n`), equality of the two Euler power series
-  is equivalent to off-diagonal Ext vanishing `Extⁿ(X, Y{j}) = 0` for all `n ≠ j`.
+* When negative internal shifts have no Ext and each nonnegative internal shift $`(X, Y\{a\})` is
+  Ext-bounded (with a bound allowed to grow with $`a`), the bigraded Poincaré power series satisfies
+  {name}`TauCeti.Bigraded.HasEulerPowerSeries`, and the $`a`-th coefficient of its Alexander-graded
+  Euler power series is the ordinary Ext-Euler characteristic $`\chi(X, Y\{a\})`.
+* Its Maslov-graded Euler power series has $`n`-th coefficient
+  $`(-1)^n \dim_k \left(\bigoplus_j \operatorname{Ext}^n(X, Y\{j\})\right)`, specializing on
+  diagonally supported Ext to the signed diagonal Ext formal power series
+  $`\sum_n (-1)^n \dim_k \operatorname{Ext}^n(X, Y\{n\}) t^n`.
+* When Ext vanishes strictly below the diagonal ($`j < n`), equality of the two Euler power series
+  is equivalent to off-diagonal Ext vanishing $`\operatorname{Ext}^n(X, Y\{j\}) = 0` for all
+  $`n \ne j`.
 
 ## Main results
 
-* `TauCeti.hasEulerPowerSeries_bigradedExtPoincarePowerSeries`: slicewise Ext-boundedness in
-  nonnegative internal degrees and vanishing in negative internal degrees supply
-  `Bigraded.HasEulerPowerSeries`.
-* `TauCeti.coeff_eulerPowerSeries_bigradedExtPoincarePowerSeries`: the `a`-th coefficient of the
-  Alexander-graded Euler power series is `extEuler k ha` for `Y{a}`.
-* `TauCeti.maslovEulerPowerSeries_bigradedExtPoincarePowerSeries` and
-  `TauCeti.maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_of_diagonal`: explicit
+* {forward}`TauCeti.hasEulerPowerSeries_bigradedExtPoincarePowerSeries`: slicewise Ext-boundedness
+  in nonnegative internal degrees and vanishing in negative internal degrees supply
+  {name (full := TauCeti.Bigraded.HasEulerPowerSeries)}`Bigraded.HasEulerPowerSeries`.
+* {forward}`TauCeti.coeff_eulerPowerSeries_bigradedExtPoincarePowerSeries`: the $`a`-th coefficient
+  of the Alexander-graded Euler power series is {name}`TauCeti.extEuler` applied to $`k` and the
+  admissibility hypothesis $`ha` for $`Y\{a\}`.
+* {forward}`TauCeti.maslovEulerPowerSeries_bigradedExtPoincarePowerSeries` and
+  {forward}`TauCeti.maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_of_diagonal`: explicit
   formulas for the Maslov-graded Euler power series in general and on diagonal Ext.
-* `TauCeti.eulerPowerSeries_eq_maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_iff`:
+* {forward}`TauCeti.eulerPowerSeries_eq_maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_iff`:
   agreement of the two Euler formal power series detects off-diagonal Ext vanishing without a
   cohomological bound.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Sections 1.2 and 2.11.
 -/
 
@@ -63,9 +69,9 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
   {k : Type t} [Field k] [Linear k C] [HasExt.{w} C]
   {e : C ≌ C} {X Y : C}
 
-/-- If `Extⁿ(X, Y{j})` vanishes for `j < 0` and each nonnegative internal slice `(X, Y{a})` is
-Ext-bounded (with no uniformity required across `a`), then `bigradedExtPoincarePowerSeries`
-satisfies `Bigraded.HasEulerPowerSeries`. -/
+/-- If $`\operatorname{Ext}^n(X, Y\{j\})` vanishes for $`j < 0` and each nonnegative internal slice
+$`(X, Y\{a\})` is Ext-bounded (with no uniformity required across $`a`), then
+{name}`bigradedExtPoincarePowerSeries` satisfies {name}`Bigraded.HasEulerPowerSeries`. -/
 theorem hasEulerPowerSeries_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (hneg : ∀ (n : ℕ) {j : ℤ}, j < 0 → Subsingleton (GradedExt.{w} e X Y n j))
@@ -85,8 +91,8 @@ theorem hasEulerPowerSeries_bigradedExtPoincarePowerSeries
     exact hn (by simp [Module.finrank_zero_of_subsingleton])
 
 /-- Each coefficient of the Alexander-graded Euler formal power series of
-`bigradedExtPoincarePowerSeries` is the ordinary Ext-Euler characteristic `χ(X, Y{a})` of the
-corresponding internal target shift. -/
+{name}`bigradedExtPoincarePowerSeries` is the ordinary Ext-Euler characteristic $`\chi(X, Y\{a\})`
+of the corresponding internal target shift. -/
 theorem coeff_eulerPowerSeries_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (hP : Bigraded.HasEulerPowerSeries (bigradedExtPoincarePowerSeries k e h)) (a : ℕ)
@@ -100,8 +106,8 @@ theorem coeff_eulerPowerSeries_bigradedExtPoincarePowerSeries
     extEuler_eq k ha hN, truncatedExtEuler_def]
   simp only [coeff_coeff_bigradedExtPoincarePowerSeries]
 
-/-- The Maslov-graded Euler formal power series of `bigradedExtPoincarePowerSeries` has `n`-th
-coefficient `(-1)ⁿ dim_k (⨁ j, Extⁿ(X, Y{j}))`. -/
+/-- The Maslov-graded Euler formal power series of {name}`bigradedExtPoincarePowerSeries` has
+$`n`-th coefficient $`(-1)^n \dim_k \left(\bigoplus_j \operatorname{Ext}^n(X, Y\{j\})\right)`. -/
 theorem maslovEulerPowerSeries_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y) :
     Bigraded.maslovEulerPowerSeries (bigradedExtPoincarePowerSeries k e h) =
@@ -109,8 +115,9 @@ theorem maslovEulerPowerSeries_bigradedExtPoincarePowerSeries
   rw [Bigraded.maslovEulerPowerSeries_apply, map_laurentEval_one_bigradedExtPoincarePowerSeries,
     PowerSeries.rescale_mk]
 
-/-- On a diagonally supported Ext Poincaré series, `Bigraded.maslovEulerPowerSeries` specializes to
-the signed formal power series of diagonal Ext dimensions `(-1)ⁿ dim_k Extⁿ(X, Y{n})`. -/
+/-- On a diagonally supported Ext Poincaré series, {name}`Bigraded.maslovEulerPowerSeries`
+specializes to the signed formal power series of diagonal Ext dimensions
+$`(-1)^n \dim_k \operatorname{Ext}^n(X, Y\{n\})`. -/
 theorem maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_of_diagonal
     (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (hdiag : ∀ (n : ℕ) (j : ℤ), (n : ℤ) ≠ j →
@@ -121,9 +128,10 @@ theorem maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_of_diagonal
   rw [Bigraded.maslovEulerPowerSeries_apply,
     map_laurentEval_one_bigradedExtPoincarePowerSeries_of_diagonal h hdiag]
 
-/-- When `Extⁿ(X, Y{j})` vanishes strictly below the diagonal (`j < n`), the Alexander-graded and
-Maslov-graded Euler formal power series of `bigradedExtPoincarePowerSeries` coincide if and only if
-all off-diagonal Ext groups vanish. -/
+/-- When $`\operatorname{Ext}^n(X, Y\{j\})` vanishes strictly below the diagonal ($`j < n`), the
+Alexander-graded and Maslov-graded Euler formal power series of
+{name}`bigradedExtPoincarePowerSeries` coincide if and only if all off-diagonal Ext groups vanish.
+-/
 theorem eulerPowerSeries_eq_maslovEulerPowerSeries_bigradedExtPoincarePowerSeries_iff
     (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (hP : Bigraded.HasEulerPowerSeries (bigradedExtPoincarePowerSeries k e h))

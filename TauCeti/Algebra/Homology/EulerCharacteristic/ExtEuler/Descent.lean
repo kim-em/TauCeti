@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity and descent of the Ext-Euler characteristic
 
 This file proves that the Ext-Euler characteristic is additive along a short exact sequence in
-either variable. The proof cuts the long exact `Ext` sequence off at a common vanishing bound;
-the correction term at a truncation is the rank of the next boundary map, and it vanishes at the
-chosen bound.
+either variable. The proof cuts the long exact $`\operatorname{Ext}` sequence off at a common
+vanishing bound; the correction term at a truncation is the rank of the next boundary map, and it
+vanishes at the chosen bound.
 
-For extension-closed object properties `P` and `Q`, an Euler-admissibility hypothesis on every
-pair in `P × Q` then gives a biadditive pairing between the exact Grothendieck groups of the two
-full subcategories.
+For extension-closed object properties $`P` and $`Q`, an Euler-admissibility hypothesis on every
+pair in $`P \times Q` then gives a biadditive pairing between the exact Grothendieck groups of the
+two full subcategories.
 
 ## Main results
 
-* `TauCeti.extEuler_shortExact₂` and `TauCeti.extEuler_shortExact₁`: additivity in the second
-  and first variables.
-* `TauCeti.extEulerPairing`: descent to a biadditive pairing on the exact `K₀` groups of two
-  extension-closed full subcategories.
-* `TauCeti.extEulerPairing_of_of` and `TauCeti.extEulerPairing_unique`: the computation rule and
-  universal characterization of the descended pairing.
+* {forward}`TauCeti.extEuler_shortExact₂` and {forward}`TauCeti.extEuler_shortExact₁`: additivity in
+  the second and first variables.
+* {forward}`TauCeti.extEulerPairing`: descent to a biadditive pairing on the exact $`K_0` groups of
+  two extension-closed full subcategories.
+* {forward}`TauCeti.extEulerPairing_of_of` and {forward}`TauCeti.extEulerPairing_unique`: the
+  computation rule and universal characterization of the descended pairing.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7, for the long exact
-  `Ext` sequences used in the additivity argument.
+  $`\operatorname{Ext}` sequences used in the additivity argument.
 -/
 
 public section
@@ -226,8 +229,8 @@ private noncomputable def extEulerRightAdditiveInvariant
       (h.isEulerAdmissible X.property S.X₂.property)
       (h.isEulerAdmissible X.property S.X₃.property)
 
-/-- For a fixed object in `P`, the Ext-Euler characteristic descends in the second variable to
-the exact `K₀` of the extension-closed full subcategory on `Q`. -/
+/-- For a fixed object in {lean}`P`, the Ext-Euler characteristic descends in the second variable to
+the exact $`K_0` of the extension-closed full subcategory on {lean}`Q`. -/
 noncomputable def extEulerRight
     (hQ : (ExactStructure.abelian C).IsExtensionClosed Q)
     (h : IsEulerAdmissibleOn.{w} k P Q) (X : P.FullSubcategory) :
@@ -261,9 +264,9 @@ private noncomputable def extEulerBiadditiveInvariant
       (h.isEulerAdmissible S.X₂.property Y.property)
       (h.isEulerAdmissible S.X₃.property Y.property)
 
-/-- **The Ext-Euler pairing on Grothendieck groups.** If `P` and `Q` are extension-closed
-additive object properties and every pair in `P × Q` is Euler-admissible, the object-level
-Ext-Euler characteristic descends to a map additive in both variables on their exact `K₀`
+/-- *The Ext-Euler pairing on Grothendieck groups.* If {lean}`P` and {lean}`Q` are extension-closed
+additive object properties and every pair in $`P \times Q` is Euler-admissible, the object-level
+Ext-Euler characteristic descends to a map additive in both variables on their exact $`K_0`
 groups. The two groups are kept distinct: the pairing need not be symmetric. -/
 noncomputable def extEulerPairing
     (hP : (ExactStructure.abelian C).IsExtensionClosed P)

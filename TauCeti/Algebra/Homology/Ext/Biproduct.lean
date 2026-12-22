@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 
+set_option doc.verso true
+
 /-!
 # Linear biproduct decompositions of Ext
 
-In a linear abelian category, Ext from or to a finite biproduct is the product of the
-corresponding Ext modules. These linear refinements of Mathlib's `Ext.biproductAddEquiv` and
-`Ext.addEquivBiproduct` allow dimension and support calculations summand by summand. They apply
-to any limiting bicone, including one transported through an additive equivalence.
+In a linear abelian category, Ext from or to a finite biproduct is the product of the corresponding
+Ext modules. These linear refinements of Mathlib's
+{name (full := CategoryTheory.Abelian.Ext.biproductAddEquiv)}`Ext.biproductAddEquiv` and
+{name (full := CategoryTheory.Abelian.Ext.addEquivBiproduct)}`Ext.addEquivBiproduct` allow dimension
+and support calculations summand by summand. They apply to any limiting bicone, including one
+transported through an additive equivalence.
 -/
 
 public section
@@ -28,7 +32,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   (R : Type t) [Ring R] [Linear R C] {J : Type*} [Fintype J]
 
 /-- Ext from a finite biproduct is linearly equivalent to the product of Ext from its
-summands. This refines `Ext.biproductAddEquiv`. -/
+summands. This refines {name}`Ext.biproductAddEquiv`. -/
 noncomputable def biproductLinearEquiv {X : J → C} {c : Bicone X}
     (hc : c.IsBilimit) (Y : C) (n : ℕ) :
     Ext.{w} c.pt Y n ≃ₗ[R] ∀ i, Ext.{w} (X i) Y n where
@@ -53,7 +57,7 @@ theorem biproductLinearEquiv_symm_apply {X : J → C} {c : Bicone X}
   (rfl)
 
 /-- Ext to a finite biproduct is linearly equivalent to the product of Ext to its
-summands. This refines `Ext.addEquivBiproduct`. -/
+summands. This refines {name}`Ext.addEquivBiproduct`. -/
 noncomputable def linearEquivBiproduct (X : C) {Y : J → C} {c : Bicone Y}
     (hc : c.IsBilimit) (n : ℕ) :
     Ext.{w} X c.pt n ≃ₗ[R] ∀ i, Ext.{w} X (Y i) n where

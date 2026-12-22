@@ -9,25 +9,28 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.Category
 public import TauCeti.Algebra.Module.GradedModule.DirectSum
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Coproducts of differential graded bimodules
 
-The direct sum of DG `(A, B)`-bimodules has componentwise actions and differential.
+The direct sum of DG $`(A, B)`-bimodules has componentwise actions and differential.
 An element is homogeneous precisely when every coordinate has the same degree. The
 inclusions and the map induced by a family of closed degree-zero bimodule maps make this
-sum a coproduct in `DGBimoduleCat`.
+sum a coproduct in {name}`TauCeti.DGBimoduleCat`.
 
 In particular, countable sums can assemble tensor powers of a DG bimodule without
 replacing their finite-support sum by a product or a completion. No flatness assumptions
 are required for this construction; it does not compute derived tensor products.
 
-The grading reuses `InternalGrading.directSum`, and the underlying module maps are
-Mathlib's `DirectSum.lof`, `DirectSum.lmap`, and `DirectSum.toModule`.
+The grading reuses {name (full := TauCeti.InternalGrading.directSum)}`InternalGrading.directSum`,
+and the underlying module maps are Mathlib's {name}`DirectSum.lof`, {name}`DirectSum.lmap`, and
+{name}`DirectSum.toModule`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1, for DG modules and bimodules.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4, for tensor-length sums.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1, for DG modules and bimodules.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4, for tensor-length sums.
 -/
 
 public section

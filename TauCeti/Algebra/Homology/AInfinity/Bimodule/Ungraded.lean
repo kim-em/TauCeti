@@ -6,115 +6,129 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ungraded `A∞` bimodules: type `AA` bimodules
+# Ungraded $`A_\infty` bimodules: type $`AA` bimodules
 
-Let `(B, dB)` and `(A, dA)` be algebras with linear maps `dB` and `dA`, thought of as ungraded
-differential algebras (`TauCeti.IsUngradedDGAlgebra`). An **ungraded `A∞` bimodule** `_B M_A`,
-left over `B` and right over `A`, is a module `M` with operations
+Let $`(B, \operatorname{dB})` and $`(A, \operatorname{dA})` be algebras with linear maps
+$`\operatorname{dB}` and $`\operatorname{dA}`, thought of as ungraded differential algebras
+({name}`TauCeti.IsUngradedDGAlgebra`). An *ungraded $`A_\infty` bimodule* $`{}_B M_A`, left over
+$`B` and right over $`A`, is a module $`M` with operations
 
-`m_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M`
+$`m_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M`
 
-for all `i, j ≥ 0`, here `act i j`, multilinear in the algebra inputs and linear in the module
-input, satisfying for all `b₁, …, bᵢ`, `m` and `a₁, …, aⱼ` the relation
+for all $`i, j \ge 0`, here $`\operatorname{act}(i, j)`, multilinear in the algebra inputs and
+linear in the module input, satisfying for all $`b_1, \ldots, b_i`, $`m` and $`a_1, \ldots, a_j` the
+relation
 
-`∑ m_{p,1,j-q}(b₁, …, b_p, m_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)`
-`  + ∑_l m_{i,1,j}(…, dB b_l, …) + ∑_l m_{i-1,1,j}(…, b_l b_{l+1}, …)`
-`  + ∑_l m_{i,1,j}(…, dA a_l, …) + ∑_l m_{i,1,j-1}(…, a_l a_{l+1}, …) = 0`
+$`\sum m_{p,1,j-q}(b_1, \ldots, b_p, m_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`
+$`\quad + \sum_l m_{i,1,j}(\ldots, \operatorname{dB}(b_l), \ldots) + \sum_l m_{i-1,1,j}(\ldots, b_l b_{l+1}, \ldots)`
+$`\quad + \sum_l m_{i,1,j}(\ldots, \operatorname{dA}(a_l), \ldots) + \sum_l m_{i,1,j-1}(\ldots, a_l a_{l+1}, \ldots) = 0`
 
-(`TauCeti.UngradedAInfinityBimodule`), the first sum running over `p ≤ i` and `q ≤ j`. Over a
-ring of characteristic two these are the `A∞` relations of a bimodule: every Koszul sign is
-`±1`, hence `1`. They are the type `AA` bimodules of bordered Heegaard Floer homology over `𝔽₂`,
-such as the bimodule `CFAA` of a three-manifold with two parametrized boundary components. The
-generic `A∞` bimodules of Tau Ceti (`TauCeti.AInfinityBimodule`) are `ℤ`-graded with operations of
-degree `1 - i - j`, which an ungraded differential cannot carry; this file is their ungraded
-analogue, whose relations agree with the `A∞` relations in characteristic two. Over DG algebras in
-characteristic two, `TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule` (in
-`TauCeti.Algebra.Homology.AInfinity.Bimodule.ForgetGrading`) forgets the grading of a bimodule.
-Morphisms of ungraded `A∞` bimodules are in
-`TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Ungraded`.
+({forward}`TauCeti.UngradedAInfinityBimodule`), the first sum running over $`p \le i` and
+$`q \le j`. Over a ring of characteristic two these are the $`A_\infty` relations of a bimodule:
+every Koszul sign is $`\pm1`, hence $`1`. They are the type $`AA` bimodules of bordered Heegaard
+Floer homology over $`\mathbb{F}_2`, such as the bimodule $`\mathit{CFAA}` of a three-manifold with
+two parametrized boundary components. The generic $`A_\infty` bimodules of Tau Ceti
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Bimodule.Basic")}`TauCeti.AInfinityBimodule`)
+are $`\mathbb{Z}`-graded with operations of degree $`1 - i - j`, which an ungraded differential
+cannot carry; this file is their ungraded analogue, whose relations agree with the $`A_\infty`
+relations in characteristic two. Over DG algebras in characteristic two,
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Bimodule.ForgetGrading")}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`
+(in {module -checked}`TauCeti.Algebra.Homology.AInfinity.Bimodule.ForgetGrading`) forgets the
+grading of a bimodule. Morphisms of ungraded $`A_\infty` bimodules are in
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Ungraded`.
 
 The terms of the relation that do not compose two operations are those of the relations of the
-one-sided modules: with the left inputs fixed, the operations form a family of multilinear maps
-in the right inputs, and with the right inputs fixed a family in the left inputs
-(`TauCeti.ungradedBimoduleLeftFamily`); the differential and product terms are
-`TauCeti.ungradedStasheffDiff` and `TauCeti.ungradedStasheffMul` of these families. Only the
-composite terms are new: the composite terms `TauCeti.ungradedBimoduleComp` of the operations after
-themselves.
+one-sided modules: with the left inputs fixed, the operations form a family of multilinear maps in
+the right inputs, and with the right inputs fixed a family in the left inputs
+({forward}`TauCeti.ungradedBimoduleLeftFamily`); the differential and product terms are
+{name}`TauCeti.ungradedStasheffDiff` and {name}`TauCeti.ungradedStasheffMul` of these families. Only
+the composite terms are new: the composite terms {forward}`TauCeti.ungradedBimoduleComp` of the
+operations after themselves.
 
-* **Forgetting the left action.** The operations with no left input, `m_{0,1,j}`, form an `A∞`
-  right module over `A` (`TauCeti.UngradedAInfinityBimodule.toRightModule`): the relations with
-  `i = 0` are those of a right module
-  (`TauCeti.ungradedBimoduleComp_self_zero_left`). In particular, forgetting the left action,
-  the box tensor product of the underlying right module with a type `D` structure over `A` is
-  available through `TauCeti.TypeDStructure.typeABoxDifferential`; the box tensor product of the
-  bimodule itself, with its residual left action, is in
-  `TauCeti.LowDimTopology.Bordered.TypeAA.BoxTypeD`.
-* **Differential bimodules.** A `(B, A)`-bimodule `M` with a square-zero map `dM` satisfying the
-  Leibniz rules `dM (b • m) = b • dM m + dB b • m` and `dM (m • a) = dM m • a + m • dA a` is an
-  `A∞` bimodule over a ring of characteristic two, with `m_{0,1,0} = dM`, `m_{1,1,0}` and
-  `m_{0,1,1}` the two actions, and all other operations zero
-  (`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityBimodule`). The relations with
-  `i + j = 1` are the Leibniz rules, those with `i + j = 2` are associativity of the two actions
+* *Forgetting the left action.* The operations with no left input, $`m_{0,1,j}`, form an $`A_\infty`
+  right module over $`A` ({forward}`TauCeti.UngradedAInfinityBimodule.toRightModule`): the relations
+  with $`i = 0` are those of a right module
+  ({forward}`TauCeti.ungradedBimoduleComp_self_zero_left`). In particular, forgetting the left
+  action, the box tensor product of the underlying right module with a type $`D` structure over $`A`
+  is available through
+  {name (scope := "TauCeti.LowDimTopology.Bordered.TypeA.Basic")}`TauCeti.TypeDStructure.typeABoxDifferential`;
+  the box tensor product of the bimodule itself, with its residual left action, is in
+  {module -checked}`TauCeti.LowDimTopology.Bordered.TypeAA.BoxTypeD`.
+* *Differential bimodules.* A $`(B, A)`-bimodule $`M` with a square-zero map $`\operatorname{dM}`
+  satisfying the Leibniz rules
+  $`\operatorname{dM}(b \cdot m) = b \cdot \operatorname{dM}(m) + \operatorname{dB}(b) \cdot m` and
+  $`\operatorname{dM}(m \cdot a) = \operatorname{dM}(m) \cdot a + m \cdot \operatorname{dA}(a)` is
+  an $`A_\infty` bimodule over a ring of characteristic two, with $`m_{0,1,0} = \operatorname{dM}`,
+  $`m_{1,1,0}` and $`m_{0,1,1}` the two actions, and all other operations zero
+  ({forward}`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityBimodule`). The relations with
+  $`i + j = 1` are the Leibniz rules, those with $`i + j = 2` are associativity of the two actions
   and their commutation, and the others hold trivially. In particular an ungraded differential
-  algebra is an `A∞` bimodule over itself
-  (`TauCeti.IsUngradedDGAlgebra.toUngradedAInfinityBimodule`), the identity type `AA` bimodule.
-  The operations with no left input are those of the differential right module
-  `TauCeti.IsUngradedDGRightModule.toUngradedAInfinityRightModule`, so its right module is that
-  module (`TauCeti.IsUngradedDGRightModule.toRightModule_toUngradedAInfinityBimodule`).
-* **Strict units.** A bimodule is strictly unital for families `ιB` and `ιA`
-  (`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital`) when its operations with at least two
-  algebra inputs vanish on every tuple containing a unit. If moreover `dA (ιA t) = 0`, the relation
-  with last right input `ιA t` reduces, over a ring of characteristic two, to
-  `m_{0,1,1}(m_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t) = m_{i,1,n+1}(b, m, a₁, …, aₙ₊₁ ιA t)`
-  (`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act`), and the one with no
-  other right input to the commutation of `m_{0,1,1}(·, ιA t)` with `m_{i,1,0}(b, ·)`
-  (`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act_zero`).
-* **Matrices.** For a finite type `X`, the row vectors `X → M` form an `A∞` bimodule over `B` and
-  the matrix algebra `Matrix X X A`, the **matrix bimodule**
-  (`TauCeti.UngradedAInfinityBimodule.matrix`): for fixed left inputs, its operations are the sums
-  `TauCeti.ungradedMatrixAct` of the operations of `M` along the paths `x₀ → ⋯ → xⱼ` in `X`, as for
-  the matrix module of a right module (`TauCeti.UngradedAInfinityRightModule.matrix`), and its
-  relations are those of `M` along each path. Its underlying right module is the matrix module of
-  the underlying right module of `M`
-  (`TauCeti.UngradedAInfinityBimodule.toRightModule_matrix`). The terms of the relations of path
-  sums are sums over paths for any families of multilinear maps
-  (`TauCeti.ungradedBimoduleComp_ungradedMatrixAct`,
-  `TauCeti.ungradedStasheffDiff_left_ungradedMatrixAct`,
-  `TauCeti.ungradedStasheffMul_left_ungradedMatrixAct`), which also gives the morphisms of matrix
-  bimodules.
+  algebra is an $`A_\infty` bimodule over itself
+  ({forward}`TauCeti.IsUngradedDGAlgebra.toUngradedAInfinityBimodule`), the identity type $`AA`
+  bimodule. The operations with no left input are those of the differential right module
+  {name}`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityRightModule`, so its right module is
+  that module
+  ({forward}`TauCeti.IsUngradedDGRightModule.toRightModule_toUngradedAInfinityBimodule`).
+* *Strict units.* A bimodule is strictly unital for families $`\iota_B` and $`\iota_A`
+  ({forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital`) when its operations with at least
+  two algebra inputs vanish on every tuple containing a unit. If moreover
+  $`\operatorname{dA}(\iota_A(t)) = 0`, the relation with last right input $`\iota_A(t)` reduces,
+  over a ring of characteristic two, to
+  $`m_{0,1,1}(m_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t)) = m_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1} \iota_A(t))`
+  ({forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act`), and the one with
+  no other right input to the commutation of $`m_{0,1,1}(\cdot, \iota_A(t))` with
+  $`m_{i,1,0}(b, \cdot)`
+  ({forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act_zero`).
+* *Matrices.* For a finite type $`X`, the row vectors $`X \to M` form an $`A_\infty` bimodule over
+  $`B` and the matrix algebra {forward_lean}`Matrix X X A`, the *matrix bimodule*
+  ({forward}`TauCeti.UngradedAInfinityBimodule.matrix`): for fixed left inputs, its operations are
+  the sums {name}`TauCeti.ungradedMatrixAct` of the operations of $`M` along the paths
+  $`x_0 \to \cdots \to x_j` in $`X`, as for the matrix module of a right module
+  ({name}`TauCeti.UngradedAInfinityRightModule.matrix`), and its relations are those of $`M` along
+  each path. Its underlying right module is the matrix module of the underlying right module of $`M`
+  ({forward}`TauCeti.UngradedAInfinityBimodule.toRightModule_matrix`). The terms of the relations of
+  path sums are sums over paths for any families of multilinear maps
+  ({forward}`TauCeti.ungradedBimoduleComp_ungradedMatrixAct`,
+  {forward}`TauCeti.ungradedStasheffDiff_left_ungradedMatrixAct`,
+  {forward}`TauCeti.ungradedStasheffMul_left_ungradedMatrixAct`), which also gives the morphisms of
+  matrix bimodules.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityBimodule`: an ungraded `A∞` bimodule.
-* `TauCeti.ungradedBimoduleComp`: the composite terms of one family after another; those of the
-  operations after themselves are the composite terms of the relations.
-* `TauCeti.ungradedBimoduleLeftFamily`: the operations with fixed right inputs, as a family of
-  multilinear maps in the left inputs.
-* `TauCeti.UngradedAInfinityBimodule.toRightModule`: the underlying `A∞` right module.
-* `TauCeti.UngradedAInfinityBimodule.matrixAct` and `TauCeti.UngradedAInfinityBimodule.matrix`: the
-  bimodule of row vectors over `B` and the matrix algebra `Matrix X X A`.
-* `TauCeti.IsUngradedDGRightModule.toUngradedAInfinityBimodule`: a differential bimodule as an
-  `A∞` bimodule.
-* `TauCeti.IsUngradedDGAlgebra.toUngradedAInfinityBimodule`: a differential algebra as an `A∞`
-  bimodule over itself.
+* {forward}`TauCeti.UngradedAInfinityBimodule`: an ungraded $`A_\infty` bimodule.
+* {forward}`TauCeti.ungradedBimoduleComp`: the composite terms of one family after another; those of
+  the operations after themselves are the composite terms of the relations.
+* {forward}`TauCeti.ungradedBimoduleLeftFamily`: the operations with fixed right inputs, as a family
+  of multilinear maps in the left inputs.
+* {forward}`TauCeti.UngradedAInfinityBimodule.toRightModule`: the underlying $`A_\infty` right
+  module.
+* {forward}`TauCeti.UngradedAInfinityBimodule.matrixAct` and
+  {forward}`TauCeti.UngradedAInfinityBimodule.matrix`: the bimodule of row vectors over $`B` and the
+  matrix algebra {forward_lean}`Matrix X X A`.
+* {forward}`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityBimodule`: a differential bimodule as
+  an $`A_\infty` bimodule.
+* {forward}`TauCeti.IsUngradedDGAlgebra.toUngradedAInfinityBimodule`: a differential algebra as an
+  $`A_\infty` bimodule over itself.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act_zero` and
-  `TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act`: the action of a unit
-  cycle on the output of an operation of a strictly unital bimodule.
+* {forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act_zero` and
+  {forward}`TauCeti.UngradedAInfinityBimodule.IsStrictlyUnital.act_zero_one_act`: the action of a
+  unit cycle on the output of an operation of a strictly unital bimodule.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type `AA` bimodules over `𝔽₂` and
-  their structure equations).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (`A∞` modules over `𝔽₂`).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type
+  $`AA` bimodules over $`\mathbb{F}_2` and their structure equations).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  Chapter 2 ($`A_\infty` modules over $`\mathbb{F}_2`).
 -/
 
 public section
@@ -138,12 +152,13 @@ variable {M' N : Type*} [AddCommGroup M'] [Module R M'] [AddCommGroup N] [Module
   (ψ : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
     (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M')))
 
-/-- The **composite terms** of a family `φ` after a family `ψ`, with `i` left and `j` right inputs:
-`∑ φ_{p,1,j-q}(b₁, …, b_p, ψ_{i-p,1,q}(b_{p+1}, …, bᵢ, m, a₁, …, a_q), a_{q+1}, …, aⱼ)` over
-`p ≤ i` and `q ≤ j`. The inner family takes the inputs next to the module input. With `φ = ψ` the
-operations of a bimodule, these are the composite terms of its relations
-(`TauCeti.UngradedAInfinityBimodule`); with one of them the components of a morphism, they are
-the composite terms of the relations of the morphism. -/
+/-- The *composite terms* of a family {lean}`φ` after a family {lean}`ψ`, with {lean}`i` left and
+{lean}`j` right inputs:
+$`\sum \varphi_{p,1,j-q}(b_1, \ldots, b_p, \psi_{i-p,1,q}(b_{p+1}, \ldots, b_i, m, a_1, \ldots, a_q), a_{q+1}, \ldots, a_j)`
+over $`p \le i` and $`q \le j`. The inner family takes the inputs next to the module input. With
+$`\varphi = \psi` the operations of a bimodule, these are the composite terms of its relations
+({forward}`TauCeti.UngradedAInfinityBimodule`); with one of them the components of a morphism, they
+are the composite terms of the relations of the morphism. -/
 noncomputable def ungradedBimoduleComp (i j : ℕ) (b : Fin i → B) (a : Fin j → A) (m : M) : N :=
   ∑ p : Fin (i + 1), ∑ q : Fin (j + 1),
     φ p (j - q) (fun l => b ⟨l, by have := l.isLt; have := p.isLt; omega⟩)
@@ -171,9 +186,10 @@ theorem ungradedBimoduleComp_zero_left (j : ℕ) (b : Fin 0 → B) (a : Fin j �
   -- as elements of the subsingleton `Fin 0 → B`.
   congr!
 
-/-- The operations `m_{n,1,j}` with the right inputs fixed to `a`, as a family of multilinear maps
-in the left inputs. The differential and product terms of the bimodule relations in the left
-inputs are `TauCeti.ungradedStasheffDiff` and `TauCeti.ungradedStasheffMul` of this family. -/
+/-- The operations $`m_{n,1,j}` with the right inputs fixed to {lean}`a`, as a family of multilinear
+maps in the left inputs. The differential and product terms of the bimodule relations in the left
+inputs are {name}`TauCeti.ungradedStasheffDiff` and {name}`TauCeti.ungradedStasheffMul` of this
+family. -/
 noncomputable def ungradedBimoduleLeftFamily
     (act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] N))) (j : ℕ) (a : Fin j → A)
@@ -243,9 +259,9 @@ theorem ungradedStasheffMul_leftFamily_eq_zero_of_right
     rw [ungradedBimoduleLeftFamily_apply,
       hF _ _ _ _ k t (by have := l.isLt; have := k.isLt; omega) hk, LinearMap.zero_apply]
 
-/-- The differential terms in the right inputs `a₁, …, aₙ₊₁, ιA t` of a relation of a family
-vanish when `dA (ιA t) = 0` and the components with at least two algebra inputs vanish on the unit
-`ιA t`, which remains in the other terms. -/
+/-- The differential terms in the right inputs $`a_1, \ldots, a_{n+1}, \iota_A(t)` of a relation of
+a family vanish when {lean}`dA (ιA t) = 0` and the components with at least two algebra inputs
+vanish on the unit {lean}`ιA t`, which remains in the other terms. -/
 theorem ungradedStasheffDiff_snoc_eq_zero
     (hF : ∀ i j (b : Fin i → B) (a : Fin j → A) (l : Fin j) (t : T), 2 ≤ i + j → a l = ιA t →
       F i j b a = 0)
@@ -262,17 +278,17 @@ theorem ungradedStasheffDiff_snoc_eq_zero
   · rw [hF _ _ _ _ (Fin.last (n + 1)) t (by omega)
       (by rw [Function.update_of_ne (Ne.symm hl), hcl]), LinearMap.zero_apply]
 
-/-- The differential term in the single right input `ιA t` of a relation of a family vanishes when
-`dA (ιA t) = 0`. -/
+/-- The differential term in the single right input {lean}`ιA t` of a relation of a family vanishes
+when {lean}`dA (ιA t) = 0`. -/
 theorem ungradedStasheffDiff_one_eq_zero {dA : A →ₗ[R] A} {t : T} (ht : dA (ιA t) = 0) {i : ℕ}
     (b : Fin i → B) (m : M) :
     ungradedStasheffDiff (fun n => F i n b) dA 1 (fun _ => ιA t) m = 0 := by
   rw [ungradedStasheffDiff_apply, Fin.sum_univ_one, (F i 1 b).map_coord_zero 0 (by simp [ht]),
     LinearMap.zero_apply]
 
-/-- Among the product terms in the right inputs `a₁, …, aₙ₊₁, ιA t` of a relation of a family
-whose components with at least two algebra inputs vanish on the unit `ιA t`, only the one with the
-product `aₙ₊₁ * ιA t` survives. -/
+/-- Among the product terms in the right inputs $`a_1, \ldots, a_{n+1}, \iota_A(t)` of a relation of
+a family whose components with at least two algebra inputs vanish on the unit {lean}`ιA t`, only the
+one with the product $`a_{n+1} \cdot \iota_A(t)` survives. -/
 theorem ungradedStasheffMul_snoc
     (hF : ∀ i j (b : Fin i → B) (a : Fin j → A) (l : Fin j) (t : T), 2 ≤ i + j → a l = ιA t →
       F i j b a = 0)
@@ -296,9 +312,10 @@ theorem ungradedStasheffMul_snoc
         Fin.snoc_last]), LinearMap.zero_apply]
   · simp
 
-/-- Among the composite terms of a family `G` after a family `F`, with right inputs
-`a₁, …, aₙ₊₁, ιA t`, only `G_{0,1,1}(F_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t)` survives when the
-components of both families with at least two algebra inputs vanish on the unit `ιA t`. -/
+/-- Among the composite terms of a family {lean}`G` after a family {lean}`F`, with right inputs
+$`a_1, \ldots, a_{n+1}, \iota_A(t)`, only
+$`G_{0,1,1}(F_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t))` survives when the components of
+both families with at least two algebra inputs vanish on the unit {lean}`ιA t`. -/
 theorem ungradedBimoduleComp_snoc
     {G : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (N →ₗ[R] M'))}
@@ -336,9 +353,10 @@ theorem ungradedBimoduleComp_snoc
         simp only [Fin.val_zero, zero_add]; exact (Fin.val_cast _ _).symm)))
       (fun l => by rw [← hcc]; rfl) rfl)
 
-/-- Among the composite terms of a family `G` after a family `F`, with the single right input
-`ιA t`, only `G_{0,1,1}(F_{i,1,0}(b, m), ιA t)` and `G_{i,1,0}(b, F_{0,1,1}(m, ιA t))` survive when
-the components of both families with at least two algebra inputs vanish on the unit `ιA t`. -/
+/-- Among the composite terms of a family {lean}`G` after a family {lean}`F`, with the single right
+input {lean}`ιA t`, only $`G_{0,1,1}(F_{i,1,0}(b, m), \iota_A(t))` and
+$`G_{i,1,0}(b, F_{0,1,1}(m, \iota_A(t)))` survive when the components of both families with at least
+two algebra inputs vanish on the unit {lean}`ιA t`. -/
 theorem ungradedBimoduleComp_one
     {G : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (N →ₗ[R] M'))}
@@ -376,13 +394,13 @@ variable (act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => 
   (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M)))
 
 /-- With no left inputs, the composite terms of the bimodule relation are those of the right-module
-relation of the operations `m_{0,1,j}`. -/
+relation of the operations $`m_{0,1,j}`. -/
 theorem ungradedBimoduleComp_self_zero_left (j : ℕ) (b : Fin 0 → B) (a : Fin j → A) (m : M) :
     ungradedBimoduleComp act act 0 j b a m = ungradedStasheffComp (fun n => act 0 n b) j a m := by
   rw [ungradedBimoduleComp_zero_left, ungradedStasheffComp_def]
 
 /-- With no left inputs, the bimodule relation is the right-module relation of the operations
-`m_{0,1,j}`: the differential and product terms in the left inputs are empty sums. -/
+$`m_{0,1,j}`: the differential and product terms in the left inputs are empty sums. -/
 private theorem ungradedBimoduleStasheff_zero_left (dB : B →ₗ[R] B) (dA : A →ₗ[R] A) (j : ℕ)
     (b : Fin 0 → B) (a : Fin j → A) (m : M) :
     ungradedBimoduleComp act act 0 j b a m +
@@ -399,9 +417,9 @@ private theorem ungradedBimoduleStasheff_zero_left (dB : B →ₗ[R] B) (dA : A 
 
 end Stasheff
 
-/-- A bound for the number of right inputs from `U` from which a family vanishes, uniform in the
-number `p ≤ i` of left inputs: the specialization of Mathlib's `Set.Finite.eventually_all` to
-`Filter.atTop` and the finitely many `p ≤ i`. -/
+/-- A bound for the number of right inputs from {lean}`U` from which a family vanishes, uniform in
+the number $`p \le i` of left inputs: the specialization of Mathlib's
+{name}`Set.Finite.eventually_all` to {name}`Filter.atTop` and the finitely many $`p \le i`. -/
 theorem exists_forall_le_forall_ge_act_apply_eq_zero {P Q : Type*} [AddCommGroup P] [Module R P]
     [AddCommGroup Q] [Module R Q]
     (act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -483,11 +501,11 @@ theorem ungradedStasheffMul_left_ungradedMatrixAct (i j : ℕ) (b : Fin i → B)
     refine sum_congr rfl fun x _ => ?_
     split_ifs <;> simp
 
-/-- The path sums of a multilinear map in the left and the right inputs vanish on left inputs `b`
-and matrices `G` when the map vanishes as soon as one of its left inputs is some `ιB s` or one of
-its right inputs is some `ιA t`, and either one of the left inputs is some `ιB s` or one of the
-matrices is a diagonal matrix of units: along a path, such a matrix contributes a unit on the
-diagonal and `0` off it. -/
+/-- The path sums of a multilinear map in the left and the right inputs vanish on left inputs
+{lean}`b` and matrices {lean}`G` when the map vanishes as soon as one of its left inputs is some
+$`\iota_B(s)` or one of its right inputs is some $`\iota_A(t)`, and either one of the left inputs is
+some $`\iota_B(s)` or one of the matrices is a diagonal matrix of units: along a path, such a matrix
+contributes a unit on the diagonal and $`0` off it. -/
 theorem ungradedMatrixAct_compMultilinearMap_apply_eq_zero {S T : Type*} {ιB : S → B}
     {ιA : T → A} {i j : ℕ}
     {f : MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
@@ -511,21 +529,23 @@ theorem ungradedMatrixAct_compMultilinearMap_apply_eq_zero {S T : Type*} {ιB : 
 
 end MatrixFamily
 
-/-- An **ungraded `A∞` bimodule** `_B M_A`, left over the algebra `B` with differential `dB` and
-right over the algebra `A` with differential `dA`: a type `AA` bimodule of bordered Floer
-theory. The operation `act i j` is `m_{i,1,j} : B^{⊗ i} ⊗ M ⊗ A^{⊗ j} → M`, multilinear in the
-left and in the right inputs and linear in the module input. The relation with `i` left and `j`
-right inputs says that the composite terms `TauCeti.ungradedBimoduleComp` of `act` after itself, the
-differential and product terms in the left inputs, and the differential and product terms in the
-right inputs sum to zero. No sign appears: over a ring of characteristic two these are the `A∞`
-relations, and no characteristic is imposed by the definition itself. -/
+/-- An *ungraded $`A_\infty` bimodule* $`{}_B M_A`, left over the algebra {lean}`B` with
+differential {lean}`dB` and right over the algebra {lean}`A` with differential {lean}`dA`: a type
+$`AA` bimodule of bordered Floer theory. The operation $`\operatorname{act}(i, j)` is
+$`m_{i,1,j} : B^{\otimes i} \otimes M \otimes A^{\otimes j} \to M`, multilinear in the left and in
+the right inputs and linear in the module input. The relation with $`i` left and $`j` right inputs
+says that the composite terms {name}`TauCeti.ungradedBimoduleComp` of
+{forward (full := TauCeti.UngradedAInfinityBimodule.act)}`act` after itself, the differential and
+product terms in the left inputs, and the differential and product terms in the right inputs sum to
+zero. No sign appears: over a ring of characteristic two these are the $`A_\infty` relations, and no
+characteristic is imposed by the definition itself. -/
 @[ext]
 structure UngradedAInfinityBimodule (dB : B →ₗ[R] B) (dA : A →ₗ[R] A) (M : Type*)
     [AddCommGroup M] [Module R M] where
-  /-- The operation `m_{i,1,j}`, with `i` left and `j` right inputs. -/
+  /-- The operation $`m_{i,1,j}`, with {lean}`i` left and {lean}`j` right inputs. -/
   act : (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
     (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M))
-  /-- The `A∞` relation with `i` left and `j` right inputs. -/
+  /-- The $`A_\infty` relation with {lean}`i` left and {lean}`j` right inputs. -/
   stasheff (i j : ℕ) (b : Fin i → B) (a : Fin j → A) (m : M) :
     ungradedBimoduleComp act act i j b a m +
         ungradedStasheffDiff (ungradedBimoduleLeftFamily act j a) dB i b m +
@@ -539,9 +559,9 @@ variable {dB : B →ₗ[R] B} {dA : A →ₗ[R] A} (Mm : UngradedAInfinityBimodu
 
 /-! ### Forgetting the left action -/
 
-/-- The **underlying right module** of an `A∞` bimodule: the operations `m_{0,1,j}` with no left
-input form an `A∞` right module over `A`. The relations with no left input are those of a right
-module, the terms in the left inputs being empty sums. -/
+/-- The *underlying right module* of an $`A_\infty` bimodule: the operations $`m_{0,1,j}` with no
+left input form an $`A_\infty` right module over {lean}`A`. The relations with no left input are
+those of a right module, the terms in the left inputs being empty sums. -/
 noncomputable def toRightModule : UngradedAInfinityRightModule dA M where
   act n := Mm.act 0 n Fin.elim0
   stasheff n a m :=
@@ -554,7 +574,7 @@ theorem toRightModule_act (n : ℕ) (a : Fin n → A) :
     Mm.toRightModule.act n a = Mm.act 0 n Fin.elim0 a :=
   (rfl)
 
-/-- The operation `m_{0,1,0}` squares to zero: the relation with no algebra inputs. -/
+/-- The operation $`m_{0,1,0}` squares to zero: the relation with no algebra inputs. -/
 @[simp]
 theorem act_zero_zero_act_zero_zero (b b' : Fin 0 → B) (a a' : Fin 0 → A) (m : M) :
     Mm.act 0 0 b a (Mm.act 0 0 b' a' m) = 0 := by
@@ -568,10 +588,11 @@ section StrictUnit
 
 variable {S T : Type*} {ιB : S → B} {ιA : T → A}
 
-/-- An ungraded `A∞` bimodule is **strictly unital** for families `ιB` of elements of `B` and
-`ιA` of elements of `A`, typically their idempotents, when every operation `m_{i,1,j}` with
-`i + j ≥ 2` vanishes as soon as one of its left inputs is some `ιB s` or one of its right inputs
-is some `ιA t`. The actions `m_{1,1,0}(ιB s, ·)` and `m_{0,1,1}(·, ιA t)` are not prescribed. -/
+/-- An ungraded $`A_\infty` bimodule is *strictly unital* for families {lean}`ιB` of elements of
+{lean}`B` and {lean}`ιA` of elements of {lean}`A`, typically their idempotents, when every operation
+$`m_{i,1,j}` with $`i + j \ge 2` vanishes as soon as one of its left inputs is some $`\iota_B(s)` or
+one of its right inputs is some $`\iota_A(t)`. The actions $`m_{1,1,0}(\iota_B(s), \cdot)` and
+$`m_{0,1,1}(\cdot, \iota_A(t))` are not prescribed. -/
 def IsStrictlyUnital (ιB : S → B) (ιA : T → A) : Prop :=
   ∀ i j, 2 ≤ i + j → ∀ (b : Fin i → B) (a : Fin j → A),
     ((∃ l s, b l = ιB s) ∨ ∃ l t, a l = ιA t) → Mm.act i j b a = 0
@@ -599,25 +620,28 @@ theorem IsStrictlyUnital.act_eq_zero_of_right (hMm : Mm.IsStrictlyUnital ιB ιA
     Mm.act i j b a = 0 :=
   hMm i j hij b a (Or.inr ⟨l, t, hl⟩)
 
-/-- The vanishing of `IsStrictlyUnital.act_eq_zero_of_right` for the whole family of operations, in
-the form taken by the family lemmas such as `ungradedBimoduleComp_snoc`. -/
+/-- The vanishing of {name}`IsStrictlyUnital.act_eq_zero_of_right` for the whole family of
+operations, in the form taken by the family lemmas such as {name}`ungradedBimoduleComp_snoc`. -/
 theorem IsStrictlyUnital.act_eq_zero_of_right_family (hMm : Mm.IsStrictlyUnital ιB ιA) :
     ∀ i j (b : Fin i → B) (a : Fin j → A) (l : Fin j) (t : T), 2 ≤ i + j → a l = ιA t →
       Mm.act i j b a = 0 :=
   fun _ _ b _ _ _ hij hl => hMm.act_eq_zero_of_right hij b hl
 
-/-- The underlying right module of a strictly unital bimodule is strictly unital. In particular,
-if the idempotents are cycles, the box tensor differential restricts to
-`TauCeti.TypeDStructure.typeABoxTensor` (`TauCeti.TypeDStructure.typeABoxTensorDifferential`). -/
+/-- The underlying right module of a strictly unital bimodule is strictly unital. In particular, if
+the idempotents are cycles, the box tensor differential restricts to
+{name (scope := "TauCeti.LowDimTopology.Bordered.TypeA.Basic")}`TauCeti.TypeDStructure.typeABoxTensor`
+({name (scope := "TauCeti.LowDimTopology.Bordered.TypeA.Basic")}`TauCeti.TypeDStructure.typeABoxTensorDifferential`).
+-/
 theorem IsStrictlyUnital.toRightModule (hMm : Mm.IsStrictlyUnital ιB ιA) :
     Mm.toRightModule.IsStrictlyUnital ιA := by
   refine (UngradedAInfinityRightModule.isStrictlyUnital_iff _).2 fun n hn a l t hl => ?_
   rw [Mm.toRightModule_act]
   exact hMm.act_eq_zero_of_right (by omega) _ hl
 
-/-- **A right unit commutes with the operations without right inputs.** For a strictly unital
-bimodule over a ring of characteristic two, with `dA (ιA t) = 0`,
-`m_{0,1,1}(m_{i,1,0}(b₁, …, bᵢ, m), ιA t) = m_{i,1,0}(b₁, …, bᵢ, m_{0,1,1}(m, ιA t))`. -/
+/-- *A right unit commutes with the operations without right inputs.* For a strictly unital bimodule
+over a ring of characteristic two, with {lean}`dA (ιA t) = 0`,
+$`m_{0,1,1}(m_{i,1,0}(b_1, \ldots, b_i, m), \iota_A(t)) = m_{i,1,0}(b_1, \ldots, b_i, m_{0,1,1}(m, \iota_A(t)))`.
+-/
 theorem IsStrictlyUnital.act_zero_one_act_zero [CharP R 2] (hMm : Mm.IsStrictlyUnital ιB ιA)
     {t : T} (ht : dA (ιA t) = 0) {i : ℕ} (b : Fin i → B) (a : Fin 0 → A) (m : M) :
     Mm.act 0 1 Fin.elim0 (fun _ => ιA t) (Mm.act i 0 b a m) =
@@ -634,9 +658,10 @@ theorem IsStrictlyUnital.act_zero_one_act_zero [CharP R 2] (hMm : Mm.IsStrictlyU
   simp only [add_zero] at h
   rwa [add_eq_zero_iff_eq_of_charTwo R] at h
 
-/-- **A right unit acting on the output of an operation.** For a strictly unital bimodule over a
-ring of characteristic two, with `dA (ιA t) = 0`,
-`m_{0,1,1}(m_{i,1,n+1}(b, m, a₁, …, aₙ₊₁), ιA t) = m_{i,1,n+1}(b, m, a₁, …, aₙ₊₁ ιA t)`. -/
+/-- *A right unit acting on the output of an operation.* For a strictly unital bimodule over a ring
+of characteristic two, with {lean}`dA (ιA t) = 0`,
+$`m_{0,1,1}(m_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1}), \iota_A(t)) = m_{i,1,n+1}(b, m, a_1, \ldots, a_{n+1} \iota_A(t))`.
+-/
 theorem IsStrictlyUnital.act_zero_one_act [CharP R 2] (hMm : Mm.IsStrictlyUnital ιB ιA)
     {t : T} (ht : dA (ιA t) = 0) {i n : ℕ} (b : Fin i → B) (a : Fin (n + 1) → A) (m : M) :
     Mm.act 0 1 Fin.elim0 (fun _ => ιA t) (Mm.act i (n + 1) b a m) =
@@ -662,11 +687,12 @@ section Matrix
 
 variable (X : Type*) [Fintype X] [DecidableEq X]
 
-/-- The operations of the **matrix bimodule**: `m_{i,1,j}(b, φ, F₁, …, Fⱼ)` sends a row vector
-`φ : X → M` to the row vector whose `z`-component is the sum, over the paths
-`x₀ → x₁ → ⋯ → xⱼ = z` in `X`, of `m_{i,1,j}(b, φ x₀, F₁ x₀ x₁, …, Fⱼ xⱼ₋₁ xⱼ)`
-(`TauCeti.UngradedAInfinityBimodule.matrixAct_apply`): for fixed left inputs, the path sums
-`TauCeti.ungradedMatrixAct` of the operations of `M`. -/
+/-- The operations of the *matrix bimodule*: $`m_{i,1,j}(b, \varphi, F_1, \ldots, F_j)` sends a row
+vector $`\varphi : X \to M` to the row vector whose $`z`-component is the sum, over the paths
+$`x_0 \to x_1 \to \cdots \to x_j = z` in {lean}`X`, of
+$`m_{i,1,j}(b, \varphi x_0, F_1 x_0 x_1, \ldots, F_j x_{j-1} x_j)`
+({forward}`TauCeti.UngradedAInfinityBimodule.matrixAct_apply`): for fixed left inputs, the path sums
+{name}`TauCeti.ungradedMatrixAct` of the operations of {lean}`M`. -/
 noncomputable def matrixAct (i j : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => Matrix X X A) ((X → M) →ₗ[R] X → M)) :=
@@ -676,14 +702,15 @@ theorem matrixAct_def :
     Mm.matrixAct X = fun i j => (ungradedMatrixAct X j).compMultilinearMap (Mm.act i j) :=
   (rfl)
 
-/-- For fixed left inputs `b`, the operation `m_{i,1,j}(b, ·, ·)` of the matrix bimodule is the
-path sum of the operation `m_{i,1,j}(b, ·, ·)` of `M`. -/
+/-- For fixed left inputs {lean}`b`, the operation $`m_{i,1,j}(b, \cdot, \cdot)` of the matrix
+bimodule is the path sum of the operation $`m_{i,1,j}(b, \cdot, \cdot)` of {lean}`M`. -/
 theorem matrixAct_apply_eq (i j : ℕ) (b : Fin i → B) :
     Mm.matrixAct X i j b = ungradedMatrixAct X j (Mm.act i j b) :=
   (rfl)
 
-/-- The `z`-component of `m_{i,1,j}(b, φ, F₁, …, Fⱼ)` in the matrix bimodule is the sum over the
-paths `x₀ → ⋯ → xⱼ = z` of `m_{i,1,j}(b, φ x₀, F₁ x₀ x₁, …, Fⱼ xⱼ₋₁ xⱼ)`. -/
+/-- The {lean}`z`-component of $`m_{i,1,j}(b, \varphi, F_1, \ldots, F_j)` in the matrix bimodule is
+the sum over the paths $`x_0 \to \cdots \to x_j = z` of
+$`m_{i,1,j}(b, \varphi x_0, F_1 x_0 x_1, \ldots, F_j x_{j-1} x_j)`. -/
 theorem matrixAct_apply (i j : ℕ) (b : Fin i → B) (F : Fin j → Matrix X X A) (φ : X → M)
     (z : X) :
     Mm.matrixAct X i j b F φ z = ∑ x : Fin (j + 1) → X,
@@ -691,9 +718,10 @@ theorem matrixAct_apply (i j : ℕ) (b : Fin i → B) (F : Fin j → Matrix X X 
       else 0 := by
   rw [matrixAct_apply_eq, ungradedMatrixAct_apply]
 
-/-- The **matrix bimodule**: the row vectors `X → M` form an ungraded `A∞` bimodule over `B` and
-the matrix algebra `Matrix X X A`, with the entrywise differential and the operations
-`TauCeti.UngradedAInfinityBimodule.matrixAct`. Its relations are those of `M` along each path. -/
+/-- The *matrix bimodule*: the row vectors $`X \to M` form an ungraded $`A_\infty` bimodule over
+{lean}`B` and the matrix algebra {lean}`Matrix X X A`, with the entrywise differential and the
+operations {name}`TauCeti.UngradedAInfinityBimodule.matrixAct`. Its relations are those of {lean}`M`
+along each path. -/
 noncomputable def matrix :
     UngradedAInfinityBimodule dB (dA.mapMatrix : Matrix X X A →ₗ[R] Matrix X X A) (X → M) where
   act := Mm.matrixAct X
@@ -715,7 +743,7 @@ noncomputable def matrix :
 theorem matrix_act : (Mm.matrix X).act = Mm.matrixAct X :=
   (rfl)
 
-/-- If the operations `m_{i,1,j}` of `M` vanish, so do those of the matrix bimodule. -/
+/-- If the operations $`m_{i,1,j}` of {lean}`M` vanish, so do those of the matrix bimodule. -/
 theorem matrixAct_eq_zero_of_act_eq_zero {i j : ℕ} (h : Mm.act i j = 0) :
     Mm.matrixAct X i j = 0 := by
   refine MultilinearMap.ext fun b => MultilinearMap.ext fun F => LinearMap.ext fun φ =>
@@ -739,7 +767,7 @@ theorem toRightModule_matrix : (Mm.matrix X).toRightModule = Mm.toRightModule.ma
 
 variable {S T : Type*} {ιB : S → B} {ιA : T → A} {Mm}
 
-/-- **The matrix bimodule of a strictly unital bimodule is strictly unital**, for the same units
+/-- *The matrix bimodule of a strictly unital bimodule is strictly unital*, for the same units
 on the left and the diagonal matrices of units on the right. -/
 theorem IsStrictlyUnital.matrix (hMm : Mm.IsStrictlyUnital ιB ιA) :
     (Mm.matrix X).IsStrictlyUnital ιB fun e : X → T => Matrix.diagonal fun x => ιA (e x) :=
@@ -750,16 +778,16 @@ end Matrix
 
 end UngradedAInfinityBimodule
 
-/-! ### Differential bimodules as `A∞` bimodules -/
+/-! ### Differential bimodules as $`A_\infty` bimodules -/
 
 namespace IsUngradedDGRightModule
 
 variable [Module B M] [IsScalarTower R B M] [Module Aᵐᵒᵖ M] [IsScalarTower R Aᵐᵒᵖ M]
   {dB : B →ₗ[R] B} {dA : A →ₗ[R] A} {dM : M →ₗ[R] M}
 
-/-- The operations of a differential bimodule: the operations `m_{0,1,j}` with no left input are
-those of the differential right module `toUngradedAInfinityRightModule` (`dM`, the right action,
-and zero), `m_{1,1,0}` is the left action, and all other operations vanish. -/
+/-- The operations of a differential bimodule: the operations $`m_{0,1,j}` with no left input are
+those of the differential right module {name}`toUngradedAInfinityRightModule` ({lean}`dM`, the right
+action, and zero), $`m_{1,1,0}` is the left action, and all other operations vanish. -/
 private noncomputable def dgBimoduleAct [CharP R 2] (hM : IsUngradedDGRightModule dA dM) :
     (i j : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin i => B)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (M →ₗ[R] M))
@@ -770,7 +798,7 @@ private noncomputable def dgBimoduleAct [CharP R 2] (hM : IsUngradedDGRightModul
         (Algebra.lsmul R R M).toLinearMap)
   | _, _ => 0
 
-/-- The operations `m_{0,1,j}` of a differential bimodule at an index that is not syntactically a
+/-- The operations $`m_{0,1,j}` of a differential bimodule at an index that is not syntactically a
 numeral, as needed after expanding the sums of the relations; the value comes from the right
 module. -/
 private theorem dgBimoduleAct_apply_of_eq_zero_zero [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
@@ -847,16 +875,18 @@ private theorem dgBimoduleAct_stasheff_of_three_le [CharP R 2] (hM : IsUngradedD
 
 variable [SMulCommClass B Aᵐᵒᵖ M]
 
-/-- **A differential bimodule is an `A∞` bimodule**, over a ring of characteristic two. Let `M` be
-a `(B, A)`-bimodule, the right action written as an action of `Aᵐᵒᵖ`, with a differential `dM`
-satisfying the Leibniz rule `dM (m • a) = dM m • a + m • dA a` of a differential right module and
-the Leibniz rule `dM (b • m) = b • dM m + dB b • m` for the left action. Its operations are
-`m_{0,1,0} = dM`, the left action `m_{1,1,0}(b, m) = b • m`, the right action
-`m_{0,1,1}(m, a) = m • a`, and `m_{i,1,j} = 0` for `i + j ≥ 2`. The operations with no left input
-are those of `toUngradedAInfinityRightModule`, whose relations are the relations with no left
-input. Those with one left input are the left Leibniz rule and the commutation of the two
-actions, the one with two left inputs is associativity of the left action, and the others hold
-trivially. -/
+/-- *A differential bimodule is an $`A_\infty` bimodule*, over a ring of characteristic two. Let
+{lean}`M` be a $`(B, A)`-bimodule, the right action written as an action of $`A^{mop}`, with a
+differential {lean}`dM` satisfying the Leibniz rule
+$`\operatorname{dM}(m \cdot a) = \operatorname{dM}(m) \cdot a + m \cdot \operatorname{dA}(a)` of a
+differential right module and the Leibniz rule
+$`\operatorname{dM}(b \cdot m) = b \cdot \operatorname{dM}(m) + \operatorname{dB}(b) \cdot m` for
+the left action. Its operations are $`m_{0,1,0} = \operatorname{dM}`, the left action
+$`m_{1,1,0}(b, m) = b \cdot m`, the right action $`m_{0,1,1}(m, a) = m \cdot a`, and
+$`m_{i,1,j} = 0` for $`i + j \ge 2`. The operations with no left input are those of
+{name}`toUngradedAInfinityRightModule`, whose relations are the relations with no left input. Those
+with one left input are the left Leibniz rule and the commutation of the two actions, the one with
+two left inputs is associativity of the left action, and the others hold trivially. -/
 noncomputable def toUngradedAInfinityBimodule [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) :
     UngradedAInfinityBimodule dB dA M where
@@ -884,8 +914,8 @@ noncomputable def toUngradedAInfinityBimodule [CharP R 2] (hM : IsUngradedDGRigh
     · rw [Fin.contractNth_apply_of_eq _ _ _ _ rfl, Fin.castSucc_zero, Fin.succ_zero_eq_one,
         mul_smul, h2]
 
-/-- The operations with no left input of a differential bimodule viewed as an `A∞` bimodule are
-those of the differential right module viewed as an `A∞` module. -/
+/-- The operations with no left input of a differential bimodule viewed as an $`A_\infty` bimodule
+are those of the differential right module viewed as an $`A_\infty` module. -/
 @[simp]
 theorem toUngradedAInfinityBimodule_act_zero_left [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) (j : ℕ) (b : Fin 0 → B)
@@ -893,36 +923,38 @@ theorem toUngradedAInfinityBimodule_act_zero_left [CharP R 2] (hM : IsUngradedDG
     (hM.toUngradedAInfinityBimodule hL).act 0 j b a = hM.toUngradedAInfinityRightModule.act j a :=
   (rfl)
 
-/-- The operation `m_{0,1,0}` of a differential bimodule viewed as an `A∞` bimodule is its
+/-- The operation $`m_{0,1,0}` of a differential bimodule viewed as an $`A_\infty` bimodule is its
 differential. -/
 theorem toUngradedAInfinityBimodule_act_zero_zero [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) (b : Fin 0 → B) (a : Fin 0 → A)
     (m : M) : (hM.toUngradedAInfinityBimodule hL).act 0 0 b a m = dM m :=
   hM.toUngradedAInfinityRightModule_act_zero a m
 
-/-- The operation `m_{1,1,0}` of a differential bimodule viewed as an `A∞` bimodule is its left
-action. -/
+/-- The operation $`m_{1,1,0}` of a differential bimodule viewed as an $`A_\infty` bimodule is its
+left action. -/
 @[simp]
 theorem toUngradedAInfinityBimodule_act_one_zero [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) (b : Fin 1 → B) (a : Fin 0 → A)
     (m : M) : (hM.toUngradedAInfinityBimodule hL).act 1 0 b a m = b 0 • m :=
   (rfl)
 
-/-- The operation `m_{0,1,1}` of a differential bimodule viewed as an `A∞` bimodule is its right
-action. -/
+/-- The operation $`m_{0,1,1}` of a differential bimodule viewed as an $`A_\infty` bimodule is its
+right action. -/
 theorem toUngradedAInfinityBimodule_act_zero_one [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) (b : Fin 0 → B) (a : Fin 1 → A)
     (m : M) : (hM.toUngradedAInfinityBimodule hL).act 0 1 b a m = op (a 0) • m :=
   hM.toUngradedAInfinityRightModule_act_one a m
 
-/-- The operations `m_{i+2,1,j}` of a differential bimodule viewed as an `A∞` bimodule vanish. -/
+/-- The operations $`m_{i+2,1,j}` of a differential bimodule viewed as an $`A_\infty` bimodule
+vanish. -/
 @[simp]
 theorem toUngradedAInfinityBimodule_act_add_two [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) (i j : ℕ) :
     (hM.toUngradedAInfinityBimodule hL).act (i + 2) j = 0 :=
   (rfl)
 
-/-- The operations `m_{1,1,j+1}` of a differential bimodule viewed as an `A∞` bimodule vanish. -/
+/-- The operations $`m_{1,1,j+1}` of a differential bimodule viewed as an $`A_\infty` bimodule
+vanish. -/
 @[simp]
 theorem toUngradedAInfinityBimodule_act_one_add_one [CharP R 2]
     (hM : IsUngradedDGRightModule dA dM)
@@ -930,7 +962,8 @@ theorem toUngradedAInfinityBimodule_act_one_add_one [CharP R 2]
     (hM.toUngradedAInfinityBimodule hL).act 1 (j + 1) = 0 :=
   (rfl)
 
-/-- The operations `m_{0,1,j+2}` of a differential bimodule viewed as an `A∞` bimodule vanish. -/
+/-- The operations $`m_{0,1,j+2}` of a differential bimodule viewed as an $`A_\infty` bimodule
+vanish. -/
 @[simp]
 theorem toUngradedAInfinityBimodule_act_zero_add_two [CharP R 2]
     (hM : IsUngradedDGRightModule dA dM)
@@ -938,24 +971,24 @@ theorem toUngradedAInfinityBimodule_act_zero_add_two [CharP R 2]
     (hM.toUngradedAInfinityBimodule hL).act 0 (j + 2) = 0 :=
   dgBimoduleAct_eq_zero_of_two_le hM (by omega)
 
-/-- The operations `m_{i,1,j}`, `i + j ≥ 2`, of a differential bimodule viewed as an `A∞` bimodule
-vanish. -/
+/-- The operations $`m_{i,1,j}`, $`i + j \ge 2`, of a differential bimodule viewed as an $`A_\infty`
+bimodule vanish. -/
 theorem toUngradedAInfinityBimodule_act_eq_zero_of_two_le [CharP R 2]
     (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) {i j : ℕ} (hij : 2 ≤ i + j) :
     (hM.toUngradedAInfinityBimodule hL).act i j = 0 :=
   dgBimoduleAct_eq_zero_of_two_le hM hij
 
-/-- The right module underlying a differential bimodule viewed as an `A∞` bimodule is the
-differential right module viewed as an `A∞` module. -/
+/-- The right module underlying a differential bimodule viewed as an $`A_\infty` bimodule is the
+differential right module viewed as an $`A_\infty` module. -/
 @[simp]
 theorem toRightModule_toUngradedAInfinityBimodule [CharP R 2] (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) :
     (hM.toUngradedAInfinityBimodule hL).toRightModule = hM.toUngradedAInfinityRightModule :=
   (rfl)
 
-/-- A differential bimodule viewed as an `A∞` bimodule is strictly unital for all families of
-elements: its operations `m_{i,1,j}`, `i + j ≥ 2`, vanish. -/
+/-- A differential bimodule viewed as an $`A_\infty` bimodule is strictly unital for all families of
+elements: its operations $`m_{i,1,j}`, $`i + j \ge 2`, vanish. -/
 theorem isStrictlyUnital_toUngradedAInfinityBimodule [CharP R 2]
     (hM : IsUngradedDGRightModule dA dM)
     (hL : ∀ (b : B) (m : M), dM (b • m) = b • dM m + dB b • m) {S T : Type*} (ιB : S → B)
@@ -968,12 +1001,12 @@ namespace IsUngradedDGAlgebra
 
 variable {d : A →ₗ[R] A}
 
-/-- **The identity type `AA` bimodule.** Over a ring of characteristic two, an ungraded
-differential algebra `(A, d)` is an `A∞` bimodule over itself, with `m_{0,1,0} = d`,
-`m_{1,1,0}(a, x) = a * x`, `m_{0,1,1}(x, a) = x * a`, and all other operations zero. It is
-reducible to the differential bimodule `A` over itself, so the API of
-`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityBimodule` (its operations, their vanishing,
-strict unitality and the underlying right module) applies to it directly. -/
+/-- *The identity type $`AA` bimodule.* Over a ring of characteristic two, an ungraded differential
+algebra $`(A, d)` is an $`A_\infty` bimodule over itself, with $`m_{0,1,0} = d`,
+$`m_{1,1,0}(a, x) = a \cdot x`, $`m_{0,1,1}(x, a) = x \cdot a`, and all other operations zero. It is
+reducible to the differential bimodule {lean}`A` over itself, so the API of
+{name}`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityBimodule` (its operations, their
+vanishing, strict unitality and the underlying right module) applies to it directly. -/
 noncomputable abbrev toUngradedAInfinityBimodule [CharP R 2] (hd : IsUngradedDGAlgebra d) :
     UngradedAInfinityBimodule d d A :=
   hd.isUngradedDGRightModule.toUngradedAInfinityBimodule hd.map_smul_left

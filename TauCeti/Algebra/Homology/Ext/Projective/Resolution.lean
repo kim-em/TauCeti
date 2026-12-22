@@ -10,65 +10,80 @@ public import Mathlib.Algebra.Homology.LinearYonedaObj
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import TauCeti.Algebra.Homology.LinearYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Computing `Ext` from projective resolutions
+# Computing {name (full := CategoryTheory.Abelian.Ext)}`Ext` from projective resolutions
 
-Mathlib computes `Extⁿ(X, Y)` from a projective resolution `R` of `X` as the `n`-th cohomology of
-the complex `Hom(R, Y)`: `CategoryTheory.ProjectiveResolution.extMk` builds a class from a cocycle,
-`extMk_surjective` says every class arises that way, and `extMk_eq_zero_iff` identifies the
-coboundaries. Mathlib also packages the computation as an isomorphism of modules
-`CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj` from `Extⁿ(X, Y)` to the
-cohomology `Hⁿ(Hom(R, Y))`.
+Mathlib computes $`\operatorname{Ext}^n(X, Y)` from a projective resolution $`R` of $`X` as the
+$`n`-th cohomology of the complex $`\operatorname{Hom}(R, Y)`:
+{name}`CategoryTheory.ProjectiveResolution.extMk` builds a class from a cocycle,
+{name (full := CategoryTheory.ProjectiveResolution.extMk_surjective)}`extMk_surjective` says every
+class arises that way, and
+{name (full := CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff)}`extMk_eq_zero_iff` identifies
+the coboundaries. Mathlib also packages the computation as an isomorphism of modules
+{name}`CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj` from
+$`\operatorname{Ext}^n(X, Y)` to the cohomology $`H^n(\operatorname{Hom}(R, Y))`.
 
-This file relates the two descriptions: `extIsoHomologyLinearYonedaObj` sends the class
-`extMk f` of a cocycle `f` to `(-1) ^ (n (n + 1) / 2)` times the cohomology class of `f`. The sign
-comes from the sign conventions of the complex of morphisms used to define `Ext`, and it does not
-depend on the resolution. Hence the isomorphism is natural: for a morphism `f : X ⟶ X'` lifted to a
-chain map `φ` between projective resolutions, precomposition with `f` on `Ext` corresponds to the
-map on cohomology induced by `φ`. In particular computing `Ext` from two resolutions of the same
-object related by a chain map gives the same answer.
+This file relates the two descriptions:
+{forward}`CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj` sends the class
+$`\operatorname{extMk}(f)` of a cocycle $`f` to $`(-1)^{n (n + 1) / 2}` times the cohomology class
+of $`f`. The sign comes from the sign conventions of the complex of morphisms used to define
+{name (full := CategoryTheory.Abelian.Ext)}`Ext`, and it does not depend on the resolution. Hence
+the isomorphism is natural: for a morphism $`f : X \longrightarrow X'` lifted to a chain map
+$`\varphi` between projective resolutions, precomposition with $`f` on
+{name (full := CategoryTheory.Abelian.Ext)}`Ext` corresponds to the map on cohomology induced by
+$`\varphi`. In particular computing {name (full := CategoryTheory.Abelian.Ext)}`Ext` from two
+resolutions of the same object related by a chain map gives the same answer.
 
-The file also characterises the vanishing of `Extⁿ(X, Y)` through the exactness of `Hom(R, Y)` in
-degree `n`: in degree `n + 1`, every cocycle `f : Rₙ₊₁ ⟶ Y` is a coboundary; in degree `0`,
-every morphism `R₀ ⟶ Y` killed by `R₁ ⟶ R₀` is zero.
+The file also characterises the vanishing of $`\operatorname{Ext}^n(X, Y)` through the exactness of
+$`\operatorname{Hom}(R, Y)` in degree $`n`: in degree $`n + 1`, every cocycle
+$`f : R_{n+1} \longrightarrow Y` is a coboundary; in degree $`0`, every morphism
+$`R_0 \longrightarrow Y` killed by $`R_1 \longrightarrow R_0` is zero.
 
-It then records the degenerate case of the computation. If the two differentials of `R`
-adjacent to a degree `n + 1` die against `Y` -- that is, if `d (n + 2) (n + 1) ≫ f = 0` for every
-`f : Rₙ₊₁ ⟶ Y` and `d (n + 1) n ≫ g = 0` for every `g : Rₙ ⟶ Y` -- then in that degree no cocycle
-condition and no coboundary survives, and `Extⁿ⁺¹(X, Y)` *is* the term `Hom(Rₙ₊₁, Y)`, linearly
-over the coefficient ring.
+It then records the degenerate case of the computation. If the two differentials of $`R` adjacent to
+a degree $`n + 1` die against $`Y` -- that is, if $`d (n + 2) (n + 1) \gg f = 0` for every
+$`f : R_{n+1} \longrightarrow Y` and $`d (n + 1) n \gg g = 0` for every $`g : R_n \longrightarrow Y`
+-- then in that degree no cocycle condition and no coboundary survives, and
+$`\operatorname{Ext}^{n+1}(X, Y)` _is_ the term $`\operatorname{Hom}(R_{n+1}, Y)`, linearly over the
+coefficient ring.
 
-Degree `0` is deliberately excluded: there `Ext⁰(X, Y)` is `Hom(X, Y)`, which need not be
-`Hom(R₀, Y)`.
+Degree $`0` is deliberately excluded: there $`\operatorname{Ext}^0(X, Y)` is
+$`\operatorname{Hom}(X, Y)`, which need not be $`\operatorname{Hom}(R_0, Y)`.
 
-At the other extreme, a resolution whose terms vanish from degree `n` on bounds the projective
-dimension of `X` by `n`.
+At the other extreme, a resolution whose terms vanish from degree $`n` on bounds the projective
+dimension of $`X` by $`n`.
 
 ## Main definitions
 
-* `CategoryTheory.ProjectiveResolution.extLinearEquiv`: the linear equivalence
-  `Hom(Rₙ₊₁, Y) ≃ₗ Extⁿ⁺¹(X, Y)`, sending `f` to its class.
+* {forward}`CategoryTheory.ProjectiveResolution.extLinearEquiv`: the linear equivalence between
+  $`\operatorname{Hom}(R_{n+1}, Y)` and $`\operatorname{Ext}^{n+1}(X, Y)`, sending $`f` to its
+  class.
 
 ## Main results
 
-* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj_hom_extMk`: the comparison
-  `Extⁿ(X, Y) ≅ Hⁿ(Hom(R, Y))` sends `extMk f` to the class of `f`, up to a sign depending only on
-  `n`.
-* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj_hom_mk₀_comp`: the comparison
-  is natural with respect to chain maps between resolutions lifting a morphism, and
-  `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj_hom_comp_homologyMap` is the
-  case of two resolutions of the same object.
-* `CategoryTheory.ProjectiveResolution.subsingleton_ext_iff_exactAt`: `Extⁿ(X, Y)` vanishes if and
-  only if `Hom(R, Y)` is exact in degree `n`.
-* `CategoryTheory.ProjectiveResolution.hasProjectiveDimensionLT`: a projective resolution whose
-  terms vanish from degree `n` on gives `HasProjectiveDimensionLT X n`.
+* {forward}`CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj_hom_extMk`: the
+  comparison $`\operatorname{Ext}^n(X, Y) \cong H^n(\operatorname{Hom}(R, Y))` sends
+  $`\operatorname{extMk}(f)` to the class of $`f`, up to a sign depending only on $`n`.
+* {forward}`CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj_hom_mk₀_comp`: the
+  comparison is natural with respect to chain maps between resolutions lifting a morphism, and
+  {forward}`CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj_hom_comp_homologyMap`
+  is the case of two resolutions of the same object.
+* {forward}`CategoryTheory.ProjectiveResolution.subsingleton_ext_iff_exactAt`:
+  $`\operatorname{Ext}^n(X, Y)` vanishes if and only if $`\operatorname{Hom}(R, Y)` is exact in
+  degree $`n`.
+* {forward}`CategoryTheory.ProjectiveResolution.hasProjectiveDimensionLT`: a projective resolution
+  whose terms vanish from degree $`n` on gives {name}`CategoryTheory.HasProjectiveDimensionLT` for
+  $`X` and $`n`.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Sections 2.2 and 2.4, for independence of
-  `Ext` from the resolution, and Section 2.5, for `Ext` computed from a projective resolution.
+  {name (full := CategoryTheory.Abelian.Ext)}`Ext` from the resolution, and Section 2.5, for
+  {name (full := CategoryTheory.Abelian.Ext)}`Ext` computed from a projective resolution.
 -/
 
 public section
@@ -85,8 +100,8 @@ section Comparison
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {k : Type t} [Ring k] [Linear k C]
 
-/-- The cohomology class of a cocycle of `Hom(K, Y)`, read through Mathlib's
-`ChainComplex.linearYonedaObjHomologyIso`, is the class of the corresponding cocycle of the
+/-- The cohomology class of a cocycle of $`\operatorname{Hom}(K, Y)`, read through Mathlib's
+{name}`ChainComplex.linearYonedaObjHomologyIso`, is the class of the corresponding cocycle of the
 complex of morphisms; this is the composite of the three isomorphisms defining it. -/
 private theorem homologyπ_comp_linearYonedaObjHomologyIso_hom (K : ChainComplex C ℕ) (Y : C)
     (n : ℕ) :
@@ -100,9 +115,9 @@ private theorem homologyπ_comp_linearYonedaObjHomologyIso_hom (K : ChainComplex
   congr 2
   exact (linearLeftHomologyData' k _ _ _ _ _ (by simp) (by simp)).homologyπ_comp_homologyIso_hom
 
-/-- In degree `n`, Mathlib's `ChainComplex.extendLinearYonedaObjIso` sends a morphism
-`f : Kₙ ⟶ Y` to `(-1) ^ (n (n + 1) / 2)` times the cochain of the complex of morphisms given by
-`f`. -/
+/-- In degree {lean}`n`, Mathlib's {name}`ChainComplex.extendLinearYonedaObjIso` sends a morphism
+$`f : K_n \longrightarrow Y` to $`(-1)^{n (n + 1) / 2}` times the cochain of the complex of
+morphisms given by {lean}`f`. -/
 private theorem extendLinearYonedaObjIso_hom_f_extendXIso_inv (K : ChainComplex C ℕ) (Y : C)
     (n : ℕ) (f : K.X n ⟶ Y) :
     (K.extendLinearYonedaObjIso k Y).hom.f n
@@ -120,10 +135,11 @@ private theorem extendLinearYonedaObjIso_hom_f_extendXIso_inv (K : ChainComplex 
 
 variable [HasExt.{v} C] {X Y : C}
 
-/-- **`Ext` from a projective resolution, on cocycles.** For a projective resolution `P` of `X`
-and a cocycle `z` of `Hom(P, Y)` in degree `n`, Mathlib's comparison
-`Extⁿ(X, Y) ≅ Hⁿ(Hom(P, Y))` sends the class `extMk` of `z` to `(-1) ^ (n (n + 1) / 2)` times the
-cohomology class of `z`. -/
+/-- *$`\operatorname{Ext}` from a projective resolution, on cocycles.* For a projective resolution
+{lean}`P` of {name}`X` and a cocycle {lean}`z` of $`\operatorname{Hom}(P, Y)` in degree {lean}`n`,
+Mathlib's comparison $`\operatorname{Ext}^n(X, Y) \cong H^n(\operatorname{Hom}(P, Y))` sends the
+class {name}`extMk` of {lean}`z` to $`(-1)^{n (n + 1) / 2}` times the cohomology class of {lean}`z`.
+-/
 theorem extIsoHomologyLinearYonedaObj_hom_extMk (P : ProjectiveResolution X) (n : ℕ)
     (z : (P.complex.linearYonedaObj k Y).cycles n) :
     (P.extIsoHomologyLinearYonedaObj (R := k) Y n).hom
@@ -169,10 +185,11 @@ theorem extIsoHomologyLinearYonedaObj_hom_extMk (P : ProjectiveResolution X) (n 
     (P.extEquivCohomologyClass (P.extMk (K.iCycles n z) (n + 1) rfl hf)) = _
   rw [h₄, Units.smul_def, map_zsmul, Iso.hom_inv_id_apply, Units.smul_def]
 
-/-- **`Ext` from projective resolutions is natural.** Let `φ : P ⟶ Q` be a chain map between
-projective resolutions of `X` and `X'` lifting `f : X ⟶ X'`. Under Mathlib's comparisons
-`Extⁿ(-, Y) ≅ Hⁿ(Hom(-, Y))`, precomposition with `f` on `Ext` is the map on cohomology induced by
-`φ`. -/
+/-- *$`\operatorname{Ext}` from projective resolutions is natural.* Let
+$`\varphi : P \longrightarrow Q` be a chain map between projective resolutions of {name}`X` and
+{lean}`X'` lifting $`f : X \longrightarrow X'`. Under Mathlib's comparisons
+$`\operatorname{Ext}^n(-, Y) \cong H^n(\operatorname{Hom}(-, Y))`, precomposition with {lean}`f` on
+$`\operatorname{Ext}` is the map on cohomology induced by {lean}`φ`. -/
 theorem extIsoHomologyLinearYonedaObj_hom_mk₀_comp {X' : C} (f : X ⟶ X')
     (P : ProjectiveResolution X) (Q : ProjectiveResolution X') (φ : P.complex ⟶ Q.complex)
     (comm : φ.f 0 ≫ Q.π.f 0 = P.π.f 0 ≫ f) (n : ℕ) (x : Ext X' Y n) :
@@ -211,9 +228,10 @@ theorem extIsoHomologyLinearYonedaObj_hom_mk₀_comp {X' : C} (f : X ⟶ X')
     (map_zsmul (homologyMap ((TauCeti.ChainComplex.linearYonedaFunctor k Y).map φ.op) n).hom
       (ε : ℤ) _).symm
 
-/-- **`Ext` computed from two resolutions related by a chain map.** If `φ : P ⟶ Q` is a chain map
-between projective resolutions of `X` lying over the identity of `X`, then computing `Extⁿ(X, Y)`
-from `Q` and precomposing with `φ` gives the computation from `P`. -/
+/-- *$`\operatorname{Ext}` computed from two resolutions related by a chain map.* If
+$`\varphi : P \longrightarrow Q` is a chain map between projective resolutions of {name}`X` lying
+over the identity of {name}`X`, then computing $`\operatorname{Ext}^n(X, Y)` from {lean}`Q` and
+precomposing with {lean}`φ` gives the computation from {lean}`P`. -/
 theorem extIsoHomologyLinearYonedaObj_hom_comp_homologyMap (P Q : ProjectiveResolution X)
     (φ : P.complex ⟶ Q.complex) (comm : φ.f 0 ≫ Q.π.f 0 = P.π.f 0) (n : ℕ) :
     (Q.extIsoHomologyLinearYonedaObj (R := k) Y n).hom ≫
@@ -233,8 +251,8 @@ section SubsingletonHom
 
 variable [HasExt.{w} C] {X Y : C}
 
-/-- If the degree-`n` term of a projective resolution has no nonzero morphism to `Y`, then
-`Extⁿ(X,Y)` vanishes. No condition on the neighboring terms is needed. -/
+/-- If the degree-{lean}`n` term of a projective resolution has no nonzero morphism to {lean}`Y`,
+then $`\operatorname{Ext}^n(X,Y)` vanishes. No condition on the neighboring terms is needed. -/
 theorem subsingleton_ext_of_subsingleton_hom (R : ProjectiveResolution X) (n : ℕ)
     [Subsingleton (R.complex.X n ⟶ Y)] : Subsingleton (Ext.{w} X Y n) := by
   apply subsingleton_of_forall_eq 0
@@ -249,8 +267,9 @@ section Vanishing
 
 variable [HasExt.{w} C] {X Y : C} (P : ProjectiveResolution X)
 
-/-- `Ext⁰(X, Y) = Hom(X, Y)` vanishes exactly when every morphism `P₀ ⟶ Y` killed by the
-differential `P₁ ⟶ P₀` of a projective resolution `P` of `X` is zero. -/
+/-- $`\operatorname{Ext}^0(X, Y) = \operatorname{Hom}(X, Y)` vanishes exactly when every morphism
+$`P_0 \longrightarrow Y` killed by the differential $`P_1 \longrightarrow P_0` of a projective
+resolution {lean}`P` of {name}`X` is zero. -/
 theorem subsingleton_ext_zero_iff :
     Subsingleton (Ext.{w} X Y 0) ↔ ∀ f : P.complex.X 0 ⟶ Y, P.complex.d 1 0 ≫ f = 0 → f = 0 := by
   rw [Ext.homEquiv₀.subsingleton_congr]
@@ -264,8 +283,9 @@ theorem subsingleton_ext_zero_iff :
     rw [comp_zero]
     exact h _ (by simp only [Category.assoc, P.complex_d_comp_π_f_zero_assoc, zero_comp])
 
-/-- `Extⁿ⁺¹(X, Y)` vanishes exactly when, for a projective resolution `P` of `X`, every cocycle
-`Pₙ₊₁ ⟶ Y` of the complex `Hom(P, Y)` is a coboundary. -/
+/-- $`\operatorname{Ext}^{n+1}(X, Y)` vanishes exactly when, for a projective resolution {lean}`P`
+of {name}`X`, every cocycle $`P_{n+1} \longrightarrow Y` of the complex $`\operatorname{Hom}(P, Y)`
+is a coboundary. -/
 theorem subsingleton_ext_succ_iff (n : ℕ) :
     Subsingleton (Ext.{w} X Y (n + 1)) ↔
       ∀ f : P.complex.X (n + 1) ⟶ Y, P.complex.d (n + 2) (n + 1) ≫ f = 0 →
@@ -277,8 +297,8 @@ theorem subsingleton_ext_succ_iff (n : ℕ) :
 
 variable (k : Type t) [Ring k] [Linear k C]
 
-/-- `Ext X Y n` vanishes exactly when the complex `Hom(P, Y)` is exact in degree `n`, for any
-projective resolution `P` of `X`. -/
+/-- {lean}`Ext X Y n` vanishes exactly when the complex $`\operatorname{Hom}(P, Y)` is exact in
+degree {lean}`n`, for any projective resolution {lean}`P` of {name}`X`. -/
 theorem subsingleton_ext_iff_exactAt (n : ℕ) :
     Subsingleton (Ext.{w} X Y n) ↔ (P.complex.linearYonedaObj k Y).ExactAt n := by
   cases n with
@@ -287,8 +307,8 @@ theorem subsingleton_ext_iff_exactAt (n : ℕ) :
 
 end Vanishing
 
-/-- A projective resolution of `X` whose terms vanish from degree `n` on shows that `X` has
-projective dimension less than `n`. -/
+/-- A projective resolution of {name}`X` whose terms vanish from degree {lean}`n` on shows that
+{name}`X` has projective dimension less than {lean}`n`. -/
 theorem hasProjectiveDimensionLT {X : C} (R : ProjectiveResolution X) (n : ℕ)
     (h : ∀ i, n ≤ i → Limits.IsZero (R.complex.X i)) : HasProjectiveDimensionLT X n := by
   let := HasExt.standard C
@@ -301,9 +321,11 @@ section LinearEquiv
 
 variable {k : Type t} [Ring k] [Linear k C] [HasExt.{w} C] {X Y : C}
 
-/-- If the two differentials of a projective resolution `R` of `X` adjacent to degree `n + 1`
-become zero after applying `Hom(-, Y)`, then `Extⁿ⁺¹(X, Y)` is the degree `n + 1` term of that
-`Hom`-complex, `k`-linearly. The class of `f` is `CategoryTheory.ProjectiveResolution.extMk f`. -/
+/-- If the two differentials of a projective resolution {lean}`R` of {name}`X` adjacent to degree
+$`n + 1` become zero after applying $`\operatorname{Hom}(-, Y)`, then
+$`\operatorname{Ext}^{n+1}(X, Y)` is the degree $`n + 1` term of that {name}`Hom`-complex,
+{lean}`k`-linearly. The class of $`f` is {name}`CategoryTheory.ProjectiveResolution.extMk` applied
+to $`f`. -/
 noncomputable def extLinearEquiv (R : ProjectiveResolution X) (n : ℕ)
     (h₁ : ∀ f : R.complex.X (n + 1) ⟶ Y, R.complex.d (n + 2) (n + 1) ≫ f = 0)
     (h₂ : ∀ g : R.complex.X n ⟶ Y, R.complex.d (n + 1) n ≫ g = 0) :

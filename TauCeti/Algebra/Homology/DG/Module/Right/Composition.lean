@@ -10,18 +10,21 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Complex
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition in differential graded right-module Hom complexes
 
-Homogeneous right-module cochains are closed under composition.  If `g` has degree `p` and `f`
-has degree `q`, their composite has degree `p + q`, and the graded-commutator differential obeys
+Homogeneous right-module cochains are closed under composition.  If $`g` has degree $`p` and $`f`
+has degree $`q`, their composite has degree $`p + q`, and the graded-commutator differential obeys
 
-`\delta(g \circ f) = \delta(g) \circ f + (-1)^p g \circ \delta(f)`.
+$`\delta(g \circ f) = \delta(g) \circ f + (-1)^p g \circ \delta(f)`.
 
 Consequently composition assembles into a morphism of cochain complexes
 
-`Hom(N, P) \otimes Hom(M, N) \longrightarrow Hom(M, P)`.
+$`\operatorname{Hom}(N, P) \otimes \operatorname{Hom}(M, N) \longrightarrow \operatorname{Hom}(M, P)`.
 
 The order of the tensor factors is Keller's order: the map applied second occurs first.  This is
 also the order for which the tensor-product differential gives the displayed Leibniz rule.  The
@@ -29,14 +32,15 @@ closed composition and unit maps are the algebraic input for the DG category of 
 
 ## Main definitions
 
-* `TauCeti.dgRightModuleCochains.comp`: composition of homogeneous right-module cochains.
-* `TauCeti.dgRightModuleCochainCompTensor`: composition on a pair of homogeneous degrees.
-* `TauCeti.dgRightModuleHomComplexComp`: composition as a morphism of cochain complexes.
-* `TauCeti.dgRightModuleHomComplexUnit`: the identity cochain as a morphism from the tensor unit.
+* {forward}`TauCeti.dgRightModuleCochains.comp`: composition of homogeneous right-module cochains.
+* {forward}`TauCeti.dgRightModuleCochainCompTensor`: composition on a pair of homogeneous degrees.
+* {forward}`TauCeti.dgRightModuleHomComplexComp`: composition as a morphism of cochain complexes.
+* {forward}`TauCeti.dgRightModuleHomComplexUnit`: the identity cochain as a morphism from the tensor
+  unit.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 2.
+* B. Keller, _Deriving DG categories_, Section 2.
 -/
 
 public section

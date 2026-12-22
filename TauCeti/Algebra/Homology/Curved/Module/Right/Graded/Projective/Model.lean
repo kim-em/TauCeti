@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Free
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Basic
 public import TauCeti.CategoryTheory.Triangulated.Orthogonal.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded-projective replacements of curved modules
 
-Let `(A, d, w)` be a right-convention curved DG algebra. Positselski's graded-projective model of
+Let $`(A, d, w)` be a right-convention curved DG algebra. Positselski's graded-projective model of
 the contraderived category (Theorem 7.9(b)) says that, under a bound on the projective dimensions
 of countable products of projective graded modules, the curved modules whose underlying graded
 module is projective compute the contraderived category. Its proof has two steps: a product
@@ -21,40 +24,43 @@ underlying graded module has finite projective dimension, and a finite resolutio
 the latter by a graded-projective module. This file proves the second step, and the resulting
 model theorem when every graded right module has finite projective dimension.
 
-**Finite projective dimension.** If the underlying graded module of `X` has projective dimension
-`< n`, there is a morphism `s : P ⟶ X` in the curved homotopy category with `P` graded-projective
-and absolutely acyclic cone (`exists_gradedProjective_absolutelyAcyclic_trW`). Choose an
-epimorphism `Q ⟶ X` from a contractible graded-projective module, with kernel `K`. The underlying
-graded module of `K` has projective dimension `< n - 1`, and since `Q` is zero in the homotopy
-category, the totalization of `K ⟶ Q ⟶ X` provides a morphism `K[1] ⟶ X` with absolutely acyclic
-cone (`exists_absolutelyAcyclic_trW_of_shortExact_of_isZero`). Replacing `K` by induction and
-shifting gives `s`.
+*Finite projective dimension.* If the underlying graded module of $`X` has projective dimension
+$`< n`, there is a morphism $`s : P \longrightarrow X` in the curved homotopy category with $`P`
+graded-projective and absolutely acyclic cone
+({forward (full := TauCeti.CurvedDGRightModuleCat.exists_gradedProjective_absolutelyAcyclic_trW)}`exists_gradedProjective_absolutelyAcyclic_trW`).
+Choose an epimorphism $`Q \longrightarrow X` from a contractible graded-projective module, with
+kernel $`K`. The underlying graded module of $`K` has projective dimension $`< n - 1`, and since
+$`Q` is zero in the homotopy category, the totalization of $`K \longrightarrow Q \longrightarrow X`
+provides a morphism $`K[1] \longrightarrow X` with absolutely acyclic cone
+({name (full := TauCeti.CurvedDGRightModuleCat.exists_absolutelyAcyclic_trW_of_shortExact_of_isZero)}`exists_absolutelyAcyclic_trW_of_shortExact_of_isZero`).
+Replacing $`K` by induction and shifting gives $`s`.
 
-**The model theorem.** Graded-projective modules are left orthogonal to the contraacyclic ones, so
-the localization `Q_ctr` to the contraderived category is fully faithful on them, with no
-hypothesis on `A`. When every graded right module has finite projective dimension, for instance
+*The model theorem.* Graded-projective modules are left orthogonal to the contraacyclic ones, so the
+localization $`Q_{\mathrm{ctr}}` to the contraderived category is fully faithful on them, with no
+hypothesis on $`A`. When every graded right module has finite projective dimension, for instance
 when the graded right global dimension is finite, every curved module has a graded-projective
-replacement, so `Q_ctr` restricts to an equivalence from the full subcategory of graded-projective
-modules of the curved homotopy category onto the contraderived category
-(`ContraderivedCategory.gradedProjectiveEquivalence`). No product totalization is needed in this
-case. Under Positselski's condition `(**)` alone, a curved module need not have finite graded
-projective dimension, and the first step is still required.
+replacement, so $`Q_{\mathrm{ctr}}` restricts to an equivalence from the full subcategory of
+graded-projective modules of the curved homotopy category onto the contraderived category
+({forward (full := TauCeti.CurvedDGRightModuleCat.ContraderivedCategory.gradedProjectiveEquivalence)}`ContraderivedCategory.gradedProjectiveEquivalence`).
+No product totalization is needed in this case. Under Positselski's condition $`(**)` alone, a
+curved module need not have finite graded projective dimension, and the first step is still
+required.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.exists_gradedProjective_absolutelyAcyclic_trW`: a curved module
-  whose underlying graded module has finite projective dimension receives a morphism with
+* {forward}`TauCeti.CurvedDGRightModuleCat.exists_gradedProjective_absolutelyAcyclic_trW`: a curved
+  module whose underlying graded module has finite projective dimension receives a morphism with
   absolutely acyclic cone from a graded-projective module.
-* `TauCeti.CurvedDGRightModuleCat.ContraderivedCategory.isEquivalence_ι_comp_Q`: if every graded
-  right module has finite projective dimension, graded-projective modules compute the
+* {forward}`TauCeti.CurvedDGRightModuleCat.ContraderivedCategory.isEquivalence_ι_comp_Q`: if every
+  graded right module has finite projective dimension, graded-projective modules compute the
   contraderived category.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6 and Theorem 7.9(b).
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6 and Theorem 7.9(b).
 -/
 
 public section
@@ -75,7 +81,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 
 /-! ### Graded-projective replacements in finite projective dimension -/
 
-/-- A curved module whose underlying graded module has projective dimension `< m + 1` receives a
+/-- A curved module whose underlying graded module has projective dimension $`< m + 1` receives a
 morphism with absolutely acyclic cone from a graded-projective module. -/
 private theorem exists_gradedProjective_absolutelyAcyclic_trW_of_succ :
     ∀ (m : ℕ) (M : CurvedDGRightModuleCat.{u, u, u} h),
@@ -96,9 +102,9 @@ private theorem exists_gradedProjective_absolutelyAcyclic_trW_of_succ :
     exact ⟨P⟦(1 : ℤ)⟧, s⟦(1 : ℤ)⟧' ≫ t, (gradedProjective R h).le_shift 1 _ hP,
       MorphismProperty.comp_mem _ _ _ (hs.shift 1) ht⟩
 
-/-- **Graded-projective replacement.** If the underlying graded module of a curved module `X` has
-finite projective dimension, there is a morphism `P ⟶ X` in the curved homotopy category from a
-graded-projective module `P` whose cone is absolutely acyclic. -/
+/-- *Graded-projective replacement.* If the underlying graded module of a curved module {lean}`X`
+has finite projective dimension, there is a morphism $`P \longrightarrow X` in the curved homotopy
+category from a graded-projective module $`P` whose cone is absolutely acyclic. -/
 theorem exists_gradedProjective_absolutelyAcyclic_trW (n : ℕ)
     (X : DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h))
     [HasProjectiveDimensionLT (toGradedModuleCat X.underlying) n] :
@@ -130,7 +136,7 @@ variable
     ∃ n, HasProjectiveDimensionLT V n)
 include hn
 
-/-- **The graded-projective model in finite projective dimension.** If every graded right module
+/-- *The graded-projective model in finite projective dimension.* If every graded right module
 has finite projective dimension, the localization to the contraderived category restricts to an
 equivalence on the full subcategory of graded-projective curved modules. -/
 theorem isEquivalence_ι_comp_Q : ((gradedProjective R h).ι ⋙ Q R h).IsEquivalence :=
@@ -149,7 +155,7 @@ noncomputable def gradedProjectiveEquivalence :
   have := isEquivalence_ι_comp_Q (R := R) (h := h) hn
   ((gradedProjective R h).ι ⋙ Q R h).asEquivalence
 
-/-- The functor of `gradedProjectiveEquivalence` is the localization functor. -/
+/-- The functor of {name}`gradedProjectiveEquivalence` is the localization functor. -/
 @[simp]
 theorem gradedProjectiveEquivalence_functor :
     (gradedProjectiveEquivalence R h hn).functor = (gradedProjective R h).ι ⋙ Q R h :=

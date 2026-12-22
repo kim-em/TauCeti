@@ -11,66 +11,77 @@ public import TauCeti.CategoryTheory.Exact.KernelCokernelPair
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.CategoryTheory.Exact.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The short exact sequence of cycles of a complex
 
-Let `K` be a homological complex in a category with homology, for instance an abelian category,
-and write `Zᵢ` for its cycles.  The cycles form a complex `K.cyclesComplex` with zero
-differential, and so do the cokernels `Kᵢ / Zᵢ` of the inclusions of the cycles
-(`K.cyclesCokernelComplex`).  Since the differential of `K` lands in the cycles, the inclusions
-and the projections are chain maps, and they form a short complex of complexes
+Let $`K` be a homological complex in a category with homology, for instance an abelian category, and
+write $`Z_i` for its cycles. The cycles form a complex {forward}`HomologicalComplex.cyclesComplex`
+of $`K` with zero differential, and so do the cokernels $`K_i / Z_i` of the inclusions of the cycles
+({forward}`HomologicalComplex.cyclesCokernelComplex` of $`K`). Since the differential of $`K` lands
+in the cycles, the inclusions and the projections are chain maps, and they form a short complex of
+complexes
 
-`0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0`
+$`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0`
 
-(`K.cyclesComplexShortComplex`), functorial in `K`.  It is a kernel–cokernel pair, since
-degreewise the inclusion of the cycles is a kernel of the projection onto their cokernel, and
-hence short exact.  In each degree where the inclusion of the cycles of `K` is a split
-monomorphism, so is the first map of this sequence; in an abelian category the sequence is then
-split in that degree, as happens for a complex of projective modules over a principal ideal
-domain.  The inclusion of the cycles induces an epimorphism on homology, and the projection onto
-`K / Z(K)` induces zero on homology, so in the abelian case the long exact homology sequence shows
-that the connecting morphisms are monomorphisms.  In a degree where the differential out of `K`
-vanishes, so does the homology of `K / Z(K)`.
+({forward}`HomologicalComplex.cyclesComplexShortComplex` of $`K`), functorial in $`K`. It is a
+kernel–cokernel pair, since degreewise the inclusion of the cycles is a kernel of the projection
+onto their cokernel, and hence short exact. In each degree where the inclusion of the cycles of $`K`
+is a split monomorphism, so is the first map of this sequence; in an abelian category the sequence
+is then split in that degree, as happens for a complex of projective modules over a principal ideal
+domain. The inclusion of the cycles induces an epimorphism on homology, and the projection onto
+$`K / Z(K)` induces zero on homology, so in the abelian case the long exact homology sequence shows
+that the connecting morphisms are monomorphisms. In a degree where the differential out of $`K`
+vanishes, so does the homology of $`K / Z(K)`.
 
 Tensoring this sequence with a second complex compares the homology of a tensor product with
 tensor products of homology, which is how it enters the Künneth formula.
 
 ## Main definitions and results
 
-* `HomologicalComplex.cyclesComplex`, `HomologicalComplex.cyclesCokernelComplex` and
-  `HomologicalComplex.cyclesComplexShortComplex`: the complexes and the short complex.
-* `HomologicalComplex.cyclesComplexShortComplex_isKernelCokernelPair` and
-  `HomologicalComplex.cyclesComplexShortComplex_shortExact`: it is a kernel–cokernel pair, and
-  short exact.
-* `HomologicalComplex.cyclesComplexShortComplexMap`: the morphism of short complexes induced by a
-  chain map.
-* `HomologicalComplex.epi_homologyMap_cyclesComplexShortComplex_f`: the inclusion of the cycles
-  is an epimorphism on homology.
-* `HomologicalComplex.homologyMap_cyclesComplexShortComplex_g`: the projection is zero on
+* {forward}`HomologicalComplex.cyclesComplex`, {forward}`HomologicalComplex.cyclesCokernelComplex`
+  and {forward}`HomologicalComplex.cyclesComplexShortComplex`: the complexes and the short complex.
+* {forward}`HomologicalComplex.cyclesComplexShortComplex_isKernelCokernelPair` and
+  {forward}`HomologicalComplex.cyclesComplexShortComplex_shortExact`: it is a kernel–cokernel pair,
+  and short exact.
+* {forward}`HomologicalComplex.cyclesComplexShortComplexMap`: the morphism of short complexes
+  induced by a chain map.
+* {forward}`HomologicalComplex.epi_homologyMap_cyclesComplexShortComplex_f`: the inclusion of the
+  cycles is an epimorphism on homology.
+* {forward}`HomologicalComplex.homologyMap_cyclesComplexShortComplex_g`: the projection is zero on
   homology.
-* `HomologicalComplex.isZero_homology_cyclesComplexShortComplex_X₃_of_d_eq_zero`: the homology of
-  `K / Z(K)` vanishes in a degree where the differential out of `K` does; for a chain complex
-  this holds in every degree `q` which is not of the form `q' + 1`, such as degree zero for chain
-  complexes indexed by `ℕ`
-  (`HomologicalComplex.isZero_homology_cyclesComplexShortComplex_X₃_of_forall_add_one_ne`).
-* `HomologicalComplex.homologyPresentation`, `HomologicalComplex.homologyPresentation_shortExact`,
-  `HomologicalComplex.homologyPresentationX₁Iso`, `HomologicalComplex.homologyPresentationX₂Iso`,
-  and `HomologicalComplex.homologyPresentationMap`: in an abelian category, the short exact
-  presentation `0 ⟶ H_i(K / Z(K)) ⟶ H_j(Z(K)) ⟶ H_j(K) ⟶ 0` for `c.Rel i j`, the canonical
-  identifications of its first two terms with `K_i / Z_i(K)` and `Z_j(K)`, and its functoriality.
+* {forward}`HomologicalComplex.isZero_homology_cyclesComplexShortComplex_X₃_of_d_eq_zero`: the
+  homology of $`K / Z(K)` vanishes in a degree where the differential out of $`K` does; for a chain
+  complex this holds in every degree $`q` which is not of the form $`q' + 1`, such as degree zero
+  for chain complexes indexed by $`\mathbb{N}`
+  ({forward}`HomologicalComplex.isZero_homology_cyclesComplexShortComplex_X₃_of_forall_add_one_ne`).
+* {forward}`HomologicalComplex.homologyPresentation`,
+  {forward}`HomologicalComplex.homologyPresentation_shortExact`,
+  {forward}`HomologicalComplex.homologyPresentationX₁Iso`,
+  {forward}`HomologicalComplex.homologyPresentationX₂Iso`, and
+  {forward}`HomologicalComplex.homologyPresentationMap`: in an abelian category, the short exact
+  presentation
+  $`0 \longrightarrow H_i(K / Z(K)) \longrightarrow H_j(Z(K)) \longrightarrow H_j(K) \longrightarrow 0`
+  for $`i` and $`j` related by {name}`ComplexShape.Rel` of $`c`, the canonical identifications of
+  its first two terms with $`K_i / Z_i(K)` and $`Z_j(K)`, and its functoriality.
 
 ## Implementation notes
 
 The two complexes are reducible, so that their terms are seen to be the cycles and their cokernels
-when typing the components `K.iCycles i` and `cokernel.π (K.iCycles i)` of the chain maps, here
-and in the files using them.  The body of `HomologicalComplex.cyclesComplexShortComplex` is not
-exposed; it is characterised by the lemmas `cyclesComplexShortComplex_X₁` and its siblings, which
-identify its terms, differentials and components.
+when typing the components of the chain maps, the inclusion of the cycles of $`K` in degree $`i`
+and its cokernel projection {name}`CategoryTheory.Limits.cokernel.π`, here and in the files using
+them. The body of
+{forward}`HomologicalComplex.cyclesComplexShortComplex` is not exposed; it is characterised by the
+lemmas
+{forward (full := HomologicalComplex.cyclesComplexShortComplex_X₁)}`cyclesComplexShortComplex_X₁`
+and its siblings, which identify its terms, differentials and components.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6, proof of Theorem 3.6.3.
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6, proof of Theorem 3.6.3.
 -/
 
 public section
@@ -86,17 +97,19 @@ section
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] [CategoryWithHomology C] {ι : Type*}
   {c : ComplexShape ι} (K : HomologicalComplex C c)
 
-/-- The complex of cycles of `K`, with zero differential. -/
+/-- The complex of cycles of {lean}`K`, with zero differential. -/
 abbrev cyclesComplex : HomologicalComplex C c :=
   graded c fun i ↦ K.cycles i
 
-/-- The complex of cokernels of the inclusions of the cycles of `K`, with zero differential. -/
+/-- The complex of cokernels of the inclusions of the cycles of {lean}`K`, with zero differential.
+-/
 abbrev cyclesCokernelComplex : HomologicalComplex C c :=
   graded c fun i ↦ cokernel (K.iCycles i)
 
-/-- The sequence of complexes `0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0` given by the inclusions of the cycles
-and the projections onto their cokernels.  It is short exact
-(`HomologicalComplex.cyclesComplexShortComplex_shortExact`). -/
+/-- The sequence of complexes
+$`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0` given by the
+inclusions of the cycles and the projections onto their cokernels. It is short exact
+({forward}`HomologicalComplex.cyclesComplexShortComplex_shortExact`). -/
 def cyclesComplexShortComplex : ShortComplex (HomologicalComplex C c) where
   X₁ := K.cyclesComplex
   X₂ := K
@@ -109,23 +122,23 @@ def cyclesComplexShortComplex : ShortComplex (HomologicalComplex C c) where
       comm' i j _ := by simp [← K.toCycles_i_assoc] }
   zero := by ext; simp
 
-/-- The first term of the cycle sequence of `K` is the complex of cycles `Z(K)`. -/
+/-- The first term of the cycle sequence of {lean}`K` is the complex of cycles $`Z(K)`. -/
 @[simp] lemma cyclesComplexShortComplex_X₁ : K.cyclesComplexShortComplex.X₁ = K.cyclesComplex :=
   (rfl)
 
-/-- The middle term of the cycle sequence of `K` is `K` itself. -/
+/-- The middle term of the cycle sequence of {lean}`K` is {lean}`K` itself. -/
 @[simp] lemma cyclesComplexShortComplex_X₂ : K.cyclesComplexShortComplex.X₂ = K := (rfl)
 
-/-- The last term of the cycle sequence of `K` is the complex `K / Z(K)`. -/
+/-- The last term of the cycle sequence of {lean}`K` is the complex $`K / Z(K)`. -/
 @[simp] lemma cyclesComplexShortComplex_X₃ :
     K.cyclesComplexShortComplex.X₃ = K.cyclesCokernelComplex :=
   (rfl)
 
-/-- The first term `Z(K)` of the cycle sequence has zero differential. -/
+/-- The first term $`Z(K)` of the cycle sequence has zero differential. -/
 @[simp] lemma cyclesComplexShortComplex_X₁_d (i j : ι) : K.cyclesComplexShortComplex.X₁.d i j = 0 :=
   (rfl)
 
-/-- The last term `K / Z(K)` of the cycle sequence has zero differential. -/
+/-- The last term $`K / Z(K)` of the cycle sequence has zero differential. -/
 @[simp] lemma cyclesComplexShortComplex_X₃_d (i j : ι) : K.cyclesComplexShortComplex.X₃.d i j = 0 :=
   (rfl)
 
@@ -143,7 +156,7 @@ lemma cyclesComplexShortComplex_g_f (i : ι) :
       eqToHom (by simp) ≫ cokernel.π (K.iCycles i) ≫ eqToHom (by simp) :=
   (Category.comp_id _).symm.trans (Category.id_comp _).symm
 
-/-- In each degree where the inclusion of the cycles of `K` is a split monomorphism, so is the
+/-- In each degree where the inclusion of the cycles of {lean}`K` is a split monomorphism, so is the
 first map of the cycle sequence. -/
 instance isSplitMono_cyclesComplexShortComplex_f_f (i : ι) [IsSplitMono (K.iCycles i)] :
     IsSplitMono (K.cyclesComplexShortComplex.f.f i) :=
@@ -153,7 +166,7 @@ instance isSplitMono_cyclesComplexShortComplex_f_f (i : ι) [IsSplitMono (K.iCyc
 instance mono_cyclesComplexShortComplex_f_f (i : ι) : Mono (K.cyclesComplexShortComplex.f.f i) :=
   inferInstanceAs (Mono (K.iCycles i))
 
-/-- The first map `Z(K) ⟶ K` of the cycle sequence is a monomorphism. -/
+/-- The first map $`Z(K) \longrightarrow K` of the cycle sequence is a monomorphism. -/
 instance mono_cyclesComplexShortComplex_f : Mono K.cyclesComplexShortComplex.f :=
   mono_of_mono_f _ inferInstance
 
@@ -161,12 +174,12 @@ instance mono_cyclesComplexShortComplex_f : Mono K.cyclesComplexShortComplex.f :
 instance epi_cyclesComplexShortComplex_g_f (i : ι) : Epi (K.cyclesComplexShortComplex.g.f i) :=
   inferInstanceAs (Epi (cokernel.π (K.iCycles i)))
 
-/-- The second map `K ⟶ K / Z(K)` of the cycle sequence is an epimorphism. -/
+/-- The second map $`K \longrightarrow K / Z(K)` of the cycle sequence is an epimorphism. -/
 instance epi_cyclesComplexShortComplex_g : Epi K.cyclesComplexShortComplex.g :=
   epi_of_epi_f _ inferInstance
 
-/-- The first map `Z(K) ⟶ K` of the cycle sequence is a kernel of the second, and the second
-map `K ⟶ K / Z(K)` is a cokernel of the first. -/
+/-- The first map $`Z(K) \longrightarrow K` of the cycle sequence is a kernel of the second, and the
+second map $`K \longrightarrow K / Z(K)` is a cokernel of the first. -/
 lemma cyclesComplexShortComplex_isKernelCokernelPair :
     TauCeti.IsKernelCokernelPair K.cyclesComplexShortComplex :=
   -- In degree `i`, the cycles are a kernel of the differential, which factors through the
@@ -177,7 +190,9 @@ lemma cyclesComplexShortComplex_isKernelCokernelPair :
         (cokernel.π_desc (K.iCycles i) (K.d i (c.next i)) (K.iCycles_d i _))⟩
       nonempty_gIsCokernel := ⟨cokernelIsCokernel (K.iCycles i)⟩ }
 
-/-- The sequence of complexes `0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0` is short exact. -/
+/-- The sequence of complexes
+$`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0` is short
+exact. -/
 lemma cyclesComplexShortComplex_shortExact : K.cyclesComplexShortComplex.ShortExact := by
   -- The complex of the cokernels of the identities of the `Kᵢ` is a zero object.
   have : HasZeroObject (HomologicalComplex C c) := ⟨graded c fun i ↦ cokernel (𝟙 (K.X i)), by
@@ -197,14 +212,14 @@ instance epi_homologyMap_cyclesComplexShortComplex_f (i : ι) :
   rw [hf]
   exact K.epi_homologyMap_fromGraded _ i
 
-/-- The projection of `K` onto `K / Z(K)` induces zero on cycles. -/
+/-- The projection of {lean}`K` onto $`K / Z(K)` induces zero on cycles. -/
 @[simp]
 lemma cyclesMap_cyclesComplexShortComplex_g (i : ι) :
     cyclesMap K.cyclesComplexShortComplex.g i = 0 := by
   rw [← cancel_mono (K.cyclesComplexShortComplex.X₃.iCycles i), cyclesMap_i, zero_comp]
   exact cokernel.condition _
 
-/-- The projection of `K` onto `K / Z(K)` induces zero on homology. -/
+/-- The projection of {lean}`K` onto $`K / Z(K)` induces zero on homology. -/
 @[simp]
 lemma homologyMap_cyclesComplexShortComplex_g (i : ι) :
     homologyMap K.cyclesComplexShortComplex.g i = 0 := by
@@ -215,9 +230,11 @@ section Map
 
 variable {K} {L : HomologicalComplex C c} (φ : K ⟶ L)
 
-/-- A chain map `φ : K ⟶ L` induces a morphism from the cycle sequence
-`0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0` to `0 ⟶ Z(L) ⟶ L ⟶ L / Z(L) ⟶ 0`: it is `φ` on the middle terms,
-and the maps induced by `φ` on cycles and on their cokernels on the outer terms. -/
+/-- A chain map $`\varphi : K \longrightarrow L` induces a morphism from the cycle sequence
+$`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0` to
+$`0 \longrightarrow Z(L) \longrightarrow L \longrightarrow L / Z(L) \longrightarrow 0`: it is
+{lean}`φ` on the middle terms, and the maps induced by {lean}`φ` on cycles and on their cokernels on
+the outer terms. -/
 def cyclesComplexShortComplexMap : K.cyclesComplexShortComplex ⟶ L.cyclesComplexShortComplex where
   τ₁ :=
     { f i := cyclesMap φ i
@@ -229,22 +246,22 @@ def cyclesComplexShortComplexMap : K.cyclesComplexShortComplex ⟶ L.cyclesCompl
   comm₁₂ := by ext; simp [cyclesComplexShortComplex]
   comm₂₃ := by ext; simp [cyclesComplexShortComplex]
 
-/-- In each degree, the morphism of cycle sequences induced by `φ` is the induced map on cycles
-on the first terms. -/
+/-- In each degree, the morphism of cycle sequences induced by {lean}`φ` is the induced map on
+cycles on the first terms. -/
 @[simp]
 lemma cyclesComplexShortComplexMap_τ₁_f (i : ι) :
     (cyclesComplexShortComplexMap φ).τ₁.f i =
       eqToHom (by simp) ≫ cyclesMap φ i ≫ eqToHom (by simp) :=
   (Category.comp_id _).symm.trans (Category.id_comp _).symm
 
-/-- On the middle terms, the morphism of cycle sequences induced by `φ` is `φ`. -/
+/-- On the middle terms, the morphism of cycle sequences induced by {lean}`φ` is {lean}`φ`. -/
 @[simp]
 lemma cyclesComplexShortComplexMap_τ₂ :
     (cyclesComplexShortComplexMap φ).τ₂ =
       eqToHom K.cyclesComplexShortComplex_X₂ ≫ φ ≫ eqToHom L.cyclesComplexShortComplex_X₂.symm :=
   (Category.comp_id _).symm.trans (Category.id_comp _).symm
 
-/-- In each degree, the morphism of cycle sequences induced by `φ` is the induced map on the
+/-- In each degree, the morphism of cycle sequences induced by {lean}`φ` is the induced map on the
 cokernels of the inclusions of the cycles on the last terms. -/
 @[simp]
 lemma cyclesComplexShortComplexMap_τ₃_f (i : ι) :
@@ -273,17 +290,18 @@ lemma cyclesComplexShortComplexMap_comp {M : HomologicalComplex C c} (φ' : L �
 
 end Map
 
-/-- If the differential of `K` out of degree `i` vanishes, all of `Kᵢ` consists of cycles, so the
-third term `K / Z(K)` of the cycle sequence has zero homology in degree `i`. -/
+/-- If the differential of {lean}`K` out of degree {lean}`i` vanishes, all of $`K_i` consists of
+cycles, so the third term $`K / Z(K)` of the cycle sequence has zero homology in degree {lean}`i`.
+-/
 lemma isZero_homology_cyclesComplexShortComplex_X₃_of_d_eq_zero (i : ι)
     (h : K.d i (c.next i) = 0) : IsZero (K.cyclesComplexShortComplex.X₃.homology i) := by
   have := K.isIso_iCycles i _ rfl h
   exact (K.cyclesCokernelComplex.sc i).isZero_homology_of_isZero_X₂
     (isZero_cokernel_of_epi (K.iCycles i))
 
-/-- For a chain complex, all of `K_q` consists of cycles when `q` is not of the form `q' + 1`, for
-instance for `q = 0` and chain complexes indexed by `ℕ`, so the third term `K / Z(K)` of the cycle
-sequence has zero homology in degree `q`. -/
+/-- For a chain complex, all of $`K_q` consists of cycles when {lean}`q` is not of the form
+$`q' + 1`, for instance for $`q = 0` and chain complexes indexed by $`\mathbb{N}`, so the third term
+$`K / Z(K)` of the cycle sequence has zero homology in degree {lean}`q`. -/
 lemma isZero_homology_cyclesComplexShortComplex_X₃_of_forall_add_one_ne {α : Type*}
     [AddRightCancelSemigroup α] [One α] (K : ChainComplex C α) {q : α} (hq : ∀ q', q' + 1 ≠ q) :
     IsZero (K.cyclesComplexShortComplex.X₃.homology q) :=
@@ -296,26 +314,32 @@ section Abelian
 variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex C c)
 
-/-- The connecting morphisms of `0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0` are monomorphisms. -/
+/-- The connecting morphisms of
+$`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0` are
+monomorphisms. -/
 instance mono_δ_cyclesComplexShortComplex {i j : ι} (hij : c.Rel i j) :
     Mono (K.cyclesComplexShortComplex_shortExact.δ i j hij) :=
   (K.cyclesComplexShortComplex_shortExact.homology_exact₃ i j hij).mono_g
     (K.homologyMap_cyclesComplexShortComplex_g i)
 
-/-- For `c.Rel i j`, the short complex `H_i(K / Z(K)) ⟶ H_j(Z(K)) ⟶ H_j(K)` formed by the
-connecting morphism of `0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0` and the map induced by the inclusion of the
-cycles. It is short exact (`HomologicalComplex.homologyPresentation_shortExact`), and since `Z(K)`
-and `K / Z(K)` have zero differentials its first two terms are canonically isomorphic to
-`K_i / Z_i(K)` (`HomologicalComplex.homologyPresentationX₁Iso`) and `Z_j(K)`
-(`HomologicalComplex.homologyPresentationX₂Iso`). -/
+/-- For {lean}`c.Rel i j`, the short complex
+$`H_i(K / Z(K)) \longrightarrow H_j(Z(K)) \longrightarrow H_j(K)` formed by the connecting morphism
+of $`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0` and the
+map induced by the inclusion of the cycles. It is short exact
+({forward}`HomologicalComplex.homologyPresentation_shortExact`), and since $`Z(K)` and $`K / Z(K)`
+have zero differentials its first two terms are canonically isomorphic to $`K_i / Z_i(K)`
+({forward}`HomologicalComplex.homologyPresentationX₁Iso`) and $`Z_j(K)`
+({forward}`HomologicalComplex.homologyPresentationX₂Iso`). -/
 abbrev homologyPresentation (i j : ι) (hij : c.Rel i j) : ShortComplex C :=
   ShortComplex.mk (K.cyclesComplexShortComplex_shortExact.δ i j hij)
     (homologyMap K.cyclesComplexShortComplex.f j ≫
       eqToHom (congrArg (·.homology j) K.cyclesComplexShortComplex_X₂)) (by simp)
 
-/-- `H_i(K / Z(K)) ⟶ H_j(Z(K)) ⟶ H_j(K)` is short exact: it is a piece of the long exact homology
-sequence of `0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0`, whose connecting morphisms are monomorphisms and whose
-map `H(Z(K)) ⟶ H(K)` is an epimorphism. -/
+/-- $`H_i(K / Z(K)) \longrightarrow H_j(Z(K)) \longrightarrow H_j(K)` is short exact: it is a piece
+of the long exact homology sequence of
+$`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0`, whose
+connecting morphisms are monomorphisms and whose map $`H(Z(K)) \longrightarrow H(K)` is an
+epimorphism. -/
 lemma homologyPresentation_shortExact (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentation i j hij).ShortExact where
   exact := (ShortComplex.exact_iff_of_iso (ShortComplex.isoMk
@@ -329,14 +353,14 @@ lemma homologyPresentation_shortExact (i j : ι) (hij : c.Rel i j) :
   mono_f := K.mono_δ_cyclesComplexShortComplex hij
   epi_g := epi_comp _ _
 
-/-- The first term `H_i(K / Z(K))` of `HomologicalComplex.homologyPresentation` is canonically
-isomorphic to `K_i / Z_i(K)` because `K / Z(K)` has zero differential. -/
+/-- The first term $`H_i(K / Z(K))` of {name}`HomologicalComplex.homologyPresentation` is
+canonically isomorphic to $`K_i / Z_i(K)` because $`K / Z(K)` has zero differential. -/
 def homologyPresentationX₁Iso (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentation i j hij).X₁ ≅ cokernel (K.iCycles i) :=
   (K.cyclesComplexShortComplex.X₃.XIsoHomologyOfDEqZero i (by simp) (by simp)).symm ≪≫
     eqToIso (by simp)
 
-/-- The forward map of `HomologicalComplex.homologyPresentationX₁Iso`. -/
+/-- The forward map of {name}`HomologicalComplex.homologyPresentationX₁Iso`. -/
 @[simp]
 lemma homologyPresentationX₁Iso_hom (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentationX₁Iso i j hij).hom =
@@ -344,7 +368,7 @@ lemma homologyPresentationX₁Iso_hom (i j : ι) (hij : c.Rel i j) :
         eqToHom (by simp) :=
   (rfl)
 
-/-- The inverse map of `HomologicalComplex.homologyPresentationX₁Iso`. -/
+/-- The inverse map of {name}`HomologicalComplex.homologyPresentationX₁Iso`. -/
 @[simp]
 lemma homologyPresentationX₁Iso_inv (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentationX₁Iso i j hij).inv =
@@ -352,14 +376,14 @@ lemma homologyPresentationX₁Iso_inv (i j : ι) (hij : c.Rel i j) :
         (K.cyclesComplexShortComplex.X₃.XIsoHomologyOfDEqZero i (by simp) (by simp)).hom :=
   (rfl)
 
-/-- The middle term `H_j(Z(K))` of `HomologicalComplex.homologyPresentation` is canonically
-isomorphic to `Z_j(K)` because `Z(K)` has zero differential. -/
+/-- The middle term $`H_j(Z(K))` of {name}`HomologicalComplex.homologyPresentation` is canonically
+isomorphic to $`Z_j(K)` because $`Z(K)` has zero differential. -/
 def homologyPresentationX₂Iso (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentation i j hij).X₂ ≅ K.cycles j :=
   (K.cyclesComplexShortComplex.X₁.XIsoHomologyOfDEqZero j (by simp) (by simp)).symm ≪≫
     eqToIso (by simp)
 
-/-- The forward map of `HomologicalComplex.homologyPresentationX₂Iso`. -/
+/-- The forward map of {name}`HomologicalComplex.homologyPresentationX₂Iso`. -/
 @[simp]
 lemma homologyPresentationX₂Iso_hom (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentationX₂Iso i j hij).hom =
@@ -367,7 +391,7 @@ lemma homologyPresentationX₂Iso_hom (i j : ι) (hij : c.Rel i j) :
         eqToHom (by simp) :=
   (rfl)
 
-/-- The inverse map of `HomologicalComplex.homologyPresentationX₂Iso`. -/
+/-- The inverse map of {name}`HomologicalComplex.homologyPresentationX₂Iso`. -/
 @[simp]
 lemma homologyPresentationX₂Iso_inv (i j : ι) (hij : c.Rel i j) :
     (K.homologyPresentationX₂Iso i j hij).inv =
@@ -375,22 +399,23 @@ lemma homologyPresentationX₂Iso_inv (i j : ι) (hij : c.Rel i j) :
         (K.cyclesComplexShortComplex.X₁.XIsoHomologyOfDEqZero j (by simp) (by simp)).hom :=
   (rfl)
 
-/-- The first term `H_i(K / Z(K))` of `HomologicalComplex.homologyPresentation` is projective when
-`K_i / Z_i(K)` is projective. -/
+/-- The first term $`H_i(K / Z(K))` of {name}`HomologicalComplex.homologyPresentation` is projective
+when $`K_i / Z_i(K)` is projective. -/
 instance projective_homologyPresentation_X₁ (i j : ι) (hij : c.Rel i j)
     [Projective (cokernel (K.iCycles i))] : Projective (K.homologyPresentation i j hij).X₁ :=
   Projective.of_iso (K.homologyPresentationX₁Iso i j hij).symm inferInstance
 
-/-- The middle term `H_j(Z(K))` of `HomologicalComplex.homologyPresentation` is projective when
-`Z_j(K)` is projective. -/
+/-- The middle term $`H_j(Z(K))` of {name}`HomologicalComplex.homologyPresentation` is projective
+when $`Z_j(K)` is projective. -/
 instance projective_homologyPresentation_X₂ (i j : ι) (hij : c.Rel i j)
     [Projective (K.cycles j)] : Projective (K.homologyPresentation i j hij).X₂ :=
   Projective.of_iso (K.homologyPresentationX₂Iso i j hij).symm inferInstance
 
 variable {K} {L : HomologicalComplex C c}
 
-/-- The morphism of presentations `K.homologyPresentation i j hij ⟶ L.homologyPresentation i j hij`
-induced by a chain map `ψ : K ⟶ L`. -/
+/-- The morphism of presentations
+{lean}`K.homologyPresentation i j hij ⟶ L.homologyPresentation i j hij` induced by a chain map
+$`\psi : K \longrightarrow L`. -/
 def homologyPresentationMap (ψ : K ⟶ L) (i j : ι) (hij : c.Rel i j) :
     K.homologyPresentation i j hij ⟶ L.homologyPresentation i j hij where
   τ₁ := homologyMap (cyclesComplexShortComplexMap ψ).τ₃ i
@@ -404,19 +429,19 @@ def homologyPresentationMap (ψ : K ⟶ L) (i j : ι) (hij : c.Rel i j) :
       homologyMap_comp_eqToHom ψ K.cyclesComplexShortComplex_X₂ L.cyclesComplexShortComplex_X₂ _
         (cyclesComplexShortComplexMap_τ₂ ψ), Category.assoc]
 
-/-- The first component of `HomologicalComplex.homologyPresentationMap`. -/
+/-- The first component of {name}`HomologicalComplex.homologyPresentationMap`. -/
 @[simp]
 lemma homologyPresentationMap_τ₁ (ψ : K ⟶ L) (i j : ι) (hij : c.Rel i j) :
     (homologyPresentationMap ψ i j hij).τ₁ = homologyMap (cyclesComplexShortComplexMap ψ).τ₃ i :=
   (rfl)
 
-/-- The second component of `HomologicalComplex.homologyPresentationMap`. -/
+/-- The second component of {name}`HomologicalComplex.homologyPresentationMap`. -/
 @[simp]
 lemma homologyPresentationMap_τ₂ (ψ : K ⟶ L) (i j : ι) (hij : c.Rel i j) :
     (homologyPresentationMap ψ i j hij).τ₂ = homologyMap (cyclesComplexShortComplexMap ψ).τ₁ j :=
   (rfl)
 
-/-- The third component of `HomologicalComplex.homologyPresentationMap`. -/
+/-- The third component of {name}`HomologicalComplex.homologyPresentationMap`. -/
 @[simp]
 lemma homologyPresentationMap_τ₃ (ψ : K ⟶ L) (i j : ι) (hij : c.Rel i j) :
     (homologyPresentationMap ψ i j hij).τ₃ = homologyMap ψ j :=

@@ -12,47 +12,69 @@ import Mathlib.Algebra.FiveLemma
 import TauCeti.Algebra.DirectSum.Exact
 import TauCeti.GroupTheory.Index.Exact
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite Leray–Hirsch property for total `Ext` groups
+# Finite Leray–Hirsch property for total $`\operatorname{Ext}` groups
 
-Given an exact functor `Φ : C ⥤ D` between abelian categories, objects `L : C` and `F : D`, and a
-family of classes `θ : I → TotalExt (Φ.obj L) F`, the *Leray–Hirsch map*
-`lerayHirsch Φ θ N : (⨁ _ : I, TotalExt N L) →+ TotalExt (Φ.obj N) F` sends `of _ i w` to
-`TotalExt.comp (TotalExt.map Φ w) (θ i)`. An object `N : C` satisfies `IsFiniteLerayHirsch Φ θ N`
-if `lerayHirsch Φ θ N` is bijective and `TotalExt N L` is finite.
+Given an exact functor $`\Phi : C \to D` between abelian categories, objects $`L : C` and $`F : D`,
+and a family of classes $`\theta : I \to \operatorname{TotalExt}(\Phi(L), F)`, the _Leray–Hirsch
+map_ `lerayHirsch Φ θ N : (⨁ _ : I, TotalExt N L) →+ TotalExt (Φ.obj N) F` sends $`of_i w` to
+`TotalExt.comp (TotalExt.map Φ w) (θ i)`. An object $`N : C` satisfies
+$`\operatorname{IsFiniteLerayHirsch}(\Phi, \theta, N)` if
+$`\operatorname{lerayHirsch}(\Phi, \theta, N)` is bijective and $`\operatorname{TotalExt}(N, L)` is
+finite.
 
-Using the exact triangle on `TotalExt` (`TotalExt.exact_triangle`), we establish two-out-of-three
-closure on short exact sequences (hence `ObjectProperty.IsClosedClass`), invariance under
-`TotalExt`-equivalences, and stability under retracts compatible with `lerayHirsch`.
+Using the exact triangle on {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt`
+({name (full := CategoryTheory.Abelian.TotalExt.exact_triangle)}`TotalExt.exact_triangle`), we
+establish two-out-of-three closure on short exact sequences (hence
+{name (full := CategoryTheory.ObjectProperty.IsClosedClass)}`ObjectProperty.IsClosedClass`),
+invariance under {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt`-equivalences, and
+stability under retracts compatible with
+{forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch)}`lerayHirsch`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.TotalExt.lerayHirsch`, `lerayHirsch_of`, `lerayHirsch_comp`,
-  `lerayHirsch_comp_mk₀`, `lerayHirsch_comp_extClass`: the Leray–Hirsch map and its naturality
-  under `TotalExt.comp`, degree-`0` morphisms, and connecting extension classes.
-* `CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch`, `isFiniteLerayHirsch_iff`: bijectivity of
-  `lerayHirsch` together with finiteness of `TotalExt N L`.
-* `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_shortExact_left`,
-  `isFiniteLerayHirsch_of_shortExact_mid`, `isFiniteLerayHirsch_of_shortExact_right`, and
-  `isClosedClass_isFiniteLerayHirsch`: two-out-of-three and closed-class stability on short exact
-  sequences.
-* `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_iff_of_bijective`: invariance under
-  morphisms inducing bijections on `TotalExt`.
-* `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_sum_retract`,
-  `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_retract`: stability under finite-sum
-  and single-term retracts compatible with `lerayHirsch`.
+* {forward}`CategoryTheory.Abelian.TotalExt.lerayHirsch`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch_of)}`lerayHirsch_of`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch_comp)}`lerayHirsch_comp`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch_comp_mk₀)}`lerayHirsch_comp_mk₀`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch_comp_extClass)}`lerayHirsch_comp_extClass`:
+  the Leray–Hirsch map and its naturality under
+  {name (full := CategoryTheory.Abelian.TotalExt.comp)}`TotalExt.comp`, degree-$`0` morphisms, and
+  connecting extension classes.
+* {forward}`CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_iff)}`isFiniteLerayHirsch_iff`:
+  bijectivity of {forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch)}`lerayHirsch`
+  together with finiteness of $`\operatorname{TotalExt}(N, L)`.
+* {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_shortExact_left`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_shortExact_mid)}`isFiniteLerayHirsch_of_shortExact_mid`,
+  {forward (full := CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_shortExact_right)}`isFiniteLerayHirsch_of_shortExact_right`,
+  and
+  {forward (full := CategoryTheory.Abelian.TotalExt.isClosedClass_isFiniteLerayHirsch)}`isClosedClass_isFiniteLerayHirsch`:
+  two-out-of-three and closed-class stability on short exact sequences.
+* {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_iff_of_bijective`: invariance under
+  morphisms inducing bijections on {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt`.
+* {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_sum_retract`,
+  {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_retract`: stability under
+  finite-sum and single-term retracts compatible with
+  {forward (full := CategoryTheory.Abelian.TotalExt.lerayHirsch)}`lerayHirsch`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/PadicComparison/Duality/LineIntegration.lean`
-(`New.Variety.ComparedTheory.IsFiniteLerayHirsch`,
-`New.Variety.ComparedTheory.isClosedClass_isFiniteLerayHirsch`,
-`New.Variety.ComparedTheory.isFiniteLerayHirsch_of_shortExact`,
-`New.Variety.ComparedTheory.isFiniteLerayHirsch_iff_of_isCohomEquiv`,
-`New.Variety.ComparedTheory.isFiniteLerayHirsch_of_retract`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/PadicComparison/Duality/LineIntegration.lean][LineIntegration]
+(the source's finiteness predicate,
+the source's closed-class instance,
+the source's short-exact-sequence lemma,
+the source's invariance lemma under cohomological equivalences,
+the source's retract lemma).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LineIntegration]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/LineIntegration.lean
 -/
 
 public section
@@ -71,14 +93,15 @@ section LerayHirsch
 
 variable {I : Type uI} {L : C} {F : D} (θ : I → TotalExt.{w'} (Φ.obj L) F)
 
-/-- The Leray–Hirsch map `⨁ _ : I, TotalExt N L →+ TotalExt (Φ.obj N) F` sending `of _ i w` to
+/-- The Leray–Hirsch map {lean}`⨁ _ : I, TotalExt N L →+ TotalExt (Φ.obj N) F` sending $`of_i w` to
 `comp (map Φ w) (θ i)`. -/
 noncomputable def lerayHirsch (N : C) :
     (⨁ _ : I, TotalExt.{w} N L) →+ TotalExt.{w'} (Φ.obj N) F :=
   letI := Classical.decEq I
   DirectSum.toAddMonoid fun i ↦ (TotalExt.comp.flip (θ i)).comp (TotalExt.map Φ)
 
-/-- Evaluation of `lerayHirsch Φ θ N` on a summand generator `DirectSum.of _ i x`. -/
+/-- Evaluation of {lean}`lerayHirsch Φ θ N` on a summand generator
+{lean}`DirectSum.of (fun _ : I ↦ TotalExt N L) i x`. -/
 @[simp]
 theorem lerayHirsch_of [DecidableEq I] (N : C) (i : I) (x : TotalExt.{w} N L) :
     lerayHirsch Φ θ N (DirectSum.of _ i x) = TotalExt.comp (TotalExt.map Φ x) (θ i) := by
@@ -86,7 +109,7 @@ theorem lerayHirsch_of [DecidableEq I] (N : C) (i : I) (x : TotalExt.{w} N L) :
   subst hdec
   simp [lerayHirsch]
 
-/-- Naturality of `lerayHirsch` under precomposition with `u : TotalExt N' N`. -/
+/-- Naturality of {name}`lerayHirsch` under precomposition with {lean}`u : TotalExt N' N`. -/
 theorem lerayHirsch_comp {N N' : C} (u : TotalExt.{w} N' N) (w : ⨁ _ : I, TotalExt.{w} N L) :
     lerayHirsch Φ θ N' (DirectSum.map (fun _ ↦ TotalExt.comp u) w) =
       TotalExt.comp (TotalExt.map Φ u) (lerayHirsch Φ θ N w) := by
@@ -96,14 +119,15 @@ theorem lerayHirsch_comp {N N' : C} (u : TotalExt.{w} N' N) (w : ⨁ _ : I, Tota
   | of i x => simp [TotalExt.map_comp, TotalExt.comp_assoc]
   | add w₁ w₂ h₁ h₂ => simp [h₁, h₂]
 
-/-- Naturality of `lerayHirsch` under precomposition with a degree-`0` morphism `f : N' ⟶ N`. -/
+/-- Naturality of {name}`lerayHirsch` under precomposition with a degree-$`0` morphism
+$`f : N' \longrightarrow N`. -/
 theorem lerayHirsch_comp_mk₀ {N N' : C} (f : N' ⟶ N) :
     (lerayHirsch Φ θ N').comp (DirectSum.map fun _ ↦ TotalExt.comp (TotalExt.mk₀ f)) =
       (TotalExt.comp (TotalExt.mk₀ (Φ.map f))).comp (lerayHirsch Φ θ N) :=
   AddMonoidHom.ext fun w ↦ by rw [← TotalExt.map_mk₀]; exact lerayHirsch_comp Φ θ _ w
 
-/-- Naturality of `lerayHirsch` under precomposition with the extension class of a short exact
-sequence `hS`. -/
+/-- Naturality of {name}`lerayHirsch` under precomposition with the extension class of a short exact
+sequence {lean}`hS`. -/
 theorem lerayHirsch_comp_extClass {S : ShortComplex C} (hS : S.ShortExact) :
     (lerayHirsch Φ θ S.X₃).comp
         (DirectSum.map fun _ ↦ TotalExt.comp (DirectSum.of _ 1 hS.extClass)) =
@@ -111,19 +135,19 @@ theorem lerayHirsch_comp_extClass {S : ShortComplex C} (hS : S.ShortExact) :
         (lerayHirsch Φ θ S.X₁) :=
   AddMonoidHom.ext fun w ↦ by rw [← map_of_extClass Φ hS]; exact lerayHirsch_comp Φ θ _ w
 
-/-- `N` satisfies the finite Leray–Hirsch property for `(Φ, θ)` when `lerayHirsch Φ θ N` is
-bijective and `TotalExt N L` is finite. -/
+/-- {lean}`N` satisfies the finite Leray–Hirsch property for $`(\Phi, \theta)` when
+{lean}`lerayHirsch Φ θ N` is bijective and {lean}`TotalExt N L` is finite. -/
 def IsFiniteLerayHirsch (N : C) : Prop :=
   Function.Bijective (lerayHirsch Φ θ N) ∧ Finite (TotalExt.{w} N L)
 
-/-- Unfolding characterization of `IsFiniteLerayHirsch`. -/
+/-- Unfolding characterization of {name}`IsFiniteLerayHirsch`. -/
 theorem isFiniteLerayHirsch_iff (N : C) :
     IsFiniteLerayHirsch Φ θ N ↔
       Function.Bijective (lerayHirsch Φ θ N) ∧ Finite (TotalExt.{w} N L) :=
   Iff.rfl
 
-/-- Two-out-of-three on a short exact sequence: if `IsFiniteLerayHirsch` holds for `X₂` and `X₃`,
-it holds for `X₁`. -/
+/-- Two-out-of-three on a short exact sequence: if {name}`IsFiniteLerayHirsch` holds for $`X_2` and
+$`X_3`, it holds for $`X_1`. -/
 theorem isFiniteLerayHirsch_of_shortExact_left {S : ShortComplex C} (hS : S.ShortExact)
     (h₂ : IsFiniteLerayHirsch Φ θ S.X₂) (h₃ : IsFiniteLerayHirsch Φ θ S.X₃) :
     IsFiniteLerayHirsch Φ θ S.X₁ := by
@@ -155,8 +179,8 @@ theorem isFiniteLerayHirsch_of_shortExact_left {S : ShortComplex C} (hS : S.Shor
       h₃bij.2 h₂bij h₃bij h₂bij.1
   · exact e₂.finite
 
-/-- Two-out-of-three on a short exact sequence: if `IsFiniteLerayHirsch` holds for `X₁` and `X₃`,
-it holds for `X₂`. -/
+/-- Two-out-of-three on a short exact sequence: if {name}`IsFiniteLerayHirsch` holds for $`X_1` and
+$`X_3`, it holds for $`X_2`. -/
 theorem isFiniteLerayHirsch_of_shortExact_mid {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : IsFiniteLerayHirsch Φ θ S.X₁) (h₃ : IsFiniteLerayHirsch Φ θ S.X₃) :
     IsFiniteLerayHirsch Φ θ S.X₂ := by
@@ -190,8 +214,8 @@ theorem isFiniteLerayHirsch_of_shortExact_mid {S : ShortComplex C} (hS : S.Short
       h₁bij.2 h₃bij h₁bij h₃bij.1
   · exact e₁.finite
 
-/-- Two-out-of-three on a short exact sequence: if `IsFiniteLerayHirsch` holds for `X₁` and `X₂`,
-it holds for `X₃`. -/
+/-- Two-out-of-three on a short exact sequence: if {name}`IsFiniteLerayHirsch` holds for $`X_1` and
+$`X_2`, it holds for $`X_3`. -/
 theorem isFiniteLerayHirsch_of_shortExact_right {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : IsFiniteLerayHirsch Φ θ S.X₁) (h₂ : IsFiniteLerayHirsch Φ θ S.X₂) :
     IsFiniteLerayHirsch Φ θ S.X₃ := by
@@ -223,7 +247,7 @@ theorem isFiniteLerayHirsch_of_shortExact_right {S : ShortComplex C} (hS : S.Sho
       h₂bij.2 h₁bij h₂bij h₁bij.1
   · exact e₃.finite
 
-/-- The objects satisfying `IsFiniteLerayHirsch Φ θ` form a closed class. -/
+/-- The objects satisfying {lean}`IsFiniteLerayHirsch Φ θ` form a closed class. -/
 instance isClosedClass_isFiniteLerayHirsch :
     ObjectProperty.IsClosedClass (IsFiniteLerayHirsch Φ θ) where
   prop_of_isZero {X} hX := by
@@ -235,8 +259,8 @@ instance isClosedClass_isFiniteLerayHirsch :
     ⟨isFiniteLerayHirsch_of_shortExact_right Φ θ hS h₁,
       isFiniteLerayHirsch_of_shortExact_mid Φ θ hS h₁⟩
 
-/-- Invariance of `IsFiniteLerayHirsch` under a class `u : TotalExt N' N` inducing bijections on
-`TotalExt (-, L)` and `TotalExt (Φ -, F)`. -/
+/-- Invariance of {name}`IsFiniteLerayHirsch` under a class {lean}`u : TotalExt N' N` inducing
+bijections on $`\operatorname{TotalExt}(-, L)` and $`\operatorname{TotalExt}(\Phi(-), F)`. -/
 theorem isFiniteLerayHirsch_iff_of_bijective {N N' : C} (u : TotalExt.{w} N' N)
     (huL : Function.Bijective (TotalExt.comp (Z := L) u))
     (huF : Function.Bijective (TotalExt.comp (Z := F) (TotalExt.map Φ u))) :
@@ -255,10 +279,11 @@ theorem isFiniteLerayHirsch_iff_of_bijective {N N' : C} (u : TotalExt.{w} N' N)
     exact ⟨(huF.of_comp_iff' _).mp (hcomm ▸ hbij.comp hmap),
       Finite.of_equiv _ (Equiv.ofBijective _ huL).symm⟩
 
-/-- Stability of `IsFiniteLerayHirsch` under finite-sum retractions on `TotalExt`: if the identity
-on `TotalExt N L` and `TotalExt (Φ.obj N) F` factors as finite sums `∑ j ∈ t, r j ∘ s j` and
-`∑ j ∈ t, r' j ∘ s' j` through `N'` compatible with `lerayHirsch`, then
-`IsFiniteLerayHirsch Φ θ N'` implies `IsFiniteLerayHirsch Φ θ N`. -/
+/-- Stability of {name}`IsFiniteLerayHirsch` under finite-sum retractions on {name}`TotalExt`: if
+the identity on {lean}`TotalExt N L` and {lean}`TotalExt (Φ.obj N) F` factors as finite sums
+{lean}`∑ j ∈ t, r j ∘ s j` and {lean}`∑ j ∈ t, r' j ∘ s' j` through {lean}`N'` compatible with
+{name}`lerayHirsch`, then {lean}`IsFiniteLerayHirsch Φ θ N'` implies
+{lean}`IsFiniteLerayHirsch Φ θ N`. -/
 theorem isFiniteLerayHirsch_of_sum_retract {J : Type uJ} (t : Finset J) {N N' : C}
     (r : J → TotalExt.{w} N' L →+ TotalExt.{w} N L)
     (s : J → TotalExt.{w} N L →+ TotalExt.{w} N' L)
@@ -302,8 +327,8 @@ theorem isFiniteLerayHirsch_of_sum_retract {J : Type uJ} (t : Finset J) {N N' : 
       Finset.sum_coe_sort t (fun j ↦ r j (s j x₂)), hrs, hrs] at h
     exact h
 
-/-- Stability of `IsFiniteLerayHirsch` under retracts on `TotalExt` compatible with
-`lerayHirsch`. -/
+/-- Stability of {name}`IsFiniteLerayHirsch` under retracts on {name}`TotalExt` compatible with
+{name}`lerayHirsch`. -/
 theorem isFiniteLerayHirsch_of_retract {N N' : C}
     (r : TotalExt.{w} N' L →+ TotalExt.{w} N L) (s : TotalExt.{w} N L →+ TotalExt.{w} N' L)
     (r' : TotalExt.{w'} (Φ.obj N') F →+ TotalExt.{w'} (Φ.obj N) F)

@@ -12,55 +12,61 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.EnergyFiltration
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting an element of positive energy into filtered operations
 
-Let `μ = (μₙ)ₙ` be a family of multilinear operations `μₙ : Mⁿ → M` on a module `M`. Given an
-element `b : M`, the *deformed operation* of arity `k` inserts `b` into all free slots:
+Let $`\mu = (\mu_n)_n` be a family of multilinear operations $`\mu_n : M^n \to M` on a module $`M`.
+Given an element $`b : M`, the _deformed operation_ of arity $`k` inserts $`b` into all free slots:
 
-`μᵇₖ(x₁, …, xₖ) = ∑_{ℓ₀, …, ℓₖ ≥ 0} μ_{k + ℓ₀ + ⋯ + ℓₖ}(b^{ℓ₀}, x₁, b^{ℓ₁}, …, xₖ, b^{ℓₖ})`.
+$`\mu^b_k(x_1, \ldots, x_k) = \sum_{\mathcal{l}_0, \ldots, \mathcal{l}_k \ge 0} \mu_{k + \mathcal{l}_0 + \cdots + \mathcal{l}_k}(b^{\mathcal{l}_0}, x_1, b^{\mathcal{l}_1}, \ldots, x_k, b^{\mathcal{l}_k})`.
 
-Equivalently, a term is a word length `n ≥ k` together with the set `s` of `k` slots, out of `n`,
-that hold the inputs, in increasing order; the remaining `n - k` slots hold `b`
-(`TauCeti.insertionTerm`). This is the formula for the Taylor components of the operations of an
-`A∞` structure twisted by a bounding cochain, in the bar (suspended) convention, where a bounding
-cochain has degree zero and insertion carries no signs.
+Equivalently, a term is a word length $`n \ge k` together with the set $`s` of $`k` slots, out of
+$`n`, that hold the inputs, in increasing order; the remaining $`n - k` slots hold $`b`
+({forward}`TauCeti.insertionTerm`). This is the formula for the Taylor components of the operations
+of an $`A_\infty` structure twisted by a bounding cochain, in the bar (suspended) convention, where
+a bounding cochain has degree zero and insertion carries no signs.
 
-On a bare module the sum is infinite. It converges when `M` is complete for an energy filtration
-`F` (`TauCeti.IsEnergyFiltration`), every operation satisfies the nonnegative energy bound
-`ν(μₙ(a₁, …, aₙ)) ≥ ν(a₁) + ⋯ + ν(aₙ)` in every arity, including arity zero (this is
-`MultilinearMap.IsHomogeneous` for the real grading by `F`, with shift `0`), and `b` has
-strictly positive energy. A term with `n - k` copies of `b` then has energy at least
-`ν(x₁) + ⋯ + ν(xₖ) + (n - k) ν(b)`, which tends to infinity. The deformed operation
-`TauCeti.deformedOperation` is again multilinear and satisfies the same energy bound, so it can
-be fed back into this construction. It agrees with `μₖ` up to terms of energy at least
-`ν(x₁) + ⋯ + ν(xₖ) + ν(b)`, so it reduces to `μₖ` at energy zero; for `b = 0` it is `μₖ`. In
-arity zero it is the sum `∑ₙ μₙ(b, …, b)`, whose vanishing is the Maurer–Cartan equation in the
-bar convention.
+On a bare module the sum is infinite. It converges when $`M` is complete for an energy filtration
+$`F` ({name}`TauCeti.IsEnergyFiltration`), every operation satisfies the nonnegative energy bound
+$`\nu(\mu_n(a_1, \ldots, a_n)) \ge \nu(a_1) + \cdots + \nu(a_n)` in every arity, including arity
+zero (this is {name}`MultilinearMap.IsHomogeneous` for the real grading by $`F`, with shift $`0`),
+and $`b` has strictly positive energy. A term with $`n - k` copies of $`b` then has energy at least
+$`\nu(x_1) + \cdots + \nu(x_k) + (n - k) \nu(b)`, which tends to infinity. The deformed operation
+{forward}`TauCeti.deformedOperation` is again multilinear and satisfies the same energy bound, so it
+can be fed back into this construction. It agrees with $`\mu_k` up to terms of energy at least
+$`\nu(x_1) + \cdots + \nu(x_k) + \nu(b)`, so it reduces to $`\mu_k` at energy zero; for $`b = 0` it
+is $`\mu_k`. In arity zero it is the sum $`\sum_n \mu_n(b, \ldots, b)`, whose vanishing is the
+Maurer–Cartan equation in the bar convention.
 
 ## Main definitions
 
-* `TauCeti.InsertionSlots k`: the words with `k` marked slots, indexing the terms of the series.
-* `TauCeti.insertionTerm μ b i`: the multilinear map evaluating `μ` with the inputs at the marked
-  slots of `i` and `b` at the others.
-* `TauCeti.deformedOperation`: the operation `μᵇₖ`, the convergent sum of the insertion terms.
+* {forward_lean}`TauCeti.InsertionSlots k`: the words with $`k` marked slots, indexing the terms of
+  the series.
+* {forward}`TauCeti.insertionTerm`: for $`\mu`, $`b` and a word $`i`, the multilinear map
+  evaluating $`\mu` with the inputs at the marked slots of $`i` and $`b` at the others.
+* {forward}`TauCeti.deformedOperation`: the operation $`\mu^b_k`, the convergent sum of the
+  insertion terms.
 
 ## Main results
 
-* `TauCeti.InsertionSlots.le_fst`: a word with `k` marked slots has length at least `k`.
-* `TauCeti.InsertionSlots.eq_univ_of_fst_eq`: a word of length `k` with `k` marked slots has every
-  slot marked.
-* `TauCeti.insertionTerm_mem`: an insertion term has energy at least the energy of its inputs plus
-  `n - k` times the energy of `b`.
-* `TauCeti.summable_insertionTerm`: the insertion series converges for `b` of positive energy.
-* `TauCeti.isHomogeneous_deformedOperation`: the deformed operations satisfy the nonnegative
-  energy bound.
-* `TauCeti.deformedOperation_sub_mem`: `μᵇₖ - μₖ` has energy at least the energy of the inputs plus
-  the energy of `b`.
-* `TauCeti.deformedOperation_arity_zero_eq_tsum`: in arity zero the deformed operation is
-  `∑ₙ μₙ(b, …, b)`.
-* `TauCeti.deformedOperation_zero`: inserting `b = 0` returns the original operation.
+* {forward}`TauCeti.InsertionSlots.le_fst`: a word with $`k` marked slots has length at least $`k`.
+* {forward}`TauCeti.InsertionSlots.eq_univ_of_fst_eq`: a word of length $`k` with $`k` marked slots
+  has every slot marked.
+* {forward}`TauCeti.insertionTerm_mem`: an insertion term has energy at least the energy of its
+  inputs plus $`n - k` times the energy of $`b`.
+* {forward}`TauCeti.summable_insertionTerm`: the insertion series converges for $`b` of positive
+  energy.
+* {forward}`TauCeti.isHomogeneous_deformedOperation`: the deformed operations satisfy the
+  nonnegative energy bound.
+* {forward}`TauCeti.deformedOperation_sub_mem`: $`\mu^b_k - \mu_k` has energy at least the energy of
+  the inputs plus the energy of $`b`.
+* {forward}`TauCeti.deformedOperation_arity_zero_eq_tsum`: in arity zero the deformed operation is
+  $`\sum_n \mu_n(b, \ldots, b)`.
+* {forward}`TauCeti.deformedOperation_zero`: inserting $`b = 0` returns the original operation.
 
 ## References
 
@@ -78,15 +84,16 @@ variable {R M : Type*} [CommSemiring R] [AddCommGroup M] [Module R M]
 
 /-! ### Insertion terms -/
 
-/-- The terms of an insertion series of arity `k`: a word length `n` together with the set of `k`
-slots, out of `n`, holding the inputs. The other `n - k` slots hold the inserted element. -/
+/-- The terms of an insertion series of arity {lean}`k`: a word length $`n` together with the set of
+{lean}`k` slots, out of $`n`, holding the inputs. The other $`n - k` slots hold the inserted
+element. -/
 abbrev InsertionSlots (k : ℕ) : Type := Σ n : ℕ, {s : Finset (Fin n) // #s = k}
 
-/-- A word with `k` marked slots has length at least `k`. -/
+/-- A word with {lean}`k` marked slots has length at least {lean}`k`. -/
 theorem InsertionSlots.le_fst {k : ℕ} (i : InsertionSlots k) : k ≤ i.1 := by
   simpa [i.2.property] using card_le_univ i.2.val
 
-/-- A word of length `k` with `k` marked slots has every slot marked. -/
+/-- A word of length {lean}`k` with {lean}`k` marked slots has every slot marked. -/
 theorem InsertionSlots.eq_univ_of_fst_eq {k : ℕ} {i : InsertionSlots k} (h : i.1 = k) :
     i = ⟨k, univ, by simp⟩ := by
   obtain ⟨n, s, hs⟩ := i
@@ -94,9 +101,9 @@ theorem InsertionSlots.eq_univ_of_fst_eq {k : ℕ} {i : InsertionSlots k} (h : i
   obtain rfl : s = univ := eq_univ_of_card _ (by simpa using hs)
   rfl
 
-/-- The insertion term of `μ` at `i = ⟨n, s⟩`: the multilinear map sending `x : Fin k → M` to
-`μₙ` evaluated with the inputs `x` at the slots of `s`, in increasing order, and `b` at the
-other slots. -/
+/-- The insertion term of {lean}`μ` at $`i = \langle n, s\rangle`: the multilinear map sending $`x`
+of type {lean}`Fin k → M` to $`\mu_n` evaluated with the inputs $`x` at the slots of $`s`, in
+increasing order, and {lean}`b` at the other slots. -/
 noncomputable def insertionTerm (μ : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ M) M)
     (b : M) {k : ℕ} (i : InsertionSlots k) :
     MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ M) M where
@@ -108,21 +115,22 @@ noncomputable def insertionTerm (μ : ∀ n : ℕ, MultilinearMap (RingHom.id R)
 
 variable (μ : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ M) M) (b : M)
 
-/-- The insertion term at `⟨n, s⟩` is `μₙ` evaluated on the word whose slots in `s` carry the
-inputs, in increasing order, and whose other slots carry `b`. The word is written through Mathlib's
-splitting `finSumEquivOfFinset` of `Fin n` into the slots of `s` and of its complement. -/
+/-- The insertion term at $`\langle n, s\rangle` is $`\mu_n` evaluated on the word whose slots in
+$`s` carry the inputs, in increasing order, and whose other slots carry {lean}`b`. The word is
+written through Mathlib's splitting {name}`finSumEquivOfFinset` of {forward_lean}`Fin n` into the
+slots of $`s` and of its complement. -/
 theorem insertionTerm_apply {k : ℕ} (i : InsertionSlots k) (x : Fin k → M) :
     insertionTerm μ b i x =
       μ i.1 fun p ↦ Sum.elim x (fun _ ↦ b) ((finSumEquivOfFinset i.2.property rfl).symm p) :=
   MultilinearMap.curryFinFinset_apply _ _ _ _ _
 
-/-- With every input equal to `a`, the insertion term at `⟨n, s⟩` is `μₙ` on the word with `a` at
-the slots of `s` and `b` elsewhere. -/
+/-- With every input equal to {lean}`a`, the insertion term at $`\langle n, s\rangle` is $`\mu_n` on
+the word with {lean}`a` at the slots of $`s` and {lean}`b` elsewhere. -/
 theorem insertionTerm_apply_const {k : ℕ} (i : InsertionSlots k) (a : M) :
     insertionTerm μ b i (fun _ ↦ a) = μ i.1 (i.2.val.piecewise (fun _ ↦ a) fun _ ↦ b) :=
   MultilinearMap.curryFinFinset_apply_const i.2.property rfl _ a b
 
-/-- In arity zero the insertion term at `⟨n, ∅⟩` is `μₙ(b, …, b)`. -/
+/-- In arity zero the insertion term at $`\langle n, \emptyset\rangle` is $`\mu_n(b, \ldots, b)`. -/
 @[simp]
 theorem insertionTerm_apply_of_arity_zero (i : InsertionSlots 0) (x : Fin 0 → M) :
     insertionTerm μ b i x = μ i.1 fun _ ↦ b := by
@@ -133,7 +141,7 @@ theorem insertionTerm_apply_of_arity_zero (i : InsertionSlots 0) (x : Fin 0 → 
   · exact j.elim0
   · rfl
 
-/-- If `b = 0`, an insertion term with an inserted slot vanishes. -/
+/-- If $`b = 0`, an insertion term with an inserted slot vanishes. -/
 theorem insertionTerm_zero_of_ne {k : ℕ} (i : InsertionSlots k) (hi : i.1 ≠ k) :
     insertionTerm μ 0 i = 0 := by
   obtain ⟨n, s, hs⟩ := i
@@ -150,7 +158,7 @@ theorem insertionTerm_zero_of_ne {k : ℕ} (i : InsertionSlots k) (hi : i.1 ≠ 
     exact absurd (orderEmbOfFin_mem s hs j) (mem_compl.1 hp)
   · rfl
 
-/-- The insertion term in which every slot holds an input is `μₖ` itself. -/
+/-- The insertion term in which every slot holds an input is $`\mu_k` itself. -/
 @[simp]
 theorem insertionTerm_univ (k : ℕ) :
     insertionTerm μ b (⟨k, univ, by simp⟩ : InsertionSlots k) = μ k := by
@@ -169,9 +177,9 @@ theorem insertionTerm_univ (k : ℕ) :
 
 variable {F : ℝ → AddSubgroup M}
 
-/-- **Energy of an insertion term.** If every operation satisfies the nonnegative energy bound,
-`b` has energy at least `δ` and the inputs have energies at least `cⱼ`, then the insertion term at
-`⟨n, s⟩` has energy at least `∑ cⱼ + (n - k) δ`. -/
+/-- *Energy of an insertion term.* If every operation satisfies the nonnegative energy bound,
+{lean}`b` has energy at least {lean}`δ` and the inputs have energies at least $`c_j`, then the
+insertion term at $`\langle n, s\rangle` has energy at least $`\sum_j c_j + (n - k) \delta`. -/
 theorem insertionTerm_mem (hμ : ∀ n, MultilinearMap.IsHomogeneous (μ n) (fun _ ↦ F) F 0)
     {δ : ℝ} (hb : b ∈ F δ) {k : ℕ} (i : InsertionSlots k) {c : Fin k → ℝ} {x : Fin k → M}
     (hx : ∀ j, x j ∈ F (c j)) :
@@ -187,7 +195,7 @@ theorem insertionTerm_mem (hμ : ∀ n, MultilinearMap.IsHomogeneous (μ n) (fun
   simpa [card_compl, i.2.property, nsmul_eq_mul] using h
 
 /-- An insertion term of a word longer than its arity has energy at least the energy of its
-inputs plus the energy of `b`, when `b` has nonnegative energy. -/
+inputs plus the energy of {lean}`b`, when {lean}`b` has nonnegative energy. -/
 theorem insertionTerm_mem_of_ne (hF : Antitone F)
     (hμ : ∀ n, MultilinearMap.IsHomogeneous (μ n) (fun _ ↦ F) F 0) {δ : ℝ} (hδ : 0 ≤ δ)
     (hb : b ∈ F δ) {k : ℕ} (i : InsertionSlots k) (hi : i.1 ≠ k) {c : Fin k → ℝ} {x : Fin k → M}
@@ -199,13 +207,13 @@ theorem insertionTerm_mem_of_ne (hF : Antitone F)
     exact_mod_cast (by omega : 1 ≤ i.1 - k)
   nlinarith
 
-/-- The words of bounded length with `k` marked slots are finite in number. -/
+/-- The words of bounded length with {lean}`k` marked slots are finite in number. -/
 private theorem finite_setOf_insertionSlots_lt (k N : ℕ) :
     {i : InsertionSlots k | i.1 < N}.Finite :=
   ((Set.finite_lt_nat N).sigma fun _ _ ↦ Set.finite_univ).subset fun _ hi ↦ ⟨hi, trivial⟩
 
-/-- The lower energy bounds `∑ cⱼ + (n - k) δ` of the insertion terms tend to infinity when
-`δ > 0`. -/
+/-- The lower energy bounds $`\sum_j c_j + (n - k) \delta` of the insertion terms tend to infinity
+when $`\delta > 0`. -/
 private theorem tendsto_insertionEnergy {k : ℕ} (C : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun i : InsertionSlots k ↦ C + ((i.1 - k : ℕ) : ℝ) * δ) cofinite atTop := by
   refine tendsto_atTop.2 fun D ↦ ?_
@@ -222,9 +230,9 @@ variable [UniformSpace M] [IsUniformAddGroup M] [CompleteSpace M]
   (hF : IsEnergyFiltration F) (hμ : ∀ n, MultilinearMap.IsHomogeneous (μ n) (fun _ ↦ F) F 0)
 include hF hμ
 
-/-- **The insertion series converges.** On a complete module with an energy filtration, if every
-operation satisfies the nonnegative energy bound and `b` has positive energy, the insertion terms
-at any inputs are summable. -/
+/-- *The insertion series converges.* On a complete module with an energy filtration, if every
+operation satisfies the nonnegative energy bound and {lean}`b` has positive energy, the insertion
+terms at any inputs are summable. -/
 theorem summable_insertionTerm {δ : ℝ} (hδ : 0 < δ) (hb : b ∈ F δ) {k : ℕ} (x : Fin k → M) :
     Summable fun i : InsertionSlots k ↦ insertionTerm μ b i x := by
   choose c hc using fun j ↦ hF.exists_mem (x j)
@@ -235,9 +243,9 @@ theorem summable_insertionTerm {δ : ℝ} (hδ : 0 < δ) (hb : b ∈ F δ) {k : 
 
 variable [T2Space M] [ContinuousConstSMul R M]
 
-/-- The **deformed operation** `μᵇₖ` of arity `k`: the convergent sum of the insertion terms of
-`μ`, inserting `b` of positive energy into all free slots. It is multilinear since the series
-converges at every input. -/
+/-- The *deformed operation* $`\mu^b_k` of arity {lean}`k`: the convergent sum of the insertion
+terms of {lean}`μ`, inserting {lean}`b` of positive energy into all free slots. It is multilinear
+since the series converges at every input. -/
 noncomputable def deformedOperation (hb : ∃ δ, 0 < δ ∧ b ∈ F δ) (k : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ M) M where
   toFun x := ∑' i : InsertionSlots k, insertionTerm μ b i x
@@ -264,8 +272,8 @@ theorem hasSum_deformedOperation {k : ℕ} (x : Fin k → M) :
   obtain ⟨δ, hδ, hb'⟩ := hb
   exact (summable_insertionTerm μ b hF hμ hδ hb' x).hasSum
 
-/-- **The deformed operations satisfy the nonnegative energy bound**: if the inputs have energies
-at least `cⱼ`, then `μᵇₖ(x)` has energy at least `∑ cⱼ`. -/
+/-- *The deformed operations satisfy the nonnegative energy bound*: if the inputs have energies
+at least $`c_j`, then $`\mu^b_k(x)` has energy at least $`\sum_j c_j`. -/
 theorem isHomogeneous_deformedOperation (k : ℕ) :
     MultilinearMap.IsHomogeneous (deformedOperation μ b hF hμ hb k) (fun _ ↦ F) F 0 := by
   refine MultilinearMap.isHomogeneous_def.2 fun c x hx ↦ ?_
@@ -274,9 +282,9 @@ theorem isHomogeneous_deformedOperation (k : ℕ) :
   exact hF.tsum_mem fun i ↦ hF.antitone (le_add_of_nonneg_right (by positivity))
     (insertionTerm_mem μ b hμ hb' i hx)
 
-/-- **The deformed operation reduces to the original one at energy zero**: `μᵇₖ(x) - μₖ(x)` has
-energy at least `∑ cⱼ + δ` when the inputs have energies at least `cⱼ` and `b` has energy at
-least `δ ≥ 0`. -/
+/-- *The deformed operation reduces to the original one at energy zero*: $`\mu^b_k(x) - \mu_k(x)`
+has energy at least $`\sum_j c_j + \delta` when the inputs have energies at least $`c_j` and
+{lean}`b` has energy at least $`\delta \ge 0`. -/
 theorem deformedOperation_sub_mem {δ : ℝ} (hδ : 0 ≤ δ) (hbδ : b ∈ F δ) {k : ℕ} {c : Fin k → ℝ}
     {x : Fin k → M} (hx : ∀ j, x j ∈ F (c j)) :
     deformedOperation μ b hF hμ hb k x - μ k x ∈ F (∑ j, c j + δ) := by
@@ -303,14 +311,15 @@ private def insertionSlotsZeroEquiv : InsertionSlots 0 ≃ ℕ where
     rfl
   right_inv _ := rfl
 
-/-- **The nullary deformed operation** is `∑ₙ μₙ(b, …, b)`. In the bar convention its vanishing is
-the Maurer–Cartan equation for `b`. -/
+/-- *The nullary deformed operation* is $`\sum_n \mu_n(b, \ldots, b)`. In the bar convention its
+vanishing is the Maurer–Cartan equation for {lean}`b`. -/
 theorem deformedOperation_arity_zero_eq_tsum (x : Fin 0 → M) :
     deformedOperation μ b hF hμ hb 0 x = ∑' n, μ n fun _ ↦ b := by
   rw [deformedOperation_apply, ← insertionSlotsZeroEquiv.symm.tsum_eq]
   exact tsum_congr fun n ↦ insertionTerm_apply_of_arity_zero μ b _ x
 
-/-- The nullary insertion series `∑ₙ μₙ(b, …, b)` converges to the nullary deformed operation. -/
+/-- The nullary insertion series $`\sum_n \mu_n(b, \ldots, b)` converges to the nullary deformed
+operation. -/
 theorem hasSum_deformedOperation_arity_zero (x : Fin 0 → M) :
     HasSum (fun n ↦ μ n fun _ ↦ b) (deformedOperation μ b hF hμ hb 0 x) := by
   rw [← insertionSlotsZeroEquiv.hasSum_iff]
@@ -318,7 +327,7 @@ theorem hasSum_deformedOperation_arity_zero (x : Fin 0 → M) :
   funext i
   exact (insertionTerm_apply_of_arity_zero μ b i x).symm
 
-/-- **Inserting zero changes nothing**: `μ⁰ₖ = μₖ`. -/
+/-- *Inserting zero changes nothing*: $`\mu^0_k = \mu_k`. -/
 theorem deformedOperation_zero (h0 : ∃ δ, 0 < δ ∧ (0 : M) ∈ F δ) (k : ℕ) :
     deformedOperation μ 0 hF hμ h0 k = μ k := by
   ext x

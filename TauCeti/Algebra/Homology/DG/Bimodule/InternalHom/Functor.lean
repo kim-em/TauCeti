@@ -8,23 +8,28 @@ module
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.Algebra.Homology.DG.Bimodule.InternalHom.Basic
 public import TauCeti.Algebra.Homology.DG.Bimodule.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the internal Hom of DG modules
 
-For a DG `(A, B)`-bimodule `M` and a right DG `B`-module `N`, the internal Hom
-`Hom_B(M, N)` is a right DG `A`-module. Precomposition with a bimodule morphism and
-postcomposition with a right-module morphism give the map `f ↦ v ∘ f ∘ u`.
-These maps preserve degrees, the right `A`-action, and the graded-commutator differential.
+For a DG $`(A, B)`-bimodule $`M` and a right DG $`B`-module $`N`, the internal Hom
+$`\operatorname{Hom}_B(M, N)` is a right DG $`A`-module. Precomposition with a bimodule morphism and
+postcomposition with a right-module morphism give the map $`f \mapsto v \circ f \circ u`.
+These maps preserve degrees, the right $`A`-action, and the graded-commutator differential.
 
-`DGRightModule.InternalHom.map` supplies this map, with evaluation, identity, and composition
-lemmas. `DGBimoduleCat.internalHomFunctor` packages it as a bifunctor, contravariant in the
-bimodule and covariant in the right module. Both variables act linearly. This is the internal-Hom
-functor used in the tensor–Hom adjunction; no claim of derived functoriality is made here.
+{forward (full := TauCeti.DGRightModule.InternalHom.map)}`DGRightModule.InternalHom.map` supplies
+this map, with evaluation, identity, and composition lemmas.
+{forward (full := TauCeti.DGBimoduleCat.internalHomFunctor)}`DGBimoduleCat.internalHomFunctor`
+packages it as a bifunctor, contravariant in the bimodule and covariant in the right module. Both
+variables act linearly. This is the internal-Hom functor used in the tensor–Hom adjunction; no claim
+of derived functoriality is made here.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -42,8 +47,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
   {dA : A →ₗ[R] A} {dB : B →ₗ[R] B}
   {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB}
 
-/-- The internal Hom from a DG `(A, B)`-bimodule to a right DG `B`-module, bundled as a
-right DG `A`-module. The abbreviation keeps its carrier available for evaluation. -/
+/-- The internal Hom from a DG $`(A, B)`-bimodule to a right DG {lean}`B`-module, bundled as a
+right DG {lean}`A`-module. The abbreviation keeps its carrier available for evaluation. -/
 noncomputable abbrev DGBimoduleCat.internalHomObj
     (M : DGBimoduleCat.{uR, uA, uB, uM} hA hB) (N : DGRightModuleCat.{uR, uB, uN} hB) :
     DGRightModuleCat.{uR, uA, max uM uN} hA :=
@@ -94,7 +99,7 @@ private theorem mapLinearMap_mem (u : M' ⟶ M) (v : N ⟶ N') {p : ℤ}
   simp [mapLinearMap_apply]
 
 /-- Precompose with a DG bimodule morphism and postcompose with a DG right-module morphism.
-The resulting map of internal Homs is a morphism of DG right `A`-modules. -/
+The resulting map of internal Homs is a morphism of DG right {lean}`A`-modules. -/
 noncomputable def map (u : M' ⟶ M) (v : N ⟶ N') :
     M.internalHomObj N ⟶ M'.internalHomObj N' where
   toLinearMap := mapLinearMap u v
@@ -110,8 +115,8 @@ noncomputable def map (u : M' ⟶ M) (v : N ⟶ N') :
         DGBimoduleCat.map_d, DGRightModuleCat.map_d]
     | add f g hf hg => simp only [map_add, hf, hg]
 
-/-- The induced map sends `f` to `v ∘ f ∘ u`, with no extra sign since `u` and `v` have
- degree zero. -/
+/-- The induced map sends {lean}`f` to $`v \circ f \circ u`, with no extra sign since {lean}`u` and
+{lean}`v` have degree zero. -/
 @[simp↓]
 theorem map_apply (u : M' ⟶ M) (v : N ⟶ N')
     (f : M.internalHomObj N) (x : M') :

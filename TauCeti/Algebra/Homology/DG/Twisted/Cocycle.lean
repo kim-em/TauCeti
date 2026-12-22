@@ -6,47 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting cocycles over a differential graded algebra
 
-A **twisting cocycle** on a finite set `P` of generators graded by `ind : P → ℤ`, with values in a
-differential graded algebra `(𝒜, d)`, is a matrix `m : P → P → A` of homogeneous elements which
-satisfies the twisting equation
+A *twisting cocycle* on a finite set $`P` of generators graded by
+$`\operatorname{ind} : P \to \mathbb{Z}`, with values in a differential graded algebra
+$`(\mathcal{A}, d)`, is a matrix $`m : P \to P \to A` of homogeneous elements which satisfies the
+twisting equation
 
-`d (m x y) = Σ_z (-1) ^ (ind x - ind z) • (m x z * m z y)`
+$`d(m(x, y)) = \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \bullet (m(x, z) \cdot m(z, y))`
 
-and the one-sidedness condition `m x y = 0` whenever `ind x ≤ ind y`.  It is the Barraud–Cornea
-structure that the compactified trajectory spaces of a Morse or Floer theory produce, by evaluating
-their fundamental chains into chains on a loop space, and it is the only input of the twisted
-complex `𝓕 ⊗ ⟨P⟩` of `TauCeti.Algebra.Homology.DG.Twisted.Complex`.
+and the one-sidedness condition $`m(x, y) = 0` whenever
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`. It is the Barraud–Cornea structure that the
+compactified trajectory spaces of a Morse or Floer theory produce, by evaluating their fundamental
+chains into chains on a loop space, and it is the only input of the twisted complex
+$`\mathcal{F} \otimes \langle P\rangle` of
+{module -checked}`TauCeti.Algebra.Homology.DG.Twisted.Complex`.
 
-The source works with homological gradings, where `m x y` has degree `ind x - ind y - 1`.  Tau
-Ceti's differential graded algebras are cohomologically graded, and the bridge `C^{-n} = C_n` puts
-`m x y` in cohomological degree `ind y - ind x + 1`.  The twisting equation itself carries no
+The source works with homological gradings, where $`m(x, y)` has degree
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`. Tau Ceti's differential graded algebras are
+cohomologically graded, and the bridge $`C^{-n} = C_n` puts $`m(x, y)` in cohomological degree
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`. The twisting equation itself carries no
 grading and is stated verbatim.
 
-The one-sidedness condition is part of the data.  It does not follow from the degree and the
-twisting equation over an arbitrary differential graded algebra: over `ℚ[ε]/(ε²)` with `ε` in
-cohomological degree `1` and `d = 0`, one generator `x` with `m x x = ε` satisfies both.  It is
-automatic over a cohomologically nonpositive algebra, since then the degree `ind y - ind x + 1` is
-positive when `ind x ≤ ind y` (`TauCeti.TwistingCocycle.one_sided_of_nonpos`).  The cubical chains
-on a loop space are cohomologically nonpositive, so for every geometric cocycle the condition is a
-lemma.
+The one-sidedness condition is part of the data. It does not follow from the degree and the twisting
+equation over an arbitrary differential graded algebra: over
+$`\mathbb{Q}[\varepsilon]/(\varepsilon^2)` with $`\varepsilon` in cohomological degree $`1` and
+$`d = 0`, one generator $`x` with $`m x x = \varepsilon` satisfies both. It is automatic over a
+cohomologically nonpositive algebra, since then the degree
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1` is positive when
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`
+({forward}`TauCeti.TwistingCocycle.one_sided_of_nonpos`). The cubical chains on a loop space are
+cohomologically nonpositive, so for every geometric cocycle the condition is a lemma.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle`: the structure, with fields `mem_graded`, `twisting` and `one_sided`.
-* `TauCeti.TwistingCocycle.regrade`: the same matrix, with the grading of the generators moved by a
-  constant.
-* `TauCeti.TwistingCocycle.ofNonpos`: a twisting cocycle over a cohomologically nonpositive
+* {forward}`TauCeti.TwistingCocycle`: the structure, with fields
+  {forward (full := TauCeti.TwistingCocycle.mem_graded)}`mem_graded`,
+  {forward (full := TauCeti.TwistingCocycle.twisting)}`twisting` and
+  {forward (full := TauCeti.TwistingCocycle.one_sided)}`one_sided`.
+* {forward}`TauCeti.TwistingCocycle.regrade`: the same matrix, with the grading of the generators
+  moved by a constant.
+* {forward}`TauCeti.TwistingCocycle.ofNonpos`: a twisting cocycle over a cohomologically nonpositive
   algebra, from the graded matrix and the twisting equation alone.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.one_sided_of_nonpos`: over a cohomologically nonpositive algebra, the
-  degree condition alone forces one-sidedness.
-* `TauCeti.TwistingCocycle.m_self`: the diagonal of a twisting cocycle vanishes.
+* {forward}`TauCeti.TwistingCocycle.one_sided_of_nonpos`: over a cohomologically nonpositive
+  algebra, the degree condition alone forces one-sidedness.
+* {forward}`TauCeti.TwistingCocycle.m_self`: the diagonal of a twisting cocycle vanishes.
 
 ## References
 
@@ -54,7 +66,7 @@ lemma.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 1.9.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007).
 -/
 
@@ -65,20 +77,23 @@ namespace TauCeti
 universe uR uA uP
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A] in
-/-- A **twisting cocycle** with values in the differential graded algebra `(𝒜, d)`, on the finite
-set `P` of generators graded by `ind`.  The entry `m x y` is the coefficient of `y` in the twisted
-differential of `x`.  It is homogeneous of cohomological degree `ind y - ind x + 1`, the matrix
-satisfies the twisting equation `d (m x y) = Σ_z (-1) ^ (ind x - ind z) • (m x z * m z y)`, and it
-is strictly upper triangular for the order by `ind`: `m x y = 0` whenever `ind x ≤ ind y`. -/
+/-- A *twisting cocycle* with values in the differential graded algebra $`(\mathcal{A}, d)`, on the
+finite set {lean}`P` of generators graded by {lean}`ind`. The entry $`m(x, y)` is the coefficient of
+$`y` in the twisted differential of $`x`. It is homogeneous of cohomological degree
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`, the matrix satisfies the twisting equation
+$`d(m(x, y)) = \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \bullet (m(x, z) \cdot m(z, y))`,
+and it is strictly upper triangular for the order by {lean}`ind`: $`m(x, y) = 0` whenever
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`.
+-/
 structure TwistingCocycle (𝒜 : ℤ → Submodule R A) (d : A →ₗ[R] A) (P : Type uP) [Fintype P]
     (ind : P → ℤ) where
-  /-- The coefficient of `y` in the twisted differential of `x`. -/
+  /-- The coefficient of $`y` in the twisted differential of $`x`. -/
   m : P → P → A
-  /-- Each entry is homogeneous, of cohomological degree `ind y - ind x + 1`. -/
+  /-- Each entry is homogeneous, of cohomological degree {lean}`ind y - ind x + 1`. -/
   mem_graded : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1)
   /-- The twisting equation, in the source's homological sign convention. -/
   twisting : ∀ x y, d (m x y) = ∑ z, (ind x - ind z).negOnePow • (m x z * m z y)
-  /-- One-sidedness: the matrix is strictly upper triangular for the order by `ind`. -/
+  /-- One-sidedness: the matrix is strictly upper triangular for the order by {lean}`ind`. -/
   one_sided : ∀ x y, ind x ≤ ind y → m x y = 0
 
 namespace TwistingCocycle
@@ -88,10 +103,10 @@ section Semiring
 variable {R : Type uR} {A : Type uA} [Semiring R] [AddCommMonoid A] [Module R A]
   {𝒜 : ℤ → Submodule R A} {P : Type uP} {ind : P → ℤ}
 
-/-- Over a cohomologically nonpositive algebra, the degree condition alone forces one-sidedness:
-an entry `m x y` with `ind x ≤ ind y` lives in a positive degree, where the algebra vanishes.  This
-is the situation of the cubical chains on a loop space.  No differential and no twisting equation
-is involved. -/
+/-- Over a cohomologically nonpositive algebra, the degree condition alone forces one-sidedness: an
+entry {lean}`m x y` with {lean}`ind x ≤ ind y` lives in a positive degree, where the algebra
+vanishes. This is the situation of the cubical chains on a loop space. No differential and no
+twisting equation is involved. -/
 theorem one_sided_of_nonpos (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1))
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) : ∀ x y, ind x ≤ ind y → m x y = 0 := by
   intro x y hxy
@@ -133,7 +148,7 @@ theorem m_mem_zero_of_eq_add_one (m : TwistingCocycle 𝒜 d P ind) {x y : P}
   have hdeg : ind y - ind x + 1 = 0 := by omega
   rwa [hdeg] at h
 
-/-- The entries between generators whose indices differ by two have degree `-1`. -/
+/-- The entries between generators whose indices differ by two have degree $`-1`. -/
 theorem m_mem_neg_one_of_eq_add_two (m : TwistingCocycle 𝒜 d P ind) {x y : P}
     (hxy : ind x = ind y + 2) : m.m x y ∈ 𝒜 (-1) := by
   have h := m.mem_graded x y
@@ -156,7 +171,7 @@ theorem d_m_eq_zero_of_eq_add_one (m : TwistingCocycle 𝒜 d P ind) {x y : P}
   exact Finset.sum_eq_zero fun z _ ↦ by
     rw [m.m_mul_m_eq_zero_of_not_lt_lt (by omega), smul_zero]
 
-/-- **The twisting equation at index difference two**: between generators whose indices differ
+/-- *The twisting equation at index difference two*: between generators whose indices differ
 by two, the sum of the products of the entries through the generators of the intermediate index
 is minus the differential of the entry. -/
 theorem sum_m_mul_m_of_eq_add_two (m : TwistingCocycle 𝒜 d P ind) {x z : P}
@@ -193,7 +208,7 @@ theorem zero_m (x y : P) : (0 : TwistingCocycle 𝒜 d P ind).m x y = 0 :=
   rfl
 
 /-- A twisting cocycle over a cohomologically nonpositive algebra, from the graded matrix and the
-twisting equation alone: one-sidedness is supplied by `one_sided_of_nonpos`. -/
+twisting equation alone: one-sidedness is supplied by {name}`one_sided_of_nonpos`. -/
 def ofNonpos (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1))
     (ht : ∀ x y, d (m x y) = ∑ z, (ind x - ind z).negOnePow • (m x z * m z y))
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) : TwistingCocycle 𝒜 d P ind where
@@ -208,11 +223,14 @@ theorem ofNonpos_m (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜 (ind y - in
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) : (ofNonpos m hm ht h𝒜).m = m := by
   rw [ofNonpos]
 
-/-- **Regrading the generators by a constant.** The degree conditions, the signs of the twisting
-equation and one-sidedness involve the grading `ind` of the generators only through differences
-`ind y - ind x`, so the matrix of a twisting cocycle for `ind` is a twisting cocycle for every
-grading `ind'` with `ind' x = ind x + c`. Its twisted complex is the twisted complex of the
-original cocycle shifted by `c` (`TauCeti.TwistingCocycle.twistedCochainComplexRegradeIso`). -/
+/-- *Regrading the generators by a constant.* The degree conditions, the signs of the twisting
+equation and one-sidedness involve the grading {lean}`ind` of the generators only through
+differences $`\operatorname{ind}(y) - \operatorname{ind}(x)`, so the matrix of a twisting cocycle
+for {lean}`ind` is a twisting cocycle for every grading {lean}`ind'` with
+{lean}`∀ x, ind' x = ind x + c`. Its twisted complex is the twisted complex of the original cocycle
+shifted by {lean}`c`
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.Shift")}`TauCeti.TwistingCocycle.twistedCochainComplexRegradeIso`).
+-/
 def regrade (m : TwistingCocycle 𝒜 d P ind) {ind' : P → ℤ} (c : ℤ)
     (hc : ∀ x, ind' x = ind x + c) : TwistingCocycle 𝒜 d P ind' where
   m := m.m

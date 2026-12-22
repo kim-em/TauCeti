@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Additivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preliminary exact-K₀ descent of the graded Ext-Euler characteristic
 
-For extension-closed object properties `P` and `Q`, pointwise graded Euler-admissibility makes the
+For extension-closed object properties $`P` and $`Q`, pointwise graded Euler-admissibility makes the
 Laurent-polynomial-valued Ext-Euler characteristic additive on every conflation in either
-subcategory.  The universal property of exact `K₀` therefore gives a biadditive pairing between
+subcategory.  The universal property of exact $`K_0` therefore gives a biadditive pairing between
 their Grothendieck groups.
 
-The two groups remain distinct because the pairing need not be symmetric.  This file records only
-biadditivity on ordinary exact `K₀`.  Descent to graded `K₀` additionally requires shift identities
-and shift-closed subcategories; those are added in
-`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Sesquilinear`, which packages this
-preliminary pairing as the sesquilinear q-Euler form.
+The two groups remain distinct because the pairing need not be symmetric. This file records only
+biadditivity on ordinary exact $`K_0`. Descent to graded $`K_0` additionally requires shift
+identities and shift-closed subcategories; those are added in
+{module -checked}`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Sesquilinear`, which
+packages this preliminary pairing as the sesquilinear q-Euler form.
 
 ## Main definitions
 
-* `TauCeti.gradedExtEulerRight`: the graded Ext-Euler characteristic with its first argument
-  fixed, descended to exact `K₀` in the second variable.
-* `TauCeti.gradedExtEulerPairing`: the graded Ext-Euler characteristic descended to exact `K₀` in
-  both variables.
+* {forward}`TauCeti.gradedExtEulerRight`: the graded Ext-Euler characteristic with its first
+  argument fixed, descended to exact $`K_0` in the second variable.
+* {forward}`TauCeti.gradedExtEulerPairing`: the graded Ext-Euler characteristic descended to exact
+  $`K_0` in both variables.
 
 ## Main results
 
-* `TauCeti.gradedExtEulerPairing_of_of`: evaluation on two object classes.
-* `TauCeti.gradedExtEulerPairing_unique`: the universal characterization of the pairing.
+* {forward}`TauCeti.gradedExtEulerPairing_of_of`: evaluation on two object classes.
+* {forward}`TauCeti.gradedExtEulerPairing_unique`: the universal characterization of the pairing.
 -/
 
 public section
@@ -68,8 +71,8 @@ private noncomputable def gradedExtEulerRightAdditiveInvariant
       (h.isGradedEulerAdmissible X.property S.X₁.property)
       (h.isGradedEulerAdmissible X.property S.X₃.property)
 
-/-- For a fixed object in `P`, the graded Ext-Euler characteristic descends in the second
-variable to the exact `K₀` of the extension-closed subcategory on `Q`. -/
+/-- For a fixed object in {lean}`P`, the graded Ext-Euler characteristic descends in the second
+variable to the exact $`K_0` of the extension-closed subcategory on {lean}`Q`. -/
 noncomputable def gradedExtEulerRight
     (hQ : (ExactStructure.abelian C).IsExtensionClosed Q)
     (h : IsGradedEulerAdmissibleOn.{w} (k := k) (e := e) P Q) (X : P.FullSubcategory) :
@@ -78,7 +81,7 @@ noncomputable def gradedExtEulerRight
 
 omit [ObjectProperty.EssentiallySmall.{w} P] [P.ContainsZero]
   [P.IsClosedUnderBinaryProducts] in
-/-- `gradedExtEulerRight` evaluates on an object class as the object-level graded Ext-Euler
+/-- {name}`gradedExtEulerRight` evaluates on an object class as the object-level graded Ext-Euler
 characteristic. -/
 @[simp]
 theorem gradedExtEulerRight_of

@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Functor
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Associator
 import TauCeti.Algebra.Homology.DG.Module.TensorProduct.Associator
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Coherence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of tensor products of DG bimodules
 
-The ordinary balanced tensor product of DG bimodules is associative up to the canonical
-isomorphism `DGBimoduleCat.tensorAssoc`. Reassociation preserves the two outer actions,
-the total grading and the signed differential. It is natural in all three bimodules
-and satisfies the pentagon identity, so iterated tensor composition has coherent
+The ordinary balanced tensor product of DG bimodules is associative up to the canonical isomorphism
+{forward (full := TauCeti.DGBimoduleCat.tensorAssoc)}`DGBimoduleCat.tensorAssoc`. Reassociation
+preserves the two outer actions, the total grading and the signed differential. It is natural in all
+three bimodules and satisfies the pentagon identity, so iterated tensor composition has coherent
 parenthesizations. No flatness hypotheses are needed for these underived products.
 
 Algebra and module carriers may live in independent universes.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section

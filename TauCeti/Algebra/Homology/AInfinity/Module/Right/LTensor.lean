@@ -15,75 +15,87 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Multilinear.Family
 import TauCeti.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending an `A∞` module over `A` to an `A∞` module over `A ⊗ B`
+# Extending an $`A_\infty` module over $`A` to an $`A_\infty` module over $`A \otimes B`
 
-Let `M` be an ungraded `A∞` right module over the differential algebra `(A, d)`, and `(B, d_B)` a
-second ungraded differential algebra, over a ring of characteristic two. Then `B ⊗ M` is an
-ungraded `A∞` right module over the tensor product algebra `A ⊗ B` with the differential
-`d ⊗ 1 + 1 ⊗ d_B` (`TauCeti.UngradedAInfinityRightModule.lTensor`), whose operations are
+Let $`M` be an ungraded $`A_\infty` right module over the differential algebra $`(A, d)`, and
+$`(B, d_B)` a second ungraded differential algebra, over a ring of characteristic two. Then
+$`B \otimes M` is an ungraded $`A_\infty` right module over the tensor product algebra
+$`A \otimes B` with the differential $`d \otimes 1 + 1 \otimes d_B`
+({forward}`TauCeti.UngradedAInfinityRightModule.lTensor`), whose operations are
 
-`m_{n+1}(b₀ ⊗ m, a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = b₀ b₁ ⋯ bₙ ⊗ m_{n+1}(m, a₁, …, aₙ)` for `n ≥ 1`, and
+$`m_{n+1}(b_0 \otimes m, a_1 \otimes b_1, \ldots, a_n \otimes b_n) = b_0 b_1 \cdots b_n \otimes m_{n+1}(m, a_1, \ldots, a_n)`
+for $`n \ge 1`, and
 
-`m₁(b₀ ⊗ m) = b₀ ⊗ m₁(m) + d_B b₀ ⊗ m`
+$`m_1(b_0 \otimes m) = b_0 \otimes m_1(m) + d_B b_0 \otimes m`
 
-(`TauCeti.UngradedAInfinityRightModule.lTensor_act_tmul_tmul`). In particular
-`m₂(b₀ ⊗ m, a ⊗ 1) = b₀ ⊗ m₂(m, a)`. The operations commute with left multiplication on the
-factor `B`, except that `m₁` satisfies the Leibniz rule for `d_B`
-(`TauCeti.UngradedAInfinityRightModule.lTensor_act_smul`).
+({forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_tmul_tmul`). In particular
+$`m_2(b_0 \otimes m, a \otimes 1) = b_0 \otimes m_2(m, a)`. The operations commute with left
+multiplication on the factor $`B`, except that $`m_1` satisfies the Leibniz rule for $`d_B`
+({forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_smul`).
 
-A type `DD` bimodule `N` over `A` and `B` is a type `D` structure over `A ⊗ B`, and its box tensor
-product with `B ⊗ M` realizes the differential `B`-module `B ⊗ (M ⊠ N)` induced by the type `D`
-structure `M ⊠ N` over `B`; see `TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`.
+A type $`DD` bimodule $`N` over $`A` and $`B` is a type $`D` structure over $`A \otimes B`, and its
+box tensor product with $`B \otimes M` realizes the differential $`B`-module
+$`B \otimes (M \boxtimes N)` induced by the type $`D` structure $`M \boxtimes N` over $`B`; see
+{module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`.
 
-**The relations.** On pure tensors the `A∞` relation of `B ⊗ M` of length `n` is `b₀ b₁ ⋯ bₙ`
-tensored with the relation of `M`, plus three terms carrying `d_B`, each tensored with
-`m_{n+1}(m, a₁, …, aₙ)`: `d_B (b₀ b₁ ⋯ bₙ)` and `d_B b₀ · b₁ ⋯ bₙ` from the composite terms with
-`m₁` outermost and innermost, and `b₀ · d_B (b₁ ⋯ bₙ)` from the differential terms. By the
-Leibniz rule they add up to twice `d_B (b₀ ⋯ bₙ)`, which vanishes in characteristic two. The
-relation is multilinear in the algebra inputs: `TauCeti.ungradedStasheffCompMultilinear`,
-`TauCeti.ungradedStasheffDiffMultilinear` and `TauCeti.ungradedStasheffMulMultilinear` package its
-three kinds of terms as multilinear maps. So it suffices to check it on pure tensors
-(`MultilinearMap.ext_tmul`). In arities `n ≥ 1` the operations are the extensions
-`MultilinearMap.lTensorMul` of the operations of `M` along `B`. The differential and product terms
-of any family extended in this way, with values in linear maps `M → N`, are computed on pure tensors
-in general (`TauCeti.ungradedStasheffDiff_lTensorMul_tmul`,
-`TauCeti.ungradedStasheffMul_lTensorMul_tmul`); they also enter the relations of the morphisms and
-homotopies `B ⊗ f` and `B ⊗ H` (`TauCeti.UngradedAInfinityRightModuleHom.lTensor`,
-`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.lTensor`).
+*The relations.* On pure tensors the $`A_\infty` relation of $`B \otimes M` of length $`n` is
+$`b_0 b_1 \cdots b_n` tensored with the relation of $`M`, plus three terms carrying $`d_B`, each
+tensored with $`m_{n+1}(m, a_1, \ldots, a_n)`: $`d_B (b_0 b_1 \cdots b_n)` and
+$`d_B b_0 \cdot b_1 \cdots b_n` from the composite terms with $`m_1` outermost and innermost, and
+$`b_0 \cdot d_B (b_1 \cdots b_n)` from the differential terms. By the Leibniz rule they add up to
+twice $`d_B (b_0 \cdots b_n)`, which vanishes in characteristic two. The relation is multilinear in
+the algebra inputs: {name}`TauCeti.ungradedStasheffCompMultilinear`,
+{name}`TauCeti.ungradedStasheffDiffMultilinear` and {name}`TauCeti.ungradedStasheffMulMultilinear`
+package its three kinds of terms as multilinear maps. So it suffices to check it on pure tensors
+({name}`MultilinearMap.ext_tmul`). In arities $`n \ge 1` the operations are the extensions
+{name}`MultilinearMap.lTensorMul` of the operations of $`M` along $`B`. The differential and product
+terms of any family extended in this way, with values in linear maps $`M \to N`, are computed on
+pure tensors in general ({forward}`TauCeti.ungradedStasheffDiff_lTensorMul_tmul`,
+{forward}`TauCeti.ungradedStasheffMul_lTensorMul_tmul`); they also enter the relations of the
+morphisms and homotopies $`B \otimes f` and $`B \otimes H`
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.LTensor")}`TauCeti.UngradedAInfinityRightModuleHom.lTensor`,
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.LTensor")}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.lTensor`).
 
-The analogous construction for `ℤ`-graded `A∞` algebras, with Koszul signs, is
-`TauCeti.AInfinityAlgebra.tensorDGAlgebra`.
+The analogous construction for $`\mathbb{Z}`-graded $`A_\infty` algebras, with Koszul signs, is
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.TensorProduct")}`TauCeti.AInfinityAlgebra.tensorDGAlgebra`.
 
-Boundedness and strict unitality pass from `M` to `B ⊗ M`
-(`TauCeti.UngradedAInfinityRightModule.lTensor_act_eq_zero`,
-`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.lTensor`), the units of `A ⊗ B` being the
-pure tensors of units.
+Boundedness and strict unitality pass from $`M` to $`B \otimes M`
+({forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_eq_zero`,
+{forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.lTensor`), the units of
+$`A \otimes B` being the pure tensors of units.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityRightModule.lTensor`: the `A∞` module `B ⊗ M` over `A ⊗ B`.
+* {forward}`TauCeti.UngradedAInfinityRightModule.lTensor`: the $`A_\infty` module $`B \otimes M`
+  over $`A \otimes B`.
 
 ## Main results
 
-* `TauCeti.ungradedStasheffDiff_lTensorMul_tmul` and `TauCeti.ungradedStasheffMul_lTensorMul_tmul`:
-  the differential and product terms of a family extended along `B`, on pure tensors.
-* `TauCeti.UngradedAInfinityRightModule.lTensor_act_tmul_tmul`: the operations on pure tensors.
-* `TauCeti.UngradedAInfinityRightModule.lTensor_act_smul`: the operations are `B`-linear, up to the
-  Leibniz rule of `m₁`.
-* `TauCeti.UngradedAInfinityRightModule.lTensor_act_eq_zero`: `B ⊗ M` is bounded when `M` is.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.lTensor`: `B ⊗ M` is strictly unital
-  when `M` is.
+* {forward}`TauCeti.ungradedStasheffDiff_lTensorMul_tmul` and
+  {forward}`TauCeti.ungradedStasheffMul_lTensorMul_tmul`: the differential and product terms of a
+  family extended along $`B`, on pure tensors.
+* {forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_tmul_tmul`: the operations on pure
+  tensors.
+* {forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_smul`: the operations are $`B`-linear,
+  up to the Leibniz rule of $`m_1`.
+* {forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_eq_zero`: $`B \otimes M` is bounded
+  when $`M` is.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.lTensor`: $`B \otimes M` is
+  strictly unital when $`M` is.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2
-  (`A∞` modules over `𝔽₂`, and type `DD` structures as type `D` structures over a tensor product
-  of algebras).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Section 4 (`A∞` modules).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2
+  ($`A_\infty` modules over $`\mathbb{F}_2`, and type $`DD` structures as type $`D` structures over
+  a tensor product of algebras).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Section 4 ($`A_\infty` modules).
 -/
 
 public section
@@ -93,18 +105,19 @@ open Function
 
 namespace TauCeti
 
-/-! ### The terms of the relations of a family extended along `B` -/
+/-! ### The terms of the relations of a family extended along $`B` -/
 
 section Terms
 
 variable {R A M N B : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [Ring B] [Algebra R B] {d : A →ₗ[R] A} {dB : B →ₗ[R] B}
 
-/-- **The differential terms of a family extended along `B`.** For a family `F` of multilinear
-maps with values in linear maps `M → N`, the differential terms of the family `B ⊗ F`
-(`MultilinearMap.lTensorMul`) for the differential `d ⊗ 1 + 1 ⊗ d_B` of `A ⊗ B` are, on pure
-tensors, `b₀ b₁ ⋯ bₙ` tensored with the differential terms of `F`, plus `b₀ d_B (b₁ ⋯ bₙ)` tensored
-with `F (a₁, …, aₙ) m`, by the Leibniz rule for `d_B`. -/
+/-- *The differential terms of a family extended along {lean}`B`.* For a family {lean}`F` of
+multilinear maps with values in linear maps $`M \to N`, the differential terms of the family
+$`B \otimes F` ({name}`MultilinearMap.lTensorMul`) for the differential
+$`d \otimes 1 + 1 \otimes d_B` of $`A \otimes B` are, on pure tensors, $`b_0 b_1 \cdots b_n`
+tensored with the differential terms of {lean}`F`, plus $`b_0 d_B (b_1 \cdots b_n)` tensored with
+$`F (a_1, \ldots, a_n) m`, by the Leibniz rule for $`d_B`. -/
 theorem ungradedStasheffDiff_lTensorMul_tmul (hB : IsUngradedDGAlgebra dB)
     (F : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)) (n : ℕ)
     (a : Fin n → A) (b : Fin n → B) (b₀ : B) (m : M) :
@@ -123,8 +136,8 @@ theorem ungradedStasheffDiff_lTensorMul_tmul (hB : IsUngradedDGAlgebra dB)
   rw [ungradedTensorDifferential_tmul, MultilinearMap.map_update_add, LinearMap.add_apply]
   simp [hu]
 
-/-- **The product terms of a family extended along `B`**: on pure tensors, `b₀ b₁ ⋯ bₙ` tensored
-with the product terms of `F`. -/
+/-- *The product terms of a family extended along {lean}`B`*: on pure tensors, $`b_0 b_1 \cdots b_n`
+tensored with the product terms of {lean}`F`. -/
 theorem ungradedStasheffMul_lTensorMul_tmul
     (F : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)) (n : ℕ)
     (a : Fin n → A) (b : Fin n → B) (b₀ : B) (m : M) :
@@ -141,7 +154,7 @@ theorem ungradedStasheffMul_lTensorMul_tmul
 
 end Terms
 
-/-! ### The module `B ⊗ M` over `A ⊗ B` -/
+/-! ### The module $`B \otimes M` over $`A \otimes B` -/
 
 namespace UngradedAInfinityRightModule
 
@@ -150,7 +163,7 @@ variable {R A M B : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] 
 
 variable {d : A →ₗ[R] A} (Mm : UngradedAInfinityRightModule d M) (dB : B →ₗ[R] B)
 
-/-- `d_B ⊗ 1` satisfies the Leibniz rule for left multiplication on the factor `B`. -/
+/-- $`d_B \otimes 1` satisfies the Leibniz rule for left multiplication on the factor {lean}`B`. -/
 private theorem rTensor_smul {dB : B →ₗ[R] B} (hB : IsUngradedDGAlgebra dB) (b : B)
     (y : B ⊗[R] M) : dB.rTensor M (b • y) = dB b • y + b • dB.rTensor M y := by
   induction y using TensorProduct.inductionOn with
@@ -201,8 +214,9 @@ private theorem lTensorAct_comp_tmul (hB : IsUngradedDGAlgebra dB) {n : ℕ} (k 
       rw [hact, Fin.ofFn_drop_eq_drop_ofFn, h, List.drop_zero]
     · rfl
 
-/-- The differential terms of `B ⊗ M` are those of the family `(Mm.act k).lTensorMul B`, which
-differs from the operations of `B ⊗ M` only in arity `0`. -/
+/-- The differential terms of $`B \otimes M` are those of the family
+{lean}`fun k => (Mm.act k).lTensorMul B`, which differs from the operations of $`B \otimes M` only
+in arity $`0`. -/
 private theorem ungradedStasheffDiff_lTensorAct (D : A ⊗[R] B →ₗ[R] A ⊗[R] B) (n : ℕ) :
     ungradedStasheffDiff (V := B ⊗[R] M →ₗ[R] B ⊗[R] M) (Mm.lTensorAct dB) D n =
       ungradedStasheffDiff (fun k => (Mm.act k).lTensorMul B) D n := by
@@ -212,7 +226,8 @@ private theorem ungradedStasheffDiff_lTensorAct (D : A ⊗[R] B →ₗ[R] A ⊗[
   | zero => simp
   | succ n => simp only [lTensorAct]
 
-/-- The product terms of `B ⊗ M` are those of the family `(Mm.act k).lTensorMul B`. -/
+/-- The product terms of $`B \otimes M` are those of the family
+{lean}`fun k => (Mm.act k).lTensorMul B`. -/
 private theorem ungradedStasheffMul_lTensorAct (n : ℕ) :
     ungradedStasheffMul (V := B ⊗[R] M →ₗ[R] B ⊗[R] M) (Mm.lTensorAct dB) n =
       ungradedStasheffMul (fun k => (Mm.act k).lTensorMul B) n := by
@@ -265,10 +280,12 @@ private theorem lTensorAct_stasheff [CharP R 2] (hB : IsUngradedDGAlgebra dB) (n
 
 variable [CharP R 2]
 
-/-- The **`A∞` module `B ⊗ M` over `A ⊗ B`** of an `A∞` module `M` over `A` and a differential
-algebra `(B, d_B)`, over a ring of characteristic two: the operations are
-`m_{n+1}(b₀ ⊗ m, a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = b₀ b₁ ⋯ bₙ ⊗ m_{n+1}(m, a₁, …, aₙ)`, plus `d_B b₀ ⊗ m`
-for `n = 0` (`TauCeti.UngradedAInfinityRightModule.lTensor_act_tmul_tmul`). -/
+/-- The *$`A_\infty` module $`B \otimes M` over $`A \otimes B`* of an $`A_\infty` module {lean}`M`
+over {lean}`A` and a differential algebra $`(B, d_B)`, over a ring of characteristic two: the
+operations are
+$`m_{n+1}(b_0 \otimes m, a_1 \otimes b_1, \ldots, a_n \otimes b_n) = b_0 b_1 \cdots b_n \otimes m_{n+1}(m, a_1, \ldots, a_n)`,
+plus $`d_B b_0 \otimes m` for $`n = 0`
+({forward}`TauCeti.UngradedAInfinityRightModule.lTensor_act_tmul_tmul`). -/
 noncomputable def lTensor (hB : IsUngradedDGAlgebra dB) :
     UngradedAInfinityRightModule (ungradedTensorDifferential d dB) (B ⊗[R] M) where
   act := Mm.lTensorAct dB
@@ -279,23 +296,24 @@ variable (hB : IsUngradedDGAlgebra dB)
 private theorem lTensor_act : (Mm.lTensor hB).act = Mm.lTensorAct dB :=
   (rfl)
 
-/-- **The operations of `B ⊗ M` on pure tensors**:
-`m_{n+1}(b₀ ⊗ m, a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = b₀ b₁ ⋯ bₙ ⊗ m_{n+1}(m, a₁, …, aₙ)`, plus `d_B b₀ ⊗ m`
-when `n = 0`. -/
+/-- *The operations of $`B \otimes M` on pure tensors*:
+$`m_{n+1}(b_0 \otimes m, a_1 \otimes b_1, \ldots, a_n \otimes b_n) = b_0 b_1 \cdots b_n \otimes m_{n+1}(m, a_1, \ldots, a_n)`,
+plus $`d_B b_0 \otimes m` when $`n = 0`. -/
 @[simp]
 theorem lTensor_act_tmul_tmul (n : ℕ) (a : Fin n → A) (b : Fin n → B) (b₀ : B) (m : M) :
     (Mm.lTensor hB).act n (fun i => a i ⊗ₜ[R] b i) (b₀ ⊗ₜ[R] m) =
       (b₀ * (List.ofFn b).prod) ⊗ₜ[R] Mm.act n a m + if n = 0 then dB b₀ ⊗ₜ[R] m else 0 := by
   rw [lTensor_act, lTensorAct_tmul_tmul]
 
-/-- The operations of `B ⊗ M` with at least one algebra input are independent of the
-differential on `B`. -/
+/-- The operations of $`B \otimes M` with at least one algebra input are independent of the
+differential on {lean}`B`. -/
 theorem lTensor_act_succ_eq {dB' : B →ₗ[R] B} (hB' : IsUngradedDGAlgebra dB') (n : ℕ) :
     (Mm.lTensor hB).act (n + 1) = (Mm.lTensor hB').act (n + 1) := by
   rw [lTensor_act, lTensor_act, lTensorAct, lTensorAct]
 
-/-- **The operations of `B ⊗ M` are `B`-linear**, for left multiplication on the factor `B`,
-except that `m₁` satisfies the Leibniz rule `m₁(b • y) = b • m₁ y + d_B b • y`. -/
+/-- *The operations of $`B \otimes M` are {lean}`B`-linear*, for left multiplication on the factor
+{lean}`B`, except that $`m_1` satisfies the Leibniz rule
+$`m_1(b \cdot y) = b \cdot m_1 y + d_B b \cdot y`. -/
 theorem lTensor_act_smul (n : ℕ) (x : Fin n → A ⊗[R] B) (b : B) (y : B ⊗[R] M) :
     (Mm.lTensor hB).act n x (b • y) =
       b • (Mm.lTensor hB).act n x y + if n = 0 then dB b • y else 0 := by
@@ -310,27 +328,28 @@ theorem lTensor_act_smul (n : ℕ) (x : Fin n → A ⊗[R] B) (b : B) (y : B ⊗
     simp only [lTensorAct, MultilinearMap.lTensorMul_apply_smul,
       Nat.succ_ne_zero, ite_false, add_zero]
 
-/-- **`B ⊗ M` is bounded when `M` is**: its operation `m_{n+1}`, `n ≥ 1`, vanishes when that of
-`M` does. -/
+/-- *$`B \otimes M` is bounded when {lean}`M` is*: its operation $`m_{n+1}`, $`n \ge 1`, vanishes
+when that of {lean}`M` does. -/
 theorem lTensor_act_eq_zero {n : ℕ} (hn : n ≠ 0) (h : Mm.act n = 0) :
     (Mm.lTensor hB).act n = 0 := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   rw [lTensor_act, lTensorAct, h, MultilinearMap.lTensorMul_zero]
 
-/-- The operations of `B ⊗ M` vanish from arity `K + 1` on when those of `M` vanish from arity `K`
-on. -/
+/-- The operations of $`B \otimes M` vanish from arity $`K + 1` on when those of {lean}`M` vanish
+from arity {lean}`K` on. -/
 theorem lTensor_act_eq_zero_of_le {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0) :
     ∀ k, K + 1 ≤ k → (Mm.lTensor hB).act k = 0 :=
   fun k hk => Mm.lTensor_act_eq_zero hB (by omega) (hK k (by omega))
 
-/-- The operations of `B ⊗ M` vanish from some arity on when those of `M` do. -/
+/-- The operations of $`B \otimes M` vanish from some arity on when those of {lean}`M` do. -/
 theorem exists_forall_ge_lTensor_act_eq_zero (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) :
     ∃ K, ∀ k, K ≤ k → (Mm.lTensor hB).act k = 0 :=
   let ⟨K, hK⟩ := hM
   ⟨K + 1, Mm.lTensor_act_eq_zero_of_le hB hK⟩
 
-/-- **`B ⊗ M` is strictly unital when `M` is**: if the operations `m_{n+1}`, `n ≥ 2`, of `M`
-vanish on every input `ι s`, those of `B ⊗ M` vanish on every input `ι s ⊗ ι_B t`. -/
+/-- *$`B \otimes M` is strictly unital when {lean}`M` is*: if the operations $`m_{n+1}`, $`n \ge 2`,
+of {lean}`M` vanish on every input $`\iota s`, those of $`B \otimes M` vanish on every input
+$`\iota s \otimes \iota_B t`. -/
 theorem IsStrictlyUnital.lTensor {S T : Type*} {ι : S → A} {ιB : T → B}
     (hMm : Mm.IsStrictlyUnital ι) :
     (Mm.lTensor hB).IsStrictlyUnital fun st : S × T => ι st.1 ⊗ₜ[R] ιB st.2 := by

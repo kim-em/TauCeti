@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Homology.Curved.HomComplex
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso true
+
 /-!
 # Composition in curved duplex Hom complexes
 
 The even and odd cochains between curved duplexes compose by the usual componentwise
 composition, with parity added modulo two. Composition is bilinear, associative, and unital.
 The Hom differential satisfies the graded Leibniz rule
-`δ(g ∘ f) = δ(g) ∘ f + (-1)^|g| g ∘ δ(f)`.
+$`\delta(g \circ f) = \delta(g) \circ f + (-1)^{|g|} g \circ \delta(f)`.
 
 We give all four parity cases explicitly. In particular, the sign depends on the parity of
 the second map in Mathlib's diagrammatic composition order. On closed even cochains,
@@ -24,7 +26,7 @@ to the Hom complexes of finite-projective matrix factorizations.
 ## References
 
 * I. Frenkel, M. Khovanov and O. Schiffmann, *Homological realization of Nakajima varieties
-  and Weyl group actions*, Compositio Mathematica **141** (2005), Sections 2–3.
+  and Weyl group actions*, Compositio Mathematica *141* (2005), Sections 2–3.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
   {R : Type w} [CommRing R] [Linear R C] {w₀ : R}
   {W X Y Z : CurvedDuplex C w₀}
 
-/-- Bilinear composition of two parity-preserving cochains, first `f`, then `g`. -/
+/-- Bilinear composition of two parity-preserving cochains, first $`f`, then $`g`. -/
 def compEvenEven : EvenCochain X Y →ₗ[R] EvenCochain Y Z →ₗ[R] EvenCochain X Z where
   toFun f := (Linear.leftComp R _ f.1).prodMap (Linear.leftComp R _ f.2)
   map_add' f g := by ext h <;> simp [add_comp]

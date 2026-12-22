@@ -9,52 +9,64 @@ public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import TauCeti.Algebra.Homology.Subobject
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending subcomplexes along an embedding of complex shapes
 
-Extension along an embedding `e : c ↪ c'` of complex shapes (`HomologicalComplex.extend`) sends a
-monomorphism of complexes to a monomorphism, so it sends a subcomplex `S` of `K` to a subcomplex
-`S.extend e` of `K.extend e`. This is how a filtration of a chain complex indexed by `ℕ` becomes a
-filtration of the cochain complex indexed by `ℤ` obtained by the regrading `C^{-n} = C_n` along
-`ComplexShape.embeddingDownNat`, which is the form in which the spectral sequence of a filtered
-complex is set up.
+Extension along an embedding $`e : c \hookrightarrow c'` of complex shapes
+({name}`HomologicalComplex.extend`) sends a monomorphism of complexes to a monomorphism, so it sends
+a subcomplex $`S` of $`K` to a subcomplex
+{forward_lean (ns := CategoryTheory)}`Subobject.extend e S` of
+{forward_lean}`HomologicalComplex.extend K e`. This is how a filtration of a chain complex
+indexed by $`\mathbb{N}` becomes a filtration of the cochain complex indexed by $`\mathbb{Z}`
+obtained by the regrading $`C^{-n} = C_n` along {name}`ComplexShape.embeddingDownNat`,
+which is the form in which the spectral sequence of a filtered complex is set up.
 
 ## Main definitions
 
-* `CategoryTheory.Subobject.extend S e`: the subcomplex of `K.extend e` extended from a subcomplex
-  `S` of `K`.
+* {forward}`CategoryTheory.Subobject.extend` $`S` $`e`: the subcomplex of
+  {forward_lean}`HomologicalComplex.extend K e` extended from a subcomplex $`S` of $`K`.
 
 ## Main results
 
-* `HomologicalComplex.mono_extendMap_of_mono_f`: extension preserves degreewise monomorphisms.
-* `HomologicalComplex.mono_extendMap`: when the category has pullbacks, extension preserves
-  monomorphisms, and `e.extendFunctor C` preserves monomorphisms. This is the dual of
-  `HomologicalComplex.epi_extendMap` (`ExtendHomology/Sequence.lean`), which needs an abelian
-  category.
-* `HomologicalComplex.mem_range_extendMap_f_iff`: for complexes of modules, in the degree `e.f i`
-  the range of an extended chain map is the range of the chain map in degree `i`.
-* `CategoryTheory.Subobject.extend_eq_mk`, `CategoryTheory.Subobject.extend_mk`: the extension of
-  a subcomplex is the subcomplex of the extended inclusion, and that of `Subobject.mk f` is
-  `Subobject.mk` of the extension of `f`.
-* `CategoryTheory.Subobject.extendIso`: the extended subcomplex is isomorphic to the extension of
-  the subcomplex, compatibly with the inclusions (`CategoryTheory.Subobject.extendIso_inv_arrow`).
-* `CategoryTheory.Subobject.extend_mono`, `CategoryTheory.Subobject.extend_bot`,
-  `CategoryTheory.Subobject.extend_top`: extension of subcomplexes is monotone and preserves `⊥`
-  and `⊤`.
-* `CategoryTheory.Subobject.epi_extend_arrow_f`,
-  `CategoryTheory.Subobject.epi_extend_arrow_f_of_forall_ne`: the degrees in which the inclusion of
-  the extended subcomplex is an epimorphism.
-* `CategoryTheory.Subobject.extend_factors`: extension is compatible with chain maps.
-* `CategoryTheory.Subobject.mem_range_extend_arrow_f_iff`: for complexes of modules, in the degree
-  `e.f i` the extended subcomplex consists of the elements whose image in degree `i` lies in `S`.
+* {forward}`HomologicalComplex.mono_extendMap_of_mono_f`: extension preserves degreewise
+  monomorphisms.
+* {forward}`HomologicalComplex.mono_extendMap`: when the category has pullbacks, extension preserves
+  monomorphisms, and the functor {name}`ComplexShape.Embedding.extendFunctor` of $`e` and $`C`
+  preserves monomorphisms. This is the dual of
+  {name (scope := "TauCeti.Algebra.Homology.Embedding.ExtendHomology.Sequence")}`HomologicalComplex.epi_extendMap`
+  ({module -checked}`TauCeti.Algebra.Homology.Embedding.ExtendHomology.Sequence`), which needs an
+  abelian category.
+* {forward}`HomologicalComplex.mem_range_extendMap_f_iff`: for complexes of modules, in the degree
+  {name}`ComplexShape.Embedding.f` of $`e` at $`i` the range of an extended chain map is the range
+  of the chain map in degree $`i`.
+* {forward}`CategoryTheory.Subobject.extend_eq_mk`, {forward}`CategoryTheory.Subobject.extend_mk`:
+  the extension of a subcomplex is the subcomplex of the extended inclusion, and that of
+  {name (full := CategoryTheory.Subobject.mk)}`Subobject.mk` $`f` is
+  {name (full := CategoryTheory.Subobject.mk)}`Subobject.mk` of the extension of $`f`.
+* {forward}`CategoryTheory.Subobject.extendIso`: the extended subcomplex is isomorphic to the
+  extension of the subcomplex, compatibly with the inclusions
+  ({forward}`CategoryTheory.Subobject.extendIso_inv_arrow`).
+* {forward}`CategoryTheory.Subobject.extend_mono`, {forward}`CategoryTheory.Subobject.extend_bot`,
+  {forward}`CategoryTheory.Subobject.extend_top`: extension of subcomplexes is monotone and
+  preserves $`\bot` and $`\top`.
+* {forward}`CategoryTheory.Subobject.epi_extend_arrow_f`,
+  {forward}`CategoryTheory.Subobject.epi_extend_arrow_f_of_forall_ne`: the degrees in which the
+  inclusion of the extended subcomplex is an epimorphism.
+* {forward}`CategoryTheory.Subobject.extend_factors`: extension is compatible with chain maps.
+* {forward}`CategoryTheory.Subobject.mem_range_extend_arrow_f_iff`: for complexes of modules, in the
+  degree {name}`ComplexShape.Embedding.f` of $`e` at $`i` the extended subcomplex consists of the
+  elements whose image in degree $`i` lies in $`S`.
 
 ## Provenance
 
-`Subobject.extend` and its API, together with the preservation of monomorphisms by
-`HomologicalComplex.extendMap`, are adapted from the closed TauCeti PR
-[#16864](https://github.com/TauCetiProject/TauCeti/pull/16864) (the Serre filtration of cubical
-chains), where they served to regrade the Serre filtration.
+{forward (full := CategoryTheory.Subobject.extend)}`Subobject.extend` and its API, together with the
+preservation of monomorphisms by {name}`HomologicalComplex.extendMap`, are adapted from the closed
+TauCeti PR [#16864](https://github.com/TauCetiProject/TauCeti/pull/16864) (the Serre filtration of
+cubical chains), where they served to regrade the Serre filtration.
 -/
 
 public section
@@ -99,9 +111,9 @@ section ModuleCat
 
 variable {R : Type*} [Ring R] {K L : HomologicalComplex (ModuleCat R) c}
 
-/-- For complexes of modules, in the degree `e.f i` an element lies in the range of an extended
-chain map exactly when its image in degree `i` under `L.extendXIso` lies in the range of the chain
-map there. -/
+/-- For complexes of modules, in the degree {lean}`e.f i` an element lies in the range of an
+extended chain map exactly when its image in degree {lean}`i` under {lean}`L.extendXIso` lies in the
+range of the chain map there. -/
 theorem mem_range_extendMap_f_iff (φ : K ⟶ L) {i : ι} {i' : ι'} (hi : e.f i = i')
     (x : (L.extend e).X i') :
     x ∈ LinearMap.range ((extendMap φ e).f i').hom ↔
@@ -121,8 +133,8 @@ namespace CategoryTheory.Subobject
 
 variable [HasPullbacks C] {K L : HomologicalComplex C c}
 
-/-- The subcomplex of `K.extend e` extended from a subcomplex `S` of `K`: the image of the
-extension of its inclusion. -/
+/-- The subcomplex of {lean}`K.extend e` extended from a subcomplex {lean}`S` of {lean}`K`: the
+image of the extension of its inclusion. -/
 def extend (S : Subobject K) : Subobject (K.extend e) :=
   Subobject.mk (HomologicalComplex.extendMap S.arrow e)
 
@@ -131,7 +143,8 @@ theorem extend_eq_mk (S : Subobject K) :
     S.extend e = Subobject.mk (HomologicalComplex.extendMap S.arrow e) :=
   (rfl)
 
-/-- The extension of the subcomplex `Subobject.mk f` is the subcomplex of the extension of `f`. -/
+/-- The extension of the subcomplex {lean}`Subobject.mk f` is the subcomplex of the extension of
+{lean}`f`. -/
 @[simp]
 theorem extend_mk {A : HomologicalComplex C c} (f : A ⟶ K) [Mono f] :
     (Subobject.mk f).extend e = Subobject.mk (HomologicalComplex.extendMap f e) :=
@@ -145,14 +158,14 @@ def extendIso (S : Subobject K) :
       (S : HomologicalComplex C c).extend e :=
   Subobject.underlyingIso (HomologicalComplex.extendMap S.arrow e)
 
-/-- Under `extendIso`, the inclusion of the extended subcomplex is the extension of the
+/-- Under {name}`extendIso`, the inclusion of the extended subcomplex is the extension of the
 inclusion. -/
 @[reassoc (attr := simp)]
 theorem extendIso_inv_arrow (S : Subobject K) :
     (S.extendIso e).inv ≫ (S.extend e).arrow = HomologicalComplex.extendMap S.arrow e :=
   Subobject.underlyingIso_arrow _
 
-/-- Under `extendIso`, the inclusion of the extended subcomplex is the extension of the
+/-- Under {name}`extendIso`, the inclusion of the extended subcomplex is the extension of the
 inclusion. -/
 theorem arrow_eq_extendIso_hom_comp (S : Subobject K) :
     (S.extend e).arrow = (S.extendIso e).hom ≫ HomologicalComplex.extendMap S.arrow e := by
@@ -175,9 +188,10 @@ theorem extend_top : (⊤ : Subobject K).extend e = ⊤ := by
   rw [extend_eq_mk]
   exact Subobject.mk_eq_top_of_isIso _
 
-/-- In the degree `e.f i`, the inclusion of the extended subcomplex is an epimorphism as soon as
-the inclusion of `S` is one in degree `i`. In an abelian category, this says that the extended
-subcomplex is everything in degree `e.f i` when `S` is everything in degree `i`. -/
+/-- In the degree {lean}`e.f i`, the inclusion of the extended subcomplex is an epimorphism as soon
+as the inclusion of {lean}`S` is one in degree {lean}`i`. In an abelian category, this says that the
+extended subcomplex is everything in degree {lean}`e.f i` when {lean}`S` is everything in degree
+{lean}`i`. -/
 theorem epi_extend_arrow_f (S : Subobject K) {i : ι} {i' : ι'} (hi : e.f i = i')
     [Epi (S.arrow.f i)] : Epi ((S.extend e).arrow.f i') := by
   rw [arrow_eq_extendIso_hom_comp, HomologicalComplex.comp_f,
@@ -185,13 +199,13 @@ theorem epi_extend_arrow_f (S : Subobject K) {i : ι} {i' : ι'} (hi : e.f i = i
   infer_instance
 
 /-- Outside the image of the embedding, the inclusion of the extended subcomplex is an
-epimorphism, because the term of `K.extend e` there is zero. -/
+epimorphism, because the term of {lean}`K.extend e` there is zero. -/
 theorem epi_extend_arrow_f_of_forall_ne (S : Subobject K) {i' : ι'} (hi' : ∀ i, e.f i ≠ i') :
     Epi ((S.extend e).arrow.f i') :=
   (K.isZero_extend_X e i' hi').epi _
 
-/-- If the composite of the inclusion of `S` with a chain map `φ` factors through `T`, then the
-same holds for the extended subcomplexes and the extended chain map. -/
+/-- If the composite of the inclusion of {lean}`S` with a chain map {lean}`φ` factors through
+{lean}`T`, then the same holds for the extended subcomplexes and the extended chain map. -/
 theorem extend_factors (φ : K ⟶ L) {S : Subobject K} {T : Subobject L}
     (h : T.Factors (S.arrow ≫ φ)) :
     (T.extend e).Factors ((S.extend e).arrow ≫ HomologicalComplex.extendMap φ e) := by
@@ -206,8 +220,9 @@ section ModuleCat
 
 variable {R : Type*} [Ring R] {K : HomologicalComplex (ModuleCat R) c}
 
-/-- For a complex of modules, in the degree `e.f i` the extended subcomplex consists of the
-elements whose image under the identification `K.extendXIso` with degree `i` lies in `S`. -/
+/-- For a complex of modules, in the degree {lean}`e.f i` the extended subcomplex consists of the
+elements whose image under the identification {lean}`K.extendXIso` with degree {lean}`i` lies in
+{lean}`S`. -/
 theorem mem_range_extend_arrow_f_iff (S : Subobject K) {i : ι} {i' : ι'} (hi : e.f i = i')
     (x : (K.extend e).X i') :
     x ∈ LinearMap.range ((S.extend e).arrow.f i').hom ↔

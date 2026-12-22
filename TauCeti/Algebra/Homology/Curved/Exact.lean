@@ -8,48 +8,53 @@ module
 public import TauCeti.Algebra.Homology.Curved.Biproduct
 public import TauCeti.Algebra.Homology.Curved.Limits
 public import TauCeti.CategoryTheory.Exact.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The componentwise exact structure on curved duplexes
 
-Let `E` be a Quillen exact structure on an `R`-linear additive category `C` and let `w : R`. The
-category `CurvedDuplex C w` of curved duplexes of curvature `w` carries the **componentwise exact
-structure** `E.curvedDuplex w`: a short complex of curved duplexes is a conflation when its even
-and its odd components are conflations of `E`. No limits or colimits are assumed in `C`: the
-kernels, cokernels, pushouts and pullbacks required by the axioms are those supplied
-componentwise by `E`, assembled into curved duplexes by the componentwise limits and colimits
-of `TauCeti.Algebra.Homology.Curved.Limits`.
+Let $`E` be a Quillen exact structure on an $`R`-linear additive category $`C` and let $`w : R`. The
+category {name}`TauCeti.CurvedDuplex` $`C` $`w` of curved duplexes of curvature $`w` carries the
+*componentwise exact structure* {forward}`TauCeti.ExactStructure.curvedDuplex` of $`E` and $`w`: a
+short complex of curved duplexes is a conflation when its even and its odd components are
+conflations of $`E`. No limits or colimits are assumed in $`C`: the kernels, cokernels, pushouts and
+pullbacks required by the axioms are those supplied componentwise by $`E`, assembled into curved
+duplexes by the componentwise limits and colimits of
+{module}`TauCeti.Algebra.Homology.Curved.Limits`.
 
-Specializing `E` to the split exact structure gives the **componentwise split** exact structure
-`(ExactStructure.split C).curvedDuplex w`, whose conflations are the short complexes of curved
-duplexes which split in both components, though not necessarily compatibly with the
-differentials. It is Frobenius, with the contractible duplexes as its projective-injective
-objects (`TauCeti.ExactStructure.curvedDuplex_split_isFrobenius`).
+Specializing $`E` to the split exact structure gives the *componentwise split* exact structure
+{forward}`TauCeti.ExactStructure.curvedDuplex` of {name}`TauCeti.ExactStructure.split` $`C` and
+$`w`, whose conflations are the short complexes of curved duplexes which split in both components,
+though not necessarily compatibly with the differentials. It is Frobenius, with the contractible
+duplexes as its projective-injective objects
+({name (scope := "TauCeti.Algebra.Homology.Curved.Frobenius")}`TauCeti.ExactStructure.curvedDuplex_split_isFrobenius`).
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.curvedDuplex`: the componentwise exact structure on
-  `CurvedDuplex C w`.
+* {forward}`TauCeti.ExactStructure.curvedDuplex`: the componentwise exact structure on
+  {name}`TauCeti.CurvedDuplex` $`C` $`w`.
 
 ## Main results
 
-* `TauCeti.CurvedDuplex.isKernelCokernelPair_of_eval`: a short complex of curved duplexes which is
-  a kernel–cokernel pair in both components is a kernel–cokernel pair.
-* `TauCeti.ExactStructure.curvedDuplex_conflation_iff`,
-  `TauCeti.ExactStructure.curvedDuplex_isInflation_iff` and
-  `TauCeti.ExactStructure.curvedDuplex_isDeflation_iff`: conflations, inflations and deflations
-  are detected componentwise.
-* `TauCeti.ExactStructure.isConflationExact_eval₀_curvedDuplex` and
-  `TauCeti.ExactStructure.isConflationExact_eval₁_curvedDuplex`: the evaluation functors
+* {forward}`TauCeti.CurvedDuplex.isKernelCokernelPair_of_eval`: a short complex of curved duplexes
+  which is a kernel–cokernel pair in both components is a kernel–cokernel pair.
+* {forward}`TauCeti.ExactStructure.curvedDuplex_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.curvedDuplex_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.curvedDuplex_isDeflation_iff`: conflations, inflations and
+  deflations are detected componentwise.
+* {forward}`TauCeti.ExactStructure.isConflationExact_eval₀_curvedDuplex` and
+  {forward}`TauCeti.ExactStructure.isConflationExact_eval₁_curvedDuplex`: the evaluation functors
   preserve conflations.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 9, for the corresponding degreewise exact structure
-  on chain complexes.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 9, for the corresponding degreewise exact
+  structure on chain complexes.
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and Weyl
-  group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3, where curved complexes
+  group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3, where curved complexes
   are given the componentwise split exact structure.
 -/
 
@@ -100,7 +105,7 @@ private def curvedDuplexConflationClass : ConflationClass (CurvedDuplex C w) whe
 variable {E w}
 
 /-- A morphism of curved duplexes which is an inflation in both components is the first map of
-a componentwise conflation, whose second map is its cokernel in `CurvedDuplex C w`. -/
+a componentwise conflation, whose second map is its cokernel in {lean}`CurvedDuplex C w`. -/
 private theorem curvedDuplexConflationClass_isInflation_iff {X Y : CurvedDuplex C w}
     (f : X ⟶ Y) :
     (curvedDuplexConflationClass E w).IsInflation f ↔
@@ -135,7 +140,7 @@ private theorem curvedDuplexConflationClass_isInflation_iff {X Y : CurvedDuplex 
         ((ConflationClass.isInflation_iff _ _).2 hf₁)
 
 /-- A morphism of curved duplexes which is a deflation in both components is the second map of
-a componentwise conflation, whose first map is its kernel in `CurvedDuplex C w`. -/
+a componentwise conflation, whose first map is its kernel in {lean}`CurvedDuplex C w`. -/
 private theorem curvedDuplexConflationClass_isDeflation_iff {X Y : CurvedDuplex C w}
     (f : X ⟶ Y) :
     (curvedDuplexConflationClass E w).IsDeflation f ↔
@@ -172,8 +177,8 @@ private theorem curvedDuplexConflationClass_isDeflation_iff {X Y : CurvedDuplex 
 
 variable (E w)
 
-/-- **The componentwise exact structure on curved duplexes.** A short complex of curved
-duplexes is a conflation when its even and its odd components are conflations of `E`. -/
+/-- *The componentwise exact structure on curved duplexes.* A short complex of curved
+duplexes is a conflation when its even and its odd components are conflations of {lean}`E`. -/
 noncomputable def curvedDuplex : ExactStructure (CurvedDuplex C w) where
   toConflationClass := curvedDuplexConflationClass E w
   isInflation_id X := (curvedDuplexConflationClass_isInflation_iff _).2

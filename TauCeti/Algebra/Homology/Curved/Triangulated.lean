@@ -7,53 +7,61 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Shift
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of curved duplexes is triangulated
 
-Let `C` be an `R`-linear additive category and `w : R`. The componentwise split exact structure
-on curved duplexes of curvature `w` is Frobenius, and its stable category is identified with the
-homotopy category `CurvedDuplex.HomotopyCategory C w` by
-`ExactStructure.curvedDuplexSplitStableToHomotopy`, compatibly with the shifts by `ℤ` (stable
-suspension on one side, the parity shift on the other). This file transports Happel's
-triangulation of the stable category along this equivalence, which makes the homotopy category of
-curved duplexes a triangulated category whose shift by `1` is the parity shift.
+Let $`C` be an $`R`-linear additive category and $`w : R`. The componentwise split exact structure
+on curved duplexes of curvature $`w` is Frobenius, and its stable category is identified with the
+homotopy category
+{name (full := TauCeti.CurvedDuplex.HomotopyCategory)}`CurvedDuplex.HomotopyCategory` of $`C` and
+$`w` by
+{name (full := TauCeti.ExactStructure.curvedDuplexSplitStableToHomotopy)}`ExactStructure.curvedDuplexSplitStableToHomotopy`,
+compatibly with the shifts by $`\mathbb{Z}` (stable suspension on one side, the parity shift on the
+other). This file transports Happel's triangulation of the stable category along this equivalence,
+which makes the homotopy category of curved duplexes a triangulated category whose shift by $`1` is
+the parity shift.
 
-The distinguished triangles are described concretely. Let `X₁ ⟶ X₂ ⟶ X₃` be a short complex of
-curved duplexes which splits in both components. Since the disk sum `diskSum X₁` is contractible,
-the inflation `X₁ ⟶ diskSum X₁` extends along `X₁ ⟶ X₂` to a map `a : X₂ ⟶ diskSum X₁`, which
-induces `δ : X₃ ⟶ X₁[1]` on cokernels. Then
+The distinguished triangles are described concretely. Let
+$`X_1 \longrightarrow X_2 \longrightarrow X_3` be a short complex of curved duplexes which splits in
+both components. Since the disk sum $`\operatorname{diskSum}(X_1)` is contractible, the inflation
+$`X_1 \longrightarrow \operatorname{diskSum}(X_1)` extends along $`X_1 \longrightarrow X_2` to a map
+$`a : X_2 \longrightarrow \operatorname{diskSum}(X_1)`, which induces
+$`\delta : X_3 \longrightarrow X_1[1]` on cokernels. Then
 
-`X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁[1]`
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]`
 
-with third map the homotopy class of `δ` is distinguished, and every distinguished triangle is
+with third map the homotopy class of $`\delta` is distinguished, and every distinguished triangle is
 isomorphic to one of these.
 
 ## Main definitions
 
-* `TauCeti.CurvedDuplex.HomotopyCategory.instPretriangulated`: the pretriangulated structure on
-  the homotopy category of curved duplexes.
+* {forward}`TauCeti.CurvedDuplex.HomotopyCategory.instPretriangulated`: the pretriangulated
+  structure on the homotopy category of curved duplexes.
 
 ## Main results
 
-* `TauCeti.CurvedDuplex.HomotopyCategory.instIsTriangulated`: the homotopy category of curved
-  duplexes is triangulated.
-* `TauCeti.ExactStructure.curvedDuplexSplitStableToHomotopy_isTriangulated`: the comparison from
-  the componentwise split stable category is a triangle functor.
-* `TauCeti.CurvedDuplex.HomotopyCategory.mk_distinguished_of_conflation`: componentwise split
-  short complexes give distinguished triangles.
-* `TauCeti.CurvedDuplex.HomotopyCategory.mem_distTriang_iff`: every distinguished triangle is
-  isomorphic to the triangle of a componentwise split short complex.
+* {forward}`TauCeti.CurvedDuplex.HomotopyCategory.instIsTriangulated`: the homotopy category of
+  curved duplexes is triangulated.
+* {forward}`TauCeti.ExactStructure.curvedDuplexSplitStableToHomotopy_isTriangulated`: the comparison
+  from the componentwise split stable category is a triangle functor.
+* {forward}`TauCeti.CurvedDuplex.HomotopyCategory.mk_distinguished_of_conflation`: componentwise
+  split short complexes give distinguished triangles.
+* {forward}`TauCeti.CurvedDuplex.HomotopyCategory.mem_distTriang_iff`: every distinguished triangle
+  is isomorphic to the triangle of a componentwise split short complex.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6: the stable category of a Frobenius category is
   triangulated.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1, for complexes with the componentwise split exact structure.
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and Weyl
-  group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3, for curved duplexes and
+  group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3, for curved duplexes and
   their triangulated homotopy category.
 -/
 
@@ -104,7 +112,7 @@ end ExactStructure
 namespace CurvedDuplex.HomotopyCategory
 
 variable (C w) in
-/-- **The homotopy category of curved duplexes is triangulated**, with the shift by `1` given by
+/-- *The homotopy category of curved duplexes is triangulated*, with the shift by $`1` given by
 the parity shift. -/
 instance instIsTriangulated : IsTriangulated (HomotopyCategory C w) :=
   (curvedDuplex_split_isFrobenius C w).isTriangulated_ofCommShiftEquivalence
@@ -167,11 +175,13 @@ private noncomputable def mapStableConflationTriangleIso
     congr 2
     erw [eqToHom_trans_assoc]
 
-/-- **Componentwise split conflations give distinguished triangles.** Let `X₁ ⟶ X₂ ⟶ X₃` be a
-short complex of curved duplexes which splits in both components, let `a : X₂ ⟶ diskSum X₁`
-extend the inclusion of `X₁` into its disk sum, and let `δ : X₃ ⟶ X₁[1]` be the map induced by
-`a` on cokernels. Then the triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` of homotopy classes, with third map
-the class of `δ`, is distinguished. -/
+/-- *Componentwise split conflations give distinguished triangles.* Let
+$`X_1 \longrightarrow X_2 \longrightarrow X_3` be a short complex of curved duplexes which splits in
+both components, let $`a : X_2 \longrightarrow \operatorname{diskSum}(X_1)` extend the inclusion of
+{name}`X₁` into its disk sum, and let $`\delta : X_3 \longrightarrow X_1[1]` be the map induced by
+{lean}`a` on cokernels. Then the triangle
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[\![1]\!]` of homotopy classes,
+with third map the class of {lean}`δ`, is distinguished. -/
 theorem mk_distinguished_of_conflation (hS : ((split C).curvedDuplex w).Conflation S)
     (a : S.X₂ ⟶ diskSum S.X₁) (δ : S.X₃ ⟶ (parityShift C w).obj S.X₁)
     (ha : S.f ≫ a = toDiskSum S.X₁) (hδ : S.g ≫ δ = a ≫ diskSumToParityShift S.X₁) :
@@ -192,9 +202,11 @@ theorem mk_distinguished_of_conflation (hS : ((split C).curvedDuplex w).Conflati
 
 variable (C w) in
 /-- The distinguished triangles of the homotopy category of curved duplexes are exactly the
-triangles isomorphic to the triangle of homotopy classes `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` of a
-componentwise split short complex, with third map induced by an extension `X₂ ⟶ diskSum X₁` of
-the inclusion of `X₁` into its disk sum. -/
+triangles isomorphic to the triangle of homotopy classes
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[\![1]\!]` of a componentwise split
+short complex, with third map induced by an extension
+$`X_2 \longrightarrow \operatorname{diskSum}(X_1)` of the inclusion of {name}`X₁` into its disk sum.
+-/
 theorem mem_distTriang_iff (T : Triangle (HomotopyCategory C w)) :
     T ∈ distTriang (HomotopyCategory C w) ↔
       ∃ (S : ShortComplex (CurvedDuplex C w)) (_ : ((split C).curvedDuplex w).Conflation S)

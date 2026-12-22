@@ -15,30 +15,33 @@ set_option doc.verso true
 # Limits of stabilising sequences of $`A_\infty` morphisms
 
 Let $`\mathcal{H}` and $`\mathcal{B}` be $`A_\infty` algebras, and let
-$`\mathcal{A}_0, \mathcal{A}_1, \ldots` be $`A_\infty` structures on the graded module of $`\mathcal{H}`
-such that $`\mathcal{A}_n` agrees with $`\mathcal{H}` on the words of length at most $`n`. A
-sequence of $`A_\infty` morphisms $`f_n : \mathcal{A}_n \longrightarrow \mathcal{B}` _stabilises_ when the
-Taylor components of $`f_{n+1}` and $`f_n` agree on the words of length at most $`n`. Such a
-sequence has a limit $`f : \mathcal{H} \longrightarrow \mathcal{B}`
-({forward}`TauCeti.AInfinityHom.limit`), the unique $`A_\infty` morphism whose Taylor components agree with
-those of $`f_n` on the words of length at most $`n`, for every $`n`. It is a morphism because the
-component equation on the words of length at most $`n` only involves the operations of
+$`\mathcal{A}_0, \mathcal{A}_1, \ldots` be $`A_\infty` structures on the graded module of
+$`\mathcal{H}` such that $`\mathcal{A}_n` agrees with $`\mathcal{H}` on the words of length at most
+$`n`. A sequence of $`A_\infty` morphisms $`f_n : \mathcal{A}_n \longrightarrow \mathcal{B}`
+_stabilises_ when the Taylor components of $`f_{n+1}` and $`f_n` agree on the words of length at
+most $`n`. Such a sequence has a limit $`f : \mathcal{H} \longrightarrow \mathcal{B}`
+({forward}`TauCeti.AInfinityHom.limit`), the unique $`A_\infty` morphism whose Taylor components
+agree with those of $`f_n` on the words of length at most $`n`, for every $`n`. It is a morphism
+because the component equation on the words of length at most $`n` only involves the operations of
 $`\mathcal{H}` and the Taylor components of $`f` on such words, where they are those of
 $`\mathcal{A}_n` and $`f_n`.
 
 Limits of this kind assemble infinitely many successive gauge transformations, one for each arity,
-into a single $`A_\infty` isomorphism, as in Kadeishvili's obstruction theory for intrinsic formality.
+into a single $`A_\infty` isomorphism, as in Kadeishvili's obstruction theory for intrinsic
+formality.
 
 ## Main definitions
 
-* {forward}`TauCeti.AInfinityHom.limit`: the limit of a stabilising sequence of $`A_\infty` morphisms.
+* {forward}`TauCeti.AInfinityHom.limit`: the limit of a stabilising sequence of $`A_\infty`
+  morphisms.
 
 ## Main results
 
 * {forward}`TauCeti.AInfinityHom.taylor_limit_apply_of_mem_filtration` and
   {forward}`TauCeti.AInfinityHom.barMap_limit_apply_of_mem_filtration`: on the words of length at
   most $`n` the limit agrees with $`f_n`.
-* {forward}`TauCeti.AInfinityHom.eq_limit`: the limit is the only $`A_\infty` morphism with this property.
+* {forward}`TauCeti.AInfinityHom.eq_limit`: the limit is the only $`A_\infty` morphism with this
+  property.
 * {forward}`TauCeti.AInfinityHom.linearPart_limit` and
   {forward}`TauCeti.AInfinityHom.isIso_limit_iff`: the limit has the linear part of $`f_1`, and it
   is an isomorphism exactly when $`f_1` is.
@@ -102,8 +105,8 @@ variable (h𝒜 : ∀ n, ∀ z ∈ filtration R A n, (𝒜 n).taylor z = ℋ.tay
 
 include h𝒜
 
-/-- The limit Taylor components satisfy the component equation of an $`A_\infty` morphism from {lean}`ℋ`:
-on the words of length at most $`n` it is the component equation of $`f(n)`. -/
+/-- The limit Taylor components satisfy the component equation of an $`A_\infty` morphism from
+{lean}`ℋ`: on the words of length at most $`n` it is the component equation of $`f(n)`. -/
 private theorem taylor_comp_coalgHom_filtrationLimit_taylor :
     ℬ.taylor ∘ₗ coalgHom R (filtrationLimit fun k ↦ (f k).taylor) =
       (filtrationLimit fun k ↦ (f k).taylor) ∘ₗ ℋ.barDifferential := by
@@ -118,12 +121,13 @@ private theorem taylor_comp_coalgHom_filtrationLimit_taylor :
 
 end Stabilising
 
-/-- The *limit* of a stabilising sequence of $`A_\infty` morphisms. Let $`\mathcal{A} n` be $`A_\infty` structures
-with the grading of {lean}`ℋ` whose Taylor maps agree with that of {lean}`ℋ` on the words of length
-at most $`n`, and let $`f n : \mathcal{A} n \longrightarrow \mathcal{B}` be $`A_\infty` morphisms such that
-the Taylor components of $`f(n + 1)` and $`f(n)` agree on the words of length at most $`n`. The limit
-is the $`A_\infty` morphism $`\mathcal{H} \longrightarrow \mathcal{B}` whose Taylor components agree with
-those of $`f(n)` on the words of length at most $`n`, for every $`n`. -/
+/-- The *limit* of a stabilising sequence of $`A_\infty` morphisms. Let $`\mathcal{A} n` be
+$`A_\infty` structures with the grading of {lean}`ℋ` whose Taylor maps agree with that of {lean}`ℋ`
+on the words of length at most $`n`, and let $`f n : \mathcal{A} n \longrightarrow \mathcal{B}` be
+$`A_\infty` morphisms such that the Taylor components of $`f(n + 1)` and $`f(n)` agree on the words
+of length at most $`n`. The limit is the $`A_\infty` morphism
+$`\mathcal{H} \longrightarrow \mathcal{B}` whose Taylor components agree with those of $`f(n)` on
+the words of length at most $`n`, for every $`n`. -/
 noncomputable def limit (f : ∀ n, AInfinityHom (𝒜 n) ℬ) (hG : ∀ n, (𝒜 n).grading = ℋ.grading)
     (h𝒜 : ∀ n, ∀ z ∈ filtration R A n, (𝒜 n).taylor z = ℋ.taylor z)
     (hf : ∀ n, ∀ z ∈ filtration R A n, (f (n + 1)).taylor z = (f n).taylor z) :
@@ -151,8 +155,8 @@ theorem barMap_limit_apply_of_mem_filtration {n : ℕ} {z : ReducedTensorWords R
     (hz : z ∈ filtration R A n) : (limit f hG h𝒜 hf).barMap z = (f n).barMap z := by
   rw [limit, barMap_ofTaylor, coalgHom_filtrationLimit_taylor_apply_of_mem_filtration hf hz]
 
-/-- The limit is the only $`A_\infty` morphism whose Taylor components agree with those of $`f(n)` on the
-words of length at most $`n`, for every $`n`. -/
+/-- The limit is the only $`A_\infty` morphism whose Taylor components agree with those of $`f(n)`
+on the words of length at most $`n`, for every $`n`. -/
 theorem eq_limit {g : AInfinityHom ℋ ℬ}
     (hg : ∀ n, ∀ z ∈ filtration R A n, g.taylor z = (f n).taylor z) : g = limit f hG h𝒜 hf := by
   refine ext (LinearMap.ext fun z ↦ ?_)

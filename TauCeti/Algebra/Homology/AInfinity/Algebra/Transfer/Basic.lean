@@ -9,70 +9,77 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Cohomology
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Minimal
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Perturbation
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick.Perturbation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological transfer of A-infinity structures
 
-Let `𝒜` be an `A∞` algebra on `A`, and let `(i, p, h)` be a special contraction of `(A, m₁)` onto
-a graded module `(H, d_H)`, with `h` of degree `-1` and `i`, `p` of degree zero.  The tensor trick
-turns it into a special contraction of the bar constructions `Tᶜ(sA) ⇄ Tᶜ(sH)` for the letterwise
-differentials (`TauCeti.AInfinityAlgebra.barTensorTrick`), and the basic perturbation lemma
-transports this contraction along the higher part `δ` of the bar differential of `𝒜`.
+Let $`\mathcal{A}` be an $`A_\infty` algebra on $`A`, and let $`(i, p, h)` be a special contraction
+of $`(A, m_1)` onto a graded module $`(H, d_H)`, with $`h` of degree $`-1` and $`i`, $`p` of degree
+zero. The tensor trick turns it into a special contraction of the bar constructions
+$`T^c(sA) \rightleftarrows T^c(sH)` for the letterwise differentials
+({forward}`TauCeti.AInfinityAlgebra.barTensorTrick`), and the basic perturbation lemma transports
+this contraction along the higher part $`\delta` of the bar differential of $`\mathcal{A}`.
 
-The perturbed differential `D'` of `Tᶜ(sH)` squares to zero and is a graded coderivation, so its
-letter component is the Taylor map of an `A∞` structure on `H`: the *transferred* structure
-`TauCeti.AInfinityAlgebra.transfer`.  With `K` the tensor-trick homotopy and
-`X = (1 + δ K)⁻¹ δ`, the perturbed inclusion `i' = i - K X i` is a coalgebra morphism intertwining
-`D'` with the bar differential of `𝒜`, hence an `A∞` morphism
-`TauCeti.AInfinityAlgebra.transferInclusion` from the transferred structure to `𝒜`.  Its linear
-part is `i`, so it is a quasi-isomorphism.  Dually, the perturbed projection `p' = p - p X K` is
-a coalgebra morphism intertwining the bar differential of `𝒜` with `D'`, hence an `A∞` morphism
-`TauCeti.AInfinityAlgebra.transferProjection` from `𝒜` to the transferred structure.  Its linear
-part is `p`, it is a left inverse of the extending morphism, and so it is a quasi-isomorphism too.
+The perturbed differential $`D'` of $`T^c(sH)` squares to zero and is a graded coderivation, so its
+letter component is the Taylor map of an $`A_\infty` structure on $`H`: the _transferred_ structure
+{forward}`TauCeti.AInfinityAlgebra.transfer`. With $`K` the tensor-trick homotopy and
+$`X = (1 + \delta K)^{-1} \delta`, the perturbed inclusion $`i' = i - K X i` is a coalgebra morphism
+intertwining $`D'` with the bar differential of $`\mathcal{A}`, hence an $`A_\infty` morphism
+{forward}`TauCeti.AInfinityAlgebra.transferInclusion` from the transferred structure to
+$`\mathcal{A}`. Its linear part is $`i`, so it is a quasi-isomorphism. Dually, the perturbed
+projection $`p' = p - p X K` is a coalgebra morphism intertwining the bar differential of
+$`\mathcal{A}` with $`D'`, hence an $`A_\infty` morphism
+{forward}`TauCeti.AInfinityAlgebra.transferProjection` from $`\mathcal{A}` to the transferred
+structure. Its linear part is $`p`, it is a left inverse of the extending morphism, and so it is a
+quasi-isomorphism too.
 
-In low arity the transferred structure has `m₁ = d_H`, `m₂ = p ∘ m₂ ∘ (i ⊗ i)` and the
-Kontsevich--Soibelman/Merkulov ternary operation
-`m₃ = p m₃ (i ⊗ i ⊗ i) + p m₂ (h m₂ (i ⊗ i) ⊗ i) - p m₂ (i ⊗ h m₂ (i ⊗ i))`, the last term with
-the Koszul sign of moving `h` past the first input; in particular it is minimal when `d_H = 0`.
-The extending morphism has quadratic component `f₂ = -h m₂ (i ⊗ i)`.
+In low arity the transferred structure has $`m_1 = d_H`, $`m_2 = p \circ m_2 \circ (i \otimes i)`
+and the Kontsevich--Soibelman/Merkulov ternary operation
+$`m_3 = p m_3 (i \otimes i \otimes i) + p m_2 (h m_2 (i \otimes i) \otimes i) - p m_2 (i \otimes h m_2 (i \otimes i))`,
+the last term with the Koszul sign of moving $`h` past the first input; in particular it is minimal
+when $`d_H = 0`. The extending morphism has quadratic component $`f_2 = -h m_2 (i \otimes i)`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.barTensorTrick`: the tensor-trick contraction of the bar
+* {forward}`TauCeti.AInfinityAlgebra.barTensorTrick`: the tensor-trick contraction of the bar
   constructions.
-* `TauCeti.AInfinityAlgebra.transfer`: the transferred `A∞` structure on `H`.
-* `TauCeti.AInfinityAlgebra.transferInclusion`: the `A∞` morphism extending `i`.
-* `TauCeti.AInfinityAlgebra.transferProjection`: the `A∞` morphism extending `p`.
+* {forward}`TauCeti.AInfinityAlgebra.transfer`: the transferred $`A_\infty` structure on $`H`.
+* {forward}`TauCeti.AInfinityAlgebra.transferInclusion`: the $`A_\infty` morphism extending $`i`.
+* {forward}`TauCeti.AInfinityAlgebra.transferProjection`: the $`A_\infty` morphism extending $`p`.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.barDifferential_transfer`: the bar differential of the transferred
-  structure is the perturbed differential `D'`.
-* `TauCeti.AInfinityAlgebra.linearPart_transferInclusion`: the linear part of the extending
+* {forward}`TauCeti.AInfinityAlgebra.barDifferential_transfer`: the bar differential of the
+  transferred structure is the perturbed differential $`D'`.
+* {forward}`TauCeti.AInfinityAlgebra.linearPart_transferInclusion`: the linear part of the extending
   morphism is the inclusion of the contraction.
-* `TauCeti.AInfinityAlgebra.isQuasiIso_transferInclusion`: the extending morphism is a
+* {forward}`TauCeti.AInfinityAlgebra.isQuasiIso_transferInclusion`: the extending morphism is a
   quasi-isomorphism.
-* `TauCeti.AInfinityAlgebra.linearPart_transferProjection`,
-  `TauCeti.AInfinityAlgebra.transferProjection_comp_transferInclusion` and
-  `TauCeti.AInfinityAlgebra.isQuasiIso_transferProjection`: the projection morphism has linear part
-  `p`, is a left inverse of the extending morphism, and is a quasi-isomorphism.
-* `TauCeti.AInfinityAlgebra.differential_transfer` and `TauCeti.AInfinityAlgebra.mul_transfer`:
-  the transferred `m₁` is `d_H` and the transferred `m₂` is `p m₂ (i ⊗ i)`.
-* `TauCeti.AInfinityAlgebra.m_three_transfer`: the transferred `m₃` is the
-  Kontsevich--Soibelman/Merkulov tree sum `p m₃ (i ⊗ i ⊗ i) + p m₂ (h m₂ ⊗ 1)(i ⊗ i ⊗ i)
-  - p m₂ (1 ⊗ h m₂)(i ⊗ i ⊗ i)`.
-* `TauCeti.AInfinityAlgebra.component_two_transferInclusion`: the quadratic component of the
-  extending morphism is `-h m₂ (i ⊗ i)`.
+* {forward}`TauCeti.AInfinityAlgebra.linearPart_transferProjection`,
+  {forward}`TauCeti.AInfinityAlgebra.transferProjection_comp_transferInclusion` and
+  {forward}`TauCeti.AInfinityAlgebra.isQuasiIso_transferProjection`: the projection morphism has
+  linear part $`p`, is a left inverse of the extending morphism, and is a quasi-isomorphism.
+* {forward}`TauCeti.AInfinityAlgebra.differential_transfer` and
+  {forward}`TauCeti.AInfinityAlgebra.mul_transfer`: the transferred $`m_1` is $`d_H` and the
+  transferred $`m_2` is $`p m_2 (i \otimes i)`.
+* {forward}`TauCeti.AInfinityAlgebra.m_three_transfer`: the transferred $`m_3` is the
+  Kontsevich--Soibelman/Merkulov tree sum
+  $`p m_3 (i \otimes i \otimes i) + p m_2 (h m_2 \otimes 1)(i \otimes i \otimes i) - p m_2 (1 \otimes h m_2)(i \otimes i \otimes i)`.
+* {forward}`TauCeti.AInfinityAlgebra.component_two_transferInclusion`: the quadratic component of
+  the extending morphism is $`-h m_2 (i \otimes i)`.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* J. Huebschmann and T. Kadeishvili, *Small models for chain algebras*, Mathematische Zeitschrift
+* J. Huebschmann and T. Kadeishvili, _Small models for chain algebras_, Mathematische Zeitschrift
   207 (1991), 245--280.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.3.
-* M. Kontsevich and Y. Soibelman, *Homological mirror symmetry and torus fibrations*,
-  Section 6.4, and S. A. Merkulov, *Strong homotopy algebras of a Kähler manifold*, for the
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.3.
+* M. Kontsevich and Y. Soibelman, _Homological mirror symmetry and torus fibrations_,
+  Section 6.4, and S. A. Merkulov, _Strong homotopy algebras of a Kähler manifold_, for the
   tree formulas of the transferred operations in low arity.
 -/
 
@@ -101,7 +108,7 @@ private theorem isHomogeneous_differential_shift_one :
     𝒜.differential_mem_piece hx
 
 include hh in
-/-- The homotopy has degree `-1` for the suspended gradings. -/
+/-- The homotopy has degree $`-1` for the suspended gradings. -/
 private theorem isHomogeneous_homotopy_shift :
     LinearMap.IsHomogeneous c.homotopy (𝒜.grading.shift 1).piece (𝒜.grading.shift 1).piece (-1) :=
   LinearMap.isHomogeneous_shift_piece_iff.2 hh
@@ -118,11 +125,11 @@ private theorem isHomogeneous_proj_shift :
     LinearMap.IsHomogeneous c.proj (𝒜.grading.shift 1).piece (GH.shift 1).piece 0 :=
   LinearMap.isHomogeneous_shift_piece_iff.2 hproj
 
-/-- The **tensor trick for the bar construction**: a special contraction of `(A, m₁)` onto
-`(H, d_H)` by maps of the expected degrees induces a special contraction of the reduced tensor
-coalgebras of `sA` and `sH` for the letterwise differentials.  The letterwise differential of
-`Tᶜ(sA)` is the unary part of the bar differential of `𝒜`
-(`TauCeti.AInfinityAlgebra.unaryBarDifferential_eq_gradedCoderiv`). -/
+/-- The *tensor trick for the bar construction*: a special contraction of $`(A, m_1)` onto
+$`(H, d_H)` by maps of the expected degrees induces a special contraction of the reduced tensor
+coalgebras of $`sA` and $`sH` for the letterwise differentials.  The letterwise differential of
+$`T^c(sA)` is the unary part of the bar differential of {lean}`𝒜`
+({name}`TauCeti.AInfinityAlgebra.unaryBarDifferential_eq_gradedCoderiv`). -/
 noncomputable def barTensorTrick :
     LinearSpecialContraction
       (gradedCoderiv (𝒜.grading.shift 1) (𝒜.differential ∘ₗ letter R A) 1)
@@ -161,8 +168,8 @@ theorem barTensorTrick_homotopy :
       c.reducedTensorWordsHomotopy (𝒜.grading.shift 1) :=
   LinearSpecialContraction.reducedTensorWords_homotopy ..
 
-/-- The higher bar differential is a perturbation of the letterwise differential `D` of `Tᶜ(sA)`:
-`(D + δ)² = D²`, since `D + δ` is the bar differential and both sides vanish. -/
+/-- The higher bar differential is a perturbation of the letterwise differential $`D` of $`T^c(sA)`:
+$`(D + \delta)^2 = D^2`, since $`D + \delta` is the bar differential and both sides vanish. -/
 theorem gradedCoderiv_differential_add_higherBarDifferential_comp_self :
     (gradedCoderiv (𝒜.grading.shift 1) (𝒜.differential ∘ₗ letter R A) 1 +
         𝒜.higherBarDifferential) ∘ₗ
@@ -180,7 +187,8 @@ theorem isUnit_one_add_higherBarDifferential_mul_barTensorTrick_homotopy :
   rw [barTensorTrick_homotopy]
   exact 𝒜.isUnit_one_add_higherBarDifferential_comp_homotopy c
 
-/-- The perturbation operator `X = (1 + δ K)⁻¹ δ` of the bar construction has degree one. -/
+/-- The perturbation operator $`X = (1 + \delta K)^{-1} \delta` of the bar construction has degree
+one. -/
 theorem isHomogeneous_perturbationSeries :
     LinearMap.IsHomogeneous
       ((𝒜.barTensorTrick c hh hincl hproj).perturbationSeries 𝒜.higherBarDifferential)
@@ -217,7 +225,8 @@ private theorem barTensorTrick_homotopy_mem_filtration {n : ℕ} {w : ReducedTen
   exact c.reducedTensorWordsHomotopy_filtration (𝒜.grading.shift 1) n ⟨w, hw, rfl⟩
 
 /-- On words of length at most two the perturbation operator is the higher bar differential: the
-higher bar differential of such a word is a single letter, on which `1 + δ K` is the identity. -/
+higher bar differential of such a word is a single letter, on which $`1 + \delta K` is the identity.
+-/
 private theorem perturbationSeries_of_mem_filtration_two {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A 2) :
     (𝒜.barTensorTrick c hh hincl hproj).perturbationSeries 𝒜.higherBarDifferential z =
@@ -235,9 +244,9 @@ private theorem perturbationSeries_of_mem_filtration_two {z : ReducedTensorWords
 
 /-! ### The transferred bar differential -/
 
-/-- The **transferred bar differential**: the perturbed differential `D' = D + p X i` of the
-reduced tensor coalgebra of `sH`, obtained from the tensor-trick contraction by perturbing along
-the higher bar differential of `𝒜`. -/
+/-- The *transferred bar differential*: the perturbed differential $`D' = D + p X i` of the
+reduced tensor coalgebra of $`sH`, obtained from the tensor-trick contraction by perturbing along
+the higher bar differential of {lean}`𝒜`. -/
 noncomputable def transferBarDifferential : Module.End R (ReducedTensorWords R H) :=
   (𝒜.barTensorTrick c hh hincl hproj).perturbedDifferential 𝒜.higherBarDifferential
 
@@ -291,8 +300,8 @@ theorem gradedCoderiv_letter_comp_transferBarDifferential :
 
 /-! ### The transferred structure and the extending morphism -/
 
-/-- The **transferred `A∞` structure** on the retract `H` of a special contraction of `(A, m₁)`:
-its Taylor map is the letter component of the transferred bar differential. -/
+/-- The *transferred $`A_\infty` structure* on the retract {lean}`H` of a special contraction of
+$`(A, m_1)`: its Taylor map is the letter component of the transferred bar differential. -/
 noncomputable def transfer : AInfinityAlgebra R H :=
   ofTaylor GH (letter R H ∘ₗ 𝒜.transferBarDifferential c hh hincl hproj)
     (by
@@ -320,9 +329,9 @@ theorem barDifferential_transfer :
     (𝒜.transfer c hh hincl hproj).barDifferential = 𝒜.transferBarDifferential c hh hincl hproj :=
   by rw [transfer, barDifferential_ofTaylor, gradedCoderiv_letter_comp_transferBarDifferential]
 
-/-- The **extending `A∞` morphism** from the transferred structure to `𝒜`: its bar map is the
-perturbed inclusion `i' = i - K X i` of the bar constructions, where `K` is the tensor-trick
-homotopy and `X = (1 + δ K)⁻¹ δ`. -/
+/-- The *extending $`A_\infty` morphism* from the transferred structure to {lean}`𝒜`: its bar map is
+the perturbed inclusion $`i' = i - K X i` of the bar constructions, where $`K` is the tensor-trick
+homotopy and $`X = (1 + \delta K)^{-1} \delta`. -/
 noncomputable def transferInclusion : AInfinityHom (𝒜.transfer c hh hincl hproj) 𝒜 where
   barMap := ((𝒜.barTensorTrick c hh hincl hproj).perturb 𝒜.higherBarDifferential
     𝒜.gradedCoderiv_differential_add_higherBarDifferential_comp_self
@@ -346,7 +355,7 @@ noncomputable def transferInclusion : AInfinityHom (𝒜.transfer c hh hincl hpr
       unaryBarDifferential_eq_gradedCoderiv]
     exact LinearContraction.dM_comp_incl _
 
-/-- The bar map of the extending morphism is the perturbed inclusion `i - K X i`. -/
+/-- The bar map of the extending morphism is the perturbed inclusion $`i - K X i`. -/
 theorem barMap_transferInclusion :
     (𝒜.transferInclusion c hh hincl hproj).barMap =
       ReducedTensorWords.map (R := R) c.incl -
@@ -362,7 +371,7 @@ theorem barMap_transferInclusion :
         rw [LinearSpecialContraction.perturb_incl, barTensorTrick_incl, barTensorTrick_homotopy]
 
 /-- The Taylor components of the extending morphism are the letter projection of the perturbed
-inclusion `i - K X i`. -/
+inclusion $`i - K X i`. -/
 theorem taylor_transferInclusion :
     (𝒜.transferInclusion c hh hincl hproj).taylor =
       letter R A ∘ₗ (ReducedTensorWords.map (R := R) c.incl -
@@ -383,7 +392,7 @@ theorem linearPart_transferInclusion :
 /-! ### Low arities -/
 
 /-- The letter component of the transferred bar differential: the letterwise differential of
-`Tᶜ(sH)` contributes `d_H` on single letters, and the perturbation contributes `p X i`. -/
+$`T^c(sH)` contributes $`d_H` on single letters, and the perturbation contributes $`p X i`. -/
 theorem letter_transferBarDifferential (w : ReducedTensorWords R H) :
     letter R H (𝒜.transferBarDifferential c hh hincl hproj w) =
       dH (letter R H w) + c.proj (letter R A
@@ -419,7 +428,7 @@ private theorem map_incl_of_two (x y : H) :
   funext i
   fin_cases i <;> rfl
 
-/-- The transferred binary operation is `p m₂ (i ⊗ i)`. -/
+/-- The transferred binary operation is $`p m_2 (i \otimes i)`. -/
 @[simp]
 theorem mul_transfer (a b : H) :
     (𝒜.transfer c hh hincl hproj).m 2 ![a, b] = c.proj (𝒜.mul (c.incl a) (c.incl b)) := by
@@ -446,9 +455,9 @@ theorem mul_transfer (a b : H) :
 
 /-! ### Arity three and the quadratic component of the extending morphism -/
 
-/-- On words of length at most three the perturbation operator is `δ - δ K δ`: the next term
-`δ K δ K δ` of the geometric series already vanishes, since `δ` strictly lowers tensor length, `K`
-preserves it, and `δ` kills single letters. -/
+/-- On words of length at most three the perturbation operator is $`\delta - \delta K \delta`: the
+next term $`\delta K \delta K \delta` of the geometric series already vanishes, since $`\delta`
+strictly lowers tensor length, $`K` preserves it, and $`\delta` kills single letters. -/
 private theorem perturbationSeries_of_mem_filtration_three {z : ReducedTensorWords R A}
     (hz : z ∈ filtration R A 3) :
     (𝒜.barTensorTrick c hh hincl hproj).perturbationSeries 𝒜.higherBarDifferential z =
@@ -476,7 +485,7 @@ private theorem koszulTwist_incl_apply (x : H) :
   simpa using hincl.koszulTwist_apply 1 x
 
 include hh in
-/-- The homotopy of the contraction has degree `-1`, so it anticommutes with the degree-one
+/-- The homotopy of the contraction has degree $`-1`, so it anticommutes with the degree-one
 Koszul twist. -/
 private theorem homotopy_koszulTwist_apply (u : A) :
     c.homotopy (𝒜.grading.koszulTwist 1 u) = -𝒜.grading.koszulTwist 1 (c.homotopy u) := by
@@ -501,7 +510,7 @@ private theorem koszulTwist_shift_one_incl_apply (x : H) :
     𝒜.koszulTwist_incl_apply c hincl, GH.koszulTwist_koszulTwist]
 
 include hh hincl in
-/-- The **twisted binary homotopy**: the Koszul twist of the homotopy of the product of two
+/-- The *twisted binary homotopy*: the Koszul twist of the homotopy of the product of two
 twisted included inputs is minus the homotopy of the product of the inputs, since the twist
 commutes with the binary operation and the inclusion and anticommutes with the homotopy. -/
 private theorem koszulTwist_homotopy_m_two_incl (x y : H) :
@@ -513,7 +522,7 @@ private theorem koszulTwist_homotopy_m_two_incl (x y : H) :
     InternalGrading.koszulTwist_koszulTwist]
 
 /-- The tensor-trick homotopy applied to the higher bar differential of an included three-letter
-word: the side conditions `h i = 0` and `p i = 1` kill all but three terms. -/
+word: the side conditions $`h i = 0` and $`p i = 1` kill all but three terms. -/
 private theorem barTensorTrick_homotopy_higherBarDifferential_of_three (x y z : H) :
     (𝒜.barTensorTrick c hh hincl hproj).homotopy (𝒜.higherBarDifferential
         (of R A (3 : ℕ+) (PiTensorProduct.tprod R ![c.incl x, c.incl y, c.incl z]))) =
@@ -564,10 +573,10 @@ private theorem letter_perturbationSeries_of_three (x y z : H) :
   rw [𝒜.perturbationSeries_of_mem_filtration_three c hh hincl hproj
     (of_mem_filtration R A (k := (3 : ℕ+)) (by decide) _), map_sub, h₁, h₂, sub_add_eq_sub_sub]
 
-/-- The **transferred ternary operation**, in the form of the Kontsevich--Soibelman/Merkulov
-formulas: the ternary operation of `𝒜` on the included inputs, plus the two binary products in
-which one adjacent pair of inputs has been multiplied and then contracted by the homotopy `h`.  The
-second of these carries the Koszul sign `(-1)^|x|` of moving the degree `-1` map `h` past the first
+/-- The *transferred ternary operation*, in the form of the Kontsevich--Soibelman/Merkulov formulas:
+the ternary operation of {lean}`𝒜` on the included inputs, plus the two binary products in which one
+adjacent pair of inputs has been multiplied and then contracted by the homotopy $`h`. The second of
+these carries the Koszul sign $`(-1)^{|x|}` of moving the degree $`-1` map $`h` past the first
 input, encoded by the Koszul twist of that input. -/
 @[simp]
 theorem m_three_transfer (x y z : H) :
@@ -596,7 +605,7 @@ theorem m_three_transfer (x y z : H) :
     𝒜.koszulTwist_homotopy_m_two_incl c hh hincl x y, hneg]
   simp only [map_add, map_sub, sub_neg_eq_add]
 
-/-- The **quadratic component of the extending morphism** is `f₂ = -h m₂ (i ⊗ i)`. -/
+/-- The *quadratic component of the extending morphism* is $`f_2 = -h m_2 (i \otimes i)`. -/
 @[simp]
 theorem component_two_transferInclusion (x y : H) :
     (𝒜.transferInclusion c hh hincl hproj).component 2 ![x, y] =
@@ -661,9 +670,9 @@ theorem isQuasiIso_transferInclusion : (𝒜.transferInclusion c hh hincl hproj)
 
 /-! ### The projection onto the transferred structure -/
 
-/-- The **projection `A∞` morphism** from `𝒜` to the transferred structure: its bar map is the
-perturbed projection `p' = p - p X K` of the bar constructions, where `K` is the tensor-trick
-homotopy and `X = (1 + δ K)⁻¹ δ`. -/
+/-- The *projection $`A_\infty` morphism* from {lean}`𝒜` to the transferred structure: its bar map
+is the perturbed projection $`p' = p - p X K` of the bar constructions, where $`K` is the
+tensor-trick homotopy and $`X = (1 + \delta K)^{-1} \delta`. -/
 noncomputable def transferProjection : AInfinityHom 𝒜 (𝒜.transfer c hh hincl hproj) where
   barMap := ((𝒜.barTensorTrick c hh hincl hproj).perturb 𝒜.higherBarDifferential
     𝒜.gradedCoderiv_differential_add_higherBarDifferential_comp_self
@@ -687,7 +696,7 @@ noncomputable def transferProjection : AInfinityHom 𝒜 (𝒜.transfer c hh hin
       unaryBarDifferential_eq_gradedCoderiv]
     exact (LinearContraction.proj_comp_dM _).symm
 
-/-- The bar map of the projection morphism is the perturbed projection `p - p X K`. -/
+/-- The bar map of the projection morphism is the perturbed projection $`p - p X K`. -/
 theorem barMap_transferProjection :
     (𝒜.transferProjection c hh hincl hproj).barMap =
       ReducedTensorWords.map (R := R) c.proj -
@@ -703,7 +712,7 @@ theorem barMap_transferProjection :
         rw [LinearSpecialContraction.perturb_proj, barTensorTrick_proj, barTensorTrick_homotopy]
 
 /-- The Taylor components of the projection morphism are the letter projection of the perturbed
-projection `p - p X K`. -/
+projection $`p - p X K`. -/
 theorem taylor_transferProjection :
     (𝒜.transferProjection c hh hincl hproj).taylor =
       letter R H ∘ₗ (ReducedTensorWords.map (R := R) c.proj -

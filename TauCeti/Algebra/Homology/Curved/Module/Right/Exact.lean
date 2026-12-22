@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Abelian
 public import TauCeti.CategoryTheory.Exact.Functor
 
+set_option doc.verso true
+
 /-!
 # The graded-split exact structure on curved right modules
 
@@ -22,9 +24,9 @@ projective and injective objects with the contractible curved modules.
 
 ## References
 
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Exact`: the inflation and
-  deflation recognition arguments adapt its componentwise exact-structure construction.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Exact`: the inflation
+  and deflation recognition arguments adapt its componentwise exact-structure construction.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # Uniform graded Ext bounds from simple modules
 
@@ -21,8 +23,8 @@ separate condition; it is not asserted by the uniform-bound predicate.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7 and Chapter 4.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7 and Chapter 4.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section

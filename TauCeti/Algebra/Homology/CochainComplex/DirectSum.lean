@@ -12,20 +12,22 @@ public import TauCeti.LinearAlgebra.Graded.ExtendByZero
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # The direct-sum module of a cochain complex
 
 The terms of a cochain complex form one module by external direct sum. Its differential sends
-the degree-`n` inclusion to the degree-`n + 1` inclusion of the original differential, and squares
+the degree-$`n` inclusion to the degree-$`n + 1` inclusion of the original differential, and squares
 to zero. For a nonnegative complex this is an endomorphism of degree one, with zero homogeneous
 pieces in negative degrees.
 The construction lets finite tensor products of complexes use a differential on one carrier.
 A homotopy between cochain morphisms likewise becomes one map of degree minus one on the total
-modules, which satisfies the homotopy identity `d ∘ h + h ∘ d = f - g` there; this is how a
+modules, which satisfies the homotopy identity $`d \circ h + h \circ d = f - g` there; this is how a
 contraction of a complex is carried to its total module.
 
-The universal-property and componentwise map constructions are Mathlib's `DirectSum.toModule`
-and `DirectSum.lmap`. No exactness or decomposition assumption is required. The differential
+The universal-property and componentwise map constructions are Mathlib's {name}`DirectSum.toModule`
+and {name}`DirectSum.lmap`. No exactness or decomposition assumption is required. The differential
 takes the decision procedure for equality of indices as an instance argument. For nonnegative
 complexes the remaining inclusion equations accept the caller's decision procedure for equality on
 natural numbers; the pieces, maps and homotopies do not depend on that choice.
@@ -192,8 +194,8 @@ universe u v
 variable {R : Type u} [Ring R] {K L : CochainComplex (ModuleCat.{v} R) ℕ} {f g : K ⟶ L}
 
 /-- The total map of a homotopy between cochain morphisms: it lowers the summand index by one,
-applying the component `H.hom (n + 1) n` to the degree-`n + 1` summand, and vanishes on the
-degree-zero summand. -/
+applying the component {name}`Homotopy.hom` of $`H` at $`(n + 1, n)` to the degree-$`n + 1` summand,
+and vanishes on the degree-zero summand. -/
 def directSumHomotopy (H : Homotopy f g) : K.directSumModule →ₗ[R] L.directSumModule :=
   DirectSum.toModule R ℕ _ fun
     | 0 => 0
@@ -215,7 +217,7 @@ theorem directSumHomotopy_lof_succ [h : DecidableEq ℕ] (H : Homotopy f g) (n :
   cases Subsingleton.elim h Nat.decEq
   simp [directSumHomotopy]
 
-/-- **The homotopy identity on total modules**: `d ∘ h + h ∘ d = f - g`. -/
+/-- *The homotopy identity on total modules*: $`d \circ h + h \circ d = f - g`. -/
 theorem directSumDifferential_directSumHomotopy_add (H : Homotopy f g) (x : K.directSumModule) :
     L.directSumDifferential (directSumHomotopy H x) +
         directSumHomotopy H (K.directSumDifferential x) =

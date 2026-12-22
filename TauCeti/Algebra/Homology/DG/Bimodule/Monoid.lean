@@ -9,25 +9,28 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Monoidal
 
+set_option doc.verso true
+
 /-!
 # DG algebras from monoid objects in DG bimodules
 
-A monoid object in DG `(A, A)`-bimodules is a DG algebra equipped with a DG algebra map
-from `A`. Its multiplication evaluates the categorical multiplication on pure balanced tensors;
-its unit is the image of `1 ∈ A`. The given left and right actions are multiplication by the
-image of `A`, which need not be central. Only the ground ring acts centrally.
+A monoid object in DG $`(A, A)`-bimodules is a DG algebra equipped with a DG algebra map
+from $`A`. Its multiplication evaluates the categorical multiplication on pure balanced tensors;
+its unit is the image of $`1 \in A`. The given left and right actions are multiplication by the
+image of $`A`, which need not be central. Only the ground ring acts centrally.
 
 This realizes categorical tensor-algebra constructions as concrete internally graded DG
 algebras, without changing their underlying module, grading, or differential. The construction
 is underived; it does not assert cofibrancy or a Calabi--Yau property.
 
 This is the DG bimodule analogue of Mathlib's
-`ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing` and
-`ModuleCat.MonModuleEquivalenceAlgebra.functor`.
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Internal.Module")}`ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing`
+and
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Internal.Module")}`ModuleCat.MonModuleEquivalenceAlgebra.functor`.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4.
 -/
 
 public section

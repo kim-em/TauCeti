@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Bimodule.Cone
 public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochains out of the mapping cone of DG bimodules
 
-Let `f : M ⟶ N` be a morphism of DG bimodules, with mapping cone `cone f`
-(`TauCeti.DGBimoduleCat.cone`), whose carrier is `M[1] × N` with differential
-`(x, y) ↦ (-d x, f x + d y)`, and let `P` be a DG bimodule. A degree-`p` cochain `F : cone f → P`
-is determined by its restrictions to the two summands: a degree-`p` cochain `h : N → P`, and a
-cochain `g : M → P` of degree `p - 1`, since the shift of `M` lowers degrees by one. This
-identification is `TauCeti.DGBimoduleCat.coneCochainsEquiv`. In these coordinates the
-differential of cochains is
+Let $`f : M \longrightarrow N` be a morphism of DG bimodules, with mapping cone
+$`\operatorname{cone}(f)` ({name}`TauCeti.DGBimoduleCat.cone`), whose carrier is $`M[1] \times N`
+with differential $`(x, y) \mapsto (-d x, f x + d y)`, and let $`P` be a DG bimodule. A degree-$`p`
+cochain $`F : \operatorname{cone}(f) \to P` is determined by its restrictions to the two summands: a
+degree-$`p` cochain $`h : N \to P`, and a cochain $`g : M \to P` of degree $`p - 1`, since the shift
+of $`M` lowers degrees by one. This identification is
+{forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv`. In these coordinates the differential of
+cochains is
 
-```text
+```
 δ(h, g) = (δh, δg - (-1)^p h ∘ f),
 ```
 
 so the Hom complex out of the cone is, up to sign conventions, the mapping cone of restriction
-along `f`, shifted by one. This is how the Hom complex out of a resolution presented as a cone,
+along $`f`, shifted by one. This is how the Hom complex out of a resolution presented as a cone,
 such as the small bimodule resolution of a semifree DG algebra, is computed from the Hom complexes
 out of its two terms.
 
-For cochain complexes in a preadditive category, Mathlib describes cochains out of a mapping cone
-in the same way (`CochainComplex.mappingCone.descCochain` and
-`CochainComplex.mappingCone.δ_descCochain`). DG bimodules are graded modules with a differential
-rather than homological complexes, and their cochains carry the Koszul sign of the left action, so
-that description does not apply to them directly.
+For cochain complexes in a preadditive category, Mathlib describes cochains out of a mapping cone in
+the same way
+({name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.MappingCone")}`CochainComplex.mappingCone.descCochain`
+and
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.MappingCone")}`CochainComplex.mappingCone.δ_descCochain`).
+DG bimodules are graded modules with a differential rather than homological complexes, and their
+cochains carry the Koszul sign of the left action, so that description does not apply to them
+directly.
 
 ## Main definitions
 
-* `TauCeti.DGBimoduleCat.coneCochainsEquiv`: cochains out of the cone as pairs of cochains out of
-  its two summands.
+* {forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv`: cochains out of the cone as pairs of cochains
+  out of its two summands.
 
 ## Main results
 
-* `TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_fst` and
-  `TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_snd_apply`: the differential of cochains
-  out of the cone in these coordinates.
+* {forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_fst` and
+  {forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_snd_apply`: the differential of
+  cochains out of the cone in these coordinates.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), 63--102,
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), 63--102,
   Sections 1.2 and 2.1, for Hom complexes and mapping cones of DG modules.
 -/
 
@@ -65,8 +72,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} [CommRing R] [Ring A] [Ring B
   {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB}
   {M N : DGBimoduleCat.{uR, uA, uB, uM} hA hB}
 
-/-- The bimodule cochain given by an additive map which raises degrees by `p`, commutes with the
-right action and satisfies the signed left-action law. -/
+/-- The bimodule cochain given by an additive map which raises degrees by {lean}`p`, commutes with
+the right action and satisfies the signed left-action law. -/
 private def cochainMk {X Y : DGBimoduleCat.{uR, uA, uB, uM} hA hB} {p : ℤ} (g : X → Y)
     (hadd : ∀ x x' : X, g (x + x') = g x + g x')
     (hr : ∀ (b : Bᵐᵒᵖ) (x : X), g (b • x) = b • g x)
@@ -86,8 +93,8 @@ private theorem cone_units_smul (u : ℤˣ) (z : cone f) :
     u • z = ((u • z.1 : M.shift 1), u • z.2) :=
   (rfl)
 
-/-- The inclusion `y ↦ (0, y)` of the target summand into the cone, the closed degree-`0` cochain
-of the morphism `TauCeti.DGBimoduleCat.coneInclusion`. -/
+/-- The inclusion $`y \mapsto (0, y)` of the target summand into the cone, the closed degree-$`0`
+cochain of the morphism {name}`TauCeti.DGBimoduleCat.coneInclusion`. -/
 private noncomputable def coneInrCochain :
     dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := N.grading) (𝒩 := (cone f).grading) 0 :=
   (dgBimoduleHomLinearEquivZeroCocycles N.isDGBimodule (cone f).isDGBimodule
@@ -98,8 +105,8 @@ private theorem coneInrCochain_apply (y : N) :
   (dgBimoduleHomLinearEquivZeroCocycles_apply N.isDGBimodule (cone f).isDGBimodule
     (coneInclusion f) y).trans (coneInclusion_apply f y)
 
-/-- The inclusion `x ↦ (x, 0)` of the source summand into the cone, a cochain of degree `-1`:
-its source is not shifted. -/
+/-- The inclusion $`x \mapsto (x, 0)` of the source summand into the cone, a cochain of degree
+$`-1`: its source is not shifted. -/
 private noncomputable def coneInlCochain :
     dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := M.grading) (𝒩 := (cone f).grading) (-1) :=
   cochainMk (Y := cone f) (fun x ↦ ((M.shiftEquiv 1).symm x, (0 : N)))
@@ -123,7 +130,8 @@ private theorem coneInlCochain_apply (x : M) :
     (coneInlCochain f).val.val x = ((M.shiftEquiv 1).symm x, (0 : N)) :=
   (rfl)
 
-/-- The projection `z ↦ z.2` of the cone onto its target summand, a cochain of degree `0`. -/
+/-- The projection $`z \mapsto z_2` of the cone onto its target summand, a cochain of degree $`0`.
+-/
 private noncomputable def coneSndCochain :
     dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := (cone f).grading) (𝒩 := N.grading) 0 :=
   cochainMk (X := cone f) (fun z ↦ z.2) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
@@ -133,8 +141,8 @@ private noncomputable def coneSndCochain :
 private theorem coneSndCochain_apply (z : cone f) : (coneSndCochain f).val.val z = z.2 :=
   (rfl)
 
-/-- The projection `z ↦ z.1` of the cone onto its source summand, read in the unshifted source,
-a cochain of degree `1`. -/
+/-- The projection $`z \mapsto z_1` of the cone onto its source summand, read in the unshifted
+source, a cochain of degree $`1`. -/
 private noncomputable def coneFstCochain :
     dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := (cone f).grading) (𝒩 := M.grading) 1 :=
   cochainMk (X := cone f) (fun z ↦ M.shiftEquiv 1 z.1) (fun z z' ↦ map_add _ z.1 z'.1)
@@ -152,8 +160,8 @@ private theorem coneFstCochain_apply (z : cone f) :
 
 variable (P : DGBimoduleCat.{uR, uA, uB, uP} hA hB)
 
-/-- The cochain `(x, y) ↦ g x + h y` out of the cone with coordinates `(h, g)`; the inverse of
-`TauCeti.DGBimoduleCat.coneCochainsEquiv`. -/
+/-- The cochain $`(x, y) \mapsto g x + h y` out of the cone with coordinates $`(h, g)`; the inverse
+of {forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv`. -/
 private noncomputable def coneCochainsOfPair (p : ℤ)
     (hg : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := N.grading) (𝒩 := P.grading) p ×
       dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := M.grading) (𝒩 := P.grading) (p - 1)) :
@@ -170,12 +178,13 @@ private theorem coneCochainsOfPair_apply (p : ℤ)
   simp only [coneCochainsOfPair, Submodule.coe_add, LinearMap.add_apply,
     dgBimoduleCochains.comp_apply, coneSndCochain_apply, coneFstCochain_apply, add_comm]
 
-/-- **Cochains out of a mapping cone.** Restriction to the two summands identifies the degree-`p`
-cochains from the cone of `f : M ⟶ N` to `P` with the pairs `(h, g)` of a degree-`p` cochain
-`h : N → P` and a degree-`(p - 1)` cochain `g : M → P`; the pair `(h, g)` corresponds to the
-cochain `(x, y) ↦ g x + h y`. The differential in these coordinates is computed by
-`TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_fst` and
-`TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_snd_apply`. -/
+/-- *Cochains out of a mapping cone.* Restriction to the two summands identifies the
+degree-{lean}`p` cochains from the cone of $`f : M \longrightarrow N` to {lean}`P` with the pairs
+$`(h, g)` of a degree-{lean}`p` cochain $`h : N \to P` and a degree-$`(p - 1)` cochain
+$`g : M \to P`; the pair $`(h, g)` corresponds to the cochain $`(x, y) \mapsto g x + h y`. The
+differential in these coordinates is computed by
+{forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_fst` and
+{forward}`TauCeti.DGBimoduleCat.coneCochainsEquiv_differential_snd_apply`. -/
 noncomputable def coneCochainsEquiv (p : ℤ) :
     dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := (cone f).grading) (𝒩 := P.grading) p ≃ₗ[R]
       dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := N.grading) (𝒩 := P.grading) p ×
@@ -216,7 +225,7 @@ theorem coneCochainsEquiv_apply_snd_apply {p : ℤ}
   exact (dgBimoduleCochains.comp_apply F (coneInlCochain f) (by ring) x).trans
     (congrArg _ (coneInlCochain_apply f x))
 
-/-- The cochain out of the cone with coordinates `(h, g)` is `(x, y) ↦ g x + h y`. -/
+/-- The cochain out of the cone with coordinates $`(h, g)` is $`(x, y) \mapsto g x + h y`. -/
 @[simp]
 theorem coneCochainsEquiv_symm_apply_apply {p : ℤ}
     (hg : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := N.grading) (𝒩 := P.grading) p ×
@@ -228,7 +237,7 @@ theorem coneCochainsEquiv_symm_apply_apply {p : ℤ}
 
 /-! ### The differential -/
 
-/-- **The differential on the target coordinate** of cochains out of a cone is the differential
+/-- *The differential on the target coordinate* of cochains out of a cone is the differential
 of cochains out of the target. -/
 theorem coneCochainsEquiv_differential_fst {p : ℤ}
     (F : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := (cone f).grading) (𝒩 := P.grading) p) :
@@ -241,9 +250,9 @@ theorem coneCochainsEquiv_differential_fst {p : ℤ}
   simp only [coneCochainsEquiv_apply_fst_apply, dgBimoduleCochains.differential_apply,
     cone_differential_apply, map_zero, zero_add]
 
-/-- **The differential on the source coordinate** of cochains out of a cone: if a degree-`p`
-cochain has coordinates `(h, g)`, then its differential has source coordinate
-`δg - (-1)^p h ∘ f`, that is `x ↦ d (g x) + (-1)^p g (d x) - (-1)^p h (f x)`. -/
+/-- *The differential on the source coordinate* of cochains out of a cone: if a degree-{lean}`p`
+cochain has coordinates $`(h, g)`, then its differential has source coordinate
+$`\delta g - (-1)^p h \circ f`, that is $`x \mapsto d(g(x)) + (-1)^p g(d(x)) - (-1)^p h(f(x))`. -/
 theorem coneCochainsEquiv_differential_snd_apply {p : ℤ}
     (F : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := (cone f).grading) (𝒩 := P.grading) p)
     (x : M) :

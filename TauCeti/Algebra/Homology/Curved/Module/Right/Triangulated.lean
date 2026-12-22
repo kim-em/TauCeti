@@ -8,17 +8,22 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Suspension
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of curved right modules is triangulated
 
-Let `A` be a right-convention curved DG algebra. The graded-split exact structure on curved right
-`A`-modules is Frobenius, and its stable category is identified with the curved homotopy category
-by `gradedSplitStableToHomotopy`, compatibly with the shifts by `ℤ` (stable suspension on one
-side, the coherent cohomological shift on the other). This file transports Happel's triangulation
-of the stable category along this equivalence. The curved homotopy category thereby becomes a
-triangulated category whose shift by one is the cohomological shift, although individual curved
-modules have no homology.
+Let $`A` be a right-convention curved DG algebra. The graded-split exact structure on curved right
+$`A`-modules is Frobenius, and its stable category is identified with the curved homotopy category
+by
+{name (full := TauCeti.CurvedDGRightModuleCat.gradedSplitStableToHomotopy)}`gradedSplitStableToHomotopy`,
+compatibly with the shifts by $`\mathbb{Z}` (stable suspension on one side, the coherent
+cohomological shift on the other). This file transports Happel's triangulation of the stable
+category along this equivalence. The curved homotopy category thereby becomes a triangulated
+category whose shift by one is the cohomological shift, although individual curved modules have no
+homology.
 
 No centrality of the curvature is assumed. The distinguished triangles are, up to isomorphism, the
 images of Happel's standard triangles of graded-split conflations: short sequences of closed maps
@@ -26,35 +31,35 @@ of curved modules which split after forgetting the differentials.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.homotopyPretriangulated`: the pretriangulated structure on the
-  curved homotopy category.
+* {forward}`TauCeti.CurvedDGRightModuleCat.homotopyPretriangulated`: the pretriangulated structure
+  on the curved homotopy category.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.homotopyIsTriangulated`: the curved homotopy category is
+* {forward}`TauCeti.CurvedDGRightModuleCat.homotopyIsTriangulated`: the curved homotopy category is
   triangulated.
-* `TauCeti.CurvedDGRightModuleCat.gradedSplitStableToHomotopy_isTriangulated`: the comparison from
-  the graded-split stable category is a triangle functor.
-* `TauCeti.CurvedDGRightModuleCat.map_stableConflationTriangle_mem_distTriang`: graded-split
-  conflations give distinguished triangles.
-* `TauCeti.CurvedDGRightModuleCat.mk_distinguished_of_conflation`: an identity-cone extension
-  computes the positive connecting arrow of any graded-split conflation.
-* `TauCeti.CurvedDGRightModuleCat.homotopy_mem_distTriang_iff`: every distinguished triangle is
-  isomorphic to the image of the standard triangle of a graded-split conflation.
-* `TauCeti.CurvedDGRightModuleCat.prop_cone`,
-  `TauCeti.CurvedDGRightModuleCat.prop_target_of_prop_cone`,
-  `TauCeti.CurvedDGRightModuleCat.prop_source_of_prop_cone`: the two-out-of-three property for
-  the source, target and cone of a closed map, in isomorphism-closed triangulated subcategories.
+* {forward}`TauCeti.CurvedDGRightModuleCat.gradedSplitStableToHomotopy_isTriangulated`: the
+  comparison from the graded-split stable category is a triangle functor.
+* {forward}`TauCeti.CurvedDGRightModuleCat.map_stableConflationTriangle_mem_distTriang`:
+  graded-split conflations give distinguished triangles.
+* {forward}`TauCeti.CurvedDGRightModuleCat.mk_distinguished_of_conflation`: an identity-cone
+  extension computes the positive connecting arrow of any graded-split conflation.
+* {forward}`TauCeti.CurvedDGRightModuleCat.homotopy_mem_distTriang_iff`: every distinguished
+  triangle is isomorphic to the image of the standard triangle of a graded-split conflation.
+* {forward}`TauCeti.CurvedDGRightModuleCat.prop_cone`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.prop_target_of_prop_cone`,
+  {forward}`TauCeti.CurvedDGRightModuleCat.prop_source_of_prop_cone`: the two-out-of-three property
+  for the source, target and cone of a closed map, in isomorphism-closed triangulated subcategories.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6: the
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6: the
   homotopy category of curved DG modules is triangulated.
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6: the stable category of a Frobenius category is
   triangulated.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Periodic.Triangulated`: the transport
-  follows the corresponding statements for periodic homotopy categories.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Periodic.Triangulated`: the
+  transport follows the corresponding statements for periodic homotopy categories.
 -/
 
 public section
@@ -88,14 +93,14 @@ theorem gradedSplitStableToHomotopy_isTriangulated :
   gradedSplitExact_isFrobenius.isTriangulated_functor_ofCommShiftEquivalence
     gradedSplitStableToHomotopy gradedSplitStableToHomotopyCommShift
 
-/-- **The homotopy category of curved right modules is triangulated**, with the shift by one given
+/-- *The homotopy category of curved right modules is triangulated*, with the shift by one given
 by the cohomological shift. -/
 instance homotopyIsTriangulated :
     IsTriangulated (DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h)) :=
   gradedSplitExact_isFrobenius.isTriangulated_ofCommShiftEquivalence
     gradedSplitStableToHomotopy gradedSplitStableToHomotopyCommShift
 
-/-- **Graded-split conflations give distinguished triangles.** The image of the standard stable
+/-- *Graded-split conflations give distinguished triangles.* The image of the standard stable
 triangle of a graded-split conflation of curved right modules is distinguished in the curved
 homotopy category. -/
 theorem map_stableConflationTriangle_mem_distTriang
@@ -194,8 +199,8 @@ variable {M N : CurvedDGRightModuleCat.{u, u, u} h}
   (f : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N)
 
-/-- The graded-split cone sequence `N ⟶ cone(f) ⟶ M[1]` gives a distinguished triangle of the
-curved homotopy category with these three objects. -/
+/-- The graded-split cone sequence $`N \longrightarrow \operatorname{cone}(f) \longrightarrow M[1]`
+gives a distinguished triangle of the curved homotopy category with these three objects. -/
 private theorem exists_mem_distTriang_cone :
     ∃ T ∈ distTriang (DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h)),
       T.obj₁ = DGHomotopyCategory.of R N ∧ T.obj₂ = DGHomotopyCategory.of R (cone f) ∧

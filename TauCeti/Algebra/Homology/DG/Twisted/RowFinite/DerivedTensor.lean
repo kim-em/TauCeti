@@ -10,62 +10,69 @@ public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Equivalence
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Lifting
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived tensor product of DG modules
 
-Let `A` be a differential graded algebra over a commutative ring `R`. For a row-finite twisting
-cocycle `m` on a graded set of generators `P`, with free DG left module `K_m = P →₀ A`, the
-twisted complexes `M ⊗_A K_m` with coefficients in DG right modules `M` form a functor
-`RowFiniteTwistingCocycle.coefficientFunctor` from DG right modules to cochain complexes of
-`R`-modules. When `m` is **semi-free**, that is the row relation `y ∈ (m.m x).support` is
-well-founded, this functor sends quasi-isomorphisms to quasi-isomorphisms
-(`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientFunctor_map`): semi-free modules are
+Let $`A` be a differential graded algebra over a commutative ring $`R`. For a row-finite twisting
+cocycle $`m` on a graded set of generators $`P`, with free DG left module $`K_m = P \to_0 A`, the
+twisted complexes $`M \otimes_A K_m` with coefficients in DG right modules $`M` form a functor
+{forward (full := TauCeti.RowFiniteTwistingCocycle.coefficientFunctor)}`RowFiniteTwistingCocycle.coefficientFunctor`
+from DG right modules to cochain complexes of $`R`-modules. When $`m` is *semi-free*, that is the
+row relation $`y \in \operatorname{supp}(m(x))` is well-founded, this functor sends
+quasi-isomorphisms to quasi-isomorphisms
+({forward}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientFunctor_map`): semi-free modules are
 K-flat. It is therefore a morphism of localizers
-(`TauCeti.RowFiniteTwistingCocycle.coefficientLocalizerMorphism`), and induces, through Mathlib's
-`LocalizerMorphism.localizedFunctor`, a functor from any localization of the DG right modules at
-the quasi-isomorphisms, such as their derived category, to any localization of the cochain
-complexes at the quasi-isomorphisms, such as the derived category of `R`-modules.
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientLocalizerMorphism`), and induces, through
+Mathlib's
+{name (full := CategoryTheory.LocalizerMorphism.localizedFunctor)}`LocalizerMorphism.localizedFunctor`,
+a functor from any localization of the DG right modules at the quasi-isomorphisms, such as their
+derived category, to any localization of the cochain complexes at the quasi-isomorphisms, such as
+the derived category of $`R`-modules.
 
 Continuation cocycles act naturally in the coefficients
-(`TauCeti.RowFiniteContinuationCocycle.continuationNatTrans`), so homologous semi-free cocycles
-induce isomorphic functors on the localizations
-(`TauCeti.RowFiniteHomologous.localizedFunctorIso`).
+({forward}`TauCeti.RowFiniteContinuationCocycle.continuationNatTrans`), so homologous semi-free
+cocycles induce isomorphic functors on the localizations
+({forward}`TauCeti.RowFiniteHomologous.localizedFunctorIso`).
 
-For a DG left module `N`, tensoring with its semi-free resolution
-(`TauCeti.semifreeResolution`) is the **derived tensor product** `- ⊗^L_A N`
-(`TauCeti.derivedTensorLocalizerMorphism`). Any two semi-free resolutions of `N` are homologous
-(`TauCeti.exists_rowFiniteHomologous_homotopy`); in particular any other semi-free resolution of
-`N` is homologous to the canonical one
-(`TauCeti.nonempty_rowFiniteHomologous_semifreeResolution`). When its generators live in the
-universe of those of the canonical one, tensoring with it computes the same functor up to
-isomorphism (`TauCeti.nonempty_localizedFunctor_iso_derivedTensor`).
+For a DG left module $`N`, tensoring with its semi-free resolution
+({name}`TauCeti.semifreeResolution`) is the *derived tensor product* $`- \otimes^L_A N`
+({forward}`TauCeti.derivedTensorLocalizerMorphism`). Any two semi-free resolutions of $`N` are
+homologous ({name}`TauCeti.exists_rowFiniteHomologous_homotopy`); in particular any other semi-free
+resolution of $`N` is homologous to the canonical one
+({forward}`TauCeti.nonempty_rowFiniteHomologous_semifreeResolution`). When its generators live in
+the universe of those of the canonical one, tensoring with it computes the same functor up to
+isomorphism ({forward}`TauCeti.nonempty_localizedFunctor_iso_derivedTensor`).
 
 ## Main definitions
 
-* `TauCeti.RowFiniteTwistingCocycle.coefficientFunctor`: `M ↦ M ⊗_A K_m`.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientLocalizerMorphism`: the same functor, for a
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientFunctor`: $`M \mapsto M \otimes_A K_m`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientLocalizerMorphism`: the same functor, for a
   semi-free cocycle, as a morphism of localizers for the quasi-isomorphisms.
-* `TauCeti.RowFiniteContinuationCocycle.continuationNatTrans`: the natural transformation
+* {forward}`TauCeti.RowFiniteContinuationCocycle.continuationNatTrans`: the natural transformation
   induced by a continuation cocycle.
-* `TauCeti.RowFiniteHomologous.localizedFunctorIso`: the isomorphism of localized functors
+* {forward}`TauCeti.RowFiniteHomologous.localizedFunctorIso`: the isomorphism of localized functors
   induced by homologous semi-free cocycles.
-* `TauCeti.derivedTensorLocalizerMorphism`: the derived tensor product with a DG left module.
+* {forward}`TauCeti.derivedTensorLocalizerMorphism`: the derived tensor product with a DG left
+  module.
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientFunctor_map`: semi-free modules are
+* {forward}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientFunctor_map`: semi-free modules are
   K-flat.
-* `TauCeti.nonempty_rowFiniteHomologous_semifreeResolution`: a semi-free resolution is
+* {forward}`TauCeti.nonempty_rowFiniteHomologous_semifreeResolution`: a semi-free resolution is
   homologous to the canonical one.
-* `TauCeti.nonempty_localizedFunctor_iso_derivedTensor`: the derived tensor product does not
-  depend on the semi-free resolution.
+* {forward}`TauCeti.nonempty_localizedFunctor_iso_derivedTensor`: the derived tensor product does
+  not depend on the semi-free resolution.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), Sections 3 and
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), Sections 3 and
   6.
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational Homotopy Theory*, GTM 205, Springer, 2001,
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational Homotopy Theory_, GTM 205, Springer, 2001,
   Chapter 6.
 -/
 
@@ -86,9 +93,9 @@ namespace RowFiniteTwistingCocycle
 
 variable {P : Type uP} {ind : P → ℤ} (m : RowFiniteTwistingCocycle 𝒜 d P ind)
 
-/-- **Tensoring with a row-finite twisted module**: the functor `M ↦ M ⊗_A K_m` from DG right
-modules to cochain complexes, sending a DG right module to the twisted complex with coefficients
-in it and a morphism to the map applying it to every coefficient. -/
+/-- *Tensoring with a row-finite twisted module*: the functor $`M \mapsto M \otimes_A K_m` from DG
+right modules to cochain complexes, sending a DG right module to the twisted complex with
+coefficients in it and a morphism to the map applying it to every coefficient. -/
 -- Exposed so that the objects and maps reduce to the twisted complexes and coefficient maps,
 -- which the natural transformations of continuation maps below are built from.
 @[expose]
@@ -114,15 +121,15 @@ theorem coefficientFunctor_map {M N : DGRightModuleCat.{uR, uA, uM} hA} (f : M �
 variable (hm : WellFounded fun y x ↦ y ∈ (m.m x).support)
 
 include hm in
-/-- **Semi-free modules are K-flat**: for a semi-free cocycle `m`, tensoring with `K_m` sends
+/-- *Semi-free modules are K-flat*: for a semi-free cocycle {name}`m`, tensoring with $`K_m` sends
 quasi-isomorphisms of DG right modules to quasi-isomorphisms. -/
 theorem quasiIso_coefficientFunctor_map {M N : DGRightModuleCat.{uR, uA, uM} hA} {f : M ⟶ N}
     (hf : DGRightModuleCat.IsQuasiIso f) : QuasiIso ((m.coefficientFunctor hA).map f) :=
   m.quasiIso_coefficientCochainComplexMap M.isDGRightModule N.isDGRightModule hm hf
 
-/-- For a semi-free cocycle `m`, tensoring with `K_m` as a morphism of localizers from the
+/-- For a semi-free cocycle {name}`m`, tensoring with $`K_m` as a morphism of localizers from the
 quasi-isomorphisms of DG right modules to the quasi-isomorphisms of cochain complexes. Its
-`LocalizerMorphism.localizedFunctor` is the induced functor on the localizations, such as the
+{name}`LocalizerMorphism.localizedFunctor` is the induced functor on the localizations, such as the
 derived categories. -/
 -- Exposed so that its functor reduces to `coefficientFunctor`.
 @[expose]
@@ -151,8 +158,9 @@ variable {hA} {P Q : Type uP} {indP : P → ℤ} {indQ : Q → ℤ}
   (ν : RowFiniteContinuationCocycle mP mQ)
 
 variable (hA) in
-/-- The continuation maps of a row-finite continuation cocycle from `mP` to `mQ`, as a natural
-transformation `M ⊗_A K_{mP} ⟶ M ⊗_A K_{mQ}` of functors of the DG right module `M`. -/
+/-- The continuation maps of a row-finite continuation cocycle from {lean}`mP` to {lean}`mQ`, as a
+natural transformation $`M \otimes_A K_{mP} \longrightarrow M \otimes_A K_{mQ}` of functors of the
+DG right module $`M`. -/
 def continuationNatTrans :
     mP.coefficientFunctor.{uR, uA, uM} hA ⟶ mQ.coefficientFunctor hA where
   app M := ν.continuationHom M.isDGRightModule
@@ -189,9 +197,9 @@ theorem isIso_map_continuationHom {M : Type uM} [AddCommGroup M] [Module R M] [M
     ((HomologicalComplex.mem_quasiIso_iff _).2 (by
       simpa only [homotopyEquiv_hom] using (H.homotopyEquiv hM).quasiIso_hom))
 
-/-- Homologous cocycles `mP` and `mQ` give isomorphic functors `M ↦ M ⊗_A K_{mP}` and
-`M ↦ M ⊗_A K_{mQ}` after localizing the cochain complexes at the quasi-isomorphisms, through the
-continuation maps. -/
+/-- Homologous cocycles {lean}`mP` and {lean}`mQ` give isomorphic functors
+$`M \mapsto M \otimes_A K_{mP}` and $`M \mapsto M \otimes_A K_{mQ}` after localizing the cochain
+complexes at the quasi-isomorphisms, through the continuation maps. -/
 def coefficientFunctorCompIso :
     mP.coefficientFunctor.{uR, uA, uM} hA ⋙ L₂ ≅ mQ.coefficientFunctor hA ⋙ L₂ :=
   haveI : ∀ M, IsIso ((Functor.whiskerRight (H.ν.continuationNatTrans hA) L₂).app M) :=
@@ -208,9 +216,9 @@ theorem coefficientFunctorCompIso_hom_app (M : DGRightModuleCat.{uR, uA, uM} hA)
 variable (hmP : WellFounded fun y x ↦ y ∈ (mP.m x).support)
   (hmQ : WellFounded fun y x ↦ y ∈ (mQ.m x).support)
 
-/-- **Homologous semi-free cocycles induce isomorphic derived functors**: the functors induced by
-`M ↦ M ⊗_A K_{mP}` and `M ↦ M ⊗_A K_{mQ}` on the localizations at the quasi-isomorphisms are
-isomorphic, through the continuation maps. -/
+/-- *Homologous semi-free cocycles induce isomorphic derived functors*: the functors induced by
+$`M \mapsto M \otimes_A K_{mP}` and $`M \mapsto M \otimes_A K_{mQ}` on the localizations at the
+quasi-isomorphisms are isomorphic, through the continuation maps. -/
 def localizedFunctorIso :
     (mP.coefficientLocalizerMorphism hA hmP).localizedFunctor L₁ L₂ ≅
       (mQ.coefficientLocalizerMorphism hA hmQ).localizedFunctor L₁ L₂ :=
@@ -219,8 +227,8 @@ def localizedFunctorIso :
     ((mQ.coefficientLocalizerMorphism hA hmQ).functor ⋙ L₂) _ _
     (H.coefficientFunctorCompIso L₂)
 
-/-- On the image of a DG right module, `localizedFunctorIso` is the image of the continuation map,
-read through the identifications of the localized functors on such images. -/
+/-- On the image of a DG right module, {name}`localizedFunctorIso` is the image of the continuation
+map, read through the identifications of the localized functors on such images. -/
 theorem localizedFunctorIso_hom_app (M : DGRightModuleCat.{uR, uA, uM} hA) :
     (H.localizedFunctorIso L₁ L₂ hmP hmQ).hom.app (L₁.obj M) =
       (Localization.Lifting.iso L₁ (DGRightModuleCat.quasiIsos hA)
@@ -241,9 +249,9 @@ section DerivedTensor
 variable {N : Type uN} [AddCommGroup N] [Module R N] [Module A N]
   (𝒩 : ℤ → Submodule R N) (dN : N →ₗ[R] N)
 
-/-- **The derived tensor product** `- ⊗^L_A N` with a DG left module `N`: tensoring DG right
-modules with the semi-free resolution of `N`, as a morphism of localizers for the
-quasi-isomorphisms. Its `LocalizerMorphism.localizedFunctor` is the derived functor on the
+/-- *The derived tensor product* $`- \otimes^L_A N` with a DG left module {lean}`N`: tensoring DG
+right modules with the semi-free resolution of {lean}`N`, as a morphism of localizers for the
+quasi-isomorphisms. Its {name}`LocalizerMorphism.localizedFunctor` is the derived functor on the
 localizations, such as the derived categories. -/
 def derivedTensorLocalizerMorphism :
     LocalizerMorphism (DGRightModuleCat.quasiIsos.{uR, uA, uM} hA)
@@ -253,7 +261,7 @@ def derivedTensorLocalizerMorphism :
 
 /-- The derived tensor product is the morphism of localizers of the semi-free resolution, through
 which homologous cocycles give isomorphic localized functors
-(`TauCeti.RowFiniteHomologous.localizedFunctorIso`). -/
+({name}`TauCeti.RowFiniteHomologous.localizedFunctorIso`). -/
 theorem derivedTensorLocalizerMorphism_def :
     derivedTensorLocalizerMorphism.{uR, uA, uM} hA 𝒩 dN =
       (semifreeResolution 𝒜 d 𝒩 dN).coefficientLocalizerMorphism hA
@@ -272,11 +280,11 @@ variable [IsScalarTower R A N] [SetLike.GradedSMul 𝒜 𝒩] [DirectSum.Decompo
   (L₂ : CochainComplex (ModuleCat.{max (max uA uN) uM} R) ℤ ⥤ D₂)
   [L₂.IsLocalization (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))]
 
-/-- **A semi-free resolution is homologous to the canonical one.** Let `mP` be a semi-free
-cocycle, with generators in any universe, and `ε : K_{mP} → N`, given on generators, a
+/-- *A semi-free resolution is homologous to the canonical one.* Let {lean}`mP` be a semi-free
+cocycle, with generators in any universe, and $`\varepsilon : K_{mP} \to N`, given on generators, a
 quasi-isomorphism of DG left modules: a degree-preserving chain map whose relative cycles are
-relative boundaries. Then `mP` and the canonical semi-free resolution of `N`
-(`TauCeti.semifreeResolution`) are homologous. -/
+relative boundaries. Then {lean}`mP` and the canonical semi-free resolution of {lean}`N`
+({name}`TauCeti.semifreeResolution`) are homologous. -/
 theorem nonempty_rowFiniteHomologous_semifreeResolution (hN : IsDGLeftModule hA 𝒩 dN)
     {P : Type uP} {ind : P → ℤ} {mP : RowFiniteTwistingCocycle 𝒜 d P ind}
     (hmP : WellFounded fun y x ↦ y ∈ (mP.m x).support) {ε : P → N}
@@ -293,11 +301,12 @@ theorem nonempty_rowFiniteHomologous_semifreeResolution (hN : IsDGLeftModule hA 
     (exists_rowFiniteTwistedDifferential_semifreeResolution_eq hN)
   exact ⟨H⟩
 
-/-- **The derived tensor product does not depend on the resolution.** Let `mP` be a semi-free
+/-- *The derived tensor product does not depend on the resolution.* Let {lean}`mP` be a semi-free
 cocycle, with generators in the universe of those of the canonical resolution, and
-`ε : K_{mP} → N`, given on generators, a quasi-isomorphism of DG left modules: a degree-preserving
-chain map whose relative cycles are relative boundaries. Then tensoring with `K_{mP}` induces a
-functor on the localizations isomorphic to the derived tensor product `- ⊗^L_A N`. -/
+$`\varepsilon : K_{mP} \to N`, given on generators, a quasi-isomorphism of DG left modules: a
+degree-preserving chain map whose relative cycles are relative boundaries. Then tensoring with
+$`K_{mP}` induces a functor on the localizations isomorphic to the derived tensor product
+$`- \otimes^L_A N`. -/
 theorem nonempty_localizedFunctor_iso_derivedTensor (hN : IsDGLeftModule hA 𝒩 dN)
     {P : Type (max uA uN)} {ind : P → ℤ} {mP : RowFiniteTwistingCocycle 𝒜 d P ind}
     (hmP : WellFounded fun y x ↦ y ∈ (mP.m x).support) {ε : P → N}

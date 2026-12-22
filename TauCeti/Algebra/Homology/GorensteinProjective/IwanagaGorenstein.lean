@@ -12,40 +12,45 @@ public import TauCeti.Algebra.Module.AuslanderReiten.RightTorsionfree
 public import TauCeti.CategoryTheory.Exact.Stable.Ext
 public import TauCeti.RingTheory.IwanagaGorenstein
 public import TauCeti.Algebra.Homology.TotallyAcyclic.FGModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gorenstein-projective modules over Iwanaga–Gorenstein rings
 
-Over an Iwanaga–Gorenstein ring `A`, a finitely generated module `M` is Gorenstein-projective
-exactly when `Ext^i(M, A) = 0` for all `i > 0`. Gorenstein-projective modules always have this
-property; the content is the converse, which goes through Auslander–Bridger theory.
+Over an Iwanaga–Gorenstein ring $`A`, a finitely generated module $`M` is Gorenstein-projective
+exactly when $`\operatorname{Ext}^i(M, A) = 0` for all $`i > 0`. Gorenstein-projective modules
+always have this property; the content is the converse, which goes through Auslander–Bridger theory.
 
-* **Auslander–Bridger, Proposition (3.8)**: `M` is totally reflexive exactly when
-  `Ext^{>0}(M, A) = 0` and `Ext^{>0}(Tr M, A) = 0`
-  (`TauCeti.isTotallyReflexive_iff_ext_eq_zero_and_ext_transpose_eq_zero`).
-* If `Ext^{>0}(M, A) = 0`, then the transpose `Tr M` is `k`-torsionfree for every `k`: its own
-  transpose `Tr Tr M` is stably isomorphic to `M` (`TauCeti.stableTransposeEquivalence`), and
-  `Ext^{>0}(-, A)` is invariant under stable isomorphism
-  (`TauCeti.ext_eq_zero_of_projectiveStableFunctor_iso`).
-* So `Tr M` is a `k`-th syzygy for every `k`
-  (`TauCeti.FiniteProjectivePresentation.isSyzygy_of_ext_rightTranspose_eq_zero`). Taking `k` to be
-  a bound `d` on the injective dimension of the right module `A`, a `d`-th syzygy has no higher
-  extensions by `A`
-  (`CategoryTheory.ObjectProperty.IsSyzygy.ext_eq_zero_of_hasInjectiveDimensionLE`). Hence
-  `Ext^{>0}(Tr M, A) = 0`, `M` is totally reflexive, and so Gorenstein-projective
-  (`TauCeti.IsTotallyReflexive.isGorensteinProjective`).
+* *Auslander–Bridger, Proposition (3.8)*: $`M` is totally reflexive exactly when
+  $`\operatorname{Ext}^{>0}(M, A) = 0` and $`\operatorname{Ext}^{>0}(\operatorname{Tr} M, A) = 0`
+  ({name}`TauCeti.isTotallyReflexive_iff_ext_eq_zero_and_ext_transpose_eq_zero`).
+* If $`\operatorname{Ext}^{>0}(M, A) = 0`, then the transpose $`\operatorname{Tr} M` is
+  $`k`-torsionfree for every $`k`: its own transpose $`\operatorname{Tr} \operatorname{Tr} M` is
+  stably isomorphic to $`M` ({name}`TauCeti.stableTransposeEquivalence`), and
+  $`\operatorname{Ext}^{>0}(-, A)` is invariant under stable isomorphism
+  ({name}`TauCeti.ext_eq_zero_of_projectiveStableFunctor_iso`).
+* So $`\operatorname{Tr} M` is a $`k`-th syzygy for every $`k`
+  ({name}`TauCeti.FiniteProjectivePresentation.isSyzygy_of_ext_rightTranspose_eq_zero`). Taking $`k`
+  to be a bound $`d` on the injective dimension of the right module $`A`, a $`d`-th syzygy has no
+  higher extensions by $`A`
+  ({name}`CategoryTheory.ObjectProperty.IsSyzygy.ext_eq_zero_of_hasInjectiveDimensionLE`). Hence
+  $`\operatorname{Ext}^{>0}(\operatorname{Tr} M, A) = 0`, $`M` is totally reflexive, and so
+  Gorenstein-projective ({name}`TauCeti.IsTotallyReflexive.isGorensteinProjective`).
 
 ## Main results
 
-* `TauCeti.isGorensteinProjective_iff_ext_eq_zero`: over an Iwanaga–Gorenstein ring, the
-  Gorenstein-projective modules are the finitely generated modules `M` with `Ext^{>0}(M, A) = 0`.
-* `FGModuleCat.isGorensteinProjective_of_isSyzygy`: over an Iwanaga–Gorenstein ring with
-  `injdim A ≤ d`, a `d`-th syzygy of finitely generated modules is a Gorenstein-projective object
-  of `FGModuleCat A`.
+* {forward}`TauCeti.isGorensteinProjective_iff_ext_eq_zero`: over an Iwanaga–Gorenstein ring, the
+  Gorenstein-projective modules are the finitely generated modules $`M` with
+  $`\operatorname{Ext}^{>0}(M, A) = 0`.
+* {forward}`FGModuleCat.isGorensteinProjective_of_isSyzygy`: over an Iwanaga–Gorenstein ring with
+  $`\operatorname{injdim}(A) \le d`, a $`d`-th syzygy of finitely generated modules is a
+  Gorenstein-projective object of $`\operatorname{FGModuleCat}(A)`.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969),
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969),
   Proposition (3.8) and Theorem (2.17).
 -/
 
@@ -59,8 +64,9 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- **Over an Iwanaga–Gorenstein ring, `⊥A` consists of Gorenstein-projective modules**: a
-finitely generated module `M` with `Ext^{n+1}(M, A) = 0` for all `n` is Gorenstein-projective. -/
+/-- *Over an Iwanaga–Gorenstein ring, $`\bot A` consists of Gorenstein-projective modules*: a
+finitely generated module {lean}`M` with $`\operatorname{Ext}^{n+1}(M, A) = 0` for all $`n` is
+Gorenstein-projective. -/
 theorem isGorensteinProjective_of_ext_eq_zero [IsIwanagaGorenstein A] (M : ModuleCat.{u} A)
     [Module.Finite A M] (hM : ∀ (n : ℕ) (e : Ext.{u} M (ModuleCat.of A A) (n + 1)), e = 0) :
     IsGorensteinProjective A M := by
@@ -101,18 +107,18 @@ theorem isGorensteinProjective_of_ext_eq_zero [IsIwanagaGorenstein A] (M : Modul
   rw [hN] at hT
   exact (isTotallyReflexive_of_ext_transpose_eq_zero P hM hT).isGorensteinProjective
 
-/-- **Over an Iwanaga–Gorenstein ring, the Gorenstein-projective modules are `⊥A`**: a module is
-Gorenstein-projective exactly when it is finitely generated with `Ext^{n+1}(M, A) = 0` for all
-`n`. -/
+/-- *Over an Iwanaga–Gorenstein ring, the Gorenstein-projective modules are $`\bot A`*: a module is
+Gorenstein-projective exactly when it is finitely generated with
+$`\operatorname{Ext}^{n+1}(M, A) = 0` for all $`n`. -/
 theorem isGorensteinProjective_iff_ext_eq_zero [IsIwanagaGorenstein A] (M : ModuleCat.{u} A) :
     IsGorensteinProjective A M ↔
       Module.Finite A M ∧ ∀ (n : ℕ) (e : Ext.{u} M (ModuleCat.of A A) (n + 1)), e = 0 :=
   ⟨fun hM ↦ ⟨hM.finite, fun _ e ↦ hM.ext_eq_zero _ e⟩, fun ⟨_, hM⟩ ↦
     isGorensteinProjective_of_ext_eq_zero M hM⟩
 
-/-- **Syzygies over an Iwanaga–Gorenstein ring are Gorenstein-projective**: if `A` has injective
-dimension at most `d` as a left module, every `d`-th syzygy of finitely generated modules is a
-Gorenstein-projective object of `FGModuleCat A`. -/
+/-- *Syzygies over an Iwanaga–Gorenstein ring are Gorenstein-projective*: if {lean}`A` has injective
+dimension at most {lean}`d` as a left module, every {lean}`d`-th syzygy of finitely generated
+modules is a Gorenstein-projective object of {lean}`FGModuleCat A`. -/
 theorem _root_.FGModuleCat.isGorensteinProjective_of_isSyzygy [IsIwanagaGorenstein A] {d : ℕ}
     [HasInjectiveDimensionLE (ModuleCat.of A A) d] {M : FGModuleCat.{u} A}
     (hM : (isProjective (FGModuleCat.{u} A)).IsSyzygy d M) :

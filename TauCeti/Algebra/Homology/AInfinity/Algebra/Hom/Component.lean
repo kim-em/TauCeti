@@ -13,15 +13,15 @@ set_option doc.verso true
 /-!
 # Components of morphisms of A-infinity algebras
 
-The bar-coalgebra definition of an `A∞` morphism stores its suspended Taylor map
-`Tᶜ(sA) ⟶ sB`. This file exposes the corresponding unsuspended multilinear components
-$`f_n : A^n \longrightarrow B`. The arity-$`n` component has cohomological degree $`1 - n`, and its
-suspension recovers the restriction of the Taylor map to words of length $`n`.
+The bar-coalgebra definition of an $`A_\infty` morphism stores its suspended Taylor map
+$`T^{c}(sA) \longrightarrow sB`. This file exposes the corresponding unsuspended multilinear
+components $`f_n : A^n \longrightarrow B`. The arity-$`n` component has cohomological degree
+$`1 - n`, and its suspension recovers the restriction of the Taylor map to words of length $`n`.
 
-The unsuspension sign is implemented by applying the Koszul twist of parameter $`n - 1 - i` to
-input $`i`. On homogeneous inputs of degrees `d i`, this is multiplication by
-`(-1) ^ MultilinearMap.suspExp n d`; applying the suspension sign a second time cancels it.
-Thus consumers can calculate with ordinary multilinear maps without unfolding the bar
+The unsuspension sign is implemented by applying the Koszul twist of parameter $`n - 1 - i` to input
+$`i`. On homogeneous inputs of degrees $`d(i)`, this is multiplication by $`(-1)^{e}`, where $`e` is
+{name}`MultilinearMap.suspExp` applied to $`n` and $`d`; applying the suspension sign a second time
+cancels it. Thus consumers can calculate with ordinary multilinear maps without unfolding the bar
 construction, while the stored coalgebra morphism remains the source of the composition and
 component equations.
 
@@ -62,8 +62,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 /-! ### Suspended and unsuspended arity components -/
 
-/-- The restriction of the suspended Taylor map of an `A∞` morphism to words of length {lean}`n`.
-It is zero in arity zero. -/
+/-- The restriction of the suspended Taylor map of an $`A_\infty` morphism to words of length
+{lean}`n`. It is zero in arity zero. -/
 noncomputable def suspendedComponent (f : AInfinityHom AA BB) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) B :=
   if hn : 0 < n then
@@ -85,9 +85,9 @@ theorem suspendedComponent_apply (f : AInfinityHom AA BB) (n : ℕ) (hn : 0 < n)
   rw [suspendedComponent, dite_eq_left hn, PiTensorProduct.lift_symm,
     LinearMap.compMultilinearMap_apply, LinearMap.comp_apply]
 
-/-- The unsuspended arity-{lean}`n` component $`f_n : A^n \longrightarrow B` of an `A∞` morphism. It
-is zero in arity zero. For positive arity, the Koszul twists undo the tensor-power suspension sign
-in the Taylor map. -/
+/-- The unsuspended arity-{lean}`n` component $`f_n : A^n \longrightarrow B` of an $`A_\infty`
+morphism. It is zero in arity zero. For positive arity, the Koszul twists undo the tensor-power
+suspension sign in the Taylor map. -/
 noncomputable def component (f : AInfinityHom AA BB) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) B :=
   (f.suspendedComponent n).compLinearMap fun i ↦
@@ -109,7 +109,7 @@ theorem component_apply (f : AInfinityHom AA BB) (n : ℕ) (hn : 0 < n)
   rw [component, MultilinearMap.compLinearMap_apply, suspendedComponent_apply f n hn]
 
 /-- Suspending the unsuspended component $`f_n` recovers the Taylor map on a homogeneous pure
-tensor. This is the commuting suspension square for an `A∞` morphism. -/
+tensor. This is the commuting suspension square for an $`A_\infty` morphism. -/
 theorem taylor_eq_suspend_component (f : AInfinityHom AA BB) (n : ℕ) (hn : 0 < n)
     (d : ℕ → ℤ) (x : ℕ → A) (hx : ∀ i < n, x i ∈ AA.grading.piece (d i)) :
     f.taylor
@@ -187,7 +187,7 @@ theorem component_one (f : AInfinityHom AA BB) :
     congr 2
   exact congrArg f.taylor hword
 
-/-- Two `A∞` morphisms are equal when all their unsuspended components agree. -/
+/-- Two $`A_\infty` morphisms are equal when all their unsuspended components agree. -/
 @[ext]
 theorem ext_component {f g : AInfinityHom AA BB}
     (h : ∀ n, f.component n = g.component n) : f = g := by

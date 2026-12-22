@@ -7,37 +7,45 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Filtration
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index spectral sequence of a row-finite twisted complex
 
-Let `m` be a row-finite twisting cocycle on an arbitrary graded set of generators `P`, and let
-`ℳ` be a DG right module. The **index filtration** `F_p` of the coefficient complex `P →₀ M`
-consists of the finite-support vectors carried by generators of index at most `p`. When the
-cocycle is one-sided (`m x y = 0` whenever `ind x ≤ ind y`, automatic over a cohomologically
-nonpositive algebra by `TwistingCocycle.one_sided_of_nonpos`), the twisted differential preserves
-it: the coefficient differential keeps the generator, and every twisting term strictly lowers its
-index.
+Let $`m` be a row-finite twisting cocycle on an arbitrary graded set of generators $`P`, and let
+$`\mathcal{M}` be a DG right module. The *index filtration* $`F_p` of the coefficient complex
+$`P \to_0 M` consists of the finite-support vectors carried by generators of index at most $`p`.
+When the cocycle is one-sided ($`m(x, y) = 0` whenever
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`, automatic over a cohomologically nonpositive
+algebra by
+{name (full := TauCeti.TwistingCocycle.one_sided_of_nonpos)}`TwistingCocycle.one_sided_of_nonpos`),
+the twisted differential preserves it: the coefficient differential keeps the generator, and every
+twisting term strictly lowers its index.
 
 This file builds the spectral sequence of this filtration, whose stages and graded pieces are
-constructed in `TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Filtration`, extending the finite
-construction `TwistingCocycle.indexSpectralSequence` to arbitrary generator sets.
+constructed in {module}`TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Filtration`, extending the
+finite construction
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence")}`TauCeti.TwistingCocycle.indexSpectralSequence`
+to arbitrary generator sets.
 
-* The graded piece `F_p / F_{p-1}` is the complex of finite-support families of coefficients on
-  the generators of index `p`, with the coefficient differential in each coordinate
-  (`RowFiniteTwistingCocycle.indexShortComplex_shortExact`). So the first page of the index
-  spectral sequence is its cohomology
-  (`RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`).
-* The filtration is exhaustive with no finiteness hypothesis on `P`, unlike a product of
+* The graded piece $`F_p / F_{p-1}` is the complex of finite-support families of coefficients on the
+  generators of index $`p`, with the coefficient differential in each coordinate
+  ({name (full := TauCeti.RowFiniteTwistingCocycle.indexShortComplex_shortExact)}`RowFiniteTwistingCocycle.indexShortComplex_shortExact`).
+  So the first page of the index spectral sequence is its cohomology
+  ({forward (full := TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso)}`RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`).
+* The filtration is exhaustive with no finiteness hypothesis on $`P`, unlike a product of
   coefficient modules, so the induced filtration of the cohomology of the twisted complex is
-  exhaustive (`RowFiniteTwistingCocycle.exists_mem_range_indexAbutmentFiltrationι`). It vanishes
-  below a lower bound for the generator indices
-  (`RowFiniteTwistingCocycle.indexSubobject_eq_bot`).
-* If moreover `ℳ` is cohomologically nonpositive, as the chains of a fibre are, a vector of total
-  degree `n` is carried by generators of index at most `-n`, so the graded pieces vanish in each
-  degree from some index on. With generator indices bounded below, as for the cells of a CW
+  exhaustive
+  ({forward (full := TauCeti.RowFiniteTwistingCocycle.exists_mem_range_indexAbutmentFiltrationι)}`RowFiniteTwistingCocycle.exists_mem_range_indexAbutmentFiltrationι`).
+  It vanishes below a lower bound for the generator indices
+  ({name (full := TauCeti.RowFiniteTwistingCocycle.indexSubobject_eq_bot)}`RowFiniteTwistingCocycle.indexSubobject_eq_bot`).
+* If moreover $`\mathcal{M}` is cohomologically nonpositive, as the chains of a fibre are, a vector
+  of total degree $`n` is carried by generators of index at most $`-n`, so the graded pieces vanish
+  in each degree from some index on. With generator indices bounded below, as for the cells of a CW
   complex, the spectral sequence then converges strongly
-  (`RowFiniteTwistingCocycle.indexSpectralSequencePageXIsoGraded`).
+  ({forward (full := TauCeti.RowFiniteTwistingCocycle.indexSpectralSequencePageXIsoGraded)}`RowFiniteTwistingCocycle.indexSpectralSequencePageXIsoGraded`).
 
 ## References
 
@@ -45,7 +53,7 @@ construction `TwistingCocycle.indexSpectralSequence` to arbitrary generator sets
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 3.38.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 5.5.1.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 5.5.1.
 -/
 
 public section
@@ -72,15 +80,15 @@ include hm
 
 /-! ### The index spectral sequence -/
 
-/-- The index filtration of the row-finite coefficient complex, extended to `EInt` by zero and
+/-- The index filtration of the row-finite coefficient complex, extended to {name}`EInt` by zero and
 the whole complex. -/
 noncomputable abbrev indexFiltrationFunctor : EInt ⥤ CochainComplex (ModuleCat.{max uP uM} R) ℤ :=
   CochainComplex.filtrationFunctor (m.indexSubobject hM hm) (m.indexSubobject_mono hM hm)
 
-/-- The **index spectral sequence** of a row-finite twisted complex: the spectral sequence of its
-index filtration. On its first page, numbered `2`, the object at `(p, q)` is the cohomology in
-degree `p + q` of the graded piece of index `q + 1`
-(`RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`). -/
+/-- The *index spectral sequence* of a row-finite twisted complex: the spectral sequence of its
+index filtration. On its first page, numbered $`2`, the object at $`(p, q)` is the cohomology in
+degree $`p + q` of the graded piece of index $`q + 1`
+({forward}`RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`). -/
 noncomputable abbrev indexSpectralSequence :=
   CochainComplex.spectralSequence (m.indexFiltrationFunctor hM hm)
 
@@ -91,14 +99,14 @@ theorem isZero_indexFiltrationFunctor_obj {p : ℤ} (hp : ∀ x, p < ind x) :
     m.indexSubobject_eq_bot hM hm hp]
   exact IsZero.of_iso (isZero_zero _) Subobject.botCoeIsoZero
 
-/-- The step `p` of `indexFiltrationFunctor` is the subcomplex `F_p`. -/
+/-- The step {lean}`p` of {name}`indexFiltrationFunctor` is the subcomplex $`F_p`. -/
 noncomputable def indexFiltrationFunctorObjIso (p : ℤ) :
     (m.indexFiltrationFunctor hM hm).obj p ≅ m.indexCochainComplex hM hm p :=
   CochainComplex.filtrationFunctorObjIsoOfEqMk _ _ (m.indexCochainComplexι hM hm p)
     (m.indexSubobject_eq_mk hM hm p)
 
-/-- The identification of a step of `indexFiltrationFunctor` with `F_p` is compatible with the
-inclusions into the coefficient complex. -/
+/-- The identification of a step of {name}`indexFiltrationFunctor` with $`F_p` is compatible with
+the inclusions into the coefficient complex. -/
 @[reassoc (attr := simp)]
 theorem indexFiltrationFunctorObjIso_hom_comp_ι (p : ℤ) :
     (m.indexFiltrationFunctorObjIso hM hm p).hom ≫ m.indexCochainComplexι hM hm p =
@@ -107,8 +115,8 @@ theorem indexFiltrationFunctorObjIso_hom_comp_ι (p : ℤ) :
   CochainComplex.filtrationFunctorObjIsoOfEqMk_hom_comp _ _ (m.indexCochainComplexι hM hm p)
     (m.indexSubobject_eq_mk hM hm p)
 
-/-- The transition map `F_p ⟶ F_{p+1}` of `indexFiltrationFunctor` is the inclusion of
-subcomplexes `indexCochainComplexMap`. -/
+/-- The transition map $`F_p \longrightarrow F_{p+1}` of {name}`indexFiltrationFunctor` is the
+inclusion of subcomplexes {name}`indexCochainComplexMap`. -/
 @[reassoc]
 theorem indexFiltrationFunctor_map_objIso_hom (p : ℤ) :
     (m.indexFiltrationFunctor hM hm).map
@@ -120,9 +128,9 @@ theorem indexFiltrationFunctor_map_objIso_hom (p : ℤ) :
     (m.indexSubobject_eq_mk hM hm) (Int.le_add_one le_rfl : p ≤ p + 1) _
     (m.indexCochainComplexMap_ι hM hm (Int.le_add_one le_rfl))
 
-/-- The graded piece `F_{p+1} / F_p` of the index filtration, the cokernel of the transition map
-of `indexFiltrationFunctor`, is the complex of families of coefficients on the generators of
-index `p + 1`. -/
+/-- The graded piece $`F_{p+1} / F_p` of the index filtration, the cokernel of the transition map
+of {name}`indexFiltrationFunctor`, is the complex of families of coefficients on the generators of
+index $`p + 1`. -/
 noncomputable def indexCokernelIso (p : ℤ) :
     cokernel ((m.indexFiltrationFunctor hM hm).map
         (homOfLE (CochainComplex.coe_le_coe_of_eq_add_one (rfl : p = p) rfl))) ≅
@@ -133,7 +141,7 @@ noncomputable def indexCokernelIso (p : ℤ) :
     _ _ (m.indexCochainComplexProjIsCokernel hM hm p)
 
 /-- The graded-piece isomorphism identifies the cokernel projection with restriction to the
-generators of index `p + 1`. -/
+generators of index $`p + 1`. -/
 @[reassoc (attr := simp)]
 theorem cokernel_π_comp_indexCokernelIso_hom (p : ℤ) :
     cokernel.π ((m.indexFiltrationFunctor hM hm).map
@@ -146,9 +154,9 @@ theorem cokernel_π_comp_indexCokernelIso_hom (p : ℤ) :
     (m.indexCochainComplexMap_ι hM hm (Int.le_add_one le_rfl))
     _ _ (m.indexCochainComplexProjIsCokernel hM hm p)
 
-/-- **The first page of the index spectral sequence.** Its object at `(p, q)`, on page `2` in
-Mathlib's numbering, is the cohomology in degree `p + q` of the complex of families of
-coefficients on the generators of index `q + 1`. -/
+/-- *The first page of the index spectral sequence.* Its object at $`(p, q)`, on page $`2` in
+Mathlib's numbering, is the cohomology in degree $`p + q` of the complex of families of
+coefficients on the generators of index $`q + 1`. -/
 noncomputable def indexSpectralSequenceFirstPageXIso (pq : ℤ × ℤ) :
     ((m.indexSpectralSequence hM hm).page 2).X pq ≅
       (rowFiniteIndexGradedPieceComplex ind hM (pq.2 + 1)).homology (pq.1 + pq.2) :=
@@ -156,7 +164,7 @@ noncomputable def indexSpectralSequenceFirstPageXIso (pq : ℤ × ℤ) :
     (HomologicalComplex.homologyFunctor _ _ _).mapIso (m.indexCokernelIso hM hm pq.2)
 
 /-- The first-page isomorphism is the generic identification with the cokernel, followed by the
-isomorphism on cohomology induced by `indexCokernelIso`. -/
+isomorphism on cohomology induced by {name}`indexCokernelIso`. -/
 theorem indexSpectralSequenceFirstPageXIso_eq (pq : ℤ × ℤ) :
     m.indexSpectralSequenceFirstPageXIso hM hm pq =
       CochainComplex.spectralSequenceFirstPageXIsoCokernel _ pq pq.2 (pq.2 + 1) rfl rfl _ rfl ≪≫
@@ -164,9 +172,9 @@ theorem indexSpectralSequenceFirstPageXIso_eq (pq : ℤ × ℤ) :
   apply Iso.ext
   rfl
 
-/-- The graded piece `F_p / F_q`, for `q + 1 = p`, with the indices given by an equation: the
-cokernel of the transition map `F_q ⟶ F_p` of the functor of the index filtration is the complex
-of families of coefficients on the generators of index `p`. -/
+/-- The graded piece $`F_p / F_q`, for $`q + 1 = p`, with the indices given by an equation: the
+cokernel of the transition map $`F_q \longrightarrow F_p` of the functor of the index filtration is
+the complex of families of coefficients on the generators of index {lean}`p`. -/
 noncomputable def indexCokernelIsoOfEq (q p : ℤ) (hqp : q + 1 = p) :
     cokernel ((m.indexFiltrationFunctor hM hm).map
         (homOfLE (CochainComplex.coe_le_coe_of_eq_add_one (rfl : q = q) hqp.symm))) ≅
@@ -174,14 +182,14 @@ noncomputable def indexCokernelIsoOfEq (q p : ℤ) (hqp : q + 1 = p) :
   subst hqp
   exact m.indexCokernelIso hM hm q
 
-/-- With the standard indices, `indexCokernelIsoOfEq` is `indexCokernelIso`. -/
+/-- With the standard indices, {name}`indexCokernelIsoOfEq` is {name}`indexCokernelIso`. -/
 theorem indexCokernelIsoOfEq_self (q : ℤ) :
     m.indexCokernelIsoOfEq hM hm q (q + 1) rfl = m.indexCokernelIso hM hm q :=
   -- The equality `q + 1 = q + 1` is `rfl`, so the transport in the definition reduces.
   (rfl)
 
 /-- The graded-piece isomorphism identifies the cokernel projection with restriction to the
-generators of index `p`. -/
+generators of index {lean}`p`. -/
 @[reassoc (attr := simp)]
 theorem cokernel_π_comp_indexCokernelIsoOfEq_hom (q p : ℤ) (hqp : q + 1 = p) :
     cokernel.π ((m.indexFiltrationFunctor hM hm).map
@@ -191,9 +199,9 @@ theorem cokernel_π_comp_indexCokernelIsoOfEq_hom (q p : ℤ) (hqp : q + 1 = p) 
   subst hqp
   exact m.cokernel_π_comp_indexCokernelIso_hom hM hm q
 
-/-- **The first page of the index spectral sequence**, with the indices `q`, `q + 1` and `p + q`
-given by equations, as in `CochainComplex.spectralSequenceFirstPageXIsoCokernel`: the object at
-`(p, q)` is the cohomology in degree `p + q` of the graded piece of index `q + 1`. -/
+/-- *The first page of the index spectral sequence*, with the indices $`q`, $`q + 1` and $`p + q`
+given by equations, as in {name}`CochainComplex.spectralSequenceFirstPageXIsoCokernel`: the object
+at $`(p, q)` is the cohomology in degree $`p + q` of the graded piece of index $`q + 1`. -/
 noncomputable def indexSpectralSequenceFirstPageXIsoOfEq (pq : ℤ × ℤ) (i₁ i₂ : ℤ)
     (hi₁ : i₁ = pq.2) (hi₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
     ((m.indexSpectralSequence hM hm).page 2).X pq ≅
@@ -201,8 +209,8 @@ noncomputable def indexSpectralSequenceFirstPageXIsoOfEq (pq : ℤ × ℤ) (i₁
   CochainComplex.spectralSequenceFirstPageXIsoCokernel _ pq i₁ i₂ hi₁ hi₂ n hn ≪≫
     HomologicalComplex.homologyMapIso (m.indexCokernelIsoOfEq hM hm i₁ i₂ (by omega)) n
 
-/-- `indexSpectralSequenceFirstPageXIsoOfEq` is the generic identification with the cokernel,
-followed by the isomorphism on cohomology induced by `indexCokernelIsoOfEq`. -/
+/-- {name}`indexSpectralSequenceFirstPageXIsoOfEq` is the generic identification with the cokernel,
+followed by the isomorphism on cohomology induced by {name}`indexCokernelIsoOfEq`. -/
 theorem indexSpectralSequenceFirstPageXIsoOfEq_eq (pq : ℤ × ℤ) (i₁ i₂ : ℤ) (hi₁ : i₁ = pq.2)
     (hi₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
     m.indexSpectralSequenceFirstPageXIsoOfEq hM hm pq i₁ i₂ hi₁ hi₂ n hn =
@@ -211,8 +219,8 @@ theorem indexSpectralSequenceFirstPageXIsoOfEq_eq (pq : ℤ × ℤ) (i₁ i₂ :
   -- The first page isomorphism is defined as this composite.
   (rfl)
 
-/-- With the standard indices, `indexSpectralSequenceFirstPageXIsoOfEq` is
-`indexSpectralSequenceFirstPageXIso`. -/
+/-- With the standard indices, {name}`indexSpectralSequenceFirstPageXIsoOfEq` is
+{name}`indexSpectralSequenceFirstPageXIso`. -/
 theorem indexSpectralSequenceFirstPageXIsoOfEq_self (pq : ℤ × ℤ) :
     m.indexSpectralSequenceFirstPageXIsoOfEq hM hm pq pq.2 (pq.2 + 1) rfl rfl (pq.1 + pq.2) rfl =
       m.indexSpectralSequenceFirstPageXIso hM hm pq :=
@@ -220,7 +228,7 @@ theorem indexSpectralSequenceFirstPageXIsoOfEq_self (pq : ℤ × ℤ) :
 
 /-! ### Convergence -/
 
-/-- **The filtration of the cohomology of a row-finite twisted complex is exhaustive**: every
+/-- *The filtration of the cohomology of a row-finite twisted complex is exhaustive*: every
 class lies in the image of the cohomology of some stage of the index filtration. -/
 theorem exists_mem_range_indexAbutmentFiltrationι {n : ℤ}
     (x : (CochainComplex.spectralObject (m.indexFiltrationFunctor hM hm)).abutment n) :
@@ -237,8 +245,8 @@ theorem isZero_indexAbutmentFiltration {a : ℤ} (ha : ∀ x, a < ind x) (n : �
       a n) :=
   CochainComplex.isZero_filtrationAbutmentFiltration _ _ (m.indexSubobject_eq_bot hM hm ha) n
 
-/-- For cohomologically nonpositive coefficients, the graded piece `F_{i+1} / F_i` of the index
-filtration vanishes in each degree `k` with `0 < k + i + 1`. -/
+/-- For cohomologically nonpositive coefficients, the graded piece $`F_{i+1} / F_i` of the index
+filtration vanishes in each degree {lean}`k` with $`0 < k + i + 1`. -/
 theorem isZero_cokernel_indexSubobject_X (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {i k : ℤ}
     (hik : 0 < k + (i + 1)) :
     IsZero ((cokernel (Subobject.ofLE (m.indexSubobject hM hm i) (m.indexSubobject hM hm (i + 1))
@@ -250,10 +258,11 @@ theorem isZero_cokernel_indexSubobject_X (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {
           (CochainComplex.filtrationEInt_coe _ (i + 1)) _ _).symm ≪≫
       m.indexCokernelIso hM hm i))
 
-/-- **Strong convergence of the index spectral sequence.** Suppose that the coefficients are
-cohomologically nonpositive and that every generator has index greater than `a`. Then, on every
-page `r ≥ 2` with `q - r + 2 ≤ a` and `2 ≤ p + 2q + r`, the object at `(p, q)` is the graded piece
-`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology of the twisted complex. -/
+/-- *Strong convergence of the index spectral sequence.* Suppose that the coefficients are
+cohomologically nonpositive and that every generator has index greater than {lean}`a`. Then, on
+every page $`r \ge 2` with $`q - r + 2 \le a` and $`2 \le p + 2q + r`, the object at $`(p, q)` is
+the graded piece $`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology of the twisted
+complex. -/
 noncomputable def indexSpectralSequencePageXIsoGraded (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {a : ℤ}
     (ha : ∀ x, a < ind x) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hra : pq.2 - r + 2 ≤ a)
     (hrb : 2 ≤ pq.1 + 2 * pq.2 + r) :

@@ -7,90 +7,97 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Hom
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for morphisms of continuation systems
 
-A morphism `φ : S ⟶ S'` of continuation systems over a preorder `ι`
-(`TauCeti.ContinuationSystem.Hom`) is a continuation cocycle `σ i : m i → m' i` at each `i`,
-commuting with the continuation cocycles of the systems up to parametrized cocycles. It induces a
-map of the direct limits of the cohomology of the twisted complexes
-(`TauCeti.ContinuationSystem.homologyMap`). This file proves that this map is an isomorphism as soon
-as `φ` induces an isomorphism on the direct limits of the second pages of the index spectral
-sequences, that is, on the direct limits of the classical homologies with coefficients in the
-cohomology of the coefficient module, under the bounds under which those spectral sequences
+A morphism $`\varphi : S \longrightarrow S'` of continuation systems over a preorder $`\iota`
+({name}`TauCeti.ContinuationSystem.Hom`) is a continuation cocycle $`\sigma i : m i \to m' i` at
+each $`i`, commuting with the continuation cocycles of the systems up to parametrized cocycles. It
+induces a map of the direct limits of the cohomology of the twisted complexes
+({name}`TauCeti.ContinuationSystem.homologyMap`). This file proves that this map is an isomorphism
+as soon as $`\varphi` induces an isomorphism on the direct limits of the second pages of the index
+spectral sequences, that is, on the direct limits of the classical homologies with coefficients in
+the cohomology of the coefficient module, under the bounds under which those spectral sequences
 converge.
 
-Over an algebra concentrated in cohomological degrees `≤ 0`, the continuation cocycles `σ i` do not
-raise the index, so they induce:
+Over an algebra concentrated in cohomological degrees $`\le 0`, the continuation cocycles
+$`\sigma i` do not raise the index, so they induce:
 
-* a morphism of the index spectral sequences of the systems from `E₂` on, natural in `i` since the
-  two composites around a square are joined by a parametrized cocycle
-  (`TauCeti.ContinuationSystem.Hom.indexSpectralSequenceNatTrans`), which is on `E₂` the map
-  induced by the classical continuation maps of the `σ i`
-  (`TauCeti.ContinuationSystem.Hom.indexClassicalHomologyNatTrans`,
-  `Hom.whiskerRight_indexSpectralSequenceNatTrans_comp_secondPageXNatIso_hom`);
-* maps of the pieces `F_q H^n` and of the graded pieces `F_{q+1} H^n / F_q H^n` of the filtrations
-  of the abutments (`TauCeti.ContinuationSystem.Hom.indexAbutmentFiltrationNatTrans`,
-  `TauCeti.ContinuationSystem.Hom.indexAbutmentGradedNatTrans`), compatible with the inclusions,
-  the projections and the embeddings into the cohomology.
+* a morphism of the index spectral sequences of the systems from $`E_2` on, natural in $`i` since
+  the two composites around a square are joined by a parametrized cocycle
+  ({forward}`TauCeti.ContinuationSystem.Hom.indexSpectralSequenceNatTrans`), which is on $`E_2` the
+  map induced by the classical continuation maps of the $`\sigma i`
+  ({forward}`TauCeti.ContinuationSystem.Hom.indexClassicalHomologyNatTrans`,
+  {forward (full := TauCeti.ContinuationSystem.Hom.whiskerRight_indexSpectralSequenceNatTrans_comp_secondPageXNatIso_hom)}`Hom.whiskerRight_indexSpectralSequenceNatTrans_comp_secondPageXNatIso_hom`);
+* maps of the pieces $`F_q H^n` and of the graded pieces $`F_{q+1} H^n / F_q H^n` of the filtrations
+  of the abutments ({forward}`TauCeti.ContinuationSystem.Hom.indexAbutmentFiltrationNatTrans`,
+  {forward}`TauCeti.ContinuationSystem.Hom.indexAbutmentGradedNatTrans`), compatible with the
+  inclusions, the projections and the embeddings into the cohomology.
 
 The comparison theorem
-(`TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage`) then
-runs as for a single filtered complex, through the direct limits. Suppose that colimits of shape
-`ι` of modules exist and are exact, as filtered colimits are, that the cohomology of the
-coefficients vanishes in degrees greater than some `k₀` (in homological grading, `H(ℳ)` is bounded
-below by `-k₀`) and that the generators of all the twisted complexes of both systems have index
-greater than a common bound `a`.
+({forward}`TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage`)
+then runs as for a single filtered complex, through the direct limits. Suppose that colimits of
+shape $`\iota` of modules exist and are exact, as filtered colimits are, that the cohomology of the
+coefficients vanishes in degrees greater than some $`k_0` (in homological grading, $`H(\mathcal{M})`
+is bounded below by $`-k_0`) and that the generators of all the twisted complexes of both systems
+have index greater than a common bound $`a`.
 
 * The direct limits of the index spectral sequences are the colimit spectral sequences, computed
-  page by page, so an isomorphism of direct limits on `E₂` is an isomorphism of colimit spectral
+  page by page, so an isomorphism of direct limits on $`E_2` is an isomorphism of colimit spectral
   sequences, hence of direct limits on every later page
-  (`Hom.isIso_colimMap_whiskerRight_indexSpectralSequenceNatTrans_of_le`).
-* By strong convergence at each stage, natural in the `σ i`, a term of a late enough page is the
-  graded piece of the abutment, so `φ` induces isomorphisms of the direct limits of the graded
-  pieces (`TauCeti.ContinuationSystem.Hom.isIso_colimMap_indexAbutmentGradedNatTrans`).
-* The direct limits of the pieces `F_q H^n` vanish for `q ≤ a`, and the direct limits of the short
-  exact sequences `F_q H^n ⟶ F_{q+1} H^n ⟶ F_{q+1} H^n / F_q H^n` stay short exact, so by the five
-  lemma and induction on `q` the maps of the direct limits of the pieces are isomorphisms
-  (`TauCeti.ContinuationSystem.Hom.isIso_colimMap_indexAbutmentFiltrationNatTrans`).
+  ({forward (full := TauCeti.ContinuationSystem.Hom.isIso_colimMap_whiskerRight_indexSpectralSequenceNatTrans_of_le)}`Hom.isIso_colimMap_whiskerRight_indexSpectralSequenceNatTrans_of_le`).
+* By strong convergence at each stage, natural in the $`\sigma i`, a term of a late enough page is
+  the graded piece of the abutment, so $`\varphi` induces isomorphisms of the direct limits of the
+  graded pieces
+  ({forward}`TauCeti.ContinuationSystem.Hom.isIso_colimMap_indexAbutmentGradedNatTrans`).
+* The direct limits of the pieces $`F_q H^n` vanish for $`q \le a`, and the direct limits of the
+  short exact sequences $`F_q H^n \longrightarrow F_{q+1} H^n \longrightarrow F_{q+1} H^n / F_q H^n`
+  stay short exact, so by the five lemma and induction on $`q` the maps of the direct limits of the
+  pieces are isomorphisms
+  ({forward}`TauCeti.ContinuationSystem.Hom.isIso_colimMap_indexAbutmentFiltrationNatTrans`).
 * These direct limits form an increasing exhaustive filtration of the direct limit of the
   cohomology, so the map of direct limits is bijective.
 
-The common bound `a` cannot be dropped: without it the colimit of the graded pieces need not
-recover the direct limit. For the system of powers of `u` over `R[u]` (`u` in degree `-1`), with
-coefficients `R[u]` acting on itself, whose indices escape downwards, the direct limits of all the
-pages from `E₂` on vanish
-(`ContinuationSystem.isZero_colimit_indexSpectralSequenceFunctor_page_X_powers`) while the direct
-limit of the cohomology does not
-(`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra`).
+The common bound $`a` cannot be dropped: without it the colimit of the graded pieces need not
+recover the direct limit. For the system of powers of $`u` over $`R[u]` ($`u` in degree $`-1`), with
+coefficients $`R[u]` acting on itself, whose indices escape downwards, the direct limits of all the
+pages from $`E_2` on vanish
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Nonvanishing")}`TauCeti.ContinuationSystem.isZero_colimit_indexSpectralSequenceFunctor_page_X_powers`)
+while the direct limit of the cohomology does not
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Nonvanishing")}`TauCeti.ContinuationSystem.not_isZero_of_isColimit_homologyFunctor_powers_addMonoidAlgebra`).
 This is the comparison step of Theorem K of Barraud, Damian, Humilière and Oancea for coefficients
 with homology bounded below: the chain maps from the DG Floer complexes of a cotangent bundle to the
 DG Morse complexes of the free loop space form a morphism of continuation systems, which the
-classical Viterbo isomorphism makes an isomorphism on the direct limits of the classical
-homologies. Since the bound `k₀` is arbitrary, the comparison theorem applies to every coefficient
-module with cohomology bounded above. This is the class of coefficients on which
-`TauCeti.ContinuationSystem.isIso_app_of_forall_cohomologyGrading_eq_bot` takes its input; the
-maps `colimMap (homologyMap φ hM n)` form a natural transformation of the functors
-`TauCeti.ContinuationSystem.directLimitFunctor`
-(`TauCeti.ContinuationSystem.Hom.directLimitNatTrans`), and
-`TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Unbounded` uses it to extend the comparison
-theorem to all coefficients.
+classical Viterbo isomorphism makes an isomorphism on the direct limits of the classical homologies.
+Since the bound $`k_0` is arbitrary, the comparison theorem applies to every coefficient module with
+cohomology bounded above. This is the class of coefficients on which
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Coefficients")}`TauCeti.ContinuationSystem.isIso_app_of_forall_cohomologyGrading_eq_bot`
+takes its input; the maps $`\operatorname{colimMap}(\operatorname{homologyMap}(\varphi, hM, n))`
+form a natural transformation of the functors
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Coefficients")}`TauCeti.ContinuationSystem.directLimitFunctor`
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Coefficients")}`TauCeti.ContinuationSystem.Hom.directLimitNatTrans`),
+and {module -checked}`TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Unbounded` uses it to extend
+the comparison theorem to all coefficients.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.Hom.indexSpectralSequenceNatTrans`: the morphism of index spectral
-  sequences of a morphism of continuation systems, from `E₂` on.
-* `TauCeti.ContinuationSystem.Hom.indexClassicalHomologyNatTrans`: the map of classical homologies.
-* `TauCeti.ContinuationSystem.Hom.indexAbutmentFiltrationNatTrans`,
-  `TauCeti.ContinuationSystem.Hom.indexAbutmentGradedNatTrans`: the maps of the pieces and of the
-  graded pieces of the filtrations of the abutments.
+* {forward}`TauCeti.ContinuationSystem.Hom.indexSpectralSequenceNatTrans`: the morphism of index
+  spectral sequences of a morphism of continuation systems, from $`E_2` on.
+* {forward}`TauCeti.ContinuationSystem.Hom.indexClassicalHomologyNatTrans`: the map of classical
+  homologies.
+* {forward}`TauCeti.ContinuationSystem.Hom.indexAbutmentFiltrationNatTrans`,
+  {forward}`TauCeti.ContinuationSystem.Hom.indexAbutmentGradedNatTrans`: the maps of the pieces and
+  of the graded pieces of the filtrations of the abutments.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage`: the
-  comparison theorem for direct limits, from the second pages of the index spectral sequences.
-* `Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_indexClassicalHomologyNatTrans`:
+* {forward}`TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage`:
+  the comparison theorem for direct limits, from the second pages of the index spectral sequences.
+* {forward (full := TauCeti.ContinuationSystem.Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_indexClassicalHomologyNatTrans)}`Hom.isIso_colimMap_homologyMap_of_isIso_colimMap_indexClassicalHomologyNatTrans`:
   the same, from the classical homologies.
 
 ## References
@@ -98,7 +105,7 @@ theorem to all coefficients.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem 3.49 and the proof of Theorem K
   (§4).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Comparison Theorem 5.2.12 and Theorem 2.6.15 (filtered colimits of modules are exact).
 -/
 
@@ -131,16 +138,16 @@ variable {P Q T : Type uP} [Fintype P] [Fintype Q] [Fintype T] {indP : P → ℤ
   {mT : TwistingCocycle 𝒜 d T indT} (ν₁ : ContinuationCocycle mP mQ)
   (ν₂ : ContinuationCocycle mQ mT)
 
-/-- `ContinuationCocycle.indexFiltrationMap_comp` over an algebra concentrated in degrees `≤ 0`,
-where every continuation cocycle satisfies the index hypotheses. -/
+/-- {name}`ContinuationCocycle.indexFiltrationMap_comp` over an algebra concentrated in degrees
+$`\le 0`, where every continuation cocycle satisfies the index hypotheses. -/
 private theorem indexFiltrationMap_comp_of_nonpos :
     (ν₁.comp h ν₂).indexFiltrationMap hM (fun _ _ ↦ (ν₁.comp h ν₂).ν_eq_zero_of_lt_of_nonpos h𝒜) =
       ν₁.indexFiltrationMap hM (fun _ _ ↦ ν₁.ν_eq_zero_of_lt_of_nonpos h𝒜) ≫
         ν₂.indexFiltrationMap hM (fun _ _ ↦ ν₂.ν_eq_zero_of_lt_of_nonpos h𝒜) :=
   ContinuationCocycle.indexFiltrationMap_comp hM ν₁ ν₂ _ _ _
 
-/-- `ContinuationCocycle.indexSpectralSequenceMap_comp` over an algebra concentrated in degrees
-`≤ 0`, where every continuation cocycle satisfies the index hypotheses. -/
+/-- {name}`ContinuationCocycle.indexSpectralSequenceMap_comp` over an algebra concentrated in
+degrees $`\le 0`, where every continuation cocycle satisfies the index hypotheses. -/
 private theorem indexSpectralSequenceMap_comp_of_nonpos :
     (ν₁.comp h ν₂).indexSpectralSequenceMap hM
         (fun _ _ ↦ (ν₁.comp h ν₂).ν_eq_zero_of_lt_of_nonpos h𝒜) =
@@ -150,11 +157,11 @@ private theorem indexSpectralSequenceMap_comp_of_nonpos :
 
 end Nonpos
 
-/-- **The morphism of index spectral sequences of a morphism of continuation systems**, from `E₂`
-on: at `i`, the morphism of index spectral sequences of the continuation cocycle `σ i` with its
-first page dropped. It is natural because, over an algebra concentrated in degrees `≤ 0`, the two
-composites around each square, joined by a parametrized cocycle, induce the same morphism from
-`E₂` on. -/
+/-- *The morphism of index spectral sequences of a morphism of continuation systems*, from $`E_2`
+on: at $`i`, the morphism of index spectral sequences of the continuation cocycle $`\sigma i` with
+its first page dropped. It is natural because, over an algebra concentrated in degrees $`\le 0`, the
+two composites around each square, joined by a parametrized cocycle, induce the same morphism from
+$`E_2` on. -/
 noncomputable def indexSpectralSequenceNatTrans :
     S.indexSpectralSequenceFunctor hM h𝒜 ⟶ S'.indexSpectralSequenceFunctor hM h𝒜 where
   app i := SpectralSequence.reindexMap (r₀' := 3) 0 (Equiv.refl _) (fun _ _ _ ↦ by simp) (by lia)
@@ -170,8 +177,8 @@ noncomputable def indexSpectralSequenceNatTrans :
       rw [indexSpectralSequenceMap_comp_of_nonpos hM h𝒜, SpectralSequence.reindexMap_comp]
       rfl
 
-/-- The component of `indexSpectralSequenceNatTrans` at `i` is the morphism of index spectral
-sequences of `σ i`, with its first page dropped. -/
+/-- The component of {name}`indexSpectralSequenceNatTrans` at {lean}`i` is the morphism of index
+spectral sequences of $`\sigma i`, with its first page dropped. -/
 @[simp]
 theorem indexSpectralSequenceNatTrans_app (i : ι) :
     (φ.indexSpectralSequenceNatTrans hM h𝒜).app i =
@@ -208,8 +215,9 @@ theorem indexSpectralSequenceNatTrans_comp (ψ : S' ⟶ S'') :
   rfl
 
 /-- On the terms of the pages, identified with those of the index spectral sequences by
-`indexSpectralSequenceFunctorObjPageXIso`, the component of `indexSpectralSequenceNatTrans` at `i`
-is the morphism of index spectral sequences of `σ i`. -/
+{name}`indexSpectralSequenceFunctorObjPageXIso`, the component of
+{name}`indexSpectralSequenceNatTrans` at {lean}`i` is the morphism of index spectral sequences of
+$`\sigma i`. -/
 @[reassoc]
 theorem indexSpectralSequenceNatTrans_app_hom_f (i : ι) (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ) :
     (((φ.indexSpectralSequenceNatTrans hM h𝒜).app i).hom r).f pq ≫
@@ -220,9 +228,9 @@ theorem indexSpectralSequenceNatTrans_app_hom_f (i : ι) (r : ℤ) (hr : 3 ≤ r
   rw [indexSpectralSequenceNatTrans_app]
   exact S.reindexMap_indexSpectralSequenceMap_hom_f_comp_objPageXIso_hom hM h𝒜 S' (φ.σ i) _ r hr pq
 
-/-- **The map induced on the filtrations of the abutments** by a morphism of continuation systems:
-at `i`, the map `F_q H^n ⟶ F_q H^n` that the continuation cocycle `σ i` induces on the pieces of
-the filtrations of the cohomology of the twisted complexes. -/
+/-- *The map induced on the filtrations of the abutments* by a morphism of continuation systems: at
+$`i`, the map $`F_q H^n \longrightarrow F_q H^n` that the continuation cocycle $`\sigma i` induces
+on the pieces of the filtrations of the cohomology of the twisted complexes. -/
 noncomputable def indexAbutmentFiltrationNatTrans (q n : ℤ) :
     S.indexAbutmentFiltrationFunctor hM h𝒜 q n ⟶ S'.indexAbutmentFiltrationFunctor hM h𝒜 q n where
   app i := opcyclesMapOfHom (CochainComplex.spectralObjectMap
@@ -239,8 +247,8 @@ noncomputable def indexAbutmentFiltrationNatTrans (q n : ℤ) :
     rw [indexAbutmentFiltrationFunctor_map, indexAbutmentFiltrationFunctor_map]
     exact hη
 
-/-- The component of `indexAbutmentFiltrationNatTrans` at `i` is the map induced by `σ i` on the
-pieces `F_q H^n`. -/
+/-- The component of {name}`indexAbutmentFiltrationNatTrans` at {lean}`i` is the map induced by
+$`\sigma i` on the pieces $`F_q H^n`. -/
 @[simp]
 theorem indexAbutmentFiltrationNatTrans_app (q n : ℤ) (i : ι) :
     (φ.indexAbutmentFiltrationNatTrans hM h𝒜 q n).app i =
@@ -277,9 +285,10 @@ theorem indexAbutmentFiltrationNatTrans_comp (ψ : S' ⟶ S'') (q n : ℤ) :
   -- As above, the composites agree by unfolding `indexAbutmentFiltrationFunctor`.
   rfl
 
-/-- **The map induced on the graded pieces of the abutments** by a morphism of continuation
-systems: at `i`, the map `F_{q+1} H^n / F_q H^n ⟶ F_{q+1} H^n / F_q H^n` that the continuation
-cocycle `σ i` induces on the graded pieces of the filtrations of the cohomology. -/
+/-- *The map induced on the graded pieces of the abutments* by a morphism of continuation systems:
+at $`i`, the map $`F_{q+1} H^n / F_q H^n \longrightarrow F_{q+1} H^n / F_q H^n` that the
+continuation cocycle $`\sigma i` induces on the graded pieces of the filtrations of the cohomology.
+-/
 noncomputable def indexAbutmentGradedNatTrans (q n : ℤ) :
     S.indexAbutmentGradedFunctor hM h𝒜 q n ⟶ S'.indexAbutmentGradedFunctor hM h𝒜 q n where
   app i := abutmentGradedMap (CochainComplex.spectralObjectMap
@@ -295,8 +304,8 @@ noncomputable def indexAbutmentGradedNatTrans (q n : ℤ) :
     rw [indexAbutmentGradedFunctor_map, indexAbutmentGradedFunctor_map]
     exact hη
 
-/-- The component of `indexAbutmentGradedNatTrans` at `i` is the map induced by `σ i` on the graded
-pieces `F_{q+1} H^n / F_q H^n`. -/
+/-- The component of {name}`indexAbutmentGradedNatTrans` at {lean}`i` is the map induced by
+$`\sigma i` on the graded pieces $`F_{q+1} H^n / F_q H^n`. -/
 @[simp]
 theorem indexAbutmentGradedNatTrans_app (q n : ℤ) (i : ι) :
     (φ.indexAbutmentGradedNatTrans hM h𝒜 q n).app i =
@@ -332,7 +341,7 @@ theorem indexAbutmentGradedNatTrans_comp (ψ : S' ⟶ S'') (q n : ℤ) :
   rfl
 
 /-- The maps induced on the filtrations of the abutments commute with the inclusions
-`F_q H^n ⟶ F_{q+1} H^n`. -/
+$`F_q H^n \longrightarrow F_{q+1} H^n`. -/
 @[reassoc (attr := simp)]
 theorem indexAbutmentFiltrationMap_comp_indexAbutmentFiltrationNatTrans (q n : ℤ) :
     S.indexAbutmentFiltrationMap hM h𝒜 q n ≫ φ.indexAbutmentFiltrationNatTrans hM h𝒜 (q + 1) n =
@@ -351,7 +360,7 @@ theorem indexAbutmentGradedπ_comp_indexAbutmentGradedNatTrans (q n : ℤ) :
     exact π_abutmentGradedMap _ q n)
 
 /-- The maps induced on the filtrations of the abutments are the restrictions of the maps induced
-on cohomology: they commute with the embeddings `F_q H^n ⟶ H^n`. -/
+on cohomology: they commute with the embeddings $`F_q H^n \longrightarrow H^n`. -/
 @[reassoc (attr := simp)]
 theorem indexAbutmentFiltrationNatTrans_comp_indexAbutmentFiltrationι (q n : ℤ) :
     φ.indexAbutmentFiltrationNatTrans hM h𝒜 q n ≫ S'.indexAbutmentFiltrationι hM h𝒜 q n =
@@ -363,8 +372,9 @@ theorem indexAbutmentFiltrationNatTrans_comp_indexAbutmentFiltrationι (q n : �
       (fun _ _ ↦ (φ.σ i).ν_eq_zero_of_lt_of_nonpos h𝒜) q n)
 
 /-- On the second page, identified with the homology of the classical complexes by
-`indexSpectralSequenceFunctorObjSecondPageXIso`, the component of `indexSpectralSequenceNatTrans`
-at `i` is the map induced by the classical continuation map of `σ i`. -/
+{name}`indexSpectralSequenceFunctorObjSecondPageXIso`, the component of
+{name}`indexSpectralSequenceNatTrans` at {lean}`i` is the map induced by the classical continuation
+map of $`\sigma i`. -/
 @[reassoc]
 theorem indexSpectralSequenceNatTrans_app_hom_three_f_comp_secondPageXIso_hom (i : ι) (a b : ℤ) :
     (((φ.indexSpectralSequenceNatTrans hM h𝒜).app i).hom 3).f (a, b) ≫
@@ -377,10 +387,10 @@ theorem indexSpectralSequenceNatTrans_app_hom_three_f_comp_secondPageXIso_hom (i
     indexSpectralSequenceNatTrans_app_hom_f_assoc,
     ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom]
 
-/-- **The map induced on the classical homology** by a morphism of continuation systems: at `i`,
-the map induced on the homology in degree `q` of the classical complexes in coefficient degree `k`
-by the classical continuation map of `σ i`. It is natural because it is, on the second pages,
-`indexSpectralSequenceNatTrans`. -/
+/-- *The map induced on the classical homology* by a morphism of continuation systems: at $`i`, the
+map induced on the homology in degree {lean}`q` of the classical complexes in coefficient degree
+{lean}`k` by the classical continuation map of $`\sigma i`. It is natural because it is, on the
+second pages, {name}`indexSpectralSequenceNatTrans`. -/
 noncomputable def indexClassicalHomologyNatTrans (k q : ℤ) :
     S.indexClassicalHomologyFunctor hM h𝒜 k q ⟶ S'.indexClassicalHomologyFunctor hM h𝒜 k q where
   app i := HomologicalComplex.homologyMap (ContinuationCocycle.indexClassicalMap hM
@@ -412,8 +422,8 @@ noncomputable def indexClassicalHomologyNatTrans (k q : ℤ) :
             φ.indexSpectralSequenceNatTrans_app_hom_three_f_comp_secondPageXIso_hom_assoc]
           rfl
 
-/-- The component of `indexClassicalHomologyNatTrans` at `i` is induced by the classical
-continuation map of `σ i`. -/
+/-- The component of {name}`indexClassicalHomologyNatTrans` at {lean}`i` is induced by the classical
+continuation map of $`\sigma i`. -/
 @[simp]
 theorem indexClassicalHomologyNatTrans_app (k q : ℤ) (i : ι) :
     (φ.indexClassicalHomologyNatTrans hM h𝒜 k q).app i =
@@ -421,8 +431,9 @@ theorem indexClassicalHomologyNatTrans_app (k q : ℤ) (i : ι) :
         (fun _ _ ↦ (φ.σ i).ν_eq_zero_of_lt_of_nonpos h𝒜) k) q :=
   (rfl)
 
-/-- Under the identifications `indexSpectralSequenceFunctorSecondPageXNatIso` of the second pages
-with the classical homology, `indexSpectralSequenceNatTrans` is `indexClassicalHomologyNatTrans`.
+/-- Under the identifications {name}`indexSpectralSequenceFunctorSecondPageXNatIso` of the second
+pages with the classical homology, {name}`indexSpectralSequenceNatTrans` is
+{name}`indexClassicalHomologyNatTrans`.
 -/
 @[reassoc]
 theorem whiskerRight_indexSpectralSequenceNatTrans_comp_secondPageXNatIso_hom (a b : ℤ) :
@@ -474,10 +485,11 @@ variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 -- into `ModuleCat` here, and its universe constraints get stuck instead of failing.
 attribute [local instance high] HasColimitsOfShape.has_colimit
 
-/-- The direct limit of the terms at `pq` of page `r` of the index spectral sequences of `S` is that
-term of the colimit spectral sequence, compatibly with the maps induced by `φ`: the direct limit of
-`indexSpectralSequenceNatTrans` on these terms is an isomorphism exactly when the morphism of
-colimit spectral sequences is one at `pq` on page `r`. -/
+/-- The direct limit of the terms at {lean}`pq` of page {lean}`r` of the index spectral sequences of
+{lean}`S` is that term of the colimit spectral sequence, compatibly with the maps induced by
+{lean}`φ`: the direct limit of {name}`indexSpectralSequenceNatTrans` on these terms is an
+isomorphism exactly when the morphism of colimit spectral sequences is one at {lean}`pq` on page
+{lean}`r`. -/
 theorem isIso_colimMap_whiskerRight_indexSpectralSequenceNatTrans_iff (r : ℤ) (hr : 3 ≤ r)
     (pq : ℤ × ℤ) :
     IsIso (colimMap (Functor.whiskerRight (φ.indexSpectralSequenceNatTrans hM h𝒜)
@@ -501,9 +513,9 @@ theorem isIso_colimMap_whiskerRight_indexSpectralSequenceNatTrans_iff (r : ℤ) 
   rw [← isIso_comp_right_iff _ e'.hom, hsq, isIso_comp_left_iff]
   simp only [G, Functor.comp_map, SpectralSequence.pageFunctor_map, HomologicalComplex.eval_map]
 
-/-- **The comparison of colimit spectral sequences.** If the direct limit of
-`indexSpectralSequenceNatTrans` is an isomorphism on every term of the second page `E₂` (page `3`
-in Mathlib's numbering), then it is an isomorphism on every term of every later page. -/
+/-- *The comparison of colimit spectral sequences.* If the direct limit of
+{name}`indexSpectralSequenceNatTrans` is an isomorphism on every term of the second page $`E_2`
+(page $`3` in Mathlib's numbering), then it is an isomorphism on every term of every later page. -/
 theorem isIso_colimMap_whiskerRight_indexSpectralSequenceNatTrans_of_le
     (h₃ : ∀ pq, IsIso (colimMap (Functor.whiskerRight (φ.indexSpectralSequenceNatTrans hM h𝒜)
       (SpectralSequence.pageFunctor (ModuleCat.{max uP uM} R) _ 3 3 le_rfl ⋙
@@ -521,10 +533,11 @@ variable {k₀ : ℤ} (hH : ∀ k, k₀ < k → hM.cohomologyGrading k = ⊥) {a
   (ha : ∀ i x, a < S.ind i x) (ha' : ∀ i x, a < S'.ind i x)
 
 include hH ha ha' in
-/-- If the direct limit of `indexSpectralSequenceNatTrans` is an isomorphism on `E₂`, then the map
-induced by `φ` on the direct limits of the graded pieces `F_{q+1} H^n / F_q H^n` of the abutments is
-an isomorphism, for coefficients with cohomology in degrees `≤ k₀` and generators of index greater
-than a common bound `a`: these are, by strong convergence, the terms of late pages. -/
+/-- If the direct limit of {name}`indexSpectralSequenceNatTrans` is an isomorphism on $`E_2`, then
+the map induced by {lean}`φ` on the direct limits of the graded pieces $`F_{q+1} H^n / F_q H^n` of
+the abutments is an isomorphism, for coefficients with cohomology in degrees $`\le k_0` and
+generators of index greater than a common bound {lean}`a`: these are, by strong convergence, the
+terms of late pages. -/
 theorem isIso_colimMap_indexAbutmentGradedNatTrans
     (h₃ : ∀ pq, IsIso (colimMap (Functor.whiskerRight (φ.indexSpectralSequenceNatTrans hM h𝒜)
       (SpectralSequence.pageFunctor (ModuleCat.{max uP uM} R) _ 3 3 le_rfl ⋙
@@ -571,9 +584,10 @@ theorem isIso_colimMap_indexAbutmentGradedNatTrans
   infer_instance
 
 include hH ha ha' in
-/-- If the direct limit of `indexSpectralSequenceNatTrans` is an isomorphism on `E₂`, then the map
-induced by `φ` on the direct limits of the pieces `F_q H^n` of the abutments is an isomorphism, by
-induction on `q` from the common bound `a`, below which both direct limits vanish. -/
+/-- If the direct limit of {name}`indexSpectralSequenceNatTrans` is an isomorphism on $`E_2`, then
+the map induced by {lean}`φ` on the direct limits of the pieces $`F_q H^n` of the abutments is an
+isomorphism, by induction on {lean}`q` from the common bound {lean}`a`, below which both direct
+limits vanish. -/
 theorem isIso_colimMap_indexAbutmentFiltrationNatTrans
     (h₃ : ∀ pq, IsIso (colimMap (Functor.whiskerRight (φ.indexSpectralSequenceNatTrans hM h𝒜)
       (SpectralSequence.pageFunctor (ModuleCat.{max uP uM} R) _ 3 3 le_rfl ⋙
@@ -610,8 +624,8 @@ theorem isIso_colimMap_indexAbutmentFiltrationNatTrans
     exact this
 
 omit [HasExactColimitsOfShape ι (ModuleCat.{max uP uM} R)] in
-/-- The maps induced by `φ` on the direct limits of the pieces `F_q H^n` are the restrictions of
-the map of direct limits of the cohomology. -/
+/-- The maps induced by {lean}`φ` on the direct limits of the pieces $`F_q H^n` are the restrictions
+of the map of direct limits of the cohomology. -/
 @[reassoc]
 theorem colimMap_indexAbutmentFiltrationNatTrans_comp_colimMap_indexAbutmentFiltrationι
     (q n : ℤ) :
@@ -622,14 +636,14 @@ theorem colimMap_indexAbutmentFiltrationNatTrans_comp_colimMap_indexAbutmentFilt
     ← Functor.map_comp, indexAbutmentFiltrationNatTrans_comp_indexAbutmentFiltrationι]
 
 include hH ha ha' in
-/-- **The comparison theorem for direct limits of continuation systems.** Let `φ : S ⟶ S'` be a
-morphism of continuation systems over a DG algebra concentrated in cohomological degrees `≤ 0`,
-with coefficients in a DG right module whose cohomology vanishes in degrees greater than some
-`k₀` (in homological grading, homology bounded below), and suppose that the generators of all the
-twisted complexes of both systems have index greater than a common bound `a`. If the direct limit
-of the morphism of index spectral sequences of `φ` is an isomorphism on every term of `E₂`, then `φ`
-induces an isomorphism of the direct limits of the cohomology of the twisted complexes in every
-degree. -/
+/-- *The comparison theorem for direct limits of continuation systems.* Let
+$`\varphi : S \longrightarrow S'` be a morphism of continuation systems over a DG algebra
+concentrated in cohomological degrees $`\le 0`, with coefficients in a DG right module whose
+cohomology vanishes in degrees greater than some {lean}`k₀` (in homological grading, homology
+bounded below), and suppose that the generators of all the twisted complexes of both systems have
+index greater than a common bound {lean}`a`. If the direct limit of the morphism of index spectral
+sequences of {lean}`φ` is an isomorphism on every term of $`E_2`, then {lean}`φ` induces an
+isomorphism of the direct limits of the cohomology of the twisted complexes in every degree. -/
 theorem isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage
     (h₃ : ∀ pq, IsIso (colimMap (Functor.whiskerRight (φ.indexSpectralSequenceNatTrans hM h𝒜)
       (SpectralSequence.pageFunctor (ModuleCat.{max uP uM} R) _ 3 3 le_rfl ⋙
@@ -666,12 +680,12 @@ theorem isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage
     exact (congrArg (fun f ↦ f.hom w) (hsq q n)).symm
 
 include hH ha ha' in
-/-- **The comparison theorem for direct limits, from the classical homology.** For a morphism
-`φ : S ⟶ S'` of continuation systems as in
-`isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage`, if the maps induced by the classical
-continuation maps of `φ` on the direct limits of the classical homology are isomorphisms in every
-coefficient degree and every degree, then `φ` induces an isomorphism of the direct limits of the
-cohomology of the twisted complexes in every degree. -/
+/-- *The comparison theorem for direct limits, from the classical homology.* For a morphism
+$`\varphi : S \longrightarrow S'` of continuation systems as in
+{name}`isIso_colimMap_homologyMap_of_isIso_colimMap_secondPage`, if the maps induced by the
+classical continuation maps of {lean}`φ` on the direct limits of the classical homology are
+isomorphisms in every coefficient degree and every degree, then {lean}`φ` induces an isomorphism of
+the direct limits of the cohomology of the twisted complexes in every degree. -/
 theorem isIso_colimMap_homologyMap_of_isIso_colimMap_indexClassicalHomologyNatTrans
     (hcl : ∀ k q, IsIso (colimMap (φ.indexClassicalHomologyNatTrans hM h𝒜 k q))) (n : ℤ) :
     IsIso (colimMap (homologyMap φ hM n)) := by

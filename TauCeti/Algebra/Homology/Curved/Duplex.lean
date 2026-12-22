@@ -6,66 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curved duplexes and their homotopy category
 
-Let `C` be an `R`-linear category and `w : R`. A **curved duplex** of curvature `w` in `C` is a
+Let $`C` be an $`R`-linear category and $`w : R`. A *curved duplex* of curvature $`w` in $`C` is a
 pair of objects with maps in both directions
 ```
 X₀ --d₀--> X₁ --d₁--> X₀
 ```
-whose two composites are both `w • 𝟙`. Since `w` acts through the linear structure, it commutes
-with every morphism of `C`; this is the central, parity-graded case of a curved module, in which
-the square of the differential is multiplication by the curvature. For `C = ModuleCat S` over a
-commutative ring `S`, a curved duplex whose two components are finitely generated projective is a
-matrix factorization of `w`. For `w = 0` the two equations say that both composites vanish: a
-curved duplex of curvature zero is a genuine two-periodic complex. For `w ≠ 0` a curved duplex
-has no homology in general, so homotopy is its primitive notion of equivalence.
+whose two composites are both $`w \cdot 𝟙`. Since $`w` acts through the linear structure, it
+commutes with every morphism of $`C`; this is the central, parity-graded case of a curved module, in
+which the square of the differential is multiplication by the curvature. For
+$`C = \operatorname{ModuleCat}(S)` over a commutative ring $`S`, a curved duplex whose two
+components are finitely generated projective is a matrix factorization of $`w`. For $`w = 0` the two
+equations say that both composites vanish: a curved duplex of curvature zero is a genuine
+two-periodic complex. For $`w \ne 0` a curved duplex has no homology in general, so homotopy is its
+primitive notion of equivalence.
 
 This file sets up
 
-* the category `CurvedDuplex C w` of curved duplexes and even closed morphisms (pairs of maps
-  commuting with both differentials), which is preadditive and `R`-linear, with the two
-  evaluation functors to `C`;
-* the parity shift `CurvedDuplex.parityShift`, which swaps the two components and negates both
-  differentials, and the natural isomorphism exhibiting it as an involution;
-* the null-homotopic morphisms `d h + h d` for odd maps `h = (h₀, h₁)`, which form a two-sided
-  ideal `CurvedDuplex.nullHomotopic` because source and target have the same curvature;
-* the homotopy category `CurvedDuplex.HomotopyCategory C w`, the quotient by that ideal, which is
-  preadditive and `R`-linear, together with the parity shift it inherits;
-* the elementary disk `A --𝟙--> A --w•𝟙--> A` on an object `A`, whose morphisms to a duplex are
-  the morphisms from `A` to its even component, and which is contractible and therefore zero in
+* the category {forward (full := TauCeti.CurvedDuplex)}`CurvedDuplex` $`C` $`w` of curved duplexes
+  and even closed morphisms (pairs of maps commuting with both differentials), which is preadditive
+  and $`R`-linear, with the two evaluation functors to $`C`;
+* the parity shift {forward (full := TauCeti.CurvedDuplex.parityShift)}`CurvedDuplex.parityShift`,
+  which swaps the two components and negates both differentials, and the natural isomorphism
+  exhibiting it as an involution;
+* the null-homotopic morphisms $`d h + h d` for odd maps $`h = (h_0, h_1)`, which form a two-sided
+  ideal {forward (full := TauCeti.CurvedDuplex.nullHomotopic)}`CurvedDuplex.nullHomotopic` because
+  source and target have the same curvature;
+* the homotopy category
+  {forward (full := TauCeti.CurvedDuplex.HomotopyCategory)}`CurvedDuplex.HomotopyCategory` $`C`
+  $`w`, the quotient by that ideal, which is preadditive and $`R`-linear, together with the parity
+  shift it inherits;
+* the elementary disk $`A --𝟙-\to A --w\cdot𝟙-\to A` on an object $`A`, whose morphisms to a duplex
+  are the morphisms from $`A` to its even component, and which is contractible and therefore zero in
   the homotopy category.
 
 ## Main definitions
 
-* `TauCeti.CurvedDuplex C w`: curved duplexes of curvature `w` in the linear category `C`.
-* `TauCeti.CurvedDuplex.parityShift`: the parity shift, and
-  `TauCeti.CurvedDuplex.parityShiftEquivalence` the resulting self-equivalence.
-* `TauCeti.CurvedDuplex.nullHomotopicMap`: the morphism `d h + h d` of an odd map `(h₀, h₁)`.
-* `TauCeti.CurvedDuplex.nullHomotopic`: the ideal of null-homotopic morphisms.
-* `TauCeti.CurvedDuplex.HomotopyCategory`: the homotopy category of curved duplexes.
-* `TauCeti.CurvedDuplex.disk`: the elementary disk on an object.
+* {forward}`TauCeti.CurvedDuplex` $`C` $`w`: curved duplexes of curvature $`w` in the linear
+  category $`C`.
+* {forward}`TauCeti.CurvedDuplex.parityShift`: the parity shift, and
+  {forward}`TauCeti.CurvedDuplex.parityShiftEquivalence` the resulting self-equivalence.
+* {forward}`TauCeti.CurvedDuplex.nullHomotopicMap`: the morphism $`d h + h d` of an odd map
+  $`(h_0, h_1)`.
+* {forward}`TauCeti.CurvedDuplex.nullHomotopic`: the ideal of null-homotopic morphisms.
+* {forward}`TauCeti.CurvedDuplex.HomotopyCategory`: the homotopy category of curved duplexes.
+* {forward}`TauCeti.CurvedDuplex.disk`: the elementary disk on an object.
 
 ## Main results
 
-* `TauCeti.CurvedDuplex.quotientFunctor_map_eq_quotientFunctor_map_iff`: two morphisms become
-  equal in the homotopy category exactly when their difference is `d h + h d` for an odd map `h`.
-* `TauCeti.CurvedDuplex.diskHomEquiv`: morphisms out of the disk on `A` correspond to morphisms
-  from `A` to the even component.
-* `TauCeti.CurvedDuplex.isZero_quotientFunctor_obj_disk`: the disk is zero in the homotopy
+* {forward}`TauCeti.CurvedDuplex.quotientFunctor_map_eq_quotientFunctor_map_iff`: two morphisms
+  become equal in the homotopy category exactly when their difference is $`d h + h d` for an odd map
+  $`h`.
+* {forward}`TauCeti.CurvedDuplex.diskHomEquiv`: morphisms out of the disk on $`A` correspond to
+  morphisms from $`A` to the even component.
+* {forward}`TauCeti.CurvedDuplex.isZero_quotientFunctor_obj_disk`: the disk is zero in the homotopy
   category.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), 35–64, Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), 35–64, Section 5.
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and Weyl
-  group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3 (curved complexes and
+  group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3 (curved complexes and
   duplexes and their homotopy categories).
-* The category structure follows Joël Riou's `CategoryTheory.ShortComplex` in
-  `Mathlib.Algebra.Homology.ShortComplex.Basic`.
+* The category structure follows Joël Riou's
+  {name (scope := "Mathlib.Algebra.Homology.ShortComplex.Basic")}`CategoryTheory.ShortComplex` in
+  {module -checked}`Mathlib.Algebra.Homology.ShortComplex.Basic`.
 -/
 
 public section
@@ -85,9 +97,11 @@ open CategoryTheory Category Limits Preadditive
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] {R : Type w'} [Semiring R] [Linear R C]
 
-/-- A **curved duplex** of curvature `w` in an `R`-linear category `C`: objects `X₀` and `X₁`
-with maps `d₀ : X₀ ⟶ X₁` and `d₁ : X₁ ⟶ X₀` whose composites `d₀ ≫ d₁` and `d₁ ≫ d₀` are both
-`w • 𝟙`. At `w = 0` this is a two-periodic complex. -/
+/-- A *curved duplex* of curvature {lean}`w` in an {lean}`R`-linear category {lean}`C`: objects
+{forward (full := TauCeti.CurvedDuplex.X₀)}`X₀` and {forward (full := TauCeti.CurvedDuplex.X₁)}`X₁`
+with maps $`d_0 : X_0 \longrightarrow X_1` and $`d_1 : X_1 \longrightarrow X_0` whose composites
+$`d_0 \gg d_1` and $`d_1 \gg d_0` are both $`w \cdot 𝟙`. At $`w = 0` this is a two-periodic complex.
+-/
 structure CurvedDuplex (w : R) where
   /-- The even component. -/
   X₀ : C
@@ -267,8 +281,8 @@ theorem isIso_iff (f : X ⟶ Y) : IsIso f ↔ IsIso f.f₀ ∧ IsIso f.f₁ := b
 /-! ### The parity shift -/
 
 variable (C w) in
-/-- The **parity shift** of curved duplexes: it swaps the even and odd components and negates
-both differentials, `(X₁ --(-d₁)--> X₀ --(-d₀)--> X₁)`. -/
+/-- The *parity shift* of curved duplexes: it swaps the even and odd components and negates
+both differentials, $`(X_1 --(-d_1)-\to X_0 --(-d_0)-\to X_1)`. -/
 @[implicit_reducible, simps]
 def parityShift : CurvedDuplex C w ⥤ CurvedDuplex C w where
   obj X :=
@@ -319,8 +333,9 @@ attribute [local simp] Hom.comm₀ Hom.comm₁ Hom.comm₀_assoc Hom.comm₁_ass
 
 /-! ### Null-homotopic morphisms -/
 
-/-- The **null-homotopic morphism** `d h + h d` attached to an odd map `h = (h₀, h₁)` from `X` to
-`Y`. It commutes with the differentials because `X` and `Y` have the same curvature. -/
+/-- The *null-homotopic morphism* $`d h + h d` attached to an odd map $`h = (h_0, h_1)` from
+{lean}`X` to {lean}`Y`. It commutes with the differentials because {lean}`X` and {lean}`Y` have the
+same curvature. -/
 def nullHomotopicMap (h₀ : X.X₀ ⟶ Y.X₁) (h₁ : X.X₁ ⟶ Y.X₀) : X ⟶ Y where
   f₀ := X.d₀ ≫ h₁ + h₀ ≫ Y.d₁
   f₁ := X.d₁ ≫ h₀ + h₁ ≫ Y.d₀
@@ -366,8 +381,8 @@ theorem parityShift_map_nullHomotopicMap (h₀ : X.X₀ ⟶ Y.X₁) (h₁ : X.X�
   ext <;> simp
 
 variable (C w) in
-/-- The two-sided ideal of **null-homotopic** morphisms of curved duplexes: those of the form
-`d h + h d` for an odd map `h`. -/
+/-- The two-sided ideal of *null-homotopic* morphisms of curved duplexes: those of the form
+$`d h + h d` for an odd map $`h`. -/
 def nullHomotopic : MorphismIdeal (CurvedDuplex C w) where
   hom X Y :=
     { carrier := {f | ∃ h₀ h₁, nullHomotopicMap h₀ h₁ = f}
@@ -408,8 +423,8 @@ theorem comap_parityShift_nullHomotopic :
 /-! ### Elementary disks -/
 
 variable (w) in
-/-- The **elementary disk** `A --𝟙--> A --w•𝟙--> A` on an object `A`. It is exposed so that its
-components unfold to `A`. -/
+/-- The *elementary disk* $`A --𝟙-\to A --w\cdot𝟙-\to A` on an object {lean}`A`. It is exposed so
+that its components unfold to {lean}`A`. -/
 @[expose, implicit_reducible, simps]
 def disk (A : C) : CurvedDuplex C w where
   X₀ := A
@@ -419,8 +434,8 @@ def disk (A : C) : CurvedDuplex C w where
   d₀_comp_d₁ := by simp
   d₁_comp_d₀ := by simp
 
-/-- A morphism out of the disk on `A` is determined by its even component, which is an arbitrary
-morphism `A ⟶ X₀`; this correspondence is `R`-linear. -/
+/-- A morphism out of the disk on {lean}`A` is determined by its even component, which is an
+arbitrary morphism $`A \longrightarrow X_0`; this correspondence is {lean}`R`-linear. -/
 def diskHomEquiv (A : C) (X : CurvedDuplex C w) : (disk w A ⟶ X) ≃ₗ[R] (A ⟶ X.X₀) where
   toFun f := f.f₀
   map_add' _ _ := rfl
@@ -449,8 +464,8 @@ theorem diskHomEquiv_symm_apply_f₁ (A : C) (X : CurvedDuplex C w) (g : A ⟶ X
     ((diskHomEquiv A X).symm g).f₁ = g ≫ X.d₀ := by
   unfold diskHomEquiv; rfl
 
-/-- The identity of the disk on `A` is null-homotopic: it is `d h + h d` for the odd map which is
-the identity from the odd to the even component. -/
+/-- The identity of the disk on {lean}`A` is null-homotopic: it is $`d h + h d` for the odd map
+which is the identity from the odd to the even component. -/
 theorem nullHomotopicMap_disk (A : C) :
     nullHomotopicMap (X := disk w A) (Y := disk w A) 0 (𝟙 A) = 𝟙 (disk w A) := by
   ext <;> simp
@@ -458,13 +473,14 @@ theorem nullHomotopicMap_disk (A : C) :
 /-! ### The homotopy category -/
 
 variable (C w) in
-/-- The **homotopy category** of curved duplexes of curvature `w`: the quotient of the category
-of curved duplexes by the ideal of null-homotopic morphisms. It is preadditive and `R`-linear. -/
+/-- The *homotopy category* of curved duplexes of curvature {lean}`w`: the quotient of the category
+of curved duplexes by the ideal of null-homotopic morphisms. It is preadditive and {lean}`R`-linear.
+-/
 abbrev HomotopyCategory : Type _ :=
   (nullHomotopic C w).Quotient
 
 /-- Two morphisms of curved duplexes become equal in the homotopy category exactly when they are
-homotopic, that is when their difference is `d h + h d` for an odd map `h`. -/
+homotopic, that is when their difference is $`d h + h d` for an odd map $`h`. -/
 theorem quotientFunctor_map_eq_quotientFunctor_map_iff {f g : X ⟶ Y} :
     (nullHomotopic C w).quotientFunctor.map f = (nullHomotopic C w).quotientFunctor.map g ↔
       ∃ h₀ h₁, nullHomotopicMap h₀ h₁ = f - g := by
@@ -502,7 +518,7 @@ theorem HomotopyCategory.parityShiftEquivalence_functor_obj_quotientFunctor_obj
 
 /-- On the image of a morphism of curved duplexes, the parity shift of the homotopy category is
 the image of its parity shift, up to the identification of objects
-`HomotopyCategory.parityShiftEquivalence_functor_obj_quotientFunctor_obj`. -/
+{name}`HomotopyCategory.parityShiftEquivalence_functor_obj_quotientFunctor_obj`. -/
 @[simp]
 theorem HomotopyCategory.parityShiftEquivalence_functor_map_quotientFunctor_map (f : X ⟶ Y) :
     (HomotopyCategory.parityShiftEquivalence C w).functor.map
@@ -514,7 +530,7 @@ theorem HomotopyCategory.parityShiftEquivalence_functor_map_quotientFunctor_map 
   simp only [Functor.comp_map] at h
   simp [h]
 
-/-- The disk on `A` is contractible, hence a zero object of the homotopy category. -/
+/-- The disk on {lean}`A` is contractible, hence a zero object of the homotopy category. -/
 theorem isZero_quotientFunctor_obj_disk (A : C) :
     IsZero ((nullHomotopic C w).quotientFunctor.obj (disk w A)) := by
   rw [MorphismIdeal.isZero_quotientFunctor_obj_iff]

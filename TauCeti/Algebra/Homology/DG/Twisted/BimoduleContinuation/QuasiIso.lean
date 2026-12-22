@@ -11,54 +11,65 @@ public import Mathlib.Algebra.Homology.QuasiIso
 import Mathlib.Data.Fintype.Lattice
 import TauCeti.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps through a bimodule with invertible diagonal are quasi-isomorphisms
 
-Let `ν` be a continuation cocycle through a DG `(𝒜, ℬ)`-bimodule `N`
-(`TauCeti.BimoduleContinuationCocycle`) between a twisting cocycle `mP` over `𝒜` and a twisting
-cocycle `mQ` over `ℬ` on the same generators `(P, ind)`. Suppose that `ν` vanishes between distinct
-generators `x ≠ y` with `ind x ≤ ind y`, and that each diagonal entry makes tensoring a homotopy
-equivalence `ℳ → ℳ ⊗_𝒜 N`, `m ↦ m ⊗ ν x x` (`TauCeti.IsHomotopyEquivTmul`). Then the continuation
-map from the twisted complex of `ℳ` to the twisted complex of `ℳ ⊗_𝒜 N` is a quasi-isomorphism
-(`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom`). Over a bimodule concentrated in
-cohomological degrees `≤ 0`, it suffices that `ν` vanishes between distinct generators of equal
-index (`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom_of_nonpos`).
+Let $`\nu` be a continuation cocycle through a DG $`(\mathcal{A}, \mathcal{B})`-bimodule $`N`
+({name}`TauCeti.BimoduleContinuationCocycle`) between a twisting cocycle $`\mathit{mP}` over
+$`\mathcal{A}` and a twisting cocycle $`\mathit{mQ}` over $`\mathcal{B}` on the same generators
+$`(P, \operatorname{ind})`. Suppose that $`\nu` vanishes between distinct generators $`x \ne y` with
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`, and that each diagonal entry makes tensoring a
+homotopy equivalence $`\mathcal{M} \to \mathcal{M} \otimes_{\mathcal{A}} N`,
+$`m \mapsto m \otimes \nu x x` ({name}`TauCeti.IsHomotopyEquivTmul`). Then the continuation map from
+the twisted complex of $`\mathcal{M}` to the twisted complex of
+$`\mathcal{M} \otimes_{\mathcal{A}} N` is a quasi-isomorphism
+({forward}`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom`). Over a bimodule
+concentrated in cohomological degrees $`\le 0`, it suffices that $`\nu` vanishes between distinct
+generators of equal index
+({forward}`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom_of_nonpos`).
 
-This is the bimodule form of `TauCeti.ContinuationCocycle.quasiIso_continuationHom`, and the proof
-is the same induction on the number of generators. A generator `x` of maximal index spans a quotient
-complex, with the twisted complex of the other generators as subcomplex
-(`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`), and `ν` maps this short exact sequence
-for `ℳ` to the one for `ℳ ⊗_𝒜 N`
-(`TauCeti.BimoduleContinuationCocycle.restrictShortComplexMap`). On the quotient, which has the
-single generator `x`, the twisting cocycles vanish and the continuation map is `m ↦ m ⊗ ν x x`,
-generator by generator, so a homotopy inverse of tensoring gives preimages of cycles up to
-boundaries and bounding chains for cycles whose image bounds. The homotopies need not be
-homogeneous: a boundary of a non-homogeneous chain is the boundary of its homogeneous component of
-the right degree. The two out of three property for the middle map of a morphism of short exact
-sequences (`HomologicalComplex.HomologySequence.quasiIso_τ₂`) concludes.
+This is the bimodule form of
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.QuasiIso")}`TauCeti.ContinuationCocycle.quasiIso_continuationHom`,
+and the proof is the same induction on the number of generators. A generator $`x` of maximal index
+spans a quotient complex, with the twisted complex of the other generators as subcomplex
+({name}`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`), and $`\nu` maps this short exact
+sequence for $`\mathcal{M}` to the one for $`\mathcal{M} \otimes_{\mathcal{A}} N`
+({forward}`TauCeti.BimoduleContinuationCocycle.restrictShortComplexMap`). On the quotient, which has
+the single generator $`x`, the twisting cocycles vanish and the continuation map is
+$`m \mapsto m \otimes \nu x x`, generator by generator, so a homotopy inverse of tensoring gives
+preimages of cycles up to boundaries and bounding chains for cycles whose image bounds. The
+homotopies need not be homogeneous: a boundary of a non-homogeneous chain is the boundary of its
+homogeneous component of the right degree. The two out of three property for the middle map of a
+morphism of short exact sequences ({name}`HomologicalComplex.HomologySequence.quasiIso_τ₂`)
+concludes.
 
-For the chain bimodule `C_*(P_{x₀→x₁} X)` of Moore paths and diagonal entries the point chains of
-paths, tensoring is the basepoint change of DG local systems along a path, which is a homotopy
-equivalence. This is how changing the basepoint of the Barraud–Cornea cocycle does not change the
-twisted cohomology.
+For the chain bimodule $`C_*(P_{x_0 \to x_1} X)` of Moore paths and diagonal entries the point
+chains of paths, tensoring is the basepoint change of DG local systems along a path, which is a
+homotopy equivalence. This is how changing the basepoint of the Barraud–Cornea cocycle does not
+change the twisted cohomology.
 
 ## Main definitions
 
-* `TauCeti.BimoduleContinuationCocycle.restrictSubcomplex`,
-  `TauCeti.BimoduleContinuationCocycle.restrictQuotient`: the restrictions of a continuation
-  cocycle through `N` to subcomplexes and quotient complexes.
-* `TauCeti.BimoduleContinuationCocycle.restrictShortComplexMap`: the continuation morphism as a
-  morphism of short exact sequences.
+* {forward}`TauCeti.BimoduleContinuationCocycle.restrictSubcomplex`,
+  {forward}`TauCeti.BimoduleContinuationCocycle.restrictQuotient`: the restrictions of a
+  continuation cocycle through $`N` to subcomplexes and quotient complexes.
+* {forward}`TauCeti.BimoduleContinuationCocycle.restrictShortComplexMap`: the continuation morphism
+  as a morphism of short exact sequences.
 
 ## Main results
 
-* `TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom`: a continuation cocycle through
-  `N`, vanishing between distinct generators `x, y` with `ind x ≤ ind y` and with diagonal entries
-  along which tensoring has a homotopy inverse, induces quasi-isomorphisms of twisted complexes.
-* `TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom_of_nonpos`: over a nonpositively
-  graded bimodule, it suffices that the cocycle vanishes between distinct generators of equal index.
-* `TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom_iff_of_eq`: being a
+* {forward}`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom`: a continuation cocycle
+  through $`N`, vanishing between distinct generators $`x, y` with
+  $`\operatorname{ind}(x) \le \operatorname{ind}(y)` and with diagonal entries along which tensoring
+  has a homotopy inverse, induces quasi-isomorphisms of twisted complexes.
+* {forward}`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom_of_nonpos`: over a
+  nonpositively graded bimodule, it suffices that the cocycle vanishes between distinct generators
+  of equal index.
+* {forward}`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom_iff_of_eq`: being a
   quasi-isomorphism transfers between continuation maps of cocycles with equal entries and equal
   twisting cocycles.
 
@@ -94,9 +105,10 @@ variable {P Q : Type uP} {ind : P → ℤ} {indQ : Q → ℤ} [Fintype P] [Finty
   {mP : TwistingCocycle 𝒜 dA P ind} {mQ : TwistingCocycle ℬ dB Q indQ}
   (ν : BimoduleContinuationCocycle mP mQ N)
 
-/-- The restriction of a continuation cocycle `ν : mP → mQ` through `N` to the subcomplexes of sets
-`S ⊆ P` and `S' ⊆ Q` of generators which the twisted differentials never leave, when `ν` never
-leaves them either: `ν x y = 0` for `x ∈ S` and `y ∉ S'`. -/
+/-- The restriction of a continuation cocycle {lean}`ν` from {lean}`mP` to {lean}`mQ` through
+{lean}`N` to the subcomplexes of sets $`S \subseteq P` and $`S' \subseteq Q` of generators which the
+twisted differentials never leave, when {name}`ν` never leaves them either: $`\nu x y = 0` for
+$`x \in S` and $`y \notin S'`. -/
 def restrictSubcomplex (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y, x ∈ S → y ∉ S → mP.m x y = 0) (S' : Set Q) [DecidablePred (· ∈ S')]
     (hS' : ∀ x y, x ∈ S' → y ∉ S' → mQ.m x y = 0) (hν : ∀ x y, x ∈ S → y ∉ S' → ν.ν x y = 0) :
@@ -119,9 +131,10 @@ theorem restrictSubcomplex_ν (S : Set P) [DecidablePred (· ∈ S)]
     (x : S) (y : S') : (ν.restrictSubcomplex S hS S' hS' hν).ν x y = ν.ν x y :=
   (rfl)
 
-/-- The restriction of a continuation cocycle `ν : mP → mQ` through `N` to the quotient complexes of
-sets `T ⊆ P` and `T' ⊆ Q` of generators which the twisted differentials never enter from outside,
-when `ν` never enters `T'` from outside `T`: `ν x y = 0` for `x ∉ T` and `y ∈ T'`. -/
+/-- The restriction of a continuation cocycle {lean}`ν` from {lean}`mP` to {lean}`mQ` through
+{lean}`N` to the quotient complexes of sets $`T \subseteq P` and $`T' \subseteq Q` of generators
+which the twisted differentials never enter from outside, when {name}`ν` never enters {lean}`T'`
+from outside {lean}`T`: $`\nu x y = 0` for $`x \notin T` and $`y \in T'`. -/
 def restrictQuotient (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → mP.m x y = 0) (T' : Set Q) [DecidablePred (· ∈ T')]
     (hT' : ∀ x y, x ∉ T' → y ∈ T' → mQ.m x y = 0) (hν : ∀ x y, x ∉ T → y ∈ T' → ν.ν x y = 0) :
@@ -146,8 +159,8 @@ theorem restrictQuotient_ν (T : Set P) [DecidablePred (· ∈ T)]
 
 variable [DecidableEq P] [DecidableEq Q] (M : DGRightModuleCat.{uR, uA, max uM uN} hA)
 
-/-- **The continuation morphism through `N` carries the subcomplex of `S` into the subcomplex of
-`S'`**, when `ν x y = 0` for `x ∈ S` and `y ∉ S'`. -/
+/-- *The continuation morphism through {lean}`N` carries the subcomplex of {lean}`S` into the
+subcomplex of {lean}`S'`*, when $`\nu x y = 0` for $`x \in S` and $`y \notin S'`. -/
 @[reassoc]
 theorem ofRestrict_continuationHom_comp (S : Set P) [DecidablePred (· ∈ S)]
     (hS : ∀ x y, x ∈ S → y ∉ S → mP.m x y = 0) (S' : Set Q) [DecidablePred (· ∈ S')]
@@ -174,8 +187,8 @@ theorem ofRestrict_continuationHom_comp (S : Set P) [DecidablePred (· ∈ S)]
       · rw [hν x y hx hy, tmul_zero]
       · rw [zero_tmul]
 
-/-- **The continuation morphism through `N` commutes with the projections onto quotient
-complexes**, when `ν` never enters `T'` from outside `T`. -/
+/-- *The continuation morphism through {lean}`N` commutes with the projections onto quotient
+complexes*, when {name}`ν` never enters {lean}`T'` from outside {lean}`T`. -/
 @[reassoc]
 theorem toRestrict_continuationHom_comp (T : Set P) [DecidablePred (· ∈ T)]
     (hT : ∀ x y, x ∉ T → y ∈ T → mP.m x y = 0) (T' : Set Q) [DecidablePred (· ∈ T')]
@@ -203,10 +216,11 @@ variable (S T : Set P) [DecidablePred (· ∈ S)] [DecidablePred (· ∈ T)]
   (hS' : ∀ x y, x ∈ S' → y ∉ S' → mQ.m x y = 0) (hST' : ∀ x, x ∈ T' ↔ x ∉ S')
   (hν : ∀ x y, x ∈ S → y ∉ S' → ν.ν x y = 0)
 
-/-- **The continuation morphism through `N` as a morphism of short exact sequences**: when `ν` never
-leaves the subcomplexes of `S` and `S'`, it maps the extension of the twisted complex of `ℳ` on the
-complement `T` of `S` by the one on `S` to the extension of the twisted complex of `ℳ ⊗_𝒜 N` on
-`T'` by the one on `S'`. -/
+/-- *The continuation morphism through {lean}`N` as a morphism of short exact sequences*: when
+{name}`ν` never leaves the subcomplexes of {lean}`S` and {lean}`S'`, it maps the extension of the
+twisted complex of $`\mathcal{M}` on the complement {lean}`T` of {lean}`S` by the one on {lean}`S`
+to the extension of the twisted complex of $`\mathcal{M} \otimes_{\mathcal{A}} N` on {lean}`T'` by
+the one on {lean}`S'`. -/
 noncomputable def restrictShortComplexMap :
     mP.restrictShortComplex M.isDGRightModule S T hS hST ⟶
       mQ.restrictShortComplex (tensorBimoduleObj M N).isDGRightModule S' T' hS' hST' where
@@ -247,14 +261,15 @@ variable {P : Type uP} [Fintype P] [Subsingleton P] {ind : P → ℤ}
   {mP : TwistingCocycle 𝒜 dA P ind} {mQ : TwistingCocycle ℬ dB P ind}
   (M : DGRightModuleCat.{uR, uA, max uM uN} hA)
 
-/-- On one generator, `Ψ (α ⊗ x) = (α ⊗ ν x x) ⊗ x`. -/
+/-- On one generator, $`\Psi (\alpha \otimes x) = (\alpha \otimes \nu x x) \otimes x`. -/
 private theorem bimoduleContinuationMap_apply_of_subsingleton
     (ν : BimoduleContinuationCocycle mP mQ N) (f : P → M) (p : P) :
     bimoduleContinuationMap M N ν.ν f p = tmul R A (f p) (ν.ν p p) := by
   rw [bimoduleContinuationMap_apply, Fintype.sum_subsingleton _ p]
 
 /-- On at most one generator, with diagonal entries along which tensoring has a homotopy inverse,
-every cycle `g` of the target is the image of the cycle `r ∘ g` up to the boundary of `-K' ∘ g`. -/
+every cycle $`g` of the target is the image of the cycle $`r \circ g` up to the boundary of
+$`-K' \circ g`. -/
 private theorem exists_d_eq_sub_continuationHom_f_of_subsingleton
     (ν : BimoduleContinuationCocycle mP mQ N) (hdiag : ∀ x, IsHomotopyEquivTmul M N (ν.ν x x))
     (n : ℤ) (y : (mQ.twistedCochainComplex (tensorBimoduleObj M N).differential
@@ -292,8 +307,9 @@ private theorem exists_d_eq_sub_continuationHom_f_of_subsingleton
       map_neg]
     abel
 
-/-- On at most one generator, with diagonal entries along which tensoring has a homotopy inverse,
-a cycle `f` of the source whose image is the boundary of `g` is the boundary of `r ∘ g - K ∘ f`. -/
+/-- On at most one generator, with diagonal entries along which tensoring has a homotopy inverse, a
+cycle $`f` of the source whose image is the boundary of $`g` is the boundary of
+$`r \circ g - K \circ f`. -/
 private theorem exists_d_eq_of_continuationHom_f_eq_d_of_subsingleton
     (ν : BimoduleContinuationCocycle mP mQ N) (hdiag : ∀ x, IsHomotopyEquivTmul M N (ν.ν x x))
     (n : ℤ) (x : (mP.twistedCochainComplex M.differential M.isDGRightModule).X n)
@@ -327,8 +343,8 @@ private theorem exists_d_eq_of_continuationHom_f_eq_d_of_subsingleton
   funext p
   rw [map_sub, hdr, hdg, hK, hdf, map_zero, add_zero, add_sub_cancel_right]
 
-/-- On at most one generator, a continuation cocycle through `N` along whose diagonal entries
-`ν x x` tensoring has a homotopy inverse induces a quasi-isomorphism of twisted complexes. -/
+/-- On at most one generator, a continuation cocycle through {lean}`N` along whose diagonal entries
+$`\nu x x` tensoring has a homotopy inverse induces a quasi-isomorphism of twisted complexes. -/
 private theorem quasiIso_continuationHom_of_subsingleton (ν : BimoduleContinuationCocycle mP mQ N)
     (hdiag : ∀ x, IsHomotopyEquivTmul M N (ν.ν x x)) : QuasiIso (ν.continuationHom M) :=
   ⟨fun n ↦ (CochainComplex.moduleCat_quasiIsoAt_iff _ n).2
@@ -341,10 +357,10 @@ end Subsingleton
 
 variable (M : DGRightModuleCat.{uR, uA, max uM uN} hA)
 
-/-- The induction behind `TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom`, on the
-number `n` of generators: a generator of maximal index spans a quotient complex, on which the
-continuation map is a quasi-isomorphism by the case of one generator, and the other generators span
-a subcomplex, on which it is a quasi-isomorphism by induction. -/
+/-- The induction behind {forward}`TauCeti.BimoduleContinuationCocycle.quasiIso_continuationHom`, on
+the number {lean}`n` of generators: a generator of maximal index spans a quotient complex, on which
+the continuation map is a quasi-isomorphism by the case of one generator, and the other generators
+span a subcomplex, on which it is a quasi-isomorphism by induction. -/
 private theorem quasiIso_continuationHom_of_card_eq (n : ℕ) :
     ∀ {P : Type uP} [Fintype P] {ind : P → ℤ} {mP : TwistingCocycle 𝒜 dA P ind}
       {mQ : TwistingCocycle ℬ dB P ind} (ν : BimoduleContinuationCocycle mP mQ N),
@@ -390,27 +406,29 @@ private theorem quasiIso_continuationHom_of_card_eq (n : ℕ) :
 variable {P : Type uP} [Fintype P] {ind : P → ℤ} {mP : TwistingCocycle 𝒜 dA P ind}
   {mQ : TwistingCocycle ℬ dB P ind}
 
-/-- **A continuation cocycle through `N` with homotopy-invertible diagonal induces
-quasi-isomorphisms.** Let `ν` be a continuation cocycle through `N` between twisting cocycles on the
-same generators `(P, ind)`, which vanishes between distinct generators `x ≠ y` with
-`ind x ≤ ind y`, and along whose diagonal entries tensoring `ℳ → ℳ ⊗_𝒜 N`, `m ↦ m ⊗ ν x x`, has
-a homotopy inverse (`TauCeti.IsHomotopyEquivTmul`). Then its continuation map from the twisted
-complex of `ℳ` to the twisted complex of `ℳ ⊗_𝒜 N` is a quasi-isomorphism. -/
+/-- *A continuation cocycle through {lean}`N` with homotopy-invertible diagonal induces
+quasi-isomorphisms.* Let {name}`ν` be a continuation cocycle through {lean}`N` between twisting
+cocycles on the same generators {lean}`(P, ind)`, which vanishes between distinct generators
+$`x \ne y` with $`\operatorname{ind}(x) \le \operatorname{ind}(y)`, and along whose diagonal entries
+tensoring $`\mathcal{M} \to \mathcal{M} \otimes_{\mathcal{A}} N`, $`m \mapsto m \otimes \nu x x`,
+has a homotopy inverse ({name}`TauCeti.IsHomotopyEquivTmul`). Then its continuation map from the
+twisted complex of $`\mathcal{M}` to the twisted complex of $`\mathcal{M} \otimes_{\mathcal{A}} N`
+is a quasi-isomorphism. -/
 theorem quasiIso_continuationHom (ν : BimoduleContinuationCocycle mP mQ N)
     (hν : ∀ x y, ind x ≤ ind y → x ≠ y → ν.ν x y = 0)
     (hdiag : ∀ x, IsHomotopyEquivTmul M N (ν.ν x x)) : QuasiIso (ν.continuationHom M) :=
   quasiIso_continuationHom_of_card_eq M _ ν rfl hν hdiag
 
-/-- Over a bimodule concentrated in cohomological degrees `≤ 0`, the entries `ν x y` with
-`ind x < ind y` vanish for degree reasons. -/
+/-- Over a bimodule concentrated in cohomological degrees $`\le 0`, the entries $`\nu x y` with
+{lean}`ind x < ind y` vanish for degree reasons. -/
 theorem ν_eq_zero_of_lt_of_nonpos (ν : BimoduleContinuationCocycle mP mQ N)
     (hN : ∀ n, 0 < n → N.grading n = ⊥) {x y : P} (hxy : ind x < ind y) : ν.ν x y = 0 := by
   have h := ν.mem_graded x y
   rwa [hN _ (by omega), Submodule.mem_bot] at h
 
-/-- **A continuation cocycle through a nonpositively graded bimodule induces quasi-isomorphisms
+/-- *A continuation cocycle through a nonpositively graded bimodule induces quasi-isomorphisms
 when it vanishes between distinct generators of equal index and its diagonal is invertible up to
-homotopy.** -/
+homotopy.* -/
 theorem quasiIso_continuationHom_of_nonpos (ν : BimoduleContinuationCocycle mP mQ N)
     (hN : ∀ n, 0 < n → N.grading n = ⊥) (hν : ∀ x y, ind x = ind y → x ≠ y → ν.ν x y = 0)
     (hdiag : ∀ x, IsHomotopyEquivTmul M N (ν.ν x x)) : QuasiIso (ν.continuationHom M) :=
@@ -418,7 +436,7 @@ theorem quasiIso_continuationHom_of_nonpos (ν : BimoduleContinuationCocycle mP 
     (fun hlt ↦ ν.ν_eq_zero_of_lt_of_nonpos hN hlt) (fun heq ↦ hν x y heq hne)) hdiag
 
 /-- Being a quasi-isomorphism transfers between the continuation maps of continuation cocycles
-through `N` with equal entries, between equal twisting cocycles. -/
+through {lean}`N` with equal entries, between equal twisting cocycles. -/
 theorem quasiIso_continuationHom_iff_of_eq {Q : Type uP} [Fintype Q] {indQ : Q → ℤ}
     {mQ mQ' : TwistingCocycle ℬ dB Q indQ} {mP' : TwistingCocycle 𝒜 dA P ind} (hP : mP = mP')
     (hQ : mQ = mQ') (ν : BimoduleContinuationCocycle mP mQ N)

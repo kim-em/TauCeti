@@ -16,58 +16,62 @@ import TauCeti.LinearAlgebra.TensorAlgebra.Grading
 import TauCeti.LinearAlgebra.TensorCoalgebra.Brace
 import TauCeti.LinearAlgebra.TensorCoalgebra.Splice
 import TauCeti.RingTheory.GradedAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products of `A∞` algebras with DG algebras
+# Tensor products of $`A_\infty` algebras with DG algebras
 
-Let `A` be an `A∞` algebra and `(B, d_B)` a differential graded algebra.  The tensor product
-`A ⊗ B`, graded by total degree, is an `A∞` algebra with operations
+Let $`A` be an $`A_\infty` algebra and $`(B, d_B)` a differential graded algebra. The tensor product
+$`A \otimes B`, graded by total degree, is an $`A_\infty` algebra with operations
 
-`m₁ (a ⊗ b) = m₁ a ⊗ b + (-1) ^ |a| • (a ⊗ d_B b)`,
+$`m_1(a \otimes b) = m_1(a) \otimes b + (-1)^{|a|} \cdot (a \otimes d_B(b))`,
 
-`mₙ (a₀ ⊗ b₀, …, aₙ₋₁ ⊗ bₙ₋₁) = (-1) ^ (∑_{i < j} |bᵢ| |aⱼ|) • (mₙ (a₀, …, aₙ₋₁) ⊗ b₀ ⋯ bₙ₋₁)`
-for `n ≥ 2`.
+$`m_n (a_0 \otimes b_0, \ldots, a_{n-1} \otimes b_{n-1}) = (-1)^{\sum_{i < j} |b_i| |a_j|} \cdot (m_n (a_0, \ldots, a_{n-1}) \otimes b_0 \cdots b_{n-1})`
+for $`n \ge 2`.
 
-The sign is the Koszul sign of moving every `bᵢ` past every later `aⱼ`.  The tensor product of
-two `A∞` algebras needs a diagonal of the associahedra, which involves choices.  When the second
-factor is a DG algebra no choice is needed: its operations above arity two vanish, and the
-product of the `bᵢ` is defined in every arity.  Examples are matrix algebras `A ⊗ Mₙ(R)` and
-extensions of the coefficients of `A` by polynomial or exterior algebras.
+The sign is the Koszul sign of moving every $`b_i` past every later $`a_j`. The tensor product of
+two $`A_\infty` algebras needs a diagonal of the associahedra, which involves choices. When the
+second factor is a DG algebra no choice is needed: its operations above arity two vanish, and the
+product of the $`b_i` is defined in every arity. Examples are matrix algebras $`A \otimes M_n(R)`
+and extensions of the coefficients of $`A` by polynomial or exterior algebras.
 
-The structure lives on the suspended bar construction.  The *signed shuffle*
-`Tᶜ(s(A ⊗ B)) ⟶ Tᶜ(sA) ⊗ B` sends a word of letters `aⱼ ⊗ bⱼ` to the word of the `aⱼ` tensored
-with the product of the `bⱼ`, with the Koszul sign of the suspended degrees; it is the
-multiplicative extension of `a ⊗ b ↦ a ⊗ b` into Mathlib's Koszul-signed tensor product of the
-tensor algebra of `sA` with `B`.  The suspended Taylor map of `A ⊗ B` is the single-letter part of
-`D_A ⊗ 1 - τ ⊗ d_B` on the shuffled word, with `D_A` the bar differential of `A` and `τ` the
-Koszul twist of words; the minus sign appears because the suspension `s (a ⊗ b) = s a ⊗ b` lets
-`d_B` cross `s a` rather than `a`.  The shuffle intertwines the bar differential of `A ⊗ B` with
-`D_A ⊗ 1 - τ ⊗ d_B`, whose square vanishes, and this gives the square-zero law.
+The structure lives on the suspended bar construction. The _signed shuffle_
+$`T^c(s(A \otimes B)) \to T^c(sA) \otimes B` sends a word of letters $`a_j \otimes b_j` to the word
+of the $`a_j` tensored with the product of the $`b_j`, with the Koszul sign of the suspended
+degrees; it is the multiplicative extension of $`a \otimes b \mapsto a \otimes b` into Mathlib's
+Koszul-signed tensor product of the tensor algebra of $`sA` with $`B`. The suspended Taylor map of
+$`A \otimes B` is the single-letter part of $`D_A \otimes 1 - \tau \otimes d_B` on the shuffled
+word, with $`D_A` the bar differential of $`A` and $`\tau` the Koszul twist of words; the minus sign
+appears because the suspension $`s (a \otimes b) = s a \otimes b` lets $`d_B` cross $`s a` rather
+than $`a`. The shuffle intertwines the bar differential of $`A \otimes B` with
+$`D_A \otimes 1 - \tau \otimes d_B`, whose square vanishes, and this gives the square-zero law.
 
 ## Main definitions
 
-* `TauCeti.AInfinity.shuffleExp`: the exponent of the Koszul sign of the shuffle.
-* `TauCeti.AInfinityAlgebra.tensorDGAlgebra`: the tensor product of an `A∞` algebra with a DG
-  algebra.
+* {forward}`TauCeti.AInfinity.shuffleExp`: the exponent of the Koszul sign of the shuffle.
+* {forward}`TauCeti.AInfinityAlgebra.tensorDGAlgebra`: the tensor product of an $`A_\infty` algebra
+  with a DG algebra.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.tensorDGAlgebra_grading`: the grading is by total degree.
-* `TauCeti.AInfinityAlgebra.tensorDGAlgebra_taylor_of_tprod`: its suspended Taylor map on words of
-  length at least two.
-* `TauCeti.AInfinityAlgebra.tensorDGAlgebra_m_one_apply`: its unary operation is
-  `m₁ ⊗ 1 + 1 ⊗ d_B` with the Koszul sign.
-* `TauCeti.AInfinityAlgebra.tensorDGAlgebra_m_apply`: its higher operations are those of `A`
-  tensored with the product of `B`, with the Koszul sign of the shuffle.
+* {forward}`TauCeti.AInfinityAlgebra.tensorDGAlgebra_grading`: the grading is by total degree.
+* {forward}`TauCeti.AInfinityAlgebra.tensorDGAlgebra_taylor_of_tprod`: its suspended Taylor map on
+  words of length at least two.
+* {forward}`TauCeti.AInfinityAlgebra.tensorDGAlgebra_m_one_apply`: its unary operation is
+  $`m_1 \otimes 1 + 1 \otimes d_B` with the Koszul sign.
+* {forward}`TauCeti.AInfinityAlgebra.tensorDGAlgebra_m_apply`: its higher operations are those of
+  $`A` tensored with the product of $`B`, with the Koszul sign of the shuffle.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology, Homotopy and
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology, Homotopy and
   Applications 3 (2001), Sections 3.1 and 3.6, for the conventions and the suspended bar
   construction.
 * M. Markl and S. Shnider, *Associahedra, cellular W-construction and products of
-  `A∞`-algebras*, Transactions of the AMS 358 (2006), for the diagonal needed to tensor two `A∞`
-  algebras, which this file avoids.
+  $`A_\infty`-algebras*, Transactions of the AMS 358 (2006), for the diagonal needed to tensor two
+  $`A_\infty` algebras, which this file avoids.
 -/
 
 public section
@@ -80,9 +84,10 @@ universe uR uA uB
 
 namespace AInfinity
 
-/-- The exponent of the Koszul sign of the shuffle `(x₀ ⊗ y₀) ⊗ ⋯ ⊗ (xₙ₋₁ ⊗ yₙ₋₁) ↦
-(x₀ ⊗ ⋯ ⊗ xₙ₋₁) ⊗ (y₀ ⋯ yₙ₋₁)` on inputs `xⱼ` of degree `dA j` and `yᵢ` of degree `dB i`: every
-`yᵢ` moves past every later `xⱼ`. -/
+/-- The exponent of the Koszul sign of the shuffle
+$`(x_0 \otimes y_0) \otimes \cdots \otimes (x_{n-1} \otimes y_{n-1}) \mapsto (x_0 \otimes \cdots \otimes x_{n-1}) \otimes (y_0 \cdots y_{n-1})`
+on inputs $`x_j` of degree $`\operatorname{dA}(j)` and $`y_i` of degree $`\operatorname{dB}(i)`:
+every $`y_i` moves past every later $`x_j`. -/
 def shuffleExp (n : ℕ) (dA dB : ℕ → ℤ) : ℤ :=
   ∑ j ∈ Finset.range n, (∑ i ∈ Finset.range j, dB i) * dA j
 
@@ -95,7 +100,7 @@ theorem shuffleExp_def (n : ℕ) (dA dB : ℕ → ℤ) :
 theorem shuffleExp_zero (dA dB : ℕ → ℤ) : shuffleExp 0 dA dB = 0 := by
   simp [shuffleExp_def]
 
-/-- Appending a letter moves the earlier `dB i` past its `A`-degree. -/
+/-- Appending a letter moves the earlier $`\operatorname{dB}(i)` past its $`A`-degree. -/
 theorem shuffleExp_succ (n : ℕ) (dA dB : ℕ → ℤ) :
     shuffleExp (n + 1) dA dB = shuffleExp n dA dB + (∑ i ∈ Finset.range n, dB i) * dA n := by
   rw [shuffleExp_def, Finset.sum_range_succ, ← shuffleExp_def]
@@ -106,7 +111,7 @@ theorem shuffleExp_one (dA dB : ℕ → ℤ) : shuffleExp 1 dA dB = 0 := by
   simp [shuffleExp_succ]
 
 /-- The shuffle exponent of a concatenation of two strings: the exponents of the two strings and
-the sign of moving every `y` of the first string past every `x` of the second. -/
+the sign of moving every $`y` of the first string past every $`x` of the second. -/
 theorem shuffleExp_add (n m : ℕ) (dA dB : ℕ → ℤ) :
     shuffleExp (n + m) dA dB = shuffleExp n dA dB + shuffleExp m (fun j ↦ dA (n + j))
       (fun j ↦ dB (n + j)) + (∑ i ∈ Finset.range n, dB i) * ∑ j ∈ Finset.range m, dA (n + j) := by
@@ -125,8 +130,8 @@ theorem shuffleExp_congr {n : ℕ} {dA dB eA eB : ℕ → ℤ} (hA : ∀ i < n, 
   rw [Finset.mem_range] at hj
   rw [hA j hj, Finset.sum_congr rfl fun i hi ↦ hB i (by rw [Finset.mem_range] at hi; omega)]
 
-/-- Raising the `B`-degree at `p` by one raises the shuffle exponent by the `A`-degrees of the
-letters after `p`. -/
+/-- Raising the $`B`-degree at {lean}`p` by one raises the shuffle exponent by the $`A`-degrees of
+the letters after {lean}`p`. -/
 private theorem shuffleExp_replaceBlock_succ (dA dB : ℕ → ℤ) {p n : ℕ} (hp : p < n) :
     shuffleExp n dA (replaceBlock dB p 1 (dB p + 1)) =
       shuffleExp n dA dB + ∑ j ∈ Finset.range n, dA j - ∑ j ∈ Finset.range (p + 1), dA j := by
@@ -142,9 +147,9 @@ private theorem shuffleExp_replaceBlock_succ (dA dB : ℕ → ℤ) {p n : ℕ} (
       ring
 
 /-- The sign identity matching the terms of the bar differential of a tensor product which apply a
-higher operation of `A` to a block: the sign of the twisted prefix, the shuffle sign inside the
+higher operation of $`A` to a block: the sign of the twisted prefix, the shuffle sign inside the
 block and the shuffle sign of the word with the block collapsed together give the shuffle sign of
-the whole word times the prefix sign of the bar differential of `A`. -/
+the whole word times the prefix sign of the bar differential of $`A`. -/
 private theorem negOnePow_splice (dA dB : ℕ → ℤ) (p d t : ℕ) :
     (∑ j ∈ Finset.range p, (dA j + dB j) +
         shuffleExp d (fun j ↦ dA (p + j)) (fun j ↦ dB (p + j)) +
@@ -186,8 +191,8 @@ private theorem negOnePow_splice (dA dB : ℕ → ℤ) (p d t : ℕ) :
     h₄, c₁, c₂, c₃, c₄, c₅, c₆, c₇, Finset.sum_add_distrib, Int.negOnePow_eq_iff]
   exact ⟨∑ i ∈ Finset.range p, dB i, by ring⟩
 
-/-- Suspending the first degrees of a shuffle exponent: every `dB i` moves past one more letter of
-degree `-1` for each later letter. -/
+/-- Suspending the first degrees of a shuffle exponent: every $`\operatorname{dB}(i)` moves past one
+more letter of degree $`-1` for each later letter. -/
 private theorem shuffleExp_sub_one (n : ℕ) (dA dB : ℕ → ℤ) :
     shuffleExp n (fun j ↦ dA j - 1) dB =
       shuffleExp n dA dB - ∑ i ∈ Finset.range n, ((n : ℤ) - 1 - i) * dB i := by
@@ -212,8 +217,8 @@ section Shuffle
 
 variable (𝒜 : AInfinityAlgebra R A) (ℬ : ℤ → Submodule R B) [GradedAlgebra ℬ]
 
-/-- The letter map `a ⊗ b ↦ ι a ᵍ⊗ b` into the Koszul-signed tensor product of the tensor algebra
-of `A`, graded by suspended degree, with `B`. -/
+/-- The letter map $`a \otimes b \mapsto \iota(a) \otimes^{g} b` into the Koszul-signed tensor
+product of the tensor algebra of {lean}`A`, graded by suspended degree, with {lean}`B`. -/
 private noncomputable def shuffleLetter :
     A ⊗[R] B →ₗ[R] tensorAlgebraPiece (𝒜.grading.shift 1) ᵍ⊗[R] ℬ :=
   (GradedTensorProduct.of R (tensorAlgebraPiece (𝒜.grading.shift 1)) ℬ).toLinearMap ∘ₗ
@@ -224,8 +229,8 @@ private theorem shuffleLetter_tmul (a : A) (b : B) :
     shuffleLetter 𝒜 ℬ (a ⊗ₜ b) = TensorAlgebra.ι R a ᵍ⊗ₜ[R] b :=
   (rfl)
 
-/-- The product of the letters `aⱼ ⊗ bⱼ` in the Koszul-signed tensor product: the shuffle sign
-times the word of the `aⱼ` tensored with the product of the `bⱼ`. -/
+/-- The product of the letters $`a_j \otimes b_j` in the Koszul-signed tensor product: the shuffle
+sign times the word of the $`a_j` tensored with the product of the $`b_j`. -/
 private theorem lift_shuffleLetter_tprod (n : ℕ) (a : ℕ → A) (b : ℕ → B) (dA dB : ℕ → ℤ)
     (ha : ∀ i < n, a i ∈ (𝒜.grading.shift 1).piece (dA i)) (hb : ∀ i < n, b i ∈ ℬ (dB i)) :
     TensorAlgebra.lift R (shuffleLetter 𝒜 ℬ)
@@ -252,10 +257,11 @@ private theorem lift_shuffleLetter_tprod (n : ℕ) (a : ℕ → A) (b : ℕ → 
     rw [hmul, ← Int.negOnePow_def, negOnePow_smul_eq_negOnePowCast_smul (R := R), smul_smul,
       ← negOnePowCast_add, AInfinity.shuffleExp_succ]
 
-/-- The signed shuffle `Tᶜ(s(A ⊗ B)) ⟶ Tᶜ(sA) ⊗ B`: a word of letters `aⱼ ⊗ bⱼ` goes to the
-word of the `aⱼ` tensored with the product of the `bⱼ`, with the Koszul sign of moving every `bᵢ`
-past every later `aⱼ`.  It is the multiplicative extension of `a ⊗ b ↦ a ⊗ b` into the
-Koszul-signed tensor product of the tensor algebra of `sA` with `B`. -/
+/-- The signed shuffle $`T^c(s(A \otimes B)) \to T^c(sA) \otimes B`: a word of letters
+$`a_j \otimes b_j` goes to the word of the $`a_j` tensored with the product of the $`b_j`, with the
+Koszul sign of moving every $`b_i` past every later $`a_j`. It is the multiplicative extension of
+$`a \otimes b \mapsto a \otimes b` into the Koszul-signed tensor product of the tensor algebra of
+$`sA` with {lean}`B`. -/
 private noncomputable def shuffle : TensorWords R (A ⊗[R] B) →ₗ[R] TensorWords R A ⊗[R] B :=
   TensorProduct.map TensorAlgebra.toDirectSum.toLinearMap LinearMap.id ∘ₗ
     (GradedTensorProduct.of R (tensorAlgebraPiece (𝒜.grading.shift 1)) ℬ).symm.toLinearMap ∘ₗ
@@ -282,9 +288,9 @@ section Taylor
 
 variable (𝒜 : AInfinityAlgebra R A) (ℬ : ℤ → Submodule R B) [GradedAlgebra ℬ] (dB : B →ₗ[R] B)
 
-/-- The suspended Taylor map of the tensor product: a word of `s(A ⊗ B) = sA ⊗ B` is shuffled into
-`Tᶜ(sA) ⊗ B`, the differential `D_A ⊗ 1 + τ ⊗ d_B` is applied, and the single-letter part is
-kept. -/
+/-- The suspended Taylor map of the tensor product: a word of $`s(A \otimes B) = sA \otimes B` is
+shuffled into $`T^c(sA) \otimes B`, the differential $`D_A \otimes 1 + \tau \otimes d_B` is applied,
+and the single-letter part is kept. -/
 private noncomputable def tensorTaylor : ReducedTensorWords R (A ⊗[R] B) →ₗ[R] A ⊗[R] B :=
   TensorProduct.map (ReducedTensorWords.letter R A ∘ₗ TensorWords.reducedProjection R A)
       LinearMap.id ∘ₗ
@@ -305,8 +311,8 @@ private theorem shuffle_reducedInclusion_of_tprod {n : ℕ} (hn : 0 < n) (a : �
   exact shuffle_of_tprod 𝒜 ℬ n a b dA dB ha hb
 
 /-- The Taylor map of the tensor product on a word of pure tensors of homogeneous elements: the
-Taylor map of `A` tensored with the product of the `bⱼ`, plus, on single letters, the twisted letter
-tensored with `d_B` of it, all with the shuffle sign. -/
+Taylor map of {lean}`A` tensored with the product of the $`b_j`, plus, on single letters, the
+twisted letter tensored with $`d_B` of it, all with the shuffle sign. -/
 private theorem tensorTaylor_of_tprod {n : ℕ} (hn : 0 < n) (a : ℕ → A) (b : ℕ → B)
     (dA dB' : ℕ → ℤ) (ha : ∀ i < n, a i ∈ (𝒜.grading.shift 1).piece (dA i))
     (hb : ∀ i < n, b i ∈ ℬ (dB' i)) :
@@ -351,9 +357,9 @@ private theorem shuffle_reducedInclusion_splice (a : ℕ → A) (b : ℕ → B) 
     (fun i hi ↦ replaceBlock_mem _ ha ha' (by omega) (by omega))
     fun i hi ↦ replaceBlock_mem _ hb hb' (by omega) (by omega)
 
-/-- The shuffled `(p, d)` term of the bar differential of the tensor product, for a block that
-fits: the shuffled term of the bar differential of `A`, and for `d = 1` also the `d_B` term of
-the Leibniz rule at `p`. -/
+/-- The shuffled $`(p, d)` term of the bar differential of the tensor product, for a block that
+fits: the shuffled term of the bar differential of {lean}`A`, and for $`d = 1` also the $`d_B` term
+of the Leibniz rule at {lean}`p`. -/
 private theorem shuffle_splice_tensorTaylor_of_fits (hB : IsDGAlgebra ℬ dB) (a : ℕ → A)
     (b : ℕ → B) (dA dB' : ℕ → ℤ) {p d t : ℕ} (hd : 0 < d)
     (ha : ∀ i < p + d + t, a i ∈ (𝒜.grading.shift 1).piece (dA i))
@@ -416,7 +422,7 @@ private theorem shuffle_splice_tensorTaylor_of_fits (hB : IsDGAlgebra ℬ dB) (a
     convert (Int.negOnePow_eq_iff _ _).1 hsplice using 1
     ring
 
-/-- The shuffled `(p, d)` term of the bar differential of the tensor product. -/
+/-- The shuffled $`(p, d)` term of the bar differential of the tensor product. -/
 private theorem shuffle_splice_tensorTaylor (hB : IsDGAlgebra ℬ dB) (a : ℕ → A) (b : ℕ → B)
     (dA dB' : ℕ → ℤ) {n p d : ℕ} (hn : 0 < n) (hp : p < n)
     (ha : ∀ i < n, a i ∈ (𝒜.grading.shift 1).piece (dA i)) (hb : ∀ i < n, b i ∈ ℬ (dB' i)) :
@@ -442,9 +448,9 @@ private theorem shuffle_splice_tensorTaylor (hB : IsDGAlgebra ℬ dB) (a : ℕ �
       ReducedTensorWords.splice_eq_zero_of_not_fits R _ _ hfit, map_zero, map_zero, map_zero,
       TensorProduct.zero_tmul, smul_zero, smul_zero, zero_add, ite_eq_right (by omega), smul_zero]
 
-/-- **The shuffle intertwines the bar differentials.**  On a word of pure tensors of homogeneous
+/-- *The shuffle intertwines the bar differentials.*  On a word of pure tensors of homogeneous
 elements, shuffling the bar differential of the tensor product gives the differential
-`D_A ⊗ 1 + τ ⊗ d_B` of the shuffled word. -/
+$`D_A \otimes 1 + \tau \otimes d_B` of the shuffled word. -/
 private theorem shuffle_gradedCoderiv_of_tprod (hB : IsDGAlgebra ℬ dB) {n : ℕ} (hn : 0 < n)
     (a : ℕ → A) (b : ℕ → B) (dA dB' : ℕ → ℤ)
     (ha : ∀ i < n, a i ∈ (𝒜.grading.shift 1).piece (dA i)) (hb : ∀ i < n, b i ∈ ℬ (dB' i)) :
@@ -482,7 +488,7 @@ private theorem shuffle_gradedCoderiv_of_tprod (hB : IsDGAlgebra ℬ dB) {n : �
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     rw [add_comm]
 
-/-- **The shuffle intertwines the bar differentials**, as linear maps. -/
+/-- *The shuffle intertwines the bar differentials*, as linear maps. -/
 private theorem shuffle_comp_gradedCoderiv (hB : IsDGAlgebra ℬ dB) :
     shuffle 𝒜 ℬ ∘ₗ TensorWords.reducedInclusion R (A ⊗[R] B) ∘ₗ
         ReducedTensorWords.gradedCoderiv
@@ -622,12 +628,12 @@ section TensorDGAlgebra
 
 variable (𝒜 : AInfinityAlgebra R A) {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ] {dB : B →ₗ[R] B}
 
-/-- **The tensor product of an `A∞` algebra with a DG algebra.**  For an `A∞` algebra `A` and a
-differential graded algebra `(B, d_B)`, the module `A ⊗ B`, graded by total degree, carries the
-`A∞` structure with
-`m₁ (a ⊗ b) = m₁ a ⊗ b + (-1) ^ |a| • (a ⊗ d_B b)` and, for `n ≥ 2`,
-`mₙ (a₀ ⊗ b₀, …, aₙ₋₁ ⊗ bₙ₋₁) = (-1) ^ (∑_{i < j} |bᵢ| |aⱼ|) • (mₙ (a₀, …, aₙ₋₁) ⊗ b₀ ⋯ bₙ₋₁)`
-(`tensorDGAlgebra_m_one_apply` and `tensorDGAlgebra_m_apply`). -/
+/-- *The tensor product of an $`A_\infty` algebra with a DG algebra.* For an $`A_\infty` algebra
+{lean}`A` and a differential graded algebra $`(B, d_B)`, the module $`A \otimes B`, graded by total
+degree, carries the $`A_\infty` structure with
+$`m_1(a \otimes b) = m_1(a) \otimes b + (-1)^{|a|} \cdot (a \otimes d_B(b))` and, for $`n \ge 2`,
+$`m_n (a_0 \otimes b_0, \ldots, a_{n-1} \otimes b_{n-1}) = (-1)^{\sum_{i < j} |b_i| |a_j|} \cdot (m_n (a_0, \ldots, a_{n-1}) \otimes b_0 \cdots b_{n-1})`
+({forward}`tensorDGAlgebra_m_one_apply` and {forward}`tensorDGAlgebra_m_apply`). -/
 noncomputable def tensorDGAlgebra (hB : IsDGAlgebra ℬ dB) : AInfinityAlgebra R (A ⊗[R] B) :=
   -- The suspension `s (a ⊗ b) = s a ⊗ b` lets `d_B` cross `s a` rather than `a`, which costs a
   -- sign; the bar construction is therefore assembled from `-d_B`, so that `m₁` carries the
@@ -645,7 +651,7 @@ theorem tensorDGAlgebra_grading (hB : IsDGAlgebra ℬ dB) :
 
 /-- The suspended Taylor map of the tensor product on a word of length at least two of pure
 tensors of homogeneous elements: the shuffle sign of the suspended degrees times the Taylor map of
-`A` on the word of the `aⱼ`, tensored with the product of the `bⱼ`. -/
+{lean}`A` on the word of the $`a_j`, tensored with the product of the $`b_j`. -/
 theorem tensorDGAlgebra_taylor_of_tprod (hB : IsDGAlgebra ℬ dB) {n : ℕ} (hn : 2 ≤ n)
     (a : ℕ → A) (b : ℕ → B) (dA dB' : ℕ → ℤ)
     (ha : ∀ i < n, a i ∈ (𝒜.grading.shift 1).piece (dA i)) (hb : ∀ i < n, b i ∈ ℬ (dB' i)) :
@@ -680,8 +686,8 @@ private theorem tensorDGAlgebra_m_one_apply_of_mem (hB : IsDGAlgebra ℬ dB) {p 
     Int.negOnePow_sub, Int.negOnePow_one, mul_neg, mul_one, Units.val_neg, Int.cast_neg, neg_smul,
     neg_neg]
 
-/-- **The unary operation of the tensor product** is the tensor product differential
-`m₁ ⊗ 1 + 1 ⊗ d_B`, with the Koszul sign of `d_B` crossing `a`. -/
+/-- *The unary operation of the tensor product* is the tensor product differential
+$`m_1 \otimes 1 + 1 \otimes d_B`, with the Koszul sign of $`d_B` crossing {lean}`a`. -/
 theorem tensorDGAlgebra_m_one_apply (hB : IsDGAlgebra ℬ dB) {p : ℤ} {a : A}
     (ha : a ∈ 𝒜.grading.piece p) (b : B) :
     (𝒜.tensorDGAlgebra hB).m 1 ![a ⊗ₜ b] =
@@ -697,9 +703,10 @@ theorem tensorDGAlgebra_m_one_apply (hB : IsDGAlgebra ℬ dB) {p : ℤ} {a : A}
     rw [hb, hb']
     abel
 
-/-- **The operations of the tensor product other than the unary one**: on pure tensors of
-homogeneous elements, `mₙ (a₀ ⊗ b₀, …, aₙ₋₁ ⊗ bₙ₋₁)` is `mₙ (a₀, …, aₙ₋₁) ⊗ b₀ ⋯ bₙ₋₁` with the
-Koszul sign `(-1) ^ (∑_{i < j} |bᵢ| |aⱼ|)` of moving every `bᵢ` past every later `aⱼ`. -/
+/-- *The operations of the tensor product other than the unary one*: on pure tensors of homogeneous
+elements, $`m_n (a_0 \otimes b_0, \ldots, a_{n-1} \otimes b_{n-1})` is
+$`m_n (a_0, \ldots, a_{n-1}) \otimes b_0 \cdots b_{n-1}` with the Koszul sign
+$`(-1)^{\sum_{i < j} |b_i| |a_j|}` of moving every $`b_i` past every later $`a_j`. -/
 theorem tensorDGAlgebra_m_apply (hB : IsDGAlgebra ℬ dB) {n : ℕ} (hn : n ≠ 1) (a : ℕ → A)
     (b : ℕ → B) (p q : ℕ → ℤ) (ha : ∀ i < n, a i ∈ 𝒜.grading.piece (p i))
     (hb : ∀ i < n, b i ∈ ℬ (q i)) :

@@ -12,25 +12,29 @@ public import TauCeti.Algebra.Homology.Embedding.Extend
 public import TauCeti.Algebra.Homology.Embedding.UpAdd
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShiftSequence
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation of cochain indices and the signed shift
 
-Restriction along `i ↦ i + k` translates the terms of a cochain complex without changing its
-differential. The native shift by `k` also multiplies the differential by `(-1)^k`.
-`CochainComplex.restrictionAddIsoShift` compares these functors by multiplication by
-`(-1)^(i * k)` in degree `i`. This comparison allows state-indexed complexes with unchanged
+Restriction along $`i \mapsto i + k` translates the terms of a cochain complex without changing its
+differential. The native shift by $`k` also multiplies the differential by $`(-1)^k`.
+{forward}`CochainComplex.restrictionAddIsoShift` compares these functors by multiplication by
+$`(-1)^{i \cdot k}` in degree $`i`. This comparison allows state-indexed complexes with unchanged
 edge signs to use native cochain shifts.
 
-A chain complex `K` indexed by `ℕ` is read as a cochain complex in the degrees `n - •` by
-extending it along `ComplexShape.embeddingUpIntLE n`, so that `K_i` sits in cochain degree
-`n - i`. Reading it in the degrees `n' - •` instead translates this cochain complex by `k`, when
-`n' + k = n`: `CochainComplex.extendFunctorEmbeddingUpIntLEIsoRestriction` identifies the two
-without signs, and `CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift` compares the first with
-the native shift `⟦k⟧` of the second through the sign `(-1)^(q * k)` in degree `q`. In cohomology
-the comparison with the shift is the sign `(-1)^(q * k)` times the identifications of both sides
-with the homology of `K`
-(`homologyMap_extendFunctorEmbeddingUpIntLEIsoShift_hom_app_comp_shiftIso_hom_app`).
+A chain complex $`K` indexed by $`\mathbb{N}` is read as a cochain complex in the degrees
+$`n - \cdot` by extending it along {forward_lean}`ComplexShape.embeddingUpIntLE n`, so that $`K_i`
+sits in cochain degree $`n - i`. Reading it in the degrees $`n' - \cdot` instead translates this
+cochain complex by $`k`, when $`n' + k = n`:
+{forward}`CochainComplex.extendFunctorEmbeddingUpIntLEIsoRestriction` identifies the two without
+signs, and {forward}`CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift` compares the first with
+the native shift {forward_lean}`⟦k⟧` of the second through the sign $`(-1)^{q \cdot k}` in degree
+$`q`. In cohomology the comparison with the shift is the sign $`(-1)^{q \cdot k}` times the
+identifications of both sides with the homology of $`K`
+({forward (full := CochainComplex.homologyMap_extendFunctorEmbeddingUpIntLEIsoShift_hom_app_comp_shiftIso_hom_app)}`homologyMap_extendFunctorEmbeddingUpIntLEIsoShift_hom_app_comp_shiftIso_hom_app`).
 -/
 
 public section
@@ -44,7 +48,7 @@ universe v u
 variable (C : Type u) [Category.{v} C] [Preadditive C] (k : ℤ)
 
 /-- Translating cochain indices without changing the differential agrees with the native
-signed shift, through the degreewise sign `(-1)^(i * k)`. -/
+signed shift, through the degreewise sign $`(-1)^{i \cdot k}`. -/
 noncomputable def restrictionAddIsoShift :
     (ComplexShape.embeddingUpAdd k).restrictionFunctor C ≅
       CategoryTheory.shiftFunctor (CochainComplex C ℤ) k :=
@@ -70,7 +74,7 @@ noncomputable def restrictionAddIsoShift :
         CochainComplex.shiftFunctor_map_f', Units.smul_def, Preadditive.zsmul_comp,
         Preadditive.comp_zsmul, Category.assoc, Iso.inv_hom_id, Category.comp_id])
 
-/-- The forward comparison multiplies degree `i` by `(-1)^(i * k)`. -/
+/-- The forward comparison multiplies degree {lean}`i` by $`(-1)^{i \cdot k}`. -/
 @[simp]
 theorem restrictionAddIsoShift_hom_app_f (K : CochainComplex C ℤ) (i : ℤ) :
     ((restrictionAddIsoShift C k).hom.app K).f i =
@@ -92,10 +96,10 @@ open ComplexShape Limits
 
 variable [HasZeroObject C] {n n' : ℤ}
 
-/-- **Reading a chain complex in translated cochain degrees.** A chain complex `K` indexed by `ℕ`,
-read in the cochain degrees `n' - •`, is its reading in the cochain degrees `n - •` translated by
-`k` (restricted along `q ↦ q + k`), when `n' + k = n`: both have the term `K_i` in degree
-`n' - i` and the differential of `K`. -/
+/-- *Reading a chain complex in translated cochain degrees.* A chain complex $`K` indexed by
+$`\mathbb{N}`, read in the cochain degrees $`n' - \cdot`, is its reading in the cochain degrees
+$`n - \cdot` translated by {lean}`k` (restricted along $`q \mapsto q + k`), when $`n' + k = n`: both
+have the term $`K_i` in degree $`n' - i` and the differential of $`K`. -/
 noncomputable def extendFunctorEmbeddingUpIntLEIsoRestriction (h : n' + k = n) :
     (embeddingUpIntLE n').extendFunctor C ≅
       (embeddingUpIntLE n).extendFunctor C ⋙ (embeddingUpAdd k).restrictionFunctor C :=
@@ -107,9 +111,9 @@ noncomputable def extendFunctorEmbeddingUpIntLEIsoRestriction (h : n' + k = n) :
       (e := embeddingUpIntLE n') (e' := embeddingUpAdd k) (e'' := embeddingUpIntLE n)
       (fun i ↦ by simp; lia)) _
 
-/-- In the degree `n' - i`, the identification of the reading of `K` in the degrees `n' - •` with
-the translated reading in the degrees `n - •` is the composite of the identifications of both
-terms with `K_i`. -/
+/-- In the degree $`n' - i`, the identification of the reading of {lean}`K` in the degrees
+$`n' - \cdot` with the translated reading in the degrees $`n - \cdot` is the composite of the
+identifications of both terms with $`K_i`. -/
 theorem extendFunctorEmbeddingUpIntLEIsoRestriction_hom_app_f (h : n' + k = n)
     (K : ChainComplex C ℕ) {i : ℕ} {q : ℤ} (hq : (embeddingUpIntLE n').f i = q)
     (hq' : (embeddingUpIntLE n).f i = q + k) :
@@ -126,18 +130,19 @@ theorem extendFunctorEmbeddingUpIntLEIsoRestriction_hom_app_f (h : n' + k = n)
   simp [-embeddingUpAdd_f, -embeddingUpIntLE_f, extendFunctorEmbeddingUpIntLEIsoRestriction,
     extendExtendXIso_hom _ K (i := i) (hq'.trans (embeddingUpAdd_f k _).symm), key]
 
-/-- **Reading a chain complex in shifted cochain degrees.** A chain complex `K` indexed by `ℕ`,
-read in the cochain degrees `n' - •`, is the native shift by `k` of its reading in the cochain
-degrees `n - •`, when `n' + k = n`, through the sign `(-1)^(q * k)` in degree `q`. -/
+/-- *Reading a chain complex in shifted cochain degrees.* A chain complex $`K` indexed by
+$`\mathbb{N}`, read in the cochain degrees $`n' - \cdot`, is the native shift by {lean}`k` of its
+reading in the cochain degrees $`n - \cdot`, when $`n' + k = n`, through the sign
+$`(-1)^{q \cdot k}` in degree $`q`. -/
 noncomputable def extendFunctorEmbeddingUpIntLEIsoShift (h : n' + k = n) :
     (embeddingUpIntLE n').extendFunctor C ≅
       (embeddingUpIntLE n).extendFunctor C ⋙ CategoryTheory.shiftFunctor (CochainComplex C ℤ) k :=
   extendFunctorEmbeddingUpIntLEIsoRestriction C k h ≪≫
     Functor.isoWhiskerLeft _ (restrictionAddIsoShift C k)
 
-/-- In the degree `q = n' - i`, the comparison of the reading of `K` in the degrees `n' - •` with
-the shifted reading in the degrees `n - •` is `(-1)^(q * k)` times the composite of the
-identifications of both terms with `K_i`. -/
+/-- In the degree $`q = n' - i`, the comparison of the reading of {lean}`K` in the degrees
+$`n' - \cdot` with the shifted reading in the degrees $`n - \cdot` is $`(-1)^{q \cdot k}` times the
+composite of the identifications of both terms with $`K_i`. -/
 theorem extendFunctorEmbeddingUpIntLEIsoShift_hom_app_f (h : n' + k = n)
     (K : ChainComplex C ℕ) {i : ℕ} {q : ℤ} (hq : (embeddingUpIntLE n').f i = q)
     (hq' : (embeddingUpIntLE n).f i = q + k) :
@@ -148,11 +153,11 @@ theorem extendFunctorEmbeddingUpIntLEIsoShift_hom_app_f (h : n' + k = n)
 
 variable [CategoryWithHomology C]
 
-/-- **The comparison with the shift in cohomology.** In the degree `q = n' - i`, the comparison
-of the reading of `K` in the degrees `n' - •` with the shifted reading in the degrees `n - •`
-induces on cohomology, followed by the identification of the cohomology of a shift
-(`(homologyFunctor C (up ℤ) 0).shiftIso`), `(-1)^(q * k)` times the composite of the
-identifications of both cohomologies with the homology of `K` in degree `i`. -/
+/-- *The comparison with the shift in cohomology.* In the degree $`q = n' - i`, the comparison of
+the reading of {lean}`K` in the degrees $`n' - \cdot` with the shifted reading in the degrees
+$`n - \cdot` induces on cohomology, followed by the identification of the cohomology of a shift
+({lean}`(homologyFunctor C (up ℤ) 0).shiftIso`), $`(-1)^{q \cdot k}` times the composite of the
+identifications of both cohomologies with the homology of {lean}`K` in degree {lean}`i`. -/
 theorem homologyMap_extendFunctorEmbeddingUpIntLEIsoShift_hom_app_comp_shiftIso_hom_app
     (h : n' + k = n) (K : ChainComplex C ℕ) {i : ℕ} {q q' : ℤ} (hq : (embeddingUpIntLE n').f i = q)
     (hq' : (embeddingUpIntLE n).f i = q') (hqq' : k + q = q') :

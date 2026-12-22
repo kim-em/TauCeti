@@ -8,10 +8,12 @@ module
 public import Mathlib.Algebra.Homology.CochainComplexOpposite
 public import Mathlib.Algebra.Homology.Single
 
+set_option doc.verso true
+
 /-!
 # Quasi-isomorphisms and single complexes under opposition
 
-Mathlib's `CochainComplex.opEquivalence` reverses the degrees. It preserves and reflects
+Mathlib's {name}`CochainComplex.opEquivalence` reverses the degrees. It preserves and reflects
 quasi-isomorphisms and sends a complex supported in one degree to the corresponding complex
 supported in the negative degree.
 -/
@@ -24,7 +26,7 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
-/-- Opposition identifies quasi-isomorphisms in degree `-i` with those in degree `i`. -/
+/-- Opposition identifies quasi-isomorphisms in degree $`-i` with those in degree {lean}`i`. -/
 @[simp]
 theorem quasiIsoAt_opEquivalence_map_iff [CategoryWithHomology C]
     {K L : CochainComplex C ℤ} (f : K ⟶ L) (i : ℤ) :
@@ -52,8 +54,8 @@ theorem op_quasiIso_eq_inverseImage [CategoryWithHomology C] :
   ext K L f
   exact (quasiIso_opEquivalence_map_iff f.unop).symm
 
-/-- Under the opposite equivalence, a single complex in degree `n` becomes a single complex
-on the opposite object in degree `-n`. -/
+/-- Under the opposite equivalence, a single complex in degree {lean}`n` becomes a single complex
+on the opposite object in degree $`-n`. -/
 noncomputable def opEquivalenceSingleIso [HasZeroObject C] (n : ℤ) (X : C) :
     (opEquivalence C).functor.obj (op ((single C (ComplexShape.up ℤ) n).obj X)) ≅
       (single Cᵒᵖ (ComplexShape.up ℤ) (-n)).obj (op X) := by

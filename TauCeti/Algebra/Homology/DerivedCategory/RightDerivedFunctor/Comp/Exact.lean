@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 
+set_option doc.verso true
+
 /-!
 # Exact postcomposition of unbounded right derived functors
 
-For additive functors `F : C ⥤ D` and `G : D ⥤ E`, with `G` exact, the total right derived
-functor of `F ⋙ G` is `RF ⋙ G.mapDerivedCategory`. Only `C` needs K-injective replacements:
-the same replacement computes both sides, since applying `G` commutes with localization.
-In particular, `F` need not preserve K-injective complexes.
+For additive functors $`F \colon C \to D` and $`G \colon D \to E`, with $`G` exact, the total right
+derived functor of $`G \circ F` is $`RF` composed with
+{name}`CategoryTheory.Functor.mapDerivedCategory` of $`G`. Only $`C` needs K-injective replacements:
+the same replacement computes both sides, since applying $`G` commutes with localization. In
+particular, $`F` need not preserve K-injective complexes.
 
 This comparison allows restriction of a total direct image to an open subset of its target.
 -/
@@ -37,7 +40,7 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w�
   [PreservesFiniteLimits G] [PreservesFiniteColimits G]
 
 /-- Exact postcomposition commutes with the unbounded right derived functor, without requiring
-`F` to preserve K-injective complexes. -/
+{lean}`F` to preserve K-injective complexes. -/
 def rightDerivedFunctorCompMapDerivedCategoryIso :
     (F ⋙ G).rightDerivedFunctor ≅ F.rightDerivedFunctor ⋙ G.mapDerivedCategory :=
   (F ⋙ G).rightDerivedFunctorIsoKInjectiveReplacement ≪≫

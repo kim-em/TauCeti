@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
 
+set_option doc.verso true
+
 /-!
 # Equality of chain maps in the derived category
 

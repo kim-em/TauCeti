@@ -13,59 +13,75 @@ public import TauCeti.Algebra.Homology.Cube.Reindex
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 public import TauCeti.CategoryTheory.EqToHom
 public import TauCeti.Data.Finset.WithBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cube complex as a mapping cone
 
-Let `F : Finset (WithBot ι) ⥤ C` be a commutative cube whose index set has a first element `⊥`.
-Its vertices split into the `0`-face, the vertices `S` not containing `⊥`, and the `1`-face, the
-vertices `insert ⊥ S`; both faces are cubes indexed by `ι`, and the edges in the direction `⊥` form
-a map of cubes from the `0`-face to the `1`-face. Since `⊥` lies below every other index, the edges
-of the `0`-face keep their signs in the signed totalization of `F`, the edges of the `1`-face change
-sign, and the edges in the direction `⊥` carry no sign. Hence the totalization of `F` is, up to a
-shift by one, the mapping cone of the cochain map between the totalizations of the two faces.
+Let $`F \colon \operatorname{Finset}(\operatorname{WithBot}(\iota)) \to C` be a commutative cube
+whose index set has a first element $`\bot`. Its vertices split into the $`0`-face, the vertices
+$`S` not containing $`\bot`, and the $`1`-face, the vertices $`\operatorname{insert}(\bot, S)`; both
+faces are cubes indexed by $`\iota`, and the edges in the direction $`\bot` form a map of cubes from
+the $`0`-face to the $`1`-face. Since $`\bot` lies below every other index, the edges of the
+$`0`-face keep their signs in the signed totalization of $`F`, the edges of the $`1`-face change
+sign, and the edges in the direction $`\bot` carry no sign. Hence the totalization of $`F` is, up to
+a shift by one, the mapping cone of the cochain map between the totalizations of the two faces.
 
-For the Khovanov complex of a link diagram, with `⊥` a selected crossing put first in the crossing
-order, the two faces are the cubes of resolutions of the two smoothings of that crossing and the
-map between them is the saddle map. This decomposition underlies the skein long exact sequence and
-the cancellation arguments for Reidemeister invariance.
+For the Khovanov complex of a link diagram, with $`\bot` a selected crossing put first in the
+crossing order, the two faces are the cubes of resolutions of the two smoothings of that crossing
+and the map between them is the saddle map. This decomposition underlies the skein long exact
+sequence and the cancellation arguments for Reidemeister invariance.
 
-The same holds in the direction of any index `c` of a cube `F : Finset (Fin (n + 1)) ⥤ C`, whose
-faces at `c` are indexed by `Fin n` through `c.succAbove`: moving `c` to the front of the order
-reindexes `F` as a cube indexed by `WithBot (Fin n)`, by `Functor.cubeComplexReindexIso`. Since
-the order of the other indices is kept, the vertices of the `0`-face carry no sign, while a vertex
-`S` of the `1`-face carries the sign `(-1) ^ #{a ∈ S | a.castSucc < c}` of moving `c` past the
-indices of `S` preceding it.
+The same holds in the direction of any index $`c` of a cube
+$`F \colon \operatorname{Finset}(\operatorname{Fin}(n + 1)) \to C`, whose faces at $`c` are indexed
+by {forward_lean}`Fin n` through {name}`Fin.succAbove` of $`c`: moving $`c` to the front of the
+order reindexes $`F` as a cube indexed by {forward_lean}`WithBot (Fin n)`, by
+{name (full := CategoryTheory.Functor.cubeComplexReindexIso)}`Functor.cubeComplexReindexIso`. Since
+the order of the other indices is kept, the vertices of the $`0`-face carry no sign, while a vertex
+$`S` of the $`1`-face carries the sign $`(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`
+of moving $`c` past the indices of $`S` preceding it.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.cubeFaceZero F`, `CategoryTheory.Functor.cubeFaceOne F`: the `0`-face
-  and the `1`-face of a cube indexed by `WithBot ι`, in the direction of `⊥`.
-* `CategoryTheory.Functor.cubeFaceMap F`: the map of cubes from the `0`-face to the `1`-face given
-  by the edges in the direction of `⊥`.
-* `CategoryTheory.Functor.cubeComplexMappingConeIso F`: the isomorphism between the mapping cone
-  of the cochain map induced by `Functor.cubeFaceMap F` and the cube complex of `F` shifted by one.
-  It is characterised on the vertices of the faces by
-  `Functor.inl_v_cubeComplexMappingConeIso_hom_f` and
-  `Functor.inr_f_cubeComplexMappingConeIso_hom_f`: a vertex of the `0`-face is sent to the same
-  vertex of `F`, and a vertex of the `1`-face to the negative of the same vertex of `F`.
-* `CategoryTheory.Functor.cubeFaceZeroAt F c`, `CategoryTheory.Functor.cubeFaceOneAt F c`,
-  `CategoryTheory.Functor.cubeFaceMapAt F c`: the two faces of a cube indexed by `Fin (n + 1)` in
-  the direction of the index `c`, and the map of cubes between them.
-* `CategoryTheory.Functor.cubeComplexMappingConeIsoAt F c`: the isomorphism between the mapping
-  cone of the cochain map induced by `Functor.cubeFaceMapAt F c` and the cube complex of `F`
-  shifted by one, characterised by `Functor.inl_v_cubeComplexMappingConeIsoAt_hom_f` and
-  `Functor.inr_f_cubeComplexMappingConeIsoAt_hom_f`.
+* {forward}`CategoryTheory.Functor.cubeFaceZero` of $`F`,
+  {forward}`CategoryTheory.Functor.cubeFaceOne` of $`F`: the $`0`-face and the $`1`-face of a cube
+  indexed by {forward_lean}`WithBot ι`, in the direction of $`\bot`.
+* {forward}`CategoryTheory.Functor.cubeFaceMap` of $`F`: the map of cubes from the $`0`-face to the
+  $`1`-face given by the edges in the direction of $`\bot`.
+* {forward}`CategoryTheory.Functor.cubeComplexMappingConeIso` of $`F`: the isomorphism between the
+  mapping cone of the cochain map induced by
+  {forward (full := CategoryTheory.Functor.cubeFaceMap)}`Functor.cubeFaceMap` of $`F` and the cube
+  complex of $`F` shifted by one. It is characterised on the vertices of the faces by
+  {forward (full := CategoryTheory.Functor.inl_v_cubeComplexMappingConeIso_hom_f)}`Functor.inl_v_cubeComplexMappingConeIso_hom_f`
+  and
+  {forward (full := CategoryTheory.Functor.inr_f_cubeComplexMappingConeIso_hom_f)}`Functor.inr_f_cubeComplexMappingConeIso_hom_f`:
+  a vertex of the $`0`-face is sent to the same vertex of $`F`, and a vertex of the $`1`-face to the
+  negative of the same vertex of $`F`.
+* {forward}`CategoryTheory.Functor.cubeFaceZeroAt` of $`F` and $`c`,
+  {forward}`CategoryTheory.Functor.cubeFaceOneAt` of $`F` and $`c`,
+  {forward}`CategoryTheory.Functor.cubeFaceMapAt` of $`F` and $`c`: the two faces of a cube indexed
+  by {forward_lean}`Fin (n + 1)` in the direction of the index $`c`, and the map of cubes between
+  them.
+* {forward}`CategoryTheory.Functor.cubeComplexMappingConeIsoAt` of $`F` and $`c`: the isomorphism
+  between the mapping cone of the cochain map induced by
+  {forward (full := CategoryTheory.Functor.cubeFaceMapAt)}`Functor.cubeFaceMapAt` of $`F` and $`c`
+  and the cube complex of $`F` shifted by one, characterised by
+  {forward (full := CategoryTheory.Functor.inl_v_cubeComplexMappingConeIsoAt_hom_f)}`Functor.inl_v_cubeComplexMappingConeIsoAt_hom_f`
+  and
+  {forward (full := CategoryTheory.Functor.inr_f_cubeComplexMappingConeIsoAt_hom_f)}`Functor.inr_f_cubeComplexMappingConeIsoAt_hom_f`.
 
 ## Implementation notes
 
-The two faces split the cube complex degreewise into a short exact sequence whose connecting map
-is the face map, so the isomorphism specializes Mathlib's `mappingConeHomOfDegreewiseSplitIso`.
+The two faces split the cube complex degreewise into a short exact sequence whose connecting map is
+the face map, so the isomorphism specializes Mathlib's
+{name (full := CochainComplex.mappingConeHomOfDegreewiseSplitIso)}`mappingConeHomOfDegreewiseSplitIso`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), 337-370.
 -/
 
@@ -89,19 +105,21 @@ section Faces
 
 variable {ι : Type w} (F : Finset (WithBot ι) ⥤ C)
 
-/-- The `0`-face of a cube indexed by `WithBot ι`: the restriction to the vertices `S` not
-containing the first index `⊥`, as a cube indexed by `ι`. -/
+/-- The $`0`-face of a cube indexed by {lean}`WithBot ι`: the restriction to the vertices $`S` not
+containing the first index $`\bot`, as a cube indexed by {lean}`ι`. -/
 abbrev cubeFaceZero : Finset ι ⥤ C :=
   (show Monotone (Finset.map Function.Embedding.coeWithBot) from
     fun _ _ ↦ map_subset_map.2).functor ⋙ F
 
-/-- The `1`-face of a cube indexed by `WithBot ι`: the restriction to the vertices
-`WithBot.insertBot S` containing the first index `⊥`, as a cube indexed by `ι`. -/
+/-- The $`1`-face of a cube indexed by {lean}`WithBot ι`: the restriction to the vertices
+{forward_lean}`WithBot.insertBot S` containing the first index $`\bot`, as a cube indexed by
+{lean}`ι`.
+-/
 abbrev cubeFaceOne : Finset ι ⥤ C :=
   WithBot.insertBot.monotone.functor ⋙ F
 
-/-- The edge maps of a cube indexed by `WithBot ι` in the direction of the first index `⊥`, as a
-map of cubes from the `0`-face to the `1`-face. -/
+/-- The edge maps of a cube indexed by {lean}`WithBot ι` in the direction of the first index
+$`\bot`, as a map of cubes from the $`0`-face to the $`1`-face. -/
 def cubeFaceMap : F.cubeFaceZero ⟶ F.cubeFaceOne where
   app S := F.map (homOfLE (WithBot.map_coeWithBot_subset_insertBot S))
   naturality _ _ _ := by
@@ -109,8 +127,8 @@ def cubeFaceMap : F.cubeFaceZero ⟶ F.cubeFaceOne where
     -- Morphisms in the preorder category of subsets are proofs of inclusion.
     rfl
 
-/-- The component of `Functor.cubeFaceMap F` at a vertex `S` is the edge map of `F` from `S` to
-`WithBot.insertBot S`. -/
+/-- The component of {lean}`Functor.cubeFaceMap F` at a vertex {lean}`S` is the edge map of
+{lean}`F` from {lean}`S` to {lean}`WithBot.insertBot S`. -/
 @[simp]
 lemma cubeFaceMap_app (S : Finset ι) :
     F.cubeFaceMap.app S = F.map (homOfLE (WithBot.map_coeWithBot_subset_insertBot S)) :=
@@ -139,24 +157,24 @@ variable {ι : Type w} [Fintype ι] [LinearOrder ι] (F : Finset (WithBot ι) �
 
 /-! ### The vertices of the two faces -/
 
-/-- The inclusion of the totalization of the `0`-face into the cube complex. -/
+/-- The inclusion of the totalization of the $`0`-face into the cube complex. -/
 private def faceZeroι (r : ℤ) : F.cubeFaceZero.cubeComplex.X r ⟶ F.cubeComplex.X r :=
   F.cubeFaceZero.cubeComplexDesc fun S ↦
     F.cubeComplexι ⟨S.val.map Function.Embedding.coeWithBot, by rw [card_map, S.property]⟩
 
-/-- The projection of the cube complex onto the totalization of the `0`-face. -/
+/-- The projection of the cube complex onto the totalization of the $`0`-face. -/
 private def faceZeroπ (r : ℤ) : F.cubeComplex.X r ⟶ F.cubeFaceZero.cubeComplex.X r :=
   F.cubeFaceZero.cubeComplexLift fun S ↦
     F.cubeComplexπ ⟨S.val.map Function.Embedding.coeWithBot, by rw [card_map, S.property]⟩
 
-/-- The inclusion of the totalization of the `1`-face into the cube complex, raising the degree by
+/-- The inclusion of the totalization of the $`1`-face into the cube complex, raising the degree by
 one. -/
 private def faceOneι (s r : ℤ) (h : s + 1 = r) :
     F.cubeFaceOne.cubeComplex.X s ⟶ F.cubeComplex.X r :=
   F.cubeFaceOne.cubeComplexDesc fun S ↦
     F.cubeComplexι ⟨WithBot.insertBot S.val, by simp [S.property, h]⟩
 
-/-- The projection of the cube complex onto the totalization of the `1`-face, lowering the degree
+/-- The projection of the cube complex onto the totalization of the $`1`-face, lowering the degree
 by one. -/
 private def faceOneπ (s r : ℤ) (h : s + 1 = r) :
     F.cubeComplex.X r ⟶ F.cubeFaceOne.cubeComplex.X s :=
@@ -261,8 +279,8 @@ private lemma faceZeroπ_faceZeroι_add_faceOneπ_faceOneι {s r : ℤ} (h : s +
 
 /-! ### The differential on the two faces -/
 
-/-- On the `0`-face, the cube differential is the differential of the `0`-face followed by the
-edges in the direction of `⊥`. -/
+/-- On the $`0`-face, the cube differential is the differential of the $`0`-face followed by the
+edges in the direction of $`\bot`. -/
 @[reassoc]
 private lemma faceZeroι_d (r : ℤ) :
     F.faceZeroι r ≫ F.cubeComplex.d r (r + 1) =
@@ -284,7 +302,7 @@ private lemma faceZeroι_d (r : ℤ) :
     exact F.map_homOfLE_comp_cubeComplexι_congr
       (by rw [coe_optionComplEquivComplMapCoeWithBot_some]; exact (map_insert _ _ _).symm) _ _
 
-/-- On the `1`-face, the cube differential is the negative of the differential of the `1`-face. -/
+/-- On the $`1`-face, the cube differential is the negative of the differential of the $`1`-face. -/
 @[reassoc]
 private lemma faceOneι_d {s r s' r' : ℤ} (h : s + 1 = r) (hs : s + 1 = s') (hr : r + 1 = r') :
     F.faceOneι s r h ≫ F.cubeComplex.d r r' =
@@ -308,8 +326,8 @@ private lemma faceOneι_d {s r s' r' : ℤ} (h : s + 1 = r) (hs : s + 1 = s') (h
 
 /-! ### The mapping cone -/
 
-/-- The degreewise split short exact sequence formed by the `1`-face shifted down by one, the cube
-complex, and the `0`-face. -/
+/-- The degreewise split short exact sequence formed by the $`1`-face shifted down by one, the cube
+complex, and the $`0`-face. -/
 private abbrev faceShortComplex : ShortComplex (CochainComplex C ℤ) where
   X₁ := F.cubeFaceOne.cubeComplex⟦(-1 : ℤ)⟧
   X₂ := F.cubeComplex
@@ -331,7 +349,7 @@ private abbrev faceShortComplex : ShortComplex (CochainComplex C ℤ) where
     ext p : 1
     exact F.faceOneι_faceZeroπ (by omega)
 
-/-- The splitting of `faceShortComplex` in each degree given by the two faces. -/
+/-- The splitting of {name}`faceShortComplex` in each degree given by the two faces. -/
 private def faceSplitting (n : ℤ) :
     (F.faceShortComplex.map (HomologicalComplex.eval C _ n)).Splitting where
   r := F.faceOneπ (n + -1) n (by omega)
@@ -360,7 +378,7 @@ private lemma faceOneι_faceOneπ_of_eq {s s' r : ℤ} (h : s + 1 = r) (h' : s' 
   obtain rfl : s = s' := by omega
   simp
 
-/-- The connecting map of `faceShortComplex` is the face map, up to cancelling the shifts. -/
+/-- The connecting map of {name}`faceShortComplex` is the face map, up to cancelling the shifts. -/
 private lemma homOfDegreewiseSplit_faceSplitting :
     homOfDegreewiseSplit _ F.faceSplitting = NatTrans.cubeComplexMap F.cubeFaceMap ≫
       (shiftFunctorCompIsoId (CochainComplex C ℤ) (-1 : ℤ) 1 (by omega)).inv.app _ := by
@@ -371,7 +389,7 @@ private lemma homOfDegreewiseSplit_faceSplitting :
     shiftFunctorAdd'_hom_app_f']
 
 /-- The mapping cone of the face map is the mapping cone of the connecting map of
-`faceShortComplex`. -/
+{name}`faceShortComplex`. -/
 private def mappingConeIsoHomOfDegreewiseSplit :
     mappingCone (NatTrans.cubeComplexMap F.cubeFaceMap) ≅
       mappingCone (homOfDegreewiseSplit _ F.faceSplitting) :=
@@ -379,18 +397,19 @@ private def mappingConeIsoHomOfDegreewiseSplit :
     ((shiftFunctorCompIsoId (CochainComplex C ℤ) (-1 : ℤ) 1 (by omega)).symm.app _)
     (by rw [F.homOfDegreewiseSplit_faceSplitting]; exact (Category.id_comp _).symm)
 
-/-- **The cube complex is a mapping cone.** For a cube `F` indexed by `WithBot ι`, the mapping
-cone of the cochain map from the totalization of the `0`-face to that of the `1`-face induced by
-the edges in the direction of `⊥` is isomorphic to the cube complex of `F` shifted by one. A
-vertex of the `0`-face is sent to the same vertex of `F`
-(`Functor.inl_v_cubeComplexMappingConeIso_hom_f`), and a vertex of the `1`-face to the negative
-of the same vertex of `F` (`Functor.inr_f_cubeComplexMappingConeIso_hom_f`). -/
+/-- *The cube complex is a mapping cone.* For a cube {lean}`F` indexed by {lean}`WithBot ι`, the
+mapping cone of the cochain map from the totalization of the $`0`-face to that of the $`1`-face
+induced by the edges in the direction of $`\bot` is isomorphic to the cube complex of {lean}`F`
+shifted by one. A vertex of the $`0`-face is sent to the same vertex of {lean}`F`
+({forward}`Functor.inl_v_cubeComplexMappingConeIso_hom_f`), and a vertex of the $`1`-face to the
+negative of the same vertex of {lean}`F` ({forward}`Functor.inr_f_cubeComplexMappingConeIso_hom_f`).
+-/
 def cubeComplexMappingConeIso :
     mappingCone (NatTrans.cubeComplexMap F.cubeFaceMap) ≅ F.cubeComplex⟦(1 : ℤ)⟧ :=
   F.mappingConeIsoHomOfDegreewiseSplit ≪≫ mappingConeHomOfDegreewiseSplitIso _ F.faceSplitting
 
-/-- The isomorphism `Functor.cubeComplexMappingConeIso` sends a vertex of the `0`-face, placed in
-the mapping cone by `mappingCone.inl`, to the same vertex of the cube complex. -/
+/-- The isomorphism {name}`Functor.cubeComplexMappingConeIso` sends a vertex of the $`0`-face,
+placed in the mapping cone by {name}`mappingCone.inl`, to the same vertex of the cube complex. -/
 @[reassoc (attr := simp)]
 lemma inl_v_cubeComplexMappingConeIso_hom_f (p : ℤ) (S : {S : Finset ι // (#S : ℤ) = p + 1}) :
     F.cubeFaceZero.cubeComplexι S ≫
@@ -400,8 +419,9 @@ lemma inl_v_cubeComplexMappingConeIso_hom_f (p : ℤ) (S : {S : Finset ι // (#S
   simp [cubeComplexMappingConeIso, mappingConeIsoHomOfDegreewiseSplit, mappingCone.map,
     mappingConeHomOfDegreewiseSplitXIso, faceSplitting, shiftFunctorCompIsoId]
 
-/-- The isomorphism `Functor.cubeComplexMappingConeIso` sends a vertex of the `1`-face, placed in
-the mapping cone by `mappingCone.inr`, to the negative of the same vertex of the cube complex. -/
+/-- The isomorphism {name}`Functor.cubeComplexMappingConeIso` sends a vertex of the $`1`-face,
+placed in the mapping cone by {name}`mappingCone.inr`, to the negative of the same vertex of the
+cube complex. -/
 @[reassoc (attr := simp)]
 lemma inr_f_cubeComplexMappingConeIso_hom_f (p : ℤ) (S : {S : Finset ι // (#S : ℤ) = p}) :
     F.cubeFaceOne.cubeComplexι S ≫
@@ -412,9 +432,9 @@ lemma inr_f_cubeComplexMappingConeIso_hom_f (p : ℤ) (S : {S : Finset ι // (#S
     mappingConeHomOfDegreewiseSplitXIso, faceSplitting, shiftFunctorCompIsoId,
     shiftFunctorZero_inv_app_f, shiftFunctorAdd'_hom_app_f']
 
-/-- The inverse of `Functor.cubeComplexMappingConeIso` sends a vertex of the cube complex not
-containing `⊥` to the same vertex of the `0`-face, placed in the mapping cone by
-`mappingCone.inl`. -/
+/-- The inverse of {name}`Functor.cubeComplexMappingConeIso` sends a vertex of the cube complex not
+containing $`\bot` to the same vertex of the $`0`-face, placed in the mapping cone by
+{name}`mappingCone.inl`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexι_cubeComplexMappingConeIso_inv_f (p : ℤ)
     (S : {S : Finset ι // (#S : ℤ) = p + 1}) :
@@ -426,9 +446,9 @@ lemma cubeComplexι_cubeComplexMappingConeIso_inv_f (p : ℤ)
     mappingConeHomOfDegreewiseSplitXIso, faceSplitting, shiftFunctorCompIsoId,
     shiftFunctorZero_hom_app_f, shiftFunctorAdd'_inv_app_f']
 
-/-- The inverse of `Functor.cubeComplexMappingConeIso` sends a vertex `WithBot.insertBot S` of the
-cube complex to the negative of the vertex `S` of the `1`-face, placed in the mapping cone by
-`mappingCone.inr`. -/
+/-- The inverse of {name}`Functor.cubeComplexMappingConeIso` sends a vertex
+{forward_lean}`WithBot.insertBot S` of the cube complex to the negative of the vertex {lean}`S` of
+the $`1`-face, placed in the mapping cone by {name}`mappingCone.inr`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexι_insertBot_cubeComplexMappingConeIso_inv_f (p : ℤ)
     (S : {S : Finset ι // (#S : ℤ) = p}) :
@@ -451,23 +471,23 @@ section FinFaces
 
 variable {n : ℕ} (F : Finset (Fin (n + 1)) ⥤ C) (c : Fin (n + 1))
 
-/-- The `0`-face of a cube indexed by `Fin (n + 1)` in the direction of the index `c`: the
-restriction to the vertices not containing `c`, as a cube indexed by `Fin n` through
-`c.succAbove`. -/
+/-- The $`0`-face of a cube indexed by {lean}`Fin (n + 1)` in the direction of the index {lean}`c`:
+the restriction to the vertices not containing {lean}`c`, as a cube indexed by {lean}`Fin n` through
+{lean}`c.succAbove`. -/
 abbrev cubeFaceZeroAt : Finset (Fin n) ⥤ C :=
   -- `Monotone.functor` reads the function off the type of its proof, so `show` states it.
   (show Monotone (Finset.map c.succAboveEmb) from fun _ _ ↦ map_subset_map.2).functor ⋙ F
 
-/-- The `1`-face of a cube indexed by `Fin (n + 1)` in the direction of the index `c`: the
-restriction to the vertices containing `c`, as a cube indexed by `Fin n` through
-`c.succAbove`. -/
+/-- The $`1`-face of a cube indexed by {lean}`Fin (n + 1)` in the direction of the index {lean}`c`:
+the restriction to the vertices containing {lean}`c`, as a cube indexed by {lean}`Fin n` through
+{lean}`c.succAbove`. -/
 abbrev cubeFaceOneAt : Finset (Fin n) ⥤ C :=
   -- `Monotone.functor` reads the function off the type of its proof, so `show` states it.
   (show Monotone fun S : Finset (Fin n) ↦ insert c (S.map c.succAboveEmb) from
     fun _ _ h ↦ insert_subset_insert c (map_subset_map.2 h)).functor ⋙ F
 
-/-- The edge maps of a cube indexed by `Fin (n + 1)` in the direction of the index `c`, as a map
-of cubes from the `0`-face to the `1`-face. -/
+/-- The edge maps of a cube indexed by {lean}`Fin (n + 1)` in the direction of the index {lean}`c`,
+as a map of cubes from the $`0`-face to the $`1`-face. -/
 def cubeFaceMapAt : F.cubeFaceZeroAt c ⟶ F.cubeFaceOneAt c where
   app S := F.map (homOfLE (subset_insert c (S.map c.succAboveEmb)))
   naturality _ _ _ := by
@@ -475,18 +495,18 @@ def cubeFaceMapAt : F.cubeFaceZeroAt c ⟶ F.cubeFaceOneAt c where
     -- Morphisms in the preorder category of subsets are proofs of inclusion.
     rfl
 
-/-- The component of `Functor.cubeFaceMapAt F c` at a vertex `S` is the edge map of `F` from the
-image of `S` to the image of `S` with `c` inserted. -/
+/-- The component of {lean}`Functor.cubeFaceMapAt F c` at a vertex {lean}`S` is the edge map of
+{lean}`F` from the image of {lean}`S` to the image of {lean}`S` with {lean}`c` inserted. -/
 @[simp]
 lemma cubeFaceMapAt_app (S : Finset (Fin n)) :
     (F.cubeFaceMapAt c).app S = F.map (homOfLE (subset_insert c (S.map c.succAboveEmb))) :=
   (rfl)
 
-/-- `Fin (n + 1)` reordered so that `c` comes first, as `WithBot (Fin n)`. -/
+/-- {lean}`Fin (n + 1)` reordered so that {lean}`c` comes first, as {lean}`WithBot (Fin n)`. -/
 private def frontEquiv : Fin (n + 1) ≃ WithBot (Fin n) :=
   finSuccEquiv' c
 
-/-- The cube `F` with the index `c` moved to the front. -/
+/-- The cube {lean}`F` with the index {lean}`c` moved to the front. -/
 private abbrev cubeFront : Finset (WithBot (Fin n)) ⥤ C :=
   -- `Monotone.functor` reads the function off the type of its proof, so `show` states it.
   (show Monotone (Finset.map (frontEquiv c).symm.toEmbedding) from
@@ -515,7 +535,7 @@ private lemma insertBot_map_frontEquiv_symm (S : Finset (Fin n)) :
   rw [WithBot.insertBot_eq_insert, map_insert, map_coeWithBot_map_frontEquiv_symm]
   simp [hc]
 
-/-- Moving `c` to the front is compatible with the edge maps. -/
+/-- Moving {lean}`c` to the front is compatible with the edge maps. -/
 private lemma isCubeReindexCompatible_cubeFront :
     IsCubeReindexCompatible F (F.cubeFront c) (frontEquiv c)
       fun S ↦ eqToIso (congrArg F.obj (map_map_frontEquiv_symm c S)) :=
@@ -523,7 +543,7 @@ private lemma isCubeReindexCompatible_cubeFront :
     F.map_comp_eqToHom_of_isThin _ _ (map_map_frontEquiv_symm c S)
       (map_map_frontEquiv_symm c (insert a S))
 
-/-- The `0`-face of `F` moved to the front is the `0`-face of `F` at `c`. -/
+/-- The $`0`-face of {lean}`F` moved to the front is the $`0`-face of {lean}`F` at {lean}`c`. -/
 private def cubeFrontFaceZeroIso : (F.cubeFront c).cubeFaceZero ≅ F.cubeFaceZeroAt c :=
   NatIso.ofComponents
     (fun S ↦ eqToIso (congrArg F.obj (map_coeWithBot_map_frontEquiv_symm c S)))
@@ -531,7 +551,7 @@ private def cubeFrontFaceZeroIso : (F.cubeFront c).cubeFaceZero ≅ F.cubeFaceZe
       simpa using F.map_comp_eqToHom_of_isThin _ _ (map_coeWithBot_map_frontEquiv_symm c S)
         (map_coeWithBot_map_frontEquiv_symm c T)
 
-/-- The `1`-face of `F` moved to the front is the `1`-face of `F` at `c`. -/
+/-- The $`1`-face of {lean}`F` moved to the front is the $`1`-face of {lean}`F` at {lean}`c`. -/
 private def cubeFrontFaceOneIso : (F.cubeFront c).cubeFaceOne ≅ F.cubeFaceOneAt c :=
   NatIso.ofComponents (fun S ↦ eqToIso (congrArg F.obj (insertBot_map_frontEquiv_symm c S)))
     fun {S T} _ ↦ by
@@ -550,15 +570,16 @@ private lemma cubeFrontFaceZeroIso_inv_comp_cubeFaceMap :
 variable [Preadditive C] [HasFiniteBiproducts C]
 
 
-/-- **The cube complex is a mapping cone, in the direction of any index.** For a cube `F`
-indexed by `Fin (n + 1)` and an index `c`, the mapping cone of the cochain map from the
-totalization of the `0`-face at `c` to that of the `1`-face at `c` induced by the edges in the
-direction of `c` is isomorphic to the cube complex of `F` shifted by one. A vertex of the
-`0`-face is sent to the same vertex of `F`
-(`Functor.inl_v_cubeComplexMappingConeIsoAt_hom_f`), and a vertex `S` of the `1`-face to the
-same vertex of `F` with the sign `-(-1) ^ #{a ∈ S | a.castSucc < c}`
-(`Functor.inr_f_cubeComplexMappingConeIsoAt_hom_f`), which accounts for the indices of `S`
-preceding `c`. -/
+/-- *The cube complex is a mapping cone, in the direction of any index.* For a cube {lean}`F`
+indexed by {lean}`Fin (n + 1)` and an index {lean}`c`, the mapping cone of the cochain map from the
+totalization of the $`0`-face at {lean}`c` to that of the $`1`-face at {lean}`c` induced by the
+edges in the direction of {lean}`c` is isomorphic to the cube complex of {lean}`F` shifted by one. A
+vertex of the $`0`-face is sent to the same vertex of {lean}`F`
+({forward}`Functor.inl_v_cubeComplexMappingConeIsoAt_hom_f`), and a vertex $`S` of the $`1`-face to
+the same vertex of {lean}`F` with the sign
+$`-(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`
+({forward}`Functor.inr_f_cubeComplexMappingConeIsoAt_hom_f`), which accounts for the indices of $`S`
+preceding {lean}`c`. -/
 def cubeComplexMappingConeIsoAt :
     mappingCone (NatTrans.cubeComplexMap (F.cubeFaceMapAt c)) ≅ F.cubeComplex⟦(1 : ℤ)⟧ :=
   mappingCone.mapIso (φ₂ := NatTrans.cubeComplexMap (F.cubeFront c).cubeFaceMap)
@@ -583,8 +604,8 @@ private lemma insert_map_succAboveEmb_map_frontEquiv (S : Finset (Fin n)) :
   rw [← insertBot_map_frontEquiv_symm, map_map]
   simp
 
-/-- The vertices of `F` read in the cube with `c` moved to the front have no inversions when
-they avoid `c`. -/
+/-- The vertices of $`F` read in the cube with {lean}`c` moved to the front have no inversions when
+they avoid {lean}`c`. -/
 private lemma inversions_map_succAboveEmb (S : Finset (Fin n)) :
     (S.map c.succAboveEmb).inversions (frontEquiv c) = ∅ := by
   ext ⟨x, y⟩
@@ -594,8 +615,8 @@ private lemma inversions_map_succAboveEmb (S : Finset (Fin n)) :
   rw [ha, ha, WithBot.coe_lt_coe, not_lt]
   exact ((Fin.strictMono_succAbove c).lt_iff_lt.1 hab).le
 
-/-- Moving `c` to the front of a vertex containing `c` reverses the order of `c` and the
-elements of the vertex preceding it. -/
+/-- Moving {lean}`c` to the front of a vertex containing {lean}`c` reverses the order of {lean}`c`
+and the elements of the vertex preceding it. -/
 private lemma card_inversions_insert_map_succAboveEmb (S : Finset (Fin n)) :
     #((insert c (S.map c.succAboveEmb)).inversions (frontEquiv c)) =
       #{a ∈ S | a.castSucc < c} := by
@@ -605,8 +626,8 @@ private lemma card_inversions_insert_map_succAboveEmb (S : Finset (Fin n)) :
     card_empty, zero_add, hc]
   simp [filter_map, Function.comp_def, ha]
 
-/-- The inverse of the reindexing isomorphism moving `c` to the front, on a vertex `U` given as
-the image of a vertex `S` of `F`. -/
+/-- The inverse of the reindexing isomorphism moving {lean}`c` to the front, on a vertex {lean}`U`
+given as the image of a vertex {lean}`S` of {lean}`F`. -/
 private lemma cubeComplexι_cubeComplexReindexIso_frontEquiv_inv_f {r : ℤ}
     (U : Finset (WithBot (Fin n))) (S : Finset (Fin (n + 1)))
     (h : S.map (frontEquiv c).toEmbedding = U) (hU : (#U : ℤ) = r) :
@@ -620,9 +641,9 @@ private lemma cubeComplexι_cubeComplexReindexIso_frontEquiv_inv_f {r : ℤ}
   exact F.ι_cubeComplexReindexIso_inv_f (frontEquiv c) _ (F.isCubeReindexCompatible_cubeFront c)
     ⟨S, by rw [← hU, card_map]⟩
 
-/-- The isomorphism `Functor.cubeComplexMappingConeIsoAt` sends a vertex `S` of the `0`-face,
-placed in the mapping cone by `mappingCone.inl`, to the vertex `S.map c.succAboveEmb` of the
-cube complex. -/
+/-- The isomorphism {name}`Functor.cubeComplexMappingConeIsoAt` sends a vertex {lean}`S` of the
+$`0`-face, placed in the mapping cone by {name}`mappingCone.inl`, to the vertex
+{lean}`S.val.map c.succAboveEmb` of the cube complex. -/
 @[reassoc (attr := simp)]
 lemma inl_v_cubeComplexMappingConeIsoAt_hom_f (p : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = p + 1}) :
@@ -639,9 +660,10 @@ lemma inl_v_cubeComplexMappingConeIsoAt_hom_f (p : ℤ)
       (map_succAboveEmb_map_frontEquiv c S.val), inversions_map_succAboveEmb]
   simp [cubeFrontFaceZeroIso]
 
-/-- The isomorphism `Functor.cubeComplexMappingConeIsoAt` sends a vertex `S` of the `1`-face,
-placed in the mapping cone by `mappingCone.inr`, to the vertex `insert c (S.map c.succAboveEmb)`
-of the cube complex, with the sign `-(-1) ^ #{a ∈ S | a.castSucc < c}`. -/
+/-- The isomorphism {name}`Functor.cubeComplexMappingConeIsoAt` sends a vertex {lean}`S` of the
+$`1`-face, placed in the mapping cone by {name}`mappingCone.inr`, to the vertex
+{lean}`insert c (S.val.map c.succAboveEmb)` of the cube complex, with the sign
+$`-(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`. -/
 @[reassoc (attr := simp)]
 lemma inr_f_cubeComplexMappingConeIsoAt_hom_f (p : ℤ) (S : {S : Finset (Fin n) // (#S : ℤ) = p}) :
     (F.cubeFaceOneAt c).cubeComplexι S ≫
@@ -660,9 +682,9 @@ lemma inr_f_cubeComplexMappingConeIsoAt_hom_f (p : ℤ) (S : {S : Finset (Fin n)
       (insert_map_succAboveEmb_map_frontEquiv c S.val), card_inversions_insert_map_succAboveEmb]
   simp [cubeFrontFaceOneIso]
 
-/-- The inverse of `Functor.cubeComplexMappingConeIsoAt` sends a vertex of the cube complex not
-containing `c` to the corresponding vertex of the `0`-face, placed in the mapping cone by
-`mappingCone.inl`. -/
+/-- The inverse of {name}`Functor.cubeComplexMappingConeIsoAt` sends a vertex of the cube complex
+not containing {lean}`c` to the corresponding vertex of the $`0`-face, placed in the mapping cone by
+{name}`mappingCone.inl`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexι_cubeComplexMappingConeIsoAt_inv_f (p : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = p + 1}) :
@@ -673,9 +695,10 @@ lemma cubeComplexι_cubeComplexMappingConeIsoAt_inv_f (p : ℤ)
   rw [← F.inl_v_cubeComplexMappingConeIsoAt_hom_f_assoc c p S, ← HomologicalComplex.comp_f,
     Iso.hom_inv_id, HomologicalComplex.id_f, Category.comp_id]
 
-/-- The inverse of `Functor.cubeComplexMappingConeIsoAt` sends a vertex `insert c S` of the cube
-complex to the vertex `S` of the `1`-face, placed in the mapping cone by `mappingCone.inr`, with
-the sign `-(-1) ^ #{a ∈ S | a.castSucc < c}`. -/
+/-- The inverse of {name}`Functor.cubeComplexMappingConeIsoAt` sends a vertex
+$`\operatorname{insert}(c, S)` of the cube complex to the vertex {lean}`S` of the $`1`-face, placed
+in the mapping cone by {name}`mappingCone.inr`, with the sign
+$`-(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexι_insert_cubeComplexMappingConeIsoAt_inv_f (p : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = p}) :

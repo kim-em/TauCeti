@@ -10,48 +10,54 @@ import Mathlib.Data.Int.Init
 import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.Order.Directed
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing filtered complexes on their graded pieces
 
-Let `M` and `N` be `R`-modules with square-zero differentials `dM` and `dN`, and let `f : M → N`
-commute with them. We say that the relative cycles of `f` are relative boundaries when every pair
-`(u, w)` with `dM u = 0` and `f u = dN w` is of the form `(dM u', f u' + dN w')`: for a degree-zero
-map of differential graded modules this is the acyclicity of the mapping cone of `f`, written on
-elements, so it says that `f` is a quasi-isomorphism (compare
-`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`). The same statement, with `u` and `u'` in
-a submodule `M₁` and `w` and `w'` in a submodule `N₁`, says that `f` is a quasi-isomorphism from
-`M₁` to `N₁` when these are subcomplexes with `f(M₁) ⊆ N₁`; and with the equations only required
-modulo submodules `M₀ ≤ M₁` and `N₀ ≤ N₁`, that `f` is a quasi-isomorphism from `M₁ / M₀` to
-`N₁ / N₀`.
+Let $`M` and $`N` be $`R`-modules with square-zero differentials $`\operatorname{dM}` and
+$`\operatorname{dN}`, and let $`f : M \to N` commute with them. We say that the relative cycles of
+$`f` are relative boundaries when every pair $`(u, w)` with $`\operatorname{dM}(u) = 0` and
+$`f(u) = \operatorname{dN}(w)` is of the form
+$`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))`: for a degree-zero map of differential
+graded modules this is the acyclicity of the mapping cone of $`f`, written on elements, so it says
+that $`f` is a quasi-isomorphism (compare
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso")}`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`).
+The same statement, with $`u` and $`u'` in a submodule $`M_1` and $`w` and $`w'` in a submodule
+$`N_1`, says that $`f` is a quasi-isomorphism from $`M_1` to $`N_1` when these are subcomplexes with
+$`f(M_1) \subseteq N_1`; and with the equations only required modulo submodules $`M_0 \le M_1` and
+$`N_0 \le N_1`, that $`f` is a quasi-isomorphism from $`M_1 / M_0` to $`N_1 / N_0`.
 
-This file proves the **comparison theorem for filtered complexes** in this element form. For one
-step (`TauCeti.exists_differential_eq_and_add_eq_of_le`): if the relative cycles of `f` from `M₀`
-to `N₀` are relative boundaries there, and so are those from `M₁` to `N₁` modulo `M₀` and `N₀`,
-then the relative cycles of `f` from `M₁` to `N₁` are relative boundaries there. This is the five
-lemma for the short exact sequences `0 → M₀ → M₁ → M₁ / M₀ → 0` and `0 → N₀ → N₁ → N₁ / N₀ → 0`,
-written as a chase on elements so that no quotient complex is formed. Iterating along increasing
-filtrations `F` of `M` and `G` of `N` indexed by `ℤ`, starting from a stage `q₀`, gives the same
-conclusion at every later stage (`TauCeti.exists_differential_eq_and_add_eq_of_monotone`), and
-when both filtrations are exhaustive, for `f` itself
-(`TauCeti.exists_differential_eq_and_add_eq_of_iSup_eq_top`): a map of filtered complexes that is
-a quasi-isomorphism on the graded pieces, between filtrations that are exhaustive and start with a
-stage on which it is a quasi-isomorphism, is a quasi-isomorphism.
+This file proves the *comparison theorem for filtered complexes* in this element form. For one step
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_le`): if the relative cycles of $`f` from
+$`M_0` to $`N_0` are relative boundaries there, and so are those from $`M_1` to $`N_1` modulo $`M_0`
+and $`N_0`, then the relative cycles of $`f` from $`M_1` to $`N_1` are relative boundaries there.
+This is the five lemma for the short exact sequences $`0 \to M_0 \to M_1 \to M_1 / M_0 \to 0` and
+$`0 \to N_0 \to N_1 \to N_1 / N_0 \to 0`, written as a chase on elements so that no quotient complex
+is formed. Iterating along increasing filtrations $`F` of $`M` and $`G` of $`N` indexed by
+$`\mathbb{Z}`, starting from a stage $`q_0`, gives the same conclusion at every later stage
+({forward}`TauCeti.exists_differential_eq_and_add_eq_of_monotone`), and when both filtrations are
+exhaustive, for $`f` itself ({forward}`TauCeti.exists_differential_eq_and_add_eq_of_iSup_eq_top`): a
+map of filtered complexes that is a quasi-isomorphism on the graded pieces, between filtrations that
+are exhaustive and start with a stage on which it is a quasi-isomorphism, is a quasi-isomorphism.
 
-The same chase runs modulo a base stage (`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_le`
-and its iterates): a map that is a quasi-isomorphism on the graded pieces above the stage `q₀` is
-a quasi-isomorphism from `M / F q₀` to `N / G q₀`
-(`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top`), with nothing asked on the
-stage `q₀` itself. This is the comparison of the relative complexes of a pair.
+The same chase runs modulo a base stage
+({forward}`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_le` and its iterates): a map that
+is a quasi-isomorphism on the graded pieces above the stage $`q_0` is a quasi-isomorphism from
+$`M / F q_0` to $`N / G q_0`
+({forward}`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top`), with nothing asked
+on the stage $`q_0` itself. This is the comparison of the relative complexes of a pair.
 
 Such a map also identifies the images of the stages in homology
-(`TauCeti.exists_sub_differential_mem_iff`). If `f` carries `M₁` into `N₁`, is surjective in
-homology from `M₁` to `N₁` and injective in homology from `M` to `N`, as a quasi-isomorphism both
-on the stage and globally is, then a cycle `u` of `M` is homologous to an element of `M₁` exactly
-when `f u` is homologous to an element of `N₁`: the class of `u` comes from `M₁` exactly when the
-class of `f u` comes from `N₁`.
+({forward}`TauCeti.exists_sub_differential_mem_iff`). If $`f` carries $`M_1` into $`N_1`, is
+surjective in homology from $`M_1` to $`N_1` and injective in homology from $`M` to $`N`, as a
+quasi-isomorphism both on the stage and globally is, then a cycle $`u` of $`M` is homologous to an
+element of $`M_1` exactly when $`f(u)` is homologous to an element of $`N_1`: the class of $`u`
+comes from $`M_1` exactly when the class of $`f(u)` comes from $`N_1`.
 
-No grading is used, and the submodules need not be stable under the differentials, nor need `f`
+No grading is used, and the submodules need not be stable under the differentials, nor need $`f`
 preserve the filtrations: the hypotheses are statements about elements. This is the form in which
 the comparison maps of Brown's twisted tensor products, filtered by the cells of a CW complex on
 one side and by the preimages of its skeleta on the other, are shown to be quasi-isomorphisms one
@@ -59,23 +65,23 @@ skeleton at a time, as in the Serre spectral sequence.
 
 ## Main results
 
-* `TauCeti.exists_differential_eq_and_add_eq_of_le`: one step of the comparison.
-* `TauCeti.exists_differential_eq_and_add_eq_of_monotone`: the comparison at every stage of two
-  increasing filtrations.
-* `TauCeti.exists_differential_eq_and_add_eq_of_iSup_eq_top`: the comparison for exhaustive
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_le`: one step of the comparison.
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_monotone`: the comparison at every stage of
+  two increasing filtrations.
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_iSup_eq_top`: the comparison for exhaustive
   filtrations.
-* `TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_le`,
-  `TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_monotone`,
-  `TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top`: the same, modulo a base
-  stage.
-* `TauCeti.exists_sub_differential_mem_iff`: a map injective in homology and surjective in
+* {forward}`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_le`,
+  {forward}`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_monotone`,
+  {forward}`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top`: the same, modulo a
+  base stage.
+* {forward}`TauCeti.exists_sub_differential_mem_iff`: a map injective in homology and surjective in
   homology on a stage detects the classes coming from that stage.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 5.5.11 (the comparison theorem for filtered complexes).
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -85,14 +91,17 @@ namespace TauCeti
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N} {f : M →ₗ[R] N}
 
-/-- **One step of the comparison of filtered complexes, relative to a base.** Let `f : M → N`
-commute with the square-zero differentials `dM` and `dN`, and let `Mb ≤ M₀ ≤ M₁` and
-`Nb ≤ N₀ ≤ N₁` be submodules. Suppose that every relative cycle of `f` from `M₀` to `N₀` modulo
-`Mb` and `Nb` is a relative boundary there, and that every relative cycle of `f` from `M₁` to `N₁`
-modulo `M₀` and `N₀` is a relative boundary there. Then every relative cycle `(u, w)` of `f` from
-`M₁` to `N₁` modulo `Mb` and `Nb`, with `dM u ∈ Mb` and `f u - dN w ∈ Nb`, is a relative boundary
-`(dM u', f u' + dN w')` there, with `u' ∈ M₁` and `w' ∈ N₁`. For `Mb = ⊥` and `Nb = ⊥` this is
-`TauCeti.exists_differential_eq_and_add_eq_of_le`. -/
+/-- *One step of the comparison of filtered complexes, relative to a base.* Let $`f : M \to N`
+commute with the square-zero differentials {lean}`dM` and {lean}`dN`, and let {lean}`Mb ≤ M₀`,
+{lean}`M₀ ≤ M₁` and {lean}`Nb ≤ N₀`, {lean}`N₀ ≤ N₁` be submodules. Suppose that every relative
+cycle of {lean}`f` from {lean}`M₀` to {lean}`N₀` modulo {lean}`Mb` and {lean}`Nb` is a relative
+boundary there, and that every relative cycle of {lean}`f` from {lean}`M₁` to {lean}`N₁` modulo
+{lean}`M₀` and {lean}`N₀` is a relative boundary there. Then every relative cycle $`(u, w)` of
+{lean}`f` from {lean}`M₁` to {lean}`N₁` modulo {lean}`Mb` and {lean}`Nb`, with {lean}`dM u ∈ Mb` and
+{lean}`f u - dN w ∈ Nb`, is a relative boundary
+$`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))` there, with $`u' \in M_1` and
+$`w' \in N_1`. For {lean}`Mb = ⊥` and {lean}`Nb = ⊥` this is
+{forward}`TauCeti.exists_differential_eq_and_add_eq_of_le`. -/
 theorem exists_differential_sub_mem_and_add_sub_mem_of_le (hf : ∀ x, f (dM x) = dN (f x))
     (hdM : ∀ x, dM (dM x) = 0) (hdN : ∀ x, dN (dN x) = 0) {Mb M₀ M₁ : Submodule R M}
     {Nb N₀ N₁ : Submodule R N} (hMb : Mb ≤ M₀) (hNb : Nb ≤ N₀) (hM : M₀ ≤ M₁) (hN : N₀ ≤ N₁)
@@ -120,12 +129,14 @@ theorem exists_differential_sub_mem_and_add_sub_mem_of_le (hf : ∀ x, f (dM x) 
     rw [map_sub, map_sub]
     abel
 
-/-- **One step of the comparison of filtered complexes.** Let `f : M → N` commute with the
-square-zero differentials `dM` and `dN`, and let `M₀ ≤ M₁` and `N₀ ≤ N₁` be submodules. Suppose
-that every relative cycle of `f` from `M₀` to `N₀` is a relative boundary there, and that every
-relative cycle of `f` from `M₁` to `N₁` modulo `M₀` and `N₀` is a relative boundary there. Then
-every relative cycle `(u, w)` of `f` from `M₁` to `N₁`, with `dM u = 0` and `f u = dN w`, is a
-relative boundary `(dM u', f u' + dN w')` with `u' ∈ M₁` and `w' ∈ N₁`. -/
+/-- *One step of the comparison of filtered complexes.* Let $`f : M \to N` commute with the
+square-zero differentials {lean}`dM` and {lean}`dN`, and let $`M_0 \le M_1` and $`N_0 \le N_1` be
+submodules. Suppose that every relative cycle of {lean}`f` from {lean}`M₀` to {lean}`N₀` is a
+relative boundary there, and that every relative cycle of {lean}`f` from {lean}`M₁` to {lean}`N₁`
+modulo {lean}`M₀` and {lean}`N₀` is a relative boundary there. Then every relative cycle $`(u, w)`
+of {lean}`f` from {lean}`M₁` to {lean}`N₁`, with {lean}`dM u = 0` and {lean}`f u = dN w`, is a
+relative boundary $`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))` with $`u' \in M_1` and
+$`w' \in N_1`. -/
 theorem exists_differential_eq_and_add_eq_of_le (hf : ∀ x, f (dM x) = dN (f x))
     (hdM : ∀ x, dM (dM x) = 0) (hdN : ∀ x, dN (dN x) = 0) {M₀ M₁ : Submodule R M}
     {N₀ N₁ : Submodule R N} (hM : M₀ ≤ M₁) (hN : N₀ ≤ N₁)
@@ -145,12 +156,14 @@ theorem exists_differential_eq_and_add_eq_of_le (hf : ∀ x, f (dM x) = dN (f x)
     h₁ hu hw (by simp [hdu]) (by simp [huw])
   exact ⟨u', hu', w', hw', by simpa [sub_eq_zero] using h₁', by simpa [sub_eq_zero] using h₂'⟩
 
-/-- **The comparison of filtered complexes relative to a stage, stage by stage.** Let `f : M → N`
-commute with the square-zero differentials `dM` and `dN`, and let `F` and `G` be increasing
-filtrations of `M` and `N` indexed by `ℤ`. Suppose that for every `q ≥ q₀`, every relative cycle of
-`f` from `F (q + 1)` to `G (q + 1)` modulo `F q` and `G q` is a relative boundary there. Then for
-every `q ≥ q₀`, every relative cycle of `f` from `F q` to `G q` modulo `F q₀` and `G q₀` is a
-relative boundary there. Nothing is asked of `f` on the stage `q₀` itself. -/
+/-- *The comparison of filtered complexes relative to a stage, stage by stage.* Let $`f : M \to N`
+commute with the square-zero differentials {lean}`dM` and {lean}`dN`, and let {lean}`F` and
+{lean}`G` be increasing filtrations of {lean}`M` and {lean}`N` indexed by $`\mathbb{Z}`. Suppose
+that for every $`q \ge q_0`, every relative cycle of {lean}`f` from {lean}`F (q + 1)` to
+{lean}`G (q + 1)` modulo {lean}`F q` and {lean}`G q` is a relative boundary there. Then for every
+$`q \ge q_0`, every relative cycle of {lean}`f` from {lean}`F q` to {lean}`G q` modulo {lean}`F q₀`
+and {lean}`G q₀` is a relative boundary there. Nothing is asked of {lean}`f` on the stage {lean}`q₀`
+itself. -/
 theorem exists_differential_sub_mem_and_add_sub_mem_of_monotone (hf : ∀ x, f (dM x) = dN (f x))
     (hdM : ∀ x, dM (dM x) = 0) (hdN : ∀ x, dN (dN x) = 0) {F : ℤ → Submodule R M}
     {G : ℤ → Submodule R N} (hF : Monotone F) (hG : Monotone G) {q₀ : ℤ}
@@ -169,12 +182,13 @@ theorem exists_differential_sub_mem_and_add_sub_mem_of_monotone (hf : ∀ x, f (
       (hF hq) (hG hq) (hF (Int.le_add_one le_rfl)) (hG (Int.le_add_one le_rfl)) ih (hsucc q hq)
       hu hw hdu huw
 
-/-- **The comparison of filtered complexes, stage by stage.** Let `f : M → N` commute with the
-square-zero differentials `dM` and `dN`, and let `F` and `G` be increasing filtrations of `M` and
-`N` indexed by `ℤ`. Suppose that every relative cycle of `f` from `F q₀` to `G q₀` is a relative
-boundary there, and that for every `q ≥ q₀`, every relative cycle of `f` from `F (q + 1)` to
-`G (q + 1)` modulo `F q` and `G q` is a relative boundary there. Then for every `q ≥ q₀`, every
-relative cycle of `f` from `F q` to `G q` is a relative boundary there. -/
+/-- *The comparison of filtered complexes, stage by stage.* Let $`f : M \to N` commute with the
+square-zero differentials {lean}`dM` and {lean}`dN`, and let {lean}`F` and {lean}`G` be increasing
+filtrations of {lean}`M` and {lean}`N` indexed by $`\mathbb{Z}`. Suppose that every relative cycle
+of {lean}`f` from {lean}`F q₀` to {lean}`G q₀` is a relative boundary there, and that for every
+$`q \ge q_0`, every relative cycle of {lean}`f` from {lean}`F (q + 1)` to {lean}`G (q + 1)` modulo
+{lean}`F q` and {lean}`G q` is a relative boundary there. Then for every $`q \ge q_0`, every
+relative cycle of {lean}`f` from {lean}`F q` to {lean}`G q` is a relative boundary there. -/
 theorem exists_differential_eq_and_add_eq_of_monotone (hf : ∀ x, f (dM x) = dN (f x))
     (hdM : ∀ x, dM (dM x) = 0) (hdN : ∀ x, dN (dN x) = 0) {F : ℤ → Submodule R M}
     {G : ℤ → Submodule R N} (hF : Monotone F) (hG : Monotone G) {q₀ : ℤ}
@@ -190,14 +204,15 @@ theorem exists_differential_eq_and_add_eq_of_monotone (hf : ∀ x, f (dM x) = dN
     (exists_differential_sub_mem_and_add_sub_mem_of_monotone hf hdM hdN hF hG hsucc hq) hu hw hdu
     huw
 
-/-- **The comparison theorem for filtered complexes, relative to a stage.** Let `f : M → N` commute
-with the square-zero differentials `dM` and `dN`, and let `F` and `G` be exhaustive increasing
-filtrations of `M` and `N` indexed by `ℤ`. Suppose that for every `q ≥ q₀`, every relative cycle of
-`f` from `F (q + 1)` to `G (q + 1)` modulo `F q` and `G q` is a relative boundary there. Then every
-relative cycle `(u, w)` of `f` modulo `F q₀` and `G q₀`, with `dM u ∈ F q₀` and
-`f u - dN w ∈ G q₀`, is a relative boundary `(dM u', f u' + dN w')` modulo them: when the
-filtrations are by subcomplexes preserved by `f`, a map that is a quasi-isomorphism on the graded
-pieces above `q₀` is a quasi-isomorphism from `M / F q₀` to `N / G q₀`. -/
+/-- *The comparison theorem for filtered complexes, relative to a stage.* Let $`f : M \to N` commute
+with the square-zero differentials {lean}`dM` and {lean}`dN`, and let {lean}`F` and {lean}`G` be
+exhaustive increasing filtrations of {lean}`M` and {lean}`N` indexed by $`\mathbb{Z}`. Suppose that
+for every $`q \ge q_0`, every relative cycle of {lean}`f` from $`F(q + 1)` to $`G(q + 1)` modulo
+$`F(q)` and $`G(q)` is a relative boundary there. Then every relative cycle $`(u, w)` of {lean}`f`
+modulo {lean}`F q₀` and {lean}`G q₀`, with {lean}`dM u ∈ F q₀` and {lean}`f u - dN w ∈ G q₀`, is a
+relative boundary $`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))` modulo them: when the
+filtrations are by subcomplexes preserved by {lean}`f`, a map that is a quasi-isomorphism on the
+graded pieces above {lean}`q₀` is a quasi-isomorphism from $`M / F q_0` to $`N / G q_0`. -/
 theorem exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top
     (hf : ∀ x, f (dM x) = dN (f x)) (hdM : ∀ x, dM (dM x) = 0) (hdN : ∀ x, dN (dN x) = 0)
     {F : ℤ → Submodule R M} {G : ℤ → Submodule R N} (hF : Monotone F) (hG : Monotone G)
@@ -217,14 +232,16 @@ theorem exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top
     (hG ((le_max_right _ _).trans (le_max_right _ _)) hq₂) hdu huw
   exact ⟨u', w', h⟩
 
-/-- **The comparison theorem for filtered complexes.** Let `f : M → N` commute with the
-square-zero differentials `dM` and `dN`, and let `F` and `G` be exhaustive increasing filtrations of
-`M` and `N` indexed by `ℤ`. Suppose that every relative cycle of `f` from `F q₀` to `G q₀` is a
-relative boundary there, and that for every `q ≥ q₀`, every relative cycle of `f` from `F (q + 1)`
-to `G (q + 1)` modulo `F q` and `G q` is a relative boundary there. Then every relative cycle
-`(u, w)` of `f`, with `dM u = 0` and `f u = dN w`, is a relative boundary `(dM u', f u' + dN w')`:
-when the filtrations are by subcomplexes preserved by `f`, a map that is a quasi-isomorphism on
-the stage `q₀` and on the later graded pieces is a quasi-isomorphism. -/
+/-- *The comparison theorem for filtered complexes.* Let $`f : M \to N` commute with the square-zero
+differentials {lean}`dM` and {lean}`dN`, and let {lean}`F` and {lean}`G` be exhaustive increasing
+filtrations of {lean}`M` and {lean}`N` indexed by $`\mathbb{Z}`. Suppose that every relative cycle
+of {lean}`f` from {lean}`F q₀` to {lean}`G q₀` is a relative boundary there, and that for every
+$`q \ge q_0`, every relative cycle of {lean}`f` from $`F(q + 1)` to $`G(q + 1)` modulo $`F(q)` and
+$`G(q)` is a relative boundary there. Then every relative cycle $`(u, w)` of {lean}`f`, with
+{lean}`dM u = 0` and {lean}`f u = dN w`, is a relative boundary
+$`(\operatorname{dM}(u'), f(u') + \operatorname{dN}(w'))`: when the filtrations are by subcomplexes
+preserved by {lean}`f`, a map that is a quasi-isomorphism on the stage {lean}`q₀` and on the later
+graded pieces is a quasi-isomorphism. -/
 theorem exists_differential_eq_and_add_eq_of_iSup_eq_top (hf : ∀ x, f (dM x) = dN (f x))
     (hdM : ∀ x, dM (dM x) = 0) (hdN : ∀ x, dN (dN x) = 0) {F : ℤ → Submodule R M}
     {G : ℤ → Submodule R N} (hF : Monotone F) (hG : Monotone G) (hFtop : ⨆ q, F q = ⊤)
@@ -244,13 +261,14 @@ theorem exists_differential_eq_and_add_eq_of_iSup_eq_top (hf : ∀ x, f (dM x) =
     (Submodule.mem_top (x := u)) (Submodule.mem_top (x := w)) hdu huw
   exact ⟨u', w', h⟩
 
-/-- **A map injective in homology detects the classes coming from a stage on which it is
-surjective in homology.** Let `f : M → N` commute with the differentials `dM` and `dN`, where `dN`
-squares to zero, and carry the submodule `M₁` into `N₁`. Suppose that every cycle of `N₁` is
-homologous in `N` to the image of a cycle of `M₁`, and that a cycle of `M` whose image is a
-boundary is itself a boundary. Then a cycle `u` of `M` is homologous to an element of `M₁` exactly
-when `f u` is homologous to an element of `N₁`. Both hypotheses hold when `f` is a
-quasi-isomorphism from `M₁` to `N₁` and from `M` to `N`. -/
+/-- *A map injective in homology detects the classes coming from a stage on which it is surjective
+in homology.* Let $`f : M \to N` commute with the differentials {lean}`dM` and {lean}`dN`, where
+{lean}`dN` squares to zero, and carry the submodule {lean}`M₁` into {lean}`N₁`. Suppose that every
+cycle of {lean}`N₁` is homologous in {lean}`N` to the image of a cycle of {lean}`M₁`, and that a
+cycle of {lean}`M` whose image is a boundary is itself a boundary. Then a cycle {lean}`u` of
+{lean}`M` is homologous to an element of {lean}`M₁` exactly when {lean}`f u` is homologous to an
+element of {lean}`N₁`. Both hypotheses hold when {lean}`f` is a quasi-isomorphism from {lean}`M₁` to
+{lean}`N₁` and from {lean}`M` to {lean}`N`. -/
 theorem exists_sub_differential_mem_iff (hf : ∀ x, f (dM x) = dN (f x))
     (hdN : ∀ x, dN (dN x) = 0) {M₁ : Submodule R M} {N₁ : Submodule R N}
     (hMN : ∀ u ∈ M₁, f u ∈ N₁)

@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
 
+set_option doc.verso true
+
 /-!
 # Graded Ext finiteness for quotients
 
-In a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`, finite internal support of
-`Ext(X₁,Y)` and `Ext(X₂,Y)` implies finite internal support of `Ext(X₃,Y)`.
-The long exact Ext sequence also bounds the cohomological support of `X₃` one degree
-after the bound for `X₁`. This makes a finite projective presentation usable for
-graded Euler characteristics.
+In a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0`, finite internal
+support of $`\operatorname{Ext}(X_1,Y)` and $`\operatorname{Ext}(X_2,Y)` implies finite internal
+support of $`\operatorname{Ext}(X_3,Y)`. The long exact Ext sequence also bounds the cohomological
+support of $`X_3` one degree after the bound for $`X_1`. This makes a finite projective presentation
+usable for graded Euler characteristics.
 
 The argument uses the contravariant long exact Ext sequence of Mathlib, via the linear
-maps in `TauCeti.Algebra.Homology.Ext.Basic`.
+maps in {module}`TauCeti.Algebra.Homology.Ext.Basic`.
 -/
 
 public section
@@ -55,9 +58,9 @@ theorem IsGradedExtInternallyFinite.of_shortExact₃' (hS : S.ShortExact)
         (fun j ↦ exact_precompOfLinear₃ k hS ((e ^ j).functor.obj Y) n (n + 1)
           (Nat.one_add n))
 
-/-- If graded Ext from the subobject vanishes from degree `N₁` and from the middle
-object from degree `N₂`, then graded Ext from the quotient vanishes from
-`max (N₁ + 1) N₂`. -/
+/-- If graded Ext from the subobject vanishes from degree {lean}`N₁` and from the middle
+object from degree {lean}`N₂`, then graded Ext from the quotient vanishes from
+{lean}`max (N₁ + 1) N₂`. -/
 theorem IsGradedExtBoundedBy.of_shortExact₃' (hS : S.ShortExact) {N₁ N₂ : ℕ}
     (h₁ : IsGradedExtBoundedBy.{w} e S.X₁ Y N₁)
     (h₂ : IsGradedExtBoundedBy.{w} e S.X₂ Y N₂) :

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.ULift
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Functor
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Unit
 
+set_option doc.verso true
+
 /-!
 # Units for tensor products of DG bimodules
 
@@ -22,7 +24,7 @@ require suitable resolutions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -231,7 +233,7 @@ variable {B : Type uB} [Ring B] [Algebra R B]
 private theorem refl_smul (a : A) (m : M) :
     LinearEquiv.refl R M (a • m) = a • LinearEquiv.refl R M m := rfl
 
-/-- The left unitor as an `R`-linear equivalence: lower the regular factor and act. -/
+/-- The left unitor as an {lean}`R`-linear equivalence: lower the regular factor and act. -/
 def tensorLeftUnitorLinearEquiv : tensorObj (tensorUnit.{v} hA) M ≃ₗ[R] M :=
   (BalancedTensorProduct.congr (tensorUnitEquiv.{v} hA).symm (LinearEquiv.refl R M)
     (tensorUnitEquiv_symm_op_smul hA) (refl_smul hA hB M)).trans (lid R A M)
@@ -332,7 +334,7 @@ theorem tensorLeftUnitorHom_tmul (x : tensorUnit.{v} hA) (m : M) :
     tensorLeftUnitorHom.{v} hA hB M (tmul R A x m) = x.down • m := by
   rw [tensorLeftUnitorHom_apply, tensorLeftUnitorLinearEquiv_tmul]
 
-/-- Insert `1` in the regular left tensor factor. -/
+/-- Insert $`1` in the regular left tensor factor. -/
 def tensorLeftUnitorInv : M ⟶ tensorObj (tensorUnit.{v} hA) M := by
   let T : M →ₗ[Bᵐᵒᵖ] tensorObj (tensorUnit.{v} hA) M :=
     { toFun := (tensorLeftUnitorLinearEquiv.{v} hA hB M).symm
@@ -426,7 +428,7 @@ variable {B : Type uB} [Ring B] [Algebra R B]
 private theorem refl_op_smul (b : B) (m : M) :
     LinearEquiv.refl R M (op b • m) = op b • LinearEquiv.refl R M m := rfl
 
-/-- The right unitor as an `R`-linear equivalence: lower the regular factor and act. -/
+/-- The right unitor as an {lean}`R`-linear equivalence: lower the regular factor and act. -/
 def tensorRightUnitorLinearEquiv : tensorObj M (tensorUnit.{v} hB) ≃ₗ[R] M :=
   (BalancedTensorProduct.congr (LinearEquiv.refl R M) (tensorUnitEquiv.{v} hB).symm
     (refl_op_smul hA hB M) (tensorUnitEquiv_symm_smul hB)).trans (rid R B M)
@@ -530,7 +532,7 @@ theorem tensorRightUnitorHom_tmul (m : M) (x : tensorUnit.{v} hB) :
     tensorRightUnitorHom.{v} hA hB M (tmul R B m x) = op x.down • m := by
   rw [tensorRightUnitorHom_apply, tensorRightUnitorLinearEquiv_tmul]
 
-/-- Insert `1` in the regular right tensor factor. -/
+/-- Insert $`1` in the regular right tensor factor. -/
 def tensorRightUnitorInv : M ⟶ tensorObj M (tensorUnit.{v} hB) := by
   let T : M →ₗ[Bᵐᵒᵖ] tensorObj M (tensorUnit.{v} hB) :=
     { toFun := (tensorRightUnitorLinearEquiv.{v} hA hB M).symm

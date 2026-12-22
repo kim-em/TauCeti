@@ -11,12 +11,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.Algebra.Category.ModuleCat.FiniteLength.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext-Euler admissibility from simple modules
 
 Euler-admissibility is closed under extensions in either variable, so it propagates along a
-composition series: a module `Y` which is Euler-admissible against every simple module is
+composition series: a module $`Y` which is Euler-admissible against every simple module is
 Euler-admissible against every module of finite length. Over an Artinian ring every finitely
 generated module has finite length, and the criterion becomes a hypothesis on simple first
 arguments only. This is how admissibility of all pairs of finitely generated modules is obtained
@@ -25,10 +28,10 @@ when no finite projective resolution is at hand.
 
 ## Main results
 
-* `TauCeti.isEulerAdmissible_of_isFiniteLength`: admissibility against every simple module gives
-  admissibility against every module of finite length.
-* `TauCeti.isEulerAdmissibleOn_isFG_of_forall_isSimpleModule`: over an Artinian ring, every pair
-  of finitely generated modules is Euler-admissible as soon as every pair with a simple first
+* {forward}`TauCeti.isEulerAdmissible_of_isFiniteLength`: admissibility against every simple module
+  gives admissibility against every module of finite length.
+* {forward}`TauCeti.isEulerAdmissibleOn_isFG_of_forall_isSimpleModule`: over an Artinian ring, every
+  pair of finitely generated modules is Euler-admissible as soon as every pair with a simple first
   argument is.
 -/
 
@@ -43,8 +46,8 @@ universe u
 
 variable (k : Type*) [Field k] {R : Type u} [Ring R] [Algebra k R]
 
-/-- **Euler-admissibility descends along composition series.** If `Y` is Euler-admissible against
-every simple module, it is Euler-admissible against every module of finite length. -/
+/-- *Euler-admissibility descends along composition series.* If {lean}`Y` is Euler-admissible
+against every simple module, it is Euler-admissible against every module of finite length. -/
 theorem isEulerAdmissible_of_isFiniteLength (Y : ModuleCat.{u} R)
     (h : ∀ S : ModuleCat.{u} R, IsSimpleModule R S → IsEulerAdmissible.{u} k S Y)
     (X : ModuleCat.{u} R) (hX : IsFiniteLength R X) : IsEulerAdmissible.{u} k X Y := by
@@ -54,7 +57,7 @@ theorem isEulerAdmissible_of_isFiniteLength (Y : ModuleCat.{u} R)
 
 variable [IsArtinianRing R]
 
-/-- **Euler-admissibility of finitely generated modules is tested on simple first arguments.**
+/-- *Euler-admissibility of finitely generated modules is tested on simple first arguments.*
 Over an Artinian ring, if every simple module is Euler-admissible against every finitely
 generated module, then every pair of finitely generated modules is Euler-admissible. -/
 theorem isEulerAdmissibleOn_isFG_of_forall_isSimpleModule

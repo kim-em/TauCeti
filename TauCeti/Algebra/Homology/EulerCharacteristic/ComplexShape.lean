@@ -17,41 +17,49 @@ import TauCeti.Algebra.Homology.ShortComplex.Abelian
 import TauCeti.CategoryTheory.Abelian.Images
 import TauCeti.CategoryTheory.ObjectProperty.ContainsZero
 import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler--Poincaré for finitely supported complexes of arbitrary shape
 
-Let `C` be an abelian category, `c : ComplexShape ι` a complex shape equipped with alternating
-signs (`ComplexShape.EulerCharSigns`), and `K : HomologicalComplex C c` a complex whose terms
-vanish outside a finite set `s : Finset ι`. Suppose `P : ObjectProperty C` contains a zero object
-and is closed under kernels and cokernels (for instance, a weak Serre class or a Serre class),
-every term `K.X i` for `i ∈ s` lies in `P`, and `v : C → G` is a function into an abelian group
-that is additive on short exact sequences whose terms lie in `P`.
+Let $`C` be an abelian category, $`c : \operatorname{ComplexShape}(\iota)` a complex shape equipped
+with alternating signs ({name}`ComplexShape.EulerCharSigns`), and
+$`K : \operatorname{HomologicalComplex}(C, c)` a complex whose terms vanish outside a finite set
+$`s : \operatorname{Finset}(\iota)`. Suppose $`P : \operatorname{ObjectProperty}(C)` contains a zero
+object and is closed under kernels and cokernels (for instance, a weak Serre class or a Serre
+class), every term {name}`HomologicalComplex.X` of $`K` at $`i` for $`i \in s` lies in $`P`, and
+$`v : C \to G` is a function into an abelian group that is additive on short exact sequences whose
+terms lie in $`P`.
 
 This file proves the general Euler--Poincaré identity
-(`HomologicalComplex.sum_χ_smul_X_eq_sum_χ_smul_homology`):
+({forward}`HomologicalComplex.sum_χ_smul_X_eq_sum_χ_smul_homology`):
 
-```text
-∑ i ∈ s, (c.χ i : ℤ) • v (K.X i) = ∑ i ∈ s, (c.χ i : ℤ) • v (K.homology i).
-```
+$$`\sum_{i \in s} \chi_c(i) \cdot v(X_i(K)) = \sum_{i \in s} \chi_c(i) \cdot v(H_i(K)).`
 
-The argument needs neither closure of `P` under extensions nor any order or direct-sum regrouping
-on the index type `ι`. At each index `i`, the two canonical short exact sequences
-`0 ⟶ ker g ⟶ X₂ ⟶ coim g ⟶ 0` and `0 ⟶ im f ⟶ ker g ⟶ H ⟶ 0` for `K.sc i` stay inside `P` and
-yield `v (K.X i) = v (K.homology i) + v (im (K.d (c.prev i) i)) + v (im (K.d i (c.next i)))`
-(`CategoryTheory.ShortComplex.additive_X₂_eq_homology_add_image_add_image`). Weighting by `c.χ i`
-and summing over `i ∈ s`, each relation `c.Rel i j` appears once from `i` with sign `c.χ i` and
-once from `j` with sign `c.χ j = -c.χ i`, so all boundary terms cancel pairwise.
+The argument needs neither closure of $`P` under extensions nor any order or direct-sum regrouping
+on the index type $`\iota`. At each index $`i`, the two canonical short exact sequences
+$`0 \longrightarrow \ker g \longrightarrow X_2 \longrightarrow \operatorname{coim}(g) \longrightarrow 0`
+and $`0 \longrightarrow im f \longrightarrow \ker g \longrightarrow H \longrightarrow 0` for
+{name}`HomologicalComplex.sc` of $`K` at $`i` stay inside $`P` and yield
+$`v(X_i(K)) = v(H_i(K)) + v(\operatorname{im}(d_{\operatorname{prev}(i), i})) + v(\operatorname{im}(d_{i, \operatorname{next}(i)}))`
+({name}`CategoryTheory.ShortComplex.additive_X₂_eq_homology_add_image_add_image`). Weighting by
+{name}`ComplexShape.χ` of $`c` at $`i` and summing over $`i \in s`, each relation
+{name}`ComplexShape.Rel` of $`c` between $`i` and $`j` appears once from $`i` with sign
+{name}`ComplexShape.χ` of $`c` at $`i` and once from $`j` with sign $`\chi_c(j) = -\chi_c(i)`, so
+all boundary terms cancel pairwise.
 
-Specializing to `P = ⊤` yields the identity for any `TauCeti.AbelianK0.AdditiveInvariant`
-(`HomologicalComplex.sum_χ_smul_obj_X_eq_sum_χ_smul_obj_homology`). For the specialization to
-`ModuleCat` Euler characteristics, see `TauCeti.Algebra.Homology.EulerCharacteristic.Finite`.
+Specializing to $`P = \top` yields the identity for any {name}`TauCeti.AbelianK0.AdditiveInvariant`
+({forward}`HomologicalComplex.sum_χ_smul_obj_X_eq_sum_χ_smul_obj_homology`). For the specialization
+to {name}`ModuleCat` Euler characteristics, see
+{module -checked}`TauCeti.Algebra.Homology.EulerCharacteristic.Finite`.
 
 ## References
 
 * Stacks Project, Tag 02MO (weak Serre subcategories) and Tag 0754 (characterisation by kernels,
   cokernels and extensions).
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 1.3 and 1.6.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 1.3 and 1.6.
 -/
 
 public section
@@ -83,14 +91,16 @@ private lemma sum_χ_smul_abelianImage_d_add_eq_zero [c.EulerCharSigns]
   · simp only [c.χ_next hrel, Units.val_neg, neg_smul, add_neg_cancel]
   · simp [hv.eq_zero_of_isZero (K.isZero_abelianImage_d_of_not_rel hrel)]
 
-/-- **Euler--Poincaré for a finitely supported complex of arbitrary shape.** Let `c` be a complex
-shape with alternating signs (`ComplexShape.EulerCharSigns`), `K : HomologicalComplex C c` a
-complex vanishing outside a finite set `s`, and `P` a property containing zero and closed under
-kernels and cokernels such that `K.X i` lies in `P` for every `i ∈ s`. Then for any function
-`v : C → G` into an abelian group that is additive on short exact sequences in `P`,
+/-- *Euler--Poincaré for a finitely supported complex of arbitrary shape.* Let {lean}`c` be a
+complex shape with alternating signs ({name}`ComplexShape.EulerCharSigns`),
+{lean}`K : HomologicalComplex C c` a complex vanishing outside a finite set {lean}`s`, and {lean}`P`
+a property containing zero and closed under kernels and cokernels such that
+{name}`HomologicalComplex.X` of $`K` at $`i` lies in {lean}`P` for every $`i \in s`. Then for any
+function $`v : C \to G` into an abelian group that is additive on short exact sequences in
+{lean}`P`,
 
-```text
-∑ i ∈ s, (c.χ i : ℤ) • v (K.X i) = ∑ i ∈ s, (c.χ i : ℤ) • v (K.homology i).
+```leanTerm
+∑ i ∈ s, (c.χ i : ℤ) • v (K.X i) = ∑ i ∈ s, (c.χ i : ℤ) • v (K.homology i)
 ``` -/
 theorem sum_χ_smul_X_eq_sum_χ_smul_homology [c.EulerCharSigns]
     (K : HomologicalComplex C c) (P : ObjectProperty C)
@@ -128,9 +138,9 @@ theorem sum_χ_smul_X_eq_sum_χ_smul_homology [c.EulerCharSigns]
     _ = ∑ i ∈ s, (c.χ i : ℤ) • v (K.homology i) := by
         rw [add_assoc, sum_χ_smul_abelianImage_d_add_eq_zero K hv s, add_zero]
 
-/-- **Euler--Poincaré for an additive invariant on a finitely supported complex of arbitrary
-shape.** This is the specialization of `HomologicalComplex.sum_χ_smul_X_eq_sum_χ_smul_homology`
-to `P = ⊤`. -/
+/-- *Euler--Poincaré for an additive invariant on a finitely supported complex of arbitrary
+shape.* This is the specialization of {name}`HomologicalComplex.sum_χ_smul_X_eq_sum_χ_smul_homology`
+to $`P = \top`. -/
 theorem sum_χ_smul_obj_X_eq_sum_χ_smul_obj_homology [c.EulerCharSigns]
     (K : HomologicalComplex C c) {G : Type*} [AddCommGroup G]
     (v : TauCeti.AbelianK0.AdditiveInvariant C G)

@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.HomFromProjective.Basic
 public import Mathlib.Algebra.Category.Grp.Ulift
 
+set_option doc.verso true
+
 /-!
 # The additive Hom functor from a projective stalk complex
 
-For a projective object `P`, morphisms from `P` placed in degree `n` are naturally the
-morphisms from `P` to the `n`-th cohomology object. The comparison is an isomorphism of
+For a projective object $`P`, morphisms from $`P` placed in degree $`n` are naturally the
+morphisms from $`P` to the $`n`-th cohomology object. The comparison is an isomorphism of
 abelian-group-valued functors, so preservation of coproducts transfers through it.
 
-The comparison uses `TauCeti.homFromProjectiveSingleAddEquiv`. For arbitrary ordinary and
+The comparison uses {name}`TauCeti.homFromProjectiveSingleAddEquiv`. For arbitrary ordinary and
 derived hom universes, both Hom functors are lifted to their common maximum universe. When
 those universes agree, full faithfulness of the lift gives an unlifted comparison.
 -/
@@ -100,7 +102,7 @@ end Lifted
 variable [HasDerivedCategory.{v} C]
 
 /-- With equal hom universes, taking cohomology gives an unlifted additive Hom comparison
-for a projective object placed in degree `n`. -/
+for a projective object placed in degree {lean}`n`. -/
 def preadditiveCoyonedaSingleIso (P : C) [Projective P] (n : ℤ) :
     preadditiveCoyoneda.obj (op ((singleFunctor C n).obj P)) ≅
       homologyFunctor C n ⋙ preadditiveCoyoneda.obj (op P) :=

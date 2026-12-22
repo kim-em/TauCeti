@@ -11,37 +11,43 @@ public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.ShortExact
 import TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first differential of the index spectral sequence
 
-On the first page of the index spectral sequence of a twisted complex (page `2` in Mathlib's
-numbering), the object at `(p, q)` is the cohomology in degree `p + q` of the graded piece
-`⊕_{ind x = q + 1} ℳ ⊗ ⟨x⟩` (`TauCeti.TwistingCocycle.indexSpectralSequenceFirstPageXIso`).  This
-file computes the differential of that page: it sends the class of a cycle `f` to the class of
-`TauCeti.TwistingCocycle.indexGradedPieceD1X f`, that is of the restriction of its twisted
-differential to the generators of index `q`, the entries `m x y` with `ind x - ind y = 1` of the
-twisting cocycle.
+On the first page of the index spectral sequence of a twisted complex (page $`2` in Mathlib's
+numbering), the object at $`(p, q)` is the cohomology in degree $`p + q` of the graded piece
+$`\bigoplus_{\operatorname{ind}(x) = q + 1} \mathcal{M} \otimes \langle x \rangle`
+({name}`TauCeti.TwistingCocycle.indexSpectralSequenceFirstPageXIso`). This file computes the
+differential of that page: it sends the class of a cycle $`f` to the class of
+{name}`TauCeti.TwistingCocycle.indexGradedPieceD1X` applied to $`f`, that is of the restriction of
+its twisted differential to the generators of index $`q`, the entries $`m(x, y)` with
+$`\operatorname{ind}(x) - \operatorname{ind}(y) = 1` of the twisting cocycle.
 
-The entries `m x y` with `ind x - ind y = 1` are cycles of degree zero of the algebra (the twisting
-equation has no intermediate generators), so this is the action of their classes on the cohomology
-of `ℳ`.  The identification of the cohomology of `TauCeti.shiftedModuleComplex` with the graded
-pieces of `TauCeti.IsDGRightModule.Cohomology`, through which this action is the module structure
-of `H(ℳ)` over `H(𝒜)`, is not made here.
+The entries $`m(x, y)` with $`\operatorname{ind}(x) - \operatorname{ind}(y) = 1` are cycles of
+degree zero of the algebra (the twisting equation has no intermediate generators), so this is the
+action of their classes on the cohomology of $`\mathcal{M}`. The identification of the cohomology of
+{name}`TauCeti.shiftedModuleComplex` with the graded pieces of
+{name}`TauCeti.IsDGRightModule.Cohomology`, through which this action is the module structure of
+$`H(\mathcal{M})` over $`H(\mathcal{A})`, is not made here.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.twistedIndexCokernelIsoOfEq` and
-  `TauCeti.TwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq`: the identification of the
+* {name}`TauCeti.TwistingCocycle.twistedIndexCokernelIsoOfEq` and
+  {name}`TauCeti.TwistingCocycle.indexSpectralSequenceFirstPageXIsoOfEq`: the identification of the
   first page with the cohomology of the graded pieces, with the indices given by equations.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.indexSpectralSequence_page_two_d_apply`: the differential of the first
-  page of the index spectral sequence.
-* `TauCeti.TwistingCocycle.homologyMap_indexGradedPieceEval_page_two_d`: its entries under the
-  splitting of `TauCeti.indexGradedPieceHomologyIso`, between a generator `x` of index `b + 1` and
-  a generator `y` of index `b`, are induced by `α ↦ α · m x y` up to the Koszul sign.
+* {forward}`TauCeti.TwistingCocycle.indexSpectralSequence_page_two_d_apply`: the differential of the
+  first page of the index spectral sequence.
+* {forward}`TauCeti.TwistingCocycle.homologyMap_indexGradedPieceEval_page_two_d`: its entries under
+  the splitting of {name}`TauCeti.indexGradedPieceHomologyIso`, between a generator $`x` of index
+  $`b + 1` and a generator $`y` of index $`b`, are induced by $`\alpha \mapsto \alpha \cdot m x y`
+  up to the Koszul sign.
 
 ## References
 
@@ -91,10 +97,10 @@ private theorem page_two_d_comp_eq (a b : ℤ) :
     HomologicalComplex.homologyMapIso_inv, HomologicalComplex.homologyMapIso_hom,
     Category.assoc, Iso.inv_hom_id_assoc]
 
-/-- **A cycle of a graded piece lifts to the index filtration.** A cycle `f` of the graded piece
-of index `b + 1` is the projection of an element `s` of the `(b + 1)`-st stage of the filtration,
-whose differential is the image of an element `w` of the `b`-th stage projecting to the
-restriction of the twisted differential of `f` to the generators of index `b`. -/
+/-- *A cycle of a graded piece lifts to the index filtration.* A cycle {lean}`f` of the graded piece
+of index $`b + 1` is the projection of an element $`s` of the $`(b + 1)`-st stage of the filtration,
+whose differential is the image of an element $`w` of the {lean}`b`-th stage projecting to the
+restriction of the twisted differential of {lean}`f` to the generators of index {lean}`b`. -/
 private theorem exists_lift_indexGradedPieceD1X (a b : ℤ)
     (f : (indexGradedPieceComplex hM ind (b + 1)).X (a + b))
     (hf : ((indexGradedPieceComplex hM ind (b + 1)).d (a + b) (a + b + 1)).hom f = 0) :
@@ -152,8 +158,8 @@ private theorem exists_lift_indexGradedPieceD1X (a b : ℤ)
         indexGradedPieceComplexXEquiv_indexGradedPieceD1X]))
   exact ⟨s', w, hofLE, hprojs, hprojw⟩
 
-/-- The transition map of the index filtration sends the image of `w` to the differential of the
-image of `s`, when it sends `w` to the differential of `s`. -/
+/-- The transition map of the index filtration sends the image of {lean}`w` to the differential of
+the image of $`s`, when it sends {lean}`w` to the differential of $`s`. -/
 private theorem twistedIndexFiltrationFunctor_map_objIso_inv_apply (a b : ℤ)
     (s' : (m.twistedIndexCochainComplex hM (b + 1)).X (a + b))
     (w : (m.twistedIndexCochainComplex hM b).X (a + b + 1))
@@ -183,8 +189,8 @@ private theorem twistedIndexFiltrationFunctor_map_objIso_inv_apply (a b : ℤ)
     (((m.twistedIndexCochainComplex hM (b + 1)).d (a + b) (a + b + 1)).hom s'))
     (m.twistedIndexFiltrationFunctorObjIso dM hM (b + 1)).inv_hom_id).symm
 
-/-- The image in the cokernel of the transition map of the image of `s'` is the image of `f`, when
-`s'` projects to `f` in the graded piece. -/
+/-- The image in the cokernel of the transition map of the image of {lean}`s'` is the image of
+{lean}`f`, when {lean}`s'` projects to {lean}`f` in the graded piece. -/
 private theorem cokernel_π_objIso_inv_apply (a b : ℤ)
     (s' : (m.twistedIndexCochainComplex hM (b + 1)).X (a + b))
     (f : (indexGradedPieceComplex hM ind (b + 1)).X (a + b))
@@ -211,8 +217,9 @@ private theorem cokernel_π_objIso_inv_apply (a b : ℤ)
   rw [h₁] at h₂
   exact h₂.symm
 
-/-- The image in the cokernel of the inclusion `F_{b-1} ⟶ F_b` of the image of `w` is the
-restriction of the twisted differential of `f`, when `w` projects to it in the graded piece. -/
+/-- The image in the cokernel of the inclusion $`F_{b-1} \longrightarrow F_b` of the image of
+{lean}`w` is the restriction of the twisted differential of {lean}`f`, when {lean}`w` projects to it
+in the graded piece. -/
 private theorem cokernel_π_objIso_inv_apply_d1X (a b : ℤ)
     (w : (m.twistedIndexCochainComplex hM b).X (a + b + 1))
     (f : (indexGradedPieceComplex hM ind (b + 1)).X (a + b))
@@ -234,10 +241,11 @@ private theorem cokernel_π_objIso_inv_apply_d1X (a b : ℤ)
       (m.twistedIndexFiltrationFunctorObjIso dM hM b).inv_hom_id] at h₁
   exact h₁.trans hprojw
 
-/-- **The first differential of the index spectral sequence.** On the first page (page `2` in
-Mathlib's numbering), the differential from `(a, b)` to `(a + 2, b - 1)` sends the class of a
-cycle `f` of the graded piece of the generators of index `b + 1` to the class of the restriction
-of the twisted differential of `f`, extended by zero, to the generators of index `b`. -/
+/-- *The first differential of the index spectral sequence.* On the first page (page $`2` in
+Mathlib's numbering), the differential from $`(a, b)` to $`(a + 2, b - 1)` sends the class of a
+cycle {lean}`f` of the graded piece of the generators of index $`b + 1` to the class of the
+restriction of the twisted differential of {lean}`f`, extended by zero, to the generators of index
+{lean}`b`. -/
 theorem indexSpectralSequence_page_two_d_apply (a b : ℤ)
     (f : (indexGradedPieceComplex hM ind (b + 1)).X (a + b))
     (hf : ((indexGradedPieceComplex hM ind (b + 1)).d (a + b) (a + b + 1)).hom f = 0) :
@@ -284,11 +292,12 @@ section Components
 
 variable [DecidableEq P] {b : ℤ} (x : {x : P // ind x = b + 1}) (y : {y : P // ind y = b})
 
-/-- **The entries of the first differential of the index spectral sequence.** Under the splitting
-of the first page into the cohomology of `ℳ` (`indexGradedPieceHomologyIso`), the entry of the
-differential from `(a, b)` to `(a + 2, b - 1)` between a generator `x` of index `b + 1` and a
-generator `y` of index `b` sends the class of a cycle `α` to the class of `α · m x y`, up to the
-Koszul sign (`shiftedModuleComplexXEquiv_indexGradedPieceEval_D1X_single`). -/
+/-- *The entries of the first differential of the index spectral sequence.* Under the splitting of
+the first page into the cohomology of {lean}`ℳ` ({name}`indexGradedPieceHomologyIso`), the entry of
+the differential from $`(a, b)` to $`(a + 2, b - 1)` between a generator {lean}`x` of index $`b + 1`
+and a generator {lean}`y` of index {lean}`b` sends the class of a cycle {lean}`α` to the class of
+$`\alpha \cdot m x y`, up to the Koszul sign
+({name}`shiftedModuleComplexXEquiv_indexGradedPieceEval_D1X_single`). -/
 theorem homologyMap_indexGradedPieceEval_page_two_d (a : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (b + 1)).X (a + b))
     (hα : ((shiftedModuleComplex.{uR, uA, uM, uP} hM (b + 1)).d (a + b) (a + b + 1)).hom α = 0) :

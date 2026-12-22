@@ -7,69 +7,79 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.Coefficients
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.TwoGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting cocycles on two generators
 
-Let `m` be a twisting cocycle on two generators `p` and `q` with `ind q < ind p`, such as the
-Barraud–Cornea cocycle of a Morse function with exactly two critical points. By one-sidedness its
-only possibly nonzero entry is `x = m p q`, which is then a cycle
-(`TauCeti.TwistingCocycle.d_m_eq_zero_of_forall_eq_or_eq`). The twisted differential on
-`ℳ ⊗ ⟨p, q⟩` is
+Let $`m` be a twisting cocycle on two generators $`p` and $`q` with
+$`\operatorname{ind}(q) < \operatorname{ind}(p)`, such as the Barraud–Cornea cocycle of a Morse
+function with exactly two critical points. By one-sidedness its only possibly nonzero entry is
+$`x = m(p, q)`, which is then a cycle
+({forward}`TauCeti.TwistingCocycle.d_m_eq_zero_of_forall_eq_or_eq`). The twisted differential on
+$`\mathcal{M} \otimes \langle p, q\rangle` is
 
-`D(α ⊗ p) = dα ⊗ p + (-1)^{|α|} α x ⊗ q`,  `D(β ⊗ q) = dβ ⊗ q`
+$`D(\alpha \otimes p) = d\alpha \otimes p + (-1)^{|\alpha|} \alpha x \otimes q`,
+$`D(\beta \otimes q) = d\beta \otimes q`
 
-(`TauCeti.TwistingCocycle.twistedDifferential_apply_left_of_forall_eq_or_eq` and
-`TauCeti.TwistingCocycle.twistedDifferential_apply_right_of_forall_eq_or_eq`, on the functions
-from the generators to the coefficients): the complex of one cell `p` attached along `x` to `q`.
+({forward}`TauCeti.TwistingCocycle.twistedDifferential_apply_left_of_forall_eq_or_eq` and
+{forward}`TauCeti.TwistingCocycle.twistedDifferential_apply_right_of_forall_eq_or_eq`, on the
+functions from the generators to the coefficients): the complex of one cell $`p` attached along $`x`
+to $`q`.
 
-Its cycles and boundaries are read off from the cohomology of `ℳ` and the right action of `x` on
-it, as in the Wang sequence of a fibration over a sphere. A cycle `u` of total degree `n` is a
-boundary as soon as its coefficient of `p` is a boundary and every cycle of `ℳ` of degree
-`n + ind q` is, up to a boundary, a right multiple of `x` by a cycle
-(`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_eq_apply_left`). The coefficient
-of `p` of a cycle `u` is a cycle `α` whose right multiple `α x` is a boundary, up to the Koszul
-sign. So if right multiplication by `x` is injective on the cohomology of `ℳ` in degree `n + ind p`
-and onto in degree `n + ind q`, every cycle of total degree `n` is a boundary
-(`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_forall_eq_or_eq`).
+Its cycles and boundaries are read off from the cohomology of $`\mathcal{M}` and the right action of
+$`x` on it, as in the Wang sequence of a fibration over a sphere. A cycle $`u` of total degree $`n`
+is a boundary as soon as its coefficient of $`p` is a boundary and every cycle of $`\mathcal{M}` of
+degree $`n + \operatorname{ind}(q)` is, up to a boundary, a right multiple of $`x` by a cycle
+({forward}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_eq_apply_left`). The
+coefficient of $`p` of a cycle $`u` is a cycle $`\alpha` whose right multiple $`\alpha x` is a
+boundary, up to the Koszul sign. So if right multiplication by $`x` is injective on the cohomology
+of $`\mathcal{M}` in degree $`n + \operatorname{ind}(p)` and onto in degree
+$`n + \operatorname{ind}(q)`, every cycle of total degree $`n` is a boundary
+({forward}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_forall_eq_or_eq`).
 
-When `ind p = 1`, `ind q = 0` and the coefficients `M` are concentrated in degree zero, as a
-classical local system is, the complex is `M → M`, `α ↦ α x`, in degrees `-1` and `0`. So its
-homology is the cokernel of right multiplication by `x` in degree `0`
-(`TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`), its kernel in
-degree `-1` (`TauCeti.TwistingCocycle.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`), and
-zero in every other degree
-(`TauCeti.TwistingCocycle.isZero_twistedCochainComplex_homology_of_isConcentratedInDegreeZero`).
+When $`\operatorname{ind}(p) = 1`, $`\operatorname{ind}(q) = 0` and the coefficients $`M` are
+concentrated in degree zero, as a classical local system is, the complex is $`M \to M`,
+$`\alpha \mapsto \alpha x`, in degrees $`-1` and $`0`. So its homology is the cokernel of right
+multiplication by $`x` in degree $`0`
+({forward}`TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`), its kernel
+in degree $`-1`
+({forward}`TauCeti.TwistingCocycle.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`), and zero
+in every other degree
+({forward}`TauCeti.TwistingCocycle.isZero_twistedCochainComplex_homology_of_isConcentratedInDegreeZero`).
 These follow from the computation for row-finite cocycles
-(`TauCeti.RowFiniteTwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`) through
-the identification `TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`.
+({name}`TauCeti.RowFiniteTwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`)
+through the identification {name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.d_m_eq_zero_of_forall_eq_or_eq`: the entry `m p q` is a cycle.
-* `TauCeti.TwistingCocycle.twistedDifferential_apply_left_of_forall_eq_or_eq`,
-  `TauCeti.TwistingCocycle.twistedDifferential_apply_right_of_forall_eq_or_eq`: the two
+* {forward}`TauCeti.TwistingCocycle.d_m_eq_zero_of_forall_eq_or_eq`: the entry $`m(p, q)` is a
+  cycle.
+* {forward}`TauCeti.TwistingCocycle.twistedDifferential_apply_left_of_forall_eq_or_eq`,
+  {forward}`TauCeti.TwistingCocycle.twistedDifferential_apply_right_of_forall_eq_or_eq`: the two
   coefficients of the twisted differential.
-* `TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_eq_apply_left`: a cycle whose
-  coefficient of `p` is a boundary is a boundary, when right multiplication by `x` is onto in
-  cohomology in the degree of the coefficient of `q`.
-* `TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_forall_eq_or_eq`: every cycle of total
-  degree `n` is a boundary, when right multiplication by `x` is moreover injective in cohomology in
-  the degree of the coefficient of `p`.
-* `TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`,
-  `TauCeti.TwistingCocycle.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`,
-  `TauCeti.TwistingCocycle.isZero_twistedCochainComplex_homology_of_isConcentratedInDegreeZero`:
+* {forward}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_eq_apply_left`: a cycle
+  whose coefficient of $`p` is a boundary is a boundary, when right multiplication by $`x` is onto
+  in cohomology in the degree of the coefficient of $`q`.
+* {forward}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_forall_eq_or_eq`: every cycle
+  of total degree $`n` is a boundary, when right multiplication by $`x` is moreover injective in
+  cohomology in the degree of the coefficient of $`p`.
+* {forward}`TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`,
+  {forward}`TauCeti.TwistingCocycle.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`,
+  {forward}`TauCeti.TwistingCocycle.isZero_twistedCochainComplex_homology_of_isConcentratedInDegreeZero`:
   with coefficients concentrated in degree zero, the homology is the cokernel and the kernel of
-  right multiplication by `x`.
-* `TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ`,
-  `TauCeti.TwistingCocycle.coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ`:
-  the two equivalences read off the value at `q`, respectively `p`, of a cycle.
+  right multiplication by $`x`.
+* {forward}`TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ`,
+  {forward}`TauCeti.TwistingCocycle.coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ`:
+  the two equivalences read off the value at $`q`, respectively $`p`, of a cycle.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4.
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
 -/
 
@@ -86,8 +96,8 @@ variable {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Sub
   {p q : P} (hP : ∀ z, z = p ∨ z = q)
 include hP
 
-/-- **On two generators, the entry of a twisting cocycle is a cycle.** The diagonal entries
-vanish, so the twisting equation for `m p q` has no nonzero term. -/
+/-- *On two generators, the entry of a twisting cocycle is a cycle.* The diagonal entries
+vanish, so the twisting equation for $`m(p, q)` has no nonzero term. -/
 theorem d_m_eq_zero_of_forall_eq_or_eq : d (m.m p q) = 0 := by
   rw [m.twisting]
   refine Finset.sum_eq_zero fun z _ ↦ ?_
@@ -96,8 +106,9 @@ theorem d_m_eq_zero_of_forall_eq_or_eq : d (m.m p q) = 0 := by
 variable [AddCommMonoid M] [Module R M] [Module Aᵐᵒᵖ M] [SMulCommClass R Aᵐᵒᵖ M]
   {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ] (dM : M →ₗ[R] M)
 
-/-- **The twisted differential on two generators, at the lower generator.** The coefficient of
-`q` in `D f` is `dM (f q) + κ (f p) · m p q`, where `κ` is the Koszul sign of the degree. -/
+/-- *The twisted differential on two generators, at the lower generator.* The coefficient of
+{lean}`q` in $`D(f)` is $`\operatorname{dM}(f(q)) + \kappa(f(p)) \cdot m(p, q)`, where $`\kappa` is
+the Koszul sign of the degree. -/
 theorem twistedDifferential_apply_right_of_forall_eq_or_eq (f : P → M) :
     twistedDifferential m.m ℳ dM f q =
       dM (f q) + op (m.m p q) • (InternalGrading.ofDecomposition ℳ).koszulTwist 1 (f p) := by
@@ -107,8 +118,8 @@ theorem twistedDifferential_apply_right_of_forall_eq_or_eq (f : P → M) :
 variable (hind : ind q < ind p)
 include hind
 
-/-- **The twisted differential on two generators, at the upper generator.** The coefficient of
-`p` in `D f` is `dM (f p)`: no entry of the cocycle ends at `p`. -/
+/-- *The twisted differential on two generators, at the upper generator.* The coefficient of
+{lean}`p` in $`D(f)` is {lean}`dM (f p)`: no entry of the cocycle ends at {lean}`p`. -/
 theorem twistedDifferential_apply_left_of_forall_eq_or_eq (f : P → M) :
     twistedDifferential m.m ℳ dM f p = dM (f p) := by
   rw [twistedDifferential_apply, Finset.sum_eq_zero fun z _ ↦ ?_, add_zero]
@@ -129,12 +140,14 @@ variable {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Sub
   (hM : IsDGRightModule h ℳ dM)
 include hP hind hM
 
-/-- **A cycle of a twisted complex on two generators whose upper coefficient is a boundary is a
-boundary**, when right multiplication by the entry `x = m p q` is onto in cohomology in the degree
-of the lower coefficient. Let `u` be a cycle of total degree `n` whose coefficient of `p` is the
-boundary `dM γ`, and suppose that every cycle of `ℳ` of degree `n + ind q` is `α x + dM w` for a
-cycle `α`. Subtracting the boundary of `γ ⊗ p` leaves a cycle `β ⊗ q`, and if `β = α x + dM w`,
-then `β ⊗ q` is the boundary of `w ⊗ q + κ(α) ⊗ p`, with `κ` the Koszul twist. -/
+/-- *A cycle of a twisted complex on two generators whose upper coefficient is a boundary is a
+boundary*, when right multiplication by the entry $`x = m(p, q)` is onto in cohomology in the degree
+of the lower coefficient. Let {lean}`u` be a cycle of total degree {lean}`n` whose coefficient of
+{lean}`p` is the boundary {lean}`dM γ`, and suppose that every cycle of {lean}`ℳ` of degree
+{lean}`n + ind q` is $`\alpha(x) + \operatorname{dM}(w)` for a cycle $`\alpha`. Subtracting the
+boundary of $`\gamma \otimes p` leaves a cycle $`\beta \otimes q`, and if
+$`\beta = \alpha(x) + \operatorname{dM}(w)`, then $`\beta \otimes q` is the boundary of
+$`w \otimes q + \kappa(\alpha) \otimes p`, with $`\kappa` the Koszul twist. -/
 theorem exists_twistedDifferential_eq_of_map_eq_apply_left {n : ℤ}
     (hsurj : ∀ β ∈ ℳ (n + ind q), dM β = 0 →
       ∃ α w, dM α = 0 ∧ MulOpposite.op (m.m p q) • α + dM w = β)
@@ -182,13 +195,14 @@ theorem exists_twistedDifferential_eq_of_map_eq_apply_left {n : ℤ}
       Pi.single_eq_of_ne hpq, add_zero, zero_add]
     rw [hκ, InternalGrading.koszulTwist_koszulTwist, add_comm, hαw']
 
-/-- **A twisted complex on two generators is acyclic in total degree `n`** when right
-multiplication by the entry `x = m p q` is injective in cohomology in degree `n + ind p` and onto
-in degree `n + ind q`: a cycle `α` of degree `n + ind p` whose product `α x` is a boundary is a
-boundary, and every cycle of degree `n + ind q` is `α x + dM w` for a cycle `α`. Then every cycle
-of total degree `n` is a boundary. This is the part of the Wang sequence
-`H^{n - 1 + ind p}(ℳ) → H^{n + ind q}(ℳ) → Hⁿ(ℳ ⊗ ⟨p, q⟩) → H^{n + ind p}(ℳ) → H^{n + ind q + 1}(ℳ)`
-that sees the vanishing of `Hⁿ`: the first map is onto and the last is injective. -/
+/-- *A twisted complex on two generators is acyclic in total degree {lean}`n`* when right
+multiplication by the entry $`x = m(p, q)` is injective in cohomology in degree {lean}`n + ind p`
+and onto in degree {lean}`n + ind q`: a cycle $`\alpha` of degree {lean}`n + ind p` whose product
+$`\alpha x` is a boundary is a boundary, and every cycle of degree {lean}`n + ind q` is
+$`\alpha(x) + \operatorname{dM}(w)` for a cycle $`\alpha`. Then every cycle of total degree
+{lean}`n` is a boundary. This is the part of the Wang sequence
+$`H^{n - 1 + \operatorname{ind}(p)}(\mathcal{M}) \to H^{n + \operatorname{ind}(q)}(\mathcal{M}) \to H^n(\mathcal{M} \otimes \langle p, q\rangle) \to H^{n + \operatorname{ind}(p)}(\mathcal{M}) \to H^{n + \operatorname{ind}(q) + 1}(\mathcal{M})`
+that sees the vanishing of $`H^n`: the first map is onto and the last is injective. -/
 theorem exists_twistedDifferential_eq_of_forall_eq_or_eq {n : ℤ}
     (hinj : ∀ α ∈ ℳ (n + ind p), dM α = 0 → ∀ w, dM w = MulOpposite.op (m.m p q) • α →
       ∃ γ, dM γ = α)
@@ -230,10 +244,10 @@ variable (m : TwistingCocycle 𝒜 d P ind) (hP : ∀ z, z = p ∨ z = q) (hp : 
   (hq : ind q = 0) (hM : M.IsConcentratedInDegreeZero)
 include hP hp hq hM
 
-/-- **The homology in degree `0` of a twisted complex on two generators** of indices `1` and `0`,
-with coefficients `M` concentrated in degree zero, is `M ⧸ M x`, the cokernel of right
-multiplication by the entry `x = m p q`: the complex is `M → M`, `α ↦ α x`, in degrees `-1` and
-`0`. -/
+/-- *The homology in degree $`0` of a twisted complex on two generators* of indices $`1` and $`0`,
+with coefficients {lean}`M` concentrated in degree zero, is $`M / M x`, the cokernel of right
+multiplication by the entry $`x = m(p, q)`: the complex is $`M \to M`, $`\alpha \mapsto \alpha x`,
+in degrees $`-1` and $`0`. -/
 noncomputable def homologyZeroLinearEquivOfIsConcentratedInDegreeZero :
     (m.twistedCochainComplex M.differential M.isDGRightModule).homology 0 ≃ₗ[R]
       M ⧸ LinearMap.range (DistribSMul.toLinearMap R M (op (m.m p q))) :=
@@ -242,9 +256,10 @@ noncomputable def homologyZeroLinearEquivOfIsConcentratedInDegreeZero :
     ((m.toRowFinite.homologyZeroLinearEquivOfIsConcentratedInDegreeZero hP hp hq hM).trans
       (Submodule.quotEquivOfEq _ _ (by rw [toRowFinite_m])))
 
-/-- **The homology in degree `-1` of a twisted complex on two generators** of indices `1` and `0`,
-with coefficients `M` concentrated in degree zero, is the kernel of right multiplication by the
-entry `x = m p q`: the complex is `M → M`, `α ↦ α x`, in degrees `-1` and `0`. -/
+/-- *The homology in degree $`-1` of a twisted complex on two generators* of indices $`1` and $`0`,
+with coefficients {lean}`M` concentrated in degree zero, is the kernel of right multiplication by
+the entry $`x = m(p, q)`: the complex is $`M \to M`, $`\alpha \mapsto \alpha x`, in degrees $`-1`
+and $`0`. -/
 noncomputable def homologyNegOneLinearEquivOfIsConcentratedInDegreeZero :
     (m.twistedCochainComplex M.differential M.isDGRightModule).homology (-1) ≃ₗ[R]
       LinearMap.ker (DistribSMul.toLinearMap R M (op (m.m p q))) :=
@@ -253,8 +268,8 @@ noncomputable def homologyNegOneLinearEquivOfIsConcentratedInDegreeZero :
     ((m.toRowFinite.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero hP hp hq hM).trans
       (LinearEquiv.ofEq _ _ (by rw [toRowFinite_m])))
 
-/-- The equivalence `homologyZeroLinearEquivOfIsConcentratedInDegreeZero` sends the class of a
-cycle to the class of its value at `q`. -/
+/-- The equivalence {name}`homologyZeroLinearEquivOfIsConcentratedInDegreeZero` sends the class of a
+cycle to the class of its value at {lean}`q`. -/
 @[simp]
 theorem homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ
     (z : (m.twistedCochainComplex M.differential M.isDGRightModule).cycles 0) :
@@ -273,8 +288,8 @@ theorem homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ
     coefficientCochainComplexXEquiv_twistedCochainComplexIsoToRowFinite_hom_f_apply,
     Finsupp.linearEquivFunOnFinite_symm_apply]
 
-/-- The equivalence `homologyNegOneLinearEquivOfIsConcentratedInDegreeZero` sends the class of a
-cycle to its value at `p`. -/
+/-- The equivalence {name}`homologyNegOneLinearEquivOfIsConcentratedInDegreeZero` sends the class of
+a cycle to its value at {lean}`p`. -/
 @[simp]
 theorem coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ
     (z : (m.twistedCochainComplex M.differential M.isDGRightModule).cycles (-1)) :
@@ -291,8 +306,8 @@ theorem coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ
     coefficientCochainComplexXEquiv_twistedCochainComplexIsoToRowFinite_hom_f_apply,
     Finsupp.linearEquivFunOnFinite_symm_apply]
 
-/-- On two generators of indices `1` and `0`, with coefficients concentrated in degree zero, the
-homology of the twisted complex vanishes outside degrees `0` and `-1`. -/
+/-- On two generators of indices $`1` and $`0`, with coefficients concentrated in degree zero, the
+homology of the twisted complex vanishes outside degrees $`0` and $`-1`. -/
 theorem isZero_twistedCochainComplex_homology_of_isConcentratedInDegreeZero {n : ℤ} (h₀ : n ≠ 0)
     (h₁ : n ≠ -1) :
     Limits.IsZero ((m.twistedCochainComplex M.differential M.isDGRightModule).homology n) :=

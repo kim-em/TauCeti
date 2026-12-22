@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of morphisms of right A-infinity modules
 
-Let `f g : M ⟶ N` be morphisms of right `A∞` modules over a fixed algebra. A homotopy from
-`f` to `g` is a degree-`-1` morphism `H` of their cofree bar comodules satisfying
+Let $`f g : M \longrightarrow N` be morphisms of right $`A_\infty` modules over a fixed algebra. A
+homotopy from $`f` to $`g` is a degree-$`-1` morphism $`H` of their cofree bar comodules satisfying
 
-`F - G = b_N H + H b_M`.
+$`F - G = b_N H + H b_M`.
 
-The comodule morphism `H` is determined by its suspended Taylor map, obtained by applying the
+The comodule morphism $`H` is determined by its suspended Taylor map, obtained by applying the
 coalgebra counit. The homotopy equation can likewise be checked after applying the counit. Its
-component with no algebra inputs is an ordinary chain homotopy between the linear parts of `f`
-and `g`; consequently homotopic module morphisms induce the same map on cohomology and are
+component with no algebra inputs is an ordinary chain homotopy between the linear parts of $`f`
+and $`g`; consequently homotopic module morphisms induce the same map on cohomology and are
 quasi-isomorphisms together.
 
 Homotopies are reflexive, symmetric, and transitive, and they are preserved by composition with
 module morphisms on either side.
 
 As for module morphisms, the Taylor map of a homotopy unsuspends to components
-`h_{n+1} : M ⊗ A^⊗n ⟶ N` with the module input first, of cohomological degree `-n - 1`; the
-component with no algebra inputs is the unary component. The homotopy equation in these
-components is `TauCeti.AInfinityRightModuleHom.Homotopy.componentEquation`.
+$`h_{n+1} : M \otimes A^{\otimes n} \longrightarrow N` with the module input first, of cohomological
+degree $`-n - 1`; the component with no algebra inputs is the unary component. The homotopy equation
+in these components is
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Equation")}`TauCeti.AInfinityRightModuleHom.Homotopy.componentEquation`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModuleHom.Homotopy`: a homotopy of right `A∞` module morphisms.
-* `TauCeti.AInfinityRightModuleHom.Homotopy.taylor`: its suspended Taylor map.
-* `TauCeti.AInfinityRightModuleHom.Homotopy.linearHomotopy`: its unary component.
-* `TauCeti.AInfinityRightModuleHom.Homotopy.component`: its unsuspended component with `n` algebra
-  inputs.
-* `TauCeti.AInfinityRightModuleHom.Homotopy.ofBarHomotopy`: construction from a homogeneous
+* {forward}`TauCeti.AInfinityRightModuleHom.Homotopy`: a homotopy of right $`A_\infty` module
+  morphisms.
+* {forward}`TauCeti.AInfinityRightModuleHom.Homotopy.taylor`: its suspended Taylor map.
+* {forward}`TauCeti.AInfinityRightModuleHom.Homotopy.linearHomotopy`: its unary component.
+* {forward}`TauCeti.AInfinityRightModuleHom.Homotopy.component`: its unsuspended component with $`n`
+  algebra inputs.
+* {forward}`TauCeti.AInfinityRightModuleHom.Homotopy.ofBarHomotopy`: construction from a homogeneous
   comodule morphism satisfying the suspended component equation.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* K. Lefèvre-Hasegawa, *Sur les A-infini catégories*, thèse de doctorat, Université Paris 7
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* K. Lefèvre-Hasegawa, _Sur les A-infini catégories_, thèse de doctorat, Université Paris 7
   (2003), Chapter 1.
 -/
 
@@ -70,17 +75,17 @@ namespace AInfinityRightModuleHom
 variable {LL : AInfinityRightModule AA L} {MM : AInfinityRightModule AA M}
   {NN : AInfinityRightModule AA N} {PP : AInfinityRightModule AA P}
 
-/-- A homotopy from `f` to `g` is a degree-`-1` morphism of their cofree bar comodules whose
-commutator with the module bar differentials is `F - G`. -/
+/-- A homotopy from {lean}`f` to {lean}`g` is a degree-$`-1` morphism of their cofree bar comodules
+whose commutator with the module bar differentials is $`F - G`. -/
 structure Homotopy (f g : AInfinityRightModuleHom MM NN) where
-  /-- The degree-`-1` morphism of cofree bar comodules. -/
+  /-- The degree-$`-1` morphism of cofree bar comodules. -/
   barHomotopy : Comodule.Hom R (TensorWords R A)
     (M ⊗[R] TensorWords R A) (N ⊗[R] TensorWords R A)
   /-- The bar homotopy lowers the total suspended degree by one. -/
   isHomogeneous_barHomotopy : LinearMap.IsHomogeneous barHomotopy.toLinearMap
     (AInfinityRightModule.barGrading AA MM.grading).piece
     (AInfinityRightModule.barGrading AA NN.grading).piece (-1)
-  /-- The homotopy equation `F - G = b_N H + H b_M`. -/
+  /-- The homotopy equation $`F - G = b_N H + H b_M`. -/
   barMap_sub_barMap :
     f.barMap - g.barMap = NN.barDifferential ∘ₗ barHomotopy.toLinearMap +
       barHomotopy.toLinearMap ∘ₗ MM.barDifferential
@@ -140,7 +145,7 @@ theorem ext {h h' : Homotopy f g} (e : h.taylor = h'.taylor) : h = h' := by
   subst hbar
   rfl
 
-/-- For a degree-`-1` comodule morphism, the full homotopy equation is equivalent to its
+/-- For a degree-$`-1` comodule morphism, the full homotopy equation is equivalent to its
 projection to the cogenerator. -/
 theorem barMap_sub_barMap_iff
     (H : Comodule.Hom R (TensorWords R A)
@@ -193,7 +198,7 @@ theorem taylor_sub_taylor (h : Homotopy f g) :
     f.taylor - g.taylor = NN.taylor ∘ₗ h.barMap + h.taylor ∘ₗ MM.barDifferential :=
   (barMap_sub_barMap_iff h.barHomotopy h.isHomogeneous_barHomotopy).1 h.barMap_sub_barMap
 
-/-- Construct a homotopy from a degree-`-1` comodule morphism satisfying the suspended
+/-- Construct a homotopy from a degree-$`-1` comodule morphism satisfying the suspended
 component equation. -/
 noncomputable def ofBarHomotopy
     (H : Comodule.Hom R (TensorWords R A)
@@ -416,10 +421,11 @@ theorem taylor_trans (h : Homotopy f g) (h' : Homotopy g k) :
 
 /-! ### Unsuspended components -/
 
-/-- The unsuspended component of a module homotopy with `n` algebra inputs: the module-first
-unsuspension `TauCeti.AInfinityRightModule.unsuspend` of the restriction of its Taylor map to
-`sM ⊗ (sA)^⊗n`. It has total arity `n + 1`, with the module input first, and cohomological degree
-`-n - 1` (`TauCeti.AInfinityRightModuleHom.Homotopy.component_mem_piece`). -/
+/-- The unsuspended component of a module homotopy with {lean}`n` algebra inputs: the module-first
+unsuspension {name}`TauCeti.AInfinityRightModule.unsuspend` of the restriction of its Taylor map to
+$`sM \otimes (sA)^{\otimes n}`. It has total arity $`n + 1`, with the module input first, and
+cohomological degree $`-n - 1`
+({forward}`TauCeti.AInfinityRightModuleHom.Homotopy.component_mem_piece`). -/
 noncomputable def component (h : Homotopy f g) (n : ℕ) :
     M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) N :=
   AInfinityRightModule.unsuspend MM.grading AA.grading n
@@ -465,7 +471,7 @@ theorem component_zero_apply (h : Homotopy f g) (x : M) (a : Fin 0 → A) :
   rw [component_apply, hone, Nat.cast_zero, InternalGrading.koszulTwist_zero, LinearMap.id_apply,
     linearHomotopy_apply]
 
-/-- The component with `n` algebra inputs has cohomological degree `-n - 1`. -/
+/-- The component with {lean}`n` algebra inputs has cohomological degree $`-n - 1`. -/
 theorem component_mem_piece (h : Homotopy f g) (n : ℕ) {x : M} {e : ℤ}
     (hx : x ∈ MM.grading.piece e) (a : Fin n → A) (d : Fin n → ℤ)
     (ha : ∀ i, a i ∈ AA.grading.piece (d i)) :

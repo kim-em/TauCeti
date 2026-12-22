@@ -8,26 +8,37 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.CategoryTheory.Preadditive.Basic
 import Mathlib.Data.Int.Order.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplying the differentials of a cochain complex by signs
 
-For a family of signs `ε : ℤ → ℤˣ`, `CochainComplex.scaleDifferential K ε` is the cochain complex
-with the terms of `K` and the differential `ε i • d` out of degree `i`. Given signs `c : ℤ → ℤˣ`
-with `c (i + 1) * ε i = c i`, multiplying the term of degree `k` by `c k` is an isomorphism
-`K.scaleDifferential ε ≅ K` (`CochainComplex.scaleDifferentialIso`), natural in `K`.
+For a family of signs $`\varepsilon : \mathbb{Z} \to \mathbb{Z}^x`,
+{forward}`CochainComplex.scaleDifferential` K ε is the cochain complex with the terms of $`K` and
+the differential $`\varepsilon i \cdot d` out of degree $`i`. Given signs
+$`c : \mathbb{Z} \to \mathbb{Z}^x` with $`c(i + 1) \cdot \varepsilon(i) = c(i)`, multiplying the
+term of degree $`k` by $`c(k)` is an isomorphism
+$`\operatorname{scaleDifferential}(K, \varepsilon) \cong K`
+({forward}`CochainComplex.scaleDifferentialIso`), natural in $`K`.
 
-The alternating differential `(-1)^(k+1) d` (`CochainComplex.alternatingDifferential`) and the
-differential `(-1)^τ d` multiplied by a constant sign (`CochainComplex.signedDifferential`) are the
-two instances used in Tau Ceti.
+The alternating differential $`(-1)^{k+1} d`
+({name (scope := "TauCeti.Algebra.Homology.CochainComplex.AlternatingDifferential")}`CochainComplex.alternatingDifferential`)
+and the differential $`(-1)^{\tau} d` multiplied by a constant sign
+({name (scope := "TauCeti.Algebra.Homology.CochainComplex.SignedDifferential")}`CochainComplex.signedDifferential`)
+are the two instances used in Tau Ceti.
 
 ## Main definitions
 
-* `CochainComplex.scaleDifferential K ε`: the terms of `K` with the differential `ε i • d`.
-* `CochainComplex.scaleDifferentialIso K ε c hc`: the isomorphism `K.scaleDifferential ε ≅ K`,
-  multiplication by `c k` in degree `k`.
-* `CochainComplex.scaleDifferentialFunctor C ε` and `CochainComplex.scaleDifferentialNatIso`:
-  the construction is functorial, and the comparison is natural.
+* {forward}`CochainComplex.scaleDifferential` K ε: the terms of $`K` with the differential
+  $`\varepsilon i \cdot d`.
+* {forward}`CochainComplex.scaleDifferentialIso` K ε c hc: the isomorphism
+  $`\operatorname{scaleDifferential}(K, \varepsilon) \cong K`, multiplication by $`c(k)` in degree
+  $`k`.
+* {forward}`CochainComplex.scaleDifferentialFunctor` C ε and
+  {forward}`CochainComplex.scaleDifferentialNatIso`: the construction is functorial, and the
+  comparison is natural.
 -/
 
 public section
@@ -38,8 +49,8 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- The cochain complex with the terms of `K` and its differential out of degree `i` multiplied
-by the sign `ε i`. -/
+/-- The cochain complex with the terms of {lean}`K` and its differential out of degree $`i`
+multiplied by the sign $`\varepsilon i`. -/
 def scaleDifferential (K : CochainComplex C ℤ) (ε : ℤ → ℤˣ) : CochainComplex C ℤ where
   X := K.X
   d i j := (ε i : ℤ) • K.d i j
@@ -51,8 +62,8 @@ def scaleDifferentialXIso (K : CochainComplex C ℤ) (ε : ℤ → ℤˣ) (k : �
     (K.scaleDifferential ε).X k ≅ K.X k :=
   Iso.refl _
 
-/-- The differential of `K.scaleDifferential ε` out of degree `i` is `ε i` times that of `K`,
-under the identifications of terms. -/
+/-- The differential of {lean}`K.scaleDifferential ε` out of degree {lean}`i` is {lean}`ε i` times
+that of {lean}`K`, under the identifications of terms. -/
 @[reassoc (attr := simp)]
 theorem scaleDifferential_d (K : CochainComplex C ℤ) (ε : ℤ → ℤˣ) (i j : ℤ) :
     (K.scaleDifferential ε).d i j ≫ (K.scaleDifferentialXIso ε j).hom =
@@ -62,15 +73,15 @@ theorem scaleDifferential_d (K : CochainComplex C ℤ) (ε : ℤ → ℤˣ) (i j
   -- The two sides use the `ℤ`-action on morphisms through different, defeq instance paths.
   rfl
 
-/-- The differential of `K.scaleDifferential ε` out of degree `i` is `ε i` times that of `K`,
-transported along the identifications of terms. -/
+/-- The differential of {lean}`K.scaleDifferential ε` out of degree {lean}`i` is {lean}`ε i` times
+that of {lean}`K`, transported along the identifications of terms. -/
 theorem scaleDifferential_d_eq (K : CochainComplex C ℤ) (ε : ℤ → ℤˣ) (i j : ℤ) :
     (K.scaleDifferential ε).d i j = (ε i : ℤ) •
       ((K.scaleDifferentialXIso ε i).hom ≫ K.d i j ≫ (K.scaleDifferentialXIso ε j).inv) := by
   rw [← cancel_mono (K.scaleDifferentialXIso ε j).hom]
   simp [Preadditive.zsmul_comp]
 
-/-- The comparison of degree `k`: multiplication by `c k`. -/
+/-- The comparison of degree {lean}`k`: multiplication by {lean}`c k`. -/
 private def scaleDifferentialIsoX (K : CochainComplex C ℤ) (ε c : ℤ → ℤˣ) (k : ℤ) :
     (K.scaleDifferential ε).X k ≅ K.X k where
   hom := (c k : ℤ) • (K.scaleDifferentialXIso ε k).hom
@@ -82,8 +93,9 @@ private def scaleDifferentialIsoX (K : CochainComplex C ℤ) (ε c : ℤ → ℤ
     simp [Preadditive.zsmul_comp, Preadditive.comp_zsmul, smul_smul, ← Units.val_mul,
       Int.units_mul_self]
 
-/-- **The sign comparison.** If the signs `c` satisfy `c (i + 1) * ε i = c i`, multiplying the
-term of degree `k` by `c k` is an isomorphism from `K.scaleDifferential ε` to `K`. -/
+/-- *The sign comparison.* If the signs {lean}`c` satisfy $`c(i + 1) \cdot \varepsilon(i) = c(i)`,
+multiplying the term of degree $`k` by $`c(k)` is an isomorphism from {lean}`K.scaleDifferential ε`
+to {lean}`K`. -/
 def scaleDifferentialIso (K : CochainComplex C ℤ) (ε c : ℤ → ℤˣ)
     (hc : ∀ i, c (i + 1) * ε i = c i) : K.scaleDifferential ε ≅ K :=
   HomologicalComplex.Hom.isoOfComponents (K.scaleDifferentialIsoX ε c) (by

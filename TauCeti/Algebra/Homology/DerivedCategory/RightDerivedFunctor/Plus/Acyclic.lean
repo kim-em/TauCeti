@@ -8,42 +8,47 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.LongExactSequence
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Plus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right acyclic objects and Leray's acyclicity lemma
 
-Let `F : C ⥤ D` be an additive functor between abelian categories, where `C` has enough
-injectives. An object `B` of `C` is *right acyclic* for `F`
-(`CategoryTheory.Functor.IsRightAcyclic`) when the cohomology of Mathlib's bounded below right
-derived functor `F.rightDerivedFunctorPlus` at `B` placed in degree `0` vanishes in every positive
-degree. Equivalently, the classical right derived functors `RⁿF(B)` vanish for `n > 0`
-(`CategoryTheory.Functor.isRightAcyclic_iff`); in particular the notion does not depend on the
-choice of derived categories.
+Let $`F \colon C \to D` be an additive functor between abelian categories, where $`C` has enough
+injectives. An object $`B` of $`C` is _right acyclic_ for $`F`
+({forward}`CategoryTheory.Functor.IsRightAcyclic`) when the cohomology of Mathlib's bounded below
+right derived functor {name}`CategoryTheory.Functor.rightDerivedFunctorPlus` of $`F` at $`B` placed
+in degree $`0` vanishes in every positive degree. Equivalently, the classical right derived functors
+$`R^nF(B)` vanish for $`n > 0` ({forward}`CategoryTheory.Functor.isRightAcyclic_iff`); in particular
+the notion does not depend on the choice of derived categories.
 
-Injective objects are right acyclic, and so is every object when `F` is exact. Right acyclic
-objects contain the zero objects and are closed under isomorphisms and direct summands, and, by
-the long exact sequence of right derived functors, under extensions, hence under finite direct
-sums (`ObjectProperty.prop_biprod`); these are registered as instances of Mathlib's
-`ObjectProperty` closure classes. They are also closed under cokernels of monomorphisms between
-right acyclic objects (`CategoryTheory.Functor.isRightAcyclic_X₃_of_shortExact`). A left exact
-functor sends a short exact sequence whose first term is right acyclic to a short exact
-sequence, as the long exact sequence shows
-(`CategoryTheory.Functor.shortExact_map_of_isZero_rightDerived_one`).
+Injective objects are right acyclic, and so is every object when $`F` is exact. Right acyclic
+objects contain the zero objects and are closed under isomorphisms and direct summands, and, by the
+long exact sequence of right derived functors, under extensions, hence under finite direct sums
+({name (full := CategoryTheory.ObjectProperty.prop_biprod)}`ObjectProperty.prop_biprod`); these are
+registered as instances of Mathlib's
+{forward_lean (ns := CategoryTheory.Functor.IsRightAcyclic)}`ObjectProperty` closure classes. They
+are also closed under cokernels of monomorphisms between right acyclic objects
+({forward}`CategoryTheory.Functor.isRightAcyclic_X₃_of_shortExact`). A left exact functor sends a
+short exact sequence whose first term is right acyclic to a short exact sequence, as the long exact
+sequence shows ({name}`CategoryTheory.Functor.shortExact_map_of_isZero_rightDerived_one`).
 
 So right acyclic objects form a class adapted to a left exact functor in the sense of
-`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app`, which gives **Leray's acyclicity
-lemma** (`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_isRightAcyclic`): for a
-left exact `F` and a bounded below complex `L` of right acyclic objects, the map
-`F(L) ⟶ RF(L)` is an isomorphism in the bounded below derived category of `D`. Thus such
-complexes compute the right derived functor, as injective complexes do. Conversely, for a left
-exact `F`, an object `B` is right acyclic exactly when `F(B[0]) ⟶ RF(B[0])` is an isomorphism
-(`CategoryTheory.Functor.isRightAcyclic_iff_isIso_rightDerivedFunctorPlusUnit_app_single`).
+{name}`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app`, which gives *Leray's
+acyclicity lemma*
+({forward}`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_isRightAcyclic`): for a
+left exact $`F` and a bounded below complex $`L` of right acyclic objects, the map $`F(L) \to RF(L)`
+is an isomorphism in the bounded below derived category of $`D`. Thus such complexes compute the
+right derived functor, as injective complexes do. Conversely, for a left exact $`F`, an object $`B`
+is right acyclic exactly when $`F(B[0]) \to RF(B[0])` is an isomorphism
+({forward}`CategoryTheory.Functor.isRightAcyclic_iff_isIso_rightDerivedFunctorPlusUnit_app_single`).
 
 ## References
 
 * The Stacks Project, Derived Categories, Lemma 13.16.4 (tag 015C) and Lemma 13.16.7
   (tag 015E).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Definition 2.4.1 and Exercise 2.4.3 (acyclic resolutions).
 -/
 
@@ -59,16 +64,17 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [EnoughInjectives C]
   [HasDerivedCategory.{w} C] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   [HasDerivedCategory.{w'} D] (F : C ⥤ D) [F.Additive]
 
-/-- An object `B` is *right acyclic* for an additive functor `F` when the cohomology of the
-bounded below right derived functor `RF = F.rightDerivedFunctorPlus` at `B` placed in degree `0`
-vanishes in every positive degree. By `CategoryTheory.Functor.isRightAcyclic_iff`, this says that
-the classical right derived functors `RⁿF(B)` vanish for `n > 0`. -/
+/-- An object {lean}`B` is _right acyclic_ for an additive functor {lean}`F` when the cohomology of
+the bounded below right derived functor $`RF`, that is {lean}`F.rightDerivedFunctorPlus` at
+{lean}`B` placed in degree $`0` vanishes in every positive degree. By
+{forward}`CategoryTheory.Functor.isRightAcyclic_iff`, this says that the classical right derived
+functors $`R^nF(B)` vanish for $`n > 0`. -/
 def IsRightAcyclic (B : C) : Prop :=
   ∀ i : ℤ, 0 < i → IsZero ((Plus.homologyFunctor D i).obj
     (F.rightDerivedFunctorPlus.obj ((Plus.singleFunctor C 0).obj B)))
 
-/-- An object is right acyclic for `F` if and only if the classical right derived functors
-`RⁿF` vanish on it for `n > 0`. -/
+/-- An object is right acyclic for {lean}`F` if and only if the classical right derived functors
+$`R^nF` vanish on it for $`n > 0`. -/
 lemma isRightAcyclic_iff (B : C) :
     F.IsRightAcyclic B ↔ ∀ n : ℕ, IsZero ((F.rightDerived (n + 1)).obj B) := by
   refine ⟨fun h n ↦ ?_, fun h i hi ↦ ?_⟩
@@ -78,7 +84,7 @@ lemma isRightAcyclic_iff (B : C) :
     exact (h n).of_iso ((F.rightDerivedFunctorPlusHomologyIso (n + 1)).app B)
 
 variable {F} in
-/-- The classical right derived functors `RⁿF`, `n > 0`, vanish on a right acyclic object. -/
+/-- The classical right derived functors $`R^nF`, $`n > 0`, vanish on a right acyclic object. -/
 lemma IsRightAcyclic.isZero_rightDerived_obj {B : C} (hB : F.IsRightAcyclic B) (n : ℕ)
     (hn : 0 < n) : IsZero ((F.rightDerived n).obj B) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hn
@@ -94,7 +100,7 @@ lemma isRightAcyclic_of_injective (B : C) [Injective B] : F.IsRightAcyclic B :=
   (F.isRightAcyclic_iff B).2 fun n ↦ F.isZero_rightDerived_obj_injective_succ n B
 
 /-- Zero objects are right acyclic for every additive functor; with closure under isomorphisms,
-`ObjectProperty.prop_of_isZero` applies to every zero object. -/
+{name}`ObjectProperty.prop_of_isZero` applies to every zero object. -/
 instance : ObjectProperty.ContainsZero F.IsRightAcyclic where
   exists_zero := ⟨_, isZero_zero C,
     (F.isRightAcyclic_iff _).2 fun n ↦ (F.rightDerived (n + 1)).map_isZero (isZero_zero C)⟩
@@ -103,16 +109,17 @@ instance : ObjectProperty.ContainsZero F.IsRightAcyclic where
 lemma isRightAcyclic_of_preservesHomology [F.PreservesHomology] (B : C) : F.IsRightAcyclic B :=
   (F.isRightAcyclic_iff B).2 (F.isZero_rightDerived_succ B)
 
-/-- A direct summand of a right acyclic object is right acyclic: if `B` is a retract of a right
-acyclic object `B'`, then `B` is right acyclic. -/
+/-- A direct summand of a right acyclic object is right acyclic: if $`B` is a retract of a right
+acyclic object $`B'`, then $`B` is right acyclic. -/
 instance : ObjectProperty.IsStableUnderRetracts F.IsRightAcyclic where
   of_retract {B B'} h hB' := (F.isRightAcyclic_iff B).2 fun n ↦ (IsZero.iff_id_eq_zero _).2 <| by
     let h' := h.map (F.rightDerived (n + 1))
     rw [← h'.retract, ((F.isRightAcyclic_iff B').1 hB' n).eq_of_src h'.r 0, comp_zero]
 
-/-- In a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` whose first two terms are right acyclic,
-the third term is right acyclic: `R^{n+1}F(X₃)` sits between `R^{n+1}F(X₂)` and `R^{n+2}F(X₁)`
-in the long exact sequence of right derived functors. -/
+/-- In a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` whose first two
+terms are right acyclic, the third term is right acyclic: $`R^{n+1}F(X_3)` sits between
+$`R^{n+1}F(X_2)` and $`R^{n+2}F(X_1)` in the long exact sequence of right derived functors. -/
 lemma isRightAcyclic_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : F.IsRightAcyclic S.X₁) (h₂ : F.IsRightAcyclic S.X₂) : F.IsRightAcyclic S.X₃ :=
   (F.isRightAcyclic_iff _).2 fun n ↦
@@ -121,18 +128,18 @@ lemma isRightAcyclic_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
       ((h₁.isZero_rightDerived_obj (n + 2) (by lia)).eq_of_tgt _ _)
 
 /-- Right acyclic objects are closed under extensions: in a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` whose outer terms are right acyclic, the middle term is right acyclic.
-Hence `ObjectProperty.prop_biprod` shows that finite direct sums of right acyclic objects are
-right acyclic. -/
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` whose outer terms
+are right acyclic, the middle term is right acyclic. Hence {name}`ObjectProperty.prop_biprod` shows
+that finite direct sums of right acyclic objects are right acyclic. -/
 instance : ObjectProperty.IsClosedUnderExtensions F.IsRightAcyclic where
   prop_X₂_of_shortExact hS h₁ h₃ := (F.isRightAcyclic_iff _).2 fun n ↦
     (F.rightDerived_exact₂ hS (n + 1)).isZero_X₂
       (((F.isRightAcyclic_iff _).1 h₁ n).eq_of_src _ _)
       (((F.isRightAcyclic_iff _).1 h₃ n).eq_of_tgt _ _)
 
-/-- **Leray's acyclicity lemma.** For a left exact functor `F` and a bounded below complex `L`
-whose terms are right acyclic for `F`, the map `F(L) ⟶ RF(L)` is an isomorphism in the bounded
-below derived category of `D`. -/
+/-- *Leray's acyclicity lemma.* For a left exact functor {lean}`F` and a bounded below complex
+{lean}`L` whose terms are right acyclic for {lean}`F`, the map $`F(L) \to RF(L)` is an isomorphism
+in the bounded below derived category of {lean}`D`. -/
 theorem isIso_rightDerivedFunctorPlusUnit_app_of_isRightAcyclic [PreservesFiniteLimits F]
     (L : CochainComplex.Plus C) (hL : ∀ n : ℤ, F.IsRightAcyclic (L.obj.X n)) :
     IsIso (F.rightDerivedFunctorPlusUnit.app L) :=
@@ -142,10 +149,10 @@ theorem isIso_rightDerivedFunctorPlusUnit_app_of_isRightAcyclic [PreservesFinite
       (h₁.isZero_rightDerived_obj 1 one_pos))
     (fun Y _ ↦ F.isRightAcyclic_of_injective Y) L hL
 
-/-- For a left exact functor `F`, an object `B` is right acyclic if and only if the map
-`F(B[0]) ⟶ RF(B[0])` is an isomorphism, that is, `RF(B[0]) ≅ F(B)[0]` through this map. Here
-`B[0]` is the single complex `(CochainComplex.singleFunctor C 0).obj B`, regarded as a bounded
-below complex. -/
+/-- For a left exact functor {lean}`F`, an object {lean}`B` is right acyclic if and only if the map
+$`F(B[0]) \to RF(B[0])` is an isomorphism, that is, $`RF(B[0]) \cong F(B)[0]` through this map. Here
+$`B[0]` is the single complex {lean}`(CochainComplex.singleFunctor C 0).obj B`, regarded as a
+bounded below complex. -/
 theorem isRightAcyclic_iff_isIso_rightDerivedFunctorPlusUnit_app_single [PreservesFiniteLimits F]
     (B : C) : F.IsRightAcyclic B ↔ IsIso (F.rightDerivedFunctorPlusUnit.app
       ⟨(CochainComplex.singleFunctor C 0).obj B, 0, inferInstance⟩) := by

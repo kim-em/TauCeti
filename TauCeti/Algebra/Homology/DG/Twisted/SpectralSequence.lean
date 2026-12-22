@@ -13,52 +13,60 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive
 public import TauCeti.Algebra.Homology.DG.Module.Right.Cohomology
 import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Splitting
 import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of the twisted complex
 
-The canonical index filtration `TwistingCocycle.twistedIndexSubobject` gives a spectral sequence
-of the twisted cochain complex. Strong convergence follows from the generic
-`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite` in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Convergence`, using
-`TwistingCocycle.twistedIndexSubobject_eq_bot` and
-`TwistingCocycle.twistedIndexSubobject_eq_top` to supply the finite filtration bounds.
+The canonical index filtration
+{name (full := TauCeti.TwistingCocycle.twistedIndexSubobject)}`TwistingCocycle.twistedIndexSubobject`
+gives a spectral sequence of the twisted cochain complex. Strong convergence follows from the
+generic {name}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite` in
+{module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Convergence`, using
+{name (full := TauCeti.TwistingCocycle.twistedIndexSubobject_eq_bot)}`TwistingCocycle.twistedIndexSubobject_eq_bot`
+and
+{name (full := TauCeti.TwistingCocycle.twistedIndexSubobject_eq_top)}`TwistingCocycle.twistedIndexSubobject_eq_top`
+to supply the finite filtration bounds.
 
-The convergence theorems below bound only the cohomology `H(ℳ)` of the coefficients, which for a
-DG local system is its homology, and not the coefficients themselves. The `(i + 1)`-st graded piece
-`F_{i+1} / F_i` of the index filtration is the twisted complex of the zero cocycle on the
-generators of index `i + 1`, whose cohomology in degree `k` is a product of copies of
-`H^{k+i+1}(ℳ)`; so it has no cohomology in degree `k` when `H^{k+i+1}(ℳ) = 0`
-(`TwistingCocycle.isZero_homology_cokernel_twistedIndexSubobject_of_cohomologyGrading_eq_bot`).
-The stage `F_p` is built from the graded pieces below it by short exact sequences, so it has no
-cohomology in degree `k` when `H^{k+j}(ℳ) = 0` for every `j ≤ p`
-(`TwistingCocycle.isZero_homology_twistedIndexSubobject_of_cohomologyGrading_eq_bot`).
+The convergence theorems below bound only the cohomology $`H(\mathcal{M})` of the coefficients,
+which for a DG local system is its homology, and not the coefficients themselves. The $`(i + 1)`-st
+graded piece $`F_{i+1} / F_i` of the index filtration is the twisted complex of the zero cocycle on
+the generators of index $`i + 1`, whose cohomology in degree $`k` is a product of copies of
+$`H^{k+i+1}(\mathcal{M})`; so it has no cohomology in degree $`k` when $`H^{k+i+1}(\mathcal{M}) = 0`
+({forward (full := TauCeti.TwistingCocycle.isZero_homology_cokernel_twistedIndexSubobject_of_cohomologyGrading_eq_bot)}`TwistingCocycle.isZero_homology_cokernel_twistedIndexSubobject_of_cohomologyGrading_eq_bot`).
+The stage $`F_p` is built from the graded pieces below it by short exact sequences, so it has no
+cohomology in degree $`k` when $`H^{k+j}(\mathcal{M}) = 0` for every $`j \le p`
+({forward (full := TauCeti.TwistingCocycle.isZero_homology_twistedIndexSubobject_of_cohomologyGrading_eq_bot)}`TwistingCocycle.isZero_homology_twistedIndexSubobject_of_cohomologyGrading_eq_bot`).
 
 When the cohomology of the coefficients vanishes in positive degrees and the generators have index
-greater than `a`, the graded pieces therefore have no cohomology in high degrees, so the generic
-`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive` gives a strong convergence
-isomorphism `TwistingCocycle.indexSpectralSequencePageXIsoGraded` whose page bound depends only on
-`a` and `(p, q)`, not on the largest index of a generator. This is the form used for continuation
-systems in `TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Convergence`. It holds in
-particular for coefficients concentrated in cohomological degrees `≤ 0`, for which the twisted
-complex and the graded pieces themselves vanish in high degrees
-(`TwistingCocycle.isZero_twistedCochainComplex_X`,
-`TwistingCocycle.isZero_cokernel_twistedIndexSubobject_X`).
-
-Dually, when the cohomology of the coefficients vanishes in degrees `< k₀` and the generators have
-index at most `b`, the stage `F_p` has no cohomology in degrees `k` with `k + p < k₀`, and the
-filtration reaches the whole twisted complex at `b`. The same generic theorem then gives a strong
+greater than $`a`, the graded pieces therefore have no cohomology in high degrees, so the generic
+{name}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive` gives a strong
 convergence isomorphism
-`TauCeti.TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIndBoundedAbove` whose page bound
-depends only on `k₀`, `b` and `(p, q)`, not on the smallest index of a generator. For
-coefficients concentrated in cohomological degrees `≥ k₀` the stage `F_p` itself vanishes in those
-degrees (`TauCeti.TwistingCocycle.isZero_twistedIndexSubobject_X`).
+{forward (full := TauCeti.TwistingCocycle.indexSpectralSequencePageXIsoGraded)}`TwistingCocycle.indexSpectralSequencePageXIsoGraded`
+whose page bound depends only on $`a` and $`(p, q)`, not on the largest index of a generator. This
+is the form used for continuation systems in
+{module -checked}`TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Convergence`. It holds in
+particular for coefficients concentrated in cohomological degrees $`\le 0`, for which the twisted
+complex and the graded pieces themselves vanish in high degrees
+({forward (full := TauCeti.TwistingCocycle.isZero_twistedCochainComplex_X)}`TwistingCocycle.isZero_twistedCochainComplex_X`,
+{forward (full := TauCeti.TwistingCocycle.isZero_cokernel_twistedIndexSubobject_X)}`TwistingCocycle.isZero_cokernel_twistedIndexSubobject_X`).
 
-These bounds on `H(ℳ)` are the conditions on the coefficients in conditions (A) and (B) of
-Barraud–Damian–Humilière–Oancea, Theorem 3.49(ii). Both isomorphisms are instances of
-`TauCeti.TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero`, the generic theorem for
-the exhaustive index filtration, whose hypotheses are the vanishing of the cohomology of a stage
-`F_{q-r+2}` and of the graded pieces `F_{i+1} / F_i` with `q + r - 1 ≤ i`.
+Dually, when the cohomology of the coefficients vanishes in degrees $`< k_0` and the generators have
+index at most $`b`, the stage $`F_p` has no cohomology in degrees $`k` with $`k + p < k_0`, and the
+filtration reaches the whole twisted complex at $`b`. The same generic theorem then gives a strong
+convergence isomorphism
+{forward}`TauCeti.TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIndBoundedAbove` whose page
+bound depends only on $`k_0`, $`b` and $`(p, q)`, not on the smallest index of a generator. For
+coefficients concentrated in cohomological degrees $`\ge k_0` the stage $`F_p` itself vanishes in
+those degrees ({name}`TauCeti.TwistingCocycle.isZero_twistedIndexSubobject_X`).
+
+These bounds on $`H(\mathcal{M})` are the conditions on the coefficients in conditions (A) and (B)
+of Barraud–Damian–Humilière–Oancea, Theorem 3.49(ii). Both isomorphisms are instances of
+{forward}`TauCeti.TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero`, the generic theorem
+for the exhaustive index filtration, whose hypotheses are the vanishing of the cohomology of a stage
+$`F_{q-r+2}` and of the graded pieces $`F_{i+1} / F_i` with $`q + r - 1 \le i`.
 
 ## References
 
@@ -86,10 +94,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   (m : TwistingCocycle 𝒜 d P ind) (hM : IsDGRightModule h ℳ dM)
 
-/-- The **index spectral sequence** of the twisted complex of a twisting cocycle: the spectral
-sequence of its index filtration.  On its first page, numbered `2`, the object at `(p, q)` is the
-cohomology `H^{p+q}(F_{q+1} / F_q)` of a graded piece of the index filtration
-(`CochainComplex.spectralSequenceFirstPageXIsoCokernel`). -/
+/-- The *index spectral sequence* of the twisted complex of a twisting cocycle: the spectral
+sequence of its index filtration.  On its first page, numbered $`2`, the object at $`(p, q)` is the
+cohomology $`H^{p+q}(F_{q+1} / F_q)` of a graded piece of the index filtration
+({name}`CochainComplex.spectralSequenceFirstPageXIsoCokernel`). -/
 noncomputable abbrev indexSpectralSequence :=
   CochainComplex.spectralSequence
     (CochainComplex.filtrationFunctor
@@ -99,9 +107,9 @@ section Convergence
 
 variable {dM}
 
-/-- For coefficients concentrated in cohomological degrees `≤ 0`, the twisted complex vanishes in
-each degree `k` with `0 < k + ind x` for every generator `x`: the component of an element of
-degree `k` at `x` lies in `ℳ (k + ind x)`. -/
+/-- For coefficients concentrated in cohomological degrees $`\le 0`, the twisted complex vanishes in
+each degree {lean}`k` with $`0 < k + \operatorname{ind}(x)` for every generator $`x`: the component
+of an element of degree {lean}`k` at $`x` lies in $`\mathcal{M}(k + \operatorname{ind}(x))`. -/
 theorem isZero_twistedCochainComplex_X (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {k : ℤ}
     (hk : ∀ x, 0 < k + ind x) : IsZero ((m.twistedCochainComplex dM hM).X k) := by
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -114,8 +122,8 @@ theorem isZero_twistedCochainComplex_X (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {k 
   rw [hℳ _ (hk x), Submodule.mem_bot] at hf hg
   rw [hf, hg]
 
-/-- For coefficients concentrated in cohomological degrees `≤ 0`, the graded piece
-`F_{i+1} / F_i` of the index filtration vanishes in each degree `k` with `0 < k + i + 1`. -/
+/-- For coefficients concentrated in cohomological degrees $`\le 0`, the graded piece
+$`F_{i+1} / F_i` of the index filtration vanishes in each degree {lean}`k` with $`0 < k + i + 1`. -/
 theorem isZero_cokernel_twistedIndexSubobject_X (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {i k : ℤ}
     (hik : 0 < k + (i + 1)) :
     IsZero ((cokernel (Subobject.ofLE (m.twistedIndexSubobject hM i)
@@ -126,10 +134,10 @@ theorem isZero_cokernel_twistedIndexSubobject_X (hℳ : ∀ k, 0 < k → ℳ k =
       fun x ↦ by rw [x.property]; exact hik)
     ((HomologicalComplex.eval _ _ k).mapIso (m.twistedIndexSubobjectCokernelIso dM hM i))
 
-/-- **The graded piece `F_{i+1} / F_i` of the index filtration has no cohomology in degree `k` when
-`H^{k+i+1}(ℳ) = 0`.** It is the twisted complex of the zero cocycle on the generators of index
-`i + 1`, whose cohomology in degree `k` is a product of copies of `H^{k+i+1}(ℳ)`
-(`TauCeti.isZero_indexGradedPieceComplex_homology`). -/
+/-- *The graded piece $`F_{i+1} / F_i` of the index filtration has no cohomology in degree {lean}`k`
+when $`H^{k+i+1}(\mathcal{M}) = 0`.* It is the twisted complex of the zero cocycle on the generators
+of index $`i + 1`, whose cohomology in degree {lean}`k` is a product of copies of
+$`H^{k+i+1}(\mathcal{M})` ({name}`TauCeti.isZero_indexGradedPieceComplex_homology`). -/
 theorem isZero_homology_cokernel_twistedIndexSubobject_of_cohomologyGrading_eq_bot {i k : ℤ}
     (hH : hM.cohomologyGrading (k + (i + 1)) = ⊥) :
     IsZero ((cokernel (Subobject.ofLE (m.twistedIndexSubobject hM i)
@@ -138,10 +146,10 @@ theorem isZero_homology_cokernel_twistedIndexSubobject_of_cohomologyGrading_eq_b
   (isZero_indexGradedPieceComplex_homology hM ind hH).of_iso
     (HomologicalComplex.homologyMapIso (m.twistedIndexSubobjectCokernelIso dM hM i) k)
 
-/-- **Vanishing of the index spectral sequence in a low coefficient degree.** If
-`H^{p+2q+1}(ℳ) = 0`, the object at `(p, q)` of every page `r ≥ 2` of the index spectral sequence
-vanishes: on the first page it is the cohomology in degree `p + q` of the graded piece
-`F_{q+1} / F_q`, a product of copies of `H^{p+2q+1}(ℳ)`. -/
+/-- *Vanishing of the index spectral sequence in a low coefficient degree.* If
+$`H^{p+2q+1}(\mathcal{M}) = 0`, the object at $`(p, q)` of every page $`r \ge 2` of the index
+spectral sequence vanishes: on the first page it is the cohomology in degree $`p + q` of the graded
+piece $`F_{q+1} / F_q`, a product of copies of $`H^{p+2q+1}(\mathcal{M})`. -/
 theorem isZero_indexSpectralSequence_page_X_of_cohomologyGrading_eq_bot (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ) (hH : hM.cohomologyGrading (pq.1 + 2 * pq.2 + 1) = ⊥) :
     IsZero (((m.indexSpectralSequence dM hM).page r hr).X pq) :=
@@ -153,8 +161,8 @@ theorem isZero_indexSpectralSequence_page_X_of_cohomologyGrading_eq_bot (r : ℤ
           (m.twistedIndexSubobjectCokernelIso dM hM pq.2)).symm)).of_iso
       (m.indexSpectralSequenceFirstPageXIso dM hM pq)) r hr
 
-/-- If every generator has index greater than `a`, then each stage `F_j` of the index filtration
-with `j ≤ a` is zero, so it has no cohomology. -/
+/-- If every generator has index greater than {lean}`a`, then each stage $`F_j` of the index
+filtration with $`j \le a` is zero, so it has no cohomology. -/
 theorem isZero_homology_twistedIndexSubobject_of_lt_ind {a : ℤ} (ha : ∀ x, a < ind x) {j : ℤ}
     (hj : j ≤ a) (n : ℤ) :
     IsZero ((m.twistedIndexSubobject hM j :
@@ -162,9 +170,10 @@ theorem isZero_homology_twistedIndexSubobject_of_lt_ind {a : ℤ} (ha : ∀ x, a
   Subobject.isZero_homology_of_eq_bot _ (le_bot_iff.mp ((m.twistedIndexSubobject_mono hM
     hj).trans (m.twistedIndexSubobject_eq_bot hM ha).le)) _
 
-/-- The complex `F_p` of the index filtration has no cohomology in degree `k` when `H^{k+j}(ℳ) = 0`
-for every `j ≤ p`, by induction on `p` along the short exact sequences
-`F_p ⟶ F_{p+1} ⟶ F_{p+1} / F_p`, starting below all indices, where `F_p` is zero. -/
+/-- The complex $`F_p` of the index filtration has no cohomology in degree {lean}`k` when
+$`H^{k+j}(\mathcal{M}) = 0` for every $`j \le p`, by induction on {lean}`p` along the short exact
+sequences $`F_p \longrightarrow F_{p+1} \longrightarrow F_{p+1} / F_p`, starting below all indices,
+where $`F_p` is zero. -/
 private theorem isZero_homology_twistedIndexCochainComplex_of_cohomologyGrading_eq_bot (k : ℤ)
     (p : ℤ) (hH : ∀ j ≤ p, hM.cohomologyGrading (k + j) = ⊥) :
     IsZero ((m.twistedIndexCochainComplex hM p).homology k) := by
@@ -186,9 +195,9 @@ private theorem isZero_homology_twistedIndexCochainComplex_of_cohomologyGrading_
       ((isZero_indexGradedPieceComplex_homology hM ind (hH (p + 1) le_rfl)).eq_of_tgt _ _)
   | pred p _ _ => exact hbot _ (by omega)
 
-/-- **The stage `F_p` of the index filtration has no cohomology in degree `k` when
-`H^{k+j}(ℳ) = 0` for every `j ≤ p`.** The graded pieces `F_{j+1} / F_j` with `j < p` have no
-cohomology in degree `k`, and `F_p` is zero below all indices. -/
+/-- *The stage $`F_p` of the index filtration has no cohomology in degree {lean}`k` when
+$`H^{k+j}(\mathcal{M}) = 0` for every $`j \le p`.* The graded pieces $`F_{j+1} / F_j` with $`j < p`
+have no cohomology in degree {lean}`k`, and $`F_p` is zero below all indices. -/
 theorem isZero_homology_twistedIndexSubobject_of_cohomologyGrading_eq_bot {p k : ℤ}
     (hH : ∀ j ≤ p, hM.cohomologyGrading (k + j) = ⊥) :
     IsZero ((m.twistedIndexSubobject hM p :
@@ -198,8 +207,8 @@ theorem isZero_homology_twistedIndexSubobject_of_cohomologyGrading_eq_bot {p k :
       (m.twistedIndexSubobject hM) (m.twistedIndexSubobject_mono hM) p).symm ≪≫
         m.twistedIndexFiltrationFunctorObjIso dM hM p) k)
 
-/-- If every generator has index at most `b`, then each graded piece `F_{i+1} / F_i` of the index
-filtration with `b ≤ i` is zero, so it has no cohomology. -/
+/-- If every generator has index at most {lean}`b`, then each graded piece $`F_{i+1} / F_i` of the
+index filtration with $`b \le i` is zero, so it has no cohomology. -/
 theorem isZero_homology_cokernel_twistedIndexSubobject_of_ind_le {b : ℤ} (hb : ∀ x, ind x ≤ b)
     {i : ℤ} (hi : b ≤ i) (n : ℤ) :
     IsZero ((cokernel (Subobject.ofLE (m.twistedIndexSubobject hM i)
@@ -210,12 +219,13 @@ theorem isZero_homology_cokernel_twistedIndexSubobject_of_ind_le {b : ℤ} (hb :
       (m.twistedIndexSubobject_eq_top hM fun x ↦
         (hb x).trans (hi.trans (Int.le_add_one le_rfl))).symm) _
 
-/-- **Strong convergence of the index spectral sequence, from vanishing at both ends.** Suppose
-that, on page `r ≥ 2`, the stage `F_{q-r+2}` of the index filtration has no cohomology in degree
-`p + q + 1` and the graded pieces `F_{i+1} / F_i` with `q + r - 1 ≤ i` have no cohomology in degree
-`p + q - 1`. Then the object at `(p, q)` is the graded piece `F_{q+1} H^{p+q} / F_q H^{p+q}` of the
-filtration of the cohomology of the twisted complex: the index filtration is exhaustive
-(`TwistingCocycle.exists_mem_range_twistedIndexSubobject_arrow_f`). -/
+/-- *Strong convergence of the index spectral sequence, from vanishing at both ends.* Suppose that,
+on page $`r \ge 2`, the stage $`F_{q-r+2}` of the index filtration has no cohomology in degree
+$`p + q + 1` and the graded pieces $`F_{i+1} / F_i` with $`q + r - 1 \le i` have no cohomology in
+degree $`p + q - 1`. Then the object at $`(p, q)` is the graded piece
+$`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology of the twisted complex: the
+index filtration is exhaustive
+({name}`TwistingCocycle.exists_mem_range_twistedIndexSubobject_arrow_f`). -/
 noncomputable def indexSpectralSequencePageXIsoGradedOfIsZero (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (h₀ : IsZero ((m.twistedIndexSubobject hM (pq.2 - r + 2) :
       CochainComplex (ModuleCat.{max uP uM} R) ℤ).homology (pq.1 + pq.2 + 1)))
@@ -230,8 +240,8 @@ noncomputable def indexSpectralSequencePageXIsoGradedOfIsZero (r : ℤ) (hr : 2 
     (m.exists_mem_range_twistedIndexSubobject_arrow_f hM _) h₀ h₃
 
 /-- The strong convergence isomorphism
-`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero` is the generic strong convergence
-isomorphism of an exhaustive filtration. -/
+{name}`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero` is the generic strong
+convergence isomorphism of an exhaustive filtration. -/
 theorem indexSpectralSequencePageXIsoGradedOfIsZero_eq (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (h₀ : IsZero ((m.twistedIndexSubobject hM (pq.2 - r + 2) :
       CochainComplex (ModuleCat.{max uP uM} R) ℤ).homology (pq.1 + pq.2 + 1)))
@@ -245,11 +255,12 @@ theorem indexSpectralSequencePageXIsoGradedOfIsZero_eq (r : ℤ) (hr : 2 ≤ r) 
   -- The isomorphism is defined as this generic isomorphism.
   (rfl)
 
-/-- **Strong convergence of the index spectral sequence.** Suppose that the cohomology of the
-coefficients vanishes in positive degrees and that every generator has index greater than `a`.
-Then, on every page `r ≥ 2` with `q - r + 2 ≤ a` and `2 ≤ p + 2q + r`, the object at `(p, q)` is
-the graded piece `F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology of the twisted
-complex. The bound on `r` does not depend on the largest index of a generator. -/
+/-- *Strong convergence of the index spectral sequence.* Suppose that the cohomology of the
+coefficients vanishes in positive degrees and that every generator has index greater than {lean}`a`.
+Then, on every page $`r \ge 2` with $`q - r + 2 \le a` and $`2 \le p + 2q + r`, the object at
+$`(p, q)` is the graded piece $`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology
+of the twisted complex. The bound on {lean}`r` does not depend on the largest index of a generator.
+-/
 noncomputable def indexSpectralSequencePageXIsoGraded
     (hH : ∀ k, 0 < k → hM.cohomologyGrading k = ⊥) {a : ℤ}
     (ha : ∀ x, a < ind x) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hra : pq.2 - r + 2 ≤ a)
@@ -262,8 +273,8 @@ noncomputable def indexSpectralSequencePageXIsoGraded
     fun _ _ ↦ m.isZero_homology_cokernel_twistedIndexSubobject_of_cohomologyGrading_eq_bot hM
       (hH _ (by omega))
 
-/-- The strong convergence isomorphism `TwistingCocycle.indexSpectralSequencePageXIsoGraded` is
-an instance of `TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero`. -/
+/-- The strong convergence isomorphism {name}`TwistingCocycle.indexSpectralSequencePageXIsoGraded`
+is an instance of {name}`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero`. -/
 theorem indexSpectralSequencePageXIsoGraded_eq (hH : ∀ k, 0 < k → hM.cohomologyGrading k = ⊥)
     {a : ℤ}
     (ha : ∀ x, a < ind x) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hra : pq.2 - r + 2 ≤ a)
@@ -276,12 +287,13 @@ theorem indexSpectralSequencePageXIsoGraded_eq (hH : ∀ k, 0 < k → hM.cohomol
   -- The isomorphism is defined as this generic isomorphism.
   (rfl)
 
-/-- **Strong convergence of the index spectral sequence for coefficients cohomologically bounded
-below and indices bounded above.** Suppose that the cohomology of the coefficients vanishes in
-degrees `< k₀` and that every generator has index at most `b`. Then, on every page
-`r ≥ 2` with `b ≤ q + r - 1` and `p + 2q + 3 < k₀ + r`, the object at `(p, q)` is the graded piece
-`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology of the twisted complex. The
-bound on `r` depends only on `k₀`, `b` and `(p, q)`, not on the smallest index of a generator. -/
+/-- *Strong convergence of the index spectral sequence for coefficients cohomologically bounded
+below and indices bounded above.* Suppose that the cohomology of the coefficients vanishes in
+degrees $`< k_0` and that every generator has index at most {lean}`b`. Then, on every page
+$`r \ge 2` with $`b \le q + r - 1` and $`p + 2q + 3 < k_0 + r`, the object at $`(p, q)` is the
+graded piece $`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the cohomology of the twisted
+complex. The bound on {lean}`r` depends only on {lean}`k₀`, {lean}`b` and $`(p, q)`, not on the
+smallest index of a generator. -/
 noncomputable def indexSpectralSequencePageXIsoGradedOfIndBoundedAbove {k₀ : ℤ}
     (hH : ∀ k, k < k₀ → hM.cohomologyGrading k = ⊥) {b : ℤ} (hb : ∀ x, ind x ≤ b) (r : ℤ)
     (hr : 2 ≤ r)
@@ -295,8 +307,8 @@ noncomputable def indexSpectralSequencePageXIsoGradedOfIndBoundedAbove {k₀ : �
     fun _ _ ↦ m.isZero_homology_cokernel_twistedIndexSubobject_of_ind_le hM hb (by omega) _
 
 /-- The strong convergence isomorphism
-`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIndBoundedAbove` is an instance of
-`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero`. -/
+{name}`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIndBoundedAbove` is an instance of
+{name}`TwistingCocycle.indexSpectralSequencePageXIsoGradedOfIsZero`. -/
 theorem indexSpectralSequencePageXIsoGradedOfIndBoundedAbove_eq {k₀ : ℤ}
     (hH : ∀ k, k < k₀ → hM.cohomologyGrading k = ⊥) {b : ℤ} (hb : ∀ x, ind x ≤ b) (r : ℤ)
     (hr : 2 ≤ r)

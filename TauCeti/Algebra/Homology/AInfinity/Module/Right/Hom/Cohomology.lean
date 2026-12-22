@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Cohomology
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology and quasi-isomorphisms of right A-infinity modules
 
-The linear part of a morphism of right `A∞` modules commutes with the unary operations.  It
+The linear part of a morphism of right $`A_\infty` modules commutes with the unary operations.  It
 therefore sends cycles to cycles and boundaries to boundaries, inducing a linear map on module
 cohomology.  These induced maps preserve identities and composition.
 
 A module morphism is a quasi-isomorphism when its induced map on cohomology is bijective.  The
 functorial laws immediately give identity, composition, and both two-out-of-three implications.
-This is the invariant inverted in the derived category of `A∞` modules.
+This is the invariant inverted in the derived category of $`A_\infty` modules.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModuleHom.cohomologyMap`: the map induced by the linear part.
-* `TauCeti.AInfinityRightModuleHom.IsQuasiIso`: bijectivity of the induced cohomology map.
-* `TauCeti.AInfinityRightModuleHom.IsQuasiIso.cohomologyLinearEquiv`: the resulting linear
+* {forward}`TauCeti.AInfinityRightModuleHom.cohomologyMap`: the map induced by the linear part.
+* {forward}`TauCeti.AInfinityRightModuleHom.IsQuasiIso`: bijectivity of the induced cohomology map.
+* {forward}`TauCeti.AInfinityRightModuleHom.IsQuasiIso.cohomologyLinearEquiv`: the resulting linear
   equivalence on cohomology.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModuleHom.isQuasiIso_iff`: the quasi-isomorphism condition in terms of
-  cycles, boundaries and the linear part.
+* {forward}`TauCeti.AInfinityRightModuleHom.isQuasiIso_iff`: the quasi-isomorphism condition in
+  terms of cycles, boundaries and the linear part.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 4.1--4.2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 4.1--4.2.
 -/
 
 public section
@@ -131,7 +134,7 @@ theorem cohomologyMap_comp (g : AInfinityRightModuleHom NN PP)
   congr 1
   simp only [linearPart_comp, LinearMap.comp_apply]
 
-/-- A morphism of right `A∞` modules is a quasi-isomorphism when its linear part induces a
+/-- A morphism of right $`A_\infty` modules is a quasi-isomorphism when its linear part induces a
 bijection on cohomology. -/
 def IsQuasiIso (f : AInfinityRightModuleHom MM NN) : Prop :=
   Function.Bijective f.cohomologyMap
@@ -173,14 +176,14 @@ theorem isQuasiIso_iff (f : AInfinityRightModuleHom MM NN) :
     rw [cohomologyMap_cohomologyClass, NN.cohomologyClass_eq_iff]
     simpa using NN.boundaries.neg_mem hxy
 
-/-- The identity morphism of a right `A∞` module is a quasi-isomorphism. -/
+/-- The identity morphism of a right $`A_\infty` module is a quasi-isomorphism. -/
 @[simp]
 theorem isQuasiIso_id (MM : AInfinityRightModule AA M) :
     (AInfinityRightModuleHom.id MM).IsQuasiIso := by
   rw [IsQuasiIso, cohomologyMap_id]
   exact Function.bijective_id
 
-/-- Quasi-isomorphisms of right `A∞` modules are closed under composition. -/
+/-- Quasi-isomorphisms of right $`A_\infty` modules are closed under composition. -/
 theorem IsQuasiIso.comp {g : AInfinityRightModuleHom NN PP}
     {f : AInfinityRightModuleHom MM NN} (hg : g.IsQuasiIso) (hf : f.IsQuasiIso) :
     (g.comp f).IsQuasiIso := by
@@ -189,7 +192,7 @@ theorem IsQuasiIso.comp {g : AInfinityRightModuleHom NN PP}
   rw [LinearMap.coe_comp]
   exact Function.Bijective.comp hg hf
 
-/-- Two out of three: if `f` and `g ∘ f` are quasi-isomorphisms, then so is `g`. -/
+/-- Two out of three: if {lean}`f` and $`g \circ f` are quasi-isomorphisms, then so is {lean}`g`. -/
 theorem IsQuasiIso.of_precomp {g : AInfinityRightModuleHom NN PP}
     {f : AInfinityRightModuleHom MM NN} (hf : f.IsQuasiIso) (hgf : (g.comp f).IsQuasiIso) :
     g.IsQuasiIso := by
@@ -198,7 +201,7 @@ theorem IsQuasiIso.of_precomp {g : AInfinityRightModuleHom NN PP}
   rw [LinearMap.coe_comp] at hgf
   exact (Function.Bijective.of_comp_iff _ hf).1 hgf
 
-/-- Two out of three: if `g` and `g ∘ f` are quasi-isomorphisms, then so is `f`. -/
+/-- Two out of three: if {lean}`g` and $`g \circ f` are quasi-isomorphisms, then so is {lean}`f`. -/
 theorem IsQuasiIso.of_postcomp {g : AInfinityRightModuleHom NN PP}
     {f : AInfinityRightModuleHom MM NN} (hg : g.IsQuasiIso) (hgf : (g.comp f).IsQuasiIso) :
     f.IsQuasiIso := by

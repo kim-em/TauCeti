@@ -7,22 +7,27 @@ module
 
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology sequence of an extended short exact sequence
 
-Let `e : c.Embedding c'` be an embedding of complex shapes and `S` a short exact sequence of
-complexes of shape `c` in an abelian category. Extending `S` by zero along `e` gives a short exact
-sequence of complexes of shape `c'` (`CategoryTheory.ShortComplex.ShortExact.extend`); in
-particular, extension preserves epimorphisms (`HomologicalComplex.epi_extendMap`). Mathlib
-identifies the homology of an extended complex in degree `e.f j` with the homology of the original
-complex in degree `j` (`HomologicalComplex.extendHomologyIso`). This file shows that the connecting
-maps of the two homology sequences correspond under these identifications
-(`CategoryTheory.ShortComplex.ShortExact.extend_δ_comp_extendHomologyIso_hom`).
+Let $`e`, a {name}`ComplexShape.Embedding` of $`c` into $`c'`, be an embedding of complex shapes and
+$`S` a short exact sequence of complexes of shape $`c` in an abelian category. Extending $`S` by
+zero along $`e` gives a short exact sequence of complexes of shape $`c'`
+({forward}`CategoryTheory.ShortComplex.ShortExact.extend`); in particular, extension preserves
+epimorphisms ({forward}`HomologicalComplex.epi_extendMap`). Mathlib identifies the homology of an
+extended complex in degree $`f(j)`, where $`f` is the index map ({name}`ComplexShape.Embedding.f`)
+of $`e`, with the homology of the original complex in degree $`j`
+({name}`HomologicalComplex.extendHomologyIso`). This file shows that the connecting maps of the two
+homology sequences correspond under these identifications
+({forward}`CategoryTheory.ShortComplex.ShortExact.extend_δ_comp_extendHomologyIso_hom`).
 
 This is what allows a connecting map computed on a complex reindexed along an embedding, such as
 the Tate complex, whose negative part is the complex of inhomogeneous chains reindexed by
-`n ↦ -(n + 1)`, to be compared with the connecting map of the original complex.
+$`n \mapsto -(n + 1)`, to be compared with the connecting map of the original complex.
 
 This file is adapted from
 [TauCetiProject/TauCeti#10141](https://github.com/TauCetiProject/TauCeti/pull/10141).
@@ -63,8 +68,8 @@ instance _root_.HomologicalComplex.epi_extendMap {K L : HomologicalComplex C c} 
 variable (hS : S.ShortExact) (e : c.Embedding c') {i j : ι} (hij : c.Rel i j)
   {i' j' : ι'} (hi' : e.f i = i') (hj' : e.f j = j')
 
-/-- The morphism from the snake-lemma input of the extension of `S` to that of `S`, given by the
-identifications of the homology, opcycles and cycles of an extended complex. -/
+/-- The morphism from the snake-lemma input of the extension of {lean}`S` to that of {lean}`S`,
+given by the identifications of the homology, opcycles and cycles of an extended complex. -/
 private noncomputable def extendSnakeInputHom :
     snakeInput (hS.extend e) i' j' (by rw [← hi', ← hj']; exact e.rel hij) ⟶
       snakeInput hS i j hij where
@@ -96,10 +101,11 @@ private noncomputable def extendSnakeInputHom :
   comm₁₂ := by ext <;> exact (opcyclesToCycles_extendCyclesIso_hom _ e hi' hj').symm
   comm₂₃ := by ext <;> exact (homologyπ_extendHomologyIso_hom _ e hj').symm
 
-/-- **The connecting maps of an extended short exact sequence.** Under the identifications
-`HomologicalComplex.extendHomologyIso` of the homology of the extended complexes with the homology
-of the original ones, the connecting map of the extension of `S` along `e` in degrees
-`e.f i ⟶ e.f j` is the connecting map of `S` in degrees `i ⟶ j`. -/
+/-- *The connecting maps of an extended short exact sequence.* Under the identifications
+{name}`HomologicalComplex.extendHomologyIso` of the homology of the extended complexes with the
+homology of the original ones, the connecting map of the extension of {lean}`S` along {lean}`e` in
+degrees {lean}`e.f i` $`\longrightarrow` {lean}`e.f j` is the connecting map of {lean}`S` in degrees
+$`i \longrightarrow j`. -/
 @[reassoc (attr := simp)]
 lemma extend_δ_comp_extendHomologyIso_hom (hij' : c'.Rel i' j') :
     (hS.extend e).δ i' j' hij' ≫ (S.X₁.extendHomologyIso e hj').hom =

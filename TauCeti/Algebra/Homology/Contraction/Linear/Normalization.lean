@@ -6,30 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization of contractions on total modules
 
-`LinearContraction` packages weak contraction data: its inclusion and projection are chain maps,
-the projection retracts the inclusion, and its homotopy contracts the complementary idempotent.
-No side conditions are required of the homotopy. Normalization turns this data into the
-`LinearSpecialContraction` consumed by homological perturbation.
+{name (full := TauCeti.LinearContraction)}`LinearContraction` packages weak contraction data: its
+inclusion and projection are chain maps, the projection retracts the inclusion, and its homotopy
+contracts the complementary idempotent. No side conditions are required of the homotopy.
+Normalization turns this data into the
+{name (full := TauCeti.LinearSpecialContraction)}`LinearSpecialContraction` consumed by homological
+perturbation.
 
-For a square-zero differential, `LinearContraction.normalize` keeps the inclusion and projection
-and supplies all three side conditions required by `LinearSpecialContraction`. Write
-`ψ = 1 - incl ∘ proj` and `k = ψ ∘ homotopy ∘ ψ`; the normalized homotopy is `k ∘ dM ∘ k`.
-Normalization preserves the degrees of the maps, so its output can be used by the graded tensor
-trick and homological transfer over an arbitrary ground ring.
+For a square-zero differential,
+{forward (full := TauCeti.LinearContraction.normalize)}`LinearContraction.normalize` keeps the
+inclusion and projection and supplies all three side conditions required by
+{name (full := TauCeti.LinearSpecialContraction)}`LinearSpecialContraction`. Write
+$`\psi = 1 - \operatorname{incl} \circ \operatorname{proj}` and
+$`k = \psi \circ \operatorname{homotopy} \circ \psi`; the normalized homotopy is
+$`k \circ dM \circ k`. Normalization preserves the degrees of the maps, so its output can be used by
+the graded tensor trick and homological transfer over an arbitrary ground ring.
 
-This is the total-module counterpart of `TauCeti.Contraction.normalize`, which works with
-cochains of cochain complexes. Here the data and normalization require no grading at all;
+This is the total-module counterpart of
+{name (scope := "TauCeti.Algebra.Homology.Contractible")}`TauCeti.Contraction.normalize`, which
+works with cochains of cochain complexes. Here the data and normalization require no grading at all;
 homogeneity is proved separately when gradings are supplied.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* M. Crainic, *On the perturbation lemma, and deformations*, Section 2.
+* M. Crainic, _On the perturbation lemma, and deformations_, Section 2.
 -/
 
 public section
@@ -133,8 +142,9 @@ private theorem normalizedHomotopy_sq : c.normalizedHomotopy * c.normalizedHomot
     _ = 0 := by simp only [mul_assoc, Module.End.mul_eq_comp dM dM, hd, zero_mul, mul_zero]
 
 include hd in
-/-- Normalize a contraction of differential modules, retaining its inclusion and projection.
-The homotopy is `(ψ h ψ) dM (ψ h ψ)`, where `ψ = 1 - incl ∘ proj`. -/
+/-- Normalize a contraction of differential modules, retaining its inclusion and projection. The
+homotopy is $`(\psi h \psi)\, dM\, (\psi h \psi)`, where
+$`\psi = 1 - \operatorname{incl} \circ \operatorname{proj}`. -/
 def normalize : LinearSpecialContraction dM dN where
   incl := c.incl
   proj := c.proj
@@ -166,7 +176,7 @@ theorem normalize_homotopy : (c.normalize hd).homotopy =
   simp only [normalize, normalizedHomotopy, reducedHomotopy, complement,
     Module.End.mul_eq_comp, LinearMap.comp_assoc]
 
-/-- For a differential of degree `q`, normalization preserves homotopy degree `-q`. -/
+/-- For a differential of degree {lean}`q`, normalization preserves homotopy degree $`-q`. -/
 theorem isHomogeneous_normalize_homotopy {ι σM σN : Type*} [AddGroup ι]
     [SetLike σM M] [AddSubgroupClass σM M] [SetLike σN N]
     {𝒜 : ι → σM} {ℬ : ι → σN} {q : ι}

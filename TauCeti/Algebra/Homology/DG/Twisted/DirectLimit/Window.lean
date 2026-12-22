@@ -6,79 +6,86 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action windows of continuation systems and the long exact sequence of a triple
 
-Let `S` be a continuation system over a preorder `ι` (`TauCeti.ContinuationSystem`) whose actions
-`act i : S.P i → Γ`, in a linear order `Γ`, are not raised by its differentials, continuation
-cocycles and some choice of its parametrized cocycles
-(`TauCeti.ContinuationSystem.IsActionNonincreasing`). The generators of action `< a` form a
-subsystem, and the systems of its subcomplexes and of its quotient complexes, the generators of
-action `< a` and of action `≥ a`, again do not raise the restricted actions
-(`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toSub`,
-`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toQuotient`). So every **action window**
-`[a, b)`, the generators of action at least `a` and below `b`
-(`TauCeti.ContinuationSystem.IsActionNonincreasing.windowEquiv`), is a continuation system
-(`TauCeti.ContinuationSystem.IsActionNonincreasing.window`): the sublevel `b` of the quotient
-system of the sublevel `a`. In symplectic homology, for `ε` below every Reeb period, the window
-`[−ε, ε)` defines the zero-energy part. The generators of action `≥ ε` define the positive part:
-they form the quotient system of the sublevel `ε`, which does not raise the actions by
-`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toQuotient`, and which is a window
-`[ε, ⊤)` only when `Γ` has a top element. Barraud–Damian–Humilière–Oancea identify the zero-energy
-part in their Proposition 3.44 and relate the two parts by the long exact sequence of their
-Proposition 3.45.
+Let $`S` be a continuation system over a preorder $`\iota` ({name}`TauCeti.ContinuationSystem`)
+whose actions $`\operatorname{act}(i) : P(i) \to \Gamma` on the generators $`P(i)` of $`S`, in a
+linear order $`\Gamma`, are not raised by its differentials, continuation cocycles and some choice
+of its parametrized cocycles ({name}`TauCeti.ContinuationSystem.IsActionNonincreasing`). The
+generators of action $`< a` form a subsystem, and the systems of its subcomplexes and of its
+quotient complexes, the generators of action $`< a` and of action $`\ge a`, again do not raise the
+restricted actions ({forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toSub`,
+{forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toQuotient`). So every *action
+window* $`[a, b)`, the generators of action at least $`a` and below $`b`
+({forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.windowEquiv`), is a continuation system
+({forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.window`): the sublevel $`b` of the
+quotient system of the sublevel $`a`. In symplectic homology, for $`\varepsilon` below every Reeb
+period, the window $`[-\varepsilon, \varepsilon)` defines the zero-energy part. The generators of
+action $`\ge \varepsilon` define the positive part: they form the quotient system of the sublevel
+$`\varepsilon`, which does not raise the actions by
+{forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toQuotient`, and which is a
+window $`[\varepsilon, \top)` only when $`\Gamma` has a top element. Barraud–Damian–Humilière–Oancea
+identify the zero-energy part in their Proposition 3.44 and relate the two parts by the long exact
+sequence of their Proposition 3.45.
 
-For `a ≤ b ≤ c` the window `[a, b)` is a subsystem of the window `[a, c)`, with quotient the window
-`[b, c)`. The generators of these systems are subtypes of subtypes, so the identification goes
-through the isomorphisms of cohomology functors of bijections of the generators preserving all the
-data (`TauCeti.ContinuationSystem.homologyIsoOfEquiv`). The result is the **long exact sequence of
-the triple** `a ≤ b ≤ c`,
-`H^n[a, b) ⟶ H^n[a, c) ⟶ H^n[b, c) ⟶ H^(n+1)[a, b)`, as a sequence of functors on `ι`
-(`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowι_windowπ`,
-`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowπ_windowδ`,
-`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowδ_windowι`), and in the direct limit
-when colimits of shape `ι` are exact (`exact_map_colim_windowι_windowπ` and its two companions).
-When colimits of shape `ι` are exact, the connecting morphism of a subsystem is an isomorphism in
-the direct limit as soon as the direct limit of the whole system vanishes in two consecutive degrees
-(`TauCeti.ContinuationSystem.Subsystem.isIso_colimMap_homologyδ`). This criterion concerns a
-subsystem and its quotient, not windows: applied to the sublevel `ε`, it identifies the direct limit
-of the generators of action `≥ ε` with that of the generators of action `< ε` shifted by one degree
-once the direct limit of the whole system vanishes, as the symplectic homology of the ball does.
-The generators of action `< ε` are those of the zero-energy part `[−ε, ε)` when all actions are at
-least `−ε`.
+For $`a \le b \le c` the window $`[a, b)` is a subsystem of the window $`[a, c)`, with quotient the
+window $`[b, c)`. The generators of these systems are subtypes of subtypes, so the identification
+goes through the isomorphisms of cohomology functors of bijections of the generators preserving all
+the data ({name}`TauCeti.ContinuationSystem.homologyIsoOfEquiv`). The result is the *long exact
+sequence of the triple* $`a \le b \le c`,
+$`H^n[a, b) \longrightarrow H^n[a, c) \longrightarrow H^n[b, c) \longrightarrow H^{n+1}[a, b)`, as a
+sequence of functors on $`\iota`
+({forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowι_windowπ`,
+{forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowπ_windowδ`,
+{forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowδ_windowι`), and in the
+direct limit when colimits of shape $`\iota` are exact
+({forward (full := TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowι_windowπ)}`exact_map_colim_windowι_windowπ`
+and its two companions). When colimits of shape $`\iota` are exact, the connecting morphism of a
+subsystem is an isomorphism in the direct limit as soon as the direct limit of the whole system
+vanishes in two consecutive degrees
+({name}`TauCeti.ContinuationSystem.Subsystem.isIso_colimMap_homologyδ`). This criterion concerns a
+subsystem and its quotient, not windows: applied to the sublevel $`\varepsilon`, it identifies the
+direct limit of the generators of action $`\ge \varepsilon` with that of the generators of action
+$`< \varepsilon` shifted by one degree once the direct limit of the whole system vanishes, as the
+symplectic homology of the ball does. The generators of action $`< \varepsilon` are those of the
+zero-energy part $`[-\varepsilon, \varepsilon)` when all actions are at least $`-\varepsilon`.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.window`: the continuation system of the
-  generators of action in `[a, b)`.
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.windowEquiv`: its generators are those of `S`
-  of action in `[a, b)`.
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.windowι`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.windowπ`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.windowδ`: the maps of the long exact sequence
-  of the triple `a ≤ b ≤ c`.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.window`: the continuation system of the
+  generators of action in $`[a, b)`.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.windowEquiv`: its generators are those
+  of $`S` of action in $`[a, b)`.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.windowι`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.windowπ`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.windowδ`: the maps of the long exact
+  sequence of the triple $`a \le b \le c`.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toSub`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toQuotient`: the systems below and
-  above an action level do not raise the actions.
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowι_windowπ`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowπ_windowδ`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowδ_windowι`: the long exact sequence
-  of a triple of action levels.
-* `TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowι_windowπ`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowπ_windowδ`,
-  `TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowδ_windowι`: it stays
-  exact in the direct limit when colimits of shape `ι` are exact.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toSub`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.sublevel_toQuotient`: the systems below
+  and above an action level do not raise the actions.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowι_windowπ`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowπ_windowδ`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_windowδ_windowι`: the long exact
+  sequence of a triple of action levels.
+* {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowι_windowπ`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowπ_windowδ`,
+  {forward}`TauCeti.ContinuationSystem.IsActionNonincreasing.exact_map_colim_windowδ_windowι`: it
+  stays exact in the direct limit when colimits of shape $`\iota` are exact.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3, Proposition 3.44 (the zero-energy
   part) and Proposition 3.45 (the long exact sequence).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   §3.
 -/
 
@@ -108,9 +115,10 @@ namespace IsActionNonincreasing
 variable {Γ : Type*} [LinearOrder Γ] {S : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι}
   {act : ∀ i, S.P i → Γ} (hS : S.IsActionNonincreasing act)
 
-/-- A parametrized cocycle of `S` which does not raise the action restricts to one between the
-subcomplexes of the generators of action `< a` which does not raise the restricted action. The
-equations `h₀` and `h₁` identify the restricted continuation cocycles with the given ones. -/
+/-- A parametrized cocycle of {lean}`S` which does not raise the action restricts to one between the
+subcomplexes of the generators of action $`< a` which does not raise the restricted action. The
+equations {lean}`h₀` and {lean}`h₁` identify the restricted continuation cocycles with the given
+ones. -/
 private theorem exists_restrictSubcomplex (a : Γ) {i j : ι}
     {ν₀ ν₁ : ContinuationCocycle (S.m i) (S.m j)}
     {ν₀' ν₁' : ContinuationCocycle ((hS.sublevel a).toSub.m i) ((hS.sublevel a).toSub.m j)}
@@ -130,9 +138,10 @@ private theorem exists_restrictSubcomplex (a : Γ) {i j : ι}
     exact hx.trans_le hy
   · simpa using hη x y hxy
 
-/-- A parametrized cocycle of `S` which does not raise the action restricts to one between the
-quotient complexes of the generators of action `≥ a` which does not raise the restricted action.
-The equations `h₀` and `h₁` identify the restricted continuation cocycles with the given ones. -/
+/-- A parametrized cocycle of {lean}`S` which does not raise the action restricts to one between the
+quotient complexes of the generators of action $`\ge a` which does not raise the restricted action.
+The equations {lean}`h₀` and {lean}`h₁` identify the restricted continuation cocycles with the given
+ones. -/
 private theorem exists_restrictQuotient (a : Γ) {i j : ι}
     {ν₀ ν₁ : ContinuationCocycle (S.m i) (S.m j)}
     {ν₀' ν₁' : ContinuationCocycle ((hS.sublevel a).toQuotient.m i)
@@ -155,8 +164,8 @@ private theorem exists_restrictQuotient (a : Γ) {i j : ι}
     exact hx.trans_le hy
   · simpa using hη x y hxy
 
-/-- **The generators below an action level do not raise the action**: the continuation system of
-the subcomplexes of the generators of action `< a` does not raise the restricted actions. -/
+/-- *The generators below an action level do not raise the action*: the continuation system of
+the subcomplexes of the generators of action $`< a` does not raise the restricted actions. -/
 theorem sublevel_toSub (a : Γ) :
     (hS.sublevel a).toSub.IsActionNonincreasing fun i x ↦ act i (Subtype.val x) where
   m_eq_zero i x y hxy := (Subsystem.toSub_m_apply _ i x y).trans (hS.m_eq_zero i _ _ hxy)
@@ -169,8 +178,8 @@ theorem sublevel_toSub (a : Γ) :
     (ContinuationCocycle.restrictSubcomplex_comp h _ _ _ _ _ _ _ _ _ _
       ((hS.sublevel a).comp_ν_eq_zero hij hjk)) rfl (hS.exists_comp hij hjk)
 
-/-- **The generators above an action level do not raise the action**: the continuation system of
-the quotient complexes of the generators of action `≥ a` does not raise the restricted actions. -/
+/-- *The generators above an action level do not raise the action*: the continuation system of the
+quotient complexes of the generators of action $`\ge a` does not raise the restricted actions. -/
 theorem sublevel_toQuotient (a : Γ) :
     (hS.sublevel a).toQuotient.IsActionNonincreasing fun i x ↦ act i (Subtype.val x) where
   m_eq_zero i x y hxy := (Subsystem.toQuotient_m_apply _ i x y).trans (hS.m_eq_zero i _ _ hxy)
@@ -183,8 +192,9 @@ theorem sublevel_toQuotient (a : Γ) :
     (ContinuationCocycle.restrictQuotient_comp h _ _ _ _ _ _ _ _ _ _
       ((hS.sublevel a).compl_comp_ν_eq_zero hij hjk)) rfl (hS.exists_comp hij hjk)
 
-/-- The **action window** `[a, b)`: the continuation system of the generators of action at least
-`a` and below `b`, the sublevel `b` of the system of the generators of action `≥ a`. -/
+/-- The *action window* $`[a, b)`: the continuation system of the generators of action at least
+{lean}`a` and below {lean}`b`, the sublevel {lean}`b` of the system of the generators of action
+$`\ge a`. -/
 @[expose]
 def window (a b : Γ) : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι :=
   ((hS.sublevel_toQuotient a).sublevel b).toSub
@@ -204,8 +214,8 @@ theorem window_ν_apply (a b : Γ) {i j : ι} (hij : i ≤ j) (x : (hS.window a 
       (S.ν hij).ν (Subtype.val (Subtype.val x)) (Subtype.val (Subtype.val y)) :=
   (Subsystem.toSub_ν_apply _ hij x y).trans (Subsystem.toQuotient_ν_apply _ hij _ _)
 
-/-- The generators of the action window `[a, b)` at `i` are the generators of `S` of action at
-least `a` and below `b`. -/
+/-- The generators of the action window $`[a, b)` at {lean}`i` are the generators of {lean}`S` of
+action at least {lean}`a` and below {lean}`b`. -/
 @[expose, simps]
 def windowEquiv (a b : Γ) (i : ι) :
     (hS.window a b).P i ≃ {x : S.P i // a ≤ act i x ∧ act i x < b} where
@@ -216,7 +226,7 @@ def windowEquiv (a b : Γ) (i : ι) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **The action window does not raise the action.** -/
+/-- *The action window does not raise the action.* -/
 theorem window_isActionNonincreasing (a b : Γ) :
     (hS.window a b).IsActionNonincreasing fun i x ↦ act i (Subtype.val (Subtype.val x)) :=
   (hS.sublevel_toQuotient a).sublevel_toSub b
@@ -227,8 +237,8 @@ section Triple
 
 variable {a b c : Γ}
 
-/-- The generators of action `< b` of the window `[a, c)` are those of the window `[a, b)`, for
-`b ≤ c`. -/
+/-- The generators of action $`< b` of the window $`[a, c)` are those of the window $`[a, b)`, for
+$`b \le c`. -/
 @[simps]
 private def windowSubEquiv (hbc : b ≤ c) (i : ι) :
     ((hS.window_isActionNonincreasing a c).sublevel b).toSub.P i ≃ (hS.window a b).P i where
@@ -240,8 +250,8 @@ private def windowSubEquiv (hbc : b ≤ c) (i : ι) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The generators of action `≥ b` of the window `[a, c)` are those of the window `[b, c)`, for
-`a ≤ b`. -/
+/-- The generators of action $`\ge b` of the window $`[a, c)` are those of the window $`[b, c)`, for
+$`a \le b`. -/
 @[simps]
 private def windowQuotientEquiv (hab : a ≤ b) (i : ι) :
     ((hS.window_isActionNonincreasing a c).sublevel b).toQuotient.P i ≃ (hS.window b c).P i where
@@ -255,8 +265,8 @@ private def windowQuotientEquiv (hab : a ≤ b) (i : ι) :
 
 variable (hM : IsDGRightModule h ℳ dM)
 
-/-- The cohomology of the generators of action `< b` of the window `[a, c)` is that of the window
-`[a, b)`. -/
+/-- The cohomology of the generators of action $`< b` of the window $`[a, c)` is that of the window
+$`[a, b)`. -/
 private noncomputable def windowSubIso (hbc : b ≤ c) (n : ℤ) :
     ((hS.window_isActionNonincreasing a c).sublevel b).toSub.homologyFunctor hM n ≅
       (hS.window a b).homologyFunctor hM n :=
@@ -265,8 +275,8 @@ private noncomputable def windowSubIso (hbc : b ≤ c) (n : ℤ) :
     (fun _ _ _ ↦ by simp)
     (fun _ _ _ _ _ ↦ by simp) hM n
 
-/-- The cohomology of the generators of action `≥ b` of the window `[a, c)` is that of the window
-`[b, c)`. -/
+/-- The cohomology of the generators of action $`\ge b` of the window $`[a, c)` is that of the
+window $`[b, c)`. -/
 private noncomputable def windowQuotientIso (hab : a ≤ b) (n : ℤ) :
     ((hS.window_isActionNonincreasing a c).sublevel b).toQuotient.homologyFunctor hM n ≅
       (hS.window b c).homologyFunctor hM n :=
@@ -275,22 +285,24 @@ private noncomputable def windowQuotientIso (hab : a ≤ b) (n : ℤ) :
     (fun _ _ _ ↦ by simp)
     (fun _ _ _ _ _ ↦ by simp) hM n
 
-/-- The map `H^n[a, b) ⟶ H^n[a, c)`, for `b ≤ c`, induced by the inclusion of the window `[a, b)`
-into the window `[a, c)` as its generators of action `< b`, natural in the index. -/
+/-- The map $`H^n[a, b) \longrightarrow H^n[a, c)`, for $`b \le c`, induced by the inclusion of the
+window $`[a, b)` into the window $`[a, c)` as its generators of action $`< b`, natural in the index.
+-/
 noncomputable def windowι (hbc : b ≤ c) (n : ℤ) :
     (hS.window a b).homologyFunctor hM n ⟶ (hS.window a c).homologyFunctor hM n :=
   (hS.windowSubIso hM hbc n).inv ≫
     ((hS.window_isActionNonincreasing a c).sublevel b).homologyι hM n
 
-/-- The map `H^n[a, c) ⟶ H^n[b, c)`, for `a ≤ b`, induced by the projection of the window
-`[a, c)` onto its generators of action `≥ b`, the window `[b, c)`, natural in the index. -/
+/-- The map $`H^n[a, c) \longrightarrow H^n[b, c)`, for $`a \le b`, induced by the projection of the
+window $`[a, c)` onto its generators of action $`\ge b`, the window $`[b, c)`, natural in the index.
+-/
 noncomputable def windowπ (hab : a ≤ b) (n : ℤ) :
     (hS.window a c).homologyFunctor hM n ⟶ (hS.window b c).homologyFunctor hM n :=
   ((hS.window_isActionNonincreasing a c).sublevel b).homologyπ hM n ≫
     (hS.windowQuotientIso hM hab n).hom
 
-/-- The connecting morphism `H^n[b, c) ⟶ H^m[a, b)`, for `a ≤ b ≤ c` and `n + 1 = m`, of the
-long exact sequence of the triple, natural in the index. -/
+/-- The connecting morphism $`H^n[b, c) \longrightarrow H^m[a, b)`, for $`a \le b \le c` and
+$`n + 1 = m`, of the long exact sequence of the triple, natural in the index. -/
 noncomputable def windowδ (hab : a ≤ b) (hbc : b ≤ c) (n m : ℤ) (hnm : n + 1 = m) :
     (hS.window b c).homologyFunctor hM n ⟶ (hS.window a b).homologyFunctor hM m :=
   (hS.windowQuotientIso hM hab n).inv ≫
@@ -313,8 +325,9 @@ theorem windowδ_comp_windowι (n m : ℤ) (hnm : n + 1 = m) :
     hS.windowδ hM hab hbc n m hnm ≫ hS.windowι hM hbc m = 0 := by
   simp [windowι, windowδ]
 
-/-- **Exactness at the middle window**: `H^n[a, b) ⟶ H^n[a, c) ⟶ H^n[b, c)` is exact, as a
-sequence of functors on `ι`. -/
+/-- *Exactness at the middle window*:
+$`H^n[a, b) \longrightarrow H^n[a, c) \longrightarrow H^n[b, c)` is exact, as a sequence of functors
+on {lean}`ι`. -/
 theorem exact_windowι_windowπ (n : ℤ) :
     (ShortComplex.mk _ _ (hS.windowι_comp_windowπ hM hab hbc n)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -322,8 +335,9 @@ theorem exact_windowι_windowπ (n : ℤ) :
   exact ShortComplex.isoMk (hS.windowSubIso hM hbc n) (Iso.refl _) (hS.windowQuotientIso hM hab n)
     (by simp [windowι]) (by simp [windowπ])
 
-/-- **Exactness at the upper window**: `H^n[a, c) ⟶ H^n[b, c) ⟶ H^m[a, b)`, for `n + 1 = m`, is
-exact, as a sequence of functors on `ι`. -/
+/-- *Exactness at the upper window*:
+$`H^n[a, c) \longrightarrow H^n[b, c) \longrightarrow H^m[a, b)`, for $`n + 1 = m`, is exact, as a
+sequence of functors on {lean}`ι`. -/
 theorem exact_windowπ_windowδ (n m : ℤ) (hnm : n + 1 = m) :
     (ShortComplex.mk _ _ (hS.windowπ_comp_windowδ hM hab hbc n m hnm)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -331,8 +345,9 @@ theorem exact_windowπ_windowδ (n m : ℤ) (hnm : n + 1 = m) :
   exact ShortComplex.isoMk (Iso.refl _) (hS.windowQuotientIso hM hab n) (hS.windowSubIso hM hbc m)
     (by simp [windowπ]) (by simp [windowδ])
 
-/-- **Exactness at the lower window**: `H^n[b, c) ⟶ H^m[a, b) ⟶ H^m[a, c)`, for `n + 1 = m`, is
-exact, as a sequence of functors on `ι`. -/
+/-- *Exactness at the lower window*:
+$`H^n[b, c) \longrightarrow H^m[a, b) \longrightarrow H^m[a, c)`, for $`n + 1 = m`, is exact, as a
+sequence of functors on {lean}`ι`. -/
 theorem exact_windowδ_windowι (n m : ℤ) (hnm : n + 1 = m) :
     (ShortComplex.mk _ _ (hS.windowδ_comp_windowι hM hab hbc n m hnm)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -343,23 +358,25 @@ theorem exact_windowδ_windowι (n m : ℤ) (hnm : n + 1 = m) :
 variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
   [HasExactColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 
-/-- **The long exact sequence of a triple is exact at the middle window in the direct limit**:
-when colimits of shape `ι` are exact, `lim H^n[a, b) ⟶ lim H^n[a, c) ⟶ lim H^n[b, c)` is
-exact. -/
+/-- *The long exact sequence of a triple is exact at the middle window in the direct limit*: when
+colimits of shape {lean}`ι` are exact,
+$`\lim H^n[a, b) \longrightarrow \lim H^n[a, c) \longrightarrow \lim H^n[b, c)` is exact. -/
 theorem exact_map_colim_windowι_windowπ (n : ℤ) :
     ((ShortComplex.mk _ _ (hS.windowι_comp_windowπ hM hab hbc n)).map colim).Exact :=
   (hS.exact_windowι_windowπ hM hab hbc n).map colim
 
-/-- **The long exact sequence of a triple is exact at the upper window in the direct limit**:
-when colimits of shape `ι` are exact, `lim H^n[a, c) ⟶ lim H^n[b, c) ⟶ lim H^m[a, b)`, for
-`n + 1 = m`, is exact. -/
+/-- *The long exact sequence of a triple is exact at the upper window in the direct limit*: when
+colimits of shape {lean}`ι` are exact,
+$`\lim H^n[a, c) \longrightarrow \lim H^n[b, c) \longrightarrow \lim H^m[a, b)`, for $`n + 1 = m`,
+is exact. -/
 theorem exact_map_colim_windowπ_windowδ (n m : ℤ) (hnm : n + 1 = m) :
     ((ShortComplex.mk _ _ (hS.windowπ_comp_windowδ hM hab hbc n m hnm)).map colim).Exact :=
   (hS.exact_windowπ_windowδ hM hab hbc n m hnm).map colim
 
-/-- **The long exact sequence of a triple is exact at the lower window in the direct limit**:
-when colimits of shape `ι` are exact, `lim H^n[b, c) ⟶ lim H^m[a, b) ⟶ lim H^m[a, c)`, for
-`n + 1 = m`, is exact. -/
+/-- *The long exact sequence of a triple is exact at the lower window in the direct limit*: when
+colimits of shape {lean}`ι` are exact,
+$`\lim H^n[b, c) \longrightarrow \lim H^m[a, b) \longrightarrow \lim H^m[a, c)`, for $`n + 1 = m`,
+is exact. -/
 theorem exact_map_colim_windowδ_windowι (n m : ℤ) (hnm : n + 1 = m) :
     ((ShortComplex.mk _ _ (hS.windowδ_comp_windowι hM hab hbc n m hnm)).map colim).Exact :=
   (hS.exact_windowδ_windowι hM hab hbc n m hnm).map colim

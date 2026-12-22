@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Basic
 public import Mathlib.CategoryTheory.Triangulated.Rotate
 
+set_option doc.verso true
+
 /-!
 # Cone triangles of curved differential graded right modules
 
-The closed maps `M ⟶ N ⟶ cone(f) ⟶ M[1]` give a triangle in the existing curved homotopy
-category, using its coherent integer shift. Its third arrow is the negative cone projection,
-as required by the canonical stable-suspension comparison. All three adjacent composites vanish.
-A square of closed maps commuting up to homotopy gives a morphism of these cone triangles.
-Every commutative square on their first arrows in the homotopy category therefore extends to
-a morphism of cone triangles.
+The closed maps $`M \longrightarrow N \longrightarrow \operatorname{cone}(f) \longrightarrow M[1]`
+give a triangle in the existing curved homotopy category, using its coherent integer shift. Its
+third arrow is the negative cone projection, as required by the canonical stable-suspension
+comparison. All three adjacent composites vanish. A square of closed maps commuting up to homotopy
+gives a morphism of these cone triangles. Every commutative square on their first arrows in the
+homotopy category therefore extends to a morphism of cone triangles.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Cone.Triangle`: the existing
-  curved-duplex cone-triangle interface is the formal precedent for this module.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Cone.Triangle`: the
+  existing curved-duplex cone-triangle interface is the formal precedent for this module.
 -/
 
 public section

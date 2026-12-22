@@ -17,25 +17,31 @@ import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.CategoryTheory.MorphismProperty.Basic
 import TauCeti.Algebra.Homology.LinearHomComplex.Biduality
 import TauCeti.Algebra.Homology.LinearHomComplex.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived biduality over self-injective coefficients
 
-The coefficient dual of an object of the derived category of modules is its derived Hom into
-the coefficient ring in degree zero. When the ring is self-injective, the coefficient complex
-is K-injective. The dual of a cochain model is then computed by its linear dual complex.
-The isomorphism `derivedCoefficientDualQhObjIso` intertwines duality on cochain maps with
-precomposition, as expressed by `derivedCoefficientDualQhObjIso_hom_naturality`.
+The coefficient dual of an object of the derived category of modules is its derived Hom into the
+coefficient ring in degree zero. When the ring is self-injective, the coefficient complex is
+K-injective. The dual of a cochain model is then computed by its linear dual complex. The
+isomorphism
+{forward (full := TauCeti.derivedCoefficientDualQhObjIso)}`derivedCoefficientDualQhObjIso`
+intertwines duality on cochain maps with precomposition, as expressed by
+{forward (full := TauCeti.derivedCoefficientDualQhObjIso_hom_naturality)}`derivedCoefficientDualQhObjIso_hom_naturality`.
 
-The signed bidual map of cochain complexes descends to a natural map from a derived object to
-its double coefficient dual. This map is invertible exactly when the cohomology modules are
-reflexive, with no boundedness hypothesis. The cohomology calculation is provided by
-`CochainComplex.quasiIso_bidualHom_iff`. On a cochain model,
-`isIso_derivedCoefficientBidual_app_Qh_iff` gives the criterion in terms of signed evaluation.
+The signed bidual map of cochain complexes descends to a natural map from a derived object to its
+double coefficient dual. This map is invertible exactly when the cohomology modules are reflexive,
+with no boundedness hypothesis. The cohomology calculation is provided by
+{name}`CochainComplex.quasiIso_bidualHom_iff`. On a cochain model,
+{forward (full := TauCeti.isIso_derivedCoefficientBidual_app_Qh_iff)}`isIso_derivedCoefficientBidual_app_Qh_iff`
+gives the criterion in terms of signed evaluation.
 
 ## References
 
-* D. Hansen, T. Kaletha and J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
+* D. Hansen, T. Kaletha and J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
   Forum Math. Pi 10 (2022), Lemma B.1.2(1).
 -/
 

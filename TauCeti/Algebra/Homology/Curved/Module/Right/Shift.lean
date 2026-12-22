@@ -11,22 +11,24 @@ public import TauCeti.Algebra.Ring.NegOnePow
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 public import Mathlib.CategoryTheory.Shift.Induced
 
+set_option doc.verso true
+
 /-!
 # Cohomological shifts of curved differential graded right modules
 
-The shift by `n : ℤ` keeps the underlying right module, replaces the degree-`p` piece by the
-degree-`(p + n)` piece, and multiplies the differential by `(-1)^n`. The right action is unchanged.
-The sign in the differential compensates for the change of degree in the right Leibniz rule,
-and its square is still right multiplication by the same curvature, without a centrality
+The shift by $`n : \mathbb{Z}` keeps the underlying right module, replaces the degree-$`p` piece by
+the degree-$`(p + n)` piece, and multiplies the differential by $`(-1)^n`. The right action is
+unchanged. The sign in the differential compensates for the change of degree in the right Leibniz
+rule, and its square is still right multiplication by the same curvature, without a centrality
 hypothesis.
 
-On homogeneous cochains of degree `p`, the DG shift multiplies the underlying map by
-`(-1)^(n * p)`. In particular it keeps closed degree-zero maps and negates odd homotopies when
-`n = 1`.
+On homogeneous cochains of degree $`p`, the DG shift multiplies the underlying map by
+$`(-1)^{n \cdot p}`. In particular it keeps closed degree-zero maps and negates odd homotopies when
+$`n = 1`.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Sections 6.2
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Sections 6.2
   and 7.6. His curvature is the negative of the right-module curvature stored here.
 -/
 
@@ -44,7 +46,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {w : A}
   {h : IsCurvedDGAlgebra 𝒜 d w}
 
-/-- The cohomological shift: `M[n]ᵖ = Mᵖ⁺ⁿ`, with differential `(-1)^n dM` and unchanged
+/-- The cohomological shift: $`M[n]^p = M^{p+n}`, with differential $`(-1)^n d_M` and unchanged
 right action and curvature. -/
 -- The carrier must reduce to `M` in the element-level differential and cochain formulas.
 @[expose, implicit_reducible]
@@ -78,7 +80,7 @@ noncomputable def shift (M : CurvedDGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
     simp only [LinearMap.smul_apply, map_smul, negOnePowCast_smul_negOnePowCast_smul,
       M.isCurvedDGRightModule.sq_eq]
 
-/-- Shifting replaces the degree-`p` piece by the degree-`(p + n)` piece. -/
+/-- Shifting replaces the degree-{lean}`p` piece by the degree-$`(p + n)` piece. -/
 @[simp]
 theorem shift_grading (M : CurvedDGRightModuleCat.{uR, uA, uM} h) (n p : ℤ) :
     (M.shift n).grading p = M.grading (p + n) := by
@@ -94,8 +96,8 @@ theorem shift_differential_apply (M : CurvedDGRightModuleCat.{uR, uA, uM} h) (n 
 variable (M : CurvedDGRightModuleCat.{uR, uA, uM} h)
   (N : CurvedDGRightModuleCat.{uR, uA, uN} h)
 
-/-- The shift on degree-`p` cochains, with the sign `(-1)^(n * p)` that makes it commute with
-the Hom differential. -/
+/-- The shift on degree-{lean}`p` cochains, with the sign $`(-1)^{n \cdot p}` that makes it commute
+with the Hom differential. -/
 noncomputable def shiftCochain (n p : ℤ) :
     dgRightModuleCochains (R := R) (A := A) (ℳ := M.grading) (ℳN := N.grading) p →ₗ[R]
       dgRightModuleCochains (R := R) (A := A)
@@ -148,7 +150,7 @@ theorem shiftCochain_zero
   ext x
   simp
 
-/-- The shift multiplies an odd homotopy by `(-1)^n`. -/
+/-- The shift multiplies an odd homotopy by $`(-1)^n`. -/
 theorem shiftCochain_neg_one_apply (n : ℤ)
     (k : dgRightModuleCochains (R := R) (A := A) (ℳ := M.grading) (ℳN := N.grading) (-1))
     (x : M) : (shiftCochain M N n (-1) k).val x = n.negOnePow • k.val x := by

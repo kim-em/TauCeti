@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Sesquilinear
 public import TauCeti.LinearAlgebra.BilinearMap.GramCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of the graded Ext--Euler pairing
 
 The graded Ext--Euler pairing is Laurent-sesquilinear: the involution
-`LaurentPolynomial.invert` acts on its first argument and the second argument is linear. This file
-records its matrix in independently chosen bases and proves the corresponding change-of-basis
-formula. The first coordinate matrix is transposed after applying `q ↦ q⁻¹` entrywise, while the
-second coordinate matrix is unchanged.
+{name}`LaurentPolynomial.invert` acts on its first argument and the second argument is linear. This
+file records its matrix in independently chosen bases and proves the corresponding change-of-basis
+formula. The first coordinate matrix is transposed after applying $`q \mapsto q^{-1}` entrywise,
+while the second coordinate matrix is unchanged.
 
 No symmetry is assumed. In particular, the source and target properties and their bases may be
 different. This distinction is essential for the projective/simple matrices of nonsymmetric Euler
@@ -23,19 +26,19 @@ forms.
 
 ## Main definitions
 
-* `TauCeti.gradedExtEulerMatrix`: the matrix of the graded Ext--Euler pairing in two bases.
+* {forward}`TauCeti.gradedExtEulerMatrix`: the matrix of the graded Ext--Euler pairing in two bases.
 
 ## Main results
 
-* `TauCeti.gradedExtEulerMatrix_apply`: a matrix entry is the pairing of the corresponding basis
-  vectors.
-* `TauCeti.gradedExtEulerMatrix_of_of`: when two basis vectors are object classes, their entry is
-  the object-level graded Ext--Euler characteristic.
-* `TauCeti.gradedExtEulerMatrix_basis_change`: changing the two bases transforms the matrix by an
-  involution-transpose on the left and an ordinary coordinate matrix on the right.
+* {forward}`TauCeti.gradedExtEulerMatrix_apply`: a matrix entry is the pairing of the corresponding
+  basis vectors.
+* {forward}`TauCeti.gradedExtEulerMatrix_of_of`: when two basis vectors are object classes, their
+  entry is the object-level graded Ext--Euler characteristic.
+* {forward}`TauCeti.gradedExtEulerMatrix_basis_change`: changing the two bases transforms the matrix
+  by an involution-transpose on the left and an ordinary coordinate matrix on the right.
 
 The convention follows Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices",
-*Journal of Combinatorial Theory, Series A* **185** (2022), Sections 1.2 and 3.1--3.2: a
+_Journal of Combinatorial Theory, Series A_ *185* (2022), Sections 1.2 and 3.1--3.2: a
 q-antilinear first argument forces conjugate transpose on the left change-of-basis matrix.
 -/
 
@@ -60,9 +63,9 @@ local instance : P.IsClosedUnderIsomorphisms :=
 local instance : Q.IsClosedUnderIsomorphisms :=
   ObjectProperty.isClosedUnderIsomorphisms_of_containsZero Q
 
-/-- **The matrix of the graded Ext--Euler pairing** in independently chosen bases of the Laurent
-Grothendieck groups selected by `P` and `Q`. Neither symmetry nor equal source and target modules
-is required. -/
+/-- *The matrix of the graded Ext--Euler pairing* in independently chosen bases of the Laurent
+Grothendieck groups selected by {lean}`P` and {lean}`Q`. Neither symmetry nor equal source and
+target modules is required. -/
 noncomputable def gradedExtEulerMatrix
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
     (hQ : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed Q)
@@ -116,8 +119,8 @@ theorem gradedExtEulerMatrix_of_of
   rw [gradedExtEulerMatrix_apply, hi, hj,
     gradedExtEulerSesquilinear_of_of hP hQ hPshift hQshift h]
 
-/-- **Involution-transpose change of basis for the graded Ext--Euler matrix.** The first basis
-matrix is transformed entrywise by `LaurentPolynomial.invert` and transposed, while the second
+/-- *Involution-transpose change of basis for the graded Ext--Euler matrix.* The first basis
+matrix is transformed entrywise by {name}`LaurentPolynomial.invert` and transposed, while the second
 basis matrix acts without the involution. This is the matrix law forced by q-antilinearity in the
 first argument and q-linearity in the second. -/
 theorem gradedExtEulerMatrix_basis_change
@@ -141,10 +144,11 @@ theorem gradedExtEulerMatrix_basis_change
   exact LinearMap.toMatrix₂Aux_mul_map_basis_toMatrixₛₗ
     (gradedExtEulerSesquilinear hP hQ hPshift hQshift h) bP bQ cP cQ
 
-/-- **Specialization of the graded Ext--Euler matrix.** If `ε⁻¹ = ε`, the matrix obtained by
-evaluating every entry at `q = ε` is the matrix of the specialized pairing on the specialized
-classes of the original basis vectors. In particular this applies at `q = 1` and `q = -1` over
-`ℤ`, and lets matrix calculations commute with the algebraic specialization of the form. -/
+/-- *Specialization of the graded Ext--Euler matrix.* If $`\varepsilon^{-1} = \varepsilon`, the
+matrix obtained by evaluating every entry at $`q = \varepsilon` is the matrix of the specialized
+pairing on the specialized classes of the original basis vectors. In particular this applies at
+$`q = 1` and $`q = -1` over $`\mathbb{Z}`, and lets matrix calculations commute with the algebraic
+specialization of the form. -/
 theorem gradedExtEulerMatrix_laurentSpecialize
     (hP : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed P)
     (hQ : (GradedExactStructure.abelian C e).toExactStructure.IsExtensionClosed Q)

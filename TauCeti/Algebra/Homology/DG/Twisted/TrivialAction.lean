@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Augmentation.TrivialAction
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes with coefficients acted on trivially
 
-The twisted differential `(D f) y = dM (f y) + Σ_x op (m x y) • koszulTwist 1 (f x)` of a matrix
-`m`, where the Koszul sign `koszulTwist 1` multiplies the degree-`k` part by `(-1) ^ k`, sees the
-entries of `m` only through their action on the coefficient module `M`. So two twisting cocycles
-whose entries act in the same way on `M` have the same twisted differential
-(`TauCeti.twistedDifferential_congr_of_op_smul_eq`), and the identity of `P → M` is an isomorphism
-of their twisted complexes (`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfOpSmulEq`).
+The twisted differential
+$`(D f)(y) = dM(f(y)) + \sum_x \operatorname{op}(m(x, y)) \cdot \operatorname{koszulTwist}(1)(f(x))`
+of a matrix $`m`, where the Koszul sign $`\operatorname{koszulTwist}(1)` multiplies the degree-$`k`
+part by $`(-1)^k`, sees the entries of $`m` only through their action on the coefficient module
+$`M`. So two twisting cocycles whose entries act in the same way on $`M` have the same twisted
+differential ({forward}`TauCeti.twistedDifferential_congr_of_op_smul_eq`), and the identity of
+$`P \to M` is an isomorphism of their twisted complexes
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfOpSmulEq`).
 
-The main case is a module on which the DG algebra `A` acts **trivially** through an augmentation
-`ε : A → R`, `α · a = ε(a) α`, such as the chains on a space acted on trivially by a topological
-monoid. Then `m` acts as its image `ε ∘ m` under the trivial action
-`TauCeti.DGAlgAugmentation.trivialAction`, so the twisted complex of `m` is that of the cocycle
-`ε ∘ m` with scalar entries (`TauCeti.TwistingCocycle.twistedCochainComplexTrivialActionIso`).
-The entries of `ε ∘ m` vanish outside index difference one, where the entries of `m` have degree
-zero (`TauCeti.TwistingCocycle.map_trivialAction_m_eq_zero`), so the differential is
+The main case is a module on which the DG algebra $`A` acts *trivially* through an augmentation
+$`\varepsilon : A \to R`, $`\alpha \cdot a = \varepsilon(a) \alpha`, such as the chains on a space
+acted on trivially by a topological monoid. Then $`m` acts as its image $`\varepsilon \circ m` under
+the trivial action {name}`TauCeti.DGAlgAugmentation.trivialAction`, so the twisted complex of $`m`
+is that of the cocycle $`\varepsilon \circ m` with scalar entries
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexTrivialActionIso`). The entries of
+$`\varepsilon \circ m` vanish outside index difference one, where the entries of $`m` have degree
+zero ({forward}`TauCeti.TwistingCocycle.map_trivialAction_m_eq_zero`), so the differential is
 
-`D (α ⊗ x) = dM α ⊗ x + (-1) ^ |α| Σ_{ind y = ind x - 1} ε(m x y) α ⊗ y`,
+$`D(\alpha \otimes x) = dM(\alpha) \otimes x + (-1)^{|\alpha|} \sum_{\operatorname{ind}(y) = \operatorname{ind}(x) - 1} \varepsilon(m(x, y)) \alpha \otimes y`,
 
-the differential of the tensor product of the coefficients with the complex of free `R`-modules on
-`P` whose differential has the **augmented matrix** `ε(m x y)`
-(`TauCeti.TwistingCocycle.augmentedMatrix`), which squares to zero by the twisting equation and
-since `ε` annihilates differentials. For the Barraud–Cornea cocycle of a Morse
-function and coefficients on which the loops act trivially, such as the DG local system of a
-trivial fibration, the twisting is thus invisible beyond the augmented counts of trajectories.
+the differential of the tensor product of the coefficients with the complex of free $`R`-modules on
+$`P` whose differential has the *augmented matrix* $`\varepsilon(m x y)`
+({forward}`TauCeti.TwistingCocycle.augmentedMatrix`), which squares to zero by the twisting equation
+and since $`\varepsilon` annihilates differentials. For the Barraud–Cornea cocycle of a Morse
+function and coefficients on which the loops act trivially, such as the DG local system of a trivial
+fibration, the twisting is thus invisible beyond the augmented counts of trajectories.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.twistedCochainComplexIsoOfOpSmulEq`: the identity of `P → M`, as an
-  isomorphism between the twisted complexes of two cocycles whose entries act alike on `M`.
-* `TauCeti.TwistingCocycle.twistedCochainComplexTrivialActionIso`: for coefficients acted on
-  trivially through an augmentation `ε`, the twisted complex of `m` is that of `ε ∘ m`. Its `hom`
-  and `inv` are the identity of the underlying functions.
-* `TauCeti.TwistingCocycle.augmentedMatrix`: the matrix `ε(m x y)` of an augmented cocycle, read
-  as scalars.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfOpSmulEq`: the identity of $`P \to M`,
+  as an isomorphism between the twisted complexes of two cocycles whose entries act alike on $`M`.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexTrivialActionIso`: for coefficients acted
+  on trivially through an augmentation $`\varepsilon`, the twisted complex of $`m` is that of
+  $`\varepsilon \circ m`. Its $`\hom` and {name (full := CategoryTheory.Iso.inv)}`inv` are the
+  identity of the underlying functions.
+* {forward}`TauCeti.TwistingCocycle.augmentedMatrix`: the matrix $`\varepsilon(m x y)` of an
+  augmented cocycle, read as scalars.
 
 ## Main results
 
-* `TauCeti.twistedDifferential_congr_of_op_smul_eq`: matrices acting alike have the same twisted
-  differential.
-* `TauCeti.TwistingCocycle.map_trivialAction_m_eq_zero`: the entries of `ε ∘ m` vanish outside index
-  difference one.
-* `TauCeti.TwistingCocycle.augmentedMatrix_mul_self`: the augmented matrix squares to zero.
-* `TauCeti.TwistingCocycle.sum_m_mul_m_of_trivialGrading`,
-  `TauCeti.ContinuationCocycle.sum_m_mul_ν_of_trivialGrading`: over the ground ring, a twisting
-  cocycle squares to zero and a continuation cocycle intertwines the two cocycles.
-* `TauCeti.TwistingCocycle.d_twistedCochainComplexGenerator_eq_zero_iff`: over the ground ring, a
-  generator `x` of the complex `R ⊗ ⟨P⟩` is a cycle exactly when every entry `m x y` vanishes.
+* {forward}`TauCeti.twistedDifferential_congr_of_op_smul_eq`: matrices acting alike have the same
+  twisted differential.
+* {forward}`TauCeti.TwistingCocycle.map_trivialAction_m_eq_zero`: the entries of
+  $`\varepsilon \circ m` vanish outside index difference one.
+* {forward}`TauCeti.TwistingCocycle.augmentedMatrix_mul_self`: the augmented matrix squares to zero.
+* {forward}`TauCeti.TwistingCocycle.sum_m_mul_m_of_trivialGrading`,
+  {forward}`TauCeti.ContinuationCocycle.sum_m_mul_ν_of_trivialGrading`: over the ground ring, a
+  twisting cocycle squares to zero and a continuation cocycle intertwines the two cocycles.
+* {forward}`TauCeti.TwistingCocycle.d_twistedCochainComplexGenerator_eq_zero_iff`: over the ground
+  ring, a generator $`x` of the complex $`R \otimes \langle P\rangle` is a cycle exactly when every
+  entry $`m(x, y)` vanishes.
 
 ## References
 
@@ -83,7 +91,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   {dM : M →ₗ[R] M}
 
-/-- **Matrices acting alike on the coefficients have the same twisted differential.** -/
+/-- *Matrices acting alike on the coefficients have the same twisted differential.* -/
 theorem twistedDifferential_congr_of_op_smul_eq {m m' : P → P → A}
     (hmm' : ∀ x y (α : M), op (m x y) • α = op (m' x y) • α) :
     twistedDifferential m ℳ dM = twistedDifferential m' ℳ dM :=
@@ -94,14 +102,14 @@ namespace TwistingCocycle
 
 variable (hM : IsDGRightModule h ℳ dM) {m m' : TwistingCocycle 𝒜 d P ind}
 
-/-- The degree-`n` part of `twistedCochainComplexIsoOfOpSmulEq`: the identity of the
-total-degree-`n` piece of `P → M`, which does not depend on the cocycle. -/
+/-- The degree-{lean}`n` part of {forward}`twistedCochainComplexIsoOfOpSmulEq`: the identity of the
+total-degree-{lean}`n` piece of $`P \to M`, which does not depend on the cocycle. -/
 private noncomputable def twistedCochainComplexXEquivCocycle (n : ℤ) :
     (m.twistedCochainComplex dM hM).X n ≃ₗ[R] (m'.twistedCochainComplex dM hM).X n :=
   (twistedCochainComplexXEquiv m.mem_graded m.twisting hM n).trans
     (twistedCochainComplexXEquiv m'.mem_graded m'.twisting hM n).symm
 
-/-- The degree-`n` identification is the identity of the underlying functions. -/
+/-- The degree-{lean}`n` identification is the identity of the underlying functions. -/
 private theorem twistedCochainComplexXEquiv_twistedCochainComplexXEquivCocycle (n : ℤ)
     (g : (m.twistedCochainComplex dM hM).X n) :
     twistedCochainComplexXEquiv m'.mem_graded m'.twisting hM n
@@ -110,9 +118,9 @@ private theorem twistedCochainComplexXEquiv_twistedCochainComplexXEquivCocycle (
   rw [twistedCochainComplexXEquivCocycle, LinearEquiv.trans_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- **Cocycles acting alike on the coefficients have isomorphic twisted complexes**: if the
-entries of `m` and `m'` act in the same way on `M`, the identity of `P → M` is an isomorphism
-`M ⊗_m ⟨P⟩ ≅ M ⊗_{m'} ⟨P⟩`. -/
+/-- *Cocycles acting alike on the coefficients have isomorphic twisted complexes*: if the entries of
+{name}`m` and {lean}`m'` act in the same way on {lean}`M`, the identity of $`P \to M` is an
+isomorphism $`M \otimes_m \langle P\rangle \cong M \otimes_{m'} \langle P\rangle`. -/
 noncomputable def twistedCochainComplexIsoOfOpSmulEq
     (hmm' : ∀ x y (α : M), op (m.m x y) • α = op (m'.m x y) • α) :
     m.twistedCochainComplex dM hM ≅ m'.twistedCochainComplex dM hM :=
@@ -127,7 +135,7 @@ noncomputable def twistedCochainComplexIsoOfOpSmulEq
         twistedCochainComplexXEquiv_twistedCochainComplexXEquivCocycle]
       rw [twistedDifferential_congr_of_op_smul_eq hmm']
 
-/-- The isomorphism `twistedCochainComplexIsoOfOpSmulEq` is the identity of the underlying
+/-- The isomorphism {name}`twistedCochainComplexIsoOfOpSmulEq` is the identity of the underlying
 functions. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfOpSmulEq_hom_f_apply
@@ -139,7 +147,7 @@ theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfOpSmulEq_hom_f_app
   simp [twistedCochainComplexIsoOfOpSmulEq,
     twistedCochainComplexXEquiv_twistedCochainComplexXEquivCocycle]
 
-/-- The inverse of `twistedCochainComplexIsoOfOpSmulEq` is the identity of the underlying
+/-- The inverse of {name}`twistedCochainComplexIsoOfOpSmulEq` is the identity of the underlying
 functions. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfOpSmulEq_inv_f_apply
@@ -154,15 +162,15 @@ theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoOfOpSmulEq_inv_f_app
 
 variable (e : DGAlgAugmentation h) (m)
 
-/-- **The augmented cocycle vanishes outside index difference one**: the entry `m x y` has degree
-`ind y - ind x + 1`, and the augmentation vanishes outside degree zero. -/
+/-- *The augmented cocycle vanishes outside index difference one*: the entry $`m(x, y)` has degree
+{lean}`ind y - ind x + 1`, and the augmentation vanishes outside degree zero. -/
 theorem map_trivialAction_m_eq_zero {x y : P} (hxy : ind y - ind x + 1 ≠ 0) :
     (m.map e.trivialAction).m x y = 0 := by
   rw [map_m, DGAlgAugmentation.trivialAction_apply,
     e.map_eq_zero_of_mem_ne_zero (m.mem_graded x y) hxy, map_zero]
 
-/-- The **augmented matrix** of a twisting cocycle: the matrix of the augmentations `ε(m x y)` of
-its entries, the entries of `ε ∘ m` read as scalars. -/
+/-- The *augmented matrix* of a twisting cocycle: the matrix of the augmentations
+$`\varepsilon(m x y)` of its entries, the entries of $`\varepsilon \circ m` read as scalars. -/
 def augmentedMatrix : Matrix P P R :=
   Matrix.of fun x y ↦ e (m.m x y)
 
@@ -170,21 +178,21 @@ def augmentedMatrix : Matrix P P R :=
 theorem augmentedMatrix_apply (x y : P) : m.augmentedMatrix e x y = e (m.m x y) :=
   (rfl)
 
-/-- The augmented matrix vanishes outside index difference one, where the entries of `m` have
+/-- The augmented matrix vanishes outside index difference one, where the entries of {name}`m` have
 degree zero. -/
 theorem augmentedMatrix_eq_zero {x y : P} (hxy : ind y + 1 ≠ ind x) :
     m.augmentedMatrix e x y = 0 :=
   e.map_eq_zero_of_mem_ne_zero (m.mem_graded x y) (by omega)
 
-/-- The augmented matrix raises the degree `-ind` by one: this is the degree hypothesis of
-`TauCeti.gradedMatrixComplex`. -/
+/-- The augmented matrix raises the degree {lean}`-ind` by one: this is the degree hypothesis of
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.GradedMatrix")}`TauCeti.gradedMatrixComplex`. -/
 theorem augmentedMatrix_degree {x y : P} (hxy : m.augmentedMatrix e x y ≠ 0) :
     -ind y = -ind x + 1 := by
   by_contra h
   exact hxy (m.augmentedMatrix_eq_zero e (by omega))
 
-/-- **The augmented matrix squares to zero**: the augmentation of the twisting equation, in which
-only the terms of index difference one survive, each with the sign `-1`. -/
+/-- *The augmented matrix squares to zero*: the augmentation of the twisting equation, in which
+only the terms of index difference one survive, each with the sign $`-1`. -/
 theorem augmentedMatrix_mul_self : m.augmentedMatrix e * m.augmentedMatrix e = 0 := by
   ext x y
   have htw := congrArg e (m.twisting x y)
@@ -201,23 +209,24 @@ theorem augmentedMatrix_mul_self : m.augmentedMatrix e * m.augmentedMatrix e = 0
   rw [Matrix.mul_apply, Matrix.zero_apply]
   exact neg_eq_zero.1 htw.symm
 
-/-- The entries of `ε ∘ m` act on every module by the entries of the augmented matrix. -/
+/-- The entries of $`\varepsilon \circ m` act on every module by the entries of the augmented
+matrix. -/
 theorem op_smul_map_trivialAction_m (x y : P) (α : M) :
     op ((m.map e.trivialAction).m x y) • α = m.augmentedMatrix e x y • α := by
   rw [map_m, DGAlgAugmentation.trivialAction_apply, ← MulOpposite.algebraMap_apply,
     algebraMap_smul, augmentedMatrix_apply]
 
-/-- **The twisted complex with coefficients acted on trivially sees only the augmented cocycle**:
-if every `a` acts on `M` by its augmentation, `α · a = ε(a) α`, the identity of `P → M` is an
-isomorphism from the twisted complex of `m` to the twisted complex of its image `ε ∘ m` under the
-trivial action. -/
+/-- *The twisted complex with coefficients acted on trivially sees only the augmented cocycle*: if
+every $`a` acts on {lean}`M` by its augmentation, $`\alpha \cdot a = \varepsilon(a) \alpha`, the
+identity of $`P \to M` is an isomorphism from the twisted complex of {name}`m` to the twisted
+complex of its image $`\varepsilon \circ m` under the trivial action. -/
 noncomputable def twistedCochainComplexTrivialActionIso
     (hε : ∀ (a : A) (α : M), op a • α = e a • α) :
     m.twistedCochainComplex dM hM ≅ (m.map e.trivialAction).twistedCochainComplex dM hM :=
   twistedCochainComplexIsoOfOpSmulEq hM fun x y α ↦ by
     rw [hε, hε, map_m, DGAlgAugmentation.trivialAction_apply, e.map_algebraMap]
 
-/-- The isomorphism `twistedCochainComplexTrivialActionIso` is the identity of the underlying
+/-- The isomorphism {name}`twistedCochainComplexTrivialActionIso` is the identity of the underlying
 functions. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexTrivialActionIso_hom_f_apply
@@ -229,7 +238,7 @@ theorem twistedCochainComplexXEquiv_twistedCochainComplexTrivialActionIso_hom_f_
       twistedCochainComplexXEquiv m.mem_graded m.twisting hM n g :=
   twistedCochainComplexXEquiv_twistedCochainComplexIsoOfOpSmulEq_hom_f_apply hM _ n g
 
-/-- The inverse of `twistedCochainComplexTrivialActionIso` is the identity of the underlying
+/-- The inverse of {name}`twistedCochainComplexTrivialActionIso` is the identity of the underlying
 functions. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexTrivialActionIso_inv_f_apply
@@ -248,28 +257,28 @@ end TwistingCocycle
 Over the ground ring with its trivial grading and zero differential, a twisting cocycle has entries
 only from a generator to one of index one less, and squares to zero; a continuation cocycle has
 entries only between generators of equal index, and intertwines the two cocycles. These are the
-cocycles of the classical complexes `R ⊗ ⟨P⟩`. -/
+cocycles of the classical complexes $`R \otimes \langle P\rangle`. -/
 
 namespace TwistingCocycle
 
 variable (m : TwistingCocycle (trivialGrading R R) (0 : R →ₗ[R] R) P ind)
 
 /-- A twisting cocycle with scalar entries has entries only from a generator to one of index one
-less: `TauCeti.TwistingCocycle.augmentedMatrix_eq_zero` for the identity augmentation. -/
+less: {name}`TauCeti.TwistingCocycle.augmentedMatrix_eq_zero` for the identity augmentation. -/
 theorem m_eq_zero_of_add_one_ne_of_trivialGrading {x y : P} (hxy : ind y + 1 ≠ ind x) :
     m.m x y = 0 := by
   simpa using m.augmentedMatrix_eq_zero (DGAlgHom.id _) hxy
 
-/-- **A twisting cocycle with scalar entries squares to zero**:
-`TauCeti.TwistingCocycle.augmentedMatrix_mul_self` for the identity augmentation. -/
+/-- *A twisting cocycle with scalar entries squares to zero*:
+{name}`TauCeti.TwistingCocycle.augmentedMatrix_mul_self` for the identity augmentation. -/
 theorem sum_m_mul_m_of_trivialGrading (x y : P) : ∑ z, m.m x z * m.m z y = 0 := by
   simpa [Matrix.mul_apply] using
     congrFun (congrFun (m.augmentedMatrix_mul_self (DGAlgHom.id _)) x) y
 
-/-- **A generator of `R ⊗ ⟨P⟩` is a cycle exactly when its row vanishes.** For a twisting cocycle
-with scalar entries, the differential of the generator `x` of its twisted complex
-(`TauCeti.TwistingCocycle.twistedCochainComplexGenerator`) has `m x y` as its component at `y`, so
-`x` is a cycle exactly when every entry `m x y` vanishes. -/
+/-- *A generator of $`R \otimes \langle P\rangle` is a cycle exactly when its row vanishes.* For a
+twisting cocycle with scalar entries, the differential of the generator {lean}`x` of its twisted
+complex ({name}`TauCeti.TwistingCocycle.twistedCochainComplexGenerator`) has $`m(x, y)` as its
+component at $`y`, so {lean}`x` is a cycle exactly when every entry $`m(x, y)` vanishes. -/
 theorem d_twistedCochainComplexGenerator_eq_zero_iff (x : P) {n : ℤ} (hn : -ind x + 1 = n) :
     ((m.twistedCochainComplex (0 : R →ₗ[R] R) (isDGAlgebra_trivialGrading R).isDGRightModule).d
         (-ind x) n).hom (m.twistedCochainComplexGenerator x) = 0 ↔ ∀ y, m.m x y = 0 := by
@@ -296,8 +305,9 @@ theorem ν_eq_zero_of_ne_of_trivialGrading {x : P} {y : Q} (hxy : indQ y ≠ ind
     ν.ν x y = 0 :=
   ((mem_trivialGrading_iff R R).1 (ν.mem_graded x y)).resolve_left (by omega)
 
-/-- **A continuation cocycle with scalar entries intertwines the two cocycles**, `mP ν = ν mQ`:
-the continuation equation, whose nonzero terms on the right carry the sign `-1`. -/
+/-- *A continuation cocycle with scalar entries intertwines the two cocycles*,
+$`mP \, \nu = \nu \, mQ`: the continuation equation, whose nonzero terms on the right carry the sign
+$`-1`. -/
 theorem sum_m_mul_ν_of_trivialGrading (x : P) (y : Q) :
     ∑ z, mP.m x z * ν.ν z y = ∑ z, ν.ν x z * mQ.m z y := by
   have hc := ν.continuation x y

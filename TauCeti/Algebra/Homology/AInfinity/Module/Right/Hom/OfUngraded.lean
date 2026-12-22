@@ -11,83 +11,89 @@ import TauCeti.Algebra.BigOperators.Fin.SplitAt
 import TauCeti.Algebra.CharP.NegOnePow
 import TauCeti.Algebra.CharP.Two
 import TauCeti.LinearAlgebra.Multilinear.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integer gradings of morphisms and homotopies of ungraded `A∞` modules in characteristic two
+# Integer gradings of morphisms and homotopies of ungraded $`A_\infty` modules in characteristic two
 
-Over a ring of characteristic two, a morphism of `ℤ`-graded right `A∞` modules over a nonunital DG
-algebra `(A, d)` forgets to a morphism of the ungraded modules with the same components
-(`TauCeti.AInfinityRightModuleHom.toUngradedAInfinityRightModuleHom`). This file constructs the
-converse, as `TauCeti.UngradedAInfinityRightModule.toAInfinityRightModule` does for modules.
+Over a ring of characteristic two, a morphism of $`\mathbb{Z}`-graded right $`A_\infty` modules over
+a nonunital DG algebra $`(A, d)` forgets to a morphism of the ungraded modules with the same
+components ({name}`TauCeti.AInfinityRightModuleHom.toUngradedAInfinityRightModuleHom`). This file
+constructs the converse, as {name}`TauCeti.UngradedAInfinityRightModule.toAInfinityRightModule` does
+for modules.
 
-A morphism `f` of ungraded `A∞` modules is **integer graded** by integer gradings `ℳ` and `ℳ'` of
-its source and target over the grading `𝒜` of `A`
-(`TauCeti.UngradedAInfinityRightModuleHom.IsIntGraded`) when its component `f_{n+1}` has
-cohomological degree `-n`: for `x` of degree `p` and `aᵢ` of degrees `eᵢ`,
-`f_{n+1}(x, a₁, …, aₙ)` has degree `p + e₁ + ⋯ + eₙ - n`. These are the degrees of the components
-of a morphism of `ℤ`-graded modules
-(`TauCeti.AInfinityRightModuleHom.isIntGraded_toUngradedAInfinityRightModuleHom`). The identity
-is integer graded, and so are sums and composites of integer graded morphisms.
+A morphism $`f` of ungraded $`A_\infty` modules is *integer graded* by integer gradings
+$`\mathcal{M}` and $`\mathcal{M}'` of its source and target over the grading $`\mathcal{A}` of $`A`
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.IsIntGraded`) when its component $`f_{n+1}` has
+cohomological degree $`-n`: for $`x` of degree $`p` and $`a_i` of degrees $`e_i`,
+$`f_{n+1}(x, a_1, \ldots, a_n)` has degree $`p + e_1 + \cdots + e_n - n`. These are the degrees of
+the components of a morphism of $`\mathbb{Z}`-graded modules
+({forward}`TauCeti.AInfinityRightModuleHom.isIntGraded_toUngradedAInfinityRightModuleHom`). The
+identity is integer graded, and so are sums and composites of integer graded morphisms.
 
-When the source and target are integer graded by internal gradings `G` and `G'`, an integer graded
-morphism is a morphism of the `ℤ`-graded modules
-(`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom`) with the same components
-(`TauCeti.UngradedAInfinityRightModuleHom.component_toAInfinityRightModuleHom`). Its unsuspended
-module-morphism equations, the hypothesis of
-`TauCeti.AInfinityRightModuleHom.ofComponentEquation`, are the relations of `f`: in characteristic
-two every sign is `1`, and over a DG algebra the terms in which the algebra collapses a block of
-inputs are the differential and product terms of the ungraded relations
-(`TauCeti.IsNonUnitalDGAlgebra.sum_range_sum_Icc_evalNat_replaceBlock_m`). The construction
+When the source and target are integer graded by internal gradings $`G` and $`G'`, an integer graded
+morphism is a morphism of the $`\mathbb{Z}`-graded modules
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom`) with the same
+components ({forward}`TauCeti.UngradedAInfinityRightModuleHom.component_toAInfinityRightModuleHom`).
+Its unsuspended module-morphism equations, the hypothesis of
+{name}`TauCeti.AInfinityRightModuleHom.ofComponentEquation`, are the relations of $`f`: in
+characteristic two every sign is $`1`, and over a DG algebra the terms in which the algebra
+collapses a block of inputs are the differential and product terms of the ungraded relations
+({name}`TauCeti.IsNonUnitalDGAlgebra.sum_range_sum_Icc_evalNat_replaceBlock_m`). The construction
 preserves identities and composites.
 
-Homotopies are treated in the same way. A homotopy between morphisms of ungraded modules is
-integer graded (`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsIntGraded`) when its component
-`h_{n+1}` has degree `-n - 1`, as the components of a homotopy of morphisms of `ℤ`-graded modules
-do (`TauCeti.AInfinityRightModuleHom.Homotopy.isIntGraded_toUngradedHomotopy`). An integer graded
-homotopy between integer graded morphisms is a homotopy between the graded morphisms
-(`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy`), with the same components,
-compatibly with the zero homotopy, reversal and concatenation.
+Homotopies are treated in the same way. A homotopy between morphisms of ungraded modules is integer
+graded ({forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsIntGraded`) when its component
+$`h_{n+1}` has degree $`-n - 1`, as the components of a homotopy of morphisms of
+$`\mathbb{Z}`-graded modules do
+({forward}`TauCeti.AInfinityRightModuleHom.Homotopy.isIntGraded_toUngradedHomotopy`). An integer
+graded homotopy between integer graded morphisms is a homotopy between the graded morphisms
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy`), with the same
+components, compatibly with the zero homotopy, reversal and concatenation.
 
-This is the comparison of the morphisms of type `A` modules of bordered Floer theory with those of
-Tau Ceti's general theory: when the gradings of two bordered type `A` modules and of a morphism
+This is the comparison of the morphisms of type $`A` modules of bordered Floer theory with those of
+Tau Ceti's general theory: when the gradings of two bordered type $`A` modules and of a morphism
 between them admit an integer lift, the morphism becomes a morphism of the general theory
-(`TauCeti.LowDimTopology.Bordered.Grading.TypeA.IntegerLift`).
+({module -checked}`TauCeti.LowDimTopology.Bordered.Grading.TypeA.IntegerLift`).
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityRightModuleHom.IsIntGraded`: the component `f_{n+1}` of a morphism of
-  ungraded `A∞` modules has cohomological degree `-n`.
-* `TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom`: in characteristic two, an
-  integer graded morphism of integer graded modules, as a morphism of `ℤ`-graded right `A∞`
-  modules.
-* `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsIntGraded`: the component `h_{n+1}` of a
-  homotopy of ungraded morphisms has cohomological degree `-n - 1`.
-* `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy`: in characteristic two, an
-  integer graded homotopy as a homotopy of morphisms of `ℤ`-graded modules.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.IsIntGraded`: the component $`f_{n+1}` of a
+  morphism of ungraded $`A_\infty` modules has cohomological degree $`-n`.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom`: in characteristic
+  two, an integer graded morphism of integer graded modules, as a morphism of $`\mathbb{Z}`-graded
+  right $`A_\infty` modules.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsIntGraded`: the component $`h_{n+1}`
+  of a homotopy of ungraded morphisms has cohomological degree $`-n - 1`.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy`: in characteristic
+  two, an integer graded homotopy as a homotopy of morphisms of $`\mathbb{Z}`-graded modules.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModuleHom.component_toAInfinityRightModuleHom`: the components of
-  the graded morphism are those of the ungraded morphism.
-* `TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom_id` and
-  `TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom_comp`: the construction
-  preserves identities and composites.
-* `TauCeti.AInfinityRightModuleHom.isIntGraded_toUngradedAInfinityRightModuleHom`: the components
-  of a morphism of `ℤ`-graded modules are integer graded.
-* `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.component_toGradedHomotopy`,
-  `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy_refl`,
-  `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy_symm`,
-  `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy_trans` and
-  `TauCeti.AInfinityRightModuleHom.Homotopy.isIntGraded_toUngradedHomotopy`: the same for
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.component_toAInfinityRightModuleHom`: the
+  components of the graded morphism are those of the ungraded morphism.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom_id` and
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.toAInfinityRightModuleHom_comp`: the
+  construction preserves identities and composites.
+* {forward}`TauCeti.AInfinityRightModuleHom.isIntGraded_toUngradedAInfinityRightModuleHom`: the
+  components of a morphism of $`\mathbb{Z}`-graded modules are integer graded.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.component_toGradedHomotopy`,
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy_refl`,
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy_symm`,
+  {forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toGradedHomotopy_trans` and
+  {forward}`TauCeti.AInfinityRightModuleHom.Homotopy.isIntGraded_toUngradedHomotopy`: the same for
   homotopies, whose zero homotopy, reversal and concatenation are preserved.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Section 2.1 (morphisms of `A∞` modules over `𝔽₂`, with and without gradings).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Section 4 (morphisms of `ℤ`-graded `A∞` modules and their sign conventions).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  Section 2.1 (morphisms of $`A_\infty` modules over $`\mathbb{F}_2`, with and without gradings).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3* (2001),
+  1–35, Section 4 (morphisms of $`\mathbb{Z}`-graded $`A_\infty` modules and their sign
+  conventions).
 -/
 
 public section
@@ -109,12 +115,14 @@ section IsIntGraded
 variable {d : A →ₗ[R] A} {Mm : UngradedAInfinityRightModule d M}
   {Mm' : UngradedAInfinityRightModule d N} {Mm'' : UngradedAInfinityRightModule d P}
 
-/-- A morphism of ungraded `A∞` right modules is **integer graded** by `ℳ` and `ℳ'` over the grading
-`𝒜` of the algebra when its component `f_{n+1}` has cohomological degree `-n`: for `x` of degree
-`p` and inputs `aᵢ` of degrees `eᵢ`, `f_{n+1}(x, a₁, …, aₙ)` has degree `p + e₁ + ⋯ + eₙ - n`. So
-`f₁` preserves the degree. This is the cohomological `ℤ`-graded counterpart of the homogeneous
-morphisms of type `A` modules graded by `G`-sets,
-`TauCeti.UngradedAInfinityRightModuleHom.IsHomogeneous`. -/
+/-- A morphism of ungraded $`A_\infty` right modules is *integer graded* by {lean}`ℳ` and {lean}`ℳ'`
+over the grading {lean}`𝒜` of the algebra when its component $`f_{n+1}` has cohomological degree
+$`-n`: for $`x` of degree $`p` and inputs $`a_i` of degrees $`e_i`, $`f_{n+1}(x, a_1, \ldots, a_n)`
+has degree $`p + e_1 + \cdots + e_n - n`. So $`f_1` preserves the degree. This is the cohomological
+$`\mathbb{Z}`-graded counterpart of the homogeneous morphisms of type {lean}`A` modules graded by
+$`G`-sets,
+{name (scope := "TauCeti.LowDimTopology.Bordered.Grading.TypeA.Basic")}`TauCeti.UngradedAInfinityRightModuleHom.IsHomogeneous`.
+-/
 def IsIntGraded (f : UngradedAInfinityRightModuleHom Mm Mm') (𝒜 : ℤ → Submodule R A)
     (ℳ : ℤ → Submodule R M) (ℳ' : ℤ → Submodule R N) : Prop :=
   ∀ (n : ℕ) (e : Fin n → ℤ) (a : Fin n → A) (p : ℤ) (x : M), (∀ i, a i ∈ 𝒜 (e i)) →
@@ -131,14 +139,14 @@ theorem isIntGraded_iff : f.IsIntGraded 𝒜 ℳ ℳ' ↔
       x ∈ ℳ p → f.map n a x ∈ ℳ' (p + ∑ i, e i - n) :=
   Iff.rfl
 
-/-- The component `f_{n+1}` of an integer graded morphism has degree `-n`. -/
+/-- The component $`f_{n+1}` of an integer graded morphism has degree $`-n`. -/
 theorem IsIntGraded.map_mem (hf : f.IsIntGraded 𝒜 ℳ ℳ') {n : ℕ} {e : Fin n → ℤ} {a : Fin n → A}
     {p : ℤ} {x : M} (ha : ∀ i, a i ∈ 𝒜 (e i)) (hx : x ∈ ℳ p) :
     f.map n a x ∈ ℳ' (p + ∑ i, e i - n) :=
   hf n e a p x ha hx
 
-/-- An integer grading over a grading `𝒜` of the algebra is an integer grading over any smaller
-grading `𝒜'`. -/
+/-- An integer grading over a grading {lean}`𝒜` of the algebra is an integer grading over any
+smaller grading {lean}`𝒜'`. -/
 theorem IsIntGraded.of_le {𝒜' : ℤ → Submodule R A} (hf : f.IsIntGraded 𝒜 ℳ ℳ')
     (h𝒜 : ∀ k, 𝒜' k ≤ 𝒜 k) : f.IsIntGraded 𝒜' ℳ ℳ' :=
   fun _ _ _ _ _ ha hx ↦ hf.map_mem (fun i ↦ h𝒜 _ (ha i)) hx
@@ -158,9 +166,9 @@ theorem isIntGraded_id [CharP R 2] : (id Mm).IsIntGraded 𝒜 ℳ ℳ := by
     rw [id_map_add_one]
     exact zero_mem _
 
-/-- The composite of integer graded morphisms is integer graded: the component `(g ∘ f)_{n+1}` is a
-sum of terms `g_{j+1}(f_{i+1}(x, a₁, …, aᵢ), aᵢ₊₁, …, aₙ)` of degree
-`(p + e₁ + ⋯ + eᵢ - i) + eᵢ₊₁ + ⋯ + eₙ - j`. -/
+/-- The composite of integer graded morphisms is integer graded: the component $`(g \circ f)_{n+1}`
+is a sum of terms $`g_{j+1}(f_{i+1}(x, a_1, \ldots, a_i), a_{i+1}, \ldots, a_n)` of degree
+$`(p + e_1 + \cdots + e_i - i) + e_{i+1} + \cdots + e_n - j`. -/
 theorem IsIntGraded.comp [CharP R 2] (hg : g.IsIntGraded 𝒜 ℳ' ℳ'') (hf : f.IsIntGraded 𝒜 ℳ ℳ') :
     (g.comp f).IsIntGraded 𝒜 ℳ ℳ'' := by
   intro n e a p x ha hx
@@ -178,7 +186,7 @@ theorem IsIntGraded.comp [CharP R 2] (hg : g.IsIntGraded 𝒜 ℳ' ℳ'') (hf : 
 
 end IsIntGraded
 
-/-! ### The morphism of `ℤ`-graded modules -/
+/-! ### The morphism of $`\mathbb{Z}`-graded modules -/
 
 section ToAInfinityRightModuleHom
 
@@ -190,10 +198,10 @@ variable [CharP R 2] (h : IsNonUnitalDGAlgebra 𝒜 d) {G : InternalGrading R M 
   {G' : InternalGrading R N ℤ} {G'' : InternalGrading R P ℤ} (hG : Mm.IsIntGraded 𝒜 G.piece)
   (hG' : Mm'.IsIntGraded 𝒜 G'.piece) (hG'' : Mm''.IsIntGraded 𝒜 G''.piece)
 
-/-- The relation of length `n` of a family `F` of components between integer graded modules, with
-value `V`, written with the operations of the `ℤ`-graded modules and the flipped components. This
-is shared by morphisms, whose relations have value `0`, and homotopies, whose relations have value
-`f_{n+1} + g_{n+1}`. -/
+/-- The relation of length {lean}`n` of a family {lean}`F` of components between integer graded
+modules, with value {lean}`V`, written with the operations of the $`\mathbb{Z}`-graded modules and
+the flipped components. This is shared by morphisms, whose relations have value $`0`, and
+homotopies, whose relations have value $`f_{n+1} + g_{n+1}`. -/
 private theorem sum_evalNat_flipLinear_eq_of_relation
     (F : (k : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) (M →ₗ[R] N)) (n : ℕ)
     (x : M) (b : ℕ → A) {V : N}
@@ -217,9 +225,9 @@ private theorem sum_evalNat_flipLinear_eq_of_relation
     UngradedAInfinityRightModule.toUngradedAInfinityRightModule_toAInfinityRightModule] at hrel
   exact hrel.symm.trans hF
 
-/-- The relations of a morphism `f` of ungraded `A∞` modules are, in characteristic two, the
-unsuspended module-morphism equations of its components between the `ℤ`-graded modules, on all
-inputs. -/
+/-- The relations of a morphism {lean}`f` of ungraded $`A_\infty` modules are, in characteristic
+two, the unsuspended module-morphism equations of its components between the $`\mathbb{Z}`-graded
+modules, on all inputs. -/
 private theorem componentEquation_flipLinear (f : UngradedAInfinityRightModuleHom Mm Mm') (n : ℕ)
     (x : M) (e : ℤ) (deg : ℕ → ℤ) (b : ℕ → A) :
     ∑ k ∈ Finset.range (n + 1),
@@ -242,13 +250,14 @@ private theorem componentEquation_flipLinear (f : UngradedAInfinityRightModuleHo
   rw [← sub_eq_zero, sub_eq_add_neg, neg_eq_self_of_charTwo R, ← h0]
   abel
 
-/-- **An integer graded morphism of integer graded modules is a morphism of `ℤ`-graded modules, in
-characteristic two.** Over a ring of characteristic two, let `Mm` and `Mm'` be ungraded `A∞`
-modules over a nonunital DG algebra `(A, d)`, integer graded by the pieces of internal gradings
-`G` and `G'`, and `f` a morphism between them whose component `f_{n+1}` has degree `-n`. Then `f`
-is a morphism of the `ℤ`-graded right `A∞` modules
-`TauCeti.UngradedAInfinityRightModule.toAInfinityRightModule` with the same components
-(`TauCeti.UngradedAInfinityRightModuleHom.component_toAInfinityRightModuleHom`). -/
+/-- *An integer graded morphism of integer graded modules is a morphism of $`\mathbb{Z}`-graded
+modules, in characteristic two.* Over a ring of characteristic two, let {lean}`Mm` and {lean}`Mm'`
+be ungraded $`A_\infty` modules over a nonunital DG algebra $`(A, d)`, integer graded by the pieces
+of internal gradings {lean}`G` and {lean}`G'`, and {lean}`f` a morphism between them whose component
+$`f_{n+1}` has degree $`-n`. Then {lean}`f` is a morphism of the $`\mathbb{Z}`-graded right
+$`A_\infty` modules {name}`TauCeti.UngradedAInfinityRightModule.toAInfinityRightModule` with the
+same components
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.component_toAInfinityRightModuleHom`). -/
 noncomputable def toAInfinityRightModuleHom (f : UngradedAInfinityRightModuleHom Mm Mm')
     (hf : f.IsIntGraded 𝒜 G.piece G'.piece) :
     AInfinityRightModuleHom (Mm.toAInfinityRightModule h G hG)
@@ -266,8 +275,8 @@ noncomputable def toAInfinityRightModuleHom (f : UngradedAInfinityRightModuleHom
 
 variable {h hG hG'}
 
-/-- The component of the graded morphism built from an integer graded morphism `f`, with `n`
-algebra inputs, is the component `f_{n+1}`. -/
+/-- The component of the graded morphism built from an integer graded morphism {lean}`f`, with
+{lean}`n` algebra inputs, is the component $`f_{n+1}`. -/
 @[simp]
 theorem component_toAInfinityRightModuleHom (f : UngradedAInfinityRightModuleHom Mm Mm')
     (hf : f.IsIntGraded 𝒜 G.piece G'.piece) (n : ℕ) (x : M) (a : Fin n → A) :
@@ -275,7 +284,7 @@ theorem component_toAInfinityRightModuleHom (f : UngradedAInfinityRightModuleHom
   rw [toAInfinityRightModuleHom, AInfinityRightModuleHom.component_ofComponentEquation,
     MultilinearMap.flipLinear_apply_apply]
 
-/-- **The construction preserves identities.** -/
+/-- *The construction preserves identities.* -/
 @[simp]
 theorem toAInfinityRightModuleHom_id :
     (id Mm).toAInfinityRightModuleHom h hG hG isIntGraded_id =
@@ -290,7 +299,7 @@ theorem toAInfinityRightModuleHom_id :
     rw [id_map_add_one, AInfinityRightModuleHom.component_id_of_pos _ n.succ_pos]
     simp
 
-/-- **The construction preserves composites.** -/
+/-- *The construction preserves composites.* -/
 theorem toAInfinityRightModuleHom_comp (g : UngradedAInfinityRightModuleHom Mm' Mm'')
     (f : UngradedAInfinityRightModuleHom Mm Mm') (hg : g.IsIntGraded 𝒜 G'.piece G''.piece)
     (hf : f.IsIntGraded 𝒜 G.piece G'.piece) :
@@ -317,12 +326,14 @@ variable {d : A →ₗ[R] A} {Mm : UngradedAInfinityRightModule d M}
   {Mm' : UngradedAInfinityRightModule d N} {f g : UngradedAInfinityRightModuleHom Mm Mm'}
   {H : Homotopy f g} {𝒜 : ℤ → Submodule R A} {ℳ : ℤ → Submodule R M} {ℳ' : ℤ → Submodule R N}
 
-/-- A homotopy between morphisms of ungraded `A∞` right modules is **integer graded** by `ℳ` and
-`ℳ'` over the grading `𝒜` of the algebra when its component `h_{n+1}` has cohomological degree
-`-n - 1`, one below the components of integer graded morphisms: for `x` of degree `p` and inputs
-`aᵢ` of degrees `eᵢ`, `h_{n+1}(x, a₁, …, aₙ)` has degree `p + e₁ + ⋯ + eₙ - n - 1`. This is the
-cohomological `ℤ`-graded counterpart of the homogeneous homotopies of type `A` modules graded by
-`G`-sets, `TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsHomogeneous`. -/
+/-- A homotopy between morphisms of ungraded $`A_\infty` right modules is *integer graded* by
+{lean}`ℳ` and {lean}`ℳ'` over the grading {lean}`𝒜` of the algebra when its component $`h_{n+1}` has
+cohomological degree $`-n - 1`, one below the components of integer graded morphisms: for $`x` of
+degree $`p` and inputs $`a_i` of degrees $`e_i`, $`h_{n+1}(x, a_1, \ldots, a_n)` has degree
+$`p + e_1 + \cdots + e_n - n - 1`. This is the cohomological $`\mathbb{Z}`-graded counterpart of the
+homogeneous homotopies of type {lean}`A` modules graded by $`G`-sets,
+{name (scope := "TauCeti.LowDimTopology.Bordered.Grading.TypeA.Basic")}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.IsHomogeneous`.
+-/
 def IsIntGraded (H : Homotopy f g) (𝒜 : ℤ → Submodule R A) (ℳ : ℤ → Submodule R M)
     (ℳ' : ℤ → Submodule R N) : Prop :=
   ∀ (n : ℕ) (e : Fin n → ℤ) (a : Fin n → A) (p : ℤ) (x : M), (∀ i, a i ∈ 𝒜 (e i)) →
@@ -334,14 +345,14 @@ theorem isIntGraded_iff : H.IsIntGraded 𝒜 ℳ ℳ' ↔
       x ∈ ℳ p → H.map n a x ∈ ℳ' (p + ∑ i, e i - n - 1) :=
   Iff.rfl
 
-/-- The component `h_{n+1}` of an integer graded homotopy has degree `-n - 1`. -/
+/-- The component $`h_{n+1}` of an integer graded homotopy has degree $`-n - 1`. -/
 theorem IsIntGraded.map_mem (hH : H.IsIntGraded 𝒜 ℳ ℳ') {n : ℕ} {e : Fin n → ℤ}
     {a : Fin n → A} {p : ℤ} {x : M} (ha : ∀ i, a i ∈ 𝒜 (e i)) (hx : x ∈ ℳ p) :
     H.map n a x ∈ ℳ' (p + ∑ i, e i - n - 1) :=
   hH n e a p x ha hx
 
-/-- An integer grading over a grading `𝒜` of the algebra is an integer grading over any smaller
-grading `𝒜'`. -/
+/-- An integer grading over a grading {lean}`𝒜` of the algebra is an integer grading over any
+smaller grading {lean}`𝒜'`. -/
 theorem IsIntGraded.of_le {𝒜' : ℤ → Submodule R A} (hH : H.IsIntGraded 𝒜 ℳ ℳ')
     (h𝒜 : ∀ k, 𝒜' k ≤ 𝒜 k) : H.IsIntGraded 𝒜' ℳ ℳ' :=
   fun _ _ _ _ _ ha hx ↦ hH.map_mem (fun i ↦ h𝒜 _ (ha i)) hx
@@ -375,7 +386,7 @@ variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Deco
   {G' : InternalGrading R N ℤ} (hG : Mm.IsIntGraded 𝒜 G.piece) (hG' : Mm'.IsIntGraded 𝒜 G'.piece)
   (hf : f.IsIntGraded 𝒜 G.piece G'.piece) (hg : g.IsIntGraded 𝒜 G.piece G'.piece)
 
-/-- The relations of a homotopy `H` between morphisms of ungraded `A∞` modules are, in
+/-- The relations of a homotopy {lean}`H` between morphisms of ungraded $`A_\infty` modules are, in
 characteristic two, the unsuspended homotopy equations of its components between the graded
 morphisms, on all inputs. -/
 private theorem componentEquation_flipLinear (H : Homotopy f g) (n : ℕ) (x : M) (e : ℤ)
@@ -405,14 +416,15 @@ private theorem componentEquation_flipLinear (H : Homotopy f g) (n : ℕ) (x : M
   rw [sub_eq_add_neg, neg_eq_self_of_charTwo R, ← h0]
   abel
 
-/-- **An integer graded homotopy is a homotopy of the graded morphisms, in characteristic two.**
-Over a ring of characteristic two, let `f` and `g` be integer graded morphisms between ungraded
-`A∞` modules over a nonunital DG algebra `(A, d)`, integer graded by the pieces of internal gradings
-`G` and `G'`, and `H` a homotopy between them whose component `h_{n+1}` has degree `-n - 1`. Then
-`H` is a homotopy between the morphisms `f.toAInfinityRightModuleHom` and
-`g.toAInfinityRightModuleHom` of `ℤ`-graded right `A∞` modules, with the same components
-(`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.component_toGradedHomotopy`). This is the
-converse of `TauCeti.AInfinityRightModuleHom.Homotopy.toUngradedHomotopy`. -/
+/-- *An integer graded homotopy is a homotopy of the graded morphisms, in characteristic two.* Over
+a ring of characteristic two, let {lean}`f` and {lean}`g` be integer graded morphisms between
+ungraded $`A_\infty` modules over a nonunital DG algebra $`(A, d)`, integer graded by the pieces of
+internal gradings {lean}`G` and {lean}`G'`, and {lean}`H` a homotopy between them whose component
+$`h_{n+1}` has degree $`-n - 1`. Then {lean}`H` is a homotopy between the morphisms
+{lean}`f.toAInfinityRightModuleHom h hG hG' hf` and {lean}`g.toAInfinityRightModuleHom h hG hG' hg`
+of $`\mathbb{Z}`-graded right $`A_\infty` modules, with the same components
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.component_toGradedHomotopy`). This is
+the converse of {name}`TauCeti.AInfinityRightModuleHom.Homotopy.toUngradedHomotopy`. -/
 noncomputable def toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 G.piece G'.piece) :
     AInfinityRightModuleHom.Homotopy (f.toAInfinityRightModuleHom h hG hG' hf)
       (g.toAInfinityRightModuleHom h hG hG' hg) :=
@@ -429,8 +441,8 @@ noncomputable def toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 G
 
 variable {h hG hG' hf hg}
 
-/-- The component of the graded homotopy built from an integer graded homotopy `H`, with `n`
-algebra inputs, is the component `h_{n+1}`. -/
+/-- The component of the graded homotopy built from an integer graded homotopy {lean}`H`, with
+{lean}`n` algebra inputs, is the component $`h_{n+1}`. -/
 @[simp]
 theorem component_toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 G.piece G'.piece)
     (n : ℕ) (x : M) (a : Fin n → A) :
@@ -438,7 +450,7 @@ theorem component_toGradedHomotopy (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 G
   rw [toGradedHomotopy, AInfinityRightModuleHom.Homotopy.component_ofComponentEquation,
     MultilinearMap.flipLinear_apply_apply]
 
-/-- **The construction sends the zero homotopy to the zero homotopy.** -/
+/-- *The construction sends the zero homotopy to the zero homotopy.* -/
 @[simp]
 theorem toGradedHomotopy_refl :
     (refl f).toGradedHomotopy h hG hG' hf hf isIntGraded_refl =
@@ -448,7 +460,7 @@ theorem toGradedHomotopy_refl :
   rw [component_toGradedHomotopy, AInfinityRightModuleHom.Homotopy.component_refl, refl_map]
   simp
 
-/-- **The construction preserves reversal of homotopies.** In characteristic two the reversed
+/-- *The construction preserves reversal of homotopies.* In characteristic two the reversed
 graded homotopy, with negated components, has the same components. -/
 @[simp]
 theorem toGradedHomotopy_symm (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 G.piece G'.piece) :
@@ -458,7 +470,7 @@ theorem toGradedHomotopy_symm (H : Homotopy f g) (hH : H.IsIntGraded 𝒜 G.piec
   ext x a
   simp [symm_map, neg_eq_self_of_charTwo R]
 
-/-- **The construction preserves concatenation of homotopies.** -/
+/-- *The construction preserves concatenation of homotopies.* -/
 @[simp]
 theorem toGradedHomotopy_trans {k : UngradedAInfinityRightModuleHom Mm Mm'}
     (hk : k.IsIntGraded 𝒜 G.piece G'.piece) (H : Homotopy f g) (H' : Homotopy g k)
@@ -482,20 +494,20 @@ variable {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜] [DirectSum.Deco
   {MM : AInfinityRightModule h.toAInfinityAlgebra M}
   {NN : AInfinityRightModule h.toAInfinityAlgebra N}
 
-/-- **The components of a morphism of `ℤ`-graded modules are integer graded.** In characteristic
-two, the ungraded morphism of a morphism of `ℤ`-graded right `A∞` modules over a nonunital DG
-algebra is integer graded by the gradings of the modules: `f_{n+1}` has cohomological degree
-`-n`. -/
+/-- *The components of a morphism of $`\mathbb{Z}`-graded modules are integer graded.* In
+characteristic two, the ungraded morphism of a morphism of $`\mathbb{Z}`-graded right $`A_\infty`
+modules over a nonunital DG algebra is integer graded by the gradings of the modules: $`f_{n+1}` has
+cohomological degree $`-n`. -/
 theorem isIntGraded_toUngradedAInfinityRightModuleHom (f : AInfinityRightModuleHom MM NN) :
     f.toUngradedAInfinityRightModuleHom.IsIntGraded 𝒜 MM.grading.piece NN.grading.piece := by
   intro n e a p x ha hx
   rw [toUngradedAInfinityRightModuleHom_map]
   exact f.component_mem_piece n hx a e fun i ↦ h.mem_toAInfinityAlgebra_grading_piece.2 (ha i)
 
-/-- **The components of a homotopy of morphisms of `ℤ`-graded modules are integer graded.** In
-characteristic two, the ungraded homotopy of a homotopy of morphisms of `ℤ`-graded right `A∞`
-modules over a nonunital DG algebra is integer graded by the gradings of the modules: `h_{n+1}` has
-cohomological degree `-n - 1`. -/
+/-- *The components of a homotopy of morphisms of $`\mathbb{Z}`-graded modules are integer graded.*
+In characteristic two, the ungraded homotopy of a homotopy of morphisms of $`\mathbb{Z}`-graded
+right $`A_\infty` modules over a nonunital DG algebra is integer graded by the gradings of the
+modules: $`h_{n+1}` has cohomological degree $`-n - 1`. -/
 theorem Homotopy.isIntGraded_toUngradedHomotopy {f g : AInfinityRightModuleHom MM NN}
     (H : Homotopy f g) :
     H.toUngradedHomotopy.IsIntGraded 𝒜 MM.grading.piece NN.grading.piece := by

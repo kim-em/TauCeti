@@ -10,59 +10,66 @@ public import TauCeti.Algebra.Homology.DG.Algebra.KoszulTwist
 public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 public import TauCeti.Algebra.Module.GradedModule.KoszulTwist.Algebra
 import TauCeti.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifts of DG right modules, with the suspension on either side
 
-A DG right module `M` over a DG algebra `A` can be shifted by an integer `n` in two ways, according
-to the side on which the suspension is written.
+A DG right module $`M` over a DG algebra $`A` can be shifted by an integer $`n` in two ways,
+according to the side on which the suspension is written.
 
-* **The shift** `M[n] = R[n] ⊗ M` (`TauCeti.DGRightModuleCat.shift`), with the suspension on the
-  left: `M[n]ᵖ = Mᵖ⁺ⁿ`, differential `(-1)^n dM` and unchanged right action. This is the
-  cohomological shift of `TauCeti.CurvedDGRightModuleCat.shift` at curvature zero, the convention
-  `X[1]ᵖ = Xᵖ⁺¹` with differential `-d` of Mathlib's cochain complexes.
-* **The right shift** `M ⊗ R[n]` (`TauCeti.DGRightModuleCat.rightShift`), with the suspension on
-  the right, between `M` and the acting algebra: again `(M ⊗ R[n])ᵖ = Mᵖ⁺ⁿ`, but with the unsigned
-  differential `dM`, while a homogeneous `a ∈ Aᵉ` now has to pass the suspension and acts by
-  `(-1)^(n e) a`, that is, through the Koszul automorphism
-  `TauCeti.InternalGrading.koszulTwistAlgEquiv` of `A`.
+* *The shift* $`M[n] = R[n] \otimes M` ({forward}`TauCeti.DGRightModuleCat.shift`), with the
+  suspension on the left: $`M[n]^p = M^{p+n}`, differential $`(-1)^n \, dM` and unchanged right
+  action. This is the cohomological shift of {name}`TauCeti.CurvedDGRightModuleCat.shift` at
+  curvature zero, the convention $`X[1]^p = X^{p+1}` with differential $`-d` of Mathlib's cochain
+  complexes.
+* *The right shift* $`M \otimes R[n]` ({forward}`TauCeti.DGRightModuleCat.rightShift`), with the
+  suspension on the right, between $`M` and the acting algebra: again
+  $`(M \otimes R[n])^p = M^{p+n}`, but with the unsigned differential $`dM`, while a homogeneous
+  $`a \in A^e` now has to pass the suspension and acts by $`(-1)^{n e} a`, that is, through the
+  Koszul automorphism {name}`TauCeti.InternalGrading.koszulTwistAlgEquiv` of $`A`.
 
 The two signs cannot both be dropped: with the unsigned differential and the untwisted action, the
-Leibniz rule fails for odd `n`, while keeping either one gives a DG module. The two shifts are
-isomorphic, but not through the identity.
-The Koszul rule for exchanging the two suspensions gives the isomorphism
-`M ⊗ R[n] ≅ M[n]` (`TauCeti.DGRightModuleCat.rightShiftIsoShift`), which multiplies an element of
-degree `p` of `M` by `(-1)^(n p)`. It commutes with the differentials and the actions exactly
-because of this sign. Without it, the identity of `M` is a morphism `M ⊗ R[n] ⟶ M[n]` exactly when
-`(-1)^n dM = dM` and every element of `A` acts on `M` as its Koszul twist does
-(`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff`); for odd `n` this says
-that `2 dM = 0` and that the elements of odd degree act by maps killed by `2`
-(`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd`).
+Leibniz rule fails for odd $`n`, while keeping either one gives a DG module. The two shifts are
+isomorphic, but not through the identity. The Koszul rule for exchanging the two suspensions gives
+the isomorphism $`M \otimes R[n] \cong M[n]`
+({forward}`TauCeti.DGRightModuleCat.rightShiftIsoShift`), which multiplies an element of degree $`p`
+of $`M` by $`(-1)^{n p}`. It commutes with the differentials and the actions exactly because of this
+sign. Without it, the identity of $`M` is a morphism $`M \otimes R[n] \longrightarrow M[n]` exactly
+when $`(-1)^n \, dM = dM` and every element of $`A` acts on $`M` as its Koszul twist does
+({forward}`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff`); for odd $`n`
+this says that $`2 \, dM = 0` and that the elements of odd degree act by maps killed by $`2`
+({forward}`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd`).
 
-The right shift is the shape of a tensor product `𝓕 ⊗ L[n]` of a DG local system with a rank-one
-local system placed in a nonzero degree, as in the graded twist of the Viterbo isomorphism of
-Barraud–Damian–Humilière–Oancea, and the isomorphism compares it with the shift of `𝓕 ⊗ L`.
+The right shift is the shape of a tensor product $`\mathcal{F} \otimes L[n]` of a DG local system
+with a rank-one local system placed in a nonzero degree, as in the graded twist of the Viterbo
+isomorphism of Barraud–Damian–Humilière–Oancea, and the isomorphism compares it with the shift of
+$`\mathcal{F} \otimes L`.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.shift`, `TauCeti.DGRightModuleCat.shiftFunctor`: the shift `M[n]`.
-* `TauCeti.DGRightModuleCat.rightShift`, `TauCeti.DGRightModuleCat.rightShiftFunctor`: the right
-  shift `M ⊗ R[n]`.
-* `TauCeti.DGRightModuleCat.rightShiftIsoShift`: the Koszul isomorphism `M ⊗ R[n] ≅ M[n]`, and
-  `TauCeti.DGRightModuleCat.rightShiftFunctorIsoShiftFunctor`, its naturality.
+* {forward}`TauCeti.DGRightModuleCat.shift`, {forward}`TauCeti.DGRightModuleCat.shiftFunctor`: the
+  shift $`M[n]`.
+* {forward}`TauCeti.DGRightModuleCat.rightShift`,
+  {forward}`TauCeti.DGRightModuleCat.rightShiftFunctor`: the right shift $`M \otimes R[n]`.
+* {forward}`TauCeti.DGRightModuleCat.rightShiftIsoShift`: the Koszul isomorphism
+  $`M \otimes R[n] \cong M[n]`, and
+  {forward}`TauCeti.DGRightModuleCat.rightShiftFunctorIsoShiftFunctor`, its naturality.
 
 ## Main results
 
-* `TauCeti.DGRightModuleCat.shiftEquiv_rightShiftIsoShift_hom_apply_of_mem`: on an element of
-  degree `p` of `M`, the isomorphism is multiplication by `(-1)^(n p)`.
-* `TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff`,
-  `TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd`: the identity of
-  `M` is a morphism `M ⊗ R[n] ⟶ M[n]` only when the Koszul signs act trivially on `M`, for odd `n`
-  only up to two-torsion.
+* {forward}`TauCeti.DGRightModuleCat.shiftEquiv_rightShiftIsoShift_hom_apply_of_mem`: on an element
+  of degree $`p` of $`M`, the isomorphism is multiplication by $`(-1)^{n p}`.
+* {forward}`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff`,
+  {forward}`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd`: the
+  identity of $`M` is a morphism $`M \otimes R[n] \longrightarrow M[n]` only when the Koszul signs
+  act trivially on $`M`, for odd $`n` only up to two-torsion.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), Section 2.
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), Section 2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §§1.5 and 4.1.
 -/
@@ -78,10 +85,10 @@ universe uR uA uM
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {h : IsDGAlgebra 𝒜 d}
 
-/-! ### The shift `M[n]` -/
+/-! ### The shift $`M[n]` -/
 
-/-- **The shift** `M[n]` of a DG right module: `M[n]ᵖ = Mᵖ⁺ⁿ`, with differential `(-1)^n dM` and
-unchanged right action. -/
+/-- *The shift* $`M[n]` of a DG right module: $`M[n]^p = M^{p+n}`, with differential $`(-1)^n \, dM`
+and unchanged right action. -/
 -- The carrier must reduce to `M` to state the element-level grading and differential formulas.
 @[expose, implicit_reducible]
 noncomputable def shift (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
@@ -99,50 +106,51 @@ noncomputable def shift (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
       differential := negOnePowCast R n • M.differential
       isDGRightModule := hR }
 
-/-- The degree-`p` piece of `M[n]` is the degree-`(p + n)` piece of `M`. -/
+/-- The degree-{lean}`p` piece of $`M[n]` is the degree-$`(p + n)` piece of {lean}`M`. -/
 @[simp]
 theorem shift_grading (M : DGRightModuleCat.{uR, uA, uM} h) (n p : ℤ) :
     (M.shift n).grading p = M.grading (p + n) := by
   simp only [shift, InternalGrading.shift_piece, InternalGrading.ofDecomposition_piece]
 
-/-- The differential of `M[n]` is `(-1)^n dM`. -/
+/-- The differential of $`M[n]` is $`(-1)^n \, dM`. -/
 theorem shift_differential_apply (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (x : M) :
     (M.shift n).differential x = n.negOnePow • M.differential x := by
   dsimp only [shift]
   rw [LinearMap.smul_apply, ← negOnePow_smul_eq_negOnePowCast_smul]
 
-/-- The underlying right module of `M[n]` is that of `M`: the shift keeps the right action. -/
+/-- The underlying right module of $`M[n]` is that of {lean}`M`: the shift keeps the right action.
+-/
 noncomputable def shiftEquiv (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
     M.shift n ≃ₗ[Aᵐᵒᵖ] M :=
   LinearEquiv.refl Aᵐᵒᵖ M
 
-/-- The identification of `M[n]` with `M` is the identity on elements. -/
+/-- The identification of $`M[n]` with {lean}`M` is the identity on elements. -/
 theorem shiftEquiv_apply (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (x : M.shift n) :
     M.shiftEquiv n x = (x : M) :=
   (rfl)
 
-/-- The inverse identification of `M[n]` with `M` is the identity on elements. -/
+/-- The inverse identification of $`M[n]` with {lean}`M` is the identity on elements. -/
 @[simp]
 theorem shiftEquiv_symm_apply (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (x : M) :
     (M.shiftEquiv n).symm x = (x : M.shift n) :=
   (rfl)
 
-/-- An element of `M[n]` has degree `p` exactly when it has degree `p + n` in `M`. -/
+/-- An element of $`M[n]` has degree {lean}`p` exactly when it has degree $`p + n` in {lean}`M`. -/
 @[simp]
 theorem shiftEquiv_mem_grading_iff (M : DGRightModuleCat.{uR, uA, uM} h) (n p : ℤ)
     (x : M.shift n) : M.shiftEquiv n x ∈ M.grading (p + n) ↔ x ∈ (M.shift n).grading p := by
   rw [shift_grading]
   rfl
 
-/-- Read in `M`, the differential of `M[n]` is `(-1)^n dM`. -/
+/-- Read in {lean}`M`, the differential of $`M[n]` is $`(-1)^n \, dM`. -/
 @[simp]
 theorem shiftEquiv_differential (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (x : M.shift n) :
     M.shiftEquiv n ((M.shift n).differential x) =
       n.negOnePow • M.differential (M.shiftEquiv n x) :=
   M.shift_differential_apply n x
 
-/-- Read in `M`, the Koszul twist of parameter `q` of `M[n]` is `(-1)^(q n)` times that of `M`: an
-element of degree `p` of `M` has degree `p - n` in `M[n]`. -/
+/-- Read in {lean}`M`, the Koszul twist of parameter {lean}`q` of $`M[n]` is $`(-1)^{q n}` times
+that of {lean}`M`: an element of degree $`p` of {lean}`M` has degree $`p - n` in $`M[n]`. -/
 theorem shiftEquiv_koszulTwist (M : DGRightModuleCat.{uR, uA, uM} h) (n q : ℤ) (x : M.shift n) :
     M.shiftEquiv n ((InternalGrading.ofDecomposition (M.shift n).grading).koszulTwist q x) =
       (q * n).negOnePow •
@@ -161,7 +169,7 @@ theorem shiftEquiv_koszulTwist (M : DGRightModuleCat.{uR, uA, uM} h) (n q : ℤ)
   rw [shiftEquiv_apply, shiftEquiv_apply, key, LinearMap.smul_apply, ← negOnePowCast_eq_intCast,
     ← negOnePow_smul_eq_negOnePowCast_smul]
 
-/-- **The shift functor** `M ↦ M[n]`, acting on morphisms by the same underlying maps. -/
+/-- *The shift functor* $`M \mapsto M[n]`, acting on morphisms by the same underlying maps. -/
 -- Reducing the object projection keeps its carrier usable in elementwise functor formulas.
 @[expose, implicit_reducible]
 noncomputable def shiftFunctor (n : ℤ) :
@@ -197,11 +205,11 @@ theorem shiftEquiv_shiftFunctor_map (n : ℤ) {M N : DGRightModuleCat.{uR, uA, u
     (x : M.shift n) : N.shiftEquiv n ((shiftFunctor n).map f x) = f (M.shiftEquiv n x) :=
   (rfl)
 
-/-! ### The right shift `M ⊗ R[n]` -/
+/-! ### The right shift $`M \otimes R[n]` -/
 
 /-- The Leibniz rule of the action through the Koszul automorphism, for an element of degree
-`q + n` and the unsigned differential: the signs `(-1)^(q + n)` of `M` and `(-1)^n` of the
-automorphism combine to `(-1)^q`. -/
+$`q + n` and the unsigned differential: the signs $`(-1)^{q + n}` of {lean}`M` and $`(-1)^n` of the
+automorphism combine to $`(-1)^q`. -/
 private theorem differential_op_koszulTwistAlgEquiv_smul (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) {q : ℤ} {x : M} (hx : x ∈ M.grading (q + n)) (a : A) :
     M.differential (op (InternalGrading.koszulTwistAlgEquiv 𝒜 n a) • x) =
@@ -211,9 +219,9 @@ private theorem differential_op_koszulTwistAlgEquiv_smul (M : DGRightModuleCat.{
     h.toIsNonUnitalDGAlgebra.koszulTwist_map, ← InternalGrading.koszulTwistAlgEquiv_apply,
     op_smul, smul_assoc, smul_smul, ← Int.negOnePow_add]
 
-/-- **The right shift** `M ⊗ R[n]` of a DG right module: `(M ⊗ R[n])ᵖ = Mᵖ⁺ⁿ`, with the unsigned
-differential `dM`, on which a homogeneous `a ∈ Aᵉ` acts by `(-1)^(n e) a`, through the Koszul
-automorphism of `A`. -/
+/-- *The right shift* $`M \otimes R[n]` of a DG right module: $`(M \otimes R[n])^p = M^{p+n}`, with
+the unsigned differential $`dM`, on which a homogeneous $`a \in A^e` acts by $`(-1)^{n e} a`,
+through the Koszul automorphism of {lean}`A`. -/
 -- The carrier must reduce to `M` to state the element-level action and differential formulas.
 @[expose, implicit_reducible]
 noncomputable def rightShift (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
@@ -261,30 +269,31 @@ noncomputable def rightShift (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
             simp only [G, InternalGrading.shift_piece, InternalGrading.ofDecomposition_piece] at hx
             exact differential_op_koszulTwistAlgEquiv_smul M n hx a } }
 
-/-- The degree-`p` piece of `M ⊗ R[n]` is the degree-`(p + n)` piece of `M`. -/
+/-- The degree-{lean}`p` piece of $`M \otimes R[n]` is the degree-$`(p + n)` piece of {lean}`M`. -/
 @[simp]
 theorem rightShift_grading (M : DGRightModuleCat.{uR, uA, uM} h) (n p : ℤ) :
     (M.rightShift n).grading p = M.grading (p + n) := by
   simp only [rightShift, InternalGrading.shift_piece, InternalGrading.ofDecomposition_piece]
 
-/-- The underlying module of `M ⊗ R[n]` over the ground ring is that of `M`. This identification
-is not right `A`-linear: the action on `M ⊗ R[n]` is twisted. -/
+/-- The underlying module of $`M \otimes R[n]` over the ground ring is that of {lean}`M`. This
+identification is not right {lean}`A`-linear: the action on $`M \otimes R[n]` is twisted. -/
 noncomputable def rightShiftEquiv (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
     M.rightShift n ≃ₗ[R] M :=
   LinearEquiv.refl R M
 
-/-- The identification of `M ⊗ R[n]` with `M` is the identity on elements. -/
+/-- The identification of $`M \otimes R[n]` with {lean}`M` is the identity on elements. -/
 theorem rightShiftEquiv_apply (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ)
     (x : M.rightShift n) : M.rightShiftEquiv n x = (x : M) :=
   (rfl)
 
-/-- The inverse identification of `M ⊗ R[n]` with `M` is the identity on elements. -/
+/-- The inverse identification of $`M \otimes R[n]` with {lean}`M` is the identity on elements. -/
 @[simp]
 theorem rightShiftEquiv_symm_apply (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (x : M) :
     (M.rightShiftEquiv n).symm x = (x : M.rightShift n) :=
   (rfl)
 
-/-- An element of `M ⊗ R[n]` has degree `p` exactly when it has degree `p + n` in `M`. -/
+/-- An element of $`M \otimes R[n]` has degree {lean}`p` exactly when it has degree $`p + n` in
+{lean}`M`. -/
 @[simp]
 theorem rightShiftEquiv_mem_grading_iff (M : DGRightModuleCat.{uR, uA, uM} h) (n p : ℤ)
     (x : M.rightShift n) :
@@ -292,7 +301,8 @@ theorem rightShiftEquiv_mem_grading_iff (M : DGRightModuleCat.{uR, uA, uM} h) (n
   rw [rightShift_grading]
   rfl
 
-/-- Read in `M`, the differential of `M ⊗ R[n]` is the differential of `M`, with no sign. -/
+/-- Read in {lean}`M`, the differential of $`M \otimes R[n]` is the differential of {lean}`M`, with
+no sign. -/
 @[simp]
 theorem rightShiftEquiv_differential (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ)
     (x : M.rightShift n) :
@@ -300,8 +310,8 @@ theorem rightShiftEquiv_differential (M : DGRightModuleCat.{uR, uA, uM} h) (n : 
       M.differential (M.rightShiftEquiv n x) :=
   (rfl)
 
-/-- Read in `M`, the right action on `M ⊗ R[n]` is the action of `M` through the Koszul
-automorphism of parameter `n`. -/
+/-- Read in {lean}`M`, the right action on $`M \otimes R[n]` is the action of {lean}`M` through the
+Koszul automorphism of parameter {lean}`n`. -/
 @[simp]
 theorem rightShiftEquiv_smul (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (a : Aᵐᵒᵖ)
     (x : M.rightShift n) :
@@ -309,15 +319,16 @@ theorem rightShiftEquiv_smul (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (a 
       op (InternalGrading.koszulTwistAlgEquiv 𝒜 n a.unop) • M.rightShiftEquiv n x :=
   (rfl)
 
-/-- **The action on `M ⊗ R[n]`**: a homogeneous `a ∈ Aᵉ` passes the suspension and acts by
-`(-1)^(n e) a`. -/
+/-- *The action on $`M \otimes R[n]`*: a homogeneous $`a \in A^e` passes the suspension and acts by
+$`(-1)^{n e} a`. -/
 theorem rightShiftEquiv_op_smul_of_mem (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) {e : ℤ}
     {a : A} (ha : a ∈ 𝒜 e) (x : M.rightShift n) :
     M.rightShiftEquiv n (op a • x) = (n * e).negOnePow • (op a • M.rightShiftEquiv n x) := by
   rw [rightShiftEquiv_smul, unop_op, InternalGrading.koszulTwistAlgEquiv_apply_of_mem 𝒜 n ha,
     op_smul, smul_assoc]
 
-/-- **The right shift functor** `M ↦ M ⊗ R[n]`, acting on morphisms by the same underlying maps. -/
+/-- *The right shift functor* $`M \mapsto M \otimes R[n]`, acting on morphisms by the same
+underlying maps. -/
 -- Reducing the object projection keeps its carrier usable in elementwise functor formulas.
 @[expose, implicit_reducible]
 noncomputable def rightShiftFunctor (n : ℤ) :
@@ -359,8 +370,8 @@ theorem rightShiftEquiv_rightShiftFunctor_map (n : ℤ) {M N : DGRightModuleCat.
 
 /-! ### Exchanging the two suspensions -/
 
-/-- The Koszul sign `(-1)^(n p)` on the elements of degree `p` of `M`, as a right-linear
-equivalence from `M ⊗ R[n]` to `M[n]`. -/
+/-- The Koszul sign $`(-1)^{n p}` on the elements of degree $`p` of {lean}`M`, as a right-linear
+equivalence from $`M \otimes R[n]` to $`M[n]`. -/
 private noncomputable def rightShiftLinearEquivShift (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) : M.rightShift n ≃ₗ[Aᵐᵒᵖ] M.shift n where
   toFun x := (M.shiftEquiv n).symm
@@ -375,22 +386,22 @@ private noncomputable def rightShiftLinearEquivShift (M : DGRightModuleCat.{uR, 
   left_inv x := (InternalGrading.ofDecomposition M.grading).koszulTwist_koszulTwist n (x : M)
   right_inv y := (InternalGrading.ofDecomposition M.grading).koszulTwist_koszulTwist n (y : M)
 
-/-- Read in `M`, the Koszul equivalence is the Koszul twist of `M`. -/
+/-- Read in {lean}`M`, the Koszul equivalence is the Koszul twist of {lean}`M`. -/
 private theorem shiftEquiv_rightShiftLinearEquivShift (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) (x : M.rightShift n) :
     M.shiftEquiv n (M.rightShiftLinearEquivShift n x) =
       (InternalGrading.ofDecomposition M.grading).koszulTwist n (M.rightShiftEquiv n x) :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- Read in `M`, the inverse Koszul equivalence is the Koszul twist of `M`. -/
+/-- Read in {lean}`M`, the inverse Koszul equivalence is the Koszul twist of {lean}`M`. -/
 private theorem rightShiftEquiv_rightShiftLinearEquivShift_symm
     (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) (x : M.shift n) :
     M.rightShiftEquiv n ((M.rightShiftLinearEquivShift n).symm x) =
       (InternalGrading.ofDecomposition M.grading).koszulTwist n (M.shiftEquiv n x) :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- **Exchanging the suspensions**: the isomorphism `M ⊗ R[n] ≅ M[n]` which multiplies an element
-of degree `p` of `M` by the Koszul sign `(-1)^(n p)`. -/
+/-- *Exchanging the suspensions*: the isomorphism $`M \otimes R[n] \cong M[n]` which multiplies an
+element of degree $`p` of {lean}`M` by the Koszul sign $`(-1)^{n p}`. -/
 noncomputable def rightShiftIsoShift (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ) :
     M.rightShift n ≅ M.shift n :=
   isoMk (M.rightShiftLinearEquivShift n)
@@ -405,7 +416,8 @@ noncomputable def rightShiftIsoShift (M : DGRightModuleCat.{uR, uA, uM} h) (n : 
         shiftEquiv_rightShiftLinearEquivShift, rightShiftEquiv_differential,
         M.isDGRightModule.koszulTwist_map])
 
-/-- Read in `M`, the isomorphism `M ⊗ R[n] ≅ M[n]` is the Koszul twist of `M`. -/
+/-- Read in {lean}`M`, the isomorphism $`M \otimes R[n] \cong M[n]` is the Koszul twist of
+{lean}`M`. -/
 @[simp]
 theorem shiftEquiv_rightShiftIsoShift_hom_apply (M : DGRightModuleCat.{uR, uA, uM} h) (n : ℤ)
     (x : M.rightShift n) :
@@ -414,7 +426,8 @@ theorem shiftEquiv_rightShiftIsoShift_hom_apply (M : DGRightModuleCat.{uR, uA, u
   rw [rightShiftIsoShift, isoMk_hom_apply]
   exact M.shiftEquiv_rightShiftLinearEquivShift n x
 
-/-- Read in `M`, the inverse isomorphism `M[n] ≅ M ⊗ R[n]` is the Koszul twist of `M`. -/
+/-- Read in {lean}`M`, the inverse isomorphism $`M[n] \cong M \otimes R[n]` is the Koszul twist of
+{lean}`M`. -/
 @[simp]
 theorem rightShiftEquiv_rightShiftIsoShift_inv_apply (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) (x : M.shift n) :
@@ -423,8 +436,8 @@ theorem rightShiftEquiv_rightShiftIsoShift_inv_apply (M : DGRightModuleCat.{uR, 
   rw [rightShiftIsoShift, isoMk_inv_apply]
   exact M.rightShiftEquiv_rightShiftLinearEquivShift_symm n x
 
-/-- On an element of degree `p` of `M`, the isomorphism `M ⊗ R[n] ≅ M[n]` is multiplication by
-`(-1)^(n p)`. -/
+/-- On an element of degree {lean}`p` of {lean}`M`, the isomorphism $`M \otimes R[n] \cong M[n]` is
+multiplication by $`(-1)^{n p}`. -/
 theorem shiftEquiv_rightShiftIsoShift_hom_apply_of_mem (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) {p : ℤ} {x : M.rightShift n} (hx : M.rightShiftEquiv n x ∈ M.grading p) :
     M.shiftEquiv n ((M.rightShiftIsoShift n).hom x) =
@@ -433,8 +446,8 @@ theorem shiftEquiv_rightShiftIsoShift_hom_apply_of_mem (M : DGRightModuleCat.{uR
       (by rwa [InternalGrading.ofDecomposition_piece]),
     ← negOnePowCast_eq_intCast, ← negOnePow_smul_eq_negOnePowCast_smul]
 
-/-- On an element of degree `p` of `M`, the inverse isomorphism `M[n] ≅ M ⊗ R[n]` is again
-multiplication by `(-1)^(n p)`. -/
+/-- On an element of degree {lean}`p` of {lean}`M`, the inverse isomorphism
+$`M[n] \cong M \otimes R[n]` is again multiplication by $`(-1)^{n p}`. -/
 theorem rightShiftEquiv_rightShiftIsoShift_inv_apply_of_mem (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) {p : ℤ} {x : M.shift n} (hx : M.shiftEquiv n x ∈ M.grading p) :
     M.rightShiftEquiv n ((M.rightShiftIsoShift n).inv x) =
@@ -443,7 +456,7 @@ theorem rightShiftEquiv_rightShiftIsoShift_inv_apply_of_mem (M : DGRightModuleCa
       (by rwa [InternalGrading.ofDecomposition_piece]),
     ← negOnePowCast_eq_intCast, ← negOnePow_smul_eq_negOnePowCast_smul]
 
-/-- The isomorphisms `M ⊗ R[n] ≅ M[n]` are natural in `M`. -/
+/-- The isomorphisms $`M \otimes R[n] \cong M[n]` are natural in $`M`. -/
 noncomputable def rightShiftFunctorIsoShiftFunctor (n : ℤ) :
     rightShiftFunctor.{uR, uA, uM} (h := h) n ≅ shiftFunctor n :=
   NatIso.ofComponents (fun M ↦ M.rightShiftIsoShift n) fun {M N} f ↦ hom_ext fun x ↦ by
@@ -454,14 +467,15 @@ noncomputable def rightShiftFunctorIsoShiftFunctor (n : ℤ) :
     -- A morphism preserves degrees, so it commutes with the Koszul twists.
     exact (DGRightModuleHom.map_koszulTwist f n (M.rightShiftEquiv n x)).symm
 
-/-- The component of `rightShiftFunctorIsoShiftFunctor` at `M` is `rightShiftIsoShift`. -/
+/-- The component of {name}`rightShiftFunctorIsoShiftFunctor` at {lean}`M` is
+{name}`rightShiftIsoShift`. -/
 @[simp]
 theorem rightShiftFunctorIsoShiftFunctor_hom_app (n : ℤ) (M : DGRightModuleCat.{uR, uA, uM} h) :
     (rightShiftFunctorIsoShiftFunctor n).hom.app M = (M.rightShiftIsoShift n).hom :=
   (rfl)
 
-/-- The inverse component of `rightShiftFunctorIsoShiftFunctor` at `M` is the inverse of
-`rightShiftIsoShift`. -/
+/-- The inverse component of {name}`rightShiftFunctorIsoShiftFunctor` at {lean}`M` is the inverse of
+{name}`rightShiftIsoShift`. -/
 @[simp]
 theorem rightShiftFunctorIsoShiftFunctor_inv_app (n : ℤ) (M : DGRightModuleCat.{uR, uA, uM} h) :
     (rightShiftFunctorIsoShiftFunctor n).inv.app M = (M.rightShiftIsoShift n).inv :=
@@ -469,8 +483,8 @@ theorem rightShiftFunctorIsoShiftFunctor_inv_app (n : ℤ) (M : DGRightModuleCat
 
 /-! ### When the identity is a comparison -/
 
-/-- The identity of the underlying module, from `M ⊗ R[n]` to `M[n]`, as a right-linear
-equivalence, when every element acts on `M` as its Koszul twist does. -/
+/-- The identity of the underlying module, from $`M \otimes R[n]` to $`M[n]`, as a right-linear
+equivalence, when every element acts on {lean}`M` as its Koszul twist does. -/
 private noncomputable def rightShiftLinearEquivShiftOfSmul (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ)
     (hs : ∀ (a : A) (x : M), op (InternalGrading.koszulTwistAlgEquiv 𝒜 n a) • x = op a • x) :
@@ -483,7 +497,7 @@ private noncomputable def rightShiftLinearEquivShiftOfSmul (M : DGRightModuleCat
   left_inv x := by simp only [LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
   right_inv y := by simp only [LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- Read in `M`, the identity equivalence `M ⊗ R[n] ≃ M[n]` is the identity. -/
+/-- Read in {lean}`M`, the identity equivalence $`M \otimes R[n] \simeq M[n]` is the identity. -/
 private theorem shiftEquiv_rightShiftLinearEquivShiftOfSmul (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ)
     (hs : ∀ (a : A) (x : M), op (InternalGrading.koszulTwistAlgEquiv 𝒜 n a) • x = op a • x)
@@ -491,12 +505,12 @@ private theorem shiftEquiv_rightShiftLinearEquivShiftOfSmul (M : DGRightModuleCa
     M.shiftEquiv n (M.rightShiftLinearEquivShiftOfSmul n hs x) = M.rightShiftEquiv n x :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- **When the Koszul sign of `M ⊗ R[n] ≅ M[n]` can be dropped**: the identity of the underlying
-module of `M` is a morphism of DG right modules from `M ⊗ R[n]` to `M[n]` exactly when
-`(-1)^n dM = dM` and every `a ∈ A` acts on `M` as its Koszul twist does, a homogeneous `a ∈ Aᵉ`
-acting as `(-1)^(n e) a`. For odd `n` this asks that `2 dM` vanish and that the elements of odd
-degree act by maps killed by `2`
-(`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd`). -/
+/-- *When the Koszul sign of $`M \otimes R[n] \cong M[n]` can be dropped*: the identity of the
+underlying module of {lean}`M` is a morphism of DG right modules from $`M \otimes R[n]` to $`M[n]`
+exactly when $`(-1)^n \, dM = dM` and every $`a \in A` acts on {lean}`M` as its Koszul twist does, a
+homogeneous $`a \in A^e` acting as $`(-1)^{n e} a`. For odd {lean}`n` this asks that $`2 \, dM`
+vanish and that the elements of odd degree act by maps killed by $`2`
+({forward}`TauCeti.DGRightModuleCat.exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd`). -/
 theorem exists_hom_shiftEquiv_eq_rightShiftEquiv_iff (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) :
     (∃ f : M.rightShift n ⟶ M.shift n, ∀ x, M.shiftEquiv n (f x) = M.rightShiftEquiv n x) ↔
@@ -520,8 +534,8 @@ theorem exists_hom_shiftEquiv_eq_rightShiftEquiv_iff (M : DGRightModuleCat.{uR, 
       rw [shiftEquiv_differential, shiftEquiv_rightShiftLinearEquivShiftOfSmul,
         shiftEquiv_rightShiftLinearEquivShiftOfSmul, rightShiftEquiv_differential, hd]
 
-/-- Every element of `A` acts on `M` as its Koszul twist does as soon as the elements of a set
-spanning `A` over `R` do: both sides are `R`-linear in the element. -/
+/-- Every element of {lean}`A` acts on {lean}`M` as its Koszul twist does as soon as the elements of
+a set spanning {lean}`A` over {lean}`R` do: both sides are {lean}`R`-linear in the element. -/
 theorem op_koszulTwistAlgEquiv_smul_eq_of_span_eq_top (M : DGRightModuleCat.{uR, uA, uM} h)
     (n : ℤ) {s : Set A} (hspan : Submodule.span R s = ⊤)
     (hs : ∀ a ∈ s, ∀ x : M, op (InternalGrading.koszulTwistAlgEquiv 𝒜 n a) • x = op a • x)
@@ -534,15 +548,17 @@ theorem op_koszulTwistAlgEquiv_smul_eq_of_span_eq_top (M : DGRightModuleCat.{uR,
       add_smul]
   | smul r a _ ha => rw [map_smul, op_smul, smul_assoc, ha, op_smul, smul_assoc]
 
-/-- The sign `-1` of `a` acts on `M` as `a` does exactly when the action of `a` is killed by `2`. -/
+/-- The sign $`-1` of {lean}`a` acts on {lean}`M` as {lean}`a` does exactly when the action of
+{lean}`a` is killed by $`2`. -/
 private theorem op_neg_one_smul_smul_eq_iff (M : DGRightModuleCat.{uR, uA, uM} h) (a : A)
     (x : M) : op ((-1 : ℤˣ) • a) • x = op a • x ↔ 2 • (op a • x) = 0 := by
   rw [Units.neg_smul, one_smul, MulOpposite.op_neg, neg_smul, ← neg_one_smul_eq_self_iff,
     Units.neg_smul, one_smul]
 
-/-- **For odd `n` the identity is a comparison only up to two-torsion**: the identity of the
-underlying module of `M` is a morphism of DG right modules from `M ⊗ R[n]` to `M[n]` exactly when
-`2 dM = 0` and every element of odd degree of `A` acts on `M` by a map killed by `2`. -/
+/-- *For odd {lean}`n` the identity is a comparison only up to two-torsion*: the identity of the
+underlying module of {lean}`M` is a morphism of DG right modules from $`M \otimes R[n]` to $`M[n]`
+exactly when $`2 \, dM = 0` and every element of odd degree of {lean}`A` acts on {lean}`M` by a map
+killed by $`2`. -/
 theorem exists_hom_shiftEquiv_eq_rightShiftEquiv_iff_of_odd (M : DGRightModuleCat.{uR, uA, uM} h)
     {n : ℤ} (hn : Odd n) :
     (∃ f : M.rightShift n ⟶ M.shift n, ∀ x, M.shiftEquiv n (f x) = M.rightShiftEquiv n x) ↔

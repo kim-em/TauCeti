@@ -8,66 +8,73 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Equivalence
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Equivalence
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes are functorial in their DG coefficients
 
-Let `m` be a twisting cocycle on a finite graded set `(P, ind)` over a DG algebra `(𝒜, d)`. Its
-twisted complex `ℳ ⊗ ⟨P⟩` (`TauCeti.TwistingCocycle.twistedCochainComplex`) is defined for every
-DG right module `(ℳ, dM)`. A morphism `f : ℳ → 𝒩` of DG right modules, applied to every
-coefficient, gives a morphism of twisted complexes `ℳ ⊗ ⟨P⟩ → 𝒩 ⊗ ⟨P⟩`
-(`TauCeti.TwistingCocycle.twistedCochainComplexMap`): it preserves total degrees, and it commutes
-with the twisted differential `D(α ⊗ x) = dα ⊗ x + (-1)^{|α|} Σ_y α · m(x, y) ⊗ y` because `f`
-commutes with the differentials, preserves degrees and is right linear over the algebra. This is
-functorial (`TauCeti.TwistingCocycle.twistedCochainComplexMap_id`,
-`TauCeti.TwistingCocycle.twistedCochainComplexMap_comp`), and it commutes with the continuation
-maps of continuation cocycles, which act on the generators only
-(`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexMap`).
+Let $`m` be a twisting cocycle on a finite graded set $`(P, \operatorname{ind})` over a DG algebra
+$`(\mathcal{A}, d)`. Its twisted complex $`\mathcal{M} \otimes \langle P\rangle`
+({name}`TauCeti.TwistingCocycle.twistedCochainComplex`) is defined for every DG right module
+$`(\mathcal{M}, d_M)`. A morphism $`f : \mathcal{M} \to \mathcal{N}` of DG right modules, applied to
+every coefficient, gives a morphism of twisted complexes
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{N} \otimes \langle P\rangle`
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexMap`): it preserves total degrees, and it
+commutes with the twisted differential
+$`D(\alpha \otimes x) = d\alpha \otimes x + (-1)^{|\alpha|} \sum_y \alpha \cdot m(x, y) \otimes y`
+because $`f` commutes with the differentials, preserves degrees and is right linear over the
+algebra. This is functorial ({forward}`TauCeti.TwistingCocycle.twistedCochainComplexMap_id`,
+{forward}`TauCeti.TwistingCocycle.twistedCochainComplexMap_comp`), and it commutes with the
+continuation maps of continuation cocycles, which act on the generators only
+({forward}`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexMap`).
 
-**A quasi-isomorphism of coefficients induces a quasi-isomorphism of twisted complexes**
-(`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`). On a finite set every function is
-finitely supported, and the equivalence `(P → M) ≃ (P →₀ M)` identifies the twisted complex with
-the coefficient complex of the row-finite form `TauCeti.TwistingCocycle.toRowFinite` of the
-cocycle (`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`), naturally in the
-coefficients. A twisting cocycle is one-sided by definition, `m x y = 0` whenever
-`ind x ≤ ind y`, and on a finite set its indices are bounded below, so it is semi-free: the
-relation saying that `y` occurs in the row of `x` is well-founded
-(`TauCeti.RowFiniteTwistingCocycle.wellFounded_mem_support`). The row-finite theorem
-`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap` then concludes. So the
-homology of a twisted complex depends on its DG coefficient module only up to quasi-isomorphism.
+*A quasi-isomorphism of coefficients induces a quasi-isomorphism of twisted complexes*
+({forward}`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`). On a finite set every
+function is finitely supported, and the equivalence between functions $`P \to M` and finitely
+supported functions from $`P` to $`M` identifies the twisted complex with the coefficient complex of
+the row-finite form {name}`TauCeti.TwistingCocycle.toRowFinite` of the cocycle
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`), naturally in the
+coefficients. A twisting cocycle is one-sided by definition, $`m(x, y) = 0` whenever
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`, and on a finite set its indices are bounded
+below, so it is semi-free: the relation saying that $`y` occurs in the row of $`x` is well-founded
+({name}`TauCeti.RowFiniteTwistingCocycle.wellFounded_mem_support`). The row-finite theorem
+{name}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap` then concludes. So
+the homology of a twisted complex depends on its DG coefficient module only up to quasi-isomorphism.
 
-The identification with the row-finite twisted complex is also compatible with continuation maps:
-it carries the continuation map of a continuation cocycle `ν` on finite sets to the continuation
-map of its row-finite form `TauCeti.ContinuationCocycle.toRowFinite`
-(`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexIsoToRowFinite_hom`). This is
-how chain maps built from finite cocycles, such as the direct maps of DG Morse complexes, are
-compared with constructions made for row-finite cocycles, such as the direct maps of Brown
+The identification with the row-finite twisted complex is also compatible with continuation maps: it
+carries the continuation map of a continuation cocycle $`\nu` on finite sets to the continuation map
+of its row-finite form {name}`TauCeti.ContinuationCocycle.toRowFinite`
+({forward}`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexIsoToRowFinite_hom`).
+This is how chain maps built from finite cocycles, such as the direct maps of DG Morse complexes,
+are compared with constructions made for row-finite cocycles, such as the direct maps of Brown
 models.
 
 For the DG Morse complexes of Barraud, Damian, Humilière and Oancea this is the naturality of DG
 Morse homology in the coefficients and its invariance under quasi-isomorphisms of DG local
-systems; see `TauCeti.Geometry.Manifold.Morse.DG.Coefficients`.
+systems; see {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Coefficients`.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.twistedCochainComplexMap`: the morphism of twisted complexes induced
-  by a morphism of DG right modules.
-* `TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`: the isomorphism of the twisted
-  complex with the coefficient complex of the row-finite form of the cocycle.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexMap`: the morphism of twisted complexes
+  induced by a morphism of DG right modules.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`: the isomorphism of the
+  twisted complex with the coefficient complex of the row-finite form of the cocycle.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.twistedCochainComplexMap_id`,
-  `TauCeti.TwistingCocycle.twistedCochainComplexMap_comp`: functoriality.
-* `TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexMap`: naturality of
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexMap_id`,
+  {forward}`TauCeti.TwistingCocycle.twistedCochainComplexMap_comp`: functoriality.
+* {forward}`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexMap`: naturality of
   continuation maps in the coefficients.
-* `TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexIsoToRowFinite_hom`: the
-  identification with the row-finite twisted complex carries continuation maps to the continuation
-  maps of the row-finite forms of the cocycles.
-* `TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`: quasi-isomorphisms of coefficients
-  induce quasi-isomorphisms of twisted complexes.
-* `TauCeti.TwistingCocycle.injective_twistedCochainComplexMap_f`,
-  `TauCeti.TwistingCocycle.exists_twistedCochainComplexMap_f_eq`: an injective morphism of
+* {forward}`TauCeti.ContinuationCocycle.continuationHom_twistedCochainComplexIsoToRowFinite_hom`:
+  the identification with the row-finite twisted complex carries continuation maps to the
+  continuation maps of the row-finite forms of the cocycles.
+* {forward}`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`: quasi-isomorphisms of
+  coefficients induce quasi-isomorphisms of twisted complexes.
+* {forward}`TauCeti.TwistingCocycle.injective_twistedCochainComplexMap_f`,
+  {forward}`TauCeti.TwistingCocycle.exists_twistedCochainComplexMap_f_eq`: an injective morphism of
   coefficients induces injective maps of twisted complexes, whose images are the elements with all
   coefficients in its image.
 
@@ -109,7 +116,7 @@ variable {hM hN}
 
 omit [Fintype P] in
 /-- A morphism of DG right modules, applied to every coefficient, preserves the total degree of
-`P → M`. -/
+$`P \to M`. -/
 theorem compLeft_mem_twistedTotalGrading (f : DGRightModuleHom hM hN) {n : ℤ} {g : P → M}
     (hg : g ∈ twistedTotalGrading ℳ ind n) :
     LinearMap.compLeft (f.toLinearMap.restrictScalars R) P g ∈ twistedTotalGrading 𝒩 ind n := by
@@ -117,7 +124,7 @@ theorem compLeft_mem_twistedTotalGrading (f : DGRightModuleHom hM hN) {n : ℤ} 
   exact fun x ↦ f.map_mem' (hg x)
 
 /-- A morphism of DG right modules, applied to every coefficient, commutes with the twisted
-differentials of any matrix `m`. -/
+differentials of any matrix {lean}`m`. -/
 theorem compLeft_twistedDifferential (f : DGRightModuleHom hM hN) (m : P → P → A) (g : P → M) :
     LinearMap.compLeft (f.toLinearMap.restrictScalars R) P (twistedDifferential m ℳ dM g) =
       twistedDifferential m 𝒩 dN (LinearMap.compLeft (f.toLinearMap.restrictScalars R) P g) := by
@@ -142,9 +149,10 @@ namespace TwistingCocycle
 
 variable (m : TwistingCocycle 𝒜 d P ind)
 
-/-- **The morphism of twisted complexes induced by a morphism of DG coefficients**: a morphism
-`f : ℳ → 𝒩` of DG right modules, applied to every coefficient, as a morphism of twisted complexes
-`ℳ ⊗ ⟨P⟩ → 𝒩 ⊗ ⟨P⟩`. -/
+/-- *The morphism of twisted complexes induced by a morphism of DG coefficients*: a morphism
+$`f : \mathcal{M} \to \mathcal{N}` of DG right modules, applied to every coefficient, as a morphism
+of twisted complexes
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{N} \otimes \langle P\rangle`. -/
 noncomputable def twistedCochainComplexMap (f : DGRightModuleHom hM hN) :
     m.twistedCochainComplex dM hM ⟶ m.twistedCochainComplex dN hN where
   f n := ModuleCat.ofHom
@@ -162,8 +170,8 @@ noncomputable def twistedCochainComplexMap (f : DGRightModuleHom hM hN) :
       LinearMap.restrict_apply]
     exact (f.compLeft_twistedDifferential m.m _).symm
 
-/-- In the identifications of the complex terms with the total-degree pieces of `P → M` and
-`P → N`, the morphism induced by `f` applies `f` to every coefficient. -/
+/-- In the identifications of the complex terms with the total-degree pieces of $`P \to M` and
+$`P \to N`, the morphism induced by {lean}`f` applies {lean}`f` to every coefficient. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexMap_f_apply (f : DGRightModuleHom hM hN)
     (n : ℤ) (x : (m.twistedCochainComplex dM hM).X n) :
@@ -204,7 +212,7 @@ theorem twistedCochainComplexMap_comp (f : DGRightModuleHom hM hN) (g : DGRightM
       DGRightModuleHom.coe_comp, HomologicalComplex.comp_f, ModuleCat.hom_comp,
       LinearMap.comp_apply, Function.comp_assoc]
 
-/-- **Injective coefficients give injective maps of twisted complexes.** An injective morphism of
+/-- *Injective coefficients give injective maps of twisted complexes.* An injective morphism of
 DG right modules, applied to every coefficient, is injective on each term of the twisted complex. -/
 theorem injective_twistedCochainComplexMap_f {f : DGRightModuleHom hM hN}
     (hf : Function.Injective f) (n : ℤ) :
@@ -214,11 +222,11 @@ theorem injective_twistedCochainComplexMap_f {f : DGRightModuleHom hM hN}
       simpa using congrFun (congrArg
         (fun z ↦ (twistedCochainComplexXEquiv m.mem_graded m.twisting hN n z : P → N)) hxy) p
 
-/-- **Lifting elements of twisted complexes along an injective morphism.** An element of the twisted
-complex with coefficients in `𝒩` whose coefficients all lie in the image of an injective morphism
-`f : ℳ → 𝒩` of DG right modules is the image of an element of the same degree of the twisted complex
-with coefficients in `ℳ`: the preimages of its coefficients have the right degrees, since `f`
-reflects degrees. -/
+/-- *Lifting elements of twisted complexes along an injective morphism.* An element of the twisted
+complex with coefficients in {lean}`𝒩` whose coefficients all lie in the image of an injective
+morphism $`f : \mathcal{M} \to \mathcal{N}` of DG right modules is the image of an element of the
+same degree of the twisted complex with coefficients in {lean}`ℳ`: the preimages of its coefficients
+have the right degrees, since {lean}`f` reflects degrees. -/
 theorem exists_twistedCochainComplexMap_f_eq {f : DGRightModuleHom hM hN}
     (hf : Function.Injective f) {n : ℤ} (x : (m.twistedCochainComplex dN hN).X n)
     (hx : ∀ p, (twistedCochainComplexXEquiv m.mem_graded m.twisting hN n x : P → N) p ∈
@@ -237,11 +245,11 @@ theorem exists_twistedCochainComplexMap_f_eq {f : DGRightModuleHom hM hN}
 
 /-! ### The row-finite twisted complex -/
 
-/-- **The twisted complex is the row-finite twisted complex**: on a finite set every function is
-finitely supported, and the equivalence `(P → M) ≃ (P →₀ M)` is an isomorphism from the twisted
-complex of a twisting cocycle to the coefficient complex of its row-finite form, since it
+/-- *The twisted complex is the row-finite twisted complex*: on a finite set every function is
+finitely supported, and the equivalence {lean}`(P → M) ≃ (P →₀ M)` is an isomorphism from the
+twisted complex of a twisting cocycle to the coefficient complex of its row-finite form, since it
 intertwines the two differentials
-(`TauCeti.RowFiniteTwistingCocycle.linearEquivFunOnFinite_coefficientDifferential`). -/
+({name}`TauCeti.RowFiniteTwistingCocycle.linearEquivFunOnFinite_coefficientDifferential`). -/
 noncomputable def twistedCochainComplexIsoToRowFinite :
     m.twistedCochainComplex dM hM ≅ m.toRowFinite.coefficientCochainComplex hM :=
   HomologicalComplex.Hom.isoOfComponents
@@ -264,7 +272,7 @@ noncomputable def twistedCochainComplexIsoToRowFinite :
         twistedCochainComplexXEquiv_d, LinearEquiv.ofSubmodules_symm_apply, toRowFinite_m])
 
 /-- Under the identifications of the complex terms with coefficient vectors, the isomorphism
-`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite` is the finite-support/function
+{name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite` is the finite-support/function
 equivalence. -/
 @[simp]
 theorem coefficientCochainComplexXEquiv_twistedCochainComplexIsoToRowFinite_hom_f_apply (n : ℤ)
@@ -276,7 +284,7 @@ theorem coefficientCochainComplexXEquiv_twistedCochainComplexIsoToRowFinite_hom_
   simp [twistedCochainComplexIsoToRowFinite, LinearEquiv.ofSubmodules_symm_apply]
 
 /-- Under the identifications of the complex terms with coefficient vectors, the inverse of the
-isomorphism `TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite` is the
+isomorphism {name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite` is the
 function/finite-support equivalence. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexIsoToRowFinite_inv_f_apply (n : ℤ)
@@ -303,11 +311,12 @@ theorem twistedCochainComplexIsoToRowFinite_hom_coefficientCochainComplexMap
 
 /-! ### Quasi-isomorphism invariance -/
 
-/-- **Quasi-isomorphism invariance of twisted complexes.** A quasi-isomorphism `f : ℳ → 𝒩` of DG
-right modules induces a quasi-isomorphism `ℳ ⊗ ⟨P⟩ → 𝒩 ⊗ ⟨P⟩` of the twisted complexes of a
-twisting cocycle on a finite set. Such a cocycle is one-sided with indices bounded below, hence
-semi-free, and the row-finite theorem
-`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap` applies. -/
+/-- *Quasi-isomorphism invariance of twisted complexes.* A quasi-isomorphism
+$`f : \mathcal{M} \to \mathcal{N}` of DG right modules induces a quasi-isomorphism
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{N} \otimes \langle P\rangle` of the twisted
+complexes of a twisting cocycle on a finite set. Such a cocycle is one-sided with indices bounded
+below, hence semi-free, and the row-finite theorem
+{name}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap` applies. -/
 theorem quasiIso_twistedCochainComplexMap {f : DGRightModuleHom hM hN} (hf : f.IsQuasiIso) :
     QuasiIso (m.twistedCochainComplexMap hM hN f) := by
   have hrf := m.toRowFinite.quasiIso_coefficientCochainComplexMap hM hN
@@ -326,9 +335,9 @@ namespace ContinuationCocycle
 
 variable {mP : TwistingCocycle 𝒜 d P ind} {mQ : TwistingCocycle 𝒜 d Q indQ}
 
-/-- **Continuation maps are natural in the coefficients**: the continuation map of a continuation
-cocycle `ν`, which acts on the generators, commutes with the morphism of twisted complexes induced
-by a morphism of DG right modules, which acts on the coefficients. -/
+/-- *Continuation maps are natural in the coefficients*: the continuation map of a continuation
+cocycle {name}`ν`, which acts on the generators, commutes with the morphism of twisted complexes
+induced by a morphism of DG right modules, which acts on the coefficients. -/
 @[reassoc]
 theorem continuationHom_twistedCochainComplexMap (ν : ContinuationCocycle mP mQ)
     (f : DGRightModuleHom hM hN) :
@@ -342,7 +351,7 @@ theorem continuationHom_twistedCochainComplexMap (ν : ContinuationCocycle mP mQ
 
 /-! ### Continuation maps on the row-finite twisted complex -/
 
-/-- **Continuation maps on the row-finite twisted complex**: the identification of the twisted
+/-- *Continuation maps on the row-finite twisted complex*: the identification of the twisted
 complex with the row-finite twisted complex carries the continuation map of a continuation cocycle
 to the continuation map of its row-finite form. -/
 @[reassoc]

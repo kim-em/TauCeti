@@ -9,78 +9,94 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
 public import TauCeti.Algebra.Homology.DG.Twisted.Complex
 public import TauCeti.CategoryTheory.DG.ShiftClosure.SingleObj
 public import TauCeti.CategoryTheory.DG.Twisted.OneSided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting cocycles give one-sided twisted complexes
 
-Let `(A, d)` be a differential graded algebra and `⋆` the unique object of its one-object
-differential graded category `TauCeti.DGSingleObj h`.  In Mathlib's enriched factor order its
-composition is the graded opposite product, `dgComp a b = (-1)^(|a| |b|) • (b * a)`
-(`TauCeti.DGSingleObj.dgHomEquiv_dgComp`).  This file shows that a twisting cocycle `m` on a finite
-set `P` of generators graded by `ind`, the data of the twisted complex `K_m` of
-`TauCeti.Algebra.Homology.DG.Twisted.Complex`, gives a one-sided twisted complex of Bondal and
-Kapranov over this category, that twisting cocycles correspond exactly to the Maurer–Cartan twists
-of `⊕_x ⋆[-ind x]` that are strictly triangular for `ind`, and compares the two complexes.
+Let $`(A, d)` be a differential graded algebra and $`\star` the unique object of its one-object
+differential graded category {name}`TauCeti.DGSingleObj` of $`h`. In Mathlib's enriched factor order
+its composition is the graded opposite product,
+$`\operatorname{dgComp}(a, b) = (-1)^{|a| |b|} \bullet (b \cdot a)`
+({name}`TauCeti.DGSingleObj.dgHomEquiv_dgComp`). This file shows that a twisting cocycle $`m` on a
+finite set $`P` of generators graded by $`\operatorname{ind}`, the data of the twisted complex
+$`K_m` of {module}`TauCeti.Algebra.Homology.DG.Twisted.Complex`, gives a one-sided twisted complex
+of Bondal and Kapranov over this category, that twisting cocycles correspond exactly to the
+Maurer–Cartan twists of $`\bigoplus_x \star[-\operatorname{ind}(x)]` that are strictly triangular
+for $`\operatorname{ind}`, and compares the two complexes.
 
-The twisted complex is `T_m = (⊕_{x ∈ P} ⋆[-ind x], δ)`, an object of the additive closure of the
-shift closure of the one-object category (`TauCeti.TwistingCocycle.shiftedGenerators`), with the
-twisting matrix `δ = -mᵀ` whose entry from `x` to `y` is `-m y x`
-(`TauCeti.TwistingCocycle.twistMatrix`).  Both the transpose and the shifts `-ind x` are forced.  A
-morphism `⋆[r] ⟶ ⋆[s]` of degree one is an element of `A` of degree `1 + s - r`, which for
-`r = -ind x` and `s = -ind y` is the degree `ind x - ind y + 1` of `m y x`.  Composing the entries
-`δ x y` and `δ y z` multiplies `m z y * m y x`, in the order in which the twisting equation for
-`m z x` multiplies them; the untransposed matrix would multiply in the opposite order, which over
-a noncommutative algebra is a different equation (compare the right-free reading in
-`TauCeti.Algebra.Homology.DG.Twisted.Noncommutative`).
+The twisted complex is $`T_m = (\bigoplus_{x \in P} \star[-\operatorname{ind}(x)], \delta)`, an
+object of the additive closure of the shift closure of the one-object category
+({forward}`TauCeti.TwistingCocycle.shiftedGenerators`), with the twisting matrix $`\delta = -m^T`
+whose entry from $`x` to $`y` is $`-m(y, x)` ({forward}`TauCeti.TwistingCocycle.twistMatrix`). Both
+the transpose and the shifts $`-\operatorname{ind}(x)` are forced. A morphism
+$`\star[r] \to \star[s]` of degree one is an element of $`A` of degree $`1 + s - r`, which for
+$`r = -\operatorname{ind}(x)` and $`s = -\operatorname{ind}(y)` is the degree
+$`\operatorname{ind}(x) - \operatorname{ind}(y) + 1` of $`m(y, x)`. Composing the entries
+$`\delta x y` and $`\delta y z` multiplies $`m(z, y) \cdot m(y, x)`, in the order in which the
+twisting equation for $`m(z, x)` multiplies them; the untransposed matrix would multiply in the
+opposite order, which over a noncommutative algebra is a different equation (compare the right-free
+reading in {module -checked}`TauCeti.Algebra.Homology.DG.Twisted.Noncommutative`).
 
-* **The Maurer–Cartan equation is the twisting equation.**  The Maurer–Cartan equation
-  `d δ = dgComp δ δ` of twisted objects, that is `d δ + δ ∘ δ = 0` in Keller's order, holds exactly
-  when `m` satisfies `d (m x y) = Σ_z (-1)^(ind x - ind z) • (m x z * m z y)`
-  (`TauCeti.TwistingCocycle.dgDifferential_twistMatrix_eq_dgComp_iff`).  In the entry from `x` to
-  `z`, the sign `(-1)^(ind x - ind z)` of the differential of the shift closure and the signs of
-  composition in the shift closure and in the one-object category combine to the twisting-equation
-  sign `(-1)^(ind z - ind y)` times the common factor `-(-1)^(ind x - ind z)`.
-* **One-sidedness and strict triangularity.**  Since `m y x` vanishes unless `ind x < ind y`, the
-  twisted object `TauCeti.TwistingCocycle.toDGTwistedObject` is one-sided for the levels
-  `N - ind x` (`TauCeti.TwistingCocycle.isOneSided_toDGTwistedObject`), so it lies in the
-  pretriangulated envelope of the one-object category.  Conversely every degree-one Maurer–Cartan
-  endomorphism of `⊕_x ⋆[-ind x]` that is strictly triangular for `ind`, that is whose entry from
-  `x` to `y` vanishes when `ind y ≤ ind x`, comes from exactly one twisting cocycle
-  (`TauCeti.TwistingCocycle.twistMatrixEquiv`).
-* **The twisted complex `K_m` is a Hom complex.**  The Hom complex from `T_m` to `⋆[0]` is
-  isomorphic, as a cochain complex, to the twisted complex `K_m` of the free rank-one module `A`, in
-  which `x` sits in degree `-ind x` and `d x = Σ_y m x y · y`
-  (`TauCeti.TwistingCocycle.dgHomComplexIso`).  In degree `n` the component of a morphism at `x` is
-  multiplied by `(-1)^((n + 1) * ind x)`.
+* *The Maurer–Cartan equation is the twisting equation.* The Maurer–Cartan equation
+  $`d(\delta) = \operatorname{dgComp}(\delta, \delta)` of twisted objects, that is
+  $`d \delta + \delta \circ \delta = 0` in Keller's order, holds exactly when $`m` satisfies
+  $`d(m(x, y)) = \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \bullet (m(x, z) \cdot m(z, y))`
+  ({forward}`TauCeti.TwistingCocycle.dgDifferential_twistMatrix_eq_dgComp_iff`). In the entry from
+  $`x` to $`z`, the sign $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` of the differential
+  of the shift closure and the signs of composition in the shift closure and in the one-object
+  category combine to the twisting-equation sign
+  $`(-1)^{\operatorname{ind}(z) - \operatorname{ind}(y)}` times the common factor
+  $`-(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}`.
+* *One-sidedness and strict triangularity.* Since $`m(y, x)` vanishes unless
+  $`\operatorname{ind}(x) < \operatorname{ind}(y)`, the twisted object
+  {forward}`TauCeti.TwistingCocycle.toDGTwistedObject` is one-sided for the levels
+  $`N - \operatorname{ind}(x)` ({forward}`TauCeti.TwistingCocycle.isOneSided_toDGTwistedObject`), so
+  it lies in the pretriangulated envelope of the one-object category. Conversely every degree-one
+  Maurer–Cartan endomorphism of $`\bigoplus_x \star[-\operatorname{ind}(x)]` that is strictly
+  triangular for $`\operatorname{ind}`, that is whose entry from $`x` to $`y` vanishes when
+  $`\operatorname{ind}(y) \le \operatorname{ind}(x)`, comes from exactly one twisting cocycle
+  ({forward}`TauCeti.TwistingCocycle.twistMatrixEquiv`).
+* *The twisted complex $`K_m` is a Hom complex.* The Hom complex from $`T_m` to $`\star[0]` is
+  isomorphic, as a cochain complex, to the twisted complex $`K_m` of the free rank-one module $`A`,
+  in which $`x` sits in degree $`-\operatorname{ind}(x)` and $`d x = \Sigma_y m x y \cdot y`
+  ({forward}`TauCeti.TwistingCocycle.dgHomComplexIso`). In degree $`n` the component of a morphism
+  at $`x` is multiplied by $`(-1)^{(n + 1) \cdot \operatorname{ind}(x)}`.
 
-The one-object category of `A` needs the ground ring and the algebra in one universe, and the
-summands of an object of the additive closure are indexed by a type in `Type`, so `R` and `A`
-share a universe and the generators form a type `P : Type`.
+The one-object category of $`A` needs the ground ring and the algebra in one universe, and the
+summands of an object of the additive closure are indexed by a type in {lean}`Type`, so $`R` and
+$`A` share a universe and the generators form a type $`P` in {lean}`Type`.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.shiftedGenerators`: the object `⊕_{x ∈ P} ⋆[-ind x]`.
-* `TauCeti.TwistingCocycle.twistMatrix`: the degree-one endomorphism `-mᵀ` of it.
-* `TauCeti.TwistingCocycle.toDGTwistedObject`: the twisted object `T_m` of a twisting cocycle.
-* `TauCeti.TwistingCocycle.twistMatrixEquiv`: twisting cocycles are the Maurer–Cartan
-  endomorphisms of `⊕_x ⋆[-ind x]` that are strictly triangular for `ind`.
-* `TauCeti.TwistingCocycle.starTwistedObject`: the object `⋆[0]` of twisted objects.
-* `TauCeti.TwistingCocycle.dgHomComplexIso`: the Hom complex from `T_m` to `⋆[0]` is `K_m`.
+* {forward}`TauCeti.TwistingCocycle.shiftedGenerators`: the object
+  $`\bigoplus_{x \in P} \star[-\operatorname{ind}(x)]`.
+* {forward}`TauCeti.TwistingCocycle.twistMatrix`: the degree-one endomorphism $`-m^T` of it.
+* {forward}`TauCeti.TwistingCocycle.toDGTwistedObject`: the twisted object $`T_m` of a twisting
+  cocycle.
+* {forward}`TauCeti.TwistingCocycle.twistMatrixEquiv`: twisting cocycles are the Maurer–Cartan
+  endomorphisms of $`\bigoplus_x \star[-\operatorname{ind}(x)]` that are strictly triangular for
+  $`\operatorname{ind}`.
+* {forward}`TauCeti.TwistingCocycle.starTwistedObject`: the object $`\star[0]` of twisted objects.
+* {forward}`TauCeti.TwistingCocycle.dgHomComplexIso`: the Hom complex from $`T_m` to $`\star[0]` is
+  $`K_m`.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.dgDifferential_twistMatrix_eq_dgComp_iff`: the Maurer–Cartan equation
-  for `-mᵀ` is the twisting equation for `m`.
-* `TauCeti.TwistingCocycle.isOneSided_toDGTwistedObject`: the twisted object of a twisting cocycle
-  is one-sided.
+* {forward}`TauCeti.TwistingCocycle.dgDifferential_twistMatrix_eq_dgComp_iff`: the Maurer–Cartan
+  equation for $`-m^T` is the twisting equation for $`m`.
+* {forward}`TauCeti.TwistingCocycle.isOneSided_toDGTwistedObject`: the twisted object of a twisting
+  cocycle is one-sided.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 1.9 and Section 1.4.
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.6, for the twisting
-  equation `d δ + δ ∘ δ = 0` of twisted objects.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.6, for the twisting
+  equation $`d \delta + \delta \circ \delta = 0` of twisted objects.
 -/
 
 public section
@@ -100,9 +116,9 @@ open DGSingleObj
 
 variable (h : IsDGAlgebra 𝒜 d) {P : Type} [Fintype P] (ind : P → ℤ)
 
-/-- The object `⊕_{x ∈ P} ⋆[-ind x]` of the additive closure of the shift closure of the
-one-object differential graded category of `A`: one copy of the unique object `⋆`, shifted by
-`-ind x`, for each generator `x`. -/
+/-- The object $`\bigoplus_{x \in P} \star[-\operatorname{ind}(x)]` of the additive closure of the
+shift closure of the one-object differential graded category of {lean}`A`: one copy of the unique
+object $`\star`, shifted by $`-\operatorname{ind}(x)`, for each generator $`x`. -/
 -- This is reducible so that its summands are reducibly the shifted objects `⋆[-ind x]`.
 abbrev shiftedGenerators : DGAdditiveClosure (DGShiftClosure (DGSingleObj h)) where
   ι := P
@@ -110,9 +126,10 @@ abbrev shiftedGenerators : DGAdditiveClosure (DGShiftClosure (DGSingleObj h)) wh
 
 variable {h ind}
 
-/-- The degree-one morphism `⊕_x ⋆[-ind x] ⟶ ⊕_y ⋆[-ind y]` whose entry from `x` to `y` is
-`-m y x`, the negative of the transpose of `m`. It has degree one exactly because `m y x` has
-degree `ind x - ind y + 1`. -/
+/-- The degree-one morphism
+$`\bigoplus_x \star[-\operatorname{ind}(x)] \to \bigoplus_y \star[-\operatorname{ind}(y)]` whose
+entry from $`x` to $`y` is $`-m(y, x)`, the negative of the transpose of {name}`m`. It has degree
+one exactly because $`m(y, x)` has degree $`\operatorname{ind}(x) - \operatorname{ind}(y) + 1`. -/
 noncomputable def twistMatrix (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1)) :
     DGHom R 1 (shiftedGenerators h ind) (shiftedGenerators h ind) :=
   (DGAdditiveClosure.dgHomEquiv R _ _ 1).symm fun x y ↦
@@ -120,7 +137,8 @@ noncomputable def twistMatrix (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜 
       rw [show 1 + (-ind y - -ind x) = ind x - ind y + 1 by ring]
       exact neg_mem (hm y x)
 
-/-- The entry from `x` to `y` of `TauCeti.TwistingCocycle.twistMatrix m` is `-m y x`. -/
+/-- The entry from {lean}`x` to {lean}`y` of
+{lean}`TauCeti.TwistingCocycle.twistMatrix (h := h) (ind := ind) m` is {lean}`-m y x`. -/
 @[simp]
 theorem shiftCoeff_twistMatrix (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1))
     (x y : P) :
@@ -128,8 +146,10 @@ theorem shiftCoeff_twistMatrix (m : P → P → A) (hm : ∀ x y, m x y ∈ 𝒜
       -m y x := by
   simp [twistMatrix]
 
-/-- The entries of the differential of `TauCeti.TwistingCocycle.twistMatrix m`, up to the common
-sign `-(-1)^(ind x - ind z)`, are the differentials `d (m z x)`. -/
+/-- The entries of the differential of
+{lean}`TauCeti.TwistingCocycle.twistMatrix (h := h) (ind := ind) m`, up to the common sign
+$`-(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}`, are the differentials {lean}`d (m z x)`.
+-/
 private theorem shiftCoeff_dgDifferential_twistMatrix (m : P → P → A)
     (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1)) (x z : P) :
     shiftCoeff (DGAdditiveClosure.dgHomEquiv R _ _ (1 + 1)
@@ -142,8 +162,10 @@ private theorem shiftCoeff_dgDifferential_twistMatrix (m : P → P → A)
   congr 2
   ring
 
-/-- The entries of the square of `TauCeti.TwistingCocycle.twistMatrix m`, up to the common sign
-`-(-1)^(ind x - ind z)`, are the right-hand sides of the twisting equation for `m z x`. -/
+/-- The entries of the square of
+{lean}`TauCeti.TwistingCocycle.twistMatrix (h := h) (ind := ind) m`, up to the common sign
+$`-(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}`, are the right-hand sides of the twisting
+equation for {lean}`m z x`. -/
 private theorem shiftCoeff_dgComp_twistMatrix (m : P → P → A)
     (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1)) (x z : P) :
     shiftCoeff (DGAdditiveClosure.dgHomEquiv R _ _ (1 + 1)
@@ -157,10 +179,12 @@ private theorem shiftCoeff_dgComp_twistMatrix (m : P → P → A)
   rw [← Int.negOnePow_add, ← Int.negOnePow_add, Int.negOnePow_eq_iff]
   exact ⟨(1 + ind x - ind y) * (ind y - ind z), by dsimp only; ring⟩
 
-/-- **The Maurer–Cartan equation is the twisting equation.** The degree-one endomorphism of
-`⊕_x ⋆[-ind x]` with entries `-m y x` satisfies the Maurer–Cartan equation `d δ = dgComp δ δ` of
-twisted objects exactly when `m` satisfies the twisting equation
-`d (m x y) = Σ_z (-1) ^ (ind x - ind z) • (m x z * m z y)`. -/
+/-- *The Maurer–Cartan equation is the twisting equation.* The degree-one endomorphism of
+$`\bigoplus_x \star[-\operatorname{ind}(x)]` with entries $`-m(y, x)` satisfies the Maurer–Cartan
+equation $`d(\delta) = \operatorname{dgComp}(\delta, \delta)` of twisted objects exactly when
+{name}`m` satisfies the twisting equation
+$`d(m(x, y)) = \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \bullet (m(x, z) \cdot m(z, y))`.
+-/
 theorem dgDifferential_twistMatrix_eq_dgComp_iff (m : P → P → A)
     (hm : ∀ x y, m x y ∈ 𝒜 (ind y - ind x + 1)) :
     dgDifferential R 1 (twistMatrix (h := h) m hm) = dgComp R (twistMatrix m hm) (twistMatrix m hm)
@@ -177,8 +201,9 @@ theorem dgDifferential_twistMatrix_eq_dgComp_iff (m : P → P → A)
     refine DGAdditiveClosure.dgHom_ext R fun x z ↦ shiftCoeff_injective ?_
     rw [shiftCoeff_dgDifferential_twistMatrix, shiftCoeff_dgComp_twistMatrix, htw]
 
-/-- The underlying element `-m y x` of the entry from `x` to `y` of a degree-one endomorphism of
-`⊕_x ⋆[-ind x]` has the degree `ind x - ind y + 1` of an entry of a twisting cocycle. -/
+/-- The underlying element $`-m(y, x)` of the entry from {lean}`x` to {lean}`y` of a degree-one
+endomorphism of $`\bigoplus_x \star[-\operatorname{ind}(x)]` has the degree
+{lean}`ind x - ind y + 1` of an entry of a twisting cocycle. -/
 theorem neg_shiftCoeff_mem (δ : DGHom R 1 (shiftedGenerators h ind) (shiftedGenerators h ind))
     (x y : P) :
     -shiftCoeff (DGAdditiveClosure.dgHomEquiv R _ _ 1 δ y x) ∈ 𝒜 (ind y - ind x + 1) := by
@@ -187,8 +212,9 @@ theorem neg_shiftCoeff_mem (δ : DGHom R 1 (shiftedGenerators h ind) (shiftedGen
   rw [show 1 + (-ind x - -ind y) = ind y - ind x + 1 by ring] at hmem
   exact neg_mem hmem
 
-/-- Every degree-one endomorphism of `⊕_x ⋆[-ind x]` is the twist of the matrix read off from its
-entries: `m x y` is minus the element underlying the entry from `y` to `x`. -/
+/-- Every degree-one endomorphism of $`\bigoplus_x \star[-\operatorname{ind}(x)]` is the twist of
+the matrix read off from its entries: $`m(x, y)` is minus the element underlying the entry from $`y`
+to $`x`. -/
 theorem twistMatrix_neg_shiftCoeff
     (δ : DGHom R 1 (shiftedGenerators h ind) (shiftedGenerators h ind)) :
     twistMatrix (fun x y ↦ -shiftCoeff (DGAdditiveClosure.dgHomEquiv R _ _ 1 δ y x))
@@ -196,18 +222,18 @@ theorem twistMatrix_neg_shiftCoeff
   DGAdditiveClosure.dgHom_ext R fun x y ↦ shiftCoeff_injective <| by
     rw [shiftCoeff_twistMatrix, neg_neg]
 
-/-- The entry from `x` to `y` of the twisting matrix of a twisting cocycle vanishes when
-`ind y ≤ ind x`. -/
+/-- The entry from {lean}`x` to {lean}`y` of the twisting matrix of a twisting cocycle vanishes when
+{lean}`ind y ≤ ind x`. -/
 theorem dgHomEquiv_twistMatrix_eq_zero (m : TwistingCocycle 𝒜 d P ind) {x y : P}
     (hyx : ind y ≤ ind x) :
     DGAdditiveClosure.dgHomEquiv R _ _ 1 (twistMatrix (h := h) m.m m.mem_graded) x y = 0 :=
   shiftCoeff_injective <| by rw [shiftCoeff_twistMatrix, m.one_sided y x hyx, neg_zero, map_zero]
 
 variable (h) in
-/-- **A twisting cocycle is a one-sided twisted complex.** The twisting cocycle `m` on `P` makes
-`⊕_{x ∈ P} ⋆[-ind x]` a twisted object of the additive closure of the shift closure of the
-one-object differential graded category of `A`, with twisting matrix `-mᵀ`: the entry from `x` to
-`y` is `-m y x`. -/
+/-- *A twisting cocycle is a one-sided twisted complex.* The twisting cocycle {name}`m` on {lean}`P`
+makes $`\bigoplus_{x \in P} \star[-\operatorname{ind}(x)]` a twisted object of the additive closure
+of the shift closure of the one-object differential graded category of {lean}`A`, with twisting
+matrix $`-m^T`: the entry from $`x` to $`y` is $`-m(y, x)`. -/
 -- This is reducible so that the underlying object and the twist are reducibly
 -- `shiftedGenerators h ind` and `twistMatrix m.m m.mem_graded`.
 noncomputable abbrev toDGTwistedObject (m : TwistingCocycle 𝒜 d P ind) :
@@ -216,9 +242,10 @@ noncomputable abbrev toDGTwistedObject (m : TwistingCocycle 𝒜 d P ind) :
   twist := twistMatrix m.m m.mem_graded
   dgDifferential_twist := (dgDifferential_twistMatrix_eq_dgComp_iff _ _).2 m.twisting
 
-/-- **The twisted object of a twisting cocycle is one-sided**: the entry from `x` to `y` of its
-twisting matrix is `-m y x`, which vanishes unless `ind x < ind y`, so the levels
-`N - ind x`, for an upper bound `N` of the indices, strictly decrease along every nonzero entry. -/
+/-- *The twisted object of a twisting cocycle is one-sided*: the entry from $`x` to $`y` of its
+twisting matrix is $`-m(y, x)`, which vanishes unless
+$`\operatorname{ind}(x) < \operatorname{ind}(y)`, so the levels $`N - \operatorname{ind}(x)`, for an
+upper bound $`N` of the indices, strictly decrease along every nonzero entry. -/
 theorem isOneSided_toDGTwistedObject (m : TwistingCocycle 𝒜 d P ind) :
     (m.toDGTwistedObject h).IsOneSided := by
   classical
@@ -234,12 +261,12 @@ theorem isOneSided_toDGTwistedObject (m : TwistingCocycle 𝒜 d P ind) :
   omega
 
 variable (h ind) in
-/-- **Twisting cocycles are the Maurer–Cartan twists of `⊕_x ⋆[-ind x]` that are strictly
-triangular for `ind`.** A twisting
-cocycle `m` on `P` corresponds to its twisting matrix `-mᵀ`, a degree-one endomorphism of
-`⊕_x ⋆[-ind x]` which satisfies the Maurer–Cartan equation and whose entry from `x` to `y`
-vanishes whenever `ind y ≤ ind x`; every such endomorphism arises from exactly one twisting
-cocycle. -/
+/-- *Twisting cocycles are the Maurer–Cartan twists of $`\bigoplus_x \star[-\operatorname{ind}(x)]`
+that are strictly triangular for {lean}`ind`.* A twisting cocycle {name}`m` on {lean}`P` corresponds
+to its twisting matrix $`-m^T`, a degree-one endomorphism of
+$`\bigoplus_x \star[-\operatorname{ind}(x)]` which satisfies the Maurer–Cartan equation and whose
+entry from $`x` to $`y` vanishes whenever $`\operatorname{ind}(y) \le \operatorname{ind}(x)`; every
+such endomorphism arises from exactly one twisting cocycle. -/
 noncomputable def twistMatrixEquiv : TwistingCocycle 𝒜 d P ind ≃
     {δ : DGHom R 1 (shiftedGenerators h ind) (shiftedGenerators h ind) //
       dgDifferential R 1 δ = dgComp R δ δ rfl ∧
@@ -276,18 +303,18 @@ theorem twistMatrixEquiv_symm_apply_m
   unfold twistMatrixEquiv
   rfl
 
-/-! ### The twisted complex `K_m` as a Hom complex -/
+/-! ### The twisted complex $`K_m` as a Hom complex -/
 
 variable (h) in
-/-- The unique object `⋆` of the one-object differential graded category as the twisted object
-`⋆[0]`: the one-term sum of its unshifted copy, with zero twist. -/
+/-- The unique object $`\star` of the one-object differential graded category as the twisted object
+$`\star[0]`: the one-term sum of its unshifted copy, with zero twist. -/
 -- This is reducible so that its only summand is reducibly `⋆[0]`.
 noncomputable abbrev starTwistedObject :
     DGTwistedObject R (DGAdditiveClosure (DGShiftClosure (DGSingleObj h))) :=
   DGTwistedObject.ofObj R ⟨PUnit, fun _ ↦ ⟨DGSingleObj.star h, 0⟩⟩
 
 variable (h) in
-/-- The twisted object `⋆[0]` is the image of `⋆` under the embeddings of the one-object
+/-- The twisted object $`\star[0]` is the image of $`\star` under the embeddings of the one-object
 differential graded category into its shift closure, its additive closure and its twisted
 objects. -/
 theorem starTwistedObject_eq_embedding_obj : starTwistedObject h = (DGTwistedObject.embedding R).obj
@@ -296,9 +323,10 @@ theorem starTwistedObject_eq_embedding_obj : starTwistedObject h = (DGTwistedObj
 
 variable (m : TwistingCocycle 𝒜 d P ind)
 
-/-- The degree-`n` morphisms `T_m ⟶ ⋆[0]` are the total-degree-`n` elements of `P → A`: the value
-at `x` is `(-1)^((n + 1) * ind x)` times the element of degree `n + ind x` underlying the component
-`⋆[-ind x] ⟶ ⋆[0]`. -/
+/-- The degree-{lean}`n` morphisms $`T_m \to \star[0]` are the total-degree-{lean}`n` elements of
+$`P \to A`: the value at $`x` is $`(-1)^{(n + 1) \cdot \operatorname{ind}(x)}` times the element of
+degree $`n + \operatorname{ind}(x)` underlying the component
+$`\star[-\operatorname{ind}(x)] \to \star[0]`. -/
 private noncomputable def homEquiv (n : ℤ) :
     DGHom R n (m.toDGTwistedObject h) (starTwistedObject h) ≃ₗ[R] twistedTotalGrading 𝒜 ind n where
   toFun f := ⟨fun x ↦ ((n + 1) * ind x).negOnePow • shiftCoeff
@@ -328,8 +356,8 @@ private theorem homEquiv_apply (n : ℤ)
       (DGAdditiveClosure.dgHomEquiv R _ _ n (DGTwistedObject.dgHomEquiv R _ _ n f) x PUnit.unit) :=
   (rfl)
 
-/-- Under `homEquiv`, the twisted differential of the Hom complex `T_m ⟶ ⋆[0]` is the twisted
-differential of `K_m`. -/
+/-- Under {name}`homEquiv`, the twisted differential of the Hom complex $`T_m \to \star[0]` is the
+twisted differential of $`K_m`. -/
 private theorem homEquiv_dgDifferential (n : ℤ)
     (f : DGHom R n (m.toDGTwistedObject h) (starTwistedObject h)) :
     (homEquiv m (n + 1) (dgDifferential R n f) : P → A) =
@@ -361,14 +389,15 @@ private theorem homEquiv_dgDifferential (n : ℤ)
     rw [← Int.negOnePow_add, ← Int.negOnePow_add, ← Int.negOnePow_add, Int.negOnePow_eq_iff]
     exact ⟨n * ind x + ind x + ind x * ind y - ind y * n - ind y * ind y, by ring⟩
 
-/-- **The twisted complex `K_m` is the Hom complex `T_m ⟶ ⋆[0]`.** For a twisting cocycle `m`, the
-Hom complex from the twisted object `T_m = (⊕_x ⋆[-ind x], -mᵀ)` to `⋆[0]`, with its twisted
-differential, is isomorphic to the twisted complex `K_m` of the free rank-one module `A`: in
-degree `n`, a morphism with components `f_x : ⋆[-ind x] ⟶ ⋆[0]` goes to the function
-`x ↦ (-1)^((n + 1) * ind x) • f_x` of total degree `n`
-(`TauCeti.TwistingCocycle.dgHomComplexIso_hom_f_apply`). So `K_m`, with `x` in degree `-ind x` and
-`d x = Σ_y m x y · y`, is the twisted complex of shifted free modules with transposed matrix
-`-mᵀ`. -/
+/-- *The twisted complex $`K_m` is the Hom complex $`T_m \to \star[0]`.* For a twisting cocycle
+{name}`m`, the Hom complex from the twisted object
+$`T_m = (\bigoplus_x \star[-\operatorname{ind}(x)], -m^T)` to $`\star[0]`, with its twisted
+differential, is isomorphic to the twisted complex $`K_m` of the free rank-one module {lean}`A`: in
+degree $`n`, a morphism with components $`f_x : \star[-\operatorname{ind}(x)] \to \star[0]` goes to
+the function $`x \mapsto (-1)^{(n + 1) \cdot \operatorname{ind}(x)} \bullet f_x` of total degree
+$`n` ({forward}`TauCeti.TwistingCocycle.dgHomComplexIso_hom_f_apply`). So $`K_m`, with $`x` in
+degree $`-\operatorname{ind}(x)` and $`d x = \Sigma_y m x y \cdot y`, is the twisted complex of
+shifted free modules with transposed matrix $`-m^T`. -/
 noncomputable def dgHomComplexIso :
     dgHomComplex R (m.toDGTwistedObject h) (starTwistedObject h) ≅
       m.twistedCochainComplex d h.isDGRightModule :=
@@ -384,9 +413,10 @@ noncomputable def dgHomComplexIso :
       ModuleCat.hom_ofHom, twistedCochainComplexXEquiv_d, LinearEquiv.apply_symm_apply]
     exact (homEquiv_dgDifferential m n f).symm
 
-/-- The isomorphism `TauCeti.TwistingCocycle.dgHomComplexIso` sends a degree-`n` morphism
-`T_m ⟶ ⋆[0]` to the function whose value at `x` is `(-1)^((n + 1) * ind x)` times the element of
-`A` underlying its component `⋆[-ind x] ⟶ ⋆[0]`. -/
+/-- The isomorphism {name}`TauCeti.TwistingCocycle.dgHomComplexIso` sends a degree-{lean}`n`
+morphism $`T_m \to \star[0]` to the function whose value at {lean}`x` is
+$`(-1)^{(n + 1) \cdot \operatorname{ind}(x)}` times the element of {lean}`A` underlying its
+component $`\star[-\operatorname{ind}(x)] \to \star[0]`. -/
 theorem dgHomComplexIso_hom_f_apply (n : ℤ)
     (f : DGHom R n (m.toDGTwistedObject h) (starTwistedObject h)) (x : P) :
     (twistedCochainComplexXEquiv m.mem_graded m.twisting h.isDGRightModule n

@@ -10,43 +10,49 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Complex
 public import TauCeti.Algebra.Module.GradedModule.KoszulTwist.Algebra
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul-twisted enveloping actions on DG bimodules
 
-A DG `(A, B)`-bimodule `N` is a module over the enveloping algebra `A ⊗ Bᵐᵒᵖ`, the pure tensor
-`a ⊗ b` acting by `m ↦ a m b`. A homogeneous `(A, B)`-bimodule cochain `f` of degree `p` commutes
-with the left action of an element `a` of degree `r` only up to the Koszul sign `(-1)^(p r)`. So
-`f` intertwines the action of `A ⊗ Bᵐᵒᵖ` on its source with the **twisted action**
-`DGBimoduleCat.envelopeTwistAction`, in which `a ⊗ b` acts by `m ↦ (-1)^(p r) a m b`, through the
-Koszul automorphism `TauCeti.InternalGrading.koszulTwistAlgEquiv` of `A`. In parameter zero this
-is the untwisted action. Conversely, a linear map of degree `p` with this intertwining property is
-a cochain (`TauCeti.dgBimoduleCochains.ofEnvelopeTwist`).
+A DG $`(A, B)`-bimodule $`N` is a module over the enveloping algebra $`A \otimes B^{mop}`, the pure
+tensor $`a \otimes b` acting by $`m \mapsto a m b`. A homogeneous $`(A, B)`-bimodule cochain $`f` of
+degree $`p` commutes with the left action of an element $`a` of degree $`r` only up to the Koszul
+sign $`(-1)^{p r}`. So $`f` intertwines the action of $`A \otimes B^{mop}` on its source with the
+*twisted action*
+{forward (full := TauCeti.DGBimoduleCat.envelopeTwistAction)}`DGBimoduleCat.envelopeTwistAction`, in
+which $`a \otimes b` acts by $`m \mapsto (-1)^{p r} a m b`, through the Koszul automorphism
+{name}`TauCeti.InternalGrading.koszulTwistAlgEquiv` of $`A`. In parameter zero this is the untwisted
+action. Conversely, a linear map of degree $`p` with this intertwining property is a cochain
+({forward}`TauCeti.dgBimoduleCochains.ofEnvelopeTwist`).
 
-A bimodule cochain out of a cyclic bimodule `(A ⊗ Bᵐᵒᵖ) e`, for an idempotent `e` of degree zero,
-is determined by its value at `e`, which lies in the **corner** `DGBimoduleCat.envelopeCorner`
-of elements fixed by `e`. For a path algebra and `e = eⱼ ⊗ eᵢ` this is `eⱼ N eᵢ`.
+A bimodule cochain out of a cyclic bimodule $`(A \otimes B^{mop}) e`, for an idempotent $`e` of
+degree zero, is determined by its value at $`e`, which lies in the *corner*
+{forward (full := TauCeti.DGBimoduleCat.envelopeCorner)}`DGBimoduleCat.envelopeCorner` of elements
+fixed by $`e`. For a path algebra and $`e = e_j \otimes e_i` this is $`e_j N e_i`.
 
 ## Main definitions
 
-* `TauCeti.DGBimoduleCat.envelopeTwistAction`: the action of `A ⊗ Bᵐᵒᵖ` on `N` twisted by the
-  Koszul automorphism of parameter `p` on `A`.
-* `TauCeti.DGBimoduleCat.envelopeCorner`: the elements of a given degree fixed by the action of an
-  element of `A ⊗ Bᵐᵒᵖ`.
-* `TauCeti.dgBimoduleCochains.ofEnvelopeTwist`: the cochain given by a homogeneous linear map
-  which intertwines the action of `A ⊗ Bᵐᵒᵖ` with the twisted action.
+* {forward}`TauCeti.DGBimoduleCat.envelopeTwistAction`: the action of $`A \otimes B^{mop}` on $`N`
+  twisted by the Koszul automorphism of parameter $`p` on $`A`.
+* {forward}`TauCeti.DGBimoduleCat.envelopeCorner`: the elements of a given degree fixed by the
+  action of an element of $`A \otimes B^{mop}`.
+* {forward}`TauCeti.dgBimoduleCochains.ofEnvelopeTwist`: the cochain given by a homogeneous linear
+  map which intertwines the action of $`A \otimes B^{mop}` with the twisted action.
 
 ## Main results
 
-* `TauCeti.DGBimoduleCat.envelopeTwistAction_mul`: the twisted action is an action.
-* `TauCeti.DGBimoduleCat.envelopeTwistAction_mem`: it adds degrees, for the tensor-product
-  grading of `A ⊗ Bᵐᵒᵖ`.
-* `TauCeti.dgBimoduleCochains.map_envelopeTwistAction`: a degree-`p` cochain intertwines the
-  action of `A ⊗ Bᵐᵒᵖ` with the twisted action of parameter `p`.
+* {forward}`TauCeti.DGBimoduleCat.envelopeTwistAction_mul`: the twisted action is an action.
+* {forward}`TauCeti.DGBimoduleCat.envelopeTwistAction_mem`: it adds degrees, for the tensor-product
+  grading of $`A \otimes B^{mop}`.
+* {forward}`TauCeti.dgBimoduleCochains.map_envelopeTwistAction`: a degree-$`p` cochain intertwines
+  the action of $`A \otimes B^{mop}` with the twisted action of parameter $`p`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1.1 and 6.1, for DG bimodules and the Koszul
+* B. Keller, _Deriving DG categories_, Sections 1.1 and 6.1, for DG bimodules and the Koszul
   sign rule for their homogeneous morphisms.
 -/
 
@@ -68,9 +74,9 @@ namespace DGBimoduleCat
 
 variable (N : DGBimoduleCat hA hB)
 
-/-- The action of the enveloping algebra `A ⊗ Bᵐᵒᵖ` on a DG bimodule `N`, twisted by the Koszul
-automorphism of parameter `p` on the left factor: on homogeneous `a` of degree `r`, the pure tensor
-`a ⊗ b` acts by `m ↦ (-1)^(p r) a m b`. -/
+/-- The action of the enveloping algebra $`A \otimes B^{mop}` on a DG bimodule {lean}`N`, twisted by
+the Koszul automorphism of parameter {lean}`p` on the left factor: on homogeneous $`a` of degree
+$`r`, the pure tensor $`a \otimes b` acts by $`m \mapsto (-1)^{p r} a m b`. -/
 noncomputable def envelopeTwistAction (p : ℤ) : A ⊗[R] Bᵐᵒᵖ →ₗ[R] N →ₗ[R] N :=
   TensorProduct.Algebra.moduleAux ∘ₗ
     (Algebra.TensorProduct.map (InternalGrading.koszulTwistAlgEquiv 𝒜 p).toAlgHom
@@ -81,28 +87,28 @@ theorem envelopeTwistAction_tmul (p : ℤ) (a : A) (b : Bᵐᵒᵖ) (m : N) :
     N.envelopeTwistAction p (a ⊗ₜ[R] b) m = InternalGrading.koszulTwistAlgEquiv 𝒜 p a • b • m :=
   (rfl)
 
-/-- In parameter zero the action is untwisted: `a ⊗ b` acts by `m ↦ a m b`. -/
+/-- In parameter zero the action is untwisted: $`a \otimes b` acts by $`m \mapsto a m b`. -/
 theorem envelopeTwistAction_zero_tmul (a : A) (b : Bᵐᵒᵖ) (m : N) :
     N.envelopeTwistAction 0 (a ⊗ₜ[R] b) m = a • b • m := by
   rw [envelopeTwistAction_tmul, InternalGrading.koszulTwistAlgEquiv_zero, AlgEquiv.coe_refl,
     id_eq]
 
-/-- The twist does not affect the right action: `1 ⊗ b` acts by `m ↦ m b`. -/
+/-- The twist does not affect the right action: $`1 \otimes b` acts by $`m \mapsto m b`. -/
 theorem envelopeTwistAction_one_tmul (p : ℤ) (b : Bᵐᵒᵖ) (m : N) :
     N.envelopeTwistAction p (1 ⊗ₜ[R] b) m = b • m := by
   rw [envelopeTwistAction_tmul, map_one, one_smul]
 
-/-- `a ⊗ 1` acts by the left action of the Koszul twist of `a`. -/
+/-- $`a \otimes 1` acts by the left action of the Koszul twist of {lean}`a`. -/
 theorem envelopeTwistAction_tmul_one (p : ℤ) (a : A) (m : N) :
     N.envelopeTwistAction p (a ⊗ₜ[R] 1) m = InternalGrading.koszulTwistAlgEquiv 𝒜 p a • m := by
   rw [envelopeTwistAction_tmul, one_smul]
 
-/-- The unit of `A ⊗ Bᵐᵒᵖ` acts trivially. -/
+/-- The unit of $`A \otimes B^{mop}` acts trivially. -/
 @[simp]
 theorem envelopeTwistAction_one (p : ℤ) (m : N) : N.envelopeTwistAction p 1 m = m := by
   rw [Algebra.TensorProduct.one_def, envelopeTwistAction_one_tmul, one_smul]
 
-/-- The twisted action is an action of `A ⊗ Bᵐᵒᵖ`. -/
+/-- The twisted action is an action of $`A \otimes B^{mop}`. -/
 theorem envelopeTwistAction_mul (p : ℤ) (u v : A ⊗[R] Bᵐᵒᵖ) (m : N) :
     N.envelopeTwistAction p (u * v) m =
       N.envelopeTwistAction p u (N.envelopeTwistAction p v m) := by
@@ -123,7 +129,7 @@ theorem envelopeTwistAction_tmul_of_mem_zero (p : ℤ) {a : A} (ha : a ∈ 𝒜 
     Int.negOnePow_zero, one_smul]
 
 variable {N} in
-/-- **The twisted action adds degrees**, for the tensor-product grading of `A ⊗ Bᵐᵒᵖ`. -/
+/-- *The twisted action adds degrees*, for the tensor-product grading of $`A \otimes B^{mop}`. -/
 theorem envelopeTwistAction_mem (p : ℤ) {q r : ℤ} {u : A ⊗[R] Bᵐᵒᵖ}
     (hu : u ∈ ((InternalGrading.ofDecomposition 𝒜).tensorProduct
       (InternalGrading.ofDecomposition ℬ).opposite).piece q)
@@ -138,8 +144,8 @@ theorem envelopeTwistAction_mem (p : ℤ) {q r : ℤ} {u : A ⊗[R] Bᵐᵒᵖ}
   simpa only [vadd_eq_add, InternalGrading.koszulTwistAlgEquiv_apply,
     show s + (q - s + r) = q + r by ring] using h
 
-/-- The corner of a DG bimodule `N` cut out by an element `e` of `A ⊗ Bᵐᵒᵖ` in degree `q`: the
-elements of degree `q` fixed by the untwisted action of `e`. -/
+/-- The corner of a DG bimodule {lean}`N` cut out by an element {lean}`e` of $`A \otimes B^{mop}` in
+degree {lean}`q`: the elements of degree {lean}`q` fixed by the untwisted action of {lean}`e`. -/
 noncomputable def envelopeCorner (e : A ⊗[R] Bᵐᵒᵖ) (q : ℤ) : Submodule R N :=
   N.grading q ⊓ LinearMap.eqLocus (N.envelopeTwistAction 0 e) LinearMap.id
 
@@ -149,9 +155,10 @@ theorem mem_envelopeCorner_iff {e : A ⊗[R] Bᵐᵒᵖ} {q : ℤ} {m : N} :
   rw [envelopeCorner, Submodule.mem_inf, LinearMap.mem_eqLocus, LinearMap.id_apply]
 
 variable {N} in
-/-- When the actions of `A` and `Bᵐᵒᵖ` on `N` are restricted from an action of `A ⊗ Bᵐᵒᵖ`, the
-untwisted action is that action. The action of `A ⊗ Bᵐᵒᵖ` is a named argument, since it is
-usually defined on a type which is only definitionally the carrier of `N`. -/
+/-- When the actions of {lean}`A` and $`B^{mop}` on {lean}`N` are restricted from an action of
+$`A \otimes B^{mop}`, the untwisted action is that action. The action of $`A \otimes B^{mop}` is a
+named argument, since it is usually defined on a type which is only definitionally the carrier of
+{lean}`N`. -/
 theorem envelopeTwistAction_zero_eq_smul [instE : Module (A ⊗[R] Bᵐᵒᵖ) N]
     (h : ∀ (a : A) (b : Bᵐᵒᵖ) (m : N), a • b • m = (a ⊗ₜ[R] b) • m) (u : A ⊗[R] Bᵐᵒᵖ) (m : N) :
     N.envelopeTwistAction 0 u m = u • m := by
@@ -167,9 +174,9 @@ open DGBimoduleCat
 
 variable {M N : DGBimoduleCat hA hB}
 
-/-- **Cochains intertwine the twisted actions.** A degree-`p` cochain intertwines the action of
-`A ⊗ Bᵐᵒᵖ` on its source with the action on its target twisted by the Koszul automorphism of
-parameter `p`. -/
+/-- *Cochains intertwine the twisted actions.* A degree-{lean}`p` cochain intertwines the action of
+$`A \otimes B^{mop}` on its source with the action on its target twisted by the Koszul automorphism
+of parameter {lean}`p`. -/
 theorem map_envelopeTwistAction {p : ℤ}
     (f : dgBimoduleCochains (B := B) (𝒜 := 𝒜) (ℳ := M.grading) (𝒩 := N.grading) p)
     (u : A ⊗[R] Bᵐᵒᵖ) (x : M) :
@@ -180,9 +187,9 @@ theorem map_envelopeTwistAction {p : ℤ}
     rw [envelopeTwistAction_zero_tmul, envelopeTwistAction_tmul,
       map_smul_left_eq_koszulTwistAlgEquiv_smul, map_smul]
 
-/-- **Cochains from twisted-equivariant maps.** A linear map which raises degrees by `p` and
-intertwines the action of `A ⊗ Bᵐᵒᵖ` on `M` with the action on `N` twisted by the Koszul
-automorphism of parameter `p` is a degree-`p` bimodule cochain. -/
+/-- *Cochains from twisted-equivariant maps.* A linear map which raises degrees by {lean}`p` and
+intertwines the action of $`A \otimes B^{mop}` on {lean}`M` with the action on {lean}`N` twisted by
+the Koszul automorphism of parameter {lean}`p` is a degree-{lean}`p` bimodule cochain. -/
 def ofEnvelopeTwist {p : ℤ} (g : M →ₗ[R] N) (hg : LinearMap.IsHomogeneous g M.grading N.grading p)
     (hgu : ∀ (u : A ⊗[R] Bᵐᵒᵖ) (x : M),
       g (M.envelopeTwistAction 0 u x) = N.envelopeTwistAction p u (g x)) :

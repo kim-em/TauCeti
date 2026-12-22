@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Basic
 public import TauCeti.Algebra.Homology.DerivedCategory.Equivalence
 public import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Exact functors on bounded derived categories
 
@@ -17,8 +19,11 @@ derived categories. This restriction is triangulated and commutes with suspensio
 equivalence induces an equivalence of bounded derived categories with these same actual functors.
 The single-object comparison characterizes their action on objects in any fixed degree.
 
-The construction uses Mathlib's `Functor.mapDerivedCategory`, its factorization through termwise
-mapping, and `Localization.equivalence`; no additional localization is constructed.
+The construction uses Mathlib's
+{name (full := CategoryTheory.Functor.mapDerivedCategory)}`Functor.mapDerivedCategory`, its
+factorization through termwise mapping, and
+{name (full := CategoryTheory.Localization.equivalence)}`Localization.equivalence`; no additional
+localization is constructed.
 -/
 
 public section

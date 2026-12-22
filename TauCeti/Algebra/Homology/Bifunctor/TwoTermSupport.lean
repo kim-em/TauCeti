@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Homology.Bifunctor.Single
 public import TauCeti.Algebra.Homology.Bifunctor.Support
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.Algebra.Homology.ShortComplex.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-term support sequences under cochain bifunctor totalization
@@ -31,35 +34,37 @@ require binary biproducts. Abelian hypotheses enter only the short-exactness the
 
 ## Main definitions
 
-* `TauCeti.TwoTermSupport`: a cochain complex supported in two distinct degrees, with the high
-  term as a subcomplex and the low term as its quotient.
-* `TauCeti.TwoTermSupport.shortComplex`: the high inclusion and low projection as a short complex.
-* `CategoryTheory.Functor.mapBifunctorSingleRowNatIso`: totalization against a single supported
-  row is a shifted row functor.
-* `CategoryTheory.Functor.mapTwoTermSupport`: the totalized support short complex.
-* `CategoryTheory.Functor.mapTwoTermSupportDegreewiseSplitting`: its canonical degreewise
+* {forward}`TauCeti.TwoTermSupport`: a cochain complex supported in two distinct degrees, with the
+  high term as a subcomplex and the low term as its quotient.
+* {forward}`TauCeti.TwoTermSupport.shortComplex`: the high inclusion and low projection as a short
+  complex.
+* {forward}`CategoryTheory.Functor.mapBifunctorSingleRowNatIso`: totalization against a single
+  supported row is a shifted row functor.
+* {forward}`CategoryTheory.Functor.mapTwoTermSupport`: the totalized support short complex.
+* {forward}`CategoryTheory.Functor.mapTwoTermSupportDegreewiseSplitting`: its canonical degreewise
   splitting, given binary biproducts.
-* `CategoryTheory.Functor.mapTwoTermSupportReframed`: the same short complex with its two
+* {forward}`CategoryTheory.Functor.mapTwoTermSupportReframed`: the same short complex with its two
   endpoint functors replaced along specified isomorphisms.
 
 ## Main results
 
-* `CategoryTheory.Functor.mapTwoTermSupport_shortExact`: the totalized support short complex is
-  short exact in the functor category.
-* `CategoryTheory.Functor.mapTwoTermSupportReframed_shortExact`: the same for the reframed
+* {forward}`CategoryTheory.Functor.mapTwoTermSupport_shortExact`: the totalized support short
+  complex is short exact in the functor category.
+* {forward}`CategoryTheory.Functor.mapTwoTermSupportReframed_shortExact`: the same for the reframed
   short complex.
 
 ## Attribution
 
 The single-row component comparison, inverse, differential calculation and
-`Hom.isoOfComponents` construction adapt
-`CategoryTheory.Functor.mapBifunctorLeftUnitor` in
-`TauCeti.Algebra.Homology.Bifunctor.Unitor` to a row in arbitrary cochain degree.
-That formalization adapts Mathlib's `CategoryTheory.GradedObject.mapBifunctorLeftUnitor`
-and `HomologicalComplex.leftUnitor`, both due to Joël Riou. The original sources are
-`Mathlib.CategoryTheory.GradedObject.Unitor` and
-`Mathlib.Algebra.Homology.Monoidal`.
-The totalization primitives are also Joël Riou's Mathlib bifunctor construction.
+{name (full := HomologicalComplex.Hom.isoOfComponents)}`Hom.isoOfComponents` construction adapt
+{name (scope := "TauCeti.Algebra.Homology.Bifunctor.Unitor")}`CategoryTheory.Functor.mapBifunctorLeftUnitor`
+in {module -checked}`TauCeti.Algebra.Homology.Bifunctor.Unitor` to a row in arbitrary cochain
+degree. That formalization adapts Mathlib's
+{name (scope := "Mathlib.CategoryTheory.GradedObject.Unitor")}`CategoryTheory.GradedObject.mapBifunctorLeftUnitor`
+and {name (scope := "Mathlib.Algebra.Homology.Monoidal")}`HomologicalComplex.leftUnitor`, both due
+to Joël Riou. The original sources are {module -checked}`Mathlib.CategoryTheory.GradedObject.Unitor`
+and {module -checked}`Mathlib.Algebra.Homology.Monoidal`. The totalization primitives are also Joël
+Riou's Mathlib bifunctor construction.
 -/
 
 public section
@@ -75,14 +80,16 @@ variable (C₁ : Type*) [Category* C₁] [HasZeroMorphisms C₁]
 and vanishing differentials required for the high inclusion and low projection.
 
 The names low and high refer to the roles of the two terms, not to their degrees: the high term
-is the subcomplex and the low term is the quotient. Only `a ≠ b` is required, so `b < a` is
+is the subcomplex and the low term is the quotient. Only $`a \ne b` is required, so $`b < a` is
 allowed. -/
 structure TwoTermSupport where
   /-- The supported cochain complex. -/
   K : CochainComplex C₁ ℤ
-  /-- The degree of the low term, the quotient end. It need not be smaller than `b`. -/
+  /-- The degree of the low term, the quotient end. It need not be smaller than
+  {forward (full := TauCeti.TwoTermSupport.b)}`b`. -/
   a : ℤ
-  /-- The degree of the high term, the subcomplex end. It need not be larger than `a`. -/
+  /-- The degree of the high term, the subcomplex end. It need not be larger than
+  {name (full := TauCeti.TwoTermSupport.a)}`a`. -/
   b : ℤ
   /-- The chosen low-term object. -/
   A : C₁

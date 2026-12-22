@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.GorensteinProjective.Extension
 public import TauCeti.CategoryTheory.Exact.FullSubcategory
 public import TauCeti.CategoryTheory.Exact.Frobenius
 
+set_option doc.verso true
+
 /-!
 # The Frobenius category of Gorenstein-projective modules
 
@@ -21,14 +23,14 @@ retract of the projective middle term of a complete-resolution presentation.
 
 These results supply the Frobenius structure needed for the triangulated stable category of
 Gorenstein-projectives. No noetherian or self-injectivity hypothesis is needed. Modules here are
-left modules; apply the construction to `Rᵐᵒᵖ` for right `R`-modules. The module universe can be
-independent of the ring universe, provided the ring is small in it. In particular, taking both
+left modules; apply the construction to $`R^{mop}` for right $`R`-modules. The module universe can
+be independent of the ring universe, provided the ring is small in it. In particular, taking both
 universes equal includes the regular module and all its finite free powers.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, Section 10.2.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, Section 10.2.
 -/
 
 public section

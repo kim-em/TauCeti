@@ -8,29 +8,38 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Degenerate
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bar differential and Taylor map on unit-containing words
 
-For a strict unit `e` of an uncurved `A∞` algebra `A`, the bar differential of any pure word
-containing `e` agrees modulo `degenerateWords R A e` with the initial and final boundary collapses,
-with vanishing one-letter projection (`barDifferential_of_tprod_sub_mem_degenerateWords`,
-`letter_barDifferential_of_tprod_sub_eq_zero`). Any linear map vanishing on higher degenerate words
-(or on `degenerateWords R A e`) therefore evaluates on `𝒜.barDifferential` by that boundary
-difference (`apply_barDifferential_of_tprod_of_higher_eq_zero`,
-`apply_barDifferential_of_tprod_of_ker`).
+For a strict unit $`e` of an uncurved $`A_\infty` algebra $`A`, the bar differential of any pure
+word containing $`e` agrees modulo $`\operatorname{degenerateWords}(R, A, e)` with the initial and
+final boundary collapses, with vanishing one-letter projection
+({forward (full := TauCeti.AInfinityAlgebra.StrictUnit.barDifferential_of_tprod_sub_mem_degenerateWords)}`barDifferential_of_tprod_sub_mem_degenerateWords`,
+{forward (full := TauCeti.AInfinityAlgebra.StrictUnit.letter_barDifferential_of_tprod_sub_eq_zero)}`letter_barDifferential_of_tprod_sub_eq_zero`).
+Any linear map vanishing on higher degenerate words (or on
+$`\operatorname{degenerateWords}(R, A, e)`) therefore evaluates on
+{name}`TauCeti.AInfinityAlgebra.barDifferential` of $`𝒜` by that boundary difference
+({forward (full := TauCeti.AInfinityAlgebra.StrictUnit.apply_barDifferential_of_tprod_of_higher_eq_zero)}`apply_barDifferential_of_tprod_of_higher_eq_zero`,
+{forward (full := TauCeti.AInfinityAlgebra.StrictUnit.apply_barDifferential_of_tprod_of_ker)}`apply_barDifferential_of_tprod_of_ker`).
 
-Moreover, `taylor_prepend_prepend_eq_zero` shows that `𝒜.taylor` kills words of length at least
-three with `e` in either leading slot or a degenerate tail. Combining the two yields
-`degenerateWords_le_ker_taylor_coalgHom_sub_barDifferential`: for any degree-zero Taylor map
-sending `e` to a target strict unit `e'` and killing higher `e`-degenerate pure words, the `A∞`
-morphism defect `ℬ.taylor ∘ₗ coalgHom R t - t ∘ₗ 𝒜.barDifferential` vanishes on all
-`e`-degenerate words.
+Moreover,
+{forward (full := TauCeti.AInfinityAlgebra.StrictUnit.taylor_prepend_prepend_eq_zero)}`taylor_prepend_prepend_eq_zero`
+shows that {name}`TauCeti.AInfinityAlgebra.taylor` of $`𝒜` kills words of length at least three with
+$`e` in either leading slot or a degenerate tail. Combining the two yields
+{forward (full := TauCeti.AInfinityAlgebra.StrictUnit.degenerateWords_le_ker_taylor_coalgHom_sub_barDifferential)}`degenerateWords_le_ker_taylor_coalgHom_sub_barDifferential`:
+for any degree-zero Taylor map sending $`e` to a target strict unit $`e'` and killing higher
+$`e`-degenerate pure words, the $`A_\infty` morphism defect
+$`\operatorname{taylor}_{\mathcal{B}} \circ \operatorname{coalgHom}(R, t) - t \circ \operatorname{barDifferential}_{\mathcal{A}}`
+vanishes on all $`e`-degenerate words.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -162,8 +171,9 @@ private theorem sum_unitCollapseTerm_eq {n : ℕ} (x : Fin (n + 1) → A) (j : F
     exact congrArg (-·) <| subword_congr R y _ (by omega) (by omega) fun k hk ↦
       InternalGrading.twistedTuple_apply_of_mem_Ico _ _ _ _ _ _ (by simp; omega)
 
-/-- On a pure word whose `j`-th letter is the strict unit `e`, the bar differential agrees modulo
-`degenerateWords R A e` with the boundary difference at `j = 0` and `j = n`. -/
+/-- On a pure word whose {lean}`j`-th letter is the strict unit {lean}`e`, the bar differential
+agrees modulo {lean}`degenerateWords R A e` with the boundary difference at $`j = 0` and $`j = n`.
+-/
 theorem barDifferential_of_tprod_sub_mem_degenerateWords (h : 𝒜.StrictUnit e) {n : ℕ}
     (x : Fin (n + 1) → A) (j : Fin (n + 1)) (hj : x j = e) :
     𝒜.barDifferential (of R A ⟨n + 1, n.succ_pos⟩ (PiTensorProduct.tprod R x)) -
@@ -176,7 +186,7 @@ theorem barDifferential_of_tprod_sub_mem_degenerateWords (h : 𝒜.StrictUnit e)
   exact Submodule.sum_mem _ fun p _ ↦ Submodule.sum_mem _ fun d _ ↦
     (barDifferential_summand_sub_unitCollapseTerm h x j hj p d).1
 
-/-- The difference between the bar differential of a pure word with strict unit at `j` and its
+/-- The difference between the bar differential of a pure word with strict unit at {lean}`j` and its
 boundary formula has zero one-letter projection. -/
 theorem letter_barDifferential_of_tprod_sub_eq_zero (h : 𝒜.StrictUnit e) {n : ℕ}
     (x : Fin (n + 1) → A) (j : Fin (n + 1)) (hj : x j = e) :
@@ -191,7 +201,7 @@ theorem letter_barDifferential_of_tprod_sub_eq_zero (h : 𝒜.StrictUnit e) {n :
     (barDifferential_summand_sub_unitCollapseTerm h x j hj p d).2
 
 /-- A linear map vanishing on pure degenerate words of length at least two evaluates on the bar
-differential of a pure word with strict unit at `j` by the initial/final boundary formula. -/
+differential of a pure word with strict unit at {lean}`j` by the initial/final boundary formula. -/
 theorem apply_barDifferential_of_tprod_of_higher_eq_zero (h : 𝒜.StrictUnit e)
     {F : ReducedTensorWords R A →ₗ[R] M}
     (hFe : ∀ (m : {m : ℕ // 0 < m}), m.val ≠ 1 → ∀ y : Fin m.val → A,
@@ -208,8 +218,8 @@ theorem apply_barDifferential_of_tprod_of_higher_eq_zero (h : 𝒜.StrictUnit e)
     sub_eq_zero] at hzero
   rw [hzero, map_sub]; congr 1 <;> split_ifs <;> simp
 
-/-- A linear map vanishing on `degenerateWords R A e` evaluates on the bar differential of a pure
-word with strict unit at `j` by the initial/final boundary formula. -/
+/-- A linear map vanishing on {lean}`degenerateWords R A e` evaluates on the bar differential of a
+pure word with strict unit at {lean}`j` by the initial/final boundary formula. -/
 theorem apply_barDifferential_of_tprod_of_ker (h : 𝒜.StrictUnit e)
     {F : ReducedTensorWords R A →ₗ[R] M} (hFe : degenerateWords R A e ≤ LinearMap.ker F) {n : ℕ}
     (x : Fin (n + 1) → A) (j : Fin (n + 1)) (hj : x j = e) :
@@ -222,7 +232,7 @@ theorem apply_barDifferential_of_tprod_of_ker (h : 𝒜.StrictUnit e)
     (fun m _ y hy ↦ LinearMap.mem_ker.mp (hFe (of_tprod_mem_degenerateWords m y hy))) x j hj
 
 /-- Prepending two letters to a nonempty tensor word produces a word of length at least three, so
-`𝒜.taylor` kills it whenever either prepended letter is the strict unit or the tail is
+{lean}`𝒜.taylor` kills it whenever either prepended letter is the strict unit or the tail is
 degenerate. -/
 theorem taylor_prepend_prepend_eq_zero (h : 𝒜.StrictUnit e) (a b : A) (w : ReducedTensorWords R A)
     (habw : a = e ∨ b = e ∨ w ∈ degenerateWords R A e) :
@@ -332,9 +342,11 @@ private theorem taylor_coalgHom_of_tprod {n : ℕ} (x : Fin (n + 1) → A) (j : 
 
 end Helpers
 
-/-- For any degree-zero Taylor map `t : Tᶜ(sA) →ₗ[R] B` sending the source strict unit `e` to the
-target strict unit `e'` and vanishing on higher `e`-degenerate pure words, the `A∞` morphism defect
-`ℬ.taylor ∘ₗ coalgHom R t - t ∘ₗ 𝒜.barDifferential` vanishes on all `e`-degenerate words. -/
+/-- For any degree-zero $`R`-linear Taylor map $`t \colon T^c(sA) \to B` sending the source strict
+unit {lean}`e` to the target strict unit {lean}`e'` and vanishing on higher {lean}`e`-degenerate
+pure words, the $`A_\infty` morphism defect
+{lean}`ℬ.taylor ∘ₗ coalgHom R t - t ∘ₗ 𝒜.barDifferential` vanishes on all {lean}`e`-degenerate
+words. -/
 theorem degenerateWords_le_ker_taylor_coalgHom_sub_barDifferential
     (hA : 𝒜.StrictUnit e) (hB : ℬ.StrictUnit e') (t : ReducedTensorWords R A →ₗ[R] B)
     (ht_hom : LinearMap.IsHomogeneous t (gradedPiece (𝒜.grading.shift 1))

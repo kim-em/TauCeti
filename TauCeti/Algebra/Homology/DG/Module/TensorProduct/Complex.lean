@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Homology.DG.Module.TensorProduct.Differential
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Basic
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.LinearAlgebra.LinearMap.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cochain complex of a balanced tensor product of DG modules
@@ -16,21 +19,21 @@ public import TauCeti.LinearAlgebra.LinearMap.Comp
 The balanced tensor differential raises total degree by one. Together with its square-zero
 law, this equips the tensor product of a right and a left DG module with an ordinary cochain
 complex. Its homogeneous pure tensors have differential
-`d(m ⊗ n) = dM(m) ⊗ n + (-1)^|m| m ⊗ dN(n)`.
+$`d(m \otimes n) = d_M(m) \otimes n + (-1)^{|m|} m \otimes d_N(n)`.
 
 The construction combines the quotient grading with the existing balanced differential and
-`gradedCochainComplex`. It is underived and requires no flatness assumption.
+{name}`TauCeti.gradedCochainComplex`. It is underived and requires no flatness assumption.
 
 Equivariant degree-zero chain maps in the two factors induce a chain map of balanced tensor
-complexes (`TauCeti.BalancedTensorProduct.cochainComplexMap`), sending `m ⊗ n` to `f(m) ⊗ g(n)`;
-there is no Koszul sign because both maps have degree zero. The maps are supplied as ground-ring
-linear maps with equivariance, degree, and differential compatibility proofs, so the
-construction applies to module and bimodule morphisms alike. Identity and composition agree with
-the corresponding operations on cochain complexes.
+complexes ({forward}`TauCeti.BalancedTensorProduct.cochainComplexMap`), sending $`m \otimes n` to
+$`f(m) \otimes g(n)`; there is no Koszul sign because both maps have degree zero. The maps are
+supplied as ground-ring linear maps with equivariance, degree, and differential compatibility
+proofs, so the construction applies to module and bimodule morphisms alike. Identity and composition
+agree with the corresponding operations on cochain complexes.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -102,7 +105,7 @@ noncomputable def cochainComplex (hM : IsDGRightModule hA ℳ dM)
     (differential hM hN) (isHomogeneous_differential hM hN)
     (fun _ x ↦ differential_sq_zero hM hN x)
 
-/-- The degree-`p` term is the degree-`p` part of the balanced tensor product. -/
+/-- The degree-{lean}`p` term is the degree-{lean}`p` part of the balanced tensor product. -/
 @[simp]
 theorem cochainComplex_X (hM : IsDGRightModule hA ℳ dM)
     (hN : IsDGLeftModule hA 𝒩 dN) (p : ℤ) :
@@ -111,7 +114,7 @@ theorem cochainComplex_X (hM : IsDGRightModule hA ℳ dM)
         (InternalGrading.ofDecomposition 𝒩)).piece p) := by
   rw [cochainComplex, gradedCochainComplex_X]
 
-/-- The degree-`p` differential is the restriction of the balanced tensor differential,
+/-- The degree-{lean}`p` differential is the restriction of the balanced tensor differential,
 transported along the canonical identifications of the complex terms. -/
 @[simp]
 theorem cochainComplex_d (hM : IsDGRightModule hA ℳ dM)
@@ -169,7 +172,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   (hM' : IsDGRightModule hA ℳ' dM') (hN' : IsDGLeftModule hA 𝒩' dN')
 
 /-- Equivariant degree-zero chain maps induce a map of ordinary balanced tensor complexes,
-sending `m ⊗ n` to `f m ⊗ g n`. -/
+sending $`m \otimes n` to $`f m \otimes g n`. -/
 noncomputable def cochainComplexMap (f : M →ₗ[R] M') (g : N →ₗ[R] N')
     (hf : ∀ (a : A) m, f (op a • m) = op a • f m) (hg : ∀ (a : A) n, g (a • n) = a • g n)
     (hf₀ : LinearMap.IsHomogeneous f ℳ ℳ' 0) (hg₀ : LinearMap.IsHomogeneous g 𝒩 𝒩' 0)

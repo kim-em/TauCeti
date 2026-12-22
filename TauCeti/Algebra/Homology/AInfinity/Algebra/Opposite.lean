@@ -12,63 +12,69 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The opposite of an `A∞` algebra
+# The opposite of an $`A_\infty` algebra
 
-The opposite of an `A∞` algebra on a graded module `A` is the `A∞` algebra on the same graded
-module whose operations read their inputs in the reverse order.  On homogeneous inputs
+The opposite of an $`A_\infty` algebra on a graded module $`A` is the $`A_\infty` algebra on the
+same graded module whose operations read their inputs in the reverse order. On homogeneous inputs
 
-`mₙᵒᵖ(x₀, …, xₙ₋₁) = (-1) ^ (∑_{i < j} |xᵢ| |xⱼ| + (n - 1).choose 2) • mₙ(xₙ₋₁, …, x₀)`.
+$`m_n^{\mathrm{op}}(x_0, \dots, x_{n-1}) = (-1)^{\sum_{i < j} |x_i| |x_j| + \binom{n - 1}{2}} \cdot m_n(x_{n-1}, \dots, x_0)`.
 
-The first part of the exponent is the Koszul sign of reversing the order of homogeneous inputs.
-The second depends only on the arity: it vanishes in arities one and two, so `m₁ᵒᵖ = m₁` and
-`m₂ᵒᵖ(x, y) = (-1) ^ (|x| |y|) • m₂(y, x)` is the Koszul-signed opposite product, and it is what
-makes the Stasheff identities hold in higher arity.  Indeed the `(p, s, t)` term of the opposite
-identity of arity `n` is the `(t, s, p)` term of the original identity on the reversed inputs, up
-to the opposite sign of the whole word (`AInfinity.opExp_replaceDeg`).
+The first part of the exponent is the Koszul sign of reversing the order of homogeneous inputs. The
+second depends only on the arity: it vanishes in arities one and two, so $`m_1^{\mathrm{op}} = m_1`
+and $`m_2^{\mathrm{op}}(x, y) = (-1)^{|x| |y|} \cdot m_2(y, x)` is the Koszul-signed opposite
+product, and it is what makes the Stasheff identities hold in higher arity. Indeed the $`(p, s, t)`
+term of the opposite identity of arity $`n` is the $`(t, s, p)` term of the original identity on the
+reversed inputs, up to the opposite sign of the whole word
+({forward (full := TauCeti.AInfinity.opExp_replaceDeg)}`AInfinity.opExp_replaceDeg`).
 
 Opposites let left modules be treated as right modules over the opposite algebra, as
-`TauCeti.IsDGLeftModule.gradedOppositeRight` does for DG modules.  The construction extends the
-Koszul-signed graded opposite `TauCeti.GradedOpposite` of a DG algebra: the opposite of the `A∞`
-algebra of a DG algebra is the `A∞` algebra of its graded opposite, through a bijective strict
-morphism.
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Opposite")}`TauCeti.IsDGLeftModule.gradedOppositeRight`
+does for DG modules. The construction extends the Koszul-signed graded opposite
+{name}`TauCeti.GradedOpposite` of a DG algebra: the opposite of the $`A_\infty` algebra of a DG
+algebra is the $`A_\infty` algebra of its graded opposite, through a bijective strict morphism.
 
 ## Main definitions
 
-* `TauCeti.AInfinity.opExp`: the exponent of the sign of the opposite operations.
-* `TauCeti.AInfinity.opOperation`: the opposite operations of a family of operations on a graded
-  module, which need not satisfy any Stasheff identity.
-* `TauCeti.AInfinityAlgebra.op`: the opposite of an `A∞` algebra.
-* `TauCeti.IsDGAlgebra.gradedOppositeStrictHom`: the strict morphism from the opposite of the `A∞`
-  algebra of a DG algebra to the `A∞` algebra of its graded opposite.
+* {forward}`TauCeti.AInfinity.opExp`: the exponent of the sign of the opposite operations.
+* {forward}`TauCeti.AInfinity.opOperation`: the opposite operations of a family of operations on a
+  graded module, which need not satisfy any Stasheff identity.
+* {forward}`TauCeti.AInfinityAlgebra.op`: the opposite of an $`A_\infty` algebra.
+* {forward}`TauCeti.IsDGAlgebra.gradedOppositeStrictHom`: the strict morphism from the opposite of
+  the $`A_\infty` algebra of a DG algebra to the $`A_\infty` algebra of its graded opposite.
 
 ## Main results
 
-* `TauCeti.AInfinity.opExp_replaceDeg`: the sign identity turning the original Stasheff identities
-  into the opposite ones, and `TauCeti.AInfinity.opExp_replaceDeg_zero`: its analogue for
-  inserting an element of degree two, as in the curvature terms of curved Stasheff identities.
-* `TauCeti.AInfinity.stasheffSum_opOperation`: the Stasheff sums of the opposite operations are,
-  up to sign, those of the original operations on the reversed word.
-* `TauCeti.AInfinity.opOperation_opOperation`, `TauCeti.AInfinity.opOperation_one` and
-  `TauCeti.AInfinity.opOperation_two_apply`: the opposite operations of any family are involutive,
-  unchanged in arity one and Koszul-signed reversed in arity two.
-* `TauCeti.AInfinityAlgebra.op_m_apply`: the opposite operations on homogeneous inputs.
-* `TauCeti.AInfinityAlgebra.op_op`: passing to the opposite is an involution.
-* `TauCeti.AInfinityAlgebra.op_m_one` and `TauCeti.AInfinityAlgebra.op_m_two_apply`: the unary
-  operation is unchanged and the binary operation is the Koszul-signed reversed product.
-* `TauCeti.AInfinityAlgebra.StrictUnit.op`: a strict unit is a strict unit of the opposite.
-* `TauCeti.AInfinityAlgebra.op_m_eq_zero_iff`: an opposite operation vanishes exactly when the
-  original one does, so opposites of DG-type `A∞` algebras are again of DG type.
-* `TauCeti.IsDGAlgebra.gradedOppositeStrictHom_bijective`: the comparison with the graded opposite
-  of a DG algebra is bijective.
+* {forward}`TauCeti.AInfinity.opExp_replaceDeg`: the sign identity turning the original Stasheff
+  identities into the opposite ones, and {forward}`TauCeti.AInfinity.opExp_replaceDeg_zero`: its
+  analogue for inserting an element of degree two, as in the curvature terms of curved Stasheff
+  identities.
+* {forward}`TauCeti.AInfinity.stasheffSum_opOperation`: the Stasheff sums of the opposite operations
+  are, up to sign, those of the original operations on the reversed word.
+* {forward}`TauCeti.AInfinity.opOperation_opOperation`, {forward}`TauCeti.AInfinity.opOperation_one`
+  and {forward}`TauCeti.AInfinity.opOperation_two_apply`: the opposite operations of any family are
+  involutive, unchanged in arity one and Koszul-signed reversed in arity two.
+* {forward}`TauCeti.AInfinityAlgebra.op_m_apply`: the opposite operations on homogeneous inputs.
+* {forward}`TauCeti.AInfinityAlgebra.op_op`: passing to the opposite is an involution.
+* {forward}`TauCeti.AInfinityAlgebra.op_m_one` and
+  {forward}`TauCeti.AInfinityAlgebra.op_m_two_apply`: the unary operation is unchanged and the
+  binary operation is the Koszul-signed reversed product.
+* {forward}`TauCeti.AInfinityAlgebra.StrictUnit.op`: a strict unit is a strict unit of the opposite.
+* {forward}`TauCeti.AInfinityAlgebra.op_m_eq_zero_iff`: an opposite operation vanishes exactly when
+  the original one does, so opposites of DG-type $`A_\infty` algebras are again of DG type.
+* {forward}`TauCeti.IsDGAlgebra.gradedOppositeStrictHom_bijective`: the comparison with the graded
+  opposite of a DG algebra is bijective.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2,
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2,
   for the Koszul sign convention.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the operations of
-  degree `2 - n` and the Stasheff identities.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the operations of
+  degree $`2 - n` and the Stasheff identities.
 -/
 
 public section
@@ -82,9 +88,9 @@ namespace TauCeti
 
 namespace AInfinity
 
-/-- The exponent of the sign of the opposite operation of arity `k` on inputs of degrees `d`:
-the Koszul exponent `∑_{i < j < k} d i * d j` of reversing the order of the inputs, plus the
-arity correction `(k - 1).choose 2`. -/
+/-- The exponent of the sign of the opposite operation of arity {lean}`k` on inputs of degrees
+{lean}`d`: the Koszul exponent $`\sum_{i < j < k} d(i) \cdot d(j)` of reversing the order of the
+inputs, plus the arity correction {lean}`(k - 1).choose 2`. -/
 def opExp (k : ℕ) (d : ℕ → ℤ) : ℤ :=
   (∑ j ∈ Finset.range k, ∑ i ∈ Finset.range j, d i * d j) + ((k - 1).choose 2 : ℕ)
 
@@ -110,12 +116,13 @@ theorem opExp_zero (d : ℕ → ℤ) : opExp 0 d = 0 := by
 theorem opExp_one (d : ℕ → ℤ) : opExp 1 d = 0 := by
   simp [opExp_def]
 
-/-- In arity two the opposite sign is the Koszul sign `(-1) ^ (d 0 * d 1)` of the transposition. -/
+/-- In arity two the opposite sign is the Koszul sign $`(-1)^{d(0) \cdot d(1)}` of the
+transposition. -/
 @[simp]
 theorem opExp_two (d : ℕ → ℤ) : opExp 2 d = d 0 * d 1 := by
   simp [opExp_def, Finset.sum_range_succ]
 
-/-- The opposite sign only reads the first `k` degrees. -/
+/-- The opposite sign only reads the first {lean}`k` degrees. -/
 theorem opExp_congr {k : ℕ} {d e : ℕ → ℤ} (h : ∀ i < k, d i = e i) :
     opExp k d = opExp k e := by
   rw [opExp_def, opExp_def]
@@ -131,8 +138,8 @@ theorem opExp_reverse (k : ℕ) (d : ℕ → ℤ) : opExp k (fun i ↦ d (k - 1 
   rw [two_mul_opExp, two_mul_opExp, Finset.sum_range_reflect d k,
     Finset.sum_range_reflect (fun i ↦ d i ^ 2) k]
 
-/-- Sums of a function of the degrees after a block of length `s` at position `p` has been
-collapsed, split into the prefix, the degree of the collapsed block, and the suffix. -/
+/-- Sums of a function of the degrees after a block of length {lean}`s` at position {lean}`p` has
+been collapsed, split into the prefix, the degree of the collapsed block, and the suffix. -/
 private theorem sum_range_replaceDeg (f : ℤ → ℤ) (d : ℕ → ℤ) (p s t : ℕ) :
     ∑ i ∈ Finset.range (p + 1 + t), f (replaceDeg d p s i) =
       ∑ i ∈ Finset.range p, f (d i) + f (blockDeg d p s) +
@@ -146,12 +153,12 @@ private theorem sum_range_replaceDeg (f : ℤ → ℤ) (d : ℕ → ℤ) (p s t 
     congr 2
     omega
 
-/-- **The sign identity behind the opposite Stasheff identities.**  Collapsing the block of
-length `s` at position `p` of an arity `p + s + t` word and passing to the opposite operations
-reverses the decomposition to `t + s + p`.  The two exponents collected on the two sides of
-this comparison -- the Stasheff coefficients `p + s * t` and `t + s * p`, the Koszul
-coefficients of the inner operation crossing the prefix of length `p`, respectively of the
-reversed prefix of length `t`, and the two opposite signs of the outer and inner operations --
+/-- *The sign identity behind the opposite Stasheff identities.* Collapsing the block of length
+{lean}`s` at position {lean}`p` of an arity $`p + s + t` word and passing to the opposite operations
+reverses the decomposition to $`t + s + p`. The two exponents collected on the two sides of this
+comparison -- the Stasheff coefficients $`p + s \cdot t` and $`t + s \cdot p`, the Koszul
+coefficients of the inner operation crossing the prefix of length {lean}`p`, respectively of the
+reversed prefix of length {lean}`t`, and the two opposite signs of the outer and inner operations --
 differ by the opposite sign of the whole word, up to an explicit even number. -/
 theorem opExp_replaceDeg (d : ℕ → ℤ) (p s t : ℕ) (hs : 1 ≤ s) :
     opExp (p + 1 + t) (replaceDeg d p s) + opExp s (fun j ↦ d (p + j)) +
@@ -196,12 +203,13 @@ theorem opExp_replaceDeg (d : ℕ → ℤ) (p s t : ℕ) (hs : 1 ≤ s) :
   push_cast at h₁ h₂ h₃ ⊢
   linear_combination h₁ + h₂ - h₃
 
-/-- **The opposite sign after inserting an element of degree two.** Inserting an element of degree
-two at a position `p ≤ n` of a word of positive arity `n` raises the opposite sign by
-`2 * (d 0 + ⋯ + d (n - 1)) + (n - 1)`, independently of the position. This is the sign identity
-for the terms of inner arity zero of the curved Stasheff identities, where the curvature is
-inserted. Compared with `AInfinity.opExp_replaceDeg` for the terms of positive inner arity, it
-leaves one extra sign, which the curvature `-m₀` of an opposite curved `A∞` algebra absorbs. -/
+/-- *The opposite sign after inserting an element of degree two.* Inserting an element of degree two
+at a position $`p \le n` of a word of positive arity {lean}`n` raises the opposite sign by
+$`2(d(0) + \dots + d(n - 1)) + (n - 1)`, independently of the position. This is the sign
+identity for the terms of inner arity zero of the curved Stasheff identities, where the curvature is
+inserted. Compared with {name}`AInfinity.opExp_replaceDeg` for the terms of positive inner arity, it
+leaves one extra sign, which the curvature $`-m_0` of an opposite curved $`A_\infty` algebra
+absorbs. -/
 theorem opExp_replaceDeg_zero (d : ℕ → ℤ) {n p : ℕ} (hn : 0 < n) (hp : p ≤ n) :
     opExp (n + 1) (replaceDeg d p 0) =
       opExp n d + 2 * ∑ i ∈ Finset.range n, d i + ((n : ℤ) - 1) := by
@@ -234,9 +242,9 @@ section Operations
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   (G : InternalGrading R A ℤ) (m : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) A)
 
-/-- The **opposite operations** of a family of operations `m` on a graded module, assembled from
-their values on homogeneous pieces: on inputs of degrees `d` the arity-`n` operation is
-`(-1) ^ opExp n d` times `m n` on the reversed inputs. -/
+/-- The *opposite operations* of a family of operations {lean}`m` on a graded module, assembled from
+their values on homogeneous pieces: on inputs of degrees $`d` the arity-{lean}`n` operation is
+$`(-1)^{\operatorname{opExp}(n, d)}` times {lean}`m n` on the reversed inputs. -/
 noncomputable def opOperation (n : ℕ) : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) A :=
   InternalGrading.multilinearFromPieces (fun _ : Fin n ↦ G) fun d ↦
     negOnePowCast R (opExp n fun i ↦ if h : i < n then d ⟨i, h⟩ else 0) •
@@ -278,7 +286,8 @@ theorem opOperation_zero : opOperation G m 0 = m 0 := by
   rw [opOperation_apply (fun _ ↦ 0) x fun i ↦ i.elim0, opExp_zero, negOnePowCast_zero, one_smul]
   exact congrArg (m 0) (funext fun i ↦ i.elim0)
 
-/-- The opposite operation of arity `n` only depends on the original operation of arity `n`. -/
+/-- The opposite operation of arity {lean}`n` only depends on the original operation of arity
+{lean}`n`. -/
 theorem opOperation_congr {m' : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ A) A}
     {n : ℕ} (h : m n = m' n) : opOperation G m n = opOperation G m' n :=
   InternalGrading.multilinearMap_ext_nat G fun d x hx ↦ by
@@ -293,8 +302,9 @@ theorem opOperation_one : opOperation G m 1 = m 1 := by
   funext i
   rw [Subsingleton.elim i.rev i]
 
-/-- **The opposite binary operation** is the Koszul-signed reversed operation
-`m₂ᵒᵖ(x, y) = (-1) ^ (p * q) • m₂(y, x)` for `x` of degree `p` and `y` of degree `q`. -/
+/-- *The opposite binary operation* is the Koszul-signed reversed operation
+$`m_2^{\mathrm{op}}(x, y) = (-1)^{p \cdot q} \cdot m_2(y, x)` for {lean}`x` of degree {lean}`p` and
+{lean}`y` of degree {lean}`q`. -/
 theorem opOperation_two_apply {p q : ℤ} {x y : A} (hx : x ∈ G.piece p) (hy : y ∈ G.piece q) :
     opOperation G m 2 ![x, y] = negOnePowCast R (p * q) • m 2 ![y, x] := by
   rw [opOperation_apply (fun i ↦ if i = 0 then p else q) ![x, y]
@@ -303,7 +313,7 @@ theorem opOperation_two_apply {p q : ℤ} {x y : A} (hx : x ∈ G.piece p) (hy :
   funext i
   fin_cases i <;> rfl
 
-/-- A right unit `e` of degree zero for the original binary operation is a left unit for the
+/-- A right unit {lean}`e` of degree zero for the original binary operation is a left unit for the
 opposite one. -/
 theorem opOperation_two_apply_left_unit {e : A} (he : e ∈ G.piece 0)
     (h : ∀ x, m 2 ![x, e] = x) (x : A) : opOperation G m 2 ![e, x] = x := by
@@ -312,7 +322,7 @@ theorem opOperation_two_apply_left_unit {e : A} (he : e ∈ G.piece 0)
     G.linearMap_ext fun q y hy ↦ by simp [hu, opOperation_two_apply he hy, h]
   simpa [hu] using LinearMap.congr_fun hL x
 
-/-- A left unit `e` of degree zero for the original binary operation is a right unit for the
+/-- A left unit {lean}`e` of degree zero for the original binary operation is a right unit for the
 opposite one. -/
 theorem opOperation_two_apply_right_unit {e : A} (he : e ∈ G.piece 0)
     (h : ∀ x, m 2 ![e, x] = x) (x : A) : opOperation G m 2 ![x, e] = x := by
@@ -321,7 +331,7 @@ theorem opOperation_two_apply_right_unit {e : A} (he : e ∈ G.piece 0)
     G.linearMap_ext fun q y hy ↦ by simp [hu, opOperation_two_apply hy he, h]
   simpa [hu] using LinearMap.congr_fun hL x
 
-/-- **Passing to the opposite operations is an involution.** -/
+/-- *Passing to the opposite operations is an involution.* -/
 @[simp]
 theorem opOperation_opOperation : opOperation G (opOperation G m) = m := by
   funext n
@@ -342,8 +352,8 @@ theorem opOperation_eq_zero_iff {n : ℕ} : opOperation G m n = 0 ↔ m n = 0 :=
   refine ⟨fun h ↦ ?_, key m⟩
   simpa using key (opOperation G m) h
 
-/-- The opposite operation of arity `n` has the degree of the original one, such as `2 - n` for
-the operations of an `A∞` algebra. -/
+/-- The opposite operation of arity {lean}`n` has the degree of the original one, such as $`2 - n`
+for the operations of an $`A_\infty` algebra. -/
 theorem isHomogeneous_opOperation {n : ℕ} {q : ℤ}
     (hm : MultilinearMap.IsHomogeneous (m n) (fun _ ↦ G.piece) G.piece q) :
     MultilinearMap.IsHomogeneous (opOperation G m n) (fun _ ↦ G.piece) G.piece q := by
@@ -356,9 +366,9 @@ theorem isHomogeneous_opOperation {n : ℕ} {q : ℤ}
   simp only [Fin.revPerm_apply] at hrev
   rwa [hrev] at h
 
-/-- The opposite operation of arity `n` vanishes on every tuple containing a homogeneous element
-`e` as soon as the original operation does. This transports the vanishing condition of a strict
-unit to the opposite. -/
+/-- The opposite operation of arity {lean}`n` vanishes on every tuple containing a homogeneous
+element {lean}`e` as soon as the original operation does. This transports the vanishing condition of
+a strict unit to the opposite. -/
 theorem opOperation_eq_zero_of_exists_eq {n : ℕ} {q : ℤ} {e : A} (he : e ∈ G.piece q)
     (hm : ∀ x : Fin n → A, (∃ i, x i = e) → m n x = 0) (x : Fin n → A) (hx : ∃ i, x i = e) :
     opOperation G m n x = 0 := by
@@ -431,9 +441,9 @@ private theorem stasheffTerm_opOperation (d : ℕ → ℤ) (x : ℕ → A) {p s 
       congr 1
       omega
 
-/-- **The Stasheff sums of the opposite operations.** On homogeneous inputs, the arity-`n` Stasheff
-sum of the opposite operations is the opposite sign of the word times the Stasheff sum of the
-original operations on the reversed word. Only the operations of positive arity enter. -/
+/-- *The Stasheff sums of the opposite operations.* On homogeneous inputs, the arity-{lean}`n`
+Stasheff sum of the opposite operations is the opposite sign of the word times the Stasheff sum of
+the original operations on the reversed word. Only the operations of positive arity enter. -/
 theorem stasheffSum_opOperation
     (hm : ∀ k, 0 < k → MultilinearMap.IsHomogeneous (m k) (fun _ ↦ G.piece) G.piece (2 - k))
     (n : ℕ) (d : ℕ → ℤ) (x : ℕ → A) (hx : ∀ i < n, x i ∈ G.piece (d i)) :
@@ -460,12 +470,13 @@ namespace AInfinityAlgebra
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- The **opposite** of an `A∞` algebra: the same graded module, with the operations
+/-- The *opposite* of an $`A_\infty` algebra: the same graded module, with the operations
 
-`m n (x₀, …, xₙ₋₁) = (-1) ^ opExp n d • m n (xₙ₋₁, …, x₀)`
+$`m_n(x_0, \dots, x_{n-1}) = (-1)^{\operatorname{opExp}(n, d)} \cdot m_n(x_{n-1}, \dots, x_0)`
 
-on homogeneous inputs of degrees `d`, where `AInfinity.opExp n d` is the Koszul exponent
-`∑_{i < j} d i * d j` of reversing the inputs plus `(n - 1).choose 2`. -/
+on homogeneous inputs of degrees $`d`, where {forward_lean}`AInfinity.opExp n d` is the Koszul
+exponent $`\sum_{i < j} d(i) \cdot d(j)` of reversing the inputs plus
+{forward_lean}`(n - 1).choose 2`. -/
 noncomputable def op (𝒜 : AInfinityAlgebra R A) : AInfinityAlgebra R A :=
   ofStasheff 𝒜.grading (AInfinity.opOperation 𝒜.grading 𝒜.m)
     (by rw [AInfinity.opOperation_zero, 𝒜.m_zero])
@@ -480,20 +491,20 @@ noncomputable def op (𝒜 : AInfinityAlgebra R A) : AInfinityAlgebra R A :=
 theorem op_grading (𝒜 : AInfinityAlgebra R A) : 𝒜.op.grading = 𝒜.grading := by
   rw [op, ofStasheff_grading]
 
-/-- The operations of the opposite are the opposite operations `AInfinity.opOperation` of the
+/-- The operations of the opposite are the opposite operations {name}`AInfinity.opOperation` of the
 original ones. -/
 theorem op_m (𝒜 : AInfinityAlgebra R A) : 𝒜.op.m = AInfinity.opOperation 𝒜.grading 𝒜.m := by
   rw [op, ofStasheff_m]
 
-/-- **The opposite operations** on homogeneous inputs: the original operation on the reversed
-inputs, with the sign `(-1) ^ opExp n d`. -/
+/-- *The opposite operations* on homogeneous inputs: the original operation on the reversed
+inputs, with the sign $`(-1)^{\operatorname{opExp}(n, d)}`. -/
 theorem op_m_apply (𝒜 : AInfinityAlgebra R A) {n : ℕ} (d : ℕ → ℤ) (x : Fin n → A)
     (hx : ∀ i : Fin n, x i ∈ 𝒜.grading.piece (d i)) :
     𝒜.op.m n x = negOnePowCast R (AInfinity.opExp n d) • 𝒜.m n (fun i ↦ x i.rev) := by
   rw [op_m]
   exact AInfinity.opOperation_apply d x hx
 
-/-- **The opposite is an involution.** -/
+/-- *The opposite is an involution.* -/
 @[simp]
 theorem op_op (𝒜 : AInfinityAlgebra R A) : 𝒜.op.op = 𝒜 :=
   ext (by rw [op_grading, op_grading])
@@ -503,18 +514,18 @@ theorem op_op (𝒜 : AInfinityAlgebra R A) : 𝒜.op.op = 𝒜 :=
 theorem op_involutive : Function.Involutive (op (R := R) (A := A)) :=
   op_op
 
-/-- An `A∞` algebra is determined by its opposite. -/
+/-- An $`A_\infty` algebra is determined by its opposite. -/
 theorem op_injective : Function.Injective (op (R := R) (A := A)) :=
   op_involutive.injective
 
-/-- Two `A∞` algebras have the same opposite exactly when they are equal. -/
+/-- Two $`A_\infty` algebras have the same opposite exactly when they are equal. -/
 @[simp]
 theorem op_inj {𝒜 𝒜' : AInfinityAlgebra R A} : 𝒜.op = 𝒜'.op ↔ 𝒜 = 𝒜' :=
   op_injective.eq_iff
 
-/-- An operation of the opposite vanishes exactly when the corresponding original operation does.
-In particular the opposite of an `A∞` algebra with vanishing higher operations again has vanishing
-higher operations. -/
+/-- An operation of the opposite vanishes exactly when the corresponding original operation does. In
+particular the opposite of an $`A_\infty` algebra with vanishing higher operations again has
+vanishing higher operations. -/
 @[simp]
 theorem op_m_eq_zero_iff (𝒜 : AInfinityAlgebra R A) (n : ℕ) : 𝒜.op.m n = 0 ↔ 𝒜.m n = 0 := by
   rw [op_m, AInfinity.opOperation_eq_zero_iff]
@@ -530,8 +541,9 @@ theorem differential_op (𝒜 : AInfinityAlgebra R A) : 𝒜.op.differential = �
   ext x
   simp
 
-/-- **The binary operation of the opposite** is the Koszul-signed reversed product
-`m₂ᵒᵖ(x, y) = (-1) ^ (p * q) • m₂(y, x)` for `x` of degree `p` and `y` of degree `q`. -/
+/-- *The binary operation of the opposite* is the Koszul-signed reversed product
+$`m_2^{\mathrm{op}}(x, y) = (-1)^{p \cdot q} \cdot m_2(y, x)` for {lean}`x` of degree {lean}`p` and
+{lean}`y` of degree {lean}`q`. -/
 theorem op_m_two_apply (𝒜 : AInfinityAlgebra R A) {p q : ℤ} {x y : A}
     (hx : x ∈ 𝒜.grading.piece p) (hy : y ∈ 𝒜.grading.piece q) :
     𝒜.op.m 2 ![x, y] = negOnePowCast R (p * q) • 𝒜.m 2 ![y, x] := by
@@ -544,7 +556,7 @@ theorem op_mul_apply (𝒜 : AInfinityAlgebra R A) {p q : ℤ} {x y : A}
     𝒜.op.mul x y = negOnePowCast R (p * q) • 𝒜.mul y x := by
   rw [mul_apply, mul_apply, op_m_two_apply 𝒜 hx hy]
 
-/-- A strict unit of an `A∞` algebra is a strict unit of its opposite. -/
+/-- A strict unit of an $`A_\infty` algebra is a strict unit of its opposite. -/
 theorem StrictUnit.op {𝒜 : AInfinityAlgebra R A} {e : A} (h : 𝒜.StrictUnit e) :
     𝒜.op.StrictUnit e where
   degree_zero := by simpa using h.degree_zero
@@ -570,10 +582,11 @@ attribute [-instance] InternalGrading.instDecompositionSubmodulePiece
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {G : InternalGrading R A ℤ} [GradedAlgebra G.piece] {d : A →ₗ[R] A}
 
-/-- **The opposite of the `A∞` algebra of a DG algebra is the `A∞` algebra of its graded
-opposite.**  The passage `GradedOpposite.op` to the Koszul-signed graded opposite is a strict
-morphism from the opposite of the `A∞` algebra of `h` to the `A∞` algebra of
-`h.gradedOpposite`; its underlying map is the linear equivalence `GradedOpposite.opLinearEquiv`. -/
+/-- *The opposite of the $`A_\infty` algebra of a DG algebra is the $`A_\infty` algebra of its
+graded opposite.* The passage {name}`GradedOpposite.op` to the Koszul-signed graded opposite is a
+strict morphism from the opposite of the $`A_\infty` algebra of {lean}`h` to the $`A_\infty` algebra
+of {lean}`h.gradedOpposite`; its underlying map is the linear equivalence
+{name}`GradedOpposite.opLinearEquiv`. -/
 noncomputable def gradedOppositeStrictHom (h : IsDGAlgebra G.piece d) :
     AInfinityStrictHom h.toIsNonUnitalDGAlgebra.toAInfinityAlgebra.op
       h.gradedOpposite.toIsNonUnitalDGAlgebra.toAInfinityAlgebra where
@@ -609,15 +622,15 @@ noncomputable def gradedOppositeStrictHom (h : IsDGAlgebra G.piece d) :
         (IsNonUnitalDGAlgebra.toAInfinityAlgebra_m_add_three _ n)]
       simp
 
-/-- The strict morphism `gradedOppositeStrictHom` is passage to the graded opposite. -/
+/-- The strict morphism {name}`gradedOppositeStrictHom` is passage to the graded opposite. -/
 @[simp]
 theorem gradedOppositeStrictHom_apply (h : IsDGAlgebra G.piece d) (a : A) :
     h.gradedOppositeStrictHom a = GradedOpposite.op G a := by
   rw [gradedOppositeStrictHom, AInfinityStrictHom.coe_mk, LinearEquiv.coe_toLinearMap,
     GradedOpposite.opLinearEquiv_apply]
 
-/-- The strict morphism `gradedOppositeStrictHom` is bijective, so it is an isomorphism of `A∞`
-algebras. -/
+/-- The strict morphism {name}`gradedOppositeStrictHom` is bijective, so it is an isomorphism of
+$`A_\infty` algebras. -/
 theorem gradedOppositeStrictHom_bijective (h : IsDGAlgebra G.piece d) :
     Function.Bijective h.gradedOppositeStrictHom :=
   (GradedOpposite.opLinearEquiv G).bijective

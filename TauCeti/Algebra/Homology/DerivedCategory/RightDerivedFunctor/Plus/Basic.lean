@@ -8,46 +8,52 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import TauCeti.Algebra.Homology.HomologicalComplex.Acyclic
 public import TauCeti.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded below right derived functors from adapted complexes
 
-Let `F : C ⥤ D` be an additive functor between abelian categories, where `C` has enough
-injectives, and let `P` be a class of objects of `C` adapted to `F`:
+Let $`F \colon C \to D` be an additive functor between abelian categories, where $`C` has enough
+injectives, and let $`P` be a class of objects of $`C` adapted to $`F`:
 
-* every injective object lies in `P`, and `P` is closed under isomorphisms;
-* in a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` with `A` and `B` in `P`, also `C` lies in `P`;
-* `F` sends such a short exact sequence to a short exact sequence.
+* every injective object lies in $`P`, and $`P` is closed under isomorphisms;
+* in a short exact sequence
+  $`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0` with $`A` and $`B` in
+  $`P`, also $`C` lies in $`P`;
+* $`F` sends such a short exact sequence to a short exact sequence.
 
-Mathlib's bounded below right derived functor
-`F.rightDerivedFunctorPlus : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D` comes with a natural
-map `F.rightDerivedFunctorPlusUnit : F(K) ⟶ RF(K)` for bounded below complexes `K`, which is an
-isomorphism when the terms of `K` are injective. This file shows that it is an isomorphism as soon
-as the terms of `K` lie in `P` (`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app`):
-a bounded below complex of `F`-acyclic objects computes the derived functor. For instance, flasque
-sheaves form such a class for the global sections functor.
+Mathlib's bounded below right derived functor $`RF \colon D^+(C) \to D^+(D)` comes with a natural
+map {name}`CategoryTheory.Functor.rightDerivedFunctorPlusUnit` of $`F`, with components
+$`F(K) \to RF(K)`, for bounded below complexes $`K`, which is an isomorphism when the terms of $`K`
+are injective. This file shows that it is an isomorphism as soon as the terms of $`K` lie in $`P`
+({forward}`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app`): a bounded below complex
+of $`F`-acyclic objects computes the derived functor. For instance, flasque sheaves form such a
+class for the global sections functor.
 
-The proof embeds `K` by a monomorphism and quasi-isomorphism `K ⟶ L` into a bounded below complex
-of injective objects (Mathlib's
-`CochainComplex.Plus.modelCategoryQuillen.exists_mono_quasiIso_injective`). The cokernel of
-`K ⟶ L` is then an acyclic bounded below complex with terms in `P`, which `F` sends to an acyclic
-complex (`HomologicalComplex.Acyclic.map_of_shortExact_of_isStrictlyGE`), so that `F(K) ⟶ F(L)`
-is a quasi-isomorphism (`CategoryTheory.Functor.quasiIso_map_of_mono_of_isStrictlyGE`).
+The proof embeds $`K` by a monomorphism and quasi-isomorphism $`K \longrightarrow L` into a bounded
+below complex of injective objects (Mathlib's
+{name}`CochainComplex.Plus.modelCategoryQuillen.exists_mono_quasiIso_injective`). The cokernel of
+$`K \longrightarrow L` is then an acyclic bounded below complex with terms in $`P`, which $`F` sends
+to an acyclic complex ({name}`HomologicalComplex.Acyclic.map_of_shortExact_of_isStrictlyGE`), so
+that $`F(K) \longrightarrow F(L)` is a quasi-isomorphism
+({forward}`CategoryTheory.Functor.quasiIso_map_of_mono_of_isStrictlyGE`).
 
 ## Main results
 
-* `CategoryTheory.Functor.quasiIso_map_of_mono_of_isStrictlyGE`: `F` sends a monomorphism and
-  quasi-isomorphism into a bounded below complex, between complexes with terms in `P`, to a
+* {forward}`CategoryTheory.Functor.quasiIso_map_of_mono_of_isStrictlyGE`: $`F` sends a monomorphism
+  and quasi-isomorphism into a bounded below complex, between complexes with terms in $`P`, to a
   quasi-isomorphism.
-* `CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app`: for a bounded below complex `K`
-  with terms in `P`, the map `F(K) ⟶ RF(K)` is an isomorphism in `D⁺(D)`.
+* {forward}`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app`: for a bounded below
+  complex $`K` with terms in $`P`, the map $`F(K) \to RF(K)` is an isomorphism in $`D^+(D)`.
 
 ## References
 
 * The Stacks Project, Derived Categories, Lemma 13.15.6 (tag 05T8) and Lemma 13.16.7
   (tag 015E).
-* M. Kashiwara, P. Schapira, *Categories and Sheaves*, Grundlehren 332, Springer, 2006,
-  Definition 13.3.4 and Corollary 13.3.8, where such classes are called `F`-injective.
+* M. Kashiwara, P. Schapira, _Categories and Sheaves_, Grundlehren 332, Springer, 2006,
+  Definition 13.3.4 and Corollary 13.3.8, where such classes are called $`F`-injective.
 -/
 
 public section
@@ -64,10 +70,10 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Catego
   (hF : ∀ S : ShortComplex C, S.ShortExact → P S.X₁ → P S.X₂ → (S.map F).ShortExact)
 
 include hP hF in
-/-- Let `P` be a class of objects closed under isomorphisms and under cokernels of
-monomorphisms, on whose short exact sequences `F` is exact. Then `F` sends a monomorphism and
-quasi-isomorphism `K ⟶ L` between complexes with terms in `P`, where `L` vanishes below some degree
-`b`, to a quasi-isomorphism. -/
+/-- Let {lean}`P` be a class of objects closed under isomorphisms and under cokernels of
+monomorphisms, on whose short exact sequences {lean}`F` is exact. Then {lean}`F` sends a
+monomorphism and quasi-isomorphism $`K \longrightarrow L` between complexes with terms in {lean}`P`,
+where {lean}`L` vanishes below some degree {lean}`b`, to a quasi-isomorphism. -/
 theorem quasiIso_map_of_mono_of_isStrictlyGE {K L : CochainComplex C ℤ} (f : K ⟶ L) [Mono f]
     [QuasiIso f] (b : ℤ) [L.IsStrictlyGE b] (hK : ∀ n, P (K.X n))
     (hL : ∀ n, P (L.X n)) : QuasiIso ((F.mapHomologicalComplex _).map f) := by
@@ -86,11 +92,11 @@ theorem quasiIso_map_of_mono_of_isStrictlyGE {K L : CochainComplex C ℤ} (f : K
 variable [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
 
 include hP hF in
-/-- **Bounded below complexes in an adapted class compute the right derived functor.** Let `P` be
-a class of objects containing the injective objects, closed under isomorphisms and under cokernels
-of monomorphisms, on whose short exact sequences `F` is exact. For a bounded below complex `K`
-with terms in `P`, the map `F(K) ⟶ RF(K)` in the bounded below derived category of `D` is an
-isomorphism. -/
+/-- *Bounded below complexes in an adapted class compute the right derived functor.* Let {lean}`P`
+be a class of objects containing the injective objects, closed under isomorphisms and under
+cokernels of monomorphisms, on whose short exact sequences {lean}`F` is exact. For a bounded below
+complex {lean}`K` with terms in {lean}`P`, the map $`F(K) \to RF(K)` in the bounded below derived
+category of {lean}`D` is an isomorphism. -/
 theorem isIso_rightDerivedFunctorPlusUnit_app (hinj : ∀ (Y : C), Injective Y → P Y)
     (K : CochainComplex.Plus C) (hK : ∀ n, P (K.obj.X n)) :
     IsIso (F.rightDerivedFunctorPlusUnit.app K) := by

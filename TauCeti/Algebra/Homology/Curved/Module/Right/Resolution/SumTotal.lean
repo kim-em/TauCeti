@@ -11,71 +11,86 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Resolution.Right
 
 import TauCeti.Algebra.Category.ModuleCat.Colimits
 import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct-sum totalizations of right resolutions of curved right modules
 
-Given a right resolution `r` of a curved differential graded right module `M`, a chain of short
-exact sequences `0 ⟶ K_n ⟶ J_n ⟶ K_{n+1} ⟶ 0` with `K_0 ≅ M`, its **direct-sum totalization**
-`Tot^⊕(r)` is carried by the direct sum `⨁ₙ J_n[-n]` with total differential
+Given a right resolution $`r` of a curved differential graded right module $`M`, a chain of short
+exact sequences
+$`0 \longrightarrow K_n \longrightarrow J_n \longrightarrow K_{n+1} \longrightarrow 0` with
+$`K_0 \cong M`, its *direct-sum totalization* $`\operatorname{Tot}^{\oplus}(r)` is carried by the
+direct sum $`\bigoplus_n J_n[-n]` with total differential
 
-`(D x)_n = (-1)^n d_{J_n}(x_n) + δ_{n-1}(x_{n-1})`,
+$`(D x)_n = (-1)^n d_{J_n}(x_n) + \delta_{n-1}(x_{n-1})`,
 
-where `δ_n = π_n ≫ ι_{n+1} : J_n ⟶ J_{n+1}`. It comes with the closed coaugmentation
-`M ⟶ Tot^⊕(r)` given by `ι_0` into the `0`-th summand.
+where $`\delta_n = \pi_n \gg \iota_{n+1} : J_n \longrightarrow J_{n+1}`. It comes with the closed
+coaugmentation $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)` given by $`\iota_0` into the
+$`0`-th summand.
 
-The main theorem is that the mapping cone of `M ⟶ Tot^⊕(r)` is coacyclic. Writing `C` for the
-cone of `K_0 ⟶ Tot^⊕(r)`, the argument is dual to the Milnor-tower argument for product
-totalizations of left resolutions: `C` is the increasing union of its *smart truncations*
-`F_k ⊆ C`, the elements `(x, y)` with `π_k(y_k) = 0` and `y_n = 0` for `n > k`. Each `F_k` is a
-closed curved submodule, the kernel of a closed map out of `C`. The truncation `F_0` is
-isomorphic to `cone(K_0 ⟶ ker π_0)`, and `F_{k+1} / F_k` to `cone(K_{k+1} ⟶ ker π_{k+1})` up to
-shift; both maps are isomorphisms by exactness, so these cones are contractible and every `F_k` is
-coacyclic by induction on `k`. The telescope sequence
-`0 ⟶ ⨁ₖ F_k ⟶ ⨁ₖ F_k ⟶ C ⟶ 0`, whose first map sends `x ∈ F_k` to `x` minus its image in
-`F_{k+1}`, is short exact in the closed abelian category: on underlying modules it is, after
-reindexing, the telescope sequence of the sequential colimit `F_0 ⊆ F_1 ⊆ ⋯ ⊆ C`
-(`ModuleCat.shortExact_telescopeShortComplex`). So `C` is coacyclic by closure of `coacyclic`
-under coproducts and cokernels of monomorphisms.
+The main theorem is that the mapping cone of $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)` is
+coacyclic. Writing $`C` for the cone of $`K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r)`, the
+argument is dual to the Milnor-tower argument for product totalizations of left resolutions: $`C` is
+the increasing union of its _smart truncations_ $`F_k \subseteq C`, the elements $`(x, y)` with
+$`\pi_k(y_k) = 0` and $`y_n = 0` for $`n > k`. Each $`F_k` is a closed curved submodule, the kernel
+of a closed map out of $`C`. The truncation $`F_0` is isomorphic to
+$`\operatorname{cone}(K_0 \longrightarrow \ker \pi_0)`, and $`F_{k+1} / F_k` to
+$`\operatorname{cone}(K_{k+1} \longrightarrow \ker \pi_{k+1})` up to shift; both maps are
+isomorphisms by exactness, so these cones are contractible and every $`F_k` is coacyclic by
+induction on $`k`. The telescope sequence
+$`0 \longrightarrow \bigoplus_k F_k \longrightarrow \bigoplus_k F_k \longrightarrow C \longrightarrow 0`,
+whose first map sends $`x \in F_k` to $`x` minus its image in $`F_{k+1}`, is short exact in the
+closed abelian category: on underlying modules it is, after reindexing, the telescope sequence of
+the sequential colimit $`F_0 \subseteq F_1 \subseteq \cdots \subseteq C`
+({name}`ModuleCat.shortExact_telescopeShortComplex`). So $`C` is coacyclic by closure of
+{forward_lean (ns := TauCeti.CurvedDGRightModuleCat.RightResolution)}`coacyclic` under coproducts
+and cokernels of monomorphisms.
 
-Combined with a graded-injective right resolution (`RightResolution.ofGradedInjective`), this
-replaces an arbitrary curved module, up to a coacyclic cone, by a direct sum of shifted
+Combined with a graded-injective right resolution
+({name (full := TauCeti.CurvedDGRightModuleCat.RightResolution.ofGradedInjective)}`RightResolution.ofGradedInjective`),
+this replaces an arbitrary curved module, up to a coacyclic cone, by a direct sum of shifted
 graded-injective curved modules: the first step of Positselski's graded-injective model of the
 coderived category.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotal`: the direct-sum totalization
-  `Tot^⊕(r)` of a right resolution `r`.
-* `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalLof` and
-  `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalComponent`: the inclusion of the
-  `n`-th summand `J_n` and the `n`-th component `Tot^⊕(r) →ₗ[Aᵐᵒᵖ] J_n`.
-* `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalToGradedIso` and
-  `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalToSigmaIso`: the identifications of
-  `toGradedModuleCat r.sumTotal` with the degreewise graded direct sum `⨁ₙ J_n[-n]` and with the
-  categorical coproduct `∐ (fun n ↦ toGradedModuleCat (J_n[-n]))`.
-* `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalCoaug`: the closed coaugmentation
-  `M ⟶ Tot^⊕(r)`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotal`: the direct-sum totalization
+  $`\operatorname{Tot}^{\oplus}(r)` of a right resolution $`r`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalLof` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalComponent`: the inclusion of the
+  $`n`-th summand $`J_n` and the $`n`-th component , an $`A^{\mathrm{mop}}`-linear map from
+  $`\operatorname{Tot}^{\oplus}(r)` to $`J_n`,.
+* {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalToGradedIso` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalToSigmaIso`: the identifications
+  of $`\operatorname{toGradedModuleCat}(\operatorname{Tot}^{\oplus}(r))` with the degreewise graded
+  direct sum $`\bigoplus_n J_n[-n]` and with the categorical coproduct
+  $`\coprod_n \operatorname{toGradedModuleCat}(J_n[-n])`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotalCoaug`: the closed coaugmentation
+  $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)`.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.RightResolution.mem_sumTotal_grading_iff` and
-  `TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotal_differential_sumTotalLof`: the grading
-  and the differential of `Tot^⊕(r)`.
-* `TauCeti.CurvedDGRightModuleCat.RightResolution.coacyclic_cone_sumTotalCoaug`: the mapping
-  cone of the coaugmentation `M ⟶ Tot^⊕(r)` of any right resolution is coacyclic.
+* {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.mem_sumTotal_grading_iff` and
+  {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.sumTotal_differential_sumTotalLof`: the
+  grading and the differential of $`\operatorname{Tot}^{\oplus}(r)`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.RightResolution.coacyclic_cone_sumTotalCoaug`: the
+  mapping cone of the coaugmentation $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)` of any
+  right resolution is coacyclic.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Chapter 3.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.9, Theorem 7.9(a).
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. **12** (1962), 337–341, for the
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Chapter 3.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.9, Theorem 7.9(a).
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. *12* (1962), 337–341, for the
   telescope sequence; its version for sequential colimits of modules,
-  `ModuleCat.shortExact_telescopeShortComplex`, is applied here.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Module.Right.Resolution.ProdTotal`:
-  the product totalization of left resolutions, dual to this file.
+  {name}`ModuleCat.shortExact_telescopeShortComplex`, is applied here.
+* The Tau Ceti contributors,
+  {module -checked}`TauCeti.Algebra.Homology.Curved.Module.Right.Resolution.ProdTotal`: the product
+  totalization of left resolutions, dual to this file.
 -/
 
 public section
@@ -107,13 +122,13 @@ private theorem negOnePow_neg_succ (k : ℕ) :
 private theorem add_one_add_neg_succ (p : ℤ) (k : ℕ) : p + 1 + -((k + 1 : ℕ) : ℤ) = p - k := by
   push_cast; ring
 
-/-- The direct sum `⨁ₙ J_n[-n]` with the summandwise differential, the underlying object of the
-direct-sum totalization before adding the horizontal differential. -/
+/-- The direct sum $`\bigoplus_n J_n[-n]` with the summandwise differential, the underlying object
+of the direct-sum totalization before adding the horizontal differential. -/
 private noncomputable abbrev sumTotalSum : CurvedDGRightModuleCat.{u, u, u} h :=
   directSum fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (-(n.down : ℤ))
 
-/-- The horizontal component `H (x_n) = δ_n(x_n) ∈ J_{n+1}` of the total differential on the
-direct sum `⨁ₙ J_n[-n]`. -/
+/-- The horizontal component $`H (x_n) = \delta_n(x_n) \in J_{n+1}` of the total differential on the
+direct sum $`\bigoplus_n J_n[-n]`. -/
 private noncomputable def sumTotalHorizontal : r.sumTotalSum →ₗ[Aᵐᵒᵖ] r.sumTotalSum :=
   toModule Aᵐᵒᵖ (ULift.{u} ℕ) _ fun n ↦
     (lof Aᵐᵒᵖ (ULift.{u} ℕ) (fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (-(n.down : ℤ)))
@@ -186,8 +201,9 @@ private theorem sumTotal_sq_eq (y : r.sumTotalSum) :
   rw [add_assoc, add_comm (r.sumTotalHorizontal (B.differential y)), hcross, add_zero]
   exact hsq
 
-/-- The **direct-sum totalization** `Tot^⊕(r)` of a right resolution `r`: carried by the direct
-sum `⨁ₙ J_n[-n]`, with differential `(D x)_n = (-1)^n d_{J_n}(x_n) + δ_{n-1}(x_{n-1})`. -/
+/-- The *direct-sum totalization* $`\operatorname{Tot}^{\oplus}(r)` of a right resolution {lean}`r`:
+carried by the direct sum $`\bigoplus_n J_n[-n]`, with differential
+$`(D x)_n = (-1)^n d_{J_n}(x_n) + \delta_{n-1}(x_{n-1})`. -/
 noncomputable def sumTotal : CurvedDGRightModuleCat.{u, u, u} h := by
   let B := r.sumTotalSum
   letI : DirectSum.Decomposition B.grading := B.decomposition
@@ -225,12 +241,14 @@ private theorem sumTotalEquiv_differential (y : r.sumTotal) :
         r.sumTotalHorizontal (r.sumTotalEquiv y) :=
   rfl
 
-/-- The inclusion `J_n →ₗ[Aᵐᵒᵖ] Tot^⊕(r)` of the `n`-th summand of the direct-sum totalization. -/
+/-- The inclusion , an $`A^{\mathrm{mop}}`-linear map from $`J_n` to
+$`\operatorname{Tot}^{\oplus}(r)`, of the {lean}`n`-th summand of the direct-sum totalization. -/
 noncomputable def sumTotalLof (n : ℕ) : r.term n →ₗ[Aᵐᵒᵖ] r.sumTotal :=
   r.sumTotalEquiv.symm.toLinearMap.comp
     (lof Aᵐᵒᵖ (ULift.{u} ℕ) (fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (-(n.down : ℤ))) ⟨n⟩)
 
-/-- The `n`-th component `Tot^⊕(r) →ₗ[Aᵐᵒᵖ] J_n` of the direct-sum totalization. -/
+/-- The {lean}`n`-th component , an $`A^{\mathrm{mop}}`-linear map from
+$`\operatorname{Tot}^{\oplus}(r)` to $`J_n`, of the direct-sum totalization. -/
 noncomputable def sumTotalComponent (n : ℕ) : r.sumTotal →ₗ[Aᵐᵒᵖ] r.term n :=
   (component Aᵐᵒᵖ (ULift.{u} ℕ) (fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (-(n.down : ℤ)))
     ⟨n⟩).comp r.sumTotalEquiv.toLinearMap
@@ -246,27 +264,27 @@ private theorem sumTotalComponent_eq (n : ℕ) (y : r.sumTotal) :
         ⟨n⟩ (r.sumTotalEquiv y) :=
   rfl
 
-/-- The `n`-th component of the `n`-th summand inclusion is the identity. -/
+/-- The {lean}`n`-th component of the {lean}`n`-th summand inclusion is the identity. -/
 @[simp]
 theorem sumTotalComponent_sumTotalLof_self (n : ℕ) (x : r.term n) :
     r.sumTotalComponent n (r.sumTotalLof n x) = x := by
   rw [sumTotalComponent_eq, sumTotalLof_eq, component.lof_self]
 
-/-- The `m`-th component of the `n`-th summand inclusion vanishes for `m ≠ n`. -/
+/-- The {lean}`m`-th component of the {lean}`n`-th summand inclusion vanishes for $`m \ne n`. -/
 theorem sumTotalComponent_sumTotalLof_of_ne {m n : ℕ} (hmn : m ≠ n) (x : r.term n) :
     r.sumTotalComponent m (r.sumTotalLof n x) = 0 := by
   have hnm : (⟨n⟩ : ULift.{u} ℕ) ≠ ⟨m⟩ := by simpa [ULift.ext_iff] using hmn.symm
   rw [sumTotalComponent_eq, sumTotalLof_eq, component.of]
   simp only [hnm, ↓reduceDIte]
 
-/-- Elements of `r.sumTotal` are determined by their components. -/
+/-- Elements of {lean}`r.sumTotal` are determined by their components. -/
 theorem sumTotal_ext {x y : r.sumTotal}
     (hxy : ∀ n : ℕ, r.sumTotalComponent n x = r.sumTotalComponent n y) : x = y := by
   apply r.sumTotalEquiv.injective
   exact ext_component Aᵐᵒᵖ fun ⟨n⟩ ↦ hxy n
 
 /-- Induction principle for the direct-sum totalization: a property of its elements that holds
-for `0`, for each element of each summand and is closed under addition holds everywhere. -/
+for $`0`, for each element of each summand and is closed under addition holds everywhere. -/
 @[elab_as_elim]
 theorem sumTotal_induction {motive : r.sumTotal → Prop} (zero : motive 0)
     (lof : ∀ (n : ℕ) (x : r.term n), motive (r.sumTotalLof n x))
@@ -290,8 +308,8 @@ theorem exists_sumTotalComponent_eq_zero (y : r.sumTotal) :
     exact ⟨max k l, fun n hn ↦ by
       rw [map_add, hk n (le_of_max_le_left hn), hl n (le_of_max_le_right hn), add_zero]⟩
 
-/-- Homogeneity in `r.sumTotal` is checked componentwise: the `n`-th component of an element of
-degree `p` has degree `p - n` in `J_n`. -/
+/-- Homogeneity in {lean}`r.sumTotal` is checked componentwise: the $`n`-th component of an element
+of degree {lean}`p` has degree $`p - n` in $`J_n`. -/
 @[simp]
 theorem mem_sumTotal_grading_iff (p : ℤ) (y : r.sumTotal) :
     y ∈ r.sumTotal.grading p ↔ ∀ n : ℕ, r.sumTotalComponent n y ∈ (r.term n).grading (p - n) := by
@@ -303,7 +321,7 @@ theorem mem_sumTotal_grading_iff (p : ℤ) (y : r.sumTotal) :
   · rw [shift_grading, ← sub_eq_add_neg]
     exact hy n
 
-/-- An element of degree `p - n` in `J_n` has degree `p` in the direct-sum totalization. -/
+/-- An element of degree $`p - n` in $`J_n` has degree {lean}`p` in the direct-sum totalization. -/
 theorem sumTotalLof_mem {p : ℤ} {n : ℕ} {x : r.term n} (hx : x ∈ (r.term n).grading (p - n)) :
     r.sumTotalLof n x ∈ r.sumTotal.grading p := by
   rw [mem_sumTotal_grading_iff]
@@ -314,7 +332,8 @@ theorem sumTotalLof_mem {p : ℤ} {n : ℕ} {x : r.term n} (hx : x ∈ (r.term n
   · rw [r.sumTotalComponent_sumTotalLof_of_ne hmn]
     exact Submodule.zero_mem _
 
-/-- The differential of `r.sumTotal` on the `n`-th summand: `D x = (-1)^n d x + δ_n x`. -/
+/-- The differential of {lean}`r.sumTotal` on the {lean}`n`-th summand:
+$`D x = (-1)^n d x + \delta_n x`. -/
 @[simp]
 theorem sumTotal_differential_sumTotalLof (n : ℕ) (x : r.term n) :
     r.sumTotal.differential (r.sumTotalLof n x) =
@@ -325,7 +344,7 @@ theorem sumTotal_differential_sumTotalLof (n : ℕ) (x : r.term n) :
     r.sumTotalHorizontal_lof, lof_eq_of Aᵐᵒᵖ, directSum_differential_of, shift_differential_apply,
     Int.negOnePow_neg, ← lof_eq_of Aᵐᵒᵖ]
 
-/-- The `0`-th component of the differential of `r.sumTotal`. -/
+/-- The $`0`-th component of the differential of {lean}`r.sumTotal`. -/
 @[simp]
 theorem sumTotalComponent_differential_zero (y : r.sumTotal) :
     r.sumTotalComponent 0 (r.sumTotal.differential y) =
@@ -342,7 +361,7 @@ theorem sumTotalComponent_differential_zero (y : r.sumTotal) :
         r.sumTotalComponent_sumTotalLof_of_ne (Ne.symm hn), map_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
 
-/-- The `(n + 1)`-st component of the differential of `r.sumTotal`. -/
+/-- The $`(n + 1)`-st component of the differential of {lean}`r.sumTotal`. -/
 @[simp]
 theorem sumTotalComponent_differential_succ (n : ℕ) (y : r.sumTotal) :
     r.sumTotalComponent (n + 1) (r.sumTotal.differential y) =
@@ -373,8 +392,8 @@ theorem sumTotalComponent_differential_succ (n : ℕ) (y : r.sumTotal) :
 
 /-! ### The underlying graded module -/
 
-/-- Forgetting the differential of `r.sumTotal` recovers the degreewise graded direct sum
-`⨁ₙ toGradedModuleCat ((r.term n)[-n])`. -/
+/-- Forgetting the differential of {lean}`r.sumTotal` recovers the degreewise graded direct sum
+$`\bigoplus_n \operatorname{toGradedModuleCat}(J_n[-n])`. -/
 noncomputable def sumTotalToGradedIso :
     toGradedModuleCat r.sumTotal ≅
       GradedModuleCat.directSumObj fun n : ULift.{u} ℕ ↦
@@ -390,7 +409,8 @@ noncomputable def sumTotalToGradedIso :
       InternalGrading.directSum_piece, InternalGrading.mem_directSumPiece_iff]
     simp only [toGradedModuleCat_piece]
 
-/-- On elements, each component of `sumTotalToGradedIso.hom` is `sumTotalComponent`. -/
+/-- On elements, each component of {lean}`r.sumTotalToGradedIso.hom` is {name}`sumTotalComponent`.
+-/
 @[simp]
 theorem sumTotalToGradedIso_hom_apply (y : toGradedModuleCat r.sumTotal) (n : ULift.{u} ℕ) :
     r.sumTotalToGradedIso.hom.hom y n = r.sumTotalComponent n.down y := by
@@ -399,7 +419,7 @@ theorem sumTotalToGradedIso_hom_apply (y : toGradedModuleCat r.sumTotal) (n : UL
   exact apply_eq_component (R := Aᵐᵒᵖ)
     (M := fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (-(n.down : ℤ))) _ _
 
-/-- On elements, `sumTotalToGradedIso.inv` has the given components. -/
+/-- On elements, {lean}`r.sumTotalToGradedIso.inv` has the given components. -/
 @[simp]
 theorem sumTotalToGradedIso_inv_apply (n : ℕ)
     (y : GradedModuleCat.directSumObj fun k : ULift.{u} ℕ ↦
@@ -411,8 +431,9 @@ theorem sumTotalToGradedIso_inv_apply (n : ℕ)
   exact (apply_eq_component (R := Aᵐᵒᵖ)
     (M := fun n : ULift.{u} ℕ ↦ (r.term n.down).shift (-(n.down : ℤ))) _ _).symm
 
-/-- The underlying graded right module of `r.sumTotal` is isomorphic to the categorical coproduct
-`∐ (fun n : ULift ℕ ↦ toGradedModuleCat ((r.term n.down)[-n.down]))`. -/
+/-- The underlying graded right module of {lean}`r.sumTotal` is isomorphic to the categorical
+coproduct
+$`\coprod_{n : \operatorname{ULift}(\mathbb{N})} \operatorname{toGradedModuleCat}(J_n[-n])`. -/
 noncomputable def sumTotalToSigmaIso :
     toGradedModuleCat r.sumTotal ≅
       ∐ fun n : ULift.{u} ℕ ↦ toGradedModuleCat ((r.term n.down).shift (-(n.down : ℤ))) :=
@@ -420,8 +441,9 @@ noncomputable def sumTotalToSigmaIso :
     (colimit.isoColimitCocone
       ⟨GradedModuleCat.coproductCofan _, GradedModuleCat.coproductCofanIsColimit _⟩).symm
 
-/-- Composing the `n`-th categorical coproduct injection with `sumTotalToSigmaIso.inv` gives the
-`n`-th degreewise direct-sum injection composed with `sumTotalToGradedIso.inv`. -/
+/-- Composing the {lean}`n`-th categorical coproduct injection with {lean}`r.sumTotalToSigmaIso.inv`
+gives the {lean}`n`-th degreewise direct-sum injection composed with
+{lean}`r.sumTotalToGradedIso.inv`. -/
 @[reassoc (attr := simp)]
 theorem ι_sumTotalToSigmaIso_inv (n : ULift.{u} ℕ) :
     Sigma.ι (fun k : ULift.{u} ℕ ↦
@@ -431,8 +453,8 @@ theorem ι_sumTotalToSigmaIso_inv (n : ULift.{u} ℕ) :
   rw [sumTotalToSigmaIso, Iso.trans_inv, Iso.symm_inv, colimit.isoColimitCocone_ι_hom_assoc]
   simp only [Cofan.inj]
 
-/-- On elements, `sumTotalToSigmaIso.inv` sends the `n`-th categorical coproduct injection to the
-`n`-th summand inclusion `sumTotalLof`. -/
+/-- On elements, {lean}`r.sumTotalToSigmaIso.inv` sends the {lean}`n`-th categorical coproduct
+injection to the {lean}`n`-th summand inclusion {name}`sumTotalLof`. -/
 @[simp]
 theorem sumTotalToSigmaIso_inv_ι_apply (n : ULift.{u} ℕ)
     (x : toGradedModuleCat ((r.term n.down).shift (-(n.down : ℤ)))) :
@@ -448,7 +470,8 @@ theorem sumTotalToSigmaIso_inv_ι_apply (n : ULift.{u} ℕ)
   -- `toGradedModuleCat` views of the carriers of the summands of `sumTotalSum`.
   rfl
 
-/-- The closed coaugmentation `K_0 ⟶ Tot^⊕(r)`, given by `ι_0` into the `0`-th summand. -/
+/-- The closed coaugmentation $`K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r)`, given by
+$`\iota_0` into the $`0`-th summand. -/
 private noncomputable def sumTotalCoaugZero :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.cosyzygy 0) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.sumTotal :=
@@ -464,34 +487,37 @@ private theorem closedHom_sumTotalCoaugZero_apply (x : r.cosyzygy 0) :
     closedHom r.sumTotalCoaugZero x = r.sumTotalLof 0 (closedHom (r.ι 0) x) := by
   rw [sumTotalCoaugZero, closedHom_closedHomOf, LinearMap.comp_apply]
 
-/-- The closed coaugmentation `M ⟶ Tot^⊕(r)` of a right resolution. -/
+/-- The closed coaugmentation $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)` of a right
+resolution. -/
 noncomputable def sumTotalCoaug :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.sumTotal :=
   r.cosyzygyZeroIso.inv ≫ r.sumTotalCoaugZero
 
-/-- On elements, `sumTotalCoaug` applies the coaugmentation `M ⟶ J_0` followed by the inclusion of
-the `0`-th summand. -/
+/-- On elements, {name}`sumTotalCoaug` applies the coaugmentation $`M \longrightarrow J_0` followed
+by the inclusion of the $`0`-th summand. -/
 @[simp]
 theorem closedHom_sumTotalCoaug_apply (x : M) :
     closedHom r.sumTotalCoaug x = r.sumTotalLof 0 (closedHom r.coaug x) := by
   rw [sumTotalCoaug, closedHom_comp, LinearMap.comp_apply, closedHom_sumTotalCoaugZero_apply,
     closedHom_coaug_apply]
 
-/-- The closed coaugmentation `M ⟶ Tot^⊕(r)` is injective on elements. -/
+/-- The closed coaugmentation $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)` is injective on
+elements. -/
 theorem closedHom_sumTotalCoaug_injective : Function.Injective (closedHom r.sumTotalCoaug) := by
   intro x y hxy
   apply r.closedHom_coaug_injective
   simpa only [closedHom_sumTotalCoaug_apply, sumTotalComponent_sumTotalLof_self] using
     congrArg (r.sumTotalComponent 0) hxy
 
-/-- The closed coaugmentation `M ⟶ Tot^⊕(r)` of a right resolution is a monomorphism. -/
+/-- The closed coaugmentation $`M \longrightarrow \operatorname{Tot}^{\oplus}(r)` of a right
+resolution is a monomorphism. -/
 instance mono_sumTotalCoaug : Mono r.sumTotalCoaug :=
   (forgetDifferential (h := h)).mono_of_mono_map ((GradedModuleCat.mono_iff_injective _).2
     (by rw [forgetDifferential_map_hom]; exact r.closedHom_sumTotalCoaug_injective))
 
 
-/-! ### Smart truncations and coacyclicity of `cone sumTotalCoaug` -/
+/-! ### Smart truncations and coacyclicity of {lean}`cone r.sumTotalCoaug` -/
 
 section Telescope
 
@@ -522,12 +548,12 @@ private theorem closedHom_π_sumTotalComponent_differential (k : ℕ) (y : r.sum
     rw [sumTotalComponent_differential_succ, map_add, closedHom_diff_apply, closedHom_π_ι_apply,
       add_zero, map_zsmul_unit, ← differential_closedHom]
 
-/-- The direct sum `⨁ₙ K_{n+1}[-(n+1)]` of the shifted cosyzygies. -/
+/-- The direct sum $`\bigoplus_n K_{n+1}[-(n+1)]` of the shifted cosyzygies. -/
 private noncomputable abbrev cosyzygySum : CurvedDGRightModuleCat.{u, u, u} h :=
   directSum fun n : ULift.{u} ℕ ↦ (r.cosyzygy (n.down + 1)).shift (-((n.down + 1 : ℕ) : ℤ))
 
-/-- The closed map `K_{n+1}[-(n+1)] ⟶ Tot^⊕(r)` given by `ι_{n+1}` into the `(n+1)`-st
-summand. -/
+/-- The closed map $`K_{n+1}[-(n+1)] \longrightarrow \operatorname{Tot}^{\oplus}(r)` given by
+$`\iota_{n+1}` into the $`(n+1)`-st summand. -/
 private noncomputable def cosyzygyToSumTotal (n : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ)
         ((r.cosyzygy (n + 1)).shift (-((n + 1 : ℕ) : ℤ))) ⟶
@@ -542,7 +568,8 @@ private noncomputable def cosyzygyToSumTotal (n : ℕ) :
         r.closedHom_diff_ι_apply, map_zero, add_zero, shift_differential_apply,
         Int.negOnePow_neg, map_zsmul_unit, differential_closedHom])
 
-/-- The closed map `⨁ₙ K_{n+1}[-(n+1)] ⟶ Tot^⊕(r)` assembling the maps `ι_{n+1}`. -/
+/-- The closed map $`\bigoplus_n K_{n+1}[-(n+1)] \longrightarrow \operatorname{Tot}^{\oplus}(r)`
+assembling the maps $`\iota_{n+1}`. -/
 private noncomputable def cosyzygySumToSumTotal :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.cosyzygySum ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.sumTotal :=
@@ -568,8 +595,8 @@ private theorem cosyzygySum_lof_mem {p : ℤ} {k : ℕ} {a : r.cosyzygy (k + 1)}
     (fun n : ULift.{u} ℕ ↦ (r.cosyzygy (n.down + 1)).shift (-((n.down + 1 : ℕ) : ℤ))) ⟨k⟩) ha'
   rwa [closedHom_closedDirectSumι] at hmem
 
-/-- The projection `π_k(x_k)` of the `k`-th component, placed in the `k`-th summand of
-`⨁ₙ K_{n+1}[-(n+1)]`. -/
+/-- The projection $`\pi_k(x_k)` of the {lean}`k`-th component, placed in the {lean}`k`-th summand
+of $`\bigoplus_n K_{n+1}[-(n+1)]`. -/
 private noncomputable def piLin (k : ℕ) : r.sumTotal →ₗ[Aᵐᵒᵖ] r.cosyzygySum :=
   (lof Aᵐᵒᵖ (ULift.{u} ℕ)
       (fun n : ULift.{u} ℕ ↦ (r.cosyzygy (n.down + 1)).shift (-((n.down + 1 : ℕ) : ℤ))) ⟨k⟩).comp
@@ -588,7 +615,7 @@ private theorem piLin_eq_zero_iff (k : ℕ) (y : r.sumTotal) :
     (r.cosyzygy (n.down + 1)).shift (-((n.down + 1 : ℕ) : ℤ))) ⟨k⟩ (hy.trans (map_zero _).symm),
     fun hy ↦ by rw [hy, map_zero]⟩
 
-/-- The truncation `x ↦ ∑_{n > k} x_n` of an element of the direct-sum totalization. -/
+/-- The truncation $`x \mapsto \sum_{n > k} x_n` of an element of the direct-sum totalization. -/
 private noncomputable def truncLin (k : ℕ) : r.sumTotal →ₗ[Aᵐᵒᵖ] r.sumTotal :=
   r.sumTotalEquiv.symm.toLinearMap.comp
     ((lmap fun n : ULift.{u} ℕ ↦ if k < n.down then LinearMap.id else 0).comp
@@ -669,9 +696,10 @@ private theorem truncMapLin_apply (k : ℕ) (u : cone r.sumTotalCoaugZero) :
     r.truncMapLin k u = (r.piLin k u.2, r.truncLin k u.2) :=
   rfl
 
-/-- The closed map `cone(K_0 ⟶ Tot^⊕(r)) ⟶ cone(⨁ₙ K_{n+1}[-(n+1)] ⟶ Tot^⊕(r))` sending `(x, y)`
-to `(π_k(y_k), ∑_{n > k} y_n)`. Its kernel is the `k`-th smart truncation of
-`cone(K_0 ⟶ Tot^⊕(r))`. -/
+/-- The closed map
+$`\operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r)) \longrightarrow \operatorname{cone}(\bigoplus_n K_{n+1}[-(n+1)] \longrightarrow \operatorname{Tot}^{\oplus}(r))`
+sending $`(x, y)` to $`(\pi_k(y_k), \sum_{n > k} y_n)`. Its kernel is the {lean}`k`-th smart
+truncation of $`\operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r))`. -/
 private noncomputable def truncMap (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone r.sumTotalCoaugZero) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone r.cosyzygySumToSumTotal) :=
@@ -712,12 +740,13 @@ private theorem exists_truncMap_eq_zero (u : cone r.sumTotalCoaugZero) :
   refine ⟨k, (r.truncMap_eq_zero_iff k u).2 ⟨?_, fun n hn ↦ hk n hn.le⟩⟩
   rw [hk k le_rfl, map_zero]
 
-/-- The `k`-th smart truncation `F_k ⊆ cone(K_0 ⟶ Tot^⊕(r))`: the elements `(x, y)` with
-`π_k(y_k) = 0` and `y_n = 0` for `n > k`. -/
+/-- The {lean}`k`-th smart truncation
+$`F_k \subseteq \operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r))`: the
+elements $`(x, y)` with $`\pi_k(y_k) = 0` and $`y_n = 0` for $`n > k`. -/
 private noncomputable abbrev truncObj (k : ℕ) : CurvedDGRightModuleCat.{u, u, u} h :=
   kernelObj (r.truncMap k)
 
-/-- An element of the cone lying in the `k`-th smart truncation, as an element of `F_k`. -/
+/-- An element of the cone lying in the {lean}`k`-th smart truncation, as an element of $`F_k`. -/
 private noncomputable def truncMk (k : ℕ) (u : cone r.sumTotalCoaugZero)
     (hu : closedHom (r.truncMap k) u = 0) : r.truncObj k :=
   (kernelEquiv (r.truncMap k)).symm ⟨u, hu⟩
@@ -747,7 +776,7 @@ private theorem kernelι_comp_truncMap_succ (k : ℕ) :
   rw [closedHom_comp, LinearMap.comp_apply, closedHom_zero, LinearMap.zero_apply]
   exact r.truncMap_succ_eq_zero (r.truncMap_kernelι_apply k c)
 
-/-- The inclusion `F_k ⟶ F_{k+1}` of smart truncations. -/
+/-- The inclusion $`F_k \longrightarrow F_{k+1}` of smart truncations. -/
 private noncomputable def truncIncl (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj k) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj (k + 1)) :=
@@ -762,16 +791,18 @@ private theorem closedHom_kernelι_truncIncl_apply (k : ℕ) (c : r.truncObj k) 
       closedHom (kernelι (r.truncMap k)) c :=
   closedHom_kernelι_kernelLift_apply _ _ _ c
 
-/-- The direct sum `⨁ₖ F_k` of all smart truncations, the middle and first term of the telescope
-sequence. -/
+/-- The direct sum $`\bigoplus_k F_k` of all smart truncations, the middle and first term of the
+telescope sequence. -/
 private noncomputable abbrev telescope : CurvedDGRightModuleCat.{u, u, u} h :=
   directSum fun k : ULift.{u} ℕ ↦ r.truncObj k.down
 
-/-- The `k`-th summand inclusion `F_k →ₗ[Aᵐᵒᵖ] ⨁ₖ F_k`. -/
+/-- The {lean}`k`-th summand inclusion of $`F_k` into $`\bigoplus_k F_k`, an
+$`A^{\mathrm{mop}}`-linear map. -/
 private noncomputable abbrev telLof (k : ℕ) : r.truncObj k →ₗ[Aᵐᵒᵖ] r.telescope :=
   lof Aᵐᵒᵖ (ULift.{u} ℕ) (fun k : ULift.{u} ℕ ↦ r.truncObj k.down) ⟨k⟩
 
-/-- The difference map `x_k ↦ x_k - ι_k(x_k)` of the telescope `⨁ₖ F_k ⟶ ⨁ₖ F_k`. -/
+/-- The difference map $`x_k \mapsto x_k - \iota_k(x_k)` of the telescope
+$`\bigoplus_k F_k \longrightarrow \bigoplus_k F_k`. -/
 private noncomputable def telDiff :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.telescope ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.telescope :=
@@ -779,7 +810,9 @@ private noncomputable def telDiff :
     closedDirectSumι (fun k : ULift.{u} ℕ ↦ r.truncObj k.down) k -
       r.truncIncl k.down ≫ closedDirectSumι (fun k : ULift.{u} ℕ ↦ r.truncObj k.down) ⟨k.down + 1⟩
 
-/-- The sum map `⨁ₖ F_k ⟶ cone(K_0 ⟶ Tot^⊕(r))` of the inclusions of the smart truncations. -/
+/-- The sum map
+$`\bigoplus_k F_k \longrightarrow \operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r))`
+of the inclusions of the smart truncations. -/
 private noncomputable def telSum :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) r.telescope ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone r.sumTotalCoaugZero) :=
@@ -802,12 +835,15 @@ private theorem telDiff_comp_telSum : r.telDiff ≫ r.telSum = 0 := by
     closedDirectSumι_desc, closedDirectSumι_desc, truncIncl_comp_kernelι, sub_self,
     Limits.comp_zero]
 
-/-- The sequence `F_0 ⟶ F_1 ⟶ ⋯` of smart truncations, as a sequence of `Aᵐᵒᵖ`-modules. -/
+/-- The sequence $`F_0 \longrightarrow F_1 \longrightarrow \cdots` of smart truncations, as a
+sequence of $`A^{mop}`-modules. -/
 private noncomputable abbrev truncSeq : ℕ ⥤ ModuleCat.{u} Aᵐᵒᵖ :=
   Functor.ofSequence (X := fun k ↦ ModuleCat.of Aᵐᵒᵖ (r.truncObj k))
     fun k ↦ ModuleCat.ofHom (closedHom (r.truncIncl k))
 
-/-- The cocone of the inclusions `F_k ⊆ cone(K_0 ⟶ Tot^⊕(r))` of `Aᵐᵒᵖ`-modules. -/
+/-- The cocone of the inclusions
+$`F_k \subseteq \operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r))` of
+$`A^{mop}`-modules. -/
 private noncomputable def truncCocone : Cocone r.truncSeq where
   pt := ModuleCat.of Aᵐᵒᵖ (cone r.sumTotalCoaugZero)
   ι := NatTrans.ofSequence (fun k ↦ ModuleCat.ofHom (closedHom (kernelι (r.truncMap k))))
@@ -816,7 +852,8 @@ private noncomputable def truncCocone : Cocone r.truncSeq where
       ext c
       exact r.closedHom_kernelι_truncIncl_apply k c
 
-/-- The legs of `truncCocone` are the kernel inclusions `F_k ⊆ cone(K_0 ⟶ Tot^⊕(r))`. -/
+/-- The legs of {name}`truncCocone` are the kernel inclusions
+$`F_k \subseteq \operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r))`. -/
 private theorem truncCocone_ι_app_hom_apply (k : ℕ) (c : r.truncObj k) :
     (r.truncCocone.ι.app k).hom c = closedHom (kernelι (r.truncMap k)) c :=
   -- This holds by definition of `truncCocone`. Rewriting with `NatTrans.ofSequence_app` and
@@ -824,7 +861,9 @@ private theorem truncCocone_ι_app_hom_apply (k : ℕ) (c : r.truncObj k) :
   -- `(Functor.const ℕ).obj` view of the apex, so it closes by `rfl` in any case.
   rfl
 
-/-- The reindexing `⨁_{k : ULift ℕ} F_k ≃ ⨁_{k : ℕ} F_k` of the telescope. -/
+/-- The reindexing
+$`\bigoplus_{k : \operatorname{ULift}(\mathbb{N})} F_k \simeq \bigoplus_{k : \mathbb{N}} F_k` of the
+telescope. -/
 private noncomputable abbrev telEquiv : r.telescope ≃ₗ[Aᵐᵒᵖ] ⨁ k, r.truncSeq.obj k :=
   lequivCongrLeft Aᵐᵒᵖ Equiv.ulift
 
@@ -832,7 +871,7 @@ private theorem telEquiv_telLof (k : ℕ) (c : r.truncObj k) :
     r.telEquiv (r.telLof k c) = lof Aᵐᵒᵖ ℕ (fun k ↦ r.truncSeq.obj k) k c :=
   lequivCongrLeft_lof _ rfl _ _ rfl
 
-/-- Under the reindexing, `telDiff` is the telescope difference map of the sequence of smart
+/-- Under the reindexing, {name}`telDiff` is the telescope difference map of the sequence of smart
 truncations. -/
 private theorem telescopeDiff_comp_telEquiv :
     ModuleCat.telescopeDiff r.truncSeq ∘ₗ r.telEquiv.toLinearMap =
@@ -844,7 +883,7 @@ private theorem telescopeDiff_comp_telEquiv :
   rw [telEquiv_telLof, ModuleCat.telescopeDiff_lof, closedHom_telDiff_telLof, map_sub,
     telEquiv_telLof, telEquiv_telLof, Functor.ofSequence_map_homOfLE_succ, ModuleCat.ofHom_apply]
 
-/-- Under the reindexing, `telSum` is the map induced by the legs of `truncCocone`. -/
+/-- Under the reindexing, {name}`telSum` is the map induced by the legs of {name}`truncCocone`. -/
 private theorem toModule_truncCocone_comp_telEquiv :
     toModule Aᵐᵒᵖ ℕ r.truncCocone.pt (fun k ↦ (r.truncCocone.ι.app k).hom) ∘ₗ
         r.telEquiv.toLinearMap =
@@ -855,7 +894,8 @@ private theorem toModule_truncCocone_comp_telEquiv :
     (r.telEquiv (r.telLof k c)) = closedHom r.telSum (r.telLof k c)
   rw [telEquiv_telLof, toModule_lof, closedHom_telSum_telLof, truncCocone_ι_app_hom_apply]
 
-/-- `truncCocone` is a colimit cocone: the truncations exhaust the cone and include into it. -/
+/-- {name}`truncCocone` is a colimit cocone: the truncations exhaust the cone and include into it.
+-/
 private noncomputable def truncCoconeIsColimit : IsColimit r.truncCocone :=
   TauCeti.ModuleCat.isColimitOfJointlySurjectiveOfMapEqZero _
     (fun u ↦ by
@@ -867,11 +907,12 @@ private noncomputable def truncCoconeIsColimit : IsColimit r.truncCocone :=
       obtain rfl : c = 0 := closedHom_kernelι_injective _ (hc.trans (map_zero _).symm)
       exact ⟨k, le_rfl, map_zero _⟩
 
-/-- The telescope sequence `0 ⟶ ⨁ₖ F_k ⟶ ⨁ₖ F_k ⟶ cone(K_0 ⟶ Tot^⊕(r)) ⟶ 0` is short exact in
-the closed abelian category of curved right modules: up to reindexing, it is the telescope
-sequence of the sequential colimit `truncCocone`, short exact by
-`ModuleCat.shortExact_telescopeShortComplex` (through `ModuleCat.telescopeDiff_injective` and
-`ModuleCat.exact_telescopeDiff`). -/
+/-- The telescope sequence
+$`0 \longrightarrow \bigoplus_k F_k \longrightarrow \bigoplus_k F_k \longrightarrow \operatorname{cone}(K_0 \longrightarrow \operatorname{Tot}^{\oplus}(r)) \longrightarrow 0`
+is short exact in the closed abelian category of curved right modules: up to reindexing, it is the
+telescope sequence of the sequential colimit {name}`truncCocone`, short exact by
+{name}`ModuleCat.shortExact_telescopeShortComplex` (through
+{name}`ModuleCat.telescopeDiff_injective` and {name}`ModuleCat.exact_telescopeDiff`). -/
 private theorem telescope_shortExact :
     (ShortComplex.mk r.telDiff r.telSum r.telDiff_comp_telSum).ShortExact := by
   refine shortExact_iff.2 ⟨?_, ?_, ?_⟩
@@ -888,7 +929,8 @@ private theorem telescope_shortExact :
       (ModuleCat.exact_telescopeDiff r.truncSeq r.truncCoconeIsColimit)
 
 
-/-- The corestriction `K_k ⟶ ker π_k` of `ι_k`, an isomorphism by exactness. -/
+/-- The corestriction $`K_k \longrightarrow \ker \pi_k` of $`\iota_k`, an isomorphism by exactness.
+-/
 private noncomputable def cosyzygyToKernel (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.cosyzygy k) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (kernelObj (r.π k)) :=
@@ -905,15 +947,15 @@ private instance isIso_cosyzygyToKernel (k : ℕ) : IsIso (r.cosyzygyToKernel k)
       (closedHom_apply_eq_zero_of_comp_eq_zero (kernelι_comp _) b)
     exact ⟨a, closedHom_kernelι_injective _ (by rw [closedHom_kernelι_cosyzygyToKernel_apply, ha])⟩
 
-/-- The shifted isomorphism `K_k[-k] ⟶ (ker π_k)[-k]`. -/
+/-- The shifted isomorphism $`K_k[-k] \longrightarrow (\ker \pi_k)[-k]`. -/
 private noncomputable abbrev cosyzygyToKernelShift (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) ((r.cosyzygy k).shift (-(k : ℤ))) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ)
         ((kernelObj (r.π k)).shift (-(k : ℤ))) :=
   (closedShiftFunctor (-(k : ℤ))).map (r.cosyzygyToKernel k)
 
-/-- The contractible curved module `cone(K_k[-k] ⟶ (ker π_k)[-k])`, isomorphic to the quotient of
-consecutive smart truncations. -/
+/-- The contractible curved module $`\operatorname{cone}(K_k[-k] \longrightarrow (\ker \pi_k)[-k])`,
+isomorphic to the quotient of consecutive smart truncations. -/
 private noncomputable abbrev truncGap (k : ℕ) : CurvedDGRightModuleCat.{u, u, u} h :=
   cone (r.cosyzygyToKernelShift k)
 
@@ -922,8 +964,8 @@ private theorem isZero_homotopy_truncGap (k : ℕ) :
   isZero_homotopy_cone_isIso _
 
 
-/-- The top component `F_k →ₗ[Aᵐᵒᵖ] ker π_k` of the `k`-th smart truncation, sending `(x, y)` to
-`y_k`. -/
+/-- The top component , an $`A^{\mathrm{mop}}`-linear map from $`F_k` to $`\ker \pi_k`, of the
+{lean}`k`-th smart truncation, sending $`(x, y)` to $`y_k`. -/
 private noncomputable def truncTopLin (k : ℕ) : r.truncObj k →ₗ[Aᵐᵒᵖ] kernelObj (r.π k) :=
   (kernelEquiv (r.π k)).symm.toLinearMap.comp
     (LinearMap.codRestrict (LinearMap.ker (closedHom (r.π k)))
@@ -942,7 +984,8 @@ private theorem closedHom_kernelι_truncTopLin_truncMk (k : ℕ) (u : cone r.sum
       r.sumTotalComponent k u.2 := by
   rw [closedHom_kernelι_truncTopLin, closedHom_kernelι_truncMk]
 
-/-- The top component of an element of degree `p` of `F_k` has degree `p` in `(ker π_k)[-k]`. -/
+/-- The top component of an element of degree {lean}`p` of $`F_k` has degree {lean}`p` in
+$`(\ker \pi_k)[-k]`. -/
 private theorem truncTopLin_mem {p : ℤ} (k : ℕ) {c : r.truncObj k}
     (hc : c ∈ (r.truncObj k).grading p) :
     r.truncTopLin k c ∈ ((kernelObj (r.π k)).shift (-(k : ℤ))).grading p := by
@@ -952,7 +995,7 @@ private theorem truncTopLin_mem {p : ℤ} (k : ℕ) {c : r.truncObj k}
   rw [← closedHom_kernelι_truncTopLin, sub_eq_add_neg, hom_kernelι] at hmem
   rwa [shift_grading, mem_kernelObj_grading_iff]
 
-/-- The top component of the differential of an element of `F_k`, computed in the cone. -/
+/-- The top component of the differential of an element of $`F_k`, computed in the cone. -/
 private theorem closedHom_kernelι_truncTopLin_differential (k : ℕ) (c : r.truncObj k) :
     closedHom (kernelι (r.π k)) (r.truncTopLin k ((r.truncObj k).differential c)) =
       r.sumTotalComponent k
@@ -974,8 +1017,8 @@ private theorem closedHom_kernelι_truncGap_differential_snd (k : ℕ) (v : r.tr
     closedHom_kernelι_cosyzygyToKernel_apply, shift_differential_apply, map_zsmul_unit,
     ← differential_closedHom]
 
-/-- The underlying map of the quotient `F_{k+1} ⟶ F_{k+1} / F_k`, sending `(x, y)` to
-`(π_k(y_k), y_{k+1})`. -/
+/-- The underlying map of the quotient $`F_{k+1} \longrightarrow F_{k+1} / F_k`, sending $`(x, y)`
+to $`(\pi_k(y_k), y_{k+1})`. -/
 private noncomputable def truncQuotLin (k : ℕ) :
     r.truncObj (k + 1) →ₗ[Aᵐᵒᵖ] r.truncGap (k + 1) :=
   ((closedHom (r.π k) : r.term k →ₗ[Aᵐᵒᵖ] r.cosyzygy (k + 1)).comp
@@ -992,8 +1035,9 @@ private theorem truncQuotLin_snd (k : ℕ) (c : r.truncObj (k + 1)) :
     (r.truncQuotLin k c).2 = r.truncTopLin (k + 1) c :=
   rfl
 
-/-- The closed quotient map `F_{k+1} ⟶ cone(K_{k+1}[-(k+1)] ⟶ (ker π_{k+1})[-(k+1)])` with kernel
-`F_k`. -/
+/-- The closed quotient map
+$`F_{k+1} \longrightarrow \operatorname{cone}(K_{k+1}[-(k+1)] \longrightarrow (\ker \pi_{k+1})[-(k+1)])`
+with kernel $`F_k`. -/
 private noncomputable def truncQuot (k : ℕ) :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj (k + 1)) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncGap (k + 1)) :=
@@ -1037,7 +1081,8 @@ private theorem truncIncl_comp_truncQuot (k : ℕ) : r.truncIncl k ≫ r.truncQu
       r.sumTotalComponent_kernelι_eq_zero_of_lt (Nat.lt_succ_self k), Prod.snd_zero, map_zero]
 
 /-- Consecutive smart truncations fit into a short exact sequence
-`0 ⟶ F_k ⟶ F_{k+1} ⟶ cone(K_{k+1}[-(k+1)] ⟶ (ker π_{k+1})[-(k+1)]) ⟶ 0`. -/
+$`0 \longrightarrow F_k \longrightarrow F_{k+1} \longrightarrow \operatorname{cone}(K_{k+1}[-(k+1)] \longrightarrow (\ker \pi_{k+1})[-(k+1)]) \longrightarrow 0`.
+-/
 private theorem truncQuot_shortExact (k : ℕ) :
     (ShortComplex.mk (r.truncIncl k) (r.truncQuot k)
       (r.truncIncl_comp_truncQuot k)).ShortExact := by
@@ -1085,8 +1130,8 @@ private theorem truncQuot_shortExact (k : ℕ) :
   · rintro ⟨c₀, rfl⟩
     exact closedHom_apply_eq_zero_of_comp_eq_zero (r.truncIncl_comp_truncQuot k) c₀
 
-/-- The underlying map of the identification of the `0`-th smart truncation with
-`cone(K_0 ⟶ ker π_0)`, sending `(x, y)` to `(x, y_0)`. -/
+/-- The underlying map of the identification of the $`0`-th smart truncation with
+$`\operatorname{cone}(K_0 \longrightarrow \ker \pi_0)`, sending $`(x, y)` to $`(x, y_0)`. -/
 private noncomputable def truncQuotZeroLin : r.truncObj 0 →ₗ[Aᵐᵒᵖ] r.truncGap 0 :=
   ((LinearMap.fst Aᵐᵒᵖ (r.cosyzygy 0) r.sumTotal).comp
       (closedHom (kernelι (r.truncMap 0)))).prod
@@ -1100,7 +1145,8 @@ private theorem truncQuotZeroLin_snd (c : r.truncObj 0) :
     (r.truncQuotZeroLin c).2 = r.truncTopLin 0 c :=
   rfl
 
-/-- The closed identification of the `0`-th smart truncation with `cone(K_0 ⟶ ker π_0)`. -/
+/-- The closed identification of the $`0`-th smart truncation with
+$`\operatorname{cone}(K_0 \longrightarrow \ker \pi_0)`. -/
 private noncomputable def truncQuotZero :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncObj 0) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (r.truncGap 0) :=
@@ -1156,8 +1202,8 @@ private instance isIso_truncQuotZero : IsIso r.truncQuotZero := by
       rw [truncQuotZeroLin_snd, closedHom_kernelι_truncTopLin_truncMk,
         sumTotalComponent_sumTotalLof_self]
 
-/-- Every smart truncation `F_k` is coacyclic: `F_0` is contractible, and `F_{k+1}` is an
-extension of the contractible quotient `F_{k+1} / F_k` by `F_k`. -/
+/-- Every smart truncation $`F_k` is coacyclic: $`F_0` is contractible, and $`F_{k+1}` is an
+extension of the contractible quotient $`F_{k+1} / F_k` by $`F_k`. -/
 private theorem coacyclic_truncObj (k : ℕ) :
     coacyclic R h (DGHomotopyCategory.of R (r.truncObj k)) := by
   induction k with
@@ -1168,7 +1214,8 @@ private theorem coacyclic_truncObj (k : ℕ) :
     exact prop_X₂_of_shortExact (coacyclic R h) (totalizations_le_coacyclic R h)
       (r.truncQuot_shortExact k) ih ((coacyclic R h).prop_of_isZero (r.isZero_homotopy_truncGap _))
 
-/-- The mapping cone of `sumTotalCoaugZero : K_0 ⟶ r.sumTotal` is coacyclic. -/
+/-- The mapping cone of {lean}`r.sumTotalCoaugZero` from $`K_0` to {lean}`r.sumTotal` is coacyclic.
+-/
 private theorem coacyclic_cone_sumTotalCoaugZero :
     coacyclic R h (DGHomotopyCategory.of R (cone r.sumTotalCoaugZero)) := by
   have hT : coacyclic R h (DGHomotopyCategory.of R r.telescope) :=
@@ -1180,9 +1227,9 @@ private theorem coacyclic_cone_sumTotalCoaugZero :
 
 end Telescope
 
-/-- **Coacyclicity of the direct-sum totalization.** For any right resolution `r` of a curved
-right module `M`, the mapping cone of the closed coaugmentation `r.sumTotalCoaug : M ⟶ Tot^⊕(r)`
-is coacyclic. -/
+/-- *Coacyclicity of the direct-sum totalization.* For any right resolution {lean}`r` of a curved
+right module {lean}`M`, the mapping cone of the closed coaugmentation
+{lean}`r.sumTotalCoaug` from $`M` to $`\operatorname{Tot}^{\oplus}(r)` is coacyclic. -/
 theorem coacyclic_cone_sumTotalCoaug :
     coacyclic R h (DGHomotopyCategory.of R (cone r.sumTotalCoaug)) :=
   cone_comp_mem_of_isTriangulated (coacyclic R h) r.cosyzygyZeroIso.inv r.sumTotalCoaugZero

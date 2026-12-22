@@ -8,59 +8,69 @@ module
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Data.Int.Order.Units
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of modules with a differential
 
-`LinearContraction` packages contraction data without side conditions on the homotopy.
-`LinearSpecialContraction.toLinearContraction` forgets the side conditions of a special
-contraction. Normalization of weak contractions is developed in
-`TauCeti.Algebra.Homology.Contraction.Linear.Normalization`.
+{forward (full := TauCeti.LinearContraction)}`LinearContraction` packages contraction data without
+side conditions on the homotopy.
+{forward (full := TauCeti.LinearSpecialContraction.toLinearContraction)}`LinearSpecialContraction.toLinearContraction`
+forgets the side conditions of a special contraction. Normalization of weak contractions is
+developed in {module -checked}`TauCeti.Algebra.Homology.Contraction.Linear.Normalization`.
 
-A *special contraction* of a module `M` with an endomorphism `dM` onto a module `N` with an
-endomorphism `dN` consists of linear maps `incl : N → M` and `proj : M → N` commuting with the
-endomorphisms, a homotopy `h : M → M` with
+A _special contraction_ of a module $`M` with an endomorphism $`dM` onto a module $`N` with an
+endomorphism $`dN` consists of linear maps $`\operatorname{incl} : N \to M` and
+$`\operatorname{proj} : M \to N` commuting with the endomorphisms, a homotopy $`h : M \to M` with
 
-`proj ∘ incl = 1`,   `dM h + h dM = 1 - incl ∘ proj`,
+$`\operatorname{proj} \circ \operatorname{incl} = 1`,
+$`dM\, h + h\, dM = 1 - \operatorname{incl} \circ \operatorname{proj}`,
 
-and the three side conditions `h ∘ incl = 0`, `proj ∘ h = 0`, `h ∘ h = 0`.  When `dM` and `dN`
-square to zero this is the classical strong deformation retract of differential modules.  The
-square of `dN` is in any case the compression of the square of `dM` to the retract
-(`LinearContraction.dN_comp_dN`), so once `dM` squares to zero a separate requirement
-that `dN` square to zero would be redundant; nothing in the data forces `dM` itself to square to
-zero.
+and the three side conditions $`h \circ \operatorname{incl} = 0`,
+$`\operatorname{proj} \circ h = 0`, $`h \circ h = 0`. When $`dM` and $`dN` square to zero this is
+the classical strong deformation retract of differential modules. The square of $`dN` is in any case
+the compression of the square of $`dM` to the retract
+({forward (full := TauCeti.LinearContraction.dN_comp_dN)}`LinearContraction.dN_comp_dN`), so once
+$`dM` squares to zero a separate requirement that $`dN` square to zero would be redundant; nothing
+in the data forces $`dM` itself to square to zero.
 
-`TauCeti.SpecialContraction` packages the same notion degreewise, for cochain complexes in a
-preadditive category.  The present total-module form is the one homological perturbation theory
-operates on: the perturbation series inverts an endomorphism of the *total* module, and the bar
-constructions it is applied to are modules with an internal grading, not degreewise objects.  The
-orientation of the contracting equation, with `1 - incl ∘ proj` on the right, is the one fixed by
-`TauCeti.Contraction`; the identity contraction `LinearSpecialContraction.refl` therefore has zero
-homotopy.
+{name (scope := "TauCeti.Algebra.Homology.Contraction.Basic")}`TauCeti.SpecialContraction` packages
+the same notion degreewise, for cochain complexes in a preadditive category. The present
+total-module form is the one homological perturbation theory operates on: the perturbation series
+inverts an endomorphism of the _total_ module, and the bar constructions it is applied to are
+modules with an internal grading, not degreewise objects. The orientation of the contracting
+equation, with $`1 - \operatorname{incl} \circ \operatorname{proj}` on the right, is the one fixed
+by {name (scope := "TauCeti.Algebra.Homology.Contraction.Basic")}`TauCeti.Contraction`; the identity
+contraction {forward (full := TauCeti.LinearSpecialContraction.refl)}`LinearSpecialContraction.refl`
+therefore has zero homotopy.
 
 ## Main definitions
 
-* `TauCeti.LinearContraction`: a contraction of `(M, dM)` onto `(N, dN)` without side conditions.
-* `TauCeti.LinearSpecialContraction`: a special contraction of `(M, dM)` onto `(N, dN)`.
-* `TauCeti.LinearSpecialContraction.refl`: the identity contraction.
-* `TauCeti.LinearSpecialContraction.unitsSMul`: a special contraction rescaled by a sign `u = ±1`,
-  a contraction of `(M, u • dM)` onto `(N, u • dN)`.
+* {forward}`TauCeti.LinearContraction`: a contraction of $`(M, dM)` onto $`(N, dN)` without side
+  conditions.
+* {forward}`TauCeti.LinearSpecialContraction`: a special contraction of $`(M, dM)` onto $`(N, dN)`.
+* {forward}`TauCeti.LinearSpecialContraction.refl`: the identity contraction.
+* {forward}`TauCeti.LinearSpecialContraction.unitsSMul`: a special contraction rescaled by a sign
+  $`u = \pm1`, a contraction of $`(M, u \cdot dM)` onto $`(N, u \cdot dN)`.
 
 ## Main results
 
-* `TauCeti.LinearContraction.dN_comp_dN`: the square of `dN` is `proj ∘ dM ∘ dM ∘ incl`;
-  in particular `dN` squares to zero when `dM` does.
-* `TauCeti.LinearContraction.isHomogeneous_dN`: `dN` has the degree of `dM` when the
+* {forward}`TauCeti.LinearContraction.dN_comp_dN`: the square of $`dN` is
+  $`\operatorname{proj} \circ dM \circ dM \circ \operatorname{incl}`; in particular $`dN` squares to
+  zero when $`dM` does.
+* {forward}`TauCeti.LinearContraction.isHomogeneous_dN`: $`dN` has the degree of $`dM` when the
   inclusion and projection have degree zero.
-* `TauCeti.LinearContraction.comp_dN_eq_dN_comp`: `dN` commutes with a family of endomorphisms
-  of `N` when `dM` commutes with a family of endomorphisms of `M` intertwined with it by the
-  inclusion and the projection.
+* {forward}`TauCeti.LinearContraction.comp_dN_eq_dN_comp`: $`dN` commutes with a family of
+  endomorphisms of $`N` when $`dM` commutes with a family of endomorphisms of $`M` intertwined with
+  it by the inclusion and the projection.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* M. Crainic, *On the perturbation lemma, and deformations*, Section 2.
+* M. Crainic, _On the perturbation lemma, and deformations_, Section 2.
 -/
 
 public section
@@ -123,7 +133,8 @@ theorem dM_incl_apply (y : N) : dM (c.incl y) = c.incl (dN y) :=
 theorem proj_dM_apply (x : M) : c.proj (dM x) = dN (c.proj x) :=
   LinearMap.congr_fun c.proj_comp_dM x
 
-/-- The idempotent `incl ∘ proj` of a contraction is the complement of `dM h + h dM`. -/
+/-- The idempotent $`\operatorname{incl} \circ \operatorname{proj}` of a contraction is the
+complement of $`dM\, h + h\, dM`. -/
 theorem incl_comp_proj : c.incl ∘ₗ c.proj = LinearMap.id - (dM ∘ₗ c.homotopy + c.homotopy ∘ₗ dM) :=
   by rw [c.dM_comp_homotopy_add_homotopy_comp_dM, sub_sub_cancel]
 
@@ -139,19 +150,21 @@ theorem incl_proj_apply (x : M) :
 
 /-! ### The square of the differential of the retract -/
 
-/-- The square of `dN` is the compression `proj ∘ dM² ∘ incl` of the square of `dM` to the
+/-- The square of {lean}`dN` is the compression
+$`\operatorname{proj} \circ dM^2 \circ \operatorname{incl}` of the square of {lean}`dM` to the
 retract. -/
 theorem dN_comp_dN : dN ∘ₗ dN = c.proj ∘ₗ dM ∘ₗ dM ∘ₗ c.incl := by
   rw [c.dM_comp_incl, c.dM_comp_incl_assoc, c.proj_comp_incl_assoc]
 
 include c in
-/-- If `dM` squares to zero, so does the endomorphism of the retract. -/
+/-- If {lean}`dM` squares to zero, so does the endomorphism of the retract. -/
 theorem dN_comp_dN_eq_zero (h : dM ∘ₗ dM = 0) : dN ∘ₗ dN = 0 := by
   rw [c.dN_comp_dN, ← LinearMap.comp_assoc c.incl dM dM, h, LinearMap.zero_comp,
     LinearMap.comp_zero]
 
-/-- The endomorphism of the retract has the degree of `dM` when the inclusion and projection have
-degree zero, since it is the compression `proj ∘ dM ∘ incl`. -/
+/-- The endomorphism of the retract has the degree of {lean}`dM` when the inclusion and projection
+have degree zero, since it is the compression
+$`\operatorname{proj} \circ dM \circ \operatorname{incl}`. -/
 theorem isHomogeneous_dN {ι σM σN : Type*} [AddMonoid ι] [SetLike σM M] [SetLike σN N]
     {𝒜 : ι → σM} {ℬ : ι → σN} {q : ι} (hdM : LinearMap.IsHomogeneous dM 𝒜 𝒜 q)
     (hincl : LinearMap.IsHomogeneous c.incl ℬ 𝒜 0)
@@ -171,15 +184,18 @@ variable {I : Type*} {eM : I → Module.End R M} {eN : I → Module.End R N}
   (hincl : ∀ k, c.incl ∘ₗ eN k = eM k ∘ₗ c.incl) (hproj : ∀ k, eN k ∘ₗ c.proj = c.proj ∘ₗ eM k)
 include hincl hproj
 
-/-- The components of the compression `p f i` of an endomorphism `f` of `M` are the compressions
-of the components of `f`, when the inclusion and the projection intertwine the two families. -/
+/-- The components of the compression $`p\, f\, i` of an endomorphism {lean}`f` of {lean}`M` are the
+compressions of the components of {lean}`f`, when the inclusion and the projection intertwine the
+two families. -/
 theorem comp_proj_comp_comp_incl_comp (f : Module.End R M) (i j : I) :
     eN j ∘ₗ (c.proj ∘ₗ f ∘ₗ c.incl) ∘ₗ eN i = c.proj ∘ₗ (eM j * f * eM i) ∘ₗ c.incl := by
   rw [Module.End.mul_eq_comp, Module.End.mul_eq_comp]
   simp only [LinearMap.comp_assoc, hincl]
   rw [← LinearMap.comp_assoc, hproj, LinearMap.comp_assoc]
 
-/-- If the differential `dM` is diagonal, so is the differential `dN = p dM i` of the retract. -/
+/-- If the differential {lean}`dM` is diagonal, so is the differential $`dN = p\, dM\, i` of the
+retract.
+-/
 theorem comp_dN_eq_dN_comp (hdM : ∀ k, Commute (eM k) dM) (k : I) :
     eN k ∘ₗ dN = dN ∘ₗ eN k := by
   have hdN : dN = c.proj ∘ₗ dM ∘ₗ c.incl := by
@@ -195,11 +211,16 @@ end Components
 
 end LinearContraction
 
-/-- A **special contraction** of `(M, dM)` onto `(N, dN)`: maps `incl`, `proj` commuting with
-the endomorphisms, with `proj ∘ incl = 1`, and a homotopy `h` with `dM h + h dM = 1 - incl ∘ proj`
-satisfying the side conditions `h ∘ incl = 0`, `proj ∘ h = 0` and `h ∘ h = 0`.  When `dM` squares
-to zero (so `dN` does too, by `dN_comp_dN_eq_zero`) this is a strong deformation retract of
-differential modules; for general endomorphisms it is the analogous contraction data. -/
+/-- A *special contraction* of {lean}`(M, dM)` onto {lean}`(N, dN)`: maps
+{name (full := TauCeti.LinearContraction.incl)}`incl`,
+{name (full := TauCeti.LinearContraction.proj)}`proj` commuting with the endomorphisms, with
+$`\operatorname{proj} \circ \operatorname{incl} = 1`, and a homotopy $`h` with
+$`dM\, h + h\, dM = 1 - \operatorname{incl} \circ \operatorname{proj}` satisfying the side
+conditions $`h \circ \operatorname{incl} = 0`, $`\operatorname{proj} \circ h = 0` and
+$`h \circ h = 0`. When {lean}`dM` squares to zero (so {lean}`dN` does too, by
+{name (full := TauCeti.LinearContraction.dN_comp_dN_eq_zero)}`dN_comp_dN_eq_zero`) this is a strong
+deformation retract of differential modules; for general endomorphisms it is the analogous
+contraction data. -/
 @[ext]
 structure LinearSpecialContraction (dM : Module.End R M) (dN : Module.End R N)
     extends LinearContraction dM dN where
@@ -271,8 +292,9 @@ theorem homotopy_dM_homotopy_apply (x : M) :
     c.homotopy (dM (c.homotopy x)) = c.homotopy x :=
   LinearMap.congr_fun c.homotopy_comp_dM_comp_homotopy x
 
-/-- Every module with an endomorphism is a special contraction of itself, with zero homotopy.
-This pins the orientation of the contracting equation: it has `1 - incl ∘ proj` on the right. -/
+/-- Every module with an endomorphism is a special contraction of itself, with zero homotopy. This
+pins the orientation of the contracting equation: it has
+$`1 - \operatorname{incl} \circ \operatorname{proj}` on the right. -/
 def refl (dM : Module.End R M) : LinearSpecialContraction dM dM where
   incl := LinearMap.id
   proj := LinearMap.id
@@ -294,9 +316,10 @@ def refl (dM : Module.End R M) : LinearSpecialContraction dM dM where
 /-- The identity contraction has zero homotopy. -/
 @[simp] theorem refl_homotopy (dM : Module.End R M) : (refl dM).homotopy = 0 := (rfl)
 
-/-- **A special contraction rescaled by a sign.** For a sign `u = ±1`, a special contraction of
-`(M, dM)` onto `(N, dN)` gives one of `(M, u • dM)` onto `(N, u • dN)`, with the same inclusion and
-projection and the homotopy `u • h`: the contracting equation is unchanged because `u² = 1`. -/
+/-- *A special contraction rescaled by a sign.* For a sign $`u = \pm1`, a special contraction of
+{lean}`(M, dM)` onto {lean}`(N, dN)` gives one of {lean}`(M, u • dM)` onto {lean}`(N, u • dN)`, with
+the same inclusion and projection and the homotopy $`u \cdot h`: the contracting equation is
+unchanged because $`u^2 = 1`. -/
 def unitsSMul (u : ℤˣ) : LinearSpecialContraction (u • dM) (u • dN) where
   incl := c.incl
   proj := c.proj
@@ -318,7 +341,7 @@ def unitsSMul (u : ℤˣ) : LinearSpecialContraction (u • dM) (u • dN) where
 /-- The contraction rescaled by a sign keeps the projection. -/
 @[simp] theorem unitsSMul_proj (u : ℤˣ) : (c.unitsSMul u).proj = c.proj := (rfl)
 
-/-- The contraction rescaled by a sign `u` has the homotopy `u • h`. -/
+/-- The contraction rescaled by a sign {lean}`u` has the homotopy $`u \cdot h`. -/
 @[simp] theorem unitsSMul_homotopy (u : ℤˣ) : (c.unitsSMul u).homotopy = u • c.homotopy := (rfl)
 
 section Copy

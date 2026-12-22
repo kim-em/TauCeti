@@ -8,26 +8,28 @@ module
 public import TauCeti.Algebra.Homology.Ext.Presentation
 import TauCeti.CategoryTheory.Exact.Abelian
 
+set_option doc.verso true
+
 /-!
 # Realizing Ext¹ by short exact sequences
 
-Given a short exact sequence with projective middle term, every class in `Ext¹` out of
-its final term is represented by a short exact sequence with the prescribed endpoints.
-The middle term is obtained by pushing out the given presentation.
+Given a short exact sequence with projective middle term, every class in $`\operatorname{Ext}^1` out
+of its final term is represented by a short exact sequence with the prescribed endpoints. The middle
+term is obtained by pushing out the given presentation.
 
 A pair of maps on the endpoints of two short exact sequences extends to a map of
 sequences exactly when it respects their extension classes. In particular, equal
 extension classes give isomorphic sequences with the identity on both endpoints, and a short
 exact sequence has zero extension class exactly when its epimorphism has a section.
 
-This uses `TauCeti.homBoundary_surjective` to express a class as a boundary,
-and `ShortComplex.ShortExact.extClass_naturality` to identify the pushout class. In
-particular, the result can turn extension classes with annihilation properties into
-sequences with lifting properties.
+This uses {name}`TauCeti.homBoundary_surjective` to express a class as a boundary, and
+{name (full := CategoryTheory.ShortComplex.ShortExact.extClass_naturality)}`ShortComplex.ShortExact.extClass_naturality`
+to identify the pushout class. In particular, the result can turn extension classes with
+annihilation properties into sequences with lifting properties.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 3.4.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 3.4.
 -/
 
 public section

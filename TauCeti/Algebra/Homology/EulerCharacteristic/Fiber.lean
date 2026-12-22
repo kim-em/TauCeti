@@ -11,27 +11,30 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 
+set_option doc.verso true
+
 /-!
 # Euler characteristics of fibres of bounded complexes
 
-For a bounded complex `K` of finite modules over a commutative ring `R`, the Euler
-characteristic of the homology of `κ(p) ⊗ K` is the alternating sum of the dimensions of
-its terms. If the terms of `K` are projective, these dimensions are their ranks at `p`,
-so this Euler characteristic is locally constant on `Spec R`.
+For a bounded complex $`K` of finite modules over a commutative ring $`R`, the Euler
+characteristic of the homology of $`\kappa(p) \otimes K` is the alternating sum of the dimensions of
+its terms. If the terms of $`K` are projective, these dimensions are their ranks at $`p`,
+so this Euler characteristic is locally constant on $`\operatorname{Spec} R`.
 
 This is the algebraic Euler-characteristic calculation for cohomology computed universally
 by a bounded complex of finite projective modules. The result concerns homology of the
 base-changed complex, not base change of its homology: no flatness of the residue field
 is assumed. The base ring need not be Noetherian or reduced.
 
-We use Mathlib's `homologyEulerChar`, and also state the equality as a finite alternating
-sum over the bounding interval, so no infinite-support or infinite-dimensional junk values
-enter the calculation. Euler--Poincaré is applied over the residue field, not over `R`.
+We use Mathlib's {name (full := HomologicalComplex.homologyEulerChar)}`homologyEulerChar`, and also
+state the equality as a finite alternating sum over the bounding interval, so no infinite-support or
+infinite-dimensional junk values enter the calculation. Euler--Poincaré is applied over the residue
+field, not over $`R`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary (b).
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.12.8.
+* D. Mumford, _Abelian Varieties_, §5, Corollary (b).
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.12.8.
 -/
 
 public section

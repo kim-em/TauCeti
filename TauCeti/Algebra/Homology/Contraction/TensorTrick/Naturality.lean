@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick
 
+set_option doc.verso true
+
 /-!
 # Naturality of the tensor-trick homotopy
 

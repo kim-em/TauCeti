@@ -9,39 +9,45 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.Algebra.Homology.ShortComplex.Pullback
 public import Mathlib.Algebra.Homology.ShortComplex.Pushout
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baer sums and native extension classes
 
-The Baer sum of two short exact sequences with common endpoints is formed by
-pulling their componentwise direct sum back along the diagonal and pushing out
-along the codiagonal. Its native `ShortComplex.ShortExact.extClass` is the sum of
-the two extension classes. The construction reuses Mathlib's `ShortComplex.pull` and
-`ShortComplex.push`, together with `CategoryTheory.ShortComplex.biprod`; the comparison uses
-`ShortComplex.ShortExact.extClass_naturality`. This identifies the geometric pullback and pushout
-construction with addition in the derived-category definition of `Ext¹`.
+The Baer sum of two short exact sequences with common endpoints is formed by pulling their
+componentwise direct sum back along the diagonal and pushing out along the codiagonal. Its native
+{name (full := CategoryTheory.ShortComplex.ShortExact.extClass)}`ShortComplex.ShortExact.extClass`
+is the sum of the two extension classes. The construction reuses Mathlib's
+{name (full := CategoryTheory.ShortComplex.pull)}`ShortComplex.pull` and
+{name (full := CategoryTheory.ShortComplex.push)}`ShortComplex.push`, together with
+{name}`CategoryTheory.ShortComplex.biprod`; the comparison uses
+{name (full := CategoryTheory.ShortComplex.ShortExact.extClass_naturality)}`ShortComplex.ShortExact.extClass_naturality`.
+This identifies the geometric pullback and pushout construction with addition in the
+derived-category definition of $`\operatorname{Ext}^1`.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.baerSum`: the Baer sum of two short complexes with common
+* {forward}`CategoryTheory.ShortComplex.baerSum`: the Baer sum of two short complexes with common
   endpoints.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.baerSum`: the Baer sum of short exact sequences is
-  short exact.
-* `CategoryTheory.ShortComplex.ShortExact.extClass_pull`,
-  `CategoryTheory.ShortComplex.ShortExact.extClass_push` and
-  `CategoryTheory.ShortComplex.ShortExact.extClass_biprod`: the extension class of a pullback,
-  a pushout and a componentwise direct sum.
-* `CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`: the extension class of the Baer sum
-  is the sum of the extension classes.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.baerSum`: the Baer sum of short exact sequences
+  is short exact.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.extClass_pull`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.extClass_push` and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.extClass_biprod`: the extension class of a
+  pullback, a pushout and a componentwise direct sum.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`: the extension class of the
+  Baer sum is the sum of the extension classes.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Section 3.4.
-* Saunders Mac Lane, *Homology*, Springer (1963), Chapter III, Section 2.
+* Saunders Mac Lane, _Homology_, Springer (1963), Chapter III, Section 2.
 -/
 
 public section
@@ -58,10 +64,11 @@ section
 
 variable [HasZeroMorphisms C] [HasBinaryBiproducts C] [HasPullbacks C] [HasPushouts C]
 
-/-- The Baer sum of `S` and `S.X₁ ⟶ E ⟶ S.X₃`, formed by pulling the componentwise
-sum back along the diagonal and then pushing out along the codiagonal. The construction
-needs only zero morphisms, binary biproducts, pullbacks and pushouts; that it is again an
-extension and realises the group law of `Ext¹` is proved below for abelian categories.
+/-- The Baer sum of {lean}`S` and {lean}`(i : S.X₁ ⟶ E)` followed by {lean}`(p : E ⟶ S.X₃)`, formed
+by pulling the componentwise sum back along the diagonal and then pushing out along the codiagonal.
+The construction needs only zero morphisms, binary biproducts, pullbacks and pushouts; that it is
+again an extension and realises the group law of $`\operatorname{Ext}^1` is proved below for abelian
+categories.
 
 The body is exposed because the literal endpoint and middle-object carriers are
 needed when composing the canonical pullback and pushout maps. -/
@@ -71,7 +78,7 @@ noncomputable def baerSum (S : ShortComplex C) {E : C}
   ((S.biprod (ShortComplex.mk i p w)).pull
     (biprod.lift (𝟙 _) (𝟙 _))).push (biprod.desc (𝟙 _) (𝟙 _))
 
-/-- The Baer sum retains the common right endpoint `S.X₃`. -/
+/-- The Baer sum retains the common right endpoint {lean}`S.X₃`. -/
 @[simp]
 lemma baerSum_X₃ (S : ShortComplex C) {E : C}
     (i : S.X₁ ⟶ E) (p : E ⟶ S.X₃) (w : i ≫ p = 0) :
@@ -90,7 +97,7 @@ lemma ShortExact.baerSum {S : ShortComplex C} (hS : S.ShortExact)
 variable [HasExt.{w} C]
 
 /-- Pullback of a short exact sequence pulls its extension class back in the first
-variable of `Ext`. -/
+variable of {name}`Ext`. -/
 @[simp]
 lemma ShortExact.extClass_pull {S : ShortComplex C} (hS : S.ShortExact)
     {Y : C} (f : Y ⟶ S.X₃) :
@@ -100,7 +107,7 @@ lemma ShortExact.extClass_pull {S : ShortComplex C} (hS : S.ShortExact)
   simpa only [φ, Ext.comp_mk₀_id] using (hS.pull f).extClass_naturality hS φ
 
 /-- Pushout of a short exact sequence pushes its extension class forward in the
-second variable of `Ext`. -/
+second variable of {name}`Ext`. -/
 @[simp]
 lemma ShortExact.extClass_push {S : ShortComplex C} (hS : S.ShortExact)
     {Y : C} (f : S.X₁ ⟶ Y) :
@@ -133,7 +140,7 @@ lemma ShortExact.extClass_biprod {S T : ShortComplex C}
     simpa using h.symm
 
 /-- The pullback and pushout Baer sum represents addition of the native extension
-classes, in every abelian category with `HasExt`. -/
+classes, in every abelian category with {name}`HasExt`. -/
 @[simp]
 lemma ShortExact.extClass_baerSum {S : ShortComplex C} (hS : S.ShortExact)
     {E : C} {i : S.X₁ ⟶ E} {p : E ⟶ S.X₃} {w : i ≫ p = 0}

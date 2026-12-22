@@ -10,38 +10,43 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Submodule
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmented differential graded algebras
 
-An augmentation of a differential graded algebra `A` over `R` is a morphism of DG algebras from
-`A` to the ground ring, placed in degree zero with zero differential.  Its kernel is the reduced
+An augmentation of a differential graded algebra $`A` over $`R` is a morphism of DG algebras from
+$`A` to the ground ring, placed in degree zero with zero differential.  Its kernel is the reduced
 augmentation ideal.  It is homogeneous, stable under the differential and multiplication from
 either side, and the unit section splits the underlying module as
-`A ≃ R × ker ε`.
+$`A \simeq R \times \ker \varepsilon`.
 
 This is the input used by the reduced bar construction: tensor words are formed from the
 augmentation ideal rather than from the unit-containing algebra.
 
 ## Main definitions
 
-* `TauCeti.DGAlgAugmentation`: a DG algebra morphism from `A` to the trivially graded base ring.
-* `TauCeti.DGAlgAugmentation.augmentationIdeal`: the homogeneous kernel of an augmentation.
-* `TauCeti.DGAlgAugmentation.twoSidedIdeal`: the same kernel as a two-sided ideal of `A`.
-* `TauCeti.DGAlgAugmentation.splitLinearEquiv`: the canonical linear splitting
-  `A ≃ R × ker ε`.
-* `TauCeti.IsDGAlgebra.unitHom`: the canonical unit morphism from the trivially graded base.
+* {forward}`TauCeti.DGAlgAugmentation`: a DG algebra morphism from $`A` to the trivially graded base
+  ring.
+* {forward}`TauCeti.DGAlgAugmentation.augmentationIdeal`: the homogeneous kernel of an augmentation.
+* {forward}`TauCeti.DGAlgAugmentation.twoSidedIdeal`: the same kernel as a two-sided ideal of $`A`.
+* {forward}`TauCeti.DGAlgAugmentation.splitLinearEquiv`: the canonical linear splitting
+  $`A \simeq R \times \ker \varepsilon`.
+* {forward}`TauCeti.IsDGAlgebra.unitHom`: the canonical unit morphism from the trivially graded
+  base.
 
 ## Main results
 
-* `TauCeti.DGAlgAugmentation.cohomologyMap_bijective_iff`: an augmentation is a
+* {forward}`TauCeti.DGAlgAugmentation.cohomologyMap_bijective_iff`: an augmentation is a
   quasi-isomorphism exactly when the unit morphism is.
-* `TauCeti.DGAlgAugmentation.bijective_cohomologyMap_iff_forall`: an augmentation is a
+* {forward}`TauCeti.DGAlgAugmentation.bijective_cohomologyMap_iff_forall`: an augmentation is a
   quasi-isomorphism exactly when every cycle in its kernel is a boundary.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -53,8 +58,8 @@ universe uR uA
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A}
 
-/-- An augmentation of a differential graded algebra over `R` is a DG algebra morphism to `R`,
-where the ground ring is concentrated in degree zero and has zero differential. -/
+/-- An augmentation of a differential graded algebra over {lean}`R` is a DG algebra morphism to
+{lean}`R`, where the ground ring is concentrated in degree zero and has zero differential. -/
 abbrev DGAlgAugmentation (h : IsDGAlgebra 𝒜 d) :=
   DGAlgHom h (isDGAlgebra_trivialGrading R)
 
@@ -120,8 +125,8 @@ noncomputable def augmentationIdeal :
 theorem mem_augmentationIdeal {a : A} : a ∈ e.augmentationIdeal ↔ e a = 0 :=
   LinearMap.mem_ker
 
-/-- The augmentation ideal, as a two-sided ideal of `A`.  This is the same kernel as
-`TauCeti.DGAlgAugmentation.augmentationIdeal`, packaged so that the two-sided ideal lattice,
+/-- The augmentation ideal, as a two-sided ideal of {lean}`A`.  This is the same kernel as
+{name}`TauCeti.DGAlgAugmentation.augmentationIdeal`, packaged so that the two-sided ideal lattice,
 quotient, and multiplication API applies to it. -/
 def twoSidedIdeal : TwoSidedIdeal A :=
   TwoSidedIdeal.ker e
@@ -171,7 +176,7 @@ theorem cohomologyMap_bijective_iff :
     fun hu ↦ Function.bijective_iff_has_inverse.mpr
       ⟨_, hinv.rightInverse_of_surjective hu.2, hinv⟩⟩
 
-/-- **An augmentation is a quasi-isomorphism exactly when its kernel is acyclic**: every cycle on
+/-- *An augmentation is a quasi-isomorphism exactly when its kernel is acyclic*: every cycle on
 which it vanishes is a boundary. Surjectivity on cohomology is automatic, since the image of the
 unit is a cycle with any prescribed augmentation. -/
 theorem bijective_cohomologyMap_iff_forall :

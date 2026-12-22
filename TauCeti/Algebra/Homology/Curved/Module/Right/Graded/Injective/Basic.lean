@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Triangulated.Orthogonal
 public import TauCeti.Algebra.Category.GradedModuleCat.Injective
 public import TauCeti.Algebra.Homology.Curved.Module.Right.SecondKind
 
+set_option doc.verso true
+
 /-!
 # Graded-injective curved modules and coacyclic objects
 
@@ -19,20 +21,21 @@ the homotopy category. Thus localization to the coderived category is fully fait
 into graded-injective modules. No finiteness hypothesis on injective dimensions is needed for
 this orthogonality statement; such hypotheses enter the existence of injective replacements.
 
-For a short exact sequence `K → L → M`, a map from its totalization to a graded-injective
-module is contracted by extending its `K` component to `L` and descending the remaining
-correction to `M`. The Hom differential squares to zero because the curvatures agree.
+For a short exact sequence $`K \to L \to M`, a map from its totalization to a graded-injective
+module is contracted by extending its $`K` component to $`L` and descending the remaining
+correction to $`M`. The Hom differential squares to zero because the curvatures agree.
 Closure under triangles and coproducts then gives the result for all coacyclic objects.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.5.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6 and Theorem 7.9(a).
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Basic`,
-  for the dual grading-shift and orthogonal-localization pattern. The totalization contraction
-  here is constructed directly.
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.5.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6 and Theorem 7.9(a).
+* The Tau Ceti contributors,
+  {module -checked}`TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Basic`, for the
+  dual grading-shift and orthogonal-localization pattern. The totalization contraction here is
+  constructed directly.
 -/
 
 public section

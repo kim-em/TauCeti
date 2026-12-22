@@ -8,49 +8,56 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import TauCeti.Algebra.Homology.AddCommGrpCat.Basic
 public import TauCeti.Algebra.Homology.DieudonneComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated Dieudonné complexes and the Verschiebung
 
-A Dieudonné complex `M` is *saturated* (Bhatt–Lurie–Mathew) when its terms are `p`-torsion-free
-and the Frobenius maps `Mⁿ` bijectively onto `{x ∈ Mⁿ | d x ∈ p Mⁿ⁺¹}`. Equivalently, the
-cochain map `α_F : M ⟶ E_p(M)` into the normalized décalage is an isomorphism. On a saturated
-Dieudonné complex the Verschiebung `V` is the unique map with `F (V x) = p • x`. It satisfies
-`F V = V F = p`, `F d V = d` and `V d = p d V`, and every morphism of saturated Dieudonné
-complexes commutes with it. Moreover `Fʳ` maps `Mⁿ` onto `{x | d x ∈ pʳ Mⁿ⁺¹}` for every `r`,
-so every cocycle lies in the image of every power of the Frobenius, and if `d (Vʳ x)` is
-divisible by `p` then `x` is in the image of `F`.
+A Dieudonné complex $`M` is _saturated_ (Bhatt–Lurie–Mathew) when its terms are $`p`-torsion-free
+and the Frobenius maps $`M^n` bijectively onto $`\{x \in M^n \mid d x \in p M^{n+1}\}`.
+Equivalently, the cochain map $`\alpha_F : M \longrightarrow E_p(M)` into the normalized décalage is
+an isomorphism. On a saturated Dieudonné complex the Verschiebung
+{forward (full := TauCeti.DieudonneComplex.IsSaturated.V)}`V` is the unique map with
+$`F(V(x)) = p \cdot x`. It satisfies $`F V = V F = p`, $`F d V = d` and $`V d = p d V`, and every
+morphism of saturated Dieudonné complexes commutes with it. Moreover $`F^r` maps $`M^n` onto
+$`\{x \mid d x \in p^r M^{n+1}\}` for every $`r`, so every cocycle lies in the image of every power
+of the Frobenius, and if $`d(V^r x)` is divisible by $`p` then $`x` is in the image of $`F`.
 
 Saturated Dieudonné complexes are the input of the strict completion that produces the
 de Rham–Witt complex.
 
 ## Main definitions
 
-* `TauCeti.DieudonneComplex.IsSaturated`: saturation of a Dieudonné complex.
-* `TauCeti.DieudonneComplex.IsSaturated.V`: the Verschiebung of a saturated Dieudonné complex.
-* `TauCeti.DieudonneComplex.Saturated`: the full subcategory of saturated Dieudonné complexes.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated`: saturation of a Dieudonné complex.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.V`: the Verschiebung of a saturated Dieudonné
+  complex.
+* {forward}`TauCeti.DieudonneComplex.Saturated`: the full subcategory of saturated Dieudonné
+  complexes.
 
 ## Main results
 
-* `TauCeti.DieudonneComplex.isSaturated_iff_isIso_toNormalizedDecalage`: saturation means that
-  `α_F : M ⟶ E_p(M)` is an isomorphism.
-* `TauCeti.DieudonneComplex.IsSaturated.range_F`: the image of `F` is `{x | d x ∈ p Mⁿ⁺¹}`.
-* `TauCeti.DieudonneComplex.IsSaturated.F_V_apply`,
-  `TauCeti.DieudonneComplex.IsSaturated.V_F_apply`: `F V = V F = p`.
-* `TauCeti.DieudonneComplex.IsSaturated.F_d_V_apply`: `F d V = d`.
-* `TauCeti.DieudonneComplex.IsSaturated.V_d_apply`: `V d = p d V`.
-* `TauCeti.DieudonneComplex.Hom.comm_V_apply`: morphisms commute with the Verschiebung.
-* `TauCeti.DieudonneComplex.IsSaturated.of_iso`: saturation is invariant under isomorphism.
-* `TauCeti.DieudonneComplex.IsSaturated.mem_range_F_iterate_iff`: `x` is in the image of `Fʳ`
-  iff `d x` is divisible by `pʳ`.
-* `TauCeti.DieudonneComplex.IsSaturated.mem_range_F_of_d_V_iterate`: if `d (Vʳ x)` is divisible
-  by `p`, then `x` is in the image of `F`.
-* `TauCeti.DieudonneComplex.IsSaturated.exists_pow_smul_eq_V_iterate_iff`: `Vʳ x` is divisible by
-  `pʳ` iff `d (Vʳ x)` is.
+* {forward}`TauCeti.DieudonneComplex.isSaturated_iff_isIso_toNormalizedDecalage`: saturation means
+  that $`\alpha_F : M \longrightarrow E_p(M)` is an isomorphism.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.range_F`: the image of $`F` is
+  $`\{x \mid d x \in p M^{n+1}\}`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.F_V_apply`,
+  {forward}`TauCeti.DieudonneComplex.IsSaturated.V_F_apply`: $`F V = V F = p`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.F_d_V_apply`: $`F d V = d`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.V_d_apply`: $`V d = p d V`.
+* {forward}`TauCeti.DieudonneComplex.Hom.comm_V_apply`: morphisms commute with the Verschiebung.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.of_iso`: saturation is invariant under isomorphism.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.mem_range_F_iterate_iff`: $`x` is in the image of
+  $`F^r` iff $`d x` is divisible by $`p^r`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.mem_range_F_of_d_V_iterate`: if $`d(V^r x)` is
+  divisible by $`p`, then $`x` is in the image of $`F`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.exists_pow_smul_eq_V_iterate_iff`: $`V^r x` is
+  divisible by $`p^r` iff $`d(V^r x)` is.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Definition 2.2.1, Remarks 2.2.2 and 2.2.3, Propositions 2.2.4 and 2.2.5,
   and Lemma 2.6.3.
 -/
@@ -68,14 +75,15 @@ namespace DieudonneComplex
 variable {p : ℕ} {M : DieudonneComplex.{u} p}
 
 variable (M) in
-/-- A Dieudonné complex is *saturated* if its terms are `p`-torsion-free and, in every degree,
-the Frobenius is injective with image `{x | d x ∈ p Mⁿ⁺¹}`. -/
+/-- A Dieudonné complex is _saturated_ if its terms are {lean}`p`-torsion-free and, in every degree,
+the Frobenius is injective with image $`\{x \mid d x \in p M^{n+1}\}`. -/
 structure IsSaturated : Prop where
-  /-- Multiplication by `p` is injective in every degree. -/
+  /-- Multiplication by {lean}`p` is injective in every degree. -/
   isSMulRegular (n : ℤ) : IsSMulRegular (M.X n) p
   /-- The Frobenius is injective in every degree. -/
   injective_F (n : ℤ) : Function.Injective (M.F n).hom
-  /-- Every element whose differential is divisible by `p` is in the image of the Frobenius. -/
+  /-- Every element whose differential is divisible by {lean}`p` is in the image of the Frobenius.
+-/
   decalageAddSubgroup_le_range (n : ℤ) :
     decalageAddSubgroup M.toCochainComplex p n ≤ (M.F n).hom.range
 
@@ -84,7 +92,8 @@ namespace IsSaturated
 variable (hM : M.IsSaturated)
 include hM
 
-/-- On a saturated Dieudonné complex the image of the Frobenius is `{x | d x ∈ p Mⁿ⁺¹}`. -/
+/-- On a saturated Dieudonné complex the image of the Frobenius is $`\{x \mid d x \in p M^{n+1}\}`.
+-/
 lemma range_F (n : ℤ) : (M.F n).hom.range = decalageAddSubgroup M.toCochainComplex p n :=
   le_antisymm (by rintro _ ⟨x, rfl⟩; exact M.F_mem_decalageAddSubgroup n x)
     (hM.decalageAddSubgroup_le_range n)
@@ -93,27 +102,27 @@ lemma mem_range_F_iff {n : ℤ} {x : M.X n} :
     x ∈ (M.F n).hom.range ↔ ∃ y, p • y = (M.d n (n + 1)).hom x := by
   rw [hM.range_F, mem_decalageAddSubgroup_iff]
 
-/-- On a saturated Dieudonné complex, `p • x` is in the image of the Frobenius. -/
+/-- On a saturated Dieudonné complex, $`p \cdot x` is in the image of the Frobenius. -/
 lemma smul_mem_range_F {n : ℤ} (x : M.X n) : p • x ∈ (M.F n).hom.range :=
   hM.mem_range_F_iff.2 ⟨_, (map_nsmul _ _ _).symm⟩
 
-/-- The Verschiebung of a saturated Dieudonné complex: `V x` is the unique element with
-`F (V x) = p • x`. -/
+/-- The Verschiebung of a saturated Dieudonné complex: {forward_lean}`V x` is the unique element
+with $`F(V(x)) = p \cdot x`. -/
 noncomputable def V (n : ℤ) : M.X n ⟶ M.X n :=
   AddCommGrpCat.ofHom <|
     ((AddMonoidHom.ofInjective (hM.injective_F n)).symm : _ →+ M.X n).comp
       ((DistribSMul.toAddMonoidHom (M.X n) p).codRestrict _ hM.smul_mem_range_F)
 
-/-- `F V = p`. -/
+/-- {forward_lean (ns := TauCeti.DieudonneComplex.Hom)}`F V = p`. -/
 @[simp]
 lemma F_V_apply {n : ℤ} (x : M.X n) : (M.F n).hom ((hM.V n).hom x) = p • x :=
   AddMonoidHom.apply_ofInjective_symm (hM.injective_F n) _
 
-/-- `V x` is the unique `y` with `F y = p • x`. -/
+/-- {forward_lean}`V x` is the unique {lean}`y` with $`F y = p \cdot x`. -/
 lemma V_eq_iff {n : ℤ} {x y : M.X n} : (hM.V n).hom x = y ↔ (M.F n).hom y = p • x :=
   ⟨fun h ↦ h ▸ hM.F_V_apply x, fun h ↦ hM.injective_F n (by rw [F_V_apply, h])⟩
 
-/-- `V F = p`. -/
+/-- $`V F = p`. -/
 @[simp]
 lemma V_F_apply {n : ℤ} (x : M.X n) : (hM.V n).hom ((M.F n).hom x) = p • x :=
   hM.V_eq_iff.2 (map_nsmul _ _ _)
@@ -122,7 +131,7 @@ lemma V_F_apply {n : ℤ} (x : M.X n) : (hM.V n).hom ((M.F n).hom x) = p • x :
 lemma injective_V (n : ℤ) : Function.Injective (hM.V n).hom := fun x y hxy ↦
   hM.isSMulRegular n (by beta_reduce; rw [← F_V_apply hM x, hxy, F_V_apply])
 
-/-- `F d V = d`. This holds for the differential between any two degrees. -/
+/-- $`F d V = d`. This holds for the differential between any two degrees. -/
 @[simp]
 lemma F_d_V_apply {i j : ℤ} (x : M.X i) :
     (M.F j).hom ((M.d i j).hom ((hM.V i).hom x)) = (M.d i j).hom x := by
@@ -130,8 +139,8 @@ lemma F_d_V_apply {i j : ℤ} (x : M.X i) :
   · exact hM.isSMulRegular (i + 1) (by beta_reduce; rw [← M.d_F, F_V_apply, map_nsmul])
   · simp [M.shape i j h]
 
-/-- `V d = p d V`: the Verschiebung commutes with the differential only up to a factor of
-`p`. This holds for the differential between any two degrees. -/
+/-- $`V d = p d V`: the Verschiebung commutes with the differential only up to a factor of
+{lean}`p`. This holds for the differential between any two degrees. -/
 lemma V_d_apply {i j : ℤ} (x : M.X i) :
     (hM.V j).hom ((M.d i j).hom x) = p • (M.d i j).hom ((hM.V i).hom x) := by
   conv_lhs => rw [← hM.F_d_V_apply x]
@@ -167,8 +176,8 @@ lemma IsSaturated.of_iso {N : DieudonneComplex.{u} p} (hM : M.IsSaturated) (e : 
     obtain ⟨c, rfl⟩ := hM.mem_range_F_iff.2 ⟨b, (hb (n + 1)).1 (by rw [map_nsmul, hy, hd])⟩
     exact ⟨(e.hom.hom.f n).hom c, (Hom.comm_F_apply e.hom n c).symm⟩
 
-/-- A `p`-torsion-free Dieudonné complex is saturated iff `α_F : M ⟶ E_p(M)` is an
-isomorphism of cochain complexes. -/
+/-- A {lean}`p`-torsion-free Dieudonné complex is saturated iff
+$`\alpha_F : M \longrightarrow E_p(M)` is an isomorphism of cochain complexes. -/
 lemma isSaturated_iff_isIso_toNormalizedDecalage (hM : ∀ n, IsSMulRegular (M.X n) p) :
     M.IsSaturated ↔ IsIso (M.toNormalizedDecalage hM) := by
   have hbij (n : ℤ) : Function.Bijective ((M.toNormalizedDecalage hM).f n).hom ↔
@@ -195,8 +204,8 @@ namespace IsSaturated
 variable (hM : M.IsSaturated)
 include hM
 
-/-- On a saturated Dieudonné complex, `x` lies in the image of `Fʳ` iff `d x` is divisible by
-`pʳ`. -/
+/-- On a saturated Dieudonné complex, {lean}`x` lies in the image of $`F^r` iff $`d x` is divisible
+by $`p^r`. -/
 lemma mem_range_F_iterate_iff {n : ℤ} (r : ℕ) {x : M.X n} :
     x ∈ Set.range (⇑(M.F n).hom)^[r] ↔ ∃ y, p ^ r • y = (M.d n (n + 1)).hom x := by
   refine ⟨?_, ?_⟩
@@ -230,13 +239,13 @@ lemma mem_range_F_iterate_of_d_eq_zero {n : ℤ} (r : ℕ) {x : M.X n}
 
 section Iterate
 
-/-- `Vʳ⁺¹ (F x) = p • Vʳ x`. -/
+/-- $`V^{r+1}(F x) = p \cdot V^r x`. -/
 @[simp]
 lemma V_iterate_succ_F_apply {n : ℤ} (r : ℕ) (x : M.X n) :
     (⇑(hM.V n).hom)^[r + 1] ((M.F n).hom x) = p • (⇑(hM.V n).hom)^[r] x := by
   rw [Function.iterate_succ_apply, V_F_apply, iterate_map_nsmul]
 
-/-- `Fʳ Vʳ = pʳ`. -/
+/-- $`F^r V^r = p^r`. -/
 @[simp]
 lemma F_iterate_V_iterate_apply {n : ℤ} (r : ℕ) (x : M.X n) :
     (⇑(M.F n).hom)^[r] ((⇑(hM.V n).hom)^[r] x) = p ^ r • x := by
@@ -246,7 +255,7 @@ lemma F_iterate_V_iterate_apply {n : ℤ} (r : ℕ) (x : M.X n) :
     rw [Function.iterate_succ_apply, Function.iterate_succ_apply', F_V_apply, iterate_map_nsmul,
       ih, pow_succ', mul_smul]
 
-/-- `Vʳ Fʳ = pʳ`. -/
+/-- $`V^r F^r = p^r`. -/
 @[simp]
 lemma V_iterate_F_iterate_apply {n : ℤ} (r : ℕ) (x : M.X n) :
     (⇑(hM.V n).hom)^[r] ((⇑(M.F n).hom)^[r] x) = p ^ r • x := by
@@ -256,7 +265,7 @@ lemma V_iterate_F_iterate_apply {n : ℤ} (r : ℕ) (x : M.X n) :
     rw [Function.iterate_succ_apply, Function.iterate_succ_apply', V_F_apply, iterate_map_nsmul,
       ih, pow_succ', mul_smul]
 
-/-- `Vʳ d = pʳ d Vʳ`, for the differential between any two degrees. -/
+/-- $`V^r d = p^r d V^r`, for the differential between any two degrees. -/
 lemma V_iterate_d_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
     (⇑(hM.V j).hom)^[r] ((M.d i j).hom x) = p ^ r • (M.d i j).hom ((⇑(hM.V i).hom)^[r] x) := by
   induction r with
@@ -265,13 +274,13 @@ lemma V_iterate_d_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
     rw [Function.iterate_succ_apply', ih, map_nsmul, V_d_apply, Function.iterate_succ_apply',
       pow_succ, mul_smul]
 
-/-- `F (d (Vʳ⁺¹ x)) = d (Vʳ x)`, for the differential between any two degrees. -/
+/-- $`F(d(V^{r+1} x)) = d(V^r x)`, for the differential between any two degrees. -/
 lemma F_d_V_iterate_succ_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
     (M.F j).hom ((M.d i j).hom ((⇑(hM.V i).hom)^[r + 1] x)) =
       (M.d i j).hom ((⇑(hM.V i).hom)^[r] x) := by
   rw [Function.iterate_succ_apply', F_d_V_apply]
 
-/-- `Fʳ (d (Vʳ x)) = d x`, for the differential between any two degrees. -/
+/-- $`F^r(d(V^r x)) = d x`, for the differential between any two degrees. -/
 @[simp]
 lemma F_iterate_d_V_iterate_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
     (⇑(M.F j).hom)^[r] ((M.d i j).hom ((⇑(hM.V i).hom)^[r] x)) = (M.d i j).hom x := by
@@ -279,7 +288,7 @@ lemma F_iterate_d_V_iterate_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
   | zero => rfl
   | succ r ih => rw [Function.iterate_succ_apply, hM.F_d_V_iterate_succ_apply, ih]
 
-/-- `V (d (Vʳ x)) = p • d (Vʳ⁺¹ x)`, for the differential between any two degrees. -/
+/-- $`V(d(V^r x)) = p \cdot d(V^{r+1} x)`, for the differential between any two degrees. -/
 lemma V_d_V_iterate_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
     (hM.V j).hom ((M.d i j).hom ((⇑(hM.V i).hom)^[r] x)) =
       p • (M.d i j).hom ((⇑(hM.V i).hom)^[r + 1] x) := by
@@ -287,8 +296,8 @@ lemma V_d_V_iterate_apply {i j : ℤ} (r : ℕ) (x : M.X i) :
 
 end Iterate
 
-/-- `Vʳ x` is divisible by `pʳ` iff `d (Vʳ x)` is: if `d (Vʳ x) = pʳ t`, then
-`d x = Fʳ (d (Vʳ x)) = pʳ Fʳ t`, so `x = Fʳ y` and `Vʳ x = pʳ y`. -/
+/-- $`V^r x` is divisible by $`p^r` iff $`d(V^r x)` is: if $`d(V^r x) = p^r t`, then
+$`d x = F^r(d(V^r x)) = p^r F^r t`, so $`x = F^r y` and $`V^r x = p^r y`. -/
 lemma exists_pow_smul_eq_V_iterate_iff {r : ℕ} {n : ℤ} {x : M.X n} :
     (∃ y, p ^ r • y = (⇑(hM.V n).hom)^[r] x) ↔
       ∃ t, p ^ r • t = (M.d n (n + 1)).hom ((⇑(hM.V n).hom)^[r] x) := by
@@ -297,7 +306,7 @@ lemma exists_pow_smul_eq_V_iterate_iff {r : ℕ} {n : ℤ} {x : M.X n} :
     ⟨(⇑(M.F (n + 1)).hom)^[r] t, by rw [← iterate_map_nsmul, ht, F_iterate_d_V_iterate_apply]⟩
   exact ⟨y, (hM.V_iterate_F_iterate_apply r y).symm⟩
 
-/-- If `d (Vʳ x)` is divisible by `p`, then `x` is in the image of the Frobenius. -/
+/-- If $`d(V^r x)` is divisible by {lean}`p`, then {lean}`x` is in the image of the Frobenius. -/
 lemma mem_range_F_of_d_V_iterate {r : ℕ} {i j : ℤ} (hij : i + 1 = j) {x : M.X i}
     (h : ∃ y, p • y = (M.d i j).hom ((⇑(hM.V i).hom)^[r] x)) : x ∈ (M.F i).hom.range := by
   subst hij
@@ -305,8 +314,8 @@ lemma mem_range_F_of_d_V_iterate {r : ℕ} {i j : ℤ} (hij : i + 1 = j) {x : M.
   refine hM.mem_range_F_iff.2 ⟨(⇑(M.F (i + 1)).hom)^[r] y, ?_⟩
   rw [← iterate_map_nsmul, hy, F_iterate_d_V_iterate_apply]
 
-/-- If `Vʳ a + d (Vʳ b) = p • w + d c`, then `a` is in the image of the Frobenius: applying `d`
-shows that `d (Vʳ a) = p • d w`. -/
+/-- If $`V^r a + d(V^r b) = p \cdot w + d c`, then {lean}`a` is in the image of the Frobenius:
+applying $`d` shows that $`d(V^r a) = p \cdot d w`. -/
 lemma mem_range_F_of_V_iterate_add_d_V_iterate_eq {r : ℕ} {i n : ℤ} {a w : M.X n} {b c : M.X i}
     (h : (⇑(hM.V n).hom)^[r] a + (M.d i n).hom ((⇑(hM.V i).hom)^[r] b) =
       p • w + (M.d i n).hom c) :

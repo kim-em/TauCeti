@@ -7,15 +7,20 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 public import Mathlib.CategoryTheory.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ext` out of a retract
+# $`\operatorname{Ext}` out of a retract
 
-If `X` is a retract of `Y`, then `Extⁿ(X, Z)` is a retract of `Extⁿ(Y, Z)`, so it vanishes
-whenever `Extⁿ(Y, Z)` does (`CategoryTheory.Retract.subsingleton_ext`). This is the
-single-degree, single-target form of the argument behind Mathlib's
-`CategoryTheory.Retract.hasProjectiveDimensionLT`; it applies, for instance, to direct summands of
-modules whose higher `Ext` into a given module vanishes.
+If $`X` is a retract of $`Y`, then $`\operatorname{Ext}^n(X, Z)` is a retract of
+$`\operatorname{Ext}^n(Y, Z)`, so it vanishes whenever $`\operatorname{Ext}^n(Y, Z)` does
+({forward}`CategoryTheory.Retract.subsingleton_ext`). This is the single-degree, single-target form
+of the argument behind Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.Projective.Dimension")}`CategoryTheory.Retract.hasProjectiveDimensionLT`;
+it applies, for instance, to direct summands of modules whose higher $`\operatorname{Ext}` into a
+given module vanishes.
 -/
 
 public section
@@ -28,8 +33,9 @@ namespace CategoryTheory.Retract
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {X Y : C}
 
-/-- `Ext` out of a retract `X` of `Y` vanishes in every degree in which `Ext` out of `Y` does,
-since `Extⁿ(X, Z)` is a retract of `Extⁿ(Y, Z)`. -/
+/-- {name}`Ext` out of a retract {lean}`X` of {lean}`Y` vanishes in every degree in which
+{name}`Ext` out of {lean}`Y` does, since $`\operatorname{Ext}^n(X, Z)` is a retract of
+$`\operatorname{Ext}^n(Y, Z)`. -/
 theorem subsingleton_ext (h : Retract X Y) (Z : C) (n : ℕ) [Subsingleton (Ext.{w} Y Z n)] :
     Subsingleton (Ext.{w} X Z n) := by
   refine subsingleton_of_forall_eq 0 fun x ↦ ?_

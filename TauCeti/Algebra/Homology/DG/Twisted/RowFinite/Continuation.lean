@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Continuation
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps for row-finite twisted modules
@@ -21,28 +24,30 @@ source differential row. The DG Leibniz rule extends this generator equation to 
 on the entire free left module. No finiteness assumption on either generator set is needed.
 
 Composition substitutes finite rows into finite rows, so it again has finite rows. A map of
-generators preserving the indices and the rows gives the continuation cocycle sending each
-generator to its image (`TauCeti.RowFiniteContinuationCocycle.ofMapDomain`), which relabels
-vectors. Tensoring
-with a DG right module gives continuation maps on finite-support coefficient vectors. These
-maps preserve total degree and commute with the twisted coefficient differentials. This is
-ordinary tensor functoriality, not a claim that the twisted modules are resolutions. When no
-entry of the cocycle strictly increases the index, the coefficient map preserves the index
-filtration (`TauCeti.RowFiniteContinuationCocycle.coefficientMap_mem_rowFiniteIndexFiltration`).
-More generally, when the rows at the generators of a set `s` are carried by a set `t`, it sends the
-coefficient vectors carried by `s` to vectors carried by `t`
-(`TauCeti.RowFiniteContinuationCocycle.coefficientMap_mem_supported`).
+generators preserving the indices and the rows gives the continuation cocycle sending each generator
+to its image ({forward}`TauCeti.RowFiniteContinuationCocycle.ofMapDomain`), which relabels vectors.
+Tensoring with a DG right module gives continuation maps on finite-support coefficient vectors.
+These maps preserve total degree and commute with the twisted coefficient differentials. This is
+ordinary tensor functoriality, not a claim that the twisted modules are resolutions. When no entry
+of the cocycle strictly increases the index, the coefficient map preserves the index filtration
+({forward}`TauCeti.RowFiniteContinuationCocycle.coefficientMap_mem_rowFiniteIndexFiltration`). More
+generally, when the rows at the generators of a set $`s` are carried by a set $`t`, it sends the
+coefficient vectors carried by $`s` to vectors carried by $`t`
+({forward}`TauCeti.RowFiniteContinuationCocycle.coefficientMap_mem_supported`).
 
-The generator equation uses `rowFiniteTwistedDifferential`, which includes the Koszul signs.
-The theorem `RowFiniteContinuationCocycle.continuation_iff` expands it into the usual signed
-continuation equation. For finite bases, the induced coefficient map is the existing
-`continuationMap` through the finite-support/function equivalence.
+The generator equation uses
+{name (full := TauCeti.rowFiniteTwistedDifferential)}`rowFiniteTwistedDifferential`, which includes
+the Koszul signs. The theorem
+{forward (full := TauCeti.RowFiniteContinuationCocycle.continuation_iff)}`RowFiniteContinuationCocycle.continuation_iff`
+expands it into the usual signed continuation equation. For finite bases, the induced coefficient
+map is the existing {forward_lean (ns := TauCeti.ContinuationCocycle)}`continuationMap` through the
+finite-support/function equivalence.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4, Definition 1.10.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public noncomputable section
@@ -87,8 +92,9 @@ theorem ext {ν μ : RowFiniteContinuationCocycle mP mQ}
   funext x
   exact Finsupp.ext (h x)
 
-/-- Expansion of the generator equation into the signed finite-row continuation equation.
-The second sum has the source convention's sign `(-1)^(indP x - indQ y - 1)`. -/
+/-- Expansion of the generator equation into the signed finite-row continuation equation. The second
+sum has the source convention's sign $`(-1)^{\operatorname{indP}(x) - \operatorname{indQ}(y) - 1}`.
+-/
 theorem continuation_iff (ν : P → Q →₀ A)
     (hν : ∀ x y, ν x y ∈ 𝒜 (indQ y - indP x)) (x : P) :
     rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) mQ.m (ν x) =
@@ -106,8 +112,8 @@ theorem continuation_iff (ν : P → Q →₀ A)
     rw [heq]
     abel
 
-/-- A continuation cocycle from images `g x` of the generators of total degree `-indP x`, the
-degrees of a degree-zero map, satisfying the generator equation. -/
+/-- A continuation cocycle from images $`g(x)` of the generators of total degree
+$`-\operatorname{indP}(x)`, the degrees of a degree-zero map, satisfying the generator equation. -/
 def ofTotalGrading (g : P → Q →₀ A) (hg : ∀ x, g x ∈ rowFiniteTotalGrading 𝒜 indQ (-indP x))
     (hgd : ∀ x, Finsupp.linearCombination A g (mP.m x) =
       rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) mQ.m (g x)) :
@@ -127,16 +133,17 @@ theorem ofTotalGrading_ν (g : P → Q →₀ A)
 
 variable (ν : RowFiniteContinuationCocycle mP mQ)
 
-/-- Over an algebra concentrated in cohomological degrees `≤ 0`, a row-finite continuation cocycle
-has no entries strictly increasing the index: `ν x y` has degree `indQ y - indP x`. -/
+/-- Over an algebra concentrated in cohomological degrees $`\le 0`, a row-finite continuation
+cocycle has no entries strictly increasing the index: $`\nu x y` has degree {lean}`indQ y - indP x`.
+-/
 theorem ν_eq_zero_of_lt_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) {x : P} {y : Q}
     (hxy : indP x < indQ y) : ν.ν x y = 0 := by
   have hν := ν.mem_graded x y
   rw [h𝒜 _ (by omega)] at hν
   exact (Submodule.mem_bot R).1 hν
 
-/-- The row of a generator `x` has total degree `-indP x`: it is the image of a generator under a
-degree-zero map. -/
+/-- The row of a generator {lean}`x` has total degree {lean}`-indP x`: it is the image of a
+generator under a degree-zero map. -/
 theorem ν_mem_rowFiniteTotalGrading (x : P) :
     ν.ν x ∈ rowFiniteTotalGrading 𝒜 indQ (-indP x) :=
   (mem_rowFiniteTotalGrading_iff _ _).mpr fun y ↦ by
@@ -214,10 +221,11 @@ theorem comp_assoc (μ : RowFiniteContinuationCocycle mQ mS)
   rw [show (μ.comp κ hA).ν = fun z ↦ Finsupp.linearCombination A κ.ν (μ.ν z) from
     funext fun z ↦ comp_ν μ κ hA z]
 
-/-- **The continuation cocycle of a relabelling of generators.** If `e : P → Q` preserves the
-indices and carries the row of each `x` to the row of `e x`, sending each generator `x` to the
-generator `e x` is a continuation cocycle. On vectors it is the relabelling `Finsupp.mapDomain e`
-(`TauCeti.RowFiniteContinuationCocycle.linearCombination_ofMapDomain_ν`). -/
+/-- *The continuation cocycle of a relabelling of generators.* If $`e : P \to Q` preserves the
+indices and carries the row of each $`x` to the row of $`e(x)`, sending each generator $`x` to the
+generator $`e(x)` is a continuation cocycle. On vectors it is the relabelling
+{lean}`(Finsupp.mapDomain e : (P →₀ A) → Q →₀ A)`
+({forward}`TauCeti.RowFiniteContinuationCocycle.linearCombination_ofMapDomain_ν`). -/
 def ofMapDomain (e : P → Q) (hind : ∀ x, indQ (e x) = indP x)
     (hm : ∀ x, mQ.m (e x) = Finsupp.mapDomain e (mP.m x)) (hA : IsDGAlgebra 𝒜 d) :
     RowFiniteContinuationCocycle mP mQ where
@@ -377,8 +385,9 @@ theorem linearEquivFunOnFinite_coefficientMap [Fintype P] [Finite Q] (f : P →�
     rw [continuationMap_single_apply]
     exact coefficientMap_single_apply ν x α y
 
-/-- A row-finite continuation cocycle whose rows at the generators of `s` are carried by `t` sends
-coefficient vectors carried by `s` to coefficient vectors carried by `t`. -/
+/-- A row-finite continuation cocycle whose rows at the generators of {lean}`s` are carried by
+{lean}`t` sends coefficient vectors carried by {lean}`s` to coefficient vectors carried by
+{lean}`t`. -/
 theorem coefficientMap_mem_supported {s : Set P} {t : Set Q}
     (hν : ∀ x ∈ s, ν.ν x ∈ Finsupp.supported A A t) {f : P →₀ M}
     (hf : f ∈ Finsupp.supported M R s) : ν.coefficientMap f ∈ Finsupp.supported M R t := by
@@ -390,8 +399,8 @@ theorem coefficientMap_mem_supported {s : Set P} {t : Set Q}
     ((Finsupp.mem_supported A _).1 (hν x ((Finsupp.mem_supported R f).1 hf hx)) hy)
 
 /-- A row-finite continuation cocycle with no entries strictly increasing the index sends
-coefficient vectors carried by generators of index at most `p` to coefficient vectors carried by
-generators of index at most `p`. -/
+coefficient vectors carried by generators of index at most {lean}`p` to coefficient vectors carried
+by generators of index at most {lean}`p`. -/
 theorem coefficientMap_mem_rowFiniteIndexFiltration (hν : ∀ x y, indP x < indQ y → ν.ν x y = 0)
     {p : ℤ} {f : P →₀ M} (hf : f ∈ rowFiniteIndexFiltration (R := R) indP p) :
     ν.coefficientMap f ∈ rowFiniteIndexFiltration (R := R) indQ p := by

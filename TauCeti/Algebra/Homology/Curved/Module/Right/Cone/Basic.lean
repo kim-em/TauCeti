@@ -9,28 +9,33 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Biproduct
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Homotopy
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Shift
 public import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cones of curved differential graded right modules
 
-The cone of a closed map `f : M ⟶ N` has underlying graded right module `M[1] × N` and
-differential `(x, y) ↦ (-dM x, f x + dN y)`. The two off-diagonal terms in its square cancel
-because `f` commutes with the differentials. Its curvature is therefore the same as the
-curvature of `M` and `N`, without a centrality assumption.
+The cone of a closed map $`f : M \longrightarrow N` has underlying graded right module
+$`M[1] \times N` and differential $`(x, y) \mapsto (-d_M(x), f(x) + d_N(y))`. The two off-diagonal
+terms in its square cancel because $`f` commutes with the differentials. Its curvature is therefore
+the same as the curvature of $`M` and $`N`, without a centrality assumption.
 
-The right action is unchanged. The canonical inclusion of `N` and projection to `M[1]` are
-closed maps, and the adjacent composites vanish in the existing homotopy category. A closed map
-`g : N ⟶ P` with `f ≫ g = 0` induces the closed map `coneDesc f g hfg : cone(f) ⟶ P`.
-A null-homotopic closed map factors through its source's identity cone via the inclusion.
+The right action is unchanged. The canonical inclusion of $`N` and projection to $`M[1]` are closed
+maps, and the adjacent composites vanish in the existing homotopy category. A closed map
+$`g : N \longrightarrow P` with $`f \gg g = 0` induces the closed map
+$`\operatorname{coneDesc}(f, g, hfg) : \operatorname{cone}(f) \longrightarrow P`. A null-homotopic
+closed map factors through its source's identity cone via the inclusion.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Sections 6.2
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Sections 6.2
   and 7.6. His curvature is the negative of the right-module curvature stored here.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Cone.Basic`: the curved-duplex
-  cone formalization is the precedent for the cone, its maps and its contraction interface.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Frobenius`: the identity-cone
-  factorization adapts the corresponding componentwise split construction.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Cone.Basic`: the
+  curved-duplex cone formalization is the precedent for the cone, its maps and its contraction
+  interface.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Frobenius`: the
+  identity-cone factorization adapts the corresponding componentwise split construction.
 -/
 
 public section
@@ -55,13 +60,13 @@ variable (f : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
 noncomputable def coneDifferential : M × N →ₗ[R] M × N :=
   LinearMap.mappingCone M.differential N.differential ((closedHom f).restrictScalars R)
 
-/-- The cone differential has diagonal entries `-dM` and `dN` and lower-left entry `f`. -/
+/-- The cone differential has diagonal entries $`-d_M` and $`d_N` and lower-left entry {lean}`f`. -/
 @[simp]
 theorem coneDifferential_apply (x : M × N) :
     coneDifferential f x = (-M.differential x.1, closedHom f x.1 + N.differential x.2) := by
   simp only [coneDifferential, LinearMap.mappingCone_apply, LinearMap.restrictScalars_apply]
 
-/-- The cone of a closed map, with grading `M[1] × N` and the original curvature. -/
+/-- The cone of a closed map, with grading $`M[1] \times N` and the original curvature. -/
 @[expose, implicit_reducible]
 noncomputable def cone : CurvedDGRightModuleCat.{u, u, u} h := by
   let P := (M.shift 1).prod N
@@ -107,7 +112,7 @@ noncomputable def cone : CurvedDGRightModuleCat.{u, u, u} h := by
     -- the inherited product action computes componentwise on the bundled cone.
     rfl
 
-/-- The degree-`p` part of the cone is `Mᵖ⁺¹ × Nᵖ`. -/
+/-- The degree-{lean}`p` part of the cone is $`M^{p+1} \times N^p`. -/
 @[simp]
 theorem cone_grading (p : ℤ) :
     (cone f).grading p = (M.grading (p + 1)).prod (N.grading p) := by
@@ -169,8 +174,8 @@ variable {P : CurvedDGRightModuleCat.{u, u, u} h}
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P)
   (hfg : f ≫ g = 0)
 
-/-- A closed map `g` killing the closed map `f` induces the closed map `cone(f) ⟶ P`
-sending `(x, y)` to `g y`. -/
+/-- A closed map {lean}`g` killing the closed map {lean}`f` induces the closed map
+$`\operatorname{cone}(f) \longrightarrow P` sending $`(x, y)` to $`g(y)`. -/
 noncomputable def coneDesc :
     ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone f) ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P :=
@@ -183,7 +188,7 @@ noncomputable def coneDesc :
       change P.differential (closedHom g x.2) = closedHom g ((cone f).differential x).2
       rw [cone_differential_apply, map_add, hx, zero_add, differential_closedHom])
 
-/-- The map out of the cone applies `g` to the second component. -/
+/-- The map out of the cone applies {lean}`g` to the second component. -/
 @[simp]
 theorem closedHom_coneDesc :
     closedHom (coneDesc f g hfg) = (closedHom g).comp (LinearMap.snd Aᵐᵒᵖ M N) :=
@@ -223,7 +228,7 @@ noncomputable def coneInclusionHomotopy :
   change (x, 0) ∈ (M.grading ((p + -1) + 1)).prod (N.grading (p + -1))
   simpa using And.intro hx ((N.grading (p + -1)).zero_mem)
 
-/-- The homotopy for the first adjacent composite sends `x` to `(x, 0)`. -/
+/-- The homotopy for the first adjacent composite sends {lean}`x` to $`(x, 0)`. -/
 @[simp]
 theorem coneInclusionHomotopy_apply (x : M) : (coneInclusionHomotopy f).val x = (x, 0) :=
   (rfl)
@@ -252,7 +257,7 @@ noncomputable def coneProjectionHomotopy :
   change x.2 ∈ N.grading ((p + -1) + 1)
   simpa using hx.2
 
-/-- The homotopy for the third adjacent composite sends `(x, y)` to `y`. -/
+/-- The homotopy for the third adjacent composite sends $`(x, y)` to $`y`. -/
 @[simp]
 theorem coneProjectionHomotopy_apply (x : M × N) : (coneProjectionHomotopy f).val x = x.2 :=
   (rfl)
@@ -310,7 +315,7 @@ noncomputable def coneContraction [IsIso f] :
     (M.grading ((p + -1) + 1)).prod (N.grading (p + -1))
   simpa using And.intro (closedHom_mem (inv f) hx.2) ((N.grading (p + -1)).zero_mem)
 
-/-- The contraction sends `(x, y)` to `(f⁻¹ y, 0)`. -/
+/-- The contraction sends $`(x, y)` to $`(f^{-1} y, 0)`. -/
 @[simp]
 theorem coneContraction_apply [IsIso f] (x : M × N) :
     (coneContraction f).val x = (closedHom (inv f) x.2, 0) :=
@@ -322,10 +327,11 @@ variable
   (α : dgRightModuleCochains (R := R) (A := A) (ℳ := M.grading) (ℳN := M.grading) (-1))
   (β : dgRightModuleCochains (R := R) (A := A) (ℳ := N.grading) (ℳN := N.grading) (-1))
 
-/-- A corrected degree-minus-one cochain for a closed map `g` and cochains `α`, `β`.
-For `t = f ∘ α - β ∘ f`, its matrix is `(α - g ∘ t, g; β ∘ t, -β)`.
-It is a contraction when the inverse-homotopy equations in
-`coneHomotopyContraction_boundary` hold. -/
+/-- A corrected degree-minus-one cochain for a closed map {lean}`g` and cochains {lean}`α`,
+{lean}`β`. For $`t = f \circ \alpha - \beta \circ f`, its matrix is
+$`\begin{pmatrix} \alpha - g \circ t & g \\ \beta \circ t & -\beta \end{pmatrix}`. It is a
+contraction when the inverse-homotopy equations in {forward}`coneHomotopyContraction_boundary` hold.
+-/
 noncomputable def coneHomotopyContraction :
     dgRightModuleCochains (R := R) (A := A) (ℳ := (cone f).grading)
       (ℳN := (cone f).grading) (-1) := by
@@ -374,9 +380,9 @@ variable
     N.differential (β.val x) + β.val (N.differential x))
 
 include hα hβ in
-/-- Inverse homotopies make the corrected contraction a boundary of the identity.
-The correction uses the closed odd map `t = f ∘ α - β ∘ f`, so no coherence between the
-chosen inverse homotopies, or zero-curvature hypothesis, is required. -/
+/-- Inverse homotopies make the corrected contraction a boundary of the identity. The correction
+uses the closed odd map $`t = f \circ \alpha - \beta \circ f`, so no coherence between the chosen
+inverse homotopies, or zero-curvature hypothesis, is required. -/
 theorem coneHomotopyContraction_boundary (x : M × N) :
     (cone f).differential ((coneHomotopyContraction f g α β).val x) +
       (coneHomotopyContraction f g α β).val ((cone f).differential x) = x := by
@@ -526,7 +532,7 @@ theorem closedHom_coneMap :
   dsimp only [coneMap]
   exact closedHom_closedHomOf _ _ _
 
-/-- A cone map sends `(x, y)` to `(a x, b y + k x)`. -/
+/-- A cone map sends $`(x, y)` to $`(a(x), b(y) + k(x))`. -/
 @[simp]
 theorem closedHom_coneMap_apply (x : M × N) :
     closedHom (coneMap f g a b k hsq) x =
@@ -562,7 +568,7 @@ theorem coneMap_comp_coneProjection :
 
 variable {M'' N'' : CurvedDGRightModuleCat.{u, u, u} h}
 
-/-- The homotopy for a composite of two cone-map squares is `b' ∘ k + k' ∘ a`. -/
+/-- The homotopy for a composite of two cone-map squares is $`b' \circ k + k' \circ a`. -/
 noncomputable def coneMapCompHomotopy
     (b' : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N' ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N'')

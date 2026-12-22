@@ -7,45 +7,48 @@ module
 
 public import TauCeti.Algebra.Homology.Contraction.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even and odd parts of a contractible complex
 
-A cochain complex `K` is *contractible* when its identity is null-homotopic, that is, when there
-is a homotopy `h : Homotopy (𝟙 K) 0`. If moreover the terms of `K` vanish outside a finite set `s`
-of degrees, then the biproduct of the terms of `K` in the even degrees of `s` is isomorphic to the
-biproduct of the terms in the odd degrees of `s`:
+A cochain complex $`K` is _contractible_ when its identity is null-homotopic, that is, when there is
+a homotopy $`h`, a {name}`Homotopy` from $`\mathrm{id}_K` to $`0`. If moreover the terms of $`K`
+vanish outside a finite set $`s` of degrees, then the biproduct of the terms of $`K` in the even
+degrees of $`s` is isomorphic to the biproduct of the terms in the odd degrees of $`s`:
 
-```text
+```
 ⨁_{n ∈ s, n even} Kⁿ ≅ ⨁_{n ∈ s, n odd} Kⁿ.
 ```
 
 This is the mechanism behind the vanishing of every additive invariant on contractible bounded
 complexes, and hence behind the homotopy invariance of Euler characteristics.
 
-The isomorphism is the operator `d + h`. It squares to `d h + h d + h h = 1 + h h`, so it is an
-involution exactly when the contracting homotopy squares to zero. A null-homotopy of the identity
-is a contraction of `K` onto the zero complex, and `TauCeti.Contraction.normalize` replaces its
-homotopy by one which squares to zero (`Homotopy.normalize`). For that normalized homotopy,
-`d + h`, read as a matrix between the even and the odd terms, is inverse to itself; the only
-bookkeeping is that the entries `d h + h d` sum to the identity on each term and to zero between
-distinct terms, which is where the finite support of `K` enters.
+The isomorphism is the operator $`d + h`. It squares to $`d h + h d + h h = 1 + h h`, so it is an
+involution exactly when the contracting homotopy squares to zero. A null-homotopy of the identity is
+a contraction of $`K` onto the zero complex, and {name}`TauCeti.Contraction.normalize` replaces its
+homotopy by one which squares to zero ({forward}`Homotopy.normalize`). For that normalized homotopy,
+$`d + h`, read as a matrix between the even and the odd terms, is inverse to itself; the only
+bookkeeping is that the entries $`d h + h d` sum to the identity on each term and to zero between
+distinct terms, which is where the finite support of $`K` enters.
 
 ## Main definitions
 
-* `Homotopy.normalize`: a null-homotopy of the identity whose components compose to zero,
-  `Homotopy.normalize_hom_comp_hom`.
-* `Homotopy.biproductEvenIsoBiproductOdd`: the isomorphism between the even and the odd parts of
-  a contractible complex supported on a finite set of degrees.
+* {forward}`Homotopy.normalize`: a null-homotopy of the identity whose components compose to zero,
+  {forward}`Homotopy.normalize_hom_comp_hom`.
+* {forward}`Homotopy.biproductEvenIsoBiproductOdd`: the isomorphism between the even and the odd
+  parts of a contractible complex supported on a finite set of degrees.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Exercise 9.15, where this isomorphism underlies the comparison of `K₀` of an additive category
-  with `K₀` of its bounded homotopy category.
-* Bernhard Keller, *Introduction to A-infinity algebras and modules*, Section 3.3, for the
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Exercise 9.15, where this isomorphism underlies the comparison of $`K_0` of an additive category
+  with $`K_0` of its bounded homotopy category.
+* Bernhard Keller, _Introduction to A-infinity algebras and modules_, Section 3.3, for the
   normalization of a contracting homotopy to one squaring to zero, carried out in
-  `TauCeti/Algebra/Homology/Contraction/Basic.lean`.
+  {module}`TauCeti.Algebra.Homology.Contraction.Basic`.
 -/
 
 public section
@@ -62,7 +65,8 @@ section Normalize
 
 variable [HasZeroObject C] (h : Homotopy (𝟙 K) 0)
 
-/-- A null-homotopy of the identity of `K`, as a contraction of `K` onto the zero complex. -/
+/-- A null-homotopy of the identity of {lean}`K`, as a contraction of {lean}`K` onto the zero
+complex. -/
 noncomputable def toContractionZero : TauCeti.Contraction K 0 where
   incl := 0
   proj := 0
@@ -74,8 +78,8 @@ noncomputable def toContractionZero : TauCeti.Contraction K 0 where
 
 @[simp] lemma toContractionZero_proj : h.toContractionZero.proj = 0 := (rfl)
 
-/-- The null-homotopy of the identity of `K` obtained by normalizing `h`: its components compose
-to zero, `Homotopy.normalize_hom_comp_hom`. -/
+/-- The null-homotopy of the identity of {lean}`K` obtained by normalizing {lean}`h`: its components
+compose to zero, {forward}`Homotopy.normalize_hom_comp_hom`. -/
 noncomputable def normalize : Homotopy (𝟙 K) 0 :=
   (Cochain.equivHomotopy _ _).symm ⟨h.toContractionZero.normalize.homotopy, by
     rw [Cochain.ofHom_zero, add_zero, h.toContractionZero.normalize.δ_homotopy]
@@ -102,15 +106,15 @@ end Normalize
 
 section EvenOdd
 
-/-! The operator `d + h` and the identities satisfied by its square, for a null-homotopy `H` of
+/-! The operator $`d + h` and the identities satisfied by its square, for a null-homotopy $`H` of
 the identity whose components compose to zero. -/
 
 variable (H : Homotopy (𝟙 K) 0)
 
-/-- The `(n, m)` entry `d + h` of the operator comparing the even and the odd terms. -/
+/-- The $`(n, m)` entry $`d + h` of the operator comparing the even and the odd terms. -/
 private def evenOddEntry (n m : ℤ) : K.X n ⟶ K.X m := K.d n m + H.hom n m
 
-/-- The `(n, k)` entry of the square of `d + h`, before summing over the intermediate degree. -/
+/-- The $`(n, k)` entry of the square of $`d + h`, before summing over the intermediate degree. -/
 private def evenOddSquareEntry (n k m : ℤ) : K.X n ⟶ K.X k :=
   K.d n m ≫ H.hom m k + H.hom n m ≫ K.d m k
 
@@ -144,8 +148,8 @@ private lemma evenOddSquareEntry_eq_zero_of_not_adjacent (n k : ℤ) {m : ℤ} (
   rw [evenOddSquareEntry, K.shape n m (by simpa only [ComplexShape.up_Rel] using h₁.symm),
     H.zero n m (by simpa only [ComplexShape.up_Rel] using h₂), zero_comp, zero_comp, add_zero]
 
-/-- Summing the entries of the square of `d + h` over a set of degrees containing every degree
-adjacent to `n` on which `K` is nonzero gives the identity of `Kⁿ`. -/
+/-- Summing the entries of the square of $`d + h` over a set of degrees containing every degree
+adjacent to {lean}`n` on which {lean}`K` is nonzero gives the identity of $`K^n`. -/
 private lemma sum_evenOddSquareEntry_self (n : ℤ) (T : Finset ℤ)
     (hT : ∀ m, m ∉ T → IsZero (K.X m) ∨ (m ≠ n + 1 ∧ m + 1 ≠ n)) :
     ∑ m ∈ T, evenOddSquareEntry H n n m = 𝟙 (K.X n) := by
@@ -171,9 +175,9 @@ private lemma sum_evenOddSquareEntry_self (n : ℤ) (T : Finset ℤ)
     add_zero, add_comm]
 
 include hH in
-/-- The matrix `d + h` from the terms of `K` in the degrees `E` to those in the degrees `O`,
-composed with the same matrix back, is the identity, provided that every degree adjacent to a
-degree of `E` either lies in `O` or carries a zero term. -/
+/-- The matrix $`d + h` from the terms of {lean}`K` in the degrees {lean}`E` to those in the degrees
+{lean}`O`, composed with the same matrix back, is the identity, provided that every degree adjacent
+to a degree of {lean}`E` either lies in {lean}`O` or carries a zero term. -/
 private lemma matrix_comp_matrix [HasFiniteBiproducts C] (E O : Finset ℤ)
     (hEO : ∀ n ∈ E, ∀ m, m ∉ O → IsZero (K.X m) ∨ (m ≠ n + 1 ∧ m + 1 ≠ n)) :
     (biproduct.matrix fun (n : E) (m : O) => evenOddEntry H n m) ≫
@@ -192,11 +196,11 @@ private lemma matrix_comp_matrix [HasFiniteBiproducts C] (E O : Finset ℤ)
 
 variable [HasFiniteBiproducts C]
 
-/-- **The even and odd parts of a contractible complex are isomorphic.** If the identity of `K`
-is null-homotopic and the terms of `K` vanish outside the finite set `s` of degrees, then the
-biproduct of the terms of `K` in the even degrees of `s` is isomorphic to the biproduct of its
-terms in the odd degrees of `s`. The isomorphism is the operator `d + h` for the normalized
-homotopy `h`, which is its own inverse. -/
+/-- *The even and odd parts of a contractible complex are isomorphic.* If the identity of {lean}`K`
+is null-homotopic and the terms of {lean}`K` vanish outside the finite set {lean}`s` of degrees,
+then the biproduct of the terms of {lean}`K` in the even degrees of {lean}`s` is isomorphic to the
+biproduct of its terms in the odd degrees of {lean}`s`. The isomorphism is the operator $`d + h` for
+the normalized homotopy {lean}`h`, which is its own inverse. -/
 noncomputable def biproductEvenIsoBiproductOdd (h : Homotopy (𝟙 K) 0) {s : Finset ℤ}
     (hs : ∀ n, n ∉ s → IsZero (K.X n)) :
     (⨁ fun n : (s.filter fun n => n % 2 = 0) => K.X n) ≅

@@ -8,55 +8,63 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Derivation
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-dimensional Ginzburg differential graded algebra of a quiver
 
-Let `Q` be a finite quiver.  The **Ginzburg quiver** `TauCeti.GinzburgQuiver Q` has the vertices of
-`Q`, the arrows of the doubled quiver `Quiver.Symmetrify Q`, and one further loop `t_i` at every
-vertex `i`.  Its path algebra carries two gradings: a cohomological one in which doubled arrows have
-degree `0` and the loops degree `-1`, and an Adams (path) grading in which doubled arrows have
-degree `1` and the loops degree `2`.
+Let $`Q` be a finite quiver. The *Ginzburg quiver* {forward_lean}`TauCeti.GinzburgQuiver Q` has the
+vertices of $`Q`, the arrows of the doubled quiver {forward_lean}`Quiver.Symmetrify Q`, and one
+further loop $`t_i` at every vertex $`i`. Its path algebra carries two gradings: a cohomological one
+in which doubled arrows have degree $`0` and the loops degree $`-1`, and an Adams (path) grading in
+which doubled arrows have degree $`1` and the loops degree $`2`.
 
-The **two-dimensional Ginzburg differential** is the degree `+1` graded derivation which kills
-every doubled arrow and sends `t_i` to the local preprojective relator
+The *two-dimensional Ginzburg differential* is the degree $`+1` graded derivation which kills
+every doubled arrow and sends $`t_i` to the local preprojective relator
 
-```text
+```
 ρ_i = ∑_{head a = i} a a* - ∑_{tail a = i} a* a
 ```
 
-of `TauCeti.localPreprojectiveRelator`, read inside the Ginzburg path algebra.  The resulting
-differential graded algebra is the non-completed two-dimensional Ginzburg algebra `Π₂(Q)`; its
-differential has bidegree `(1, 0)`, raising the cohomological degree by one and preserving the Adams
-degree.
+of {name}`TauCeti.localPreprojectiveRelator`, read inside the Ginzburg path algebra. The resulting
+differential graded algebra is the non-completed two-dimensional Ginzburg algebra $`\Pi_2(Q)`; its
+differential has bidegree $`(1, 0)`, raising the cohomological degree by one and preserving the
+Adams degree.
 
 ## Main definitions
 
-* `TauCeti.GinzburgQuiver`: the Ginzburg quiver of `Q`, with arrows `TauCeti.GinzburgHom`.
-* `TauCeti.ginzburgOf`: the inclusion of the doubled quiver, and `TauCeti.ginzburgMap` the induced
-  homomorphism of path algebras.
-* `TauCeti.ginzburgOriginalMap`: the inclusion of the path algebra of `Q` in the Ginzburg path
-  algebra, as the original arrows.
-* `TauCeti.ginzburgTwoArrowRelator`: the prescribed values of the differential on the arrows.
-* `TauCeti.ginzburgTwoDegree` and `TauCeti.ginzburgTwoAdamsDegree`: the two arrow weights.
-* `TauCeti.ginzburgTwoDifferential`: the two-dimensional Ginzburg differential.
+* {forward}`TauCeti.GinzburgQuiver`: the Ginzburg quiver of $`Q`, with arrows
+  {forward}`TauCeti.GinzburgHom`.
+* {forward}`TauCeti.ginzburgOf`: the inclusion of the doubled quiver, and
+  {forward}`TauCeti.ginzburgMap` the induced homomorphism of path algebras.
+* {forward}`TauCeti.ginzburgOriginalMap`: the inclusion of the path algebra of $`Q` in the Ginzburg
+  path algebra, as the original arrows.
+* {forward}`TauCeti.ginzburgTwoArrowRelator`: the prescribed values of the differential on the
+  arrows.
+* {forward}`TauCeti.ginzburgTwoDegree` and {forward}`TauCeti.ginzburgTwoAdamsDegree`: the two arrow
+  weights.
+* {forward}`TauCeti.ginzburgTwoDifferential`: the two-dimensional Ginzburg differential.
 
 ## Main results
 
-* `TauCeti.ginzburgTwoDifferential_ofArrow_loop`: the differential of the loop at `i` is the local
-  preprojective relator at `i`, while `TauCeti.ginzburgTwoDifferential_ginzburgMap` says that
-  the whole doubled path algebra consists of cycles.
-* `TauCeti.isDGAlgebra_ginzburgTwoDifferential`: **the two-dimensional Ginzburg differential graded
-  algebra**, for the cohomological grading, with `TauCeti.ginzburgTwoDifferential_mul` and
-  `TauCeti.ginzburgTwoDifferential_sq_zero` its Leibniz rule and vanishing square.
-* `TauCeti.ginzburgTwoDifferential_mem_gradeBy_ginzburgTwoAdamsDegree`: **the differential preserves
-  the Adams grading**, so that together with the previous result it has bidegree `(1, 0)`.
+* {forward}`TauCeti.ginzburgTwoDifferential_ofArrow_loop`: the differential of the loop at $`i` is
+  the local preprojective relator at $`i`, while
+  {forward}`TauCeti.ginzburgTwoDifferential_ginzburgMap` says that the whole doubled path algebra
+  consists of cycles.
+* {forward}`TauCeti.isDGAlgebra_ginzburgTwoDifferential`: *the two-dimensional Ginzburg differential
+  graded algebra*, for the cohomological grading, with
+  {forward}`TauCeti.ginzburgTwoDifferential_mul` and
+  {forward}`TauCeti.ginzburgTwoDifferential_sq_zero` its Leibniz rule and vanishing square.
+* {forward}`TauCeti.ginzburgTwoDifferential_mem_gradeBy_ginzburgTwoAdamsDegree`: *the differential
+  preserves the Adams grading*, so that together with the previous result it has bidegree $`(1, 0)`.
 
 ## References
 
-* V. Ginzburg, *Calabi--Yau algebras*, Section 4.2.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6.5.
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, Section 4, for the bigraded,
+* V. Ginzburg, _Calabi--Yau algebras_, Section 4.2.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6.5.
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, Section 4, for the bigraded,
   non-completed two-dimensional model used here.
 -/
 
@@ -68,17 +76,18 @@ open _root_.Quiver PathAlgebra
 
 universe u v w
 
-/-- The arrows of the Ginzburg quiver of `Q`: the arrows of the doubled quiver
-`Quiver.Symmetrify Q`, together with one extra loop at every vertex. -/
+/-- The arrows of the Ginzburg quiver of {lean}`Q`: the arrows of the doubled quiver
+{lean}`Quiver.Symmetrify Q`, together with one extra loop at every vertex. -/
 inductive GinzburgHom (Q : Type u) [Quiver.{v} Q] : Q → Q → Type _
-  /-- An arrow of the doubled quiver, whose arrows `i ⟶ j` are by definition the arrows of `Q` in
-  either direction.  `TauCeti.ginzburgOf` is the resulting inclusion of `Quiver.Symmetrify Q`. -/
+  /-- An arrow of the doubled quiver, whose arrows $`i \longrightarrow j` are by definition the
+  arrows of {lean}`Q` in either direction. {forward}`TauCeti.ginzburgOf` is the resulting inclusion
+  of {lean}`Quiver.Symmetrify Q`. -/
   | double {i j : Q} (a : (i ⟶ j) ⊕ (j ⟶ i)) : GinzburgHom Q i j
   /-- The extra loop at a vertex. -/
   | loop (i : Q) : GinzburgHom Q i i
 
-/-- The **Ginzburg quiver** of `Q`: the doubled quiver with one extra loop adjoined at every
-vertex.  Its vertices are those of `Q`, and its arrows are `TauCeti.GinzburgHom`. -/
+/-- The *Ginzburg quiver* of {lean}`Q`: the doubled quiver with one extra loop adjoined at every
+vertex.  Its vertices are those of {lean}`Q`, and its arrows are {name}`TauCeti.GinzburgHom`. -/
 @[expose]
 def GinzburgQuiver (Q : Type u) : Type u := Q
 
@@ -118,15 +127,15 @@ theorem ginzburgOf_obj (v : Symmetrify Q) : ginzburgOf.obj v = v := rfl
 theorem ginzburgOf_obj_bijective : Function.Bijective (ginzburgOf (Q := Q)).obj :=
   Function.bijective_id
 
-/-- The **cohomological degree** of an arrow of the Ginzburg quiver: the doubled arrows sit in
-degree `0` and the adjoined loops in degree `-1`. -/
+/-- The *cohomological degree* of an arrow of the Ginzburg quiver: the doubled arrows sit in
+degree $`0` and the adjoined loops in degree $`-1`. -/
 def ginzburgTwoDegree : ∀ {i j : GinzburgQuiver Q}, (i ⟶ j) → ℤ
   | _, _, .double _ => 0
   | _, _, .loop _ => -1
 
-/-- The **Adams degree** of an arrow of the Ginzburg quiver: the doubled arrows sit in degree `1`
-and the adjoined loops in degree `2`, the degrees for which the differential below is homogeneous
-of degree `0`. -/
+/-- The *Adams degree* of an arrow of the Ginzburg quiver: the doubled arrows sit in degree $`1`
+and the adjoined loops in degree $`2`, the degrees for which the differential below is homogeneous
+of degree $`0`. -/
 def ginzburgTwoAdamsDegree : ∀ {i j : GinzburgQuiver Q}, (i ⟶ j) → ℕ
   | _, _, .double _ => 1
   | _, _, .loop _ => 2
@@ -150,18 +159,18 @@ theorem ginzburgTwoAdamsDegree_double {i j : Q}
 theorem ginzburgTwoAdamsDegree_loop (i : Q) : ginzburgTwoAdamsDegree (GinzburgHom.loop i) = 2 := by
   simp [ginzburgTwoAdamsDegree]
 
-/-- The cohomological degree pulled back along `TauCeti.ginzburgOf` is the constant weight `0`.
-This is `TauCeti.ginzburgTwoDegree_double` for an arrow of `Quiver.Symmetrify Q`, whose type is
-only definitionally the sum type that lemma is stated for. Not a `simp` lemma:
-`TauCeti.ginzburgOf_map` already normalizes its argument. -/
+/-- The cohomological degree pulled back along {name}`TauCeti.ginzburgOf` is the constant weight
+$`0`. This is {name}`TauCeti.ginzburgTwoDegree_double` for an arrow of {lean}`Quiver.Symmetrify Q`,
+whose type is only definitionally the sum type that lemma is stated for. Not a {tactic}`simp` lemma:
+{name}`TauCeti.ginzburgOf_map` already normalizes its argument. -/
 theorem ginzburgTwoDegree_ginzburgOf_map {a b : Symmetrify Q} (e : a ⟶ b) :
     ginzburgTwoDegree (ginzburgOf.map e) = 0 :=
   ginzburgTwoDegree_double e
 
-/-- The Adams degree pulled back along `TauCeti.ginzburgOf` is the constant weight `1`.  This is
-`TauCeti.ginzburgTwoAdamsDegree_double` for an arrow of `Quiver.Symmetrify Q`, whose type is only
-definitionally the sum type that lemma is stated for. Not a `simp` lemma:
-`TauCeti.ginzburgOf_map` already normalizes its argument. -/
+/-- The Adams degree pulled back along {name}`TauCeti.ginzburgOf` is the constant weight $`1`. This
+is {name}`TauCeti.ginzburgTwoAdamsDegree_double` for an arrow of {lean}`Quiver.Symmetrify Q`, whose
+type is only definitionally the sum type that lemma is stated for. Not a {tactic}`simp` lemma:
+{name}`TauCeti.ginzburgOf_map` already normalizes its argument. -/
 theorem ginzburgTwoAdamsDegree_ginzburgOf_map {a b : Symmetrify Q} (e : a ⟶ b) :
     ginzburgTwoAdamsDegree (ginzburgOf.map e) = 1 :=
   ginzburgTwoAdamsDegree_double e
@@ -171,7 +180,7 @@ section Map
 variable (k : Type w) [CommSemiring k] [Finite Q]
 
 /-- The homomorphism from the doubled path algebra to the Ginzburg path algebra induced by
-`TauCeti.ginzburgOf`. -/
+{name}`TauCeti.ginzburgOf`. -/
 noncomputable def ginzburgMap :
     pathAlgebra k (Symmetrify Q) →ₐ[k] pathAlgebra k (GinzburgQuiver Q) :=
   mapAlgHom k ginzburgOf ginzburgOf_obj_bijective
@@ -196,14 +205,15 @@ theorem ginzburgMap_doubledVertexIdempotent (v : Q) :
   rw [doubledVertexIdempotent_def, ginzburgMap, mapAlgHom_vertexIdempotent, ginzburgOf_obj,
     symmetrify_of_obj]
 
-/-- The inclusion of the path algebra of `Q` in the path algebra of the Ginzburg quiver, sending
-every arrow of `Q` to the corresponding original arrow. -/
+/-- The inclusion of the path algebra of {lean}`Q` in the path algebra of the Ginzburg quiver,
+sending every arrow of {lean}`Q` to the corresponding original arrow. -/
 noncomputable def ginzburgOriginalMap : pathAlgebra k Q →ₐ[k] pathAlgebra k (GinzburgQuiver Q) :=
   (ginzburgMap k).comp (mapAlgHom k Symmetrify.of symmetrify_of_obj_bijective)
 
-/-- The inclusion sends an arrow of `Q` to the corresponding original arrow of the Ginzburg
-quiver. Deliberately not a `simp` lemma: `TauCeti.PathAlgebra.ofArrow_eq_ofPath` already normalizes
-its left-hand side, and `TauCeti.ginzburgOriginalMap_ofPath_toPath` is the `simp` form. -/
+/-- The inclusion sends an arrow of {lean}`Q` to the corresponding original arrow of the Ginzburg
+quiver. Deliberately not a {tactic}`simp` lemma: {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath`
+already normalizes its left-hand side, and {forward}`TauCeti.ginzburgOriginalMap_ofPath_toPath` is
+the {tactic}`simp` form. -/
 theorem ginzburgOriginalMap_ofArrow {i j : Q} (a : i ⟶ j) :
     ginzburgOriginalMap k (ofArrow a) = ofArrow (GinzburgHom.double (Sum.inl a)) := by
   rw [ginzburgOriginalMap, AlgHom.comp_apply, mapAlgHom_ofArrow, ginzburgMap_ofArrow,
@@ -226,8 +236,8 @@ theorem ginzburgOriginalMap_vertexIdempotent (v : Q) :
 
 /-! ### The doubled path algebra mapped to the Ginzburg path algebra -/
 
-/-- **The doubled path algebra lands in cohomological degree `0`**: it is generated by the arrows
-of the doubled quiver, all of which are of degree `0`. -/
+/-- *The doubled path algebra lands in cohomological degree $`0`*: it is generated by the arrows
+of the doubled quiver, all of which are of degree $`0`. -/
 theorem ginzburgMap_mem_gradeBy_ginzburgTwoDegree (x : pathAlgebra k (Symmetrify Q)) :
     ginzburgMap k x ∈ gradeBy k ginzburgTwoDegree 0 := by
   apply mapAlgHom_mem_gradeBy k ginzburgOf ginzburgOf_obj_bijective ginzburgTwoDegree
@@ -240,7 +250,7 @@ theorem ginzburgMap_mem_gradeBy_ginzburgTwoDegree (x : pathAlgebra k (Symmetrify
         (by simp only [ginzburgTwoDegree_ginzburgOf_map, _root_.Quiver.Path.addWeight_const,
           smul_zero]) c
 
-/-- **The doubled path algebra keeps its length grading as the Adams grading.** -/
+/-- *The doubled path algebra keeps its length grading as the Adams grading.* -/
 theorem ginzburgMap_mem_gradeBy_ginzburgTwoAdamsDegree {n : ℕ}
     {x : pathAlgebra k (Symmetrify Q)} (hx : x ∈ PathAlgebra.grade k (Symmetrify Q) n) :
     ginzburgMap k x ∈ gradeBy k ginzburgTwoAdamsDegree n := by
@@ -296,8 +306,9 @@ private theorem ginzburgTwoArrowRelator_mul_vertexIdempotent {i j : Q}
       rw [map_mul, ginzburgMap_doubledVertexIdempotent (Q := Q)] at h
       simpa [ginzburgTwoArrowRelator] using h
 
-/-- **The two-dimensional Ginzburg differential** of `Q`: the degree `+1` graded derivation which
-kills the doubled arrows and sends the loop `t_i` to the local preprojective relator `ρ_i`. -/
+/-- *The two-dimensional Ginzburg differential* of {lean}`Q`: the degree $`+1` graded derivation
+which kills the doubled arrows and sends the loop $`t_i` to the local preprojective relator
+$`\rho_i`. -/
 noncomputable def ginzburgTwoDifferential :
     pathAlgebra k (GinzburgQuiver Q) →ₗ[k] pathAlgebra k (GinzburgQuiver Q) :=
   liftDerivation k ginzburgTwoDegree (ginzburgTwoArrowRelator k)
@@ -308,13 +319,13 @@ theorem ginzburgTwoDifferential_vertexIdempotent (v : GinzburgQuiver Q) :
   rw [ginzburgTwoDifferential, liftDerivation_vertexIdempotent]
 
 /-- The differential of an arrow is the value prescribed by
-`TauCeti.ginzburgTwoArrowRelator`. -/
+{name}`TauCeti.ginzburgTwoArrowRelator`. -/
 theorem ginzburgTwoDifferential_ofArrow {i j : GinzburgQuiver Q} (e : i ⟶ j) :
     ginzburgTwoDifferential k (ofArrow e) = ginzburgTwoArrowRelator k e := by
   rw [ginzburgTwoDifferential]
   exact liftDerivation_ofArrow k _ _ (ginzburgTwoArrowRelator_mul_vertexIdempotent k) e
 
-/-- **The two-dimensional Ginzburg Leibniz rule against an arrow.** -/
+/-- *The two-dimensional Ginzburg Leibniz rule against an arrow.* -/
 theorem ginzburgTwoDifferential_ofArrow_mul {i j : GinzburgQuiver Q} (e : i ⟶ j)
     (z : pathAlgebra k (GinzburgQuiver Q)) :
     ginzburgTwoDifferential k (ofArrow e * z) =
@@ -324,16 +335,17 @@ theorem ginzburgTwoDifferential_ofArrow_mul {i j : GinzburgQuiver Q} (e : i ⟶ 
   exact liftDerivation_ofArrow_mul k _ _ (vertexIdempotent_mul_ginzburgTwoArrowRelator k)
     (ginzburgTwoArrowRelator_mul_vertexIdempotent k) e z
 
-/-- **The doubled arrows are cycles** of the two-dimensional Ginzburg differential graded algebra.
-Deliberately not a `simp` lemma: `TauCeti.PathAlgebra.ofArrow_eq_ofPath` already normalizes its
-left-hand side. -/
+/-- *The doubled arrows are cycles* of the two-dimensional Ginzburg differential graded algebra.
+Deliberately not a {tactic}`simp` lemma: {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already
+normalizes its left-hand side. -/
 theorem ginzburgTwoDifferential_ofArrow_double {i j : Q} (a : (i ⟶ j) ⊕ (j ⟶ i)) :
     ginzburgTwoDifferential k (ofArrow (GinzburgHom.double a)) = 0 :=
   (ginzburgTwoDifferential_ofArrow k _).trans (ginzburgTwoArrowRelator_double k a)
 
-/-- **The differential of the adjoined loop `t_i` is the local preprojective relator `ρ_i`**, the
+/-- *The differential of the adjoined loop $`t_i` is the local preprojective relator $`\rho_i`*, the
 defining equation of the two-dimensional Ginzburg differential graded algebra. Deliberately not a
-`simp` lemma: `TauCeti.PathAlgebra.ofArrow_eq_ofPath` already normalizes its left-hand side. -/
+{tactic}`simp` lemma: {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already normalizes its left-hand
+side. -/
 theorem ginzburgTwoDifferential_ofArrow_loop (i : Q) :
     ginzburgTwoDifferential k (ofArrow (GinzburgHom.loop i)) =
       ginzburgMap k (localPreprojectiveRelator k i) :=
@@ -351,7 +363,7 @@ private theorem ginzburgTwoArrowRelator_mem_gradeBy_ginzburgTwoDegree {i j : Q}
       simpa [ginzburgTwoArrowRelator, ginzburgTwoDegree] using
         ginzburgMap_mem_gradeBy_ginzburgTwoDegree k (localPreprojectiveRelator k i)
 
-/-- **The doubled path algebra consists of cycles**: the differential kills every doubled arrow,
+/-- *The doubled path algebra consists of cycles*: the differential kills every doubled arrow,
 hence every path in them. -/
 @[simp]
 theorem ginzburgTwoDifferential_ginzburgMap (x : pathAlgebra k (Symmetrify Q)) :
@@ -383,7 +395,7 @@ private theorem ginzburgTwoDifferential_ginzburgTwoArrowRelator {i j : Q}
   | double a => simp [ginzburgTwoArrowRelator]
   | loop => simp [ginzburgTwoArrowRelator]
 
-/-- **The two-dimensional Ginzburg differential graded algebra** `Π₂(Q)`: the path algebra of the
+/-- *The two-dimensional Ginzburg differential graded algebra* $`\Pi_2(Q)`: the path algebra of the
 Ginzburg quiver, graded by the cohomological degree, with the Ginzburg differential. -/
 theorem isDGAlgebra_ginzburgTwoDifferential :
     IsDGAlgebra (gradeBy k ginzburgTwoDegree) (ginzburgTwoDifferential (Q := Q) k) := by
@@ -393,15 +405,15 @@ theorem isDGAlgebra_ginzburgTwoDifferential :
     (ginzburgTwoArrowRelator_mem_gradeBy_ginzburgTwoDegree k)
     (ginzburgTwoDifferential_ginzburgTwoArrowRelator k)
 
-/-- **The Leibniz rule for the Ginzburg differential** on a left factor homogeneous of
-cohomological degree `m`. -/
+/-- *The Leibniz rule for the Ginzburg differential* on a left factor homogeneous of
+cohomological degree {lean}`m`. -/
 theorem ginzburgTwoDifferential_mul {m : ℤ} {x : pathAlgebra k (GinzburgQuiver Q)}
     (hx : x ∈ gradeBy k ginzburgTwoDegree m) (y : pathAlgebra k (GinzburgQuiver Q)) :
     ginzburgTwoDifferential k (x * y) =
       ginzburgTwoDifferential k x * y + m.negOnePow • (x * ginzburgTwoDifferential k y) :=
   (isDGAlgebra_ginzburgTwoDifferential k).leibniz hx y
 
-/-- **The square of the Ginzburg differential vanishes.** -/
+/-- *The square of the Ginzburg differential vanishes.* -/
 @[simp]
 theorem ginzburgTwoDifferential_sq_zero (x : pathAlgebra k (GinzburgQuiver Q)) :
     ginzburgTwoDifferential k (ginzburgTwoDifferential k x) = 0 :=
@@ -420,8 +432,8 @@ private theorem ginzburgTwoArrowRelator_mem_gradeBy_ginzburgTwoAdamsDegree
         ginzburgMap_mem_gradeBy_ginzburgTwoAdamsDegree k
           (localPreprojectiveRelator_mem_grade_two k i)
 
-/-- **The Ginzburg differential preserves the Adams grading.**  Together with
-`TauCeti.isDGAlgebra_ginzburgTwoDifferential` this says that it has bidegree `(1, 0)`. -/
+/-- *The Ginzburg differential preserves the Adams grading.*  Together with
+{name}`TauCeti.isDGAlgebra_ginzburgTwoDifferential` this says that it has bidegree $`(1, 0)`. -/
 theorem ginzburgTwoDifferential_mem_gradeBy_ginzburgTwoAdamsDegree {n : ℕ}
     {x : pathAlgebra k (GinzburgQuiver Q)} (hx : x ∈ gradeBy k ginzburgTwoAdamsDegree n) :
     ginzburgTwoDifferential k x ∈ gradeBy k ginzburgTwoAdamsDegree n := by

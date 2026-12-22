@@ -12,12 +12,14 @@ public import Mathlib.CategoryTheory.Abelian.Opposite
 import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 import TauCeti.Algebra.Homology.CochainComplex.Opposite
 
+set_option doc.verso true
+
 /-!
 # The derived category of the opposite abelian category
 
 Reversing the direction of morphisms and the degrees of cochain complexes descends to an
 equivalence from the opposite derived category to the derived category of the opposite category.
-A single complex supported in degree `n` goes to a single complex supported in degree `-n`.
+A single complex supported in degree $`n` goes to a single complex supported in degree $`-n`.
 -/
 
 public section
@@ -56,8 +58,8 @@ noncomputable def opEquivalenceCompQIso :
       (CochainComplex.opEquivalence C).functor ⋙ Q :=
   (opLocalizerMorphism C).catCommSq _ _ |>.iso.symm
 
-/-- The opposite derived equivalence sends a single complex in degree `n` to a single complex
-in degree `-n`. -/
+/-- The opposite derived equivalence sends a single complex in degree {lean}`n` to a single complex
+in degree $`-n`. -/
 noncomputable def opEquivalenceSingleIso (n : ℤ) (X : C) :
     (opEquivalence C).functor.obj (op ((singleFunctor C n).obj X)) ≅
       (singleFunctor Cᵒᵖ (-n)).obj (op X) :=

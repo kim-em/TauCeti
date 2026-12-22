@@ -12,28 +12,38 @@ public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 public import Mathlib.RingTheory.QuotSMulTop
 public import TauCeti.CategoryTheory.Triangulated.LiftingObstruction
 public import TauCeti.RingTheory.Regular.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting of the triangle of a short exact sequence
 
-A short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` in an abelian category `C` gives a distinguished
-triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` in the derived category of `C` (Mathlib's
-`CategoryTheory.ShortComplex.ShortExact.singleTriangle`). Its connecting morphism vanishes exactly
-when the sequence splits in `C` (`CategoryTheory.ShortComplex.ShortExact.singleδ_eq_zero_iff`),
-because the functor from `C` to its derived category is fully faithful.
+A short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` in an abelian
+category $`C` gives a distinguished triangle
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]` in the derived category of
+$`C` (Mathlib's {name}`CategoryTheory.ShortComplex.ShortExact.singleTriangle`). Its connecting
+morphism vanishes exactly when the sequence splits in $`C`
+({forward}`CategoryTheory.ShortComplex.ShortExact.singleδ_eq_zero_iff`), because the functor from
+$`C` to its derived category is fully faithful.
 
-For a module `M` over a commutative ring `R` and an element `r` regular on `M`, this applies to
-`0 ⟶ M ⟶ M ⟶ M ⧸ r M ⟶ 0`, with first map multiplication by `r`: the connecting morphism vanishes
-exactly when `r M = M` (`IsSMulRegular.smulShortComplex_shortExact_singleδ_eq_zero_iff`). Over
-`ℤ` and for a prime `p`, the triangle of `0 ⟶ ℤ ⟶ ℤ ⟶ ℤ ⧸ p ⟶ 0` therefore does not split, while
-rationalization, an exact functor, sends its connecting morphism to zero, since it kills
-`ℤ ⧸ p`. More generally an exact functor `F` kills the connecting morphism exactly when the image
-sequence splits
-(`CategoryTheory.ShortComplex.ShortExact.mapDerivedCategory_map_singleδ_eq_zero_iff`), and
-localization at a submonoid containing `r` kills that of `0 ⟶ M ⟶ M ⟶ M ⧸ r M ⟶ 0`
-(`IsSMulRegular.localizedModuleFunctor_mapDerivedCategory_map_singleδ_eq_zero`). The case of `ℤ`
-shows that a triangulated functor which is not injective on the relevant morphisms cannot certify
-a splitting, in the sense of `CategoryTheory.Functor.isSplitEpi_map_mor₂_iff_of_injective`.
+For a module $`M` over a commutative ring $`R` and an element $`r` regular on $`M`, this applies to
+$`0 \longrightarrow M \longrightarrow M \longrightarrow M / r M \longrightarrow 0`, with first map
+multiplication by $`r`: the connecting morphism vanishes exactly when $`r M = M`
+({forward}`IsSMulRegular.smulShortComplex_shortExact_singleδ_eq_zero_iff`). Over $`\mathbb{Z}` and
+for a prime $`p`, the triangle of
+$`0 \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Z} / p \longrightarrow 0`
+therefore does not split, while rationalization, an exact functor, sends its connecting morphism to
+zero, since it kills $`\mathbb{Z} / p`. More generally an exact functor $`F` kills the connecting
+morphism exactly when the image sequence splits
+({forward}`CategoryTheory.ShortComplex.ShortExact.mapDerivedCategory_map_singleδ_eq_zero_iff`), and
+localization at a submonoid containing $`r` kills that of
+$`0 \longrightarrow M \longrightarrow M \longrightarrow M / r M \longrightarrow 0`
+({forward}`IsSMulRegular.localizedModuleFunctor_mapDerivedCategory_map_singleδ_eq_zero`). The case
+of $`\mathbb{Z}` shows that a triangulated functor which is not injective on the relevant morphisms
+cannot certify a splitting, in the sense of
+{name}`CategoryTheory.Functor.isSplitEpi_map_mor₂_iff_of_injective`.
 -/
 
 public section
@@ -47,16 +57,19 @@ namespace CategoryTheory.ShortComplex.ShortExact
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {S : ShortComplex C} (hS : S.ShortExact)
 
-/-- The connecting morphism `X₃ ⟶ X₁⟦1⟧` in the derived category of the triangle of a short exact
-sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` vanishes exactly when `X₂ ⟶ X₃` is a split epimorphism. -/
+/-- The connecting morphism $`X_3 \longrightarrow X_1[1]` in the derived category of the triangle of
+a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` vanishes exactly
+when $`X_2 \longrightarrow X_3` is a split epimorphism. -/
 theorem singleδ_eq_zero_iff : hS.singleδ = 0 ↔ IsSplitEpi S.g := by
   rw [← (DerivedCategory.singleFunctor C 0).isSplitEpi_iff S.g, ← hS.singleTriangle_mor₂,
     ← hS.singleTriangle_mor₃, Triangle.isSplitEpi_mor₂_iff hS.singleTriangle_distinguished]
 
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
 
-/-- An exact functor `F` sends the connecting morphism of the triangle of a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` to zero exactly when `F.map (X₂ ⟶ X₃)` is a split epimorphism. -/
+/-- An exact functor {lean}`F` sends the connecting morphism of the triangle of a short exact
+sequence $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` to zero
+exactly when $`F(X_2 \longrightarrow X_3)` is a split epimorphism. -/
 theorem mapDerivedCategory_map_singleδ_eq_zero_iff (F : C ⥤ D) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
     F.mapDerivedCategory.map hS.singleδ = 0 ↔ IsSplitEpi (F.map S.g) := by
@@ -72,17 +85,18 @@ namespace IsSMulRegular
 
 variable {R : Type u} [CommRing R] {M : ModuleCat.{v} R} {r : R} {S : Submonoid R}
 
-/-- If `r` is regular on `M`, the connecting morphism of the triangle of
-`0 ⟶ M ⟶ M ⟶ M ⧸ r M ⟶ 0`, with first map multiplication by `r`, vanishes exactly when
-`r M = M`. -/
+/-- If {lean}`r` is regular on {lean}`M`, the connecting morphism of the triangle of
+$`0 \longrightarrow M \longrightarrow M \longrightarrow M / r M \longrightarrow 0`, with first map
+multiplication by {lean}`r`, vanishes exactly when $`r M = M`. -/
 theorem smulShortComplex_shortExact_singleδ_eq_zero_iff
     [HasDerivedCategory.{w} (ModuleCat.{v} R)] (hr : IsSMulRegular M r) :
     hr.smulShortComplex_shortExact.singleδ = 0 ↔ r • (⊤ : Submodule R M) = ⊤ := by
   rw [ShortComplex.ShortExact.singleδ_eq_zero_iff, hr.isSplitEpi_smulShortComplex_g_iff]
 
-/-- If `r` is regular on `M` and lies in the submonoid `S`, localization at `S`, an exact functor,
-sends the connecting morphism of the triangle of `0 ⟶ M ⟶ M ⟶ M ⧸ r M ⟶ 0` to zero: it kills
-`M ⧸ r M`, so the localized sequence splits. -/
+/-- If {lean}`r` is regular on {lean}`M` and lies in the submonoid {lean}`S`, localization at
+{lean}`S`, an exact functor, sends the connecting morphism of the triangle of
+$`0 \longrightarrow M \longrightarrow M \longrightarrow M / r M \longrightarrow 0` to zero: it kills
+$`M / r M`, so the localized sequence splits. -/
 theorem localizedModuleFunctor_mapDerivedCategory_map_singleδ_eq_zero [Small.{v} R]
     [HasDerivedCategory.{w} (ModuleCat.{v} R)]
     [HasDerivedCategory.{w'} (ModuleCat.{v} (Localization S))] (hr : IsSMulRegular M r)

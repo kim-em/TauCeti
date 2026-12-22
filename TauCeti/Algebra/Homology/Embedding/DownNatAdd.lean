@@ -6,31 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.Embedding.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The embedding `n ↦ n + k` of `ComplexShape.down ℕ`
+# The embedding $`n \mapsto n + k` of {lean}`ComplexShape.down ℕ`
 
-Extending a chain complex indexed by `ℕ` along the embedding `n ↦ n + k` of `ComplexShape.down ℕ`
-into itself places it `k` degrees higher, with zero objects in the degrees below `k`. This is
-Mathlib's `ComplexShape.embeddingDown'Add 1 k`, restated for the shape `ComplexShape.down ℕ`
-(definitionally `ComplexShape.down' 1`) so that it applies to `ChainComplex C ℕ` and its instances
-are found there.
+Extending a chain complex indexed by $`\mathbb{N}` along the embedding $`n \mapsto n + k` of
+{lean}`ComplexShape.down ℕ` into itself places it $`k` degrees higher, with zero objects in the
+degrees below $`k`. This is Mathlib's {forward_lean}`ComplexShape.embeddingDown'Add 1 k`, restated
+for the shape {lean}`ComplexShape.down ℕ` (definitionally {lean}`ComplexShape.down' 1`) so that it
+applies to $`\operatorname{ChainComplex}(C, \mathbb{N})` and its instances are found there.
 
 ## Main definitions
 
-* `ComplexShape.embeddingDownNatAdd`: the embedding `n ↦ n + k` of `ComplexShape.down ℕ`.
+* {forward}`ComplexShape.embeddingDownNatAdd`: the embedding $`n \mapsto n + k` of
+  {lean}`ComplexShape.down ℕ`.
 
 ## Main results
 
-* `HomologicalComplex.isZero_extend_embeddingDownNatAdd_X`: below `k`, the extension is zero.
+* {forward}`HomologicalComplex.isZero_extend_embeddingDownNatAdd_X`: below $`k`, the extension is
+  zero.
 -/
 
 public section
 
 namespace ComplexShape
 
-/-- The embedding `n ↦ n + k` of `ComplexShape.down ℕ` into itself: Mathlib's
-`ComplexShape.embeddingDown'Add 1 k`, since `ComplexShape.down ℕ` unfolds to `down' 1`. -/
+/-- The embedding $`n \mapsto n + k` of {lean}`ComplexShape.down ℕ` into itself: Mathlib's
+{lean}`ComplexShape.embeddingDown'Add 1 k`, since {lean}`ComplexShape.down ℕ` unfolds to
+{lean}`down' 1`. -/
 def embeddingDownNatAdd (k : ℕ) :
     (ComplexShape.down ℕ).Embedding (ComplexShape.down ℕ) :=
   embeddingDown'Add (1 : ℕ) k
@@ -49,7 +55,7 @@ namespace HomologicalComplex
 
 open CategoryTheory Limits
 
-/-- Below `k`, a chain complex placed `k` degrees higher is zero. -/
+/-- Below {lean}`k`, a chain complex placed {lean}`k` degrees higher is zero. -/
 lemma isZero_extend_embeddingDownNatAdd_X {C : Type*} [Category* C] [HasZeroMorphisms C]
     [HasZeroObject C] (K : ChainComplex C ℕ) {k m : ℕ} (hm : m < k) :
     IsZero ((K.extend (ComplexShape.embeddingDownNatAdd k)).X m) :=

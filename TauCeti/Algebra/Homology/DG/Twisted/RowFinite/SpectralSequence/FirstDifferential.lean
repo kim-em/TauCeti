@@ -9,44 +9,50 @@ public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.Spl
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Action
 public import TauCeti.Algebra.Homology.ModuleCat.ShortExact
 import TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first differential of a row-finite index spectral sequence
 
-Let `m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators `P`,
-and let `ℳ` be a DG right module. On the first page of the index spectral sequence of the
-row-finite twisted complex (page `2` in Mathlib's numbering), the object at `(p, q)` is the
-cohomology in degree `p + q` of the graded piece of index `q + 1`, the complex of finite-support
+Let $`m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators $`P`,
+and let $`\mathcal{M}` be a DG right module. On the first page of the index spectral sequence of the
+row-finite twisted complex (page $`2` in Mathlib's numbering), the object at $`(p, q)` is the
+cohomology in degree $`p + q` of the graded piece of index $`q + 1`, the complex of finite-support
 families of coefficients on the generators of that index
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`). This file computes the
-differential of that page.
+({name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceFirstPageXIso`). This file computes
+the differential of that page.
 
-Extending a family on the generators of index `p` by zero, taking its row-finite twisted
-differential and restricting to the generators of index `q` gives a map between the graded
-pieces (`TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X`). For `q + 1 = p` it sends cycles
+Extending a family on the generators of index $`p` by zero, taking its row-finite twisted
+differential and restricting to the generators of index $`q` gives a map between the graded pieces
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X`). For $`q + 1 = p` it sends cycles
 to cycles: the twisted differential of a cycle extended by zero lies in the filtration stage of
-index `q`. The first differential sends the class of a cycle `f` to the class of its image
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequence_page_two_d_apply`).
+index $`q`. The first differential sends the class of a cycle $`f` to the class of its image
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequence_page_two_d_apply`).
 
-On a coefficient `α` inserted at a generator `x` of index `b + 1`, the image is the finite sum,
-over the generators `y` of index `b` in the row of `x`, of `α · m x y` inserted at `y`, up to the
-Koszul sign (`TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X_single`). This is the
-row-finite form of `TauCeti.TwistingCocycle.indexSpectralSequence_page_two_d_apply`: the rows are
-finite, so the sum is finite although there may be infinitely many generators of index `b`.
+On a coefficient $`\alpha` inserted at a generator $`x` of index $`b + 1`, the image is the finite
+sum, over the generators $`y` of index $`b` in the row of $`x`, of $`\alpha \cdot m x y` inserted at
+$`y`, up to the Koszul sign
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X_single`). This is the row-finite
+form of
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.FirstDifferential")}`TauCeti.TwistingCocycle.indexSpectralSequence_page_two_d_apply`:
+the rows are finite, so the sum is finite although there may be infinitely many generators of index
+$`b`.
 
 ## Main definitions
 
-* `TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X`: the restriction of the twisted
-  differential from the graded piece of index `p` to that of index `q`.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X`: the restriction of the twisted
+  differential from the graded piece of index $`p` to that of index $`q`.
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.d_indexGradedPieceD1X`: for `q + 1 = p`, it sends cycles to
-  cycles.
-* `TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X_single`: its value on a coefficient
+* {forward}`TauCeti.RowFiniteTwistingCocycle.d_indexGradedPieceD1X`: for $`q + 1 = p`, it sends
+  cycles to cycles.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexGradedPieceD1X_single`: its value on a coefficient
   inserted at one generator, as a finite sum over the row of that generator.
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequence_page_two_d_apply`: the differential of
-  the first page of the row-finite index spectral sequence.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequence_page_two_d_apply`: the
+  differential of the first page of the row-finite index spectral sequence.
 
 ## References
 
@@ -78,10 +84,10 @@ variable (m : RowFiniteTwistingCocycle 𝒜 dA P ind) (hM : IsDGRightModule hA �
 
 /-! ### The differential between two graded pieces -/
 
-/-- The restriction to the generators of index `q` of the row-finite twisted differential, from
-the degree-`n` term of the graded piece of index `p` to the degree-`(n + 1)` term of that of index
-`q`: a family on the generators of index `p` is extended by zero, and its twisted differential is
-restricted to the generators of index `q`. -/
+/-- The restriction to the generators of index {lean}`q` of the row-finite twisted differential,
+from the degree-{lean}`n` term of the graded piece of index {lean}`p` to the degree-$`(n + 1)` term
+of that of index {lean}`q`: a family on the generators of index {lean}`p` is extended by zero, and
+its twisted differential is restricted to the generators of index {lean}`q`. -/
 noncomputable def indexGradedPieceD1X (q p n : ℤ) :
     (rowFiniteIndexGradedPieceComplex ind hM p).X n →ₗ[R]
       (rowFiniteIndexGradedPieceComplex ind hM q).X (n + 1) :=
@@ -97,8 +103,8 @@ noncomputable def indexGradedPieceD1X (q p n : ℤ) :
       exact h) ∘ₗ
     (rowFiniteIndexGradedPieceComplexXEquiv hM p n).toLinearMap
 
-/-- `indexGradedPieceD1X` restricts the twisted differential of the family extended by zero to the
-generators of index `q`. -/
+/-- {name}`indexGradedPieceD1X` restricts the twisted differential of the family extended by zero to
+the generators of index {lean}`q`. -/
 @[simp]
 theorem rowFiniteIndexGradedPieceComplexXEquiv_indexGradedPieceD1X_apply (q p n : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM p).X n) (y : {y // ind y = q}) :
@@ -115,8 +121,8 @@ theorem rowFiniteIndexGradedPieceComplexXEquiv_indexGradedPieceD1X_apply (q p n 
 variable {m} (hm : ∀ x y, ind x ≤ ind y → m.m x y = 0)
 include hm
 
-/-- The twisted differential of a cycle of the graded piece of index `p = q + 1`, extended by
-zero, vanishes at the generators of index greater than `q`. -/
+/-- The twisted differential of a cycle of the graded piece of index $`p = q + 1`, extended by
+zero, vanishes at the generators of index greater than {lean}`q`. -/
 theorem coefficientDifferential_mapDomain_apply_eq_zero (q p : ℤ) (hqp : q + 1 = p) (n : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM p).X n)
     (hf : ((rowFiniteIndexGradedPieceComplex ind hM p).d n (n + 1)).hom f = 0) :
@@ -138,7 +144,7 @@ theorem coefficientDifferential_mapDomain_apply_eq_zero (q p : ℤ) (hqp : q + 1
     simpa using h.symm
 
 /-- The restriction of the twisted differential sends the cycles of the graded piece of index
-`p = q + 1` to cycles of the graded piece of index `q`. -/
+$`p = q + 1` to cycles of the graded piece of index {lean}`q`. -/
 theorem d_indexGradedPieceD1X (q p : ℤ) (hqp : q + 1 = p) (n : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM p).X n)
     (hf : ((rowFiniteIndexGradedPieceComplex ind hM p).d n (n + 1)).hom f = 0) :
@@ -158,9 +164,9 @@ theorem d_indexGradedPieceD1X (q p : ℤ) (hqp : q + 1 = p) (n : ℤ)
   simpa using key.symm
 
 omit hm in
-/-- **The restricted differential on one generator**: inserting `α` at a generator `x` of index
-`b + 1`, restricting the twisted differential to the generators of index `b` and evaluating at
-such a generator `y` gives `α · m x y`, up to the Koszul sign. -/
+/-- *The restricted differential on one generator*: inserting {lean}`α` at a generator {lean}`x` of
+index $`b + 1`, restricting the twisted differential to the generators of index {lean}`b` and
+evaluating at such a generator {lean}`y` gives $`\alpha \cdot m x y`, up to the Koszul sign. -/
 theorem rowFiniteIndexGradedPieceComplexXEquiv_indexGradedPieceD1X_single_apply {b : ℤ}
     (x : {x // ind x = b + 1}) (y : {y // ind y = b}) (n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (b + 1)).X n) :
@@ -191,10 +197,10 @@ theorem rowFiniteIndexGradedPieceComplexXEquiv_indexGradedPieceD1X_single_apply 
   exact smul_comm _ _ _
 
 omit hm in
-/-- **The restricted differential on one generator, as a finite sum**: inserting `α` at a
-generator `x` of index `b + 1` and restricting the twisted differential to the generators of index
-`b` gives the sum, over the generators `y` of index `b` in the row of `x`, of `α · m x y` inserted
-at `y`, up to the Koszul sign. -/
+/-- *The restricted differential on one generator, as a finite sum*: inserting {lean}`α` at a
+generator {lean}`x` of index $`b + 1` and restricting the twisted differential to the generators of
+index {lean}`b` gives the sum, over the generators $`y` of index {lean}`b` in the row of {lean}`x`,
+of $`\alpha \cdot m x y` inserted at $`y`, up to the Koszul sign. -/
 theorem indexGradedPieceD1X_single {b : ℤ} (x : {x // ind x = b + 1}) (n : ℤ)
     (α : (shiftedModuleComplex.{uR, uA, uM, uP} hM (b + 1)).X n) :
     m.indexGradedPieceD1X hM b (b + 1) n (((rowFiniteIndexGradedPieceSingle hM ind x).f n).hom α) =
@@ -237,10 +243,10 @@ private theorem page_two_d_comp_eq (a b : ℤ) :
     HomologicalComplex.homologyMapIso_inv, HomologicalComplex.homologyMapIso_hom,
     Category.assoc, Iso.inv_hom_id_assoc]
 
-/-- **A cycle of a graded piece lifts to the index filtration.** A cycle `f` of the graded piece
-of index `b + 1` is the projection of an element `s` of the `(b + 1)`-st stage of the filtration,
-whose differential is the image of an element `w` of the `b`-th stage projecting to the
-restriction of the twisted differential of `f` to the generators of index `b`. -/
+/-- *A cycle of a graded piece lifts to the index filtration.* A cycle {lean}`f` of the graded piece
+of index $`b + 1` is the projection of an element $`s` of the $`(b + 1)`-st stage of the filtration,
+whose differential is the image of an element $`w` of the {lean}`b`-th stage projecting to the
+restriction of the twisted differential of {lean}`f` to the generators of index {lean}`b`. -/
 private theorem exists_lift_indexGradedPieceD1X (a b : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM (b + 1)).X (a + b))
     (hf : ((rowFiniteIndexGradedPieceComplex ind hM (b + 1)).d (a + b) (a + b + 1)).hom f = 0) :
@@ -303,8 +309,8 @@ private theorem exists_lift_indexGradedPieceD1X (a b : ℤ)
         simp only [hw, hef, f₀]))
   exact ⟨s', w, hofLE, hprojs, hprojw⟩
 
-/-- The transition map of the index filtration sends the image of `w` to the differential of the
-image of `s`, when it sends `w` to the differential of `s`. -/
+/-- The transition map of the index filtration sends the image of {lean}`w` to the differential of
+the image of $`s`, when it sends {lean}`w` to the differential of $`s`. -/
 private theorem indexFiltrationFunctor_map_objIso_inv_apply (a b : ℤ)
     (s' : (m.indexCochainComplex hM hm (b + 1)).X (a + b))
     (w : (m.indexCochainComplex hM hm b).X (a + b + 1))
@@ -332,8 +338,8 @@ private theorem indexFiltrationFunctor_map_objIso_inv_apply (a b : ℤ)
     (((m.indexCochainComplex hM hm (b + 1)).d (a + b) (a + b + 1)).hom s'))
     (m.indexFiltrationFunctorObjIso hM hm (b + 1)).inv_hom_id).symm
 
-/-- The image in the cokernel of the transition map of the image of `s'` is the image of `f`, when
-`s'` projects to `f` in the graded piece. -/
+/-- The image in the cokernel of the transition map of the image of {lean}`s'` is the image of
+{lean}`f`, when {lean}`s'` projects to {lean}`f` in the graded piece. -/
 private theorem cokernel_π_objIso_inv_apply (a b : ℤ)
     (s' : (m.indexCochainComplex hM hm (b + 1)).X (a + b))
     (f : (rowFiniteIndexGradedPieceComplex ind hM (b + 1)).X (a + b))
@@ -360,8 +366,9 @@ private theorem cokernel_π_objIso_inv_apply (a b : ℤ)
   rw [h₁] at h₂
   exact h₂.symm
 
-/-- The image in the cokernel of the inclusion `F_{b-1} ⟶ F_b` of the image of `w` is the
-restriction of the twisted differential of `f`, when `w` projects to it in the graded piece. -/
+/-- The image in the cokernel of the inclusion $`F_{b-1} \longrightarrow F_b` of the image of
+{lean}`w` is the restriction of the twisted differential of {lean}`f`, when {lean}`w` projects to it
+in the graded piece. -/
 private theorem cokernel_π_objIso_inv_apply_d1X (a b : ℤ)
     (w : (m.indexCochainComplex hM hm b).X (a + b + 1))
     (f : (rowFiniteIndexGradedPieceComplex ind hM (b + 1)).X (a + b))
@@ -382,11 +389,11 @@ private theorem cokernel_π_objIso_inv_apply_d1X (a b : ℤ)
       (m.indexFiltrationFunctorObjIso hM hm b).inv_hom_id] at h₁
   exact h₁.trans hprojw
 
-/-- **The first differential of the row-finite index spectral sequence.** On the first page
-(page `2` in Mathlib's numbering), the differential from `(a, b)` to `(a + 2, b - 1)` sends the
-class of a cycle `f` of the graded piece of the generators of index `b + 1` to the class of the
-restriction of the twisted differential of `f`, extended by zero, to the generators of index
-`b`. -/
+/-- *The first differential of the row-finite index spectral sequence.* On the first page (page $`2`
+in Mathlib's numbering), the differential from $`(a, b)` to $`(a + 2, b - 1)` sends the class of a
+cycle {lean}`f` of the graded piece of the generators of index $`b + 1` to the class of the
+restriction of the twisted differential of {lean}`f`, extended by zero, to the generators of index
+{lean}`b`. -/
 theorem indexSpectralSequence_page_two_d_apply (a b : ℤ)
     (f : (rowFiniteIndexGradedPieceComplex ind hM (b + 1)).X (a + b))
     (hf : ((rowFiniteIndexGradedPieceComplex ind hM (b + 1)).d (a + b) (a + b + 1)).hom f = 0) :

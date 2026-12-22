@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Homology.GorensteinProjective.Presentation
 public import TauCeti.RingTheory.Regular.ProjectiveDimension
 public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension over the ambient ring of a hypersurface
 
-Let `w` be a nonzerodivisor of a commutative ring `S`. If `S` has finite global dimension,
-a finitely generated Gorenstein-projective module over `S/(w)` has projective dimension at most
-one over `S`. In particular this holds when `S` is regular local, or more generally regular of
+Let $`w` be a nonzerodivisor of a commutative ring $`S`. If $`S` has finite global dimension,
+a finitely generated Gorenstein-projective module over $`S/(w)` has projective dimension at most
+one over $`S`. In particular this holds when $`S` is regular local, or more generally regular of
 finite Krull dimension.
 
 This is the projective-dimension input to the construction of matrix factorizations from
@@ -22,27 +25,28 @@ Gorenstein-projective modules: over a Noetherian ambient ring such a module admi
 resolution by finitely generated projectives. It does not assert that the module is projective
 over the hypersurface ring.
 
-Restriction of scalars takes a projective `S/(w)`-module to an `S`-module of projective dimension
+Restriction of scalars takes a projective $`S/(w)`-module to an $`S`-module of projective dimension
 at most one. The short exact copresentations from a complete resolution then lower any uniform
 finite bound on the restricted Gorenstein-projective modules until that bound is one. Only the
 copresentations are needed; no comparison of singularity categories is assumed.
 
 ## Main results
 
-In the namespace `TauCeti.IsGorensteinProjective`:
+In the namespace {name}`TauCeti.IsGorensteinProjective`:
 
-* `hasProjectiveDimensionLE_restrictScalars_quotient`: a finitely generated Gorenstein-projective
-  `S/(w)`-module has projective dimension at most `1` over `S` when `S` has finite global
-  dimension, with specializations
-  `hasProjectiveDimensionLE_restrictScalars_quotient_of_isRegularLocalRing` and
-  `hasProjectiveDimensionLE_restrictScalars_quotient_of_isRegularRing`.
+* {forward (full := TauCeti.IsGorensteinProjective.hasProjectiveDimensionLE_restrictScalars_quotient)}`hasProjectiveDimensionLE_restrictScalars_quotient`:
+  a finitely generated Gorenstein-projective $`S/(w)`-module has projective dimension at most $`1`
+  over $`S` when $`S` has finite global dimension, with specializations
+  {forward (full := TauCeti.IsGorensteinProjective.hasProjectiveDimensionLE_restrictScalars_quotient_of_isRegularLocalRing)}`hasProjectiveDimensionLE_restrictScalars_quotient_of_isRegularLocalRing`
+  and
+  {forward (full := TauCeti.IsGorensteinProjective.hasProjectiveDimensionLE_restrictScalars_quotient_of_isRegularRing)}`hasProjectiveDimensionLE_restrictScalars_quotient_of_isRegularRing`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical Surveys
-  and Monographs **262**, American Mathematical Society (2021), Section 4.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical Surveys
+  and Monographs *262*, American Mathematical Society (2021), Section 4.
 -/
 
 public section
@@ -57,7 +61,7 @@ variable {S : Type u} [CommRing S] {w : S}
 
 /-- Over a hypersurface in a ring of finite global dimension, a finitely generated
 Gorenstein-projective module has projective dimension at most one over the ambient ring.
-The global-dimension hypothesis ranges over all modules in the universe of `S`. -/
+The global-dimension hypothesis ranges over all modules in the universe of {lean}`S`. -/
 theorem hasProjectiveDimensionLE_restrictScalars_quotient
     {M : ModuleCat.{u} (S ⧸ Ideal.span {w})}
     (hM : IsGorensteinProjective (S ⧸ Ideal.span {w}) M)

@@ -11,76 +11,82 @@ public import TauCeti.Algebra.Homology.SpectralObject.PageHomology
 public import TauCeti.CategoryTheory.Limits.ColimitOfEpi
 import Mathlib.Data.Fintype.Order
 import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Vanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the colimit index spectral sequence under condition (B)
 
-Let `S` be a continuation system over a preorder `ι`, over a differential graded algebra
-concentrated in cohomological degrees `≤ 0`, with coefficients in a differential graded right
-module `ℳ`. The index spectral sequences of its twisted complexes, from `E₂` on, form a functor on
-`ι` (`TauCeti.ContinuationSystem.indexSpectralSequenceFunctor`), whose colimit has as second page
-the direct limit of the classical homologies
-(`TauCeti.ContinuationSystem.isColimitColimitSecondPageXCocone`). This file proves that the colimit
-spectral sequence converges to the direct limit of the cohomology of the system under condition (B)
-of Barraud–Damian–Humilière–Oancea, Theorem 3.49(ii): the cohomology of the coefficients vanishes
-in degrees `< k₀` (in the homological grading of the source, `H_*(𝓕)` is bounded above), and the
-direct limit of the classical homologies vanishes in index `≥ b` (the classical symplectic
-homologies `SH_*(W; H_q(𝓕))` are bounded above uniformly in `q`). Then on every page `r ≥ 3` with
-`b ≤ q + r - 1` and `p + 2q + 3 < k₀ + r`, the term at `(p, q)` of the colimit spectral sequence is
-the graded piece `colim F_{q+1} H^{p+q} / colim F_q H^{p+q}` of the filtration of the direct limit
-of the cohomology by the direct limits of the pieces `F_q H^{p+q}`
-(`TauCeti.ContinuationSystem.colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot`).
+Let $`S` be a continuation system over a preorder $`\iota`, over a differential graded algebra
+concentrated in cohomological degrees $`\le 0`, with coefficients in a differential graded right
+module $`\mathcal{M}`. The index spectral sequences of its twisted complexes, from $`E_2` on, form a
+functor on $`\iota` ({name}`TauCeti.ContinuationSystem.indexSpectralSequenceFunctor`), whose colimit
+has as second page the direct limit of the classical homologies
+({name}`TauCeti.ContinuationSystem.isColimitColimitSecondPageXCocone`). This file proves that the
+colimit spectral sequence converges to the direct limit of the cohomology of the system under
+condition (B) of Barraud–Damian–Humilière–Oancea, Theorem 3.49(ii): the cohomology of the
+coefficients vanishes in degrees $`< k_0` (in the homological grading of the source,
+$`H_*(\mathcal{F})` is bounded above), and the direct limit of the classical homologies vanishes in
+index $`\ge b` (the classical symplectic homologies $`\operatorname{SH}_*(W; H_q(\mathcal{F}))` are
+bounded above uniformly in $`q`). Then on every page $`r \ge 3` with $`b \le q + r - 1` and
+$`p + 2q + 3 < k_0 + r`, the term at $`(p, q)` of the colimit spectral sequence is the graded piece
+$`\operatorname{colim}(F_{q+1}, H)^{p+q} / \operatorname{colim}(F_q, H)^{p+q}` of the filtration of
+the direct limit of the cohomology by the direct limits of the pieces $`F_q H^{p+q}`
+({forward}`TauCeti.ContinuationSystem.colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot`).
 
 Unlike
-`TauCeti.ContinuationSystem.indexSpectralSequenceFunctorPageXNatIsoAbutmentGradedOfIndBoundedAbove`,
-no common bound on the indices of the generators of the stages is assumed: the stage `i` has its own
-largest index `bᵢ`, and its index spectral sequence has converged at `(p, q)` only from the page
-`bᵢ - q + 1` on, a page that depends on `i`. The proof does not compare the stages on a common page.
+{name}`TauCeti.ContinuationSystem.indexSpectralSequenceFunctorPageXNatIsoAbutmentGradedOfIndBoundedAbove`,
+no common bound on the indices of the generators of the stages is assumed: the stage $`i` has its
+own largest index $`b_i`, and its index spectral sequence has converged at $`(p, q)` only from the
+page $`b_i - q + 1` on, a page that depends on $`i`. The proof does not compare the stages on a
+common page.
 
-* *The differentials leaving `(p, q)` vanish on every stage from the page `r` on*, since their
+* _The differentials leaving $`(p, q)` vanish on every stage from the page $`r` on_, since their
   targets sit on the first page in the cohomology of a graded piece in a coefficient degree below
-  `k₀` (`TauCeti.TwistingCocycle.isZero_indexSpectralSequence_page_X_of_cohomologyGrading_eq_bot`).
-  So each stage has the quotient maps `E_{r'} ↠ E_{r'+1}` at `(p, q)`
-  (`CategoryTheory.SpectralSequence.pageXToNextPageX`), natural in the stage
-  (`TauCeti.ContinuationSystem.indexNextPageXNatTrans`).
-* *The differentials arriving at `(p, q)` vanish in the colimit from the page `r` on*, since their
-  sources have index `≥ b`. The kernel of `E_{r'} ↠ E_{r'+1}` at a stage is the image of the
-  differential arriving at `(p, q)`, so, when colimits of shape `ι` in `ModuleCat R` are exact
-  (as for a filtered `ι`), which is assumed from here on, the colimit of the quotient maps is an
-  isomorphism
-  (`TauCeti.ContinuationSystem.isIso_colimMap_indexNextPageXNatTrans`).
+  $`k_0`
+  ({name}`TauCeti.TwistingCocycle.isZero_indexSpectralSequence_page_X_of_cohomologyGrading_eq_bot`).
+  So each stage has the quotient maps $`E_{r'} \twoheadrightarrow E_{r'+1}` at $`(p, q)`
+  ({name}`CategoryTheory.SpectralSequence.pageXToNextPageX`), natural in the stage
+  ({forward}`TauCeti.ContinuationSystem.indexNextPageXNatTrans`).
+* _The differentials arriving at $`(p, q)` vanish in the colimit from the page $`r` on_, since their
+  sources have index $`\ge b`. The kernel of $`E_{r'} \twoheadrightarrow E_{r'+1}` at a stage is the
+  image of the differential arriving at $`(p, q)`, so, when colimits of shape $`\iota` in
+  {name}`ModuleCat` over $`R` are exact (as for a filtered $`\iota`), which is assumed from here on,
+  the colimit of the quotient maps is an isomorphism
+  ({forward}`TauCeti.ContinuationSystem.isIso_colimMap_indexNextPageXNatTrans`).
 * The quotient maps of a stage are the canonical maps between the pages of its spectral object
-  (`CategoryTheory.Abelian.SpectralObject.pageXToNextPageX_eq_spectralSequencePageXToPageX`). So the
-  epimorphism `σᵢ` from the page `r` of the stage onto the graded piece of its abutment
-  (`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty`), which needs only the
-  vanishing below, factors through each later page; on a page late enough for the stage it is the
-  strong convergence isomorphism. Hence `σ` is natural in the stage
-  (`TauCeti.ContinuationSystem.indexPageXToAbutmentGradedNatTrans`), and the leg of the colimit
-  at `i` factors through `σᵢ`.
+  ({name}`CategoryTheory.Abelian.SpectralObject.pageXToNextPageX_eq_spectralSequencePageXToPageX`).
+  So the epimorphism $`\sigma_i` from the page $`r` of the stage onto the graded piece of its
+  abutment ({name}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty`), which
+  needs only the vanishing below, factors through each later page; on a page late enough for the
+  stage it is the strong convergence isomorphism. Hence $`\sigma` is natural in the stage
+  ({forward}`TauCeti.ContinuationSystem.indexPageXToAbutmentGradedNatTrans`), and the leg of the
+  colimit at $`i` factors through $`\sigma_i`.
 
 A natural epimorphism through which the legs of a colimit factor does not change the colimit
-(`CategoryTheory.Limits.IsColimit.ofEpiFac`), so the term at `(p, q)` of the colimit spectral
+({name}`CategoryTheory.Limits.IsColimit.ofEpiFac`), so the term at $`(p, q)` of the colimit spectral
 sequence is the direct limit of the graded pieces of the abutments, which is the graded piece of
 the filtration of the direct limit
-(`TauCeti.ContinuationSystem.isColimitCokernelColimMapAbutmentGradedCocone`).
-In each degree `n` that filtration vanishes for `n + q < k₀`
-(`TauCeti.ContinuationSystem.isZero_colimit_indexAbutmentFiltrationFunctor_of_add_lt`).
+({name}`TauCeti.ContinuationSystem.isColimitCokernelColimMapAbutmentGradedCocone`).
+In each degree $`n` that filtration vanishes for $`n + q < k_0`
+({name}`TauCeti.ContinuationSystem.isZero_colimit_indexAbutmentFiltrationFunctor_of_add_lt`).
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.isColimitIndexPageXAbutmentGradedCocone`:
-  under condition (B), the term at `(p, q)` of a late page of the colimit spectral sequence is the
+* {forward}`TauCeti.ContinuationSystem.isColimitIndexPageXAbutmentGradedCocone`:
+  under condition (B), the term at $`(p, q)` of a late page of the colimit spectral sequence is the
   direct limit of the graded pieces of the abutments of the stages.
-* `TauCeti.ContinuationSystem.colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot`: it is the
-  graded piece of the filtration of the direct limit of the cohomology, compatibly with the legs of
-  the colimits
-  (`TauCeti.ContinuationSystem.ι_colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot_hom`).
+* {forward}`TauCeti.ContinuationSystem.colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot`: it
+  is the graded piece of the filtration of the direct limit of the cohomology, compatibly with the
+  legs of the colimits
+  ({forward}`TauCeti.ContinuationSystem.ι_colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot_hom`).
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.7, Theorem 3.49.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 2.6.15 (filtered colimits of modules are exact).
 -/
 
@@ -104,8 +110,8 @@ namespace ContinuationSystem
 variable {ι : Type w} [Preorder ι] (S : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι)
   (hM : IsDGRightModule h ℳ dM) (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
 
-/-- The terms at `pq` of the page `r` of the index spectral sequences of the system, as a functor
-on `ι`. -/
+/-- The terms at {lean}`pq` of the page {lean}`r` of the index spectral sequences of the system, as
+a functor on {lean}`ι`. -/
 noncomputable abbrev indexPageXFunctor (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ) :
     ι ⥤ ModuleCat.{max uP uM} R :=
   S.indexSpectralSequenceFunctor hM h𝒜 ⋙
@@ -115,9 +121,9 @@ noncomputable abbrev indexPageXFunctor (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ
 variable {k₀ : ℤ} (hHk : ∀ k, k < k₀ → hM.cohomologyGrading k = ⊥)
 
 include hHk in
-/-- **On every stage, the differentials leaving `(p, q)` vanish from the page `r` on**, as soon as
-`p + 2q + 3 < k₀ + r`: their targets vanish, by
-`TauCeti.TwistingCocycle.isZero_indexSpectralSequence_page_X_of_cohomologyGrading_eq_bot`. -/
+/-- *On every stage, the differentials leaving $`(p, q)` vanish from the page {lean}`r` on*, as soon
+as $`p + 2q + 3 < k_0 + r`: their targets vanish, by
+{name}`TauCeti.TwistingCocycle.isZero_indexSpectralSequence_page_X_of_cohomologyGrading_eq_bot`. -/
 theorem indexSpectralSequence_page_d_eq_zero_of_cohomologyGrading_eq_bot (i : ι) (r : ℤ)
     (hr : 2 ≤ r) (pq : ℤ × ℤ) (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) :
     (((S.m i).indexSpectralSequence dM hM).page r hr).d pq (pq + (r, 1 - r)) = 0 :=
@@ -125,8 +131,8 @@ theorem indexSpectralSequence_page_d_eq_zero_of_cohomologyGrading_eq_bot (i : ι
     (hHk _ (by simp only [Prod.fst_add, Prod.snd_add]; omega))).eq_of_tgt _ _
 
 include hHk in
-/-- On every stage, the stage `F_{q-r+2}` of the index filtration has no cohomology in degree
-`p + q + 1` as soon as `p + 2q + 3 < k₀ + r`, read in the spectral object of the filtration. -/
+/-- On every stage, the stage $`F_{q-r+2}` of the index filtration has no cohomology in degree
+$`p + q + 1` as soon as $`p + 2q + 3 < k_0 + r`, read in the spectral object of the filtration. -/
 theorem isZero_indexSpectralObject_H_bot (i : ι) (r : ℤ) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) :
     IsZero (((CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
@@ -137,11 +143,11 @@ theorem isZero_indexSpectralObject_H_bot (i : ι) (r : ℤ) (pq : ℤ × ℤ)
     ((S.m i).isZero_homology_twistedIndexSubobject_of_cohomologyGrading_eq_bot hM
       fun _ _ ↦ hHk _ (by omega))
 
-/-- **The quotient maps `E_r ↠ E_{r+1}` at `(p, q)` of the stages, as a natural transformation.**
-When `p + 2q + 3 < k₀ + r`, the differentials of the page `r` leaving `(p, q)` vanish on every
-stage, and the quotient maps `CategoryTheory.SpectralSequence.pageXToNextPageX` of the index
-spectral sequences form a natural transformation between the terms at `(p, q)` of the pages `r`
-and `r + 1`. -/
+/-- *The quotient maps $`E_r \twoheadrightarrow E_{r+1}` at $`(p, q)` of the stages, as a natural
+transformation.* When $`p + 2q + 3 < k_0 + r`, the differentials of the page {lean}`r` leaving
+$`(p, q)` vanish on every stage, and the quotient maps
+{name}`CategoryTheory.SpectralSequence.pageXToNextPageX` of the index spectral sequences form a
+natural transformation between the terms at $`(p, q)` of the pages {lean}`r` and $`r + 1`. -/
 noncomputable def indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) :
     S.indexPageXFunctor hM h𝒜 r hr pq ⟶ S.indexPageXFunctor hM h𝒜 (r + 1) (by omega) pq where
@@ -162,8 +168,9 @@ noncomputable def indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × �
     rw [Iso.eq_inv_comp, ← S.indexSpectralSequenceFunctor_map_hom_f_assoc hM h𝒜 g (r + 1)
       (by omega) pq, Iso.hom_inv_id, Category.comp_id]
 
-/-- The component of `indexNextPageXNatTrans` at `i` is the quotient map `E_r ↠ E_{r+1}` of the
-index spectral sequence of the stage `i`, read on the terms of `indexSpectralSequenceFunctor`. -/
+/-- The component of {name}`indexNextPageXNatTrans` at {lean}`i` is the quotient map
+$`E_r \twoheadrightarrow E_{r+1}` of the index spectral sequence of the stage {lean}`i`, read on the
+terms of {name}`indexSpectralSequenceFunctor`. -/
 @[simp]
 theorem indexNextPageXNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (i : ι) :
@@ -176,23 +183,24 @@ theorem indexNextPageXNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
         (S.indexSpectralSequenceFunctorObjPageXIso hM h𝒜 i (r + 1) (by omega) pq).inv :=
   (rfl)
 
-/-- The differentials of the pages `r` of the index spectral sequences from `pq₀` to `pq`, as a
-natural transformation on `ι`. -/
+/-- The differentials of the pages {lean}`r` of the index spectral sequences from {lean}`pq₀` to
+{lean}`pq`, as a natural transformation on {lean}`ι`. -/
 noncomputable def indexPageDNatTrans (r : ℤ) (hr : 3 ≤ r) (pq₀ pq : ℤ × ℤ) :
     S.indexPageXFunctor hM h𝒜 r hr pq₀ ⟶ S.indexPageXFunctor hM h𝒜 r hr pq :=
   Functor.whiskerLeft (S.indexSpectralSequenceFunctor hM h𝒜 ⋙
     SpectralSequence.pageFunctor (ModuleCat.{max uP uM} R) _ 3 r hr)
     (HomologicalComplex.dNatTrans (ModuleCat.{max uP uM} R) _ pq₀ pq)
 
-/-- The component of `indexPageDNatTrans` at `i` is the differential of the page `r`. -/
+/-- The component of {name}`indexPageDNatTrans` at {lean}`i` is the differential of the page
+{lean}`r`. -/
 @[simp]
 theorem indexPageDNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq₀ pq : ℤ × ℤ) (i : ι) :
     (S.indexPageDNatTrans hM h𝒜 r hr pq₀ pq).app i =
       (((S.indexSpectralSequenceFunctor hM h𝒜).obj i).page r hr).d pq₀ pq :=
   (rfl)
 
-/-- The differential of the page `r` arriving at `(p, q)` followed by the quotient map to the page
-`r + 1` vanishes. -/
+/-- The differential of the page {lean}`r` arriving at $`(p, q)` followed by the quotient map to the
+page $`r + 1` vanishes. -/
 @[reassoc (attr := simp)]
 theorem indexPageDNatTrans_comp_indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) :
@@ -201,8 +209,8 @@ theorem indexPageDNatTrans_comp_indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) 
   ext i : 2
   simp [indexSpectralSequenceFunctor_obj_page_d]
 
-/-- At every stage, the differential of the page `r` arriving at `(p, q)` followed by the
-quotient map to the page `r + 1` is exact. -/
+/-- At every stage, the differential of the page {lean}`r` arriving at $`(p, q)` followed by the
+quotient map to the page $`r + 1` is exact. -/
 theorem exact_indexPageDNatTrans_indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) :
     (ShortComplex.mk _ _
@@ -221,9 +229,9 @@ theorem exact_indexPageDNatTrans_indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r)
   · simp [indexSpectralSequenceFunctor_obj_page_d]
   · simp
 
-/-- The canonical map from the page `r` to a later page `r'` at `(p, q)` of the stage `i`: the map
-`spectralSequencePageXToPageX r r'` of the spectral object of its index filtration, read on the
-terms of `indexSpectralSequenceFunctor`. -/
+/-- The canonical map from the page {lean}`r` to a later page {lean}`r'` at $`(p, q)` of the stage
+{lean}`i`: the map $`\operatorname{spectralSequencePageXToPageX}(r, r')` of the spectral object of
+its index filtration, read on the terms of {name}`indexSpectralSequenceFunctor`. -/
 noncomputable def indexPageXToPageXApp (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (r' : ℤ) (hrr' : r ≤ r') (i : ι) :
     (((S.indexSpectralSequenceFunctor hM h𝒜).obj i).page r hr).X pq ⟶
@@ -235,8 +243,9 @@ noncomputable def indexPageXToPageXApp (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ
       (S.isZero_indexSpectralObject_H_bot hM hHk i r' pq (by omega)) ≫
     (S.indexSpectralSequenceFunctorObjPageXIso hM h𝒜 i r' (hr.trans hrr') pq).inv
 
-/-- `indexPageXToPageXApp` is the map `spectralSequencePageXToPageX r r'` of the spectral object of
-the index filtration of the stage `i`, conjugated by `indexSpectralSequenceFunctorObjPageXIso`. -/
+/-- {name}`indexPageXToPageXApp` is the map $`\operatorname{spectralSequencePageXToPageX}(r, r')` of
+the spectral object of the index filtration of the stage {lean}`i`, conjugated by
+{name}`indexSpectralSequenceFunctorObjPageXIso`. -/
 theorem indexPageXToPageXApp_def (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (r' : ℤ) (hrr' : r ≤ r') (i : ι) :
     S.indexPageXToPageXApp hM h𝒜 hHk r hr pq hrk r' hrr' i =
@@ -248,15 +257,15 @@ theorem indexPageXToPageXApp_def (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
         (S.indexSpectralSequenceFunctorObjPageXIso hM h𝒜 i r' (hr.trans hrr') pq).inv :=
   (rfl)
 
-/-- The canonical map from the page `r` to itself is the identity. -/
+/-- The canonical map from the page {lean}`r` to itself is the identity. -/
 @[simp]
 theorem indexPageXToPageXApp_self (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (i : ι) :
     S.indexPageXToPageXApp hM h𝒜 hHk r hr pq hrk r le_rfl i = 𝟙 _ := by
   simp [indexPageXToPageXApp_def]
 
-/-- The canonical map to the page `r' + 1` is the canonical map to the page `r'` followed by the
-quotient map `E_{r'} ↠ E_{r'+1}`. -/
+/-- The canonical map to the page $`r' + 1` is the canonical map to the page {lean}`r'` followed by
+the quotient map $`E_{r'} \twoheadrightarrow E_{r'+1}`. -/
 theorem indexPageXToPageXApp_add_one (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (r' : ℤ) (hrr' : r ≤ r') (i : ι) :
     S.indexPageXToPageXApp hM h𝒜 hHk r hr pq hrk (r' + 1) (by omega) i =
@@ -269,7 +278,8 @@ theorem indexPageXToPageXApp_add_one (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (S.isZero_indexSpectralObject_H_bot hM hHk i (r' + 1) pq (by omega)),
     spectralSequencePageXToPageX_comp_assoc]
 
-/-- The canonical maps from the page `r` to the page `r'` commute with the maps of the system. -/
+/-- The canonical maps from the page {lean}`r` to the page {lean}`r'` commute with the maps of the
+system. -/
 theorem indexPageXToPageXApp_naturality (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) {i j : ι} (g : i ⟶ j) (r' : ℤ) (hrr' : r ≤ r') :
     (S.indexPageXFunctor hM h𝒜 r hr pq).map g ≫
@@ -285,16 +295,17 @@ theorem indexPageXToPageXApp_naturality (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × �
       Category.assoc, NatTrans.naturality]
   | pred r' hr' _ => omega
 
-/-- **The canonical maps from the page `r` to a later page `r'` at `(p, q)`, as a natural
-transformation**: the maps `spectralSequencePageXToPageX r r'` of the stages, which only need the
-differentials leaving `(p, q)` to vanish. -/
+/-- *The canonical maps from the page {lean}`r` to a later page {lean}`r'` at $`(p, q)`, as a
+natural transformation*: the maps $`\operatorname{spectralSequencePageXToPageX}(r, r')` of the
+stages, which only need the differentials leaving $`(p, q)` to vanish. -/
 noncomputable def indexPageXToPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (r' : ℤ) (hrr' : r ≤ r') :
     S.indexPageXFunctor hM h𝒜 r hr pq ⟶ S.indexPageXFunctor hM h𝒜 r' (hr.trans hrr') pq where
   app := S.indexPageXToPageXApp hM h𝒜 hHk r hr pq hrk r' hrr'
   naturality _ _ g := S.indexPageXToPageXApp_naturality hM h𝒜 hHk r hr pq hrk g r' hrr'
 
-/-- The components of `indexPageXToPageXNatTrans` are the maps `indexPageXToPageXApp`. -/
+/-- The components of {name}`indexPageXToPageXNatTrans` are the maps {name}`indexPageXToPageXApp`.
+-/
 @[simp]
 theorem indexPageXToPageXNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (r' : ℤ) (hrr' : r ≤ r') (i : ι) :
@@ -302,10 +313,11 @@ theorem indexPageXToPageXNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
       S.indexPageXToPageXApp hM h𝒜 hHk r hr pq hrk r' hrr' i :=
   (rfl)
 
-/-- The epimorphism from the page `r` of the stage `i` at `(p, q)` onto the graded piece
-`F_{q+1} H^{p+q} / F_q H^{p+q}` of its abutment: the map `spectralSequencePageXToEInfty` of the
-spectral object of its index filtration, which only needs the differentials leaving `(p, q)` to
-vanish, followed by the identification of `E^{p+q}(⊥ ≤ q ≤ q + 1 ≤ ⊤)` with the graded piece. -/
+/-- The epimorphism from the page {lean}`r` of the stage {lean}`i` at $`(p, q)` onto the graded
+piece $`F_{q+1} H^{p+q} / F_q H^{p+q}` of its abutment: the map
+{name}`spectralSequencePageXToEInfty` of the spectral object of its index filtration, which only
+needs the differentials leaving $`(p, q)` to vanish, followed by the identification of
+$`E^{p+q}(\bot \le q \le q + 1 \le \top)` with the graded piece. -/
 noncomputable def indexPageXToAbutmentGradedApp (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (i : ι) :
     (((S.indexSpectralSequenceFunctor hM h𝒜).obj i).page r hr).X pq ⟶
@@ -320,9 +332,9 @@ noncomputable def indexPageXToAbutmentGradedApp (r : ℤ) (hr : 3 ≤ r) (pq : �
         ((S.m i).twistedIndexSubobject_mono hM))).EInftyIsoCokernel
       pq.2 (pq.1 + pq.2)).hom
 
-/-- `indexPageXToAbutmentGradedApp` is the map `spectralSequencePageXToEInfty` of the spectral
-object of the index filtration of the stage `i`, read on the terms of
-`indexSpectralSequenceFunctor` and followed by `EInftyIsoCokernel`. -/
+/-- {name}`indexPageXToAbutmentGradedApp` is the map {name}`spectralSequencePageXToEInfty` of the
+spectral object of the index filtration of the stage {lean}`i`, read on the terms of
+{name}`indexSpectralSequenceFunctor` and followed by {name}`EInftyIsoCokernel`. -/
 theorem indexPageXToAbutmentGradedApp_def (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (i : ι) :
     S.indexPageXToAbutmentGradedApp hM h𝒜 hHk r hr pq hrk i =
@@ -346,9 +358,9 @@ theorem epi_indexPageXToAbutmentGradedApp (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × 
   rw [indexPageXToAbutmentGradedApp_def]
   exact epi_comp _ _
 
-/-- On a page `r' ≥ r` with `b ≤ q + r' - 1`, where `b` bounds the indices of the generators of
-the stage `i`, the epimorphism onto the graded piece factors as the canonical map to the page `r'`
-followed by the strong convergence isomorphism at that page. -/
+/-- On a page $`r' \ge r` with $`b \le q + r' - 1`, where {lean}`b` bounds the indices of the
+generators of the stage {lean}`i`, the epimorphism onto the graded piece factors as the canonical
+map to the page {lean}`r'` followed by the strong convergence isomorphism at that page. -/
 theorem indexPageXToAbutmentGradedApp_eq (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (i : ι) {b : ℤ} (hb : ∀ x, S.ind i x ≤ b) (r' : ℤ)
     (hrr' : r ≤ r') (hrb : b ≤ pq.2 + r' - 1) :
@@ -370,9 +382,9 @@ theorem indexPageXToAbutmentGradedApp_eq (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × �
     spectralSequencePageXToPageX_spectralSequencePageXToEInfty_assoc]
   rfl
 
-/-- **The epimorphisms onto the graded pieces of the abutments, as a natural transformation**: the
-maps `indexPageXToAbutmentGradedApp` from the page `r` at `(p, q)`, which need only the
-differentials leaving `(p, q)` to vanish. They are natural because on a page late enough for two
+/-- *The epimorphisms onto the graded pieces of the abutments, as a natural transformation*: the
+maps {name}`indexPageXToAbutmentGradedApp` from the page {lean}`r` at $`(p, q)`, which need only the
+differentials leaving $`(p, q)` to vanish. They are natural because on a page late enough for two
 stages they are the strong convergence isomorphisms, which are natural. -/
 noncomputable def indexPageXToAbutmentGradedNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) :
@@ -396,8 +408,8 @@ noncomputable def indexPageXToAbutmentGradedNatTrans (r : ℤ) (hr : 3 ≤ r) (p
     -- The two sides differ only in the unfolding of `indexAbutmentGradedFunctor` at `g`.
     rfl
 
-/-- The components of `indexPageXToAbutmentGradedNatTrans` are the maps
-`indexPageXToAbutmentGradedApp`. -/
+/-- The components of {name}`indexPageXToAbutmentGradedNatTrans` are the maps
+{name}`indexPageXToAbutmentGradedApp`. -/
 @[simp]
 theorem indexPageXToAbutmentGradedNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) (i : ι) :
@@ -405,18 +417,19 @@ theorem indexPageXToAbutmentGradedNatTrans_app (r : ℤ) (hr : 3 ≤ r) (pq : �
       S.indexPageXToAbutmentGradedApp hM h𝒜 hHk r hr pq hrk i :=
   (rfl)
 
-/-- A page `r' ≥ r` on which the index spectral sequence of the stage `i` has converged in the
-row `q`: `max r (bᵢ - q + 1)`, for a bound `bᵢ` on the indices of the generators of the stage `i`,
-so that these indices are at most `q + r' - 1` (`ind_le_indexConvergedPage`). -/
+/-- A page $`r' \ge r` on which the index spectral sequence of the stage {lean}`i` has converged in
+the row {lean}`q`: $`\max r (b_i - q + 1)`, for a bound $`b_i` on the indices of the generators of
+the stage {lean}`i`, so that these indices are at most $`q + r' - 1`
+({forward}`ind_le_indexConvergedPage`). -/
 noncomputable def indexConvergedPage (r q : ℤ) (i : ι) : ℤ :=
   max r ((Finite.exists_le (S.ind i)).choose - q + 1)
 
-/-- The page `indexConvergedPage r q i` comes no earlier than the page `r`. -/
+/-- The page {lean}`S.indexConvergedPage r q i` comes no earlier than the page {lean}`r`. -/
 theorem le_indexConvergedPage (r q : ℤ) (i : ι) : r ≤ S.indexConvergedPage r q i :=
   le_max_left _ _
 
-/-- The indices of the generators of the stage `i` are at most `q + r' - 1` on the page
-`r' = indexConvergedPage r q i`. -/
+/-- The indices of the generators of the stage {lean}`i` are at most $`q + r' - 1` on the page
+$`r' = \operatorname{indexConvergedPage}(r, q, i)`. -/
 theorem ind_le_indexConvergedPage (r q : ℤ) (i : ι) (x : S.P i) :
     S.ind i x ≤ q + S.indexConvergedPage r q i - 1 := by
   have hx := (Finite.exists_le (S.ind i)).choose_spec x
@@ -433,11 +446,11 @@ variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 -- into `ModuleCat` here, and its universe constraints get stuck instead of failing.
 attribute [local instance high] HasColimitsOfShape.has_colimit
 
-/-- **The quotient maps at `(p, q)` become isomorphisms in the colimit** when the colimit spectral
-sequence vanishes at the source `(p - r, q + r - 1)` of the differential of the page `r` arriving
-at `(p, q)`, assuming that colimits of shape `ι` in `ModuleCat R` are exact (as for a filtered
-`ι`). At each stage the kernel of the quotient map is the image of that differential, and the
-colimit preserves this exactness. -/
+/-- *The quotient maps at $`(p, q)` become isomorphisms in the colimit* when the colimit spectral
+sequence vanishes at the source $`(p - r, q + r - 1)` of the differential of the page {lean}`r`
+arriving at $`(p, q)`, assuming that colimits of shape {lean}`ι` in {lean}`ModuleCat R` are exact
+(as for a filtered {lean}`ι`). At each stage the kernel of the quotient map is the image of that
+differential, and the colimit preserves this exactness. -/
 theorem isIso_colimMap_indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r)
     (hsrc : IsZero (((colimit (S.indexSpectralSequenceFunctor hM h𝒜)).page r hr).X
@@ -458,9 +471,10 @@ theorem isIso_colimMap_indexNextPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ
   rw [← colim_map]
   exact isIso_of_mono_of_epi _
 
-/-- **The canonical maps to later pages become isomorphisms in the colimit** when the colimit
-spectral sequence vanishes at the sources of the differentials arriving at `(p, q)` on the pages
-`r' ≥ r`, assuming that colimits of shape `ι` in `ModuleCat R` are exact (as for a filtered `ι`). -/
+/-- *The canonical maps to later pages become isomorphisms in the colimit* when the colimit spectral
+sequence vanishes at the sources of the differentials arriving at $`(p, q)` on the pages
+$`r' \ge r`, assuming that colimits of shape {lean}`ι` in {lean}`ModuleCat R` are exact (as for a
+filtered {lean}`ι`). -/
 theorem isIso_colimMap_indexPageXToPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r)
     (hsrc : ∀ (r' : ℤ) (hrr' : r ≤ r'),
@@ -488,10 +502,10 @@ theorem isIso_colimMap_indexPageXToPageXNatTrans (r : ℤ) (hr : 3 ≤ r) (pq : 
     infer_instance
   | pred r' hr' _ => omega
 
-/-- The leg at `i` of the cocone of the graded pieces over the term at `(p, q)` of the colimit of
-the pages `r`: the inverse of the strong convergence isomorphism on a page `r'` late enough for
-the stage `i`, followed by the map into the colimit of the pages `r'` and the inverse of the
-colimit of the canonical maps from the page `r` to the page `r'`. -/
+/-- The leg at {lean}`i` of the cocone of the graded pieces over the term at $`(p, q)` of the
+colimit of the pages {lean}`r`: the inverse of the strong convergence isomorphism on a page $`r'`
+late enough for the stage {lean}`i`, followed by the map into the colimit of the pages $`r'` and the
+inverse of the colimit of the canonical maps from the page {lean}`r` to the page $`r'`. -/
 noncomputable def indexAbutmentGradedToColimit (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r)
     (hsrc : ∀ (r' : ℤ) (hrr' : r ≤ r'),
@@ -512,8 +526,8 @@ noncomputable def indexAbutmentGradedToColimit (r : ℤ) (hr : 3 ≤ r) (pq : �
     inv (colimMap (S.indexPageXToPageXNatTrans hM h𝒜 hHk r hr pq hrk
       (S.indexConvergedPage r pq.2 i) (S.le_indexConvergedPage r pq.2 i)))
 
-/-- The leg at `i` of the colimit of the pages `r` factors through the epimorphism onto the graded
-piece of the abutment of the stage `i`. -/
+/-- The leg at {lean}`i` of the colimit of the pages {lean}`r` factors through the epimorphism onto
+the graded piece of the abutment of the stage {lean}`i`. -/
 theorem indexPageXToAbutmentGradedNatTrans_app_comp_indexAbutmentGradedToColimit (r : ℤ)
     (hr : 3 ≤ r) (pq : ℤ × ℤ) (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r)
     (hsrc : ∀ (r' : ℤ) (hrr' : r ≤ r'),
@@ -532,15 +546,16 @@ theorem indexPageXToAbutmentGradedNatTrans_app_comp_indexAbutmentGradedToColimit
   erw [Category.assoc, Iso.hom_inv_id_assoc]
   rw [← indexPageXToPageXNatTrans_app, ← ι_colimMap_assoc, IsIso.hom_inv_id, Category.comp_id]
 
-/-- **Convergence of the colimit spectral sequence under condition (B), as a colimit** (BDHO,
-Theorem 3.49(ii)). Suppose that the cohomology of the coefficients vanishes in degrees `< k₀`, so
-that the differentials leaving `(p, q)` vanish on every stage from the page `r` on
-(`p + 2q + 3 < k₀ + r`), and that the colimit spectral sequence vanishes at the sources of the
-differentials arriving at `(p, q)` from the page `r` on. Then the term at `(p, q)` of the colimit of
-the pages `r` is the direct limit of the graded pieces `F_{q+1} H^{p+q} / F_q H^{p+q}` of the
-abutments of the stages, through the epimorphisms `indexPageXToAbutmentGradedNatTrans`. Colimits of
-shape `ι` in `ModuleCat R` are assumed exact (as for a filtered `ι`). No bound on the indices of the
-generators common to all the stages is needed. -/
+/-- *Convergence of the colimit spectral sequence under condition (B), as a colimit* (BDHO, Theorem
+3.49(ii)). Suppose that the cohomology of the coefficients vanishes in degrees $`< k_0`, so that the
+differentials leaving $`(p, q)` vanish on every stage from the page {lean}`r` on
+($`p + 2q + 3 < k_0 + r`), and that the colimit spectral sequence vanishes at the sources of the
+differentials arriving at $`(p, q)` from the page {lean}`r` on. Then the term at $`(p, q)` of the
+colimit of the pages {lean}`r` is the direct limit of the graded pieces
+$`F_{q+1} H^{p+q} / F_q H^{p+q}` of the abutments of the stages, through the epimorphisms
+{name}`indexPageXToAbutmentGradedNatTrans`. Colimits of shape {lean}`ι` in {lean}`ModuleCat R` are
+assumed exact (as for a filtered {lean}`ι`). No bound on the indices of the generators common to all
+the stages is needed. -/
 noncomputable def isColimitIndexPageXAbutmentGradedCocone (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ)
     (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r)
     (hsrc : ∀ (r' : ℤ) (hrr' : r ≤ r'),
@@ -555,18 +570,20 @@ noncomputable def isColimitIndexPageXAbutmentGradedCocone (r : ℤ) (hr : 3 ≤ 
         pq hrk hsrc)) :=
   IsColimit.ofEpiFac _ _ _ _ (colimit.isColimit _)
 
-/-- **Convergence of the colimit spectral sequence to the direct limit under condition (B)** (BDHO,
-Theorem 3.49(ii)). Suppose that the cohomology of the coefficients vanishes in degrees `< k₀` (in
-the homological grading of the source, `H_*(𝓕)` is bounded above) and that the direct limit of the
-classical homologies vanishes in index `≥ b` (the classical homologies are bounded above uniformly
-in the coefficient degree), and that colimits of shape `ι` in `ModuleCat R` are exact (as for a
-filtered `ι`). Then on every page `r ≥ 3` with `b ≤ q + r - 1` and
-`p + 2q + 3 < k₀ + r`, the term at `(p, q)` of the colimit of `indexSpectralSequenceFunctor` is the
-graded piece `colim F_{q+1} H^{p+q} / colim F_q H^{p+q}` of the filtration of the direct limit of
-the cohomology by the direct limits of the pieces `F_q H^{p+q}`. In each degree `n` that filtration
-vanishes for `n + q < k₀` (`isZero_colimit_indexAbutmentFiltrationFunctor_of_add_lt`). The
-generators of the stages need not have indices bounded by a common bound, unlike in
-`indexSpectralSequenceFunctorPageXNatIsoAbutmentGradedOfIndBoundedAbove`. -/
+/-- *Convergence of the colimit spectral sequence to the direct limit under condition (B)* (BDHO,
+Theorem 3.49(ii)). Suppose that the cohomology of the coefficients vanishes in degrees $`< k_0` (in
+the homological grading of the source, $`H_*(\mathcal{F})` is bounded above) and that the direct
+limit of the classical homologies vanishes in index $`\ge b` (the classical homologies are bounded
+above uniformly in the coefficient degree), and that colimits of shape {lean}`ι` in
+{lean}`ModuleCat R` are exact (as for a filtered {lean}`ι`). Then on every page $`r \ge 3` with
+$`b \le q + r - 1` and $`p + 2q + 3 < k_0 + r`, the term at $`(p, q)` of the colimit of
+{name}`indexSpectralSequenceFunctor` is the graded piece
+$`\operatorname{colim}(F_{q+1}, H)^{p+q} / \operatorname{colim}(F_q, H)^{p+q}` of the filtration of
+the direct limit of the cohomology by the direct limits of the pieces $`F_q H^{p+q}`. In each degree
+$`n` that filtration vanishes for $`n + q < k_0`
+({name}`isZero_colimit_indexAbutmentFiltrationFunctor_of_add_lt`). The generators of the stages need
+not have indices bounded by a common bound, unlike in
+{name}`indexSpectralSequenceFunctorPageXNatIsoAbutmentGradedOfIndBoundedAbove`. -/
 noncomputable def colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot (r : ℤ) (hr : 3 ≤ r)
     (pq : ℤ × ℤ) (hrk : pq.1 + 2 * pq.2 + 3 < k₀ + r) {b : ℤ}
     (hcl : ∀ k q, b ≤ q → IsZero (colimit (S.indexClassicalHomologyFunctor hM h𝒜 k q)))
@@ -579,9 +596,9 @@ noncomputable def colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot (r : �
         (hcl _ _ (by simp only [Prod.snd_sub]; omega))).coconePointUniqueUpToIso
       (S.isColimitCokernelColimMapAbutmentGradedCocone hM h𝒜 pq.2 (pq.1 + pq.2))
 
-/-- `colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot` carries the map of pages from the
-stage `i` into the colimit spectral sequence to the epimorphism onto the graded piece of the
-abutment of the stage, followed by the leg of the graded piece of the filtration of the direct
+/-- {name}`colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot` carries the map of pages from
+the stage {lean}`i` into the colimit spectral sequence to the epimorphism onto the graded piece of
+the abutment of the stage, followed by the leg of the graded piece of the filtration of the direct
 limit. -/
 @[reassoc]
 theorem ι_colimitPageXIsoCokernelColimMapOfCohomologyGradingEqBot_hom (r : ℤ) (hr : 3 ≤ r)

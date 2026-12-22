@@ -6,44 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Ext.Total
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yoneda powers in total Ext groups
 
-Using the graded Yoneda `Ring` structure on `TotalExt.{w} X X` induced by
-`CategoryTheory.Abelian.Ext.gRing` in `TauCeti.Algebra.Homology.Ext.Total`, this file proves
-intertwining, weighted-commutation, exact-functor compatibility, and homogeneous-composition
-formulas for Yoneda powers `x ^ n`.
+Using the graded Yoneda {name}`Ring` structure on $`\operatorname{TotalExt}(X, X)` induced by
+{name}`CategoryTheory.Abelian.Ext.gRing` in {module}`TauCeti.Algebra.Homology.Ext.Total`, this file
+proves intertwining, weighted-commutation, exact-functor compatibility, and homogeneous-composition
+formulas for Yoneda powers $`x^n`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.TotalExt.mk₀_pow`: powers of degree-zero endomorphism classes.
-* `CategoryTheory.Abelian.TotalExt.pow_comp_eq_comp_pow`: intertwining of Yoneda powers across
-  possibly distinct objects `X, Y`.
-* `CategoryTheory.Abelian.TotalExt.comp_pow_eq_pow_comp_comp_pow`,
-  `CategoryTheory.Abelian.TotalExt.comp_pow_comp_eq_pow_comp_comp_pow`,
-  `CategoryTheory.Abelian.TotalExt.comp_mk₀_comp_pow_comp_mk₀_of_anticomm`: weight-`n` commutation
-  when `comp s y = comp (comp x s) m` and `Commute y m`, its postcomposed form, and the
-  anticommuting sign-weight specialization.
-* `CategoryTheory.Abelian.TotalExt.comp_map_comp_pow_eq`: intertwining of projected Yoneda powers
-  under an exact functor `G : C ⥤ D`.
-* `CategoryTheory.Abelian.TotalExt.comp_of_pow_of`: composing `(DirectSum.of _ d e) ^ n` with a
-  homogeneous class `of _ k π` yields
-  `of _ (n • d + k) ((GradedMonoid.GMonoid.gnpow n e).comp π rfl)`.
+* {forward}`CategoryTheory.Abelian.TotalExt.mk₀_pow`: powers of degree-zero endomorphism classes.
+* {forward}`CategoryTheory.Abelian.TotalExt.pow_comp_eq_comp_pow`: intertwining of Yoneda powers
+  across possibly distinct objects $`X, Y`.
+* {forward}`CategoryTheory.Abelian.TotalExt.comp_pow_eq_pow_comp_comp_pow`,
+  {forward}`CategoryTheory.Abelian.TotalExt.comp_pow_comp_eq_pow_comp_comp_pow`,
+  {forward}`CategoryTheory.Abelian.TotalExt.comp_mk₀_comp_pow_comp_mk₀_of_anticomm`: weight-$`n`
+  commutation when $`\operatorname{comp}(s, y) = \operatorname{comp}(\operatorname{comp}(x, s), m)`
+  and $`\operatorname{Commute}(y, m)`, its postcomposed form, and the anticommuting sign-weight
+  specialization.
+* {forward}`CategoryTheory.Abelian.TotalExt.comp_map_comp_pow_eq`: intertwining of projected Yoneda
+  powers under an exact functor $`G` from $`C` to $`D`.
+* {forward}`CategoryTheory.Abelian.TotalExt.comp_of_pow_of`: composing $`\operatorname{of}_d(e)^n`
+  with a homogeneous class $`of_k \pi` yields
+  $`\operatorname{of}_{n \cdot d + k}(\operatorname{comp}(\operatorname{gnpow}(n, e), \pi))`, with
+  {name}`GradedMonoid.GMonoid.gnpow`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §3.4 (Yoneda Ext and its products).
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicComparison/HodgeTate/Map.lean` (`New.Variety.HodgeTatePair.contractionPow`,
-`act_comp_contractionPow`, `scaleModule_comp_contractionPow`,
-`exists_contractionPow_eq_directSum_of`) and `src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean`
-(`New.Variety.HodgeTatePair.contractionPow_galTwist`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicComparison/HodgeTate/Map.lean][Map] (the source's definition
+New.Variety.HodgeTatePair.contractionPow, the source's lemma act_comp_contractionPow, the source's
+lemma scaleModule_comp_contractionPow, the source's lemma exists_contractionPow_eq_directSum_of) and
+[src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean)
+(the source's lemma New.Variety.HodgeTatePair.contractionPow_galTwist).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
 -/
 
 public section
@@ -58,15 +67,16 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
 namespace TotalExt
 
-/-- The `n`-th Yoneda power of `mk₀ f.asHom` for `f : End X` is `mk₀ (f ^ n).asHom`. -/
+/-- The {lean}`n`-th Yoneda power of {lean}`mk₀ f.asHom` for {lean}`f : End X` is
+{lean}`mk₀ (f ^ n).asHom`. -/
 theorem mk₀_pow {X : C} (f : End X) (n : ℕ) :
     (mk₀ f.asHom : TotalExt.{w} X X) ^ n = mk₀ (f ^ n).asHom := by
   simpa [mk₀RingHom_apply, ← MulOpposite.op_pow] using
     (_root_.map_pow (mk₀RingHom X) (.op f) n).symm
 
-/-- **Intertwining of Yoneda powers.** If `comp x u = comp u y` across possibly distinct objects
-`X, Y`, then `comp (x ^ n) u = comp u (y ^ n)` for every `n`. For `X = Y`, this reduces to
-`SemiconjBy.pow_right`. -/
+/-- *Intertwining of Yoneda powers.* If {lean}`comp x u = comp u y` across possibly distinct objects
+$`X, Y`, then {lean}`comp (x ^ n) u = comp u (y ^ n)` for every {lean}`n`. For $`X = Y`, this
+reduces to {name}`SemiconjBy.pow_right`. -/
 theorem pow_comp_eq_comp_pow {X Y : C} {x : TotalExt.{w} X X} {y : TotalExt.{w} Y Y}
     {u : TotalExt.{w} X Y} (h : comp x u = comp u y) (n : ℕ) :
     comp (x ^ n) u = comp u (y ^ n) := by
@@ -80,8 +90,8 @@ theorem pow_comp_eq_comp_pow {X Y : C} {x : TotalExt.{w} X X} {y : TotalExt.{w} 
       _ = comp (comp u y) (y ^ n) := by rw [h]
       _ = comp u (y ^ (n + 1)) := by simp only [pow_succ', mul_eq_comp, comp_assoc]
 
-/-- **Weighted commutation for Yoneda powers.** If `comp s y = comp (comp x s) m` and
-`Commute y m`, then `comp s (y ^ n) = comp (comp (x ^ n) s) (m ^ n)`. -/
+/-- *Weighted commutation for Yoneda powers.* If {lean}`comp s y = comp (comp x s) m` and
+{lean}`Commute y m`, then {lean}`comp s (y ^ n) = comp (comp (x ^ n) s) (m ^ n)`. -/
 theorem comp_pow_eq_pow_comp_comp_pow {X Y : C} {x : TotalExt.{w} X X} {y : TotalExt.{w} Y Y}
     {s : TotalExt.{w} X Y} {m : TotalExt.{w} Y Y}
     (hs : comp s y = comp (comp x s) m) (hm : Commute y m) (n : ℕ) :
@@ -102,8 +112,8 @@ theorem comp_pow_eq_pow_comp_comp_pow {X Y : C} {x : TotalExt.{w} X X} {y : Tota
           rw [pow_succ' x n, pow_succ m n]
           simp only [mul_eq_comp, comp_assoc]
 
-/-- **Weight-`n` scaling for projected Yoneda powers.** If `comp s y = comp (comp x s) m`,
-`Commute y m`, `comp s π = π'`, and `comp m π = comp π m'`, then
+/-- *Weight-{lean}`n` scaling for projected Yoneda powers.* If {lean}`comp s y = comp (comp x s) m`,
+{lean}`Commute y m`, {lean}`comp s π = π'`, and {lean}`comp m π = comp π m'`, then
 `comp s (comp (y ^ n) π) = comp (comp (x ^ n) π') (m' ^ n)`. -/
 theorem comp_pow_comp_eq_pow_comp_comp_pow {X Y Z : C} {x : TotalExt.{w} X X}
     {y m : TotalExt.{w} Y Y} {s : TotalExt.{w} X Y} {π : TotalExt.{w} Y Z}
@@ -120,8 +130,9 @@ theorem comp_pow_comp_eq_pow_comp_comp_pow {X Y Z : C} {x : TotalExt.{w} X X}
     _ = comp (x ^ n) (comp π' (m' ^ n)) := by rw [hsπ]
     _ = comp (comp (x ^ n) π') (m' ^ n) := by simp only [comp_assoc]
 
-/-- If `mk₀ σ` anticommutes with `κ : TotalExt Λ Λ` and `σ ≫ ε = ε`, then precomposing
-`comp (κ ^ h) (mk₀ ε)` with `mk₀ σ` multiplies it by `(-1 : ℤ) ^ h`. -/
+/-- If {lean}`mk₀ σ` anticommutes with {lean}`κ : TotalExt Λ Λ` and
+$`\sigma \gg \varepsilon = \varepsilon`, then precomposing {lean}`comp (κ ^ h) (mk₀ ε)` with
+{lean}`mk₀ σ` multiplies it by $`(-1 : \mathbb{Z})^h`. -/
 theorem comp_mk₀_comp_pow_comp_mk₀_of_anticomm {Λ S : C} {κ : TotalExt.{w} Λ Λ}
     {σ : Λ ⟶ Λ} {ε : Λ ⟶ S}
     (hσκ : comp (mk₀ σ) κ = -comp κ (mk₀ σ)) (hσε : σ ≫ ε = ε) (h : ℕ) :
@@ -138,8 +149,8 @@ theorem comp_mk₀_comp_pow_comp_mk₀_of_anticomm {Λ S : C} {κ : TotalExt.{w}
     rw [zsmul_eq_mul, mul_one, Int.cast_pow, Int.cast_neg, Int.cast_one]
   rw [hpow, map_zsmul, one_eq_mk₀_id, comp_mk₀_id]
 
-/-- **Exact-functor intertwining of projected Yoneda powers.** For an exact functor `G : C ⥤ D`,
-if `comp x' α = comp α (map G x)` and `comp α (comp (map G π) β) = π'`, then
+/-- *Exact-functor intertwining of projected Yoneda powers.* For an exact functor {lean}`G : C ⥤ D`,
+if {lean}`comp x' α = comp α (map G x)` and `comp α (comp (map G π) β) = π'`, then
 `comp α (comp (map G (comp (x ^ n) π)) β) = comp (x' ^ n) π'`. -/
 theorem comp_map_comp_pow_eq {D : Type u'} [Category.{v'} D] [Abelian D] [HasExt.{w'} D]
     (G : C ⥤ D) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
@@ -157,8 +168,8 @@ theorem comp_map_comp_pow_eq {D : Type u'} [Category.{v'} D] [Abelian D] [HasExt
     _ = comp (x' ^ n) (comp α (comp (map G π) β)) := by simp only [comp_assoc]
     _ = comp (x' ^ n) π' := by rw [hπ]
 
-/-- Composing `(of _ d e) ^ n` with a homogeneous degree-`k` class yields the homogeneous class
-`of _ (n • d + k) ((GradedMonoid.GMonoid.gnpow n e).comp π rfl)`. -/
+/-- Composing {lean}`(of _ d e) ^ n` with a homogeneous degree-{lean}`k` class yields the
+homogeneous class {lean}`of _ (n • d + k) ((GradedMonoid.GMonoid.gnpow n e).comp π rfl)`. -/
 theorem comp_of_pow_of {X Y : C} {d k : ℕ} (e : Ext.{w} X X d) (π : Ext.{w} X Y k) (n : ℕ) :
     comp ((of _ d e : TotalExt.{w} X X) ^ n) (of _ k π) =
       of _ (n • d + k) ((GradedMonoid.GMonoid.gnpow n e).comp π rfl) := by

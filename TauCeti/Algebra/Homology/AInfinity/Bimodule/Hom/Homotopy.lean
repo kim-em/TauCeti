@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Cohomology
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of A-infinity bimodule morphisms
 
-A homotopy between morphisms over fixed algebras is a degree-minus-one map `H` of their
-bar bicomodules with `F - G = b_N H + H b_M`. The right coaction commutes with `H`;
+A homotopy between morphisms over fixed algebras is a degree-minus-one map $`H` of their
+bar bicomodules with $`F - G = b_N H + H b_M`. The right coaction commutes with $`H`;
 the left coaction commutes with it with the Koszul twist on the left coalgebra factor.
 Omitting this twist would incorrectly require odd maps to commute with left inputs.
 
-Homotopies are determined by their two-counit Taylor maps. Conversely, a Taylor map of degree
-`-1` extends to the bar bicomodules, and when the extension satisfies the homotopy equation after
-both counits it is a homotopy (`TauCeti.AInfinityBimoduleHom.Homotopy.ofTaylor`): the difference of
-the two sides is a bar cochain of degree `0` of the bimodule morphism complex, determined by its
-Taylor map. Their unary components are
-chain homotopies, so homotopic bimodule morphisms induce the same map on cohomology.
-We provide reversal, concatenation, and composition with bimodule morphisms on both sides.
-These are the homotopies used in two-sided bar constructions and bimodule comparisons.
+Homotopies are determined by their two-counit Taylor maps. Conversely, a Taylor map of degree $`-1`
+extends to the bar bicomodules, and when the extension satisfies the homotopy equation after both
+counits it is a homotopy ({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.ofTaylor`): the difference
+of the two sides is a bar cochain of degree $`0` of the bimodule morphism complex, determined by its
+Taylor map. Their unary components are chain homotopies, so homotopic bimodule morphisms induce the
+same map on cohomology. We provide reversal, concatenation, and composition with bimodule morphisms
+on both sides. These are the homotopies used in two-sided bar constructions and bimodule
+comparisons.
 
 On a block of left inputs, a module element and a block of right inputs, the bar map deconcatenates
 both blocks and applies the Taylor map to the inner pieces, the outer left piece carrying the Koszul
-twist of the left coaction (`TauCeti.AInfinityBimoduleHom.Homotopy.barMap_tmul_subword`). As for
-morphisms, the Taylor map is unsuspended into components
-`h_{i,1,j} : A^{⊗ i} ⊗ M ⊗ B^{⊗ j} → N` (`TauCeti.AInfinityBimoduleHom.Homotopy.component`), of
-cohomological degree `-1 - i - j`, which determine the homotopy; the component with no algebra
-inputs is the unary chain homotopy.
+twist of the left coaction ({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.barMap_tmul_subword`).
+As for morphisms, the Taylor map is unsuspended into components
+$`h_{i,1,j} : A^{\otimes i} \otimes M \otimes B^{\otimes j} \to N`
+({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.component`), of cohomological degree $`-1 - i - j`,
+which determine the homotopy; the component with no algebra inputs is the unary chain homotopy.
 
-The conventions follow V. Lyubashenko and O. Manzyuk,
-*A-infinity-bimodules and Serre A-infinity-functors*, and Getzler--Jones,
-*A-infinity algebras and the cyclic bar complex*, Sections 1--2. The interface parallels
-`AInfinityRightModuleHom.Homotopy`, with the additional signed left coaction.
+The conventions follow V. Lyubashenko and O. Manzyuk, _A-infinity-bimodules and Serre
+A-infinity-functors_, and Getzler--Jones, _A-infinity algebras and the cyclic bar complex_, Sections
+1--2. The interface parallels
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Homotopy")}`TauCeti.AInfinityRightModuleHom.Homotopy`,
+with the additional signed left coaction.
 -/
 
 public section
@@ -309,10 +313,10 @@ theorem taylor_compLeft (h : Homotopy f g) (l : AInfinityBimoduleHom LL MM) :
     (h.compLeft l).taylor = h.taylor ∘ₗ l.barMap := by
   simp only [taylor_def, barMap_compLeft, LinearMap.comp_assoc]
 
-/-! ### Homotopies from their Taylor maps -/
+/-! ## Homotopies from their Taylor maps -/
 
-/-- For a bar cochain `H` of degree `-1`, the homotopy equation `f - g = b_N H + H b_M` is
-equivalent to its projection to the two counits: both sides are bar cochains of degree `0`, which
+/-- For a bar cochain {lean}`H` of degree $`-1`, the homotopy equation $`f - g = b_N H + H b_M` is
+equivalent to its projection to the two counits: both sides are bar cochains of degree $`0`, which
 are determined by their Taylor maps. -/
 theorem barMap_sub_barMap_iff (H : homCochains MM NN (-1)) :
     f.barMap - g.barMap = NN.barDifferential ∘ₗ (H : _ →ₗ[R] _) +
@@ -342,13 +346,14 @@ theorem barMap_sub_barMap_iff (H : homCochains MM NN (-1)) :
     simp only [LinearMap.comp_add, AInfinityBimodule.taylor_def, LinearMap.comp_assoc]
   rw [← hD, ← hF]
 
-/-- **A homotopy of bimodule morphisms from its Taylor map.** A map
-`φ : Tᶜ(sA) ⊗ sM ⊗ Tᶜ(sB) → sN` of degree `-1` determines the bar map of a homotopy, the right
-cofree lift of `φ` after the left coaction with the Koszul twist of an odd map on the left word.
-When this bar map satisfies the homotopy equation after both counits,
-`f.taylor - g.taylor = NN.taylor ∘ H + φ ∘ MM.barDifferential`, it is a homotopy from `f` to `g`
-with Taylor map `φ` (`TauCeti.AInfinityBimoduleHom.Homotopy.taylor_ofTaylor`). This is the
-counterpart for homotopies of `TauCeti.AInfinityBimoduleHom.ofTaylor`. -/
+/-- *A homotopy of bimodule morphisms from its Taylor map.* A map
+$`\varphi : T^c(sA) \otimes sM \otimes T^c(sB) \to sN` of degree $`-1` determines the bar map of a
+homotopy, the right cofree lift of {lean}`φ` after the left coaction with the Koszul twist of an odd
+map on the left word. When this bar map satisfies the homotopy equation after both counits,
+{lean}`f.taylor - g.taylor` $`=` {lean}`NN.taylor` $`\circ H +` {lean}`φ` $`\circ`
+{lean}`MM.barDifferential`, it is a homotopy from {lean}`f` to {lean}`g` with Taylor map {lean}`φ`
+({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.taylor_ofTaylor`). This is the counterpart for
+homotopies of {name}`TauCeti.AInfinityBimoduleHom.ofTaylor`. -/
 noncomputable def ofTaylor (φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B →ₗ[R] N)
     (hφ : LinearMap.IsHomogeneous φ (barGrading AA BB MM.grading).piece
       (NN.grading.shift 1).piece (-1))
@@ -367,7 +372,8 @@ noncomputable def ofTaylor (φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R
     rw [homCochains.taylor_def]
     simpa only [taylorProj_comp_cofreeLift] using h
 
-/-- The bar map of the homotopy built from a Taylor map `φ` is the signed extension of `φ`. -/
+/-- The bar map of the homotopy built from a Taylor map {lean}`φ` is the signed extension of
+{lean}`φ`. -/
 @[simp]
 theorem barMap_ofTaylor (φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B →ₗ[R] N) (hφ h) :
     (ofTaylor (f := f) (g := g) φ hφ h).barMap = (Comodule.Hom.cofreeLift
@@ -376,7 +382,7 @@ theorem barMap_ofTaylor (φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B 
           (Comodule.leftCofreeCoact R (TensorWords R A) M))).toLinearMap :=
   (rfl)
 
-/-- The Taylor map of the homotopy built from a Taylor map `φ` is `φ`. -/
+/-- The Taylor map of the homotopy built from a Taylor map {lean}`φ` is {lean}`φ`. -/
 @[simp]
 theorem taylor_ofTaylor (φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B →ₗ[R] N) (hφ h) :
     (ofTaylor (f := f) (g := g) φ hφ h).taylor = φ := by
@@ -391,9 +397,10 @@ theorem ofTaylor_self (h : Homotopy f g) :
 
 /-! ### The bar map on pure words -/
 
-/-- The bar map of a homotopy on a block of an ambient tuple of `A`, a module element and a block
-of an ambient tuple of `B`: both blocks are deconcatenated, the Taylor map takes the inner pieces,
-and the outer left piece carries the Koszul twist of the left coaction, as an odd map passes it. -/
+/-- The bar map of a homotopy on a block of an ambient tuple of {lean}`A`, a module element and a
+block of an ambient tuple of {lean}`B`: both blocks are deconcatenated, the Taylor map takes the
+inner pieces, and the outer left piece carries the Koszul twist of the left coaction, as an odd map
+passes it. -/
 theorem barMap_tmul_subword (h : Homotopy f g) {n : ℕ} (z : Fin n → A) (a l : ℕ) (x : M)
     {n' : ℕ} (y : Fin n' → B) (c k : ℕ) :
     h.barMap ((TensorWords.subword R z a l ⊗ₜ x) ⊗ₜ TensorWords.subword R y c k) =
@@ -412,11 +419,12 @@ theorem barMap_tmul_subword (h : Homotopy f g) {n : ℕ} (z : Fin n → A) (a l 
 
 /-! ### Unsuspended components -/
 
-/-- The unsuspended component of a bimodule homotopy with `i` left and `j` right algebra inputs:
-the two-sided unsuspension `TauCeti.AInfinityBimodule.unsuspend` of the restriction of its Taylor
-map to `(sA)^⊗i ⊗ sM ⊗ (sB)^⊗j`, curried with the module variable first. It has cohomological
-degree `-1 - i - j` (`TauCeti.AInfinityBimoduleHom.Homotopy.component_mem_piece`), one less than
-the component of a morphism. -/
+/-- The unsuspended component of a bimodule homotopy with {lean}`i` left and {lean}`j` right algebra
+inputs: the two-sided unsuspension {name}`TauCeti.AInfinityBimodule.unsuspend` of the restriction of
+its Taylor map to $`(sA)^{\otimes i} \otimes sM \otimes (sB)^{\otimes j}`, curried with the module
+variable first. It has cohomological degree $`-1 - i - j`
+({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.component_mem_piece`), one less than the component
+of a morphism. -/
 def component (h : Homotopy f g) (i j : ℕ) :
     M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin i ↦ A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j ↦ B) N) :=
@@ -457,8 +465,8 @@ theorem component_zero_zero_apply (h : Homotopy f g) (x : M) (a : Fin 0 → A) (
     TensorWords.subword_length_zero R _ le_rfl, linearHomotopy_apply]
   simp only [Nat.cast_zero, InternalGrading.koszulTwist_zero, LinearMap.id_apply]
 
-/-- The unsuspended component with `i` left and `j` right inputs has cohomological degree
-`-1 - i - j` in the original gradings. -/
+/-- The unsuspended component with {lean}`i` left and {lean}`j` right inputs has cohomological
+degree $`-1 - i - j` in the original gradings. -/
 theorem component_mem_piece (h : Homotopy f g) (i j : ℕ) {x : M} {p : ℤ}
     (hx : x ∈ MM.grading.piece p) (a : Fin i → A) (d : Fin i → ℤ)
     (ha : ∀ k, a k ∈ AA.grading.piece (d k)) (b : Fin j → B) (e : Fin j → ℤ)

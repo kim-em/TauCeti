@@ -9,15 +9,17 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.BarDifferential
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick.Filtration
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 
+set_option doc.verso true
+
 /-!
 # Local nilpotence of the higher bar perturbation
 
 The higher bar differential strictly lowers tensor length, while the tensor-trick homotopy
-preserves it. Their composite is locally nilpotent. Thus the unit `1 + δ H` required by the
+preserves it. Their composite is locally nilpotent. Thus the unit $`1 + \delta H` required by the
 basic perturbation lemma exists without a completion or a global bound on word length.
 
 This is the finite bar perturbation used in homological transfer. See Gugenheim--Lambe--Stasheff,
-*Perturbation theory in differential homological algebra II*, and Keller, *Introduction to
+_Perturbation theory in differential homological algebra II_, and Keller, *Introduction to
 A-infinity algebras and modules*, Section 3.3.
 -/
 

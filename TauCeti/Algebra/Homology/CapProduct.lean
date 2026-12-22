@@ -9,20 +9,24 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.CategoryTheory.Linear.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products on homology from the boundary formula
 
-Let `K` be a cochain complex of `k`-modules and `E`, `B` chain complexes in a `k`-linear abelian
-category, all indexed by `ℕ`. A *cap product* (`TauCeti.CapProduct`) is a family of
-`k`-linear maps `K^p ⟶ Hom(E_n, B_q)`, `φ ↦ (x ↦ x ⌢ φ)`, for `p + q = n`, satisfying the
-boundary formula `∂(x ⌢ φ) = (-1)^p (∂x ⌢ φ - x ⌢ δφ)`.
+Let $`K` be a cochain complex of $`k`-modules and $`E`, $`B` chain complexes in a $`k`-linear
+abelian category, all indexed by $`\mathbb{N}`. A _cap product_ ({forward}`TauCeti.CapProduct`) is a
+family of $`k`-linear maps $`K^p \longrightarrow \operatorname{Hom}(E_n, B_q)`,
+$`\varphi \mapsto (x \mapsto x \frown \varphi)`, for $`p + q = n`, satisfying the boundary formula
+$`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown \delta\varphi)`.
 
 From the boundary formula alone, capping with a cocycle sends cycles to cycles and boundaries to
 boundaries, and capping with a coboundary is zero on homology. So a cap product descends to a
-`k`-linear map `Hᵖ(K) ⟶ (Hₙ(E) ⟶ H_q(B))` (`TauCeti.CapProduct.cap`), which on the
-classes of a cocycle and a cycle is the class of their cap product
-(`TauCeti.CapProduct.cap_homologyπ`).
+$`k`-linear map $`H^p(K) \longrightarrow (H_n(E) \longrightarrow H_q(B))`
+({forward}`TauCeti.CapProduct.cap`), which on the classes of a cocycle and a cycle is the class of
+their cap product ({forward}`TauCeti.CapProduct.cap_homologyπ`).
 
 The cochains need not be homomorphisms into a fixed coefficient object: singular cochains with
 values in a local coefficient system are a cochain complex of modules whose cap product with chains
@@ -30,20 +34,20 @@ twisted by a second local system is of this form.
 
 A cap product descends along chain maps that are epimorphisms in every degree, such as the
 quotients of absolute onto relative chains, as soon as each cap product with a cochain factors
-through them (`TauCeti.CapProduct.descend`); the descended cap product on homology is then
-compatible with the induced maps (`TauCeti.CapProduct.homologyMap_comp_descend_cap`).
+through them ({forward}`TauCeti.CapProduct.descend`); the descended cap product on homology is then
+compatible with the induced maps ({forward}`TauCeti.CapProduct.homologyMap_comp_descend_cap`).
 
 ## Main definitions and results
 
-* `TauCeti.CapProduct`: a family of cap products satisfying the boundary formula.
-* `TauCeti.CapProduct.descend`: the descent of a cap product along degreewise epimorphisms.
-* `TauCeti.CapProduct.capCycles`: the cap product of a cycle and a cocycle.
-* `TauCeti.CapProduct.cap`: the cap product on (co)homology, with
-  `TauCeti.CapProduct.cap_homologyπ` computing it on classes.
+* {forward}`TauCeti.CapProduct`: a family of cap products satisfying the boundary formula.
+* {forward}`TauCeti.CapProduct.descend`: the descent of a cap product along degreewise epimorphisms.
+* {forward}`TauCeti.CapProduct.capCycles`: the cap product of a cycle and a cocycle.
+* {forward}`TauCeti.CapProduct.cap`: the cap product on (co)homology, with
+  {forward}`TauCeti.CapProduct.cap_homologyπ` computing it on classes.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the cap product and its boundary formula.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the cap product and its boundary formula.
 -/
 
 public section
@@ -63,13 +67,16 @@ section Chain
 variable [Preadditive C] [Linear k C]
 
 variable (k) in
-/-- A **cap product** of a cochain complex `K` of `k`-modules on chain complexes `E` and `B`: for
-`p + q = n`, `k`-linear maps sending a cochain `φ ∈ Kᵖ` to a morphism `x ↦ x ⌢ φ` from `E_n` to
-`B_q`, satisfying the boundary formula `∂(x ⌢ φ) = (-1)^p (∂x ⌢ φ - x ⌢ δφ)`. -/
+/-- A *cap product* of a cochain complex {lean}`K` of {lean}`k`-modules on chain complexes {lean}`E`
+and {lean}`B`: for $`p + q = n`, {lean}`k`-linear maps sending a cochain $`\varphi \in K^p` to a
+morphism $`x \mapsto x \frown \varphi` from $`E_n` to $`B_q`, satisfying the boundary formula
+$`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown \delta\varphi)`. -/
 structure CapProduct (K : CochainComplex (ModuleCat.{v} k) ℕ) (E B : ChainComplex C ℕ) where
-  /-- The cap product with a cochain of degree `p`, from degree `p + q = n` to degree `q`. -/
+  /-- The cap product with a cochain of degree {lean}`p`, from degree $`p + q = n` to degree
+  {lean}`q`. -/
   capChain (p q n : ℕ) (h : p + q = n) : K.X p →ₗ[k] (E.X n ⟶ B.X q)
-  /-- **The boundary formula**: `∂(x ⌢ φ) = (-1)^p (∂x ⌢ φ - x ⌢ δφ)`. -/
+  /-- *The boundary formula*:
+  $`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown \delta\varphi)`. -/
   capChain_comp_d (p q n : ℕ) (h : p + q = n) (φ : K.X p) :
     capChain p (q + 1) (n + 1) (by omega) φ ≫ B.d (q + 1) q =
       ((-1 : ℤ) ^ p) • (E.d (n + 1) n ≫ capChain p q n h φ -
@@ -79,8 +86,9 @@ namespace CapProduct
 
 variable {K K' : CochainComplex (ModuleCat.{v} k) ℕ} {E E' B B' : ChainComplex C ℕ}
 
-/-- A cap product transported along chain maps `fK : K' ⟶ K`, `fE : E' ⟶ E` and `fB : B ⟶ B'`:
-the cochain and the chain are carried to `K` and `E`, capped, and the result carried to `B'`. -/
+/-- A cap product transported along chain maps {lean}`fK : K' ⟶ K`, {lean}`fE : E' ⟶ E` and
+{lean}`fB : B ⟶ B'`: the cochain and the chain are carried to {lean}`K` and {lean}`E`, capped, and
+the result carried to {lean}`B'`. -/
 def comp (P : CapProduct k K E B) (fK : K' ⟶ K) (fE : E' ⟶ E) (fB : B ⟶ B') :
     CapProduct k K' E' B' where
   capChain p q n h :=
@@ -110,12 +118,12 @@ section Descend
 
 variable {E' B' : ChainComplex C ℕ}
 
-/-- **Descent of a cap product along epimorphisms.** Let `πE : E ⟶ E'` be a chain map which is an
-epimorphism in every degree, such as the quotient of absolute chains onto relative chains, and
-`πB : B ⟶ B'` a chain map. If for every cochain `φ` the cap product with `φ`, followed by `πB`,
-factors through `πE` as some `f φ`, then the maps `f φ` form a cap product of `K` on `E'` and
-`B'`: they are linear in `φ` and satisfy the boundary formula, since both may be checked after
-`πE`. -/
+/-- *Descent of a cap product along epimorphisms.* Let {lean}`πE : E ⟶ E'` be a chain map which is
+an epimorphism in every degree, such as the quotient of absolute chains onto relative chains, and
+{lean}`πB : B ⟶ B'` a chain map. If for every cochain $`\varphi` the cap product with $`\varphi`,
+followed by {lean}`πB`, factors through {lean}`πE` as some $`f \varphi`, then the maps $`f \varphi`
+form a cap product of {lean}`K` on {lean}`E'` and {lean}`B'`: they are linear in $`\varphi` and
+satisfy the boundary formula, since both may be checked after {lean}`πE`. -/
 def descend (P : CapProduct k K E B) (πE : E ⟶ E') [∀ n, Epi (πE.f n)] (πB : B ⟶ B')
     (f : ∀ (p q n : ℕ) (_ : p + q = n), K.X p → (E'.X n ⟶ B'.X q))
     (hf : ∀ (p q n : ℕ) (h : p + q = n) (φ : K.X p),
@@ -136,8 +144,8 @@ def descend (P : CapProduct k K E B) (πE : E ⟶ E') [∀ n, Epi (πE.f n)] (π
     simp only [Preadditive.comp_zsmul, Preadditive.zsmul_comp, Preadditive.comp_sub,
       Preadditive.sub_comp, Category.assoc, πE.comm_assoc, hf]
 
-/-- The descended cap product of `φ` is the map `f φ` through which the cap product with `φ`
-factors. -/
+/-- The descended cap product of {lean}`φ` is the map $`f \varphi` through which the cap product
+with {lean}`φ` factors. -/
 @[simp]
 lemma descend_capChain (P : CapProduct k K E B) (πE : E ⟶ E') [∀ n, Epi (πE.f n)] (πB : B ⟶ B')
     (f : ∀ (p q n : ℕ) (_ : p + q = n), K.X p → (E'.X n ⟶ B'.X q))
@@ -158,7 +166,8 @@ namespace CapProduct
 variable [Abelian C] [Linear k C] {K : CochainComplex (ModuleCat.{v} k) ℕ}
   {E B : ChainComplex C ℕ} (P : CapProduct k K E B)
 
-/-- The boundary formula for the cap product with a cocycle: `∂(x ⌢ φ) = (-1)^p ∂x ⌢ φ`. -/
+/-- The boundary formula for the cap product with a cocycle:
+$`\partial(x \frown \varphi) = (-1)^p \, \partial x \frown \varphi`. -/
 lemma capChain_comp_d_of_cycles (p q n : ℕ) (h : p + q = n) (φ : K.cycles p) :
     P.capChain p (q + 1) (n + 1) (by omega) (K.iCycles p φ) ≫ B.d (q + 1) q =
       ((-1 : ℤ) ^ p) • (E.d (n + 1) n ≫ P.capChain p q n h (K.iCycles p φ)) := by
@@ -185,9 +194,9 @@ private lemma capCyclesOf_i (p q n : ℕ) (h : p + q = n) (φ : K.cycles p) :
       E.iCycles n ≫ P.capChain p q n h (K.iCycles p φ) :=
   B.liftCycles_i _ _ _ _
 
-/-- **The cap product of a cycle and a cocycle**: capping with a cocycle of degree `p` sends the
-cycles of `E` of degree `n = p + q` to cycles of `B` of degree `q`, by the boundary formula; this
-is `k`-linear in the cocycle. -/
+/-- *The cap product of a cycle and a cocycle*: capping with a cocycle of degree {lean}`p` sends the
+cycles of {lean}`E` of degree $`n = p + q` to cycles of {lean}`B` of degree {lean}`q`, by the
+boundary formula; this is {lean}`k`-linear in the cocycle. -/
 def capCycles (p q n : ℕ) (h : p + q = n) : K.cycles p →ₗ[k] (E.cycles n ⟶ B.cycles q) where
   toFun φ := capCyclesOf P p q n h φ
   map_add' φ φ' := by
@@ -252,7 +261,7 @@ private lemma capHomologyOfCycles_toCycles (p q n : ℕ) (h : p + q = n) (i : �
   · rw [K.toCycles_eq_zero hip]
     simp
 
-/-- Capping with a cocycle on homology, as a `k`-linear function of the cocycle. -/
+/-- Capping with a cocycle on homology, as a {lean}`k`-linear function of the cocycle. -/
 private def capCyclesHomology (p q n : ℕ) (h : p + q = n) :
     K.cycles p ⟶ ModuleCat.of k (E.homology n ⟶ B.homology q) :=
   ModuleCat.ofHom (X := K.cycles p)
@@ -272,15 +281,15 @@ private lemma toCycles_comp_capCyclesHomology (p q n : ℕ) (h : p + q = n) :
   ext x : 2
   exact capHomologyOfCycles_toCycles P p q n h _ x
 
-/-- **The cap product on (co)homology**, `Hᵖ(K) ⟶ (Hₙ(E) ⟶ H_q(B))` for `p + q = n`: on the
-classes of a cocycle `φ` and a cycle `x`, the class of `x ⌢ φ`
-(`TauCeti.CapProduct.cap_homologyπ`). -/
+/-- *The cap product on (co)homology*, $`H^p(K) \longrightarrow (H_n(E) \longrightarrow H_q(B))` for
+$`p + q = n`: on the classes of a cocycle $`\varphi` and a cycle $`x`, the class of
+$`x \frown \varphi` ({forward}`TauCeti.CapProduct.cap_homologyπ`). -/
 def cap (p q n : ℕ) (h : p + q = n) : K.homology p →ₗ[k] (E.homology n ⟶ B.homology q) :=
   (CokernelCofork.IsColimit.desc' (K.homologyIsCokernel _ p rfl)
     (capCyclesHomology P p q n h) (toCycles_comp_capCyclesHomology P p q n h)).val.hom
 
-/-- **The cap product on classes**: capping the class of a cycle with the class of a cocycle `φ`
-is the class of the cap product of the cycle with `φ`. -/
+/-- *The cap product on classes*: capping the class of a cycle with the class of a cocycle {lean}`φ`
+is the class of the cap product of the cycle with {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma cap_homologyπ (p q n : ℕ) (h : p + q = n) (φ : K.cycles p) :
     E.homologyπ n ≫ P.cap p q n h (K.homologyπ p φ) = P.capCycles p q n h φ ≫ B.homologyπ q := by
@@ -298,9 +307,9 @@ variable {K' : CochainComplex (ModuleCat.{v} k) ℕ} {E' B' : ChainComplex C ℕ
     fE.f n ≫ P'.capChain p q n h (fK.f p φ) = P.capChain p q n h φ ≫ fB.f q)
 
 include hf in
-/-- **Naturality of the cap product of a cycle and a cocycle**: if a cochain map `fK` and chain
-maps `fE` and `fB` are compatible with the cap products on chains, they are compatible with the cap
-products of cycles and cocycles. -/
+/-- *Naturality of the cap product of a cycle and a cocycle*: if a cochain map {lean}`fK` and chain
+maps {lean}`fE` and {lean}`fB` are compatible with the cap products on chains, they are compatible
+with the cap products of cycles and cocycles. -/
 lemma capCycles_naturality (p q n : ℕ) (h : p + q = n) (φ : K.cycles p) :
     cyclesMap fE n ≫ P'.capCycles p q n h (cyclesMap fK p φ) =
       P.capCycles p q n h φ ≫ cyclesMap fB q := by
@@ -310,8 +319,9 @@ lemma capCycles_naturality (p q n : ℕ) (h : p + q = n) (φ : K.cycles p) :
     Category.assoc, cyclesMap_i, capCycles_i_assoc]
 
 include hf in
-/-- **Naturality of the cap product on (co)homology**: if a cochain map `fK` and chain maps `fE` and
-`fB` are compatible with the cap products on chains, `fE_* x ⌢ fK_* α = fB_* (x ⌢ α)`. -/
+/-- *Naturality of the cap product on (co)homology*: if a cochain map {lean}`fK` and chain maps
+{lean}`fE` and {lean}`fB` are compatible with the cap products on chains,
+$`{fE}_* x \frown {fK}_* \alpha = {fB}_* (x \frown \alpha)`. -/
 lemma cap_naturality (p q n : ℕ) (h : p + q = n) (α : K.homology p) :
     homologyMap fE n ≫ P'.cap p q n h (homologyMap fK p α) =
       P.cap p q n h α ≫ homologyMap fB q := by
@@ -332,10 +342,12 @@ variable {K' : CochainComplex (ModuleCat.{v} k) ℕ} {E' B' : ChainComplex C ℕ
     P'.capChain p q n h (fK.f p φ) ≫ fB.f q = fE.f n ≫ P.capChain p q n h φ)
 
 include hf in
-/-- **The projection formula for the cap product on (co)homology**: if a cochain map `fK`, a chain
-map `fE` of the capped chains in the opposite direction, and a chain map `fB` of the results are
-compatible with the cap products on chains, then `fB_* (x ⌢ fK^* α) = fE_* x ⌢ α`. For a map of
-spaces, `fK` pulls cochains back and `fE`, `fB` push chains forward. -/
+/-- *The projection formula for the cap product on (co)homology*: if a cochain map {lean}`fK`, a
+chain map {lean}`fE` of the capped chains in the opposite direction, and a chain map {lean}`fB` of
+the results are compatible with the cap products on chains, then
+$`{fB}_* (x \frown {fK}^* \alpha) = {fE}_* x \frown \alpha`. For a map of spaces, {lean}`fK` pulls
+cochains back and {lean}`fE`, {lean}`fB` push chains forward.
+-/
 lemma cap_homologyMap_comp_homologyMap (p q n : ℕ) (h : p + q = n) (α : K.homology p) :
     P'.cap p q n h (homologyMap fK p α) ≫ homologyMap fB q =
       homologyMap fE n ≫ P.cap p q n h α := by
@@ -360,8 +372,9 @@ variable {E' B' : ChainComplex C ℕ} (πE : E ⟶ E') [∀ n, Epi (πE.f n)] (�
   (hf : ∀ (p q n : ℕ) (h : p + q = n) (φ : K.X p),
     πE.f n ≫ f p q n h φ = P.capChain p q n h φ ≫ πB.f q)
 
-/-- **The descended cap product on (co)homology**: `πE_* x ⌢ α = πB_* (x ⌢ α)`, where the left
-cap product is the one descended along `πE` (`TauCeti.CapProduct.descend`). -/
+/-- *The descended cap product on (co)homology*:
+$`{\pi E}_* x \frown \alpha = {\pi B}_* (x \frown \alpha)`, where the left cap product is the one
+descended along {lean}`πE` ({name}`TauCeti.CapProduct.descend`). -/
 lemma homologyMap_comp_descend_cap (p q n : ℕ) (h : p + q = n) (α : K.homology p) :
     homologyMap πE n ≫ (P.descend πE πB f hf).cap p q n h α =
       P.cap p q n h α ≫ homologyMap πB q := by

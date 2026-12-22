@@ -9,19 +9,22 @@ public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.Algebra.Homology.DG.Bimodule.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 
+set_option doc.verso true
+
 /-!
 # The linear category of DG bimodules
 
-`DGBimoduleCat hA hB` bundles DG `(A, B)`-bimodules. It extends the bundled right module
-by a compatible left action and its Leibniz rule, retaining a single grading and differential.
-Morphisms are the existing degree-zero closed bimodule maps. Forgetting the left action gives a
-faithful linear functor to right DG modules.
+{forward}`TauCeti.DGBimoduleCat` $`hA` $`hB` bundles DG $`(A, B)`-bimodules. It extends the bundled
+right module by a compatible left action and its Leibniz rule, retaining a single grading and
+differential. Morphisms are the existing degree-zero closed bimodule maps. Forgetting the left
+action gives a faithful linear functor to right DG modules.
 
-This follows the bundling and category interface of `DGRightModuleCat`.
+This follows the bundling and category interface of
+{name (full := TauCeti.DGRightModuleCat)}`DGRightModuleCat`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
   {dA : A →ₗ[R] A} {dB : B →ₗ[R] B}
 
-/-- A bundled DG `(A, B)`-bimodule, with left `A` and right `B` actions. -/
+/-- A bundled DG $`(A, B)`-bimodule, with left {lean}`A` and right {lean}`B` actions. -/
 structure DGBimoduleCat (hA : IsDGAlgebra 𝒜 dA) (hB : IsDGAlgebra ℬ dB)
     extends DGRightModuleCat.{uR, uB, uM} hB where
   [moduleLeft : Module A carrier]
@@ -199,7 +202,7 @@ noncomputable def isoMk (e : M ≃ₗ[Bᵐᵒᵖ] N)
     rw [Functor.map_comp, CategoryTheory.Functor.map_id]
     exact i.inv_hom_id
 
-/-- The isomorphism `isoMk e hg hd hl` acts by `e`. -/
+/-- The isomorphism {lean}`isoMk e hg hd hl` acts by {lean}`e`. -/
 @[simp]
 theorem isoMk_hom_apply (e : M ≃ₗ[Bᵐᵒᵖ] N)
     (hg : ∀ p x, x ∈ M.grading p ↔ e x ∈ N.grading p)
@@ -208,7 +211,7 @@ theorem isoMk_hom_apply (e : M ≃ₗ[Bᵐᵒᵖ] N)
     (isoMk e hg hd hl).hom x = e x := by
   exact DGRightModuleCat.isoMk_hom_apply _ _ _ x
 
-/-- The inverse of `isoMk e hg hd hl` acts by `e.symm`. -/
+/-- The inverse of {lean}`isoMk e hg hd hl` acts by {lean}`e.symm`. -/
 @[simp]
 theorem isoMk_inv_apply (e : M ≃ₗ[Bᵐᵒᵖ] N)
     (hg : ∀ p x, x ∈ M.grading p ↔ e x ∈ N.grading p)

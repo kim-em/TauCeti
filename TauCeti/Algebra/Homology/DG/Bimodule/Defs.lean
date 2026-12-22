@@ -8,23 +8,27 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential graded bimodules
 
-An `(A, B)`-bimodule has a left `A`-action and a right `B`-action that commute. Right actions
-are written using `Bᵐᵒᵖ`: `op b • x` means `x b`. Both actions add degrees, and one
+An $`(A, B)`-bimodule has a left $`A`-action and a right $`B`-action that commute. Right actions
+are written using $`B^{mop}`: $`op b \cdot x` means $`x b`. Both actions add degrees, and one
 square-zero differential satisfies the left and right graded Leibniz rules. In particular,
-`d(a x b) = d(a) x b + (-1)^|a| a d(x) b + (-1)^(|a|+|x|) a x d(b)`.
+$`d(a x b) = d(a) x b + (-1)^{|a|} a d(x) b + (-1)^{|a|+|x|} a x d(b)`.
 
-`IsDGBimodule` extends the existing left DG module predicate by the right Leibniz rule; the
-shared differential laws are stored only once. Its `isDGRightModule` projection allows the
-same module to enter the balanced tensor differential construction. The regular bimodule of
-a DG algebra supplies the diagonal bimodule used in tensor composition.
+{forward (full := TauCeti.IsDGBimodule)}`IsDGBimodule` extends the existing left DG module predicate
+by the right Leibniz rule; the shared differential laws are stored only once. Its
+{forward (full := TauCeti.IsDGBimodule.isDGRightModule)}`isDGRightModule` projection allows the same
+module to enter the balanced tensor differential construction. The regular bimodule of a DG algebra
+supplies the diagonal bimodule used in tensor composition.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
   {dA : A →ₗ[R] A} {dB : B →ₗ[R] B}
 
-/-- A differential graded `(A, B)`-bimodule, with left `A` and right `B` actions.
+/-- A differential graded $`(A, B)`-bimodule, with left {lean}`A` and right {lean}`B` actions.
 The actions commute, preserve the grading, and obey their respective Leibniz rules for a
 single degree-one square-zero differential. -/
 structure IsDGBimodule [IsScalarTower R Bᵐᵒᵖ M] [SMulCommClass A Bᵐᵒᵖ M]

@@ -8,56 +8,64 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Equivalence
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-finite twisting cocycles along a morphism of DG algebras
 
-Let `f : (𝒜, dA) → (ℬ, dB)` be a morphism of differential graded algebras. Applying `f` to every
-coefficient of the finite rows of a row-finite twisting cocycle `m` gives a row-finite twisting
-cocycle `f ∘ m` on the same graded generators (`TauCeti.RowFiniteTwistingCocycle.map`). The same
-holds for row-finite continuation cocycles and parametrized cocycles
-(`TauCeti.RowFiniteContinuationCocycle.map`, `TauCeti.RowFiniteParametrizedCocycle.map`), so
-homologous row-finite cocycles have homologous images (`TauCeti.RowFiniteHomologous.map`). All
-of this rests on one identity: applying `f` coefficientwise intertwines the twisted differentials
-of the free left modules (`TauCeti.mapRange_rowFiniteTwistedDifferential`), and likewise the signed
-extensions (`TauCeti.mapRange_rowFiniteSignedMap`, a case of the compatibility of the signed
-extensions with semilinear maps, `TauCeti.map_rowFiniteSignedMap_of_map_smul`) and the row
-substitutions (`Finsupp.mapRange_linearCombination`).
+Let $`f \colon (\mathcal{A}, d_A) \to (\mathcal{B}, d_B)` be a morphism of differential graded
+algebras. Applying $`f` to every coefficient of the finite rows of a row-finite twisting cocycle
+$`m` gives a row-finite twisting cocycle $`f \circ m` on the same graded generators
+({forward}`TauCeti.RowFiniteTwistingCocycle.map`). The same holds for row-finite continuation
+cocycles and parametrized cocycles ({forward}`TauCeti.RowFiniteContinuationCocycle.map`,
+{forward}`TauCeti.RowFiniteParametrizedCocycle.map`), so homologous row-finite cocycles have
+homologous images ({forward}`TauCeti.RowFiniteHomologous.map`). All of this rests on one identity:
+applying $`f` coefficientwise intertwines the twisted differentials of the free left modules
+({forward}`TauCeti.mapRange_rowFiniteTwistedDifferential`), and likewise the signed extensions
+({forward}`TauCeti.mapRange_rowFiniteSignedMap`, a case of the compatibility of the signed
+extensions with semilinear maps, {forward}`TauCeti.map_rowFiniteSignedMap_of_map_smul`) and the row
+substitutions ({name}`Finsupp.mapRange_linearCombination`).
 
-For a differential graded right `ℬ`-module `ℳ` and its restriction of scalars `f^* ℳ`, the
-row-finite twisted complex of `f^* ℳ` with the cocycle `m` is the row-finite twisted complex of
-`ℳ` with the cocycle `f ∘ m`. Both live on finitely supported coefficient vectors, and the
-coordinatewise identification of `P →₀ f^* M` with `P →₀ M` intertwines the two coefficient
-differentials, so it is an isomorphism of coefficient complexes
-(`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexRestrictScalarsIso`). It is natural in
-the cocycle: it intertwines the continuation maps of a continuation cocycle and of its image
-(`continuationHom_comp_coefficientCochainComplexRestrictScalarsIso_hom`),
-and the coordinatewise identification likewise intertwines the homotopies of a parametrized
-cocycle and of its image.
+For a differential graded right $`\mathcal{B}`-module $`\mathcal{M}` and its restriction of scalars
+$`f^* \mathcal{M}`, the row-finite twisted complex of $`f^* \mathcal{M}` with the cocycle $`m` is
+the row-finite twisted complex of $`\mathcal{M}` with the cocycle $`f \circ m`. Both live on
+finitely supported coefficient vectors, and the coordinatewise identification of $`P \to_0 f^* M`
+with $`P \to_0 M` intertwines the two coefficient differentials, so it is an isomorphism of
+coefficient complexes
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexRestrictScalarsIso`). It is
+natural in the cocycle: it intertwines the continuation maps of a continuation cocycle and of its
+image
+({forward (full := TauCeti.RowFiniteContinuationCocycle.continuationHom_comp_coefficientCochainComplexRestrictScalarsIso_hom)}`continuationHom_comp_coefficientCochainComplexRestrictScalarsIso_hom`),
+and the coordinatewise identification likewise intertwines the homotopies of a parametrized cocycle
+and of its image.
 
-This is the row-finite form of `TauCeti.Algebra.Homology.DG.Twisted.Map`, which treats finite
-generator sets; the two agree through `TauCeti.TwistingCocycle.toRowFinite`
-(`TauCeti.TwistingCocycle.toRowFinite_map`), and on finitely many generators the intertwining of
-the twisted differentials reads on functions
-(`TauCeti.TwistingCocycle.twistedDifferential_map_comp`). Its use is the change of DG algebra
-under a twisted complex with infinitely many generators: the twisted complex of a pulled-back DG
-local system, restricted along the morphism of loop-chain algebras induced by a map of spaces, is
-the twisted complex of the pushed-forward cocycle. Accordingly, a continuation cocycle on finite
-generator sets out of an image cocycle `f ∘ m` has a row-finite form out of the image
-`f ∘ m.toRowFinite` (`TauCeti.ContinuationCocycle.toRowFiniteOfMap`).
+This is the row-finite form of {module}`TauCeti.Algebra.Homology.DG.Twisted.Map`, which treats
+finite generator sets; the two agree through {name}`TauCeti.TwistingCocycle.toRowFinite`
+({forward}`TauCeti.TwistingCocycle.toRowFinite_map`), and on finitely many generators the
+intertwining of the twisted differentials reads on functions
+({forward}`TauCeti.TwistingCocycle.twistedDifferential_map_comp`). Its use is the change of DG
+algebra under a twisted complex with infinitely many generators: the twisted complex of a
+pulled-back DG local system, restricted along the morphism of loop-chain algebras induced by a map
+of spaces, is the twisted complex of the pushed-forward cocycle. Accordingly, a continuation cocycle
+on finite generator sets out of an image cocycle $`f \circ m` has a row-finite form out of the image
+$`f \circ m'`, where $`m'` is the row-finite form ({name}`TauCeti.TwistingCocycle.toRowFinite`) of
+$`m`, ({forward}`TauCeti.ContinuationCocycle.toRowFiniteOfMap`).
 
 ## Main definitions
 
-* `TauCeti.RowFiniteTwistingCocycle.map`: the image of a row-finite twisting cocycle under a DG
-  algebra morphism.
-* `TauCeti.RowFiniteContinuationCocycle.map`, `TauCeti.RowFiniteParametrizedCocycle.map`,
-  `TauCeti.RowFiniteHomologous.map`: the images of continuation cocycles, parametrized cocycles
-  and homologous pairs.
-* `TauCeti.ContinuationCocycle.toRowFiniteOfMap`: the row-finite form of a continuation cocycle
-  on finite generator sets out of an image cocycle, out of the image of the row-finite cocycle.
-* `TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexRestrictScalarsIso`: the isomorphism
-  between the twisted complex of a restricted module and the twisted complex of the image
+* {forward}`TauCeti.RowFiniteTwistingCocycle.map`: the image of a row-finite twisting cocycle under
+  a DG algebra morphism.
+* {forward}`TauCeti.RowFiniteContinuationCocycle.map`,
+  {forward}`TauCeti.RowFiniteParametrizedCocycle.map`, {forward}`TauCeti.RowFiniteHomologous.map`:
+  the images of continuation cocycles, parametrized cocycles and homologous pairs.
+* {forward}`TauCeti.ContinuationCocycle.toRowFiniteOfMap`: the row-finite form of a continuation
+  cocycle on finite generator sets out of an image cocycle, out of the image of the row-finite
   cocycle.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexRestrictScalarsIso`: the
+  isomorphism between the twisted complex of a restricted module and the twisted complex of the
+  image cocycle.
 
 ## References
 
@@ -88,10 +96,10 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 section Rows
 
-/-- **Semilinear maps intertwine the Koszul-signed extensions.** Let `f : A → B` be a graded ring
-homomorphism and `g : M → M'` an additive map with `g (a • m) = f a • g m`. Then `g` sends the
-signed extension of a family `h` of elements of `M` to the signed extension of `g ∘ h`, with the
-coefficients mapped by `f`. -/
+/-- *Semilinear maps intertwine the Koszul-signed extensions.* Let $`f : A \to B` be a graded ring
+homomorphism and $`g : M \to M'` an additive map with $`g (a \cdot m) = f a \cdot g m`. Then
+{lean}`g` sends the signed extension of a family {lean}`h` of elements of {lean}`M` to the signed
+extension of $`g \circ h`, with the coefficients mapped by {lean}`f`. -/
 theorem map_rowFiniteSignedMap_of_map_smul {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ]
     [RingHomClass F A B] {M M' : Type*} [AddCommGroup M] [Module R M] [Module A M]
     [IsScalarTower R A M] [AddCommGroup M'] [Module R M'] [Module B M'] [IsScalarTower R B M']
@@ -120,8 +128,8 @@ theorem mapRange_rowFiniteSignedMap {F : Type*} [FunLike F A B] [GradedFunLike F
 
 variable (f : DGAlgHom hA hB)
 
-/-- **Applying a DG algebra morphism coefficientwise intertwines the twisted differentials** of
-the free left modules: the image of `D_m g` is `D_{f ∘ m} (f ∘ g)`. -/
+/-- *Applying a DG algebra morphism coefficientwise intertwines the twisted differentials* of
+the free left modules: the image of $`D_m g` is $`D_{f \circ m} (f \circ g)`. -/
 theorem mapRange_rowFiniteTwistedDifferential (m : P → P →₀ A) (g : P →₀ A) :
     Finsupp.mapRange f (map_zero f) (rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := dA) m g) =
       rowFiniteTwistedDifferential (𝒜 := ℬ) (d := dB)
@@ -145,7 +153,7 @@ end Rows
 
 namespace RowFiniteTwistingCocycle
 
-/-- The **image of a row-finite twisting cocycle** under a morphism of differential graded
+/-- The *image of a row-finite twisting cocycle* under a morphism of differential graded
 algebras: every coefficient of every row is replaced by its image. -/
 def map (f : DGAlgHom hA hB) (m : RowFiniteTwistingCocycle 𝒜 dA P indP) :
     RowFiniteTwistingCocycle ℬ dB P indP where
@@ -203,9 +211,9 @@ theorem TwistingCocycle.toRowFinite_map [Fintype P] (f : DGAlgHom hA hB)
   ext x y
   simp
 
-/-- **On finitely many generators, applying a DG algebra morphism to every coefficient intertwines
-the twisted differentials** of a twisting cocycle and of its image, on the free modules written as
-functions: the image of `D_m g` is `D_{f ∘ m} (f ∘ g)`. -/
+/-- *On finitely many generators, applying a DG algebra morphism to every coefficient intertwines
+the twisted differentials* of a twisting cocycle and of its image, on the free modules written as
+functions: the image of $`D_m g` is $`D_{f \circ m} (f \circ g)`. -/
 theorem TwistingCocycle.twistedDifferential_map_comp [Fintype P] (f : DGAlgHom hA hB)
     (m : TwistingCocycle 𝒜 dA P indP) (g : P → A) :
     twistedDifferential (m.map f).m ℬ dB (f ∘ g) = f ∘ twistedDifferential m.m 𝒜 dA g := by
@@ -226,12 +234,12 @@ namespace ContinuationCocycle
 variable [Fintype P] [Fintype Q] {f : DGAlgHom hA hB} {mP : TwistingCocycle 𝒜 dA P indP}
   {mP' : TwistingCocycle ℬ dB P indP} {mQ : TwistingCocycle ℬ dB Q indQ}
 
-/-- **The row-finite form of a continuation cocycle out of an image cocycle.** For a continuation
-cocycle `ν` on finite generator sets out of a twisting cocycle `mP'` that is the image `f ∘ mP` of
-a twisting cocycle `mP`, the row-finite form of `ν`, as a row-finite continuation cocycle out of
-the image `f ∘ mP.toRowFinite` of the row-finite form of `mP`
-(`TauCeti.TwistingCocycle.toRowFinite_map`). Direct maps of row-finite cocycles, such as those of
-Brown models, take continuation cocycles out of such images. -/
+/-- *The row-finite form of a continuation cocycle out of an image cocycle.* For a continuation
+cocycle {name}`ν` on finite generator sets out of a twisting cocycle {lean}`mP'` that is the image
+{lean}`mP.map f` of a twisting cocycle {lean}`mP`, the row-finite form of {name}`ν`, as a row-finite
+continuation cocycle out of the image {lean}`mP.toRowFinite.map f` of the row-finite form of
+{lean}`mP` ({name}`TauCeti.TwistingCocycle.toRowFinite_map`). Direct maps of row-finite cocycles,
+such as those of Brown models, take continuation cocycles out of such images. -/
 def toRowFiniteOfMap (ν : ContinuationCocycle mP' mQ) (h : mP.map f = mP') :
     RowFiniteContinuationCocycle (mP.toRowFinite.map f) mQ.toRowFinite where
   ν := ν.toRowFinite.ν
@@ -254,8 +262,9 @@ namespace RowFiniteContinuationCocycle
 variable {mP : RowFiniteTwistingCocycle 𝒜 dA P indP} {mQ : RowFiniteTwistingCocycle 𝒜 dA Q indQ}
   {mS : RowFiniteTwistingCocycle 𝒜 dA S indS}
 
-/-- The **image of a row-finite continuation cocycle** `ν : mP → mQ` under a morphism `f` of
-differential graded algebras, a continuation cocycle `f ∘ mP → f ∘ mQ`. -/
+/-- The *image of a row-finite continuation cocycle*
+{lean}`(ν : RowFiniteContinuationCocycle mP mQ)` under a morphism {lean}`f` of differential graded
+algebras, a continuation cocycle {lean}`RowFiniteContinuationCocycle (mP.map f) (mQ.map f)`. -/
 def map (f : DGAlgHom hA hB) (ν : RowFiniteContinuationCocycle mP mQ) :
     RowFiniteContinuationCocycle (mP.map f) (mQ.map f) where
   ν x := Finsupp.mapRange f (map_zero f) (ν.ν x)
@@ -295,8 +304,9 @@ namespace RowFiniteParametrizedCocycle
 variable {mP : RowFiniteTwistingCocycle 𝒜 dA P indP} {mQ : RowFiniteTwistingCocycle 𝒜 dA Q indQ}
   {ν₀ ν₁ : RowFiniteContinuationCocycle mP mQ}
 
-/-- The **image of a row-finite parametrized cocycle** between `ν₀` and `ν₁` under a morphism `f`
-of differential graded algebras, a parametrized cocycle between the images of `ν₀` and `ν₁`. -/
+/-- The *image of a row-finite parametrized cocycle* between {lean}`ν₀` and {lean}`ν₁` under a
+morphism {lean}`f` of differential graded algebras, a parametrized cocycle between the images of
+{lean}`ν₀` and {lean}`ν₁`. -/
 def map (f : DGAlgHom hA hB) (η : RowFiniteParametrizedCocycle ν₀ ν₁) :
     RowFiniteParametrizedCocycle (ν₀.map f) (ν₁.map f) where
   h x := Finsupp.mapRange f (map_zero f) (η.h x)
@@ -364,7 +374,7 @@ variable {M : Type uM} [AddCommGroup M] [Module R M] [Module Bᵐᵒᵖ M] [IsSc
 
 omit [Module Bᵐᵒᵖ M] [IsScalarTower R Bᵐᵒᵖ M]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition ℬ).opposite.piece ℳ] in
-/-- The coordinatewise identification of `P →₀ f^* M` with `P →₀ M` matches the total
+/-- The coordinatewise identification of $`P \to_0 f^* M` with {lean}`P →₀ M` matches the total
 gradings. -/
 theorem mapRange_linearEquiv_mem_rowFiniteTotalGrading_iff {n : ℤ}
     {g : P →₀ DGRightModule.RestrictScalars f M} :
@@ -378,8 +388,8 @@ namespace RowFiniteTwistingCocycle
 
 variable (m : RowFiniteTwistingCocycle 𝒜 dA P indP) (hM : IsDGRightModule hB ℳ dM)
 
-/-- On coefficient vectors, the twisted differential of a restricted module with the cocycle `m`
-is the twisted differential of the original module with the image cocycle `f ∘ m`. -/
+/-- On coefficient vectors, the twisted differential of a restricted module with the cocycle
+{name}`m` is the twisted differential of the original module with the image cocycle $`f \circ m`. -/
 theorem mapRange_linearEquiv_coefficientDifferential_restrictScalars
     (g : P →₀ DGRightModule.RestrictScalars f M) :
     Finsupp.mapRange.linearEquiv (DGRightModule.RestrictScalars.linearEquiv f M)
@@ -408,8 +418,8 @@ theorem mapRange_linearEquiv_coefficientDifferential_restrictScalars
       simp [he, map_finsuppSum, Units.smul_def, map_m, Finsupp.sum_mapRange_index]
     | add α β hα hβ => simp only [Finsupp.single_add, map_add, hα, hβ]
 
-/-- The degree-`n` part of the identification of the two twisted complexes: the coordinatewise
-identification of `P →₀ f^* M` with `P →₀ M`, on vectors of total degree `n`. -/
+/-- The degree-{lean}`n` part of the identification of the two twisted complexes: the coordinatewise
+identification of $`P \to_0 f^* M` with {lean}`P →₀ M`, on vectors of total degree {lean}`n`. -/
 private def coefficientCochainComplexRestrictScalarsXEquiv (n : ℤ) :
     (m.coefficientCochainComplex (hM.restrictScalars f)).X n ≃ₗ[R]
       ((m.map f).coefficientCochainComplex hM).X n :=
@@ -429,10 +439,10 @@ private theorem coefficientCochainComplexXEquiv_restrictScalarsXEquiv (n : ℤ)
         (m.coefficientCochainComplexXEquiv (hM.restrictScalars f) n g) := by
   simp [coefficientCochainComplexRestrictScalarsXEquiv]
 
-/-- **The twisted complex of a restricted module.** For a DG algebra morphism `f`, the row-finite
-twisted complex of the restriction of scalars `f^* M` with the cocycle `m` is isomorphic to the
-row-finite twisted complex of `M` with the image cocycle `f ∘ m`, through the coordinatewise
-identification of the coefficient vectors. -/
+/-- *The twisted complex of a restricted module.* For a DG algebra morphism {lean}`f`, the
+row-finite twisted complex of the restriction of scalars $`f^* M` with the cocycle {name}`m` is
+isomorphic to the row-finite twisted complex of {lean}`M` with the image cocycle $`f \circ m`,
+through the coordinatewise identification of the coefficient vectors. -/
 def coefficientCochainComplexRestrictScalarsIso :
     m.coefficientCochainComplex (hM.restrictScalars f) ≅ (m.map f).coefficientCochainComplex hM :=
   HomologicalComplex.Hom.isoOfComponents
@@ -473,9 +483,9 @@ theorem coefficientCochainComplexXEquiv_restrictScalarsIso_inv_f_apply (n : ℤ)
     ← ModuleCat.comp_apply, ← HomologicalComplex.comp_f, Iso.inv_hom_id,
     HomologicalComplex.id_f, ModuleCat.id_apply]
 
-/-- **The isomorphism of twisted complexes of a restricted module is natural in the module**: it
-intertwines the coefficient map of the restriction `f^* g` of a morphism `g` of DG right modules
-with the coefficient map of `g` for the image cocycle `f ∘ m`. -/
+/-- *The isomorphism of twisted complexes of a restricted module is natural in the module*: it
+intertwines the coefficient map of the restriction $`f^* g` of a morphism {lean}`g` of DG right
+modules with the coefficient map of {lean}`g` for the image cocycle $`f \circ m`. -/
 @[reassoc]
 theorem coefficientCochainComplexMap_restrictScalars_comp_restrictScalarsIso_hom
     {N : Type uM} [AddCommGroup N] [Module R N] [Module Bᵐᵒᵖ N] [IsScalarTower R Bᵐᵒᵖ N]
@@ -505,8 +515,8 @@ section
 
 variable {mP : RowFiniteTwistingCocycle 𝒜 dA P indP} {mQ : RowFiniteTwistingCocycle 𝒜 dA Q indQ}
 
-/-- On coefficient vectors, the continuation map of a restricted module with the cocycle `ν` is
-the continuation map of the original module with the image cocycle `f ∘ ν`. -/
+/-- On coefficient vectors, the continuation map of a restricted module with the cocycle {name}`ν`
+is the continuation map of the original module with the image cocycle $`f \circ \nu`. -/
 theorem mapRange_linearEquiv_coefficientMap_restrictScalars (ν : RowFiniteContinuationCocycle mP mQ)
     (g : P →₀ DGRightModule.RestrictScalars f M) :
     Finsupp.mapRange.linearEquiv (DGRightModule.RestrictScalars.linearEquiv f M)
@@ -528,8 +538,8 @@ variable {P Q : Type uP} {indP : P → ℤ} {indQ : Q → ℤ}
   (hM : IsDGRightModule hB ℳ dM)
 
 /-- The isomorphism of twisted complexes of a restricted module is natural in the cocycle: it
-intertwines the continuation map of `ν` with the continuation map of the image cocycle
-`f ∘ ν`. -/
+intertwines the continuation map of {name}`ν` with the continuation map of the image cocycle
+$`f \circ \nu`. -/
 @[reassoc]
 theorem continuationHom_comp_coefficientCochainComplexRestrictScalarsIso_hom
     (ν : RowFiniteContinuationCocycle mP mQ) :
@@ -553,8 +563,8 @@ namespace RowFiniteParametrizedCocycle
 variable {mP : RowFiniteTwistingCocycle 𝒜 dA P indP} {mQ : RowFiniteTwistingCocycle 𝒜 dA Q indQ}
   {ν₀ ν₁ : RowFiniteContinuationCocycle mP mQ}
 
-/-- On coefficient vectors, the homotopy of a restricted module with the parametrized cocycle `η`
-is the homotopy of the original module with the image cocycle `f ∘ η`. -/
+/-- On coefficient vectors, the homotopy of a restricted module with the parametrized cocycle
+{lean}`η` is the homotopy of the original module with the image cocycle $`f \circ \eta`. -/
 theorem mapRange_linearEquiv_coefficientHomotopy_restrictScalars
     (η : RowFiniteParametrizedCocycle ν₀ ν₁) (g : P →₀ DGRightModule.RestrictScalars f M) :
     Finsupp.mapRange.linearEquiv (DGRightModule.RestrictScalars.linearEquiv f M)

@@ -11,94 +11,106 @@ public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.Con
 import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.ZeroAction
 import TauCeti.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.CategoryTheory.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row-finite index spectral sequence is functorial in the DG coefficients
 
-Let `m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators
-`(P, ind)` over a DG algebra `𝒜`, and let `ℳ ⊗ ⟨P⟩` be its twisted complex with coefficients in a
-DG right module `ℳ`, the finite-support vectors `P →₀ M` with the twisted differential. Its index
-filtration `F_p`, by the vectors carried by generators of index at most `p`, has the row-finite
-index spectral sequence (`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequence`).
+Let $`m` be a one-sided row-finite twisting cocycle on an arbitrary graded set of generators
+$`(P, \operatorname{ind})` over a DG algebra $`\mathcal{A}`, and let
+$`\mathcal{M} \otimes \langle P\rangle` be its twisted complex with coefficients in a DG right
+module $`\mathcal{M}`, the finite-support vectors $`P \to M` with the twisted differential. Its
+index filtration $`F_p`, by the vectors carried by generators of index at most $`p`, has the
+row-finite index spectral sequence ({name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequence`).
 
-A morphism `f : ℳ → 𝒩` of DG right modules, applied to every coefficient, gives a morphism of
-twisted complexes `ℳ ⊗ ⟨P⟩ → 𝒩 ⊗ ⟨P⟩`
-(`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexMap`). It does not change the support
-of a vector, so it preserves the index filtrations
-(`TauCeti.RowFiniteTwistingCocycle.factors_indexSubobject_coefficientCochainComplexMap`), and
-induces a morphism of filtered complexes
-(`TauCeti.RowFiniteTwistingCocycle.indexFiltrationCoefficientMap`) and a morphism of index spectral
-sequences (`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap`). These are
-functorial in `f`, and they commute with the morphisms induced by row-finite continuation
-cocycles, which act on the generators only (in the namespace `TauCeti`,
-`RowFiniteContinuationCocycle.indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap`).
+A morphism $`f : \mathcal{M} \to \mathcal{N}` of DG right modules, applied to every coefficient,
+gives a morphism of twisted complexes
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{N} \otimes \langle P\rangle`
+({name}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexMap`). It does not change the
+support of a vector, so it preserves the index filtrations
+({forward}`TauCeti.RowFiniteTwistingCocycle.factors_indexSubobject_coefficientCochainComplexMap`),
+and induces a morphism of filtered complexes
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexFiltrationCoefficientMap`) and a morphism of index
+spectral sequences
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap`). These are
+functorial in $`f`, and they commute with the morphisms induced by row-finite continuation cocycles,
+which act on the generators only (in the namespace TauCeti,
+{forward (full := TauCeti.RowFiniteContinuationCocycle.indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap)}`RowFiniteContinuationCocycle.indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap`).
 
-**A quasi-isomorphism of coefficients induces an isomorphism of index spectral sequences**, from
-the first page on, when the generator indices are bounded below
-(`TauCeti.RowFiniteTwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`). The coefficient map
-is then a quasi-isomorphism on every stage `F_p`
-(`TauCeti.RowFiniteTwistingCocycle.quasiIso_indexFiltrationCoefficientMap_app`), by induction on
-`p` from a stage below all indices, where both stages vanish. The graded piece `F_{p+1} / F_p` is
-the complex of finite-support families of coefficients on the generators of index `p + 1`
-(`TauCeti.RowFiniteTwistingCocycle.indexShortComplex_shortExact`), which is the twisted complex of
-the zero cocycle on those generators. On it the coefficient map is a quasi-isomorphism
-(`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap`), and two out of three
-for the short exact sequences `F_p → F_{p+1} → F_{p+1} / F_p` concludes. A morphism of filtered
-complexes which is a quasi-isomorphism on every stage induces an isomorphism of spectral objects
-(`CochainComplex.isIso_spectralObjectMap`), hence of spectral sequences.
+*A quasi-isomorphism of coefficients induces an isomorphism of index spectral sequences*, from the
+first page on, when the generator indices are bounded below
+({forward}`TauCeti.RowFiniteTwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`). The
+coefficient map is then a quasi-isomorphism on every stage $`F_p`
+({forward}`TauCeti.RowFiniteTwistingCocycle.quasiIso_indexFiltrationCoefficientMap_app`), by
+induction on $`p` from a stage below all indices, where both stages vanish. The graded piece
+$`F_{p+1} / F_p` is the complex of finite-support families of coefficients on the generators of
+index $`p + 1` ({name}`TauCeti.RowFiniteTwistingCocycle.indexShortComplex_shortExact`), which is the
+twisted complex of the zero cocycle on those generators. On it the coefficient map is a
+quasi-isomorphism ({name}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap`),
+and two out of three for the short exact sequences $`F_p \to F_{p+1} \to F_{p+1} / F_p` concludes. A
+morphism of filtered complexes which is a quasi-isomorphism on every stage induces an isomorphism of
+spectral objects ({name}`CochainComplex.isIso_spectralObjectMap`), hence of spectral sequences.
 
-This extends `TauCeti.TwistingCocycle.indexSpectralSequenceCoefficientMap` from finite to
-arbitrary generator sets. The generators of a Brown model are the cells of a CW complex, of
-nonnegative index, so for Brown's model the index spectral sequence with coefficients in a DG local
-system is natural in the DG local system and depends on it only up to quasi-isomorphism. For a map
-`p` with a transitive lifting function, for instance, transport from the chains on the fibre of the
-Moore-path replacement of `p` to the chains on the fibre of `p` is a quasi-isomorphism of DG local
-systems (`TauCeti.isQuasiIso_transportLocalSystemHom`), to which the isomorphism of index spectral
-sequences applies.
+This extends
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Coefficients")}`TauCeti.TwistingCocycle.indexSpectralSequenceCoefficientMap`
+from finite to arbitrary generator sets. The generators of a Brown model are the cells of a CW
+complex, of nonnegative index, so for Brown's model the index spectral sequence with coefficients in
+a DG local system is natural in the DG local system and depends on it only up to quasi-isomorphism.
+For a map $`p` with a transitive lifting function, for instance, transport from the chains on the
+fibre of the Moore-path replacement of $`p` to the chains on the fibre of $`p` is a
+quasi-isomorphism of DG local systems
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Transport")}`TauCeti.isQuasiIso_transportLocalSystemHom`),
+to which the isomorphism of index spectral sequences applies.
 
-**On the first two pages the morphism is the classical one.** On the summands of the first page
-it is the map induced on cohomology by `f` restricted to `ℳ (n + p) → 𝒩 (n + p)`, as a morphism
-of shifted module complexes (`TauCeti.shiftedModuleComplexMap`,
-`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_two_f_comp`). The map
-`H^k(ℳ) → H^k(𝒩)` induced by `f` commutes with the action of `H⁰(A)`
-(`TauCeti.DGRightModuleHom.cohomologyMap_cohomologyAction`), so applied to every value of a
+*On the first two pages the morphism is the classical one.* On the summands of the first page it is
+the map induced on cohomology by $`f` restricted to $`\mathcal{M} (n + p) \to \mathcal{N} (n + p)`,
+as a morphism of shifted module complexes ({name}`TauCeti.shiftedModuleComplexMap`,
+{forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_two_f_comp`). The
+map $`H^k(\mathcal{M}) \to H^k(\mathcal{N})` induced by $`f` commutes with the action of $`H^0(A)`
+({name}`TauCeti.DGRightModuleHom.cohomologyMap_cohomologyAction`), so applied to every value of a
 family it is a morphism between the classical complexes on cohomology
-(`TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap`), and under the identifications
-`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology` the morphism of
-index spectral sequences on the second page is the map it induces on homology
-(`indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom`). For
-Brown's model this is the algebraic half of the naturality, in the DG local system `𝓕`, of the
-identification of the second page with the homology of the base with coefficients in `H_*(𝓕)`.
-These proofs follow the continuation-map version for finitely many generators,
-`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`, with
-its first-page and short-complex steps.
+({forward}`TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap`), and under the
+identifications
+{name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology` the morphism
+of index spectral sequences on the second page is the map it induces on homology
+({forward (full := TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom)}`indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom`).
+For Brown's model this is the algebraic half of the naturality, in the DG local system
+$`\mathcal{F}`, of the identification of the second page with the homology of the base with
+coefficients in $`H_*(\mathcal{F})`. These proofs follow the continuation-map version for finitely
+many generators,
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.SecondPageMap")}`TauCeti.ContinuationCocycle.indexSpectralSequenceMap_hom_three_f_comp_secondPageXIso_hom`,
+with its first-page and short-complex steps.
 
 ## Main definitions
 
-* `TauCeti.RowFiniteTwistingCocycle.indexFiltrationCoefficientMap`: the morphism of filtered
-  complexes induced by a morphism of DG right modules.
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap`: the induced morphism of
-  index spectral sequences.
-* `TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap`: the induced morphism of classical
-  complexes on cohomology.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexFiltrationCoefficientMap`: the morphism of
+  filtered complexes induced by a morphism of DG right modules.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap`: the induced
+  morphism of index spectral sequences.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap`: the induced morphism of
+  classical complexes on cohomology.
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_id`,
-  `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_comp`: functoriality.
-* `RowFiniteContinuationCocycle.indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap`
-  in the namespace `TauCeti`: the morphisms induced by continuation cocycles and by coefficient
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_id`,
+  {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_comp`:
+  functoriality.
+* {forward (full := TauCeti.RowFiniteContinuationCocycle.indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap)}`RowFiniteContinuationCocycle.indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap`
+  in the namespace TauCeti: the morphisms induced by continuation cocycles and by coefficient
   morphisms commute.
-* `TauCeti.RowFiniteTwistingCocycle.quasiIso_indexFiltrationCoefficientMap_app`: a
+* {forward}`TauCeti.RowFiniteTwistingCocycle.quasiIso_indexFiltrationCoefficientMap_app`: a
   quasi-isomorphism of coefficients restricts to quasi-isomorphisms of the stages of the index
   filtration.
-* `TauCeti.RowFiniteTwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`: a
+* {forward}`TauCeti.RowFiniteTwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`: a
   quasi-isomorphism of coefficients induces an isomorphism of index spectral sequences.
-* `TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_two_f_comp`: on the
-  first page, the morphism of index spectral sequences is the direct sum of the maps induced on
+* {forward}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_two_f_comp`: on
+  the first page, the morphism of index spectral sequences is the direct sum of the maps induced on
   the cohomology of the shifted module complexes.
-* `indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom`:
-  on the second page, it is the map induced on homology by `indexCohomologyComplexMap`.
+* {forward (full := TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom)}`indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom`:
+  on the second page, it is the map induced on homology by
+  {forward (full := TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap)}`indexCohomologyComplexMap`.
 
 ## References
 
@@ -138,10 +150,10 @@ variable {P : Type uP} {ind : P → ℤ} (m : RowFiniteTwistingCocycle 𝒜 dA P
 
 /-! ### The morphism of filtered complexes -/
 
-/-- **A morphism of DG coefficients preserves the index filtration**: applied to every
-coefficient, a morphism of DG right modules sends each stage `F_p` of the index filtration of the
-twisted complex with coefficients in `ℳ` into the corresponding stage for `𝒩`, since it does not
-change the support of a vector. -/
+/-- *A morphism of DG coefficients preserves the index filtration*: applied to every coefficient, a
+morphism of DG right modules sends each stage $`F_p` of the index filtration of the twisted complex
+with coefficients in {lean}`ℳ` into the corresponding stage for {lean}`𝒩`, since it does not change
+the support of a vector. -/
 theorem factors_indexSubobject_coefficientCochainComplexMap (f : DGRightModuleHom hM hN)
     (p : ℤ) :
     (m.indexSubobject hN hm p).Factors
@@ -154,7 +166,7 @@ theorem factors_indexSubobject_coefficientCochainComplexMap (f : DGRightModuleHo
   rw [Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply,
     (m.mem_range_indexSubobject_arrow_f_iff hM hm p n _).1 ⟨x, rfl⟩ y hy, map_zero]
 
-/-- **The morphism of filtered complexes of a morphism of DG coefficients**: the morphism of
+/-- *The morphism of filtered complexes of a morphism of DG coefficients*: the morphism of
 row-finite twisted complexes induced by a morphism of DG right modules, as a morphism between the
 functors of the index filtrations. -/
 noncomputable def indexFiltrationCoefficientMap (f : DGRightModuleHom hM hN) :
@@ -162,7 +174,7 @@ noncomputable def indexFiltrationCoefficientMap (f : DGRightModuleHom hM hN) :
   CochainComplex.filtrationFunctorMap _ _ (m.coefficientCochainComplexMap hM hN f)
     (m.factors_indexSubobject_coefficientCochainComplexMap hM hN hm f)
 
-/-- `indexFiltrationCoefficientMap` is the morphism of filtration functors induced by the
+/-- {name}`indexFiltrationCoefficientMap` is the morphism of filtration functors induced by the
 morphism of twisted complexes. -/
 theorem indexFiltrationCoefficientMap_eq (f : DGRightModuleHom hM hN) :
     m.indexFiltrationCoefficientMap hM hN hm f =
@@ -170,8 +182,8 @@ theorem indexFiltrationCoefficientMap_eq (f : DGRightModuleHom hM hN) :
         (m.factors_indexSubobject_coefficientCochainComplexMap hM hN hm f) :=
   (rfl)
 
-/-- The components of `indexFiltrationCoefficientMap` are restrictions of the morphism of twisted
-complexes. -/
+/-- The components of {name}`indexFiltrationCoefficientMap` are restrictions of the morphism of
+twisted complexes. -/
 @[reassoc (attr := simp)]
 theorem indexFiltrationCoefficientMap_app_comp (f : DGRightModuleHom hM hN) (a : EInt) :
     (m.indexFiltrationCoefficientMap hM hN hm f).app a ≫
@@ -205,16 +217,16 @@ theorem indexFiltrationCoefficientMap_comp (f : DGRightModuleHom hM hN)
 
 /-! ### The morphism of index spectral sequences -/
 
-/-- **The morphism of index spectral sequences of a morphism of DG coefficients**: the morphism of
+/-- *The morphism of index spectral sequences of a morphism of DG coefficients*: the morphism of
 spectral sequences induced by the morphism of filtered complexes
-`TauCeti.RowFiniteTwistingCocycle.indexFiltrationCoefficientMap`. -/
+{name}`TauCeti.RowFiniteTwistingCocycle.indexFiltrationCoefficientMap`. -/
 noncomputable def indexSpectralSequenceCoefficientMap (f : DGRightModuleHom hM hN) :
     m.indexSpectralSequence hM hm ⟶ m.indexSpectralSequence hN hm :=
   Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
     (CochainComplex.spectralObjectMap (m.indexFiltrationCoefficientMap hM hN hm f))
 
-/-- `indexSpectralSequenceCoefficientMap` is the morphism of spectral sequences of
-`indexFiltrationCoefficientMap`. -/
+/-- {name}`indexSpectralSequenceCoefficientMap` is the morphism of spectral sequences of
+{name}`indexFiltrationCoefficientMap`. -/
 theorem indexSpectralSequenceCoefficientMap_eq (f : DGRightModuleHom hM hN) :
     m.indexSpectralSequenceCoefficientMap hM hN hm f =
       Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
@@ -242,8 +254,8 @@ theorem indexSpectralSequenceCoefficientMap_comp (f : DGRightModuleHom hM hN)
 
 /-! ### Quasi-isomorphisms of coefficients -/
 
-/-- The restriction `F_p → F_p` of the morphism of twisted complexes induced by `f` to the stages
-of the index filtration, read on the stages `indexCochainComplex`. -/
+/-- The restriction $`F_p \to F_p` of the morphism of twisted complexes induced by {lean}`f` to the
+stages of the index filtration, read on the stages {name}`indexCochainComplex`. -/
 private noncomputable def stageMap (f : DGRightModuleHom hM hN) (p : ℤ) :
     m.indexCochainComplex hM hm p ⟶ m.indexCochainComplex hN hm p :=
   (m.indexFiltrationFunctorObjIso hM hm p).inv ≫
@@ -257,7 +269,7 @@ private theorem stageMap_comp_ι (f : DGRightModuleHom hM hN) (p : ℤ) :
   rw [stageMap, Category.assoc, Iso.inv_comp_eq]
   simp
 
-/-- On the underlying coefficient vectors, the stage map applies `f` to every coefficient. -/
+/-- On the underlying coefficient vectors, the stage map applies {lean}`f` to every coefficient. -/
 private theorem indexCochainComplexXEquiv_stageMap_f_apply (f : DGRightModuleHom hM hN)
     (p n : ℤ) (x : (m.indexCochainComplex hM hm p).X n) :
     (m.indexCochainComplexXEquiv hN hm p n (((m.stageMap hM hN hm f p).f n).hom x) : P →₀ N) =
@@ -269,7 +281,7 @@ private theorem indexCochainComplexXEquiv_stageMap_f_apply (f : DGRightModuleHom
     indexCochainComplexι_apply,
     coefficientCochainComplexXEquiv_coefficientCochainComplexMap_f_apply] using e
 
-/-- The stage maps commute with the inclusions `F_p ⟶ F_{p+1}`. -/
+/-- The stage maps commute with the inclusions $`F_p \longrightarrow F_{p+1}`. -/
 private theorem stageMap_comp_indexCochainComplexMap (f : DGRightModuleHom hM hN) (p : ℤ) :
     m.stageMap hM hN hm f p ≫ m.indexCochainComplexMap hN hm (Int.le_add_one le_rfl) =
       m.indexCochainComplexMap hM hm (Int.le_add_one le_rfl) ≫
@@ -279,15 +291,15 @@ private theorem stageMap_comp_indexCochainComplexMap (f : DGRightModuleHom hM hN
     indexCochainComplexMap_ι_assoc]
 
 variable (ind) in
-/-- The zero cocycle on the generators of index `p`. Its twisted complex is the graded piece of
-index `p` of the index filtration of every row-finite twisted complex on `P`. -/
+/-- The zero cocycle on the generators of index {lean}`p`. Its twisted complex is the graded piece
+of index {lean}`p` of the index filtration of every row-finite twisted complex on {lean}`P`. -/
 private noncomputable abbrev gradedPieceCocycle (p : ℤ) :
     RowFiniteTwistingCocycle 𝒜 dA {x // ind x = p} fun x ↦ ind x :=
   0
 
-/-- The graded piece of index `p` is the twisted complex of the zero cocycle on the generators of
-index `p`: both consist of the finite-support families of coefficients on those generators, with
-the differential of the module in each coordinate. -/
+/-- The graded piece of index {lean}`p` is the twisted complex of the zero cocycle on the generators
+of index {lean}`p`: both consist of the finite-support families of coefficients on those generators,
+with the differential of the module in each coordinate. -/
 private noncomputable def gradedPieceIso (p : ℤ) :
     rowFiniteIndexGradedPieceComplex ind hM p ≅
       (gradedPieceCocycle ind p).coefficientCochainComplex hM :=
@@ -319,8 +331,8 @@ private theorem rowFiniteIndexGradedPieceComplexXEquiv_gradedPieceIso_inv_f_appl
       (gradedPieceCocycle ind p).coefficientCochainComplexXEquiv hM n g := by
   simp [gradedPieceIso]
 
-/-- The morphism of graded pieces induced by `f`: the coefficient map of the zero cocycle on the
-generators of index `p`, through the identifications `gradedPieceIso`. -/
+/-- The morphism of graded pieces induced by {lean}`f`: the coefficient map of the zero cocycle on
+the generators of index {lean}`p`, through the identifications {name}`gradedPieceIso`. -/
 private noncomputable def gradedPieceMap (f : DGRightModuleHom hM hN) (p : ℤ) :
     rowFiniteIndexGradedPieceComplex ind hM p ⟶ rowFiniteIndexGradedPieceComplex ind hN p :=
   (gradedPieceIso hM p).hom ≫
@@ -335,8 +347,8 @@ private theorem quasiIso_gradedPieceMap {f : DGRightModuleHom hM hN} (hf : f.IsQ
   rw [gradedPieceMap]
   infer_instance
 
-/-- The stage maps commute with the restrictions `F_p ⟶ F_p / F_{p-1}` to the generators of
-index `p`, the coefficient map acting on the graded piece. -/
+/-- The stage maps commute with the restrictions $`F_p \longrightarrow F_p / F_{p-1}` to the
+generators of index {lean}`p`, the coefficient map acting on the graded piece. -/
 private theorem stageMap_comp_indexCochainComplexProj (f : DGRightModuleHom hM hN) (p : ℤ) :
     m.stageMap hM hN hm f p ≫ m.indexCochainComplexProj hN hm p =
       m.indexCochainComplexProj hM hm p ≫ gradedPieceMap hM hN f p := by
@@ -381,10 +393,12 @@ private theorem quasiIso_stageMap {a : ℤ} (ha : ∀ x, a < ind x) {f : DGRight
       (m.indexShortComplex_shortExact hM hm q) (m.indexShortComplex_shortExact hN hm q) ih
       (quasiIso_gradedPieceMap hM hN hf (q + 1))
 
-/-- **A quasi-isomorphism of coefficients is a quasi-isomorphism on every stage of the index
-filtration**: if the generator indices are bounded below and `f : ℳ → 𝒩` is a quasi-isomorphism
-of DG right modules, the induced morphism `F_p → F_p` between the stages of the index filtrations
-of the row-finite twisted complexes is a quasi-isomorphism for every `p : EInt`. -/
+/-- *A quasi-isomorphism of coefficients is a quasi-isomorphism on every stage of the index
+filtration*: if the generator indices are bounded below and $`f : \mathcal{M} \to \mathcal{N}` is a
+quasi-isomorphism of DG right modules, the induced morphism $`F_p \to F_p` between the stages of the
+index filtrations of the row-finite twisted complexes is a quasi-isomorphism for every $`p` in
+{name}`EInt`.
+-/
 theorem quasiIso_indexFiltrationCoefficientMap_app {a : ℤ} (ha : ∀ x, a < ind x)
     {f : DGRightModuleHom hM hN} (hf : f.IsQuasiIso) (b : EInt) :
     QuasiIso ((m.indexFiltrationCoefficientMap hM hN hm f).app b) := by
@@ -399,10 +413,12 @@ theorem quasiIso_indexFiltrationCoefficientMap_app {a : ℤ} (ha : ∀ x, a < in
   rw [← indexFiltrationCoefficientMap_eq, e]
   infer_instance
 
-/-- **A quasi-isomorphism of coefficients induces an isomorphism of index spectral sequences**,
-from the first page on: if the generator indices are bounded below and `f : ℳ → 𝒩` is a
-quasi-isomorphism of DG right modules, the morphism of index spectral sequences of the row-finite
-twisted complexes `ℳ ⊗ ⟨P⟩ → 𝒩 ⊗ ⟨P⟩` is an isomorphism. -/
+/-- *A quasi-isomorphism of coefficients induces an isomorphism of index spectral sequences*, from
+the first page on: if the generator indices are bounded below and $`f : \mathcal{M} \to \mathcal{N}`
+is a quasi-isomorphism of DG right modules, the morphism of index spectral sequences of the
+row-finite twisted complexes
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{N} \otimes \langle P\rangle` is an isomorphism.
+-/
 theorem isIso_indexSpectralSequenceCoefficientMap {a : ℤ} (ha : ∀ x, a < ind x)
     {f : DGRightModuleHom hM hN} (hf : f.IsQuasiIso) :
     IsIso (m.indexSpectralSequenceCoefficientMap hM hN hm f) := by
@@ -447,7 +463,7 @@ private theorem homologyMap_gradedPieceMap_comp_rowFiniteIndexGradedPieceHomolog
     homologyMap_rowFiniteIndexGradedPieceSingle_comp_rowFiniteIndexGradedPieceHomologyIso_hom,
     Limits.Sigma.ι_map]
 
-/-- On the graded pieces `F_p / F_q`, for `q + 1 = p`, the map induced by the coefficient map is
+/-- On the graded pieces $`F_p / F_q`, for $`q + 1 = p`, the map induced by the coefficient map is
 the coefficient map of the graded piece. -/
 private theorem cokernel_map_comp_indexCokernelIsoOfEq_hom (f : DGRightModuleHom hM hN)
     (q p : ℤ) (hqp : q + 1 = p) :
@@ -462,12 +478,12 @@ private theorem cokernel_map_comp_indexCokernelIsoOfEq_hom (f : DGRightModuleHom
   rw [← m.stageMap_comp_indexCochainComplexProj hM hN hm f p]
   simp only [stageMap, Category.assoc, Iso.hom_inv_id_assoc]
 
-/-- **The morphism of index spectral sequences of a morphism of DG coefficients on the first
-page**: under the identifications of the first pages with direct sums of the cohomology of the
-shifted module complexes (`indexSpectralSequenceFirstPageXIsoOfEq` followed by
-`rowFiniteIndexGradedPieceHomologyIso`), it is the direct sum of the maps induced on cohomology by
-`shiftedModuleComplexMap`. The indices are given with equations, as in
-`indexSpectralSequenceFirstPageXIsoOfEq`. -/
+/-- *The morphism of index spectral sequences of a morphism of DG coefficients on the first page*:
+under the identifications of the first pages with direct sums of the cohomology of the shifted
+module complexes ({name}`indexSpectralSequenceFirstPageXIsoOfEq` followed by
+{name}`rowFiniteIndexGradedPieceHomologyIso`), it is the direct sum of the maps induced on
+cohomology by {name}`shiftedModuleComplexMap`. The indices are given with equations, as in
+{name}`indexSpectralSequenceFirstPageXIsoOfEq`. -/
 theorem indexSpectralSequenceCoefficientMap_hom_two_f_comp (f : DGRightModuleHom hM hN)
     (pq : ℤ × ℤ) (i₁ q : ℤ) (hi₁ : i₁ = pq.2) (hq : q = pq.2 + 1) (n : ℤ)
     (hn : n = pq.1 + pq.2) :
@@ -490,9 +506,9 @@ theorem indexSpectralSequenceCoefficientMap_hom_two_f_comp (f : DGRightModuleHom
 
 variable (k : ℤ)
 
-/-- **The entries of the classical complex on cohomology are natural in the coefficients**: the
-map induced on `H^k` by a morphism of DG right modules commutes with the endomorphisms
-`(-1)^k [m x y]`, since it commutes with the action of `H⁰(A)`. -/
+/-- *The entries of the classical complex on cohomology are natural in the coefficients*: the
+map induced on $`H^k` by a morphism of DG right modules commutes with the endomorphisms
+$`(-1)^k [m x y]`, since it commutes with the action of $`H^0(A)`. -/
 @[simp]
 theorem cohomologyGradingMap_indexCohomologyEntry (f : DGRightModuleHom hM hN) {x y : P}
     (hxy : ind x = ind y + 1) (c : hM.cohomologyGrading k) :
@@ -509,13 +525,14 @@ private theorem indexCohomologyD_mapRange (f : DGRightModuleHom hM hN) (q : ℤ)
   ext y
   simp [Finsupp.sum_mapRange_index, map_finsuppSum]
 
-/-- **The morphism of classical complexes on cohomology of a morphism of DG coefficients**: a
-morphism `f : ℳ → 𝒩` of DG right modules, applied through the induced map
-`f.cohomologyGradingMap k : H^k(ℳ) → H^k(𝒩)` to every value of a finitely supported family, is a
-morphism from `indexCohomologyComplex hM hm k` to `indexCohomologyComplex hN hm k`. Under the
-identifications `indexSpectralSequenceSecondPageXIsoCohomology`, the map it induces on homology is
-the morphism of index spectral sequences of `f` on the second page
-(`indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom`). -/
+/-- *The morphism of classical complexes on cohomology of a morphism of DG coefficients*: a morphism
+$`f : \mathcal{M} \to \mathcal{N}` of DG right modules, applied through the induced map
+{lean}`f.cohomologyGradingMap k` from $`H^k(\mathcal{M})` to $`H^k(\mathcal{N})` to every value of a
+finitely supported family, is a morphism from {lean}`indexCohomologyComplex hM hm k` to
+{lean}`indexCohomologyComplex hN hm k`. Under the identifications
+{name}`indexSpectralSequenceSecondPageXIsoCohomology`, the map it induces on homology is the
+morphism of index spectral sequences of {lean}`f` on the second page
+({forward}`indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom`). -/
 noncomputable def indexCohomologyComplexMap (f : DGRightModuleHom hM hN) :
     indexCohomologyComplex hM hm k ⟶ indexCohomologyComplex hN hm k :=
   ChainComplex.ofHom
@@ -525,8 +542,8 @@ noncomputable def indexCohomologyComplexMap (f : DGRightModuleHom hM hN) :
       refine ModuleCat.hom_ext (LinearMap.ext fun c ↦ ?_)
       exact m.indexCohomologyD_mapRange hM hN hm k f q c
 
-/-- The components of `indexCohomologyComplexMap` apply `f.cohomologyGradingMap k` to every value
-of a family. -/
+/-- The components of {name}`indexCohomologyComplexMap` apply {lean}`f.cohomologyGradingMap k` to
+every value of a family. -/
 @[simp]
 theorem indexCohomologyComplexMap_f (f : DGRightModuleHom hM hN) (q : ℤ) :
     (m.indexCohomologyComplexMap hM hN hm k f).f q =
@@ -560,8 +577,8 @@ theorem indexCohomologyComplexMap_comp (f : DGRightModuleHom hM hN)
 /-! ### The second page -/
 
 /-- Under the identifications of the terms of the classical complexes with finitely supported
-families in `H^k`, the direct sum of the coefficient maps on the cohomology of the shifted complexes
-applies `f.cohomologyGradingMap k` to every value of a family. -/
+families in $`H^k`, the direct sum of the coefficient maps on the cohomology of the shifted
+complexes applies {lean}`f.cohomologyGradingMap k` to every value of a family. -/
 private theorem sigmaMap_comp_indexClassicalComplexXIsoFinsupp_hom (f : DGRightModuleHom hM hN)
     (q : ℤ) :
     (Limits.Sigma.map fun _ : {x : P // ind x = q} ↦ HomologicalComplex.homologyMap
@@ -581,15 +598,15 @@ private theorem sigmaMap_comp_indexClassicalComplexXIsoFinsupp_hom (f : DGRightM
   rw [Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single,
     shiftedModuleComplexHomologySubEquiv_homologyMap_shiftedModuleComplexMap]
 
-/-- The coefficient map on the classical complexes, transported from `indexCohomologyComplexMap`
-through the isomorphisms `indexClassicalComplexIso`. -/
+/-- The coefficient map on the classical complexes, transported from
+{name}`indexCohomologyComplexMap` through the isomorphisms {name}`indexClassicalComplexIso`. -/
 private noncomputable def indexClassicalComplexMap (f : DGRightModuleHom hM hN) :
     indexClassicalComplex hM hm k ⟶ indexClassicalComplex hN hm k :=
   (indexClassicalComplexIso hM hm k).hom ≫ m.indexCohomologyComplexMap hM hN hm k f ≫
     (indexClassicalComplexIso hN hm k).inv
 
-/-- The components of `indexClassicalComplexMap` are the direct sums of the coefficient maps on
-the cohomology of the shifted complexes. -/
+/-- The components of {name}`indexClassicalComplexMap` are the direct sums of the coefficient maps
+on the cohomology of the shifted complexes. -/
 private theorem indexClassicalComplexXIso_inv_comp_indexClassicalComplexMap_f
     (f : DGRightModuleHom hM hN) (q : ℤ) :
     (indexClassicalComplexXIso hM hm k q).inv ≫ (m.indexClassicalComplexMap hM hN hm k f).f q ≫
@@ -610,7 +627,7 @@ private theorem indexClassicalComplexXIso_inv_comp_indexClassicalComplexMap_f
 
 /-- On the short complexes of the first pages computing the second pages, the morphism of index
 spectral sequences is the coefficient map on the classical complexes, under the identifications
-`indexSecondPageShortComplexIso`. -/
+{name}`indexSecondPageShortComplexIso`. -/
 private theorem indexSecondPageShortComplexIso_hom_naturality (f : DGRightModuleHom hM hN)
     (a b : ℤ) :
     (HomologicalComplex.shortComplexFunctor' _ _ (a - 2, b + 1) (a, b) (a + 2, b - 1)).map
@@ -642,8 +659,9 @@ private theorem indexSecondPageShortComplexIso_hom_naturality (f : DGRightModule
       (m.indexSpectralSequenceCoefficientMap_hom_two_f_comp hM hN hm f (a + 2, b - 1) (b - 1) b rfl
         (by dsimp only; ring) _ (by dsimp only; ring))
 
-/-- The map induced on the homology of the first page at `(a, b)` is that of the coefficient map
-on the classical complexes, under the identifications of `indexSpectralSequenceSecondPageXIso`. -/
+/-- The map induced on the homology of the first page at $`(a, b)` is that of the coefficient map on
+the classical complexes, under the identifications of {name}`indexSpectralSequenceSecondPageXIso`.
+-/
 private theorem homologyMap_indexSpectralSequenceCoefficientMap_hom_two_comp
     (f : DGRightModuleHom hM hN) (a b : ℤ) :
     HomologicalComplex.homologyMap ((m.indexSpectralSequenceCoefficientMap hM hN hm f).hom 2)
@@ -671,12 +689,13 @@ private theorem homologyMap_indexSpectralSequenceCoefficientMap_hom_two_comp
   rw [Iso.comp_inv_eq, Category.assoc, HomologicalComplex.homologyMap_comp_homologyIsoSc'_hom,
     Iso.inv_hom_id_assoc]
 
-/-- **The second page of the row-finite index spectral sequence is natural in the DG
-coefficients**: under the identifications `indexSpectralSequenceSecondPageXIsoCohomology` of the
-second pages with the homology of the classical complexes on cohomology, the morphism of index
-spectral sequences of a morphism `f : ℳ → 𝒩` of DG right modules is, at `(a, b)`, the map induced
-on homology in degree `b + 1` by `indexCohomologyComplexMap`, which applies the map
-`H^{a + 2b + 1}(ℳ) → H^{a + 2b + 1}(𝒩)` induced by `f` to every value of a family. -/
+/-- *The second page of the row-finite index spectral sequence is natural in the DG coefficients*:
+under the identifications {name}`indexSpectralSequenceSecondPageXIsoCohomology` of the second pages
+with the homology of the classical complexes on cohomology, the morphism of index spectral sequences
+of a morphism $`f : \mathcal{M} \to \mathcal{N}` of DG right modules is, at $`(a, b)`, the map
+induced on homology in degree $`b + 1` by {name}`indexCohomologyComplexMap`, which applies the map
+$`H^{a + 2b + 1}(\mathcal{M}) \to H^{a + 2b + 1}(\mathcal{N})` induced by {lean}`f` to every value
+of a family. -/
 theorem indexSpectralSequenceCoefficientMap_hom_three_f_comp_secondPageXIsoCohomology_hom
     (f : DGRightModuleHom hM hN) (a b : ℤ) :
     ((m.indexSpectralSequenceCoefficientMap hM hN hm f).hom 3).f (a, b) ≫
@@ -706,8 +725,8 @@ variable {P Q : Type uP} {indP : P → ℤ} {indQ : Q → ℤ}
   {mP : RowFiniteTwistingCocycle 𝒜 dA P indP} {mQ : RowFiniteTwistingCocycle 𝒜 dA Q indQ}
   (hmP : ∀ x y, indP x ≤ indP y → mP.m x y = 0) (hmQ : ∀ x y, indQ x ≤ indQ y → mQ.m x y = 0)
 
-/-- **The morphisms of filtered complexes of row-finite continuation cocycles and of coefficient
-morphisms commute**: the continuation map acts on the generators and the coefficient map on the
+/-- *The morphisms of filtered complexes of row-finite continuation cocycles and of coefficient
+morphisms commute*: the continuation map acts on the generators and the coefficient map on the
 coefficients. -/
 @[reassoc]
 theorem indexFiltrationMap_comp_indexFiltrationCoefficientMap
@@ -723,8 +742,8 @@ theorem indexFiltrationMap_comp_indexFiltrationCoefficientMap
     RowFiniteTwistingCocycle.indexFiltrationCoefficientMap_app_comp_assoc,
     coefficientCochainComplexMap_comp_continuationHom]
 
-/-- **The morphisms of index spectral sequences of row-finite continuation cocycles and of
-coefficient morphisms commute.** -/
+/-- *The morphisms of index spectral sequences of row-finite continuation cocycles and of
+coefficient morphisms commute.* -/
 @[reassoc]
 theorem indexSpectralSequenceMap_comp_indexSpectralSequenceCoefficientMap
     (ν : RowFiniteContinuationCocycle mP mQ) (hν : ∀ x y, indP x < indQ y → ν.ν x y = 0)

@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive functors and the totalization of cubes
 
-An additive functor `G : C ⥤ D` between preadditive categories with finite biproducts commutes
-with the signed totalization of a commutative cube: applying `G` degreewise to the cube complex of
-`F : Finset ι ⥤ C` gives the cube complex of `F ⋙ G`
-(`CategoryTheory.Functor.mapCubeComplexIso`). In each degree, `G` of the biproduct of the vertices
-is the biproduct of their images, and on each vertex the comparison is the identity; the signs of
-the edges are unchanged since `G` is additive.
+An additive functor $`G : C \to D` between preadditive categories with finite biproducts commutes
+with the signed totalization of a commutative cube: applying $`G` degreewise to the cube complex of
+$`F : \operatorname{Finset}(\iota) \to C` gives the cube complex of $`F \ggg G`
+({forward}`CategoryTheory.Functor.mapCubeComplexIso`). In each degree, $`G` of the biproduct of the
+vertices is the biproduct of their images, and on each vertex the comparison is the identity; the
+signs of the edges are unchanged since $`G` is additive.
 
 For instance, extension of scalars along a ring map turns the totalization of a cube of modules
 into the totalization of the cube of extended modules, so a change of coefficients in a complex
@@ -38,9 +41,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
   {ι : Type w} [Fintype ι] [LinearOrder ι]
   (G : C ⥤ D) [G.Additive] (F : Finset ι ⥤ C)
 
-/-- In degree `r`, `G` of the biproduct of the vertices of `F` of height `r` is the biproduct of
-their images under `G`. The two comparisons are inverse by additivity of `G`; this avoids a
-preservation instance for biproducts indexed in the universe of `ι`. -/
+/-- In degree {lean}`r`, {lean}`G` of the biproduct of the vertices of {lean}`F` of height {lean}`r`
+is the biproduct of their images under {lean}`G`. The two comparisons are inverse by additivity of
+{lean}`G`; this avoids a preservation instance for biproducts indexed in the universe of {lean}`ι`.
+-/
 private def mapCubeComplexXIso (r : ℤ) :
     G.obj (F.cubeComplex.X r) ≅ (F ⋙ G).cubeComplex.X r where
   hom := (F ⋙ G).cubeComplexLift fun S ↦ G.map (F.cubeComplexπ S)
@@ -57,15 +61,16 @@ private def mapCubeComplexXIso (r : ℤ) :
       simp
     · simp [h]
 
-/-- `G` of the inclusion of the vertex `F(S)`, followed by the degreewise comparison, is the
-inclusion of the vertex `G(F(S))`. -/
+/-- {lean}`G` of the inclusion of the vertex $`F(S)`, followed by the degreewise comparison, is the
+inclusion of the vertex $`G(F(S))`. -/
 private lemma map_cubeComplexι_comp_mapCubeComplexXIso_hom {r : ℤ}
     (S : {S : Finset ι // (#S : ℤ) = r}) :
     G.map (F.cubeComplexι S) ≫ (G.mapCubeComplexXIso F r).hom = (F ⋙ G).cubeComplexι S := by
   rw [← Iso.eq_comp_inv]
   exact ((F ⋙ G).ι_cubeComplexDesc (fun S ↦ G.map (F.cubeComplexι S)) S).symm
 
-/-- Applying `G` degreewise to the cube complex of `F` gives the cube complex of `F ⋙ G`. -/
+/-- Applying {lean}`G` degreewise to the cube complex of {lean}`F` gives the cube complex of
+{lean}`F ⋙ G`. -/
 private def mapCubeComplexIsoSelf :
     (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj F.cubeComplex ≅ (F ⋙ G).cubeComplex :=
   HomologicalComplex.Hom.isoOfComponents (G.mapCubeComplexXIso F) <| by
@@ -79,18 +84,18 @@ private def mapCubeComplexIsoSelf :
 
 variable {F} {F' : Finset ι ⥤ D}
 
-/-- **An additive functor commutes with the totalization of cubes.** Applying an additive functor
-`G` degreewise to the cube complex of `F` gives the cube complex of any cube `F'` isomorphic to
-`F ⋙ G`, for instance `F ⋙ G` itself. On each vertex the comparison is the component of the
-isomorphism `e : F ⋙ G ≅ F'`
-(`CategoryTheory.Functor.map_cubeComplexι_comp_mapCubeComplexIso_hom_f`). -/
+/-- *An additive functor commutes with the totalization of cubes.* Applying an additive functor
+{lean}`G` degreewise to the cube complex of {lean}`F` gives the cube complex of any cube {lean}`F'`
+isomorphic to {lean}`F ⋙ G`, for instance {lean}`F ⋙ G` itself. On each vertex the comparison is the
+component of the isomorphism {lean}`e : F ⋙ G ≅ F'`
+({forward}`CategoryTheory.Functor.map_cubeComplexι_comp_mapCubeComplexIso_hom_f`). -/
 def mapCubeComplexIso (e : F ⋙ G ≅ F') :
     (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj F.cubeComplex ≅ F'.cubeComplex :=
   G.mapCubeComplexIsoSelf F ≪≫ (cubeComplexFunctor D ι).mapIso e
 
-/-- On the vertex `F(S)`, the comparison `CategoryTheory.Functor.mapCubeComplexIso` is the
-component of `e : F ⋙ G ≅ F'` at `S`: it sends `G` of the inclusion of `F(S)` to the component of
-`e` followed by the inclusion of `F'(S)`. -/
+/-- On the vertex $`F(S)`, the comparison {name}`CategoryTheory.Functor.mapCubeComplexIso` is the
+component of {lean}`e : F ⋙ G ≅ F'` at {lean}`S`: it sends {lean}`G` of the inclusion of $`F(S)` to
+the component of {lean}`e` followed by the inclusion of $`F'(S)`. -/
 @[reassoc (attr := simp)]
 lemma map_cubeComplexι_comp_mapCubeComplexIso_hom_f (e : F ⋙ G ≅ F') {r : ℤ}
     (S : {S : Finset ι // (#S : ℤ) = r}) :
@@ -100,9 +105,9 @@ lemma map_cubeComplexι_comp_mapCubeComplexIso_hom_f (e : F ⋙ G ≅ F') {r : �
   rw [HomologicalComplex.comp_f, ← NatTrans.ι_cubeComplexMap_f, ← Category.assoc]
   exact congrArg (· ≫ _) (G.map_cubeComplexι_comp_mapCubeComplexXIso_hom F S)
 
-/-- The inverse comparison `CategoryTheory.Functor.mapCubeComplexIso` sends the inclusion of the
-vertex `F'(S)` to the inverse component of `e : F ⋙ G ≅ F'` at `S` followed by `G` of the inclusion
-of `F(S)`. -/
+/-- The inverse comparison {name}`CategoryTheory.Functor.mapCubeComplexIso` sends the inclusion of
+the vertex $`F'(S)` to the inverse component of {lean}`e : F ⋙ G ≅ F'` at {lean}`S` followed by
+{lean}`G` of the inclusion of $`F(S)`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexι_comp_mapCubeComplexIso_inv_f (e : F ⋙ G ≅ F') {r : ℤ}
     (S : {S : Finset ι // (#S : ℤ) = r}) :

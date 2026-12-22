@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Ginzburg.Completion.Basic
 import TauCeti.Combinatorics.Quiver.LoopPower
 
+set_option doc.verso true
+
 /-!
 # When the Ginzburg completion adds elements
 
@@ -27,7 +29,7 @@ comparison is a quasi-isomorphism.
 
 ## References
 
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, Section 4, for the
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, Section 4, for the
   distinction between ordinary and completed two-dimensional Ginzburg algebras.
 -/
 

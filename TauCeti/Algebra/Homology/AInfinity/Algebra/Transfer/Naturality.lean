@@ -10,14 +10,16 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.BarDifferential
 public import TauCeti.Algebra.Homology.Contraction.Naturality
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick.Naturality
 
+set_option doc.verso true
+
 /-!
 # Naturality of homological transfer
 
-A strict morphism of `A∞` algebras, together with a degree-zero map of their retracts commuting
-with inclusion, projection and homotopy, induces a strict morphism of the transferred structures.
-The extending inclusion and projection morphisms form commuting squares with these maps.
-In particular the retract map preserves every transferred operation, not just the unary complex
-or the induced cohomology product.
+A strict morphism of $`A_\infty` algebras, together with a degree-zero map of their retracts
+commuting with inclusion, projection and homotopy, induces a strict morphism of the transferred
+structures. The extending inclusion and projection morphisms form commuting squares with these maps.
+In particular the retract map preserves every transferred operation, not just the unary complex or
+the induced cohomology product.
 
 The hypotheses express compatibility with the chosen contractions. No field or minimality
 assumption is required. This does not assert that arbitrary maps preserve arbitrary choices of
@@ -27,7 +29,7 @@ transferred structures strictly.
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.3.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.3.
 -/
 
 public section

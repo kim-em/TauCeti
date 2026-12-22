@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Derived.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.QuasiIso
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars on derived categories of DG modules
 
@@ -23,7 +25,7 @@ extension of scalars and derived tensor products require separate constructions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.
 -/
 
 public section
@@ -76,14 +78,14 @@ noncomputable def restrictScalarsFactors (f : DGAlgHom hA hB) :
     Q.{uR, uB, uM} hB ⋙ restrictScalars f ≅ DGRightModuleCat.restrictScalars f ⋙ Q hA :=
   Localization.Lifting.iso (Q hB) (quasiIsos hB) _ _
 
-/-- The lifting isomorphism of derived restriction is `restrictScalarsFactors`. -/
+/-- The lifting isomorphism of derived restriction is {name}`restrictScalarsFactors`. -/
 @[simp]
 theorem liftingIso_restrictScalars (f : DGAlgHom hA hB) :
     Localization.Lifting.iso (Q.{uR, uB, uM} hB) (quasiIsos hB)
       (DGRightModuleCat.restrictScalars f ⋙ Q hA) (restrictScalars f) =
       restrictScalarsFactors f := (rfl)
 
-/-- The square intertwining ordinary and derived restriction is `restrictScalarsFactors`. -/
+/-- The square intertwining ordinary and derived restriction is {name}`restrictScalarsFactors`. -/
 @[simp]
 theorem catCommSq_iso_restrictScalars (f : DGAlgHom hA hB) :
     CatCommSq.iso (DGRightModuleCat.restrictScalars f) (Q.{uR, uB, uM} hB) (Q hA)

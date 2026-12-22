@@ -8,16 +8,18 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.DirectSum
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Lift
 
+set_option doc.verso true
+
 /-!
 # Tensor products distribute over direct sums of DG bimodules
 
-Ordinary balanced tensor product commutes with arbitrary direct sums in either variable.
-The comparison maps preserve the cohomological grading, both outer actions, and the signed
-differential. On a tensor supported in one summand, they simply insert the tensor into that
-summand. No flatness is needed, and the sum retains finite support. The two factor universes
-are independent; the index universe is bounded by the carrier universe of the summed factor,
-as required by `tensorMap` on the summand inclusions. In particular, a sum indexed by `ℕ`
-can have summands in any carrier universe.
+Ordinary balanced tensor product commutes with arbitrary direct sums in either variable. The
+comparison maps preserve the cohomological grading, both outer actions, and the signed differential.
+On a tensor supported in one summand, they simply insert the tensor into that summand. No flatness
+is needed, and the sum retains finite support. The two factor universes are independent; the index
+universe is bounded by the carrier universe of the summed factor, as required by
+{name (full := TauCeti.DGBimoduleCat.tensorMap)}`tensorMap` on the summand inclusions. In
+particular, a sum indexed by $`\mathbb{N}` can have summands in any carrier universe.
 
 These comparisons allow maps on pairs of tensor-length pieces to assemble into multiplication
 on a direct sum of tensor powers. They concern ordinary tensor products; computing a derived
@@ -25,8 +27,8 @@ tensor algebra additionally requires suitable resolutions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4.
+* B. Keller, _Deriving DG categories_, Section 6.1.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4.
 -/
 
 public section

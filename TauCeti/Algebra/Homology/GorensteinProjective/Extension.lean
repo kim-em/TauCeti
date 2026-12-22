@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Homology.GorensteinProjective.Horseshoe
 public import TauCeti.Algebra.Homology.ShortComplex.Splice
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Extension
 import TauCeti.CategoryTheory.Exact.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of Gorenstein-projective modules
@@ -25,15 +28,15 @@ iterate the positive horseshoe step.
 
 ## Main results
 
-* `TauCeti.isGorensteinProjective_X₂_of_shortExact`: the middle term of a short exact sequence
-  of Gorenstein-projective modules is Gorenstein-projective.
-* `TauCeti.IsGorensteinProjective.isExtensionClosed`: Gorenstein-projective modules are extension
-  closed for the canonical abelian exact structure.
+* {forward}`TauCeti.isGorensteinProjective_X₂_of_shortExact`: the middle term of a short exact
+  sequence of Gorenstein-projective modules is Gorenstein-projective.
+* {forward}`TauCeti.IsGorensteinProjective.isExtensionClosed`: Gorenstein-projective modules are
+  extension closed for the canonical abelian exact structure.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, Section 10.2.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, Section 10.2.
 -/
 
 public section

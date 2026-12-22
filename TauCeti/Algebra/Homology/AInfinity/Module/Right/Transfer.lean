@@ -12,82 +12,94 @@ public import TauCeti.Algebra.Homology.Contraction.Linear.TensorProduct
 public import TauCeti.Algebra.Homology.Contraction.Perturbation
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 import TauCeti.Algebra.Homology.Contraction.Linear.Homology.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological transfer of right A-infinity modules
 
-Let `M` be a right `A∞` module over an `A∞` algebra `A`, and let `(i, p, h)` be a special
-contraction of `(M, m₁)` onto a graded module `(N, d_N)`, with `h` of degree `-1` and `i`, `p` of
-degree zero.  The module is stored on its cofree bar comodule `sM ⊗ Tᶜ(sA)` by a square-zero
-coderivation `D` over the bar differential `b` of `A`.  Split it as `D = D₀ + δ`, where
+Let $`M` be a right $`A_\infty` module over an $`A_\infty` algebra $`A`, and let $`(i, p, h)` be a
+special contraction of $`(M, m_1)` onto a graded module $`(N, d_N)`, with $`h` of degree $`-1` and
+$`i`, $`p` of degree zero. The module is stored on its cofree bar comodule $`sM \otimes T^c(sA)` by
+a square-zero coderivation $`D` over the bar differential $`b` of $`A`. Split it as
+$`D = D_0 + \delta`, where
 
-`D₀ = m₁ ⊗ 1 + (1 ⊗ b) ∘ (τ ⊗ 1)`
+$`D_0 = m_1 \otimes 1 + (1 \otimes b) \circ (\tau \otimes 1)`
 
-(`TauCeti.AInfinityRightModule.unaryBarDifferential`) only involves the unary module operation,
-with `τ` the Koszul twist of `sM`, and the *higher* part `δ`
-(`TauCeti.AInfinityRightModule.higherBarDifferential`) applies the module operations with at least
-one algebra input to the prefixes of a word.  Thus `δ` strictly lowers the length of the algebra
-word, and, unlike `D₀`, it is a morphism of comodules.
+({forward}`TauCeti.AInfinityRightModule.unaryBarDifferential`) only involves the unary module
+operation, with $`\tau` the Koszul twist of $`sM`, and the _higher_ part $`\delta`
+({forward}`TauCeti.AInfinityRightModule.higherBarDifferential`) applies the module operations with
+at least one algebra input to the prefixes of a word. Thus $`\delta` strictly lowers the length of
+the algebra word, and, unlike $`D_0`, it is a morphism of comodules.
 
-Tensoring the contraction with `(Tᶜ(sA), b)` gives the special contraction
-`(i ⊗ 1, p ⊗ 1, h ⊗ 1)` of `(sM ⊗ Tᶜ(sA), D₀)` onto `sN ⊗ Tᶜ(sA)`
-(`TauCeti.AInfinityRightModule.barContraction`), and the basic perturbation lemma transports it
-along `δ`.  As `h ⊗ 1` preserves word length, `δ (h ⊗ 1)` is locally nilpotent, so the
-perturbation operator `X = (1 + δ (h ⊗ 1))⁻¹ δ` exists.  Since `i ⊗ 1`, `p ⊗ 1`, `h ⊗ 1` and `δ`
-are all comodule morphisms, so is `X`, and the perturbed differential `D' = D₀' + (p ⊗ 1) X (i ⊗ 1)`
-of `sN ⊗ Tᶜ(sA)` is again a coderivation over `b`, squaring to zero.  It is the bar differential of
-the *transferred* right `A∞` module structure on `N`
-(`TauCeti.AInfinityRightModule.transfer`), whose unary operation is `d_N`.  The perturbed inclusion
-`i' = i ⊗ 1 - (h ⊗ 1) X (i ⊗ 1)` and projection `p' = p ⊗ 1 - (p ⊗ 1) X (h ⊗ 1)` are comodule
-morphisms intertwining the bar differentials, hence morphisms of right `A∞` modules
-`TauCeti.AInfinityRightModule.transferInclusion` and
-`TauCeti.AInfinityRightModule.transferProjection`, with linear parts `i` and `p`.  Both are
-quasi-isomorphisms, and the projection is a left inverse of the inclusion.
+Tensoring the contraction with $`(T^c(sA), b)` gives the special contraction
+$`(i \otimes 1, p \otimes 1, h \otimes 1)` of $`(sM \otimes T^c(sA), D_0)` onto
+$`sN \otimes T^c(sA)` ({forward}`TauCeti.AInfinityRightModule.barContraction`), and the basic
+perturbation lemma transports it along $`\delta`. As $`h \otimes 1` preserves word length,
+$`\delta (h \otimes 1)` is locally nilpotent, so the perturbation operator
+$`X = (1 + \delta (h \otimes 1))^{-1} \delta` exists. Since $`i \otimes 1`, $`p \otimes 1`,
+$`h \otimes 1` and $`\delta` are all comodule morphisms, so is $`X`, and the perturbed differential
+$`D' = D_0' + (p \otimes 1) X (i \otimes 1)` of $`sN \otimes T^c(sA)` is again a coderivation over
+$`b`, squaring to zero. It is the bar differential of the _transferred_ right $`A_\infty` module
+structure on $`N` ({forward}`TauCeti.AInfinityRightModule.transfer`), whose unary operation is
+$`d_N`. The perturbed inclusion $`i' = i \otimes 1 - (h \otimes 1) X (i \otimes 1)` and projection
+$`p' = p \otimes 1 - (p \otimes 1) X (h \otimes 1)` are comodule morphisms intertwining the bar
+differentials, hence morphisms of right $`A_\infty` modules
+{forward}`TauCeti.AInfinityRightModule.transferInclusion` and
+{forward}`TauCeti.AInfinityRightModule.transferProjection`, with linear parts $`i` and $`p`. Both
+are quasi-isomorphisms, and the projection is a left inverse of the inclusion.
 
-The construction follows the transfer of an `A∞` algebra structure,
-`TauCeti.AInfinityAlgebra.transfer` in `TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Basic`.
-Unlike that case, where the tensor-trick homotopy is only a coderivation homotopy, here the
-homotopy `h ⊗ 1` acts on the module input alone, so it is a comodule morphism and so is everything
-built from it.  This is what makes the comodule
-compatibility of the perturbed data a formal consequence of the perturbation lemma.
+The construction follows the transfer of an $`A_\infty` algebra structure,
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Basic")}`TauCeti.AInfinityAlgebra.transfer`
+in {module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Basic`. Unlike that case,
+where the tensor-trick homotopy is only a coderivation homotopy, here the homotopy $`h \otimes 1`
+acts on the module input alone, so it is a comodule morphism and so is everything built from it.
+This is what makes the comodule compatibility of the perturbed data a formal consequence of the
+perturbation lemma.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.unaryBarDifferential`: the part `m₁ ⊗ 1 + (1 ⊗ b)(τ ⊗ 1)` of the
-  module bar differential.
-* `TauCeti.AInfinityRightModule.higherBarDifferential`: the rest of the module bar differential.
-* `TauCeti.AInfinityRightModule.barContraction`: the contraction of bar comodules induced by a
-  contraction of the module.
-* `TauCeti.AInfinityRightModule.transferBarDifferential`: the perturbed differential `D'`.
-* `TauCeti.AInfinityRightModule.transferContraction`: the perturbed contraction of bar comodules,
-  with inclusion `i'` and projection `p'`.
-* `TauCeti.AInfinityRightModule.transfer`: the transferred right `A∞` module structure.
-* `TauCeti.AInfinityRightModule.transferInclusion`: the morphism of right `A∞` modules extending
-  the inclusion.
-* `TauCeti.AInfinityRightModule.transferProjection`: the morphism of right `A∞` modules extending
-  the projection.
+* {forward}`TauCeti.AInfinityRightModule.unaryBarDifferential`: the part
+  $`m_1 \otimes 1 + (1 \otimes b)(\tau \otimes 1)` of the module bar differential.
+* {forward}`TauCeti.AInfinityRightModule.higherBarDifferential`: the rest of the module bar
+  differential.
+* {forward}`TauCeti.AInfinityRightModule.barContraction`: the contraction of bar comodules induced
+  by a contraction of the module.
+* {forward}`TauCeti.AInfinityRightModule.transferBarDifferential`: the perturbed differential $`D'`.
+* {forward}`TauCeti.AInfinityRightModule.transferContraction`: the perturbed contraction of bar
+  comodules, with inclusion $`i'` and projection $`p'`.
+* {forward}`TauCeti.AInfinityRightModule.transfer`: the transferred right $`A_\infty` module
+  structure.
+* {forward}`TauCeti.AInfinityRightModule.transferInclusion`: the morphism of right $`A_\infty`
+  modules extending the inclusion.
+* {forward}`TauCeti.AInfinityRightModule.transferProjection`: the morphism of right $`A_\infty`
+  modules extending the projection.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModule.higherBarDifferential_tmul_of_tprod`: the higher part applies the
-  higher module operations to the nonempty prefixes of a word.
-* `TauCeti.AInfinityRightModule.isUnit_one_add_higherBarDifferential_mul_rTensor`: the unit
+* {forward}`TauCeti.AInfinityRightModule.higherBarDifferential_tmul_of_tprod`: the higher part
+  applies the higher module operations to the nonempty prefixes of a word.
+* {forward}`TauCeti.AInfinityRightModule.isUnit_one_add_higherBarDifferential_mul_rTensor`: the unit
   required by the perturbation lemma.
-* `TauCeti.AInfinityRightModule.barDifferential_transfer`: the bar differential of the transferred
-  module is the perturbed differential.
-* `TauCeti.AInfinityRightModule.differential_transfer`: the transferred unary operation is `d_N`.
-* `TauCeti.AInfinityRightModule.linearPart_transferInclusion` and
-  `TauCeti.AInfinityRightModule.linearPart_transferProjection`: the linear parts are `i` and `p`.
-* `TauCeti.AInfinityRightModule.transferProjection_comp_transferInclusion`: the projection is a
-  left inverse of the inclusion.
-* `TauCeti.AInfinityRightModule.isQuasiIso_transferInclusion` and
-  `TauCeti.AInfinityRightModule.isQuasiIso_transferProjection`: both are quasi-isomorphisms.
+* {forward}`TauCeti.AInfinityRightModule.barDifferential_transfer`: the bar differential of the
+  transferred module is the perturbed differential.
+* {forward}`TauCeti.AInfinityRightModule.differential_transfer`: the transferred unary operation is
+  $`d_N`.
+* {forward}`TauCeti.AInfinityRightModule.linearPart_transferInclusion` and
+  {forward}`TauCeti.AInfinityRightModule.linearPart_transferProjection`: the linear parts are $`i`
+  and $`p`.
+* {forward}`TauCeti.AInfinityRightModule.transferProjection_comp_transferInclusion`: the projection
+  is a left inverse of the inclusion.
+* {forward}`TauCeti.AInfinityRightModule.isQuasiIso_transferInclusion` and
+  {forward}`TauCeti.AInfinityRightModule.isQuasiIso_transferProjection`: both are
+  quasi-isomorphisms.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -116,29 +128,29 @@ section Unary
 
 variable (AA) (G : InternalGrading R M ℤ) (d : Module.End R M)
 
-/-- The **unary part** `d ⊗ 1 + (1 ⊗ b) ∘ (τ ⊗ 1)` of a module bar differential with unary
-operation `d`: the operator `d` on the module input, plus the algebra bar differential `b` on the
-word, with the Koszul sign `τ` of moving it past the suspended module input.  For a right `A∞`
-module and `d = m₁` this is the part of the bar differential which uses no higher module
-operation. -/
+/-- The *unary part* $`d \otimes 1 + (1 \otimes b) \circ (\tau \otimes 1)` of a module bar
+differential with unary operation {lean}`d`: the operator {lean}`d` on the module input, plus the
+algebra bar differential {name}`b` on the word, with the Koszul sign $`\tau` of moving it past the
+suspended module input. For a right $`A_\infty` module and $`d = m_1` this is the part of the bar
+differential which uses no higher module operation. -/
 noncomputable def unaryBarDifferential : Module.End R (M ⊗[R] TensorWords R A) :=
   d.rTensor (TensorWords R A) +
     AA.coaugmentedBarDifferential.lTensor M ∘ₗ ((G.shift 1).koszulTwist 1).rTensor (TensorWords R A)
 
-/-- The unary part is `d ⊗ 1 + (1 ⊗ b) ∘ (τ ⊗ 1)`. -/
+/-- The unary part is $`d \otimes 1 + (1 \otimes b) \circ (\tau \otimes 1)`. -/
 theorem unaryBarDifferential_def :
     unaryBarDifferential AA G d = d.rTensor (TensorWords R A) +
       AA.coaugmentedBarDifferential.lTensor M ∘ₗ
         ((G.shift 1).koszulTwist 1).rTensor (TensorWords R A) := (rfl)
 
-/-- The unary part on `x ⊗ w` is `d x ⊗ w + τ x ⊗ b w`. -/
+/-- The unary part on $`x \otimes w` is $`d x \otimes w + \tau x \otimes b w`. -/
 @[simp]
 theorem unaryBarDifferential_tmul (x : M) (w : TensorWords R A) :
     unaryBarDifferential AA G d (x ⊗ₜ[R] w) =
       d x ⊗ₜ[R] w + (G.shift 1).koszulTwist 1 x ⊗ₜ[R] AA.coaugmentedBarDifferential w := by
   simp [unaryBarDifferential_def]
 
-/-- The unary part is the coderivation generated by `x ⊗ w ↦ ε(w) d x`. -/
+/-- The unary part is the coderivation generated by $`x \otimes w \mapsto \varepsilon(w) d x`. -/
 theorem unaryBarDifferential_eq_gradedCoderiv :
     unaryBarDifferential AA G d = gradedCoderiv AA G
       (Comodule.cofreeCounit R (TensorWords R A) M ∘ₗ d.rTensor (TensorWords R A)) := by
@@ -158,7 +170,7 @@ theorem isGradedCoderivationOver_unaryBarDifferential :
 
 variable {d}
 
-/-- The unary part has degree one when `d` does for the suspended grading. -/
+/-- The unary part has degree one when {lean}`d` does for the suspended grading. -/
 theorem isHomogeneous_unaryBarDifferential
     (hd : LinearMap.IsHomogeneous d (G.shift 1).piece (G.shift 1).piece 1) :
     LinearMap.IsHomogeneous (unaryBarDifferential AA G d) (barGrading AA G).piece
@@ -171,8 +183,8 @@ theorem isHomogeneous_unaryBarDifferential
   simpa only [zero_add, add_zero, LinearMap.comp_assoc] using
     (TensorWords.isHomogeneous_rid_comp_lTensor_counit (G.shift 1) (AA.grading.shift 1)).comp hd'
 
-/-- The unary part squares to zero when `d` has degree one and squares to zero, since the Koszul
-twist anticommutes with `d` and the algebra bar differential squares to zero. -/
+/-- The unary part squares to zero when {lean}`d` has degree one and squares to zero, since the
+Koszul twist anticommutes with {lean}`d` and the algebra bar differential squares to zero. -/
 theorem unaryBarDifferential_comp_self
     (hd : LinearMap.IsHomogeneous d (G.shift 1).piece (G.shift 1).piece 1)
     (hdd : d ∘ₗ d = 0) :
@@ -192,16 +204,16 @@ end Unary
 
 variable (MM : AInfinityRightModule AA M)
 
-/-- The differential of a right `A∞` module has degree one for the suspended grading. -/
+/-- The differential of a right $`A_\infty` module has degree one for the suspended grading. -/
 private theorem isHomogeneous_differential_shift :
     LinearMap.IsHomogeneous MM.differential (MM.grading.shift 1).piece
       (MM.grading.shift 1).piece 1 :=
   LinearMap.isHomogeneous_shift_piece_iff.2 MM.isHomogeneous_differential
 
-/-- The **higher part** of the bar differential of a right `A∞` module: the difference between
+/-- The *higher part* of the bar differential of a right $`A_\infty` module: the difference between
 the bar differential and its unary part.  It applies the module operations with at least one
 algebra input to the nonempty prefixes of a word
-(`TauCeti.AInfinityRightModule.higherBarDifferential_tmul_of_tprod`). -/
+({forward}`TauCeti.AInfinityRightModule.higherBarDifferential_tmul_of_tprod`). -/
 noncomputable def higherBarDifferential : Module.End R (M ⊗[R] TensorWords R A) :=
   MM.barDifferential - unaryBarDifferential AA MM.grading MM.differential
 
@@ -216,8 +228,9 @@ theorem unaryBarDifferential_add_higherBarDifferential :
       MM.barDifferential :=
   add_sub_cancel _ _
 
-/-- The higher part on the word `x ⊗ a₀ ⊗ ⋯ ⊗ aₙ₋₁`: the sum over the nonempty prefixes of the
-word of the Taylor map applied to the module input and the prefix, tensored with the suffix. -/
+/-- The higher part on the word $`x \otimes a_0 \otimes \cdots \otimes a_{n-1}`: the sum over the
+nonempty prefixes of the word of the Taylor map applied to the module input and the prefix, tensored
+with the suffix. -/
 theorem higherBarDifferential_tmul_of_tprod (n : ℕ) (x : M) (a : Fin n → A) :
     MM.higherBarDifferential (x ⊗ₜ[R] TensorWords.of R A n (PiTensorProduct.tprod R a)) =
       ∑ k ∈ Finset.range n,
@@ -254,8 +267,8 @@ theorem coact_comp_higherBarDifferential :
     (by rw [unaryBarDifferential_add_higherBarDifferential]
         exact MM.isGradedCoderivation_barDifferential)
 
-/-- On a pure word of length `n`, `δ (k ⊗ 1)` produces words of length less than `n`, so by
-strong induction its `(n + 1)`-st power kills the word. -/
+/-- On a pure word of length {lean}`n`, $`\delta (k \otimes 1)` produces words of length less than
+{lean}`n`, so by strong induction its $`(n + 1)`-st power kills the word. -/
 private theorem pow_succ_higherBarDifferential_comp_rTensor_tmul_of_tprod (k : Module.End R M)
     (n : ℕ) (x : M) (a : Fin n → A) :
     ((MM.higherBarDifferential ∘ₗ k.rTensor (TensorWords R A)) ^ (n + 1))
@@ -271,8 +284,8 @@ private theorem pow_succ_higherBarDifferential_comp_rTensor_tmul_of_tprod (k : M
     exact Module.End.pow_map_zero_of_le (k := n - (j + 1) + 1) (by omega)
       (ih (n - (j + 1)) (by omega) _ fun i ↦ a ⟨j + 1 + i.val, by omega⟩)
 
-/-- **Local nilpotence.**  Followed by any map `k ⊗ 1` acting on the module input only, the higher
-part is locally nilpotent, since it strictly lowers the length of the algebra word. -/
+/-- *Local nilpotence.* Followed by any map $`k \otimes 1` acting on the module input only, the
+higher part is locally nilpotent, since it strictly lowers the length of the algebra word. -/
 theorem exists_pow_higherBarDifferential_comp_rTensor_apply_eq_zero (k : Module.End R M)
     (z : M ⊗[R] TensorWords R A) :
     ∃ n, ((MM.higherBarDifferential ∘ₗ k.rTensor (TensorWords R A)) ^ n) z = 0 := by
@@ -297,7 +310,7 @@ theorem exists_pow_higherBarDifferential_comp_rTensor_apply_eq_zero (k : Module.
         Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hw
   exact (hmem z).1 (hP z)
 
-/-- The unit required by the perturbation lemma: `1 + δ (k ⊗ 1)` is invertible. -/
+/-- The unit required by the perturbation lemma: $`1 + \delta (k \otimes 1)` is invertible. -/
 theorem isUnit_one_add_higherBarDifferential_mul_rTensor (k : Module.End R M) :
     IsUnit (1 + MM.higherBarDifferential * k.rTensor (TensorWords R A)) :=
   Module.End.isUnit_one_add_of_forall_exists_pow_apply_eq_zero _
@@ -313,9 +326,9 @@ variable {GN : InternalGrading R N ℤ} {dN : Module.End R N}
   (hincl : LinearMap.IsHomogeneous c.incl GN.piece MM.grading.piece 0)
   (hproj : LinearMap.IsHomogeneous c.proj MM.grading.piece GN.piece 0)
 
-/-- The **bar contraction**: a special contraction of `(M, m₁)` onto `(N, d_N)` induces the
-special contraction `(i ⊗ 1, p ⊗ 1, h ⊗ 1)` of the bar comodules `sM ⊗ Tᶜ(sA)` onto
-`sN ⊗ Tᶜ(sA)` for the unary parts of the bar differentials. -/
+/-- The *bar contraction*: a special contraction of $`(M, m_1)` onto $`(N, d_N)` induces the special
+contraction $`(i \otimes 1, p \otimes 1, h \otimes 1)` of the bar comodules $`sM \otimes T^c(sA)`
+onto $`sN \otimes T^c(sA)` for the unary parts of the bar differentials. -/
 noncomputable def barContraction :
     LinearSpecialContraction (unaryBarDifferential AA MM.grading MM.differential)
       (unaryBarDifferential AA GN dN) :=
@@ -323,19 +336,19 @@ noncomputable def barContraction :
     (LinearMap.isHomogeneous_shift_piece_iff.2 hincl)
     (LinearMap.isHomogeneous_shift_piece_iff.2 hproj) AA.coaugmentedBarDifferential
 
-/-- The inclusion of the bar contraction is `i ⊗ 1`. -/
+/-- The inclusion of the bar contraction is $`i \otimes 1`. -/
 @[simp]
 theorem barContraction_incl :
     (MM.barContraction c hh hincl hproj).incl = c.incl.rTensor (TensorWords R A) :=
   LinearSpecialContraction.rTensor_incl ..
 
-/-- The projection of the bar contraction is `p ⊗ 1`. -/
+/-- The projection of the bar contraction is $`p \otimes 1`. -/
 @[simp]
 theorem barContraction_proj :
     (MM.barContraction c hh hincl hproj).proj = c.proj.rTensor (TensorWords R A) :=
   LinearSpecialContraction.rTensor_proj ..
 
-/-- The homotopy of the bar contraction is `h ⊗ 1`. -/
+/-- The homotopy of the bar contraction is $`h \otimes 1`. -/
 @[simp]
 theorem barContraction_homotopy :
     (MM.barContraction c hh hincl hproj).homotopy = c.homotopy.rTensor (TensorWords R A) :=
@@ -369,8 +382,8 @@ theorem unaryBarDifferential_differential_comp_self :
   unaryBarDifferential_comp_self AA MM.grading MM.isHomogeneous_differential_shift
     MM.differential_comp_self_eq_zero
 
-/-- The higher part is a perturbation of the unary part: `(D₀ + δ)² = D₀²`, since `D₀ + δ` is the
-bar differential and both sides vanish. -/
+/-- The higher part is a perturbation of the unary part: $`(D_0 + \delta)^2 = D_0^2`, since
+$`D_0 + \delta` is the bar differential and both sides vanish. -/
 theorem unaryBarDifferential_add_higherBarDifferential_comp_self :
     (unaryBarDifferential AA MM.grading MM.differential + MM.higherBarDifferential) ∘ₗ
         (unaryBarDifferential AA MM.grading MM.differential + MM.higherBarDifferential) =
@@ -385,8 +398,8 @@ theorem isUnit_one_add_higherBarDifferential_mul_barContraction_homotopy :
   rw [barContraction_homotopy]
   exact MM.isUnit_one_add_higherBarDifferential_mul_rTensor c.homotopy
 
-/-- The perturbation operator `X = (1 + δ (h ⊗ 1))⁻¹ δ` commutes with the coaction, since `δ` and
-`h ⊗ 1` do. -/
+/-- The perturbation operator $`X = (1 + \delta (h \otimes 1))^{-1} \delta` commutes with the
+coaction, since $`\delta` and $`h \otimes 1` do. -/
 theorem coact_comp_perturbationSeries :
     Comodule.coact (R := R) (C := TensorWords R A) (M := M ⊗[R] TensorWords R A) ∘ₗ
         (MM.barContraction c hh hincl hproj).perturbationSeries MM.higherBarDifferential =
@@ -420,13 +433,13 @@ theorem perturbationSeries_tmul_one (x : M) :
 
 /-! ### The transferred module -/
 
-/-- The **transferred bar differential**: the perturbed differential
-`D' = D₀' + (p ⊗ 1) X (i ⊗ 1)` of `sN ⊗ Tᶜ(sA)`, obtained from the bar contraction by perturbing
-along the higher part of the module bar differential. -/
+/-- The *transferred bar differential*: the perturbed differential
+$`D' = D_0' + (p \otimes 1) X (i \otimes 1)` of $`sN \otimes T^c(sA)`, obtained from the bar
+contraction by perturbing along the higher part of the module bar differential. -/
 noncomputable def transferBarDifferential : Module.End R (N ⊗[R] TensorWords R A) :=
   (MM.barContraction c hh hincl hproj).perturbedDifferential MM.higherBarDifferential
 
-/-- The transferred bar differential is `D₀' + (p ⊗ 1) X (i ⊗ 1)`. -/
+/-- The transferred bar differential is $`D_0' + (p \otimes 1) X (i \otimes 1)`. -/
 theorem transferBarDifferential_def :
     MM.transferBarDifferential c hh hincl hproj =
       unaryBarDifferential AA GN dN + c.proj.rTensor (TensorWords R A) ∘ₗ
@@ -435,10 +448,10 @@ theorem transferBarDifferential_def :
   rw [transferBarDifferential, LinearSpecialContraction.perturbedDifferential_def,
     barContraction_incl, barContraction_proj]
 
-/-- The **perturbed bar contraction**: the basic perturbation lemma applied to the bar contraction
-and the higher part of the module bar differential.  It is a special contraction of the bar
-comodule of `M`, with its bar differential `D₀ + δ`, onto `sN ⊗ Tᶜ(sA)` with the transferred bar
-differential. -/
+/-- The *perturbed bar contraction*: the basic perturbation lemma applied to the bar contraction and
+the higher part of the module bar differential. It is a special contraction of the bar comodule of
+{lean}`M`, with its bar differential $`D_0 + \delta`, onto $`sN \otimes T^c(sA)` with the
+transferred bar differential. -/
 noncomputable def transferContraction :
     LinearSpecialContraction
       (unaryBarDifferential AA MM.grading MM.differential + MM.higherBarDifferential)
@@ -447,7 +460,8 @@ noncomputable def transferContraction :
     MM.unaryBarDifferential_add_higherBarDifferential_comp_self
     (MM.isUnit_one_add_higherBarDifferential_mul_barContraction_homotopy c hh hincl hproj)
 
-/-- The inclusion of the perturbed bar contraction is `i' = i ⊗ 1 - (h ⊗ 1) X (i ⊗ 1)`. -/
+/-- The inclusion of the perturbed bar contraction is
+$`i' = i \otimes 1 - (h \otimes 1) X (i \otimes 1)`. -/
 theorem transferContraction_incl :
     (MM.transferContraction c hh hincl hproj).incl =
       c.incl.rTensor (TensorWords R A) - c.homotopy.rTensor (TensorWords R A) ∘ₗ
@@ -456,7 +470,8 @@ theorem transferContraction_incl :
   rw [transferContraction, LinearSpecialContraction.perturb_incl, barContraction_incl,
     barContraction_homotopy]
 
-/-- The projection of the perturbed bar contraction is `p' = p ⊗ 1 - (p ⊗ 1) X (h ⊗ 1)`. -/
+/-- The projection of the perturbed bar contraction is
+$`p' = p \otimes 1 - (p \otimes 1) X (h \otimes 1)`. -/
 theorem transferContraction_proj :
     (MM.transferContraction c hh hincl hproj).proj =
       c.proj.rTensor (TensorWords R A) - c.proj.rTensor (TensorWords R A) ∘ₗ
@@ -490,7 +505,7 @@ theorem coact_comp_transferContraction_proj :
     (by rw [barContraction_proj]; exact (Comodule.Hom.cofreeMap _).map_coact_eq.symm)
 
 /-- The transferred bar differential is a coderivation over the algebra bar differential: it is
-the unary part for `d_N` plus the comodule morphism `(p ⊗ 1) X (i ⊗ 1)`. -/
+the unary part for $`d_N` plus the comodule morphism $`(p \otimes 1) X (i \otimes 1)`. -/
 theorem isGradedCoderivationOver_transferBarDifferential :
     Comodule.IsGradedCoderivationOver (barGrading AA GN) 1 AA.coaugmentedBarDifferential
       (MM.transferBarDifferential c hh hincl hproj) := by
@@ -532,8 +547,8 @@ theorem isHomogeneous_transferBarDifferential :
     (MM.isHomogeneous_perturbationSeries c hh hincl hproj)
     (isHomogeneous_unaryBarDifferential AA GN (MM.isHomogeneous_dN_shift c hincl hproj))
 
-/-- The **transferred right `A∞` module** on the retract `N` of a special contraction of
-`(M, m₁)`: its bar differential is the transferred bar differential. -/
+/-- The *transferred right $`A_\infty` module* on the retract {lean}`N` of a special contraction of
+$`(M, m_1)`: its bar differential is the transferred bar differential. -/
 noncomputable def transfer : AInfinityRightModule AA N :=
   ofBarDifferential GN (MM.transferBarDifferential c hh hincl hproj)
     (MM.isHomogeneous_transferBarDifferential c hh hincl hproj)
@@ -581,8 +596,8 @@ theorem isHomogeneous_transferContraction_proj :
     (MM.isHomogeneous_barContraction_homotopy c hh hincl hproj)
     (MM.isHomogeneous_perturbationSeries c hh hincl hproj) _ _
 
-/-- The **extending morphism** of right `A∞` modules from the transferred module to `M`: its bar
-map is the perturbed inclusion `i' = i ⊗ 1 - (h ⊗ 1) X (i ⊗ 1)`. -/
+/-- The *extending morphism* of right $`A_\infty` modules from the transferred module to {lean}`M`:
+its bar map is the perturbed inclusion $`i' = i \otimes 1 - (h \otimes 1) X (i \otimes 1)`. -/
 noncomputable def transferInclusion :
     AInfinityRightModuleHom (MM.transfer c hh hincl hproj) MM where
   barHom := ⟨(MM.transferContraction c hh hincl hproj).incl,
@@ -601,8 +616,8 @@ theorem barMap_transferInclusion :
       (MM.transferContraction c hh hincl hproj).incl :=
   (rfl)
 
-/-- The **projecting morphism** of right `A∞` modules from `M` to the transferred module: its bar
-map is the perturbed projection `p' = p ⊗ 1 - (p ⊗ 1) X (h ⊗ 1)`. -/
+/-- The *projecting morphism* of right $`A_\infty` modules from {lean}`M` to the transferred module:
+its bar map is the perturbed projection $`p' = p \otimes 1 - (p \otimes 1) X (h \otimes 1)`. -/
 noncomputable def transferProjection :
     AInfinityRightModuleHom MM (MM.transfer c hh hincl hproj) where
   barHom := ⟨(MM.transferContraction c hh hincl hproj).proj,

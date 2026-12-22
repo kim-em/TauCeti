@@ -11,59 +11,66 @@ public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Coefficients
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Map
 public import Mathlib.Logic.Hydra
 public import TauCeti.Order.WellFounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphism invariance of row-finite twisted complexes
 
-Let `m` be a row-finite twisting cocycle on a graded basis `(P, ind)` which is **semi-free**: the
-relation `y ∈ (m.m x).support`, saying that `y` occurs in the row of `x`, is well-founded. Then a
-quasi-isomorphism `f : M → N` of DG right modules induces a quasi-isomorphism
-`M ⊗ ⟨P⟩ → N ⊗ ⟨P⟩` of twisted complexes
-(`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap`). So the homology of a
-twisted complex depends on its DG coefficient module only up to quasi-isomorphism: tensoring with
-a semi-free module `K_m` preserves quasi-isomorphisms, that is, semi-free modules are K-flat.
+Let $`m` be a row-finite twisting cocycle on a graded basis $`(P, \operatorname{ind})` which is
+*semi-free*: the relation $`y \in \operatorname{support}(m(x))`, saying that $`y` occurs in the row
+of $`x`, is well-founded. Then a quasi-isomorphism $`f : M \to N` of DG right modules induces a
+quasi-isomorphism $`M \otimes \langle P\rangle \to N \otimes \langle P\rangle` of twisted complexes
+({forward}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap`). So the homology
+of a twisted complex depends on its DG coefficient module only up to quasi-isomorphism: tensoring
+with a semi-free module $`K_m` preserves quasi-isomorphisms, that is, semi-free modules are K-flat.
 
-A one-sided cocycle, `m x y = 0` whenever `ind x ≤ ind y`, with generator indices bounded below, as
-for the cells of a CW complex or the critical points of a Morse function, is semi-free
-(`TauCeti.RowFiniteTwistingCocycle.wellFounded_mem_support`). The hypothesis also covers semi-free
-models whose generator indices are unbounded, such as semi-free resolutions over a DG algebra that
-is not concentrated in nonpositive degrees. Through `M ⊗ ⟨P⟩ ≅ M ⊗_A K_m`, it is the invariance of
-the derived tensor product `M ⊗^L_A N`, computed from a semi-free resolution `K_m` of `N`, under
+A one-sided cocycle, $`m(x, y) = 0` whenever $`\operatorname{ind}(x) \le \operatorname{ind}(y)`,
+with generator indices bounded below, as for the cells of a CW complex or the critical points of a
+Morse function, is semi-free ({name}`TauCeti.RowFiniteTwistingCocycle.wellFounded_mem_support`). The
+hypothesis also covers semi-free models whose generator indices are unbounded, such as semi-free
+resolutions over a DG algebra that is not concentrated in nonpositive degrees. Through
+$`M \otimes \langle P\rangle \cong M \otimes_A K_m`, it is the invariance of the derived tensor
+product $`M \otimes^L_A N`, computed from a semi-free resolution $`K_m` of $`N`, under
 quasi-isomorphisms of the first variable.
 
-The proof is a descent along the generators. Write `D` for the twisted differentials. A relative
-cycle `(g, k)`, with `D g = 0` and `f g = D k`, is carried by finitely many generators, and since
-the row relation is well-founded, one of them, `x`, occurs in the row of none of the others. At
-`x` the twisted differential is the module differential alone
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_apply_of_forall_m_eq_zero`), so the
-coefficients of `g` and `k` at `x` form a relative cycle of `f`. Since `f` is a quasi-isomorphism it
-is a relative boundary (`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`), and subtracting
-the corresponding relative boundary leaves a relative cycle carried by the other generators and
-by the row of `x`. Replacing a generator by the finitely many generators of its row decreases the
-multiset of generators for Mathlib's well-founded order `Relation.CutExpand`, so the descent
-terminates. The elementwise criterion
-`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap_iff` turns its outcome
+The proof is a descent along the generators. Write $`D` for the twisted differentials. A relative
+cycle $`(g, k)`, with $`D(g) = 0` and $`f(g) = D(k)`, is carried by finitely many generators, and
+since the row relation is well-founded, one of them, $`x`, occurs in the row of none of the others.
+At $`x` the twisted differential is the module differential alone
+({name}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_apply_of_forall_m_eq_zero`), so the
+coefficients of $`g` and $`k` at $`x` form a relative cycle of $`f`. Since $`f` is a
+quasi-isomorphism it is a relative boundary
+({name}`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`), and subtracting the corresponding
+relative boundary leaves a relative cycle carried by the other generators and by the row of $`x`.
+Replacing a generator by the finitely many generators of its row decreases the multiset of
+generators for Mathlib's well-founded order {name}`Relation.CutExpand`, so the descent terminates.
+The elementwise criterion
+{name}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap_iff` turns its outcome
 into a quasi-isomorphism. No spectral sequence is needed.
 
-The same descent changes the DG algebra. A morphism of DG algebras `f : A → B` is a morphism of
-right DG `A`-modules from `A` to `B` restricted along `f` (`TauCeti.DGAlgHom.toRestrictScalars`),
-and the twisted complex with coefficients in the restriction of `B` is the free module of the
-image cocycle `f ∘ m` over `B`
-(`TauCeti.RowFiniteTwistingCocycle.mapRange_linearEquiv_coefficientDifferential_restrictScalars`).
-So when `f` is a quasi-isomorphism, applying `f` to every coefficient is a quasi-isomorphism
-`K_m → K_{f ∘ m}` of free modules
-(`TauCeti.RowFiniteTwistingCocycle.exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq`).
+The same descent changes the DG algebra. A morphism of DG algebras $`f : A \to B` is a morphism of
+right DG $`A`-modules from $`A` to $`B` restricted along $`f`
+({name}`TauCeti.DGAlgHom.toRestrictScalars`), and the twisted complex with coefficients in the
+restriction of $`B` is the free module of the image cocycle $`f \circ m` over $`B`
+({name}`TauCeti.RowFiniteTwistingCocycle.mapRange_linearEquiv_coefficientDifferential_restrictScalars`).
+So when $`f` is a quasi-isomorphism, applying $`f` to every coefficient is a quasi-isomorphism
+$`K_m \to K_{f \circ m}` of free modules
+({forward}`TauCeti.RowFiniteTwistingCocycle.exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq`).
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.exists_coefficientDifferential_eq_of_forall_exists`: relative
-  cycles of the twisted complexes are relative boundaries when this holds for the coefficients.
-* `TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap`: a quasi-isomorphism of
-  coefficients induces a quasi-isomorphism of semi-free row-finite twisted complexes.
-* `TauCeti.RowFiniteTwistingCocycle.exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq`:
-  a quasi-isomorphism of DG algebras induces a quasi-isomorphism of the free modules of a
-  semi-free cocycle and of its image.
-* `TauCeti.TwistingCocycle.exists_twistedDifferential_eq_and_map_comp_add_eq`: the same on
+* {forward}`TauCeti.RowFiniteTwistingCocycle.exists_coefficientDifferential_eq_of_forall_exists`:
+  relative cycles of the twisted complexes are relative boundaries when this holds for the
+  coefficients.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientCochainComplexMap`: a
+  quasi-isomorphism of coefficients induces a quasi-isomorphism of semi-free row-finite twisted
+  complexes.
+* {forward}`TauCeti.RowFiniteTwistingCocycle.exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq`:
+  a quasi-isomorphism of DG algebras induces a quasi-isomorphism of the free modules of a semi-free
+  cocycle and of its image.
+* {forward}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_and_map_comp_add_eq`: the same on
   finitely many generators, with the free modules written as functions.
 
 ## References
@@ -72,8 +79,8 @@ So when `f` is a quasi-isomorphism, applying `f` to every coefficient is a quasi
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4.
-* B. Keller, *Deriving DG categories*, Section 3.
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational Homotopy Theory*, Graduate Texts in Mathematics
+* B. Keller, _Deriving DG categories_, Section 3.
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational Homotopy Theory_, Graduate Texts in Mathematics
   205, Springer, 2001, Chapter 6.
 -/
 
@@ -111,9 +118,9 @@ variable (f : DGRightModuleHom hM hN)
   (hf : ∀ c w, dM c = 0 → f c = dN w → ∃ u v, dM u = c ∧ f u + dN v = w)
 include hf
 
-/-- One step of the descent: a relative cycle carried by the generators of a multiset `s`
+/-- One step of the descent: a relative cycle carried by the generators of a multiset {lean}`s`
 differs from a relative boundary by a relative cycle carried by the generators of a smaller
-multiset, obtained by replacing a generator of `s` by the generators of its row. -/
+multiset, obtained by replacing a generator of {lean}`s` by the generators of its row. -/
 private theorem exists_cutExpand {s : Multiset P} (hs : s ≠ 0) {g : P →₀ M} {k : P →₀ N}
     (hgk₀ : ∀ z ∉ s, g z = 0 ∧ k z = 0) (hg : m.coefficientDifferential hM g = 0)
     (hgk : Finsupp.mapRange.linearMap (f.toLinearMap.restrictScalars R) g =
@@ -164,10 +171,10 @@ private theorem exists_cutExpand {s : Multiset P} (hs : s ≠ 0) {g : P →₀ M
       ((Multiset.mem_erase_of_ne hzx').mpr h)))
     simp [(hgk₀ z hzs).1, (hgk₀ z hzs).2, Ne.symm hzx']
 
-/-- **Relative cycles of twisted complexes are relative boundaries.** Let `m` be semi-free, and
-let `f` be a morphism of DG right modules whose relative cycles are relative boundaries. Then
-every relative cycle `(g, k)` of the coefficient maps, with `D g = 0` and `f g = D k`, is a
-relative boundary `(D u, f u + D v)`. -/
+/-- *Relative cycles of twisted complexes are relative boundaries.* Let {name}`m` be semi-free, and
+let {lean}`f` be a morphism of DG right modules whose relative cycles are relative boundaries. Then
+every relative cycle $`(g, k)` of the coefficient maps, with $`D(g) = 0` and $`f(g) = D(k)`, is a
+relative boundary $`(D(u), f(u) + D(v))`. -/
 theorem exists_coefficientDifferential_eq_of_forall_exists {g : P →₀ M} {k : P →₀ N}
     (hg : m.coefficientDifferential hM g = 0)
     (hgk : Finsupp.mapRange.linearMap (f.toLinearMap.restrictScalars R) g =
@@ -209,9 +216,9 @@ theorem exists_coefficientDifferential_eq_of_forall_exists {g : P →₀ M} {k :
 
 end Descent
 
-/-- **Quasi-isomorphism invariance of twisted complexes.** Let `m` be a semi-free row-finite
-twisting cocycle. A quasi-isomorphism `f : M → N` of DG right modules induces a
-quasi-isomorphism of the twisted complexes with coefficients in `M` and in `N`. -/
+/-- *Quasi-isomorphism invariance of twisted complexes.* Let {name}`m` be a semi-free row-finite
+twisting cocycle. A quasi-isomorphism $`f : M \to N` of DG right modules induces a
+quasi-isomorphism of the twisted complexes with coefficients in {lean}`M` and in {lean}`N`. -/
 theorem quasiIso_coefficientCochainComplexMap (hwf : WellFounded fun y x ↦ y ∈ (m.m x).support)
     {f : DGRightModuleHom hM hN} (hf : f.IsQuasiIso) :
     QuasiIso (m.coefficientCochainComplexMap hM hN f) := by
@@ -239,12 +246,13 @@ section Map
 variable {B : Type uA} [Ring B] [Algebra R B] {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ]
   {dB : B →ₗ[R] B} {hB : IsDGAlgebra ℬ dB}
 
-/-- **The free module of a semi-free cocycle along a quasi-isomorphism of DG algebras.** Let
-`f : A → B` be a morphism of DG algebras which is a quasi-isomorphism of right DG `A`-modules
-from `A` to `B` restricted along `f`. Then applying `f` to every coefficient is a
-quasi-isomorphism from the free module `K_m = P →₀ A` of a semi-free row-finite twisting cocycle
-`m` to the free module `P →₀ B` of its image `f ∘ m`: every relative cycle `(u, w)`, with
-`D u = 0` and `f u = D w`, is a relative boundary `(D u', f u' + D w')`. -/
+/-- *The free module of a semi-free cocycle along a quasi-isomorphism of DG algebras.* Let
+$`f : A \to B` be a morphism of DG algebras which is a quasi-isomorphism of right DG
+{lean}`A`-modules from {lean}`A` to {lean}`B` restricted along {lean}`f`. Then applying {lean}`f` to
+every coefficient is a quasi-isomorphism from the free module $`K_m`, that is {lean}`P →₀ A` of a
+semi-free row-finite twisting cocycle {name}`m` to the free module {lean}`P →₀ B` of its image
+$`f \circ m`: every relative cycle $`(u, w)`, with $`D(u) = 0` and $`f(u) = D(w)`, is a relative
+boundary $`(D(u'), f(u') + D(w'))`. -/
 theorem exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq
     (hwf : WellFounded fun y x ↦ y ∈ (m.m x).support) (f : DGAlgHom hA hB)
     (hf : f.toRestrictScalars.IsQuasiIso)
@@ -292,13 +300,13 @@ variable {R : Type*} {A B : Type u} {P : Type*} [CommRing R] [Ring A] [Ring B] [
   [GradedAlgebra ℬ] {ind : P → ℤ} {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {hA : IsDGAlgebra 𝒜 dA}
   {hB : IsDGAlgebra ℬ dB}
 
-/-- **The free module of a twisting cocycle on finitely many generators along a
-quasi-isomorphism of DG algebras.** Let `f : A → B` be a morphism of DG algebras which is a
-quasi-isomorphism of right DG `A`-modules from `A` to `B` restricted along `f`, and let `m` be a
-twisting cocycle on finitely many generators. Then applying `f` to every coefficient is a
-quasi-isomorphism from the free module of `m` to the free module of its image `f ∘ m`, both
-written as functions on the generators: every relative cycle `(u, v)`, with `D u = 0` and
-`f ∘ u = D v`, is a relative boundary `(D u', f ∘ u' + D v')`. -/
+/-- *The free module of a twisting cocycle on finitely many generators along a quasi-isomorphism of
+DG algebras.* Let $`f : A \to B` be a morphism of DG algebras which is a quasi-isomorphism of right
+DG {lean}`A`-modules from {lean}`A` to {lean}`B` restricted along {lean}`f`, and let {lean}`m` be a
+twisting cocycle on finitely many generators. Then applying {lean}`f` to every coefficient is a
+quasi-isomorphism from the free module of {lean}`m` to the free module of its image $`f \circ m`,
+both written as functions on the generators: every relative cycle $`(u, v)`, with $`D(u) = 0` and
+$`f \circ u = D v`, is a relative boundary $`(D u', f \circ u' + D v')`. -/
 theorem TwistingCocycle.exists_twistedDifferential_eq_and_map_comp_add_eq [Fintype P]
     (m : TwistingCocycle 𝒜 dA P ind) (f : DGAlgHom hA hB) (hf : f.toRestrictScalars.IsQuasiIso)
     {u : P → A} {v : P → B} (hu : twistedDifferential m.m 𝒜 dA u = 0)

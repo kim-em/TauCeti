@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of right A-infinity modules
 
-A morphism of right `A∞` modules over a fixed algebra is a degree-zero morphism of their
-cofree bar comodules commuting with the bar differentials. Its Taylor map is obtained by
-applying the coalgebra counit. Cofreeness makes this map determine the morphism, and makes
-commutation with the differentials equivalent to the suspended Taylor-component equation.
-Thus `AInfinityRightModuleHom.ofTaylor` constructs a morphism from a degree-zero Taylor map
-satisfying that equation, without requiring a separate bar map. The construction uses
-`Comodule.Hom.cofreeEquiv` and `Comodule.Hom.cofreeLift`; its bar/Taylor interface parallels
-`AInfinityHom` for algebra morphisms.
+A morphism of right $`A_\infty` modules over a fixed algebra is a degree-zero morphism of their
+cofree bar comodules commuting with the bar differentials. Its Taylor map is obtained by applying
+the coalgebra counit. Cofreeness makes this map determine the morphism, and makes commutation with
+the differentials equivalent to the suspended Taylor-component equation. Thus
+{forward (full := TauCeti.AInfinityRightModuleHom.ofTaylor)}`AInfinityRightModuleHom.ofTaylor`
+constructs a morphism from a degree-zero Taylor map satisfying that equation, without requiring a
+separate bar map. The construction uses
+{name (full := TauCeti.Comodule.Hom.cofreeEquiv)}`Comodule.Hom.cofreeEquiv` and
+{name (full := TauCeti.Comodule.Hom.cofreeLift)}`Comodule.Hom.cofreeLift`; its bar/Taylor interface
+parallels the corresponding structure of $`A_\infty` algebra morphisms for algebra morphisms.
 
 Identities and composition use comodule morphisms. Taylor components and the unary chain map
-are developed in `TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Components`.
+are developed in {module -checked}`TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Components`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -44,7 +49,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 attribute [local instance] Comodule.cofree
 
-/-- A morphism of right `A∞` modules over a fixed algebra, represented by a degree-zero
+/-- A morphism of right $`A_\infty` modules over a fixed algebra, represented by a degree-zero
 morphism of the cofree bar comodules intertwining their differentials. -/
 structure AInfinityRightModuleHom (MM : AInfinityRightModule AA M)
     (NN : AInfinityRightModule AA N) where
@@ -152,8 +157,8 @@ theorem barDifferential_comp_iff
       mul_zero, Int.negOnePow_zero, Units.val_one, Int.cast_one, one_smul,
       Comodule.Hom.zero_toLinearMap, sub_eq_zero] using this
 
-/-- The cofree lift of a Taylor map of degree `r` is a map of cofree bar comodules of degree
-`r`. -/
+/-- The cofree lift of a Taylor map of degree {lean}`r` is a map of cofree bar comodules of degree
+{lean}`r`. -/
 theorem isHomogeneous_cofreeLift {r : ℤ}
     {F : (M ⊗[R] TensorWords R A) →ₗ[R] N}
     (hF : LinearMap.IsHomogeneous F (AInfinityRightModule.barGrading AA MM.grading).piece

@@ -10,24 +10,31 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.CategoryTheory.Retract
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opcycles as retracts of terms
 
-Let `K` be a cochain complex indexed by `ℤ`, and `i + 1 = j`. If the projection
-`K^i ⟶ K.opcycles i` factors as the differential `K^i ⟶ K^j` followed by some
-`r : K^j ⟶ K.opcycles i`, then `K.opcycles j`, the cokernel of the differential into `K^j`, is a
-retract of `K^j`. Such an `r` comes from a null-homotopy of the projection of `K` onto its
-opcycles in degree `i`, seen as a chain map to the complex concentrated in degree `i`. In
-particular, `K.opcycles j` is then projective when `K^j` is.
+Let $`K` be a cochain complex indexed by $`\mathbb{Z}`, and $`i + 1 = j`. If the projection
+$`K^i \longrightarrow \operatorname{opcycles}(K, i)` factors as the differential
+$`K^i \longrightarrow K^j` followed by some
+$`r : K^j \longrightarrow \operatorname{opcycles}(K, i)`, then {name}`HomologicalComplex.opcycles`
+of $`K` in degree $`j`, the cokernel of the differential into $`K^j`, is a retract of $`K^j`. Such
+an $`r` comes from a null-homotopy of the projection of $`K` onto its opcycles in degree $`i`, seen
+as a chain map to the complex concentrated in degree $`i`. In particular,
+{name}`HomologicalComplex.opcycles` of $`K` in degree $`j` is then projective when $`K^j` is.
 
 ## Main definitions
 
-* `CochainComplex.retractOpcycles`: `K.opcycles j` is a retract of `K^j`, given such an `r`.
-* `CochainComplex.toSingleOpcycles`: the projection of `K` onto its opcycles in degree `i`, as a
-  chain map to the complex concentrated in degree `i`.
-* `CochainComplex.retractOpcyclesOfHomotopy`: `K.opcycles (i + 1)` is a retract of `K^(i + 1)`
-  when `K.toSingleOpcycles i` is null-homotopic.
+* {forward}`CochainComplex.retractOpcycles`: {name}`HomologicalComplex.opcycles` of $`K` in degree
+  $`j` is a retract of $`K^j`, given such an $`r`.
+* {forward}`CochainComplex.toSingleOpcycles`: the projection of $`K` onto its opcycles in degree
+  $`i`, as a chain map to the complex concentrated in degree $`i`.
+* {forward}`CochainComplex.retractOpcyclesOfHomotopy`: $`\operatorname{opcycles}(K, i + 1)` is a
+  retract of $`K^{i + 1}` when {forward}`CochainComplex.toSingleOpcycles` of $`K` in degree $`i` is
+  null-homotopic.
 -/
 
 public section
@@ -40,8 +47,10 @@ namespace CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (K : CochainComplex C ℤ)
 
-/-- If the differential `K^i ⟶ K^j` followed by `r : K^j ⟶ K.opcycles i` is the projection
-`K^i ⟶ K.opcycles i`, then `K.opcycles j` is a retract of `K^j`. -/
+/-- If the differential $`K^i \longrightarrow K^j` followed by
+$`r : K^j \longrightarrow \operatorname{opcycles}(K, i)` is the projection
+$`K^i \longrightarrow \operatorname{opcycles}(K, i)`, then {lean}`K.opcycles j` is a retract of
+$`K^j`. -/
 noncomputable def retractOpcycles {i j : ℤ} (hij : i + 1 = j) [K.HasHomology i] [K.HasHomology j]
     (r : K.X j ⟶ K.opcycles i) (hr : K.d i j ≫ r = K.pOpcycles i) :
     Retract (K.opcycles j) (K.X j) where
@@ -54,22 +63,23 @@ noncomputable def retractOpcycles {i j : ℤ} (hij : i + 1 = j) [K.HasHomology i
 
 variable [HasZeroObject C]
 
-/-- The projection of `K` onto its opcycles in degree `i`, as a chain map to the complex
-concentrated in degree `i`. -/
+/-- The projection of {lean}`K` onto its opcycles in degree {lean}`i`, as a chain map to the complex
+concentrated in degree {lean}`i`. -/
 noncomputable def toSingleOpcycles (i : ℤ) [K.HasHomology i] :
     K ⟶ (HomologicalComplex.single C (.up ℤ) i).obj (K.opcycles i) :=
   HomologicalComplex.mkHomToSingle (K.pOpcycles i) fun k _ ↦ K.d_pOpcycles k i
 
-/-- The component of `K.toSingleOpcycles i` in degree `i` is the projection onto the opcycles. -/
+/-- The component of {lean}`K.toSingleOpcycles i` in degree {lean}`i` is the projection onto the
+opcycles. -/
 @[simp]
 lemma toSingleOpcycles_f_self (i : ℤ) [K.HasHomology i] :
     (K.toSingleOpcycles i).f i =
       K.pOpcycles i ≫ (HomologicalComplex.singleObjXSelf (.up ℤ) i _).inv :=
   HomologicalComplex.mkHomToSingle_f _ _
 
-/-- If the projection of `K` onto its opcycles in degree `i` is null-homotopic as a chain map to
-the complex concentrated in degree `i`, then `K.opcycles j` is a retract of `K^j`, where
-`j = i + 1`. -/
+/-- If the projection of {lean}`K` onto its opcycles in degree {lean}`i` is null-homotopic as a
+chain map to the complex concentrated in degree {lean}`i`, then {lean}`K.opcycles j` is a retract of
+$`K^j`, where $`j = i + 1`. -/
 noncomputable def retractOpcyclesOfHomotopy {i j : ℤ} (hij : i + 1 = j) [K.HasHomology i]
     [K.HasHomology j] (h : Homotopy (K.toSingleOpcycles i) 0) :
     Retract (K.opcycles j) (K.X j) :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.Functoriality
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Derived equivalences induced by additive equivalences
 

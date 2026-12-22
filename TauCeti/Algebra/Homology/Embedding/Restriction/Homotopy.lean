@@ -8,24 +8,33 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Boundary
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 public import Mathlib.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting homotopies along an embedding of complex shapes
 
 Mathlib restricts complexes and their morphisms along an embedding of complex shapes
-`e : c.Embedding c'` (`HomologicalComplex.restriction`, `HomologicalComplex.restrictionMap`).
-A homotopy `φ ≃ ψ` does not restrict along an arbitrary embedding, since the homotopy relation in
-a degree `e.f i` involves the neighbours `c'.prev (e.f i)` and `c'.next (e.f i)`, which need not
-lie in the image of `e.f`. When `e` satisfies both `IsTruncGE` and `IsTruncLE`, these
-neighbours are `e.f (c.prev i)` and `e.f (c.next i)`, and restricting the components of the
-homotopy gives a homotopy between the restricted morphisms. This applies in particular to the
+{forward_lean}`(e : ComplexShape.Embedding c c')` ({name}`HomologicalComplex.restriction`,
+{name}`HomologicalComplex.restrictionMap`). A homotopy $`\varphi \simeq \psi` does not restrict
+along an arbitrary embedding, since the homotopy relation in a degree
+{forward_lean}`(e : ComplexShape.Embedding c c').f i` involves the neighbours
+{forward_lean}`ComplexShape.prev c' ((e : ComplexShape.Embedding c c').f i)` and
+{forward_lean}`ComplexShape.next c' ((e : ComplexShape.Embedding c c').f i)`, which need not lie in
+the image of {forward_lean}`(e : ComplexShape.Embedding c c').f`. When $`e` satisfies both
+{name (full := ComplexShape.Embedding.IsTruncGE)}`IsTruncGE` and
+{name (full := ComplexShape.Embedding.IsTruncLE)}`IsTruncLE`, these neighbours are
+{forward_lean}`(e : ComplexShape.Embedding c c').f (c.prev i)` and
+{forward_lean}`(e : ComplexShape.Embedding c c').f (c.next i)`, and restricting the components of
+the homotopy gives a homotopy between the restricted morphisms. This applies in particular to the
 embeddings that reindex a complex by a bijection of its degrees.
 
 ## Main definitions
 
-* `Homotopy.restriction`: restrict a homotopy along an embedding of complex shapes.
-* `HomotopyEquiv.restriction`: restrict a homotopy equivalence along an embedding of complex
-  shapes.
+* {forward}`Homotopy.restriction`: restrict a homotopy along an embedding of complex shapes.
+* {forward}`HomotopyEquiv.restriction`: restrict a homotopy equivalence along an embedding of
+  complex shapes.
 -/
 
 public section
@@ -42,7 +51,9 @@ open HomologicalComplex
 variable {K L : HomologicalComplex C c'} {φ ψ : K ⟶ L}
 
 /-- Restricting the components of a homotopy along an embedding of complex shapes satisfying
-`IsTruncGE` and `IsTruncLE` gives a homotopy between the restricted morphisms. -/
+{name (full := ComplexShape.Embedding.IsTruncGE)}`IsTruncGE` and
+{name (full := ComplexShape.Embedding.IsTruncLE)}`IsTruncLE` gives a homotopy between the restricted
+morphisms. -/
 def restriction (h : Homotopy φ ψ) (e : c.Embedding c') [e.IsTruncGE] [e.IsTruncLE] :
     Homotopy (restrictionMap φ e) (restrictionMap ψ e) where
   hom i j := h.hom (e.f i) (e.f j)
@@ -67,8 +78,9 @@ open HomologicalComplex
 
 variable {K L : HomologicalComplex C c'}
 
-/-- Restricting both complexes along an embedding of complex shapes satisfying `IsTruncGE` and
-`IsTruncLE` preserves a homotopy equivalence. -/
+/-- Restricting both complexes along an embedding of complex shapes satisfying
+{name (full := ComplexShape.Embedding.IsTruncGE)}`IsTruncGE` and
+{name (full := ComplexShape.Embedding.IsTruncLE)}`IsTruncLE` preserves a homotopy equivalence. -/
 def restriction (h : HomotopyEquiv K L) (e : c.Embedding c') [e.IsTruncGE] [e.IsTruncLE] :
     HomotopyEquiv (K.restriction e) (L.restriction e) where
   hom := restrictionMap h.hom e

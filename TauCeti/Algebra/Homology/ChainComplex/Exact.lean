@@ -9,21 +9,26 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.SingleHomology
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of a chain complex assembled from consecutive differentials
 
-Translate exactness of consecutive pairs of specified differentials to `ExactAt` for
-`ChainComplex.of`.
+Translate exactness of consecutive pairs of specified differentials to
+{name}`HomologicalComplex.ExactAt` for {name}`ChainComplex.of`.
 
-In an abelian category, a complex `K` which is exact in positive degrees, with an epimorphic
-augmentation `K.X 0 ⟶ X` exact at `K.X 0`, maps quasi-isomorphically to `X` placed in degree `0`
-(`ChainComplex.quasiIso_toSingle₀Equiv_symm`). Its proof is adapted from the quasi-isomorphism
-proof of Mathlib's `CategoryTheory.ProjectiveResolution.of`, by Markus Himmel, Kim Morrison,
-Jakob von Raumer and Joël Riou. A complex whose differentials factor through short
-exact sequences `0 ⟶ A (p + 1) ⟶ K.X p ⟶ A p ⟶ 0` is of this kind
-(`ChainComplex.exactAt_succ_of_shortExact`, `ChainComplex.exact_d_one_zero_of_shortExact`,
-`ChainComplex.quasiIso_toSingle₀Equiv_symm_of_shortExact`).
+In an abelian category, a complex $`K` which is exact in positive degrees, with an epimorphic
+augmentation $`K_0 \to X` exact at $`K_0`, maps quasi-isomorphically to $`X` placed in degree $`0`
+({forward}`ChainComplex.quasiIso_toSingle₀Equiv_symm`). Its proof is adapted from the
+quasi-isomorphism proof of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.Projective.Resolution")}`CategoryTheory.ProjectiveResolution.of`,
+by Markus Himmel, Kim Morrison, Jakob von Raumer and Joël Riou. A complex whose differentials factor
+through short exact sequences $`0 \to A(p + 1) \to K_p \to A(p) \to 0` is of this kind
+({forward}`ChainComplex.exactAt_succ_of_shortExact`,
+{forward}`ChainComplex.exact_d_one_zero_of_shortExact`,
+{forward}`ChainComplex.quasiIso_toSingle₀Equiv_symm_of_shortExact`).
 -/
 
 public section
@@ -37,7 +42,7 @@ universe v u
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
 /-- Exactness of the specified differentials gives exactness in positive degrees of the
-chain complex assembled by `ChainComplex.of`. -/
+chain complex assembled by {name}`ChainComplex.of`. -/
 theorem of_exactAt_succ (X : ℕ → C) (d : ∀ n, X (n + 1) ⟶ X n)
     (zero : ∀ n, d (n + 1) ≫ d n = 0) (n : ℕ)
     (h : (ShortComplex.mk (d (n + 1)) (d n) (zero n)).Exact) :
@@ -52,7 +57,7 @@ theorem of_exactAt_succ (X : ℕ → C) (d : ∀ n, X (n + 1) ⟶ X n)
       (by simp))).2 h
 
 /-- Exactness of the specified augmentation pair gives exactness at the augmentation of
-`ChainComplex.of`. -/
+{name}`ChainComplex.of`. -/
 theorem of_exact_d_one_zero (X : ℕ → C) (d : ∀ n, X (n + 1) ⟶ X n)
     (zero : ∀ n, d (n + 1) ≫ d n = 0) {Y : C} (ε : X 0 ⟶ Y)
     (hε : d 0 ≫ ε = 0) {hε' : (ChainComplex.of X d zero).d 1 0 ≫ ε = 0}
@@ -68,10 +73,10 @@ section Abelian
 
 variable {C : Type*} [Category* C] [Abelian C] {X : C}
 
-/-- **An augmentation which is exact in every degree is a quasi-isomorphism.** If a complex `K`
-is exact in positive degrees and its augmentation `ε : K.X 0 ⟶ X` is an epimorphism exact at
-`K.X 0`, then the induced map from `K` to `X` placed in degree `0` is a quasi-isomorphism. No
-projectivity is needed. -/
+/-- *An augmentation which is exact in every degree is a quasi-isomorphism.* If a complex {lean}`K`
+is exact in positive degrees and its augmentation {lean}`ε : K.X 0 ⟶ X` is an epimorphism exact at
+{lean}`K.X 0`, then the induced map from {lean}`K` to {lean}`X` placed in degree $`0` is a
+quasi-isomorphism. No projectivity is needed. -/
 lemma quasiIso_toSingle₀Equiv_symm (K : ChainComplex C ℕ) (ε : K.X 0 ⟶ X)
     (hε : K.d 1 0 ≫ ε = 0) [Epi ε] (h₀ : (ShortComplex.mk (K.d 1 0) ε hε).Exact)
     (h : ∀ n, K.ExactAt (n + 1)) : QuasiIso ((ChainComplex.toSingle₀Equiv _ _).symm ⟨ε, hε⟩) :=
@@ -89,12 +94,12 @@ lemma quasiIso_toSingle₀Equiv_symm (K : ChainComplex C ℕ) (ε : K.X 0 ⟶ X)
       rw [quasiIsoAt_iff_exactAt' _ _ (ChainComplex.exactAt_succ_single_obj _ _)]
       exact h n⟩
 
-/-! ### Splicing short exact sequences
+/-! ## Splicing short exact sequences
 
-Let `X` be a complex whose differentials factor as `X.X (p + 1) ⟶ A (p + 1) ⟶ X.X p` through
-short exact sequences `0 ⟶ A (p + 1) ⟶ X.X p ⟶ A p ⟶ 0`. Then `X` is exact in positive degrees
-and its augmentation `X.X 0 ⟶ A 0` is exact, so `X` resolves `A 0`; when its terms are
-projective it is a projective resolution. -/
+Let $`X` be a complex whose differentials factor as $`X_{p + 1} \to A(p + 1) \to X_p` through short
+exact sequences $`0 \to A(p + 1) \to X_p \to A(p) \to 0`. Then $`X` is exact in positive degrees and
+its augmentation $`X_0 \to A(0)` is exact, so $`X` resolves $`A(0)`; when its terms are projective
+it is a projective resolution. -/
 
 section Splice
 

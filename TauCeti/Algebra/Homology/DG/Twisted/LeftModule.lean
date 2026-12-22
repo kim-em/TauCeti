@@ -9,45 +9,50 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Complex
 public import TauCeti.Algebra.Homology.DG.Bimodule.Defs
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted complex as a differential graded left module
 
-Let `(ℳ, dM)` be a differential graded `(A, B)`-bimodule and `m : P → P → B` a matrix of
-coefficients in `B`, indexed by a finite set `P`.  The twisted differential
-`TauCeti.twistedDifferential m ℳ dM` on `P → M` is built from the right `B`-action; the left
-`A`-action, applied pointwise, satisfies the Koszul–Leibniz rule with it,
-`D (a • f) = dA a • f + (-1) ^ |a| a • D f`, so the twisted complex is a differential graded left
-`A`-module (`isDGLeftModule_twistedDifferential`).
+Let $`(ℳ, dM)` be a differential graded $`(A, B)`-bimodule and $`m : P \to P \to B` a matrix of
+coefficients in $`B`, indexed by a finite set $`P`. The twisted differential
+{name}`TauCeti.twistedDifferential` applied to $`m`, $`ℳ` and $`dM` on $`P \to M` is built from the
+right $`B`-action; the left $`A`-action, applied pointwise, satisfies the Koszul–Leibniz rule with
+it, $`D(a \cdot f) = dA(a) \cdot f + (-1)^{|a|} a \cdot D(f)`, so the twisted complex is a
+differential graded left $`A`-module ({forward}`TauCeti.isDGLeftModule_twistedDifferential`).
 
-The case `A = B = M` of the regular bimodule is the complex `K_m`: the free left module `P → A` on
-the generators `x ∈ P`, with `x` in cohomological degree `-ind x` and `d x = Σ_y m x y · y`,
-coefficients on the left.  For a twisting cocycle `m`, this is
-`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`, and `d² = 0` is the twisting
-equation.  Through `TauCeti.IsDGLeftModule.gradedOppositeRight`, every differential graded left
-module is a differential graded right module over the Koszul-signed graded opposite algebra; this
-is the form in which `K_m` is a complex of right modules over the opposite algebra.
+The case $`A = B = M` of the regular bimodule is the complex $`K_m`: the free left module $`P \to A`
+on the generators $`x \in P`, with $`x` in cohomological degree $`-\operatorname{ind}(x)` and
+$`d x = \Sigma_y m x y \cdot y`, coefficients on the left. For a twisting cocycle $`m`, this is
+{forward}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`, and $`d^2 = 0` is the
+twisting equation. Through
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Opposite")}`TauCeti.IsDGLeftModule.gradedOppositeRight`,
+every differential graded left module is a differential graded right module over the Koszul-signed
+graded opposite algebra; this is the form in which $`K_m` is a complex of right modules over the
+opposite algebra.
 
-The grading of the module is the total grading `TauCeti.twistedTotalGrading ℳ ind`, whose
-decomposition of `P → M` and compatibility with the pointwise left action are in
-`TauCeti.Algebra.Homology.DG.Twisted.Complex`.
+The grading of the module is the total grading {name}`TauCeti.twistedTotalGrading` of $`ℳ` and
+$`\operatorname{ind}`, whose decomposition of $`P \to M` and compatibility with the pointwise left
+action are in {module}`TauCeti.Algebra.Homology.DG.Twisted.Complex`.
 
 ## Main results
 
-* `TauCeti.twistedDifferential_smul`: the Koszul–Leibniz rule for the pointwise left action, from
-  its homogeneous case `TauCeti.twistedDifferential_smul_single`.
-* `TauCeti.isDGLeftModule_twistedDifferential`: the twisted complex of a differential graded
-  bimodule is a differential graded left module.
-* `TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`: the complex `K_m` of a twisting
-  cocycle is a differential graded left module over the algebra;
-  `TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential_ofDecomposition` states it for the
-  total grading read as an internal grading.
+* {forward}`TauCeti.twistedDifferential_smul`: the Koszul–Leibniz rule for the pointwise left
+  action, from its homogeneous case {forward}`TauCeti.twistedDifferential_smul_single`.
+* {forward}`TauCeti.isDGLeftModule_twistedDifferential`: the twisted complex of a differential
+  graded bimodule is a differential graded left module.
+* {forward}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`: the complex $`K_m` of a
+  twisting cocycle is a differential graded left module over the algebra;
+  {forward}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential_ofDecomposition` states it
+  for the total grading read as an internal grading.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -66,8 +71,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM}
   [IsScalarTower R A M] [SMulCommClass A Bᵐᵒᵖ M]
 
 include R in
-/-- The sign bookkeeping of the Koszul–Leibniz rule: the Koszul sign of a product `a • α` of
-degrees `p` and `q` splits as the sign of `a` times the sign of `α`, and the two actions commute. -/
+/-- The sign bookkeeping of the Koszul–Leibniz rule: the Koszul sign of a product $`a \cdot \alpha`
+of degrees {lean}`p` and {lean}`q` splits as the sign of {lean}`a` times the sign of {lean}`α`, and
+the two actions commute. -/
 private theorem negOnePow_add_smul_op_smul_smul (p q : ℤ) (a : A) (b : B) (α : M) :
     (p + q).negOnePow • (op b • (a • α)) = p.negOnePow • (a • (q.negOnePow • (op b • α))) := by
   -- The signs are moved to `R`-scalars, which commute with the `A`-action.
@@ -89,8 +95,10 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {M : Type uM}
   {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ] {dB : B →ₗ[R] B} {hB : IsDGAlgebra ℬ dB}
   [SetLike.GradedSMul 𝒜 ℳ] [SetLike.GradedSMul (InternalGrading.ofDecomposition ℬ).opposite.piece ℳ]
 
-/-- **The Koszul–Leibniz rule on a homogeneous elementary tensor**: for `a` of degree `p` and `α`
-of degree `q`, `D (a • (α ⊗ x)) = dA a • (α ⊗ x) + (-1) ^ p a • D (α ⊗ x)`. -/
+/-- *The Koszul–Leibniz rule on a homogeneous elementary tensor*: for {lean}`a` of degree {lean}`p`
+and {lean}`α` of degree {lean}`q`,
+$`D(a \cdot (\alpha \otimes x)) = dA(a) \cdot (\alpha \otimes x) + (-1)^p a \cdot D(\alpha \otimes x)`.
+-/
 theorem twistedDifferential_smul_single [DecidableEq P] (hM : IsDGBimodule hA hB ℳ dM) {p : ℤ}
     {a : A} (ha : a ∈ 𝒜 p) (x : P) {q : ℤ} {α : M} (hα : α ∈ ℳ q) :
     twistedDifferential m ℳ dM (a • (Pi.single x α : P → M)) =
@@ -102,7 +110,7 @@ theorem twistedDifferential_smul_single [DecidableEq P] (hM : IsDGBimodule hA hB
   simp only [Pi.single_add, smul_add, Finset.smul_sum, ← Pi.single_smul',
     negOnePow_add_smul_op_smul_smul (R := R), add_assoc]
 
-/-- **The Koszul–Leibniz rule** of the twisted differential for the pointwise left action of a
+/-- *The Koszul–Leibniz rule* of the twisted differential for the pointwise left action of a
 homogeneous element of the algebra. -/
 theorem twistedDifferential_smul (hM : IsDGBimodule hA hB ℳ dM) {p : ℤ} {a : A} (ha : a ∈ 𝒜 p)
     (f : P → M) :
@@ -117,8 +125,8 @@ theorem twistedDifferential_smul (hM : IsDGBimodule hA hB ℳ dM) {p : ℤ} {a :
       simpa using twistedDifferential_smul_single m dM hM ha x hα
   simpa using LinearMap.congr_fun hlin f
 
-/-- **The twisted complex of a differential graded bimodule is a differential graded left
-module**, for the pointwise action of the left algebra. -/
+/-- *The twisted complex of a differential graded bimodule is a differential graded left
+module*, for the pointwise action of the left algebra. -/
 theorem isDGLeftModule_twistedDifferential (hm : ∀ x y, m x y ∈ ℬ (ind y - ind x + 1))
     (htw : ∀ x y, dB (m x y) = ∑ z, (ind x - ind z).negOnePow • (m x z * m z y))
     (hM : IsDGBimodule hA hB ℳ dM) :
@@ -136,16 +144,16 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {P : Type uP} [Fintype P] {ind : P → ℤ}
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {h : IsDGAlgebra 𝒜 d}
 
-/-- **The complex `K_m` of a twisting cocycle is a differential graded left module** over the
-algebra: on the free left module `P → A`, with the pointwise left action, `d x = Σ_y m x y · y`
-has `d² = 0` by the twisting equation. -/
+/-- *The complex $`K_m` of a twisting cocycle is a differential graded left module* over the
+algebra: on the free left module $`P \to A`, with the pointwise left action,
+$`d x = \Sigma_y m x y \cdot y` has $`d^2 = 0` by the twisting equation. -/
 theorem isDGLeftModule_twistedDifferential (m : TwistingCocycle 𝒜 d P ind) :
     IsDGLeftModule h (twistedTotalGrading 𝒜 ind) (twistedDifferential m.m 𝒜 d) :=
   TauCeti.isDGLeftModule_twistedDifferential m.m d m.mem_graded m.twisting h.isDGBimodule
 
-/-- **`K_m` is a differential graded left module** for the internal grading of `P → A` by total
-degree: this is `TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`, read through
-`TauCeti.InternalGrading.ofDecomposition`, the form in which `K_m` is a right module over the
+/-- *$`K_m` is a differential graded left module* for the internal grading of $`P \to A` by total
+degree: this is {name}`TauCeti.TwistingCocycle.isDGLeftModule_twistedDifferential`, read through
+{name}`TauCeti.InternalGrading.ofDecomposition`, the form in which $`K_m` is a right module over the
 graded opposite. -/
 theorem isDGLeftModule_twistedDifferential_ofDecomposition {G : InternalGrading R A ℤ}
     [GradedAlgebra G.piece] {d : A →ₗ[R] A} {hA : IsDGAlgebra G.piece d}

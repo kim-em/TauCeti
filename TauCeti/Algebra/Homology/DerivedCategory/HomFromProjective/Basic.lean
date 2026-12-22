@@ -12,35 +12,40 @@ public import TauCeti.Algebra.Homology.DerivedCategory.KProjective
 public import TauCeti.Algebra.Homology.Single.Projective
 public import TauCeti.CategoryTheory.Triangulated.Orthogonal.Basic
 import TauCeti.Algebra.Homology.DerivedCategory.TStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from a projective object placed in one degree
 
-Let `P` be a projective object of an abelian category `C`, placed in degree `n` of the derived
-category. For every object `M` of `D(C)`, taking `n`-th cohomology is a bijection
-`Hom_{D(C)}(P[-n], M) ≃ Hom_C(P, Hⁿ(M))`
-(`DerivedCategory.homologyFunctor_map_bijective_of_projective`). No boundedness of `M` is needed:
-`P` placed in one degree is K-projective, so every such morphism is a chain map, and a chain map
-which vanishes on cohomology is null-homotopic since `P` is projective
-(`CochainComplex.nonempty_homotopy_zero_of_homologyMap_eq_zero`).
+Let $`P` be a projective object of an abelian category $`C`, placed in degree $`n` of the derived
+category. For every object $`M` of $`D(C)`, taking $`n`-th cohomology is a bijection
+$`\operatorname{Hom}_{D(C)}(P[-n], M) \simeq \operatorname{Hom}_C(P, H^n(M))`
+({forward}`DerivedCategory.homologyFunctor_map_bijective_of_projective`). No boundedness of $`M` is
+needed: $`P` placed in one degree is K-projective, so every such morphism is a chain map, and a
+chain map which vanishes on cohomology is null-homotopic since $`P` is projective
+({name}`CochainComplex.nonempty_homotopy_zero_of_homologyMap_eq_zero`).
 
-As a consequence, for a short exact sequence `0 → X₁ → X₂ → X₃ → 0` in `C` with `X₁` and `X₂`
-projective, every morphism from `X₃` placed in degree zero to every shift of `M` vanishes if and
-only if precomposition with `X₁ → X₂` is a bijection `Hom(X₂, Hⁿ(M)) → Hom(X₁, Hⁿ(M))` for every
-`n` (`CategoryTheory.ShortComplex.ShortExact.forall_singleFunctor_hom_eq_zero_iff`). This is the
-form in which the projective dimension of `X₃`, at most one, enters into derived completeness.
+As a consequence, for a short exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0` in $`C` with $`X_1`
+and $`X_2` projective, every morphism from $`X_3` placed in degree zero to every shift of $`M`
+vanishes if and only if precomposition with $`X_1 \to X_2` is a bijection
+$`\operatorname{Hom}(X_2, H^n(M)) \to \operatorname{Hom}(X_1, H^n(M))` for every $`n`
+({forward}`CategoryTheory.ShortComplex.ShortExact.forall_singleFunctor_hom_eq_zero_iff`). This is
+the form in which the projective dimension of $`X_3`, at most one, enters into derived completeness.
 
 ## Main results
 
-* `DerivedCategory.homologyFunctor_map_bijective_of_projective`: for a projective `P`, `Hⁿ` is a
-  bijection from morphisms `P[-n] ⟶ M` to morphisms `P ⟶ Hⁿ(M)`.
-* `TauCeti.homFromProjectiveSingleAddEquiv`: the additive comparison with source `P`, for
+* {forward}`DerivedCategory.homologyFunctor_map_bijective_of_projective`: for a projective $`P`,
+  $`H^n` is a bijection from morphisms $`P[-n] \longrightarrow M` to morphisms
+  $`P \longrightarrow H^n(M)`.
+* {forward}`TauCeti.homFromProjectiveSingleAddEquiv`: the additive comparison with source $`P`, for
   arbitrary ordinary and derived hom universes.
-* `DerivedCategory.isZero_of_isSeparator_of_forall_shift_projective_hom_eq_zero`:
+* {forward}`DerivedCategory.isZero_of_isSeparator_of_forall_shift_projective_hom_eq_zero`:
   shifts of a projective separator detect zero objects.
-* `CategoryTheory.ShortComplex.ShortExact.forall_singleFunctor_hom_eq_zero_iff`: the
-  corresponding statement in `D(C)` for a projective presentation of length one, in terms of the
-  cohomology of `M`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.forall_singleFunctor_hom_eq_zero_iff`: the
+  corresponding statement in $`D(C)` for a projective presentation of length one, in terms of the
+  cohomology of $`M`.
 -/
 
 public section
@@ -55,9 +60,10 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 open HomologicalComplex
 
-/-- **Morphisms from a projective object placed in one degree.** For a projective object `P` of
-`C`, every object `M` of `D(C)` and every `n : ℤ`, taking `n`-th cohomology is a bijection from
-morphisms `P[-n] ⟶ M` to morphisms `Hⁿ(P[-n]) ⟶ Hⁿ(M)`, and `Hⁿ(P[-n]) ≅ P`. -/
+/-- *Morphisms from a projective object placed in one degree.* For a projective object {lean}`P` of
+{lean}`C`, every object {lean}`M` of $`D(C)` and every $`n : \mathbb{Z}`, taking {lean}`n`-th
+cohomology is a bijection from morphisms $`P[-n] \longrightarrow M` to morphisms
+$`H^n(P[-n]) \longrightarrow H^n(M)`, and $`H^n(P[-n]) \cong P`. -/
 theorem homologyFunctor_map_bijective_of_projective (P : C) [Projective P]
     (M : DerivedCategory C) (n : ℤ) :
     Function.Bijective
@@ -151,10 +157,10 @@ open DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
-/-- For a short exact sequence `0 → X₁ → X₂ → X₃ → 0` with `X₁` and `X₂` projective and an
-object `M` of `D(C)`, every morphism from `X₃` placed in degree zero to every shift of `M`
-vanishes if and only if precomposition with `X₁ → X₂` is a bijection
-`Hom(X₂, Hⁿ(M)) → Hom(X₁, Hⁿ(M))` for every `n`. -/
+/-- For a short exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0` with {name}`X₁` and {name}`X₂`
+projective and an object {lean}`M` of $`D(C)`, every morphism from {name}`X₃` placed in degree zero
+to every shift of {lean}`M` vanishes if and only if precomposition with $`X_1 \to X_2` is a
+bijection $`\operatorname{Hom}(X_2, H^n(M)) \to \operatorname{Hom}(X_1, H^n(M))` for every $`n`. -/
 theorem forall_singleFunctor_hom_eq_zero_iff {S : ShortComplex C} (hS : S.ShortExact)
     [Projective S.X₁] [Projective S.X₂] (M : DerivedCategory C) :
     (∀ (n : ℤ) (φ : (singleFunctor C 0).obj S.X₃ ⟶ M⟦n⟧), φ = 0) ↔

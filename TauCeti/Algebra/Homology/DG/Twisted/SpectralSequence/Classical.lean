@@ -7,57 +7,66 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.E2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical complex on the cohomology of a DG module
 
-The second page of the index spectral sequence of a twisted complex is the homology of the
-classical complex `TauCeti.TwistingCocycle.indexClassicalComplex`, whose terms are products of the
-cohomology of `shiftedModuleComplex hM q`, a reindexing of the complex of a DG right module `ℳ`,
-and whose entries are the actions of the cycles `m x y` of degree zero. The cohomology of
-`shiftedModuleComplex hM p` in degree `n` is the piece `H^{n + p}(ℳ)` of the intrinsic cohomology
-`H(ℳ)` of the module (`TauCeti.shiftedModuleComplexHomologyEquiv`), and under these
-identifications the action of a cycle `a` of degree zero twisted by the Koszul sign
-(`TauCeti.shiftedModuleComplexActHomology`) is the action of the class of `a` in `H(A)`, with the
-sign `(-1)^j` on `H^j(ℳ)`
-(`TauCeti.shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology`).
+The second page of the index spectral sequence of a twisted complex is the homology of the classical
+complex {name}`TauCeti.TwistingCocycle.indexClassicalComplex`, whose terms are products of the
+cohomology of $`\operatorname{shiftedModuleComplex}(hM, q)`, a reindexing of the complex of a DG
+right module $`\mathcal{M}`, and whose entries are the actions of the cycles $`m(x, y)` of degree
+zero. The cohomology of $`\operatorname{shiftedModuleComplex}(hM, p)` in degree $`n` is the piece
+$`H^{n + p}(\mathcal{M})` of the intrinsic cohomology $`H(\mathcal{M})` of the module
+({name}`TauCeti.shiftedModuleComplexHomologyEquiv`), and under these identifications the action of a
+cycle $`a` of degree zero twisted by the Koszul sign
+({name}`TauCeti.shiftedModuleComplexActHomology`) is the action of the class of $`a` in $`H(A)`,
+with the sign $`(-1)^j` on $`H^j(\mathcal{M})`
+({name}`TauCeti.shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology`).
 
-This file defines the class in `H(A)` of an entry `m x y` of index difference one, which lies in
-`H⁰(A)`, and computes, under these identifications, the entries and the components of the
-differential of the classical complex in coefficient degree `k`: componentwise, the entry between
-generators `x` and `y` is `(-1)^k` times the action on `H^k(ℳ)` of the class of `m x y`
-(`TauCeti.TwistingCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalEntry`).
+This file defines the class in $`H(A)` of an entry $`m(x, y)` of index difference one, which lies in
+$`H^0(A)`, and computes, under these identifications, the entries and the components of the
+differential of the classical complex in coefficient degree $`k`: componentwise, the entry between
+generators $`x` and $`y` is $`(-1)^k` times the action on $`H^k(\mathcal{M})` of the class of
+$`m(x, y)`
+({forward}`TauCeti.TwistingCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalEntry`).
 
 It then assembles these identifications into an isomorphism of complexes. The complex
-`TauCeti.TwistingCocycle.indexCohomologyComplex` has in degree `q` the families indexed by the
-generators of index `q` with values in `H^k(ℳ)`, and as differential the matrix of the
-endomorphisms `(-1)^k [m x y]` of `H^k(ℳ)`. The classical complex is isomorphic to it
-(`TauCeti.TwistingCocycle.indexClassicalComplexIso`), so the second page of the index spectral
-sequence is its homology (`TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology`).
-For the chains on Moore loops the entries are those of the truncated cocycle in the group ring of
-the fundamental group, acting on the local system `H^k(𝓕)`; see
-`TauCeti.AlgebraicTopology.DGLocalSystem.SecondPage`.
+{forward}`TauCeti.TwistingCocycle.indexCohomologyComplex` has in degree $`q` the families indexed by
+the generators of index $`q` with values in $`H^k(\mathcal{M})`, and as differential the matrix of
+the endomorphisms $`(-1)^k [m x y]` of $`H^k(\mathcal{M})`. The classical complex is isomorphic to
+it ({forward}`TauCeti.TwistingCocycle.indexClassicalComplexIso`), so the second page of the index
+spectral sequence is its homology
+({forward}`TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology`). For the chains
+on Moore loops the entries are those of the truncated cocycle in the group ring of the fundamental
+group, acting on the local system $`H^k(\mathcal{F})`; see
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.SecondPage`.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.indexClassicalClass`: the class in `H(A)` of an entry of index
+* {forward}`TauCeti.TwistingCocycle.indexClassicalClass`: the class in $`H(A)` of an entry of index
   difference one.
-* `TauCeti.TwistingCocycle.indexCohomologyEntry`: the endomorphism `(-1)^k [m x y]` of `H^k(ℳ)`.
-* `TauCeti.TwistingCocycle.indexCohomologyComplex`: the complex of families in `H^k(ℳ)` with the
-  matrix of these endomorphisms as differential.
-* `TauCeti.TwistingCocycle.indexClassicalComplexIso`: the classical complex is isomorphic to it.
+* {forward}`TauCeti.TwistingCocycle.indexCohomologyEntry`: the endomorphism $`(-1)^k [m x y]` of
+  $`H^k(\mathcal{M})`.
+* {forward}`TauCeti.TwistingCocycle.indexCohomologyComplex`: the complex of families in
+  $`H^k(\mathcal{M})` with the matrix of these endomorphisms as differential.
+* {forward}`TauCeti.TwistingCocycle.indexClassicalComplexIso`: the classical complex is isomorphic
+  to it.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.indexClassicalClass_mem_cohomologyGrading_zero`: this class lies in
-  `H⁰(A)`.
-* `TauCeti.TwistingCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalEntry`: the entries of
-  the classical complex are `(-1)^k` times the actions of the classes of the entries of the
-  twisting cocycle.
-* `TauCeti.TwistingCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalD_π`: the components of
-  the classical differential are `(-1)^k` times the sums of these actions.
-* `TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology`: the second page of the
-  index spectral sequence is the homology of `indexCohomologyComplex`.
+* {forward}`TauCeti.TwistingCocycle.indexClassicalClass_mem_cohomologyGrading_zero`: this class lies
+  in $`H^0(A)`.
+* {forward}`TauCeti.TwistingCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalEntry`: the
+  entries of the classical complex are $`(-1)^k` times the actions of the classes of the entries of
+  the twisting cocycle.
+* {forward}`TauCeti.TwistingCocycle.shiftedModuleComplexHomologyEquiv_indexClassicalD_π`: the
+  components of the classical differential are $`(-1)^k` times the sums of these actions.
+* {forward}`TauCeti.TwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology`: the second page
+  of the index spectral sequence is the homology of
+  {forward (full := TauCeti.TwistingCocycle.indexCohomologyComplex)}`indexCohomologyComplex`.
 
 ## References
 
@@ -87,7 +96,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   (m : TwistingCocycle 𝒜 d P ind) (hM : IsDGRightModule h ℳ dM) (k : ℤ)
 
 variable (h) in
-/-- The class in the cohomology `H(A)` of the entry `m x y` between generators whose indices
+/-- The class in the cohomology $`H(A)` of the entry $`m(x, y)` between generators whose indices
 differ by one, a cycle of degree zero. -/
 noncomputable def indexClassicalClass {x y : P} (hxy : ind x = ind y + 1) : h.Cohomology :=
   Ideal.Quotient.mk h.boundaries.asIdeal
@@ -100,16 +109,16 @@ theorem indexClassicalClass_def {x y : P} (hxy : ind x = ind y + 1) :
   (rfl)
 
 variable (h) in
-/-- The class of an entry of index difference one has degree zero: it lies in `H⁰(A)`. -/
+/-- The class of an entry of index difference one has degree zero: it lies in $`H^0(A)`. -/
 theorem indexClassicalClass_mem_cohomologyGrading_zero {x y : P} (hxy : ind x = ind y + 1) :
     m.indexClassicalClass h hxy ∈ h.cohomologyGrading 0 :=
   h.mem_cohomologyGrading.mpr ⟨_, m.m_mem_zero_of_eq_add_one hxy, rfl⟩
 
-/-- **The entries of the classical complex are the actions of the classes of the entries of the
-twisting cocycle**: under the identifications `shiftedModuleComplexHomologyEquiv` of its terms
-with `H^k(ℳ)`, the entry of the classical complex in coefficient degree `k` between a generator `x`
-of index `q + 1` and a generator `y` of index `q` is `(-1)^k` times the action on `H^k(ℳ)` of
-the class of `m x y` in `H⁰(A)`. -/
+/-- *The entries of the classical complex are the actions of the classes of the entries of the
+twisting cocycle*: under the identifications {name}`shiftedModuleComplexHomologyEquiv` of its terms
+with $`H^k(\mathcal{M})`, the entry of the classical complex in coefficient degree {lean}`k` between
+a generator {lean}`x` of index $`q + 1` and a generator {lean}`y` of index {lean}`q` is $`(-1)^k`
+times the action on $`H^k(\mathcal{M})` of the class of $`m(x, y)` in $`H^0(A)`. -/
 theorem shiftedModuleComplexHomologyEquiv_indexClassicalEntry (q : ℤ)
     (x : {x : P // ind x = q + 1}) (y : {y : P // ind y = q})
     (c : (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).homology (k - (q + 1))) :
@@ -121,11 +130,12 @@ theorem shiftedModuleComplexHomologyEquiv_indexClassicalEntry (q : ℤ)
   rw [indexClassicalEntry_def, shiftedModuleComplexHomologyEquiv_shiftedModuleComplexActHomology,
     congrArg Int.negOnePow (sub_add_cancel k (q + 1)), indexClassicalClass_def]
 
-/-- **The classical differential on cohomology**: under the identifications
-`shiftedModuleComplexHomologyEquiv` of the terms of the classical complex in coefficient degree `k`
-with products of copies of `H^k(ℳ)`, the component at a generator `y` of index `q` of the
-differential of a family `c` indexed by the generators of index `q + 1` is `(-1)^k` times the sum
-of the actions of the classes of the entries `m x y` on the components `c x`. -/
+/-- *The classical differential on cohomology*: under the identifications
+{name}`shiftedModuleComplexHomologyEquiv` of the terms of the classical complex in coefficient
+degree {lean}`k` with products of copies of $`H^k(\mathcal{M})`, the component at a generator
+{lean}`y` of index {lean}`q` of the differential of a family {lean}`c` indexed by the generators of
+index $`q + 1` is $`(-1)^k` times the sum of the actions of the classes of the entries $`m(x, y)` on
+the components $`c(x)`. -/
 theorem shiftedModuleComplexHomologyEquiv_indexClassicalD_π (q : ℤ) (y : {y : P // ind y = q})
     (c : ↑(∏ᶜ fun _ : {x : P // ind x = q + 1} ↦
       (shiftedModuleComplex.{uR, uA, uM, uP} hM (q + 1)).homology (k - (q + 1)))) :
@@ -143,10 +153,10 @@ theorem shiftedModuleComplexHomologyEquiv_indexClassicalD_π (q : ℤ) (y : {y :
   rw [ModuleCat.hom_comp, LinearMap.comp_apply,
     shiftedModuleComplexHomologyEquiv_indexClassicalEntry]
 
-/-! ### The classical complex as a complex of families in `H^k(ℳ)` -/
+/-! ### The classical complex as a complex of families in $`H^k(\mathcal{M})` -/
 
-/-- The entry of index difference one as an endomorphism of `H^k(ℳ)`: `(-1)^k` times the action of
-the class of `m x y` in `H⁰(A)`, which preserves the degree `k`. -/
+/-- The entry of index difference one as an endomorphism of $`H^k(\mathcal{M})`: $`(-1)^k` times the
+action of the class of $`m(x, y)` in $`H^0(A)`, which preserves the degree {lean}`k`. -/
 noncomputable def indexCohomologyEntry {x y : P} (hxy : ind x = ind y + 1) :
     hM.cohomologyGrading k →ₗ[R] hM.cohomologyGrading k :=
   k.negOnePow •
@@ -160,9 +170,9 @@ theorem coe_indexCohomologyEntry_apply {x y : P} (hxy : ind x = ind y + 1)
   rw [indexCohomologyEntry, LinearMap.smul_apply, Submodule.coe_smul_of_tower,
     IsDGRightModule.coe_cohomologyGradingAction_apply]
 
-/-- The differential of the classical complex on families in `H^k(ℳ)`: a family `c` indexed by
-the generators of index `q + 1` goes to the family whose component at a generator `y` of index
-`q` is `∑ₓ indexCohomologyEntry (c x)`. -/
+/-- The differential of the classical complex on families in $`H^k(\mathcal{M})`: a family $`c`
+indexed by the generators of index $`q + 1` goes to the family whose component at a generator $`y`
+of index {lean}`q` is $`\sum_x` {name}`indexCohomologyEntry` $`(c(x))`. -/
 noncomputable def indexCohomologyD (q : ℤ) :
     ({x : P // ind x = q + 1} → hM.cohomologyGrading k) →ₗ[R]
       ({y : P // ind y = q} → hM.cohomologyGrading k) :=
@@ -177,9 +187,9 @@ theorem indexCohomologyD_apply (q : ℤ)
         (by rw [x.property, y.property]) (c x) := by
   simp [indexCohomologyD]
 
-/-- The degree-`q` term of the classical complex is the module of families indexed by the
-generators of index `q` with values in `H^k(ℳ)`, through the identifications
-`shiftedModuleComplexHomologyEquiv` of its factors with `H^k(ℳ)`. -/
+/-- The degree-{lean}`q` term of the classical complex is the module of families indexed by the
+generators of index {lean}`q` with values in $`H^k(\mathcal{M})`, through the identifications
+{name}`shiftedModuleComplexHomologyEquiv` of its factors with $`H^k(\mathcal{M})`. -/
 noncomputable def indexClassicalComplexXIsoPi (q : ℤ) :
     (m.indexClassicalComplex hM k).X q ≅
       ModuleCat.of R ({x : P // ind x = q} → hM.cohomologyGrading k) :=
@@ -187,8 +197,8 @@ noncomputable def indexClassicalComplexXIsoPi (q : ℤ) :
     (LinearEquiv.piCongrRight fun _ ↦
       shiftedModuleComplexHomologySubEquiv.{uR, uA, uM, uP} hM q k).toModuleIso
 
-/-- The component at a generator `x` of the identification `indexClassicalComplexXIsoPi` is the
-identification `shiftedModuleComplexHomologyEquiv` of the factor at `x`. -/
+/-- The component at a generator {lean}`x` of the identification {name}`indexClassicalComplexXIsoPi`
+is the identification {name}`shiftedModuleComplexHomologyEquiv` of the factor at {lean}`x`. -/
 theorem coe_indexClassicalComplexXIsoPi_hom_apply (q : ℤ)
     (c : (m.indexClassicalComplex hM k).X q) (x : {x : P // ind x = q}) :
     ((m.indexClassicalComplexXIsoPi hM k q).hom c x : hM.Cohomology) =
@@ -203,9 +213,9 @@ theorem coe_indexClassicalComplexXIsoPi_hom_apply (q : ℤ)
     (fun z ↦ (shiftedModuleComplexHomologyEquiv.{uR, uA, uM, uP} hM q (k - q) z : hM.Cohomology))
     (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (ModuleCat.piIsoPi_hom_ker_subtype _ x)) _)
 
-/-- **The differential of the classical complex on families in `H^k(ℳ)`**: under the
-identifications `indexClassicalComplexXIsoPi`, the differential of the classical complex is
-`indexCohomologyD`. -/
+/-- *The differential of the classical complex on families in $`H^k(\mathcal{M})`*: under the
+identifications {name}`indexClassicalComplexXIsoPi`, the differential of the classical complex is
+{name}`indexCohomologyD`. -/
 theorem indexClassicalComplexXIsoPi_hom_comp_indexCohomologyD (q : ℤ) :
     (m.indexClassicalComplexXIsoPi hM k (q + 1)).hom ≫ ModuleCat.ofHom (m.indexCohomologyD hM k q) =
       (m.indexClassicalComplex hM k).d (q + 1) q ≫ (m.indexClassicalComplexXIsoPi hM k q).hom := by
@@ -224,7 +234,7 @@ theorem indexClassicalComplexXIsoPi_hom_comp_indexCohomologyD (q : ℤ) :
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [coe_indexClassicalComplexXIsoPi_hom_apply, Iso.inv_hom_id_apply]
 
-/-- **The classical differential on families in `H^k(ℳ)` squares to zero.** -/
+/-- *The classical differential on families in $`H^k(\mathcal{M})` squares to zero.* -/
 theorem indexCohomologyD_comp_indexCohomologyD (q : ℤ) :
     m.indexCohomologyD hM k q ∘ₗ m.indexCohomologyD hM k (q + 1) = 0 := by
   have h₁ := m.indexClassicalComplexXIsoPi_hom_comp_indexCohomologyD hM k (q + 1)
@@ -236,11 +246,11 @@ theorem indexCohomologyD_comp_indexCohomologyD (q : ℤ) :
     simp
   simpa using congrArg ModuleCat.Hom.hom h₃
 
-/-- **The classical complex on the cohomology of the module** in coefficient degree `k`: in degree
-`q`, the families indexed by the generators of index `q` with values in `H^k(ℳ)`, with the
-differential `indexCohomologyD`, the matrix of the actions of `(-1)^k` times the classes of the
-entries `m x y` in `H⁰(A)`. It is isomorphic to the classical complex `indexClassicalComplex`
-(`indexClassicalComplexIso`). -/
+/-- *The classical complex on the cohomology of the module* in coefficient degree {lean}`k`: in
+degree $`q`, the families indexed by the generators of index $`q` with values in
+$`H^k(\mathcal{M})`, with the differential {name}`indexCohomologyD`, the matrix of the actions of
+$`(-1)^k` times the classes of the entries $`m(x, y)` in $`H^0(A)`. It is isomorphic to the
+classical complex {name}`indexClassicalComplex` ({forward}`indexClassicalComplexIso`). -/
 -- The body is exposed so that the terms of the complex are, by definition, the modules of
 -- families, on which consumers compute.
 @[expose]
@@ -261,7 +271,8 @@ theorem indexCohomologyComplex_d (q : ℤ) :
     (m.indexCohomologyComplex hM k).d (q + 1) q = ModuleCat.ofHom (m.indexCohomologyD hM k q) := by
   simp only [indexCohomologyComplex, ChainComplex.of_d]
 
-/-- The differential of `indexCohomologyComplex`, applied to a family, is `indexCohomologyD`. -/
+/-- The differential of {name}`indexCohomologyComplex`, applied to a family, is
+{name}`indexCohomologyD`. -/
 theorem indexCohomologyComplex_d_hom_apply (q : ℤ)
     (c : {x : P // ind x = q + 1} → hM.cohomologyGrading k) :
     ((m.indexCohomologyComplex hM k).d (q + 1) q).hom c = m.indexCohomologyD hM k q c := by
@@ -270,11 +281,11 @@ theorem indexCohomologyComplex_d_hom_apply (q : ℤ)
   -- `indexCohomologyComplex_X`, so `ModuleCat.hom_ofHom` does not rewrite here.
   rfl
 
-/-- **The classical complex is the complex of families in `H^k(ℳ)`**: the classical complex in
-coefficient degree `k`, whose terms are products of cohomology objects of shifted complexes, is
-isomorphic to `indexCohomologyComplex`, whose terms are families indexed by the generators with
-values in `H^k(ℳ)` and whose differential is the matrix of the actions of the classes of the
-entries of index difference one of the twisting cocycle. -/
+/-- *The classical complex is the complex of families in $`H^k(\mathcal{M})`*: the classical complex
+in coefficient degree {lean}`k`, whose terms are products of cohomology objects of shifted
+complexes, is isomorphic to {name}`indexCohomologyComplex`, whose terms are families indexed by the
+generators with values in $`H^k(\mathcal{M})` and whose differential is the matrix of the actions of
+the classes of the entries of index difference one of the twisting cocycle. -/
 noncomputable def indexClassicalComplexIso :
     m.indexClassicalComplex hM k ≅ m.indexCohomologyComplex hM k :=
   HomologicalComplex.Hom.isoOfComponents (m.indexClassicalComplexXIsoPi hM k) <| by
@@ -296,20 +307,20 @@ section Page
 
 variable [DecidableEq P]
 
-/-- **The second page of the index spectral sequence with coefficients in `H(ℳ)`**: the object at
-`(a, b)` of the page `3` of the index spectral sequence (the classical `E₂` page, in Mathlib's
-numbering of pages) is the homology in degree `b + 1` of the complex of families with values in
-`H^{a + 2b + 1}(ℳ)` whose differential is the matrix of the actions of the classes of the entries
-of the twisting cocycle. -/
+/-- *The second page of the index spectral sequence with coefficients in $`H(\mathcal{M})`*: the
+object at $`(a, b)` of the page $`3` of the index spectral sequence (the classical $`E_2` page, in
+Mathlib's numbering of pages) is the homology in degree $`b + 1` of the complex of families with
+values in $`H^{a + 2b + 1}(\mathcal{M})` whose differential is the matrix of the actions of the
+classes of the entries of the twisting cocycle. -/
 noncomputable def indexSpectralSequenceSecondPageXIsoCohomology (a b : ℤ) :
     ((m.indexSpectralSequence dM hM).page 3).X (a, b) ≅
       (m.indexCohomologyComplex hM (a + 2 * b + 1)).homology (b + 1) :=
   m.indexSpectralSequenceSecondPageXIso hM a b ≪≫
     HomologicalComplex.homologyMapIso (m.indexClassicalComplexIso hM (a + 2 * b + 1)) (b + 1)
 
-/-- The second-page isomorphism with coefficients in `H(ℳ)` is the second-page isomorphism
-`indexSpectralSequenceSecondPageXIso` followed by the homology isomorphism of
-`indexClassicalComplexIso`. -/
+/-- The second-page isomorphism with coefficients in $`H(\mathcal{M})` is the second-page
+isomorphism {name}`indexSpectralSequenceSecondPageXIso` followed by the homology isomorphism of
+{name}`indexClassicalComplexIso`. -/
 theorem indexSpectralSequenceSecondPageXIsoCohomology_eq (a b : ℤ) :
     m.indexSpectralSequenceSecondPageXIsoCohomology hM a b =
       m.indexSpectralSequenceSecondPageXIso hM a b ≪≫

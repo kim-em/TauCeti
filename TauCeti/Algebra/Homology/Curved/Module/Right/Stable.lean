@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Frobenius
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
 
+set_option doc.verso true
+
 /-!
 # The graded-split stable category is the curved homotopy category
 
@@ -20,9 +22,9 @@ comparison is an additive linear equivalence, without introducing another homoto
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Frobenius`: the stable ideal and
-  comparison proofs adapt the corresponding componentwise split construction.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Frobenius`: the
+  stable ideal and comparison proofs adapt the corresponding componentwise split construction.
 -/
 
 public section

@@ -7,36 +7,42 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Leibniz rule for matrices over a differential graded algebra
 
-A differential `d` acts on matrices over an algebra `A` entrywise, through `Matrix.map`. For a
-matrix `F` whose entry `F x y` is homogeneous of degree `g y - f x`, the graded Leibniz rule of a
-differential graded algebra gives `d (F G) = (d F) G + τ(F) (d G)`, where the **sign twist**
-`τ(F) x y = (-1) ^ (g y - f x) • F x y` is the grading involution `a ↦ (-1) ^ |a| a` applied
-entrywise. The sign twist is a multiplicative involution, fixes the identity matrix, and commutes
-with the entrywise action of additive maps such as `d`.
+A differential $`d` acts on matrices over an algebra $`A` entrywise, through {name}`Matrix.map`. For
+a matrix $`F` whose entry $`F(x, y)` is homogeneous of degree $`g(y) - f(x)`, the graded Leibniz
+rule of a differential graded algebra gives $`d(F G) = d(F)\, G + \tau(F)\, d(G)`, where the *sign
+twist* $`\tau(F) x y = (-1)^{g y - f x} \cdot F x y` is the grading involution
+$`a \mapsto (-1)^{|a|} a` applied entrywise. The sign twist is a multiplicative involution, fixes
+the identity matrix, and commutes with the entrywise action of additive maps such as $`d`.
 
-This is the graded counterpart of `TauCeti.IsUngradedDGAlgebra.map_mul_matrix`. Matrices with
-entries of degree `g y - f x` are the matrices of twisting and continuation cocycles of
-`TauCeti.Algebra.Homology.DG.Twisted.Continuation`.
+This is the graded counterpart of
+{name (scope := "TauCeti.Algebra.Homology.DG.Ungraded")}`TauCeti.IsUngradedDGAlgebra.map_mul_matrix`.
+Matrices with entries of degree $`g(y) - f(x)` are the matrices of twisting and continuation
+cocycles of {module -checked}`TauCeti.Algebra.Homology.DG.Twisted.Continuation`.
 
 ## Main definitions
 
-* `Matrix.signTwist F f g`: the sign twist `(-1) ^ (g y - f x) • F x y`.
+* {forward}`Matrix.signTwist` of $`F`, $`f` and $`g`: the sign twist
+  $`(-1)^{g y - f x} \cdot F x y`.
 
 ## Main results
 
-* `Matrix.signTwist_mul`, `Matrix.signTwist_one`: the sign twist is multiplicative and fixes the
-  identity matrix.
-* `Matrix.signTwist_apply_mem`: the sign twist keeps each entry in its graded piece.
-* `Matrix.signTwist_signTwist`: the sign twist is an involution.
-* `Matrix.signTwist_zero`, `Matrix.signTwist_add`, `Matrix.signTwist_neg`,
-  `Matrix.signTwist_sub`: the sign twist is additive.
-* `Matrix.map_signTwist`: the sign twist commutes with additive maps applied entrywise.
-* `TauCeti.IsDGAlgebra.map_mul_matrix_of_mem`: `d (F G) = (d F) G + τ(F) (d G)`.
-* `TauCeti.IsDGAlgebra.map_one_matrix_eq_zero`: the differential of the identity matrix vanishes.
+* {forward}`Matrix.signTwist_mul`, {forward}`Matrix.signTwist_one`: the sign twist is multiplicative
+  and fixes the identity matrix.
+* {forward}`Matrix.signTwist_apply_mem`: the sign twist keeps each entry in its graded piece.
+* {forward}`Matrix.signTwist_signTwist`: the sign twist is an involution.
+* {forward}`Matrix.signTwist_zero`, {forward}`Matrix.signTwist_add`,
+  {forward}`Matrix.signTwist_neg`, {forward}`Matrix.signTwist_sub`: the sign twist is additive.
+* {forward}`Matrix.map_signTwist`: the sign twist commutes with additive maps applied entrywise.
+* {forward}`TauCeti.IsDGAlgebra.map_mul_matrix_of_mem`: $`d(F G) = d(F)\, G + \tau(F)\, d(G)`.
+* {forward}`TauCeti.IsDGAlgebra.map_one_matrix_eq_zero`: the differential of the identity matrix
+  vanishes.
 -/
 
 public section
@@ -45,8 +51,8 @@ namespace Matrix
 
 variable {A : Type*} [Ring A] {P Q S : Type*}
 
-/-- The sign twist `(-1) ^ (g y - f x) • F x y` of a matrix whose entry `F x y` has degree
-`g y - f x`: entrywise, it is the grading involution `a ↦ (-1) ^ |a| a`. -/
+/-- The sign twist $`(-1)^{g y - f x} \cdot F x y` of a matrix whose entry $`F(x, y)` has degree
+$`g(y) - f(x)`: entrywise, it is the grading involution $`a \mapsto (-1)^{|a|} a`. -/
 def signTwist (F : Matrix P Q A) (f : P → ℤ) (g : Q → ℤ) : Matrix P Q A :=
   of fun x y ↦ (g y - f x).negOnePow • F x y
 
@@ -55,8 +61,8 @@ theorem signTwist_apply (F : Matrix P Q A) (f : P → ℤ) (g : Q → ℤ) (x : 
     F.signTwist f g x y = (g y - f x).negOnePow • F x y :=
   (rfl)
 
-/-- The sign twist keeps each entry in its graded piece: if `F x y` has degree `g y - f x`, so
-does the entry of `F.signTwist f g`. -/
+/-- The sign twist keeps each entry in its graded piece: if {lean}`F x y` has degree
+{lean}`g y - f x`, so does the entry of {lean}`F.signTwist f g`. -/
 theorem signTwist_apply_mem {σ : Type*} [SetLike σ A] [AddSubgroupClass σ A] {𝒜 : ℤ → σ}
     {F : Matrix P Q A} {f : P → ℤ} {g : Q → ℤ} (hF : ∀ x y, F x y ∈ 𝒜 (g y - f x)) (x : P)
     (y : Q) : F.signTwist f g x y ∈ 𝒜 (g y - f x) := by
@@ -133,8 +139,8 @@ namespace IsDGAlgebra
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule R A}
   [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {P Q S : Type*}
 
-/-- **The graded Leibniz rule for matrices**: for a matrix `F` whose entry `F x y` has degree
-`g y - f x`, `d (F G) = (d F) G + τ(F) (d G)`, where `τ` is the sign twist. -/
+/-- *The graded Leibniz rule for matrices*: for a matrix {lean}`F` whose entry $`F(x, y)` has degree
+$`g(y) - f(x)`, $`d(F G) = d(F)\, G + \tau(F)\, d(G)`, where $`\tau` is the sign twist. -/
 theorem map_mul_matrix_of_mem (h : IsDGAlgebra 𝒜 d) [Fintype Q] {f : P → ℤ} {g : Q → ℤ}
     {F : Matrix P Q A} (hF : ∀ x y, F x y ∈ 𝒜 (g y - f x)) (G : Matrix Q S A) :
     (F * G).map d = F.map d * G + F.signTwist f g * G.map d := by

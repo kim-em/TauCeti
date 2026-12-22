@@ -8,38 +8,44 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.Perfect
 public import TauCeti.Algebra.Homology.HomologicalComplex.Projective.Cycles
 public import TauCeti.CategoryTheory.Triangulated.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Objects of the singularity category are shifted syzygies
 
-Let `C` be an abelian category with enough projectives. Every object of the singularity category
-`D_sg(C) = Dᵇ(C) / Perf(C)` is isomorphic to an object `M` of `C` placed in some degree. Moreover,
-for every `d`, the object `M` can be chosen to be a `d`-th syzygy
-(`CategoryTheory.ObjectProperty.IsSyzygy`); in particular it has no higher extensions
-`Ext^{i+1}(M, Y)` into objects `Y` of injective dimension at most `d`
-(`CategoryTheory.ObjectProperty.IsSyzygy.ext_eq_zero_of_hasInjectiveDimensionLE`).
+Let $`C` be an abelian category with enough projectives. Every object of the singularity category
+$`D_{sg}(C) = D^b(C) / \operatorname{Perf}(C)` is isomorphic to an object $`M` of $`C` placed in
+some degree. Moreover, for every $`d`, the object $`M` can be chosen to be a $`d`-th syzygy
+({name}`CategoryTheory.ObjectProperty.IsSyzygy`); in particular it has no higher extensions
+$`\operatorname{Ext}^{i+1}(M, Y)` into objects $`Y` of injective dimension at most $`d`
+({name (scope := "TauCeti.Algebra.Homology.Ext.Syzygy")}`CategoryTheory.ObjectProperty.IsSyzygy.ext_eq_zero_of_hasInjectiveDimensionLE`).
 
-Represent an object of `Dᵇ(C)` by a bounded above complex `K` of projective objects, exact below
-some degree `a`. For `m` far below `a`, the canonical truncation `K.truncGE m` is quasi-isomorphic
-to `K`. Its terms are projective except in degree `m`, where it is `K.opcycles m`, so it is an
-extension of `K.opcycles m` placed in degree `m` by a bounded complex of projectives, which is
-perfect. Hence `K ≅ (K.opcycles m)[-m]` in the singularity category. Since `K` is exact around
-`m`, `K.opcycles m` is the module of cycles `Zᵐ⁺¹`, which is a `d`-th syzygy along the short exact
-sequences `0 ⟶ Zʲ ⟶ Kʲ ⟶ Zʲ⁺¹ ⟶ 0` with projective middle terms
-(`CochainComplex.isSyzygy_cycles`).
+Represent an object of $`D^b(C)` by a bounded above complex $`K` of projective objects, exact below
+some degree $`a`. For $`m` far below $`a`, the canonical truncation {name}`CochainComplex.truncGE`
+of $`K` at $`m` is quasi-isomorphic to $`K`. Its terms are projective except in degree $`m`, where
+it is {name}`HomologicalComplex.opcycles` of $`K` in degree $`m`, so it is an extension of
+$`\operatorname{opcycles}_m(K)` placed in degree $`m` by a bounded complex of projectives, which
+is perfect. Hence
+$`K \cong (\operatorname{opcycles}_m(K))[-m]` in the singularity category. Since $`K` is exact
+around $`m`, {name}`HomologicalComplex.opcycles` of $`K` in degree $`m` is the module of cycles
+$`Z^{m+1}`, which is a $`d`-th syzygy along the short exact sequences
+$`0 \longrightarrow Z^j \longrightarrow K^j \longrightarrow Z^{j+1} \longrightarrow 0` with
+projective middle terms ({name}`CochainComplex.isSyzygy_cycles`).
 
 The identification of the opcycles with the cycles is
-`HomologicalComplex.isIso_opcyclesToCycles`.
+{name}`HomologicalComplex.isIso_opcyclesToCycles`.
 
 ## Main results
 
-* `TauCeti.SingularityCategory.exists_iso_Q_obj_singleFunctor_obj_isSyzygy`: every object of the
-  singularity category is isomorphic to a `d`-th syzygy placed in some degree.
+* {forward}`TauCeti.SingularityCategory.exists_iso_Q_obj_singleFunctor_obj_isSyzygy`: every object
+  of the singularity category is isomorphic to a $`d`-th syzygy placed in some degree.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Section 4.4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Section 4.4.
 -/
 
 public section
@@ -54,9 +60,10 @@ namespace TauCeti.SingularityCategory
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 open _root_.DerivedCategory in
-/-- **Objects of the singularity category are shifted syzygies**: in an abelian category with
-enough projectives, every object of the singularity category is isomorphic to an object `M` of `C`
-placed in some degree, where `M` can be chosen to be a `d`-th syzygy, for any given `d`. -/
+/-- *Objects of the singularity category are shifted syzygies*: in an abelian category with enough
+projectives, every object of the singularity category is isomorphic to an object $`M` of {lean}`C`
+placed in some degree, where $`M` can be chosen to be a {lean}`d`-th syzygy, for any given
+{lean}`d`. -/
 theorem exists_iso_Q_obj_singleFunctor_obj_isSyzygy [EnoughProjectives C]
     (X : _root_.DerivedCategory.Bounded C) (d : ℕ) :
     ∃ (M : C) (n : ℤ), (isProjective C).IsSyzygy d M ∧

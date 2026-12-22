@@ -10,60 +10,72 @@ public import TauCeti.Algebra.Homology.DG.Twisted.TrivialAction
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.CategoryTheory.Functor.ProZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct limits of continuation systems with coefficients acted on trivially
 
-Let `S` be a continuation system (`TauCeti.ContinuationSystem`) of twisting cocycles over a
-differential graded algebra `A` with an augmentation `ε : A → R`, and let `ℳ` be a differential
-graded right module on which `A` acts through `ε`, `α · a = ε(a) α`. Its classical system
-`S.map ε` (`TauCeti.ContinuationSystem.map`) consists of the free complexes `R ⊗ ⟨P i⟩` of the
-augmented cocycles, with the augmented continuation maps. This file shows that if every class of
-the classical system with coefficients in `R` is killed by some transition map, then some
-transition map out of every index is zero on the cohomology of `S` with coefficients in `ℳ`, in
-every degree (`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_augmentation`).
-So the direct limit vanishes
-(`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_augmentation`). No bound on
-the cohomology of `ℳ` or on the indices of the generators is needed, unlike in the vanishing
-theorems through the index spectral sequence
-(`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot`).
+Let $`S` be a continuation system ({name}`TauCeti.ContinuationSystem`) of twisting cocycles over a
+differential graded algebra $`A` with an augmentation $`\varepsilon : A \to R`, and let
+$`\mathcal{M}` be a differential graded right module on which $`A` acts through $`\varepsilon`,
+$`\alpha \cdot a = \varepsilon(a) \alpha`. Its classical system $`S` mapped along $`\varepsilon`
+({name}`TauCeti.ContinuationSystem.map`) consists of the free complexes
+$`R \otimes \langle P i\rangle` of the augmented cocycles, with the augmented continuation maps.
+This file shows that if every class of the classical system with coefficients in $`R` is killed by
+some transition map, then some transition map out of every index is zero on the cohomology of $`S`
+with coefficients in $`\mathcal{M}`, in every degree
+({forward}`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_augmentation`). So the
+direct limit vanishes
+({forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_augmentation`). No
+bound on the cohomology of $`\mathcal{M}` or on the indices of the generators is needed, unlike in
+the vanishing theorems through the index spectral sequence
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.BoundedBelow")}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot`).
 
-For instance, for the Floer complexes of the ball `D²ⁿ` and the coefficients
-`𝓕 = ⊕_{k ∈ ℤ} ℤ[k]`, on which the loops act through the augmentation, the cohomology of `𝓕` is
-bounded on neither side, so the index spectral sequence, whose second page is zero, does not
-determine the direct limit; the vanishing of the classical `SH_*(D²ⁿ)` does.
+For instance, for the Floer complexes of the ball $`D^{2n}` and the coefficients
+$`\mathcal{F} = \bigoplus_{k \in \mathbb{Z}} \mathbb{Z}[k]`, on which the loops act through the
+augmentation, the cohomology of $`\mathcal{F}` is bounded on neither side, so the index spectral
+sequence, whose second page is zero, does not determine the direct limit; the vanishing of the
+classical $`SH_*(D^{2n})` does.
 
-The proof constructs null-homotopies. A cocycle with scalar entries, over the ground ring `R` with
-its trivial grading and zero differential, has entries `m x y` only for `ind y + 1 = ind x`, and
-its matrix squares to zero (`TauCeti.TwistingCocycle.sum_m_mul_m_of_trivialGrading`); a
-continuation cocycle `ν` has entries only between generators of equal index and intertwines the
-two matrices, `m ν = ν m'` (`TauCeti.ContinuationCocycle.sum_m_mul_ν_of_trivialGrading`). A
-parametrized cocycle from `0` to `Ψ` is a matrix `G` with entries only for `ind y = ind x + 1` and
-`Ψ = m G + G m'`. Such a `G` is built one generator `x` of `P i` at a time, in increasing order of
-the index, each step passing to a later index of the system:
+The proof constructs null-homotopies. A cocycle with scalar entries, over the ground ring $`R` with
+its trivial grading and zero differential, has entries $`m(x, y)` only for
+$`\operatorname{ind}(y) + 1 = \operatorname{ind}(x)`, and its matrix squares to zero
+({name}`TauCeti.TwistingCocycle.sum_m_mul_m_of_trivialGrading`); a continuation cocycle $`\nu` has
+entries only between generators of equal index and intertwines the two matrices, $`m \nu = \nu m'`
+({name}`TauCeti.ContinuationCocycle.sum_m_mul_ν_of_trivialGrading`). A parametrized cocycle from
+$`0` to $`\Psi` is a matrix $`G` with entries only for
+$`\operatorname{ind}(y) = \operatorname{ind}(x) + 1` and $`\Psi = m G + G m'`. Such a $`G` is built
+one generator $`x` of $`P(i)` at a time, in increasing order of the index, each step passing to a
+later index of the system:
 
-* if the rows `G z` are built for the generators `z` of index below that of `x`, the row
-  `c = Ψ x - Σ_z m x z G z` is a cocycle of the classical complex with coefficients in `R`;
-* some transition map `μ` kills its class, so `c μ` is the classical differential of a row `v`;
-* replacing `Ψ` by `Ψ μ` and `G` by `G μ` keeps the rows already built, and `v` is the new row
-  of `x`.
+* if the rows $`G(z)` are built for the generators $`z` of index below that of $`x`, the row
+  $`c = \Psi x - \Sigma_z m x z G z` is a cocycle of the classical complex with coefficients in
+  $`R`;
+* some transition map $`\mu` kills its class, so $`c \mu` is the classical differential of a row
+  $`v`;
+* replacing $`\Psi` by $`\Psi \mu` and $`G` by $`G \mu` keeps the rows already built, and $`v` is
+  the new row of $`x`.
 
-So some continuation cocycle `S.ν (i ≤ k)` of the classical system is joined to zero by a
-parametrized cocycle (`TauCeti.ContinuationSystem.exists_parametrizedCocycle_zero`). Its image in
-`A` through the unit is a parametrized cocycle between matrices acting on `ℳ` as the continuation
-cocycle of `S` and zero do, which is a null-homotopy of the transition map on the twisted complexes
-of `ℳ` (`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfOpSmulEq`).
+So some continuation cocycle {name}`TauCeti.ContinuationSystem.ν` of $`S` at $`i \le k`, in
+the classical system, is joined to zero by a parametrized cocycle
+({forward}`TauCeti.ContinuationSystem.exists_parametrizedCocycle_zero`). Its image in $`A`
+through the unit is a parametrized cocycle between matrices acting on $`\mathcal{M}` as the
+continuation cocycle of $`S` and zero do, which is a null-homotopy of the transition map on
+the twisted complexes of $`\mathcal{M}`
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfOpSmulEq`).
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.exists_parametrizedCocycle_zero`: for a system of cocycles with
-  scalar entries whose classes with coefficients in `R` are all killed by transition maps, every
-  index has a transition cocycle joined to zero by a parametrized cocycle.
-* `TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_augmentation`: with
+* {forward}`TauCeti.ContinuationSystem.exists_parametrizedCocycle_zero`: for a system of cocycles
+  with scalar entries whose classes with coefficients in $`R` are all killed by transition maps,
+  every index has a transition cocycle joined to zero by a parametrized cocycle.
+* {forward}`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_augmentation`: with
   coefficients acted on through an augmentation, some transition map out of every index is zero on
   cohomology when the classical system kills its classes.
-* `TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_augmentation`: the direct limit
-  then vanishes.
+* {forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_augmentation`: the
+  direct limit then vanishes.
 
 ## References
 
@@ -98,8 +110,9 @@ private theorem continuationMap_ring_apply (ν : P → Q → R) (c : P → R) (y
 variable {mP : TwistingCocycle (trivialGrading R R) (0 : R →ₗ[R] R) P ind}
   {mQ : TwistingCocycle (trivialGrading R R) (0 : R →ₗ[R] R) Q indQ}
 
-/-- A matrix `G` with entries only for `indQ y = ind x + 1` satisfies `Ψ = mP G + G mQ` on the
-rows of `T`: a null-homotopy of `Ψ` on these rows. -/
+/-- A matrix {lean}`G` with entries only for $`\operatorname{indQ}(y) = \operatorname{ind}(x) + 1`
+satisfies $`\Psi = \mathit{mP}\, G + G\, \mathit{mQ}` on the rows of {lean}`T`: a null-homotopy of
+{lean}`Ψ` on these rows. -/
 private def IsRowHomotopy (Ψ : ContinuationCocycle mP mQ) (T : Finset P) (G : P → Q → R) : Prop :=
   (∀ x y, indQ y ≠ ind x + 1 → G x y = 0) ∧
     ∀ x ∈ T, ∀ y, Ψ.ν x y = ∑ z, mP.m x z * G z y + ∑ z, G x z * mQ.m z y
@@ -145,10 +158,10 @@ private def IsRowHomotopy.parametrizedCocycle {Ψ : ContinuationCocycle mP mQ} {
       Finset.sum_neg_distrib, hG.2 x (Finset.mem_univ x) y]
     abel
 
-/-- **The defect row of a generator.** If `G` is a null-homotopy of `Ψ` on the rows of every
-generator of index below that of `x`, the defect `Ψ x - Σ_z mP x z G z` of the row of `x` is a
-cocycle of degree `-ind x` of the classical complex of `mQ` with coefficients in the ground
-ring. -/
+/-- *The defect row of a generator.* If {lean}`G` is a null-homotopy of {lean}`Ψ` on the rows of
+every generator of index below that of {lean}`x`, the defect
+$`\Psi(x) - \sum_z \mathit{mP}(x, z)\, G(z)` of the row of {lean}`x` is a cocycle of degree
+{lean}`-ind x` of the classical complex of {lean}`mQ` with coefficients in the ground ring. -/
 private theorem IsRowHomotopy.row_cocycle {Ψ : ContinuationCocycle mP mQ} {T : Finset P}
     {G : P → Q → R} (hG : IsRowHomotopy Ψ T G) {x : P} (hlt : ∀ z, ind z < ind x → z ∈ T) :
     (fun w ↦ Ψ.ν x w - ∑ z, mP.m x z * G z w) ∈
@@ -183,11 +196,12 @@ private theorem IsRowHomotopy.row_cocycle {Ψ : ContinuationCocycle mP mQ} {T : 
   rw [← Ψ.sum_m_mul_ν_of_trivialGrading]
   simp only [hrow, mul_add, Finset.sum_add_distrib, hmm, zero_add, sub_self]
 
-/-- **Extending a null-homotopy by one row.** Let `G` be a null-homotopy of `Ψ` on the rows of
-`T`, and `x ∉ T` a generator of index at least that of every generator of `T`. If the defect row of
-`x`, carried along a continuation cocycle `μ`, is the classical differential `v mS` of a row `v` of
-the right degree, then `G μ`, with the row of `x` replaced by `v`, is a null-homotopy of `Ψ μ` on
-the rows of `insert x T`. -/
+/-- *Extending a null-homotopy by one row.* Let {lean}`G` be a null-homotopy of {lean}`Ψ` on the
+rows of {lean}`T`, and $`x \notin T` a generator of index at least that of every generator of
+{lean}`T`. If the defect row of {lean}`x`, carried along a continuation cocycle {lean}`μ`, is the
+classical differential $`v\, \mathit{mS}` of a row {lean}`v` of the right degree, then $`G \mu`,
+with the row of {lean}`x` replaced by {lean}`v`, is a null-homotopy of $`\Psi \mu` on the rows of
+{lean}`insert x T`. -/
 private theorem IsRowHomotopy.insert [DecidableEq P] {S : Type uP} [Fintype S] {indS : S → ℤ}
     {mS : TwistingCocycle (trivialGrading R R) (0 : R →ₗ[R] R) S indS}
     {Ψ : ContinuationCocycle mP mQ} {T : Finset P} {G : P → Q → R} (hG : IsRowHomotopy Ψ T G)
@@ -247,8 +261,8 @@ private abbrev KillsClasses : Prop :=
     ∃ j, ∃ g : k ⟶ j,
       (S.homologyFunctor (isDGAlgebra_trivialGrading R).isDGRightModule n).map g c = 0
 
-/-- If a transition map kills the class of a cocycle `c` with coefficients in the ground ring, the
-image of `c` under it is the twisted differential of a vector of one degree less. -/
+/-- If a transition map kills the class of a cocycle {lean}`c` with coefficients in the ground ring,
+the image of {lean}`c` under it is the twisted differential of a vector of one degree less. -/
 private theorem exists_twistedDifferential_eq_continuationMap (hcl : S.KillsClasses) {k : ι}
     {n : ℤ} (c : S.P k → R) (hcn : c ∈ twistedTotalGrading (trivialGrading R R) (S.ind k) n)
     (hDc : twistedDifferential (S.m k).m (trivialGrading R R) (0 : R →ₗ[R] R) c = 0) :
@@ -286,11 +300,12 @@ private theorem exists_twistedDifferential_eq_continuationMap (hcl : S.KillsClas
     ContinuationCocycle.continuationHom_f_apply, hxc] at this
   exact this
 
-/-- **Adding a row to a null-homotopy.** Let `Ψ : S.m i → S.m k` be a continuation cocycle joined
-to `S.ν (i ≤ k)`, with a null-homotopy `G` on the rows of `T`, and let `x ∉ T` be a generator such
-that `T` contains every generator of smaller index and none of larger index. Then at a later index
-`k'` there is a continuation cocycle joined to `S.ν (i ≤ k')` with a null-homotopy on the rows of
-`insert x T`. -/
+/-- *Adding a row to a null-homotopy.* Let {lean}`Ψ` from {lean}`S.m i` to {lean}`S.m k` be a
+continuation cocycle joined to {name}`TauCeti.ContinuationSystem.ν` of $`S` at $`i \le k`, with a
+null-homotopy {lean}`G` on the rows of {lean}`T`, and let $`x \notin T` be a generator such that
+{lean}`T` contains every generator of smaller index and none of larger index. Then at a later index
+$`k'` there is a continuation cocycle joined to {name}`TauCeti.ContinuationSystem.ν` of $`S` at
+$`i \le k'` with a null-homotopy on the rows of {lean}`insert x T`. -/
 private theorem exists_isRowHomotopy_insert (hcl : S.KillsClasses) {i k : ι} (hik : i ≤ k)
     (Ψ : ContinuationCocycle (S.m i) (S.m k)) (hΨ : Nonempty (ParametrizedCocycle (S.ν hik) Ψ))
     {T : Finset (S.P i)} {G : S.P i → S.P k → R} (hG : IsRowHomotopy Ψ T G) {x : S.P i}
@@ -311,10 +326,11 @@ private theorem exists_isRowHomotopy_insert (hcl : S.KillsClasses) {i k : ι} (h
   · have hvy := congrFun hv y
     rwa [twistedDifferential_trivialGrading_zero_apply, continuationMap_ring_apply] at hvy
 
-/-- **Null-homotopies on all rows.** If every class of the system with coefficients in the ground
-ring is killed by a transition map, then every index `i` has a later index `k` with a continuation
-cocycle joined to `S.ν (i ≤ k)` and a null-homotopy on all of its rows: add the generators of
-`P i` one at a time, each of minimal index among those not yet added. -/
+/-- *Null-homotopies on all rows.* If every class of the system with coefficients in the ground ring
+is killed by a transition map, then every index {lean}`i` has a later index $`k` with a continuation
+cocycle joined to {name}`TauCeti.ContinuationSystem.ν` of $`S` at $`i \le k` and a null-homotopy on
+all of its rows: add the generators of $`P(i)` one at a time, each of minimal index among those not
+yet added. -/
 private theorem exists_isRowHomotopy_univ (hcl : S.KillsClasses) (i : ι) :
     ∃ k, ∃ hik : i ≤ k, ∃ Ψ : ContinuationCocycle (S.m i) (S.m k), ∃ G : S.P i → S.P k → R,
       Nonempty (ParametrizedCocycle (S.ν hik) Ψ) ∧ IsRowHomotopy Ψ Finset.univ G := by
@@ -334,13 +350,13 @@ private theorem exists_isRowHomotopy_univ (hcl : S.KillsClasses) (i : ι) :
       (by rintro rfl; exact (hw.trans_le (hle z hz)).false)
   exact S.exists_isRowHomotopy_insert hcl hik Ψ hΨ hG hxT hlt hle
 
-/-- **Some transition cocycle of a scalar system is joined to zero.** Let `S` be a continuation
+/-- *Some transition cocycle of a scalar system is joined to zero.* Let {lean}`S` be a continuation
 system of cocycles with scalar entries, over the ground ring with its trivial grading and zero
 differential, such as the classical system of augmented cocycles. If every class of its cohomology
-with coefficients in the ground ring is killed by a transition map, then every index `i` has a
-later index `k` such that `S.ν (i ≤ k)` is joined to the zero continuation cocycle by a
-parametrized cocycle. The continuation map of `S.ν (i ≤ k)` is then null-homotopic with every
-coefficient module. -/
+with coefficients in the ground ring is killed by a transition map, then every index {lean}`i` has a
+later index $`k` such that {name}`TauCeti.ContinuationSystem.ν` of $`S` at $`i \le k` is joined to
+the zero continuation cocycle by a parametrized cocycle. The continuation map of this cocycle is
+then null-homotopic with every coefficient module. -/
 theorem exists_parametrizedCocycle_zero
     (hcl : ∀ (n : ℤ) (k : ι)
       (c : (S.homologyFunctor (isDGAlgebra_trivialGrading R).isDGRightModule n).obj k),
@@ -365,12 +381,14 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   (hM : IsDGRightModule h ℳ dM) {ι : Type w} [Preorder ι]
   (S : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι) (e : DGAlgAugmentation h)
 
-/-- **Some transition map out of every index is zero, with coefficients acted on through an
-augmentation, when the classical system kills its classes.** Let `ε` be an augmentation of `A` and
-`ℳ` a DG right module on which `a` acts by `ε(a)`. If every class of the classical system `S.map ε`
-with coefficients in `R` is killed by a transition map, then every index `i` has a transition map
-`i ⟶ j` which is zero on the cohomology of `S` with coefficients in `ℳ` in every degree. No bound
-on the cohomology of `ℳ` is needed, so this applies to coefficients such as `⊕_{k ∈ ℤ} R[k]`. -/
+/-- *Some transition map out of every index is zero, with coefficients acted on through an
+augmentation, when the classical system kills its classes.* Let $`\varepsilon` be an augmentation of
+{lean}`A` and {lean}`ℳ` a DG right module on which $`a` acts by $`\varepsilon(a)`. If every class of
+the classical system $`S` mapped along $`\varepsilon` with coefficients in {lean}`R` is killed by a
+transition map, then every index {lean}`i` has a transition map $`i \longrightarrow j` which is zero
+on the cohomology of {lean}`S` with coefficients in {lean}`ℳ` in every degree. No bound on the
+cohomology of {lean}`ℳ` is needed, so this applies to coefficients such as
+$`\bigoplus_{k \in \mathbb{Z}} R[k]`. -/
 theorem exists_homologyFunctor_map_eq_zero_of_augmentation
     (hcl : ∀ (n : ℤ) (k : ι)
       (c : ((S.map e).homologyFunctor (isDGAlgebra_trivialGrading R).isDGRightModule n).obj k),
@@ -415,11 +433,11 @@ theorem exists_homologyFunctor_map_eq_zero_of_augmentation
       (.ofEq (by simp)))
   exact (hhom.homologyMap_eq n).trans (HomologicalComplex.homologyMap_zero _ _ _)
 
-/-- **The direct limit vanishes with coefficients acted on through an augmentation when the
-classical system kills its classes.** If every class of the classical system `S.map ε` with
-coefficients in `R` is killed by a transition map, then every colimit of the cohomology of `S` with
-coefficients in a module on which `a` acts by `ε(a)` is zero, in every degree and with no bound on
-the cohomology of the coefficients. -/
+/-- *The direct limit vanishes with coefficients acted on through an augmentation when the classical
+system kills its classes.* If every class of the classical system $`S` mapped along $`\varepsilon`
+with coefficients in {lean}`R` is killed by a transition map, then every colimit of the cohomology
+of {lean}`S` with coefficients in a module on which $`a` acts by $`\varepsilon(a)` is zero, in every
+degree and with no bound on the cohomology of the coefficients. -/
 theorem isZero_of_isColimit_homologyFunctor_of_augmentation
     (hcl : ∀ (n : ℤ) (k : ι)
       (c : ((S.map e).homologyFunctor (isDGAlgebra_trivialGrading R).isDGRightModule n).obj k),

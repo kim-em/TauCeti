@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.Curved.Duplex
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 
+set_option doc.verso true
+
 /-!
 # Direct sums of curved duplexes
 

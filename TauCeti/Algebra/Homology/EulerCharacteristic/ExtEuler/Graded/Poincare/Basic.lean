@@ -9,42 +9,48 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Bigraded.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext Poincaré series
 
-For objects `X` and `Y` of a `k`-linear abelian category with a grading-shift autoequivalence
-`e`, the **bigraded Ext Poincaré series** records every finite dimension `dim_k Extⁿ(X,Y{j})` in
-bidegree `(n,j)`.  It is truncated below a cohomological degree `b`; when `b` is a vanishing
-bound, it records the complete bigraded Ext space.  Its support is diagonal exactly when all
-off-diagonal groups `Extⁿ(X,Y{j})`, `n ≠ j`, vanish.
+For objects $`X` and $`Y` of a $`k`-linear abelian category with a grading-shift autoequivalence
+$`e`, the *bigraded Ext Poincaré series* records every finite dimension
+$`\dim_k \operatorname{Ext}^n(X, Y\{j\})` in bidegree $`(n,j)`. It is truncated below a
+cohomological degree $`b`; when $`b` is a vanishing bound, it records the complete bigraded Ext
+space. Its support is diagonal exactly when all off-diagonal groups
+$`\operatorname{Ext}^n(X, Y\{j\})`, $`n \ne j`, vanish.
 
-For graded modules `M` and `N`, the **diagonal Ext Poincaré polynomial**
-`TauCeti.diagonalExtPoincarePolynomial` is `∑ n < b, finrank_k Extⁿ(M,N{n}) tⁿ`, truncated below
-a cohomological degree `b`. It records only the diagonal bigraded pieces `Ext^{n,n}(M,N)`. The
-coefficients use the `Module.finrank` convention: they are the dimensions `dim_k Extⁿ(M,N{n})`
-when these Ext spaces are finite-dimensional, and an infinite-dimensional Ext group contributes
-`0`. For a family `S` of graded modules, `TauCeti.diagonalExtPoincareMatrix` collects these
-polynomials into a matrix with `(i, j)` entry the polynomial of `(Sᵢ, Sⱼ)`.
+For graded modules $`M` and $`N`, the *diagonal Ext Poincaré polynomial*
+{forward}`TauCeti.diagonalExtPoincarePolynomial` is
+$`\sum_{n < b} \operatorname{finrank}_k \operatorname{Ext}^n(M, N\{n\})\, t^n`, truncated below a
+cohomological degree $`b`. It records only the diagonal bigraded pieces
+$`\operatorname{Ext}^{n,n}(M,N)`. The coefficients use the {name}`Module.finrank` convention: they
+are the dimensions $`\dim_k \operatorname{Ext}^n(M, N\{n\})` when these Ext spaces are
+finite-dimensional, and an infinite-dimensional Ext group contributes $`0`. For a family $`S` of
+graded modules, {forward}`TauCeti.diagonalExtPoincareMatrix` collects these polynomials into a
+matrix with $`(i, j)` entry the polynomial of $`(S_i, S_j)`.
 
 The bigraded series takes the finite-internal-support witness needed to make every coefficient
-finite and every slice finitely supported.  It is independent of `b` past a cohomological
-vanishing bound (`TauCeti.bigradedExtPoincareSeries_eq_of_le`).  The diagonal polynomial and
-matrix are defined for arbitrary graded modules and are likewise independent of a sufficiently
-large `b` (`TauCeti.diagonalExtPoincarePolynomial_eq_of_le` and
-`TauCeti.diagonalExtPoincareMatrix_eq_of_le`).
+finite and every slice finitely supported. It is independent of $`b` past a cohomological vanishing
+bound ({forward}`TauCeti.bigradedExtPoincareSeries_eq_of_le`). The diagonal polynomial and matrix
+are defined for arbitrary graded modules and are likewise independent of a sufficiently large $`b`
+({forward}`TauCeti.diagonalExtPoincarePolynomial_eq_of_le` and
+{forward}`TauCeti.diagonalExtPoincareMatrix_eq_of_le`).
 
 ## Main definitions and results
 
-* `TauCeti.bigradedExtPoincareSeries`: the complete truncated bigraded dimension of Ext, with
-  its defining double sum `TauCeti.bigradedExtPoincareSeries_def`.
-* `TauCeti.bigradedExtPoincareMatrix`: the full bigraded Ext Poincaré matrix of a family.
-* `TauCeti.isDiagonal_bigradedExtPoincareSeries_iff`: diagonal support is equivalent to
+* {forward}`TauCeti.bigradedExtPoincareSeries`: the complete truncated bigraded dimension of Ext,
+  with its defining double sum {forward}`TauCeti.bigradedExtPoincareSeries_def`.
+* {forward}`TauCeti.bigradedExtPoincareMatrix`: the full bigraded Ext Poincaré matrix of a family.
+* {forward}`TauCeti.isDiagonal_bigradedExtPoincareSeries_iff`: diagonal support is equivalent to
   off-diagonal Ext-vanishing when the truncation is a vanishing bound.
-* `TauCeti.invert_gradedExtEuler_eq_euler_bigradedExtPoincareSeries`: the q-Euler characteristic
-  is the Euler characteristic of the bigraded series, up to `q ↦ q⁻¹`.
-* `TauCeti.diagonalExtPoincarePolynomial` and `TauCeti.diagonalExtPoincareMatrix`: the
-  one-variable diagonal series and its matrix for a family of modules.
+* {forward}`TauCeti.invert_gradedExtEuler_eq_euler_bigradedExtPoincareSeries`: the q-Euler
+  characteristic is the Euler characteristic of the bigraded series, up to $`q \mapsto q^{-1}`.
+* {forward}`TauCeti.diagonalExtPoincarePolynomial` and {forward}`TauCeti.diagonalExtPoincareMatrix`:
+  the one-variable diagonal series and its matrix for a family of modules.
 
 ## References
 
@@ -66,10 +72,11 @@ variable {C : Type u} [Category.{v'} C] [Abelian C]
   {k : Type t} [Field k] [Linear k C] [HasExt.{w} C] {e : C ≌ C} {X Y : C} {I : Type*}
 
 variable (k e) in
-/-- The **bigraded Ext Poincaré series** of two objects, truncated below cohomological
-degree `b`.  Its coefficient in bidegree `(n,j)` is `dim_k Extⁿ(X,Y{j})` for `n < b` and zero
-otherwise, where `{j}` is the `j`-fold power of the grading-shift autoequivalence `e`.  The
-finite internal support hypothesis makes every cohomological slice a genuine finite sum. -/
+/-- The *bigraded Ext Poincaré series* of two objects, truncated below cohomological degree
+{lean}`b`. Its coefficient in bidegree $`(n,j)` is $`\dim_k \operatorname{Ext}^n(X, Y\{j\})` for
+$`n < b` and zero otherwise, where $`\{j\}` is the $`j`-fold power of the grading-shift
+autoequivalence {lean}`e`. The finite internal support hypothesis makes every cohomological slice a
+genuine finite sum. -/
 noncomputable def bigradedExtPoincareSeries (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (b : ℕ) : Bigraded.Series :=
   ∑ n ∈ Finset.range b,
@@ -78,7 +85,8 @@ noncomputable def bigradedExtPoincareSeries (h : IsGradedExtInternallyFinite.{w}
 
 variable (k e) in
 /-- The bigraded Ext Poincaré series is the truncated double sum of the monomials
-`dim_k Extⁿ(X,Y{j}) · (n,j)` over the finite internal support of each cohomological degree. -/
+$`\dim_k \operatorname{Ext}^n(X, Y\{j\}) \cdot (n, j)` over the finite internal support of each
+cohomological degree. -/
 theorem bigradedExtPoincareSeries_def (h : IsGradedExtInternallyFinite.{w} k e X Y) (b : ℕ) :
     bigradedExtPoincareSeries.{w} k e h b =
       ∑ n ∈ Finset.range b,
@@ -87,8 +95,8 @@ theorem bigradedExtPoincareSeries_def (h : IsGradedExtInternallyFinite.{w} k e X
   rw [bigradedExtPoincareSeries]
 
 variable (k e) in
-/-- The coefficient of the bigraded Ext Poincaré series in bidegree `(n,j)` is
-`dim_k Extⁿ(X,Y{j})` below the truncation degree and zero from it on. -/
+/-- The coefficient of the bigraded Ext Poincaré series in bidegree $`(n,j)` is
+$`\dim_k \operatorname{Ext}^n(X, Y\{j\})` below the truncation degree and zero from it on. -/
 @[simp]
 theorem coeff_bigradedExtPoincareSeries (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (b n : ℕ) (j : ℤ) :
@@ -162,10 +170,10 @@ theorem isDiagonal_bigradedExtPoincareSeries_iff (h : IsGradedExtInternallyFinit
           rw [coeff_bigradedExtPoincareSeries_negSucc]
 
 variable (k e) in
-/-- **The q-Euler characteristic is the Euler characteristic of the bigraded Ext Poincaré
-series.** Applying `LaurentPolynomial.invert` to `χ_q(X,Y)` gives the Alexander-graded Euler
-characteristic `∑ (-1)ⁿ dim_k Extⁿ(X,Y{j}) T^j` of the bigraded Ext Poincaré series, truncated at
-any cohomological vanishing bound. -/
+/-- *The q-Euler characteristic is the Euler characteristic of the bigraded Ext Poincaré series.*
+Applying {name}`LaurentPolynomial.invert` to $`\chi_q(X,Y)` gives the Alexander-graded Euler
+characteristic $`\sum (-1)^n \dim_k \operatorname{Ext}^n(X, Y\{j\})\, T^j` of the bigraded Ext
+Poincaré series, truncated at any cohomological vanishing bound. -/
 theorem invert_gradedExtEuler_eq_euler_bigradedExtPoincareSeries
     (h : IsGradedEulerAdmissible.{w} k e X Y) {b : ℕ} (hb : IsGradedExtBoundedBy.{w} e X Y b) :
     LaurentPolynomial.invert (gradedExtEuler k e h) =
@@ -182,9 +190,9 @@ theorem invert_gradedExtEuler_eq_euler_bigradedExtPoincareSeries
   split_ifs with hn <;> simp [hn, mul_comm]
 
 variable (S : I → C) in
-/-- The **full bigraded Ext Poincaré matrix** of a family, truncated below a common
-cohomological degree `b`. Its `(i,j)` entry records all dimensions
-`dim_k Ext^n(S_i,S_j{p})`, not only the diagonal terms `n = p`. -/
+/-- The *full bigraded Ext Poincaré matrix* of a family, truncated below a common
+cohomological degree {lean}`b`. Its $`(i,j)` entry records all dimensions
+$`\dim_k \operatorname{Ext}^n(S_i, S_j\{p\})`, not only the diagonal terms $`n = p`. -/
 noncomputable def bigradedExtPoincareMatrix
     (h : ∀ i j, IsGradedExtInternallyFinite.{w} k e (S i) (S j))
     (b : ℕ) : Matrix I I Bigraded.Series :=
@@ -214,18 +222,20 @@ variable {k : Type uk} [Field k] {A : Type uA} [Ring A] [Algebra k A]
   {I : Type*}
 
 variable (k) in
-/-- The **diagonal Ext Poincaré polynomial** `∑ n < b, finrank_k Extⁿ(M,N{n}) tⁿ` of two graded
-modules, truncated below the cohomological degree `b`. Its coefficients are `Module.finrank`, so
-they are the dimensions `dim_k Extⁿ(M,N{n})` when these are finite-dimensional and `0` otherwise.
-It records only the diagonal bigraded pieces `Ext^{n,n}(M,N)`; when `M` has a linear resolution
-and `N` is concentrated in degree zero, these are the only nonzero pieces. -/
+/-- The *diagonal Ext Poincaré polynomial*
+$`\sum_{n < b} \operatorname{finrank}_k \operatorname{Ext}^n(M, N\{n\})\, t^n` of two graded
+modules, truncated below the cohomological degree {lean}`b`. Its coefficients are
+{name}`Module.finrank`, so they are the dimensions $`\dim_k \operatorname{Ext}^n(M, N\{n\})` when
+these are finite-dimensional and $`0` otherwise. It records only the diagonal bigraded pieces
+$`\operatorname{Ext}^{n,n}(M,N)`; when {lean}`M` has a linear resolution and {lean}`N` is
+concentrated in degree zero, these are the only nonzero pieces. -/
 noncomputable def diagonalExtPoincarePolynomial (M N : GradedModuleCat.{v} 𝒜) (b : ℕ) :
     Polynomial ℤ :=
   ∑ n ∈ Finset.range b, Polynomial.monomial n (Module.finrank k (Ext.{w} M (N.shiftObj n) n) : ℤ)
 
 variable (k) in
 /-- The diagonal Ext Poincaré polynomial is the truncated sum of the monomials
-`finrank_k Extⁿ(M,N{n}) tⁿ`. -/
+$`\operatorname{finrank}_k \operatorname{Ext}^n(M, N\{n\})\, t^n`. -/
 theorem diagonalExtPoincarePolynomial_def (M N : GradedModuleCat.{v} 𝒜) (b : ℕ) :
     diagonalExtPoincarePolynomial.{w} k M N b =
       ∑ n ∈ Finset.range b,
@@ -233,9 +243,9 @@ theorem diagonalExtPoincarePolynomial_def (M N : GradedModuleCat.{v} 𝒜) (b : 
   rw [diagonalExtPoincarePolynomial]
 
 variable (k) in
-/-- The coefficient of `tⁿ` in the diagonal Ext Poincaré polynomial is `finrank_k Extⁿ(M,N{n})`
-(the dimension when this Ext space is finite-dimensional, `0` otherwise) below the truncation
-degree, and zero from it on. -/
+/-- The coefficient of $`t^n` in the diagonal Ext Poincaré polynomial is
+$`\operatorname{finrank}_k \operatorname{Ext}^n(M, N\{n\})` (the dimension when this Ext space is
+finite-dimensional, $`0` otherwise) below the truncation degree, and zero from it on. -/
 @[simp]
 theorem coeff_diagonalExtPoincarePolynomial (M N : GradedModuleCat.{v} 𝒜) (b n : ℕ) :
     (diagonalExtPoincarePolynomial.{w} k M N b).coeff n =
@@ -256,10 +266,11 @@ theorem diagonalExtPoincarePolynomial_eq_of_le {b b' : ℕ}
   simp [Module.finrank_zero_of_subsingleton]
 
 variable (k) in
-/-- The **diagonal Ext Poincaré matrix** of a family `S` of graded modules, truncated below the
-cohomological degree `b`: its `(i, j)` entry is the diagonal Ext Poincaré polynomial
-`∑ n < b, finrank_k Extⁿ(Sᵢ, Sⱼ{n}) tⁿ`, whose coefficients are Ext dimensions when these are
-finite-dimensional (`Module.finrank` convention). -/
+/-- The *diagonal Ext Poincaré matrix* of a family {lean}`S` of graded modules, truncated below the
+cohomological degree {lean}`b`: its $`(i, j)` entry is the diagonal Ext Poincaré polynomial
+$`\sum_{n < b} \operatorname{finrank}_k \operatorname{Ext}^n(S_i, S_j\{n\})\, t^n`, whose
+coefficients are Ext dimensions when these are finite-dimensional ({name}`Module.finrank`
+convention). -/
 noncomputable def diagonalExtPoincareMatrix (S : I → GradedModuleCat.{v} 𝒜) (b : ℕ) :
     Matrix I I (Polynomial ℤ) :=
   Matrix.of fun i j ↦ diagonalExtPoincarePolynomial.{w} k (S i) (S j) b

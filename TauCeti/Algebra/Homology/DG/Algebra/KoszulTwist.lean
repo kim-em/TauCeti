@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule of a differential graded algebra through the Koszul twist
 
-For an internally `ℤ`-graded differential graded algebra `A`, the Koszul twist
-`σ : a ↦ (-1) ^ |a| a` of `TauCeti.InternalGrading.koszulTwist` turns the graded Leibniz rule,
-which constrains only a homogeneous left factor, into an identity for arbitrary elements,
+For an internally $`\mathbb{Z}`-graded differential graded algebra $`A`, the Koszul twist
+$`\sigma : a \mapsto (-1)^{|a|} a` of {name}`TauCeti.InternalGrading.koszulTwist` turns the graded
+Leibniz rule, which constrains only a homogeneous left factor, into an identity for arbitrary
+elements,
 
-`d (a * b) = d a * b + σ a * d b`.
+$`d(a \cdot b) = d(a) \cdot b + \sigma(a) \cdot d(b)`.
 
-This is the sign rule for the tensor factors of the enveloping algebra `A ⊗ Aᵐᵒᵖ` of a
+This is the sign rule for the tensor factors of the enveloping algebra $`A \otimes A^{mop}` of a
 differential graded algebra, where the elements are sums of pure tensors of inhomogeneous
 elements.
 
 ## Main results
 
-* `TauCeti.IsNonUnitalDGAlgebra.leibniz_koszulTwist`: the Leibniz rule for an arbitrary left
-  factor.
-* `TauCeti.IsNonUnitalDGAlgebra.koszulTwist_map`: the differential commutes with the Koszul twist
-  of parameter `n` up to the sign `(-1) ^ n`.
-* `TauCeti.IsNonUnitalDGAlgebra.koszulTwist_one_map`: the differential anticommutes with the
-  Koszul twist.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.leibniz_koszulTwist`: the Leibniz rule for an arbitrary
+  left factor.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.koszulTwist_map`: the differential commutes with the Koszul
+  twist of parameter $`n` up to the sign $`(-1)^n`.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.koszulTwist_one_map`: the differential anticommutes with
+  the Koszul twist.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the sign
-  convention `d (a * b) = d a * b + (-1) ^ |a| * (a * d b)`.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the sign
+  convention $`d(a b) = d(a) b + (-1)^{|a|} a \, d(b)`.
 -/
 
 public section
@@ -47,29 +51,29 @@ variable {R A : Type*} [CommRing R] [NonUnitalRing A] [Module R A]
 namespace IsNonUnitalDGAlgebra
 
 /-- The differential of a nonunital DG algebra is homogeneous of degree one for the internal
-grading of `𝒜`. -/
+grading of {lean}`𝒜`. -/
 theorem isHomogeneous (h : IsNonUnitalDGAlgebra 𝒜 d) :
     LinearMap.IsHomogeneous d (InternalGrading.ofDecomposition 𝒜).piece
       (InternalGrading.ofDecomposition 𝒜).piece 1 := by
   rw [InternalGrading.ofDecomposition_piece]
   exact LinearMap.isHomogeneous_def.mpr fun _ _ ha ↦ h.map_mem ha
 
-/-- **The differential commutes with the Koszul twist** `a ↦ (-1) ^ (n |a|) a` up to the sign
-`(-1) ^ n`, since it has degree one. -/
+/-- *The differential commutes with the Koszul twist* $`a \mapsto (-1)^{n |a|} a` up to the sign
+$`(-1)^n`, since it has degree one. -/
 theorem koszulTwist_map (h : IsNonUnitalDGAlgebra 𝒜 d) (n : ℤ) (a : A) :
     (InternalGrading.ofDecomposition 𝒜).koszulTwist n (d a) =
       n.negOnePow • d ((InternalGrading.ofDecomposition 𝒜).koszulTwist n a) := by
   rw [h.isHomogeneous.koszulTwist_apply n a, mul_one, Units.smul_def, Int.cast_smul_eq_zsmul]
 
-/-- **The differential anticommutes with the Koszul twist** `a ↦ (-1) ^ |a| a`, since it has odd
-degree. -/
+/-- *The differential anticommutes with the Koszul twist* $`a \mapsto (-1)^{|a|} a`, since it has
+odd degree. -/
 theorem koszulTwist_one_map (h : IsNonUnitalDGAlgebra 𝒜 d) (a : A) :
     (InternalGrading.ofDecomposition 𝒜).koszulTwist 1 (d a) =
       -d ((InternalGrading.ofDecomposition 𝒜).koszulTwist 1 a) := by
   rw [h.koszulTwist_map 1 a, Int.negOnePow_one, Units.neg_smul, one_smul]
 
-/-- **The Leibniz rule for an arbitrary left factor**: the sign `(-1) ^ |a|` of the graded Leibniz
-rule is the Koszul twist `a ↦ (-1) ^ |a| a` of the left factor. -/
+/-- *The Leibniz rule for an arbitrary left factor*: the sign $`(-1)^{|a|}` of the graded Leibniz
+rule is the Koszul twist $`a \mapsto (-1)^{|a|} a` of the left factor. -/
 theorem leibniz_koszulTwist (h : IsNonUnitalDGAlgebra 𝒜 d) (a b : A) :
     d (a * b) = d a * b + (InternalGrading.ofDecomposition 𝒜).koszulTwist 1 a * d b := by
   induction a using DirectSum.Decomposition.inductionOn 𝒜 with

@@ -7,50 +7,61 @@ module
 
 public import TauCeti.Algebra.Homology.DerivedCategory.TStructure
 public import TauCeti.CategoryTheory.Triangulated.TStructure.Homology.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heart of the canonical t-structure on the derived category
 
-Let `C` be an abelian category. For the canonical t-structure `DerivedCategory.TStructure.t` on
-the derived category `D(C)`, the heart consists of the objects with cohomology concentrated in
-degree `0`, and the functor `singleFunctor C 0 : C ⥤ D(C)` identifies `C` with it
-([BBD][bbd-1982], 1.3.6, Exemple). Under this identification, the `t`-cohomology functors
-`H^n_t : D(C) ⥤ heart` of the canonical t-structure (`TStructure.homologyZero` and its shifts)
-become the usual cohomology functors `homologyFunctor C n : D(C) ⥤ C`.
+Let $`C` be an abelian category. For the canonical t-structure {name}`DerivedCategory.TStructure.t`
+on the derived category $`D(C)`, the heart consists of the objects with cohomology concentrated in
+degree $`0`, and the functor $`\operatorname{singleFunctor}(C, 0) \colon C \to D(C)` identifies $`C`
+with it ({cite "bbd-1982"}[BBD], 1.3.6, Exemple). Under this identification, the $`t`-cohomology
+functors $`H^n_t \colon D(C) \to \operatorname{heart}` of the canonical t-structure
+({name (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero` and
+its shifts) become the usual cohomology functors {name}`DerivedCategory.homologyFunctor` at $`C` and
+degree $`n`, a functor $`D(C) \to C`.
 
 This is the comparison which lets results about the cohomology functors of an abstract
 t-structure (long exact sequences, detection of bounds) specialise to ordinary cohomology of
 complexes.
 
-Through `DerivedCategory.instHeartT`, the results proved for an arbitrary heart `H` of a
-t-structure apply to `C` itself. For instance, `TStructure.shortExact_iff_exists_distTriang` says
-that a short complex `A ⟶ B ⟶ D` of `C` is short exact exactly when the two maps, after applying
-`singleFunctor C 0`, extend to a distinguished triangle of `D(C)`.
+Through {forward}`DerivedCategory.instHeartT`, the results proved for an arbitrary heart $`H` of a
+t-structure apply to $`C` itself. For instance,
+{name (full := CategoryTheory.Triangulated.TStructure.shortExact_iff_exists_distTriang)}`TStructure.shortExact_iff_exists_distTriang`
+says that a short complex $`A \longrightarrow B \longrightarrow D` of $`C` is short exact exactly
+when the two maps, after applying $`\operatorname{singleFunctor}(C, 0)`, extend to a distinguished
+triangle of $`D(C)`.
 
-The heart class `TStructure.Heart`, the canonical t-structure `DerivedCategory.TStructure.t` and
-the description of the objects of `D(C)` that are both `≥ 0` and `≤ 0`
-(`DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE`), on which `instHeartT` rests, are
-Joël Riou's, in Mathlib.
+The heart class {name (full := CategoryTheory.Triangulated.TStructure.Heart)}`TStructure.Heart`, the
+canonical t-structure {name}`DerivedCategory.TStructure.t` and the description of the objects of
+$`D(C)` that are both $`\ge 0` and $`\le 0`
+({name}`DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE`), on which
+{forward (full := DerivedCategory.instHeartT)}`instHeartT` rests, are Joël Riou's, in Mathlib.
 
 ## Main definitions and results
 
-* `DerivedCategory.truncGETruncLTIsoHomologyFunctorCompSingleFunctor`: the composite
-  truncation `τ_{≥q} τ_{<q+1}` is `Hᵠ` placed in degree `q`, as a natural isomorphism bundling
-  `DerivedCategory.truncGETruncLTIsoSingleFunctor`.
-* `DerivedCategory.instHeartT`: `C` is a heart of the canonical t-structure, with
-  inclusion `singleFunctor C 0`.
-* `DerivedCategory.heartEquivalence`: the equivalence `C ≌ t.heart.FullSubcategory`,
-  whose inverse is `H⁰` restricted to the heart.
-* `DerivedCategory.homologyFunctorZeroCompHeartEquivalenceFunctorIso`: `H⁰ X`, placed in
-  the heart, is the zeroth `t`-cohomology `t.homologyZero.obj X`, naturally in `X`.
-* `DerivedCategory.homologyFunctorCompHeartEquivalenceFunctorIso` and
-  `DerivedCategory.homologyZeroShiftCompHeartEquivalenceInverseIso`: the same in every
-  degree `n`, comparing `homologyFunctor C n` with the heart-valued cohomology
-  `t.homologyZero.shift n`.
+* {forward}`DerivedCategory.truncGETruncLTIsoHomologyFunctorCompSingleFunctor`: the composite
+  truncation $`\tau_{\ge q} \tau_{<q+1}` is $`H^q` placed in degree $`q`, as a natural isomorphism
+  bundling {name}`DerivedCategory.truncGETruncLTIsoSingleFunctor`.
+* {forward}`DerivedCategory.instHeartT`: $`C` is a heart of the canonical t-structure, with
+  inclusion $`\operatorname{singleFunctor}(C, 0)`.
+* {forward}`DerivedCategory.heartEquivalence`: the equivalence
+  $`C \simeq \operatorname{FullSubcategory}(\operatorname{heart}(t))`, whose inverse is $`H^0`
+  restricted to the heart.
+* {forward}`DerivedCategory.homologyFunctorZeroCompHeartEquivalenceFunctorIso`: $`H^0 X`, placed in
+  the heart, is the zeroth $`t`-cohomology $`t`'s
+  {name}`CategoryTheory.Triangulated.TStructure.homologyZero` applied (obj) to $`X`, naturally in
+  $`X`.
+* {forward}`DerivedCategory.homologyFunctorCompHeartEquivalenceFunctorIso` and
+  {forward}`DerivedCategory.homologyZeroShiftCompHeartEquivalenceInverseIso`: the same in every
+  degree $`n`, comparing $`\operatorname{homologyFunctor}(C, n)` with the heart-valued cohomology
+  $`t`'s {name}`CategoryTheory.Triangulated.TStructure.homologyZero` shifted by $`n`.
 
 ## References
 
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982], 1.3.6
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_], 1.3.6
 -/
 
 public section
@@ -65,8 +76,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 open DerivedCategory.TStructure
 
-/-- The composite truncation `τ_{≥q} τ_{<q+1}` is the cohomology `Hᵠ` placed in degree `q`,
-naturally: the components are `truncGETruncLTIsoSingleFunctor`. -/
+/-- The composite truncation $`\tau_{\ge q} \tau_{<q+1}` is the cohomology $`H^q` placed in degree
+{lean}`q`, naturally: the components are {name}`truncGETruncLTIsoSingleFunctor`. -/
 noncomputable def truncGETruncLTIsoHomologyFunctorCompSingleFunctor (q : ℤ) :
     t.truncLT (q + 1) ⋙ t.truncGE q ≅ homologyFunctor C q ⋙ singleFunctor C q :=
   NatIso.ofComponents (fun X ↦ truncGETruncLTIsoSingleFunctor X q)
@@ -84,8 +95,8 @@ lemma truncGETruncLTIsoHomologyFunctorCompSingleFunctor_inv_app (q : ℤ) (X : D
       (truncGETruncLTIsoSingleFunctor X q).inv :=
   (rfl)
 
-/-- The abelian category `C` is a heart of the canonical t-structure on `D(C)`, with inclusion
-`singleFunctor C 0` ([BBD][bbd-1982], 1.3.6, Exemple). -/
+/-- The abelian category {lean}`C` is a heart of the canonical t-structure on $`D(C)`, with
+inclusion {lean}`singleFunctor C 0` ({cite "bbd-1982"}[BBD], 1.3.6, Exemple). -/
 noncomputable instance instHeartT : (t : TStructure (DerivedCategory C)).Heart C where
   ι := singleFunctor C 0
   essImage_eq_heart := by
@@ -101,25 +112,25 @@ noncomputable instance instHeartT : (t : TStructure (DerivedCategory C)).Heart C
 @[simp]
 lemma ιHeart_eq_singleFunctor : t.ιHeart (H := C) = singleFunctor C 0 := rfl
 
-/-- An object of `C` placed in degree `0` lies in the heart of the canonical t-structure. This is
-`TStructure.ιHeart_obj_mem` for `instHeartT`, stated with `singleFunctor C 0` so that `simp` can
-use it. -/
+/-- An object of {lean}`C` placed in degree $`0` lies in the heart of the canonical t-structure.
+This is {name}`TStructure.ιHeart_obj_mem` for {name}`instHeartT`, stated with
+{lean}`singleFunctor C 0` so that {tactic}`simp` can use it. -/
 @[simp]
 lemma singleFunctor_obj_mem_heart (A : C) : t.heart ((singleFunctor C 0).obj A) :=
   t.ιHeart_obj_mem (H := C) A
 
-/-- The essential image of `singleFunctor C 0` is the heart of the canonical t-structure. This is
-`TStructure.essImage_ιHeart` for `instHeartT`, stated with `singleFunctor C 0` so that `simp` can
-use it after `ιHeart_eq_singleFunctor`. -/
+/-- The essential image of {lean}`singleFunctor C 0` is the heart of the canonical t-structure. This
+is {name}`TStructure.essImage_ιHeart` for {name}`instHeartT`, stated with {lean}`singleFunctor C 0`
+so that {tactic}`simp` can use it after {name}`ιHeart_eq_singleFunctor`. -/
 @[simp]
 lemma essImage_singleFunctor_zero : (singleFunctor C 0).essImage = t.heart :=
   t.essImage_ιHeart C
 
-/-- The heart of the canonical t-structure on `D(C)` is equivalent to `C`
-([BBD][bbd-1982], 1.3.6, Exemple). The functor places an object in degree `0` and the inverse
-takes `H⁰` of an object of the heart. The unit is the inverse of
-`singleFunctorCompHomologyFunctorIso C 0`, and the counit maps `H⁰(Y)` placed in degree `0` to an
-object `Y` of the heart by the inverse of `isoSingleFunctorHomology`. -/
+/-- The heart of the canonical t-structure on $`D(C)` is equivalent to {lean}`C`
+({cite "bbd-1982"}[BBD], 1.3.6, Exemple). The functor places an object in degree $`0` and the
+inverse takes $`H^0` of an object of the heart. The unit is the inverse of
+{lean}`singleFunctorCompHomologyFunctorIso C 0`, and the counit maps $`H^0(Y)` placed in degree $`0`
+to an object $`Y` of the heart by the inverse of {name}`isoSingleFunctorHomology`. -/
 @[expose, simps! functor inverse counitIso_hom_app_hom counitIso_inv_app_hom]
 noncomputable def heartEquivalence :
     C ≌ (t : TStructure (DerivedCategory C)).heart.FullSubcategory where
@@ -161,15 +172,15 @@ lemma heartEquivalence_unitIso_inv_app (A : C) :
     heartEquivalence.unitIso.inv.app A = (singleFunctorCompHomologyFunctorIso C 0).hom.app A :=
   (rfl)
 
-/-- The functor of `heartEquivalence` is additive; its inverse then is too, by
-`Equivalence.inverse_additive`. -/
+/-- The functor of {name}`heartEquivalence` is additive; its inverse then is too, by
+{name}`Equivalence.inverse_additive`. -/
 instance : (heartEquivalence (C := C)).functor.Additive :=
   inferInstanceAs (t.heart.lift (singleFunctor C 0) singleFunctor_obj_mem_heart).Additive
 
-/-- The cohomology `H⁰ X`, placed in the heart, is the zeroth `t`-cohomology of `X` for the
-canonical t-structure, naturally in `X`. Its underlying components are given by
-`homologyFunctorZeroCompHeartEquivalenceFunctorIso_hom_app_hom` and
-`homologyFunctorZeroCompHeartEquivalenceFunctorIso_inv_app_hom`. -/
+/-- The cohomology $`H^0 X`, placed in the heart, is the zeroth {name}`t`-cohomology of $`X` for the
+canonical t-structure, naturally in $`X`. Its underlying components are given by
+{forward}`homologyFunctorZeroCompHeartEquivalenceFunctorIso_hom_app_hom` and
+{forward}`homologyFunctorZeroCompHeartEquivalenceFunctorIso_inv_app_hom`. -/
 noncomputable def homologyFunctorZeroCompHeartEquivalenceFunctorIso :
     homologyFunctor C 0 ⋙ (heartEquivalence (C := C)).functor ≅ t.homologyZero :=
   let e :
@@ -209,8 +220,8 @@ lemma homologyFunctorZeroCompHeartEquivalenceFunctorIso_inv_app_hom (X : Derived
   rw [← truncGETruncLTIsoHomologyFunctorCompSingleFunctor_hom_app, ← Category.assoc]
   rfl
 
-/-- For the canonical t-structure, the heart-valued `t`-cohomology in degree `n` corresponds to
-the cohomology functor `homologyFunctor C n` under `heartEquivalence`. -/
+/-- For the canonical t-structure, the heart-valued {name}`t`-cohomology in degree {lean}`n`
+corresponds to the cohomology functor {lean}`homologyFunctor C n` under {name}`heartEquivalence`. -/
 noncomputable def homologyFunctorCompHeartEquivalenceFunctorIso (n : ℤ) :
     homologyFunctor C n ⋙ (heartEquivalence (C := C)).functor ≅ t.homologyZero.shift n :=
   Functor.isoWhiskerRight ((homologyFunctor C 0).isoShift n).symm _ ≪≫
@@ -234,8 +245,8 @@ lemma homologyFunctorCompHeartEquivalenceFunctorIso_inv_app (n : ℤ) (X : Deriv
           heartEquivalence.functor.map (((homologyFunctor C 0).isoShift n).hom.app X) := by
   simp [homologyFunctorCompHeartEquivalenceFunctorIso]
 
-/-- For the canonical t-structure, `H⁰` of the `t`-cohomology object in degree `n` is the
-cohomology in degree `n`. -/
+/-- For the canonical t-structure, $`H^0` of the {name}`t`-cohomology object in degree {lean}`n` is
+the cohomology in degree {lean}`n`. -/
 noncomputable def homologyZeroShiftCompHeartEquivalenceInverseIso (n : ℤ) :
     t.homologyZero.shift n ⋙ (heartEquivalence (C := C)).inverse ≅ homologyFunctor C n :=
   Iso.compInverseIso (homologyFunctorCompHeartEquivalenceFunctorIso n).symm

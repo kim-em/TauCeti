@@ -6,30 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Contraction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling two identity blocks in a three-term cochain complex
 
-Let a cochain complex in a preadditive category with a zero object and binary biproducts
-be supported in degrees `-1`, `0`, and `1`, with terms identified as `U`, `Z ⊞ (W ⊞ U)`,
-and `W`. Suppose the differential from `U` projects to the identity on the last middle
-summand, and the differential to `W` is the identity on the second middle summand.
-These two identity blocks cancel, leaving a contraction onto `Z` concentrated in degree zero.
+Let a cochain complex in a preadditive category with a zero object and binary biproducts be
+supported in degrees $`-1`, $`0`, and $`1`, with terms identified as $`U`, $`Z \oplus (W \oplus U)`,
+and $`W`. Suppose the differential from $`U` projects to the identity on the last middle summand,
+and the differential to $`W` is the identity on the second middle summand. These two identity blocks
+cancel, leaving a contraction onto $`Z` concentrated in degree zero.
 
-In these coordinates write the differentials as `(δ, x, id)` and `(ε, id, y)`.
-Their composite vanishes, so `δ ≫ ε + x + y = 0`. The corrected projection is
-`(id, 0, -δ)` and the corrected inclusion is `(id, -ε, 0)`. The homotopy projects from
-degree zero to its `U` summand and includes degree one into its `W` summand. Thus the
-construction allows nonzero off-diagonal components; it does not assume the displayed
-splitting is already a direct sum of complexes.
+In these coordinates write the differentials as $`(\delta, x, id)` and $`(\varepsilon, id, y)`.
+Their composite vanishes, so $`\delta \gg \varepsilon + x + y = 0`. The corrected projection is
+$`(id, 0, -\delta)` and the corrected inclusion is $`(id, -\varepsilon, 0)`. The homotopy projects
+from degree zero to its $`U` summand and includes degree one into its $`W` summand. Thus the
+construction allows nonzero off-diagonal components; it does not assume the displayed splitting is
+already a direct sum of complexes.
 
-`Contraction.ThreeTermCancellationData.toContraction` packages these maps as a
-`TauCeti.Contraction`, whose `homotopyEquiv` supplies the homotopy equivalence.
-The degree-zero projection and inclusion are `projectionZero` and `inclusionZero`.
+{forward (full := TauCeti.Contraction.ThreeTermCancellationData.toContraction)}`Contraction.ThreeTermCancellationData.toContraction`
+packages these maps as a {name}`TauCeti.Contraction`, whose
+{name (full := TauCeti.Contraction.homotopyEquiv)}`homotopyEquiv` supplies the homotopy equivalence.
+The degree-zero projection and inclusion are
+{forward (full := TauCeti.Contraction.ThreeTermCancellationData.projectionZero)}`projectionZero` and
+{forward (full := TauCeti.Contraction.ThreeTermCancellationData.inclusionZero)}`inclusionZero`.
 
 ## References
 
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   Lemma 4.2 (Gaussian elimination for complexes); the construction here cancels two identity
   blocks by two such eliminations.
 -/
@@ -47,11 +53,11 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
 
 /-- Component identifications for a three-term complex with two cancellable identity blocks. -/
 structure ThreeTermCancellationData where
-  /-- Identify the term in degree `-1`. -/
+  /-- Identify the term in degree $`-1`. -/
   minusIso : K.X (-1) ≅ U
   /-- Split the middle term into the surviving object and the two cancellable objects. -/
   zeroIso : K.X 0 ≅ Z ⊞ (W ⊞ U)
-  /-- Identify the term in degree `1`. -/
+  /-- Identify the term in degree $`1`. -/
   oneIso : K.X 1 ≅ W
   /-- The complex vanishes outside these three consecutive degrees. -/
   vanish : ∀ n, n ≠ -1 → n ≠ 0 → n ≠ 1 → IsZero (K.X n)
@@ -237,7 +243,7 @@ private theorem δ_singles :
         simp [Cochain.single_v_eq_zero, hp1, top_contract]
       · exact (h.vanish p hp hp' hp'').eq_of_src _ _
 
-/-- Cancel the lower and upper identity blocks and retract onto `Z` in degree zero. -/
+/-- Cancel the lower and upper identity blocks and retract onto {lean}`Z` in degree zero. -/
 def toContraction : TauCeti.Contraction K
     ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj Z) where
   proj := projection h

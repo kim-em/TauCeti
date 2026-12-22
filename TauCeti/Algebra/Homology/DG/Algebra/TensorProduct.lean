@@ -11,51 +11,56 @@ public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of differential graded algebras
 
-The tensor product of two differential graded algebras `(A, d_A)` and `(B, d_B)` is Mathlib's
-Koszul-signed graded tensor product `𝒜 ᵍ⊗[R] ℬ`, graded by total degree, with the differential
+The tensor product of two differential graded algebras $`(A, d_A)` and $`(B, d_B)` is Mathlib's
+Koszul-signed graded tensor product $`\mathcal{A} \mathbin{{}^{g}{\otimes}_R} \mathcal{B}`, graded
+by total degree, with the differential
 
-`d (a ᵍ⊗ₜ b) = d_A a ᵍ⊗ₜ b + (-1) ^ |a| • (a ᵍ⊗ₜ d_B b)`.
+$`d(a \mathbin{{}^{g}{\otimes}} b) = d_A(a) \mathbin{{}^{g}{\otimes}} b + (-1)^{|a|} \cdot (a \mathbin{{}^{g}{\otimes}} d_B(b))`.
 
-The sign is the one forced by the Koszul rule `(f ⊗ g) (x ⊗ y) = (-1) ^ (|g| |x|) f x ⊗ g y` for
-tensor products of homogeneous maps: the differential is `d_A ⊗ 1` plus `1 ⊗ d_B`, and since `d_B`
-has degree one the second summand carries the twist `a ↦ (-1) ^ |a| a` on the left factor.
+The sign is the one forced by the Koszul rule
+$`(f \otimes g) (x \otimes y) = (-1)^{|g| |x|} f x \otimes g y` for tensor products of homogeneous
+maps: the differential is $`d_A \otimes 1` plus $`1 \otimes d_B`, and since $`d_B` has degree one
+the second summand carries the twist $`a \mapsto (-1)^{|a|} a` on the left factor.
 
 ## Main definitions
 
-* `TauCeti.dgTensorDifferential`: the differential of the tensor product.
-* `TauCeti.dgTensorIncludeLeft` and `TauCeti.dgTensorIncludeRight`: the inclusions of the two
-  factors, as morphisms of differential graded algebras.
-* `TauCeti.dgTensorLift`: the morphism of differential graded algebras out of the tensor product
-  induced by two morphisms whose images satisfy the Koszul commutation rule.
-* `TauCeti.dgTensorMap`: the tensor product `f ⊗ g` of two morphisms of differential graded
-  algebras.
+* {forward}`TauCeti.dgTensorDifferential`: the differential of the tensor product.
+* {forward}`TauCeti.dgTensorIncludeLeft` and {forward}`TauCeti.dgTensorIncludeRight`: the inclusions
+  of the two factors, as morphisms of differential graded algebras.
+* {forward}`TauCeti.dgTensorLift`: the morphism of differential graded algebras out of the tensor
+  product induced by two morphisms whose images satisfy the Koszul commutation rule.
+* {forward}`TauCeti.dgTensorMap`: the tensor product $`f \otimes g` of two morphisms of differential
+  graded algebras.
 
 ## Main results
 
-* `TauCeti.isDGAlgebra_gradedTensorGrading`: the graded tensor product of two differential graded
-  algebras is a differential graded algebra for the total-degree grading.
-* `TauCeti.dgTensorDifferential_tmul_of_mem`: the sign rule on pure tensors with a homogeneous
-  left factor.
-* `TauCeti.dgTensorDifferential_comm`: Mathlib's Koszul symmetry
-  `GradedTensorProduct.comm` commutes with the tensor differential.
-* `TauCeti.dgTensorAlgHom_ext`: morphisms of differential graded algebras out of the tensor product
-  are determined by their restrictions to the two factors.
-* `TauCeti.isDGAlgebra_ungradedTensorDifferential`: in characteristic two the Koszul sign is `1`,
-  and the ordinary tensor product `A ⊗[R] B`, graded by total degree, with the differential
-  `d_A ⊗ 1 + 1 ⊗ d_B`, is a differential graded algebra.
+* {forward}`TauCeti.isDGAlgebra_gradedTensorGrading`: the graded tensor product of two differential
+  graded algebras is a differential graded algebra for the total-degree grading.
+* {forward}`TauCeti.dgTensorDifferential_tmul_of_mem`: the sign rule on pure tensors with a
+  homogeneous left factor.
+* {forward}`TauCeti.dgTensorDifferential_comm`: Mathlib's Koszul symmetry
+  {name}`GradedTensorProduct.comm` commutes with the tensor differential.
+* {forward}`TauCeti.dgTensorAlgHom_ext`: morphisms of differential graded algebras out of the tensor
+  product are determined by their restrictions to the two factors.
+* {forward}`TauCeti.isDGAlgebra_ungradedTensorDifferential`: in characteristic two the Koszul sign
+  is $`1`, and the ordinary tensor product $`A \otimes_{R} B`, graded by total degree, with the
+  differential $`d_A \otimes 1 + 1 \otimes d_B`, is a differential graded algebra.
 
 Only the left factor of a pure tensor has to be homogeneous for the sign rule, and only the left
 factor of a product has to be homogeneous for the Leibniz rule, exactly as in the one-factor
-Leibniz axiom `TauCeti.IsDGAlgebra.leibniz`.
+Leibniz axiom {name}`TauCeti.IsDGAlgebra.leibniz`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
-* N. Bourbaki, *Algebra I*, Chapter III, §4.7, example (2).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
+* N. Bourbaki, _Algebra I_, Chapter III, §4.7, example (2).
 -/
 
 public section
@@ -72,7 +77,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
 variable (𝒜 : ℤ → Submodule R A) (ℬ : ℤ → Submodule R B) [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
 /-- The differential of the tensor product of two differential graded algebras: the sum of
-`d_A ⊗ 1` and of `d_B` preceded, on the left factor, by the Koszul twist `a ↦ (-1) ^ |a| a`. -/
+$`d_A \otimes 1` and of $`d_B` preceded, on the left factor, by the Koszul twist
+$`a \mapsto (-1)^{|a|} a`.
+-/
 noncomputable def dgTensorDifferential (dA : A →ₗ[R] A) (dB : B →ₗ[R] B) :
     (𝒜 ᵍ⊗[R] ℬ) →ₗ[R] (𝒜 ᵍ⊗[R] ℬ) :=
   (GradedTensorProduct.of R 𝒜 ℬ).toLinearMap ∘ₗ
@@ -89,9 +96,9 @@ theorem dgTensorDifferential_tmul (a : A) (b : B) :
       dA a ᵍ⊗ₜ[R] b + (InternalGrading.ofDecomposition 𝒜).koszulTwist 1 a ᵍ⊗ₜ[R] dB b := by
   simp [dgTensorDifferential, GradedTensorProduct.tmul]
 
-/-- Through the identification `GradedTensorProduct.of` of `𝒜 ᵍ⊗[R] ℬ` with the ungraded tensor
-product, the differential of the tensor product is `d_A ⊗ 1 + τ ⊗ d_B`, where `τ` is the Koszul
-twist `a ↦ (-1) ^ |a| a`. -/
+/-- Through the identification {name}`GradedTensorProduct.of` of {lean}`𝒜 ᵍ⊗[R] ℬ` with the ungraded
+tensor product, the differential of the tensor product is $`d_A \otimes 1 + \tau \otimes d_B`, where
+$`\tau` is the Koszul twist $`a \mapsto (-1)^{|a|} a`. -/
 theorem dgTensorDifferential_of (v : A ⊗[R] B) :
     dgTensorDifferential 𝒜 ℬ dA dB (GradedTensorProduct.of R 𝒜 ℬ v) =
       GradedTensorProduct.of R 𝒜 ℬ ((dA.rTensor B +
@@ -99,7 +106,9 @@ theorem dgTensorDifferential_of (v : A ⊗[R] B) :
   simp [dgTensorDifferential, LinearMap.rTensor]
 
 /-- The sign rule for the differential of a tensor product on a pure tensor with homogeneous left
-factor: `d (a ᵍ⊗ₜ b) = d_A a ᵍ⊗ₜ b + (-1) ^ |a| • (a ᵍ⊗ₜ d_B b)`. -/
+factor:
+$`d(a \mathbin{{}^{g}{\otimes}} b) = d_A(a) \mathbin{{}^{g}{\otimes}} b + (-1)^{|a|} \cdot (a \mathbin{{}^{g}{\otimes}} d_B(b))`.
+-/
 theorem dgTensorDifferential_tmul_of_mem {p : ℤ} {a : A} (ha : a ∈ 𝒜 p) (b : B) :
     dgTensorDifferential 𝒜 ℬ dA dB (a ᵍ⊗ₜ[R] b) =
       dA a ᵍ⊗ₜ[R] b + p.negOnePow • (a ᵍ⊗ₜ[R] dB b : 𝒜 ᵍ⊗[R] ℬ) := by
@@ -110,12 +119,14 @@ theorem dgTensorDifferential_tmul_of_mem {p : ℤ} {a : A} (ha : a ∈ 𝒜 p) (
   rw [gradedTensor_smul_tmul, negOnePow_smul_eq_negOnePowCast_smul (R := R),
     negOnePowCast_eq_intCast, one_mul]
 
-/-- When `d_B` annihilates `1`, the differential of `a ᵍ⊗ₜ 1` is `d_A a ᵍ⊗ₜ 1`. -/
+/-- When $`d_B` annihilates $`1`, the differential of {lean}`(a ᵍ⊗ₜ[R] (1 : B) : 𝒜 ᵍ⊗[R] ℬ)` is
+$`d_A(a) \mathbin{{}^{g}{\otimes}} 1`. -/
 theorem dgTensorDifferential_tmul_one (hB : dB 1 = 0) (a : A) :
     dgTensorDifferential 𝒜 ℬ dA dB (a ᵍ⊗ₜ[R] (1 : B)) = dA a ᵍ⊗ₜ[R] (1 : B) := by
   rw [dgTensorDifferential_tmul, hB, gradedTensor_tmul_zero, add_zero]
 
-/-- When `d_A` annihilates `1`, the differential of `1 ᵍ⊗ₜ b` is `1 ᵍ⊗ₜ d_B b`. -/
+/-- When $`d_A` annihilates $`1`, the differential of {lean}`((1 : A) ᵍ⊗ₜ[R] b : 𝒜 ᵍ⊗[R] ℬ)` is
+$`1 \mathbin{{}^{g}{\otimes}} d_B(b)`. -/
 theorem dgTensorDifferential_one_tmul (hA : dA 1 = 0) (b : B) :
     dgTensorDifferential 𝒜 ℬ dA dB ((1 : A) ᵍ⊗ₜ[R] b) = (1 : A) ᵍ⊗ₜ[R] dB b := by
   rw [dgTensorDifferential_tmul_of_mem (SetLike.one_mem_graded 𝒜), hA, gradedTensor_zero_tmul,
@@ -214,9 +225,9 @@ private theorem dgTensorDifferential_leibniz_tmul_left (hA : IsDGAlgebra 𝒜 dA
     ← GradedTensorProduct.mul_def] using LinearMap.congr_fun key y
 
 /-- The tensor product of two differential graded algebras is a differential graded algebra: the
-total-degree grading of `𝒜 ᵍ⊗[R] ℬ` and the differential
-`d (a ᵍ⊗ₜ b) = d_A a ᵍ⊗ₜ b + (-1) ^ |a| • (a ᵍ⊗ₜ d_B b)` satisfy the degree, square-zero, and
-graded Leibniz axioms. -/
+total-degree grading of {lean}`𝒜 ᵍ⊗[R] ℬ` and the differential
+$`d(a \mathbin{{}^{g}{\otimes}} b) = d_A(a) \mathbin{{}^{g}{\otimes}} b + (-1)^{|a|} \cdot (a \mathbin{{}^{g}{\otimes}} d_B(b))`
+satisfy the degree, square-zero, and graded Leibniz axioms. -/
 theorem isDGAlgebra_gradedTensorGrading (hA : IsDGAlgebra 𝒜 dA) (hB : IsDGAlgebra ℬ dB) :
     IsDGAlgebra (gradedTensorGrading 𝒜 ℬ) (dgTensorDifferential 𝒜 ℬ dA dB) where
   map_mem {n x} hx := by
@@ -256,8 +267,8 @@ theorem isDGAlgebra_gradedTensorGrading (hA : IsDGAlgebra 𝒜 dA) (hB : IsDGAlg
       ← GradedTensorProduct.mul_def, sub_eq_zero] at key
     rw [key, negOnePow_smul_eq_negOnePowCast_smul (R := R), negOnePowCast_eq_intCast]
 
-/-- The inclusion `a ↦ a ᵍ⊗ₜ 1` of the left factor, as a morphism of differential graded
-algebras. -/
+/-- The inclusion {lean}`fun a : A ↦ (a ᵍ⊗ₜ[R] (1 : B) : 𝒜 ᵍ⊗[R] ℬ)` of the left factor, as a
+morphism of differential graded algebras. -/
 noncomputable def dgTensorIncludeLeft (hA : IsDGAlgebra 𝒜 dA) (hB : IsDGAlgebra ℬ dB) :
     DGAlgHom hA (isDGAlgebra_gradedTensorGrading hA hB) where
   toGradedAlgHom := gradedTensorIncludeLeft 𝒜 ℬ
@@ -273,8 +284,8 @@ theorem dgTensorIncludeLeft_apply (hA : IsDGAlgebra 𝒜 dA) (hB : IsDGAlgebra �
   change gradedTensorIncludeLeft 𝒜 ℬ a = _
   exact gradedTensorIncludeLeft_apply 𝒜 ℬ a
 
-/-- The inclusion `b ↦ 1 ᵍ⊗ₜ b` of the right factor, as a morphism of differential graded
-algebras. -/
+/-- The inclusion {lean}`fun b : B ↦ ((1 : A) ᵍ⊗ₜ[R] b : 𝒜 ᵍ⊗[R] ℬ)` of the right factor, as a
+morphism of differential graded algebras. -/
 noncomputable def dgTensorIncludeRight (hA : IsDGAlgebra 𝒜 dA) (hB : IsDGAlgebra ℬ dB) :
     DGAlgHom hB (isDGAlgebra_gradedTensorGrading hA hB) where
   toGradedAlgHom := gradedTensorIncludeRight 𝒜 ℬ
@@ -349,8 +360,9 @@ variable {A' : Type*} {B' : Type*} [Ring A'] [Ring B'] [Algebra R A'] [Algebra R
   {dA' : A' →ₗ[R] A'} {dB' : B' →ₗ[R] B'} {hA : IsDGAlgebra 𝒜 dA} {hB : IsDGAlgebra ℬ dB}
   {hA' : IsDGAlgebra 𝒜' dA'} {hB' : IsDGAlgebra ℬ' dB'}
 
-/-- The tensor product `f ⊗ g : A ⊗ B → A' ⊗ B'` of two morphisms of differential graded algebras,
-sending `a ᵍ⊗ₜ b` to `f a ᵍ⊗ₜ g b`. -/
+/-- The tensor product $`f \otimes g : A \otimes B \to A' \otimes B'` of two morphisms of
+differential graded algebras, sending $`a \mathbin{{}^{g}{\otimes}} b` to
+$`f(a) \mathbin{{}^{g}{\otimes}} g(b)`. -/
 noncomputable def dgTensorMap (f : DGAlgHom hA hA') (g : DGAlgHom hB hB') :
     DGAlgHom (isDGAlgebra_gradedTensorGrading hA hB) (isDGAlgebra_gradedTensorGrading hA' hB') :=
   dgTensorLift ((dgTensorIncludeLeft hA' hB').comp f) ((dgTensorIncludeRight hA' hB').comp g)
@@ -360,7 +372,8 @@ noncomputable def dgTensorMap (f : DGAlgHom hA hA') (g : DGAlgHom hB hB') :
       simp only [DGAlgHom.comp_apply, dgTensorIncludeLeft_apply, dgTensorIncludeRight_apply]
       rw [gradedTensor_tmul_one_mul_one_tmul_comm hfa hgb, mul_comm i j]
 
-/-- The tensor product of two morphisms sends `a ᵍ⊗ₜ b` to `f a ᵍ⊗ₜ g b`. -/
+/-- The tensor product of two morphisms sends $`a \mathbin{{}^{g}{\otimes}} b` to
+$`f(a) \mathbin{{}^{g}{\otimes}} g(b)`. -/
 @[simp]
 theorem dgTensorMap_tmul (f : DGAlgHom hA hA') (g : DGAlgHom hB hB') (a : A) (b : B) :
     dgTensorMap f g (a ᵍ⊗ₜ[R] b) = f a ᵍ⊗ₜ[R] g b := by
@@ -389,11 +402,11 @@ end Map
 
 section CharTwo
 
-/-- **The unsigned tensor product of differential graded algebras in characteristic two.** Over a
-ring of characteristic two the Koszul signs disappear: the ordinary tensor product `A ⊗[R] B`, with
-its unsigned multiplication and the total-degree grading (`TauCeti.tensorProductGradedAlgebra`),
-is a differential graded algebra for the differential `d_A ⊗ 1 + 1 ⊗ d_B`
-(`TauCeti.ungradedTensorDifferential`). -/
+/-- *The unsigned tensor product of differential graded algebras in characteristic two.* Over a ring
+of characteristic two the Koszul signs disappear: the ordinary tensor product $`A \otimes_{R} B`,
+with its unsigned multiplication and the total-degree grading
+({name}`TauCeti.tensorProductGradedAlgebra`), is a differential graded algebra for the differential
+$`d_A \otimes 1 + 1 \otimes d_B` ({name}`TauCeti.ungradedTensorDifferential`). -/
 theorem isDGAlgebra_ungradedTensorDifferential [CharP R 2] (hA : IsDGAlgebra 𝒜 dA)
     (hB : IsDGAlgebra ℬ dB) :
     letI := tensorProductGradedAlgebra 𝒜 ℬ

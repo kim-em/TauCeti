@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Algebra.Homology.Factorizations.CM5a
 public import TauCeti.Algebra.Homology.CochainComplex.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective resolutions of bounded above cochain complexes
 
-In an abelian category with enough projectives, every cochain complex `K` which is strictly
-bounded above, say `K.IsStrictlyLE n`, receives a quasi-isomorphism from a cochain complex of
-projective objects which is again strictly bounded above by `n`
-(`CochainComplex.exists_quasiIso_projective`). By Mathlib's
-`CochainComplex.isKProjective_of_projective` such a complex is K-projective. Over a ringed site,
-resolving the underlying complex of presheaves of modules in this way and sheafifying gives flat
-resolutions of bounded above complexes of sheaves of modules.
+In an abelian category with enough projectives, every cochain complex $`K` which is strictly bounded
+above, say {name}`CochainComplex.IsStrictlyLE` holds for $`K` and $`n`, receives a quasi-isomorphism
+from a cochain complex of projective objects which is again strictly bounded above by $`n`
+({forward}`CochainComplex.exists_quasiIso_projective`). By Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.KProjective")}`CochainComplex.isKProjective_of_projective`
+such a complex is K-projective. Over a ringed site, resolving the underlying complex of presheaves
+of modules in this way and sheafifying gives flat resolutions of bounded above complexes of sheaves
+of modules.
 
 The statement is dual to Mathlib's
-`CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective` for bounded below complexes
-in an abelian category with enough injectives, and it is deduced from it through the equivalence
-`CochainComplex.opEquivalence C` between `(CochainComplex C ℤ)ᵒᵖ` and `CochainComplex Cᵒᵖ ℤ`,
-which reverses the grading and preserves and reflects quasi-isomorphisms
-(`CochainComplex.quasiIso_opEquivalence_map_iff`).
+{name}`CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective` for bounded below
+complexes in an abelian category with enough injectives, and it is deduced from it through the
+equivalence {name}`CochainComplex.opEquivalence` for $`C` between
+$`(\operatorname{CochainComplex}(C, \mathbb{Z}))^{\mathrm{op}}` and
+$`\operatorname{CochainComplex}(C^{\mathrm{op}}, \mathbb{Z})`, which reverses the grading and
+preserves and reflects quasi-isomorphisms ({name}`CochainComplex.quasiIso_opEquivalence_map_iff`).
 
 ## References
 
 * The Stacks Project, Derived Categories, Section 13.19, Projective resolutions.
-* D. Quillen, *Homotopical algebra*, Lecture Notes in Mathematics 43, Springer, 1967, Chapter I,
+* D. Quillen, _Homotopical algebra_, Lecture Notes in Mathematics 43, Springer, 1967, Chapter I,
   Section 1, Example B.
 -/
 
@@ -42,8 +47,8 @@ namespace CochainComplex
 variable {C : Type*} [Category* C] [Abelian C]
 
 /-- In an abelian category with enough projectives, a cochain complex which is strictly bounded
-above by `n` receives a quasi-isomorphism from a cochain complex of projective objects which is
-also strictly bounded above by `n`. -/
+above by {lean}`n` receives a quasi-isomorphism from a cochain complex of projective objects which
+is also strictly bounded above by {lean}`n`. -/
 theorem exists_quasiIso_projective [EnoughProjectives C] (K : CochainComplex C ℤ) (n : ℤ)
     [K.IsStrictlyLE n] :
     ∃ (P : CochainComplex C ℤ) (π : P ⟶ K) (_ : QuasiIso π)

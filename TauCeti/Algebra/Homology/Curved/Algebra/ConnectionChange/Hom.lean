@@ -9,18 +9,20 @@ public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import TauCeti.Algebra.Homology.Curved.Algebra.ConnectionChange.Basic
 public import TauCeti.Algebra.Homology.Curved.Algebra.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Change-of-connection morphisms of curved DG algebras
 
-A change-of-connection morphism consists of a graded algebra map `f` and a degree-one element
-`a` of the target, with
+A change-of-connection morphism consists of a graded algebra map $`f` and a degree-one element
+$`a` of the target, with
 
-`f (dA x) = dB (f x) + a * f x - (-1)^|x| • (f x * a)` and
-`f wA = wB - dB a - a * a`.
+$`f(d_A(x)) = d_B(f(x)) + a f(x) - (-1)^{|x|} \bullet (f(x) a)` and
+$`f(w_A) = w_B - d_B(a) - a a`.
 
-Thus `f` intertwines the source differential and curvature with the target connection changed
-by `a`. The curvature equation uses the stored right-module convention `w = -h`. Composition
-of `(f, a)` followed by `(g, b)` has algebra map `g ∘ f` and form `b + g a`.
+Thus $`f` intertwines the source differential and curvature with the target connection changed
+by $`a`. The curvature equation uses the stored right-module convention $`w = -h`. Composition
+of $`(f, a)` followed by $`(g, b)` has algebra map $`g \circ f` and form $`b + g(a)`.
 
 These morphisms retain their connection form as data. They are not coerced to functions or to
 strict curved morphisms: equal underlying algebra maps can have different connection forms.
@@ -30,11 +32,11 @@ equations and show that changing a connection is invertible in this sense.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2,
-  for CDG-ring morphisms and changes of connection, translated by `w = -h`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2,
+  for CDG-ring morphisms and changes of connection, translated by $`w = -h`.
 
-The underlying maps and their composition are Mathlib's `GradedAlgHom`; the connection change
-is `TauCeti.IsCurvedDGAlgebra.connectionChange`.
+The underlying maps and their composition are Mathlib's {name}`GradedAlgHom`; the connection change
+is {name}`TauCeti.IsCurvedDGAlgebra.connectionChange`.
 -/
 
 public section
@@ -181,8 +183,8 @@ theorem comp_assoc {D : Type*} [Ring D] [Algebra R D]
 
 /-! ### Changing a connection and changing it back -/
 
-/-- The identity algebra map with connection form `a`, from the connection changed by `a`
-to the original curved DG algebra. -/
+/-- The identity algebra map with connection form {lean}`a`, from the connection changed by
+{lean}`a` to the original curved DG algebra. -/
 def fromConnectionChange (hA : IsCurvedDGAlgebra 𝒜 dA wA) (a : 𝒜 1) :
     CurvedDGConnectionHom (hA.connectionChange a.property) hA where
   hom := GradedAlgHom.id R 𝒜
@@ -198,8 +200,8 @@ theorem fromConnectionChange_hom (hA : IsCurvedDGAlgebra 𝒜 dA wA) (a : 𝒜 1
 theorem fromConnectionChange_form (hA : IsCurvedDGAlgebra 𝒜 dA wA) (a : 𝒜 1) :
     (fromConnectionChange hA a).form = a := (rfl)
 
-/-- The inverse connection morphism, with form `-a`, from the original algebra to its
-connection changed by `a`. -/
+/-- The inverse connection morphism, with form $`-a`, from the original algebra to its
+connection changed by {lean}`a`. -/
 def toConnectionChange (hA : IsCurvedDGAlgebra 𝒜 dA wA) (a : 𝒜 1) :
     CurvedDGConnectionHom hA (hA.connectionChange a.property) where
   hom := GradedAlgHom.id R 𝒜

@@ -13,6 +13,9 @@ public import Mathlib.CategoryTheory.Adjunction.Additive
 public import Mathlib.CategoryTheory.Localization.Adjunction
 public import Mathlib.CategoryTheory.Shift.Adjunction
 public import TauCeti.CategoryTheory.Shift.CommShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions on homological complexes
@@ -22,15 +25,17 @@ of any fixed shape. Its unit, counit and transposition of chain maps are compute
 In particular, applying this construction to extension and restriction of scalars gives the
 adjunction on unbounded module complexes used to derive extension of scalars.
 
-The construction on complexes uses Mathlib's `NatTrans.mapHomologicalComplex` for the unit
-and counit; no exactness, boundedness or existence of homology is required.
+The construction on complexes uses Mathlib's
+{name (full := CategoryTheory.NatTrans.mapHomologicalComplex)}`NatTrans.mapHomologicalComplex` for
+the unit and counit; no exactness, boundedness or existence of homology is required.
 
 An adjunction of additive functors also descends to homotopy categories
-(`Adjunction.mapHomotopyCategory`) when the quotient functors localize at homotopy
-equivalences. Its unit and counit are the images of those on complexes. For cochain complexes
-indexed by `ℤ`, it is compatible with the shifts (`Adjunction.mapHomotopyCategory_commShift`).
-On a complex `X[n]` with a single nonzero term, the counit on cochain complexes is the counit of
-`L ⊣ R` placed in degree `n`.
+({forward (full := CategoryTheory.Adjunction.mapHomotopyCategory)}`Adjunction.mapHomotopyCategory`)
+when the quotient functors localize at homotopy equivalences. Its unit and counit are the images of
+those on complexes. For cochain complexes indexed by $`\mathbb{Z}`, it is compatible with the shifts
+({forward (full := CategoryTheory.Adjunction.mapHomotopyCategory_commShift)}`Adjunction.mapHomotopyCategory_commShift`).
+On a complex $`X[n]` with a single nonzero term, the counit on cochain complexes is the counit of
+$`L \dashv R` placed in degree $`n`.
 -/
 
 public section
@@ -141,7 +146,8 @@ section Shift
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   {L : C ⥤ D} {R : D ⥤ C} [L.Additive] (a : L ⊣ R)
 
-/-- The unit of the adjunction on cochain complexes indexed by `ℤ` commutes with the shifts. -/
+/-- The unit of the adjunction on cochain complexes indexed by $`\mathbb{Z}` commutes with the
+shifts. -/
 instance mapHomologicalComplex_unit_commShift :
     letI := a.right_adjoint_additive
     NatTrans.CommShift (a.mapHomologicalComplex (.up ℤ)).unit ℤ := by
@@ -153,8 +159,8 @@ instance mapHomologicalComplex_unit_commShift :
 variable [(HomotopyCategory.quotient C (.up ℤ)).IsLocalization (homotopyEquivalences C (.up ℤ))]
   [(HomotopyCategory.quotient D (.up ℤ)).IsLocalization (homotopyEquivalences D (.up ℤ))]
 
-/-- The adjunction induced on the homotopy categories of cochain complexes indexed by `ℤ` is
-compatible with the shifts. -/
+/-- The adjunction induced on the homotopy categories of cochain complexes indexed by $`\mathbb{Z}`
+is compatible with the shifts. -/
 instance mapHomotopyCategory_commShift :
     letI := a.right_adjoint_additive
     (a.mapHomotopyCategory (.up ℤ)).CommShift ℤ := by
@@ -185,8 +191,8 @@ section Single
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   {L : C ⥤ D} {R : D ⥤ C} [L.Additive] [R.Additive] (a : L ⊣ R)
 
-/-- On the complex `X[n]` with a single nonzero term, the counit of the adjunction on cochain
-complexes is the counit `L(R(X)) ⟶ X` placed in degree `n`. -/
+/-- On the complex $`X[n]` with a single nonzero term, the counit of the adjunction on cochain
+complexes is the counit $`L(R(X)) \longrightarrow X` placed in degree {lean}`n`. -/
 lemma mapHomologicalComplex_map_mapCochainComplexSingleFunctor_inv_app_comp_counit_app
     (n : ℤ) (X : D) :
     (L.mapHomologicalComplex _).map ((R.mapCochainComplexSingleFunctor n).inv.app X) ≫

@@ -14,52 +14,65 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.Data.Fintype.Powerset
 
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed totalization of a finite commutative cube
 
-Let `ι` be a finite linearly ordered type. A commutative cube indexed by `ι` in a category `C` is
-a functor `F : Finset ι ⥤ C` on the subsets of `ι`, ordered by inclusion: it assigns an object
-`F(S)` to every vertex `S ⊆ ι` and an edge map `F(S) ⟶ F(S ∪ {a})` to every `a ∉ S`, and every
-square face of edge maps commutes. When `C` is preadditive with finite biproducts, the signed
-height totalization of `F` is the cochain complex whose term in degree `r` is the biproduct of the
-`F(S)` over the vertices of height `#S = r`, and whose differential is the sum of the edge maps
-leaving a vertex, the edge `S ⟶ S ∪ {a}` carrying the sign `(-1)` to the number of elements of
-`S` below `a`. These signs turn the commutativity of each square face into anticommutativity, so
-the differential squares to zero.
+Let $`\iota` be a finite linearly ordered type. A commutative cube indexed by $`\iota` in a category
+$`C` is a functor $`F \colon \operatorname{Finset}(\iota) \to C` on the subsets of $`\iota`, ordered
+by inclusion: it assigns an object $`F(S)` to every vertex $`S \subseteq \iota` and an edge map
+$`F(S) \to F(S \cup \{a\})` to every $`a \notin S`, and every square face of edge maps commutes.
+When $`C` is preadditive with finite biproducts, the signed height totalization of $`F` is the
+cochain complex whose term in degree $`r` is the biproduct of the $`F(S)` over the vertices of
+height $`\#S = r`, and whose differential is the sum of the edge maps leaving a vertex, the edge
+$`S \to S \cup \{a\}` carrying the sign $`(-1)` to the number of elements of $`S` below $`a`. These
+signs turn the commutativity of each square face into anticommutativity, so the differential squares
+to zero.
 
 This is the construction of the Khovanov complex from the cube of resolutions of a link diagram,
-where `ι` is the set of crossings with a chosen order and `S` is the set of crossings given the
-second resolution; the cochain complex is indexed by `ℤ` so that it can be shifted to the
-normalized grading. Its terms vanish outside the degrees `0, …, #ι`, and in degree `0` it is the
-initial vertex `F(∅)`.
+where $`\iota` is the set of crossings with a chosen order and $`S` is the set of crossings given
+the second resolution; the cochain complex is indexed by $`\mathbb{Z}` so that it can be shifted to
+the normalized grading. Its terms vanish outside the degrees $`0, \ldots, \#\iota`, and in degree
+$`0` it is the initial vertex $`F(\emptyset)`.
 
-The sign rule is that of the ordered Čech complex `CategoryTheory.Functor.orderedCechComplex`:
+The sign rule is that of the ordered Čech complex
+{name (scope := "TauCeti.Algebra.Homology.OrderedCech")}`CategoryTheory.Functor.orderedCechComplex`:
 after reversing all arrows, the vertices of positive height form the ordered Čech complex of the
-opposite functor, shifted down by one degree. Here the vertex `F(∅)` is part of the complex, the
-degree is the height `#S` itself, and the terms are finite biproducts.
+opposite functor, shifted down by one degree. Here the vertex $`F(\emptyset)` is part of the
+complex, the degree is the height $`\#S` itself, and the terms are finite biproducts.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.cubeComplex F`: the signed totalization of the cube `F`; its terms are
-  biproducts with summand inclusions `Functor.cubeComplexι` and projections
-  `Functor.cubeComplexπ`, and its differential is characterised on summands by
-  `Functor.ι_cubeComplex_d` and, into a vertex, by `Functor.cubeComplex_d_π`.
-* `CategoryTheory.NatTrans.cubeComplexMap α`: the cochain map induced by a map of cubes.
-* `CategoryTheory.cubeComplexFunctor C ι`: the totalization as an additive functor of the cube.
+* {forward}`CategoryTheory.Functor.cubeComplex` $`F`: the signed totalization of the cube $`F`; its
+  terms are biproducts with summand inclusions
+  {forward (full := CategoryTheory.Functor.cubeComplexι)}`Functor.cubeComplexι` and projections
+  {forward (full := CategoryTheory.Functor.cubeComplexπ)}`Functor.cubeComplexπ`, and its
+  differential is characterised on summands by
+  {forward (full := CategoryTheory.Functor.ι_cubeComplex_d)}`Functor.ι_cubeComplex_d` and, into a
+  vertex, by {forward (full := CategoryTheory.Functor.cubeComplex_d_π)}`Functor.cubeComplex_d_π`.
+* {forward}`CategoryTheory.NatTrans.cubeComplexMap` α: the cochain map induced by a map of cubes.
+* {forward}`CategoryTheory.cubeComplexFunctor` C ι: the totalization as an additive functor of the
+  cube.
 
 ## Main results
 
-* `Functor.isZero_cubeComplex_X_of_neg`, `Functor.isZero_cubeComplex_X_of_card_lt`: the terms
-  vanish outside the degrees `0, …, #ι`.
-* `Functor.cubeComplex_total`: each term is the direct sum of its vertices.
-* `Functor.cubeComplexXZeroIso`, `Functor.cubeComplexXTopIso`: the degree `0` term is the initial
-  vertex `F(∅)`, and the degree `#ι` term is the terminal vertex `F(univ)`.
+* {forward (full := CategoryTheory.Functor.isZero_cubeComplex_X_of_neg)}`Functor.isZero_cubeComplex_X_of_neg`,
+  {forward (full := CategoryTheory.Functor.isZero_cubeComplex_X_of_card_lt)}`Functor.isZero_cubeComplex_X_of_card_lt`:
+  the terms vanish outside the degrees $`0, \ldots, \#\iota`.
+* {forward (full := CategoryTheory.Functor.cubeComplex_total)}`Functor.cubeComplex_total`: each term
+  is the direct sum of its vertices.
+* {forward (full := CategoryTheory.Functor.cubeComplexXZeroIso)}`Functor.cubeComplexXZeroIso`,
+  {forward (full := CategoryTheory.Functor.cubeComplexXTopIso)}`Functor.cubeComplexXTopIso`: the
+  degree $`0` term is the initial vertex $`F(\emptyset)`, and the degree $`\#\iota` term is the
+  terminal vertex $`F(\operatorname{univ})`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), §2.
 -/
 
@@ -80,8 +93,8 @@ namespace Functor
 
 variable (F : Finset ι ⥤ C)
 
-/-- The edge map from the vertex `F(S)` to the summand `F(T)` of the biproduct of the vertices of
-height `j`, for `S ⊆ T`; it vanishes when `T` has another height. -/
+/-- The edge map from the vertex $`F(S)` to the summand $`F(T)` of the biproduct of the vertices of
+height {lean}`j`, for $`S \subseteq T`; it vanishes when {lean}`T` has another height. -/
 private def cubeInclusion (j : ℤ) {S T : Finset ι} (h : S ⊆ T) :
     F.obj S ⟶ ⨁ fun U : {U : Finset ι // (#U : ℤ) = j} ↦ F.obj U.val :=
   if hT : (#T : ℤ) = j then
@@ -106,8 +119,8 @@ private lemma cubeInclusion_insert_eq_zero (j : ℤ) {S : Finset ι} {a : ι} (h
     (hj : (#S : ℤ) + 1 ≠ j) : F.cubeInclusion j (S.subset_insert a) = 0 := by
   rw [cubeInclusion, dite_eq_right (by rwa [card_insert_of_notMem ha, Nat.cast_succ])]
 
-/-- The signed cube differential, sending the vertex `F(S)` to the signed sum of its edge maps
-to the vertices `F(S ∪ {a})`. -/
+/-- The signed cube differential, sending the vertex $`F(S)` to the signed sum of its edge maps
+to the vertices $`F(S \cup \{a\})`. -/
 private def cubeD (i j : ℤ) :
     (⨁ fun S : {S : Finset ι // (#S : ℤ) = i} ↦ F.obj S.val) ⟶
       ⨁ fun T : {T : Finset ι // (#T : ℤ) = j} ↦ F.obj T.val :=
@@ -150,11 +163,11 @@ private lemma cubeD_comp_cubeD (i : ℤ) : F.cubeD i (i + 1) ≫ F.cubeD (i + 1)
   · rintro ⟨a, b⟩ _
     rfl
 
-/-- The signed totalization of the commutative cube `F`: in degree `r` it is the biproduct of
-the vertices `F(S)` of height `#S = r`, with differential the sum of the edge maps
-`F(S) ⟶ F(S ∪ {a})`, signed by `(-1)` to the number of elements of `S` below `a`. It is
-characterised by the summand inclusions `Functor.cubeComplexι` and projections
-`Functor.cubeComplexπ`, and by `Functor.ι_cubeComplex_d`. -/
+/-- The signed totalization of the commutative cube {lean}`F`: in degree $`r` it is the biproduct of
+the vertices $`F(S)` of height {forward_lean}`#S = r`, with differential the sum of the edge maps
+$`F(S) \to F(S \cup \{a\})`, signed by $`(-1)` to the number of elements of $`S` below $`a`. It is
+characterised by the summand inclusions {forward}`Functor.cubeComplexι` and projections
+{forward}`Functor.cubeComplexπ`, and by {forward}`Functor.ι_cubeComplex_d`. -/
 def cubeComplex : CochainComplex C ℤ where
   X r := ⨁ fun S : {S : Finset ι // (#S : ℤ) = r} ↦ F.obj S.val
   d := F.cubeD
@@ -168,12 +181,12 @@ def cubeComplex : CochainComplex C ℤ where
     rintro i _ _ rfl rfl
     exact F.cubeD_comp_cubeD i
 
-/-- The degree `r` term is the biproduct of the vertices of height `r`. -/
+/-- The degree {lean}`r` term is the biproduct of the vertices of height {lean}`r`. -/
 lemma cubeComplex_X (r : ℤ) :
     F.cubeComplex.X r = ⨁ fun S : {S : Finset ι // (#S : ℤ) = r} ↦ F.obj S.val := (rfl)
 
-/-- The inclusion of the vertex `F(S)` into the degree `r` term of the cube complex, for a vertex
-of height `#S = r`. -/
+/-- The inclusion of the vertex $`F(S)` into the degree {lean}`r` term of the cube complex, for a
+vertex of height {forward_lean}`#S = r`. -/
 def cubeComplexι {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) : F.obj S.val ⟶ F.cubeComplex.X r :=
   biproduct.ι (fun S : {S : Finset ι // (#S : ℤ) = r} ↦ F.obj S.val) S
 
@@ -184,8 +197,8 @@ lemma cubeComplexι_comp_eqToHom {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r
       biproduct.ι (fun T : {T : Finset ι // (#T : ℤ) = r} ↦ F.obj T.val) S :=
   Category.comp_id _
 
-/-- The projection of the degree `r` term of the cube complex onto the vertex `F(S)`, for a vertex
-of height `#S = r`. -/
+/-- The projection of the degree {lean}`r` term of the cube complex onto the vertex $`F(S)`, for a
+vertex of height {forward_lean}`#S = r`. -/
 def cubeComplexπ {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) : F.cubeComplex.X r ⟶ F.obj S.val :=
   biproduct.π (fun S : {S : Finset ι // (#S : ℤ) = r} ↦ F.obj S.val) S
 
@@ -234,12 +247,13 @@ lemma eqToHom_comp_cubeComplexι {r : ℤ} {S T : Finset ι} (h : S = T) (hT : (
   subst h
   simp
 
-/-- The morphism out of the degree `r` term of the cube complex given on each vertex. -/
+/-- The morphism out of the degree {lean}`r` term of the cube complex given on each vertex. -/
 def cubeComplexDesc {r : ℤ} {A : C} (f : ∀ S : {S : Finset ι // (#S : ℤ) = r}, F.obj S.val ⟶ A) :
     F.cubeComplex.X r ⟶ A :=
   biproduct.desc f
 
-/-- The morphism `Functor.cubeComplexDesc f` restricts to `f S` on the vertex `F(S)`. -/
+/-- The morphism {name}`Functor.cubeComplexDesc` {lean}`f` restricts to {lean}`f S` on the vertex
+$`F(S)`. -/
 @[reassoc (attr := simp)]
 lemma ι_cubeComplexDesc {r : ℤ} {A : C}
     (f : ∀ S : {S : Finset ι // (#S : ℤ) = r}, F.obj S.val ⟶ A) (S : {S : Finset ι // (#S : ℤ) = r})
@@ -247,12 +261,13 @@ lemma ι_cubeComplexDesc {r : ℤ} {A : C}
     F.cubeComplexι S ≫ F.cubeComplexDesc f = f S :=
   biproduct.ι_desc f S
 
-/-- The morphism into the degree `r` term of the cube complex given on each vertex. -/
+/-- The morphism into the degree {lean}`r` term of the cube complex given on each vertex. -/
 def cubeComplexLift {r : ℤ} {A : C} (f : ∀ S : {S : Finset ι // (#S : ℤ) = r}, A ⟶ F.obj S.val) :
     A ⟶ F.cubeComplex.X r :=
   biproduct.lift f
 
-/-- The morphism `Functor.cubeComplexLift f` projects to `f S` on the vertex `F(S)`. -/
+/-- The morphism {name}`Functor.cubeComplexLift` {lean}`f` projects to {lean}`f S` on the vertex
+$`F(S)`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexLift_π {r : ℤ} {A : C}
     (f : ∀ S : {S : Finset ι // (#S : ℤ) = r}, A ⟶ F.obj S.val) (S : {S : Finset ι // (#S : ℤ) = r})
@@ -260,8 +275,8 @@ lemma cubeComplexLift_π {r : ℤ} {A : C}
     F.cubeComplexLift f ≫ F.cubeComplexπ S = f S :=
   biproduct.lift_π f S
 
-/-- The projections onto the vertices of height `r`, followed by their inclusions, sum to the
-identity of the degree `r` term of the cube complex. -/
+/-- The projections onto the vertices of height {lean}`r`, followed by their inclusions, sum to the
+identity of the degree {lean}`r` term of the cube complex. -/
 @[simp]
 lemma cubeComplex_total (r : ℤ) :
     ∑ S : {S : Finset ι // (#S : ℤ) = r}, F.cubeComplexπ S ≫ F.cubeComplexι S = 𝟙 _ :=
@@ -292,9 +307,9 @@ lemma isZero_cubeComplex_X_iff (r : ℤ) :
     rw [IsZero.iff_id_eq_zero]
     exact F.cubeComplex_hom_ext fun S ↦ (h S).eq_of_src _ _
 
-/-- The cube differential on the vertex `F(S)` of height `r` is the sum, over the indices `a ∉ S`,
-of the edge map `F(S) ⟶ F(S ∪ {a})` with sign `(-1)` to the number of elements of `S` below
-`a`. -/
+/-- The cube differential on the vertex $`F(S)` of height {lean}`r` is the sum, over the indices
+$`a \notin S`, of the edge map $`F(S) \to F(S \cup \{a\})` with sign $`(-1)` to the number of
+elements of {lean}`S` below $`a`. -/
 @[reassoc]
 lemma ι_cubeComplex_d {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
     F.cubeComplexι S ≫ F.cubeComplex.d r (r + 1) =
@@ -311,9 +326,10 @@ lemma ι_cubeComplex_d {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
   -- `cubeComplexι` is the biproduct inclusion.
   rfl
 
-/-- The cube differential into the vertex `F(T)` of height `r + 1` is the sum, over the indices
-`a ∈ T`, of the projection onto the vertex `F(T \ {a})` followed by the edge map
-`F(T \ {a}) ⟶ F(T)`, with sign `(-1)` to the number of elements of `T \ {a}` below `a`. -/
+/-- The cube differential into the vertex $`F(T)` of height $`r + 1` is the sum, over the indices
+$`a \in T`, of the projection onto the vertex $`F(T \setminus \{a\})` followed by the edge map
+$`F(T \setminus \{a\}) \to F(T)`, with sign $`(-1)` to the number of elements of
+$`T \setminus \{a\}` below $`a`. -/
 @[reassoc]
 lemma cubeComplex_d_π {r : ℤ} (T : {T : Finset ι // (#T : ℤ) = r + 1}) :
     F.cubeComplex.d r (r + 1) ≫ F.cubeComplexπ T =
@@ -385,8 +401,8 @@ lemma isZero_cubeComplex_X_of_card_lt {r : ℤ} (hr : (Fintype.card ι : ℤ) < 
   have := S.property
   omega
 
-/-- The degree `0` term of the cube complex is the initial vertex `F(∅)`, the only vertex of
-height `0`. -/
+/-- The degree $`0` term of the cube complex is the initial vertex $`F(\emptyset)`, the only vertex
+of height $`0`. -/
 def cubeComplexXZeroIso : F.cubeComplex.X 0 ≅ F.obj ∅ where
   hom := F.cubeComplexπ ⟨∅, by simp⟩
   inv := F.cubeComplexι ⟨∅, by simp⟩
@@ -396,18 +412,20 @@ def cubeComplexXZeroIso : F.cubeComplex.X 0 ≅ F.obj ∅ where
     simp
   inv_hom_id := F.cubeComplexι_π_self _
 
-/-- The identification of the degree `0` term with `F(∅)` is the projection onto that vertex. -/
+/-- The identification of the degree $`0` term with $`F(\emptyset)` is the projection onto that
+vertex. -/
 @[simp]
 lemma cubeComplexXZeroIso_hom : F.cubeComplexXZeroIso.hom = F.cubeComplexπ ⟨∅, by simp⟩ :=
   (rfl)
 
-/-- The identification of `F(∅)` with the degree `0` term is the inclusion of that vertex. -/
+/-- The identification of $`F(\emptyset)` with the degree $`0` term is the inclusion of that vertex.
+-/
 @[simp]
 lemma cubeComplexXZeroIso_inv : F.cubeComplexXZeroIso.inv = F.cubeComplexι ⟨∅, by simp⟩ :=
   (rfl)
 
-/-- The top degree term of the cube complex is the terminal vertex `F(univ)`, the only vertex of
-height `#ι`. -/
+/-- The top degree term of the cube complex is the terminal vertex $`F(\operatorname{univ})`, the
+only vertex of height {forward_lean}`#ι`. -/
 def cubeComplexXTopIso : F.cubeComplex.X (Fintype.card ι) ≅ F.obj univ where
   hom := F.cubeComplexπ ⟨univ, by simp⟩
   inv := F.cubeComplexι ⟨univ, by simp⟩
@@ -417,13 +435,14 @@ def cubeComplexXTopIso : F.cubeComplex.X (Fintype.card ι) ≅ F.obj univ where
     simp
   inv_hom_id := F.cubeComplexι_π_self _
 
-/-- The identification of the top degree term with `F(univ)` is the projection onto that
-vertex. -/
+/-- The identification of the top degree term with $`F(\operatorname{univ})` is the projection onto
+that vertex. -/
 @[simp]
 lemma cubeComplexXTopIso_hom : F.cubeComplexXTopIso.hom = F.cubeComplexπ ⟨univ, by simp⟩ :=
   (rfl)
 
-/-- The identification of `F(univ)` with the top degree term is the inclusion of that vertex. -/
+/-- The identification of $`F(\operatorname{univ})` with the top degree term is the inclusion of
+that vertex. -/
 @[simp]
 lemma cubeComplexXTopIso_inv : F.cubeComplexXTopIso.inv = F.cubeComplexι ⟨univ, by simp⟩ :=
   (rfl)
@@ -435,7 +454,7 @@ namespace NatTrans
 variable {F G H : Finset ι ⥤ C}
 
 /-- The cochain map of cube complexes induced by a map of cubes, acting vertex by vertex
-(`NatTrans.ι_cubeComplexMap_f`). -/
+({forward}`NatTrans.ι_cubeComplexMap_f`). -/
 def cubeComplexMap (α : F ⟶ G) : F.cubeComplex ⟶ G.cubeComplex where
   f r := F.cubeComplexDesc fun S ↦ α.app S.val ≫ G.cubeComplexι S
   comm' := by
@@ -447,14 +466,14 @@ def cubeComplexMap (α : F ⟶ G) : F.cubeComplex ⟶ G.cubeComplex where
     rw [Preadditive.comp_zsmul, Preadditive.zsmul_comp, Category.assoc,
       Functor.ι_cubeComplexDesc, NatTrans.naturality_assoc]
 
-/-- The cochain map induced by `α` restricts to `α` on the vertex `F(S)`. -/
+/-- The cochain map induced by {lean}`α` restricts to {lean}`α` on the vertex $`F(S)`. -/
 @[reassoc (attr := simp)]
 lemma ι_cubeComplexMap_f (α : F ⟶ G) {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
     F.cubeComplexι S ≫ (cubeComplexMap α).f r = α.app S.val ≫ G.cubeComplexι S :=
   F.ι_cubeComplexDesc _ S
 
-/-- The cochain map induced by `α` followed by the projection onto the vertex `G(S)` is the
-projection onto `F(S)` followed by `α`. -/
+/-- The cochain map induced by {lean}`α` followed by the projection onto the vertex $`G(S)` is the
+projection onto $`F(S)` followed by {lean}`α`. -/
 @[reassoc (attr := simp)]
 lemma cubeComplexMap_f_π (α : F ⟶ G) {r : ℤ} (S : {S : Finset ι // (#S : ℤ) = r}) :
     (cubeComplexMap α).f r ≫ G.cubeComplexπ S = F.cubeComplexπ S ≫ α.app S.val := by
@@ -464,14 +483,14 @@ lemma cubeComplexMap_f_π (α : F ⟶ G) {r : ℤ} (S : {S : Finset ι // (#S : 
     simp
   · simp [h]
 
-/-- The identification of the degree `0` term with the initial vertex is natural in the cube. -/
+/-- The identification of the degree $`0` term with the initial vertex is natural in the cube. -/
 @[reassoc]
 lemma cubeComplexMap_f_zero_comp_cubeComplexXZeroIso_hom (α : F ⟶ G) :
     (cubeComplexMap α).f 0 ≫ G.cubeComplexXZeroIso.hom =
       F.cubeComplexXZeroIso.hom ≫ α.app ∅ := by
   simp
 
-/-- The identification of the initial vertex with the degree `0` term is natural in the cube. -/
+/-- The identification of the initial vertex with the degree $`0` term is natural in the cube. -/
 @[reassoc]
 lemma cubeComplexXZeroIso_inv_comp_cubeComplexMap_f_zero (α : F ⟶ G) :
     F.cubeComplexXZeroIso.inv ≫ (cubeComplexMap α).f 0 =
@@ -498,7 +517,7 @@ lemma cubeComplexMap_add (α β : F ⟶ G) :
 end NatTrans
 
 variable (C ι) in
-/-- The cube complex `Functor.cubeComplex` as a functor of the cube. -/
+/-- The cube complex {name}`Functor.cubeComplex` as a functor of the cube. -/
 @[expose, simps]
 def cubeComplexFunctor : (Finset ι ⥤ C) ⥤ CochainComplex C ℤ where
   obj F := F.cubeComplex

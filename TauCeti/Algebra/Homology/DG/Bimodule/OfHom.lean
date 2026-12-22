@@ -9,28 +9,32 @@ public import TauCeti.Algebra.CentralSimple.Bimodule
 public import TauCeti.Algebra.Homology.DG.Bimodule.Category
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import TauCeti.Algebra.TensorProduct.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded bimodule of a DG algebra morphism
 
-A morphism `f : A ⟶ B` of differential graded algebras makes `B` into an `(A, B)`-DG
-bimodule: `A` acts on the left through `f`, while `B` acts on the right by multiplication.
-The grading and differential are those of `B`.  This is the bimodule customarily denoted
-`{}_f B`; tensoring a right DG `A`-module with it is extension of scalars along `f`.
+A morphism $`f : A \longrightarrow B` of differential graded algebras makes $`B` into an
+$`(A, B)`-DG bimodule: $`A` acts on the left through $`f`, while $`B` acts on the right by
+multiplication. The grading and differential are those of $`B`. This is the bimodule customarily
+denoted $`{}_f B`; tensoring a right DG $`A`-module with it is extension of scalars along $`f`.
 
-The carrier reuses `TauCeti.Bimodule f`, which keeps the action belonging to `f` separate from
-other actions on the underlying type `B`.  Its enveloping-algebra action is restricted to the two
-factors, and the grading and differential are transported along `TauCeti.Bimodule.of`.
+The carrier reuses {name}`TauCeti.Bimodule` applied to $`f`, which keeps the action belonging to
+$`f` separate from other actions on the underlying type $`B`. Its enveloping-algebra action is
+restricted to the two factors, and the grading and differential are transported along
+{name}`TauCeti.Bimodule.of`.
 
 ## Main definitions
 
-* `TauCeti.DGAlgHom.bimoduleGrading`: the transported grading on `{}_f B`.
-* `TauCeti.DGAlgHom.bimoduleDifferential`: the transported differential on `{}_f B`.
-* `TauCeti.DGAlgHom.toBimodule`: `{}_f B` as a bundled DG bimodule.
+* {forward}`TauCeti.DGAlgHom.bimoduleGrading`: the transported grading on $`{}_f B`.
+* {forward}`TauCeti.DGAlgHom.bimoduleDifferential`: the transported differential on $`{}_f B`.
+* {forward}`TauCeti.DGAlgHom.toBimodule`: $`{}_f B` as a bundled DG bimodule.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.1.
 -/
 
 public section
@@ -55,7 +59,7 @@ variable (f : DGAlgHom hA hB)
 
 /-! ### Grading and differential -/
 
-/-- The grading on `{}_f B`, transported from the target DG algebra. -/
+/-- The grading on $`{}_f B`, transported from the target DG algebra. -/
 noncomputable def bimoduleGrading (p : ℤ) :
     Submodule R (Bimodule f.toGradedAlgHom.toAlgHom) :=
   ((InternalGrading.ofDecomposition Bₙ).map
@@ -70,19 +74,19 @@ theorem mem_bimoduleGrading_iff {p : ℤ}
     (InternalGrading.ofDecomposition Bₙ).mem_map_piece_iff
       (Bimodule.of f.toGradedAlgHom.toAlgHom) p b
 
-/-- The transported grading of `{}_f B` is a direct-sum decomposition. -/
+/-- The transported grading of $`{}_f B` is a direct-sum decomposition. -/
 noncomputable instance bimoduleGradingDecomposition : DirectSum.Decomposition f.bimoduleGrading :=
   inferInstanceAs (DirectSum.Decomposition
     (((InternalGrading.ofDecomposition Bₙ).map
       (Bimodule.of f.toGradedAlgHom.toAlgHom)).piece))
 
-/-- The differential on `{}_f B`, transported from the target DG algebra. -/
+/-- The differential on $`{}_f B`, transported from the target DG algebra. -/
 noncomputable def bimoduleDifferential :
     Bimodule f.toGradedAlgHom.toAlgHom →ₗ[R] Bimodule f.toGradedAlgHom.toAlgHom :=
   (Bimodule.of f.toGradedAlgHom.toAlgHom).toLinearMap ∘ₗ dB ∘ₗ
     (Bimodule.of f.toGradedAlgHom.toAlgHom).symm.toLinearMap
 
-/-- The differential on `{}_f B` is the target differential on underlying elements. -/
+/-- The differential on $`{}_f B` is the target differential on underlying elements. -/
 @[simp]
 theorem bimoduleDifferential_bimoduleOf (b : B) :
     f.bimoduleDifferential (Bimodule.of f.toGradedAlgHom.toAlgHom b) =
@@ -90,13 +94,13 @@ theorem bimoduleDifferential_bimoduleOf (b : B) :
   simp [bimoduleDifferential]
 
 /-- If the target has zero differential, as the ground ring has for an augmentation, then so has
-`{}_f B`. -/
+$`{}_f B`. -/
 theorem bimoduleDifferential_eq_zero (h : dB = 0) : f.bimoduleDifferential = 0 := by
   subst h
   ext b
   simp [bimoduleDifferential]
 
-/-- Reading the differential on `{}_f B` gives the target differential. -/
+/-- Reading the differential on $`{}_f B` gives the target differential. -/
 @[simp]
 theorem bimoduleOf_symm_bimoduleDifferential
     (b : Bimodule f.toGradedAlgHom.toAlgHom) :
@@ -104,7 +108,7 @@ theorem bimoduleOf_symm_bimoduleDifferential
       dB ((Bimodule.of f.toGradedAlgHom.toAlgHom).symm b) := by
   simp [bimoduleDifferential]
 
-/-- The left action of `A` on `{}_f B` respects the transported grading. -/
+/-- The left action of {lean}`A` on $`{}_f B` respects the transported grading. -/
 noncomputable instance bimoduleGradedSMulLeft : SetLike.GradedSMul Aₙ f.bimoduleGrading where
   smul_mem {p q a b} ha hb := by
     rw [mem_bimoduleGrading_iff] at hb ⊢
@@ -114,7 +118,7 @@ noncomputable instance bimoduleGradedSMulLeft : SetLike.GradedSMul Aₙ f.bimodu
       (Bimodule.of f.toGradedAlgHom.toAlgHom).symm_apply_apply]
     exact SetLike.GradedMul.mul_mem (Graded.map_mem f ha) hb
 
-/-- The right action of `B` on `{}_f B` respects the transported grading. -/
+/-- The right action of {lean}`B` on $`{}_f B` respects the transported grading. -/
 noncomputable instance bimoduleGradedSMulRight : SetLike.GradedSMul
     (InternalGrading.ofDecomposition Bₙ).opposite.piece f.bimoduleGrading where
   smul_mem {p q b x} hb hx := by
@@ -127,7 +131,7 @@ noncomputable instance bimoduleGradedSMulRight : SetLike.GradedSMul
         ((InternalGrading.ofDecomposition Bₙ).mem_opposite_piece_iff p b).mp hb
     simpa only [vadd_eq_add, add_comm q p] using SetLike.GradedMul.mul_mem hx hb'
 
-/-- A DG algebra morphism makes its target into the DG bimodule `{}_f B`. -/
+/-- A DG algebra morphism makes its target into the DG bimodule $`{}_f B`. -/
 theorem isDGBimodule :
     IsDGBimodule hA hB f.bimoduleGrading f.bimoduleDifferential where
   isHomogeneous := by
@@ -160,7 +164,7 @@ theorem isDGBimodule :
       Algebra.TensorProduct.smul_moduleRight, Bimodule.symm_smul, map_one, one_mul, unop_op] using
       hB.leibniz hb' c
 
-/-- The target of a DG algebra morphism as its canonical `(A, B)`-DG bimodule `{}_f B`. -/
+/-- The target of a DG algebra morphism as its canonical $`(A, B)`-DG bimodule $`{}_f B`. -/
 -- Expose the carrier so the characteristic grading and differential equations reduce.
 @[expose]
 noncomputable def toBimodule : DGBimoduleCat hA hB :=

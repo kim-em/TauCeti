@@ -10,104 +10,112 @@ public import TauCeti.Algebra.Homology.Contraction.Linear.TensorProduct
 public import TauCeti.Algebra.Homology.DG.Twisted.AcyclicHomotopy
 public import TauCeti.Algebra.MonoidAlgebra.Prod
 public import TauCeti.Algebra.MonoidAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclicity of tensor products of twisted complexes over group algebras
 
-Let `m` be a matrix on a finite set `P` graded by `ind`, with entries in the monoid algebra
-`R[G]`, which squares to zero and has entries only from a generator to one of index one less. Its
-twisted complex with coefficients in `R[G]` itself, concentrated in degree `0`, is the module
-`P → R[G]` with the differential `(D v) y = Σ_x v x * m x y`
-(`TauCeti.twistedDifferential_trivialGrading_zero_apply`), which squares to zero
-(`TauCeti.twistedDifferential_twistedDifferential_trivialGrading_zero`). Over an aspherical space
-this is the complex over the group ring `R[π₁]` to which the truncation reduces the DG Morse complex
-with coefficients in the loop chains, and the hypothesis of the fibration theorem there is that it
-is *acyclic away from a minimum* `q`: every cycle `v` whose coefficient at `q` has augmentation
-zero is a boundary. This condition alone does not make the complex a resolution. When moreover
-`q` is a cycle and the entries of `m` into `q` have augmentation zero, taking the augmentation
-`ε` of the coefficient at `q` is a chain map onto `R`, vanishing on boundaries and sending the
-generator `q` to `1`, and acyclicity away from `q` then says that it identifies the homology with
-`R`. With `q` of least index, the complex is then a free resolution of the trivial module `R`, as
-the cellular chains of a contractible universal cover are.
+Let $`m` be a matrix on a finite set $`P` graded by $`\operatorname{ind}`, with entries in the
+monoid algebra $`R[G]`, which squares to zero and has entries only from a generator to one of index
+one less. Its twisted complex with coefficients in $`R[G]` itself, concentrated in degree $`0`, is
+the module $`P \to R[G]` with the differential $`(D(v))(y) = \Sigma_x(v, x) \cdot m(x, y)`
+({name}`TauCeti.twistedDifferential_trivialGrading_zero_apply`), which squares to zero
+({name}`TauCeti.twistedDifferential_twistedDifferential_trivialGrading_zero`). Over an aspherical
+space this is the complex over the group ring $`R[\pi_1]` to which the truncation reduces the DG
+Morse complex with coefficients in the loop chains, and the hypothesis of the fibration theorem
+there is that it is _acyclic away from a minimum_ $`q`: every cycle $`v` whose coefficient at $`q`
+has augmentation zero is a boundary. This condition alone does not make the complex a resolution.
+When moreover $`q` is a cycle and the entries of $`m` into $`q` have augmentation zero, taking the
+augmentation $`\varepsilon` of the coefficient at $`q` is a chain map onto $`R`, vanishing on
+boundaries and sending the generator $`q` to $`1`, and acyclicity away from $`q` then says that it
+identifies the homology with $`R`. With $`q` of least index, the complex is then a free resolution
+of the trivial module $`R`, as the cellular chains of a contractible universal cover are.
 
-Given two such matrices `m₁` on `P₁` over `R[G₁]` and `m₂` on `P₂` over `R[G₂]`, their **tensor
-product** is the matrix on `P₁ × P₂` over `R[G₁ × G₂]`
-(`TauCeti.tensorGroupAlgebraMatrix`) whose entry from `(p, q)` to `(p', q)` is the image of
-`m₁ p p'` under `G₁ → G₁ × G₂`, whose entry from `(p, q)` to `(p, q')` is `(-1) ^ ind₁ p` times
-the image of `m₂ q q'` under `G₂ → G₁ × G₂`, and whose other entries vanish
-(`TauCeti.tensorGroupAlgebraMatrix_apply`). Its differential is the tensor differential
-`D₁ ⊗ 1 + (-1) ^ ind₁ ⊗ D₂` (`TauCeti.sum_mul_tensorGroupAlgebraMatrix`), and it again
-squares to zero (`TauCeti.sum_tensorGroupAlgebraMatrix_mul_tensorGroupAlgebraMatrix`). This is
-the matrix of the product of two Morse functions, read in the group ring of the product of the
-fundamental groups.
+Given two such matrices $`m_1` on $`P_1` over $`R[G_1]` and $`m_2` on $`P_2` over $`R[G_2]`, their
+*tensor product* is the matrix on $`P_1 \times P_2` over $`R[G_1 \times G_2]`
+({forward}`TauCeti.tensorGroupAlgebraMatrix`) whose entry from $`(p, q)` to $`(p', q)` is the image
+of $`m_1 p p'` under $`G_1 \to G_1 \times G_2`, whose entry from $`(p, q)` to $`(p, q')` is
+$`(-1)^{\operatorname{ind}_1(p)}` times the image of $`m_2 q q'` under $`G_2 \to G_1 \times G_2`,
+and whose other entries vanish ({forward}`TauCeti.tensorGroupAlgebraMatrix_apply`). Its differential
+is the tensor differential $`D_1 \otimes 1 + (-1)^{\operatorname{ind}_1} \otimes D_2`
+({forward}`TauCeti.sum_mul_tensorGroupAlgebraMatrix`), and it again squares to zero
+({forward}`TauCeti.sum_tensorGroupAlgebraMatrix_mul_tensorGroupAlgebraMatrix`). This is the matrix
+of the product of two Morse functions, read in the group ring of the product of the fundamental
+groups.
 
-The main theorem is a Künneth statement for acyclicity away from a minimum: if the twisted
-complexes of `m₁` and `m₂` are acyclic away from `q₁` and `q₂`, where `q₂` is a cycle, as a
-generator of least index is, and the entries of `m₂` into `q₂` have augmentation zero, then the
-twisted complex of the tensor product is acyclic away from `(q₁, q₂)`
-(`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq`). The conditions at the minimum
-pass to `(q₁, q₂)` (`TauCeti.tensorGroupAlgebraMatrix_mk_eq_zero`,
-`TauCeti.augmentation_tensorGroupAlgebraMatrix_mk_eq_zero`), so the statement can be iterated over
-finitely many factors.
+The main theorem is a Künneth statement for acyclicity away from a minimum: if the twisted complexes
+of $`m_1` and $`m_2` are acyclic away from $`q_1` and $`q_2`, where $`q_2` is a cycle, as a
+generator of least index is, and the entries of $`m_2` into $`q_2` have augmentation zero, then the
+twisted complex of the tensor product is acyclic away from $`(q_1, q_2)`
+({forward}`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq`). The conditions at the
+minimum pass to $`(q_1, q_2)` ({forward}`TauCeti.tensorGroupAlgebraMatrix_mk_eq_zero`,
+{forward}`TauCeti.augmentation_tensorGroupAlgebraMatrix_mk_eq_zero`), so the statement can be
+iterated over finitely many factors.
 
-The proof does not identify the homology of the tensor product. Projecting the coefficient at
-`q₂` along `G₁ × G₂ → G₁` is a chain map onto the complex of `m₁`, with a section that puts a
-function on `P₁` at `q₂`. A cycle `v` is thus the boundary of the section of a primitive of its
-projection, which exists by the hypothesis on `m₁`, plus a cycle with zero projection. A cycle `u`
-with zero projection is a boundary by downward induction on the largest index in the first factor
-on which it is supported. At that index `k`, each row `q ↦ u (p, q)` with `ind₁ p = k` is a cycle
-of `m₂` with coefficients in `R[G₁ × G₂]`. Through the ring isomorphism
-`R[G₁ × G₂] ≅ R[G₂][G₁]` (`MonoidAlgebra.curryRingEquiv`), the coefficient of each element of
-`G₁` in it is a cycle over `R[G₂]`, acyclic away from `q₂`, so it is a boundary over `R[G₂]`, and
-so is the row. Subtracting the boundary of these primitives lowers the largest index.
+The proof does not identify the homology of the tensor product. Projecting the coefficient at $`q_2`
+along $`G_1 \times G_2 \to G_1` is a chain map onto the complex of $`m_1`, with a section that puts
+a function on $`P_1` at $`q_2`. A cycle $`v` is thus the boundary of the section of a primitive of
+its projection, which exists by the hypothesis on $`m_1`, plus a cycle with zero projection. A cycle
+$`u` with zero projection is a boundary by downward induction on the largest index in the first
+factor on which it is supported. At that index $`k`, each row $`q \mapsto u (p, q)` with
+$`\operatorname{ind}_1(p) = k` is a cycle of $`m_2` with coefficients in $`R[G_1 \times G_2]`.
+Through the ring isomorphism $`R[G_1 \times G_2] \cong R[G_2][G_1]`
+({name}`MonoidAlgebra.curryRingEquiv`), the coefficient of each element of $`G_1` in it is a cycle
+over $`R[G_2]`, acyclic away from $`q_2`, so it is a boundary over $`R[G_2]`, and so is the row.
+Subtracting the boundary of these primitives lowers the largest index.
 
 A second form of the main theorem
-(`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq_of_forall_le`) drops the
-hypothesis that `m₁` squares to zero, asking instead that `m₂` has entries only from a generator to
-one of index one less and that `q₂` has minimal index. Its proof has two steps.
+({forward}`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq_of_forall_le`) drops the
+hypothesis that $`m_1` squares to zero, asking instead that $`m_2` has entries only from a generator
+to one of index one less and that $`q_2` has minimal index. Its proof has two steps.
 
-* **A contracting homotopy.** Since a group algebra is free as an `R`-module, the complex
-  `P₂ → R[G₂]` of `m₂` contracts onto the generator `q₂` through an `R`-linear map `h` raising the
-  index by one, `D h + h D = id - ε(· q₂) e_q₂`
-  (`TauCeti.exists_twistedDifferential_homotopy_of_acyclic`).
-* **The tensor product.** `MonoidAlgebra.piTensorEquiv`, built from Mathlib's
-  `MonoidAlgebra.tensorEquiv`, identifies `(P₁ → R[G₁]) ⊗[R] (P₂ → R[G₂])` with
-  `P₁ × P₂ → R[G₁ × G₂]`, carrying the Koszul differential `D₁ ⊗ 1 + τ ⊗ D₂`, for the Koszul twist
-  `τ` of the grading of `P₁ → R[G₁]` with `p` in degree `-ind₁ p`, to the twisted differential of
-  the tensor product (`TauCeti.twistedDifferential_tensorGroupAlgebraMatrix_piTensorEquiv`).
-  Tensoring the contraction of the second factor with the first
-  (`TauCeti.LinearContraction.lTensor`) contracts the tensor product onto `(P₁ → R[G₁]) ⊗[R] R`,
-  where the twisted differential of `m₁` is acyclic away from `q₁`, and a cycle whose projection
-  is a boundary is a boundary (`TauCeti.LinearContraction.exists_dM_eq_of_proj_eq_dN`).
+* *A contracting homotopy.* Since a group algebra is free as an $`R`-module, the complex
+  $`P_2 \to R[G_2]` of $`m_2` contracts onto the generator $`q_2` through an $`R`-linear map $`h`
+  raising the index by one, $`D h + h D = \operatorname{id} - \varepsilon(\cdot(q_2))\, e_{q_2}`
+  ({name}`TauCeti.exists_twistedDifferential_homotopy_of_acyclic`).
+* *The tensor product.* {name}`MonoidAlgebra.piTensorEquiv`, built from Mathlib's
+  {name}`MonoidAlgebra.tensorEquiv`, identifies $`(P_1 \to R[G_1]) \otimes_{R} (P_2 \to R[G_2])`
+  with $`P_1 \times P_2 \to R[G_1 \times G_2]`, carrying the Koszul differential
+  $`D_1 \otimes 1 + \tau \otimes D_2`, for the Koszul twist $`\tau` of the grading of
+  $`P_1 \to R[G_1]` with $`p` in degree $`-\operatorname{ind}_1(p)`, to the twisted differential of
+  the tensor product
+  ({forward}`TauCeti.twistedDifferential_tensorGroupAlgebraMatrix_piTensorEquiv`). Tensoring the
+  contraction of the second factor with the first ({name}`TauCeti.LinearContraction.lTensor`)
+  contracts the tensor product onto $`(P_1 \to R[G_1]) \otimes_{R} R`, where the twisted
+  differential of $`m_1` is acyclic away from $`q_1`, and a cycle whose projection is a boundary is
+  a boundary ({name}`TauCeti.LinearContraction.exists_dM_eq_of_proj_eq_dN`).
 
 ## Main definitions
 
-* `TauCeti.tensorGroupAlgebraMatrix`: the tensor product of two matrices over monoid algebras.
+* {forward}`TauCeti.tensorGroupAlgebraMatrix`: the tensor product of two matrices over monoid
+  algebras.
 
 ## Main results
 
-* `TauCeti.sum_mul_tensorGroupAlgebraMatrix`: the differential of the tensor product is
-  `D₁ ⊗ 1 + (-1) ^ ind₁ ⊗ D₂`.
-* `TauCeti.sum_tensorGroupAlgebraMatrix_mul_tensorGroupAlgebraMatrix`: the tensor product of
-  matrices which square to zero squares to zero.
-* `TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq`: the tensor product of twisted
-  complexes acyclic away from minima is acyclic away from their pair.
-* `TauCeti.twistedDifferential_tensorGroupAlgebraMatrix_piTensorEquiv`: under
-  `MonoidAlgebra.piTensorEquiv`, the twisted differential of the tensor product is the Koszul
-  differential `D₁ ⊗ 1 + τ ⊗ D₂`.
-* `TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq_of_forall_le`: the same
-  acyclicity without assuming that `m₁` squares to zero, for `q₂` of minimal index.
-* `TauCeti.tensorGroupAlgebraMatrix_mk_eq_zero`,
-  `TauCeti.augmentation_tensorGroupAlgebraMatrix_mk_eq_zero`: the pair of minima is again a cycle
-  into which every entry has augmentation zero.
+* {forward}`TauCeti.sum_mul_tensorGroupAlgebraMatrix`: the differential of the tensor product is
+  $`D_1 \otimes 1 + (-1)^{\operatorname{ind}_1} \otimes D_2`.
+* {forward}`TauCeti.sum_tensorGroupAlgebraMatrix_mul_tensorGroupAlgebraMatrix`: the tensor product
+  of matrices which square to zero squares to zero.
+* {forward}`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq`: the tensor product of
+  twisted complexes acyclic away from minima is acyclic away from their pair.
+* {forward}`TauCeti.twistedDifferential_tensorGroupAlgebraMatrix_piTensorEquiv`: under
+  {name}`MonoidAlgebra.piTensorEquiv`, the twisted differential of the tensor product is the Koszul
+  differential $`D_1 \otimes 1 + \tau \otimes D_2`.
+* {forward}`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq_of_forall_le`: the same
+  acyclicity without assuming that $`m_1` squares to zero, for $`q_2` of minimal index.
+* {forward}`TauCeti.tensorGroupAlgebraMatrix_mk_eq_zero`,
+  {forward}`TauCeti.augmentation_tensorGroupAlgebraMatrix_mk_eq_zero`: the pair of minima is again a
+  cycle into which every entry has augmentation zero.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (the fibration theorem).
-* K. S. Brown, *Cohomology of groups*, Graduate Texts in Mathematics 87, Springer, 1982, §V.1
+* K. S. Brown, _Cohomology of groups_, Graduate Texts in Mathematics 87, Springer, 1982, §V.1
   (tensor products of projective resolutions over group rings of products).
-* C. Weibel, *An Introduction to Homological Algebra*, Section 2.7, for the tensor product of
+* C. Weibel, _An Introduction to Homological Algebra_, Section 2.7, for the tensor product of
   complexes and its Koszul sign.
 -/
 
@@ -124,12 +132,13 @@ variable {R : Type*} [CommRing R]
 variable {G₁ G₂ : Type*} [Monoid G₁] [Monoid G₂] {P₁ P₂ : Type*} [DecidableEq P₁]
   [DecidableEq P₂]
 
-/-- **The tensor product of two matrices over monoid algebras.** For matrices `m₁` on `P₁` over
-`R[G₁]` and `m₂` on `P₂` over `R[G₂]`, with `P₁` graded by `ind₁`, the matrix on `P₁ × P₂` over
-`R[G₁ × G₂]` whose entry from `(p, q)` to `(p', q')` is the image of `m₁ p p'` if `q = q'`, plus
-`(-1) ^ ind₁ p` times the image of `m₂ q q'` if `p = p'`, the images being taken along the
-inclusions `G₁ → G₁ × G₂` and `G₂ → G₁ × G₂`. Its differential is the tensor differential
-`D₁ ⊗ 1 + (-1) ^ ind₁ ⊗ D₂` with the Koszul sign. -/
+/-- *The tensor product of two matrices over monoid algebras.* For matrices {lean}`m₁` on {lean}`P₁`
+over $`R[G_1]` and {lean}`m₂` on {lean}`P₂` over $`R[G_2]`, with {lean}`P₁` graded by {lean}`ind₁`,
+the matrix on $`P_1 \times P_2` over $`R[G_1 \times G_2]` whose entry from $`(p, q)` to $`(p', q')`
+is the image of $`m_1 p p'` if $`q = q'`, plus $`(-1)^{\operatorname{ind}_1(p)}` times the image of
+$`m_2 q q'` if $`p = p'`, the images being taken along the inclusions $`G_1 \to G_1 \times G_2` and
+$`G_2 \to G_1 \times G_2`. Its differential is the tensor differential
+$`D_1 \otimes 1 + (-1)^{\operatorname{ind}_1} \otimes D_2` with the Koszul sign. -/
 def tensorGroupAlgebraMatrix (ind₁ : P₁ → ℤ) (m₁ : P₁ → P₁ → MonoidAlgebra R G₁)
     (m₂ : P₂ → P₂ → MonoidAlgebra R G₂) (x y : P₁ × P₂) : MonoidAlgebra R (G₁ × G₂) :=
   (if x.2 = y.2 then mapDomainRingHom R (MonoidHom.inl G₁ G₂) (m₁ x.1 y.1) else 0) +
@@ -151,10 +160,11 @@ theorem tensorGroupAlgebraMatrix_apply (x y : P₁ × P₂) :
 
 variable [Fintype P₁] [Fintype P₂]
 
-/-- **The differential of the tensor product** is `D₁ ⊗ 1 + (-1) ^ ind₁ ⊗ D₂`: right
-multiplication by the tensor product sends `v` to the function whose value at `(p', q')` is
-`Σ_p v (p, q') * m₁ p p' + (-1) ^ ind₁ p' Σ_q v (p', q) * m₂ q q'`, with the entries mapped into
-`R[G₁ × G₂]`. -/
+/-- *The differential of the tensor product* is
+$`D_1 \otimes 1 + (-1)^{\operatorname{ind}_1} \otimes D_2`: right multiplication by the tensor
+product sends {lean}`v` to the function whose value at $`(p', q')` is
+$`\Sigma_p v(p, q') \cdot m_1(p, p') + (-1)^{\operatorname{ind}_1(p')} \Sigma_q v(p', q) \cdot m_2(q, q')`,
+with the entries mapped into $`R[G_1 \times G_2]`. -/
 theorem sum_mul_tensorGroupAlgebraMatrix (v : P₁ × P₂ → MonoidAlgebra R (G₁ × G₂))
     (y : P₁ × P₂) :
     ∑ x, v x * tensorGroupAlgebraMatrix ind₁ m₁ m₂ x y =
@@ -169,8 +179,8 @@ theorem sum_mul_tensorGroupAlgebraMatrix (v : P₁ × P₂ → MonoidAlgebra R (
   · rw [Finset.sum_comm]
     simp [Finset.sum_ite_eq']
 
-/-- **The tensor product of matrices which square to zero squares to zero**, provided the entries
-of `m₁` join generators whose indices differ by one, so that the two mixed terms carry opposite
+/-- *The tensor product of matrices which square to zero squares to zero*, provided the entries of
+{lean}`m₁` join generators whose indices differ by one, so that the two mixed terms carry opposite
 Koszul signs. -/
 theorem sum_tensorGroupAlgebraMatrix_mul_tensorGroupAlgebraMatrix
     (hdeg₁ : ∀ x y, ind₁ y + 1 ≠ ind₁ x → m₁ x y = 0) (hsq₁ : ∀ x y, ∑ z, m₁ x z * m₁ z y = 0)
@@ -197,16 +207,16 @@ theorem sum_tensorGroupAlgebraMatrix_mul_tensorGroupAlgebraMatrix
       neg_add_cancel]
 
 omit [Fintype P₁] [Fintype P₂] in
-/-- If `q₁` and `q₂` are cycles of `m₁` and `m₂`, with no entries out of them, then so is
-`(q₁, q₂)` for the tensor product. -/
+/-- If {lean}`q₁` and {lean}`q₂` are cycles of {lean}`m₁` and {lean}`m₂`, with no entries out of
+them, then so is $`(q_1, q_2)` for the tensor product. -/
 theorem tensorGroupAlgebraMatrix_mk_eq_zero {q₁ : P₁} {q₂ : P₂} (hq₁ : ∀ p, m₁ q₁ p = 0)
     (hq₂ : ∀ q, m₂ q₂ q = 0) (y : P₁ × P₂) :
     tensorGroupAlgebraMatrix ind₁ m₁ m₂ (q₁, q₂) y = 0 := by
   simp [tensorGroupAlgebraMatrix_apply, hq₁, hq₂]
 
 omit [Fintype P₁] [Fintype P₂] in
-/-- If the entries of `m₁` into `q₁` and those of `m₂` into `q₂` have augmentation zero, then so
-do the entries of the tensor product into `(q₁, q₂)`. -/
+/-- If the entries of {lean}`m₁` into {lean}`q₁` and those of {lean}`m₂` into {lean}`q₂` have
+augmentation zero, then so do the entries of the tensor product into $`(q_1, q_2)`. -/
 theorem augmentation_tensorGroupAlgebraMatrix_mk_eq_zero {q₁ : P₁} {q₂ : P₂}
     (hε₁ : ∀ p, augmentation R G₁ (m₁ p q₁) = 0) (hε₂ : ∀ q, augmentation R G₂ (m₂ q q₂) = 0)
     (x : P₁ × P₂) :
@@ -218,9 +228,10 @@ theorem augmentation_tensorGroupAlgebraMatrix_mk_eq_zero {q₁ : P₁} {q₂ : P
 /-! ### Slicing along the first factor -/
 
 omit [DecidableEq P₂] in
-/-- A cycle of `m₂` with coefficients in `R[G₁ × G₂]` whose coefficient at `q₂` projects to zero
-along `G₁ × G₂ → G₁` is a boundary, if the complex of `m₂` over `R[G₂]` is acyclic away from
-`q₂`: its coefficients under `R[G₁ × G₂] ≅ R[G₂][G₁]` are cycles over `R[G₂]`. -/
+/-- A cycle of {lean}`m₂` with coefficients in $`R[G_1 \times G_2]` whose coefficient at {lean}`q₂`
+projects to zero along $`G_1 \times G_2 \to G_1` is a boundary, if the complex of {lean}`m₂` over
+$`R[G_2]` is acyclic away from {lean}`q₂`: its coefficients under
+$`R[G_1 \times G_2] \cong R[G_2][G_1]` are cycles over $`R[G_2]`. -/
 private theorem exists_sum_mul_mapDomain_inr_eq {q₂ : P₂}
     (hres₂ : ∀ v : P₂ → MonoidAlgebra R G₂,
       twistedDifferential m₂ (trivialGrading R (MonoidAlgebra R G₂)) 0 v = 0 →
@@ -266,12 +277,13 @@ private theorem exists_sum_mul_mapDomain_inr_eq {q₂ : P₂}
 
 /-! ### The projection onto the first factor and its section -/
 
-/-- The coefficient at `q₂` of a function on `P₁ × P₂`, projected along `G₁ × G₂ → G₁`. -/
+/-- The coefficient at {lean}`q₂` of a function on $`P_1 \times P_2`, projected along
+$`G_1 \times G_2 \to G_1`. -/
 private def tensorProj (q₂ : P₂) (v : P₁ × P₂ → MonoidAlgebra R (G₁ × G₂)) (p : P₁) :
     MonoidAlgebra R G₁ :=
   mapDomainRingHom R (MonoidHom.fst G₁ G₂) (v (p, q₂))
 
-/-- A function on `P₁` placed at `q₂`, mapped along `G₁ → G₁ × G₂`. -/
+/-- A function on {lean}`P₁` placed at {lean}`q₂`, mapped along $`G_1 \to G_1 \times G_2`. -/
 private def tensorSect (q₂ : P₂) (f : P₁ → MonoidAlgebra R G₁) (x : P₁ × P₂) :
     MonoidAlgebra R (G₁ × G₂) :=
   if x.2 = q₂ then mapDomainRingHom R (MonoidHom.inl G₁ G₂) (f x.1) else 0
@@ -294,8 +306,8 @@ private theorem tensorSect_zero (q₂ : P₂) :
   funext x
   simp [tensorSect]
 
-/-- The projection is a chain map onto the complex of `m₁`, when the entries of `m₂` into `q₂`
-have augmentation zero. -/
+/-- The projection is a chain map onto the complex of {lean}`m₁`, when the entries of {lean}`m₂`
+into {lean}`q₂` have augmentation zero. -/
 private theorem tensorProj_twistedDifferential {q₂ : P₂}
     (hε₂ : ∀ q, augmentation R G₂ (m₂ q q₂) = 0) (v : P₁ × P₂ → MonoidAlgebra R (G₁ × G₂)) :
     tensorProj q₂
@@ -309,7 +321,8 @@ private theorem tensorProj_twistedDifferential {q₂ : P₂}
     mapDomainRingHom_fst_mapDomainRingHom_inr, hε₂, single_zero, mul_zero, Finset.sum_const_zero,
     smul_zero, add_zero]
 
-/-- The section is a chain map from the complex of `m₁`, when `q₂` is a cycle of `m₂`. -/
+/-- The section is a chain map from the complex of {lean}`m₁`, when {lean}`q₂` is a cycle of
+{lean}`m₂`. -/
 private theorem twistedDifferential_tensorSect {q₂ : P₂} (hq₂ : ∀ q, m₂ q₂ q = 0)
     (f : P₁ → MonoidAlgebra R G₁) :
     twistedDifferential (tensorGroupAlgebraMatrix ind₁ m₁ m₂)
@@ -323,10 +336,10 @@ private theorem twistedDifferential_tensorSect {q₂ : P₂} (hq₂ : ∀ q, m�
 
 /-! ### Acyclicity away from the minimum -/
 
-/-- **The inductive step.** Let `u` be a cycle of the tensor product with zero projection,
-vanishing at every generator whose first index exceeds `k`. Then some `w` with zero projection,
-vanishing off the first index `k`, has boundary equal to `u` at every generator of first index at
-least `k`. -/
+/-- *The inductive step.* Let {lean}`u` be a cycle of the tensor product with zero projection,
+vanishing at every generator whose first index exceeds {lean}`k`. Then some $`w` with zero
+projection, vanishing off the first index {lean}`k`, has boundary equal to {lean}`u` at every
+generator of first index at least {lean}`k`. -/
 private theorem exists_twistedDifferential_eq_of_le
     (hdeg₁ : ∀ x y, ind₁ y + 1 ≠ ind₁ x → m₁ x y = 0) {q₂ : P₂} (hq₂ : ∀ q, m₂ q₂ q = 0)
     (hres₂ : ∀ v : P₂ → MonoidAlgebra R G₂,
@@ -383,7 +396,7 @@ private theorem exists_twistedDifferential_eq_of_le
       hu x hx]
 
 /-- A cycle of the tensor product with zero projection, vanishing above the first index
-`k₀ + n`, where `k₀` is below every first index, is a boundary. -/
+$`k_0 + n`, where {lean}`k₀` is below every first index, is a boundary. -/
 private theorem exists_twistedDifferential_eq_of_tensorProj_eq_zero
     (hdeg₁ : ∀ x y, ind₁ y + 1 ≠ ind₁ x → m₁ x y = 0) (hsq₁ : ∀ x y, ∑ z, m₁ x z * m₁ z y = 0)
     (hsq₂ : ∀ x y, ∑ z, m₂ x z * m₂ z y = 0) {q₂ : P₂} (hq₂ : ∀ q, m₂ q₂ q = 0)
@@ -416,14 +429,15 @@ private theorem exists_twistedDifferential_eq_of_tensorProj_eq_zero
         sub_self])
     exact ⟨w' + w, by rw [map_add, hw', sub_add_cancel]⟩
 
-/-- **Acyclicity away from the minimum passes to tensor products over group algebras.** Let `m₁`
-and `m₂` be matrices over `R[G₁]` and `R[G₂]` which square to zero, the entries of `m₁` joining
-generators whose indices differ by one. Suppose that the twisted complexes of `m₁` and `m₂` are
-acyclic away from `q₁` and `q₂`: every cycle whose coefficient at `q₁`, respectively `q₂`, has
-augmentation zero is a boundary. Suppose moreover that `q₂` is a cycle, `m₂ q₂ q = 0`, as for a
-generator of least index, and that the entries of `m₂` into `q₂` have augmentation zero. Then every
-cycle of the twisted complex of the tensor product over `R[G₁ × G₂]` whose coefficient at
-`(q₁, q₂)` has augmentation zero is a boundary. -/
+/-- *Acyclicity away from the minimum passes to tensor products over group algebras.* Let {lean}`m₁`
+and {lean}`m₂` be matrices over $`R[G_1]` and $`R[G_2]` which square to zero, the entries of
+{lean}`m₁` joining generators whose indices differ by one. Suppose that the twisted complexes of
+{lean}`m₁` and {lean}`m₂` are acyclic away from {lean}`q₁` and {lean}`q₂`: every cycle whose
+coefficient at {lean}`q₁`, respectively {lean}`q₂`, has augmentation zero is a boundary. Suppose
+moreover that {lean}`q₂` is a cycle, $`m_2 q_2 q = 0`, as for a generator of least index, and that
+the entries of {lean}`m₂` into {lean}`q₂` have augmentation zero. Then every cycle of the twisted
+complex of the tensor product over $`R[G_1 \times G_2]` whose coefficient at $`(q_1, q_2)` has
+augmentation zero is a boundary. -/
 theorem exists_twistedDifferential_tensorGroupAlgebraMatrix_eq
     (hdeg₁ : ∀ x y, ind₁ y + 1 ≠ ind₁ x → m₁ x y = 0) (hsq₁ : ∀ x y, ∑ z, m₁ x z * m₁ z y = 0)
     (hsq₂ : ∀ x y, ∑ z, m₂ x z * m₂ z y = 0) {q₁ : P₁} {q₂ : P₂} (hq₂ : ∀ q, m₂ q₂ q = 0)
@@ -467,10 +481,11 @@ theorem exists_twistedDifferential_tensorGroupAlgebraMatrix_eq
 
 /-! ### The contraction of the second factor -/
 
-/-- **The twisted complex of the tensor product is the Koszul tensor product.** Under
-`MonoidAlgebra.piTensorEquiv`, the twisted differential of `TauCeti.tensorGroupAlgebraMatrix` is
-the Koszul differential `D₁ ⊗ 1 + τ ⊗ D₂`, where `τ` is the Koszul twist of the grading of
-`P₁ → R[G₁]` with the generator `p` in degree `-ind₁ p`. -/
+/-- *The twisted complex of the tensor product is the Koszul tensor product.* Under
+{name}`MonoidAlgebra.piTensorEquiv`, the twisted differential of
+{name}`TauCeti.tensorGroupAlgebraMatrix` is the Koszul differential
+$`D_1 \otimes 1 + \tau \otimes D_2`, where $`\tau` is the Koszul twist of the grading of
+$`P_1 \to R[G_1]` with the generator $`p` in degree $`-\operatorname{ind}_1(p)`. -/
 theorem twistedDifferential_tensorGroupAlgebraMatrix_piTensorEquiv
     (z : (P₁ → MonoidAlgebra R G₁) ⊗[R] (P₂ → MonoidAlgebra R G₂)) :
     twistedDifferential (tensorGroupAlgebraMatrix ind₁ m₁ m₂) (trivialGrading R _) 0
@@ -506,16 +521,17 @@ theorem twistedDifferential_tensorGroupAlgebraMatrix_piTensorEquiv
     simp only [Units.smul_def, map_zsmul, map_mul, smul_mul_assoc, mul_smul_comm, mul_assoc]
 
 variable {ind₁ m₁ m₂} in
-/-- **Acyclicity away from the minimum passes to the Koszul tensor product, for a second factor
-with a minimal generator.** Let `m₁` be a matrix over `R[G₁]` on `P₁`, with entries only from a
-generator to one of index one less, whose twisted complex is acyclic away from `q₁`: every cycle
-whose coefficient at `q₁` has augmentation zero is a boundary. Let `m₂` be a matrix over `R[G₂]` on
-`P₂` graded by `ind₂`, with entries only from a generator to one of index one less and squaring to
-zero, `q₂` a generator of minimal index, into which every entry `m₂ q q₂` has augmentation zero, and
-suppose that its twisted complex is acyclic away from `q₂`. Then the twisted complex of the tensor
-product (`TauCeti.tensorGroupAlgebraMatrix`) over `R[G₁ × G₂]` is acyclic away from `(q₁, q₂)`.
-Unlike `TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq`, `m₁` need not square to
-zero. -/
+/-- *Acyclicity away from the minimum passes to the Koszul tensor product, for a second factor with
+a minimal generator.* Let {lean}`m₁` be a matrix over $`R[G_1]` on {lean}`P₁`, with entries only
+from a generator to one of index one less, whose twisted complex is acyclic away from {lean}`q₁`:
+every cycle whose coefficient at {lean}`q₁` has augmentation zero is a boundary. Let {lean}`m₂` be a
+matrix over $`R[G_2]` on {lean}`P₂` graded by {lean}`ind₂`, with entries only from a generator to
+one of index one less and squaring to zero, {lean}`q₂` a generator of minimal index, into which
+every entry $`m_2 q q_2` has augmentation zero, and suppose that its twisted complex is acyclic away
+from {lean}`q₂`. Then the twisted complex of the tensor product
+({name}`TauCeti.tensorGroupAlgebraMatrix`) over $`R[G_1 \times G_2]` is acyclic away from
+$`(q_1, q_2)`. Unlike {name}`TauCeti.exists_twistedDifferential_tensorGroupAlgebraMatrix_eq`,
+{lean}`m₁` need not square to zero. -/
 theorem exists_twistedDifferential_tensorGroupAlgebraMatrix_eq_of_forall_le {ind₂ : P₂ → ℤ}
     (hdeg₁ : ∀ x y, ind₁ y + 1 ≠ ind₁ x → m₁ x y = 0) {q₁ : P₁}
     (hres₁ : ∀ v : P₁ → MonoidAlgebra R G₁,

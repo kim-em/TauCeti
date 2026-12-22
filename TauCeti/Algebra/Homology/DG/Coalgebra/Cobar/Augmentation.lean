@@ -9,28 +9,36 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Augmentation
 public import TauCeti.Algebra.Homology.DG.Coalgebra.Cobar.TwistingCochain
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.LinearAlgebra.TensorAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical augmentation of the cobar construction
 
-The cobar construction `ΩC = T(s⁻¹ C)` of a noncounital DG coalgebra `C` over `R` carries a
-canonical DG algebra augmentation `IsNonCounitalDGCoalgebra.cobarAugmentation : ΩC ⟶ R` induced by
-the zero twisting cochain `C →ₗ[R] R`, annihilating every desuspended generator `s⁻¹ c`.
+The cobar construction $`\Omega C = T(s^{-1} C)` of a noncounital DG coalgebra $`C` over $`R`
+carries a canonical DG algebra augmentation $`\Omega C \to R` induced by the zero twisting cochain
+(an $`R`-linear map from $`C` to $`R`), annihilating every desuspended generator $`s^{-1} c`.
 
-Under `cobarTwistingCochainEquiv`, a DG algebra morphism `ΩC ⟶ A` into an augmented DG algebra
-`(A, ε_A)` intertwines augmentations if and only if its twisting cochain `τ : C →ₗ[R] A` lands in
-`ε_A.augmentationIdeal` (`IsNonCounitalDGCoalgebra.augmentedCobarTwistingCochainEquiv`).
+Under
+{forward (full := TauCeti.IsNonCounitalDGCoalgebra.cobarTwistingCochainEquiv)}`cobarTwistingCochainEquiv`,
+a DG algebra morphism $`\Omega C \to A` into an augmented DG algebra $`(A, \varepsilon_A)`
+intertwines augmentations if and only if its twisting cochain $`\tau`, an $`R`-linear map from $`C`
+to $`A`, lands in the augmentation ideal $`\ker \varepsilon_A`
+({forward (full := TauCeti.IsNonCounitalDGCoalgebra.augmentedCobarTwistingCochainEquiv)}`IsNonCounitalDGCoalgebra.augmentedCobarTwistingCochainEquiv`).
 
-The augmentation ideal `Ω⁺C` is spanned by the nonempty products of generators
-(`IsNonCounitalDGCoalgebra.cobarAugmentation_augmentationIdeal_eq_span_tprod`), odd derivations
-mapping generators into `Ω⁺C` preserve it (`cobarAugmentation_derivation_eq_zero`), and the grading
-and differential of `ΩC` restrict to `Ω⁺C` (`IsNonCounitalDGCoalgebra.cobarReducedGrading`,
-`IsNonCounitalDGCoalgebra.cobarReducedDifferential`).
+The augmentation ideal $`\Omega^+C` is spanned by the nonempty products of generators
+({forward (full := TauCeti.IsNonCounitalDGCoalgebra.cobarAugmentation_augmentationIdeal_eq_span_tprod)}`IsNonCounitalDGCoalgebra.cobarAugmentation_augmentationIdeal_eq_span_tprod`),
+odd derivations mapping generators into $`\Omega^+C` preserve it
+({forward (full := TauCeti.IsNonCounitalDGCoalgebra.cobarAugmentation_derivation_eq_zero)}`cobarAugmentation_derivation_eq_zero`),
+and the grading and differential of $`\Omega C` restrict to $`\Omega^+C`
+({forward (full := TauCeti.IsNonCounitalDGCoalgebra.cobarReducedGrading)}`IsNonCounitalDGCoalgebra.cobarReducedGrading`,
+{forward (full := TauCeti.IsNonCounitalDGCoalgebra.cobarReducedDifferential)}`IsNonCounitalDGCoalgebra.cobarReducedDifferential`).
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Section 2.2.
-* B. Keller, *A-infinity algebras, modules and functor categories*, Section 4.
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Section 2.2.
+* B. Keller, _A-infinity algebras, modules and functor categories_, Section 4.
 -/
 
 public section
@@ -49,7 +57,8 @@ namespace IsNonCounitalDGCoalgebra
 
 variable (hC : IsNonCounitalDGCoalgebra G Δ dC)
 
-/-- The canonical augmentation `ΩC ⟶ R` of the cobar construction, sending `ι c` to `0`. -/
+/-- The canonical augmentation $`\Omega C \to R` of the cobar construction, sending $`\iota c` to
+$`0`. -/
 noncomputable def cobarAugmentation : DGAlgAugmentation hC.isDGAlgebra_cobarDifferential :=
   hC.cobarLift (isDGAlgebra_trivialGrading R) 0
     (isTwistingCochain_zero G Δ dC (trivialGrading R R) 0)
@@ -74,7 +83,8 @@ theorem ι_mem_cobarAugmentation_augmentationIdeal (c : C) :
     ι R c ∈ hC.cobarAugmentation.augmentationIdeal :=
   hC.cobarAugmentation.mem_augmentationIdeal.2 (hC.cobarAugmentation_ι c)
 
-/-- An odd derivation of `Ω C` mapping generators into `Ω⁺ C` maps all of `Ω C` into `Ω⁺ C`. -/
+/-- An odd derivation of $`\Omega C` mapping generators into $`\Omega^+ C` maps all of $`\Omega C`
+into $`\Omega^+ C`. -/
 theorem cobarAugmentation_derivation_eq_zero {f : C →ₗ[R] TensorAlgebra R C}
     (hf : ∀ c, hC.cobarAugmentation (f c) = 0) (x : TensorAlgebra R C) :
     hC.cobarAugmentation (tensorAlgebraDerivation (G.shift (-1)) f x) = 0 := by
@@ -115,7 +125,8 @@ theorem cobarAugmentation_augmentationIdeal_le_iff {S : Submodule R (TensorAlgeb
   rw [hC.cobarAugmentation_augmentationIdeal_eq_span_tprod, Submodule.span_le]
   exact ⟨fun h n x ↦ h ⟨n, x, rfl⟩, fun h _ ⟨n, x, hx⟩ ↦ hx ▸ h n x⟩
 
-/-- The internal grading inherited by the augmentation ideal `Ω⁺ C` of the cobar construction. -/
+/-- The internal grading inherited by the augmentation ideal $`\Omega^+ C` of the cobar
+construction. -/
 noncomputable def cobarReducedGrading :
     InternalGrading R hC.cobarAugmentation.augmentationIdeal.toSubmodule ℤ :=
   (InternalGrading.ofDecomposition (tensorAlgebraPiece (G.shift (-1)))).submodule _
@@ -127,7 +138,7 @@ noncomputable def cobarReducedGrading :
     x ∈ hC.cobarReducedGrading.piece p ↔
       (x : TensorAlgebra R C) ∈ tensorAlgebraPiece (G.shift (-1)) p := by simp [cobarReducedGrading]
 
-/-- The cobar differential restricted to the augmentation ideal `Ω⁺ C`. -/
+/-- The cobar differential restricted to the augmentation ideal $`\Omega^+ C`. -/
 noncomputable def cobarReducedDifferential :
     Module.End R hC.cobarAugmentation.augmentationIdeal.toSubmodule :=
   (cobarDifferential G Δ dC).restrict fun x _ ↦ hC.cobarAugmentation.map_mem_augmentationIdeal x
@@ -151,16 +162,17 @@ section Target
 variable {A : Type uA} [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
   {dA : A →ₗ[R] A} {hA : IsDGAlgebra 𝒜 dA} (eA : DGAlgAugmentation hA)
 
-/-- A DG algebra morphism `ΩC ⟶ A` preserves augmentations if and only if its associated twisting
-cochain takes values in `eA.augmentationIdeal`. -/
+/-- A DG algebra morphism $`\Omega C \to A` preserves augmentations if and only if its associated
+twisting cochain takes values in {lean}`eA.augmentationIdeal`. -/
 theorem comp_eq_cobarAugmentation_iff (φ : DGAlgHom hC.isDGAlgebra_cobarDifferential hA) :
     eA.comp φ = hC.cobarAugmentation ↔
       ∀ c, (hC.cobarTwistingCochainEquiv hA φ).val c ∈ eA.augmentationIdeal :=
   ⟨fun h c ↦ by simpa [DGAlgAugmentation.mem_augmentationIdeal] using congrArg (· (ι R c)) h,
     fun h ↦ hC.cobarHom_ext _ fun c ↦ by simpa [DGAlgAugmentation.mem_augmentationIdeal] using h c⟩
 
-/-- The **augmented cobar universal property**: augmentation-preserving DG algebra morphisms
-`ΩC ⟶ A` correspond bijectively to twisting cochains `C →ₗ[R] A` landing in `ker ε_A`. -/
+/-- The *augmented cobar universal property*: augmentation-preserving DG algebra morphisms
+$`\Omega C \to A` correspond bijectively to twisting cochains {lean}`C →ₗ[R] A` landing in
+$`\ker \varepsilon_A`. -/
 noncomputable def augmentedCobarTwistingCochainEquiv :
     {φ : DGAlgHom hC.isDGAlgebra_cobarDifferential hA // eA.comp φ = hC.cobarAugmentation} ≃
       {τ : C →ₗ[R] A // IsTwistingCochain G Δ dC 𝒜 dA τ ∧ ∀ c, τ c ∈ eA.augmentationIdeal} :=

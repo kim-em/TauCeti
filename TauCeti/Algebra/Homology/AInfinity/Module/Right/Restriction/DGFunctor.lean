@@ -8,53 +8,60 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.DGCategory
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Restriction.Basic
 public import TauCeti.CategoryTheory.DG.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of right A-infinity modules as a DG functor
 
-Let `f : A ⟶ B` be a morphism of `A∞` algebras with coaugmented bar map `F : Tᶜ(sA) ⟶ Tᶜ(sB)`.
-Restriction along `f` (`TauCeti.AInfinityRightModule.restrictScalars`) acts not only on module
-morphisms but on all cochains of the morphism complexes.  A cochain `φ` of degree `p` from `M` to
-`N` over `B` restricts to the cochain of degree `p` over `A` whose Taylor map is the Taylor map of
-`φ` read through `id ⊗ F`.  This is the unique cochain intertwined with `φ` by the maps `id ⊗ F` of
-cofree bar comodules (`TauCeti.AInfinityRightModule.homCochains.eq_restrictScalars_iff`).
+Let $`f : A \longrightarrow B` be a morphism of $`A_\infty` algebras with coaugmented bar map
+$`F : T^c(sA) \longrightarrow T^c(sB)`. Restriction along $`f`
+({name}`TauCeti.AInfinityRightModule.restrictScalars`) acts not only on module morphisms but on all
+cochains of the morphism complexes. A cochain $`\varphi` of degree $`p` from $`M` to $`N` over $`B`
+restricts to the cochain of degree $`p` over $`A` whose Taylor map is the Taylor map of $`\varphi`
+read through $`id \otimes F`. This is the unique cochain intertwined with $`\varphi` by the maps
+$`id \otimes F` of cofree bar comodules
+({forward}`TauCeti.AInfinityRightModule.homCochains.eq_restrictScalars_iff`).
 
 Restriction of cochains commutes with the differentials of the morphism complexes, preserves
 identities and composition, and on the closed degree-zero cochains it is the restriction of module
-morphisms.  Hence restriction is a DG functor between the DG categories of right `A∞` modules
-(`TauCeti.AInfinityRightModuleCat.restrictScalarsDGFunctor`), whose underlying functor on closed
-degree-zero morphisms is the restriction functor `TauCeti.AInfinityRightModuleCat.restrictScalars`.
-In particular it induces the restriction functor on homotopy categories of right `A∞` modules,
-through `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`.  This is the form of restriction
-through which an `A∞` quasi-isomorphism of algebras compares categories of modules up to homotopy.
+morphisms. Hence restriction is a DG functor between the DG categories of right $`A_\infty` modules
+({forward}`TauCeti.AInfinityRightModuleCat.restrictScalarsDGFunctor`), whose underlying functor on
+closed degree-zero morphisms is the restriction functor
+{name}`TauCeti.AInfinityRightModuleCat.restrictScalars`. In particular it induces the restriction
+functor on homotopy categories of right $`A_\infty` modules, through
+{name}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`. This is the form of restriction
+through which an $`A_\infty` quasi-isomorphism of algebras compares categories of modules up to
+homotopy.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.homCochains.restrictScalars`: the restriction of cochains of the
-  morphism complex along an `A∞` morphism.
-* `TauCeti.AInfinityRightModuleCat.restrictScalarsDGFunctor`: restriction along an `A∞` morphism as
-  a DG functor between the DG categories of right `A∞` modules.
+* {forward}`TauCeti.AInfinityRightModule.homCochains.restrictScalars`: the restriction of cochains
+  of the morphism complex along an $`A_\infty` morphism.
+* {forward}`TauCeti.AInfinityRightModuleCat.restrictScalarsDGFunctor`: restriction along an
+  $`A_\infty` morphism as a DG functor between the DG categories of right $`A_\infty` modules.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModule.homCochains.lTensor_coaugmentedBarMap_comp_restrictScalars` and
-  `TauCeti.AInfinityRightModule.homCochains.eq_restrictScalars_iff`: the restriction of a cochain
-  is the unique cochain intertwined with it by the maps `id ⊗ F`.
-* `TauCeti.AInfinityRightModule.homCochains.restrictScalars_homDifferential`: restriction of
-  cochains commutes with the differentials.
-* `TauCeti.AInfinityRightModule.homCochains.restrictScalars_comp` and
-  `TauCeti.AInfinityRightModule.homCochains.restrictScalars_id`: restriction of cochains preserves
-  composition and identities.
-* `TauCeti.AInfinityRightModule.homCochains.coe_restrictScalars_barMap`: on the bar map of a module
-  morphism, restriction of cochains is restriction of module morphisms.
-* `TauCeti.AInfinityRightModuleCat.dgMap_restrictScalarsDGFunctor_homEquivDGCycles`: the
+* {forward}`TauCeti.AInfinityRightModule.homCochains.lTensor_coaugmentedBarMap_comp_restrictScalars`
+  and {forward}`TauCeti.AInfinityRightModule.homCochains.eq_restrictScalars_iff`: the restriction of
+  a cochain is the unique cochain intertwined with it by the maps $`id \otimes F`.
+* {forward}`TauCeti.AInfinityRightModule.homCochains.restrictScalars_homDifferential`: restriction
+  of cochains commutes with the differentials.
+* {forward}`TauCeti.AInfinityRightModule.homCochains.restrictScalars_comp` and
+  {forward}`TauCeti.AInfinityRightModule.homCochains.restrictScalars_id`: restriction of cochains
+  preserves composition and identities.
+* {forward}`TauCeti.AInfinityRightModule.homCochains.coe_restrictScalars_barMap`: on the bar map of
+  a module morphism, restriction of cochains is restriction of module morphisms.
+* {forward}`TauCeti.AInfinityRightModuleCat.dgMap_restrictScalarsDGFunctor_homEquivDGCycles`: the
   underlying functor of the DG functor on closed degree-zero morphisms is the restriction
   functor.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* K. Lefèvre-Hasegawa, *Sur les A-infini catégories*, thèse de doctorat, Université Paris 7
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* K. Lefèvre-Hasegawa, _Sur les A-infini catégories_, thèse de doctorat, Université Paris 7
   (2003), Chapter 4.
 -/
 
@@ -83,8 +90,8 @@ namespace homCochains
 
 variable (f : AInfinityHom AA BB)
 
-/-- The cofree lift of the Taylor map of a cochain of degree `p` after `id ⊗ F` is a cochain of
-degree `p` between the restricted modules. -/
+/-- The cofree lift of the Taylor map of a cochain of degree {lean}`p` after $`id \otimes F` is a
+cochain of degree {lean}`p` between the restricted modules. -/
 private theorem cofreeLift_taylor_comp_mem {p : ℤ} (φ : homCochains MM NN p) :
     (Comodule.Hom.cofreeLift (C := TensorWords R A)
       ((Comodule.cofreeCounit R (TensorWords R B) N ∘ₗ
@@ -96,9 +103,9 @@ private theorem cofreeLift_taylor_comp_mem {p : ℤ} (φ : homCochains MM NN p) 
   simpa only [zero_add] using
     (isHomogeneous_taylor φ).comp (isHomogeneous_lTensor_coaugmentedBarMap f MM.grading)
 
-/-- The **restriction of a cochain** of degree `p` along an `A∞` morphism `f`: the cochain of
-degree `p` between the restricted modules whose Taylor map is the Taylor map of the cochain after
-`id ⊗ F`, for `F` the coaugmented bar map of `f`. -/
+/-- The *restriction of a cochain* of degree {lean}`p` along an $`A_\infty` morphism {lean}`f`: the
+cochain of degree {lean}`p` between the restricted modules whose Taylor map is the Taylor map of the
+cochain after $`id \otimes F`, for $`F` the coaugmented bar map of {lean}`f`. -/
 noncomputable def restrictScalars (p : ℤ) :
     homCochains MM NN p →ₗ[R] homCochains (MM.restrictScalars f) (NN.restrictScalars f) p where
   toFun φ := ⟨_, cofreeLift_taylor_comp_mem f φ⟩
@@ -111,7 +118,8 @@ noncomputable def restrictScalars (p : ℤ) :
     simp only [SetLike.val_smul, LinearMap.comp_smul, LinearMap.smul_comp,
       Comodule.Hom.cofreeLift_toLinearMap, LinearMap.rTensor_smul, RingHom.id_apply]
 
-/-- A restricted cochain is the cofree lift of the Taylor map of the cochain after `id ⊗ F`. -/
+/-- A restricted cochain is the cofree lift of the Taylor map of the cochain after $`id \otimes F`.
+-/
 theorem coe_restrictScalars {p : ℤ} (φ : homCochains MM NN p) :
     (restrictScalars f p φ : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A) =
       (Comodule.Hom.cofreeLift (C := TensorWords R A)
@@ -120,7 +128,8 @@ theorem coe_restrictScalars {p : ℤ} (φ : homCochains MM NN p) :
           f.coaugmentedBarMap.lTensor M)).toLinearMap :=
   (rfl)
 
-/-- The Taylor map of a restricted cochain is the Taylor map of the cochain after `id ⊗ F`. -/
+/-- The Taylor map of a restricted cochain is the Taylor map of the cochain after $`id \otimes F`.
+-/
 theorem taylor_restrictScalars {p : ℤ} (φ : homCochains MM NN p) :
     Comodule.cofreeCounit R (TensorWords R A) N ∘ₗ
           (restrictScalars f p φ : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A) =
@@ -130,7 +139,7 @@ theorem taylor_restrictScalars {p : ℤ} (φ : homCochains MM NN p) :
   rw [coe_restrictScalars]
   exact Comodule.Hom.cofreeCounit_comp_cofreeLift _
 
-/-- **A restricted cochain is intertwined with the original cochain** by the maps `id ⊗ F` of
+/-- *A restricted cochain is intertwined with the original cochain* by the maps $`id \otimes F` of
 cofree bar comodules. -/
 theorem lTensor_coaugmentedBarMap_comp_restrictScalars {p : ℤ} (φ : homCochains MM NN p) :
     f.coaugmentedBarMap.lTensor N ∘ₗ
@@ -139,8 +148,8 @@ theorem lTensor_coaugmentedBarMap_comp_restrictScalars {p : ℤ} (φ : homCochai
         f.coaugmentedBarMap.lTensor M := by
   rw [coe_restrictScalars, lTensor_coaugmentedBarMap_comp_cofreeLift, ← eq_cofreeLift]
 
-/-- **Characterization of restricted cochains**: a cochain between the restricted modules is the
-restriction of `φ` exactly when the maps `id ⊗ F` intertwine it with `φ`. -/
+/-- *Characterization of restricted cochains*: a cochain between the restricted modules is the
+restriction of {lean}`φ` exactly when the maps $`id \otimes F` intertwine it with {lean}`φ`. -/
 theorem eq_restrictScalars_iff {p : ℤ} (φ : homCochains MM NN p)
     (ψ : homCochains (MM.restrictScalars f) (NN.restrictScalars f) p) :
     ψ = restrictScalars f p φ ↔
@@ -152,7 +161,7 @@ theorem eq_restrictScalars_iff {p : ℤ} (φ : homCochains MM NN p)
   rw [taylor_restrictScalars, ← cofreeCounit_comp_lTensor_coaugmentedBarMap f, h]
   simp only [LinearMap.comp_assoc]
 
-/-- **Restriction of cochains commutes with the differentials** of the morphism complexes. -/
+/-- *Restriction of cochains commutes with the differentials* of the morphism complexes. -/
 @[simp]
 theorem restrictScalars_homDifferential {p : ℤ} (φ : homCochains MM NN p) :
     restrictScalars f (p + 1) (homDifferential MM NN p φ) =
@@ -163,7 +172,7 @@ theorem restrictScalars_homDifferential {p : ℤ} (φ : homCochains MM NN p) :
   simp only [LinearMap.sub_comp, LinearMap.smul_comp, LinearMap.comp_assoc,
     lTensor_coaugmentedBarMap_comp_restrictScalars, barDifferential_comp_lTensor_coaugmentedBarMap]
 
-/-- **Restriction of cochains preserves composition.** -/
+/-- *Restriction of cochains preserves composition.* -/
 @[simp]
 theorem restrictScalars_comp {p q n : ℤ} (h : p + q = n) (ψ : homCochains NN PP p)
     (φ : homCochains MM NN q) :
@@ -187,7 +196,7 @@ theorem coe_restrictScalars_barMap (φ : AInfinityRightModuleHom MM NN) :
   rw [coe_restrictScalars, AInfinityRightModuleHom.barMap_eq_cofreeLift (φ.restrictScalars f),
     AInfinityRightModuleHom.taylor_restrictScalars, AInfinityRightModuleHom.taylor_def]
 
-/-- **Restriction of cochains preserves identities.** -/
+/-- *Restriction of cochains preserves identities.* -/
 @[simp]
 theorem restrictScalars_id : restrictScalars f 0 (id MM) = id (MM.restrictScalars f) := by
   have hM : id MM = ⟨_, (AInfinityRightModuleHom.id MM).barMap_mem_homCochains⟩ :=
@@ -210,9 +219,10 @@ variable {R : Type u} {A : Type u} {B : Type u} [CommRing R]
   [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} (f : AInfinityHom AA BB)
 
-/-- **Restriction along an `A∞` morphism `f : A ⟶ B` as a DG functor** from the DG category of right
-`A∞` modules over `B` to that over `A`: it restricts modules along `f`, and restricts the cochains
-of the morphism complexes (`TauCeti.AInfinityRightModule.homCochains.restrictScalars`). -/
+/-- *Restriction along an $`A_\infty` morphism $`f : A \longrightarrow B` as a DG functor* from the
+DG category of right $`A_\infty` modules over {lean}`B` to that over {lean}`A`: it restricts modules
+along {lean}`f`, and restricts the cochains of the morphism complexes
+({name}`TauCeti.AInfinityRightModule.homCochains.restrictScalars`). -/
 noncomputable def restrictScalarsDGFunctor :
     EnrichedFunctor (CochainComplex (ModuleCat.{u} R) ℤ) (AInfinityRightModuleCat.{u, u, u} BB)
       (AInfinityRightModuleCat.{u, u, u} AA) :=
@@ -269,8 +279,8 @@ theorem dgHomLinearEquivCochains_dgMap_restrictScalarsDGFunctor
   -- The degree-`n` component of the chain map of `EnrichedFunctor.ofDGMap` is the prescribed map.
   exact LinearEquiv.apply_symm_apply _ _
 
-/-- **The restriction DG functor restricts module morphisms**: on the closed degree-zero morphism
-of a module morphism `φ`, it is the closed degree-zero morphism of the restriction of `φ`. -/
+/-- *The restriction DG functor restricts module morphisms*: on the closed degree-zero morphism of a
+module morphism {lean}`φ`, it is the closed degree-zero morphism of the restriction of {lean}`φ`. -/
 @[simp]
 theorem dgMap_restrictScalarsDGFunctor_homEquivDGCycles
     {M N : AInfinityRightModuleCat.{u, u, u} BB} (φ : M ⟶ N) :

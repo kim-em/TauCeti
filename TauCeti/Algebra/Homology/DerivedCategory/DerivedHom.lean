@@ -10,49 +10,56 @@ public import TauCeti.Algebra.Homology.DerivedCategory.KInjective
 public import TauCeti.Algebra.Homology.LinearHomComplex.Cohomology
 public import TauCeti.Algebra.Homology.LinearHomComplex.Homotopy
 public import TauCeti.Algebra.Homology.LinearHomComplex.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived Hom complex of unbounded complexes
 
-Let `C` be an `R`-linear abelian category in which every cochain complex, with no boundedness
+Let $`C` be an $`R`-linear abelian category in which every cochain complex, with no boundedness
 assumption, has a K-injective replacement. The derived Hom complex
-`TauCeti.derivedHom R C : D(C)ᵒᵖ ⥤ D(C) ⥤ D(R)` sends `L` and `M` to the `R`-linear Hom complex
-`CochainComplex.linearHomComplex R I J` between their K-injective replacements `I` and `J`,
-viewed in the derived category of `R`-modules. It is functorial in both variables because the
-replacement functor `TauCeti.kInjectiveReplacement` is, and because the linear Hom complex
-descends to homotopy categories (`TauCeti.linearHomComplexHomotopyFunctor`).
+$`\operatorname{derivedHom}(R, C) : D(C)^{\mathrm{op}} \to (D(C) \to D(R))` sends $`L` and $`M` to
+the $`R`-linear Hom complex {name}`CochainComplex.linearHomComplex` $`R` $`I` $`J` between their
+K-injective replacements $`I` and $`J`, viewed in the derived category of $`R`-modules. It is
+functorial in both variables because the replacement functor {name}`TauCeti.kInjectiveReplacement`
+is, and because the linear Hom complex descends to homotopy categories
+({name}`TauCeti.linearHomComplexHomotopyFunctor`).
 
-Its cohomology computes morphisms in the derived category: for every integer `n` the
-`n`-th cohomology of `RHom(L, M)` is the `R`-module of morphisms `L ⟶ M⟦n⟧` in `D(C)`
-(`TauCeti.derivedHomHomologyLinearEquiv`), naturally in `L` and in `M`. No boundedness of `L` or
-`M` is assumed. The main example is `C = ModuleCat A` for a commutative ring `A` and `R = A`:
-module categories have K-injective resolutions (`TauCeti.Algebra.Homology.ModuleCat.KInjective`),
-and `derivedHom A (ModuleCat A)` is then the derived Hom `RHom_A(L, M)` in `D(A)`.
+Its cohomology computes morphisms in the derived category: for every integer $`n` the $`n`-th
+cohomology of $`\operatorname{RHom}(L, M)` is the $`R`-module of morphisms $`L \longrightarrow M[n]`
+in $`D(C)` ({forward}`TauCeti.derivedHomHomologyLinearEquiv`), naturally in $`L` and in $`M`. No
+boundedness of $`L` or $`M` is assumed. The main example is $`C` = {name}`ModuleCat` $`A` for a
+commutative ring $`A` and $`R = A`: module categories have K-injective resolutions
+({module -checked}`TauCeti.Algebra.Homology.ModuleCat.KInjective`), and
+{forward}`TauCeti.derivedHom` $`A` ({name}`ModuleCat` $`A`) is then the derived Hom
+$`\operatorname{RHom}_A(L, M)` in $`D(A)`.
 
-The basic computation behind this needs no resolutions: when `L` is itself a K-injective complex,
-the `n`-th cohomology of the linear Hom complex from any complex `K` to `L` is the module of
-morphisms `K ⟶ L⟦n⟧` in `D(C)` (`TauCeti.linearHomComplexHomologyLinearEquivOfIsKInjective`).
+The basic computation behind this needs no resolutions: when $`L` is itself a K-injective complex,
+the $`n`-th cohomology of the linear Hom complex from any complex $`K` to $`L` is the module of
+morphisms $`K \longrightarrow L[n]` in $`D(C)`
+({forward}`TauCeti.linearHomComplexHomologyLinearEquivOfIsKInjective`).
 
 ## Main definitions
 
-* `TauCeti.derivedHom`: the derived Hom bifunctor.
-* `TauCeti.derivedHomHomologyLinearEquiv`: the identification of `Hⁿ RHom(L, M)` with
-  `L ⟶ M⟦n⟧`.
-* `TauCeti.linearHomComplexHomologyLinearEquivOfIsKInjective`: for a K-injective complex `L`,
-  the identification of the `n`-th cohomology of the linear Hom complex from `K` to `L` with
-  `K ⟶ L⟦n⟧` in the derived category.
-* `TauCeti.derivedHomObjIsoOfQuasiIso`: `RHom(L, -)` computed by the linear Hom complex out of any
-  complex with a quasi-isomorphism to the K-injective replacement of `L`.
+* {forward}`TauCeti.derivedHom`: the derived Hom bifunctor.
+* {forward}`TauCeti.derivedHomHomologyLinearEquiv`: the identification of
+  $`H^n \operatorname{RHom}(L, M)` with $`L \longrightarrow M[n]`.
+* {forward}`TauCeti.linearHomComplexHomologyLinearEquivOfIsKInjective`: for a K-injective complex
+  $`L`, the identification of the $`n`-th cohomology of the linear Hom complex from $`K` to $`L`
+  with $`K \longrightarrow L[n]` in the derived category.
+* {forward}`TauCeti.derivedHomObjIsoOfQuasiIso`: $`\operatorname{RHom}(L, -)` computed by the linear
+  Hom complex out of any complex with a quasi-isomorphism to the K-injective replacement of $`L`.
 
 ## Main results
 
-* `TauCeti.derivedHomHomologyLinearEquiv_naturality_left` and
-  `TauCeti.derivedHomHomologyLinearEquiv_naturality_right`: the identification is natural in
-  both variables.
+* {forward}`TauCeti.derivedHomHomologyLinearEquiv_naturality_left` and
+  {forward}`TauCeti.derivedHomHomologyLinearEquiv_naturality_right`: the identification is natural
+  in both variables.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 * [Stacks Project, Tag 0A5W](https://stacks.math.columbia.edu/tag/0A5W) and
   [Stacks Project, Tag 0A65](https://stacks.math.columbia.edu/tag/0A65).
 -/
@@ -72,9 +79,9 @@ section IsKInjective
 variable (R : Type w) [Ring R] {C : Type u} [Category.{v} C] [Abelian C] [Linear R C]
   [HasDerivedCategory.{t} C]
 
-/-- For a K-injective complex `L`, the `n`-th cohomology of the linear Hom complex
-`CochainComplex.linearHomComplex R K L` is the `R`-module of morphisms `K ⟶ L⟦n⟧` in the derived
-category. No boundedness of `K` or `L` is assumed. -/
+/-- For a K-injective complex {lean}`L`, the {lean}`n`-th cohomology of the linear Hom complex
+{lean}`CochainComplex.linearHomComplex R K L` is the {lean}`R`-module of morphisms {lean}`K ⟶ L⟦n⟧`
+in the derived category. No boundedness of {lean}`K` or {lean}`L` is assumed. -/
 def linearHomComplexHomologyLinearEquivOfIsKInjective (K L : CochainComplex C ℤ) [L.IsKInjective]
     (n : ℤ) :
     (CochainComplex.linearHomComplex R K L).homology n ≃ₗ[R] (Q.obj K ⟶ (Q.obj L)⟦n⟧) :=
@@ -85,8 +92,9 @@ def linearHomComplexHomologyLinearEquivOfIsKInjective (K L : CochainComplex C �
     Linear.homCongr R ((quotientCompQhIso C).app K)
       ((quotientCompQhIso C).app (L⟦n⟧) ≪≫ (Q.commShiftIso n).app L)
 
-/-- The class of a cocycle `x` of degree `n` corresponds to the image under `Q` of the chain map
-`K ⟶ L⟦n⟧` defined by `x`, followed by the commutation of `Q` with the shift. -/
+/-- The class of a cocycle {lean}`x` of degree {lean}`n` corresponds to the image under {name}`Q` of
+the chain map {lean}`K ⟶ L⟦n⟧` defined by {lean}`x`, followed by the commutation of {name}`Q` with
+the shift. -/
 @[simp]
 theorem linearHomComplexHomologyLinearEquivOfIsKInjective_symm_mk {K L : CochainComplex C ℤ}
     [L.IsKInjective] {n : ℤ} (x : Cocycle K L n) :
@@ -100,7 +108,8 @@ theorem linearHomComplexHomologyLinearEquivOfIsKInjective_symm_mk {K L : Cochain
   rw [quotientCompQhIso_hom_naturality_assoc, Iso.inv_hom_id_app_assoc]
 
 /-- Transporting the identification along isomorphisms out of the derived-category images of
-`K` and of `L⟦n⟧` amounts to transporting the image of a homotopy class under `Qh`. -/
+{lean}`K` and of {lean}`L⟦n⟧` amounts to transporting the image of a homotopy class under
+{name}`Qh`. -/
 private lemma homCongr_linearHomComplexHomologyLinearEquivOfIsKInjective
     {K L : CochainComplex C ℤ} [L.IsKInjective] {n : ℤ} {X Y : DerivedCategory C}
     (e : Qh.obj ((HomotopyCategory.quotient C _).obj K) ≅ X)
@@ -118,9 +127,9 @@ variable (R : Type w) [Ring R] (C : Type u) [Category.{v} C] [Abelian C] [Linear
   [HasKInjectiveResolutions C] [HasDerivedCategory.{t} C]
   [HasDerivedCategory.{w'} (ModuleCat.{v} R)]
 
-/-- The derived Hom complex `RHom(L, M)` of objects `L` and `M` of the derived category of `C`,
-an object of the derived category of `R`-modules. It is the `R`-linear Hom complex between the
-K-injective replacements of `L` and `M`. -/
+/-- The derived Hom complex $`\operatorname{RHom}(L, M)` of objects $`L` and $`M` of the derived
+category of {lean}`C`, an object of the derived category of {lean}`R`-modules. It is the
+{lean}`R`-linear Hom complex between the K-injective replacements of $`L` and $`M`. -/
 -- Expose the composite so that its values on objects and morphisms have computed types.
 @[expose]
 def derivedHom :
@@ -164,7 +173,7 @@ private def homologyDerivedHomIso (L M : DerivedCategory C) (n : ℤ) :
           ((kInjectiveReplacement C).obj L).as ((kInjectiveReplacement C).obj M).as))) :=
   Iso.refl _
 
-/-- The shift of the K-injective replacement of `M` represents `M⟦n⟧`. -/
+/-- The shift of the K-injective replacement of {lean}`M` represents {lean}`M⟦n⟧`. -/
 private def shiftKInjectiveReplacementIso (M : DerivedCategory C) (n : ℤ) :
     Qh.obj ((HomotopyCategory.quotient C _).obj (((kInjectiveReplacement C).obj M).as⟦n⟧)) ≅
       M⟦n⟧ :=
@@ -200,8 +209,8 @@ private lemma counit_inv_naturality {L L' : DerivedCategory C} (f : L' ⟶ L)
   rw [hf']
   exact ((asIso (kInjectiveReplacementAdjunction C).counit).inv.naturality f).symm
 
-/-- The `n`-th cohomology of the derived Hom complex `RHom(L, M)` is the `R`-module of morphisms
-`L ⟶ M⟦n⟧` in the derived category. -/
+/-- The {lean}`n`-th cohomology of the derived Hom complex $`\operatorname{RHom}(L, M)` is the
+{lean}`R`-module of morphisms {lean}`L ⟶ M⟦n⟧` in the derived category. -/
 def derivedHomHomologyLinearEquiv (L M : DerivedCategory C) (n : ℤ) :
     (homologyFunctor (ModuleCat.{v} R) n).obj (((derivedHom R C).obj (op L)).obj M) ≃ₗ[R]
       (L ⟶ M⟦n⟧) :=
@@ -214,8 +223,8 @@ def derivedHomHomologyLinearEquiv (L M : DerivedCategory C) (n : ℤ) :
       (((quotientCompQhIso C).app _ ≪≫ (Q.commShiftIso n).app _).symm ≪≫
         shiftKInjectiveReplacementIso M n)
 
-/-- The identification of `Hⁿ RHom(L, M)` with `L ⟶ M⟦n⟧`, written through the cohomology of the
-Hom complex of the K-injective replacements. -/
+/-- The identification of $`H^n \operatorname{RHom}(L, M)` with {lean}`L ⟶ M⟦n⟧`, written through
+the cohomology of the Hom complex of the K-injective replacements. -/
 private lemma derivedHomHomologyLinearEquiv_apply (L M : DerivedCategory C) (n : ℤ)
     (z : (homologyFunctor (ModuleCat.{v} R) n).obj (((derivedHom R C).obj (op L)).obj M)) :
     derivedHomHomologyLinearEquiv R L M n z =
@@ -228,8 +237,9 @@ private lemma derivedHomHomologyLinearEquiv_apply (L M : DerivedCategory C) (n :
         (shiftKInjectiveReplacementIso M n).hom :=
   homCongr_linearHomComplexHomologyLinearEquivOfIsKInjective R _ _ _
 
-/-- The identification of the cohomology of `RHom(L, M)` with morphisms `L ⟶ M⟦n⟧` is natural in
-`M`: a morphism `g : M ⟶ M'` acts by composition with `g⟦n⟧`. -/
+/-- The identification of the cohomology of $`\operatorname{RHom}(L, M)` with morphisms
+{lean}`L ⟶ M⟦n⟧` is natural in {lean}`M`: a morphism $`g : M \longrightarrow M'` acts by composition
+with {lean}`g⟦n⟧'`. -/
 theorem derivedHomHomologyLinearEquiv_naturality_right (L : DerivedCategory C)
     {M M' : DerivedCategory C} (g : M ⟶ M') (n : ℤ)
     (z : (homologyFunctor (ModuleCat.{v} R) n).obj (((derivedHom R C).obj (op L)).obj M)) :
@@ -281,8 +291,9 @@ theorem derivedHomHomologyLinearEquiv_naturality_right (L : DerivedCategory C)
         (linearHomComplexHomologyLinearEquiv_homologyMap_postcomp R g' w)).trans
       (hcomp _))
 
-/-- The identification of the cohomology of `RHom(L, M)` with morphisms `L ⟶ M⟦n⟧` is natural in
-`L`: a morphism `f : L' ⟶ L` acts by precomposition with `f`. -/
+/-- The identification of the cohomology of $`\operatorname{RHom}(L, M)` with morphisms
+{lean}`L ⟶ M⟦n⟧` is natural in {lean}`L`: a morphism $`f : L' \longrightarrow L` acts by
+precomposition with {lean}`f`. -/
 theorem derivedHomHomologyLinearEquiv_naturality_left {L L' : DerivedCategory C} (f : L' ⟶ L)
     (M : DerivedCategory C) (n : ℤ)
     (z : (homologyFunctor (ModuleCat.{v} R) n).obj (((derivedHom R C).obj (op L)).obj M)) :
@@ -330,10 +341,10 @@ theorem derivedHomHomologyLinearEquiv_naturality_left {L L' : DerivedCategory C}
         (linearHomComplexHomologyLinearEquiv_homologyMap_precomp R f' w)).trans
       (hcomp _))
 
-/-- The derived Hom functor `RHom(L, -)` is computed by the linear Hom complex out of any complex
-`P` with a quasi-isomorphism `p` to the K-injective replacement of `L`: precomposition with `p` is
-a quasi-isomorphism of Hom complexes into every K-injective complex
-(`TauCeti.quasiIso_linearHomComplexPrecomp`). -/
+/-- The derived Hom functor $`\operatorname{RHom}(L, -)` is computed by the linear Hom complex out
+of any complex {lean}`P` with a quasi-isomorphism {lean}`p` to the K-injective replacement of
+{lean}`L`: precomposition with {lean}`p` is a quasi-isomorphism of Hom complexes into every
+K-injective complex ({name}`TauCeti.quasiIso_linearHomComplexPrecomp`). -/
 def derivedHomObjIsoOfQuasiIso (L : DerivedCategory C) {P : CochainComplex C ℤ}
     (p : P ⟶ ((kInjectiveReplacement C).obj L).as) [QuasiIso p] :
     (derivedHom R C).obj (op L) ≅ kInjectiveReplacement C ⋙
@@ -353,8 +364,8 @@ def derivedHomObjIsoOfQuasiIso (L : DerivedCategory C) {P : CochainComplex C ℤ
     exact h
   @asIso _ _ _ _ _ this
 
-/-- The component of `derivedHomObjIsoOfQuasiIso` at `M` is the image of precomposition with `p`
-on the linear Hom complex into the K-injective replacement of `M`. -/
+/-- The component of {name}`derivedHomObjIsoOfQuasiIso` at {lean}`M` is the image of precomposition
+with {lean}`p` on the linear Hom complex into the K-injective replacement of {lean}`M`. -/
 @[simp]
 lemma derivedHomObjIsoOfQuasiIso_hom_app (L : DerivedCategory C) {P : CochainComplex C ℤ}
     (p : P ⟶ ((kInjectiveReplacement C).obj L).as) [QuasiIso p] (M : DerivedCategory C) :

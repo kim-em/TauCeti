@@ -9,44 +9,51 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-finite twisting cocycles on two generators with coefficients in degree zero
 
-Let `m` be a row-finite twisting cocycle on two generators `p` and `q` of indices `1` and `0`, and
-let `M` be a DG right module concentrated in degree zero, such as a classical local system. Every
-coefficient vector of total degree `n` vanishes at `p` unless `n = -1` and at `q` unless `n = 0`,
-so the coefficient complex `M ⊗ ⟨p, q⟩` is `M → M` in degrees `-1` and `0`. Its differential is
-`α ↦ α x`, right multiplication by the entry `x = m p q`: the differential of `M` vanishes, and
-the other entries of `m` have nonzero degree, so they act by zero. Hence the homology is
+Let $`m` be a row-finite twisting cocycle on two generators $`p` and $`q` of indices $`1` and $`0`,
+and let $`M` be a DG right module concentrated in degree zero, such as a classical local system.
+Every coefficient vector of total degree $`n` vanishes at $`p` unless $`n = -1` and at $`q` unless
+$`n = 0`, so the coefficient complex $`M \otimes \langle p, q\rangle` is $`M \to M` in degrees $`-1`
+and $`0`. Its differential is $`\alpha \mapsto \alpha x`, right multiplication by the entry
+$`x = m(p, q)`: the differential of $`M` vanishes, and the other entries of $`m` have nonzero
+degree, so they act by zero. Hence the homology is
 
-* the cokernel `M ⧸ M x` in degree `0` (`homologyZeroLinearEquivOfIsConcentratedInDegreeZero`);
-* the kernel of `α ↦ α x` in degree `-1`
-  (`homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`);
+* the cokernel $`M / M x` in degree $`0`
+  ({forward (full := TauCeti.RowFiniteTwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero)}`homologyZeroLinearEquivOfIsConcentratedInDegreeZero`);
+* the kernel of $`\alpha \mapsto \alpha x` in degree $`-1`
+  ({forward (full := TauCeti.RowFiniteTwistingCocycle.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero)}`homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`);
 * zero in every other degree
-  (`isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero`).
+  ({forward (full := TauCeti.RowFiniteTwistingCocycle.isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero)}`isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero`).
 
 This computes the twisted complex of a finite twisting cocycle on two generators
-(`TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`), such as the
-Barraud–Cornea cocycle of a Morse function with two critical points, and Brown's twisted complex
-of the circle (`TauCeti.loopCellCocycleHomologyZeroIso`).
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.TwoGenerators")}`TauCeti.TwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero`),
+such as the Barraud–Cornea cocycle of a Morse function with two critical points, and Brown's twisted
+complex of the circle
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.CircleResolution.Coefficients")}`TauCeti.loopCellCocycleHomologyZeroIso`).
 
-The declarations of this file are in the namespace `TauCeti.RowFiniteTwistingCocycle`, which is
-omitted below.
+The declarations of this file are in the namespace {name}`TauCeti.RowFiniteTwistingCocycle`, which
+is omitted below.
 
 ## Main definitions
 
-* `homologyZeroLinearEquivOfIsConcentratedInDegreeZero`,
-  `homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`: the homology in degrees `0` and `-1` is
-  the cokernel and the kernel of right multiplication by `m p q`.
+* {forward (full := TauCeti.RowFiniteTwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero)}`homologyZeroLinearEquivOfIsConcentratedInDegreeZero`,
+  {forward (full := TauCeti.RowFiniteTwistingCocycle.homologyNegOneLinearEquivOfIsConcentratedInDegreeZero)}`homologyNegOneLinearEquivOfIsConcentratedInDegreeZero`:
+  the homology in degrees $`0` and $`-1` is the cokernel and the kernel of right multiplication by
+  $`m(p, q)`.
 
 ## Main results
 
-* `homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ`,
-  `coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ`: the two equivalences read
-  off the coefficient of `q`, respectively `p`, of a cycle.
-* `isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero`: the homology vanishes
-  outside degrees `0` and `-1`.
+* {forward (full := TauCeti.RowFiniteTwistingCocycle.homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ)}`homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ`,
+  {forward (full := TauCeti.RowFiniteTwistingCocycle.coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ)}`coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ`:
+  the two equivalences read off the coefficient of $`q`, respectively $`p`, of a cycle.
+* {forward (full := TauCeti.RowFiniteTwistingCocycle.isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero)}`isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero`:
+  the homology vanishes outside degrees $`0` and $`-1`.
 
 ## References
 
@@ -72,13 +79,15 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
 
 /-! ### The terms of the coefficient complex -/
 
-/-- A vector of total degree `n` vanishes at every generator `z` with `n + ind z ≠ 0`. -/
+/-- A vector of total degree {lean}`n` vanishes at every generator {lean}`z` with
+{lean}`n + ind z ≠ 0`. -/
 private theorem apply_eq_zero_of_add_ne_zero (hM : M.IsConcentratedInDegreeZero) {n : ℤ}
     {f : P →₀ M} (hf : f ∈ rowFiniteTotalGrading M.grading ind n) {z : P} (hz : n + ind z ≠ 0) :
     f z = 0 :=
   (hM.mem_grading_iff.1 ((mem_rowFiniteTotalGrading_iff _ _).1 hf z)).resolve_left hz
 
-/-- On two generators `z` and `z'`, a vector vanishing at `z'` is supported at `z`. -/
+/-- On two generators {lean}`z` and {lean}`z'`, a vector vanishing at {lean}`z'` is supported at
+{lean}`z`. -/
 private theorem eq_single_of_apply_eq_zero {z z' : P} (hzz : ∀ w, w = z ∨ w = z') {f : P →₀ M}
     (hf : f z' = 0) : f = Finsupp.single z (f z) := by
   ext w
@@ -87,8 +96,8 @@ private theorem eq_single_of_apply_eq_zero {z z' : P} (hzz : ∀ w, w = z ∨ w 
   · obtain rfl := (hzz w).resolve_left hw
     rw [hf, Finsupp.single_eq_of_ne hw]
 
-/-- On two generators `z` and `z'`, in a total degree `n` with `n + ind z = 0` and
-`n + ind z' ≠ 0`, the vectors are read off at `z`. -/
+/-- On two generators {lean}`z` and {lean}`z'`, in a total degree {lean}`n` with
+{lean}`n + ind z = 0` and {lean}`n + ind z' ≠ 0`, the vectors are read off at {lean}`z`. -/
 private def gradingEquiv {z z' : P} (hzz : ∀ w, w = z ∨ w = z') {n : ℤ} (hz : n + ind z = 0)
     (hz' : n + ind z' ≠ 0) : rowFiniteTotalGrading M.grading ind n ≃ₗ[R] M where
   toFun f := (f : P →₀ M) z
@@ -103,8 +112,9 @@ private def gradingEquiv {z z' : P} (hzz : ∀ w, w = z ∨ w = z') {n : ℤ} (h
   map_add' f g := by simp
   map_smul' r f := by simp
 
-/-- On two generators `z` and `z'`, the term of total degree `n` with `n + ind z = 0` and
-`n + ind z' ≠ 0` of the coefficient complex is `M` at `z`. -/
+/-- On two generators {lean}`z` and {lean}`z'`, the term of total degree {lean}`n` with
+{lean}`n + ind z = 0` and {lean}`n + ind z' ≠ 0` of the coefficient complex is {lean}`M` at
+{lean}`z`. -/
 private def xEquiv {z z' : P} (hzz : ∀ w, w = z ∨ w = z') {n : ℤ} (hz : n + ind z = 0)
     (hz' : n + ind z' ≠ 0) : (m.coefficientCochainComplex M.isDGRightModule).X n ≃ₗ[R] M :=
   (m.coefficientCochainComplexXEquiv M.isDGRightModule n).trans (gradingEquiv hM hzz hz hz')
@@ -117,16 +127,16 @@ private theorem xEquiv_apply {z z' : P} (hzz : ∀ w, w = z ∨ w = z') {n : ℤ
 
 include hP hp hq hM
 
-/-- The term of degree `0` is `M` at the lower generator `q`. -/
+/-- The term of degree $`0` is {lean}`M` at the lower generator {lean}`q`. -/
 private abbrev xZeroEquiv := xEquiv m hM (fun w ↦ (hP w).symm) (n := 0) (by rw [hq, add_zero])
   (by rw [hp]; norm_num)
 
-/-- The term of degree `-1` is `M` at the upper generator `p`. -/
+/-- The term of degree $`-1` is {lean}`M` at the upper generator {lean}`p`. -/
 private abbrev xNegOneEquiv :=
   xEquiv m hM hP (n := -1) (by rw [hp]; norm_num) (by rw [hq]; norm_num)
 
-/-- **On two generators of indices `1` and `0`, with coefficients concentrated in degree zero, the
-coefficient complex vanishes outside degrees `0` and `-1`.** -/
+/-- *On two generators of indices $`1` and $`0`, with coefficients concentrated in degree zero, the
+coefficient complex vanishes outside degrees $`0` and $`-1`.* -/
 theorem subsingleton_coefficientCochainComplex_X_of_isConcentratedInDegreeZero {n : ℤ}
     (h₀ : n ≠ 0) (h₁ : n ≠ -1) :
     Subsingleton ((m.coefficientCochainComplex M.isDGRightModule).X n) := by
@@ -137,8 +147,8 @@ theorem subsingleton_coefficientCochainComplex_X_of_isConcentratedInDegreeZero {
   exact (m.coefficientCochainComplexXEquiv M.isDGRightModule n).toEquiv.subsingleton_congr.2
     ⟨fun f g ↦ Subtype.ext ((hf f).trans (hf g).symm)⟩
 
-/-- The differential from degree `-1` to degree `0`, read on `M`, is right multiplication by the
-entry `m p q`. -/
+/-- The differential from degree $`-1` to degree $`0`, read on {lean}`M`, is right multiplication by
+the entry $`m(p, q)`. -/
 private theorem xZeroEquiv_d {i : ℤ} (hi : i + 1 = 0)
     (x : (m.coefficientCochainComplex M.isDGRightModule).X i) :
     xZeroEquiv m hP hp hq hM (((m.coefficientCochainComplex M.isDGRightModule).d i 0).hom x) =
@@ -163,8 +173,8 @@ private theorem xZeroEquiv_d {i : ℤ} (hi : i + 1 = 0)
   · intro
     rw [MulOpposite.op_zero, zero_smul, Finsupp.single_zero, zero_apply]
 
-/-- The image of the differential into degree `0`, read on `M`, is the range of right
-multiplication by `m p q`. -/
+/-- The image of the differential into degree $`0`, read on {lean}`M`, is the range of right
+multiplication by $`m(p, q)`. -/
 private theorem map_range_d {i : ℤ} (hi : i + 1 = 0) :
     (LinearMap.range ((m.coefficientCochainComplex M.isDGRightModule).d i 0).hom).map
         (xZeroEquiv m hP hp hq hM : _ →ₗ[R] M) =
@@ -181,7 +191,8 @@ private theorem map_range_d {i : ℤ} (hi : i + 1 = 0) :
     rw [xZeroEquiv_d m hP hp hq hM hi]
     exact congrArg _ ((xNegOneEquiv m hP hp hq hM).apply_symm_apply β)
 
-/-- The cycles of degree `-1`, read on `M`, are the kernel of right multiplication by `m p q`. -/
+/-- The cycles of degree $`-1`, read on {lean}`M`, are the kernel of right multiplication by
+$`m(p, q)`. -/
 private theorem map_ker_d {j : ℤ} (hj : -1 + 1 = j) :
     (LinearMap.ker ((m.coefficientCochainComplex M.isDGRightModule).d (-1) j).hom).map
         (xNegOneEquiv m hP hp hq hM : _ →ₗ[R] M) =
@@ -195,10 +206,10 @@ private theorem map_ker_d {j : ℤ} (hj : -1 + 1 = j) :
 
 /-! ### The homology -/
 
-/-- **The homology in degree `0` of a row-finite twisted complex on two generators** of indices
-`1` and `0`, with coefficients `M` concentrated in degree zero, is `M ⧸ M x`, the cokernel of
-right multiplication by the entry `x = m p q`: the complex is `M → M`, `α ↦ α x`, in degrees `-1`
-and `0`. -/
+/-- *The homology in degree $`0` of a row-finite twisted complex on two generators* of indices $`1`
+and $`0`, with coefficients {lean}`M` concentrated in degree zero, is $`M / M x`, the cokernel of
+right multiplication by the entry $`x = m(p, q)`: the complex is $`M \to M`,
+$`\alpha \mapsto \alpha x`, in degrees $`-1` and $`0`. -/
 def homologyZeroLinearEquivOfIsConcentratedInDegreeZero :
     (m.coefficientCochainComplex M.isDGRightModule).homology 0 ≃ₗ[R]
       M ⧸ LinearMap.range (DistribSMul.toLinearMap R M (op (m.m p q))) :=
@@ -210,10 +221,10 @@ def homologyZeroLinearEquivOfIsConcentratedInDegreeZero :
       |>.toLinearEquiv).trans
     (Submodule.Quotient.equiv _ _ (xZeroEquiv m hP hp hq hM) (map_range_d m hP hp hq hM (by simp)))
 
-/-- **The homology in degree `-1` of a row-finite twisted complex on two generators** of indices
-`1` and `0`, with coefficients `M` concentrated in degree zero, is the kernel of right
-multiplication by the entry `x = m p q`: the complex is `M → M`, `α ↦ α x`, in degrees `-1` and
-`0`. -/
+/-- *The homology in degree $`-1` of a row-finite twisted complex on two generators* of indices $`1`
+and $`0`, with coefficients {lean}`M` concentrated in degree zero, is the kernel of right
+multiplication by the entry $`x = m(p, q)`: the complex is $`M \to M`, $`\alpha \mapsto \alpha x`,
+in degrees $`-1` and $`0`. -/
 def homologyNegOneLinearEquivOfIsConcentratedInDegreeZero :
     (m.coefficientCochainComplex M.isDGRightModule).homology (-1) ≃ₗ[R]
       LinearMap.ker (DistribSMul.toLinearMap R M (op (m.m p q))) :=
@@ -225,8 +236,8 @@ def homologyNegOneLinearEquivOfIsConcentratedInDegreeZero :
       |>.toLinearEquiv).trans
     (LinearEquiv.ofSubmodules (xNegOneEquiv m hP hp hq hM) _ _ (map_ker_d m hP hp hq hM (by simp)))
 
-/-- The equivalence `homologyZeroLinearEquivOfIsConcentratedInDegreeZero` sends the class of a
-cycle to the class of its coefficient of `q`. -/
+/-- The equivalence {name}`homologyZeroLinearEquivOfIsConcentratedInDegreeZero` sends the class of a
+cycle to the class of its coefficient of {lean}`q`. -/
 @[simp]
 theorem homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ
     (z : (m.coefficientCochainComplex M.isDGRightModule).cycles 0) :
@@ -244,8 +255,8 @@ theorem homologyZeroLinearEquivOfIsConcentratedInDegreeZero_homologyπ
   rw [HomologicalComplex.pOpcycles, ShortComplex.pOpcycles_comp_moduleCatOpcyclesIso_hom_apply]
   rw [Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap, xEquiv_apply]
 
-/-- The equivalence `homologyNegOneLinearEquivOfIsConcentratedInDegreeZero` sends the class of a
-cycle to its coefficient of `p`. -/
+/-- The equivalence {name}`homologyNegOneLinearEquivOfIsConcentratedInDegreeZero` sends the class of
+a cycle to its coefficient of {lean}`p`. -/
 @[simp]
 theorem coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ
     (z : (m.coefficientCochainComplex M.isDGRightModule).cycles (-1)) :
@@ -266,8 +277,8 @@ theorem coe_homologyNegOneLinearEquivOfIsConcentratedInDegreeZero_homologyπ
   exact congrArg (fun v ↦ (m.coefficientCochainComplexXEquiv M.isDGRightModule (-1) v :
     P →₀ M) p) hz
 
-/-- On two generators of indices `1` and `0`, with coefficients concentrated in degree zero, the
-homology of the coefficient complex vanishes outside degrees `0` and `-1`. -/
+/-- On two generators of indices $`1` and $`0`, with coefficients concentrated in degree zero, the
+homology of the coefficient complex vanishes outside degrees $`0` and $`-1`. -/
 theorem isZero_coefficientCochainComplex_homology_of_isConcentratedInDegreeZero {n : ℤ}
     (h₀ : n ≠ 0) (h₁ : n ≠ -1) :
     IsZero ((m.coefficientCochainComplex M.isDGRightModule).homology n) :=

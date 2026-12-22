@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.CochainComplex
 public import TauCeti.RingTheory.GradedAlgebra.AlgHom
 
+set_option doc.verso true
+
 /-!
 # The cochain map of a differential graded algebra morphism
 
 A DG algebra morphism is, in particular, a map of cochain complexes. This interface connects
 the internal direct-sum grading used for algebra multiplication to Mathlib's cochain-complex API.
-The map on degree `n` is the restriction of the algebra morphism to homogeneous degree `n`.
+The map on degree $`n` is the restriction of the algebra morphism to homogeneous degree $`n`.
 It supplies the Hom-complex map for the one-object DG functor of a DG algebra morphism.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section

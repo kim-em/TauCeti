@@ -7,70 +7,76 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.GradedDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Ext-Euler characteristic
 
-Let `C` be a `k`-linear abelian category with a chosen grading-shift autoequivalence `e`.
+Let $`C` be a $`k`-linear abelian category with a chosen grading-shift autoequivalence $`e`.
 The bigraded Ext groups of two objects are
 
-```text
+```
 Ext^{n,j}(X,Y) = Ext^n(X,Y{j}).
 ```
 
 Their q-Euler characteristic is the Laurent polynomial
 
-```text
+```
 χ_q(X,Y) = ∑ n, (-1)^n ∑ j, q⁻ʲ dim_k Ext^{n,j}(X,Y).
 ```
 
-This construction uses two separate support conditions.  For each cohomological degree, the
+This construction uses two separate support conditions. For each cohomological degree, the
 internal-degree family must have finite Laurent support, and the Ext groups must vanish in every
-internal degree above a common cohomological bound.  These conditions are recorded separately by
-`TauCeti.IsGradedExtInternallyFinite` and
-`TauCeti.IsGradedExtBounded`.  Their conjunction `TauCeti.IsGradedEulerAdmissible` is consumed by
-`TauCeti.gradedExtEuler`; no infinite sum or totalized `finsum` occurs.
+internal degree above a common cohomological bound. These conditions are recorded separately by
+{forward}`TauCeti.IsGradedExtInternallyFinite` and {forward}`TauCeti.IsGradedExtBounded`. Their
+conjunction {forward}`TauCeti.IsGradedEulerAdmissible` is consumed by
+{forward}`TauCeti.gradedExtEuler`; no infinite sum or totalized {name}`finsum` occurs.
 
 The internal-degree convention is inherited from
-`TauCeti.targetShiftGradedDimension`: shifting the target by `j` contributes `q⁻ʲ`.  The
+{name}`TauCeti.targetShiftGradedDimension`: shifting the target by $`j` contributes $`q^{-j}`.  The
 characteristic coefficient theorem makes both signs visible and is the supported way to compute
 the polynomial.
 
 ## Main definitions
 
-* `TauCeti.GradedExt`: the bigraded family `Ext^n(X,Y{j})`.
-* `TauCeti.IsGradedExtInternallyFinite`: finite-dimensionality and finite internal support in
-  each cohomological degree.
-* `TauCeti.IsGradedExtBoundedBy` and `TauCeti.IsGradedExtBounded`: a uniform cohomological
-  vanishing bound across all internal degrees.
-* `TauCeti.IsGradedEulerAdmissible`: the two support conditions together.
-* `TauCeti.IsSlicewiseEulerAdmissible`: ordinary Euler-admissibility against every fixed target
-  shift `Y{j}`, without requiring finite internal support or a uniform cohomological bound.
-* `TauCeti.IsGradedEulerAdmissibleOn`: every pair in two object properties is graded
+* {forward}`TauCeti.GradedExt`: the bigraded family $`\operatorname{Ext}^n(X, Y\{j\})`.
+* {forward}`TauCeti.IsGradedExtInternallyFinite`: finite-dimensionality and finite internal support
+  in each cohomological degree.
+* {forward}`TauCeti.IsGradedExtBoundedBy` and {forward}`TauCeti.IsGradedExtBounded`: a uniform
+  cohomological vanishing bound across all internal degrees.
+* {forward}`TauCeti.IsGradedEulerAdmissible`: the two support conditions together.
+* {forward}`TauCeti.IsSlicewiseEulerAdmissible`: ordinary Euler-admissibility against every fixed
+  target shift $`Y\{j\}`, without requiring finite internal support or a uniform cohomological
+  bound.
+* {forward}`TauCeti.IsGradedEulerAdmissibleOn`: every pair in two object properties is graded
   Euler-admissible.
-* `TauCeti.gradedExtDimension`: the target-shift graded dimension in one cohomological degree.
-* `TauCeti.gradedExtEuler`: the q-Euler characteristic of an admissible pair.
+* {forward}`TauCeti.gradedExtDimension`: the target-shift graded dimension in one cohomological
+  degree.
+* {forward}`TauCeti.gradedExtEuler`: the q-Euler characteristic of an admissible pair.
 
 ## Main results
 
-* `TauCeti.IsGradedEulerAdmissible.isEulerAdmissible` and
-  `TauCeti.IsGradedEulerAdmissible.isSlicewiseEulerAdmissible`: a graded Euler-admissible pair is
-  ordinarily Euler-admissible against every fixed target shift.
-* `TauCeti.IsGradedEulerAdmissible.of_shortExact₂`,
-  `TauCeti.IsGradedEulerAdmissible.of_shortExact₂'`,
-  `TauCeti.IsSlicewiseEulerAdmissible.of_shortExact₂`, and
-  `TauCeti.IsSlicewiseEulerAdmissible.of_shortExact₂'`: graded and slicewise Euler-admissibility
-  are closed under extensions in the second and the first variable.
-* `TauCeti.gradedExtEuler_of_iso`: the q-Euler characteristic depends only on the isomorphism
-  classes of the two objects.
-* `TauCeti.IsGradedEulerAdmissible.congr` and `TauCeti.gradedExtEuler_congr`: admissibility and
-  the q-Euler characteristic transport along linear equivalences of the bigraded `Ext` groups,
-  also between different graded categories.
-* `TauCeti.IsGradedEulerAdmissible.of_isZero_left` and
-  `TauCeti.IsGradedEulerAdmissible.of_isZero_right`: a pair with a zero entry is graded
+* {forward}`TauCeti.IsGradedEulerAdmissible.isEulerAdmissible` and
+  {forward}`TauCeti.IsGradedEulerAdmissible.isSlicewiseEulerAdmissible`: a graded Euler-admissible
+  pair is ordinarily Euler-admissible against every fixed target shift.
+* {forward}`TauCeti.IsGradedEulerAdmissible.of_shortExact₂`,
+  {forward}`TauCeti.IsGradedEulerAdmissible.of_shortExact₂'`,
+  {forward}`TauCeti.IsSlicewiseEulerAdmissible.of_shortExact₂`, and
+  {forward}`TauCeti.IsSlicewiseEulerAdmissible.of_shortExact₂'`: graded and slicewise
+  Euler-admissibility are closed under extensions in the second and the first variable.
+* {forward}`TauCeti.gradedExtEuler_of_iso`: the q-Euler characteristic depends only on the
+  isomorphism classes of the two objects.
+* {forward}`TauCeti.IsGradedEulerAdmissible.congr` and {forward}`TauCeti.gradedExtEuler_congr`:
+  admissibility and the q-Euler characteristic transport along linear equivalences of the bigraded
+  $`\operatorname{Ext}` groups, also between different graded categories.
+* {forward}`TauCeti.IsGradedEulerAdmissible.of_isZero_left` and
+  {forward}`TauCeti.IsGradedEulerAdmissible.of_isZero_right`: a pair with a zero entry is graded
   Euler-admissible.
-* `TauCeti.isGradedEulerAdmissible_of_projective` and `TauCeti.gradedExtEuler_projective`:
-  **graded projective evaluation**, `χ_q(P, Y) = ∑ j, q⁻ʲ dim_k Hom(P, Y{j})` for projective `P`.
+* {forward}`TauCeti.isGradedEulerAdmissible_of_projective` and
+  {forward}`TauCeti.gradedExtEuler_projective`: *graded projective evaluation*,
+  $`\chi_q(P, Y) = \sum_j q^{-j} \dim_k \operatorname{Hom}(P, Y\{j\})` for projective $`P`.
 
 ## References
 
@@ -91,19 +97,20 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
   (k : Type t) [Field k] [Linear k C] [HasExt.{w} C]
   (e : C ≌ C)
 
-/-- The **bigraded Ext group** `Ext^{n,j}(X,Y) = Ext^n(X,Y{j})`, where `{j}` is the `j`-fold
-power of the chosen grading-shift autoequivalence. -/
+/-- The *bigraded Ext group* $`\operatorname{Ext}^{n,j}(X,Y) = \operatorname{Ext}^n(X,Y\{j\})`,
+where $`\{j\}` is the {lean}`j`-fold power of the chosen grading-shift autoequivalence. -/
 abbrev GradedExt (X Y : C) (n : ℕ) (j : ℤ) : Type w :=
   Ext.{w} X ((e ^ j).functor.obj Y) n
 
-/-- The internal grading of `Ext` is finite in each cohomological degree: every
-`Ext^{n,j}(X,Y)` is finite-dimensional and, for fixed `n`, only finitely many internal degrees
-are nonzero.  This says nothing about how many cohomological degrees survive. -/
+/-- The internal grading of {name}`Ext` is finite in each cohomological degree: every
+$`\operatorname{Ext}^{n,j}(X,Y)` is finite-dimensional and, for fixed $`n`, only finitely many
+internal degrees are nonzero. This says nothing about how many cohomological degrees survive. -/
 structure IsGradedExtInternallyFinite (X Y : C) : Prop where
   /-- Each fixed cohomological degree has finite Laurent support in the internal grading. -/
   finiteLaurentSupport (n : ℕ) : HasFiniteLaurentSupport k (GradedExt.{w} e X Y n)
 
-/-- The bigraded Ext groups vanish in every internal degree from cohomological degree `N` on. -/
+/-- The bigraded Ext groups vanish in every internal degree from cohomological degree {lean}`N` on.
+-/
 structure IsGradedExtBoundedBy (X Y : C) (N : ℕ) : Prop where
   /-- Every internal-degree piece vanishes above the cohomological bound. -/
   subsingleton ⦃n : ℕ⦄ (hn : N ≤ n) (j : ℤ) : Subsingleton (GradedExt.{w} e X Y n j)
@@ -114,7 +121,7 @@ structure IsGradedExtBounded (X Y : C) : Prop where
   /-- Some natural number uniformly bounds the cohomological support. -/
   exists_bound : ∃ N, IsGradedExtBoundedBy.{w} e X Y N
 
-/-- A pair is **graded Euler-admissible** when its internal support is finite in each
+/-- A pair is *graded Euler-admissible* when its internal support is finite in each
 cohomological degree and its cohomological support has a uniform finite bound.  The construction
 of its Laurent-polynomial-valued Ext-Euler characteristic uses these two conditions. -/
 structure IsGradedEulerAdmissible (X Y : C) : Prop where
@@ -123,12 +130,13 @@ structure IsGradedEulerAdmissible (X Y : C) : Prop where
   /-- Uniform eventual vanishing in the cohomological degree. -/
   bounded : IsGradedExtBounded.{w} e X Y
 
-/-- A pair is **slicewise Euler-admissible** when it is ordinarily Euler-admissible against every
-fixed target shift `Y{j}`, with finite-dimensional `Ext` groups and a cohomological vanishing bound
-that may depend on `j`. Unlike `TauCeti.IsGradedEulerAdmissible`, neither finite internal support in
-a fixed cohomological degree nor a uniform cohomological bound across all shifts is required. -/
+/-- A pair is *slicewise Euler-admissible* when it is ordinarily Euler-admissible against every
+fixed target shift $`Y\{j\}`, with finite-dimensional {name}`Ext` groups and a cohomological
+vanishing bound that may depend on $`j`. Unlike {name}`TauCeti.IsGradedEulerAdmissible`, neither
+finite internal support in a fixed cohomological degree nor a uniform cohomological bound across all
+shifts is required. -/
 structure IsSlicewiseEulerAdmissible (X Y : C) : Prop where
-  /-- Ordinary Euler-admissibility against each target shift `Y{j}`. -/
+  /-- Ordinary Euler-admissibility against each target shift $`Y\{j\}`. -/
   isEulerAdmissible (j : ℤ) : IsEulerAdmissible.{w} k X ((e ^ j).functor.obj Y)
 
 namespace IsGradedExtBoundedBy
@@ -163,10 +171,10 @@ section Admissibility
 
 variable {k} {e}
 
-/-- Every pair of objects in `P × Q` is graded Euler-admissible.  The internal-support and
+/-- Every pair of objects in $`P \times Q` is graded Euler-admissible.  The internal-support and
 cohomological bounds may depend on the pair. -/
 structure IsGradedEulerAdmissibleOn (P Q : ObjectProperty C) : Prop where
-  /-- Each pair drawn from `P` and `Q` is graded Euler-admissible. -/
+  /-- Each pair drawn from {lean}`P` and {lean}`Q` is graded Euler-admissible. -/
   isGradedEulerAdmissible ⦃X Y : C⦄ (hX : P X) (hY : Q Y) :
     IsGradedEulerAdmissible.{w} k e X Y
 
@@ -177,7 +185,7 @@ theorem IsGradedEulerAdmissibleOn.mono {P P' Q Q' : ObjectProperty C}
     IsGradedEulerAdmissibleOn.{w} (k := k) (e := e) P' Q' :=
   ⟨fun _ _ hX hY ↦ h.isGradedEulerAdmissible (hP _ hX) (hQ _ hY)⟩
 
-/-- One cohomological bound for all pairs in `P × Q` and all internal degrees. This does not
+/-- One cohomological bound for all pairs in $`P \times Q` and all internal degrees. This does not
 require finite-dimensional Ext or finite internal support. -/
 structure IsGradedExtBoundedOn (e : C ≌ C) (P Q : ObjectProperty C) (N : ℕ) : Prop where
   /-- Every selected pair has the same cohomological bound. -/
@@ -317,20 +325,20 @@ end Admissibility
 /-! ### The q-Euler value -/
 
 /-- The Laurent polynomial
-`∑ j, q⁻ʲ dim_k Ext^{n,j}(X,Y)` in one cohomological degree. -/
+$`\sum_j q^{-j} \dim_k \operatorname{Ext}^{n,j}(X,Y)` in one cohomological degree. -/
 noncomputable def gradedExtDimension {X Y : C}
     {n : ℕ} (h : HasFiniteLaurentSupport k (GradedExt.{w} e X Y n)) : LaurentPolynomial ℤ :=
   targetShiftGradedDimension k (GradedExt.{w} e X Y n) h
 
-/-- The graded `Ext` dimension is the target-shift graded dimension of the bigraded family, so
-the generic reindexing lemmas for `TauCeti.targetShiftGradedDimension` apply to it. -/
+/-- The graded {name}`Ext` dimension is the target-shift graded dimension of the bigraded family, so
+the generic reindexing lemmas for {name}`TauCeti.targetShiftGradedDimension` apply to it. -/
 theorem gradedExtDimension_eq_targetShiftGradedDimension {X Y : C}
     {n : ℕ} (h : HasFiniteLaurentSupport k (GradedExt.{w} e X Y n)) :
     gradedExtDimension k e h = targetShiftGradedDimension k (GradedExt.{w} e X Y n) h :=
   (rfl)
 
-/-- The coefficient of `q^j` in the graded Ext dimension is
-`dim_k Ext^{n,-j}(X,Y)`. -/
+/-- The coefficient of $`q^j` in the graded Ext dimension is
+$`\dim_k \operatorname{Ext}^{n,-j}(X,Y)`. -/
 @[simp]
 theorem coeff_gradedExtDimension {X Y : C}
     {n : ℕ} (h : HasFiniteLaurentSupport k (GradedExt.{w} e X Y n)) (j : ℤ) :
@@ -338,8 +346,8 @@ theorem coeff_gradedExtDimension {X Y : C}
       Module.finrank k (GradedExt.{w} e X Y n (-j)) :=
   coeff_targetShiftGradedDimension h j
 
-/-- The q-Euler sum truncated to cohomological degrees below `N`.  The internal sum in every
-term is genuine because `h` supplies finite Laurent support. -/
+/-- The q-Euler sum truncated to cohomological degrees below {lean}`N`.  The internal sum in every
+term is genuine because {lean}`h` supplies finite Laurent support. -/
 noncomputable def truncatedGradedExtEuler {X Y : C}
     (h : IsGradedExtInternallyFinite.{w} k e X Y) (N : ℕ) : LaurentPolynomial ℤ :=
   ∑ n ∈ Finset.range N,
@@ -397,8 +405,9 @@ theorem truncatedGradedExtEuler_eq_of_le {X Y : C} {N M : ℕ}
   rw [(targetShiftGradedDimension_eq_zero_iff (hfinite.finiteLaurentSupport n)).2 hzero,
     smul_zero]
 
-/-- The **graded Ext-Euler characteristic**
-`χ_q(X,Y) = ∑ n,j (-1)^n q⁻ʲ dim_k Ext^{n,j}(X,Y)` of a graded Euler-admissible pair. -/
+/-- The *graded Ext-Euler characteristic*
+$`\chi_q(X,Y) = \sum_{n,j} (-1)^n q^{-j} \dim_k \operatorname{Ext}^{n,j}(X,Y)` of a graded
+Euler-admissible pair. -/
 noncomputable def gradedExtEuler {X Y : C} (h : IsGradedEulerAdmissible.{w} k e X Y) :
     LaurentPolynomial ℤ :=
   truncatedGradedExtEuler k e h.internallyFinite h.bounded.exists_bound.choose
@@ -504,23 +513,24 @@ section congr
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [HasExt.{w'} D] {e' : D ≌ D}
   {X' Y' : D}
 
-/-- Finite internal support of bigraded `Ext` transports along linear equivalences of the bigraded
-`Ext` groups, including between pairs in different graded categories. -/
+/-- Finite internal support of bigraded {name}`Ext` transports along linear equivalences of the
+bigraded {name}`Ext` groups, including between pairs in different graded categories. -/
 theorem IsGradedExtInternallyFinite.congr (h : IsGradedExtInternallyFinite.{w} k e X Y)
     (φ : ∀ n j, GradedExt.{w} e X Y n j ≃ₗ[k] GradedExt.{w'} e' X' Y' n j) :
     IsGradedExtInternallyFinite.{w'} k e' X' Y' :=
   ⟨fun n ↦ (h.finiteLaurentSupport n).of_equiv (φ n)⟩
 
-/-- A cohomological vanishing bound for bigraded `Ext` transports along bijections of the bigraded
-`Ext` groups from that degree on, including between pairs in different graded categories. -/
+/-- A cohomological vanishing bound for bigraded {name}`Ext` transports along bijections of the
+bigraded {name}`Ext` groups from that degree on, including between pairs in different graded
+categories. -/
 theorem IsGradedExtBoundedBy.congr {N : ℕ} (h : IsGradedExtBoundedBy.{w} e X Y N)
     (φ : ∀ ⦃n⦄, N ≤ n → ∀ j, GradedExt.{w} e X Y n j ≃ GradedExt.{w'} e' X' Y' n j) :
     IsGradedExtBoundedBy.{w'} e' X' Y' N :=
   ⟨fun _ hn j ↦ haveI := h.subsingleton hn j
     (φ hn j).symm.subsingleton⟩
 
-/-- Eventual cohomological vanishing of bigraded `Ext` transports along bijections of the
-bigraded `Ext` groups in all large cohomological degrees, including between pairs in different
+/-- Eventual cohomological vanishing of bigraded {name}`Ext` transports along bijections of the
+bigraded {name}`Ext` groups in all large cohomological degrees, including between pairs in different
 graded categories. -/
 theorem IsGradedExtBounded.congr (h : IsGradedExtBounded.{w} e X Y)
     (φ : ∀ᶠ n in Filter.atTop, ∀ j, Nonempty (GradedExt.{w} e X Y n j ≃
@@ -531,22 +541,22 @@ theorem IsGradedExtBounded.congr (h : IsGradedExtBounded.{w} e X Y)
   exact ((hN.mono (le_max_left N M)).congr fun n hn j ↦
     Classical.choice (hM n ((le_max_right N M).trans hn) j)).isGradedExtBounded
 
-/-- Graded Euler-admissibility transports along linear equivalences of the bigraded `Ext` groups,
-including between pairs in different graded categories. -/
+/-- Graded Euler-admissibility transports along linear equivalences of the bigraded {name}`Ext`
+groups, including between pairs in different graded categories. -/
 theorem IsGradedEulerAdmissible.congr (h : IsGradedEulerAdmissible.{w} k e X Y)
     (φ : ∀ n j, GradedExt.{w} e X Y n j ≃ₗ[k] GradedExt.{w'} e' X' Y' n j) :
     IsGradedEulerAdmissible.{w'} k e' X' Y' :=
   ⟨h.internallyFinite.congr k φ, h.bounded.congr (.of_forall fun n j ↦ ⟨(φ n j).toEquiv⟩)⟩
 
 variable {k} in
-/-- Slicewise Euler-admissibility transports along linear equivalences of the bigraded `Ext`
+/-- Slicewise Euler-admissibility transports along linear equivalences of the bigraded {name}`Ext`
 groups, including between pairs in different graded categories. -/
 theorem IsSlicewiseEulerAdmissible.congr (h : IsSlicewiseEulerAdmissible.{w} k e X Y)
     (φ : ∀ n j, GradedExt.{w} e X Y n j ≃ₗ[k] GradedExt.{w'} e' X' Y' n j) :
     IsSlicewiseEulerAdmissible.{w'} k e' X' Y' :=
   ⟨fun j ↦ (h.isEulerAdmissible j).congr fun n ↦ φ n j⟩
 
-/-- Linear equivalences of the bigraded `Ext` groups preserve the q-Euler characteristic,
+/-- Linear equivalences of the bigraded {name}`Ext` groups preserve the q-Euler characteristic,
 including when the pairs lie in different graded categories. -/
 theorem gradedExtEuler_congr
     (φ : ∀ n j, GradedExt.{w} e X Y n j ≃ₗ[k] GradedExt.{w'} e' X' Y' n j)
@@ -568,8 +578,8 @@ section Zero
 
 variable (e)
 
-/-- A pair whose first entry is zero is graded Euler-admissible: every bigraded `Ext` group out
-of it vanishes. -/
+/-- A pair whose first entry is zero is graded Euler-admissible: every bigraded {name}`Ext` group
+out of it vanishes. -/
 theorem IsGradedEulerAdmissible.of_isZero_left {X Y : C} (hX : Limits.IsZero X) :
     IsGradedEulerAdmissible.{w} k e X Y := by
   have hsub (n : ℕ) (j : ℤ) : Subsingleton (GradedExt.{w} e X Y n j) :=
@@ -580,7 +590,7 @@ theorem IsGradedEulerAdmissible.of_isZero_left {X Y : C} (hX : Limits.IsZero X) 
   infer_instance
 
 /-- A pair whose second entry is zero is graded Euler-admissible: every shift of the target is
-zero, so every bigraded `Ext` group vanishes. -/
+zero, so every bigraded {name}`Ext` group vanishes. -/
 theorem IsGradedEulerAdmissible.of_isZero_right {X Y : C} (hY : Limits.IsZero Y) :
     IsGradedEulerAdmissible.{w} k e X Y := by
   have hsub (n : ℕ) (j : ℤ) : Subsingleton (GradedExt.{w} e X Y n j) :=
@@ -608,9 +618,9 @@ section Projective
 
 variable (e)
 
-/-- A projective first entry whose graded Hom spaces `Hom(P, Y{j})` have finite Laurent support is
-graded Euler-admissible: the bigraded `Ext` groups of positive cohomological degree vanish, and in
-degree zero they are those Hom spaces. -/
+/-- A projective first entry whose graded Hom spaces $`\operatorname{Hom}(P, Y\{j\})` have finite
+Laurent support is graded Euler-admissible: the bigraded {name}`Ext` groups of positive
+cohomological degree vanish, and in degree zero they are those Hom spaces. -/
 theorem isGradedEulerAdmissible_of_projective (P Y : C) [Projective P]
     (h : HasFiniteLaurentSupport k fun j ↦ P ⟶ (e ^ j).functor.obj Y) :
     IsGradedEulerAdmissible.{w} k e P Y where
@@ -625,10 +635,10 @@ theorem isGradedEulerAdmissible_of_projective (P Y : C) [Projective P]
   bounded := ⟨1, ⟨fun _ hn j ↦
     (isExtBoundedBy_one_of_projective.{w} P ((e ^ j).functor.obj Y)).subsingleton hn⟩⟩
 
-/-- **Graded projective evaluation**: the q-Euler characteristic of a pair with projective first
-entry is the target-shift graded dimension of its graded Hom spaces,
-`χ_q(P, Y) = ∑ j, q⁻ʲ dim_k Hom(P, Y{j})`. The finite Laurent support of these Hom spaces is read
-off from the degree-zero part of the admissibility witness. -/
+/-- *Graded projective evaluation*: the q-Euler characteristic of a pair with projective first entry
+is the target-shift graded dimension of its graded Hom spaces,
+$`\chi_q(P, Y) = \sum_j q^{-j} \dim_k \operatorname{Hom}(P, Y\{j\})`. The finite Laurent support of
+these Hom spaces is read off from the degree-zero part of the admissibility witness. -/
 theorem gradedExtEuler_projective {P Y : C} [Projective P]
     (h : IsGradedEulerAdmissible.{w} k e P Y) :
     gradedExtEuler k e h =

@@ -8,36 +8,47 @@ module
 public import TauCeti.Algebra.Homology.HomologicalComplex.Double
 public import Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-term complexes and the triangle splitting off the top term
 
-A short exact sequence or a conflation `X ⟶ Y ⟶ Z` is studied through the two-term complex
-`Y ⟶ Z`. The chain map `X[0] ⟶ (Y ⟶ Z)` induced by `X ⟶ Y` is then a resolution of `X`, while
-the degreewise split short exact sequence `Z[-1] ⟶ (Y ⟶ Z) ⟶ Y[0]` gives a distinguished
-triangle of the homotopy category. Its third morphism is `Y ⟶ Z`, so its rotation, transported
-along the resolution, is the triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` of the derived category.
+A short exact sequence or a conflation $`X \longrightarrow Y \longrightarrow Z` is studied through
+the two-term complex $`Y \longrightarrow Z`. The chain map
+$`X[0] \longrightarrow (Y \longrightarrow Z)` induced by $`X \longrightarrow Y` is then a resolution
+of $`X`, while the degreewise split short exact sequence
+$`Z[-1] \longrightarrow (Y \longrightarrow Z) \longrightarrow Y[0]` gives a distinguished triangle
+of the homotopy category. Its third morphism is $`Y \longrightarrow Z`, so its rotation, transported
+along the resolution, is the triangle
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow X[\![1]\!]` of the derived category.
 
-The maps of two-term complexes are in `TauCeti/Algebra/Homology/HomologicalComplex/Double.lean`,
-for any complex shape. This file treats the cohomological complex shape on `ℤ`: the connecting
-morphism of the degreewise splitting of `X₁[i₁] ⟶ (X₀ ⟶ X₁) ⟶ X₀[i₀]` is `g`, and the short
-complex `S : X ⟶ Y ⟶ Z` gives the two-term complex `S.double` in degrees `0` and `1`, which
-receives `S.doubleι : X[0] ⟶ (Y ⟶ Z)`.
+The maps of two-term complexes are in {module}`TauCeti.Algebra.Homology.HomologicalComplex.Double`,
+for any complex shape. This file treats the cohomological complex shape on $`\mathbb{Z}`: the
+connecting morphism of the degreewise splitting of
+$`X_1[i_1] \longrightarrow (X_0 \longrightarrow X_1) \longrightarrow X_0[i_0]` is $`g`, and the
+short complex $`S : X \longrightarrow Y \longrightarrow Z` gives the two-term complex
+{forward}`CategoryTheory.ShortComplex.double` of $`S` in degrees $`0` and $`1`, which receives
+{forward}`CategoryTheory.ShortComplex.doubleι` of $`S`, a map
+$`X[0] \longrightarrow (Y \longrightarrow Z)`.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.double` and `CategoryTheory.ShortComplex.doubleι`: for a short
-  complex `X ⟶ Y ⟶ Z`, the two-term complex `Y ⟶ Z` in degrees `0` and `1`, and the chain map
-  `X[0] ⟶ (Y ⟶ Z)` induced by `X ⟶ Y`.
+* {forward}`CategoryTheory.ShortComplex.double` and {forward}`CategoryTheory.ShortComplex.doubleι`:
+  for a short complex $`X \longrightarrow Y \longrightarrow Z`, the two-term complex
+  $`Y \longrightarrow Z` in degrees $`0` and $`1`, and the chain map
+  $`X[0] \longrightarrow (Y \longrightarrow Z)` induced by $`X \longrightarrow Y`.
 
 ## Main results
 
-* `ComplexShape.ne_of_up_rel`: adjacent degrees of the cohomological complex shape are distinct.
-* `HomologicalComplex.homOfDegreewiseSplit_doubleSplitting_comp_shiftIso`: for cochain complexes
-  indexed by `ℤ`, the connecting morphism of the split sequence `X₁[i₁] ⟶ (X₀ ⟶ X₁) ⟶ X₀[i₀]`
-  is `g`.
-* `CategoryTheory.ShortComplex.map_doubleι_comp_doubleToMapHomologicalComplex`: the chain map
-  `X[0] ⟶ (Y ⟶ Z)` commutes with applying a functor termwise.
+* {forward}`ComplexShape.ne_of_up_rel`: adjacent degrees of the cohomological complex shape are
+  distinct.
+* {forward}`HomologicalComplex.homOfDegreewiseSplit_doubleSplitting_comp_shiftIso`: for cochain
+  complexes indexed by $`\mathbb{Z}`, the connecting morphism of the split sequence
+  $`X_1[i_1] \longrightarrow (X_0 \longrightarrow X_1) \longrightarrow X_0[i_0]` is $`g`.
+* {forward}`CategoryTheory.ShortComplex.map_doubleι_comp_doubleToMapHomologicalComplex`: the chain
+  map $`X[0] \longrightarrow (Y \longrightarrow Z)` commutes with applying a functor termwise.
 -/
 
 public section
@@ -46,7 +57,7 @@ open CategoryTheory CategoryTheory.Limits ZeroObject
 
 universe v u
 
-/-- Degrees `0` and `1` are adjacent for the cohomological complex shape on `ℤ`. -/
+/-- Degrees $`0` and $`1` are adjacent for the cohomological complex shape on $`\mathbb{Z}`. -/
 theorem ComplexShape.up_rel_zero_one : (ComplexShape.up ℤ).Rel 0 1 := by simp
 
 /-- Adjacent degrees of the cohomological complex shape are distinct. -/
@@ -60,8 +71,9 @@ namespace HomologicalComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] {X₀ X₁ : C}
   (g : X₀ ⟶ X₁)
 
-/-- **The connecting morphism of the split sequence `X₁[i₁] ⟶ (X₀ ⟶ X₁) ⟶ X₀[i₀]` is `g`**, up
-to the identification `X₁[i₁][1] ≅ X₁[i₀]`. -/
+/-- *The connecting morphism of the split sequence
+$`X_1[i_1] \longrightarrow (X_0 \longrightarrow X_1) \longrightarrow X_0[i_0]` is {lean}`g`*, up to
+the identification $`X_1[i_1][1] \cong X_1[i_0]`. -/
 theorem homOfDegreewiseSplit_doubleSplitting_comp_shiftIso {i₀ i₁ : ℤ}
     (hi₀₁ : (ComplexShape.up ℤ).Rel i₀ i₁) :
     CochainComplex.homOfDegreewiseSplit _
@@ -83,11 +95,13 @@ namespace CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C] (S : ShortComplex C)
 
-/-- The two-term complex `Y ⟶ Z` of a short complex `X ⟶ Y ⟶ Z`, in degrees `0` and `1`. -/
+/-- The two-term complex $`Y \longrightarrow Z` of a short complex
+$`X \longrightarrow Y \longrightarrow Z`, in degrees $`0` and $`1`. -/
 noncomputable abbrev double : CochainComplex C ℤ :=
   HomologicalComplex.double S.g ComplexShape.up_rel_zero_one
 
-/-- The chain map `X[0] ⟶ (Y ⟶ Z)` induced by `S.f` in degree `0`. -/
+/-- The chain map $`X[0] \longrightarrow (Y \longrightarrow Z)` induced by {lean}`S.f` in degree
+$`0`. -/
 noncomputable def doubleι : (HomologicalComplex.single C (.up ℤ) 0).obj S.X₁ ⟶ S.double :=
   HomologicalComplex.mkHomFromSingle
     (S.f ≫ (HomologicalComplex.doubleXIso₀ S.g ComplexShape.up_rel_zero_one).inv)
@@ -102,8 +116,8 @@ theorem doubleι_f_zero : S.doubleι.f 0 =
       (HomologicalComplex.doubleXIso₀ S.g ComplexShape.up_rel_zero_one).inv :=
   HomologicalComplex.mkHomFromSingle_f _ _
 
-/-- The chain map `X[0] ⟶ (Y ⟶ Z)` induced by `S.f`, followed by the projection onto `Y[0]`, is
-`f`. -/
+/-- The chain map $`X[0] \longrightarrow (Y \longrightarrow Z)` induced by {lean}`S.f`, followed by
+the projection onto $`Y[0]`, is {name}`f`. -/
 @[reassoc (attr := simp)]
 theorem doubleι_doubleπ : S.doubleι ≫
     HomologicalComplex.doubleπ₀ S.g ComplexShape.up_rel_zero_one zero_ne_one =
@@ -111,7 +125,8 @@ theorem doubleι_doubleπ : S.doubleι ≫
   apply HomologicalComplex.from_single_hom_ext
   simp [doubleι_f_zero, HomologicalComplex.doubleπ₀_f₀, HomologicalComplex.single_map_f_self]
 
-/-- The chain map `X[0] ⟶ (Y ⟶ Z)` induced by `S.f` is natural in `S`. -/
+/-- The chain map $`X[0] \longrightarrow (Y \longrightarrow Z)` induced by {lean}`S.f` is natural in
+{lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem doubleι_doubleMap {S' : ShortComplex C} (φ : S ⟶ S') :
     S.doubleι ≫ HomologicalComplex.doubleMap ComplexShape.up_rel_zero_one zero_ne_one φ.τ₂ φ.τ₃
@@ -119,9 +134,9 @@ theorem doubleι_doubleMap {S' : ShortComplex C} (φ : S ⟶ S') :
   apply HomologicalComplex.from_single_hom_ext
   simp [doubleι_f_zero, HomologicalComplex.single_map_f_self, reassoc_of% φ.comm₁₂]
 
-/-- The chain map `X[0] ⟶ (Y ⟶ Z)` commutes with applying a functor `F` termwise, through the
-comparisons `HomologicalComplex.doubleToMapHomologicalComplex` and Mathlib's
-`HomologicalComplex.singleMapHomologicalComplex`. -/
+/-- The chain map $`X[0] \longrightarrow (Y \longrightarrow Z)` commutes with applying a functor
+{lean}`F` termwise, through the comparisons {name}`HomologicalComplex.doubleToMapHomologicalComplex`
+and Mathlib's {name}`HomologicalComplex.singleMapHomologicalComplex`. -/
 @[reassoc]
 theorem map_doubleι_comp_doubleToMapHomologicalComplex {D : Type*} [Category D]
     [HasZeroMorphisms D] [HasZeroObject D] (F : C ⥤ D) [F.PreservesZeroMorphisms] :

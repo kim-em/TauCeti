@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of an extended complex in an arbitrary degree
 
-Let `e : c.Embedding c'` be an embedding of complex shapes and `K` a complex of shape `c`. Mathlib
-describes the exactness of the extended complex `K.extend e` separately in the degrees `e.f j` of
-the image, where it is the exactness of `K` in degree `j`
-(`HomologicalComplex.extend_exactAt_iff`), and outside the image, where it always holds
-(`HomologicalComplex.extend_exactAt`). This file combines the two into one statement for an
-arbitrary degree `j'` (`HomologicalComplex.extend_exactAt_iff_forall`): `K.extend e` is exact in
-degree `j'` if and only if `K` is exact in every degree `j` with `e.f j = j'`, of which there is at
-most one. This is the form in which bounds on the degrees of the homology of `K` are read on its
-extension, for instance on a chain complex read in cochain degrees `N - •` through
-`ComplexShape.embeddingUpIntLE N`, without splitting into the degrees above and below `N`.
+Let {forward_lean}`(e : ComplexShape.Embedding c c')` be an embedding of complex shapes and $`K` a
+complex of shape $`c`. Mathlib describes the exactness of the extended complex
+{name}`HomologicalComplex.extend` of $`K` along $`e` separately in the degrees
+{forward_lean}`ComplexShape.Embedding.f e j` of the image, where it is the exactness of $`K` in
+degree $`j` ({name}`HomologicalComplex.extend_exactAt_iff`), and outside the image, where it always
+holds ({name}`HomologicalComplex.extend_exactAt`). This file combines the two into one statement for
+an arbitrary degree $`j'` ({forward}`HomologicalComplex.extend_exactAt_iff_forall`):
+{name}`HomologicalComplex.extend` of $`K` along $`e` is exact in degree $`j'` if and only if $`K` is
+exact in every degree $`j` with {forward_lean}`ComplexShape.Embedding.f e j = j'`, of which there is
+at most one. This is the form in which bounds on the degrees of the homology of $`K` are read on its
+extension, for instance on a chain complex read in cochain degrees $`N - \cdot` through
+{forward_lean}`ComplexShape.embeddingUpIntLE N`, without splitting into the degrees above and below
+$`N`.
 -/
 
 public section
@@ -32,8 +38,9 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'} {C : Typ
   [HasZeroMorphisms C] [HasZeroObject C] (K : HomologicalComplex C c) [∀ j, K.HasHomology j]
   (e : c.Embedding c')
 
-/-- **Exactness of an extended complex.** The extension of `K` along an embedding `e` is exact in
-a degree `j'` if and only if `K` is exact in every degree `j` with `e.f j = j'`. -/
+/-- *Exactness of an extended complex.* The extension of {lean}`K` along an embedding {lean}`e` is
+exact in a degree {lean}`j'` if and only if {lean}`K` is exact in every degree $`j` with
+{forward_lean}`ComplexShape.Embedding.f e j = j'`. -/
 theorem extend_exactAt_iff_forall (j' : ι') :
     (K.extend e).ExactAt j' ↔ ∀ j, e.f j = j' → K.ExactAt j := by
   by_cases h : ∃ j, e.f j = j'

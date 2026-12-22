@@ -9,29 +9,33 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.GradedFunLike
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of nonunital differential graded algebras
 
-A morphism of nonunital differential graded algebras is an `R`-linear multiplicative map which
+A morphism of nonunital differential graded algebras is an $`R`-linear multiplicative map which
 preserves the internal degree and commutes with the differentials. This file bundles those maps
-as `TauCeti.NonUnitalDGAlgHom` and supplies their identity and composition operations.
+as {forward}`TauCeti.NonUnitalDGAlgHom` and supplies their identity and composition operations.
 Since such a map preserves degrees, it commutes with every Koszul twist.
 
 ## Main definitions
 
-* `TauCeti.NonUnitalDGAlgHom`: a morphism of nonunital DG algebras.
-* `TauCeti.NonUnitalDGAlgHom.id` and `TauCeti.NonUnitalDGAlgHom.comp`: identity and composition.
+* {forward}`TauCeti.NonUnitalDGAlgHom`: a morphism of nonunital DG algebras.
+* {forward}`TauCeti.NonUnitalDGAlgHom.id` and {forward}`TauCeti.NonUnitalDGAlgHom.comp`: identity
+  and composition.
 
 ## Main results
 
-* `TauCeti.NonUnitalDGAlgHom.map_koszulTwist`: a nonunital DG algebra morphism commutes with the
-  Koszul twists.
+* {forward}`TauCeti.NonUnitalDGAlgHom.map_koszulTwist`: a nonunital DG algebra morphism commutes
+  with the Koszul twists.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -51,8 +55,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {C : Type uC}
   [SetLike.GradedMul 𝒞] [DirectSum.Decomposition 𝒞]
   {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {dC : C →ₗ[R] C}
 
-/-- A morphism of nonunital differential graded algebras: an `R`-linear multiplicative map which
-preserves the internal degree and commutes with the differentials. -/
+/-- A morphism of nonunital differential graded algebras: an {lean}`R`-linear multiplicative map
+which preserves the internal degree and commutes with the differentials. -/
 structure NonUnitalDGAlgHom (hA : IsNonUnitalDGAlgebra 𝒜 dA)
     (hB : IsNonUnitalDGAlgebra ℬ dB) extends A →ₙₐ[R] B where
   /-- A nonunital DG algebra morphism preserves the internal degree. -/

@@ -9,63 +9,69 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Cohomology
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
 public import TauCeti.Algebra.Homology.Curved.Module.Right.SecondKind
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangulated derived category of the first kind
 
-Let `(A, d)` be a DG algebra, regarded as a curved DG algebra of curvature zero. Its curved
-homotopy category, the homotopy category of DG right `A`-modules, is triangulated. A module is
-**acyclic** when its differential is exact, so that its ordinary cohomology vanishes. This file
+Let $`(A, d)` be a DG algebra, regarded as a curved DG algebra of curvature zero. Its curved
+homotopy category, the homotopy category of DG right $`A`-modules, is triangulated. A module is
+*acyclic* when its differential is exact, so that its ordinary cohomology vanishes. This file
 shows that the acyclic modules form a thick triangulated subcategory of the homotopy category, and
 that a closed morphism has acyclic cone exactly when it is a quasi-isomorphism. The Verdier quotient
 by the acyclic modules is therefore the localization of the homotopy category at the
-quasi-isomorphisms: the derived category `D(A)` of the first kind, with the triangulated structure
+quasi-isomorphisms: the derived category $`D(A)` of the first kind, with the triangulated structure
 that Mathlib puts on a Verdier quotient.
 
 Every totalization of a short exact sequence of modules is acyclic, so the absolutely acyclic
-modules of the second kind are acyclic, and the localization functor to `D(A)` descends through
-the absolute derived category `D_abs(A)`.
+modules of the second kind are acyclic, and the localization functor to $`D(A)` descends through
+the absolute derived category $`D_{\mathrm{abs}}(A)`.
 
-The category `TauCeti.DGRightModuleCat.DerivedCategory` is the localization of the category of DG
-modules with closed degree-zero morphisms at the quasi-isomorphisms. The category of this file is
-instead a localization of the homotopy category, which is what carries the triangulation; no
-equivalence between the two is constructed here.
+The category
+{name (scope := "TauCeti.Algebra.Homology.DG.Module.Right.Derived.Basic")}`TauCeti.DGRightModuleCat.DerivedCategory`
+is the localization of the category of DG modules with closed degree-zero morphisms at the
+quasi-isomorphisms. The category of this file is instead a localization of the homotopy category,
+which is what carries the triangulation; no equivalence between the two is constructed here.
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.acyclic`: the acyclic modules, as objects of the homotopy
+* {forward}`TauCeti.CurvedDGRightModuleCat.acyclic`: the acyclic modules, as objects of the homotopy
   category of modules over a curved DG algebra of curvature zero.
-* `TauCeti.CurvedDGRightModuleCat.DerivedCategory`: the Verdier quotient by the acyclic modules,
-  with its localization functor `TauCeti.CurvedDGRightModuleCat.DerivedCategory.Q`.
-* `TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.toDerived`: the triangle functor from
-  the absolute derived category.
+* {forward}`TauCeti.CurvedDGRightModuleCat.DerivedCategory`: the Verdier quotient by the acyclic
+  modules, with its localization functor
+  {forward}`TauCeti.CurvedDGRightModuleCat.DerivedCategory.Q`.
+* {forward}`TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.toDerived`: the triangle functor
+  from the absolute derived category.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.acyclic_iff_subsingleton_cohomology`: a module is acyclic
+* {forward}`TauCeti.CurvedDGRightModuleCat.acyclic_iff_subsingleton_cohomology`: a module is acyclic
   exactly when its cohomology as a DG module vanishes.
-* `TauCeti.CurvedDGRightModuleCat.acyclic_of_isZero`: contractible modules are acyclic.
-* The instances `IsTriangulated` and `IsStableUnderRetracts` for
-  `TauCeti.CurvedDGRightModuleCat.acyclic`; in particular acyclicity is invariant under homotopy
-  equivalence.
-* `TauCeti.CurvedDGRightModuleCat.acyclic_trW_dgClosedToHomotopy_map_iff`: a closed morphism
-  lies in the class inverted by the Verdier quotient exactly when relative cycles are relative
-  boundaries.
-* `TauCeti.DGRightModuleCat.acyclic_trW_map_iff_isQuasiIso`: for a morphism of DG right modules,
-  this is exactly the condition of being a quasi-isomorphism.
-* `TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_le_acyclic`: absolutely acyclic modules are
-  acyclic.
-* `TauCeti.CurvedDGRightModuleCat.DerivedCategory.isZero_Q_obj_iff`: a module becomes zero in
-  `D(A)` exactly when it is acyclic.
-* `TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.isZero_toDerived_obj_Q_obj_iff`: the
-  comparison from `D_abs(A)` kills exactly the acyclic modules.
+* {forward}`TauCeti.CurvedDGRightModuleCat.acyclic_of_isZero`: contractible modules are acyclic.
+* The instances {name (full := CategoryTheory.ObjectProperty.IsTriangulated)}`IsTriangulated` and
+  {name (full := CategoryTheory.ObjectProperty.IsStableUnderRetracts)}`IsStableUnderRetracts` for
+  {forward}`TauCeti.CurvedDGRightModuleCat.acyclic`; in particular acyclicity is invariant under
+  homotopy equivalence.
+* {forward}`TauCeti.CurvedDGRightModuleCat.acyclic_trW_dgClosedToHomotopy_map_iff`: a closed
+  morphism lies in the class inverted by the Verdier quotient exactly when relative cycles are
+  relative boundaries.
+* {forward}`TauCeti.DGRightModuleCat.acyclic_trW_map_iff_isQuasiIso`: for a morphism of DG right
+  modules, this is exactly the condition of being a quasi-isomorphism.
+* {forward}`TauCeti.CurvedDGRightModuleCat.absolutelyAcyclic_le_acyclic`: absolutely acyclic modules
+  are acyclic.
+* {forward}`TauCeti.CurvedDGRightModuleCat.DerivedCategory.isZero_Q_obj_iff`: a module becomes zero
+  in $`D(A)` exactly when it is acyclic.
+* {forward}`TauCeti.CurvedDGRightModuleCat.AbsoluteDerivedCategory.isZero_toDerived_obj_Q_obj_iff`:
+  the comparison from $`D_{\mathrm{abs}}(A)` kills exactly the acyclic modules.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) **27** (1994), 63–102,
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) *27* (1994), 63–102,
   Sections 2–3.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6 and Theorem 7.8(b).
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6 and Theorem 7.8(b).
 -/
 
 public section
@@ -87,7 +93,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 /-! ### Acyclic modules -/
 
 variable (R h) in
-/-- The **acyclic** modules over a curved DG algebra of curvature zero, as objects of its homotopy
+/-- The *acyclic* modules over a curved DG algebra of curvature zero, as objects of its homotopy
 category: those whose differential is exact, so that their ordinary cohomology vanishes. These
 are the acyclic objects of the first kind. -/
 def acyclic : ObjectProperty (DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h)) :=
@@ -116,8 +122,8 @@ theorem acyclic_iff_subsingleton_cohomology (M : CurvedDGRightModuleCat.{u, u, u
       Subsingleton M.toDG.isDGRightModule.Cohomology :=
   M.toDG.isDGRightModule.subsingleton_cohomology_iff_exact.symm
 
-/-- A contractible module is acyclic: a contraction `k` writes every cycle `x` as the boundary
-`d (k x)`. -/
+/-- A contractible module is acyclic: a contraction $`k` writes every cycle $`x` as the boundary
+$`d(k(x))`. -/
 theorem acyclic_of_isZero {X : DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h)}
     (hX : IsZero X) : acyclic R h X := by
   obtain ⟨M, rfl⟩ := DGHomotopyCategory.of_surjective R X
@@ -125,8 +131,8 @@ theorem acyclic_of_isZero {X : DGHomotopyCategory R (CurvedDGRightModuleCat.{u, 
   refine (acyclic_iff_forall_exists M).mpr fun x hx ↦ ⟨k.val x, ?_⟩
   simpa only [hx, map_zero, add_zero] using hk x
 
-/-- Acyclicity passes to homotopy retracts: if `r ∘ i` is homotopic to the identity of `N` and
-`M` is acyclic, then so is `N`. -/
+/-- Acyclicity passes to homotopy retracts: if $`r \circ i` is homotopic to the identity of $`N` and
+$`M` is acyclic, then so is $`N`. -/
 instance : (acyclic R h).IsStableUnderRetracts where
   of_retract {Y X} e hX := by
     obtain ⟨N, rfl⟩ := DGHomotopyCategory.of_surjective R Y
@@ -150,7 +156,7 @@ instance : (acyclic R h).IsStableUnderRetracts where
     rw [map_sub, ← hy']
     abel
 
-/-- The shift of an acyclic module is acyclic: its differential differs by the sign `(-1)ⁿ`. -/
+/-- The shift of an acyclic module is acyclic: its differential differs by the sign $`(-1)^n`. -/
 instance : (acyclic R h).IsStableUnderShift ℤ where
   isStableUnderShiftBy n := ⟨fun X hX ↦ by
     obtain ⟨M, rfl⟩ := DGHomotopyCategory.of_surjective R X
@@ -191,10 +197,10 @@ instance : (acyclic R h).IsTriangulated where
 
 /-! ### Quasi-isomorphisms -/
 
-/-- **Weak equivalences of the first kind.** A closed morphism `f : M ⟶ N` lies in the class of
-morphisms with acyclic cone, which the Verdier quotient by the acyclic modules inverts, exactly
-when every relative cycle is a relative boundary: whenever `d x = 0` and `f x = d y`, there are
-`u` and `v` with `d u = x` and `f u + d v = y`. -/
+/-- *Weak equivalences of the first kind.* A closed morphism $`f : M \longrightarrow N` lies in the
+class of morphisms with acyclic cone, which the Verdier quotient by the acyclic modules inverts,
+exactly when every relative cycle is a relative boundary: whenever $`d(x) = 0` and $`f(x) = d(y)`,
+there are $`u` and $`v` with $`d(u) = x` and $`f(u) + d(v) = y`. -/
 theorem acyclic_trW_dgClosedToHomotopy_map_iff {M N : CurvedDGRightModuleCat.{u, u, u} h}
     (f : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N) :
@@ -215,7 +221,7 @@ theorem totalizations_le_acyclic : totalizations R h ≤ acyclic R h :=
   (totalizations_le_iff _).mpr fun S hS ↦ totalization_differential_exact S hS
 
 variable (R h) in
-/-- **Absolutely acyclic modules are acyclic.** Totalizations of short exact sequences have
+/-- *Absolutely acyclic modules are acyclic.* Totalizations of short exact sequences have
 exact differential, and the absolutely acyclic class is the smallest thick triangulated
 subcategory containing them. -/
 theorem absolutelyAcyclic_le_acyclic : absolutelyAcyclic R h ≤ acyclic R h :=
@@ -224,11 +230,11 @@ theorem absolutelyAcyclic_le_acyclic : absolutelyAcyclic R h ≤ acyclic R h :=
 /-! ### The derived category -/
 
 variable (R h) in
-/-- The **derived category** of a curved DG algebra of curvature zero, that is, of a DG algebra:
-the Verdier quotient of the homotopy category of right modules by the acyclic modules. By
-`TauCeti.DGRightModuleCat.acyclic_trW_map_iff_isQuasiIso` its weak equivalences are the
-quasi-isomorphisms; `acyclic_trW_dgClosedToHomotopy_map_iff` describes them as the closed morphisms
-whose relative cycles are relative boundaries. -/
+/-- The *derived category* of a curved DG algebra of curvature zero, that is, of a DG algebra: the
+Verdier quotient of the homotopy category of right modules by the acyclic modules. By
+{forward}`TauCeti.DGRightModuleCat.acyclic_trW_map_iff_isQuasiIso` its weak equivalences are the
+quasi-isomorphisms; {name}`acyclic_trW_dgClosedToHomotopy_map_iff` describes them as the closed
+morphisms whose relative cycles are relative boundaries. -/
 abbrev DerivedCategory := (acyclic R h).trW.Localization
 
 namespace DerivedCategory
@@ -299,7 +305,7 @@ universe u
 variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {h : IsDGAlgebra 𝒜 d}
 
-/-- **Quasi-isomorphisms are the weak equivalences of the derived category.** A morphism of DG
+/-- *Quasi-isomorphisms are the weak equivalences of the derived category.* A morphism of DG
 right modules is a quasi-isomorphism exactly when its class in the homotopy category has acyclic
 cone, that is, lies in the class of morphisms inverted by the Verdier quotient by the acyclic
 modules. -/

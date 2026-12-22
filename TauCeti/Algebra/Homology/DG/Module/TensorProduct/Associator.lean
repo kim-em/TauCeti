@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Associator
 
+set_option doc.verso true
+
 /-!
 # Associativity of balanced DG tensor products
 
-For a right DG `B`-module `M`, a DG `(B,C)`-bimodule `N`, and a left DG `C`-module `P`,
-reassociation identifies `(M ⊗_B N) ⊗_C P` with `M ⊗_B (N ⊗_C P)` as cochain complexes.
-The carrier map is the balanced associator and has degree zero. It commutes with the
-three-term tensor differential: the last term has sign `(-1)^(|m|+|n|)` in either
+For a right DG $`B`-module $`M`, a DG $`(B,C)`-bimodule $`N`, and a left DG $`C`-module $`P`,
+reassociation identifies $`(M \otimes_B N) \otimes_C P` with $`M \otimes_B (N \otimes_C P)` as
+cochain complexes. The carrier map is the balanced associator and has degree zero. It commutes with
+the three-term tensor differential: the last term has sign $`(-1)^{|m|+|n|}` in either
 parenthesization. No flatness is needed for these underived tensor products.
 
 Both the algebraic statements and the complex isomorphism permit independent carrier universes.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section

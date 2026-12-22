@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.Contraction.Perturbation
 
+set_option doc.verso true
+
 /-!
 # Naturality of the basic perturbation lemma
 
@@ -15,7 +17,7 @@ homotopies continue to do so after compatible perturbations. The map on the retr
 the perturbed differentials. These identities allow homological transfer to preserve maps that
 respect chosen contractions, rather than merely producing unrelated structures on the retracts.
 
-The perturbations need only make `1 + δ h` invertible. No filtration, nilpotence or grading
+The perturbations need only make $`1 + \delta h` invertible. No filtration, nilpotence or grading
 hypothesis is needed for these naturality identities.
 
 ## References

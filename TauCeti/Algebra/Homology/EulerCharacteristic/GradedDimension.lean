@@ -10,19 +10,24 @@ public import Mathlib.Algebra.Polynomial.Laurent
 public import TauCeti.Algebra.DirectSum.FiniteSupport
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Laurent support and graded dimension
 
-A family of vector spaces indexed by `ℤ` has a Laurent-polynomial-valued graded dimension only
-when every piece is finite-dimensional and only finitely many pieces are nonzero.  This file
-packages those two conditions as `TauCeti.HasFiniteLaurentSupport` and defines
-`TauCeti.gradedDimension` without using a totalized infinite sum.
+A family of vector spaces indexed by $`\mathbb{Z}` has a Laurent-polynomial-valued graded dimension
+only when every piece is finite-dimensional and only finitely many pieces are nonzero. This file
+packages those two conditions as {forward}`TauCeti.HasFiniteLaurentSupport` and defines
+{forward}`TauCeti.gradedDimension` without using a totalized infinite sum.
 
-For a family `V`, `gradedDimension k V h` has coefficient `dim_k(V j)` in degree `j`.  The
-companion `targetShiftGradedDimension` implements the target-shift convention:
+For a family $`V`, {name}`TauCeti.gradedDimension` applied to $`k`, $`V` and $`h` has coefficient
+$`\dim_k(V j)` in degree $`j`. The companion
+{forward (full := TauCeti.targetShiftGradedDimension)}`targetShiftGradedDimension` implements the
+target-shift convention:
 
-```text
+```
 qdim(V) = ∑ j, q⁻ʲ dim_k(V j).
 ```
 
@@ -32,18 +37,20 @@ explicit bounding finset, while coefficient lemmas characterize the resulting La
 
 ## Main definitions
 
-* `TauCeti.HasFiniteLaurentSupport`: termwise finite-dimensionality and finite support.
-* `TauCeti.HasFiniteLaurentSupport.reindex_add` and `TauCeti.HasFiniteLaurentSupport.reindex_neg`:
-  translation and reversal of the internal degree preserve finite Laurent support.
-* `TauCeti.gradedDimension`: the Laurent polynomial with coefficient `dim_k(V j)` at `j`.
-* `TauCeti.targetShiftGradedDimension`: the target-shift convention with exponent `-j`.
-* `TauCeti.targetShiftGradedDimension_reindex_add`: translation of the family multiplies this
-  polynomial by the corresponding Laurent monomial.
-* `TauCeti.gradedDimension_reindex_neg`: the target-shift graded dimension of `V` is the graded
-  dimension of the reversed family `j ↦ V (-j)`.
-* `TauCeti.laurentEval_one_gradedDimension` and
-  `TauCeti.laurentEval_one_targetShiftGradedDimension`: both conventions evaluate at `q = 1` to the
-  dimension of the direct sum of all the pieces.
+* {forward}`TauCeti.HasFiniteLaurentSupport`: termwise finite-dimensionality and finite support.
+* {forward}`TauCeti.HasFiniteLaurentSupport.reindex_add` and
+  {forward}`TauCeti.HasFiniteLaurentSupport.reindex_neg`: translation and reversal of the internal
+  degree preserve finite Laurent support.
+* {forward}`TauCeti.gradedDimension`: the Laurent polynomial with coefficient $`\dim_k(V j)` at
+  $`j`.
+* {forward}`TauCeti.targetShiftGradedDimension`: the target-shift convention with exponent $`-j`.
+* {forward}`TauCeti.targetShiftGradedDimension_reindex_add`: translation of the family multiplies
+  this polynomial by the corresponding Laurent monomial.
+* {forward}`TauCeti.gradedDimension_reindex_neg`: the target-shift graded dimension of $`V` is the
+  graded dimension of the reversed family $`j \mapsto V (-j)`.
+* {forward}`TauCeti.laurentEval_one_gradedDimension` and
+  {forward}`TauCeti.laurentEval_one_targetShiftGradedDimension`: both conventions evaluate at
+  $`q = 1` to the dimension of the direct sum of all the pieces.
 
 The predicate is closed under degreewise exact sequences, and both dimension conventions are
 additive on degreewise short exact sequences.
@@ -68,12 +75,12 @@ universe u v v'
 variable (k : Type u) [DivisionRing k]
 variable (V : ℤ → Type v) [∀ j, AddCommGroup (V j)] [∀ j, Module k (V j)]
 
-/-- A `ℤ`-graded family of vector spaces has **finite Laurent support** when every homogeneous
-piece is finite-dimensional and the set of degrees with nonzero dimension is finite.
+/-- A $`\mathbb{Z}`-graded family of vector spaces has *finite Laurent support* when every
+homogeneous piece is finite-dimensional and the set of degrees with nonzero dimension is finite.
 
 The second field records the canonical support of the dimension function rather than a chosen
-bounding finset.  For finite-dimensional vector spaces, zero dimension is equivalent to the
-piece being a subsingleton; see `HasFiniteLaurentSupport.exists_finset` for that formulation. -/
+bounding finset. For finite-dimensional vector spaces, zero dimension is equivalent to the piece
+being a subsingleton; see {forward}`HasFiniteLaurentSupport.exists_finset` for that formulation. -/
 structure HasFiniteLaurentSupport : Prop where
   /-- Every homogeneous piece is finite-dimensional. -/
   finiteDimensional (j : ℤ) : FiniteDimensional k (V j)
@@ -221,8 +228,8 @@ theorem reindex_neg (h : HasFiniteLaurentSupport k V) :
 
 end HasFiniteLaurentSupport
 
-/-- The **graded dimension** of a finitely Laurent-supported family of vector spaces.  Its
-coefficient in degree `j` is `dim_k(V j)`. -/
+/-- The *graded dimension* of a finitely Laurent-supported family of vector spaces.  Its
+coefficient in degree $`j` is $`\dim_k(V j)`. -/
 noncomputable def gradedDimension (h : HasFiniteLaurentSupport k V) : LaurentPolynomial ℤ :=
   AddMonoidAlgebra.ofCoeff <| Finsupp.ofSupportFinite
     (fun j => (Module.finrank k (V j) : ℤ)) <|
@@ -237,7 +244,7 @@ theorem coeff_gradedDimension (h : HasFiniteLaurentSupport k V) (j : ℤ) :
     (gradedDimension k V h).coeff j = Module.finrank k (V j) := by
   rw [gradedDimension, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
 
-/-- The graded dimension of a translated family is multiplied by the Laurent monomial `T (-r)`. -/
+/-- The graded dimension of a translated family is multiplied by the Laurent monomial $`T(-r)`. -/
 theorem gradedDimension_reindex_add (h : HasFiniteLaurentSupport k V) (r : ℤ) :
     gradedDimension k (fun j => V (j + r)) (h.reindex_add r) =
       T (-r) * gradedDimension k V h := by
@@ -335,23 +342,24 @@ theorem gradedDimension_shortExact
   norm_cast
   omega
 
-/-- The graded dimension in the **target-shift convention**: the piece indexed by `j` contributes
-`dim_k(V j) q⁻ʲ`.  This is `gradedDimension` with the standard Laurent involution applied. -/
+/-- The graded dimension in the *target-shift convention*: the piece indexed by $`j` contributes
+$`\dim_k(V j) q^{-j}`. This is {name}`gradedDimension` with the standard Laurent involution applied.
+-/
 noncomputable def targetShiftGradedDimension (k : Type u) [DivisionRing k]
     (V : ℤ → Type v) [∀ j, AddCommGroup (V j)] [∀ j, Module k (V j)]
     (h : HasFiniteLaurentSupport k V) :
     LaurentPolynomial ℤ :=
   LaurentPolynomial.invert (gradedDimension k V h)
 
-/-- The coefficient at exponent `j` in the target-shift graded dimension is the dimension of the
-piece indexed by `-j`. -/
+/-- The coefficient at exponent {lean}`j` in the target-shift graded dimension is the dimension of
+the piece indexed by $`-j`. -/
 @[simp]
 theorem coeff_targetShiftGradedDimension (h : HasFiniteLaurentSupport k V) (j : ℤ) :
     (targetShiftGradedDimension k V h).coeff j = Module.finrank k (V (-j)) := by
   simp [targetShiftGradedDimension]
 
 /-- The target-shift dimension of a translated family is multiplied by the
-Laurent monomial `T r`. -/
+Laurent monomial {lean}`(T r : LaurentPolynomial ℤ)`. -/
 theorem targetShiftGradedDimension_reindex_add (h : HasFiniteLaurentSupport k V) (r : ℤ) :
     targetShiftGradedDimension k (fun j => V (j + r)) (h.reindex_add r) =
       T r * targetShiftGradedDimension k V h := by
@@ -359,7 +367,7 @@ theorem targetShiftGradedDimension_reindex_add (h : HasFiniteLaurentSupport k V)
   rw [gradedDimension_reindex_add h r, map_mul, invert_T, neg_neg]
 
 /-- Reversing the degree index turns the graded dimension into the target-shift graded
-dimension: both have coefficient `dim_k(V (-j))` at `qʲ`. -/
+dimension: both have coefficient $`\dim_k(V (-j))` at $`q^j`. -/
 theorem gradedDimension_reindex_neg (h : HasFiniteLaurentSupport k V) :
     gradedDimension k (fun j => V (-j)) h.reindex_neg = targetShiftGradedDimension k V h := by
   ext j
@@ -407,7 +415,7 @@ theorem targetShiftGradedDimension_eq_zero_iff (h : HasFiniteLaurentSupport k V)
   simp [targetShiftGradedDimension]
 
 /-- An explicit support bound computes the target-shift graded dimension as
-`∑ j, dim_k(V j) q⁻ʲ`. -/
+$`\sum_j \dim_k(V(j))\, q^{-j}`. -/
 theorem targetShiftGradedDimension_eq_sum (h : HasFiniteLaurentSupport k V) (s : Finset ℤ)
     (hs : ∀ j, j ∉ s → Subsingleton (V j)) :
     targetShiftGradedDimension k V h =
@@ -446,8 +454,8 @@ theorem HasFiniteLaurentSupport.finiteDimensional_directSum (h : HasFiniteLauren
   have : ∀ j, Module.Finite k (V j) := h.finiteDimensional
   exact DirectSum.finite_of_subsingleton_notMem V s hs
 
-/-- **The graded dimension at `q = 1` is the total dimension.**  Its coefficients are the
-dimensions of the homogeneous pieces, so setting `q = 1` adds them up. -/
+/-- *The graded dimension at $`q = 1` is the total dimension.*  Its coefficients are the
+dimensions of the homogeneous pieces, so setting $`q = 1` adds them up. -/
 @[simp]
 theorem laurentEval_one_gradedDimension (h : HasFiniteLaurentSupport k V) :
     laurentEval (1 : ℤˣ) (gradedDimension k V h) = Module.finrank k (⨁ j, V j) := by
@@ -456,8 +464,8 @@ theorem laurentEval_one_gradedDimension (h : HasFiniteLaurentSupport k V) :
   rw [gradedDimension_eq_sum h s hs, map_sum, finrank_directSum_eq_sum V s hs, Nat.cast_sum]
   exact Finset.sum_congr rfl fun j _ => by simp
 
-/-- **The target-shift graded dimension at `q = 1` is the total dimension.**  The two conventions
-differ by `q ↦ q⁻¹`, which the specialization at `q = 1` does not see. -/
+/-- *The target-shift graded dimension at $`q = 1` is the total dimension.*  The two conventions
+differ by $`q \mapsto q^{-1}`, which the specialization at $`q = 1` does not see. -/
 @[simp]
 theorem laurentEval_one_targetShiftGradedDimension (h : HasFiniteLaurentSupport k V) :
     laurentEval (1 : ℤˣ) (targetShiftGradedDimension k V h) = Module.finrank k (⨁ j, V j) := by

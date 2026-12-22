@@ -9,79 +9,90 @@ public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import TauCeti.Algebra.Homology.DieudonneComplex.Verschiebung.Quotient
 import TauCeti.Algebra.Category.ModuleCat.Tower.AddCommGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of a saturated Dieudonné complex
 
-Let `M` be a saturated Dieudonné complex, with finite Verschiebung quotients
-`W_r(M) = M / (im Vʳ + im d Vʳ)` and restrictions `R : W_{r+1}(M) ⟶ W_r(M)`. Its *completion* is
-the inverse limit `W(M) = lim_r W_r(M)`, realised in each degree as the group of compatible
-families `(x_r)_r`, `x_r ∈ W_r(M)ⁿ` with `R x_{r+1} = x_r`, and with the differential applied
-componentwise.
+Let $`M` be a saturated Dieudonné complex, with finite Verschiebung quotients
+$`W_r(M) = M / (im V^r + im d V^r)` and restrictions $`R : W_{r+1}(M) \longrightarrow W_r(M)`. Its
+_completion_ is the inverse limit $`W(M) = \lim_r W_r(M)`, realised in each degree as the group of
+compatible families $`(x_r)_r`, $`x_r \in W_r(M)^n` with $`R x_{r+1} = x_r`, and with the
+differential applied componentwise.
 
-The Frobenius `F : W_{r+1}(M) → W_r(M)` passes to the limit, `(F x)_r = F x_{r+1}`, and makes
-`W(M)` a Dieudonné complex. The Verschiebung `V : W_r(M) → W_{r+1}(M)` passes to the limit as
-well, `(V x)_{r+1} = V x_r` and `(V x)_0 = 0`, and satisfies `F V = V F = p`, `F d V = d` and
-`V d = p d V` on `W(M)`. The canonical map `ρ_M : M ⟶ W(M)`, sending `x` to the family of its
-classes, is a morphism of Dieudonné complexes, and the construction is functorial in morphisms
-of saturated Dieudonné complexes.
+The Frobenius $`F : W_{r+1}(M) \to W_r(M)` passes to the limit, $`(F x)_r = F x_{r+1}`, and makes
+$`W(M)` a Dieudonné complex. The Verschiebung $`V : W_r(M) \to W_{r+1}(M)` passes to the limit as
+well, $`(V x)_{r+1} = V x_r` and $`(V x)_0 = 0`, and satisfies $`F V = V F = p`, $`F d V = d` and
+$`V d = p d V` on $`W(M)`. The canonical map $`\rho_M : M \longrightarrow W(M)`, sending $`x` to the
+family of its classes, is a morphism of Dieudonné complexes, and the construction is functorial in
+morphisms of saturated Dieudonné complexes.
 
-Strict Dieudonné complexes are the saturated `M` for which `ρ_M` is an isomorphism. If `B` is a
-`p`-torsion-free ring with a Frobenius lift, then the saturated de Rham–Witt complex of `B/pB` is
-the completion of the saturation of the `p`-completed de Rham complex of `B` (Bhatt–Lurie–Mathew).
+Strict Dieudonné complexes are the saturated $`M` for which $`\rho_M` is an isomorphism. If $`B` is
+a $`p`-torsion-free ring with a Frobenius lift, then the saturated de Rham–Witt complex of $`B/pB`
+is the completion of the saturation of the $`p`-completed de Rham complex of $`B`
+(Bhatt–Lurie–Mathew).
 
 ## Main definitions
 
-* `TauCeti.DieudonneComplex.IsSaturated.completion`: the completion `W(M)`, a Dieudonné complex.
-* `TauCeti.DieudonneComplex.IsSaturated.completionEval`: the projection
-  `π_r : W(M) ⟶ W_r(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.completionMk`: the element of `W(M)ⁿ` given by a
-  compatible family `(x_r)_r`.
-* `TauCeti.DieudonneComplex.IsSaturated.completionLift`: the cochain map into `W(M)` induced by
-  a compatible family of cochain maps into the `W_r(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.toCompletion`: the canonical morphism `ρ_M : M ⟶ W(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.completionV`: the Verschiebung of `W(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.completionMap`: the morphism `W(f) : W(M) ⟶ W(N)`
-  induced by a morphism `f : M ⟶ N`.
-* `TauCeti.DieudonneComplex.IsSaturated.completionCone`: the cone with vertex `W(M)` over the
-  tower `(W_r(M))_r`, viewed as a functor `ℕᵒᵖ ⥤ CochainComplex AddCommGrpCat ℤ`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completion`: the completion $`W(M)`, a Dieudonné
+  complex.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionEval`: the projection
+  $`\pi_r : W(M) \longrightarrow W_r(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionMk`: the element of $`W(M)^n` given by a
+  compatible family $`(x_r)_r`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionLift`: the cochain map into $`W(M)`
+  induced by a compatible family of cochain maps into the $`W_r(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.toCompletion`: the canonical morphism
+  $`\rho_M : M \longrightarrow W(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionV`: the Verschiebung of $`W(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionMap`: the morphism
+  $`W(f) : W(M) \longrightarrow W(N)` induced by a morphism $`f : M \longrightarrow N`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionCone`: the cone with vertex $`W(M)` over
+  the tower $`(W_r(M))_r`, viewed as a functor
+  {lean}`CategoryTheory.Functor ℕᵒᵖ (CochainComplex AddCommGrpCat ℤ)`.
 
 ## Main results
 
-* `TauCeti.DieudonneComplex.IsSaturated.completion_ext`: elements of `W(M)ⁿ` are determined by
-  their images in every `W_r(M)ⁿ`.
-* `TauCeti.DieudonneComplex.IsSaturated.completionLift_comp_completionEval` and
-  `TauCeti.DieudonneComplex.IsSaturated.completion_hom_ext`: the universal property of `W(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.isLimitCompletionCone`: `W(M)` is the limit of the
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completion_ext`: elements of $`W(M)^n` are
+  determined by their images in every $`W_r(M)^n`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionLift_comp_completionEval` and
+  {forward}`TauCeti.DieudonneComplex.IsSaturated.completion_hom_ext`: the universal property of
+  $`W(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isLimitCompletionCone`: $`W(M)` is the limit of the
   tower of finite quotients.
-* `TauCeti.DieudonneComplex.IsSaturated.completionEval_f_completion_F_apply`:
-  `π_r (F x) = F (π_{r+1} x)`.
-* `TauCeti.DieudonneComplex.IsSaturated.completion_F_completionV_apply`,
-  `TauCeti.DieudonneComplex.IsSaturated.completionV_completion_F_apply`,
-  `TauCeti.DieudonneComplex.IsSaturated.completion_F_d_completionV_apply`,
-  `TauCeti.DieudonneComplex.IsSaturated.completionV_d_apply`: `F V = V F = p`, `F d V = d` and
-  `V d = p d V` on `W(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.toCompletion_hom_comp_completionEval`:
-  `π_r ∘ ρ_M` is the projection `M ⟶ W_r(M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.toCompletion_f_apply_eq_zero_iff`: the kernel of `ρ_M`
-  in degree `n` is `⋂_r Nʳ Mⁿ`.
-* `TauCeti.DieudonneComplex.IsSaturated.toCompletion_comp_completionMap`: `ρ` is natural.
-* `TauCeti.DieudonneComplex.IsSaturated.isIso_completionMap`: `W` takes isomorphisms to
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completionEval_f_completion_F_apply`:
+  $`\pi_r(F x) = F(\pi_{r+1}(x))`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.completion_F_completionV_apply`,
+  {forward}`TauCeti.DieudonneComplex.IsSaturated.completionV_completion_F_apply`,
+  {forward}`TauCeti.DieudonneComplex.IsSaturated.completion_F_d_completionV_apply`,
+  {forward}`TauCeti.DieudonneComplex.IsSaturated.completionV_d_apply`: $`F V = V F = p`,
+  $`F d V = d` and $`V d = p d V` on $`W(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.toCompletion_hom_comp_completionEval`:
+  $`\pi_r \circ \rho_M` is the projection $`M \longrightarrow W_r(M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.toCompletion_f_apply_eq_zero_iff`: the kernel of
+  $`\rho_M` in degree $`n` is $`\bigcap_r N^r M^n`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.toCompletion_comp_completionMap`: $`\rho` is
+  natural.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isIso_completionMap`: $`W` takes isomorphisms to
   isomorphisms.
 
 ## Implementation notes
 
-In degree `n` the completion is the limit `TauCeti.CompactCoefficients.Tower.lim` of compatible
-families of the tower of abelian groups `(W_r(M)ⁿ)_r`. Its differential is the map
-`TauCeti.CompactCoefficients.Tower.Hom.limMap` induced by the levelwise differentials, and
-its Frobenius and Verschiebung are built with `TauCeti.CompactCoefficients.Tower.limLift`. As
-for Mathlib's `AdicCompletion`, the projections and the universal map are named
-`completionEval` and `completionLift`. `isLimitCompletionCone` identifies the result with the
-categorical limit of the tower of cochain complexes.
+In degree $`n` the completion is the limit {name}`TauCeti.CompactCoefficients.Tower.lim` of
+compatible families of the tower of abelian groups $`(W_r(M)^n)_r`. Its differential is the map
+{name}`TauCeti.CompactCoefficients.Tower.Hom.limMap` induced by the levelwise differentials, and its
+Frobenius and Verschiebung are built with {name}`TauCeti.CompactCoefficients.Tower.limLift`. As for
+Mathlib's {name}`AdicCompletion`, the projections and the universal map are named
+{forward (full := TauCeti.DieudonneComplex.IsSaturated.completionEval)}`completionEval` and
+{forward (full := TauCeti.DieudonneComplex.IsSaturated.completionLift)}`completionLift`.
+{forward (full := TauCeti.DieudonneComplex.IsSaturated.isLimitCompletionCone)}`isLimitCompletionCone`
+identifies the result with the categorical limit of the tower of cochain complexes.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Construction 2.5.1 and Remarks 2.5.2 and 2.5.3.
 -/
 
@@ -104,13 +115,14 @@ section Construction
 
 include hM
 
-/-- In degree `n`, the tower `⋯ → W_2(M)ⁿ → W_1(M)ⁿ → W_0(M)ⁿ` of abelian groups and
-restrictions, whose limit of compatible families is the degree-`n` term of the completion. -/
+/-- In degree {lean}`n`, the tower $`\cdots \to W_2(M)^n \to W_1(M)^n \to W_0(M)^n` of abelian
+groups and restrictions, whose limit of compatible families is the degree-{lean}`n` term of the
+completion. -/
 private noncomputable abbrev towerAt (n : ℤ) : CompactCoefficients.Tower.{u} where
   obj r := (hM.verschiebungQuotient r).X n
   map r := ((hM.verschiebungQuotientRestriction r).f n).hom
 
-/-- The `r`-th term of a compatible family in degree `n`. -/
+/-- The {lean}`r`-th term of a compatible family in degree {lean}`n`. -/
 private noncomputable def towerAtEval (n : ℤ) (r : ℕ) :
     (hM.towerAt n).lim →+ (hM.verschiebungQuotient r).X n :=
   (Pi.evalAddMonoidHom (hM.towerAt n).obj r).comp (hM.towerAt n).lim.subtype
@@ -120,8 +132,8 @@ private lemma towerAtEval_apply (n : ℤ) (r : ℕ) (x : (hM.towerAt n).lim) :
     hM.towerAtEval n r x = (x : ∀ s, (hM.towerAt n).obj s) r :=
   rfl
 
-/-- Maps `f : W_{k+1}(M)ⁱ → W_{r+1}(M)ʲ` and `g : W_k(M)ⁱ → W_r(M)ʲ` with `R ∘ f = g ∘ R` agree on
-the terms of a compatible family: `R (f x_{k+1}) = g x_k`. -/
+/-- Maps $`f : W_{k+1}(M)^i \to W_{r+1}(M)^j` and $`g : W_k(M)^i \to W_r(M)^j` with
+$`R \circ f = g \circ R` agree on the terms of a compatible family: $`R(f(x_{k+1})) = g(x_k)`. -/
 private lemma restriction_towerAtEval_of_comm {i j : ℤ} {k r : ℕ}
     {f : (hM.verschiebungQuotient (k + 1)).X i ⟶ (hM.verschiebungQuotient (r + 1)).X j}
     {g : (hM.verschiebungQuotient k).X i ⟶ (hM.verschiebungQuotient r).X j}
@@ -132,9 +144,9 @@ private lemma restriction_towerAtEval_of_comm {i j : ℤ} {k r : ℕ}
   (ConcreteCategory.congr_hom h (hM.towerAtEval i (k + 1) x)).trans
     (congrArg g.hom ((hM.towerAt i).mem_lim.1 x.property k))
 
-/-- The completion `W(M) = lim_r W_r(M)` of a saturated Dieudonné complex: in degree `n` the
-group of compatible families `(x_r)_r` with `x_r ∈ W_r(M)ⁿ`, with the componentwise differential
-and the Frobenius `(F x)_r = F x_{r+1}`. -/
+/-- The completion $`W(M) = \lim_r W_r(M)` of a saturated Dieudonné complex: in degree $`n` the
+group of compatible families $`(x_r)_r` with $`x_r \in W_r(M)^n`, with the componentwise
+differential and the Frobenius $`(F x)_r = F x_{r+1}`. -/
 noncomputable def completion : DieudonneComplex.{u} p where
   -- The fields below receive elements of `X i` as compatible families `(hM.towerAt i).lim`,
   -- which is what `X i` is by this very definition.
@@ -154,9 +166,10 @@ noncomputable def completion : DieudonneComplex.{u} p where
     simpa using hM.verschiebungQuotient_d_verschiebungQuotientF_apply r (i := n) (j := n + 1)
       ((x : ∀ s, (hM.towerAt n).obj s) (r + 1))
 
-/-- The degree-`n` term of `W(M)` is the group `(hM.towerAt n).lim` of compatible families. The
-element-level API of `W(M)` below goes through this identification, so that only it and
-`completionEval_f_apply` rely on how `AddCommGrpCat.of` unfolds. -/
+/-- The degree-{lean}`n` term of $`W(M)` is the group {lean}`(hM.towerAt n).lim` of compatible
+families. The element-level API of $`W(M)` below goes through this identification, so that only it
+and {forward}`TauCeti.DieudonneComplex.IsSaturated.completionEval_f_apply` rely on how
+{name}`AddCommGrpCat.of` unfolds. -/
 private noncomputable def completionXEquiv (n : ℤ) : hM.completion.X n ≃+ (hM.towerAt n).lim :=
   AddEquiv.refl _
 
@@ -171,18 +184,19 @@ private lemma towerAtEval_completion_F_apply (r : ℕ) {n : ℤ} (x : (hM.towerA
       (hM.verschiebungQuotientF r n).hom (hM.towerAtEval n (r + 1) x) :=
   (hM.towerAt _).coe_limLift_apply _ _ x r
 
-/-- The projection `π_r : W(M) ⟶ W_r(M)`, taking a compatible family to its `r`-th term. -/
+/-- The projection $`\pi_r : W(M) \longrightarrow W_r(M)`, taking a compatible family to its
+{lean}`r`-th term. -/
 noncomputable def completionEval (r : ℕ) :
     hM.completion.toCochainComplex ⟶ hM.verschiebungQuotient r where
   f n := AddCommGrpCat.ofHom (hM.towerAtEval n r)
   comm' _ _ _ := AddCommGrpCat.ext fun x ↦ (hM.towerAtEval_completion_d_apply r x).symm
 
-/-- `π_r x` is the `r`-th term of the compatible family underlying `x`. -/
+/-- $`\pi_r x` is the {lean}`r`-th term of the compatible family underlying {lean}`x`. -/
 private lemma completionEval_f_apply (r : ℕ) {n : ℤ} (x : hM.completion.X n) :
     ((hM.completionEval r).f n).hom x = hM.towerAtEval n r (hM.completionXEquiv n x) :=
   rfl
 
-/-- `R (π_{r+1} x) = π_r x`, on elements. -/
+/-- $`R (\pi_{r+1} x) = \pi_r x`, on elements. -/
 @[simp]
 lemma verschiebungQuotientRestriction_f_completionEval_f_apply (r : ℕ) {n : ℤ}
     (x : hM.completion.X n) :
@@ -191,54 +205,54 @@ lemma verschiebungQuotientRestriction_f_completionEval_f_apply (r : ℕ) {n : �
   simpa [completionEval_f_apply] using
     (hM.towerAt n).mem_lim.1 (hM.completionXEquiv n x).property r
 
-/-- `R ∘ π_{r+1} = π_r`. -/
+/-- $`R \circ \pi_{r+1} = \pi_r`. -/
 @[reassoc (attr := simp)]
 lemma completionEval_comp_verschiebungQuotientRestriction (r : ℕ) :
     hM.completionEval (r + 1) ≫ hM.verschiebungQuotientRestriction r = hM.completionEval r := by
   ext n x
   exact hM.verschiebungQuotientRestriction_f_completionEval_f_apply r x
 
-/-- The differential of `W(M)` is computed levelwise: `π_r (d x) = d (π_r x)`. -/
+/-- The differential of $`W(M)` is computed levelwise: $`\pi_r(d x) = d(\pi_r(x))`. -/
 @[simp]
 lemma completionEval_f_completion_d_apply (r : ℕ) {i j : ℤ} (x : hM.completion.X i) :
     ((hM.completionEval r).f j).hom ((hM.completion.d i j).hom x) =
       ((hM.verschiebungQuotient r).d i j).hom (((hM.completionEval r).f i).hom x) :=
   hM.towerAtEval_completion_d_apply r x
 
-/-- Two elements of `W(M)ⁿ` with the same image in every `W_r(M)ⁿ` are equal. -/
+/-- Two elements of $`W(M)^n` with the same image in every $`W_r(M)^n` are equal. -/
 lemma completion_ext {n : ℤ} {x y : hM.completion.X n}
     (h : ∀ r, ((hM.completionEval r).f n).hom x = ((hM.completionEval r).f n).hom y) : x = y :=
   (hM.completionXEquiv n).injective <| (hM.towerAt n).lim_ext fun r ↦ by
     simpa [completionEval_f_apply] using h r
 
-/-- Two elements of `W(M)ⁿ` are equal iff their images in every `W_r(M)ⁿ` are. -/
+/-- Two elements of $`W(M)^n` are equal iff their images in every $`W_r(M)^n` are. -/
 lemma completion_ext_iff {n : ℤ} {x y : hM.completion.X n} :
     x = y ↔ ∀ r, ((hM.completionEval r).f n).hom x = ((hM.completionEval r).f n).hom y :=
   ⟨fun h _ ↦ h ▸ rfl, hM.completion_ext⟩
 
-/-- The element of `W(M)ⁿ` given by a compatible family `(x_r)_r`, `x_r ∈ W_r(M)ⁿ` with
-`R x_{r+1} = x_r`. -/
+/-- The element of $`W(M)^n` given by a compatible family $`(x_r)_r`, $`x_r \in W_r(M)^n` with
+$`R x_{r+1} = x_r`. -/
 noncomputable def completionMk (n : ℤ) (x : ∀ r, (hM.verschiebungQuotient r).X n)
     (hx : ∀ r, ((hM.verschiebungQuotientRestriction r).f n).hom (x (r + 1)) = x r) :
     hM.completion.X n :=
   (hM.completionXEquiv n).symm ⟨x, (hM.towerAt n).mem_lim.2 hx⟩
 
-/-- `π_r (completionMk n x hx) = x_r`. -/
+/-- $`\pi_r(\operatorname{completionMk}(n, x, hx)) = x_r`. -/
 @[simp]
 lemma completionEval_f_completionMk (r : ℕ) {n : ℤ} (x : ∀ r, (hM.verschiebungQuotient r).X n)
     (hx : ∀ r, ((hM.verschiebungQuotientRestriction r).f n).hom (x (r + 1)) = x r) :
     ((hM.completionEval r).f n).hom (hM.completionMk n x hx) = x r := by
   simp [completionMk, completionEval_f_apply]
 
-/-- Every element of `W(M)ⁿ` is the compatible family of its images `π_r y`. -/
+/-- Every element of $`W(M)^n` is the compatible family of its images $`\pi_r y`. -/
 @[simp]
 lemma completionMk_completionEval {n : ℤ} (y : hM.completion.X n) :
     hM.completionMk n (fun r ↦ ((hM.completionEval r).f n).hom y)
       (fun r ↦ hM.verschiebungQuotientRestriction_f_completionEval_f_apply r y) = y :=
   hM.completion_ext fun r ↦ hM.completionEval_f_completionMk r _ _
 
-/-- Cochain maps into `W(M)` are determined by their composites with every projection
-`π_r : W(M) ⟶ W_r(M)`. -/
+/-- Cochain maps into $`W(M)` are determined by their composites with every projection
+$`\pi_r : W(M) \longrightarrow W_r(M)`. -/
 lemma completion_hom_ext {L : CochainComplex AddCommGrpCat.{u} ℤ}
     {φ ψ : L ⟶ hM.completion.toCochainComplex}
     (h : ∀ r, φ ≫ hM.completionEval r = ψ ≫ hM.completionEval r) : φ = ψ := by
@@ -246,14 +260,14 @@ lemma completion_hom_ext {L : CochainComplex AddCommGrpCat.{u} ℤ}
   exact hM.completion_ext fun r ↦
     ConcreteCategory.congr_hom (HomologicalComplex.congr_hom (h r) n) x
 
-/-- The Frobenius of `W(M)` is computed levelwise: `π_r (F x) = F (π_{r+1} x)`. -/
+/-- The Frobenius of $`W(M)` is computed levelwise: $`\pi_r(F x) = F(\pi_{r+1}(x))`. -/
 @[simp]
 lemma completionEval_f_completion_F_apply (r : ℕ) {n : ℤ} (x : hM.completion.X n) :
     ((hM.completionEval r).f n).hom ((hM.completion.F n).hom x) =
       (hM.verschiebungQuotientF r n).hom (((hM.completionEval (r + 1)).f n).hom x) :=
   hM.towerAtEval_completion_F_apply r x
 
-/-- The Frobenius of `W(M)` is computed levelwise: `π_r ∘ F = F ∘ π_{r+1}`. -/
+/-- The Frobenius of $`W(M)` is computed levelwise: $`\pi_r \circ F = F \circ \pi_{r+1}`. -/
 @[reassoc]
 lemma completion_F_comp_completionEval_f (r : ℕ) (n : ℤ) :
     hM.completion.F n ≫ (hM.completionEval r).f n =
@@ -266,7 +280,7 @@ section Lift
 
 include hM
 
-/-- The degree-`n` component of `completionLift`. -/
+/-- The degree-{lean}`n` component of {forward}`completionLift`. -/
 private noncomputable def completionLiftAux {L : CochainComplex AddCommGrpCat.{u} ℤ}
     (g : ∀ r, L ⟶ hM.verschiebungQuotient r)
     (hg : ∀ r, g (r + 1) ≫ hM.verschiebungQuotientRestriction r = g r) (n : ℤ) :
@@ -281,8 +295,8 @@ private lemma completionEval_f_completionLiftAux_apply {L : CochainComplex AddCo
     ((hM.completionEval r).f n).hom ((hM.completionLiftAux g hg n).hom x) = ((g r).f n).hom x :=
   (hM.towerAt _).coe_limLift_apply _ _ x r
 
-/-- The cochain map `L ⟶ W(M)` induced by cochain maps `g_r : L ⟶ W_r(M)` with
-`R ∘ g_{r+1} = g_r`. -/
+/-- The cochain map $`L \longrightarrow W(M)` induced by cochain maps
+$`g_r : L \longrightarrow W_r(M)` with $`R \circ g_{r+1} = g_r`. -/
 noncomputable def completionLift {L : CochainComplex AddCommGrpCat.{u} ℤ}
     (g : ∀ r, L ⟶ hM.verschiebungQuotient r)
     (hg : ∀ r, g (r + 1) ≫ hM.verschiebungQuotientRestriction r = g r) :
@@ -292,7 +306,7 @@ noncomputable def completionLift {L : CochainComplex AddCommGrpCat.{u} ℤ}
     simpa [completionEval_f_completionLiftAux_apply, -HomologicalComplex.Hom.comm] using
       ConcreteCategory.congr_hom ((g r).comm i j) x
 
-/-- `π_r (completionLift g x) = g_r x`, on elements. -/
+/-- $`\pi_r(\operatorname{completionLift}(g, x)) = g_r(x)`, on elements. -/
 @[simp]
 lemma completionEval_f_completionLift_f_apply {L : CochainComplex AddCommGrpCat.{u} ℤ}
     (g : ∀ r, L ⟶ hM.verschiebungQuotient r)
@@ -301,7 +315,7 @@ lemma completionEval_f_completionLift_f_apply {L : CochainComplex AddCommGrpCat.
     ((hM.completionEval r).f n).hom (((hM.completionLift g hg).f n).hom x) = ((g r).f n).hom x :=
   hM.completionEval_f_completionLiftAux_apply g hg r x
 
-/-- `π_r ∘ completionLift g = g_r`. -/
+/-- $`\pi_r \circ \operatorname{completionLift}(g) = g_r`. -/
 @[reassoc (attr := simp)]
 lemma completionLift_comp_completionEval {L : CochainComplex AddCommGrpCat.{u} ℤ}
     (g : ∀ r, L ⟶ hM.verschiebungQuotient r)
@@ -310,7 +324,7 @@ lemma completionLift_comp_completionEval {L : CochainComplex AddCommGrpCat.{u} �
   ext n x
   exact hM.completionEval_f_completionLift_f_apply g hg r x
 
-/-- A cochain map into `W(M)` is the lift of its composites with the projections. -/
+/-- A cochain map into $`W(M)` is the lift of its composites with the projections. -/
 lemma eq_completionLift {L : CochainComplex AddCommGrpCat.{u} ℤ}
     (g : ∀ r, L ⟶ hM.verschiebungQuotient r)
     (hg : ∀ r, g (r + 1) ≫ hM.verschiebungQuotientRestriction r = g r)
@@ -322,8 +336,8 @@ end Lift
 
 section Limit
 
-/-- The cone over the tower of finite quotients with vertex `W(M)` and legs the projections
-`π_r`. -/
+/-- The cone over the tower of finite quotients with vertex $`W(M)` and legs the projections
+$`\pi_r`. -/
 @[expose, simps pt]
 noncomputable def completionCone :
     Cone (Functor.ofOpSequence hM.verschiebungQuotientRestriction) where
@@ -338,7 +352,7 @@ lemma completionCone_π_app (r : ℕᵒᵖ) :
     hM.completionCone.π.app r = hM.completionEval r.unop :=
   rfl
 
-/-- `W(M)` is the limit of the tower `(W_r(M))_r`. -/
+/-- $`W(M)` is the limit of the tower $`(W_r(M))_r`. -/
 noncomputable def isLimitCompletionCone : IsLimit hM.completionCone where
   lift s := hM.completionLift (fun r ↦ s.π.app (Opposite.op r)) fun r ↦ by
     have := (s.π.naturality (homOfLE (Nat.le_add_right r 1)).op).symm
@@ -355,8 +369,8 @@ section ToCompletion
 
 include hM
 
-/-- The canonical morphism `ρ_M : M ⟶ W(M)`, sending `x` to the family of its classes in the
-finite quotients `W_r(M)`. -/
+/-- The canonical morphism $`\rho_M : M \longrightarrow W(M)`, sending $`x` to the family of its
+classes in the finite quotients $`W_r(M)`. -/
 noncomputable def toCompletion : M ⟶ hM.completion where
   hom := hM.completionLift hM.toVerschiebungQuotient
     hM.toVerschiebungQuotient_comp_verschiebungQuotientRestriction
@@ -364,25 +378,25 @@ noncomputable def toCompletion : M ⟶ hM.completion where
     ext x
     exact hM.completion_ext fun r ↦ by simp
 
-/-- `π_r ∘ ρ_M` is the projection `M ⟶ W_r(M)`. -/
+/-- $`\pi_r \circ \rho_M` is the projection $`M \longrightarrow W_r(M)`. -/
 @[reassoc (attr := simp)]
 lemma toCompletion_hom_comp_completionEval (r : ℕ) :
     hM.toCompletion.hom ≫ hM.completionEval r = hM.toVerschiebungQuotient r :=
   hM.completionLift_comp_completionEval _ _ r
 
-/-- `π_r (ρ_M x)` is the class of `x` in `W_r(M)`. -/
+/-- $`\pi_r(\rho_M(x))` is the class of {lean}`x` in $`W_r(M)`. -/
 @[simp]
 lemma completionEval_f_toCompletion_f_apply (r : ℕ) {n : ℤ} (x : M.X n) :
     ((hM.completionEval r).f n).hom ((hM.toCompletion.hom.f n).hom x) =
       ((hM.toVerschiebungQuotient r).f n).hom x :=
   hM.completionEval_f_completionLift_f_apply _ _ r x
 
-/-- The kernel of `ρ_M` in degree `n` is `⋂_r Nʳ Mⁿ`. -/
+/-- The kernel of $`\rho_M` in degree {lean}`n` is $`\bigcap_r N^r M^n`. -/
 lemma toCompletion_f_apply_eq_zero_iff {n : ℤ} {x : M.X n} :
     (hM.toCompletion.hom.f n).hom x = 0 ↔ ∀ r, x ∈ hM.verschiebungFiltration r n := by
   simp [hM.completion_ext_iff]
 
-/-- The projection `π_r : W(M)ⁿ → W_r(M)ⁿ` is surjective. -/
+/-- The projection $`\pi_r : W(M)^n \to W_r(M)^n` is surjective. -/
 lemma completionEval_f_surjective (r : ℕ) (n : ℤ) :
     Function.Surjective ((hM.completionEval r).f n).hom := fun y ↦ by
   obtain ⟨x, rfl⟩ := hM.toVerschiebungQuotient_f_surjective r n y
@@ -394,7 +408,8 @@ section Verschiebung
 
 include hM
 
-/-- The Verschiebung `V : W(M)ⁿ → W(M)ⁿ`, given by `(V x)_{r+1} = V x_r` and `(V x)_0 = 0`. -/
+/-- The Verschiebung $`V : W(M)^n \to W(M)^n`, given by $`(V x)_{r+1} = V x_r` and $`(V x)_0 = 0`.
+-/
 noncomputable def completionV (n : ℤ) : hM.completion.X n ⟶ hM.completion.X n :=
   AddCommGrpCat.ofHom <| (hM.towerAt n).limLift
     (fun
@@ -407,20 +422,20 @@ noncomputable def completionV (n : ℤ) : hM.completion.X n ⟶ hM.completion.X 
         exact hM.restriction_towerAtEval_of_comm
           (hM.verschiebungQuotientV_comp_verschiebungQuotientRestriction r n) x
 
-/-- The Verschiebung of `W(M)` is computed levelwise: `π_{r+1} (V x) = V (π_r x)`. -/
+/-- The Verschiebung of $`W(M)` is computed levelwise: $`\pi_{r+1}(V x) = V(\pi_r(x))`. -/
 @[simp]
 lemma completionEval_f_completionV_apply (r : ℕ) {n : ℤ} (x : hM.completion.X n) :
     ((hM.completionEval (r + 1)).f n).hom ((hM.completionV n).hom x) =
       (hM.verschiebungQuotientV r n).hom (((hM.completionEval r).f n).hom x) :=
   (hM.towerAt _).coe_limLift_apply _ _ x (r + 1)
 
-/-- `F V = p` on `W(M)`. -/
+/-- $`F V = p` on $`W(M)`. -/
 @[simp]
 lemma completion_F_completionV_apply {n : ℤ} (x : hM.completion.X n) :
     (hM.completion.F n).hom ((hM.completionV n).hom x) = p • x :=
   hM.completion_ext fun r ↦ by simp
 
-/-- `V F = p` on `W(M)`. -/
+/-- $`V F = p` on $`W(M)`. -/
 @[simp]
 lemma completionV_completion_F_apply {n : ℤ} (x : hM.completion.X n) :
     (hM.completionV n).hom ((hM.completion.F n).hom x) = p • x :=
@@ -429,14 +444,14 @@ lemma completionV_completion_F_apply {n : ℤ} (x : hM.completion.X n) :
     | zero => exact Subsingleton.elim _ _
     | succ r => simp
 
-/-- `F d V = d` on `W(M)`, for the differential between any two degrees. -/
+/-- $`F d V = d` on $`W(M)`, for the differential between any two degrees. -/
 @[simp]
 lemma completion_F_d_completionV_apply {i j : ℤ} (x : hM.completion.X i) :
     (hM.completion.F j).hom ((hM.completion.d i j).hom ((hM.completionV i).hom x)) =
       (hM.completion.d i j).hom x :=
   hM.completion_ext fun r ↦ by simp
 
-/-- `V d = p d V` on `W(M)`, for the differential between any two degrees. -/
+/-- $`V d = p d V` on $`W(M)`, for the differential between any two degrees. -/
 lemma completionV_d_apply {i j : ℤ} (x : hM.completion.X i) :
     (hM.completionV j).hom ((hM.completion.d i j).hom x) =
       p • (hM.completion.d i j).hom ((hM.completionV i).hom x) :=
@@ -452,8 +467,9 @@ section Functoriality
 
 include hM hN
 
-/-- The morphism `W(f) : W(M) ⟶ W(N)` induced by a morphism `f : M ⟶ N` of saturated
-Dieudonné complexes, applying `W_r(f)` to each term of a compatible family. -/
+/-- The morphism $`W(f) : W(M) \longrightarrow W(N)` induced by a morphism
+$`f : M \longrightarrow N` of saturated Dieudonné complexes, applying $`W_r(f)` to each term of a
+compatible family. -/
 noncomputable def completionMap (f : M ⟶ N) : hM.completion ⟶ hN.completion where
   hom := hN.completionLift (fun r ↦ hM.completionEval r ≫ hM.verschiebungQuotientMap hN f r)
     fun r ↦ by
@@ -466,14 +482,14 @@ noncomputable def completionMap (f : M ⟶ N) : hM.completion ⟶ hN.completion 
         (hM.verschiebungQuotientMap_f_comp_verschiebungQuotientF hN f r n).symm
         (((hM.completionEval (r + 1)).f n).hom x)
 
-/-- `π_r ∘ W(f) = W_r(f) ∘ π_r`. -/
+/-- $`\pi_r \circ W(f) = W_r(f) \circ \pi_r`. -/
 @[reassoc (attr := simp)]
 lemma completionMap_hom_comp_completionEval (f : M ⟶ N) (r : ℕ) :
     (hM.completionMap hN f).hom ≫ hN.completionEval r =
       hM.completionEval r ≫ hM.verschiebungQuotientMap hN f r :=
   hN.completionLift_comp_completionEval _ _ r
 
-/-- `π_r (W(f) x) = W_r(f) (π_r x)`, on elements. -/
+/-- $`\pi_r (W(f) x) = W_r(f) (\pi_r x)`, on elements. -/
 @[simp]
 lemma completionEval_f_completionMap_f_apply (f : M ⟶ N) (r : ℕ) {n : ℤ}
     (x : hM.completion.X n) :
@@ -492,19 +508,19 @@ lemma completionMap_comp (f : M ⟶ N) (g : N ⟶ K) :
     hM.completionMap hK (f ≫ g) = hM.completionMap hN f ≫ hN.completionMap hK g :=
   hom_ext <| hK.completion_hom_ext fun r ↦ by simp [hM.verschiebungQuotientMap_comp hN hK]
 
-/-- `W` takes isomorphisms to isomorphisms: `W(f)` is an isomorphism whenever `f` is. -/
+/-- $`W` takes isomorphisms to isomorphisms: $`W(f)` is an isomorphism whenever {lean}`f` is. -/
 instance isIso_completionMap (f : M ⟶ N) [IsIso f] : IsIso (hM.completionMap hN f) :=
   ⟨hN.completionMap hM (inv f),
     by rw [← completionMap_comp, IsIso.hom_inv_id, completionMap_id],
     by rw [← completionMap_comp, IsIso.inv_hom_id, completionMap_id]⟩
 
-/-- `ρ` is natural: `W(f) ∘ ρ_M = ρ_N ∘ f`. -/
+/-- $`\rho` is natural: $`W(f) \circ \rho_M = \rho_N \circ f`. -/
 @[reassoc (attr := simp)]
 lemma toCompletion_comp_completionMap (f : M ⟶ N) :
     hM.toCompletion ≫ hM.completionMap hN f = f ≫ hN.toCompletion :=
   hom_ext <| hN.completion_hom_ext fun r ↦ by simp
 
-/-- `W(f)` commutes with the Verschiebung. -/
+/-- $`W(f)` commutes with the Verschiebung. -/
 lemma completionMap_f_completionV_apply (f : M ⟶ N) {n : ℤ} (x : hM.completion.X n) :
     ((hM.completionMap hN f).hom.f n).hom ((hM.completionV n).hom x) =
       (hN.completionV n).hom (((hM.completionMap hN f).hom.f n).hom x) :=

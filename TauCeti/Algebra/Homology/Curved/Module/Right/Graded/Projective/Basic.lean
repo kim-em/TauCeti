@@ -13,68 +13,77 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Basic
 public import TauCeti.Algebra.Homology.Curved.Module.Right.SecondKind
 public import TauCeti.CategoryTheory.Triangulated.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded-projective curved modules and contraacyclic objects
 
-A curved right module is **graded-projective** when its underlying graded right module, obtained
+A curved right module is *graded-projective* when its underlying graded right module, obtained
 by forgetting the differential, is a projective object of the abelian category of graded right
-modules. In the curved homotopy category such a module `P` has no nonzero morphisms to a
-contraacyclic module: `Hom(P, X) = 0` for every contraacyclic `X`.
+modules. In the curved homotopy category such a module $`P` has no nonzero morphisms to a
+contraacyclic module: $`\operatorname{Hom}(P, X) = 0` for every contraacyclic $`X`.
 
-The proof follows Positselski. Let `0 ⟶ K ⟶ L ⟶ M ⟶ 0` be a short exact sequence of curved
-modules with maps `f` and `g`. Its totalization is the cone of the induced map
-`cone(f) ⟶ M`. Composition with this map is a bijection from homotopy classes of maps
-`P ⟶ cone(f)` to homotopy classes of maps `P ⟶ M`:
+The proof follows Positselski. Let
+$`0 \longrightarrow K \longrightarrow L \longrightarrow M \longrightarrow 0` be a short exact
+sequence of curved modules with maps $`f` and $`g`. Its totalization is the cone of the induced map
+$`\operatorname{cone}(f) \longrightarrow M`. Composition with this map is a bijection from homotopy
+classes of maps $`P \longrightarrow \operatorname{cone}(f)` to homotopy classes of maps
+$`P \longrightarrow M`:
 
-* a closed map `u : P ⟶ M` lifts to a right-linear map `u' : P ⟶ L` of degree zero, since `P` is
-  graded-projective; the commutator `d u' - u' d` is killed by `g`, so it is `f ∘ v` for a map `v`
-  of degree one, and `(-v, u')` is a closed map to the cone lifting `u`;
-* if the composite of a closed map `φ : P ⟶ cone(f)` with `cone(f) ⟶ M` is the boundary of an
-  odd homotopy `k`, a lift of `k` to `L` and the factorization through `f` of the resulting
-  correction of the second component of `φ` assemble to an odd homotopy contracting `φ`.
+* a closed map $`u : P \longrightarrow M` lifts to a right-linear map $`u' : P \longrightarrow L` of
+  degree zero, since $`P` is graded-projective; the commutator $`d u' - u' d` is killed by $`g`, so
+  it is $`f \circ v` for a map $`v` of degree one, and $`(-v, u')` is a closed map to the cone
+  lifting $`u`;
+* if the composite of a closed map $`\varphi : P \longrightarrow \operatorname{cone}(f)` with
+  $`\operatorname{cone}(f) \longrightarrow M` is the boundary of an odd homotopy $`k`, a lift of
+  $`k` to $`L` and the factorization through $`f` of the resulting correction of the second
+  component of $`\varphi` assemble to an odd homotopy contracting $`\varphi`.
 
 Since graded-projective modules are stable under shifts, the long exact sequence of
-`Hom(P, -)` on the distinguished cone triangle shows that totalizations are right orthogonal to
-graded-projective modules. The right orthogonal of a shift-stable class is a triangulated
-subcategory closed under products, so it contains the contraacyclic modules.
+$`\operatorname{Hom}(P, -)` on the distinguished cone triangle shows that totalizations are right
+orthogonal to graded-projective modules. The right orthogonal of a shift-stable class is a
+triangulated subcategory closed under products, so it contains the contraacyclic modules.
 
-Consequently the localization functor to the contraderived category is bijective on morphisms
-out of a graded-projective module. This is the full faithfulness in Positselski's graded-projective
-model of the contraderived category; essential surjectivity under the countable-product
-hypothesis is proved in `Graded.Projective.Countable`
-(`isEquivalence_ι_comp_Q_of_hasFiniteProjectiveDimensionOfCountableProductsOfProjective` in
-`ContraderivedCategory`).
+Consequently the localization functor to the contraderived category is bijective on morphisms out of
+a graded-projective module. This is the full faithfulness in Positselski's graded-projective model
+of the contraderived category; essential surjectivity under the countable-product hypothesis is
+proved in the module Graded.Projective.Countable
+({name (scope := "TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Projective.Countable")}`TauCeti.CurvedDGRightModuleCat.ContraderivedCategory.isEquivalence_ι_comp_Q_of_hasFiniteProjectiveDimensionOfCountableProductsOfProjective`
+in
+{forward_lean (ns := TauCeti.CurvedDGRightModuleCat.ContraderivedCategory)}`ContraderivedCategory`).
 
 ## Main definitions
 
-* `TauCeti.CurvedDGRightModuleCat.gradedProjective`: the curved modules whose underlying graded
-  right module is projective.
+* {forward}`TauCeti.CurvedDGRightModuleCat.gradedProjective`: the curved modules whose underlying
+  graded right module is projective.
 
 ## Main results
 
-* `TauCeti.CurvedDGRightModuleCat.projective_toGradedModuleCat_cone`: the mapping cone of a
+* {forward}`TauCeti.CurvedDGRightModuleCat.projective_toGradedModuleCat_cone`: the mapping cone of a
   closed morphism between graded-projective curved modules is graded-projective.
-* `TauCeti.CurvedDGRightModuleCat.instIsTriangulatedGradedProjective`: the graded-projective
-  curved right modules form a triangulated subcategory of the curved homotopy category.
-* `TauCeti.CurvedDGRightModuleCat.totalizations_le_rightOrthogonal_gradedProjective`:
+* {forward}`TauCeti.CurvedDGRightModuleCat.instIsTriangulatedGradedProjective`: the
+  graded-projective curved right modules form a triangulated subcategory of the curved homotopy
+  category.
+* {forward}`TauCeti.CurvedDGRightModuleCat.totalizations_le_rightOrthogonal_gradedProjective`:
   totalizations of short exact sequences are right orthogonal to graded-projective modules.
-* `TauCeti.CurvedDGRightModuleCat.contraacyclic_le_rightOrthogonal_gradedProjective`:
+* {forward}`TauCeti.CurvedDGRightModuleCat.contraacyclic_le_rightOrthogonal_gradedProjective`:
   contraacyclic modules are right orthogonal to graded-projective modules.
-* `TauCeti.CurvedDGRightModuleCat.gradedProjective_le_leftOrthogonal_contraacyclic`: equivalently,
-  graded-projective modules are left orthogonal to contraacyclic modules.
-* `TauCeti.CurvedDGRightModuleCat.isZero_of_contraacyclic_of_gradedProjective`: every
+* {forward}`TauCeti.CurvedDGRightModuleCat.gradedProjective_le_leftOrthogonal_contraacyclic`:
+  equivalently, graded-projective modules are left orthogonal to contraacyclic modules.
+* {forward}`TauCeti.CurvedDGRightModuleCat.isZero_of_contraacyclic_of_gradedProjective`: every
   contraacyclic graded-projective curved right module is zero in the curved homotopy category.
-* `TauCeti.CurvedDGRightModuleCat.ContraderivedCategory.map_bijective_of_gradedProjective`:
+* {forward}`TauCeti.CurvedDGRightModuleCat.ContraderivedCategory.map_bijective_of_gradedProjective`:
   morphisms out of a graded-projective module in the curved homotopy category are exactly the
   morphisms in the contraderived category.
 
 ## References
 
 * L. Positselski, *Two kinds of derived categories, Koszul duality, and comodule-contramodule
-  correspondence*, Mem. Amer. Math. Soc. **212** (2011), no. 996, Section 3.5.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6 and Theorem 7.9(b).
+  correspondence*, Mem. Amer. Math. Soc. *212* (2011), no. 996, Section 3.5.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6 and Theorem 7.9(b).
 -/
 
 public section
@@ -96,7 +105,7 @@ variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A]
 /-! ### Graded-projective curved modules -/
 
 variable (R h) in
-/-- The **graded-projective** curved right modules, as objects of the curved homotopy category:
+/-- The *graded-projective* curved right modules, as objects of the curved homotopy category:
 those whose underlying graded right module is a projective object of the category of graded right
 modules. -/
 def gradedProjective :
@@ -190,8 +199,8 @@ variable {M N : CurvedDGRightModuleCat.{u, u, u} h}
 
 variable {P : CurvedDGRightModuleCat.{u, u, u} h}
 
-/-- Along a surjective closed map, a right-linear map of degree `p` out of a graded-projective
-curved module lifts to a map of degree `p`. -/
+/-- Along a surjective closed map, a right-linear map of degree {lean}`p` out of a graded-projective
+curved module lifts to a map of degree {lean}`p`. -/
 private theorem exists_comp_eq_of_surjective [Projective (toGradedModuleCat P)]
     (g : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N)
@@ -206,8 +215,8 @@ private theorem exists_comp_eq_of_surjective [Projective (toGradedModuleCat P)]
   exact ⟨⟨v, (isHomogeneous_toGradedModuleCat_iff _).1 hv⟩,
     fun x ↦ congrArg (fun l : P →ₗ[Aᵐᵒᵖ] N ↦ l x) hvu⟩
 
-/-- A right-linear map of degree `p` whose values lie in the range of an injective closed map `f`
-factors through `f` by a map of degree `p`. -/
+/-- A right-linear map of degree {lean}`p` whose values lie in the range of an injective closed map
+{lean}`f` factors through {lean}`f` by a map of degree {lean}`p`. -/
 private theorem exists_comp_eq_of_injective
     (f : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) N)
@@ -240,8 +249,9 @@ variable {K L M : CurvedDGRightModuleCat.{u, u, u} h}
   {P : CurvedDGRightModuleCat.{u, u, u} h} [Projective (toGradedModuleCat P)]
 include hf hg hex
 
-/-- For a short exact sequence `K ⟶ L ⟶ M` of curved modules, every closed map from a
-graded-projective module to `M` lifts to a closed map into the cone of `K ⟶ L`. -/
+/-- For a short exact sequence $`K \longrightarrow L \longrightarrow M` of curved modules, every
+closed map from a graded-projective module to {lean}`M` lifts to a closed map into the cone of
+$`K \longrightarrow L`. -/
 private theorem exists_comp_coneDesc_eq
     (u : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M) :
@@ -287,8 +297,8 @@ private theorem exists_comp_coneDesc_eq
       LinearMap.comp_apply, hφ₀, LinearMap.snd_apply, hu']
 
 omit hf hg hex [Projective P.toGradedModuleCat] in
-/-- Correcting the second component of a closed map `φ` to the cone by the boundary of an odd
-cochain `k'` gives a degree-zero cochain. -/
+/-- Correcting the second component of a closed map {lean}`φ` to the cone by the boundary of an odd
+cochain {lean}`k'` gives a degree-zero cochain. -/
 private theorem exists_cochain_eq_snd_sub
     (φ : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone f))
@@ -308,9 +318,9 @@ private theorem exists_cochain_eq_snd_sub
   · rw [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.snd_apply,
       dgRightModuleCochains.curvedDifferential_neg_one_apply]
 
-/-- For a short exact sequence `K ⟶ L ⟶ M` of curved modules, a closed map from a
-graded-projective module to the cone of `K ⟶ L` is null-homotopic as soon as its composite with
-the induced map to `M` is. -/
+/-- For a short exact sequence $`K \longrightarrow L \longrightarrow M` of curved modules, a closed
+map from a graded-projective module to the cone of $`K \longrightarrow L` is null-homotopic as soon
+as its composite with the induced map to {lean}`M` is. -/
 private theorem quotient_map_eq_zero_of_comp_coneDesc
     (φ : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) (cone f))
@@ -359,9 +369,10 @@ private theorem quotient_map_eq_zero_of_comp_coneDesc
       rw [ha, hψ]
       abel
 
-/-- For a short exact sequence `K ⟶ L ⟶ M` of curved modules and a graded-projective module
-`P`, composition with the induced map `cone(K ⟶ L) ⟶ M` is a bijection on morphisms out of `P`
-in the curved homotopy category. -/
+/-- For a short exact sequence $`K \longrightarrow L \longrightarrow M` of curved modules and a
+graded-projective module {lean}`P`, composition with the induced map
+$`\operatorname{cone}(K \longrightarrow L) \longrightarrow M` is a bijection on morphisms out of
+{lean}`P` in the curved homotopy category. -/
 private theorem bijective_comp_coneDesc :
     Function.Bijective fun φ : DGHomotopyCategory.of R P ⟶
         (dgClosedToHomotopy R).obj (ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ)
@@ -386,9 +397,10 @@ variable {S : ShortComplex
   (hS : S.ShortExact)
 include hS
 
-/-- For a graded-projective module `P` and a short exact sequence `K ⟶ L ⟶ M` of curved modules,
-composition with the induced map `cone(K ⟶ L) ⟶ M` is a bijection on morphisms out of `P` in the
-curved homotopy category. -/
+/-- For a graded-projective module {lean}`P` and a short exact sequence
+$`K \longrightarrow L \longrightarrow M` of curved modules, composition with the induced map
+$`\operatorname{cone}(K \longrightarrow L) \longrightarrow M` is a bijection on morphisms out of
+{lean}`P` in the curved homotopy category. -/
 private theorem bijective_comp_coneDesc_of_shortExact (P : CurvedDGRightModuleCat.{u, u, u} h)
     [Projective (toGradedModuleCat P)] :
     Function.Bijective fun φ : DGHomotopyCategory.of R P ⟶
@@ -404,7 +416,7 @@ end ShortExact
 /-! ### Orthogonality -/
 
 variable (R h) in
-/-- **Totalizations are right orthogonal to graded-projective modules.** In the curved homotopy
+/-- *Totalizations are right orthogonal to graded-projective modules.* In the curved homotopy
 category, every morphism from a graded-projective module to the totalization of a short exact
 sequence of curved modules is zero. -/
 theorem totalizations_le_rightOrthogonal_gradedProjective :
@@ -418,7 +430,7 @@ theorem totalizations_le_rightOrthogonal_gradedProjective :
       bijective_comp_coneDesc_of_shortExact hS K.underlying
 
 variable (R h) in
-/-- **Contraacyclic modules are right orthogonal to graded-projective modules.** In the curved
+/-- *Contraacyclic modules are right orthogonal to graded-projective modules.* In the curved
 homotopy category, every morphism from a graded-projective module to a contraacyclic module is
 zero. -/
 theorem contraacyclic_le_rightOrthogonal_gradedProjective :

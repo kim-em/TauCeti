@@ -7,54 +7,61 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.Invertible
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge transformations of twisting cocycles
 
-Let `(𝒜, d)` be a differential graded algebra and `m` a twisting cocycle on the generators
-`(P, ind)` (`TauCeti.TwistingCocycle`). A **gauge** is a family `u : P → Aˣ` of units of degree
-zero which are cycles, `d (u x) = 0`. Conjugating `m` by the diagonal matrix of `u`,
+Let $`(\mathcal{A}, d)` be a differential graded algebra and $`m` a twisting cocycle on the
+generators $`(P, \operatorname{ind})` ({name}`TauCeti.TwistingCocycle`). A *gauge* is a family
+$`u : P \to A^x` of units of degree zero which are cycles, $`d(u(x)) = 0`. Conjugating $`m` by the
+diagonal matrix of $`u`,
 
-`(m.gauge u) x y = (u x)⁻¹ * m x y * u y`,
+$`\operatorname{gauge}(m, u)(x, y) = u(x)^{-1} m(x, y) u(y)`,
 
-gives again a twisting cocycle (`TauCeti.TwistingCocycle.gauge`). The degrees are unchanged, and
-the twisting equation is conjugated term by term: `u⁻¹` is again a cycle of degree zero
-(`TauCeti.IsDGAlgebra.map_val_inv_eq_zero`, `Units.val_inv_mem_graded`), so the
-Leibniz rule gives `d ((u x)⁻¹ * m x y * u y) = (u x)⁻¹ * d (m x y) * u y`, and the inner factors
-`u z * (u z)⁻¹` of the products cancel. The trivial gauge does nothing
-(`TauCeti.TwistingCocycle.gauge_one`) and gauges compose (`TauCeti.TwistingCocycle.gauge_gauge`).
+gives again a twisting cocycle ({forward}`TauCeti.TwistingCocycle.gauge`). The degrees are
+unchanged, and the twisting equation is conjugated term by term: $`u^{-1}` is again a cycle of
+degree zero ({name}`TauCeti.IsDGAlgebra.map_val_inv_eq_zero`, {name}`Units.val_inv_mem_graded`), so
+the Leibniz rule gives $`d(u(x)^{-1} m(x, y) u(y)) = u(x)^{-1} d(m(x, y)) u(y)`, and the inner
+factors $`u(z) u(z)^{-1}` of the products cancel. The trivial gauge does nothing
+({forward}`TauCeti.TwistingCocycle.gauge_one`) and gauges compose
+({forward}`TauCeti.TwistingCocycle.gauge_gauge`).
 
-Whenever `mQ x y = (u x)⁻¹ * mP x y * u y`, the diagonal matrix of `u` is a continuation cocycle
-from `mP` to `mQ` (`TauCeti.ContinuationCocycle.ofUnits`), whose inverse matrix is the diagonal
-matrix of the inverses. So the twisted complexes of `mP` and `mQ` are isomorphic, for every
-differential graded right module, by `α ⊗ x ↦ (α · u x) ⊗ x`
-(`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfUnits`).
+Whenever $`m_Q(x, y) = u(x)^{-1} m_P(x, y) u(y)`, the diagonal matrix of $`u` is a continuation
+cocycle from $`m_P` to $`m_Q` ({forward}`TauCeti.ContinuationCocycle.ofUnits`), whose inverse matrix
+is the diagonal matrix of the inverses. So the twisted complexes of $`m_P` and $`m_Q` are
+isomorphic, for every differential graded right module, by
+$`\alpha \otimes x \mapsto (\alpha \cdot u x) \otimes x`
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfUnits`).
 
-The intended main instance is a change of orientations. With integral coefficients, reversing
-the orientations attached to some of the generators, for instance of the unstable manifolds of
-some critical points, is expected to multiply the orientation of the space of trajectories from
-`x` to `y` by `ε x * ε y` for signs `ε : P → ℤˣ`; this geometric input is not formalized here. If
-two twisting cocycles differ by such signs, they differ by the gauge `ε`, since `ε⁻¹ = ε`, and
-their twisted complexes are isomorphic by the isomorphism of signs `α ⊗ x ↦ ε x • α ⊗ x`. Units
-that are not scalars occur as well: read in the group
-ring `R[π₁]`, changing the tree through which the Barraud–Cornea cocycle of the circle is evaluated
-multiplies its entry from the maximum to the minimum on the right by `t⁻¹`, the gauge by `1` at the
-maximum and `t⁻¹` at the minimum
-(`loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_mul_single_inv` in
-`TauCeti.Geometry.Manifold.Morse.DG.Circle.TreeChange`).
+The intended main instance is a change of orientations. With integral coefficients, reversing the
+orientations attached to some of the generators, for instance of the unstable manifolds of some
+critical points, is expected to multiply the orientation of the space of trajectories from $`x` to
+$`y` by $`\varepsilon(x) \cdot \varepsilon(y)` for signs $`\varepsilon : P \to \mathbb{Z}^x`; this
+geometric input is not formalized here. If two twisting cocycles differ by such signs, they differ
+by the gauge $`\varepsilon`, since $`\varepsilon^{-1} = \varepsilon`, and their twisted complexes
+are isomorphic by the isomorphism of signs
+$`\alpha \otimes x \mapsto \varepsilon x \cdot \alpha \otimes x`. Units that are not scalars occur
+as well: read in the group ring $`R[\pi_1]`, changing the tree through which the Barraud–Cornea
+cocycle of the circle is evaluated multiplies its entry from the maximum to the minimum on the right
+by $`t^{-1}`, the gauge by $`1` at the maximum and $`t^{-1}` at the minimum
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Circle.TreeChange")}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_mul_single_inv`
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Circle.TreeChange`).
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.gauge`: the conjugate `(u x)⁻¹ * m x y * u y` of a twisting cocycle by
-  a family of units of degree zero which are cycles.
-* `TauCeti.ContinuationCocycle.ofUnits`: the diagonal continuation cocycle of a gauge.
-* `TauCeti.TwistingCocycle.twistedCochainComplexIsoOfUnits`: the isomorphism of twisted complexes
-  of a gauge, `α ⊗ x ↦ (α · u x) ⊗ x`.
+* {forward}`TauCeti.TwistingCocycle.gauge`: the conjugate $`u(x)^{-1} m(x, y) u(y)` of a twisting
+  cocycle by a family of units of degree zero which are cycles.
+* {forward}`TauCeti.ContinuationCocycle.ofUnits`: the diagonal continuation cocycle of a gauge.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfUnits`: the isomorphism of twisted
+  complexes of a gauge, $`\alpha \otimes x \mapsto (\alpha \cdot u x) \otimes x`.
 
 ## Main results
 
-* `TauCeti.TwistingCocycle.gauge_one`, `TauCeti.TwistingCocycle.gauge_gauge`: the gauge action of
-  the group of such families.
+* {forward}`TauCeti.TwistingCocycle.gauge_one`, {forward}`TauCeti.TwistingCocycle.gauge_gauge`: the
+  gauge action of the group of such families.
 
 ## References
 
@@ -83,8 +90,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 namespace TwistingCocycle
 
-/-- **The gauge transformation of a twisting cocycle** by a family `u` of units of degree zero
-which are cycles: the conjugate `(u x)⁻¹ * m x y * u y` of `m` by the diagonal matrix of `u`. -/
+/-- *The gauge transformation of a twisting cocycle* by a family {lean}`u` of units of degree zero
+which are cycles: the conjugate $`u(x)^{-1} m(x, y) u(y)` of {name}`m` by the diagonal matrix of
+{lean}`u`. -/
 def gauge (h : IsDGAlgebra 𝒜 d) (m : TwistingCocycle 𝒜 d P ind) (u : P → Aˣ)
     (hu : ∀ x, (u x : A) ∈ 𝒜 0) (hdu : ∀ x, d (u x) = 0) : TwistingCocycle 𝒜 d P ind where
   m x y := ((u x)⁻¹ : Aˣ) * m.m x y * u y
@@ -104,21 +112,21 @@ def gauge (h : IsDGAlgebra 𝒜 d) (m : TwistingCocycle 𝒜 d P ind) (u : P →
 variable (m : TwistingCocycle 𝒜 d P ind) (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0)
   (hdu : ∀ x, d (u x) = 0)
 
-/-- The entries of the gauge transformation of a twisting cocycle by `u` are the conjugates
-`(u x)⁻¹ * m x y * u y`. -/
+/-- The entries of the gauge transformation of a twisting cocycle by {lean}`u` are the conjugates
+$`u(x)^{-1} m(x, y) u(y)`. -/
 @[simp]
 theorem gauge_m (x y : P) : (m.gauge h u hu hdu).m x y = ((u x)⁻¹ : Aˣ) * m.m x y * u y :=
   (rfl)
 
-/-- The gauge transformation by the units `1` is the identity. -/
+/-- The gauge transformation by the units $`1` is the identity. -/
 @[simp]
 theorem gauge_one :
     m.gauge h 1 (fun _ ↦ by simpa using SetLike.GradedOne.one_mem)
       (fun _ ↦ by simpa using h.map_one_eq_zero) = m :=
   ext fun x y ↦ by simp
 
-/-- **Gauge transformations compose**: the gauge transformation by `u` followed by that by `v` is
-the gauge transformation by the pointwise products `u x * v x`. -/
+/-- *Gauge transformations compose*: the gauge transformation by {lean}`u` followed by that by
+{lean}`v` is the gauge transformation by the pointwise products $`u(x) \cdot v(x)`. -/
 theorem gauge_gauge (v : P → Aˣ) (hv : ∀ x, (v x : A) ∈ 𝒜 0) (hdv : ∀ x, d (v x) = 0) :
     (m.gauge h u hu hdu).gauge h v hv hdv =
       m.gauge h (u * v) (fun x ↦ by simpa using SetLike.mul_mem_graded (hu x) (hv x))
@@ -133,9 +141,9 @@ namespace ContinuationCocycle
 
 variable [DecidableEq P] {mP mQ : TwistingCocycle 𝒜 d P ind}
 
-/-- **The continuation cocycle of a gauge transformation.** If `mQ x y = (u x)⁻¹ * mP x y * u y`
-for units `u x` of degree zero which are cycles, the diagonal matrix of `u` is a continuation
-cocycle from `mP` to `mQ`. -/
+/-- *The continuation cocycle of a gauge transformation.* If $`m_Q(x, y) = u(x)^{-1} m_P(x, y) u(y)`
+for units $`u(x)` of degree zero which are cycles, the diagonal matrix of {lean}`u` is a
+continuation cocycle from {lean}`mP` to {lean}`mQ`. -/
 def ofUnits (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0) (hdu : ∀ x, d (u x) = 0)
     (hm : ∀ x y, mQ.m x y = ((u x)⁻¹ : Aˣ) * mP.m x y * u y) : ContinuationCocycle mP mQ where
   ν := Matrix.diagonal fun x ↦ (u x : A)
@@ -160,16 +168,16 @@ def ofUnits (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0) (hdu : ∀ x, d (
     · exact map_zero d
 
 omit [GradedAlgebra 𝒜] in
-/-- The matrix of the continuation cocycle of a gauge transformation by `u` is the diagonal
-matrix of `u`. -/
+/-- The matrix of the continuation cocycle of a gauge transformation by {lean}`u` is the diagonal
+matrix of {lean}`u`. -/
 theorem of_ofUnits_ν (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0) (hdu : ∀ x, d (u x) = 0)
     (hm : ∀ x y, mQ.m x y = ((u x)⁻¹ : Aˣ) * mP.m x y * u y) :
     Matrix.of (ofUnits u hu hdu hm).ν = Matrix.diagonal fun x ↦ (u x : A) :=
   (rfl)
 
 omit [GradedAlgebra 𝒜] in
-/-- The continuation cocycle of a gauge transformation by `u` is `u x` on the diagonal and `0`
-elsewhere. -/
+/-- The continuation cocycle of a gauge transformation by {lean}`u` is {lean}`u x` on the diagonal
+and $`0` elsewhere. -/
 @[simp]
 theorem ofUnits_ν (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0) (hdu : ∀ x, d (u x) = 0)
     (hm : ∀ x y, mQ.m x y = ((u x)⁻¹ : Aˣ) * mP.m x y * u y) (x y : P) :
@@ -186,10 +194,11 @@ open ContinuationCocycle
 
 variable [DecidableEq P] {mP mQ : TwistingCocycle 𝒜 d P ind}
 
-/-- **The isomorphism of twisted complexes of a gauge transformation.** If
-`mQ x y = (u x)⁻¹ * mP x y * u y` for units `u x` of degree zero which are cycles, the continuation
-maps of the diagonal matrices of `u` and of its inverses are mutually inverse isomorphisms between
-the twisted complexes of every differential graded right module: `α ⊗ x ↦ (α · u x) ⊗ x`. -/
+/-- *The isomorphism of twisted complexes of a gauge transformation.* If
+$`m_Q(x, y) = u(x)^{-1} m_P(x, y) u(y)` for units $`u(x)` of degree zero which are cycles, the
+continuation maps of the diagonal matrices of {lean}`u` and of its inverses are mutually inverse
+isomorphisms between the twisted complexes of every differential graded right module:
+$`\alpha \otimes x \mapsto (\alpha \cdot u x) \otimes x`. -/
 noncomputable def twistedCochainComplexIsoOfUnits (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0)
     (hdu : ∀ x, d (u x) = 0) (hm : ∀ x y, mQ.m x y = ((u x)⁻¹ : Aˣ) * mP.m x y * u y)
     (hM : IsDGRightModule h ℳ dM) :
@@ -198,8 +207,8 @@ noncomputable def twistedCochainComplexIsoOfUnits (u : P → Aˣ) (hu : ∀ x, (
     (by simp [of_ofUnits_ν, ← Matrix.diagonal_one]) (by simp [of_ofUnits_ν, ← Matrix.diagonal_one])
     hM
 
-/-- The isomorphism of twisted complexes of a gauge transformation by `u` is the continuation map
-of the diagonal matrix of `u`. -/
+/-- The isomorphism of twisted complexes of a gauge transformation by {lean}`u` is the continuation
+map of the diagonal matrix of {lean}`u`. -/
 @[simp]
 theorem twistedCochainComplexIsoOfUnits_hom (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0)
     (hdu : ∀ x, d (u x) = 0) (hm : ∀ x y, mQ.m x y = ((u x)⁻¹ : Aˣ) * mP.m x y * u y)
@@ -208,9 +217,9 @@ theorem twistedCochainComplexIsoOfUnits_hom (u : P → Aˣ) (hu : ∀ x, (u x : 
       (ofUnits u hu hdu hm).continuationHom hM :=
   continuationIso_hom ..
 
-/-- The inverse of the isomorphism of twisted complexes of a gauge transformation by `u` is the
-continuation map of the diagonal matrix of the inverses of `u`, the gauge transformation back
-from `mQ` to `mP`. -/
+/-- The inverse of the isomorphism of twisted complexes of a gauge transformation by {lean}`u` is
+the continuation map of the diagonal matrix of the inverses of {lean}`u`, the gauge transformation
+back from {lean}`mQ` to {lean}`mP`. -/
 @[simp]
 theorem twistedCochainComplexIsoOfUnits_inv (u : P → Aˣ) (hu : ∀ x, (u x : A) ∈ 𝒜 0)
     (hdu : ∀ x, d (u x) = 0) (hm : ∀ x y, mQ.m x y = ((u x)⁻¹ : Aˣ) * mP.m x y * u y)

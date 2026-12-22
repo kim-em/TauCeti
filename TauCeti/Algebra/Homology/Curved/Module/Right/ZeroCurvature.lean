@@ -8,17 +8,21 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.ClosedCategory
 public import TauCeti.Algebra.Homology.DG.Module.Right.DGCategory
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential graded right modules as curved modules of curvature zero
 
-An ordinary differential graded algebra `(A, d)` is a curved differential graded algebra of
-curvature `w = 0`, and its differential graded right modules are exactly its curved right modules:
-the curved equation `d_M² (m) = m * w` becomes `d_M² = 0`. This file makes that identification
-functorial. Regarding a DG right module as a curved one changes no data, so it is a
+An ordinary differential graded algebra $`(A, d)` is a curved differential graded algebra of
+curvature $`w = 0`, and its differential graded right modules are exactly its curved right modules:
+the curved equation $`d_M^2(m) = m \cdot w` becomes $`d_M^2 = 0`. This file makes that
+identification functorial. Regarding a DG right module as a curved one changes no data, so it is a
 differential graded functor
 
-`DGRightModuleCat h ⥤ CurvedDGRightModuleCat h.isCurvedDGAlgebra_zero`
+a functor from $`\operatorname{DGRightModuleCat}(h)` to the category of curved DG right modules over
+the curved DG algebra with zero curvature obtained from $`h`
 
 acting on homogeneous morphisms by the identity of underlying right-module cochains. Its maps on
 Hom complexes are isomorphisms, because the curved Hom differential at curvature zero is the
@@ -38,35 +42,38 @@ here compares curved modules with DG modules.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.toCurved`: a DG right module regarded as a curved right module of
-  curvature zero.
-* `TauCeti.CurvedDGRightModuleCat.toDG`: a curved right module of curvature zero regarded as a DG
-  right module; it is inverse to `toCurved` on objects.
-* `TauCeti.DGRightModuleCat.dgToCurvedFunctor`: the differential graded functor, with inverse
-  differential graded functor `TauCeti.DGRightModuleCat.curvedToDGFunctor`.
-* `TauCeti.DGRightModuleCat.homotopyToCurvedEquivalence`: the induced equivalence of homotopy
-  categories, with inverse induced by `curvedToDGFunctor`.
-* `TauCeti.DGRightModuleCat.closedToCurvedFunctor`, `TauCeti.DGRightModuleCat.closedToDGFunctor`
-  and `TauCeti.DGRightModuleCat.closedToCurvedEquivalence`: the functor, its inverse and the
+* {forward}`TauCeti.DGRightModuleCat.toCurved`: a DG right module regarded as a curved right module
+  of curvature zero.
+* {forward}`TauCeti.CurvedDGRightModuleCat.toDG`: a curved right module of curvature zero regarded
+  as a DG right module; it is inverse to
+  {forward (full := TauCeti.DGRightModuleCat.toCurved)}`toCurved` on objects.
+* {forward}`TauCeti.DGRightModuleCat.dgToCurvedFunctor`: the differential graded functor, with
+  inverse differential graded functor {forward}`TauCeti.DGRightModuleCat.curvedToDGFunctor`.
+* {forward}`TauCeti.DGRightModuleCat.homotopyToCurvedEquivalence`: the induced equivalence of
+  homotopy categories, with inverse induced by
+  {forward (full := TauCeti.DGRightModuleCat.curvedToDGFunctor)}`curvedToDGFunctor`.
+* {forward}`TauCeti.DGRightModuleCat.closedToCurvedFunctor`,
+  {forward}`TauCeti.DGRightModuleCat.closedToDGFunctor` and
+  {forward}`TauCeti.DGRightModuleCat.closedToCurvedEquivalence`: the functor, its inverse and the
   equivalence on closed degree-zero morphisms.
 
 ## Main results
 
-* `TauCeti.DGRightModuleCat.isIso_dgToCurvedFunctor_map`: the functor is an isomorphism on every
-  Hom complex.
-* `TauCeti.DGRightModuleCat.isQuasiEquivalence_dgToCurvedFunctor`: the functor is a
+* {forward}`TauCeti.DGRightModuleCat.isIso_dgToCurvedFunctor_map`: the functor is an isomorphism on
+  every Hom complex.
+* {forward}`TauCeti.DGRightModuleCat.isQuasiEquivalence_dgToCurvedFunctor`: the functor is a
   quasi-equivalence.
-* `TauCeti.DGRightModuleCat.dgToCurvedFunctor_comp_curvedToDGFunctor` and
-  `TauCeti.DGRightModuleCat.curvedToDGFunctor_comp_dgToCurvedFunctor`: the two differential
+* {forward}`TauCeti.DGRightModuleCat.dgToCurvedFunctor_comp_curvedToDGFunctor` and
+  {forward}`TauCeti.DGRightModuleCat.curvedToDGFunctor_comp_dgToCurvedFunctor`: the two differential
   graded functors are mutually inverse.
-* `TauCeti.DGRightModuleCat.dgClosedHom_closedToCurvedFunctor_map`: the functor on closed
+* {forward}`TauCeti.DGRightModuleCat.dgClosedHom_closedToCurvedFunctor_map`: the functor on closed
   degree-zero morphisms is the degree-zero part of the differential graded functor.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2,
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2,
   for curved DG modules and the zero-curvature specialization.
-* B. Keller, *Deriving DG categories*, Sections 1 and 2, for DG functors and homotopy
+* B. Keller, _Deriving DG categories_, Sections 1 and 2, for DG functors and homotopy
   categories.
 -/
 
@@ -176,9 +183,9 @@ theorem toCurvedDGHomLinearEquiv_dgComp {M N P : DGRightModuleCat.{u, u, u} h} {
     dgHomLinearEquivCochains_toCurvedDGHomLinearEquiv,
     dgHomLinearEquivCochains_toCurvedDGHomLinearEquiv, dgComp_eq]
 
-/-- **Differential graded right modules are curved modules of curvature zero.** The differential
-graded functor regarding a DG right module over `h` as a curved right module over `h` with
-curvature zero; it keeps the underlying cochain of every homogeneous morphism. -/
+/-- *Differential graded right modules are curved modules of curvature zero.* The differential
+graded functor regarding a DG right module over {lean}`h` as a curved right module over {lean}`h`
+with curvature zero; it keeps the underlying cochain of every homogeneous morphism. -/
 @[expose, implicit_reducible]
 noncomputable def dgToCurvedFunctor :
     EnrichedFunctor (CochainComplex (ModuleCat.{u} R) ℤ) (DGRightModuleCat.{u, u, u} h)
@@ -209,7 +216,7 @@ instance isIso_dgToCurvedFunctor_map (M N : DGRightModuleCat.{u, u, u} h) :
     (toCurvedDGHomLinearEquiv M N n).toModuleIso.isIso_hom
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- **The zero-curvature comparison is a quasi-equivalence.** It is an isomorphism on Hom
+/-- *The zero-curvature comparison is a quasi-equivalence.* It is an isomorphism on Hom
 complexes, and every curved module of curvature zero is the image of a DG module. -/
 theorem isQuasiEquivalence_dgToCurvedFunctor :
     (dgToCurvedFunctor (h := h)).IsQuasiEquivalence :=
@@ -222,9 +229,9 @@ theorem isQuasiEquivalence_dgToCurvedFunctor :
 instance : (dgToCurvedFunctor (h := h)).mapDGHomotopyCategory.IsEquivalence :=
   isQuasiEquivalence_dgToCurvedFunctor.isEquivalence_mapDGHomotopyCategory
 
-/-- **Curved right modules of curvature zero are DG right modules.** The differential graded
+/-- *Curved right modules of curvature zero are DG right modules.* The differential graded
 functor regarding a curved right module of curvature zero as a DG right module; it keeps the
-underlying cochain of every homogeneous morphism and is inverse to `dgToCurvedFunctor`. -/
+underlying cochain of every homogeneous morphism and is inverse to {name}`dgToCurvedFunctor`. -/
 @[expose, implicit_reducible]
 noncomputable def curvedToDGFunctor :
     EnrichedFunctor (CochainComplex (ModuleCat.{u} R) ℤ)
@@ -300,10 +307,11 @@ theorem curvedToDGFunctor_comp_dgToCurvedFunctor :
   EnrichedFunctor.ext _ (fun _ ↦ rfl) fun M N ↦
     (Category.comp_id _).trans (curvedToDGFunctor_map_comp_dgToCurvedFunctor_map M N)
 
-/-- **The homotopy category of DG right modules is the curved homotopy category at curvature
-zero.** The equivalence is induced by the zero-curvature differential graded functor, with inverse
-induced by `curvedToDGFunctor`, and it is built from `H⁰` of the identities
-`dgToCurvedFunctor_comp_curvedToDGFunctor` and `curvedToDGFunctor_comp_dgToCurvedFunctor`. -/
+/-- *The homotopy category of DG right modules is the curved homotopy category at curvature zero.*
+The equivalence is induced by the zero-curvature differential graded functor, with inverse induced
+by {name}`curvedToDGFunctor`, and it is built from $`H^0` of the identities
+{name}`dgToCurvedFunctor_comp_curvedToDGFunctor` and
+{name}`curvedToDGFunctor_comp_dgToCurvedFunctor`. -/
 noncomputable def homotopyToCurvedEquivalence :
     DGHomotopyCategory R (DGRightModuleCat.{u, u, u} h) ≌
       DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h.isCurvedDGAlgebra_zero) :=
@@ -318,14 +326,14 @@ noncomputable def homotopyToCurvedEquivalence :
         curvedToDGFunctor_comp_dgToCurvedFunctor) ≪≫
       EnrichedFunctor.mapDGHomotopyCategoryIdIso)
 
-/-- The homotopy equivalence is the functor induced by `dgToCurvedFunctor`. -/
+/-- The homotopy equivalence is the functor induced by {name}`dgToCurvedFunctor`. -/
 @[simp]
 theorem homotopyToCurvedEquivalence_functor :
     (homotopyToCurvedEquivalence (h := h)).functor =
       (dgToCurvedFunctor (h := h)).mapDGHomotopyCategory :=
   (rfl)
 
-/-- The inverse of the homotopy equivalence is the functor induced by `curvedToDGFunctor`. -/
+/-- The inverse of the homotopy equivalence is the functor induced by {name}`curvedToDGFunctor`. -/
 @[simp]
 theorem homotopyToCurvedEquivalence_inverse :
     (homotopyToCurvedEquivalence (h := h)).inverse =
@@ -466,10 +474,10 @@ theorem closedToDGFunctor_map
       ofClosedHom (M := (ForgetEnrichment.to _ M).toDG) (N := (ForgetEnrichment.to _ N).toDG) f :=
   (rfl)
 
-/-- **The category of DG right modules is the closed degree-zero category of curved modules of
-curvature zero.** The equivalence is the closed zero-curvature comparison, with inverse
-`closedToDGFunctor`; its unit and counit are identities, and it is additive and linear over the
-ground ring. -/
+/-- *The category of DG right modules is the closed degree-zero category of curved modules of
+curvature zero.* The equivalence is the closed zero-curvature comparison, with inverse
+{name}`closedToDGFunctor`; its unit and counit are identities, and it is additive and linear over
+the ground ring. -/
 noncomputable def closedToCurvedEquivalence :
     DGRightModuleCat.{u, u, u} h ≌
       ForgetEnrichment (CochainComplex (ModuleCat.{u} R) ℤ)
@@ -491,7 +499,7 @@ theorem closedToCurvedEquivalence_functor :
     (closedToCurvedEquivalence (h := h)).functor = closedToCurvedFunctor :=
   (rfl)
 
-/-- The inverse of the closed equivalence is `closedToDGFunctor`. -/
+/-- The inverse of the closed equivalence is {name}`closedToDGFunctor`. -/
 @[simp]
 theorem closedToCurvedEquivalence_inverse :
     (closedToCurvedEquivalence (h := h)).inverse = closedToDGFunctor :=

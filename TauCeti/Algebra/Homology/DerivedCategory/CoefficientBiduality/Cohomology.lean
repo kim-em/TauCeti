@@ -14,23 +14,27 @@ import Mathlib.CategoryTheory.Linear.Yoneda
 import Mathlib.CategoryTheory.Localization.Opposite
 import Mathlib.RingTheory.Noetherian.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology and bounds of the derived coefficient dual
 
 Over a self-injective commutative ring, the cohomology of the derived coefficient dual
-in degree `n` is the linear dual of cohomology in degree `-n`. In particular, duality
+in degree $`n` is the linear dual of cohomology in degree $`-n`. In particular, duality
 reverses cohomological bounds. Over a Noetherian self-injective ring it also preserves
 finite generation of cohomology. Thus the coefficient dual preserves bounded complexes
 with finite cohomology, even when their cohomology modules are not projective.
 
-`derivedCoefficientDualHomologyEquiv` descends the Kronecker equivalence on cochain
-complexes to the derived category. The bound equivalences for objects with reflexive cohomology
-use the existing derived biduality map; no finite Tor dimension is required.
+{forward (full := TauCeti.derivedCoefficientDualHomologyEquiv)}`derivedCoefficientDualHomologyEquiv`
+descends the Kronecker equivalence on cochain complexes to the derived category. The bound
+equivalences for objects with reflexive cohomology use the existing derived biduality map; no finite
+Tor dimension is required.
 
 ## References
 
-* SGA 4½, [Dualité], 1.1–1.4, for the coefficient calculation in constructible biduality.
+* SGA 4½, \[Dualité\], 1.1–1.4, for the coefficient calculation in constructible biduality.
 -/
 
 public section
@@ -253,8 +257,8 @@ theorem isGE_derivedCoefficientDual_iff (X : D) (n : ℤ)
 
 variable [IsNoetherianRing R]
 
-/-- Over a Noetherian self-injective ring, finite generation in degree `-n` implies
-finite generation of the derived dual's cohomology in degree `n`. -/
+/-- Over a Noetherian self-injective ring, finite generation in degree $`-n` implies
+finite generation of the derived dual's cohomology in degree {lean}`n`. -/
 instance finite_homology_derivedCoefficientDual (X : D) (n : ℤ)
     [Module.Finite R ((H (-n)).obj X)] :
     Module.Finite R ((H n).obj ((G).obj (op X))) :=

@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 import TauCeti.Algebra.Homology.Ext.Basic
 
+set_option doc.verso true
+
 /-!
 # Extension classes in shifted corners of a biproduct
 
-For a biproduct of a family `H` and an endofunctor `F`, a class from `H i` to
-`F.obj (H j)` defines a class from the whole biproduct to its image under `F`.
+For a biproduct of a family $`H` and an endofunctor $`F`, a class from $`H(i)` to
+$`F(H(j))` defines a class from the whole biproduct to its image under $`F`.
 Restricting to the original source and projecting to the original target recovers that class.
-When `F` is exact, these insertions respect shifted Yoneda composition at a common middle index.
+When $`F` is exact, these insertions respect shifted Yoneda composition at a common middle index.
 -/
 
 public noncomputable section
@@ -56,7 +58,7 @@ theorem entry_insert_of_ne_left {i i' j j' : I} {n : ℕ} (x : Ext.{w} (H i) (F.
   simp only [entry, insert, Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀_assoc,
     biproduct.ι_π_ne H h, Ext.mk₀_zero, Ext.zero_comp]
 
-/-- Extracting an inserted corner at a different target index gives zero if `F` preserves zero
+/-- Extracting an inserted corner at a different target index gives zero if {lean}`F` preserves zero
 morphisms. -/
 @[simp]
 theorem entry_insert_of_ne_right [F.PreservesZeroMorphisms] {i i' j j' : I} {n : ℕ}
@@ -89,7 +91,7 @@ theorem insert_eq_zero_iff {i j : I} {n : ℕ} (x : Ext.{w} (H i) (F.obj (H j)) 
     simp [insert]
 
 /-- The shifted product of inserted classes with a common middle summand is the insertion of
-their shifted product. The second class is mapped by `F` before composition. -/
+their shifted product. The second class is mapped by {lean}`F` before composition. -/
 theorem insert_comp_mapExactFunctor (G : C ⥤ C) [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] {i j l : I} {p q : ℕ}
     (x : Ext.{w} (H i) (F.obj (H j)) p) (y : Ext.{w} (H j) (G.obj (H l)) q) :

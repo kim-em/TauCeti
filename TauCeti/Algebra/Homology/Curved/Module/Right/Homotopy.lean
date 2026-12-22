@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.ClosedCategory
 
+set_option doc.verso true
+
 /-!
 # Closed boundaries of odd homotopies of curved right modules
 
-An odd right-linear homotopy has a closed boundary `dN ∘ k + k ∘ dM`. Its class in the
+An odd right-linear homotopy has a closed boundary $`d_N \circ k + k \circ d_M`. Its class in the
 existing curved homotopy category is zero, and two closed maps have the same class precisely
 when their difference is such a boundary. The construction reuses the zero-cocycle equivalence
 and square-zero Hom differential of curved modules of the same curvature.
@@ -18,9 +20,9 @@ An object is zero in this quotient exactly when its identity admits a contractio
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Frobenius`: the contractibility
-  characterization follows the corresponding componentwise split construction.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Frobenius`: the
+  contractibility characterization follows the corresponding componentwise split construction.
 -/
 
 public section
@@ -52,7 +54,7 @@ noncomputable def closedHomotopyBoundary
     congrArg (fun l ↦ l k) (dgRightModuleCochains.curvedDifferential_comp_self
       (hM := M.isCurvedDGRightModule) (hN := N.isCurvedDGRightModule) (-1))
 
-/-- The underlying map of the closed boundary is `dN ∘ k + k ∘ dM`. -/
+/-- The underlying map of the closed boundary is $`d_N \circ k + k \circ d_M`. -/
 @[simp]
 theorem closedHom_closedHomotopyBoundary_apply
     (k : dgRightModuleCochains (R := R) (A := A) (ℳ := M.grading) (ℳN := N.grading) (-1))

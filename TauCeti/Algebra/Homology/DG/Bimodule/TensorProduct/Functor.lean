@@ -9,12 +9,14 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.Algebra.Homology.DG.Bimodule.Category
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Functorial tensor products of DG bimodules
 
-The balanced tensor product defines a bifunctor from DG `(A, B)`-bimodules and DG
-`(B, C)`-bimodules to DG `(A, C)`-bimodules. On morphisms it sends a pure tensor
-`m ⊗ n` to `f(m) ⊗ g(n)`, retaining both outer actions and the signed differential.
+The balanced tensor product defines a bifunctor from DG $`(A, B)`-bimodules and DG
+$`(B, C)`-bimodules to DG $`(A, C)`-bimodules. On morphisms it sends a pure tensor
+$`m \otimes n` to $`f(m) \otimes g(n)`, retaining both outer actions and the signed differential.
 It is linear separately in each variable. This is the tensor operation used to
 iterate bimodules and to compose their actions on modules.
 
@@ -24,7 +26,7 @@ require suitable resolutions. The module carriers may live in independent univer
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -244,12 +246,14 @@ theorem tensorMap_zero_left (g : N ⟶ N') : tensorMap (0 : M ⟶ M') g = 0 := b
 theorem tensorMap_zero_right (f : M ⟶ M') : tensorMap f (0 : N ⟶ N') = 0 := by
   simpa only [zero_smul] using tensorMap_smul_right (0 : R) f (0 : N ⟶ N')
 
-/-- **Homotopies in the first factor.** If equivariant maps satisfy `f₁ = d ∘ k + k ∘ d + f₂`
-for an equivariant map `k` of degree `-1`, and `g` commutes with the differentials, then
-`f₁ ⊗ g = d ∘ (k ⊗ g) + (k ⊗ g) ∘ d + f₂ ⊗ g` for the differentials of the tensor products. This
-is `TauCeti.BalancedTensorProduct.map_eq_leibnizDifferential_comp_map_add_map_comp_add` stated on
-the bundled bimodules, with their own differentials, so that applying it to concrete bimodules
-needs no instance search on their carriers. -/
+/-- *Homotopies in the first factor.* If equivariant maps satisfy
+$`f_1 = d \circ k + k \circ d + f_2` for an equivariant map {lean}`k` of degree $`-1`, and {lean}`g`
+commutes with the differentials, then
+$`f_1 \otimes g = d \circ (k \otimes g) + (k \otimes g) \circ d + f_2 \otimes g` for the
+differentials of the tensor products. This is
+{name}`TauCeti.BalancedTensorProduct.map_eq_leibnizDifferential_comp_map_add_map_comp_add` stated on
+the bundled bimodules, with their own differentials, so that applying it to concrete bimodules needs
+no instance search on their carriers. -/
 theorem map_eq_tensorObj_differential_comp_map_add_map_comp_add {f₁ f₂ k : M →ₗ[R] M'}
     {g : N →ₗ[R] N'} (hf₁ : ∀ (b : B) m, f₁ (op b • m) = op b • f₁ m)
     (hf₂ : ∀ (b : B) m, f₂ (op b • m) = op b • f₂ m)
@@ -266,7 +270,7 @@ theorem map_eq_tensorObj_differential_comp_map_add_map_comp_add {f₁ f₂ k : M
   exact map_eq_leibnizDifferential_comp_map_add_map_comp_add _ _ _ _ hg hf₁ hf₂ hk hk₁ hfk hgd
 
 /-- The ordinary balanced tensor product as a bifunctor on DG bimodules.
-The abbreviation keeps its object maps definitionally equal to `tensorObj`, so that
+The abbreviation keeps its object maps definitionally equal to {name}`tensorObj`, so that
 its morphisms act on the balanced carriers without transports. -/
 abbrev tensorFunctor :
     DGBimoduleCat.{uR, uA, uB, uM} hA hB ⥤

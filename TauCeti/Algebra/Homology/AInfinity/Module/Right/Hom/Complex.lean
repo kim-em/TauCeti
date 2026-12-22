@@ -8,66 +8,74 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The morphism complex of right A-infinity modules
 
-Let `M` and `N` be right `A∞` modules over an `A∞` algebra `A`, with module bar differentials
-`b_M` and `b_N` on the cofree bar comodules `sM ⊗ Tᶜ(sA)` and `sN ⊗ Tᶜ(sA)`.  A cochain of
-degree `p` from `M` to `N` is a morphism of these cofree comodules which is homogeneous of degree
-`p` for the total suspended gradings.  The differential of a cochain is its graded commutator with
-the module bar differentials,
+Let $`M` and $`N` be right $`A_\infty` modules over an $`A_\infty` algebra $`A`, with module bar
+differentials $`b_M` and $`b_N` on the cofree bar comodules $`sM \otimes T^c(sA)` and
+$`sN \otimes T^c(sA)`. A cochain of degree $`p` from $`M` to $`N` is a morphism of these cofree
+comodules which is homogeneous of degree $`p` for the total suspended gradings. The differential of
+a cochain is its graded commutator with the module bar differentials,
 
-`δF = b_N ∘ F - (-1)^p F ∘ b_M`.
+$`\delta F = b_N \circ F - (-1)^p F \circ b_M`.
 
 Both bar differentials are coderivations over the same algebra bar differential, so the commutator
-is again a comodule morphism (`TauCeti.Comodule.Hom.coderivationComm`); it has degree `p + 1`, and
-`δ² = 0` because `b_M² = 0` and `b_N² = 0`.  This file packages these cochains and their
-differential as a cochain complex of modules over the ground ring.  Composition of cochains adds
-degrees and satisfies the graded Leibniz rule, with the sign carried by the outer factor, so these
-complexes are the Hom complexes of a DG category of right `A∞` modules.
+is again a comodule morphism ({name}`TauCeti.Comodule.Hom.coderivationComm`); it has degree
+$`p + 1`, and $`\delta^2 = 0` because $`b_M^2 = 0` and $`b_N^2 = 0`. This file packages these
+cochains and their differential as a cochain complex of modules over the ground ring. Composition of
+cochains adds degrees and satisfies the graded Leibniz rule, with the sign carried by the outer
+factor, so these complexes are the Hom complexes of a DG category of right $`A_\infty` modules.
 
-The two existing notions of maps between modules sit inside this complex.  Morphisms of right
-`A∞` modules are exactly the closed cochains of degree zero, and a homotopy from `f` to `g` is
-exactly a cochain of degree `-1` whose differential is the difference of their bar maps.  As for
+The two existing notions of maps between modules sit inside this complex. Morphisms of right
+$`A_\infty` modules are exactly the closed cochains of degree zero, and a homotopy from $`f` to $`g`
+is exactly a cochain of degree $`-1` whose differential is the difference of their bar maps. As for
 module morphisms and homotopies, the differential of a cochain is detected by its Taylor map,
-`TauCeti.AInfinityRightModule.homCochains.taylor_homDifferential`.
+{forward}`TauCeti.AInfinityRightModule.homCochains.taylor_homDifferential`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.homCochains`: the homogeneous comodule morphisms of degree `p`
-  between the cofree bar comodules; by cofreeness these are the cofree lifts of Taylor maps of
-  degree `p` (`TauCeti.AInfinityRightModule.cofreeLift_mem_homCochains`,
-  `TauCeti.AInfinityRightModule.homCochains.eq_cofreeLift`).
-* `TauCeti.AInfinityRightModule.homDifferential`: the graded commutator with the module bar
+* {forward}`TauCeti.AInfinityRightModule.homCochains`: the homogeneous comodule morphisms of degree
+  $`p` between the cofree bar comodules; by cofreeness these are the cofree lifts of Taylor maps of
+  degree $`p` ({forward}`TauCeti.AInfinityRightModule.cofreeLift_mem_homCochains`,
+  {forward}`TauCeti.AInfinityRightModule.homCochains.eq_cofreeLift`).
+* {forward}`TauCeti.AInfinityRightModule.homDifferential`: the graded commutator with the module bar
   differentials.
-* `TauCeti.AInfinityRightModule.homComplex`: the morphism complex.
-* `TauCeti.AInfinityRightModule.homCochains.id`, `TauCeti.AInfinityRightModule.homCochains.comp`:
-  the identity cochain, and the bilinear composition of cochains, which adds degrees.
-* `TauCeti.AInfinityRightModuleHom.equivZeroCocycles`: module morphisms are the closed
+* {forward}`TauCeti.AInfinityRightModule.homComplex`: the morphism complex.
+* {forward}`TauCeti.AInfinityRightModule.homCochains.id`,
+  {forward}`TauCeti.AInfinityRightModule.homCochains.comp`: the identity cochain, and the bilinear
+  composition of cochains, which adds degrees.
+* {forward}`TauCeti.AInfinityRightModuleHom.equivZeroCocycles`: module morphisms are the closed
   degree-zero cochains.
-* `TauCeti.AInfinityRightModuleHom.Homotopy.equivCochains`: homotopies are the degree-`-1`
+* {forward}`TauCeti.AInfinityRightModuleHom.Homotopy.equivCochains`: homotopies are the degree-$`-1`
   cochains bounding the difference of two morphisms.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModule.homDifferential_homDifferential`: the differential squares to
-  zero.
-* `TauCeti.AInfinityRightModule.homCochains.taylor_homDifferential`: the Taylor map of the
+* {forward}`TauCeti.AInfinityRightModule.homDifferential_homDifferential`: the differential squares
+  to zero.
+* {forward}`TauCeti.AInfinityRightModule.homCochains.taylor_homDifferential`: the Taylor map of the
   differential of a cochain.
-* `TauCeti.AInfinityRightModule.homDifferential_comp`: the graded Leibniz rule for composition of
-  cochains.
+* {forward}`TauCeti.AInfinityRightModule.homDifferential_comp`: the graded Leibniz rule for
+  composition of cochains.
 
 ## Implementation notes
 
-`TauCeti.AInfinityRightModule.homComplex` is exposed so that its terms remain definitionally the
-cochain modules `homCochains MM NN p`: the statement of `homComplex_d` already needs this to
-type-check, and so do downstream constructions which feed `homCochains.comp` and
-`homCochains.id` to the Hom complexes.
+{forward}`TauCeti.AInfinityRightModule.homComplex` is exposed so that its terms remain
+definitionally the cochain modules
+{forward (full := TauCeti.AInfinityRightModule.homCochains)}`homCochains` of $`MM`, $`NN` and $`p`:
+the statement of {forward (full := TauCeti.AInfinityRightModule.homComplex_d)}`homComplex_d` already
+needs this to type-check, and so do downstream constructions which feed
+{forward (full := TauCeti.AInfinityRightModule.homCochains.comp)}`homCochains.comp` and
+{forward (full := TauCeti.AInfinityRightModule.homCochains.id)}`homCochains.id` to the Hom
+complexes.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -90,9 +98,9 @@ namespace AInfinityRightModule
 
 variable (MM : AInfinityRightModule AA M) (NN : AInfinityRightModule AA N)
 
-/-- The cochains of degree `p` from `MM` to `NN`: the linear maps between the cofree bar comodules
-`sM ⊗ Tᶜ(sA)` and `sN ⊗ Tᶜ(sA)` which commute with the coactions and raise the total suspended
-degree by `p`. -/
+/-- The cochains of degree {lean}`p` from {lean}`MM` to {lean}`NN`: the linear maps between the
+cofree bar comodules $`sM \otimes T^c(sA)` and $`sN \otimes T^c(sA)` which commute with the
+coactions and raise the total suspended degree by {lean}`p`. -/
 def homCochains (p : ℤ) :
     Submodule R ((M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A) where
   carrier := {F |
@@ -111,8 +119,8 @@ def homCochains (p : ℤ) :
 
 variable {MM NN}
 
-/-- Membership in the cochains of degree `p`: commuting with the coactions and having degree
-`p`. -/
+/-- Membership in the cochains of degree {lean}`p`: commuting with the coactions and having degree
+{lean}`p`. -/
 theorem mem_homCochains_iff {p : ℤ} {F : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A} :
     F ∈ homCochains MM NN p ↔
       TensorProduct.map F LinearMap.id ∘ₗ
@@ -122,7 +130,7 @@ theorem mem_homCochains_iff {p : ℤ} {F : (M ⊗[R] TensorWords R A) →ₗ[R] 
         (barGrading AA NN.grading).piece p :=
   Iff.rfl
 
-/-- A homogeneous comodule morphism of degree `p` is a cochain of degree `p`. -/
+/-- A homogeneous comodule morphism of degree {lean}`p` is a cochain of degree {lean}`p`. -/
 theorem toLinearMap_mem_homCochains {p : ℤ}
     (F : Comodule.Hom R (TensorWords R A) (M ⊗[R] TensorWords R A) (N ⊗[R] TensorWords R A))
     (hF : LinearMap.IsHomogeneous F.toLinearMap (barGrading AA MM.grading).piece
@@ -130,7 +138,7 @@ theorem toLinearMap_mem_homCochains {p : ℤ}
     F.toLinearMap ∈ homCochains MM NN p :=
   ⟨F.map_coact, hF⟩
 
-/-- The cofree lift of a Taylor map of degree `p` is a cochain of degree `p`. -/
+/-- The cofree lift of a Taylor map of degree {lean}`p` is a cochain of degree {lean}`p`. -/
 theorem cofreeLift_mem_homCochains {p : ℤ} {φ : (M ⊗[R] TensorWords R A) →ₗ[R] N}
     (hφ : LinearMap.IsHomogeneous φ (barGrading AA MM.grading).piece
       (NN.grading.shift 1).piece p) :
@@ -152,14 +160,14 @@ theorem toComoduleHom_toLinearMap (F : homCochains MM NN p) :
     (toComoduleHom F).toLinearMap = F :=
   (rfl)
 
-/-- A cochain of degree `p` raises the total suspended degree by `p`. -/
+/-- A cochain of degree {lean}`p` raises the total suspended degree by {lean}`p`. -/
 theorem isHomogeneous (F : homCochains MM NN p) :
     LinearMap.IsHomogeneous (F : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A)
       (barGrading AA MM.grading).piece (barGrading AA NN.grading).piece p :=
   F.property.2
 
-/-- The Taylor map of a cochain of degree `p`, obtained by applying the coalgebra counit, has
-degree `p` from the suspended bar grading to the suspended grading of the target. -/
+/-- The Taylor map of a cochain of degree {lean}`p`, obtained by applying the coalgebra counit, has
+degree {lean}`p` from the suspended bar grading to the suspended grading of the target. -/
 theorem isHomogeneous_taylor (F : homCochains MM NN p) :
     LinearMap.IsHomogeneous
       (Comodule.cofreeCounit R (TensorWords R A) N ∘ₗ
@@ -221,8 +229,8 @@ private theorem map_coact_gradedCommutator {p : ℤ}
   rw [← hK]
   exact K.map_coact
 
-/-- The graded commutator of a cochain of degree `p` with the module bar differentials,
-`b_N ∘ F - (-1)^p F ∘ b_M`, is a cochain of degree `p + 1`. -/
+/-- The graded commutator of a cochain of degree {lean}`p` with the module bar differentials,
+$`b_N \circ F - (-1)^p F \circ b_M`, is a cochain of degree $`p + 1`. -/
 theorem sub_negOnePow_smul_mem_homCochains {p : ℤ} {F : (M ⊗[R] TensorWords R A) →ₗ[R]
     N ⊗[R] TensorWords R A} (hF : F ∈ homCochains MM NN p) :
     NN.barDifferential ∘ₗ F - p.negOnePow • (F ∘ₗ MM.barDifferential) ∈
@@ -240,8 +248,8 @@ theorem sub_negOnePow_smul_mem_homCochains {p : ℤ} {F : (M ⊗[R] TensorWords 
   exact h₁.sub (h₂.smul _)
 
 variable (MM NN) in
-/-- The differential of the morphism complex: a cochain `F` of degree `p` is sent to its graded
-commutator `b_N ∘ F - (-1)^p F ∘ b_M` with the module bar differentials. -/
+/-- The differential of the morphism complex: a cochain $`F` of degree {lean}`p` is sent to its
+graded commutator $`b_N \circ F - (-1)^p F \circ b_M` with the module bar differentials. -/
 def homDifferential (p : ℤ) : homCochains MM NN p →ₗ[R] homCochains MM NN (p + 1) where
   toFun F := ⟨_, sub_negOnePow_smul_mem_homCochains F.property⟩
   map_add' F G := by
@@ -279,7 +287,8 @@ theorem homDifferential_comp_homDifferential (p : ℤ) :
   LinearMap.ext (homDifferential_homDifferential p)
 
 /-- The Taylor map of the differential of a cochain: the counit component of
-`b_N ∘ F - (-1)^p F ∘ b_M` is `taylor_N ∘ F - (-1)^p taylor(F) ∘ b_M`. -/
+$`b_N \circ F - (-1)^p F \circ b_M` is
+$`\operatorname{taylor}_N \circ F - (-1)^p \operatorname{taylor}(F) \circ b_M`. -/
 theorem homCochains.taylor_homDifferential {p : ℤ} (F : homCochains MM NN p) :
     Comodule.cofreeCounit R (TensorWords R A) N ∘ₗ
           (homDifferential MM NN p F : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A) =
@@ -299,7 +308,7 @@ theorem homDifferential_zero_eq_zero_iff (F : homCochains MM NN 0) :
   rw [← Subtype.coe_inj, coe_homDifferential, ZeroMemClass.coe_zero, Int.negOnePow_zero,
     one_smul, sub_eq_zero]
 
-/-- For a cochain of degree `-1`, the differential is `b_N ∘ H + H ∘ b_M`. -/
+/-- For a cochain of degree $`-1`, the differential is $`b_N \circ H + H \circ b_M`. -/
 theorem coe_homDifferential_neg_one (H : homCochains MM NN (-1)) :
     (homDifferential MM NN (-1) H : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A) =
       NN.barDifferential ∘ₗ H + (H : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A) ∘ₗ
@@ -318,8 +327,8 @@ theorem id_mem_homCochains : LinearMap.id ∈ homCochains MM MM 0 :=
   toLinearMap_mem_homCochains (Comodule.Hom.id R (TensorWords R A) (M ⊗[R] TensorWords R A))
     (LinearMap.isHomogeneous_id _)
 
-/-- The composite of a cochain of degree `p` after a cochain of degree `q` is a cochain of degree
-`p + q`. -/
+/-- The composite of a cochain of degree {lean}`p` after a cochain of degree {lean}`q` is a cochain
+of degree $`p + q`. -/
 theorem comp_mem_homCochains {p q : ℤ}
     {G : (N ⊗[R] TensorWords R A) →ₗ[R] P ⊗[R] TensorWords R A} (hG : G ∈ homCochains NN PP p)
     {F : (M ⊗[R] TensorWords R A) →ₗ[R] N ⊗[R] TensorWords R A} (hF : F ∈ homCochains MM NN q) :
@@ -342,8 +351,9 @@ theorem coe_id :
     (id MM : (M ⊗[R] TensorWords R A) →ₗ[R] M ⊗[R] TensorWords R A) = LinearMap.id :=
   (rfl)
 
-/-- Composition of cochains, in Keller's order: a cochain `G` of degree `p` after a cochain `F` of
-degree `q` is the cochain `G ∘ F` of degree `n = p + q`.  It is bilinear in `G` and `F`. -/
+/-- Composition of cochains, in Keller's order: a cochain $`G` of degree {lean}`p` after a cochain
+$`F` of degree {lean}`q` is the cochain $`G \circ F` of degree $`n = p + q`. It is bilinear in $`G`
+and $`F`. -/
 def comp {p q n : ℤ} (h : p + q = n) :
     homCochains NN PP p →ₗ[R] homCochains MM NN q →ₗ[R] homCochains MM PP n :=
   LinearMap.mk₂ R (fun G F ↦ ⟨(G : (N ⊗[R] TensorWords R A) →ₗ[R] P ⊗[R] TensorWords R A) ∘ₗ
@@ -389,9 +399,9 @@ theorem homDifferential_id : homDifferential MM MM 0 (homCochains.id MM) = 0 := 
   simp only [coe_homDifferential, homCochains.coe_id, LinearMap.id_comp, LinearMap.comp_id,
     Int.negOnePow_zero, one_smul, sub_self, ZeroMemClass.coe_zero]
 
-/-- The graded Leibniz rule: for cochains `G` of degree `p` and `F` of degree `q`,
-`δ(G ∘ F) = δG ∘ F + (-1)^p G ∘ δF`.  The sign is carried by the outer factor, as in Keller's
-composition order. -/
+/-- The graded Leibniz rule: for cochains {lean}`G` of degree {lean}`p` and {lean}`F` of degree
+{lean}`q`, $`\delta(G \circ F) = \delta G \circ F + (-1)^p G \circ \delta F`. The sign is carried by
+the outer factor, as in Keller's composition order. -/
 theorem homDifferential_comp {p q n : ℤ} (h : p + q = n) (G : homCochains NN PP p)
     (F : homCochains MM NN q) :
     homDifferential MM PP n (homCochains.comp h G F) =
@@ -408,8 +418,8 @@ end Composition
 
 variable (MM NN)
 
-/-- The morphism complex between two right `A∞` modules.  Its degree-`p` term is the module of
-cochains of degree `p`, and its differential is the graded commutator with the module bar
+/-- The morphism complex between two right $`A_\infty` modules. Its degree-$`p` term is the module
+of cochains of degree $`p`, and its differential is the graded commutator with the module bar
 differentials. -/
 @[expose]
 def homComplex : CochainComplex (ModuleCat R) ℤ :=
@@ -417,24 +427,26 @@ def homComplex : CochainComplex (ModuleCat R) ℤ :=
     (fun p ↦ ModuleCat.ofHom (homDifferential MM NN p))
     (fun p ↦ ModuleCat.hom_ext (homDifferential_comp_homDifferential p))
 
-/-- The degree-`p` term of the morphism complex is the module of cochains of degree `p`. -/
+/-- The degree-{lean}`p` term of the morphism complex is the module of cochains of degree {lean}`p`.
+-/
 @[simp]
 theorem homComplex_X (p : ℤ) :
     (homComplex MM NN).X p = ModuleCat.of R (homCochains MM NN p) :=
   (rfl)
 
-/-- The differential of the morphism complex is induced by `homDifferential`. -/
+/-- The differential of the morphism complex is induced by {name}`homDifferential`. -/
 @[simp]
 theorem homComplex_d (p : ℤ) :
     (homComplex MM NN).d p (p + 1) = ModuleCat.ofHom (homDifferential MM NN p) := by
   apply CochainComplex.of_d
 
-/-- The degree-`p` term of the morphism complex is the module of cochains of degree `p`, as a
-linear equivalence. -/
+/-- The degree-{lean}`p` term of the morphism complex is the module of cochains of degree {lean}`p`,
+as a linear equivalence. -/
 def homComplexXEquiv (p : ℤ) : (homComplex MM NN).X p ≃ₗ[R] homCochains MM NN p :=
   (eqToIso (homComplex_X MM NN p)).toLinearEquiv
 
-/-- Under `homComplexXEquiv`, the differential of the morphism complex is `homDifferential`. -/
+/-- Under {name}`homComplexXEquiv`, the differential of the morphism complex is
+{name}`homDifferential`. -/
 theorem homComplexXEquiv_d (p : ℤ) (F : (homComplex MM NN).X p) :
     homComplexXEquiv MM NN (p + 1) (((homComplex MM NN).d p (p + 1)).hom F) =
       homDifferential MM NN p (homComplexXEquiv MM NN p F) := by
@@ -455,7 +467,7 @@ theorem barMap_mem_homCochains (f : AInfinityRightModuleHom MM NN) :
     f.barMap ∈ homCochains MM NN 0 :=
   toLinearMap_mem_homCochains f.barHom f.isHomogeneous_barMap
 
-/-- Morphisms of right `A∞` modules are exactly the closed cochains of degree zero in the
+/-- Morphisms of right $`A_\infty` modules are exactly the closed cochains of degree zero in the
 morphism complex. -/
 def equivZeroCocycles :
     AInfinityRightModuleHom MM NN ≃ LinearMap.ker (homDifferential MM NN 0) where
@@ -486,12 +498,12 @@ namespace Homotopy
 
 variable {f g : AInfinityRightModuleHom MM NN}
 
-/-- The bar homotopy of a module homotopy is a cochain of degree `-1`. -/
+/-- The bar homotopy of a module homotopy is a cochain of degree $`-1`. -/
 theorem barMap_mem_homCochains (h : Homotopy f g) : h.barMap ∈ homCochains MM NN (-1) :=
   toLinearMap_mem_homCochains h.barHomotopy h.isHomogeneous_barHomotopy
 
-/-- Homotopies from `f` to `g` are exactly the cochains of degree `-1` whose differential is the
-difference of the bar maps of `f` and `g`. -/
+/-- Homotopies from {lean}`f` to {lean}`g` are exactly the cochains of degree $`-1` whose
+differential is the difference of the bar maps of {lean}`f` and {lean}`g`. -/
 def equivCochains :
     Homotopy f g ≃ {H : homCochains MM NN (-1) //
       (homDifferential MM NN (-1) H :

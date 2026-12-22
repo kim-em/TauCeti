@@ -12,64 +12,72 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Complex
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
 public import TauCeti.CategoryTheory.DG.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free rank-one right module, the differential graded Yoneda lemma and embedding
 
-A differential graded algebra `A` is a differential graded right module over itself — this is
-`TauCeti.IsDGAlgebra.isDGRightModule`, the **free rank-one** right module, the module represented
-by the unique object of the one-object differential graded category attached to `A`.
+A differential graded algebra $`A` is a differential graded right module over itself — this is
+{name}`TauCeti.IsDGAlgebra.isDGRightModule`, the *free rank-one* right module, the module
+represented by the unique object of the one-object differential graded category attached to $`A`.
 
-The Yoneda lemma identifies the cochains out of it with the module itself.  A right-module map
-`A ⟶ M` is determined by the image of `1`; an element `x` of degree `p` produces the map
-`a ↦ x * a`; and the two constructions are mutually inverse and linear over the ground ring.
-Evaluation at `1` moreover commutes with the differentials on the nose, because `d 1 = 0` kills
-the second term of the graded commutator `d_M ∘ f - (-1)^p f ∘ d_A`.  So the Hom complex out of
-the free rank-one module *is* the underlying cochain complex of `M`, and in particular a morphism
-of differential graded right modules `A ⟶ M` is the same thing as a degree-zero cycle of `M`.
+The Yoneda lemma identifies the cochains out of it with the module itself. A right-module map
+$`A \longrightarrow M` is determined by the image of $`1`; an element $`x` of degree $`p` produces
+the map $`a \mapsto x \cdot a`; and the two constructions are mutually inverse and linear over the
+ground ring. Evaluation at $`1` moreover commutes with the differentials on the nose, because
+$`d(1) = 0` kills the second term of the graded commutator $`d_M \circ f - (-1)^p f \circ d_A`. So
+the Hom complex out of the free rank-one module _is_ the underlying cochain complex of $`M`, and in
+particular a morphism of differential graded right modules $`A \longrightarrow M` is the same thing
+as a degree-zero cycle of $`M`.
 
-Taking `M = A`, the inverse of evaluation at `1` sends `a` to left multiplication by `a`, and
-these maps assemble into the **differential graded Yoneda embedding** of the one-object
-differential graded category `TauCeti.DGSingleObj h` into the differential graded category of
-right modules: its unique object goes to the free rank-one module, and a morphism `a` goes to
-the right-module cochain `x ↦ a * x`.  Left multiplication commutes with the differentials by
+Taking $`M = A`, the inverse of evaluation at $`1` sends $`a` to left multiplication by $`a`, and
+these maps assemble into the *differential graded Yoneda embedding* of the one-object differential
+graded category {name}`TauCeti.DGSingleObj` built from $`h` into the differential graded category of
+right modules: its unique object goes to the free rank-one module, and a morphism $`a` goes to the
+right-module cochain $`x \mapsto a \cdot x`. Left multiplication commutes with the differentials by
 the Leibniz rule, and it preserves composition because both categories put the same Koszul sign
-`(-1) ^ (p * q)` between Mathlib's enriched factor order and Keller's composition order.  The
+$`(-1)^{p \cdot q}` between Mathlib's enriched factor order and Keller's composition order. The
 embedding is an isomorphism on every Hom complex, so in particular it is quasi-fully faithful.
 
 ## Main definitions
 
-* `TauCeti.dgYonedaCochainEquiv`: evaluation at `1`, as a linear equivalence between the
-  degree-`p` right-module cochains out of the free rank-one module and the degree-`p` part of
-  `M`.
-* `TauCeti.dgYonedaHomEquiv`: morphisms of differential graded right modules out of the free
-  rank-one module are the degree-zero cycles of `M`.
-* `TauCeti.dgYonedaIso`: the degreewise identification as an isomorphism of cochain complexes.
-* `TauCeti.dgYonedaEmbedding`: the differential graded Yoneda embedding of the one-object
-  differential graded category of `A` into differential graded right modules.
-* `TauCeti.dgYonedaEmbeddingHomEquiv`: its action on morphisms of a fixed degree, a linear
+* {forward}`TauCeti.dgYonedaCochainEquiv`: evaluation at $`1`, as a linear equivalence between the
+  degree-$`p` right-module cochains out of the free rank-one module and the degree-$`p` part of
+  $`M`.
+* {forward}`TauCeti.dgYonedaHomEquiv`: morphisms of differential graded right modules out of the
+  free rank-one module are the degree-zero cycles of $`M`.
+* {forward}`TauCeti.dgYonedaIso`: the degreewise identification as an isomorphism of cochain
+  complexes.
+* {forward}`TauCeti.dgYonedaEmbedding`: the differential graded Yoneda embedding of the one-object
+  differential graded category of $`A` into differential graded right modules.
+* {forward}`TauCeti.dgYonedaEmbeddingHomEquiv`: its action on morphisms of a fixed degree, a linear
   equivalence.
 
 ## Main results
 
-* `TauCeti.dgYonedaEmbeddingHomEquiv_apply`: a morphism `a` acts on the free rank-one module by
-  left multiplication.
-* `TauCeti.isIso_map_dgYonedaEmbedding`: the Yoneda embedding is an isomorphism on Hom complexes.
-* `TauCeti.isQuasiFullyFaithful_dgYonedaEmbedding`: the Yoneda embedding is quasi-fully faithful.
+* {forward}`TauCeti.dgYonedaEmbeddingHomEquiv_apply`: a morphism $`a` acts on the free rank-one
+  module by left multiplication.
+* {forward}`TauCeti.isIso_map_dgYonedaEmbedding`: the Yoneda embedding is an isomorphism on Hom
+  complexes.
+* {forward}`TauCeti.isQuasiFullyFaithful_dgYonedaEmbedding`: the Yoneda embedding is quasi-fully
+  faithful.
 
 ## Implementation notes
 
-The Hom complex out of the free rank-one module has its terms in the universe of
-`A →ₗ[Aᵐᵒᵖ] M`, while the underlying complex of `M` has its terms in the universe of `M`; an
-isomorphism between them therefore needs the universe of `A` to be at most that of `M`.  This is
-what `M : Type (max uA uM)` expresses in `TauCeti.dgYonedaIso`, and it is the widest hypothesis
-under which the two complexes are objects of a single category without inserting `ULift`.  The
-degreewise statements carry no universe constraint at all.
+The Hom complex out of the free rank-one module has its terms in the universe of the
+$`A^{\mathrm{op}}`-linear maps $`A \to M`, while the underlying complex of $`M` has its terms in
+the universe of $`M`; an isomorphism between them therefore needs the universe of $`A` to be at
+most that of $`M`. This is what
+$`M : \operatorname{Type}(\max(uA, uM))` expresses in {forward}`TauCeti.dgYonedaIso`, and it is the
+widest hypothesis under which the two complexes are objects of a single category without inserting
+{name}`ULift`. The degreewise statements carry no universe constraint at all.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 4.1.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 4.1.
 -/
 
 public section
@@ -90,9 +98,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   [DirectSum.Decomposition ℳ] {dM : M →ₗ[R] M}
 
-/-- **The differential graded Yoneda lemma**, degreewise: evaluation at `1` identifies the
-right-module cochains of degree `p` out of the free rank-one module with the degree-`p` part of
-`M`.  The inverse sends `x` to right multiplication `a ↦ x * a`. -/
+/-- *The differential graded Yoneda lemma*, degreewise: evaluation at $`1` identifies the
+right-module cochains of degree {lean}`p` out of the free rank-one module with the degree-{lean}`p`
+part of {lean}`M`. The inverse sends $`x` to right multiplication $`a \mapsto x \cdot a`. -/
 def dgYonedaCochainEquiv (p : ℤ) :
     dgRightModuleCochains (R := R) (A := A) (ℳ := 𝒜) (ℳN := ℳ) p ≃ₗ[R] ℳ p where
   toFun f := ⟨f.val 1, by
@@ -128,8 +136,8 @@ theorem dgYonedaCochainEquiv_symm_apply (p : ℤ) (x : ℳ p) (a : A) :
     ((dgYonedaCochainEquiv (𝒜 := 𝒜) (ℳ := ℳ) p).symm x).val a = op a • (x : M) :=
   (rfl)
 
-/-- **The differential graded Yoneda lemma** in degree zero: a morphism of differential graded
-right modules out of the free rank-one module is the same thing as a degree-zero cycle of `M`. -/
+/-- *The differential graded Yoneda lemma* in degree zero: a morphism of differential graded right
+modules out of the free rank-one module is the same thing as a degree-zero cycle of {lean}`M`. -/
 def dgYonedaHomEquiv (hM : IsDGRightModule h ℳ dM) :
     DGRightModuleHom h.isDGRightModule hM ≃ₗ[R] hM.cyclesDeg 0 where
   toFun f :=
@@ -184,8 +192,8 @@ variable {R : Type uR} {A : Type uA} {M : Type (max uA uM)}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   [DirectSum.Decomposition ℳ] {dM : M →ₗ[R] M}
 
-/-- **The differential graded Yoneda lemma**: the Hom complex out of the free rank-one right
-module is the underlying cochain complex of `M`. -/
+/-- *The differential graded Yoneda lemma*: the Hom complex out of the free rank-one right
+module is the underlying cochain complex of {lean}`M`. -/
 def dgYonedaIso (hM : IsDGRightModule h ℳ dM) :
     dgRightModuleHomComplex h.isDGRightModule hM ≅
       gradedCochainComplex ℳ dM hM.isHomogeneous (fun _ x ↦ hM.sq_zero x) :=
@@ -234,10 +242,11 @@ section Embedding
 variable {R : Type u} {A : Type u} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} (h : IsDGAlgebra 𝒜 d)
 
-/-- The action of the differential graded Yoneda embedding on morphisms of degree `n`: a
-morphism of the one-object category, an element `a` of degree `n` of the algebra, goes to the
-degree-`n` endomorphism `x ↦ a * x` of the free rank-one right module.  It is the inverse of the
-degreewise Yoneda lemma `TauCeti.dgYonedaCochainEquiv` for the free rank-one module. -/
+/-- The action of the differential graded Yoneda embedding on morphisms of degree {lean}`n`: a
+morphism of the one-object category, an element $`a` of degree {lean}`n` of the algebra, goes to the
+degree-{lean}`n` endomorphism $`x \mapsto a \cdot x` of the free rank-one right module. It is the
+inverse of the degreewise Yoneda lemma {name}`TauCeti.dgYonedaCochainEquiv` for the free rank-one
+module. -/
 noncomputable def dgYonedaEmbeddingHomEquiv (X Y : DGSingleObj h) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R]
       DGHom R n (DGRightModuleCat.of h.isDGRightModule) (DGRightModuleCat.of h.isDGRightModule) :=
@@ -247,8 +256,8 @@ noncomputable def dgYonedaEmbeddingHomEquiv (X Y : DGSingleObj h) (n : ℤ) :
 
 variable {h}
 
-/-- The Yoneda embedding sends a morphism `a` of the one-object category to left multiplication
-by `a`. -/
+/-- The Yoneda embedding sends a morphism $`a` of the one-object category to left multiplication
+by $`a`. -/
 -- Not tagged `simp`: its key would contain the projections of the reducible bundling
 -- `DGRightModuleCat.of`, which `simp` reduces in the goal, so the lemma could never fire.
 theorem dgYonedaEmbeddingHomEquiv_apply {X Y : DGSingleObj h} {n : ℤ} (f : DGHom R n X Y)
@@ -259,10 +268,10 @@ theorem dgYonedaEmbeddingHomEquiv_apply {X Y : DGSingleObj h} {n : ℤ} (f : DGH
 
 variable (h)
 
-/-- **The differential graded Yoneda embedding** of a differential graded algebra: the DG functor
-from the one-object differential graded category of `A` to differential graded right modules over
-`A` which sends the unique object to the free rank-one module and a morphism `a` to left
-multiplication by `a`. -/
+/-- *The differential graded Yoneda embedding* of a differential graded algebra: the DG functor from
+the one-object differential graded category of {lean}`A` to differential graded right modules over
+{lean}`A` which sends the unique object to the free rank-one module and a morphism $`a` to left
+multiplication by $`a`. -/
 -- The body is exposed so that the objects `(dgYonedaEmbedding h).obj X` are definitionally the
 -- free rank-one module, which the statement of `dgMap_dgYonedaEmbedding` needs to typecheck.
 @[expose]
@@ -307,14 +316,14 @@ theorem dgYonedaEmbedding_obj (X : DGSingleObj h) :
   (rfl)
 
 variable {h} in
-/-- The Yoneda embedding acts on morphisms of degree `n` by `TauCeti.dgYonedaEmbeddingHomEquiv`,
-that is, by left multiplication. -/
+/-- The Yoneda embedding acts on morphisms of degree {lean}`n` by
+{name}`TauCeti.dgYonedaEmbeddingHomEquiv`, that is, by left multiplication. -/
 @[simp]
 theorem dgMap_dgYonedaEmbedding {X Y : DGSingleObj h} {n : ℤ} (f : DGHom R n X Y) :
     (dgYonedaEmbedding h).dgMap n f = dgYonedaEmbeddingHomEquiv h X Y n f :=
   EnrichedFunctor.dgMap_ofDGMap _ _ _ _ _ n f
 
-/-- **The differential graded Yoneda embedding is fully faithful**: its map on each Hom complex is
+/-- *The differential graded Yoneda embedding is fully faithful*: its map on each Hom complex is
 an isomorphism of cochain complexes. -/
 theorem isIso_map_dgYonedaEmbedding (X Y : DGSingleObj h) :
     IsIso ((dgYonedaEmbedding h).map X Y) :=

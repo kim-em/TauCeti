@@ -9,28 +9,34 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 public import TauCeti.RingTheory.GradedAlgebra.Trivial
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.CategoryTheory.Equivalence.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary modules as DG modules concentrated in degree zero
 
-For an ordinary `R`-algebra `A`, viewed as a DG algebra with trivial grading and zero
-differential, ordinary right `A`-modules are exactly the DG right modules concentrated in
-degree zero. The functor `DGRightModuleCat.degreeZero` is fully faithful, and
-`DGRightModuleCat.degreeZeroEquivalence` identifies its source with that full subcategory.
-Concentration forces the differential to vanish, so no extra differential data survive in
-this comparison.
+For an ordinary $`R`-algebra $`A`, viewed as a DG algebra with trivial grading and zero
+differential, ordinary right $`A`-modules are exactly the DG right modules concentrated in degree
+zero. The functor
+{forward (full := TauCeti.DGRightModuleCat.degreeZero)}`DGRightModuleCat.degreeZero` is fully
+faithful, and
+{forward (full := TauCeti.DGRightModuleCat.degreeZeroEquivalence)}`DGRightModuleCat.degreeZeroEquivalence`
+identifies its source with that full subcategory. Concentration forces the differential to vanish,
+so no extra differential data survive in this comparison.
 
-Ordinary left `A`-modules give right modules over `Aᵐᵒᵖ` by restriction along
-`(RingEquiv.opOp A).symm`. The equivalence `DGRightModuleCat.leftDegreeZeroEquivalence`
-makes this handedness bridge explicit; the right action of `op a` is the original left
-action of `a`. There is no Koszul correction in degree zero.
+Ordinary left $`A`-modules give right modules over $`A^{mop}` by restriction along
+{name}`RingEquiv.symm` of {name}`RingEquiv.opOp` for $`A`. The equivalence
+{forward (full := TauCeti.DGRightModuleCat.leftDegreeZeroEquivalence)}`DGRightModuleCat.leftDegreeZeroEquivalence`
+makes this handedness bridge explicit; the right action of $`\operatorname{op} a` is the original
+left action of $`a`. There is no Koszul correction in degree zero.
 
 The constructions use Mathlib's scalar restriction and its equivalence for a ring
 isomorphism, and Tau Ceti's existing trivial grading and concentration API.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1--2, for right DG modules and ordinary
+* B. Keller, _Deriving DG categories_, Sections 1--2, for right DG modules and ordinary
   algebras as DG algebras concentrated in degree zero.
 -/
 
@@ -407,8 +413,8 @@ theorem leftDegreeZeroEquivalence_counitIso_inv_app_apply
       ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv_counitIso_inv_app_apply _ _ _).trans
         (degreeZeroIso_inv_apply M.obj M.property x)))
 
-/-- In the left-to-right comparison, right multiplication by `op a` is the original left
-action of `a`. -/
+/-- In the left-to-right comparison, right multiplication by {lean}`op a` is the original left
+action of {lean}`a`. -/
 @[simp]
 theorem leftDegreeZero_obj_op_smul (M : ModuleCat.{uM} A) (a : A)
     (x : ((leftDegreeZero R A).obj M).obj) :

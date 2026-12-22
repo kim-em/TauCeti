@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Triangle
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Triangulated
 public import TauCeti.CategoryTheory.Triangulated.Signs
 
+set_option doc.verso true
+
 /-!
 # Distinguished mapping-cone triangles of curved DG right modules
 
@@ -27,10 +29,11 @@ the curvature is unrestricted.
 
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Periodic.Triangulated`: the concrete
-  triangle comparison follows the periodic cone construction, with the same negative projection.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Module.Right.Suspension`: the
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Periodic.Triangulated`: the
+  concrete triangle comparison follows the periodic cone construction, with the same negative
+  projection.
+* The Tau Ceti contributors, {module}`TauCeti.Algebra.Homology.Curved.Module.Right.Suspension`: the
   canonical stable-suspension comparison supplies the connecting-map sign.
 -/
 
@@ -121,8 +124,8 @@ theorem coneTriangle_distinguished {M N : CurvedDGRightModuleCat.{u, u, u} h}
   rw [coneTriangle_rotate]
   exact (Triangle.mk _ _ _).isoNegThird
 
-/-- A closed morphism belongs to `P.trW` in the curved homotopy category if and only if its
-mapping cone satisfies `P`. -/
+/-- A closed morphism belongs to {lean}`P.trW` in the curved homotopy category if and only if its
+mapping cone satisfies {lean}`P`. -/
 theorem trW_dgClosedToHomotopy_map_iff
     (P : ObjectProperty (DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h)))
     [P.IsClosedUnderIsomorphisms]
@@ -132,9 +135,9 @@ theorem trW_dgClosedToHomotopy_map_iff
     P.trW ((dgClosedToHomotopy R).map f) ↔ P (DGHomotopyCategory.of R (cone f)) :=
   P.trW_iff_of_distinguished _ (coneTriangle_distinguished f)
 
-/-- If `P` is a triangulated subcategory of the curved homotopy category, then the mapping cone
-of a composition of closed morphisms belongs to `P` whenever the mapping cones of both factors
-belong to `P`. -/
+/-- If {lean}`P` is a triangulated subcategory of the curved homotopy category, then the mapping
+cone of a composition of closed morphisms belongs to {lean}`P` whenever the mapping cones of both
+factors belong to {lean}`P`. -/
 theorem cone_comp_mem_of_isTriangulated
     (P : ObjectProperty (DGHomotopyCategory R (CurvedDGRightModuleCat.{u, u, u} h)))
     [P.IsClosedUnderIsomorphisms] [P.IsTriangulated]

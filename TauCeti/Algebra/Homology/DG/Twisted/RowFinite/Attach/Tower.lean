@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of cell attachments
 
-An **augmented row-finite twisted module** (`TauCeti.RowFiniteAugmentedModule`) over a
-differential graded algebra `A`, with target a graded module `M` with differential `dM`, is a
+An *augmented row-finite twisted module* ({forward}`TauCeti.RowFiniteAugmentedModule`) over a
+differential graded algebra $`A`, with target a graded module $`M` with differential $`dM`, is a
 row-finite twisting cocycle on a graded set of generators together with images of the generators
-in `M`, of the degrees of the generators, given by a chain map. Attaching free generators along
-cycles (`TauCeti.RowFiniteTwistingCocycle.attach`), with images bounding the images of their
-attaching cycles, gives a new augmented module (`TauCeti.RowFiniteAugmentedModule.attach`).
+in $`M`, of the degrees of the generators, given by a chain map. Attaching free generators along
+cycles ({name}`TauCeti.RowFiniteTwistingCocycle.attach`), with images bounding the images of their
+attaching cycles, gives a new augmented module ({forward}`TauCeti.RowFiniteAugmentedModule.attach`).
 
-Iterating from the module with no generators, one attachment at each stage `k` chosen by a rule
-`step` that may depend on the stage built so far, gives a **tower of cell attachments**
-(`TauCeti.RowFiniteAugmentedModule.tower`). Its union is a single augmented row-finite twisted
-module on all the attached generators `Σ k, Q k (tower step k)`:
+Iterating from the module with no generators, one attachment at each stage $`k` chosen by a rule
+$`\operatorname{step}` that may depend on the stage built so far, gives a *tower of cell
+attachments* ({forward}`TauCeti.RowFiniteAugmentedModule.tower`). Its union is a single augmented
+row-finite twisted module on all the attached generators
+$`\Sigma_{k}\, Q(k, \operatorname{tower}(\operatorname{step}, k))`:
 
-* the twisting cocycle `TauCeti.RowFiniteAugmentedModule.towerCocycle`, in which a generator
-  attached at stage `k` has row its attaching cycle, so it only involves generators attached
-  before stage `k`, and the row relation is well-founded: the union is semi-free;
-* the augmentation `TauCeti.RowFiniteAugmentedModule.towerAugmentation`, a degree-preserving chain
-  map.
+* the twisting cocycle {forward}`TauCeti.RowFiniteAugmentedModule.towerCocycle`, in which a
+  generator attached at stage $`k` has row its attaching cycle, so it only involves generators
+  attached before stage $`k`, and the row relation is well-founded: the union is semi-free;
+* the augmentation {forward}`TauCeti.RowFiniteAugmentedModule.towerAugmentation`, a
+  degree-preserving chain map.
 
-Each stage embeds in the union (`TauCeti.RowFiniteAugmentedModule.towerOf`), onto the generators
-attached before it, compatibly with the differentials and the augmentations. So every vector of
-the union involving only generators attached before stage `k` comes from stage `k`.
+Each stage embeds in the union ({forward}`TauCeti.RowFiniteAugmentedModule.towerOf`), onto the
+generators attached before it, compatibly with the differentials and the augmentations. So every
+vector of the union involving only generators attached before stage $`k` comes from stage $`k`.
 
-This is the shape of the semi-free resolution of `TauCeti.semifreeResolution`, which attaches all
-the relative cycles of each stage.
+This is the shape of the semi-free resolution of
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Resolution")}`TauCeti.semifreeResolution`,
+which attaches all the relative cycles of each stage.
 
 ## References
 
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational Homotopy Theory*, Graduate Texts in Mathematics
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational Homotopy Theory_, Graduate Texts in Mathematics
   205, Springer, 2001, Section 6 (semifree modules).
 -/
 
@@ -55,8 +60,8 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {ℳ : ℤ → Submodule R M} {dM : M →ₗ[R] M}
 
 variable (𝒜 d ℳ dM) in
-/-- An **augmented row-finite twisted module**: a row-finite twisting cocycle on a graded set of
-generators, with a degree-preserving chain map to `M`, given on the generators. -/
+/-- An *augmented row-finite twisted module*: a row-finite twisting cocycle on a graded set of
+generators, with a degree-preserving chain map to {lean}`M`, given on the generators. -/
 structure RowFiniteAugmentedModule where
   /-- The generators. -/
   P : Type u
@@ -73,9 +78,11 @@ structure RowFiniteAugmentedModule where
 
 namespace RowFiniteAugmentedModule
 
-/-- The data attaching new generators `Q`, of indices `indQ`, to an augmented module: their
-attaching cycles `a`, of the degrees of differentials of the new generators, and their images
-`c`, of the degrees of the new generators, bounding the images of the attaching cycles. -/
+/-- The data attaching new generators {lean}`Q`, of indices {lean}`indQ`, to an augmented module:
+their attaching cycles {forward (full := TauCeti.RowFiniteAugmentedModule.Attachment.a)}`a`, of the
+degrees of differentials of the new generators, and their images
+{forward (full := TauCeti.RowFiniteAugmentedModule.Attachment.c)}`c`, of the degrees of the new
+generators, bounding the images of the attaching cycles. -/
 structure Attachment (S : RowFiniteAugmentedModule.{uR, uA, uM, u} 𝒜 d ℳ dM) {Q : Type u}
     (indQ : Q → ℤ) where
   /-- The attaching cycles. -/
@@ -101,7 +108,7 @@ variable (𝒜 d ℳ dM) in
   g_mem := nofun
   g_m := nofun
 
-/-- **Attaching generators to an augmented module**: the rows of the new generators are their
+/-- *Attaching generators to an augmented module*: the rows of the new generators are their
 attaching cycles, and their images are the given ones. -/
 @[expose] noncomputable def attach (S : RowFiniteAugmentedModule.{uR, uA, uM, u} 𝒜 d ℳ dM)
     {Q : Type u} {indQ : Q → ℤ} (T : S.Attachment indQ) :
@@ -153,8 +160,8 @@ end attach
 variable {Q : ℕ → RowFiniteAugmentedModule.{uR, uA, uM, u} 𝒜 d ℳ dM → Type u}
   {indQ : ∀ k S, Q k S → ℤ} (step : ∀ k S, Attachment S (indQ k S))
 
-/-- **The tower of cell attachments** chosen by `step`: stage `k + 1` attaches to stage `k` the
-generators `step k (tower step k)`. -/
+/-- *The tower of cell attachments* chosen by {lean}`step`: stage $`k + 1` attaches to stage $`k`
+the generators $`\operatorname{step}(k, \operatorname{tower}(\operatorname{step}, k))`. -/
 @[expose] noncomputable def tower : ℕ → RowFiniteAugmentedModule.{uR, uA, uM, u} 𝒜 d ℳ dM
   | 0 => empty 𝒜 d ℳ dM
   | k + 1 => (tower k).attach (step k (tower k))
@@ -163,7 +170,8 @@ generators `step k (tower step k)`. -/
 theorem tower_zero : tower step 0 = empty 𝒜 d ℳ dM :=
   (rfl)
 
-/-- Stage `k + 1` of the tower attaches the generators chosen by `step` to stage `k`. -/
+/-- Stage $`k + 1` of the tower attaches the generators chosen by {lean}`step` to stage {lean}`k`.
+-/
 theorem tower_succ (k : ℕ) : tower step (k + 1) = (tower step k).attach (step k (tower step k)) :=
   (rfl)
 
@@ -180,19 +188,19 @@ def towerOf : (k : ℕ) → (tower step k).P → Σ j, Q j (tower step j)
   | 0 => PEmpty.elim
   | k + 1 => Sum.elim (towerOf k) fun q ↦ ⟨k, q⟩
 
-/-- The old generators of stage `k + 1` are embedded as in stage `k`. -/
+/-- The old generators of stage $`k + 1` are embedded as in stage {lean}`k`. -/
 @[simp]
 theorem towerOf_succ_inl (k : ℕ) (x : (tower step k).P) :
     towerOf step (k + 1) (.inl x) = towerOf step k x :=
   (rfl)
 
-/-- The new generators of stage `k + 1` are the generators attached at stage `k`. -/
+/-- The new generators of stage $`k + 1` are the generators attached at stage {lean}`k`. -/
 @[simp]
 theorem towerOf_succ_inr (k : ℕ) (q : Q k (tower step k)) :
     towerOf step (k + 1) (.inr q) = ⟨k, q⟩ :=
   (rfl)
 
-/-- The generators of stage `k` were attached at stages before `k`. -/
+/-- The generators of stage {lean}`k` were attached at stages before {lean}`k`. -/
 theorem fst_towerOf_lt : ∀ (k : ℕ) (x : (tower step k).P), (towerOf step k x).1 < k
   | 0, x => x.elim
   | k + 1, .inl x => (fst_towerOf_lt k x).trans (Nat.lt_succ_self k)
@@ -208,7 +216,7 @@ theorem towerOf_injective : ∀ k : ℕ, Function.Injective (towerOf step k)
     · cases hxy
       rfl
 
-/-- The generators of stage `k` are the generators attached before stage `k`. -/
+/-- The generators of stage {lean}`k` are the generators attached before stage {lean}`k`. -/
 theorem range_towerOf : ∀ k : ℕ, Set.range (towerOf step k) = {y | y.1 < k}
   | 0 => by
     refine Set.Subset.antisymm ?_ fun y hy ↦ absurd hy (Nat.not_lt_zero _)
@@ -238,7 +246,7 @@ where it is attached. -/
 noncomputable def towerAugmentation (x : Σ k, Q k (tower step k)) : M :=
   (step x.1 _).c x.2
 
-/-- A generator attached at stage `k` is sent to its image chosen at stage `k`. -/
+/-- A generator attached at stage {lean}`k` is sent to its image chosen at stage {lean}`k`. -/
 @[simp]
 theorem towerAugmentation_mk (k : ℕ) (q : Q k (tower step k)) :
     towerAugmentation step ⟨k, q⟩ = (step k _).c q :=
@@ -258,7 +266,7 @@ theorem linearCombination_towerAugmentation_mapDomain (k : ℕ) (f : (tower step
   simp only [towerAugmentation_towerOf]
 
 /-- The rows of the union of the tower, before the twisting equation is proved: a generator
-attached at stage `k` has row its attaching cycle, relabelled into the union. -/
+attached at stage $`k` has row its attaching cycle, relabelled into the union. -/
 private noncomputable def towerRow (x : Σ k, Q k (tower step k)) :
     (Σ k, Q k (tower step k)) →₀ A :=
   mapDomain (towerOf step x.1) ((step x.1 _).a x.2)
@@ -299,7 +307,7 @@ private theorem towerRow_mem_graded (x y : Σ k, Q k (tower step k)) :
   convert h using 2
   ring
 
-/-- **The twisting cocycle of the union of the tower**: a generator attached at stage `k` has row
+/-- *The twisting cocycle of the union of the tower*: a generator attached at stage $`k` has row
 its attaching cycle, relabelled into the union. -/
 noncomputable def towerCocycle :
     RowFiniteTwistingCocycle 𝒜 d (Σ k, Q k (tower step k)) fun x ↦ indQ x.1 _ x.2 where
@@ -311,7 +319,7 @@ noncomputable def towerCocycle :
     rw [towerRow, rowFiniteTwistedDifferential_towerRow_mapDomain, (step x.1 _).hca x.2,
       mapDomain_zero]
 
-/-- The row of a generator attached at stage `k` is its attaching cycle, relabelled. -/
+/-- The row of a generator attached at stage $`k` is its attaching cycle, relabelled. -/
 @[simp]
 theorem towerCocycle_m (x : Σ k, Q k (tower step k)) :
     (towerCocycle step).m x = mapDomain (towerOf step x.1) ((step x.1 _).a x.2) :=
@@ -334,8 +342,8 @@ theorem mapDomain_towerOf_mem_supported (k : ℕ) (f : (tower step k).P →₀ A
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 (mapDomain_support hy)
   exact fst_towerOf_lt step k x
 
-/-- The vectors of the union involving only generators attached before stage `k` come from
-stage `k`. -/
+/-- The vectors of the union involving only generators attached before stage {lean}`k` come from
+stage {lean}`k`. -/
 theorem exists_mapDomain_towerOf_eq {k : ℕ} {f : (Σ j, Q j (tower step j)) →₀ A}
     (hf : f ∈ supported A A {y | y.1 < k}) :
     ∃ f' : (tower step k).P →₀ A, mapDomain (towerOf step k) f' = f := by
@@ -351,12 +359,13 @@ theorem rowFiniteTwistedDifferential_towerCocycle_mapDomain_eq_zero_iff (k : ℕ
   rw [rowFiniteTwistedDifferential_towerCocycle_mapDomain]
   exact (mapDomain_injective (towerOf_injective step k)).eq_iff' mapDomain_zero
 
-/-- The row of a generator attached at stage `k` only involves generators attached before. -/
+/-- The row of a generator attached at stage $`k` only involves generators attached before. -/
 theorem towerCocycle_m_mem_supported (x : Σ k, Q k (tower step k)) :
     (towerCocycle step).m x ∈ supported A A {y | y.1 < x.1} :=
   mapDomain_towerOf_mem_supported step x.1 _
 
-/-- **The union of the tower is semi-free**: the relation `y ∈ (m x).support` is well-founded. -/
+/-- *The union of the tower is semi-free*: the relation
+{lean}`fun y x ↦ y ∈ ((towerCocycle step).m x).support` is well-founded. -/
 theorem wellFounded_mem_support_towerCocycle :
     WellFounded fun y x ↦ y ∈ ((towerCocycle step).m x).support :=
   Subrelation.wf (r := InvImage (· < ·) Sigma.fst)
@@ -367,7 +376,7 @@ theorem towerAugmentation_mem (x : Σ k, Q k (tower step k)) :
     towerAugmentation step x ∈ ℳ (-indQ x.1 _ x.2) :=
   (step x.1 _).c_mem x.2
 
-/-- **The augmentation of the union is a chain map**, on the generators: the image of the row of
+/-- *The augmentation of the union is a chain map*, on the generators: the image of the row of
 a generator is the differential of its image. -/
 theorem linearCombination_towerAugmentation_m (x : Σ k, Q k (tower step k)) :
     linearCombination A (towerAugmentation step) ((towerCocycle step).m x) =

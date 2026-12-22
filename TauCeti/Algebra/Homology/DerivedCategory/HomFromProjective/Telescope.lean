@@ -8,34 +8,39 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.SmulSequence.Telescope
 public import TauCeti.Algebra.Homology.DerivedCategory.HomFromProjective.Basic
 import Mathlib.Algebra.Category.ModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from a sequential colimit of copies of the ring
 
-Let `a` be a sequence of elements of a commutative ring `A`, and let `L` be the colimit of the
-sequence `A →a₀ A →a₁ A → ⋯` whose `k`-th transition is multiplication by `aₖ`. When `a` is cofinal
-in a multiplicative set `S`, this colimit is the localization `S⁻¹A`
-(`LinearMap.localizationSequentialCoconeIsColimit`). For an object `M` of `D(A)`, with no
-boundedness assumption, `RHom_A(L, M) = 0` if and only if the telescope map
-`(xₖ) ↦ (xₖ - aₖ • xₖ₊₁)` of `a` is bijective on every cohomology module `Hⁿ(M)`
-(`TauCeti.forall_singleFunctor_hom_eq_zero_iff_bijective_seqTelescope`). For the constant sequence
-`a = f`, with `L = A[1/f]`, this is the cohomological criterion for derived `f`-completeness
-(Stacks, Tag 091T).
+Let $`a` be a sequence of elements of a commutative ring $`A`, and let $`L` be the colimit of the
+sequence $`A \to a_0 A \to a_1 A \to \cdots` whose $`k`-th transition is multiplication by $`a_k`.
+When $`a` is cofinal in a multiplicative set $`S`, this colimit is the localization $`S^{-1}A`
+({name (scope := "TauCeti.Algebra.Module.LocalizedModule.Sequential")}`LinearMap.localizationSequentialCoconeIsColimit`).
+For an object $`M` of $`D(A)`, with no boundedness assumption, $`\operatorname{RHom}_A(L, M) = 0` if
+and only if the telescope map $`(x_k) \mapsto (x_k - a_k \cdot x_{k+1})` of $`a` is bijective on
+every cohomology module $`H^n(M)`
+({forward}`TauCeti.forall_singleFunctor_hom_eq_zero_iff_bijective_seqTelescope`). For the constant
+sequence $`a = f`, with $`L = A[1/f]`, this is the cohomological criterion for derived
+$`f`-completeness (Stacks, Tag 091T).
 
 ## Implementation notes
 
-The telescope sequence `0 → ⨁ₖ A → ⨁ₖ A → L → 0` (`ModuleCat.shortExact_telescopeShortComplex`)
-is a resolution of `L` by free modules of length one, so the criterion of
-`CategoryTheory.ShortComplex.ShortExact.forall_singleFunctor_hom_eq_zero_iff` applies, and
-`ModuleCat.bijective_telescopeShortComplex_f_comp_iff` identifies its condition with the
+The telescope sequence $`0 \to \bigoplus_k A \to \bigoplus_k A \to L \to 0`
+({name}`ModuleCat.shortExact_telescopeShortComplex`) is a resolution of $`L` by free modules of
+length one, so the criterion of
+{name}`CategoryTheory.ShortComplex.ShortExact.forall_singleFunctor_hom_eq_zero_iff` applies, and
+{name}`ModuleCat.bijective_telescopeShortComplex_f_comp_iff` identifies its condition with the
 bijectivity of the telescope map.
 
 ## References
 
 * [Stacks Project, Section 15.93, Tag 091N](https://stacks.math.columbia.edu/tag/091N),
   Lemma 15.93.1 (Tag 091P) and Proposition 15.93.5 (Tag 091T).
-* F. Wagner, *q-Hodge complexes over the Habiro ring*, arXiv:2510.04782v2, Appendix B, proof of
-  Lemma B.2, for the case of the localization of `ℤ[q]` at all `q ^ m - 1`.
+* F. Wagner, _q-Hodge complexes over the Habiro ring_, arXiv:2510.04782v2, Appendix B, proof of
+  Lemma B.2, for the case of the localization of $`\mathbb{Z}[q]` at all $`q^m - 1`.
 -/
 
 public section
@@ -48,12 +53,13 @@ namespace TauCeti
 
 variable {A : Type u} [CommRing A] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
 
-/-- **Morphisms from a sequential colimit of copies of the ring.** Let `c` be a colimit cocone over
-the sequence `A →a₀ A →a₁ A → ⋯` of multiplications by the terms of `a`, for instance the
-localization at a multiplicative set in which `a` is cofinal. For every object `M` of `D(A)`, with
-no boundedness assumption, every map from `c.pt` placed in degree zero to every shift of `M`
-vanishes, that is `RHom_A(c.pt, M) = 0`, if and only if the telescope map
-`(xₖ) ↦ (xₖ - aₖ • xₖ₊₁)` is bijective on every cohomology module `Hⁿ(M)`. -/
+/-- *Morphisms from a sequential colimit of copies of the ring.* Let {lean}`c` be a colimit cocone
+over the sequence $`A \to a_0 A \to a_1 A \to \cdots` of multiplications by the terms of {lean}`a`,
+for instance the localization at a multiplicative set in which {lean}`a` is cofinal. For every
+object {lean}`M` of $`D(A)`, with no boundedness assumption, every map from {lean}`c.pt` placed in
+degree zero to every shift of {lean}`M` vanishes, that is $`\operatorname{RHom}_A(-, M)` vanishes on
+{lean}`c.pt`, if and only if the telescope map $`(x_k) \mapsto (x_k - a_k \cdot x_{k+1})` is
+bijective on every cohomology module $`H^n(M)`. -/
 theorem forall_singleFunctor_hom_eq_zero_iff_bijective_seqTelescope (a : ℕ → A)
     {c : Cocone ((ModuleCat.of A A).smulSequence a)} (hc : IsColimit c)
     (M : DerivedCategory (ModuleCat.{u} A)) :

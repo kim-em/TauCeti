@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal A∞ algebras
@@ -16,37 +19,39 @@ algebras, a morphism is a quasi-isomorphism exactly when its linear part is bije
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.IsMinimal`: the unary operation vanishes.
-* `TauCeti.AInfinityAlgebra.IsMinimal.cohomologyEquiv`: identification with cohomology.
-* `TauCeti.AInfinityStrictHom.ofMapMTwo`: between minimal algebras without operations above arity
-  two, a degree-preserving linear map preserving `m₂` as a strict morphism.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal`: the unary operation vanishes.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.cohomologyEquiv`: identification with cohomology.
+* {forward}`TauCeti.AInfinityStrictHom.ofMapMTwo`: between minimal algebras without operations above
+  arity two, a degree-preserving linear map preserving $`m_2` as a strict morphism.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.isMinimal_iff_cycles_eq_top` and
-  `TauCeti.AInfinityAlgebra.isMinimal_iff_boundaries_eq_bot`: minimality in terms of cycles and
-  boundaries.
-* `TauCeti.IsNonUnitalDGAlgebra.isMinimal_toAInfinityAlgebra_iff`: the `A∞` algebra of a DG
-  algebra is minimal exactly when the differential vanishes.
-* `TauCeti.AInfinityAlgebra.isMinimal_cohomologyAInfinityAlgebra`: the cohomology `A∞` algebra is
-  minimal.
-* `TauCeti.AInfinityAlgebra.IsMinimal.taylor_coalgHom_of_tprod`: after a coalgebra morphism, the
-  Taylor map of a graded algebra only sees the cuts of a word into two blocks.
-* `TauCeti.AInfinityAlgebra.IsMinimal.of_linearPart_injective` and
-  `TauCeti.AInfinityAlgebra.IsMinimal.of_linearPart_surjective`: minimality is reflected along an
-  `A∞` morphism with injective linear part, and carried along one with surjective linear part.
-* `TauCeti.AInfinityHom.IsIso.isMinimal_iff`: minimality is invariant under `A∞` isomorphism.
-* `TauCeti.AInfinityHom.isQuasiIso_iff_linearPart_bijective`: between minimal algebras, a
+* {forward}`TauCeti.AInfinityAlgebra.isMinimal_iff_cycles_eq_top` and
+  {forward}`TauCeti.AInfinityAlgebra.isMinimal_iff_boundaries_eq_bot`: minimality in terms of cycles
+  and boundaries.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.isMinimal_toAInfinityAlgebra_iff`: the $`A_\infty` algebra
+  of a DG algebra is minimal exactly when the differential vanishes.
+* {forward}`TauCeti.AInfinityAlgebra.isMinimal_cohomologyAInfinityAlgebra`: the cohomology
+  $`A_\infty` algebra is minimal.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.taylor_coalgHom_of_tprod`: after a coalgebra
+  morphism, the Taylor map of a graded algebra only sees the cuts of a word into two blocks.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.of_linearPart_injective` and
+  {forward}`TauCeti.AInfinityAlgebra.IsMinimal.of_linearPart_surjective`: minimality is reflected
+  along an $`A_\infty` morphism with injective linear part, and carried along one with surjective
+  linear part.
+* {forward}`TauCeti.AInfinityHom.IsIso.isMinimal_iff`: minimality is invariant under $`A_\infty`
+  isomorphism.
+* {forward}`TauCeti.AInfinityHom.isQuasiIso_iff_linearPart_bijective`: between minimal algebras, a
   quasi-isomorphism has bijective linear part.
-* `TauCeti.AInfinityHom.isQuasiIso_iff_isIso`: between minimal algebras, the quasi-isomorphisms
-  are exactly the `A∞` isomorphisms.
-* `TauCeti.AInfinityHom.linearPart_m_two`: between minimal algebras, the linear part of an `A∞`
-  morphism is multiplicative.
+* {forward}`TauCeti.AInfinityHom.isQuasiIso_iff_isIso`: between minimal algebras, the
+  quasi-isomorphisms are exactly the $`A_\infty` isomorphisms.
+* {forward}`TauCeti.AInfinityHom.linearPart_m_two`: between minimal algebras, the linear part of an
+  $`A_\infty` morphism is multiplicative.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 3.4.
-* T. Kadeishvili, *The algebraic structure in the homology of an `A(∞)`-algebra*.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 3.4.
+* T. Kadeishvili, _The algebraic structure in the homology of an $`A(\infty)`-algebra_.
 -/
 
 public section
@@ -60,26 +65,26 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} [CommRing R]
 
 namespace AInfinityAlgebra
 
-/-! ### Minimal `A∞` algebras -/
+/-! ### Minimal $`A_\infty` algebras -/
 
-/-- An `A∞` algebra is **minimal** when its unary operation `m₁` vanishes. -/
+/-- An $`A_\infty` algebra is *minimal* when its unary operation $`m_1` vanishes. -/
 def IsMinimal (𝒜 : AInfinityAlgebra R A) : Prop :=
   𝒜.differential = 0
 
-/-- An `A∞` algebra is minimal exactly when its differential vanishes. -/
+/-- An $`A_\infty` algebra is minimal exactly when its differential vanishes. -/
 theorem isMinimal_def (𝒜 : AInfinityAlgebra R A) : 𝒜.IsMinimal ↔ 𝒜.differential = 0 := Iff.rfl
 
-/-- An `A∞` algebra is minimal exactly when `m₁` vanishes on every input. -/
+/-- An $`A_\infty` algebra is minimal exactly when $`m_1` vanishes on every input. -/
 theorem isMinimal_iff_m_one_eq_zero (𝒜 : AInfinityAlgebra R A) :
     𝒜.IsMinimal ↔ ∀ x : A, 𝒜.m 1 ![x] = 0 := by
   simp only [isMinimal_def, LinearMap.ext_iff, differential_apply, LinearMap.zero_apply]
 
-/-- An `A∞` algebra is minimal exactly when every element is a cycle. -/
+/-- An $`A_\infty` algebra is minimal exactly when every element is a cycle. -/
 theorem isMinimal_iff_cycles_eq_top (𝒜 : AInfinityAlgebra R A) :
     𝒜.IsMinimal ↔ 𝒜.cycles = ⊤ := by
   rw [isMinimal_def, cycles_def, LinearMap.ker_eq_top]
 
-/-- An `A∞` algebra is minimal exactly when zero is its only boundary. -/
+/-- An $`A_\infty` algebra is minimal exactly when zero is its only boundary. -/
 theorem isMinimal_iff_boundaries_eq_bot (𝒜 : AInfinityAlgebra R A) :
     𝒜.IsMinimal ↔ 𝒜.boundaries = ⊥ := by
   rw [isMinimal_def, boundaries_def, LinearMap.range_eq_bot]
@@ -88,15 +93,15 @@ namespace IsMinimal
 
 variable {𝒜 : AInfinityAlgebra R A}
 
-/-- The unary operation of a minimal `A∞` algebra vanishes. -/
+/-- The unary operation of a minimal $`A_\infty` algebra vanishes. -/
 @[simp]
 theorem m_one (h : 𝒜.IsMinimal) (x : Fin 1 → A) : 𝒜.m 1 x = 0 := by
   obtain ⟨y, rfl⟩ : ∃ y, x = ![y] := ⟨x 0, funext fun i ↦ by fin_cases i; rfl⟩
   exact (isMinimal_iff_m_one_eq_zero 𝒜).1 h y
 
 open ReducedTensorWords in
-/-- The Taylor map of an `A∞` algebra without operations above arity two vanishes on words obtained
-by prepending two letters to a nonempty word. -/
+/-- The Taylor map of an $`A_\infty` algebra without operations above arity two vanishes on words
+obtained by prepending two letters to a nonempty word. -/
 private theorem taylor_prepend_prepend (hm : ∀ k, 3 ≤ k → 𝒜.m k = 0) (u v : A)
     (W : ReducedTensorWords R A) : 𝒜.taylor (prepend R A u (prepend R A v W)) = 0 := by
   have h : 𝒜.taylor ∘ₗ prepend R A u ∘ₗ prepend R A v = 0 := by
@@ -107,11 +112,11 @@ private theorem taylor_prepend_prepend (hm : ∀ k, 3 ≤ k → 𝒜.m k = 0) (u
   exact LinearMap.congr_fun h W
 
 open ReducedTensorWords in
-/-- **The Taylor map of a graded algebra after a coalgebra morphism.**  For a minimal `A∞` algebra
-`𝒜` without operations above arity two, the Taylor map after the coalgebra morphism with Taylor
-components `f` only sees the cuts of a word into two blocks: on `x₁ ⋯ xₙ` it is the sum over the
-cuts of `m₂(τ f(x₁ ⋯ x_d), f(x_{d+1} ⋯ xₙ))`, with `τ` the degree-one Koszul twist carrying the
-suspension sign of `m₂`. -/
+/-- *The Taylor map of a graded algebra after a coalgebra morphism.* For a minimal $`A_\infty`
+algebra {lean}`𝒜` without operations above arity two, the Taylor map after the coalgebra morphism
+with Taylor components {lean}`f` only sees the cuts of a word into two blocks: on $`x_1 \cdots x_n`
+it is the sum over the cuts of $`m_2(\tau f(x_1 \cdots x_d), f(x_{d+1} \cdots x_n))`, with $`\tau`
+the degree-one Koszul twist carrying the suspension sign of $`m_2`. -/
 theorem taylor_coalgHom_of_tprod (h : 𝒜.IsMinimal) (hm : ∀ k, 3 ≤ k → 𝒜.m k = 0)
     (f : ReducedTensorWords R A →ₗ[R] A) {n : ℕ} (hn : 0 < n) (x : Fin n → A) :
     𝒜.taylor (coalgHom R f (of R A ⟨n, hn⟩ (PiTensorProduct.tprod R x))) =
@@ -124,11 +129,11 @@ theorem taylor_coalgHom_of_tprod (h : 𝒜.IsMinimal) (hm : ∀ k, 3 ≤ k → �
     zero_add]
   simp [taylor_prepend_prepend hm]
 
-/-- Every element of a minimal `A∞` algebra is a cycle. -/
+/-- Every element of a minimal $`A_\infty` algebra is a cycle. -/
 theorem mem_cycles (h : 𝒜.IsMinimal) (x : A) : x ∈ 𝒜.cycles := by
   rw [AInfinityAlgebra.mem_cycles, h.m_one]
 
-/-- In a minimal `A∞` algebra, the boundaries inside the cycles are trivial. -/
+/-- In a minimal $`A_\infty` algebra, the boundaries inside the cycles are trivial. -/
 theorem boundariesInCycles_eq_bot (h : 𝒜.IsMinimal) : 𝒜.boundariesInCycles = ⊥ := by
   rw [Submodule.eq_bot_iff]
   intro x hx
@@ -136,8 +141,8 @@ theorem boundariesInCycles_eq_bot (h : 𝒜.IsMinimal) : 𝒜.boundariesInCycles
     Submodule.mem_bot] at hx
   exact Subtype.ext hx
 
-/-- A minimal `A∞` algebra is linearly equivalent to its cohomology: every element is a cycle,
-and no nonzero element is a boundary. -/
+/-- A minimal $`A_\infty` algebra is linearly equivalent to its cohomology: every element is a
+cycle, and no nonzero element is a boundary. -/
 noncomputable def cohomologyEquiv (h : 𝒜.IsMinimal) : A ≃ₗ[R] 𝒜.Cohomology :=
   𝒜.cohomologyEquivOfCyclesEqTop ((isMinimal_iff_cycles_eq_top 𝒜).1 h)
 
@@ -148,7 +153,7 @@ theorem cohomologyEquiv_apply (h : 𝒜.IsMinimal) (x : A) :
   exact 𝒜.cohomologyEquivOfCyclesEqTop_apply
     ((isMinimal_iff_cycles_eq_top 𝒜).1 h) x (h.mem_cycles x)
 
-/-- The identification of a minimal algebra with its cohomology carries `m₂` to the cohomology
+/-- The identification of a minimal algebra with its cohomology carries $`m_2` to the cohomology
 product. -/
 theorem cohomologyEquiv_m_two (h : 𝒜.IsMinimal) (x y : A) :
     h.cohomologyEquiv (𝒜.m 2 ![x, y]) = h.cohomologyEquiv x * h.cohomologyEquiv y := by
@@ -168,7 +173,7 @@ end IsMinimal
 
 end AInfinityAlgebra
 
-/-- The `A∞` algebra of a nonunital DG algebra is minimal exactly when the differential
+/-- The $`A_\infty` algebra of a nonunital DG algebra is minimal exactly when the differential
 vanishes. -/
 theorem IsNonUnitalDGAlgebra.isMinimal_toAInfinityAlgebra_iff {A : Type uA} [NonUnitalRing A]
     [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] {𝒜 : ℤ → Submodule R A}
@@ -178,21 +183,21 @@ theorem IsNonUnitalDGAlgebra.isMinimal_toAInfinityAlgebra_iff {A : Type uA} [Non
 
 namespace AInfinityAlgebra
 
-/-- The cohomology `A∞` algebra is minimal. -/
+/-- The cohomology $`A_\infty` algebra is minimal. -/
 theorem isMinimal_cohomologyAInfinityAlgebra (𝒜 : AInfinityAlgebra R A) :
     𝒜.cohomologyAInfinityAlgebra.IsMinimal :=
   (isMinimal_iff_m_one_eq_zero _).2 fun _ ↦ 𝒜.cohomologyAInfinityAlgebra_m_one_apply _
 
-/-- An `A∞` algebra with an `A∞` morphism to a minimal algebra whose linear part is injective is
-minimal: the linear part is an injective chain map. -/
+/-- An $`A_\infty` algebra with an $`A_\infty` morphism to a minimal algebra whose linear part is
+injective is minimal: the linear part is an injective chain map. -/
 theorem IsMinimal.of_linearPart_injective {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
     (hB : BB.IsMinimal) {f : AInfinityHom AA BB} (hf : Function.Injective f.linearPart) :
     AA.IsMinimal :=
   (isMinimal_iff_m_one_eq_zero AA).2 fun x ↦
     hf <| by rw [f.linearPart_m_one, (isMinimal_iff_m_one_eq_zero BB).1 hB, map_zero]
 
-/-- A minimal `A∞` algebra with an `A∞` morphism to another algebra whose linear part is
-surjective has minimal target: the linear part is a surjective chain map. -/
+/-- A minimal $`A_\infty` algebra with an $`A_\infty` morphism to another algebra whose linear part
+is surjective has minimal target: the linear part is a surjective chain map. -/
 theorem IsMinimal.of_linearPart_surjective {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
     (hA : AA.IsMinimal) {f : AInfinityHom AA BB} (hf : Function.Surjective f.linearPart) :
     BB.IsMinimal :=
@@ -206,7 +211,7 @@ namespace AInfinityHom
 
 variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
 
-/-- Minimality of an `A∞` algebra is invariant under `A∞` isomorphism. -/
+/-- Minimality of an $`A_\infty` algebra is invariant under $`A_\infty` isomorphism. -/
 theorem IsIso.isMinimal_iff {f : AInfinityHom AA BB} (hf : f.IsIso) :
     AA.IsMinimal ↔ BB.IsMinimal :=
   ⟨fun hA ↦ hA.of_linearPart_surjective hf.linearPart_bijective.2,
@@ -219,8 +224,8 @@ theorem cohomologyMap_cohomologyEquiv (hA : AA.IsMinimal) (hB : BB.IsMinimal)
     f.cohomologyMap (hA.cohomologyEquiv x) = hB.cohomologyEquiv (f.linearPart x) := by
   simp only [AInfinityAlgebra.IsMinimal.cohomologyEquiv_apply, cohomologyMap_cohomologyClass]
 
-/-- An `A∞` morphism between minimal algebras is a quasi-isomorphism exactly when its linear part
-is bijective. -/
+/-- An $`A_\infty` morphism between minimal algebras is a quasi-isomorphism exactly when its linear
+part is bijective. -/
 theorem isQuasiIso_iff_linearPart_bijective (hA : AA.IsMinimal) (hB : BB.IsMinimal)
     (f : AInfinityHom AA BB) :
     f.IsQuasiIso ↔ Function.Bijective f.linearPart := by
@@ -229,20 +234,21 @@ theorem isQuasiIso_iff_linearPart_bijective (hA : AA.IsMinimal) (hB : BB.IsMinim
   rw [isQuasiIso_def, ← EquivLike.bijective_comp hA.cohomologyEquiv, hcomm,
     EquivLike.comp_bijective]
 
-/-- Between minimal algebras, an `A∞` morphism is a quasi-isomorphism exactly when it is an
-isomorphism of `A∞` algebras.  This upgrades a given quasi-isomorphism between minimal models to
-an `A∞` isomorphism; it does not by itself provide the quasi-isomorphism needed for uniqueness. -/
+/-- Between minimal algebras, an $`A_\infty` morphism is a quasi-isomorphism exactly when it is an
+isomorphism of $`A_\infty` algebras. This upgrades a given quasi-isomorphism between minimal models
+to an $`A_\infty` isomorphism; it does not by itself provide the quasi-isomorphism needed for
+uniqueness. -/
 theorem isQuasiIso_iff_isIso (hA : AA.IsMinimal) (hB : BB.IsMinimal) (f : AInfinityHom AA BB) :
     f.IsQuasiIso ↔ f.IsIso := by
   rw [isQuasiIso_iff_linearPart_bijective hA hB, isIso_iff_linearPart_bijective]
 
-/-- A quasi-isomorphism between minimal algebras is an isomorphism of `A∞` algebras. -/
+/-- A quasi-isomorphism between minimal algebras is an isomorphism of $`A_\infty` algebras. -/
 theorem IsQuasiIso.isIso (hA : AA.IsMinimal) (hB : BB.IsMinimal) {f : AInfinityHom AA BB}
     (hf : f.IsQuasiIso) : f.IsIso :=
   (isQuasiIso_iff_isIso hA hB f).1 hf
 
-/-- Between minimal algebras, the linear part of an `A∞` morphism carries `m₂` to `m₂`: the
-defect of multiplicativity is a boundary, and a minimal algebra has no nonzero boundaries. -/
+/-- Between minimal algebras, the linear part of an $`A_\infty` morphism carries $`m_2` to $`m_2`:
+the defect of multiplicativity is a boundary, and a minimal algebra has no nonzero boundaries. -/
 theorem linearPart_m_two (hA : AA.IsMinimal) (hB : BB.IsMinimal) (f : AInfinityHom AA BB)
     (a b : A) : f.linearPart (AA.m 2 ![a, b]) = BB.m 2 ![f.linearPart a, f.linearPart b] := by
   have hab := f.linearPart_m_two_sub_mem_boundaries (hA.mem_cycles a) (hA.mem_cycles b)
@@ -256,7 +262,7 @@ namespace AInfinityStrictHom
 variable {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B}
 
 /-- Between minimal algebras without operations above arity two, a degree-preserving linear map
-which carries `m₂` to `m₂` is a strict morphism. -/
+which carries $`m_2` to $`m_2` is a strict morphism. -/
 def ofMapMTwo (hA : AA.IsMinimal) (hB : BB.IsMinimal) (hmA : ∀ n, 3 ≤ n → AA.m n = 0)
     (hmB : ∀ n, 3 ≤ n → BB.m n = 0) (f : A →ₗ[R] B)
     (hf : LinearMap.IsHomogeneous f AA.grading.piece BB.grading.piece 0)
@@ -278,7 +284,7 @@ def ofMapMTwo (hA : AA.IsMinimal) (hB : BB.IsMinimal) (hmA : ∀ n, 3 ≤ n → 
       fin_cases i <;> rfl
     | n + 3 => simp [hmA (n + 3) (by omega), hmB (n + 3) (by omega)]
 
-/-- The strict morphism `ofMapMTwo` has the given underlying map. -/
+/-- The strict morphism {name}`ofMapMTwo` has the given underlying map. -/
 @[simp]
 theorem coe_ofMapMTwo (hA : AA.IsMinimal) (hB : BB.IsMinimal) (hmA : ∀ n, 3 ≤ n → AA.m n = 0)
     (hmB : ∀ n, 3 ≤ n → BB.m n = 0) (f : A →ₗ[R] B)

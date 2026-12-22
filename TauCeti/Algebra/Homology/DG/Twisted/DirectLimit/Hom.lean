@@ -7,88 +7,94 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Basic
 public import TauCeti.Algebra.Homology.DG.Twisted.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of continuation systems and cofinal reindexing
 
-A continuation system over a preorder `ι` (`TauCeti.ContinuationSystem`) is the algebraic shape of
-the Floer complexes of Hamiltonians of increasing slopes and their continuation maps; its direct
-limit of cohomology is symplectic homology. This file sets up the maps between such direct limits.
+A continuation system over a preorder $`\iota` ({name}`TauCeti.ContinuationSystem`) is the algebraic
+shape of the Floer complexes of Hamiltonians of increasing slopes and their continuation maps; its
+direct limit of cohomology is symplectic homology. This file sets up the maps between such direct
+limits.
 
-A **morphism** `φ : S ⟶ S'` of continuation systems over `ι` is a continuation cocycle
-`σ i : m i → m' i` at each `i` such that, for `i ≤ j`, the two composites `ν hij ≫ σ j` and
-`σ i ≫ ν' hij` are joined by a parametrized cocycle. Composition is the matrix product of the
-continuation cocycles, so continuation systems over `ι` form a category; the whiskering of
-parametrized cocycles by continuation cocycles (`TauCeti.ParametrizedCocycle.compRight`,
-`TauCeti.ParametrizedCocycle.compLeft`) makes the composite commute up to homotopy again. A
-morphism induces, for every differential graded right module, a natural transformation between
-the cohomology functors (`TauCeti.ContinuationSystem.homologyMap`), functorially, and hence a map
-between the direct limits. Morphisms whose continuation cocycles are joined by parametrized
+A *morphism* $`\varphi : S \longrightarrow S'` of continuation systems over $`\iota` is a
+continuation cocycle $`\sigma i : m i \to m' i` at each $`i` such that, for $`i \le j`, the two
+composites $`\nu(\mathit{hij}) \gg \sigma(j)` and $`\sigma(i) \gg \nu'(\mathit{hij})` are joined by
+a parametrized cocycle. Composition is the matrix product of the continuation cocycles, so
+continuation systems over $`\iota` form a category; the whiskering of parametrized cocycles by
+continuation cocycles ({name}`TauCeti.ParametrizedCocycle.compRight`,
+{name}`TauCeti.ParametrizedCocycle.compLeft`) makes the composite commute up to homotopy again. A
+morphism induces, for every differential graded right module, a natural transformation between the
+cohomology functors ({forward}`TauCeti.ContinuationSystem.homologyMap`), functorially, and hence a
+map between the direct limits. Morphisms whose continuation cocycles are joined by parametrized
 cocycles induce the same maps, so a morphism with an inverse up to such homotopies induces
 isomorphisms. The identity morphism induces the identity
-(`TauCeti.ContinuationSystem.homologyMap_id`), so by
-`TauCeti.ContinuationSystem.homologyMap_eq_of_nonempty` so does any morphism joined to it by
-parametrized cocycles. The Viterbo transfer of an exact embedding of Liouville domains is the
-direct limit of such a morphism, from the system of the larger domain to a reindexing of that of
-the smaller one.
+({forward}`TauCeti.ContinuationSystem.homologyMap_id`), so by
+{forward}`TauCeti.ContinuationSystem.homologyMap_eq_of_nonempty` so does any morphism joined to it
+by parametrized cocycles. The Viterbo transfer of an exact embedding of Liouville domains is the
+direct limit of such a morphism, from the system of the larger domain to a reindexing of that of the
+smaller one.
 
-A family of bijections `e i : S.P i ≃ S'.P i` of the generators carrying the gradings, the
-twisting cocycles and the continuation cocycles of `S` to those of `S'` is a morphism by its
-permutation matrices (`TauCeti.ContinuationSystem.homOfEquiv`), with the morphism of the inverse
-bijections (`TauCeti.ContinuationSystem.homOfEquivSymm`) as its inverse, so it induces
-isomorphisms of cohomology functors
-(`TauCeti.ContinuationSystem.homologyIsoOfEquiv`).
+A family of bijections $`e_i : S.P(i) \simeq S'.P(i)` of the generators carrying the gradings,
+the twisting cocycles and the continuation cocycles of $`S` to those of $`S'` is a morphism
+by its permutation matrices ({forward}`TauCeti.ContinuationSystem.homOfEquiv`),
+with the morphism of the inverse bijections ({forward}`TauCeti.ContinuationSystem.homOfEquivSymm`)
+as its inverse, so it induces isomorphisms of cohomology functors
+({forward}`TauCeti.ContinuationSystem.homologyIsoOfEquiv`).
 
-A continuation system over `ι'` restricts along a monotone map `f : ι →o ι'`
-(`TauCeti.ContinuationSystem.comap`), with cohomology functors the composites with `f`. When
-`f` is **inflationary**, `i ≤ f i`, the continuation cocycles `ν (i ≤ f i)` form a morphism
-`S ⟶ S.comap f` (`TauCeti.ContinuationSystem.toComap`). Followed by the comparison of direct
-limits `TauCeti.ContinuationSystem.colimitPreComap`, Mathlib's `colimit.pre`, its direct limit is
-the identity (`TauCeti.ContinuationSystem.colimMap_homologyMap_toComap_comp_colimitPreComap`). So
-when the functor of `f` is moreover final (`CategoryTheory.Functor.Final`), for example when `ι` is
-directed and the image of `f` is cofinal, the direct limit of `S` is computed by the subsystem
-along `f` through the continuation maps
-(`TauCeti.ContinuationSystem.isIso_colimMap_homologyMap_toComap`): symplectic homology may be
-computed along any cofinal sequence of slopes.
+A continuation system over $`\iota'` restricts along a monotone map $`f : \iota \to o \iota'`
+({forward}`TauCeti.ContinuationSystem.comap`), with cohomology functors the composites with $`f`.
+When $`f` is *inflationary*, $`i \le f i`, the continuation cocycles $`\nu(i \le f(i))` form a
+morphism from $`S` to its restriction along $`f` ({forward}`TauCeti.ContinuationSystem.toComap`).
+Followed by the comparison of direct limits {forward}`TauCeti.ContinuationSystem.colimitPreComap`,
+Mathlib's {name (full := CategoryTheory.Limits.colimit.pre)}`colimit.pre`, its direct limit is the
+identity ({forward}`TauCeti.ContinuationSystem.colimMap_homologyMap_toComap_comp_colimitPreComap`).
+So when the functor of $`f` is moreover final ({name}`CategoryTheory.Functor.Final`), for example
+when $`\iota` is directed and the image of $`f` is cofinal, the direct limit of $`S` is computed by
+the subsystem along $`f` through the continuation maps
+({forward}`TauCeti.ContinuationSystem.isIso_colimMap_homologyMap_toComap`): symplectic homology may
+be computed along any cofinal sequence of slopes.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.Hom`: morphisms of continuation systems, and the category of
-  continuation systems over `ι`.
-* `TauCeti.ContinuationSystem.homologyMap`: the natural transformation of cohomology functors
-  induced by a morphism.
-* `TauCeti.ContinuationSystem.homOfEquiv`: the morphism of a family of bijections of the
+* {forward}`TauCeti.ContinuationSystem.Hom`: morphisms of continuation systems, and the category of
+  continuation systems over $`\iota`.
+* {forward}`TauCeti.ContinuationSystem.homologyMap`: the natural transformation of cohomology
+  functors induced by a morphism.
+* {forward}`TauCeti.ContinuationSystem.homOfEquiv`: the morphism of a family of bijections of the
   generators preserving all the data.
-* `TauCeti.ContinuationSystem.homOfEquivSymm`: the morphism of the inverse bijections.
-* `TauCeti.ContinuationSystem.homologyIsoOfEquiv`: the isomorphism of cohomology functors it
-  induces.
-* `TauCeti.ContinuationSystem.comap`: the restriction of a continuation system along a monotone
-  map.
-* `TauCeti.ContinuationSystem.colimitPreComap`: the comparison of the direct limit of a restriction
-  with that of the system.
-* `TauCeti.ContinuationSystem.toComap`: the morphism `S ⟶ S.comap f` of continuation cocycles, for
-  an inflationary `f`.
+* {forward}`TauCeti.ContinuationSystem.homOfEquivSymm`: the morphism of the inverse bijections.
+* {forward}`TauCeti.ContinuationSystem.homologyIsoOfEquiv`: the isomorphism of cohomology functors
+  it induces.
+* {forward}`TauCeti.ContinuationSystem.comap`: the restriction of a continuation system along a
+  monotone map.
+* {forward}`TauCeti.ContinuationSystem.colimitPreComap`: the comparison of the direct limit of a
+  restriction with that of the system.
+* {forward}`TauCeti.ContinuationSystem.toComap`: the morphism from $`S` to its restriction along
+  $`f` of continuation cocycles, for an inflationary $`f`.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.homologyMap_id`, `TauCeti.ContinuationSystem.homologyMap_comp`:
-  the induced maps are functorial.
-* `TauCeti.ContinuationSystem.homologyMap_eq_of_nonempty`: morphisms joined by parametrized
+* {forward}`TauCeti.ContinuationSystem.homologyMap_id`,
+  {forward}`TauCeti.ContinuationSystem.homologyMap_comp`: the induced maps are functorial.
+* {forward}`TauCeti.ContinuationSystem.homologyMap_eq_of_nonempty`: morphisms joined by parametrized
   cocycles induce the same maps.
-* `TauCeti.ContinuationSystem.isIso_homologyMap`: a morphism with an inverse up to parametrized
-  cocycles induces isomorphisms.
-* `TauCeti.ContinuationSystem.colimMap_homologyMap_toComap_comp_colimitPreComap`: the
+* {forward}`TauCeti.ContinuationSystem.isIso_homologyMap`: a morphism with an inverse up to
+  parametrized cocycles induces isomorphisms.
+* {forward}`TauCeti.ContinuationSystem.colimMap_homologyMap_toComap_comp_colimitPreComap`: the
   continuation maps to a reindexing along an inflationary map, followed by the comparison of
   direct limits, induce the identity of the direct limit.
-* `TauCeti.ContinuationSystem.isIso_colimMap_homologyMap_toComap`: along an inflationary map whose
-  functor is final they induce an isomorphism of direct limits.
+* {forward}`TauCeti.ContinuationSystem.isIso_colimMap_homologyMap_toComap`: along an inflationary
+  map whose functor is final they induce an isomorphism of direct limits.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3, symplectic homology with DG
   coefficients as a direct limit over slopes, and Proposition 3.46.
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   §3, the direct limit over slopes, and §7(7a), the Viterbo transfer.
 -/
 
@@ -113,11 +119,12 @@ variable {h : IsDGAlgebra 𝒜 d} {ι : Type w} [Preorder ι]
 
 /-! ### Morphisms -/
 
-/-- A **morphism of continuation systems** `S → S'` over the same preorder `ι`: a continuation
-cocycle `σ i : m i → m' i` at each `i`, such that for `i ≤ j` the composites of `ν hij` and `σ j`
-and of `σ i` and `ν' hij` are joined by a parametrized cocycle. -/
+/-- A *morphism of continuation systems* $`S \to S'` over the same preorder {lean}`ι`: a
+continuation cocycle $`\sigma i : m i \to m' i` at each $`i`, such that for $`i \le j` the
+composites of $`\nu(\mathit{hij})` and $`\sigma j` and of $`\sigma i` and $`\nu'(\mathit{hij})` are
+joined by a parametrized cocycle. -/
 structure Hom (S S' : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι) where
-  /-- The continuation cocycle at `i`. -/
+  /-- The continuation cocycle at {lean}`i`. -/
   σ : ∀ i, ContinuationCocycle (S.m i) (S'.m i)
   /-- The continuation cocycles commute with those of the systems, up to parametrized
   cocycles. -/
@@ -186,7 +193,7 @@ theorem hom_ext {φ ψ : S ⟶ S'} (hσ : ∀ i, φ.σ i = ψ.σ i) : φ = ψ :=
 theorem id_σ (i : ι) : Hom.σ (𝟙 S) i = ContinuationCocycle.refl h.map_one_eq_zero (S.m i) :=
   Hom.id_σ i
 
-/-- **The squares of the identity morphism commute on the nose**: they are joined by a
+/-- *The squares of the identity morphism commute on the nose*: they are joined by a
 parametrized cocycle with vanishing entries. -/
 theorem exists_parametrizedCocycle_id_comm {i j : ι} (hij : i ≤ j) :
     ∃ η : ParametrizedCocycle ((S.ν hij).comp h ((𝟙 S : S ⟶ S).σ j))
@@ -202,8 +209,8 @@ theorem comp_σ (φ : S ⟶ S') (ψ : S' ⟶ S'') (i : ι) :
 
 /-! ### The maps of cohomology functors -/
 
-/-- **The maps of cohomology functors induced by a morphism of continuation systems**: the maps
-induced on cohomology by its continuation cocycles, natural in `i` because the squares with the
+/-- *The maps of cohomology functors induced by a morphism of continuation systems*: the maps
+induced on cohomology by its continuation cocycles, natural in $`i` because the squares with the
 continuation cocycles of the systems commute up to parametrized cocycles. -/
 noncomputable def homologyMap (φ : S ⟶ S') (hM : IsDGRightModule h ℳ dM) (n : ℤ) :
     S.homologyFunctor hM n ⟶ S'.homologyFunctor hM n where
@@ -243,8 +250,8 @@ theorem homologyMap_comp (φ : S ⟶ S') (ψ : S' ⟶ S'') (hM : IsDGRightModule
   -- As in `homologyMap_id`, the composites agree by unfolding `homologyFunctor`.
   rfl
 
-/-- **Homotopic morphisms induce the same maps**: morphisms whose continuation cocycles are joined
-by parametrized cocycles at each `i` induce the same maps of cohomology functors. -/
+/-- *Homotopic morphisms induce the same maps*: morphisms whose continuation cocycles are joined
+by parametrized cocycles at each $`i` induce the same maps of cohomology functors. -/
 theorem homologyMap_eq_of_nonempty {φ ψ : S ⟶ S'}
     (hφψ : ∀ i, Nonempty (ParametrizedCocycle (φ.σ i) (ψ.σ i))) (hM : IsDGRightModule h ℳ dM)
     (n : ℤ) :
@@ -254,9 +261,10 @@ theorem homologyMap_eq_of_nonempty {φ ψ : S ⟶ S'}
   rw [homologyMap_app, homologyMap_app]
   exact ((η.homotopy hM).homologyMap_eq n).symm
 
-/-- **A morphism with an inverse up to homotopy induces isomorphisms**: if the composites of
-`φ : S ⟶ S'` and `ψ : S' ⟶ S` in both orders are joined by parametrized cocycles to the
-identities, then `φ` induces an isomorphism of cohomology functors, so of their direct limits. -/
+/-- *A morphism with an inverse up to homotopy induces isomorphisms*: if the composites of
+$`\varphi : S \longrightarrow S'` and $`\psi : S' \longrightarrow S` in both orders are joined by
+parametrized cocycles to the identities, then {lean}`φ` induces an isomorphism of cohomology
+functors, so of their direct limits. -/
 theorem isIso_homologyMap (φ : S ⟶ S') (ψ : S' ⟶ S)
     (hφψ : ∀ i, Nonempty (ParametrizedCocycle ((φ.σ i).comp h (ψ.σ i))
       (ContinuationCocycle.refl h.map_one_eq_zero (S.m i))))
@@ -279,8 +287,8 @@ variable (e : ∀ i, S.P i ≃ S'.P i) (hind : ∀ i x, S'.ind i (e i x) = S.ind
   (hν : ∀ ⦃i j : ι⦄ (hij : i ≤ j) x y, (S'.ν hij).ν (e i x) (e j y) = (S.ν hij).ν x y)
 include hν
 
-/-- The permutation matrices of bijections `e i` and `e j` intertwine continuation cocycles whose
-entries correspond under them. -/
+/-- The permutation matrices of bijections {lean}`e i` and {lean}`e j` intertwine continuation
+cocycles whose entries correspond under them. -/
 private theorem comp_ofEquiv_eq {i j : ι} (hij : i ≤ j) :
     (S.ν hij).comp h (ContinuationCocycle.ofEquiv h.map_one_eq_zero (e j) (hind j) (hm j)) =
       (ContinuationCocycle.ofEquiv h.map_one_eq_zero (e i) (hind i) (hm i)).comp h
@@ -289,9 +297,10 @@ private theorem comp_ofEquiv_eq {i j : ι} (hij : i ≤ j) :
   obtain ⟨y, rfl⟩ := (e j).surjective y
   simp [Matrix.mul_apply, hν hij]
 
-/-- The **morphism of continuation systems of a bijection of the generators**: if bijections
-`e i : S.P i ≃ S'.P i` carry the gradings, the twisting cocycles and the continuation cocycles of
-`S` to those of `S'`, their permutation matrices form a morphism `S ⟶ S'`. -/
+/-- The *morphism of continuation systems of a bijection of the generators*: if bijections $`e(i)`
+between the generator sets of $`S` and $`S'` at $`i` carry the gradings, the twisting cocycles and
+the continuation cocycles of {lean}`S` to those of {lean}`S'`, their permutation matrices form a
+morphism $`S \longrightarrow S'`. -/
 def homOfEquiv : S ⟶ S' where
   σ i := ContinuationCocycle.ofEquiv h.map_one_eq_zero (e i) (hind i) (hm i)
   nonempty_comm _ _ hij := ⟨ParametrizedCocycle.ofEq (comp_ofEquiv_eq e hind hm hν hij)⟩
@@ -302,8 +311,8 @@ theorem homOfEquiv_σ (i : ι) :
       ContinuationCocycle.ofEquiv h.map_one_eq_zero (e i) (hind i) (hm i) :=
   (rfl)
 
-/-- The morphism `S' ⟶ S` of the inverse bijections `(e i).symm`, which also preserve the
-gradings, the twisting cocycles and the continuation cocycles. -/
+/-- The morphism $`S' \longrightarrow S` of the inverse bijections {lean}`fun i ↦ (e i).symm`, which
+also preserve the gradings, the twisting cocycles and the continuation cocycles. -/
 def homOfEquivSymm : S' ⟶ S :=
   homOfEquiv (fun i ↦ (e i).symm) (fun i y ↦ by rw [← hind, Equiv.apply_symm_apply])
     (fun i x y ↦ by rw [← hm, Equiv.apply_symm_apply, Equiv.apply_symm_apply])
@@ -318,22 +327,22 @@ theorem homOfEquivSymm_σ (i : ι) :
   (rfl)
 
 /-- The morphisms of bijections of the generators and of their inverses compose to the identity
-of `S`: the permutation matrices are mutually inverse. -/
+of {lean}`S`: the permutation matrices are mutually inverse. -/
 @[reassoc (attr := simp)]
 theorem homOfEquiv_comp_homOfEquivSymm :
     homOfEquiv e hind hm hν ≫ homOfEquivSymm e hind hm hν = 𝟙 S :=
   hom_ext fun i ↦ by simp [comp_σ, id_σ]
 
 /-- The morphisms of the inverses of bijections of the generators and of the bijections compose
-to the identity of `S'`: the permutation matrices are mutually inverse. -/
+to the identity of {lean}`S'`: the permutation matrices are mutually inverse. -/
 @[reassoc (attr := simp)]
 theorem homOfEquivSymm_comp_homOfEquiv :
     homOfEquivSymm e hind hm hν ≫ homOfEquiv e hind hm hν = 𝟙 S' :=
   hom_ext fun i ↦ by simp [comp_σ, id_σ]
 
-/-- The **isomorphism of cohomology functors of a bijection of the generators** preserving the
+/-- The *isomorphism of cohomology functors of a bijection of the generators* preserving the
 gradings, the twisting cocycles and the continuation cocycles: the maps induced by the morphisms
-of the bijections `e i` and of their inverses. -/
+of the bijections $`e(i)` and of their inverses. -/
 noncomputable def homologyIsoOfEquiv (hM : IsDGRightModule h ℳ dM) (n : ℤ) :
     S.homologyFunctor hM n ≅ S'.homologyFunctor hM n where
   hom := homologyMap (homOfEquiv e hind hm hν) hM n
@@ -359,9 +368,9 @@ end Equiv
 
 variable {ι' : Type w'} [Preorder ι']
 
-/-- The **restriction of a continuation system along a monotone map** `f : ι →o ι'`: the twisting
-cocycle `m (f i)` at `i` and the continuation cocycles `ν (f i ≤ f j)`. The body is exposed: its
-generators and twisting cocycles are those of the system at `f i`. -/
+/-- The *restriction of a continuation system along a monotone map* $`f : \iota \to o \iota'`: the
+twisting cocycle $`m(f(i))` at $`i` and the continuation cocycles $`\nu(f(i) \le f(j))`. The body is
+exposed: its generators and twisting cocycles are those of the system at $`f(i)`. -/
 @[expose]
 def comap (S : ContinuationSystem.{w', uR, uA, uP} 𝒜 d h ι') (f : ι →o ι') :
     ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι where
@@ -392,7 +401,7 @@ theorem comap_m (i : ι) : (S.comap f).m i = S.m (f i) :=
 theorem comap_ν {i j : ι} (hij : i ≤ j) : (S.comap f).ν hij = S.ν (f.monotone hij) :=
   (rfl)
 
-/-- The cohomology functor of the restriction along `f` is the composite with `f`. -/
+/-- The cohomology functor of the restriction along {lean}`f` is the composite with {lean}`f`. -/
 theorem homologyFunctor_comap (hM : IsDGRightModule h ℳ dM) (n : ℤ) :
     (S.comap f).homologyFunctor hM n = f.monotone.functor ⋙ S.homologyFunctor hM n :=
   (rfl)
@@ -400,8 +409,8 @@ theorem homologyFunctor_comap (hM : IsDGRightModule h ℳ dM) (n : ℤ) :
 variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
   [HasColimitsOfShape ι' (ModuleCat.{max uP uM} R)]
 
-/-- The **comparison of direct limits** of the restriction along `f` and of the system itself:
-Mathlib's `colimit.pre`, through `homologyFunctor_comap`. -/
+/-- The *comparison of direct limits* of the restriction along {lean}`f` and of the system itself:
+Mathlib's {name}`colimit.pre`, through {name}`homologyFunctor_comap`. -/
 noncomputable def colimitPreComap (hM : IsDGRightModule h ℳ dM) (n : ℤ) :
     colimit ((S.comap f).homologyFunctor hM n) ⟶ colimit (S.homologyFunctor hM n) :=
   colimit.pre (S.homologyFunctor hM n) f.monotone.functor
@@ -412,9 +421,9 @@ theorem ι_colimitPreComap (hM : IsDGRightModule h ℳ dM) (n : ℤ) (i : ι) :
       colimit.ι (S.homologyFunctor hM n) (f i) :=
   colimit.ι_pre (S.homologyFunctor hM n) f.monotone.functor i
 
-/-- Along a monotone map whose functor is final (`Functor.Final`), for example when `ι` is
-directed and the image of `f` is cofinal in `ι'`, the comparison of direct limits is an
-isomorphism. -/
+/-- Along a monotone map whose functor is final ({name}`Functor.Final`), for example when {lean}`ι`
+is directed and the image of {lean}`f` is cofinal in {lean}`ι'`, the comparison of direct limits is
+an isomorphism. -/
 instance isIso_colimitPreComap [f.monotone.functor.Final] (hM : IsDGRightModule h ℳ dM)
     (n : ℤ) :
     IsIso (S.colimitPreComap f hM n) :=
@@ -422,8 +431,8 @@ instance isIso_colimitPreComap [f.monotone.functor.Final] (hM : IsDGRightModule 
 
 end Comap
 
-/-- **Restriction along a monotone map keeps the actions non-increasing**: the actions
-`act (f i)` on the restriction of `S` along `f` are not raised. -/
+/-- *Restriction along a monotone map keeps the actions non-increasing*: the actions
+$`\operatorname{act}(f(i))` on the restriction of {lean}`S` along {lean}`f` are not raised. -/
 theorem IsActionNonincreasing.comap {Γ : Type*} [LinearOrder Γ]
     {S : ContinuationSystem.{w', uR, uA, uP} 𝒜 d h ι'} {act : ∀ i, S.P i → Γ}
     (hS : S.IsActionNonincreasing act) (f : ι →o ι') :
@@ -437,8 +446,9 @@ section ToComap
 
 variable (S : ContinuationSystem.{w, uR, uA, uP} 𝒜 d h ι) (f : ι →o ι) (hf : ∀ i, i ≤ f i)
 
-/-- For an inflationary monotone map `f`, `i ≤ f i`, the **continuation cocycles `ν (i ≤ f i)`
-form a morphism** from a continuation system to its restriction along `f`. -/
+/-- For an inflationary monotone map {lean}`f`, $`i \le f i`, the *continuation cocycles
+$`\nu(i \le f(i))` form a morphism* from a continuation system to its restriction along {lean}`f`.
+-/
 def toComap : S ⟶ S.comap f where
   σ i := S.ν (hf i)
   nonempty_comm i j hij := by
@@ -452,9 +462,9 @@ theorem toComap_σ (i : ι) : (S.toComap f hf).σ i = S.ν (hf i) :=
 
 variable [HasColimitsOfShape ι (ModuleCat.{max uP uM} R)]
 
-/-- **Passing to a reindexed system along an inflationary map**: the direct limit of the
-continuation maps `ν (i ≤ f i)`, followed by the comparison of the direct limit of the restriction
-along `f` with that of the system, is the identity of the direct limit. -/
+/-- *Passing to a reindexed system along an inflationary map*: the direct limit of the continuation
+maps $`\nu(i \le f(i))`, followed by the comparison of the direct limit of the restriction along
+{lean}`f` with that of the system, is the identity of the direct limit. -/
 @[reassoc (attr := simp)]
 theorem colimMap_homologyMap_toComap_comp_colimitPreComap (hM : IsDGRightModule h ℳ dM)
     (n : ℤ) :
@@ -465,11 +475,11 @@ theorem colimMap_homologyMap_toComap_comp_colimitPreComap (hM : IsDGRightModule 
   -- (`homologyFunctor_map`), so this is the cocone condition of the colimit.
   exact (colimit.w (S.homologyFunctor hM n) (homOfLE (hf i))).trans (Category.comp_id _).symm
 
-/-- **The direct limit along a cofinal sequence**: for an inflationary monotone map `f` whose
-functor is final (`Functor.Final`), for example when `ι` is directed and the image of `f` is
-cofinal, the continuation maps `ν (i ≤ f i)` induce an isomorphism from the direct limit
-of a continuation system to the direct limit of its restriction along `f`. Its inverse is the
-comparison of direct limits, by `colimMap_homologyMap_toComap_comp_colimitPreComap`. -/
+/-- *The direct limit along a cofinal sequence*: for an inflationary monotone map {lean}`f` whose
+functor is final ({name}`Functor.Final`), for example when {lean}`ι` is directed and the image of
+{lean}`f` is cofinal, the continuation maps $`\nu(i \le f(i))` induce an isomorphism from the direct
+limit of a continuation system to the direct limit of its restriction along {lean}`f`. Its inverse
+is the comparison of direct limits, by {name}`colimMap_homologyMap_toComap_comp_colimitPreComap`. -/
 theorem isIso_colimMap_homologyMap_toComap [f.monotone.functor.Final]
     (hM : IsDGRightModule h ℳ dM) (n : ℤ) :
     IsIso (colimMap (homologyMap (S.toComap f hf) hM n)) := by

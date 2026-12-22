@@ -9,22 +9,28 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Basic
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential on a balanced tensor product of DG modules
 
-For a right DG module `M` and a left DG module `N` over the same DG algebra `A`, the
-ordinary balanced tensor product carries the differential
-`d (m ⊗ n) = dM m ⊗ n + (-1)^|m| m ⊗ dN n`.
-The two module Leibniz rules make this formula balanced even when the algebra differential
-is nonzero. In the square of the differential the mixed terms cancel, leaving
-`d (d (m ⊗ n)) = dM (dM m) ⊗ n + m ⊗ dN (dN n)`, which vanishes for DG modules.
+For a right DG module $`M` and a left DG module $`N` over the same DG algebra $`A`, the ordinary
+balanced tensor product carries the differential
+$`d(m \otimes n) = \operatorname{dM}(m) \otimes n + (-1)^{|m|} m \otimes \operatorname{dN}(n)`. The
+two module Leibniz rules make this formula balanced even when the algebra differential is nonzero.
+In the square of the differential the mixed terms cancel, leaving
+$`d(d(m \otimes n)) = \operatorname{dM}(\operatorname{dM}(m)) \otimes n + m \otimes \operatorname{dN}(\operatorname{dN}(n))`,
+which vanishes for DG modules.
 
-Neither the balancing nor the square formula uses a square law for `dA`, `dM`, or `dN`, so the
-differential `leibnizDifferential` is built from the two graded Leibniz rules alone. Curved DG
-modules satisfy the same Leibniz rules, and their tensor differential is this one; its square
-vanishes there because the curvature actions cancel across the tensor sign
-(`TauCeti.BalancedTensorProduct.curvedDifferential_comp_self`).
+Neither the balancing nor the square formula uses a square law for $`\operatorname{dA}`,
+$`\operatorname{dM}`, or $`\operatorname{dN}`, so the differential
+{forward (full := TauCeti.BalancedTensorProduct.leibnizDifferential)}`leibnizDifferential` is built
+from the two graded Leibniz rules alone. Curved DG modules satisfy the same Leibniz rules, and their
+tensor differential is this one; its square vanishes there because the curvature actions cancel
+across the tensor sign
+({name (scope := "TauCeti.Algebra.Homology.Curved.Module.TensorProduct.Basic")}`TauCeti.BalancedTensorProduct.curvedDifferential_comp_self`).
 
 This file constructs that endomorphism over an arbitrary commutative ground ring and proves
 compatibility with tensoring module maps and homotopies, also from the Leibniz rules alone, and
@@ -34,27 +40,30 @@ on the quotient and outer bimodule actions are separate constructions.
 
 ## Main definitions
 
-* `TauCeti.BalancedTensorProduct.leibnizDifferential`: the signed tensor differential of two
-  differentials obeying the right and left graded Leibniz rules for one algebra differential.
-* `TauCeti.BalancedTensorProduct.differential`: its instance for a right and a left DG module.
+* {forward}`TauCeti.BalancedTensorProduct.leibnizDifferential`: the signed tensor differential of
+  two differentials obeying the right and left graded Leibniz rules for one algebra differential.
+* {forward}`TauCeti.BalancedTensorProduct.differential`: its instance for a right and a left DG
+  module.
 
 ## Main results
 
-* `TauCeti.BalancedTensorProduct.leibnizDifferential_leibnizDifferential_tmul`: the square of
-  the tensor differential is `dM² ⊗ 1 + 1 ⊗ dN²`.
-* `TauCeti.BalancedTensorProduct.differential_comp_self`: for DG modules it squares to zero.
-* `TauCeti.BalancedTensorProduct.leibnizDifferential_naturality`: tensoring maps commuting with
-  the differentials commutes with the tensor differential.
-* `TauCeti.BalancedTensorProduct.map_eq_leibnizDifferential_comp_map_add_map_comp_add`: a
-  homotopy `k` in the first factor gives the homotopy `k ⊗ g` of tensored maps.
-* `TauCeti.BalancedTensorProduct.tmul_sub_tmul_eq_add_koszulMapRight`: an odd graded linear
-  homotopy `k` in the second factor gives the homotopy `m ⊗ x ↦ (-1) ^ |m| m ⊗ k x`
-  (`TauCeti.BalancedTensorProduct.koszulMapRight`) for any tensor differentials given by the
+* {forward}`TauCeti.BalancedTensorProduct.leibnizDifferential_leibnizDifferential_tmul`: the square
+  of the tensor differential is $`\operatorname{dM}^2 \otimes 1 + 1 \otimes \operatorname{dN}^2`.
+* {forward}`TauCeti.BalancedTensorProduct.differential_comp_self`: for DG modules it squares to
+  zero.
+* {forward}`TauCeti.BalancedTensorProduct.leibnizDifferential_naturality`: tensoring maps commuting
+  with the differentials commutes with the tensor differential.
+* {forward}`TauCeti.BalancedTensorProduct.map_eq_leibnizDifferential_comp_map_add_map_comp_add`: a
+  homotopy $`k` in the first factor gives the homotopy $`k \otimes g` of tensored maps.
+* {forward}`TauCeti.BalancedTensorProduct.tmul_sub_tmul_eq_add_koszulMapRight`: an odd graded linear
+  homotopy $`k` in the second factor gives the homotopy
+  $`m \otimes x \mapsto (-1)^{|m|} m \otimes k(x)`
+  ({name}`TauCeti.BalancedTensorProduct.koszulMapRight`) for any tensor differentials given by the
   signed Leibniz formula on pure tensors.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -142,11 +151,12 @@ variable
   (hN : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → ∀ x : N,
     dN (a • x) = dA a • x + p.negOnePow • (a • dN x))
 
-/-- The signed tensor differential `d (m ⊗ n) = dM m ⊗ n + (-1)^|m| m ⊗ dN n` on the ordinary
-balanced tensor product, for differentials `dM` and `dN` obeying the right and the left graded
-Leibniz rule for one algebra differential `dA`. These two rules are exactly what makes the
-formula balanced; no square law is assumed, so the construction serves differential graded and
-curved differential graded modules alike. -/
+/-- The signed tensor differential
+$`d(m \otimes n) = \operatorname{dM}(m) \otimes n + (-1)^{|m|} m \otimes \operatorname{dN}(n)` on
+the ordinary balanced tensor product, for differentials {lean}`dM` and {lean}`dN` obeying the right
+and the left graded Leibniz rule for one algebra differential {lean}`dA`. These two rules are
+exactly what makes the formula balanced; no square law is assumed, so the construction serves
+differential graded and curved differential graded modules alike. -/
 noncomputable def leibnizDifferential : Module.End R (BalancedTensorProduct R A M N) :=
   lift (differentialBilinear (R := R) (A := A) (ℳ := ℳ) (dM := dM) (dN := dN))
     (differentialBilinear_balanced hM hN)
@@ -164,9 +174,9 @@ theorem leibnizDifferential_tmul_of_mem {q : ℤ} {m : M} (hm : m ∈ ℳ q) (n 
       tmul R A (dM m) n + (((q.negOnePow : ℤ) : R)) • tmul R A m (dN n) := by
   rw [leibnizDifferential, lift_tmul, differentialBilinear_of_mem hm]
 
-/-- **The square of the tensor differential.** When `dM` raises degree by one, the mixed terms
+/-- *The square of the tensor differential.* When {lean}`dM` raises degree by one, the mixed terms
 of the square cancel by the Koszul sign, so the square of the tensor differential is
-`dM² ⊗ 1 + 1 ⊗ dN²`. -/
+$`\operatorname{dM}^2 \otimes 1 + 1 \otimes \operatorname{dN}^2`. -/
 theorem leibnizDifferential_leibnizDifferential_tmul (hMd : LinearMap.IsHomogeneous dM ℳ ℳ 1)
     (m : M) (n : N) :
     leibnizDifferential hM hN (leibnizDifferential hM hN (tmul R A m n)) =
@@ -216,10 +226,11 @@ theorem leibnizDifferential_naturality (f : M →ₗ[R] M')
     map_add, map_smul, map_tmul, map_tmul]
   simp only [← LinearMap.comp_apply, hfd, hgd]
 
-/-- **Homotopies in the first factor.** If equivariant maps satisfy
-`f₁ = dM' ∘ k + k ∘ dM + f₂` for an equivariant map `k` of degree `-1`, and `g` commutes with the
-differentials, then tensoring with `g` gives `f₁ ⊗ g = d ∘ (k ⊗ g) + (k ⊗ g) ∘ d + f₂ ⊗ g`. No
-Koszul sign enters `k ⊗ g`, because `k` acts on the first factor. -/
+/-- *Homotopies in the first factor.* If equivariant maps satisfy {lean}`f₁ = dM' ∘ k + k ∘ dM + f₂`
+for an equivariant map {lean}`k` of degree $`-1`, and {lean}`g` commutes with the differentials,
+then tensoring with {lean}`g` gives
+$`f_1 \otimes g = d \circ (k \otimes g) + (k \otimes g) \circ d + f_2 \otimes g`. No Koszul sign
+enters $`k \otimes g`, because {lean}`k` acts on the first factor. -/
 theorem map_eq_leibnizDifferential_comp_map_add_map_comp_add
     {f₁ f₂ k : M →ₗ[R] M'} (hf₁ : ∀ (a : A) m, f₁ (op a • m) = op a • f₁ m)
     (hf₂ : ∀ (a : A) m, f₂ (op a • m) = op a • f₂ m)
@@ -244,12 +255,13 @@ variable {N' : Type*} [AddCommGroup N'] [Module R N'] [Module A N'] {ℳN' : ℤ
   [DirectSum.Decomposition ℳN'] [SetLike.GradedSMul 𝒜 ℳN'] {dN' : N' →ₗ[R] N'}
   {k : N →ₗ[R] N'}
 
-/-- **Homotopies in the second factor.** Let `D` and `D'` be endomorphisms of `M ⊗_A N` and
-`M ⊗_A N'` given on homogeneous pure tensors by the signed tensor differential
-`m ⊗ x ↦ dM m ⊗ x + (-1) ^ |m| m ⊗ d x`, such as `leibnizDifferential`. If equivariant maps
-satisfy `g₁ - g₂ = dN' ∘ k + k ∘ dN` for an odd graded linear map `k`, then on pure tensors
-`m ⊗ g₁ x - m ⊗ g₂ x = D' (h (m ⊗ x)) + h (D (m ⊗ x))` for the Koszul-signed tensor
-`h = koszulMapRight ℳ hk` of `k`. -/
+/-- *Homotopies in the second factor.* Let {lean}`D` and {lean}`D'` be endomorphisms of
+$`M \otimes_A N` and $`M \otimes_A N'` given on homogeneous pure tensors by the signed tensor
+differential $`m \otimes x \mapsto \operatorname{dM}(m) \otimes x + (-1)^{|m|} m \otimes d(x)`, such
+as {name}`leibnizDifferential`. If equivariant maps satisfy {lean}`g₁ - g₂ = dN' ∘ k + k ∘ dN` for
+an odd graded linear map {lean}`k`, then on pure tensors
+$`m \otimes g_1 x - m \otimes g_2 x = D' (h (m \otimes x)) + h (D (m \otimes x))` for the
+Koszul-signed tensor $`h = \operatorname{koszulMapRight}(\mathcal{M}, hk)` of {lean}`k`. -/
 theorem tmul_sub_tmul_eq_add_koszulMapRight (hMd : LinearMap.IsHomogeneous dM ℳ ℳ 1)
     (hk : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → ∀ x : N, k (a • x) = p.negOnePow • (a • k x))
     {g₁ g₂ : N →ₗ[R] N'} (hgk : ∀ x, g₁ x - g₂ x = dN' (k x) + k (dN x))

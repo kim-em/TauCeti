@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
 
+set_option doc.verso true
+
 /-!
 # The derived category of right DG modules
 
@@ -23,7 +25,7 @@ and computations of derived tensor products require further constructions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2--3.
+* B. Keller, _Deriving DG categories_, Sections 2--3.
 -/
 
 public section
@@ -75,7 +77,7 @@ noncomputable def cohomologyFunctorFactors :
     Q.{uR, uA, uM} h ⋙ cohomologyFunctor h ≅ DGRightModuleCat.cohomologyFunctor :=
   Localization.Lifting.iso (Q h) (quasiIsos h) _ _
 
-/-- The lifting isomorphism of derived cohomology is `cohomologyFunctorFactors`. -/
+/-- The lifting isomorphism of derived cohomology is {name}`cohomologyFunctorFactors`. -/
 @[simp]
 theorem liftingIso_cohomologyFunctor :
     Localization.Lifting.iso (Q.{uR, uA, uM} h) (quasiIsos h) DGRightModuleCat.cohomologyFunctor

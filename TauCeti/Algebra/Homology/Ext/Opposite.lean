@@ -10,12 +10,14 @@ public import Mathlib.CategoryTheory.Abelian.Opposite
 
 import TauCeti.Algebra.Homology.DerivedCategory.Opposite
 
+set_option doc.verso true
+
 /-!
 # Ext in opposite abelian categories
 
 Opposition exchanges the two objects of an Ext group and preserves its degree. This
 identifies projective and injective dimension bounds across opposite abelian categories
-(Mitchell, *Rings with several objects*, §9, p. 42).
+(Mitchell, _Rings with several objects_, §9, p. 42).
 -/
 
 public section
@@ -26,7 +28,8 @@ namespace CategoryTheory.Abelian.Ext
 
 variable {C : Type*} [Category* C] [Abelian C] [HasExt.{w₁} C] [HasExt.{w₂} Cᵒᵖ]
 
-/-- Reversing arrows identifies `Extⁿ(X, Y)` with `Extⁿ(op Y, op X)` in the opposite category. -/
+/-- Reversing arrows identifies $`\operatorname{Ext}^n(X, Y)` with
+$`\operatorname{Ext}^n(op Y, op X)` in the opposite category. -/
 noncomputable def opAddEquiv (X Y : C) (n : ℕ) :
     Ext.{w₁} X Y n ≃+ Ext.{w₂} (op Y) (op X) n := by
   letI := HasDerivedCategory.standard C

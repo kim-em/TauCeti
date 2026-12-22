@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Cone.Basic
 
+set_option doc.verso true
+
 /-!
 # A square-zero curved duplex
 
-On each parity take `A ⊞ A`, and in both directions use the map that sends the first summand
+On each parity take $`A \boxplus A`, and in both directions use the map that sends the first summand
 to the second and kills the second. Sending the second summand back to the first contracts the
 duplex. The parity shift negates both differentials.
 -/
@@ -28,8 +30,8 @@ namespace CurvedDuplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {R : Type w} [Semiring R] [Linear R C]
 
-/-- The square-zero duplex with both parity pieces `A ⊞ A` and differential
-`(a,b) ↦ (0,a)`. -/
+/-- The square-zero duplex with both parity pieces {lean}`A ⊞ A` and differential
+$`(a,b) \mapsto (0,a)`. -/
 @[expose] noncomputable def squareZero (A : C) : CurvedDuplex C (0 : R) where
   X₀ := A ⊞ A
   X₁ := A ⊞ A

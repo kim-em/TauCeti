@@ -9,48 +9,59 @@ public import Mathlib.Algebra.Homology.Embedding.TruncLEHomology
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import TauCeti.Algebra.Homology.Embedding.Boundary
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good truncation of complexes
 
-Let `e : c.Embedding c'` be an embedding of complex shapes with `e.IsTruncLE`, and let `K` be a
-homological complex of shape `c'`.  Mathlib's canonical truncation `K.truncLE' e` agrees with the
-restriction `K.restriction e` away from the boundary of `e`, and has the cycles of `K` at the
-boundary; the comparison `K.truncLE'ToRestriction e` is a monomorphism in each degree.
+Let $`e`, a {name}`ComplexShape.Embedding` from $`c` to $`c'`, be an embedding of complex shapes
+with {name}`ComplexShape.Embedding.IsTruncLE` for $`e`, and let $`K` be a homological complex of
+shape $`c'`. Mathlib's canonical truncation {name}`HomologicalComplex.truncLE'` of $`K` along $`e`
+agrees with the restriction {name}`HomologicalComplex.restriction` of $`K` along $`e` away from the
+boundary of $`e`, and has the cycles of $`K` at the boundary; the comparison
+{name}`HomologicalComplex.truncLE'ToRestriction` of $`K` along $`e` is a monomorphism in each
+degree.
 
-This file describes that comparison in each degree and proves the universal property it implies:
-a morphism `φ : A ⟶ K.restriction e` factors through `K.truncLE' e` as soon as each boundary
-component of `φ` is killed by the differential of `K`.
+This file describes that comparison in each degree and proves the universal property it implies: a
+morphism $`\varphi` from $`A` to {name}`HomologicalComplex.restriction` of $`K` along $`e` factors
+through {name}`HomologicalComplex.truncLE'` of $`K` along $`e` as soon as each boundary component of
+$`\varphi` is killed by the differential of $`K`.
 
-For the embedding `ComplexShape.embeddingDownNat : n ↦ -n` of chain complexes indexed by `ℕ` into
-cochain complexes indexed by `ℤ`, the truncation `K.truncLE' embeddingDownNat` is the good
-truncation `τ_{≥ 0} K` in homological grading: its degree `n > 0` is `K^{-n}`, its degree `0` is
-the cycles `Z⁰ K`, and its homology in degree `n` is `H^{-n} K`.  The last section records the
-inclusion of each of its degrees into `K` and how it meets the differentials.
-`HomologicalComplex.truncLE'HomologyIso` gives the homology comparison for an arbitrary
-embedding of complex shapes, including boundary degrees, naturally in `K`. Away from the boundary,
-the inclusion `K.truncLE e ⟶ K` of the canonical truncation and, when `e.IsTruncGE`, the projection
-`K ⟶ K.truncGE e` are isomorphisms in each degree.
+For the embedding {name}`ComplexShape.embeddingDownNat`, $`n \mapsto -n`, of chain complexes indexed
+by $`\mathbb{N}` into cochain complexes indexed by $`\mathbb{Z}`, the truncation
+{name}`HomologicalComplex.truncLE'` of $`K` along {name}`ComplexShape.embeddingDownNat` is the good
+truncation $`\tau_{\ge 0} K` in homological grading: its degree $`n > 0` is $`K^{-n}`, its degree
+$`0` is the cycles $`Z^0 K`, and its homology in degree $`n` is $`H^{-n} K`. The last section
+records the inclusion of each of its degrees into $`K` and how it meets the differentials.
+{forward}`HomologicalComplex.truncLE'HomologyIso` gives the homology comparison for an arbitrary
+embedding of complex shapes, including boundary degrees, naturally in $`K`. Away from the boundary,
+the inclusion {name}`HomologicalComplex.ιTruncLE` of the canonical truncation and, when
+{name}`ComplexShape.Embedding.IsTruncGE` holds for $`e`, the projection from $`K` to
+{name}`HomologicalComplex.truncGE` of $`K` along $`e` are isomorphisms in each degree.
 
 ## Main definitions and results
 
-* `HomologicalComplex.truncLE'ToRestriction_f_eq_iso_hom_iso_inv` and
-  `HomologicalComplex.truncLE'ToRestriction_f_eq_iso_hom_iCycles_iso_inv`: the components of
-  `K.truncLE'ToRestriction e` away from and at the boundary.
-* `HomologicalComplex.truncLE'ToRestriction_f_comp_d`: at the boundary, the comparison is killed
-  by the differential of `K`.
-* `HomologicalComplex.isIso_ιTruncLE_f` and `HomologicalComplex.isIso_πTruncGE_f`: away from
-  the boundary, the canonical truncation maps are isomorphisms in each degree.
-* `HomologicalComplex.liftTruncLE'`: the factorization of a morphism into `K.restriction e`
-  whose boundary components are killed by the differential, and
-  `HomologicalComplex.liftTruncLE'_truncLE'ToRestriction`, its defining property.
-* `HomologicalComplex.truncGEMap_add` and `HomologicalComplex.truncLEMap_add`: the canonical
-  truncations are additive functors, so they apply termwise to complexes of complexes.
-* `ComplexShape.Embedding.shortComplexTruncLEFunctor`: the cokernel sequences of the truncations
-  `K.truncLE e ⟶ K`, functorially in `K`.
-* `CochainComplex.truncLE'ToX`: the inclusion of degree `n` of `τ_{≥ 0} K` into `K^{-n}`, with
-  `CochainComplex.truncLE'ToX_d_succ` and `CochainComplex.truncLE'ToX_zero_d` for the
-  differentials.
+* {forward}`HomologicalComplex.truncLE'ToRestriction_f_eq_iso_hom_iso_inv` and
+  {forward}`HomologicalComplex.truncLE'ToRestriction_f_eq_iso_hom_iCycles_iso_inv`: the components
+  of {name}`HomologicalComplex.truncLE'ToRestriction` away from and at the boundary.
+* {forward}`HomologicalComplex.truncLE'ToRestriction_f_comp_d`: at the boundary, the comparison is
+  killed by the differential of $`K`.
+* {forward}`HomologicalComplex.isIso_ιTruncLE_f` and {forward}`HomologicalComplex.isIso_πTruncGE_f`:
+  away from the boundary, the canonical truncation maps are isomorphisms in each degree.
+* {forward}`HomologicalComplex.liftTruncLE'`: the factorization of a morphism into
+  {name}`HomologicalComplex.restriction` of $`K` along $`e` whose boundary components are killed by
+  the differential, and {forward}`HomologicalComplex.liftTruncLE'_truncLE'ToRestriction`, its
+  defining property.
+* {forward}`HomologicalComplex.truncGEMap_add` and {forward}`HomologicalComplex.truncLEMap_add`: the
+  canonical truncations are additive functors, so they apply termwise to complexes of complexes.
+* {forward}`ComplexShape.Embedding.shortComplexTruncLEFunctor`: the cokernel sequences of the
+  truncations {name}`HomologicalComplex.ιTruncLE`, from {name}`HomologicalComplex.truncLE` of $`K`
+  along $`e` to $`K`,, functorially in $`K`.
+* {forward}`CochainComplex.truncLE'ToX`: the inclusion of degree $`n` of $`\tau_{\ge 0} K` into
+  $`K^{-n}`, with {forward}`CochainComplex.truncLE'ToX_d_succ` and
+  {forward}`CochainComplex.truncLE'ToX_zero_d` for the differentials.
 -/
 public section
 
@@ -62,8 +73,8 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroMorphisms C]
   (K : HomologicalComplex C c') (e : c.Embedding c') [e.IsTruncLE] [∀ i', K.HasHomology i']
 
-/-- Away from the boundary, the comparison `K.truncLE' e ⟶ K.restriction e` is the identity of
-`K.X i'` up to the canonical isomorphisms. -/
+/-- Away from the boundary, the comparison {lean}`K.truncLE' e ⟶ K.restriction e` is the identity of
+{lean}`K.X i'` up to the canonical isomorphisms. -/
 lemma truncLE'ToRestriction_f_eq_iso_hom_iso_inv {i : ι} {i' : ι'} (hi' : e.f i = i')
     (hi : ¬ e.BoundaryLE i) :
     (K.truncLE'ToRestriction e).f i =
@@ -81,8 +92,8 @@ lemma truncLE'ToRestriction_f_eq_iso_hom_iso_inv {i : ι} {i' : ι'} (hi' : e.f 
     Iso.refl_hom, Iso.refl_inv, Category.id_comp, Category.comp_id, truncLE'XIso, Iso.unop_symm,
     Iso.symm_hom, Iso.unop_inv, Quiver.Hom.op_unop]
 
-/-- At the boundary, the comparison `K.truncLE' e ⟶ K.restriction e` is the inclusion of the
-cycles of `K`, up to the canonical isomorphisms. -/
+/-- At the boundary, the comparison {lean}`K.truncLE' e ⟶ K.restriction e` is the inclusion of the
+cycles of {lean}`K`, up to the canonical isomorphisms. -/
 lemma truncLE'ToRestriction_f_eq_iso_hom_iCycles_iso_inv {i : ι} {i' : ι'} (hi' : e.f i = i')
     (hi : e.BoundaryLE i) :
     (K.truncLE'ToRestriction e).f i =
@@ -105,8 +116,8 @@ lemma truncLE'ToRestriction_f_eq_iso_hom_iCycles_iso_inv {i : ι} {i' : ι'} (hi
     truncLE'XIsoCycles, Iso.trans_hom, Iso.symm_hom, Iso.unop_inv, op_comp, Opposite.op_unop,
     Quiver.Hom.op_unop]
 
-/-- At the boundary, the comparison `K.truncLE' e ⟶ K.restriction e` lands in the cycles of `K`:
-it is killed by the differential of `K`. -/
+/-- At the boundary, the comparison {lean}`K.truncLE' e ⟶ K.restriction e` lands in the cycles of
+{lean}`K`: it is killed by the differential of {lean}`K`. -/
 @[reassoc (attr := simp)]
 lemma truncLE'ToRestriction_f_comp_d {i : ι} {i' : ι'} (hi' : e.f i = i') (hi : e.BoundaryLE i)
     (j' : ι') :
@@ -122,7 +133,7 @@ variable {K e} {A : HomologicalComplex C c} (φ : A ⟶ K.restriction e)
 namespace liftTruncLE'
 
 open scoped Classical in
-/-- Auxiliary definition for `HomologicalComplex.liftTruncLE'`. -/
+/-- Auxiliary definition for {forward}`HomologicalComplex.liftTruncLE'`. -/
 private noncomputable def f (i : ι) : A.X i ⟶ (K.truncLE' e).X i :=
   if hi : e.BoundaryLE i then
     K.liftCycles (φ.f i ≫ (K.restrictionXIso e rfl).hom) _ rfl (by simpa using hφ i hi _ rfl _) ≫
@@ -131,7 +142,7 @@ private noncomputable def f (i : ι) : A.X i ⟶ (K.truncLE' e).X i :=
     φ.f i ≫ (K.restrictionXIso e rfl).hom ≫ (K.truncLE'XIso e rfl hi).inv
 
 open scoped Classical in
-/-- `HomologicalComplex.liftTruncLE'.f` lifts the components of `φ`. -/
+/-- {name}`HomologicalComplex.liftTruncLE'.f` lifts the components of {lean}`φ`. -/
 @[reassoc]
 private lemma f_comp (i : ι) : f φ hφ i ≫ (K.truncLE'ToRestriction e).f i = φ.f i := by
   by_cases hi : e.BoundaryLE i
@@ -142,16 +153,17 @@ private lemma f_comp (i : ι) : f φ hφ i ≫ (K.truncLE'ToRestriction e).f i =
 
 end liftTruncLE'
 
-/-- A morphism `φ : A ⟶ K.restriction e` whose components at the boundary of `e` are killed by
-the differential of `K` factors through the canonical truncation `K.truncLE' e`. -/
+/-- A morphism {lean}`φ : A ⟶ K.restriction e` whose components at the boundary of {lean}`e` are
+killed by the differential of {lean}`K` factors through the canonical truncation
+{lean}`K.truncLE' e`. -/
 noncomputable def liftTruncLE' : A ⟶ K.truncLE' e where
   f := liftTruncLE'.f φ hφ
   comm' i j _ := by
     rw [← cancel_mono ((K.truncLE'ToRestriction e).f j), Category.assoc, Category.assoc,
       ← (K.truncLE'ToRestriction e).comm, liftTruncLE'.f_comp_assoc, liftTruncLE'.f_comp, φ.comm]
 
-/-- The defining property of `HomologicalComplex.liftTruncLE'`; it determines the lift, since
-`K.truncLE'ToRestriction e` is a monomorphism. -/
+/-- The defining property of {name}`HomologicalComplex.liftTruncLE'`; it determines the lift, since
+{lean}`K.truncLE'ToRestriction e` is a monomorphism. -/
 @[reassoc (attr := simp)]
 lemma liftTruncLE'_truncLE'ToRestriction :
     liftTruncLE' φ hφ ≫ K.truncLE'ToRestriction e = φ := by
@@ -221,15 +233,15 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
   (K : HomologicalComplex C c') (e : c.Embedding c') [∀ i', K.HasHomology i']
 
-/-- Away from the boundary of `e`, the projection `K ⟶ K.truncGE e` onto the canonical truncation
-is an isomorphism in each degree. -/
+/-- Away from the boundary of {lean}`e`, the projection {lean}`K ⟶ K.truncGE e` onto the canonical
+truncation is an isomorphism in each degree. -/
 lemma isIso_πTruncGE_f [e.IsTruncGE] {i : ι} {i' : ι'} (hi' : e.f i = i')
     (hi : ¬ e.BoundaryGE i) : IsIso ((K.πTruncGE e).f i') := by
   rw [πTruncGE, e.isIso_liftExtend_f_iff _ _ hi']
   exact K.isIso_restrictionToTruncGE' e i hi
 
-/-- Away from the boundary of `e`, the inclusion `K.truncLE e ⟶ K` of the canonical truncation is
-an isomorphism in each degree. -/
+/-- Away from the boundary of {lean}`e`, the inclusion {lean}`K.truncLE e ⟶ K` of the canonical
+truncation is an isomorphism in each degree. -/
 lemma isIso_ιTruncLE_f [e.IsTruncLE] {i : ι} {i' : ι'} (hi' : e.f i = i')
     (hi : ¬ e.BoundaryLE i) : IsIso ((K.ιTruncLE e).f i') := by
   -- The inclusion is defined as the opposite of the projection for the opposite complex.
@@ -250,8 +262,8 @@ section TruncGE
 
 variable [e.IsTruncGE]
 
-/-- The morphism `K.truncGE' e ⟶ L.truncGE' e` induced by a morphism `K ⟶ L` is additive in the
-morphism. -/
+/-- The morphism {lean}`K.truncGE' e ⟶ L.truncGE' e` induced by a morphism $`K \longrightarrow L` is
+additive in the morphism. -/
 @[simp]
 lemma truncGE'Map_add : truncGE'Map (φ + φ') e = truncGE'Map φ e + truncGE'Map φ' e := by
   ext i
@@ -259,8 +271,8 @@ lemma truncGE'Map_add : truncGE'Map (φ + φ') e = truncGE'Map φ e + truncGE'Ma
   · simp [truncGE'Map_f_eq_opcyclesMap _ _ hi rfl]
   · simp [truncGE'Map_f_eq _ _ hi rfl]
 
-/-- The morphism `K.truncGE e ⟶ L.truncGE e` induced by a morphism `K ⟶ L` is additive in the
-morphism. -/
+/-- The morphism {lean}`K.truncGE e ⟶ L.truncGE e` induced by a morphism $`K \longrightarrow L` is
+additive in the morphism. -/
 @[simp]
 lemma truncGEMap_add [HasZeroObject C] :
     truncGEMap (φ + φ') e = truncGEMap φ e + truncGEMap φ' e := by
@@ -268,8 +280,8 @@ lemma truncGEMap_add [HasZeroObject C] :
 
 end TruncGE
 
-/-- The morphism `K.truncLE e ⟶ L.truncLE e` induced by a morphism `K ⟶ L` is additive in the
-morphism. -/
+/-- The morphism {lean}`K.truncLE e ⟶ L.truncLE e` induced by a morphism $`K \longrightarrow L` is
+additive in the morphism. -/
 @[simp]
 lemma truncLEMap_add [e.IsTruncLE] [HasZeroObject C] :
     truncLEMap (φ + φ') e = truncLEMap φ e + truncLEMap φ' e := by
@@ -284,11 +296,13 @@ namespace ComplexShape.Embedding
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'} (e : c.Embedding c')
   (C : Type*) [Category* C] [Preadditive C] [HasZeroObject C] [CategoryWithHomology C]
 
-/-- The canonical truncation functor `K ↦ K.truncGE e` is additive. -/
+/-- The canonical truncation functor $`K \mapsto` {name}`HomologicalComplex.truncGE` of $`K` along
+{lean}`e` is additive. -/
 instance [e.IsTruncGE] : (e.truncGEFunctor C).Additive where
   map_add := HomologicalComplex.truncGEMap_add _ _ _
 
-/-- The canonical truncation functor `K ↦ K.truncLE e` is additive. -/
+/-- The canonical truncation functor $`K \mapsto` {name}`HomologicalComplex.truncLE` of $`K` along
+{lean}`e` is additive. -/
 instance [e.IsTruncLE] : (e.truncLEFunctor C).Additive where
   map_add := HomologicalComplex.truncLEMap_add _ _ _
 
@@ -303,10 +317,11 @@ open HomologicalComplex
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   (e : c.Embedding c') [e.IsTruncLE] (C : Type*) [Category* C] [Abelian C]
 
-/-- The cokernel sequences `K.truncLE e ⟶ K ⟶ cokernel (K.ιTruncLE e)` of
-`HomologicalComplex.shortComplexTruncLE`, functorially in the complex `K`. A morphism acts by
-`HomologicalComplex.truncLEMap` on the truncations and by the induced map on the cokernels. The
-body is exposed because the components of the image of a morphism are stated in terms of these
+/-- The cokernel sequences
+$`\operatorname{truncLE}_e K \xrightarrow{\iota} K \to \operatorname{coker}(\iota)` of
+{name}`HomologicalComplex.shortComplexTruncLE`, functorially in the complex $`K`. A morphism acts by
+{name}`HomologicalComplex.truncLEMap` on the truncations and by the induced map on the cokernels.
+The body is exposed because the components of the image of a morphism are stated in terms of these
 short complexes, so their types only make sense once its values unfold. -/
 @[expose]
 noncomputable def shortComplexTruncLEFunctor :
@@ -334,33 +349,33 @@ noncomputable def shortComplexTruncLEFunctor :
 
 variable {e C}
 
-/-- On objects, `ComplexShape.Embedding.shortComplexTruncLEFunctor` is
-`HomologicalComplex.shortComplexTruncLE`. -/
+/-- On objects, {name}`ComplexShape.Embedding.shortComplexTruncLEFunctor` is
+{name}`HomologicalComplex.shortComplexTruncLE`. -/
 @[simp]
 lemma shortComplexTruncLEFunctor_obj (K : HomologicalComplex C c') :
     (e.shortComplexTruncLEFunctor C).obj K = K.shortComplexTruncLE e := (rfl)
 
-/-- On truncations, `ComplexShape.Embedding.shortComplexTruncLEFunctor` acts by
-`HomologicalComplex.truncLEMap`. -/
+/-- On truncations, {name}`ComplexShape.Embedding.shortComplexTruncLEFunctor` acts by
+{name}`HomologicalComplex.truncLEMap`. -/
 @[simp]
 lemma shortComplexTruncLEFunctor_map_τ₁ {K L : HomologicalComplex C c'} (φ : K ⟶ L) :
     ((e.shortComplexTruncLEFunctor C).map φ).τ₁ = truncLEMap φ e := (rfl)
 
-/-- On the middle terms, `ComplexShape.Embedding.shortComplexTruncLEFunctor` acts by the given
+/-- On the middle terms, {name}`ComplexShape.Embedding.shortComplexTruncLEFunctor` acts by the given
 morphism. -/
 @[simp]
 lemma shortComplexTruncLEFunctor_map_τ₂ {K L : HomologicalComplex C c'} (φ : K ⟶ L) :
     ((e.shortComplexTruncLEFunctor C).map φ).τ₂ = φ := (rfl)
 
-/-- On the cokernels, `ComplexShape.Embedding.shortComplexTruncLEFunctor` acts by the map induced
-on the cokernels of `HomologicalComplex.ιTruncLE`. -/
+/-- On the cokernels, {name}`ComplexShape.Embedding.shortComplexTruncLEFunctor` acts by the map
+induced on the cokernels of {name}`HomologicalComplex.ιTruncLE`. -/
 @[simp]
 lemma shortComplexTruncLEFunctor_map_τ₃ {K L : HomologicalComplex C c'} (φ : K ⟶ L) :
     ((e.shortComplexTruncLEFunctor C).map φ).τ₃ =
       cokernel.map _ _ (truncLEMap φ e) φ (ιTruncLE_naturality φ e) := (rfl)
 
-/-- On the cokernels, `ComplexShape.Embedding.shortComplexTruncLEFunctor` is compatible with the
-cokernel projections. -/
+/-- On the cokernels, {name}`ComplexShape.Embedding.shortComplexTruncLEFunctor` is compatible with
+the cokernel projections. -/
 @[reassoc]
 lemma shortComplexTruncLE_g_comp_shortComplexTruncLEFunctor_map_τ₃
     {K L : HomologicalComplex C c'} (φ : K ⟶ L) :
@@ -379,14 +394,15 @@ open ComplexShape HomologicalComplex
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
   (K : CochainComplex C ℤ) [∀ i, K.HasHomology i]
 
-/-- The inclusion of degree `n` of the good truncation `τ_{≥ 0} K = K.truncLE' embeddingDownNat`
-into `K^{-n}`: an isomorphism for `n > 0`, and the inclusion of the cycles for `n = 0`. -/
+/-- The inclusion of degree {lean}`n` of the good truncation $`\tau_{\ge 0} K =`
+{lean}`K.truncLE' embeddingDownNat` into $`K^{-n}`: an isomorphism for $`n > 0`, and the inclusion
+of the cycles for $`n = 0`. -/
 noncomputable def truncLE'ToX (n : ℕ) : (K.truncLE' embeddingDownNat).X n ⟶ K.X (-n) :=
   (K.truncLE'ToRestriction embeddingDownNat).f n ≫
     (K.restrictionXIso embeddingDownNat (embeddingDownNat_f n)).hom
 
-/-- `CochainComplex.truncLE'ToX` is the comparison with the restriction, followed by the
-identification of degree `n` of the restriction with `K^{-n}`. -/
+/-- {name}`CochainComplex.truncLE'ToX` is the comparison with the restriction, followed by the
+identification of degree {lean}`n` of the restriction with $`K^{-n}`. -/
 lemma truncLE'ToX_def (n : ℕ) :
     K.truncLE'ToX n = (K.truncLE'ToRestriction embeddingDownNat).f n ≫
       (K.restrictionXIso embeddingDownNat (embeddingDownNat_f n)).hom := (rfl)
@@ -395,7 +411,7 @@ instance (n : ℕ) : Mono (K.truncLE'ToX n) := by
   rw [truncLE'ToX_def]
   infer_instance
 
-/-- The inclusions `CochainComplex.truncLE'ToX` commute with the differentials in positive
+/-- The inclusions {name}`CochainComplex.truncLE'ToX` commute with the differentials in positive
 degrees. -/
 @[reassoc]
 lemma truncLE'ToX_d_succ (n : ℕ) :
@@ -408,14 +424,14 @@ lemma truncLE'ToX_d_succ (n : ℕ) :
   rw [← reassoc_of% this]
   simp
 
-/-- Degree `0` of the good truncation lands in the cycles: it is killed by the differential. -/
+/-- Degree $`0` of the good truncation lands in the cycles: it is killed by the differential. -/
 @[reassoc]
 lemma truncLE'ToX_zero_d (j : ℤ) : K.truncLE'ToX 0 ≫ K.d (-((0 : ℕ) : ℤ)) j = 0 := by
   rw [truncLE'ToX, Category.assoc]
   exact K.truncLE'ToRestriction_f_comp_d _ _ ((boundaryLE_embeddingDownNat_iff 0).2 rfl) j
 
 variable {K} in
-/-- The inclusions `CochainComplex.truncLE'ToX` are natural. -/
+/-- The inclusions {name}`CochainComplex.truncLE'ToX` are natural. -/
 @[reassoc (attr := simp)]
 lemma truncLE'Map_f_truncLE'ToX {L : CochainComplex C ℤ} [∀ i, L.HasHomology i] (f : K ⟶ L)
     (n : ℕ) :

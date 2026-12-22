@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.DGCategory
 public import TauCeti.CategoryTheory.DG.Preadditive
 
+set_option doc.verso true
+
 /-!
 # Closed morphisms of curved differential graded right modules
 
@@ -16,7 +18,7 @@ category of the existing curved DG enrichment. A closed morphism is a right-line
 preserves the internal grading and commutes with the module differentials. A right-linear
 equivalence preserving the grading and differential gives an isomorphism in that category.
 
-The category and its morphisms remain `CategoryTheory.ForgetEnrichment`; the constructors use
+The category and its morphisms remain {name}`CategoryTheory.ForgetEnrichment`; the constructors use
 the existing identification with zero-cocycles of the curved Hom complex.
 -/
 

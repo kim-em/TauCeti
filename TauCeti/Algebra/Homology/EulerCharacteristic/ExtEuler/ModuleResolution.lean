@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Resolution
 -- Non-public: Hom-finiteness of finitely generated modules is used only inside a proof.
 import TauCeti.Algebra.Category.ModuleCat.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext-Euler admissibility from module resolutions
@@ -21,8 +24,8 @@ finitely generated modules over a finite-dimensional algebra.
 
 ## Main results
 
-* `TauCeti.isEulerAdmissibleOn_isFG`: if every finitely generated module has a finite resolution
-  by finitely generated projectives, every pair of finitely generated modules is
+* {forward}`TauCeti.isEulerAdmissibleOn_isFG`: if every finitely generated module has a finite
+  resolution by finitely generated projectives, every pair of finitely generated modules is
   Euler-admissible.
 -/
 
@@ -39,8 +42,8 @@ variable {k : Type*} [Field k] {A : Type u} [Ring A] [Algebra k A]
 
 variable (k) in
 /-- If every finitely generated module over a finite-dimensional algebra has a finite resolution by
-finitely generated projectives, then every pair of finitely generated modules is
-Euler-admissible: the resolution bounds the `Ext` groups, and the Hom spaces from its terms are
+finitely generated projectives, then every pair of finitely generated modules is Euler-admissible:
+the resolution bounds the $`\operatorname{Ext}` groups, and the Hom spaces from its terms are
 finite-dimensional. -/
 theorem isEulerAdmissibleOn_isFG [FiniteDimensional k A]
     (h : ModuleCat.isFG A ≤

@@ -8,53 +8,61 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.DerivedHom
 public import TauCeti.Algebra.Homology.InternalHomComplex.Homotopy
 public import TauCeti.Algebra.Homology.InternalHomComplex.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived internal Hom of unbounded complexes
 
-Let `C` be a closed monoidal abelian category with countable products in which every cochain
-complex, with no boundedness assumption, has a K-injective replacement; for instance the
-category of `𝒪_X`-modules on a scheme `X`. The derived internal Hom
-`TauCeti.derivedInternalHom C : D(C)ᵒᵖ ⥤ D(C) ⥤ D(C)` sends `K` and `L` to the internal Hom
-complex `CochainComplex.internalHomComplex I J` between their K-injective replacements `I` and `J`.
-It is functorial in both variables because the replacement functor
-`TauCeti.kInjectiveReplacement` is, and because the internal Hom complex descends to homotopy
-categories (`TauCeti.internalHomComplexHomotopyFunctor`).
+Let $`C` be a closed monoidal abelian category with countable products in which every cochain
+complex, with no boundedness assumption, has a K-injective replacement; for instance the category of
+$`\mathcal{O}_X`-modules on a scheme $`X`. The derived internal Hom
+{forward}`TauCeti.derivedInternalHom`, a functor from $`D(C)^{\mathrm{op}}` to the functors
+$`D(C) \to D(C)`, sends $`K` and $`L` to the internal Hom complex
+{name}`CochainComplex.internalHomComplex` applied to $`I` and $`J` between their K-injective
+replacements $`I` and $`J`. It is functorial in both variables because the replacement functor
+{name}`TauCeti.kInjectiveReplacement` is, and because the internal Hom complex descends to homotopy
+categories ({name}`TauCeti.internalHomComplexHomotopyFunctor`).
 
-The derived internal Hom `R𝓗om(K, L)` of [Stacks, Section 20.42 (08DH)] is the internal Hom
-complex `𝓗om^•(K, J)` from the complex `K` itself into a K-injective replacement `J` of `L`.
-Replacing `K` by `I` as well does not change it when `𝓗om^•(-, J)` sends quasi-isomorphisms to
-quasi-isomorphisms. This holds when `C` has a separating family of objects `G` for which `- ⊗ G`
-preserves acyclic complexes (`TauCeti.quasiIso_internalHomComplexPrecomp`), as the extensions by
-zero `j_! 𝒪_U` of the structure sheaves of opens do for `C = X.Modules`. Under this hypothesis
-`TauCeti.derivedInternalHomQObjObjIso` identifies `R𝓗om(K, L)` with `𝓗om^•(K, J)`.
+The derived internal Hom $`R\mathcal{H}om(K, L)` of \[Stacks, Section 20.42 (08DH)\] is the internal
+Hom complex $`\mathcal{H}om^\bullet(K, J)` from the complex $`K` itself into a K-injective
+replacement $`J` of $`L`. Replacing $`K` by $`I` as well does not change it when
+$`\mathcal{H}om^\bullet(-, J)` sends quasi-isomorphisms to quasi-isomorphisms. This holds when $`C`
+has a separating family of objects $`G` for which $`- \otimes G` preserves acyclic complexes
+({name}`TauCeti.quasiIso_internalHomComplexPrecomp`), as the extensions by zero $`j_! \mathcal{O}_U`
+of the structure sheaves of opens do for $`C` the category of $`\mathcal{O}_X`-modules on $`X`.
+Under this hypothesis {forward}`TauCeti.derivedInternalHomQObjObjIso` identifies
+$`R\mathcal{H}om(K, L)` with $`\mathcal{H}om^\bullet(K, J)`.
 
-The global sections `Hom(𝟙, -)` of the internal Hom complex `𝓗om^•(I, J)` representing
-`R𝓗om(K, L)` form the Hom complex of `I` and `J`, which represents the derived Hom complex
-`TauCeti.derivedHom ℤ C` (`TauCeti.globalSectionsDerivedInternalHomIso`). Its cohomology is
-therefore the group of morphisms `K ⟶ L⟦n⟧` in the derived category
-(`TauCeti.globalSectionsDerivedInternalHomHomologyAddEquiv`).
+The global sections $`\operatorname{Hom}(𝟙, -)` of the internal Hom complex
+$`\mathcal{H}om^\bullet(I, J)` representing $`R\mathcal{H}om(K, L)` form the Hom complex of $`I` and
+$`J`, which represents the derived Hom complex $`\operatorname{derivedHom}(\mathbb{Z}, C)`
+({forward}`TauCeti.globalSectionsDerivedInternalHomIso`). Its cohomology is therefore the group of
+morphisms $`K \longrightarrow L[n]` in the derived category
+({forward}`TauCeti.globalSectionsDerivedInternalHomHomologyAddEquiv`).
 
 ## Main definitions
 
-* `TauCeti.derivedInternalHom`: the derived internal Hom bifunctor.
-* `TauCeti.derivedInternalHomQObjObjIso`: given a separating family of objects `G` for which
-  `- ⊗ G` preserves acyclic complexes, `R𝓗om(K, L)` is the internal Hom complex from `K` into the
-  K-injective replacement of `L`.
-* `TauCeti.derivedInternalHomObjIsoOfQuasiIso`: under the same hypothesis, `R𝓗om(L, -)` is
-  computed by the internal Hom complex out of any complex with a quasi-isomorphism to the
-  K-injective replacement of `L`.
-* `TauCeti.globalSectionsDerivedInternalHomIso`: the global sections of the internal Hom complex
-  representing `R𝓗om(K, L)` represent the derived Hom complex `RHom(K, L)`.
-* `TauCeti.globalSectionsDerivedInternalHomHomologyAddEquiv`: their `n`-th cohomology is
-  `K ⟶ L⟦n⟧`.
+* {forward}`TauCeti.derivedInternalHom`: the derived internal Hom bifunctor.
+* {forward}`TauCeti.derivedInternalHomQObjObjIso`: given a separating family of objects $`G` for
+  which $`- \otimes G` preserves acyclic complexes, $`R\mathcal{H}om(K, L)` is the internal Hom
+  complex from $`K` into the K-injective replacement of $`L`.
+* {forward}`TauCeti.derivedInternalHomObjIsoOfQuasiIso`: under the same hypothesis,
+  $`R\mathcal{H}om(L, -)` is computed by the internal Hom complex out of any complex with a
+  quasi-isomorphism to the K-injective replacement of $`L`.
+* {forward}`TauCeti.globalSectionsDerivedInternalHomIso`: the global sections of the internal Hom
+  complex representing $`R\mathcal{H}om(K, L)` represent the derived Hom complex
+  $`R\operatorname{Hom}(K, L)`.
+* {forward}`TauCeti.globalSectionsDerivedInternalHomHomologyAddEquiv`: their $`n`-th cohomology is
+  $`K \longrightarrow L[n]`.
 
 ## References
 
 * [Stacks Project, Section 20.42 (08DH)](https://stacks.math.columbia.edu/tag/08DH) and
   [Stacks Project, Section 21.35 (08J7)](https://stacks.math.columbia.edu/tag/08J7).
-* The construction follows `TauCeti.derivedHom` for the `R`-linear Hom complex.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* The construction follows {name}`TauCeti.derivedHom` for the $`R`-linear Hom complex.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 -/
 
 public section
@@ -71,9 +79,9 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
   [MonoidalClosed C] [HasCountableProducts C] [HasKInjectiveResolutions C]
   [HasDerivedCategory.{w} C]
 
-/-- The derived internal Hom `R𝓗om(K, L)` of objects `K` and `L` of the derived category of a
-closed monoidal abelian category `C`: the internal Hom complex between the K-injective
-replacements of `K` and `L`. -/
+/-- The derived internal Hom $`R\mathcal{H}om(K, L)` of objects $`K` and $`L` of the derived
+category of a closed monoidal abelian category {lean}`C`: the internal Hom complex between the
+K-injective replacements of $`K` and $`L`. -/
 -- Expose the composite so that its values on objects and morphisms have computed types.
 @[expose]
 def derivedInternalHom : (DerivedCategory C)ᵒᵖ ⥤ DerivedCategory C ⥤ DerivedCategory C :=
@@ -107,11 +115,11 @@ lemma derivedInternalHom_map_app {K K' : DerivedCategory C} (f : K' ⟶ K) (L : 
         ((kInjectiveReplacement C).map f).op).app ((kInjectiveReplacement C).obj L)) :=
   (rfl)
 
-/-- Let `C` have a separating family `P` of objects `G` for which `- ⊗ G` preserves acyclic
-complexes. Then the derived internal Hom `R𝓗om(K, L)` of a cochain complex `K` is the internal
-Hom complex `𝓗om^•(K, J)` from `K` itself into the K-injective replacement `J` of `L`, as in
-[Stacks, Section 20.42 (08DH)]. The isomorphism is induced by a quasi-isomorphism from `K` to its
-K-injective replacement. -/
+/-- Let {lean}`C` have a separating family {lean}`P` of objects $`G` for which $`- \otimes G`
+preserves acyclic complexes. Then the derived internal Hom $`R\mathcal{H}om(K, L)` of a cochain
+complex {lean}`K` is the internal Hom complex $`\mathcal{H}om^\bullet(K, J)` from {lean}`K` itself
+into the K-injective replacement $`J` of {lean}`L`, as in \[Stacks, Section 20.42 (08DH)\]. The
+isomorphism is induced by a quasi-isomorphism from {lean}`K` to its K-injective replacement. -/
 def derivedInternalHomQObjObjIso {P : ObjectProperty C} (hP : P.IsSeparating)
     (hPacyclic : ∀ G, P G → ∀ X : CochainComplex C ℤ, X.Acyclic →
       (((tensorRight G).mapHomologicalComplex _).obj X).Acyclic)
@@ -132,10 +140,11 @@ def derivedInternalHomQObjObjIso {P : ObjectProperty C} (hP : P.IsSeparating)
       (internalHomComplexPrecomp s ((kInjectiveReplacement C).obj L).as))) hs ≪≫
     (quotientCompQhIso C).app _
 
-/-- Let `C` have a separating family of objects `G` for which `- ⊗ G` preserves acyclic
-complexes. If `p : K ⟶ I` is a quasi-isomorphism to the K-injective replacement `I` of `L`, the
-derived internal Hom `R𝓗om(L, -)` is the internal Hom complex out of `K` into K-injective
-replacements; the isomorphism is precomposition with `p`. -/
+/-- Let {lean}`C` have a separating family of objects $`G` for which $`- \otimes G` preserves
+acyclic complexes. If $`p : K \longrightarrow I` is a quasi-isomorphism to the K-injective
+replacement $`I` of {lean}`L`, the derived internal Hom $`R\mathcal{H}om(L, -)` is the internal Hom
+complex out of {lean}`K` into K-injective replacements; the isomorphism is precomposition with
+{lean}`p`. -/
 def derivedInternalHomObjIsoOfQuasiIso {S : ObjectProperty C} (hS : S.IsSeparating)
     (hSacyclic : ∀ G, S G → ∀ X : CochainComplex C ℤ, X.Acyclic →
       (((tensorRight G).mapHomologicalComplex _).obj X).Acyclic)
@@ -159,8 +168,9 @@ def derivedInternalHomObjIsoOfQuasiIso {S : ObjectProperty C} (hS : S.IsSeparati
     exact h
   @asIso _ _ _ _ _ this
 
-/-- The component of `derivedInternalHomObjIsoOfQuasiIso` at `M` is the image of precomposition
-with `p` on the internal Hom complex into the K-injective replacement of `M`. -/
+/-- The component of {name}`derivedInternalHomObjIsoOfQuasiIso` at {lean}`M` is the image of
+precomposition with {lean}`p` on the internal Hom complex into the K-injective replacement of
+{lean}`M`. -/
 @[simp]
 lemma derivedInternalHomObjIsoOfQuasiIso_hom_app {S : ObjectProperty C} (hS : S.IsSeparating)
     (hSacyclic : ∀ G, S G → ∀ X : CochainComplex C ℤ, X.Acyclic →
@@ -176,9 +186,10 @@ section GlobalSections
 
 variable [HasDerivedCategory.{w'} (ModuleCat.{v} ℤ)]
 
-/-- The global sections `Hom(𝟙, 𝓗om^•(I, J))` of the internal Hom complex between the
-K-injective replacements `I` and `J` of `K` and `L`, which represents `R𝓗om(K, L)`, represent the
-derived Hom complex `RHom(K, L)` of abelian groups. -/
+/-- The global sections $`\operatorname{Hom}(\mathbb{1}, \mathcal{H}om^\bullet(I, J))` of the
+internal Hom complex between the K-injective replacements $`I` and $`J` of {lean}`K` and {lean}`L`,
+which represents $`R\mathcal{H}om(K, L)`, represent the derived Hom complex
+$`R\operatorname{Hom}(K, L)` of abelian groups. -/
 def globalSectionsDerivedInternalHomIso (K L : DerivedCategory C) :
     Qh.obj ((HomotopyCategory.quotient _ _).obj
       ((((linearCoyoneda ℤ C).obj (op (𝟙_ C))).mapHomologicalComplex _).obj
@@ -188,8 +199,9 @@ def globalSectionsDerivedInternalHomIso (K L : DerivedCategory C) :
   Qh.mapIso ((HomotopyCategory.quotient _ _).mapIso
     (globalSectionsInternalHomComplexIso _ _))
 
-/-- The `n`-th cohomology of the global sections `Hom(𝟙, 𝓗om^•(I, J))` of the internal Hom
-complex representing `R𝓗om(K, L)` is the group of morphisms `K ⟶ L⟦n⟧` in the derived
+/-- The {lean}`n`-th cohomology of the global sections
+$`\operatorname{Hom}(\mathbb{1}, \mathcal{H}om^\bullet(I, J))` of the internal Hom complex
+representing $`R\mathcal{H}om(K, L)` is the group of morphisms {lean}`K ⟶ L⟦n⟧` in the derived
 category. -/
 def globalSectionsDerivedInternalHomHomologyAddEquiv (K L : DerivedCategory C) (n : ℤ) :
     ((((linearCoyoneda ℤ C).obj (op (𝟙_ C))).mapHomologicalComplex _).obj

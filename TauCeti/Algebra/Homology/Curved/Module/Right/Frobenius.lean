@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Exact
 public import TauCeti.CategoryTheory.Exact.Frobenius
 
+set_option doc.verso true
+
 /-!
 # The Frobenius structure on curved right modules
 
@@ -22,9 +24,9 @@ with the curved differentials.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
-* The Tau Ceti contributors, `TauCeti.Algebra.Homology.Curved.Frobenius`: the extension, lift,
-  and retract arguments adapt its componentwise split Frobenius construction.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
+* The Tau Ceti contributors, {module -checked}`TauCeti.Algebra.Homology.Curved.Frobenius`: the
+  extension, lift, and retract arguments adapt its componentwise split Frobenius construction.
 -/
 
 public section
@@ -124,7 +126,7 @@ theorem gradedSplitExact_isProjective_of_isZero_homotopy
   erw [← differential_closedHom p, hs, hs, differential_closedHom g,
     ← map_add, hk]
 
-/-- The injective presentation `M → Cone(id M) → M[1]`. -/
+/-- The injective presentation $`M \to \operatorname{Cone}(\operatorname{id}(M)) \to M[1]`. -/
 -- Exposed so that its middle and cokernel terms are definitionally the identity cone and the
 -- shift, which the typing of the maps between these presentations requires.
 @[expose] noncomputable def coneIdentityInjectivePresentation

@@ -7,28 +7,35 @@ module
 
 public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
 public import Mathlib.Algebra.Homology.HomologySequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the homology of a restricted complex
 
-Let `e : c.Embedding c'` be an embedding of complex shapes which reflects the relations. Mathlib
-identifies the cycles, opcycles and homology of the restriction of a complex `K` along `e` in degree
-`j` with those of `K` in degree `e.f j` (`HomologicalComplex.restrictionCyclesIso`,
-`HomologicalComplex.restrictionOpcyclesIso`, `HomologicalComplex.restrictionHomologyIso`). This file
-shows that these identifications are natural in the complex, and that the identifications of
-opcycles and cycles are compatible with the maps `HomologicalComplex.opcyclesToCycles`. These
-identities require homology only in the degrees involved, in a category with zero morphisms. They
-are the restriction counterparts of `HomologicalComplex.extendOpcyclesIso_hom_naturality` and
-`HomologicalComplex.extendHomologyIso_hom_naturality`.
+Let $`e` of type {name}`ComplexShape.Embedding` from $`c` to $`c'` be an embedding of complex shapes
+which reflects the relations. Mathlib identifies the cycles, opcycles and homology of the
+restriction of a complex $`K` along $`e` in degree $`j` with those of $`K` in degree $`f(j)`, with
+$`f` the map {name}`ComplexShape.Embedding.f` of $`e`
+({name}`HomologicalComplex.restrictionCyclesIso`, {name}`HomologicalComplex.restrictionOpcyclesIso`,
+{name}`HomologicalComplex.restrictionHomologyIso`). This file shows that these identifications are
+natural in the complex, and that the identifications of opcycles and cycles are compatible with the
+maps {name}`HomologicalComplex.opcyclesToCycles`. These identities require homology only in the
+degrees involved, in a category with zero morphisms. They are the restriction counterparts of
+{name (scope := "TauCeti.Algebra.Homology.Embedding.ExtendHomology.Basic")}`HomologicalComplex.extendOpcyclesIso_hom_naturality`
+and
+{name (scope := "Mathlib.Algebra.Homology.Embedding.ExtendHomology")}`HomologicalComplex.extendHomologyIso_hom_naturality`.
 
 ## Main results
 
-* `HomologicalComplex.restrictionCyclesIso_hom_naturality`,
-  `HomologicalComplex.restrictionOpcyclesIso_hom_naturality`,
-  `HomologicalComplex.restrictionHomologyIso_hom_naturality`: the identifications of the cycles,
-  opcycles and homology of a restricted complex are natural.
-* `HomologicalComplex.restrictionOpcyclesIso_hom_opcyclesToCycles`: the identifications of the
-  opcycles and cycles of a restricted complex are compatible with `opcyclesToCycles`.
+* {forward}`HomologicalComplex.restrictionCyclesIso_hom_naturality`,
+  {forward}`HomologicalComplex.restrictionOpcyclesIso_hom_naturality`,
+  {forward}`HomologicalComplex.restrictionHomologyIso_hom_naturality`: the identifications of the
+  cycles, opcycles and homology of a restricted complex are natural.
+* {forward}`HomologicalComplex.restrictionOpcyclesIso_hom_opcyclesToCycles`: the identifications of
+  the opcycles and cycles of a restricted complex are compatible with
+  {name}`HomologicalComplex.opcyclesToCycles`.
 -/
 
 public section
@@ -75,7 +82,7 @@ lemma restrictionHomologyIso_hom_naturality (i j k : ι) (hi : c.prev j = i)
 
 variable (K) in
 /-- The identifications of the opcycles and cycles of a restricted complex are compatible with the
-maps `opcyclesToCycles`. -/
+maps {name}`opcyclesToCycles`. -/
 @[reassoc]
 lemma restrictionOpcyclesIso_hom_opcyclesToCycles (i₀ i j k : ι) (h₀ : c.prev i = i₀)
     (hk : c.next j = k) {i₀' i' j' k' : ι'} (h₀' : e.f i₀ = i₀') (hi' : e.f i = i')

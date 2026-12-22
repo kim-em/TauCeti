@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.FiniteLength
 public import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Euler-admissibility from simple modules
@@ -18,32 +21,37 @@ internal finiteness and eventual cohomological vanishing propagate through grade
 series. The algebra need not itself be finite-dimensional for these two criteria.
 
 Together with the shift-admissibility results in
-`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Shift`, they let an exhaustive family
-of simples up to shift supply the finiteness data for a q-Euler form: over a finite-dimensional
-graded algebra, every pair of finite graded modules is graded Euler-admissible exactly when every
-pair of members of the family is.
+{module}`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Shift`, they let an exhaustive
+family of simples up to shift supply the finiteness data for a q-Euler form: over a
+finite-dimensional graded algebra, every pair of finite graded modules is graded Euler-admissible
+exactly when every pair of members of the family is.
 
 ## Main results
 
-* `TauCeti.isEulerAdmissible_of_finite_of_forall_simple`,
-  `TauCeti.isGradedEulerAdmissible_of_finite_of_forall_simple`, and
-  `TauCeti.isSlicewiseEulerAdmissible_of_finite_of_forall_simple`: ordinary, graded, and slicewise
-  admissibility against a fixed target can be tested on finite-dimensional simple sources.
-* `TauCeti.isEulerAdmissible_of_finite_of_forall_simple_right`,
-  `TauCeti.isGradedEulerAdmissible_of_finite_of_forall_simple_right`, and
-  `TauCeti.isSlicewiseEulerAdmissible_of_finite_of_forall_simple_right`: ordinary, graded, and
-  slicewise admissibility from a fixed source can be tested on finite-dimensional simple targets.
-* `TauCeti.isGradedEulerAdmissibleOn_gradedFiniteModules_iff`: every pair of finite graded modules
-  is graded Euler-admissible exactly when every pair drawn from an exhaustive family of graded
-  simples is.
+* {forward}`TauCeti.isEulerAdmissible_of_finite_of_forall_simple`,
+  {forward}`TauCeti.isGradedEulerAdmissible_of_finite_of_forall_simple`, and
+  {forward}`TauCeti.isSlicewiseEulerAdmissible_of_finite_of_forall_simple`: ordinary, graded, and
+  slicewise admissibility against a fixed target can be tested on finite-dimensional simple sources.
+* {forward}`TauCeti.isEulerAdmissible_of_finite_of_forall_simple_right`,
+  {forward}`TauCeti.isGradedEulerAdmissible_of_finite_of_forall_simple_right`, and
+  {forward}`TauCeti.isSlicewiseEulerAdmissible_of_finite_of_forall_simple_right`: ordinary, graded,
+  and slicewise admissibility from a fixed source can be tested on finite-dimensional simple
+  targets.
+* {forward}`TauCeti.isGradedEulerAdmissibleOn_gradedFiniteModules_iff`: every pair of finite graded
+  modules is graded Euler-admissible exactly when every pair drawn from an exhaustive family of
+  graded simples is.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7.
 
-The composition-series inductions use `GradedModuleCat.finite_induction`; the extension
-steps use `IsGradedEulerAdmissible.of_shortExact₂'` and `IsGradedEulerAdmissible.of_shortExact₂`.
+The composition-series inductions use
+{name (full := TauCeti.GradedModuleCat.finite_induction)}`GradedModuleCat.finite_induction`; the
+extension steps use
+{name (full := TauCeti.IsGradedEulerAdmissible.of_shortExact₂')}`IsGradedEulerAdmissible.of_shortExact₂'`
+and
+{name (full := TauCeti.IsGradedEulerAdmissible.of_shortExact₂)}`IsGradedEulerAdmissible.of_shortExact₂`.
 -/
 
 public section
@@ -61,8 +69,8 @@ section Simple
 
 variable [HasExt.{w} (GradedModuleCat.{v} 𝒜)]
 
-/-- Ordinary Euler-admissibility in `GradedModuleCat 𝒜` against a fixed target can be tested on
-finite-dimensional simple graded sources. -/
+/-- Ordinary Euler-admissibility in {lean}`GradedModuleCat 𝒜` against a fixed target can be tested
+on finite-dimensional simple graded sources. -/
 theorem isEulerAdmissible_of_finite_of_forall_simple (Y : GradedModuleCat.{v} 𝒜)
     (h : ∀ S : GradedModuleCat.{v} 𝒜, Module.Finite k S → Simple S → IsEulerAdmissible.{w} k S Y)
     (X : GradedModuleCat.{v} 𝒜) [Module.Finite k X] :
@@ -71,9 +79,9 @@ theorem isEulerAdmissible_of_finite_of_forall_simple (Y : GradedModuleCat.{v} �
     (fun _ hM ↦ IsEulerAdmissible.of_isZero_left k hM) h
     (fun hS h₁ h₃ ↦ h₁.of_shortExact₂' hS h₃)
 
-/-- Ordinary Euler-admissibility in `GradedModuleCat 𝒜` from a fixed source can be tested on
+/-- Ordinary Euler-admissibility in {lean}`GradedModuleCat 𝒜` from a fixed source can be tested on
 finite-dimensional simple graded targets. This is the target counterpart of
-`TauCeti.isEulerAdmissible_of_finite_of_forall_simple`. -/
+{name}`TauCeti.isEulerAdmissible_of_finite_of_forall_simple`. -/
 theorem isEulerAdmissible_of_finite_of_forall_simple_right (X : GradedModuleCat.{v} 𝒜)
     (h : ∀ T : GradedModuleCat.{v} 𝒜, Module.Finite k T → Simple T → IsEulerAdmissible.{w} k X T)
     (Y : GradedModuleCat.{v} 𝒜) [Module.Finite k Y] :
@@ -97,7 +105,7 @@ theorem isGradedEulerAdmissible_of_finite_of_forall_simple
 /-- Admissibility from a fixed source against every finite-dimensional simple target implies
 admissibility against all finite-dimensional graded targets, for any chosen internal-shift
 autoequivalence. This is the target counterpart of
-`TauCeti.isGradedEulerAdmissible_of_finite_of_forall_simple`. -/
+{name}`TauCeti.isGradedEulerAdmissible_of_finite_of_forall_simple`. -/
 theorem isGradedEulerAdmissible_of_finite_of_forall_simple_right
     (e : GradedModuleCat.{v} 𝒜 ≌ GradedModuleCat.{v} 𝒜) (X : GradedModuleCat.{v} 𝒜)
     (h : ∀ T : GradedModuleCat.{v} 𝒜, Module.Finite k T → Simple T →
@@ -124,7 +132,7 @@ theorem isSlicewiseEulerAdmissible_of_finite_of_forall_simple
 /-- Slicewise Euler-admissibility from a fixed source against every finite-dimensional simple
 target implies slicewise Euler-admissibility against all finite-dimensional graded targets, for any
 chosen internal-shift autoequivalence. This is the target counterpart of
-`TauCeti.isSlicewiseEulerAdmissible_of_finite_of_forall_simple`. -/
+{name}`TauCeti.isSlicewiseEulerAdmissible_of_finite_of_forall_simple`. -/
 theorem isSlicewiseEulerAdmissible_of_finite_of_forall_simple_right
     (e : GradedModuleCat.{v} 𝒜 ≌ GradedModuleCat.{v} 𝒜) (X : GradedModuleCat.{v} 𝒜)
     (h : ∀ T : GradedModuleCat.{v} 𝒜, Module.Finite k T → Simple T →
@@ -143,10 +151,10 @@ section Exhaustive
 
 variable {I : Type*} [Module.Finite k A] [HasExt.{w} (GradedModuleCat.{uA} 𝒜)]
 
-/-- **Graded Euler-admissibility of finite graded modules is decided on simples.** Over a
-finite-dimensional graded algebra, let `S` be an exhaustive family of graded simples up to
+/-- *Graded Euler-admissibility of finite graded modules is decided on simples.* Over a
+finite-dimensional graded algebra, let {lean}`S` be an exhaustive family of graded simples up to
 internal shift. Every pair of finite graded modules is graded Euler-admissible exactly when every
-pair `(S i, S j)` is. -/
+pair $`(S(i), S(j))` is. -/
 theorem isGradedEulerAdmissibleOn_gradedFiniteModules_iff
     {S : I → (gradedFiniteModules 𝒜).FullSubcategory} (hS : IsExhaustiveGradedSimpleFamily S) :
     IsGradedEulerAdmissibleOn.{w} (k := k) (e := GradedModuleCat.shift 𝒜)

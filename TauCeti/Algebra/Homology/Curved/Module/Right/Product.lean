@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Products
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Small products of curved differential graded right modules
 
@@ -28,9 +30,11 @@ No centrality or zero-curvature hypothesis is imposed.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
-* The Tau Ceti contributors, `Curved.Module.Right.Coproduct`: the quotient universal-property
-  proof is dualized, using homogeneous product lifts in place of direct-sum descent.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
+* The Tau Ceti contributors,
+  {module -checked}`TauCeti.Algebra.Homology.Curved.Module.Right.Coproduct`: the quotient
+  universal-property proof is dualized, using homogeneous product lifts in place of direct-sum
+  descent.
 -/
 
 public section
@@ -332,7 +336,7 @@ instance : PreservesLimit
   preservesLimit_of_preserves_limit_cone (closedProductFanIsLimit M)
     ((isLimitMapConeFanMkEquiv _ _ _).symm (homotopyProductFanIsLimit M))
 
-/-- The quotient functor preserves all products indexed by `J`. -/
+/-- The quotient functor preserves all products indexed by {lean}`J`. -/
 instance : PreservesLimitsOfShape (Discrete J)
     (dgClosedToHomotopy R (C := CurvedDGRightModuleCat.{u, u, u} h)) :=
   ⟨fun {F} ↦ preservesLimit_of_iso_diagram (K₁ := Discrete.functor fun j ↦

@@ -14,53 +14,59 @@ public import TauCeti.Algebra.Category.GradedModuleCat.MinimalResolution
 public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.Algebra.DualNumber.Grading
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bigraded `Ext` over the graded dual numbers
+# Bigraded {name (full := CategoryTheory.Abelian.Ext)}`Ext` over the graded dual numbers
 
-Let `k` be a commutative ring and grade the dual numbers `A = k[ε]` with `ε` in degree two
-(`TauCeti.dualNumberIntegerGrade`). The residue module `S = A/(ε)` is concentrated in degree zero.
-Multiplication by `ε` raises degrees by two, so the ungraded periodic resolution of `S` becomes
-the graded projective resolution
+Let $`k` be a commutative ring and grade the dual numbers $`A = k[\varepsilon]` with $`\varepsilon`
+in degree two ({name}`TauCeti.dualNumberIntegerGrade`). The residue module $`S = A/(\varepsilon)` is
+concentrated in degree zero. Multiplication by $`\varepsilon` raises degrees by two, so the ungraded
+periodic resolution of $`S` becomes the graded projective resolution
 
-```text
+```
 ⋯ ⟶ A{4} --ε--> A{2} --ε--> A ⟶ S ⟶ 0
 ```
 
-whose `n`th term `A{2n}` is generated in internal degree `2n`. Its differentials take values in
-`A₊ = (ε)`, so it is minimal, and graded Hom from it into any internal shift of `S` has zero
-differentials. Hence `Extⁿ(S, S{j})` is the degree-`2n` piece of `S{j}`, that is the degree
-`2n - j` piece of `S`. Over a field this gives
+whose $`n`th term $`A\{2n\}` is generated in internal degree $`2n`. Its differentials take values in
+$`A_+ = (\varepsilon)`, so it is minimal, and graded Hom from it into any internal shift of $`S` has
+zero differentials. Hence $`\operatorname{Ext}^n(S, S\{j\})` is the degree-$`2n` piece of $`S\{j\}`,
+that is the degree $`2n - j` piece of $`S`. Over a field this gives
 
-```text
+```
 dim_k Extⁿ(S, S{j}) = 1 if j = 2n, and 0 otherwise.
 ```
 
 Thus every cohomological degree carries exactly one internal degree, and no cohomological degree
-vanishes. This is the graded refinement of `TauCeti.finrank_ext_dualNumberResidue`.
+vanishes. This is the graded refinement of
+{name (scope := "TauCeti.Algebra.Homology.Ext.DualNumbers")}`TauCeti.finrank_ext_dualNumberResidue`.
 
 ## Main definitions
 
-* `TauCeti.dualNumberGradedResidue`: the graded residue module `S = A/(ε)`, the graded head of
-  `A`.
-* `TauCeti.dualNumberGradedResolution`: the `ε`-periodic graded projective resolution of `S`,
-  with `n`th term `A{2n}` (`TauCeti.dualNumberGradedResolution_termObj`).
-* `TauCeti.extDualNumberGradedResidueShiftEquiv`: the `k`-linear equivalence
-  `Extⁿ(S, S{j}) ≃ₗ[k] S_{2n - j}`.
+* {forward}`TauCeti.dualNumberGradedResidue`: the graded residue module $`S = A/(\varepsilon)`, the
+  graded head of $`A`.
+* {forward}`TauCeti.dualNumberGradedResolution`: the $`\varepsilon`-periodic graded projective
+  resolution of $`S`, with $`n`th term $`A\{2n\}`
+  ({forward}`TauCeti.dualNumberGradedResolution_termObj`).
+* {forward}`TauCeti.extDualNumberGradedResidueShiftEquiv`: the $`k`-linear equivalence
+  $`\operatorname{Ext}^n(S, S\{j\}) \simeq_{k} S_{2n - j}`.
 
 ## Main results
 
-* `TauCeti.isMinimal_dualNumberGradedResolution`: the periodic graded resolution is minimal.
-* `TauCeti.finrank_dualNumberGradedResidue_piece`: `S` is one-dimensional, in degree zero.
-* `TauCeti.finrank_ext_dualNumberGradedResidue_shiftObj`: over a field,
-  `dim_k Extⁿ(S, S{j})` is `1` if `j = 2n` and `0` otherwise.
+* {forward}`TauCeti.isMinimal_dualNumberGradedResolution`: the periodic graded resolution is
+  minimal.
+* {forward}`TauCeti.finrank_dualNumberGradedResidue_piece`: $`S` is one-dimensional, in degree zero.
+* {forward}`TauCeti.finrank_ext_dualNumberGradedResidue_shiftObj`: over a field,
+  $`\dim_k \operatorname{Ext}^n(S, S\{j\})` is $`1` if $`j = 2n` and $`0` otherwise.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Section 2.5 and Chapter 4.
 * A. Beilinson, V. Ginzburg and W. Soergel, "Koszul duality patterns in representation theory",
-  *Journal of the AMS* 9 (1996), Section 1.2, for computing Ext from minimal graded resolutions.
+  _Journal of the AMS_ 9 (1996), Section 1.2, for computing Ext from minimal graded resolutions.
 -/
 
 public section
@@ -79,15 +85,16 @@ section CommRing
 
 variable (k : Type u) [CommRing k]
 
-/-- The **graded residue module** `S = k[ε]/(ε)`, concentrated in degree zero: the graded head
-`A / A₊` of the regular module `A`. -/
+/-- The *graded residue module* $`S = k[\varepsilon]/(\varepsilon)`, concentrated in degree zero:
+the graded head $`A / A_+` of the regular module $`A`. -/
 abbrev dualNumberGradedResidue : GradedModuleCat.{u} (dualNumberIntegerGrade k) :=
   gradedPositiveMulQuotient (dualNumberIntegerGrade k) (one_mem_dualNumberIntegerGrade_zero k)
 
-/-- **The `ε`-periodic graded projective resolution** `⋯ ⟶ A{4} ⟶ A{2} ⟶ A ⟶ S ⟶ 0` of the
-graded residue module, for `ε` in degree two: the case `d = 2` of
-`TauCeti.dualNumberPeriodicResolution`. Every differential is multiplication by `ε`, and the
-`n`th term is `A{2n}` (`TauCeti.dualNumberGradedResolution_termObj`). -/
+/-- *The $`\varepsilon`-periodic graded projective resolution*
+$`\cdots \to A\{4\} \to A\{2\} \to A \to S \to 0` of the graded residue module, for $`\varepsilon`
+in degree two: the case $`d = 2` of {name}`TauCeti.dualNumberPeriodicResolution`. Every differential
+is multiplication by $`\varepsilon`, and the $`n`th term is $`A\{2n\}`
+({forward}`TauCeti.dualNumberGradedResolution_termObj`). -/
 abbrev dualNumberGradedResolution :
     GradedProjectiveResolution.{u, u, u, u} (dualNumberIntegerGrade k)
       (dualNumberGradedResidue k).grading :=
@@ -95,14 +102,16 @@ abbrev dualNumberGradedResolution :
     (eps_mem_dualNumberIntegerGrade_two k)
     (fun _ hp _ hy => fst_eq_zero_of_mem_dualNumberIntegerGrade k hp hy)
 
-/-- The `n`th term of the periodic graded resolution is the shifted regular module `A{2n}`. -/
+/-- The {lean}`n`th term of the periodic graded resolution is the shifted regular module $`A\{2n\}`.
+-/
 theorem dualNumberGradedResolution_termObj (n : ℕ) :
     (dualNumberGradedResolution k).termObj n =
       (GradedModuleCat.regular (𝒜 := dualNumberIntegerGrade k)).shiftObj (2 * n : ℤ) :=
   (rfl)
 
 /-- Every differential of the periodic graded resolution, read through
-`TauCeti.dualNumberGradedResolution_termObj` as a map `A{2n + 2} ⟶ A{2n}`, sends `1` to `ε`. -/
+{name}`TauCeti.dualNumberGradedResolution_termObj` as a map $`A\{2n + 2\} \to A\{2n\}`, sends $`1`
+to $`\varepsilon`. -/
 theorem dualNumberGradedResolution_differential_hom_one (n : ℕ) :
     (eqToHom (dualNumberGradedResolution_termObj k (n + 1)).symm ≫
         (dualNumberGradedResolution k).differential n ≫
@@ -114,7 +123,8 @@ theorem dualNumberGradedResolution_differential_hom_one (n : ℕ) :
     (1 : DualNumber k)).trans (mul_one ε)
 
 /-- The augmentation of the periodic graded resolution, read through
-`TauCeti.dualNumberGradedResolution_termObj` as a map `A ⟶ S`, sends `1` to the class of `1`. -/
+{name}`TauCeti.dualNumberGradedResolution_termObj` as a map $`A \longrightarrow S`, sends $`1` to
+the class of $`1`. -/
 theorem dualNumberGradedResolution_augmentation_hom_one :
     (eqToHom (dualNumberGradedResolution_termObj k 0).symm ≫
         (dualNumberGradedResolution k).augmentation).hom 1 =
@@ -122,8 +132,8 @@ theorem dualNumberGradedResolution_augmentation_hom_one :
   -- the transport is an identity, and the augmentation is the quotient map
   gradedPositiveMulQuotientMkOne_apply (dualNumberIntegerGrade k) 1
 
-/-- **The periodic graded resolution is minimal**: every differential is multiplication by `ε`,
-which has positive degree. -/
+/-- *The periodic graded resolution is minimal*: every differential is multiplication by
+$`\varepsilon`, which has positive degree. -/
 theorem isMinimal_dualNumberGradedResolution : (dualNumberGradedResolution k).IsMinimal :=
   isMinimal_dualNumberPeriodicResolution _ _ _ _
 
@@ -143,9 +153,10 @@ theorem positive_smul_top_shiftObj_dualNumberGradedResidue_eq_bot (j : ℤ) :
 
 variable [HasExt.{w} (GradedModuleCat.{u} (dualNumberIntegerGrade k))]
 
-/-- **`Extⁿ(S, S{j})` is the degree-`(2n - j)` piece of `S`**, for the graded residue module `S`
-of the dual numbers with `ε` in degree two: the minimal periodic resolution identifies it with
-graded Hom from `A{2n}` to `S{j}`, that is with the degree-`2n` piece of `S{j}`. -/
+/-- *$`\operatorname{Ext}^n(S, S\{j\})` is the degree-$`(2n - j)` piece of $`S`*, for the graded
+residue module $`S` of the dual numbers with $`\varepsilon` in degree two: the minimal periodic
+resolution identifies it with graded Hom from $`A\{2n\}` to $`S\{j\}`, that is with the degree-$`2n`
+piece of $`S\{j\}`. -/
 def extDualNumberGradedResidueShiftEquiv (n : ℕ) (j : ℤ) :
     Ext.{w} (dualNumberGradedResidue k) ((dualNumberGradedResidue k).shiftObj j) n ≃ₗ[k]
       (dualNumberGradedResidue k).grading.piece (2 * n - j) :=
@@ -154,9 +165,9 @@ def extDualNumberGradedResidueShiftEquiv (n : ℕ) (j : ℤ) :
     GradedModuleCat.regularShiftHomEquiv _ _ ≪≫ₗ
     LinearEquiv.ofEq _ _ (by ext; simp [sub_eq_add_neg])
 
-/-- The inverse of `TauCeti.extDualNumberGradedResidueShiftEquiv` sends `m ∈ S_{2n - j}` to the
-class, computed by the minimal periodic resolution, of the graded map `A{2n} ⟶ S{j}` sending `1`
-to `m`. -/
+/-- The inverse of {name}`TauCeti.extDualNumberGradedResidueShiftEquiv` sends $`m \in S_{2n - j}` to
+the class, computed by the minimal periodic resolution, of the graded map $`A\{2n\} \to S\{j\}`
+sending $`1` to {lean}`m`. -/
 theorem extDualNumberGradedResidueShiftEquiv_symm_apply (n : ℕ) (j : ℤ)
     (m : (dualNumberGradedResidue k).grading.piece (2 * n - j)) :
     (extDualNumberGradedResidueShiftEquiv k n j).symm m =
@@ -174,7 +185,7 @@ open scoped Pointwise
 
 variable (k : Type u) [Field k]
 
-/-- **The graded residue module is one-dimensional, concentrated in degree zero.** -/
+/-- *The graded residue module is one-dimensional, concentrated in degree zero.* -/
 theorem finrank_dualNumberGradedResidue_piece (p : ℤ) :
     Module.finrank k ((dualNumberGradedResidue k).grading.piece p) = if p = 0 then 1 else 0 := by
   have h := congrArg (fun f : LaurentPolynomial ℤ => f.coeff p)
@@ -190,9 +201,9 @@ theorem finrank_dualNumberGradedResidue_piece (p : ℤ) :
 
 variable [HasExt.{w} (GradedModuleCat.{u} (dualNumberIntegerGrade k))]
 
-/-- **`dim_k Extⁿ(S, S{j})` is `1` if `j = 2n` and `0` otherwise**, for the graded residue field
-`S` of the dual numbers with `ε` in degree two. Each cohomological degree contributes exactly one
-internal degree, and none vanishes. -/
+/-- *$`\dim_k \operatorname{Ext}^n(S, S\{j\})` is $`1` if $`j = 2n` and $`0` otherwise*, for the
+graded residue field $`S` of the dual numbers with $`\varepsilon` in degree two. Each cohomological
+degree contributes exactly one internal degree, and none vanishes. -/
 theorem finrank_ext_dualNumberGradedResidue_shiftObj (n : ℕ) (j : ℤ) :
     Module.finrank k
         (Ext.{w} (dualNumberGradedResidue k) ((dualNumberGradedResidue k).shiftObj j) n) =

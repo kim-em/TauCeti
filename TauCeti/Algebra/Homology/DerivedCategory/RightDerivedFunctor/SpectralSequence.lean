@@ -9,49 +9,59 @@ public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Homol
 public import TauCeti.Algebra.Homology.DerivedCategory.SpectralObject
 public import TauCeti.Algebra.Homology.SpectralObject.Edge
 public import TauCeti.Algebra.Homology.SpectralObject.StrongConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of a homological functor on a right derived functor
 
-Let `F : C ⥤ D` be an additive functor between abelian categories with K-injective
-replacements, and `H : D(D) ⥤ A` a homological functor with a shift sequence. For an object `X`
-of `C`, apply `H` to the truncations of `RF(X[0])` for the canonical t-structure. The resulting
-spectral object is functorial in `X`. When `H` vanishes on `D^{≥1}` it is first quadrant, since
-`RF(X[0])` lies in `D^{≥0}`, and its spectral sequence strongly converges to the filtration of
-the abutment defined by the truncations of `RF(X[0])`. Its page-two terms are
-`E₂^{p,q} = (H.shift p)(RᵠF(X)[0])`, which a given identification
-`singleFunctor D 0 ⋙ H.shift p ≅ Φ` turns into `Φ(RᵠF(X))`, naturally in `X`. Its abutment in
-degree `n` is `(H.shift n)(RF(X[0]))`, which a given identification
-`singleFunctor C 0 ⋙ RF ⋙ H.shift n ≅ Ψ` turns into `Ψ(X)`, naturally in `X`.
+Let $`F : C \to D` be an additive functor between abelian categories with K-injective replacements,
+and $`H : D(D) \to A` a homological functor with a shift sequence. For an object $`X` of $`C`, apply
+$`H` to the truncations of $`RF(X[0])` for the canonical t-structure. The resulting spectral object
+is functorial in $`X`. When $`H` vanishes on $`D^{\ge1}` it is first quadrant, since $`RF(X[0])`
+lies in $`D^{\ge0}`, and its spectral sequence strongly converges to the filtration of the abutment
+defined by the truncations of $`RF(X[0])`. Its page-two terms are
+$`E_2^{p,q} = \operatorname{shift}(H, p)(R^qF(X)[0])`, which a given identification of
+{name}`DerivedCategory.singleFunctor` $`D` in degree $`0` followed by
+{name}`CategoryTheory.Functor.shift` of $`H` at $`p` with $`\Phi` turns into $`\Phi(R^qF(X))`,
+naturally in $`X`. Its abutment in degree $`n` is $`\operatorname{shift}(H, n)(RF(X[0]))`, which a
+given identification of {name}`DerivedCategory.singleFunctor` $`C` in degree $`0` followed by $`RF`
+and by {name}`CategoryTheory.Functor.shift` of $`H` at $`n` with $`\Psi` turns into $`\Psi(X)`,
+naturally in $`X`.
 
-The Leray spectral sequence (`H` hypercohomology, `F` a direct image of sheaves) and the
-spectral sequence of a composite of right derived functors (`H = H⁰ ∘ RG`) are instances.
+The Leray spectral sequence ($`H` hypercohomology, $`F` a direct image of sheaves) and the
+spectral sequence of a composite of right derived functors ($`H = H^0 \circ RG`) are instances.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.rightDerivedSpectralObject`: the spectral object, functorial in `X`
-  through `CategoryTheory.Functor.rightDerivedSpectralObjectFunctor`.
-* `CategoryTheory.Functor.isFirstQuadrant_rightDerivedSpectralObject`: it is first quadrant when
-  `H` vanishes on `D^{≥1}`.
-* `CategoryTheory.Functor.rightDerivedSpectralSequence`: its spectral sequence, with
-  `rightDerivedSpectralSequenceStrongConvergence` when it is first quadrant.
-* `CategoryTheory.Functor.rightDerivedSpectralSequenceSecondPageXIso`: the page-two terms
-  `Φ(RᵠF(X))`, with their naturality in `X`.
-* `CategoryTheory.Functor.rightDerivedSpectralObjectAbutmentIso`: the abutment in degree `n` is
-  `Ψ(X)`, with its naturality in `X`.
-* `map_toRightDerivedZero_app_comp_rightDerivedSpectralSequenceSecondPageXIso_inv_comp`: the
-  edge morphism `E₂^{n,0} ↠ E_∞^{n,0} ↪ (H.shift n)(RF(X[0]))` from the bottom row, read
-  through `Φ(F(X)) ⟶ Φ(R⁰F(X)) ≅ E₂^{n,0}`, is `H.shift n` applied to the comparison
-  `F(X)[0] ⟶ RF(X[0])`.
-* `CategoryTheory.Functor.isZero_rightDerivedSpectralSequence_page_two_X`: when the spectral object
-  is first quadrant, `E₂^{p,q}` vanishes when `RᵠF(X)` does. So the spectral sequence collapses
-  onto its bottom row when the `RᵠF(X)` vanish for `q > 0`: it degenerates at `E₂`
-  (`CategoryTheory.Functor.rightDerivedSpectralSequence_degeneratesAt_two`), and in total degree
-  `n` both halves of the edge morphism `E₂^{n,0} ↠ E_∞^{n,0} ↪ (H.shift n)(RF(X[0]))` are
-  isomorphisms as soon as `RᵠF(X) = 0` for `0 < q ≤ n`
-  (`CategoryTheory.Functor.isIso_rightDerivedSpectralObject_spectralSequencePageXToEInfty`, which
-  only needs `0 < q < n`, and
-  `CategoryTheory.Functor.isIso_rightDerivedSpectralObject_EInftyToAbutment`).
+* {forward}`CategoryTheory.Functor.rightDerivedSpectralObject`: the spectral object, functorial in
+  $`X` through {forward}`CategoryTheory.Functor.rightDerivedSpectralObjectFunctor`.
+* {forward}`CategoryTheory.Functor.isFirstQuadrant_rightDerivedSpectralObject`: it is first quadrant
+  when $`H` vanishes on $`D^{\ge1}`.
+* {forward}`CategoryTheory.Functor.rightDerivedSpectralSequence`: its spectral sequence, with
+  {forward (full := CategoryTheory.Functor.rightDerivedSpectralSequenceStrongConvergence)}`rightDerivedSpectralSequenceStrongConvergence`
+  when it is first quadrant.
+* {forward}`CategoryTheory.Functor.rightDerivedSpectralSequenceSecondPageXIso`: the page-two terms
+  $`\Phi(R^qF(X))`, with their naturality in $`X`.
+* {forward}`CategoryTheory.Functor.rightDerivedSpectralObjectAbutmentIso`: the abutment in degree
+  $`n` is $`\Psi(X)`, with its naturality in $`X`.
+* {forward (full := CategoryTheory.Functor.map_toRightDerivedZero_app_comp_rightDerivedSpectralSequenceSecondPageXIso_inv_comp)}`map_toRightDerivedZero_app_comp_rightDerivedSpectralSequenceSecondPageXIso_inv_comp`:
+  the edge morphism
+  $`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \hookrightarrow \operatorname{shift}(H, n)(RF(X[0]))`
+  from the bottom row, read through $`\Phi(F(X)) \longrightarrow \Phi(R^0F(X)) \cong E_2^{n,0}`, is
+  {name}`CategoryTheory.Functor.shift` of $`H` at $`n` applied to the comparison
+  $`F(X)[0] \longrightarrow RF(X[0])`.
+* {forward}`CategoryTheory.Functor.isZero_rightDerivedSpectralSequence_page_two_X`: when the
+  spectral object is first quadrant, $`E_2^{p,q}` vanishes when $`R^qF(X)` does. So the spectral
+  sequence collapses onto its bottom row when the $`R^qF(X)` vanish for $`q > 0`: it degenerates at
+  $`E_2` ({forward}`CategoryTheory.Functor.rightDerivedSpectralSequence_degeneratesAt_two`), and in
+  total degree $`n` both halves of the edge morphism
+  $`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \hookrightarrow \operatorname{shift}(H, n)(RF(X[0]))`
+  are isomorphisms as soon as $`R^qF(X) = 0` for $`0 < q \le n`
+  ({forward}`CategoryTheory.Functor.isIso_rightDerivedSpectralObject_spectralSequencePageXToEInfty`,
+  which only needs $`0 < q < n`, and
+  {forward}`CategoryTheory.Functor.isIso_rightDerivedSpectralObject_EInftyToAbutment`).
 -/
 
 public section
@@ -68,18 +78,18 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasInjectiveResolutions C]
   {A : Type*} [Category* A] [Abelian A]
   (F : C ⥤ D) [F.Additive] (H : DerivedCategory D ⥤ A) [H.IsHomological] [H.ShiftSequence ℤ]
 
-/-- The spectral object of the truncations of `RF(X[0])` under a homological functor `H`, as a
-functor of `X`. -/
+/-- The spectral object of the truncations of $`RF(X[0])` under a homological functor {name}`H`, as
+a functor of $`X`. -/
 noncomputable abbrev rightDerivedSpectralObjectFunctor : C ⥤ Abelian.SpectralObject A EInt :=
   singleFunctor C 0 ⋙ F.rightDerivedFunctor ⋙ TStructure.t.spectralObjectFunctor ⋙
     Triangulated.SpectralObject.mapHomologicalFunctorFunctor H EInt
 
-/-- The spectral object of the truncations of `RF(X[0])` under a homological functor `H`. -/
+/-- The spectral object of the truncations of $`RF(X[0])` under a homological functor {name}`H`. -/
 noncomputable abbrev rightDerivedSpectralObject (X : C) : Abelian.SpectralObject A EInt :=
   (F.rightDerivedSpectralObjectFunctor H).obj X
 
-/-- The spectral object of the truncations of `RF(X[0])` under `H` is first quadrant when `H`
-vanishes on `D^{≥1}`, as `RF(X[0])` lies in `D^{≥0}`. -/
+/-- The spectral object of the truncations of $`RF(X[0])` under {name}`H` is first quadrant when
+{name}`H` vanishes on $`D^{\ge1}`, as $`RF(X[0])` lies in $`D^{\ge0}`. -/
 lemma isFirstQuadrant_rightDerivedSpectralObject
     (hH : ∀ Y : DerivedCategory D, TStructure.t.IsGE Y 1 → IsZero (H.obj Y)) (X : C) :
     (F.rightDerivedSpectralObject H X).IsFirstQuadrant := by
@@ -87,13 +97,13 @@ lemma isFirstQuadrant_rightDerivedSpectralObject
     F.isGE_rightDerivedFunctor_obj_singleFunctor_obj X
   exact TStructure.t.isFirstQuadrant_mapHomologicalFunctor_spectralObject _ hH _
 
-/-- The cohomological spectral sequence of the truncations of `RF(X[0])` under `H`. -/
+/-- The cohomological spectral sequence of the truncations of $`RF(X[0])` under {name}`H`. -/
 noncomputable abbrev rightDerivedSpectralSequence (X : C) :=
   (F.rightDerivedSpectralObject H X).spectralSequence coreE₂Cohomological
 
-/-- When it is first quadrant, the spectral sequence of the truncations of `RF(X[0])` under `H`
-strongly converges in every total degree to the finite filtration of `(H.shift n)(RF(X[0]))`
-defined by the truncations of `RF(X[0])`. -/
+/-- When it is first quadrant, the spectral sequence of the truncations of $`RF(X[0])` under
+{name}`H` strongly converges in every total degree to the finite filtration of
+$`\operatorname{shift}(H, n)(RF(X[0]))` defined by the truncations of $`RF(X[0])`. -/
 noncomputable def rightDerivedSpectralSequenceStrongConvergence (X : C)
     [(F.rightDerivedSpectralObject H X).IsFirstQuadrant] :
     (F.rightDerivedSpectralSequence H X).StrongConvergence
@@ -105,9 +115,9 @@ noncomputable def rightDerivedSpectralSequenceStrongConvergence (X : C)
 
 variable {H} {Φ : D ⥤ A}
 
-/-- The degree `p, q` term on page `2` of the spectral sequence of the truncations of `RF(X[0])`
-under `H` is `Φ(RᵠF(X))`, for an identification `e` of `H.shift p` on objects in degree `0`
-with `Φ`. -/
+/-- The degree $`p, q` term on page $`2` of the spectral sequence of the truncations of $`RF(X[0])`
+under {name}`H` is $`\Phi(R^qF(X))`, for an identification {lean}`e` of {lean}`H.shift (p : ℤ)` on
+objects in degree $`0` with {lean}`Φ`. -/
 noncomputable def rightDerivedSpectralSequenceSecondPageXIso (X : C) (p q : ℕ)
     (e : singleFunctor D 0 ⋙ H.shift (p : ℤ) ≅ Φ) :
     ((F.rightDerivedSpectralSequence H X).page 2).X (p, q) ≅ Φ.obj ((F.rightDerived q).obj X) :=
@@ -117,8 +127,8 @@ noncomputable def rightDerivedSpectralSequenceSecondPageXIso (X : C) (p q : ℕ)
     e.app _
 
 /-- The page-two identification is the page-two term of the truncation spectral object, followed
-by the identification of the cohomology of `RF(X[0])` with the classical right derived functor
-and by `e`. -/
+by the identification of the cohomology of $`RF(X[0])` with the classical right derived functor
+and by {lean}`e`. -/
 lemma rightDerivedSpectralSequenceSecondPageXIso_hom (X : C) (p q : ℕ)
     (e : singleFunctor D 0 ⋙ H.shift (p : ℤ) ≅ Φ) :
     (F.rightDerivedSpectralSequenceSecondPageXIso X p q e).hom =
@@ -129,7 +139,7 @@ lemma rightDerivedSpectralSequenceSecondPageXIso_hom (X : C) (p q : ℕ)
         e.hom.app _ := by
   rfl
 
-/-- The page-two identification commutes with morphisms in `C`. -/
+/-- The page-two identification commutes with morphisms in {lean}`C`. -/
 @[reassoc]
 lemma rightDerivedSpectralSequenceSecondPageXIso_hom_naturality {X Y : C} (f : X ⟶ Y)
     (p q : ℕ) (e : singleFunctor D 0 ⋙ H.shift (p : ℤ) ≅ Φ) :
@@ -150,8 +160,9 @@ lemma rightDerivedSpectralSequenceSecondPageXIso_hom_naturality {X Y : C} (f : X
 
 variable {Ψ : C ⥤ A}
 
-/-- The abutment in degree `n` of the spectral object of the truncations of `RF(X[0])` under `H`
-is `Ψ(X)`, for an identification `e` of `X ↦ (H.shift n)(RF(X[0]))` with `Ψ`. -/
+/-- The abutment in degree {lean}`n` of the spectral object of the truncations of $`RF(X[0])` under
+{name}`H` is $`\Psi(X)`, for an identification {lean}`e` of
+$`X \mapsto \operatorname{shift}(H, n)(RF(X[0]))` with {name}`Ψ`. -/
 noncomputable def rightDerivedSpectralObjectAbutmentIso (X : C) (n : ℕ)
     (e : singleFunctor C 0 ⋙ F.rightDerivedFunctor ⋙ H.shift (n : ℤ) ≅ Ψ) :
     (F.rightDerivedSpectralObject H X).abutment n ≅ Ψ.obj X :=
@@ -159,7 +170,7 @@ noncomputable def rightDerivedSpectralObjectAbutmentIso (X : C) (n : ℕ)
 
 omit [HasInjectiveResolutions C] in
 /-- The abutment identification is the identification of the abutment of the truncation spectral
-object with `(H.shift n)(RF(X[0]))`, followed by `e`. -/
+object with $`\operatorname{shift}(H, n)(RF(X[0]))`, followed by {lean}`e`. -/
 lemma rightDerivedSpectralObjectAbutmentIso_hom (X : C) (n : ℕ)
     (e : singleFunctor C 0 ⋙ F.rightDerivedFunctor ⋙ H.shift (n : ℤ) ≅ Ψ) :
     (F.rightDerivedSpectralObjectAbutmentIso X n e).hom =
@@ -168,7 +179,7 @@ lemma rightDerivedSpectralObjectAbutmentIso_hom (X : C) (n : ℕ)
   rfl
 
 omit [HasInjectiveResolutions C] in
-/-- The abutment identification commutes with morphisms in `C`. -/
+/-- The abutment identification commutes with morphisms in {lean}`C`. -/
 @[reassoc]
 lemma rightDerivedSpectralObjectAbutmentIso_hom_naturality {X Y : C} (f : X ⟶ Y) (n : ℕ)
     (e : singleFunctor C 0 ⋙ F.rightDerivedFunctor ⋙ H.shift (n : ℤ) ≅ Ψ) :
@@ -188,8 +199,10 @@ section Edge
 
 attribute [local instance] isGE_rightDerivedFunctor_obj_singleFunctor_obj
 
-/-- The map `F(X)[0] ⟶ R⁰F(X)[0] ≅ H⁰(RF(X[0]))[0] ≅ τ_{≥0} τ_{<1} RF(X[0]) ≅ τ_{<1} RF(X[0])`,
-followed by `τ_{<1} RF(X[0]) ⟶ RF(X[0])`, is the comparison `F(X)[0] ⟶ RF(X[0])`. -/
+/-- The map
+$`F(X)[0] \longrightarrow R^0F(X)[0] \cong H^0(RF(X[0]))[0] \cong \tau_{\ge 0} \tau_{<1} RF(X[0]) \cong \tau_{<1} RF(X[0])`,
+followed by $`\tau_{<1} RF(X[0]) \longrightarrow RF(X[0])`, is the comparison
+$`F(X)[0] \longrightarrow RF(X[0])`. -/
 private lemma singleFunctor_map_comp_truncLTι (X : C) :
     (singleFunctor D 0).map
         (F.toRightDerivedZero.app X ≫ (F.rightDerivedFunctorHomologyIso 0).inv.app X) ≫
@@ -227,12 +240,15 @@ private lemma singleFunctor_map_comp_truncLTι (X : C) :
   simp only [Category.assoc, Iso.hom_inv_id_assoc, IsIso.hom_inv_id_assoc]
   exact TStructure.t.liftTruncLT_ι u 0 1 _
 
-/-- **The bottom edge morphism of the spectral sequence of a right derived functor.** In total
-degree `n`, the edge morphism `E₂^{n,0} ↠ E_∞^{n,0} ↪ (H.shift n)(RF(X[0]))` from the bottom row,
-from which all outgoing differentials vanish since `RF(X[0])` lies in `D^{≥0}`, read through the
-identification `Φ(F(X)) ⟶ Φ(R⁰F(X)) ≅ E₂^{n,0}` given by `F(X) ⟶ R⁰F(X)` and by
-`rightDerivedSpectralSequenceSecondPageXIso`, and through the identification of the abutment with
-`Ψ(X)`, is `H.shift n` applied to the comparison `F(X)[0] ⟶ RF(X[0])`. -/
+/-- *The bottom edge morphism of the spectral sequence of a right derived functor.* In total degree
+{lean}`n`, the edge morphism
+$`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \hookrightarrow \operatorname{shift}(H, n)(RF(X[0]))`
+from the bottom row, from which all outgoing differentials vanish since $`RF(X[0])` lies in
+$`D^{\ge0}`, read through the identification
+$`\Phi(F(X)) \longrightarrow \Phi(R^0F(X)) \cong E_2^{n,0}` given by $`F(X) \longrightarrow R^0F(X)`
+and by {name}`rightDerivedSpectralSequenceSecondPageXIso`, and through the identification of the
+abutment with $`\Psi(X)`, is {name}`CategoryTheory.Functor.shift` of $`H` at $`n` applied to the
+comparison $`F(X)[0] \longrightarrow RF(X[0])`. -/
 theorem map_toRightDerivedZero_app_comp_rightDerivedSpectralSequenceSecondPageXIso_inv_comp
     (X : C) (n : ℕ) (e : singleFunctor D 0 ⋙ H.shift (n : ℤ) ≅ Φ)
     (eΨ : singleFunctor C 0 ⋙ F.rightDerivedFunctor ⋙ H.shift (n : ℤ) ≅ Ψ) :
@@ -270,10 +286,11 @@ section FirstQuadrant
 
 variable (H) (X : C) [(F.rightDerivedSpectralObject H X).IsFirstQuadrant]
 
-/-- **`E₂^{p,q}` vanishes with `RᵠF(X)`.** When the spectral object of the truncations of
-`RF(X[0])` under `H` is first quadrant, the term `E₂^{p,q} = (H.shift p)(RᵠF(X)[0])` of its
-spectral sequence vanishes when `RᵠF(X)` does, for all integers `p` and `q`. For `q < 0` the
-hypothesis is about `R⁰F(X)`, through `Int.toNat`, but then `E₂^{p,q}` vanishes anyway. -/
+/-- *$`E_2^{p,q}` vanishes with $`R^qF(X)`.* When the spectral object of the truncations of
+$`RF(X[0])` under {name}`H` is first quadrant, the term
+$`E_2^{p,q} = \operatorname{shift}(H, p)(R^qF(X)[0])` of its spectral sequence vanishes when
+$`R^qF(X)` does, for all integers {lean}`p` and {lean}`q`. For $`q < 0` the hypothesis is about
+$`R^0F(X)`, through {name}`Int.toNat`, but then $`E_2^{p,q}` vanishes anyway. -/
 lemma isZero_rightDerivedSpectralSequence_page_two_X (p q : ℤ)
     (h : IsZero ((F.rightDerived q.toNat).obj X)) :
     IsZero (((F.rightDerivedSpectralSequence H X).page 2).X (p, q)) := by
@@ -286,18 +303,18 @@ lemma isZero_rightDerivedSpectralSequence_page_two_X (p q : ℤ)
   exact ((singleFunctor D 0 ⋙ H.shift (p : ℤ)).map_isZero h).of_iso
     (F.rightDerivedSpectralSequenceSecondPageXIso X p q (Iso.refl _))
 
-/-- **Degeneration at `E₂`.** If `RᵠF(X)` vanishes for all `q > 0`, the spectral sequence of the
-truncations of `RF(X[0])` under `H`, when first quadrant, degenerates at `E₂`: it is concentrated
-on the bottom row, and all its differentials from the page `2` on vanish. -/
+/-- *Degeneration at $`E_2`.* If $`R^qF(X)` vanishes for all $`q > 0`, the spectral sequence of the
+truncations of $`RF(X[0])` under {name}`H`, when first quadrant, degenerates at $`E_2`: it is
+concentrated on the bottom row, and all its differentials from the page $`2` on vanish. -/
 theorem rightDerivedSpectralSequence_degeneratesAt_two
     (hF : ∀ q : ℕ, 0 < q → IsZero ((F.rightDerived q).obj X)) :
     (F.rightDerivedSpectralSequence H X).DegeneratesAt 2 :=
   (F.rightDerivedSpectralObject H X).spectralSequence_degeneratesAt_two_of_isFirstQuadrant
     fun pq hq ↦ F.isZero_rightDerivedSpectralSequence_page_two_X H X pq.1 pq.2 (hF _ (by lia))
 
-/-- **No differential reaches `E₂^{n,0}`.** If `RᵠF(X)` vanishes for `0 < q < n`, the epimorphism
-`E₂^{n,0} ↠ E_∞^{n,0}` of the spectral sequence of the truncations of `RF(X[0])` under `H`, when
-first quadrant, is an isomorphism. -/
+/-- *No differential reaches $`E_2^{n,0}`.* If $`R^qF(X)` vanishes for $`0 < q < n`, the epimorphism
+$`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0}` of the spectral sequence of the truncations of
+$`RF(X[0])` under {name}`H`, when first quadrant, is an isomorphism. -/
 theorem isIso_rightDerivedSpectralObject_spectralSequencePageXToEInfty (n : ℕ)
     (hF : ∀ q : ℕ, 0 < q → q < n → IsZero ((F.rightDerived q).obj X)) :
     IsIso ((F.rightDerivedSpectralObject H X).spectralSequencePageXToEInfty 2 le_rfl ((n : ℤ), 0)
@@ -307,9 +324,11 @@ theorem isIso_rightDerivedSpectralObject_spectralSequencePageXToEInfty (n : ℕ)
     fun q hq hqn ↦ F.isZero_rightDerivedSpectralSequence_page_two_X H X _ q
       (hF _ (by lia) (by lia))
 
-/-- **`E_∞^{n,0}` is the whole abutment.** If `RᵠF(X)` vanishes for `0 < q ≤ n`, the edge map
-`E_∞^{n,0} ↪ (H.shift n)(RF(X[0]))` from the bottom row of the spectral sequence of the truncations
-of `RF(X[0])` under `H`, when first quadrant, into its abutment is an isomorphism. -/
+/-- *$`E_{\infty}^{n,0}` is the whole abutment.* If $`R^qF(X)` vanishes for $`0 < q \le n`, the edge
+map $`E_{\infty}^{n,0} \hookrightarrow \operatorname{shift}(H, n)(RF(X[0]))` from the bottom row of
+the spectral sequence of the truncations of $`RF(X[0])` under {name}`H`, when first quadrant, into
+its abutment is an isomorphism.
+-/
 theorem isIso_rightDerivedSpectralObject_EInftyToAbutment (n : ℕ)
     (hF : ∀ q : ℕ, 0 < q → q ≤ n → IsZero ((F.rightDerived q).obj X)) :
     IsIso ((F.rightDerivedSpectralObject H X).EInftyToAbutment 0 n

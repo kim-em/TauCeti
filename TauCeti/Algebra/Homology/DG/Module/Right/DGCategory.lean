@@ -9,63 +9,68 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 public import TauCeti.Algebra.Homology.DG.Module.Right.Composition
 public import TauCeti.CategoryTheory.DG.HomComplexData
 public import TauCeti.CategoryTheory.DG.HomotopyCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded category of differential graded right modules
 
-The right modules over a differential graded algebra form a differential graded category: the
-Hom complex from `M` to `N` is `TauCeti.dgRightModuleHomComplex`, whose degree-`p` cochains are
-the right-module maps raising internal degree by `p`, and composition of homogeneous cochains is
-composition of the underlying maps.  This file installs that structure on the bundled category
-`TauCeti.DGRightModuleCat` through the explicit Hom-complex data of
-`TauCeti/CategoryTheory/DG/HomComplexData.lean`, and identifies the resulting differential
-graded calculus with the cochain calculus already available: the differential is the graded
-commutator with the module differentials, the identity is the identity cochain, and composition
-in Mathlib's enriched factor order is composition of cochains twisted by the Koszul sign
-`(-1) ^ (p * q)`.
+The right modules over a differential graded algebra form a differential graded category: the Hom
+complex from $`M` to $`N` is {name}`TauCeti.dgRightModuleHomComplex`, whose degree-$`p` cochains are
+the right-module maps raising internal degree by $`p`, and composition of homogeneous cochains is
+composition of the underlying maps. This file installs that structure on the bundled category
+{name}`TauCeti.DGRightModuleCat` through the explicit Hom-complex data of
+{module}`TauCeti.CategoryTheory.DG.HomComplexData`, and identifies the resulting differential graded
+calculus with the cochain calculus already available: the differential is the graded commutator with
+the module differentials, the identity is the identity cochain, and composition in Mathlib's
+enriched factor order is composition of cochains twisted by the Koszul sign $`(-1)^{p \cdot q}`.
 
 The closed degree-zero morphisms of this differential graded category are exactly the morphisms
-of the linear category `TauCeti.DGRightModuleCat`, compatibly with identities and composition.
-Thus the ordinary category of differential graded modules is the `Z⁰` category of the
-differential graded one, and its homotopy category is the `H⁰` category
-`TauCeti.DGHomotopyCategory` of the differential graded one.
+of the linear category {name}`TauCeti.DGRightModuleCat`, compatibly with identities and composition.
+Thus the ordinary category of differential graded modules is the $`Z^0` category of the
+differential graded one, and its homotopy category is the $`H^0` category
+{name}`TauCeti.DGHomotopyCategory` of the differential graded one.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.homComplexData`: the Hom complexes, composition, and identities of
-  differential graded right modules as explicit Hom-complex data.
-* `TauCeti.DGRightModuleCat.instDGCategory`: the differential graded category of differential
-  graded right modules.
-* `TauCeti.DGRightModuleCat.dgHomLinearEquivCochains`: the explicit identification of homogeneous
-  morphisms with right-module cochains.
-* `TauCeti.DGRightModuleCat.homLinearEquivDGCycles`: morphisms of differential graded right
+* {forward}`TauCeti.DGRightModuleCat.homComplexData`: the Hom complexes, composition, and identities
+  of differential graded right modules as explicit Hom-complex data.
+* {forward}`TauCeti.DGRightModuleCat.instDGCategory`: the differential graded category of
+  differential graded right modules.
+* {forward}`TauCeti.DGRightModuleCat.dgHomLinearEquivCochains`: the explicit identification of
+  homogeneous morphisms with right-module cochains.
+* {forward}`TauCeti.DGRightModuleCat.homLinearEquivDGCycles`: morphisms of differential graded right
   modules are the closed degree-zero morphisms of the differential graded category.
 
 ## Main results
 
-* `TauCeti.DGRightModuleCat.dgDifferential_eq`, `TauCeti.DGRightModuleCat.dgId_eq` and
-  `TauCeti.DGRightModuleCat.dgComp_eq`: the differential graded calculus of the category is the
-  cochain calculus, with the Koszul sign in composition.
-* `TauCeti.DGRightModuleCat.homLinearEquivDGCycles_id` and
-  `TauCeti.DGRightModuleCat.homLinearEquivDGCycles_comp`: the identification of morphisms with
-  closed degree-zero morphisms is functorial.
+* {forward}`TauCeti.DGRightModuleCat.dgDifferential_eq`, {forward}`TauCeti.DGRightModuleCat.dgId_eq`
+  and {forward}`TauCeti.DGRightModuleCat.dgComp_eq`: the differential graded calculus of the
+  category is the cochain calculus, with the Koszul sign in composition.
+* {forward}`TauCeti.DGRightModuleCat.homLinearEquivDGCycles_id` and
+  {forward}`TauCeti.DGRightModuleCat.homLinearEquivDGCycles_comp`: the identification of morphisms
+  with closed degree-zero morphisms is functorial.
 
 ## Implementation notes
 
 The Hom complex between two modules has its terms in the universe of the modules, while the
 enrichment fixes the universe of the ground ring, so the differential graded structure lives on
-`DGRightModuleCat.{u, u, u} h`: ground ring, algebra, and modules share one universe.  The
-composition and identity cochains of `TauCeti/Algebra/Homology/DG/Module/Right/Composition.lean`
+{name}`TauCeti.DGRightModuleCat` with all three universe parameters equal:
+ground ring, algebra, and modules share one universe.  The
+composition and identity cochains of {module}`TauCeti.Algebra.Homology.DG.Module.Right.Composition`
 are stated in that generality as well.
 
-The linear equivalence `dgHomLinearEquivCochains` identifies homogeneous morphisms with
-right-module cochains. Under this identification, the differential is the graded commutator,
-the identity is the identity cochain, and composition carries the Koszul sign.
+The linear equivalence
+{forward (full := TauCeti.DGRightModuleCat.dgHomLinearEquivCochains)}`dgHomLinearEquivCochains`
+identifies homogeneous morphisms with right-module cochains. Under this identification, the
+differential is the graded commutator, the identity is the identity cochain, and composition carries
+the Koszul sign.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -83,10 +88,10 @@ namespace DGRightModuleCat
 
 /-! ### The explicit Hom-complex data -/
 
-/-- The explicit Hom-complex data of the differential graded category of right modules over `h`:
-the Hom complex from `M` to `N` is `TauCeti.dgRightModuleHomComplex`, composition of homogeneous
-cochains is composition of the underlying maps, in Keller's order, and the identity is the
-identity cochain. -/
+/-- The explicit Hom-complex data of the differential graded category of right modules over
+{lean}`h`: the Hom complex from $`M` to $`N` is {name}`TauCeti.dgRightModuleHomComplex`, composition
+of homogeneous cochains is composition of the underlying maps, in Keller's order, and the identity
+is the identity cochain. -/
 noncomputable def homComplexData : DGCategoryData R (DGRightModuleCat.{u, u, u} h) :=
   DGCategoryData.ofKeller
     (fun M N => dgRightModuleHomComplex M.isDGRightModule N.isDGRightModule)
@@ -118,7 +123,7 @@ theorem homComplexData_hom :
 
 /-! ### The differential graded category -/
 
-/-- The differential graded category of differential graded right modules over `h`. -/
+/-- The differential graded category of differential graded right modules over {lean}`h`. -/
 noncomputable instance instDGCategory : DGCategory R (DGRightModuleCat.{u, u, u} h) :=
   (homComplexData (h := h)).toDGCategory
 
@@ -137,7 +142,7 @@ noncomputable def dgHomLinearEquivCochains (n : ℤ) :
   (eqToIso (congrArg (fun K : CochainComplex (ModuleCat R) ℤ => K.X n)
     (dgHomComplex_eq M N))).toLinearEquiv
 
-/-- The identification with cochains acts by transport along the equality of the degree-`n`
+/-- The identification with cochains acts by transport along the equality of the degree-{lean}`n`
 terms of the Hom complexes. -/
 theorem dgHomLinearEquivCochains_apply (n : ℤ) (f : DGHom R n M N) :
     dgHomLinearEquivCochains M N n f =
@@ -255,7 +260,7 @@ theorem dgCycles_eq :
   rw [mem_dgCycles, Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap,
     ← dgDifferential_eq, LinearEquiv.map_eq_zero_iff]
 
-/-- **Morphisms of differential graded right modules are the closed degree-zero morphisms** of the
+/-- *Morphisms of differential graded right modules are the closed degree-zero morphisms* of the
 differential graded category of right modules. -/
 noncomputable def homLinearEquivDGCycles : (M ⟶ N) ≃ₗ[R] dgCycles R M N :=
   ((dgRightModuleHomLinearEquivZeroCocycles M.isDGRightModule N.isDGRightModule).trans

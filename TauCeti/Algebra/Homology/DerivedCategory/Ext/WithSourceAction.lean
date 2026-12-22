@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+
 /-!
 # Ext with an action on the source
 

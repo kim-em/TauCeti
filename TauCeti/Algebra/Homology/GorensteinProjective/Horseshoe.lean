@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.GorensteinProjective.Projective
 public import TauCeti.CategoryTheory.Exact.Biproduct
 
+set_option doc.verso true
+
 /-!
 # The positive horseshoe step for complete resolutions
 
@@ -25,17 +27,18 @@ The results here do not yet assert that Gorenstein-projective modules are extens
 
 The prescribed horseshoe allows independent ring and module universes. The iteratable
 specialization requires the ring to be small in the module universe, so categorical
-projectivity implies module projectivity. Taking `A = Rᵐᵒᵖ` gives right modules. No noetherian
+projectivity implies module projectivity. Taking $`A = R^{mop}` gives right modules. No noetherian
 or self-injectivity hypothesis is needed.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, Section 10.2.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, Section 10.2.
 
 The pushout and Noether argument is dual to
-`ExactStructure.exists_conflation_biprod_of_conflation_of_projective`. It replaces ambient
-injectivity by the splitting theorem `IsGorensteinProjective.nonempty_splitting_of_projective`.
+{name (scope := "TauCeti.CategoryTheory.Exact.Projective")}`TauCeti.ExactStructure.exists_conflation_biprod_of_conflation_of_projective`.
+It replaces ambient injectivity by the splitting theorem
+{name (full := TauCeti.IsGorensteinProjective.nonempty_splitting_of_projective)}`IsGorensteinProjective.nonempty_splitting_of_projective`.
 -/
 
 public section
@@ -48,7 +51,7 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- **The positive horseshoe step.** Copresentations of the two ends of a short exact sequence
+/-- *The positive horseshoe step.* Copresentations of the two ends of a short exact sequence
 with Gorenstein-projective quotient combine to a copresentation of the middle term. The left
 copresenting module is projective; no injectivity or projectivity is required of the
 right copresenting module. The new cokernel is an extension of the prescribed cokernels, and

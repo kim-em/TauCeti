@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 
+set_option doc.verso true
+
 /-!
 # Natural transformations of exact functors and composites of Ext classes
 
-For a natural transformation `τ : Φ ⟶ Ψ` of exact functors between abelian categories, Mathlib's
-`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp` says that `Φ x` followed by
-`τ` equals `τ` followed by `Ψ x`. This file records the same naturality with a further class
-composed on the right (`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_comp`), the form in
-which it is used to move `τ` across a Yoneda product.
+For a natural transformation $`\tau : \Phi \longrightarrow \Psi` of exact functors between abelian
+categories, Mathlib's {name}`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp` says
+that $`\Phi x` followed by $`\tau` equals $`\tau` followed by $`\Psi x`. This file records the same
+naturality with a further class composed on the right
+({forward}`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_comp`), the form in which it is used
+to move $`\tau` across a Yoneda product.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, files
-  `src/Lib/Cohomology/Etale/Basic.lean` (declaration `New.Variety.mapExactFunctor_naturality`) and
-  `src/Lib/Cohomology/Hodge/CupProduct.lean` (its use in the proofs of `New.Variety.cup_map` and
-  `New.Variety.Comparison.pull_cup`); Apache 2.0, Copyright 2026 Anthropic, PBC. The lemma is
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, files
+  src/Lib/Cohomology/Etale/Basic.lean (the source's naturality lemma for the action of exact
+  functors on Ext) and src/Lib/Cohomology/Hodge/CupProduct.lean (its use in the proofs of two of the
+  source's cup-product lemmas); Apache 2.0, Copyright 2026 Anthropic, PBC. The lemma is
   adapted from these and stated for arbitrary abelian categories.
 -/
 
@@ -37,7 +40,8 @@ variable {𝒜 𝒟 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasExt.{t} 𝒜] [
   [HasExt.{t'} 𝒟]
 
 /-- Naturality of the action of exact functors on Ext, with a class composed on the right: for
-`τ : Φ ⟶ Ψ`, the class `Φ x` followed by `τ` and `z` is `τ` followed by `Ψ x` and `z`. -/
+$`\tau : \Phi \longrightarrow \Psi`, the class $`\Phi x` followed by {lean}`τ` and {lean}`z` is
+{lean}`τ` followed by $`\Psi x` and {lean}`z`. -/
 lemma mapExactFunctor_comp_mk₀_comp {Φ Ψ : 𝒜 ⥤ 𝒟} [Φ.Additive] [PreservesFiniteLimits Φ]
     [PreservesFiniteColimits Φ] [Ψ.Additive] [PreservesFiniteLimits Ψ]
     [PreservesFiniteColimits Ψ] (τ : Φ ⟶ Ψ) {X Y : 𝒜} {W : 𝒟} {a c n : ℕ}

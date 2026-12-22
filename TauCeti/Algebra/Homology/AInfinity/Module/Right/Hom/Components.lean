@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Components
 
+set_option doc.verso true
+
 /-!
 # Taylor components of right A-infinity module morphisms
 
-The suspended component with `n` algebra inputs is the restriction of the Taylor map to
-`sM ⊗ (sA)^⊗n`. Each component has degree zero. The component with no algebra inputs is the
-linear part; it preserves the unsuspended degree and is a chain map for the unary operations.
+The suspended component with $`n` algebra inputs is the restriction of the Taylor map to
+$`sM \otimes (sA)^{\otimes n}`. Each component has degree zero. The component with no algebra inputs
+is the linear part; it preserves the unsuspended degree and is a chain map for the unary operations.
 Its identity and composition formulas allow cohomology maps to be defined from module morphisms.
 
-The indexing counts algebra inputs, so `suspendedComponent 0` is the arity-one component, not a junk
-arity-zero value. Cofreeness and the direct sum by word length make all these components together
-determine the morphism.
+The indexing counts algebra inputs, so {forward}`AInfinityRightModule.Hom.suspendedComponent` at
+$`0` is the arity-one component, not a junk arity-zero value. Cofreeness and the direct sum by word
+length make all these components together determine the morphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -46,7 +48,7 @@ namespace AInfinityRightModuleHom
 variable {MM : AInfinityRightModule AA M} {NN : AInfinityRightModule AA N}
   {PP : AInfinityRightModule AA P}
 
-/-- The suspended Taylor component with `n` algebra inputs (total arity `n + 1`). -/
+/-- The suspended Taylor component with {lean}`n` algebra inputs (total arity $`n + 1`). -/
 noncomputable def suspendedComponent (f : AInfinityRightModuleHom MM NN) (n : ℕ) :
     (M ⊗[R] TensorPower R n A) →ₗ[R] N :=
   f.taylor ∘ₗ (TensorWords.of R A n).lTensor M
@@ -55,7 +57,8 @@ noncomputable def suspendedComponent (f : AInfinityRightModuleHom MM NN) (n : �
 theorem suspendedComponent_def (f : AInfinityRightModuleHom MM NN) (n : ℕ) :
     f.suspendedComponent n = f.taylor ∘ₗ (TensorWords.of R A n).lTensor M := (rfl)
 
-/-- Restricting the Taylor map to words of length `n` gives its component of total arity `n + 1`. -/
+/-- Restricting the Taylor map to words of length {lean}`n` gives its component of total arity
+$`n + 1`. -/
 @[simp]
 theorem suspendedComponent_tmul (f : AInfinityRightModuleHom MM NN) (n : ℕ) (x : M)
     (w : TensorPower R n A) :

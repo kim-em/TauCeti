@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Additivity
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Quotient
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Ext-Euler admissibility from finite resolutions
@@ -24,26 +27,26 @@ internal support bounds and shows that the result is independent of the resoluti
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.isGradedExtInternallyFinite`: internal finiteness
-  propagates along any finite resolution, without requiring projectivity.
-* `TauCeti.ExactStructure.FiniteResolution.isGradedExtBoundedBy`: a projective resolution of
-  length `l` gives vanishing from cohomological degree `l + 1`, in every internal degree.
-* `TauCeti.ExactStructure.FiniteResolution.isGradedEulerAdmissible`: the resulting admissibility
-  criterion using graded Hom-finiteness of the projectives.
-* `TauCeti.ExactStructure.FiniteResolution.gradedExtEuler_eq_foldAlternating`: computation by
-  the alternating graded Hom dimensions.
-* `TauCeti.ExactStructure.FiniteResolution.foldAlternating_gradedHom_eq`: independence of the
-  finite projective resolution and its graded Hom-support witnesses.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isGradedExtInternallyFinite`: internal
+  finiteness propagates along any finite resolution, without requiring projectivity.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isGradedExtBoundedBy`: a projective resolution
+  of length $`l` gives vanishing from cohomological degree $`l + 1`, in every internal degree.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isGradedEulerAdmissible`: the resulting
+  admissibility criterion using graded Hom-finiteness of the projectives.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.gradedExtEuler_eq_foldAlternating`: computation
+  by the alternating graded Hom dimensions.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.foldAlternating_gradedHom_eq`: independence of
+  the finite projective resolution and its graded Hom-support witnesses.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7, for
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7, for
   dimension shifting and the long exact Ext sequence.
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", Section 2.2,
   for the q-Euler form and the target-shift grading convention.
 
 The cohomological bound reuses
-`TauCeti.ExactStructure.FiniteResolution.isExtBoundedBy`.
+{name}`TauCeti.ExactStructure.FiniteResolution.isExtBoundedBy`.
 -/
 
 public section
@@ -71,15 +74,15 @@ theorem isGradedExtInternallyFinite (r : (ExactStructure.abelian C).FiniteResolu
   | step hQ i p zero hp _ ih =>
       exact ih.of_shortExact₃' ((ExactStructure.abelian_conflation _).mp hp) (hfinite _ hQ)
 
-/-- A finite projective resolution of length `l` makes Ext vanish from degree `l + 1` in
+/-- A finite projective resolution of length $`l` makes Ext vanish from degree $`l + 1` in
 all internal degrees. The same bound works against every shift of the target. -/
 theorem isGradedExtBoundedBy (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hproj : P ≤ (ExactStructure.abelian C).isProjective) :
     IsGradedExtBoundedBy.{w} e X Y (r.length + 1) :=
   ⟨fun _ hn j ↦ (r.isExtBoundedBy (Y := (e ^ j).functor.obj Y) hproj).subsingleton hn⟩
 
-/-- A finite resolution by projectives whose graded Hom spaces into `Y` have finite Laurent
-support makes `(X,Y)` graded Euler-admissible. -/
+/-- A finite resolution by projectives whose graded Hom spaces into {lean}`Y` have finite Laurent
+support makes $`(X,Y)` graded Euler-admissible. -/
 theorem isGradedEulerAdmissible (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hproj : P ≤ (ExactStructure.abelian C).isProjective)
     (hHom : ∀ Z, P Z → HasFiniteLaurentSupport k fun j ↦ Z ⟶ (e ^ j).functor.obj Y) :
@@ -90,7 +93,7 @@ theorem isGradedEulerAdmissible (r : (ExactStructure.abelian C).FiniteResolution
     (r.isGradedExtBoundedBy (Y := Y) hproj).isGradedExtBounded⟩
 
 /-- The q-Euler characteristic computed from a finite projective resolution is the alternating
-sum of the graded Hom dimensions of its terms, with exponent `-j` for target shift `j`. -/
+sum of the graded Hom dimensions of its terms, with exponent $`-j` for target shift $`j`. -/
 theorem gradedExtEuler_eq_foldAlternating
     (r : (ExactStructure.abelian C).FiniteResolution P X)
     (hproj : P ≤ (ExactStructure.abelian C).isProjective)
@@ -115,7 +118,7 @@ theorem gradedExtEuler_eq_foldAlternating
       exact eq_sub_of_add_eq' hadd.symm
 
 /-- The alternating graded Hom dimension is independent of the finite projective resolution
-of `X`, allowing different object properties and finite Laurent-support witnesses. -/
+of {lean}`X`, allowing different object properties and finite Laurent-support witnesses. -/
 theorem foldAlternating_gradedHom_eq {P' : ObjectProperty C}
     (r : (ExactStructure.abelian C).FiniteResolution P X)
     (s : (ExactStructure.abelian C).FiniteResolution P' X)

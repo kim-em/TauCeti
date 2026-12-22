@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of derived functors of exact functors
 
-An exact functor `F : C₁ ⥤ C₂` between abelian categories induces Mathlib's derived functor
-`F.mapDerivedCategory : D(C₁) ⥤ D(C₂)`, and a natural transformation `τ : F ⟶ G` of exact
-functors induces the natural transformation `NatTrans.mapDerivedCategory τ` between the derived
-functors. This file records that the induced natural transformations are functorial in `τ`
-(`CategoryTheory.NatTrans.mapDerivedCategory_id`,
-`CategoryTheory.NatTrans.mapDerivedCategory_comp`), so that an isomorphism of exact functors
-induces a natural isomorphism of derived functors (`CategoryTheory.NatIso.mapDerivedCategory`).
+An exact functor $`F : C_1 \to C_2` between abelian categories induces Mathlib's derived functor
+$`\operatorname{mapDerivedCategory}(F) : D(C_1) \to D(C_2)`, and a natural transformation
+$`\tau : F \longrightarrow G` of exact functors induces the natural transformation
+{name (full := CategoryTheory.NatTrans.mapDerivedCategory)}`NatTrans.mapDerivedCategory` $`\tau`
+between the derived functors. This file records that the induced natural transformations are
+functorial in $`\tau`
+({forward}`CategoryTheory.NatTrans.mapDerivedCategory_id`,
+{forward}`CategoryTheory.NatTrans.mapDerivedCategory_comp`), so that an isomorphism of exact
+functors induces a natural isomorphism of derived functors
+({forward}`CategoryTheory.NatIso.mapDerivedCategory`).
 
 Mathlib compares the derived functor of a composite with the composite of derived functors by
-`CategoryTheory.Functor.mapDerivedCategoryCompIso`. Composing it with the natural transformation
-induced by `τ : F ⋙ G ⟶ H` gives a natural transformation `F' ⋙ G' ⟶ H'` between the derived
-functors; on a complex `K` it is described by
-`CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_comp_mapDerivedCategory_app_Q_obj`.
+{name}`CategoryTheory.Functor.mapDerivedCategoryCompIso`. Composing it with the natural
+transformation induced by $`\tau : G \circ F \longrightarrow H` gives a natural transformation
+$`G' \circ F' \longrightarrow H'` between the derived functors; on a complex $`K` it is described by
+{forward}`CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_comp_mapDerivedCategory_app_Q_obj`.
 These comparisons satisfy the associativity and unit laws of a pseudofunctor
-(`CategoryTheory.Functor.mapDerivedCategoryCompIso_associativity`,
-`CategoryTheory.Functor.mapDerivedCategoryCompIso_left_unitality`,
-`CategoryTheory.Functor.mapDerivedCategoryCompIso_right_unitality`): if two comparisons agree on
-the abelian level, so do the induced comparisons on derived categories, where an identification
-of an exact functor with the identity induces one of its derived functor with the identity
-through Mathlib's `CategoryTheory.Functor.mapDerivedCategoryIdIso`, described on objects placed
-in any degree by `CategoryTheory.Functor.mapDerivedCategoryIdIso_hom_app_singleFunctor_obj'`.
-This is the coherence used for derived restriction of module sheaves to nested open subschemes.
+({forward}`CategoryTheory.Functor.mapDerivedCategoryCompIso_associativity`,
+{forward}`CategoryTheory.Functor.mapDerivedCategoryCompIso_left_unitality`,
+{forward}`CategoryTheory.Functor.mapDerivedCategoryCompIso_right_unitality`): if two comparisons
+agree on the abelian level, so do the induced comparisons on derived categories, where an
+identification of an exact functor with the identity induces one of its derived functor with the
+identity through Mathlib's {name}`CategoryTheory.Functor.mapDerivedCategoryIdIso`, described on
+objects placed in any degree by
+{forward}`CategoryTheory.Functor.mapDerivedCategoryIdIso_hom_app_singleFunctor_obj'`. This is the
+coherence used for derived restriction of module sheaves to nested open subschemes.
 -/
 
 public section
@@ -97,10 +104,11 @@ end CategoryTheory.NatIso
 
 namespace CategoryTheory.Functor
 
-/-- On an object `X` placed in degree `n`, Mathlib's identification
-`mapDerivedCategoryIdIso` of the derived functor of the identity with the identity is the
-identification `mapDerivedCategorySingleFunctor n` of that derived functor on objects in degree
-`n`. Mathlib states this in degree `0` as `mapDerivedCategoryIdIso_hom_app_singleFunctor_obj`. -/
+/-- On an object {lean}`X` placed in degree {lean}`n`, Mathlib's identification
+{name}`mapDerivedCategoryIdIso` of the derived functor of the identity with the identity is the
+identification $`\operatorname{mapDerivedCategorySingleFunctor}(n)` of that derived functor on
+objects in degree {lean}`n`. Mathlib states this in degree $`0` as
+{name}`mapDerivedCategoryIdIso_hom_app_singleFunctor_obj`. -/
 lemma mapDerivedCategoryIdIso_hom_app_singleFunctor_obj' (X : C₁) (n : ℤ) :
     (mapDerivedCategoryIdIso C₁).hom.app ((singleFunctor C₁ n).obj X) =
       ((𝟭 C₁).mapDerivedCategorySingleFunctor n).hom.app X := by
@@ -116,9 +124,10 @@ variable (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃) {H : C₁ ⥤ C₃}
   [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
   [H.Additive] [PreservesFiniteLimits H] [PreservesFiniteColimits H]
 
-/-- On the image of a complex `K`, the comparison `F' ⋙ G' ⟶ H'` of derived functors induced by
-`τ : F ⋙ G ⟶ H` is `Q` applied to `τ` on the terms of `K`, up to the identifications
-`mapDerivedCategoryFactors` of the derived functors on complexes. -/
+/-- On the image of a complex {lean}`K`, the comparison $`G' \circ F' \longrightarrow H'` of derived
+functors induced by {lean}`τ : F ⋙ G ⟶ H` is {name}`Q` applied to {lean}`τ` on the terms of
+{lean}`K`, up to the identifications {name}`mapDerivedCategoryFactors` of the derived functors on
+complexes. -/
 @[reassoc]
 lemma mapDerivedCategoryCompIso_hom_app_comp_mapDerivedCategory_app_Q_obj (τ : F ⋙ G ⟶ H)
     (K : CochainComplex C₁ ℤ) :
@@ -146,12 +155,12 @@ variable (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃) (H : C₃ ⥤ C₄) {FG : C₁ 
   [GH.Additive] [PreservesFiniteLimits GH] [PreservesFiniteColimits GH]
   [FGH.Additive] [PreservesFiniteLimits FGH] [PreservesFiniteColimits FGH]
 
-/-- Associativity of the comparisons of derived functors of composites. Let `τ₁, τ₂` and `τ₃, τ₄`
-be two ways of comparing `F ⋙ G ⋙ H` with an exact functor `FGH`, through `FG` and through `GH`,
-which agree on the abelian level. Then the induced comparisons of
-`F.mapDerivedCategory ⋙ G.mapDerivedCategory ⋙ H.mapDerivedCategory` with
-`FGH.mapDerivedCategory`, each built from `mapDerivedCategoryCompIso` and the derived
-`τᵢ`, agree as well. -/
+/-- Associativity of the comparisons of derived functors of composites. Let $`\tau_1, \tau_2` and
+$`\tau_3, \tau_4` be two ways of comparing {lean}`F ⋙ G ⋙ H` with an exact functor {lean}`FGH`,
+through {lean}`FG` and through {lean}`GH`, which agree on the abelian level. Then the induced
+comparisons of {lean}`F.mapDerivedCategory ⋙ G.mapDerivedCategory ⋙ H.mapDerivedCategory` with
+{lean}`FGH.mapDerivedCategory`, each built from {name}`mapDerivedCategoryCompIso` and the derived
+$`\tau_i`, agree as well. -/
 theorem mapDerivedCategoryCompIso_associativity (τ₁ : F ⋙ G ⟶ FG) (τ₂ : FG ⋙ H ⟶ FGH)
     (τ₃ : G ⋙ H ⟶ GH) (τ₄ : F ⋙ GH ⟶ FGH)
     (h : whiskerRight τ₁ H ≫ τ₂ = (associator F G H).hom ≫ whiskerLeft F τ₃ ≫ τ₄) :
@@ -192,10 +201,10 @@ end Associativity
 
 section Unitality
 
-/-- Left unit law for the comparisons of derived functors of composites. If `σ : F ⟶ 𝟭 C₁`
-identifies `F` with the identity and `τ : F ⋙ G ⟶ G` is the induced comparison, then the
-comparison of `F' ⋙ G'` with `G'` induced by `τ` is the one induced by `σ'` and Mathlib's
-`mapDerivedCategoryIdIso`. -/
+/-- Left unit law for the comparisons of derived functors of composites. If
+$`\sigma : F \longrightarrow 𝟭 C_1` identifies {lean}`F` with the identity and {lean}`τ : F ⋙ G ⟶ G`
+is the induced comparison, then the comparison of $`G' \circ F'` with $`G'` induced by {lean}`τ` is
+the one induced by $`\sigma'` and Mathlib's {name}`mapDerivedCategoryIdIso`. -/
 theorem mapDerivedCategoryCompIso_left_unitality {F : C₁ ⥤ C₁} {G : C₁ ⥤ C₂}
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
@@ -219,10 +228,10 @@ theorem mapDerivedCategoryCompIso_left_unitality {F : C₁ ⥤ C₁} {G : C₁ �
     mapDerivedCategoryIdIso_hom_app, Category.assoc, Iso.inv_hom_id_app_assoc, ← Q.map_comp, hK]
   rw [Functor.map_comp_assoc, mapDerivedCategoryFactors_hom_naturality]
 
-/-- Right unit law for the comparisons of derived functors of composites. If `σ : G ⟶ 𝟭 C₂`
-identifies `G` with the identity and `τ : F ⋙ G ⟶ F` is the induced comparison, then the
-comparison of `F' ⋙ G'` with `F'` induced by `τ` is the one induced by `σ'` and Mathlib's
-`mapDerivedCategoryIdIso`. -/
+/-- Right unit law for the comparisons of derived functors of composites. If
+$`\sigma : G \longrightarrow 𝟭 C_2` identifies {lean}`G` with the identity and {lean}`τ : F ⋙ G ⟶ F`
+is the induced comparison, then the comparison of $`G' \circ F'` with $`F'` induced by {lean}`τ` is
+the one induced by $`\sigma'` and Mathlib's {name}`mapDerivedCategoryIdIso`. -/
 theorem mapDerivedCategoryCompIso_right_unitality {F : C₁ ⥤ C₂} {G : C₂ ⥤ C₂}
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]

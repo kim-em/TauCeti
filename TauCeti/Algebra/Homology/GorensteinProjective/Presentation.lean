@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Algebra.Module.FinitePresentation
 public import TauCeti.Algebra.Homology.GorensteinProjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations from complete resolutions
 
-A totally acyclic cochain complex `P` supplies, in every degree `n`, a short exact sequence
+A totally acyclic cochain complex $`P` supplies, in every degree $`n`, a short exact sequence
 
-`0 ⟶ Zⁿ(P) ⟶ Pⁿ ⟶ Zⁿ⁺¹(P) ⟶ 0`.
+$`0 \longrightarrow Z^n(P) \longrightarrow P^n \longrightarrow Z^{n+1}(P) \longrightarrow 0`.
 
 The middle term is finitely generated and projective, while both cycle terms are
 Gorenstein-projective.  These sequences are the projective presentations and copresentations
@@ -21,19 +24,19 @@ used to put the Frobenius exact structure on Gorenstein-projective modules.
 
 ## Main declarations
 
-* `TauCeti.IsGorensteinProjective.exists_projectivePresentation`: every
+* {forward}`TauCeti.IsGorensteinProjective.exists_projectivePresentation`: every
   Gorenstein-projective module has a projective presentation whose kernel is again
   Gorenstein-projective.
-* `TauCeti.IsGorensteinProjective.exists_projectiveCopresentation`: every
+* {forward}`TauCeti.IsGorensteinProjective.exists_projectiveCopresentation`: every
   Gorenstein-projective module embeds in a finitely generated projective module with
   Gorenstein-projective cokernel.
-* `TauCeti.IsGorensteinProjective.finitePresentation`: every Gorenstein-projective module is
-  finitely presented.
+* {forward}`TauCeti.IsGorensteinProjective.finitePresentation`: every Gorenstein-projective module
+  is finitely presented.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Section 4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Section 4.
 -/
 
 public section

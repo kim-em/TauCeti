@@ -9,30 +9,34 @@ public import Mathlib.CategoryTheory.Functor.Derived.RightDerivedComposition
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Homology
 public import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 public import TauCeti.Algebra.Homology.HomotopyCategory.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right derived functor of a composite
 
-Let `F : C ⥤ D` and `G : D ⥤ E` be additive functors between abelian categories with K-injective
-replacements. If `F` sends K-injective complexes to K-injective complexes, then the unbounded right
-derived functor of the composite is the composite of the right derived functors:
-`R(F ⋙ G) ≅ RF ⋙ RG` (`CategoryTheory.Functor.rightDerivedFunctorCompIso`). This isomorphism is
-Mathlib's comparison morphism `CategoryTheory.Functor.natTransOfIsRightDerivedFunctorComp`, so it
-is compatible with the comparisons `F(K) ⟶ RF(K)`
-(`CategoryTheory.Functor.comp_rightDerivedFunctorCompIso_hom_app`). It is invertible because `RF`
-sends `X` to `F(I)` for a K-injective replacement `I` of `X`, and `F(I)` is K-injective, so that
-`RG(F(I)) ≅ G(F(I))`. This applies when `F` is right adjoint to a functor preserving finite limits
-(`CategoryTheory.Functor.rightDerivedFunctorCompIsoOfAdjunction`), for instance the direct image
-of sheaves along a morphism of sites, whose inverse image is exact.
+Let $`F : C \to D` and $`G : D \to E` be additive functors between abelian categories with
+K-injective replacements. If $`F` sends K-injective complexes to K-injective complexes, then the
+unbounded right derived functor of the composite is the composite of the right derived functors:
+$`R(F \ggg G) \cong RF \ggg RG` ({forward}`CategoryTheory.Functor.rightDerivedFunctorCompIso`). This
+isomorphism is Mathlib's comparison morphism
+{name}`CategoryTheory.Functor.natTransOfIsRightDerivedFunctorComp`, so it is compatible with the
+comparisons $`F(K) \to RF(K)`
+({forward}`CategoryTheory.Functor.comp_rightDerivedFunctorCompIso_hom_app`). It is invertible
+because $`RF` sends $`X` to $`F(I)` for a K-injective replacement $`I` of $`X`, and $`F(I)` is
+K-injective, so that $`RG(F(I)) \cong G(F(I))`. This applies when $`F` is right adjoint to a functor
+preserving finite limits ({forward}`CategoryTheory.Functor.rightDerivedFunctorCompIsoOfAdjunction`),
+for instance the direct image of sheaves along a morphism of sites, whose inverse image is exact.
 
-On an object placed in degree `0`, the classical right derived functors of the composite are
-therefore the cohomology of `RG(RF(X[0]))`:
-`Rⁿ(F ⋙ G)(X) ≅ Hⁿ(RG(RF(X[0])))` (`CategoryTheory.Functor.rightDerivedCompHomologyIso`), the
-abutment of the spectral sequence `RᵖG(RᵠF(X)) ⇒ R^{p+q}(F ⋙ G)(X)`.
+On an object placed in degree $`0`, the classical right derived functors of the composite are
+therefore the cohomology of $`RG(RF(X[0]))`: $`R^n(F \ggg G)(X) \cong H^n(RG(RF(X[0])))`
+({forward}`CategoryTheory.Functor.rightDerivedCompHomologyIso`), the abutment of the spectral
+sequence $`R^pG(R^qF(X)) \Rightarrow R^{p+q}(F \ggg G)(X)`.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 * [Stacks Project, Lemma 21.14.7 (Tag 0734)](https://stacks.math.columbia.edu/tag/0734), the
   relative Leray spectral sequence.
 -/
@@ -54,10 +58,10 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {E : Type u''} [Category.{v''} E] [Abelian E] [HasDerivedCategory.{w''} E]
   (F : C ⥤ D) [F.Additive] (G : D ⥤ E) [G.Additive]
 
-/-- If `F` sends K-injective complexes to K-injective complexes, then Mathlib's comparison
-morphism `R(F ⋙ G) ⟶ RF ⋙ RG` is an isomorphism: every object is the image of its K-injective
-replacement `I`, and on `I` all three comparisons `F(I) ⟶ RF(I)`, `G(F(I)) ⟶ RG(F(I))` and
-`(F ⋙ G)(I) ⟶ R(F ⋙ G)(I)` are isomorphisms. -/
+/-- If {lean}`F` sends K-injective complexes to K-injective complexes, then Mathlib's comparison
+morphism $`R(F \ggg G) \to RF \ggg RG` is an isomorphism: every object is the image of its
+K-injective replacement $`I`, and on $`I` all three comparisons $`F(I) \to RF(I)`,
+$`G(F(I)) \to RG(F(I))` and $`(F \ggg G)(I) \to R(F \ggg G)(I)` are isomorphisms. -/
 private lemma isIso_natTransOfIsRightDerivedFunctorComp_rightDerivedFunctorUnith
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
       CochainComplex.IsKInjective ((F.mapHomologicalComplex (.up ℤ)).obj I)) :
@@ -80,9 +84,9 @@ private lemma isIso_natTransOfIsRightDerivedFunctorComp_rightDerivedFunctorUnith
     exact hF I inferInstance
   exact isIso_natTransOfIsRightDerivedFunctorComp_app _ _ _ _ _ _ _ _ _
 
-/-- **The right derived functor of a composite.** If `F` sends K-injective complexes to
-K-injective complexes, then `R(F ⋙ G) ≅ RF ⋙ RG`, through Mathlib's comparison morphism
-`CategoryTheory.Functor.natTransOfIsRightDerivedFunctorComp` for composites of right derived
+/-- *The right derived functor of a composite.* If {lean}`F` sends K-injective complexes to
+K-injective complexes, then $`R(F \ggg G) \cong RF \ggg RG`, through Mathlib's comparison morphism
+{name}`CategoryTheory.Functor.natTransOfIsRightDerivedFunctorComp` for composites of right derived
 functors. -/
 def rightDerivedFunctorCompIso
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
@@ -93,8 +97,8 @@ def rightDerivedFunctorCompIso
     Qh Qh Qh (HomotopyCategory.quasiIso C (.up ℤ)) F.rightDerivedFunctorUnith
     G.rightDerivedFunctorUnith (F ⋙ G).rightDerivedFunctorUnith)
 
-/-- The isomorphism `R(F ⋙ G) ≅ RF ⋙ RG` is Mathlib's comparison morphism for the composite of
-right derived functors. -/
+/-- The isomorphism $`R(F \ggg G) \cong RF \ggg RG` is Mathlib's comparison morphism for the
+composite of right derived functors. -/
 lemma rightDerivedFunctorCompIso_hom
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
       CochainComplex.IsKInjective ((F.mapHomologicalComplex (.up ℤ)).obj I)) :
@@ -104,9 +108,10 @@ lemma rightDerivedFunctorCompIso_hom
         G.rightDerivedFunctorUnith (F ⋙ G).rightDerivedFunctorUnith := by
   simp only [rightDerivedFunctorCompIso, asIso_hom]
 
-/-- The isomorphism `R(F ⋙ G) ≅ RF ⋙ RG` is compatible with the comparisons `F(K) ⟶ RF(K)`: on
-the class of a complex `K`, the comparison for `F ⋙ G` followed by it is the comparison for `G`
-at `F(K)` followed by `RG` applied to the comparison for `F`. -/
+/-- The isomorphism $`R(F \ggg G) \cong RF \ggg RG` is compatible with the comparisons
+$`F(K) \to RF(K)`: on the class of a complex {lean}`K`, the comparison for {lean}`F ⋙ G` followed by
+it is the comparison for {lean}`G` at $`F(K)` followed by $`RG` applied to the comparison for
+{lean}`F`. -/
 @[reassoc]
 lemma comp_rightDerivedFunctorCompIso_hom_app
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
@@ -119,16 +124,16 @@ lemma comp_rightDerivedFunctorCompIso_hom_app
           G.rightDerivedFunctor.map (F.rightDerivedFunctorUnith.app K) :=
   comp_natTransOfIsRightDerivedFunctorComp_app _ _ _ _ _ _ _ _ K
 
-/-- **The right derived functor of a composite with a right adjoint.** If `F` is right adjoint
-to a functor preserving finite limits, then `R(F ⋙ G) ≅ RF ⋙ RG`. -/
+/-- *The right derived functor of a composite with a right adjoint.* If {lean}`F` is right adjoint
+to a functor preserving finite limits, then $`R(F \ggg G) \cong RF \ggg RG`. -/
 def rightDerivedFunctorCompIsoOfAdjunction {L : D ⥤ C} (adj : L ⊣ F)
     [PreservesFiniteLimits L] :
     (F ⋙ G).rightDerivedFunctor ≅ F.rightDerivedFunctor ⋙ G.rightDerivedFunctor :=
   F.rightDerivedFunctorCompIso G fun I _ ↦ CochainComplex.isKInjective_map_of_adjunction adj I
 
-/-- The isomorphism `R(F ⋙ G) ≅ RF ⋙ RG` for a right adjoint `F` is the general composite
-isomorphism, so `rightDerivedFunctorCompIso_hom` and `comp_rightDerivedFunctorCompIso_hom_app`
-apply to it. -/
+/-- The isomorphism $`R(F \ggg G) \cong RF \ggg RG` for a right adjoint {lean}`F` is the general
+composite isomorphism, so {name}`rightDerivedFunctorCompIso_hom` and
+{name}`comp_rightDerivedFunctorCompIso_hom_app` apply to it. -/
 lemma rightDerivedFunctorCompIsoOfAdjunction_eq {L : D ⥤ C} (adj : L ⊣ F)
     [PreservesFiniteLimits L] :
     F.rightDerivedFunctorCompIsoOfAdjunction G adj =
@@ -138,9 +143,9 @@ lemma rightDerivedFunctorCompIsoOfAdjunction_eq {L : D ⥤ C} (adj : L ⊣ F)
 
 variable [HasInjectiveResolutions C]
 
-/-- If `F` sends K-injective complexes to K-injective complexes, then the classical right derived
-functors of `F ⋙ G` on an object `X` are the cohomology of `RG(RF(X[0]))`:
-`Rⁿ(F ⋙ G)(X) ≅ Hⁿ(RG(RF(X[0])))`, naturally in `X`. -/
+/-- If {lean}`F` sends K-injective complexes to K-injective complexes, then the classical right
+derived functors of {lean}`F ⋙ G` on an object $`X` are the cohomology of $`RG(RF(X[0]))`:
+$`R^n(F \ggg G)(X) \cong H^n(RG(RF(X[0])))`, naturally in $`X`. -/
 def rightDerivedCompHomologyIso
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
       CochainComplex.IsKInjective ((F.mapHomologicalComplex (.up ℤ)).obj I)) (n : ℕ) :
@@ -151,9 +156,9 @@ def rightDerivedCompHomologyIso
     isoWhiskerLeft (singleFunctor C 0)
       (isoWhiskerRight (F.rightDerivedFunctorCompIso G hF) (homologyFunctor E n))
 
-/-- On an object `X`, the isomorphism `Rⁿ(F ⋙ G)(X) ≅ Hⁿ(RG(RF(X[0])))` is the inverse of the
-identification of `Rⁿ(F ⋙ G)(X)` with `Hⁿ(R(F ⋙ G)(X[0]))` followed by the cohomology of the
-composite isomorphism `R(F ⋙ G) ≅ RF ⋙ RG` at `X[0]`. -/
+/-- On an object {lean}`X`, the isomorphism $`R^n(F \ggg G)(X) \cong H^n(RG(RF(X[0])))` is the
+inverse of the identification of $`R^n(F \ggg G)(X)` with $`H^n(R(F \ggg G)(X[0]))` followed by the
+cohomology of the composite isomorphism $`R(F \ggg G) \cong RF \ggg RG` at $`X[0]`. -/
 lemma rightDerivedCompHomologyIso_hom_app
     (hF : ∀ (I : CochainComplex C ℤ), I.IsKInjective →
       CochainComplex.IsKInjective ((F.mapHomologicalComplex (.up ℤ)).obj I)) (n : ℕ) (X : C) :

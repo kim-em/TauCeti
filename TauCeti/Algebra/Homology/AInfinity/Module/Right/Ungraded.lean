@@ -14,103 +14,114 @@ import TauCeti.LinearAlgebra.Multilinear.Comp.Split
 import TauCeti.LinearAlgebra.Multilinear.ContractNth
 import TauCeti.LinearAlgebra.Multilinear.Family
 import TauCeti.LinearAlgebra.Multilinear.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ungraded `A∞` right modules over a differential algebra
+# Ungraded $`A_\infty` right modules over a differential algebra
 
-Let `(A, d)` be an algebra with a linear map `d`, thought of as an ungraded differential algebra
-(`TauCeti.IsUngradedDGAlgebra`). An **ungraded `A∞` right module** over it is a module `M` with
-operations `m_{n+1} : M ⊗ A^{⊗ n} → M` for every `n ≥ 0`, here
-`act n : MultilinearMap (RingHom.id R) (Fin n → A) (M →ₗ[R]
-M)`, satisfying for every `m` and `a₁, …, aₙ` the
-relation
+Let $`(A, d)` be an algebra with a linear map $`d`, thought of as an ungraded differential algebra
+({name}`TauCeti.IsUngradedDGAlgebra`). An *ungraded $`A_\infty` right module* over it is a module
+$`M` with operations $`m_{n+1} : M \otimes A^{\otimes n} \to M` for every $`n \ge 0`, here
+$`\operatorname{act}(n)`, an $`R`-multilinear map from $`n`-tuples of elements of $`A` to the
+$`R`-linear maps from $`M` to $`M`, satisfying for every $`m` and $`a_1, \ldots, a_n` the relation
 
-`∑_{i + j = n} m_{j+1}(m_{i+1}(m, a₁, …, aᵢ), aᵢ₊₁, …, aₙ)`
-`  + ∑_l m_{n+1}(m, a₁, …, d aₗ, …, aₙ) + ∑_l m_n(m, a₁, …, aₗ aₗ₊₁, …, aₙ) = 0`
+$`\sum_{i + j = n} m_{j+1}(m_{i+1}(m, a_1, \ldots, a_i), a_{i+1}, \ldots, a_n)`
+$`+ \sum_l m_{n+1}(m, a_1, \ldots, d a_l, \ldots, a_n) + \sum_l m_n(m, a_1, \ldots, a_l a_{l+1}, \ldots, a_n) = 0`
 
-(`TauCeti.UngradedAInfinityRightModule`). Over a ring of characteristic two these are the `A∞`
-relations of a right module over the differential algebra `A`: every Koszul sign is `±1`, hence
-`1`. They are the type `A` modules of bordered Heegaard Floer homology over `𝔽₂`, such as the
-module `CFA` of a bordered three-manifold. Tau Ceti's `A∞` right modules
-(`TauCeti.AInfinityRightModule`) are `ℤ`-graded with operations of degree `1 - n`, which an ungraded
-differential cannot carry, for the reason recorded in `TauCeti.Algebra.Homology.DG.Ungraded`.
-Each of the three kinds of terms of the relation is multilinear in the algebra inputs
-(`TauCeti.ungradedStasheffCompMultilinear`, `TauCeti.ungradedStasheffDiffMultilinear`,
-`TauCeti.ungradedStasheffMulMultilinear`), so an identity between relations can be checked on
-tuples drawn from spanning sets.
+({forward}`TauCeti.UngradedAInfinityRightModule`). Over a ring of characteristic two these are the
+$`A_\infty` relations of a right module over the differential algebra $`A`: every Koszul sign is
+$`\pm1`, hence $`1`. They are the type $`A` modules of bordered Heegaard Floer homology over
+$`\mathbb{F}_2`, such as the module $`CFA` of a bordered three-manifold. Tau Ceti's $`A_\infty`
+right modules
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Basic")}`TauCeti.AInfinityRightModule`)
+are $`\mathbb{Z}`-graded with operations of degree $`1 - n`, which an ungraded differential cannot
+carry, for the reason recorded in {module}`TauCeti.Algebra.Homology.DG.Ungraded`. Each of the three
+kinds of terms of the relation is multilinear in the algebra inputs
+({forward}`TauCeti.ungradedStasheffCompMultilinear`,
+{forward}`TauCeti.ungradedStasheffDiffMultilinear`,
+{forward}`TauCeti.ungradedStasheffMulMultilinear`), so an identity between relations can be checked
+on tuples drawn from spanning sets.
 
-A differential right module (`TauCeti.IsUngradedDGRightModule`) is an `A∞` module whose
-operations `m_{n+1}` vanish for `n ≥ 2`, over a ring of characteristic two
-(`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityRightModule`).
+A differential right module ({name}`TauCeti.IsUngradedDGRightModule`) is an $`A_\infty` module whose
+operations $`m_{n+1}` vanish for $`n \ge 2`, over a ring of characteristic two
+({forward}`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityRightModule`).
 
 Twisting is developed, together with strict units and submodules. The matrix module of row
 vectors over a matrix algebra is in
-`TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded.Matrix`.
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded.Matrix`.
 
-* **Twisting.** For a Maurer–Cartan element `β`, that is `d β + β * β = 0`, the
-  **twisted differential** `∂^β = ∑ₙ m_{n+1}(·, β, …, β)`
-  (`TauCeti.UngradedAInfinityRightModule.twistedDifferential`) squares to zero over a ring of
-  characteristic two, provided the operations vanish from some arity on when fed elements of a set
-  containing `β` and `β * β`
-  (`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential`). Summing the
-  relations over all lengths, the composite terms assemble into `∂^β ∘ ∂^β`, while the
-  differential term `m_{n+1}(…, d β, …)` cancels the product term `m_{n+1}(…, β * β, …)` coming from
-  length `n + 1`. For an arbitrary `β` the two combine into the curvature `d β + β * β`, and
-  `∂^β ∘ ∂^β` is the sum of the operations with the curvature inserted once
-  (`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_eq_sum`).
-  If `d β` and `β * β` vanish separately then the square is zero in every characteristic for
-  the given unsigned relations. This holds even for infinite support, where the `finsum`
-  defining the differential is zero by convention.
-* **Strict units.** A module is strictly unital for a family `ι` of elements of the algebra
-  (`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital`) when its operations `m_{n+1}`,
-  `n ≥ 2`, vanish on every tuple containing some `ι s`. If moreover `d (ι s) = 0`, the relation
-  with last input `ι s` reduces to
-  `m₂(m_{n+1}(m, a₁, …, aₙ), ι s) = m_{n+1}(m, a₁, …, aₙ ι s)`
-  (`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act`), and that of length one to
-  `m₂(m₁ m, ι s) = m₁ (m₂(m, ι s))`. So `m₂(·, ι s)` is a projection when `ι s` is idempotent, and
-  twisting by `β` with `β * ι s = β` preserves its fixed points.
-* **Submodules.** A submodule preserved by every operation is again an `A∞` right module with the
-  restricted operations (`TauCeti.UngradedAInfinityRightModule.restrict`), strictly unital when the
-  module is. This is how the box tensor product over the idempotents arises from the box tensor
-  product on all row vectors.
+* *Twisting.* For a Maurer–Cartan element $`\beta`, that is $`d(\beta) + \beta \cdot \beta = 0`, the
+  *twisted differential* $`\partial^\beta = \sum_n m_{n+1}(\cdot, \beta, \ldots, \beta)`
+  ({forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential`) squares to zero over a ring
+  of characteristic two, provided the operations vanish from some arity on when fed elements of a
+  set containing $`\beta` and $`\beta \cdot \beta`
+  ({forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential`). Summing
+  the relations over all lengths, the composite terms assemble into
+  $`\partial^\beta \circ \partial^\beta`, while the differential term
+  $`m_{n+1}(\ldots, d \beta, \ldots)` cancels the product term
+  $`m_{n+1}(\ldots, \beta \cdot \beta, \ldots)` coming from length $`n + 1`. For an arbitrary
+  $`\beta` the two combine into the curvature $`d(\beta) + \beta \cdot \beta`, and
+  $`\partial^\beta \circ \partial^\beta` is the sum of the operations with the curvature inserted
+  once
+  ({forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_eq_sum`).
+  If $`d \beta` and $`\beta \cdot \beta` vanish separately then the square is zero in every
+  characteristic for the given unsigned relations. This holds even for infinite support, where the
+  {name}`finsum` defining the differential is zero by convention.
+* *Strict units.* A module is strictly unital for a family $`\iota` of elements of the algebra
+  ({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital`) when its operations $`m_{n+1}`,
+  $`n \ge 2`, vanish on every tuple containing some $`\iota s`. If moreover $`d(\iota s) = 0`, the
+  relation with last input $`\iota s` reduces to
+  $`m_2(m_{n+1}(m, a_1, \ldots, a_n), \iota s) = m_{n+1}(m, a_1, \ldots, a_n \iota s)`
+  ({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act`), and that of length
+  one to $`m_2(m_1 m, \iota s) = m_1 (m_2(m, \iota s))`. So $`m_2(\cdot, \iota s)` is a projection
+  when $`\iota s` is idempotent, and twisting by $`\beta` with $`\beta \cdot \iota(s) = \beta`
+  preserves its fixed points.
+* *Submodules.* A submodule preserved by every operation is again an $`A_\infty` right module with
+  the restricted operations ({forward}`TauCeti.UngradedAInfinityRightModule.restrict`), strictly
+  unital when the module is. This is how the box tensor product over the idempotents arises from the
+  box tensor product on all row vectors.
 
 ## Main definitions
 
-* `TauCeti.UngradedAInfinityRightModule`: an ungraded `A∞` right module.
-* `TauCeti.ungradedStasheffCompMultilinear`, `TauCeti.ungradedStasheffDiffMultilinear`,
-  `TauCeti.ungradedStasheffMulMultilinear`: the terms of the `A∞` relations as multilinear maps
-  in the algebra inputs.
-* `TauCeti.UngradedAInfinityRightModule.restrict`: the restriction to a submodule preserved by the
-  operations.
-* `TauCeti.UngradedAInfinityRightModule.twistedDifferential`: the differential twisted by an
-  element of the algebra.
-* `TauCeti.IsUngradedDGRightModule.toUngradedAInfinityRightModule`: a differential right module as
-  an `A∞` module.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital`: strict unitality for a family of
+* {forward}`TauCeti.UngradedAInfinityRightModule`: an ungraded $`A_\infty` right module.
+* {forward}`TauCeti.ungradedStasheffCompMultilinear`,
+  {forward}`TauCeti.ungradedStasheffDiffMultilinear`,
+  {forward}`TauCeti.ungradedStasheffMulMultilinear`: the terms of the $`A_\infty` relations as
+  multilinear maps in the algebra inputs.
+* {forward}`TauCeti.UngradedAInfinityRightModule.restrict`: the restriction to a submodule preserved
+  by the operations.
+* {forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential`: the differential twisted by
+  an element of the algebra.
+* {forward}`TauCeti.IsUngradedDGRightModule.toUngradedAInfinityRightModule`: a differential right
+  module as an $`A_\infty` module.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital`: strict unitality for a family of
   elements of the algebra.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_add_sum_eq_zero`:
+* {forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_add_sum_eq_zero`:
   a finite formula for the square, assuming a cutoff only on constant tuples.
-* `TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_eq_sum`: the
-  square of the twisted differential inserts the curvature once.
-* `TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential`: the twisted
-  differential of a Maurer–Cartan element squares to zero.
-* `twistedDifferential_twistedDifferential_of_d_eq_zero_of_mul_self_eq_zero` in the same namespace:
-  the twist by a square-zero cycle squares to zero without any bound on the operations.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act`: a unit acting on the output
-  of an operation multiplies its last input.
-* `TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_twistedDifferential`: twisting
-  preserves the summands of the units.
+* {forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_eq_sum`:
+  the square of the twisted differential inserts the curvature once.
+* {forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential`: the
+  twisted differential of a Maurer–Cartan element squares to zero.
+* {forward (full := TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_of_d_eq_zero_of_mul_self_eq_zero)}`twistedDifferential_twistedDifferential_of_d_eq_zero_of_mul_self_eq_zero`
+  in the same namespace: the twist by a square-zero cycle squares to zero without any bound on the
+  operations.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act`: a unit acting on the
+  output of an operation multiplies its last input.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_twistedDifferential`:
+  twisting preserves the summands of the units.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (`A∞` modules over `𝔽₂`, their strict unitality, and the box tensor product).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Section 4 (`A∞` modules).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 2
+  ($`A_\infty` modules over $`\mathbb{F}_2`, their strict unitality, and the box tensor product).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Section 4 ($`A_\infty` modules).
 -/
 
 public section
@@ -127,8 +138,9 @@ section Stasheff
 
 variable (act : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M))
 
-/-- The **composite terms** of the `A∞` relation of length `n`:
-`∑_{i + j = n} m_{j+1}(m_{i+1}(m, a₁, …, aᵢ), aᵢ₊₁, …, aₙ)`, where `act i` is `m_{i+1}`. -/
+/-- The *composite terms* of the $`A_\infty` relation of length {lean}`n`:
+$`\sum_{i + j = n} m_{j+1}(m_{i+1}(m, a_1, \ldots, a_i), a_{i+1}, \ldots, a_n)`, where
+$`\operatorname{act}(i)` is $`m_{i+1}`. -/
 noncomputable def ungradedStasheffComp (n : ℕ) (a : Fin n → A) (m : M) : M :=
   ∑ k : Fin (n + 1), act (n - k) (fun l => a ⟨k + l, by have := l.isLt; omega⟩)
     (act k (fun l => a ⟨l, by have := l.isLt; have := k.isLt; omega⟩) m)
@@ -142,18 +154,19 @@ theorem ungradedStasheffComp_def (n : ℕ) (a : Fin n → A) (m : M) :
 end Stasheff
 
 /-! The differential and product terms make sense for a family of multilinear maps with values in
-any module `V`. For values in `M →ₗ[R] M` they are those of the `A∞` relations of a module, for
-values in `M →ₗ[R] N` those of the relations of a morphism
-(`TauCeti.UngradedAInfinityRightModuleHom`), and for matrix values those of the structure relations
-of a type `DA` bimodule (`TauCeti.TypeDAStructure`). -/
+any module $`V`. For values in {lean}`M →ₗ[R] M` they are those of the $`A_\infty` relations of a
+module, for values in the $`R`-linear maps from $`M` to $`N` those of the relations of a morphism
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Ungraded")}`TauCeti.UngradedAInfinityRightModuleHom`),
+and for matrix values those of the structure relations of a type $`DA` bimodule
+({name (scope := "TauCeti.LowDimTopology.Bordered.TypeDA.Basic")}`TauCeti.TypeDAStructure`). -/
 
 section StasheffTerms
 
 variable {V : Type*} [AddCommGroup V] [Module R V]
   (act : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) V)
 
-/-- The **differential terms** of the `A∞` relation of length `n`:
-`∑_l m_{n+1}(·, a₁, …, d aₗ, …, aₙ)`. -/
+/-- The *differential terms* of the $`A_\infty` relation of length {lean}`n`:
+$`\sum_l m_{n+1}(\cdot, a_1, \ldots, d a_l, \ldots, a_n)`. -/
 noncomputable def ungradedStasheffDiff (d : A →ₗ[R] A) (n : ℕ) (a : Fin n → A) : V :=
   ∑ l : Fin n, act n (Function.update a l (d (a l)))
 
@@ -161,8 +174,8 @@ theorem ungradedStasheffDiff_def (d : A →ₗ[R] A) (n : ℕ) (a : Fin n → A)
     ungradedStasheffDiff act d n a = ∑ l : Fin n, act n (Function.update a l (d (a l))) :=
   (rfl)
 
-/-- The **product terms** of the `A∞` relation of length `n`:
-`∑_l m_n(·, a₁, …, aₗ aₗ₊₁, …, aₙ)`, over the `n - 1` adjacent pairs. -/
+/-- The *product terms* of the $`A_\infty` relation of length {lean}`n`:
+$`\sum_l m_n(\cdot, a_1, \ldots, a_l a_{l+1}, \ldots, a_n)`, over the $`n - 1` adjacent pairs. -/
 noncomputable def ungradedStasheffMul : (n : ℕ) → (Fin n → A) → V
   | 0, _ => 0
   | n + 1, a => ∑ l : Fin n, act n (Fin.contractNth l.castSucc (· * ·) a)
@@ -230,8 +243,8 @@ theorem ungradedStasheffMul_succ_apply (n : ℕ) (a : Fin (n + 1) → A) (m : M)
       ∑ l : Fin n, act n (Fin.contractNth l.castSucc (· * ·) a) m :=
   LinearMap.sum_apply _ _ _
 
-/-- Evaluated at a module input `m`, the differential terms of `act` are the differential terms
-of any family `g` that agrees with `act` evaluated at `m`. -/
+/-- Evaluated at a module input {lean}`m`, the differential terms of {lean}`act` are the
+differential terms of any family {lean}`g` that agrees with {lean}`act` evaluated at {lean}`m`. -/
 theorem ungradedStasheffDiff_apply_eq_of_apply_eq
     (g : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) N) {m : M}
     (hg : ∀ k a, act k a m = g k a) (d : A →ₗ[R] A) (n : ℕ) (a : Fin n → A) :
@@ -239,8 +252,8 @@ theorem ungradedStasheffDiff_apply_eq_of_apply_eq
   rw [ungradedStasheffDiff_apply, ungradedStasheffDiff_def]
   simp only [hg]
 
-/-- Evaluated at a module input `m`, the product terms of `act` are the product terms of any
-family `g` that agrees with `act` evaluated at `m`. -/
+/-- Evaluated at a module input {lean}`m`, the product terms of {lean}`act` are the product terms of
+any family {lean}`g` that agrees with {lean}`act` evaluated at {lean}`m`. -/
 theorem ungradedStasheffMul_apply_eq_of_apply_eq
     (g : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) N) {m : M}
     (hg : ∀ k a, act k a m = g k a) (n : ℕ) (a : Fin n → A) :
@@ -259,9 +272,9 @@ section StasheffMultilinear
 
 variable (act : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M))
 
-/-- The **composite terms** of the `A∞` relation of length `n`,
-`∑_{i + j = n} m_{j+1}(m_{i+1}(·, a₁, …, aᵢ), aᵢ₊₁, …, aₙ)`, as a multilinear map in the algebra
-inputs (`TauCeti.ungradedStasheffCompMultilinear_apply`). -/
+/-- The *composite terms* of the $`A_\infty` relation of length {lean}`n`,
+$`\sum_{i + j = n} m_{j+1}(m_{i+1}(\cdot, a_1, \ldots, a_i), a_{i+1}, \ldots, a_n)`, as a
+multilinear map in the algebra inputs ({forward}`TauCeti.ungradedStasheffCompMultilinear_apply`). -/
 noncomputable def ungradedStasheffCompMultilinear (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M) :=
   ∑ k : Fin (n + 1), (act (n - k)).compSplit (act k) (by omega)
@@ -274,9 +287,11 @@ theorem ungradedStasheffCompMultilinear_apply (n : ℕ) (a : Fin n → A) (m : M
 
 end StasheffMultilinear
 
-/-! The differential and product terms are multilinear for a family with values in any module
-`V`: in `M →ₗ[R] N` for the relations of a morphism (`TauCeti.UngradedAInfinityRightModuleHom`),
-and in matrices for the structure relations of a type `DA` bimodule (`TauCeti.TypeDAStructure`). -/
+/-! The differential and product terms are multilinear for a family with values in any module $`V`:
+in the $`R`-linear maps from $`M` to $`N` for the relations of a morphism
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Ungraded")}`TauCeti.UngradedAInfinityRightModuleHom`),
+and in matrices for the structure relations of a type $`DA` bimodule
+({name (scope := "TauCeti.LowDimTopology.Bordered.TypeDA.Basic")}`TauCeti.TypeDAStructure`). -/
 
 section StasheffTermsMultilinear
 
@@ -284,9 +299,9 @@ variable {V : Type*} [AddCommGroup V] [Module R V]
   (act : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) V)
   (d : A →ₗ[R] A)
 
-/-- The **differential terms** of the `A∞` relation of length `n`,
-`∑_l m_{n+1}(·, a₁, …, d aₗ, …, aₙ)`, as a multilinear map in the algebra inputs
-(`TauCeti.ungradedStasheffDiffMultilinear_apply`). -/
+/-- The *differential terms* of the $`A_\infty` relation of length {lean}`n`,
+$`\sum_l m_{n+1}(\cdot, a_1, \ldots, d a_l, \ldots, a_n)`, as a multilinear map in the algebra
+inputs ({forward}`TauCeti.ungradedStasheffDiffMultilinear_apply`). -/
 noncomputable def ungradedStasheffDiffMultilinear (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) V :=
   ∑ l : Fin n, (act n).compLinearMap (Function.update (fun _ => LinearMap.id) l d)
@@ -303,9 +318,9 @@ theorem ungradedStasheffDiffMultilinear_apply (n : ℕ) (a : Fin n → A) :
   · subst h; simp
   · simp [h]
 
-/-- The **product terms** of the `A∞` relation of length `n`,
-`∑_l m_n(·, a₁, …, aₗ aₗ₊₁, …, aₙ)`, as a multilinear map in the algebra inputs
-(`TauCeti.ungradedStasheffMulMultilinear_apply`). -/
+/-- The *product terms* of the $`A_\infty` relation of length {lean}`n`,
+$`\sum_l m_n(\cdot, a_1, \ldots, a_l a_{l+1}, \ldots, a_n)`, as a multilinear map in the algebra
+inputs ({forward}`TauCeti.ungradedStasheffMulMultilinear_apply`). -/
 noncomputable def ungradedStasheffMulMultilinear : (n : ℕ) →
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) V
   | 0 => 0
@@ -320,19 +335,20 @@ theorem ungradedStasheffMulMultilinear_apply (n : ℕ) (a : Fin n → A) :
 
 end StasheffTermsMultilinear
 
-/-- An **ungraded `A∞` right module** over the algebra `A` with differential `d`. The operation
-`act n` is `m_{n+1} : M ⊗ A^{⊗ n} → M`, multilinear in the algebra inputs and linear in the module
-input, and the operations satisfy the `A∞` relation of every length `n`: the composite terms
-`TauCeti.ungradedStasheffComp`, the differential terms `TauCeti.ungradedStasheffDiff` and the
-product terms `TauCeti.ungradedStasheffMul` sum to zero. No sign appears: over a ring of
-characteristic two these are the `A∞` relations, and no characteristic is imposed by the
-definition itself. The relation of length zero says that `m₁ = act 0` squares to zero. -/
+/-- An *ungraded $`A_\infty` right module* over the algebra {lean}`A` with differential {lean}`d`.
+The operation $`\operatorname{act}(n)` is $`m_{n+1} : M \otimes A^{\otimes n} \to M`, multilinear in
+the algebra inputs and linear in the module input, and the operations satisfy the $`A_\infty`
+relation of every length $`n`: the composite terms {name}`TauCeti.ungradedStasheffComp`, the
+differential terms {name}`TauCeti.ungradedStasheffDiff` and the product terms
+{name}`TauCeti.ungradedStasheffMul` sum to zero. No sign appears: over a ring of characteristic two
+these are the $`A_\infty` relations, and no characteristic is imposed by the definition itself. The
+relation of length zero says that $`m_1 = \operatorname{act}(0)` squares to zero. -/
 @[ext]
 structure UngradedAInfinityRightModule (d : A →ₗ[R] A) (M : Type*) [AddCommGroup M]
     [Module R M] where
-  /-- The operation `m_{n+1}`, with `n` algebra inputs. -/
+  /-- The operation $`m_{n+1}`, with {lean}`n` algebra inputs. -/
   act : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M)
-  /-- The `A∞` relation of length `n`. -/
+  /-- The $`A_\infty` relation of length {lean}`n`. -/
   stasheff (n : ℕ) (a : Fin n → A) (m : M) :
     ungradedStasheffComp act n a m + ungradedStasheffDiff act d n a m +
       ungradedStasheffMul act n a m = 0
@@ -341,7 +357,7 @@ namespace UngradedAInfinityRightModule
 
 variable {d : A →ₗ[R] A} (Mm : UngradedAInfinityRightModule d M)
 
-/-- The operation `m₁` squares to zero: the relation of length zero. -/
+/-- The operation $`m_1` squares to zero: the relation of length zero. -/
 @[simp]
 theorem act_zero_act_zero (a b : Fin 0 → A) (m : M) : Mm.act 0 a (Mm.act 0 b m) = 0 := by
   have h := Mm.stasheff 0 a m
@@ -352,7 +368,7 @@ theorem act_zero_act_zero (a b : Fin 0 → A) (m : M) : Mm.act 0 a (Mm.act 0 b m
   · exact congrArg (Mm.act 0) (Subsingleton.elim _ _)
   · exact congrArg (fun c => Mm.act 0 c m) (Subsingleton.elim _ _)
 
-/-- The operation `m₁` squares to zero, as a linear map, so it has a homology. -/
+/-- The operation $`m_1` squares to zero, as a linear map, so it has a homology. -/
 @[simp]
 theorem act_zero_comp_act_zero (a b : Fin 0 → A) : Mm.act 0 a ∘ₗ Mm.act 0 b = 0 :=
   LinearMap.ext (Mm.act_zero_act_zero a b)
@@ -363,8 +379,9 @@ section Restrict
 
 variable (P : Submodule R M) (hP : ∀ n (a : Fin n → A), ∀ m ∈ P, Mm.act n a m ∈ P)
 
-/-- **The restriction of an `A∞` module to a submodule** `P` preserved by every operation: the
-operations of `M`, restricted to `P`, satisfy the relations of `M` on the elements of `P`. -/
+/-- *The restriction of an $`A_\infty` module to a submodule* {lean}`P` preserved by every
+operation: the operations of {lean}`M`, restricted to {lean}`P`, satisfy the relations of {lean}`M`
+on the elements of {lean}`P`. -/
 noncomputable def restrict : UngradedAInfinityRightModule d P where
   act n := (Mm.act n).restrictLinearMap (hP n)
   stasheff n a m := Subtype.ext <| by
@@ -374,7 +391,7 @@ noncomputable def restrict : UngradedAInfinityRightModule d P where
       simpa [ungradedStasheffComp_def, ungradedStasheffDiff_apply,
         ungradedStasheffMul_succ_apply] using Mm.stasheff (n + 1) a m
 
-/-- The operations of the restriction of `M` to `P` are those of `M`. -/
+/-- The operations of the restriction of {lean}`M` to {lean}`P` are those of {lean}`M`. -/
 @[simp]
 theorem coe_restrict_act_apply (n : ℕ) (a : Fin n → A) (m : P) :
     ((Mm.restrict P hP).act n a m : M) = Mm.act n a m :=
@@ -384,10 +401,11 @@ end Restrict
 
 /-! ### Twisting by a Maurer–Cartan element -/
 
-/-- The **twisted differential** `∂^β = ∑ₙ m_{n+1}(·, β, …, β)` of an element `β` of the algebra.
-It is a finite sum when the operations `m_{n+1}(·, β, …, β)` vanish for large `n`
-(`TauCeti.UngradedAInfinityRightModule.twistedDifferential_eq_sum`); otherwise this `finsum` is
-`0` by convention. -/
+/-- The *twisted differential* $`\partial^\beta = \sum_n m_{n+1}(\cdot, \beta, \ldots, \beta)` of an
+element {lean}`β` of the algebra. It is a finite sum when the operations
+$`m_{n+1}(\cdot, \beta, \ldots, \beta)` vanish for large $`n`
+({forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_eq_sum`); otherwise this
+{name}`finsum` is $`0` by convention. -/
 noncomputable def twistedDifferential (β : A) : M →ₗ[R] M :=
   ∑ᶠ n, Mm.act n fun _ => β
 
@@ -395,8 +413,8 @@ theorem twistedDifferential_def (β : A) :
     Mm.twistedDifferential β = ∑ᶠ n, Mm.act n fun _ => β :=
   (rfl)
 
-/-- When `m_{n+1}(·, β, …, β)` vanishes for `n ≥ K`, the twisted differential is the sum of the
-first `K` operations. -/
+/-- When $`m_{n+1}(\cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`, the twisted differential
+is the sum of the first {lean}`K` operations. -/
 theorem twistedDifferential_eq_sum {β : A} {K : ℕ}
     (h : ∀ n, K ≤ n → (Mm.act n fun _ => β) = 0) :
     Mm.twistedDifferential β = ∑ n ∈ range K, Mm.act n fun _ => β := by
@@ -404,10 +422,11 @@ theorem twistedDifferential_eq_sum {β : A} {K : ℕ}
   rw [Function.mem_support] at hn
   simpa using not_le.mp (mt (h n) hn)
 
-/-- **Transporting twisted differentials along a linear equivalence.** If a linear equivalence
-`e : M ≃ₗ[R] M'` carries each operation `m_{n+1}(·, β, …, β)` of `Mm` to the operation
-`m_{n+1}(·, β', …, β')` of a module `Mm'`, possibly over another algebra, then it carries the
-twisted differential `∂^β` to `∂^{β'}`. The sums correspond term by term, finite or not. -/
+/-- *Transporting twisted differentials along a linear equivalence.* If a linear equivalence
+{lean}`e : M ≃ₗ[R] M'` carries each operation $`m_{n+1}(\cdot, \beta, \ldots, \beta)` of {lean}`Mm`
+to the operation $`m_{n+1}(\cdot, \beta', \ldots, \beta')` of a module {lean}`Mm'`, possibly over
+another algebra, then it carries the twisted differential $`\partial^\beta` to $`\partial^{\beta'}`.
+The sums correspond term by term, finite or not. -/
 theorem twistedDifferential_eq_arrowCongr {A' M' : Type*} [Ring A'] [Algebra R A']
     [AddCommGroup M'] [Module R M'] {d' : A' →ₗ[R] A'} (Mm' : UngradedAInfinityRightModule d' M')
     (e : M ≃ₗ[R] M') {β : A} {β' : A'}
@@ -416,9 +435,9 @@ theorem twistedDifferential_eq_arrowCongr {A' M' : Type*} [Ring A'] [Algebra R A
   simp only [twistedDifferential_def, h]
   exact ((LinearEquiv.arrowCongr e e).toAddEquiv.map_finsum _).symm
 
-/-- In the sum of the relations of length at most `N`, the differential terms of length `n`
-and product terms of length `n + 1` combine into insertions of the curvature `d β + β * β`.
-Only the differential terms of length `N` remain unpaired. -/
+/-- In the sum of the relations of length at most {lean}`N`, the differential terms of length $`n`
+and product terms of length $`n + 1` combine into insertions of the curvature {lean}`d β + β * β`.
+Only the differential terms of length {lean}`N` remain unpaired. -/
 private theorem sum_sum_act_act_const (β : A) (N : ℕ) (m : M) :
     (∑ n ∈ range (N + 1), ∑ k ∈ range (n + 1),
         Mm.act (n - k) (fun _ => β) (Mm.act k (fun _ => β) m)) +
@@ -450,10 +469,10 @@ private theorem sum_sum_act_act_const (β : A) (N : ℕ) (m : M) :
   rw [hDP, ← h]
   abel
 
-/-- Suppose `m_{n+1}(·, β, …, β)` vanishes for `n ≥ K`. Then the square of the twist, the
-curvature insertions at lengths below `2 K` and the insertions of `d β` at length `2 K` sum to
-zero in any characteristic. No cutoff on tuples containing a derivative or a product is
-required. -/
+/-- Suppose $`m_{n+1}(\cdot, \beta, \ldots, \beta)` vanishes for $`n \ge K`. Then the square of the
+twist, the curvature insertions at lengths below $`2 K` and the insertions of {lean}`d β` at length
+$`2 K` sum to zero in any characteristic. No cutoff on tuples containing a derivative or a product
+is required. -/
 theorem twistedDifferential_twistedDifferential_add_sum_eq_zero {β : A} {K : ℕ}
     (hc : ∀ n, K ≤ n → (Mm.act n fun _ => β) = 0) (m : M) :
     Mm.twistedDifferential β (Mm.twistedDifferential β m) +
@@ -467,9 +486,10 @@ theorem twistedDifferential_twistedDifferential_add_sum_eq_zero {β : A} {K : �
   rw [sum_range_triangle_two_mul_add_one K f hfi hfj] at h
   simpa only [Mm.twistedDifferential_eq_sum hc, LinearMap.sum_apply, map_sum, f] using h
 
-/-- If `d β = 0` and `β * β = 0`, then `∂^β ∘ ∂^β = 0` in any characteristic, with no arity
-bound. If infinitely many of the maps `m_{n+1}(·, β, …, β)` are nonzero, `twistedDifferential`
-is zero by the convention for `finsum`. -/
+/-- If {lean}`d β = 0` and $`\beta \cdot \beta = 0`, then $`\partial^\beta \circ \partial^\beta = 0`
+in any characteristic, with no arity bound. If infinitely many of the maps
+$`m_{n+1}(\cdot, \beta, \ldots, \beta)` are nonzero, {name}`twistedDifferential` is zero by the
+convention for {name}`finsum`. -/
 theorem twistedDifferential_twistedDifferential_of_d_eq_zero_of_mul_self_eq_zero {β : A}
     (hd : d β = 0) (hβ : β * β = 0) (m : M) :
     Mm.twistedDifferential β (Mm.twistedDifferential β m) = 0 := by
@@ -481,12 +501,15 @@ theorem twistedDifferential_twistedDifferential_of_d_eq_zero_of_mul_self_eq_zero
     simpa [hd, hβ] using Mm.twistedDifferential_twistedDifferential_add_sum_eq_zero hc m
   · rw [twistedDifferential_def, finsum_of_infinite_support hfin, LinearMap.zero_apply]
 
-/-- **The square of the twisted differential is the insertion of the curvature.** Over a ring of
-characteristic two, suppose that `m_{n+1}` vanishes for `n ≥ K` on every tuple of elements of a set
-`U` containing `β`, `d β` and the curvature `d β + β * β`. Then `∂^β ∘ ∂^β` is the sum, over
-`n < K` and the `n` slots, of `m_{n+1}(·, β, …, β, d β + β * β, β, …, β)`, the curvature inserted
-once. In particular `∂^β` squares to zero when `β` is a Maurer–Cartan element
-(`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential`). -/
+/-- *The square of the twisted differential is the insertion of the curvature.* Over a ring of
+characteristic two, suppose that $`m_{n+1}` vanishes for $`n \ge K` on every tuple of elements of a
+set {lean}`U` containing {lean}`β`, {lean}`d β` and the curvature {lean}`d β + β * β`. Then
+$`\partial^\beta \circ \partial^\beta` is the sum, over $`n < K` and the $`n` slots, of
+$`m_{n+1}(\cdot, \beta, \ldots, \beta, d(\beta) + \beta \cdot \beta, \beta, \ldots, \beta)`, the
+curvature inserted once. In particular $`\partial^\beta` squares to zero when {lean}`β` is a
+Maurer–Cartan element
+({forward}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential`).
+-/
 theorem twistedDifferential_twistedDifferential_eq_sum [CharP R 2] {β : A} {U : Set A}
     (hβU : β ∈ U) (hdβU : d β ∈ U) (hcU : d β + β * β ∈ U) {K : ℕ}
     (hU : ∀ n, K ≤ n → ∀ u : Fin n → A, (∀ l, u l ∈ U) → Mm.act n u = 0) (m : M) :
@@ -508,11 +531,11 @@ theorem twistedDifferential_twistedDifferential_eq_sum [CharP R 2] {β : A} {U :
   exact sum_eq_zero fun l _ => by
     rw [hU n (by simpa using hn) _ (hupd l hcU), LinearMap.zero_apply]
 
-/-- **The twisted differential squares to zero.** Let `β` be a Maurer–Cartan element,
-`d β + β * β = 0`, over a ring of characteristic two, and suppose that `m_{n+1}` vanishes for
-`n ≥ K` on every tuple of elements of a set `U` containing `β` and `β * β`. Then
-`∂^β ∘ ∂^β = 0`. For `U` the whole algebra this is the case of a module whose operations vanish
-from some arity on. -/
+/-- *The twisted differential squares to zero.* Let {lean}`β` be a Maurer–Cartan element,
+{lean}`d β + β * β = 0`, over a ring of characteristic two, and suppose that $`m_{n+1}` vanishes for
+$`n \ge K` on every tuple of elements of a set {lean}`U` containing {lean}`β` and
+$`\beta \cdot \beta`. Then $`\partial^\beta \circ \partial^\beta = 0`. For {lean}`U` the whole
+algebra this is the case of a module whose operations vanish from some arity on. -/
 theorem twistedDifferential_twistedDifferential [CharP R 2] {β : A} (hβ : d β + β * β = 0)
     {U : Set A} (hβU : β ∈ U) (hββU : β * β ∈ U) {K : ℕ}
     (hU : ∀ n, K ≤ n → ∀ u : Fin n → A, (∀ l, u l ∈ U) → Mm.act n u = 0) (m : M) :
@@ -536,11 +559,12 @@ section StrictUnit
 
 variable {S : Type*} {ι : S → A}
 
-/-- An ungraded `A∞` right module is **strictly unital** for a family `ι` of elements of the
-algebra, typically its idempotents, when every operation `m_{n+1}`, `n ≥ 2`, vanishes as soon as
-one of its algebra inputs is some `ι s`. The binary operation `m₂(·, ι s)` is not prescribed: over
-a ring of idempotents it is the action of `ι s`, a projection onto a summand of `M`
-(`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act_one`). -/
+/-- An ungraded $`A_\infty` right module is *strictly unital* for a family {lean}`ι` of elements of
+the algebra, typically its idempotents, when every operation $`m_{n+1}`, $`n \ge 2`, vanishes as
+soon as one of its algebra inputs is some $`\iota s`. The binary operation $`m_2(\cdot, \iota s)` is
+not prescribed: over a ring of idempotents it is the action of $`\iota s`, a projection onto a
+summand of {lean}`M`
+({forward}`TauCeti.UngradedAInfinityRightModule.IsStrictlyUnital.act_one_act_one`). -/
 def IsStrictlyUnital (ι : S → A) : Prop :=
   ∀ n, 2 ≤ n → ∀ (a : Fin n → A) (i : Fin n) (s : S), a i = ι s → Mm.act n a = 0
 
@@ -558,8 +582,8 @@ theorem IsStrictlyUnital.act_eq_zero (hMm : Mm.IsStrictlyUnital ι) {n : ℕ} (h
   hMm n hn a i s hi
 
 variable (Mm) in
-/-- **`m₁` commutes with the action of a cycle.** Over a ring of characteristic two, if `d e = 0`
-then `m₂(m₁ m, e) = m₁ (m₂(m, e))`: this is the relation of length one. -/
+/-- *$`m_1` commutes with the action of a cycle.* Over a ring of characteristic two, if
+{lean}`d e = 0` then $`m_2(m_1 m, e) = m_1 (m_2(m, e))`: this is the relation of length one. -/
 theorem act_one_act_zero [CharP R 2] {e : A} (he : d e = 0) (a : Fin 0 → A) (m : M) :
     Mm.act 1 (fun _ => e) (Mm.act 0 a m) = Mm.act 0 a (Mm.act 1 (fun _ => e) m) := by
   have h := Mm.stasheff 1 (fun _ => e) m
@@ -569,11 +593,11 @@ theorem act_one_act_zero [CharP R 2] {e : A} (he : d e = 0) (a : Fin 0 → A) (m
   obtain rfl : a = fun _ => e := Subsingleton.elim _ _
   exact (add_eq_zero_iff_eq_of_charTwo R).mp h
 
-/-- **The action of a unit on the output of an operation.** For a strictly unital module over a
-ring of characteristic two, with `d (ι s) = 0`,
-`m₂(m_{n+2}(m, a₁, …, aₙ₊₁), ι s) = m_{n+2}(m, a₁, …, aₙ₊₁ ι s)`. This is the relation of length
-`n + 2` with inputs `a₁, …, aₙ₊₁, ι s`: every other term has `ι s` among the inputs of an operation
-of arity at least three. -/
+/-- *The action of a unit on the output of an operation.* For a strictly unital module over a ring
+of characteristic two, with {lean}`d (ι s) = 0`,
+$`m_2(m_{n+2}(m, a_1, \ldots, a_{n+1}), \iota s) = m_{n+2}(m, a_1, \ldots, a_{n+1} \iota s)`. This
+is the relation of length $`n + 2` with inputs $`a_1, \ldots, a_{n+1}, \iota s`: every other term
+has {lean}`ι s` among the inputs of an operation of arity at least three. -/
 theorem IsStrictlyUnital.act_one_act [CharP R 2] (hMm : Mm.IsStrictlyUnital ι) {s : S}
     (hs : d (ι s) = 0) {n : ℕ} (a : Fin (n + 1) → A) (m : M) :
     Mm.act 1 (fun _ => ι s) (Mm.act (n + 1) a m) =
@@ -636,7 +660,7 @@ theorem IsStrictlyUnital.act_one_act [CharP R 2] (hMm : Mm.IsStrictlyUnital ι) 
   exact (add_eq_zero_iff_eq_of_charTwo R).mp h
 
 /-- For a strictly unital module over a ring of characteristic two, the action
-`m₂(·, ι s)` of an idempotent cycle `ι s` is a projection. -/
+$`m_2(\cdot, \iota s)` of an idempotent cycle {lean}`ι s` is a projection. -/
 theorem IsStrictlyUnital.act_one_act_one [CharP R 2] (hMm : Mm.IsStrictlyUnital ι) {s : S}
     (hs : d (ι s) = 0) (hss : IsIdempotentElem (ι s)) (m : M) :
     Mm.act 1 (fun _ => ι s) (Mm.act 1 (fun _ => ι s) m) = Mm.act 1 (fun _ => ι s) m := by
@@ -646,9 +670,9 @@ theorem IsStrictlyUnital.act_one_act_one [CharP R 2] (hMm : Mm.IsStrictlyUnital 
   rw [Fin.fin_one_eq_zero l]
   simp
 
-/-- **Twisting preserves the summand of a unit.** For a strictly unital module over a ring of
-characteristic two, with `d (ι s) = 0`, if `β * ι s = β` and `m₂(m, ι s) = m`, then also
-`m₂(∂^β m, ι s) = ∂^β m`. -/
+/-- *Twisting preserves the summand of a unit.* For a strictly unital module over a ring of
+characteristic two, with {lean}`d (ι s) = 0`, if {lean}`β * ι s = β` and $`m_2(m, \iota s) = m`,
+then also $`m_2(\partial^\beta m, \iota s) = \partial^\beta m`. -/
 theorem IsStrictlyUnital.act_one_twistedDifferential [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     {s : S} (hs : d (ι s) = 0) {β : A} (hβ : β * ι s = β) {m : M}
     (hm : Mm.act 1 (fun _ => ι s) m = m) :
@@ -672,14 +696,14 @@ end StrictUnit
 
 end UngradedAInfinityRightModule
 
-/-! ### Differential modules as `A∞` modules -/
+/-! ### Differential modules as $`A_\infty` modules -/
 
 namespace IsUngradedDGRightModule
 
 variable [Module Aᵐᵒᵖ M] [IsScalarTower R Aᵐᵒᵖ M]
 
-/-- The operations of a differential right module: `m₁ = dM`, `m₂` is the right action and
-`m_{n+1} = 0` for `n ≥ 2`. -/
+/-- The operations of a differential right module: $`m_1` = {lean}`dM`, $`m_2` is the right action
+and $`m_{n+1} = 0` for $`n \ge 2`. -/
 private noncomputable def dgAct (dM : M →ₗ[R] M) :
     (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] M)
   | 0 => MultilinearMap.constOfIsEmpty (RingHom.id R) _ dM
@@ -709,10 +733,10 @@ private theorem dgAct_apply_of_two_le (dM : M →ₗ[R] M) {n : ℕ} (hn : 2 ≤
 
 variable {d : A →ₗ[R] A} {dM : M →ₗ[R] M}
 
-/-- **A differential right module is an `A∞` module**, over a ring of characteristic two: its
-operations are `m₁ = dM`, the right action `m₂(m, a) = m * a` and `m_{n+1} = 0` for `n ≥ 2`.
-The `A∞` relation of length one is the Leibniz rule, that of length two is associativity of the
-action, and the others hold trivially. -/
+/-- *A differential right module is an $`A_\infty` module*, over a ring of characteristic two: its
+operations are $`m_1` = {lean}`dM`, the right action $`m_2(m, a) = m \cdot a` and $`m_{n+1} = 0` for
+$`n \ge 2`. The $`A_\infty` relation of length one is the Leibniz rule, that of length two is
+associativity of the action, and the others hold trivially. -/
 noncomputable def toUngradedAInfinityRightModule [CharP R 2]
     (hM : IsUngradedDGRightModule d dM) : UngradedAInfinityRightModule d M where
   act := dgAct dM
@@ -751,35 +775,39 @@ noncomputable def toUngradedAInfinityRightModule [CharP R 2]
         exact sum_eq_zero fun l _ => dgAct_apply_of_two_le dM (by omega) _ _
       rw [hcomp, hdiff, hmul, add_zero, add_zero]
 
-/-- The operation `m₁` of a differential module viewed as an `A∞` module is its differential. -/
+/-- The operation $`m_1` of a differential module viewed as an $`A_\infty` module is its
+differential. -/
 @[simp]
 theorem toUngradedAInfinityRightModule_act_zero [CharP R 2] (hM : IsUngradedDGRightModule d dM)
     (a : Fin 0 → A) (m : M) : hM.toUngradedAInfinityRightModule.act 0 a m = dM m :=
   (rfl)
 
-/-- The operation `m₂` of a differential module viewed as an `A∞` module is its right action. -/
+/-- The operation $`m_2` of a differential module viewed as an $`A_\infty` module is its right
+action. -/
 @[simp]
 theorem toUngradedAInfinityRightModule_act_one [CharP R 2] (hM : IsUngradedDGRightModule d dM)
     (a : Fin 1 → A) (m : M) : hM.toUngradedAInfinityRightModule.act 1 a m = op (a 0) • m :=
   (rfl)
 
-/-- The operations `m_{n+1}`, `n ≥ 2`, of a differential module viewed as an `A∞` module vanish. -/
+/-- The operations $`m_{n+1}`, $`n \ge 2`, of a differential module viewed as an $`A_\infty` module
+vanish.
+-/
 @[simp]
 theorem toUngradedAInfinityRightModule_act_add_two [CharP R 2]
     (hM : IsUngradedDGRightModule d dM) (n : ℕ) :
     hM.toUngradedAInfinityRightModule.act (n + 2) = 0 :=
   (rfl)
 
-/-- The operations `m_{k+1}` of a differential module viewed as an `A∞` module vanish from arity
-`k = 2` on. -/
+/-- The operations $`m_{k+1}` of a differential module viewed as an $`A_\infty` module vanish from
+arity $`k = 2` on. -/
 theorem toUngradedAInfinityRightModule_act_eq_zero_of_two_le [CharP R 2]
     (hM : IsUngradedDGRightModule d dM) {k : ℕ} (hk : 2 ≤ k) :
     hM.toUngradedAInfinityRightModule.act k = 0 := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hk
   exact hM.toUngradedAInfinityRightModule_act_add_two n
 
-/-- A differential module viewed as an `A∞` module is strictly unital for every family of
-elements: its operations `m_{n+1}`, `n ≥ 2`, vanish. -/
+/-- A differential module viewed as an $`A_\infty` module is strictly unital for every family of
+elements: its operations $`m_{n+1}`, $`n \ge 2`, vanish. -/
 theorem isStrictlyUnital_toUngradedAInfinityRightModule [CharP R 2]
     (hM : IsUngradedDGRightModule d dM) {S : Type*} (ι : S → A) :
     hM.toUngradedAInfinityRightModule.IsStrictlyUnital ι := by

@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import TauCeti.Algebra.Homology.Cube.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a cube of modules
 
 The signed totalization of a finite commutative cube in any preadditive category with finite
-biproducts is strictly supported in the degrees `0, …, #ι`; this file records that support as
-instances of `CochainComplex.IsStrictlyGE` and `CochainComplex.IsStrictlyLE`, which is how the
-Euler-characteristic API bounds its sums.
+biproducts is strictly supported in the degrees $`0, \ldots, \#\iota`; this file records that
+support as instances of {name}`CochainComplex.IsStrictlyGE` and {name}`CochainComplex.IsStrictlyLE`,
+which is how the Euler-characteristic API bounds its sums.
 
-Let `F : Finset ι ⥤ ModuleCat R` be a finite commutative cube of modules. The term of degree `r`
-of its signed totalization `F.cubeComplex` is the product of the vertices `F(S)` of height
-`#S = r` (`CategoryTheory.Functor.cubeComplexXLinearEquiv`). When the vertices are finite free,
-so are the terms, and the Euler characteristic of the cube complex is the signed sum of the ranks
-of the vertices, each vertex `F(S)` counted with the sign `(-1) ^ #S`. Over a Noetherian ring with
-the rank-nullity property, such as `ℤ` or a field, Euler–Poincaré identifies this signed sum with
-the Euler characteristic of the cohomology of the cube complex.
+Let $`F \colon \operatorname{Finset}(\iota) \to \operatorname{ModuleCat}(R)` be a finite commutative
+cube of modules. The term of degree $`r` of its signed totalization
+{name}`CategoryTheory.Functor.cubeComplex` of $`F` is the product of the vertices $`F(S)` of height
+$`\#S = r` ({forward}`CategoryTheory.Functor.cubeComplexXLinearEquiv`). When the vertices are finite
+free, so are the terms, and the Euler characteristic of the cube complex is the signed sum of the
+ranks of the vertices, each vertex $`F(S)` counted with the sign $`(-1)^{\#S}`. Over a Noetherian
+ring with the rank-nullity property, such as $`\mathbb{Z}` or a field, Euler–Poincaré identifies
+this signed sum with the Euler characteristic of the cohomology of the cube complex.
 
 This computes the quantum components of the graded Euler characteristic of Khovanov homology from
 the cube of resolutions: there the vertices are the homogeneous pieces of the circle tensors,
@@ -31,22 +35,23 @@ which are finite free.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.cubeComplexXLinearEquiv`: the term of degree `r` of the cube complex is
-  the product of the vertices of height `r`.
+* {forward}`CategoryTheory.Functor.cubeComplexXLinearEquiv`: the term of degree $`r` of the cube
+  complex is the product of the vertices of height $`r`.
 
 ## Main results
 
-* `CategoryTheory.Functor.finrank_cubeComplex_X`: for finite free vertices, the rank of the term of
-  degree `r` is the sum of the ranks of the vertices of height `r`.
-* `CategoryTheory.Functor.eulerChar_cubeComplex`: the Euler characteristic of the cube complex is
-  `∑ S, (-1) ^ #S rank F(S)`.
-* `CategoryTheory.Functor.homologyEulerChar_cubeComplex`: **Euler–Poincaré for cubes**, the
-  Euler characteristic of the cohomology of the cube complex is `∑ S, (-1) ^ #S rank F(S)`.
+* {forward}`CategoryTheory.Functor.finrank_cubeComplex_X`: for finite free vertices, the rank of the
+  term of degree $`r` is the sum of the ranks of the vertices of height $`r`.
+* {forward}`CategoryTheory.Functor.eulerChar_cubeComplex`: the Euler characteristic of the cube
+  complex is $`\sum_S (-1)^{\#S} \operatorname{rank} F(S)`.
+* {forward}`CategoryTheory.Functor.homologyEulerChar_cubeComplex`: *Euler–Poincaré for cubes*, the
+  Euler characteristic of the cohomology of the cube complex is
+  $`\sum_S (-1)^{\#S} \operatorname{rank} F(S)`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), §2.
 -/
 
@@ -79,9 +84,9 @@ end Bounds
 variable {ι : Type w} [Fintype ι] [LinearOrder ι] {R : Type u} [Ring R]
   (F : Finset ι ⥤ ModuleCat.{v} R)
 
-/-- The term of degree `r` of the cube complex of a cube of modules is the product of the vertices
-of height `r`: an element is determined by its projections to these vertices, and a family of
-elements of the vertices is the sum of their inclusions. -/
+/-- The term of degree {lean}`r` of the cube complex of a cube of modules is the product of the
+vertices of height {lean}`r`: an element is determined by its projections to these vertices, and a
+family of elements of the vertices is the sum of their inclusions. -/
 def cubeComplexXLinearEquiv (r : ℤ) :
     F.cubeComplex.X r ≃ₗ[R] ∀ S : {S : Finset ι // (#S : ℤ) = r}, F.obj S.val where
   toFun x S := (F.cubeComplexπ S).hom x
@@ -111,8 +116,8 @@ theorem cubeComplexXLinearEquiv_apply {r : ℤ} (x : F.cubeComplex.X r)
     F.cubeComplexXLinearEquiv r x S = (F.cubeComplexπ S).hom x :=
   (rfl)
 
-/-- A family of elements of the vertices of height `r` corresponds to the sum of their inclusions
-into the term of degree `r` of the cube complex. -/
+/-- A family of elements of the vertices of height {lean}`r` corresponds to the sum of their
+inclusions into the term of degree {lean}`r` of the cube complex. -/
 @[simp]
 theorem cubeComplexXLinearEquiv_symm_apply {r : ℤ}
     (f : ∀ S : {S : Finset ι // (#S : ℤ) = r}, F.obj S.val) :
@@ -130,17 +135,17 @@ instance [∀ S, Module.Free R (F.obj S)] (r : ℤ) : Module.Free R (F.cubeCompl
 
 variable [∀ S, Module.Free R (F.obj S)] [∀ S, Module.Finite R (F.obj S)]
 
-/-- For a cube of finite free modules, the rank of the term of degree `r` of the cube complex is
-the sum of the ranks of the vertices of height `r`. -/
+/-- For a cube of finite free modules, the rank of the term of degree {lean}`r` of the cube complex
+is the sum of the ranks of the vertices of height {lean}`r`. -/
 theorem finrank_cubeComplex_X [StrongRankCondition R] (r : ℤ) :
     finrank R (F.cubeComplex.X r) = ∑ S : Finset ι with (#S : ℤ) = r, finrank R (F.obj S) := by
   rw [(F.cubeComplexXLinearEquiv r).finrank_eq, Module.finrank_pi_fintype]
   exact (Finset.sum_subtype {S : Finset ι | (#S : ℤ) = r} (fun S ↦ by simp)
     (fun S ↦ finrank R (F.obj S))).symm
 
-/-- **The Euler characteristic of a cube complex.** For a cube of finite free modules, the Euler
-characteristic of the cube complex is the sum of the ranks of the vertices `F(S)`, each with the
-sign `(-1) ^ #S`. -/
+/-- *The Euler characteristic of a cube complex.* For a cube of finite free modules, the Euler
+characteristic of the cube complex is the sum of the ranks of the vertices $`F(S)`, each with the
+sign {forward_lean}`(-1) ^ #S`. -/
 theorem eulerChar_cubeComplex [StrongRankCondition R] :
     F.cubeComplex.eulerChar = ∑ S : Finset ι, ((#S : ℤ).negOnePow : ℤ) * finrank R (F.obj S) := by
   rw [HomologicalComplex.eulerChar_eq_sum_finSet_of_finrankSupport_subset _
@@ -154,11 +159,11 @@ theorem eulerChar_cubeComplex [StrongRankCondition R] :
   refine Finset.sum_congr rfl fun S hS ↦ ?_
   rw [(Finset.mem_filter.1 hS).2]
 
-/-- **Euler–Poincaré for cubes.** Over a Noetherian ring with the rank-nullity property, such as
-`ℤ` or a field, the Euler characteristic of the cohomology of the cube complex of a cube of finite
-free modules is the sum of the ranks of the vertices `F(S)`, each with the sign `(-1) ^ #S`. Over
-`ℤ` the rank of a cohomology group is the rank of its free part, so torsion does not
-contribute. -/
+/-- *Euler–Poincaré for cubes.* Over a Noetherian ring with the rank-nullity property, such as
+$`\mathbb{Z}` or a field, the Euler characteristic of the cohomology of the cube complex of a cube
+of finite free modules is the sum of the ranks of the vertices $`F(S)`, each with the sign
+{forward_lean}`(-1) ^ #S`. Over $`\mathbb{Z}` the rank of a cohomology group is the rank of its free
+part, so torsion does not contribute. -/
 theorem homologyEulerChar_cubeComplex [IsNoetherianRing R] [HasRankNullity.{v} R] :
     F.cubeComplex.homologyEulerChar =
       ∑ S : Finset ι, ((#S : ℤ).negOnePow : ℤ) * finrank R (F.obj S) := by

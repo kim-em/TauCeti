@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Cohomology
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Components
 
+set_option doc.verso true
+
 /-!
 # Cohomology maps and quasi-isomorphisms of A-infinity bimodules
 
@@ -18,13 +20,13 @@ identity, composition and two-out-of-three laws, and construct the induced linea
 equivalence on cohomology.
 
 Cohomology and its functoriality use the square-zero-endomorphism API
-`LinearMap.homologyMap`. No invertibility of the bar map is asserted: a
+{name}`LinearMap.homologyMap`. No invertibility of the bar map is asserted: a
 quasi-isomorphism need not be a bimodule isomorphism.
 
 ## References
 
-* V. Lyubashenko and O. Manzyuk, *A-infinity-bimodules and Serre A-infinity-functors*.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 4--5.
+* V. Lyubashenko and O. Manzyuk, _A-infinity-bimodules and Serre A-infinity-functors_.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 4--5.
 -/
 
 public section

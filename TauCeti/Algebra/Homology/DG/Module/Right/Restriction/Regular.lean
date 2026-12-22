@@ -8,36 +8,41 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A morphism of DG algebras as a morphism of right DG modules
 
 A differential graded algebra is a right DG module over itself
-(`TauCeti.IsDGAlgebra.isDGRightModule`). A morphism of DG algebras `f : A → B` is then a morphism
-of right DG `A`-modules from `A` to `B` restricted along `f` (`TauCeti.DGAlgHom.toRestrictScalars`),
-since `f (a * a') = f a * f a'`.
+({name}`TauCeti.IsDGAlgebra.isDGRightModule`). A morphism of DG algebras $`f : A \to B` is then a
+morphism of right DG $`A`-modules from $`A` to $`B` restricted along $`f`
+({forward}`TauCeti.DGAlgHom.toRestrictScalars`), since $`f(a \cdot a') = f(a) \cdot f(a')`.
 
-Through this morphism, coefficients in `A` and in `f^* B` compare the twisted complex of a
-twisting cocycle `m` over `A` with the twisted complex of its image `f ∘ m` over `B`. This is the
-intended use: when `f.toRestrictScalars` is a quasi-isomorphism, K-flatness of semi-free modules
-(`TauCeti.RowFiniteTwistingCocycle.exists_coefficientDifferential_eq_of_forall_exists`) compares the
-two free modules.
+Through this morphism, coefficients in $`A` and in $`f^* B` compare the twisted complex of a
+twisting cocycle $`m` over $`A` with the twisted complex of its image $`f \circ m` over $`B`. This
+is the intended use: when {forward}`TauCeti.DGAlgHom.toRestrictScalars` of $`f` is a
+quasi-isomorphism, K-flatness of semi-free modules
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.QuasiIso")}`TauCeti.RowFiniteTwistingCocycle.exists_coefficientDifferential_eq_of_forall_exists`)
+compares the two free modules.
 
 ## Main definitions
 
-* `TauCeti.DGAlgHom.toRestrictScalars`: a morphism of DG algebras `A → B` as a morphism of right DG
-  `A`-modules `A → f^* B`.
+* {forward}`TauCeti.DGAlgHom.toRestrictScalars`: a morphism of DG algebras $`A \to B` as a morphism
+  of right DG $`A`-modules $`A \to f^* B`.
 
 ## Main results
 
-* `TauCeti.DGAlgHom.isQuasiIso_toRestrictScalars_iff`: `f.toRestrictScalars` is a
-  quasi-isomorphism exactly when every relative cycle of `f` is a relative boundary.
-* `TauCeti.DGAlgHom.isQuasiIso_toRestrictScalars_of_bijective_cohomologyMap`: a quasi-isomorphism
-  of DG algebras is a quasi-isomorphism of right DG modules.
+* {forward}`TauCeti.DGAlgHom.isQuasiIso_toRestrictScalars_iff`:
+  {forward}`TauCeti.DGAlgHom.toRestrictScalars` of $`f` is a quasi-isomorphism exactly when every
+  relative cycle of $`f` is a relative boundary.
+* {forward}`TauCeti.DGAlgHom.isQuasiIso_toRestrictScalars_of_bijective_cohomologyMap`: a
+  quasi-isomorphism of DG algebras is a quasi-isomorphism of right DG modules.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.
 -/
 
 public section
@@ -57,9 +62,9 @@ namespace DGAlgHom
 
 variable (f : DGAlgHom hA hB)
 
-/-- A morphism of DG algebras `f : A → B` as a morphism of right DG `A`-modules, from `A` acting
-on itself by right multiplication to `B` acting on itself and restricted along `f`:
-`f (a * a') = f a * f a'`. -/
+/-- A morphism of DG algebras $`f : A \to B` as a morphism of right DG {lean}`A`-modules, from
+{lean}`A` acting on itself by right multiplication to {lean}`B` acting on itself and restricted
+along {lean}`f`: $`f(a \cdot a') = f(a) \cdot f(a')`. -/
 noncomputable def toRestrictScalars :
     DGRightModuleHom hA.isDGRightModule (hB.isDGRightModule.restrictScalars f) where
   toFun a := DGRightModule.RestrictScalars.mk (f a)
@@ -79,9 +84,9 @@ noncomputable def toRestrictScalars :
 theorem val_toRestrictScalars (a : A) : (f.toRestrictScalars a).val = f a :=
   (rfl)
 
-/-- **When a morphism of DG algebras is a quasi-isomorphism of right DG modules, on elements.**
-`f.toRestrictScalars` is a quasi-isomorphism exactly when every relative cycle `(c, w)` of `f`,
-with `d c = 0` and `f c = d w`, is a relative boundary `(d u, f u + d v)`. -/
+/-- *When a morphism of DG algebras is a quasi-isomorphism of right DG modules, on elements.*
+{lean}`f.toRestrictScalars` is a quasi-isomorphism exactly when every relative cycle $`(c, w)` of
+{lean}`f`, with $`d(c) = 0` and $`f(c) = d(w)`, is a relative boundary $`(d(u), f(u) + d(v))`. -/
 theorem isQuasiIso_toRestrictScalars_iff :
     f.toRestrictScalars.IsQuasiIso ↔
       ∀ c w, dA c = 0 → f c = dB w → ∃ u v, dA u = c ∧ f u + dB v = w := by
@@ -95,8 +100,8 @@ theorem isQuasiIso_toRestrictScalars_iff :
     exact ⟨u, DGRightModule.RestrictScalars.mk v, hu,
       DGRightModule.RestrictScalars.ext (by simpa using huv)⟩
 
-/-- **A quasi-isomorphism of DG algebras is a quasi-isomorphism of right DG modules.** If `f`
-induces a bijection on cohomology, then `f.toRestrictScalars` is a quasi-isomorphism. -/
+/-- *A quasi-isomorphism of DG algebras is a quasi-isomorphism of right DG modules.* If {lean}`f`
+induces a bijection on cohomology, then {lean}`f.toRestrictScalars` is a quasi-isomorphism. -/
 theorem isQuasiIso_toRestrictScalars_of_bijective_cohomologyMap
     (hf : Function.Bijective f.cohomologyMap) : f.toRestrictScalars.IsQuasiIso := by
   obtain ⟨hsurj, hinj⟩ := f.bijective_cohomologyMap_iff_forall_cycles.1 hf

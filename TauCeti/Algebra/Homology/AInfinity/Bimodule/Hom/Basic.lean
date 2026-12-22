@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Bicofree
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of A-infinity bimodules
 
-A morphism over fixed algebras `A` and `B` is a degree-zero map of the two-sided
+A morphism over fixed algebras $`A` and $`B` is a degree-zero map of the two-sided
 bar bicomodules commuting with their differentials. It is determined by its
 Taylor map, obtained by applying both coalgebra counits. Conversely a degree-zero
 Taylor map extends uniquely to a bicomodule map, and it defines a bimodule
 morphism precisely when it satisfies the suspended component equation.
 
-`AInfinityBimoduleHom.ofTaylor` supplies this constructor. Identities and
-composition are the corresponding bar maps, with their Taylor formulas. These
-maps are the algebraic inputs for functorial two-sided bar tensor products.
-The interface follows `AInfinityRightModuleHom`; the differential-compatibility
-proof reuses `Comodule.Hom.coderivationComm` on the right and cofree uniqueness
-on both sides.
+{forward (full := TauCeti.AInfinityBimoduleHom.ofTaylor)}`AInfinityBimoduleHom.ofTaylor` supplies
+this constructor. Identities and composition are the corresponding bar maps, with their Taylor
+formulas. These maps are the algebraic inputs for functorial two-sided bar tensor products. The
+interface follows
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Basic")}`TauCeti.AInfinityRightModuleHom`;
+the differential-compatibility proof reuses
+{name (full := TauCeti.Comodule.Hom.coderivationComm)}`Comodule.Hom.coderivationComm` on the right
+and cofree uniqueness on both sides.
 
 The conventions follow V. Lyubashenko and O. Manzyuk,
-*A-infinity-bimodules and Serre A-infinity-functors*, and the suspended bar
-convention of Getzler--Jones, *A-infinity algebras and the cyclic bar complex*,
+_A-infinity-bimodules and Serre A-infinity-functors_, and the suspended bar
+convention of Getzler--Jones, _A-infinity algebras and the cyclic bar complex_,
 Sections 1--2.
 -/
 
@@ -47,7 +52,7 @@ variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 attribute [local instance] Comodule.cofree
 
-/-- A morphism of `(A, B)` A-infinity bimodules is a degree-zero map of their bar
+/-- A morphism of $`(A, B)` A-infinity bimodules is a degree-zero map of their bar
 bicomodules intertwining the bar differentials. -/
 structure AInfinityBimoduleHom (MM : AInfinityBimodule AA BB M)
     (NN : AInfinityBimodule AA BB N) where
@@ -72,9 +77,9 @@ structure AInfinityBimoduleHom (MM : AInfinityBimodule AA BB M)
 
 namespace Comodule
 
-/-- The bicofree lift of a Taylor map `φ` on a block of an ambient tuple of `A`, a module element
-and a block of an ambient tuple of `B`: both blocks are deconcatenated and `φ` takes the inner
-pieces. No sign appears: the bicofree lift only deconcatenates. -/
+/-- The bicofree lift of a Taylor map {lean}`φ` on a block of an ambient tuple of {lean}`A`, a
+module element and a block of an ambient tuple of {lean}`B`: both blocks are deconcatenated and
+{lean}`φ` takes the inner pieces. No sign appears: the bicofree lift only deconcatenates. -/
 theorem bicofreeLift_tmul_subword (φ : (TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B →ₗ[R] N)
     {n : ℕ} (z : Fin n → A) (a l : ℕ) (x : M) {n' : ℕ} (y : Fin n' → B) (c k : ℕ) :
     (Comodule.bicofreeLift φ).toLinearMap
@@ -132,9 +137,9 @@ theorem barMap_eq_bicofreeLift (f : AInfinityBimoduleHom MM NN) :
   simpa only [taylor_def, taylorProj_def, LinearMap.comp_assoc] using
     (congrArg Comodule.Hom.toLinearMap h).symm
 
-/-- The bar map of a morphism on a block of an ambient tuple of `A`, a module element and a block
-of an ambient tuple of `B`: both blocks are deconcatenated and the Taylor map takes the inner
-pieces. No sign appears: the bar map is the bicofree lift of the Taylor map, which only
+/-- The bar map of a morphism on a block of an ambient tuple of {lean}`A`, a module element and a
+block of an ambient tuple of {lean}`B`: both blocks are deconcatenated and the Taylor map takes the
+inner pieces. No sign appears: the bar map is the bicofree lift of the Taylor map, which only
 deconcatenates. -/
 theorem barMap_tmul_subword (f : AInfinityBimoduleHom MM NN) {n : ℕ} (z : Fin n → A) (a l : ℕ)
     (x : M) {n' : ℕ} (y : Fin n' → B) (c k : ℕ) :
@@ -165,9 +170,9 @@ theorem taylor_comp_barMap (f : AInfinityBimoduleHom MM NN) :
   simp only [AInfinityBimodule.taylor_def, taylor_def, LinearMap.comp_assoc,
     f.barDifferential_comp_barMap]
 
-/-- If `F` respects the left cofree coactions and `K + F ∘ₗ MM.barDifferential =
-NN.barDifferential ∘ₗ F`, then `K` intertwines the left coactions up to the Koszul twist on the
-left cofree factor. -/
+/-- If {lean}`F` respects the left cofree coactions and
+{lean}`K + F ∘ₗ MM.barDifferential = NN.barDifferential ∘ₗ F`, then {lean}`K` intertwines the left
+coactions up to the Koszul twist on the left cofree factor. -/
 private theorem leftCoact_comp_commutator
     {F : Comodule.Hom R (TensorWords R B)
       ((TensorWords R A ⊗[R] M) ⊗[R] TensorWords R B)

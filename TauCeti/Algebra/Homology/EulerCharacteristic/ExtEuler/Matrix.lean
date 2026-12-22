@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Numerical
 public import TauCeti.LinearAlgebra.BilinearMap.GramCongruence
 public import TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of the Ext-Euler pairing
@@ -19,16 +22,16 @@ may be different.
 
 ## Main definitions
 
-* `TauCeti.extEulerMatrix`: the matrix of the Ext-Euler pairing in two bases.
+* {forward}`TauCeti.extEulerMatrix`: the matrix of the Ext-Euler pairing in two bases.
 
 ## Main results
 
-* `TauCeti.extEulerMatrix_apply`: a matrix entry is the pairing of the corresponding basis
+* {forward}`TauCeti.extEulerMatrix_apply`: a matrix entry is the pairing of the corresponding basis
   vectors.
-* `TauCeti.extEulerMatrix_of_of`: when two basis vectors are object classes, their entry is the
-  object-level Ext-Euler characteristic.
-* `TauCeti.extEulerMatrix_basis_change`: changing the two bases transforms the matrix by the
-  transposed first and the untransposed second change-of-basis matrix.
+* {forward}`TauCeti.extEulerMatrix_of_of`: when two basis vectors are object classes, their entry is
+  the object-level Ext-Euler characteristic.
+* {forward}`TauCeti.extEulerMatrix_basis_change`: changing the two bases transforms the matrix by
+  the transposed first and the untransposed second change-of-basis matrix.
 -/
 
 public section
@@ -47,7 +50,7 @@ variable (P Q : ObjectProperty C) [LocallySmall.{w} C]
   [P.ContainsZero] [P.IsClosedUnderBinaryProducts]
   [Q.ContainsZero] [Q.IsClosedUnderBinaryProducts]
 
-/-- **The matrix of the Ext-Euler pairing** in independently chosen bases of two exact
+/-- *The matrix of the Ext-Euler pairing* in independently chosen bases of two exact
 Grothendieck groups. Neither symmetry nor equal source and target groups is required. -/
 noncomputable def extEulerMatrix
     (hP : (ExactStructure.abelian C).IsExtensionClosed P)
@@ -84,7 +87,7 @@ theorem extEulerMatrix_of_of
       extEuler.{w} k (h.isEulerAdmissible X.property Y.property) := by
   rw [extEulerMatrix_apply, hi, hj, extEulerPairing_of_of]
 
-/-- **Change of basis for the Ext-Euler matrix.** The first change-of-basis matrix acts
+/-- *Change of basis for the Ext-Euler matrix.* The first change-of-basis matrix acts
 transposed on the left and the second acts on the right, since the pairing is bilinear but not
 symmetric. -/
 theorem extEulerMatrix_basis_change

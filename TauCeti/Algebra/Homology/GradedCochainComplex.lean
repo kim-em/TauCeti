@@ -16,45 +16,54 @@ import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Basic
 import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cochain complex of a family of submodules with a differential
 
-A `ℤ`-indexed family `ℳ` of submodules of an `R`-module `M`, together with an `R`-linear
-endomorphism `dM` which carries `ℳ p` into `ℳ (p + 1)` and squares to zero on each `ℳ p`,
-assembles into a cochain complex of `R`-modules: the degree-`p` term is the submodule `ℳ p` and
-the differential is the restriction of `dM`.  This file performs that assembly.  No decomposition
-or exhaustiveness hypothesis on `ℳ` is required, and the differential is not assumed to come
+A $`\mathbb{Z}`-indexed family $`\mathcal{M}` of submodules of an $`R`-module $`M`, together with an
+$`R`-linear endomorphism $`\operatorname{dM}` which carries $`\mathcal{M} p` into
+$`\mathcal{M} (p + 1)` and squares to zero on each $`\mathcal{M} p`, assembles into a cochain
+complex of $`R`-modules: the degree-$`p` term is the submodule $`\mathcal{M} p` and the differential
+is the restriction of $`\operatorname{dM}`. This file performs that assembly. No decomposition or
+exhaustiveness hypothesis on $`\mathcal{M}` is required, and the differential is not assumed to come
 from a module action.
 
-In practice `ℳ` is the internal grading in which the differential graded algebras and modules of
-`TauCeti.Algebra.Homology.DG` store their structure, because a product or an action is easier to
-write on one carrier than on a family of summands.  Statements which compare such an object with
-a genuine complex — quasi-isomorphisms, Hom complexes, cohomology computed by Mathlib's
-homological algebra — need the complex on the other side, and that is what this construction
-supplies: it serves the underlying complex of a DG algebra and of a DG module on either side.
+In practice $`\mathcal{M}` is the internal grading in which the differential graded algebras and
+modules of {module -checked}`TauCeti.Algebra.Homology.DG.Algebra.Defs` and
+{module -checked}`TauCeti.Algebra.Homology.DG.Module.Defs` store their structure, because a product
+or an action is easier to write on one carrier than on a family of summands. Statements which
+compare such an object with a genuine complex — quasi-isomorphisms, Hom complexes, cohomology
+computed by Mathlib's homological algebra — need the complex on the other side, and that is what
+this construction supplies: it serves the underlying complex of a DG algebra and of a DG module on
+either side.
 
 ## Main definitions
 
-* `TauCeti.gradedCochainComplex`: the cochain complex whose degree-`p` term is the submodule
-  `ℳ p` and whose differential is the restriction of `dM`.
-* `TauCeti.gradedCochainComplexXEquiv`: its degree-`p` term identified with `ℳ p`.
-* `TauCeti.gradedCochainComplexHomOfMem`: degreewise maps from a cochain complex into
-  `gradedCochainComplex`, given by linear maps into `M` and shifting the degree by a constant.
-* `TauCeti.gradedCochainComplexInclusion`: the cochain map induced by inclusions of grading
+* {forward}`TauCeti.gradedCochainComplex`: the cochain complex whose degree-$`p` term is the
+  submodule $`\mathcal{M} p` and whose differential is the restriction of $`\operatorname{dM}`.
+* {forward}`TauCeti.gradedCochainComplexXEquiv`: its degree-$`p` term identified with
+  $`\mathcal{M} p`.
+* {forward}`TauCeti.gradedCochainComplexHomOfMem`: degreewise maps from a cochain complex into
+  {forward (full := TauCeti.gradedCochainComplex)}`gradedCochainComplex`, given by linear maps into
+  $`M` and shifting the degree by a constant.
+* {forward}`TauCeti.gradedCochainComplexInclusion`: the cochain map induced by inclusions of grading
   submodules preserved by the same ambient differential.
-* `TauCeti.gradedCochainComplexHom`: the cochain map induced by a degree-preserving linear map
-  commuting with the differentials, between carriers in one universe.
-* `TauCeti.gradedCochainComplexHomotopy`: the homotopy induced by a linear map `k` of degree `-1`
-  with `f = dN ∘ k + k ∘ dM + g` on homogeneous elements.
-* `TauCeti.gradedCochainComplexLift`: the same complex with its terms lifted to a larger
+* {forward}`TauCeti.gradedCochainComplexHom`: the cochain map induced by a degree-preserving linear
+  map commuting with the differentials, between carriers in one universe.
+* {forward}`TauCeti.gradedCochainComplexHomotopy`: the homotopy induced by a linear map $`k` of
+  degree $`-1` with $`f = \operatorname{dN} \circ k + k \circ \operatorname{dM} + g` on homogeneous
+  elements.
+* {forward}`TauCeti.gradedCochainComplexLift`: the same complex with its terms lifted to a larger
   module universe.
-* `TauCeti.gradedCochainComplexMap`: the induced map in a common module universe.
+* {forward}`TauCeti.gradedCochainComplexMap`: the induced map in a common module universe.
 
 ## Implementation notes
 
 The component, differential, and element-level differential lemmas below are the intended public
-interface to `gradedCochainComplex`.
+interface to {forward (full := TauCeti.gradedCochainComplex)}`gradedCochainComplex`.
 -/
 
 public section
@@ -67,9 +76,9 @@ universe uR uM uExtra
 
 variable {R : Type uR} {M : Type uM} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- The cochain complex of `R`-modules assembled from a `ℤ`-indexed family `ℳ` of submodules of
-`M` and an `R`-linear endomorphism `dM` carrying `ℳ p` into `ℳ (p + 1)` and square-zero on
-each `ℳ p`. -/
+/-- The cochain complex of {lean}`R`-modules assembled from a $`\mathbb{Z}`-indexed family {lean}`ℳ`
+of submodules of {lean}`M` and an {lean}`R`-linear endomorphism {lean}`dM` carrying $`\mathcal{M} p`
+into $`\mathcal{M} (p + 1)` and square-zero on each $`\mathcal{M} p`. -/
 def gradedCochainComplex (ℳ : ℤ → Submodule R M) (dM : M →ₗ[R] M)
     (hdeg : LinearMap.IsHomogeneous dM ℳ ℳ 1) (hsq : ∀ p (x : ℳ p), dM (dM x) = 0) :
     CochainComplex (ModuleCat R) ℤ :=
@@ -101,9 +110,9 @@ theorem gradedCochainComplex_d (p : ℤ) :
   unfold gradedCochainComplex
   simp only [CochainComplex.of_d, eqToHom_refl, Category.id_comp, Category.comp_id]
 
-/-- The differential of `gradedCochainComplex` on an element. This is intentionally not a simp
-lemma: `gradedCochainComplex_d` already simplifies its left-hand side, so registering both rules
-would fail the `simpNF` linter. -/
+/-- The differential of {name}`gradedCochainComplex` on an element. This is intentionally not a simp
+lemma: {name}`gradedCochainComplex_d` already simplifies its left-hand side, so registering both
+rules would fail the {name (full := Batteries.Linter.simpNF)}`simpNF` linter. -/
 theorem gradedCochainComplex_d_apply (p : ℤ) (x : ℳ p) :
     eqToHom (gradedCochainComplex_X (hdeg := hdeg) (hsq := hsq) (p + 1))
         ((gradedCochainComplex ℳ dM hdeg hsq).d p (p + 1)
@@ -114,20 +123,21 @@ theorem gradedCochainComplex_d_apply (p : ℤ) (x : ℳ p) :
     rw [gradedCochainComplex_X_proof_eq_rfl, gradedCochainComplex_X_proof_eq_rfl]
     rfl
 
-/-- The degree-`p` term of `gradedCochainComplex` is the submodule `ℳ p`, as a linear
-equivalence. -/
+/-- The degree-{lean}`p` term of {name}`gradedCochainComplex` is the submodule {lean}`ℳ p`, as a
+linear equivalence. -/
 noncomputable def gradedCochainComplexXEquiv (p : ℤ) :
     (gradedCochainComplex ℳ dM hdeg hsq).X p ≃ₗ[R] ℳ p :=
   (eqToIso (gradedCochainComplex_X p)).toLinearEquiv
 
-/-- The degree-`p` term of `gradedCochainComplex` is zero when `ℳ p` is. -/
+/-- The degree-{lean}`p` term of {name}`gradedCochainComplex` is zero when {lean}`ℳ p` is. -/
 theorem subsingleton_gradedCochainComplex_X {p : ℤ} (hp : ℳ p = ⊥) :
     Subsingleton ((gradedCochainComplex ℳ dM hdeg hsq).X p) :=
   subsingleton_of_forall_eq 0 fun x ↦ (gradedCochainComplexXEquiv p).injective <| by
     rw [map_zero, Subtype.ext_iff, ZeroMemClass.coe_zero]
     exact (Submodule.mem_bot R).1 (hp.le (gradedCochainComplexXEquiv p x).property)
 
-/-- Under `gradedCochainComplexXEquiv`, the differential of `gradedCochainComplex` is `dM`. -/
+/-- Under {name}`gradedCochainComplexXEquiv`, the differential of {name}`gradedCochainComplex` is
+{lean}`dM`. -/
 theorem gradedCochainComplexXEquiv_d (p : ℤ) (x : (gradedCochainComplex ℳ dM hdeg hsq).X p) :
     (gradedCochainComplexXEquiv (p + 1)
         (((gradedCochainComplex ℳ dM hdeg hsq).d p (p + 1)).hom x) : M) =
@@ -140,8 +150,8 @@ theorem gradedCochainComplexXEquiv_d (p : ℤ) (x : (gradedCochainComplex ℳ dM
     (eqToIso (gradedCochainComplex_X (hdeg := hdeg) (hsq := hsq) p)).hom_inv_id_apply x] at key
   exact congrArg Subtype.val key
 
-/-- The differential of `gradedCochainComplex` between any two consecutive degrees is `dM`,
-under `gradedCochainComplexXEquiv`. -/
+/-- The differential of {name}`gradedCochainComplex` between any two consecutive degrees is
+{lean}`dM`, under {name}`gradedCochainComplexXEquiv`. -/
 theorem gradedCochainComplexXEquiv_d_of_add_one_eq {p q : ℤ} (hpq : p + 1 = q)
     (x : (gradedCochainComplex ℳ dM hdeg hsq).X p) :
     (gradedCochainComplexXEquiv q (((gradedCochainComplex ℳ dM hdeg hsq).d p q).hom x) : M) =
@@ -149,8 +159,8 @@ theorem gradedCochainComplexXEquiv_d_of_add_one_eq {p q : ℤ} (hpq : p + 1 = q)
   subst hpq
   exact gradedCochainComplexXEquiv_d p x
 
-/-- Under `gradedCochainComplexXEquiv`, an equation `d x = y` between consecutive terms of
-`gradedCochainComplex` is the equation `dM x = y` in `M`. -/
+/-- Under {name}`gradedCochainComplexXEquiv`, an equation $`d(x) = y` between consecutive terms of
+{name}`gradedCochainComplex` is the equation $`\operatorname{dM}(x) = y` in {lean}`M`. -/
 theorem gradedCochainComplex_d_eq_iff {p q : ℤ} (hpq : p + 1 = q)
     (x : (gradedCochainComplex ℳ dM hdeg hsq).X p) (y : (gradedCochainComplex ℳ dM hdeg hsq).X q) :
     ((gradedCochainComplex ℳ dM hdeg hsq).d p q).hom x = y ↔
@@ -160,15 +170,15 @@ theorem gradedCochainComplex_d_eq_iff {p q : ℤ} (hpq : p + 1 = q)
   · rw [gradedCochainComplexXEquiv_d_of_add_one_eq hpq]
     exact h
 
-/-- Under `gradedCochainComplexXEquiv`, `x` is a cocycle of `gradedCochainComplex` exactly when
-`dM x = 0` in `M`. -/
+/-- Under {name}`gradedCochainComplexXEquiv`, {lean}`x` is a cocycle of {name}`gradedCochainComplex`
+exactly when $`\operatorname{dM}(x) = 0` in {lean}`M`. -/
 theorem gradedCochainComplex_d_eq_zero_iff {p q : ℤ} (hpq : p + 1 = q)
     (x : (gradedCochainComplex ℳ dM hdeg hsq).X p) :
     ((gradedCochainComplex ℳ dM hdeg hsq).d p q).hom x = 0 ↔
       dM (gradedCochainComplexXEquiv p x) = 0 := by
   rw [gradedCochainComplex_d_eq_iff hpq, map_zero, Submodule.coe_zero]
 
-/-- When `dM` is zero, so are all the differentials of `gradedCochainComplex`. -/
+/-- When {lean}`dM` is zero, so are all the differentials of {name}`gradedCochainComplex`. -/
 theorem gradedCochainComplex_d_eq_zero_of_eq_zero (hdM : dM = 0) (p q : ℤ) :
     (gradedCochainComplex ℳ dM hdeg hsq).d p q = 0 := by
   by_cases hpq : p + 1 = q
@@ -176,9 +186,9 @@ theorem gradedCochainComplex_d_eq_zero_of_eq_zero (hdM : dM = 0) (p q : ℤ) :
     exact (gradedCochainComplex_d_eq_zero_iff hpq x).2 (by simp [hdM])
   · exact (gradedCochainComplex ℳ dM hdeg hsq).shape p q hpq
 
-/-- A term `x` of degree `q` of `gradedCochainComplex` is a boundary as soon as its element of `M`
-is `dM v` for some `v : M`, homogeneous or not: when `ℳ` is a decomposition, the component of `v`
-of degree `p` is then a preimage. -/
+/-- A term {lean}`x` of degree {lean}`q` of {name}`gradedCochainComplex` is a boundary as soon as
+its element of {lean}`M` is {lean}`dM v` for some $`v : M`, homogeneous or not: when {lean}`ℳ` is a
+decomposition, the component of {lean}`v` of degree {lean}`p` is then a preimage. -/
 theorem mem_range_gradedCochainComplex_d_of_eq [DirectSum.Decomposition ℳ] {p q : ℤ}
     (hpq : p + 1 = q) (x : (gradedCochainComplex ℳ dM hdeg hsq).X q) {v : M}
     (hv : dM v = gradedCochainComplexXEquiv q x) :
@@ -196,11 +206,13 @@ section HomOfMem
 variable {C : CochainComplex (ModuleCat.{uM} R) ℤ} {a : ℤ} (g : ∀ i, C.X i →ₗ[R] M)
   (hg : ∀ {i j : ℤ}, i + a = j → ∀ x, g i x ∈ ℳ j)
 
-/-- **Degreewise maps into `gradedCochainComplex`, with an offset.** Given linear maps `g i` from
-the terms of a cochain complex `C` to `M`, whose values on the term of degree `i` lie in `ℳ j` when
-`i + a = j`, the map from the term of degree `i` of `C` to the term of degree `j` of
-`gradedCochainComplex`: `g i` when `i + a = j`, and zero otherwise. With
-`CochainComplex.homologyIsoOfOffsetInt` it compares cohomology in degrees shifted by `a`. -/
+/-- *Degreewise maps into {name}`gradedCochainComplex`, with an offset.* Given linear maps
+{lean}`g i` from the terms of a cochain complex {lean}`C` to {lean}`M`, whose values on the term of
+degree {lean}`i` lie in {lean}`ℳ j` when $`i + a = j`, the map from the term of degree {lean}`i` of
+{lean}`C` to the term of degree {lean}`j` of {name}`gradedCochainComplex`: {lean}`g i` when
+$`i + a = j`, and zero otherwise. With
+{name (scope := "TauCeti.Algebra.Homology.CochainComplex.Offset")}`CochainComplex.homologyIsoOfOffsetInt`
+it compares cohomology in degrees shifted by {lean}`a`. -/
 noncomputable def gradedCochainComplexHomOfMem (i j : ℤ) :
     C.X i ⟶ (gradedCochainComplex ℳ dM hdeg hsq).X j :=
   ModuleCat.ofHom <| if hij : i + a = j then
@@ -208,8 +220,8 @@ noncomputable def gradedCochainComplexHomOfMem (i j : ℤ) :
         (g i).codRestrict _ (hg hij)
     else 0
 
-/-- When `i + a = j`, the degreewise map `gradedCochainComplexHomOfMem` is `g i`, read through
-`gradedCochainComplexXEquiv`. -/
+/-- When $`i + a = j`, the degreewise map {name}`gradedCochainComplexHomOfMem` is {lean}`g i`, read
+through {name}`gradedCochainComplexXEquiv`. -/
 theorem gradedCochainComplexXEquiv_gradedCochainComplexHomOfMem {i j : ℤ} (hij : i + a = j)
     (x : C.X i) :
     (gradedCochainComplexXEquiv (hdeg := hdeg) (hsq := hsq) j
@@ -218,14 +230,15 @@ theorem gradedCochainComplexXEquiv_gradedCochainComplexHomOfMem {i j : ℤ} (hij
   simp only [gradedCochainComplexHomOfMem, dite_eq_left hij]
   exact congrArg Subtype.val ((gradedCochainComplexXEquiv j).apply_symm_apply _)
 
-/-- Outside the degrees `i + a = j`, the degreewise map `gradedCochainComplexHomOfMem` is zero. -/
+/-- Outside the degrees $`i + a = j`, the degreewise map {name}`gradedCochainComplexHomOfMem` is
+zero. -/
 theorem gradedCochainComplexHomOfMem_eq_zero {i j : ℤ} (hij : i + a ≠ j) :
     gradedCochainComplexHomOfMem (hdeg := hdeg) (hsq := hsq) g hg i j = 0 := by
   rw [gradedCochainComplexHomOfMem, dite_eq_right hij]
   exact ModuleCat.ofHom_zero
 
-/-- **The degreewise maps `gradedCochainComplexHomOfMem` commute with the differentials** when the
-maps `g i` carry the differential of `C` to `dM`. -/
+/-- *The degreewise maps {name}`gradedCochainComplexHomOfMem` commute with the differentials* when
+the maps {lean}`g i` carry the differential of {lean}`C` to {lean}`dM`. -/
 theorem d_comp_gradedCochainComplexHomOfMem
     (hd : ∀ i x, g (i + 1) ((C.d i (i + 1)).hom x) = dM (g i x))
     {i i' j j' : ℤ} (hi : i + 1 = i') (hj : j + 1 = j') :
@@ -242,9 +255,9 @@ theorem d_comp_gradedCochainComplexHomOfMem
   · rw [gradedCochainComplexHomOfMem_eq_zero g hg hij,
       gradedCochainComplexHomOfMem_eq_zero g hg (by omega), Limits.comp_zero, Limits.zero_comp]
 
-/-- **The degreewise maps `gradedCochainComplexHomOfMem` are isomorphisms when `i + a = j`**,
-provided each `g i` is injective and, for `i + a = j`, every element of `ℳ j` is a value of
-`g i`. -/
+/-- *The degreewise maps {name}`gradedCochainComplexHomOfMem` are isomorphisms when $`i + a = j`*,
+provided each {lean}`g i` is injective and, for $`i + a = j`, every element of {lean}`ℳ j` is a
+value of {lean}`g i`. -/
 theorem isIso_gradedCochainComplexHomOfMem (hinj : ∀ i, Function.Injective (g i))
     (hsurj : ∀ {i j : ℤ}, i + a = j → ∀ c ∈ ℳ j, ∃ x, g i x = c) {i j : ℤ} (hij : i + a = j) :
     IsIso (gradedCochainComplexHomOfMem (hdeg := hdeg) (hsq := hsq) g hg i j) := by
@@ -296,7 +309,7 @@ theorem gradedCochainComplexHom_f_apply (f : M →ₗ[R] N)
   -- restriction of `f`, so both sides are the same ambient value.
   rfl
 
-/-- Under `gradedCochainComplexXEquiv`, the induced cochain map is the original linear map. -/
+/-- Under {name}`gradedCochainComplexXEquiv`, the induced cochain map is the original linear map. -/
 @[simp]
 theorem gradedCochainComplexXEquiv_gradedCochainComplexHom_f_apply (f : M →ₗ[R] N)
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hcomm : ∀ p (x : ℳ p), dN (f x) = f (dM x)) (p : ℤ)
@@ -345,8 +358,8 @@ theorem gradedCochainComplexHom_comp {P : Type uM} [AddCommGroup P] [Module R P]
     simp only [gradedCochainComplexXEquiv_gradedCochainComplexHom_f_apply, LinearMap.comp_apply,
       HomologicalComplex.comp_f, ModuleCat.hom_comp]
 
-/-- The degree `-1` cochain whose components are the restrictions of a linear map `k` of
-degree `-1`. -/
+/-- The degree $`-1` cochain whose components are the restrictions of a linear map {lean}`k` of
+degree $`-1`. -/
 private noncomputable def gradedCochainComplexCochain (k : M →ₗ[R] N)
     (hk : LinearMap.IsHomogeneous k ℳ 𝒩 (-1)) :
     CochainComplex.HomComplex.Cochain (gradedCochainComplex ℳ dM hdeg hsq)
@@ -364,8 +377,8 @@ private theorem gradedCochainComplexCochain_v_apply (k : M →ₗ[R] N)
   -- restriction of `k`; rewriting with `Cochain.mk_v` would produce an ill-typed motive.
   (rfl)
 
-/-- A linear map `k` of degree `-1` with `f = dN ∘ k + k ∘ dM + g` on homogeneous elements is a
-homotopy between the cochain maps induced by `f` and `g`. -/
+/-- A linear map {lean}`k` of degree $`-1` with {lean}`f = dN ∘ k + k ∘ dM + g` on homogeneous
+elements is a homotopy between the cochain maps induced by {lean}`f` and {lean}`g`. -/
 noncomputable def gradedCochainComplexHomotopy {f g : M →ₗ[R] N}
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hg : LinearMap.IsHomogeneous g ℳ 𝒩 0)
     (hcommf : ∀ p (x : ℳ p), dN (f x) = f (dM x)) (hcommg : ∀ p (x : ℳ p), dN (g x) = g (dM x))
@@ -391,7 +404,8 @@ noncomputable def gradedCochainComplexHomotopy {f g : M →ₗ[R] N}
         gradedCochainComplexXEquiv_d_of_add_one_eq rfl]
       simpa only [add_assoc] using hfg p (gradedCochainComplexXEquiv p x)⟩
 
-/-- Under `gradedCochainComplexXEquiv`, the components of the homotopy induced by `k` are `k`. -/
+/-- Under {name}`gradedCochainComplexXEquiv`, the components of the homotopy induced by {lean}`k`
+are {lean}`k`. -/
 theorem gradedCochainComplexXEquiv_gradedCochainComplexHomotopy_hom_apply {f g : M →ₗ[R] N}
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hg : LinearMap.IsHomogeneous g ℳ 𝒩 0)
     (hcommf : ∀ p (x : ℳ p), dN (f x) = f (dM x)) (hcommg : ∀ p (x : ℳ p), dN (g x) = g (dM x))
@@ -405,7 +419,7 @@ theorem gradedCochainComplexXEquiv_gradedCochainComplexHomotopy_hom_apply {f g :
   rw [gradedCochainComplexHomotopy, equivHomotopy_symm_hom _ p q hpq]
   exact gradedCochainComplexCochain_v_apply k hk p q hpq x
 
-/-- On a homogeneous element, the components of the homotopy induced by `k` are `k`. -/
+/-- On a homogeneous element, the components of the homotopy induced by {lean}`k` are {lean}`k`. -/
 theorem gradedCochainComplexHomotopy_hom_apply {f g : M →ₗ[R] N}
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hg : LinearMap.IsHomogeneous g ℳ 𝒩 0)
     (hcommf : ∀ p (x : ℳ p), dN (f x) = f (dM x)) (hcommg : ∀ p (x : ℳ p), dN (g x) = g (dM x))
@@ -481,8 +495,8 @@ instance mono_gradedCochainComplexInclusion (h : ∀ n, ℳ n ≤ 𝒩 n) :
   HomologicalComplex.mono_of_mono_f _ fun n ↦
     (ModuleCat.mono_iff_injective _).mpr (injective_gradedCochainComplexInclusion_f h n)
 
-/-- The image of a cochain inclusion of grading submodules consists, in degree `n`, of the
-elements lying in the smaller submodule `ℳ n`. -/
+/-- The image of a cochain inclusion of grading submodules consists, in degree {lean}`n`, of the
+elements lying in the smaller submodule {lean}`ℳ n`. -/
 theorem mem_range_gradedCochainComplexInclusion_f_iff (h : ∀ n, ℳ n ≤ 𝒩 n) (n : ℤ)
     (x : (gradedCochainComplex 𝒩 dM hdegN hsqN).X n) :
     x ∈ LinearMap.range ((gradedCochainComplexInclusion (hdeg := hdeg) (hsq := hsq) h).f n).hom ↔
@@ -498,22 +512,23 @@ theorem mem_range_gradedCochainComplexInclusion_f_iff (h : ∀ n, ℳ n ≤ 𝒩
 
 end Inclusion
 
-/-- The graded cochain complex in a common module universe. Its degree-`p` term is
-`ULift (ℳ p)`, and its differential is the lifted restriction of `dM`. -/
+/-- The graded cochain complex in a common module universe. Its degree-$`p` term is
+$`\operatorname{ULift}(\mathcal{M}(p))`, and its differential is the lifted restriction of
+{lean}`dM`. -/
 noncomputable def gradedCochainComplexLift.{uLift} (ℳ : ℤ → Submodule R M) (dM : M →ₗ[R] M)
     (hdeg : LinearMap.IsHomogeneous dM ℳ ℳ 1) (hsq : ∀ p (x : ℳ p), dM (dM x) = 0) :
     CochainComplex (ModuleCat.{max uM uLift} R) ℤ :=
   (ModuleCat.uliftFunctor.{uLift, uM} R).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
     (gradedCochainComplex ℳ dM hdeg hsq)
 
-/-- The degree-`p` term of the lifted complex is the lifted homogeneous submodule. -/
+/-- The degree-{lean}`p` term of the lifted complex is the lifted homogeneous submodule. -/
 @[simp]
 theorem gradedCochainComplexLift_X (p : ℤ) :
     (gradedCochainComplexLift.{uR, uM, uExtra} ℳ dM hdeg hsq).X p =
       ModuleCat.of R (ULift.{uExtra} (ℳ p)) := by
   simp [gradedCochainComplexLift]
 
-/-- The degree-`p` differential of the lifted complex is the lifted restriction of `dM`,
+/-- The degree-{lean}`p` differential of the lifted complex is the lifted restriction of {lean}`dM`,
 transported along the identifications of its source and target terms. -/
 @[simp]
 theorem gradedCochainComplexLift_d (p : ℤ) :

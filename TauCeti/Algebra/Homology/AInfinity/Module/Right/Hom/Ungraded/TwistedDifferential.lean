@@ -9,38 +9,44 @@ public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Ungraded
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.LinearAlgebra.Multilinear.Comp.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted differentials of matrix modules of mapping cones of composites
 
-Let `f` be a morphism of ungraded `A∞` right modules from `M` to `M'`, `X` a finite type and `δ` a
-square matrix over the algebra indexed by `X`. On row vectors `φ : X → M`, the `M'`-component of the
-differential of the matrix module of the mapping cone of `f` twisted by `δ` is the sum over `n` of
-maps `P^f_n`, whose `z`-component is the sum, over the paths `x₀ → ⋯ → xₙ = z` in `X`, of
-`f_{n+1}(φ x₀, δ x₀ x₁, …, δ xₙ₋₁ xₙ)`. A path of length `n` is a path of length `k` followed by a
-path of length `n - k`, and the component `(g ∘ f)_{n+1}` is the sum over `k` of `g_{n-k+1}` after
-`f_{k+1}`, so `P^{g ∘ f}_n = ∑_{k ≤ n} P^g_{n-k} ∘ P^f_k`. Summing over `n` shows that the map of
-a composite is the composite of the maps
-(`TauCeti.UngradedAInfinityRightModuleHom.snd_twistedDifferential_cone_comp`), when the operations
-involved vanish from some arity on.
+Let $`f` be a morphism of ungraded $`A_\infty` right modules from $`M` to $`M'`, $`X` a finite type
+and $`\delta` a square matrix over the algebra indexed by $`X`. On row vectors $`\varphi : X \to M`,
+the $`M'`-component of the differential of the matrix module of the mapping cone of $`f` twisted by
+$`\delta` is the sum over $`n` of maps $`P^f_n`, whose $`z`-component is the sum, over the paths
+$`x_0 \to \cdots \to x_n = z` in $`X`, of
+$`f_{n+1}(\varphi x_0, \delta x_0 x_1, \ldots, \delta x_{n-1} x_n)`. A path of length $`n` is a path
+of length $`k` followed by a path of length $`n - k`, and the component $`(g \circ f)_{n+1}` is the
+sum over $`k` of $`g_{n-k+1}` after $`f_{k+1}`, so
+$`P^{g \circ f}_n = \sum_{k \le n} P^g_{n-k} \circ P^f_k`. Summing over $`n` shows that the map of a
+composite is the composite of the maps
+({forward}`TauCeti.UngradedAInfinityRightModuleHom.snd_twistedDifferential_cone_comp`), when the
+operations involved vanish from some arity on.
 
-The argument never uses a structure equation of `δ`. For the coefficient matrix of a type `D`
+The argument never uses a structure equation of $`\delta`. For the coefficient matrix of a type $`D`
 structure it gives the composition law of the maps induced on box tensor products
-(`TauCeti.LowDimTopology.Bordered.TypeA.Composition`), and for the block matrices of a type `DA`
-bimodule, whose curvature does not vanish, that of the morphisms induced on box tensor products
-with type `DA` bimodules (`TauCeti.LowDimTopology.Bordered.TypeA.BoxTypeDA.Hom`).
+({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.Composition`), and for the block matrices
+of a type $`DA` bimodule, whose curvature does not vanish, that of the morphisms induced on box
+tensor products with type $`DA` bimodules
+({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.BoxTypeDA.Hom`).
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModuleHom.snd_twistedDifferential_cone_comp`: the composition law
-  along any matrix `δ`.
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.snd_twistedDifferential_cone_comp`: the
+  composition law along any matrix $`\delta`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (morphisms of `A∞` modules over `𝔽₂`, their composition, and the box tensor product
-  with its functoriality).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 2
+  (morphisms of $`A_\infty` modules over $`\mathbb{F}_2`, their composition, and the box tensor
+  product with its functoriality).
 -/
 
 public section
@@ -56,25 +62,26 @@ variable {R A M M' M'' : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGrou
 
 namespace UngradedAInfinityRightModuleHom
 
-/-- The part `P^f_n` of the twisted differential along the paths of length `n`: the
-`M'`-component of the operation `m_{n+1}(·, δ, …, δ)` of the matrix module of the mapping cone of
-`f`, on row vectors with values in `M`. -/
+/-- The part $`P^f_n` of the twisted differential along the paths of length {lean}`n`: the
+{lean}`M'`-component of the operation $`m_{n+1}(\cdot, \delta, \ldots, \delta)` of the matrix module
+of the mapping cone of {lean}`f`, on row vectors with values in {lean}`M`. -/
 private noncomputable def pathMap (δ : Matrix X X A) (f : UngradedAInfinityRightModuleHom Mm Mm')
     (n : ℕ) : (X → M) →ₗ[R] X → M' :=
   (LinearMap.snd R M M').compLeft X ∘ₗ (f.cone.matrixAct X n fun _ => δ) ∘ₗ
     (LinearMap.inl R M M').compLeft X
 
-/-- The `z`-component of `P^f_n φ` is the sum over the paths `x₀ → ⋯ → xₙ = z` of
-`f_{n+1}(φ x₀, δ x₀ x₁, …, δ xₙ₋₁ xₙ)`. -/
+/-- The {lean}`z`-component of $`P^f_n \varphi` is the sum over the paths
+$`x_0 \to \cdots \to x_n = z` of
+$`f_{n+1}(\varphi x_0, \delta x_0 x_1, \ldots, \delta x_{n-1} x_n)`. -/
 private theorem pathMap_apply (δ : Matrix X X A) (f : UngradedAInfinityRightModuleHom Mm Mm')
     (n : ℕ) (φ : X → M) (z : X) :
     pathMap δ f n φ z = ∑ x : Fin (n + 1) → X, if x (Fin.last n) = z then
       f.map n (fun l => δ (x l.castSucc) (x l.succ)) (φ (x 0)) else 0 :=
   snd_matrixAct_cone_apply_inl f X n _ φ z
 
-/-- When the operations of the matrix module of the mapping cone of `f` along `δ` vanish from
-arity `K` on, the `M'`-component of its twisted differential is the sum of the `P^f_n` for
-`n < K`. -/
+/-- When the operations of the matrix module of the mapping cone of {lean}`f` along {lean}`δ` vanish
+from arity {lean}`K` on, the {lean}`M'`-component of its twisted differential is the sum of the
+$`P^f_n` for $`n < K`. -/
 private theorem snd_twistedDifferential_cone_eq_sum_pathMap (δ : Matrix X X A)
     (f : UngradedAInfinityRightModuleHom Mm Mm') {K : ℕ}
     (hK : ∀ n, K ≤ n → (f.cone.matrixAct X n fun _ => δ) = 0) (φ : X → M) (z : X) :
@@ -86,8 +93,8 @@ private theorem snd_twistedDifferential_cone_eq_sum_pathMap (δ : Matrix X X A)
     UngradedAInfinityRightModule.matrix_act]
   exact sum_congr rfl fun n _ => by rw [pathMap_apply, snd_matrixAct_cone_apply_inl]
 
-/-- **The paths of a composite.** `P^{g ∘ f}_n = ∑_{k ≤ n} P^g_{n-k} ∘ P^f_k`: a path of length
-`n` is a path of length `k` followed by one of length `n - k`. -/
+/-- *The paths of a composite.* $`P^{g \circ f}_n = \sum_{k \le n} P^g_{n-k} \circ P^f_k`: a path of
+length {lean}`n` is a path of length $`k` followed by one of length $`n - k`. -/
 private theorem pathMap_comp [CharP R 2] (δ : Matrix X X A)
     (g : UngradedAInfinityRightModuleHom Mm' Mm'') (f : UngradedAInfinityRightModuleHom Mm Mm')
     (n : ℕ) (φ : X → M) (z : X) :
@@ -114,15 +121,16 @@ private theorem pathMap_comp [CharP R 2] (δ : Matrix X X A)
     simp only [Fin.castSucc_mk, Fin.succ_mk]
   · simp
 
-/-- **The map of a composite along a matrix is the composite of the maps.** Let `δ` be any
-square matrix over the algebra, and let the operations of the matrix modules of the mapping cones
-of `f`, `g` and `g ∘ f` along `δ` vanish from arity `K` on. Then, on row vectors with values in
-`M`, the `M''`-component of the differential of the matrix module of the mapping cone of `g ∘ f`
-twisted by `δ` is that of the mapping cone of `g`, applied to the `M'`-component of the
-twisted differential of the mapping cone of `f`. For the coefficient matrix of a type `D`
-structure this is `T_{g ∘ f} = T_g ∘ T_f`
-(`TauCeti.TypeDStructure.typeABoxMapOfHom_comp_of_isBounded`); no structure equation of `δ` is
-used, so it also applies to block matrices, whose curvature does not vanish. -/
+/-- *The map of a composite along a matrix is the composite of the maps.* Let {lean}`δ` be any
+square matrix over the algebra, and let the operations of the matrix modules of the mapping cones of
+{lean}`f`, {lean}`g` and $`g \circ f` along {lean}`δ` vanish from arity {lean}`K` on. Then, on row
+vectors with values in {lean}`M`, the {lean}`M''`-component of the differential of the matrix module
+of the mapping cone of $`g \circ f` twisted by {lean}`δ` is that of the mapping cone of {lean}`g`,
+applied to the {lean}`M'`-component of the twisted differential of the mapping cone of {lean}`f`.
+For the coefficient matrix of a type $`D` structure this is $`T_{g \circ f} = T_g \circ T_f`
+({name (scope := "TauCeti.LowDimTopology.Bordered.TypeA.Composition")}`TauCeti.TypeDStructure.typeABoxMapOfHom_comp_of_isBounded`);
+no structure equation of {lean}`δ` is used, so it also applies to block matrices, whose curvature
+does not vanish. -/
 theorem snd_twistedDifferential_cone_comp [CharP R 2] (δ : Matrix X X A)
     (g : UngradedAInfinityRightModuleHom Mm' Mm'') (f : UngradedAInfinityRightModuleHom Mm Mm')
     {K : ℕ} (hf : ∀ n, K ≤ n → (f.cone.matrixAct X n fun _ => δ) = 0)

@@ -8,51 +8,56 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.Algebra.Homology.DieudonneComplex.Verschiebung.Quotient
 public import TauCeti.Algebra.Homology.HomologicalComplex.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite Verschiebung quotients compute cohomology modulo `pʳ`
+# The finite Verschiebung quotients compute cohomology modulo $`p^r`
 
-Let `M` be a saturated Dieudonné complex and `r : ℕ`. The finite Verschiebung quotient
-`W_r(M)ⁿ = Mⁿ / (im Vʳ + im d Vʳ)` is related to the reduction `M / pʳ M` in two ways
+Let $`M` be a saturated Dieudonné complex and $`r : \mathbb{N}`. The finite Verschiebung quotient
+$`W_r(M)^n = M^n / (im V^r + im d V^r)` is related to the reduction $`M / p^r M` in two ways
 (Bhatt–Lurie–Mathew, §2.7).
 
-* Sending `x` to the class of the cocycle `Fʳ x` of `M / pʳ M` induces an isomorphism of abelian
-  groups `θ_r : W_r(M)ⁿ ≅ Hⁿ(M / pʳ M)` in every degree, natural in morphisms of saturated
-  Dieudonné complexes. Indeed `d (Fʳ x) = pʳ Fʳ (d x)`, every element whose differential is
-  divisible by `pʳ` is in the image of `Fʳ`, and `Fʳ` carries `Vʳ a + d Vʳ b` to `pʳ a + d b`.
-* The projection `M / pʳ M ⟶ W_r(M)`, which exists because `pʳ x = Vʳ (Fʳ x)`, is a
-  quasi-isomorphism of cochain complexes.
+* Sending $`x` to the class of the cocycle $`F^r x` of $`M / p^r M` induces an isomorphism of
+  abelian groups $`\theta_r : W_r(M)^n \cong H^n(M / p^r M)` in every degree, natural in morphisms
+  of saturated Dieudonné complexes. Indeed $`d(F^r x) = p^r F^r(d x)`, every element whose
+  differential is divisible by $`p^r` is in the image of $`F^r`, and $`F^r` carries
+  $`V^r a + d V^r b` to $`p^r a + d b`.
+* The projection $`M / p^r M \longrightarrow W_r(M)`, which exists because $`p^r x = V^r(F^r x)`, is
+  a quasi-isomorphism of cochain complexes.
 
-So the cohomology of the reductions of `M` modulo powers of `p` lives in the terms of the finite
-quotients `W_r(M)`. In particular a morphism `f` of saturated Dieudonné complexes induces an
-isomorphism `W_r(f)` exactly when it induces a quasi-isomorphism `M / pʳ M ⟶ N / pʳ N`, and this
-holds for every `r` as soon as it holds for `r = 1`.
+So the cohomology of the reductions of $`M` modulo powers of $`p` lives in the terms of the finite
+quotients $`W_r(M)`. In particular a morphism $`f` of saturated Dieudonné complexes induces an
+isomorphism $`W_r(f)` exactly when it induces a quasi-isomorphism
+$`M / p^r M \longrightarrow N / p^r N`, and this holds for every $`r` as soon as it holds for
+$`r = 1`.
 
 ## Main definitions
 
-* `TauCeti.DieudonneComplex.frobeniusIterateCycles`: the map `x ↦ Fʳ x` from `Mⁿ` to the
-  cocycles of `M / pʳ M`.
-* `TauCeti.DieudonneComplex.IsSaturated.verschiebungQuotientIsoHomology`: the isomorphism
-  `θ_r : W_r(M)ⁿ ≅ Hⁿ(M / pʳ M)`.
-* `TauCeti.DieudonneComplex.IsSaturated.quotSMulTopToVerschiebungQuotient`: the projection
-  `M / pʳ M ⟶ W_r(M)`.
+* {forward}`TauCeti.DieudonneComplex.frobeniusIterateCycles`: the map $`x \mapsto F^r x` from $`M^n`
+  to the cocycles of $`M / p^r M`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.verschiebungQuotientIsoHomology`: the isomorphism
+  $`\theta_r : W_r(M)^n \cong H^n(M / p^r M)`.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.quotSMulTopToVerschiebungQuotient`: the projection
+  $`M / p^r M \longrightarrow W_r(M)`.
 
 ## Main results
 
-* `IsSaturated.toVerschiebungQuotient_f_comp_verschiebungQuotientIsoHomology_hom`: `θ_r` sends
-  the class of `x` to the cohomology class of `Fʳ x`.
-* `IsSaturated.verschiebungQuotientMap_f_comp_verschiebungQuotientIsoHomology_hom`: `θ_r` is
-  natural.
-* `IsSaturated.quasiIso_quotSMulTopToVerschiebungQuotient`: the projection `M / pʳ M ⟶ W_r(M)` is
-  a quasi-isomorphism.
-* `IsSaturated.isIso_verschiebungQuotientMap_iff_quasiIso`: `W_r(f)` is an isomorphism iff
-  `M / pʳ M ⟶ N / pʳ N` is a quasi-isomorphism.
-* `IsSaturated.forall_isIso_verschiebungQuotientMap_iff`: `W_r(f)` is an isomorphism for every `r`
-  iff `W_1(f)` is.
+* {forward (full := TauCeti.DieudonneComplex.IsSaturated.toVerschiebungQuotient_f_comp_verschiebungQuotientIsoHomology_hom)}`IsSaturated.toVerschiebungQuotient_f_comp_verschiebungQuotientIsoHomology_hom`:
+  $`\theta_r` sends the class of $`x` to the cohomology class of $`F^r x`.
+* {forward (full := TauCeti.DieudonneComplex.IsSaturated.verschiebungQuotientMap_f_comp_verschiebungQuotientIsoHomology_hom)}`IsSaturated.verschiebungQuotientMap_f_comp_verschiebungQuotientIsoHomology_hom`:
+  $`\theta_r` is natural.
+* {forward (full := TauCeti.DieudonneComplex.IsSaturated.quasiIso_quotSMulTopToVerschiebungQuotient)}`IsSaturated.quasiIso_quotSMulTopToVerschiebungQuotient`:
+  the projection $`M / p^r M \longrightarrow W_r(M)` is a quasi-isomorphism.
+* {forward (full := TauCeti.DieudonneComplex.IsSaturated.isIso_verschiebungQuotientMap_iff_quasiIso)}`IsSaturated.isIso_verschiebungQuotientMap_iff_quasiIso`:
+  $`W_r(f)` is an isomorphism iff $`M / p^r M \longrightarrow N / p^r N` is a quasi-isomorphism.
+* {forward (full := TauCeti.DieudonneComplex.IsSaturated.forall_isIso_verschiebungQuotientMap_iff)}`IsSaturated.forall_isIso_verschiebungQuotientMap_iff`:
+  $`W_r(f)` is an isomorphism for every $`r` iff $`W_1(f)` is.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Proposition 2.7.1, Corollaries 2.7.2 and 2.7.4 and Remark 2.7.3.
 -/
 
@@ -68,7 +73,7 @@ namespace DieudonneComplex
 
 variable {p : ℕ} (M : DieudonneComplex.{u} p)
 
-/-- `Fʳ` as an endomorphism of `Mⁿ`. -/
+/-- $`F^r` as an endomorphism of $`M^n`. -/
 private noncomputable def frobeniusIterate (r : ℕ) (n : ℤ) : M.X n ⟶ M.X n :=
   AddCommGrpCat.ofHom (AddMonoidHom.mk' (⇑(M.F n).hom)^[r] (iterate_map_add _ r))
 
@@ -76,7 +81,7 @@ private lemma frobeniusIterate_apply (r : ℕ) {n : ℤ} (x : M.X n) :
     (M.frobeniusIterate r n).hom x = (⇑(M.F n).hom)^[r] x :=
   rfl
 
-/-- The class of `Fʳ x` in `M / pʳ M` is a cocycle, since `d (Fʳ x) = pʳ Fʳ (d x)`. -/
+/-- The class of $`F^r x` in $`M / p^r M` is a cocycle, since $`d(F^r x) = p^r F^r(d x)`. -/
 private lemma frobeniusIterate_comp_toQuotSMulTop_comp_d (r : ℕ) (n : ℤ) :
     (M.frobeniusIterate r n ≫ (M.toQuotSMulTop (p ^ r)).f n) ≫
       (M.quotSMulTop (p ^ r)).d n (n + 1) = 0 := by
@@ -86,13 +91,14 @@ private lemma frobeniusIterate_comp_toQuotSMulTop_comp_d (r : ℕ) (n : ℤ) :
     M.d_F_iterate_apply, map_nsmul, smul_toQuotSMulTop_f_apply, AddCommGrpCat.hom_zero,
     AddMonoidHom.zero_apply]
 
-/-- The map `x ↦ Fʳ x` from `Mⁿ` to the cocycles of `M / pʳ M`. -/
+/-- The map $`x \mapsto F^r x` from $`M^n` to the cocycles of $`M / p^r M`. -/
 noncomputable def frobeniusIterateCycles (r : ℕ) (n : ℤ) :
     M.X n ⟶ (M.quotSMulTop (p ^ r)).cycles n :=
   (M.quotSMulTop (p ^ r)).liftCycles (M.frobeniusIterate r n ≫ (M.toQuotSMulTop _).f n)
     (n + 1) (by simp) (M.frobeniusIterate_comp_toQuotSMulTop_comp_d r n)
 
-/-- The cocycle `frobeniusIterateCycles r n x` of `M / pʳ M` is the class of `Fʳ x`. -/
+/-- The cocycle {forward_lean}`frobeniusIterateCycles r n x` of $`M / p^r M` is the class of
+$`F^r x`. -/
 @[simp]
 lemma iCycles_frobeniusIterateCycles_apply (r : ℕ) {n : ℤ} (x : M.X n) :
     ((M.quotSMulTop (p ^ r)).iCycles n).hom ((M.frobeniusIterateCycles r n).hom x) =
@@ -102,7 +108,7 @@ lemma iCycles_frobeniusIterateCycles_apply (r : ℕ) {n : ℤ} (x : M.X n) :
 
 variable {M}
 
-/-- `frobeniusIterateCycles` is natural in morphisms of Dieudonné complexes. -/
+/-- {name}`frobeniusIterateCycles` is natural in morphisms of Dieudonné complexes. -/
 @[reassoc]
 lemma frobeniusIterateCycles_naturality {N : DieudonneComplex.{u} p} (f : M ⟶ N) (r : ℕ)
     (n : ℤ) :
@@ -122,8 +128,8 @@ namespace IsSaturated
 variable (hM : M.IsSaturated)
 include hM
 
-/-- The class of `Fʳ x` in `Hⁿ(M / pʳ M)` only depends on the class of `x` in `W_r(M)ⁿ`: `Fʳ`
-carries `Vʳ a + d (Vʳ b)` to `pʳ a + d b`. -/
+/-- The class of $`F^r x` in $`H^n(M / p^r M)` only depends on the class of {lean}`x` in
+$`W_r(M)^n`: $`F^r` carries $`V^r a + d(V^r b)` to $`p^r a + d b`. -/
 private lemma verschiebungFiltration_le_ker (r : ℕ) (n : ℤ) :
     hM.verschiebungFiltration r n ≤
       (M.frobeniusIterateCycles r n ≫ (M.quotSMulTop (p ^ r)).homologyπ n).hom.ker := by
@@ -136,7 +142,7 @@ private lemma verschiebungFiltration_le_ker (r : ℕ) (n : ℤ) :
     hM.F_iterate_V_iterate_apply, hM.F_iterate_d_V_iterate_apply, map_add, map_nsmul,
     smul_toQuotSMulTop_f_apply, zero_add]
 
-/-- The map `W_r(M)ⁿ → Hⁿ(M / pʳ M)` sending the class of `x` to the class of `Fʳ x`. -/
+/-- The map $`W_r(M)^n \to H^n(M / p^r M)` sending the class of $`x` to the class of $`F^r x`. -/
 private noncomputable def verschiebungQuotientToHomology (r : ℕ) (n : ℤ) :
     (hM.verschiebungQuotient r).X n →+ (M.quotSMulTop (p ^ r)).homology n :=
   hM.verschiebungQuotientLift r n _ (hM.verschiebungFiltration_le_ker r n)
@@ -172,15 +178,16 @@ private lemma verschiebungQuotientToHomology_bijective (r : ℕ) (n : ℤ) :
     rw [verschiebungQuotientToHomology, verschiebungQuotientLift_apply, AddCommGrpCat.comp_apply]
     exact congrArg _ (hi (by rw [iCycles_frobeniusIterateCycles_apply, hw]))
 
-/-- **The finite Verschiebung quotients compute cohomology modulo `pʳ`**
-(Bhatt–Lurie–Mathew, Proposition 2.7.1). For a saturated Dieudonné complex `M`, the map
-`θ_r : W_r(M)ⁿ ≅ Hⁿ(M / pʳ M)` sending the class of `x` to the class of the cocycle `Fʳ x` is an
-isomorphism of abelian groups. -/
+/-- *The finite Verschiebung quotients compute cohomology modulo $`p^r`* (Bhatt–Lurie–Mathew,
+Proposition 2.7.1). For a saturated Dieudonné complex {lean}`M`, the map
+$`\theta_r : W_r(M)^n \cong H^n(M / p^r M)` sending the class of $`x` to the class of the cocycle
+$`F^r x` is an isomorphism of abelian groups. -/
 noncomputable def verschiebungQuotientIsoHomology (r : ℕ) (n : ℤ) :
     (hM.verschiebungQuotient r).X n ≅ (M.quotSMulTop (p ^ r)).homology n :=
   (AddEquiv.ofBijective _ (hM.verschiebungQuotientToHomology_bijective r n)).toAddCommGrpIso
 
-/-- `θ_r` sends the class of `x` in `W_r(M)ⁿ` to the cohomology class of `Fʳ x`, on elements. -/
+/-- $`\theta_r` sends the class of {lean}`x` in $`W_r(M)^n` to the cohomology class of $`F^r x`, on
+elements. -/
 @[simp]
 lemma verschiebungQuotientIsoHomology_hom_apply (r : ℕ) {n : ℤ} (x : M.X n) :
     (hM.verschiebungQuotientIsoHomology r n).hom.hom (((hM.toVerschiebungQuotient r).f n).hom x) =
@@ -189,7 +196,7 @@ lemma verschiebungQuotientIsoHomology_hom_apply (r : ℕ) {n : ℤ} (x : M.X n) 
     AddEquiv.coe_toAddMonoidHom, AddEquiv.ofBijective_apply, verschiebungQuotientToHomology,
     verschiebungQuotientLift_apply, AddCommGrpCat.comp_apply]
 
-/-- `θ_r` sends the class of `x` in `W_r(M)ⁿ` to the cohomology class of `Fʳ x`. -/
+/-- $`\theta_r` sends the class of $`x` in $`W_r(M)^n` to the cohomology class of $`F^r x`. -/
 @[reassoc]
 lemma toVerschiebungQuotient_f_comp_verschiebungQuotientIsoHomology_hom (r : ℕ) (n : ℤ) :
     (hM.toVerschiebungQuotient r).f n ≫ (hM.verschiebungQuotientIsoHomology r n).hom =
@@ -197,7 +204,7 @@ lemma toVerschiebungQuotient_f_comp_verschiebungQuotientIsoHomology_hom (r : ℕ
   ext x
   simp
 
-/-- `θ_r` is natural in morphisms of saturated Dieudonné complexes. -/
+/-- $`\theta_r` is natural in morphisms of saturated Dieudonné complexes. -/
 @[reassoc]
 lemma verschiebungQuotientMap_f_comp_verschiebungQuotientIsoHomology_hom
     {N : DieudonneComplex.{u} p} (hN : N.IsSaturated) (f : M ⟶ N) (r : ℕ) (n : ℤ) :
@@ -210,7 +217,8 @@ lemma verschiebungQuotientMap_f_comp_verschiebungQuotientIsoHomology_hom
   rw [← AddCommGrpCat.comp_apply _ (cyclesMap _ n), frobeniusIterateCycles_naturality,
     AddCommGrpCat.comp_apply]
 
-/-- The projection `M / pʳ M ⟶ W_r(M)`, which exists because `pʳ x = Vʳ (Fʳ x) ∈ Nʳ M`. -/
+/-- The projection $`M / p^r M \longrightarrow W_r(M)`, which exists because
+$`p^r x = V^r(F^r x) \in N^r M`. -/
 noncomputable def quotSMulTopToVerschiebungQuotient (r : ℕ) :
     M.quotSMulTop (p ^ r) ⟶ hM.verschiebungQuotient r :=
   quotSMulTopDesc (hM.toVerschiebungQuotient r) fun n x ↦ by
@@ -234,10 +242,10 @@ section QuasiIso
 
 variable (r : ℕ) (n : ℤ)
 
-/-- `M / pʳ M ⟶ W_r(M)` is injective on cohomology. Let `w` represent a cocycle of `M / pʳ M`
-whose class in `W_r(M)` is `d [w']`. Then `w - d w' = Vʳ u + d (Vʳ v)` with
-`d (Vʳ u) = d w ∈ pʳ M`, so `Vʳ u ∈ pʳ M` and `w = d (w' + Vʳ v) + Vʳ u` is a coboundary of
-`M / pʳ M`. -/
+/-- $`M / p^r M \longrightarrow W_r(M)` is injective on cohomology. Let $`w` represent a cocycle of
+$`M / p^r M` whose class in $`W_r(M)` is $`d[w']`. Then $`w - d w' = V^r u + d(V^r v)` with
+$`d(V^r u) = d w \in p^r M`, so $`V^r u \in p^r M` and $`w = d(w' + V^r v) + V^r u` is a coboundary
+of $`M / p^r M`. -/
 private lemma injective_homologyMap_quotSMulTopToVerschiebungQuotient :
     Function.Injective (homologyMap (hM.quotSMulTopToVerschiebungQuotient r) n).hom := by
   set Q := M.quotSMulTop (p ^ r)
@@ -259,9 +267,9 @@ private lemma injective_homologyMap_quotSMulTopToVerschiebungQuotient :
   rw [eq_comm, quotSMulTop_d_toQuotSMulTop_f_apply, ← hw, toQuotSMulTop_f_apply_eq_iff, map_add]
   exact ⟨u', by rw [hu', ← sub_eq_iff_eq_add'.2 huv.symm]; abel⟩
 
-/-- `M / pʳ M ⟶ W_r(M)` is surjective on cohomology. A cocycle of `W_r(M)` is the class of `x`
-with `d x = Vʳ y + d (Vʳ w)`. Then `d (Vʳ y) = 0`, so `Vʳ y ∈ pʳ M`, and `x - Vʳ w` is a cocycle
-of `M / pʳ M` with the same class in `W_r(M)`. -/
+/-- $`M / p^r M \longrightarrow W_r(M)` is surjective on cohomology. A cocycle of $`W_r(M)` is the
+class of $`x` with $`d x = V^r y + d(V^r w)`. Then $`d(V^r y) = 0`, so $`V^r y \in p^r M`, and
+$`x - V^r w` is a cocycle of $`M / p^r M` with the same class in $`W_r(M)`. -/
 private lemma surjective_homologyMap_quotSMulTopToVerschiebungQuotient :
     Function.Surjective (homologyMap (hM.quotSMulTopToVerschiebungQuotient r) n).hom := by
   set W := hM.verschiebungQuotient r
@@ -289,7 +297,7 @@ private lemma surjective_homologyMap_quotSMulTopToVerschiebungQuotient :
 
 end QuasiIso
 
-/-- **The projection `M / pʳ M ⟶ W_r(M)` is a quasi-isomorphism** (Bhatt–Lurie–Mathew,
+/-- *The projection $`M / p^r M \longrightarrow W_r(M)` is a quasi-isomorphism* (Bhatt–Lurie–Mathew,
 Corollary 2.7.2 and Remark 2.7.3). -/
 instance quasiIso_quotSMulTopToVerschiebungQuotient (r : ℕ) :
     QuasiIso (hM.quotSMulTopToVerschiebungQuotient r) where
@@ -298,8 +306,9 @@ instance quasiIso_quotSMulTopToVerschiebungQuotient (r : ℕ) :
     exact ⟨hM.injective_homologyMap_quotSMulTopToVerschiebungQuotient r n,
       hM.surjective_homologyMap_quotSMulTopToVerschiebungQuotient r n⟩
 
-/-- A morphism `f` of saturated Dieudonné complexes induces an isomorphism `W_r(f)` iff it induces
-a quasi-isomorphism `M / pʳ M ⟶ N / pʳ N` (Bhatt–Lurie–Mathew, Corollary 2.7.4). -/
+/-- A morphism {lean}`f` of saturated Dieudonné complexes induces an isomorphism $`W_r(f)` iff it
+induces a quasi-isomorphism $`M / p^r M \longrightarrow N / p^r N` (Bhatt–Lurie–Mathew, Corollary
+2.7.4). -/
 lemma isIso_verschiebungQuotientMap_iff_quasiIso {N : DieudonneComplex.{u} p}
     (hN : N.IsSaturated) (f : M ⟶ N) (r : ℕ) :
     IsIso (hM.verschiebungQuotientMap hN f r) ↔ QuasiIso (quotSMulTopMap (p ^ r) f.hom) := by
@@ -311,10 +320,11 @@ lemma isIso_verschiebungQuotientMap_iff_quasiIso {N : DieudonneComplex.{u} p}
   simp only [quasiIso_iff, quasiIsoAt_iff_isIso_homologyMap, ← h]
   exact ⟨fun _ n ↦ inferInstance, fun _ ↦ HomologicalComplex.Hom.isIso_of_components _⟩
 
-/-- A morphism `f` of saturated Dieudonné complexes induces isomorphisms `W_r(f)` for every `r` as
-soon as it induces an isomorphism `W_1(f)` (Bhatt–Lurie–Mathew, Corollary 2.7.4). Equivalently, by
-`isIso_verschiebungQuotientMap_iff_quasiIso`, a quasi-isomorphism `M / p M ⟶ N / p N` gives
-quasi-isomorphisms `M / pʳ M ⟶ N / pʳ N` for every `r`. -/
+/-- A morphism {lean}`f` of saturated Dieudonné complexes induces isomorphisms $`W_r(f)` for every
+$`r` as soon as it induces an isomorphism $`W_1(f)` (Bhatt–Lurie–Mathew, Corollary 2.7.4).
+Equivalently, by {name}`isIso_verschiebungQuotientMap_iff_quasiIso`, a quasi-isomorphism
+$`M / p M \longrightarrow N / p N` gives quasi-isomorphisms $`M / p^r M \longrightarrow N / p^r N`
+for every $`r`. -/
 lemma forall_isIso_verschiebungQuotientMap_iff {N : DieudonneComplex.{u} p} (hN : N.IsSaturated)
     (f : M ⟶ N) :
     (∀ r, IsIso (hM.verschiebungQuotientMap hN f r)) ↔

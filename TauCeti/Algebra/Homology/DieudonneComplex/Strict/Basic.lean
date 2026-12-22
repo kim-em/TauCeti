@@ -8,53 +8,57 @@ module
 public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import TauCeti.Algebra.Homology.DieudonneComplex.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict Dieudonné complexes
 
-A Dieudonné complex `M` is *strict* (Bhatt–Lurie–Mathew) if it is saturated and the canonical
-map `ρ_M : M ⟶ W(M)` to its completion `W(M) = lim_r M / (im Vʳ + im d Vʳ)` is an isomorphism of
-Dieudonné complexes. In the work of Bhatt–Lurie–Mathew the saturated de Rham–Witt complex of an
-`𝔽_p`-algebra is a strict Dieudonné complex, and strict Dieudonné complexes are equivalent to
-strict Dieudonné towers via `M ↦ (W_r(M))_r`.
+A Dieudonné complex $`M` is _strict_ (Bhatt–Lurie–Mathew) if it is saturated and the canonical map
+$`\rho_M : M \longrightarrow W(M)` to its completion $`W(M) = \lim_r M / (im V^r + im d V^r)` is an
+isomorphism of Dieudonné complexes. In the work of Bhatt–Lurie–Mathew the saturated de Rham–Witt
+complex of an $`\mathbb{F}_p`-algebra is a strict Dieudonné complex, and strict Dieudonné complexes
+are equivalent to strict Dieudonné towers via $`M \mapsto (W_r(M))_r`.
 
 Since a morphism of Dieudonné complexes is an isomorphism iff it is bijective in every degree,
-strictness is a degreewise condition. In degree `n` the kernel of `ρ_M` is `⋂_r Nʳ Mⁿ`, where
-`Nʳ Mⁿ = im Vʳ + im d Vʳ` is the Verschiebung filtration, and `ρ_M` is surjective iff every
-sequence `(x_r)_r` with `x_r - x_{r+1} ∈ Nʳ Mⁿ` has a limit `y` with `x_r - y ∈ Nʳ Mⁿ` for all
-`r`. So `M` is strict iff every `Mⁿ` is separated and complete for its Verschiebung filtration.
+strictness is a degreewise condition. In degree $`n` the kernel of $`\rho_M` is
+$`\bigcap_r N^r M^n`, where $`N^r M^n = im V^r + im d V^r` is the Verschiebung filtration, and
+$`\rho_M` is surjective iff every sequence $`(x_r)_r` with $`x_r - x_{r+1} \in N^r M^n` has a limit
+$`y` with $`x_r - y \in N^r M^n` for all $`r`. So $`M` is strict iff every $`M^n` is separated and
+complete for its Verschiebung filtration.
 
-For a Dieudonné complex concentrated in degree `0`, given by an abelian group `A` with an
-endomorphism `F`, the Verschiebung filtration of a saturated complex is the `p`-adic filtration
-`pʳ A`. Such a complex is saturated iff `A` is `p`-torsion-free and `F` is bijective, and then
-it is strict iff `A` is moreover `p`-adically complete.
+For a Dieudonné complex concentrated in degree $`0`, given by an abelian group $`A` with an
+endomorphism $`F`, the Verschiebung filtration of a saturated complex is the $`p`-adic filtration
+$`p^r A`. Such a complex is saturated iff $`A` is $`p`-torsion-free and $`F` is bijective, and then
+it is strict iff $`A` is moreover $`p`-adically complete.
 
 ## Main definitions
 
-* `TauCeti.DieudonneComplex.IsStrict`: strictness of a Dieudonné complex.
-* `TauCeti.DieudonneComplex.Strict`: the full subcategory of strict Dieudonné complexes, and
-  `TauCeti.DieudonneComplex.strictToSaturated`: its inclusion into saturated ones.
+* {forward}`TauCeti.DieudonneComplex.IsStrict`: strictness of a Dieudonné complex.
+* {forward}`TauCeti.DieudonneComplex.Strict`: the full subcategory of strict Dieudonné complexes,
+  and {forward}`TauCeti.DieudonneComplex.strictToSaturated`: its inclusion into saturated ones.
 
 ## Main results
 
-* `TauCeti.DieudonneComplex.IsSaturated.isStrict_iff`: a saturated Dieudonné complex is strict
-  iff `ρ_M` is an isomorphism.
-* `TauCeti.DieudonneComplex.IsSaturated.isStrict_iff_bijective`: a saturated Dieudonné complex
-  is strict iff `ρ_M` is bijective in every degree.
-* `TauCeti.DieudonneComplex.IsSaturated.toCompletion_f_surjective_iff`: `ρ_M` is surjective in
-  degree `n` iff `Mⁿ` is complete for the Verschiebung filtration.
-* `TauCeti.DieudonneComplex.IsSaturated.isStrict_iff_separated_complete`: a saturated
-  Dieudonné complex is strict iff every `Mⁿ` is separated and complete for the Verschiebung
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isStrict_iff`: a saturated Dieudonné complex is
+  strict iff $`\rho_M` is an isomorphism.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isStrict_iff_bijective`: a saturated Dieudonné
+  complex is strict iff $`\rho_M` is bijective in every degree.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.toCompletion_f_surjective_iff`: $`\rho_M` is
+  surjective in degree $`n` iff $`M^n` is complete for the Verschiebung filtration.
+* {forward}`TauCeti.DieudonneComplex.IsSaturated.isStrict_iff_separated_complete`: a saturated
+  Dieudonné complex is strict iff every $`M^n` is separated and complete for the Verschiebung
   filtration.
-* `TauCeti.DieudonneComplex.IsStrict.of_iso`: strictness is invariant under isomorphism.
-* `TauCeti.DieudonneComplex.isSaturated_iff_of_isZero` and
-  `TauCeti.DieudonneComplex.isStrict_iff_of_isZero`: a Dieudonné complex concentrated in
-  degree `0` is saturated iff its degree-`0` term is `p`-torsion-free and its Frobenius is
-  bijective, and strict iff moreover that term is `p`-adically complete.
+* {forward}`TauCeti.DieudonneComplex.IsStrict.of_iso`: strictness is invariant under isomorphism.
+* {forward}`TauCeti.DieudonneComplex.isSaturated_iff_of_isZero` and
+  {forward}`TauCeti.DieudonneComplex.isStrict_iff_of_isZero`: a Dieudonné complex concentrated in
+  degree $`0` is saturated iff its degree-$`0` term is $`p`-torsion-free and its Frobenius is
+  bijective, and strict iff moreover that term is $`p`-adically complete.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Definition 2.5.4 and Example 2.5.6.
 -/
 
@@ -71,8 +75,8 @@ namespace DieudonneComplex
 variable {p : ℕ} {M N : DieudonneComplex.{u} p}
 
 variable (M) in
-/-- A Dieudonné complex is *strict* if it is saturated and the canonical morphism
-`ρ_M : M ⟶ W(M)` to its completion is an isomorphism. -/
+/-- A Dieudonné complex is _strict_ if it is saturated and the canonical morphism
+$`\rho_M : M \longrightarrow W(M)` to its completion is an isomorphism. -/
 structure IsStrict : Prop where
   /-- A strict Dieudonné complex is saturated. -/
   isSaturated : M.IsSaturated
@@ -84,27 +88,28 @@ namespace IsSaturated
 variable (hM : M.IsSaturated)
 include hM
 
-/-- A saturated Dieudonné complex is strict iff `ρ_M : M ⟶ W(M)` is an isomorphism. -/
+/-- A saturated Dieudonné complex is strict iff $`\rho_M : M \longrightarrow W(M)` is an
+isomorphism. -/
 lemma isStrict_iff : M.IsStrict ↔ IsIso hM.toCompletion :=
   ⟨fun h ↦ h.isIso_toCompletion, fun h ↦ ⟨hM, h⟩⟩
 
-/-- A saturated Dieudonné complex is strict iff `ρ_M : M ⟶ W(M)` is bijective in every
-degree. -/
+/-- A saturated Dieudonné complex is strict iff $`\rho_M : M \longrightarrow W(M)` is bijective in
+every degree. -/
 lemma isStrict_iff_bijective :
     M.IsStrict ↔ ∀ n, Function.Bijective (hM.toCompletion.hom.f n).hom := by
   rw [hM.isStrict_iff, isIso_iff_bijective]
 
-/-- `ρ_M` is injective in degree `n` iff `Mⁿ` is separated for the Verschiebung filtration:
-`⋂_r Nʳ Mⁿ = 0`. -/
+/-- $`\rho_M` is injective in degree {lean}`n` iff $`M^n` is separated for the Verschiebung
+filtration: $`\bigcap_r N^r M^n = 0`. -/
 lemma toCompletion_f_injective_iff (n : ℤ) :
     Function.Injective (hM.toCompletion.hom.f n).hom ↔
       ∀ x : M.X n, (∀ r, x ∈ hM.verschiebungFiltration r n) → x = 0 := by
   rw [injective_iff_map_eq_zero]
   exact forall_congr' fun x ↦ by rw [toCompletion_f_apply_eq_zero_iff]
 
-/-- `ρ_M` is surjective in degree `n` iff `Mⁿ` is complete for the Verschiebung filtration:
-every sequence `(x_r)_r` with `x_r - x_{r+1} ∈ Nʳ Mⁿ` has a limit `y`, with `x_r - y ∈ Nʳ Mⁿ`
-for every `r`. -/
+/-- $`\rho_M` is surjective in degree {lean}`n` iff $`M^n` is complete for the Verschiebung
+filtration: every sequence $`(x_r)_r` with $`x_r - x_{r+1} \in N^r M^n` has a limit $`y`, with
+$`x_r - y \in N^r M^n` for every $`r`. -/
 lemma toCompletion_f_surjective_iff (n : ℤ) :
     Function.Surjective (hM.toCompletion.hom.f n).hom ↔
       ∀ x : ℕ → M.X n, (∀ r, x r - x (r + 1) ∈ hM.verschiebungFiltration r n) →
@@ -131,8 +136,8 @@ lemma toCompletion_f_surjective_iff (n : ℤ) :
       ← neg_mem_iff, neg_sub]
     exact hy r
 
-/-- A saturated Dieudonné complex is strict iff every term `Mⁿ` is separated and complete for
-its Verschiebung filtration `Nʳ Mⁿ = im Vʳ + im d Vʳ`. -/
+/-- A saturated Dieudonné complex is strict iff every term $`M^n` is separated and complete for
+its Verschiebung filtration $`N^r M^n = im V^r + im d V^r`. -/
 theorem isStrict_iff_separated_complete :
     M.IsStrict ↔ ∀ n,
       (∀ x : M.X n, (∀ r, x ∈ hM.verschiebungFiltration r n) → x = 0) ∧
@@ -177,8 +182,8 @@ include hM0
 private lemma subsingleton_of_isZero {n : ℤ} (hn : n ≠ 0) : Subsingleton (M.X n) :=
   AddCommGrpCat.subsingleton_of_isZero (hM0 n hn)
 
-/-- A Dieudonné complex concentrated in degree `0` is saturated iff its degree-`0` term is
-`p`-torsion-free and its Frobenius is bijective. -/
+/-- A Dieudonné complex concentrated in degree $`0` is saturated iff its degree-$`0` term is
+{lean}`p`-torsion-free and its Frobenius is bijective. -/
 lemma isSaturated_iff_of_isZero :
     M.IsSaturated ↔ IsSMulRegular (M.X 0) p ∧ Function.Bijective (M.F 0).hom := by
   have hd : M.d 0 1 = 0 := (hM0 _ one_ne_zero).eq_of_tgt _ _
@@ -192,8 +197,8 @@ lemma isSaturated_iff_of_isZero :
   · exact hF.surjective x
   · exact ⟨x, (subsingleton_of_isZero hM0 hn).elim _ _⟩
 
-/-- A Dieudonné complex concentrated in degree `0` is strict iff its degree-`0` term `A` is
-`p`-torsion-free and `p`-adically complete and its Frobenius is bijective. -/
+/-- A Dieudonné complex concentrated in degree $`0` is strict iff its degree-$`0` term $`A` is
+{lean}`p`-torsion-free and {lean}`p`-adically complete and its Frobenius is bijective. -/
 theorem isStrict_iff_of_isZero :
     M.IsStrict ↔ IsSMulRegular (M.X 0) p ∧ Function.Bijective (M.F 0).hom ∧
       IsAdicComplete (Ideal.span {(p : ℤ)}) (M.X 0) := by

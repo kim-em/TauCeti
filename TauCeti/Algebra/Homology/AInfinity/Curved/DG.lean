@@ -8,53 +8,56 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.DG
 public import TauCeti.Algebra.Homology.AInfinity.Curved.Algebra
 public import TauCeti.Algebra.Homology.Curved.Algebra.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Curved differential graded algebras as curved `A∞` algebras
+# Curved differential graded algebras as curved $`A_\infty` algebras
 
-A curved differential graded algebra `(A, d, w)` is a curved `A∞` algebra with curvature
-`m₀ = w`, `m₁ = d`, `m₂` the product, and `m n = 0` for `n ≥ 3`. The curved Stasheff identities
-of arities zero to three are `d w = 0`, the curvature equation `d (d a) = a * w - w * a`, the
-graded Leibniz rule and associativity; in arity at least two the curvature terms vanish, because
-they have outer arity at least three, and every identity of arity at least four vanishes term by
-term.
+A curved differential graded algebra $`(A, d, w)` is a curved $`A_\infty` algebra with curvature
+$`m_0 = w`, $`m_1 = d`, $`m_2` the product, and $`m_n = 0` for $`n \ge 3`. The curved Stasheff
+identities of arities zero to three are $`d(w) = 0`, the curvature equation
+$`d(d(a)) = a \cdot w - w \cdot a`, the graded Leibniz rule and associativity; in arity at least two
+the curvature terms vanish, because they have outer arity at least three, and every identity of
+arity at least four vanishes term by term.
 
-The arity-one identity `m₁(m₁(a)) = m₂(a, m₀) - m₂(m₀, a)` of a curved `A∞` algebra thus matches
-the right-module convention `d (d a) = a * w - w * a` of `TauCeti.IsCurvedDGAlgebra` on the nose,
-with no change of sign of the curvature. The unit of the algebra is a strict unit, so a scalar
-curvature `w = c • 1` gives `d² = 0`.
+The arity-one identity $`m_1(m_1(a)) = m_2(a, m_0) - m_2(m_0, a)` of a curved $`A_\infty` algebra
+thus matches the right-module convention $`d(d(a)) = a \cdot w - w \cdot a` of
+{name}`TauCeti.IsCurvedDGAlgebra` on the nose, with no change of sign of the curvature. The unit of
+the algebra is a strict unit, so a scalar curvature $`w = c \cdot 1` gives $`d^2 = 0`.
 
-Conversely, a curved `A∞` algebra structure on a graded algebra whose binary operation is the
+Conversely, a curved $`A_\infty` algebra structure on a graded algebra whose binary operation is the
 product and whose ternary operation vanishes makes its unary operation and its curvature a curved
-differential graded algebra. If all its higher operations vanish, it is the curved `A∞` algebra of
-that curved differential graded algebra. For curvature zero the construction is the one of
-`TauCeti/Algebra/Homology/AInfinity/Algebra/DG.lean`.
+differential graded algebra. If all its higher operations vanish, it is the curved $`A_\infty`
+algebra of that curved differential graded algebra. For curvature zero the construction is the one
+of {module}`TauCeti.Algebra.Homology.AInfinity.Algebra.DG`.
 
 ## Main definitions
 
-* `TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra`: the curved `A∞` algebra of a curved
-  differential graded algebra.
+* {forward}`TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra`: the curved $`A_\infty` algebra of a
+  curved differential graded algebra.
 
 ## Main results
 
-* `TauCeti.IsCurvedDGAlgebra.curvature_toCurvedAInfinityAlgebra`,
-  `TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra_m_one_apply`,
-  `TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra_m_two_apply` and
-  `TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra_m_of_three_le`: its curvature and
+* {forward}`TauCeti.IsCurvedDGAlgebra.curvature_toCurvedAInfinityAlgebra`,
+  {forward}`TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra_m_one_apply`,
+  {forward}`TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra_m_two_apply` and
+  {forward}`TauCeti.IsCurvedDGAlgebra.toCurvedAInfinityAlgebra_m_of_three_le`: its curvature and
   operations are the curvature, the differential, the product, and zero.
-* `TauCeti.IsCurvedDGAlgebra.strictUnit_one`: the unit is a strict unit.
-* `TauCeti.CurvedAInfinityAlgebra.isCurvedDGAlgebra`: the unary operation and the curvature of a
-  curved `A∞` algebra whose binary operation is the product and whose ternary operation vanishes
-  form a curved differential graded algebra.
-* `TauCeti.CurvedAInfinityAlgebra.eq_toCurvedAInfinityAlgebra`: such a curved `A∞` algebra with
-  vanishing higher operations is the curved `A∞` algebra of that curved differential graded
-  algebra.
-* `TauCeti.IsDGAlgebra.isCurvedDGAlgebra_zero_toCurvedAInfinityAlgebra`: for curvature zero, the
-  construction agrees with the uncurved one.
+* {forward}`TauCeti.IsCurvedDGAlgebra.strictUnit_one`: the unit is a strict unit.
+* {forward}`TauCeti.CurvedAInfinityAlgebra.isCurvedDGAlgebra`: the unary operation and the curvature
+  of a curved $`A_\infty` algebra whose binary operation is the product and whose ternary operation
+  vanishes form a curved differential graded algebra.
+* {forward}`TauCeti.CurvedAInfinityAlgebra.eq_toCurvedAInfinityAlgebra`: such a curved $`A_\infty`
+  algebra with vanishing higher operations is the curved $`A_\infty` algebra of that curved
+  differential graded algebra.
+* {forward}`TauCeti.IsDGAlgebra.isCurvedDGAlgebra_zero_toCurvedAInfinityAlgebra`: for curvature
+  zero, the construction agrees with the uncurved one.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
   obstruction, Part I*, AMS/IP Studies in Advanced Mathematics 46.1, 2009, Section 3.2.
 -/
@@ -100,8 +103,8 @@ private theorem curvedStasheffSum_operation (h : IsCurvedDGAlgebra 𝒜 d w) (n 
       exact AInfinity.stasheffSum_eq_zero_of_m_eq_zero_of_three_le _ _ _ (by omega)
         fun _ ↦ dgOperation_of_three_le d w
 
-/-- The curved `A∞` algebra of a curved differential graded algebra: `m₀ = w`, `m₁ = d`, `m₂` is
-the product, and `m n = 0` for `n ≥ 3`. -/
+/-- The curved $`A_\infty` algebra of a curved differential graded algebra: $`m_0 = w`, $`m_1 = d`,
+$`m_2` is the product, and $`m_n = 0` for $`n \ge 3`. -/
 noncomputable def toCurvedAInfinityAlgebra (h : IsCurvedDGAlgebra 𝒜 d w) :
     CurvedAInfinityAlgebra R A where
   grading := InternalGrading.ofDecomposition 𝒜
@@ -113,54 +116,54 @@ noncomputable def toCurvedAInfinityAlgebra (h : IsCurvedDGAlgebra 𝒜 d w) :
     rw [InternalGrading.ofDecomposition_piece] at hx
     exact curvedStasheffSum_operation h n e x hx
 
-/-- The curved `A∞` algebra of a curved differential graded algebra carries the grading of the
-algebra. -/
+/-- The curved $`A_\infty` algebra of a curved differential graded algebra carries the grading of
+the algebra. -/
 @[simp]
 theorem toCurvedAInfinityAlgebra_grading (h : IsCurvedDGAlgebra 𝒜 d w) :
     h.toCurvedAInfinityAlgebra.grading = InternalGrading.ofDecomposition 𝒜 := (rfl)
 
-/-- The curvature of the curved `A∞` algebra of a curved differential graded algebra is its
+/-- The curvature of the curved $`A_\infty` algebra of a curved differential graded algebra is its
 curvature. -/
 @[simp]
 theorem curvature_toCurvedAInfinityAlgebra (h : IsCurvedDGAlgebra 𝒜 d w) :
     h.toCurvedAInfinityAlgebra.curvature = w :=
   (h.toCurvedAInfinityAlgebra.m_zero_apply ![]).symm.trans (dgOperation_zero_apply d w ![])
 
-/-- The unary operation of the curved `A∞` algebra of a curved differential graded algebra is the
-differential. -/
+/-- The unary operation of the curved $`A_\infty` algebra of a curved differential graded algebra is
+the differential. -/
 @[simp]
 theorem toCurvedAInfinityAlgebra_m_one_apply (h : IsCurvedDGAlgebra 𝒜 d w) (x : Fin 1 → A) :
     h.toCurvedAInfinityAlgebra.m 1 x = d (x 0) :=
   dgOperation_one_apply d w x
 
-/-- The binary operation of the curved `A∞` algebra of a curved differential graded algebra is
-the product. -/
+/-- The binary operation of the curved $`A_\infty` algebra of a curved differential graded algebra
+is the product. -/
 @[simp]
 theorem toCurvedAInfinityAlgebra_m_two_apply (h : IsCurvedDGAlgebra 𝒜 d w) (x : Fin 2 → A) :
     h.toCurvedAInfinityAlgebra.m 2 x = x 0 * x 1 :=
   dgOperation_two_apply d w x
 
-/-- The operations of arity at least three of the curved `A∞` algebra of a curved differential
-graded algebra vanish. -/
+/-- The operations of arity at least three of the curved $`A_\infty` algebra of a curved
+differential graded algebra vanish. -/
 theorem toCurvedAInfinityAlgebra_m_of_three_le (h : IsCurvedDGAlgebra 𝒜 d w) {n : ℕ}
     (hn : 3 ≤ n) : h.toCurvedAInfinityAlgebra.m n = 0 :=
   dgOperation_of_three_le d w hn
 
-/-- The simp-normal form of `toCurvedAInfinityAlgebra_m_of_three_le`. -/
+/-- The simp-normal form of {name}`toCurvedAInfinityAlgebra_m_of_three_le`. -/
 @[simp]
 theorem toCurvedAInfinityAlgebra_m_add_three (h : IsCurvedDGAlgebra 𝒜 d w) (n : ℕ) :
     h.toCurvedAInfinityAlgebra.m (n + 3) = 0 :=
   h.toCurvedAInfinityAlgebra_m_of_three_le (by omega)
 
-/-- The differential of the curved `A∞` algebra of a curved differential graded algebra is its
-differential. -/
+/-- The differential of the curved $`A_\infty` algebra of a curved differential graded algebra is
+its differential. -/
 @[simp]
 theorem differential_toCurvedAInfinityAlgebra (h : IsCurvedDGAlgebra 𝒜 d w) :
     h.toCurvedAInfinityAlgebra.differential = d := by
   ext x
   simp
 
-/-- The unit of a curved differential graded algebra is a strict unit of its curved `A∞`
+/-- The unit of a curved differential graded algebra is a strict unit of its curved $`A_\infty`
 algebra. -/
 theorem strictUnit_one (h : IsCurvedDGAlgebra 𝒜 d w) :
     h.toCurvedAInfinityAlgebra.StrictUnit 1 where
@@ -178,8 +181,8 @@ theorem strictUnit_one (h : IsCurvedDGAlgebra 𝒜 d w) :
 
 end IsCurvedDGAlgebra
 
-/-- For curvature zero, the curved `A∞` algebra of a differential graded algebra is its uncurved
-`A∞` algebra. -/
+/-- For curvature zero, the curved $`A_\infty` algebra of a differential graded algebra is its
+uncurved $`A_\infty` algebra. -/
 theorem IsDGAlgebra.isCurvedDGAlgebra_zero_toCurvedAInfinityAlgebra (h : IsDGAlgebra 𝒜 d) :
     h.isCurvedDGAlgebra_zero.toCurvedAInfinityAlgebra =
       h.toIsNonUnitalDGAlgebra.toAInfinityAlgebra.toCurvedAInfinityAlgebra := by
@@ -188,7 +191,7 @@ theorem IsDGAlgebra.isCurvedDGAlgebra_zero_toCurvedAInfinityAlgebra (h : IsDGAlg
 
 namespace CurvedAInfinityAlgebra
 
-/-- **The differential graded truncation.** If the binary operation of a curved `A∞` algebra
+/-- *The differential graded truncation.* If the binary operation of a curved $`A_\infty` algebra
 structure on a graded algebra is the product and its ternary operation vanishes, its unary
 operation and its curvature form a curved differential graded algebra. -/
 theorem isCurvedDGAlgebra (𝒜' : CurvedAInfinityAlgebra R A)
@@ -204,9 +207,9 @@ theorem isCurvedDGAlgebra (𝒜' : CurvedAInfinityAlgebra R A)
   sq_eq a := by rw [differential_differential, hm₂, hm₂]
   map_curvature := 𝒜'.differential_curvature
 
-/-- A curved `A∞` algebra structure on a graded algebra whose binary operation is the product and
-whose higher operations vanish is the curved `A∞` algebra of the curved differential graded
-algebra given by its unary operation and its curvature. -/
+/-- A curved $`A_\infty` algebra structure on a graded algebra whose binary operation is the product
+and whose higher operations vanish is the curved $`A_\infty` algebra of the curved differential
+graded algebra given by its unary operation and its curvature. -/
 theorem eq_toCurvedAInfinityAlgebra (𝒜' : CurvedAInfinityAlgebra R A)
     (hG : 𝒜'.grading = InternalGrading.ofDecomposition 𝒜) (hm₂ : ∀ a b, 𝒜'.m 2 ![a, b] = a * b)
     (hm : ∀ n, 3 ≤ n → 𝒜'.m n = 0) :

@@ -8,25 +8,29 @@ module
 public import TauCeti.Algebra.Homology.Curved.Duplex
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+set_option doc.verso true
+
 /-!
 # Mapping cones of curved duplexes
 
-For a closed even map `f : X ⟶ Y` of curved duplexes with the same curvature, its cone has
-components `X₁ ⊞ Y₀` and `X₀ ⊞ Y₁`. The differential is the block matrix with diagonal
-entries `-d_X` and `d_Y` and lower-left entry `f`. Its square remains multiplication by the
-curvature: the off-diagonal terms cancel because `f` commutes with the differentials.
+For a closed even map $`f : X \longrightarrow Y` of curved duplexes with the same curvature, its
+cone has components $`X_1 \boxplus Y_0` and $`X_0 \boxplus Y_1`. The differential is the block
+matrix with diagonal entries $`-d_X` and $`d_Y` and lower-left entry $`f`. Its square remains
+multiplication by the curvature: the off-diagonal terms cancel because $`f` commutes with the
+differentials.
 
-The canonical inclusion of `Y` and projection to the parity shift of `X` give the sequence
-`Y ⟶ cone(f) ⟶ X[1]` used to form cone triangles in the homotopy category. The cone behaves
-like a cofibre of `f`: the composite `X ⟶ Y ⟶ cone(f)` is null-homotopic, and the cone of an
+The canonical inclusion of $`Y` and projection to the parity shift of $`X` give the sequence
+$`Y \longrightarrow \operatorname{cone}(f) \longrightarrow X[1]` used to form cone triangles in the
+homotopy category. The cone behaves like a cofibre of $`f`: the composite
+$`X \longrightarrow Y \longrightarrow \operatorname{cone}(f)` is null-homotopic, and the cone of an
 isomorphism is contractible.
 
 The parity shift is the only shift curved duplexes carry, so its compatibility with the cone is
-recorded here too: the parity shift of `cone(f)` is the cone of the parity shift of `f`, the two
-differing only by the sign on the summand coming from `Y`.
+recorded here too: the parity shift of $`\operatorname{cone}(f)` is the cone of the parity shift of
+$`f`, the two differing only by the sign on the summand coming from $`Y`.
 
 This is the curved analogue of the ordinary mapping cone; see Frenkel, Khovanov and
-Schiffmann, *Homological realization of Nakajima varieties and Weyl group actions*,
+Schiffmann, _Homological realization of Nakajima varieties and Weyl group actions_,
 Compositio Mathematica 141 (2005), Sections 2–3.
 -/
 
@@ -51,16 +55,16 @@ private theorem ofComponents_eq_desc_lift {A B D E : C}
     Biprod.ofComponents p q r s = biprod.desc (biprod.lift p q) (biprod.lift r s) := by
   ext <;> simp
 
-/-- The first differential of the cone, from `X₁ ⊞ Y₀` to `X₀ ⊞ Y₁`. -/
+/-- The first differential of the cone, from $`X_1 \boxplus Y_0` to $`X_0 \boxplus Y_1`. -/
 noncomputable def coneD₀ (f : X ⟶ Y) : X.X₁ ⊞ Y.X₀ ⟶ X.X₀ ⊞ Y.X₁ :=
   Biprod.ofComponents (-X.d₁) f.f₁ 0 Y.d₀
 
-/-- The second differential of the cone, from `X₀ ⊞ Y₁` to `X₁ ⊞ Y₀`. -/
+/-- The second differential of the cone, from $`X_0 \boxplus Y_1` to $`X_1 \boxplus Y_0`. -/
 noncomputable def coneD₁ (f : X ⟶ Y) : X.X₀ ⊞ Y.X₁ ⟶ X.X₁ ⊞ Y.X₀ :=
   Biprod.ofComponents (-X.d₀) f.f₀ 0 Y.d₁
 
 /-- The mapping cone of a closed even map of curved duplexes. Both squares of its differential
-are multiplication by the original curvature `w`. -/
+are multiplication by the original curvature {lean}`w`. -/
 -- The cone object is exposed because its biproduct components occur in the types of the
 -- inclusion, projection, and componentwise cone-map API below.
 @[expose, implicit_reducible] noncomputable def cone (f : X ⟶ Y) : CurvedDuplex C w where
@@ -132,13 +136,14 @@ theorem coneInclusion_comp_coneProjection (f : X ⟶ Y) :
     coneInclusion_f₀, coneInclusion_f₁, coneProjection_f₀, coneProjection_f₁] <;>
     exact biprod.inr_fst
 
-/-- The composite `X ⟶ Y ⟶ cone(f)` is null-homotopic: it is `d h + h d` for the odd map given
-by the two biproduct inclusions. -/
+/-- The composite $`X \longrightarrow Y \longrightarrow \operatorname{cone}(f)` is null-homotopic:
+it is $`d h + h d` for the odd map given by the two biproduct inclusions. -/
 theorem comp_coneInclusion (f : X ⟶ Y) :
     f ≫ coneInclusion f = nullHomotopicMap biprod.inl biprod.inl := by
   ext <;> simp
 
-/-- The composite `X ⟶ Y ⟶ cone(f)` vanishes in the homotopy category. -/
+/-- The composite $`X \longrightarrow Y \longrightarrow \operatorname{cone}(f)` vanishes in the
+homotopy category. -/
 @[simp]
 theorem quotientFunctor_map_comp_coneInclusion (f : X ⟶ Y) :
     (nullHomotopic C w).quotientFunctor.map f ≫
@@ -175,9 +180,10 @@ private def negId (A : C) : A ≅ A where
   hom := -𝟙 A
   inv := -𝟙 A
 
-/-- The parity shift of the cone of `f` is the cone of the parity shift of `f`. Both curved
-duplexes have the same components; the isomorphism negates the summand coming from the codomain
-of `f`, which is where the sign of the parity shift and the sign of the cone differ. -/
+/-- The parity shift of the cone of {lean}`f` is the cone of the parity shift of {lean}`f`. Both
+curved duplexes have the same components; the isomorphism negates the summand coming from the
+codomain of {lean}`f`, which is where the sign of the parity shift and the sign of the cone differ.
+-/
 noncomputable def coneParityShiftIso (f : X ⟶ Y) :
     (parityShift C w).obj (cone f) ≅ cone ((parityShift C w).map f) :=
   isoMk (biprod.mapIso (Iso.refl _) (negId _)) (biprod.mapIso (Iso.refl _) (negId _))

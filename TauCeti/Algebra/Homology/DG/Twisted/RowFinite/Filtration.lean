@@ -14,6 +14,9 @@ import all TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Coefficients
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import TauCeti.Algebra.Homology.Subobject
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cell filtration of a row-finite twisted module
@@ -24,35 +27,40 @@ unbounded indices. If the twisting rows strictly lower generator indices, the tw
 the differential lowers the filtration. The successive quotient is therefore the finite-support
 module on generators of one index, with the coefficient differential alone.
 The same holds for the differential with coefficients in a DG right module
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_sub_mem_indexFiltration`).
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_sub_mem_indexFiltration`).
 
-Coefficients pushed forward along a map into the generators of index at most `p` lie in the stage
-`p` (`TauCeti.mapDomain_mem_rowFiniteIndexFiltration`), and a vector of the stage `p` agrees,
-modulo the stage `p - 1`, with the push-forward of its restriction to the generators of index `p`
-(`TauCeti.sub_mapDomain_comapDomain_mem_rowFiniteIndexFiltration`).
+Coefficients pushed forward along a map into the generators of index at most $`p` lie in the stage
+$`p` ({forward}`TauCeti.mapDomain_mem_rowFiniteIndexFiltration`), and a vector of the stage $`p`
+agrees, modulo the stage $`p - 1`, with the push-forward of its restriction to the generators of
+index $`p` ({forward}`TauCeti.sub_mapDomain_comapDomain_mem_rowFiniteIndexFiltration`).
 
-The degree-`n` part of each stage, `rowFiniteIndexGrading`, is its intersection with the
-total-degree grading; for cohomologically nonpositive coefficients, total degree `n` forces
-index at most `-n`.
+The degree-$`n` part of each stage,
+{forward (full := TauCeti.rowFiniteIndexGrading)}`rowFiniteIndexGrading`, is its intersection with
+the total-degree grading; for cohomologically nonpositive coefficients, total degree $`n` forces
+index at most $`-n`.
 
 The quotient equivalence and its differential comparison are explicit. If generator indices
 are bounded below (as for nonnegative-dimensional cells), the filtration starts at zero. These
 are the algebraic cell-filtration properties needed for attaching free generators; no resolution
 or quasi-isomorphism is asserted for an arbitrary twisting cocycle.
 
-For a DG right module `ℳ` and a one-sided cocycle (`m x y = 0` whenever `ind x ≤ ind y`), the
-coefficient differential on `P →₀ M` preserves the filtration, so its stages are subcomplexes
-`RowFiniteTwistingCocycle.indexCochainComplex` of the coefficient complex, exhaustive with no
-finiteness hypothesis on `P` (`RowFiniteTwistingCocycle.exists_mem_range_indexSubobject_arrow_f`).
+For a DG right module $`\mathcal{M}` and a one-sided cocycle ($`m(x, y) = 0` whenever
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`), the coefficient differential on $`P \to_0 M`
+preserves the filtration, so its stages are subcomplexes
+{forward (full := TauCeti.RowFiniteTwistingCocycle.indexCochainComplex)}`RowFiniteTwistingCocycle.indexCochainComplex`
+of the coefficient complex, exhaustive with no finiteness hypothesis on $`P`
+({forward (full := TauCeti.RowFiniteTwistingCocycle.exists_mem_range_indexSubobject_arrow_f)}`RowFiniteTwistingCocycle.exists_mem_range_indexSubobject_arrow_f`).
 For generator indices bounded above, the filtration reaches the whole complex
-(`RowFiniteTwistingCocycle.indexSubobject_eq_top`). The graded piece `F_{p+1} / F_p` is the
-complex `rowFiniteIndexGradedPieceComplex` of finite-support families of coefficients on the
-generators of index `p + 1`, with the coefficient differential in each coordinate
-(`RowFiniteTwistingCocycle.indexShortComplex_shortExact`).
+({forward (full := TauCeti.RowFiniteTwistingCocycle.indexSubobject_eq_top)}`RowFiniteTwistingCocycle.indexSubobject_eq_top`).
+The graded piece $`F_{p+1} / F_p` is the complex
+{forward (full := TauCeti.rowFiniteIndexGradedPieceComplex)}`rowFiniteIndexGradedPieceComplex` of
+finite-support families of coefficients on the generators of index $`p + 1`, with the coefficient
+differential in each coordinate
+({forward (full := TauCeti.RowFiniteTwistingCocycle.indexShortComplex_shortExact)}`RowFiniteTwistingCocycle.indexShortComplex_shortExact`).
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 3.38.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -70,12 +78,12 @@ section Filtration
 variable {R : Type uR} {A : Type uA} {P : Type uP}
   [Semiring R] [AddCommMonoid A] [Module R A] (ind : P → ℤ)
 
-/-- Finite-support vectors on generators of index at most `p`. -/
+/-- Finite-support vectors on generators of index at most {lean}`p`. -/
 def rowFiniteIndexFiltration (p : ℤ) : Submodule R (P →₀ A) :=
   Finsupp.supported A R {x | ind x ≤ p}
 
-/-- The stage `p` of the index filtration is the submodule of vectors supported on the generators
-of index at most `p`. -/
+/-- The stage {lean}`p` of the index filtration is the submodule of vectors supported on the
+generators of index at most {lean}`p`. -/
 theorem rowFiniteIndexFiltration_eq_supported (p : ℤ) :
     rowFiniteIndexFiltration (R := R) (A := A) ind p = Finsupp.supported A R {x | ind x ≤ p} :=
   (rfl)
@@ -113,8 +121,8 @@ theorem rowFiniteIndexFiltration_eq_bot {p : ℤ} (hp : ∀ x, p < ind x) :
   have hs : {x | ind x ≤ p} = (∅ : Set P) := by ext x; simp [not_le.mpr (hp x)]
   simp [rowFiniteIndexFiltration, hs]
 
-/-- A vector pushed forward along a map into the generators of index at most `p` lies in the stage
-`p`. -/
+/-- A vector pushed forward along a map into the generators of index at most {lean}`p` lies in the
+stage {lean}`p`. -/
 theorem mapDomain_mem_rowFiniteIndexFiltration {Q : Type*} {ι : Q → P} {p : ℤ}
     (hι : ∀ j, ind (ι j) ≤ p) (c : Q →₀ A) :
     Finsupp.mapDomain ι c ∈ rowFiniteIndexFiltration (R := R) ind p := by
@@ -161,7 +169,7 @@ theorem ker_rowFiniteIndexProjection (p : ℤ) :
     ext x
     exact hf x (by omega)
 
-/-- On generators of index `p`, total degree `n` means coefficient degree `n + p`. -/
+/-- On generators of index {lean}`p`, total degree {lean}`n` means coefficient degree $`n + p`. -/
 theorem rowFiniteIndexProjection_mem_grading (𝒜 : ℤ → Submodule R A) {p n : ℤ}
     (f : rowFiniteIndexFiltration (R := R) (A := A) ind p)
     (hf : f.val ∈ rowFiniteTotalGrading 𝒜 ind n) :
@@ -178,8 +186,9 @@ section FiltrationGroup
 variable {R : Type uR} {A : Type uA} {P : Type uP} [Semiring R] [AddCommGroup A] [Module R A]
   (ind : P → ℤ)
 
-/-- A vector in the stage `p` agrees, modulo the stage `p - 1`, with the push-forward of its
-restriction along an injective map `ι` whose range contains every generator of index `p`. -/
+/-- A vector in the stage {lean}`p` agrees, modulo the stage $`p - 1`, with the push-forward of its
+restriction along an injective map {lean}`ι` whose range contains every generator of index
+{lean}`p`. -/
 theorem sub_mapDomain_comapDomain_mem_rowFiniteIndexFiltration {Q : Type*} {ι : Q → P}
     (hι : Function.Injective ι) {p : ℤ} (hp : ∀ x, ind x = p → x ∈ Set.range ι) {f : P →₀ A}
     (hf : f ∈ rowFiniteIndexFiltration (R := R) ind p) :
@@ -201,8 +210,9 @@ section IndexGrading
 variable {R : Type uR} {M : Type uM} {P : Type uP}
   [Semiring R] [AddCommMonoid M] [Module R M] {ℳ : ℤ → Submodule R M} {ind : P → ℤ}
 
-/-- The degree-`n` part of the `p`th stage of the index filtration of finite-support coefficient
-vectors: the vectors of total degree `n` carried by generators of index at most `p`. -/
+/-- The degree-{lean}`n` part of the {lean}`p`th stage of the index filtration of finite-support
+coefficient vectors: the vectors of total degree {lean}`n` carried by generators of index at most
+{lean}`p`. -/
 noncomputable def rowFiniteIndexGrading (ℳ : ℤ → Submodule R M) (ind : P → ℤ) (p n : ℤ) :
     Submodule R (P →₀ M) :=
   rowFiniteIndexFiltration ind p ⊓ rowFiniteTotalGrading ℳ ind n
@@ -226,8 +236,8 @@ theorem rowFiniteIndexGrading_le_rowFiniteTotalGrading (p n : ℤ) :
     rowFiniteIndexGrading ℳ ind p n ≤ rowFiniteTotalGrading ℳ ind n :=
   inf_le_right
 
-/-- Extending a family of coefficients on the generators of index `p` by zero preserves the total
-degree. -/
+/-- Extending a family of coefficients on the generators of index {lean}`p` by zero preserves the
+total degree. -/
 theorem mapDomain_subtypeVal_mem_rowFiniteTotalGrading {p n : ℤ} {f : {x // ind x = p} →₀ M}
     (hf : f ∈ rowFiniteTotalGrading ℳ (fun x : {x // ind x = p} ↦ ind x) n) :
     f.mapDomain Subtype.val ∈ rowFiniteTotalGrading ℳ ind n := by
@@ -240,8 +250,8 @@ theorem mapDomain_subtypeVal_mem_rowFiniteTotalGrading {p n : ℤ} {f : {x // in
   · rw [Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨y, rfl⟩; exact hx y.property)]
     exact zero_mem _
 
-/-- For cohomologically nonpositive coefficients, a vector of total degree `n` is carried by
-generators of index at most `-n`. -/
+/-- For cohomologically nonpositive coefficients, a vector of total degree {lean}`n` is carried by
+generators of index at most $`-n`. -/
 theorem rowFiniteTotalGrading_le_rowFiniteIndexFiltration (hℳ : ∀ k, 0 < k → ℳ k = ⊥) (n : ℤ) :
     rowFiniteTotalGrading ℳ ind n ≤ rowFiniteIndexFiltration ind (-n) := by
   intro f hf
@@ -257,8 +267,8 @@ section HomogeneousStage
 variable {R : Type uR} {M : Type uM} {P : Type uP} [Ring R] [AddCommGroup M] [Module R M]
   (ℳ : ℤ → Submodule R M) [DirectSum.Decomposition ℳ] (ind : P → ℤ)
 
-/-- **The stages of the index filtration are homogeneous**: the homogeneous components, for the
-total grading, of a vector carried by generators of index at most `p` are carried by the same
+/-- *The stages of the index filtration are homogeneous*: the homogeneous components, for the
+total grading, of a vector carried by generators of index at most {lean}`p` are carried by the same
 generators. -/
 theorem decompose_mem_rowFiniteIndexFiltration {p : ℤ} {f : P →₀ M}
     (hf : f ∈ rowFiniteIndexFiltration (R := R) ind p) (n : ℤ) :
@@ -411,10 +421,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {P : Type uP}
 section GradedPiece
 
 variable (hM : IsDGRightModule hA ℳ dM) (ind) in
-/-- The complex of finite-support families of coefficients on the generators of index `p`, with
-the coefficient differential in each coordinate. It is the graded piece `F_p / F_{p-1}` of the
+/-- The complex of finite-support families of coefficients on the generators of index {lean}`p`,
+with the coefficient differential in each coordinate. It is the graded piece $`F_p / F_{p-1}` of the
 index filtration of a row-finite twisted complex
-(`RowFiniteTwistingCocycle.indexShortComplex_shortExact`). -/
+({forward}`RowFiniteTwistingCocycle.indexShortComplex_shortExact`). -/
 noncomputable def rowFiniteIndexGradedPieceComplex (p : ℤ) :
     CochainComplex (ModuleCat.{max uP uM} R) ℤ :=
   gradedCochainComplex (rowFiniteTotalGrading ℳ fun x : {x // ind x = p} ↦ ind x)
@@ -427,7 +437,7 @@ noncomputable def rowFiniteIndexGradedPieceComplex (p : ℤ) :
 
 variable (hM : IsDGRightModule hA ℳ dM)
 
-/-- Identify a term of the graded-piece complex with the families of total degree `n`. -/
+/-- Identify a term of the graded-piece complex with the families of total degree {lean}`n`. -/
 noncomputable def rowFiniteIndexGradedPieceComplexXEquiv (p n : ℤ) :
     (rowFiniteIndexGradedPieceComplex ind hM p).X n ≃ₗ[R]
       rowFiniteTotalGrading ℳ (fun x : {x // ind x = p} ↦ ind x) n :=
@@ -443,8 +453,8 @@ theorem rowFiniteIndexGradedPieceComplexXEquiv_d (p n : ℤ)
       Finsupp.mapRange.linearMap dM (rowFiniteIndexGradedPieceComplexXEquiv hM p n f) :=
   gradedCochainComplexXEquiv_d n f
 
-/-- For cohomologically nonpositive coefficients, the graded piece of index `p` vanishes in each
-degree `n` with `0 < n + p`. -/
+/-- For cohomologically nonpositive coefficients, the graded piece of index {lean}`p` vanishes in
+each degree {lean}`n` with $`0 < n + p`. -/
 theorem isZero_rowFiniteIndexGradedPieceComplex_X (hℳ : ∀ k, 0 < k → ℳ k = ⊥) {p n : ℤ}
     (hpn : 0 < n + p) : IsZero ((rowFiniteIndexGradedPieceComplex ind hM p).X n) := by
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -468,16 +478,16 @@ variable (m : RowFiniteTwistingCocycle 𝒜 dA P ind) (hM : IsDGRightModule hA �
 variable {m} (hm : ∀ x y, ind x ≤ ind y → m.m x y = 0)
 include hm
 
-/-- On a single generator `x`, the twisting part of the coefficient differential is carried by
-generators of index less than `ind x`. -/
+/-- On a single generator {lean}`x`, the twisting part of the coefficient differential is carried by
+generators of index less than {lean}`ind x`. -/
 theorem coefficientDifferential_single_sub_mem (x : P) (α : M) :
     m.coefficientDifferential hM (Finsupp.single x α) - Finsupp.single x (dM α) ∈
       rowFiniteIndexFiltration (R := R) ind (ind x - 1) :=
   (mem_rowFiniteIndexFiltration_iff ind).mpr fun z hz ↦
     m.coefficientDifferential_single_sub_apply_of_m_eq_zero hM x α (hm x z (by omega))
 
-/-- On a vector carried by generators of index at most `p`, the twisting part of the coefficient
-differential is carried by generators of index at most `p - 1`. -/
+/-- On a vector carried by generators of index at most {lean}`p`, the twisting part of the
+coefficient differential is carried by generators of index at most $`p - 1`. -/
 theorem coefficientDifferential_sub_mem_rowFiniteIndexFiltration {p : ℤ} {f : P →₀ M}
     (hf : f ∈ rowFiniteIndexFiltration (R := R) ind p) :
     m.coefficientDifferential hM f - Finsupp.mapRange.linearMap dM f ∈
@@ -508,15 +518,16 @@ theorem coefficientDifferential_mem_rowFiniteIndexFiltration {p : ℤ} {f : P �
   m.coefficientDifferential_mem_supported hM (fun x hx ↦ (Finsupp.mem_supported' A _).2
     fun y hy ↦ hm x y (le_of_lt (lt_of_le_of_lt hx (not_le.1 hy)))) hf
 
-/-- On the generators of maximal index `p` of a filtration stage, the coefficient differential is
-the coefficient differential of the module. -/
+/-- On the generators of maximal index {lean}`p` of a filtration stage, the coefficient differential
+is the coefficient differential of the module. -/
 theorem coefficientDifferential_apply_of_eq {p : ℤ} {f : P →₀ M}
     (hf : f ∈ rowFiniteIndexFiltration (R := R) ind p) {x : P} (hx : ind x = p) :
     m.coefficientDifferential hM f x = dM (f x) :=
   m.coefficientDifferential_apply_of_forall_m_eq_zero hM fun y hy ↦ hm y x <| hx ▸
     le_of_not_gt fun h ↦ hy ((mem_rowFiniteIndexFiltration_iff ind).mp hf y h)
 
-/-- The coefficient differential carries the degree-`n` part of `F_p` into degree `n + 1`. -/
+/-- The coefficient differential carries the degree-{lean}`n` part of $`F_p` into degree $`n + 1`.
+-/
 theorem coefficientDifferential_mem_rowFiniteIndexGrading {p n : ℤ} {f : P →₀ M}
     (hf : f ∈ rowFiniteIndexGrading ℳ ind p n) :
     m.coefficientDifferential hM f ∈ rowFiniteIndexGrading ℳ ind p (n + 1) :=
@@ -529,7 +540,7 @@ theorem coefficientDifferential_mem_rowFiniteIndexGrading {p n : ℤ} {f : P →
 /-! ### The filtration stages as subcomplexes -/
 
 variable (m) in
-/-- The `p`th stage `F_p` of the index filtration of the row-finite coefficient complex, as a
+/-- The {lean}`p`th stage $`F_p` of the index filtration of the row-finite coefficient complex, as a
 cochain complex of modules. -/
 noncomputable def indexCochainComplex (p : ℤ) : CochainComplex (ModuleCat.{max uP uM} R) ℤ :=
   gradedCochainComplex (rowFiniteIndexGrading ℳ ind p) (m.coefficientDifferential hM)
@@ -539,20 +550,20 @@ noncomputable def indexCochainComplex (p : ℤ) : CochainComplex (ModuleCat.{max
 
 variable (m)
 
-/-- Identify a term of `F_p` with the vectors of total degree `n` carried by generators of index
-at most `p`. -/
+/-- Identify a term of $`F_p` with the vectors of total degree {lean}`n` carried by generators of
+index at most {lean}`p`. -/
 noncomputable def indexCochainComplexXEquiv (p n : ℤ) :
     (m.indexCochainComplex hM hm p).X n ≃ₗ[R] rowFiniteIndexGrading ℳ ind p n :=
   gradedCochainComplexXEquiv n
 
-/-- The differential of `F_p` is the coefficient differential. -/
+/-- The differential of $`F_p` is the coefficient differential. -/
 theorem indexCochainComplexXEquiv_d (p n : ℤ) (f : (m.indexCochainComplex hM hm p).X n) :
     (m.indexCochainComplexXEquiv hM hm p (n + 1)
         (((m.indexCochainComplex hM hm p).d n (n + 1)).hom f) : P →₀ M) =
       m.coefficientDifferential hM (m.indexCochainComplexXEquiv hM hm p n f) :=
   gradedCochainComplexXEquiv_d n f
 
-/-- The inclusion `F_p ⟶ F_q` of filtration stages, for `p ≤ q`. -/
+/-- The inclusion $`F_p \longrightarrow F_q` of filtration stages, for $`p \le q`. -/
 noncomputable def indexCochainComplexMap {p q : ℤ} (hpq : p ≤ q) :
     m.indexCochainComplex hM hm p ⟶ m.indexCochainComplex hM hm q :=
   gradedCochainComplexInclusion fun _ ↦ rowFiniteIndexGrading_mono hpq
@@ -582,7 +593,7 @@ theorem injective_indexCochainComplexMap_f {p q : ℤ} (hpq : p ≤ q) (n : ℤ)
     Function.Injective ((m.indexCochainComplexMap hM hm hpq).f n) :=
   injective_gradedCochainComplexInclusion_f _ n
 
-/-- The inclusion of the filtration stage `F_p` into the coefficient complex. -/
+/-- The inclusion of the filtration stage $`F_p` into the coefficient complex. -/
 noncomputable def indexCochainComplexι (p : ℤ) :
     m.indexCochainComplex hM hm p ⟶ m.coefficientCochainComplex hM :=
   gradedCochainComplexInclusion (rowFiniteIndexGrading_le_rowFiniteTotalGrading p)
@@ -616,8 +627,8 @@ theorem indexSubobject_mono : Monotone (m.indexSubobject hM hm) := fun _ _ hpq �
   Subobject.mk_le_mk_of_comm (m.indexCochainComplexMap hM hm hpq)
     (m.indexCochainComplexMap_ι hM hm hpq)
 
-/-- In degree `n`, the stage `F_p` consists of the vectors carried by generators of index at
-most `p`. -/
+/-- In degree {lean}`n`, the stage $`F_p` consists of the vectors carried by generators of index at
+most {lean}`p`. -/
 theorem mem_range_indexSubobject_arrow_f_iff (p n : ℤ)
     (f : (m.coefficientCochainComplex hM).X n) :
     f ∈ LinearMap.range ((m.indexSubobject hM hm p).arrow.f n).hom ↔
@@ -627,7 +638,7 @@ theorem mem_range_indexSubobject_arrow_f_iff (p n : ℤ)
     mem_rowFiniteIndexGrading_iff.trans <| and_iff_left <|
       (mem_rowFiniteTotalGrading_iff ℳ ind).mp (m.coefficientCochainComplexXEquiv hM n f).property
 
-/-- **The index filtration is exhaustive**, with no finiteness hypothesis on the generators:
+/-- *The index filtration is exhaustive*, with no finiteness hypothesis on the generators:
 every vector lies in some stage. -/
 theorem exists_mem_range_indexSubobject_arrow_f (n : ℤ)
     (f : (m.coefficientCochainComplex hM).X n) :
@@ -667,7 +678,7 @@ theorem indexSubobject_eq_top {p : ℤ} (hp : ∀ x, ind x ≤ p) :
   have := HomologicalComplex.Hom.isIso_of_components (m.indexCochainComplexι hM hm p)
   exact Subobject.mk_eq_top_of_isIso _
 
-/-- Above every generator index the inclusion of the stage `F_p` into the coefficient complex is
+/-- Above every generator index the inclusion of the stage $`F_p` into the coefficient complex is
 an isomorphism. -/
 theorem isIso_indexCochainComplexι {p : ℤ} (hp : ∀ x, ind x ≤ p) :
     IsIso (m.indexCochainComplexι hM hm p) :=
@@ -675,8 +686,9 @@ theorem isIso_indexCochainComplexι {p : ℤ} (hp : ∀ x, ind x ≤ p) :
 
 /-! ### The graded pieces of the index filtration -/
 
-/-- The restriction `F_p ⟶ ⊕_{ind x = p} ℳ` from the `p`th stage of the index filtration to the
-families of coefficients on the generators of index `p`. -/
+/-- The restriction $`F_p \to \bigoplus_{\operatorname{ind}(x) = p} \mathcal{M}` from the
+{lean}`p`th stage of the index filtration to the families of coefficients on the generators of index
+{lean}`p`. -/
 noncomputable def indexCochainComplexProj (p : ℤ) :
     m.indexCochainComplex hM hm p ⟶ rowFiniteIndexGradedPieceComplex ind hM p where
   f n := ModuleCat.ofHom
@@ -723,15 +735,15 @@ theorem indexCochainComplexMap_comp_proj (p : ℤ) :
       f).property).1 x
     (x.property.symm ▸ lt_add_one p)
 
-/-- The short complex `F_p ⟶ F_{p+1} ⟶ ⊕_{ind x = p + 1} ℳ` of the index filtration, whose second
-map restricts to the generators of index `p + 1`. -/
+/-- The short complex $`F_p \to F_{p+1} \to \bigoplus_{\operatorname{ind}(x) = p + 1} \mathcal{M}`
+of the index filtration, whose second map restricts to the generators of index $`p + 1`. -/
 @[expose, simps]
 noncomputable def indexShortComplex (p : ℤ) :
     ShortComplex (CochainComplex (ModuleCat.{max uP uM} R) ℤ) :=
   ShortComplex.mk (m.indexCochainComplexMap hM hm (Int.le_add_one le_rfl))
     (m.indexCochainComplexProj hM hm (p + 1)) (m.indexCochainComplexMap_comp_proj hM hm p)
 
-/-- The restriction to the generators of index `p` is surjective in each degree: a family on
+/-- The restriction to the generators of index {lean}`p` is surjective in each degree: a family on
 those generators extends by zero. -/
 theorem surjective_indexCochainComplexProj_f (p n : ℤ) :
     Function.Surjective ((m.indexCochainComplexProj hM hm p).f n) := by
@@ -750,7 +762,7 @@ theorem surjective_indexCochainComplexProj_f (p n : ℤ) :
   ext x
   simp [g', Finsupp.extendDomain_apply, x.property]
 
-/-- A vector of `F_{p+1}` vanishing on the generators of index `p + 1` comes from `F_p`. -/
+/-- A vector of $`F_{p+1}` vanishing on the generators of index $`p + 1` comes from $`F_p`. -/
 theorem exists_indexCochainComplexMap_f_eq (p n : ℤ)
     (g : (m.indexCochainComplex hM hm (p + 1)).X n)
     (hg : ((m.indexCochainComplexProj hM hm (p + 1)).f n) g = 0) :
@@ -765,9 +777,10 @@ theorem exists_indexCochainComplexMap_f_eq (p n : ℤ)
       (mem_rowFiniteIndexGrading_iff.mp (m.indexCochainComplexXEquiv hM hm
           (p + 1) n g).property).2⟩)
 
-/-- **The graded pieces of the index filtration.** The sequence
-`F_p ⟶ F_{p+1} ⟶ ⊕_{ind x = p + 1} ℳ` is short exact: the quotient `F_{p+1} / F_p` is the complex
-of families of coefficients on the generators of index `p + 1`. -/
+/-- *The graded pieces of the index filtration.* The sequence
+$`F_p \to F_{p+1} \to \bigoplus_{\operatorname{ind}(x) = p + 1} \mathcal{M}` is short exact: the
+quotient $`F_{p+1} / F_p` is the complex of families of coefficients on the generators of index
+$`p + 1`. -/
 theorem indexShortComplex_shortExact (p : ℤ) : (m.indexShortComplex hM hm p).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦
     ShortComplex.ShortExact.mk'
@@ -777,8 +790,8 @@ theorem indexShortComplex_shortExact (p : ℤ) : (m.indexShortComplex hM hm p).S
       ((ModuleCat.epi_iff_surjective _).mpr
         (m.surjective_indexCochainComplexProj_f hM hm (p + 1) n))
 
-/-- Restriction to the generators of index `p + 1` is a cokernel of the inclusion
-`F_p ⟶ F_{p+1}`. -/
+/-- Restriction to the generators of index $`p + 1` is a cokernel of the inclusion
+$`F_p \longrightarrow F_{p+1}`. -/
 noncomputable def indexCochainComplexProjIsCokernel (p : ℤ) :
     IsColimit (CokernelCofork.ofπ (m.indexCochainComplexProj hM hm (p + 1))
       (m.indexCochainComplexMap_comp_proj hM hm p)) :=

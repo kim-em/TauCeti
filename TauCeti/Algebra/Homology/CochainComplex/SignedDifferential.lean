@@ -8,27 +8,33 @@ module
 public import Mathlib.Data.ZMod.IntUnitsPower
 public import TauCeti.Algebra.Homology.CochainComplex.ScaleDifferential
 public import TauCeti.Data.ZMod.IntUnitsPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplying the differential of a cochain complex by a sign
 
-For `τ : ZMod 2`, `CochainComplex.signedDifferential K τ` is the cochain complex with the terms
-of `K` and the differential `(-1)^τ d`, the instance of `CochainComplex.scaleDifferential` with
-constant signs. The sign is Mathlib's power `(-1 : ℤˣ) ^ τ` of a unit of `ℤ` by an element of
-`ZMod 2`, so that it only depends on the parity `τ`. Multiplying the term of degree `k` by
-`(-1)^(τ k)` is an isomorphism `K.signedDifferential τ ≅ K`
-(`CochainComplex.signedDifferentialIso`).
+For $`\tau` in {lean}`ZMod 2`, {forward_lean}`CochainComplex.signedDifferential K τ` is the cochain
+complex with the terms of $`K` and the differential $`(-1)^{\tau} d`, the instance of
+{name}`CochainComplex.scaleDifferential` with constant signs. The sign is Mathlib's power
+$`(-1 : \mathbb{Z}^x)^{\tau}` of a unit of $`\mathbb{Z}` by an element of {lean}`ZMod 2`, so that it
+only depends on the parity $`\tau`. Multiplying the term of degree $`k` by $`(-1)^{\tau k}` is an
+isomorphism from {forward}`CochainComplex.signedDifferential` of $`K` and $`\tau` to $`K`
+({forward}`CochainComplex.signedDifferentialIso`).
 
 Such complexes appear in the super sign convention for tensor products of complexes whose terms
-carry a parity independent of their degree: there the differential of the second factor of a
-tensor product is multiplied by `(-1)^τ` when the first factor has independent parity `τ`, and the
-isomorphism above is the comparison with the ordinary tensor product of complexes.
+carry a parity independent of their degree: there the differential of the second factor of a tensor
+product is multiplied by $`(-1)^{\tau}` when the first factor has independent parity $`\tau`, and
+the isomorphism above is the comparison with the ordinary tensor product of complexes.
 
 ## Main definitions
 
-* `CochainComplex.signedDifferential K τ`: the terms of `K` with the differential `(-1)^τ d`.
-* `CochainComplex.signedDifferentialIso K τ`: the isomorphism `K.signedDifferential τ ≅ K`,
-  multiplication by `(-1)^(τ k)` in degree `k`.
+* {forward_lean}`CochainComplex.signedDifferential K τ`: the terms of $`K` with the differential
+  $`(-1)^{\tau} d`.
+* {forward_lean}`CochainComplex.signedDifferentialIso K τ`: the isomorphism from
+  {forward}`CochainComplex.signedDifferential` of $`K` and $`\tau` to $`K`, multiplication by
+  $`(-1)^{\tau k}` in degree $`k`.
 -/
 
 public section
@@ -39,13 +45,14 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- The cochain complex with the terms of `K` and its differential multiplied by `(-1)^τ`. It is
-an abbreviation, so that the API of `CochainComplex.scaleDifferential` applies to it. -/
+/-- The cochain complex with the terms of {lean}`K` and its differential multiplied by
+$`(-1)^{\tau}`. It is an abbreviation, so that the API of {name}`CochainComplex.scaleDifferential`
+applies to it. -/
 abbrev signedDifferential (K : CochainComplex C ℤ) (τ : ZMod 2) : CochainComplex C ℤ :=
   K.scaleDifferential fun _ ↦ (-1 : ℤˣ) ^ τ
 
-/-- **The sign comparison.** Multiplying the term of degree `k` by `(-1)^(τ k)` is an isomorphism
-from `K.signedDifferential τ` to `K`. -/
+/-- *The sign comparison.* Multiplying the term of degree $`k` by $`(-1)^{\tau k}` is an isomorphism
+from {lean}`K.signedDifferential τ` to {lean}`K`. -/
 def signedDifferentialIso (K : CochainComplex C ℤ) (τ : ZMod 2) : K.signedDifferential τ ≅ K :=
   K.scaleDifferentialIso _ (fun k ↦ (-1 : ℤˣ) ^ (τ * k)) (TauCeti.uzpow_mul_intCast_add_one τ)
 

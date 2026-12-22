@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.SecondKind
 
+set_option doc.verso true
+
 /-!
 # Comparisons between curved derived categories of the second kind
 
-The absolutely acyclic curved right modules are both coacyclic and contraacyclic. Consequently,
-the coderived and contraderived localization functors descend through the absolute derived
-category. This file constructs the resulting triangle functors
-`D_abs → D_co` and `D_abs → D_ctr`, with natural isomorphisms identifying their composites with
-the absolute localization with the original localization functors.
+The absolutely acyclic curved right modules are both coacyclic and contraacyclic. Consequently, the
+coderived and contraderived localization functors descend through the absolute derived category.
+This file constructs the resulting triangle functors $`D_{\mathrm{abs}} \to D_{\mathrm{co}}` and
+$`D_{\mathrm{abs}} \to D_{\mathrm{ctr}}`, with natural isomorphisms identifying their composites
+with the absolute localization with the original localization functors.
 
 In general these are not identifications of the three derived categories. On objects represented by
 curved modules, the kernels of the comparisons are precisely the coacyclic and contraacyclic
@@ -22,14 +24,16 @@ classes, respectively, and each comparison functor is an equivalence precisely w
 coincides with the absolutely acyclic class. No comparison between the coderived and contraderived
 categories is asserted.
 
-The construction instantiates `ObjectProperty.trWLocalizerMorphismOfLE` and Mathlib's
-`LocalizerMorphism.localizedFunctor`; compatibility with localization is a natural isomorphism,
-not an equality of functors.
+The construction instantiates
+{name (full := CategoryTheory.ObjectProperty.trWLocalizerMorphismOfLE)}`ObjectProperty.trWLocalizerMorphismOfLE`
+and Mathlib's
+{name (full := CategoryTheory.LocalizerMorphism.localizedFunctor)}`LocalizerMorphism.localizedFunctor`;
+compatibility with localization is a natural isomorphism, not an equality of functors.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6, Definitions 7.4–7.6.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6, Definitions 7.4–7.6.
 -/
 
 public section

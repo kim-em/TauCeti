@@ -8,53 +8,58 @@ module
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Map
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor trick
 
-A special contraction of `(M, d)` onto `(N, d')` induces a special contraction of the reduced
-tensor coalgebras `Tᶜ(M) = ⨁_{n ≥ 1} M^{⊗ n}` onto `Tᶜ(N)`.  The endomorphisms on words are the
-letterwise extensions of `d` and `d'`, the degree-one graded coderivations
-`ReducedTensorWords.gradedCoderiv G (d ∘ letter) 1` whose only Taylor component is `d` on single
-letters; on a word they apply `d` to one letter at a time, with the Koszul sign of the letters it
-passes.  When `d` and `d'` square to zero, these extensions are differentials.  The inclusion and
+A special contraction of $`(M, d)` onto $`(N, d')` induces a special contraction of the reduced
+tensor coalgebras $`T^c(M) = \bigoplus_{n \ge 1} M^{\otimes n}` onto $`T^c(N)`. The endomorphisms on
+words are the letterwise extensions of $`d` and $`d'`, the degree-one graded coderivations
+{name (full := TauCeti.ReducedTensorWords.gradedCoderiv)}`ReducedTensorWords.gradedCoderiv` applied
+to $`G`, $`d \circ \operatorname{letter}` and $`1` whose only Taylor component is $`d` on single
+letters; on a word they apply $`d` to one letter at a time, with the Koszul sign of the letters it
+passes. When $`d` and $`d'` square to zero, these extensions are differentials. The inclusion and
 projection act letterwise, and the homotopy is
 
-`H = ∑_j τ^{⊗ j} ⊗ h ⊗ (i p)^{⊗ (n - j - 1)}`
+$`H = \sum_j \tau^{\otimes j} \otimes h \otimes (i p)^{\otimes (n - j - 1)}`
 
-on words of length `n`, where `τ = InternalGrading.koszulTwist G 1` is the Koszul sign of moving
-the odd map `h` past a letter.  Cross terms of `d H + H d` cancel because `d` and `h` are odd and
-`i p` commutes with `d` and with `τ`, while the diagonal terms telescope to `1 - (i p)^{⊗ n}`.
-The side conditions of the letters give those of the words.
+on words of length $`n`, where $`\tau` the map
+{name (full := TauCeti.InternalGrading.koszulTwist)}`InternalGrading.koszulTwist` of $`G` at $`1` is
+the Koszul sign of moving the odd map $`h` past a letter. Cross terms of $`d H + H d` cancel because
+$`d` and $`h` are odd and $`i p` commutes with $`d` and with $`\tau`, while the diagonal terms
+telescope to $`1 - (i p)^{\otimes n}`. The side conditions of the letters give those of the words.
 
-This is the input of homological transfer along a contraction of an `A∞` algebra onto a
+This is the input of homological transfer along a contraction of an $`A_\infty` algebra onto a
 retract such as its cohomology: the bar differential of the algebra is the letterwise extension
 of its unary operation plus a perturbation which shortens words, so the perturbation lemma
 applies to the contraction of bar constructions produced here.
 
 ## Main definitions
 
-* `TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy`: the homotopy `H` on reduced tensor
-  words.
-* `TauCeti.LinearSpecialContraction.reducedTensorWords`: the induced special contraction of the
-  reduced tensor coalgebras.
+* {forward}`TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy`: the homotopy $`H` on
+  reduced tensor words.
+* {forward}`TauCeti.LinearSpecialContraction.reducedTensorWords`: the induced special contraction of
+  the reduced tensor coalgebras.
 
 ## Main results
 
-* `TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_of`: the value of `H` on an
+* {forward}`TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_of`: the value of $`H` on an
   arbitrary homogeneous tensor word.
-* `TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_of_tprod`: the value of `H` on a pure
-  tensor word.
-* `TauCeti.LinearSpecialContraction.deconcatenation_comp_reducedTensorWordsHomotopy`: `H` is a
-  coderivation homotopy, `Δ H = (H ⊗ i p + τ ⊗ H) Δ`.
-* `TauCeti.LinearSpecialContraction.map_koszulTwist_comp_reducedTensorWordsHomotopy`: `H`
+* {forward}`TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_of_tprod`: the value of $`H`
+  on a pure tensor word.
+* {forward}`TauCeti.LinearSpecialContraction.deconcatenation_comp_reducedTensorWordsHomotopy`: $`H`
+  is a coderivation homotopy, $`\Delta H = (H \otimes i p + \tau \otimes H) \Delta`.
+* {forward}`TauCeti.LinearSpecialContraction.map_koszulTwist_comp_reducedTensorWordsHomotopy`: $`H`
   anticommutes with the letterwise Koszul twist.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* J. Huebschmann and T. Kadeishvili, *Small models for chain algebras*, Mathematische Zeitschrift
+* J. Huebschmann and T. Kadeishvili, _Small models for chain algebras_, Mathematische Zeitschrift
   207 (1991), 245--280.
 -/
 
@@ -73,8 +78,8 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} [CommRing R] [AddCommGroup M]
 
 /-! ### Families of letter maps acting around one slot -/
 
-/-- The family of letter maps acting by `f` before position `j`, by `g` at position `j`, and by
-`k` after it. -/
+/-- The family of letter maps acting by {lean}`f` before position {lean}`j`, by {lean}`g` at
+position {lean}`j`, and by {lean}`k` after it. -/
 private def slotFamily {P Q : Type*} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
     (n : ℕ) (f g k : P →ₗ[R] Q) (j : ℕ) : Fin n → P →ₗ[R] Q :=
   fun i ↦ if i.val < j then f else if i.val = j then g else k
@@ -84,7 +89,7 @@ private theorem slotFamily_apply {P Q : Type*} [AddCommGroup P] [Module R P] [Ad
     slotFamily n f g k j i = if i.val < j then f else if i.val = j then g else k :=
   (rfl)
 
-/-- The sum over all positions of the tensor maps of `slotFamily`. -/
+/-- The sum over all positions of the tensor maps of {name}`slotFamily`. -/
 private noncomputable def slotSum (n : ℕ) (f g k : Module.End R M) :
     Module.End R (TensorPower R n M) :=
   ∑ j ∈ Finset.range n, PiTensorProduct.map (slotFamily n f g k j)
@@ -95,7 +100,7 @@ section Core
 
 variable {τ d h P : Module.End R M}
 
-/-- Off the diagonal, the cross terms of `D H + H D` cancel. -/
+/-- Off the diagonal, the cross terms of $`D H + H D` cancel. -/
 private theorem slot_cross_eq_zero (hdτ : d ∘ₗ τ + τ ∘ₗ d = 0) (hhτ : τ ∘ₗ h + h ∘ₗ τ = 0)
     (hτP : τ ∘ₗ P = P ∘ₗ τ) (hdP : d ∘ₗ P = P ∘ₗ d) {n p j : ℕ} (hp : p < n) (hj : j < n)
     (hpj : p ≠ j) :
@@ -122,8 +127,8 @@ private theorem slot_cross_eq_zero (hdτ : d ∘ₗ τ + τ ∘ₗ d = 0) (hhτ 
       simp only [slotFamily_apply]
       split_ifs <;> first | omega | simp
 
-/-- On the diagonal, `D H + H D` contributes one step of the telescope from `(i p)^{⊗ n}` to the
-identity. -/
+/-- On the diagonal, $`D H + H D` contributes one step of the telescope from $`(i p)^{\otimes n}` to
+the identity. -/
 private theorem slot_diag_eq (hττ : τ ∘ₗ τ = LinearMap.id)
     (hdh : d ∘ₗ h + h ∘ₗ d = LinearMap.id - P) {n p : ℕ} (hp : p < n) :
     PiTensorProduct.map (slotFamily n τ d LinearMap.id p) ∘ₗ
@@ -155,7 +160,7 @@ private theorem slot_diag_eq (hττ : τ ∘ₗ τ = LinearMap.id)
     simp only [slotFamily_apply]
     split_ifs <;> first | omega | simp
 
-/-- The contraction identity `D H + H D = 1 - (i p)^{⊗ n}` on words of length `n`. -/
+/-- The contraction identity $`D H + H D = 1 - (i p)^{\otimes n}` on words of length {lean}`n`. -/
 private theorem slotSum_mul_add (hττ : τ ∘ₗ τ = LinearMap.id) (hdτ : d ∘ₗ τ + τ ∘ₗ d = 0)
     (hhτ : τ ∘ₗ h + h ∘ₗ τ = 0) (hτP : τ ∘ₗ P = P ∘ₗ τ) (hdP : d ∘ₗ P = P ∘ₗ d)
     (hdh : d ∘ₗ h + h ∘ₗ d = LinearMap.id - P) (n : ℕ) :
@@ -197,8 +202,8 @@ end Core
 
 /-! ### Operators on reduced tensor words acting length by length -/
 
-/-- On words of length `n`, the letterwise extension of `d` is
-`∑_p τ^{⊗ p} ⊗ d ⊗ 1^{⊗ (n - p - 1)}`. -/
+/-- On words of length {lean}`n`, the letterwise extension of {lean}`d` is
+$`\sum_p \tau^{\otimes p} \otimes d \otimes 1^{\otimes (n - p - 1)}`. -/
 private theorem gradedCoderiv_comp_letter_comp_of (G : InternalGrading R M ℤ) (d : Module.End R M)
     (n : {n : ℕ // 0 < n}) :
     gradedCoderiv G (d ∘ₗ letter R M) 1 ∘ₗ of R M n =
@@ -241,9 +246,9 @@ namespace LinearSpecialContraction
 
 variable {dM : Module.End R M} {dN : Module.End R N} (c : LinearSpecialContraction dM dN)
 
-/-- The tensor-trick homotopy on reduced tensor words: on words of length `n` it is
-`∑_j τ^{⊗ j} ⊗ h ⊗ (i p)^{⊗ (n - j - 1)}`, where `τ` is the Koszul twist of parameter one for
-the grading `G`. -/
+/-- The tensor-trick homotopy on reduced tensor words: on words of length $`n` it is
+$`\sum_j \tau^{\otimes j} \otimes h \otimes (i p)^{\otimes (n - j - 1)}`, where $`\tau` is the
+Koszul twist of parameter one for the grading {lean}`G`. -/
 noncomputable def reducedTensorWordsHomotopy (G : InternalGrading R M ℤ) :
     Module.End R (ReducedTensorWords R M) :=
   DirectSum.toModule R {n : ℕ // 0 < n} _ fun n ↦
@@ -257,7 +262,7 @@ private theorem reducedTensorWordsHomotopy_of_slotSum (G : InternalGrading R M �
       of R M n (slotSum n.val (G.koszulTwist 1) c.homotopy (c.incl ∘ₗ c.proj) z) :=
   toModule_of R M _ n z
 
-/-- The tensor-trick homotopy on an arbitrary word of length `n`, expanded as the sum of its
+/-- The tensor-trick homotopy on an arbitrary word of length {lean}`n`, expanded as the sum of its
 single-slot actions. -/
 @[simp]
 theorem reducedTensorWordsHomotopy_of (G : InternalGrading R M ℤ) (n : {n : ℕ // 0 < n})
@@ -269,8 +274,8 @@ theorem reducedTensorWordsHomotopy_of (G : InternalGrading R M ℤ) (n : {n : �
   rw [c.reducedTensorWordsHomotopy_of_slotSum G n z]
   rfl
 
-/-- The tensor-trick homotopy on a pure tensor word: the sum over positions `j` of the word with
-the letters before `j` Koszul-twisted, `h` applied at `j`, and `i p` applied after `j`. -/
+/-- The tensor-trick homotopy on a pure tensor word: the sum over positions $`j` of the word with
+the letters before $`j` Koszul-twisted, $`h` applied at $`j`, and $`i p` applied after $`j`. -/
 theorem reducedTensorWordsHomotopy_of_tprod (G : InternalGrading R M ℤ) (n : {n : ℕ // 0 < n})
     (x : Fin n.val → M) :
     c.reducedTensorWordsHomotopy G (of R M n (PiTensorProduct.tprod R x)) =
@@ -289,8 +294,8 @@ theorem reducedTensorWordsHomotopy_ofLetter (G : InternalGrading R M ℤ) (a : M
   rw [ofLetter_eq_of_tprod, ofLetter_eq_of_tprod, c.reducedTensorWordsHomotopy_of_tprod G 1]
   simp
 
-/-- On a two-letter word the tensor-trick homotopy is `h ⊗ i p + τ ⊗ h`, where `τ` is the Koszul
-twist of parameter one. -/
+/-- On a two-letter word the tensor-trick homotopy is $`h \otimes i p + \tau \otimes h`, where
+$`\tau` is the Koszul twist of parameter one. -/
 theorem reducedTensorWordsHomotopy_of_two (G : InternalGrading R M ℤ) (a b : M) :
     c.reducedTensorWordsHomotopy G (of R M (2 : ℕ+) (PiTensorProduct.tprod R ![a, b])) =
       of R M (2 : ℕ+) (PiTensorProduct.tprod R ![c.homotopy a, c.incl (c.proj b)]) +
@@ -301,7 +306,7 @@ theorem reducedTensorWordsHomotopy_of_two (G : InternalGrading R M ℤ) (a b : M
   congr 3 <;> funext i <;> fin_cases i <;> simp
 
 /-- The tensor-trick homotopy lowers the total degree of words by one when the homotopy of the
-contraction has degree `-1` and its inclusion and projection have degree zero. -/
+contraction has degree $`-1` and its inclusion and projection have degree zero. -/
 theorem isHomogeneous_reducedTensorWordsHomotopy (G : InternalGrading R M ℤ)
     {H : InternalGrading R N ℤ} (hh : LinearMap.IsHomogeneous c.homotopy G.piece G.piece (-1))
     (hincl : LinearMap.IsHomogeneous c.incl H.piece G.piece 0)
@@ -336,7 +341,7 @@ theorem isHomogeneous_reducedTensorWordsHomotopy (G : InternalGrading R M ℤ)
 
 /-! ### The tensor-trick homotopy and deconcatenation -/
 
-/-- The letters of the summand of the tensor-trick homotopy acting by `h` at position `J`. -/
+/-- The letters of the summand of the tensor-trick homotopy acting by $`h` at position {lean}`J`. -/
 private noncomputable def slotTuple (G : InternalGrading R M ℤ) {n : ℕ} (x : Fin n → M) (J : ℕ) :
     Fin n → M := fun i ↦
   if i.val < J then G.koszulTwist 1 (x i) else if i.val = J then c.homotopy (x i)
@@ -360,11 +365,11 @@ private theorem reducedTensorWordsHomotopy_subword (G : InternalGrading R M ℤ)
   · rw [subword_eq_zero_of_lt_add R x (by omega), map_zero]
     exact (Finset.sum_eq_zero fun j _ ↦ subword_eq_zero_of_lt_add R _ (by omega)).symm
 
-/-- **The tensor-trick homotopy is a coderivation homotopy.**  Cutting `H z` either cuts to the
-right of the letter carrying `h`, where the letters already carry `i p`, or cuts to its left,
-where the letters passed by `h` carry the Koszul twist:
+/-- *The tensor-trick homotopy is a coderivation homotopy.*  Cutting $`H(z)` either cuts to the
+right of the letter carrying $`h`, where the letters already carry $`i p`, or cuts to its left,
+where the letters passed by $`h` carry the Koszul twist:
 
-`Δ H = (H ⊗ (i p)) Δ + (τ ⊗ H) Δ`. -/
+$`\Delta H = (H \otimes (i p)) \Delta + (\tau \otimes H) \Delta`. -/
 theorem deconcatenation_comp_reducedTensorWordsHomotopy (G : InternalGrading R M ℤ) :
     deconcatenation R M ∘ₗ c.reducedTensorWordsHomotopy G =
       (TensorProduct.map (c.reducedTensorWordsHomotopy G)
@@ -401,7 +406,7 @@ theorem deconcatenation_comp_reducedTensorWordsHomotopy (G : InternalGrading R M
     split_ifs <;> first | omega | rfl
 
 /-- The tensor-trick homotopy anticommutes with the letterwise Koszul twist: it moves one odd map
-`h` past the letters it acts on. -/
+$`h` past the letters it acts on. -/
 theorem map_koszulTwist_comp_reducedTensorWordsHomotopy (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ)
     (hh : LinearMap.IsHomogeneous c.homotopy G.piece G.piece (-1))
@@ -469,11 +474,12 @@ private theorem slotSum_contraction (G : InternalGrading R M ℤ) (H : InternalG
   rw [slotSum_mul_add (G.koszulTwist_comp_self 1) hdτ hhτ hτP hdP
     c.dM_comp_homotopy_add_homotopy_comp_dM n, PiTensorProduct.map_comp]
 
-/-- **The tensor trick.** A special contraction of `(M, dM)` onto `(N, dN)` by graded maps of the
-expected degrees induces a special contraction of the reduced tensor coalgebras, whose
-endomorphisms are the letterwise extensions of `dM` and `dN` with the Koszul signs of `G` and `H`.
-When `dM` and `dN` square to zero, these extensions are differentials.  The inclusion and
-projection act letterwise, and the homotopy is `reducedTensorWordsHomotopy`. -/
+/-- *The tensor trick.* A special contraction of {lean}`(M, dM)` onto {lean}`(N, dN)` by graded maps
+of the expected degrees induces a special contraction of the reduced tensor coalgebras, whose
+endomorphisms are the letterwise extensions of {lean}`dM` and {lean}`dN` with the Koszul signs of
+{lean}`G` and {lean}`H`. When {lean}`dM` and {lean}`dN` square to zero, these extensions are
+differentials. The inclusion and projection act letterwise, and the homotopy is
+{name}`reducedTensorWordsHomotopy`. -/
 noncomputable def reducedTensorWords (G : InternalGrading R M ℤ) (H : InternalGrading R N ℤ)
     (hdM : LinearMap.IsHomogeneous dM G.piece G.piece 1)
     (hh : LinearMap.IsHomogeneous c.homotopy G.piece G.piece (-1))
@@ -544,7 +550,7 @@ theorem reducedTensorWords_proj :
     (c.reducedTensorWords G H hdM hh hincl hproj).proj = ReducedTensorWords.map (R := R) c.proj :=
   (rfl)
 
-/-- The homotopy of the tensor-trick contraction is `reducedTensorWordsHomotopy`. -/
+/-- The homotopy of the tensor-trick contraction is {name}`reducedTensorWordsHomotopy`. -/
 @[simp]
 theorem reducedTensorWords_homotopy :
     (c.reducedTensorWords G H hdM hh hincl hproj).homotopy = c.reducedTensorWordsHomotopy G :=

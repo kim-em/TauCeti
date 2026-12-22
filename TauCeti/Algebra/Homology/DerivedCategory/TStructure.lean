@@ -8,38 +8,44 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the truncations of the canonical t-structure
 
-For the canonical t-structure `DerivedCategory.TStructure.t` on the derived category `D(C)` of an
-abelian category, an object is `≥ n` (resp. `≤ n`) exactly when its cohomology vanishes in
-degrees `< n` (resp. `> n`) (Mathlib's `DerivedCategory.isGE_iff`, `DerivedCategory.isLE_iff`),
-and it is zero exactly when its cohomology vanishes in every degree
-(`DerivedCategory.isZero_iff_forall_isZero_homologyFunctor_obj`). This file records how the
-truncation functors act on cohomology and identifies the objects of the heart with the objects of
-`C`.
+For the canonical t-structure {name}`DerivedCategory.TStructure.t` on the derived category $`D(C)`
+of an abelian category, an object is $`\ge n` (resp. $`\le n`) exactly when its cohomology vanishes
+in degrees $`< n` (resp. $`> n`) (Mathlib's {name}`DerivedCategory.isGE_iff`,
+{name}`DerivedCategory.isLE_iff`), and it is zero exactly when its cohomology vanishes in every
+degree ({forward}`DerivedCategory.isZero_iff_forall_isZero_homologyFunctor_obj`). This file records
+how the truncation functors act on cohomology and identifies the objects of the heart with the
+objects of $`C`.
 
-* The map `τ_{<n} X ⟶ X` induces an isomorphism on `Hᵠ` for `q < n`
-  (`DerivedCategory.isIso_homologyFunctor_map_truncLTι_app`), and the map `X ⟶ τ_{≥n} X` induces an
-  isomorphism on `Hᵠ` for `n ≤ q` (`DerivedCategory.isIso_homologyFunctor_map_truncGEπ_app`). Both
-  follow from the long exact cohomology sequence of the truncation triangle.
-* An object `Y` that is both `≥ q` and `≤ q` is isomorphic to its cohomology `Hᵠ(Y)` placed in
-  degree `q` (`DerivedCategory.isoSingleFunctorHomology`), by an isomorphism which induces the
-  canonical one on `Hᵠ` (`DerivedCategory.homologyFunctor_map_isoSingleFunctorHomology_hom`).
-  This determines it, since morphisms from an object `≤ q` to an object placed in degree `q` are
-  determined on `Hᵠ` (`DerivedCategory.hom_ext_of_isLE`), and it is natural in `Y`
-  (`DerivedCategory.isoSingleFunctorHomology_hom_naturality`).
-* Combining the two, `Hᵠ(τ_{≥q} τ_{<q+1} X) ≅ Hᵠ(X)` (`DerivedCategory.homologyTruncGETruncLTIso`),
-  and the truncation `τ_{≥q} τ_{<q+1} X` is `Hᵠ(X)` placed in degree `q`
-  (`DerivedCategory.truncGETruncLTIsoSingleFunctor`), naturally in `X`
-  (`DerivedCategory.truncGETruncLTIsoSingleFunctor_hom_naturality`). This is the identification of
-  the `t`-cohomology objects of `X` with its cohomology, which computes the first page of the
-  spectral sequence of the truncations of `X`.
+* The map $`\tau_{<n} X \longrightarrow X` induces an isomorphism on $`H^q` for $`q < n`
+  ({forward}`DerivedCategory.isIso_homologyFunctor_map_truncLTι_app`), and the map
+  $`X \longrightarrow \tau_{\ge n} X` induces an isomorphism on $`H^q` for $`n \le q`
+  ({forward}`DerivedCategory.isIso_homologyFunctor_map_truncGEπ_app`). Both follow from the long
+  exact cohomology sequence of the truncation triangle.
+* An object $`Y` that is both $`\ge q` and $`\le q` is isomorphic to its cohomology $`H^q(Y)` placed
+  in degree $`q` ({forward}`DerivedCategory.isoSingleFunctorHomology`), by an isomorphism which
+  induces the canonical one on $`H^q`
+  ({forward}`DerivedCategory.homologyFunctor_map_isoSingleFunctorHomology_hom`). This determines it,
+  since morphisms from an object $`\le q` to an object placed in degree $`q` are determined on
+  $`H^q` ({forward}`DerivedCategory.hom_ext_of_isLE`), and it is natural in $`Y`
+  ({forward}`DerivedCategory.isoSingleFunctorHomology_hom_naturality`).
+* Combining the two, $`H^q(\tau_{\ge q} \tau_{<q+1} X) \cong H^q(X)`
+  ({forward}`DerivedCategory.homologyTruncGETruncLTIso`), and the truncation
+  $`\tau_{\ge q} \tau_{<q+1} X` is $`H^q(X)` placed in degree $`q`
+  ({forward}`DerivedCategory.truncGETruncLTIsoSingleFunctor`), naturally in $`X`
+  ({forward}`DerivedCategory.truncGETruncLTIsoSingleFunctor_hom_naturality`). This is the
+  identification of the $`t`-cohomology objects of $`X` with its cohomology, which computes the
+  first page of the spectral sequence of the truncations of $`X`.
 
 ## References
 
-* A. A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982), §1.3.
+* A. A. Beilinson, J. Bernstein, P. Deligne, _Faisceaux pervers_, Astérisque 100 (1982), §1.3.
 -/
 
 public section
@@ -70,7 +76,7 @@ lemma isZero_of_isZero_homology {X : DerivedCategory C}
   have : X.IsGE 1 := (isGE_iff X 1).2 fun i _ ↦ h i
   exact t.isZero X 0 1
 
-/-- The map `τ_{<n} X ⟶ X` induces an isomorphism on `Hᵠ` for `q < n`. -/
+/-- The map $`\tau_{<n} X \longrightarrow X` induces an isomorphism on $`H^q` for $`q < n`. -/
 lemma isIso_homologyFunctor_map_truncLTι_app (X : DerivedCategory C) {q n : ℤ} (hqn : q < n) :
     IsIso ((homologyFunctor C q).map ((t.truncLTι n).app X)) := by
   have hT := t.triangleLTGE_distinguished n X
@@ -84,7 +90,7 @@ lemma isIso_homologyFunctor_map_truncLTι_app (X : DerivedCategory C) {q n : ℤ
     (HomologySequence.epi_homologyMap_mor₁_iff _ hT q).2 (h₀.eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- The map `X ⟶ τ_{≥n} X` induces an isomorphism on `Hᵠ` for `n ≤ q`. -/
+/-- The map $`X \longrightarrow \tau_{\ge n} X` induces an isomorphism on $`H^q` for $`n \le q`. -/
 lemma isIso_homologyFunctor_map_truncGEπ_app (X : DerivedCategory C) {q n : ℤ} (hnq : n ≤ q) :
     IsIso ((homologyFunctor C q).map ((t.truncGEπ n).app X)) := by
   have hT := t.triangleLTGE_distinguished n X
@@ -102,8 +108,8 @@ section Heart
 
 variable {Y : DerivedCategory C} {q : ℤ}
 
-/-- An isomorphism `Y ≅ B[-q]` gives an isomorphism `Y ≅ Hᵠ(Y)[-q]`, by transporting `B` to
-`Hᵠ(Y)` along the isomorphism induced on `Hᵠ`. -/
+/-- An isomorphism $`Y \cong B[-q]` gives an isomorphism $`Y \cong H^q(Y)[-q]`, by transporting
+{lean}`B` to $`H^q(Y)` along the isomorphism induced on $`H^q`. -/
 private noncomputable def isoSingleFunctorHomologyOfIso {B : C}
     (e : Y ≅ (singleFunctor C q).obj B) :
     Y ≅ (singleFunctor C q).obj ((homologyFunctor C q).obj Y) :=
@@ -125,16 +131,17 @@ private lemma homologyFunctor_map_isoSingleFunctorHomologyOfIso_hom {B : C}
 
 variable (Y q) [Y.IsGE q] [Y.IsLE q]
 
-/-- An object `Y` of the derived category which is both `≥ q` and `≤ q` is isomorphic to its
-cohomology `Hᵠ(Y)` placed in degree `q`. The isomorphism induces the inverse of the canonical
-isomorphism `Hᵠ(Hᵠ(Y)[-q]) ≅ Hᵠ(Y)` on `Hᵠ` (`homologyFunctor_map_isoSingleFunctorHomology_hom`),
-which determines it (`hom_ext_of_isLE`). -/
+/-- An object {lean}`Y` of the derived category which is both $`\ge q` and $`\le q` is isomorphic to
+its cohomology $`H^q(Y)` placed in degree {lean}`q`. The isomorphism induces the inverse of the
+canonical isomorphism $`H^q(H^q(Y)[-q]) \cong H^q(Y)` on $`H^q`
+({forward}`homologyFunctor_map_isoSingleFunctorHomology_hom`), which determines it
+({forward}`hom_ext_of_isLE`). -/
 noncomputable def isoSingleFunctorHomology :
     Y ≅ (singleFunctor C q).obj ((homologyFunctor C q).obj Y) :=
   isoSingleFunctorHomologyOfIso (Y.exists_iso_singleFunctor_obj_of_isGE_of_isLE q).choose_spec.some
 
-/-- The isomorphism `isoSingleFunctorHomology` induces on `Hᵠ` the inverse of the canonical
-isomorphism `Hᵠ(Hᵠ(Y)[-q]) ≅ Hᵠ(Y)`. -/
+/-- The isomorphism {name}`isoSingleFunctorHomology` induces on $`H^q` the inverse of the canonical
+isomorphism $`H^q(H^q(Y)[-q]) \cong H^q(Y)`. -/
 @[reassoc (attr := simp)]
 lemma homologyFunctor_map_isoSingleFunctorHomology_hom :
     (homologyFunctor C q).map (isoSingleFunctorHomology Y q).hom ≫
@@ -143,8 +150,9 @@ lemma homologyFunctor_map_isoSingleFunctorHomology_hom :
 
 variable {Y q}
 
-/-- Two morphisms from an object `Y` which is `≥ q` and `≤ q` to an object placed in degree `q`
-agree when they agree on `Hᵠ`; see `hom_ext_of_isLE` for objects that are only `≤ q`. -/
+/-- Two morphisms from an object {lean}`Y` which is $`\ge q` and $`\le q` to an object placed in
+degree {lean}`q` agree when they agree on $`H^q`; see {forward}`hom_ext_of_isLE` for objects that
+are only $`\le q`. -/
 private lemma hom_ext_of_isGE_of_isLE {B : C} {f g : Y ⟶ (singleFunctor C q).obj B}
     (h : (homologyFunctor C q).map f = (homologyFunctor C q).map g) : f = g := by
   rw [← cancel_epi (isoSingleFunctorHomology Y q).inv]
@@ -156,8 +164,8 @@ private lemma hom_ext_of_isGE_of_isLE {B : C} {f g : Y ⟶ (singleFunctor C q).o
     (by rw [Functor.comp_map, Functor.comp_map, hf', hg', Functor.map_comp, Functor.map_comp, h])
   rw [← hf', ← hg', hfg]
 
-/-- A morphism `Hᵠ(Y) ⟶ B` placed in degree `q`, precomposed with `isoSingleFunctorHomology`,
-induces the given morphism on `Hᵠ`. -/
+/-- A morphism $`H^q(Y) \longrightarrow B` placed in degree {lean}`q`, precomposed with
+{name}`isoSingleFunctorHomology`, induces the given morphism on $`H^q`. -/
 @[reassoc]
 lemma homologyFunctor_map_isoSingleFunctorHomology_hom_comp {B : C}
     (φ : (homologyFunctor C q).obj Y ⟶ B) :
@@ -168,7 +176,7 @@ lemma homologyFunctor_map_isoSingleFunctorHomology_hom_comp {B : C}
   rw [Functor.map_comp, Category.assoc, this,
     homologyFunctor_map_isoSingleFunctorHomology_hom_assoc]
 
-/-- The isomorphism `isoSingleFunctorHomology` is natural. -/
+/-- The isomorphism {name}`isoSingleFunctorHomology` is natural. -/
 @[reassoc]
 lemma isoSingleFunctorHomology_hom_naturality {Y' : DerivedCategory C} [Y'.IsGE q] [Y'.IsLE q]
     (f : Y ⟶ Y') :
@@ -182,9 +190,9 @@ lemma isoSingleFunctorHomology_hom_naturality {Y' : DerivedCategory C} [Y'.IsGE 
 
 end Heart
 
-/-- Two morphisms from an object `Y` which is `≤ q` to an object placed in degree `q` agree when
-they agree on `Hᵠ`: both factor through `Y ⟶ τ_{≥q} Y`, which induces an isomorphism on `Hᵠ`, and
-`τ_{≥q} Y` is both `≥ q` and `≤ q`. -/
+/-- Two morphisms from an object {lean}`Y` which is $`\le q` to an object placed in degree {lean}`q`
+agree when they agree on $`H^q`: both factor through $`Y \longrightarrow \tau_{\ge q} Y`, which
+induces an isomorphism on $`H^q`, and $`\tau_{\ge q} Y` is both $`\ge q` and $`\le q`. -/
 lemma hom_ext_of_isLE {Y : DerivedCategory C} {q : ℤ} [Y.IsLE q] {B : C}
     {f g : Y ⟶ (singleFunctor C q).obj B}
     (h : (homologyFunctor C q).map f = (homologyFunctor C q).map g) : f = g := by
@@ -194,9 +202,9 @@ lemma hom_ext_of_isLE {Y : DerivedCategory C} {q : ℤ} [Y.IsLE q] {B : C}
       ← Functor.map_comp, t.π_descTruncGE, t.π_descTruncGE, h])
   rw [← t.π_descTruncGE f q, ← t.π_descTruncGE g q, hfg]
 
-/-- The cohomology `Hᵠ(τ_{≥q} τ_{<q+1} X)` is `Hᵠ(X)`, through the maps
-`τ_{≥q} τ_{<q+1} X ⟵ τ_{<q+1} X ⟶ X`
-(`homologyFunctor_map_truncGEπ_app_comp_homologyTruncGETruncLTIso_hom`). -/
+/-- The cohomology $`H^q(\tau_{\ge q} \tau_{<q+1} X)` is $`H^q(X)`, through the maps
+$`\tau_{\ge q} \tau_{<q+1} X \longleftarrow \tau_{<q+1} X \longrightarrow X`
+({forward}`homologyFunctor_map_truncGEπ_app_comp_homologyTruncGETruncLTIso_hom`). -/
 noncomputable def homologyTruncGETruncLTIso (X : DerivedCategory C) (q : ℤ) :
     (homologyFunctor C q).obj ((t.truncGE q).obj ((t.truncLT (q + 1)).obj X)) ≅
       (homologyFunctor C q).obj X :=
@@ -205,8 +213,9 @@ noncomputable def homologyTruncGETruncLTIso (X : DerivedCategory C) (q : ℤ) :
   (asIso ((homologyFunctor C q).map ((t.truncGEπ q).app _))).symm ≪≫
     asIso ((homologyFunctor C q).map ((t.truncLTι (q + 1)).app X))
 
-/-- The isomorphism `homologyTruncGETruncLTIso` composed with the map induced by
-`τ_{<q+1} X ⟶ τ_{≥q} τ_{<q+1} X` is the map induced by `τ_{<q+1} X ⟶ X`. -/
+/-- The isomorphism {name}`homologyTruncGETruncLTIso` composed with the map induced by
+$`\tau_{<q+1} X \longrightarrow \tau_{\ge q} \tau_{<q+1} X` is the map induced by
+$`\tau_{<q+1} X \longrightarrow X`. -/
 @[reassoc (attr := simp)]
 lemma homologyFunctor_map_truncGEπ_app_comp_homologyTruncGETruncLTIso_hom
     (X : DerivedCategory C) (q : ℤ) :
@@ -215,7 +224,7 @@ lemma homologyFunctor_map_truncGEπ_app_comp_homologyTruncGETruncLTIso_hom
       (homologyFunctor C q).map ((t.truncLTι (q + 1)).app X) := by
   simp [homologyTruncGETruncLTIso]
 
-/-- The isomorphism `homologyTruncGETruncLTIso` is natural in `X`. -/
+/-- The isomorphism {name}`homologyTruncGETruncLTIso` is natural in {lean}`X`. -/
 @[reassoc]
 lemma homologyTruncGETruncLTIso_hom_naturality {X X' : DerivedCategory C} (f : X ⟶ X') (q : ℤ) :
     (homologyFunctor C q).map ((t.truncGE q).map ((t.truncLT (q + 1)).map f)) ≫
@@ -234,15 +243,16 @@ lemma homologyTruncGETruncLTIso_hom_naturality {X X' : DerivedCategory C} (f : X
         simp
     _ = _ := by simp
 
-/-- The truncation `τ_{≥q} τ_{<q+1} X` is the cohomology `Hᵠ(X)` placed in degree `q`. On `Hᵠ` it
-induces `homologyTruncGETruncLTIso` (`homologyFunctor_map_truncGETruncLTIsoSingleFunctor_hom`). -/
+/-- The truncation $`\tau_{\ge q} \tau_{<q+1} X` is the cohomology $`H^q(X)` placed in degree
+{lean}`q`. On $`H^q` it induces {name}`homologyTruncGETruncLTIso`
+({forward}`homologyFunctor_map_truncGETruncLTIsoSingleFunctor_hom`). -/
 noncomputable def truncGETruncLTIsoSingleFunctor (X : DerivedCategory C) (q : ℤ) :
     (t.truncGE q).obj ((t.truncLT (q + 1)).obj X) ≅
       (singleFunctor C q).obj ((homologyFunctor C q).obj X) :=
   isoSingleFunctorHomology _ q ≪≫ (singleFunctor C q).mapIso (homologyTruncGETruncLTIso X q)
 
-/-- On `Hᵠ`, the isomorphism `truncGETruncLTIsoSingleFunctor` induces
-`homologyTruncGETruncLTIso`. -/
+/-- On $`H^q`, the isomorphism {name}`truncGETruncLTIsoSingleFunctor` induces
+{name}`homologyTruncGETruncLTIso`. -/
 @[reassoc (attr := simp)]
 lemma homologyFunctor_map_truncGETruncLTIsoSingleFunctor_hom (X : DerivedCategory C) (q : ℤ) :
     (homologyFunctor C q).map (truncGETruncLTIsoSingleFunctor X q).hom ≫
@@ -250,7 +260,7 @@ lemma homologyFunctor_map_truncGETruncLTIsoSingleFunctor_hom (X : DerivedCategor
       (homologyTruncGETruncLTIso X q).hom :=
   homologyFunctor_map_isoSingleFunctorHomology_hom_comp _
 
-/-- The isomorphism `truncGETruncLTIsoSingleFunctor` is natural in `X`. -/
+/-- The isomorphism {name}`truncGETruncLTIsoSingleFunctor` is natural in {lean}`X`. -/
 @[reassoc]
 lemma truncGETruncLTIsoSingleFunctor_hom_naturality {X X' : DerivedCategory C} (f : X ⟶ X')
     (q : ℤ) :

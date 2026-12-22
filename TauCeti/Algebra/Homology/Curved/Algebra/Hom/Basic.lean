@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Algebra.Defs
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict morphisms of curved differential graded algebras
@@ -16,16 +19,18 @@ Preserving curvature is a separate condition: commuting with the differential on
 difference of the curvatures to commute with the image, and does not force that difference to
 vanish. These morphisms provide the algebra maps along which curved modules can be restricted.
 
-`CurvedDGAlgHom` extends Mathlib's `GradedAlgHom`, with extensionality, identities and composition.
-At zero curvature, `DGAlgHom.curvedEquiv` identifies strict curved morphisms with the existing
-ordinary DG algebra morphisms. This equivalence preserves identities and composition.
+{forward (full := TauCeti.CurvedDGAlgHom)}`CurvedDGAlgHom` extends Mathlib's {name}`GradedAlgHom`,
+with extensionality, identities and composition. At zero curvature,
+{forward (full := TauCeti.DGAlgHom.curvedEquiv)}`DGAlgHom.curvedEquiv` identifies strict curved
+morphisms with the existing ordinary DG algebra morphisms. This equivalence preserves identities and
+composition.
 
-The interface follows `TauCeti.DGAlgHom`.
+The interface follows {name}`TauCeti.DGAlgHom`.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
-  The curvature here is the negative of his curvature, as in `IsCurvedDGAlgebra`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
+  The curvature here is the negative of his curvature, as in {name}`TauCeti.IsCurvedDGAlgebra`.
 -/
 
 public section

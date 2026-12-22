@@ -9,36 +9,44 @@ public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.CategoryTheory.Abelian.Ext
 public import TauCeti.Algebra.Homology.Embedding.MapExtend
 public import TauCeti.Algebra.Homology.LinearYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of an extended chain complex
 
-For a chain complex `X` in a `k`-linear abelian category and an object `Y`, the cochain complex
-`Hom(X, Y)` (Mathlib's `ChainComplex.linearYonedaObj`) is computed degreewise. Extending `X` along
-an embedding `e` of complex shapes (`HomologicalComplex.extend`) puts zero objects in the degrees
-outside the image of `e`, and morphisms out of a zero object form the zero module. So
-`Hom(X.extend e, Y)` is the extension of `Hom(X, Y)` along the opposite embedding
-(`ChainComplex.linearYonedaObjExtendIso`). In a degree `e.f i` the isomorphism is the identity of
-the module of morphisms `X.X i ⟶ Y`, up to the identifications of the terms of both extensions
-(`ChainComplex.linearYonedaObjExtendIso_hom_f`, `ChainComplex.linearYonedaObjExtendIso_inv_f`), and
-it is natural in `X` (`ChainComplex.linearYonedaObjExtendIso_hom_naturality`).
+For a chain complex $`X` in a $`k`-linear abelian category and an object $`Y`, the cochain complex
+$`\operatorname{Hom}(X, Y)` (Mathlib's {name}`ChainComplex.linearYonedaObj`) is computed degreewise.
+Extending $`X` along an embedding $`e` of complex shapes ({name}`HomologicalComplex.extend`) puts
+zero objects in the degrees outside the image of $`e`, and morphisms out of a zero object form the
+zero module. So $`\operatorname{Hom}(\operatorname{extend}(X, e), Y)` is the extension of
+$`\operatorname{Hom}(X, Y)` along the opposite embedding
+({forward}`ChainComplex.linearYonedaObjExtendIso`). In a degree {name}`ComplexShape.Embedding.f` of
+$`e` at $`i` the isomorphism is the identity of the module of morphisms $`X_i \to Y`, up to the
+identifications of the terms of both extensions
+({forward}`ChainComplex.linearYonedaObjExtendIso_hom_f`,
+{forward}`ChainComplex.linearYonedaObjExtendIso_inv_f`), and it is natural in $`X`
+({forward}`ChainComplex.linearYonedaObjExtendIso_hom_naturality`).
 
-In particular, for `e.f i = i'` the cohomology of `Hom(X.extend e, Y)` in degree `i'` is the
-cohomology of `Hom(X, Y)` in degree `i` (`ChainComplex.linearYonedaObjExtendHomologyIso`). For
-instance, placing a chain complex indexed by `ℕ` `n` degrees higher
-(`ComplexShape.embeddingDownNatAdd n`) places its cochain complex of morphisms into `Y` `n`
-degrees higher too, so that cohomology in degree `q + n` of the former is cohomology in degree
-`q` of the latter. This is
-how a chain-level identification of one complex with a shift of another, such as the cap product
-of a Thom isomorphism, computes cohomology with values in any `Y`.
+In particular, for {name}`ComplexShape.Embedding.f` of $`e` sending $`i` to $`i'` the cohomology of
+$`\operatorname{Hom}(\operatorname{extend}(X, e), Y)` in degree $`i'` is the cohomology of
+$`\operatorname{Hom}(X, Y)` in degree $`i`
+({forward}`ChainComplex.linearYonedaObjExtendHomologyIso`). For instance, placing a chain complex
+indexed by $`\mathbb{N}` $`n` degrees higher (along the embedding of {lean}`ComplexShape.down ℕ`
+into itself sending $`k` to $`k + n`) places its cochain complex of morphisms into $`Y` $`n`
+degrees higher too, so that cohomology in degree $`q + n` of the former is cohomology in degree
+$`q` of the latter. This is how a chain-level identification of one complex with a shift of
+another, such as the cap product of a Thom isomorphism, computes cohomology with values in any $`Y`.
 
 ## Main definitions
 
-* `ChainComplex.linearYonedaObjExtendIso`: the isomorphism
-  `Hom(X.extend e, Y) ≅ Hom(X, Y).extend e.op`.
-* `ChainComplex.linearYonedaObjExtendHomologyIso`: for `e.f i = i'`, the isomorphism
-  `H^{i'}(Hom(X.extend e, Y)) ≅ H^i(Hom(X, Y))`, natural in `X`
-  (`ChainComplex.linearYonedaObjExtendHomologyIso_hom_naturality`).
+* {forward}`ChainComplex.linearYonedaObjExtendIso`: the isomorphism
+  $`\operatorname{Hom}(\operatorname{extend}(X, e), Y) \cong \operatorname{extend}(\operatorname{Hom}(X, Y), e^{\mathrm{op}})`.
+* {forward}`ChainComplex.linearYonedaObjExtendHomologyIso`: for {name}`ComplexShape.Embedding.f` of
+  $`e` sending $`i` to $`i'`, the isomorphism
+  $`H^{i'}(\operatorname{Hom}(\operatorname{extend}(X, e), Y)) \cong H^i(\operatorname{Hom}(X, Y))`,
+  natural in $`X` ({forward}`ChainComplex.linearYonedaObjExtendHomologyIso_hom_naturality`).
 -/
 
 public section
@@ -52,10 +60,10 @@ namespace ChainComplex
 variable {C : Type*} [Category* C] [Abelian C] {k : Type*} [Ring k] [Linear k C] (Y : C)
   {α β : Type*} [AddRightCancelSemigroup α] [One α] [AddRightCancelSemigroup β] [One β]
 
-/-- **Morphisms out of an extended chain complex.** For an embedding `e` of complex shapes, the
-cochain complex of morphisms from the extension `X.extend e` into `Y` is the extension of the
-cochain complex of morphisms from `X` into `Y` along the opposite embedding: both are zero outside
-the image of `e`. -/
+/-- *Morphisms out of an extended chain complex.* For an embedding {lean}`e` of complex shapes, the
+cochain complex of morphisms from the extension {lean}`X.extend e` into {lean}`Y` is the extension
+of the cochain complex of morphisms from {lean}`X` into {lean}`Y` along the opposite embedding: both
+are zero outside the image of {lean}`e`. -/
 def linearYonedaObjExtendIso (X : ChainComplex C α)
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) :
     ChainComplex.linearYonedaObj (X.extend e) k Y ≅ (X.linearYonedaObj k Y).extend e.op :=
@@ -66,9 +74,9 @@ def linearYonedaObjExtendIso (X : ChainComplex C α)
     (HomologicalComplex.unopFunctor _ _).mapIso
       ((X.linearYonedaObj k Y).extendOpIso e.op).symm.op
 
-/-- In a degree `e.f i`, the component of `linearYonedaObjExtendIso` is the identity of the module
-of morphisms `X.X i ⟶ Y`, up to the identifications `HomologicalComplex.extendXIso` of the terms of
-both extensions. -/
+/-- In a degree {lean}`e.f i`, the component of {name}`linearYonedaObjExtendIso` is the identity of
+the module of morphisms {lean}`X.X i ⟶ Y`, up to the identifications
+{name}`HomologicalComplex.extendXIso` of the terms of both extensions. -/
 lemma linearYonedaObjExtendIso_hom_f (X : ChainComplex C α)
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) {i : α} {i' : β} (h : e.f i = i') :
     (linearYonedaObjExtendIso Y X e).hom.f i' =
@@ -118,8 +126,8 @@ lemma linearYonedaObjExtendIso_hom_f (X : ChainComplex C α)
   exact (congrArg (· ≫ _) (unop_comp.symm.trans
     ((congrArg Quiver.Hom.unop h₄).trans unop_id))).trans (Category.id_comp _)
 
-/-- In a degree `e.f i`, `linearYonedaObjExtendIso` sends a morphism `g` out of the term of
-`X.extend e` to its precomposition with `X.X i ≅ (X.extend e).X (e.f i)`. -/
+/-- In a degree {lean}`e.f i`, {name}`linearYonedaObjExtendIso` sends a morphism {lean}`g` out of
+the term of {lean}`X.extend e` to its precomposition with {lean}`X.X i ≅ (X.extend e).X (e.f i)`. -/
 lemma linearYonedaObjExtendIso_hom_f_hom_apply (X : ChainComplex C α)
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) {i : α} {i' : β} (h : e.f i = i')
     (g : (X.extend e).X i' ⟶ Y) :
@@ -136,9 +144,9 @@ lemma linearYonedaObjExtendIso_hom_f_hom_apply (X : ChainComplex C α)
   -- at `X.X i` and in `Hom(X, Y).X i`, which agree only by unfolding `ChainComplex.linearYonedaObj`
   rfl
 
-/-- In a degree `e.f i`, the inverse of `linearYonedaObjExtendIso` is the identity of the module of
-morphisms `X.X i ⟶ Y`, up to the identifications `HomologicalComplex.extendXIso` of the terms of
-both extensions. -/
+/-- In a degree {lean}`e.f i`, the inverse of {name}`linearYonedaObjExtendIso` is the identity of
+the module of morphisms {lean}`X.X i ⟶ Y`, up to the identifications
+{name}`HomologicalComplex.extendXIso` of the terms of both extensions. -/
 lemma linearYonedaObjExtendIso_inv_f (X : ChainComplex C α)
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) {i : α} {i' : β} (h : e.f i = i') :
     (linearYonedaObjExtendIso Y X e).inv.f i' =
@@ -160,9 +168,9 @@ lemma linearYonedaObjExtendIso_inv_f (X : ChainComplex C α)
     (Iso.inv_hom_id_apply (C := ModuleCat k) ((X.linearYonedaObj k Y).extendXIso e.op h)
       ((X.extendXIso e h).inv ≫ g : X.X i ⟶ Y))).trans (Iso.hom_inv_id_assoc _ g)
 
-/-- **Naturality of `linearYonedaObjExtendIso` in the chain complex.** For a chain map
-`φ : X ⟶ X'`, precomposition with the extension of `φ` corresponds to the extension of
-precomposition with `φ`. -/
+/-- *Naturality of {name}`linearYonedaObjExtendIso` in the chain complex.* For a chain map
+$`\varphi : X \longrightarrow X'`, precomposition with the extension of {lean}`φ` corresponds to the
+extension of precomposition with {lean}`φ`. -/
 @[reassoc]
 lemma linearYonedaObjExtendIso_hom_naturality {X X' : ChainComplex C α} (φ : X ⟶ X')
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) :
@@ -201,11 +209,12 @@ lemma linearYonedaObjExtendIso_hom_naturality {X X' : ChainComplex C α} (φ : X
   · exact (HomologicalComplex.isZero_extend_X (X.linearYonedaObj k Y) e.op i'
       fun i h ↦ hi ⟨i, h⟩).eq_of_tgt _ _
 
-/-- **Cohomology of morphisms out of an extended chain complex.** For an embedding `e` of complex
-shapes and `e.f i = i'`, the cohomology in degree `i'` of the complex of morphisms from
-`X.extend e` into `Y` is the cohomology in degree `i` of the complex of morphisms from `X` into
-`Y`. For `e = ComplexShape.embeddingDownNatAdd n`, which places `X` `n` degrees higher, this
-identifies the cohomology in degree `q + n` with that in degree `q`. -/
+/-- *Cohomology of morphisms out of an extended chain complex.* For an embedding {lean}`e` of
+complex shapes and {lean}`e.f i = i'`, the cohomology in degree {lean}`i'` of the complex of
+morphisms from {lean}`X.extend e` into {lean}`Y` is the cohomology in degree {lean}`i` of the
+complex of morphisms from {lean}`X` into {lean}`Y`. For {lean}`e` the embedding
+of {lean}`ComplexShape.down ℕ` into itself sending $`k` to $`k + n`, which places {lean}`X` $`n`
+degrees higher, this identifies the cohomology in degree $`q + n` with that in degree $`q`. -/
 def linearYonedaObjExtendHomologyIso (X : ChainComplex C α)
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) {i : α} {i' : β}
     (h : e.f i = i') :
@@ -214,9 +223,9 @@ def linearYonedaObjExtendHomologyIso (X : ChainComplex C α)
   (HomologicalComplex.homologyFunctor _ _ i').mapIso (linearYonedaObjExtendIso Y X e) ≪≫
     (X.linearYonedaObj k Y).extendHomologyIso e.op h
 
-/-- `linearYonedaObjExtendHomologyIso` is the map in cohomology of `linearYonedaObjExtendIso`,
-followed by Mathlib's identification `HomologicalComplex.extendHomologyIso` of the cohomology of an
-extension. -/
+/-- {name}`linearYonedaObjExtendHomologyIso` is the map in cohomology of
+{name}`linearYonedaObjExtendIso`, followed by Mathlib's identification
+{name}`HomologicalComplex.extendHomologyIso` of the cohomology of an extension. -/
 lemma linearYonedaObjExtendHomologyIso_hom (X : ChainComplex C α)
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) {i : α} {i' : β}
     (h : e.f i = i') :
@@ -224,9 +233,9 @@ lemma linearYonedaObjExtendHomologyIso_hom (X : ChainComplex C α)
       HomologicalComplex.homologyMap (linearYonedaObjExtendIso Y X e).hom i' ≫
         ((X.linearYonedaObj k Y).extendHomologyIso e.op h).hom := (rfl)
 
-/-- **Naturality of `linearYonedaObjExtendHomologyIso` in the chain complex.** For a chain map
-`φ : X ⟶ X'`, the map in cohomology of precomposition with the extension of `φ` corresponds to the
-map in cohomology of precomposition with `φ`. -/
+/-- *Naturality of {name}`linearYonedaObjExtendHomologyIso` in the chain complex.* For a chain map
+$`\varphi : X \longrightarrow X'`, the map in cohomology of precomposition with the extension of
+{lean}`φ` corresponds to the map in cohomology of precomposition with {lean}`φ`. -/
 @[reassoc]
 lemma linearYonedaObjExtendHomologyIso_hom_naturality {X X' : ChainComplex C α} (φ : X ⟶ X')
     (e : (ComplexShape.down α).Embedding (ComplexShape.down β)) {i : α} {i' : β}

@@ -7,41 +7,43 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.Continuation
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for row-finite continuation maps
 
-Let `ν` be a row-finite continuation cocycle from a one-sided row-finite twisting cocycle `mP` on
-`(P, indP)` to a one-sided row-finite twisting cocycle `mQ` on `(Q, indQ)`, over arbitrary graded
-sets of generators, with no entries strictly increasing the index. Its continuation map
-`P →₀ M → Q →₀ M` preserves the index filtrations, which need not be finite: they are exhaustive,
-and they vanish below a lower bound for the generator indices, if there is one
-(`TauCeti.RowFiniteTwistingCocycle.indexSubobject_eq_bot`).
+Let $`\nu` be a row-finite continuation cocycle from a one-sided row-finite twisting cocycle
+$`\mathit{mP}` on $`(P, \mathit{indP})` to a one-sided row-finite twisting cocycle $`\mathit{mQ}` on
+$`(Q, \mathit{indQ})`, over arbitrary graded sets of generators, with no entries strictly increasing
+the index. Its continuation map from $`P \to_0 M` to $`Q \to_0 M` preserves the index filtrations,
+which need not be finite: they are exhaustive, and they vanish below a lower bound for the generator
+indices, if there is one ({name}`TauCeti.RowFiniteTwistingCocycle.indexSubobject_eq_bot`).
 
-If moreover the DG module `ℳ` is cohomologically nonpositive, as the chains of a fibre are, the
-graded pieces of the index filtrations vanish in each degree from some index on
-(`TauCeti.RowFiniteTwistingCocycle.isZero_cokernel_indexSubobject_X`), so the comparison theorem
-for exhaustive filtrations applies: if the induced morphism of index spectral sequences is an
-isomorphism on some page, the continuation map is a quasi-isomorphism
-(`TauCeti.RowFiniteContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`).
+If moreover the DG module $`\mathcal{M}` is cohomologically nonpositive, as the chains of a fibre
+are, the graded pieces of the index filtrations vanish in each degree from some index on
+({name}`TauCeti.RowFiniteTwistingCocycle.isZero_cokernel_indexSubobject_X`), so the comparison
+theorem for exhaustive filtrations applies: if the induced morphism of index spectral sequences is
+an isomorphism on some page, the continuation map is a quasi-isomorphism
+({forward}`TauCeti.RowFiniteContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`).
 This extends
-`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap` from
-finite to arbitrary generator sets, such as the cells of an infinite CW complex. Both
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.Comparison")}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`
+from finite to arbitrary generator sets, such as the cells of an infinite CW complex. Both
 hypotheses are needed: they are those under which the index spectral sequences converge
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequencePageXIsoGraded`).
+({name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequencePageXIsoGraded`).
 
 ## Main results
 
-* `TauCeti.RowFiniteContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`:
-  for cohomologically nonpositive coefficients and generator indices bounded below, a
-  continuation map inducing an isomorphism of index spectral sequences on some page is a
-  quasi-isomorphism.
+* {forward}`TauCeti.RowFiniteContinuationCocycle.quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap`:
+  for cohomologically nonpositive coefficients and generator indices bounded below, a continuation
+  map inducing an isomorphism of index spectral sequences on some page is a quasi-isomorphism.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 3.38 and Theorem 3.39.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 5.5.1 and Comparison
+* C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 5.5.1 and Comparison
   Theorem 5.2.12.
 -/
 
@@ -65,10 +67,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} [CommRing R] [Ring A] [Algebr
   (hM : IsDGRightModule hA ℳ dM) (hmP : ∀ x y, indP x ≤ indP y → mP.m x y = 0)
   (hmQ : ∀ x y, indQ x ≤ indQ y → mQ.m x y = 0)
 
-/-- **The comparison theorem for row-finite continuation maps.** Let the coefficients be
-cohomologically nonpositive and the generator indices on both sides be greater than some `a`. If
-the morphism of index spectral sequences induced by a row-finite continuation cocycle with no
-entries strictly increasing the index is an isomorphism on every object of some page `r ≥ 2`,
+/-- *The comparison theorem for row-finite continuation maps.* Let the coefficients be
+cohomologically nonpositive and the generator indices on both sides be greater than some {lean}`a`.
+If the morphism of index spectral sequences induced by a row-finite continuation cocycle with no
+entries strictly increasing the index is an isomorphism on every object of some page $`r \ge 2`,
 then its continuation map is a quasi-isomorphism. -/
 theorem quasiIso_continuationHom_of_isIso_indexSpectralSequenceMap
     (ν : RowFiniteContinuationCocycle mP mQ) (hν : ∀ x y, indP x < indQ y → ν.ν x y = 0)

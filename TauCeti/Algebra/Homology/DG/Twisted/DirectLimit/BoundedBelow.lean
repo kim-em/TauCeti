@@ -9,78 +9,85 @@ public import TauCeti.Algebra.Homology.DG.Twisted.SpectralSequence.DirectLimit
 
 import TauCeti.Algebra.Category.ModuleCat.Colimits
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct limits of continuation systems with coefficients or indices bounded below
 
-Let `(𝒜, d)` be a differential graded algebra concentrated in cohomological degrees `≤ 0`, as the
-cubical chains on a loop space are, `(ℳ, dM)` a differential graded right module over it, and `S`
-a continuation system over a preorder `ι` (`TauCeti.ContinuationSystem`). The second page of the
-colimit of the index spectral sequences of `S` is the colimit of the classical homology of `S`
-(`TauCeti.ContinuationSystem.isColimitColimitSecondPageXCocone`, Theorem 3.49(i) of
+Let $`(\mathcal{A}, d)` be a differential graded algebra concentrated in cohomological degrees
+$`\le 0`, as the cubical chains on a loop space are, $`(\mathcal{M}, d_M)` a differential graded
+right module over it, and $`S` a continuation system over a preorder $`\iota`
+({name}`TauCeti.ContinuationSystem`). The second page of the colimit of the index spectral sequences
+of $`S` is the colimit of the classical homology of $`S`
+({name}`TauCeti.ContinuationSystem.isColimitColimitSecondPageXCocone`, Theorem 3.49(i) of
 Barraud–Damian–Humilière–Oancea). Their Theorem 3.49(ii) says that this spectral sequence converges
-to the direct limit of the cohomology of `S` when `H(ℳ)` and the classical homology are bounded on
-the same side. This file proves its vanishing case on the side where the cohomology of `ℳ` is
-bounded below in the cohomological grading of Tau Ceti, that is, bounded above in the homological
-grading of the source, its condition (B). If `H^k(ℳ) = 0` for `k < k₀` and, in each degree `q` with
-`k₀ ≤ n + q`, every class of the classical homology in coefficient degree `n + q` is killed by a
-transition map, then every class of degree `n` of the cohomology of `S` is killed by a transition
-map (`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot`),
+to the direct limit of the cohomology of $`S` when $`H(\mathcal{M})` and the classical homology are
+bounded on the same side. This file proves its vanishing case on the side where the cohomology of
+$`\mathcal{M}` is bounded below in the cohomological grading of Tau Ceti, that is, bounded above in
+the homological grading of the source, its condition (B). If $`H^k(\mathcal{M}) = 0` for $`k < k_0`
+and, in each degree $`q` with $`k_0 \le n + q`, every class of the classical homology in coefficient
+degree $`n + q` is killed by a transition map, then every class of degree $`n` of the cohomology of
+$`S` is killed by a transition map
+({forward}`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot`),
 and every colimit of it vanishes
-(`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot`). When
-`ι` is directed, the hypothesis on the classical homology says that its colimit vanishes in these
-bidegrees.
+({forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot`).
+When $`\iota` is directed, the hypothesis on the classical homology says that its colimit vanishes
+in these bidegrees.
 
-The proof works with cocycles rather than with the colimit spectral sequence. A cocycle `f` of
-degree `n` of the twisted complex `ℳ ⊗ ⟨P⟩` is a family with `f x ∈ ℳ^{n + ind x}`, and the twisted
-differential never raises the index. If the components of `f` vanish above an index `p`, its
-components at the generators of index `p` are cycles of `ℳ`, and their classes in `H^{n + p}(ℳ)`
-form a cycle of the classical complex, the leading family of `f`.
+The proof works with cocycles rather than with the colimit spectral sequence. A cocycle $`f` of
+degree $`n` of the twisted complex $`\mathcal{M} \otimes \langle P\rangle` is a family with
+$`f(x) \in \mathcal{M}^{n + \operatorname{ind}(x)}`, and the twisted differential never raises the
+index. If the components of $`f` vanish above an index $`p`, its components at the generators of
+index $`p` are cycles of $`\mathcal{M}`, and their classes in $`H^{n + p}(\mathcal{M})` form a cycle
+of the classical complex, the leading family of $`f`.
 
-* If `n + p < k₀`, the leading family is zero. Primitives of the leading components lower the top
-  index of `f` by one within the same twisted complex. Since there are finitely many generators,
-  `f` is a coboundary.
-* If `k₀ ≤ n + p`, some classical continuation map kills the class of the leading family. Since
-  continuation cocycles do not raise the index, the leading family of the image of `f` is the
-  image of the leading family of `f`. A classical primitive of it, lifted to cycles of `ℳ`,
+* If $`n + p < k_0`, the leading family is zero. Primitives of the leading components lower the top
+  index of $`f` by one within the same twisted complex. Since there are finitely many generators,
+  $`f` is a coboundary.
+* If $`k_0 \le n + p`, some classical continuation map kills the class of the leading family. Since
+  continuation cocycles do not raise the index, the leading family of the image of $`f` is the image
+  of the leading family of $`f`. A classical primitive of it, lifted to cycles of $`\mathcal{M}`,
   together with primitives of the remaining components, lowers the top index of the image by one.
 
-After at most `p - (k₀ - n) + 1` continuation maps, the top index is below `k₀ - n`, where the first
-case applies.
+After at most $`p - (k_0 - n) + 1` continuation maps, the top index is below $`k_0 - n`, where the
+first case applies.
 
-On the other side of Theorem 3.49(ii), its condition (A), the cohomology of `ℳ` is bounded above in
-the cohomological grading and the classical homology is bounded below in the index. The argument
-above then needs more, since the second case may have to be repeated indefinitely: the generators
-at later indices of `ι` can have arbitrarily small index. This file treats the vanishing
-case when the indices of the generators are bounded below uniformly, `p₀ ≤ ind x` at every `i : ι`,
-a chain-level form of the bound on the classical homology. Then no hypothesis on `H(ℳ)` is needed:
-if in each degree `q ≥ p₀` every class of the classical homology in coefficient degree `n + q` is
-killed by a transition map, then every class of degree `n` of the cohomology of `S` is killed by a
-transition map (`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_le_ind`), and
-every colimit of it vanishes
-(`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_le_ind`).
-Each step of the second case lowers the top index by one, and a cocycle whose top index is below
-`p₀` has no nonzero component, so after at most `p - p₀ + 1` continuation maps the class is zero.
+On the other side of Theorem 3.49(ii), its condition (A), the cohomology of $`\mathcal{M}` is
+bounded above in the cohomological grading and the classical homology is bounded below in the index.
+The argument above then needs more, since the second case may have to be repeated indefinitely: the
+generators at later indices of $`\iota` can have arbitrarily small index. This file treats the
+vanishing case when the indices of the generators are bounded below uniformly,
+$`p_0 \le \operatorname{ind}(x)` at every $`i : \iota`, a chain-level form of the bound on the
+classical homology. Then no hypothesis on $`H(\mathcal{M})` is needed: if in each degree
+$`q \ge p_0` every class of the classical homology in coefficient degree $`n + q` is killed by a
+transition map, then every class of degree $`n` of the cohomology of $`S` is killed by a transition
+map ({forward}`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_le_ind`), and every
+colimit of it vanishes
+({forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_le_ind`). Each step of
+the second case lowers the top index by one, and a cocycle whose top index is below $`p_0` has no
+nonzero component, so after at most $`p - p_0 + 1` continuation maps the class is zero.
 
 The identification of the abutment with the limit page of the colimit spectral sequence when the
 second page does not vanish is not treated.
 
 ## Main results
 
-* `TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot`:
+* {forward}`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot`:
   every class of the cohomology of the system is killed by a transition map, when the cohomology of
   the coefficients is bounded below.
-* `TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot`:
+* {forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot`:
   the direct limit vanishes.
-* `TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_le_ind`,
-  `TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_le_ind`: the same, when the
-  indices of the generators are bounded below instead.
+* {forward}`TauCeti.ContinuationSystem.exists_homologyFunctor_map_eq_zero_of_le_ind`,
+  {forward}`TauCeti.ContinuationSystem.isZero_of_isColimit_homologyFunctor_of_le_ind`: the same,
+  when the indices of the generators are bounded below instead.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem 3.49 and its proof.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994, §5.5
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §5.5
   (convergence of the spectral sequence of a bounded filtration).
 -/
 
@@ -109,7 +116,7 @@ variable {P : Type uP} [Fintype P] {ind : P → ℤ} {m : TwistingCocycle 𝒜 d
 omit [IsScalarTower R Aᵐᵒᵖ M] [GradedAlgebra 𝒜]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ] in
 /-- The component of a cocycle at a generator of index at least its top index is a cycle of
-`ℳ`. -/
+{lean}`ℳ`. -/
 private theorem dM_apply_eq_zero_of_le {p : ℤ} {f : P → M}
     (hDf : twistedDifferential m.m ℳ dM f = 0) (hf : ∀ x, p < ind x → f x = 0) {y : P}
     (hy : p ≤ ind y) : dM (f y) = 0 := by
@@ -117,8 +124,9 @@ private theorem dM_apply_eq_zero_of_le {p : ℤ} {f : P → M}
     (fun _ _ ↦ m.m_eq_zero_of_le) dM ((mem_twistedIndexFiltration_iff ind).2 hf) hy, hDf,
     Pi.zero_apply]
 
-/-- The **leading family** of a cocycle `f` of total degree `n` vanishing above the index `q`: the
-classes in `H^{n + q}(ℳ)` of its components at the generators of index `q`. -/
+/-- The *leading family* of a cocycle {lean}`f` of total degree {lean}`n` vanishing above the index
+{lean}`q`: the classes in $`H^{n + q}(\mathcal{M})` of its components at the generators of index
+{lean}`q`. -/
 private noncomputable def leadingFamily {n q : ℤ} {f : P → M}
     (hfn : f ∈ twistedTotalGrading ℳ ind n) (hDf : twistedDifferential m.m ℳ dM f = 0)
     (hf : ∀ x, q < ind x → f x = 0) : {x // ind x = q} → hM.cohomologyGrading (n + q) :=
@@ -135,8 +143,8 @@ private theorem coe_leadingFamily_apply {n q : ℤ} {f : P → M}
       Submodule.Quotient.mk ⟨f x, hM.mem_cycles.2 (dM_apply_eq_zero_of_le hDf hf x.property.ge)⟩ :=
   (rfl)
 
-/-- The leading family of a cocycle of top index `q + 1` is a cycle of the classical complex: the
-component at a generator `y` of index `q` of the cocycle condition says that the classical
+/-- The leading family of a cocycle of top index $`q + 1` is a cycle of the classical complex: the
+component at a generator $`y` of index {lean}`q` of the cocycle condition says that the classical
 differential of the leading family is the class of a boundary. -/
 private theorem indexCohomologyD_leadingFamily {n q : ℤ} {f : P → M}
     (hfn : f ∈ twistedTotalGrading ℳ ind n) (hDf : twistedDifferential m.m ℳ dM f = 0)
@@ -155,10 +163,10 @@ private theorem indexCohomologyD_leadingFamily {n q : ℤ} {f : P → M}
   rw [← Submodule.Quotient.mk_smul, hM.quotientMk_eq_zero_iff, hM.mem_boundaries]
   exact ⟨-f y, by rw [map_neg, hy, Submodule.coe_smul_of_tower]⟩
 
-/-- The leading family of the image of a cocycle under a continuation cocycle `ν` is the image of
-its leading family under the classical continuation map of `ν`. The image `f'` is given as any
-vector equal to the continuation map applied to `f`, so that the proofs carried by the leading
-families are arbitrary. -/
+/-- The leading family of the image of a cocycle under a continuation cocycle {lean}`ν` is the image
+of its leading family under the classical continuation map of {lean}`ν`. The image {lean}`f'` is
+given as any vector equal to the continuation map applied to {lean}`f`, so that the proofs carried
+by the leading families are arbitrary. -/
 private theorem leadingFamily_eq_indexCohomologyHom (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
     {Q : Type uP} [Fintype Q] {indQ : Q → ℤ} {mQ : TwistingCocycle 𝒜 d Q indQ}
     (ν : ContinuationCocycle m mQ) {n q : ℤ} {f : P → M} {f' : Q → M}
@@ -186,10 +194,10 @@ private theorem leadingFamily_eq_indexCohomologyHom (h𝒜 : ∀ n, 0 < n → �
       fun hx ↦ by rw [hf x hx, smul_zero]
 
 include hM in
-/-- **Primitives of the top components.** If the components of a vector `f` of total degree `n`
-vanish above the index `q + 1` and are boundaries of `ℳ` at the generators of index `q + 1`, then
-`f` agrees above the index `q` with the twisted differential of some `b` of total degree `n - 1`:
-extend homogeneous primitives of these components by zero. -/
+/-- *Primitives of the top components.* If the components of a vector {lean}`f` of total degree
+{lean}`n` vanish above the index $`q + 1` and are boundaries of {lean}`ℳ` at the generators of index
+$`q + 1`, then {lean}`f` agrees above the index {lean}`q` with the twisted differential of some $`b`
+of total degree $`n - 1`: extend homogeneous primitives of these components by zero. -/
 private theorem exists_twistedDifferential_apply_eq {n q : ℤ} {f : P → M}
     (hfn : f ∈ twistedTotalGrading ℳ ind n) (hf : ∀ x, q + 1 < ind x → f x = 0)
     (hlead : ∀ y : {y // ind y = q + 1}, f y ∈ LinearMap.range dM) :
@@ -210,11 +218,12 @@ private theorem exists_twistedDifferential_apply_eq {n q : ℤ} {f : P → M}
   · rw [indexExtend_apply_of_eq (R := R) _ hy'.symm, hβ]
   · rw [hb0 y hy'.ne', hf y hy', map_zero]
 
-/-- **Lifting a classical primitive.** Let `f` be a cocycle of total degree `n` whose components
-vanish above the index `q + 1`, and whose leading family is the classical differential of a family
-`e` indexed by the generators of index `q + 2`. Extending homogeneous cycles of `ℳ` representing
-`e` by zero gives `g` of total degree `n - 1` whose twisted differential vanishes above the index
-`q + 1` and has, at each generator of index `q + 1`, the same class as the component of `f`. -/
+/-- *Lifting a classical primitive.* Let {lean}`f` be a cocycle of total degree {lean}`n` whose
+components vanish above the index $`q + 1`, and whose leading family is the classical differential
+of a family {lean}`e` indexed by the generators of index $`q + 2`. Extending homogeneous cycles of
+{lean}`ℳ` representing {lean}`e` by zero gives $`g` of total degree $`n - 1` whose twisted
+differential vanishes above the index $`q + 1` and has, at each generator of index $`q + 1`, the
+same class as the component of {lean}`f`. -/
 private theorem exists_sub_twistedDifferential_apply_mem_range {n q : ℤ} {f : P → M}
     (hfn : f ∈ twistedTotalGrading ℳ ind n) (hDf : twistedDifferential m.m ℳ dM f = 0)
     (hf : ∀ x, q + 1 < ind x → f x = 0)
@@ -257,9 +266,9 @@ private theorem exists_sub_twistedDifferential_apply_mem_range {n q : ℤ} {f : 
   convert hM.mem_boundaries.1 hy using 1
   simp [hgz, Finset.smul_sum]
 
-/-- A cocycle `x` and the cocycle with vector `x - D v`, for `v` of total degree `n - 1`, have the
-same class; this records the second cocycle with the vanishing of its components above an index
-`q`. -/
+/-- A cocycle {lean}`x` and the cocycle with vector $`x - D(v)`, for {lean}`v` of total degree
+$`n - 1`, have the same class; this records the second cocycle with the vanishing of its components
+above an index {lean}`q`. -/
 private theorem exists_homologyπ_eq_of_twistedDifferential {n q : ℤ}
     (x : (m.twistedCochainComplex dM hM).X n)
     (hx : (m.twistedCochainComplex dM hM).d n (n + 1) x = 0) {v : P → M}
@@ -295,12 +304,13 @@ private theorem exists_homologyπ_eq_of_twistedDifferential {n q : ℤ}
     twistedCochainComplexXEquiv_d_of_add_one_eq _ _ _ (show n - 1 + 1 = n by lia)]
   simp [E]
 
-/-- **Lowering the top index of a cocycle.** Let `x` be a cocycle of the twisted complex in degree
-`n` whose components vanish above the index `q + 1`. If its leading family is a boundary of the
-classical complex, then `x` is cohomologous to a cocycle whose components vanish above `q`: lift
-the classical primitive to cycles of `ℳ` at the generators of index `q + 2`, subtract the twisted
-differential of the lift, and then the differential of primitives of the remaining components at
-the generators of index `q + 1`, which are boundaries of `ℳ`. -/
+/-- *Lowering the top index of a cocycle.* Let {lean}`x` be a cocycle of the twisted complex in
+degree {lean}`n` whose components vanish above the index $`q + 1`. If its leading family is a
+boundary of the classical complex, then {lean}`x` is cohomologous to a cocycle whose components
+vanish above {lean}`q`: lift the classical primitive to cycles of {lean}`ℳ` at the generators of
+index $`q + 2`, subtract the twisted differential of the lift, and then the differential of
+primitives of the remaining components at the generators of index $`q + 1`, which are boundaries of
+{lean}`ℳ`. -/
 private theorem exists_homologyπ_eq_of_indexCohomologyD_eq {n q : ℤ}
     (x : (m.twistedCochainComplex dM hM).X n)
     (hx : (m.twistedCochainComplex dM hM).d n (n + 1) x = 0)
@@ -329,8 +339,9 @@ private theorem exists_homologyπ_eq_of_indexCohomologyD_eq {n q : ℤ}
   refine m.exists_homologyπ_eq_of_twistedDifferential hM x hx (add_mem hgn hbn) fun y hy ↦ ?_
   rw [map_add, Pi.add_apply, hb y hy, Pi.sub_apply, add_sub_cancel]
 
-/-- **A cocycle with no components is a coboundary.** If the components of a cocycle `x` vanish
-above an index `p` below the index of every generator, then `x` is zero, so its class vanishes. -/
+/-- *A cocycle with no components is a coboundary.* If the components of a cocycle {lean}`x` vanish
+above an index {lean}`p` below the index of every generator, then {lean}`x` is zero, so its class
+vanishes. -/
 private theorem homologyπ_eq_zero_of_forall_lt_ind {n p : ℤ} (hp : ∀ y, p < ind y)
     (x : (m.twistedCochainComplex dM hM).X n)
     (hx : (m.twistedCochainComplex dM hM).d n (n + 1) x = 0)
@@ -345,10 +356,11 @@ private theorem homologyπ_eq_zero_of_forall_lt_ind {n p : ℤ} (hp : ∀ y, p <
     (m.twistedCochainComplex dM hM).moduleCat_iCycles_injective n (by simp)
   rw [h0, map_zero]
 
-/-- **A cocycle whose components lie in degrees without cohomology is a coboundary.** If the
-cohomology of `ℳ` vanishes in every degree below `k₀`, and the components of a cocycle `x` of
-degree `n` vanish above an index `p` with `n + p < k₀`, then `x` is a coboundary: lower its top
-index one step at a time, the leading family being zero, until it vanishes. -/
+/-- *A cocycle whose components lie in degrees without cohomology is a coboundary.* If the
+cohomology of {lean}`ℳ` vanishes in every degree below {lean}`k₀`, and the components of a cocycle
+{lean}`x` of degree {lean}`n` vanish above an index {lean}`p` with $`n + p < k_0`, then {lean}`x` is
+a coboundary: lower its top index one step at a time, the leading family being zero, until it
+vanishes. -/
 private theorem homologyπ_eq_zero_of_lt {k₀ : ℤ} (hk₀ : ∀ k < k₀, hM.cohomologyGrading k = ⊥)
     {n p : ℤ} (hp : n + p < k₀) (x : (m.twistedCochainComplex dM hM).X n)
     (hx : (m.twistedCochainComplex dM hM).d n (n + 1) x = 0)
@@ -383,8 +395,8 @@ variable {ι : Type w} [Preorder ι] (S : ContinuationSystem.{w, uR, uA, uP} �
   (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
 
 include h𝒜 in
-/-- If some classical continuation map out of `i` kills the class of a classical cycle `c`, then
-the image of `c` under one of them is a classical boundary. -/
+/-- If some classical continuation map out of {lean}`i` kills the class of a classical cycle
+{lean}`c`, then the image of {lean}`c` under one of them is a classical boundary. -/
 private theorem exists_indexCohomologyD_eq_indexCohomologyHom {k p : ℤ} (i : ι)
     (c : {x // S.ind i x = p + 1} → hM.cohomologyGrading k)
     (hc : (S.m i).indexCohomologyD hM k p c = 0)
@@ -431,12 +443,12 @@ private theorem exists_indexCohomologyD_eq_indexCohomologyHom {k p : ℤ} (i : �
   exact he'
 
 include h𝒜 in
-/-- **Lowering the top index after a continuation.** Let `x` be a cocycle of degree `n` at `i`
-whose components vanish above the index `p + 1`. If every class of the classical homology at the
-index `p + 1`, in coefficient degree `n + (p + 1)`, is killed by some transition map, then some
-transition map sends the class of `x` to the class of a cocycle whose components vanish above `p`:
-the classical continuation map kills the leading family of `x`, which is the leading family of the
-image of `x` since continuation cocycles do not raise the index. -/
+/-- *Lowering the top index after a continuation.* Let {lean}`x` be a cocycle of degree {lean}`n` at
+{lean}`i` whose components vanish above the index $`p + 1`. If every class of the classical homology
+at the index $`p + 1`, in coefficient degree $`n + (p + 1)`, is killed by some transition map, then
+some transition map sends the class of {lean}`x` to the class of a cocycle whose components vanish
+above {lean}`p`: the classical continuation map kills the leading family of {lean}`x`, which is the
+leading family of the image of {lean}`x` since continuation cocycles do not raise the index. -/
 private theorem exists_homologyFunctor_map_homologyπ_eq_of_forall_lt {n p : ℤ}
     (hcl : ∀ i (c : (S.indexClassicalHomologyFunctor hM h𝒜 (n + (p + 1)) (p + 1)).obj i),
       ∃ j, ∃ g : i ⟶ j,
@@ -482,12 +494,12 @@ private theorem exists_homologyFunctor_map_homologyπ_eq_of_forall_lt {n p : ℤ
     hΦxx'
 
 include h𝒜 in
-/-- The induction behind `exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot` and
-`exists_homologyFunctor_map_eq_zero_of_le_ind`, on the top index `p` of a cocycle. Suppose that
-the class of every cocycle with no components above the threshold `b` is zero, and that at each
-index above `b` the classical continuation maps kill every class of the classical homology. Then
-at each index from `b + 1` on, a continuation map kills the leading family, which lowers the top
-index after a continuation, until it reaches `b`. -/
+/-- The induction behind {forward}`exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot`
+and {forward}`exists_homologyFunctor_map_eq_zero_of_le_ind`, on the top index $`p` of a cocycle.
+Suppose that the class of every cocycle with no components above the threshold {lean}`b` is zero,
+and that at each index above {lean}`b` the classical continuation maps kill every class of the
+classical homology. Then at each index from $`b + 1` on, a continuation map kills the leading
+family, which lowers the top index after a continuation, until it reaches {lean}`b`. -/
 private theorem exists_homologyFunctor_map_eq_zero_of_forall_lt {b n : ℤ}
     (hb : ∀ i (x : ((S.m i).twistedCochainComplex dM hM).X n)
       (hx : ((S.m i).twistedCochainComplex dM hM).d n (n + 1) x = 0),
@@ -519,14 +531,14 @@ private theorem exists_homologyFunctor_map_eq_zero_of_forall_lt {b n : ℤ}
     exact (congrArg ((S.homologyFunctor hM n).map g') hxx').trans hg'
 
 include h𝒜 in
-/-- **Every class of a continuation system is killed by a transition map when every class of its
-classical homology is and the cohomology of `ℳ` is bounded below** (the vanishing case of Theorem
-3.49(ii) of Barraud–Damian–Humilière–Oancea under condition (B)). Suppose that the cohomology of
-`ℳ` vanishes in every degree below `k₀`, and that in each degree `q` with `k₀ ≤ n + q`, every class
-of the classical homology in coefficient degree `n + q` is killed by some transition map. Then
-every cohomology class of degree `n` of the system is killed by some transition map. For directed
-`ι`, the hypothesis on the classical homology says that the second page vanishes in total degree
-`n`. -/
+/-- *Every class of a continuation system is killed by a transition map when every class of its
+classical homology is and the cohomology of {lean}`ℳ` is bounded below* (the vanishing case of
+Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea under condition (B)). Suppose that the
+cohomology of {lean}`ℳ` vanishes in every degree below {lean}`k₀`, and that in each degree $`q` with
+$`k_0 \le n + q`, every class of the classical homology in coefficient degree $`n + q` is killed by
+some transition map. Then every cohomology class of degree {lean}`n` of the system is killed by some
+transition map. For directed {lean}`ι`, the hypothesis on the classical homology says that the
+second page vanishes in total degree {lean}`n`. -/
 theorem exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot {k₀ n : ℤ}
     (hk₀ : ∀ k < k₀, hM.cohomologyGrading k = ⊥)
     (hcl : ∀ q, k₀ ≤ n + q → ∀ i (c : (S.indexClassicalHomologyFunctor hM h𝒜 (n + q) q).obj i),
@@ -538,13 +550,14 @@ theorem exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot {k₀ n :
     (fun q hq ↦ hcl q (by lia)) i α
 
 include h𝒜 in
-/-- **The direct limit of a continuation system vanishes when every class of its classical
-homology is killed by a transition map and the cohomology of `ℳ` is bounded below** (the vanishing
-case of Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea under condition (B)). If the cohomology
-of `ℳ` vanishes in every degree below `k₀`, and in each degree `q` with `k₀ ≤ n + q` every class of
-the classical homology in coefficient degree `n + q` is killed by some transition map, then every
-colimit of the cohomology of degree `n` of the system is zero. For directed `ι`, the hypothesis on
-the classical homology says that the second page vanishes in total degree `n`. -/
+/-- *The direct limit of a continuation system vanishes when every class of its classical homology
+is killed by a transition map and the cohomology of {lean}`ℳ` is bounded below* (the vanishing case
+of Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea under condition (B)). If the cohomology of
+{lean}`ℳ` vanishes in every degree below {lean}`k₀`, and in each degree $`q` with $`k_0 \le n + q`
+every class of the classical homology in coefficient degree $`n + q` is killed by some transition
+map, then every colimit of the cohomology of degree {lean}`n` of the system is zero. For directed
+{lean}`ι`, the hypothesis on the classical homology says that the second page vanishes in total
+degree {lean}`n`. -/
 theorem isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot {k₀ n : ℤ}
     (hk₀ : ∀ k < k₀, hM.cohomologyGrading k = ⊥)
     (hcl : ∀ q, k₀ ≤ n + q → ∀ i (c : (S.indexClassicalHomologyFunctor hM h𝒜 (n + q) q).obj i),
@@ -554,14 +567,15 @@ theorem isZero_of_isColimit_homologyFunctor_of_cohomologyGrading_eq_bot {k₀ n 
     (S.exists_homologyFunctor_map_eq_zero_of_cohomologyGrading_eq_bot hM h𝒜 hk₀ hcl) hc
 
 include h𝒜 in
-/-- **Every class of a continuation system is killed by a transition map when every class of its
-classical homology is and the indices of the generators are bounded below** (the vanishing case of
+/-- *Every class of a continuation system is killed by a transition map when every class of its
+classical homology is and the indices of the generators are bounded below* (the vanishing case of
 Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea under a chain-level form of their condition
-(A)). Suppose that every generator of the system has index at least `p₀`, and that in each degree
-`q ≥ p₀`, every class of the classical homology in coefficient degree `n + q` is killed by some
-transition map. Then every cohomology class of degree `n` of the system is killed by some
-transition map. No hypothesis on the cohomology of `ℳ` is needed. For directed `ι`, the hypothesis
-on the classical homology says that the second page vanishes in total degree `n`. -/
+(A)). Suppose that every generator of the system has index at least {lean}`p₀`, and that in each
+degree $`q \ge p_0`, every class of the classical homology in coefficient degree $`n + q` is killed
+by some transition map. Then every cohomology class of degree {lean}`n` of the system is killed by
+some transition map. No hypothesis on the cohomology of {lean}`ℳ` is needed. For directed {lean}`ι`,
+the hypothesis on the classical homology says that the second page vanishes in total degree
+{lean}`n`. -/
 theorem exists_homologyFunctor_map_eq_zero_of_le_ind {p₀ n : ℤ} (hind : ∀ i x, p₀ ≤ S.ind i x)
     (hcl : ∀ q, p₀ ≤ q → ∀ i (c : (S.indexClassicalHomologyFunctor hM h𝒜 (n + q) q).obj i),
       ∃ j, ∃ g : i ⟶ j, (S.indexClassicalHomologyFunctor hM h𝒜 (n + q) q).map g c = 0)
@@ -573,14 +587,14 @@ theorem exists_homologyFunctor_map_eq_zero_of_le_ind {p₀ n : ℤ} (hind : ∀ 
     (fun q hq ↦ hcl q (by lia)) i α
 
 include h𝒜 in
-/-- **The direct limit of a continuation system vanishes when every class of its classical
-homology is killed by a transition map and the indices of the generators are bounded below** (the
-vanishing case of Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea under a chain-level form of
-their condition (A)). If every generator of the system has index at least `p₀`, and in each degree
-`q ≥ p₀` every class of the classical homology in coefficient degree `n + q` is killed by some
-transition map, then every colimit of the cohomology of degree `n` of the system is zero, whatever
-the cohomology of `ℳ`. For directed `ι`, the hypothesis on the classical homology says that the
-second page vanishes in total degree `n`. -/
+/-- *The direct limit of a continuation system vanishes when every class of its classical homology
+is killed by a transition map and the indices of the generators are bounded below* (the vanishing
+case of Theorem 3.49(ii) of Barraud–Damian–Humilière–Oancea under a chain-level form of their
+condition (A)). If every generator of the system has index at least {lean}`p₀`, and in each degree
+$`q \ge p_0` every class of the classical homology in coefficient degree $`n + q` is killed by some
+transition map, then every colimit of the cohomology of degree {lean}`n` of the system is zero,
+whatever the cohomology of {lean}`ℳ`. For directed {lean}`ι`, the hypothesis on the classical
+homology says that the second page vanishes in total degree {lean}`n`. -/
 theorem isZero_of_isColimit_homologyFunctor_of_le_ind {p₀ n : ℤ} (hind : ∀ i x, p₀ ≤ S.ind i x)
     (hcl : ∀ q, p₀ ≤ q → ∀ i (c : (S.indexClassicalHomologyFunctor hM h𝒜 (n + q) q).obj i),
       ∃ j, ∃ g : i ⟶ j, (S.indexClassicalHomologyFunctor hM h𝒜 (n + q) q).map g c = 0)

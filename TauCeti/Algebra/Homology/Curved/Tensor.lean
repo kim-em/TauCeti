@@ -9,52 +9,59 @@ public import TauCeti.Algebra.Homology.Curved.Duplex
 public import TauCeti.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of curved duplexes
 
-Let `C` be an `R`-linear monoidal category with binary biproducts, in which the tensor product
-is additive and `R`-linear in each variable. For curved duplexes `X` of curvature `v` and `Y` of
-curvature `w`, the tensor product `X ⊗ Y` has components
+Let $`C` be an $`R`-linear monoidal category with binary biproducts, in which the tensor product
+is additive and $`R`-linear in each variable. For curved duplexes $`X` of curvature $`v` and $`Y` of
+curvature $`w`, the tensor product $`X \otimes Y` has components
 
-`(X ⊗ Y)₀ = X₀ ⊗ Y₀ ⊞ X₁ ⊗ Y₁`,    `(X ⊗ Y)₁ = X₁ ⊗ Y₀ ⊞ X₀ ⊗ Y₁`,
+$`(X \otimes Y)_0 = X_0 \otimes Y_0 \boxplus X_1 \otimes Y_1`,
+$`(X \otimes Y)_1 = X_1 \otimes Y_0 \boxplus X_0 \otimes Y_1`,
 
-and differential `d_X ⊗ 1 + ε ⊗ d_Y`, where `ε` is the parity sign `(-1)^|x|` of the Koszul
-rule. The cross terms of its square cancel by the interchange law, and the diagonal terms are
-`v • 𝟙` and `w • 𝟙`; thus `X ⊗ Y` is a curved duplex of curvature `v + w`. The curvatures add,
-so this is not an operation on duplexes of one fixed curvature.
+and differential $`d_X \otimes 1 + \varepsilon \otimes d_Y`, where $`\varepsilon` is the parity sign
+$`(-1)^{|x|}` of the Koszul rule. The cross terms of its square cancel by the interchange law, and
+the diagonal terms are $`v \cdot 𝟙` and $`w \cdot 𝟙`; thus $`X \otimes Y` is a curved duplex of
+curvature $`v + w`. The curvatures add, so this is not an operation on duplexes of one fixed
+curvature.
 
 Even closed maps tensor componentwise, giving a bifunctor
-`CurvedDuplex C v ⥤ CurvedDuplex C w ⥤ CurvedDuplex C (v + w)` that is `R`-linear in each
-variable. Tensoring with any closed map preserves null-homotopic maps on either side: if
-`f = d h + h d`, then `f ⊗ g = d (h ⊗ g) + (h ⊗ g) d`, and dually with the Koszul sign for an
-odd map in the second variable. This is what lets the tensor product descend to homotopy
-categories, and in particular to homotopy categories of matrix factorizations.
+$`\operatorname{CurvedDuplex}(C, v) \to \operatorname{CurvedDuplex}(C, w) \to \operatorname{CurvedDuplex}(C, v + w)`
+that is $`R`-linear in each variable. Tensoring with any closed map preserves null-homotopic maps on
+either side: if $`f = d h + h d`, then $`f \otimes g = d (h \otimes g) + (h \otimes g) d`, and
+dually with the Koszul sign for an odd map in the second variable. This is what lets the tensor
+product descend to homotopy categories, and in particular to homotopy categories of matrix
+factorizations.
 
 ## Main definitions
 
-* `TauCeti.CurvedDuplex.tensorObj`: the tensor product of curved duplexes, of summed curvature.
-* `TauCeti.CurvedDuplex.tensorHom`: the tensor product of closed even maps.
-* `TauCeti.CurvedDuplex.tensor`: the tensor-product bifunctor.
+* {forward}`TauCeti.CurvedDuplex.tensorObj`: the tensor product of curved duplexes, of summed
+  curvature.
+* {forward}`TauCeti.CurvedDuplex.tensorHom`: the tensor product of closed even maps.
+* {forward}`TauCeti.CurvedDuplex.tensor`: the tensor-product bifunctor.
 
 ## Main results
 
-* `TauCeti.CurvedDuplex.tensorHom_nullHomotopicMap_left` and
-  `TauCeti.CurvedDuplex.tensorHom_nullHomotopicMap_right`: explicit homotopies for the tensor
-  product of a null-homotopic map with a closed map.
-* `TauCeti.CurvedDuplex.tensorHom_mem_nullHomotopic_left` and
-  `TauCeti.CurvedDuplex.tensorHom_mem_nullHomotopic_right`: hence the tensor product with a
+* {forward}`TauCeti.CurvedDuplex.tensorHom_nullHomotopicMap_left` and
+  {forward}`TauCeti.CurvedDuplex.tensorHom_nullHomotopicMap_right`: explicit homotopies for the
+  tensor product of a null-homotopic map with a closed map.
+* {forward}`TauCeti.CurvedDuplex.tensorHom_mem_nullHomotopic_left` and
+  {forward}`TauCeti.CurvedDuplex.tensorHom_mem_nullHomotopic_right`: hence the tensor product with a
   null-homotopic map, on either side, is null-homotopic.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), 35–64, Section 5.
-* H. Knörrer, *Cohen–Macaulay modules on hypersurface singularities I*, Invent. Math. **88**
-  (1987), 153–164, Section 2 (the tensor product of matrix factorizations of `f` and `g` is a
-  matrix factorization of `f + g`).
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Section 3.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), 35–64, Section 5.
+* H. Knörrer, _Cohen–Macaulay modules on hypersurface singularities I_, Invent. Math. *88*
+  (1987), 153–164, Section 2 (the tensor product of matrix factorizations of $`f` and $`g` is a
+  matrix factorization of $`f + g`).
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Section 3.
 -/
 
 public section
@@ -70,16 +77,18 @@ namespace CurvedDuplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] {R : Type w'} [Semiring R] [Linear R C]
   [MonoidalCategory C] [HasBinaryBiproducts C] {v w : R}
 
-/-- The even-to-odd differential of the tensor product, from `X₀ ⊗ Y₀ ⊞ X₁ ⊗ Y₁` to
-`X₁ ⊗ Y₀ ⊞ X₀ ⊗ Y₁`: on `X₀ ⊗ Y₀` it is `d₀ ⊗ 1 + 1 ⊗ d₀`, and on `X₁ ⊗ Y₁` it is
-`d₁ ⊗ 1 - 1 ⊗ d₁`. -/
+/-- The even-to-odd differential of the tensor product, from
+$`X_0 \otimes Y_0 \boxplus X_1 \otimes Y_1` to $`X_1 \otimes Y_0 \boxplus X_0 \otimes Y_1`: on
+$`X_0 \otimes Y_0` it is $`d_0 \otimes 1 + 1 \otimes d_0`, and on $`X_1 \otimes Y_1` it is
+$`d_1 \otimes 1 - 1 \otimes d_1`. -/
 noncomputable def tensorD₀ (X : CurvedDuplex C v) (Y : CurvedDuplex C w) :
     X.X₀ ⊗ Y.X₀ ⊞ X.X₁ ⊗ Y.X₁ ⟶ X.X₁ ⊗ Y.X₀ ⊞ X.X₀ ⊗ Y.X₁ :=
   Biprod.ofComponents (X.d₀ ▷ Y.X₀) (X.X₀ ◁ Y.d₀) (-(X.X₁ ◁ Y.d₁)) (X.d₁ ▷ Y.X₁)
 
-/-- The odd-to-even differential of the tensor product, from `X₁ ⊗ Y₀ ⊞ X₀ ⊗ Y₁` to
-`X₀ ⊗ Y₀ ⊞ X₁ ⊗ Y₁`: on `X₁ ⊗ Y₀` it is `d₁ ⊗ 1 - 1 ⊗ d₀`, and on `X₀ ⊗ Y₁` it is
-`d₀ ⊗ 1 + 1 ⊗ d₁`. -/
+/-- The odd-to-even differential of the tensor product, from
+$`X_1 \otimes Y_0 \boxplus X_0 \otimes Y_1` to $`X_0 \otimes Y_0 \boxplus X_1 \otimes Y_1`: on
+$`X_1 \otimes Y_0` it is $`d_1 \otimes 1 - 1 \otimes d_0`, and on $`X_0 \otimes Y_1` it is
+$`d_0 \otimes 1 + 1 \otimes d_1`. -/
 noncomputable def tensorD₁ (X : CurvedDuplex C v) (Y : CurvedDuplex C w) :
     X.X₁ ⊗ Y.X₀ ⊞ X.X₀ ⊗ Y.X₁ ⟶ X.X₀ ⊗ Y.X₀ ⊞ X.X₁ ⊗ Y.X₁ :=
   Biprod.ofComponents (X.d₁ ▷ Y.X₀) (-(X.X₁ ◁ Y.d₀)) (X.X₀ ◁ Y.d₁) (X.d₀ ▷ Y.X₁)
@@ -106,9 +115,10 @@ theorem biprod_inr_comp_tensorD₁ (X : CurvedDuplex C v) (Y : CurvedDuplex C w)
 
 variable [MonoidalPreadditive C] [MonoidalLinear R C]
 
-/-- The **tensor product** of a curved duplex `X` of curvature `v` and a curved duplex `Y` of
-curvature `w`: the curved duplex of curvature `v + w` with components `X₀ ⊗ Y₀ ⊞ X₁ ⊗ Y₁` and
-`X₁ ⊗ Y₀ ⊞ X₀ ⊗ Y₁` and the Koszul-signed differential `d_X ⊗ 1 + ε ⊗ d_Y`. -/
+/-- The *tensor product* of a curved duplex {lean}`X` of curvature {lean}`v` and a curved duplex
+{lean}`Y` of curvature {lean}`w`: the curved duplex of curvature $`v + w` with components
+$`X_0 \otimes Y_0 \boxplus X_1 \otimes Y_1` and $`X_1 \otimes Y_0 \boxplus X_0 \otimes Y_1` and the
+Koszul-signed differential $`d_X \otimes 1 + \varepsilon \otimes d_Y`. -/
 -- The object is exposed because its biproduct components occur in the types of the morphism
 -- formulas and homotopies below.
 @[expose, implicit_reducible] noncomputable def tensorObj (X : CurvedDuplex C v)
@@ -138,7 +148,7 @@ curvature `w`: the curved duplex of curvature `v + w` with components `X₀ ⊗ 
 
 variable {X X' X'' : CurvedDuplex C v} {Y Y' Y'' : CurvedDuplex C w}
 
-/-- The **tensor product of closed even maps** of curved duplexes, acting componentwise on the
+/-- The *tensor product of closed even maps* of curved duplexes, acting componentwise on the
 four summands. -/
 noncomputable def tensorHom (f : X ⟶ X') (g : Y ⟶ Y') : tensorObj X Y ⟶ tensorObj X' Y' where
   f₀ := biprod.map (f.f₀ ⊗ₘ g.f₀) (f.f₁ ⊗ₘ g.f₁)
@@ -196,7 +206,8 @@ theorem tensorHom_comp_tensorHom (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y')
   ext <;> apply biprod.hom_ext' <;> apply biprod.hom_ext <;> simp
 
 /-- The tensor product of a null-homotopic map with a closed map is null-homotopic: if
-`f = d h + h d` for the odd map `h = (h₀, h₁)`, then `f ⊗ g` is the boundary of `h ⊗ g`. -/
+$`f = d h + h d` for the odd map $`h = (h_0, h_1)`, then $`f \otimes g` is the boundary of
+$`h \otimes g`. -/
 theorem tensorHom_nullHomotopicMap_left (h₀ : X.X₀ ⟶ X'.X₁) (h₁ : X.X₁ ⟶ X'.X₀) (g : Y ⟶ Y') :
     tensorHom (nullHomotopicMap h₀ h₁) g =
       nullHomotopicMap (biprod.map (h₀ ⊗ₘ g.f₀) (h₁ ⊗ₘ g.f₁))
@@ -206,8 +217,8 @@ theorem tensorHom_nullHomotopicMap_left (h₀ : X.X₀ ⟶ X'.X₁) (h₁ : X.X�
       g.comm₀, g.comm₁]
 
 /-- The tensor product of a closed map with a null-homotopic map is null-homotopic: if
-`g = d k + k d` for the odd map `k = (k₀, k₁)`, then `f ⊗ g` is the boundary of the odd map
-`f ⊗ k`, which carries the Koszul sign `(-1)^|x|` on `x ⊗ y`. -/
+$`g = d k + k d` for the odd map $`k = (k_0, k_1)`, then $`f \otimes g` is the boundary of the odd
+map $`f \otimes k`, which carries the Koszul sign $`(-1)^{|x|}` on $`x \otimes y`. -/
 theorem tensorHom_nullHomotopicMap_right (f : X ⟶ X') (k₀ : Y.X₀ ⟶ Y'.X₁)
     (k₁ : Y.X₁ ⟶ Y'.X₀) :
     tensorHom f (nullHomotopicMap k₀ k₁) =
@@ -233,8 +244,8 @@ theorem tensorHom_mem_nullHomotopic_right (f : X ⟶ X') {g : Y ⟶ Y'}
   exact nullHomotopicMap_mem_nullHomotopic _ _
 
 variable (C v w) in
-/-- The **tensor-product bifunctor** from curved duplexes of curvatures `v` and `w` to curved
-duplexes of curvature `v + w`. -/
+/-- The *tensor-product bifunctor* from curved duplexes of curvatures {lean}`v` and {lean}`w` to
+curved duplexes of curvature $`v + w`. -/
 -- Exposed so that its objects and maps unfold to `tensorObj` and `tensorHom`.
 @[expose, simps]
 noncomputable def tensor : CurvedDuplex C v ⥤ CurvedDuplex C w ⥤ CurvedDuplex C (v + w) where

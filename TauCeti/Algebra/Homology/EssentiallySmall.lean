@@ -9,19 +9,25 @@ public import Mathlib.Algebra.Homology.GrothendieckAbelian
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.Quotient.LocallySmall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential smallness of categories of complexes and of homotopy categories
 
-If `C` is essentially small relative to a universe `w` and the index type of a complex shape is
-`w`-small, then the category `HomologicalComplex C c` is essentially small relative to `w`. Every
-complex is isomorphic to one whose terms are chosen among the objects of a small model of `C`:
-transport each term along the unit of the equivalence `C ≌ SmallModel C`, and conjugate the
-differentials accordingly. Complexes with such terms are indexed by a family of terms and a
-compatible family of differentials, and that indexing type is small. The homotopy category has the
-same objects and quotient morphism types, so it inherits both smallness properties. The same
-transport applies to the three terms of a short complex, and short complexes over a locally small
-category are locally small, since a morphism of short complexes is determined by its components.
+If $`C` is essentially small relative to a universe $`w` and the index type of a complex shape is
+$`w`-small, then the category {name (full := HomologicalComplex)}`HomologicalComplex` of $`C` and
+$`c` is essentially small relative to $`w`. Every complex is isomorphic to one whose terms are
+chosen among the objects of a small model of $`C`: transport each term along the unit of the
+equivalence {name (full := CategoryTheory.equivSmallModel)}`equivSmallModel` between $`C` and
+{name (full := CategoryTheory.SmallModel)}`SmallModel` $`C`, and conjugate the differentials
+accordingly. Complexes with such
+terms are indexed by a family of terms and a compatible family of differentials, and that indexing
+type is small. The homotopy category has the same objects and quotient morphism types, so it
+inherits both smallness properties. The same transport applies to the three terms of a short
+complex, and short complexes over a locally small category are locally small, since a morphism of
+short complexes is determined by its components.
 
 This is what makes categories built from complexes over an essentially small category, such as the
 homotopy category of bounded complexes or the category of conflations of an exact category,
@@ -29,13 +35,13 @@ eligible for categorical Grothendieck groups.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.locallySmall` and `CategoryTheory.ShortComplex.essentiallySmall`:
-  short complexes over a locally small, resp. essentially small, category form a locally small,
-  resp. essentially small, category.
-* `HomologicalComplex.essentiallySmall`: complexes over an essentially small category, indexed by
-  a small type, form an essentially small category.
-* `HomotopyCategory.locallySmall` and `HomotopyCategory.essentiallySmall`: the same holds for the
-  homotopy category.
+* {forward}`CategoryTheory.ShortComplex.locallySmall` and
+  {forward}`CategoryTheory.ShortComplex.essentiallySmall`: short complexes over a locally small,
+  resp. essentially small, category form a locally small, resp. essentially small, category.
+* {forward}`HomologicalComplex.essentiallySmall`: complexes over an essentially small category,
+  indexed by a small type, form an essentially small category.
+* {forward}`HomotopyCategory.locallySmall` and {forward}`HomotopyCategory.essentiallySmall`: the
+  same holds for the homotopy category.
 -/
 
 public section
@@ -48,7 +54,7 @@ namespace CategoryTheory.ShortComplex
 
 variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
 
-/-- Short complexes over a `w`-locally small category form a `w`-locally small category: a
+/-- Short complexes over a $`w`-locally small category form a $`w`-locally small category: a
 morphism of short complexes is determined by its three components. -/
 instance locallySmall [LocallySmall.{w} C] : LocallySmall.{w} (ShortComplex C) where
   hom_small S T := small_of_injective (f := fun φ : S ⟶ T ↦ (φ.τ₁, φ.τ₂, φ.τ₃))
@@ -56,7 +62,7 @@ instance locallySmall [LocallySmall.{w} C] : LocallySmall.{w} (ShortComplex C) w
       simp only [Prod.mk.injEq] at h
       exact ShortComplex.hom_ext _ _ h.1 h.2.1 h.2.2
 
-/-- Short complexes over a `w`-essentially small category form a `w`-essentially small category.
+/-- Short complexes over a $`w`-essentially small category form a $`w`-essentially small category.
 -/
 instance essentiallySmall [EssentiallySmall.{w} C] : EssentiallySmall.{w} (ShortComplex C) := by
   rw [essentiallySmall_iff_objectPropertyEssentiallySmall]
@@ -80,8 +86,8 @@ namespace HomologicalComplex
 
 variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C] {ι : Type t} (c : ComplexShape ι)
 
-/-- Complexes over a `w`-essentially small category, indexed by a `w`-small type, form a
-`w`-essentially small category. -/
+/-- Complexes over a $`w`-essentially small category, indexed by a $`w`-small type, form a
+$`w`-essentially small category. -/
 instance essentiallySmall [EssentiallySmall.{w} C] [Small.{w} ι] :
     EssentiallySmall.{w} (HomologicalComplex C c) := by
   rw [essentiallySmall_iff_objectPropertyEssentiallySmall]
@@ -109,14 +115,14 @@ namespace HomotopyCategory
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] {ι : Type t} (c : ComplexShape ι)
 
-/-- The homotopy category of complexes over a `w`-locally small category, indexed by a `w`-small
-type, is `w`-locally small. -/
+/-- The homotopy category of complexes over a $`w`-locally small category, indexed by a $`w`-small
+type, is $`w`-locally small. -/
 instance locallySmall [LocallySmall.{w} C] [Small.{w} ι] :
     LocallySmall.{w} (HomotopyCategory C c) :=
   inferInstanceAs (LocallySmall.{w} (CategoryTheory.Quotient _))
 
-/-- The homotopy category of complexes over a `w`-essentially small category, indexed by a
-`w`-small type, is `w`-essentially small. -/
+/-- The homotopy category of complexes over a $`w`-essentially small category, indexed by a
+$`w`-small type, is $`w`-essentially small. -/
 instance essentiallySmall [EssentiallySmall.{w} C] [Small.{w} ι] :
     EssentiallySmall.{w} (HomotopyCategory C c) := by
   rw [essentiallySmall_iff_objectPropertyEssentiallySmall]

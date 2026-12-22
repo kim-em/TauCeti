@@ -9,61 +9,69 @@ public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Localization.CalculusOfFractions
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Cohomology
 public import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphisms of differential graded right modules
 
-A morphism of differential graded right modules is a **quasi-isomorphism** when it induces a
-bijection on cohomology.  A morphism with an inverse up to homotopy, where the inverse and the
-homotopies need only be linear over the ground ring and the inverse commute with the
-differentials, is a quasi-isomorphism (`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyInverse`):
-this is the form in which chain homotopy equivalences of underlying complexes are used.
-Equivalently, a morphism `f` is a quasi-isomorphism exactly when every relative cycle `(x, y)`,
-with `dM x = 0` and `f x = dN y`, is a relative boundary `(dM u, f u + dN v)`
-(`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`): this is the acyclicity of the
-mapping cone of `f`, written on elements, and it is the form in which a quasi-isomorphism is
+A morphism of differential graded right modules is a *quasi-isomorphism* when it induces a bijection
+on cohomology. A morphism with an inverse up to homotopy, where the inverse and the homotopies need
+only be linear over the ground ring and the inverse commute with the differentials, is a
+quasi-isomorphism ({forward}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyInverse`): this is the
+form in which chain homotopy equivalences of underlying complexes are used. Equivalently, a morphism
+$`f` is a quasi-isomorphism exactly when every relative cycle $`(x, y)`, with
+$`\operatorname{dM}(x) = 0` and $`f(x) = \operatorname{dN}(y)`, is a relative boundary
+$`(\operatorname{dM}(u), f(u) + \operatorname{dN}(v))`
+({forward}`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`): this is the acyclicity of the
+mapping cone of $`f`, written on elements, and it is the form in which a quasi-isomorphism is
 propagated along a filtration.
 
-The quasi-isomorphisms form the morphism property `TauCeti.DGRightModuleCat.quasiIsos`, so that
-roofs `M ← P → N` are Mathlib's right fractions for it.
+The quasi-isomorphisms form the morphism property {forward}`TauCeti.DGRightModuleCat.quasiIsos`, so
+that roofs $`M \leftarrow P \to N` are Mathlib's right fractions for it.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleHom.IsQuasiIso`, `TauCeti.DGRightModuleCat.IsQuasiIso`: quasi-isomorphisms.
-* `TauCeti.DGRightModuleCat.quasiIsos h`: the quasi-isomorphisms, as a `MorphismProperty`.
-  The cohomology functor inverts them
-  (`TauCeti.DGRightModuleCat.quasiIsos_isInvertedBy_cohomologyFunctor`).
+* {forward}`TauCeti.DGRightModuleHom.IsQuasiIso`, {forward}`TauCeti.DGRightModuleCat.IsQuasiIso`:
+  quasi-isomorphisms.
+* {forward}`TauCeti.DGRightModuleCat.quasiIsos` applied to $`h`: the quasi-isomorphisms, as a
+  {name (full := CategoryTheory.MorphismProperty)}`MorphismProperty`. The cohomology functor inverts
+  them ({forward}`TauCeti.DGRightModuleCat.quasiIsos_isInvertedBy_cohomologyFunctor`).
 
 ## Main results
 
-* `TauCeti.DGRightModuleHom.isQuasiIso_id`, `TauCeti.DGRightModuleHom.IsQuasiIso.comp`,
-  `IsQuasiIso.of_comp_left`, `IsQuasiIso.of_comp_right`: identity, composition and two out of
-  three.
-* `TauCeti.DGRightModuleCat.IsQuasiIso.comp`, `TauCeti.DGRightModuleCat.isQuasiIso_of_isIso`:
-  composites of quasi-isomorphisms and isomorphisms of bundled modules are quasi-isomorphisms.
-* `TauCeti.DGRightModuleHom.IsQuasiIso.cohomologyLinearEquiv`: the induced isomorphism of
+* {forward}`TauCeti.DGRightModuleHom.isQuasiIso_id`,
+  {forward}`TauCeti.DGRightModuleHom.IsQuasiIso.comp`,
+  {forward (full := TauCeti.DGRightModuleHom.IsQuasiIso.of_comp_left)}`IsQuasiIso.of_comp_left`,
+  {forward (full := TauCeti.DGRightModuleHom.IsQuasiIso.of_comp_right)}`IsQuasiIso.of_comp_right`:
+  identity, composition and two out of three.
+* {forward}`TauCeti.DGRightModuleCat.IsQuasiIso.comp`,
+  {forward}`TauCeti.DGRightModuleCat.isQuasiIso_of_isIso`: composites of quasi-isomorphisms and
+  isomorphisms of bundled modules are quasi-isomorphisms.
+* {forward}`TauCeti.DGRightModuleHom.IsQuasiIso.cohomologyLinearEquiv`: the induced isomorphism of
   cohomology.
-* `TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyInverse`,
-  `TauCeti.DGRightModuleCat.isQuasiIso_of_homotopyInverse`: a morphism with a homotopy inverse
-  over the ground ring is a quasi-isomorphism.
-* `TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`: quasi-isomorphisms are the morphisms
-  whose relative cycles are relative boundaries.
-* `TauCeti.DGRightModuleHom.isQuasiIso_of_subsingleton`: a morphism between modules without
+* {forward}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyInverse`,
+  {forward}`TauCeti.DGRightModuleCat.isQuasiIso_of_homotopyInverse`: a morphism with a homotopy
+  inverse over the ground ring is a quasi-isomorphism.
+* {forward}`TauCeti.DGRightModuleHom.isQuasiIso_iff_forall_exists`: quasi-isomorphisms are the
+  morphisms whose relative cycles are relative boundaries.
+* {forward}`TauCeti.DGRightModuleHom.isQuasiIso_of_subsingleton`: a morphism between modules without
   nonzero elements is a quasi-isomorphism.
-* `TauCeti.DGRightModuleHom.IsQuasiIso.exists_mem_cohomologyGrading_cohomologyMap_eq`: a
+* {forward}`TauCeti.DGRightModuleHom.IsQuasiIso.exists_mem_cohomologyGrading_cohomologyMap_eq`: a
   quasi-isomorphism is surjective in each degree of cohomology, so it induces bijections
-  `TauCeti.DGRightModuleHom.cohomologyGradingMap` in each degree
-  (`TauCeti.DGRightModuleHom.IsQuasiIso.bijective_cohomologyGradingMap`).
-* `TauCeti.DGRightModuleHom.IsQuasiIso.bijective_of_differential_eq_zero`,
-  `TauCeti.DGRightModuleCat.IsQuasiIso.bijective_of_differential_eq_zero`: a quasi-isomorphism
-  between modules with zero differentials is bijective.
-* `TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`: a morphism is a quasi-isomorphism
-  when it is, compatibly, a homotopy retract of a map whose relative cycles are relative
-  boundaries.
+  {name}`TauCeti.DGRightModuleHom.cohomologyGradingMap` in each degree
+  ({forward}`TauCeti.DGRightModuleHom.IsQuasiIso.bijective_cohomologyGradingMap`).
+* {forward}`TauCeti.DGRightModuleHom.IsQuasiIso.bijective_of_differential_eq_zero`,
+  {forward}`TauCeti.DGRightModuleCat.IsQuasiIso.bijective_of_differential_eq_zero`: a
+  quasi-isomorphism between modules with zero differentials is bijective.
+* {forward}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`: a morphism is a
+  quasi-isomorphism when it is, compatibly, a homotopy retract of a map whose relative cycles are
+  relative boundaries.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 3.
+* B. Keller, _Deriving DG categories_, Section 3.
 -/
 
 public section
@@ -92,7 +100,7 @@ variable {M : Type uM} {N : Type uN} {P : Type uP}
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N} {dP : P →ₗ[R] P}
   {hM : IsDGRightModule h ℳ dM} {hN : IsDGRightModule h 𝒩 dN} {hP : IsDGRightModule h ℳP dP}
 
-/-- A morphism of DG right modules is a **quasi-isomorphism** when it induces a bijection on
+/-- A morphism of DG right modules is a *quasi-isomorphism* when it induces a bijection on
 cohomology. -/
 def IsQuasiIso (f : DGRightModuleHom hM hN) : Prop :=
   Function.Bijective f.cohomologyMap
@@ -114,13 +122,13 @@ theorem IsQuasiIso.comp {g : DGRightModuleHom hN hP} {f : DGRightModuleHom hM hN
   rw [isQuasiIso_iff, cohomologyMap_comp, LinearMap.coe_comp]
   exact Function.Bijective.comp hg hf
 
-/-- Two out of three: if `g` and `g ∘ f` are quasi-isomorphisms, so is `f`. -/
+/-- Two out of three: if {lean}`g` and $`g \circ f` are quasi-isomorphisms, so is {lean}`f`. -/
 theorem IsQuasiIso.of_comp_left {g : DGRightModuleHom hN hP} {f : DGRightModuleHom hM hN}
     (hg : g.IsQuasiIso) (hgf : (g.comp f).IsQuasiIso) : f.IsQuasiIso := by
   rw [isQuasiIso_iff, cohomologyMap_comp, LinearMap.coe_comp] at hgf
   exact (Function.Bijective.of_comp_iff' hg _).1 hgf
 
-/-- Two out of three: if `f` and `g ∘ f` are quasi-isomorphisms, so is `g`. -/
+/-- Two out of three: if {lean}`f` and $`g \circ f` are quasi-isomorphisms, so is {lean}`g`. -/
 theorem IsQuasiIso.of_comp_right {g : DGRightModuleHom hN hP} {f : DGRightModuleHom hM hN}
     (hf : f.IsQuasiIso) (hgf : (g.comp f).IsQuasiIso) : g.IsQuasiIso := by
   rw [isQuasiIso_iff, cohomologyMap_comp, LinearMap.coe_comp] at hgf
@@ -137,9 +145,10 @@ theorem IsQuasiIso.cohomologyLinearEquiv_apply {f : DGRightModuleHom hM hN}
     (hf : f.IsQuasiIso) (x : hM.Cohomology) : hf.cohomologyLinearEquiv x = f.cohomologyMap x :=
   (rfl)
 
-/-- **A morphism with a homotopy inverse is a quasi-isomorphism.**  The inverse `g` and the
-homotopies `K` and `L`, with `g ∘ f = 1 + d K + K d` and `f ∘ g = 1 + d L + L d`, need only be
-linear over the ground ring, and `g` must commute with the differentials. -/
+/-- *A morphism with a homotopy inverse is a quasi-isomorphism.* The inverse {lean}`g` and the
+homotopies {lean}`K` and {lean}`L`, with $`g \circ f = 1 + d K + K d` and
+$`f \circ g = 1 + d L + L d`, need only be linear over the ground ring, and {lean}`g` must commute
+with the differentials. -/
 theorem isQuasiIso_of_homotopyInverse (f : DGRightModuleHom hM hN) (g : N →ₗ[R] M)
     (K : M →ₗ[R] M) (L : N →ₗ[R] N) (hg : ∀ y, dM (g y) = g (dN y))
     (hK : ∀ x, g (f x) = x + dM (K x) + K (dM x))
@@ -169,10 +178,11 @@ theorem isQuasiIso_of_homotopyInverse (f : DGRightModuleHom hM hN) (g : N →ₗ
     rw [Submodule.coe_sub, cyclesMap_apply_coe, hL, hw, map_zero, add_zero]
     abel
 
-/-- **Quasi-isomorphisms on elements.** A morphism `f` of DG right modules is a
-quasi-isomorphism exactly when every relative cycle is a relative boundary: whenever `dM x = 0`
-and `f x = dN y`, there are `u` and `v` with `dM u = x` and `f u + dN v = y`. This is the
-acyclicity of the mapping cone of `f`, written without constructing the cone. -/
+/-- *Quasi-isomorphisms on elements.* A morphism {lean}`f` of DG right modules is a
+quasi-isomorphism exactly when every relative cycle is a relative boundary: whenever
+$`\operatorname{dM}(x) = 0` and $`f(x) = \operatorname{dN}(y)`, there are $`u` and $`v` with
+$`\operatorname{dM}(u) = x` and $`f(u) + \operatorname{dN}(v) = y`. This is the acyclicity of the
+mapping cone of {lean}`f`, written without constructing the cone. -/
 theorem isQuasiIso_iff_forall_exists (f : DGRightModuleHom hM hN) :
     f.IsQuasiIso ↔ ∀ x y, dM x = 0 → f x = dN y → ∃ u v, dM u = x ∧ f u + dN v = y := by
   rw [isQuasiIso_iff]
@@ -235,13 +245,14 @@ theorem isQuasiIso_of_subsingleton [Subsingleton M] [Subsingleton N]
   rw [isQuasiIso_iff_forall_exists]
   exact fun _ _ _ _ ↦ ⟨0, 0, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
-/-- **Quasi-isomorphisms through homotopy retracts.** Let `f₀ : M₀ → N₀` be a map of complexes
+/-- *Quasi-isomorphisms through homotopy retracts.* Let $`f_0 : M_0 \to N_0` be a map of complexes
 over the ground ring whose relative cycles are relative boundaries, as for a quasi-isomorphism
-(`isQuasiIso_iff_forall_exists`). If `M` and `N` are homotopy retracts of `M₀` and `N₀`, through
-chain maps `i : M → M₀` and `r : M₀ → M` with `r ∘ i = 1 + d K + K d`, and `f` commutes with `f₀`
-along both `i` and `r`, then `f` is a quasi-isomorphism. Only the composite `r ∘ i` needs to be
-homotopic to the identity, none of the maps `i`, `r`, `K` needs to be linear over the algebra,
-and the homotopies need not be compatible with `f`. -/
+({name}`isQuasiIso_iff_forall_exists`). If {lean}`M` and {lean}`N` are homotopy retracts of
+{lean}`M₀` and {lean}`N₀`, through chain maps $`i : M \to M_0` and $`r : M_0 \to M` with
+$`r \circ i = 1 + d K + K d`, and {lean}`f` commutes with {lean}`f₀` along both $`i` and $`r`, then
+{lean}`f` is a quasi-isomorphism. Only the composite $`r \circ i` needs to be homotopic to the
+identity, none of the maps $`i`, $`r`, $`K` needs to be linear over the algebra, and the homotopies
+need not be compatible with {lean}`f`. -/
 theorem isQuasiIso_of_homotopyRetract (f : DGRightModuleHom hM hN)
     {M₀ N₀ : Type*} [AddCommGroup M₀] [Module R M₀] [AddCommGroup N₀] [Module R N₀]
     {dM₀ : M₀ →ₗ[R] M₀} {dN₀ : N₀ →ₗ[R] N₀} (f₀ : M₀ →ₗ[R] N₀)
@@ -274,7 +285,7 @@ theorem isQuasiIso_of_homotopyRetract (f : DGRightModuleHom hM hN)
   · rw [map_add f, hr, map_sub dN, hrN, ← add_sub_assoc, add_assoc (f _), hv₀]
     abel
 
-/-- **A quasi-isomorphism between DG right modules with zero differentials is bijective**: such a
+/-- *A quasi-isomorphism between DG right modules with zero differentials is bijective*: such a
 module is its own cohomology. -/
 theorem IsQuasiIso.bijective_of_differential_eq_zero {f : DGRightModuleHom hM hN}
     (hf : f.IsQuasiIso) (hdM : dM = 0) (hdN : dN = 0) : Function.Bijective f := by
@@ -286,8 +297,8 @@ theorem IsQuasiIso.bijective_of_differential_eq_zero {f : DGRightModuleHom hM hN
   · obtain ⟨u, v, -, huv⟩ := hf 0 y (map_zero _) (by rw [map_zero, hdN, LinearMap.zero_apply])
     exact ⟨u, by rw [← huv, LinearMap.congr_fun hdN v, LinearMap.zero_apply, add_zero]⟩
 
-/-- **A quasi-isomorphism is surjective in each degree of cohomology**: every class of degree `p`
-of the target is the image of a class of degree `p` of the source. -/
+/-- *A quasi-isomorphism is surjective in each degree of cohomology*: every class of degree
+{lean}`p` of the target is the image of a class of degree {lean}`p` of the source. -/
 theorem IsQuasiIso.exists_mem_cohomologyGrading_cohomologyMap_eq {f : DGRightModuleHom hM hN}
     (hf : f.IsQuasiIso) {p : ℤ} {y : hN.Cohomology} (hy : y ∈ hN.cohomologyGrading p) :
     ∃ x ∈ hM.cohomologyGrading p, f.cohomologyMap x = y := by
@@ -298,7 +309,7 @@ theorem IsQuasiIso.exists_mem_cohomologyGrading_cohomologyMap_eq {f : DGRightMod
     (fun _ _ ↦ f.cohomologyMap_mem_cohomologyGrading) p x,
     DirectSum.decompose_of_mem_same _ hy]
 
-/-- **A quasi-isomorphism is bijective in each degree of cohomology.** -/
+/-- *A quasi-isomorphism is bijective in each degree of cohomology.* -/
 theorem IsQuasiIso.bijective_cohomologyGradingMap {f : DGRightModuleHom hM hN}
     (hf : f.IsQuasiIso) (p : ℤ) : Function.Bijective (f.cohomologyGradingMap p) := by
   refine ⟨fun v w hvw ↦ Subtype.ext (((isQuasiIso_iff f).1 hf).1 ?_), fun w ↦ ?_⟩
@@ -310,16 +321,17 @@ end DGRightModuleHom
 
 namespace DGRightModuleCat
 
-/-- A morphism of bundled DG right modules is a **quasi-isomorphism** when it induces a bijection
+/-- A morphism of bundled DG right modules is a *quasi-isomorphism* when it induces a bijection
 on cohomology. -/
 abbrev IsQuasiIso {M N : DGRightModuleCat.{uR, uA, uM} h} (f : M ⟶ N) : Prop :=
   DGRightModuleHom.IsQuasiIso f
 
-/-- **A morphism of bundled DG right modules with a homotopy inverse is a quasi-isomorphism.**
-The inverse `g` and the homotopies `K` and `L`, with `g ∘ f = 1 + d K + K d` and
-`f ∘ g = 1 + d L + L d`, need only be linear over the ground ring, and `g` must commute with the
-differentials. This is `TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyInverse` stated with the
-differentials of the bundled modules, so that no instance search on their carriers is needed. -/
+/-- *A morphism of bundled DG right modules with a homotopy inverse is a quasi-isomorphism.* The
+inverse {lean}`g` and the homotopies {lean}`K` and {lean}`L`, with $`g \circ f = 1 + d K + K d` and
+$`f \circ g = 1 + d L + L d`, need only be linear over the ground ring, and {lean}`g` must commute
+with the differentials. This is {name}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyInverse`
+stated with the differentials of the bundled modules, so that no instance search on their carriers
+is needed. -/
 theorem isQuasiIso_of_homotopyInverse {M N : DGRightModuleCat.{uR, uA, uM} h} (f : M ⟶ N)
     (g : N →ₗ[R] M) (K : M →ₗ[R] M) (L : N →ₗ[R] N)
     (hg : ∀ y, M.differential (g y) = g (N.differential y))
@@ -328,13 +340,15 @@ theorem isQuasiIso_of_homotopyInverse {M N : DGRightModuleCat.{uR, uA, uM} h} (f
   DGRightModuleHom.isQuasiIso_of_homotopyInverse f g K L hg hK hL
 
 variable (h) in
-/-- The **quasi-isomorphisms** of DG right modules over `h`, as a morphism property: the morphisms
-sent to isomorphisms by the cohomology functor.  A roof `M ← P → N` whose left leg is a
-quasi-isomorphism is a Mathlib right fraction `(quasiIsos h).RightFraction M N`. -/
+/-- The *quasi-isomorphisms* of DG right modules over {lean}`h`, as a morphism property: the
+morphisms sent to isomorphisms by the cohomology functor. A roof $`M \leftarrow P \to N` whose left
+leg is a quasi-isomorphism is a Mathlib right fraction
+{name (full := CategoryTheory.MorphismProperty.RightFraction)}`RightFraction` of
+{forward_lean}`quasiIsos h` from $`M` to $`N`. -/
 def quasiIsos : MorphismProperty (DGRightModuleCat.{uR, uA, uM} h) :=
   (MorphismProperty.isomorphisms _).inverseImage cohomologyFunctor
 
-/-- A morphism is in `quasiIsos` exactly when it is a quasi-isomorphism. -/
+/-- A morphism is in {name}`quasiIsos` exactly when it is a quasi-isomorphism. -/
 theorem quasiIsos_iff {M N : DGRightModuleCat.{uR, uA, uM} h} (f : M ⟶ N) :
     quasiIsos h f ↔ IsQuasiIso f := by
   rw [quasiIsos, MorphismProperty.inverseImage_iff, MorphismProperty.isomorphisms.iff,
@@ -347,14 +361,14 @@ theorem isQuasiIso_iff_isIso_cohomologyFunctor_map {M N : DGRightModuleCat.{uR, 
   (quasiIsos_iff f).symm
 
 /-- A composite of quasi-isomorphisms of bundled DG right modules is a quasi-isomorphism. This is
-`TauCeti.DGRightModuleHom.IsQuasiIso.comp` in diagrammatic order, stated for bundled modules so
-that no instance search on their carriers is needed. -/
+{name}`TauCeti.DGRightModuleHom.IsQuasiIso.comp` in diagrammatic order, stated for bundled modules
+so that no instance search on their carriers is needed. -/
 theorem IsQuasiIso.comp {M N P : DGRightModuleCat.{uR, uA, uM} h} {f : M ⟶ N} {g : N ⟶ P}
     (hf : IsQuasiIso f) (hg : IsQuasiIso g) : IsQuasiIso (f ≫ g) :=
   DGRightModuleHom.IsQuasiIso.comp hg hf
 
-/-- **A quasi-isomorphism between bundled DG right modules with zero differentials is
-bijective**: such a module is its own cohomology. -/
+/-- *A quasi-isomorphism between bundled DG right modules with zero differentials is
+bijective*: such a module is its own cohomology. -/
 theorem IsQuasiIso.bijective_of_differential_eq_zero {M N : DGRightModuleCat.{uR, uA, uM} h}
     {f : M ⟶ N} (hf : IsQuasiIso f) (hM : M.differential = 0) (hN : N.differential = 0) :
     Function.Bijective f :=

@@ -8,47 +8,51 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom complex of differential graded right modules
 
-For two right modules over a differential graded algebra, the degree-`p` cochains are the
-right-module linear maps which raise internal degree by `p`.  Their differential is the graded
+For two right modules over a differential graded algebra, the degree-$`p` cochains are the
+right-module linear maps which raise internal degree by $`p`.  Their differential is the graded
 commutator
 
-`\delta(f) = d_N \circ f - (-1)^p f \circ d_M`.
+$`\delta(f) = d_N \circ f - (-1)^p f \circ d_M`.
 
 The right-module convention is important here: homogeneous cochains are ordinary
-`A\^op`-linear maps.  The two Leibniz terms involving the differential of the algebra cancel in
-the displayed commutator, so it is again `A\^op`-linear and has degree `p + 1`.  This file packages
-these cochains and their differential as a cochain complex of modules over the ground ring.  Its
-degree-zero cocycles are exactly `TauCeti.DGRightModuleHom`.
+$`A^{\mathrm{op}}`-linear maps. The two Leibniz terms involving the differential of the algebra
+cancel in the displayed commutator, so it is again $`A^{\mathrm{op}}`-linear and has degree
+$`p + 1`. This file packages these cochains and their differential as a cochain complex of modules
+over the ground ring. Its degree-zero cocycles are exactly {name}`TauCeti.DGRightModuleHom`.
 
 ## Main definitions
 
-* `TauCeti.dgRightModuleCochains`: homogeneous cochains of a fixed degree between two right DG
-  modules.
-* `TauCeti.dgRightModuleCochains.gradedCommutator`: the graded commutator of a cochain with two
-  module differentials obeying the right Leibniz rule.  Only the Leibniz rule and the degree of
+* {forward}`TauCeti.dgRightModuleCochains`: homogeneous cochains of a fixed degree between two right
+  DG modules.
+* {forward}`TauCeti.dgRightModuleCochains.gradedCommutator`: the graded commutator of a cochain with
+  two module differentials obeying the right Leibniz rule. Only the Leibniz rule and the degree of
   the differentials enter, so it also differentiates cochains between curved DG right modules.
-* `TauCeti.dgRightModuleHomComplex`: the cochain complex of homogeneous right-module maps.
-* `TauCeti.dgRightModuleHomLinearEquivZeroCocycles`: the linear identification of DG morphisms
-  with closed degree-zero cochains.
+* {forward}`TauCeti.dgRightModuleHomComplex`: the cochain complex of homogeneous right-module maps.
+* {forward}`TauCeti.dgRightModuleHomLinearEquivZeroCocycles`: the linear identification of DG
+  morphisms with closed degree-zero cochains.
 
 ## Main results
 
-* `TauCeti.iSupIndep_dgRightModuleCochains`: right-module maps of distinct degrees are
+* {forward}`TauCeti.iSupIndep_dgRightModuleCochains`: right-module maps of distinct degrees are
   independent, so the finite sums of homogeneous maps form their internal direct sum.
 
 ## Implementation notes
 
-`dgRightModuleHomComplex` is exposed because the component types of its public differential
-application lemma reduce to the advertised homogeneous-cochain modules.  The element-level API is
-given by `dgRightModuleCochains.differential_apply`.
+{forward (full := TauCeti.dgRightModuleHomComplex)}`dgRightModuleHomComplex` is exposed because the
+component types of its public differential application lemma reduce to the advertised
+homogeneous-cochain modules. The element-level API is given by
+{forward (full := TauCeti.dgRightModuleCochains.differential_apply)}`dgRightModuleCochains.differential_apply`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 2.
+* B. Keller, _Deriving DG categories_, Section 2.
 -/
 
 public section
@@ -72,8 +76,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {N : Type uN}
     [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳN]
     [DirectSum.Decomposition ℳN] {dN : N →ₗ[R] N}
 
-/-- The `R`-submodule of right-module maps of degree `p` between two differential graded right
-modules.  The differential does not enter the definition; it supplies the differential between
+/-- The {lean}`R`-submodule of right-module maps of degree {lean}`p` between two differential graded
+right modules. The differential does not enter the definition; it supplies the differential between
 successive cochain modules below. -/
 def dgRightModuleCochains (p : ℤ) : Submodule R (M →ₗ[Aᵐᵒᵖ] N) where
   carrier := {f | LinearMap.IsHomogeneous (f.restrictScalars R) ℳ ℳN p}
@@ -99,7 +103,8 @@ theorem mem_iff {p : ℤ} {f : M →ₗ[Aᵐᵒᵖ] N} :
   Iff.rfl
 
 omit [DirectSum.Decomposition ℳ] [DirectSum.Decomposition ℳN] in
-/-- A homogeneous right-module cochain applied to an element of degree `q` has degree `q + p`. -/
+/-- A homogeneous right-module cochain applied to an element of degree {lean}`q` has degree
+$`q + p`. -/
 theorem map_mem {p q : ℤ}
     (f : dgRightModuleCochains (R := R) (A := A) (ℳ := ℳ) (ℳN := ℳN) p)
     {x : M} (hx : x ∈ ℳ q) : f.val x ∈ ℳN (q + p) :=
@@ -154,10 +159,10 @@ private theorem gradedCommutatorLinearMap_apply (p : ℤ)
     gradedCommutatorLinearMap hMl hNl p f x = dN (f.val x) - p.negOnePow • f.val (dM x) :=
   (rfl)
 
-/-- The **graded commutator** `f ↦ dN ∘ f - (-1) ^ p • f ∘ dM` on degree-`p` right-module
-cochains.  It only needs module differentials of degree one obeying the right graded Leibniz
-rule against the same algebra map `d`; neither a square-zero nor a curvature equation enters.
-It is the differential of the Hom complexes of both ordinary and curved differential graded
+/-- The *graded commutator* $`f \mapsto d_N \circ f - (-1)^p \cdot f \circ d_M` on degree-{lean}`p`
+right-module cochains. It only needs module differentials of degree one obeying the right graded
+Leibniz rule against the same algebra map {lean}`d`; neither a square-zero nor a curvature equation
+enters. It is the differential of the Hom complexes of both ordinary and curved differential graded
 right modules. -/
 def gradedCommutator (p : ℤ) :
     dgRightModuleCochains (R := R) (A := A) (ℳ := ℳ) (ℳN := ℳN) p →ₗ[R]
@@ -244,9 +249,9 @@ theorem differential_comp_self (p : ℤ) :
 
 end dgRightModuleCochains
 
-/-- **Right-module maps of distinct degrees are independent.**  A finite sum of right-module maps
-of pairwise distinct degrees vanishes only if each summand does: on an element of degree `q`, the
-summand of degree `p` takes values of degree `q + p`. -/
+/-- *Right-module maps of distinct degrees are independent.*  A finite sum of right-module maps
+of pairwise distinct degrees vanishes only if each summand does: on an element of degree $`q`, the
+summand of degree $`p` takes values of degree $`q + p`. -/
 theorem iSupIndep_dgRightModuleCochains :
     iSupIndep (dgRightModuleCochains (R := R) (A := A) (ℳ := ℳ) (ℳN := ℳN)) := by
   classical
@@ -268,8 +273,8 @@ theorem iSupIndep_dgRightModuleCochains :
       (by omega)) (fun h ↦ absurd hj h), decompose_of_mem_same ℳN (hmem j hj)] at key
     rw [key, LinearMap.zero_apply]
 
-/-- The Hom complex between two differential graded right modules.  Its degree-`p` term consists
-of the right-module linear maps raising internal degree by `p`, and its differential is the graded
+/-- The Hom complex between two differential graded right modules.  Its degree-$`p` term consists
+of the right-module linear maps raising internal degree by $`p`, and its differential is the graded
 commutator with the two module differentials. -/
 @[expose]
 def dgRightModuleHomComplex (hM : IsDGRightModule h ℳ dM)
@@ -280,7 +285,8 @@ def dgRightModuleHomComplex (hM : IsDGRightModule h ℳ dM)
     (fun p ↦ ModuleCat.ofHom (dgRightModuleCochains.differential (hM := hM) (hN := hN) p))
     (fun p ↦ ModuleCat.hom_ext <| dgRightModuleCochains.differential_comp_self p)
 
-/-- The degree-`p` term of the Hom complex is the module of degree-`p` homogeneous cochains. -/
+/-- The degree-{lean}`p` term of the Hom complex is the module of degree-{lean}`p` homogeneous
+cochains. -/
 @[simp]
 theorem dgRightModuleHomComplex_X (hM : IsDGRightModule h ℳ dM)
     (hN : IsDGRightModule h ℳN dN) (p : ℤ) :

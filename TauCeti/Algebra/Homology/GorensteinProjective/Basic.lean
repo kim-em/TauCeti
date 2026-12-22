@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Basic
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive category of Gorenstein-projective modules
@@ -18,15 +21,15 @@ the inherited exact structure and the Frobenius structure will be constructed.
 
 ## Main declarations
 
-* `TauCeti.IsGorensteinProjective.biprod`: binary biproducts preserve
+* {forward}`TauCeti.IsGorensteinProjective.biprod`: binary biproducts preserve
   Gorenstein-projectivity.
-* `TauCeti.GorensteinProjectiveModuleCat`: the additive full subcategory of
+* {forward}`TauCeti.GorensteinProjectiveModuleCat`: the additive full subcategory of
   Gorenstein-projective modules.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Section 4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Section 4.
 -/
 
 public section
@@ -70,7 +73,7 @@ instance : (IsGorensteinProjective.{v} A).IsClosedUnderBinaryProducts :=
   ObjectProperty.isClosedUnderBinaryProducts_of_prop_biprod _ fun _ _ ↦
     IsGorensteinProjective.biprod
 
-/-- The additive category of finitely generated Gorenstein-projective `A`-modules. -/
+/-- The additive category of finitely generated Gorenstein-projective {lean}`A`-modules. -/
 abbrev GorensteinProjectiveModuleCat (A : Type u) [Ring A] :=
   (IsGorensteinProjective.{v} A).FullSubcategory
 

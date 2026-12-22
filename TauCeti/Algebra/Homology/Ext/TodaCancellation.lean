@@ -7,37 +7,49 @@ module
 
 public import TauCeti.Algebra.Homology.Ext.PushoutEquiv
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Toda cancellation lemma
 
-Let `0 → S₁ → S₂ → S₃ → 0` and `0 → T₁ → T₂ → T₃ → 0` be short exact sequences in an abelian
-category, and let `η ∈ Ext²(S₃, T₁)` be the extension class of the first followed by that of the
-second pulled back along a map `n : S₁ ⟶ T₃`. Given a monomorphism `i : W' ⟶ W` intertwining
-`δ' : W' ⟶ W'` and `δ : W ⟶ W`, and maps from `W` and `W'` into the two sequences, the class `η`
-can be cancelled after any exact functor `Φ` that makes the cokernel of `i` acyclic for a
-coefficient `F`: there are `j : B ⟶ S₃`, `y : Z₀ ⟶ K` and a class `ω ∈ TotalExt B K` such that
-`j` has a lifting property, and after every such `Φ` the product with `Φ ω` is onto and
-`Φ(j)^* (Φ(η) m) = Φ(ω) s` implies `Φ(ε)^* m = Φ(y)^* s` for `ε = z ≫ κ`.
+Let $`0 \to S_1 \to S_2 \to S_3 \to 0` and $`0 \to T_1 \to T_2 \to T_3 \to 0` be short exact
+sequences in an abelian category, and let $`\eta \in \operatorname{Ext}^2(S_3, T_1)` be the
+extension class of the first followed by that of the second pulled back along a map
+$`n : S_1 \longrightarrow T_3`. Given a monomorphism $`i : W' \longrightarrow W` intertwining
+$`\delta' : W' \longrightarrow W'` and $`\delta : W \longrightarrow W`, and maps from $`W` and
+$`W'` into the two sequences, the class $`\eta` can be cancelled after any exact functor $`\Phi`
+that makes the cokernel of $`i` acyclic for a coefficient $`F`: there are
+$`j : B \longrightarrow S_3`, $`y : Z_0 \longrightarrow K` and a class
+$`\omega \in \operatorname{TotalExt}(B, K)` such that $`j` has a lifting property, and after every
+such $`\Phi` the product with $`\Phi \omega` is onto and
+$`\Phi(j)^* (\Phi(\eta)\, m) = \Phi(\omega)\, s` implies $`\Phi(\varepsilon)^* m = \Phi(y)^* s` for
+$`\varepsilon = z \gg \kappa`.
 
-* `CategoryTheory.Abelian.TotalExt.IsTodaCancellation`: the three properties of `(j, y, ω)`.
-* `CategoryTheory.Abelian.TotalExt.exists_isTodaCancellation`: such data exist.
+* {forward}`CategoryTheory.Abelian.TotalExt.IsTodaCancellation`: the three properties of
+  $`(j, y, \omega)`.
+* {forward}`CategoryTheory.Abelian.TotalExt.exists_isTodaCancellation`: such data exist.
 
-Here `ω` is the product of the extension classes of the two halves of the four-term exact sequence
-`0 → ker σ → P → W → coker σ → 0`, where `σ : P ⟶ W` is the map `(i, δ)` out of the pushout `P`
-of `δ'` and `i`.
+Here $`\omega` is the product of the extension classes of the two halves of the four-term exact
+sequence $`0 \to \ker \sigma \to P \to W \to \operatorname{coker} \sigma \to 0`, where
+$`\sigma : P \longrightarrow W` is the map $`(i, \delta)` out of the pushout $`P` of $`\delta'` and
+$`i`.
 
-The clauses about exact functors quantify over target categories `ℬ : Type u'` with
-`[Category.{v'} ℬ]` and `[HasExt.{w'} ℬ]`; these universes are explicit parameters of
-`IsTodaCancellation`, and `exists_isTodaCancellation` provides the same data for all of them.
+The clauses about exact functors quantify over target categories $`\mathcal{B}` in
+{forward_lean (ns := CategoryTheory.Abelian.TotalExt)}`Type u'` with
+{forward_lean (ns := CategoryTheory.Abelian.TotalExt)}`[Category.{v'} ℬ]` and
+{forward_lean (ns := CategoryTheory.Abelian.TotalExt)}`[HasExt.{w'} ℬ]`; these universes are
+explicit parameters of {forward}`CategoryTheory.Abelian.TotalExt.IsTodaCancellation`, and
+{forward}`CategoryTheory.Abelian.TotalExt.exists_isTodaCancellation` provides the same data for all
+of them.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean` (declarations
-  `New.Variety.IsTodaCancellation`, `New.Variety.exists_isTodaCancellation`); Apache 2.0,
-  Copyright 2026 Anthropic, PBC. The definitions and results are adapted from these declarations,
-  stated here for an arbitrary abelian category.
+* ShortProof: the grh-lean project, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean (the source's Toda cancellation
+  predicate and its existence lemma); Apache 2.0, Copyright 2026 Anthropic, PBC. The definitions
+  and results are adapted from these declarations, stated here for an arbitrary abelian category.
 -/
 
 public section
@@ -50,34 +62,40 @@ namespace CategoryTheory.Abelian.TotalExt
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasExt.{w} 𝒜] {W' W Z₀ : 𝒜}
 
-/-- Fix `i : W' ⟶ W`, `δ : W ⟶ W`, `q : W ⟶ X`, a class `η ∈ Ext²(X, Y)` and `ε : Z₀ ⟶ Y`.
-The maps `j : B ⟶ X`, `y : Z₀ ⟶ K` and the class `ω ∈ TotalExt B K` *cancel* `η` if `j` has a
-lifting property and, after any exact functor `Φ : 𝒜 ⥤ ℬ` that makes the cokernel of `i` acyclic
-for a coefficient `F`, the product with `Φ ω` is onto and `Φ(j)^* (Φ(η) m)` determines
-`Φ(ε)^* m`. The target categories range over `ℬ : Type u'` with `[Category.{v'} ℬ]` and
-`[HasExt.{w'} ℬ]`. -/
+/-- Fix $`i : W' \longrightarrow W`, $`\delta : W \longrightarrow W`, $`q : W \longrightarrow X`, a
+class $`\eta \in \operatorname{Ext}^2(X, Y)` and $`\varepsilon : Z_0 \longrightarrow Y`. The maps
+$`j : B \longrightarrow X`, $`y : Z_0 \longrightarrow K` and the class
+$`\omega \in \operatorname{TotalExt}(B, K)` _cancel_ {lean}`η` if {lean}`j` has a lifting property
+and, after any exact functor $`\Phi` from $`\mathcal{A}` to $`\mathcal{B}` that makes the cokernel
+of {lean}`i` acyclic for a coefficient $`F`, the product with $`\Phi \omega` is onto and
+$`\Phi(j)^* (\Phi(\eta)\, m)` determines $`\Phi(\varepsilon)^* m`. The target categories range over
+$`\mathcal{B}` in {lean}`Type u'` with {forward_lean}`[Category.{v'} ℬ]` and a {name}`HasExt`
+instance on ℬ at universe $`w'`. -/
 structure IsTodaCancellation {X Y B K : 𝒜} (i : W' ⟶ W) (δ : W ⟶ W) (q : W ⟶ X)
     (η : Ext.{w} X Y 2) (ε : Z₀ ⟶ Y) (j : B ⟶ X) (y : Z₀ ⟶ K) (ω : TotalExt.{w} B K) :
     Prop where
-  /-- If `g` kills `i` and `δ` and `g ≫ r = q ≫ s`, then `j ≫ s` lifts along `r`. -/
+  /-- If {lean}`g` kills {lean}`i` and {lean}`δ` and $`g \gg r = q \gg s`, then $`j \gg s` lifts
+  along {lean}`r`. -/
   exists_lift {Q R : 𝒜} (g : W ⟶ Q) (r : Q ⟶ R) (s : X ⟶ R) (hi : i ≫ g = 0)
     (hδ : δ ≫ g = 0) (hr : g ≫ r = q ≫ s) : ∃ t : B ⟶ Q, t ≫ r = j ≫ s
-  /-- After `Φ`, if `Φ(j)^* (Φ(η) m) = Φ(ω) s`, then `Φ(ε)^* m = Φ(y)^* s`. -/
+  /-- After {lean}`Φ`, if $`\Phi(j)^* (\Phi(\eta)\, m) = \Phi(\omega)\, s`, then
+  $`\Phi(\varepsilon)^* m = \Phi(y)^* s`. -/
   pullback_eq {ℬ : Type u'} [Category.{v'} ℬ] [Abelian ℬ] [HasExt.{w'} ℬ] (Φ : 𝒜 ⥤ ℬ)
     [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ] {F : ℬ}
     (h_acyclic : ∀ n : ℕ, Subsingleton (Ext.{w'} (Φ.obj (cokernel i)) F n))
     (m : TotalExt.{w'} (Φ.obj Y) F) (s : TotalExt.{w'} (Φ.obj K) F)
     (h_eq : comp (mk₀ (Φ.map j)) (comp (map Φ (of _ 2 η)) m) = comp (map Φ ω) s) :
     comp (mk₀ (Φ.map ε)) m = comp (mk₀ (Φ.map y)) s
-  /-- After `Φ`, the product with `Φ ω` is onto. -/
+  /-- After {lean}`Φ`, the product with $`\Phi \omega` is onto. -/
   surjective {ℬ : Type u'} [Category.{v'} ℬ] [Abelian ℬ] [HasExt.{w'} ℬ] (Φ : 𝒜 ⥤ ℬ)
     [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ] {F : ℬ}
     (h_acyclic : ∀ n : ℕ, Subsingleton (Ext.{w'} (Φ.obj (cokernel i)) F n)) :
     Function.Surjective (comp (Z := F) (map.{w, w'} Φ ω))
 
-/-- To check `IsTodaCancellation`, it suffices to have the lifting property of `j`, a map
-`u : K ⟶ Y` with `ω u = j^* η` and `y ≫ u = ε`, and bijectivity of the product with `Φ ω` after
-every exact functor `Φ` that makes the cokernel of `i` acyclic for `F`. -/
+/-- To check {name}`IsTodaCancellation`, it suffices to have the lifting property of {lean}`j`, a
+map $`u : K \longrightarrow Y` with $`\omega\, u = j^* \eta` and $`y \gg u = \varepsilon`, and
+bijectivity of the product with $`\Phi \omega` after every exact functor $`\Phi` that makes the
+cokernel of {lean}`i` acyclic for $`F`. -/
 theorem IsTodaCancellation.of_bijective {X Y B K : 𝒜} {i : W' ⟶ W} {δ : W ⟶ W} {q : W ⟶ X}
     {η : Ext.{w} X Y 2} {ε : Z₀ ⟶ Y} {j : B ⟶ X} {y : Z₀ ⟶ K} {ω : TotalExt.{w} B K}
     (h_lift : ∀ {Q R : 𝒜} (g : W ⟶ Q) (r : Q ⟶ R) (s : X ⟶ R), i ≫ g = 0 → δ ≫ g = 0 →
@@ -98,11 +116,14 @@ theorem IsTodaCancellation.of_bijective {X Y B K : 𝒜} {i : W' ⟶ W} {δ : W 
       rw [← hs, ← comp_assoc, h_nat, comp_assoc]
     rw [← hs_eq, ← comp_assoc, mk₀_comp_mk₀, ← Φ.map_comp, hyu]
 
-/-- Let `S`, `T` be short exact, `i` a monomorphism with `δ' ≫ i = i ≫ δ`, `z ≫ δ = 0`,
-`f : W ⟶ S.X₂` with `δ ≫ f = 0` and `i ≫ f = α₁ ≫ S.f`, and `α : W' ⟶ T.X₂` with
-`α ≫ T.g = α₁ ≫ n` and `δ' ≫ α = i ≫ κ ≫ T.f`. Let `η` be the extension class of `S` followed
-by that of `T` pulled back along `n`, and set `q = f ≫ S.g` and `ε = z ≫ κ`. Then there are
-`j : B ⟶ S.X₃`, `y : Z₀ ⟶ K` and `ω ∈ TotalExt B K` that cancel `η`. -/
+/-- Let {lean}`S`, {lean}`T` be short exact, {lean}`i` a monomorphism with
+$`\delta' \gg i = i \gg \delta`, $`z \gg \delta = 0`, {lean}`f : W ⟶ S.X₂` with $`\delta \gg f = 0`
+and {lean}`i ≫ f = α₁ ≫ S.f`, and {lean}`α : W' ⟶ T.X₂` with {lean}`α ≫ T.g = α₁ ≫ n` and
+{lean}`δ' ≫ α = i ≫ κ ≫ T.f`. Let $`\eta` be the extension class of {lean}`S` followed by that of
+{lean}`T` pulled back along {lean}`n`, and set $`q` to be {lean}`f ≫ S.g` and
+$`\varepsilon = z \gg \kappa`. Then there are $`j` from $`B` to {lean}`S.X₃`,
+$`y : Z_0 \longrightarrow K` and $`\omega \in \operatorname{TotalExt}(B, K)` that cancel $`\eta`.
+-/
 theorem exists_isTodaCancellation {S T : ShortComplex 𝒜} {i : W' ⟶ W} [Mono i] {δ' : W' ⟶ W'}
     {δ : W ⟶ W} (h_comm : δ' ≫ i = i ≫ δ) (z : Z₀ ⟶ W) (hz : z ≫ δ = 0) (hS : S.ShortExact)
     (hT : T.ShortExact) (f : W ⟶ S.X₂) (α : W' ⟶ T.X₂) (κ : W ⟶ T.X₁) (n : S.X₁ ⟶ T.X₃)

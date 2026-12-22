@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Basic
 public import TauCeti.Algebra.Homology.Ext.Biproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums and the Ext-Euler characteristic
 
-A finite biproduct is Euler-admissible against an object exactly when each summand is. This holds
-in either variable, including for the empty biproduct. The two finiteness conditions are treated
-separately: `Ext`-finiteness of a finite biproduct is `Ext`-finiteness of every summand, and a
-vanishing bound holds for the biproduct exactly when it holds, unchanged, for every summand. The
-Ext-Euler characteristic of a finite biproduct is the sum of the Ext-Euler characteristics of its
-summands.
+A finite biproduct is Euler-admissible against an object exactly when each summand is. This holds in
+either variable, including for the empty biproduct. The two finiteness conditions are treated
+separately: $`\operatorname{Ext}`-finiteness of a finite biproduct is
+$`\operatorname{Ext}`-finiteness of every summand, and a vanishing bound holds for the biproduct
+exactly when it holds, unchanged, for every summand. The Ext-Euler characteristic of a finite
+biproduct is the sum of the Ext-Euler characteristics of its summands.
 
 These results let finite additive closures of object families serve as domains for Ext-Euler
-pairings. The binary closure lemmas `TauCeti.IsEulerAdmissible.biprod` and
-`TauCeti.IsEulerAdmissible.biprod'` only give one direction, through the split short exact
-sequence; here the decomposition `Ext(⨁ Xᵢ, Y) ≃ ∏ Ext(Xᵢ, Y)` gives both directions for
-any finite index type. The graded counterparts are in
-`TauCeti/Algebra/Homology/EulerCharacteristic/ExtEuler/Graded/Biproduct.lean`.
+pairings. The binary closure lemmas {name}`TauCeti.IsEulerAdmissible.biprod` and
+{name}`TauCeti.IsEulerAdmissible.biprod'` only give one direction, through the split short exact
+sequence; here the decomposition
+$`\operatorname{Ext}(\bigoplus_i X_i, Y) \simeq \prod_i \operatorname{Ext}(X_i, Y)` gives both
+directions for any finite index type. The graded counterparts are in
+{module -checked}`TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Biproduct`.
 
 ## Main results
 
-* `TauCeti.isEulerAdmissible_biproduct_left_iff` and
-  `TauCeti.isEulerAdmissible_biproduct_right_iff`: a finite biproduct is Euler-admissible against
-  an object, resp. an object against a finite biproduct, exactly when each summand is.
-* `TauCeti.extEuler_biproduct_left` and `TauCeti.extEuler_biproduct_right`:
-  `χ(⨁ Xᵢ, Y) = ∑ χ(Xᵢ, Y)` and `χ(X, ⨁ Yᵢ) = ∑ χ(X, Yᵢ)`.
+* {forward}`TauCeti.isEulerAdmissible_biproduct_left_iff` and
+  {forward}`TauCeti.isEulerAdmissible_biproduct_right_iff`: a finite biproduct is Euler-admissible
+  against an object, resp. an object against a finite biproduct, exactly when each summand is.
+* {forward}`TauCeti.extEuler_biproduct_left` and {forward}`TauCeti.extEuler_biproduct_right`:
+  $`\chi(\bigoplus_i X_i, Y) = \sum_i \chi(X_i, Y)` and
+  $`\chi(X, \bigoplus_i Y_i) = \sum_i \chi(X, Y_i)`.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7, for the
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7, for the
   additivity of Ext in both variables.
 -/
 
@@ -56,8 +61,8 @@ section Admissibility
 
 variable [Finite J]
 
-/-- `Ext`-finiteness out of a finite biproduct is equivalent to `Ext`-finiteness out of each
-summand. -/
+/-- {name}`Ext`-finiteness out of a finite biproduct is equivalent to {name}`Ext`-finiteness out of
+each summand. -/
 @[simp]
 theorem isExtFinite_biproduct_left_iff (X : J → C) (Y : C) :
     IsExtFinite.{w} k (⨁ X) Y ↔ ∀ i, IsExtFinite.{w} k (X i) Y := by
@@ -72,7 +77,7 @@ theorem isExtFinite_biproduct_left_iff (X : J → C) (Y : C) :
     exact ⟨fun n ↦ haveI := fun i ↦ (h i).finiteDimensional n
       Module.Finite.equiv (e n).symm⟩
 
-/-- `Ext`-finiteness into a finite biproduct is equivalent to `Ext`-finiteness into each
+/-- {name}`Ext`-finiteness into a finite biproduct is equivalent to {name}`Ext`-finiteness into each
 summand. -/
 @[simp]
 theorem isExtFinite_biproduct_right_iff (X : C) (Y : J → C) :
@@ -126,8 +131,8 @@ theorem isExtBoundedBy_biproduct_right_iff (X : C) (Y : J → C) (N : ℕ) :
     have := fun i ↦ (h i).subsingleton hn
     exact (e n).toEquiv.subsingleton
 
-/-- Eventual `Ext`-vanishing out of a finite biproduct is equivalent to eventual vanishing out of
-every summand. -/
+/-- Eventual {name}`Ext`-vanishing out of a finite biproduct is equivalent to eventual vanishing out
+of every summand. -/
 @[simp]
 theorem isExtBounded_biproduct_left_iff (X : J → C) (Y : C) :
     IsExtBounded.{w} (⨁ X) Y ↔ ∀ i, IsExtBounded.{w} (X i) Y := by
@@ -138,7 +143,7 @@ theorem isExtBounded_biproduct_left_iff (X : J → C) (Y : C) :
     obtain ⟨N, hN⟩ := exists_forall_isExtBoundedBy h
     exact ⟨N, (isExtBoundedBy_biproduct_left_iff X Y N).2 hN⟩
 
-/-- Eventual `Ext`-vanishing into a finite biproduct is equivalent to eventual vanishing into
+/-- Eventual {name}`Ext`-vanishing into a finite biproduct is equivalent to eventual vanishing into
 every summand. -/
 @[simp]
 theorem isExtBounded_biproduct_right_iff (X : C) (Y : J → C) :
@@ -178,7 +183,7 @@ end Admissibility
 
 variable [Fintype J]
 
-/-- Truncated alternating sums out of a finite biproduct of `Ext`-finite summands add up. -/
+/-- Truncated alternating sums out of a finite biproduct of {name}`Ext`-finite summands add up. -/
 private theorem truncatedExtEuler_biproduct_left {X : J → C} {Y : C}
     (h : ∀ i, IsExtFinite.{w} k (X i) Y) (N : ℕ) :
     truncatedExtEuler.{w} k (⨁ X) Y N = ∑ i, truncatedExtEuler.{w} k (X i) Y N := by
@@ -191,7 +196,7 @@ private theorem truncatedExtEuler_biproduct_left {X : J → C} {Y : C}
       Module.finrank_pi_fintype, Nat.cast_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
     simp only [truncatedExtEuler_succ]
 
-/-- Truncated alternating sums into a finite biproduct of `Ext`-finite summands add up. -/
+/-- Truncated alternating sums into a finite biproduct of {name}`Ext`-finite summands add up. -/
 private theorem truncatedExtEuler_biproduct_right {X : C} {Y : J → C}
     (h : ∀ i, IsExtFinite.{w} k X (Y i)) (N : ℕ) :
     truncatedExtEuler.{w} k X (⨁ Y) N = ∑ i, truncatedExtEuler.{w} k X (Y i) N := by
@@ -205,7 +210,7 @@ private theorem truncatedExtEuler_biproduct_right {X : C} {Y : J → C}
     simp only [truncatedExtEuler_succ]
 
 /-- The Ext-Euler characteristic is additive on finite sums in the first variable:
-`χ(⨁ Xᵢ, Y) = ∑ χ(Xᵢ, Y)`. -/
+$`\chi(\bigoplus_i X_i, Y) = \sum_i \chi(X_i, Y)`. -/
 @[simp]
 theorem extEuler_biproduct_left {X : J → C} {Y : C}
     (hsum : IsEulerAdmissible.{w} k (⨁ X) Y) :
@@ -218,7 +223,7 @@ theorem extEuler_biproduct_left {X : J → C} {Y : C}
   exact Finset.sum_congr rfl fun i _ ↦ (extEuler_eq k (h i) (hN i)).symm
 
 /-- The Ext-Euler characteristic is additive on finite sums in the second variable:
-`χ(X, ⨁ Yᵢ) = ∑ χ(X, Yᵢ)`. -/
+$`\chi(X, \bigoplus_i Y_i) = \sum_i \chi(X, Y_i)`. -/
 @[simp]
 theorem extEuler_biproduct_right {X : C} {Y : J → C}
     (hsum : IsEulerAdmissible.{w} k X (⨁ Y)) :

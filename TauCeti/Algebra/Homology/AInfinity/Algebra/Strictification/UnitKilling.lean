@@ -9,29 +9,38 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Strictification.Stashef
 public import TauCeti.Algebra.Module.GradedModule.Dual.Basic
 -- Private: `MultilinearMap.curryMid` is used only to assemble the private unit-killing cochain.
 import Mathlib.LinearAlgebra.Multilinear.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Arity-by-arity unit elimination on minimal `A∞` algebras
+# Arity-by-arity unit elimination on minimal $`A_\infty` algebras
 
-Given a minimal `A∞` algebra `𝒜` over `R`, a cohomological unit `e`, and `π ∈ 𝒜.grading.dualPiece 0`
-with `π e = 1` satisfying `KillsUnitUpTo 𝒜 e (m + 2)`, this module extends `KillsUnitUpTo` to
-`m + 3` without changing the grading, minimality, or `taylor` on `filtration R A (m + 2)`. For each
-slot `0 ≤ j < m + 2`, `TauCeti.AInfinityAlgebra.gauge` with a degree-zero cochain of arity `m + 2`
-that evaluates `π` at `j` and duplicates `e` into `m_{m+3}(…, e, e, …)` kills `e` at slot `j` while
-preserving `KillsUnitBeforeSlot` below `j`; `IsMinimal.taylor_of_tprod_last_eq_zero` then kills the
-final slot `m + 2` automatically.
+Given a minimal $`A_\infty` algebra $`\mathcal{A}` over $`R`, a cohomological unit $`e`, and $`\pi`
+in the degree-zero dual piece of the grading of $`\mathcal{A}` with $`\pi e = 1` satisfying the
+condition {name}`TauCeti.AInfinityAlgebra.KillsUnitUpTo` for $`\mathcal{A}`, $`e` and $`m + 2`, this
+module extends {name}`TauCeti.AInfinityAlgebra.KillsUnitUpTo` to $`m + 3` without changing the
+grading, minimality, or {name}`TauCeti.AInfinityAlgebra.taylor` on
+$`\operatorname{filtration}(R, A, m + 2)`. For each slot $`0 \le j < m + 2`,
+{name}`TauCeti.AInfinityAlgebra.gauge` with a degree-zero cochain of arity $`m + 2` that evaluates
+$`\pi` at $`j` and duplicates $`e` into $`m_{m+3}(\ldots, e, e, \ldots)` kills $`e` at slot $`j`
+while preserving {name}`TauCeti.AInfinityAlgebra.KillsUnitBeforeSlot` below $`j`;
+{name (full := TauCeti.AInfinityAlgebra.IsMinimal.taylor_of_tprod_last_eq_zero)}`IsMinimal.taylor_of_tprod_last_eq_zero`
+then kills the final slot $`m + 2` automatically.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.IsMinimal.exists_killsUnitUpTo_isIso_of_mem_dualPiece`: extends
-  `KillsUnitUpTo e` from `m + 2` to `m + 3` via an `A∞` isomorphism whose Taylor map is `letter` on
-  `filtration R A (m + 1)`.
+* {forward}`TauCeti.AInfinityAlgebra.IsMinimal.exists_killsUnitUpTo_isIso_of_mem_dualPiece`: extends
+  {name (full := TauCeti.AInfinityAlgebra.KillsUnitUpTo)}`KillsUnitUpTo` for $`e` from $`m + 2` to
+  $`m + 3` via an $`A_\infty` isomorphism whose Taylor map is
+  {name}`TauCeti.ReducedTensorWords.letter` on $`\operatorname{filtration}(R, A, m + 1)`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1, 3.3, and 3.6.
-* K. Lefèvre-Hasegawa, *Sur les `A∞`-catégories*, Ph.D. thesis, Université Paris 7 (2003), Ch. 3.
-* P. Seidel, *Fukaya Categories and Picard--Lefschetz Theory* (2008), Chapter I, Section 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1, 3.3, and 3.6.
+* K. Lefèvre-Hasegawa, _Sur les $`A_\infty`-catégories_, Ph.D. thesis, Université Paris 7 (2003),
+  Ch. 3.
+* P. Seidel, _Fukaya Categories and Picard--Lefschetz Theory_ (2008), Chapter I, Section 2.
 -/
 
 public section
@@ -68,7 +77,8 @@ private noncomputable def unitKillingMultilinear (𝒜 : AInfinityAlgebra R A) (
     if r.val < j.val then (𝒜.grading.shift 1).koszulTwist 1
     else if r = j then LinearMap.toSpanSingleton R A e ∘ₗ π else LinearMap.id)
 
-/-- The degree-zero suspended cochain in arity `m + 2` that eliminates `e` at slot `j`. -/
+/-- The degree-zero suspended cochain in arity $`m + 2` that eliminates {lean}`e` at slot {lean}`j`.
+-/
 private noncomputable def unitKillingCochain (𝒜 : AInfinityAlgebra R A) (e : A)
     (π : Module.Dual R A) (m : ℕ) (j : Fin (m + 2)) : ReducedTensorWords R A →ₗ[R] A :=
   PiTensorProduct.lift (unitKillingMultilinear 𝒜 e π m j) ∘ₗ component R A ⟨m + 2, by omega⟩
@@ -186,7 +196,7 @@ private theorem unitKillingCochain_of_tprod_eq_zero_of_lt {𝒜 : AInfinityAlgeb
     killsUnitBeforeSlot_iff.1 hIH _ i.castSucc hij (Function.update_self _ _ _),
     smul_zero, smul_zero, neg_zero]
 
-/-! ### Hochschild differential of `unitKillingCochain` -/
+/-! ### Hochschild differential of {forward}`TauCeti.AInfinityAlgebra.unitKillingCochain` -/
 
 private theorem taylor_gradedCoderiv_unitKillingCochain (𝒜 : AInfinityAlgebra R A) (e : A)
     (π : Module.Dual R A) (m : ℕ) (j : Fin (m + 2)) {w : Fin (m + 3) → A} {𝒟 : Fin (m + 3) → ℤ}
@@ -535,12 +545,15 @@ private theorem exists_gauge_kill_slots {𝒜 : AInfinityAlgebra R A} (h𝒜 : �
         (hg₁_filt z hz), hg₁_iso.comp hg₂_iso,
       by rw [AInfinityHom.linearPart_comp, hg₁_lin, hg₂_lin, LinearMap.comp_id]⟩
 
-/-- **Arity-`m + 3` unit elimination on a minimal `A∞` algebra.** Given a minimal `A∞` algebra `𝒜`,
-a cohomological unit `e`, and `π ∈ 𝒜.grading.dualPiece 0` with `π e = 1`, if
-`𝒜.KillsUnitUpTo e (m + 2)` holds, then there exist a minimal `A∞` structure `𝒜'` with the same
-grading satisfying `𝒜'.KillsUnitUpTo e (m + 3)` and an `A∞` isomorphism `g : 𝒜' ⟶ 𝒜` with
-`g.linearPart = id` agreeing with `𝒜` on `filtration (m + 2)` and with `letter` on
-`filtration (m + 1)`. -/
+/-- *Arity-$`m + 3` unit elimination on a minimal $`A_\infty` algebra.* Given a minimal $`A_\infty`
+algebra {lean}`𝒜`, a cohomological unit {lean}`e`, and {lean}`π ∈ 𝒜.grading.dualPiece 0` with
+{lean}`π e = 1`, if {lean}`𝒜.KillsUnitUpTo e (m + 2)` holds, then there exist a minimal $`A_\infty`
+structure $`\mathcal{A}'` with the same grading such that {name}`KillsUnitUpTo` holds for
+$`\mathcal{A}'`, {lean}`e` and {lean}`m + 3`, and an $`A_\infty` isomorphism
+$`g : \mathcal{A}' \longrightarrow \mathcal{A}` with the
+{name}`TauCeti.AInfinityHom.linearPart` of $`g` equal to $`\operatorname{id}` agreeing with
+{lean}`𝒜` on $`\operatorname{filtration}(m + 2)` and with {name}`letter` on
+$`\operatorname{filtration}(m + 1)`. -/
 theorem IsMinimal.exists_killsUnitUpTo_isIso_of_mem_dualPiece {𝒜 : AInfinityAlgebra R A}
     (h𝒜 : 𝒜.IsMinimal) {e : A} (he : 𝒜.CohomologicalUnit e) {π : Module.Dual R A}
     (hπ : π ∈ 𝒜.grading.dualPiece 0) (hπe : π e = 1) (m : ℕ) (hlow : 𝒜.KillsUnitUpTo e (m + 2)) :

@@ -8,27 +8,29 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Poincare.Basic
 public import Mathlib.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso true
+
 /-!
 # Unbounded bigraded Ext Poincaré power series
 
-The cohomological variable of an Ext Poincaré series is a formal power-series variable.
-Only the internal support in each cohomological degree needs to be finite: the coefficient
-of `tⁿ` is the Laurent polynomial with coefficient `dim_k Extⁿ(X,Y{j})` at `qʲ`.
-In particular, this construction applies when the cohomological support is infinite.
+The cohomological variable of an Ext Poincaré series is a formal power-series variable. Only the
+internal support in each cohomological degree needs to be finite: the coefficient of $`t^n` is the
+Laurent polynomial with coefficient $`\dim_k \operatorname{Ext}^n(X, Y\{j\})` at $`q^j`. In
+particular, this construction applies when the cohomological support is infinite.
 
 Truncating this power series recovers the coefficients of the finite bigraded series.
 The power series is a polynomial exactly when Ext has a uniform cohomological vanishing
 bound. Its diagonal support is equivalent to off-diagonal Ext vanishing, without such a
-bound. The internal exponent here is `j`; applying `LaurentPolynomial.invert` coefficientwise
-gives the target-shift convention `q⁻ʲ` used for Euler characteristics.
+bound. The internal exponent here is $`j`; applying {name}`LaurentPolynomial.invert` coefficientwise
+gives the target-shift convention $`q^{-j}` used for Euler characteristics.
 
-This construction uses `TauCeti.gradedDimension` for each internal slice and Mathlib's
-`PowerSeries.mk` and `PowerSeries.trunc`. It defines no infinite Euler characteristic or
-evaluation of the cohomological variable at `-1`.
+This construction uses {name}`TauCeti.gradedDimension` for each internal slice and Mathlib's
+{name}`PowerSeries.mk` and {name}`PowerSeries.trunc`. It defines no infinite Euler characteristic or
+evaluation of the cohomological variable at $`-1`.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Sections 1.2 and 2.11, for bigraded Ext and Poincaré series.
 -/
 
@@ -53,7 +55,8 @@ noncomputable def bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y) : PowerSeries (LaurentPolynomial ℤ) :=
   PowerSeries.mk fun n ↦ gradedDimension k (GradedExt.{w} e X Y n) (h.finiteLaurentSupport n)
 
-/-- The coefficient of `tⁿ` is the graded dimension of the internal Ext family in degree `n`. -/
+/-- The coefficient of $`t^n` is the graded dimension of the internal Ext family in degree
+{lean}`n`. -/
 @[simp]
 theorem coeff_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y) (n : ℕ) :
@@ -61,7 +64,8 @@ theorem coeff_bigradedExtPoincarePowerSeries
       gradedDimension k (GradedExt.{w} e X Y n) (h.finiteLaurentSupport n) := by
   simp [bigradedExtPoincarePowerSeries]
 
-/-- The coefficient in bidegree `(n,j)` is the actual finite dimension of `Extⁿ(X,Y{j})`. -/
+/-- The coefficient in bidegree $`(n,j)` is the actual finite dimension of
+$`\operatorname{Ext}^n(X, Y\{j\})`. -/
 theorem coeff_coeff_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y) (n : ℕ) (j : ℤ) :
     (PowerSeries.coeff n (bigradedExtPoincarePowerSeries k e h)).coeff j =
@@ -129,7 +133,7 @@ theorem diagonal_bigradedExtPoincarePowerSeries_iff
     let _ := hoff n j hnj
     simp [Module.finrank_zero_of_subsingleton]
 
-/-- Forgetting the internal degree by setting `q = 1` gives the ordinary formal Poincaré
+/-- Forgetting the internal degree by setting $`q = 1` gives the ordinary formal Poincaré
 series of the total Ext dimensions. The cohomological variable remains formal. -/
 theorem map_laurentEval_one_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y) :
@@ -140,8 +144,8 @@ theorem map_laurentEval_one_bigradedExtPoincarePowerSeries
   intro n
   simp
 
-/-- The coefficient of `tⁿ` in the internally specialized series is the total finite
-dimension of the internal Ext pieces in cohomological degree `n`. -/
+/-- The coefficient of $`t^n` in the internally specialized series is the total finite
+dimension of the internal Ext pieces in cohomological degree {lean}`n`. -/
 theorem coeff_map_laurentEval_one_bigradedExtPoincarePowerSeries
     (h : IsGradedExtInternallyFinite.{w} k e X Y) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.map (laurentEval (1 : ℤˣ)).toRingHom

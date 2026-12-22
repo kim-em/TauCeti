@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.Embedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The embedding `i ↦ i + k` of `ComplexShape.up A`
+# The embedding $`i \mapsto i + k` of {name}`ComplexShape.up` $`A`
 
 Extending or restricting a cochain complex indexed by an additive commutative right-cancellative
-semigroup `A` with `1` along the translation embedding `i ↦ i + k` of `ComplexShape.up A` into
-itself shifts degrees without changing differentials (with zero objects outside the image when
-extending). This is Mathlib's `ComplexShape.embeddingUp'Add 1 k`, restated for the shape
-`ComplexShape.up A` (which is only definitionally `ComplexShape.up' 1`) so that it applies directly
-to `CochainComplex C A` and rewriting and instance synthesis work there without shape mismatches.
+semigroup $`A` with $`1` along the translation embedding $`i \mapsto i + k` of
+{name}`ComplexShape.up` $`A` into itself shifts degrees without changing differentials (with zero
+objects outside the image when extending). This is Mathlib's
+{forward_lean}`ComplexShape.embeddingUp'Add 1 k`, restated for the shape {name}`ComplexShape.up`
+$`A` (which is only definitionally {lean}`ComplexShape.up' 1`) so that it applies directly to
+cochain complexes in $`C` indexed by $`A` and rewriting and instance synthesis work there without
+shape mismatches.
 
 ## Main definitions
 
-* `ComplexShape.embeddingUpAdd`: the embedding `i ↦ i + k` of `ComplexShape.up A`.
+* {forward}`ComplexShape.embeddingUpAdd`: the embedding $`i \mapsto i + k` of
+  {name}`ComplexShape.up` $`A`.
 -/
 
 public section
@@ -30,8 +36,9 @@ section
 
 variable {A : Type*} [AddCommSemigroup A] [IsRightCancelAdd A] [One A]
 
-/-- The embedding `i ↦ i + k` of `ComplexShape.up A` into itself: Mathlib's
-`ComplexShape.embeddingUp'Add 1 k`, since `ComplexShape.up A` unfolds to `up' 1`. -/
+/-- The embedding $`i \mapsto i + k` of {lean}`ComplexShape.up A` into itself: Mathlib's
+{lean}`ComplexShape.embeddingUp'Add 1 k`, since {lean}`ComplexShape.up A` unfolds to {lean}`up' 1`.
+-/
 def embeddingUpAdd (k : A) : (ComplexShape.up A).Embedding (ComplexShape.up A) :=
   embeddingUp'Add (1 : A) k
 

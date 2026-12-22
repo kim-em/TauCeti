@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps and homotopy uniqueness for augmented exact complexes
@@ -15,24 +18,24 @@ epimorphically augmented chain complex resolving that object. Only the target mu
 this allows, for example, comparison of a Koszul complex with a resolution of its quotient
 without requiring the sequence defining the Koszul complex to be regular.
 
-`ChainComplex.liftToAugmented` constructs the comparison from a degree-zero map annihilating
-the first differential. `ChainComplex.liftToAugmented_comp` expresses the compatibility as an
-equality of chain maps to the single complex. The construction adapts Mathlib's
-`CategoryTheory.ProjectiveResolution.lift` by Markus Himmel, Kim Morrison, Jakob von Raumer
+{forward}`ChainComplex.liftToAugmented` constructs the comparison from a degree-zero map
+annihilating the first differential. {forward}`ChainComplex.liftToAugmented_comp` expresses the
+compatibility as an equality of chain maps to the single complex. The construction adapts Mathlib's
+{name}`CategoryTheory.ProjectiveResolution.lift` by Markus Himmel, Kim Morrison, Jakob von Raumer
 and Joël Riou, reusing its inductive chain-map constructor and exact lifting from projectives.
 
-`ChainComplex.homotopyOfCompAugmentationEq` shows that maps agreeing after augmentation are
+{forward}`ChainComplex.homotopyOfCompAugmentationEq` shows that maps agreeing after augmentation are
 homotopic, without requiring the augmentation to be epimorphic. The target terms need not be
 projective. In particular, this applies to the restriction of a projective resolution along
 an arbitrary group homomorphism, even when restriction fails to preserve projective objects.
 The homotopy construction follows Kim Morrison and Joël Riou's
-`CategoryTheory.ProjectiveResolution.liftHomotopyZero` in Mathlib, using only the exactness
-assumptions on its target. The induction is Mathlib's `Homotopy.mkInductive`.
+{name}`CategoryTheory.ProjectiveResolution.liftHomotopyZero` in Mathlib, using only the exactness
+assumptions on its target. The induction is Mathlib's {name}`Homotopy.mkInductive`.
 
 ## References
 
 * The Stacks Project, Lemma 10.71.4 (00LS), comparison with an exact complex.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 2.2,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 2.2,
   the comparison theorem for resolutions.
 -/
 

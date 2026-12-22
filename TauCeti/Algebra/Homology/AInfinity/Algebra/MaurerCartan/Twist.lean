@@ -8,66 +8,77 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.CoaugmentedBar
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.MaurerCartan
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Insertion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting an `A∞` algebra by a Maurer--Cartan element
+# Twisting an $`A_\infty` algebra by a Maurer--Cartan element
 
-Let `α` be a Maurer--Cartan element of an `A∞` algebra `A`.  The **twisted** operations insert
-copies of `α` in all possible ways: on the suspended bar construction, the twisted Taylor map is
+Let $`\alpha` be a Maurer--Cartan element of an $`A_\infty` algebra $`A`. The *twisted* operations
+insert copies of $`\alpha` in all possible ways: on the suspended bar construction, the twisted
+Taylor map is
 
-`b^α (x₁ ⋯ xₙ) = ∑_{k₀, …, kₙ} b (α^{k₀} x₁ α^{k₁} ⋯ xₙ α^{kₙ})`,
+$`b^{\alpha}(x_1 \cdots x_n) = \sum_{k_0, \ldots, k_n} b(\alpha^{k_0} x_1 \alpha^{k_1} \cdots x_n \alpha^{k_n})`,
 
-where `b` is the Taylor map of `A`.  Since `α` has degree one, its suspension has degree zero, so
-no Koszul signs arise in this suspended formula; unsuspended, the signs are those of
-`TauCeti.AInfinityAlgebra.taylor_of_tprod`.  The arity-zero part of the same sum is the
-Maurer--Cartan sum `∑ₖ b(α^k)`, which vanishes: this is what keeps the twisted structure uncurved.
+where $`b` is the Taylor map of $`A`. Since $`\alpha` has degree one, its suspension has degree
+zero, so no Koszul signs arise in this suspended formula; unsuspended, the signs are those of
+{name}`TauCeti.AInfinityAlgebra.taylor_of_tprod`. The arity-zero part of the same sum is the
+Maurer--Cartan sum $`\sum_k b(\alpha^k)`, which vanishes: this is what keeps the twisted structure
+uncurved.
 
-On a bare graded module the sum over `k₀, …, kₙ` is infinite, so this file works in the
-arity-nilpotent regime.  An **insertion bound** for `α` is a number `T` such that, for every
-`t ≥ T`, `b` vanishes on the sum of all the insertions of `t` copies of `α` into any word
-(`TauCeti.AInfinityAlgebra.IsInsertionBound`).  Then the twisted Taylor map is the finite sum of the
-terms with fewer than `T` insertions, `TauCeti.AInfinityAlgebra.twistTaylor`.  Every algebra whose
-operations vanish above some arity, in particular every DG algebra, admits an insertion bound for
-every element (`TauCeti.AInfinityAlgebra.isInsertionBound_of_m_eq_zero`).
+On a bare graded module the sum over $`k_0, \ldots, k_n` is infinite, so this file works in the
+arity-nilpotent regime. An *insertion bound* for $`\alpha` is a number $`T` such that, for every
+$`t \ge T`, $`b` vanishes on the sum of all the insertions of $`t` copies of $`\alpha` into any word
+({forward}`TauCeti.AInfinityAlgebra.IsInsertionBound`). Then the twisted Taylor map is the finite
+sum of the terms with fewer than $`T` insertions, {forward}`TauCeti.AInfinityAlgebra.twistTaylor`.
+Every algebra whose operations vanish above some arity, in particular every DG algebra, admits an
+insertion bound for every element
+({forward}`TauCeti.AInfinityAlgebra.isInsertionBound_of_m_eq_zero`).
 
-The twisted Taylor map satisfies the bar equation, so it defines an `A∞` algebra
-`TauCeti.AInfinityAlgebra.twist`.  The proof does not expand the Stasheff identities.  Writing
-`Insₜ` for the insertion of `t` copies of `α` into tensor words, the coderivation `Eᵥ` with Taylor
-map `b ∘ Insᵥ` satisfies `b̂ ∘ Insₜ = ∑_{u + v = t} Insᵤ ∘ Eᵥ`, where `b̂` is the bar differential
-(`TauCeti.TensorWords.IsGradedCoderivation.comp_insertions`).  The twisted bar differential is
-`∑ᵥ Eᵥ` up to the curvature term inserting the Maurer--Cartan sum, which vanishes, so the twisted
-Taylor map after the twisted bar differential is `∑ₜ b ∘ b̂ ∘ Insₜ`, which vanishes because `b̂`
-squares to zero.
+The twisted Taylor map satisfies the bar equation, so it defines an $`A_\infty` algebra
+{forward}`TauCeti.AInfinityAlgebra.twist`. The proof does not expand the Stasheff identities.
+Writing $`\operatorname{Ins}_t` for the insertion of $`t` copies of $`\alpha` into tensor words, the
+coderivation $`E_v` with Taylor map $`b \circ \operatorname{Ins}_v` satisfies
+$`\hat{b} \circ \operatorname{Ins}_t = \sum_{u + v = t} \operatorname{Ins}_u \circ E_v`, where
+$`\hat{b}` is the bar differential
+({name}`TauCeti.TensorWords.IsGradedCoderivation.comp_insertions`). The twisted bar differential is
+$`\sum_v E_v` up to the curvature term inserting the Maurer--Cartan sum, which vanishes, so the
+twisted Taylor map after the twisted bar differential is
+$`\sum_t b \circ \hat{b} \circ \operatorname{Ins}_t`, which vanishes because $`\hat{b}` squares to
+zero.
 
 For a DG algebra the twist is the familiar one: the twisted differential is
-`d^α x = d x - α x + (-1)^|x| x α`, that is `d - [α, -]`, and the product is unchanged.
+$`d^{\alpha} x = d x - \alpha x + (-1)^{|x|} x \alpha`, that is $`d - [\alpha, -]`, and the product
+is unchanged.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.insertionTaylor`: the Taylor map after inserting `t` copies of `α`,
-  on all tensor words.
-* `TauCeti.AInfinityAlgebra.IsInsertionBound`: the Taylor map vanishes after `t` insertions for
-  every `t ≥ T`.
-* `TauCeti.AInfinityAlgebra.twistTaylor`: the twisted Taylor map.
-* `TauCeti.AInfinityAlgebra.twist`: the `A∞` algebra twisted by a Maurer--Cartan element.
+* {forward}`TauCeti.AInfinityAlgebra.insertionTaylor`: the Taylor map after inserting $`t` copies of
+  $`\alpha`, on all tensor words.
+* {forward}`TauCeti.AInfinityAlgebra.IsInsertionBound`: the Taylor map vanishes after $`t`
+  insertions for every $`t \ge T`.
+* {forward}`TauCeti.AInfinityAlgebra.twistTaylor`: the twisted Taylor map.
+* {forward}`TauCeti.AInfinityAlgebra.twist`: the $`A_\infty` algebra twisted by a Maurer--Cartan
+  element.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.twistTaylor_comp_gradedCoderiv_twistTaylor`: the twisted Taylor map
-  satisfies the bar equation.
-* `TauCeti.AInfinityAlgebra.twist_taylor`: the Taylor map of the twisted algebra.
-* `TauCeti.AInfinityAlgebra.twist_zero`: twisting by zero gives back the algebra.
-* `TauCeti.AInfinityAlgebra.isInsertionBound_of_m_eq_zero`: insertion bounds for algebras with
-  bounded arity.
-* `TauCeti.IsNonUnitalDGAlgebra.twist_m_one_apply`,
-  `TauCeti.IsNonUnitalDGAlgebra.twist_m_one_apply_of_mem` and
-  `TauCeti.IsNonUnitalDGAlgebra.twist_m_two_apply`: the twisted differential and product of a DG
-  algebra.
+* {forward}`TauCeti.AInfinityAlgebra.twistTaylor_comp_gradedCoderiv_twistTaylor`: the twisted Taylor
+  map satisfies the bar equation.
+* {forward}`TauCeti.AInfinityAlgebra.twist_taylor`: the Taylor map of the twisted algebra.
+* {forward}`TauCeti.AInfinityAlgebra.twist_zero`: twisting by zero gives back the algebra.
+* {forward}`TauCeti.AInfinityAlgebra.isInsertionBound_of_m_eq_zero`: insertion bounds for algebras
+  with bounded arity.
+* {forward}`TauCeti.IsNonUnitalDGAlgebra.twist_m_one_apply`,
+  {forward}`TauCeti.IsNonUnitalDGAlgebra.twist_m_one_apply_of_mem` and
+  {forward}`TauCeti.IsNonUnitalDGAlgebra.twist_m_two_apply`: the twisted differential and product of
+  a DG algebra.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.6 and 7.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.6 and 7.6.
 -/
 
 public section
@@ -85,9 +96,11 @@ open TensorWords
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
   (𝒜 : AInfinityAlgebra R A)
 
-/-- The suspended Taylor map of `𝒜` after inserting `t` copies of `α`, on all tensor words:
-`x₁ ⋯ xₙ ↦ ∑_{k₀ + ⋯ + kₙ = t} b (α^{k₀} x₁ α^{k₁} ⋯ xₙ α^{kₙ})`.  On the empty word it is
-`b (α ⋯ α)`, the arity-`t` term of the suspended Maurer--Cartan sum. -/
+/-- The suspended Taylor map of {lean}`𝒜` after inserting {lean}`t` copies of {lean}`α`, on all
+tensor words:
+$`x_1 \cdots x_n \mapsto \sum_{k_0 + \cdots + k_n = t} b(\alpha^{k_0} x_1 \alpha^{k_1} \cdots x_n \alpha^{k_n})`.
+On the empty word it is $`b (\alpha \cdots \alpha)`, the arity-{lean}`t` term of the suspended
+Maurer--Cartan sum. -/
 noncomputable def insertionTaylor (α : A) (t : ℕ) : TensorWords R A →ₗ[R] A :=
   𝒜.taylor ∘ₗ reducedProjection R A ∘ₗ insertions R α t
 
@@ -95,16 +108,16 @@ theorem insertionTaylor_apply (α : A) (t : ℕ) (w : TensorWords R A) :
     𝒜.insertionTaylor α t w = 𝒜.taylor (reducedProjection R A (insertions R α t w)) :=
   (rfl)
 
-/-- Inserting no copies of `α` gives back the Taylor map. -/
+/-- Inserting no copies of {lean}`α` gives back the Taylor map. -/
 @[simp]
 theorem insertionTaylor_zero (α : A) :
     𝒜.insertionTaylor α 0 = 𝒜.taylor ∘ₗ reducedProjection R A := by
   rw [insertionTaylor, insertions_zero, LinearMap.comp_id]
 
-/-- An **insertion bound** for `α`: for every `t ≥ T`, the Taylor map vanishes on the sum of all the
-insertions of `t` copies of `α` into any word, the empty word included, that is
-`𝒜.insertionTaylor α t = 0`.  This makes the twisted operations, and the Maurer--Cartan sum,
-finite sums. -/
+/-- An *insertion bound* for {lean}`α`: for every $`t \ge T`, the Taylor map vanishes on the sum of
+all the insertions of $`t` copies of {lean}`α` into any word, the empty word included, that is
+{lean}`∀ t ≥ T, 𝒜.insertionTaylor α t = 0`. This makes the twisted operations, and the
+Maurer--Cartan sum, finite sums. -/
 def IsInsertionBound (α : A) (T : ℕ) : Prop :=
   ∀ t, T ≤ t → 𝒜.insertionTaylor α t = 0
 
@@ -112,8 +125,8 @@ theorem isInsertionBound_iff (α : A) (T : ℕ) :
     𝒜.IsInsertionBound α T ↔ ∀ t, T ≤ t → 𝒜.insertionTaylor α t = 0 :=
   Iff.rfl
 
-/-- The **twisted Taylor map**: the suspended Taylor map with fewer than `T` copies of `α` inserted
-in all possible ways. -/
+/-- The *twisted Taylor map*: the suspended Taylor map with fewer than {lean}`T` copies of {lean}`α`
+inserted in all possible ways. -/
 noncomputable def twistTaylor (α : A) (T : ℕ) : ReducedTensorWords R A →ₗ[R] A :=
   ∑ t ∈ Finset.range T, 𝒜.insertionTaylor α t ∘ₗ reducedInclusion R A
 
@@ -129,7 +142,7 @@ theorem IsInsertionBound.mono {α : A} {T T' : ℕ} (hT : 𝒜.IsInsertionBound 
   fun t ht ↦ hT t (h.trans ht)
 
 /-- The twisted Taylor map does not depend on the insertion bound: the sum with cutoff an insertion
-bound `T` equals the sum with any larger cutoff `T'`. -/
+bound {lean}`T` equals the sum with any larger cutoff {lean}`T'`. -/
 theorem IsInsertionBound.twistTaylor_eq {α : A} {T T' : ℕ} (hT : 𝒜.IsInsertionBound α T)
     (hTT' : T ≤ T') : 𝒜.twistTaylor α T' = 𝒜.twistTaylor α T := by
   rw [twistTaylor, twistTaylor]
@@ -154,8 +167,8 @@ theorem isHomogeneous_twistTaylor {α : A} (hα : α ∈ 𝒜.grading.piece 1) (
 /-! ### Algebras of bounded arity -/
 
 variable (𝒜) in
-/-- Inserting `t` copies of `α` into a word of length `n` gives words of length `n + t`, which the
-Taylor map kills when the operation of that arity vanishes. -/
+/-- Inserting {lean}`t` copies of {lean}`α` into a word of length {lean}`n` gives words of length
+$`n + t`, which the Taylor map kills when the operation of that arity vanishes. -/
 theorem insertionTaylor_comp_of_eq_zero_of_m_eq_zero (α : A) {n t : ℕ} (h : 𝒜.m (n + t) = 0) :
     𝒜.insertionTaylor α t ∘ₗ of R A n = 0 := by
   rcases Nat.eq_zero_or_pos (n + t) with h0 | hpos
@@ -168,15 +181,16 @@ theorem insertionTaylor_comp_of_eq_zero_of_m_eq_zero (α : A) {n t : ℕ} (h : �
     exact LinearMap.congr_fun (𝒜.taylor_comp_of_eq_zero_of_m_eq_zero ⟨n + t, hpos⟩ h) y
 
 variable (𝒜) in
-/-- `TauCeti.AInfinityAlgebra.insertionTaylor_comp_of_eq_zero_of_m_eq_zero`, applied to a word. -/
+/-- {name}`TauCeti.AInfinityAlgebra.insertionTaylor_comp_of_eq_zero_of_m_eq_zero`, applied to a
+word. -/
 theorem insertionTaylor_of_eq_zero_of_m_eq_zero (α : A) {n t : ℕ} (h : 𝒜.m (n + t) = 0)
     (z : TensorPower R n A) : 𝒜.insertionTaylor α t (of R A n z) = 0 :=
   LinearMap.congr_fun (𝒜.insertionTaylor_comp_of_eq_zero_of_m_eq_zero α h) z
 
 variable (𝒜) in
-/-- **Algebras of bounded arity admit insertion bounds.**  If the operations of `𝒜` vanish above
-arity `N`, then `N + 1` is an insertion bound for every element.  This covers DG algebras, with
-`N = 2`. -/
+/-- *Algebras of bounded arity admit insertion bounds.* If the operations of {lean}`𝒜` vanish above
+arity {lean}`N`, then $`N + 1` is an insertion bound for every element. This covers DG algebras,
+with $`N = 2`. -/
 theorem isInsertionBound_of_m_eq_zero {N : ℕ} (hN : ∀ n, N < n → 𝒜.m n = 0) (α : A) :
     𝒜.IsInsertionBound α (N + 1) := fun t ht ↦
   DirectSum.linearMap_ext R fun n ↦ by
@@ -185,8 +199,8 @@ theorem isInsertionBound_of_m_eq_zero {N : ℕ} (hN : ∀ n, N < n → 𝒜.m n 
 
 /-! ### The bar equation -/
 
-/-- On the empty word, the Taylor map after inserting `n + 1` copies of `α` is the Taylor map on the
-word `α ⋯ α`. -/
+/-- On the empty word, the Taylor map after inserting $`n + 1` copies of {lean}`α` is the Taylor map
+on the word $`\alpha \cdots \alpha`. -/
 @[simp]
 theorem insertionTaylor_succ_apply_one (α : A) (n : ℕ) :
     𝒜.insertionTaylor α (n + 1) 1 =
@@ -213,15 +227,15 @@ theorem IsInsertionBound.sum_insertionTaylor_one {α : A} {T : ℕ}
   simp only [insertionTaylor_succ_apply_one, hsum, insertionTaylor_zero, LinearMap.comp_apply,
     reducedProjection_one, map_zero, add_zero]
 
-/-- The insertion coderivations, the coderivations whose Taylor maps are the Taylor map of `𝒜`
-after inserting `v` copies of `α`, vanish beyond an insertion bound. -/
+/-- The insertion coderivations, the coderivations whose Taylor maps are the Taylor map of {lean}`𝒜`
+after inserting {lean}`v` copies of {lean}`α`, vanish beyond an insertion bound. -/
 private theorem IsInsertionBound.gradedCoderiv_insertionTaylor_eq_zero {α : A} {T : ℕ}
     (hT : 𝒜.IsInsertionBound α T) {v : ℕ} (hv : T ≤ v) :
     gradedCoderiv (𝒜.grading.shift 1) (𝒜.insertionTaylor α v) 1 = 0 := by
   rw [hT v hv, gradedCoderiv_zero_left]
 
-/-- **The twisted Taylor map satisfies the bar equation**: for a Maurer--Cartan element `α` with an
-insertion bound, the twisted Taylor map vanishes after its own graded Taylor expansion. -/
+/-- *The twisted Taylor map satisfies the bar equation*: for a Maurer--Cartan element {lean}`α` with
+an insertion bound, the twisted Taylor map vanishes after its own graded Taylor expansion. -/
 theorem twistTaylor_comp_gradedCoderiv_twistTaylor {α : A} (hα : 𝒜.IsMaurerCartan α) {T : ℕ}
     (hT : 𝒜.IsInsertionBound α T) :
     𝒜.twistTaylor α T ∘ₗ
@@ -277,8 +291,9 @@ theorem twistTaylor_comp_gradedCoderiv_twistTaylor {α : A} (hα : 𝒜.IsMaurer
 /-! ### The twisted algebra -/
 
 variable (𝒜) in
-/-- **The `A∞` algebra twisted by a Maurer--Cartan element** `α` with insertion bound `T`: the same
-graded module, with the twisted Taylor map `b^α (x₁ ⋯ xₙ) = ∑ b (α^{k₀} x₁ α^{k₁} ⋯ xₙ α^{kₙ})`. -/
+/-- *The $`A_\infty` algebra twisted by a Maurer--Cartan element* {lean}`α` with insertion bound
+{lean}`T`: the same graded module, with the twisted Taylor map
+$`b^{\alpha}(x_1 \cdots x_n) = \sum b(\alpha^{k_0} x_1 \alpha^{k_1} \cdots x_n \alpha^{k_n})`. -/
 noncomputable def twist (α : A) (hα : 𝒜.IsMaurerCartan α) (T : ℕ) (hT : 𝒜.IsInsertionBound α T) :
     AInfinityAlgebra R A :=
   ofTaylor 𝒜.grading (𝒜.twistTaylor α T) (isHomogeneous_twistTaylor hα.mem_piece_one T) <| by
@@ -332,8 +347,9 @@ theorem isInsertionBound_toAInfinityAlgebra (h : IsNonUnitalDGAlgebra 𝒜 d) (�
   h.toAInfinityAlgebra.isInsertionBound_of_m_eq_zero (N := 2)
     (fun _ hn ↦ h.toAInfinityAlgebra_m_of_three_le hn) α
 
-/-- **The twisted differential of a DG algebra** is `d - [α, -]`:
-`d^α x = d x - α x + κ(x) α`, where `κ` is the Koszul sign `x ↦ (-1)^|x| x`. -/
+/-- *The twisted differential of a DG algebra* is $`d - [\alpha, -]`:
+$`d^{\alpha} x = d x - \alpha x + \kappa(x) \alpha`, where $`\kappa` is the Koszul sign
+$`x \mapsto (-1)^{|x|} x`. -/
 theorem twist_m_one_apply (h : IsNonUnitalDGAlgebra 𝒜 d) {α : A}
     (hα : h.toAInfinityAlgebra.IsMaurerCartan α) (x : A) :
     (h.toAInfinityAlgebra.twist α hα 3 (h.isInsertionBound_toAInfinityAlgebra α)).m 1 ![x] =
@@ -358,8 +374,8 @@ theorem twist_m_one_apply (h : IsNonUnitalDGAlgebra 𝒜 d) {α : A}
     Int.cast_one, neg_one_smul, neg_mul]
   abel
 
-/-- **The twisted differential of a DG algebra** on an element `x` of degree `p`:
-`d^α x = d x - α x + (-1)^p x α`. -/
+/-- *The twisted differential of a DG algebra* on an element {lean}`x` of degree {lean}`p`:
+$`d^{\alpha} x = d x - \alpha x + (-1)^p x \alpha`. -/
 theorem twist_m_one_apply_of_mem (h : IsNonUnitalDGAlgebra 𝒜 d) {α : A}
     (hα : h.toAInfinityAlgebra.IsMaurerCartan α) {p : ℤ} {x : A} (hx : x ∈ 𝒜 p) :
     (h.toAInfinityAlgebra.twist α hα 3 (h.isInsertionBound_toAInfinityAlgebra α)).m 1 ![x] =
@@ -367,7 +383,7 @@ theorem twist_m_one_apply_of_mem (h : IsNonUnitalDGAlgebra 𝒜 d) {α : A}
   rw [twist_m_one_apply, InternalGrading.koszulTwist_ofDecomposition_apply_of_mem _ hx, one_mul,
     smul_mul_assoc]
 
-/-- **The twisted product of a DG algebra** is the product. -/
+/-- *The twisted product of a DG algebra* is the product. -/
 theorem twist_m_two_apply (h : IsNonUnitalDGAlgebra 𝒜 d) {α : A}
     (hα : h.toAInfinityAlgebra.IsMaurerCartan α) (x y : A) :
     (h.toAInfinityAlgebra.twist α hα 3 (h.isInsertionBound_toAInfinityAlgebra α)).m 2 ![x, y] =

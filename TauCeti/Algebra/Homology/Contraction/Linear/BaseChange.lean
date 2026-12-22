@@ -7,27 +7,32 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.Algebra.Homology.Contraction.Linear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of contractions
 
-Let `A` be an algebra over a commutative ring `R`. Extension of scalars `f ↦ f.baseChange A`,
-from `R`-linear maps `M → N` to `A`-linear maps `A ⊗[R] M → A ⊗[R] N`, is additive and preserves
-identities and composition (`LinearMap.baseChange_comp`). Every defining equation of a
-contraction is an identity between sums of composites of its maps and the differentials, so a
-contraction of `(M, dM)` onto `(N, dN)` over `R` base changes to a contraction of
-`(A ⊗[R] M, dM.baseChange A)` onto `(A ⊗[R] N, dN.baseChange A)` over `A`, and a special
-contraction to a special contraction.
+Let $`A` be an algebra over a commutative ring $`R`. Extension of scalars
+$`f \mapsto \operatorname{id}_A \otimes f`, from $`R`-linear maps $`M \to N` to $`A`-linear maps
+$`A \otimes_{R} M \to A \otimes_{R} N`, is additive and preserves identities and composition
+({name}`LinearMap.baseChange_comp`). Every defining equation of a contraction is an identity between
+sums of composites of its maps and the differentials, so a contraction of $`(M, d_M)` onto
+$`(N, d_N)` over $`R` base changes to a contraction of
+$`(A \otimes_{R} M, \operatorname{id}_A \otimes d_M)` onto
+$`(A \otimes_{R} N, \operatorname{id}_A \otimes d_N)` over $`A`, and a special contraction to a
+special contraction.
 
-This is how a contraction found over the integers, for instance a Gaussian elimination of a
-complex of free abelian groups, gives one with coefficients in `ℤ ⧸ n` or in a field. The
-homological perturbation transfer along contractions then commutes with the change of
-coefficients (`TauCeti.ChainHypercube.transfer_baseChange`).
+This is how a contraction found over the integers, for instance a Gaussian elimination of a complex
+of free abelian groups, gives one with coefficients in $`\mathbb{Z} / n` or in a field. The
+homological perturbation transfer along contractions then commutes with the change of coefficients
+({name (scope := "TauCeti.Algebra.Homology.Hypercube.BaseChange")}`TauCeti.ChainHypercube.transfer_baseChange`).
 
 ## Main definitions
 
-* `TauCeti.LinearContraction.baseChange`: the base change of a contraction.
-* `TauCeti.LinearSpecialContraction.baseChange`: the base change of a special contraction.
+* {forward}`TauCeti.LinearContraction.baseChange`: the base change of a contraction.
+* {forward}`TauCeti.LinearSpecialContraction.baseChange`: the base change of a special contraction.
 -/
 
 public section
@@ -41,9 +46,11 @@ namespace LinearContraction
 
 variable (A) (c : LinearContraction dM dN)
 
-/-- The **base change of a contraction** `(i, p, h)` of `(M, dM)` onto `(N, dN)` along an
-`R`-algebra `A`: the contraction of `(A ⊗[R] M, dM.baseChange A)` onto
-`(A ⊗[R] N, dN.baseChange A)` whose maps are the base changes of those of `c`. -/
+/-- The *base change of a contraction* $`(i, p, h)` of {lean}`(M, dM)` onto {lean}`(N, dN)` along an
+{lean}`R`-algebra {lean}`A`: the contraction of
+$`(A \otimes_{R} M, \operatorname{id}_A \otimes d_M)` onto
+$`(A \otimes_{R} N, \operatorname{id}_A \otimes d_N)` whose maps are the base changes of those of
+{lean}`c`. -/
 noncomputable def baseChange : LinearContraction (dM.baseChange A) (dN.baseChange A) where
   incl := c.incl.baseChange A
   proj := c.proj.baseChange A
@@ -73,11 +80,12 @@ namespace LinearSpecialContraction
 
 variable (A) (c : LinearSpecialContraction dM dN)
 
-/-- The **base change of a special contraction** `(i, p, h)` of `(M, dM)` onto `(N, dN)` along an
-`R`-algebra `A`: the special contraction of `(A ⊗[R] M, dM.baseChange A)` onto
-`(A ⊗[R] N, dN.baseChange A)` whose maps are the base changes of those of `c`. The side conditions
-`h i = 0`, `p h = 0` and `h h = 0` base change because base change preserves composition and
-zero. -/
+/-- The *base change of a special contraction* $`(i, p, h)` of {lean}`(M, dM)` onto {lean}`(N, dN)`
+along an {lean}`R`-algebra {lean}`A`: the special contraction of
+$`(A \otimes_{R} M, \operatorname{id}_A \otimes d_M)` onto
+$`(A \otimes_{R} N, \operatorname{id}_A \otimes d_N)` whose maps are the base changes of those of
+{lean}`c`. The side conditions $`h i = 0`, $`p h = 0` and $`h h = 0` base change because base change
+preserves composition and zero. -/
 noncomputable def baseChange : LinearSpecialContraction (dM.baseChange A) (dN.baseChange A) where
   toLinearContraction := c.toLinearContraction.baseChange A
   homotopy_comp_incl := by

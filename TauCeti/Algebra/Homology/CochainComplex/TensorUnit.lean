@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
+set_option doc.verso true
+
 /-!
 # Tensoring cochain complexes with the monoidal unit
 
-The right unitors identify the degreewise tensor product `K ⊗ 𝟙` with `K`.
-The left unitor identifies `𝟙[0] ⊗ T` with `T[0]`, naturally in `T`.
+The right unitors identify the degreewise tensor product $`K \otimes 𝟙` with $`K`.
+The left unitor identifies $`𝟙[0] \otimes T` with $`T[0]`, naturally in $`T`.
 These identifications allow computations with tensor units independently of internal Hom.
 -/
 
@@ -29,8 +31,8 @@ namespace CochainComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
   [MonoidalPreadditive C]
 
-/-- The isomorphism of complexes `K ⊗ 𝟙 ≅ K` given by the right unitors
-(`MonoidalCategory.rightUnitorNatIso` applied degreewise). -/
+/-- The isomorphism of complexes $`K \otimes 𝟙 \cong K` given by the right unitors
+({name}`MonoidalCategory.rightUnitorNatIso` applied degreewise). -/
 def tensorRightUnitIso (K : CochainComplex C ℤ) :
     ((tensorRight (𝟙_ C)).mapHomologicalComplex _).obj K ≅ K :=
   (NatIso.mapHomologicalComplex (rightUnitorNatIso C) _).app K ≪≫
@@ -48,14 +50,14 @@ lemma tensorRightUnitIso_inv_f (K : CochainComplex C ℤ) (p : ℤ) :
 
 variable [HasZeroObject C]
 
-/-- The isomorphism of complexes `𝟙[0] ⊗ T ≅ T[0]` given by the left unitor. -/
+/-- The isomorphism of complexes $`𝟙[0] \otimes T \cong T[0]` given by the left unitor. -/
 def singleUnitTensorIso (T : C) :
     ((tensorRight T).mapHomologicalComplex _).obj ((singleFunctor C 0).obj (𝟙_ C)) ≅
       (singleFunctor C 0).obj T :=
   (HomologicalComplex.singleMapHomologicalComplex (tensorRight T) _ 0).app (𝟙_ C) ≪≫
     (singleFunctor C 0).mapIso (λ_ T)
 
-/-- In degree zero the inverse of `𝟙[0] ⊗ T ≅ T[0]` is the inverse left unitor,
+/-- In degree zero the inverse of $`𝟙[0] \otimes T \cong T[0]` is the inverse left unitor,
 under the canonical identifications with the degree zero terms of single complexes. -/
 @[simp]
 lemma singleUnitTensorIso_inv_f_zero (T : C) :
@@ -67,7 +69,8 @@ lemma singleUnitTensorIso_inv_f_zero (T : C) :
     singleFunctor, HomologicalComplex.single_map_f_self, Category.assoc, Iso.inv_hom_id_assoc,
     Functor.flip_obj_map, curriedTensor_map_app]
 
-/-- The inverse of `𝟙[0] ⊗ T ≅ T[0]` is natural in `T`, expressed as degree zero cochains. -/
+/-- The inverse of $`𝟙[0] \otimes T \cong T[0]` is natural in {lean}`T`, expressed as degree zero
+cochains. -/
 lemma singleUnitTensorIso_inv_naturality {T' T : C} (g : T' ⟶ T) :
     (Cochain.ofHom (singleUnitTensorIso T').inv).comp
         (Cochain.ofHom ((NatTrans.mapHomologicalComplex ((curriedTensor C).flip.map g) _).app _))

@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Cohomology
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Prepend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An `A∞` algebra as a right module over itself
+# An $`A_\infty` algebra as a right module over itself
 
-An `A∞` algebra `A` is a right `A∞` module over itself, the free module of rank one, whose
-operations are those of the algebra: `m_n^A(x, a₁, …, a_{n-1}) = m_n(x, a₁, …, a_{n-1})`.
+An $`A_\infty` algebra $`A` is a right $`A_\infty` module over itself, the free module of rank one,
+whose operations are those of the algebra:
+$`m_n^A(x, a_1, \ldots, a_{n-1}) = m_n(x, a_1, \ldots, a_{n-1})`.
 
-The construction is made on the suspended bar side.  Concatenation `x ⊗ w ↦ x w`, the uncurried
-`TauCeti.TensorWords.prepend`, maps the cofree right bar comodule `sA ⊗ Tᶜ(sA)` to the reduced bar
-construction `ReducedTensorWords R A`.  The Taylor map of the module is the Taylor map of the
-algebra read through concatenation.  Concatenation then carries the coderivation this Taylor map
-generates over the bar differential of `A` to the bar differential of `A` itself
-(`TauCeti.AInfinityAlgebra.lift_prepend_comp_barDifferential_toRightModule`): a block collapsed by
-the module structure either starts at the module input or lies in the word to its right, and the
-Koszul twist of the module input is the sign with which the bar differential passes the first
-letter.  The module square-zero law is therefore the square-zero law of the algebra.
+The construction is made on the suspended bar side. Concatenation $`x \otimes w \mapsto x w`, the
+uncurried {name}`TauCeti.TensorWords.prepend`, maps the cofree right bar comodule
+$`sA \otimes T^c(sA)` to the reduced bar construction {name}`TauCeti.ReducedTensorWords` of $`R` and
+$`A`. The Taylor map of the module is the Taylor map of the algebra read through concatenation.
+Concatenation then carries the coderivation this Taylor map generates over the bar differential of
+$`A` to the bar differential of $`A` itself
+({forward}`TauCeti.AInfinityAlgebra.lift_prepend_comp_barDifferential_toRightModule`): a block
+collapsed by the module structure either starts at the module input or lies in the word to its
+right, and the Koszul twist of the module input is the sign with which the bar differential passes
+the first letter. The module square-zero law is therefore the square-zero law of the algebra.
 
 ## Main definitions
 
-* `TauCeti.AInfinityAlgebra.toRightModule`: an `A∞` algebra as a right module over itself.
+* {forward}`TauCeti.AInfinityAlgebra.toRightModule`: an $`A_\infty` algebra as a right module over
+  itself.
 
 ## Main results
 
-* `TauCeti.AInfinityAlgebra.lift_prepend_comp_barDifferential_toRightModule`: concatenation
+* {forward}`TauCeti.AInfinityAlgebra.lift_prepend_comp_barDifferential_toRightModule`: concatenation
   intertwines the module bar differential with the algebra bar differential.
-* `TauCeti.AInfinityAlgebra.m_toRightModule`: the unsuspended module operations are the algebra
-  operations, with the module input first.
-* `TauCeti.AInfinityAlgebra.differential_toRightModule`: in particular, the module differential is
-  the differential of the algebra.
+* {forward}`TauCeti.AInfinityAlgebra.m_toRightModule`: the unsuspended module operations are the
+  algebra operations, with the module input first.
+* {forward}`TauCeti.AInfinityAlgebra.differential_toRightModule`: in particular, the module
+  differential is the differential of the algebra.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.1.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.1.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -59,7 +65,8 @@ open TensorWords InternalGrading
 
 variable (AA : AInfinityAlgebra R A)
 
-/-- The Taylor map of the algebra, read on `sA ⊗ Tᶜ(sA)` through concatenation, has degree one. -/
+/-- The Taylor map of the algebra, read on $`sA \otimes T^c(sA)` through concatenation, has degree
+one. -/
 private theorem isHomogeneous_taylor_comp_lift_prepend :
     LinearMap.IsHomogeneous (AA.taylor ∘ₗ TensorProduct.lift (prepend R A))
       (AInfinityRightModule.barGrading AA AA.grading).piece (AA.grading.shift 1).piece 1 := by
@@ -70,8 +77,9 @@ private theorem isHomogeneous_taylor_comp_lift_prepend :
   simpa only [zero_add] using (AA.taylor_isSuspension.isHomogeneous AA.m_degree).comp
     (isHomogeneous_lift_prepend (AA.grading.shift 1))
 
-/-- A term of the module coderivation on `x ⊗ a₁ ⋯ aₙ` whose block starts at the module input `x`
-becomes, after concatenation, the collapse of the first `k + 1` letters of `x a₁ ⋯ aₙ`. -/
+/-- A term of the module coderivation on $`x \otimes a_1 \cdots a_n` whose block starts at the
+module input {lean}`x` becomes, after concatenation, the collapse of the first $`k + 1` letters of
+$`x a_1 \cdots a_n`. -/
 private theorem lift_prepend_taylor_tmul_subword {n : ℕ} (x : A) (a : Fin n → A) {k : ℕ}
     (hk : k ≤ n) :
     TensorProduct.lift (prepend R A)
@@ -89,9 +97,9 @@ private theorem lift_prepend_taylor_tmul_subword {n : ℕ} (x : A) (a : Fin n �
     ← Fin.tail_cons (α := fun _ ↦ A) x a, subword_tail, subword_tail, Fin.tail_cons, h0]
   exact hsplice
 
-/-- The term of the module coderivation on `x ⊗ a₁ ⋯ aₙ` in which the algebra bar differential
-acts on `a₁ ⋯ aₙ` becomes, after concatenation, the sum of the collapses of the blocks of
-`x a₁ ⋯ aₙ` that start after `x`, with `x` twisted. -/
+/-- The term of the module coderivation on $`x \otimes a_1 \cdots a_n` in which the algebra bar
+differential acts on $`a_1 \cdots a_n` becomes, after concatenation, the sum of the collapses of the
+blocks of $`x a_1 \cdots a_n` that start after {lean}`x`, with {lean}`x` twisted. -/
 private theorem lift_prepend_koszulTwist_tmul_coaugmentedBarDifferential {n : ℕ} (x : A)
     (a : Fin n → A) :
     TensorProduct.lift (prepend R A)
@@ -148,9 +156,10 @@ private theorem lift_prepend_comp_gradedCoderiv :
     ReducedTensorWords.splice_zero_length, add_zero]
   rw [add_comm]
 
-/-- An `A∞` algebra as a right `A∞` module over itself, the free module of rank one.  Its Taylor
-map evaluates the Taylor map of the algebra on the concatenated word `x a₁ ⋯ aₙ`, so that its
-operations are the algebra operations (`TauCeti.AInfinityAlgebra.m_toRightModule`). -/
+/-- An $`A_\infty` algebra as a right $`A_\infty` module over itself, the free module of rank one.
+Its Taylor map evaluates the Taylor map of the algebra on the concatenated word $`x a_1 \cdots a_n`,
+so that its operations are the algebra operations
+({forward}`TauCeti.AInfinityAlgebra.m_toRightModule`). -/
 noncomputable def toRightModule : AInfinityRightModule AA A :=
   AInfinityRightModule.ofTaylor AA.grading (AA.taylor ∘ₗ TensorProduct.lift (prepend R A))
     (isHomogeneous_taylor_comp_lift_prepend AA) (by
@@ -170,15 +179,15 @@ theorem toRightModule_taylor :
     AA.toRightModule.taylor = AA.taylor ∘ₗ TensorProduct.lift (prepend R A) :=
   AInfinityRightModule.ofTaylor_taylor _ _ _ _
 
-/-- The Taylor map of the free module of rank one on `x ⊗ w` is the Taylor map of the algebra on
-the word `x w`. -/
+/-- The Taylor map of the free module of rank one on $`x \otimes w` is the Taylor map of the algebra
+on the word $`x w`. -/
 theorem toRightModule_taylor_tmul (x : A) (w : TensorWords R A) :
     AA.toRightModule.taylor (x ⊗ₜ[R] w) = AA.taylor (prepend R A x w) := by
   rw [toRightModule_taylor, LinearMap.comp_apply, TensorProduct.lift.tmul]
 
 /-- Concatenation intertwines the bar differential of the free module of rank one with the bar
-differential of the algebra: it is a chain map from the cofree bar comodule `sA ⊗ Tᶜ(sA)` of the
-module to the reduced bar construction `ReducedTensorWords R A` of the algebra. -/
+differential of the algebra: it is a chain map from the cofree bar comodule $`sA \otimes T^c(sA)` of
+the module to the reduced bar construction {lean}`ReducedTensorWords R A` of the algebra. -/
 theorem lift_prepend_comp_barDifferential_toRightModule :
     TensorProduct.lift (prepend R A) ∘ₗ AA.toRightModule.barDifferential =
       AA.barDifferential ∘ₗ TensorProduct.lift (prepend R A) := by
@@ -186,7 +195,7 @@ theorem lift_prepend_comp_barDifferential_toRightModule :
     lift_prepend_comp_gradedCoderiv]
 
 /-- The operations of the free module of rank one are the operations of the algebra, with the
-module input first: `m_{n+1}^A(x, a₁, …, aₙ) = m_{n+1}(x, a₁, …, aₙ)`. -/
+module input first: $`m_{n+1}^A(x, a_1, \ldots, a_n) = m_{n+1}(x, a_1, \ldots, a_n)`. -/
 theorem m_toRightModule (n : ℕ) (x : A) (a : Fin n → A) :
     AA.toRightModule.m (n + 1) x a = AA.m (n + 1) (Fin.cons x a) := by
   rw [AInfinityRightModule.m_apply, ← AInfinityRightModule.taylor_tmul_of,

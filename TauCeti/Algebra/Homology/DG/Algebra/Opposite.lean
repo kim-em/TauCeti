@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.RingTheory.GradedAlgebra.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposites of differential graded algebras
 
 The opposite of a differential graded algebra uses the Koszul-signed multiplication
 
-`op a * op b = (-1) ^ (|a| * |b|) • op (b * a)`.
+$`op a \cdot op b = (-1)^{|a| \cdot |b|} \cdot op (b \cdot a)`.
 
-With this multiplication, the unchanged differential `d (op a) = op (d a)` again obeys the
-graded Leibniz rule.  The ordinary multiplicative opposite does not: reversing the two factors
-without the Koszul sign puts the Leibniz sign on the wrong term.
+With this multiplication, the unchanged differential
+$`d(\operatorname{op} a) = \operatorname{op}(d(a))` again obeys the graded Leibniz rule. The
+ordinary multiplicative opposite does not: reversing the two factors without the Koszul sign puts
+the Leibniz sign on the wrong term.
 
-The opposite differential `GradedOpposite.differential` and the transport of its degree and
-Leibniz laws live with the graded opposite itself, in `TauCeti.RingTheory.GradedAlgebra.Opposite`;
-this file adds the square-zero law.
+The opposite differential
+{name (full := TauCeti.GradedOpposite.differential)}`GradedOpposite.differential` and the transport
+of its degree and Leibniz laws live with the graded opposite itself, in
+{module}`TauCeti.RingTheory.GradedAlgebra.Opposite`; this file adds the square-zero law.
 
 ## Main results
 
-* `IsNonUnitalDGAlgebra.gradedOpposite`: the same construction for nonunital DG algebras.
-* `IsDGAlgebra.gradedOpposite`: the Koszul-signed opposite of a differential graded algebra is a
-  differential graded algebra.
+* {forward (full := TauCeti.IsNonUnitalDGAlgebra.gradedOpposite)}`IsNonUnitalDGAlgebra.gradedOpposite`:
+  the same construction for nonunital DG algebras.
+* {forward (full := TauCeti.IsDGAlgebra.gradedOpposite)}`IsDGAlgebra.gradedOpposite`: the
+  Koszul-signed opposite of a differential graded algebra is a differential graded algebra.
 
-The convention follows B. Keller, *Deriving DG categories*, Section 1, and B. Keller,
-*Introduction to A-infinity algebras and modules*, Section 3.1.
+The convention follows B. Keller, _Deriving DG categories_, Section 1, and B. Keller,
+_Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section

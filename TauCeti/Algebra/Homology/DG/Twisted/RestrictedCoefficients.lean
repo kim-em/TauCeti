@@ -8,42 +8,46 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Functor
 public import TauCeti.Algebra.Homology.DG.Twisted.Functor
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes with coefficients restricted along a morphism of DG algebras
 
-Let `f : A → B` be a morphism of differential graded algebras, `m` a twisting cocycle over `A` and
-`M` a differential graded right module over `B`. Restricting scalars along `f` makes `M` a module
-`f^* M` over `A` (`TauCeti.DGRightModuleCat.restrictScalars`), and pushing `m` forward along `f`
-gives a twisting cocycle `f ∘ m` over `B` (`TauCeti.TwistingCocycle.map`). The two twisted
-complexes `f^* M ⊗ ⟨P⟩` of `m` and `M ⊗ ⟨P⟩` of `f ∘ m` agree: the isomorphism
-`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` is the identity of the
+Let $`f : A \to B` be a morphism of differential graded algebras, $`m` a twisting cocycle over $`A`
+and $`M` a differential graded right module over $`B`. Restricting scalars along $`f` makes $`M` a
+module $`f^* M` over $`A` ({name}`TauCeti.DGRightModuleCat.restrictScalars`), and pushing $`m`
+forward along $`f` gives a twisting cocycle $`f \circ m` over $`B`
+({name}`TauCeti.TwistingCocycle.map`). The two twisted complexes $`f^* M \otimes \langle P\rangle`
+of $`m` and $`M \otimes \langle P\rangle` of $`f \circ m` agree: the isomorphism
+{forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` is the identity of the
 underlying functions on the generators
-(`TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f`),
-and it is natural in `M`
-(`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso_hom_naturality`).
+({forward (full := TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f)}`TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f`),
+and it is natural in $`M`
+({forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso_hom_naturality`).
 
-This is `TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsIso`, stated for the unbundled
-restriction of a module structure, read on the bundled restriction of scalars of a module in
-`TauCeti.DGRightModuleCat`, the form in which pulled-back coefficients occur: for DG local systems,
-the pullback along a based map `g` is the restriction of scalars along `C_*(Ωg)`
-(`TauCeti.DGLocalSystem.pullback`), so a twisted complex over the loop chains of the source with
-pulled-back coefficients is the twisted complex of the pushed-forward cocycle over the loop chains
-of the target.
+This is {name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsIso`, stated for the
+unbundled restriction of a module structure, read on the bundled restriction of scalars of a module
+in {name}`TauCeti.DGRightModuleCat`, the form in which pulled-back coefficients occur: for DG local
+systems, the pullback along a based map $`g` is the restriction of scalars along $`C_*(\Omega g)`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Basic")}`TauCeti.DGLocalSystem.pullback`),
+so a twisted complex over the loop chains of the source with pulled-back coefficients is the twisted
+complex of the pushed-forward cocycle over the loop chains of the target.
 
 ## Main definitions
 
-* `TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`: the twisted complex of `m`
-  with coefficients `f^* M` is the twisted complex of `f ∘ m` with coefficients `M`.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`: the twisted complex
+  of $`m` with coefficients $`f^* M` is the twisted complex of $`f \circ m` with coefficients $`M`.
 
 ## Main results
 
-* `TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f`,
-  `TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_inv_f`:
+* {forward (full := TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f)}`TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f`,
+  {forward (full := TauCeti.TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_inv_f)}`TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_inv_f`:
   the isomorphism and its inverse are the identity of the underlying functions.
-* `TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso_hom_naturality`,
-  `TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso_inv_naturality`: they are
-  natural in the coefficient module.
+* {forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso_hom_naturality`,
+  {forward}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso_inv_naturality`: they
+  are natural in the coefficient module.
 
 ## References
 
@@ -71,10 +75,11 @@ namespace TwistingCocycle
 
 variable (f : DGAlgHom hA hB) (m : TwistingCocycle 𝒜 dA P ind)
 
-/-- **The twisted complex with restricted coefficients.** For a morphism `f` of DG algebras and a
-DG right module `M` over the target, the twisted complex of `m` with coefficients in the
-restriction of scalars `f^* M` is isomorphic to the twisted complex of the pushed-forward cocycle
-`f ∘ m` with coefficients in `M`, by the identity of the underlying functions on the generators. -/
+/-- *The twisted complex with restricted coefficients.* For a morphism {lean}`f` of DG algebras and
+a DG right module {lean}`M` over the target, the twisted complex of {name}`m` with coefficients in
+the restriction of scalars $`f^* M` is isomorphic to the twisted complex of the pushed-forward
+cocycle $`f \circ m` with coefficients in {lean}`M`, by the identity of the underlying functions on
+the generators. -/
 noncomputable def twistedCochainComplexRestrictScalarsObjIso
     (M : DGRightModuleCat.{uR, uB, uM} hB) :
     m.twistedCochainComplex ((DGRightModuleCat.restrictScalars f).obj M).differential
@@ -83,8 +88,8 @@ noncomputable def twistedCochainComplexRestrictScalarsObjIso
   m.twistedCochainComplexMapIso (DGRightModuleCat.restrictScalarsObjIso f M) ≪≫
     m.twistedCochainComplexRestrictScalarsIso f M.isDGRightModule
 
-/-- The isomorphism `twistedCochainComplexRestrictScalarsObjIso` is the identity of the underlying
-functions on the generators. -/
+/-- The isomorphism {name}`twistedCochainComplexRestrictScalarsObjIso` is the identity of the
+underlying functions on the generators. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f
     (M : DGRightModuleCat.{uR, uB, uM} hB) (n : ℤ)
@@ -107,8 +112,8 @@ theorem twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_h
   rw [Function.comp_apply, DGRightModuleCat.restrictScalarsObjIso_hom_apply] at h
   exact congrArg DGRightModule.RestrictScalars.val h
 
-/-- The inverse of `twistedCochainComplexRestrictScalarsObjIso` is the identity of the underlying
-functions on the generators. -/
+/-- The inverse of {name}`twistedCochainComplexRestrictScalarsObjIso` is the identity of the
+underlying functions on the generators. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_inv_f
     (M : DGRightModuleCat.{uR, uB, uM} hB) (n : ℤ)
@@ -128,10 +133,10 @@ theorem twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_i
   rw [h]
   exact ((DGRightModuleCat.restrictScalarsEquiv f M).symm_apply_apply _).symm
 
-/-- **The twisted complex with restricted coefficients is natural in the module**: for a morphism
-`ψ : M ⟶ N` of DG right modules over the target, the isomorphisms
-`twistedCochainComplexRestrictScalarsObjIso` commute with the morphisms of twisted complexes
-induced by `f^* ψ` and by `ψ`. -/
+/-- *The twisted complex with restricted coefficients is natural in the module*: for a morphism
+$`\psi : M \longrightarrow N` of DG right modules over the target, the isomorphisms
+{name}`twistedCochainComplexRestrictScalarsObjIso` commute with the morphisms of twisted complexes
+induced by $`f^* \psi` and by {lean}`ψ`. -/
 @[reassoc]
 theorem twistedCochainComplexRestrictScalarsObjIso_hom_naturality
     {M N : DGRightModuleCat.{uR, uB, uM} hB} (ψ : M ⟶ N) :
@@ -154,8 +159,8 @@ theorem twistedCochainComplexRestrictScalarsObjIso_hom_naturality
     funext x
     exact (congrArg _ (congrFun h₂ x)).trans (DGRightModuleCat.restrictScalars_map_apply _ ψ _)
 
-/-- **The inverse of the twisted complex with restricted coefficients is natural in the module**:
-the form of `twistedCochainComplexRestrictScalarsObjIso_hom_naturality` for the inverses. -/
+/-- *The inverse of the twisted complex with restricted coefficients is natural in the module*:
+the form of {name}`twistedCochainComplexRestrictScalarsObjIso_hom_naturality` for the inverses. -/
 @[reassoc]
 theorem twistedCochainComplexRestrictScalarsObjIso_inv_naturality
     {M N : DGRightModuleCat.{uR, uB, uM} hB} (ψ : M ⟶ N) :
@@ -173,10 +178,11 @@ namespace ContinuationCocycle
 variable {Q : Type uP} [Fintype Q] {indQ : Q → ℤ} {mP : TwistingCocycle 𝒜 dA P ind}
   {mQ : TwistingCocycle 𝒜 dA Q indQ} (f : DGAlgHom hA hB)
 
-/-- **Continuation maps commute with restricted coefficients**: through the identifications
-`TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` of the twisted complexes with
-coefficients `f^* M` with those of the pushed-forward cocycles with coefficients `M`, the
-continuation map of a continuation cocycle `ν` is the continuation map of its image `f ∘ ν`. -/
+/-- *Continuation maps commute with restricted coefficients*: through the identifications
+{name}`TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` of the twisted complexes with
+coefficients $`f^* M` with those of the pushed-forward cocycles with coefficients {lean}`M`, the
+continuation map of a continuation cocycle {name}`ν` is the continuation map of its image
+$`f \circ \nu`. -/
 @[reassoc]
 theorem continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_hom
     (ν : ContinuationCocycle mP mQ) (M : DGRightModuleCat.{uR, uB, uM} hB) :
@@ -191,7 +197,7 @@ theorem continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_hom
       continuationHom_f_apply, continuationMap_apply, map_sum,
       DGRightModuleCat.restrictScalarsEquiv_smul, MulOpposite.unop_op, map_ν]
 
-/-- The form of `continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_hom` for the
+/-- The form of {name}`continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_hom` for the
 inverse identifications. -/
 @[reassoc]
 theorem continuationHom_comp_twistedCochainComplexRestrictScalarsObjIso_inv

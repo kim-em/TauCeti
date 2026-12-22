@@ -8,18 +8,20 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Derivation
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Basic
 
+set_option doc.verso true
+
 /-!
 # The 2-dimensional Ginzburg generator data
 
-For a finite quiver `Q`, this file adjoins a loop `tᵢ` at each vertex of its symmetrification,
-constructs the signed local preprojective relator `ρᵢ` in the resulting path algebra, and defines
-the proposed differential on arrows by `d(tᵢ) = ρᵢ` and zero on doubled arrows. It verifies the
-cohomological and Adams degrees of this generator assignment. Extending it to the path algebra
-and proving the differential graded identities remain future steps. No length-adic completion is
-taken here.
+For a finite quiver $`Q`, this file adjoins a loop $`t_i` at each vertex of its symmetrification,
+constructs the signed local preprojective relator $`\rho_i` in the resulting path algebra, and
+defines the proposed differential on arrows by $`d(t_i) = \rho_i` and zero on doubled arrows. It
+verifies the cohomological and Adams degrees of this generator assignment. Extending it to the path
+algebra and proving the differential graded identities remain future steps. No length-adic
+completion is taken here.
 
 This construction is the 2-dimensional Ginzburg model used by Etgü--Lekili, *Koszul duality
-patterns in Floer theory*, Section 4, and Keller, *Deformed Calabi--Yau completions*, Section 6.5.
+patterns in Floer theory*, Section 4, and Keller, _Deformed Calabi--Yau completions_, Section 6.5.
 -/
 
 public section
@@ -32,11 +34,11 @@ universe u v w
 
 variable (k : Type w) [CommRing k] {Q : Type u}
 
-/-- The arrows from `i` to `j` in the symmetrified quiver of `Q`. -/
+/-- The arrows from {lean}`i` to {lean}`j` in the symmetrified quiver of {lean}`Q`. -/
 abbrev Ginzburg2DoubledHom {Q : Type u} [Quiver.{v} Q] (i j : Q) :=
   @Quiver.Hom.{v, u} (Symmetrify Q) (Quiver.symmetrifyQuiver Q) i j
 
-/-- The vertices of the uncompleted 2-dimensional Ginzburg quiver are those of `Q`. -/
+/-- The vertices of the uncompleted 2-dimensional Ginzburg quiver are those of {lean}`Q`. -/
 inductive Ginzburg2Quiver (Q : Type u)
   | vertex : Q → Ginzburg2Quiver Q
   deriving DecidableEq
@@ -135,7 +137,7 @@ noncomputable def ginzburg2Relator (i : Q) : 𝒢 :=
       ofArrow (Ginzburg2Arrow.doubledMap (Quiver.reverse (Sum.inl a))) *
         ofArrow (Ginzburg2Arrow.doubledMap (Sum.inl a))
 
-/-- Homogeneous doubled arrows of degree `d` place the local relator in degree `d + d`. -/
+/-- Homogeneous doubled arrows of degree {lean}`d` place the local relator in degree $`d + d`. -/
 private theorem ginzburg2Relator_mem_gradeBy
     (wt : ∀ {i j : Ginzburg2Quiver Q}, (i ⟶ j) → ℤ) (d : ℤ)
     (hwt : ∀ {i j : Q} (a : Ginzburg2DoubledHom i j), wt (Ginzburg2Arrow.doubledMap a) = d)

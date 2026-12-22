@@ -8,14 +8,16 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import TauCeti.Algebra.Homology.Ext.Realization
 
+set_option doc.verso true
+
 /-!
 # Detecting degree-one extension classes by an exact functor
 
-An exact functor is injective on extensions out of `X` if maps out of `F(X)` lift
-and the functor is injective on endomorphisms of `X`. A splitting of the image of an
+An exact functor is injective on extensions out of $`X` if maps out of $`F(X)` lift
+and the functor is injective on endomorphisms of $`X`. A splitting of the image of an
 extension then descends to a splitting of the original extension.
 
-This criterion only asks for fullness on maps with source `X`, not on the whole
+This criterion only asks for fullness on maps with source $`X`, not on the whole
 category. In particular, it applies to scalar extension on ideal-power torsion modules.
 -/
 
@@ -32,8 +34,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
   [HasExt.{w} C] [HasExt.{w'} D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
 
-/-- An exact functor detects degree-one extension classes out of `X` if every map
-`F(X) → F(E)` lifts to `X → E` and the functor is injective on endomorphisms of `X`. -/
+/-- An exact functor detects degree-one extension classes out of {lean}`X` if every map
+$`F(X) \to F(E)` lifts to $`X \to E` and the functor is injective on endomorphisms of {lean}`X`. -/
 theorem mapExt_one_injective_of_map_surjective (X Y : C)
     (hsurj : ∀ E : C, Function.Surjective (F.map : (X ⟶ E) → _))
     (hinj : Function.Injective (F.map : (X ⟶ X) → _)) :

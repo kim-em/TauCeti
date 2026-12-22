@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+set_option doc.verso true
+
 /-!
 # Finite biproducts of curved differential graded right modules
 

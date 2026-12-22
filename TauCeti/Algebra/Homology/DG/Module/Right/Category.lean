@@ -11,36 +11,47 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Basic
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.GradedFunLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of differential graded right modules
 
-`DGRightModuleCat h` bundles internally graded right modules over the DG algebra `h`.
-Its morphisms are the existing `DGRightModuleHom`: degree-preserving module maps commuting
-with differentials, equivalently the closed degree-zero elements of the Hom complex.
-The category is linear over the ground ring, and `DGRightModuleCat.isoMk` builds an isomorphism
+{forward (full := TauCeti.DGRightModuleCat)}`DGRightModuleCat` applied to $`h` bundles internally
+graded right modules over the DG algebra $`h`. Its morphisms are the existing
+{name (full := TauCeti.DGRightModuleHom)}`DGRightModuleHom`: degree-preserving module maps commuting
+with differentials, equivalently the closed degree-zero elements of the Hom complex. The category is
+linear over the ground ring, and
+{forward (full := TauCeti.DGRightModuleCat.isoMk)}`DGRightModuleCat.isoMk` builds an isomorphism
 from a linear equivalence preserving the grading and the differential; in particular a bijective
-morphism is an isomorphism (`DGRightModuleCat.isIso_of_bijective`). Morphisms commute with taking
-homogeneous components (`DGRightModuleCat.map_decompose`). Forgetting the grading,
-differential, and algebra action gives a faithful linear functor to modules over the ground ring.
-A DG module is concentrated in degree zero (`DGRightModuleCat.IsConcentratedInDegreeZero`) when
-its pieces of nonzero degree vanish; then its differential is zero, and homogeneous algebra
+morphism is an isomorphism
+({forward (full := TauCeti.DGRightModuleCat.isIso_of_bijective)}`DGRightModuleCat.isIso_of_bijective`).
+Morphisms commute with taking homogeneous components
+({forward (full := TauCeti.DGRightModuleCat.map_decompose)}`DGRightModuleCat.map_decompose`).
+Forgetting the grading, differential, and algebra action gives a faithful linear functor to modules
+over the ground ring. A DG module is concentrated in degree zero
+({forward (full := TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero)}`DGRightModuleCat.IsConcentratedInDegreeZero`)
+when its pieces of nonzero degree vanish; then its differential is zero, and homogeneous algebra
 elements of nonzero degree and boundaries of the algebra act on it by zero.
 
 This is the ordinary category of DG modules, before taking chain-homotopy classes or
 inverting quasi-isomorphisms.
 
-`forgetToRightModuleCat` retains the right algebra action and forgets the grading and
-differential. `DGRightModuleCat.toCochainComplex` is the underlying cochain complex of a DG module,
-with the homogeneous pieces as terms, and `DGRightModuleCat.toCochainMap` is the chain map of
-underlying complexes induced by a morphism.
+{forward (full := TauCeti.DGRightModuleCat.forgetToRightModuleCat)}`forgetToRightModuleCat` retains
+the right algebra action and forgets the grading and differential.
+{forward (full := TauCeti.DGRightModuleCat.toCochainComplex)}`DGRightModuleCat.toCochainComplex` is
+the underlying cochain complex of a DG module, with the homogeneous pieces as terms, and
+{forward (full := TauCeti.DGRightModuleCat.toCochainMap)}`DGRightModuleCat.toCochainMap` is the
+chain map of underlying complexes induced by a morphism.
 
-The bundling constructor `of` and the forgetful functor expose their bodies so that their
-underlying carriers remain definitionally the supplied module types.
+The bundling constructor {forward (full := TauCeti.DGRightModuleCat.of)}`of` and the forgetful
+functor expose their bodies so that their underlying carriers remain definitionally the supplied
+module types.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 2.
+* B. Keller, _Deriving DG categories_, Section 2.
 -/
 
 public section
@@ -54,7 +65,7 @@ universe uR uA uM
 variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A}
 
-/-- A bundled differential graded right module over the DG algebra `h`. -/
+/-- A bundled differential graded right module over the DG algebra {lean}`h`. -/
 structure DGRightModuleCat (h : IsDGAlgebra 𝒜 d) where
   /-- The underlying module. -/
   carrier : Type uM
@@ -90,8 +101,9 @@ abbrev of {M : Type uM} [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
   differential := dM
   isDGRightModule := hM
 
-/-- The differential of the bundled module `of hM` is the supplied differential. This is not a
-`simp` lemma: up to reducible unfolding of `of` its left-hand side is the variable `dM`. -/
+/-- The differential of the bundled module {lean}`of hM` is the supplied differential. This is not a
+{tactic}`simp` lemma: up to reducible unfolding of {name}`of` its left-hand side is the variable
+{lean}`dM`. -/
 theorem differential_of {M : Type uM} [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
     [IsScalarTower R Aᵐᵒᵖ M] {ℳ : ℤ → Submodule R M}
     [DirectSum.Decomposition ℳ]
@@ -226,21 +238,21 @@ def isoMk (e : M ≃ₗ[Aᵐᵒᵖ] N) (he : ∀ q x, x ∈ M.grading q ↔ e x 
     rw [comp_apply, id_apply]
     exact e.apply_symm_apply x
 
-/-- The isomorphism `isoMk e he hd` acts by `e`. -/
+/-- The isomorphism {lean}`isoMk e he hd` acts by {lean}`e`. -/
 @[simp]
 theorem isoMk_hom_apply (e : M ≃ₗ[Aᵐᵒᵖ] N)
     (he : ∀ q x, x ∈ M.grading q ↔ e x ∈ N.grading q)
     (hd : ∀ x, N.differential (e x) = e (M.differential x)) (x : M) :
     (isoMk e he hd).hom x = e x := (rfl)
 
-/-- The inverse of `isoMk e he hd` acts by `e.symm`. -/
+/-- The inverse of {lean}`isoMk e he hd` acts by {lean}`e.symm`. -/
 @[simp]
 theorem isoMk_inv_apply (e : M ≃ₗ[Aᵐᵒᵖ] N)
     (he : ∀ q x, x ∈ M.grading q ↔ e x ∈ N.grading q)
     (hd : ∀ x, N.differential (e x) = e (M.differential x)) (x : N) :
     (isoMk e he hd).inv x = e.symm x := (rfl)
 
-/-- **A bijective morphism of DG right modules is an isomorphism.** -/
+/-- *A bijective morphism of DG right modules is an isomorphism.* -/
 theorem isIso_of_bijective (f : M ⟶ N) (hf : Function.Bijective f) : IsIso f := by
   -- The inverse preserves the homogeneous pieces, since an injective graded map reflects
   -- homogeneity, and commutes with the differentials.
@@ -315,8 +327,8 @@ instance : (forgetToRightModuleCat.{uR, uA, uM} (h := h)).Additive where
 
 section CochainComplex
 
-/-- The underlying cochain complex of a DG right module: its degree-`p` term is the homogeneous
-piece of degree `p`, and its differential is the module differential. -/
+/-- The underlying cochain complex of a DG right module: its degree-$`p` term is the homogeneous
+piece of degree $`p`, and its differential is the module differential. -/
 noncomputable abbrev toCochainComplex (M : DGRightModuleCat.{uR, uA, uM} h) :
     CochainComplex (ModuleCat.{uM} R) ℤ :=
   gradedCochainComplex M.grading M.differential M.isDGRightModule.isHomogeneous
@@ -340,7 +352,7 @@ noncomputable def toCochainMap (φ : M ⟶ N) : M.toCochainComplex ⟶ N.toCocha
       LinearMap.codRestrict_apply, LinearMap.restrictScalars_apply, Submodule.coe_subtype]
     exact φ.map_d' _
 
-/-- The chain map of a morphism `φ` acts by `φ` on the homogeneous pieces. -/
+/-- The chain map of a morphism {lean}`φ` acts by {lean}`φ` on the homogeneous pieces. -/
 @[simp]
 theorem toCochainMap_f_apply (φ : M ⟶ N) (p : ℤ) (x : M.toCochainComplex.X p) :
     (gradedCochainComplexXEquiv p (((toCochainMap φ).f p).hom x) : N) =
@@ -370,12 +382,12 @@ section DegreeZero
 
 open MulOpposite
 
-/-- A DG right module is **concentrated in degree zero** when its homogeneous pieces of nonzero
+/-- A DG right module is *concentrated in degree zero* when its homogeneous pieces of nonzero
 degree vanish. -/
 def IsConcentratedInDegreeZero (M : DGRightModuleCat.{uR, uA, uM} h) : Prop :=
   ∀ ⦃q : ℤ⦄, q ≠ 0 → M.grading q = ⊥
 
-/-- Unfolding lemma for `DGRightModuleCat.IsConcentratedInDegreeZero`. -/
+/-- Unfolding lemma for {name}`DGRightModuleCat.IsConcentratedInDegreeZero`. -/
 theorem isConcentratedInDegreeZero_iff {M : DGRightModuleCat.{uR, uA, uM} h} :
     M.IsConcentratedInDegreeZero ↔ ∀ ⦃q : ℤ⦄, q ≠ 0 → M.grading q = ⊥ :=
   Iff.rfl
@@ -403,8 +415,8 @@ theorem of_forall_mem_grading_zero (h : ∀ x : M, x ∈ M.grading 0) :
   exact (DirectSum.decompose_of_mem_same M.grading hx).symm.trans
     (DirectSum.decompose_of_mem_ne M.grading (h x) hp.symm)
 
-/-- In a DG module concentrated in degree zero, an element has degree `q` exactly when `q = 0` or
-the element is zero. -/
+/-- In a DG module concentrated in degree zero, an element has degree {lean}`q` exactly when
+$`q = 0` or the element is zero. -/
 @[simp]
 theorem mem_grading_iff (hM : M.IsConcentratedInDegreeZero) {q : ℤ} {x : M} :
     x ∈ M.grading q ↔ q = 0 ∨ x = 0 := by

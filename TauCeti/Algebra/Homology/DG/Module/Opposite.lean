@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Opposite
 public import TauCeti.Algebra.Homology.DG.Module.Right.Defs
 public import TauCeti.Algebra.Module.GradedModule.LeftToRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left DG modules as right modules over the graded opposite
 
-A left module over an internally graded algebra `A` determines a right module over the
-Koszul-signed graded opposite of `A`.  On homogeneous elements of degrees `p` and `q`, the action
+A left module over an internally graded algebra $`A` determines a right module over the
+Koszul-signed graded opposite of $`A`.  On homogeneous elements of degrees $`p` and $`q`, the action
 is
 
-`x * op(a) = (-1) ^ (p * q) • (a • x)`.
+$`x \cdot op(a) = (-1)^{p \cdot q} \cdot (a \cdot x)`.
 
 With this action, a DG left module becomes a DG right module over the graded-opposite DG algebra.
 Its differential obeys the right Leibniz rule with sign determined by the degree of the module
@@ -24,14 +27,15 @@ element, for arbitrary algebra elements.
 
 ## Main results
 
-* `IsDGLeftModule.gradedOppositeRight`: a DG left module is a DG right module over the
-  Koszul-signed graded opposite; `IsDGLeftModule.gradedOppositeRight_gradedRing` states it for the
-  decomposition of the graded opposite carried by its graded-algebra structure.
+* {forward (full := TauCeti.IsDGLeftModule.gradedOppositeRight)}`IsDGLeftModule.gradedOppositeRight`:
+  a DG left module is a DG right module over the Koszul-signed graded opposite;
+  {forward (full := TauCeti.IsDGLeftModule.gradedOppositeRight_gradedRing)}`IsDGLeftModule.gradedOppositeRight_gradedRing`
+  states it for the decomposition of the graded opposite carried by its graded-algebra structure.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -46,8 +50,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [CommRing R] [Ring A] [Algebra R A]
   [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- A differential graded left module over `A` is a differential graded right module over the
-Koszul-signed graded opposite of `A`, with action `GradedOpposite.leftToRightModule`. -/
+/-- A differential graded left module over {lean}`A` is a differential graded right module over the
+Koszul-signed graded opposite of {lean}`A`, with action {name}`GradedOpposite.leftToRightModule`. -/
 theorem gradedOppositeRight
     {G : InternalGrading R A ℤ} {H : InternalGrading R M ℤ}
     [GradedAlgebra G.piece] [SetLike.GradedSMul G.piece H.piece]
@@ -70,10 +74,10 @@ theorem gradedOppositeRight
     ((GradedOpposite.leftToRight_leibniz_iff G H hA.map_mem
       (fun hx ↦ hM.isHomogeneous.map_mem hx)).2 hM.leibniz)
 
-/-- `TauCeti.IsDGLeftModule.gradedOppositeRight`, with the graded action of the graded opposite
-stated for its graded-algebra decomposition, as in
-`TauCeti.GradedOpposite.leftToRight_gradedSMul_gradedRing`. This is the form used by Hom complexes
-and twisted complexes over the graded opposite. -/
+/-- {name}`TauCeti.IsDGLeftModule.gradedOppositeRight`, with the graded action of the graded
+opposite stated for its graded-algebra decomposition, as in
+{name}`TauCeti.GradedOpposite.leftToRight_gradedSMul_gradedRing`. This is the form used by Hom
+complexes and twisted complexes over the graded opposite. -/
 theorem gradedOppositeRight_gradedRing
     {G : InternalGrading R A ℤ} [GradedAlgebra G.piece] {H : InternalGrading R M ℤ}
     [SetLike.GradedSMul G.piece H.piece] {d : A →ₗ[R] A} {hA : IsDGAlgebra G.piece d}

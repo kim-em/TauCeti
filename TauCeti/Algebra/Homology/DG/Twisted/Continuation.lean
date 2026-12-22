@@ -11,57 +11,65 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Filtration
 public import Mathlib.Data.Matrix.Mul
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation cocycles and the chain maps they induce
 
-A **continuation cocycle** from a twisting cocycle `mP` on `(P, ind)` to a twisting cocycle
-`mQ` on `(Q, indQ)`, over a differential graded algebra `(𝒜, d)`, is a matrix
-`ν x y ∈ 𝒜 (indQ y - ind x)` with
-`d (ν x y) = Σ_z mP x z * ν z y + Σ_z (-1) ^ (ind x - indQ z - 1) • (ν x z * mQ z y)`
-(the source's Definition 1.10, transcribed to the cohomological grading `C^{-n} = C_n` of
-`TauCeti.Algebra.Homology.DG.Twisted.Cocycle`).  It induces, for every differential graded right
-module `(ℳ, dM)`, the degree-zero map `continuationMap ν : ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨Q⟩`,
-`Ψ (α ⊗ x) = Σ_y (α · ν x y) ⊗ y`, which preserves the total grading and commutes with the
-twisted differentials: this is the **continuation map**.
+A *continuation cocycle* from a twisting cocycle $`mP` on $`(P, \operatorname{ind})` to a twisting
+cocycle $`mQ` on $`(Q, \operatorname{indQ})`, over a differential graded algebra
+$`(\mathcal{A}, d)`, is a matrix
+$`\nu(x, y) \in \mathcal{A}(\operatorname{indQ}(y) - \operatorname{ind}(x))` with
+$`d(\nu(x, y)) = \sum_z mP(x, z) \, \nu(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot (\nu(x, z) \, mQ(z, y))`
+(the source's Definition 1.10, transcribed to the cohomological grading $`C^{-n} = C_n` of
+{module}`TauCeti.Algebra.Homology.DG.Twisted.Cocycle`). It induces, for every differential graded
+right module $`(\mathcal{M}, dM)`, the degree-zero map
+$`\operatorname{continuationMap}(\nu) : \mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle Q\rangle`,
+$`\Psi(\alpha \otimes x) = \sum_y (\alpha \cdot \nu(x, y)) \otimes y`, which preserves the total
+grading and commutes with the twisted differentials: this is the *continuation map*.
 
-The Kronecker matrix is a continuation cocycle from `m` to itself, inducing the identity, and the
-matrix product of continuation cocycles `m¹ → m²` and `m² → m³` is a continuation cocycle
-`m¹ → m³`, inducing the composite of the continuation maps.
+The Kronecker matrix is a continuation cocycle from $`m` to itself, inducing the identity, and the
+matrix product of continuation cocycles $`m^1 \to m^2` and $`m^2 \to m^3` is a continuation cocycle
+$`m^1 \to m^3`, inducing the composite of the continuation maps.
 
-As in `TauCeti.Algebra.Homology.DG.Twisted.Complex`, the map is defined for any matrix `ν`, the
-theorems take the degree and continuation equations as hypotheses, and the bundled
-`ContinuationCocycle` comes last.
+As in {module}`TauCeti.Algebra.Homology.DG.Twisted.Complex`, the map is defined for any matrix
+{forward (full := TauCeti.ContinuationCocycle.ν)}`ν`, the theorems take the degree and continuation
+equations as hypotheses, and the bundled
+{forward (full := TauCeti.ContinuationCocycle)}`ContinuationCocycle` comes last.
 
 ## Main definitions
 
-* `TauCeti.continuationMap R M ν`: the map `(P → M) →ₗ[R] (Q → M)` of a matrix `ν`, and
-  `TauCeti.continuationMapₗ`: the same map as an `R`-linear map in the matrix.
-* `TauCeti.ContinuationCocycle mP mQ`: continuation cocycles between twisting cocycles, with
-  `refl` and `comp`.
+* {forward}`TauCeti.continuationMap` (taking $`R` and $`M` explicitly): the $`R`-linear map
+  $`(P \to M) \to (Q \to M)` of a matrix {forward (full := TauCeti.ContinuationCocycle.ν)}`ν`, and
+  {forward}`TauCeti.continuationMapₗ`: the same map as an $`R`-linear map in the matrix.
+* {forward}`TauCeti.ContinuationCocycle` mP mQ: continuation cocycles between twisting cocycles,
+  with {name}`refl` and {forward (full := TauCeti.ContinuationCocycle.comp)}`comp`.
 
 ## Main results
 
-* `TauCeti.continuationMap_mem_twistedTotalGrading`: the continuation map has total degree zero,
-  and `TauCeti.continuationMap_mem_twistedTotalGrading_add`: entries of degree
-  `indQ y - ind x + c` shift the total degree by `c`.
-* `TauCeti.continuationMap_twistedDifferential`: the continuation map is a chain map,
-  `Ψ ∘ D_P = D_Q ∘ Ψ`, for a differential graded right module.
-* `TauCeti.continuationMap_kronecker`, `TauCeti.continuationMap_matMul`: the Kronecker matrix
-  induces the identity and the matrix product induces the composite.
-* `TauCeti.continuationMap_diagonal`: a diagonal matrix `v` induces `α ⊗ x ↦ (α · v x) ⊗ x`.
-* `TauCeti.continuationMap_self_eq_vecMul`: on functions to `A` itself, the continuation map is
-  the product of row vectors with the matrix.
-* `TauCeti.continuation_kronecker`, `TauCeti.continuation_matMul`: the Kronecker matrix and the
-  matrix product satisfy the continuation equation.
-* `TauCeti.continuation_iff_map`: the continuation equation in matrix form,
-  `d ν = mP ν - τ(ν) mQ`, where `τ` is the sign twist `Matrix.signTwist`.
-* `TauCeti.ContinuationCocycle.d_ν_eq_zero_of_eq`,
-  `TauCeti.ContinuationCocycle.d_ν_eq_sum_sub_sum_of_eq_add_one`: for a continuation cocycle that
-  does not increase the index, the entries between generators of equal index are cycles of degree
-  zero, and the continuation equation at index difference one.
-* `TauCeti.ContinuationCocycle.comp_ν_eq_zero_of_nonpos`,
-  `TauCeti.ContinuationCocycle.comp_ν_self_of_nonpos`: over a nonpositively graded algebra,
+* {forward}`TauCeti.continuationMap_mem_twistedTotalGrading`: the continuation map has total degree
+  zero, and {forward}`TauCeti.continuationMap_mem_twistedTotalGrading_add`: entries of degree
+  $`\operatorname{indQ}(y) - \operatorname{ind}(x) + c` shift the total degree by $`c`.
+* {forward}`TauCeti.continuationMap_twistedDifferential`: the continuation map is a chain map,
+  $`\Psi \circ D_P = D_Q \circ \Psi`, for a differential graded right module.
+* {forward}`TauCeti.continuationMap_kronecker`, {forward}`TauCeti.continuationMap_matMul`: the
+  Kronecker matrix induces the identity and the matrix product induces the composite.
+* {forward}`TauCeti.continuationMap_diagonal`: a diagonal matrix $`v` induces
+  $`\alpha \otimes x \mapsto (\alpha \cdot v x) \otimes x`.
+* {forward}`TauCeti.continuationMap_self_eq_vecMul`: on functions to $`A` itself, the continuation
+  map is the product of row vectors with the matrix.
+* {forward}`TauCeti.continuation_kronecker`, {forward}`TauCeti.continuation_matMul`: the Kronecker
+  matrix and the matrix product satisfy the continuation equation.
+* {forward}`TauCeti.continuation_iff_map`: the continuation equation in matrix form,
+  $`d \nu = mP \, \nu - \tau(\nu) \, mQ`, where $`\tau` is the sign twist {name}`Matrix.signTwist`.
+* {forward}`TauCeti.ContinuationCocycle.d_ν_eq_zero_of_eq`,
+  {forward}`TauCeti.ContinuationCocycle.d_ν_eq_sum_sub_sum_of_eq_add_one`: for a continuation
+  cocycle that does not increase the index, the entries between generators of equal index are cycles
+  of degree zero, and the continuation equation at index difference one.
+* {forward}`TauCeti.ContinuationCocycle.comp_ν_eq_zero_of_nonpos`,
+  {forward}`TauCeti.ContinuationCocycle.comp_ν_self_of_nonpos`: over a nonpositively graded algebra,
   vanishing between distinct generators of equal index passes to composites, whose diagonal
   entries are the products of the diagonal entries.
 
@@ -87,9 +95,11 @@ variable (R : Type uR) {A : Type uA} (M : Type uM) [CommSemiring R] [Semiring A]
   {P : Type uP} {Q : Type uQ} [Fintype P]
   [AddCommMonoid M] [Module R M] [Module Aᵐᵒᵖ M] [SMulCommClass R Aᵐᵒᵖ M]
 
-/-- The map `ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨Q⟩` of a matrix `ν : P → Q → A`, on the models `P → M` and
-`Q → M`: its `y`-component is `(Ψ f) y = Σ_x op (ν x y) • f x`, so that on an elementary tensor
-`Ψ (α ⊗ x) = Σ_y (α · ν x y) ⊗ y` (`continuationMap_single`), with no Koszul sign. -/
+/-- The map $`\mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle Q\rangle` of a
+matrix $`\nu : P \to Q \to A`, on the models $`P \to M` and $`Q \to M`: its $`y`-component is
+$`(\Psi f)(y) = \sum_x \operatorname{op}(\nu(x, y)) \cdot f(x)`, so that on an elementary tensor
+$`\Psi(\alpha \otimes x) = \sum_y (\alpha \cdot \nu(x, y)) \otimes y`
+({forward}`continuationMap_single`), with no Koszul sign. -/
 noncomputable def continuationMap (ν : P → Q → A) : (P → M) →ₗ[R] (Q → M) where
   toFun f y := ∑ x, op (ν x y) • f x
   map_add' f g := by
@@ -101,8 +111,8 @@ noncomputable def continuationMap (ν : P → Q → A) : (P → M) →ₗ[R] (Q 
 
 variable {R M} (ν : P → Q → A)
 
-/-- The `y`-component of the continuation map; not `@[simp]`, so that the elementary-tensor
-normal form `continuationMap_single_apply` is reached first. -/
+/-- The {lean}`y`-component of the continuation map; not {attr}`@[simp]`, so that the
+elementary-tensor normal form {forward}`continuationMap_single_apply` is reached first. -/
 theorem continuationMap_apply (f : P → M) (y : Q) :
     continuationMap R M ν f y = ∑ x, op (ν x y) • f x :=
   (rfl)
@@ -140,7 +150,7 @@ theorem continuationMap_smul (r : R) (F : Matrix P Q A) :
       Matrix.smul_apply, op_smul, smul_assoc]
 
 variable (R M P Q) in
-/-- The continuation map as an `R`-linear map in the matrix. -/
+/-- The continuation map as an {lean}`R`-linear map in the matrix. -/
 noncomputable def continuationMapₗ : Matrix P Q A →ₗ[R] (P → M) →ₗ[R] Q → M where
   toFun := continuationMap R M
   map_add' := continuationMap_add
@@ -153,14 +163,15 @@ theorem continuationMapₗ_apply (F : Matrix P Q A) :
 
 end Linear
 
-/-- The `y`-component of the continuation map of an elementary tensor `α ⊗ x`. -/
+/-- The {lean}`y`-component of the continuation map of an elementary tensor $`\alpha \otimes x`. -/
 @[simp]
 theorem continuationMap_single_apply [DecidableEq P] (x : P) (α : M) (y : Q) :
     continuationMap R M ν (Pi.single x α) y = op (ν x y) • α := by
   simp only [continuationMap_apply, Pi.single_apply, smul_ite, smul_zero, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true]
 
-/-- The continuation map of an elementary tensor: `Ψ (α ⊗ x) = Σ_y (α · ν x y) ⊗ y`. -/
+/-- The continuation map of an elementary tensor:
+$`\Psi(\alpha \otimes x) = \sum_y (\alpha \cdot \nu(x, y)) \otimes y`. -/
 theorem continuationMap_single [Fintype Q] [DecidableEq P] [DecidableEq Q] (x : P) (α : M) :
     continuationMap R M ν (Pi.single x α) = ∑ y, Pi.single y (op (ν x y) • α) := by
   funext y'
@@ -186,7 +197,8 @@ theorem continuationMap_kronecker [DecidableEq P] :
   simp only [Matrix.one_apply, apply_ite op, op_one, op_zero, ite_smul, one_smul, zero_smul,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-/-- A diagonal matrix acts on each generator separately: `α ⊗ x ↦ (α · v x) ⊗ x`. -/
+/-- A diagonal matrix acts on each generator separately:
+$`\alpha \otimes x \mapsto (\alpha \cdot v x) \otimes x`. -/
 @[simp]
 theorem continuationMap_diagonal [DecidableEq P] (v : P → A) (f : P → M) (y : P) :
     continuationMap R M (Matrix.diagonal v) f y = op (v y) • f y := by
@@ -248,8 +260,8 @@ variable [Algebra R A] {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
   {ℳ : ℤ → Submodule R M}
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
 
-/-- The continuation map of a matrix with homogeneous entries of degree `indQ y - ind x + c`
-shifts the total degree by `c`. -/
+/-- The continuation map of a matrix with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) + c` shifts the total degree by {lean}`c`. -/
 theorem continuationMap_mem_twistedTotalGrading_add {c : ℤ}
     (hν : ∀ x y, ν x y ∈ 𝒜 (indQ y - ind x + c)) {n : ℤ} {f : P → M}
     (hf : f ∈ twistedTotalGrading ℳ ind n) :
@@ -262,8 +274,8 @@ theorem continuationMap_mem_twistedTotalGrading_add {c : ℤ}
   convert this using 2
   ring
 
-/-- The continuation map of a matrix with homogeneous entries of degree `indQ y - ind x`
-preserves the total degree. -/
+/-- The continuation map of a matrix with homogeneous entries of degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x)` preserves the total degree. -/
 theorem continuationMap_mem_twistedTotalGrading (hν : ∀ x y, ν x y ∈ 𝒜 (indQ y - ind x))
     {n : ℤ} {f : P → M} (hf : f ∈ twistedTotalGrading ℳ ind n) :
     continuationMap R M ν f ∈ twistedTotalGrading ℳ indQ n := by
@@ -279,9 +291,9 @@ variable [CommRing R] [Ring A] [Algebra R A]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   {d : A →ₗ[R] A} {h : IsDGAlgebra 𝒜 d} (mP : P → P → A) (mQ : Q → Q → A) (dM : M →ₗ[R] M)
 
-/-- **The continuation map is a chain map**: for a matrix `ν` with homogeneous entries which
-satisfies the continuation equation between `mP` and `mQ`, and a differential graded right module
-`(ℳ, dM)`, `Ψ ∘ D_P = D_Q ∘ Ψ`. -/
+/-- *The continuation map is a chain map*: for a matrix {lean}`ν` with homogeneous entries which
+satisfies the continuation equation between {lean}`mP` and {lean}`mQ`, and a differential graded
+right module {lean}`(ℳ, dM)`, $`\Psi \circ D_P = D_Q \circ \Psi`. -/
 theorem continuationMap_twistedDifferential (hν : ∀ x y, ν x y ∈ 𝒜 (indQ y - ind x))
     (hc : ∀ x y, d (ν x y) =
       ∑ z, mP x z * ν z y + ∑ z, (ind x - indQ z - 1).negOnePow • (ν x z * mQ z y))
@@ -349,7 +361,7 @@ section Semiring
 variable [CommSemiring R] [Semiring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
 
-/-- The Kronecker matrix has entries of degree `ind y - ind x`. -/
+/-- The Kronecker matrix has entries of degree {lean}`ind y - ind x`. -/
 theorem kronecker_mem_graded (x y : P) : (1 : Matrix P P A) x y ∈ 𝒜 (ind y - ind x) := by
   rw [Matrix.one_apply]
   split_ifs with hxy
@@ -362,8 +374,8 @@ end Semiring
 
 variable [CommRing R] [Ring A] [Algebra R A] [Fintype P] {d : A →ₗ[R] A} (m : P → P → A)
 
-/-- The Kronecker matrix satisfies the continuation equation from `m` to `m`, for any matrix `m`,
-as soon as `d 1 = 0`. -/
+/-- The Kronecker matrix satisfies the continuation equation from {lean}`m` to {lean}`m`, for any
+matrix {lean}`m`, as soon as {lean}`d 1 = 0`. -/
 theorem continuation_kronecker (hd : d 1 = 0) (x y : P) :
     d ((1 : Matrix P P A) x y) = ∑ z, m x z * (1 : Matrix P P A) z y +
       ∑ z, (ind x - ind z - 1).negOnePow • ((1 : Matrix P P A) x z * m z y) := by
@@ -388,8 +400,9 @@ section Semiring
 variable [CommSemiring R] [Semiring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
 
-/-- The matrix product of matrices with entries of degrees `indQ y - ind x` and `indS z - indQ y`
-has entries of degree `indS z - ind x`. -/
+/-- The matrix product of matrices with entries of degrees
+$`\operatorname{indQ}(y) - \operatorname{ind}(x)` and
+$`\operatorname{indS}(z) - \operatorname{indQ}(y)` has entries of degree {lean}`indS z - ind x`. -/
 theorem matMul_mem_graded (hν₁ : ∀ x y, ν₁ x y ∈ 𝒜 (indQ y - ind x))
     (hν₂ : ∀ y z, ν₂ y z ∈ 𝒜 (indS z - indQ y)) (x : P) (z : S) :
     (Matrix.of ν₁ * Matrix.of ν₂) x z ∈ 𝒜 (indS z - ind x) := by
@@ -405,8 +418,8 @@ end Semiring
 variable [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
   [Fintype P] [Fintype S] {d : A →ₗ[R] A}
 
-/-- The matrix product of continuation cocycles `m₁ → m₂` and `m₂ → m₃` satisfies the
-continuation equation from `m₁` to `m₃`. -/
+/-- The matrix product of continuation cocycles $`m_1 \to m_2` and $`m_2 \to m_3` satisfies the
+continuation equation from {lean}`m₁` to {lean}`m₃`. -/
 theorem continuation_matMul (h : IsDGAlgebra 𝒜 d) (m₁ : P → P → A) (m₂ : Q → Q → A)
     (m₃ : S → S → A) (hν₁ : ∀ x y, ν₁ x y ∈ 𝒜 (indQ y - ind x))
     (hc₁ : ∀ x y, d (ν₁ x y) =
@@ -456,8 +469,8 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [Ring A] [Algebra R A]
   {P : Type uP} {Q : Type uQ} {ind : P → ℤ} {indQ : Q → ℤ} [Fintype P] [Fintype Q]
   {d : A →ₗ[R] A}
 
-/-- The continuation equation, in matrix form: `d ν = mP ν - τ(ν) mQ`, where `τ` is the sign
-twist `Matrix.signTwist`. -/
+/-- The continuation equation, in matrix form: $`d \nu = mP \, \nu - \tau(\nu) \, mQ`, where $`\tau`
+is the sign twist {name}`Matrix.signTwist`. -/
 theorem continuation_iff_map (ν : Matrix P Q A) (mP : Matrix P P A) (mQ : Matrix Q Q A) :
     (∀ x y, d (ν x y) =
       ∑ z, mP x z * ν z y + ∑ z, (ind x - indQ z - 1).negOnePow • (ν x z * mQ z y)) ↔
@@ -480,14 +493,16 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [Fintype P] [Fintype Q] [Fintype S]
   {𝒜 : ℤ → Submodule R A} {d : A →ₗ[R] A}
 
-/-- A **continuation cocycle** from the twisting cocycle `mP` on `(P, ind)` to the twisting cocycle
-`mQ` on `(Q, indQ)` (the source's Definition 1.10): a matrix `ν x y ∈ 𝒜 (indQ y - ind x)` with
-`d (ν x y) = Σ_z mP x z * ν z y + Σ_z (-1) ^ (ind x - indQ z - 1) • (ν x z * mQ z y)`. -/
+/-- A *continuation cocycle* from the twisting cocycle {lean}`mP` on {lean}`(P, ind)` to the
+twisting cocycle {lean}`mQ` on {lean}`(Q, indQ)` (the source's Definition 1.10): a matrix
+$`\nu(x, y) \in \mathcal{A}(\operatorname{indQ}(y) - \operatorname{ind}(x))` with
+$`d(\nu(x, y)) = \sum_z mP(x, z) \, \nu(z, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot (\nu(x, z) \, mQ(z, y))`.
+-/
 structure ContinuationCocycle (mP : TwistingCocycle 𝒜 d P ind) (mQ : TwistingCocycle 𝒜 d Q indQ)
     where
   /-- The entries of the continuation cocycle. -/
   ν : P → Q → A
-  /-- The entry `ν x y` has cohomological degree `indQ y - ind x`. -/
+  /-- The entry $`\nu x y` has cohomological degree {lean}`indQ y - ind x`. -/
   mem_graded : ∀ x y, ν x y ∈ 𝒜 (indQ y - ind x)
   /-- The continuation equation. -/
   continuation : ∀ x y, d (ν x y) =
@@ -516,8 +531,8 @@ instance : Zero (ContinuationCocycle mP mQ) where
 theorem zero_ν : (0 : ContinuationCocycle mP mQ).ν = 0 :=
   (rfl)
 
-/-- Over an algebra concentrated in cohomological degrees `≤ 0`, a continuation cocycle has no
-entries strictly increasing the index: `ν x y` has degree `indQ y - ind x`. -/
+/-- Over an algebra concentrated in cohomological degrees $`\le 0`, a continuation cocycle has no
+entries strictly increasing the index: $`\nu x y` has degree {lean}`indQ y - ind x`. -/
 theorem ν_eq_zero_of_lt_of_nonpos (ν : ContinuationCocycle mP mQ) (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
     {x : P} {y : Q} (hxy : ind x < indQ y) : ν.ν x y = 0 := by
   have hν := ν.mem_graded x y
@@ -547,10 +562,11 @@ theorem d_ν_eq_zero_of_eq (ν : ContinuationCocycle mP mQ)
     · rw [hν x z (by omega), zero_mul]
   simp [ν.continuation x y, h₁, h₂]
 
-/-- **The continuation equation at index difference one**, for a continuation cocycle with no
-entries strictly increasing the index: between a generator `x` of index `q + 1` and a generator `y`
-of index `q`, the differential of the entry is the difference of the products through the
-generators of index `q` of `P` and through those of index `q + 1` of `Q`. -/
+/-- *The continuation equation at index difference one*, for a continuation cocycle with no entries
+strictly increasing the index: between a generator {lean}`x` of index $`q + 1` and a generator
+{lean}`y` of index {lean}`q`, the differential of the entry is the difference of the products
+through the generators of index {lean}`q` of {lean}`P` and through those of index $`q + 1` of
+{lean}`Q`. -/
 theorem d_ν_eq_sum_sub_sum_of_eq_add_one (ν : ContinuationCocycle mP mQ)
     (hν : ∀ x y, ind x < indQ y → ν.ν x y = 0) {x : P} {y : Q} (q : ℤ) (hx : ind x = q + 1)
     (hy : indQ y = q) :
@@ -577,8 +593,8 @@ theorem d_ν_eq_sum_sub_sum_of_eq_add_one (ν : ContinuationCocycle mP mQ)
 
 variable [GradedAlgebra 𝒜]
 
-/-- The Kronecker matrix, as a continuation cocycle from `m` to itself, for a differential with
-`d 1 = 0`. -/
+/-- The Kronecker matrix, as a continuation cocycle from {lean}`m` to itself, for a differential
+with {lean}`d 1 = 0`. -/
 def refl [DecidableEq P] (hd : d 1 = 0) (m : TwistingCocycle 𝒜 d P ind) :
     ContinuationCocycle m m where
   ν := (1 : Matrix P P A)
@@ -590,8 +606,8 @@ theorem refl_ν [DecidableEq P] (hd : d 1 = 0) (m : TwistingCocycle 𝒜 d P ind
     (refl hd m).ν = (1 : Matrix P P A) :=
   (rfl)
 
-/-- The matrix product of continuation cocycles `mP → mQ` and `mQ → mS`, a continuation cocycle
-`mP → mS`. -/
+/-- The matrix product of continuation cocycles $`mP \to mQ` and $`mQ \to mS`, a continuation
+cocycle $`mP \to mS`. -/
 def comp (h : IsDGAlgebra 𝒜 d) (ν₁ : ContinuationCocycle mP mQ) (ν₂ : ContinuationCocycle mQ mS) :
     ContinuationCocycle mP mS where
   ν := Matrix.of ν₁.ν * Matrix.of ν₂.ν
@@ -635,8 +651,8 @@ theorem refl_ν_eq_zero_of_lt [DecidableEq P] (hd : d 1 = 0) (m : TwistingCocycl
     {x y : P} (hxy : ind x < ind y) : (refl hd m).ν x y = 0 := by
   rw [refl_ν, Matrix.one_apply_ne fun hxy' ↦ (hxy' ▸ hxy).false]
 
-/-- **Action shifts add under composition.** If `ν₁` raises the action by at most `δ₁` and `ν₂`
-by at most `δ₂`, their composite raises it by at most `δ₁ + δ₂`. -/
+/-- *Action shifts add under composition.* If {lean}`ν₁` raises the action by at most {lean}`δ₁` and
+{lean}`ν₂` by at most {lean}`δ₂`, their composite raises it by at most $`\delta_1 + \delta_2`. -/
 theorem comp_ν_eq_zero_of_add_lt {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ]
     [IsOrderedAddMonoid Γ] {actP : P → Γ} {actQ : Q → Γ} {actS : S → Γ} (h : IsDGAlgebra 𝒜 d)
     (ν₁ : ContinuationCocycle mP mQ) (ν₂ : ContinuationCocycle mQ mS) {δ₁ δ₂ : Γ}
@@ -657,10 +673,10 @@ section NonposComp
 variable {m₁ m₂ m₃ : TwistingCocycle 𝒜 d P ind} {h : IsDGAlgebra 𝒜 d}
 
 omit [GradedAlgebra 𝒜] in
-/-- Over a nonpositively graded algebra, **a product `ν₁ x z * ν₂ z y` between generators `x` and
-`y` of equal index vanishes through every `z ≠ x`**, when `ν₁` vanishes between distinct
-generators of equal index: if `ind z ≠ ind x`, one of the two factors strictly increases the
-index. -/
+/-- Over a nonpositively graded algebra, *a product $`\nu_1(x, z) \cdot \nu_2(z, y)` between
+generators {lean}`x` and {lean}`y` of equal index vanishes through every $`z \ne x`*, when
+{lean}`ν₁` vanishes between distinct generators of equal index: if {lean}`ind z ≠ ind x`, one of the
+two factors strictly increases the index. -/
 theorem ν_mul_ν_eq_zero_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) (ν₁ : ContinuationCocycle m₁ m₂)
     (ν₂ : ContinuationCocycle m₂ m₃) (hν₁ : ∀ x y, ind x = ind y → x ≠ y → ν₁.ν x y = 0)
     {x y z : P} (hxy : ind x = ind y) (hzx : z ≠ x) : ν₁.ν x z * ν₂.ν z y = 0 := by
@@ -669,9 +685,9 @@ theorem ν_mul_ν_eq_zero_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) (ν�
   · rw [hν₁ x z hxz (Ne.symm hzx), zero_mul]
   · rw [ν₂.ν_eq_zero_of_lt_of_nonpos h𝒜 (hxy ▸ hxz), mul_zero]
 
-/-- **The composite of continuation cocycles vanishing between distinct generators of equal index
-vanishes there too**, over a nonpositively graded algebra: a product `ν₁ x z * ν₂ z y` through a
-generator `z` of a different index has a factor that strictly increases the index. -/
+/-- *The composite of continuation cocycles vanishing between distinct generators of equal index
+vanishes there too*, over a nonpositively graded algebra: a product $`\nu_1(x, z) \cdot \nu_2(z, y)`
+through a generator $`z` of a different index has a factor that strictly increases the index. -/
 theorem comp_ν_eq_zero_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
     (ν₁ : ContinuationCocycle m₁ m₂) (ν₂ : ContinuationCocycle m₂ m₃)
     (hν₁ : ∀ x y, ind x = ind y → x ≠ y → ν₁.ν x y = 0)
@@ -683,7 +699,7 @@ theorem comp_ν_eq_zero_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
   · rw [hzx, hν₂ x y hxy hne, mul_zero]
   · exact ν_mul_ν_eq_zero_of_nonpos h𝒜 ν₁ ν₂ hν₁ hxy hzx
 
-/-- **The diagonal of a composite of continuation cocycles is the product of the diagonals**, over a
+/-- *The diagonal of a composite of continuation cocycles is the product of the diagonals*, over a
 nonpositively graded algebra, when the first cocycle vanishes between distinct generators of equal
 index. -/
 theorem comp_ν_self_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
@@ -728,7 +744,7 @@ variable [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M] [IsScalarTower R A�
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   {dM : M →ₗ[R] M} {h : IsDGAlgebra 𝒜 d}
 
-/-- **The continuation map of a continuation cocycle is a chain map** between the twisted
+/-- *The continuation map of a continuation cocycle is a chain map* between the twisted
 complexes of a differential graded right module. -/
 theorem continuationMap_twistedDifferential (ν : ContinuationCocycle mP mQ)
     (hM : IsDGRightModule h ℳ dM) (f : P → M) :

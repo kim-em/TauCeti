@@ -8,33 +8,37 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded derived category as a localization
 
-Let `C` be an abelian category. Mathlib defines the bounded derived category
-`DerivedCategory.Bounded C` as the full subcategory of `DerivedCategory C` on the objects that
-are cohomologically bounded for the canonical t-structure. This file shows that it is the
-localization of the homotopy category `TauCeti.HomotopyCategory.Bounded C` of strictly bounded
-complexes with respect to the quasi-isomorphisms
-(`TauCeti.HomotopyCategory.Bounded.quasiIso`), through the functor
-`TauCeti.DerivedCategory.Bounded.Qh`. Hence functors out of `K^b(C)` inverting
-quasi-isomorphisms descend to `D^b(C)`, together with their shift and triangulated structure.
-The functor `Qh` is compatible with the single functors (`singleFunctorCompQhIso`).
+Let $`C` be an abelian category. Mathlib defines the bounded derived category
+{name}`DerivedCategory.Bounded` of $`C` as the full subcategory of $`D(C)` on the objects that are
+cohomologically bounded for the canonical t-structure. This file shows that it is the localization
+of the homotopy category $`K^b(C)` of strictly bounded complexes with respect to the
+quasi-isomorphisms ({name}`TauCeti.HomotopyCategory.Bounded.quasiIso`), through the functor
+{forward}`TauCeti.DerivedCategory.Bounded.Qh`. Hence functors out of $`K^b(C)` inverting
+quasi-isomorphisms descend to $`D^b(C)`, together with their shift and triangulated structure. The
+functor {forward (full := TauCeti.DerivedCategory.Bounded.Qh)}`Qh` is compatible with the single
+functors
+({forward (full := TauCeti.DerivedCategory.Bounded.singleFunctorCompQhIso)}`singleFunctorCompQhIso`).
 
 The proof reduces to Mathlib's corresponding statement for bounded below complexes
-(`DerivedCategory.Plus.Qh`). Inside the bounded below homotopy category, the bounded complexes
-form a left localizing subcategory with respect to the acyclic complexes in the sense of Verdier:
-a morphism from a complex strictly `≤ b` to an acyclic bounded below complex `Y` factors through
-the canonical truncation `Y.truncLE b`, which is again acyclic and is bounded. Localizing
-fully faithful localizer morphisms compose, so the induced functor from the localization of
-`K^b(C)` to `D(C)` is fully faithful; its essential image is `D^b(C)`.
+({name}`DerivedCategory.Plus.Qh`). Inside the bounded below homotopy category, the bounded complexes
+form a left localizing subcategory with respect to the acyclic complexes in the sense of Verdier: a
+morphism from a complex strictly $`\le b` to an acyclic bounded below complex $`Y` factors through
+the canonical truncation {name}`CochainComplex.truncLE` of $`Y` at $`b`, which is again acyclic and
+is bounded. Localizing fully faithful localizer morphisms compose, so the induced functor from the
+localization of $`K^b(C)` to $`D(C)` is fully faithful; its essential image is $`D^b(C)`.
 
 ## References
 
-* Mathlib's `Mathlib/Algebra/Homology/DerivedCategory/Plus.lean`, which proves the bounded below
+* Mathlib's {module}`Mathlib.Algebra.Homology.DerivedCategory.Plus`, which proves the bounded below
   version and supplies the formal pattern followed here.
-* Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*, Astérisque **239**
+* Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_, Astérisque *239*
   (1996).
 -/
 
@@ -55,7 +59,7 @@ open _root_.DerivedCategory.TStructure
 variable [HasDerivedCategory.{w} C]
 
 variable (C) in
-/-- The localization functor `K^b(C) ⥤ D^b(C)` from the homotopy category of bounded cochain
+/-- The localization functor $`K^b(C) \to D^b(C)` from the homotopy category of bounded cochain
 complexes to the bounded derived category. -/
 noncomputable def Qh : HomotopyCategory.Bounded C ⥤ _root_.DerivedCategory.Bounded C :=
   t.bounded.lift (HomotopyCategory.Bounded.ι C ⋙ _root_.DerivedCategory.Qh) (by
@@ -67,31 +71,32 @@ noncomputable def Qh : HomotopyCategory.Bounded C ⥤ _root_.DerivedCategory.Bou
       ⟨b, t.isLE_of_iso ((_root_.DerivedCategory.quotientCompQhIso C).symm.app K) b⟩⟩)
 
 variable (C) in
-/-- The functor `Qh C : K^b(C) ⥤ D^b(C)` is induced by
-`DerivedCategory.Qh : HomotopyCategory C (.up ℤ) ⥤ DerivedCategory C`. -/
+/-- The functor {lean}`Qh C` : $`K^b(C) \to D^b(C)` is induced by
+{lean}`DerivedCategory.Qh : HomotopyCategory C (.up ℤ) ⥤ DerivedCategory C`. -/
 noncomputable def QhCompιIsoιCompQh :
     Qh C ⋙ _root_.DerivedCategory.Bounded.ι ≅
       HomotopyCategory.Bounded.ι C ⋙ _root_.DerivedCategory.Qh :=
   t.bounded.liftCompιIso _ _
 
-/-! The bodies of `Qh` and `QhCompιIsoιCompQh` are not exposed, so the following characterizing
-lemmas are proved with `(rfl)`, unfolding them inside this module, rather than exported as
-definitional equalities. -/
+/-! The bodies of {forward}`Qh` and {forward}`QhCompιIsoιCompQh` are not exposed, so the following
+characterizing lemmas are proved with {lean}`(rfl)`, unfolding them inside this module, rather than
+exported as definitional equalities. -/
 
-/-- The underlying object in `D(C)` of the image of `X` under `Qh C` is the image of the underlying
-complex under `DerivedCategory.Qh`. -/
+/-- The underlying object in $`D(C)` of the image of {lean}`X` under {lean}`Qh C` is the image of
+the underlying complex under {name}`DerivedCategory.Qh`. -/
 lemma Qh_obj_obj (X : HomotopyCategory.Bounded C) :
     ((Qh C).obj X).obj = _root_.DerivedCategory.Qh.obj X.obj :=
   (rfl)
 
-/-- The components of `QhCompιIsoιCompQh` are identities, transported along `Qh_obj_obj`. -/
+/-- The components of {name}`QhCompιIsoιCompQh` are identities, transported along
+{name}`Qh_obj_obj`. -/
 @[simp]
 lemma QhCompιIsoιCompQh_hom_app (X : HomotopyCategory.Bounded C) :
     (QhCompιIsoιCompQh C).hom.app X = eqToHom (Qh_obj_obj X) :=
   (rfl)
 
-/-- The components of the inverse of `QhCompιIsoιCompQh` are identities, transported along
-`Qh_obj_obj`. -/
+/-- The components of the inverse of {name}`QhCompιIsoιCompQh` are identities, transported along
+{name}`Qh_obj_obj`. -/
 @[simp]
 lemma QhCompιIsoιCompQh_inv_app (X : HomotopyCategory.Bounded C) :
     (QhCompιIsoιCompQh C).inv.app X = eqToHom (Qh_obj_obj X).symm :=
@@ -118,8 +123,8 @@ instance : (Qh C).EssSurj where
     exact ⟨a, b, inferInstance, inferInstance⟩
 
 variable (C) in
-/-- The functor `Qh C : K^b(C) ⥤ D^b(C)` sends an object placed in degree `n` to that object
-placed in degree `n`. -/
+/-- The functor {lean}`Qh C` : $`K^b(C) \to D^b(C)` sends an object placed in degree {lean}`n` to
+that object placed in degree {lean}`n`. -/
 noncomputable def singleFunctorCompQhIso (n : ℤ) :
     HomotopyCategory.Bounded.singleFunctor C n ⋙ Qh C ≅ singleFunctor C n :=
   (t.bounded.fullyFaithfulι.whiskeringRight C).preimageIso
@@ -138,9 +143,9 @@ complexes. -/
 private abbrev boundedPlus : ObjectProperty (_root_.HomotopyCategory.Plus C) :=
   (HomotopyCategory.bounded C).isoClosure.inverseImage (_root_.HomotopyCategory.Plus.ι C)
 
-/-- Inside the bounded below homotopy category, a morphism from a complex strictly `≤ b` to an
-acyclic complex `Y` factors through the canonical truncation `Y.truncLE b`, which is bounded and
-acyclic. -/
+/-- Inside the bounded below homotopy category, a morphism from a complex strictly $`\le b` to an
+acyclic complex $`Y` factors through the canonical truncation {name}`CochainComplex.truncLE` of $`Y`
+at $`b`, which is bounded and acyclic. -/
 private instance : (boundedPlus C).IsVerdierLeftLocalizing
     (_root_.HomotopyCategory.Plus.subcategoryAcyclic C) where
   fac {X Y} φ hX hY := by
@@ -191,7 +196,7 @@ private instance : (toBoundedPlus C).IsEquivalence :=
   { full := hG.full
     faithful := hG.faithful }
 
-/-- The inclusion of `K^b(C)` into the bounded below homotopy category, as a localizer morphism
+/-- The inclusion of $`K^b(C)` into the bounded below homotopy category, as a localizer morphism
 for the quasi-isomorphisms. Since its functor is an equivalence onto the objects isomorphic to
 bounded complexes, it induces an equivalence of localizations. -/
 private noncomputable def toBoundedPlusLocalizerMorphism :
@@ -216,8 +221,8 @@ private instance : (toBoundedPlusLocalizerMorphism C).IsInduced where
 private instance : (toBoundedPlusLocalizerMorphism C).functor.IsEquivalence :=
   inferInstanceAs (toBoundedPlus C).IsEquivalence
 
-/-- The functor `Qh C : K^b(C) ⥤ D^b(C)` is the localization of the bounded homotopy category at
-the morphisms whose cone is acyclic. -/
+/-- The functor {lean}`Qh C` : $`K^b(C) \to D^b(C)` is the localization of the bounded homotopy
+category at the morphisms whose cone is acyclic. -/
 instance : (Qh C).IsLocalization (HomotopyCategory.Bounded.subcategoryAcyclic C).trW := by
   have := (toBoundedPlusLocalizerMorphism C).isLocalizedEquivalence_of_isInduced
   exact ((toBoundedPlusLocalizerMorphism C).comp
@@ -228,8 +233,8 @@ instance : (Qh C).IsLocalization (HomotopyCategory.Bounded.subcategoryAcyclic C)
     (L₂ := _root_.DerivedCategory.Qh) (F := _root_.DerivedCategory.Bounded.ι)
     (QhCompιIsoιCompQh C).symm
 
-/-- **The bounded derived category is a localization of the bounded homotopy category.** The
-functor `Qh C : K^b(C) ⥤ D^b(C)` is the localization at the quasi-isomorphisms. -/
+/-- *The bounded derived category is a localization of the bounded homotopy category.* The
+functor {lean}`Qh C` : $`K^b(C) \to D^b(C)` is the localization at the quasi-isomorphisms. -/
 instance : (Qh C).IsLocalization (HomotopyCategory.Bounded.quasiIso C) := by
   rw [HomotopyCategory.Bounded.quasiIso_eq_subcategoryAcyclic_trW]
   infer_instance

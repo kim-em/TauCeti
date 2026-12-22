@@ -6,56 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homologous row-finite twisting cocycles give homotopy equivalent complexes
 
 This file bundles the coefficient continuation maps and coefficient homotopies of row-finite
 continuation and parametrized cocycles as morphisms and homotopies of the coefficient complexes
-`RowFiniteTwistingCocycle.coefficientCochainComplex`. It deduces that homologous row-finite
-twisting cocycles give homotopy equivalent twisted complexes with coefficients in every DG right
-module. The generator sets are arbitrary graded sets; no finiteness, one-sidedness or
-boundedness hypothesis is used.
+{name (full := TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplex)}`RowFiniteTwistingCocycle.coefficientCochainComplex`.
+It deduces that homologous row-finite twisting cocycles give homotopy equivalent twisted complexes
+with coefficients in every DG right module. The generator sets are arbitrary graded sets; no
+finiteness, one-sidedness or boundedness hypothesis is used.
 
-This is the row-finite form of `TauCeti.Homologous.homotopyEquiv`. Its typical use is the
-comparison of twisted complexes built from different choices, such as different attaching
-data of the cells of a CW complex.
+This is the row-finite form of
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.Equivalence")}`TauCeti.Homologous.homotopyEquiv`.
+Its typical use is the comparison of twisted complexes built from different choices, such as
+different attaching data of the cells of a CW complex.
 
-Being homologous is an equivalence relation (`TauCeti.RowFiniteHomologous.refl`,
-`TauCeti.RowFiniteHomologous.symm`, `TauCeti.RowFiniteHomologous.trans`), so comparisons of
-several choices compose. The generators of two homologous cocycles may live in different
-universes, and relabelling the generators along an equivalence gives a homologous cocycle
-(`TauCeti.RowFiniteHomologous.reindex`). Since the coefficient complexes of cocycles with
+Being homologous is an equivalence relation ({forward}`TauCeti.RowFiniteHomologous.refl`,
+{forward}`TauCeti.RowFiniteHomologous.symm`, {forward}`TauCeti.RowFiniteHomologous.trans`), so
+comparisons of several choices compose. The generators of two homologous cocycles may live in
+different universes, and relabelling the generators along an equivalence gives a homologous cocycle
+({forward}`TauCeti.RowFiniteHomologous.reindex`). Since the coefficient complexes of cocycles with
 generators in different universes lie in different categories, the homotopy equivalence itself is
-stated for generators in one universe; relabelling both cocycles along `Equiv.ulift.symm` moves
-generators in `Type uP` and `Type uQ` into the common universe `Type (max uP uQ)` first.
+stated for generators in one universe; relabelling both cocycles along {lean}`Equiv.ulift.symm`
+moves generators in $`\operatorname{Type}\,u_P` and $`\operatorname{Type}\,u_Q` into the common
+universe $`\operatorname{Type}\,(\max(u_P, u_Q))` first.
 
 ## Main definitions
 
-* `TauCeti.RowFiniteContinuationCocycle.continuationHom ν hM`: the coefficient continuation map
-  of a row-finite continuation cocycle as a morphism of coefficient complexes.
-* `TauCeti.RowFiniteParametrizedCocycle.homotopy η hM`: the homotopy between the morphisms of two
-  row-finite continuation cocycles induced by a row-finite parametrized cocycle.
-* `TauCeti.RowFiniteHomologous hA mP mQ`: row-finite continuation cocycles in both directions
-  whose two composites are joined to the identity cocycles by parametrized cocycles.
-* `TauCeti.RowFiniteHomologous.refl`, `TauCeti.RowFiniteHomologous.symm` and
-  `TauCeti.RowFiniteHomologous.trans`: being homologous is an equivalence relation.
-* `TauCeti.RowFiniteHomologous.reindex`: a cocycle is homologous to its relabelling along an
-  equivalence of generators.
-* `TauCeti.RowFiniteHomologous.homotopyEquiv`: the induced homotopy equivalence of coefficient
+* {forward}`TauCeti.RowFiniteContinuationCocycle.continuationHom` applied to ν and hM: the
+  coefficient continuation map of a row-finite continuation cocycle as a morphism of coefficient
   complexes.
+* {forward}`TauCeti.RowFiniteParametrizedCocycle.homotopy` applied to η and hM: the homotopy between
+  the morphisms of two row-finite continuation cocycles induced by a row-finite parametrized
+  cocycle.
+* {forward}`TauCeti.RowFiniteHomologous` of hA, mP and mQ: row-finite continuation cocycles in both
+  directions whose two composites are joined to the identity cocycles by parametrized cocycles.
+* {forward}`TauCeti.RowFiniteHomologous.refl`, {forward}`TauCeti.RowFiniteHomologous.symm` and
+  {forward}`TauCeti.RowFiniteHomologous.trans`: being homologous is an equivalence relation.
+* {forward}`TauCeti.RowFiniteHomologous.reindex`: a cocycle is homologous to its relabelling along
+  an equivalence of generators.
+* {forward}`TauCeti.RowFiniteHomologous.homotopyEquiv`: the induced homotopy equivalence of
+  coefficient complexes.
 
 ## Main results
 
-* `TauCeti.RowFiniteHomologous.homP_coefficientHomotopy_differential` and
-  `TauCeti.RowFiniteHomologous.homQ_coefficientHomotopy_differential`: the two composites of the
-  continuation maps are homotopic to the identity on coefficient vectors.
+* {forward}`TauCeti.RowFiniteHomologous.homP_coefficientHomotopy_differential` and
+  {forward}`TauCeti.RowFiniteHomologous.homQ_coefficientHomotopy_differential`: the two composites
+  of the continuation maps are homotopic to the identity on coefficient vectors.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4, Definitions 1.10 and 1.11.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public noncomputable section
@@ -119,7 +126,7 @@ theorem continuationHom_comp (ν : RowFiniteContinuationCocycle mP mQ)
       ModuleCat.hom_comp, LinearMap.comp_apply, LinearMap.comp_apply, continuationHom_f_apply,
       continuationHom_f_apply]
 
-/-- **Naturality of continuation maps**: the continuation map of a row-finite continuation cocycle
+/-- *Naturality of continuation maps*: the continuation map of a row-finite continuation cocycle
 commutes with the coefficient maps of morphisms of DG right modules. -/
 @[reassoc]
 theorem coefficientCochainComplexMap_comp_continuationHom (ν : RowFiniteContinuationCocycle mP mQ)
@@ -144,8 +151,8 @@ namespace RowFiniteParametrizedCocycle
 
 variable {ν₀ ν₁ : RowFiniteContinuationCocycle mP mQ}
 
-/-- A row-finite parametrized cocycle between continuation cocycles `ν₀` and `ν₁` is a homotopy
-between their morphisms of coefficient complexes, whose components are the coefficient
+/-- A row-finite parametrized cocycle between continuation cocycles {lean}`ν₀` and {lean}`ν₁` is a
+homotopy between their morphisms of coefficient complexes, whose components are the coefficient
 homotopy. -/
 def homotopy (η : RowFiniteParametrizedCocycle ν₀ ν₁) (hM : IsDGRightModule hA ℳ dM) :
     Homotopy (ν₁.continuationHom hM) (ν₀.continuationHom hM) :=
@@ -156,8 +163,8 @@ def homotopy (η : RowFiniteParametrizedCocycle ν₀ ν₁) (hM : IsDGRightModu
       rw [LinearMap.add_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.comp_apply,
         η.coefficientHomotopy_differential hM, sub_add_cancel])
 
-/-- The component `X (j + 1) ⟶ X j` of the homotopy of a parametrized cocycle is its coefficient
-homotopy. -/
+/-- The component $`X (j + 1) \longrightarrow X j` of the homotopy of a parametrized cocycle is its
+coefficient homotopy. -/
 @[simp]
 theorem homotopy_hom_apply (η : RowFiniteParametrizedCocycle ν₀ ν₁)
     (hM : IsDGRightModule hA ℳ dM) (j : ℤ) (x : (mP.coefficientCochainComplex hM).X (j + 1)) :
@@ -178,19 +185,19 @@ variable {P : Type uP} {Q : Type uQ} {S : Type uS} {indP : P → ℤ} {indQ : Q 
   {mP : RowFiniteTwistingCocycle 𝒜 d P indP} {mQ : RowFiniteTwistingCocycle 𝒜 d Q indQ}
   {mS : RowFiniteTwistingCocycle 𝒜 d S indS}
 
-/-- Two row-finite twisting cocycles `mP` and `mQ` are **homologous** when there are
-continuation cocycles `ν : mP → mQ` and `ν' : mQ → mP` whose two composites are joined to the
-identity cocycles by parametrized cocycles. The generators of `mP` and `mQ` may live in different
-universes. -/
+/-- Two row-finite twisting cocycles {lean}`mP` and {lean}`mQ` are *homologous* when there are
+continuation cocycles $`\nu : mP \to mQ` and $`\nu' : mQ \to mP` whose two composites are joined to
+the identity cocycles by parametrized cocycles. The generators of {lean}`mP` and {lean}`mQ` may live
+in different universes. -/
 structure RowFiniteHomologous (hA : IsDGAlgebra 𝒜 d) (mP : RowFiniteTwistingCocycle 𝒜 d P indP)
     (mQ : RowFiniteTwistingCocycle 𝒜 d Q indQ) where
-  /-- The continuation cocycle from `mP` to `mQ`. -/
+  /-- The continuation cocycle from {lean}`mP` to {lean}`mQ`. -/
   ν : RowFiniteContinuationCocycle mP mQ
-  /-- The continuation cocycle from `mQ` to `mP`. -/
+  /-- The continuation cocycle from {lean}`mQ` to {lean}`mP`. -/
   ν' : RowFiniteContinuationCocycle mQ mP
-  /-- The composite `ν ν'` is homotopic to the identity cocycle of `mP`. -/
+  /-- The composite $`\nu \nu'` is homotopic to the identity cocycle of {lean}`mP`. -/
   homP : RowFiniteParametrizedCocycle (RowFiniteContinuationCocycle.refl mP hA) (ν.comp ν' hA)
-  /-- The composite `ν' ν` is homotopic to the identity cocycle of `mQ`. -/
+  /-- The composite $`\nu' \nu` is homotopic to the identity cocycle of {lean}`mQ`. -/
   homQ : RowFiniteParametrizedCocycle (RowFiniteContinuationCocycle.refl mQ hA) (ν'.comp ν hA)
 
 namespace RowFiniteHomologous
@@ -244,8 +251,9 @@ theorem symm_homP_h (H : RowFiniteHomologous hA mP mQ) : H.symm.homP.h = H.homQ.
 theorem symm_homQ_h (H : RowFiniteHomologous hA mP mQ) : H.symm.homQ.h = H.homP.h :=
   (rfl)
 
-/-- Two composites `ν₁ ν₂ ν₂' ν₁'`, with `ν₂ ν₂'` joined to the identity by `η`, are joined to
-`ν₁ ν₁'` through `η` placed between `ν₁` and `ν₁'`. -/
+/-- Two composites $`\nu_1 \nu_2 \nu_2' \nu_1'`, with $`\nu_2 \nu_2'` joined to the identity by
+{lean}`η`, are joined to $`\nu_1 \nu_1'` through {lean}`η` placed between {lean}`ν₁` and
+{lean}`ν₁'`. -/
 private def compCompParametrized {ν₁ : RowFiniteContinuationCocycle mP mQ}
     {ν₁' : RowFiniteContinuationCocycle mQ mP} {ν₂ : RowFiniteContinuationCocycle mQ mS}
     {ν₂' : RowFiniteContinuationCocycle mS mQ}
@@ -273,8 +281,8 @@ theorem trans_ν' (H₁ : RowFiniteHomologous hA mP mQ) (H₂ : RowFiniteHomolog
     (H₁.trans H₂).ν' = H₂.ν'.comp H₁.ν' hA :=
   (rfl)
 
-/-- The homotopy rows of `homP` of a composite: those of `H₁.homP`, plus those of `H₂.homP`
-placed between `H₁.ν` and `H₁.ν'`. -/
+/-- The homotopy rows of {name}`homP` of a composite: those of {lean}`H₁.homP`, plus those of
+{lean}`H₂.homP` placed between {lean}`H₁.ν` and {lean}`H₁.ν'`. -/
 @[simp]
 theorem trans_homP_h (H₁ : RowFiniteHomologous hA mP mQ) (H₂ : RowFiniteHomologous hA mQ mS) :
     (H₁.trans H₂).homP.h =
@@ -282,8 +290,8 @@ theorem trans_homP_h (H₁ : RowFiniteHomologous hA mP mQ) (H₂ : RowFiniteHomo
   simp only [trans, compCompParametrized, RowFiniteParametrizedCocycle.trans_h,
     RowFiniteParametrizedCocycle.copyEndpoints_h]
 
-/-- The homotopy rows of `homQ` of a composite: those of `H₂.homQ`, plus those of `H₁.homQ`
-placed between `H₂.ν'` and `H₂.ν`. -/
+/-- The homotopy rows of {name}`homQ` of a composite: those of {lean}`H₂.homQ`, plus those of
+{lean}`H₁.homQ` placed between {lean}`H₂.ν'` and {lean}`H₂.ν`. -/
 @[simp]
 theorem trans_homQ_h (H₁ : RowFiniteHomologous hA mP mQ) (H₂ : RowFiniteHomologous hA mQ mS) :
     (H₁.trans H₂).homQ.h =
@@ -292,7 +300,7 @@ theorem trans_homQ_h (H₁ : RowFiniteHomologous hA mP mQ) (H₂ : RowFiniteHomo
     RowFiniteParametrizedCocycle.copyEndpoints_h]
 
 variable (hA) in
-/-- **Relabelling generators gives a homologous cocycle.** A row-finite twisting cocycle is
+/-- *Relabelling generators gives a homologous cocycle.* A row-finite twisting cocycle is
 homologous to its relabelling along an equivalence of generators, through the continuation
 cocycles of the relabellings in both directions, whose composites are the identity cocycles. In
 particular every cocycle is homologous to its copy on generators in a higher universe. -/
@@ -329,8 +337,8 @@ theorem reindex_homQ_h (m : RowFiniteTwistingCocycle 𝒜 d P indP) {P' : Type u
     (reindex hA m e hind).homQ.h = 0 :=
   RowFiniteParametrizedCocycle.ofEq_h _
 
-/-- The homotopy of `homP` joins `ν' ∘ ν` to the identity on coefficient vectors of `mP`:
-`D (h x) + h (D x) = ν' (ν x) - x`. -/
+/-- The homotopy of {name}`homP` joins $`\nu' \circ \nu` to the identity on coefficient vectors of
+{lean}`mP`: $`D(h(x)) + h(D(x)) = \nu'(\nu(x)) - x`. -/
 theorem homP_coefficientHomotopy_differential (H : RowFiniteHomologous hA mP mQ)
     (hM : IsDGRightModule hA ℳ dM) (x : P →₀ M) :
     mP.coefficientDifferential hM (H.homP.coefficientHomotopy ℳ x) +
@@ -339,8 +347,8 @@ theorem homP_coefficientHomotopy_differential (H : RowFiniteHomologous hA mP mQ)
   rw [H.homP.coefficientHomotopy_differential hM, RowFiniteContinuationCocycle.coefficientMap_comp,
     RowFiniteContinuationCocycle.coefficientMap_refl, LinearMap.comp_apply, LinearMap.id_apply]
 
-/-- The homotopy of `homQ` joins `ν ∘ ν'` to the identity on coefficient vectors of `mQ`:
-`D (h y) + h (D y) = ν (ν' y) - y`. -/
+/-- The homotopy of {name}`homQ` joins $`\nu \circ \nu'` to the identity on coefficient vectors of
+{lean}`mQ`: $`D(h(y)) + h(D(y)) = \nu(\nu'(y)) - y`. -/
 theorem homQ_coefficientHomotopy_differential (H : RowFiniteHomologous hA mP mQ)
     (hM : IsDGRightModule hA ℳ dM) (y : Q →₀ M) :
     mQ.coefficientDifferential hM (H.homQ.coefficientHomotopy ℳ y) +
@@ -360,8 +368,8 @@ variable {P Q : Type uP} {indP : P → ℤ} {indQ : Q → ℤ}
 
 namespace RowFiniteHomologous
 
-/-- **Homologous row-finite twisting cocycles give homotopy equivalent twisted complexes**: for
-every DG right module, the coefficient complexes of `mP` and `mQ` are homotopy equivalent. -/
+/-- *Homologous row-finite twisting cocycles give homotopy equivalent twisted complexes*: for every
+DG right module, the coefficient complexes of {lean}`mP` and {lean}`mQ` are homotopy equivalent. -/
 def homotopyEquiv (H : RowFiniteHomologous hA mP mQ) (hM : IsDGRightModule hA ℳ dM) :
     HomotopyEquiv (mP.coefficientCochainComplex hM) (mQ.coefficientCochainComplex hM) where
   hom := H.ν.continuationHom hM

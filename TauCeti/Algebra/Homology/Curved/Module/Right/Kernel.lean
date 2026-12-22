@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of closed maps of curved right modules
@@ -15,17 +18,23 @@ The kernel of a closed map has the inherited grading and the restricted differen
 closedness of the map makes its kernel stable under the differential; the Leibniz and curvature
 laws restrict to this submodule. Its inclusion is a kernel in the existing closed category.
 
-`kernelEquiv` identifies the carrier of `kernelObj` with the kernel submodule and provides its
-inherited right action. The grading and differential equations characterize this curved
-object, and `kernelIsLimit` gives the universal property of its inclusion `kernelι`, a
-monomorphism (`mono_kernelι`), with induced maps `kernelLift` (unique by `kernelLift_unique`).
-`forgetDifferentialKernelIso` identifies its underlying graded object with the graded kernel.
-These kernels and their preservation are used by the graded-split exact structure.
+{forward (full := TauCeti.CurvedDGRightModuleCat.kernelEquiv)}`kernelEquiv` identifies the carrier
+of {forward (full := TauCeti.CurvedDGRightModuleCat.kernelObj)}`kernelObj` with the kernel submodule
+and provides its inherited right action. The grading and differential equations characterize this
+curved object, and {forward (full := TauCeti.CurvedDGRightModuleCat.kernelIsLimit)}`kernelIsLimit`
+gives the universal property of its inclusion
+{forward (full := TauCeti.CurvedDGRightModuleCat.kernelι)}`kernelι`, a monomorphism
+({forward (full := TauCeti.CurvedDGRightModuleCat.mono_kernelι)}`mono_kernelι`), with induced maps
+{forward (full := TauCeti.CurvedDGRightModuleCat.kernelLift)}`kernelLift` (unique by
+{forward (full := TauCeti.CurvedDGRightModuleCat.kernelLift_unique)}`kernelLift_unique`).
+{forward (full := TauCeti.CurvedDGRightModuleCat.forgetDifferentialKernelIso)}`forgetDifferentialKernelIso`
+identifies its underlying graded object with the graded kernel. These kernels and their preservation
+are used by the graded-split exact structure.
 
 ## References
 
-* The Tau Ceti contributors, `TauCeti.Algebra.Category.GradedModuleCat.Abelian`.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 7.6.
+* The Tau Ceti contributors, {module}`TauCeti.Algebra.Category.GradedModuleCat.Abelian`.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 7.6.
 -/
 
 public section
@@ -100,7 +109,7 @@ noncomputable def kernelObj : CurvedDGRightModuleCat.{u, u, u} h := by
       M.isCurvedDGRightModule.sq_eq x.val
 
 /-- The kernel carrier is the kernel submodule. Its linearity characterizes the inherited
-right action; consumers use this equivalence rather than unfolding `kernelObj`. -/
+right action; consumers use this equivalence rather than unfolding {name}`kernelObj`. -/
 noncomputable def kernelEquiv : kernelObj f ≃ₗ[Aᵐᵒᵖ] LinearMap.ker (closedHom f) :=
   LinearEquiv.refl Aᵐᵒᵖ (LinearMap.ker (closedHom f))
 
@@ -208,7 +217,8 @@ noncomputable def kernelIsLimit : IsLimit (kernelCone f) :=
       simpa only [closedHom_closedHomOf, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply, LinearMap.codRestrict_apply] using hs)
 
-/-- The closed map into the curved kernel of `f` induced by a closed map `g` with `g ≫ f = 0`. -/
+/-- The closed map into the curved kernel of {lean}`f` induced by a closed map {lean}`g` with
+$`g \gg f = 0`. -/
 noncomputable def kernelLift {P : CurvedDGRightModuleCat.{u, u, u} h}
     (g : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P ⟶
       ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) M) (hg : g ≫ f = 0) :
@@ -249,7 +259,8 @@ theorem kernelLift_unique {P : CurvedDGRightModuleCat.{u, u, u} h}
 
 /-- The kernel-submodule element underlying the image of an induced map into the curved kernel is
 the image of the original map. This is the simp normal form of
-`closedHom_kernelι_kernelLift_apply`, after `hom_kernelι` unfolds the kernel inclusion. -/
+{name}`closedHom_kernelι_kernelLift_apply`, after {name}`hom_kernelι` unfolds the kernel inclusion.
+-/
 @[simp]
 theorem coe_kernelEquiv_closedHom_kernelLift_apply {P : CurvedDGRightModuleCat.{u, u, u} h}
     (g : ForgetEnrichment.of (CochainComplex (ModuleCat R) ℤ) P ⟶

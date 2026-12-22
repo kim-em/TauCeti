@@ -6,49 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension signs for right A-infinity module operations
 
-This file collects the two sign calculations shared by right `A∞` module identities and
+This file collects the two sign calculations shared by right $`A_\infty` module identities and
 module-morphism identities.  The first compares a composite of two suspended Taylor maps with
 the corresponding composite of their unsuspended components.  The second compares a term in
 which the algebra bar differential collapses a block with the corresponding unsuspended term.
 Both rest on the expansions of a cofree lift and of the algebra bar differential over a pure word.
 
 The component index is the number of algebra inputs; the distinguished module input comes first.
-If the inner family in a composite has degree `q - n` on `n` algebra inputs, moving from the
-suspended composite to the unsuspended one contributes `(-1) ^ ((k + q) * (n - k))` at a cut
-after `k` algebra inputs.  The formulas are stated for arbitrary source, intermediate, and target
-modules so that the same calculations apply both to module operations (`q = 1`) and to module
-morphisms (`q = 0`).
+If the inner family in a composite has degree $`q - n` on $`n` algebra inputs, moving from the
+suspended composite to the unsuspended one contributes $`(-1)^{(k + q) \cdot (n - k)}` at a cut
+after $`k` algebra inputs.  The formulas are stated for arbitrary source, intermediate, and target
+modules so that the same calculations apply both to module operations ($`q = 1`) and to module
+morphisms ($`q = 0`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityRightModule.unsuspend`: the module-first unsuspension of a map on a fixed
-  tensor length.
+* {forward}`TauCeti.AInfinityRightModule.unsuspend`: the module-first unsuspension of a map on a
+  fixed tensor length.
 
 ## Main results
 
-* `TauCeti.AInfinityRightModule.apply_tmul_tprod_of_mem` and
-  `TauCeti.AInfinityRightModule.unsuspend_mem_piece`: its suspension sign and degree.
-* `TauCeti.AInfinityRightModule.apply_comp_subword_of_mem`: the suspension sign for a composite
-  of module-first Taylor maps.
-* `TauCeti.AInfinityRightModule.cofreeLift_tmul_of_tprod`: the cofree lift of a map, expanded
-  over the cuts of a pure word.
-* `TauCeti.AInfinityRightModule.apply_coaugmentedBarDifferential_of_tprod`: the algebra bar
+* {forward}`TauCeti.AInfinityRightModule.apply_tmul_tprod_of_mem` and
+  {forward}`TauCeti.AInfinityRightModule.unsuspend_mem_piece`: its suspension sign and degree.
+* {forward}`TauCeti.AInfinityRightModule.apply_comp_subword_of_mem`: the suspension sign for a
+  composite of module-first Taylor maps.
+* {forward}`TauCeti.AInfinityRightModule.cofreeLift_tmul_of_tprod`: the cofree lift of a map,
+  expanded over the cuts of a pure word.
+* {forward}`TauCeti.AInfinityRightModule.apply_coaugmentedBarDifferential_of_tprod`: the algebra bar
   differential expanded after an arbitrary linear map on a module tensor factor.
-* `TauCeti.AInfinityRightModule.apply_algebra_splice_of_mem`: the suspension sign when an algebra
-  operation is inserted into the algebra inputs.
-* `TauCeti.AInfinityRightModule.linearMap_ext_of_mem`: linear maps on `M ⊗ Tᶜ(A)` agree once they
-  agree on homogeneous pure words.
-* `TauCeti.AInfinityRightModule.isHomogeneous_of_apply_tmul_of_tprod`: a Taylor map evaluating a
-  family of maps of the right degrees on Koszul-twisted inputs is homogeneous.
+* {forward}`TauCeti.AInfinityRightModule.apply_algebra_splice_of_mem`: the suspension sign when an
+  algebra operation is inserted into the algebra inputs.
+* {forward}`TauCeti.AInfinityRightModule.linearMap_ext_of_mem`: linear maps on $`M \otimes T^c(A)`
+  agree once they agree on homogeneous pure words.
+* {forward}`TauCeti.AInfinityRightModule.isHomogeneous_of_apply_tmul_of_tprod`: a Taylor map
+  evaluating a family of maps of the right degrees on Koszul-twisted inputs is homogeneous.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -73,9 +76,9 @@ attribute [local instance] Comodule.cofree
 
 /-! ### Module-first unsuspension -/
 
-/-- The module-first unsuspension of a map `F : M ⊗ A^⊗n → N` between suspended inputs: it
-evaluates `F` after twisting the input in position `j` (the module input being in position `0`)
-by the Koszul twist of parameter `n - j`. -/
+/-- The module-first unsuspension of a map {lean}`F` from $`M \otimes A^{\otimes n}` to $`N` between
+suspended inputs: it evaluates {lean}`F` after twisting the input in position $`j` (the module input
+being in position $`0`) by the Koszul twist of parameter $`n - j`. -/
 noncomputable def unsuspend (G : InternalGrading R M ℤ) (GA : InternalGrading R A ℤ) (n : ℕ)
     (F : M ⊗[R] TensorPower R n A →ₗ[R] N) :
     M →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) N :=
@@ -133,8 +136,8 @@ theorem apply_tmul_tprod_of_mem (G : InternalGrading R M ℤ) (GA : InternalGrad
       negOnePowCast R (n * e + suspExp n d) • evalNat (unsuspend G GA n F x) a := by
   rw [apply_tmul_tprod_eq_unsuspend G GA, apply_koszulTwist_of_mem G GA _ hx d a ha]
 
-/-- If a map of suspended inputs raises total suspended degree by `k`, its module-first
-unsuspension has degree `k - 1 - n` on `n` algebra inputs. -/
+/-- If a map of suspended inputs raises total suspended degree by {lean}`k`, its module-first
+unsuspension has degree $`k - 1 - n` on {lean}`n` algebra inputs. -/
 theorem unsuspend_mem_piece (G : InternalGrading R M ℤ) (GA : InternalGrading R A ℤ)
     {GN : InternalGrading R N ℤ} (n : ℕ) {F : M ⊗[R] TensorPower R n A →ₗ[R] N} (k : ℤ)
     (hF : ∀ {x : M} {p : ℤ}, x ∈ (G.shift 1).piece p → ∀ (a : Fin n → A) (d : Fin n → ℤ),
@@ -160,9 +163,9 @@ theorem unsuspend_mem_piece (G : InternalGrading R M ℤ) (GA : InternalGrading 
 
 /-! ### Bar-word expansions, composites, and algebra insertions -/
 
-/-- A composite of suspended module-first Taylor maps on homogeneous inputs, expressed through
-their unsuspended components.  The inner components have degree `q - k` on `k` algebra inputs;
-the outer degree is irrelevant to the suspension sign. -/
+/-- A composite of suspended module-first Taylor maps on homogeneous inputs, expressed through their
+unsuspended components. The inner components have degree $`q - k` on {lean}`k` algebra inputs; the
+outer degree is irrelevant to the suspension sign. -/
 theorem apply_comp_subword_of_mem
     {GA : InternalGrading R A ℤ} {GM : InternalGrading R M ℤ} {GN : InternalGrading R N ℤ}
     {F : (M ⊗[R] TensorWords R A) →ₗ[R] N}
@@ -216,7 +219,7 @@ theorem apply_comp_subword_of_mem
   push_cast
   ring
 
-/-- On a pure word, the cofree lift of `F` applies `F` to every prefix and retains the
+/-- On a pure word, the cofree lift of {lean}`F` applies {lean}`F` to every prefix and retains the
 corresponding suffix. -/
 theorem cofreeLift_tmul_of_tprod (F : (M ⊗[R] TensorWords R A) →ₗ[R] N) (n : ℕ) (x : M)
     (a : Fin n → A) :
@@ -348,9 +351,9 @@ theorem apply_algebra_splice_of_mem
   push_cast
   ring
 
-/-- Two linear maps on `M ⊗ Tᶜ(A)` agree as soon as they agree on the pure words with a homogeneous
-module input and homogeneous algebra inputs `a 0, …, a (n - 1)`, indexed by `ℕ` as in the
-unsuspended equations. -/
+/-- Two linear maps on $`M \otimes T^c(A)` agree as soon as they agree on the pure words with a
+homogeneous module input and homogeneous algebra inputs $`a 0, \ldots, a (n - 1)`, indexed by
+$`\mathbb{N}` as in the unsuspended equations. -/
 theorem linearMap_ext_of_mem {GM : InternalGrading R M ℤ} {GA : InternalGrading R A ℤ}
     {F F' : (M ⊗[R] TensorWords R A) →ₗ[R] N}
     (h : ∀ (n : ℕ) {x : M} {e : ℤ}, x ∈ GM.piece e → ∀ (d : ℕ → ℤ) (a : ℕ → A),
@@ -372,9 +375,9 @@ theorem linearMap_ext_of_mem {GM : InternalGrading R M ℤ} {GA : InternalGradin
   rw [haq]
   exact h n hx d a ha
 
-/-- A Taylor map evaluating, on Koszul-twisted inputs, a family `f` of maps of degree `q - n` on
-`n` algebra inputs is homogeneous of degree `q` from the bar grading to the suspended grading of the
-target.  Module operations have `q = 1` and module morphisms `q = 0`. -/
+/-- A Taylor map evaluating, on Koszul-twisted inputs, a family {lean}`f` of maps of degree $`q - n`
+on $`n` algebra inputs is homogeneous of degree {lean}`q` from the bar grading to the suspended
+grading of the target. Module operations have $`q = 1` and module morphisms $`q = 0`. -/
 theorem isHomogeneous_of_apply_tmul_of_tprod
     {GM : InternalGrading R M ℤ} {GN : InternalGrading R N ℤ}
     {F : (M ⊗[R] TensorWords R A) →ₗ[R] N}

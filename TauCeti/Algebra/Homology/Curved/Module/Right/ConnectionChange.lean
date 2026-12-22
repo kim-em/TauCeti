@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Algebra.ConnectionChange.Basic
 public import TauCeti.Algebra.Homology.Curved.Module.Right.ClosedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of connection on curved right modules
 
-Changing the algebra differential to `d + [a, -]`, for `a` of degree one, changes its stored
-right curvature to `w - d a - a * a`. The corresponding differential on a right module is
-`dM x - (-1)^p • (x * a)` on elements of degree `p`. The minus sign and the degree-dependent
-sign are both necessary for the right Leibniz rule and the curvature equation.
+Changing the algebra differential to $`d + [a, -]`, for $`a` of degree one, changes its stored right
+curvature to $`w - d(a) - a \cdot a`. The corresponding differential on a right module is
+$`d_M(x) - (-1)^p \cdot (x \cdot a)` on elements of degree $`p`. The minus sign and the
+degree-dependent sign are both necessary for the right Leibniz rule and the curvature equation.
 
-Simultaneous change of connection leaves the differential on homogeneous right-linear Hom
-cochains unchanged. In particular, it preserves closed morphisms and homotopy boundaries.
-`CurvedDGRightModuleCat.connectionChangeClosed` is the resulting additive functor on closed
-morphisms. Successive connection corrections add, and the zero correction is the identity.
+Simultaneous change of connection leaves the differential on homogeneous right-linear Hom cochains
+unchanged. In particular, it preserves closed morphisms and homotopy boundaries.
+{forward (full := TauCeti.CurvedDGRightModuleCat.connectionChangeClosed)}`CurvedDGRightModuleCat.connectionChangeClosed`
+is the resulting additive functor on closed morphisms. Successive connection corrections add, and
+the zero correction is the identity.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
   Our stored right curvature is the negative of his curvature.
 -/
 
@@ -41,8 +45,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} {N : Type uN}
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜]
   (ℳ : ℤ → Submodule R M) [DirectSum.Decomposition ℳ]
 
-/-- Change a right-module connection by `a`. On degree `p`, the correction is
-`-(-1)^p • (x * a)`. The underlying grading and right action are unchanged. -/
+/-- Change a right-module connection by {lean}`a`. On degree $`p`, the correction is
+$`-(-1)^p \cdot (x \cdot a)`. The underlying grading and right action are unchanged. -/
 noncomputable def rightModuleConnectionChange (dM : M →ₗ[R] M) (a : A) : M →ₗ[R] M where
   toFun x := dM x - op a • (InternalGrading.ofDecomposition ℳ).koszulTwist 1 x
   map_add' x y := by simp only [map_add, smul_add]; abel
@@ -81,9 +85,9 @@ theorem rightModuleConnectionChange_add (dM : M →ₗ[R] M) (a b : A) :
 variable {ℳ} [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
   {d : A →ₗ[R] A} {w : A} {h : IsCurvedDGAlgebra 𝒜 d w} {dM : M →ₗ[R] M}
 
-/-- **Change of connection for curved right modules.** The signed right action correction
-transports a module to the algebra of differential `d + [a, -]` and curvature
-`w - d a - a * a`. -/
+/-- *Change of connection for curved right modules.* The signed right action correction
+transports a module to the algebra of differential $`d + [a, -]` and curvature
+{lean}`w - d a - a * a`. -/
 theorem IsCurvedDGRightModule.connectionChange (hM : IsCurvedDGRightModule h ℳ dM)
     {a : A} (ha : a ∈ 𝒜 1) :
     IsCurvedDGRightModule (h.connectionChange ha) ℳ (rightModuleConnectionChange ℳ dM a) where
@@ -129,7 +133,7 @@ variable [AddCommGroup N] [Module R N] [Module Aᵐᵒᵖ N] [IsScalarTower R A�
   {dN : N →ₗ[R] N}
 
 /-- Simultaneous change of connection does not change the Hom differential on any homogeneous
-right-linear cochain. The degree `-1` case says that homotopy boundaries are unchanged. -/
+right-linear cochain. The degree $`-1` case says that homotopy boundaries are unchanged. -/
 @[simp]
 theorem dgRightModuleCochains.curvedDifferential_connectionChange
     (hM : IsCurvedDGRightModule h ℳ dM) (hN : IsCurvedDGRightModule h ℳN dN)

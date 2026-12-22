@@ -7,34 +7,41 @@ module
 
 public import Mathlib.Algebra.Category.AlgCat.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of differential graded algebras
 
-`TauCeti.DGAlgCat R` bundles unital differential graded algebras over `R`, `ℤ`-graded
-internally, with the morphisms `TauCeti.DGAlgHom`.  Every DG algebra in Tau Ceti is stated
-unbundled, through `TauCeti.IsDGAlgebra 𝒜 d`; the object constructor `DGAlgCat.of` bundles such a
-structure, and `DGAlgCat.ofHom` regards a `DGAlgHom` between two of them as a categorical
-morphism.
+{forward}`TauCeti.DGAlgCat` $`R` bundles unital differential graded algebras over $`R`,
+$`\mathbb{Z}`-graded internally, with the morphisms {name}`TauCeti.DGAlgHom`. Every DG algebra in
+Tau Ceti is stated unbundled, through {name}`TauCeti.IsDGAlgebra` applied to a grading
+$`\mathcal{A}` and a differential $`d`; the object constructor
+{forward (full := TauCeti.DGAlgCat.of)}`DGAlgCat.of` bundles such a structure, and
+{forward (full := TauCeti.DGAlgCat.ofHom)}`DGAlgCat.ofHom` regards a
+{name (full := TauCeti.DGAlgHom)}`DGAlgHom` between two of them as a categorical morphism.
 
 ## Main definitions
 
-* `TauCeti.DGAlgCat`: the category of differential graded algebras, with object constructor
-  `TauCeti.DGAlgCat.of`.
-* `TauCeti.DGAlgCat.Hom.hom` and `TauCeti.DGAlgCat.ofHom`: conversions between categorical
-  morphisms and `TauCeti.DGAlgHom`.
-* The forgetful functor `forget₂ (DGAlgCat R) (AlgCat R)` to the underlying algebras.
+* {forward}`TauCeti.DGAlgCat`: the category of differential graded algebras, with object constructor
+  {forward}`TauCeti.DGAlgCat.of`.
+* {forward}`TauCeti.DGAlgCat.Hom.hom` and {forward}`TauCeti.DGAlgCat.ofHom`: conversions between
+  categorical morphisms and {name}`TauCeti.DGAlgHom`.
+* The forgetful functor {name (full := CategoryTheory.forget₂)}`forget₂` from
+  {forward}`TauCeti.DGAlgCat` to {name}`AlgCat`, to the underlying algebras.
 
 ## Main results
 
-* `TauCeti.DGAlgCat.hom_id`, `TauCeti.DGAlgCat.hom_comp`, `TauCeti.DGAlgCat.hom_ofHom`,
-  `TauCeti.DGAlgCat.ofHom_hom`: identities, composition and the conversion laws.
-* `TauCeti.DGAlgCat.hom_ext`: equality of morphisms from their underlying DG algebra maps.
+* {forward}`TauCeti.DGAlgCat.hom_id`, {forward}`TauCeti.DGAlgCat.hom_comp`,
+  {forward}`TauCeti.DGAlgCat.hom_ofHom`, {forward}`TauCeti.DGAlgCat.ofHom_hom`: identities,
+  composition and the conversion laws.
+* {forward}`TauCeti.DGAlgCat.hom_ext`: equality of morphisms from their underlying DG algebra maps.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* Mathlib's `Mathlib.Algebra.Category.AlgCat.Basic`, for the concrete-category construction.
+* B. Keller, _Deriving DG categories_, Section 1.
+* Mathlib's {module}`Mathlib.Algebra.Category.AlgCat.Basic`, for the concrete-category construction.
 -/
 
 public section
@@ -45,14 +52,14 @@ universe u r
 
 namespace TauCeti
 
-/-- Differential graded algebras over a commutative ring `R`: an `R`-algebra with a `ℤ`-grading
-and a differential making it a DG algebra. -/
+/-- Differential graded algebras over a commutative ring {lean}`R`: an {lean}`R`-algebra with a
+$`\mathbb{Z}`-grading and a differential making it a DG algebra. -/
 structure DGAlgCat (R : Type r) [CommRing R] where
   /-- The underlying type. -/
   carrier : Type u
   /-- The ring structure. -/
   [ring : Ring carrier]
-  /-- The algebra structure over `R`. -/
+  /-- The algebra structure over {lean}`R`. -/
   [algebra : Algebra R carrier]
   /-- The internal grading. -/
   grading : ℤ → Submodule R carrier
@@ -82,7 +89,7 @@ abbrev of (R : Type r) [CommRing R] {A : Type u} [Ring A] [Algebra R A] {𝒜 : 
 /-- A morphism of bundled differential graded algebras. -/
 @[ext]
 structure Hom (X Y : DGAlgCat.{u} R) where
-  /-- The underlying DG algebra morphism. Use `Hom.hom` to access it. -/
+  /-- The underlying DG algebra morphism. Use {forward}`Hom.hom` to access it. -/
   hom' : DGAlgHom X.isDGAlgebra Y.isDGAlgebra
 
 instance : Category (DGAlgCat.{u} R) where

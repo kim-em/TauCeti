@@ -8,67 +8,75 @@ module
 public import TauCeti.Algebra.Homology.Contraction.Perturbation
 public import TauCeti.Order.LTSeries
 public import TauCeti.RingTheory.Idempotents.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perturbation lemma for strictly triangular perturbations
 
-A cube of chain complexes is a module `M = ⨁_ε M_ε` indexed by the vertices `ε` of a cube, the
-subsets `I = Finset (Fin n)` ordered by inclusion, with a differential `dM + δ`: the internal
-differentials `dM` of the vertices together with the arrows `δ` of the cube, each of which goes
-from a vertex `ε` to a vertex `ε' > ε`. If every vertex is contracted onto a smaller complex,
-homological perturbation transfers the arrows of the cube to the contracted vertices. This file
-proves that the transfer is a finite computation along strictly increasing paths of the cube.
-Nothing about cubes is used beyond the order: we work with any finite preordered set
-`I`.
+A cube of chain complexes is a module $`M = \bigoplus_\varepsilon M_\varepsilon` indexed by the
+vertices $`\varepsilon` of a cube, the subsets {forward_lean}`I = Finset (Fin n)` ordered by
+inclusion, with a differential $`\mathrm{dM} + \delta`: the internal differentials $`\mathrm{dM}` of
+the vertices together with the arrows $`\delta` of the cube, each of which goes from a vertex
+$`\varepsilon` to a vertex $`\varepsilon' > \varepsilon`. If every vertex is contracted onto a
+smaller complex, homological perturbation transfers the arrows of the cube to the contracted
+vertices. This file proves that the transfer is a finite computation along strictly increasing paths
+of the cube. Nothing about cubes is used beyond the order: we work with any finite preordered set
+$`I`.
 
-The summands are recorded by complete families of orthogonal idempotents `eM` of `M` and `eN` of
-`N`. Let `c` be a special contraction of `(M, dM)` onto `(N, dN)` which is diagonal: its
-homotopy `h` commutes with every `eM k`, and its inclusion `i` and projection `p` intertwine
-`eN k` with `eM k`. Let `δ` be strictly triangular: its component `eM j * δ * eM i` vanishes
-unless `i < j` (`TauCeti.IsStrictlyTriangular`). Then:
+The summands are recorded by complete families of orthogonal idempotents $`\operatorname{eM}` of
+$`M` and $`\operatorname{eN}` of $`N`. Let $`c` be a special contraction of $`(M, \mathrm{dM})` onto
+$`(N, \mathrm{dN})` which is diagonal: its homotopy $`h` commutes with every
+$`\operatorname{eM}(k)`, and its inclusion $`i` and projection $`p` intertwine
+$`\operatorname{eN}(k)` with $`\operatorname{eM}(k)`. Let $`\delta` be strictly triangular: its
+component $`\operatorname{eM}(j) \cdot \delta \cdot \operatorname{eM}(i)` vanishes unless $`i < j`
+({name}`TauCeti.IsStrictlyTriangular`). Then:
 
-* `δ h` is strictly triangular, hence nilpotent, so `1 + δ h` is invertible
-  (`TauCeti.LinearSpecialContraction.isUnit_one_add_mul_homotopy_of_isStrictlyTriangular`).
+* $`\delta h` is strictly triangular, hence nilpotent, so $`1 + \delta h` is invertible
+  ({forward}`TauCeti.LinearSpecialContraction.isUnit_one_add_mul_homotopy_of_isStrictlyTriangular`).
   This is the invertibility hypothesis of the basic perturbation lemma
-  `TauCeti.LinearSpecialContraction.perturb`, which applies to `δ` once moreover
-  `(dM + δ)² = dM²`, for instance when `dM` and `dM + δ` are both differentials;
-* the perturbation operator `X = (1 + δ h)⁻¹ δ` is the finite sum
-  `∑_{k < #I} (-1)ᵏ (δ h)ᵏ δ`
-  (`TauCeti.LinearSpecialContraction.perturbationSeries_eq_sum_of_isStrictlyTriangular`);
+  {name}`TauCeti.LinearSpecialContraction.perturb`, which applies to $`\delta` once moreover
+  $`(\mathrm{dM} + \delta)^2 = \mathrm{dM}^2`, for instance when $`\mathrm{dM}` and
+  $`\mathrm{dM} + \delta` are both differentials;
+* the perturbation operator $`X = (1 + \delta h)^{-1} \delta` is the finite sum
+  $`\sum_{k < \#I} (-1)^k (\delta h)^k \delta`
+  ({forward}`TauCeti.LinearSpecialContraction.perturbationSeries_eq_sum_of_isStrictlyTriangular`);
 * its components satisfy the recursion
-  `X_{ji} = δ_{ji} - ∑_{i < k < j} δ_{jk} h X_{ki}`
-  (`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sub_sum`), where
-  `X_{ji} = eM j * X * eM i`, and its mirror image
-  `X_{ji} = δ_{ji} - ∑_{i < k < j} X_{jk} h δ_{ki}`
-  (`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sub_sum_mul`);
-* unrolled, `X_{ji}` is the sum, over the strictly increasing chains
-  `i = k₀ < k₁ < ⋯ < k_m = j`, of the signed products
-  `(-1)^(m-1) δ_{k_m k_{m-1}} h ⋯ h δ_{k₁ k₀}` (`TauCeti.chainProduct`), the chains being the
-  `LTSeries` of the index set from `i` to `j`
-  (`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sum_chainProduct`);
-* the transferred differential `dN + p X i` agrees with `dN` except on the strictly increasing
-  components, where its component from `i` to `j` adds `p X_{ji} i`
-  (`TauCeti.LinearSpecialContraction.isStrictlyTriangular_perturbedDifferential_sub` and
-  `TauCeti.LinearSpecialContraction.comp_perturbedDifferential_comp`). If `dM` is diagonal then so
-  is `dN` (`TauCeti.LinearContraction.comp_dN_eq_dN_comp`), so the transferred structure is
-  again a cube with the vertex differentials `dN`;
-* when `(dM + δ)² = dM²`, so that the perturbed contraction exists, its inclusion, projection
-  and homotopy differ from those of `c` only in strictly increasing components
-  (`TauCeti.LinearSpecialContraction.comp_perturb_incl_comp_of_not_lt` and its two companions), so
-  the perturbed contraction is again diagonal up to strictly increasing terms.
+  $`X_{ji} = \delta_{ji} - \sum_{i < k < j} \delta_{jk} h X_{ki}`
+  ({forward}`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sub_sum`), where
+  $`X_{ji} = \operatorname{eM}(j) \cdot X \cdot \operatorname{eM}(i)`, and its mirror image
+  $`X_{ji} = \delta_{ji} - \sum_{i < k < j} X_{jk} h \delta_{ki}`
+  ({forward}`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sub_sum_mul`);
+* unrolled, $`X_{ji}` is the sum, over the strictly increasing chains
+  $`i = k_0 < k_1 < \cdots < k_m = j`, of the signed products
+  $`(-1)^{m-1} \delta_{k_m k_{m-1}} h \cdots h \delta_{k_1 k_0}` ({forward}`TauCeti.chainProduct`),
+  the chains being the {name}`LTSeries` of the index set from $`i` to $`j`
+  ({forward}`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sum_chainProduct`);
+* the transferred differential $`\mathrm{dN} + p X i` agrees with $`\mathrm{dN}` except on the
+  strictly increasing components, where its component from $`i` to $`j` adds $`p X_{ji} i`
+  ({forward}`TauCeti.LinearSpecialContraction.isStrictlyTriangular_perturbedDifferential_sub` and
+  {forward}`TauCeti.LinearSpecialContraction.comp_perturbedDifferential_comp`). If $`\mathrm{dM}` is
+  diagonal then so is $`\mathrm{dN}` ({name}`TauCeti.LinearContraction.comp_dN_eq_dN_comp`), so the
+  transferred structure is again a cube with the vertex differentials $`\mathrm{dN}`;
+* when $`(\mathrm{dM} + \delta)^2 = \mathrm{dM}^2`, so that the perturbed contraction exists, its
+  inclusion, projection and homotopy differ from those of $`c` only in strictly increasing
+  components ({forward}`TauCeti.LinearSpecialContraction.comp_perturb_incl_comp_of_not_lt` and its
+  two companions), so the perturbed contraction is again diagonal up to strictly increasing terms.
 
-The invertibility, the finite series, the component recursion and the components of the
-transferred differential hold for every strictly triangular `δ`; only the statements about the
-perturbed contraction need `(dM + δ)² = dM²`. Neither `dM` nor `dN` needs to be diagonal for
-these statements, and only `eM` is required to be a complete family of orthogonal idempotents;
-`eN` only enters through the intertwining hypotheses.
+The invertibility, the finite series, the component recursion and the components of the transferred
+differential hold for every strictly triangular $`\delta`; only the statements about the perturbed
+contraction need $`(\mathrm{dM} + \delta)^2 = \mathrm{dM}^2`. Neither $`\mathrm{dM}` nor
+$`\mathrm{dN}` needs to be diagonal for these statements, and only $`\operatorname{eM}` is required
+to be a complete family of orthogonal idempotents; $`\operatorname{eN}` only enters through the
+intertwining hypotheses.
 
 ## References
 
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373.
-* M. Crainic, *On the perturbation lemma, and deformations*, Section 2.
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* M. Crainic, _On the perturbation lemma, and deformations_, Section 2.
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (homological perturbation of hypercubes of chain complexes).
 -/
 
@@ -84,16 +92,16 @@ section ChainProduct
 
 variable {A I : Type*} [Ring A] (e : I → A) (δ h : A)
 
-/-- The **signed product along a chain**. For a list `[k₀, k₁, …, k_m]` with `m ≥ 1`, read as the
-path `k₀ → k₁ → ⋯ → k_m`, this is
+/-- The *signed product along a chain*. For a list $`[k_0, k_1, \ldots, k_m]` with $`m \ge 1`, read
+as the path $`k_0 \to k_1 \to \cdots \to k_m`, this is
 
-`(-1)^(m-1) (e k_m * δ * e k_{m-1}) * h * ⋯ * h * (e k₁ * δ * e k₀)`,
+$`(-1)^{m-1} (e(k_m) \delta e(k_{m-1})) h \cdots h (e(k_1) \delta e(k_0))`,
 
-the components of `δ` along the steps of the path, in the order in which they compose, separated by
-`h`. Lists with fewer than two entries give `0`. For a strictly triangular perturbation `δ` of a
-diagonal contraction with homotopy `h`, these are the terms of the perturbation operator along the
-strictly increasing chains
-(`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sum_chainProduct`). -/
+the components of {lean}`δ` along the steps of the path, in the order in which they compose,
+separated by {lean}`h`. Lists with fewer than two entries give $`0`. For a strictly triangular
+perturbation {lean}`δ` of a diagonal contraction with homotopy {lean}`h`, these are the terms of the
+perturbation operator along the strictly increasing chains
+({forward}`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sum_chainProduct`). -/
 def chainProduct : List I → A
   | [a, b] => e b * δ * e a
   | a :: b :: c :: l => -(chainProduct (b :: c :: l) * h * (e b * δ * e a))
@@ -107,12 +115,12 @@ theorem chainProduct_nil : chainProduct e δ h [] = 0 := by
 theorem chainProduct_singleton (a : I) : chainProduct e δ h [a] = 0 := by
   simp [chainProduct]
 
-/-- Along a single step `a → b`, the signed product is the component `e b * δ * e a`. -/
+/-- Along a single step $`a \to b`, the signed product is the component {lean}`e b * δ * e a`. -/
 @[simp]
 theorem chainProduct_pair (a b : I) : chainProduct e δ h [a, b] = e b * δ * e a := by
   simp [chainProduct]
 
-/-- A path of length at least two is its first step followed, through `h` and with a change of
+/-- A path of length at least two is its first step followed, through {lean}`h` and with a change of
 sign, by the rest of the path. -/
 @[simp]
 theorem chainProduct_cons_cons_cons (a b c : I) (l : List I) :
@@ -120,8 +128,8 @@ theorem chainProduct_cons_cons_cons (a b c : I) (l : List I) :
       -(chainProduct e δ h (b :: c :: l) * h * (e b * δ * e a)) := by
   simp [chainProduct]
 
-/-- The recursion for the signed product along a path with at least one step, in one formula:
-the first step alone if it is the whole path, minus the rest of the path composed through `h` with
+/-- The recursion for the signed product along a path with at least one step, in one formula: the
+first step alone if it is the whole path, minus the rest of the path composed through {lean}`h` with
 the first step. The second term vanishes for a path of one step, since the rest of the path is a
 single vertex. -/
 theorem chainProduct_cons_cons (a b : I) (l : List I) :
@@ -148,16 +156,17 @@ variable [Preorder I] [Fintype I] (he : CompleteOrthogonalIdempotents eM)
   (hh : ∀ k, Commute (eM k) c.homotopy) (hδ : IsStrictlyTriangular eM δ)
 include he hh hδ
 
-/-- **Invertibility for strictly triangular perturbations.** If the homotopy of `c` commutes with
-a complete family of orthogonal idempotents indexed by a finite preordered set and `δ` is strictly
-triangular, then `δ h` is nilpotent and `1 + δ h` is invertible. This is the invertibility
-hypothesis of the basic perturbation lemma `LinearSpecialContraction.perturb`, which applies to `δ`
-when moreover `(dM + δ)² = dM²`. -/
+/-- *Invertibility for strictly triangular perturbations.* If the homotopy of {lean}`c` commutes
+with a complete family of orthogonal idempotents indexed by a finite preordered set and {lean}`δ` is
+strictly triangular, then $`\delta h` is nilpotent and $`1 + \delta h` is invertible. This is the
+invertibility hypothesis of the basic perturbation lemma {name}`LinearSpecialContraction.perturb`,
+which applies to {lean}`δ` when moreover $`(\mathrm{dM} + \delta)^2 = \mathrm{dM}^2`. -/
 theorem isUnit_one_add_mul_homotopy_of_isStrictlyTriangular : IsUnit (1 + δ * c.homotopy) :=
   (hδ.mul_of_forall_commute hh).isUnit_one_add he
 
-/-- **The perturbation operator of a strictly triangular perturbation is a finite sum.** It is the
-geometric series `∑_{k < #I} (-1)ᵏ (δ h)ᵏ δ`, truncated at the cardinality of the index set. -/
+/-- *The perturbation operator of a strictly triangular perturbation is a finite sum.* It is the
+geometric series $`\sum_{k < \#I} (-1)^k (\delta h)^k \delta`, truncated at the cardinality of the
+index set. -/
 theorem perturbationSeries_eq_sum_of_isStrictlyTriangular :
     c.perturbationSeries δ =
       ∑ k ∈ range (Fintype.card I), (-(δ * c.homotopy)) ^ k * δ := by
@@ -182,9 +191,9 @@ theorem isStrictlyTriangular_perturbationSeries :
   exact IsStrictlyTriangular.sum fun k _ ↦ hk k
 
 omit [Preorder I] [Fintype I] he hδ in
-/-- A fixed-point equation `Y = δ - a h b`, read off at the components through the intermediate
-summands `k ∈ s`: if the component `(a h b)_{ji}` is the sum over `k ∈ s` of `a_{jk} (h b)_{ki}`,
-then `Y_{ji} = δ_{ji} - ∑_{k ∈ s} a_{jk} h b_{ki}`. -/
+/-- A fixed-point equation $`Y = \delta - a h b`, read off at the components through the
+intermediate summands $`k \in s`: if the component $`(a h b)_{ji}` is the sum over $`k \in s` of
+$`a_{jk} (h b)_{ki}`, then $`Y_{ji} = \delta_{ji} - \sum_{k \in s} a_{jk} h b_{ki}`. -/
 private theorem mul_mul_eq_sub_sum_of_eq_sub_mul {Y a b : Module.End R M} (s : Finset I) (i j : I)
     (hY : Y = δ - a * (c.homotopy * b))
     (hs : eM j * (a * (c.homotopy * b)) * eM i =
@@ -197,7 +206,7 @@ private theorem mul_mul_eq_sub_sum_of_eq_sub_mul {Y a b : Module.End R M} (s : F
   rw [← mul_assoc (eM k), (hh k).eq]
   simp only [mul_assoc]
 
-/-- The fixed-point equation `X = δ - δ h X` of the perturbation operator, in the ring of
+/-- The fixed-point equation $`X = \delta - \delta h X` of the perturbation operator, in the ring of
 endomorphisms. -/
 private theorem perturbationSeries_eq_sub_mul_mul :
     c.perturbationSeries δ = δ - δ * (c.homotopy * c.perturbationSeries δ) := by
@@ -206,7 +215,7 @@ private theorem perturbationSeries_eq_sub_mul_mul :
   rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp] at h
   rw [h, sub_sub_cancel]
 
-/-- The fixed-point equation `X = δ - X h δ` of the perturbation operator, in the ring of
+/-- The fixed-point equation $`X = \delta - X h \delta` of the perturbation operator, in the ring of
 endomorphisms. -/
 private theorem perturbationSeries_eq_sub_mul :
     c.perturbationSeries δ = δ - c.perturbationSeries δ * (c.homotopy * δ) := by
@@ -215,15 +224,16 @@ private theorem perturbationSeries_eq_sub_mul :
   rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp] at h
   rw [h, sub_sub_cancel]
 
-/-- **The components of the perturbation operator along strictly increasing paths.** The
-component `X_{ji} = eM j * X * eM i` of the perturbation operator is determined by the components
-of `δ` and the components `X_{ki}` with `i < k < j`:
+/-- *The components of the perturbation operator along strictly increasing paths.* The component
+$`X_{ji} = \operatorname{eM}(j) \cdot X \cdot \operatorname{eM}(i)` of the perturbation operator is
+determined by the components of {lean}`δ` and the components $`X_{ki}` with $`i < k < j`:
 
-`X_{ji} = δ_{ji} - ∑_{i < k < j} δ_{jk} h X_{ki}`.
+$`X_{ji} = \delta_{ji} - \sum_{i < k < j} \delta_{jk} h X_{ki}`.
 
-Unrolling this recursion, `X_{ji}` is the sum over the strictly increasing chains
-`i = k₀ < k₁ < ⋯ < k_m = j` of `(-1)^(m-1) δ_{k_m k_{m-1}} h ⋯ h δ_{k₁ k₀}`
-(`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sum_chainProduct`). -/
+Unrolling this recursion, $`X_{ji}` is the sum over the strictly increasing chains
+$`i = k_0 < k_1 < \cdots < k_m = j` of
+$`(-1)^{m-1} \delta_{k_m k_{m-1}} h \cdots h \delta_{k_1 k_0}`
+({forward}`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sum_chainProduct`). -/
 theorem mul_perturbationSeries_mul_eq_sub_sum [LocallyFiniteOrder I] (i j : I) :
     eM j * c.perturbationSeries δ * eM i =
       eM j * δ * eM i -
@@ -232,8 +242,8 @@ theorem mul_perturbationSeries_mul_eq_sub_sum [LocallyFiniteOrder I] (i j : I) :
     (hδ.mul_mul_mul_eq_sum_Ioo he
       ((c.isStrictlyTriangular_perturbationSeries δ he hh hδ).mul_of_forall_commute_left hh) i j)
 
-/-- The component `X_{ji}` of the perturbation operator through the intermediate summands `k`:
-`X_{ji} = δ_{ji} - ∑_k X_{jk} h δ_{ki}`. -/
+/-- The component $`X_{ji}` of the perturbation operator through the intermediate summands $`k`:
+$`X_{ji} = \delta_{ji} - \sum_k X_{jk} h \delta_{ki}`. -/
 private theorem mul_perturbationSeries_mul_eq_sub_sum_univ (i j : I) :
     eM j * c.perturbationSeries δ * eM i =
       eM j * δ * eM i -
@@ -241,15 +251,15 @@ private theorem mul_perturbationSeries_mul_eq_sub_sum_univ (i j : I) :
   c.mul_mul_eq_sub_sum_of_eq_sub_mul δ hh _ i j (c.perturbationSeries_eq_sub_mul δ he hh hδ)
     (he.mul_mul_mul_eq_sum _ _ i j)
 
-/-- **The components of the perturbation operator along strictly increasing paths, recursing
-from the source.** The component `X_{ji}` is determined by the components of `δ` and the
-components `X_{jk}` with `i < k < j`:
+/-- *The components of the perturbation operator along strictly increasing paths, recursing
+from the source.* The component $`X_{ji}` is determined by the components of {lean}`δ` and the
+components $`X_{jk}` with $`i < k < j`:
 
-`X_{ji} = δ_{ji} - ∑_{i < k < j} X_{jk} h δ_{ki}`.
+$`X_{ji} = \delta_{ji} - \sum_{i < k < j} X_{jk} h \delta_{ki}`.
 
 This is the mirror image of
-`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sub_sum`, which peels off the last
-step of a path rather than the first. -/
+{name}`TauCeti.LinearSpecialContraction.mul_perturbationSeries_mul_eq_sub_sum`, which peels off the
+last step of a path rather than the first. -/
 theorem mul_perturbationSeries_mul_eq_sub_sum_mul [LocallyFiniteOrder I] (i j : I) :
     eM j * c.perturbationSeries δ * eM i =
       eM j * δ * eM i -
@@ -258,14 +268,16 @@ theorem mul_perturbationSeries_mul_eq_sub_sum_mul [LocallyFiniteOrder I] (i j : 
     ((c.isStrictlyTriangular_perturbationSeries δ he hh hδ).mul_mul_mul_eq_sum_Ioo he
       (hδ.mul_of_forall_commute_left hh) i j)
 
-/-- **The perturbation operator as a sum over strictly increasing chains.** The component
-`X_{ji} = eM j * X * eM i` of the perturbation operator is the sum, over the strictly increasing
-chains `i = k₀ < k₁ < ⋯ < k_m = j` of the index set, of the signed products
+/-- *The perturbation operator as a sum over strictly increasing chains.* The component
+$`X_{ji} = \operatorname{eM}(j) \cdot X \cdot \operatorname{eM}(i)` of the perturbation operator is
+the sum, over the strictly increasing chains $`i = k_0 < k_1 < \cdots < k_m = j` of the index set,
+of the signed products
 
-`(-1)^(m-1) δ_{k_m k_{m-1}} h δ_{k_{m-1} k_{m-2}} h ⋯ h δ_{k₁ k₀}`
+$`(-1)^{m-1} \delta_{k_m k_{m-1}} h \delta_{k_{m-1} k_{m-2}} h \cdots h \delta_{k_1 k_0}`
 
-(`TauCeti.chainProduct`), where `δ_{lk} = eM l * δ * eM k`. The chain of length zero, present when
-`i = j`, contributes nothing. -/
+({name}`TauCeti.chainProduct`), where
+$`\delta_{lk} = \operatorname{eM}(l) \cdot \delta \cdot \operatorname{eM}(k)`. The chain of length
+zero, present when $`i = j`, contributes nothing. -/
 theorem mul_perturbationSeries_mul_eq_sum_chainProduct [DecidableEq I] [DecidableLT I] (i j : I) :
     eM j * c.perturbationSeries δ * eM i =
       ∑ p : LTSeries I with p.head = i ∧ p.last = j, chainProduct eM δ c.homotopy p.toList := by
@@ -322,8 +334,9 @@ variable (hincl : ∀ k, c.incl ∘ₗ eN k = eM k ∘ₗ c.incl)
   (hproj : ∀ k, eN k ∘ₗ c.proj = c.proj ∘ₗ eM k)
 include hincl hproj
 
-/-- The component of the transferred differential `dN + p X i` from `i` to `j` is the component
-of `dN` plus the compression of the component `X_{ji}` of the perturbation operator. -/
+/-- The component of the transferred differential $`\mathrm{dN} + p X i` from {lean}`i` to {lean}`j`
+is the component of {lean}`dN` plus the compression of the component $`X_{ji}` of the perturbation
+operator. -/
 theorem comp_perturbedDifferential_comp (i j : I) :
     eN j ∘ₗ c.perturbedDifferential δ ∘ₗ eN i =
       eN j ∘ₗ dN ∘ₗ eN i +
@@ -335,9 +348,9 @@ variable [Preorder I] [Fintype I] (he : CompleteOrthogonalIdempotents eM)
   (hh : ∀ k, Commute (eM k) c.homotopy) (hδ : IsStrictlyTriangular eM δ)
 include he hh hδ
 
-/-- **The transferred arrows are strictly triangular.** For a strictly triangular perturbation of
-a diagonal contraction, the transferred differential `dN + p X i` differs from `dN` by a strictly
-triangular endomorphism of the retract. -/
+/-- *The transferred arrows are strictly triangular.* For a strictly triangular perturbation of a
+diagonal contraction, the transferred differential $`\mathrm{dN} + p X i` differs from {lean}`dN` by
+a strictly triangular endomorphism of the retract. -/
 theorem isStrictlyTriangular_perturbedDifferential_sub :
     IsStrictlyTriangular eN (c.perturbedDifferential δ - dN) := by
   refine isStrictlyTriangular_iff.2 fun i j h ↦ ?_
@@ -347,7 +360,7 @@ theorem isStrictlyTriangular_perturbedDifferential_sub :
     LinearMap.comp_zero]
 
 /-- Away from the strictly increasing components, and in particular on the diagonal, the
-transferred differential agrees with `dN`. -/
+transferred differential agrees with {lean}`dN`. -/
 theorem comp_perturbedDifferential_comp_of_not_lt {i j : I} (h : ¬i < j) :
     eN j ∘ₗ c.perturbedDifferential δ ∘ₗ eN i = eN j ∘ₗ dN ∘ₗ eN i := by
   rw [c.comp_perturbedDifferential_comp δ hincl hproj,
@@ -357,8 +370,8 @@ theorem comp_perturbedDifferential_comp_of_not_lt {i j : I} (h : ¬i < j) :
 variable (hsq : (dM + δ) ∘ₗ (dM + δ) = dM ∘ₗ dM)
 
 omit hproj in
-/-- Away from the strictly increasing components, the perturbed inclusion `i - h X i` agrees with
-the inclusion of `c`. -/
+/-- Away from the strictly increasing components, the perturbed inclusion $`i - h X i` agrees with
+the inclusion of {lean}`c`. -/
 theorem comp_perturb_incl_comp_of_not_lt {i j : I} (h : ¬i < j) :
     eM j ∘ₗ (c.perturb δ hsq
         (c.isUnit_one_add_mul_homotopy_of_isStrictlyTriangular δ he hh hδ)).incl ∘ₗ eN i =
@@ -375,8 +388,8 @@ theorem comp_perturb_incl_comp_of_not_lt {i j : I} (h : ¬i < j) :
     LinearMap.zero_comp, LinearMap.comp_zero]
 
 omit hincl in
-/-- Away from the strictly increasing components, the perturbed projection `p - p X h` agrees with
-the projection of `c`. -/
+/-- Away from the strictly increasing components, the perturbed projection $`p - p X h` agrees with
+the projection of {lean}`c`. -/
 theorem comp_perturb_proj_comp_of_not_lt {i j : I} (h : ¬i < j) :
     eN j ∘ₗ (c.perturb δ hsq
         (c.isUnit_one_add_mul_homotopy_of_isStrictlyTriangular δ he hh hδ)).proj ∘ₗ eM i =
@@ -394,8 +407,8 @@ theorem comp_perturb_proj_comp_of_not_lt {i j : I} (h : ¬i < j) :
     LinearMap.zero_comp, LinearMap.comp_zero]
 
 omit hincl hproj in
-/-- Away from the strictly increasing components, the perturbed homotopy `h - h X h` agrees with
-the homotopy of `c`. -/
+/-- Away from the strictly increasing components, the perturbed homotopy $`h - h X h` agrees with
+the homotopy of {lean}`c`. -/
 theorem comp_perturb_homotopy_comp_of_not_lt {i j : I} (h : ¬i < j) :
     eM j ∘ₗ (c.perturb δ hsq
         (c.isUnit_one_add_mul_homotopy_of_isStrictlyTriangular δ he hh hδ)).homotopy ∘ₗ eM i =

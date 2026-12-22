@@ -10,23 +10,27 @@ public import TauCeti.Algebra.Homology.DG.Module.TensorProduct.Complex
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 import TauCeti.Algebra.Ring.NegOnePow
 
+set_option doc.verso true
+
 /-!
 # Tensor products of DG bimodules
 
-For an `(A, B)` DG bimodule `M` and a `(B, C)` DG bimodule `N`, the ordinary balanced tensor
-product `M ⊗_B N` is an `(A, C)` DG bimodule. Its outer actions are
-`a (m ⊗ n) = (a m) ⊗ n` and `(m ⊗ n) c = m ⊗ (n c)`.
+For an $`(A, B)` DG bimodule $`M` and a $`(B, C)` DG bimodule $`N`, the ordinary balanced tensor
+product $`M \otimes_B N` is an $`(A, C)` DG bimodule. Its outer actions are
+$`a (m \otimes n) = (a m) \otimes n` and $`(m \otimes n) c = m \otimes (n c)`.
 The total grading and differential are the existing balanced tensor constructions, with
-`d(m ⊗ n) = dM(m) ⊗ n + (-1)^|m| m ⊗ dN(n)`.
+$`d(m \otimes n) = d_M(m) \otimes n + (-1)^{|m|} m \otimes d_N(n)`.
 
 This file proves the two outer Leibniz rules and assembles the DG bimodule predicate. The
-construction is underived and does not require flatness. The outer module structures are
-installed locally from `BalancedTensorProduct.leftModule` and `rightModule` so that consumers
-can select these actions explicitly without introducing competing global instances.
+construction is underived and does not require flatness. The outer module structures are installed
+locally from
+{name (full := TauCeti.BalancedTensorProduct.leftModule)}`BalancedTensorProduct.leftModule` and
+{name (full := TauCeti.BalancedTensorProduct.rightModule)}`rightModule` so that consumers can select
+these actions explicitly without introducing competing global instances.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -54,10 +58,10 @@ variable {R A B C M N : Type*} [CommRing R] [Ring A] [Ring B] [Ring C]
   {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
 
 -- Prefer the existing ground-ring module when an outer ring specializes to `R`.
-/-- The outer left action on the balanced tensor product, induced by the action on `M`. -/
+/-- The outer left action on the balanced tensor product, induced by the action on {lean}`M`. -/
 local instance (priority := 50) : Module A (BalancedTensorProduct R B M N) :=
   leftModule (k := R) (A := B) (M := M) (N := N) A
-/-- The outer right action on the balanced tensor product, induced by the action on `N`. -/
+/-- The outer right action on the balanced tensor product, induced by the action on {lean}`N`. -/
 local instance (priority := 50) : Module Cᵐᵒᵖ (BalancedTensorProduct R B M N) :=
   rightModule (k := R) (A := B) (M := M) (N := N) Cᵐᵒᵖ
 local instance : IsScalarTower R A (BalancedTensorProduct R B M N) :=
@@ -178,8 +182,8 @@ theorem isDGRightModule_tensorProduct (hM : IsDGRightModule hB ℳ dM)
   sq_zero := differential_sq_zero hM hN.toIsDGLeftModule
   leibniz := fun hz c ↦ differential_smul_right hM hN hz c
 
-/-- The ordinary balanced tensor product of an `(A, B)` DG bimodule and a `(B, C)` DG
-bimodule is an `(A, C)` DG bimodule, with the outer actions on its two factors. -/
+/-- The ordinary balanced tensor product of an $`(A, B)` DG bimodule and a $`(B, C)` DG
+bimodule is an $`(A, C)` DG bimodule, with the outer actions on its two factors. -/
 theorem isDGBimodule_tensorProduct (hM : IsDGBimodule hA hB ℳ dM)
     (hN : IsDGBimodule hB hC 𝒩 dN) :
     IsDGBimodule hA hC

@@ -10,61 +10,68 @@ public import TauCeti.Algebra.Homology.SquareZero.Cone
 public import TauCeti.Algebra.Homology.SquareZero.HomotopyEquiv
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions as homotopy equivalences, and the mapping cone of a homotopy equivalence
 
-A chain homotopy equivalence between a module `M` with an endomorphism `dM` and a module `N` with
-an endomorphism `dN` (`TauCeti.LinearHomotopyEquiv dM dN`) consists of linear maps `f : M → N` and
-`g : N → M` commuting with the endomorphisms and homotopies `h` on `M` and `k` on `N` with
+A chain homotopy equivalence between a module $`M` with an endomorphism $`\mathrm{dM}` and a module
+$`N` with an endomorphism $`\mathrm{dN}` ({name}`TauCeti.LinearHomotopyEquiv` of $`\mathrm{dM}` and
+$`\mathrm{dN}`) consists of linear maps $`f : M \to N` and $`g : N \to M` commuting with the
+endomorphisms and homotopies $`h` on $`M` and $`k` on $`N` with
 
-`g f - 1 = dM h + h dM`,   `f g - 1 = dN k + k dN`.
+$`g f - 1 = \mathrm{dM}\, h + h\, \mathrm{dM}`,   $`f g - 1 = \mathrm{dN}\, k + k\, \mathrm{dN}`.
 
 A contraction is a homotopy equivalence between the retract and the module it retracts
-(`TauCeti.LinearContraction.toLinearHomotopyEquiv`).
+({forward}`TauCeti.LinearContraction.toLinearHomotopyEquiv`).
 
-The mapping cone of a map `f : M → N` commuting with the endomorphisms is `M × N` with the
-endomorphism `(x, y) ↦ (-dM x, f x + dN y)` (`LinearMap.mappingCone`), which squares to zero
-when `dM` and `dN` do (`LinearMap.mappingCone_comp_self`). The mapping cone of a homotopy
-equivalence is contractible: it is a special contraction onto the zero module
-(`TauCeti.LinearHomotopyEquiv.coneContraction`). The contracting homotopy is the normalization
-`K D K` (`TauCeti.LinearHomotopyEquiv.coneContraction_homotopy`), with `D` the cone endomorphism, of
-the homotopy `K` given by
+The mapping cone of a map $`f : M \to N` commuting with the endomorphisms is $`M \times N` with the
+endomorphism $`(x, y) \mapsto (-\mathrm{dM}(x), f(x) + \mathrm{dN}(y))`
+({name}`LinearMap.mappingCone`), which squares to zero when $`\mathrm{dM}` and $`\mathrm{dN}` do
+({name}`LinearMap.mappingCone_comp_self`). The mapping cone of a homotopy equivalence is
+contractible: it is a special contraction onto the zero module
+({forward}`TauCeti.LinearHomotopyEquiv.coneContraction`). The contracting homotopy is the
+normalization $`K D K` ({forward}`TauCeti.LinearHomotopyEquiv.coneContraction_homotopy`), with $`D`
+the cone endomorphism, of the homotopy $`K` given by
 
-`(x, y) ↦ (g y + h x, -k y + φ (g y) + φ (h x))`,   `φ = k f - f h`,
+$`(x, y) \mapsto (g(y) + h(x), -k(y) + \varphi(g(y)) + \varphi(h(x)))`,   $`\varphi = k f - f h`,
 
-where the correction `φ g` and `φ h` to the naive block homotopy `(g y + h x, -k y)` accounts for
-the homotopies `h` and `k` not being compatible with each other. An analogous correction appears
-for curved differential graded right modules, in
-`TauCeti.CurvedDGRightModuleCat.coneHomotopyContraction`, with a different formula: there the
-correction `t = f α - β f` is applied to the first coordinate only and enters both components, as
-`-g t` and `β t`, whereas here `φ` enters the second component only, through `φ g` and `φ h`. This
-is the vertexwise input to the comparison of hypercubes of chain complexes whose vertex maps are
-homotopy equivalences (`TauCeti.Algebra.Homology.Hypercube.HomotopyEquiv`).
+where the correction $`\varphi g` and $`\varphi h` to the naive block homotopy
+$`(g(y) + h(x), -k(y))` accounts for the homotopies $`h` and $`k` not being compatible with each
+other. An analogous correction appears for curved differential graded right modules, in
+{name (scope := "TauCeti.Algebra.Homology.Curved.Module.Right.Cone.Basic")}`TauCeti.CurvedDGRightModuleCat.coneHomotopyContraction`,
+with a different formula: there the correction $`t = f \alpha - \beta f` is applied to the first
+coordinate only and enters both components, as $`-g t` and $`\beta t`, whereas here $`\varphi`
+enters the second component only, through $`\varphi g` and $`\varphi h`. This is the vertexwise
+input to the comparison of hypercubes of chain complexes whose vertex maps are homotopy equivalences
+({module -checked}`TauCeti.Algebra.Homology.Hypercube.HomotopyEquiv`).
 
-The construction respects gradings. If `dM` and `dN` have degree `-c` and the homotopy equivalence
-is graded with homotopies of degree `c` (`TauCeti.LinearHomotopyEquiv.IsGraded`), then the
-contracting homotopy of the cone has degree `c` for the grading of the cone by the product of the
-shift of the grading of `M` by `-c` and the grading of `N`
-(`TauCeti.LinearHomotopyEquiv.IsGraded.isHomogeneous_coneContraction_homotopy`).
+The construction respects gradings. If $`\mathrm{dM}` and $`\mathrm{dN}` have degree $`-c` and the
+homotopy equivalence is graded with homotopies of degree $`c`
+({name}`TauCeti.LinearHomotopyEquiv.IsGraded`), then the contracting homotopy of the cone has degree
+$`c` for the grading of the cone by the product of the shift of the grading of $`M` by $`-c` and the
+grading of $`N`
+({forward}`TauCeti.LinearHomotopyEquiv.IsGraded.isHomogeneous_coneContraction_homotopy`).
 
 ## Main definitions
 
-* `TauCeti.LinearContraction.toLinearHomotopyEquiv`: the homotopy equivalence underlying a
+* {forward}`TauCeti.LinearContraction.toLinearHomotopyEquiv`: the homotopy equivalence underlying a
   contraction.
-* `TauCeti.LinearHomotopyEquiv.coneContraction`: the contraction of the mapping cone of a homotopy
-  equivalence onto zero.
+* {forward}`TauCeti.LinearHomotopyEquiv.coneContraction`: the contraction of the mapping cone of a
+  homotopy equivalence onto zero.
 
 ## Main results
 
-* `TauCeti.LinearHomotopyEquiv.coneContraction_homotopy`: the explicit homotopy of the cone
+* {forward}`TauCeti.LinearHomotopyEquiv.coneContraction_homotopy`: the explicit homotopy of the cone
   contraction.
-* `TauCeti.LinearHomotopyEquiv.IsGraded.isHomogeneous_coneContraction_homotopy`: the cone
+* {forward}`TauCeti.LinearHomotopyEquiv.IsGraded.isHomogeneous_coneContraction_homotopy`: the cone
   contraction of a graded homotopy equivalence is graded.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, 1994, §1.5 (mapping cones).
 -/
 
@@ -78,10 +85,10 @@ section Semiring
 
 variable [Semiring R] [Module R M] [Module R N]
 
-/-- **A contraction is a homotopy equivalence**: a contraction of `(M, dM)` onto `(N, dN)` gives
-the homotopy equivalence from `(N, dN)` to `(M, dM)` whose forward map is the inclusion and whose
-inverse is the projection, with the zero homotopy on `N` and the negative of the contracting
-homotopy on `M`. -/
+/-- *A contraction is a homotopy equivalence*: a contraction of {lean}`(M, dM)` onto {lean}`(N, dN)`
+gives the homotopy equivalence from {lean}`(N, dN)` to {lean}`(M, dM)` whose forward map is the
+inclusion and whose inverse is the projection, with the zero homotopy on {lean}`N` and the negative
+of the contracting homotopy on {lean}`M`. -/
 def LinearContraction.toLinearHomotopyEquiv {dM : Module.End R M} {dN : Module.End R N}
     (c : LinearContraction dM dN) : LinearHomotopyEquiv dN dM where
   hom := c.incl
@@ -126,8 +133,8 @@ namespace LinearHomotopyEquiv
 
 variable {dM : Module.End R M} {dN : Module.End R N} (e : LinearHomotopyEquiv dM dN)
 
-/-- The correction term `φ = k f - f h` of the cone homotopy. It anticommutes with the
-endomorphisms (`LinearHomotopyEquiv.dN_conePhi_apply`). -/
+/-- The correction term $`\varphi = k f - f h` of the cone homotopy. It anticommutes with the
+endomorphisms ({forward}`TauCeti.LinearHomotopyEquiv.dN_conePhi_apply`). -/
 private def conePhi : M →ₗ[R] N :=
   e.homotopyInvHomId ∘ₗ e.hom - e.hom ∘ₗ e.homotopyHomInvId
 
@@ -135,7 +142,7 @@ private theorem conePhi_apply (x : M) :
     e.conePhi x = e.homotopyInvHomId (e.hom x) - e.hom (e.homotopyHomInvId x) :=
   (rfl)
 
-/-- `dN φ + φ dM = 0`. -/
+/-- $`\mathrm{dN}\, \varphi + \varphi\, \mathrm{dM} = 0`. -/
 private theorem dN_conePhi_apply (x : M) : dN (e.conePhi x) = -e.conePhi (dM x) := by
   have h₁ := e.hom_inv_apply (e.hom x)
   have h₂ := congrArg e.hom (e.inv_hom_apply x)
@@ -145,7 +152,7 @@ private theorem dN_conePhi_apply (x : M) : dN (e.conePhi x) = -e.conePhi (dM x) 
   linear_combination (norm := abel) h₂ - h₁
 
 /-- The contracting homotopy of the mapping cone before normalization,
-`(x, y) ↦ (g y + h x, -k y + φ (g y) + φ (h x))`. -/
+$`(x, y) \mapsto (g(y) + h(x), -k(y) + \varphi(g(y)) + \varphi(h(x)))`. -/
 private def coneHomotopy : Module.End R (M × N) :=
   (e.inv ∘ₗ LinearMap.snd R M N + e.homotopyHomInvId ∘ₗ LinearMap.fst R M N).prod
     (-(e.homotopyInvHomId ∘ₗ LinearMap.snd R M N) + e.conePhi ∘ₗ e.inv ∘ₗ LinearMap.snd R M N +
@@ -178,11 +185,12 @@ private theorem mappingCone_comp_coneHomotopy_add :
     rw [conePhi_apply e x] at hφ
     linear_combination (norm := abel) hy + hφy + hφx + hφ
 
-/-- **The mapping cone of a homotopy equivalence is contractible**: a homotopy equivalence between
-modules with square-zero endomorphisms gives a special contraction of its mapping cone
-`(M × N, LinearMap.mappingCone dM dN hom)` onto the zero module. Its homotopy is the normalization
-(`TauCeti.LinearContraction.normalize`) of `(x, y) ↦ (g y + h x, -k y + φ (g y) + φ (h x))`, where
-`g` is the homotopy inverse, `h` and `k` are the homotopies and `φ = k ∘ hom - hom ∘ h`. -/
+/-- *The mapping cone of a homotopy equivalence is contractible*: a homotopy equivalence between
+modules with square-zero endomorphisms gives a special contraction of its mapping cone $`M \times N`
+with {lean}`LinearMap.mappingCone dM dN e.hom` onto the zero module. Its homotopy is the
+normalization ({name}`TauCeti.LinearContraction.normalize`) of
+$`(x, y) \mapsto (g(y) + h(x), -k(y) + \varphi(g(y)) + \varphi(h(x)))`, where $`g` is the homotopy
+inverse, $`h` and $`k` are the homotopies and $`\varphi = k \circ \hom - \hom \circ h`. -/
 noncomputable def coneContraction (hM : dM ∘ₗ dM = 0) (hN : dN ∘ₗ dN = 0) :
     LinearSpecialContraction (LinearMap.mappingCone dM dN e.hom) (0 : Module.End R PUnit) :=
   LinearContraction.normalize
@@ -196,9 +204,10 @@ noncomputable def coneContraction (hM : dM ∘ₗ dM = 0) (hN : dN ∘ₗ dN = 0
         rw [e.mappingCone_comp_coneHomotopy_add, LinearMap.zero_comp, sub_zero] }
     (LinearMap.mappingCone_comp_self e.hom hM hN e.hom_comm)
 
-/-- The homotopy of the cone contraction `TauCeti.LinearHomotopyEquiv.coneContraction` is
-`K ∘ D ∘ K`, where `D` is the mapping cone endomorphism and
-`K (x, y) = (g y + h x, -k y + φ (g y) + φ (h x))` with `φ = k ∘ hom - hom ∘ h`. -/
+/-- The homotopy of the cone contraction {name}`TauCeti.LinearHomotopyEquiv.coneContraction` is
+$`K \circ D \circ K`, where $`D` is the mapping cone endomorphism and
+$`K(x, y) = (g(y) + h(x), -k(y) + \varphi(g(y)) + \varphi(h(x)))` with
+$`\varphi = k \circ \hom - \hom \circ h`. -/
 theorem coneContraction_homotopy (hM : dM ∘ₗ dM = 0) (hN : dN ∘ₗ dN = 0) :
     (e.coneContraction hM hN).homotopy =
       ((e.inv ∘ₗ LinearMap.snd R M N + e.homotopyHomInvId ∘ₗ LinearMap.fst R M N).prod
@@ -236,8 +245,8 @@ namespace LinearHomotopyEquiv
 variable {dM : Module.End R M} {dN : Module.End R N} {e : LinearHomotopyEquiv dM dN}
   {ι : Type*} [AddCommGroup ι] {𝒜 : ι → Submodule R M} {ℬ : ι → Submodule R N} {c : ι}
 
-/-- The correction term `φ = k f - f h` of a graded homotopy equivalence has the degree `c` of its
-homotopies. -/
+/-- The correction term $`\varphi = k f - f h` of a graded homotopy equivalence has the degree
+{lean}`c` of its homotopies. -/
 private theorem IsGraded.isHomogeneous_conePhi (he : e.IsGraded 𝒜 ℬ c) :
     LinearMap.IsHomogeneous e.conePhi 𝒜 ℬ c := by
   have h₁ := he.homotopyInvHomId.comp he.hom
@@ -246,8 +255,9 @@ private theorem IsGraded.isHomogeneous_conePhi (he : e.IsGraded 𝒜 ℬ c) :
   rw [add_zero] at h₂
   exact h₁.sub h₂
 
-/-- The cone homotopy `(x, y) ↦ (g y + h x, -k y + φ (g y) + φ (h x))` of a graded homotopy
-equivalence with homotopies of degree `c` has degree `c` for the grading of the mapping cone. -/
+/-- The cone homotopy $`(x, y) \mapsto (g(y) + h(x), -k(y) + \varphi(g(y)) + \varphi(h(x)))` of a
+graded homotopy equivalence with homotopies of degree {lean}`c` has degree {lean}`c` for the grading
+of the mapping cone. -/
 private theorem IsGraded.isHomogeneous_coneHomotopy (he : e.IsGraded 𝒜 ℬ c) :
     LinearMap.IsHomogeneous e.coneHomotopy (Graded.prod (Graded.shift 𝒜 (-c)) ℬ)
       (Graded.prod (Graded.shift 𝒜 (-c)) ℬ) c := by
@@ -263,12 +273,13 @@ private theorem IsGraded.isHomogeneous_coneHomotopy (he : e.IsGraded 𝒜 ℬ c)
   exact ⟨add_mem hg hh, add_mem (add_mem (neg_mem (he.homotopyInvHomId.map_mem hx.2))
     (hφ.map_mem hg)) (hφ.map_mem hh)⟩
 
-/-- **The contraction of the mapping cone of a graded homotopy equivalence is graded.** Let the
-endomorphisms `dM` and `dN` have degree `-c`, and let the homotopy equivalence `e` be graded with
-homotopies of degree `c`. Then the contracting homotopy of its mapping cone
-(`TauCeti.LinearHomotopyEquiv.coneContraction`) has degree `c` for the grading of the cone by the
-product of the shift of `𝒜` by `-c` and `ℬ` (`LinearMap.IsHomogeneous.mappingCone`), in which an
-element of degree `p` of `M` has degree `p + c`. -/
+/-- *The contraction of the mapping cone of a graded homotopy equivalence is graded.* Let the
+endomorphisms {lean}`dM` and {lean}`dN` have degree $`-c`, and let the homotopy equivalence
+{lean}`e` be graded with homotopies of degree {lean}`c`. Then the contracting homotopy of its
+mapping cone ({name}`TauCeti.LinearHomotopyEquiv.coneContraction`) has degree {lean}`c` for the
+grading of the cone by the product of the shift of {lean}`𝒜` by $`-c` and {lean}`ℬ`
+({name}`LinearMap.IsHomogeneous.mappingCone`), in which an element of degree {lean}`p` of {lean}`M`
+has degree $`p + c`. -/
 theorem IsGraded.isHomogeneous_coneContraction_homotopy (he : e.IsGraded 𝒜 ℬ c)
     (hdM : LinearMap.IsHomogeneous dM 𝒜 𝒜 (-c)) (hdN : LinearMap.IsHomogeneous dN ℬ ℬ (-c))
     (hM : dM ∘ₗ dM = 0) (hN : dN ∘ₗ dN = 0) :

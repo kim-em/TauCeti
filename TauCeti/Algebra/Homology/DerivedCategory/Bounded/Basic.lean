@@ -12,18 +12,21 @@ public import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
 public import Mathlib.CategoryTheory.Shift.SingleFunctorsLift
 public import TauCeti.Algebra.Homology.DerivedCategory.SingleTriangle.Lift
 
+set_option doc.verso true
+
 /-!
 # Single objects and short exact triangles in the bounded derived category
 
-The single functors into the derived category lift to its bounded subcategory in every degree.
-In degree zero they take values in the heart of the t-structure `t.onBounded` that the canonical
-t-structure `t` induces on the bounded derived category. A short exact sequence gives a
-distinguished triangle of bounded single objects.
+The single functors into the derived category lift to its bounded subcategory in every degree. In
+degree zero they take values in the heart of the t-structure
+{name (scope := "Mathlib.CategoryTheory.Triangulated.TStructure.Induced")}`CategoryTheory.Triangulated.TStructure.onBounded`
+of $`t` that the canonical t-structure $`t` induces on the bounded derived category. A short exact
+sequence gives a distinguished triangle of bounded single objects.
 
 ## References
 
-* Mathlib's `Mathlib/Algebra/Homology/DerivedCategory/Plus.lean`, whose lift of the single
-  functors to the bounded-below derived category supplies the pattern used here.
+* Mathlib's {module -checked}`Mathlib.Algebra.Homology.DerivedCategory.Plus`, whose lift of the
+  single functors to the bounded-below derived category supplies the pattern used here.
 -/
 
 @[expose] public section
@@ -38,7 +41,7 @@ namespace DerivedCategory.Bounded
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
-/-- The functor sending an object to a complex concentrated in degree `n`. -/
+/-- The functor sending an object to a complex concentrated in degree {lean}`n`. -/
 noncomputable abbrev singleFunctor (n : ℤ) : A ⥤ DerivedCategory.Bounded A :=
   (DerivedCategory.TStructure.t (C := A)).bounded.lift (DerivedCategory.singleFunctor A n)
     (fun _ ↦ ⟨⟨n, inferInstance⟩, ⟨n, inferInstance⟩⟩)
@@ -50,7 +53,7 @@ noncomputable def singleFunctors : SingleFunctors A (DerivedCategory.Bounded A) 
 
 variable {A}
 
-/-- The `n`th bounded single functor is `singleFunctor A n`. -/
+/-- The {lean}`n`th bounded single functor is {lean}`singleFunctor A n`. -/
 @[simp] lemma singleFunctors_functor (n : ℤ) :
     (singleFunctors A).functor n = singleFunctor A n :=
   rfl
@@ -65,8 +68,10 @@ instance (n : ℤ) : (singleFunctor A n).Additive where
   map_add {_ _ f g} :=
     ObjectProperty.hom_ext _ ((DerivedCategory.singleFunctor A n).map_add (f := f) (g := g))
 
-/-- An object placed in degree zero lies in the heart of the t-structure `t.onBounded` that the
-canonical t-structure `t` of the derived category induces on the bounded derived category. -/
+/-- An object placed in degree zero lies in the heart of the t-structure
+{name (scope := "Mathlib.CategoryTheory.Triangulated.TStructure.Induced")}`CategoryTheory.Triangulated.TStructure.onBounded`
+of $`t` that the canonical t-structure $`t` of the derived category induces on the bounded derived
+category. -/
 lemma singleFunctor_obj_mem_heart (X : A) :
     (DerivedCategory.TStructure.t (C := A)).onBounded.heart ((singleFunctor A 0).obj X) :=
   (Triangulated.TStructure.mem_heart_iff _ _).2
@@ -81,8 +86,8 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
   {S : ShortComplex A}
 
 /-- The triangle of bounded single objects associated with a short exact sequence: the lift
-`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle` of the derived single triangle to the
-bounded derived category. -/
+{name}`CategoryTheory.ShortComplex.ShortExact.liftSingleTriangle` of the derived single triangle to
+the bounded derived category. -/
 @[simps! obj₁ obj₂ obj₃ mor₁ mor₂ mor₃]
 noncomputable abbrev _root_.CategoryTheory.ShortComplex.ShortExact.boundedSingleTriangle
     (hS : S.ShortExact) : Triangle (DerivedCategory.Bounded A) :=
@@ -94,7 +99,7 @@ lemma _root_.CategoryTheory.ShortComplex.ShortExact.boundedSingleTriangle_distin
     hS.boundedSingleTriangle ∈ distTriang (DerivedCategory.Bounded A) :=
   hS.liftSingleTriangle_distinguished _ _
 
-/-- **The connecting morphism of the bounded single triangle is natural** in morphisms of short
+/-- *The connecting morphism of the bounded single triangle is natural* in morphisms of short
 exact sequences. -/
 @[reassoc]
 lemma _root_.CategoryTheory.ShortComplex.ShortExact.boundedSingleTriangle_mor₃_naturality

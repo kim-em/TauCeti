@@ -12,41 +12,51 @@ public import TauCeti.Algebra.Homology.Ext.EquivFor
 public import TauCeti.CategoryTheory.Preorder.CommSq
 
 import TauCeti.Algebra.Homology.Ext.Preorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mayer–Vietoris gluing for `Ext` classes over a distributive lattice
+# Mayer–Vietoris gluing for $`\operatorname{Ext}` classes over a distributive lattice
 
-Let `𝒜` be an abelian category with `Ext` groups, `P` a distributive lattice with bottom (such as
-`Subfunctor V` for a set-valued functor `V`), and `Q : P ⥤ 𝒜` a functor sending `⊥` to a zero
-object and every binary intersection-union square `(A ⊓ B, A, B, A ⊔ B)` to a Mayer–Vietoris short
-exact sequence `0 ⟶ Q(A ⊓ B) ⟶ Q(A) ⊞ Q(B) ⟶ Q(A ⊔ B) ⟶ 0`.
+Let $`\mathcal{A}` be an abelian category with $`\operatorname{Ext}` groups, $`P` a distributive
+lattice with bottom (such as $`\operatorname{Subfunctor}(V)` for a set-valued functor $`V`), and
+$`Q : P \to \mathcal{A}` a functor sending $`\bot` to a zero object and every binary
+intersection-union square $`(A \sqcap B, A, B, A \sqcup B)` to a Mayer–Vietoris short exact sequence
+$`0 \to Q(A \sqcap B) \to Q(A) \boxplus Q(B) \to Q(A \sqcup B) \to 0`.
 
-Given an `InfClosed` family `S : Set P` whose members satisfy `Extᵐ(Q(A), F) = 0` for all `m < d`,
-and a finite cover `W : ι → P` indexed by `s : Finset ι` with `W i ∈ S` for all `i ∈ s`, compatible
-classes `x i : Ext^d(Q(W i), F)` glue uniquely to a class on `s.sup W`, and therefore across any
-`Ext`-equivalence `α : Q(s.sup W) ⟶ Z` (a morphism inducing bijections
-`Extⁿ(Z, F) → Extⁿ(Q(s.sup W), F)` in every degree).
+Given an {name}`InfClosed` family $`S \subseteq P` whose members satisfy
+$`\operatorname{Ext}^m(Q(A), F) = 0` for all $`m < d`, and a finite cover $`W : \iota \to P` indexed
+by $`s : \operatorname{Finset}(\iota)` with $`W i \in S` for all $`i \in s`, compatible classes
+$`x i : \operatorname{Ext}^d(Q(W i), F)` glue uniquely to a class on $`\sup_{i \in s} W(i)`, and
+therefore across any $`\operatorname{Ext}`-equivalence $`\alpha : Q(\sup_{i \in s} W(i)) \to Z` (a
+morphism inducing bijections
+$`\operatorname{Ext}^n(Z, F) \to \operatorname{Ext}^n(Q(\sup_{i \in s} W(i)), F)` in every degree).
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.eq_zero_of_mayerVietoris_shortExact`,
-  `CategoryTheory.ShortComplex.ShortExact.eq_of_mayerVietoris_shortExact`, and
-  `CategoryTheory.ShortComplex.ShortExact.exists_gluing_of_mayerVietoris_shortExact`: single
-  Mayer–Vietoris uniqueness (in degrees `≤ d`) and gluing (in degree `d`) for a short exact
-  `CommSq.shortComplex`.
-* `CategoryTheory.Functor.eq_and_exists_gluing_finset_sup`: simultaneous uniqueness in
-  degrees `n ≤ d` and gluing in degree `d` over `s.sup W`.
-* `CategoryTheory.Functor.existsUnique_gluing_finset_sup` and
-  `CategoryTheory.Functor.existsUnique_gluing_of_isExtEquivFor`: unique gluing over `s.sup W`
-  and across an `Ext`-equivalence `α : Q(s.sup W) ⟶ Z`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.eq_zero_of_mayerVietoris_shortExact`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.eq_of_mayerVietoris_shortExact`, and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.exists_gluing_of_mayerVietoris_shortExact`:
+  single Mayer–Vietoris uniqueness (in degrees $`\le d`) and gluing (in degree $`d`) for a short
+  exact {name (full := CategoryTheory.CommSq.shortComplex)}`CommSq.shortComplex`.
+* {forward}`CategoryTheory.Functor.eq_and_exists_gluing_finset_sup`: simultaneous uniqueness in
+  degrees $`n \le d` and gluing in degree $`d` over $`\sup_{i \in s} W(i)`.
+* {forward}`CategoryTheory.Functor.existsUnique_gluing_finset_sup` and
+  {forward}`CategoryTheory.Functor.existsUnique_gluing_of_isExtEquivFor`: unique gluing over
+  $`\sup_{i \in s} W(i)` and across an $`\operatorname{Ext}`-equivalence
+  $`\alpha : Q(\sup_{i \in s} W(i)) \to Z`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/Cohomology/Etale/RelativeChains.lean` (`New.Variety.relFreeAb.mayerVietoris_step`,
-`New.Variety.relFreeAb.eq_zero_and_exists_glued_of_iSup`,
-`New.Variety.relFreeAb.exists_glued_class`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC),
+[src/Lib/Cohomology/Etale/RelativeChains.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Cohomology/Etale/RelativeChains.lean)
+(the source's Mayer–Vietoris step lemma, the source's vanishing-and-gluing lemma for an indexed
+supremum, the source's lemma on existence of a glued class).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,9 +71,9 @@ section Step
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasExt.{t} 𝒜]
 
-/-- Uniqueness in degrees `n ≤ d` for a Mayer–Vietoris short exact sequence: if `Ext^m(D, F)`
-vanishes for all `m < d`, then a class in `Ext^n(E, F)` restricting to `0` on both `A` and `B` is
-zero. -/
+/-- Uniqueness in degrees $`n \le d` for a Mayer–Vietoris short exact sequence: if
+$`\operatorname{Ext}^m(D, F)` vanishes for all $`m < d`, then a class in
+$`\operatorname{Ext}^n(E, F)` restricting to $`0` on both {lean}`A` and {lean}`B` is zero. -/
 theorem eq_zero_of_mayerVietoris_shortExact {D A B E F : 𝒜} {i₁ : D ⟶ A} {i₂ : D ⟶ B}
     {j₁ : A ⟶ E} {j₂ : B ⟶ E} {sq : CommSq i₁ i₂ j₁ j₂} (hS : sq.shortComplex.ShortExact)
     {d : ℕ} (hvanish : ∀ m < d, Subsingleton (Ext.{t} D F m)) {n : ℕ} (hn : n ≤ d)
@@ -74,9 +84,9 @@ theorem eq_zero_of_mayerVietoris_shortExact {D A B E F : 𝒜} {i₁ : D ⟶ A} 
   exact hS.precomp_mk₀_g_injective F (fun m hm w ↦ ⟨0, (hvanish m (by lia)).elim _ _⟩)
     (by simpa using hgz)
 
-/-- Two-class uniqueness in degrees `n ≤ d` for a Mayer–Vietoris short exact sequence: if
-`Ext^m(D, F)` vanishes for all `m < d`, then two classes in `Ext^n(E, F)` with equal restrictions
-to `A` and `B` are equal. -/
+/-- Two-class uniqueness in degrees $`n \le d` for a Mayer–Vietoris short exact sequence: if
+$`\operatorname{Ext}^m(D, F)` vanishes for all $`m < d`, then two classes in
+$`\operatorname{Ext}^n(E, F)` with equal restrictions to {lean}`A` and {lean}`B` are equal. -/
 theorem eq_of_mayerVietoris_shortExact {D A B E F : 𝒜} {i₁ : D ⟶ A} {i₂ : D ⟶ B}
     {j₁ : A ⟶ E} {j₂ : B ⟶ E} {sq : CommSq i₁ i₂ j₁ j₂} (hS : sq.shortComplex.ShortExact)
     {d : ℕ} (hvanish : ∀ m < d, Subsingleton (Ext.{t} D F m)) {n : ℕ} (hn : n ≤ d)
@@ -87,8 +97,8 @@ theorem eq_of_mayerVietoris_shortExact {D A B E F : 𝒜} {i₁ : D ⟶ A} {i₂
     (by rw [sub_eq_add_neg, Ext.comp_add, Ext.comp_neg, hz₁, add_neg_cancel])
     (by rw [sub_eq_add_neg, Ext.comp_add, Ext.comp_neg, hz₂, add_neg_cancel])
 
-/-- Gluing in degree `d` for a Mayer–Vietoris short exact sequence: compatible classes on `A` and
-`B` lift to a class on `E`. -/
+/-- Gluing in degree {lean}`d` for a Mayer–Vietoris short exact sequence: compatible classes on
+{lean}`A` and {lean}`B` lift to a class on {lean}`E`. -/
 theorem exists_gluing_of_mayerVietoris_shortExact {D A B E F : 𝒜} {i₁ : D ⟶ A} {i₂ : D ⟶ B}
     {j₁ : A ⟶ E} {j₂ : B ⟶ E} {sq : CommSq i₁ i₂ j₁ j₂} (hS : sq.shortComplex.ShortExact)
     {d : ℕ} (x₁ : Ext.{t} A F d) (x₂ : Ext.{t} B F d)
@@ -114,8 +124,8 @@ section Lattice
 variable {P : Type uP} [DistribLattice P] [OrderBot P] {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
   [HasExt.{t} 𝒜] (Q : P ⥤ 𝒜)
 
-/-- Simultaneous uniqueness (in degrees `n ≤ d`) and gluing (in degree `d`) over a finite supremum
-`s.sup W` in a distributive lattice `P`. -/
+/-- Simultaneous uniqueness (in degrees $`n \le d`) and gluing (in degree {lean}`d`) over a finite
+supremum {lean}`s.sup W` in a distributive lattice {lean}`P`. -/
 theorem eq_and_exists_gluing_finset_sup (hbot : IsZero (Q.obj ⊥))
     (hmv : ∀ A B : P, (Q.commSq_map_homOfLE_inf_sup A B).shortComplex.ShortExact)
     {F : 𝒜} {d : ℕ} (S : Set P) (hS : InfClosed S)
@@ -173,7 +183,7 @@ theorem eq_and_exists_gluing_finset_sup (hbot : IsZero (Q.obj ⊥))
     · rw [mk₀_map_homOfLE_comp_mk₀_map_homOfLE_comp, ← mk₀_map_homOfLE_comp_mk₀_map_homOfLE_comp Q
         (Finset.le_sup his) (le_sup_right : s.sup W ≤ W a ⊔ s.sup W), hzA, hyA i his]
 
-/-- Unique gluing in degree `d` over a finite supremum `s.sup W`. -/
+/-- Unique gluing in degree {lean}`d` over a finite supremum {lean}`s.sup W`. -/
 theorem existsUnique_gluing_finset_sup (hbot : IsZero (Q.obj ⊥))
     (hmv : ∀ A B : P, (Q.commSq_map_homOfLE_inf_sup A B).shortComplex.ShortExact)
     {F : 𝒜} {d : ℕ} (S : Set P) (hS : InfClosed S)
@@ -190,7 +200,8 @@ theorem existsUnique_gluing_finset_sup (hbot : IsZero (Q.obj ⊥))
     eq_and_exists_gluing_finset_sup Q hbot hmv S hS hvanish s W hW x hx
   exact ⟨y, hy, fun y' hy' ↦ huniq d le_rfl fun i hi ↦ (hy' i hi).trans (hy i hi).symm⟩
 
-/-- Unique gluing in degree `d` transferred along an `Ext`-equivalence `α : Q(s.sup W) ⟶ Z`. -/
+/-- Unique gluing in degree {lean}`d` transferred along an {name}`Ext`-equivalence
+$`\alpha : Q(\sup_{i \in s} W(i)) \to Z`. -/
 theorem existsUnique_gluing_of_isExtEquivFor (hbot : IsZero (Q.obj ⊥))
     (hmv : ∀ A B : P, (Q.commSq_map_homOfLE_inf_sup A B).shortComplex.ShortExact)
     {F Z : 𝒜} {d : ℕ} (S : Set P) (hS : InfClosed S)

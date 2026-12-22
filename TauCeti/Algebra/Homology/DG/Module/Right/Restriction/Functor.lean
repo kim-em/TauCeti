@@ -9,33 +9,39 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Category
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Cohomology
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction functors for differential graded right modules
 
-Restriction along a DG algebra morphism defines a faithful linear functor between the categories
-of right DG modules. Restriction along the identity is naturally isomorphic to the identity
-functor, and restriction along a composite is naturally isomorphic to successive restriction, so
-restriction along an isomorphism of DG algebras is an equivalence of categories
-(`TauCeti.DGRightModuleCat.restrictScalarsEquivalence`).
-These comparisons identify the carrier wrappers introduced by restriction, and preserve both the
-internal grading and the differential. They provide the ordinary categorical restriction side
-of extension/restriction of scalars. Restriction changes neither the underlying complexes nor the
-underlying chain maps, so it preserves and reflects quasi-isomorphisms
-(`TauCeti.DGRightModuleCat.isQuasiIso_restrictScalars_map_iff`) and does not change cohomology
-(`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv`).
+Restriction along a DG algebra morphism defines a faithful linear functor between the categories of
+right DG modules. Restriction along the identity is naturally isomorphic to the identity functor,
+and restriction along a composite is naturally isomorphic to successive restriction, so restriction
+along an isomorphism of DG algebras is an equivalence of categories
+({forward}`TauCeti.DGRightModuleCat.restrictScalarsEquivalence`). These comparisons identify the
+carrier wrappers introduced by restriction, and preserve both the internal grading and the
+differential. They provide the ordinary categorical restriction side of extension/restriction of
+scalars. Restriction changes neither the underlying complexes nor the underlying chain maps, so it
+preserves and reflects quasi-isomorphisms
+({forward}`TauCeti.DGRightModuleCat.isQuasiIso_restrictScalars_map_iff`) and does not change
+cohomology ({forward}`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv`).
 
 The construction follows the change-of-rings interface of Mathlib's
-`ModuleCat.restrictScalarsId` and `ModuleCat.restrictScalarsComp`, with the additional grading and
-differential conditions of DG modules. Restriction also carries homotopy retract data to homotopy
-retract data (`TauCeti.DGRightModuleCat.restrictScalars_homotopyRetract`). A map of underlying
-modules that is semilinear along the algebra morphism is a morphism into the restricted module
-(`TauCeti.DGRightModuleCat.restrictScalarsHomMk`), as for Mathlib's
-`ModuleCat.semilinearMapAddEquiv`.
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.restrictScalarsId`
+and
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.restrictScalarsComp`,
+with the additional grading and differential conditions of DG modules. Restriction also carries
+homotopy retract data to homotopy retract data
+({forward}`TauCeti.DGRightModuleCat.restrictScalars_homotopyRetract`). A map of underlying modules
+that is semilinear along the algebra morphism is a morphism into the restricted module
+({forward}`TauCeti.DGRightModuleCat.restrictScalarsHomMk`), as for Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.semilinearMapAddEquiv`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 2 and 6.
+* B. Keller, _Deriving DG categories_, Sections 2 and 6.
 -/
 
 public section
@@ -107,7 +113,7 @@ theorem restrictScalarsEquiv_differential (f : DGAlgHom hA hB)
     ((IsDGRightModule.val_restrictScalarsDifferential f x).trans
       (congrArg M.differential (DGRightModule.RestrictScalars.linearEquiv_apply f M x).symm))
 
-/-- **Restriction of scalars preserves and reflects quasi-isomorphisms**: it changes neither the
+/-- *Restriction of scalars preserves and reflects quasi-isomorphisms*: it changes neither the
 underlying complexes nor the underlying chain maps. -/
 @[simp]
 theorem isQuasiIso_restrictScalars_map_iff (f : DGAlgHom hA hB)
@@ -136,7 +142,7 @@ theorem isQuasiIso_restrictScalars_map_iff (f : DGAlgHom hA hB)
     · rw [map_add, restrictScalars_map_apply, restrictScalarsEquiv_differential,
         LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply, huv]
 
-/-- The inverse of `restrictScalarsEquiv` preserves the differential. -/
+/-- The inverse of {name}`restrictScalarsEquiv` preserves the differential. -/
 @[simp]
 theorem restrictScalarsEquiv_symm_differential (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uB, uM} hB) (x : M) :
@@ -146,11 +152,11 @@ theorem restrictScalarsEquiv_symm_differential (f : DGAlgHom hA hB)
     rw [restrictScalarsEquiv_differential, LinearEquiv.apply_symm_apply,
       LinearEquiv.apply_symm_apply]
 
-/-- **Restriction of scalars does not change cohomology**, on the bundled restricted object: the
-cohomology of `(restrictScalars f).obj M` is that of `M`, as an `R`-module. This is
-`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv`, stated here because `restrictScalars` is
-not exposed. A class is sent to the class of the same underlying cycle
-(`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv_mk`). -/
+/-- *Restriction of scalars does not change cohomology*, on the bundled restricted object: the
+cohomology of {lean}`(restrictScalars f).obj M` is that of {lean}`M`, as an {lean}`R`-module. This
+is {name}`TauCeti.IsDGRightModule.restrictScalarsCohomologyEquiv`, stated here because
+{name}`restrictScalars` is not exposed. A class is sent to the class of the same underlying cycle
+({forward}`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv_mk`). -/
 noncomputable def restrictScalarsCohomologyEquiv (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uB, uM} hB) :
     ((restrictScalars f).obj M).isDGRightModule.Cohomology ≃ₗ[R] M.isDGRightModule.Cohomology :=
@@ -169,9 +175,9 @@ theorem restrictScalarsCohomologyEquiv_mk (f : DGAlgHom hA hB)
     congrArg Submodule.Quotient.mk <| Subtype.ext <|
       (DGRightModule.RestrictScalars.linearEquiv_apply f M z.val).symm
 
-/-- **The cohomology of a restricted object is restricted along the map on cohomology**: a class
-`c` of the source algebra acts on the cohomology of `(restrictScalars f).obj M` as its image under
-the cohomology map of `f` acts on the cohomology of `M`. -/
+/-- *The cohomology of a restricted object is restricted along the map on cohomology*: a class
+{lean}`c` of the source algebra acts on the cohomology of {lean}`(restrictScalars f).obj M` as its
+image under the cohomology map of {lean}`f` acts on the cohomology of {lean}`M`. -/
 theorem restrictScalarsCohomologyEquiv_cohomologyAction (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uB, uM} hB) (c : hA.Cohomology)
     (x : ((restrictScalars f).obj M).isDGRightModule.Cohomology) :
@@ -181,9 +187,10 @@ theorem restrictScalarsCohomologyEquiv_cohomologyAction (f : DGAlgHom hA hB)
         (restrictScalarsCohomologyEquiv f M x) :=
   M.isDGRightModule.restrictScalarsCohomologyEquiv_cohomologyAction f c x
 
-/-- A **morphism into a restriction of scalars** `M ⟶ f^* N`, from a map of the underlying modules
-over the ground ring that is semilinear along `f` for the actions, `φ (x · a) = φ x · f a`,
-preserves the degrees and commutes with the differentials. -/
+/-- A *morphism into a restriction of scalars* $`M \longrightarrow f^* N`, from a map of the
+underlying modules over the ground ring that is semilinear along {lean}`f` for the actions,
+$`\varphi (x \cdot a) = \varphi x \cdot f a`, preserves the degrees and commutes with the
+differentials. -/
 noncomputable def restrictScalarsHomMk (f : DGAlgHom hA hB) {M : DGRightModuleCat.{uR, uA, uM} hA}
     {N : DGRightModuleCat.{uR, uB, uM} hB} (φ : M →ₗ[R] N)
     (hsmul : ∀ (a : A) (x : M), φ (op a • x) = op (f a) • φ x)
@@ -201,7 +208,7 @@ noncomputable def restrictScalarsHomMk (f : DGAlgHom hA hB) {M : DGRightModuleCa
     simpa only [LinearMap.coe_mk, AddHom.coe_mk, LinearEquiv.apply_symm_apply] using hmem _ _ hx
   map_d' x := (restrictScalarsEquiv_symm_differential f N (φ x)).trans (congrArg _ (hd x).symm)
 
-/-- The morphism `restrictScalarsHomMk f φ` is `φ` on underlying elements. -/
+/-- The morphism {lean}`restrictScalarsHomMk f φ` is {lean}`φ` on underlying elements. -/
 @[simp]
 theorem restrictScalarsEquiv_restrictScalarsHomMk_apply (f : DGAlgHom hA hB)
     {M : DGRightModuleCat.{uR, uA, uM} hA} {N : DGRightModuleCat.{uR, uB, uM} hB} (φ : M →ₗ[R] N)
@@ -212,7 +219,7 @@ theorem restrictScalarsEquiv_restrictScalarsHomMk_apply (f : DGAlgHom hA hB)
   (restrictScalarsEquiv f N).apply_symm_apply (φ x)
 
 /-- Transporting an element along an equality of restrictions of scalars, coming from an equality
-`f = f'` of DG algebra morphisms, does not change the underlying element. -/
+$`f = f'` of DG algebra morphisms, does not change the underlying element. -/
 @[simp]
 theorem restrictScalarsEquiv_eqToHom_apply {f f' : DGAlgHom hA hB} (hf : f = f')
     (M : DGRightModuleCat.{uR, uB, uM} hB)
@@ -222,7 +229,7 @@ theorem restrictScalarsEquiv_eqToHom_apply {f f' : DGAlgHom hA hB} (hf : f = f')
   rw [eqToHom_refl, id_apply]
 
 /-- The bundled restricted object is the object obtained by bundling the unbundled restriction.
-This is the identity isomorphism; it is named because `restrictScalars` is not exposed, so the
+This is the identity isomorphism; it is named because {name}`restrictScalars` is not exposed, so the
 identification is only visible inside this module. -/
 noncomputable def restrictScalarsObjIso (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uB, uM} hB) :
@@ -474,10 +481,12 @@ theorem restrictScalarsComp_app (f : DGAlgHom hA hB) (g : DGAlgHom hB hC)
 
 section Equivalence
 
-/-- **Restriction along an isomorphism of DG algebras is an equivalence**: if `f` and `g` are
-mutually inverse DG algebra morphisms, then restriction along `g` is inverse to restriction along
-`f`. The unit and counit come from `restrictScalarsId` and `restrictScalarsComp`. This is the DG
-analogue of Mathlib's `ModuleCat.restrictScalarsEquivalenceOfRingEquiv`. -/
+/-- *Restriction along an isomorphism of DG algebras is an equivalence*: if {lean}`f` and {lean}`g`
+are mutually inverse DG algebra morphisms, then restriction along {lean}`g` is inverse to
+restriction along {lean}`f`. The unit and counit come from {name}`restrictScalarsId` and
+{name}`restrictScalarsComp`. This is the DG analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.restrictScalarsEquivalenceOfRingEquiv`.
+-/
 @[expose]
 noncomputable def restrictScalarsEquivalence (f : DGAlgHom hA hB) (g : DGAlgHom hB hA)
     (hfg : f.comp g = DGAlgHom.id hB) (hgf : g.comp f = DGAlgHom.id hA) :
@@ -505,7 +514,7 @@ theorem restrictScalarsEquivalence_inverse :
     (restrictScalarsEquivalence.{uR, uA, uB, uM} f g hfg hgf).inverse = restrictScalars g :=
   (rfl)
 
-/-- The component of the unit of `restrictScalarsEquivalence` at `M`. -/
+/-- The component of the unit of {name}`restrictScalarsEquivalence` at {lean}`M`. -/
 @[simp]
 theorem restrictScalarsEquivalence_unitIso_hom_app (M : DGRightModuleCat.{uR, uB, uM} hB) :
     (restrictScalarsEquivalence f g hfg hgf).unitIso.hom.app M =
@@ -513,7 +522,7 @@ theorem restrictScalarsEquivalence_unitIso_hom_app (M : DGRightModuleCat.{uR, uB
         (restrictScalarsCompApp g f M).hom := by
   simp [restrictScalarsEquivalence, ← Iso.app_hom, ← Iso.app_inv]
 
-/-- The component of the inverse of the unit of `restrictScalarsEquivalence` at `M`. -/
+/-- The component of the inverse of the unit of {name}`restrictScalarsEquivalence` at {lean}`M`. -/
 @[simp]
 theorem restrictScalarsEquivalence_unitIso_inv_app (M : DGRightModuleCat.{uR, uB, uM} hB) :
     (restrictScalarsEquivalence f g hfg hgf).unitIso.inv.app M =
@@ -521,7 +530,7 @@ theorem restrictScalarsEquivalence_unitIso_inv_app (M : DGRightModuleCat.{uR, uB
         (restrictScalarsIdApp M).hom := by
   simp [restrictScalarsEquivalence, ← Iso.app_hom, ← Iso.app_inv]
 
-/-- The component of the counit of `restrictScalarsEquivalence` at `M`. -/
+/-- The component of the counit of {name}`restrictScalarsEquivalence` at {lean}`M`. -/
 @[simp]
 theorem restrictScalarsEquivalence_counitIso_hom_app (M : DGRightModuleCat.{uR, uA, uM} hA) :
     (restrictScalarsEquivalence f g hfg hgf).counitIso.hom.app M =
@@ -529,7 +538,8 @@ theorem restrictScalarsEquivalence_counitIso_hom_app (M : DGRightModuleCat.{uR, 
         (restrictScalarsIdApp M).hom := by
   simp [restrictScalarsEquivalence, ← Iso.app_hom, ← Iso.app_inv]
 
-/-- The component of the inverse of the counit of `restrictScalarsEquivalence` at `M`. -/
+/-- The component of the inverse of the counit of {name}`restrictScalarsEquivalence` at {lean}`M`.
+-/
 @[simp]
 theorem restrictScalarsEquivalence_counitIso_inv_app (M : DGRightModuleCat.{uR, uA, uM} hA) :
     (restrictScalarsEquivalence f g hfg hgf).counitIso.inv.app M =
@@ -539,11 +549,12 @@ theorem restrictScalarsEquivalence_counitIso_inv_app (M : DGRightModuleCat.{uR, 
 
 end Equivalence
 
-/-- **Restriction of scalars carries homotopy retracts.** If `M` is a homotopy retract of a
-complex `M₀` over the ground ring, through chain maps `i : M → M₀` and `r : M₀ → M` with
-`r ∘ i = 1 + d K + K d`, then so is its restriction, through `i ∘ e`, `e⁻¹ ∘ r` and `e⁻¹ ∘ K ∘ e`
-for `e = restrictScalarsEquiv f M`. The three conclusions are the hypotheses on the restricted
-side of `TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`. -/
+/-- *Restriction of scalars carries homotopy retracts.* If {lean}`M` is a homotopy retract of a
+complex {lean}`M₀` over the ground ring, through chain maps $`i : M \to M_0` and $`r : M_0 \to M`
+with $`r \circ i = 1 + d K + K d`, then so is its restriction, through $`i \circ e`,
+$`e^{-1} \circ r` and $`e^{-1} \circ K \circ e` for
+$`e = \operatorname{restrictScalarsEquiv}(f, M)`. The three conclusions are the hypotheses on the
+restricted side of {name}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`. -/
 theorem restrictScalars_homotopyRetract (f : DGAlgHom hA hB)
     (M : DGRightModuleCat.{uR, uB, uM} hB) {M₀ : Type*} [AddCommGroup M₀] [Module R M₀]
     {d₀ : M₀ →ₗ[R] M₀} {i : M →ₗ[R] M₀} {r : M₀ →ₗ[R] M} {K : M →ₗ[R] M}

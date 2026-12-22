@@ -7,53 +7,56 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Module.Right.Defs
 public import TauCeti.Algebra.Homology.DG.Module.Right.Hom.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom complex of curved differential graded right modules
 
-Let `M` and `N` be curved differential graded right modules over the same curved differential
-graded algebra `(A, d, w)`.  As for ordinary DG modules, the degree-`p` cochains are the
-right-module maps raising internal degree by `p`, and the differential is the graded commutator
+Let $`M` and $`N` be curved differential graded right modules over the same curved differential
+graded algebra $`(A, d, w)`.  As for ordinary DG modules, the degree-$`p` cochains are the
+right-module maps raising internal degree by $`p`, and the differential is the graded commutator
 
-`δ(f) = d_N ∘ f - (-1)^p f ∘ d_M`.
+$`\delta(f) = d_N \circ f - (-1)^p f \circ d_M`.
 
-Individual curved modules have no cohomology, since `d_M² x = x * w` need not vanish.  The Hom
+Individual curved modules have no cohomology, since $`d_M^2(x) = x \cdot w` need not vanish. The Hom
 differential nevertheless squares to zero: the mixed terms cancel by the sign rule, leaving
 
-`δ²(f)(x) = d_N² (f x) - f (d_M² x) = f x * w - f (x * w) = 0`,
+$`\delta^2(f)(x) = d_N^2(f(x)) - f(d_M^2(x)) = f(x) \cdot w - f(x \cdot w) = 0`,
 
-because both modules square to right multiplication by the *same* curvature and `f` is a
+because both modules square to right multiplication by the _same_ curvature and $`f` is a
 right-module map.  Hence the cochains form an honest cochain complex of modules over the ground
 ring, which is the input for the DG category of curved modules and its homotopy category.  At
 curvature zero it is the Hom complex of the underlying ordinary DG right modules.
 
 ## Main definitions
 
-* `TauCeti.dgRightModuleCochains.curvedDifferential`: the graded-commutator differential on
+* {forward}`TauCeti.dgRightModuleCochains.curvedDifferential`: the graded-commutator differential on
   cochains between two curved differential graded right modules.
-* `TauCeti.curvedDGRightModuleHomComplex`: the Hom complex of two curved differential graded
-  right modules.
+* {forward}`TauCeti.curvedDGRightModuleHomComplex`: the Hom complex of two curved differential
+  graded right modules.
 
 ## Main results
 
-* `TauCeti.dgRightModuleCochains.curvedDifferential_comp_self`: the Hom differential squares to
-  zero.
-* `TauCeti.dgRightModuleCochains.curvedDifferential_zero_eq_zero_iff`: the closed degree-zero
-  cochains are the maps commuting with the module differentials.
-* `TauCeti.dgRightModuleCochains.curvedDifferential_neg_one_apply`: the boundary of an odd
-  homotopy `k` is `dN ∘ k + k ∘ dM`.
-* `TauCeti.curvedDGRightModuleHomComplex_zero`: at curvature zero the curved Hom complex is the
-  ordinary DG Hom complex.
+* {forward}`TauCeti.dgRightModuleCochains.curvedDifferential_comp_self`: the Hom differential
+  squares to zero.
+* {forward}`TauCeti.dgRightModuleCochains.curvedDifferential_zero_eq_zero_iff`: the closed
+  degree-zero cochains are the maps commuting with the module differentials.
+* {forward}`TauCeti.dgRightModuleCochains.curvedDifferential_neg_one_apply`: the boundary of an odd
+  homotopy $`k` is $`dN \circ k + k \circ dM`.
+* {forward}`TauCeti.curvedDGRightModuleHomComplex_zero`: at curvature zero the curved Hom complex is
+  the ordinary DG Hom complex.
 
 ## Implementation notes
 
-As for `TauCeti.dgRightModuleHomComplex`, the complex is exposed so that the component types in
-its public differential application lemma reduce to the homogeneous-cochain modules.
+As for {name}`TauCeti.dgRightModuleHomComplex`, the complex is exposed so that the component types
+in its public differential application lemma reduce to the homogeneous-cochain modules.
 
 ## References
 
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Section 6.2.
-* B. Keller, *Deriving DG categories*, Section 2, for the uncurved Hom complex.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Section 6.2.
+* B. Keller, _Deriving DG categories_, Section 2, for the uncurved Hom complex.
 -/
 
 public section
@@ -98,9 +101,9 @@ theorem curvedDifferential_apply (p : ℤ)
       dN (f.val x) - p.negOnePow • f.val (dM x) :=
   gradedCommutator_apply _ _ _ _ p f x
 
-/-- **The curved Hom differential squares to zero.** Both modules square to right
-multiplication by the same curvature `w`, and a cochain is a right-module map, so
-`f x * w - f (x * w)` vanishes. -/
+/-- *The curved Hom differential squares to zero.* Both modules square to right
+multiplication by the same curvature {lean}`w`, and a cochain is a right-module map, so
+$`f(x) \cdot w - f(x \cdot w)` vanishes. -/
 theorem curvedDifferential_comp_self (p : ℤ) :
     (curvedDifferential (hM := hM) (hN := hN) (p + 1)).comp
       (curvedDifferential (hM := hM) (hN := hN) p) = 0 := by
@@ -123,9 +126,9 @@ theorem curvedDifferential_zero_eq_zero_iff
   simp only [Subtype.ext_iff, LinearMap.ext_iff, curvedDifferential_apply, Int.negOnePow_zero,
     one_smul, Submodule.coe_zero, LinearMap.zero_apply, sub_eq_zero]
 
-/-- The curved Hom differential of a cochain `k` of degree `-1`, an **odd homotopy**, is the
-boundary `dN ∘ k + k ∘ dM`: in the degree `-1` case of the graded commutator, the Koszul sign
-`(-1) ^ (-1) = -1` turns the subtraction into an addition. -/
+/-- The curved Hom differential of a cochain {lean}`k` of degree $`-1`, an *odd homotopy*, is the
+boundary {lean}`dN ∘ k + k ∘ dM`: in the degree $`-1` case of the graded commutator, the Koszul sign
+$`(-1)^{-1} = -1` turns the subtraction into an addition. -/
 theorem curvedDifferential_neg_one_apply
     (k : dgRightModuleCochains (R := R) (A := A) (ℳ := ℳ) (ℳN := ℳN) (-1)) (x : M) :
     ((curvedDifferential (hM := hM) (hN := hN) (-1) k).val : M →ₗ[Aᵐᵒᵖ] N) x =
@@ -133,7 +136,7 @@ theorem curvedDifferential_neg_one_apply
   rw [curvedDifferential_apply, Int.negOnePow_neg, Int.negOnePow_one, Units.neg_smul, one_smul,
     sub_neg_eq_add]
 
-/-- **Zero curvature.** For ordinary differential graded right modules, regarded as curved
+/-- *Zero curvature.* For ordinary differential graded right modules, regarded as curved
 modules of curvature zero, the curved Hom differential is the ordinary DG Hom differential. -/
 theorem curvedDifferential_isCurvedDGRightModule_zero {hDG : IsDGAlgebra 𝒜 d}
     {hM : IsDGRightModule hDG ℳ dM} {hN : IsDGRightModule hDG ℳN dN} (p : ℤ) :
@@ -145,8 +148,8 @@ theorem curvedDifferential_isCurvedDGRightModule_zero {hDG : IsDGAlgebra 𝒜 d}
 end dgRightModuleCochains
 
 /-- The Hom complex between two curved differential graded right modules over the same curved
-algebra.  Its degree-`p` term consists of the right-module linear maps raising internal degree by
-`p`, and its differential is the graded commutator with the two module differentials. -/
+algebra.  Its degree-$`p` term consists of the right-module linear maps raising internal degree by
+$`p`, and its differential is the graded commutator with the two module differentials. -/
 @[expose]
 def curvedDGRightModuleHomComplex (hM : IsCurvedDGRightModule h ℳ dM)
     (hN : IsCurvedDGRightModule h ℳN dN) : CochainComplex (ModuleCat R) ℤ :=
@@ -156,8 +159,8 @@ def curvedDGRightModuleHomComplex (hM : IsCurvedDGRightModule h ℳ dM)
     (fun p ↦ ModuleCat.ofHom (dgRightModuleCochains.curvedDifferential (hM := hM) (hN := hN) p))
     (fun p ↦ ModuleCat.hom_ext <| dgRightModuleCochains.curvedDifferential_comp_self p)
 
-/-- The degree-`p` term of the curved Hom complex is the module of degree-`p` homogeneous
-cochains. -/
+/-- The degree-{lean}`p` term of the curved Hom complex is the module of degree-{lean}`p`
+homogeneous cochains. -/
 @[simp]
 theorem curvedDGRightModuleHomComplex_X (hM : IsCurvedDGRightModule h ℳ dM)
     (hN : IsCurvedDGRightModule h ℳN dN) (p : ℤ) :
@@ -185,7 +188,7 @@ theorem curvedDGRightModuleHomComplex_d_apply (hM : IsCurvedDGRightModule h ℳ 
   exact LinearMap.congr_fun
     (ModuleCat.hom_ofHom (dgRightModuleCochains.curvedDifferential (hM := hM) (hN := hN) p)) f
 
-/-- **Zero curvature.** For ordinary differential graded right modules, regarded as curved
+/-- *Zero curvature.* For ordinary differential graded right modules, regarded as curved
 modules of curvature zero, the curved Hom complex is the ordinary DG Hom complex. -/
 theorem curvedDGRightModuleHomComplex_zero {hDG : IsDGAlgebra 𝒜 d}
     (hM : IsDGRightModule hDG ℳ dM) (hN : IsDGRightModule hDG ℳN dN) :

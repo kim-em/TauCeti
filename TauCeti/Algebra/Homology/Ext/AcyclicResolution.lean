@@ -9,64 +9,82 @@ public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import TauCeti.Algebra.Homology.Ext.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.Corepresentable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Computing `Ext` from a resolution acyclic for `Hom(P, -)`
+# Computing $`\operatorname{Ext}` from a resolution acyclic for $`\operatorname{Hom}(P, -)`
 
-Let `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` be a resolution of an object `F` of an abelian category, and let `P`
-be an object such that `Extᵏ⁺¹(P, Kʲ) = 0` for all `j` and `k`. Then the complex `Hom(P, K)`
-computes `Extⁿ(P, F)`: every class is the class of a cocycle `P ⟶ Kⁿ`, the class is additive in the
-cocycle, and it vanishes exactly on the coboundaries. For an injective resolution this is Mathlib's
-`CategoryTheory.InjectiveResolution.extMk`; here the terms of `K` need only be acyclic for `P`.
-On a site with `P` the free abelian sheaf on an object `V`, `Hom(P, K)` is the complex of sections
-`K(V)`, and the terms may be flasque sheaves on a space instead of injective sheaves.
+Let $`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` be a
+resolution of an object $`F` of an abelian category, and let $`P` be an object such that
+$`\operatorname{Ext}^{k+1}(P, K^j) = 0` for all $`j` and $`k`. Then the complex
+$`\operatorname{Hom}(P, K)` computes $`\operatorname{Ext}^n(P, F)`: every class is the class of a
+cocycle $`P \longrightarrow K^n`, the class is additive in the cocycle, and it vanishes exactly on
+the coboundaries. For an injective resolution this is Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.Injective.Ext")}`CategoryTheory.InjectiveResolution.extMk`;
+here the terms of $`K` need only be acyclic for $`P`. On a site with $`P` the free abelian sheaf on
+an object $`V`, $`\operatorname{Hom}(P, K)` is the complex of sections $`K(V)`, and the terms may be
+flasque sheaves on a space instead of injective sheaves.
 
-Write `Zⁿ` for the cycles of `K` in degree `n`. The resolution splits into the short exact
-sequences `0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0` and `0 ⟶ Zⁿ ⟶ Kⁿ ⟶ Zⁿ⁺¹ ⟶ 0`. The Yoneda product of their
-extension classes is the class `CochainComplex.resolutionExtClass` in `Extⁿ⁺¹(Zⁿ⁺¹, F)` of the
-exact sequence `0 ⟶ F ⟶ K⁰ ⟶ ⋯ ⟶ Kⁿ ⟶ Zⁿ⁺¹ ⟶ 0`. A cocycle `f : P ⟶ Kⁿ⁺¹` factors through
-`Zⁿ⁺¹`, and composing with this class gives an element of `Extⁿ⁺¹(P, F)`
-(`CochainComplex.extMk`). By dimension shifting, composition with the class is bijective on
-`Extᵏ⁺¹(P, Zⁿ⁺¹)`, and on `Ext⁰(P, Zⁿ⁺¹)` it is onto with kernel the maps factoring through
-`Kⁿ`. Hence every class arises from a cocycle (`CochainComplex.extMk_surjective`), and a cocycle
-gives zero exactly when it is a coboundary (`CochainComplex.extMk_succ_eq_zero_iff`).
+Write $`Z^n` for the cycles of $`K` in degree $`n`. The resolution splits into the short exact
+sequences $`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0` and
+$`0 \longrightarrow Z^n \longrightarrow K^n \longrightarrow Z^{n+1} \longrightarrow 0`. The Yoneda
+product of their extension classes is the class {forward}`CochainComplex.resolutionExtClass` in
+$`\operatorname{Ext}^{n+1}(Z^{n+1}, F)` of the exact sequence
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow \cdots \longrightarrow K^n \longrightarrow Z^{n+1} \longrightarrow 0`.
+A cocycle $`f : P \longrightarrow K^{n+1}` factors through $`Z^{n+1}`, and composing with this class
+gives an element of $`\operatorname{Ext}^{n+1}(P, F)` ({forward}`CochainComplex.extMk`). By
+dimension shifting, composition with the class is bijective on
+$`\operatorname{Ext}^{k+1}(P, Z^{n+1})`, and on $`\operatorname{Ext}^0(P, Z^{n+1})` it is onto with
+kernel the maps factoring through $`K^n`. Hence every class arises from a cocycle
+({forward}`CochainComplex.extMk_surjective`), and a cocycle gives zero exactly when it is a
+coboundary ({forward}`CochainComplex.extMk_succ_eq_zero_iff`).
 
-The statement is also packaged as an additive equivalence `Extⁿ(P, F) ≃+ Hⁿ(G(K))`
-(`CochainComplex.extAddEquivHomologyOfResolution`), for any additive functor `G : C ⥤ Ab`
-corepresented by `P` in place of `Hom(P, -)`. A cycle of `G(K)` is a cocycle of `Hom(P, K)`,
-and `CochainComplex.extMk` descends to the cohomology of `G(K)`. Allowing such `G` covers the
-functor of sections over an object `V` of a site, corepresented by the free abelian sheaf `ℤ[V]`
-on `V`, whose values need not lie in the universe of the morphism groups `Hom(ℤ[V], -)`.
+The statement is also packaged as an additive equivalence
+$`\operatorname{Ext}^n(P, F) \simeq_{+} H^n(G(K))`
+({forward}`CochainComplex.extAddEquivHomologyOfResolution`), for any additive functor
+$`G : C \to \mathrm{Ab}` corepresented by $`P` in place of $`\operatorname{Hom}(P, -)`. A cycle of
+$`G(K)` is a cocycle of $`\operatorname{Hom}(P, K)`, and {forward}`CochainComplex.extMk` descends to
+the cohomology of $`G(K)`. Allowing such $`G` covers the functor of sections over an object $`V` of
+a site, corepresented by the free abelian sheaf $`\mathbb{Z}[V]` on $`V`, whose values need not lie
+in the universe of the morphism groups $`\operatorname{Hom}(\mathbb{Z}[V], -)`.
 
 ## Main definitions
 
-* `CochainComplex.resolutionExtClass`: the class in `Extⁿ⁺¹(Zⁿ⁺¹, F)` of the truncated
-  resolution.
-* `CochainComplex.extMk`: the class in `Extⁿ(P, F)` of a cocycle `P ⟶ Kⁿ`.
-* `CochainComplex.extAddEquivHomologyOfResolution`: the additive equivalence
-  `Extⁿ(P, F) ≃+ Hⁿ(G(K))` for an additive functor `G` corepresented by `P`.
+* {forward}`CochainComplex.resolutionExtClass`: the class in $`\operatorname{Ext}^{n+1}(Z^{n+1}, F)`
+  of the truncated resolution.
+* {forward}`CochainComplex.extMk`: the class in $`\operatorname{Ext}^n(P, F)` of a cocycle
+  $`P \longrightarrow K^n`.
+* {forward}`CochainComplex.extAddEquivHomologyOfResolution`: the additive equivalence
+  $`\operatorname{Ext}^n(P, F) \simeq_{+} H^n(G(K))` for an additive functor $`G` corepresented by
+  $`P`.
 
 ## Main results
 
-* `CochainComplex.resolutionExtClass_postcomp_bijective`: dimension shifting along the truncated
-  resolution, from `CategoryTheory.ShortComplex.ShortExact.extClass_postcomp_bijective`.
-* `CochainComplex.extMk_add`, `CochainComplex.extMk_zero`, `CochainComplex.extMk_neg` and
-  `CochainComplex.extMk_sub`: `extMk` is additive in the cocycle.
-* `CochainComplex.mk₀_comp_extMk`: `extMk` is natural in `P`.
-* `CochainComplex.resolutionExtClass_comp_mk₀` and `CochainComplex.extMk_comp_mk₀`: the class of
-  the truncated resolution and `extMk` are natural in morphisms of resolutions.
-* `CochainComplex.extMk_surjective`, `CochainComplex.extMk_zero_eq_zero_iff` and
-  `CochainComplex.extMk_succ_eq_zero_iff`: `extMk` identifies `Extⁿ(P, F)` with the cohomology
-  of `Hom(P, K)`.
-* `CochainComplex.extAddEquivHomologyOfResolution_extMk`: the equivalence sends the class of a
-  cocycle to the cohomology class of the corresponding cycle of `G(K)`.
-* `CochainComplex.extAddEquivHomologyOfResolution_naturality`: the equivalence is natural in the
-  corepresenting object: precomposition with `a : P' ⟶ P` corresponds to the map induced in
-  cohomology by a compatible natural transformation `G ⟶ G'`.
+* {forward}`CochainComplex.resolutionExtClass_postcomp_bijective`: dimension shifting along the
+  truncated resolution, from
+  {name}`CategoryTheory.ShortComplex.ShortExact.extClass_postcomp_bijective`.
+* {forward}`CochainComplex.extMk_add`, {forward}`CochainComplex.extMk_zero`,
+  {forward}`CochainComplex.extMk_neg` and {forward}`CochainComplex.extMk_sub`:
+  {forward (full := CochainComplex.extMk)}`extMk` is additive in the cocycle.
+* {forward}`CochainComplex.mk₀_comp_extMk`: {forward (full := CochainComplex.extMk)}`extMk` is
+  natural in $`P`.
+* {forward}`CochainComplex.resolutionExtClass_comp_mk₀` and
+  {forward}`CochainComplex.extMk_comp_mk₀`: the class of the truncated resolution and
+  {forward (full := CochainComplex.extMk)}`extMk` are natural in morphisms of resolutions.
+* {forward}`CochainComplex.extMk_surjective`, {forward}`CochainComplex.extMk_zero_eq_zero_iff` and
+  {forward}`CochainComplex.extMk_succ_eq_zero_iff`: {forward (full := CochainComplex.extMk)}`extMk`
+  identifies $`\operatorname{Ext}^n(P, F)` with the cohomology of $`\operatorname{Hom}(P, K)`.
+* {forward}`CochainComplex.extAddEquivHomologyOfResolution_extMk`: the equivalence sends the class
+  of a cocycle to the cohomology class of the corresponding cycle of $`G(K)`.
+* {forward}`CochainComplex.extAddEquivHomologyOfResolution_naturality`: the equivalence is natural
+  in the corepresenting object: precomposition with $`a : P' \longrightarrow P` corresponds to the
+  map induced in cohomology by a compatible natural transformation $`G \longrightarrow G'`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.1.2A.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition III.1.2A.
 * The Stacks Project, Derived Categories, Lemma 13.15.6 (tag 05T8) and Lemma 13.16.7 (tag 015E).
 -/
 
@@ -84,24 +102,30 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
 omit [HasExt C] in
 include hι' hK in
-/-- The first short exact sequence `0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0` of the resolution. -/
+/-- The first short exact sequence
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0` of the resolution.
+-/
 lemma shortExact_resolution_zero :
     (ShortComplex.mk ι (K.toCycles 0 1) (K.comp_toCycles_eq_zero 1 ι hι)).ShortExact :=
   K.shortExact_toCycles ι hι hι' (by simp) (hK 0)
 
 omit [HasExt C] in
 include hK in
-/-- The short exact sequence `0 ⟶ Zⁿ⁺¹ ⟶ Kⁿ⁺¹ ⟶ Zⁿ⁺² ⟶ 0` of the resolution. -/
+/-- The short exact sequence
+$`0 \longrightarrow Z^{n+1} \longrightarrow K^{n+1} \longrightarrow Z^{n+2} \longrightarrow 0` of
+the resolution. -/
 lemma shortExact_resolution_succ (n : ℕ) :
     (ShortComplex.mk (K.iCycles (n + 1)) (K.toCycles (n + 1) (n + 2))
       (K.iCycles_toCycles _ _)).ShortExact :=
   K.cyclesShortComplex_def (n + 1) (n + 2) ▸
     K.cyclesShortComplex_shortExact (n + 1) (n + 2) (by simp) (hK (n + 1))
 
-/-- The class in `Extⁿ⁺¹(Zⁿ⁺¹, F)` of the exact sequence `0 ⟶ F ⟶ K⁰ ⟶ ⋯ ⟶ Kⁿ ⟶ Zⁿ⁺¹ ⟶ 0`
-obtained by truncating the resolution `F ⟶ K` at the cycles `Zⁿ⁺¹` in degree `n + 1`. It is the
-Yoneda product of the extension classes of the short exact sequences
-`0 ⟶ Zʲ ⟶ Kʲ ⟶ Zʲ⁺¹ ⟶ 0`, `j ≤ n`, with `Z⁰ = F`. -/
+/-- The class in $`\operatorname{Ext}^{n+1}(Z^{n+1}, F)` of the exact sequence
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow \cdots \longrightarrow K^n \longrightarrow Z^{n+1} \longrightarrow 0`
+obtained by truncating the resolution $`F \longrightarrow K` at the cycles $`Z^{n+1}` in degree
+$`n + 1`. It is the Yoneda product of the extension classes of the short exact sequences
+$`0 \longrightarrow Z^j \longrightarrow K^j \longrightarrow Z^{j+1} \longrightarrow 0`, $`j \le n`,
+with $`Z^0 = F`. -/
 noncomputable def resolutionExtClass : (n : ℕ) → Ext.{w} (K.cycles (n + 1)) F (n + 1)
   | 0 => (K.shortExact_resolution_zero ι hι hι' hK).extClass
   | n + 1 => (K.shortExact_resolution_succ hK n).extClass.comp (resolutionExtClass n) (by omega)
@@ -123,8 +147,9 @@ variable {K} {F' : C} {K' : CochainComplex C ℕ} (ι' : F' ⟶ K'.X 0) [Mono ι
 
 include hψ in
 /-- The class of the truncated resolution is natural in morphisms of resolutions: for a chain map
-`ψ : K ⟶ K'` lifting `φ : F ⟶ F'`, pushing the class for `K` forward along `φ` gives the class for
-`K'` pulled back along the induced map `Zⁿ⁺¹ ⟶ Z'ⁿ⁺¹` of cycles. -/
+$`\psi : K \longrightarrow K'` lifting $`\varphi : F \longrightarrow F'`, pushing the class for
+{lean}`K` forward along {lean}`φ` gives the class for {lean}`K'` pulled back along the induced map
+$`Z^{n+1} \longrightarrow Z'^{n+1}` of cycles. -/
 lemma resolutionExtClass_comp_mk₀ (n : ℕ) :
     (K.resolutionExtClass ι hι hι' hK n).comp (Ext.mk₀ φ) (add_zero _) =
       (Ext.mk₀ (HomologicalComplex.cyclesMap ψ (n + 1))).comp
@@ -153,7 +178,7 @@ variable (P : C) (hP : ∀ j k, Subsingleton (Ext.{w} P (K.X j) (k + 1)))
 
 include hP in
 /-- Composition with the class of the truncated resolution is bijective in positive degrees, when
-the terms of the resolution are acyclic for `P`. -/
+the terms of the resolution are acyclic for {lean}`P`. -/
 theorem resolutionExtClass_postcomp_bijective (n : ℕ) {k m : ℕ} (h : k + 1 + (n + 1) = m) :
     Function.Bijective ((K.resolutionExtClass ι hι hι' hK n).postcomp P h) := by
   induction n generalizing k m with
@@ -172,8 +197,8 @@ theorem resolutionExtClass_postcomp_bijective (n : ℕ) {k m : ℕ} (h : k + 1 +
         (hP (n + 1) (k + 1)))
 
 include hP in
-/-- Composition with the class of the truncated resolution maps `Ext⁰(P, Zⁿ⁺¹)` onto
-`Extⁿ⁺¹(P, F)`. -/
+/-- Composition with the class of the truncated resolution maps $`\operatorname{Ext}^0(P, Z^{n+1})`
+onto $`\operatorname{Ext}^{n+1}(P, F)`. -/
 theorem resolutionExtClass_postcomp_surjective (n : ℕ) :
     Function.Surjective ((K.resolutionExtClass ι hι hι' hK n).postcomp P (zero_add _)) := by
   cases n with
@@ -193,8 +218,8 @@ theorem resolutionExtClass_postcomp_surjective (n : ℕ) :
       (by omega)).symm
 
 include hP in
-/-- An element of `Ext⁰(P, Zⁿ⁺¹)` is killed by composition with the class of the truncated
-resolution exactly when it factors through `Kⁿ`. -/
+/-- An element of $`\operatorname{Ext}^0(P, Z^{n+1})` is killed by composition with the class of the
+truncated resolution exactly when it factors through $`K^n`. -/
 theorem resolutionExtClass_postcomp_eq_zero_iff (n : ℕ) (x : Ext.{w} P (K.cycles (n + 1)) 0) :
     x.comp (K.resolutionExtClass ι hι hι' hK n) (zero_add _) = 0 ↔
       ∃ y : Ext.{w} P (K.X n) 0, y.comp (Ext.mk₀ (K.toCycles n (n + 1))) (add_zero 0) = x := by
@@ -220,10 +245,11 @@ theorem resolutionExtClass_postcomp_eq_zero_iff (n : ℕ) (x : Ext.{w} P (K.cycl
 
 variable {P}
 
-/-- The class in `Extⁿ(P, F)` of a cocycle `f : P ⟶ Kⁿ` of the complex `Hom(P, K)`, for a
-resolution `F ⟶ K`. In degree `0` it is the factorization of `f` through `F`; in degree `n + 1`
-it is the factorization of `f` through the cycles `Zⁿ⁺¹`, composed with the class
-`resolutionExtClass` of the truncated resolution. -/
+/-- The class in $`\operatorname{Ext}^n(P, F)` of a cocycle $`f : P \longrightarrow K^n` of the
+complex $`\operatorname{Hom}(P, K)`, for a resolution $`F \longrightarrow K`. In degree $`0` it is
+the factorization of {lean}`f` through {lean}`F`; in degree $`n + 1` it is the factorization of
+{lean}`f` through the cycles $`Z^{n+1}`, composed with the class {name}`resolutionExtClass` of the
+truncated resolution. -/
 noncomputable def extMk : {n : ℕ} → (f : P ⟶ K.X n) → f ≫ K.d n (n + 1) = 0 → Ext.{w} P F n
   | 0, f, hf => Ext.mk₀ (hι'.lift f hf)
   | n + 1, f, hf => (Ext.mk₀ (K.liftCycles f (n + 2) (by simp) hf)).comp
@@ -275,8 +301,8 @@ lemma extMk_sub {n : ℕ} (f g : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0)
       K.extMk ι hι hι' hK f hf - K.extMk ι hι hι' hK g hg := by
   simp only [sub_eq_add_neg, ← K.extMk_neg ι hι hι' hK g hg, ← K.extMk_add]
 
-/-- The class of a cocycle is natural in `P`: precomposing it with `g : P' ⟶ P` gives the class of
-the cocycle `g ≫ f`. -/
+/-- The class of a cocycle is natural in {lean}`P`: precomposing it with $`g : P' \longrightarrow P`
+gives the class of the cocycle $`g \gg f`. -/
 lemma mk₀_comp_extMk {n : ℕ} (f : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0) {P' : C}
     (g : P' ⟶ P) :
     (Ext.mk₀ g).comp (K.extMk ι hι hι' hK f hf) (zero_add _) =
@@ -293,9 +319,10 @@ lemma mk₀_comp_extMk {n : ℕ} (f : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0
     simp [← cancel_mono (K.iCycles (n + 1))]
 
 include hψ in
-/-- The class of a cocycle is natural in morphisms of resolutions: for a chain map `ψ : K ⟶ K'`
-lifting `φ : F ⟶ F'`, pushing the class of `f : P ⟶ Kⁿ` forward along `φ` gives the class of the
-cocycle `f ≫ ψⁿ` of `Hom(P, K')`. -/
+/-- The class of a cocycle is natural in morphisms of resolutions: for a chain map
+$`\psi : K \longrightarrow K'` lifting $`\varphi : F \longrightarrow F'`, pushing the class of
+$`f : P \longrightarrow K^n` forward along {lean}`φ` gives the class of the cocycle $`f \gg \psi^n`
+of $`\operatorname{Hom}(P, K')`. -/
 lemma extMk_comp_mk₀ {n : ℕ} (f : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0) :
     (K.extMk ι hι hι' hK f hf).comp (Ext.mk₀ φ) (add_zero n) =
       K'.extMk ι' hι₁ hι₁' hK' (f ≫ ψ.f n)
@@ -313,8 +340,9 @@ lemma extMk_comp_mk₀ {n : ℕ} (f : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0
     simp
 
 include hP in
-/-- **Every class in `Extⁿ(P, F)` is the class of a cocycle** of `Hom(P, K)`, for a resolution
-`F ⟶ K` whose terms are acyclic for `P`. -/
+/-- *Every class in $`\operatorname{Ext}^n(P, F)` is the class of a cocycle* of
+$`\operatorname{Hom}(P, K)`, for a resolution $`F \longrightarrow K` whose terms are acyclic for
+{lean}`P`. -/
 theorem extMk_surjective {n : ℕ} (α : Ext.{w} P F n) :
     ∃ (f : P ⟶ K.X n) (hf : f ≫ K.d n (n + 1) = 0), K.extMk ι hι hι' hK f hf = α := by
   cases n with
@@ -333,7 +361,7 @@ theorem extMk_surjective {n : ℕ} (α : Ext.{w} P F n) :
     congr 1
     simp [← cancel_mono (K.iCycles (n + 1))]
 
-/-- In degree `0` the class of a cocycle vanishes only for the zero cocycle. -/
+/-- In degree $`0` the class of a cocycle vanishes only for the zero cocycle. -/
 theorem extMk_zero_eq_zero_iff (f : P ⟶ K.X 0) (hf : f ≫ K.d 0 (0 + 1) = 0) :
     K.extMk ι hι hι' hK f hf = 0 ↔ f = 0 := by
   rw [extMk_of_deg_zero, Ext.mk₀_eq_zero_iff]
@@ -343,8 +371,8 @@ theorem extMk_zero_eq_zero_iff (f : P ⟶ K.X 0) (hf : f ≫ K.d 0 (0 + 1) = 0) 
     simp [← cancel_mono ι, hι'.lift_f]
 
 include hP in
-/-- **A cocycle has zero class exactly when it is a coboundary**, for a resolution `F ⟶ K` whose
-terms are acyclic for `P`. -/
+/-- *A cocycle has zero class exactly when it is a coboundary*, for a resolution
+$`F \longrightarrow K` whose terms are acyclic for {lean}`P`. -/
 theorem extMk_succ_eq_zero_iff {n : ℕ} (f : P ⟶ K.X (n + 1))
     (hf : f ≫ K.d (n + 1) (n + 1 + 1) = 0) :
     K.extMk ι hι hι' hK f hf = 0 ↔ ∃ g : P ⟶ K.X n, g ≫ K.d n (n + 1) = f := by
@@ -359,17 +387,19 @@ theorem extMk_succ_eq_zero_iff {n : ℕ} (f : P ⟶ K.X (n + 1))
 
 section Homology
 
-/-! ### The cohomology of `G(K)` for a functor `G` corepresented by `P`
+/-! ### The cohomology of $`G(K)` for a functor $`G` corepresented by $`P`
 
-Let `G : C ⥤ Ab` be an additive functor corepresented by `P`, for instance `Hom(P, -)`, or the
-sections over `V` of abelian sheaves on a site, corepresented by the free abelian sheaf on `V`.
-A cycle of the complex `G(K)` in degree `n` is a cocycle `P ⟶ Kⁿ` of `Hom(P, K)`, and its class
-`CochainComplex.extMk` identifies the cohomology of `G(K)` in degree `n` with `Extⁿ(P, F)`. -/
+Let $`G : C \to \mathrm{Ab}` be an additive functor corepresented by $`P`, for instance
+$`\operatorname{Hom}(P, -)`, or the sections over $`V` of abelian sheaves on a site, corepresented
+by the free abelian sheaf on $`V`. A cycle of the complex $`G(K)` in degree $`n` is a cocycle
+$`P \longrightarrow K^n` of $`\operatorname{Hom}(P, K)`, and its class
+{forward}`CochainComplex.extMk` identifies the cohomology of $`G(K)` in degree $`n` with
+$`\operatorname{Ext}^n(P, F)`. -/
 
 variable (G : C ⥤ AddCommGrpCat.{t}) [G.Additive]
   (R : (G ⋙ forget AddCommGrpCat).CorepresentableBy P)
 
-/-- The class in `Extⁿ(P, F)` of a cycle of `G(K)` in degree `n`. -/
+/-- The class in $`\operatorname{Ext}^n(P, F)` of a cycle of $`G(K)` in degree {lean}`n`. -/
 private noncomputable def cyclesExtClass (n : ℕ) :
     ((G.mapHomologicalComplex _).obj K).cycles n →+ Ext.{w} P F n where
   toFun c := K.extMk ι hι hι' hK (R.homEquiv.symm (((G.mapHomologicalComplex _).obj K).iCycles n c))
@@ -411,7 +441,8 @@ private lemma surjective_cyclesExtClass (n : ℕ) :
   exact AddMonoidHom.mem_ker.2 hd
 
 include hP in
-/-- A cycle of `G(K)` has zero class in `Extⁿ(P, F)` exactly when it is a boundary. -/
+/-- A cycle of $`G(K)` has zero class in $`\operatorname{Ext}^n(P, F)` exactly when it is a
+boundary. -/
 private lemma cyclesExtClass_eq_zero_iff (n : ℕ)
     (c : ((G.mapHomologicalComplex _).obj K).cycles n) :
     cyclesExtClass ι hι hι' hK G R n c = 0 ↔
@@ -440,7 +471,8 @@ private lemma cyclesExtClass_eq_zero_iff (n : ℕ)
         ← ConcreteCategory.comp_apply, HomologicalComplex.toCycles_i]
       rfl
 
-/-- The map `Extⁿ(P, F) →+ Hⁿ(G(K))` sending the class of a cycle to its cohomology class. -/
+/-- The map of additive groups from $`\operatorname{Ext}^n(P, F)` to $`H^n(G(K))` sending the class
+of a cycle to its cohomology class. -/
 private noncomputable def extToHomology (n : ℕ) :
     Ext.{w} P F n →+ ((G.mapHomologicalComplex _).obj K).homology n :=
   (cyclesExtClass ι hι hι' hK G R n).liftOfSurjective
@@ -464,18 +496,21 @@ private lemma bijective_extToHomology (n : ℕ) :
       (((G.mapHomologicalComplex _).obj K).homologyπ n)).1 inferInstance y
     exact ⟨_, extToHomology_cyclesExtClass ι hι hι' hK hP G R n c⟩
 
-/-- **`Ext` from an acyclic resolution, through a corepresentable functor.** Let `G : C ⥤ Ab` be
-an additive functor corepresented by `P`, and let `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` be a resolution of `F`
-with `Extᵏ⁺¹(P, Kʲ) = 0` for all `j` and `k`. Then `Extⁿ(P, F)` is the cohomology of the complex
-`G(K)` in degree `n`. The class of a cocycle `f : P ⟶ Kⁿ` corresponds to the cohomology class of
-the cycle `R.homEquiv f` (`CochainComplex.extAddEquivHomologyOfResolution_extMk`). -/
+/-- *{name}`Ext` from an acyclic resolution, through a corepresentable functor.* Let
+{lean}`G : C ⥤ Ab` be an additive functor corepresented by {lean}`P`, and let
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` be a
+resolution of {lean}`F` with $`\operatorname{Ext}^{k+1}(P, K^j) = 0` for all $`j` and $`k`. Then
+$`\operatorname{Ext}^n(P, F)` is the cohomology of the complex $`G(K)` in degree {lean}`n`. The
+class of a cocycle $`f : P \longrightarrow K^n` corresponds to the cohomology class of the cycle
+{lean}`R.homEquiv` applied to $`f`
+({forward}`CochainComplex.extAddEquivHomologyOfResolution_extMk`). -/
 noncomputable def extAddEquivHomologyOfResolution (n : ℕ) :
     Ext.{w} P F n ≃+ ((G.mapHomologicalComplex _).obj K).homology n :=
   AddEquiv.ofBijective _ (bijective_extToHomology ι hι hι' hK hP G R n)
 
-/-- `CochainComplex.extAddEquivHomologyOfResolution` sends the class `CochainComplex.extMk` of a
-cocycle `f : P ⟶ Kⁿ` of `Hom(P, K)` to the cohomology class of the corresponding cycle of
-`G(K)`. -/
+/-- {name}`CochainComplex.extAddEquivHomologyOfResolution` sends the class
+{name}`CochainComplex.extMk` of a cocycle $`f : P \longrightarrow K^n` of
+$`\operatorname{Hom}(P, K)` to the cohomology class of the corresponding cycle of $`G(K)`. -/
 lemma extAddEquivHomologyOfResolution_extMk {n : ℕ} (f : P ⟶ K.X n)
     (hf : f ≫ K.d n (n + 1) = 0) (c : ((G.mapHomologicalComplex _).obj K).cycles n)
     (hc : ((G.mapHomologicalComplex _).obj K).iCycles n c = R.homEquiv f) :
@@ -488,20 +523,21 @@ section Naturality
 
 /-! ### Naturality in the corepresenting object
 
-Let `a : P' ⟶ P`, and let `τ : G ⟶ G'` be a natural transformation to an additive functor `G'`
-corepresented by `P'` which corresponds to precomposition with `a` under the corepresentations.
-For the sections functors of a site, `a` is the map of free abelian sheaves induced by a morphism
-`V' ⟶ V` and `τ` is the restriction of sections. -/
+Let $`a : P' \longrightarrow P`, and let $`\tau : G \longrightarrow G'` be a natural transformation
+to an additive functor $`G'` corepresented by $`P'` which corresponds to precomposition with $`a`
+under the corepresentations. For the sections functors of a site, $`a` is the map of free abelian
+sheaves induced by a morphism $`V' \longrightarrow V` and $`\tau` is the restriction of sections. -/
 
 variable {P' : C} (hP' : ∀ j k, Subsingleton (Ext.{w} P' (K.X j) (k + 1))) (a : P' ⟶ P)
   {G' : C ⥤ AddCommGrpCat.{t}} [G'.Additive] (R' : (G' ⋙ forget AddCommGrpCat).CorepresentableBy P')
   (τ : G ⟶ G') (hτ : ∀ {X : C} (f : P ⟶ X), R'.homEquiv (a ≫ f) = τ.app X (R.homEquiv f))
 
 include hτ in
-/-- **Naturality of `Ext` from an acyclic resolution** in the corepresenting object: if
-`τ : G ⟶ G'` corresponds to precomposition with `a : P' ⟶ P` under the corepresentations, then
-`CochainComplex.extAddEquivHomologyOfResolution` carries precomposition with `a` on `Extⁿ(P, F)`
-to the map induced by `τ` on the cohomology of `G(K) ⟶ G'(K)`. -/
+/-- *Naturality of {name}`Ext` from an acyclic resolution* in the corepresenting object: if
+$`\tau : G \longrightarrow G'` corresponds to precomposition with $`a : P' \longrightarrow P` under
+the corepresentations, then {name}`CochainComplex.extAddEquivHomologyOfResolution` carries
+precomposition with {lean}`a` on $`\operatorname{Ext}^n(P, F)` to the map induced by {lean}`τ` on
+the cohomology of $`G(K) \longrightarrow G'(K)`. -/
 theorem extAddEquivHomologyOfResolution_naturality (n : ℕ) (x : Ext.{w} P F n) :
     extAddEquivHomologyOfResolution ι hι hι' hK hP' G' R' n ((Ext.mk₀ a).comp x (zero_add n)) =
       HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex τ _).app K) n

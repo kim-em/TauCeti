@@ -15,57 +15,64 @@ public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 public import TauCeti.Algebra.Module.GradedModule.Opposite
 public import TauCeti.Algebra.MonoidAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential graded module `⊕_{k ∈ ℤ} R[k]`
+# The differential graded module $`\bigoplus_{k \in \mathbb{Z}} R[k]`
 
-The module `⊕_{k ∈ ℤ} R[k]` with zero differential has one copy of `R` in every degree. It is the
-ring `R[T;T⁻¹]` of Laurent polynomials graded by the exponent (`AddMonoidAlgebra.grade`), with zero
-differential, a differential graded right module over the trivially graded ring `R`. Restricted
-along an augmentation `ε : A → R`, it is a differential graded right module over `A` on which `a`
-acts by the scalar `ε(a)`. For the chains on the Moore loops of a space and their augmentation,
-this is a DG local system on which the loops act trivially.
+The module $`\bigoplus_{k \in \mathbb{Z}} R[k]` with zero differential has one copy of $`R` in every
+degree. It is the ring $`R[T;T^{-1}]` of Laurent polynomials graded by the exponent
+({name}`AddMonoidAlgebra.grade`), with zero differential, a differential graded right module over
+the trivially graded ring $`R`. Restricted along an augmentation $`\varepsilon : A \to R`, it is a
+differential graded right module over $`A` on which $`a` acts by the scalar $`\varepsilon(a)`. For
+the chains on the Moore loops of a space and their augmentation, this is a DG local system on which
+the loops act trivially.
 
-Its cohomology is `R` in every degree, so it is bounded neither below nor above. These are the
+Its cohomology is $`R` in every degree, so it is bounded neither below nor above. These are the
 test coefficients for statements about DG coefficients whose cohomology is unbounded on both
 sides.
 
 Over a DG algebra concentrated in nonpositive cohomological degrees, such as the chains on Moore
-loops, its canonical truncation `τ^{≤ k}` (`TauCeti.DGRightModuleCat.truncLE`) is the sub-DG module
-`⊕_{j ≤ k} R[j]`, one copy of `R` in each degree `j ≤ k`: its differential vanishes
-(`TauCeti.DGAlgAugmentation.truncLE_laurentPolynomial_d_eq_zero`), its inclusion into
-`⊕_{k ∈ ℤ} R[k]` is an isomorphism on cohomology in degrees `p ≤ k`
-(`TauCeti.DGAlgAugmentation.isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial`), and its
-cohomology vanishes above `k`
-(`TauCeti.DGAlgAugmentation.isZero_truncLE_laurentPolynomial_homology`). In the homological grading
-`C_j = C^{-j}` of DG local systems, the good truncation `τ_{≥ m}` of `⊕_k R[k]` is `R` in every
-degree `≥ m`: its homology is bounded below, and the truncations increase to `⊕_k R[k]` as
-`m → -∞`.
+loops, its canonical truncation $`\tau^{\le k}` ({name}`TauCeti.DGRightModuleCat.truncLE`) is the
+sub-DG module $`\bigoplus_{j \le k} R[j]`, one copy of $`R` in each degree $`j \le k`: its
+differential vanishes ({forward}`TauCeti.DGAlgAugmentation.truncLE_laurentPolynomial_d_eq_zero`),
+its inclusion into $`\bigoplus_{k \in \mathbb{Z}} R[k]` is an isomorphism on cohomology in degrees
+$`p \le k`
+({forward}`TauCeti.DGAlgAugmentation.isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial`),
+and its cohomology vanishes above $`k`
+({forward}`TauCeti.DGAlgAugmentation.isZero_truncLE_laurentPolynomial_homology`). In the homological
+grading $`C_j = C^{-j}` of DG local systems, the good truncation $`\tau_{\ge m}` of
+$`\bigoplus_k R[k]` is $`R` in every degree $`\ge m`: its homology is bounded below, and the
+truncations increase to $`\bigoplus_k R[k]` as $`m \to -\infty`.
 
 ## Main definitions
 
-* `TauCeti.DGAlgAugmentation.laurentPolynomialHomologyIso`: the cohomology of `⊕_k R[k]` is `R` in
-  every degree.
-* `TauCeti.DGAlgAugmentation.truncLELaurentPolynomialHomologyIso`: the cohomology of its
-  truncation `τ^{≤ k}` is `R` in every degree `p ≤ k`.
+* {forward}`TauCeti.DGAlgAugmentation.laurentPolynomialHomologyIso`: the cohomology of
+  $`\bigoplus_k R[k]` is $`R` in every degree.
+* {forward}`TauCeti.DGAlgAugmentation.truncLELaurentPolynomialHomologyIso`: the cohomology of its
+  truncation $`\tau^{\le k}` is $`R` in every degree $`p \le k`.
 
 ## Main results
 
-* `TauCeti.isDGRightModule_laurentPolynomial`: Laurent polynomials graded by the exponent, with zero
-  differential, form a differential graded right module over the trivially graded ring.
-* `TauCeti.DGAlgAugmentation.isDGRightModule_laurentPolynomial`: their restriction along an
+* {forward}`TauCeti.isDGRightModule_laurentPolynomial`: Laurent polynomials graded by the exponent,
+  with zero differential, form a differential graded right module over the trivially graded ring.
+* {forward}`TauCeti.DGAlgAugmentation.isDGRightModule_laurentPolynomial`: their restriction along an
   augmentation.
-* `TauCeti.DGAlgAugmentation.op_smul_laurentPolynomial`: on the restriction, `a` acts by `ε(a)`.
-* `TauCeti.DGAlgAugmentation.laurentPolynomialHomologyIso_hom_homologyπ_apply` and
-  `TauCeti.DGAlgAugmentation.laurentPolynomialHomologyIso_inv_apply`: the class of a cycle of degree
-  `p` goes to its coefficient of `T ^ p`, and `r` comes from the class of `r T ^ p`.
-* `TauCeti.DGAlgAugmentation.truncLE_laurentPolynomial_d_eq_zero`: the truncation `τ^{≤ k}` has
-  zero differential.
-* An unnamed instance makes every term of the truncation `τ^{≤ k}` a flat `R`-module, so that
-  `CochainComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` applies to it.
-* `TauCeti.DGAlgAugmentation.isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial` and
-  `TauCeti.DGAlgAugmentation.isZero_truncLE_laurentPolynomial_homology`: its cohomology is that of
-  `⊕_k R[k]` in degrees `p ≤ k`, through the inclusion, and vanishes above `k`.
+* {forward}`TauCeti.DGAlgAugmentation.op_smul_laurentPolynomial`: on the restriction, $`a` acts by
+  $`\varepsilon(a)`.
+* {forward}`TauCeti.DGAlgAugmentation.laurentPolynomialHomologyIso_hom_homologyπ_apply` and
+  {forward}`TauCeti.DGAlgAugmentation.laurentPolynomialHomologyIso_inv_apply`: the class of a cycle
+  of degree $`p` goes to its coefficient of $`T^p`, and $`r` comes from the class of $`r T^p`.
+* {forward}`TauCeti.DGAlgAugmentation.truncLE_laurentPolynomial_d_eq_zero`: the truncation
+  $`\tau^{\le k}` has zero differential.
+* An unnamed instance makes every term of the truncation $`\tau^{\le k}` a flat $`R`-module, so that
+  {name (scope := "TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Sequence.Cochain")}`CochainComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat`
+  applies to it.
+* {forward}`TauCeti.DGAlgAugmentation.isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial` and
+  {forward}`TauCeti.DGAlgAugmentation.isZero_truncLE_laurentPolynomial_homology`: its cohomology is
+  that of $`\bigoplus_k R[k]` in degrees $`p \le k`, through the inclusion, and vanishes above $`k`.
 
 ## References
 
@@ -88,9 +95,10 @@ section LaurentPolynomial
 
 variable (R : Type u) [CommRing R]
 
-/-- **The module `⊕_{k ∈ ℤ} R[k]`.** The Laurent polynomials `R[T;T⁻¹]`, graded by the exponent
-(`AddMonoidAlgebra.grade`), with zero differential, form a differential graded right module over
-the trivially graded ring `R`: a copy of `R`, spanned by `T ^ k`, in every degree `k`. -/
+/-- *The module $`\bigoplus_{k \in \mathbb{Z}} R[k]`.* The Laurent polynomials {lean}`R[T;T⁻¹]`,
+graded by the exponent ({name}`AddMonoidAlgebra.grade`), with zero differential, form a differential
+graded right module over the trivially graded ring {lean}`R`: a copy of {lean}`R`, spanned by
+$`T^k`, in every degree $`k`. -/
 theorem isDGRightModule_laurentPolynomial :
     IsDGRightModule (isDGAlgebra_trivialGrading R)
       (AddMonoidAlgebra.grade R : ℤ → Submodule R R[T;T⁻¹]) 0 :=
@@ -115,21 +123,23 @@ local notation "ℒ" => IsDGRightModule.restrictScalarsGrading
 local notation "δ" => IsDGRightModule.restrictScalarsDifferential
   (dM := (0 : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹])) e
 
-/-- **The module `⊕_{k ∈ ℤ} R[k]` acted on through an augmentation.** Restricting the Laurent
-polynomials `R[T;T⁻¹]`, graded by the exponent with zero differential, along an augmentation
-`ε : A → R` makes them a differential graded right module over `A`, on which `a` acts by the scalar
-`ε(a)` (`TauCeti.DGAlgAugmentation.op_smul_laurentPolynomial`). -/
+/-- *The module $`\bigoplus_{k \in \mathbb{Z}} R[k]` acted on through an augmentation.* Restricting
+the Laurent polynomials {lean}`R[T;T⁻¹]`, graded by the exponent with zero differential, along an
+augmentation $`\varepsilon : A \to R` makes them a differential graded right module over {lean}`A`,
+on which $`a` acts by the scalar $`\varepsilon(a)`
+({forward}`TauCeti.DGAlgAugmentation.op_smul_laurentPolynomial`). -/
 theorem isDGRightModule_laurentPolynomial : IsDGRightModule h ℒ δ :=
   (TauCeti.isDGRightModule_laurentPolynomial R).restrictScalars e
 
-/-- An element `a` acts on `⊕_k R[k]` restricted along the augmentation by the scalar `ε(a)`. -/
+/-- An element {lean}`a` acts on $`\bigoplus_k R[k]` restricted along the augmentation by the scalar
+$`\varepsilon(a)`. -/
 @[simp]
 theorem op_smul_laurentPolynomial (a : A) (α : 𝓛) : op a • α = e a • α :=
   DGRightModule.RestrictScalars.ext <| by
     rw [DGRightModule.RestrictScalars.val_op_smul, DGRightModule.RestrictScalars.val_smul]
     exact op_smul_eq_smul _ _
 
-/-- Every term of `⊕_k R[k]` is a copy of `R`. -/
+/-- Every term of $`\bigoplus_k R[k]` is a copy of {lean}`R`. -/
 instance (q : ℤ) : Module.Flat R (ℒ q) :=
   Module.Flat.of_linearEquiv ((IsDGRightModule.restrictScalarsGradingEquiv e q).trans
     (AddMonoidAlgebra.gradeLinearEquiv R q))
@@ -139,20 +149,21 @@ local notation "𝒞" => gradedCochainComplex ℒ δ
   (IsDGRightModule.isHomogeneous (isDGRightModule_laurentPolynomial e))
   fun _ x ↦ IsDGRightModule.sq_zero (isDGRightModule_laurentPolynomial e) x
 
-/-- The differential of `⊕_k R[k]` vanishes. -/
+/-- The differential of $`\bigoplus_k R[k]` vanishes. -/
 theorem laurentPolynomial_d_eq_zero (p q : ℤ) : (𝒞).d p q = 0 :=
   gradedCochainComplex_d_eq_zero_of_eq_zero (IsDGRightModule.restrictScalarsDifferential_zero e) _ _
 
-/-- **The cohomology of `⊕_k R[k]` is `R` in every degree**: the differential vanishes and the term
-of degree `p` is spanned by `T ^ p`. So this cohomology is bounded neither below nor above. -/
+/-- *The cohomology of $`\bigoplus_k R[k]` is {lean}`R` in every degree*: the differential vanishes
+and the term of degree {lean}`p` is spanned by $`T^p`. So this cohomology is bounded neither below
+nor above. -/
 def laurentPolynomialHomologyIso (p : ℤ) : (𝒞).homology p ≅ ModuleCat.of R R :=
   ((𝒞).XIsoHomologyOfDEqZero p (e.laurentPolynomial_d_eq_zero _ _)
       (e.laurentPolynomial_d_eq_zero _ _)).symm ≪≫
     ((gradedCochainComplexXEquiv p).trans ((IsDGRightModule.restrictScalarsGradingEquiv e p).trans
       (AddMonoidAlgebra.gradeLinearEquiv R p))).toModuleIso
 
-/-- `laurentPolynomialHomologyIso` sends the class of a cycle of degree `p` to its coefficient of
-`T ^ p`. -/
+/-- {name}`laurentPolynomialHomologyIso` sends the class of a cycle of degree {lean}`p` to its
+coefficient of $`T^p`. -/
 @[simp]
 theorem laurentPolynomialHomologyIso_hom_homologyπ_apply (p : ℤ) (z : (𝒞).cycles p) :
     (e.laurentPolynomialHomologyIso p).hom ((𝒞).homologyπ p z) =
@@ -160,8 +171,8 @@ theorem laurentPolynomialHomologyIso_hom_homologyπ_apply (p : ℤ) (z : (𝒞).
         ((gradedCochainComplexXEquiv p ((𝒞).iCycles p z) : 𝓛).val : R[T;T⁻¹]) p := by
   simp [laurentPolynomialHomologyIso, XIsoHomologyOfDEqZero_inv, ← ConcreteCategory.comp_apply]
 
-/-- The inverse of `laurentPolynomialHomologyIso` sends `r` to the class of the term `r T ^ p` of
-degree `p`. -/
+/-- The inverse of {name}`laurentPolynomialHomologyIso` sends {lean}`r` to the class of the term
+$`r T^p` of degree {lean}`p`. -/
 theorem laurentPolynomialHomologyIso_inv_apply (p : ℤ) (r : R) :
     (e.laurentPolynomialHomologyIso p).inv r =
       ((𝒞).XIsoHomologyOfDEqZero p (e.laurentPolynomial_d_eq_zero _ _)
@@ -182,14 +193,14 @@ variable (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥)
 /-- `⊕_k R[k]`, restricted along the augmentation, as a bundled DG right module. -/
 local notation "𝓛'" => DGRightModuleCat.of (isDGRightModule_laurentPolynomial e)
 
-/-- The differential of the truncation `τ^{≤ k}` of `⊕_k R[k]` vanishes. -/
+/-- The differential of the truncation $`\tau^{\le k}` of $`\bigoplus_k R[k]` vanishes. -/
 theorem truncLE_laurentPolynomial_d_eq_zero (k p q : ℤ) :
     ((𝓛').truncLE h𝒜 k).toCochainComplex.d p q = 0 :=
   gradedCochainComplex_d_eq_zero_of_eq_zero
     ((𝓛').truncLE_differential_eq_zero (IsDGRightModule.restrictScalarsDifferential_zero e) k) _ _
 
-/-- Every term of the truncation `τ^{≤ k}` of `⊕_k R[k]` is flat: a copy of `R` in degrees `p ≤ k`
-and `0` above. -/
+/-- Every term of the truncation $`\tau^{\le k}` of $`\bigoplus_k R[k]` is flat: a copy of {lean}`R`
+in degrees $`p \le k` and $`0` above. -/
 instance (k p : ℤ) : Module.Flat R (((𝓛').truncLE h𝒜 k).toCochainComplex.X p) := by
   rcases le_or_gt p k with hp | hp
   · have : Module.Flat R ((𝓛').toCochainComplex.X p) :=
@@ -200,8 +211,8 @@ instance (k p : ℤ) : Module.Flat R (((𝓛').truncLE h𝒜 k).toCochainComplex
   · have := (𝓛').subsingleton_truncLE_toCochainComplex_X (h𝒜 := h𝒜) hp
     infer_instance
 
-/-- **In degrees `p ≤ k` the truncation `τ^{≤ k}` of `⊕_k R[k]` has the cohomology of `⊕_k R[k]`**:
-its inclusion induces an isomorphism on cohomology in degree `p`. -/
+/-- *In degrees $`p \le k` the truncation $`\tau^{\le k}` of $`\bigoplus_k R[k]` has the cohomology
+of $`\bigoplus_k R[k]`*: its inclusion induces an isomorphism on cohomology in degree {lean}`p`. -/
 theorem isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial {k p : ℤ} (hp : p ≤ k) :
     IsIso (homologyMap (toCochainMap ((𝓛').ιTruncLE h𝒜 k)) p) := by
   have : IsIso ((toCochainMap ((𝓛').ιTruncLE h𝒜 k)).f p) :=
@@ -215,7 +226,9 @@ theorem isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial {k p : ℤ} (
     (e.laurentPolynomial_d_eq_zero _ _) (e.laurentPolynomial_d_eq_zero _ _)).symm]
   infer_instance
 
-/-- **The cohomology of the truncation `τ^{≤ k}` of `⊕_k R[k]` vanishes in degrees `p > k`.** -/
+/-- *The cohomology of the truncation $`\tau^{\le k}` of $`\bigoplus_k R[k]` vanishes in degrees
+$`p > k`.*
+-/
 theorem isZero_truncLE_laurentPolynomial_homology {k p : ℤ} (hp : k < p) :
     Limits.IsZero (((𝓛').truncLE h𝒜 k).toCochainComplex.homology p) := by
   have := (𝓛').subsingleton_truncLE_toCochainComplex_X (h𝒜 := h𝒜) hp
@@ -223,15 +236,16 @@ theorem isZero_truncLE_laurentPolynomial_homology {k p : ℤ} (hp : k < p) :
     (e.truncLE_laurentPolynomial_d_eq_zero h𝒜 k _ _)
     (e.truncLE_laurentPolynomial_d_eq_zero h𝒜 k _ _)).symm
 
-/-- **The cohomology of the truncation `τ^{≤ k}` of `⊕_k R[k]` is `R` in every degree `p ≤ k`**,
-through its inclusion into `⊕_k R[k]` and `laurentPolynomialHomologyIso`. -/
+/-- *The cohomology of the truncation $`\tau^{\le k}` of $`\bigoplus_k R[k]` is {lean}`R` in every
+degree $`p \le k`*, through its inclusion into $`\bigoplus_k R[k]` and
+{name}`laurentPolynomialHomologyIso`. -/
 def truncLELaurentPolynomialHomologyIso {k p : ℤ} (hp : p ≤ k) :
     ((𝓛').truncLE h𝒜 k).toCochainComplex.homology p ≅ ModuleCat.of R R :=
   haveI := e.isIso_homologyMap_toCochainMap_ιTruncLE_laurentPolynomial h𝒜 hp
   asIso (homologyMap (toCochainMap ((𝓛').ιTruncLE h𝒜 k)) p) ≪≫ e.laurentPolynomialHomologyIso p
 
-/-- `truncLELaurentPolynomialHomologyIso` is the map induced by the inclusion of the truncation,
-followed by `laurentPolynomialHomologyIso`. -/
+/-- {name}`truncLELaurentPolynomialHomologyIso` is the map induced by the inclusion of the
+truncation, followed by {name}`laurentPolynomialHomologyIso`. -/
 theorem truncLELaurentPolynomialHomologyIso_hom {k p : ℤ} (hp : p ≤ k) :
     (e.truncLELaurentPolynomialHomologyIso h𝒜 hp).hom =
       homologyMap (toCochainMap ((𝓛').ιTruncLE h𝒜 k)) p ≫

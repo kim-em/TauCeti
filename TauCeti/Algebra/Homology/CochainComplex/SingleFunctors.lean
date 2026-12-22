@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive functors and the single functors of cochain complexes
 
-For an additive functor `F : C ⥤ D`, Mathlib's `HomologicalComplex.singleMapHomologicalComplex`
-identifies the termwise image of the complex `X[a]` concentrated in degree `a` with `(F X)[a]`.
-This file shows that this comparison is compatible with the identifications
-`(CochainComplex.singleFunctors C).shiftIso n a a' : X[a'][n] ≅ X[a]` for `n + a = a'`, and with
-the commutation of `F` with the shift.
+For an additive functor $`F : C \to D`, Mathlib's
+{name}`HomologicalComplex.singleMapHomologicalComplex` identifies the termwise image of the complex
+$`X[a]` concentrated in degree $`a` with $`F(X)[a]`. This file shows that this comparison is
+compatible with the identifications
+{name (full := CategoryTheory.SingleFunctors.shiftIso)}`shiftIso` of
+{name}`CochainComplex.singleFunctors` $`C` at $`n`, $`a`, $`a'`, which is $`X[a'][n] \cong X[a]` for
+$`n + a = a'`, and with the commutation of $`F` with the shift.
 
 ## Main results
 
-* `CochainComplex.singleMapHomologicalComplex_inv_app_comp_shiftIso`: the comparison of single
-  complexes commutes with the shift identifications.
+* {forward}`CochainComplex.singleMapHomologicalComplex_inv_app_comp_shiftIso`: the comparison of
+  single complexes commutes with the shift identifications.
 -/
 
 public section
@@ -31,9 +36,10 @@ namespace CochainComplex
 variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
   [HasZeroObject C] [HasZeroObject D] (F : C ⥤ D) [F.Additive]
 
-/-- **The comparison of single complexes commutes with shifts**: for `n + a = a'`, comparing
-`F (X[a'])` with `(F X)[a']` and shifting by `n` agrees with identifying `X[a'][n] ≅ X[a]`,
-comparing `F (X[a])` with `(F X)[a]`, and commuting `F` with the shift. -/
+/-- *The comparison of single complexes commutes with shifts*: for $`n + a = a'`, comparing
+$`F(X[a'])` with $`F(X)[a']` and shifting by {lean}`n` agrees with identifying
+$`X[a'][n] \cong X[a]`, comparing $`F(X[a])` with $`F(X)[a]`, and commuting {lean}`F` with the
+shift. -/
 @[reassoc]
 theorem singleMapHomologicalComplex_inv_app_comp_shiftIso (n a a' : ℤ) (h : n + a = a')
     (X : C) :

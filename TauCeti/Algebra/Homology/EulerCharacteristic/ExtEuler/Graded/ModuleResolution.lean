@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.HomLaurentSupport
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded module resolutions supply q-Euler admissibility
@@ -26,21 +29,21 @@ required.
 
 ## Main results
 
-* `TauCeti.isGradedEulerAdmissible_of_admitsFiniteProjectiveResolution`: admissibility for one
-  resolved source and one finite target.
-* `TauCeti.isGradedEulerAdmissibleOn_admitsFiniteProjectiveResolution_gradedFiniteModules`:
+* {forward}`TauCeti.isGradedEulerAdmissible_of_admitsFiniteProjectiveResolution`: admissibility for
+  one resolved source and one finite target.
+* {forward}`TauCeti.isGradedEulerAdmissibleOn_admitsFiniteProjectiveResolution_gradedFiniteModules`:
   admissibility on the finite-resolution subcategory against all finite graded modules.
-* `TauCeti.isGradedEulerAdmissibleOn_gradedFiniteModules`: admissibility on all finite graded
-  modules under the finite graded-projective resolution hypothesis.
+* {forward}`TauCeti.isGradedEulerAdmissibleOn_gradedFiniteModules`: admissibility on all finite
+  graded modules under the finite graded-projective resolution hypothesis.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.4--2.7.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.4--2.7.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 
 The graded Hom support input is
-`TauCeti.GradedModuleCat.hasFiniteLaurentSupport_hom_shiftObj`; the resolution criterion is
-`TauCeti.ExactStructure.FiniteResolution.isGradedEulerAdmissible`.
+{name}`TauCeti.GradedModuleCat.hasFiniteLaurentSupport_hom_shiftObj`; the resolution criterion is
+{name}`TauCeti.ExactStructure.FiniteResolution.isGradedEulerAdmissible`.
 -/
 
 public section

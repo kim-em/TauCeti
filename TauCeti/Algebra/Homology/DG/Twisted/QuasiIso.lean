@@ -8,49 +8,59 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.ActionSequence
 import Mathlib.Data.Fintype.Lattice
 import TauCeti.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps with homotopy-invertible diagonal are quasi-isomorphisms
 
-Let `ν` be a continuation cocycle between two twisting cocycles `m₁` and `m₂` on the same
-generators `(P, ind)`, over a differential graded algebra `(𝒜, d)`. Suppose that `ν` vanishes
-between distinct generators `x ≠ y` with `ind x ≤ ind y`, and that each diagonal entry `ν x x`,
-a cycle of degree `0`, is invertible up to homotopy: there is a cycle `μ` of degree `0` with
-`ν x x * μ - 1` and `μ * ν x x - 1` boundaries of elements of degree `-1`. Then for every
-differential graded right module `ℳ` the continuation map `ℳ ⊗ ⟨P⟩ → ℳ ⊗ ⟨P⟩` of `ν` is a
-quasi-isomorphism (`TauCeti.ContinuationCocycle.quasiIso_continuationHom`), so the two twisted
-complexes have the same cohomology.
+Let $`\nu` be a continuation cocycle between two twisting cocycles $`m_1` and $`m_2` on the same
+generators $`(P, \operatorname{ind})`, over a differential graded algebra $`(\mathcal{A}, d)`.
+Suppose that $`\nu` vanishes between distinct generators $`x \ne y` with
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`, and that each diagonal entry $`\nu x x`, a cycle
+of degree $`0`, is invertible up to homotopy: there is a cycle $`\mu` of degree $`0` with
+$`\nu(x, x) \cdot \mu - 1` and $`\mu \cdot \nu(x, x) - 1` boundaries of elements of degree $`-1`.
+Then for every differential graded right module $`\mathcal{M}` the continuation map
+$`\mathcal{M} \otimes \langle P\rangle \to \mathcal{M} \otimes \langle P\rangle` of $`\nu` is a
+quasi-isomorphism ({forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom`), so the two
+twisted complexes have the same cohomology.
 
 This is the situation of a gauge transformation between Barraud–Cornea cocycles over the chains
-`C_*(ΩX)` on a based loop space whose diagonal entries are point chains of loops. Such a loop is
-invertible in `H₀(ΩX)` but, when it has positive length, not in the chain algebra of Moore loops,
-whose unit is the constant loop of length zero. So the continuation cocycle need not be invertible
-as a matrix (compare `TauCeti.ContinuationCocycle.isUnit_of_eq_one_of_le`), but its continuation
-map is a quasi-isomorphism. Over an algebra concentrated in cohomological degrees `≤ 0`, such as
-`C_*(ΩX)`, the entries with `ind x < ind y` vanish for degree reasons, and it suffices that `ν`
-vanishes between distinct generators of equal index
-(`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_nonpos`).
+$`C_*(\Omega X)` on a based loop space whose diagonal entries are point chains of loops. Such a loop
+is invertible in $`H_0(\Omega X)` but, when it has positive length, not in the chain algebra of
+Moore loops, whose unit is the constant loop of length zero. So the continuation cocycle need not be
+invertible as a matrix (compare
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.Invertible")}`TauCeti.ContinuationCocycle.isUnit_of_eq_one_of_le`),
+but its continuation map is a quasi-isomorphism. Over an algebra concentrated in cohomological
+degrees $`\le 0`, such as $`C_*(\Omega X)`, the entries with
+$`\operatorname{ind}(x) < \operatorname{ind}(y)` vanish for degree reasons, and it suffices that
+$`\nu` vanishes between distinct generators of equal index
+({forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_nonpos`).
 
-The proof is an induction on the number of generators. A generator `x` of maximal index spans a
+The proof is an induction on the number of generators. A generator $`x` of maximal index spans a
 quotient complex of the twisted complex, with the twisted complex of the other generators as
-subcomplex (`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`), and `ν` maps this short
-exact sequence to the one of `m₂` (`TauCeti.ContinuationCocycle.restrictShortComplexMap`). On the
-subcomplex the continuation map is a quasi-isomorphism by induction. On the quotient, which has the
-single generator `x`, the twisting cocycles vanish and the continuation map is right
-multiplication by `ν x x`; a homotopy inverse `μ` and the two homotopies make the two quotients
-homologous (`TauCeti.Homologous`), so the map is a homotopy equivalence. The two out of three
-property for the middle map of a morphism of short exact sequences
-(`HomologicalComplex.HomologySequence.quasiIso_τ₂`) concludes.
+subcomplex ({name}`TauCeti.TwistingCocycle.restrictShortComplex_shortExact`), and $`\nu` maps this
+short exact sequence to the one of $`m_2`
+({name}`TauCeti.ContinuationCocycle.restrictShortComplexMap`). On the subcomplex the continuation
+map is a quasi-isomorphism by induction. On the quotient, which has the single generator $`x`, the
+twisting cocycles vanish and the continuation map is right multiplication by $`\nu x x`; a homotopy
+inverse $`\mu` and the two homotopies make the two quotients homologous
+({name}`TauCeti.Homologous`), so the map is a homotopy equivalence. The two out of three property
+for the middle map of a morphism of short exact sequences
+({name}`HomologicalComplex.HomologySequence.quasiIso_τ₂`) concludes.
 
 ## Main results
 
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom`: a continuation cocycle on one set of
-  generators, vanishing between distinct generators `x, y` with `ind x ≤ ind y` and with diagonal
-  entries invertible up to homotopy, induces quasi-isomorphisms of twisted complexes.
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_nonpos`: over a nonpositively graded
-  algebra, it suffices that the cocycle vanishes between distinct generators of equal index.
-* `TauCeti.ContinuationCocycle.quasiIso_continuationHom_iff_of_eq`: being a quasi-isomorphism
-  transfers between continuation maps of cocycles with equal entries and equal twisting cocycles.
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom`: a continuation cocycle on one set
+  of generators, vanishing between distinct generators $`x, y` with
+  $`\operatorname{ind}(x) \le \operatorname{ind}(y)` and with diagonal entries invertible up to
+  homotopy, induces quasi-isomorphisms of twisted complexes.
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_of_nonpos`: over a nonpositively
+  graded algebra, it suffices that the cocycle vanishes between distinct generators of equal index.
+* {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom_iff_of_eq`: being a
+  quasi-isomorphism transfers between continuation maps of cocycles with equal entries and equal
+  twisting cocycles.
 
 ## References
 
@@ -84,8 +94,8 @@ section Subsingleton
 variable {P : Type uP} [Fintype P] [DecidableEq P] [Subsingleton P] {ind : P → ℤ}
   {m₁ m₂ : TwistingCocycle 𝒜 d P ind}
 
-/-- On at most one generator, the continuation cocycle `m₂ → m₁` whose entry at `x` is a cycle
-`μ x` of degree `0`. -/
+/-- On at most one generator, the continuation cocycle $`m_2 \to m_1` whose entry at $`x` is a cycle
+$`\mu x` of degree $`0`. -/
 private def ofSubsingleton (μ : P → A) (hμ : ∀ x, μ x ∈ 𝒜 0) (hdμ : ∀ x, d (μ x) = 0) :
     ContinuationCocycle m₂ m₁ where
   ν x _ := μ x
@@ -96,8 +106,9 @@ private def ofSubsingleton (μ : P → A) (hμ : ∀ x, μ x ∈ 𝒜 0) (hdμ :
     simp [hdμ, TwistingCocycle.m_eq_zero_of_subsingleton]
 
 /-- On at most one generator, a continuation cocycle whose entries are invertible up to homotopy
-makes its two ends homologous: the inverse is `ofSubsingleton μ`, and the homotopies between the
-two composites and the identities are the given elements `k` and `k'`. -/
+makes its two ends homologous: the inverse is {name}`ofSubsingleton` applied to {lean}`μ`, and the
+homotopies between the two composites and the identities are the given elements {lean}`k` and
+{lean}`k'`. -/
 private def homologousOfSubsingleton (ν : ContinuationCocycle m₁ m₂) (μ : P → A)
     (hμ : ∀ x, μ x ∈ 𝒜 0) (hdμ : ∀ x, d (μ x) = 0) (k k' : P → A) (hk : ∀ x, k x ∈ 𝒜 (-1))
     (hk' : ∀ x, k' x ∈ 𝒜 (-1)) (hdk : ∀ x, d (k x) = ν.ν x x * μ x - 1)
@@ -139,10 +150,10 @@ end Subsingleton
 
 /-! ### The induction on the number of generators -/
 
-/-- The induction behind `TauCeti.ContinuationCocycle.quasiIso_continuationHom`, on the number `n`
-of generators: a generator of maximal index spans a quotient complex, on which the continuation map
-is a homotopy equivalence, and the other generators span a subcomplex, on which it is a
-quasi-isomorphism by induction. -/
+/-- The induction behind {forward}`TauCeti.ContinuationCocycle.quasiIso_continuationHom`, on the
+number {lean}`n` of generators: a generator of maximal index spans a quotient complex, on which the
+continuation map is a homotopy equivalence, and the other generators span a subcomplex, on which it
+is a quasi-isomorphism by induction. -/
 private theorem quasiIso_continuationHom_of_card_eq (hM : IsDGRightModule h ℳ dM) (n : ℕ) :
     ∀ {P : Type uP} [Fintype P] {ind : P → ℤ}
       {m₁ m₂ : TwistingCocycle 𝒜 d P ind} (ν : ContinuationCocycle m₁ m₂), Fintype.card P = n →
@@ -195,12 +206,13 @@ private theorem quasiIso_continuationHom_of_card_eq (hM : IsDGRightModule h ℳ 
 
 variable {P : Type uP} [Fintype P] {ind : P → ℤ} {m₁ m₂ : TwistingCocycle 𝒜 d P ind}
 
-/-- **A continuation cocycle with homotopy-invertible diagonal induces quasi-isomorphisms.** Let
-`ν` be a continuation cocycle between twisting cocycles on the same generators `(P, ind)` which
-vanishes between distinct generators `x ≠ y` with `ind x ≤ ind y`, and whose diagonal entries are
-invertible up to homotopy: for each `x` there is a cycle `μ` of degree `0` such that
-`ν x x * μ - 1` and `μ * ν x x - 1` are boundaries of elements of degree `-1`. Then for every
-differential graded right module the continuation map of `ν` is a quasi-isomorphism of twisted
+/-- *A continuation cocycle with homotopy-invertible diagonal induces quasi-isomorphisms.* Let
+{name}`ν` be a continuation cocycle between twisting cocycles on the same generators
+{lean}`(P, ind)` which vanishes between distinct generators $`x \ne y` with
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)`, and whose diagonal entries are invertible up to
+homotopy: for each $`x` there is a cycle $`\mu` of degree $`0` such that $`\nu(x, x) \cdot \mu - 1`
+and $`\mu \cdot \nu(x, x) - 1` are boundaries of elements of degree $`-1`. Then for every
+differential graded right module the continuation map of {name}`ν` is a quasi-isomorphism of twisted
 complexes. -/
 theorem quasiIso_continuationHom (ν : ContinuationCocycle m₁ m₂)
     (hν : ∀ x y, ind x ≤ ind y → x ≠ y → ν.ν x y = 0)
@@ -209,10 +221,11 @@ theorem quasiIso_continuationHom (ν : ContinuationCocycle m₁ m₂)
     (hM : IsDGRightModule h ℳ dM) : QuasiIso (ν.continuationHom hM) :=
   quasiIso_continuationHom_of_card_eq hM _ ν rfl hν hunit
 
-/-- **A continuation cocycle over a nonpositively graded algebra induces quasi-isomorphisms when it
-vanishes between distinct generators of equal index and its diagonal is invertible up to
-homotopy.** Over an algebra concentrated in cohomological degrees `≤ 0`, such as the chains on a
-based loop space, the entries `ν x y` with `ind x < ind y` vanish for degree reasons. -/
+/-- *A continuation cocycle over a nonpositively graded algebra induces quasi-isomorphisms when it
+vanishes between distinct generators of equal index and its diagonal is invertible up to homotopy.*
+Over an algebra concentrated in cohomological degrees $`\le 0`, such as the chains on a based loop
+space, the entries $`\nu x y` with $`\operatorname{ind}(x) < \operatorname{ind}(y)` vanish for
+degree reasons. -/
 theorem quasiIso_continuationHom_of_nonpos (ν : ContinuationCocycle m₁ m₂)
     (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) (hν : ∀ x y, ind x = ind y → x ≠ y → ν.ν x y = 0)
     (hunit : ∀ x, ∃ μ ∈ 𝒜 0, d μ = 0 ∧ (∃ k ∈ 𝒜 (-1), d k = ν.ν x x * μ - 1) ∧

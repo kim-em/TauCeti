@@ -11,83 +11,90 @@ public import TauCeti.CategoryTheory.DG.NaturalTransformation
 public import TauCeti.CategoryTheory.DG.Representable
 public import TauCeti.CategoryTheory.DG.SingleObj
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right DG modules over a DG algebra as DG modules over its one-object DG category
 
-There are two notions of right DG module over a differential graded algebra `(A, d)`.  On the
-algebra side, `TauCeti.DGRightModuleCat h` consists of internally graded right `A`-modules with a
-differential satisfying the right Leibniz rule.  On the category side, a right DG module over a DG
-category `C` is a DG functor `Cᵒᵖ ⥤ C(R)` to cochain complexes, as for the representable modules
-`TauCeti.dgRepresentable`, and `A` is the one-object DG category `TauCeti.DGSingleObj h`.  This
-file shows that the two conventions agree.
+There are two notions of right DG module over a differential graded algebra $`(A, d)`. On the
+algebra side, {name}`TauCeti.DGRightModuleCat` for $`h` consists of internally graded right
+$`A`-modules with a differential satisfying the right Leibniz rule. On the category side, a right DG
+module over a DG category $`C` is a DG functor $`C^{\mathrm{op}} \to C(R)` to cochain complexes, as
+for the representable modules {name}`TauCeti.dgRepresentable`, and $`A` is the one-object DG
+category {name}`TauCeti.DGSingleObj` for $`h`. This file shows that the two conventions agree.
 
-A right DG module `M` gives the DG functor `M.toDGFunctor`: it sends the unique object to the
-underlying complex of `M`, and a morphism `a` of degree `n` acts on elements of degree `p` by the
-**signed right action**
+A right DG module $`M` gives the DG functor {forward}`TauCeti.DGRightModuleCat.toDGFunctor` of $`M`:
+it sends the unique object to the underlying complex of $`M`, and a morphism $`a` of degree $`n`
+acts on elements of degree $`p` by the *signed right action*
 
-`x ↦ (-1) ^ (n * p) • x * a`.
+$`x \mapsto (-1)^{n \cdot p} \cdot x \cdot a`.
 
-The sign is forced.  Composition in the one-object DG category is multiplication in the reversed
-order with the Koszul sign (`TauCeti.DGSingleObj.dgHomEquiv_dgComp`), and composition in the
-opposite DG category and of cochains each carry a further Koszul sign.  With the sign
-`(-1) ^ (n * p)`, the right Leibniz rule says exactly that the action of `d a` is the differential
-`δ` of the action of `a` (`TauCeti.DGRightModuleCat.actionCochain_eq_δ`), and associativity of the
-action says that it preserves composition (`TauCeti.DGRightModuleCat.actionCochain_eq_comp`).  On
-the free rank-one module the signed right action is precomposition, so its DG module is the
-representable module of the unique object
-(`TauCeti.DGRightModuleCat.toDGFunctor_of_isDGRightModule_dgMap_v_apply`).
+The sign is forced. Composition in the one-object DG category is multiplication in the reversed
+order with the Koszul sign ({name}`TauCeti.DGSingleObj.dgHomEquiv_dgComp`), and composition in the
+opposite DG category and of cochains each carry a further Koszul sign. With the sign
+$`(-1)^{n \cdot p}`, the right Leibniz rule says exactly that the action of $`d(a)` is the
+differential $`\delta` of the action of $`a`
+({forward}`TauCeti.DGRightModuleCat.actionCochain_eq_δ`), and associativity of the action says that
+it preserves composition ({forward}`TauCeti.DGRightModuleCat.actionCochain_eq_comp`). On the free
+rank-one module the signed right action is precomposition, so its DG module is the representable
+module of the unique object
+({forward}`TauCeti.DGRightModuleCat.toDGFunctor_of_isDGRightModule_dgMap_v_apply`).
 
 A morphism of right DG modules induces a chain map of underlying complexes
-(`TauCeti.DGRightModuleCat.toCochainMap`) commuting with the signed actions, hence a DG natural
-transformation.  This gives the functor
-`TauCeti.DGRightModuleCat.singleObjFunctor` from right DG modules to DG functors, and it is fully
-faithful: a DG natural transformation between the DG modules of `M` and `N` is a closed degree-zero
-family of maps on the homogeneous pieces commuting with the action of every homogeneous element,
-and these are exactly the morphisms of right DG modules `M ⟶ N`.
+({name}`TauCeti.DGRightModuleCat.toCochainMap`) commuting with the signed actions, hence a DG
+natural transformation. This gives the functor {forward}`TauCeti.DGRightModuleCat.singleObjFunctor`
+from right DG modules to DG functors, and it is fully faithful: a DG natural transformation between
+the DG modules of $`M` and $`N` is a closed degree-zero family of maps on the homogeneous pieces
+commuting with the action of every homogeneous element, and these are exactly the morphisms of right
+DG modules $`M \longrightarrow N`.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.actionCochain`: the signed right action of a homogeneous element, as a
-  cochain on the underlying complex.
-* `TauCeti.DGRightModuleCat.toDGFunctor`: the DG module over the one-object DG category of a right
-  DG module.
-* `TauCeti.DGRightModuleCat.toDGFunctorMap`: the DG natural transformation of a morphism of right
-  DG modules.
-* `TauCeti.DGRightModuleCat.singleObjFunctor`: right DG modules as DG modules over the one-object
-  DG category, as a functor.
+* {forward}`TauCeti.DGRightModuleCat.actionCochain`: the signed right action of a homogeneous
+  element, as a cochain on the underlying complex.
+* {forward}`TauCeti.DGRightModuleCat.toDGFunctor`: the DG module over the one-object DG category of
+  a right DG module.
+* {forward}`TauCeti.DGRightModuleCat.toDGFunctorMap`: the DG natural transformation of a morphism of
+  right DG modules.
+* {forward}`TauCeti.DGRightModuleCat.singleObjFunctor`: right DG modules as DG modules over the
+  one-object DG category, as a functor.
 
 ## Main results
 
-* `TauCeti.DGRightModuleCat.actionCochain_eq_δ`,
-  `TauCeti.DGRightModuleCat.actionCochain_eq_ofHom_id` and
-  `TauCeti.DGRightModuleCat.actionCochain_eq_comp`: the signed action commutes with the
+* {forward}`TauCeti.DGRightModuleCat.actionCochain_eq_δ`,
+  {forward}`TauCeti.DGRightModuleCat.actionCochain_eq_ofHom_id` and
+  {forward}`TauCeti.DGRightModuleCat.actionCochain_eq_comp`: the signed action commutes with the
   differentials and preserves identities and composition.
-* `TauCeti.DGRightModuleCat.toDGFunctor_dgMap_v_apply`: a morphism acts on the DG module by the
-  signed right action.
-* `TauCeti.DGRightModuleCat.toDGFunctor_of_isDGRightModule_dgMap_v_apply`: the DG module of the
-  free rank-one module is the representable module.
-* `TauCeti.DGRightModuleCat.dgApp_toDGFunctorMap` and
-  `TauCeti.DGRightModuleCat.dgApp_toDGFunctorMap_v_apply`: the component of the DG natural
+* {forward}`TauCeti.DGRightModuleCat.toDGFunctor_dgMap_v_apply`: a morphism acts on the DG module by
+  the signed right action.
+* {forward}`TauCeti.DGRightModuleCat.toDGFunctor_of_isDGRightModule_dgMap_v_apply`: the DG module of
+  the free rank-one module is the representable module.
+* {forward}`TauCeti.DGRightModuleCat.dgApp_toDGFunctorMap` and
+  {forward}`TauCeti.DGRightModuleCat.dgApp_toDGFunctorMap_v_apply`: the component of the DG natural
   transformation of a morphism is its chain map of underlying complexes, which is the morphism
   on homogeneous pieces.
-* `TauCeti.DGRightModuleCat.singleObjFunctor` is `Functor.Full` and `Functor.Faithful`.
+* {forward}`TauCeti.DGRightModuleCat.singleObjFunctor` is
+  {name (full := CategoryTheory.Functor.Full)}`Functor.Full` and
+  {name (full := CategoryTheory.Functor.Faithful)}`Functor.Faithful`.
 
 ## Implementation notes
 
-The target is the DG category of cochain complexes of `R`-modules in the universe of `R`, and the
-one-object DG category needs `A` in that universe, so ground ring, algebra and modules share one
-universe, as for the DG category structure on `TauCeti.DGRightModuleCat`.
+The target is the DG category of cochain complexes of $`R`-modules in the universe of $`R`, and the
+one-object DG category needs $`A` in that universe, so ground ring, algebra and modules share one
+universe, as for the DG category structure on {name}`TauCeti.DGRightModuleCat`.
 
-`toDGFunctor` is an abbreviation with a literal object map, so that the objects of the DG module
-are the underlying complex `TauCeti.DGRightModuleCat.toCochainComplex M` up to reducible
-unfolding; the lemmas about that complex, stated through `TauCeti.gradedCochainComplexXEquiv`,
-then apply to the DG module directly.
+{forward (full := TauCeti.DGRightModuleCat.toDGFunctor)}`toDGFunctor` is an abbreviation with a
+literal object map, so that the objects of the DG module are the underlying complex
+{name}`TauCeti.DGRightModuleCat.toCochainComplex` of $`M` up to reducible unfolding; the lemmas
+about that complex, stated through {name}`TauCeti.gradedCochainComplexXEquiv`, then apply to the DG
+module directly.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -105,8 +112,8 @@ namespace DGRightModuleCat
 
 variable (M : DGRightModuleCat.{u, u, u} h)
 
-/-- The signed right action `x ↦ (-1) ^ (n * p) • x * a` of a homogeneous element `a` of degree
-`n` on the elements of degree `p`, bilinear in `a` and `x`. -/
+/-- The signed right action $`x \mapsto (-1)^{n \cdot p} \cdot x \cdot a` of a homogeneous element
+$`a` of degree {lean}`n` on the elements of degree {lean}`p`, bilinear in $`a` and $`x`. -/
 private noncomputable def actionV (n p q : ℤ) (hpq : p + n = q) :
     𝒜 n →ₗ[R] M.grading p →ₗ[R] M.grading q :=
   LinearMap.mk₂ R
@@ -124,9 +131,9 @@ private noncomputable def actionV (n p q : ℤ) (hpq : p + n = q) :
       simp only [SetLike.val_smul]
       rw [smul_comm (op (a : A)) r, smul_comm _ r])
 
-/-- The **signed right action** of a homogeneous element `a` of degree `n` as a degree-`n`
-cochain on the underlying complex of `M`: on elements of degree `p` it is
-`x ↦ (-1) ^ (n * p) • x * a`. -/
+/-- The *signed right action* of a homogeneous element $`a` of degree {lean}`n` as a
+degree-{lean}`n` cochain on the underlying complex of {lean}`M`: on elements of degree $`p` it is
+$`x \mapsto (-1)^{n \cdot p} \cdot x \cdot a`. -/
 noncomputable def actionCochain (n : ℤ) :
     𝒜 n →ₗ[R] Cochain M.toCochainComplex M.toCochainComplex n where
   toFun a := Cochain.mk fun p q hpq ↦ ModuleCat.ofHom <|
@@ -141,7 +148,7 @@ noncomputable def actionCochain (n : ℤ) :
     ext x
     simp
 
-/-- The signed right action on an element of degree `p`. -/
+/-- The signed right action on an element of degree {lean}`p`. -/
 @[simp]
 theorem actionCochain_v_apply (n : ℤ) (a : 𝒜 n) (p q : ℤ) (hpq : p + n = q)
     (x : M.toCochainComplex.X p) :
@@ -149,9 +156,9 @@ theorem actionCochain_v_apply (n : ℤ) (a : 𝒜 n) (p q : ℤ) (hpq : p + n = 
       (n * p).negOnePow • (op (a : A) • (gradedCochainComplexXEquiv p x : M)) := by
   simp [actionCochain, actionV]
 
-/-- **The signed action commutes with the differentials**: the action of `d a` is the
-differential of the action of `a`.  This is the right Leibniz rule; the sign `(-1) ^ (n * p)` is
-what turns it into the Leibniz rule `δ` of cochains. -/
+/-- *The signed action commutes with the differentials*: the action of {lean}`d a` is the
+differential of the action of {lean}`a`. This is the right Leibniz rule; the sign
+$`(-1)^{n \cdot p}` is what turns it into the Leibniz rule {name}`δ` of cochains. -/
 theorem actionCochain_eq_δ {n : ℤ} (a : 𝒜 n) (a' : 𝒜 (n + 1)) (ha : (a' : A) = d a) :
     M.actionCochain (n + 1) a' = δ n (n + 1) (M.actionCochain n a) := by
   refine Cochain.ext _ _ fun p q hpq ↦ ?_
@@ -187,8 +194,8 @@ theorem actionCochain_eq_ofHom_id (e : 𝒜 0) (he : (e : A) = 1) :
   apply Subtype.ext
   simp [actionCochain_v_apply, he]
 
-/-- **The signed action of a product is the composite of the actions**, first the action of `a`
-and then that of `b`, up to the Koszul sign `(-1) ^ (p * q)` of the two degrees. -/
+/-- *The signed action of a product is the composite of the actions*, first the action of {lean}`a`
+and then that of {lean}`b`, up to the Koszul sign $`(-1)^{p \cdot q}` of the two degrees. -/
 theorem actionCochain_eq_comp {p q n : ℤ} (a : 𝒜 p) (b : 𝒜 q) (c : 𝒜 n) (hc : (c : A) = a * b)
     (hpq : p + q = n) :
     M.actionCochain n c =
@@ -210,10 +217,10 @@ theorem actionCochain_eq_comp {p q n : ℤ} (a : 𝒜 p) (b : 𝒜 q) (c : 𝒜 
   rw [op_mul, mul_smul, smul_comm (op (b : A)) ((p * r).negOnePow : ℤ), hsign]
   simp only [smul_smul]
 
-/-- The **DG module over the one-object DG category** of a right DG module `M`: the DG functor
-from the opposite of `TauCeti.DGSingleObj h` to cochain complexes sending the unique object to the
-underlying complex of `M`, on which a morphism `a` of degree `n` acts by the signed right action
-`x ↦ (-1) ^ (n * p) • x * a` on elements of degree `p`. -/
+/-- The *DG module over the one-object DG category* of a right DG module {lean}`M`: the DG functor
+from the opposite of {lean}`TauCeti.DGSingleObj h` to cochain complexes sending the unique object to
+the underlying complex of {lean}`M`, on which a morphism $`a` of degree $`n` acts by the signed
+right action $`x \mapsto (-1)^{n \cdot p} \cdot x \cdot a` on elements of degree $`p`. -/
 -- This is an abbreviation whose object map is a literal function, so that the DG module sends
 -- the unique object to the underlying complex of `M` up to reducible unfolding, and lemmas about
 -- that complex apply to the objects of the DG module.
@@ -246,12 +253,12 @@ noncomputable abbrev toDGFunctor :
      map_id := F.map_id
      map_comp := F.map_comp }⟩
 
-/-- The DG module of `M` sends the unique object to the underlying complex of `M`. -/
+/-- The DG module of {lean}`M` sends the unique object to the underlying complex of {lean}`M`. -/
 theorem toDGFunctor_obj (X : (DGSingleObj h)ᵒᵖ) :
     M.toDGFunctor.toEnrichedFunctor.obj X = M.toCochainComplex :=
   (rfl)
 
-/-- A morphism of the one-object DG category acts on the DG module of `M` by the signed right
+/-- A morphism of the one-object DG category acts on the DG module of {lean}`M` by the signed right
 action of the corresponding element of the algebra. -/
 @[simp]
 theorem toDGFunctor_dgMap {X Y : DGSingleObj h} {n : ℤ} (f : DGHom R n Y X) :
@@ -262,8 +269,9 @@ theorem toDGFunctor_dgMap {X Y : DGSingleObj h} {n : ℤ} (f : DGHom R n Y X) :
   -- is the prescribed action.
   rfl
 
-/-- A morphism `f` of degree `n` acts on an element `x` of degree `p` of the DG module of `M` by
-`x ↦ (-1) ^ (n * p) • x * a`, for `a` the element of the algebra corresponding to `f`. -/
+/-- A morphism {lean}`f` of degree {lean}`n` acts on an element {lean}`x` of degree {lean}`p` of the
+DG module of {lean}`M` by $`x \mapsto (-1)^{n \cdot p} \cdot x \cdot a`, for $`a` the element of the
+algebra corresponding to {lean}`f`. -/
 @[simp]
 theorem toDGFunctor_dgMap_v_apply {X Y : DGSingleObj h} {n : ℤ} (f : DGHom R n Y X)
     (p q : ℤ) (hpq : p + n = q) (x : M.toCochainComplex.X p) :
@@ -275,11 +283,11 @@ theorem toDGFunctor_dgMap_v_apply {X Y : DGSingleObj h} {n : ℤ} (f : DGHom R n
   rw [toDGFunctor_dgMap]
   exact M.actionCochain_v_apply n _ p q hpq x
 
-/-- **The free rank-one module goes to the representable module.**  Identify the elements of
-degree `p` of the free rank-one right module with the morphisms `X ⟶ Y` of degree `p` of the
-one-object DG category.  Then a morphism `f : Y ⟶ X` acts on the DG module of the free module as
-it acts on the representable module `Hom(-, Y)` of `TauCeti.dgRepresentable`, by precomposition
-`g ↦ f ≫ g`. -/
+/-- *The free rank-one module goes to the representable module.* Identify the elements of degree
+{lean}`p` of the free rank-one right module with the morphisms $`X \longrightarrow Y` of degree
+{lean}`p` of the one-object DG category. Then a morphism $`f : Y \longrightarrow X` acts on the DG
+module of the free module as it acts on the representable module $`\operatorname{Hom}(-, Y)` of
+{name}`TauCeti.dgRepresentable`, by precomposition $`g \mapsto f \gg g`. -/
 theorem toDGFunctor_of_isDGRightModule_dgMap_v_apply {X Y : DGSingleObj h} {n p : ℤ}
     (f : DGHom R n Y X) (g : DGHom R p X Y) :
     (gradedCochainComplexXEquiv (p + n)
@@ -316,9 +324,10 @@ private theorem naturality_toCochainMap (φ : M ⟶ N) {X Y : (DGSingleObj h)ᵒ
   apply Subtype.ext
   simp
 
-/-- The **DG natural transformation of a morphism** `φ` of right DG modules, between their DG
+/-- The *DG natural transformation of a morphism* {lean}`φ` of right DG modules, between their DG
 modules over the one-object DG category: its component is the chain map of underlying complexes
-induced by `φ`, which commutes with the signed actions because `φ` is a map of right modules. -/
+induced by {lean}`φ`, which commutes with the signed actions because {lean}`φ` is a map of right
+modules. -/
 noncomputable def toDGFunctorMap (φ : M ⟶ N) : M.toDGFunctor ⟶ N.toDGFunctor :=
   DGNatTrans.ofDGApp (fun _ ↦ Cochain.ofHom (toCochainMap φ))
     (fun _ ↦ by
@@ -326,8 +335,8 @@ noncomputable def toDGFunctorMap (φ : M ⟶ N) : M.toDGFunctor ⟶ N.toDGFuncto
       exact δ_ofHom _)
     (fun n f ↦ naturality_toCochainMap φ n f)
 
-/-- The component of the DG natural transformation of a morphism `φ` of right DG modules is the
-chain map of underlying complexes induced by `φ`. -/
+/-- The component of the DG natural transformation of a morphism {lean}`φ` of right DG modules is
+the chain map of underlying complexes induced by {lean}`φ`. -/
 @[simp]
 theorem dgApp_toDGFunctorMap (φ : M ⟶ N) (X : (DGSingleObj h)ᵒᵖ) :
     DGNatTrans.dgApp (R := R) (toDGFunctorMap φ) X = Cochain.ofHom (toCochainMap φ) :=
@@ -355,10 +364,10 @@ theorem toDGFunctorMap_comp (φ : M ⟶ N) (ψ : N ⟶ P) :
       toCochainMap_comp, Cochain.ofHom_comp]
     simp
 
-/-- **Right DG modules as DG modules over the one-object DG category.**  The functor sending a
-right DG module `M` over `h` to its DG module `M.toDGFunctor` over `TauCeti.DGSingleObj h`, and a
-morphism of right DG modules to its DG natural transformation `toDGFunctorMap`.  It is fully
-faithful. -/
+/-- *Right DG modules as DG modules over the one-object DG category.* The functor sending a right DG
+module $`M` over {lean}`h` to its DG module {forward}`TauCeti.DGRightModuleCat.toDGFunctor` of $`M`
+over {lean}`TauCeti.DGSingleObj h`, and a morphism of right DG modules to its DG natural
+transformation {name}`toDGFunctorMap`. It is fully faithful. -/
 noncomputable def singleObjFunctor : DGRightModuleCat.{u, u, u} h ⥤
     DGFunctor R (DGSingleObj h)ᵒᵖ (CochainComplex (ModuleCat.{u} R) ℤ) where
   obj M := M.toDGFunctor
@@ -366,14 +375,14 @@ noncomputable def singleObjFunctor : DGRightModuleCat.{u, u, u} h ⥤
   map_id M := toDGFunctorMap_id M
   map_comp φ ψ := toDGFunctorMap_comp φ ψ
 
-/-- `singleObjFunctor` sends a right DG module to its DG module. -/
+/-- {name}`singleObjFunctor` sends a right DG module to its DG module. -/
 @[simp]
 theorem singleObjFunctor_obj (M : DGRightModuleCat.{u, u, u} h) :
     singleObjFunctor.obj M = M.toDGFunctor :=
   (rfl)
 
-/-- `singleObjFunctor` sends a morphism of right DG modules to its DG natural transformation,
-transported along `singleObjFunctor_obj`. -/
+/-- {name}`singleObjFunctor` sends a morphism of right DG modules to its DG natural transformation,
+transported along {name}`singleObjFunctor_obj`. -/
 @[simp]
 theorem singleObjFunctor_map (φ : M ⟶ N) :
     singleObjFunctor.map φ = eqToHom (singleObjFunctor_obj M) ≫ toDGFunctorMap φ ≫
@@ -382,8 +391,8 @@ theorem singleObjFunctor_map (φ : M ⟶ N) :
   change toDGFunctorMap φ = 𝟙 _ ≫ toDGFunctorMap φ ≫ 𝟙 _
   simp
 
-/-- The component of the DG natural transformation of a morphism `φ` of right DG modules is `φ`
-on elements of every degree. -/
+/-- The component of the DG natural transformation of a morphism {lean}`φ` of right DG modules is
+{lean}`φ` on elements of every degree. -/
 theorem dgApp_toDGFunctorMap_v_apply (φ : M ⟶ N) (X : (DGSingleObj h)ᵒᵖ) (p : ℤ)
     (x : M.toCochainComplex.X p) :
     (gradedCochainComplexXEquiv p
@@ -392,7 +401,7 @@ theorem dgApp_toDGFunctorMap_v_apply (φ : M ⟶ N) (X : (DGSingleObj h)ᵒᵖ) 
       φ (gradedCochainComplexXEquiv p x) := by
   rw [dgApp_toDGFunctorMap, Cochain.ofHom_v, toCochainMap_f_apply]
 
-/-- `singleObjFunctor` is faithful: a morphism of right DG modules is determined by its
+/-- {name}`singleObjFunctor` is faithful: a morphism of right DG modules is determined by its
 components on the homogeneous pieces. -/
 instance : (singleObjFunctor (h := h)).Faithful where
   map_injective {M N} {φ ψ} e := by
@@ -508,8 +517,8 @@ private theorem homOfCochain_apply (z : Cochain M.toCochainComplex N.toCochainCo
     (x : M) : homOfCochain z hz hnat x = totalMap z x :=
   (rfl)
 
-/-- `singleObjFunctor` is full: every DG natural transformation between DG modules of right DG
-modules comes from a morphism of right DG modules, whose value on an element of degree `p` is
+/-- {name}`singleObjFunctor` is full: every DG natural transformation between DG modules of right DG
+modules comes from a morphism of right DG modules, whose value on an element of degree $`p` is
 the component of the transformation. -/
 instance : (singleObjFunctor (h := h)).Full where
   map_surjective {M N} η := by

@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Homology.DG.Bimodule.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG right modules as scalar-left DG bimodules
 
-A DG right `B`-module is canonically a DG `(R, B)`-bimodule, where the ground ring `R`, trivially
+A DG right $`B`-module is canonically a DG $`(R, B)`-bimodule, where the ground ring $`R`, trivially
 graded with zero differential, acts on the left by scalars. This file bundles that conversion as a
 faithful linear functor from DG right modules to DG bimodules.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.toScalarBimodule`: a right DG module as a DG bimodule over the ground
-  ring on the left.
-* `TauCeti.DGRightModuleCat.toScalarBimoduleFunctor`: the conversion as a functor.
+* {forward}`TauCeti.DGRightModuleCat.toScalarBimodule`: a right DG module as a DG bimodule over the
+  ground ring on the left.
+* {forward}`TauCeti.DGRightModuleCat.toScalarBimoduleFunctor`: the conversion as a functor.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 4 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 4 and 6.1.
 -/
 
 public section
@@ -39,8 +42,8 @@ variable {R : Type uR} {B : Type uB}
   {Bₙ : ℤ → Submodule R B} [GradedAlgebra Bₙ]
   {dB : B →ₗ[R] B} {hB : IsDGAlgebra Bₙ dB}
 
-/-- A DG right module over `B`, regarded as a DG `(R, B)`-bimodule through the scalar action of
-the ground ring on the left. -/
+/-- A DG right module over {lean}`B`, regarded as a DG $`(R, B)`-bimodule through the scalar action
+of the ground ring on the left. -/
 abbrev toScalarBimodule (M : DGRightModuleCat.{uR, uB, uM} hB) :
     DGBimoduleCat (isDGAlgebra_trivialGrading R) hB where
   toDGRightModuleCat := M

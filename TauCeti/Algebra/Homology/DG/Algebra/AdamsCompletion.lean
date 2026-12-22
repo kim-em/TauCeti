@@ -7,63 +7,70 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Adams completion of a bigraded differential graded algebra
 
-Let `A` be a differential graded algebra over a commutative ring `R`, with cohomological grading
-`𝒞 : ℤ → Submodule R A` and differential `d`, and let `𝒜 : ℕ → Submodule R A` be a second,
-nonnegative **Adams grading** of the underlying algebra which the differential preserves.  For the
-two-dimensional Ginzburg algebra of a quiver the Adams grading is the weighted path-length grading
-in which the doubled arrows have weight `1` and the adjoined loops weight `2`, and the differential
-has bidegree `(1, 0)`.
+Let $`A` be a differential graded algebra over a commutative ring $`R`, with cohomological grading
+$`\mathcal{C} : \mathbb{Z} \to \operatorname{Submodule}(R, A)` and differential $`d`, and let
+$`\mathcal{A} : \mathbb{N} \to \operatorname{Submodule}(R, A)` be a second, nonnegative *Adams
+grading* of the underlying algebra which the differential preserves. For the two-dimensional
+Ginzburg algebra of a quiver the Adams grading is the weighted path-length grading in which the
+doubled arrows have weight $`1` and the adjoined loops weight $`2`, and the differential has
+bidegree $`(1, 0)`.
 
-The **Adams completion** of `A` is its completion along the Adams grading taken in the category of
-graded modules: in each cohomological degree `p` the piece `𝒞 p` is completed along the Adams
-grading, and the completed algebra is the direct sum over `p` of these completions.  Concretely,
-an element is a formal power series over `A` whose coefficient of index `n` is Adams-homogeneous
-of degree `n` and whose coefficients have uniformly bounded cohomological degree; the product is
-the Cauchy product.  The differential extends coefficientwise, and the completed object is again a
-differential graded algebra.  The series with finitely many nonzero coefficients form the image of
-`A` under the comparison morphism of differential graded algebras from the ordinary to the
-completed algebra.
+The *Adams completion* of $`A` is its completion along the Adams grading taken in the category of
+graded modules: in each cohomological degree $`p` the piece $`\mathcal{C} p` is completed along the
+Adams grading, and the completed algebra is the direct sum over $`p` of these completions.
+Concretely, an element is a formal power series over $`A` whose coefficient of index $`n` is
+Adams-homogeneous of degree $`n` and whose coefficients have uniformly bounded cohomological degree;
+the product is the Cauchy product. The differential extends coefficientwise, and the completed
+object is again a differential graded algebra. The series with finitely many nonzero coefficients
+form the image of $`A` under the comparison morphism of differential graded algebras from the
+ordinary to the completed algebra.
 
-Bounding the cohomological degree is what makes the completion a *graded* algebra in the
-direct-sum sense.  It lies inside the completion `TauCeti.gradedCompletion 𝒜` of the ungraded
+Bounding the cohomological degree is what makes the completion a _graded_ algebra in the
+direct-sum sense.  It lies inside the completion {name}`TauCeti.gradedCompletion` 𝒜 of the ungraded
 algebra along the Adams grading, which imposes no such bound, so the inclusion can be strict.
 
-The two gradings are used through two compatibility conditions, `SetLike.IsHomogeneous 𝒜 (𝒞 p)`
-and `SetLike.IsHomogeneous 𝒞 (𝒜 n)`: the components for one grading of an element homogeneous
-for the other are again homogeneous.  Both hold when `A` has a basis of simultaneously homogeneous
+The two gradings are used through two compatibility conditions, stated with
+{name (full := DirectSum.SetLike.IsHomogeneous)}`SetLike.IsHomogeneous`: each piece
+$`\mathcal{C} p` is homogeneous for $`\mathcal{A}`, and each piece $`\mathcal{A} n` is homogeneous
+for $`\mathcal{C}`. That is, the components for one grading of an element homogeneous
+for the other are again homogeneous.  Both hold when $`A` has a basis of simultaneously homogeneous
 elements, as a path algebra does.  Only the results which need them assume them.
 
 ## Main definitions
 
-* `TauCeti.adamsCompletionPiece`: the series with Adams-homogeneous coefficients all of
-  cohomological degree `p`.
-* `TauCeti.adamsCompletion`: the Adams completion, as a subalgebra of `PowerSeries A`.
-* `TauCeti.adamsCompletionGrading`: its cohomological grading, a `GradedAlgebra`.
-* `TauCeti.adamsCompletionDifferential`: the coefficientwise extension of the differential.
-* `TauCeti.toAdamsCompletion`: the comparison morphism of differential graded algebras from `A`
-  to its Adams completion.
+* {forward}`TauCeti.adamsCompletionPiece`: the series with Adams-homogeneous coefficients all of
+  cohomological degree $`p`.
+* {forward}`TauCeti.adamsCompletion`: the Adams completion, as a subalgebra of
+  {forward_lean}`PowerSeries A`.
+* {forward}`TauCeti.adamsCompletionGrading`: its cohomological grading, a {name}`GradedAlgebra`.
+* {forward}`TauCeti.adamsCompletionDifferential`: the coefficientwise extension of the differential.
+* {forward}`TauCeti.toAdamsCompletion`: the comparison morphism of differential graded algebras from
+  $`A` to its Adams completion.
 
 ## Main results
 
-* `TauCeti.mem_adamsCompletion_iff`: **an element of the Adams completion is a series with
-  Adams-homogeneous coefficients of uniformly bounded cohomological degree.**
-* `TauCeti.isDGAlgebra_adamsCompletionDifferential`: **the Adams completion is a differential
-  graded algebra.**
-* `TauCeti.toAdamsCompletion_injective` and `TauCeti.mem_range_toAdamsCompletion_iff`: the
-  comparison morphism is injective, and its image consists of the series with finitely many
-  nonzero coefficients.
-* `TauCeti.adamsCompletion_le_gradedCompletion`: the Adams completion lies in the completion of
-  the ungraded algebra along the Adams grading.
+* {forward}`TauCeti.mem_adamsCompletion_iff`: *an element of the Adams completion is a series with
+  Adams-homogeneous coefficients of uniformly bounded cohomological degree.*
+* {forward}`TauCeti.isDGAlgebra_adamsCompletionDifferential`: *the Adams completion is a
+  differential graded algebra.*
+* {forward}`TauCeti.toAdamsCompletion_injective` and
+  {forward}`TauCeti.mem_range_toAdamsCompletion_iff`: the comparison morphism is injective, and its
+  image consists of the series with finitely many nonzero coefficients.
+* {forward}`TauCeti.adamsCompletion_le_gradedCompletion`: the Adams completion lies in the
+  completion of the ungraded algebra along the Adams grading.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6, for the completed Ginzburg algebra,
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6, for the completed Ginzburg algebra,
   the completion of the graded path algebra with respect to path length.
-* T. Etgü and Y. Lekili, *Koszul duality patterns in Floer theory*, Section 4, for the completed
+* T. Etgü and Y. Lekili, _Koszul duality patterns in Floer theory_, Section 4, for the completed
   and the non-completed two-dimensional Ginzburg algebra.
 -/
 
@@ -80,8 +87,9 @@ variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
 /-! ### The homogeneous pieces -/
 
-/-- The formal power series over `A` whose coefficient of index `n` is Adams-homogeneous of degree
-`n` and cohomologically homogeneous of degree `p`: the degree-`p` piece of the Adams completion. -/
+/-- The formal power series over {lean}`A` whose coefficient of index $`n` is Adams-homogeneous of
+degree $`n` and cohomologically homogeneous of degree {lean}`p`: the degree-{lean}`p` piece of the
+Adams completion. -/
 def adamsCompletionPiece (p : ℤ) : Submodule R (PowerSeries A) where
   carrier := {f | ∀ n, coeff n f ∈ 𝒜 n ∧ coeff n f ∈ 𝒞 p}
   add_mem' {f g} hf hg n := by
@@ -107,7 +115,7 @@ theorem adamsCompletionPiece_le_gradedCompletion (p : ℤ) :
     adamsCompletionPiece 𝒜 𝒞 p ≤ Subalgebra.toSubmodule (gradedCompletion 𝒜) := fun _ hf =>
   (Subalgebra.mem_toSubmodule _).2 <| (mem_gradedCompletion_iff 𝒜).2 fun n => (hf n).1
 
-/-- The unit is a series of cohomological degree `0`. -/
+/-- The unit is a series of cohomological degree $`0`. -/
 theorem one_mem_adamsCompletionPiece_zero : (1 : PowerSeries A) ∈ adamsCompletionPiece 𝒜 𝒞 0 :=
   (mem_adamsCompletionPiece_iff 𝒜 𝒞).2 fun n => by
     rw [coeff_one]
@@ -116,7 +124,7 @@ theorem one_mem_adamsCompletionPiece_zero : (1 : PowerSeries A) ∈ adamsComplet
       exact ⟨SetLike.one_mem_graded 𝒜, SetLike.one_mem_graded 𝒞⟩
     · exact ⟨zero_mem _, zero_mem _⟩
 
-/-- **The Cauchy product adds cohomological degrees.** -/
+/-- *The Cauchy product adds cohomological degrees.* -/
 theorem mul_mem_adamsCompletionPiece {p q : ℤ} {f g : PowerSeries A}
     (hf : f ∈ adamsCompletionPiece 𝒜 𝒞 p) (hg : g ∈ adamsCompletionPiece 𝒜 𝒞 q) :
     f * g ∈ adamsCompletionPiece 𝒜 𝒞 (p + q) :=
@@ -129,11 +137,11 @@ theorem mul_mem_adamsCompletionPiece {p q : ℤ} {f g : PowerSeries A}
 
 /-! ### The completion -/
 
-/-- **The Adams completion of a bigraded algebra**: the subalgebra of formal power series over
-`A` spanned by the homogeneous pieces `TauCeti.adamsCompletionPiece`.  Its elements are the
-series with Adams-homogeneous coefficients of uniformly bounded cohomological degree, the direct
-sum over the cohomological degree `p` of the completions of the pieces `𝒞 p` along the Adams
-grading. -/
+/-- *The Adams completion of a bigraded algebra*: the subalgebra of formal power series over
+{lean}`A` spanned by the homogeneous pieces {name}`TauCeti.adamsCompletionPiece`. Its elements are
+the series with Adams-homogeneous coefficients of uniformly bounded cohomological degree, the direct
+sum over the cohomological degree $`p` of the completions of the pieces $`\mathcal{C} p` along the
+Adams grading. -/
 noncomputable def adamsCompletion : Subalgebra R (PowerSeries A) :=
   (⨆ p, adamsCompletionPiece 𝒜 𝒞 p).toSubalgebra
     (Submodule.mem_iSup_of_mem 0 (one_mem_adamsCompletionPiece_zero 𝒜 𝒞)) fun f g hf hg => by
@@ -165,8 +173,8 @@ theorem adamsCompletionPiece_le_adamsCompletion (p : ℤ) :
   (Subalgebra.mem_toSubmodule _).2 <|
     (mem_adamsCompletion_iff_mem_iSup 𝒜 𝒞).2 (Submodule.mem_iSup_of_mem p hf)
 
-/-- **The Adams completion lies in the completion of the ungraded algebra along the Adams
-grading.**  The ungraded completion imposes no uniform bound on the cohomological degrees of the
+/-- *The Adams completion lies in the completion of the ungraded algebra along the Adams
+grading.*  The ungraded completion imposes no uniform bound on the cohomological degrees of the
 coefficients, so the inclusion can be strict. -/
 theorem adamsCompletion_le_gradedCompletion : adamsCompletion 𝒜 𝒞 ≤ gradedCompletion 𝒜 :=
   fun _ hf =>
@@ -181,8 +189,8 @@ theorem coeff_mem_of_mem_adamsCompletion {f : PowerSeries A} (hf : f ∈ adamsCo
     (n : ℕ) : coeff n f ∈ 𝒜 n :=
   (mem_gradedCompletion_iff 𝒜).1 (adamsCompletion_le_gradedCompletion 𝒜 𝒞 hf) n
 
-/-- **An element of the Adams completion is a series with Adams-homogeneous coefficients of
-uniformly bounded cohomological degree.**  The converse direction needs the Adams-homogeneous
+/-- *An element of the Adams completion is a series with Adams-homogeneous coefficients of
+uniformly bounded cohomological degree.*  The converse direction needs the Adams-homogeneous
 pieces to be closed under cohomological projection. -/
 theorem mem_adamsCompletion_iff (hc : ∀ n, SetLike.IsHomogeneous 𝒞 (𝒜 n)) {f : PowerSeries A} :
     f ∈ adamsCompletion 𝒜 𝒞 ↔
@@ -233,7 +241,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 /-! ### The cohomological grading -/
 
-/-- The degree-`p` piece of the Adams completion, as a submodule of the completion. -/
+/-- The degree-{lean}`p` piece of the Adams completion, as a submodule of the completion. -/
 noncomputable def adamsCompletionGrading (p : ℤ) : Submodule R (adamsCompletion 𝒜 𝒞) :=
   (adamsCompletionPiece 𝒜 𝒞 p).comap (adamsCompletion 𝒜 𝒞).val.toLinearMap
 
@@ -256,7 +264,7 @@ theorem iSup_adamsCompletionGrading_eq_top : ⨆ p, adamsCompletionGrading 𝒜 
     exact add_mem h₁ h₂
 
 /-- The homogeneous pieces of the Adams completion are independent, coefficient by coefficient
-from the independence of the cohomological grading of `A`. -/
+from the independence of the cohomological grading of {lean}`A`. -/
 theorem iSupIndep_adamsCompletionGrading : iSupIndep (adamsCompletionGrading 𝒜 𝒞) := by
   rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
   intro s v hv hsum p hp
@@ -274,7 +282,7 @@ theorem isInternal_adamsCompletionGrading : DirectSum.IsInternal (adamsCompletio
   (DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top _).2
     ⟨iSupIndep_adamsCompletionGrading 𝒜 𝒞, iSup_adamsCompletionGrading_eq_top 𝒜 𝒞⟩
 
-/-- **The Adams completion is a graded algebra** for the cohomological grading. -/
+/-- *The Adams completion is a graded algebra* for the cohomological grading. -/
 noncomputable instance instGradedAlgebraAdamsCompletionGrading :
     GradedAlgebra (adamsCompletionGrading 𝒜 𝒞) :=
   { (isInternal_adamsCompletionGrading 𝒜 𝒞).chooseDecomposition with
@@ -315,8 +323,8 @@ theorem mk_map_coeff_mem_adamsCompletion (h : IsDGAlgebra 𝒞 d)
 
 variable (h : IsDGAlgebra 𝒞 d) (hd : ∀ (n : ℕ) ⦃a : A⦄, a ∈ 𝒜 n → d a ∈ 𝒜 n)
 
-/-- **The differential of the Adams completion**: the coefficientwise extension of an
-Adams-preserving differential of `A`. -/
+/-- *The differential of the Adams completion*: the coefficientwise extension of an
+Adams-preserving differential of {lean}`A`. -/
 noncomputable def adamsCompletionDifferential : adamsCompletion 𝒜 𝒞 →ₗ[R] adamsCompletion 𝒜 𝒞 where
   toFun f := ⟨PowerSeries.mk fun n => d (coeff n (f : PowerSeries A)),
     mk_map_coeff_mem_adamsCompletion 𝒜 𝒞 h hd f.property⟩
@@ -331,7 +339,7 @@ theorem coeff_adamsCompletionDifferential (f : adamsCompletion 𝒜 𝒞) (n : �
       d (coeff n (f : PowerSeries A)) :=
   coeff_mk n fun n => d (coeff n (f : PowerSeries A))
 
-/-- **The Adams completion of a differential graded algebra is a differential graded algebra**:
+/-- *The Adams completion of a differential graded algebra is a differential graded algebra*:
 the coefficientwise differential raises the cohomological degree by one, squares to zero, and
 satisfies the graded Leibniz rule for the Cauchy product. -/
 theorem isDGAlgebra_adamsCompletionDifferential :
@@ -371,7 +379,7 @@ theorem gradedComponentSeries_mem_adamsCompletionPiece (hc : ∀ p, SetLike.IsHo
     rw [coeff_gradedComponentSeries]
     exact ⟨SetLike.coe_mem _, hc p n ha⟩
 
-/-- The series of Adams components of every element of `A` lies in the Adams completion. -/
+/-- The series of Adams components of every element of {lean}`A` lies in the Adams completion. -/
 theorem gradedComponentSeries_mem_adamsCompletion (hc : ∀ p, SetLike.IsHomogeneous 𝒜 (𝒞 p))
     (a : A) :
     gradedComponentSeries 𝒜 a ∈ adamsCompletion 𝒜 𝒞 := by
@@ -382,8 +390,8 @@ theorem gradedComponentSeries_mem_adamsCompletion (hc : ∀ p, SetLike.IsHomogen
 
 variable (hc : ∀ p, SetLike.IsHomogeneous 𝒜 (𝒞 p))
 
-/-- **The comparison morphism from a bigraded differential graded algebra to its Adams
-completion**, sending an element to the series of its Adams-homogeneous components. -/
+/-- *The comparison morphism from a bigraded differential graded algebra to its Adams
+completion*, sending an element to the series of its Adams-homogeneous components. -/
 noncomputable def toAdamsCompletion :
     DGAlgHom h (isDGAlgebra_adamsCompletionDifferential 𝒜 𝒞 h hd) where
   toAlgHom := (gradedComponentSeries 𝒜).codRestrict (adamsCompletion 𝒜 𝒞)
@@ -408,8 +416,8 @@ theorem toAdamsCompletion_injective : Function.Injective (toAdamsCompletion 𝒜
   fun a b hab => gradedComponentSeries_injective 𝒜 (by
     simpa only [coe_toAdamsCompletion_apply] using congrArg Subtype.val hab)
 
-/-- **The image of the comparison morphism consists of the series with finitely many nonzero
-coefficients**: the ordinary algebra is the finite-Adams-support part of its completion. -/
+/-- *The image of the comparison morphism consists of the series with finitely many nonzero
+coefficients*: the ordinary algebra is the finite-Adams-support part of its completion. -/
 theorem mem_range_toAdamsCompletion_iff {f : adamsCompletion 𝒜 𝒞} :
     f ∈ Set.range (toAdamsCompletion 𝒜 𝒞 h hd hc) ↔
       (Function.support fun n => coeff n (f : PowerSeries A)).Finite := by

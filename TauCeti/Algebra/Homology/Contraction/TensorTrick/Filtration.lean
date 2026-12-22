@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Contraction.TensorTrick
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration
 
+set_option doc.verso true
+
 /-!
 # Tensor length and the tensor-trick homotopy
 

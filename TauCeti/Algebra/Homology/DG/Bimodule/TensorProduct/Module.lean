@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Bimodule.Scalar
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring DG right modules with DG bimodules
 
-An `(B, C)`-DG bimodule acts on DG right `B`-modules by the ordinary balanced tensor product:
-`(M, N) ↦ M ⊗_B N`. The result is a DG right `C`-module. This file bundles that action as a
-bifunctor, including its action on degree-zero closed morphisms. On pure tensors, the induced map
-sends `m ⊗ n` to `f(m) ⊗ g(n)`.
+An $`(B, C)`-DG bimodule acts on DG right $`B`-modules by the ordinary balanced tensor product:
+$`(M, N) \mapsto M \otimes_B N`. The result is a DG right $`C`-module. This file bundles that action
+as a bifunctor, including its action on degree-zero closed morphisms. On pure tensors, the induced
+map sends $`m \otimes n` to $`f(m) \otimes g(n)`.
 
-The construction reuses the tensor bifunctor on DG bimodules. A right DG `B`-module is canonically
-a DG `(R, B)`-bimodule, with the ground ring acting by scalars
-(`TauCeti.DGRightModuleCat.toScalarBimodule`). Tensoring that bimodule with an `(B, C)`-bimodule
-and forgetting the left scalar action gives the required right module.
+The construction reuses the tensor bifunctor on DG bimodules. A right DG $`B`-module is canonically
+a DG $`(R, B)`-bimodule, with the ground ring acting by scalars
+({name}`TauCeti.DGRightModuleCat.toScalarBimodule`). Tensoring that bimodule with an
+$`(B, C)`-bimodule and forgetting the left scalar action gives the required right module.
 
 The construction is underived and requires no flatness hypothesis. This functor is intended as
 input to a future derived construction using suitable resolutions and invariance results.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.tensorBimoduleObj`: the DG right module `M ⊗_B N`.
-* `TauCeti.DGRightModuleCat.tensorBimoduleFunctor`: the balanced tensor bifunctor.
-* `TauCeti.DGRightModuleCat.tensorBimoduleAct`: the map `M ⊗_B N → M`, `m ⊗ x ↦ m · ρ(x)`, for a
-  map `ρ : N → B` linear for the left action; `TauCeti.DGRightModuleCat.tmul_tensorBimoduleAct`
-  makes `M ⊗_B N` a homotopy retract of `M` when `x ↦ ρ(x) · p` is homotopic to the identity.
-* `TauCeti.IsHomotopyEquivTmul M N n`: tensoring with `n : N`, `m ↦ m ⊗ n`, has a homotopy
-  inverse `M ⊗_B N → M` over the ground ring.
+* {forward}`TauCeti.DGRightModuleCat.tensorBimoduleObj`: the DG right module $`M \otimes_B N`.
+* {forward}`TauCeti.DGRightModuleCat.tensorBimoduleFunctor`: the balanced tensor bifunctor.
+* {forward}`TauCeti.DGRightModuleCat.tensorBimoduleAct`: the map $`M \otimes_B N \to M`,
+  $`m \otimes x \mapsto m \cdot \rho(x)`, for a map $`\rho : N \to B` linear for the left action;
+  {forward}`TauCeti.DGRightModuleCat.tmul_tensorBimoduleAct` makes $`M \otimes_B N` a homotopy
+  retract of $`M` when $`x \mapsto \rho(x) \cdot p` is homotopic to the identity.
+* {forward}`TauCeti.IsHomotopyEquivTmul` of $`M`, $`N` and $`n`: tensoring with $`n : N`,
+  $`m \mapsto m \otimes n`, has a homotopy inverse $`M \otimes_B N \to M` over the ground ring.
 
 ## Main results
 
-* `TauCeti.BalancedTensorProduct.mk_flip_comp_differential`: tensoring with a cycle,
-  `m ↦ m ⊗ n`, commutes with the differentials.
+* {forward}`TauCeti.BalancedTensorProduct.mk_flip_comp_differential`: tensoring with a cycle,
+  $`m \mapsto m \otimes n`, commutes with the differentials.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 4 and 6.1.
+* B. Keller, _Deriving DG categories_, Sections 4 and 6.1.
 -/
 
 public section
@@ -90,13 +94,13 @@ section Retract
 
 variable (M N) (ρ : N →ₗ[R] B) (hρ : ∀ (b : B) (x : N), ρ (b • x) = b * ρ x)
 
-/-- The map `M ⊗_B N → M`, `m ⊗ x ↦ m · ρ(x)`, for a map `ρ : N → B` that is linear for the left
-action of `B`: tensoring `ρ` with `M`, followed by the right action. It is linear over the ground
-ring only. -/
+/-- The map $`M \otimes_B N \to M`, $`m \otimes x \mapsto m \cdot \rho(x)`, for a map
+$`\rho : N \to B` that is linear for the left action of {lean}`B`: tensoring {lean}`ρ` with
+{lean}`M`, followed by the right action. It is linear over the ground ring only. -/
 def tensorBimoduleAct : tensorBimoduleObj M N →ₗ[R] M :=
   (rid R B M).toLinearMap ∘ₗ map LinearMap.id ρ (fun _ _ ↦ rfl) hρ
 
-/-- On pure tensors the map is `m ⊗ x ↦ m · ρ(x)`. -/
+/-- On pure tensors the map is $`m \otimes x \mapsto m \cdot \rho(x)`. -/
 @[simp]
 theorem tensorBimoduleAct_tmul (m : M) (x : N) :
     tensorBimoduleAct M N ρ hρ (tmul R B m x) = op (ρ x) • m := by
@@ -105,7 +109,8 @@ theorem tensorBimoduleAct_tmul (m : M) (x : N) :
 
 variable {M N ρ}
 
-/-- If `ρ` commutes with the differentials, then so does `m ⊗ x ↦ m · ρ(x)`. -/
+/-- If {lean}`ρ` commutes with the differentials, then so does
+$`m \otimes x \mapsto m \cdot \rho(x)`. -/
 theorem differential_tensorBimoduleAct (hρd : ∀ x, ρ (N.differential x) = dB (ρ x))
     (z : tensorBimoduleObj M N) :
     M.differential (tensorBimoduleAct M N ρ hρ z) =
@@ -118,10 +123,12 @@ theorem differential_tensorBimoduleAct (hρd : ∀ x, ρ (N.differential x) = dB
   simp only [LinearMap.comp_apply] at h h'
   rw [tensorBimoduleAct, LinearMap.comp_apply, LinearMap.comp_apply, ← h, h']
 
-/-- **`M ⊗_B N` is a homotopy retract of `M`.** Let `p : N` and `ρ : N → B` be such that
-`x ↦ ρ(x) · p` is homotopic to the identity of `N` through an odd map `k` graded linear for the
-left action of `B`. Then following `m ⊗ x ↦ m · ρ(x)` by `m ↦ m ⊗ p` is homotopic to the identity
-of `M ⊗_B N`, through the Koszul-signed tensor `m ⊗ x ↦ (-1) ^ |m| m ⊗ k x` of `k`. -/
+/-- *$`M \otimes_B N` is a homotopy retract of {lean}`M`.* Let $`p : N` and $`\rho : N \to B` be
+such that $`x \mapsto \rho(x) \cdot p` is homotopic to the identity of {lean}`N` through an odd map
+{lean}`k` graded linear for the left action of {lean}`B`. Then following
+$`m \otimes x \mapsto m \cdot \rho(x)` by $`m \mapsto m \otimes p` is homotopic to the identity of
+$`M \otimes_B N`, through the Koszul-signed tensor $`m \otimes x \mapsto (-1)^{|m|} m \otimes k(x)`
+of {lean}`k`. -/
 theorem tmul_tensorBimoduleAct {p : N} {k : N →ₗ[R] N}
     (hk : ∀ {i : ℤ} {b : B}, b ∈ Bₙ i → ∀ x : N, k (b • x) = i.negOnePow • (b • k x))
     {g : N →ₗ[R] N} (hgk : ∀ x, g x - x = N.differential (k x) + k (N.differential x))
@@ -150,17 +157,17 @@ instance [Subsingleton M] : Subsingleton (tensorBimoduleObj M N) :=
 instance [Subsingleton N] : Subsingleton (tensorBimoduleObj M N) :=
   inferInstanceAs (Subsingleton (BalancedTensorProduct R B M N))
 
-/-- The right action of `C` on `M ⊗_B N`, which instance search does not see through the carrier of
-the bundled tensor product. -/
+/-- The right action of {lean}`C` on $`M \otimes_B N`, which instance search does not see through
+the carrier of the bundled tensor product. -/
 instance : Module Cᵐᵒᵖ (tensorBimoduleObj M N) := (tensorBimoduleObj M N).moduleOp
 
-/-- The ground ring acts compatibly with the right action of `C` on `M ⊗_B N`. -/
+/-- The ground ring acts compatibly with the right action of {lean}`C` on $`M \otimes_B N`. -/
 instance : IsScalarTower R Cᵐᵒᵖ (tensorBimoduleObj M N) := (tensorBimoduleObj M N).scalarTower
 
-/-- The right action of `C` on `M ⊗_B N` commutes with the ground ring. -/
+/-- The right action of {lean}`C` on $`M \otimes_B N` commutes with the ground ring. -/
 instance : SMulCommClass R Cᵐᵒᵖ (tensorBimoduleObj M N) := IsScalarTower.to_smulCommClass
 
-/-- The right action of `C` on `M ⊗_B N` is graded. -/
+/-- The right action of {lean}`C` on $`M \otimes_B N` is graded. -/
 instance : SetLike.GradedSMul (InternalGrading.ofDecomposition Cₙ).opposite.piece
     (tensorBimoduleObj M N).grading :=
   (tensorBimoduleObj M N).gradedSMul
@@ -176,7 +183,7 @@ theorem tensorBimoduleMap_tmul (f : M ⟶ M') (g : N ⟶ N') (m : M) (n : N) :
     tensorBimoduleMap f g (tmul R B m n) = tmul R B (f m) (g n) :=
   DGBimoduleCat.tensorMap_tmul (toScalarBimoduleMap f) g m n
 
-/-- Morphisms out of `M ⊗_B N` are determined by their values on pure tensors. -/
+/-- Morphisms out of $`M \otimes_B N` are determined by their values on pure tensors. -/
 @[ext]
 theorem tensorBimoduleObj_hom_ext {P : DGRightModuleCat.{uR, uC, max uM uN} hC}
     {f g : tensorBimoduleObj M N ⟶ P}
@@ -247,11 +254,12 @@ theorem tensorBimoduleMap_zero_right (f : M ⟶ M') :
     tensorBimoduleMap f (0 : N ⟶ N') = 0 := by
   simpa only [zero_smul] using tensorBimoduleMap_smul_right (0 : R) f (0 : N ⟶ N')
 
-/-- The ordinary balanced tensor product as a bifunctor from DG right modules and DG bimodules to
-DG right modules: the composite of the scalar-left embedding, the DG bimodule tensor bifunctor,
-and forgetting the left scalar action. The definition is exposed so that its objects and
-morphisms remain definitionally `tensorBimoduleObj` and `tensorBimoduleMap`; the public statements
-of `tensorBimoduleFunctor_obj_map` and `tensorBimoduleFunctor_map_app` depend on this. -/
+/-- The ordinary balanced tensor product as a bifunctor from DG right modules and DG bimodules to DG
+right modules: the composite of the scalar-left embedding, the DG bimodule tensor bifunctor, and
+forgetting the left scalar action. The definition is exposed so that its objects and morphisms
+remain definitionally {name}`tensorBimoduleObj` and {name}`tensorBimoduleMap`; the public statements
+of {forward}`tensorBimoduleFunctor_obj_map` and {forward}`tensorBimoduleFunctor_map_app` depend on
+this. -/
 @[expose]
 def tensorBimoduleFunctor :
     CategoryTheory.Functor (DGRightModuleCat.{uR, uB, uM} hB)
@@ -277,27 +285,30 @@ theorem tensorBimoduleFunctor_map_app (f : M ⟶ M')
     (N : DGBimoduleCat.{uR, uB, uC, uN} hB hC) :
     (tensorBimoduleFunctor.map f).app N = tensorBimoduleMap f (𝟙 N) := (rfl)
 
-/-- For a fixed right DG module `M`, the partial functor `N ↦ M ⊗_B N` is additive. -/
+/-- For a fixed right DG module {lean}`M`, the partial functor $`N \mapsto M \otimes_B N` is
+additive. -/
 instance (M : DGRightModuleCat.{uR, uB, uM} hB) :
     ((tensorBimoduleFunctor.{uR, uB, uC, uM, uN} (hC := hC)).obj M).Additive :=
   (inferInstance : ((DGBimoduleCat.tensorFunctor (hC := hC)).obj M.toScalarBimodule ⋙
     DGBimoduleCat.forgetToRightModuleCat).Additive)
 
-/-- For a fixed right DG module `M`, the partial functor `N ↦ M ⊗_B N` is `R`-linear. -/
+/-- For a fixed right DG module {lean}`M`, the partial functor $`N \mapsto M \otimes_B N` is
+{lean}`R`-linear. -/
 instance (M : DGRightModuleCat.{uR, uB, uM} hB) :
     ((tensorBimoduleFunctor.{uR, uB, uC, uM, uN} (hC := hC)).obj M).Linear R :=
   (inferInstance : ((DGBimoduleCat.tensorFunctor (hC := hC)).obj M.toScalarBimodule ⋙
     DGBimoduleCat.forgetToRightModuleCat).Linear R)
 
-/-- The tensor bifunctor is additive in the right-module variable: `M ↦ (N ↦ M ⊗_B N)` is an
-additive functor into the functor category. This is the composite of additive functors. -/
+/-- The tensor bifunctor is additive in the right-module variable:
+$`M \mapsto (N \mapsto M \otimes_B N)` is an additive functor into the functor category. This is the
+composite of additive functors. -/
 instance : (tensorBimoduleFunctor.{uR, uB, uC, uM, uN}
     (hB := hB) (hC := hC)).Additive :=
   (inferInstance : (toScalarBimoduleFunctor ⋙ DGBimoduleCat.tensorFunctor ⋙
     (Functor.whiskeringRight _ _ _).obj DGBimoduleCat.forgetToRightModuleCat).Additive)
 
-/-- The tensor bifunctor is `R`-linear in the right-module variable: `M ↦ (N ↦ M ⊗_B N)` is an
-`R`-linear functor into the functor category. -/
+/-- The tensor bifunctor is {lean}`R`-linear in the right-module variable:
+$`M \mapsto (N \mapsto M \otimes_B N)` is an {lean}`R`-linear functor into the functor category. -/
 instance : (tensorBimoduleFunctor.{uR, uB, uC, uM, uN}
     (hB := hB) (hC := hC)).Linear R where
   -- Mathlib has no `Linear` instance for `whiskeringRight`, so check this componentwise.
@@ -322,12 +333,12 @@ variable {R : Type uR} {B : Type uB} {C : Type uC}
   {hB : IsDGAlgebra Bₙ dB} {hC : IsDGAlgebra Cₙ dC}
   {N : DGBimoduleCat.{uR, uB, uC, uN} hB hC}
 
-/-- **Tensoring with `n` has a homotopy inverse**: there is a degree-preserving chain map
-`r : M ⊗_B N → M` over the ground ring with `r (m ⊗ n) = m + d K m + K d m` and
-`r t ⊗ n = t + d K' t + K' d t` for some linear maps `K` and `K'`. The homotopies need not be
-homogeneous. The map `m ↦ m ⊗ n` itself need not be a chain map or preserve degree, since `n` is
-not required to be a cycle of degree `0`; when it is, `m ↦ m ⊗ n` is a homotopy equivalence of
-complexes over the ground ring. -/
+/-- *Tensoring with {lean}`n` has a homotopy inverse*: there is a degree-preserving chain map
+$`r : M \otimes_B N \to M` over the ground ring with $`r (m \otimes n) = m + d K m + K d m` and
+$`r t \otimes n = t + d K' t + K' d t` for some linear maps $`K` and $`K'`. The homotopies need not
+be homogeneous. The map $`m \mapsto m \otimes n` itself need not be a chain map or preserve degree,
+since {lean}`n` is not required to be a cycle of degree $`0`; when it is, $`m \mapsto m \otimes n`
+is a homotopy equivalence of complexes over the ground ring. -/
 def IsHomotopyEquivTmul (M : DGRightModuleCat.{uR, uB, uM} hB)
     (N : DGBimoduleCat.{uR, uB, uC, uN} hB hC) (n : N) : Prop :=
   ∃ r : tensorBimoduleObj M N →ₗ[R] M,
@@ -338,7 +349,7 @@ def IsHomotopyEquivTmul (M : DGRightModuleCat.{uR, uB, uM} hB)
       tmul R B (r t) n = t + (tensorBimoduleObj M N).differential (K' t) +
         K' ((tensorBimoduleObj M N).differential t)
 
-/-- Unfold `TauCeti.IsHomotopyEquivTmul`. -/
+/-- Unfold {name}`TauCeti.IsHomotopyEquivTmul`. -/
 theorem isHomotopyEquivTmul_iff {M : DGRightModuleCat.{uR, uB, uM} hB} {n : N} :
     IsHomotopyEquivTmul M N n ↔ ∃ r : tensorBimoduleObj M N →ₗ[R] M,
       (∀ k t, t ∈ (tensorBimoduleObj M N).grading k → r t ∈ M.grading k) ∧
@@ -349,9 +360,9 @@ theorem isHomotopyEquivTmul_iff {M : DGRightModuleCat.{uR, uB, uM} hB} {n : N} :
           K' ((tensorBimoduleObj M N).differential t) :=
   Iff.rfl
 
-/-- **Tensoring with a cycle commutes with the differentials**: for a cycle `n` of `N`, the map
-`m ↦ m ⊗ n` from `M` to `M ⊗_B N` commutes with the differentials, the Koszul term
-`± m ⊗ d n` vanishing. -/
+/-- *Tensoring with a cycle commutes with the differentials*: for a cycle {lean}`n` of {lean}`N`,
+the map $`m \mapsto m \otimes n` from {lean}`M` to $`M \otimes_B N` commutes with the differentials,
+the Koszul term $`\pm m \otimes d n` vanishing. -/
 theorem BalancedTensorProduct.mk_flip_comp_differential {M : DGRightModuleCat.{uR, uB, uM} hB}
     {n : N} (hn : N.differential n = 0) :
     (BalancedTensorProduct.mk R B).flip n ∘ₗ M.differential =

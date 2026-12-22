@@ -7,41 +7,54 @@ module
 
 public import TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch
 public import TauCeti.Algebra.Homology.Ext.Line.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line-integration compatibility and retractions for the finite Leray–Hirsch property
 
 This file connects the finite Leray–Hirsch property
-(`TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch`) with line integration along an abstract
-projective line formula (`TauCeti.Algebra.Homology.Ext.Line.Integration`), providing the
-finite-sum and Thom-type line retraction steps used to descend `IsFiniteLerayHirsch` across
-products with `ℙ¹`.
+({module}`TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch`) with line integration along an abstract
+projective line formula ({module}`TauCeti.Algebra.Homology.Ext.Line.Integration`), providing the
+finite-sum and Thom-type line retraction steps used to descend
+{name}`CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch` across products with $`\mathbb{P}^1`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.TotalExt.lerayHirsch_lineIntegrate`,
-  `CategoryTheory.Abelian.TotalExt.lerayHirsch_lineBaseCoeff`: `lerayHirsch Φ θ N` applied after
-  componentwise `lineIntegrate hL` (resp. `lineBaseCoeff hL`) equals `lineIntegrate hF` (resp.
-  `lineBaseCoeff hF`) applied after `DirectSum.toAddMonoid g'`.
-* `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_sum_lineRetract`: descent of
-  `IsFiniteLerayHirsch` from `N'` to `N` when a finite sum `∑ j ∈ t, r j (s j x)` equals
-  `P(x) · (η + P(ξ))` and the line formula holds at `N`.
-* `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_lineRetract`: single-operation Thom
-  retraction specialization with `r (s x) = P(x) · η` when the line formula holds at `N`.
+* {forward}`CategoryTheory.Abelian.TotalExt.lerayHirsch_lineIntegrate`,
+  {forward}`CategoryTheory.Abelian.TotalExt.lerayHirsch_lineBaseCoeff`:
+  $`\operatorname{lerayHirsch}(\Phi, \theta, N)` applied after componentwise
+  {name}`CategoryTheory.Abelian.TotalExt.lineIntegrate` for $`hL` (resp.
+  {name}`CategoryTheory.Abelian.TotalExt.lineBaseCoeff` for $`hL`) equals
+  {name}`CategoryTheory.Abelian.TotalExt.lineIntegrate` for $`hF` (resp.
+  {name}`CategoryTheory.Abelian.TotalExt.lineBaseCoeff` for $`hF`) applied after
+  {name}`DirectSum.toAddMonoid` of $`g'`.
+* {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_sum_lineRetract`: descent of
+  {name}`CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch` from $`N'` to $`N` when a finite sum
+  $`\sum_{j \in t} r_j(s_j(x))` equals $`P(x) \cdot (\eta + P(\xi))` and the line formula holds at
+  $`N`.
+* {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_of_lineRetract`: single-operation
+  Thom retraction specialization with $`r(s(x)) = P(x) \cdot \eta` when the line formula holds at
+  $`N`.
 
 ## References
 
 * SGA 5, Exposé VII (the projective bundle formula).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Univ. Press, 1994, §3.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Univ. Press, 1994, §3.4.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicComparison/Duality/LineIntegration.lean`
-(`New.Variety.ComparedTheory.isFiniteLerayHirsch_of_integrate_params`) and
-`src/Lib/PadicComparison/Duality/GoodPairs.lean`
-(`New.Variety.ComparedTheory.isFiniteLerayHirsch_of_prod_projLine`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicComparison/Duality/LineIntegration.lean][LineIntegration]
+(the source's line-integration descent theorem for finite Leray–Hirsch) and
+[src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs]
+(the source's descent theorem for finite Leray–Hirsch across products with the projective line).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LineIntegration]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/LineIntegration.lean
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
 -/
 
 public section
@@ -64,10 +77,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   {I : Type uI} [DecidableEq I] {L : C} {F : D} (θ : I → TotalExt.{w'} (Φ.obj L) F)
   {ηL : TotalExt.{w₁} (P.obj L) (P.obj L)} {ηF : TotalExt.{w₂} (Q.obj F) (Q.obj F)}
 
-/-- Compatibility of `lerayHirsch` with `lineIntegrate`: if each summand map `g' i` intertwines
-`lineMap P ηL N` and `lineMap Q ηF (Φ.obj N)` along `x ↦ comp (map Φ x) (θ i)`, then
-`lerayHirsch Φ θ N` applied after componentwise `lineIntegrate hL` equals `lineIntegrate hF`
-applied after `DirectSum.toAddMonoid g'`. -/
+/-- Compatibility of {name}`lerayHirsch` with {name}`lineIntegrate`: if each summand map $`g'(i)`
+intertwines {lean}`lineMap P ηL N` and {lean}`lineMap Q ηF (Φ.obj N)` along
+$`x \mapsto \operatorname{comp}(\operatorname{map}(\Phi, x), \theta(i))`, then
+{lean}`lerayHirsch Φ θ N` applied after componentwise {lean}`lineIntegrate hL` equals
+{lean}`lineIntegrate hF` applied after {lean}`DirectSum.toAddMonoid g'`. -/
 theorem lerayHirsch_lineIntegrate {N : C}
     (hL : Function.Bijective (lineMap P ηL N))
     (hF : Function.Bijective (lineMap Q ηF (Φ.obj N)))
@@ -85,9 +99,10 @@ theorem lerayHirsch_lineIntegrate {N : C}
         (fun a b ↦ by simpa [lineMap_apply] using hg i a b) x
   | add w₁ w₂ h₁ h₂ => simp [h₁, h₂]
 
-/-- Compatibility of `lerayHirsch` with `lineBaseCoeff`: under the same intertwining hypothesis as
-`lerayHirsch_lineIntegrate`, `lerayHirsch Φ θ N` applied after componentwise `lineBaseCoeff hL`
-equals `lineBaseCoeff hF` applied after `DirectSum.toAddMonoid g'`. -/
+/-- Compatibility of {name}`lerayHirsch` with {name}`lineBaseCoeff`: under the same intertwining
+hypothesis as {name}`lerayHirsch_lineIntegrate`, {lean}`lerayHirsch Φ θ N` applied after
+componentwise {lean}`lineBaseCoeff hL` equals {lean}`lineBaseCoeff hF` applied after
+{lean}`DirectSum.toAddMonoid g'`. -/
 theorem lerayHirsch_lineBaseCoeff {N : C}
     (hL : Function.Bijective (lineMap P ηL N))
     (hF : Function.Bijective (lineMap Q ηF (Φ.obj N)))
@@ -105,12 +120,13 @@ theorem lerayHirsch_lineBaseCoeff {N : C}
         (fun a b ↦ by simpa [lineMap_apply] using hg i a b) x
   | add w₁ w₂ h₁ h₂ => simp [h₁, h₂]
 
-/-- Descent of `IsFiniteLerayHirsch` via a finite-sum line retraction: assuming the line formulas
-`hL`, `hF` hold at `N` and each `g' i` intertwines the line maps (`hg`), if
-`∑ j ∈ t, r j (s j x) = P(x) · (ηL + P(ξL))` and `∑ j ∈ t, r' j (s' j y) = Q(y) · (ηF + Q(ξF))`,
-with each `s' j` compatible with `lerayHirsch` and each `r' j` compatible with `lerayHirsch`
-through `DirectSum.toAddMonoid g'`, then `IsFiniteLerayHirsch Φ θ N'` implies
-`IsFiniteLerayHirsch Φ θ N`. -/
+/-- Descent of {name}`IsFiniteLerayHirsch` via a finite-sum line retraction: assuming the line
+formulas {lean}`hL`, {lean}`hF` hold at {lean}`N` and each $`g'(i)` intertwines the line maps
+({lean}`hg`), if $`\sum_{j \in t} r_j(s_j(x)) = P(x) \cdot (\eta_L + P(\xi_L))` and
+$`\sum_{j \in t} r'_j(s'_j(y)) = Q(y) \cdot (\eta_F + Q(\xi_F))`, with each $`s'_j` compatible with
+{name}`lerayHirsch` and each $`r'_j` compatible with {name}`lerayHirsch` through
+{lean}`DirectSum.toAddMonoid g'`, then {lean}`IsFiniteLerayHirsch Φ θ N'` implies
+{lean}`IsFiniteLerayHirsch Φ θ N`. -/
 theorem isFiniteLerayHirsch_of_sum_lineRetract {J : Type uJ} (t : Finset J) {N N' : C}
     (hL : Function.Bijective (lineMap P ηL N))
     (hF : Function.Bijective (lineMap Q ηF (Φ.obj N)))
@@ -142,11 +158,12 @@ theorem isFiniteLerayHirsch_of_sum_lineRetract {J : Type uJ} (t : Finset J) {N N
       congr 1; ext i; simp)
     hs hN'
 
-/-- **Abstract Thom retraction for `IsFiniteLerayHirsch`.** Assuming the line formulas `hL`, `hF`
-hold at `N` and each `g' i` intertwines the line maps (`hg`), if a single pair `(r, s)` and
-`(r', s')` satisfies `r (s x) = P(x) · ηL` and `r' (s' y) = Q(y) · ηF`, with `s'` compatible with
-`lerayHirsch` and `r'` compatible with `lerayHirsch` through `DirectSum.toAddMonoid g'`, then
-`IsFiniteLerayHirsch Φ θ N'` implies `IsFiniteLerayHirsch Φ θ N`. -/
+/-- *Abstract Thom retraction for {name}`IsFiniteLerayHirsch`.* Assuming the line formulas
+{lean}`hL`, {lean}`hF` hold at {lean}`N` and each $`g'(i)` intertwines the line maps ({lean}`hg`),
+if a single pair $`(r, s)` and $`(r', s')` satisfies $`r(s(x)) = P(x) \cdot \eta_L` and
+$`r'(s'(y)) = Q(y) \cdot \eta_F`, with {lean}`s'` compatible with {name}`lerayHirsch` and {lean}`r'`
+compatible with {name}`lerayHirsch` through {lean}`DirectSum.toAddMonoid g'`, then
+{lean}`IsFiniteLerayHirsch Φ θ N'` implies {lean}`IsFiniteLerayHirsch Φ θ N`. -/
 theorem isFiniteLerayHirsch_of_lineRetract {N N' : C}
     (hL : Function.Bijective (lineMap P ηL N))
     (hF : Function.Bijective (lineMap Q ηF (Φ.obj N)))

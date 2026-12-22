@@ -10,90 +10,99 @@ public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Homotopy
 public import TauCeti.Algebra.Homology.AInfinity.Bimodule.Hom.Ungraded
 import TauCeti.Algebra.CharP.NegOnePow
 import TauCeti.LinearAlgebra.Multilinear.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forgetting the grading of a morphism of `A∞` bimodules in characteristic two
+# Forgetting the grading of a morphism of $`A_\infty` bimodules in characteristic two
 
-Over a ring of characteristic two, a `ℤ`-graded `A∞` bimodule over nonunital DG algebras `(A, dA)`
-and `(B, dB)` is an ungraded `A∞` bimodule with the same operations
-(`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`), a type `AA` bimodule of bordered
-Heegaard Floer homology. This file does the same for morphisms: a morphism `f : M → N` of graded
-`A∞` bimodules (`TauCeti.AInfinityBimoduleHom`) is a morphism of the ungraded bimodules
-(`TauCeti.UngradedAInfinityBimoduleHom`) whose component `f_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` is
-the unsuspended component `f.component i j x a b`
-(`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`). This is the two-sided counterpart
-of `TauCeti.AInfinityRightModuleHom.toUngradedAInfinityRightModuleHom`.
+Over a ring of characteristic two, a $`\mathbb{Z}`-graded $`A_\infty` bimodule over nonunital DG
+algebras $`(A, dA)` and $`(B, dB)` is an ungraded $`A_\infty` bimodule with the same operations
+({name}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`), a type AA bimodule of bordered
+Heegaard Floer homology. This file does the same for morphisms: a morphism $`f : M \to N` of graded
+$`A_\infty` bimodules ({name}`TauCeti.AInfinityBimoduleHom`) is a morphism of the ungraded bimodules
+({name}`TauCeti.UngradedAInfinityBimoduleHom`) whose component
+$`f_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` is the unsuspended component
+{name}`TauCeti.AInfinityBimoduleHom.component` of $`f` at $`i`, $`j`, $`x`, $`a` and $`b`
+({forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`). This is the two-sided
+counterpart of
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.ForgetGrading")}`TauCeti.AInfinityRightModuleHom.toUngradedAInfinityRightModuleHom`.
 
 The relations of the ungraded morphism are the components of the equation
-`NN.taylor ∘ f.barMap = f.taylor ∘ MM.barDifferential` on pure words
-`a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ`, as for the bimodules themselves:
+$`\operatorname{taylor}(NN) \circ \operatorname{barMap}(f) = \operatorname{taylor}(f) \circ \operatorname{barDifferential}(MM)`
+on pure words $`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j`, as for the bimodules themselves:
 
-* the bar map deconcatenates both words and applies the Taylor map of `f` to the inner pieces
-  (`TauCeti.AInfinityBimoduleHom.barMap_tmul_subword`), so the left side gives the composite terms
-  of the operations of `N` after `f`;
-* the bar differential of `M` gives the composite terms of `f` after the operations of `M`, and the
-  terms in which the bar differentials of the DG algebras act on the left or the right word: the
+* the bar map deconcatenates both words and applies the Taylor map of $`f` to the inner pieces
+  ({name}`TauCeti.AInfinityBimoduleHom.barMap_tmul_subword`), so the left side gives the composite
+  terms of the operations of $`N` after $`f`;
+* the bar differential of $`M` gives the composite terms of $`f` after the operations of $`M`, and
+  the terms in which the bar differentials of the DG algebras act on the left or the right word: the
   differential and product terms of the ungraded relation.
 
 In characteristic two every Koszul twist is the identity, so on pure words the Taylor maps are the
-unsuspended components, and no homogeneity of the inputs is needed. Forgetting the grading sends
-the identity morphism to the identity morphism
-(`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_id`) and composites to composites
-(`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_comp`): the Taylor map of `g ∘ f` is
-that of `g` after the bar map of `f`, which on a pure word gives the composite terms of the
-unsuspended components.
+unsuspended components, and no homogeneity of the inputs is needed. Forgetting the grading sends the
+identity morphism to the identity morphism
+({forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_id`) and composites to
+composites ({forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_comp`): the Taylor
+map of $`g \circ f` is that of $`g` after the bar map of $`f`, which on a pure word gives the
+composite terms of the unsuspended components.
 
-The same holds for homotopies. A homotopy `H` between `f` and `g`
-(`TauCeti.AInfinityBimoduleHom.Homotopy`) is a homotopy between the ungraded morphisms
-(`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`), with the unsuspended components
-`H.component i j x a b` (`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`). Its
-relations are the components of the homotopy equation
-`f.taylor - g.taylor = NN.taylor ∘ H.barMap + H.taylor ∘ MM.barDifferential` on pure words. Two
-signs of the graded equation disappear in characteristic two: the Koszul twist that the bar map of
-`H` carries on the left word, as an odd map passing the left inputs, and the sign of `g` in
-`f - g`. Forgetting the grading preserves the zero homotopy, reversal and concatenation, and the
-composites of homotopies with morphisms: the forgotten postcomposite and precomposite have the
-components of the postcomposite and precomposite of the forgotten homotopy.
+The same holds for homotopies. A homotopy $`H` between $`f` and $`g`
+({name}`TauCeti.AInfinityBimoduleHom.Homotopy`) is a homotopy between the ungraded morphisms
+({name}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`), with the unsuspended components
+{name}`TauCeti.AInfinityBimoduleHom.Homotopy.component` of $`H` at $`i`, $`j`, $`x`, $`a` and $`b`
+({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`). Its relations are the
+components of the homotopy equation
+$`\operatorname{taylor}(f) - \operatorname{taylor}(g) = \operatorname{taylor}(NN) \circ \operatorname{barMap}(H) + \operatorname{taylor}(H) \circ \operatorname{barDifferential}(MM)`
+on pure words. Two signs of the graded equation disappear in characteristic two: the Koszul twist
+that the bar map of $`H` carries on the left word, as an odd map passing the left inputs, and the
+sign of $`g` in $`f - g`. Forgetting the grading preserves the zero homotopy, reversal and
+concatenation, and the composites of homotopies with morphisms: the forgotten postcomposite and
+precomposite have the components of the postcomposite and precomposite of the forgotten homotopy.
 
 ## Main definitions
 
-* `TauCeti.AInfinityBimoduleHom.ungradedMap`: the unsuspended components of a morphism as
+* {forward}`TauCeti.AInfinityBimoduleHom.ungradedMap`: the unsuspended components of a morphism as
   multilinear maps in the left and in the right inputs with values in linear maps.
-* `TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`: in characteristic two, a morphism
-  of `A∞` bimodules over nonunital DG algebras as a morphism of the ungraded bimodules.
-* `TauCeti.AInfinityBimoduleHom.Homotopy.ungradedMap`: the unsuspended components of a homotopy in
-  the same form.
-* `TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`: in characteristic two, a homotopy of
-  morphisms of `A∞` bimodules over nonunital DG algebras as a homotopy of the ungraded morphisms.
+* {forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom`: in characteristic two, a
+  morphism of $`A_\infty` bimodules over nonunital DG algebras as a morphism of the ungraded
+  bimodules.
+* {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.ungradedMap`: the unsuspended components of a
+  homotopy in the same form.
+* {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy`: in characteristic two, a
+  homotopy of morphisms of $`A_\infty` bimodules over nonunital DG algebras as a homotopy of the
+  ungraded morphisms.
 
 ## Main results
 
-* `TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_map`: the components of the
+* {forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_map`: the components of the
   ungraded morphism are the unsuspended components of the graded morphism.
-* `TauCeti.AInfinityBimoduleHom.taylor_tmul_of_tprod_eq_toUngradedAInfinityBimoduleHom_map`: on a
-  pure word, the Taylor map is a component of the ungraded morphism.
-* `TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_id` and
-  `TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_comp`: forgetting the grading
-  preserves identities and composition.
-* `TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_map`: the components of the ungraded
-  homotopy are the unsuspended components of the graded homotopy.
-* `TauCeti.AInfinityBimoduleHom.Homotopy.taylor_tmul_of_tprod_eq_toUngradedHomotopy_map`: on a pure
-  word, the Taylor map of a homotopy is a component of the ungraded homotopy.
-* `TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_refl`, `toUngradedHomotopy_symm` and
-  `toUngradedHomotopy_trans`: forgetting the grading preserves the zero homotopy, reversal and
-  concatenation.
-* `TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_compRight_map` and
-  `toUngradedHomotopy_compLeft_map`: forgetting the grading preserves the composites of homotopies
-  with morphisms.
+* {forward}`TauCeti.AInfinityBimoduleHom.taylor_tmul_of_tprod_eq_toUngradedAInfinityBimoduleHom_map`:
+  on a pure word, the Taylor map is a component of the ungraded morphism.
+* {forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_id` and
+  {forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_comp`: forgetting the
+  grading preserves identities and composition.
+* {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_map`: the components of the
+  ungraded homotopy are the unsuspended components of the graded homotopy.
+* {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.taylor_tmul_of_tprod_eq_toUngradedHomotopy_map`:
+  on a pure word, the Taylor map of a homotopy is a component of the ungraded homotopy.
+* {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_refl`,
+  {forward (full := TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_symm)}`toUngradedHomotopy_symm`
+  and
+  {forward (full := TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_trans)}`toUngradedHomotopy_trans`:
+  forgetting the grading preserves the zero homotopy, reversal and concatenation.
+* {forward}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_compRight_map` and
+  {forward (full := TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_compLeft_map)}`toUngradedHomotopy_compLeft_map`:
+  forgetting the grading preserves the composites of homotopies with morphisms.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type `AA` bimodules over `𝔽₂` and
-  their morphisms).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy Appl. **3**
-  (2001), 1–35, Sections 4–5 (morphisms of `A∞` modules and bimodules).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2 (type
+  AA bimodules over $`\mathbb{F}_2` and their morphisms).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology Homotopy Appl. *3*
+  (2001), 1–35, Sections 4–5 (morphisms of $`A_\infty` modules and bimodules).
 -/
 
 public section
@@ -115,11 +124,11 @@ variable [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
   {AA : AInfinityAlgebra R A} {BB : AInfinityAlgebra R B} {MM : AInfinityBimodule AA BB M}
   {NN : AInfinityBimodule AA BB N} (f : AInfinityBimoduleHom MM NN)
 
-/-- The unsuspended component `f_{i,1,j}` of a morphism of `A∞` bimodules, with its `i` left inputs
-first and its `j` right inputs second: a multilinear map in the left inputs with values in the
-multilinear maps in the right inputs with values in the linear maps between the bimodules. This is
-the form of the components of a morphism of ungraded `A∞` bimodules
-(`TauCeti.UngradedAInfinityBimoduleHom`). -/
+/-- The unsuspended component $`f_{i,1,j}` of a morphism of $`A_\infty` bimodules, with its
+{lean}`i` left inputs first and its {lean}`j` right inputs second: a multilinear map in the left
+inputs with values in the multilinear maps in the right inputs with values in the linear maps
+between the bimodules. This is the form of the components of a morphism of ungraded $`A_\infty`
+bimodules ({name}`TauCeti.UngradedAInfinityBimoduleHom`). -/
 noncomputable def ungradedMap (i j : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (M →ₗ[R] N)) :=
@@ -143,9 +152,10 @@ namespace Homotopy
 
 variable {f g : AInfinityBimoduleHom MM NN} (H : Homotopy f g)
 
-/-- The unsuspended component `h_{i,1,j}` of a homotopy of morphisms of `A∞` bimodules, with its `i`
-left inputs first and its `j` right inputs second. This is the form of the components of a homotopy
-of morphisms of ungraded `A∞` bimodules (`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`). -/
+/-- The unsuspended component $`h_{i,1,j}` of a homotopy of morphisms of $`A_\infty` bimodules, with
+its {lean}`i` left inputs first and its {lean}`j` right inputs second. This is the form of the
+components of a homotopy of morphisms of ungraded $`A_\infty` bimodules
+({name}`TauCeti.UngradedAInfinityBimoduleHom.Homotopy`). -/
 noncomputable def ungradedMap (i j : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin i => A)
       (MultilinearMap (RingHom.id R) (fun _ : Fin j => B) (M →ₗ[R] N)) :=
@@ -179,10 +189,10 @@ variable [Ring A] [Algebra R A] [Ring B] [Algebra R B]
   {MM : AInfinityBimodule hA.toAInfinityAlgebra hB.toAInfinityAlgebra M}
   {NN : AInfinityBimodule hA.toAInfinityAlgebra hB.toAInfinityAlgebra N}
 
-/-- In characteristic two, the unsuspended components of a morphism of `A∞` bimodules over DG
-algebras satisfy the relations of a morphism of ungraded `A∞` bimodules: they are the Taylor
-component of the equation `NN.taylor ∘ f.barMap = f.taylor ∘ MM.barDifferential` on a pure word,
-each term of which occurs twice. -/
+/-- In characteristic two, the unsuspended components of a morphism of $`A_\infty` bimodules over DG
+algebras satisfy the relations of a morphism of ungraded $`A_\infty` bimodules: they are the Taylor
+component of the equation {lean}`NN.taylor ∘ f.barMap = f.taylor ∘ MM.barDifferential` on a pure
+word, each term of which occurs twice. -/
 private theorem stasheff_ungradedMap [CharP R 2] (f : AInfinityBimoduleHom MM NN) (i j : ℕ)
     (a : Fin i → A) (b : Fin j → B) (x : M) :
     ungradedBimoduleComp f.ungradedMap MM.ungradedAct i j a b x +
@@ -212,14 +222,15 @@ private theorem stasheff_ungradedMap [CharP R 2] (f : AInfinityBimoduleHom MM NN
       (C + C) + ((DA + DA) + (MA + MA) + ((DB + DB) + (MB + MB))) := by abel
     _ = 0 := by simp only [add_self_eq_zero_of_charTwo R]
 
-/-- **Forgetting the grading of a morphism of `A∞` bimodules in characteristic two.** Over a ring
-of characteristic two, a morphism `f` of `ℤ`-graded `A∞` bimodules over nonunital DG algebras
-`(A, dA)` on the left and `(B, dB)` on the right is a morphism of the ungraded `A∞` bimodules
-(`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`) with the same components:
-`f_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` is `f.component i j x a b`
-(`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_map`). Its relations are the
-components of the equation `NN.taylor ∘ f.barMap = f.taylor ∘ MM.barDifferential` on pure words:
-in characteristic two the Koszul twists of the suspension are the identity, and the bar
+/-- *Forgetting the grading of a morphism of $`A_\infty` bimodules in characteristic two.* Over a
+ring of characteristic two, a morphism {lean}`f` of $`\mathbb{Z}`-graded $`A_\infty` bimodules over
+nonunital DG algebras {lean}`(A, dA)` on the left and {lean}`(B, dB)` on the right is a morphism of
+the ungraded $`A_\infty` bimodules ({name}`TauCeti.AInfinityBimodule.toUngradedAInfinityBimodule`)
+with the same components: $`f_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` is
+{name}`TauCeti.AInfinityBimoduleHom.component` of $`f` at $`i`, $`j`, $`x`, $`a` and $`b`
+({forward}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_map`). Its relations are the
+components of the equation {lean}`NN.taylor ∘ f.barMap = f.taylor ∘ MM.barDifferential` on pure
+words: in characteristic two the Koszul twists of the suspension are the identity, and the bar
 differentials of the DG algebras replace a letter by its differential or two adjacent letters by
 their product. No homogeneity is needed. -/
 noncomputable def toUngradedAInfinityBimoduleHom [CharP R 2] (f : AInfinityBimoduleHom MM NN) :
@@ -231,22 +242,24 @@ noncomputable def toUngradedAInfinityBimoduleHom [CharP R 2] (f : AInfinityBimod
       AInfinityBimodule.toUngradedAInfinityBimodule_act_eq]
     exact f.stasheff_ungradedMap i j a b x
 
-/-- The component `f_{i,1,j}` of the ungraded morphism is the unsuspended component of `f` with `i`
-left and `j` right inputs. -/
+/-- The component $`f_{i,1,j}` of the ungraded morphism is the unsuspended component of {lean}`f`
+with {lean}`i` left and {lean}`j` right inputs. -/
 @[simp]
 theorem toUngradedAInfinityBimoduleHom_map [CharP R 2] (f : AInfinityBimoduleHom MM NN) (i j : ℕ)
     (a : Fin i → A) (b : Fin j → B) (x : M) :
     f.toUngradedAInfinityBimoduleHom.map i j a b x = f.component i j x a b :=
   f.ungradedMap_apply i j a b x
 
-/-- The component of the ungraded morphism with no algebra inputs is the linear part of `f`. -/
+/-- The component of the ungraded morphism with no algebra inputs is the linear part of {lean}`f`.
+-/
 theorem toUngradedAInfinityBimoduleHom_map_zero_zero [CharP R 2] (f : AInfinityBimoduleHom MM NN)
     (a : Fin 0 → A) (b : Fin 0 → B) (x : M) :
     f.toUngradedAInfinityBimoduleHom.map 0 0 a b x = f.linearPart x := by
   rw [toUngradedAInfinityBimoduleHom_map, component_zero_zero_apply, taylor_one_tmul_tmul_one]
 
-/-- In characteristic two, the Taylor map of `f` on a pure word `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ` is the
-component `f_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` of the ungraded morphism. -/
+/-- In characteristic two, the Taylor map of {lean}`f` on a pure word
+$`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j` is the component
+$`f_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` of the ungraded morphism. -/
 theorem taylor_tmul_of_tprod_eq_toUngradedAInfinityBimoduleHom_map [CharP R 2]
     (f : AInfinityBimoduleHom MM NN) (i j : ℕ) (a : Fin i → A) (b : Fin j → B) (x : M) :
     f.taylor ((TensorWords.of R A i (PiTensorProduct.tprod R a) ⊗ₜ x) ⊗ₜ
@@ -254,7 +267,7 @@ theorem taylor_tmul_of_tprod_eq_toUngradedAInfinityBimoduleHom_map [CharP R 2]
       f.toUngradedAInfinityBimoduleHom.map i j a b x := by
   rw [taylor_tmul_of_tprod_of_charTwo, ungradedMap_apply, toUngradedAInfinityBimoduleHom_map]
 
-/-- **Forgetting the grading preserves identities.** -/
+/-- *Forgetting the grading preserves identities.* -/
 @[simp]
 theorem toUngradedAInfinityBimoduleHom_id [CharP R 2] :
     (AInfinityBimoduleHom.id MM).toUngradedAInfinityBimoduleHom =
@@ -268,7 +281,7 @@ theorem toUngradedAInfinityBimoduleHom_id [CharP R 2] :
       UngradedAInfinityBimoduleHom.id_map_eq_zero h]
     simp only [zero_apply, LinearMap.zero_apply]
 
-/-- **Forgetting the grading preserves composition**, over a ring of characteristic two. -/
+/-- *Forgetting the grading preserves composition*, over a ring of characteristic two. -/
 @[simp]
 theorem toUngradedAInfinityBimoduleHom_comp [CharP R 2] {P : Type*} [AddCommGroup P] [Module R P]
     {PP : AInfinityBimodule hA.toAInfinityAlgebra hB.toAInfinityAlgebra P}
@@ -293,10 +306,11 @@ namespace Homotopy
 
 variable [CharP R 2] {f g : AInfinityBimoduleHom MM NN}
 
-/-- In characteristic two, the unsuspended components of a homotopy between morphisms of `A∞`
-bimodules over DG algebras satisfy the relations of a homotopy of morphisms of ungraded `A∞`
+/-- In characteristic two, the unsuspended components of a homotopy between morphisms of $`A_\infty`
+bimodules over DG algebras satisfy the relations of a homotopy of morphisms of ungraded $`A_\infty`
 bimodules: they are the Taylor component of the equation
-`f.taylor - g.taylor = NN.taylor ∘ H.barMap + H.taylor ∘ MM.barDifferential` on a pure word. -/
+{lean}`f.taylor - g.taylor = NN.taylor ∘ H.barMap + H.taylor ∘ MM.barDifferential` on a pure word.
+-/
 private theorem stasheff_ungradedMap (H : Homotopy f g) (i j : ℕ) (a : Fin i → A) (b : Fin j → B)
     (x : M) :
     ungradedBimoduleComp H.ungradedMap MM.ungradedAct i j a b x +
@@ -321,15 +335,17 @@ private theorem stasheff_ungradedMap (H : Homotopy f g) (i j : ℕ) (a : Fin i �
   rw [h]
   abel
 
-/-- **Forgetting the grading of a homotopy of `A∞` bimodule morphisms in characteristic two.**
-Over a ring of characteristic two, a homotopy `H` between morphisms `f` and `g` of `ℤ`-graded `A∞`
-bimodules over nonunital DG algebras `(A, dA)` on the left and `(B, dB)` on the right is a homotopy
-between the ungraded morphisms `f.toUngradedAInfinityBimoduleHom` and
-`g.toUngradedAInfinityBimoduleHom`, with the same components: `h_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)`
-is `H.component i j x a b` (`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_map`). Its
-relations are the components of the homotopy equation
-`f.taylor - g.taylor = NN.taylor ∘ H.barMap + H.taylor ∘ MM.barDifferential` on pure words, in which
-every Koszul sign, including that of the odd map passing the left inputs, is `1`. -/
+/-- *Forgetting the grading of a homotopy of $`A_\infty` bimodule morphisms in characteristic two.*
+Over a ring of characteristic two, a homotopy {lean}`H` between morphisms {lean}`f` and {lean}`g` of
+$`\mathbb{Z}`-graded $`A_\infty` bimodules over nonunital DG algebras {lean}`(A, dA)` on the left
+and {lean}`(B, dB)` on the right is a homotopy between the ungraded morphisms
+{lean}`f.toUngradedAInfinityBimoduleHom` and {lean}`g.toUngradedAInfinityBimoduleHom`, with the same
+components: $`h_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` is
+{name}`TauCeti.AInfinityBimoduleHom.Homotopy.component` of $`H` at $`i`, $`j`, $`x`, $`a` and $`b`
+({forward}`TauCeti.AInfinityBimoduleHom.Homotopy.toUngradedHomotopy_map`). Its relations are the
+components of the homotopy equation
+{lean}`f.taylor - g.taylor = NN.taylor ∘ H.barMap + H.taylor ∘ MM.barDifferential` on pure words, in
+which every Koszul sign, including that of the odd map passing the left inputs, is $`1`. -/
 noncomputable def toUngradedHomotopy (H : Homotopy f g) :
     UngradedAInfinityBimoduleHom.Homotopy f.toUngradedAInfinityBimoduleHom
       g.toUngradedAInfinityBimoduleHom where
@@ -339,15 +355,16 @@ noncomputable def toUngradedHomotopy (H : Homotopy f g) :
       AInfinityBimodule.toUngradedAInfinityBimodule_act_eq]
     exact H.stasheff_ungradedMap i j a b x
 
-/-- The component `h_{i,1,j}` of the ungraded homotopy is the unsuspended component of `H` with `i`
-left and `j` right inputs. -/
+/-- The component $`h_{i,1,j}` of the ungraded homotopy is the unsuspended component of {lean}`H`
+with {lean}`i` left and {lean}`j` right inputs. -/
 @[simp]
 theorem toUngradedHomotopy_map (H : Homotopy f g) (i j : ℕ) (a : Fin i → A) (b : Fin j → B)
     (x : M) : H.toUngradedHomotopy.map i j a b x = H.component i j x a b :=
   H.ungradedMap_apply i j a b x
 
-/-- In characteristic two, the Taylor map of a homotopy `H` on a pure word `a₁ ⋯ aᵢ ⊗ x ⊗ b₁ ⋯ bⱼ`
-is the component `h_{i,1,j}(a₁, …, aᵢ, x, b₁, …, bⱼ)` of the ungraded homotopy. -/
+/-- In characteristic two, the Taylor map of a homotopy {lean}`H` on a pure word
+$`a_1 \cdots a_i \otimes x \otimes b_1 \cdots b_j` is the component
+$`h_{i,1,j}(a_1, \ldots, a_i, x, b_1, \ldots, b_j)` of the ungraded homotopy. -/
 theorem taylor_tmul_of_tprod_eq_toUngradedHomotopy_map (H : Homotopy f g) (i j : ℕ) (a : Fin i → A)
     (b : Fin j → B) (x : M) :
     H.taylor ((TensorWords.of R A i (PiTensorProduct.tprod R a) ⊗ₜ x) ⊗ₜ
@@ -355,7 +372,7 @@ theorem taylor_tmul_of_tprod_eq_toUngradedHomotopy_map (H : Homotopy f g) (i j :
       H.toUngradedHomotopy.map i j a b x := by
   rw [taylor_tmul_of_tprod_of_charTwo, ungradedMap_apply, toUngradedHomotopy_map]
 
-/-- **Forgetting the grading preserves the zero homotopy.** -/
+/-- *Forgetting the grading preserves the zero homotopy.* -/
 @[simp]
 theorem toUngradedHomotopy_refl (f : AInfinityBimoduleHom MM NN) :
     (refl f).toUngradedHomotopy =
@@ -363,15 +380,15 @@ theorem toUngradedHomotopy_refl (f : AInfinityBimoduleHom MM NN) :
   ext i j a b x
   simp
 
-/-- **Forgetting the grading preserves reversal of homotopies.** In characteristic two the
-reversed graded homotopy, with negated components, has the same components as `H`. -/
+/-- *Forgetting the grading preserves reversal of homotopies.* In characteristic two the
+reversed graded homotopy, with negated components, has the same components as {lean}`H`. -/
 @[simp]
 theorem toUngradedHomotopy_symm (H : Homotopy f g) :
     H.symm.toUngradedHomotopy = H.toUngradedHomotopy.symm := by
   ext i j a b x
   simp [neg_eq_self_of_charTwo R]
 
-/-- **Forgetting the grading preserves concatenation of homotopies.** -/
+/-- *Forgetting the grading preserves concatenation of homotopies.* -/
 @[simp]
 theorem toUngradedHomotopy_trans {k : AInfinityBimoduleHom MM NN} (H : Homotopy f g)
     (H' : Homotopy g k) :
@@ -379,8 +396,8 @@ theorem toUngradedHomotopy_trans {k : AInfinityBimoduleHom MM NN} (H : Homotopy 
   ext i j a b x
   simp
 
-/-- **Forgetting the grading preserves postcomposition of homotopies.** The two homotopies are
-between morphisms which agree by `TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_comp`
+/-- *Forgetting the grading preserves postcomposition of homotopies.* The two homotopies are between
+morphisms which agree by {name}`TauCeti.AInfinityBimoduleHom.toUngradedAInfinityBimoduleHom_comp`
 but are not the same terms, so their components are compared. -/
 theorem toUngradedHomotopy_compRight_map {P : Type*} [AddCommGroup P] [Module R P]
     {PP : AInfinityBimodule hA.toAInfinityAlgebra hB.toAInfinityAlgebra P} (H : Homotopy f g)
@@ -398,7 +415,7 @@ theorem toUngradedHomotopy_compRight_map {P : Type*} [AddCommGroup P] [Module R 
     TensorWords.of_tprod_eq_subword, TensorWords.of_tprod_eq_subword, barMap_tmul_subword]
   simp only [InternalGrading.koszulTwist_eq_id_of_charTwo, LinearMap.id_apply, map_sum, zero_add]
 
-/-- **Forgetting the grading preserves precomposition of homotopies.** As for postcomposition, the
+/-- *Forgetting the grading preserves precomposition of homotopies.* As for postcomposition, the
 components are compared. -/
 theorem toUngradedHomotopy_compLeft_map {L : Type*} [AddCommGroup L] [Module R L]
     {LL : AInfinityBimodule hA.toAInfinityAlgebra hB.toAInfinityAlgebra L} (H : Homotopy f g)

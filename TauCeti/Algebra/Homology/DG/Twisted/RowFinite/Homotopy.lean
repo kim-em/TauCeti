@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Continuation
 public import TauCeti.Algebra.Homology.DG.Twisted.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of row-finite twisted free modules
@@ -17,36 +20,40 @@ boundary of this map on generators is the difference of two continuation rows. T
 Leibniz rule extends this equation to a chain homotopy on the entire free left module,
 without any finiteness restriction on the generator sets.
 
-This is the free-module homotopy needed to compare choices of attaching cycles in cellular
-DG resolutions. It does not assert that the twisted modules are resolutions. For finite
-bases, the signed map and parametrized equation recover `homotopyMap` and
-`ParametrizedCocycle`, with the regular algebra as coefficients.
+This is the free-module homotopy needed to compare choices of attaching cycles in cellular DG
+resolutions. It does not assert that the twisted modules are resolutions. For finite bases, the
+signed map and parametrized equation recover {name (full := TauCeti.homotopyMap)}`homotopyMap` and
+{name (full := TauCeti.ParametrizedCocycle)}`ParametrizedCocycle`, with the regular algebra as
+coefficients.
 
 Parametrized cocycles compose like homotopies: they can be reversed
-(`TauCeti.RowFiniteParametrizedCocycle.symm`), concatenated
-(`TauCeti.RowFiniteParametrizedCocycle.trans`), and composed on either side with a continuation
-cocycle (`TauCeti.RowFiniteParametrizedCocycle.compLeft`,
-`TauCeti.RowFiniteParametrizedCocycle.compRight`).
+({forward}`TauCeti.RowFiniteParametrizedCocycle.symm`), concatenated
+({forward}`TauCeti.RowFiniteParametrizedCocycle.trans`), and composed on either side with a
+continuation cocycle ({forward}`TauCeti.RowFiniteParametrizedCocycle.compLeft`,
+{forward}`TauCeti.RowFiniteParametrizedCocycle.compRight`).
 
-Tensoring with a DG right module transports the homotopy to finite-support coefficient
-vectors. Since the signed row map is graded linear of odd degree, the coefficient factor
-carries its Koszul sign: `α ⊗ g ↦ (-1)^|α| α ⊗ H g`. The tensor differential then turns the
-free-module identity into `D ∘ H + H ∘ D = Ψ¹ - Ψ⁰` on coefficient vectors
-(`RowFiniteParametrizedCocycle.coefficientHomotopy_differential`). When the homotopy rows at the
-generators of a set `s` are carried by a set `t`, the coefficient homotopy sends the vectors
-carried by `s` to vectors carried by `t`
-(`TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_mem_supported`); in particular, when no
-entry raises the index by more than `s`, as over an algebra concentrated in degrees `≤ 0` with
-`s = 1` (`TauCeti.RowFiniteParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`), it raises the
-index filtration by at most `s`
-(`TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_mem_rowFiniteIndexFiltration`). For
-finite bases this coefficient homotopy is the existing `homotopyMap`.
+Tensoring with a DG right module transports the homotopy to finite-support coefficient vectors.
+Since the signed row map is graded linear of odd degree, the coefficient factor carries its Koszul
+sign: $`\alpha \otimes g \mapsto (-1)^{|\alpha|} \alpha \otimes H(g)`. The tensor differential then
+turns the free-module identity into $`D \circ H + H \circ D = \Psi^1 - \Psi^0` on coefficient
+vectors
+({forward (full := TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_differential)}`RowFiniteParametrizedCocycle.coefficientHomotopy_differential`).
+When the homotopy rows at the generators of a set $`s` are carried by a set $`t`, the coefficient
+homotopy sends the vectors carried by $`s` to vectors carried by $`t`
+({forward}`TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_mem_supported`); in particular,
+when no entry raises the index by more than $`s`, as over an algebra concentrated in degrees
+$`\le 0` with $`s = 1`
+({forward}`TauCeti.RowFiniteParametrizedCocycle.h_eq_zero_of_add_one_lt_of_nonpos`), it raises the
+index filtration by at most $`s`
+({forward}`TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_mem_rowFiniteIndexFiltration`).
+For finite bases this coefficient homotopy is the existing
+{name (full := TauCeti.homotopyMap)}`homotopyMap`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Section 1.4, Definition 1.11.
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public noncomputable section
@@ -91,8 +98,8 @@ theorem ext {η θ : RowFiniteParametrizedCocycle ν₀ ν₁}
   funext x
   exact Finsupp.ext (hh x)
 
-/-- A parametrized cocycle from homotopy rows `h x` of total degree `-indP x - 1`, the degrees of
-a homotopy, satisfying the generator equation. -/
+/-- A parametrized cocycle from homotopy rows $`h(x)` of total degree
+$`-\operatorname{indP}(x) - 1`, the degrees of a homotopy, satisfying the generator equation. -/
 def ofTotalGrading (h : P → Q →₀ A) (hh : ∀ x, h x ∈ rowFiniteTotalGrading 𝒜 indQ (-indP x - 1))
     (hhd : ∀ x, rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) mQ.m (h x) +
       rowFiniteSignedMap (𝒜 := 𝒜) h (mP.m x) = ν₁.ν x - ν₀.ν x) :
@@ -200,7 +207,7 @@ theorem parametrized_iff (h : P → Q →₀ A)
 
 /-! ### Composing parametrized cocycles -/
 
-/-- The homotopy rows of a parametrized cocycle have total degree `-indP x - 1`. -/
+/-- The homotopy rows of a parametrized cocycle have total degree {lean}`-indP x - 1`. -/
 theorem h_mem_rowFiniteTotalGrading (x : P) :
     η.h x ∈ rowFiniteTotalGrading 𝒜 indQ (-indP x - 1) := by
   rw [mem_rowFiniteTotalGrading_iff]
@@ -208,8 +215,9 @@ theorem h_mem_rowFiniteTotalGrading (x : P) :
   convert η.mem_graded x y using 2
   ring
 
-/-- Over an algebra concentrated in cohomological degrees `≤ 0`, a row-finite parametrized cocycle
-has no entries raising the index by more than one: `h x y` has degree `indQ y - indP x - 1`. -/
+/-- Over an algebra concentrated in cohomological degrees $`\le 0`, a row-finite parametrized
+cocycle has no entries raising the index by more than one: {lean}`η.h x y` has degree
+{lean}`indQ y - indP x - 1`. -/
 theorem h_eq_zero_of_add_one_lt_of_nonpos (h𝒜 : ∀ n, 0 < n → 𝒜 n = ⊥) {x : P} {y : Q}
     (hxy : indP x + 1 < indQ y) : η.h x y = 0 := by
   have hη := η.mem_graded x y
@@ -245,8 +253,8 @@ theorem trans_h {ν₂ : RowFiniteContinuationCocycle mP mQ}
 
 variable {S : Type uS} {indS : S → ℤ} {mS : RowFiniteTwistingCocycle 𝒜 d S indS}
 
-/-- A parametrized cocycle followed by a continuation cocycle `μ`: the homotopy rows are
-substituted into `μ`, joining `ν₀` then `μ` to `ν₁` then `μ`. -/
+/-- A parametrized cocycle followed by a continuation cocycle {lean}`μ`: the homotopy rows are
+substituted into {lean}`μ`, joining {lean}`ν₀` then {lean}`μ` to {lean}`ν₁` then {lean}`μ`. -/
 def compRight (μ : RowFiniteContinuationCocycle mQ mS) (hA : IsDGAlgebra 𝒜 d) :
     RowFiniteParametrizedCocycle (ν₀.comp μ hA) (ν₁.comp μ hA) :=
   ofTotalGrading (fun x ↦ Finsupp.linearCombination A μ.ν (η.h x))
@@ -262,8 +270,8 @@ theorem compRight_h (μ : RowFiniteContinuationCocycle mQ mS) (hA : IsDGAlgebra 
     (η.compRight μ hA).h x = Finsupp.linearCombination A μ.ν (η.h x) :=
   (rfl)
 
-/-- A continuation cocycle `κ` followed by a parametrized cocycle: the homotopy is applied to the
-rows of `κ`, joining `κ` then `ν₀` to `κ` then `ν₁`. -/
+/-- A continuation cocycle {lean}`κ` followed by a parametrized cocycle: the homotopy is applied to
+the rows of {lean}`κ`, joining {lean}`κ` then {lean}`ν₀` to {lean}`κ` then {lean}`ν₁`. -/
 def compLeft (κ : RowFiniteContinuationCocycle mS mP) (hA : IsDGAlgebra 𝒜 d) :
     RowFiniteParametrizedCocycle (κ.comp ν₀ hA) (κ.comp ν₁ hA) :=
   ofTotalGrading (fun s ↦ rowFiniteSignedMap (𝒜 := 𝒜) η.h (κ.ν s))
@@ -289,8 +297,9 @@ variable {M : Type uM} [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
   [SetLike.GradedSMul (InternalGrading.ofDecomposition 𝒜).opposite.piece ℳ]
 
 variable (ℳ) in
-/-- The homotopy rows tensored with right coefficients. A coefficient passes through with its
-Koszul sign, `α ⊗ g ↦ (-1)^|α| α ⊗ H g`, where `H` is the signed row map. -/
+/-- The homotopy rows tensored with right coefficients. A coefficient passes through with its Koszul
+sign, $`\alpha \otimes g \mapsto (-1)^{|\alpha|} \alpha \otimes H(g)`, where $`H` is the signed row
+map. -/
 def tensorHomotopy : BalancedTensorProduct R A M (P →₀ A) →ₗ[R]
     BalancedTensorProduct R A M (Q →₀ A) :=
   koszulMapRight ℳ (rowFiniteSignedMap_smul (𝒜 := 𝒜) η.h)
@@ -304,7 +313,7 @@ theorem tensorHomotopy_tmul (α : M) (g : P →₀ A) :
         (rowFiniteSignedMap (𝒜 := 𝒜) η.h g) :=
   koszulMapRight_tmul (rowFiniteSignedMap_smul (𝒜 := 𝒜) η.h) α g
 
-/-- On a homogeneous coefficient of degree `q`, the Koszul twist is the sign `(-1)^q`. -/
+/-- On a homogeneous coefficient of degree {lean}`q`, the Koszul twist is the sign $`(-1)^q`. -/
 theorem tensorHomotopy_tmul_of_mem {q : ℤ} {α : M} (hα : α ∈ ℳ q) (g : P →₀ A) :
     η.tensorHomotopy ℳ (tmul R A α g) =
       ((q.negOnePow : ℤ) : R) • tmul R A α (rowFiniteSignedMap (𝒜 := 𝒜) η.h g) :=
@@ -363,7 +372,8 @@ theorem coefficientHomotopy_single (x : P) (α : M) :
     tensorHomotopy_tmul, rowFiniteSignedMap_single_one, finsuppScalarRight_tmul]
 
 /-- The entry formula for an elementary coefficient vector:
-`H (α ⊗ x) y = (-1)^|α| α · h x y`, with the sign given by the Koszul twist. -/
+$`H(\alpha \otimes x)(y) = (-1)^{|\alpha|} \alpha \cdot h(x, y)`, with the sign given by the Koszul
+twist. -/
 @[simp]
 theorem coefficientHomotopy_single_apply (x : P) (α : M) (y : Q) :
     η.coefficientHomotopy ℳ (Finsupp.single x α) y =
@@ -387,9 +397,9 @@ theorem coefficientHomotopy_mem_totalGrading {n : ℤ} {f : P →₀ M}
   have := op_smul_mem_of_mem_graded (η.mem_graded x y) hε
   convert this using 2; ring
 
-/-- A row-finite parametrized cocycle whose homotopy rows at the generators of `s` are carried by
-`t` has a coefficient homotopy sending coefficient vectors carried by `s` to coefficient vectors
-carried by `t`. -/
+/-- A row-finite parametrized cocycle whose homotopy rows at the generators of {lean}`s` are carried
+by {lean}`t` has a coefficient homotopy sending coefficient vectors carried by {lean}`s` to
+coefficient vectors carried by {lean}`t`. -/
 theorem coefficientHomotopy_mem_supported {s : Set P} {t : Set Q}
     (hη : ∀ x ∈ s, η.h x ∈ Finsupp.supported A A t) {f : P →₀ M}
     (hf : f ∈ Finsupp.supported M R s) :
@@ -401,9 +411,10 @@ theorem coefficientHomotopy_mem_supported {s : Set P} {t : Set Q}
   exact Submodule.sum_mem _ fun y hy ↦ Finsupp.single_mem_supported R _
     ((Finsupp.mem_supported A _).1 (hη x ((Finsupp.mem_supported R f).1 hf hx)) hy)
 
-/-- A row-finite parametrized cocycle with no entries raising the index by more than `s` has a
-coefficient homotopy raising the index filtration by at most `s`: it sends the vectors carried by
-generators of index at most `p` to vectors carried by generators of index at most `p + s`. -/
+/-- A row-finite parametrized cocycle with no entries raising the index by more than {lean}`s` has a
+coefficient homotopy raising the index filtration by at most {lean}`s`: it sends the vectors carried
+by generators of index at most {lean}`p` to vectors carried by generators of index at most $`p + s`.
+-/
 theorem coefficientHomotopy_mem_rowFiniteIndexFiltration {s : ℤ}
     (hη : ∀ x y, indP x + s < indQ y → η.h x y = 0) {p : ℤ} {f : P →₀ M}
     (hf : f ∈ rowFiniteIndexFiltration (R := R) indP p) :
@@ -415,8 +426,8 @@ theorem coefficientHomotopy_mem_rowFiniteIndexFiltration {s : ℤ}
   have hy' : p + s < indQ y := not_le.1 hy
   omega
 
-/-- **The chain homotopy with DG right coefficients.** The coefficient homotopy of a
-row-finite parametrized cocycle satisfies `D ∘ H + H ∘ D = Ψ¹ - Ψ⁰` on finite-support
+/-- *The chain homotopy with DG right coefficients.* The coefficient homotopy of a row-finite
+parametrized cocycle satisfies $`D \circ H + H \circ D = \Psi^1 - \Psi^0` on finite-support
 coefficient vectors, for an arbitrary graded basis. -/
 theorem coefficientHomotopy_differential (hM : IsDGRightModule hA ℳ dM) (f : P →₀ M) :
     mQ.coefficientDifferential hM (η.coefficientHomotopy ℳ f) +
@@ -491,12 +502,13 @@ def toRowFinite (η : ParametrizedCocycle ν₀ ν₁) :
 theorem toRowFinite_h (η : ParametrizedCocycle ν₀ ν₁) (x : P) (y : Q) :
     η.toRowFinite.h x y = η.h x y := (rfl)
 
-/-- **A row-finite parametrized cocycle on finite bases, as a parametrized cocycle.** The homotopy
-rows of a row-finite parametrized cocycle `η` between `ν₀'` and `ν₁'` are the entries of a
-parametrized cocycle between the finite continuation cocycles `ν₀` and `ν₁`, whenever the twisting
-cocycles and the continuation cocycles have the same entries as their row-finite counterparts.
-This is the converse of `toRowFinite`, stated entrywise so that it applies to row-finite cocycles
-that agree with row-finite forms only up to equations, such as those of Brown models. -/
+/-- *A row-finite parametrized cocycle on finite bases, as a parametrized cocycle.* The homotopy
+rows of a row-finite parametrized cocycle {lean}`η` between {lean}`ν₀'` and {lean}`ν₁'` are the
+entries of a parametrized cocycle between the finite continuation cocycles {lean}`ν₀` and
+{lean}`ν₁`, whenever the twisting cocycles and the continuation cocycles have the same entries as
+their row-finite counterparts. This is the converse of {name}`toRowFinite`, stated entrywise so that
+it applies to row-finite cocycles that agree with row-finite forms only up to equations, such as
+those of Brown models. -/
 def ofRowFinite {mP' : RowFiniteTwistingCocycle 𝒜 d P indP}
     {mQ' : RowFiniteTwistingCocycle 𝒜 d Q indQ} {ν₀' ν₁' : RowFiniteContinuationCocycle mP' mQ'}
     (η : RowFiniteParametrizedCocycle ν₀' ν₁') (hP : ∀ x y, mP'.m x y = mP.m x y)

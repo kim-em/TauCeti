@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 
+set_option doc.verso true
+
 /-!
 # The sign of the first projective cocycle in the short exact sequence triangle
 
@@ -53,8 +55,9 @@ theorem extClass_eq_extEquivCohomologyClass_symm_mk_neg
   exact (ShiftedHom.comp_mk₀_id (ShiftedHom.map (Cocycle.equivHomShift.symm (-α)) Q)
     (0 : ℤ) rfl).symm
 
-/-- If `b` lifts the augmentation and `a` factors its composite with the first differential
-through `S.f`, then the extension class is the negative of the degree-one class of `a`. -/
+/-- If {lean}`b` lifts the augmentation and {lean}`a` factors its composite with the first
+differential through {lean}`S.f`, then the extension class is the negative of the degree-one class
+of {lean}`a`. -/
 theorem extClass_eq_neg_extMk (a : R.complex.X 1 ⟶ S.X₁)
     (b : R.complex.X 0 ⟶ S.X₂) (hab : R.complex.d 1 0 ≫ b = a ≫ S.f)
     (hb : b ≫ S.g = R.π.f 0) :

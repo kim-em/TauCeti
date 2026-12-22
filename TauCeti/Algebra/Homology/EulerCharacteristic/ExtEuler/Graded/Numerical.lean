@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Map
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.FullSubcategory
 public import TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical quotients of the graded Ext-Euler pairing
@@ -17,39 +20,39 @@ the Laurent-module Grothendieck groups of two extension-closed, shift-stable sub
 file quotients the first group by the left radical and the second group by the right radical, and
 descends the q-Euler form to the resulting numerical Grothendieck groups.
 
-The two quotients are kept separate because the q-Euler form need not be symmetric or Hermitian.
-The left radical is a Laurent submodule even though scalar multiplication in the first variable
-is twisted by `LaurentPolynomial.invert`; this closure is built into the kernel of the semilinear
+The two quotients are kept separate because the q-Euler form need not be symmetric or Hermitian. The
+left radical is a Laurent submodule even though scalar multiplication in the first variable is
+twisted by {name}`LaurentPolynomial.invert`; this closure is built into the kernel of the semilinear
 map. The generic numerical-quotient construction supplies the quotient modules and descended
 pairings, while the results here expose their values in terms of graded Ext.
 
 ## Main definitions
 
-* `TauCeti.GradedExtEulerLeftNumericalQuotient` and
-  `TauCeti.GradedExtEulerRightNumericalQuotient`: the left and right numerical graded
+* {forward}`TauCeti.GradedExtEulerLeftNumericalQuotient` and
+  {forward}`TauCeti.GradedExtEulerRightNumericalQuotient`: the left and right numerical graded
   Grothendieck groups.
-* `TauCeti.gradedExtEulerNumericalPairing`: the nondegenerate q-Euler pairing between both
+* {forward}`TauCeti.gradedExtEulerNumericalPairing`: the nondegenerate q-Euler pairing between both
   numerical quotients.
-* `TauCeti.gradedExtEulerLeftNumericalEquiv` and `TauCeti.gradedExtEulerRightNumericalEquiv`: the
-  identifications of numerical graded Grothendieck groups induced by a shift-compatible exact
-  functor which is bijective on bigraded `Ext` and whose images exhaust the target subcategories up
-  to isomorphism.
+* {forward}`TauCeti.gradedExtEulerLeftNumericalEquiv` and
+  {forward}`TauCeti.gradedExtEulerRightNumericalEquiv`: the identifications of numerical graded
+  Grothendieck groups induced by a shift-compatible exact functor which is bijective on bigraded
+  $`\operatorname{Ext}` and whose images exhaust the target subcategories up to isomorphism.
 
 ## Main results
 
-* `TauCeti.mem_gradedExtEulerLeftRadical_iff` and
-  `TauCeti.mem_gradedExtEulerRightRadical_iff` characterize the two radicals.
-* `TauCeti.gradedExtEulerNumericalPairing_of_of` evaluates the quotient pairing on object
+* {forward}`TauCeti.mem_gradedExtEulerLeftRadical_iff` and
+  {forward}`TauCeti.mem_gradedExtEulerRightRadical_iff` characterize the two radicals.
+* {forward}`TauCeti.gradedExtEulerNumericalPairing_of_of` evaluates the quotient pairing on object
   classes.
-* `TauCeti.gradedExtEulerNumericalPairing_nondegenerate` proves two-sided nondegeneracy after
-  taking both quotients.
-* `TauCeti.gradedExtEulerNumericalPairing_equiv_equiv`: those identifications preserve the
+* {forward}`TauCeti.gradedExtEulerNumericalPairing_nondegenerate` proves two-sided nondegeneracy
+  after taking both quotients.
+* {forward}`TauCeti.gradedExtEulerNumericalPairing_equiv_equiv`: those identifications preserve the
   numerical q-Euler pairing.
 
 ## References
 
 The separate left and right numerical quotients for nonsymmetric q-pairings follow Zsuzsanna
-Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 3.1.
+Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 3.1.
 -/
 
 public section
@@ -223,12 +226,12 @@ section Functoriality
 
 /-! ### Invariance under graded exact functors
 
-A shift-compatible exact functor `F : C ⥤ D` which carries `P` and `Q` into `P'` and `Q'` and is
-bijective on the bigraded `Ext` groups of every pair in `P × Q` intertwines the two q-Euler forms
-(`TauCeti.gradedExtEulerSesquilinear_map_map`). If moreover every object of `P'` and of `Q'` is
-isomorphic to the image of an object of `P`, respectively `Q`, then the induced maps of graded
-`K₀` are surjective, and the numerical graded Grothendieck groups on both sides are identified as
-`ℤ[q,q⁻¹]`-modules. -/
+A shift-compatible exact functor $`F : C \to D` which carries $`P` and $`Q` into $`P'` and $`Q'` and
+is bijective on the bigraded $`\operatorname{Ext}` groups of every pair in $`P \times Q` intertwines
+the two q-Euler forms ({name}`TauCeti.gradedExtEulerSesquilinear_map_map`). If moreover every object
+of $`P'` and of $`Q'` is isomorphic to the image of an object of $`P`, respectively $`Q`, then the
+induced maps of graded $`K_0` are surjective, and the numerical graded Grothendieck groups on both
+sides are identified as $`\mathbb{Z}[q,q^{-1}]`-modules. -/
 
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [HasExt.{w'} D]
   [LocallySmall.{w'} D] {e' : D ≌ D} [e'.functor.Additive] [e'.functor.Linear k]
@@ -247,10 +250,10 @@ variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [HasExt.{w'} D
     Function.Bijective (F.mapExtAddHom.{w, w'} X ((e ^ j).functor.obj Y) n))
   (hP'F : P' ≤ P.map F) (hQ'F : Q' ≤ Q.map F)
 
-/-- **Invariance of the left numerical graded Grothendieck group.** A shift-compatible exact
-functor which is bijective on bigraded `Ext` between `P` and `Q`, and whose images of `P` and `Q`
-exhaust `P'` and `Q'` up to isomorphism, identifies the left graded Ext-Euler numerical
-quotients. -/
+/-- *Invariance of the left numerical graded Grothendieck group.* A shift-compatible exact functor
+which is bijective on bigraded $`\operatorname{Ext}` between {lean}`P` and {lean}`Q`, and whose
+images of {lean}`P` and {lean}`Q` exhaust {lean}`P'` and {lean}`Q'` up to isomorphism, identifies
+the left graded Ext-Euler numerical quotients. -/
 noncomputable def gradedExtEulerLeftNumericalEquiv :
     GradedExtEulerLeftNumericalQuotient hP hQ hPshift hQshift h ≃ₗ[LaurentPolynomial ℤ]
       GradedExtEulerLeftNumericalQuotient hP' hQ' hP'shift hQ'shift h' :=
@@ -267,10 +270,10 @@ noncomputable def gradedExtEulerLeftNumericalEquiv :
     (gradedExtEulerSesquilinear_map_map F σ hP hQ hPshift hQshift hP' hQ' hP'shift hQ'shift h'
       hFP hFQ hFext)
 
-/-- **Invariance of the right numerical graded Grothendieck group.** A shift-compatible exact
-functor which is bijective on bigraded `Ext` between `P` and `Q`, and whose images of `P` and `Q`
-exhaust `P'` and `Q'` up to isomorphism, identifies the right graded Ext-Euler numerical
-quotients. -/
+/-- *Invariance of the right numerical graded Grothendieck group.* A shift-compatible exact functor
+which is bijective on bigraded $`\operatorname{Ext}` between {lean}`P` and {lean}`Q`, and whose
+images of {lean}`P` and {lean}`Q` exhaust {lean}`P'` and {lean}`Q'` up to isomorphism, identifies
+the right graded Ext-Euler numerical quotients. -/
 noncomputable def gradedExtEulerRightNumericalEquiv :
     GradedExtEulerRightNumericalQuotient hP hQ hPshift hQshift h ≃ₗ[LaurentPolynomial ℤ]
       GradedExtEulerRightNumericalQuotient hP' hQ' hP'shift hQ'shift h' :=
@@ -287,8 +290,8 @@ noncomputable def gradedExtEulerRightNumericalEquiv :
     (gradedExtEulerSesquilinear_map_map F σ hP hQ hPshift hQshift hP' hQ' hP'shift hQ'shift h'
       hFP hFQ hFext)
 
-/-- The left numerical graded equivalence sends the class of `x` to the class of its image under
-the map of graded `K₀` induced by `F`. -/
+/-- The left numerical graded equivalence sends the class of {lean}`x` to the class of its image
+under the map of graded $`K_0` induced by {lean}`F`. -/
 @[simp]
 theorem gradedExtEulerLeftNumericalEquiv_mk
     (x : LaurentK0 ((GradedExactStructure.abelian C e).fullSubcategory P hP hPshift)) :
@@ -301,8 +304,8 @@ theorem gradedExtEulerLeftNumericalEquiv_mk
   rw [gradedExtEulerLeftNumericalEquiv, gradedExtEulerLeftNumericalQuotientMk,
     gradedExtEulerLeftNumericalQuotientMk, leftNumericalEquiv_mk]
 
-/-- The right numerical graded equivalence sends the class of `y` to the class of its image under
-the map of graded `K₀` induced by `F`. -/
+/-- The right numerical graded equivalence sends the class of {lean}`y` to the class of its image
+under the map of graded $`K_0` induced by {lean}`F`. -/
 @[simp]
 theorem gradedExtEulerRightNumericalEquiv_mk
     (y : LaurentK0 ((GradedExactStructure.abelian C e).fullSubcategory Q hQ hQshift)) :
@@ -315,7 +318,7 @@ theorem gradedExtEulerRightNumericalEquiv_mk
   rw [gradedExtEulerRightNumericalEquiv, gradedExtEulerRightNumericalQuotientMk,
     gradedExtEulerRightNumericalQuotientMk, rightNumericalEquiv_mk]
 
-/-- The two numerical graded equivalences induced by `F` preserve the numerical q-Euler
+/-- The two numerical graded equivalences induced by {lean}`F` preserve the numerical q-Euler
 pairing. -/
 theorem gradedExtEulerNumericalPairing_equiv_equiv
     (x : GradedExtEulerLeftNumericalQuotient hP hQ hPshift hQshift h)
