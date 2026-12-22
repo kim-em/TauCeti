@@ -84,7 +84,7 @@ theorem IsStringOperators.sub_mem_span_adString (hFE : M.IsStringOperators F E)
       rw [hFE.lower_stringVec hc hp, hFE.raise_stringVec hc hp (by omega), sub_self]
       exact zero_mem _
     · rw [stringVec_of_le le_rfl, Nat.sub_self, dividedLeft_zero,
-        hFE.lower_eq_zero _ (removeLeft_adString hc s), map_zero, sub_zero]
+        hFE.lower_eq_zero _ (removeLeft_adString hc.removeLeft_eq_zero s), map_zero, sub_zero]
       exact Submodule.mem_span_singleton_self _
     · rw [stringVec_of_lt h]; simp
   exact key hx
@@ -113,7 +113,7 @@ theorem IsStringOperators.sub_mem_smul_span_adString {n : ℕ} {x : V} (hnm : n 
   refine exists_unit_smul_eq ?_
   have h := Submodule.map_mem_smul_of_forall_mem (1 - F * E : Module.End K V)
     (fun y hy => hFE.sub_mem_span_adString hp hc hy) hx
-  simpa [hFE.lower_eq_zero _ (removeLeft_adString hc n), sub_right_comm] using h
+  simpa [hFE.lower_eq_zero _ (removeLeft_adString hc.removeLeft_eq_zero n), sub_right_comm] using h
 
 /-- `(1 - F E) F' κ_s` is a unit multiple of `κ_(s+1)`. -/
 theorem exists_unit_raise_adString {s : ℕ} (hs : s + 1 ≤ m) : ∃ u : Aˣ,
@@ -152,7 +152,7 @@ theorem adString_mem (hN : IsStringFamily M F E F' E' N k J) {m i s : ℕ} {c : 
     M.adString c s ∈ N (i + s) := by
   have hp := isGenericQuantumParameter_of_mem h0 hpA
   induction s with
-  | zero => exact hcN
+  | zero => simpa using hcN
   | succ s ih =>
     obtain ⟨u, hu⟩ := exists_unit_raise_adString (A := A) h0 hpA hFE hFE' hc
       (hnil.adString_eq_zero hp hc) hs

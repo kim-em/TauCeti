@@ -343,7 +343,7 @@ private theorem mulRight_mem_span (hm : M.adString c (m + 1) = 0) {n : ℕ} {x :
   | mem x hx =>
     obtain ⟨s, hs, rfl⟩ := hx
     rcases le_or_gt s n with h | h
-    · rw [mulRight_stringVec hc hp h]
+    · rw [mulRight_stringVec hp hc.scale_eq h]
       refine add_mem (Submodule.smul_mem _ _ ?_)
         (Submodule.smul_mem _ _ (Submodule.subset_span ⟨s, hs, rfl⟩))
       rcases (by simpa [Nat.lt_succ_iff] using hs : s ≤ m).eq_or_lt with rfl | hlt
@@ -366,7 +366,7 @@ private theorem flip_mem_span (hm : M.adString c (m + 1) = 0) (b t : ℕ) :
     | succ t ih =>
       rw [adString_succ]
       refine Submodule.smul_mem _ _ (sub_mem (mulLeft_mem_span hp ih) ?_)
-      rw [scale_adString hc.flip hp, map_smul]
+      rw [scale_adString hp hc.flip.scale_eq, map_smul]
       exact Submodule.smul_mem _ _ (mulRight_mem_span hc hp hm ih)
   | succ b ih =>
     rw [dividedLeft_succ _ hp, add_right_comm]
@@ -401,7 +401,8 @@ theorem eq_zero_of_sum_stringVec_eq_zero (hc0 : c ≠ 0) {n : ℕ} {g : ℕ → 
     have low : ∀ s, s ≤ m → s ≤ n → g s = 0 := by
       intro s h1 h2
       have h3 := congrArg M.removeLeft h
-      simp only [map_sum, map_smul, removeLeft_stringVec_succ hc hp, smul_smul, map_zero] at h3
+      simp only [map_sum, map_smul, removeLeft_stringVec_succ hp hc.removeLeft_eq_zero,
+        smul_smul, map_zero] at h3
       exact (mul_eq_zero.1 (ih h3 h1 h2)).resolve_right (zpow_ne_zero _ hp.ne_zero)
     rcases hsn.eq_or_lt with rfl | hlt
     · rw [sum_eq_single (n + 1)] at h
@@ -428,9 +429,9 @@ private theorem removeRight_flip (hc : M.IsPrimitive m c) (b t : ℕ) :
       if b = 0 then 0 else
         p ^ (1 - b : ℤ) • M.flip.dividedLeft (b - 1) (M.flip.adString c t) := by
   rcases b with _ | b
-  · simpa using removeLeft_adString hc.flip t
+  · simpa using removeLeft_adString hc.flip.removeLeft_eq_zero t
   · have h := M.flip.removeLeft_dividedLeft_succ hp b (M.flip.adString c t)
-    rw [removeLeft_adString hc.flip, map_zero, smul_zero, add_zero] at h
+    rw [removeLeft_adString hc.flip.removeLeft_eq_zero, map_zero, smul_zero, add_zero] at h
     rw [ite_eq_right b.succ_ne_zero, Nat.add_sub_cancel]
     refine h.trans ?_
     congr 2; push_cast; ring
@@ -454,7 +455,7 @@ private theorem removeLeft_flip (hc : M.IsPrimitive m c) (b t : ℕ) :
   rcases b with _ | b
   · simpa using ht
   · refine (M.flip.removeRight_dividedLeft_succ hp b (M.flip.adString c t)).trans ?_
-    rw [scale_adString hc.flip hp, flip_removeRight, ht, ite_eq_right b.succ_ne_zero,
+    rw [scale_adString hp hc.flip.scale_eq, flip_removeRight, ht, ite_eq_right b.succ_ne_zero,
       Nat.add_sub_cancel, map_smul, smul_smul, ← zpow_add₀ hp.ne_zero]
     congr 1
     · split_ifs <;> simp
@@ -472,7 +473,7 @@ theorem flip_adString_eq_zero (hm : M.adString c (m + 1) = 0) :
     refine (removeRight_adString_succ hc.flip hp m).trans ?_
     simp
   rw [hg.eq_sum] at h ⊢
-  simp only [map_sum, map_smul, removeLeft_stringVec_succ hc hp, smul_smul] at h
+  simp only [map_sum, map_smul, removeLeft_stringVec_succ hp hc.removeLeft_eq_zero, smul_smul] at h
   refine sum_eq_zero fun s hs => ?_
   have hs' : s ≤ m := by simpa [Nat.lt_succ_iff] using hs
   rw [(mul_eq_zero.1 (eq_zero_of_sum_stringVec_eq_zero hc hp hc0 h hs' hs')).resolve_right
@@ -514,7 +515,8 @@ theorem exists_isCoord_sub_mem_maximalImage (h0 : p ≠ 0) (hpA : p ∈ maximalI
   · intro b t s k ht hk hs hsm
     have h := removeLeft_flip hp hc b t
     rw [(hG b t).eq_sum, hk] at h
-    simp only [map_sum, map_smul, removeLeft_stringVec_succ hc hp, smul_smul] at h
+    simp only [map_sum, map_smul, removeLeft_stringVec_succ hp hc.removeLeft_eq_zero,
+      smul_smul] at h
     have h2 := coord_eq hc hp hc0 (n := k) (f := fun s => G b t s * p ^ ((s : ℤ) - k))
       (g := fun s => (p ^ (1 - t : ℤ) * (1 - p ^ (2 * ((m : ℤ) - t + 1)))) *
           (if t = 0 then 0 else G b (t - 1) s) +

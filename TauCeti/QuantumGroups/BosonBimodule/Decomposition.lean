@@ -44,7 +44,8 @@ variable {M}
 
 theorem ad_adString (hp : IsGenericQuantumParameter p) (c : V) (s : ℕ) :
     M.ad (M.adString c s) = quantumInteger p ((s : ℤ) + 1) • M.adString c (s + 1) := by
-  rw [adString_succ, smul_inv_smul₀ (quantumInteger_succ_ne_zero hp s), ad_apply]
+  rw [adString_succ, smul_inv_smul₀ (quantumInteger_ne_zero hp (r := (s : ℤ) + 1) (by omega)),
+    ad_apply]
 
 theorem removeLeft_ad {x : V} (hx : M.removeLeft x = 0) : M.removeLeft (M.ad x) = 0 := by
   rw [ad_apply, map_sub, M.removeLeft_mulRight, M.removeLeft_mulLeft, M.removeLeft_scale, hx]
@@ -92,7 +93,7 @@ theorem removeRight_ad_pow_succ (hp : IsGenericQuantumParameter p) {x : V} {w : 
     push_cast
     simp only [quantumInteger_def]
     field_simp
-    simp only [zpow_add₀ h0, zpow_neg, zpow_sub₀ h0, zpow_mul, zpow_natCast, zpow_one, zpow_ofNat,
+    simp only [zpow_add₀ h0, zpow_neg, zpow_sub₀ h0, zpow_mul, zpow_natCast, zpow_ofNat,
       mul_comm (2 : ℤ)]
     field_simp
     ring
@@ -120,7 +121,8 @@ theorem IsAdNilpotent.eq_zero_of_neg (h : M.IsAdNilpotent) (hp : IsGenericQuantu
     refine ih ?_
     have h1 := removeRight_ad_pow_succ hp hx hR n
     rw [hn, map_zero, eq_comm, smul_eq_zero] at h1
-    refine h1.resolve_left (mul_ne_zero (mul_ne_zero (quantumInteger_succ_ne_zero hp n)
+    refine h1.resolve_left (mul_ne_zero (mul_ne_zero
+      (quantumInteger_ne_zero hp (r := (n : ℤ) + 1) (by omega))
       (zpow_ne_zero _ hp.ne_zero)) (one_sub_zpow_ne_zero hp (by omega)))
 
 /-- Primitive vectors of negative weight vanish. -/
@@ -134,7 +136,7 @@ theorem IsAdNilpotent.eq_zero_of_isPrimitive (h : M.IsAdNilpotent)
 theorem IsAdNilpotent.adString_eq_zero (h : M.IsAdNilpotent) (hp : IsGenericQuantumParameter p)
     {c : V} {m : ℕ} (hc : M.IsPrimitive m c) : M.adString c (m + 1) = 0 := by
   refine h.eq_zero_of_neg hp (w := (m : ℤ) - 2 * (m + 1 : ℕ)) (by omega)
-    (removeLeft_adString hc _) (scale_adString hc hp _) ?_
+    (removeLeft_adString hc.removeLeft_eq_zero _) (scale_adString hp hc.scale_eq _) ?_
   rw [removeRight_adString_succ hc hp]
   simp
 
@@ -176,12 +178,12 @@ theorem IsAdNilpotent.exists_eq_sum_adString (h : M.IsAdNilpotent)
     let y := x - ∑ s ∈ range j, M.adString ((u s)⁻¹ • d s) (s + 1)
     have hyL : M.removeLeft y = 0 := by
       simp only [y, map_sub, map_sum, hL, zero_sub, neg_eq_zero]
-      exact sum_eq_zero fun s _ => removeLeft_adString (hprim s) _
+      exact sum_eq_zero fun s _ => removeLeft_adString (hprim s).removeLeft_eq_zero _
     have hyS : M.scale y = p ^ w • y := by
       simp only [y, map_sub, map_sum, hx, smul_sub, smul_sum]
       congr 1
       refine sum_congr rfl fun s _ => ?_
-      rw [scale_adString (hprim s) hp]
+      rw [scale_adString hp (hprim s).scale_eq]
       congr 2; push_cast; ring
     have hyR : M.removeRight y = ∑ s ∈ range j, if u s = 0 then M.adString (d s) s else 0 := by
       simp only [y, map_sub, map_sum]
@@ -220,7 +222,9 @@ theorem IsAdNilpotent.exists_eq_sum_adString (h : M.IsAdNilpotent)
         · have : w + 2 + 2 * s ≠ s := fun e => hs0 (by simp [u, e])
           rw [hd0 s (by push_cast at hs; omega), smul_zero]
     · rw [sum_range_succ']
-      change x = ∑ s ∈ range j, M.adString ((u s)⁻¹ • d s) (s + 1) + y
+      change x = ∑ s ∈ range j, M.adString ((u s)⁻¹ • d s) (s + 1) +
+        M.adString y 0
+      rw [adString_zero]
       simp [y]
 
 end BosonBimodule

@@ -113,7 +113,7 @@ theorem IsStringOperators.raise_stringVec (hFE : M.IsStringOperators F E)
     (hp : IsGenericQuantumParameter p) {n s : ℕ} (h : s ≤ n) :
     F (M.stringVec c n s) = M.stringVec c (n + 1) s := by
   rw [stringVec_of_le h, stringVec_of_le (h.trans n.le_succ), Nat.succ_sub h]
-  exact hFE.raise _ _ (removeLeft_adString hc s)
+  exact hFE.raise _ _ (removeLeft_adString hc.removeLeft_eq_zero s)
 
 omit h0 hpA hm in
 theorem IsStringOperators.lower_stringVec (hFE : M.IsStringOperators F E)
@@ -122,9 +122,9 @@ theorem IsStringOperators.lower_stringVec (hFE : M.IsStringOperators F E)
   rcases lt_trichotomy s (n + 1) with h | rfl | h
   · have h' : s ≤ n := by omega
     rw [stringVec_of_le h.le, stringVec_of_le h', Nat.sub_add_comm h']
-    exact hFE.lower _ _ (removeLeft_adString hc s)
+    exact hFE.lower _ _ (removeLeft_adString hc.removeLeft_eq_zero s)
   · rw [stringVec_of_le le_rfl, stringVec_of_lt n.lt_succ_self, Nat.sub_self, dividedLeft_zero]
-    exact hFE.lower_eq_zero _ (removeLeft_adString hc _)
+    exact hFE.lower_eq_zero _ (removeLeft_adString hc.removeLeft_eq_zero _)
   · rw [stringVec_of_lt h, stringVec_of_lt (by omega), map_zero]
 
 omit h0 hpA hm in

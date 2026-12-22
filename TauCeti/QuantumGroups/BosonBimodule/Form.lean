@@ -81,7 +81,7 @@ theorem IsContravariant.apply_dividedLeft (h : M.IsContravariant φ)
             have h5 : p ^ 2 - 1 ≠ 0 := sub_ne_zero.2 (hp.pow_ne_one two_pos)
             field_simp
             ring
-          have h6 := quantumInteger_succ_ne_zero hp a
+          have h6 : quantumInteger p ((a : ℤ) + 1) ≠ 0 := quantumInteger_ne_zero hp (by omega)
           rw [eq_div_iff h2, ← h4, zpow_neg, zpow_natCast]
           field_simp
         rw [ite_eq_left rfl, ite_eq_left rfl, stringNorm_succ, ← e]
